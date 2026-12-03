@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC.h"
 #include "pso/system/save/CardFileInfo.h"

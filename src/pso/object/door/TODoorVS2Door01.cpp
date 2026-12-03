@@ -31,42 +31,49 @@ static CollisionBody door_vs2door01_collision_body[1] = {
 BmlResource *TODoorVS2Door01::bml_resource;
 NJS_TEXLIST **TODoorVS2Door01::texture_lists;
 
-void TODoorVS2Door01::update_demo() {}
+TODoorVS2Door01::TODoorVS2Door01(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+    m_name = door_vs2door01_class_name;
+    apply_object_set_data(set_data);
+    model = bml_resource->models[0].model;
+    texlist = texture_lists[1];
+    animation_end_frame = 30.0f;
+    animation_step = SLIDE_DISTANCE / animation_end_frame;
+    slide_offset = 0.0f;
+    init_collision_body_parts(this, door_vs2door01_collision_body, 1);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    init_door_switch_binding();
+}
 
-void TODoorVS2Door01::update_closing() {
-    slide_offset -= animation_step;
-    if (slide_offset <= 0.0f) {
-        slide_offset = 0.0f;
-        object_state = DOOR_CLOSED;
+TODoorVS2Door01::~TODoorVS2Door01() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TODoorVS2Door01::load_resources() {
+    BmlResource *resource = new BmlResource(1, &door_vs2door01_resource_descriptor, 0, 0, NULL);
+    bml_resource = resource;
+    texture_lists = new NJS_TEXLIST *[2];
+    texture_lists[1] = bml_resource->models[0].texlist;
+    texture_lists[0] = LoadPvmFileTls("fs_obj_o_vs2door01lr.gvm");
+}
+
+void TODoorVS2Door01::destroy() {
+    if (texture_lists != NULL) {
+        free_if_valid(texture_lists[0]);
+        if (texture_lists != NULL) {
+            delete[] texture_lists;
+            texture_lists = NULL;
+        }
+    }
+    if (bml_resource != NULL) {
+        delete (BmlResource *)bml_resource;
+        bml_resource = NULL;
     }
 }
 
-void TODoorVS2Door01::update_open() {
-    if (!(door_flags & 1) || !is_any_player_within_radius_xz(10000.0f)) {
-        object_state = DOOR_CLOSING;
-        clear_player_status_flag(0, 8);
-        play_sound_effect(0x4004AA0B, &position, 0, 0);
-    }
-}
-
-void TODoorVS2Door01::update_opening() {
-    slide_offset += animation_step;
-    if (SLIDE_DISTANCE <= slide_offset) {
-        slide_offset = SLIDE_DISTANCE;
-        object_state = DOOR_OPEN;
-    }
-}
-
-void TODoorVS2Door01::update_closed() {
-    if ((door_flags & 1) && is_any_player_within_radius_xz(4900.0f)) {
-        object_state = DOOR_OPENING;
-        set_indexed_flags(0, 8);
-        play_sound_effect(0x4004AA0B, &position, 0, 0);
-    }
-}
-
-s32 TODoorVS2Door01::is_in_view_depth(f32 min_radius) {
-    return TObjMapObject::is_in_view_depth(min_radius) || object_state != DOOR_CLOSED;
+void *TODoorVS2Door01::create(ObjectSetData *set_data) {
+    return new TODoorVS2Door01(tl_05, set_data);
 }
 
 void TODoorVS2Door01::render() {
@@ -128,47 +135,40 @@ void TODoorVS2Door01::render() {
     }
 }
 
-void *TODoorVS2Door01::create(ObjectSetData *set_data) {
-    return new TODoorVS2Door01(tl_05, set_data);
+s32 TODoorVS2Door01::is_in_view_depth(f32 min_radius) {
+    return TObjMapObject::is_in_view_depth(min_radius) || object_state != DOOR_CLOSED;
 }
 
-void TODoorVS2Door01::destroy() {
-    if (texture_lists != NULL) {
-        free_if_valid(texture_lists[0]);
-        if (texture_lists != NULL) {
-            delete[] texture_lists;
-            texture_lists = NULL;
-        }
-    }
-    if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
-        bml_resource = NULL;
+void TODoorVS2Door01::update_closed() {
+    if ((door_flags & 1) && is_any_player_within_radius_xz(4900.0f)) {
+        object_state = DOOR_OPENING;
+        set_indexed_flags(0, 8);
+        play_sound_effect(0x4004AA0B, &position, 0, 0);
     }
 }
 
-void TODoorVS2Door01::load_resources() {
-    BmlResource *resource = new BmlResource(1, &door_vs2door01_resource_descriptor, 0, 0, NULL);
-    bml_resource = resource;
-    texture_lists = new NJS_TEXLIST *[2];
-    texture_lists[1] = bml_resource->models[0].texlist;
-    texture_lists[0] = LoadPvmFileTls("fs_obj_o_vs2door01lr.gvm");
+void TODoorVS2Door01::update_opening() {
+    slide_offset += animation_step;
+    if (SLIDE_DISTANCE <= slide_offset) {
+        slide_offset = SLIDE_DISTANCE;
+        object_state = DOOR_OPEN;
+    }
 }
 
-TODoorVS2Door01::~TODoorVS2Door01() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
+void TODoorVS2Door01::update_open() {
+    if (!(door_flags & 1) || !is_any_player_within_radius_xz(10000.0f)) {
+        object_state = DOOR_CLOSING;
+        clear_player_status_flag(0, 8);
+        play_sound_effect(0x4004AA0B, &position, 0, 0);
+    }
 }
 
-TODoorVS2Door01::TODoorVS2Door01(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
-    m_name = door_vs2door01_class_name;
-    apply_object_set_data(set_data);
-    model = bml_resource->models[0].model;
-    texlist = texture_lists[1];
-    animation_end_frame = 30.0f;
-    animation_step = SLIDE_DISTANCE / animation_end_frame;
-    slide_offset = 0.0f;
-    init_collision_body_parts(this, door_vs2door01_collision_body, 1);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    init_door_switch_binding();
+void TODoorVS2Door01::update_closing() {
+    slide_offset -= animation_step;
+    if (slide_offset <= 0.0f) {
+        slide_offset = 0.0f;
+        object_state = DOOR_CLOSED;
+    }
 }
+
+void TODoorVS2Door01::update_demo() {}

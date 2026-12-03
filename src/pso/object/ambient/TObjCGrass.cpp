@@ -32,7 +32,6 @@
 extern "C" {
 BmlResource *TObjCGrass_bml_resource;
 
-
 const char *bm_ene_cgrass_model_names[2] = {"re1c_b_cgrass_base.nj", NULL};
 const char *bm_ene_cgrass_motion_names[2] = {"re1c_b_cgrass_base.njm", NULL};
 BmlResourceDescriptor bm_ene_cgrass_resource_descriptor = {
@@ -43,18 +42,76 @@ TObjMotionAction cgrass_action_desc[1] = {{MOTION_MODE_LOOP, 0, 0, 4.0f, 0x1}};
 const char *c_grass_name = "TObjCGrass";
 const NpcAnimationBinding cgrass_anim_binding = {NULL, cgrass_action_desc, 0, 0, 1};
 
-void TObjCGrass::render() {
+}
+
+
+TObjCGrass::TObjCGrass(Vec origin, s32 count, s32 lifetime) : TObjMotion(tl_06) {
+    CsnHit *hit;
+    m_name = c_grass_name;
+    hit = csnVectorUnder(&origin, ground_candidates.groups, 1);
+    if (hit != NULL) {
+        VecCopy(&position, &hit->contact->point);
+    } else {
+        VecCopy(&position, &origin);
+    }
+    model = TObjCGrass_bml_resource->models[0].model;
+    texlist = TObjCGrass_bml_resource->models[0].texlist;
+    motion_list = TObjCGrass_bml_resource->motions;
+    action_table = cgrass_action_desc;
+    set_action_table(action_table);
+    set_animation(0);
+    last_animation_frame = frame_count - 1.0f;
+    fragment_count = count;
+    if (count != 0) {
+        fragments = new CGrassFragment[fragment_count];
+    } else {
+        fragments = NULL;
+    }
+    {
     s32 i;
-    set_texture_list(this->texlist);
     for (i = 0; i < fragment_count; i++) {
-        if (!(fragments[i].flags & 1)) {
-            push_matrix_from(0);
-            translate_matrix_vec3((u8 *)(0), (u8 *)&fragments[i].position);
-            rotate_matrix_y(0, fragments[i].yaw);
-            draw_model_motion(model, current_motion, this->frame);
-            set_default_alpha_blend();
-            pop_matrices(1);
-        }
+        s32 a;
+        Vec v;
+        VecCopy(&fragments[i].position, &position);
+        v.x = 0.0f;
+        v.y = (1.0f / 32768.0f) * (f32)rand();
+        v.z = __fmadds(1.0f / 32768.0f, (f32)rand(), 1.0f);
+        a = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+        fragments[i].yaw = a;
+        push_matrix_from(identity_matrix);
+        rotate_matrix_y(0, a);
+        rotate_vector_by_matrix(0, &v, &fragments[i].velocity);
+        pop_matrices(1);
+        fragments[i].flags = 0;
+    }
+    }
+    remaining_frames = lifetime;
+}
+
+TObjCGrass::~TObjCGrass() {
+    if (fragments != NULL) { delete[] fragments; }
+}
+
+extern "C" {
+
+void TObjCGrass::load_resources() {
+    if (TObjEneDD::check_v2_mode()) {
+        TObjCGrass_bml_resource = (BmlResource *)load_enemy_bml_resource_named(
+            &bm_ene_cgrass_resource_descriptor, "bm_ene_cgrass_a.bml");
+    } else {
+        BmlResource *archive = new BmlResource(1, (BmlResourceDescriptor *)&bm_ene_cgrass_resource_descriptor, 0, 0, NULL);
+        TObjCGrass_bml_resource = archive;
+    }
+    NpcAnimationBinding binding = cgrass_anim_binding;
+    binding.motions = TObjCGrass_bml_resource->motions;
+    BmlModelEntry *model = TObjCGrass_bml_resource->models;
+    TObjNpcEnemy::register_animated_chunk(0x36, model->model, model->texlist, &binding, 2.0f, 0.0f);
+}
+
+void TObjCGrass::free_resources() {
+    if (TObjCGrass_bml_resource != NULL) {
+        delete (BmlResource *)TObjCGrass_bml_resource;
+        TObjCGrass_bml_resource = NULL;
     }
 }
 
@@ -101,72 +158,18 @@ void TObjCGrass::run_task() {
     }
 }
 
-void TObjCGrass::free_resources() {
-    if (TObjCGrass_bml_resource != NULL) {
-        delete (BmlResource *)TObjCGrass_bml_resource;
-        TObjCGrass_bml_resource = NULL;
-    }
-}
-
-void TObjCGrass::load_resources() {
-    if (TObjEneDD::check_v2_mode()) {
-        TObjCGrass_bml_resource = (BmlResource *)load_enemy_bml_resource_named(
-            &bm_ene_cgrass_resource_descriptor, "bm_ene_cgrass_a.bml");
-    } else {
-        BmlResource *archive = new BmlResource(1, (BmlResourceDescriptor *)&bm_ene_cgrass_resource_descriptor, 0, 0, NULL);
-        TObjCGrass_bml_resource = archive;
-    }
-    NpcAnimationBinding binding = cgrass_anim_binding;
-    binding.motions = TObjCGrass_bml_resource->motions;
-    BmlModelEntry *model = TObjCGrass_bml_resource->models;
-    TObjNpcEnemy::register_animated_chunk(0x36, model->model, model->texlist, &binding, 2.0f, 0.0f);
-}
-
-}
-TObjCGrass::~TObjCGrass() {
-    if (fragments != NULL) { delete[] fragments; }
-}
-
-TObjCGrass::TObjCGrass(Vec origin, s32 count, s32 lifetime) : TObjMotion(tl_06) {
-    CsnHit *hit;
-    m_name = c_grass_name;
-    hit = csnVectorUnder(&origin, ground_candidates.groups, 1);
-    if (hit != NULL) {
-        VecCopy(&position, &hit->contact->point);
-    } else {
-        VecCopy(&position, &origin);
-    }
-    model = TObjCGrass_bml_resource->models[0].model;
-    texlist = TObjCGrass_bml_resource->models[0].texlist;
-    motion_list = TObjCGrass_bml_resource->motions;
-    action_table = cgrass_action_desc;
-    set_action_table(action_table);
-    set_animation(0);
-    last_animation_frame = frame_count - 1.0f;
-    fragment_count = count;
-    if (count != 0) {
-        fragments = new CGrassFragment[fragment_count];
-    } else {
-        fragments = NULL;
-    }
-    {
+void TObjCGrass::render() {
     s32 i;
+    set_texture_list(this->texlist);
     for (i = 0; i < fragment_count; i++) {
-        s32 a;
-        Vec v;
-        VecCopy(&fragments[i].position, &position);
-        v.x = 0.0f;
-        v.y = (1.0f / 32768.0f) * (f32)rand();
-        v.z = __fmadds(1.0f / 32768.0f, (f32)rand(), 1.0f);
-        a = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-        fragments[i].yaw = a;
-        push_matrix_from(identity_matrix);
-        rotate_matrix_y(0, a);
-        rotate_vector_by_matrix(0, &v, &fragments[i].velocity);
-        pop_matrices(1);
-        fragments[i].flags = 0;
+        if (!(fragments[i].flags & 1)) {
+            push_matrix_from(0);
+            translate_matrix_vec3((u8 *)(0), (u8 *)&fragments[i].position);
+            rotate_matrix_y(0, fragments[i].yaw);
+            draw_model_motion(model, current_motion, this->frame);
+            set_default_alpha_blend();
+            pop_matrices(1);
+        }
     }
-    }
-    remaining_frames = lifetime;
 }
-
+}

@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/object/TObjEZBoneRotPlayer.h"
 #include "pso/object/TObjEZBoneRotBase.h"

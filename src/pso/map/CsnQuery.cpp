@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #define CSNQUERY_CPP
 #include "pso/system/memory.h"
 #include "libc/ctype.h"

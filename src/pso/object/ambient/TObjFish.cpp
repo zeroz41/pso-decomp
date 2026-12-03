@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResource.h"

@@ -1,4 +1,4 @@
-#pragma defer_codegen on
+
 
 #include "pso/system/task/TObject.h"
 #include <ginja/ParticleStrip.h>
@@ -26,11 +26,7 @@
 #include "pso/render/model_render_state.h"
 #include "fused.h"
 
-
-#pragma push
 const char *dead_spot_class_name = "TDeadSpot";
-#pragma pop
-
 
 #pragma push
 #pragma opt_common_subs off
@@ -153,6 +149,7 @@ TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s3
 
 TDeadSpot::~TDeadSpot() {}
 #pragma pop
+
 void TDeadSpot::run_task() {
     ParticleStripVertex *p;
     s32 i;
@@ -174,6 +171,7 @@ void TDeadSpot::run_task() {
         }
     }
 }
+
 void TDeadSpot::render() {
     if ((TMainTask::get_render_pass() != 1) && (scale > 0.0f) && (horizontal_distance_squared(&center, &camera_ctrl_instance->pos) < 22500.0f)) {
         saved_model_render_flags = model_render_flags;
@@ -187,6 +185,7 @@ void TDeadSpot::render() {
     }
 }
 #pragma fp_contract on
+
 TDeadSpotFade::TDeadSpotFade(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay, f32 maxScale) : TDeadSpot(parent, point, texture, selector, delay, maxScale) {
     ParticleStripVertex *p;
     s32 i;

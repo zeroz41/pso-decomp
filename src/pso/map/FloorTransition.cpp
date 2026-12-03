@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/map/FloorTransition.h"
 #include "pso/map/Episode.h"

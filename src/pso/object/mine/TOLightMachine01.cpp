@@ -24,7 +24,6 @@
 #include "AngleUnits.h"
 #include "fused.h"
 
-
 const char *bm_o_light_machine01_motion_names[1] = {0};
 const char *bm_o_light_machine01_model_names[3] = { "fs_obj_light.gj", "fs_obj_toudai.gj", NULL };
 BmlResourceDescriptor light_machine01_resource_desc = { "bm_o_light_machine01.bml", bm_o_light_machine01_model_names, bm_o_light_machine01_motion_names, 2, 0 };
@@ -37,12 +36,50 @@ NJS_OBJECT *light_machine_ginja_model_handle;
 NJS_TEXLIST *light_machine_ginja_param;
 const char *light_machine01_name = "TOLightMachine01";
 
-void TOLightMachine01::run_task() {
-    this->bob_angle = (s32) (this->bob_angle + this->bob_angle_step);
-    this->bob_offset = (f32) (bob_amplitude * sin_table_lookup((s32)bob_angle));
-    this->spin_angle = (s32) (this->spin_angle + this->set_params[2]);
 }
 
+#pragma fp_contract on
+
+TOLightMachine01::TOLightMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
+    m_name = light_machine01_name;
+    apply_object_set_data(set_data);
+    model = get_bml_model(light_machine01_shared_bml_archive, 1);
+    texlist = get_bml_texlist(light_machine01_shared_bml_archive, 1);
+    view_range = 500.0f;
+    model_radius = model->chunk_model->r;
+    actorFlags = (s32) (actorFlags | 0x40000000);
+    bob_speed = (f32) FUSED_MUL_ADD(0.1f, (f32) set_params[0], 1.0f);
+    bob_angle_step = (s32) (DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_speed)));
+    bob_angle = (s32) (DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32) rand())));
+    bob_amplitude = (f32) FUSED_MUL_ADD(0.1f, (f32) set_params[1], 0.5f);
+    bob_offset = (f32) (bob_amplitude * sin_table_lookup(bob_angle));
+    spin_angle = 0;
+}
+#pragma fp_contract reset
+
+TOLightMachine01::~TOLightMachine01() {
+
+}
+
+extern "C" {
+
+void TOLightMachine01::load_assets() {
+    BmlResource *archive = new BmlResource(1, &light_machine01_resource_desc, 0, 0, NULL);
+    light_machine01_shared_bml_archive = archive;
+    light_machine_ginja_model_handle = get_bml_model(archive, 0);
+    light_machine_ginja_param = get_bml_texlist((BmlResource *)light_machine01_shared_bml_archive, 0);
+}
+
+void TOLightMachine01::destroy_instance() {
+    if (light_machine01_shared_bml_archive != NULL) {
+        delete (BmlResource *)light_machine01_shared_bml_archive;
+        light_machine01_shared_bml_archive = NULL;
+    }
+}
+
+void *TOLightMachine01::create(ObjectSetData *set_data) {
+    return new TOLightMachine01(set_data);
+}
 
 void TOLightMachine01::render() {
     if (this->update_object_view_visibility(view_range, this->model_radius) != 0) {
@@ -64,44 +101,9 @@ void TOLightMachine01::render() {
     }
 }
 
-void *TOLightMachine01::create(ObjectSetData *set_data) {
-    return new TOLightMachine01(set_data);
+void TOLightMachine01::run_task() {
+    this->bob_angle = (s32) (this->bob_angle + this->bob_angle_step);
+    this->bob_offset = (f32) (bob_amplitude * sin_table_lookup((s32)bob_angle));
+    this->spin_angle = (s32) (this->spin_angle + this->set_params[2]);
 }
-
-void TOLightMachine01::destroy_instance() {
-    if (light_machine01_shared_bml_archive != NULL) {
-        delete (BmlResource *)light_machine01_shared_bml_archive;
-        light_machine01_shared_bml_archive = NULL;
-    }
 }
-
-void TOLightMachine01::load_assets() {
-    BmlResource *archive = new BmlResource(1, &light_machine01_resource_desc, 0, 0, NULL);
-    light_machine01_shared_bml_archive = archive;
-    light_machine_ginja_model_handle = get_bml_model(archive, 0);
-    light_machine_ginja_param = get_bml_texlist((BmlResource *)light_machine01_shared_bml_archive, 0);
-}
-
-}
-TOLightMachine01::~TOLightMachine01() {
-
-}
-
-#pragma fp_contract on
-TOLightMachine01::TOLightMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
-    m_name = light_machine01_name;
-    apply_object_set_data(set_data);
-    model = get_bml_model(light_machine01_shared_bml_archive, 1);
-    texlist = get_bml_texlist(light_machine01_shared_bml_archive, 1);
-    view_range = 500.0f;
-    model_radius = model->chunk_model->r;
-    actorFlags = (s32) (actorFlags | 0x40000000);
-    bob_speed = (f32) FUSED_MUL_ADD(0.1f, (f32) set_params[0], 1.0f);
-    bob_angle_step = (s32) (DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_speed)));
-    bob_angle = (s32) (DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32) rand())));
-    bob_amplitude = (f32) FUSED_MUL_ADD(0.1f, (f32) set_params[1], 0.5f);
-    bob_offset = (f32) (bob_amplitude * sin_table_lookup(bob_angle));
-    spin_angle = 0;
-}
-#pragma fp_contract reset
-

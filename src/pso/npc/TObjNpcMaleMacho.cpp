@@ -6,16 +6,26 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TMainTask.h"
 
-
 const char *bm_n_emm_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_emm_i_body_model_names[2] = { "n_emm_i_body.nj", NULL };
 BmlResourceDescriptor bm_n_emm_i_body_resource_descriptor = { "bm_n_emm_i_body.bml", bm_n_emm_i_body_model_names, bm_n_emm_i_body_motion_names, 1, 0 };
 const char *TObjNpcMaleMacho::name = "TObjNpcMaleMacho";
 BmlResource *TObjNpcMaleMacho::static_model_resource;
 
-void *TObjNpcMaleMacho::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcMaleMacho(control, set_data);
+TObjNpcMaleMacho::TObjNpcMaleMacho(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
+    this->m_name = name;
+    this->apply_set_data(set_data);
+    init_position_vectors();
+    this->model = static_model_resource->models->model;
+    this->texlist = static_model_resource->models->texlist;
+    this->setup_common();
+}
+
+TObjNpcMaleMacho::~TObjNpcMaleMacho() {}
+
+void TObjNpcMaleMacho::load_static_resource() {
+    BmlResource *resource = new BmlResource(1, &bm_n_emm_i_body_resource_descriptor, 0, 0, NULL);
+    static_model_resource = resource;
 }
 
 void TObjNpcMaleMacho::close_dialog_window() {
@@ -25,18 +35,7 @@ void TObjNpcMaleMacho::close_dialog_window() {
     }
 }
 
-void TObjNpcMaleMacho::load_static_resource() {
-    BmlResource *resource = new BmlResource(1, &bm_n_emm_i_body_resource_descriptor, 0, 0, NULL);
-    static_model_resource = resource;
-}
-
-TObjNpcMaleMacho::~TObjNpcMaleMacho() {}
-
-TObjNpcMaleMacho::TObjNpcMaleMacho(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
-    this->m_name = name;
-    this->apply_set_data(set_data);
-    init_position_vectors();
-    this->model = static_model_resource->models->model;
-    this->texlist = static_model_resource->models->texlist;
-    this->setup_common();
+void *TObjNpcMaleMacho::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcMaleMacho(control, set_data);
 }

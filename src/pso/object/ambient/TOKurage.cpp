@@ -33,52 +33,69 @@ BmlResourceDescriptor bm_fs_obj_kurage_resource_descriptor = {
 const char *kurage_class_name = "TOKurage";
 BmlResource *kurage_bml_resource;
 
-// Tilts the body toward this frame's movement (x by the z step, z by the
-// x step), at most 0x40 a frame.
-void TOKurage::update_tilt() {
-    s32 old_rotation[3];
-    copy_xyz(old_rotation, &rotation);
-    rotation.x = (s32)(6000.0f * (position.z - prev_position.z));
-    rotation.z = (s32)(-6000.0f * (position.x - prev_position.x));
-    rotation.x = approach_angle_limited(old_rotation[0], rotation.x, 0x40);
-    rotation.z = approach_angle_limited(old_rotation[2], rotation.z, 0x40);
+TOKurage::TOKurage(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = kurage_class_name;
+    apply_object_set_data(set_data);
+    model = get_bml_model(kurage_bml_resource, 0);
+    texlist = get_bml_texlist(kurage_bml_resource, 0);
+    motion = get_bml_motion(kurage_bml_resource, 0);
+    motion2 = get_bml_motion(kurage_bml_resource, 1);
+    animation_step = 0.5f;
+    animation_end_frame = (f32)motion->nbFrame - 1.0f;
+    view_range = 500.0f;
+    model_radius = 100.0f;
+    init();
 }
 
-void TOKurage::check_player_distance() {
-    if ((xyz_distance(&home, &position) > scale.y) && (state != 4)) {
-        state = 3;
+TOKurage::~TOKurage() {}
+
+void TOKurage::load_static_resource() {
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_kurage_resource_descriptor, 0, 0, NULL);
+    kurage_bml_resource = resource;
+}
+
+void TOKurage::destroy_static_instance() {
+    if (kurage_bml_resource != NULL) {
+        delete kurage_bml_resource;
+        kurage_bml_resource = NULL;
     }
 }
 
-void TOKurage::update_state() {
-    if (is_any_player_within_radius_xz(scale.x * scale.x) == 1) {
-        state = 4;
-    }
+void *TOKurage::create(ObjectSetData *set_data) {
+    return new TOKurage(tl_05, set_data);
 }
 
-void TOKurage::debug_print_ranges() {
-    if (is_current_room(this) == 1) {
-        debug_printf_at(0x13001C, "VANISH_RENGE");
-        debug_printf_at(0x13001D, "MOVE_RENGE");
-        debug_printf_at(0x13001E, "REBIRTH_RENGE");
+void TOKurage::render() {
+    if (update_object_view_visibility(view_range, model_radius) != 0) {
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_zyx(NULL, rotation.x, rotation.y, rotation.z);
+        set_texture_list(texlist);
+        switch (state) {
+        case 4:
+            saved_model_render_flags = model_render_flags;
+            model_render_flags |= 0x10;
+            if (color.a < 0.0f) {
+                state = 3;
+            } else {
+                color.a -= 0.01f;
+            }
+            break;
+        default:
+            if (!is_any_player_within_radius_xz(scale.z * scale.z) &&
+                color.a < 0.0f) {
+                color.a = 1.0f;
+            }
+            saved_model_render_flags = model_render_flags;
+            model_render_flags |= 0x10;
+            break;
+        }
+        set_constant_material(&color);
+        draw_chunk_model_with_shape_motion(model, motion, (NJS_MOTION *)motion2, (f32)animation_frame);
+        set_constant_material(&chunk_material_color_half_alpha_f32);
+        model_render_flags = saved_model_render_flags;
+        pop_matrix();
     }
-}
-
-void TOKurage::init() {
-    VecCopy(&bob_base, &position);
-    VecCopy(&home, &position);
-    velocity.x = 0.0f;
-    velocity.y = 0.0f;
-    velocity.z = 0.0f;
-    lift = 0.0f;
-    state = 0;
-    rising = 0;
-    timer = 30;
-    bob_phase = 0;
-    color.a = 1.0f;
-    color.r = 1.0f;
-    color.g = 1.0f;
-    color.b = 1.0f;
 }
 
 #pragma fp_contract on
@@ -272,68 +289,50 @@ void TOKurage::run_task() {
 }
 #pragma fp_contract reset
 
-void TOKurage::render() {
-    if (update_object_view_visibility(view_range, model_radius) != 0) {
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_zyx(NULL, rotation.x, rotation.y, rotation.z);
-        set_texture_list(texlist);
-        switch (state) {
-        case 4:
-            saved_model_render_flags = model_render_flags;
-            model_render_flags |= 0x10;
-            if (color.a < 0.0f) {
-                state = 3;
-            } else {
-                color.a -= 0.01f;
-            }
-            break;
-        default:
-            if (!is_any_player_within_radius_xz(scale.z * scale.z) &&
-                color.a < 0.0f) {
-                color.a = 1.0f;
-            }
-            saved_model_render_flags = model_render_flags;
-            model_render_flags |= 0x10;
-            break;
-        }
-        set_constant_material(&color);
-        draw_chunk_model_with_shape_motion(model, motion, (NJS_MOTION *)motion2, (f32)animation_frame);
-        set_constant_material(&chunk_material_color_half_alpha_f32);
-        model_render_flags = saved_model_render_flags;
-        pop_matrix();
+void TOKurage::init() {
+    VecCopy(&bob_base, &position);
+    VecCopy(&home, &position);
+    velocity.x = 0.0f;
+    velocity.y = 0.0f;
+    velocity.z = 0.0f;
+    lift = 0.0f;
+    state = 0;
+    rising = 0;
+    timer = 30;
+    bob_phase = 0;
+    color.a = 1.0f;
+    color.r = 1.0f;
+    color.g = 1.0f;
+    color.b = 1.0f;
+}
+
+void TOKurage::debug_print_ranges() {
+    if (is_current_room(this) == 1) {
+        debug_printf_at(0x13001C, "VANISH_RENGE");
+        debug_printf_at(0x13001D, "MOVE_RENGE");
+        debug_printf_at(0x13001E, "REBIRTH_RENGE");
     }
 }
 
-
-void *TOKurage::create(ObjectSetData *set_data) {
-    return new TOKurage(tl_05, set_data);
-}
-
-void TOKurage::destroy_static_instance() {
-    if (kurage_bml_resource != NULL) {
-        delete kurage_bml_resource;
-        kurage_bml_resource = NULL;
+void TOKurage::update_state() {
+    if (is_any_player_within_radius_xz(scale.x * scale.x) == 1) {
+        state = 4;
     }
 }
 
-void TOKurage::load_static_resource() {
-    BmlResource *resource = new BmlResource(1, &bm_fs_obj_kurage_resource_descriptor, 0, 0, NULL);
-    kurage_bml_resource = resource;
+void TOKurage::check_player_distance() {
+    if ((xyz_distance(&home, &position) > scale.y) && (state != 4)) {
+        state = 3;
+    }
 }
 
-TOKurage::~TOKurage() {}
-
-TOKurage::TOKurage(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = kurage_class_name;
-    apply_object_set_data(set_data);
-    model = get_bml_model(kurage_bml_resource, 0);
-    texlist = get_bml_texlist(kurage_bml_resource, 0);
-    motion = get_bml_motion(kurage_bml_resource, 0);
-    motion2 = get_bml_motion(kurage_bml_resource, 1);
-    animation_step = 0.5f;
-    animation_end_frame = (f32)motion->nbFrame - 1.0f;
-    view_range = 500.0f;
-    model_radius = 100.0f;
-    init();
+// Tilts the body toward this frame's movement (x by the z step, z by the
+// x step), at most 0x40 a frame.
+void TOKurage::update_tilt() {
+    s32 old_rotation[3];
+    copy_xyz(old_rotation, &rotation);
+    rotation.x = (s32)(6000.0f * (position.z - prev_position.z));
+    rotation.z = (s32)(-6000.0f * (position.x - prev_position.x));
+    rotation.x = approach_angle_limited(old_rotation[0], rotation.x, 0x40);
+    rotation.z = approach_angle_limited(old_rotation[2], rotation.z, 0x40);
 }

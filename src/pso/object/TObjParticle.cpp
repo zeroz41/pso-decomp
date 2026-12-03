@@ -13,40 +13,11 @@ extern const char particle_class_name_string[] = "TObjParticle";
 const char *obj_particle_class_name = particle_class_name_string;
 }
 
-void TObjParticle::render() {
-    if (all_parents_unqueued_for_destruction()) {
-        if (emitter == NULL) {
-            return;
-        }
+void *TObjParticle::create(ObjectSetData *set_data) {
+    if (is_split_screen()) {
+        return NULL;
     }
-}
-
-void TObjParticle::run_task() {
-    f32 distance_limit;
-    if (((get_current_floor_area() == AREA_DARK_FALZ) || (set_params[0] == 1)) && (set_params[2] != 1)) {
-        distance_limit = 2250000.0f;
-    } else {
-        distance_limit = 160000.0f;
-    }
-    if ((set_params[2] == 1) && (set_params[0] == 1)) {
-        distance_limit = 100000000.0f;
-    }
-    if (xyz_distance_squared(&position, (const Vec *)&camera_ctrl_instance->pos.x) > distance_limit) {
-        queue_destruction();
-        return;
-    }
-    if (emitter != NULL) {
-        emitter->set_position(&position);
-        emitter->set_direction(&rotation);
-    }
-}
-
-TObjParticle::~TObjParticle() {
-    if (emitter != NULL) {
-        emitter->queue_destruction();
-        emitter = NULL;
-    }
-    mask_object_set_row_flags(-3);
+    return new TObjParticle(tl_05, set_data);
 }
 
 TObjParticle::TObjParticle(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
@@ -112,9 +83,38 @@ TObjParticle::TObjParticle(TObject *parent, ObjectSetData *set_data) : TObjBase(
     disallow_rendering();
 }
 
-void *TObjParticle::create(ObjectSetData *set_data) {
-    if (is_split_screen()) {
-        return NULL;
+TObjParticle::~TObjParticle() {
+    if (emitter != NULL) {
+        emitter->queue_destruction();
+        emitter = NULL;
     }
-    return new TObjParticle(tl_05, set_data);
+    mask_object_set_row_flags(-3);
+}
+
+void TObjParticle::run_task() {
+    f32 distance_limit;
+    if (((get_current_floor_area() == AREA_DARK_FALZ) || (set_params[0] == 1)) && (set_params[2] != 1)) {
+        distance_limit = 2250000.0f;
+    } else {
+        distance_limit = 160000.0f;
+    }
+    if ((set_params[2] == 1) && (set_params[0] == 1)) {
+        distance_limit = 100000000.0f;
+    }
+    if (xyz_distance_squared(&position, (const Vec *)&camera_ctrl_instance->pos.x) > distance_limit) {
+        queue_destruction();
+        return;
+    }
+    if (emitter != NULL) {
+        emitter->set_position(&position);
+        emitter->set_direction(&rotation);
+    }
+}
+
+void TObjParticle::render() {
+    if (all_parents_unqueued_for_destruction()) {
+        if (emitter == NULL) {
+            return;
+        }
+    }
 }

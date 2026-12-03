@@ -29,7 +29,6 @@ extern const char *fe_obj_baiku_model_names[3];
 extern BmlResourceDescriptor motorcycle_resource_descriptor;
 extern const char *fe_obj_baiku_motion_names[1];
 
-
 BmlResource *motorcycle_bml_resource;
 NJS_TEXLIST *motorcycle_texture_list;
 extern const s32 motorcycle_model_ids[];
@@ -46,25 +45,48 @@ const s32 motorcycle_model_ids[2] = { 1, 0 };
 __declspec(section ".sdata") const char *fe_obj_baiku_motion_names[1] = { NULL };
 const char *motorcycle_class_name = "TMotorcycle";
 
-
-
-// The override of TObjBase::update_object_view_visibility (vtable slot +0x28): visible inside `radius` of the camera.
-s32 TMotorcycle::update_object_view_visibility(f32 depth, f32 radius) {
-    if (xz_distance_squared(&camera_ctrl_instance->pos, &position) < (radius * radius)) {
-        return 1;
-    }
-    return TObjBase::update_object_view_visibility(depth, radius);
-}
-
-void TMotorcycle::debug_draw_label() {
-    TObjMesBase::debug_draw_label();
+TMotorcycle::TMotorcycle(TObject *parent, ObjectSetData *placement) : TObjMesBase(parent, placement) {
+    m_name = motorcycle_class_name;
     model_index = (s32)fabs_float(scale.x);
     model_index = model_index % 2;
     model_index = motorcycle_model_ids[model_index];
-    set_debug_text_color(0xFF00FF);
-    debug_printf_at(0x13001C, "<- MODEL SELECT");
-    set_debug_text_color(0xF0F0F0FF);
+    init_collision_body_parts(this, motorcycle_collision_parts, 1);
+    actorFlags |= 0x40000000;
+    register_object_by_id();
 }
+
+TMotorcycle::~TMotorcycle() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TMotorcycle::load_resources() {
+    BmlResource *storage = new BmlResource(5, &motorcycle_resource_descriptor, 0, 0, NULL);
+    motorcycle_bml_resource = storage;
+    motorcycle_texture_list = LoadPvmFileTls("obj_motorcycle.GVM");
+    TObjNpcEnemy::register_ginja(0x3C, get_bml_model(motorcycle_bml_resource, 0),
+                           motorcycle_texture_list, 16.0f, 0.0f);
+    TObjNpcEnemy::register_ginja(0x3D, get_bml_model(motorcycle_bml_resource, 1),
+                           motorcycle_texture_list, 16.0f, 0.0f);
+}
+
+void TMotorcycle::free_statics() {
+    if (motorcycle_texture_list != NULL) {
+        release_texture_list(motorcycle_texture_list);
+        safe_free(motorcycle_texture_list);
+        motorcycle_texture_list = NULL;
+    }
+    if (motorcycle_bml_resource != NULL) {
+        delete motorcycle_bml_resource;
+        motorcycle_bml_resource = NULL;
+    }
+}
+
+void *create_stage_motorcycle(ObjectSetData *placement) {
+    return new TMotorcycle(static_cast<TObject *>(tl_05), placement);
+}
+
+void TMotorcycle::update_idle() {  }
 
 void TMotorcycle::render() {
     if ((TMainTask::get_render_pass() != 1) && (update_object_view_visibility(400.0f, 50.0f) != 0)) {
@@ -81,45 +103,20 @@ void TMotorcycle::render() {
     }
 }
 
-void TMotorcycle::update_idle() {  }
-
-
-void *create_stage_motorcycle(ObjectSetData *placement) {
-    return new TMotorcycle(static_cast<TObject *>(tl_05), placement);
-}
-
-void TMotorcycle::free_statics() {
-    if (motorcycle_texture_list != NULL) {
-        release_texture_list(motorcycle_texture_list);
-        safe_free(motorcycle_texture_list);
-        motorcycle_texture_list = NULL;
-    }
-    if (motorcycle_bml_resource != NULL) {
-        delete motorcycle_bml_resource;
-        motorcycle_bml_resource = NULL;
-    }
-}
-
-void TMotorcycle::load_resources() {
-    BmlResource *storage = new BmlResource(5, &motorcycle_resource_descriptor, 0, 0, NULL);
-    motorcycle_bml_resource = storage;
-    motorcycle_texture_list = LoadPvmFileTls("obj_motorcycle.GVM");
-    TObjNpcEnemy::register_ginja(0x3C, get_bml_model(motorcycle_bml_resource, 0),
-                           motorcycle_texture_list, 16.0f, 0.0f);
-    TObjNpcEnemy::register_ginja(0x3D, get_bml_model(motorcycle_bml_resource, 1),
-                           motorcycle_texture_list, 16.0f, 0.0f);
-}
-
-TMotorcycle::~TMotorcycle() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-TMotorcycle::TMotorcycle(TObject *parent, ObjectSetData *placement) : TObjMesBase(parent, placement) {
-    m_name = motorcycle_class_name;
+void TMotorcycle::debug_draw_label() {
+    TObjMesBase::debug_draw_label();
     model_index = (s32)fabs_float(scale.x);
     model_index = model_index % 2;
     model_index = motorcycle_model_ids[model_index];
-    init_collision_body_parts(this, motorcycle_collision_parts, 1);
-    actorFlags |= 0x40000000;
-    register_object_by_id();
+    set_debug_text_color(0xFF00FF);
+    debug_printf_at(0x13001C, "<- MODEL SELECT");
+    set_debug_text_color(0xF0F0F0FF);
+}
+
+// The override of TObjBase::update_object_view_visibility (vtable slot +0x28): visible inside `radius` of the camera.
+s32 TMotorcycle::update_object_view_visibility(f32 depth, f32 radius) {
+    if (xz_distance_squared(&camera_ctrl_instance->pos, &position) < (radius * radius)) {
+        return 1;
+    }
+    return TObjBase::update_object_view_visibility(depth, radius);
 }

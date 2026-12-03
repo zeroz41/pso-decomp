@@ -34,20 +34,23 @@ s32 TObjSeabedSuisoBrakable::texture_entries[5];
 NJS_OBJECT *TObjSeabedSuisoBrakable::model12_nodes[3];
 NJS_OBJECT *TObjSeabedSuisoBrakable::model13_nodes[3];
 
-void TObjSeabedSuisoBrakable::free_static_resources() {
-    if (texture_list != NULL) {
-        release_texture_list(texture_list);
-        safe_free(texture_list);
-        texture_list = NULL;
-    }
-    if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
-        bml_resource = NULL;
-    }
+void TObjSeabedSuisoBrakable::run_demo_task() {}
+
+NJS_OBJECT *TObjSeabedSuisoBrakable::get_model13_node(int index) {
+    return model13_nodes[index];
+}
+
+NJS_OBJECT *TObjSeabedSuisoBrakable::get_model12_node(int index) {
+    return model12_nodes[index];
+}
+
+s32 TObjSeabedSuisoBrakable::get_texture_entry(int index) {
+    return texture_entries[index];
 }
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjSeabedSuisoBrakable::load_resources() {
     s32 i;
     void *loaded;
@@ -96,16 +99,14 @@ void TObjSeabedSuisoBrakable::load_resources() {
 }
 #pragma pop
 
-s32 TObjSeabedSuisoBrakable::get_texture_entry(int index) {
-    return texture_entries[index];
+void TObjSeabedSuisoBrakable::free_static_resources() {
+    if (texture_list != NULL) {
+        release_texture_list(texture_list);
+        safe_free(texture_list);
+        texture_list = NULL;
+    }
+    if (bml_resource != NULL) {
+        delete (BmlResource *)bml_resource;
+        bml_resource = NULL;
+    }
 }
-
-NJS_OBJECT *TObjSeabedSuisoBrakable::get_model12_node(int index) {
-    return model12_nodes[index];
-}
-
-NJS_OBJECT *TObjSeabedSuisoBrakable::get_model13_node(int index) {
-    return model13_nodes[index];
-}
-
-void TObjSeabedSuisoBrakable::run_demo_task() {}

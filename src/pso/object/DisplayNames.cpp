@@ -6,7 +6,6 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/map/FloorArea.h"
 
-
 // Section ID names, indexed by a character's section id (TObjCMName, TAdPlyStatusGC).
 const char *luker_stat_entry_ptr_table[] = {
     "VIRIDIA", "GREENILL", "SKYLY", "BLUEFULL", "PURPLENUM", "PINKAL",
@@ -20,15 +19,6 @@ const s32 floor_destination_text_id_table[AREA_COUNT] = {
     0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F, 0x20, 0x21,
 };
 
-const char *get_floor_destination_name(u32 area) {
-    // On Ultimate the Dragon's floor is named like Dark Falz's: "????".
-    if ((area == AREA_DRAGON) && (game_difficulty_selection >= 3)) {
-        area = AREA_DARK_FALZ;
-    }
-    return get_localized_text_entry(9, floor_destination_text_id_table[area]);
-}
-
-const char *get_section_id_name(int section_id) { return luker_stat_entry_ptr_table[section_id]; }
 const char *enemy_name_for_rt_index(s32 rt_index) {
     s32 index;
     index = rt_index;
@@ -42,4 +32,14 @@ const char *enemy_name_for_rt_index(s32 rt_index) {
         return text_language_group_table[3][index];
     }
     return text_language_group_table[2][index];
+}
+
+const char *get_section_id_name(int section_id) { return luker_stat_entry_ptr_table[section_id]; }
+
+const char *get_floor_destination_name(u32 area) {
+    // On Ultimate the Dragon's floor is named like Dark Falz's: "????".
+    if ((area == AREA_DRAGON) && (game_difficulty_selection >= 3)) {
+        area = AREA_DARK_FALZ;
+    }
+    return get_localized_text_entry(9, floor_destination_text_id_table[area]);
 }

@@ -17,6 +17,33 @@ BmlResourceDescriptor aircon_cave01_shared_resource_desc = {
 const char *TOAirconCave01_class_name = "TOAirconCave01";
 BmlResource *aircon_cave01_model_archive;
 
+TOAirconCave01::TOAirconCave01(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = TOAirconCave01_class_name;
+    apply_object_set_data(set_data);
+    model = aircon_cave01_model_archive->models[0].model;
+    texlist = aircon_cave01_model_archive->models[0].texlist;
+    view_range = 500.0f;
+    model_radius = 40.0f;
+}
+
+TOAirconCave01::~TOAirconCave01() {}
+
+void TOAirconCave01::load_shared_resource() {
+    BmlResource *resource = new BmlResource(1, &aircon_cave01_shared_resource_desc, 0, 0, NULL);
+    aircon_cave01_model_archive = resource;
+}
+
+void TOAirconCave01::release_static_resource() {
+    if (aircon_cave01_model_archive != NULL) {
+        delete aircon_cave01_model_archive;
+        aircon_cave01_model_archive = NULL;
+    }
+}
+
+void *TOAirconCave01::create(ObjectSetData *set_data) {
+    return new TOAirconCave01(tl_05, set_data);
+}
+
 void TOAirconCave01::render() {
     NJS_OBJECT *object = (NJS_OBJECT *)aircon_cave01_model_archive->models[0].model;
     if (update_object_view_visibility(view_range, model_radius) != 0) {
@@ -28,31 +55,4 @@ void TOAirconCave01::render() {
         draw_ginja_model(object->model);
         pop_matrix();
     }
-}
-
-void *TOAirconCave01::create(ObjectSetData *set_data) {
-    return new TOAirconCave01(tl_05, set_data);
-}
-
-void TOAirconCave01::release_static_resource() {
-    if (aircon_cave01_model_archive != NULL) {
-        delete aircon_cave01_model_archive;
-        aircon_cave01_model_archive = NULL;
-    }
-}
-
-void TOAirconCave01::load_shared_resource() {
-    BmlResource *resource = new BmlResource(1, &aircon_cave01_shared_resource_desc, 0, 0, NULL);
-    aircon_cave01_model_archive = resource;
-}
-
-TOAirconCave01::~TOAirconCave01() {}
-
-TOAirconCave01::TOAirconCave01(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = TOAirconCave01_class_name;
-    apply_object_set_data(set_data);
-    model = aircon_cave01_model_archive->models[0].model;
-    texlist = aircon_cave01_model_archive->models[0].texlist;
-    view_range = 500.0f;
-    model_radius = 40.0f;
 }

@@ -13,25 +13,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-void *TObjNpcKenkyu2::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcKenkyu2(control, set_data);
-}
-
 extern const char *bm_npc_kenkyu2_motion_names[1];
-
-void TObjNpcKenkyu2::free_static_model() {
-    if (shared_model_resource != NULL) {
-        delete shared_model_resource;
-        shared_model_resource = NULL;
-    }
-}
-
-void TObjNpcKenkyu2::load_shared_resource() {
-    shared_model_resource = new BmlResource(1, &resource_descriptor, 0, 0, NULL);
-}
-
-TObjNpcKenkyu2::~TObjNpcKenkyu2() {}
 
 TObjNpcKenkyu2::TObjNpcKenkyu2(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
     this->m_name = name;
@@ -40,6 +22,24 @@ TObjNpcKenkyu2::TObjNpcKenkyu2(TObject *parent, EnemyPlacement *set_data) : TObj
     model = get_bml_model(shared_model_resource, 0);
     texlist = get_bml_texlist(shared_model_resource, 0);
     this->setup_common();
+}
+
+TObjNpcKenkyu2::~TObjNpcKenkyu2() {}
+
+void TObjNpcKenkyu2::load_shared_resource() {
+    shared_model_resource = new BmlResource(1, &resource_descriptor, 0, 0, NULL);
+}
+
+void TObjNpcKenkyu2::free_static_model() {
+    if (shared_model_resource != NULL) {
+        delete shared_model_resource;
+        shared_model_resource = NULL;
+    }
+}
+
+void *TObjNpcKenkyu2::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcKenkyu2(control, set_data);
 }
 
 __declspec(section ".data") const char *bm_npc_kenkyu2_model_names[2] = { "kenkyu2_body.nj", NULL };

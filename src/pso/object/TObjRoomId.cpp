@@ -21,42 +21,49 @@
 #include <ginja/gjSystem.h>
 #include "pso/object/base/EntityId.h"
 
-
 // The class name, then the direction run_task rotates by the object's yaw into normal, the plane
 // normal its vec3_dot side test uses (room_id_base_normal is an inferred name).
 const char *room_id_name = "TObjRoomId";
 static const Vec room_id_base_normal = {0.0f, 0.0f, -1.0f};
 
-
-s32 TObjRoomId::is_player_in_range(u16 id, f32 range_squared) {
-    TObjPlayer *p = get_player_by_client_id(id);
-    if (p == 0) {
-        return 0;
-    }
-    return horizontal_distance_squared(&p->position, &position) < range_squared;
-}
-
 // The trigger sphere is scale.x * 10 around the object; normal is the facing
 // run_task turns by the yaw (set param 5).
-void TObjRoomId::render() {
-    if (check_demo_mode()) {
-        NJS_ARGB c1 = { 0.5f, 1.0f, 1.0f, 0.0f };
-        NJS_ARGB c2 = { 0.5f, 0.0f, 1.0f, 1.0f };
-        Vec end;
-        debug_draw_sphere(&position, &c2, 2.0f * (10.0f * scale.x));
-        debug_draw_uniform_scaled(&position, &c1, 10.0f * scale.x);
-        end.x = __fmadds(10.0f, normal.x, position.x);
-        end.y = __fmadds(10.0f, normal.y, position.y);
-        end.z = __fmadds(10.0f, normal.z, position.z);
-        debug_draw_line(&position, &end, 0xFFFF0000, 0xFFFF0000);
-        debug_draw_sphere(&end, &c2, 2.0f);
-        draw_debug_line(19, 28, "<- SCL_TAMA");
-        draw_debug_line(19, 29, "<- + NUMBER");
-        draw_debug_line(19, 30, "<- - NUMBER");
-        draw_debug_line(19, 34, "<- - 10000 : BLOCK ID ");
-    }
-}
 void set_player_room_control_flag(TObjPlayer *player);
+
+s32 TObjPlayer::is_local_or_split_screen() {
+    if (is_split_screen()) {
+        return (u8)(1U);
+    }
+    return (u8)((u8) (this->entity_id == local_client_id));
+}
+
+u16 get_entity_id_kind(u16 entity_id) {
+    u16 r;
+    if (entity_id == NO_ENTITY_ID) {
+        r = NO_ENTITY_ID;
+    } else {
+        r = entity_id & 0x5000;
+    }
+    return r;
+}
+
+void set_player_room_control_flag(TObjPlayer *player) {
+    player->set_state_flags(0x02000000);
+}
+
+void *TObjRoomId::create(ObjectSetData *set_data) {
+    return new TObjRoomId(tl_05, set_data);
+}
+
+TObjRoomId::TObjRoomId(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    m_name = room_id_name;
+    apply_object_set_data(set_data);
+    normal.x = 0.0f;
+    normal.y = 0.0f;
+    normal.z = 0.0f;
+}
+
+TObjRoomId::~TObjRoomId() {}
 
 void TObjRoomId::run_task() {
     Vec v = room_id_base_normal;
@@ -112,39 +119,30 @@ void TObjRoomId::run_task() {
     }
 }
 
-TObjRoomId::~TObjRoomId() {}
 
-
-TObjRoomId::TObjRoomId(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    m_name = room_id_name;
-    apply_object_set_data(set_data);
-    normal.x = 0.0f;
-    normal.y = 0.0f;
-    normal.z = 0.0f;
-}
-
-void *TObjRoomId::create(ObjectSetData *set_data) {
-    return new TObjRoomId(tl_05, set_data);
-}
-
-void set_player_room_control_flag(TObjPlayer *player) {
-    player->set_state_flags(0x02000000);
-}
-
-
-u16 get_entity_id_kind(u16 entity_id) {
-    u16 r;
-    if (entity_id == NO_ENTITY_ID) {
-        r = NO_ENTITY_ID;
-    } else {
-        r = entity_id & 0x5000;
+void TObjRoomId::render() {
+    if (check_demo_mode()) {
+        NJS_ARGB c1 = { 0.5f, 1.0f, 1.0f, 0.0f };
+        NJS_ARGB c2 = { 0.5f, 0.0f, 1.0f, 1.0f };
+        Vec end;
+        debug_draw_sphere(&position, &c2, 2.0f * (10.0f * scale.x));
+        debug_draw_uniform_scaled(&position, &c1, 10.0f * scale.x);
+        end.x = __fmadds(10.0f, normal.x, position.x);
+        end.y = __fmadds(10.0f, normal.y, position.y);
+        end.z = __fmadds(10.0f, normal.z, position.z);
+        debug_draw_line(&position, &end, 0xFFFF0000, 0xFFFF0000);
+        debug_draw_sphere(&end, &c2, 2.0f);
+        draw_debug_line(19, 28, "<- SCL_TAMA");
+        draw_debug_line(19, 29, "<- + NUMBER");
+        draw_debug_line(19, 30, "<- - NUMBER");
+        draw_debug_line(19, 34, "<- - 10000 : BLOCK ID ");
     }
-    return r;
 }
 
-s32 TObjPlayer::is_local_or_split_screen() {
-    if (is_split_screen()) {
-        return (u8)(1U);
+s32 TObjRoomId::is_player_in_range(u16 id, f32 range_squared) {
+    TObjPlayer *p = get_player_by_client_id(id);
+    if (p == 0) {
+        return 0;
     }
-    return (u8)((u8) (this->entity_id == local_client_id));
+    return horizontal_distance_squared(&p->position, &position) < range_squared;
 }

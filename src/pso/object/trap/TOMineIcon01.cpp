@@ -14,21 +14,10 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 
-
 const char *mine_icon01_name = "TOMineIcon01";
 
-void TOMineIcon01::vfunc_84() {  }
-
-void *TOMineIcon01::create(ObjectSetData *set_data) {
-    return new TOMineIcon01(tl_05, set_data);
-}
-
-TOMineIcon01::~TOMineIcon01() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
 #pragma fp_contract on
+
 TOMineIcon01::TOMineIcon01(TObject *parent, ObjectSetData *set_data) : TOMine(parent) {
     m_name = mine_icon01_name;
     apply_object_set_data(set_data);
@@ -65,3 +54,14 @@ TOMineIcon01::TOMineIcon01(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     register_object_by_id();
 }
 #pragma fp_contract reset
+
+TOMineIcon01::~TOMineIcon01() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void *TOMineIcon01::create(ObjectSetData *set_data) {
+    return new TOMineIcon01(tl_05, set_data);
+}
+
+void TOMineIcon01::vfunc_84() {  }

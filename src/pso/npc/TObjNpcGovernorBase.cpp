@@ -17,7 +17,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-
 __declspec(section ".data") const char *bm_n_soutoku_i_body_model_names[2] = {"n_soutoku_i_body.nj", NULL};
 const char *bm_n_soutoku_i_body_motion_names[] = {NULL};
 BmlResourceDescriptor bm_n_soutoku_i_body_resource_descriptor = {
@@ -25,24 +24,6 @@ BmlResourceDescriptor bm_n_soutoku_i_body_resource_descriptor = {
 };
 const char *TObjNpcGovernorBase::name = "TObjNpcGovernorBase";
 BmlResource *TObjNpcGovernorBase::shared_resource;
-
-void *TObjNpcGovernorBase::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcGovernorBase(control, set_data);
-}
-
-void TObjNpcGovernorBase::free_shared_data() {
-    if (shared_resource != NULL) {
-        delete shared_resource;
-        shared_resource = NULL;
-    }
-}
-
-void TObjNpcGovernorBase::load_shared_resource() {
-    shared_resource = new BmlResource(1, &bm_n_soutoku_i_body_resource_descriptor, 0, 0, NULL);
-}
-
-TObjNpcGovernorBase::~TObjNpcGovernorBase() {}
 
 TObjNpcGovernorBase::TObjNpcGovernorBase(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
     m_name = name;
@@ -53,3 +34,20 @@ TObjNpcGovernorBase::TObjNpcGovernorBase(TObject *parent, EnemyPlacement *set_da
     this->setup_common();
 }
 
+TObjNpcGovernorBase::~TObjNpcGovernorBase() {}
+
+void TObjNpcGovernorBase::load_shared_resource() {
+    shared_resource = new BmlResource(1, &bm_n_soutoku_i_body_resource_descriptor, 0, 0, NULL);
+}
+
+void TObjNpcGovernorBase::free_shared_data() {
+    if (shared_resource != NULL) {
+        delete shared_resource;
+        shared_resource = NULL;
+    }
+}
+
+void *TObjNpcGovernorBase::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcGovernorBase(control, set_data);
+}

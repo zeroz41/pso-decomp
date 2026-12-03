@@ -83,10 +83,323 @@ CollisionBody ovs2wall01_collision_parts[7] = {
 
 BmlResource *vs2_wall01_bml_resource;
 
+extern "C" void vs2_wall_run_task_stub(void *);
 
-extern "C" {
+WallHitPacket *WallHitPacket::init() {
+    init_collision_subcommand_header(this);
+    update_reason = 0;
+    remaining_hits = 0;
+    header.subcommand = 0x86;
+    header.size = 4;
+    return this;
+}
 
-void vs2_wall_run_task_stub(void *) {  }
+void WallHitPacket::send() {
+    byteswap();
+    send_subcommand(this);
+}
+
+void WallHitPacket::byteswap() {
+    G_UpdateObjectState_6x0B::bswap();
+    bswap_16(&update_reason);
+    bswap_16(&remaining_hits);
+}
+
+s32 TOVS2Wall01::remaining_hits() { return (s32)hits_left; }
+void TOVS2Wall01::set_remaining_hits(s32 count) { hits_left = count; }
+void TOVS2Wall01::apply_knockback_from_attacker(TObjBase *, f32) {  }
+f32 TOVS2Wall01::receive_weapon_special_attack(TObjChara *attacker, CollisionBody *) { return take_hit(attacker); }
+f32 TOVS2Wall01::receive_direct_attack(TObjBase *attacker, DirectAttackPayload, CollisionBody *, s32, s32) { return take_hit(attacker); }
+f32 TOVS2Wall01::receive_physical_attack(TObjChara *attacker, f32) { return take_hit(attacker); }
+int TOVS2Wall01::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }
+s32 TOVS2Wall01::select_melee_contact_body(TObjChara *, f32) { return 1; }
+s32 TOVS2Wall01::roll_physical_accuracy(TObjChara *, s32, f32) { return 1; }
+s32 TOVS2Wall01::try_start_action(TObjChara *, s32, f32) { return 1; }
+
+TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TObjMapObject((TObject *)tl_05) {
+    m_name = vs2_class_name;
+    apply_object_set_data(set_data);
+    model = get_bml_model(vs2_wall01_bml_resource, index);
+    model_radius = 50.0f + model->chunk_model->r;
+    texlist = get_bml_texlist(vs2_wall01_bml_resource, index);
+    init_collision_body_parts(this, &ovs2wall01_collision_parts[index], 1);
+    register_object_by_id();
+    map_collision = TObjMapCsn::create(set_data);
+    visible = 1;
+}
+
+TOVS2::~TOVS2() {
+    if (map_collision != NULL) {
+        map_collision->queue_destruction();
+        map_collision = NULL;
+    }
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TOVS2Wall01::load_resources() {
+  BmlResource *resource;
+  resource = new BmlResource(1, &bm_o_vs2_resource_descriptor, 0, 0, NULL);
+  vs2_wall01_bml_resource = resource;
+  TObjNpcEnemy::register_ginja(0x3A, get_bml_model(vs2_wall01_bml_resource, 5),
+                        get_bml_texlist(resource, 5), 10.0f, 0.0f);
+}
+
+void TOVS2Wall01::release_model() {
+    if (vs2_wall01_bml_resource != NULL) {
+        delete vs2_wall01_bml_resource;
+        vs2_wall01_bml_resource = NULL;
+    }
+}
+
+void TOVS2::render() {
+    this->visible = this->update_object_view_visibility(this->view_range, this->model_radius);
+    if ((s32) this->visible == 1) {
+        push_matrix();
+        post_translate_matrix(&this->position.x);
+        rotate_matrix_y(0, this->rotation.y);
+        set_texture_list(this->texlist);
+        draw_ginja_object(this->model);
+        pop_matrix();
+    }
+}
+
+TOVS2Wreck01::TOVS2Wreck01(ObjectSetData *set_data) : TOVS2(set_data, 0) {
+    m_name = vs2_wreck01_class_name;
+}
+
+TOVS2Wreck01::~TOVS2Wreck01() {}
+
+void *TOVS2Wreck01::create(ObjectSetData *set_data) {
+    return new TOVS2Wreck01(set_data);
+}
+
+TOVS2Wreck02::TOVS2Wreck02(ObjectSetData *set_data) : TOVS2(set_data, 1) {
+    m_name = vs2_wreck02_class_name;
+}
+
+TOVS2Wreck02::~TOVS2Wreck02() {}
+
+void *TOVS2Wreck02::create(ObjectSetData *set_data) {
+    return new TOVS2Wreck02(set_data);
+}
+
+TOVS2Wreck03::TOVS2Wreck03(ObjectSetData *set_data) : TOVS2(set_data, 2) {
+    m_name = vs2_wreck03_class_name;
+}
+
+TOVS2Wreck03::~TOVS2Wreck03() {}
+
+void *TOVS2Wreck03::create(ObjectSetData *set_data) {
+    return new TOVS2Wreck03(set_data);
+}
+
+TOVS2Wreck04::TOVS2Wreck04(ObjectSetData *set_data) : TOVS2(set_data, 3) {
+    m_name = vs2_wreck04_class_name;
+}
+
+TOVS2Wreck04::~TOVS2Wreck04() {}
+
+void *TOVS2Wreck04::create(ObjectSetData *set_data) {
+    return new TOVS2Wreck04(set_data);
+}
+
+TOVS2Wreck05::TOVS2Wreck05(ObjectSetData *set_data) : TOVS2(set_data, 4) {
+    m_name = vs2_wreck05_class_name;
+}
+
+TOVS2Wreck05::~TOVS2Wreck05() {}
+
+void *TOVS2Wreck05::create(ObjectSetData *set_data) {
+    return new TOVS2Wreck05(set_data);
+}
+
+TOVS2Wreck06::TOVS2Wreck06(ObjectSetData *set_data) : TOVS2(set_data, 5) {
+    m_name = vs2_wreck06_class_name;
+}
+
+TOVS2Wreck06::~TOVS2Wreck06() {}
+
+void *TOVS2Wreck06::create(ObjectSetData *set_data) {
+    return new TOVS2Wreck06(set_data);
+}
+#pragma push
+#pragma opt_common_subs off
+
+TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) {
+    s32 initial_hits;
+    m_name = vs2_wall01_class_name;
+    apply_object_set_data(set_data);
+    calc_attach_pos();
+    set_actor_flags(0x60000000);
+    model = get_bml_model(vs2_wall01_bml_resource, 6);
+    texlist = get_bml_texlist(vs2_wall01_bml_resource, 6);
+    init_collision_body_parts(this, &ovs2wall01_collision_parts[6], 1);
+    set_indexed_flags(0, 0x08000000);
+    register_object_by_id();
+    mode = 0;
+    view_range = 800.0f;
+    model_radius = 50.0f + model->chunk_model->r;
+    initial_hits = set_params[0];
+    hits_left = initial_hits + 256;
+    fade.activate_and_dispatch();
+    in_view = 1;
+}
+#pragma pop
+
+TOVS2Wall01::~TOVS2Wall01() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void *TOVS2Wall01::create(ObjectSetData *set_data) {
+    return new TOVS2Wall01(set_data);
+}
+
+void TOVS2Wall01::render() {
+    s32 fading;
+    fade.update();
+    this->in_view = this->update_object_view_visibility(view_range, model_radius);
+    if ((s32) this->in_view == 1) {
+        if (is_split_screen_active() == 1) {
+            fading = 0;
+        } else {
+            fading = fade.updateFromCamera(&position);
+        }
+        if (fading != 0) {
+            saved_model_render_flags = model_render_flags;
+            saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+            saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+            fade.set_flags_and_apply_damage_color();
+        }
+        push_matrix();
+        post_translate_matrix(&this->position.x);
+        rotate_matrix_y(0, this->rotation.y);
+        set_texture_list(this->texlist);
+        draw_ginja_object(this->model);
+        pop_matrix();
+        if (fading != 0) {
+            fade.clear_flag_and_notify();
+            chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+            chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+            model_render_flags = saved_model_render_flags;
+        }
+    }
+}
+
+void TOVS2Wall01::run_task() {
+    if (check_demo_mode() == 1) {
+        vs2_wall_run_task_stub((u8 *)this);
+        return;
+    }
+    switch (this->mode) {
+    default:
+        this->mode = 0;
+    case 0:
+        interact_player_neg1();
+        return;
+    case 1:
+        release();
+        return;
+    }
+}
+void TOVS2Wall01::interact_player_neg1() { submit_cursor_candidate(this, -1); }
+void TOVS2Wall01::release() { set_flag8(); queue_destruction(); }
+
+f32 TOVS2Wall01::take_hit(TObjBase *attacker) {
+    TObjPlayer *player = NULL;
+
+    attacker->get_entity_id();
+    if (attacker->get_entity_id() < 4U) {
+        player = (TObjPlayer *)attacker;
+    }
+    if ((player != NULL) && (player->is_locally_controlled() == 1)) {
+        hits_left--;
+        if ((s32)hits_left <= 0) {
+            hits_left = 0;
+            save_and_send_state(1);
+        } else {
+            save_and_send_state(0);
+        }
+        spawn_particle_effect(&position, 464);
+        spawn_particle_effect(&position, 1);
+    }
+    return 0.0f;
+}
+
+void TOVS2Wall01::break_wall() {
+    s32 index;
+
+    clear_player_status_flag(0, 1);
+    index = 7;
+    do {
+        spawn_debris(index);
+        index += 1;
+    } while (index <= 15);
+    spawn_particle_effect(&position, 69);
+    spawn_particle_effect(&position, 70);
+    play_sound_effect(0x4004BC05, &position, 0, 0);
+}
+
+#pragma push
+#pragma inline_depth(1)
+#pragma auto_inline off
+#pragma dont_inline off
+
+// Throws the wall's debris chips (models 7-15 of bm_o_vs2.bml, one per call).
+void TOVS2Wall01::spawn_debris(s32 index) {
+    TObjChipParams params = vs2_wall_debris_desc;
+
+    params.pos.x = body_center.x;
+    params.pos.y = body_center.y;
+    params.pos.z = body_center.z;
+    params.floor_y = position.y;
+    params.model = get_bml_model(vs2_wall01_bml_resource, index);
+    params.textures = get_bml_texlist(vs2_wall01_bml_resource, index);
+    new TObjChip(tl_05, &params);
+}
+
+void TOVS2Wall01::apply_saved_state(QuestObjectEntry *state, s32 live) {
+    s32 mode;
+
+    if (state != NULL) {
+        this->mode = state->flags;
+    }
+    mode = this->mode;
+    if (mode != 1) {
+        if ((mode >= 1) || (mode < 0)) {
+            this->mode = 0;
+        }
+    } else {
+        this->hits_left = 0;
+        if (live != 0) {
+            break_wall();
+        }
+    }
+}
+
+#pragma pop
+
+void TOVS2Wall01::save_and_send_state(u16 update_reason) {
+    QuestObjectEntry state;
+    WallHitPacket pkt;
+    s16 v = mode;
+    WallSetEntry *entry;
+    if (update_reason == 1) {
+        v = 1;
+    }
+    if (set_entry != NULL && access_object_saved_state(&state, 1) != 0) {
+        state.flags = v;
+        access_object_saved_state(&state, 0);
+        entry = (WallSetEntry *)set_entry;
+        pkt.init();
+        pkt.header.entity_id = entity_id;
+        pkt.flags = state.flags;
+        pkt.object_index = entry->set_index;
+        pkt.update_reason = update_reason;
+        pkt.remaining_hits = hits_left;
+        pkt.send();
+    }
 }
 
 void handle_6x86_hit_destructible_object(game_command_header *command) {
@@ -142,310 +455,7 @@ void handle_6x86_hit_destructible_object(game_command_header *command) {
     }
 }
 
-void TOVS2Wall01::save_and_send_state(u16 update_reason) {
-    QuestObjectEntry state;
-    WallHitPacket pkt;
-    s16 v = mode;
-    WallSetEntry *entry;
-    if (update_reason == 1) {
-        v = 1;
-    }
-    if (set_entry != NULL && access_object_saved_state(&state, 1) != 0) {
-        state.flags = v;
-        access_object_saved_state(&state, 0);
-        entry = (WallSetEntry *)set_entry;
-        pkt.init();
-        pkt.header.entity_id = entity_id;
-        pkt.flags = state.flags;
-        pkt.object_index = entry->set_index;
-        pkt.update_reason = update_reason;
-        pkt.remaining_hits = hits_left;
-        pkt.send();
-    }
+extern "C" {
+
+void vs2_wall_run_task_stub(void *) {  }
 }
-
-// ---- TOVS2Wall01 (apply_saved_state, spawn_debris)
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-
-void TOVS2Wall01::apply_saved_state(QuestObjectEntry *state, s32 live) {
-    s32 mode;
-
-    if (state != NULL) {
-        this->mode = state->flags;
-    }
-    mode = this->mode;
-    if (mode != 1) {
-        if ((mode >= 1) || (mode < 0)) {
-            this->mode = 0;
-        }
-    } else {
-        this->hits_left = 0;
-        if (live != 0) {
-            break_wall();
-        }
-    }
-}
-
-// Throws the wall's debris chips (models 7-15 of bm_o_vs2.bml, one per call).
-void TOVS2Wall01::spawn_debris(s32 index) {
-    TObjChipParams params = vs2_wall_debris_desc;
-
-    params.pos.x = body_center.x;
-    params.pos.y = body_center.y;
-    params.pos.z = body_center.z;
-    params.floor_y = position.y;
-    params.model = get_bml_model(vs2_wall01_bml_resource, index);
-    params.textures = get_bml_texlist(vs2_wall01_bml_resource, index);
-    new TObjChip(tl_05, &params);
-}
-
-#pragma pop
-
-
-void TOVS2Wall01::break_wall() {
-    s32 index;
-
-    clear_player_status_flag(0, 1);
-    index = 7;
-    do {
-        spawn_debris(index);
-        index += 1;
-    } while (index <= 15);
-    spawn_particle_effect(&position, 69);
-    spawn_particle_effect(&position, 70);
-    play_sound_effect(0x4004BC05, &position, 0, 0);
-}
-
-f32 TOVS2Wall01::take_hit(TObjBase *attacker) {
-    TObjPlayer *player = NULL;
-
-    attacker->get_entity_id();
-    if (attacker->get_entity_id() < 4U) {
-        player = (TObjPlayer *)attacker;
-    }
-    if ((player != NULL) && (player->is_locally_controlled() == 1)) {
-        hits_left--;
-        if ((s32)hits_left <= 0) {
-            hits_left = 0;
-            save_and_send_state(1);
-        } else {
-            save_and_send_state(0);
-        }
-        spawn_particle_effect(&position, 464);
-        spawn_particle_effect(&position, 1);
-    }
-    return 0.0f;
-}
-
-
-#pragma defer_codegen on
-
-WallHitPacket *WallHitPacket::init() {
-    init_collision_subcommand_header(this);
-    update_reason = 0;
-    remaining_hits = 0;
-    header.subcommand = 0x86;
-    header.size = 4;
-    return this;
-}
-
-void WallHitPacket::send() {
-    byteswap();
-    send_subcommand(this);
-}
-
-void WallHitPacket::byteswap() {
-    G_UpdateObjectState_6x0B::bswap();
-    bswap_16(&update_reason);
-    bswap_16(&remaining_hits);
-}
-
-s32 TOVS2Wall01::remaining_hits() { return (s32)hits_left; }
-void TOVS2Wall01::set_remaining_hits(s32 count) { hits_left = count; }
-void TOVS2Wall01::apply_knockback_from_attacker(TObjBase *, f32) {  }
-f32 TOVS2Wall01::receive_weapon_special_attack(TObjChara *attacker, CollisionBody *) { return take_hit(attacker); }
-f32 TOVS2Wall01::receive_direct_attack(TObjBase *attacker, DirectAttackPayload, CollisionBody *, s32, s32) { return take_hit(attacker); }
-f32 TOVS2Wall01::receive_physical_attack(TObjChara *attacker, f32) { return take_hit(attacker); }
-int TOVS2Wall01::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }
-s32 TOVS2Wall01::select_melee_contact_body(TObjChara *, f32) { return 1; }
-s32 TOVS2Wall01::roll_physical_accuracy(TObjChara *, s32, f32) { return 1; }
-s32 TOVS2Wall01::try_start_action(TObjChara *, s32, f32) { return 1; }
-TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TObjMapObject((TObject *)tl_05) {
-    m_name = vs2_class_name;
-    apply_object_set_data(set_data);
-    model = get_bml_model(vs2_wall01_bml_resource, index);
-    model_radius = 50.0f + model->chunk_model->r;
-    texlist = get_bml_texlist(vs2_wall01_bml_resource, index);
-    init_collision_body_parts(this, &ovs2wall01_collision_parts[index], 1);
-    register_object_by_id();
-    map_collision = TObjMapCsn::create(set_data);
-    visible = 1;
-}
-TOVS2::~TOVS2() {
-    if (map_collision != NULL) {
-        map_collision->queue_destruction();
-        map_collision = NULL;
-    }
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-void TOVS2Wall01::load_resources() {
-  BmlResource *resource;
-  resource = new BmlResource(1, &bm_o_vs2_resource_descriptor, 0, 0, NULL);
-  vs2_wall01_bml_resource = resource;
-  TObjNpcEnemy::register_ginja(0x3A, get_bml_model(vs2_wall01_bml_resource, 5),
-                        get_bml_texlist(resource, 5), 10.0f, 0.0f);
-}
-void TOVS2Wall01::release_model() {
-    if (vs2_wall01_bml_resource != NULL) {
-        delete vs2_wall01_bml_resource;
-        vs2_wall01_bml_resource = NULL;
-    }
-}
-void TOVS2::render() {
-    this->visible = this->update_object_view_visibility(this->view_range, this->model_radius);
-    if ((s32) this->visible == 1) {
-        push_matrix();
-        post_translate_matrix(&this->position.x);
-        rotate_matrix_y(0, this->rotation.y);
-        set_texture_list(this->texlist);
-        draw_ginja_object(this->model);
-        pop_matrix();
-    }
-}
-TOVS2Wreck01::TOVS2Wreck01(ObjectSetData *set_data) : TOVS2(set_data, 0) {
-    m_name = vs2_wreck01_class_name;
-}
-
-TOVS2Wreck01::~TOVS2Wreck01() {}
-
-void *TOVS2Wreck01::create(ObjectSetData *set_data) {
-    return new TOVS2Wreck01(set_data);
-}
-TOVS2Wreck02::TOVS2Wreck02(ObjectSetData *set_data) : TOVS2(set_data, 1) {
-    m_name = vs2_wreck02_class_name;
-}
-
-TOVS2Wreck02::~TOVS2Wreck02() {}
-
-void *TOVS2Wreck02::create(ObjectSetData *set_data) {
-    return new TOVS2Wreck02(set_data);
-}
-TOVS2Wreck03::TOVS2Wreck03(ObjectSetData *set_data) : TOVS2(set_data, 2) {
-    m_name = vs2_wreck03_class_name;
-}
-
-TOVS2Wreck03::~TOVS2Wreck03() {}
-
-void *TOVS2Wreck03::create(ObjectSetData *set_data) {
-    return new TOVS2Wreck03(set_data);
-}
-TOVS2Wreck04::TOVS2Wreck04(ObjectSetData *set_data) : TOVS2(set_data, 3) {
-    m_name = vs2_wreck04_class_name;
-}
-
-TOVS2Wreck04::~TOVS2Wreck04() {}
-
-void *TOVS2Wreck04::create(ObjectSetData *set_data) {
-    return new TOVS2Wreck04(set_data);
-}
-TOVS2Wreck05::TOVS2Wreck05(ObjectSetData *set_data) : TOVS2(set_data, 4) {
-    m_name = vs2_wreck05_class_name;
-}
-
-TOVS2Wreck05::~TOVS2Wreck05() {}
-
-void *TOVS2Wreck05::create(ObjectSetData *set_data) {
-    return new TOVS2Wreck05(set_data);
-}
-TOVS2Wreck06::TOVS2Wreck06(ObjectSetData *set_data) : TOVS2(set_data, 5) {
-    m_name = vs2_wreck06_class_name;
-}
-
-TOVS2Wreck06::~TOVS2Wreck06() {}
-
-void *TOVS2Wreck06::create(ObjectSetData *set_data) {
-    return new TOVS2Wreck06(set_data);
-}
-#pragma push
-#pragma opt_common_subs off
-TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) {
-    s32 initial_hits;
-    m_name = vs2_wall01_class_name;
-    apply_object_set_data(set_data);
-    calc_attach_pos();
-    set_actor_flags(0x60000000);
-    model = get_bml_model(vs2_wall01_bml_resource, 6);
-    texlist = get_bml_texlist(vs2_wall01_bml_resource, 6);
-    init_collision_body_parts(this, &ovs2wall01_collision_parts[6], 1);
-    set_indexed_flags(0, 0x08000000);
-    register_object_by_id();
-    mode = 0;
-    view_range = 800.0f;
-    model_radius = 50.0f + model->chunk_model->r;
-    initial_hits = set_params[0];
-    hits_left = initial_hits + 256;
-    fade.activate_and_dispatch();
-    in_view = 1;
-}
-#pragma pop
-TOVS2Wall01::~TOVS2Wall01() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-void *TOVS2Wall01::create(ObjectSetData *set_data) {
-    return new TOVS2Wall01(set_data);
-}
-void TOVS2Wall01::render() {
-    s32 fading;
-    fade.update();
-    this->in_view = this->update_object_view_visibility(view_range, model_radius);
-    if ((s32) this->in_view == 1) {
-        if (is_split_screen_active() == 1) {
-            fading = 0;
-        } else {
-            fading = fade.updateFromCamera(&position);
-        }
-        if (fading != 0) {
-            saved_model_render_flags = model_render_flags;
-            saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-            saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-            fade.set_flags_and_apply_damage_color();
-        }
-        push_matrix();
-        post_translate_matrix(&this->position.x);
-        rotate_matrix_y(0, this->rotation.y);
-        set_texture_list(this->texlist);
-        draw_ginja_object(this->model);
-        pop_matrix();
-        if (fading != 0) {
-            fade.clear_flag_and_notify();
-            chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-            chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-            model_render_flags = saved_model_render_flags;
-        }
-    }
-}
-void TOVS2Wall01::run_task() {
-    if (check_demo_mode() == 1) {
-        vs2_wall_run_task_stub((u8 *)this);
-        return;
-    }
-    switch (this->mode) {
-    default:
-        this->mode = 0;
-    case 0:
-        interact_player_neg1();
-        return;
-    case 1:
-        release();
-        return;
-    }
-}
-void TOVS2Wall01::interact_player_neg1() { submit_cursor_candidate(this, -1); }
-void TOVS2Wall01::release() { set_flag8(); queue_destruction(); }

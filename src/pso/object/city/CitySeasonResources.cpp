@@ -145,62 +145,6 @@ NJS_OBJECT *city_season_board_pillar_model;
 NJS_TEXLIST *city_season_board_texlist;
 StripBufferPair *city_season_board_strips;
 
-NJS_TEXLIST *get_city_season_texlist(s32 season) { return city_season_texlists[season]; }
-
-BmlResource *get_city_season_resource(s32 season) { return city_season_resources[season]; }
-
-s32 is_city_season_active() {
-    return city_season_index != -1;
-}
-
-s32 is_city_season_enabled(s32 season) { return city_season_flags[season]; }
-
-void enable_city_season_for_event_theme() {
-    s32 i;
-    clear_city_season_flags();
-    for (i = 0; i < ARRAY_COUNT(lobby_event_theme_id_table); i++) {
-        if (TLobby::event_theme_id == lobby_event_theme_id_table[i]) {
-            city_season_flags[i] = 1;
-            return;
-        }
-    }
-}
-
-void disable_city_seasons() { clear_city_season_flags(); }
-
-void clear_city_season_flags() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(city_season_flags); i++) {
-        city_season_flags[i] = 0;
-    }
-}
-
-void free_city_season_resources() {
-    s32 i;
-    if (city_season_board_strips != NULL) {
-        delete city_season_board_strips;
-        city_season_board_strips = NULL;
-    }
-    if (city_season_board_resource != NULL) {
-        delete city_season_board_resource;
-        city_season_board_resource = NULL;
-    }
-    city_season_board_texlist = NULL;
-    city_season_board_model = NULL;
-    city_season_board_pillar_model = NULL;
-    if (city_season_strips != NULL) {
-        delete city_season_strips;
-        city_season_strips = NULL;
-    }
-    for (i = ARRAY_COUNT(city_season_resources) - 1; i >= 0; i--) {
-        if (city_season_resources[i] != NULL) {
-            delete city_season_resources[i];
-        }
-        city_season_resources[i] = NULL;
-        city_season_texlists[i] = NULL;
-    }
-}
-
 void load_city_season_resources() {
     s32 i;
     BmlResource *resource;
@@ -270,3 +214,59 @@ void load_city_season_resources() {
         }
     }
 }
+
+void free_city_season_resources() {
+    s32 i;
+    if (city_season_board_strips != NULL) {
+        delete city_season_board_strips;
+        city_season_board_strips = NULL;
+    }
+    if (city_season_board_resource != NULL) {
+        delete city_season_board_resource;
+        city_season_board_resource = NULL;
+    }
+    city_season_board_texlist = NULL;
+    city_season_board_model = NULL;
+    city_season_board_pillar_model = NULL;
+    if (city_season_strips != NULL) {
+        delete city_season_strips;
+        city_season_strips = NULL;
+    }
+    for (i = ARRAY_COUNT(city_season_resources) - 1; i >= 0; i--) {
+        if (city_season_resources[i] != NULL) {
+            delete city_season_resources[i];
+        }
+        city_season_resources[i] = NULL;
+        city_season_texlists[i] = NULL;
+    }
+}
+
+void clear_city_season_flags() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(city_season_flags); i++) {
+        city_season_flags[i] = 0;
+    }
+}
+
+void disable_city_seasons() { clear_city_season_flags(); }
+
+void enable_city_season_for_event_theme() {
+    s32 i;
+    clear_city_season_flags();
+    for (i = 0; i < ARRAY_COUNT(lobby_event_theme_id_table); i++) {
+        if (TLobby::event_theme_id == lobby_event_theme_id_table[i]) {
+            city_season_flags[i] = 1;
+            return;
+        }
+    }
+}
+
+s32 is_city_season_enabled(s32 season) { return city_season_flags[season]; }
+
+s32 is_city_season_active() {
+    return city_season_index != -1;
+}
+
+BmlResource *get_city_season_resource(s32 season) { return city_season_resources[season]; }
+
+NJS_TEXLIST *get_city_season_texlist(s32 season) { return city_season_texlists[season]; }

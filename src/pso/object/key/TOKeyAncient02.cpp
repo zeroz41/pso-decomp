@@ -34,7 +34,101 @@ struct NJS_TEXLIST;
 
 NJS_TEXLIST **key_ancient02_texture_lists;
 
-void TOKeyAncient02::debug_draw_key_extra() {}
+TOKeyAncient02::TOKeyAncient02(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {
+    m_name = key_ancient02_class_name;
+    apply_object_set_data(set_data);
+    init_switch_id();
+    model = get_bml_model(key_ancient02_model_archive, 1);
+    texlist = get_bml_texlist(key_ancient02_model_archive, 1);
+    init_collision_body_parts(this, key_ancient02_collision_body, 1);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    view_range = 400.0f;
+    model_radius = 50.0f + model->chunk_model->r;
+    pulse_flags = 0;
+    lamp_angle = 0;
+    if (mode != KEY_MODE_NONE && set_params[1] < 0) {
+        mode = KEY_MODE_TOGGLE;
+    } else {
+        mode = KEY_MODE_ONCE;
+    }
+    scale.z = 1.0f;
+    scale.y = 1.0f;
+    scale.x = 1.0f;
+}
+
+TOKeyAncient02::~TOKeyAncient02() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TOKeyAncient02::load_resources() {
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_o_doorswitch01_resource_descriptor, 0, 0, NULL);
+    key_ancient02_model_archive = resource;
+    key_ancient02_texture_lists = new NJS_TEXLIST *[2];
+    key_ancient02_texture_lists[0] = get_bml_texlist(key_ancient02_model_archive, 0);
+    key_ancient02_texture_lists[1] = LoadPvmFileTls("o_key_ancient02.gvm");
+    key_ancient02_glass_model = get_bml_model(key_ancient02_model_archive, 0);
+}
+
+void TOKeyAncient02::free_static() {
+    if (key_ancient02_texture_lists != NULL) {
+        free_if_valid(key_ancient02_texture_lists[1]);
+        if (key_ancient02_texture_lists != NULL) {
+            delete[] key_ancient02_texture_lists;
+            key_ancient02_texture_lists = NULL;
+        }
+    }
+    if (key_ancient02_model_archive != NULL) {
+        delete key_ancient02_model_archive;
+        key_ancient02_model_archive = NULL;
+    }
+    key_ancient02_glass_model = NULL;
+}
+
+void *TOKeyAncient02::create(ObjectSetData *set_data) {
+    return new TOKeyAncient02(tl_05, set_data);
+}
+
+void TOKeyAncient02::update_switch_on() {
+    if (pulse_flags & 1) {
+        scale.y += 0.01f;
+        scale.x += 0.05f;
+        scale.z = scale.x;
+        if (1.1f <= scale.y) {
+            pulse_flags &= ~1;
+        }
+    } else {
+        scale.y -= 0.01f;
+        scale.x -= 0.05f;
+        scale.z = scale.x;
+        if (scale.y <= 1.0f) {
+            pulse_flags |= 1;
+        }
+    }
+    lamp_angle += ANGLE_DEGREES(6);
+    submit_cursor_target();
+}
+
+void TOKeyAncient02::update_switch_off() {
+    if (pulse_flags & 1) {
+        scale.y += 0.01f;
+        scale.x += 0.05f;
+        scale.z = scale.x;
+        if (1.1f <= scale.y) {
+            pulse_flags &= ~1;
+        }
+    } else {
+        scale.y -= 0.01f;
+        scale.x -= 0.05f;
+        scale.z = scale.x;
+        if (scale.y <= 1.0f) {
+            pulse_flags |= 1;
+        }
+    }
+    lamp_angle += ANGLE_DEGREES(3);
+    submit_cursor_target();
+}
 
 void TOKeyAncient02::render() {
     NJS_OBJECT *object;
@@ -80,98 +174,4 @@ void TOKeyAncient02::render() {
     }
 }
 
-void TOKeyAncient02::update_switch_off() {
-    if (pulse_flags & 1) {
-        scale.y += 0.01f;
-        scale.x += 0.05f;
-        scale.z = scale.x;
-        if (1.1f <= scale.y) {
-            pulse_flags &= ~1;
-        }
-    } else {
-        scale.y -= 0.01f;
-        scale.x -= 0.05f;
-        scale.z = scale.x;
-        if (scale.y <= 1.0f) {
-            pulse_flags |= 1;
-        }
-    }
-    lamp_angle += ANGLE_DEGREES(3);
-    submit_cursor_target();
-}
-
-void TOKeyAncient02::update_switch_on() {
-    if (pulse_flags & 1) {
-        scale.y += 0.01f;
-        scale.x += 0.05f;
-        scale.z = scale.x;
-        if (1.1f <= scale.y) {
-            pulse_flags &= ~1;
-        }
-    } else {
-        scale.y -= 0.01f;
-        scale.x -= 0.05f;
-        scale.z = scale.x;
-        if (scale.y <= 1.0f) {
-            pulse_flags |= 1;
-        }
-    }
-    lamp_angle += ANGLE_DEGREES(6);
-    submit_cursor_target();
-}
-
-void *TOKeyAncient02::create(ObjectSetData *set_data) {
-    return new TOKeyAncient02(tl_05, set_data);
-}
-
-void TOKeyAncient02::free_static() {
-    if (key_ancient02_texture_lists != NULL) {
-        free_if_valid(key_ancient02_texture_lists[1]);
-        if (key_ancient02_texture_lists != NULL) {
-            delete[] key_ancient02_texture_lists;
-            key_ancient02_texture_lists = NULL;
-        }
-    }
-    if (key_ancient02_model_archive != NULL) {
-        delete key_ancient02_model_archive;
-        key_ancient02_model_archive = NULL;
-    }
-    key_ancient02_glass_model = NULL;
-}
-
-void TOKeyAncient02::load_resources() {
-    BmlResource *resource = new BmlResource(1, &bm_fs_obj_o_doorswitch01_resource_descriptor, 0, 0, NULL);
-    key_ancient02_model_archive = resource;
-    key_ancient02_texture_lists = new NJS_TEXLIST *[2];
-    key_ancient02_texture_lists[0] = get_bml_texlist(key_ancient02_model_archive, 0);
-    key_ancient02_texture_lists[1] = LoadPvmFileTls("o_key_ancient02.gvm");
-    key_ancient02_glass_model = get_bml_model(key_ancient02_model_archive, 0);
-}
-
-TOKeyAncient02::~TOKeyAncient02() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-TOKeyAncient02::TOKeyAncient02(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {
-    m_name = key_ancient02_class_name;
-    apply_object_set_data(set_data);
-    init_switch_id();
-    model = get_bml_model(key_ancient02_model_archive, 1);
-    texlist = get_bml_texlist(key_ancient02_model_archive, 1);
-    init_collision_body_parts(this, key_ancient02_collision_body, 1);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    view_range = 400.0f;
-    model_radius = 50.0f + model->chunk_model->r;
-    pulse_flags = 0;
-    lamp_angle = 0;
-    if (mode != KEY_MODE_NONE && set_params[1] < 0) {
-        mode = KEY_MODE_TOGGLE;
-    } else {
-        mode = KEY_MODE_ONCE;
-    }
-    scale.z = 1.0f;
-    scale.y = 1.0f;
-    scale.x = 1.0f;
-}
+void TOKeyAncient02::debug_draw_key_extra() {}

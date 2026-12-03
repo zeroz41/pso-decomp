@@ -34,90 +34,60 @@ BmlResource *key_ancient03_model_archive;
 // The panel's own texture list while up, fs_obj_o_doorpanelg.gvm while down.
 NJS_TEXLIST **key_ancient03_texture_variants;
 
-void TOKeyAncient03::debug_draw_key_extra() {}
-
-// Pressed while a player stands on it (in once mode, latched once on).
-s32 TOKeyAncient03::is_confirm_pressed() {
-    s32 pressed = 0;
-    s32 in_range;
-
-    switch (mode) {
-    case KEY_MODE_ONCE:
-        if (is_split_screen() == 1) {
-            in_range = is_any_player_in_range();
+TOKeyAncient03::TOKeyAncient03(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {
+    m_name = key_ancient03_class_name;
+    apply_object_set_data(set_data);
+    init_switch_id();
+    texlist = key_ancient03_texture_variants[0];
+    model = key_ancient03_model_archive->models[0].model;
+    view_range = 400.0f;
+    model_radius = model->chunk_model->r;
+    activate_range = 10.0f;
+    if (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen() == 1) {
+        if (mode != KEY_MODE_NONE && set_params[1] < 0) {
+            mode = KEY_MODE_TOGGLE;
         } else {
-            in_range = is_local_player_in_range();
-        }
-        if (is_on == 1 || in_range == 1) {
-            pressed = 1;
-        }
-        break;
-    case KEY_MODE_TOGGLE:
-        pressed = is_any_player_in_range();
-        break;
-    }
-    return pressed;
-}
-
-void TOKeyAncient03::send_switch_changed(s32 flags) {
-    G_SwitchStateChanged_6x05 cmd;
-    cmd.init();
-    cmd.header.client_id = entity_id;
-    cmd.client_id = local_client_id;
-    cmd.switch_id = switch_id;
-    cmd.floor = get_current_floor();
-    cmd.flags = flags;
-    cmd.send();
-}
-
-void TOKeyAncient03::trigger_deactivate_sound() {
-    play_sound_effect(0x4004B20D, &position, 0, 0);
-}
-
-void TOKeyAncient03::trigger_activate_sound() {
-    play_sound_effect(0x4004B20D, &position, 0, 0);
-}
-
-void TOKeyAncient03::update_switch_off() {
-    if (glow_rising == 1) {
-        glow_color.r += 0.1f;
-        if (1.0f <= glow_color.r) {
-            glow_rising = 0;
-        }
-    } else {
-        glow_color.r = glow_color.r - 0.1f;
-        if (glow_color.r <= 0.0f) {
-            glow_rising = 1;
+            mode = KEY_MODE_ONCE;
         }
     }
-    if (scale.y < 0.0f) {
-        scale.y = scale.y - -0.023333333f;
+    glow_color.a = 1.0f;
+    glow_color.r = 1.0f;
+    glow_color.g = 1.0f;
+    glow_color.b = 1.0f;
+    glow_rising = 0;
+    scale.z = 0.0f;
+    scale.y = 0.0f;
+    scale.x = 0.0f;
+}
+
+TOKeyAncient03::~TOKeyAncient03() {}
+
+void TOKeyAncient03::load_resources() {
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_o_doorpanel_resource_descriptor, 0, 0, NULL);
+    NJS_TEXLIST **textures;
+    key_ancient03_model_archive = resource;
+    textures = new NJS_TEXLIST *[2];
+    key_ancient03_texture_variants = textures;
+    textures[0] = key_ancient03_model_archive->models[0].texlist;
+    key_ancient03_texture_variants[1] = LoadPvmFileTls("fs_obj_o_doorpanelg.gvm");
+}
+
+void TOKeyAncient03::cleanup_refs() {
+    if (key_ancient03_texture_variants != NULL) {
+        free_if_valid(key_ancient03_texture_variants[1]);
+        if (key_ancient03_texture_variants != NULL) {
+            delete[] key_ancient03_texture_variants;
+            key_ancient03_texture_variants = NULL;
+        }
+    }
+    if (key_ancient03_model_archive != NULL) {
+        delete key_ancient03_model_archive;
+        key_ancient03_model_archive = NULL;
     }
 }
 
-void TOKeyAncient03::update_switch_on() {
-    if (-0.7f < scale.y) {
-        scale.y += -0.023333333f;
-    }
-}
-
-void TOKeyAncient03::run_task() {
-    update_lock_state();
-    if (is_on != 1) {
-        update_switch_off();
-        if (is_confirm_pressed() == 1) {
-            send_switch_changed(1);
-            trigger_activate_sound();
-            is_on = 1;
-        }
-    } else {
-        update_switch_on();
-        if (is_confirm_pressed() != 1) {
-            send_switch_changed(0);
-            trigger_deactivate_sound();
-            is_on = 0;
-        }
-    }
+void *TOKeyAncient03::create(ObjectSetData *set_data) {
+    return new TOKeyAncient03(tl_05, set_data);
 }
 
 void TOKeyAncient03::render() {
@@ -159,58 +129,88 @@ void TOKeyAncient03::render() {
     }
 }
 
-void *TOKeyAncient03::create(ObjectSetData *set_data) {
-    return new TOKeyAncient03(tl_05, set_data);
-}
-
-void TOKeyAncient03::cleanup_refs() {
-    if (key_ancient03_texture_variants != NULL) {
-        free_if_valid(key_ancient03_texture_variants[1]);
-        if (key_ancient03_texture_variants != NULL) {
-            delete[] key_ancient03_texture_variants;
-            key_ancient03_texture_variants = NULL;
+void TOKeyAncient03::run_task() {
+    update_lock_state();
+    if (is_on != 1) {
+        update_switch_off();
+        if (is_confirm_pressed() == 1) {
+            send_switch_changed(1);
+            trigger_activate_sound();
+            is_on = 1;
+        }
+    } else {
+        update_switch_on();
+        if (is_confirm_pressed() != 1) {
+            send_switch_changed(0);
+            trigger_deactivate_sound();
+            is_on = 0;
         }
     }
-    if (key_ancient03_model_archive != NULL) {
-        delete key_ancient03_model_archive;
-        key_ancient03_model_archive = NULL;
+}
+
+void TOKeyAncient03::update_switch_on() {
+    if (-0.7f < scale.y) {
+        scale.y += -0.023333333f;
     }
 }
 
-void TOKeyAncient03::load_resources() {
-    BmlResource *resource = new BmlResource(1, &bm_fs_obj_o_doorpanel_resource_descriptor, 0, 0, NULL);
-    NJS_TEXLIST **textures;
-    key_ancient03_model_archive = resource;
-    textures = new NJS_TEXLIST *[2];
-    key_ancient03_texture_variants = textures;
-    textures[0] = key_ancient03_model_archive->models[0].texlist;
-    key_ancient03_texture_variants[1] = LoadPvmFileTls("fs_obj_o_doorpanelg.gvm");
+void TOKeyAncient03::update_switch_off() {
+    if (glow_rising == 1) {
+        glow_color.r += 0.1f;
+        if (1.0f <= glow_color.r) {
+            glow_rising = 0;
+        }
+    } else {
+        glow_color.r = glow_color.r - 0.1f;
+        if (glow_color.r <= 0.0f) {
+            glow_rising = 1;
+        }
+    }
+    if (scale.y < 0.0f) {
+        scale.y = scale.y - -0.023333333f;
+    }
 }
 
-TOKeyAncient03::~TOKeyAncient03() {}
+void TOKeyAncient03::trigger_activate_sound() {
+    play_sound_effect(0x4004B20D, &position, 0, 0);
+}
 
-TOKeyAncient03::TOKeyAncient03(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {
-    m_name = key_ancient03_class_name;
-    apply_object_set_data(set_data);
-    init_switch_id();
-    texlist = key_ancient03_texture_variants[0];
-    model = key_ancient03_model_archive->models[0].model;
-    view_range = 400.0f;
-    model_radius = model->chunk_model->r;
-    activate_range = 10.0f;
-    if (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen() == 1) {
-        if (mode != KEY_MODE_NONE && set_params[1] < 0) {
-            mode = KEY_MODE_TOGGLE;
+void TOKeyAncient03::trigger_deactivate_sound() {
+    play_sound_effect(0x4004B20D, &position, 0, 0);
+}
+
+void TOKeyAncient03::send_switch_changed(s32 flags) {
+    G_SwitchStateChanged_6x05 cmd;
+    cmd.init();
+    cmd.header.client_id = entity_id;
+    cmd.client_id = local_client_id;
+    cmd.switch_id = switch_id;
+    cmd.floor = get_current_floor();
+    cmd.flags = flags;
+    cmd.send();
+}
+
+// Pressed while a player stands on it (in once mode, latched once on).
+s32 TOKeyAncient03::is_confirm_pressed() {
+    s32 pressed = 0;
+    s32 in_range;
+
+    switch (mode) {
+    case KEY_MODE_ONCE:
+        if (is_split_screen() == 1) {
+            in_range = is_any_player_in_range();
         } else {
-            mode = KEY_MODE_ONCE;
+            in_range = is_local_player_in_range();
         }
+        if (is_on == 1 || in_range == 1) {
+            pressed = 1;
+        }
+        break;
+    case KEY_MODE_TOGGLE:
+        pressed = is_any_player_in_range();
+        break;
     }
-    glow_color.a = 1.0f;
-    glow_color.r = 1.0f;
-    glow_color.g = 1.0f;
-    glow_color.b = 1.0f;
-    glow_rising = 0;
-    scale.z = 0.0f;
-    scale.y = 0.0f;
-    scale.x = 0.0f;
+    return pressed;
 }
+
+void TOKeyAncient03::debug_draw_key_extra() {}

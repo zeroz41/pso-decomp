@@ -22,9 +22,6 @@
 
 extern "C" {
 
-
-
-#pragma push
 const char *bm_o_explosive_machine_model_names[] = {
     "fs_obj_bapipe.gj", "fs_obj_bapipe_a.gj", "fs_obj_bapipe_b.gj",
     "fs_obj_baswitch.gj", "fs_obj_baswitch_a.gj", "fs_obj_baswitch_b.gj",
@@ -35,7 +32,6 @@ BmlResourceDescriptor explosive_machine_resource_desc = {
     "bm_o_explosive_machine.bml", bm_o_explosive_machine_model_names,
     bm_o_explosive_machine_motion_names, 9, 0
 };
-#pragma pop
 __declspec(section ".rodata") const char explosive_machine_class_name_string[] = "TOExplosiveMachine";
 __declspec(section ".rodata") const char explosive_machine01_class_name_string[] = "TOExplosiveMachine01";
 __declspec(section ".rodata") const char explosive_machine02_class_name_string[] = "TOExplosiveMachine02";
@@ -48,8 +44,6 @@ BmlResource *explosive_machine_model_archive;
 
 }
 
-#pragma push
-#pragma defer_codegen on
 
 TOExplosiveMachine::TOExplosiveMachine() : TObjBase(tl_05) {
     m_name = explosive_machine_class_name;
@@ -170,4 +164,3 @@ TOExplosiveMachine03::~TOExplosiveMachine03() {}
 void *TOExplosiveMachine03::create(ObjectSetData *set_data) {
     return new TOExplosiveMachine03(set_data);
 }
-#pragma pop

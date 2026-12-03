@@ -30,73 +30,6 @@ struct NJS_TEXLIST;
 
 NJS_TEXLIST **key_ancient01_texture_lists;
 
-void TOKeyAncient01::debug_draw_key_extra() {}
-
-void TOKeyAncient01::render() {
-    if (update_object_view_visibility(view_range, model_radius) != 0) {
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(NULL, rotation.y);
-        set_texture_list(texlist);
-        if (is_on != 1) {
-            draw_ginja_model_with_motion(model, motion, animation_frame);
-        } else {
-            push_matrix();
-            post_translate_matrix(model->pos);
-            rotate_matrix_z(NULL, model->ang[2]);
-            rotate_matrix_x(NULL, model->ang[0]);
-            rotate_matrix_y(NULL, model->ang[1]);
-            draw_ginja_model(model->model);
-            pop_matrix();
-        }
-        pop_matrix();
-    }
-}
-
-void TOKeyAncient01::update_switch_off() {
-    update_anim_phase();
-    submit_cursor_target();
-}
-
-void TOKeyAncient01::update_switch_on() {
-    submit_cursor_target();
-}
-
-void *TOKeyAncient01::create(ObjectSetData *set_data) {
-    return new TOKeyAncient01(tl_05, set_data);
-}
-
-void TOKeyAncient01::free_shared_resources() {
-    if (key_ancient01_texture_lists != NULL) {
-        for (s32 i = 1; i < 4; i++) {
-            free_if_valid(key_ancient01_texture_lists[i]);
-        }
-        if (key_ancient01_texture_lists != NULL) {
-            delete[] key_ancient01_texture_lists;
-            key_ancient01_texture_lists = NULL;
-        }
-    }
-    if (key_ancient01_shared_resource_object != NULL) {
-        delete key_ancient01_shared_resource_object;
-        key_ancient01_shared_resource_object = NULL;
-    }
-}
-
-void TOKeyAncient01::load_resources() {
-    BmlResource *resource = new BmlResource(1, &bm_fd_obj_n_switch_resource_descriptor, 0, 0, NULL);
-    key_ancient01_shared_resource_object = resource;
-    key_ancient01_texture_lists = new NJS_TEXLIST *[4];
-    key_ancient01_texture_lists[0] = key_ancient01_shared_resource_object->models[0].texlist;
-    key_ancient01_texture_lists[1] = LoadPvmFileTls("o_key_ancient01b.gvm");
-    key_ancient01_texture_lists[2] = LoadPvmFileTls("o_key_ancient01g.gvm");
-    key_ancient01_texture_lists[3] = LoadPvmFileTls("o_key_ancient01p.gvm");
-}
-
-TOKeyAncient01::~TOKeyAncient01() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
 TOKeyAncient01::TOKeyAncient01(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {
     m_name = key_ancient01_class_name;
     apply_object_set_data(set_data);
@@ -122,3 +55,70 @@ TOKeyAncient01::TOKeyAncient01(TObject *parent, ObjectSetData *set_data) : TOKey
         mode = KEY_MODE_ONCE;
     }
 }
+
+TOKeyAncient01::~TOKeyAncient01() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TOKeyAncient01::load_resources() {
+    BmlResource *resource = new BmlResource(1, &bm_fd_obj_n_switch_resource_descriptor, 0, 0, NULL);
+    key_ancient01_shared_resource_object = resource;
+    key_ancient01_texture_lists = new NJS_TEXLIST *[4];
+    key_ancient01_texture_lists[0] = key_ancient01_shared_resource_object->models[0].texlist;
+    key_ancient01_texture_lists[1] = LoadPvmFileTls("o_key_ancient01b.gvm");
+    key_ancient01_texture_lists[2] = LoadPvmFileTls("o_key_ancient01g.gvm");
+    key_ancient01_texture_lists[3] = LoadPvmFileTls("o_key_ancient01p.gvm");
+}
+
+void TOKeyAncient01::free_shared_resources() {
+    if (key_ancient01_texture_lists != NULL) {
+        for (s32 i = 1; i < 4; i++) {
+            free_if_valid(key_ancient01_texture_lists[i]);
+        }
+        if (key_ancient01_texture_lists != NULL) {
+            delete[] key_ancient01_texture_lists;
+            key_ancient01_texture_lists = NULL;
+        }
+    }
+    if (key_ancient01_shared_resource_object != NULL) {
+        delete key_ancient01_shared_resource_object;
+        key_ancient01_shared_resource_object = NULL;
+    }
+}
+
+void *TOKeyAncient01::create(ObjectSetData *set_data) {
+    return new TOKeyAncient01(tl_05, set_data);
+}
+
+void TOKeyAncient01::update_switch_on() {
+    submit_cursor_target();
+}
+
+void TOKeyAncient01::update_switch_off() {
+    update_anim_phase();
+    submit_cursor_target();
+}
+
+void TOKeyAncient01::render() {
+    if (update_object_view_visibility(view_range, model_radius) != 0) {
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, rotation.y);
+        set_texture_list(texlist);
+        if (is_on != 1) {
+            draw_ginja_model_with_motion(model, motion, animation_frame);
+        } else {
+            push_matrix();
+            post_translate_matrix(model->pos);
+            rotate_matrix_z(NULL, model->ang[2]);
+            rotate_matrix_x(NULL, model->ang[0]);
+            rotate_matrix_y(NULL, model->ang[1]);
+            draw_ginja_model(model->model);
+            pop_matrix();
+        }
+        pop_matrix();
+    }
+}
+
+void TOKeyAncient01::debug_draw_key_extra() {}

@@ -21,12 +21,6 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 
-
-void *TObjNpcKenkyuW::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcKenkyuW(control, set_data);
-}
-
 __declspec(section ".data") const char *bm_npc_kenkyu_w_model_names[2] = {"kenkyu_w_hone_body.nj", NULL};
 const char *bm_npc_kenkyu_w_motion_names[] = {NULL};
 BmlResourceDescriptor bm_npc_kenkyu_w_resource_descriptor = {
@@ -35,19 +29,6 @@ BmlResourceDescriptor bm_npc_kenkyu_w_resource_descriptor = {
 const char *TObjNpcKenkyuW::class_name = "TObjNpcKenkyuW";
 BmlResource *TObjNpcKenkyuW::model_resource;
 
-void TObjNpcKenkyuW::destroy_instance() {
-    if (model_resource != NULL) {
-        delete model_resource;
-        model_resource = NULL;
-    }
-}
-
-void TObjNpcKenkyuW::load_resource_instance() {
-    model_resource = new BmlResource(1, &bm_npc_kenkyu_w_resource_descriptor, 0, 0, NULL);
-}
-
-TObjNpcKenkyuW::~TObjNpcKenkyuW() {}
-
 TObjNpcKenkyuW::TObjNpcKenkyuW(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
     m_name = class_name;
     apply_set_data(set_data);
@@ -55,4 +36,22 @@ TObjNpcKenkyuW::TObjNpcKenkyuW(TObject *parent, EnemyPlacement *set_data) : TObj
     model = get_bml_model(model_resource, 0);
     texlist = get_bml_texlist(model_resource, 0);
     setup_common();
+}
+
+TObjNpcKenkyuW::~TObjNpcKenkyuW() {}
+
+void TObjNpcKenkyuW::load_resource_instance() {
+    model_resource = new BmlResource(1, &bm_npc_kenkyu_w_resource_descriptor, 0, 0, NULL);
+}
+
+void TObjNpcKenkyuW::destroy_instance() {
+    if (model_resource != NULL) {
+        delete model_resource;
+        model_resource = NULL;
+    }
+}
+
+void *TObjNpcKenkyuW::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcKenkyuW(control, set_data);
 }

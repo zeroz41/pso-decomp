@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/object/fence/TOFenceAncient01.h"
 #include "pso/system/task/TMainTask.h"

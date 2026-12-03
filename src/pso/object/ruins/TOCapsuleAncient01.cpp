@@ -26,6 +26,53 @@ CollisionBody capsule_ancient01_collision_body = {
 const char *TOCapsuleAncient01::class_name = "TOCapsuleAncient01";
 BmlResource *TOCapsuleAncient01::model_resource;
 
+void TOCapsuleAncient01::animate() {
+    spin_angle = spin_angle + ANGLE_DEGREES(3);
+}
+
+// Episode II's online mode and split screen do without the capsule.
+TOCapsuleAncient01::TOCapsuleAncient01(TObject *parent, ObjectSetData *set_data) : TOQuestTalkBase(parent) {
+    m_name = class_name;
+    apply_object_set_data(set_data);
+    model = model_resource->models->model;
+    texlist = model_resource->models->texlist;
+    init_collision_body_parts(this, &capsule_ancient01_collision_body, 1);
+    set_indexed_flags(0, 0x1288);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    read_set_params();
+    view_range = 500.0f;
+    model_radius = 10.0f;
+    spin_angle = 0;
+    if (enable_v2_features == 1 && get_game_play_mode() == 1) {
+        queue_destruction();
+    }
+    if (is_split_screen() == 1) {
+        queue_destruction();
+    }
+}
+
+TOCapsuleAncient01::~TOCapsuleAncient01() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TOCapsuleAncient01::load_resources() {
+    BmlResource *resource = new BmlResource(1, &bm_fe_obj_o_capsule01_resource_descriptor, 0, 0, NULL);
+    model_resource = resource;
+}
+
+void TOCapsuleAncient01::unload_resources() {
+    if (model_resource != NULL) {
+        delete (BmlResource *)model_resource;
+        model_resource = NULL;
+    }
+}
+
+void *TOCapsuleAncient01::create(ObjectSetData *set_data) {
+    return new TOCapsuleAncient01(tl_05, set_data);
+}
+
 // The body, then (while active) its first child, the lid, turned by
 // spin_angle and drawn as an effect.
 void TOCapsuleAncient01::render() {
@@ -52,51 +99,4 @@ void TOCapsuleAncient01::render() {
         }
         pop_matrix();
     }
-}
-
-void *TOCapsuleAncient01::create(ObjectSetData *set_data) {
-    return new TOCapsuleAncient01(tl_05, set_data);
-}
-
-void TOCapsuleAncient01::unload_resources() {
-    if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
-        model_resource = NULL;
-    }
-}
-
-void TOCapsuleAncient01::load_resources() {
-    BmlResource *resource = new BmlResource(1, &bm_fe_obj_o_capsule01_resource_descriptor, 0, 0, NULL);
-    model_resource = resource;
-}
-
-TOCapsuleAncient01::~TOCapsuleAncient01() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-// Episode II's online mode and split screen do without the capsule.
-TOCapsuleAncient01::TOCapsuleAncient01(TObject *parent, ObjectSetData *set_data) : TOQuestTalkBase(parent) {
-    m_name = class_name;
-    apply_object_set_data(set_data);
-    model = model_resource->models->model;
-    texlist = model_resource->models->texlist;
-    init_collision_body_parts(this, &capsule_ancient01_collision_body, 1);
-    set_indexed_flags(0, 0x1288);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    read_set_params();
-    view_range = 500.0f;
-    model_radius = 10.0f;
-    spin_angle = 0;
-    if (enable_v2_features == 1 && get_game_play_mode() == 1) {
-        queue_destruction();
-    }
-    if (is_split_screen() == 1) {
-        queue_destruction();
-    }
-}
-
-void TOCapsuleAncient01::animate() {
-    spin_angle = spin_angle + ANGLE_DEGREES(3);
 }

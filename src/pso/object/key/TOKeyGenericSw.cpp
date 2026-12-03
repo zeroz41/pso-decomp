@@ -49,7 +49,101 @@ struct NJS_TEXLIST;
 
 NJS_TEXLIST **key_generic_sw_texture_lists;
 
-void TOKeyGenericSw::debug_draw_key_extra() {}
+TOKeyGenericSw::TOKeyGenericSw(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {
+    m_name = key_generic_sw_name;
+    apply_object_set_data(set_data);
+    init_switch_id();
+    model = key_generic_sw_shared_resource_ptrs[1]->models[0].model;
+    motion = key_generic_sw_shared_resource_ptrs[1]->motions[0].motion;
+    animation_end_frame = (f32)motion->nbFrame - 1.0f;
+    animation_step = 2.0f;
+    texlist = key_generic_sw_texture_lists[1];
+    init_collision_body_parts(this, key_generic_sw_collision_body, 1);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    view_range = 400.0f;
+    model_radius = 40.0f;
+    if (mode != KEY_MODE_NONE && scale.x < 0.0f) {
+        mode = KEY_MODE_TOGGLE;
+    } else {
+        mode = KEY_MODE_ONCE;
+    }
+    floor_area = get_current_floor_area();
+    on_state = 0;
+    on_state_copy = 0;
+    off_state = 0;
+    off_state_copy = 0;
+}
+
+TOKeyGenericSw::~TOKeyGenericSw() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TOKeyGenericSw::load_resources() {
+    s32 area = get_current_floor_area();
+    BmlResource *resource;
+
+    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER || area == AREA_SEABED_LOWER) {
+        resource = new BmlResource(1, &fs_obj_hanyousu_body1_j_resource_descriptor, 0, 0, NULL);
+        key_generic_sw_shared_resource_ptrs[0] = resource;
+        resource = new BmlResource(1, &fs_obj_hanyousu_light_j_resource_descriptor, 0, 0, NULL);
+        key_generic_sw_shared_resource_ptrs[1] = resource;
+        key_generic_sw_texture_lists = new NJS_TEXLIST *[3];
+        key_generic_sw_texture_lists[0] = key_generic_sw_shared_resource_ptrs[0]->models[0].texlist;
+        key_generic_sw_texture_lists[1] = key_generic_sw_shared_resource_ptrs[1]->models[0].texlist;
+        key_generic_sw_texture_lists[2] = LoadPvmFileTls("fs_obj_hanyousu_light_ao_j.GVM");
+    } else {
+        resource = new BmlResource(1, &fs_obj_hanyousu_body1_resource_descriptor, 0, 0, NULL);
+        key_generic_sw_shared_resource_ptrs[0] = resource;
+        resource = new BmlResource(1, &fs_obj_hanyousu_light_resource_descriptor, 0, 0, NULL);
+        key_generic_sw_shared_resource_ptrs[1] = resource;
+        key_generic_sw_texture_lists = new NJS_TEXLIST *[3];
+        key_generic_sw_texture_lists[0] = key_generic_sw_shared_resource_ptrs[0]->models[0].texlist;
+        key_generic_sw_texture_lists[1] = key_generic_sw_shared_resource_ptrs[1]->models[0].texlist;
+        key_generic_sw_texture_lists[2] = LoadPvmFileTls("fs_obj_hanyousu_light_ao.GVM");
+    }
+}
+
+void TOKeyGenericSw::free_shared_resources() {
+    if (key_generic_sw_texture_lists != NULL) {
+        free_if_valid(key_generic_sw_texture_lists[2]);
+        if (key_generic_sw_texture_lists != NULL) {
+            delete[] key_generic_sw_texture_lists;
+            key_generic_sw_texture_lists = NULL;
+        }
+    }
+    if (key_generic_sw_shared_resource_ptrs[1] != NULL) {
+        delete (BmlResource *)key_generic_sw_shared_resource_ptrs[1];
+        key_generic_sw_shared_resource_ptrs[1] = NULL;
+    }
+    if (key_generic_sw_shared_resource_ptrs[0] != NULL) {
+        delete (BmlResource *)key_generic_sw_shared_resource_ptrs[0];
+        key_generic_sw_shared_resource_ptrs[0] = NULL;
+    }
+}
+
+void *TOKeyGenericSw::create(ObjectSetData *set_data) {
+    return new TOKeyGenericSw(tl_05, set_data);
+}
+
+void TOKeyGenericSw::update_switch_on() {
+    update_anim_phase();
+    submit_cursor_target();
+    on_state = 1;
+    off_state = 0;
+    off_state_copy = 0;
+    on_state_copy = on_state;
+}
+
+void TOKeyGenericSw::update_switch_off() {
+    update_anim_phase();
+    submit_cursor_target();
+    off_state = 1;
+    on_state = 0;
+    on_state_copy = 0;
+    off_state_copy = off_state;
+}
 
 void TOKeyGenericSw::render() {
     if (update_object_view_visibility(view_range, model_radius) == 0) {
@@ -82,98 +176,4 @@ void TOKeyGenericSw::render() {
     end_effect_render();
 }
 
-void TOKeyGenericSw::update_switch_off() {
-    update_anim_phase();
-    submit_cursor_target();
-    off_state = 1;
-    on_state = 0;
-    on_state_copy = 0;
-    off_state_copy = off_state;
-}
-
-void TOKeyGenericSw::update_switch_on() {
-    update_anim_phase();
-    submit_cursor_target();
-    on_state = 1;
-    off_state = 0;
-    off_state_copy = 0;
-    on_state_copy = on_state;
-}
-
-void *TOKeyGenericSw::create(ObjectSetData *set_data) {
-    return new TOKeyGenericSw(tl_05, set_data);
-}
-
-void TOKeyGenericSw::free_shared_resources() {
-    if (key_generic_sw_texture_lists != NULL) {
-        free_if_valid(key_generic_sw_texture_lists[2]);
-        if (key_generic_sw_texture_lists != NULL) {
-            delete[] key_generic_sw_texture_lists;
-            key_generic_sw_texture_lists = NULL;
-        }
-    }
-    if (key_generic_sw_shared_resource_ptrs[1] != NULL) {
-        delete (BmlResource *)key_generic_sw_shared_resource_ptrs[1];
-        key_generic_sw_shared_resource_ptrs[1] = NULL;
-    }
-    if (key_generic_sw_shared_resource_ptrs[0] != NULL) {
-        delete (BmlResource *)key_generic_sw_shared_resource_ptrs[0];
-        key_generic_sw_shared_resource_ptrs[0] = NULL;
-    }
-}
-
-void TOKeyGenericSw::load_resources() {
-    s32 area = get_current_floor_area();
-    BmlResource *resource;
-
-    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER || area == AREA_SEABED_LOWER) {
-        resource = new BmlResource(1, &fs_obj_hanyousu_body1_j_resource_descriptor, 0, 0, NULL);
-        key_generic_sw_shared_resource_ptrs[0] = resource;
-        resource = new BmlResource(1, &fs_obj_hanyousu_light_j_resource_descriptor, 0, 0, NULL);
-        key_generic_sw_shared_resource_ptrs[1] = resource;
-        key_generic_sw_texture_lists = new NJS_TEXLIST *[3];
-        key_generic_sw_texture_lists[0] = key_generic_sw_shared_resource_ptrs[0]->models[0].texlist;
-        key_generic_sw_texture_lists[1] = key_generic_sw_shared_resource_ptrs[1]->models[0].texlist;
-        key_generic_sw_texture_lists[2] = LoadPvmFileTls("fs_obj_hanyousu_light_ao_j.GVM");
-    } else {
-        resource = new BmlResource(1, &fs_obj_hanyousu_body1_resource_descriptor, 0, 0, NULL);
-        key_generic_sw_shared_resource_ptrs[0] = resource;
-        resource = new BmlResource(1, &fs_obj_hanyousu_light_resource_descriptor, 0, 0, NULL);
-        key_generic_sw_shared_resource_ptrs[1] = resource;
-        key_generic_sw_texture_lists = new NJS_TEXLIST *[3];
-        key_generic_sw_texture_lists[0] = key_generic_sw_shared_resource_ptrs[0]->models[0].texlist;
-        key_generic_sw_texture_lists[1] = key_generic_sw_shared_resource_ptrs[1]->models[0].texlist;
-        key_generic_sw_texture_lists[2] = LoadPvmFileTls("fs_obj_hanyousu_light_ao.GVM");
-    }
-}
-
-TOKeyGenericSw::~TOKeyGenericSw() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-TOKeyGenericSw::TOKeyGenericSw(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {
-    m_name = key_generic_sw_name;
-    apply_object_set_data(set_data);
-    init_switch_id();
-    model = key_generic_sw_shared_resource_ptrs[1]->models[0].model;
-    motion = key_generic_sw_shared_resource_ptrs[1]->motions[0].motion;
-    animation_end_frame = (f32)motion->nbFrame - 1.0f;
-    animation_step = 2.0f;
-    texlist = key_generic_sw_texture_lists[1];
-    init_collision_body_parts(this, key_generic_sw_collision_body, 1);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    view_range = 400.0f;
-    model_radius = 40.0f;
-    if (mode != KEY_MODE_NONE && scale.x < 0.0f) {
-        mode = KEY_MODE_TOGGLE;
-    } else {
-        mode = KEY_MODE_ONCE;
-    }
-    floor_area = get_current_floor_area();
-    on_state = 0;
-    on_state_copy = 0;
-    off_state = 0;
-    off_state_copy = 0;
-}
+void TOKeyGenericSw::debug_draw_key_extra() {}

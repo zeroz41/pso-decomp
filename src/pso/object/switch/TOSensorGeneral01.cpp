@@ -25,35 +25,54 @@ const char *sensor_general01_class_name = "TOSensorGeneral01";
 BmlResource *sensor_general_shared_bml_archive;
 NJS_TEXLIST **sensor_general01_texture_lists;
 
-void TOSensorGeneral01::update_switch_off() {
-    rotation.y = rotation.y + 0x147;
-    head_angle = head_angle + 0x28F;
+TOSensorGeneral01::TOSensorGeneral01(TObject *parent, ObjectSetData *set_data) : TOSensor(parent) {
+    m_name = sensor_general01_class_name;
+    apply_object_set_data(set_data);
+    init_switch_id();
+    texlist = sensor_general01_texture_lists[0];
+    model = sensor_general_shared_bml_archive->models[0].model;
+    view_range = 400.0f;
+    model_radius = model->chunk_model->r;
+    activate_range = 50.0f + scale.x;
+    if (activate_range < 0.0f) {
+        activate_range = 0.0f;
+    }
+    if (set_params[1] < 0) {
+        mode = 2;
+    } else {
+        mode = 1;
+    }
+    head_angle = 0;
+    lamps_dark = 3;
+    lamp_timer = 90;
 }
 
-void TOSensorGeneral01::update_switch_on() {
-    head_angle = head_angle + 0x28F;
-    lamp_timer = lamp_timer - 1;
-    if (lamp_timer < 0) {
-        lamp_timer = 0;
-        lamps_dark = 0;
-        rotation.y = rotation.y + ANGLE_DEGREES(18);
-        position.y += 1.0f;
-        return;
+TOSensorGeneral01::~TOSensorGeneral01() {}
+
+void TOSensorGeneral01::load_assets() {
+    BmlResource *resource = new BmlResource(1, &sensor_general01_resource_descriptor, 0, 0, NULL);
+    sensor_general_shared_bml_archive = resource;
+    sensor_general01_texture_lists = new NJS_TEXLIST *[2];
+    sensor_general01_texture_lists[1] = sensor_general_shared_bml_archive->models[0].texlist;
+    sensor_general01_texture_lists[0] = LoadPvmFileTls("fs_obj_sensor_r.gvm");
+}
+
+void TOSensorGeneral01::free_assets() {
+    if (sensor_general01_texture_lists != NULL) {
+        free_if_valid(sensor_general01_texture_lists[0]);
+        if (sensor_general01_texture_lists != NULL) {
+            delete[] sensor_general01_texture_lists;
+            sensor_general01_texture_lists = NULL;
+        }
     }
-    if ((f32)lamp_timer < 30.0f) {
-        lamps_dark = 1;
-        rotation.y = rotation.y + 0x147;
-        return;
+    if (sensor_general_shared_bml_archive != NULL) {
+        delete sensor_general_shared_bml_archive;
+        sensor_general_shared_bml_archive = NULL;
     }
-    if ((f32)lamp_timer < 60.0f) {
-        lamps_dark = 2;
-        rotation.y = rotation.y + 0x147;
-        return;
-    }
-    if ((f32)lamp_timer < 90.0f) {
-        lamps_dark = 3;
-        rotation.y = rotation.y + 0x147;
-    }
+}
+
+void *TOSensorGeneral01::create(ObjectSetData *set_data) {
+    return new TOSensorGeneral01(tl_05, set_data);
 }
 
 void TOSensorGeneral01::render() {
@@ -92,52 +111,33 @@ void TOSensorGeneral01::render() {
     }
 }
 
-void *TOSensorGeneral01::create(ObjectSetData *set_data) {
-    return new TOSensorGeneral01(tl_05, set_data);
+void TOSensorGeneral01::update_switch_on() {
+    head_angle = head_angle + 0x28F;
+    lamp_timer = lamp_timer - 1;
+    if (lamp_timer < 0) {
+        lamp_timer = 0;
+        lamps_dark = 0;
+        rotation.y = rotation.y + ANGLE_DEGREES(18);
+        position.y += 1.0f;
+        return;
+    }
+    if ((f32)lamp_timer < 30.0f) {
+        lamps_dark = 1;
+        rotation.y = rotation.y + 0x147;
+        return;
+    }
+    if ((f32)lamp_timer < 60.0f) {
+        lamps_dark = 2;
+        rotation.y = rotation.y + 0x147;
+        return;
+    }
+    if ((f32)lamp_timer < 90.0f) {
+        lamps_dark = 3;
+        rotation.y = rotation.y + 0x147;
+    }
 }
 
-void TOSensorGeneral01::free_assets() {
-    if (sensor_general01_texture_lists != NULL) {
-        free_if_valid(sensor_general01_texture_lists[0]);
-        if (sensor_general01_texture_lists != NULL) {
-            delete[] sensor_general01_texture_lists;
-            sensor_general01_texture_lists = NULL;
-        }
-    }
-    if (sensor_general_shared_bml_archive != NULL) {
-        delete sensor_general_shared_bml_archive;
-        sensor_general_shared_bml_archive = NULL;
-    }
-}
-
-void TOSensorGeneral01::load_assets() {
-    BmlResource *resource = new BmlResource(1, &sensor_general01_resource_descriptor, 0, 0, NULL);
-    sensor_general_shared_bml_archive = resource;
-    sensor_general01_texture_lists = new NJS_TEXLIST *[2];
-    sensor_general01_texture_lists[1] = sensor_general_shared_bml_archive->models[0].texlist;
-    sensor_general01_texture_lists[0] = LoadPvmFileTls("fs_obj_sensor_r.gvm");
-}
-
-TOSensorGeneral01::~TOSensorGeneral01() {}
-
-TOSensorGeneral01::TOSensorGeneral01(TObject *parent, ObjectSetData *set_data) : TOSensor(parent) {
-    m_name = sensor_general01_class_name;
-    apply_object_set_data(set_data);
-    init_switch_id();
-    texlist = sensor_general01_texture_lists[0];
-    model = sensor_general_shared_bml_archive->models[0].model;
-    view_range = 400.0f;
-    model_radius = model->chunk_model->r;
-    activate_range = 50.0f + scale.x;
-    if (activate_range < 0.0f) {
-        activate_range = 0.0f;
-    }
-    if (set_params[1] < 0) {
-        mode = 2;
-    } else {
-        mode = 1;
-    }
-    head_angle = 0;
-    lamps_dark = 3;
-    lamp_timer = 90;
+void TOSensorGeneral01::update_switch_off() {
+    rotation.y = rotation.y + 0x147;
+    head_angle = head_angle + 0x28F;
 }

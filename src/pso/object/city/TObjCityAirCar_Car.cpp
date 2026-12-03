@@ -38,10 +38,6 @@
 #include "ArrayCount.h"
 
 
-// Deferred TU: code is generated last-defined-first, so the functions are written in
-// reverse address order (.text and the vtables then come out in the original order).
-
-
 extern "C" {
 BmlResource *city_air_car_model_resource;
 NJS_TEXLIST *city_air_car_model_handle;
@@ -49,8 +45,6 @@ NJS_TEXLIST *city_air_car_model_handle;
 
 BmlResource *city_common_model_archive;
 NJS_TEXLIST *city_common_texture_list;
-
-#pragma defer_codegen on
 
 const char *TObjCityAirCar_Ctrl::class_name = "TObjCityAirCar_Ctrl";
 const char *TObjCityAirCar_Car::class_name = "TObjCityAirCar_Car";
@@ -62,6 +56,7 @@ StripBufferPair *air_car_buffer_pair_table[6];
 NJS_OBJECT *get_city_common_model(s32 i) {
     return (NJS_OBJECT *)city_common_model_archive->models[i].model;
 }
+
 NJS_MOTION *get_city_common_motion(s32 i) {
     return city_common_model_archive->motions[i].motion;
 }
@@ -147,6 +142,7 @@ s32 sample_aircar_path_position(s32 lane, Vec *pos, f32 frame) {
 
 #pragma push
 #pragma opt_propagation off
+
 TObjCityAirCar_Ctrl::TObjCityAirCar_Ctrl(TObject *parent) : TObject(parent) {
     s32 i;
     s32 j;
@@ -169,7 +165,6 @@ TObjCityAirCar_Ctrl::TObjCityAirCar_Ctrl(TObject *parent) : TObject(parent) {
 TObjCityAirCar_Ctrl::~TObjCityAirCar_Ctrl() {
 
 }
-
 
 void TObjCityAirCar_Ctrl::run_task() {
     s32 i;
@@ -228,7 +223,6 @@ void TObjCityAirCar_Ctrl::run_task() {
 
 void TObjCityAirCar_Ctrl::render() {  }
 
-
 TObjCityAirCar_Car::TObjCityAirCar_Car(TObject *parent, s32 lane, s32 model_type, f32 path_speed) : TObjBase(parent) {
     m_name = TObjCityAirCar_Car::class_name;
     path_frame = 0.0f;
@@ -248,9 +242,9 @@ TObjCityAirCar_Car::~TObjCityAirCar_Car() {
     }
 }
 
-
 f32 TObjCityAirCar_Car::get_path_frame() { return path_frame; }
 f32 TObjCityAirCar_Car::get_path_speed() { return path_speed; }
+
 
 s32 TObjCityAirCar_Car::update_path_motion() {
     Vec a;
@@ -310,6 +304,7 @@ s32 TObjCityAirCar_Car::update_path_motion() {
     rotation.x = r;
     return ok;
 }
+
 void TObjCityAirCar_Car::run_task() {
     Vec v;
     f32 scale;

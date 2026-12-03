@@ -12,9 +12,20 @@ BmlResourceDescriptor bm_n_eow_i_body_resource_descriptor = { "bm_n_eow_i_body.b
 const char *TObjNpcFemaleOld::name = "TObjNpcFemaleOld";
 BmlResource *TObjNpcFemaleOld::static_instance;
 
-void *TObjNpcFemaleOld::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcFemaleOld(control, set_data);
+TObjNpcFemaleOld::TObjNpcFemaleOld(TObject *parent, EnemyPlacement *set_data) : TObjNpcFemale(parent) {
+    this->m_name = name;
+    this->apply_set_data(set_data);
+    init_position_vectors();
+    this->model = static_instance->models->model;
+    this->texlist = static_instance->models->texlist;
+    this->setup_common();
+}
+
+TObjNpcFemaleOld::~TObjNpcFemaleOld() {}
+
+void TObjNpcFemaleOld::load_resource_instance() {
+    BmlResource *resource = new BmlResource(1, &bm_n_eow_i_body_resource_descriptor, 0, 0, NULL);
+    static_instance = resource;
 }
 
 void TObjNpcFemaleOld::destroy_static_instance() {
@@ -24,18 +35,7 @@ void TObjNpcFemaleOld::destroy_static_instance() {
     }
 }
 
-void TObjNpcFemaleOld::load_resource_instance() {
-    BmlResource *resource = new BmlResource(1, &bm_n_eow_i_body_resource_descriptor, 0, 0, NULL);
-    static_instance = resource;
-}
-
-TObjNpcFemaleOld::~TObjNpcFemaleOld() {}
-
-TObjNpcFemaleOld::TObjNpcFemaleOld(TObject *parent, EnemyPlacement *set_data) : TObjNpcFemale(parent) {
-    this->m_name = name;
-    this->apply_set_data(set_data);
-    init_position_vectors();
-    this->model = static_instance->models->model;
-    this->texlist = static_instance->models->texlist;
-    this->setup_common();
+void *TObjNpcFemaleOld::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcFemaleOld(control, set_data);
 }

@@ -36,13 +36,49 @@ extern "C" {
 
 const char *light_class_name = "TObjLight";
 
-void TObjLight::render() {  }
+}
+
+void *TObjLight::create(ObjectSetData *set_data) {
+    if (is_split_screen()) {
+        return NULL;
+    }
+    return new TObjLight(tl_05, set_data);
+}
+
+TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    TObjLight *light = this;
+    light->m_name = light_class_name;
+    (light)->apply_object_set_data(set_data);
+    light->light_room = (s32) set_data->room;
+    light->actor_color.a = 0.5f;
+    light->actor_color.r = (f32) light->scale.x;
+    light->actor_color.g = (f32) light->scale.y;
+    light->actor_color.b = (f32) light->scale.z;
+    light->actor_direction.x = 0.0f;
+    light->actor_direction.y = 0.0f;
+    light->actor_direction.z = 0.0f;
+    light->phase = 0;
+    copy_argb(&light->scene_color, &scene_light_state.color);
+    VecCopy(&light->scene_direction, &scene_light_state.view_direction);
+    light->actor_color.a = 0.5f;
+    light->actor_color.r = 0.0f;
+    light->actor_color.g = 0.0f;
+    light->actor_color.b = 0.0f;
+    light->disallow_rendering();
+}
+
+TObjLight::~TObjLight() {
+    this->mask_object_set_row_flags(-3);
+}
+
+extern "C" {
 
 // The original reaches the forward vector's initialiser with its own lis/addi, not
 // from a pooled .rodata base: pool_data is off for this function.
 #pragma push
 #pragma pool_data off
 #pragma fp_contract on
+
 void TObjLight::run_task() {
     s32 hi;
     if (xyz_distance_squared(&position, &camera_ctrl_instance->pos) > 160000.0f) {
@@ -144,37 +180,5 @@ void TObjLight::run_task() {
 }
 #pragma pop
 
-}
-TObjLight::~TObjLight() {
-    this->mask_object_set_row_flags(-3);
-}
-
-
-TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    TObjLight *light = this;
-    light->m_name = light_class_name;
-    (light)->apply_object_set_data(set_data);
-    light->light_room = (s32) set_data->room;
-    light->actor_color.a = 0.5f;
-    light->actor_color.r = (f32) light->scale.x;
-    light->actor_color.g = (f32) light->scale.y;
-    light->actor_color.b = (f32) light->scale.z;
-    light->actor_direction.x = 0.0f;
-    light->actor_direction.y = 0.0f;
-    light->actor_direction.z = 0.0f;
-    light->phase = 0;
-    copy_argb(&light->scene_color, &scene_light_state.color);
-    VecCopy(&light->scene_direction, &scene_light_state.view_direction);
-    light->actor_color.a = 0.5f;
-    light->actor_color.r = 0.0f;
-    light->actor_color.g = 0.0f;
-    light->actor_color.b = 0.0f;
-    light->disallow_rendering();
-}
-
-void *TObjLight::create(ObjectSetData *set_data) {
-    if (is_split_screen()) {
-        return NULL;
-    }
-    return new TObjLight(tl_05, set_data);
+void TObjLight::render() {  }
 }

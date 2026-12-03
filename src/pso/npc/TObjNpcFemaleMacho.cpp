@@ -12,9 +12,20 @@ BmlResourceDescriptor bm_n_emw_i_body_resource_descriptor = { "bm_n_emw_i_body.b
 const char *TObjNpcFemaleMacho::name = "TObjNpcFemaleMacho";
 BmlResource *TObjNpcFemaleMacho::lobby_resource;
 
-void *TObjNpcFemaleMacho::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcFemaleMacho(control, set_data);
+TObjNpcFemaleMacho::TObjNpcFemaleMacho(TObject *parent, EnemyPlacement *set_data) : TObjNpcFemale(parent) {
+    this->m_name = name;
+    this->apply_set_data(set_data);
+    init_position_vectors();
+    this->model = lobby_resource->models->model;
+    this->texlist = lobby_resource->models->texlist;
+    this->setup_common();
+}
+
+TObjNpcFemaleMacho::~TObjNpcFemaleMacho() {}
+
+void TObjNpcFemaleMacho::load_resources() {
+    BmlResource *resource = new BmlResource(1, &bm_n_emw_i_body_resource_descriptor, 0, 0, NULL);
+    lobby_resource = resource;
 }
 
 void TObjNpcFemaleMacho::close_dialog_window() {
@@ -24,18 +35,7 @@ void TObjNpcFemaleMacho::close_dialog_window() {
     }
 }
 
-void TObjNpcFemaleMacho::load_resources() {
-    BmlResource *resource = new BmlResource(1, &bm_n_emw_i_body_resource_descriptor, 0, 0, NULL);
-    lobby_resource = resource;
-}
-
-TObjNpcFemaleMacho::~TObjNpcFemaleMacho() {}
-
-TObjNpcFemaleMacho::TObjNpcFemaleMacho(TObject *parent, EnemyPlacement *set_data) : TObjNpcFemale(parent) {
-    this->m_name = name;
-    this->apply_set_data(set_data);
-    init_position_vectors();
-    this->model = lobby_resource->models->model;
-    this->texlist = lobby_resource->models->texlist;
-    this->setup_common();
+void *TObjNpcFemaleMacho::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcFemaleMacho(control, set_data);
 }

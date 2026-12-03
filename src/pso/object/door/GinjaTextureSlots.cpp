@@ -5,6 +5,28 @@
 #include <string.h>
 #include "pso/render/GinjaTexture.h"
 
+void set_material_texture_slot(GinjaDrawRecord *draw, u32 slot) {
+    GinjaParameter *p;
+    u32 i;
+    if (draw != NULL) {
+        p = draw->parameters;
+        for (i = 0; i < draw->parameter_count; i++, p++) {
+            if (p->kind == 8) {
+                p->value = p->value & 0xFFFFE000;
+                p->value = p->value | (slot & 0x1FFF);
+            }
+        }
+    }
+}
+
+void set_ginja_model_texture_slot(GinjaModel *model, u32 slot) {
+    if (model->primary != NULL) {
+        set_material_texture_slot(model->primary, slot);
+    }
+    if (model->secondary != NULL) {
+        set_material_texture_slot(model->secondary, slot);
+    }
+}
 
 s32 find_texture_entry_by_name(const NJS_TEXLIST *list, const char *name) {
     const NJS_TEXNAME *ents;
@@ -20,27 +42,4 @@ s32 find_texture_entry_by_name(const NJS_TEXLIST *list, const char *name) {
         }
     }
     return -1;
-}
-
-void set_ginja_model_texture_slot(GinjaModel *model, u32 slot) {
-    if (model->primary != NULL) {
-        set_material_texture_slot(model->primary, slot);
-    }
-    if (model->secondary != NULL) {
-        set_material_texture_slot(model->secondary, slot);
-    }
-}
-
-void set_material_texture_slot(GinjaDrawRecord *draw, u32 slot) {
-    GinjaParameter *p;
-    u32 i;
-    if (draw != NULL) {
-        p = draw->parameters;
-        for (i = 0; i < draw->parameter_count; i++, p++) {
-            if (p->kind == 8) {
-                p->value = p->value & 0xFFFFE000;
-                p->value = p->value | (slot & 0x1FFF);
-            }
-        }
-    }
 }

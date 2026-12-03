@@ -95,13 +95,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-// The original TU was built with deferred codegen: functions below are in reverse
-// address order, and the pool (three {3, 2} initializers, then the float literals
-// and "%xF" in first-use order) comes out exactly as in the original .sdata2.
-#pragma defer_codegen on
-
-
-
 // The table is 4-aligned in the original, so its entries are float pairs, not s64.
 
 
@@ -109,9 +102,6 @@ BmlResource *forest_warp_bml_resource;
 NJS_TEXLIST *forest_warp_texture_list;
 // Set by TLobby while a quest is in progress; TObjAreaWarp's ctor reads it.
 s32 lobby_quest_progress_flag;
-
-
-// Function definitions in reverse address order (defer_codegen emits them reversed).
 
 static __declspec(section ".rodata") const char forest_warp_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp.gj";
 static __declspec(section ".rodata") const char forest_warp_beam_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_warp_beam.gj";
@@ -150,7 +140,7 @@ extern __declspec(section ".data") const WarpStringScreenPosition warp_string_sc
 };
 
 // The tail after load_forest_warp_resources (the original's inline helpers and
-// ~TObjMapWarpForest), in reverse address order like the rest.
+// ~TObjMapWarpForest).
 void PlayerPadBinding::enable_buttons(u32 mask) { enabled_buttons |= mask; }
 
 void PlayerPadBinding::disable_buttons(u32 mask) { enabled_buttons &= ~mask; }
@@ -181,7 +171,6 @@ void load_forest_warp_resources(void) {
     forest_warp_bml_resource = resource;
     forest_warp_texture_list = LoadPvmFileTls("fs_obj_warp.gvm");
 }
-
 
 void TObjWarpBase::free_globals() {
     if (forest_warp_texture_list != NULL) {
@@ -338,7 +327,6 @@ s32 TObjMapWarp::can_warp(u16 client_id) {
     }
     return 1;
 }
-
 
 void TObjMapWarp::process_player_warps() {
     s32 i;
@@ -1027,6 +1015,7 @@ void TObjWarpString::delay_before_fade_in() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjWarpString::update_fade_in() {
     alpha += 10.0f;
     if (alpha > 255.0f) {
@@ -1105,7 +1094,6 @@ s64 TObjWarpString::get_screen_position(u16 client_id) {
 TObjWarpString *create_TObjWarpString(char *text, u16 client_id) {
     return new TObjWarpString(tl_clipout, text, client_id);
 }
-
 
 const char *TObjAreaWarpEndingJung::class_name = "TObjAreaWarpEndingJung";
 

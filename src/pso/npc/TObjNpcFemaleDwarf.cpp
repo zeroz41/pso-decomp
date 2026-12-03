@@ -12,9 +12,20 @@ BmlResourceDescriptor bm_n_efsw_i_body_resource_descriptor = { "bm_n_efsw_i_body
 const char *TObjNpcFemaleDwarf::name = "TObjNpcFemaleDwarf";
 BmlResource *TObjNpcFemaleDwarf::static_data;
 
-void *TObjNpcFemaleDwarf::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcFemaleDwarf(control, set_data);
+TObjNpcFemaleDwarf::TObjNpcFemaleDwarf(TObject *parent, EnemyPlacement *set_data) : TObjNpcFemale(parent) {
+    this->m_name = name;
+    this->apply_set_data(set_data);
+    init_position_vectors();
+    this->model = static_data->models->model;
+    this->texlist = static_data->models->texlist;
+    this->setup_common();
+}
+
+TObjNpcFemaleDwarf::~TObjNpcFemaleDwarf() {}
+
+void TObjNpcFemaleDwarf::load_static_resource() {
+    BmlResource *resource = new BmlResource(1, &bm_n_efsw_i_body_resource_descriptor, 0, 0, NULL);
+    static_data = resource;
 }
 
 void TObjNpcFemaleDwarf::unload_static_data() {
@@ -24,18 +35,7 @@ void TObjNpcFemaleDwarf::unload_static_data() {
     }
 }
 
-void TObjNpcFemaleDwarf::load_static_resource() {
-    BmlResource *resource = new BmlResource(1, &bm_n_efsw_i_body_resource_descriptor, 0, 0, NULL);
-    static_data = resource;
-}
-
-TObjNpcFemaleDwarf::~TObjNpcFemaleDwarf() {}
-
-TObjNpcFemaleDwarf::TObjNpcFemaleDwarf(TObject *parent, EnemyPlacement *set_data) : TObjNpcFemale(parent) {
-    this->m_name = name;
-    this->apply_set_data(set_data);
-    init_position_vectors();
-    this->model = static_data->models->model;
-    this->texlist = static_data->models->texlist;
-    this->setup_common();
+void *TObjNpcFemaleDwarf::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcFemaleDwarf(control, set_data);
 }

@@ -17,9 +17,24 @@
 // Where the mist sits relative to the camera: straight ahead along its view axis.
 extern Vec mist_camera_forward;
 
-TObjMistCtrl *TObjMistCtrl::create(TObject *parent, ObjectSetData *set_data) {
-    return new TObjMistCtrl(parent, set_data);
+const char *TObjMistCtrl::class_name = "TObjMistCtrl";
+
+TObjMistCtrl::TObjMistCtrl(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    m_name = class_name;
+    if (set_data != NULL) {
+        apply_object_set_data(set_data);
+    }
+    particle = spawn_continuous_particle_effect_with_flags(&position, 512, 0x800);
 }
+
+TObjMistCtrl::~TObjMistCtrl() {
+    if (particle != NULL) {
+        particle->queue_destruction();
+        particle = NULL;
+    }
+}
+
+void TObjMistCtrl::run_task() { follow_camera(); }
 
 // Keeps the mist particles 60 units in front of the camera.
 void TObjMistCtrl::follow_camera() {
@@ -39,23 +54,8 @@ void TObjMistCtrl::follow_camera() {
     }
 }
 
-const char *TObjMistCtrl::class_name = "TObjMistCtrl";
-
-void TObjMistCtrl::run_task() { follow_camera(); }
-
-TObjMistCtrl::~TObjMistCtrl() {
-    if (particle != NULL) {
-        particle->queue_destruction();
-        particle = NULL;
-    }
-}
-
-TObjMistCtrl::TObjMistCtrl(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    m_name = class_name;
-    if (set_data != NULL) {
-        apply_object_set_data(set_data);
-    }
-    particle = spawn_continuous_particle_effect_with_flags(&position, 512, 0x800);
+TObjMistCtrl *TObjMistCtrl::create(TObject *parent, ObjectSetData *set_data) {
+    return new TObjMistCtrl(parent, set_data);
 }
 
 __declspec(section ".rodata") Vec mist_camera_forward = { 0, 0, -1.0f };

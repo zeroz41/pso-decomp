@@ -16,6 +16,33 @@ BmlResourceDescriptor aircon_cave02_shared_resource_desc = {
 const char *TOAirconCave02_class_name = "TOAirconCave02";
 BmlResource *aircon_cave02_bml_resource;
 
+TOAirconCave02::TOAirconCave02(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = TOAirconCave02_class_name;
+    apply_object_set_data(set_data);
+    model = aircon_cave02_bml_resource->models[0].model;
+    texlist = aircon_cave02_bml_resource->models[0].texlist;
+    view_range = 500.0f;
+    model_radius = 40.0f;
+}
+
+TOAirconCave02::~TOAirconCave02() {}
+
+void TOAirconCave02::load_shared_resource() {
+    BmlResource *resource = new BmlResource(1, &aircon_cave02_shared_resource_desc, 0, 0, NULL);
+    aircon_cave02_bml_resource = resource;
+}
+
+void TOAirconCave02::release_static_resource() {
+    if (aircon_cave02_bml_resource != NULL) {
+        delete aircon_cave02_bml_resource;
+        aircon_cave02_bml_resource = NULL;
+    }
+}
+
+void *TOAirconCave02::create(ObjectSetData *set_data) {
+    return new TOAirconCave02(tl_05, set_data);
+}
+
 void TOAirconCave02::render() {
     NJS_OBJECT *object = aircon_cave02_bml_resource->models[0].model;
     if (update_object_view_visibility(view_range, model_radius) != 0) {
@@ -26,31 +53,4 @@ void TOAirconCave02::render() {
         draw_ginja_object(object);
         pop_matrix();
     }
-}
-
-void *TOAirconCave02::create(ObjectSetData *set_data) {
-    return new TOAirconCave02(tl_05, set_data);
-}
-
-void TOAirconCave02::release_static_resource() {
-    if (aircon_cave02_bml_resource != NULL) {
-        delete aircon_cave02_bml_resource;
-        aircon_cave02_bml_resource = NULL;
-    }
-}
-
-void TOAirconCave02::load_shared_resource() {
-    BmlResource *resource = new BmlResource(1, &aircon_cave02_shared_resource_desc, 0, 0, NULL);
-    aircon_cave02_bml_resource = resource;
-}
-
-TOAirconCave02::~TOAirconCave02() {}
-
-TOAirconCave02::TOAirconCave02(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = TOAirconCave02_class_name;
-    apply_object_set_data(set_data);
-    model = aircon_cave02_bml_resource->models[0].model;
-    texlist = aircon_cave02_bml_resource->models[0].texlist;
-    view_range = 500.0f;
-    model_radius = 40.0f;
 }

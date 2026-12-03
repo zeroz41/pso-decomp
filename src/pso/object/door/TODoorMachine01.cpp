@@ -45,32 +45,137 @@ static CollisionBody door_machine01_collision_body[1] = {
 BmlResource *TODoorMachine01::bml_resource;
 NJS_TEXLIST **TODoorMachine01::texture_lists;
 
-void TODoorMachine01::update_demo() {}
+TODoorMachine01::TODoorMachine01(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
+    m_name = door_machine01_class_name;
+    apply_object_set_data(set_data);
+    model = bml_resource->models[0].model;
+    texlist = bml_resource->models[0].texlist;
+    motion = bml_resource->motions[0].motion;
+    animation_end_frame = (f32)motion->nbFrame - 1.0f;
+    animation_step = 0.5f;
+    init_collision_body_parts(this, door_machine01_collision_body, 1);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    init_door_switch_binding();
+    if (set_params[1] < 0) {
+        set_params[1] = 0;
+    } else if (set_params[1] > 4) {
+        set_params[1] = 4;
+    }
+    lit_count = set_params[1];
+    switch_count = 4 - lit_count;
+    light_color.a = 1.0f;
+    light_color.r = 1.0f;
+    light_color.g = 1.0f;
+    light_color.b = 1.0f;
+}
 
-void TODoorMachine01::update_open() {
-    if (!(door_flags & 1) || is_any_player_within_radius_xz(10000.0f) != 1) {
-        object_state = DOOR_CLOSING;
-        clear_player_status_flag(0, 8);
-        play_sound_effect(0x4004BC01, &position, 0, 0);
+TODoorMachine01::~TODoorMachine01() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TODoorMachine01::load_resources() {
+    BmlResource *resource;
+    texture_lists = new NJS_TEXLIST *[2];
+    if (enable_v2_features == 1 && is_ult_map()) {
+        resource = new BmlResource(1, &door_machine01_a_resource_descriptor, 0, 0, NULL);
+        bml_resource = resource;
+        texture_lists[0] = LoadPvmFileTls("fs_obj_ki_doa_r_a.gvm");
+    } else {
+        resource = new BmlResource(1, &door_machine01_resource_descriptor, 0, 0, NULL);
+        bml_resource = resource;
+        texture_lists[0] = LoadPvmFileTls("fs_obj_ki_doa_r.gvm");
+    }
+    texture_lists[1] = bml_resource->models[0].texlist;
+}
+
+void TODoorMachine01::destroy() {
+    if (texture_lists != NULL) {
+        free_if_valid(texture_lists[0]);
+        if (texture_lists != NULL) {
+            delete[] texture_lists;
+            texture_lists = NULL;
+        }
+    }
+    if (bml_resource != NULL) {
+        delete (BmlResource *)bml_resource;
+        bml_resource = NULL;
     }
 }
 
-void TODoorMachine01::update_closed() {
-    if ((door_flags & 1) && is_any_player_within_radius_xz(4900.0f) == 1) {
-        object_state = DOOR_OPENING;
-        set_indexed_flags(0, 8);
-        play_sound_effect(0x4004BC01, &position, 0, 0);
+void *TODoorMachine01::create(ObjectSetData *set_data) {
+    return new TODoorMachine01(tl_05, set_data);
+}
+
+void TODoorMachine01::render() {
+    NJS_OBJECT *node;
+    s32 lit;
+    if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f)) {
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, rotation.y);
+        if (object_state == DOOR_CLOSED) {
+            node = model->child;
+            lit = (door_flags >> LIGHT_LIT_SHIFT) & 1;
+            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[lit]));
+            push_matrix();
+            translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+            draw_ginja_model(node->model);
+            draw_switch_light(node->child, lit);
+            pop_matrix();
+            node = model->child->sibling;
+            lit = (door_flags >> (LIGHT_LIT_SHIFT + 1)) & 1;
+            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[lit]));
+            push_matrix();
+            translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+            draw_ginja_model(node->model);
+            node = node->child;
+            draw_switch_light(node, lit);
+            node = node->sibling;
+            lit = (door_flags >> (LIGHT_LIT_SHIFT + 2)) & 1;
+            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[lit]));
+            draw_switch_light(node, lit);
+            pop_matrix();
+            node = model->child->sibling->sibling;
+            lit = (door_flags >> (LIGHT_LIT_SHIFT + 3)) & 1;
+            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[lit]));
+            push_matrix();
+            translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+            draw_ginja_model(node->model);
+            draw_switch_light(node->child, lit);
+            pop_matrix();
+        } else {
+            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[1]));
+            draw_ginja_model_with_motion(model, motion, animation_frame);
+        }
+        pop_matrix();
     }
-    if (door_flags & PULSE_RISING) {
-        light_color.r += 0.1f;
-        if (1.0f <= light_color.r) {
-            door_flags &= ~PULSE_RISING;
-        }
-    } else {
-        light_color.r = light_color.r - 0.1f;
-        if (light_color.r <= 0.0f) {
-            door_flags |= PULSE_RISING;
-        }
+}
+
+void TODoorMachine01::draw_switch_light(NJS_OBJECT *node, s32 lit) {
+    u32 flags;
+    NJS_OBJECT *child;
+    if (lit != 1) {
+        flags = model_render_flags;
+        saved_model_render_flags = flags;
+        model_render_flags = flags | 0x10;
+        set_constant_material(&light_color);
+    }
+    begin_effect_render();
+    push_matrix();
+    translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
+    draw_ginja_model(node->model);
+    child = node->child;
+    push_matrix();
+    translate_matrix(0, child->pos[0], child->pos[1], child->pos[2]);
+    draw_ginja_model(child->model);
+    pop_matrix();
+    pop_matrix();
+    end_effect_render();
+    if (lit != 1) {
+        set_constant_material(&chunk_material_color_half_alpha_f32);
+        model_render_flags = saved_model_render_flags;
     }
 }
 
@@ -139,136 +244,31 @@ void TODoorMachine01::update_door_switch_state() {
     }
 }
 
-void TODoorMachine01::draw_switch_light(NJS_OBJECT *node, s32 lit) {
-    u32 flags;
-    NJS_OBJECT *child;
-    if (lit != 1) {
-        flags = model_render_flags;
-        saved_model_render_flags = flags;
-        model_render_flags = flags | 0x10;
-        set_constant_material(&light_color);
+void TODoorMachine01::update_closed() {
+    if ((door_flags & 1) && is_any_player_within_radius_xz(4900.0f) == 1) {
+        object_state = DOOR_OPENING;
+        set_indexed_flags(0, 8);
+        play_sound_effect(0x4004BC01, &position, 0, 0);
     }
-    begin_effect_render();
-    push_matrix();
-    translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
-    draw_ginja_model(node->model);
-    child = node->child;
-    push_matrix();
-    translate_matrix(0, child->pos[0], child->pos[1], child->pos[2]);
-    draw_ginja_model(child->model);
-    pop_matrix();
-    pop_matrix();
-    end_effect_render();
-    if (lit != 1) {
-        set_constant_material(&chunk_material_color_half_alpha_f32);
-        model_render_flags = saved_model_render_flags;
-    }
-}
-
-void TODoorMachine01::render() {
-    NJS_OBJECT *node;
-    s32 lit;
-    if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f)) {
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(NULL, rotation.y);
-        if (object_state == DOOR_CLOSED) {
-            node = model->child;
-            lit = (door_flags >> LIGHT_LIT_SHIFT) & 1;
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[lit]));
-            push_matrix();
-            translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
-            draw_ginja_model(node->model);
-            draw_switch_light(node->child, lit);
-            pop_matrix();
-            node = model->child->sibling;
-            lit = (door_flags >> (LIGHT_LIT_SHIFT + 1)) & 1;
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[lit]));
-            push_matrix();
-            translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
-            draw_ginja_model(node->model);
-            node = node->child;
-            draw_switch_light(node, lit);
-            node = node->sibling;
-            lit = (door_flags >> (LIGHT_LIT_SHIFT + 2)) & 1;
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[lit]));
-            draw_switch_light(node, lit);
-            pop_matrix();
-            node = model->child->sibling->sibling;
-            lit = (door_flags >> (LIGHT_LIT_SHIFT + 3)) & 1;
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[lit]));
-            push_matrix();
-            translate_matrix(0, node->pos[0], node->pos[1], node->pos[2]);
-            draw_ginja_model(node->model);
-            draw_switch_light(node->child, lit);
-            pop_matrix();
-        } else {
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[1]));
-            draw_ginja_model_with_motion(model, motion, animation_frame);
+    if (door_flags & PULSE_RISING) {
+        light_color.r += 0.1f;
+        if (1.0f <= light_color.r) {
+            door_flags &= ~PULSE_RISING;
         }
-        pop_matrix();
-    }
-}
-
-void *TODoorMachine01::create(ObjectSetData *set_data) {
-    return new TODoorMachine01(tl_05, set_data);
-}
-
-void TODoorMachine01::destroy() {
-    if (texture_lists != NULL) {
-        free_if_valid(texture_lists[0]);
-        if (texture_lists != NULL) {
-            delete[] texture_lists;
-            texture_lists = NULL;
-        }
-    }
-    if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
-        bml_resource = NULL;
-    }
-}
-
-void TODoorMachine01::load_resources() {
-    BmlResource *resource;
-    texture_lists = new NJS_TEXLIST *[2];
-    if (enable_v2_features == 1 && is_ult_map()) {
-        resource = new BmlResource(1, &door_machine01_a_resource_descriptor, 0, 0, NULL);
-        bml_resource = resource;
-        texture_lists[0] = LoadPvmFileTls("fs_obj_ki_doa_r_a.gvm");
     } else {
-        resource = new BmlResource(1, &door_machine01_resource_descriptor, 0, 0, NULL);
-        bml_resource = resource;
-        texture_lists[0] = LoadPvmFileTls("fs_obj_ki_doa_r.gvm");
+        light_color.r = light_color.r - 0.1f;
+        if (light_color.r <= 0.0f) {
+            door_flags |= PULSE_RISING;
+        }
     }
-    texture_lists[1] = bml_resource->models[0].texlist;
 }
 
-TODoorMachine01::~TODoorMachine01() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
+void TODoorMachine01::update_open() {
+    if (!(door_flags & 1) || is_any_player_within_radius_xz(10000.0f) != 1) {
+        object_state = DOOR_CLOSING;
+        clear_player_status_flag(0, 8);
+        play_sound_effect(0x4004BC01, &position, 0, 0);
+    }
 }
 
-TODoorMachine01::TODoorMachine01(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
-    m_name = door_machine01_class_name;
-    apply_object_set_data(set_data);
-    model = bml_resource->models[0].model;
-    texlist = bml_resource->models[0].texlist;
-    motion = bml_resource->motions[0].motion;
-    animation_end_frame = (f32)motion->nbFrame - 1.0f;
-    animation_step = 0.5f;
-    init_collision_body_parts(this, door_machine01_collision_body, 1);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    init_door_switch_binding();
-    if (set_params[1] < 0) {
-        set_params[1] = 0;
-    } else if (set_params[1] > 4) {
-        set_params[1] = 4;
-    }
-    lit_count = set_params[1];
-    switch_count = 4 - lit_count;
-    light_color.a = 1.0f;
-    light_color.r = 1.0f;
-    light_color.g = 1.0f;
-    light_color.b = 1.0f;
-}
+void TODoorMachine01::update_demo() {}

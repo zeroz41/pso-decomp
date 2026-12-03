@@ -12,30 +12,11 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/BmlResourceDescriptor.h"
 
-
-void *TObjNpcSoutokufu::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcSoutokufu(control, set_data);
-}
-
 const char *bm_npc_soutokufu_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_npc_soutokufu_model_names[2] = { "soutokufu_body.nj", NULL };
 BmlResourceDescriptor bm_npc_soutokufu_resource_descriptor = { "bm_npc_soutokufu.bml", bm_npc_soutokufu_model_names, bm_npc_soutokufu_motion_names, 1, 0 };
 const char *TObjNpcSoutokufu::name = "TObjNpcSoutokufu";
 BmlResource *TObjNpcSoutokufu::shared_model_resource;
-
-void TObjNpcSoutokufu::close_dialog_window() {
-    if (shared_model_resource != NULL) {
-        delete shared_model_resource;
-        shared_model_resource = NULL;
-    }
-}
-
-void TObjNpcSoutokufu::load_shared_resource() {
-    shared_model_resource = new BmlResource(1, &bm_npc_soutokufu_resource_descriptor, 0, 0, NULL);
-}
-
-TObjNpcSoutokufu::~TObjNpcSoutokufu() {}
 
 TObjNpcSoutokufu::TObjNpcSoutokufu(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
     this->m_name = name;
@@ -44,4 +25,22 @@ TObjNpcSoutokufu::TObjNpcSoutokufu(TObject *parent, EnemyPlacement *set_data) : 
     model = get_bml_model(shared_model_resource, 0);
     texlist = get_bml_texlist(shared_model_resource, 0);
     this->setup_common();
+}
+
+TObjNpcSoutokufu::~TObjNpcSoutokufu() {}
+
+void TObjNpcSoutokufu::load_shared_resource() {
+    shared_model_resource = new BmlResource(1, &bm_npc_soutokufu_resource_descriptor, 0, 0, NULL);
+}
+
+void TObjNpcSoutokufu::close_dialog_window() {
+    if (shared_model_resource != NULL) {
+        delete shared_model_resource;
+        shared_model_resource = NULL;
+    }
+}
+
+void *TObjNpcSoutokufu::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcSoutokufu(control, set_data);
 }

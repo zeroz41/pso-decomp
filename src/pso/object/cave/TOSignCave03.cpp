@@ -20,6 +20,33 @@ BmlResourceDescriptor bm_fs_obj_dokanban03_resource_descriptor = {
 const char *sign_cave03_class_name = "TOSignCave03";
 BmlResource *sign_cave03_bml_resource;
 
+TOSignCave03::TOSignCave03(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = sign_cave03_class_name;
+    apply_object_set_data(set_data);
+    model = sign_cave03_bml_resource->models[0].model;
+    texlist = sign_cave03_bml_resource->models[0].texlist;
+    view_range = 500.0f;
+    model_radius = 300.0f;
+}
+
+TOSignCave03::~TOSignCave03() {}
+
+void TOSignCave03::load_shared_resource() {
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_dokanban03_resource_descriptor, 0, 0, NULL);
+    sign_cave03_bml_resource = resource;
+}
+
+void TOSignCave03::release_static_resource() {
+    if (sign_cave03_bml_resource != NULL) {
+        delete sign_cave03_bml_resource;
+        sign_cave03_bml_resource = NULL;
+    }
+}
+
+void *TOSignCave03::create(ObjectSetData *set_data) {
+    return new TOSignCave03(tl_05, set_data);
+}
+
 void TOSignCave03::render() {
     NJS_OBJECT *node;
     if (update_object_view_visibility(view_range, model_radius) != 0) {
@@ -95,31 +122,4 @@ void TOSignCave03::render() {
         pop_matrix();
         pop_matrix();
     }
-}
-
-void *TOSignCave03::create(ObjectSetData *set_data) {
-    return new TOSignCave03(tl_05, set_data);
-}
-
-void TOSignCave03::release_static_resource() {
-    if (sign_cave03_bml_resource != NULL) {
-        delete sign_cave03_bml_resource;
-        sign_cave03_bml_resource = NULL;
-    }
-}
-
-void TOSignCave03::load_shared_resource() {
-    BmlResource *resource = new BmlResource(1, &bm_fs_obj_dokanban03_resource_descriptor, 0, 0, NULL);
-    sign_cave03_bml_resource = resource;
-}
-
-TOSignCave03::~TOSignCave03() {}
-
-TOSignCave03::TOSignCave03(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = sign_cave03_class_name;
-    apply_object_set_data(set_data);
-    model = sign_cave03_bml_resource->models[0].model;
-    texlist = sign_cave03_bml_resource->models[0].texlist;
-    view_range = 500.0f;
-    model_radius = 300.0f;
 }

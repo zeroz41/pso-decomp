@@ -23,31 +23,51 @@ const char *jungle_design_name = "TOJungleDesign";
 const s32 jungle_design_variant_table[3] = { 0, 1, 2 };
 BmlResource *jungle_design_shared_model_resource;
 
-void TOJungleDesign::init_design_variant() {
-    this->variant = this->set_params[0];
-    if (this->variant < 0) {
-        this->variant = 0;
-    }
-    if (this->variant > 2) {
-        this->variant = 2;
-    }
-    this->design_model = get_jungle_design_model(jungle_design_variant_table[this->variant]);
-    this->texlist = get_jungle_design_texlist(0);
-}
-
-
-void *TOJungleDesign::create(ObjectSetData *set_data) {
-    void *o = new TOJungleDesign(tl_05, set_data);
-    return o;
-}
-
-
 // One box per design variant.
 CollisionBody jungle_design_collision_desc_table[3] = {
     { { 0.0f, 0.0f, 0.0f }, 20.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
     { { 0.0f, 0.0f, 0.0f }, 10.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
     { { 0.0f, 0.0f, 0.0f }, 5.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+
+void TOJungleDesign::load_shared_resource() {
+    BmlResource *archive = new BmlResource(1, &bm_obj_jungle_tree_resource_descriptor, 0, 0, NULL);
+    jungle_design_shared_model_resource = archive;
+}
+
+void TOJungleDesign::free_shared_resource() {
+    if (jungle_design_shared_model_resource != NULL) {
+        delete jungle_design_shared_model_resource;
+        jungle_design_shared_model_resource = NULL;
+    }
+}
+
+NJS_OBJECT *get_jungle_design_model(s32 index) {
+    if (jungle_design_shared_model_resource != NULL) {
+        return get_bml_model(jungle_design_shared_model_resource, index);
+    }
+    return NULL;
+}
+
+NJS_TEXLIST *get_jungle_design_texlist(s32 index) {
+    if (jungle_design_shared_model_resource != NULL) {
+        return get_bml_texlist(jungle_design_shared_model_resource, index);
+    }
+    return NULL;
+}
+
+TOJungleDesign::TOJungleDesign(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+    this->m_name = jungle_design_name;
+    this->apply_object_set_data(set_data);
+    this->init_design_variant();
+    init_collision_body_parts(this, &jungle_design_collision_desc_table[this->variant], 1);
+    this->register_object_by_id();
+}
+
+TOJungleDesign::~TOJungleDesign() {
+    this->unregister_object_by_id();
+    free_collision_body_parts(this);
+}
 
 void TOJungleDesign::render() {
     if (this->update_object_view_visibility(400.0f, 40.0f) == 1) {
@@ -59,41 +79,20 @@ void TOJungleDesign::render() {
         pop_matrix();
     }
 }
-TOJungleDesign::~TOJungleDesign() {
-    this->unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-TOJungleDesign::TOJungleDesign(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
-    this->m_name = jungle_design_name;
-    this->apply_object_set_data(set_data);
-    this->init_design_variant();
-    init_collision_body_parts(this, &jungle_design_collision_desc_table[this->variant], 1);
-    this->register_object_by_id();
+
+void *TOJungleDesign::create(ObjectSetData *set_data) {
+    void *o = new TOJungleDesign(tl_05, set_data);
+    return o;
 }
 
-
-NJS_TEXLIST *get_jungle_design_texlist(s32 index) {
-    if (jungle_design_shared_model_resource != NULL) {
-        return get_bml_texlist(jungle_design_shared_model_resource, index);
+void TOJungleDesign::init_design_variant() {
+    this->variant = this->set_params[0];
+    if (this->variant < 0) {
+        this->variant = 0;
     }
-    return NULL;
-}
-NJS_OBJECT *get_jungle_design_model(s32 index) {
-    if (jungle_design_shared_model_resource != NULL) {
-        return get_bml_model(jungle_design_shared_model_resource, index);
+    if (this->variant > 2) {
+        this->variant = 2;
     }
-    return NULL;
-}
-
-
-void TOJungleDesign::free_shared_resource() {
-    if (jungle_design_shared_model_resource != NULL) {
-        delete jungle_design_shared_model_resource;
-        jungle_design_shared_model_resource = NULL;
-    }
-}
-
-void TOJungleDesign::load_shared_resource() {
-    BmlResource *archive = new BmlResource(1, &bm_obj_jungle_tree_resource_descriptor, 0, 0, NULL);
-    jungle_design_shared_model_resource = archive;
+    this->design_model = get_jungle_design_model(jungle_design_variant_table[this->variant]);
+    this->texlist = get_jungle_design_texlist(0);
 }

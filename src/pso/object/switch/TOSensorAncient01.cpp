@@ -29,38 +29,70 @@ s32 lbl_805D5A94;
 s32 lbl_805D5A98;
 s32 sensor_texture_table_index;
 
-void TOSensorAncient01::debug_draw_key_extra() {}
-
-void TOSensorAncient01::update_pulse_value() {
-    if (pulse_flags & 1) {
-        pulse_offset += 0.26666668f;
-        if (4.0f < pulse_offset) {
-            pulse_offset = 4.0f;
-            pulse_flags = pulse_flags & ~1;
-        }
+TOSensorAncient01::TOSensorAncient01(TObject *parent, ObjectSetData *set_data) : TOSensor(parent) {
+    m_name = sensor_ancient01_class_name;
+    apply_object_set_data(set_data);
+    init_switch_id();
+    if (set_params[2] < 0) {
+        set_params[2] = 0;
+    } else if (set_params[2] >= 2) {
+        set_params[2] = 1;
+    }
+    model = sensor_ancient01_model_resource->models[0].model;
+    motion = sensor_ancient01_model_resource->motions[0].motion;
+    animation_end_frame = (f32)motion->nbFrame - 1.0f;
+    animation_step = 1.0f;
+    view_range = 400.0f;
+    model_radius = model->chunk_model->r;
+    activate_range = 50.0f + scale.x;
+    if (activate_range < 0.0f) {
+        activate_range = 0.0f;
+    }
+    if (set_params[1] < 0) {
+        mode = 2;
     } else {
-        pulse_offset = pulse_offset - 0.26666668f;
-        if (pulse_offset < 0.0f) {
-            pulse_offset = 0.0f;
-            pulse_flags = pulse_flags | 1;
+        mode = 1;
+    }
+    lamp_timer = 120;
+    spin_angle = 0;
+    pulse_offset = 0.0f;
+    pulse_flags = 0;
+}
+
+TOSensorAncient01::~TOSensorAncient01() {}
+
+void TOSensorAncient01::load_resources() {
+    BmlResource *resource = new BmlResource(1, &sensor_ancient01_resource_descriptor, 0, 0, NULL);
+    sensor_ancient01_model_resource = resource;
+    ancient_sensor_resource_pair_table = new TOSensorAncient01Textures[2];
+    ancient_sensor_resource_pair_table[0].plain = sensor_ancient01_model_resource->models[0].texlist;
+    ancient_sensor_resource_pair_table[0].red = LoadPvmFileTls("fs_obj_o_sensor01r.gvm");
+    ancient_sensor_resource_pair_table[1].plain = LoadPvmFileTls("fs_obj_o_sensor02.gvm");
+    ancient_sensor_resource_pair_table[1].red = LoadPvmFileTls("fs_obj_o_sensor02r.gvm");
+    lbl_805D5A90 = 0;
+    lbl_805D5A94 = 0;
+    lbl_805D5A98 = 0;
+    sensor_texture_table_index = 0;
+}
+
+void TOSensorAncient01::destroy() {
+    if (ancient_sensor_resource_pair_table != NULL) {
+        free_if_valid(ancient_sensor_resource_pair_table[0].red);
+        free_if_valid(ancient_sensor_resource_pair_table[1].plain);
+        free_if_valid(ancient_sensor_resource_pair_table[1].red);
+        if (ancient_sensor_resource_pair_table != NULL) {
+            delete[] ancient_sensor_resource_pair_table;
+            ancient_sensor_resource_pair_table = NULL;
         }
     }
-}
-
-void TOSensorAncient01::update_switch_off() {
-    spin_angle = spin_angle + 0x28F;
-    update_pulse_value();
-}
-
-void TOSensorAncient01::update_switch_on() {
-    spin_angle += 1310.0f;
-    update_pulse_value();
-    if (lamp_timer > 0) {
-        lamp_timer = lamp_timer - 1;
-        return;
+    if (sensor_ancient01_model_resource != NULL) {
+        delete sensor_ancient01_model_resource;
+        sensor_ancient01_model_resource = NULL;
     }
-    lamp_timer = 0;
-    position.y += 1.0f;
+}
+
+void *TOSensorAncient01::create(ObjectSetData *set_data) {
+    return new TOSensorAncient01(tl_05, set_data);
 }
 
 void TOSensorAncient01::render() {
@@ -132,68 +164,36 @@ void TOSensorAncient01::render() {
     }
 }
 
-void *TOSensorAncient01::create(ObjectSetData *set_data) {
-    return new TOSensorAncient01(tl_05, set_data);
+void TOSensorAncient01::update_switch_on() {
+    spin_angle += 1310.0f;
+    update_pulse_value();
+    if (lamp_timer > 0) {
+        lamp_timer = lamp_timer - 1;
+        return;
+    }
+    lamp_timer = 0;
+    position.y += 1.0f;
 }
 
-void TOSensorAncient01::destroy() {
-    if (ancient_sensor_resource_pair_table != NULL) {
-        free_if_valid(ancient_sensor_resource_pair_table[0].red);
-        free_if_valid(ancient_sensor_resource_pair_table[1].plain);
-        free_if_valid(ancient_sensor_resource_pair_table[1].red);
-        if (ancient_sensor_resource_pair_table != NULL) {
-            delete[] ancient_sensor_resource_pair_table;
-            ancient_sensor_resource_pair_table = NULL;
+void TOSensorAncient01::update_switch_off() {
+    spin_angle = spin_angle + 0x28F;
+    update_pulse_value();
+}
+
+void TOSensorAncient01::update_pulse_value() {
+    if (pulse_flags & 1) {
+        pulse_offset += 0.26666668f;
+        if (4.0f < pulse_offset) {
+            pulse_offset = 4.0f;
+            pulse_flags = pulse_flags & ~1;
+        }
+    } else {
+        pulse_offset = pulse_offset - 0.26666668f;
+        if (pulse_offset < 0.0f) {
+            pulse_offset = 0.0f;
+            pulse_flags = pulse_flags | 1;
         }
     }
-    if (sensor_ancient01_model_resource != NULL) {
-        delete sensor_ancient01_model_resource;
-        sensor_ancient01_model_resource = NULL;
-    }
 }
 
-void TOSensorAncient01::load_resources() {
-    BmlResource *resource = new BmlResource(1, &sensor_ancient01_resource_descriptor, 0, 0, NULL);
-    sensor_ancient01_model_resource = resource;
-    ancient_sensor_resource_pair_table = new TOSensorAncient01Textures[2];
-    ancient_sensor_resource_pair_table[0].plain = sensor_ancient01_model_resource->models[0].texlist;
-    ancient_sensor_resource_pair_table[0].red = LoadPvmFileTls("fs_obj_o_sensor01r.gvm");
-    ancient_sensor_resource_pair_table[1].plain = LoadPvmFileTls("fs_obj_o_sensor02.gvm");
-    ancient_sensor_resource_pair_table[1].red = LoadPvmFileTls("fs_obj_o_sensor02r.gvm");
-    lbl_805D5A90 = 0;
-    lbl_805D5A94 = 0;
-    lbl_805D5A98 = 0;
-    sensor_texture_table_index = 0;
-}
-
-TOSensorAncient01::~TOSensorAncient01() {}
-
-TOSensorAncient01::TOSensorAncient01(TObject *parent, ObjectSetData *set_data) : TOSensor(parent) {
-    m_name = sensor_ancient01_class_name;
-    apply_object_set_data(set_data);
-    init_switch_id();
-    if (set_params[2] < 0) {
-        set_params[2] = 0;
-    } else if (set_params[2] >= 2) {
-        set_params[2] = 1;
-    }
-    model = sensor_ancient01_model_resource->models[0].model;
-    motion = sensor_ancient01_model_resource->motions[0].motion;
-    animation_end_frame = (f32)motion->nbFrame - 1.0f;
-    animation_step = 1.0f;
-    view_range = 400.0f;
-    model_radius = model->chunk_model->r;
-    activate_range = 50.0f + scale.x;
-    if (activate_range < 0.0f) {
-        activate_range = 0.0f;
-    }
-    if (set_params[1] < 0) {
-        mode = 2;
-    } else {
-        mode = 1;
-    }
-    lamp_timer = 120;
-    spin_angle = 0;
-    pulse_offset = 0.0f;
-    pulse_flags = 0;
-}
+void TOSensorAncient01::debug_draw_key_extra() {}

@@ -63,9 +63,6 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
-
-
-#pragma defer_codegen on
 const char *boss_warp_model_names[4] = {
     "fs_obj_warp_dai.gj", "fs_obj_warp_dai_beam.gj", "fs_obj_warp_dai_beam02.gj", NULL,
 };
@@ -89,7 +86,6 @@ BmlResourceDescriptor bm_obj_warpboss_jungle_resource_descriptor = {
 const char *warp_boss_name = "TObjWarpBoss";
 const char *warp_boss_multi_name = "TObjWarpBossMulti";
 
-
 extern "C" {
 TObjPlayer *find_local_boss_warp_player(TObjAreaWarp *warp, f32 range);
 BmlResource *boss_warp_resource_bundle;
@@ -104,12 +100,7 @@ NJS_TEXLIST *boss_warp_effect_textures;
 const char debug_next_stage_label[] = "<- NEXT STAGE No.";
 const char debug_key_id_format[] = "<- KEY ID : %d";
 
-
-
-
 }
-// Function definitions in reverse address order (defer_codegen emits them reversed).
-
 NJS_OBJECT *get_boss_warp_base_model(void) { return boss_warp_base_model; }
 
 NJS_OBJECT *get_boss_warp_confirmation_model(void) { return boss_warp_confirmation_model; }
@@ -692,6 +683,7 @@ void TObjWarpBoss::close_windows() {
     TWindowCtrl::clear_flag();
     TWindowCtrl::unsuppress_slot(local_client_id);
 }
+
 
 TObjPlayer *find_local_boss_warp_player(TObjAreaWarp *warp, f32 range) {
     s32 current_floor;

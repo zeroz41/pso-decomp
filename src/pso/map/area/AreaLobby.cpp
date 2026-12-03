@@ -27,17 +27,6 @@ void (*lobby_floor_scene_callbacks[12])(void) = {
     TAdMcSelectGC::close, TAdMcSelectGC::open,
 };
 
-void cleanup_lobby_area(void) {
-    TQuestVmDownLoadServer::free_download_buffers();
-    unload_current_floor_resources();
-    update_current_floor();
-    call_funcs_reverse(lobby_floor_scene_callbacks, sizeof(lobby_floor_scene_callbacks));
-    stop_audio_streams();
-    refresh_render_state();
-    stop_audio_streams();
-    TLobby::clear_session_buffers();
-}
-
 s32 init_lobby_area(void) {
     load_floor_sound_bank(get_current_floor_area());
     if (run_load_callback_table(lobby_floor_scene_callbacks, sizeof(lobby_floor_scene_callbacks)) == 0) {
@@ -53,4 +42,15 @@ s32 init_lobby_area(void) {
     TObjBgmColCtrl::create_controller();
     debug_area_hook(0);
     return 1;
+}
+
+void cleanup_lobby_area(void) {
+    TQuestVmDownLoadServer::free_download_buffers();
+    unload_current_floor_resources();
+    update_current_floor();
+    call_funcs_reverse(lobby_floor_scene_callbacks, sizeof(lobby_floor_scene_callbacks));
+    stop_audio_streams();
+    refresh_render_state();
+    stop_audio_streams();
+    TLobby::clear_session_buffers();
 }

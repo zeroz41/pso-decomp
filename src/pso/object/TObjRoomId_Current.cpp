@@ -7,8 +7,8 @@
 s8 item_light_interaction_blocked_flag;
 void *current_room_id;
 
-s32 is_current_room(void *object) {
-    return current_room_id == object ? TRUE : FALSE;
+BOOL is_item_light_interaction_blocked(void) {
+    return item_light_interaction_blocked_flag ? TRUE : FALSE;
 }
 
 void TObjRoomId::draw_debug_line(s32 row, s32 column, const char *format) {
@@ -19,6 +19,6 @@ void TObjRoomId::draw_debug_line(s32 row, s32 column, const char *format) {
     }
 }
 
-BOOL is_item_light_interaction_blocked(void) {
-    return item_light_interaction_blocked_flag ? TRUE : FALSE;
+s32 is_current_room(void *object) {
+    return current_room_id == object ? TRUE : FALSE;
 }

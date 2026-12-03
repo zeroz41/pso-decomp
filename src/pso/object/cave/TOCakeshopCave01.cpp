@@ -25,38 +25,43 @@ CollisionBody cakeshop_cave01_collision_body_part[] = {
 const char *TOCakeshopCave01_class_name = "TOCakeshopCave01";
 BmlResource *cakeshop_cave01_model_resource;
 
-// Each of the eight lights fades out at random, stays off a while, then
-// comes back.
-void TOCakeshopCave01::update_blink_state(s32 index) {
-    switch (blink_state[index]) {
-    default:
-        blink_fade[index] += 0.05f;
-        if ((1.0f / 32768.0f) * (f32)rand() < blink_fade[index]) {
-            blink_state[index] = 1;
-            blink_fade[index] = 0.0f;
-        }
-        break;
-    case 1:
-        blink_fade[index] -= 0.05f;
-        if (blink_fade[index] <= -1.0f) {
-            blink_state[index] = 2;
-            blink_fade[index] = -1.0f;
-        }
-        break;
-    case 2:
-        blink_fade[index] += 0.05f;
-        if (0.0f < blink_fade[index]) {
-            blink_state[index] = 0;
-        }
-        break;
+TOCakeshopCave01::TOCakeshopCave01(ObjectSetData *set_data) : TObjMapObject(tl_05) {
+    s32 i;
+    m_name = TOCakeshopCave01_class_name;
+    apply_object_set_data(set_data);
+    model = cakeshop_cave01_model_resource->models[0].model;
+    texlist = cakeshop_cave01_model_resource->models[0].texlist;
+    view_range = 500.0f;
+    model_radius = 60.0f;
+    actorFlags |= 0x40000000;
+    init_collision_body_parts(this, cakeshop_cave01_collision_body_part, 1);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    for (i = 0; i < ARRAY_COUNT(blink_fade); i++) {
+        blink_fade[i] = 0.0f;
+        blink_state[i] = 0;
     }
 }
 
-void TOCakeshopCave01::run_task() {
-    int i;
-    for (i = 0; i < 8; i++) {
-        update_blink_state(i);
+TOCakeshopCave01::~TOCakeshopCave01() {
+    free_collision_body_parts(this);
+    unregister_object_by_id();
+}
+
+void TOCakeshopCave01::load_shared_resource() {
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_cakeya_resource_descriptor, 0, 0, NULL);
+    cakeshop_cave01_model_resource = resource;
+}
+
+void TOCakeshopCave01::release_static_resource() {
+    if (cakeshop_cave01_model_resource != NULL) {
+        delete cakeshop_cave01_model_resource;
+        cakeshop_cave01_model_resource = NULL;
     }
+}
+
+void *TOCakeshopCave01::create(ObjectSetData *set_data) {
+    return new TOCakeshopCave01(set_data);
 }
 
 void TOCakeshopCave01::render() {
@@ -87,41 +92,36 @@ void TOCakeshopCave01::render() {
     }
 }
 
-void *TOCakeshopCave01::create(ObjectSetData *set_data) {
-    return new TOCakeshopCave01(set_data);
-}
-
-void TOCakeshopCave01::release_static_resource() {
-    if (cakeshop_cave01_model_resource != NULL) {
-        delete cakeshop_cave01_model_resource;
-        cakeshop_cave01_model_resource = NULL;
+void TOCakeshopCave01::run_task() {
+    int i;
+    for (i = 0; i < 8; i++) {
+        update_blink_state(i);
     }
 }
 
-void TOCakeshopCave01::load_shared_resource() {
-    BmlResource *resource = new BmlResource(1, &bm_fs_obj_cakeya_resource_descriptor, 0, 0, NULL);
-    cakeshop_cave01_model_resource = resource;
-}
-
-TOCakeshopCave01::~TOCakeshopCave01() {
-    free_collision_body_parts(this);
-    unregister_object_by_id();
-}
-
-TOCakeshopCave01::TOCakeshopCave01(ObjectSetData *set_data) : TObjMapObject(tl_05) {
-    s32 i;
-    m_name = TOCakeshopCave01_class_name;
-    apply_object_set_data(set_data);
-    model = cakeshop_cave01_model_resource->models[0].model;
-    texlist = cakeshop_cave01_model_resource->models[0].texlist;
-    view_range = 500.0f;
-    model_radius = 60.0f;
-    actorFlags |= 0x40000000;
-    init_collision_body_parts(this, cakeshop_cave01_collision_body_part, 1);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    for (i = 0; i < ARRAY_COUNT(blink_fade); i++) {
-        blink_fade[i] = 0.0f;
-        blink_state[i] = 0;
+// Each of the eight lights fades out at random, stays off a while, then
+// comes back.
+void TOCakeshopCave01::update_blink_state(s32 index) {
+    switch (blink_state[index]) {
+    default:
+        blink_fade[index] += 0.05f;
+        if ((1.0f / 32768.0f) * (f32)rand() < blink_fade[index]) {
+            blink_state[index] = 1;
+            blink_fade[index] = 0.0f;
+        }
+        break;
+    case 1:
+        blink_fade[index] -= 0.05f;
+        if (blink_fade[index] <= -1.0f) {
+            blink_state[index] = 2;
+            blink_fade[index] = -1.0f;
+        }
+        break;
+    case 2:
+        blink_fade[index] += 0.05f;
+        if (0.0f < blink_fade[index]) {
+            blink_state[index] = 0;
+        }
+        break;
     }
 }

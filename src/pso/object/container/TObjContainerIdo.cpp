@@ -43,7 +43,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-
 extern "C" {
 __declspec(section ".data") const char *fe_obj_hako_i_rail_model_names[3] = { "fe_obj_hako_i_rail.gj", "fe_obj_hako_ido.gj", NULL };
 const char *fe_obj_hako_i_rail_motion_names[1] = { NULL };
@@ -52,76 +51,68 @@ CollisionBody container_ido_collision_parts[] = { { { 0.0f, 0.0f, 0.0f }, 20.0f,
 const char *obj_container_ido_class_name = "TObjContainerIdo";
 }
 
-s32 TObjContainerIdo::update_object_view_visibility(f32 far_depth, f32 radius) {
-    Vec p;
-    f32 out[2];
-    matrix_mult_vec(0, &home_position, &p);
-    if (xyz_distance_squared(&position, &camera_ctrl_instance->pos) < radius * radius) {
-        return 1;
-    }
-    if (__fmadds(radius, 0.5f, p.z) > 0.0f) {
-        return 0;
-    }
-    if (p.z < -far_depth) {
-        return 0;
-    }
-    if (p.x < 0.0f) {
-        p.x = __fmadds(camera_right.x, radius, position.x);
-        p.y = __fmadds(camera_right.y, radius, position.y);
-        p.z = __fmadds(camera_right.z, radius, position.z);
-        project_world_to_screen(0, &p, out);
-        if (out[0] < 0.0f) {
-            return 0;
-        }
-    } else {
-        p.x = __fnmsubs(camera_right.x, radius, position.x);
-        p.y = __fnmsubs(camera_right.y, radius, position.y);
-        p.z = __fnmsubs(camera_right.z, radius, position.z);
-        project_world_to_screen(0, &p, out);
-        if (out[0] > 640.0f) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
 BmlResource *container_ido_model_archive;
 NJS_TEXLIST *container_ido_textures;
 
-void TObjContainerIdo::render() {
-    s32 fading;
+TObjContainerIdo::TObjContainerIdo(TObject *parent, ObjectSetData *set) : TObjContainerIdoBase(parent) {
+    s32 i;
+    m_name = obj_container_ido_class_name;
+    apply_object_set_data(set);
+    VecCopy(&home_position, &position);
+    VecCopy(&spawn_position, &position);
+    view_radius = 100.0f;
+    switch_count = set_params[1];
+    if (switch_count < 1) {
+        switch_count = 1;
+    }
+    if (switch_count > 4) {
+        switch_count = 4;
+    }
+    for (i = 0; i < switch_count; i++) {
+        switch_ids[i] = set_params[0] + i;
+    }
+    state = 0;
+    if (set_params[2] != 0) {
+        state |= 0x08000000;
+    } else {
+        state &= ~0x08000000;
+    }
+    target_distance = 0.0f;
+    step_distance = scale.x / switch_count;
+    speed = scale.y;
+    fade.activate_and_dispatch();
+    init_collision_body_parts(this, container_ido_collision_parts, 1);
+    actorFlags |= 0x40000000;
+    register_object_by_id();
+}
 
-    if (update_object_view_visibility(400.0f, 200.0f) != 0) {
-        fading = 0;
-        if (!is_split_screen_active()) {
-            fading = fade.updateFromCamera(&position);
-        }
-        if (fading != 0) {
-            fade.set_flags_and_apply_damage_color();
-        }
-        {
-            NJS_TEXLIST *textures = container_ido_textures;
-            if (textures != NULL) {
-                set_texture_list(textures);
-            }
-        }
-        push_matrix();
-        post_translate_matrix(&home_position.x);
-        rotate_matrix_y(0, rotation.y);
-        rotate_matrix_x(0, rotation.x);
-        draw_ginja_object(get_bml_model(container_ido_model_archive, 0));
-        pop_matrix();
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(0, rotation.y);
-        rotate_matrix_x(0, rotation.x);
-        draw_ginja_object(get_bml_model(container_ido_model_archive, 1));
-        pop_matrix();
-        if (fading != 0) {
-            fade.clear_flag_and_notify();
-        }
+TObjContainerIdo::~TObjContainerIdo() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TObjContainerIdo::load_resources() {
+    BmlResource *archive = new BmlResource(5, &container_ido_resource_descriptor, 0, 0, NULL);
+    container_ido_model_archive = archive;
+    container_ido_textures = LoadPvmFileTls("obj_containerido.GVM");
+}
+
+void TObjContainerIdo::free_resources() {
+    if (container_ido_textures != NULL) {
+        release_texture_list(container_ido_textures);
+        safe_free(container_ido_textures);
+        container_ido_textures = NULL;
+    }
+    if (container_ido_model_archive != NULL) {
+        delete container_ido_model_archive;
+        container_ido_model_archive = NULL;
     }
 }
+
+void *TObjContainerIdo::create(ObjectSetData *set) {
+    return new TObjContainerIdo(tl_05, set);
+}
+
 
 void TObjContainerIdo::run_task() {
     f32 prev;
@@ -211,61 +202,71 @@ void TObjContainerIdo::run_task() {
     fade.update();
 }
 
-void *TObjContainerIdo::create(ObjectSetData *set) {
-    return new TObjContainerIdo(tl_05, set);
+void TObjContainerIdo::render() {
+    s32 fading;
+
+    if (update_object_view_visibility(400.0f, 200.0f) != 0) {
+        fading = 0;
+        if (!is_split_screen_active()) {
+            fading = fade.updateFromCamera(&position);
+        }
+        if (fading != 0) {
+            fade.set_flags_and_apply_damage_color();
+        }
+        {
+            NJS_TEXLIST *textures = container_ido_textures;
+            if (textures != NULL) {
+                set_texture_list(textures);
+            }
+        }
+        push_matrix();
+        post_translate_matrix(&home_position.x);
+        rotate_matrix_y(0, rotation.y);
+        rotate_matrix_x(0, rotation.x);
+        draw_ginja_object(get_bml_model(container_ido_model_archive, 0));
+        pop_matrix();
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(0, rotation.y);
+        rotate_matrix_x(0, rotation.x);
+        draw_ginja_object(get_bml_model(container_ido_model_archive, 1));
+        pop_matrix();
+        if (fading != 0) {
+            fade.clear_flag_and_notify();
+        }
+    }
 }
 
-void TObjContainerIdo::free_resources() {
-    if (container_ido_textures != NULL) {
-        release_texture_list(container_ido_textures);
-        safe_free(container_ido_textures);
-        container_ido_textures = NULL;
-    }
-    if (container_ido_model_archive != NULL) {
-        delete container_ido_model_archive;
-        container_ido_model_archive = NULL;
-    }
-}
 
-void TObjContainerIdo::load_resources() {
-    BmlResource *archive = new BmlResource(5, &container_ido_resource_descriptor, 0, 0, NULL);
-    container_ido_model_archive = archive;
-    container_ido_textures = LoadPvmFileTls("obj_containerido.GVM");
-}
-
-TObjContainerIdo::~TObjContainerIdo() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-TObjContainerIdo::TObjContainerIdo(TObject *parent, ObjectSetData *set) : TObjContainerIdoBase(parent) {
-    s32 i;
-    m_name = obj_container_ido_class_name;
-    apply_object_set_data(set);
-    VecCopy(&home_position, &position);
-    VecCopy(&spawn_position, &position);
-    view_radius = 100.0f;
-    switch_count = set_params[1];
-    if (switch_count < 1) {
-        switch_count = 1;
+s32 TObjContainerIdo::update_object_view_visibility(f32 far_depth, f32 radius) {
+    Vec p;
+    f32 out[2];
+    matrix_mult_vec(0, &home_position, &p);
+    if (xyz_distance_squared(&position, &camera_ctrl_instance->pos) < radius * radius) {
+        return 1;
     }
-    if (switch_count > 4) {
-        switch_count = 4;
+    if (__fmadds(radius, 0.5f, p.z) > 0.0f) {
+        return 0;
     }
-    for (i = 0; i < switch_count; i++) {
-        switch_ids[i] = set_params[0] + i;
+    if (p.z < -far_depth) {
+        return 0;
     }
-    state = 0;
-    if (set_params[2] != 0) {
-        state |= 0x08000000;
+    if (p.x < 0.0f) {
+        p.x = __fmadds(camera_right.x, radius, position.x);
+        p.y = __fmadds(camera_right.y, radius, position.y);
+        p.z = __fmadds(camera_right.z, radius, position.z);
+        project_world_to_screen(0, &p, out);
+        if (out[0] < 0.0f) {
+            return 0;
+        }
     } else {
-        state &= ~0x08000000;
+        p.x = __fnmsubs(camera_right.x, radius, position.x);
+        p.y = __fnmsubs(camera_right.y, radius, position.y);
+        p.z = __fnmsubs(camera_right.z, radius, position.z);
+        project_world_to_screen(0, &p, out);
+        if (out[0] > 640.0f) {
+            return 0;
+        }
     }
-    target_distance = 0.0f;
-    step_distance = scale.x / switch_count;
-    speed = scale.y;
-    fade.activate_and_dispatch();
-    init_collision_body_parts(this, container_ido_collision_parts, 1);
-    actorFlags |= 0x40000000;
-    register_object_by_id();
+    return 1;
 }

@@ -14,20 +14,76 @@
 extern const char TSetEvtDestroy_class_name[] = "TSetEvtDestroy";
 const char* TSetEvtDestroy_name = TSetEvtDestroy_class_name;
 
-void queue_destroy_event_descendants(TObject* root) {
-    TObject* p = root->m_down;
-    TObject* cur;
-    while (root->m_down != 0 && p != 0) {
-        cur = p;
-        p = p->m_next;
-        if (cur->check_value_equals(TSetEvtDestroy_name)) {
-            cur->queue_destruction();
-        } else {
-            queue_destroy_event_descendants(cur);
-        }
+#include "types.h"
+
+void shuffle_event_entries(EventShuffleTable *event_shuffle_table);
+
+void init_event_shuffle_table(EventShuffleTable *event_shuffle_table, s32 count) {
+    s32 off;
+    s32 i = 0;
+    event_shuffle_table->cursor = off = 0;
+    event_shuffle_table->count = count;
+    while (i < event_shuffle_table->count) {
+        *(s32 *)((u8 *)event_shuffle_table->entries + off) = i;
+        i++;
+        off += 4;
+    }
+    shuffle_event_entries(event_shuffle_table);
+    shuffle_event_entries(event_shuffle_table);
+    shuffle_event_entries(event_shuffle_table);
+    shuffle_event_entries(event_shuffle_table);
+}
+
+void shuffle_event_entries(EventShuffleTable *event_shuffle_table) {
+    EventShuffleTable *s = event_shuffle_table;
+    s32 i = 0;
+    for (; i < s->count; i++) {
+        s32 k = item_drop_rng_below(s->rngState, s->count);
+        s32 t = s->entries[i];
+        s->entries[i] = s->entries[k];
+        s->entries[k] = t;
     }
 }
 
+s32 next_event_shuffle_entry(EventShuffleTable *s) {
+    if (s->count < s->cursor) return 0;
+    return s->entries[s->cursor++];
+}
+
+FloorEventSet *get_area_event_data(s32 floor) {
+    if (floor < FLOOR_COUNT) {
+        return floor_event_sets[floor];
+    }
+    return NULL;
+}
+
+TSetEvtDestroy::TSetEvtDestroy(TObject* parent, SetDestroyEventRecord* event) : TObject(parent) {
+    FloorEventSet* set;
+    m_name = TSetEvtDestroy_name;
+    set = get_area_event_data(get_current_floor());
+    m_event_record = NULL;
+    m_enemy_tasks = NULL;
+    if (set != NULL) {
+        m_event_record = event;
+        m_event_context.stream = (u8*)set + set->action_stream_offset;
+        m_event_context.cursor = event->action_offset;
+        m_countdown = event->delay_ticks;
+        m_phase = 0;
+        m_enemy_tasks = new TEnemyTaskList(this, 32);
+    } else {
+        queue_destruction();
+    }
+}
+
+TSetEvtDestroy::~TSetEvtDestroy() {
+    if (m_enemy_tasks != nullptr) {
+        m_enemy_tasks->queue_destruction();
+        m_enemy_tasks = nullptr;
+    }
+    if (m_event_record != nullptr) {
+        m_event_record->flags &= ~2;
+    }
+}
 
 void TSetEvtDestroy::run_task() {
     switch (m_phase) {
@@ -63,73 +119,16 @@ void TSetEvtDestroy::run_task() {
     }
 }
 
-TSetEvtDestroy::~TSetEvtDestroy() {
-    if (m_enemy_tasks != nullptr) {
-        m_enemy_tasks->queue_destruction();
-        m_enemy_tasks = nullptr;
+void queue_destroy_event_descendants(TObject* root) {
+    TObject* p = root->m_down;
+    TObject* cur;
+    while (root->m_down != 0 && p != 0) {
+        cur = p;
+        p = p->m_next;
+        if (cur->check_value_equals(TSetEvtDestroy_name)) {
+            cur->queue_destruction();
+        } else {
+            queue_destroy_event_descendants(cur);
+        }
     }
-    if (m_event_record != nullptr) {
-        m_event_record->flags &= ~2;
-    }
-}
-
-#include "types.h"
-
-
-void shuffle_event_entries(EventShuffleTable *event_shuffle_table);
-
-TSetEvtDestroy::TSetEvtDestroy(TObject* parent, SetDestroyEventRecord* event) : TObject(parent) {
-    FloorEventSet* set;
-    m_name = TSetEvtDestroy_name;
-    set = get_area_event_data(get_current_floor());
-    m_event_record = NULL;
-    m_enemy_tasks = NULL;
-    if (set != NULL) {
-        m_event_record = event;
-        m_event_context.stream = (u8*)set + set->action_stream_offset;
-        m_event_context.cursor = event->action_offset;
-        m_countdown = event->delay_ticks;
-        m_phase = 0;
-        m_enemy_tasks = new TEnemyTaskList(this, 32);
-    } else {
-        queue_destruction();
-    }
-}
-
-FloorEventSet *get_area_event_data(s32 floor) {
-    if (floor < FLOOR_COUNT) {
-        return floor_event_sets[floor];
-    }
-    return NULL;
-}
-
-s32 next_event_shuffle_entry(EventShuffleTable *s) {
-    if (s->count < s->cursor) return 0;
-    return s->entries[s->cursor++];
-}
-void shuffle_event_entries(EventShuffleTable *event_shuffle_table) {
-    EventShuffleTable *s = event_shuffle_table;
-    s32 i = 0;
-    for (; i < s->count; i++) {
-        s32 k = item_drop_rng_below(s->rngState, s->count);
-        s32 t = s->entries[i];
-        s->entries[i] = s->entries[k];
-        s->entries[k] = t;
-    }
-}
-
-void init_event_shuffle_table(EventShuffleTable *event_shuffle_table, s32 count) {
-    s32 off;
-    s32 i = 0;
-    event_shuffle_table->cursor = off = 0;
-    event_shuffle_table->count = count;
-    while (i < event_shuffle_table->count) {
-        *(s32 *)((u8 *)event_shuffle_table->entries + off) = i;
-        i++;
-        off += 4;
-    }
-    shuffle_event_entries(event_shuffle_table);
-    shuffle_event_entries(event_shuffle_table);
-    shuffle_event_entries(event_shuffle_table);
-    shuffle_event_entries(event_shuffle_table);
 }

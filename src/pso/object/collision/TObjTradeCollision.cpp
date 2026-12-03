@@ -7,12 +7,23 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-
-
 const char *trade_collision_name = "TObjTradeCollision";
 
+void *TObjTradeCollision::create(ObjectSetData *set_data) {
+    void *o = new TObjTradeCollision(tl_05, set_data);
+    return o;
+}
 
-void TObjTradeCollision::render() {  }
+TObjTradeCollision::TObjTradeCollision(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+    m_name = trade_collision_name;
+    apply_object_set_data(set_data);
+    trade_radius = this->scale.x;
+    disallow_rendering();
+}
+
+TObjTradeCollision::~TObjTradeCollision() {
+
+}
 
 void TObjTradeCollision::run_task() {
     s32 i;
@@ -27,20 +38,4 @@ void TObjTradeCollision::run_task() {
     } while (i < 4);
 }
 
-TObjTradeCollision::~TObjTradeCollision() {
-
-}
-
-
-TObjTradeCollision::TObjTradeCollision(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
-    m_name = trade_collision_name;
-    apply_object_set_data(set_data);
-    trade_radius = this->scale.x;
-    disallow_rendering();
-}
-
-void *TObjTradeCollision::create(ObjectSetData *set_data) {
-    void *o = new TObjTradeCollision(tl_05, set_data);
-    return o;
-}
-
+void TObjTradeCollision::render() {  }

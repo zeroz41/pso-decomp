@@ -10,15 +10,6 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/map/FloorWaveEvents.h"
 
-
-void cleanup_ancient3_area(void) {
-    refresh_render_state();
-    stop_audio_streams();
-    unload_current_floor_resources();
-    update_current_floor();
-    TLobby::clear_session_buffers();
-}
-
 s32 init_ancient3_area(void) {
     load_floor_sound_bank(get_current_floor_area());
     if (TLobby::check_disconnect_conditions() != 0) {
@@ -32,4 +23,12 @@ s32 init_ancient3_area(void) {
         init_music_sequencer(3);
     }
     return 1;
+}
+
+void cleanup_ancient3_area(void) {
+    refresh_render_state();
+    stop_audio_streams();
+    unload_current_floor_resources();
+    update_current_floor();
+    TLobby::clear_session_buffers();
 }

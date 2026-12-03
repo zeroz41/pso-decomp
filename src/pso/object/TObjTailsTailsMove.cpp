@@ -4,21 +4,48 @@
 #include <ginja/AngleLookup.h>
 #include "AngleUnits.h"
 
-
 const char *TObjTailsTailsMove_name = "TObjTailsTailsMove";
 
-s32 TObjTailsTailsMove::interpolate_along_curve(f32 *vertex) {
-    f32 z;
-    f32 distance;
-    f32 fraction;
-    z = vertex[2];
-    if ((z < -8.0f) || (z > -1.0f)) {
-        return 0;
+TObjTailsTailsMove *TObjTailsTailsMove::create(TObjPlayer *player) {
+    return new TObjTailsTailsMove(player);
+}
+
+TObjTailsTailsMove::TObjTailsTailsMove(TObjPlayer *player) : TObject(player) {
+    m_name = TObjTailsTailsMove_name;
+    m_player = player;
+    m_state = 0;
+}
+
+TObjTailsTailsMove::~TObjTailsTailsMove() {}
+
+void TObjTailsTailsMove::run_task() {
+    switch (m_state) {
+    case 0:
+        find_vertex_list();
+        return;
+    case 1:
+        advance_phase();
+        return;
     }
-    distance = z - -1.0f;
-    fraction = distance / -7.0f;
-    vertex[0] = __fmadds(0.25f * fraction, sin_table_lookup(m_phase + (s32) (-16384.0f * fraction)), vertex[0]);
-    return 1;
+}
+
+void TObjTailsTailsMove::find_vertex_list() {
+    if (m_player->model_load_flags != 0) return;
+    NJS_OBJECT *root = m_player->model;
+    if (root == NULL) return;
+    NJS_OBJECT *child = root->child;
+    if (child == NULL) return;
+    NJS_OBJECT *tail = child->child;
+    if (tail == NULL) return;
+    NJS_CNK_MODEL *model = tail->chunk_model;
+    if (model == NULL || model->vertex_list == NULL) return;
+    m_vertices = (u32 *)model->vertex_list;
+    m_state = 1;
+}
+
+void TObjTailsTailsMove::advance_phase() {
+    transform_vertex_list();
+    m_phase += ANGLE_DEGREES(6);
 }
 
 void TObjTailsTailsMove::transform_vertex_list() {
@@ -64,44 +91,17 @@ void TObjTailsTailsMove::transform_vertex_list() {
     } while (i < 1000);
 }
 
-void TObjTailsTailsMove::advance_phase() {
-    transform_vertex_list();
-    m_phase += ANGLE_DEGREES(6);
-}
 
-void TObjTailsTailsMove::find_vertex_list() {
-    if (m_player->model_load_flags != 0) return;
-    NJS_OBJECT *root = m_player->model;
-    if (root == NULL) return;
-    NJS_OBJECT *child = root->child;
-    if (child == NULL) return;
-    NJS_OBJECT *tail = child->child;
-    if (tail == NULL) return;
-    NJS_CNK_MODEL *model = tail->chunk_model;
-    if (model == NULL || model->vertex_list == NULL) return;
-    m_vertices = (u32 *)model->vertex_list;
-    m_state = 1;
-}
-
-void TObjTailsTailsMove::run_task() {
-    switch (m_state) {
-    case 0:
-        find_vertex_list();
-        return;
-    case 1:
-        advance_phase();
-        return;
+s32 TObjTailsTailsMove::interpolate_along_curve(f32 *vertex) {
+    f32 z;
+    f32 distance;
+    f32 fraction;
+    z = vertex[2];
+    if ((z < -8.0f) || (z > -1.0f)) {
+        return 0;
     }
-}
-
-TObjTailsTailsMove::~TObjTailsTailsMove() {}
-
-TObjTailsTailsMove::TObjTailsTailsMove(TObjPlayer *player) : TObject(player) {
-    m_name = TObjTailsTailsMove_name;
-    m_player = player;
-    m_state = 0;
-}
-
-TObjTailsTailsMove *TObjTailsTailsMove::create(TObjPlayer *player) {
-    return new TObjTailsTailsMove(player);
+    distance = z - -1.0f;
+    fraction = distance / -7.0f;
+    vertex[0] = __fmadds(0.25f * fraction, sin_table_lookup(m_phase + (s32) (-16384.0f * fraction)), vertex[0]);
+    return 1;
 }

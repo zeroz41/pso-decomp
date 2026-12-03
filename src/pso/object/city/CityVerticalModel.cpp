@@ -12,25 +12,18 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/task/TMainTask.h"
 
-void TObjCityVerticalModel::vfunc_13(s32) {
-    y_offset = 0.0f;
+TObjCityVerticalModel::TObjCityVerticalModel(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    apply_object_set_data(set_data);
     state = 1;
+    last_state = 2;
+    wait_timer = 0;
+    y_offset = 0.0f;
 }
 
-void TObjCityVerticalModel::render() {
-    if (state != 0) {
-        if (!update_object_view_visibility(600.0f, 50.0f)) {
-            y_offset = y_offset;
-            return;
-        }
-        set_texture_list(city_common_texture_list);
-        push_matrix();
-        post_translate_matrix(&position.x);
-        translate_matrix(0, 0.0f, y_offset, 0.0f);
-        rotate_matrix_y(0, rotation.y);
-        draw_ginja_object(get_city_common_model(8));
-        pop_matrix();
-    }
+TObjCityVerticalModel::~TObjCityVerticalModel() {}
+
+void *create_city_vertical_model(ObjectSetData *set_data) {
+    return new TObjCityVerticalModel(tl_05, set_data);
 }
 
 void TObjCityVerticalModel::run_task() {
@@ -65,16 +58,23 @@ void TObjCityVerticalModel::run_task() {
     }
 }
 
-void *create_city_vertical_model(ObjectSetData *set_data) {
-    return new TObjCityVerticalModel(tl_05, set_data);
+void TObjCityVerticalModel::render() {
+    if (state != 0) {
+        if (!update_object_view_visibility(600.0f, 50.0f)) {
+            y_offset = y_offset;
+            return;
+        }
+        set_texture_list(city_common_texture_list);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        translate_matrix(0, 0.0f, y_offset, 0.0f);
+        rotate_matrix_y(0, rotation.y);
+        draw_ginja_object(get_city_common_model(8));
+        pop_matrix();
+    }
 }
 
-TObjCityVerticalModel::~TObjCityVerticalModel() {}
-
-TObjCityVerticalModel::TObjCityVerticalModel(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    apply_object_set_data(set_data);
-    state = 1;
-    last_state = 2;
-    wait_timer = 0;
+void TObjCityVerticalModel::vfunc_13(s32) {
     y_offset = 0.0f;
+    state = 1;
 }

@@ -58,69 +58,82 @@ CollisionBody monument_ancient02_collision_parts[] = {
 const char *monument_ancient02_class_name = "TOMonumentAncient02";
 BmlResource *monument_ancient02_bml_resource;
 
-// Restores the saved state: 2 (activated) replays its main-phase step. Once
-// all three tablets' flags (0x2C-0x2E) are set, phase 0x2F runs.
-void TOMonumentAncient02::apply_saved_state(QuestObjectEntry *state, s32) {
-    object_state = state->flags;
-    switch (object_state) {
-    case 2:
-        set_story_flag_or_send_quest_flag(story_flag);
-        activated = 1;
-        break;
+TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    s32 area;
+    m_name = monument_ancient02_class_name;
+    apply_object_set_data(set_data);
+    model = monument_ancient02_bml_resource->models[0].model;
+    texlist = monument_ancient02_bml_resource->models[0].texlist;
+    init_collision_body_parts(this, monument_ancient02_collision_parts, 1);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    area = get_current_floor_area();
+    switch (area) {
     default:
-        if (get_story_flag(story_flag) != 0) {
-            object_state = 2;
-            activated = 1;
-        }
+        story_flag = 0x2C;
+        sound_id = 0x4C119;
+        break;
+    case AREA_CAVE2:
+        story_flag = 0x2D;
+        sound_id = 0x44116;
+        break;
+    case AREA_MINE2:
+        story_flag = 0x2E;
+        sound_id = 0x4004C10F;
         break;
     }
-    if (get_story_flag(0x2C) != 0 && get_story_flag(0x2D) != 0 && get_story_flag(0x2E) != 0) {
-        set_story_flag_or_send_quest_flag(0x2F);
+    object_state = 0;
+    activated = 0;
+    brightening = 0;
+    cursor_action.set_use();
+    view_range = 500.0f;
+    model_radius = 50.0f;
+    light_color.a = 0.0f;
+    light_color.r = 0.0f;
+    light_color.g = 0.0f;
+    light_color.b = 0.0f;
+    effect = create_particle_emitter(&position, 127);
+    in_view = 1;
+    if (enable_v2_features == 1) {
+        if (get_game_play_mode() == 1) {
+            queue_destruction();
+        }
     }
-    access_object_saved_state(state, 0);
 }
 
-void TOMonumentAncient02::interact(u16 client) {
-    QuestObjectEntry state;
-    TObjPlayer *player;
-    switch (object_state) {
-    case 1:
-        player = get_player_by_client_id(client);
-        if (player != NULL) {
-            object_state = 2;
-            player->start_camera_pan(0xC, calc_angle_to(&player->position, &position));
-            if (access_object_saved_state(&state, 1) != 0) {
-                state.flags = object_state;
-                access_object_saved_state(&state, 0);
-                send_object_state_update(&state);
-            }
-        }
+TOMonumentAncient02::~TOMonumentAncient02() {
+    TParticleCtrl::release(effect);
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TOMonumentAncient02::load_resources() {
+    BmlResource *resource;
+    switch (get_current_floor_area()) {
+    default:
+        resource = new BmlResource(5, &bm_fs_obj_o_monument01_resource_descriptor, 0, 0, NULL);
+        monument_ancient02_bml_resource = resource;
+        break;
+    case AREA_CAVE2:
+        resource = new BmlResource(5, &bm_fs_obj_o_monument02_resource_descriptor, 0, 0, NULL);
+        monument_ancient02_bml_resource = resource;
+        break;
+    case AREA_MINE2:
+        resource = new BmlResource(5, &bm_fs_obj_o_monument03_resource_descriptor, 0, 0, NULL);
+        monument_ancient02_bml_resource = resource;
         break;
     }
 }
 
-void TOMonumentAncient02::run_task() {
-
-    switch (object_state) {
-    default:
-        object_state = 1;
-        if (effect != NULL) {
-            effect->enable();
-        }
-        return;
-    case 1:
-        if ((is_split_screen_active() != 1) && (in_view == 1)) {
-            submit_cursor_candidate(this, -1);
-        }
-        if (effect != NULL) {
-            effect->enable();
-            return;
-        }
-        break;
-    case 2:
-        play_persistent_sound(sound_id, this, &position, 0, 0);
-        break;
+void TOMonumentAncient02::free_shared_data() {
+    if (monument_ancient02_bml_resource != NULL) {
+        delete monument_ancient02_bml_resource;
+        monument_ancient02_bml_resource = NULL;
     }
+}
+
+void *TOMonumentAncient02::create(ObjectSetData *set_data) {
+    return new TOMonumentAncient02(tl_05, set_data);
 }
 
 void TOMonumentAncient02::render() {
@@ -170,80 +183,67 @@ void TOMonumentAncient02::render() {
     }
 }
 
-void *TOMonumentAncient02::create(ObjectSetData *set_data) {
-    return new TOMonumentAncient02(tl_05, set_data);
-}
+void TOMonumentAncient02::run_task() {
 
-void TOMonumentAncient02::free_shared_data() {
-    if (monument_ancient02_bml_resource != NULL) {
-        delete monument_ancient02_bml_resource;
-        monument_ancient02_bml_resource = NULL;
-    }
-}
-
-void TOMonumentAncient02::load_resources() {
-    BmlResource *resource;
-    switch (get_current_floor_area()) {
+    switch (object_state) {
     default:
-        resource = new BmlResource(5, &bm_fs_obj_o_monument01_resource_descriptor, 0, 0, NULL);
-        monument_ancient02_bml_resource = resource;
-        break;
-    case AREA_CAVE2:
-        resource = new BmlResource(5, &bm_fs_obj_o_monument02_resource_descriptor, 0, 0, NULL);
-        monument_ancient02_bml_resource = resource;
-        break;
-    case AREA_MINE2:
-        resource = new BmlResource(5, &bm_fs_obj_o_monument03_resource_descriptor, 0, 0, NULL);
-        monument_ancient02_bml_resource = resource;
-        break;
-    }
-}
-
-TOMonumentAncient02::~TOMonumentAncient02() {
-    TParticleCtrl::release(effect);
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    s32 area;
-    m_name = monument_ancient02_class_name;
-    apply_object_set_data(set_data);
-    model = monument_ancient02_bml_resource->models[0].model;
-    texlist = monument_ancient02_bml_resource->models[0].texlist;
-    init_collision_body_parts(this, monument_ancient02_collision_parts, 1);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    area = get_current_floor_area();
-    switch (area) {
-    default:
-        story_flag = 0x2C;
-        sound_id = 0x4C119;
-        break;
-    case AREA_CAVE2:
-        story_flag = 0x2D;
-        sound_id = 0x44116;
-        break;
-    case AREA_MINE2:
-        story_flag = 0x2E;
-        sound_id = 0x4004C10F;
-        break;
-    }
-    object_state = 0;
-    activated = 0;
-    brightening = 0;
-    cursor_action.set_use();
-    view_range = 500.0f;
-    model_radius = 50.0f;
-    light_color.a = 0.0f;
-    light_color.r = 0.0f;
-    light_color.g = 0.0f;
-    light_color.b = 0.0f;
-    effect = create_particle_emitter(&position, 127);
-    in_view = 1;
-    if (enable_v2_features == 1) {
-        if (get_game_play_mode() == 1) {
-            queue_destruction();
+        object_state = 1;
+        if (effect != NULL) {
+            effect->enable();
         }
+        return;
+    case 1:
+        if ((is_split_screen_active() != 1) && (in_view == 1)) {
+            submit_cursor_candidate(this, -1);
+        }
+        if (effect != NULL) {
+            effect->enable();
+            return;
+        }
+        break;
+    case 2:
+        play_persistent_sound(sound_id, this, &position, 0, 0);
+        break;
     }
+}
+
+void TOMonumentAncient02::interact(u16 client) {
+    QuestObjectEntry state;
+    TObjPlayer *player;
+    switch (object_state) {
+    case 1:
+        player = get_player_by_client_id(client);
+        if (player != NULL) {
+            object_state = 2;
+            player->start_camera_pan(0xC, calc_angle_to(&player->position, &position));
+            if (access_object_saved_state(&state, 1) != 0) {
+                state.flags = object_state;
+                access_object_saved_state(&state, 0);
+                send_object_state_update(&state);
+            }
+        }
+        break;
+    }
+}
+
+// Restores the saved state: 2 (activated) replays its main-phase step. Once
+// all three tablets' flags (0x2C-0x2E) are set, phase 0x2F runs.
+void TOMonumentAncient02::apply_saved_state(QuestObjectEntry *state, s32) {
+    object_state = state->flags;
+    switch (object_state) {
+    case 2:
+        set_story_flag_or_send_quest_flag(story_flag);
+        activated = 1;
+        break;
+    default:
+        if (get_story_flag(story_flag) != 0) {
+            object_state = 2;
+            activated = 1;
+        }
+        break;
+    }
+    if (get_story_flag(0x2C) != 0 && get_story_flag(0x2D) != 0 && get_story_flag(0x2E) != 0) {
+        set_story_flag_or_send_quest_flag(0x2F);
+    }
+    access_object_saved_state(state, 0);
 }

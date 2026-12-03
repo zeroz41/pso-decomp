@@ -16,38 +16,21 @@
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/boss/goldragon/DragonAttackRange.h"
 
-NJS_MOTION *get_green_door_motion(s32 index) {
-    if (green_door_bml_resource != NULL) {
-        return get_bml_motion(green_door_bml_resource, index);
-    }
-    return NULL;
-}
-NJS_TEXLIST *get_green_door_texlist(s32 index) {
-    if (green_door_bml_resource != NULL) {
-        return get_bml_texlist(green_door_bml_resource, index);
-    }
-    return NULL;
-}
-NJS_OBJECT *get_green_door_model(s32 index) {
-    if (green_door_bml_resource != NULL) {
-        return get_bml_model(green_door_bml_resource, index);
-    }
-    return NULL;
-}
-
 BmlResource *green_door_bml_resource;
 NJS_TEXLIST *green_door_texture_handle;
 
-void free_green_door_resources() {
-    if (green_door_texture_handle != NULL) {
-        release_texture_list(green_door_texture_handle);
-        safe_free(green_door_texture_handle);
-        green_door_texture_handle = NULL;
+void break_floor_grass_in_range(TObject *floor_grass, const Vec *pos, const DragonAttackParams *params) {
+    NJS_OBJECT *root = boss5_common_bml_resource->models[7].model;
+    f32 range_squared = calc_sq_offset(params, 15.0f);
+    for (NJS_OBJECT *node = root->child; node != NULL; node = node->sibling) {
+        if (!(node->evalflags & NJD_EVAL_BREAK) && is_within_xz_distance(pos, node, range_squared)) {
+            node->evalflags |= NJD_EVAL_BREAK;
+        }
     }
-    if (green_door_bml_resource != NULL) {
-        delete green_door_bml_resource;
-        green_door_bml_resource = NULL;
-    }
+}
+
+NJS_TEXLIST *get_green_door_textures() {
+    return green_door_texture_handle;
 }
 
 void load_green_door_resources(void) {
@@ -70,15 +53,35 @@ void load_green_door_resources(void) {
     }
 }
 
-NJS_TEXLIST *get_green_door_textures() {
-    return green_door_texture_handle;
-}
-void break_floor_grass_in_range(TObject *floor_grass, const Vec *pos, const DragonAttackParams *params) {
-    NJS_OBJECT *root = boss5_common_bml_resource->models[7].model;
-    f32 range_squared = calc_sq_offset(params, 15.0f);
-    for (NJS_OBJECT *node = root->child; node != NULL; node = node->sibling) {
-        if (!(node->evalflags & NJD_EVAL_BREAK) && is_within_xz_distance(pos, node, range_squared)) {
-            node->evalflags |= NJD_EVAL_BREAK;
-        }
+void free_green_door_resources() {
+    if (green_door_texture_handle != NULL) {
+        release_texture_list(green_door_texture_handle);
+        safe_free(green_door_texture_handle);
+        green_door_texture_handle = NULL;
     }
+    if (green_door_bml_resource != NULL) {
+        delete green_door_bml_resource;
+        green_door_bml_resource = NULL;
+    }
+}
+
+NJS_OBJECT *get_green_door_model(s32 index) {
+    if (green_door_bml_resource != NULL) {
+        return get_bml_model(green_door_bml_resource, index);
+    }
+    return NULL;
+}
+
+NJS_TEXLIST *get_green_door_texlist(s32 index) {
+    if (green_door_bml_resource != NULL) {
+        return get_bml_texlist(green_door_bml_resource, index);
+    }
+    return NULL;
+}
+
+NJS_MOTION *get_green_door_motion(s32 index) {
+    if (green_door_bml_resource != NULL) {
+        return get_bml_motion(green_door_bml_resource, index);
+    }
+    return NULL;
 }

@@ -10,14 +10,24 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/MallocLoadFilePrc.h"
 
-
 const char *TObjNpcNHW01::name = "TObjNpcNHW01";
 NJS_OBJECT **TObjNpcNHW01::model_object;
 NJS_TEXLIST *TObjNpcNHW01::texture_handle;
 
-void *TObjNpcNHW01::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcNHW01(control, set_data);
+TObjNpcNHW01::TObjNpcNHW01(TObject *parent, EnemyPlacement *set_data) : TObjNpcFemale(parent) {
+    this->m_name = name;
+    this->apply_set_data(set_data);
+    init_position_vectors();
+    this->model = (NJS_OBJECT *)*model_object;
+    this->texlist = texture_handle;
+    this->setup_common();
+}
+
+TObjNpcNHW01::~TObjNpcNHW01() {}
+
+void TObjNpcNHW01::load_resources() {
+    model_object = static_cast<NJS_OBJECT **>(create_named_object("npc_b01_data.rel"));
+    texture_handle = LoadPvmFileTls("n_b01_e_body.gvm");
 }
 
 void TObjNpcNHW01::free_resources() {
@@ -32,18 +42,7 @@ void TObjNpcNHW01::free_resources() {
     }
 }
 
-void TObjNpcNHW01::load_resources() {
-    model_object = static_cast<NJS_OBJECT **>(create_named_object("npc_b01_data.rel"));
-    texture_handle = LoadPvmFileTls("n_b01_e_body.gvm");
-}
-
-TObjNpcNHW01::~TObjNpcNHW01() {}
-
-TObjNpcNHW01::TObjNpcNHW01(TObject *parent, EnemyPlacement *set_data) : TObjNpcFemale(parent) {
-    this->m_name = name;
-    this->apply_set_data(set_data);
-    init_position_vectors();
-    this->model = (NJS_OBJECT *)*model_object;
-    this->texlist = texture_handle;
-    this->setup_common();
+void *TObjNpcNHW01::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcNHW01(control, set_data);
 }

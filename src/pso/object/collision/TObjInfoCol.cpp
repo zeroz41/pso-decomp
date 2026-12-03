@@ -14,26 +14,19 @@
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
 
-
 extern "C" {
 const char *info_col_class_name = "TObjInfoCol";
 
-void G_Unknown_6x78::bswap() {
-    header.bswap();
-    bswap_16(&client_id);
-    bswap_16(&unused1);
-    bswap_32(&unused2);
 }
+
+TObjInfoCol::~TObjInfoCol() {
 
 }
 
-s32 TObjInfoCol::is_target_in_range(f32 radius_squared) {
-    TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if (player != 0 &&
-        xyz_distance_squared(&player->position, &position) < radius_squared) {
-        return 1;
-    }
-    return 0;
+TObjInfoCol::TObjInfoCol(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+    this->m_name = info_col_class_name;
+    apply_object_set_data(set_data);
+    this->interaction_radius = (f32) this->scale.x;
 }
 
 void TObjInfoCol::run_task() {
@@ -49,12 +42,21 @@ void TObjInfoCol::run_task() {
     }
 }
 
-TObjInfoCol::TObjInfoCol(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
-    this->m_name = info_col_class_name;
-    apply_object_set_data(set_data);
-    this->interaction_radius = (f32) this->scale.x;
+s32 TObjInfoCol::is_target_in_range(f32 radius_squared) {
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
+    if (player != 0 &&
+        xyz_distance_squared(&player->position, &position) < radius_squared) {
+        return 1;
+    }
+    return 0;
 }
 
-TObjInfoCol::~TObjInfoCol() {
+extern "C" {
 
+void G_Unknown_6x78::bswap() {
+    header.bswap();
+    bswap_16(&client_id);
+    bswap_16(&unused1);
+    bswap_32(&unused2);
+}
 }

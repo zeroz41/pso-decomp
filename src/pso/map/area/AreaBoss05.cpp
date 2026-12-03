@@ -14,22 +14,10 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/boss/galgryphon/Boss5PillarCleanup.h"
 
-
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 void (*gryphon_area_cleanup_callbacks[2])(void) = {
     cleanup_boss5_pillars, cleanup_pillar_demo,
 };
-
-void cleanup_gryphon_area(void) {
-    refresh_render_state();
-    stop_audio_streams();
-    stop_cue_stream();
-    call_funcs_reverse(gryphon_area_cleanup_callbacks, sizeof(gryphon_area_cleanup_callbacks));
-    TParticleCtrl::free_heap();
-    update_current_floor();
-    unload_current_floor_resources();
-    TLobby::clear_session_buffers();
-}
 
 s32 init_gryphon_area(void) {
     LightEntry l;
@@ -59,4 +47,15 @@ s32 init_gryphon_area(void) {
     TObjBoss5Ctrl::create();
     play_area_music("gryphon.adx");
     return 1;
+}
+
+void cleanup_gryphon_area(void) {
+    refresh_render_state();
+    stop_audio_streams();
+    stop_cue_stream();
+    call_funcs_reverse(gryphon_area_cleanup_callbacks, sizeof(gryphon_area_cleanup_callbacks));
+    TParticleCtrl::free_heap();
+    update_current_floor();
+    unload_current_floor_resources();
+    TLobby::clear_session_buffers();
 }

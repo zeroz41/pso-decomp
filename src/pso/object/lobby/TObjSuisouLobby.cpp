@@ -15,7 +15,6 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 
-
 __declspec(section ".data") const char *bm_obj_lobby_suisou_model_names[2] = { "lobby_suisou_s_waku.gj", NULL };
 __declspec(section ".sdata") const char *bm_obj_lobby_suisou_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_obj_lobby_suisou_resource_descriptor = { "bm_obj_lobby_suisou.bml", bm_obj_lobby_suisou_model_names, bm_obj_lobby_suisou_motion_names, 1, 0 };
@@ -25,105 +24,6 @@ const Vec obj_suisou_lobby_front_bubbles = { 0.0f, 0.0f, 60.0f };
 const Vec obj_suisou_lobby_back_bubbles = { 0.0f, 0.0f, -60.0f };
 BmlResource *TObjSuisouLobby::model_resource;
 NJS_TEXLIST *TObjSuisouLobby::lobby_texlist;
-
-void TObjSuisouLobby::demo_step() {}
-
-void TObjSuisouLobby::render() {
-    if (fade_state != 0 && texlist != NULL) {
-        begin_effect_render();
-        set_texture_list(texlist);
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(NULL, rotation.y);
-        if (fade_state != 3) {
-            scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
-        }
-        draw_ginja_object(model);
-        pop_matrix();
-        end_effect_render();
-    }
-}
-
-void TObjSuisouLobby::run_task() {
-    if (check_demo_mode() == 1) {
-        demo_step();
-    }
-    switch (fade_state) {
-    case 0:
-        if (TLobbyEventTheme::ended() != 0) {
-            fade_state = 2;
-        }
-        break;
-    case 2:
-        fade_scale += 0.1f;
-        if (fade_scale >= 1.0f) {
-            fade_scale = 1.0f;
-            fade_state = 3;
-        }
-        break;
-    case 1:
-        fade_scale -= 0.1f;
-        if (fade_scale <= 0.0f) {
-            fade_scale = 0.0f;
-            fade_state = 0;
-        }
-        break;
-    case 3:
-    default:
-        if (TLobbyEventTheme::started() != 0) {
-            fade_state = 1;
-        }
-        break;
-    }
-    update_particle();
-}
-
-void TObjSuisouLobby::update_particle() {
-    if (fade_state == 3) {
-        if (emitter0 != NULL) {
-            emitter0->clear_active_flag();
-        }
-        if (emitter1 != NULL) {
-            emitter1->clear_active_flag();
-        }
-    } else {
-        if (emitter0 != NULL) {
-            emitter0->enable();
-        }
-        if (emitter1 != NULL) {
-            emitter1->enable();
-        }
-    }
-}
-
-void TObjSuisouLobby::init_stub() {}
-
-void *TObjSuisouLobby::create(ObjectSetData *set_data) {
-    return new TObjSuisouLobby(tl_05, set_data);
-}
-
-void TObjSuisouLobby::free_resources() {
-    if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
-        model_resource = NULL;
-    }
-}
-
-void TObjSuisouLobby::load_resources() {
-    model_resource = new BmlResource(5, &bm_obj_lobby_suisou_resource_descriptor, 0, 0, NULL);
-    lobby_texlist = get_lobby_main_texlist();
-}
-
-TObjSuisouLobby::~TObjSuisouLobby() {
-    if (emitter0 != NULL) {
-        emitter0->queue_destruction();
-        emitter0 = NULL;
-    }
-    if (emitter1 != NULL) {
-        emitter1->queue_destruction();
-        emitter1 = NULL;
-    }
-}
 
 TObjSuisouLobby::TObjSuisouLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
     m_name = obj_suisou_lobby_class_name;
@@ -164,3 +64,102 @@ TObjSuisouLobby::TObjSuisouLobby(TObject *parent, ObjectSetData *set_data) : TOb
     model = model_resource->models->model;
     texlist = lobby_texlist;
 }
+
+TObjSuisouLobby::~TObjSuisouLobby() {
+    if (emitter0 != NULL) {
+        emitter0->queue_destruction();
+        emitter0 = NULL;
+    }
+    if (emitter1 != NULL) {
+        emitter1->queue_destruction();
+        emitter1 = NULL;
+    }
+}
+
+void TObjSuisouLobby::load_resources() {
+    model_resource = new BmlResource(5, &bm_obj_lobby_suisou_resource_descriptor, 0, 0, NULL);
+    lobby_texlist = get_lobby_main_texlist();
+}
+
+void TObjSuisouLobby::free_resources() {
+    if (model_resource != NULL) {
+        delete (BmlResource *)model_resource;
+        model_resource = NULL;
+    }
+}
+
+void *TObjSuisouLobby::create(ObjectSetData *set_data) {
+    return new TObjSuisouLobby(tl_05, set_data);
+}
+
+void TObjSuisouLobby::init_stub() {}
+
+void TObjSuisouLobby::update_particle() {
+    if (fade_state == 3) {
+        if (emitter0 != NULL) {
+            emitter0->clear_active_flag();
+        }
+        if (emitter1 != NULL) {
+            emitter1->clear_active_flag();
+        }
+    } else {
+        if (emitter0 != NULL) {
+            emitter0->enable();
+        }
+        if (emitter1 != NULL) {
+            emitter1->enable();
+        }
+    }
+}
+
+void TObjSuisouLobby::run_task() {
+    if (check_demo_mode() == 1) {
+        demo_step();
+    }
+    switch (fade_state) {
+    case 0:
+        if (TLobbyEventTheme::ended() != 0) {
+            fade_state = 2;
+        }
+        break;
+    case 2:
+        fade_scale += 0.1f;
+        if (fade_scale >= 1.0f) {
+            fade_scale = 1.0f;
+            fade_state = 3;
+        }
+        break;
+    case 1:
+        fade_scale -= 0.1f;
+        if (fade_scale <= 0.0f) {
+            fade_scale = 0.0f;
+            fade_state = 0;
+        }
+        break;
+    case 3:
+    default:
+        if (TLobbyEventTheme::started() != 0) {
+            fade_state = 1;
+        }
+        break;
+    }
+    update_particle();
+}
+
+void TObjSuisouLobby::render() {
+    if (fade_state != 0 && texlist != NULL) {
+        begin_effect_render();
+        set_texture_list(texlist);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, rotation.y);
+        if (fade_state != 3) {
+            scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
+        }
+        draw_ginja_object(model);
+        pop_matrix();
+        end_effect_render();
+    }
+}
+
+void TObjSuisouLobby::demo_step() {}

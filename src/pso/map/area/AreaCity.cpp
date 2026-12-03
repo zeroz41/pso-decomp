@@ -43,16 +43,6 @@ void (*TLobby_scene_load_callback_table[24])(void) = {
     gba_download_alloc_buffer, gba_download_free_buffer,
 };
 
-void cleanup_city_area(void) {
-    refresh_render_state();
-    stop_audio_streams();
-    cleanup_city_area_stub();
-    call_funcs_reverse(TLobby_scene_load_callback_table, sizeof(TLobby_scene_load_callback_table));
-    unload_current_floor_resources();
-    update_current_floor();
-    TLobby::clear_session_buffers();
-}
-
 s32 init_city_area(void) {
     load_floor_sound_bank(get_current_floor_area());
     init_city_area_stub();
@@ -71,4 +61,14 @@ s32 init_city_area(void) {
     new TQuestBgmCtrl(tl_05);
     create_bag_warn_window_4p(tl_07);
     return 1;
+}
+
+void cleanup_city_area(void) {
+    refresh_render_state();
+    stop_audio_streams();
+    cleanup_city_area_stub();
+    call_funcs_reverse(TLobby_scene_load_callback_table, sizeof(TLobby_scene_load_callback_table));
+    unload_current_floor_resources();
+    update_current_floor();
+    TLobby::clear_session_buffers();
 }

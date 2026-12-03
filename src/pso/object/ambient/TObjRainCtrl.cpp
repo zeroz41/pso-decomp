@@ -7,19 +7,16 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-
-
-
 extern const char rain_ctrl_class_name_string[] = "TObjRainCtrl";
 #include "pso/ui/hud/TRaderMapCore.h"
 const char *rain_ctrl_class_name = rain_ctrl_class_name_string;
 
-
-void TObjRainCtrl::create() {
-    if (!is_split_screen_active()) {
-        new TObjRainCtrl(tl_particle);
-    }
+TObjRainCtrl::TObjRainCtrl(TObject *parent) : TObject(parent) {
+    m_name = rain_ctrl_class_name;
+    ticks_until_spawn = 2;
 }
+
+TObjRainCtrl::~TObjRainCtrl() {}
 
 void TObjRainCtrl::run_task() {
     if (--ticks_until_spawn < 0) {
@@ -32,9 +29,8 @@ void TObjRainCtrl::run_task() {
     }
 }
 
-TObjRainCtrl::~TObjRainCtrl() {}
-
-TObjRainCtrl::TObjRainCtrl(TObject *parent) : TObject(parent) {
-    m_name = rain_ctrl_class_name;
-    ticks_until_spawn = 2;
+void TObjRainCtrl::create() {
+    if (!is_split_screen_active()) {
+        new TObjRainCtrl(tl_particle);
+    }
 }

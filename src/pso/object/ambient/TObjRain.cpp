@@ -27,53 +27,19 @@ __declspec(section ".data") u32 rain_streak_colors[2] = {0x80808030, 0x70707020}
 
 NJS_POINT3COL rain_streak_line_list = {rain_streak_points, rain_streak_colors, NULL, 2};
 
+const char *rain_class_name = rain_class_name_string;
 
-void TObjRain::draw_streaks() {
-    Drop *drop;
-    u32 i;
-    set_additive_blend();
-    drop = drops;
-    for (i = 0; i < count; drop++, i++) {
-        if (drop->active != 0) {
-            set_line_width(5);
-            VecCopy((Vec *)rain_streak_line_list.p, &drop->position);
-            Vec pos = drop->position;
-            if (xz_distance_squared(&camera_ctrl_instance->pos, &pos) < 90000.0f) {
-                Vec dir = drop->velocity;
-                normalize_vector(&dir);
-                dir.x *= 12.0f;
-                dir.y *= 12.0f;
-                dir.z *= 12.0f;
-                subtract_vector(&pos, &drop->velocity);
-                VecCopy((Vec *)(rain_streak_line_list.p + 1), &pos);
-                draw_line_list(&rain_streak_line_list, 1, 5);
-            }
-        }
-    }
-    reset_line_width();
-    set_default_alpha_blend();
+TObjRain::TObjRain(TObject *parent, u32 drop_count) : TObject(parent) {
+    m_name = rain_class_name;
+    count = drop_count > 16 ? 16 : drop_count;
+    init_drops();
 }
-
-void TObjRain::update_drops() {
-    s32 active = 0;
-    Drop *drop = drops;
-    u32 i;
-    for (i = 0; i < count; drop++, i++) {
-        if (drop->active != 0) {
-            vec3_add_to(&drop->position, &drop->velocity);
-            if (drop->position.y < drop->floor_y) {
-                drop->active = 0;
-            } else {
-                active++;
-            }
-        }
-    }
-    if (active == 0) {
-        queue_destruction();
-    }
-}
+TObjRain::~TObjRain() {}
+void TObjRain::run_task() { update_drops(); }
+void TObjRain::render() { draw_streaks(); }
 
 #pragma fp_contract on
+
 void TObjRain::init_drops() {
     s32 angle;
     Drop *d;
@@ -100,12 +66,47 @@ void TObjRain::init_drops() {
 }
 #pragma fp_contract reset
 
-const char *rain_class_name = rain_class_name_string;
-void TObjRain::render() { draw_streaks(); }
-void TObjRain::run_task() { update_drops(); }
-TObjRain::~TObjRain() {}
-TObjRain::TObjRain(TObject *parent, u32 drop_count) : TObject(parent) {
-    m_name = rain_class_name;
-    count = drop_count > 16 ? 16 : drop_count;
-    init_drops();
+void TObjRain::update_drops() {
+    s32 active = 0;
+    Drop *drop = drops;
+    u32 i;
+    for (i = 0; i < count; drop++, i++) {
+        if (drop->active != 0) {
+            vec3_add_to(&drop->position, &drop->velocity);
+            if (drop->position.y < drop->floor_y) {
+                drop->active = 0;
+            } else {
+                active++;
+            }
+        }
+    }
+    if (active == 0) {
+        queue_destruction();
+    }
+}
+
+void TObjRain::draw_streaks() {
+    Drop *drop;
+    u32 i;
+    set_additive_blend();
+    drop = drops;
+    for (i = 0; i < count; drop++, i++) {
+        if (drop->active != 0) {
+            set_line_width(5);
+            VecCopy((Vec *)rain_streak_line_list.p, &drop->position);
+            Vec pos = drop->position;
+            if (xz_distance_squared(&camera_ctrl_instance->pos, &pos) < 90000.0f) {
+                Vec dir = drop->velocity;
+                normalize_vector(&dir);
+                dir.x *= 12.0f;
+                dir.y *= 12.0f;
+                dir.z *= 12.0f;
+                subtract_vector(&pos, &drop->velocity);
+                VecCopy((Vec *)(rain_streak_line_list.p + 1), &pos);
+                draw_line_list(&rain_streak_line_list, 1, 5);
+            }
+        }
+    }
+    reset_line_width();
+    set_default_alpha_blend();
 }

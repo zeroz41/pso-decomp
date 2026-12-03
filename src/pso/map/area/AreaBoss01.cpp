@@ -12,19 +12,8 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/boss/dragon/TObjBoss1Floor.h"
 
-
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 void (*dragon_area_scene_callbacks[2])(void) = {init_bosses, update_boss1_objects};
-
-void cleanup_dragon_area_scene(void) {
-    refresh_render_state();
-    stop_audio_streams();
-    stop_cue_stream();
-    call_funcs_reverse(dragon_area_scene_callbacks, sizeof(dragon_area_scene_callbacks));
-    update_current_floor();
-    unload_current_floor_resources();
-    TLobby::clear_session_buffers();
-}
 
 s32 init_dragon_area_scene(void) {
     LightEntry l;
@@ -69,4 +58,14 @@ s32 init_dragon_area_scene(void) {
     create_boss1_floor();
     play_area_music("dragon.adx");
     return 1;
+}
+
+void cleanup_dragon_area_scene(void) {
+    refresh_render_state();
+    stop_audio_streams();
+    stop_cue_stream();
+    call_funcs_reverse(dragon_area_scene_callbacks, sizeof(dragon_area_scene_callbacks));
+    update_current_floor();
+    unload_current_floor_resources();
+    TLobby::clear_session_buffers();
 }
