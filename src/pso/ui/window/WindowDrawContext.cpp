@@ -24,112 +24,94 @@ extern const NJS_POINT2 window_viewport_offset_table_4p[4] = {
     {8.0f, 40.0f}, {0.0f, 40.0f}, {8.0f, 0.0f}, {0.0f, 0.0f},
 };
 
+void clear_shared_window_draw_context(void) { shared_window_draw_context = NULL; }
 
-#pragma fp_contract on
-void WindowDrawContext::scale_point_about_pivot(f32 *q) {
-    if (1.0f != scale[0]) {
-        q[0] = FUSED_MUL_ADD(scale[0], q[0] - pivot[0], pivot[0]);
-    }
-    if (1.0f != scale[1]) {
-        q[1] = FUSED_MUL_ADD(scale[1], q[1] - pivot[1], pivot[1]);
+void TWindowCtrlMain::free_shared_draw_context() {
+    if (shared_window_draw_context != NULL) {
+        delete shared_window_draw_context;
+        shared_window_draw_context = NULL;
     }
 }
 
-void WindowDrawContext::transform_quad(TexturedQuad *quad) {
-    if (1.0f != scale[0]) {
-        quad->x0 = FUSED_MUL_ADD(scale[0], quad->x0 - pivot[0], pivot[0]);
-        quad->x1 = __fmadds(scale[0], quad->x1 - pivot[0], pivot[0]);
-    }
-    if (1.0f != scale[1]) {
-        quad->y0 = FUSED_MUL_ADD(scale[1], quad->y0 - pivot[1], pivot[1]);
-        quad->y1 = __fmadds(scale[1], quad->y1 - pivot[1], pivot[1]);
+WindowDrawContext::WindowDrawContext() {
+    x = 0.0f;
+    y = 0.0f;
+    w = 0.0f;
+    h = 0.0f;
+    inner_x = 0.0f;
+    inner_y = 0.0f;
+    inner_w = 0.0f;
+    inner_h = 0.0f;
+    clip_x0 = 0.0f;
+    clip_y0 = 0.0f;
+    clip_x1 = 0.0f;
+    clip_y1 = 0.0f;
+    pivot[0] = 0.0f;
+    pivot[1] = 0.0f;
+    scale[0] = 1.0f;
+    scale[1] = 1.0f;
+    open_tick = 0;
+    color = 0xFFFFFFFF;
+    depth = 0.0f;
+}
+
+WindowDrawContext::~WindowDrawContext() {
+    if (shared_window_draw_context == this) {
+        shared_window_draw_context = NULL;
     }
 }
-#pragma fp_contract reset
 
-void WindowDrawContext::apply_closing_stretch(int ticks) {
-    f32 step;
-    if (ticks != 0) {
-        step = 0.22222222f;
-        scale[0] = scale[0] * __fmadds(2.3f, step * (f32)ticks, 1.0f);
-        scale[1] = scale[1] * (1.0f - (step * (f32)ticks));
+WindowDrawContext *WindowDrawContext::get_or_create_instance() {
+    if (shared_window_draw_context != NULL) {
+        return shared_window_draw_context;
     }
+    shared_window_draw_context = new WindowDrawContext();
+    return shared_window_draw_context;
 }
 
-void WindowDrawContext::set_open_tick(s32 tick) {
-    open_tick = tick;
-    if (open_tick < 0) {
-        f32 fade = (7.5f + open_tick) / 7.5f;
-#ifndef __MWERKS__
-        // The GameCube unsigned conversion returns zero for negative alpha.
-        if (fade < 0.0f) {
-            fade = 0.0f;
+WindowDrawContext *WindowDrawContext::open_singleton(f32 *pos, f32 *size, f32 *scale, f32 depth, u32 flags) {
+    if (shared_window_draw_context == NULL) {
+        return NULL;
+    }
+    shared_window_draw_context->init_layout(pos, size, scale, flags, depth);
+    return shared_window_draw_context;
+}
+
+// The upper bounds are inclusive in the original, so each table can be read one entry past its end.
+const NJS_POINT2 *WindowDrawContext::get_viewport_offset(s32 i) {
+    switch (TCameraCtrl::get_camera_id()) {
+    case 1:
+        break;
+    case 2:
+        if (i >= 0 && i <= ARRAY_COUNT(window_viewport_offset_table_3p) - 1) {
+            return &window_viewport_offset_table[i];
         }
-#endif
-        color = (static_cast<u32>(255.0f * fade) << 24) | 0x00FFFFFF;
+        break;
+    case 3:
+        if (i >= 0 && i <= ARRAY_COUNT(window_viewport_offset_table_4p) - 1) {
+            return &window_viewport_offset_table_3p[i];
+        }
+        break;
+    case 4:
+        // Also lets i == 4 through, one past the end of the table.
+        if (i >= 0 && i <= 4) {
+            return &window_viewport_offset_table_4p[i];
+        }
+        break;
     }
+    return get_zero_vec2();
 }
 
-void WindowDrawContext::set_bounds(f32 a, f32 b, f32 c, f32 d) { clip_x0 = a; clip_y0 = b; clip_x1 = c; clip_y1 = d; }
-
-
-void WindowDrawContext::shrink_clip_right() {
-    this->inner_w = (f32) (this->inner_w - 5.0f);
-    this->clip_x1 = (f32) (this->clip_x1 - 5.0f);
-}
-
-
-void WindowDrawContext::animate_scale() {
-    this->inner_y += 6.0f;
-    this->inner_h -= 6.0f;
-    this->clip_y0 += 6.0f;
-}
-
-s32 WindowDrawContext::is_point_in_bounds(TexturedQuad *quad) {
-    if ((quad->x1 < this->clip_x0) || (quad->y1 < this->clip_y0) || (quad->x0 > this->clip_x1) || (quad->y0 > this->clip_y1)) {
-        return 0;
+void WindowDrawContext::adjust_pos_for_split_screen(NJS_POINT2 *pos, s32 view) {
+    const NJS_POINT2 *p;
+    if (!is_split_screen() || view == 100) {
+        return;
     }
-    return 1;
-}
-
-s32 WindowDrawContext::clip_textured_quad(TexturedQuad *quad) {
-    f32 sx;
-    f32 sy;
-    f32 d;
-    if (!is_point_in_bounds(quad)) {
-        return 0;
-    }
-    sx = (quad->u1 - quad->u0) / (quad->x1 - quad->x0);
-    sy = (quad->v1 - quad->v0) / (quad->y1 - quad->y0);
-    d = clip_x0 - quad->x0;
-    if (d > 0.0f) {
-        quad->x0 = clip_x0;
-        quad->u0 = __fmadds(d, sx, quad->u0);
-    }
-    d = clip_y0 - quad->y0;
-    if (d > 0.0f) {
-        quad->y0 = clip_y0;
-        quad->v0 = __fmadds(d, sy, quad->v0);
-    }
-    d = quad->x1 - clip_x1;
-    if (d > 0.0f) {
-        quad->x1 = clip_x1;
-        quad->u1 = __fnmsubs(d, sx, quad->u1);
-    }
-    d = quad->y1 - clip_y1;
-    if (d > 0.0f) {
-        quad->y1 = clip_y1;
-        quad->v1 = __fnmsubs(d, sy, quad->v1);
-    }
-    return 1;
-}
-
-s32 WindowDrawContext::clip_and_transform_quad(TexturedQuad *quad) {
-    if (clip_textured_quad(quad) == 0) {
-        return 0;
-    }
-    transform_quad(quad);
-    return 1;
+    p = get_viewport_offset(view);
+    pos->x = pos->x + (p->x + TCameraCtrl::get_split_offset_x(view));
+    pos->y = pos->y + (p->y + TCameraCtrl::get_split_offset(view));
+    pos->x = pos->x / TCameraCtrl::get_view_scale();
+    pos->y = pos->y / TCameraCtrl::get_fov();
 }
 
 WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scale, u32 flags, f32 depth) {
@@ -181,91 +163,111 @@ WindowDrawContext *WindowDrawContext::init_layout(f32 *pos, f32 *size, f32 *scal
     return shared_window_draw_context;
 }
 
-void WindowDrawContext::adjust_pos_for_split_screen(NJS_POINT2 *pos, s32 view) {
-    const NJS_POINT2 *p;
-    if (!is_split_screen() || view == 100) {
-        return;
+s32 WindowDrawContext::clip_and_transform_quad(TexturedQuad *quad) {
+    if (clip_textured_quad(quad) == 0) {
+        return 0;
     }
-    p = get_viewport_offset(view);
-    pos->x = pos->x + (p->x + TCameraCtrl::get_split_offset_x(view));
-    pos->y = pos->y + (p->y + TCameraCtrl::get_split_offset(view));
-    pos->x = pos->x / TCameraCtrl::get_view_scale();
-    pos->y = pos->y / TCameraCtrl::get_fov();
+    transform_quad(quad);
+    return 1;
 }
 
-// The upper bounds are inclusive in the original, so each table can be read one entry past its end.
-const NJS_POINT2 *WindowDrawContext::get_viewport_offset(s32 i) {
-    switch (TCameraCtrl::get_camera_id()) {
-    case 1:
-        break;
-    case 2:
-        if (i >= 0 && i <= ARRAY_COUNT(window_viewport_offset_table_3p) - 1) {
-            return &window_viewport_offset_table[i];
+s32 WindowDrawContext::clip_textured_quad(TexturedQuad *quad) {
+    f32 sx;
+    f32 sy;
+    f32 d;
+    if (!is_point_in_bounds(quad)) {
+        return 0;
+    }
+    sx = (quad->u1 - quad->u0) / (quad->x1 - quad->x0);
+    sy = (quad->v1 - quad->v0) / (quad->y1 - quad->y0);
+    d = clip_x0 - quad->x0;
+    if (d > 0.0f) {
+        quad->x0 = clip_x0;
+        quad->u0 = __fmadds(d, sx, quad->u0);
+    }
+    d = clip_y0 - quad->y0;
+    if (d > 0.0f) {
+        quad->y0 = clip_y0;
+        quad->v0 = __fmadds(d, sy, quad->v0);
+    }
+    d = quad->x1 - clip_x1;
+    if (d > 0.0f) {
+        quad->x1 = clip_x1;
+        quad->u1 = __fnmsubs(d, sx, quad->u1);
+    }
+    d = quad->y1 - clip_y1;
+    if (d > 0.0f) {
+        quad->y1 = clip_y1;
+        quad->v1 = __fnmsubs(d, sy, quad->v1);
+    }
+    return 1;
+}
+
+s32 WindowDrawContext::is_point_in_bounds(TexturedQuad *quad) {
+    if ((quad->x1 < this->clip_x0) || (quad->y1 < this->clip_y0) || (quad->x0 > this->clip_x1) || (quad->y0 > this->clip_y1)) {
+        return 0;
+    }
+    return 1;
+}
+
+void WindowDrawContext::animate_scale() {
+    this->inner_y += 6.0f;
+    this->inner_h -= 6.0f;
+    this->clip_y0 += 6.0f;
+}
+
+void WindowDrawContext::shrink_clip_right() {
+    this->inner_w = (f32) (this->inner_w - 5.0f);
+    this->clip_x1 = (f32) (this->clip_x1 - 5.0f);
+}
+
+void WindowDrawContext::set_bounds(f32 a, f32 b, f32 c, f32 d) { clip_x0 = a; clip_y0 = b; clip_x1 = c; clip_y1 = d; }
+
+void WindowDrawContext::set_open_tick(s32 tick) {
+    open_tick = tick;
+    if (open_tick < 0) {
+        f32 fade = (7.5f + open_tick) / 7.5f;
+#ifndef __MWERKS__
+        // The GameCube unsigned conversion returns zero for negative alpha.
+        if (fade < 0.0f) {
+            fade = 0.0f;
         }
-        break;
-    case 3:
-        if (i >= 0 && i <= ARRAY_COUNT(window_viewport_offset_table_4p) - 1) {
-            return &window_viewport_offset_table_3p[i];
-        }
-        break;
-    case 4:
-        // Also lets i == 4 through, one past the end of the table.
-        if (i >= 0 && i <= 4) {
-            return &window_viewport_offset_table_4p[i];
-        }
-        break;
-    }
-    return get_zero_vec2();
-}
-
-WindowDrawContext *WindowDrawContext::open_singleton(f32 *pos, f32 *size, f32 *scale, f32 depth, u32 flags) {
-    if (shared_window_draw_context == NULL) {
-        return NULL;
-    }
-    shared_window_draw_context->init_layout(pos, size, scale, flags, depth);
-    return shared_window_draw_context;
-}
-
-WindowDrawContext *WindowDrawContext::get_or_create_instance() {
-    if (shared_window_draw_context != NULL) {
-        return shared_window_draw_context;
-    }
-    shared_window_draw_context = new WindowDrawContext();
-    return shared_window_draw_context;
-}
-
-WindowDrawContext::~WindowDrawContext() {
-    if (shared_window_draw_context == this) {
-        shared_window_draw_context = NULL;
+#endif
+        color = (static_cast<u32>(255.0f * fade) << 24) | 0x00FFFFFF;
     }
 }
 
-WindowDrawContext::WindowDrawContext() {
-    x = 0.0f;
-    y = 0.0f;
-    w = 0.0f;
-    h = 0.0f;
-    inner_x = 0.0f;
-    inner_y = 0.0f;
-    inner_w = 0.0f;
-    inner_h = 0.0f;
-    clip_x0 = 0.0f;
-    clip_y0 = 0.0f;
-    clip_x1 = 0.0f;
-    clip_y1 = 0.0f;
-    pivot[0] = 0.0f;
-    pivot[1] = 0.0f;
-    scale[0] = 1.0f;
-    scale[1] = 1.0f;
-    open_tick = 0;
-    color = 0xFFFFFFFF;
-    depth = 0.0f;
-}
-
-void TWindowCtrlMain::free_shared_draw_context() {
-    if (shared_window_draw_context != NULL) {
-        delete shared_window_draw_context;
-        shared_window_draw_context = NULL;
+void WindowDrawContext::apply_closing_stretch(int ticks) {
+    f32 step;
+    if (ticks != 0) {
+        step = 0.22222222f;
+        scale[0] = scale[0] * __fmadds(2.3f, step * (f32)ticks, 1.0f);
+        scale[1] = scale[1] * (1.0f - (step * (f32)ticks));
     }
 }
-void clear_shared_window_draw_context(void) { shared_window_draw_context = NULL; }
+
+#pragma push
+#pragma fp_contract on
+void WindowDrawContext::transform_quad(TexturedQuad *quad) {
+    if (1.0f != scale[0]) {
+        quad->x0 = FUSED_MUL_ADD(scale[0], quad->x0 - pivot[0], pivot[0]);
+        quad->x1 = __fmadds(scale[0], quad->x1 - pivot[0], pivot[0]);
+    }
+    if (1.0f != scale[1]) {
+        quad->y0 = FUSED_MUL_ADD(scale[1], quad->y0 - pivot[1], pivot[1]);
+        quad->y1 = __fmadds(scale[1], quad->y1 - pivot[1], pivot[1]);
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma fp_contract on
+void WindowDrawContext::scale_point_about_pivot(f32 *q) {
+    if (1.0f != scale[0]) {
+        q[0] = FUSED_MUL_ADD(scale[0], q[0] - pivot[0], pivot[0]);
+    }
+    if (1.0f != scale[1]) {
+        q[1] = FUSED_MUL_ADD(scale[1], q[1] - pivot[1], pivot[1]);
+    }
+}
+#pragma pop

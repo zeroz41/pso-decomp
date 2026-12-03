@@ -19,32 +19,48 @@
 #include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
 
-
 const char *font_small_help_class_name = "TFontSmallHelp";
 
 // The view axis the label must face to be drawn (render's dot test); the name is inferred.
 static const Vec help_text_forward = {0.0f, 0.0f, -1.0f};
 
-void TWindowSubStatusDisp::render_forward() {
-    begin_render();
-}
-
-void TWindowSubStatusDisp::begin_render() {
-    set_texture_list(localized_alphabet_list);
-}
-
-void TFontSmallHelp::set_color(u32 text_color) {
-    color = text_color & 0xFFFFFF;
-}
-void TFontSmallHelp::set_help_text(const char *text_source) {
-    if (text_source == NULL) {
-        text[0] = 0;
-        text_width = 0.0f;
+TFontSmallHelp::TFontSmallHelp(u32 player, u32 text_color, s32 lifetime, const char *text)
+    : TObject(TWindowCtrlMain::get_instance()) {
+    m_name = font_small_help_class_name;
+    TObjPlayer *owner = get_player_by_client_id(player);
+    if (owner == NULL) {
+        disallow_rendering();
+        queue_destruction();
         return;
     }
-    strncpy(text, text_source, sizeof(text) - 1);
-    text[sizeof(text) - 1] = 0;
-    text_width = (f32) calc_small_font_text_width(text);
+    player_id = player;
+    VecCopy(&position, &owner->marker_position);
+    owner_identity = owner->guild_card_tag.guildcard_number;
+    set_color(text_color);
+    age_ticks = 0;
+    lifetime_ticks = lifetime;
+    set_help_text(text);
+}
+
+TFontSmallHelp::~TFontSmallHelp() {}
+
+void TFontSmallHelp::run_task() {
+    TObjPlayer *player = get_player_by_client_id(player_id);
+    if (player == NULL) {
+        queue_destruction();
+        return;
+    }
+    if (owner_identity != player->guild_card_tag.guildcard_number) {
+        queue_destruction();
+        return;
+    }
+    VecCopy(&position, &player->marker_position);
+    age_ticks += 1;
+    s32 lifetime = lifetime_ticks;
+    if (lifetime > 0 && age_ticks >= lifetime) {
+        disallow_rendering();
+        queue_destruction();
+    }
 }
 
 void TFontSmallHelp::render() {
@@ -108,41 +124,25 @@ void TFontSmallHelp::render() {
     draw_small_font_text(rgba, text, screen[0], screen[1], size);
 }
 
-void TFontSmallHelp::run_task() {
-    TObjPlayer *player = get_player_by_client_id(player_id);
-    if (player == NULL) {
-        queue_destruction();
+void TFontSmallHelp::set_help_text(const char *text_source) {
+    if (text_source == NULL) {
+        text[0] = 0;
+        text_width = 0.0f;
         return;
     }
-    if (owner_identity != player->guild_card_tag.guildcard_number) {
-        queue_destruction();
-        return;
-    }
-    VecCopy(&position, &player->marker_position);
-    age_ticks += 1;
-    s32 lifetime = lifetime_ticks;
-    if (lifetime > 0 && age_ticks >= lifetime) {
-        disallow_rendering();
-        queue_destruction();
-    }
+    strncpy(text, text_source, sizeof(text) - 1);
+    text[sizeof(text) - 1] = 0;
+    text_width = (f32) calc_small_font_text_width(text);
 }
 
-TFontSmallHelp::~TFontSmallHelp() {}
+void TFontSmallHelp::set_color(u32 text_color) {
+    color = text_color & 0xFFFFFF;
+}
 
-TFontSmallHelp::TFontSmallHelp(u32 player, u32 text_color, s32 lifetime, const char *text)
-    : TObject(TWindowCtrlMain::get_instance()) {
-    m_name = font_small_help_class_name;
-    TObjPlayer *owner = get_player_by_client_id(player);
-    if (owner == NULL) {
-        disallow_rendering();
-        queue_destruction();
-        return;
-    }
-    player_id = player;
-    VecCopy(&position, &owner->marker_position);
-    owner_identity = owner->guild_card_tag.guildcard_number;
-    set_color(text_color);
-    age_ticks = 0;
-    lifetime_ticks = lifetime;
-    set_help_text(text);
+void TWindowSubStatusDisp::begin_render() {
+    set_texture_list(localized_alphabet_list);
+}
+
+void TWindowSubStatusDisp::render_forward() {
+    begin_render();
 }

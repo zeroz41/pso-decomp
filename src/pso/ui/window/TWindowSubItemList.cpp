@@ -10,27 +10,19 @@
 #include "pso/ui/window/TWindowLayoutRect.h"
 #include "pso/player/LocalClientId.h"
 
-void TWindowSubItemList::draw_blinking_selection(WindowDrawContext *context) {
-    s16 selected;
-    TWindowLayoutRect *entry;
-    selected = this->selected_index;
-    if ((selected >= 0) && !(actor_frame_tick & 0x10)) {
-        entry = (TWindowLayoutRect *)get_array_entry((s32) selected);
-        if (entry->flags & 1) {
-            draw_selection_bar(context, entry, 1);
-        }
-    }
-}
-
 const char *TWindowSubItemList::class_name = "TWindowSubItemList";
 
-
-
-TWindowSubItemList *create_sub_item_list_window(const NJS_POINT2 *anchor, const NJS_POINT2 *position, s32 client) {
-    set_menu_icon_line_params(position, 36);
-    return new TWindowSubItemList((u8 *)anchor, client);
+TWindowSubItemList::TWindowSubItemList(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 36, client) {
+    m_name = TWindowSubItemList::class_name;
+    ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
+    create_menu_scroll_bar();
+    reset_selected();
+    item_count = 0;
 }
 
+TWindowSubItemList::~TWindowSubItemList() {}
+
+void TWindowSubItemList::run_task() { TWindowMenuIconLine::run_task(); }
 
 void TWindowSubItemList::render() {
     WindowDrawContext *context = get_draw_context();
@@ -47,14 +39,19 @@ void TWindowSubItemList::render() {
     }
 }
 
-void TWindowSubItemList::run_task() { TWindowMenuIconLine::run_task(); }
+TWindowSubItemList *create_sub_item_list_window(const NJS_POINT2 *anchor, const NJS_POINT2 *position, s32 client) {
+    set_menu_icon_line_params(position, 36);
+    return new TWindowSubItemList((u8 *)anchor, client);
+}
 
-TWindowSubItemList::~TWindowSubItemList() {}
-
-TWindowSubItemList::TWindowSubItemList(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 36, client) {
-    m_name = TWindowSubItemList::class_name;
-    ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
-    create_menu_scroll_bar();
-    reset_selected();
-    item_count = 0;
+void TWindowSubItemList::draw_blinking_selection(WindowDrawContext *context) {
+    s16 selected;
+    TWindowLayoutRect *entry;
+    selected = this->selected_index;
+    if ((selected >= 0) && !(actor_frame_tick & 0x10)) {
+        entry = (TWindowLayoutRect *)get_array_entry((s32) selected);
+        if (entry->flags & 1) {
+            draw_selection_bar(context, entry, 1);
+        }
+    }
 }

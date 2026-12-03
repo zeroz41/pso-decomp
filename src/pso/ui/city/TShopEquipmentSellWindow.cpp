@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/item/TItemData.h"
 #include "pso/ui/window/TWindowQuantity.h"
@@ -32,7 +30,6 @@
 #include "pso/item/TItemList.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/GameModeQueries.h"
-
 
 #pragma inline_depth(1)
 

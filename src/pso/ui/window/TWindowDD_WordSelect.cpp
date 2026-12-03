@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/ui/window/WordSelectMessage.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "types.h"

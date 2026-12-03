@@ -9,43 +9,28 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <string.h>
 
-void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode, s8 episode, s32 index) {
-    s32 len;
-    if (locked != 0) {
-        this->icon = 24;
-    } else {
-        this->icon = 51;
-    }
-    len = measure_string_len(name);
-    this->text = new char[len + 1];
-    strncpy(this->text, name, len);
-    *(char *)(len + (uaddr)this->text) = 0;
-    this->episode = episode;
-    this->mode = mode;
-    this->difficulty = difficulty;
-    this->player_count = player_count;
-    this->max_players = max_players;
-    this->index = index;
-    this->flags |= 5;
+int TGameListRow::get_flag_4_bit() { return (this->flags >> 2) & 1; }
+
+TGameListRow::TGameListRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
+    this->height = 18.0f;
+    this->icon = 51;
+    this->episode = -1;
+    this->mode = -1;
+    this->difficulty = -1;
+    this->player_count = -1;
+    this->max_players = -1;
+    this->text = NULL;
+    this->index = 0;
 }
 
-const char *TGameListRow::get_difficulty_name(s8 difficulty) {
-    return TWindowSubStatusDisp::get_message_10(difficulty + 275);
+TGameListRow::~TGameListRow() {
+    if (this->text != NULL) {
+        delete[] this->text;
+        this->text = NULL;
+    }
 }
 
-const char *TGameListRow::get_game_mode_name(s8 mode) {
-    if (mode == 0) {
-        return NULL;
-    }
-    return TWindowSubStatusDisp::get_message_10(mode + 272);
-}
-
-const char *TGameListRow::get_episode_name(s8 episode) {
-    if (episode == 0) {
-        return NULL;
-    }
-    return TWindowSubStatusDisp::get_message_10(episode + 269);
-}
+void TGameListRow::update() {}
 
 void TGameListRow::render(WindowDrawContext *context) {
   WindowDrawContext *win = context;
@@ -91,26 +76,40 @@ void TGameListRow::render(WindowDrawContext *context) {
   draw_window_text((f32 *)&pos, get_shared_text_buffer(), -1, 0, 100000.0f);
 }
 
-void TGameListRow::update() {}
-
-TGameListRow::~TGameListRow() {
-    if (this->text != NULL) {
-        delete[] this->text;
-        this->text = NULL;
+const char *TGameListRow::get_episode_name(s8 episode) {
+    if (episode == 0) {
+        return NULL;
     }
+    return TWindowSubStatusDisp::get_message_10(episode + 269);
 }
 
-TGameListRow::TGameListRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
-    this->height = 18.0f;
-    this->icon = 51;
-    this->episode = -1;
-    this->mode = -1;
-    this->difficulty = -1;
-    this->player_count = -1;
-    this->max_players = -1;
-    this->text = NULL;
-    this->index = 0;
+const char *TGameListRow::get_game_mode_name(s8 mode) {
+    if (mode == 0) {
+        return NULL;
+    }
+    return TWindowSubStatusDisp::get_message_10(mode + 272);
 }
 
-int TGameListRow::get_flag_4_bit() { return (this->flags >> 2) & 1; }
+const char *TGameListRow::get_difficulty_name(s8 difficulty) {
+    return TWindowSubStatusDisp::get_message_10(difficulty + 275);
+}
 
+void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode, s8 episode, s32 index) {
+    s32 len;
+    if (locked != 0) {
+        this->icon = 24;
+    } else {
+        this->icon = 51;
+    }
+    len = measure_string_len(name);
+    this->text = new char[len + 1];
+    strncpy(this->text, name, len);
+    *(char *)(len + (uaddr)this->text) = 0;
+    this->episode = episode;
+    this->mode = mode;
+    this->difficulty = difficulty;
+    this->player_count = player_count;
+    this->max_players = max_players;
+    this->index = index;
+    this->flags |= 5;
+}

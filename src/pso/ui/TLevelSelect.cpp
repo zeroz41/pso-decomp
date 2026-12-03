@@ -29,49 +29,10 @@
 const char *level_select_class_name = "TLevelSelect";
 
 s32 game_difficulty_selection;
+s32 TAdSelectCurGC::selection_index() const { return selected_index; }
 
-void TLevelSelect::render() {  }
-int TLevelSelect::count_unlocked_difficulties(void) {
-    u8 f;
-    int n;
-    f = 0;
-    if (get_story_flag_in_bank(0, 0x35) != 0 || get_story_flag_in_bank(0, 0x57) != 0) {
-        f = 1;
-    }
-    n = f;
-    f = 0;
-    if (get_story_flag_in_bank(1, 0x37) != 0 || get_story_flag_in_bank(1, 0x57) != 0) {
-        f = 1;
-    }
-    n += f;
-    f = 0;
-    if (get_story_flag_in_bank(2, 0x37) != 0 || get_story_flag_in_bank(2, 0x57) != 0) {
-        f = 1;
-    }
-    n += f;
-    return n;
-}
-void TLevelSelect::run_task() {
-    TAdMultiChgGameModeGC::set_default_camera();
-    if (game_difficulty_selection != m_cursor->selection_index()) {
-        m_guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(13, m_cursor->selection_index() + 1)));
-    }
-    game_difficulty_selection = m_cursor->selection_index();
-    switch (m_cursor->confirmation_result()) {
-    case 1:
-        request_main_phase(MAIN_PHASE_OFFLINE_GAME);
-        break;
-    case 0:
-    default:
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
-            queue_destruction();
-            TAdMultiChgGameModeGC::open_story_select_scene();
-        }
-        break;
-    }
-}
-TLevelSelect::~TLevelSelect() {}
+s32 TAdSelectCurGC::confirmation_result() const { return confirmation; }
+
 TLevelSelect::TLevelSelect() : TObject(tl_01) {
     u32 i;
     m_name = level_select_class_name;
@@ -126,6 +87,48 @@ TLevelSelect::TLevelSelect() : TObject(tl_01) {
     }
     create_draw_line_ctrl(this, 2, 0.0f);
 }
+TLevelSelect::~TLevelSelect() {}
 
-s32 TAdSelectCurGC::confirmation_result() const { return confirmation; }
-s32 TAdSelectCurGC::selection_index() const { return selected_index; }
+void TLevelSelect::run_task() {
+    TAdMultiChgGameModeGC::set_default_camera();
+    if (game_difficulty_selection != m_cursor->selection_index()) {
+        m_guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(13, m_cursor->selection_index() + 1)));
+    }
+    game_difficulty_selection = m_cursor->selection_index();
+    switch (m_cursor->confirmation_result()) {
+    case 1:
+        request_main_phase(MAIN_PHASE_OFFLINE_GAME);
+        break;
+    case 0:
+    default:
+        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+            queue_destruction();
+            TAdMultiChgGameModeGC::open_story_select_scene();
+        }
+        break;
+    }
+}
+
+int TLevelSelect::count_unlocked_difficulties(void) {
+    u8 f;
+    int n;
+    f = 0;
+    if (get_story_flag_in_bank(0, 0x35) != 0 || get_story_flag_in_bank(0, 0x57) != 0) {
+        f = 1;
+    }
+    n = f;
+    f = 0;
+    if (get_story_flag_in_bank(1, 0x37) != 0 || get_story_flag_in_bank(1, 0x57) != 0) {
+        f = 1;
+    }
+    n += f;
+    f = 0;
+    if (get_story_flag_in_bank(2, 0x37) != 0 || get_story_flag_in_bank(2, 0x57) != 0) {
+        f = 1;
+    }
+    n += f;
+    return n;
+}
+
+void TLevelSelect::render() {  }

@@ -26,13 +26,31 @@
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 
-
-
 CharacterCreationEffects character_creation_effects;
 char character_creation_name_buffer[24];
 CharacterAppearanceFields character_creation_visual_record;
 BmlResource *creation_menu_main_obj;
 int creation_dressing_room_mode_flag;
+
+void disable_dressing_room_mode(void) { creation_dressing_room_mode_flag = 0; }
+
+void clear_creation_name_buffer(void) {
+    character_creation_name_buffer[0] = 0;
+}
+
+void enable_dressing_room_mode(void) { creation_dressing_room_mode_flag = 1; }
+
+s32 TObjCMMainMenu::is_state_3() {
+    return TObjCMMainMenu::state == 3;
+}
+
+s32 TObjCMMainMenu::is_state_4() {
+    return TObjCMMainMenu::state == 4;
+}
+
+s32 TObjCMMainMenu::get_selected_menu_entry_kind() {
+    return menu_entries[entries[selected_entry]].kind;
+}
 
 void init_creation_menu_scene(void) {
     BmlResource *p;
@@ -71,23 +89,3 @@ void init_creation_menu_scene(void) {
         }
     }
 }
-
-s32 TObjCMMainMenu::get_selected_menu_entry_kind() {
-    return menu_entries[entries[selected_entry]].kind;
-}
-
-s32 TObjCMMainMenu::is_state_4() {
-    return TObjCMMainMenu::state == 4;
-}
-
-s32 TObjCMMainMenu::is_state_3() {
-    return TObjCMMainMenu::state == 3;
-}
-
-void enable_dressing_room_mode(void) { creation_dressing_room_mode_flag = 1; }
-
-void clear_creation_name_buffer(void) {
-    character_creation_name_buffer[0] = 0;
-}
-
-void disable_dressing_room_mode(void) { creation_dressing_room_mode_flag = 0; }

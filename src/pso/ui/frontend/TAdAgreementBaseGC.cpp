@@ -26,30 +26,32 @@ static const NJS_POINT2 agreement_cursor_size = {462.0f, 18.0f};
 const char *TAdAgreementBaseGC_class_name = "TAdAgreementBaseGC";
 static const NJS_POINT2 agreement_text_window_pos = {85.0f, 384.0f};
 static const NJS_POINT2 agreement_text_window_size = {470.0f, 60.0f};
+void TAdSelectCurGC::set_wait_directions_released() { wait_directions_released = 1; }
+void TAdAgreementBaseGC::on_decline() {  }
+void TAdAgreementBaseGC::on_agree() {  }
 
+void TAdAgreementBaseGC::on_closing() {  }
 
-void TAdAgreementBaseGC::check_main_task_state() {
-    if (TMainTask::get_render_pass() == 1) { return;
-    }
+TAdAgreementBaseGC::TAdAgreementBaseGC(TObject *parent) : TObject(parent) {
+    m_name = TAdAgreementBaseGC_class_name;
+    frames = 0;
+    state = 0;
+    next_state = 0;
+    m_34 = 0;
+    callback_window = NULL;
+    cursor = NULL;
+    new TAdBackGC(this);
+    new TAdBackTxtGC(this);
+    cursor = new TAdSelectCurGC(tl_clipout, agreement_item_rect_table, &agreement_cursor_size);
+    cursor->append_entry(&agreement_item_rect_table[0]);
+    cursor->append_entry(&agreement_item_rect_table[1]);
+    cursor->set_wait_directions_released();
+    cursor->set_selection_index(1);
 }
 
-#pragma fp_contract on
-void TAdAgreementBaseGC::draw_agreement_text(void *window, void *frame_context) {
-    NJS_POINT2 pos[2];
-    u32 i;
-    ((TWindowBase *)window)->draw_window_frame((WindowDrawContext *)frame_context);
-    for (i = 0; i < 2; i++) {
-        pos[i].x = 320.0f - (f32) (calc_text_width((char *)(get_localized_text_entry(27, i))) >> 1);
-        pos[i].y = FUSED_MUL_ADD(20.0f, (f32) i, 394.0f);
-        draw_menu_text_scaled(pos[i].x, pos[i].y, 0.8f, get_localized_text_entry(27, i), -1);
-    }
-}
-#pragma fp_contract reset
-
-void TAdAgreementBaseGC::on_cancel() { state = 4; }
-
-TWindowCallBack *TAdAgreementBaseGC::create_agreement_callback() {
-    return TAdEnterSerialAccessGC::create_callback(&agreement_text_window_pos, &agreement_text_window_size, TAdAgreementBaseGC::draw_agreement_text);
+TAdAgreementBaseGC::~TAdAgreementBaseGC() {
+    if (callback_window != NULL) { callback_window->queue_destruction(); callback_window = NULL; }
+    if (cursor != NULL) { cursor->queue_destruction(); cursor = NULL; }
 }
 
 void TAdAgreementBaseGC::update_state() {
@@ -104,30 +106,28 @@ void TAdAgreementBaseGC::update_state() {
     }
 }
 
-TAdAgreementBaseGC::~TAdAgreementBaseGC() {
-    if (callback_window != NULL) { callback_window->queue_destruction(); callback_window = NULL; }
-    if (cursor != NULL) { cursor->queue_destruction(); cursor = NULL; }
+TWindowCallBack *TAdAgreementBaseGC::create_agreement_callback() {
+    return TAdEnterSerialAccessGC::create_callback(&agreement_text_window_pos, &agreement_text_window_size, TAdAgreementBaseGC::draw_agreement_text);
 }
 
+void TAdAgreementBaseGC::on_cancel() { state = 4; }
 
-TAdAgreementBaseGC::TAdAgreementBaseGC(TObject *parent) : TObject(parent) {
-    m_name = TAdAgreementBaseGC_class_name;
-    frames = 0;
-    state = 0;
-    next_state = 0;
-    m_34 = 0;
-    callback_window = NULL;
-    cursor = NULL;
-    new TAdBackGC(this);
-    new TAdBackTxtGC(this);
-    cursor = new TAdSelectCurGC(tl_clipout, agreement_item_rect_table, &agreement_cursor_size);
-    cursor->append_entry(&agreement_item_rect_table[0]);
-    cursor->append_entry(&agreement_item_rect_table[1]);
-    cursor->set_wait_directions_released();
-    cursor->set_selection_index(1);
+#pragma push
+#pragma fp_contract on
+
+void TAdAgreementBaseGC::draw_agreement_text(void *window, void *frame_context) {
+    NJS_POINT2 pos[2];
+    u32 i;
+    ((TWindowBase *)window)->draw_window_frame((WindowDrawContext *)frame_context);
+    for (i = 0; i < 2; i++) {
+        pos[i].x = 320.0f - (f32) (calc_text_width((char *)(get_localized_text_entry(27, i))) >> 1);
+        pos[i].y = FUSED_MUL_ADD(20.0f, (f32) i, 394.0f);
+        draw_menu_text_scaled(pos[i].x, pos[i].y, 0.8f, get_localized_text_entry(27, i), -1);
+    }
 }
+#pragma pop
 
-void TAdAgreementBaseGC::on_closing() {  }
-void TAdAgreementBaseGC::on_agree() {  }
-void TAdAgreementBaseGC::on_decline() {  }
-void TAdSelectCurGC::set_wait_directions_released() { wait_directions_released = 1; }
+void TAdAgreementBaseGC::check_main_task_state() {
+    if (TMainTask::get_render_pass() == 1) { return;
+    }
+}

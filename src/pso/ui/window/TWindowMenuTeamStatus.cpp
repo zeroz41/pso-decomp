@@ -8,16 +8,23 @@
 #include "pso/ui/window/TGameListRow.h"
 #include "pso/ui/window/WindowLayout.h"
 
-
-void TWindowMenuTeamStatus::add_entry(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode, s8 episode, s32 index) {
-    if (entry_count < entry_capacity) {
-        static_cast<TGameListRow *>(get_array_entry(entry_count))->fill(locked, name, player_count, max_players, difficulty, mode, episode, index);
-        entry_count++;
-    }
-}
-
 // The class-name string TWindowMenuTeamStatus::init stores to m_name.
 const char *TWindowMenuTeamStatus::class_name = "TWindowMenuTeamStatus";
+
+// The window descriptor the constructor hands to the base constructor, with its layout words.
+s32 team_status_window_layout_entries[3] = {1, 0x40, 0xC};
+WindowDescriptor team_status_window_layout = {
+    {605.0f, 184.0f}, 50050.0f, team_status_window_layout_entries, 3,
+};
+
+TWindowMenuTeamStatus::TWindowMenuTeamStatus(const char *arg)
+    : TWindowShop((u8 *)get_window_layout_position(176), arg, 64, (u8 *)&team_status_window_layout) {}
+
+TWindowMenuTeamStatus::~TWindowMenuTeamStatus() {}
+
+TWindowMenuTeamStatus *TWindowMenuTeamStatus::create(const char *tbl) {
+    return new TWindowMenuTeamStatus(tbl);
+}
 
 void TWindowMenuTeamStatus::init(u32 count, s32 id) {
     s32 i;
@@ -39,17 +46,9 @@ void TWindowMenuTeamStatus::init(u32 count, s32 id) {
     }
 }
 
-TWindowMenuTeamStatus *TWindowMenuTeamStatus::create(const char *tbl) {
-    return new TWindowMenuTeamStatus(tbl);
+void TWindowMenuTeamStatus::add_entry(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode, s8 episode, s32 index) {
+    if (entry_count < entry_capacity) {
+        static_cast<TGameListRow *>(get_array_entry(entry_count))->fill(locked, name, player_count, max_players, difficulty, mode, episode, index);
+        entry_count++;
+    }
 }
-
-TWindowMenuTeamStatus::~TWindowMenuTeamStatus() {}
-
-// The window descriptor the constructor hands to the base constructor, with its layout words.
-s32 team_status_window_layout_entries[3] = {1, 0x40, 0xC};
-WindowDescriptor team_status_window_layout = {
-    {605.0f, 184.0f}, 50050.0f, team_status_window_layout_entries, 3,
-};
-
-TWindowMenuTeamStatus::TWindowMenuTeamStatus(const char *arg)
-    : TWindowShop((u8 *)get_window_layout_position(176), arg, 64, (u8 *)&team_status_window_layout) {}

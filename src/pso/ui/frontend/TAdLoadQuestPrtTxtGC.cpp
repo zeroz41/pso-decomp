@@ -7,57 +7,20 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-void TAdLoadQuestPrtTxtGC::render() {  }
-
 TAdLoadQuestPrtTxtGC *quest_load_prt_txt_by_slot[3] = {NULL, NULL, NULL};
 const char *TAdLoadQuestPrtTxtGC::name = "TAdLoadQuestPrtTxtGC";
 
-void TAdLoadQuestPrtTxtGC::run_task() {
-    s32 i;
-    switch (slot) {
-    case 0:
-        timer++;
-        if (timer > 240) {
-            timer = 0;
-        }
-        for (i = 0; i < particle_count; i++) {
-            if (timer > i * 20 && timer < i * 20 + 40) {
-                if (particles[i] != NULL) {
-                    (particles[i])->clear_active_flag();
-                    particle_pos[i].x += 15.6f;
-                    (particles[i])->set_position(&particle_pos[i]);
-                }
-            } else {
-                if (particles[i] != NULL) {
-                    (particles[i])->enable();
-                    particle_pos[i].x = 0.0f;
-                    (particles[i])->set_position(&particle_pos[i]);
-                }
-            }
-        }
-        break;
-    case 1:
-        break;
-    case 2:
-        break;
+TAdLoadQuestPrtTxtGC *TAdLoadQuestGC::get_or_create_prt_txt(int slot) {
+    if (quest_load_prt_txt_by_slot[slot] == NULL) {
+        quest_load_prt_txt_by_slot[slot] = new TAdLoadQuestPrtTxtGC(this, slot);
     }
-}
-
-TAdLoadQuestPrtTxtGC::~TAdLoadQuestPrtTxtGC() {
-    s32 i;
-    if (quest_load_prt_txt_by_slot[slot] != NULL) {
-        quest_load_prt_txt_by_slot[slot] = NULL;
-    }
-    for (i = 0; i < particle_count; i++) {
-        if (particles[i] != NULL) {
-            particles[i]->queue_destruction();
-            particles[i] = NULL;
-        }
-    }
+    return quest_load_prt_txt_by_slot[slot];
 }
 
 // Lays the loading-text particles out for this slot: a column (0), two rows (1) or a 4x8 grid (2).
+#pragma push
 #pragma fp_contract on
+
 TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(parent) {
     s32 i;
     s32 j;
@@ -115,11 +78,51 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
         break;
     }
 }
-#pragma fp_contract reset
 
-TAdLoadQuestPrtTxtGC *TAdLoadQuestGC::get_or_create_prt_txt(int slot) {
-    if (quest_load_prt_txt_by_slot[slot] == NULL) {
-        quest_load_prt_txt_by_slot[slot] = new TAdLoadQuestPrtTxtGC(this, slot);
+#pragma pop
+
+TAdLoadQuestPrtTxtGC::~TAdLoadQuestPrtTxtGC() {
+    s32 i;
+    if (quest_load_prt_txt_by_slot[slot] != NULL) {
+        quest_load_prt_txt_by_slot[slot] = NULL;
     }
-    return quest_load_prt_txt_by_slot[slot];
+    for (i = 0; i < particle_count; i++) {
+        if (particles[i] != NULL) {
+            particles[i]->queue_destruction();
+            particles[i] = NULL;
+        }
+    }
 }
+
+void TAdLoadQuestPrtTxtGC::run_task() {
+    s32 i;
+    switch (slot) {
+    case 0:
+        timer++;
+        if (timer > 240) {
+            timer = 0;
+        }
+        for (i = 0; i < particle_count; i++) {
+            if (timer > i * 20 && timer < i * 20 + 40) {
+                if (particles[i] != NULL) {
+                    (particles[i])->clear_active_flag();
+                    particle_pos[i].x += 15.6f;
+                    (particles[i])->set_position(&particle_pos[i]);
+                }
+            } else {
+                if (particles[i] != NULL) {
+                    (particles[i])->enable();
+                    particle_pos[i].x = 0.0f;
+                    (particles[i])->set_position(&particle_pos[i]);
+                }
+            }
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        break;
+    }
+}
+
+void TAdLoadQuestPrtTxtGC::render() {  }

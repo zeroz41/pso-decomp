@@ -4,11 +4,20 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 
-
-
-
 const char *TObjCHTimeWin::class_name = "TObjCHTimeWin";
 
+TObjCHTimeWin *create_ch_time_win(TObject *parent) {
+    return new TObjCHTimeWin(parent);
+}
+
+TObjCHTimeWin::TObjCHTimeWin(TObject *parent) : TObject(parent) {
+    m_name = TObjCHTimeWin::class_name;
+    timer_created = 0;
+}
+
+TObjCHTimeWin::~TObjCHTimeWin() {}
+
+void TObjCHTimeWin::init_timer(void) { TWindowCtrl::create_alt_timer(); TWindowCtrl::set_timer_window_time(TObjCHTimeWin::timer_value); }
 
 void TObjCHTimeWin::run_task() {
     if (timer_created != 0) {
@@ -19,17 +28,4 @@ void TObjCHTimeWin::run_task() {
         init_timer();
         timer_created = 1;
     }
-}
-
-void TObjCHTimeWin::init_timer(void) { TWindowCtrl::create_alt_timer(); TWindowCtrl::set_timer_window_time(TObjCHTimeWin::timer_value); }
-
-TObjCHTimeWin::~TObjCHTimeWin() {}
-
-TObjCHTimeWin::TObjCHTimeWin(TObject *parent) : TObject(parent) {
-    m_name = TObjCHTimeWin::class_name;
-    timer_created = 0;
-}
-
-TObjCHTimeWin *create_ch_time_win(TObject *parent) {
-    return new TObjCHTimeWin(parent);
 }

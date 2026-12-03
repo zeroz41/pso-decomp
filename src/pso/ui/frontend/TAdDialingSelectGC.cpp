@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "types.h"
 #include "pso/ui/frontend/TAdBackTxtGC.h"

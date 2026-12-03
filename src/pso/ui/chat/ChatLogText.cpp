@@ -11,20 +11,6 @@
 THeap *scroll_win_chat_log_heap;
 char *chat_last_line_buffer;
 
-
-void clear_chat_log() {
-    s32 i;
-    for (i = ARRAY_COUNT(chat_log_lines) - 1; i >= 0; i--) {
-        if (chat_log_lines[i] != NULL) {
-            scroll_win_chat_log_heap->heap_free(chat_log_lines[i]);
-            chat_log_lines[i] = NULL;
-        }
-    }
-    if (chat_last_line_buffer != NULL) {
-        scroll_win_chat_log_heap->heap_free(chat_last_line_buffer);
-        chat_last_line_buffer = NULL;
-    }
-}
 void copy_clipped_text(char *dst, const char *src, s32 size) {
     s32 sjis;
     const char *next;
@@ -71,5 +57,19 @@ void copy_clipped_text(char *dst, const char *src, s32 size) {
         }
         strncpy(dst, src, len);
         dst[len] = 0;
+    }
+}
+
+void clear_chat_log() {
+    s32 i;
+    for (i = ARRAY_COUNT(chat_log_lines) - 1; i >= 0; i--) {
+        if (chat_log_lines[i] != NULL) {
+            scroll_win_chat_log_heap->heap_free(chat_log_lines[i]);
+            chat_log_lines[i] = NULL;
+        }
+    }
+    if (chat_last_line_buffer != NULL) {
+        scroll_win_chat_log_heap->heap_free(chat_last_line_buffer);
+        chat_last_line_buffer = NULL;
     }
 }

@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #pragma defer_codegen on
 
 #include "pso/render/Draw2D.h"

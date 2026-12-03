@@ -21,136 +21,6 @@
 #pragma auto_inline off
 #pragma dont_inline off
 
-void draw_beat_time_label(s32 text_color, f32 x, f32 y, f32 depth) {
-    QuadSpriteRect quad;
-    set_default_alpha_blend();
-    begin_screen_draw(1);
-    TWindowSubStatusDisp::render_forward();
-    set_draw_texture_and_color(0, text_color);
-    quad.x0 = x;
-    quad.y0 = y;
-    quad.x1 = 109.0f + x;
-    quad.y1 = 12.0f + y;
-    quad.u0 = 0.00390625f;
-    quad.v0 = 0.921875f;
-    quad.u1 = 0.4296875f;
-    quad.v1 = 0.96875f;
-    draw_textured_quad_at_depth(&quad.x0, depth);
-    quad.x0 += 114.0f;
-    quad.y0 += -3.0f;
-    quad.x1 = 15.0f + quad.x0;
-    quad.y1 = 14.0f + quad.y0;
-    quad.u0 = 0.4453125f;
-    quad.v0 = 0.92578125f;
-    quad.u1 = 0.50390625f;
-    quad.v1 = 0.98046875f;
-    draw_textured_quad_at_depth(&quad.x0, depth);
-    end_screen_draw();
-}
-
-void draw_number_digits(u32 color, s16 value, u16 digits, f32 x, f32 y, f32 scale) {
-    TexturedQuad pos;
-    s32 id;
-    s32 i;
-    set_default_alpha_blend();
-    begin_screen_draw(1);
-    TWindowSubStatusDisp::render_forward();
-    set_draw_texture_and_color(0, color);
-    for (i = 0; i < digits; i++) {
-        id = get_small_font_glyph_id((u8)(value % 10) + '0');
-        x -= ((u8 (*)(s32))get_small_font_glyph_width)(id);
-        pos.x0 = x;
-        pos.y0 = y;
-        ((void (*)(s32, TexturedQuad *))build_small_font_glyph_quad)(id, &pos);
-        draw_textured_quad_at_depth(&pos.x0, scale);
-        value /= 10;
-    }
-    end_screen_draw();
-}
-
-void draw_small_font_text(u32 color, const char *s, f32 x, f32 y, f32 scale) {
-    TexturedQuad pos;
-    s32 id;
-    set_default_alpha_blend();
-    begin_screen_draw(1);
-    TWindowSubStatusDisp::render_forward();
-    set_draw_texture_and_color(0, color);
-    while (*s != 0) {
-        u8 c = *s++;
-        pos.x0 = x;
-        pos.y0 = y;
-        id = get_small_font_glyph_id(c);
-        ((void (*)(s32, TexturedQuad *))build_small_font_glyph_quad)(id, &pos);
-        draw_textured_quad_at_depth(&pos.x0, scale);
-        x += ((u8 (*)(s32))get_small_font_glyph_width)(id);
-    }
-    end_screen_draw();
-}
-
-u32 get_name_text_width(void* p) { return ((u32 (*)(void*))calc_small_font_text_width)(p); }
-
-u32 calc_small_font_text_width(const char *s) {
-    f32 max = 0.0f;
-    u32 w = 0;
-    u8 c;
-
-    if (s == NULL) {
-        return 0;
-    }
-    while (*s != 0) {
-        c = *s++;
-        if (c == '\n') {
-            if (max < (f32)w) {
-                max = (f32)w;
-            }
-            w = 0;
-        } else if (c == ' ') {
-            { f32 t = (f32)w; t += 5.0f; w = t; }
-        } else {
-            w += get_small_font_glyph_width(c);
-        }
-    }
-    if (max < (f32)w) {
-        max = (f32)w;
-    }
-    return max;
-}
-extern "C" {
-
-u8 get_small_font_glyph_width(u8 c) {
-    return small_font_metrics_table_ptr[c - 0x20].width;
-}
-
-// The small font indexes its glyphs by character code.
-s32 get_small_font_glyph_id(s32 c) { return c; }
-
-void calc_plain_glyph_quad(u8 c, TexturedQuad *q) {
-    f32 a = (f32)((c & 0xF) << 4);
-    f32 b = 109.0f + (f32)(c & 0xF0);
-    GlyphMetrics *g = &small_font_metrics_table_ptr[c - 0x20];
-    q->y0 = q->y0 + g->y_offset;
-    q->x1 = q->x0 + g->width;
-    q->y1 = 13.0f + q->y0;
-    q->u0 = a / 256.0f;
-    q->v0 = b / 256.0f;
-    q->u1 = (a + g->width) / 256.0f;
-    q->v1 = (13.0f + b) / 256.0f;
-}
-
-void build_small_font_glyph_quad(u8 c, TexturedQuad *q) {
-    f32 a = (f32)((c << 4) & 0xF0);
-    f32 b = (f32)(c & 0xF0);
-    GlyphMetrics *g = &small_font_metrics_table_ptr[c - 0x20];
-    q->y0 = q->y0 + g->y_offset;
-    q->x1 = q->x0 + g->width;
-    q->y1 = 13.0f + q->y0;
-    q->u0 = a / 256.0f;
-    q->v0 = b / 256.0f;
-    q->u1 = (a + g->width) / 256.0f;
-    q->v1 = (13.0f + b) / 256.0f;
-}
-}
-
 GlyphMetrics status_alphabet_metrics_table[95] = {
     {6.0f, 0.0f},   // ' '
     {6.0f, 0.0f},   // '!'
@@ -251,8 +121,138 @@ GlyphMetrics status_alphabet_metrics_table[95] = {
 
 GlyphMetrics *small_font_metrics_table_ptr;
 
-void free_ending_callback() {  }
-
 void set_ending_callback() {
     small_font_metrics_table_ptr = status_alphabet_metrics_table;
+}
+
+void free_ending_callback() {  }
+extern "C" {
+
+void build_small_font_glyph_quad(u8 c, TexturedQuad *q) {
+    f32 a = (f32)((c << 4) & 0xF0);
+    f32 b = (f32)(c & 0xF0);
+    GlyphMetrics *g = &small_font_metrics_table_ptr[c - 0x20];
+    q->y0 = q->y0 + g->y_offset;
+    q->x1 = q->x0 + g->width;
+    q->y1 = 13.0f + q->y0;
+    q->u0 = a / 256.0f;
+    q->v0 = b / 256.0f;
+    q->u1 = (a + g->width) / 256.0f;
+    q->v1 = (13.0f + b) / 256.0f;
+}
+
+void calc_plain_glyph_quad(u8 c, TexturedQuad *q) {
+    f32 a = (f32)((c & 0xF) << 4);
+    f32 b = 109.0f + (f32)(c & 0xF0);
+    GlyphMetrics *g = &small_font_metrics_table_ptr[c - 0x20];
+    q->y0 = q->y0 + g->y_offset;
+    q->x1 = q->x0 + g->width;
+    q->y1 = 13.0f + q->y0;
+    q->u0 = a / 256.0f;
+    q->v0 = b / 256.0f;
+    q->u1 = (a + g->width) / 256.0f;
+    q->v1 = (13.0f + b) / 256.0f;
+}
+
+// The small font indexes its glyphs by character code.
+s32 get_small_font_glyph_id(s32 c) { return c; }
+
+u8 get_small_font_glyph_width(u8 c) {
+    return small_font_metrics_table_ptr[c - 0x20].width;
+}
+}
+
+u32 calc_small_font_text_width(const char *s) {
+    f32 max = 0.0f;
+    u32 w = 0;
+    u8 c;
+
+    if (s == NULL) {
+        return 0;
+    }
+    while (*s != 0) {
+        c = *s++;
+        if (c == '\n') {
+            if (max < (f32)w) {
+                max = (f32)w;
+            }
+            w = 0;
+        } else if (c == ' ') {
+            { f32 t = (f32)w; t += 5.0f; w = t; }
+        } else {
+            w += get_small_font_glyph_width(c);
+        }
+    }
+    if (max < (f32)w) {
+        max = (f32)w;
+    }
+    return max;
+}
+
+u32 get_name_text_width(void* p) { return ((u32 (*)(void*))calc_small_font_text_width)(p); }
+
+void draw_small_font_text(u32 color, const char *s, f32 x, f32 y, f32 scale) {
+    TexturedQuad pos;
+    s32 id;
+    set_default_alpha_blend();
+    begin_screen_draw(1);
+    TWindowSubStatusDisp::render_forward();
+    set_draw_texture_and_color(0, color);
+    while (*s != 0) {
+        u8 c = *s++;
+        pos.x0 = x;
+        pos.y0 = y;
+        id = get_small_font_glyph_id(c);
+        ((void (*)(s32, TexturedQuad *))build_small_font_glyph_quad)(id, &pos);
+        draw_textured_quad_at_depth(&pos.x0, scale);
+        x += ((u8 (*)(s32))get_small_font_glyph_width)(id);
+    }
+    end_screen_draw();
+}
+
+void draw_number_digits(u32 color, s16 value, u16 digits, f32 x, f32 y, f32 scale) {
+    TexturedQuad pos;
+    s32 id;
+    s32 i;
+    set_default_alpha_blend();
+    begin_screen_draw(1);
+    TWindowSubStatusDisp::render_forward();
+    set_draw_texture_and_color(0, color);
+    for (i = 0; i < digits; i++) {
+        id = get_small_font_glyph_id((u8)(value % 10) + '0');
+        x -= ((u8 (*)(s32))get_small_font_glyph_width)(id);
+        pos.x0 = x;
+        pos.y0 = y;
+        ((void (*)(s32, TexturedQuad *))build_small_font_glyph_quad)(id, &pos);
+        draw_textured_quad_at_depth(&pos.x0, scale);
+        value /= 10;
+    }
+    end_screen_draw();
+}
+
+void draw_beat_time_label(s32 text_color, f32 x, f32 y, f32 depth) {
+    QuadSpriteRect quad;
+    set_default_alpha_blend();
+    begin_screen_draw(1);
+    TWindowSubStatusDisp::render_forward();
+    set_draw_texture_and_color(0, text_color);
+    quad.x0 = x;
+    quad.y0 = y;
+    quad.x1 = 109.0f + x;
+    quad.y1 = 12.0f + y;
+    quad.u0 = 0.00390625f;
+    quad.v0 = 0.921875f;
+    quad.u1 = 0.4296875f;
+    quad.v1 = 0.96875f;
+    draw_textured_quad_at_depth(&quad.x0, depth);
+    quad.x0 += 114.0f;
+    quad.y0 += -3.0f;
+    quad.x1 = 15.0f + quad.x0;
+    quad.y1 = 14.0f + quad.y0;
+    quad.u0 = 0.4453125f;
+    quad.v0 = 0.92578125f;
+    quad.u1 = 0.50390625f;
+    quad.v1 = 0.98046875f;
+    draw_textured_quad_at_depth(&quad.x0, depth);
+    end_screen_draw();
 }

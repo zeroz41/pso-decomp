@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #define PSO_SDK_COMPACT_MATH
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/system/data/pso_date.h"

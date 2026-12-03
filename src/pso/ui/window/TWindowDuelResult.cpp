@@ -22,9 +22,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-
-
-
 const char *TWindowDuelResult::class_name = "TWindowDuelResult";
 
 extern "C" const char duel_result_time_separator[] = ":";
@@ -57,37 +54,61 @@ WindowDescriptor window_duel_result_descriptor = {
     {388.0f, 164.0f}, 50043.0f, NULL, 3,
 };
 
-void TWindowDuelResult::update_stats_page() {  }
-
-void TWindowDuelResult::build_stats_page() {
-    s32 vals[4];
-    TObjPlayer *pl;
-    s32 i;
-    WindowTextEntry *a;
-    TWindowLayoutNumber *b;
-    WindowTextEntry *c;
-    init_window_layout_entries(&entry_list, &duel_result_window_layout_table, client_index);
-    a = (WindowTextEntry *)get_array_entry(0);
-    set_default_status(a, get_localized_text_entry(16, 0));
-    c = (WindowTextEntry *)get_array_entry(15);
-    set_default_status(c, get_localized_text_entry(16, 5));
-    pl = get_player_by_client_id(client_index);
-    if (pl != 0) {
-        set_text_entry_string((WindowTextEntry *)(get_array_entry(1)), pl->appearance.name, 0x20);
-        vals[0] = pl->battle_score.kills.get_total();
-        vals[1] = pl->battle_score.deaths.get_total();
-        vals[2] = pl->battle_score.damage_given.get_total();
-        vals[3] = pl->battle_score.damage_taken.get_total();
-        for (i = 0; i < ARRAY_COUNT(vals); i++) {
-            a = (WindowTextEntry *)get_array_entry(i * 3 + 2);
-            b = static_cast<TWindowLayoutNumber *>(get_array_entry(i * 3 + 4));
-            set_default_status(a, get_localized_text_entry(16, i + 1));
-            b->value = vals[i];
-        }
+TWindowDuelResult::TWindowDuelResult(s32 client)
+    : TWindowBase((u8 *)&window_duel_result_descriptor, (s16)client, (u8 *)get_window_layout_position(36)) {
+    m_name = class_name;
+    page_indicator = new PageIndicator(0, 2, client_index);
+    if (TCameraCtrl::get_camera_id() > 2) {
+        scale_x = 0.8f;
+        scale_y = 0.8f;
+    } else if (TCameraCtrl::get_camera_id() == 2) {
+        scale_x = 1.0f;
+        scale_y = 1.0f;
+    } else {
+        scale_x = 1.0f;
+        scale_y = 1.0f;
     }
+    build_page();
 }
 
-void TWindowDuelResult::update_ranking_page() {  }
+TWindowDuelResult::~TWindowDuelResult() {
+    delete_if_allocated(page_indicator, 1);
+}
+
+void TWindowDuelResult::run_task() {
+    if (!(window_flags & 2)) {
+        open_tick = 0x01000000;
+    }
+    if (page_indicator->handle_flip_input() != 0) {
+        build_page();
+    }
+    update_page();
+    update_window();
+    update_window_entry_list(&entry_list);
+}
+
+void TWindowDuelResult::render() {
+    WindowDrawContext *context = setup_window_draw_context(&scale_x);
+    draw_window_frame(context);
+    draw_visible_window_entries(this, &entry_list, context);
+    page_indicator->draw(context);
+}
+
+void TWindowDuelResult::build_page() {
+    typedef void (TWindowDuelResult::*PageMethod)();
+    static PageMethod build[] = { &TWindowDuelResult::build_ranking_page, &TWindowDuelResult::build_stats_page };
+    entry_list.destroy_all_items();
+    s8 page = page_indicator->get_type();
+    (this->*build[page])();
+    update_page();
+}
+
+void TWindowDuelResult::update_page() {
+    typedef void (TWindowDuelResult::*PageMethod)();
+    static PageMethod update[] = { &TWindowDuelResult::update_ranking_page, &TWindowDuelResult::update_stats_page };
+    s8 page = page_indicator->get_type();
+    (this->*update[page])();
+}
 
 void TWindowDuelResult::build_ranking_page() {
     s32 i;
@@ -146,60 +167,34 @@ void TWindowDuelResult::build_ranking_page() {
     }
 }
 
-#pragma defer_codegen on
-void TWindowDuelResult::build_page() {
-    typedef void (TWindowDuelResult::*PageMethod)();
-    static PageMethod build[] = { &TWindowDuelResult::build_ranking_page, &TWindowDuelResult::build_stats_page };
-    entry_list.destroy_all_items();
-    s8 page = page_indicator->get_type();
-    (this->*build[page])();
-    update_page();
-}
+void TWindowDuelResult::update_ranking_page() {  }
 
-void TWindowDuelResult::update_page() {
-    typedef void (TWindowDuelResult::*PageMethod)();
-    static PageMethod update[] = { &TWindowDuelResult::update_ranking_page, &TWindowDuelResult::update_stats_page };
-    s8 page = page_indicator->get_type();
-    (this->*update[page])();
-}
-#pragma defer_codegen off
-
-void TWindowDuelResult::render() {
-    WindowDrawContext *context = setup_window_draw_context(&scale_x);
-    draw_window_frame(context);
-    draw_visible_window_entries(this, &entry_list, context);
-    page_indicator->draw(context);
-}
-
-void TWindowDuelResult::run_task() {
-    if (!(window_flags & 2)) {
-        open_tick = 0x01000000;
+void TWindowDuelResult::build_stats_page() {
+    s32 vals[4];
+    TObjPlayer *pl;
+    s32 i;
+    WindowTextEntry *a;
+    TWindowLayoutNumber *b;
+    WindowTextEntry *c;
+    init_window_layout_entries(&entry_list, &duel_result_window_layout_table, client_index);
+    a = (WindowTextEntry *)get_array_entry(0);
+    set_default_status(a, get_localized_text_entry(16, 0));
+    c = (WindowTextEntry *)get_array_entry(15);
+    set_default_status(c, get_localized_text_entry(16, 5));
+    pl = get_player_by_client_id(client_index);
+    if (pl != 0) {
+        set_text_entry_string((WindowTextEntry *)(get_array_entry(1)), pl->appearance.name, 0x20);
+        vals[0] = pl->battle_score.kills.get_total();
+        vals[1] = pl->battle_score.deaths.get_total();
+        vals[2] = pl->battle_score.damage_given.get_total();
+        vals[3] = pl->battle_score.damage_taken.get_total();
+        for (i = 0; i < ARRAY_COUNT(vals); i++) {
+            a = (WindowTextEntry *)get_array_entry(i * 3 + 2);
+            b = static_cast<TWindowLayoutNumber *>(get_array_entry(i * 3 + 4));
+            set_default_status(a, get_localized_text_entry(16, i + 1));
+            b->value = vals[i];
+        }
     }
-    if (page_indicator->handle_flip_input() != 0) {
-        build_page();
-    }
-    update_page();
-    update_window();
-    update_window_entry_list(&entry_list);
 }
 
-TWindowDuelResult::~TWindowDuelResult() {
-    delete_if_allocated(page_indicator, 1);
-}
-
-TWindowDuelResult::TWindowDuelResult(s32 client)
-    : TWindowBase((u8 *)&window_duel_result_descriptor, (s16)client, (u8 *)get_window_layout_position(36)) {
-    m_name = class_name;
-    page_indicator = new PageIndicator(0, 2, client_index);
-    if (TCameraCtrl::get_camera_id() > 2) {
-        scale_x = 0.8f;
-        scale_y = 0.8f;
-    } else if (TCameraCtrl::get_camera_id() == 2) {
-        scale_x = 1.0f;
-        scale_y = 1.0f;
-    } else {
-        scale_x = 1.0f;
-        scale_y = 1.0f;
-    }
-    build_page();
-}
+void TWindowDuelResult::update_stats_page() {  }

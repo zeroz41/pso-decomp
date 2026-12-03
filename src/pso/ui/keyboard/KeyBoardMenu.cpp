@@ -5,6 +5,21 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 
+void update_keyboard_menu() {
+    update_menu_cursor();
+    TLanguage::load_text_resources(current_language);
+    TLanguage::load_fonts(current_language);
+}
+
+void free_keyboard_soft_resources() {
+    TLanguage::free_alphabet_textures();
+    TLanguage::free_text_resources();
+}
+
+const char *get_localized_text_entry(s32 group, s32 id) {
+    return text_language_group_table[group][id];
+}
+
 void update_menu_cursor() {
     SystemSaveData *global_state;
 
@@ -17,17 +32,4 @@ void update_menu_cursor() {
         global_state->language = 1;
     }
     current_language = (language) global_state->language;
-}
-const char *get_localized_text_entry(s32 group, s32 id) {
-    return text_language_group_table[group][id];
-}
-void free_keyboard_soft_resources() {
-    TLanguage::free_alphabet_textures();
-    TLanguage::free_text_resources();
-}
-
-void update_keyboard_menu() {
-    update_menu_cursor();
-    TLanguage::load_text_resources(current_language);
-    TLanguage::load_fonts(current_language);
 }

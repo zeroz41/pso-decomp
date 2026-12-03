@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/ColorLineList.h"
 #include "pso/ui/charcreate/TChCrEffFade.h"

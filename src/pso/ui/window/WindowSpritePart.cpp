@@ -14,37 +14,37 @@
 #include "pso/system/vector.h"
 #include "fused.h"
 
-
-void WindowSpritePart::swap_sprite_v_edges() {
-    f32 v = this->v0;
-    this->v0 = this->v1;
-    this->v1 = v;
+WindowSpritePart::WindowSpritePart(SpritePartLayoutRecord *source, s32 client) : TWindowLayoutEntry(client) {
+    copy_vec2(&x, source->pos);
+    copy_vec2(&w, source->size);
+    u0 = source->u / 256.0f;
+    v0 = source->v / 256.0f;
+    u1 = (source->u + w) / 256.0f;
+    v1 = (source->v + h) / 256.0f;
+    depth = source->depth;
+    color = source->color;
+    texture_list_slot = source->texture_list_slot;
+    kind = source->texture;
+    flags = (u16)source->flags;
 }
 
-void WindowSpritePart::swap_sprite_u_edges() {
-    f32 u = this->u0;
-    this->u0 = this->u1;
-    this->u1 = u;
+WindowSpritePart::WindowSpritePart(DirectSpritePartLayoutRecord *source, s32 client) : TWindowLayoutEntry(client) {
+    copy_vec2(&x, source->pos);
+    copy_vec2(&w, source->size);
+    u0 = source->u0;
+    v0 = source->v0;
+    u1 = source->u1;
+    v1 = source->v1;
+    depth = source->depth;
+    color = source->color;
+    texture_list_slot = source->texture_list_slot;
+    kind = source->texture;
+    flags = (u16)source->flags;
 }
 
-void WindowSpritePart::set_sprite_uv_bounds(f32 u0, f32 v0, f32 u1, f32 v1) {
-    this->u0 = u0;
-    this->v0 = v0;
-    this->u1 = u1;
-    this->v1 = v1;
-}
+WindowSpritePart::~WindowSpritePart() {}
 
-void WindowSpritePart::set_sprite_uv_from_pixels(f32 x, f32 y) {
-    this->u0 = x / 256.0f;
-    this->v0 = y / 256.0f;
-    this->u1 = (x + this->w) / 256.0f;
-    this->v1 = (y + this->h) / 256.0f;
-}
-
-void WindowSpritePart::set_sprite_dimensions(f32 width, f32 height) {
-    this->w = width;
-    this->h = height;
-}
+void WindowSpritePart::update() {}
 
 #pragma fp_contract on
 void WindowSpritePart::render(WindowDrawContext *context) {
@@ -104,34 +104,33 @@ void WindowSpritePart::render(WindowDrawContext *context) {
 }
 #pragma fp_contract reset
 
-void WindowSpritePart::update() {}
-
-WindowSpritePart::~WindowSpritePart() {}
-
-WindowSpritePart::WindowSpritePart(DirectSpritePartLayoutRecord *source, s32 client) : TWindowLayoutEntry(client) {
-    copy_vec2(&x, source->pos);
-    copy_vec2(&w, source->size);
-    u0 = source->u0;
-    v0 = source->v0;
-    u1 = source->u1;
-    v1 = source->v1;
-    depth = source->depth;
-    color = source->color;
-    texture_list_slot = source->texture_list_slot;
-    kind = source->texture;
-    flags = (u16)source->flags;
+void WindowSpritePart::set_sprite_dimensions(f32 width, f32 height) {
+    this->w = width;
+    this->h = height;
 }
 
-WindowSpritePart::WindowSpritePart(SpritePartLayoutRecord *source, s32 client) : TWindowLayoutEntry(client) {
-    copy_vec2(&x, source->pos);
-    copy_vec2(&w, source->size);
-    u0 = source->u / 256.0f;
-    v0 = source->v / 256.0f;
-    u1 = (source->u + w) / 256.0f;
-    v1 = (source->v + h) / 256.0f;
-    depth = source->depth;
-    color = source->color;
-    texture_list_slot = source->texture_list_slot;
-    kind = source->texture;
-    flags = (u16)source->flags;
+void WindowSpritePart::set_sprite_uv_from_pixels(f32 x, f32 y) {
+    this->u0 = x / 256.0f;
+    this->v0 = y / 256.0f;
+    this->u1 = (x + this->w) / 256.0f;
+    this->v1 = (y + this->h) / 256.0f;
+}
+
+void WindowSpritePart::set_sprite_uv_bounds(f32 u0, f32 v0, f32 u1, f32 v1) {
+    this->u0 = u0;
+    this->v0 = v0;
+    this->u1 = u1;
+    this->v1 = v1;
+}
+
+void WindowSpritePart::swap_sprite_u_edges() {
+    f32 u = this->u0;
+    this->u0 = this->u1;
+    this->u1 = u;
+}
+
+void WindowSpritePart::swap_sprite_v_edges() {
+    f32 v = this->v0;
+    this->v0 = this->v1;
+    this->v1 = v;
 }

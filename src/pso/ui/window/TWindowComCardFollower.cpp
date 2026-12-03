@@ -1,5 +1,5 @@
 // Emit the follower vtable before the status-icon jump table.
-#pragma defer_codegen on
+
 
 #include "pso/ui/window/WindowSpritePart.h"
 #include "types.h"
@@ -14,7 +14,6 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowTradeRequest.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
-
 
 ComCardFollowerLayout com_card_follower_layout_entries = {
     1, 1,

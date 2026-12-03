@@ -19,9 +19,56 @@
 #include "pso/ui/window/WindowLayout.h"
 extern "C" { extern const char new_floor_window_class_name_string[16] = "TObjNewFloorWin"; }
 
+const char *TObjNewFloorWin::class_name = new_floor_window_class_name_string;
 
+void close_current_window(void) { TWindowCtrl::close_active_window(); }
 
-void TShopWindowBase::set_state(s32 v) { state = v; }
+u8 *TLobby::create_new_floor_windows() {
+    TObjNewFloorWin *last;
+    s32 i;
+    if (!is_split_screen()) {
+        return (u8 *)new TObjNewFloorWin(this, -1);
+    }
+    last = NULL;
+    i = 0;
+    do {
+        if (get_player_by_client_id(i) != NULL) {
+            last = new TObjNewFloorWin(this, i);
+        }
+        i++;
+    } while (i < 4);
+    return (u8 *)last;
+}
+
+TObjNewFloorWin::TObjNewFloorWin(TObject *object, s32 client_id) : TObject(object) {
+    this->m_name = class_name;
+    client = client_id;
+    window = NULL;
+    open_timer = 450;
+    close_timer = 150;
+    state = 0;
+}
+
+TObjNewFloorWin::~TObjNewFloorWin() {}
+
+void TObjNewFloorWin::open_window() {
+    const NJS_POINT2 *pos;
+    pos = get_window_layout_position(61);
+    if (client < 0) {
+        window = create_window_menu_default(pos, 1);
+    } else {
+        window = create_window_menu(pos, 1, client);
+    }
+    if (window != NULL) {
+        sprintf(title, "%s %02d", get_message_text(103), get_current_lobby_id());
+        window->add_text_entry(title, 0, 0);
+        window->calc_window_size();
+        window->disable_input();
+        close_current_window();
+        TWindowCtrl::close_active_window();
+        TWindowCtrl::ensure_initialized();
+    }
+}
 
 void TObjNewFloorWin::run_task() {
     switch (state) {
@@ -56,55 +103,4 @@ void TObjNewFloorWin::run_task() {
     }
 }
 
-void TObjNewFloorWin::open_window() {
-    const NJS_POINT2 *pos;
-    pos = get_window_layout_position(61);
-    if (client < 0) {
-        window = create_window_menu_default(pos, 1);
-    } else {
-        window = create_window_menu(pos, 1, client);
-    }
-    if (window != NULL) {
-        sprintf(title, "%s %02d", get_message_text(103), get_current_lobby_id());
-        window->add_text_entry(title, 0, 0);
-        window->calc_window_size();
-        window->disable_input();
-        close_current_window();
-        TWindowCtrl::close_active_window();
-        TWindowCtrl::ensure_initialized();
-    }
-}
-
-
-TObjNewFloorWin::~TObjNewFloorWin() {}
-
-
-const char *TObjNewFloorWin::class_name = new_floor_window_class_name_string;
-
-TObjNewFloorWin::TObjNewFloorWin(TObject *object, s32 client_id) : TObject(object) {
-    this->m_name = class_name;
-    client = client_id;
-    window = NULL;
-    open_timer = 450;
-    close_timer = 150;
-    state = 0;
-}
-
-u8 *TLobby::create_new_floor_windows() {
-    TObjNewFloorWin *last;
-    s32 i;
-    if (!is_split_screen()) {
-        return (u8 *)new TObjNewFloorWin(this, -1);
-    }
-    last = NULL;
-    i = 0;
-    do {
-        if (get_player_by_client_id(i) != NULL) {
-            last = new TObjNewFloorWin(this, i);
-        }
-        i++;
-    } while (i < 4);
-    return (u8 *)last;
-}
-
-void close_current_window(void) { TWindowCtrl::close_active_window(); }
+void TShopWindowBase::set_state(s32 v) { state = v; }

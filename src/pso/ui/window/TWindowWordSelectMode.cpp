@@ -1,6 +1,5 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowVertexBufferAbi.h"
-#pragma defer_codegen on
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/TWindowWordSelectMode.h"
@@ -10,9 +9,6 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/ui/window/TWindowDD_WordSelect.h"
-
-
-
 
 __declspec(section ".data") f32 word_select_mode_window_position[2] = { mode_window_x, mode_window_y };
 TWindowPlacement word_select_mode_window_placement = { mode_window_placement_x, mode_window_placement_y, mode_window_depth, 0, 3 };
@@ -43,6 +39,7 @@ void TWindowWordSelectMode::hide_selection() { highlight_hidden = 1; }
 
 #pragma push
 #pragma opt_common_subs off
+
 void TWindowWordSelectMode::handle_input() {
     s32 previous_row = selected_row;
     if (TWindowDD::apply_both_choices(&highlight_hidden, 0x10) != 0) {

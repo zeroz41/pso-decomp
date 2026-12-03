@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/ui/window/TMessageWindowController.h"
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/quest/TQuestListChallenge.h"

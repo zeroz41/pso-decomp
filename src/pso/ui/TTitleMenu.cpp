@@ -33,51 +33,36 @@
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/ui/TitleTextures.h"
 #include "AngleUnits.h"
+void load_title_menu_resources() {}
 
-void TTitleMenu::draw_record_with_camera(s32 record, s32 camera) {
-    draw_with_camera(get_record(record), camera, 0x20, -10.0f);
+void free_title_menu_resources() {}
+
+TTitleMenu::TTitleMenu(TObject *parent) : TObject(parent) {
+    owner = parent;
+    cursor = 0;
+    state = 0;
+    color.a = 0.0f;
+    color.r = 1.0f;
+    color.g = 1.0f;
+    color.b = 1.0f;
+    frame = 0;
 }
 
+TTitleMenu::~TTitleMenu() {}
 
-s32 TTitleMenu::is_title_choice_confirmed() {
-    return state == 2;
-}
+void TTitleMenu::run_task() {
 
-s32 TTitleMenu::get_cursor() { return cursor; }
-
-void TTitleMenu::update_title_prompt() {
-  float wave;
-  if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 8) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4))
-  {
-    play_sound_effect(0x52D01, 0, 0, 0);
-    state = 1;
-  }
-  wave = 1.0f + sin_table_lookup((s32) (DEGREES_TO_ANGLE * ((f32) ((frame % 120) * 3))));
-  color.a = (f32) (wave / 2.0f);
-}
-
-void TTitleMenu::handle_cursor_input() {
-    ControllerInputContext *input;
-    input = &controller_physical_port_bank.controllers[0];
-    color.a = 1.0f;
-    if (test_buttons_press_or_repeat_color(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
-        cursor = cursor - 1;
-        if (cursor < 0) {
-            cursor = 3;
-        }
-        play_sound_effect(0x54100, 0, 0, 0);
+    switch (state) {
+    case 0:
+        update_title_prompt();
+        break;
+    case 1:
+        handle_cursor_input();
+        break;
+    case 2:
+        break;
     }
-    if (test_buttons_press_or_repeat_color(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
-        cursor = cursor + 1;
-        if (cursor >= 4) {
-            cursor = 0;
-        }
-        play_sound_effect(0x54100, 0, 0, 0);
-    }
-    if (test_pressed_buttons_packed(input, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
-        state = 2;
-        play_sound_effect(0x40042309, 0, 0, 0);
-    }
+    frame++;
 }
 
 void TTitleMenu::render() {
@@ -124,34 +109,47 @@ void TTitleMenu::render() {
     }
 }
 
-void TTitleMenu::run_task() {
-
-    switch (state) {
-    case 0:
-        update_title_prompt();
-        break;
-    case 1:
-        handle_cursor_input();
-        break;
-    case 2:
-        break;
+void TTitleMenu::handle_cursor_input() {
+    ControllerInputContext *input;
+    input = &controller_physical_port_bank.controllers[0];
+    color.a = 1.0f;
+    if (test_buttons_press_or_repeat_color(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+        cursor = cursor - 1;
+        if (cursor < 0) {
+            cursor = 3;
+        }
+        play_sound_effect(0x54100, 0, 0, 0);
     }
-    frame++;
+    if (test_buttons_press_or_repeat_color(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+        cursor = cursor + 1;
+        if (cursor >= 4) {
+            cursor = 0;
+        }
+        play_sound_effect(0x54100, 0, 0, 0);
+    }
+    if (test_pressed_buttons_packed(input, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        state = 2;
+        play_sound_effect(0x40042309, 0, 0, 0);
+    }
 }
 
-
-TTitleMenu::~TTitleMenu() {}
-
-TTitleMenu::TTitleMenu(TObject *parent) : TObject(parent) {
-    owner = parent;
-    cursor = 0;
-    state = 0;
-    color.a = 0.0f;
-    color.r = 1.0f;
-    color.g = 1.0f;
-    color.b = 1.0f;
-    frame = 0;
+void TTitleMenu::update_title_prompt() {
+  float wave;
+  if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 8) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4))
+  {
+    play_sound_effect(0x52D01, 0, 0, 0);
+    state = 1;
+  }
+  wave = 1.0f + sin_table_lookup((s32) (DEGREES_TO_ANGLE * ((f32) ((frame % 120) * 3))));
+  color.a = (f32) (wave / 2.0f);
 }
 
-void free_title_menu_resources() {}
-void load_title_menu_resources() {}
+s32 TTitleMenu::get_cursor() { return cursor; }
+
+s32 TTitleMenu::is_title_choice_confirmed() {
+    return state == 2;
+}
+
+void TTitleMenu::draw_record_with_camera(s32 record, s32 camera) {
+    draw_with_camera(get_record(record), camera, 0x20, -10.0f);
+}

@@ -12,44 +12,6 @@
 const char *TAdGameStartShadowGC::name = "TAdGameStartShadowGC";
 NJS_TEXLIST *TAdGameStartShadowGC::texture_list;
 
-void TAdGameStartShadowGC::draw_band() {
-    u32 i;
-    begin_screen_draw(1);
-    set_texture_list(TAdGameStartShadowGC::texture_list);
-    set_draw_texture_and_color(0, m_color);
-    for (i = 0; i < ARRAY_COUNT(m_quads); i++) {
-        draw_textured_quad_at_depth(&m_quads[i].x0, 0.74f);
-    }
-    end_screen_draw();
-}
-
-void TAdGameStartShadowGC::render() { if (TMainTask::get_render_pass() != 1) { draw_band(); } }
-
-void TAdGameStartShadowGC::run_task() {
-    s32 frame;
-    s32 alpha;
-    s32 faded;
-
-    m_frame = (m_frame + 1);
-    frame = m_frame;
-    if (frame < 10) {
-        m_alpha = (m_alpha + 0x19);
-        alpha = m_alpha;
-        if (alpha > 0xFF) {
-            alpha = 0xFF;
-        }
-        m_alpha = alpha;
-    } else if (frame > 28) {
-        m_alpha = (m_alpha - 0x19);
-        faded = m_alpha;
-        if (faded < 0) {
-            faded = 0;
-        }
-        m_alpha = faded;
-    }
-    m_color = (s32) ((m_alpha << 24) | 0xFF0000 | 0xFFFF);
-}
-TAdGameStartShadowGC::~TAdGameStartShadowGC() {}
 TAdGameStartShadowGC::TAdGameStartShadowGC(TObject *parent) : TObject(parent) {
     TAdGameStartShadowGC *self = this;
     u32 i;
@@ -78,4 +40,43 @@ TAdGameStartShadowGC::TAdGameStartShadowGC(TObject *parent) : TObject(parent) {
     self->m_quads[4].v0 = 0.75f;
     self->m_quads[4].u1 = 0.75f;
     self->m_quads[4].v1 = 1.0f;
+}
+TAdGameStartShadowGC::~TAdGameStartShadowGC() {}
+
+void TAdGameStartShadowGC::run_task() {
+    s32 frame;
+    s32 alpha;
+    s32 faded;
+
+    m_frame = (m_frame + 1);
+    frame = m_frame;
+    if (frame < 10) {
+        m_alpha = (m_alpha + 0x19);
+        alpha = m_alpha;
+        if (alpha > 0xFF) {
+            alpha = 0xFF;
+        }
+        m_alpha = alpha;
+    } else if (frame > 28) {
+        m_alpha = (m_alpha - 0x19);
+        faded = m_alpha;
+        if (faded < 0) {
+            faded = 0;
+        }
+        m_alpha = faded;
+    }
+    m_color = (s32) ((m_alpha << 24) | 0xFF0000 | 0xFFFF);
+}
+
+void TAdGameStartShadowGC::render() { if (TMainTask::get_render_pass() != 1) { draw_band(); } }
+
+void TAdGameStartShadowGC::draw_band() {
+    u32 i;
+    begin_screen_draw(1);
+    set_texture_list(TAdGameStartShadowGC::texture_list);
+    set_draw_texture_and_color(0, m_color);
+    for (i = 0; i < ARRAY_COUNT(m_quads); i++) {
+        draw_textured_quad_at_depth(&m_quads[i].x0, 0.74f);
+    }
+    end_screen_draw();
 }

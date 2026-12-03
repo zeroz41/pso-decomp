@@ -14,37 +14,6 @@
 #include "pso/ui/window/TWindowDD.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
-void TWindowMeseta::set_value(s32 value) {
-    meseta = value;
-    static_cast<TWindowLayoutCountingNumber *>(get_array_entry(1))->set_all_values((int)meseta);
-}
-
-
-
-
-s32 TWindowMeseta::get_meseta_value() {
-    TObjPlayer *player = get_player_by_client_id(this->client);
-    player_stats *stats;
-
-    if (player == NULL) {
-        return 0;
-    }
-    stats = reinterpret_cast<player_stats *>(player->get_stats());
-    if (stats == NULL) {
-        return 0;
-    }
-    return stats->meseta;
-}
-void TWindowMeseta::draw_value(WindowDrawContext *context) {
-    draw_window_tab(context, &context->inner_x, width, 3);
-}
-void TWindowMeseta::render() {
-    WindowDrawContext *context = setup_window_draw_context(draw_scale);
-    draw_value(context);
-    draw_visible_window_entries(this, &entry_list, context);
-}
-
-
 
 const char *TWindowMeseta::class_name = "TWindowMeseta";
 
@@ -57,23 +26,6 @@ WindowDescriptor TWindowMeseta::window_descriptor = {
     {226.0f, 27.0f}, 50100.0f, &window_meseta_layout_entries, 0x82B,
 };
 
-
-
-
-
-void TWindowMeseta::run_task() {
-    s32 meseta_value;
-
-    meseta_value = this->get_meseta_value();
-    if (meseta_value != (s32) this->meseta) {
-        this->meseta = meseta_value;
-        static_cast<TWindowLayoutCountingNumber *>(this->get_array_entry(1))->set_animated_target(this->meseta, 9.0f);
-    }
-    update_window();
-    update_window_entry_list(&entry_list);
-}
-
-TWindowMeseta::~TWindowMeseta() {}
 TWindowMeseta::TWindowMeseta(const NJS_POINT2 *position, s32 client, const char *str)
     : TWindowBase((u8 *)&TWindowMeseta::window_descriptor, (s16)client, (u8 *)position) {
     WindowTextEntry *a;
@@ -97,3 +49,45 @@ TWindowMeseta::TWindowMeseta(const NJS_POINT2 *position, s32 client, const char 
     }
 }
 
+TWindowMeseta::~TWindowMeseta() {}
+
+void TWindowMeseta::run_task() {
+    s32 meseta_value;
+
+    meseta_value = this->get_meseta_value();
+    if (meseta_value != (s32) this->meseta) {
+        this->meseta = meseta_value;
+        static_cast<TWindowLayoutCountingNumber *>(this->get_array_entry(1))->set_animated_target(this->meseta, 9.0f);
+    }
+    update_window();
+    update_window_entry_list(&entry_list);
+}
+
+void TWindowMeseta::render() {
+    WindowDrawContext *context = setup_window_draw_context(draw_scale);
+    draw_value(context);
+    draw_visible_window_entries(this, &entry_list, context);
+}
+
+void TWindowMeseta::draw_value(WindowDrawContext *context) {
+    draw_window_tab(context, &context->inner_x, width, 3);
+}
+
+s32 TWindowMeseta::get_meseta_value() {
+    TObjPlayer *player = get_player_by_client_id(this->client);
+    player_stats *stats;
+
+    if (player == NULL) {
+        return 0;
+    }
+    stats = reinterpret_cast<player_stats *>(player->get_stats());
+    if (stats == NULL) {
+        return 0;
+    }
+    return stats->meseta;
+}
+
+void TWindowMeseta::set_value(s32 value) {
+    meseta = value;
+    static_cast<TWindowLayoutCountingNumber *>(get_array_entry(1))->set_all_values((int)meseta);
+}

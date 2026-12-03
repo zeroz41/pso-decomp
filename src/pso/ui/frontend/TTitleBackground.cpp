@@ -15,55 +15,43 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-
-
 int lobby_global_flags;
 
 static const f32 ring_offsets[3][2] = {{-137.0f, -79.0f}, {137.0f, -79.0f}, {0.0f, 156.0f}};
 static const f32 ring_center[2] = {320.0f, 220.0f};
+void load_title_background_resources() {}
+void free_title_background_resources() {}
 
-#pragma fp_contract on
-void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
-    TitlePulseQuad q;
-    f32 t;
-    u8 c;
-    s32 n;
-    n = frame % 300;
-    if (n >= 150 && n <= 170) {
-        t = (n - 150) / 20.0f;
-        set_additive_blend();
-        begin_screen_draw(1);
-        bind_title_texture_list();
-        c = (s32)(255.0f * FUSED_ADD_MUL(1.0f, -1.0f, t));
-        set_draw_texture_and_color(12, 0xFF000000 | (c << 16) | (c << 8) | c);
-        q.x0 = 320.0f - 0.5f * (128.0f * (4.2f * t));
-        q.y0 = 200.0f - 0.5f * (128.0f * (4.2f * t));
-        q.x1 = 320.0f + 0.5f * (128.0f * (4.2f * t));
-        q.y1 = 200.0f + 0.5f * (128.0f * (4.2f * t));
-        q.u0 = 0.57421875f;
-        q.v0 = 0.0f;
-        q.u1 = 0.82421875f;
-        q.v1 = 0.25f;
-        draw_textured_quad_at_depth((f32 *)&q, -1.0f / depth);
-        end_screen_draw();
-        set_default_alpha_blend();
-    }
+void set_global_flags(s32 global_flags) {
+    lobby_global_flags |= global_flags;
 }
-#pragma fp_contract reset
+void clear_lobby_global_flags(void) { lobby_global_flags = 0; }
 
-void TTitleBackground::rotate_title_background_quad(u8 *quad, u8 *center, s32 angle, f32 radius) {
-    TitleQuad *q = (TitleQuad *)quad;
-    const f32 *c = (const f32 *)center;
-    f32 sin_r;
-    f32 cos_r;
-    sin_r = radius * sin_table_lookup(angle);
-    cos_r = radius * cos_table_lookup(angle);
-    q->x = __fmadds(0.5f, sin_r - cos_r, c[0]);
-    q->y = __fnmsubs(0.5f, sin_r + cos_r, c[1]);
-    q->bx = cos_r;
-    q->by = sin_r;
-    q->cx = -sin_r;
-    q->cy = cos_r;
+void free_lobby_global_flags() {}
+
+// frame is not set: it starts with the word the object heap's block held.
+TTitleBackground::TTitleBackground(TTitleScene *scene) : TObject((TObject *)scene) {
+    this->scene = scene;
+}
+
+TTitleBackground::~TTitleBackground() {
+}
+
+void TTitleBackground::run_task() {
+    frame++;
+}
+
+void TTitleBackground::render() {
+    if (TMainTask::get_render_pass() != 0) {
+        begin_effect_render();
+        TCameraCtrl::restore_full_screen_view();
+        render_logo_with_default(get_title_texture_list(), 13, -1, -150.0f);
+        draw_title_background_pulse(-140.0f, frame);
+        draw_title_background_layer(get_title_texture_list(), 3, -1, -130.0f);
+        draw_title_rings(-120.0f, frame);
+        TCameraCtrl::restore_saved_view();
+        end_effect_render();
+    }
 }
 
 void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
@@ -118,36 +106,47 @@ void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
     set_default_alpha_blend();
 }
 
-void TTitleBackground::render() {
-    if (TMainTask::get_render_pass() != 0) {
-        begin_effect_render();
-        TCameraCtrl::restore_full_screen_view();
-        render_logo_with_default(get_title_texture_list(), 13, -1, -150.0f);
-        draw_title_background_pulse(-140.0f, frame);
-        draw_title_background_layer(get_title_texture_list(), 3, -1, -130.0f);
-        draw_title_rings(-120.0f, frame);
-        TCameraCtrl::restore_saved_view();
-        end_effect_render();
+void TTitleBackground::rotate_title_background_quad(u8 *quad, u8 *center, s32 angle, f32 radius) {
+    TitleQuad *q = (TitleQuad *)quad;
+    const f32 *c = (const f32 *)center;
+    f32 sin_r;
+    f32 cos_r;
+    sin_r = radius * sin_table_lookup(angle);
+    cos_r = radius * cos_table_lookup(angle);
+    q->x = __fmadds(0.5f, sin_r - cos_r, c[0]);
+    q->y = __fnmsubs(0.5f, sin_r + cos_r, c[1]);
+    q->bx = cos_r;
+    q->by = sin_r;
+    q->cx = -sin_r;
+    q->cy = cos_r;
+}
+
+#pragma push
+#pragma fp_contract on
+void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
+    TitlePulseQuad q;
+    f32 t;
+    u8 c;
+    s32 n;
+    n = frame % 300;
+    if (n >= 150 && n <= 170) {
+        t = (n - 150) / 20.0f;
+        set_additive_blend();
+        begin_screen_draw(1);
+        bind_title_texture_list();
+        c = (s32)(255.0f * FUSED_ADD_MUL(1.0f, -1.0f, t));
+        set_draw_texture_and_color(12, 0xFF000000 | (c << 16) | (c << 8) | c);
+        q.x0 = 320.0f - 0.5f * (128.0f * (4.2f * t));
+        q.y0 = 200.0f - 0.5f * (128.0f * (4.2f * t));
+        q.x1 = 320.0f + 0.5f * (128.0f * (4.2f * t));
+        q.y1 = 200.0f + 0.5f * (128.0f * (4.2f * t));
+        q.u0 = 0.57421875f;
+        q.v0 = 0.0f;
+        q.u1 = 0.82421875f;
+        q.v1 = 0.25f;
+        draw_textured_quad_at_depth((f32 *)&q, -1.0f / depth);
+        end_screen_draw();
+        set_default_alpha_blend();
     }
 }
-
-void TTitleBackground::run_task() {
-    frame++;
-}
-
-TTitleBackground::~TTitleBackground() {
-}
-
-// frame is not set: it starts with the word the object heap's block held.
-TTitleBackground::TTitleBackground(TTitleScene *scene) : TObject((TObject *)scene) {
-    this->scene = scene;
-}
-
-void free_lobby_global_flags() {}
-void clear_lobby_global_flags(void) { lobby_global_flags = 0; }
-
-void set_global_flags(s32 global_flags) {
-    lobby_global_flags |= global_flags;
-}
-void free_title_background_resources() {}
-void load_title_background_resources() {}
+#pragma pop

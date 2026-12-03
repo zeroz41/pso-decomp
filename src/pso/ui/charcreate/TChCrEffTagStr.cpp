@@ -10,23 +10,24 @@
 
 const char *TChCrEffTagStr::name = "TChCrEffTagStr";
 
-void TChCrEffTagStr::start_fade_out() { state = 1; }
 
-void TChCrEffTagStr::render() {
-    vec2f scale;
-    f32 fade_value;
-    f32 inv_fade;
-    set_depth_buffer_settings_1();
-    fade_value = fade;
-    inv_fade = 1.0f - fade_value;
-    scale.y = fade_value * fade_value;
-    scale.x = __fmadds(0.5f, inv_fade, 1.0f);
-    draw_creation_sprite_offset(sprite_id, &pos, &scale, -2.4375f, fade_value, inv_fade, 1.0f, 0.5f);
-    restore_saved_depth_alpha_state();
+TChCrEffTagStr *TChCrEffTagStr::create(TObject *parent, s32 sprite_id, vec2f *pos) {
+    return new TChCrEffTagStr(parent, sprite_id, pos);
 }
+
+TChCrEffTagStr::TChCrEffTagStr(TObject *parent, s32 sprite_id, vec2f *pos) : TObject(parent) {
+    m_name = name;
+    this->sprite_id = sprite_id;
+    copy_vec2(&this->pos, pos);
+    state = 0;
+    fade = 0.0f;
+}
+
+TChCrEffTagStr::~TChCrEffTagStr() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TChCrEffTagStr::run_task() {
     f32 grown;
     f32 shrunk;
@@ -57,16 +58,17 @@ void TChCrEffTagStr::run_task() {
 }
 #pragma pop
 
-TChCrEffTagStr::~TChCrEffTagStr() {}
-
-TChCrEffTagStr::TChCrEffTagStr(TObject *parent, s32 sprite_id, vec2f *pos) : TObject(parent) {
-    m_name = name;
-    this->sprite_id = sprite_id;
-    copy_vec2(&this->pos, pos);
-    state = 0;
-    fade = 0.0f;
+void TChCrEffTagStr::render() {
+    vec2f scale;
+    f32 fade_value;
+    f32 inv_fade;
+    set_depth_buffer_settings_1();
+    fade_value = fade;
+    inv_fade = 1.0f - fade_value;
+    scale.y = fade_value * fade_value;
+    scale.x = __fmadds(0.5f, inv_fade, 1.0f);
+    draw_creation_sprite_offset(sprite_id, &pos, &scale, -2.4375f, fade_value, inv_fade, 1.0f, 0.5f);
+    restore_saved_depth_alpha_state();
 }
 
-TChCrEffTagStr *TChCrEffTagStr::create(TObject *parent, s32 sprite_id, vec2f *pos) {
-    return new TChCrEffTagStr(parent, sprite_id, pos);
-}
+void TChCrEffTagStr::start_fade_out() { state = 1; }

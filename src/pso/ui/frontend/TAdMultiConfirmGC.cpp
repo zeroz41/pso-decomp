@@ -18,8 +18,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-#pragma defer_codegen on
-
 const char *multi_confirm_name = "TAdMultiConfirmGC";
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 
@@ -28,6 +26,7 @@ extern const char multi_confirm_empty_line[] = "";
 }
 #pragma push
 #pragma opt_common_subs off
+
 TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     TAdMultiOkSetup arg;
     u32 i;
@@ -74,6 +73,7 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
 TAdMultiConfirmGC::~TAdMultiConfirmGC() {
     restore_default_camera();
 }
+
 void TAdMultiConfirmGC::run_task() {
     u32 j;
     u32 i;
@@ -117,6 +117,7 @@ void TAdMultiConfirmGC::run_task() {
     }
 }
 void TAdMultiConfirmGC::render() {  }
+
 void TAdMultiConfirmGC::set_preview_camera() {
     CameraParams cam;
     Vec b = {0.0f, 0.0f, 0.0f};
@@ -127,6 +128,7 @@ void TAdMultiConfirmGC::set_preview_camera() {
     activate_camera_mode(9);
     set_active_camera_pose_from_params(&cam);
 }
+
 void TAdMultiConfirmGC::restore_default_camera() {
     CameraParams cam;
     Vec b = {0.0f, 0.0f, 0.0f};

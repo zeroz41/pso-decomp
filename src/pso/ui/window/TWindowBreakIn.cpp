@@ -11,10 +11,7 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/ui/window/WindowLayout.h"
 
-#pragma push
 const char *TWindowBreakIn::class_name = "TWindowBreakIn";
-#pragma pop
-
 
 BreakInWindowLayout window_break_in_layout_entries = {
     8, 1,
@@ -34,6 +31,34 @@ WindowDescriptor window_break_in_layout = {
     {112.0f, 30.0f}, 50000.0f, &window_break_in_layout_entries, 0x823,
 };
 
+s32 is_guild_card_receive_active(void) {
+    return ((u16) short_mail_flags >> 1U) & 1;
+}
+
+s32 is_com_card_active(void) {
+    return ((u16) short_mail_flags >> 2U) & 1;
+}
+
+s32 TWindowSubShortMail::is_active() {
+    return short_mail_flags & 1;
+}
+
+s32 is_trade_active(void) {
+    return ((u16) short_mail_flags >> 3U) & 1;
+}
+
+TWindowBreakIn::TWindowBreakIn() : TWindowBase((u8 *)&window_break_in_layout, (s16)(4), (u8 *)(get_window_layout_position(170))) {
+    m_name = TWindowBreakIn::class_name;
+}
+
+TWindowBreakIn::~TWindowBreakIn() {}
+
+void TWindowBreakIn::run_task() { update_entry_visibility(); update_window(); update_window_entry_list(&entry_list); }
+
+void TWindowBreakIn::render() {
+    WindowDrawContext *context = draw_default_entry();
+    draw_visible_window_entries(this, &entry_list, context);
+}
 
 void TWindowBreakIn::update_entry_visibility() {
     TWindowLayoutEntry *entry7;
@@ -112,32 +137,4 @@ void TWindowBreakIn::update_entry_visibility() {
             entry0->hide();
         }
     }
-}
-
-void TWindowBreakIn::render() {
-    WindowDrawContext *context = draw_default_entry();
-    draw_visible_window_entries(this, &entry_list, context);
-}
-
-void TWindowBreakIn::run_task() { update_entry_visibility(); update_window(); update_window_entry_list(&entry_list); }
-
-TWindowBreakIn::~TWindowBreakIn() {}
-TWindowBreakIn::TWindowBreakIn() : TWindowBase((u8 *)&window_break_in_layout, (s16)(4), (u8 *)(get_window_layout_position(170))) {
-    m_name = TWindowBreakIn::class_name;
-}
-
-s32 is_trade_active(void) {
-    return ((u16) short_mail_flags >> 3U) & 1;
-}
-
-s32 TWindowSubShortMail::is_active() {
-    return short_mail_flags & 1;
-}
-
-s32 is_com_card_active(void) {
-    return ((u16) short_mail_flags >> 2U) & 1;
-}
-
-s32 is_guild_card_receive_active(void) {
-    return ((u16) short_mail_flags >> 1U) & 1;
 }

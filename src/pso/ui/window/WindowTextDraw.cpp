@@ -9,13 +9,11 @@
 #include "pso/ui/window/WindowTextDraw.h"
 #include <ginja/ScreenQuadDraw.h>
 
-
 WindowDrawContext *text_draw_clip_context;
 f32 text_draw_depth;
 f32 text_draw_right_limit_x;
 s32 text_clip_enabled_flag;
 s32 text_draw_mode;
-
 
 extern f32 text_draw_depth;
 extern f32 text_draw_right_limit_x;
@@ -26,59 +24,14 @@ u8 get_small_font_glyph_width(s32);
 s32 get_small_font_glyph_id(s32);
 void calc_plain_glyph_quad(s32, TexturedQuad *);
 void build_small_font_glyph_quad(s32, TexturedQuad *);
-void TWindowKeyBoardBase::set_input_mode(s32 mode) { m_input_mode = mode; }
 }
-s32 draw_small_font_string_clipped(f32 *pos, const char *s, u32 color, f32 width) {
-    s32 ok;
-    f32 x;
-    f32 y;
-    s32 glyph;
-    u8 adv;
-    s32 c;
-    TexturedQuad q;
-    ok = 1;
-    if (s == NULL) {
-        return 1;
-    }
-    if (*s == 0) {
-        return 1;
-    }
-    x = pos[0];
-    y = pos[1];
-    begin_screen_draw(1);
-    TWindowSubStatusDisp::render_forward();
-    set_draw_texture_and_color(0, color);
-    while (*s != 0) {
-        c = (u8)*s++;
-        if (c == ' ') {
-            x += 5.0f;
-            width -= 5.0f;
-        } else if (width <= 0.0f) {
-            ok = 0;
-        } else {
-            glyph = get_small_font_glyph_id(c);
-            adv = get_small_font_glyph_width(glyph);
-            q.x0 = x;
-            q.y0 = y;
-            if (text_draw_mode != 0) {
-                calc_plain_glyph_quad(glyph, &q);
-            } else {
-                build_small_font_glyph_quad(glyph, &q);
-            }
-            if ((f32)adv > width) {
-                ok = 0;
-                q.x1 = q.x0 + width;
-            }
-            x += (f32)adv;
-            width -= (f32)adv;
-            if (text_clip_enabled_flag == 0 || text_draw_clip_context->clip_textured_quad(&q) != 0) {
-                text_draw_clip_context->transform_quad(&q);
-                draw_textured_quad_at_depth(&q.x0, text_draw_depth);
-            }
-        }
-    }
-    end_screen_draw();
-    return ok;
+
+void set_text_draw_params(WindowDrawContext *context, s32 clip, s32 mode, f32 depth, f32 right_limit) {
+    text_draw_clip_context = context;
+    text_draw_depth = depth;
+    text_draw_right_limit_x = right_limit;
+    text_clip_enabled_flag = clip;
+    text_draw_mode = mode;
 }
 
 s32 draw_window_text(f32 *pos, const char *s, s32 color, s32 mode, f32 width) {
@@ -179,10 +132,59 @@ s32 draw_window_text(f32 *pos, const char *s, s32 color, s32 mode, f32 width) {
     return ok;
 }
 
-void set_text_draw_params(WindowDrawContext *context, s32 clip, s32 mode, f32 depth, f32 right_limit) {
-    text_draw_clip_context = context;
-    text_draw_depth = depth;
-    text_draw_right_limit_x = right_limit;
-    text_clip_enabled_flag = clip;
-    text_draw_mode = mode;
+s32 draw_small_font_string_clipped(f32 *pos, const char *s, u32 color, f32 width) {
+    s32 ok;
+    f32 x;
+    f32 y;
+    s32 glyph;
+    u8 adv;
+    s32 c;
+    TexturedQuad q;
+    ok = 1;
+    if (s == NULL) {
+        return 1;
+    }
+    if (*s == 0) {
+        return 1;
+    }
+    x = pos[0];
+    y = pos[1];
+    begin_screen_draw(1);
+    TWindowSubStatusDisp::render_forward();
+    set_draw_texture_and_color(0, color);
+    while (*s != 0) {
+        c = (u8)*s++;
+        if (c == ' ') {
+            x += 5.0f;
+            width -= 5.0f;
+        } else if (width <= 0.0f) {
+            ok = 0;
+        } else {
+            glyph = get_small_font_glyph_id(c);
+            adv = get_small_font_glyph_width(glyph);
+            q.x0 = x;
+            q.y0 = y;
+            if (text_draw_mode != 0) {
+                calc_plain_glyph_quad(glyph, &q);
+            } else {
+                build_small_font_glyph_quad(glyph, &q);
+            }
+            if ((f32)adv > width) {
+                ok = 0;
+                q.x1 = q.x0 + width;
+            }
+            x += (f32)adv;
+            width -= (f32)adv;
+            if (text_clip_enabled_flag == 0 || text_draw_clip_context->clip_textured_quad(&q) != 0) {
+                text_draw_clip_context->transform_quad(&q);
+                draw_textured_quad_at_depth(&q.x0, text_draw_depth);
+            }
+        }
+    }
+    end_screen_draw();
+    return ok;
+}
+
+extern "C" {
+void TWindowKeyBoardBase::set_input_mode(s32 mode) { m_input_mode = mode; }
 }

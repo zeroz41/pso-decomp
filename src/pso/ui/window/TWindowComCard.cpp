@@ -1,5 +1,4 @@
 #include "pso/system/TLanguage.h"
-#pragma defer_codegen on
 
 #include "types.h"
 #include "pso/ui/window/WindowTextEntry.h"
@@ -24,7 +23,6 @@
 #include "pso/object/DisplayNames.h"
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
-
 
 ComCardLayout com_card_layout_entries = {
     6, 1,
@@ -53,8 +51,6 @@ const ComCardHelpRect com_card_help_panel_rect_table[14] = {
 };
 
 void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card);
-
-
 
 s32 get_chain_help_mode(s32 chain_slot) { return chain_slot + 10; }
 

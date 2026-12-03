@@ -118,7 +118,6 @@ const char *multi_chg_game_mode_text_table_b[11] = {
 // Size of the confirm window; the window is centred on the 640-wide screen in __sinit below.
 const f32 multi_chg_game_mode_window_size[2] = {540.0f, 280.0f};
 
-
 TAdSystemFileCheckGCState multi_chg_game_mode_entry_table[11] = {
     {&TAdSystemFileCheckGC::enter_state_0, &TAdSystemFileCheckGC::confirm_mode_selection},
     {&TAdSystemFileCheckGC::load_system_on_mode_default, &TAdSystemFileCheckGC::update_mode_selection},
@@ -139,167 +138,178 @@ __declspec(section ".data") NJS_POINT2 system_file_check_menu_pos = {
 };
 f32 system_file_check_menu_height = multi_chg_game_mode_window_size[0] - 40.0f;
 
-// Message text by id: text_set -1 takes the shared message table, 0 the Japanese table, else English.
-const char *TAdSystemFileCheckGC::get_system_file_check_text(s32 index, s32 text_set) {
-    if (text_set == -1) {
-        return get_message_text((index));
+TAdSystemFileCheckGC::TAdSystemFileCheckGC(TObject *object) : TObject(object) {
+    state = -1;
+    this->status = 1;
+    language = current_language;
+    message_window = 0;
+    menu_window = 0;
+    back = 0;
+    back_text = 0;
+    this->status = check_system_file_status();
+    if (this->status & 1) {
+        set_state(0);
+    } else {
+        set_state(1);
     }
-    if (text_set == 0) {
-        return multi_chg_game_mode_text_table_b[index];
-    }
-    return multi_chg_game_mode_text_table_a[index];
+    stop_audio_streams();
+    set_fallback_main_phase(MAIN_PHASE_TIME_SET);
 }
 
-void TAdSystemFileCheckGC::close_windows_on_selection() {
-    TObject *window;
-    if (handle_mode_selection() == 0) {
-        window = message_window;
-        if (window != 0U) {
-            window->queue_destruction();
-            message_window = NULL;
-        }
-        window = menu_window;
-        if (window != 0U) {
-            window->queue_destruction();
-            menu_window = NULL;
-        }
-        set_state(3);
-    }
+TAdSystemFileCheckGC::~TAdSystemFileCheckGC() {
+    if (message_window != NULL) { message_window->queue_destruction(); message_window = 0; }
+    if (menu_window != NULL) { menu_window->queue_destruction(); menu_window = 0; }
 }
 
-void TAdSystemFileCheckGC::enter_state_10() {
+void TAdSystemFileCheckGC::run_task() {
+    this->status = check_system_file_status();
+    if (this->status & 1) {
+        set_state(9);
+    }
+    TAdSystemFileCheckGCState *entry = &multi_chg_game_mode_entry_table[this->state];
+    TAdSystemFileCheckGCAction task = entry->task;
+    if (task != 0) {
+        (this->*task)();
+    }
+}
+void TAdSystemFileCheckGC::enter_state_0() { close_window_30(); open_message_window(4); }
+
+void TAdSystemFileCheckGC::confirm_mode_selection() { if (((int)handle_mode_selection()) == 0) { set_state(1); } }
+
+s32 TAdSystemFileCheckGC::check_system_file_status() {
+    if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
+        return 1;
+    }
+    if (poll_memcard_result(0) != 0) {
+        return 2;
+    }
+    if (TAdPlayerLoadGC::probe_and_check_card(0) == 0) {
+        return 4;
+    }
+    if (TAdPlayerLoadGC::check_memcard_status(0) != 0) {
+        return 4;
+    }
+    if ((TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != 0) || (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != 0) || (TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != 0)) {
+        return 8;
+    }
+    return 0;
+}
+
+void TAdSystemFileCheckGC::set_state(s32 new_state) {
+    if (state != new_state) {
+        state = new_state;
+        TAdSystemFileCheckGCAction enter = multi_chg_game_mode_entry_table[state].enter;
+        if (enter != 0) {
+            (this->*enter)();
+        }
+    }
+}
+void TAdSystemFileCheckGC::enter_state_8() {  }
+void TAdSystemFileCheckGC::run_state_8() { TAdMultiChgGameModeGC::open_title_scene(); }
+void TAdSystemFileCheckGC::enter_state_9() {  }
+
+void TAdSystemFileCheckGC::request_scene_change_vt() { TAdMultiChgGameModeGC::open_time_set_scene(); }
+
+void TAdSystemFileCheckGC::enter_state_2() {
     if (handle_mode_selection() != 0) {
+        return;
+    }
+    if (TAdSinglePlyChrSelectGC::load_system_file_flag() == 0xFFFFFF05) {
         return;
     }
 }
 
-void TAdSystemFileCheckGC::update_confirm_selection() {
-    s32 selected_menu_value;
-    TWindowMenu *menu;
-
-    if (handle_mode_selection() == 0) {
-        menu = menu_window;
-        if (menu != NULL) {
-            if (menu->is_decided()) {
-                selected_menu_value = menu_window->get_selected_value();
-                switch (selected_menu_value) {
-                case 0:
-                    set_state(6);
-                    close_window_30();
-                    open_message_window(8);
-                    return;
-                case 1:
-                    close_menu_window();
-                    set_state(3);
-                    return;
-                }
-            }
+void TAdSystemFileCheckGC::check_player_load_result() {
+    if (handle_mode_selection() != 0) {
+        return;
+    }
+    if (get_card_load_sequence_state() != 0) {
+        return;
+    }
+    switch (check_slot_a_card_save()) {
+    case 5:
+        if (TAdSinglePlyChrSelectGC::all_players_loaded()) {
+            set_state(3);
         } else {
             set_state(8);
         }
+        break;
+    default:
+        set_state(8);
+        break;
+    }
+}
+void TAdSystemFileCheckGC::enter_state_6() {  }
+
+void TAdSystemFileCheckGC::update_mode_selection_and_save() {
+    if (((int)handle_mode_selection()) == 0) {
+        TAdSinglePlyChrSelectGC::refresh_char_slots();
+        if (TAdSinglePlyChrSelectGC::encrypt_save_and_write() != 0) {
+            set_state(7);
+            return;
+        }
+        set_state(8);
+    }
+}
+void TAdSystemFileCheckGC::enter_state_7() {  }
+
+void TAdSystemFileCheckGC::run_state_7() {
+    if ((handle_mode_selection() == 0) && (get_card_load_sequence_state() == 0)) {
+        set_state(8);
     }
 }
 
-void TAdSystemFileCheckGC::close_windows_and_cleanup() {
+s32 TAdSystemFileCheckGC::handle_mode_selection() {
+    s32 selection;
+    selection = this->status;
+    if (selection & 1) {
+        set_state(9);
+        return 1;
+    }
+    if (selection & 2) {
+        return 0;
+    }
+    if (selection & 4) {
+        set_state(9);
+        return 1;
+    }
+    if (selection & 8) {
+        set_state(9);
+        return 1;
+    }
+    return 0;
+}
+void TAdSystemFileCheckGC::load_system_on_mode_default() { if (handle_mode_selection() == 0) { load_system_file(0); } }
+
+void TAdSystemFileCheckGC::update_mode_selection() {
+    if ((handle_mode_selection() == 0) && (get_card_load_sequence_state() == 0)) {
+        set_state(2);
+    }
+}
+
+void TAdSystemFileCheckGC::enter_state_3() {
     if (menu_window != NULL) {
-        menu_window->close();
+        ((TWindowBase *)((void*)(menu_window)))->close();
         menu_window = NULL;
     }
-    if (message_window != NULL) {
-        message_window->close();
-        message_window = NULL;
-    }
-    setup_mode_menu(0);
+    setup_mode_menu(1);
     open_message_window(4);
     if (message_window != NULL) {
-        message_window->append_line(get_system_file_check_text(3, this->language), 3);
+        message_window->append_line(get_system_file_check_text(0, this->language), 3);
     }
+    create_back_objects();
 }
 
-void TAdSystemFileCheckGC::update_card_confirm_selection() {
-    s32 selected_menu_value;
-
-    if (handle_mode_selection() == 0) {
-        if (menu_window != 0) {
-            if (menu_window->is_decided()) {
-                selected_menu_value = menu_window->get_selected_value();
-                switch (selected_menu_value) {
-                case 0:
-                    close_window_30();
-                    close_menu_window();
-                    set_state(5);
-                    return;
-                case 1:
-                    close_menu_window();
-                    set_state(3);
-                    return;
-                }
-            }
-        } else {
-            set_state(8);
-        }
+void TAdSystemFileCheckGC::create_back_objects() {
+    void *o;
+    void *o2;
+    if (back == NULL) {
+        o = new TAdBackGC(this);
+        back = o;
     }
-}
-
-void TAdSystemFileCheckGC::close_windows_and_reopen() {
-    if (menu_window != NULL) {
-        menu_window->close();
-        menu_window = NULL;
-    }
-    if (message_window != NULL) {
-        message_window->close();
-        message_window = NULL;
-    }
-    setup_mode_menu(0);
-    open_message_window(4);
-    if (message_window != NULL) {
-        message_window->append_line(get_system_file_check_text(1, this->language), 3);
-    }
-}
-
-void TAdSystemFileCheckGC::open_message_window(s32 index) {
-    if (this->message_window != NULL) {
-        this->message_window->close();
-        this->message_window = NULL;
-    }
-    this->message_window = (TWindowMessage *)create_message_window_for_size((NJS_POINT2 *)multi_chg_game_mode_window_extent, (NJS_POINT2 *)multi_chg_game_mode_window_size);
-    if (this->message_window != NULL) {
-        this->message_window->append_line(get_system_file_check_text(index, this->language), 3);
-    }
-}
-
-void TAdSystemFileCheckGC::close_window_30() {
-    TWindowBase *window_base = (TWindowBase *)message_window;
-    if (window_base != 0U) {
-        window_base->close();
-        message_window = NULL;
-    }
-    close_menu_window();
-}
-void TAdSystemFileCheckGC::close_menu_window() { if (menu_window != 0) { ((TWindowBase *)((void*)(menu_window)))->close(); menu_window = 0; } }
-
-void TAdSystemFileCheckGC::setup_mode_menu(s32 mode) {
-    const char *a;
-    const char *b;
-    const char *c;
-    const char *d;
-    this->menu_window = create_window_menu_default(&system_file_check_menu_pos, 2);
-    a = get_system_file_check_text(6, this->language);
-    b = get_system_file_check_text(7, this->language);
-    c = get_system_file_check_text(2, this->language);
-    d = get_system_file_check_text(5, this->language);
-    if (this->menu_window != 0) {
-        if (mode == 0) {
-            this->menu_window->add_text_entry(a, 5, 0);
-            this->menu_window->add_text_entry(b, 5, 1);
-            this->menu_window->set_selected_index(1);
-        } else {
-            this->menu_window->add_text_entry(c, 5, 0);
-            this->menu_window->add_text_entry(d, 5, 1);
-            this->menu_window->set_selected_index(0);
-        }
-        this->menu_window->update_layout_height(system_file_check_menu_height);
-        (reinterpret_cast<TWindowMenu *>(this->menu_window))->align_menu_entry_positions();
+    if (back_text == NULL) {
+        o2 = new TAdBackTxtGC(this);
+        back_text = o2;
     }
 }
 
@@ -332,172 +342,167 @@ void TAdSystemFileCheckGC::handle_menu_input() {
         }
     }
 }
-void TAdSystemFileCheckGC::create_back_objects() {
-    void *o;
-    void *o2;
-    if (back == NULL) {
-        o = new TAdBackGC(this);
-        back = o;
-    }
-    if (back_text == NULL) {
-        o2 = new TAdBackTxtGC(this);
-        back_text = o2;
+
+void TAdSystemFileCheckGC::setup_mode_menu(s32 mode) {
+    const char *a;
+    const char *b;
+    const char *c;
+    const char *d;
+    this->menu_window = create_window_menu_default(&system_file_check_menu_pos, 2);
+    a = get_system_file_check_text(6, this->language);
+    b = get_system_file_check_text(7, this->language);
+    c = get_system_file_check_text(2, this->language);
+    d = get_system_file_check_text(5, this->language);
+    if (this->menu_window != 0) {
+        if (mode == 0) {
+            this->menu_window->add_text_entry(a, 5, 0);
+            this->menu_window->add_text_entry(b, 5, 1);
+            this->menu_window->set_selected_index(1);
+        } else {
+            this->menu_window->add_text_entry(c, 5, 0);
+            this->menu_window->add_text_entry(d, 5, 1);
+            this->menu_window->set_selected_index(0);
+        }
+        this->menu_window->update_layout_height(system_file_check_menu_height);
+        (reinterpret_cast<TWindowMenu *>(this->menu_window))->align_menu_entry_positions();
     }
 }
-void TAdSystemFileCheckGC::enter_state_3() {
+void TAdSystemFileCheckGC::close_menu_window() { if (menu_window != 0) { ((TWindowBase *)((void*)(menu_window)))->close(); menu_window = 0; } }
+
+void TAdSystemFileCheckGC::close_window_30() {
+    TWindowBase *window_base = (TWindowBase *)message_window;
+    if (window_base != 0U) {
+        window_base->close();
+        message_window = NULL;
+    }
+    close_menu_window();
+}
+
+void TAdSystemFileCheckGC::open_message_window(s32 index) {
+    if (this->message_window != NULL) {
+        this->message_window->close();
+        this->message_window = NULL;
+    }
+    this->message_window = (TWindowMessage *)create_message_window_for_size((NJS_POINT2 *)multi_chg_game_mode_window_extent, (NJS_POINT2 *)multi_chg_game_mode_window_size);
+    if (this->message_window != NULL) {
+        this->message_window->append_line(get_system_file_check_text(index, this->language), 3);
+    }
+}
+
+void TAdSystemFileCheckGC::close_windows_and_reopen() {
     if (menu_window != NULL) {
-        ((TWindowBase *)((void*)(menu_window)))->close();
+        menu_window->close();
         menu_window = NULL;
     }
-    setup_mode_menu(1);
+    if (message_window != NULL) {
+        message_window->close();
+        message_window = NULL;
+    }
+    setup_mode_menu(0);
     open_message_window(4);
     if (message_window != NULL) {
-        message_window->append_line(get_system_file_check_text(0, this->language), 3);
-    }
-    create_back_objects();
-}
-void TAdSystemFileCheckGC::update_mode_selection() {
-    if ((handle_mode_selection() == 0) && (get_card_load_sequence_state() == 0)) {
-        set_state(2);
+        message_window->append_line(get_system_file_check_text(1, this->language), 3);
     }
 }
-void TAdSystemFileCheckGC::load_system_on_mode_default() { if (handle_mode_selection() == 0) { load_system_file(0); } }
-s32 TAdSystemFileCheckGC::handle_mode_selection() {
-    s32 selection;
-    selection = this->status;
-    if (selection & 1) {
-        set_state(9);
-        return 1;
-    }
-    if (selection & 2) {
-        return 0;
-    }
-    if (selection & 4) {
-        set_state(9);
-        return 1;
-    }
-    if (selection & 8) {
-        set_state(9);
-        return 1;
-    }
-    return 0;
-}
-void TAdSystemFileCheckGC::run_state_7() {
-    if ((handle_mode_selection() == 0) && (get_card_load_sequence_state() == 0)) {
-        set_state(8);
-    }
-}
-void TAdSystemFileCheckGC::enter_state_7() {  }
-void TAdSystemFileCheckGC::update_mode_selection_and_save() {
-    if (((int)handle_mode_selection()) == 0) {
-        TAdSinglePlyChrSelectGC::refresh_char_slots();
-        if (TAdSinglePlyChrSelectGC::encrypt_save_and_write() != 0) {
-            set_state(7);
-            return;
-        }
-        set_state(8);
-    }
-}
-void TAdSystemFileCheckGC::enter_state_6() {  }
 
-void TAdSystemFileCheckGC::check_player_load_result() {
-    if (handle_mode_selection() != 0) {
-        return;
-    }
-    if (get_card_load_sequence_state() != 0) {
-        return;
-    }
-    switch (check_slot_a_card_save()) {
-    case 5:
-        if (TAdSinglePlyChrSelectGC::all_players_loaded()) {
-            set_state(3);
+void TAdSystemFileCheckGC::update_card_confirm_selection() {
+    s32 selected_menu_value;
+
+    if (handle_mode_selection() == 0) {
+        if (menu_window != 0) {
+            if (menu_window->is_decided()) {
+                selected_menu_value = menu_window->get_selected_value();
+                switch (selected_menu_value) {
+                case 0:
+                    close_window_30();
+                    close_menu_window();
+                    set_state(5);
+                    return;
+                case 1:
+                    close_menu_window();
+                    set_state(3);
+                    return;
+                }
+            }
         } else {
             set_state(8);
         }
-        break;
-    default:
-        set_state(8);
-        break;
     }
 }
 
-void TAdSystemFileCheckGC::enter_state_2() {
-    if (handle_mode_selection() != 0) {
-        return;
+void TAdSystemFileCheckGC::close_windows_and_cleanup() {
+    if (menu_window != NULL) {
+        menu_window->close();
+        menu_window = NULL;
     }
-    if (TAdSinglePlyChrSelectGC::load_system_file_flag() == 0xFFFFFF05) {
-        return;
+    if (message_window != NULL) {
+        message_window->close();
+        message_window = NULL;
+    }
+    setup_mode_menu(0);
+    open_message_window(4);
+    if (message_window != NULL) {
+        message_window->append_line(get_system_file_check_text(3, this->language), 3);
     }
 }
 
-void TAdSystemFileCheckGC::request_scene_change_vt() { TAdMultiChgGameModeGC::open_time_set_scene(); }
-void TAdSystemFileCheckGC::enter_state_9() {  }
-void TAdSystemFileCheckGC::run_state_8() { TAdMultiChgGameModeGC::open_title_scene(); }
-void TAdSystemFileCheckGC::enter_state_8() {  }
+void TAdSystemFileCheckGC::update_confirm_selection() {
+    s32 selected_menu_value;
+    TWindowMenu *menu;
 
-void TAdSystemFileCheckGC::set_state(s32 new_state) {
-    if (state != new_state) {
-        state = new_state;
-        TAdSystemFileCheckGCAction enter = multi_chg_game_mode_entry_table[state].enter;
-        if (enter != 0) {
-            (this->*enter)();
+    if (handle_mode_selection() == 0) {
+        menu = menu_window;
+        if (menu != NULL) {
+            if (menu->is_decided()) {
+                selected_menu_value = menu_window->get_selected_value();
+                switch (selected_menu_value) {
+                case 0:
+                    set_state(6);
+                    close_window_30();
+                    open_message_window(8);
+                    return;
+                case 1:
+                    close_menu_window();
+                    set_state(3);
+                    return;
+                }
+            }
+        } else {
+            set_state(8);
         }
     }
 }
 
-s32 TAdSystemFileCheckGC::check_system_file_status() {
-    if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
-        return 1;
-    }
-    if (poll_memcard_result(0) != 0) {
-        return 2;
-    }
-    if (TAdPlayerLoadGC::probe_and_check_card(0) == 0) {
-        return 4;
-    }
-    if (TAdPlayerLoadGC::check_memcard_status(0) != 0) {
-        return 4;
-    }
-    if ((TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != 0) || (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != 0) || (TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != 0)) {
-        return 8;
-    }
-    return 0;
-}
-
-void TAdSystemFileCheckGC::confirm_mode_selection() { if (((int)handle_mode_selection()) == 0) { set_state(1); } }
-void TAdSystemFileCheckGC::enter_state_0() { close_window_30(); open_message_window(4); }
-
-void TAdSystemFileCheckGC::run_task() {
-    this->status = check_system_file_status();
-    if (this->status & 1) {
-        set_state(9);
-    }
-    TAdSystemFileCheckGCState *entry = &multi_chg_game_mode_entry_table[this->state];
-    TAdSystemFileCheckGCAction task = entry->task;
-    if (task != 0) {
-        (this->*task)();
+void TAdSystemFileCheckGC::enter_state_10() {
+    if (handle_mode_selection() != 0) {
+        return;
     }
 }
 
-TAdSystemFileCheckGC::~TAdSystemFileCheckGC() {
-    if (message_window != NULL) { message_window->queue_destruction(); message_window = 0; }
-    if (menu_window != NULL) { menu_window->queue_destruction(); menu_window = 0; }
+void TAdSystemFileCheckGC::close_windows_on_selection() {
+    TObject *window;
+    if (handle_mode_selection() == 0) {
+        window = message_window;
+        if (window != 0U) {
+            window->queue_destruction();
+            message_window = NULL;
+        }
+        window = menu_window;
+        if (window != 0U) {
+            window->queue_destruction();
+            menu_window = NULL;
+        }
+        set_state(3);
+    }
 }
 
-TAdSystemFileCheckGC::TAdSystemFileCheckGC(TObject *object) : TObject(object) {
-    state = -1;
-    this->status = 1;
-    language = current_language;
-    message_window = 0;
-    menu_window = 0;
-    back = 0;
-    back_text = 0;
-    this->status = check_system_file_status();
-    if (this->status & 1) {
-        set_state(0);
-    } else {
-        set_state(1);
+// Message text by id: text_set -1 takes the shared message table, 0 the Japanese table, else English.
+const char *TAdSystemFileCheckGC::get_system_file_check_text(s32 index, s32 text_set) {
+    if (text_set == -1) {
+        return get_message_text((index));
     }
-    stop_audio_streams();
-    set_fallback_main_phase(MAIN_PHASE_TIME_SET);
+    if (text_set == 0) {
+        return multi_chg_game_mode_text_table_b[index];
+    }
+    return multi_chg_game_mode_text_table_a[index];
 }

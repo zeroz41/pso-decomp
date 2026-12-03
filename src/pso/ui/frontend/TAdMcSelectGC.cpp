@@ -17,51 +17,33 @@ static const CharacterSlotPosition mc_slot_a_position = { 95.0f, 118.0f };
 static const CharacterSlotPosition mc_slot_b_position = { 381.0f, 118.0f };
 const char *TAdMcSelectGC::class_name = "TAdMcSelectGC";
 TAdMcSelectGC *TAdMcSelectGC::instance;
+void TAdBackGC::set_depth(f32 value) { m_depth = value; }
+void TAdBackGC::set_render_direct(s32 value) { render_direct = value; }
+void TAdBackTxtGC::set_depth(f32 value) { m_depth = value; }
 
-void TAdMcSelectGC::render() {
-    if (TMainTask::get_render_pass() == 1) { return;
-    }
+void TAdBackTxtGC::set_render_direct(s32 value) { render_direct = value; }
+
+void TAdTitleGC::set_render_direct(s32 value) {
+    render_direct = value;
+    draw_line_ctrl->set_render_mode(value);
 }
+void TAdDrawLineCtrl::set_render_mode(s32 mode) { render_mode = mode; }
+void TAdChrSelSlotGC::set_select_index(s32 v) { enabled = v; }
+void TAdMcSelectMcGC::set_render_direct(s32 v) { render_direct = v; }
+void TAdMcSelectCursorGC::set_render_direct(s32 mode) { render_direct = mode; }
+void TAdMcSelectCursorGC::lock_selection() { selection_locked = 1; }
 
-void TAdMcSelectGC::update_state() {
-    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
-    if (cursor != NULL) {
-        cursor->unlock_selection();
-    }
-}
+s32 TAdMcSelectCursorGC::get_slot_index() { return selected_slot; }
 
-s32 TAdMcSelectGC::get_selected_slot_index() {
-    s32 index;
-    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
-    index = 0;
-    if (cursor != NULL) {
-        index = cursor->get_slot_index();
-    }
-    return index;
-}
+TAdMcSelectCursorGC *TAdMcSelectGC::get_mc_count() { return TAdMcSelectCursorGC::instance; }
+void TAdMcSelectCursorGC::unlock_selection() { selection_locked = 0; }
+void TAdMcSelectGC::close() { TAdMcSelectCursorGC::init_resource(); TAdMcSelectMcGC::init_memorycard(); load_chr_sel_slot_texture(); }
 
-void TAdMcSelectGC::select_if_mc_present() {
-    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
-    if (cursor != NULL) {
-        cursor->lock_selection();
-    }
-}
+void TAdMcSelectGC::open() { free_chr_sel_slot_texture(); TAdMcSelectMcGC::release_selected_entry(); TAdMcSelectCursorGC::release_cursor_entry(); }
 
-void TAdMcSelectGC::run_task() {
-
-    switch (this->state) {
-    case 0:
-        this->state = 1;
-        return;
-    case 1:
-        return;
-    }
-}
-
-TAdMcSelectGC::~TAdMcSelectGC() {
-    if (TAdMcSelectGC::instance != NULL) {
-        TAdMcSelectGC::instance = NULL;
-    }
+TAdMcSelectGC *TAdMcSelectGC::create(TObject *parent) {
+    TAdMcSelectGC::instance = new TAdMcSelectGC(parent);
+    return TAdMcSelectGC::instance;
 }
 
 TAdMcSelectGC::TAdMcSelectGC(TObject *parent) : TObject(parent) {
@@ -101,32 +83,48 @@ TAdMcSelectGC::TAdMcSelectGC(TObject *parent) : TObject(parent) {
     }
 }
 
-
-TAdMcSelectGC *TAdMcSelectGC::create(TObject *parent) {
-    TAdMcSelectGC::instance = new TAdMcSelectGC(parent);
-    return TAdMcSelectGC::instance;
+TAdMcSelectGC::~TAdMcSelectGC() {
+    if (TAdMcSelectGC::instance != NULL) {
+        TAdMcSelectGC::instance = NULL;
+    }
 }
 
+void TAdMcSelectGC::run_task() {
 
-void TAdMcSelectGC::open() { free_chr_sel_slot_texture(); TAdMcSelectMcGC::release_selected_entry(); TAdMcSelectCursorGC::release_cursor_entry(); }
-void TAdMcSelectGC::close() { TAdMcSelectCursorGC::init_resource(); TAdMcSelectMcGC::init_memorycard(); load_chr_sel_slot_texture(); }
-void TAdMcSelectCursorGC::unlock_selection() { selection_locked = 0; }
-
-TAdMcSelectCursorGC *TAdMcSelectGC::get_mc_count() { return TAdMcSelectCursorGC::instance; }
-
-s32 TAdMcSelectCursorGC::get_slot_index() { return selected_slot; }
-void TAdMcSelectCursorGC::lock_selection() { selection_locked = 1; }
-void TAdMcSelectCursorGC::set_render_direct(s32 mode) { render_direct = mode; }
-void TAdMcSelectMcGC::set_render_direct(s32 v) { render_direct = v; }
-void TAdChrSelSlotGC::set_select_index(s32 v) { enabled = v; }
-void TAdDrawLineCtrl::set_render_mode(s32 mode) { render_mode = mode; }
-
-void TAdTitleGC::set_render_direct(s32 value) {
-    render_direct = value;
-    draw_line_ctrl->set_render_mode(value);
+    switch (this->state) {
+    case 0:
+        this->state = 1;
+        return;
+    case 1:
+        return;
+    }
 }
 
-void TAdBackTxtGC::set_render_direct(s32 value) { render_direct = value; }
-void TAdBackTxtGC::set_depth(f32 value) { m_depth = value; }
-void TAdBackGC::set_render_direct(s32 value) { render_direct = value; }
-void TAdBackGC::set_depth(f32 value) { m_depth = value; }
+void TAdMcSelectGC::select_if_mc_present() {
+    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
+    if (cursor != NULL) {
+        cursor->lock_selection();
+    }
+}
+
+s32 TAdMcSelectGC::get_selected_slot_index() {
+    s32 index;
+    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
+    index = 0;
+    if (cursor != NULL) {
+        index = cursor->get_slot_index();
+    }
+    return index;
+}
+
+void TAdMcSelectGC::update_state() {
+    TAdMcSelectCursorGC *cursor = TAdMcSelectGC::get_mc_count();
+    if (cursor != NULL) {
+        cursor->unlock_selection();
+    }
+}
+
+void TAdMcSelectGC::render() {
+    if (TMainTask::get_render_pass() == 1) { return;
+    }
+}

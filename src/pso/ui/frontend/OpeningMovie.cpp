@@ -26,7 +26,6 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "ArrayCount.h"
 
-
 s32 opening_movie_selector = 1;
 s8 movie_finished_flag;
 s8 opening_movie_purpose;
@@ -53,6 +52,83 @@ const char *opening_movie_path_table[10] = {
     "psogc_j2.sfd", "psogc_j2.sfd", "psogc_j2.sfd", "psogc_j2.sfd", "psogc_j2.sfd",
 };
 
+int TAdSelectGameModeGC::get_mode_data() { return TAdSelectGameModeGC::cached_mode_value; }
+
+// Plays the opening movie (or, from the lobby keyboard path, the movie of
+// opening_movie_purpose) and raises movie_finished_flag when it ends.
+TOpeningMovie::TOpeningMovie() : TObject(tl_01) {
+    update_menu_cursor();
+    if ((TAdSinglePlyChrSelectGC::get_data() == 1) && (TAdSelectGameModeGC::get_mode_data() == 1)) {
+        set_movie_finished_flag(NULL);
+        return;
+    }
+    if (opening_movie_purpose == 0) {
+        new TMovie(tl_00, opening_movie_path_table[current_language + (opening_movie_selector * 5)], set_movie_finished_flag, 1, 1, 0);
+        opening_movie_selector = 1 - opening_movie_selector;
+    } else {
+        new TMovie(tl_00, opening_movie_path_table[current_language], set_movie_finished_flag, 1, 1, 0);
+    }
+}
+
+TOpeningMovie::~TOpeningMovie() {
+
+}
+void set_movie_finished_flag(TMovie *) { movie_finished_flag = 1; }
+void TOpeningMovie::run_task() {  }
+
+void TOpeningMovie::render() {  }
+
+void init_movie_phase(void) {
+    set_copy_clear_color_argb(0, 0, 0);
+    reset_controller_input_state();
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
+    switch (opening_movie_purpose) {
+    case 0:
+        set_queued_main_phase(MAIN_PHASE_LOGO);
+        set_fallback_main_phase(MAIN_PHASE_TIME_SET);
+        break;
+    case 1:
+        update_keyboard_menu();
+        init_fresh_character_card();
+        free_keyboard_soft_resources();
+        set_queued_main_phase(MAIN_PHASE_CHAR_CREATE);
+        break;
+    }
+    movie_finished_flag = 0;
+    new TOpeningMovie;
+    render_tick();
+}
+
+void update_movie_phase(void) {
+    update_controller_input();
+    update_keyboard_input_frame();
+    main_task.begin_frame();
+    main_task.run_task();
+    main_task.render();
+    main_task.render_screen_overlay();
+    process_async_file_reads();
+    update_sound_request_slots();
+    noop();
+    if (movie_finished_flag == 1) {
+        request_queued_main_phase();
+    }
+    if (static_cast<s8>(poll_reset_request()) != 0) {
+        switch_to_fallback_main_phase();
+    }
+    if (is_ready() != 0) {
+        request_main_phase(MAIN_PHASE_RESET);
+    }
+    render_tick();
+}
+
+void exit_movie_phase(void) {
+    main_task.delete_layer_children();
+    render_tick();
+}
+
+void set_opening_movie_purpose(int a0) { opening_movie_purpose = a0; }
+
+s8 get_opening_movie_purpose(void) { return opening_movie_purpose; }
 
 s32 verify_game_file_integrity(void) {
     s32 i;
@@ -96,81 +172,3 @@ s32 verify_game_file_integrity(void) {
     game_files_modified_flag = 0;
     return 0;
 }
-
-s8 get_opening_movie_purpose(void) { return opening_movie_purpose; }
-
-void set_opening_movie_purpose(int a0) { opening_movie_purpose = a0; }
-
-
-void exit_movie_phase(void) {
-    main_task.delete_layer_children();
-    render_tick();
-}
-
-void update_movie_phase(void) {
-    update_controller_input();
-    update_keyboard_input_frame();
-    main_task.begin_frame();
-    main_task.run_task();
-    main_task.render();
-    main_task.render_screen_overlay();
-    process_async_file_reads();
-    update_sound_request_slots();
-    noop();
-    if (movie_finished_flag == 1) {
-        request_queued_main_phase();
-    }
-    if (static_cast<s8>(poll_reset_request()) != 0) {
-        switch_to_fallback_main_phase();
-    }
-    if (is_ready() != 0) {
-        request_main_phase(MAIN_PHASE_RESET);
-    }
-    render_tick();
-}
-
-void init_movie_phase(void) {
-    set_copy_clear_color_argb(0, 0, 0);
-    reset_controller_input_state();
-    set_fallback_main_phase(MAIN_PHASE_TITLE);
-    switch (opening_movie_purpose) {
-    case 0:
-        set_queued_main_phase(MAIN_PHASE_LOGO);
-        set_fallback_main_phase(MAIN_PHASE_TIME_SET);
-        break;
-    case 1:
-        update_keyboard_menu();
-        init_fresh_character_card();
-        free_keyboard_soft_resources();
-        set_queued_main_phase(MAIN_PHASE_CHAR_CREATE);
-        break;
-    }
-    movie_finished_flag = 0;
-    new TOpeningMovie;
-    render_tick();
-}
-
-void TOpeningMovie::render() {  }
-void TOpeningMovie::run_task() {  }
-void set_movie_finished_flag(TMovie *) { movie_finished_flag = 1; }
-TOpeningMovie::~TOpeningMovie() {
-
-}
-
-// Plays the opening movie (or, from the lobby keyboard path, the movie of
-// opening_movie_purpose) and raises movie_finished_flag when it ends.
-TOpeningMovie::TOpeningMovie() : TObject(tl_01) {
-    update_menu_cursor();
-    if ((TAdSinglePlyChrSelectGC::get_data() == 1) && (TAdSelectGameModeGC::get_mode_data() == 1)) {
-        set_movie_finished_flag(NULL);
-        return;
-    }
-    if (opening_movie_purpose == 0) {
-        new TMovie(tl_00, opening_movie_path_table[current_language + (opening_movie_selector * 5)], set_movie_finished_flag, 1, 1, 0);
-        opening_movie_selector = 1 - opening_movie_selector;
-    } else {
-        new TMovie(tl_00, opening_movie_path_table[current_language], set_movie_finished_flag, 1, 1, 0);
-    }
-}
-
-int TAdSelectGameModeGC::get_mode_data() { return TAdSelectGameModeGC::cached_mode_value; }

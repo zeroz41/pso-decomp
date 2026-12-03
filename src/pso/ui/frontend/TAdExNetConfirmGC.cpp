@@ -10,29 +10,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/task/TObject.h"
 
-
 const char *TAdExNetConfirmGC_class_name = "TAdExNetConfirmGC";
-
-void TAdExNetConfirmGC::render() {
-    render_dialog();
-}
-
-const char *TAdExNetConfirmGC::get_message_text() {
-    if (is_confirmed() != 0) {
-        return get_localized_text_entry(34, 1);
-    }
-    return get_localized_text_entry(34, 0);
-}
-
-void TAdExNetConfirmGC::on_close() { TAdMultiChgGameModeGC::open_time_set_scene(); }
-
-void TAdExNetConfirmGC::run_task() {
-    update_state();
-}
-
-TAdExNetConfirmGC::~TAdExNetConfirmGC() {
-
-}
 
 TAdExNetConfirmGC::TAdExNetConfirmGC(TObject *parent) : TAdWarningBaseGC(parent) {
     m_name = TAdExNetConfirmGC_class_name;
@@ -48,3 +26,23 @@ TAdExNetConfirmGC::TAdExNetConfirmGC(TObject *parent) : TAdWarningBaseGC(parent)
     }
 }
 
+TAdExNetConfirmGC::~TAdExNetConfirmGC() {
+
+}
+
+void TAdExNetConfirmGC::run_task() {
+    update_state();
+}
+
+void TAdExNetConfirmGC::on_close() { TAdMultiChgGameModeGC::open_time_set_scene(); }
+
+const char *TAdExNetConfirmGC::get_message_text() {
+    if (is_confirmed() != 0) {
+        return get_localized_text_entry(34, 1);
+    }
+    return get_localized_text_entry(34, 0);
+}
+
+void TAdExNetConfirmGC::render() {
+    render_dialog();
+}

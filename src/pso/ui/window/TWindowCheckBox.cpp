@@ -20,103 +20,18 @@
 #include "pso/ui/window/TWindowSubItem.h"
 #include "pso/ui/window/HeadingEntry.h"
 
-s32 TWindowCheckBox::update_selected_item() {
-    return static_cast<ItemListRow *>(get_array_entry(selected_index))->get_item();
-}
-
-void TWindowCheckBox::set_selected_index(s16 selected_index) {
-    this->selected_index = selected_index;
-    cursor = selected_index;
-    refresh_selected_entry(0);
-}
-
-void TWindowCheckBox::set_item_color(u32 color, s32 item) {
-    s32 i;
-    ItemListRow *e;
-    for (i = 0; i < entry_capacity; i++) {
-        e = static_cast<ItemListRow *>(get_array_entry(i));
-        if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
-            e->category_style = color;
-            e->style = color;
-        }
-    }
-}
-
-void TWindowCheckBox::advance_matching_entries(s32 finalize, s32 item) {
-    s32 i;
-    ItemListRow *e;
-    for (i = 0; i < entry_capacity; i++) {
-        e = static_cast<ItemListRow *>(get_array_entry(i));
-        if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
-            if (finalize != 0) {
-                e->finalize_state();
-            } else {
-                e->advance_state();
-            }
-        }
-    }
-}
-
-void TWindowCheckBox::add_menu_item(const char *text, s32 item) {
-    append_entry(0, text, item, 1, 0);
-}
-
-void TWindowCheckBox::draw_status(const char *text, s32 item) {
-    append_entry(0, text, item, 0, 1);
-}
-
-void TWindowCheckBox::dispatch_without_flags(const char *text, s32 item) {
-    append_entry(0, text, item, 0, 0);
-}
-
-void TWindowCheckBox::sync_level_field() {
-    s16 cursor;
-
-    if (selected_index != (cursor = this->cursor)) {
-        selected_index = cursor;
-        advance_all_entries(1);
-    }
-}
-
-
-
 const char *TWindowCheckBox::class_name = "TWindowCheckBox";
+int TWindowMenuIconLine::is_input_disabled() { return (this->state_flags >> 6) & 0x1; }
 
-void TWindowCheckBox::init_check_box(s32 client) {
-    this->m_name = TWindowCheckBox::class_name;
-    this->client_index = client;
+int TWindowLayoutEntry::is_flag_4_set() const { return flags & 0x4; }
+
+s32 ItemListRow::get_item() { return item; }
+
+TWindowCheckBox::TWindowCheckBox(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 5, client) {
+    init_check_box(client);
 }
 
-TWindowCheckBox *create_check_box_window_on_layer(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
-    TWindowCheckBox *window;
-
-    set_menu_icon_line_flags(0x23);
-    window = TWindowCheckBox::create(position, size, client);
-    set_menu_icon_line_flags(3);
-    return window;
-}
-
-TWindowCheckBox *TWindowCheckBox::create(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
-    set_menu_icon_line_params(size, 5);
-    return new TWindowCheckBox((u8 *)position, client);
-}
-
-TWindowCheckBox *create_check_box_window_for_local_client(const NJS_POINT2 *layout_position, const void *position) {
-    return TWindowCheckBox::create(layout_position, (const NJS_POINT2 *)position, local_client_id);
-}
-
-void TWindowCheckBox::render() {
-    WindowDrawContext *context = get_draw_context();
-    draw_window_frame(context);
-    draw_visible_window_entries(this, &entry_list, context);
-    draw_selected_list_entry(context);
-    if (status_display != NULL) {
-        status_display->render(context);
-    }
-    if (scroll_bar != NULL) {
-        draw_window_scrollbar(scroll_bar, context, scroll_offset);
-    }
-}
+TWindowCheckBox::~TWindowCheckBox() {}
 
 void TWindowCheckBox::run_task() {
     s32 controller_index;
@@ -168,13 +83,96 @@ void TWindowCheckBox::run_task() {
     update_window_entry_list(&entry_list);
 }
 
-TWindowCheckBox::~TWindowCheckBox() {}
-
-TWindowCheckBox::TWindowCheckBox(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 5, client) {
-    init_check_box(client);
+void TWindowCheckBox::render() {
+    WindowDrawContext *context = get_draw_context();
+    draw_window_frame(context);
+    draw_visible_window_entries(this, &entry_list, context);
+    draw_selected_list_entry(context);
+    if (status_display != NULL) {
+        status_display->render(context);
+    }
+    if (scroll_bar != NULL) {
+        draw_window_scrollbar(scroll_bar, context, scroll_offset);
+    }
 }
 
-s32 ItemListRow::get_item() { return item; }
+TWindowCheckBox *create_check_box_window_for_local_client(const NJS_POINT2 *layout_position, const void *position) {
+    return TWindowCheckBox::create(layout_position, (const NJS_POINT2 *)position, local_client_id);
+}
 
-int TWindowLayoutEntry::is_flag_4_set() const { return flags & 0x4; }
-int TWindowMenuIconLine::is_input_disabled() { return (this->state_flags >> 6) & 0x1; }
+TWindowCheckBox *TWindowCheckBox::create(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
+    set_menu_icon_line_params(size, 5);
+    return new TWindowCheckBox((u8 *)position, client);
+}
+
+TWindowCheckBox *create_check_box_window_on_layer(const NJS_POINT2 *position, const NJS_POINT2 *size, s32 client) {
+    TWindowCheckBox *window;
+
+    set_menu_icon_line_flags(0x23);
+    window = TWindowCheckBox::create(position, size, client);
+    set_menu_icon_line_flags(3);
+    return window;
+}
+
+void TWindowCheckBox::init_check_box(s32 client) {
+    this->m_name = TWindowCheckBox::class_name;
+    this->client_index = client;
+}
+
+void TWindowCheckBox::sync_level_field() {
+    s16 cursor;
+
+    if (selected_index != (cursor = this->cursor)) {
+        selected_index = cursor;
+        advance_all_entries(1);
+    }
+}
+
+void TWindowCheckBox::dispatch_without_flags(const char *text, s32 item) {
+    append_entry(0, text, item, 0, 0);
+}
+
+void TWindowCheckBox::draw_status(const char *text, s32 item) {
+    append_entry(0, text, item, 0, 1);
+}
+
+void TWindowCheckBox::add_menu_item(const char *text, s32 item) {
+    append_entry(0, text, item, 1, 0);
+}
+
+void TWindowCheckBox::advance_matching_entries(s32 finalize, s32 item) {
+    s32 i;
+    ItemListRow *e;
+    for (i = 0; i < entry_capacity; i++) {
+        e = static_cast<ItemListRow *>(get_array_entry(i));
+        if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
+            if (finalize != 0) {
+                e->finalize_state();
+            } else {
+                e->advance_state();
+            }
+        }
+    }
+}
+
+void TWindowCheckBox::set_item_color(u32 color, s32 item) {
+    s32 i;
+    ItemListRow *e;
+    for (i = 0; i < entry_capacity; i++) {
+        e = static_cast<ItemListRow *>(get_array_entry(i));
+        if (e != NULL && e->is_flag_4_set() && item == e->get_item()) {
+            e->category_style = color;
+            e->style = color;
+        }
+    }
+}
+
+void TWindowCheckBox::set_selected_index(s16 selected_index) {
+    this->selected_index = selected_index;
+    cursor = selected_index;
+    refresh_selected_entry(0);
+}
+
+s32 TWindowCheckBox::update_selected_item() {
+    return static_cast<ItemListRow *>(get_array_entry(selected_index))->get_item();
+}

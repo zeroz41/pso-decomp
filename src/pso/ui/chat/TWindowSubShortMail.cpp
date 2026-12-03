@@ -1,6 +1,5 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/GuildCardEntry.h"
-#pragma defer_codegen on
 
 #include "types.h"
 #include "pso/ui/window/WindowLayout.h"
@@ -39,8 +38,6 @@ const char *TWindowSubShortMail::class_name = "TWindowSubShortMail";
 // Size arguments of the mail list item and the mail text window.
 static const NJS_POINT2 short_mail_item_size = {218.0f, 184.0f};
 static const f32 short_mail_text_window_size[2] = {206.0f, 120.0f};
-
-
 
 s8 ShortMailEntry::get_flags() { return flags; }
 

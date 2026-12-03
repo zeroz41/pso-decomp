@@ -16,39 +16,6 @@
 #include "pso/ui/window/TWindowSubTradeMain.h"
 #include <keyboard/SiPolling.h>
 
-void TKeyBoardControl::render() {}
-
-void TKeyBoardControl::run_task() {
-    s32 port;
-    port = is_player_input_active(client_index);
-    if (flags & 1) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 0x200)) {
-            flags = (u16)(flags & 0xFFFE);
-            m_hard->reset_status_text();
-            if (m_soft != NULL) {
-                m_soft->request_show();
-            }
-        }
-    } else if (!m_hard->is_key_held()) {
-        flags = (u16)(flags | 1);
-        if (m_soft != NULL) {
-            m_soft->request_close();
-        }
-    }
-}
-
-TKeyBoardControl::~TKeyBoardControl() {
-    if (m_soft != NULL) {
-        m_soft->close();
-    }
-    if (m_hard != NULL) {
-        m_hard->close();
-    }
-    if (m_base != NULL) {
-        m_base->close();
-    }
-}
-
 const char *keyboard_control_class_name = "TKeyBoardControl";
 
 TKeyBoardControl::TKeyBoardControl(TObject *parent, u32 width, u32 lines, u8 mode, s32 client) : TObject(parent) {
@@ -90,3 +57,36 @@ TKeyBoardControl::TKeyBoardControl(TObject *parent, u32 width, u32 lines, u8 mod
         break;
     }
 }
+
+TKeyBoardControl::~TKeyBoardControl() {
+    if (m_soft != NULL) {
+        m_soft->close();
+    }
+    if (m_hard != NULL) {
+        m_hard->close();
+    }
+    if (m_base != NULL) {
+        m_base->close();
+    }
+}
+
+void TKeyBoardControl::run_task() {
+    s32 port;
+    port = is_player_input_active(client_index);
+    if (flags & 1) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 0x200)) {
+            flags = (u16)(flags & 0xFFFE);
+            m_hard->reset_status_text();
+            if (m_soft != NULL) {
+                m_soft->request_show();
+            }
+        }
+    } else if (!m_hard->is_key_held()) {
+        flags = (u16)(flags | 1);
+        if (m_soft != NULL) {
+            m_soft->request_close();
+        }
+    }
+}
+
+void TKeyBoardControl::render() {}

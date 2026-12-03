@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "types.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/TWindowOptionCtrl.h"
@@ -45,7 +43,6 @@ const vec2f select_menu_window_size = {470.0f, 124.0f};
 const vec2f sound_mode_menu_window_size = {470.0f, 80.0f};
 const vec2f option_menu_window_size = {470.0f, 80.0f};
 const vec2f serial_info_window_size = {470.0f, 80.0f};
-
 
 int TWindowSoundBalance::is_cancelled() { return result_flags & 0x2; }
 

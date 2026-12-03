@@ -91,6 +91,32 @@ const NJS_POINT2 window_layout_position_table[92] = {
 const char *TWindowMainMenu1P::class_name = "TWindowMainMenu1P";
 
 
+TWindowMainMenu1P::TWindowMainMenu1P(TObject *parent, s32 client) : TWindowMainMenu(parent, client) {
+    this->m_name = TWindowMainMenu1P::class_name;
+    transition_x = 0;
+    transition_y = 0;
+    backdrop.screen.projection.center_x = 320.0f;
+    backdrop.screen.projection.center_y = 240.0f;
+    backdrop.screen.viewport_width = 640.0f;
+    backdrop.screen.viewport_height = 480.0f;
+    backdrop.scissor.x0 = 0.0f;
+    backdrop.scissor.y0 = 0.0f;
+    backdrop.scissor.x1 = 20.0f;
+    backdrop.scissor.y1 = 15.0f;
+    backdrop.view_scale[0] = 1.0f;
+    backdrop.view_scale[1] = 0.85f;
+}
+
+TWindowMainMenu1P::~TWindowMainMenu1P() {
+    if (menu_flags & 2) {
+        end_view_override();
+    }
+}
+void TWindowMainMenu1P::run_task() { handle_menu_selection(); toggle_help_window(); update_backdrop_transition(); }
+
+void TWindowMainMenu1P::render() {  }
+
+#pragma push
 #pragma fp_contract on
 void TWindowMainMenu1P::update_backdrop_transition() {
   f32 tilt;
@@ -163,30 +189,4 @@ void TWindowMainMenu1P::update_backdrop_transition() {
     backdrop.apply_if_overridden();
   }
 }
-#pragma fp_contract reset
-
-void TWindowMainMenu1P::render() {  }
-void TWindowMainMenu1P::run_task() { handle_menu_selection(); toggle_help_window(); update_backdrop_transition(); }
-
-TWindowMainMenu1P::~TWindowMainMenu1P() {
-    if (menu_flags & 2) {
-        end_view_override();
-    }
-}
-
-TWindowMainMenu1P::TWindowMainMenu1P(TObject *parent, s32 client) : TWindowMainMenu(parent, client) {
-    this->m_name = TWindowMainMenu1P::class_name;
-    transition_x = 0;
-    transition_y = 0;
-    backdrop.screen.projection.center_x = 320.0f;
-    backdrop.screen.projection.center_y = 240.0f;
-    backdrop.screen.viewport_width = 640.0f;
-    backdrop.screen.viewport_height = 480.0f;
-    backdrop.scissor.x0 = 0.0f;
-    backdrop.scissor.y0 = 0.0f;
-    backdrop.scissor.x1 = 20.0f;
-    backdrop.scissor.y1 = 15.0f;
-    backdrop.view_scale[0] = 1.0f;
-    backdrop.view_scale[1] = 0.85f;
-}
-
+#pragma pop

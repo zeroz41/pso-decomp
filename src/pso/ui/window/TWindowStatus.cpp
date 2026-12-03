@@ -22,10 +22,7 @@
 #include "pso/ui/window/TWindowLayoutNumber.h"
 #include "fused.h"
 
-
 const char *TWindowStatus::class_name = "TWindowStatus";
-
-
 
 StatusWindowLayout status_window_layout_entries = {
     15, 1,
@@ -50,6 +47,87 @@ WindowDescriptor status_window_settings = {
     {228.0f, 76.0f}, 70050.0f, &status_window_layout_entries, 0xB28,
 };
 
+TWindowSimpleStatus *create_status_window(s32 client) {
+    const NJS_POINT2 *position = get_window_layout_position(28);
+    if (is_split_screen()) {
+        return TWindowSimpleStatus::create(position, client);
+    }
+    return new TWindowStatus(position, client, (u8 *)&status_window_settings);
+}
+
+TWindowStatus::TWindowStatus(const NJS_POINT2 *position, s32 client, u8 *descriptor)
+    : TWindowSimpleStatus(position, client, descriptor) {
+    m_name = TWindowStatus::class_name;
+}
+
+TWindowStatus::~TWindowStatus() {
+
+}
+
+void TWindowStatus::run_task() {
+    update_hp_tp_values();
+    update_lockon_window(this);
+    update_status_help_item(this);
+    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(29)));
+    update_window();
+    update_fade();
+    update_window_entry_list(&entry_list);
+}
+
+#pragma push
+#pragma fp_contract on
+void TWindowStatus::render() {
+    TWindowLayoutNumber *entry = static_cast<TWindowLayoutNumber *>(get_array_entry(14));
+    WindowDrawContext *ctx;
+    entry->calc_size();
+    entry->x = FUSED_MUL_ADD(0.5f, entry->width, 68.0f);
+    ctx = draw_default_entry();
+    draw_background(ctx);
+    draw_visible_window_entries(this, &entry_list, ctx);
+}
+#pragma pop
+
+void TWindowStatus::draw_background(WindowDrawContext *context) {
+    static const NJS_POINT2 pos = {44.0f, 30.5f};
+    TexturedQuad q;
+    f32 w;
+    f32 s;
+
+    {
+        TWindowLayoutNumber *charge = static_cast<TWindowLayoutNumber *>(get_array_entry(14));
+        draw_photon_blast_gauge_ring(this, context, &pos, charge->value, 26.0f);
+    }
+    begin_screen_draw(1);
+    set_texture_list(hud_texlist);
+    set_draw_texture_and_color(11, context->color);
+    { f32 r = get_transition_progress();
+    s = -1.0f / (0.0598f + this->draw_depth);
+    q.x0 = -(69.0f * (w = 1.0f - r)); }
+    q.y0 = -(80.0f * w);
+    q.x1 = 69.0f + q.x0;
+    q.y1 = 80.0f + q.y0;
+    q.u0 = 0.4609375f;
+    q.v0 = 0.3125f;
+    q.u1 = 0.73046875f;
+    q.v1 = 0.625f;
+    draw_textured_quad_at_depth(&q.x0, s);
+    q.x0 = context->x;
+    q.y0 = context->y;
+    q.x1 = 228.0f + q.x0;
+    q.y1 = 76.0f + q.y0;
+    q.u0 = 0.0f;
+    q.v0 = 0.0f;
+    q.u1 = 0.890625f;
+    q.v1 = 0.296875f;
+    context->transform_quad(&q);
+    draw_textured_quad_at_depth(&q.x0, s);
+    end_screen_draw();
+    if (scanline_crosses_window(context, &context->inner_x, &context->inner_w)) {
+        begin_window_sweep_draw(11);
+        draw_window_sweep_strip(&q, context);
+        end_window_sweep_draw(11);
+    }
+}
 
 void TWindowStatus::update_hp_tp_values() {
     TObjPlayer *player;
@@ -95,88 +173,4 @@ void TWindowStatus::update_hp_tp_values() {
         charge = static_cast<TWindowLayoutCountingNumber *>(get_array_entry(14));
         charge->set_status_entry_target(player->get_photon_blast_charge());
     }
-}
-
-void TWindowStatus::draw_background(WindowDrawContext *context) {
-    static const NJS_POINT2 pos = {44.0f, 30.5f};
-    TexturedQuad q;
-    f32 w;
-    f32 s;
-
-    {
-        TWindowLayoutNumber *charge = static_cast<TWindowLayoutNumber *>(get_array_entry(14));
-        draw_photon_blast_gauge_ring(this, context, &pos, charge->value, 26.0f);
-    }
-    begin_screen_draw(1);
-    set_texture_list(hud_texlist);
-    set_draw_texture_and_color(11, context->color);
-    { f32 r = get_transition_progress();
-    s = -1.0f / (0.0598f + this->draw_depth);
-    q.x0 = -(69.0f * (w = 1.0f - r)); }
-    q.y0 = -(80.0f * w);
-    q.x1 = 69.0f + q.x0;
-    q.y1 = 80.0f + q.y0;
-    q.u0 = 0.4609375f;
-    q.v0 = 0.3125f;
-    q.u1 = 0.73046875f;
-    q.v1 = 0.625f;
-    draw_textured_quad_at_depth(&q.x0, s);
-    q.x0 = context->x;
-    q.y0 = context->y;
-    q.x1 = 228.0f + q.x0;
-    q.y1 = 76.0f + q.y0;
-    q.u0 = 0.0f;
-    q.v0 = 0.0f;
-    q.u1 = 0.890625f;
-    q.v1 = 0.296875f;
-    context->transform_quad(&q);
-    draw_textured_quad_at_depth(&q.x0, s);
-    end_screen_draw();
-    if (scanline_crosses_window(context, &context->inner_x, &context->inner_w)) {
-        begin_window_sweep_draw(11);
-        draw_window_sweep_strip(&q, context);
-        end_window_sweep_draw(11);
-    }
-}
-
-#pragma fp_contract on
-void TWindowStatus::render() {
-    TWindowLayoutNumber *entry = static_cast<TWindowLayoutNumber *>(get_array_entry(14));
-    WindowDrawContext *ctx;
-    entry->calc_size();
-    entry->x = FUSED_MUL_ADD(0.5f, entry->width, 68.0f);
-    ctx = draw_default_entry();
-    draw_background(ctx);
-    draw_visible_window_entries(this, &entry_list, ctx);
-}
-#pragma fp_contract reset
-
-void TWindowStatus::run_task() {
-    update_hp_tp_values();
-    update_lockon_window(this);
-    update_status_help_item(this);
-    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(29)));
-    update_window();
-    update_fade();
-    update_window_entry_list(&entry_list);
-}
-
-
-TWindowStatus::~TWindowStatus() {
-
-}
-
-
-
-TWindowStatus::TWindowStatus(const NJS_POINT2 *position, s32 client, u8 *descriptor)
-    : TWindowSimpleStatus(position, client, descriptor) {
-    m_name = TWindowStatus::class_name;
-}
-
-TWindowSimpleStatus *create_status_window(s32 client) {
-    const NJS_POINT2 *position = get_window_layout_position(28);
-    if (is_split_screen()) {
-        return TWindowSimpleStatus::create(position, client);
-    }
-    return new TWindowStatus(position, client, (u8 *)&status_window_settings);
 }

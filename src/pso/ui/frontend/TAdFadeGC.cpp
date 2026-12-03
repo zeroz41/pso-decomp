@@ -12,11 +12,103 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/player/PlayerSlots.h"
 
-
 f32 fade_line_depth;
 s8 fade_line_depth_ready;
 extern const char TAdFadeGC_class_name_string[] = "TAdFadeGC";
 const char *TAdFadeGC::name = TAdFadeGC_class_name_string;
+
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_dead_assignments off
+
+s32 TObjTradeCollision::is_player_outside_trade_radius(u32 client) {
+    f32 radius;
+    f32 radius_sq;
+    s32 player_floor;
+    TObjPlayer *player;
+    player = get_player_by_client_id(client);
+    if (player == 0) {
+        return 0;
+    }
+    if (get_main_phase() != MAIN_PHASE_ONLINE) {
+        return 0;
+    }
+    player_floor = player->get_floor();
+    if (player_floor != get_current_floor()) {
+        return 0;
+    }
+    radius = trade_radius;
+    radius_sq = radius * radius;
+    if (xz_distance_squared(&player->position, &position) < radius_sq) {
+        return 0;
+    }
+    return 1;
+}
+#pragma pop
+
+TAdFadeGC::TAdFadeGC(TObject *parent, s32 mode) : TObject(parent) {
+    m_name = TAdFadeGC::name;
+    elapsed_frames = -1;
+    wipe_width = 0.0f;
+    fade_mode = mode;
+    start_fade(fade_mode);
+}
+
+TAdFadeGC::~TAdFadeGC() {}
+
+void TAdFadeGC::start_fade(s32 mode) {
+    switch (mode) {
+    case 0:
+        break;
+    case 1:
+        opacity = 0.0f;
+        fade_color = 0;
+        opacity_step = 0.025f;
+        break;
+    case 2:
+        opacity = 1.0f;
+        fade_color = 0;
+        opacity_step = -0.06666667f;
+        break;
+    }
+}
+
+void TAdFadeGC::run_task() {
+    f32 new_opacity;
+    if (all_parents_unqueued_for_destruction()) {
+        elapsed_frames = (elapsed_frames + 1);
+        switch (fade_mode) {
+        case 0:
+            wipe_width += 60.0f;
+            wipe_width = (wipe_width > 640.0f) ? 640.0f : wipe_width;
+            return;
+        case 1: {
+            opacity = (f32) (opacity + opacity_step);
+            if (opacity > 1.0f) {
+                opacity = 1.0f;
+                queue_destruction();
+                return;
+            }
+            fade_color = (s32) (((s32) (255.0f * (opacity)) << 24) | 0xFF0000 | 0xFFFF);
+            return;
+        }
+        case 2: {
+            opacity = (f32) (opacity + opacity_step);
+            new_opacity = opacity;
+            if (new_opacity < 0.0f) {
+                opacity = 0.0f;
+                queue_destruction();
+                return;
+            }
+            fade_color = (s32) ((s32) (255.0f * new_opacity) << 24);
+            break;
+        }
+        }
+    }
+}
+
+void TAdFadeGC::render() { if (all_parents_unqueued_for_destruction()) { draw_fade(); } }
 
 void TAdFadeGC::draw_fade() {
     ColorLineVertex pos[4];
@@ -81,94 +173,3 @@ void TAdFadeGC::draw_fade() {
         break;
     }
 }
-
-void TAdFadeGC::render() { if (all_parents_unqueued_for_destruction()) { draw_fade(); } }
-
-void TAdFadeGC::run_task() {
-    f32 new_opacity;
-    if (all_parents_unqueued_for_destruction()) {
-        elapsed_frames = (elapsed_frames + 1);
-        switch (fade_mode) {
-        case 0:
-            wipe_width += 60.0f;
-            wipe_width = (wipe_width > 640.0f) ? 640.0f : wipe_width;
-            return;
-        case 1: {
-            opacity = (f32) (opacity + opacity_step);
-            if (opacity > 1.0f) {
-                opacity = 1.0f;
-                queue_destruction();
-                return;
-            }
-            fade_color = (s32) (((s32) (255.0f * (opacity)) << 24) | 0xFF0000 | 0xFFFF);
-            return;
-        }
-        case 2: {
-            opacity = (f32) (opacity + opacity_step);
-            new_opacity = opacity;
-            if (new_opacity < 0.0f) {
-                opacity = 0.0f;
-                queue_destruction();
-                return;
-            }
-            fade_color = (s32) ((s32) (255.0f * new_opacity) << 24);
-            break;
-        }
-        }
-    }
-}
-
-void TAdFadeGC::start_fade(s32 mode) {
-    switch (mode) {
-    case 0:
-        break;
-    case 1:
-        opacity = 0.0f;
-        fade_color = 0;
-        opacity_step = 0.025f;
-        break;
-    case 2:
-        opacity = 1.0f;
-        fade_color = 0;
-        opacity_step = -0.06666667f;
-        break;
-    }
-}
-
-TAdFadeGC::~TAdFadeGC() {}
-TAdFadeGC::TAdFadeGC(TObject *parent, s32 mode) : TObject(parent) {
-    m_name = TAdFadeGC::name;
-    elapsed_frames = -1;
-    wipe_width = 0.0f;
-    fade_mode = mode;
-    start_fade(fade_mode);
-}
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-s32 TObjTradeCollision::is_player_outside_trade_radius(u32 client) {
-    f32 radius;
-    f32 radius_sq;
-    s32 player_floor;
-    TObjPlayer *player;
-    player = get_player_by_client_id(client);
-    if (player == 0) {
-        return 0;
-    }
-    if (get_main_phase() != MAIN_PHASE_ONLINE) {
-        return 0;
-    }
-    player_floor = player->get_floor();
-    if (player_floor != get_current_floor()) {
-        return 0;
-    }
-    radius = trade_radius;
-    radius_sq = radius * radius;
-    if (xz_distance_squared(&player->position, &position) < radius_sq) {
-        return 0;
-    }
-    return 1;
-}
-#pragma pop

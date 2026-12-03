@@ -92,161 +92,61 @@ s32 keyboard_key_state;
 s32 keyboard_active_flag;
 s32 keyboard_input_flag;
 
-void poll_input_devices_frame(void) {
-    read_pads();
-    hardware_keyboard_state.disable_disconnected_ports();
-    flush_input();
-    update_pad_rumble();
-    reset_state_byte();
-}
+MainPhaseEntry main_phase_table[] = {
+    { NULL, NULL, NULL },
+    { TLogo::init_logo_scene, TLogo::run_frame, TLogo::exit_logo_scene },
+    { TAdMultiChgGameModeGC::init_title_phase, run_game_mode_select_frame, release_scene_resources },
+    { init_movie_phase, update_movie_phase, exit_movie_phase },
+    { TAdMultiChgGameModeGC::init_dialing_select_phase, run_game_mode_select_frame, release_scene_resources },
+    { init_char_create_scene, run_main_frame, exit_char_create_scene },
+    { TAdMultiChgGameModeGC::init_story_select_phase, run_game_mode_select_frame, release_scene_resources },
+    { TAdMultiChgGameModeGC::init_multi_save_phase, run_game_mode_select_frame, release_scene_resources },
+    { start_ending_sequence, update_ending_sequence, exit_ending_sequence },
+    { TAdMultiChgGameModeGC::init_time_set_phase, run_game_mode_select_frame, release_scene_resources },
+    { TAdMultiChgGameModeGC::init_trial_agreement_phase, run_game_mode_select_frame, release_scene_resources },
+    { TAdMultiChgGameModeGC::init_enter_password_phase, run_game_mode_select_frame, release_scene_resources },
+    { TEnding::start_secret_ending_scene, run_game_frame, release_ending_scene },
+    { TAdMultiChgGameModeGC::init_level_select_phase, run_game_mode_select_frame, release_scene_resources },
+    { init_offline_game_scene, dispatch_offline_main_frame, teardown_scene },
+    { run_online_lobby_scene, update_camera_state, cleanup_online_lobby_scene },
+    { TEnding::start_ending_scene, run_game_frame, release_ending_scene },
+    { NULL, NULL, NULL },
+    { init_single_player_char_select_scene, run_single_player_char_select_frame, release_single_ply_chr_select_scene },
+    { TAdTrialModemChkGC::init_modem_check_phase, TAdTrialModemChkGC::check_modem_result, TAdTrialModemChkGC::exit_modem_check_phase },
+    { NULL, NULL, NULL },
+    { TItemReverseTech::init_scene, TItemReverseTech::run_frame, TItemReverseTech::run_cleanup_callbacks },
+};
 
-void run_tasks() {
-    clear_shadow_pass_request();
-    update_global_sound_frame();
-    if (sound_requests_enabled != 0) {
-        update_music_sequencer();
+void main(void) {
+    MainPhaseCallback fn;
+    MainPhaseCallback update;
+
+    init_game_systems();
+    while (main_phase_state.cur != MAIN_PHASE_RESET) {
+        main_phase_state.result = 0;
+        fn = main_phase_table[main_phase_state.cur].init;
+        if (fn != NULL) {
+            fn();
+        }
+        update = main_phase_table[main_phase_state.cur].update;
+        while (main_phase_state.result == 0 && update != NULL) {
+            update();
+            actor_frame_tick++;
+        }
+        fn = main_phase_table[main_phase_state.cur].exit;
+        if (fn != NULL) {
+            fn();
+        }
+        switch (main_phase_state.result) {
+        case 1:
+        case 2:
+        case 3:
+            main_phase_state.prev = main_phase_state.cur;
+            main_phase_state.cur = main_phase_state.next;
+            break;
+        }
     }
-    keyboard_task_object.run_tasks();
-}
-
-void forward_clear_split_screen_fog(void) {
-    TFogCtrl::clear_split_screen_fog();
-}
-
-void run_end_of_render_tasks(void) {
-    end_of_render_root.run_tasks();
-}
-
-void TKeyBoardControl::update() {
-}
-
-int get_video_standard() {
-    return 0;
-}
-
-void shutdown_and_reset_system(void) {
-    free_player_data_load_buffer();
-    system_shutdown_stub();
-    init_depth_alpha_state();
-    release_blob_shadow_texture();
-    free_banner_buffers();
-    free_system();
-    reset_emitter_table();
-    free_effect_resources();
-    free_menu_font();
-    free_ply_level_tbl();
-    free_item_drop_memory_pool();
-    snapshot_shutdown_stub();
-    reset_aram_state();
-    destroy_game_heap();
-    reset_sound_control_state();
-    shutdown_buffers();
-    TAdSinglePlyChrSelectGC::release_all();
-    free_info_icon_texture();
-    reset_display_copy_filter();
-    network_shutdown_stub();
-    xfree(texture_state_buffer);
-    xfree(texture_surface_buffer);
-    xfree(resource_decompress_buffer);
-    xfree(motion_blend_buffer);
-    xfree(anim_model_matrix_array);
-    xfree(player_matrix_stack_buffer);
-    VISetBlack(TRUE);
-    VIFlush();
-    VIWaitForRetrace();
-    OSResetSystem(OS_RESET_HOTRESET, 0, TRUE);
-}
-
-s32 get_previous_main_phase(void) {
-    return main_phase_state.prev;
-}
-
-s32 get_main_phase(void) {
-    return main_phase_state.cur;
-}
-
-void set_fallback_main_phase(s32 phase) {
-    main_phase_state.fallback = phase;
-}
-
-void set_queued_main_phase(s32 phase) {
-    main_phase_state.queued_main_phase = phase;
-}
-
-s32 switch_to_fallback_main_phase(void) {
-    main_phase_state.result = 3;
-    return main_phase_state.next = main_phase_state.fallback;
-}
-
-s32 get_input() {
-    return keyboard_input_flag;
-}
-
-void set_keyboard_input_flag(void) {
-    keyboard_input_flag = 1;
-}
-
-void clear_keyboard_input_flag(void) {
-    keyboard_input_flag = 0;
-}
-
-BOOL is_keyboard_active(void) {
-    return keyboard_active_flag ? TRUE : FALSE;
-}
-
-void activate_keyboard(void) {
-    keyboard_active_flag = 1;
-}
-
-void deactivate_keyboard(void) {
-    keyboard_active_flag = 0;
-}
-
-s32 get_key_state() {
-    return keyboard_key_state;
-}
-
-void mark_area_change_pending(void) {
-    keyboard_key_state = 1;
-}
-
-void clear_keyboard_key_state(void) {
-    keyboard_key_state = 0;
-}
-
-s32 request_queued_main_phase(void) {
-    main_phase_state.result = 2;
-    return main_phase_state.next = main_phase_state.queued_main_phase;
-}
-
-void request_main_phase(s32 phase) {
-    main_phase_state.next = phase;
-    main_phase_state.result = 1;
-}
-
-void reset_main_phase_state(void) {
-    main_phase_state.cur = MAIN_PHASE_LOGO;
-    main_phase_state.queued_main_phase = MAIN_PHASE_LOGO;
-    main_phase_state.fallback = MAIN_PHASE_LOGO;
-    main_phase_state.prev = MAIN_PHASE_LOGO;
-}
-
-void init_gx_lighting_defaults(void) {
-    GXColor ambient = {0x20, 0x20, 0x20, 0xFF};
-    GXColor material = {0xFF, 0xFF, 0xFF, 0xFF};
-    GXColor light = {0xFF, 0xFF, 0xFF, 0xFF};
-    GXColor clear = {0x00, 0x00, 0x00, 0x00};
-
-    GXSetCopyClear(clear, 0xFFFFFF);
-    GXInitLightPos(gx_default_light_obj, 0.0f, 10000.0f, 0.0f);
-    GXInitLightColor(gx_default_light_obj, light);
-    GXLoadLightObjImm(gx_default_light_obj, GX_LIGHT0);
-    GXSetChanAmbColor(GX_COLOR0, ambient);
-    GXSetChanAmbColor(GX_ALPHA0, light);
-    GXSetChanMatColor(GX_COLOR0A0, material);
-    GXCopyDisp(video_initial_display_framebuffer, GX_TRUE);
-    GXCopyDisp(video_initial_draw_framebuffer, GX_TRUE);
-    set_cull_none();
+    shutdown_and_reset_system();
 }
 
 void init_game_systems(void) {
@@ -340,59 +240,159 @@ void init_game_systems(void) {
     handle_flag2_request();
 }
 
-MainPhaseEntry main_phase_table[] = {
-    { NULL, NULL, NULL },
-    { TLogo::init_logo_scene, TLogo::run_frame, TLogo::exit_logo_scene },
-    { TAdMultiChgGameModeGC::init_title_phase, run_game_mode_select_frame, release_scene_resources },
-    { init_movie_phase, update_movie_phase, exit_movie_phase },
-    { TAdMultiChgGameModeGC::init_dialing_select_phase, run_game_mode_select_frame, release_scene_resources },
-    { init_char_create_scene, run_main_frame, exit_char_create_scene },
-    { TAdMultiChgGameModeGC::init_story_select_phase, run_game_mode_select_frame, release_scene_resources },
-    { TAdMultiChgGameModeGC::init_multi_save_phase, run_game_mode_select_frame, release_scene_resources },
-    { start_ending_sequence, update_ending_sequence, exit_ending_sequence },
-    { TAdMultiChgGameModeGC::init_time_set_phase, run_game_mode_select_frame, release_scene_resources },
-    { TAdMultiChgGameModeGC::init_trial_agreement_phase, run_game_mode_select_frame, release_scene_resources },
-    { TAdMultiChgGameModeGC::init_enter_password_phase, run_game_mode_select_frame, release_scene_resources },
-    { TEnding::start_secret_ending_scene, run_game_frame, release_ending_scene },
-    { TAdMultiChgGameModeGC::init_level_select_phase, run_game_mode_select_frame, release_scene_resources },
-    { init_offline_game_scene, dispatch_offline_main_frame, teardown_scene },
-    { run_online_lobby_scene, update_camera_state, cleanup_online_lobby_scene },
-    { TEnding::start_ending_scene, run_game_frame, release_ending_scene },
-    { NULL, NULL, NULL },
-    { init_single_player_char_select_scene, run_single_player_char_select_frame, release_single_ply_chr_select_scene },
-    { TAdTrialModemChkGC::init_modem_check_phase, TAdTrialModemChkGC::check_modem_result, TAdTrialModemChkGC::exit_modem_check_phase },
-    { NULL, NULL, NULL },
-    { TItemReverseTech::init_scene, TItemReverseTech::run_frame, TItemReverseTech::run_cleanup_callbacks },
-};
+void init_gx_lighting_defaults(void) {
+    GXColor ambient = {0x20, 0x20, 0x20, 0xFF};
+    GXColor material = {0xFF, 0xFF, 0xFF, 0xFF};
+    GXColor light = {0xFF, 0xFF, 0xFF, 0xFF};
+    GXColor clear = {0x00, 0x00, 0x00, 0x00};
 
-void main(void) {
-    MainPhaseCallback fn;
-    MainPhaseCallback update;
+    GXSetCopyClear(clear, 0xFFFFFF);
+    GXInitLightPos(gx_default_light_obj, 0.0f, 10000.0f, 0.0f);
+    GXInitLightColor(gx_default_light_obj, light);
+    GXLoadLightObjImm(gx_default_light_obj, GX_LIGHT0);
+    GXSetChanAmbColor(GX_COLOR0, ambient);
+    GXSetChanAmbColor(GX_ALPHA0, light);
+    GXSetChanMatColor(GX_COLOR0A0, material);
+    GXCopyDisp(video_initial_display_framebuffer, GX_TRUE);
+    GXCopyDisp(video_initial_draw_framebuffer, GX_TRUE);
+    set_cull_none();
+}
 
-    init_game_systems();
-    while (main_phase_state.cur != MAIN_PHASE_RESET) {
-        main_phase_state.result = 0;
-        fn = main_phase_table[main_phase_state.cur].init;
-        if (fn != NULL) {
-            fn();
-        }
-        update = main_phase_table[main_phase_state.cur].update;
-        while (main_phase_state.result == 0 && update != NULL) {
-            update();
-            actor_frame_tick++;
-        }
-        fn = main_phase_table[main_phase_state.cur].exit;
-        if (fn != NULL) {
-            fn();
-        }
-        switch (main_phase_state.result) {
-        case 1:
-        case 2:
-        case 3:
-            main_phase_state.prev = main_phase_state.cur;
-            main_phase_state.cur = main_phase_state.next;
-            break;
-        }
+void reset_main_phase_state(void) {
+    main_phase_state.cur = MAIN_PHASE_LOGO;
+    main_phase_state.queued_main_phase = MAIN_PHASE_LOGO;
+    main_phase_state.fallback = MAIN_PHASE_LOGO;
+    main_phase_state.prev = MAIN_PHASE_LOGO;
+}
+
+void request_main_phase(s32 phase) {
+    main_phase_state.next = phase;
+    main_phase_state.result = 1;
+}
+
+s32 request_queued_main_phase(void) {
+    main_phase_state.result = 2;
+    return main_phase_state.next = main_phase_state.queued_main_phase;
+}
+
+void clear_keyboard_key_state(void) {
+    keyboard_key_state = 0;
+}
+
+void mark_area_change_pending(void) {
+    keyboard_key_state = 1;
+}
+
+s32 get_key_state() {
+    return keyboard_key_state;
+}
+
+void deactivate_keyboard(void) {
+    keyboard_active_flag = 0;
+}
+
+void activate_keyboard(void) {
+    keyboard_active_flag = 1;
+}
+
+BOOL is_keyboard_active(void) {
+    return keyboard_active_flag ? TRUE : FALSE;
+}
+
+void clear_keyboard_input_flag(void) {
+    keyboard_input_flag = 0;
+}
+
+void set_keyboard_input_flag(void) {
+    keyboard_input_flag = 1;
+}
+
+s32 get_input() {
+    return keyboard_input_flag;
+}
+
+s32 switch_to_fallback_main_phase(void) {
+    main_phase_state.result = 3;
+    return main_phase_state.next = main_phase_state.fallback;
+}
+
+void set_queued_main_phase(s32 phase) {
+    main_phase_state.queued_main_phase = phase;
+}
+
+void set_fallback_main_phase(s32 phase) {
+    main_phase_state.fallback = phase;
+}
+
+s32 get_main_phase(void) {
+    return main_phase_state.cur;
+}
+
+s32 get_previous_main_phase(void) {
+    return main_phase_state.prev;
+}
+
+void shutdown_and_reset_system(void) {
+    free_player_data_load_buffer();
+    system_shutdown_stub();
+    init_depth_alpha_state();
+    release_blob_shadow_texture();
+    free_banner_buffers();
+    free_system();
+    reset_emitter_table();
+    free_effect_resources();
+    free_menu_font();
+    free_ply_level_tbl();
+    free_item_drop_memory_pool();
+    snapshot_shutdown_stub();
+    reset_aram_state();
+    destroy_game_heap();
+    reset_sound_control_state();
+    shutdown_buffers();
+    TAdSinglePlyChrSelectGC::release_all();
+    free_info_icon_texture();
+    reset_display_copy_filter();
+    network_shutdown_stub();
+    xfree(texture_state_buffer);
+    xfree(texture_surface_buffer);
+    xfree(resource_decompress_buffer);
+    xfree(motion_blend_buffer);
+    xfree(anim_model_matrix_array);
+    xfree(player_matrix_stack_buffer);
+    VISetBlack(TRUE);
+    VIFlush();
+    VIWaitForRetrace();
+    OSResetSystem(OS_RESET_HOTRESET, 0, TRUE);
+}
+
+int get_video_standard() {
+    return 0;
+}
+
+void TKeyBoardControl::update() {
+}
+
+void run_end_of_render_tasks(void) {
+    end_of_render_root.run_tasks();
+}
+
+void forward_clear_split_screen_fog(void) {
+    TFogCtrl::clear_split_screen_fog();
+}
+
+void run_tasks() {
+    clear_shadow_pass_request();
+    update_global_sound_frame();
+    if (sound_requests_enabled != 0) {
+        update_music_sequencer();
     }
-    shutdown_and_reset_system();
+    keyboard_task_object.run_tasks();
+}
+
+void poll_input_devices_frame(void) {
+    read_pads();
+    hardware_keyboard_state.disable_disconnected_ports();
+    flush_input();
+    update_pad_rumble();
+    reset_state_byte();
 }

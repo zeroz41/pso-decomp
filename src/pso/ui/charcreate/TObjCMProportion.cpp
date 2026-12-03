@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/ui/charcreate/TChCrEffCtrlPl.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"

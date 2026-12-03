@@ -21,42 +21,29 @@ __declspec(section ".data") f32 dead_list_window_position[2] = {210.0f, 100.0f};
 extern const char dead_list_text_prefix[] = "\tC8";
 extern const char dead_list_name_separator[] = "\n";
 
-void TObjDeadListWin::build_dead_list_window() {
-    char text[68];
-    s32 i;
-    m_window_handle = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(60)), (const f32 *)dead_list_window_position, 1);
-    if (m_window_handle != NULL) {
-        text[0] = 0;
-        strcat(text, dead_list_text_prefix);
-        i = 0;
-        do {
-            if (m_names[i].text[0] != 0) {
-                strcat(text, m_names[i].text);
-                if (i != ARRAY_COUNT(m_names) - 1) strcat(text, dead_list_name_separator);
-            }
-            i += 1;
-        } while (i < ARRAY_COUNT(m_names));
-        m_window_handle->append_line(text, (int)2);
-    }
+TObjDeadListWin* TObjDeadListWin::create(TObject* parent) {
+    return new TObjDeadListWin(parent);
 }
 
-void TObjDeadListWin::update_countdown() {
-    s32 countdown;
-    TObjPlayer *player;
-    player = get_player_by_client_id(local_client_id);
-    if ((player == NULL) || player->test_actor_flags(0x02000000)) {
+TObjDeadListWin::TObjDeadListWin(TObject* parent) : TObject(parent) {
+    s32 i;
+    m_name = class_name;
+    m_window_handle = NULL;
+    m_countdown = 300;
+    for (i = 0; i < ARRAY_COUNT(m_names); i++) m_names[i].text[0] = 0;
+    m_phase = 0;
+}
+
+TObjDeadListWin::~TObjDeadListWin() {}
+
+void TObjDeadListWin::run_task() {
+    if (get_player_by_client_id(local_client_id) == NULL) {
         queue_destruction();
         return;
     }
-    if (!player->check_player_flag1() && (m_countdown > 90)) m_countdown = 90;
-    countdown = m_countdown - 1;
-    m_countdown = countdown;
-    if (countdown < 0) {
-        if (m_window_handle != NULL) {
-            m_window_handle->close();
-            m_window_handle = NULL;
-        }
-        queue_destruction();
+    switch (m_phase) {
+    case 0: refresh_names(); return;
+    case 1: update_countdown(); return;
     }
 }
 
@@ -80,28 +67,41 @@ void TObjDeadListWin::refresh_names() {
     }
 }
 
-void TObjDeadListWin::run_task() {
-    if (get_player_by_client_id(local_client_id) == NULL) {
+void TObjDeadListWin::update_countdown() {
+    s32 countdown;
+    TObjPlayer *player;
+    player = get_player_by_client_id(local_client_id);
+    if ((player == NULL) || player->test_actor_flags(0x02000000)) {
         queue_destruction();
         return;
     }
-    switch (m_phase) {
-    case 0: refresh_names(); return;
-    case 1: update_countdown(); return;
+    if (!player->check_player_flag1() && (m_countdown > 90)) m_countdown = 90;
+    countdown = m_countdown - 1;
+    m_countdown = countdown;
+    if (countdown < 0) {
+        if (m_window_handle != NULL) {
+            m_window_handle->close();
+            m_window_handle = NULL;
+        }
+        queue_destruction();
     }
 }
 
-TObjDeadListWin::~TObjDeadListWin() {}
-
-TObjDeadListWin::TObjDeadListWin(TObject* parent) : TObject(parent) {
+void TObjDeadListWin::build_dead_list_window() {
+    char text[68];
     s32 i;
-    m_name = class_name;
-    m_window_handle = NULL;
-    m_countdown = 300;
-    for (i = 0; i < ARRAY_COUNT(m_names); i++) m_names[i].text[0] = 0;
-    m_phase = 0;
-}
-
-TObjDeadListWin* TObjDeadListWin::create(TObject* parent) {
-    return new TObjDeadListWin(parent);
+    m_window_handle = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(60)), (const f32 *)dead_list_window_position, 1);
+    if (m_window_handle != NULL) {
+        text[0] = 0;
+        strcat(text, dead_list_text_prefix);
+        i = 0;
+        do {
+            if (m_names[i].text[0] != 0) {
+                strcat(text, m_names[i].text);
+                if (i != ARRAY_COUNT(m_names) - 1) strcat(text, dead_list_name_separator);
+            }
+            i += 1;
+        } while (i < ARRAY_COUNT(m_names));
+        m_window_handle->append_line(text, (int)2);
+    }
 }

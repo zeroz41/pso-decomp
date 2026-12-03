@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "types.h"
 #include "pso/ui/frontend/TAdPlyPltAnimCtrlGC.h"
 #include "pso/ui/frontend/TAdPlyPltAnimGC.h"
@@ -118,6 +116,7 @@ void reset_plate_animations(TAdPlyPltAnimCtrlGC *ctrl) {
         i += 1;
     } while (i < 5);
 }
+
 s32 TAdPlyPltAnimCtrlGC::is_plate_animation_running() {
     s32 r = 1;
     if ((s32)state == 7 || (s32)state == 0) {

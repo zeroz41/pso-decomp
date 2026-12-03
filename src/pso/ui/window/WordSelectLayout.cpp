@@ -80,19 +80,17 @@ extern const f32 scroll_bar_depth = 50040.0f;
 extern const f32 word_cursor_depth = 50037.0f;
 extern const f32 mode_window_depth = 50040.0f;
 
-
-void reset_window_vertices(WindowVertex *vertices, f32 depth, s32) {
-    s32 i;
-    for (i = 0; i < 8; i++) {
-        vertices->x = 0.0f;
-        vertices->y = 0.0f;
-        vertices->depth = depth;
-        vertices->u = 0.0f;
-        vertices->v = 0.0f;
-        vertices->color = -1;
-        vertices++;
-    }
+s32 TWindowDD_check_input_mask(void *input_context, s32 mask) {
+  return test_pressed_buttons_packed(&controller_input_state.controllers[0], mask) | test_controller_flag_4c_color(&controller_input_state.keyboard, mask);
 }
+
+#pragma push
+#pragma opt_dead_assignments off
+
+s32 TWindowDD::apply_both_choices(void *unused, s32 buttons) {
+  return test_buttons_press_or_repeat(&controller_input_state.controllers[0], buttons, 6, 1) | test_buttons_press_or_repeat(&controller_input_state.keyboard, buttons, 6, 1);
+}
+#pragma pop
 
 void fill_window_point_table(NJS_POINT2 *points, f32 x, f32 y, f32 width) {
     f32 inner_right_u;
@@ -129,13 +127,15 @@ void fill_window_point_table(NJS_POINT2 *points, f32 x, f32 y, f32 width) {
     points[7].y = bottom_v;
 }
 
-#pragma push
-#pragma opt_dead_assignments off
-s32 TWindowDD::apply_both_choices(void *unused, s32 buttons) {
-  return test_buttons_press_or_repeat(&controller_input_state.controllers[0], buttons, 6, 1) | test_buttons_press_or_repeat(&controller_input_state.keyboard, buttons, 6, 1);
-}
-#pragma pop
-
-s32 TWindowDD_check_input_mask(void *input_context, s32 mask) {
-  return test_pressed_buttons_packed(&controller_input_state.controllers[0], mask) | test_controller_flag_4c_color(&controller_input_state.keyboard, mask);
+void reset_window_vertices(WindowVertex *vertices, f32 depth, s32) {
+    s32 i;
+    for (i = 0; i < 8; i++) {
+        vertices->x = 0.0f;
+        vertices->y = 0.0f;
+        vertices->depth = depth;
+        vertices->u = 0.0f;
+        vertices->v = 0.0f;
+        vertices->color = -1;
+        vertices++;
+    }
 }

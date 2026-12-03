@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "types.h"
 #include "pso/ui/window/TWindowChallengeResult.h"
 #include "pso/ui/window/TWindowLayoutNumber.h"
@@ -14,11 +12,8 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "ArrayCount.h"
 
-#pragma push
 
 const char *TWindowChallengeResult::class_name = "TWindowChallengeResult";
-#pragma pop
-
 
 extern const char challenge_time_limit_text[];
 
@@ -37,11 +32,12 @@ ChallengeResultLayout challenge_result_window_layout = {
 WindowDescriptor challenge_result_window_descriptor = {
     {466.0f, 88.0f}, 50100.0f, &challenge_result_window_layout, 0x23,
 };
-#pragma push
 const char *challenge_result_labels[3] = {
     "Team Name : ", "Clear Time : ", "Death : ",
 };
-#pragma pop
+
+// The capped clear time.
+__declspec(section ".rodata") const char challenge_time_limit_text[] = "99:59:59";
 
 void measure_message_text_width_default(WindowTextEntry *entry) {
     entry->measure_text(1000000.0f);
@@ -103,6 +99,3 @@ void TWindowChallengeResult::render() {
     draw_window_frame(context);
     draw_visible_window_entries(this, &entry_list, context);
 }
-
-// The capped clear time, defined after its use so the constructor addresses it on its own.
-__declspec(section ".rodata") const char challenge_time_limit_text[] = "99:59:59";

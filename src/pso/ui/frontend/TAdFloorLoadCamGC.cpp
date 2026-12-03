@@ -12,14 +12,8 @@
 #include "pso/player/TObjPlayer.h"
 #include "AngleUnits.h"
 
-
 const char *floor_load_cam_class_name = "TAdFloorLoadCamGC";
 extern const f32 floor_load_cam_zero;
-
-s32 TChallenge4PResult::get_slot_index() { return slot_index; }
-void clear_player_hold_flag(TObjPlayer *player) { player->state_flags &= ~0x40000000; }
-void set_player_hold_flag(TObjPlayer *player) { player->state_flags |= 0x40000000; }
-void TAdFloorLoadCamGC::render() {  }
 
 extern const f32 floor_load_cam_angle_units_per_degree = DEGREES_TO_ANGLE;
 extern const f32 floor_load_cam_stick_scale = -0.1f;
@@ -28,6 +22,21 @@ extern const f32 floor_load_cam_radius = 100.0f;
 extern const f32 floor_load_cam_zero = 0.0f;
 extern const f32 floor_load_cam_target_radius = 99.3f;
 extern const f32 floor_load_cam_tilt_scale = 0.4f;
+
+TAdFloorLoadCamGC::TAdFloorLoadCamGC(TObject *parent, s32 mode) : TObject(parent) {
+    m_name = floor_load_cam_class_name;
+    this->ticks = 0;
+    this->angle = 0;
+    this->up.x = (*(const f32 *)&floor_load_cam_zero);
+    this->up.y = (*(const f32 *)&floor_load_cam_zero);
+    this->up.z = (*(const f32 *)&floor_load_cam_zero);
+    this->mode = mode;
+    TAdMultiChgGameModeGC::set_default_camera();
+}
+
+TAdFloorLoadCamGC::~TAdFloorLoadCamGC() {
+    TCameraCtrl::reset_up_vector();
+}
 void TAdFloorLoadCamGC::run_task() {
     Vec up;
     f32 x;
@@ -77,17 +86,8 @@ void TAdFloorLoadCamGC::run_task() {
     TCameraCtrl::copy_vec_to_default(&up);
     set_active_camera_pose(&this->pos, &this->target);
 }
+void TAdFloorLoadCamGC::render() {  }
+void set_player_hold_flag(TObjPlayer *player) { player->state_flags |= 0x40000000; }
+void clear_player_hold_flag(TObjPlayer *player) { player->state_flags &= ~0x40000000; }
 
-TAdFloorLoadCamGC::~TAdFloorLoadCamGC() {
-    TCameraCtrl::reset_up_vector();
-}
-TAdFloorLoadCamGC::TAdFloorLoadCamGC(TObject *parent, s32 mode) : TObject(parent) {
-    m_name = floor_load_cam_class_name;
-    this->ticks = 0;
-    this->angle = 0;
-    this->up.x = (*(const f32 *)&floor_load_cam_zero);
-    this->up.y = (*(const f32 *)&floor_load_cam_zero);
-    this->up.z = (*(const f32 *)&floor_load_cam_zero);
-    this->mode = mode;
-    TAdMultiChgGameModeGC::set_default_camera();
-}
+s32 TChallenge4PResult::get_slot_index() { return slot_index; }

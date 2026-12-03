@@ -7,6 +7,7 @@
 #include "pso/ui/charcreate/CharCreateScene.h"
 
 u8 movie_reset_requested;
+void clear_movie_reset_requested() { movie_reset_requested = 0; }
 
 void init_char_create_scene() {
     set_copy_clear_color_argb(0, 0, 0xFF);
@@ -21,5 +22,3 @@ void init_char_create_scene() {
     init_creation_menu_scene();
     render_tick();
 }
-void clear_movie_reset_requested() { movie_reset_requested = 0; }
-

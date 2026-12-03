@@ -14,18 +14,6 @@
 // The symbol chat preset selection: its vtable follows a 4-byte pad after
 // TWindowChatSymbol's vtable (pad + 8-aligned start = new TU).
 
-void TSymbolChatMenu::render() {  }
-
-void TSymbolChatMenu::run_task() {
-    chat_symbol->set_from_key(preset_list->get_selected_value());
-}
-
-TSymbolChatMenu::~TSymbolChatMenu() {
-    if (chat_symbol != NULL) { chat_symbol->close(); chat_symbol = NULL; }
-    if (preset_list != NULL) { preset_list->close(); preset_list = NULL; }
-}
-
-
 TSymbolChatMenu::TSymbolChatMenu(TObject *parent) : TObject(parent) {
     // preset_list_pos: where the list of the 12 symbol chat presets opens.
     static const NJS_POINT2 preset_list_pos = {30.0f, 314.0f};
@@ -51,3 +39,14 @@ TSymbolChatMenu::TSymbolChatMenu(TObject *parent) : TObject(parent) {
     preset_list->align_menu_entry_positions();
     chat_symbol = new TWindowChatSymbol(&symbol_chat_menu_position, &symbol_chat_menu_size);
 }
+
+TSymbolChatMenu::~TSymbolChatMenu() {
+    if (chat_symbol != NULL) { chat_symbol->close(); chat_symbol = NULL; }
+    if (preset_list != NULL) { preset_list->close(); preset_list = NULL; }
+}
+
+void TSymbolChatMenu::run_task() {
+    chat_symbol->set_from_key(preset_list->get_selected_value());
+}
+
+void TSymbolChatMenu::render() {  }

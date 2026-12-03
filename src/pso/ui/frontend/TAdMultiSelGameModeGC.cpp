@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/ui/frontend/TAdTitleTexGC.h"
 #include "pso/map/Episode.h"
 #include "pso/ui/frontend/TAdTitleGC.h"

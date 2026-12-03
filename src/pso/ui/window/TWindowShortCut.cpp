@@ -27,7 +27,6 @@
 
 const char *TWindowShortCut::class_name = "TWindowShortCut";
 
-
 ShortCutWindowLayout window_short_cut_layout_entries = {
     11, 1,
     {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
@@ -46,12 +45,46 @@ WindowDescriptor window_short_cut_layout = {
     {405.0f, 188.0f}, 50100.0f, &window_short_cut_layout_entries, 0x63,
 };
 
-
 // Icon sprite of each shortcut kind, indexed by kind - 1: text, word select, symbol chat.
 static const u8 shortcut_kind_sprites[] = {0x12, 0x10, 0x11};
 
+TWindowShortCut::TWindowShortCut(const NJS_POINT2 *position, s32 index, s32 *chat_shortcut) : TWindowBase((u8 *)&window_short_cut_layout, (s16)4, (u8 *)position) {
+    WindowHeading *heading;
+    m_name = TWindowShortCut::class_name;
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(53), this->client_index);
+    this->heading = heading;
+    this->preview_window = NULL;
+    this->symbol_preview = NULL;
+    this->shortcut_index = index;
+    this->shortcut = chat_shortcut;
+    this->show_shortcut(index, chat_shortcut);
+}
+
+TWindowShortCut::~TWindowShortCut() {
+    if (this->symbol_preview != NULL) {
+        this->symbol_preview->close();
+        this->symbol_preview = NULL;
+    }
+    if (this->preview_window != NULL) {
+        this->preview_window->close();
+        this->preview_window = NULL;
+    }
+    delete this->heading;
+}
+
+void TWindowShortCut::run_task() { this->heading->update(); update_window(); update_fade(); update_window_entry_list(&entry_list); }
+
+void TWindowShortCut::render() {
+    WindowDrawContext *ctx;
+    ctx = draw_default_entry();
+    draw_window_frame(ctx);
+    draw_visible_window_entries(this, &this->entry_list, ctx);
+    this->heading->render(ctx);
+}
+
 #pragma push
 #pragma opt_propagation off
+
 void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     u8 icon;
     u8 icon_detail;
@@ -144,37 +177,3 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     }
 }
 #pragma pop
-
-
-void TWindowShortCut::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
-    draw_window_frame(ctx);
-    draw_visible_window_entries(this, &this->entry_list, ctx);
-    this->heading->render(ctx);
-}
-
-void TWindowShortCut::run_task() { this->heading->update(); update_window(); update_fade(); update_window_entry_list(&entry_list); }
-
-TWindowShortCut::~TWindowShortCut() {
-    if (this->symbol_preview != NULL) {
-        this->symbol_preview->close();
-        this->symbol_preview = NULL;
-    }
-    if (this->preview_window != NULL) {
-        this->preview_window->close();
-        this->preview_window = NULL;
-    }
-    delete this->heading;
-}
-TWindowShortCut::TWindowShortCut(const NJS_POINT2 *position, s32 index, s32 *chat_shortcut) : TWindowBase((u8 *)&window_short_cut_layout, (s16)4, (u8 *)position) {
-    WindowHeading *heading;
-    m_name = TWindowShortCut::class_name;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(53), this->client_index);
-    this->heading = heading;
-    this->preview_window = NULL;
-    this->symbol_preview = NULL;
-    this->shortcut_index = index;
-    this->shortcut = chat_shortcut;
-    this->show_shortcut(index, chat_shortcut);
-}

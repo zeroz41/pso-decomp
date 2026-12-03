@@ -38,7 +38,6 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/quest/QuestActiveFlag.h"
 
-
 // Window sizes {width, height} of the quest download windows.
 static const NJS_POINT2 quest_info_window_size = {332.0f, 210.0f};
 static const NJS_POINT2 download_window_size = {332.0f, 80.0f};
@@ -48,104 +47,38 @@ const char *hunter_guild_seq_online_task_name = "THunterGuildSeqOnlineTask";
 const char *hunter_guild_seq_online_server_name = "THunterGuildSeqOnline_Server";
 const char *hunter_guild_seq_online_client_name = "THunterGuildSeqOnline_Client";
 
+void reset_globals(void) { online_quest_download_window = NULL; online_quest_info_window = NULL; online_quest_download_barrier_window = NULL; quest_download_active = 0; memset(&quest_list_online_dat_download_state, 0, sizeof(OnlineQuestDownloadState)); memset(&quest_list_online_bin_download_state, 0, sizeof(OnlineQuestDownloadState)); online_quest_bin_download_complete = 0; online_quest_dat_download_complete = 0; quest_download_received_bytes = 0; quest_download_graph_current_bytes = 0; }
 
-void THunterGuildSeqOnlineTask::run_task() {
-    ControllerInputContext *p;
-    if (online_quest_info_window != NULL) {
-        p = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(p, 4) ||
-            test_pressed_buttons_packed(p, 2)) {
-            online_quest_info_window->close();
-            online_quest_info_window = NULL;
-            TWindowCtrl::unsuppress_slot(local_client_id);
-        }
+void init_quest_list_online_buffers() {
+    quest_list_online_quest_list_buffer = (OnlineQuestMenu *)alloc(sizeof(OnlineQuestMenu));
+    quest_list_online_selected_quest_info = (OnlineQuestInfo *)alloc(sizeof(OnlineQuestInfo));
+    online_quest_download_window = NULL;
+    online_quest_info_window = NULL;
+    online_quest_download_barrier_window = NULL;
+    quest_download_active = 0;
+    memset(&quest_list_online_dat_download_state, 0, sizeof(OnlineQuestDownloadState));
+    memset(&quest_list_online_bin_download_state, 0, sizeof(OnlineQuestDownloadState));
+    online_quest_bin_download_complete = 0;
+    online_quest_dat_download_complete = 0;
+    quest_list_online_instance = 0;
+}
+
+void release_resources() {
+    if (quest_list_online_bin_download_state.buffer != NULL) {
+        delete[] quest_list_online_bin_download_state.buffer;
+        quest_list_online_bin_download_state.buffer = NULL;
     }
-}
-
-THunterGuildSeqOnlineTask::~THunterGuildSeqOnlineTask() {}
-
-
-THunterGuildSeqOnlineTask::THunterGuildSeqOnlineTask(TObject *parent) : TObject(parent) {
-    m_name = hunter_guild_seq_online_task_name;
-}
-
-void handle_6x73_exit_quest(void) {
-    new TScreenFadeOut(tl_00, reset_random_enemies_mode);
-}
-
-void close_windows_and_reset() {
-    OnlineQuestDownloadState *q;
-    if (get_input() == 0) {
-        TLobby::clear_counter();
-        evt2_random_enemies_mode = 0;
-        clear_keyboard_input_flag();
-        q = &quest_list_online_bin_download_state;
-        if (q->buffer != NULL) {
-            delete[] q->buffer;
-            q->buffer = NULL;
-        }
-        q = &quest_list_online_dat_download_state;
-        if (q->buffer != NULL) {
-            delete[] q->buffer;
-            q->buffer = NULL;
-        }
-        if (online_quest_download_window != NULL) {
-            online_quest_download_window->close();
-            online_quest_download_window = NULL;
-        }
-        if (online_quest_info_window != NULL) {
-            online_quest_info_window->close();
-            online_quest_info_window = NULL;
-        }
-        if (online_quest_download_barrier_window != NULL) {
-            online_quest_download_barrier_window->close();
-            online_quest_download_barrier_window = NULL;
-        }
-        online_quest_bin_download_complete = 0;
-        online_quest_dat_download_complete = 0;
-        set_quest_list_online_state(11);
-        TQuestListOnline::ensure_online_quests_loaded();
-        main_task.resume_layers();
-        TQuestVmDownLoadServer::reset_download();
+    if (quest_list_online_dat_download_state.buffer != NULL) {
+        delete[] quest_list_online_dat_download_state.buffer;
+        quest_list_online_dat_download_state.buffer = NULL;
     }
-}
-void handle_quest_ready() {
-    s32 i;
-    TObjPlayer *p;
-    OnlineQuestDownloadState *q;
-    s32 r;
-    s32 m;
-    if (TQuestListOnline::init() != 0) {
-        q = &quest_list_online_bin_download_state;
-        TQuestListOnline::decompress_quest_buffer(q->buffer, q->size);
-        q = &quest_list_online_dat_download_state;
-        decompress_online_quest_dat(q->buffer, q->size);
-        set_enemy_mode_flag();
-        r = is_challenge_mode();
-        m = 2;
-        if (r != 0) {
-            m = 4;
-        }
-        evt2_random_enemies_mode = m;
-        set_keyboard_input_flag();
-        TWindowCtrl::unsuppress_slot(local_client_id);
-    } else {
-        TLobby::clear_counter();
-        evt2_random_enemies_mode = 0;
-        clear_keyboard_input_flag();
-        q = &quest_list_online_bin_download_state;
-        if (q->buffer != NULL) {
-            delete[] q->buffer;
-            q->buffer = NULL;
-        }
-        q = &quest_list_online_dat_download_state;
-        if (q->buffer != NULL) {
-            delete[] q->buffer;
-            q->buffer = NULL;
-        }
-        online_quest_bin_download_complete = 0;
-        online_quest_dat_download_complete = 0;
-        set_quest_list_online_state(11);
+    if (quest_list_online_selected_quest_info != NULL) {
+        safe_free(quest_list_online_selected_quest_info);
+        quest_list_online_selected_quest_info = NULL;
+    }
+    if (quest_list_online_quest_list_buffer != NULL) {
+        safe_free(quest_list_online_quest_list_buffer);
+        quest_list_online_quest_list_buffer = NULL;
     }
     if (online_quest_download_window != NULL) {
         online_quest_download_window->close();
@@ -159,54 +92,41 @@ void handle_quest_ready() {
         online_quest_download_barrier_window->close();
         online_quest_download_barrier_window = NULL;
     }
-    main_task.resume_layers();
     quest_download_active = 0;
-    for (i = 0; i < 4; i++) {
-        p = get_player_by_client_id(i);
-        if (p != NULL) {
-            p->clear_lobby_flag();
-            p->activate_body_collision();
-        }
-    }
-    TWindowCtrl::unsuppress_slot(local_client_id);
+    memset(&quest_list_online_dat_download_state, 0, sizeof(OnlineQuestDownloadState));
+    memset(&quest_list_online_bin_download_state, 0, sizeof(OnlineQuestDownloadState));
+    online_quest_bin_download_complete = 0;
+    online_quest_dat_download_complete = 0;
+    quest_list_online_instance = 0;
 }
-void handle_quest_download_chunk(TRecvDownload &download) {
-    TRecvDownload *p = &download;
-    int *flag;
-    u8 *buf;
-    if (p != NULL) {
-        if (strncmp(quest_list_online_dat_download_state.name, p->filename, sizeof(p->filename)) == 0) {
-            flag = &online_quest_dat_download_complete;
-            buf = quest_list_online_dat_download_state.buffer;
-        } else if (strncmp(quest_list_online_bin_download_state.name, p->filename, sizeof(p->filename)) == 0) {
-            flag = &online_quest_bin_download_complete;
-            buf = quest_list_online_bin_download_state.buffer;
-        } else {
-            return;
-        }
-        if (buf != NULL) {
-            memcpy(buf + (p->header.flags << 10), p->data, p->data_size);
-            quest_download_graph_current_bytes += p->data_size;
-            TDLGraph::update_graph(quest_download_graph_current_bytes, quest_download_received_bytes);
-            if (p->data_size < 1024) {
-                *flag = 1;
-            }
-        } else {
-            return;
-        }
-    }
-    if (online_quest_bin_download_complete != 0 && online_quest_dat_download_complete != 0) {
-        if (online_quest_download_barrier_window == NULL) {
-            NJS_POINT2 pos = download_barrier_window_size;
-            online_quest_download_barrier_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(190), &pos);
-            online_quest_download_barrier_window->append_line((get_message_text(97)), (int)1);
-            online_quest_download_barrier_window->set_depth(36000.0f);
-            online_quest_download_barrier_window->complete_reveal();
-        }
-        TLobby::protocol_instance->send_quest_barrier();
+
+void copy_quest_list_data(OnlineQuestMenu &menu) {
+    if (quest_list_online_quest_list_buffer != NULL) {
+        memcpy(quest_list_online_quest_list_buffer, &menu, sizeof(OnlineQuestMenu));
+        set_quest_list_online_state(1);
     }
 }
 
+void receive_quest_info(OnlineQuestInfo &info) {
+    if (quest_list_online_selected_quest_info != NULL) {
+        memcpy(quest_list_online_selected_quest_info, &info, sizeof(OnlineQuestInfo));
+        set_quest_list_online_state(2);
+        if (is_near_designated_player()) {
+            TWindowCtrl::suppress_slot(local_client_id);
+            if (online_quest_info_window != NULL) {
+                online_quest_info_window->close();
+                online_quest_info_window = NULL;
+            }
+            NJS_POINT2 p = quest_info_window_size;
+            online_quest_info_window = TWindowMessage::create(get_window_layout_position(46), (const f32 *)&p, 1, local_client_id);
+            online_quest_info_window->set_depth(37000.0f);
+            online_quest_info_window->append_line(quest_list_online_selected_quest_info->text, 0x80);
+            if (TCameraCtrl::get_camera_id() >= 2) {
+                online_quest_info_window->set_position_xy(0.75f, 0.75f);
+            }
+        }
+    }
+}
 
 void begin_file_download(TRecvDownloadHead &file) {
     TRecvDownloadHead *head = &file;
@@ -275,49 +195,80 @@ void begin_file_download(TRecvDownloadHead &file) {
     }
 }
 
-void receive_quest_info(OnlineQuestInfo &info) {
-    if (quest_list_online_selected_quest_info != NULL) {
-        memcpy(quest_list_online_selected_quest_info, &info, sizeof(OnlineQuestInfo));
-        set_quest_list_online_state(2);
-        if (is_near_designated_player()) {
-            TWindowCtrl::suppress_slot(local_client_id);
-            if (online_quest_info_window != NULL) {
-                online_quest_info_window->close();
-                online_quest_info_window = NULL;
+void handle_quest_download_chunk(TRecvDownload &download) {
+    TRecvDownload *p = &download;
+    int *flag;
+    u8 *buf;
+    if (p != NULL) {
+        if (strncmp(quest_list_online_dat_download_state.name, p->filename, sizeof(p->filename)) == 0) {
+            flag = &online_quest_dat_download_complete;
+            buf = quest_list_online_dat_download_state.buffer;
+        } else if (strncmp(quest_list_online_bin_download_state.name, p->filename, sizeof(p->filename)) == 0) {
+            flag = &online_quest_bin_download_complete;
+            buf = quest_list_online_bin_download_state.buffer;
+        } else {
+            return;
+        }
+        if (buf != NULL) {
+            memcpy(buf + (p->header.flags << 10), p->data, p->data_size);
+            quest_download_graph_current_bytes += p->data_size;
+            TDLGraph::update_graph(quest_download_graph_current_bytes, quest_download_received_bytes);
+            if (p->data_size < 1024) {
+                *flag = 1;
             }
-            NJS_POINT2 p = quest_info_window_size;
-            online_quest_info_window = TWindowMessage::create(get_window_layout_position(46), (const f32 *)&p, 1, local_client_id);
-            online_quest_info_window->set_depth(37000.0f);
-            online_quest_info_window->append_line(quest_list_online_selected_quest_info->text, 0x80);
-            if (TCameraCtrl::get_camera_id() >= 2) {
-                online_quest_info_window->set_position_xy(0.75f, 0.75f);
-            }
+        } else {
+            return;
         }
     }
-}
-void copy_quest_list_data(OnlineQuestMenu &menu) {
-    if (quest_list_online_quest_list_buffer != NULL) {
-        memcpy(quest_list_online_quest_list_buffer, &menu, sizeof(OnlineQuestMenu));
-        set_quest_list_online_state(1);
+    if (online_quest_bin_download_complete != 0 && online_quest_dat_download_complete != 0) {
+        if (online_quest_download_barrier_window == NULL) {
+            NJS_POINT2 pos = download_barrier_window_size;
+            online_quest_download_barrier_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(190), &pos);
+            online_quest_download_barrier_window->append_line((get_message_text(97)), (int)1);
+            online_quest_download_barrier_window->set_depth(36000.0f);
+            online_quest_download_barrier_window->complete_reveal();
+        }
+        TLobby::protocol_instance->send_quest_barrier();
     }
 }
 
-void release_resources() {
-    if (quest_list_online_bin_download_state.buffer != NULL) {
-        delete[] quest_list_online_bin_download_state.buffer;
-        quest_list_online_bin_download_state.buffer = NULL;
-    }
-    if (quest_list_online_dat_download_state.buffer != NULL) {
-        delete[] quest_list_online_dat_download_state.buffer;
-        quest_list_online_dat_download_state.buffer = NULL;
-    }
-    if (quest_list_online_selected_quest_info != NULL) {
-        safe_free(quest_list_online_selected_quest_info);
-        quest_list_online_selected_quest_info = NULL;
-    }
-    if (quest_list_online_quest_list_buffer != NULL) {
-        safe_free(quest_list_online_quest_list_buffer);
-        quest_list_online_quest_list_buffer = NULL;
+void handle_quest_ready() {
+    s32 i;
+    TObjPlayer *p;
+    OnlineQuestDownloadState *q;
+    s32 r;
+    s32 m;
+    if (TQuestListOnline::init() != 0) {
+        q = &quest_list_online_bin_download_state;
+        TQuestListOnline::decompress_quest_buffer(q->buffer, q->size);
+        q = &quest_list_online_dat_download_state;
+        decompress_online_quest_dat(q->buffer, q->size);
+        set_enemy_mode_flag();
+        r = is_challenge_mode();
+        m = 2;
+        if (r != 0) {
+            m = 4;
+        }
+        evt2_random_enemies_mode = m;
+        set_keyboard_input_flag();
+        TWindowCtrl::unsuppress_slot(local_client_id);
+    } else {
+        TLobby::clear_counter();
+        evt2_random_enemies_mode = 0;
+        clear_keyboard_input_flag();
+        q = &quest_list_online_bin_download_state;
+        if (q->buffer != NULL) {
+            delete[] q->buffer;
+            q->buffer = NULL;
+        }
+        q = &quest_list_online_dat_download_state;
+        if (q->buffer != NULL) {
+            delete[] q->buffer;
+            q->buffer = NULL;
+        }
+        online_quest_bin_download_complete = 0;
+        online_quest_dat_download_complete = 0;
+        set_quest_list_online_state(11);
     }
     if (online_quest_download_window != NULL) {
         online_quest_download_window->close();
@@ -331,26 +282,74 @@ void release_resources() {
         online_quest_download_barrier_window->close();
         online_quest_download_barrier_window = NULL;
     }
+    main_task.resume_layers();
     quest_download_active = 0;
-    memset(&quest_list_online_dat_download_state, 0, sizeof(OnlineQuestDownloadState));
-    memset(&quest_list_online_bin_download_state, 0, sizeof(OnlineQuestDownloadState));
-    online_quest_bin_download_complete = 0;
-    online_quest_dat_download_complete = 0;
-    quest_list_online_instance = 0;
+    for (i = 0; i < 4; i++) {
+        p = get_player_by_client_id(i);
+        if (p != NULL) {
+            p->clear_lobby_flag();
+            p->activate_body_collision();
+        }
+    }
+    TWindowCtrl::unsuppress_slot(local_client_id);
 }
 
-void init_quest_list_online_buffers() {
-    quest_list_online_quest_list_buffer = (OnlineQuestMenu *)alloc(sizeof(OnlineQuestMenu));
-    quest_list_online_selected_quest_info = (OnlineQuestInfo *)alloc(sizeof(OnlineQuestInfo));
-    online_quest_download_window = NULL;
-    online_quest_info_window = NULL;
-    online_quest_download_barrier_window = NULL;
-    quest_download_active = 0;
-    memset(&quest_list_online_dat_download_state, 0, sizeof(OnlineQuestDownloadState));
-    memset(&quest_list_online_bin_download_state, 0, sizeof(OnlineQuestDownloadState));
-    online_quest_bin_download_complete = 0;
-    online_quest_dat_download_complete = 0;
-    quest_list_online_instance = 0;
+void close_windows_and_reset() {
+    OnlineQuestDownloadState *q;
+    if (get_input() == 0) {
+        TLobby::clear_counter();
+        evt2_random_enemies_mode = 0;
+        clear_keyboard_input_flag();
+        q = &quest_list_online_bin_download_state;
+        if (q->buffer != NULL) {
+            delete[] q->buffer;
+            q->buffer = NULL;
+        }
+        q = &quest_list_online_dat_download_state;
+        if (q->buffer != NULL) {
+            delete[] q->buffer;
+            q->buffer = NULL;
+        }
+        if (online_quest_download_window != NULL) {
+            online_quest_download_window->close();
+            online_quest_download_window = NULL;
+        }
+        if (online_quest_info_window != NULL) {
+            online_quest_info_window->close();
+            online_quest_info_window = NULL;
+        }
+        if (online_quest_download_barrier_window != NULL) {
+            online_quest_download_barrier_window->close();
+            online_quest_download_barrier_window = NULL;
+        }
+        online_quest_bin_download_complete = 0;
+        online_quest_dat_download_complete = 0;
+        set_quest_list_online_state(11);
+        TQuestListOnline::ensure_online_quests_loaded();
+        main_task.resume_layers();
+        TQuestVmDownLoadServer::reset_download();
+    }
 }
 
-void reset_globals(void) { online_quest_download_window = NULL; online_quest_info_window = NULL; online_quest_download_barrier_window = NULL; quest_download_active = 0; memset(&quest_list_online_dat_download_state, 0, sizeof(OnlineQuestDownloadState)); memset(&quest_list_online_bin_download_state, 0, sizeof(OnlineQuestDownloadState)); online_quest_bin_download_complete = 0; online_quest_dat_download_complete = 0; quest_download_received_bytes = 0; quest_download_graph_current_bytes = 0; }
+void handle_6x73_exit_quest(void) {
+    new TScreenFadeOut(tl_00, reset_random_enemies_mode);
+}
+
+THunterGuildSeqOnlineTask::THunterGuildSeqOnlineTask(TObject *parent) : TObject(parent) {
+    m_name = hunter_guild_seq_online_task_name;
+}
+
+THunterGuildSeqOnlineTask::~THunterGuildSeqOnlineTask() {}
+
+void THunterGuildSeqOnlineTask::run_task() {
+    ControllerInputContext *p;
+    if (online_quest_info_window != NULL) {
+        p = &controller_input_state.controllers[0];
+        if (test_pressed_buttons_packed(p, 4) ||
+            test_pressed_buttons_packed(p, 2)) {
+            online_quest_info_window->close();
+            online_quest_info_window = NULL;
+            TWindowCtrl::unsuppress_slot(local_client_id);
+        }
+    }
+}

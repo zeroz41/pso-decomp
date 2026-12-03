@@ -27,72 +27,36 @@
 #include "ArrayCount.h"
 
 extern const char *ad_game_start_name_ptr[2];
+extern const unsigned char multiplay_texture_name[];
+__declspec(section ".data") extern NJS_TEXLIST texture_f512_multiplay_descriptor;
+void register_texture_f512_multiplay(void) { multiplay_texture_f512_handle = &texture_f512_multiplay_descriptor; load_streamed_prs_texture((const char *)multiplay_texture_name, &texture_f512_multiplay_descriptor); }
 
-
-void TAdGameStartGC::bswap_6x92(G_SetEndingHexLineParam_6x92 *cmd) {
-    ((G_ClientIDHeader *)&cmd->header)->bswap();
-    bswap_32(&cmd->client_id);
-    bswap_32((u32 *)&cmd->value);
-}
-void TAdGameStartGC::send_6x92(G_SetEndingHexLineParam_6x92 *cmd) { bswap_6x92(cmd); send_subcommand((u8 *)cmd); }
-void TAdGameStartGC::init_6x92(G_SetEndingHexLineParam_6x92 *p) {
-    p->header.subcommand = 0x92;
-    p->header.size = 3;
+void release_texture_f512_multiplay() {
+    if (multiplay_texture_f512_handle != NULL) {
+        release_texture_list(multiplay_texture_f512_handle);
+        multiplay_texture_f512_handle = NULL;
+    }
 }
 
-void TAdGameStartGC::render() {  }
-
-void TAdGameStartGC::destroy_windows() {
-    u32 i;
-    if (m_shadow != NULL) {
-        m_shadow->queue_destruction();
-        m_shadow = NULL;
-    }
-    if (m_back != NULL) {
-        m_back->queue_destruction();
-        m_back = NULL;
-    }
-    if (m_line != NULL) {
-        m_line->queue_destruction();
-        m_line = NULL;
-    }
-    if (m_shine != NULL) {
-        m_shine->queue_destruction();
-        m_shine = NULL;
-    }
-    for (i = 0; i < ARRAY_COUNT(m_letter_tasks); i++) {
-        if (m_letter_tasks[i] != NULL) {
-            m_letter_tasks[i]->queue_destruction();
-            m_letter_tasks[i] = NULL;
-        }
-    }
-    m_active = 0;
+TAdGameStartGC::TAdGameStartGC(TObject *parent) : TObject(parent) {
+    s32 i;
+    m_name = ad_game_start_name_ptr[0];
     m_frame = -1;
+    m_active = 0;
+    m_shadow = NULL;
+    m_back = NULL;
+    m_line = NULL;
+    m_shine = NULL;
+    for (i = 0; i < ARRAY_COUNT(m_letters); i++) {
+        m_letters[i].cell = i;
+        m_letters[i].x = 94.0f;
+        m_letters[i].y = 196.0f;
+        m_letters[i].color = -1;
+        m_letter_tasks[i] = NULL;
+    }
 }
 
-void TAdGameStartGC::create_effects() {
-    m_active = 1;
-    if (m_shadow != NULL) {
-        m_shadow->queue_destruction();
-        m_shadow = NULL;
-    }
-    if (m_back != NULL) {
-        m_back->queue_destruction();
-        m_back = NULL;
-    }
-    if (m_line != NULL) {
-        m_line->queue_destruction();
-        m_line = NULL;
-    }
-    if (m_shine != NULL) {
-        m_shine->queue_destruction();
-        m_shine = NULL;
-    }
-    m_shadow = new TAdGameStartShadowGC(this);
-    m_back = new TAdGameStartBackGC(this);
-    m_line = new TAdGameStartLineGC(this);
-    m_shine = new TAdGameStartShineGC(this);
-}
+TAdGameStartGC::~TAdGameStartGC() {}
 
 void TAdGameStartGC::run_task() {
     ControllerInputContext *pad;
@@ -130,35 +94,71 @@ void TAdGameStartGC::run_task() {
     }
 }
 
-TAdGameStartGC::~TAdGameStartGC() {}
+void TAdGameStartGC::create_effects() {
+    m_active = 1;
+    if (m_shadow != NULL) {
+        m_shadow->queue_destruction();
+        m_shadow = NULL;
+    }
+    if (m_back != NULL) {
+        m_back->queue_destruction();
+        m_back = NULL;
+    }
+    if (m_line != NULL) {
+        m_line->queue_destruction();
+        m_line = NULL;
+    }
+    if (m_shine != NULL) {
+        m_shine->queue_destruction();
+        m_shine = NULL;
+    }
+    m_shadow = new TAdGameStartShadowGC(this);
+    m_back = new TAdGameStartBackGC(this);
+    m_line = new TAdGameStartLineGC(this);
+    m_shine = new TAdGameStartShineGC(this);
+}
 
-TAdGameStartGC::TAdGameStartGC(TObject *parent) : TObject(parent) {
-    s32 i;
-    m_name = ad_game_start_name_ptr[0];
-    m_frame = -1;
+void TAdGameStartGC::destroy_windows() {
+    u32 i;
+    if (m_shadow != NULL) {
+        m_shadow->queue_destruction();
+        m_shadow = NULL;
+    }
+    if (m_back != NULL) {
+        m_back->queue_destruction();
+        m_back = NULL;
+    }
+    if (m_line != NULL) {
+        m_line->queue_destruction();
+        m_line = NULL;
+    }
+    if (m_shine != NULL) {
+        m_shine->queue_destruction();
+        m_shine = NULL;
+    }
+    for (i = 0; i < ARRAY_COUNT(m_letter_tasks); i++) {
+        if (m_letter_tasks[i] != NULL) {
+            m_letter_tasks[i]->queue_destruction();
+            m_letter_tasks[i] = NULL;
+        }
+    }
     m_active = 0;
-    m_shadow = NULL;
-    m_back = NULL;
-    m_line = NULL;
-    m_shine = NULL;
-    for (i = 0; i < ARRAY_COUNT(m_letters); i++) {
-        m_letters[i].cell = i;
-        m_letters[i].x = 94.0f;
-        m_letters[i].y = 196.0f;
-        m_letters[i].color = -1;
-        m_letter_tasks[i] = NULL;
-    }
+    m_frame = -1;
 }
 
-void release_texture_f512_multiplay() {
-    if (multiplay_texture_f512_handle != NULL) {
-        release_texture_list(multiplay_texture_f512_handle);
-        multiplay_texture_f512_handle = NULL;
-    }
+void TAdGameStartGC::render() {  }
+
+void TAdGameStartGC::init_6x92(G_SetEndingHexLineParam_6x92 *p) {
+    p->header.subcommand = 0x92;
+    p->header.size = 3;
 }
-extern const unsigned char multiplay_texture_name[];
-__declspec(section ".data") extern NJS_TEXLIST texture_f512_multiplay_descriptor;
-void register_texture_f512_multiplay(void) { multiplay_texture_f512_handle = &texture_f512_multiplay_descriptor; load_streamed_prs_texture((const char *)multiplay_texture_name, &texture_f512_multiplay_descriptor); }
+void TAdGameStartGC::send_6x92(G_SetEndingHexLineParam_6x92 *cmd) { bswap_6x92(cmd); send_subcommand((u8 *)cmd); }
+
+void TAdGameStartGC::bswap_6x92(G_SetEndingHexLineParam_6x92 *cmd) {
+    ((G_ClientIDHeader *)&cmd->header)->bswap();
+    bswap_32(&cmd->client_id);
+    bswap_32((u32 *)&cmd->value);
+}
 __declspec(section ".rodata") extern const unsigned char multiplay_texture_name[] = "f512_multiplay";
 __declspec(section ".rodata") extern const char TAdGameStartGC_class_name_string[] = "TAdGameStartGC";
 NJS_TEXNAME texture_f512_multiplay_texnames[1] = {{(char *)multiplay_texture_name, 0, {0}}};

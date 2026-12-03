@@ -20,87 +20,42 @@
 #include <ginja/gjSystem.h>
 #include "fused.h"
 
-#pragma push
 const char *TLoadingCur::class_name = "TLoadingCur";
-#pragma pop
 extern const Angle3 zero_particle_angles = {0, 0, 0};
 
-void TLoadingCur::update_camera_facing_offset() {
+TLoadingCur::TLoadingCur(TObject *parent, Vec *pos) : TObject(parent) {
     Angle3 angles;
+    m_name = class_name;
+    offset.x = 0.0f;
+    offset.y = 0.0f;
+    offset.z = 0.0f;
+    velocity.x = 0.0f;
+    velocity.y = 0.0f;
+    velocity.z = 0.0f;
+    anchor.x = __fmadds(100.0f, ninja_camera.vx, ninja_camera.px);
+    anchor.y = __fmadds(100.0f, ninja_camera.vy, ninja_camera.py);
+    anchor.z = __fmadds(100.0f, ninja_camera.vz, ninja_camera.pz);
+    facing.x = -ninja_camera.vx;
+    facing.y = -ninja_camera.vy;
+    facing.z = -ninja_camera.vz;
+    angles.x = 0;
+    angles.y = 0;
+    angles.z = 0;
+    direction_to_rotation_xz((u8 *)&facing, &angles.x, &angles.z);
+    particle = create_particle_controller_with_angles(&offset, &angles, 22, 1);
+}
+
+TLoadingCur::~TLoadingCur() {
     if (particle != NULL) {
-        VecCopy(&pos, &offset);
-        angles.x = zero_particle_angles.x;
-        angles.y = zero_particle_angles.y;
-        angles.z = zero_particle_angles.z;
-        facing.x = -ninja_camera.vx;
-        facing.y = -ninja_camera.vy;
-        facing.z = -ninja_camera.vz;
-        direction_to_rotation_xy(&facing, &angles.x, &angles.y);
-        push_matrix_from(identity_matrix);
-        rotate_matrix_y(NULL, angles.y);
-        rotate_matrix_x(NULL, angles.x);
-        rotate_vector_by_matrix(0, &offset, &pos);
-        pop_matrices(1);
-        vec3_add_to(&pos, &anchor);
-        particle->set_position(&pos);
+        particle->queue_destruction();
+        particle = NULL;
     }
 }
-
-Vec calc_loading_cursor_pos(TLoadingCur *cursor) {
-    if (camera_ctrl_instance != NULL) {
-        cursor->anchor.x = __fmadds(100.0f, ninja_camera.vx, ninja_camera.px);
-        cursor->anchor.y = __fmadds(100.0f, ninja_camera.vy, ninja_camera.py);
-        cursor->anchor.z = __fmadds(100.0f, ninja_camera.vz, ninja_camera.pz);
-    }
-    return cursor->anchor;
-}
-
-s32 TLoadingCur::calc_clamp_offset(const f32 *screen, NJS_POINT2 *push) {
-    f32 x;
-    f32 y;
-    x = screen[0];
-    if (x < 30.0f) {
-        push->x = 30.0f - x;
-    } else if (x > 610.0f) {
-        push->x = 610.0f - x;
-    } else {
-        push->x = 0.0f;
-    }
-    y = screen[1];
-    if (y < 50.0f) {
-        push->y = 50.0f - y;
-    } else if (y > 430.0f) {
-        push->y = 430.0f - y;
-    } else {
-        push->y = 0.0f;
-    }
-    return (u32)__cntlzw((u32)(push->x * push->x + push->y * push->y <= 0.0f)) >> 5;
-}
-
-void TLoadingCur::keep_on_screen() {
-    f32 screen[2];
-    NJS_POINT2 push;
-    push_matrix();
-    project_world_to_screen(NULL, &pos, screen);
-    pop_matrix();
-    if (calc_clamp_offset(screen, &push) != 0) {
-        Vec step;
-        step.x = push.x;
-        step.y = push.y;
-        step.z = 0.0f;
-        step.x *= 0.07f;
-        step.y *= -0.07f;
-        step.z *= 0.07f;
-        velocity.x += step.x;
-        velocity.y += step.y;
-        velocity.z += step.z;
-    }
-}
-
-void TLoadingCur::render() { keep_on_screen(); }
 
 #pragma push
 #pragma opt_propagation off
+
+#pragma push
 #pragma fp_contract on
 void TLoadingCur::run_task() {
     f32 x;
@@ -159,34 +114,79 @@ void TLoadingCur::run_task() {
         }
     }
 }
-#pragma fp_contract reset
+#pragma pop
 #pragma pop
 
-TLoadingCur::~TLoadingCur() {
-    if (particle != NULL) {
-        particle->queue_destruction();
-        particle = NULL;
+void TLoadingCur::render() { keep_on_screen(); }
+
+void TLoadingCur::keep_on_screen() {
+    f32 screen[2];
+    NJS_POINT2 push;
+    push_matrix();
+    project_world_to_screen(NULL, &pos, screen);
+    pop_matrix();
+    if (calc_clamp_offset(screen, &push) != 0) {
+        Vec step;
+        step.x = push.x;
+        step.y = push.y;
+        step.z = 0.0f;
+        step.x *= 0.07f;
+        step.y *= -0.07f;
+        step.z *= 0.07f;
+        velocity.x += step.x;
+        velocity.y += step.y;
+        velocity.z += step.z;
     }
 }
 
-TLoadingCur::TLoadingCur(TObject *parent, Vec *pos) : TObject(parent) {
+s32 TLoadingCur::calc_clamp_offset(const f32 *screen, NJS_POINT2 *push) {
+    f32 x;
+    f32 y;
+    x = screen[0];
+    if (x < 30.0f) {
+        push->x = 30.0f - x;
+    } else if (x > 610.0f) {
+        push->x = 610.0f - x;
+    } else {
+        push->x = 0.0f;
+    }
+    y = screen[1];
+    if (y < 50.0f) {
+        push->y = 50.0f - y;
+    } else if (y > 430.0f) {
+        push->y = 430.0f - y;
+    } else {
+        push->y = 0.0f;
+    }
+    return (u32)__cntlzw((u32)(push->x * push->x + push->y * push->y <= 0.0f)) >> 5;
+}
+
+Vec calc_loading_cursor_pos(TLoadingCur *cursor) {
+    if (camera_ctrl_instance != NULL) {
+        cursor->anchor.x = __fmadds(100.0f, ninja_camera.vx, ninja_camera.px);
+        cursor->anchor.y = __fmadds(100.0f, ninja_camera.vy, ninja_camera.py);
+        cursor->anchor.z = __fmadds(100.0f, ninja_camera.vz, ninja_camera.pz);
+    }
+    return cursor->anchor;
+}
+
+void TLoadingCur::update_camera_facing_offset() {
     Angle3 angles;
-    m_name = class_name;
-    offset.x = 0.0f;
-    offset.y = 0.0f;
-    offset.z = 0.0f;
-    velocity.x = 0.0f;
-    velocity.y = 0.0f;
-    velocity.z = 0.0f;
-    anchor.x = __fmadds(100.0f, ninja_camera.vx, ninja_camera.px);
-    anchor.y = __fmadds(100.0f, ninja_camera.vy, ninja_camera.py);
-    anchor.z = __fmadds(100.0f, ninja_camera.vz, ninja_camera.pz);
-    facing.x = -ninja_camera.vx;
-    facing.y = -ninja_camera.vy;
-    facing.z = -ninja_camera.vz;
-    angles.x = 0;
-    angles.y = 0;
-    angles.z = 0;
-    direction_to_rotation_xz((u8 *)&facing, &angles.x, &angles.z);
-    particle = create_particle_controller_with_angles(&offset, &angles, 22, 1);
+    if (particle != NULL) {
+        VecCopy(&pos, &offset);
+        angles.x = zero_particle_angles.x;
+        angles.y = zero_particle_angles.y;
+        angles.z = zero_particle_angles.z;
+        facing.x = -ninja_camera.vx;
+        facing.y = -ninja_camera.vy;
+        facing.z = -ninja_camera.vz;
+        direction_to_rotation_xy(&facing, &angles.x, &angles.y);
+        push_matrix_from(identity_matrix);
+        rotate_matrix_y(NULL, angles.y);
+        rotate_matrix_x(NULL, angles.x);
+        rotate_vector_by_matrix(0, &offset, &pos);
+        pop_matrices(1);
+        vec3_add_to(&pos, &anchor);
+        particle->set_position(&pos);
+    }
 }

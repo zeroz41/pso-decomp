@@ -11,26 +11,33 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdBackGC.h"
 
-
 const char *TAdADXlogo_name = "TAdADXlogo";
 
 NJS_TEXLIST *TAdADXlogo::texture;
 u32 TAdADXlogo::state;
 u32 TAdADXlogo::done;
 
-void TAdADXlogo::fade_out_done(TObject *fade) {
-    fade->queue_destruction();
-    TAdADXlogo::done = 1;
+NJS_TEXLIST *get_logo_texture_e_handle() { return logo_texture_e_handle; }
+
+void TObject::queue_destruction() { m_flags |= QUEUE_DESTRUCTION; }
+
+void load_adx_logo_texture() {
+    TAdADXlogo::texture = get_logo_texture_e_handle();
 }
 
-void TAdADXlogo::fade_in_done(TObject *fade) {
-    fade->queue_destruction();
-    TAdADXlogo::state = 1;
+void free_adx_logo_texture() {
+
 }
 
-void TAdADXlogo::render() {
-    render_logo_with_default(TAdADXlogo::texture, 0, -1, -150.0f);
+TAdADXlogo::TAdADXlogo(TObject *parent) : TObject(parent) {
+    m_name = TAdADXlogo_name;
+    m_frames = 0;
+    TAdADXlogo::state = 0;
+    TAdADXlogo::done = 0;
+    new TScreenFadeIn(tl_00, fade_in_done);
 }
+
+TAdADXlogo::~TAdADXlogo() {}
 
 void TAdADXlogo::run_task() {
     switch (TAdADXlogo::state) {
@@ -47,24 +54,16 @@ void TAdADXlogo::run_task() {
     }
 }
 
-TAdADXlogo::~TAdADXlogo() {}
-
-TAdADXlogo::TAdADXlogo(TObject *parent) : TObject(parent) {
-    m_name = TAdADXlogo_name;
-    m_frames = 0;
-    TAdADXlogo::state = 0;
-    TAdADXlogo::done = 0;
-    new TScreenFadeIn(tl_00, fade_in_done);
+void TAdADXlogo::render() {
+    render_logo_with_default(TAdADXlogo::texture, 0, -1, -150.0f);
 }
 
-void free_adx_logo_texture() {
-
+void TAdADXlogo::fade_in_done(TObject *fade) {
+    fade->queue_destruction();
+    TAdADXlogo::state = 1;
 }
 
-void load_adx_logo_texture() {
-    TAdADXlogo::texture = get_logo_texture_e_handle();
+void TAdADXlogo::fade_out_done(TObject *fade) {
+    fade->queue_destruction();
+    TAdADXlogo::done = 1;
 }
-
-void TObject::queue_destruction() { m_flags |= QUEUE_DESTRUCTION; }
-
-NJS_TEXLIST *get_logo_texture_e_handle() { return logo_texture_e_handle; }

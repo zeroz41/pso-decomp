@@ -12,14 +12,16 @@
 #include "pso/network/client_id.h"
 #include "pso/network/protocol/subcmd_6x.h"
 
-
 SymbolChatPreset symbol_chat_receive_buffer;
+#pragma inline_depth(1)
+#pragma auto_inline off
+#pragma dont_inline off
 
-extern "C" {
-const char *get_technique_name(s32 id) {
-    return text_language_group_table[4][id];
+SymbolChatPayload *TLobby::copy_symbol_chat_entry(SymbolChatPayload *dst, SymbolChatPayload *src) {
+    *dst = *src;
+    return dst;
 }
-}
+
 void handle_6x07_symbol_chat(G_SymbolChat_6x07 *command) {
     SymbolChatPayload *p;
     TObjPlayer *player;
@@ -37,10 +39,10 @@ void handle_6x07_symbol_chat(G_SymbolChat_6x07 *command) {
         }
     }
 }
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-SymbolChatPayload *TLobby::copy_symbol_chat_entry(SymbolChatPayload *dst, SymbolChatPayload *src) {
-    *dst = *src;
-    return dst;
+
+extern "C" {
+
+const char *get_technique_name(s32 id) {
+    return text_language_group_table[4][id];
+}
 }

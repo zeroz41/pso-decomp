@@ -1,7 +1,6 @@
 #include "pso/ui/window/TWindowLayoutEntry.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/window/HeadingEntry.h"
-#pragma defer_codegen on
 
 #include "types.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -41,7 +40,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/SoundEffect.h"
 
-
 #pragma inline_depth(1)
 
 #pragma auto_inline off
@@ -49,7 +47,6 @@
 #pragma dont_inline off
 
 void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id);
-
 
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item);
 
@@ -641,6 +638,7 @@ void TWindowSubItem::close_windows(s32 mode) {
 
 #pragma push
 #pragma scheduling off
+
 void TWindowSubItem::use_selected_item() {
     TObjPlayer *player;
     player = get_player_by_client_id(this->client_id);
@@ -650,6 +648,7 @@ void TWindowSubItem::use_selected_item() {
 }
 
 #pragma pop
+
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item) {
     TItemData d;
     TObjPlayer *pl;

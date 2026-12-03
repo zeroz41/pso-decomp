@@ -11,50 +11,53 @@
 
 s32 chcr_load_afs_busy_flag;
 
-void TChCrLoadAfs::release_load_slot() {
-    if (state_30 != 0) {
-        if (chcr_load_afs_busy_flag == 0) {
-            load_state = 3;
-            return;
-        }
-        state_30 = 0;
-        chcr_load_afs_busy_flag = 0;
-    }
+typedef void (TChCrLoadAfs::*TChCrLoadAfsHandler)();
+
+const char *TChCrLoadAfs::name = "TChCrLoadAfs";
+
+TChCrLoadAfs *TChCrLoadAfs::create(TObject *parent, u32 archive, u32 entry) {
+    return new TChCrLoadAfs(parent, archive, entry);
 }
 
-s32 TChCrLoadAfs::try_begin_load() {
-    if (state_30 != 0) {
-        load_state = 3;
-        return 0;
-    }
-    if (chcr_load_afs_busy_flag != 0) {
-        return 0;
-    }
-    state_30 = 1;
-    chcr_load_afs_busy_flag = 1;
-    return 1;
+TChCrLoadAfs::TChCrLoadAfs(TObject *object, u32 archive, u32 entry) : TObject(object) {
+    m_name = TChCrLoadAfs::name;
+    load_handle = 0;
+    source_20 = archive;
+    source_24 = entry;
+    buffer_address = 0;
+    load_state = 0;
+    state_30 = 0;
+    timer = 900;
 }
 
-
-void TChCrLoadAfs::empty_state_3() {  }
-void TChCrLoadAfs::empty_state_2() {  }
-void TChCrLoadAfs::poll_load() {
-    switch (ADXF_GetStat(load_handle)) {
-    case 2:
-        return;
-    case 3:
+TChCrLoadAfs::~TChCrLoadAfs() {
+    AdxfHandle *handle = load_handle;
+    if (handle != 0) {
+        if (ADXF_GetStat(handle) == 2) ADXF_Stop(load_handle);
         ADXF_Close(load_handle);
         load_handle = 0;
-        break;
-    case 1:
-    default:
+    }
+    u8 *buffer = buffer_address;
+    if (buffer != NULL) {
+        safe_free(buffer);
+        buffer_address = 0;
+    }
+    release_load_slot();
+}
+
+void TChCrLoadAfs::run_task() {
+    if (--timer < 0) {
         load_state = 3;
         return;
     }
-    release_load_slot();
-    load_state = 2;
+    static TChCrLoadAfsHandler tbl[] = {
+        &TChCrLoadAfs::start_download,
+        &TChCrLoadAfs::poll_load,
+        &TChCrLoadAfs::empty_state_2,
+        &TChCrLoadAfs::empty_state_3,
+    };
+    (this->*tbl[load_state])();
 }
-
 
 void TChCrLoadAfs::start_download() {
     s32 count;
@@ -80,52 +83,46 @@ void TChCrLoadAfs::start_download() {
     }
 }
 
-typedef void (TChCrLoadAfs::*TChCrLoadAfsHandler)();
-
-void TChCrLoadAfs::run_task() {
-    if (--timer < 0) {
+void TChCrLoadAfs::poll_load() {
+    switch (ADXF_GetStat(load_handle)) {
+    case 2:
+        return;
+    case 3:
+        ADXF_Close(load_handle);
+        load_handle = 0;
+        break;
+    case 1:
+    default:
         load_state = 3;
         return;
     }
-    static TChCrLoadAfsHandler tbl[] = {
-        &TChCrLoadAfs::start_download,
-        &TChCrLoadAfs::poll_load,
-        &TChCrLoadAfs::empty_state_2,
-        &TChCrLoadAfs::empty_state_3,
-    };
-    (this->*tbl[load_state])();
-}
-
-TChCrLoadAfs::~TChCrLoadAfs() {
-    AdxfHandle *handle = load_handle;
-    if (handle != 0) {
-        if (ADXF_GetStat(handle) == 2) ADXF_Stop(load_handle);
-        ADXF_Close(load_handle);
-        load_handle = 0;
-    }
-    u8 *buffer = buffer_address;
-    if (buffer != NULL) {
-        safe_free(buffer);
-        buffer_address = 0;
-    }
     release_load_slot();
+    load_state = 2;
+}
+void TChCrLoadAfs::empty_state_2() {  }
+
+void TChCrLoadAfs::empty_state_3() {  }
+
+s32 TChCrLoadAfs::try_begin_load() {
+    if (state_30 != 0) {
+        load_state = 3;
+        return 0;
+    }
+    if (chcr_load_afs_busy_flag != 0) {
+        return 0;
+    }
+    state_30 = 1;
+    chcr_load_afs_busy_flag = 1;
+    return 1;
 }
 
-#pragma push
-const char *TChCrLoadAfs::name = "TChCrLoadAfs";
-#pragma pop
-
-TChCrLoadAfs::TChCrLoadAfs(TObject *object, u32 archive, u32 entry) : TObject(object) {
-    m_name = TChCrLoadAfs::name;
-    load_handle = 0;
-    source_20 = archive;
-    source_24 = entry;
-    buffer_address = 0;
-    load_state = 0;
-    state_30 = 0;
-    timer = 900;
-}
-
-TChCrLoadAfs *TChCrLoadAfs::create(TObject *parent, u32 archive, u32 entry) {
-    return new TChCrLoadAfs(parent, archive, entry);
+void TChCrLoadAfs::release_load_slot() {
+    if (state_30 != 0) {
+        if (chcr_load_afs_busy_flag == 0) {
+            load_state = 3;
+            return;
+        }
+        state_30 = 0;
+        chcr_load_afs_busy_flag = 0;
+    }
 }

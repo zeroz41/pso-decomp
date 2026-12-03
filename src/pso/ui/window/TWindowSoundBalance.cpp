@@ -23,7 +23,6 @@
 #include "pso/ui/window/WindowTextEntry.h"
 #include "fused.h"
 
-
 SoundBalanceWindowLayout window_sound_balance_layout_entries = {
     4, 1,
     {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, "BGM"},
@@ -36,45 +35,94 @@ WindowDescriptor window_sound_balance_settings = {
 };
 
 const char *TWindowSoundBalance::class_name = "TWindowSoundBalance";
+#pragma push
+#pragma fp_contract on
 
-void TWindowSoundBalance::set_sound_effect_gain(s16 gain) {
-    if (sound_effect_gain != gain) {
-        sound_effect_gain = gain;
-        set_cue_stream_user_gain(gain);
-        TWindowStatusGauge *gauge = (TWindowStatusGauge *)get_array_entry(3);
-        gauge->target = gain + 100;
-        gauge->calc_bar_width();
+TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
+    : TWindowBase((u8 *)&window_sound_balance_settings, 4, (u8 *)position) {
+    WindowTextEntry *e;
+    SystemSaveData *st;
+
+    this->m_name = TWindowSoundBalance::class_name;
+    this->result_flags = 0;
+    this->selection = 0;
+    this->music_gain = 1;
+    this->sound_effect_gain = 1;
+    e = static_cast<WindowTextEntry *>(get_array_entry(0));
+    char *label = e->get_text();
+    e->x = FUSED_SUB_MUL(231.0f, 0.5f, calc_text_width(label));
+    measure_message_text_width_default(e);
+    e = static_cast<WindowTextEntry *>(get_array_entry(1));
+    label = e->get_text();
+    e->x = __fnmsubs(0.5f, calc_text_width(label), 231.0f);
+    measure_message_text_width_default(e);
+    st = TAdSinglePlyChrSelectGC::get_global_state();
+    if (st == 0) {
+        this->set_music_gain(0);
+        this->set_sound_effect_gain(0);
+    } else {
+        this->set_music_gain(st->music_stream_gain);
+        this->set_sound_effect_gain(st->cue_stream_gain);
     }
 }
 
-void TWindowSoundBalance::set_music_gain(s16 gain) {
-    if (music_gain != gain) {
-        music_gain = gain;
-        update_music_stream_gain(gain);
-        TWindowStatusGauge *gauge = (TWindowStatusGauge *)get_array_entry(2);
-        gauge->target = gain + 250;
-        gauge->calc_bar_width();
-    }
-}
+#pragma pop
 
-void TWindowSoundBalance::apply_balance(WindowDrawContext *context) {
-    TWindowLayoutRect *entry = static_cast<TWindowLayoutRect *>(get_array_entry(selection));
-    draw_selection_bar(context, entry, is_active());
-}
+TWindowSoundBalance::~TWindowSoundBalance() {}
 
-void TWindowSoundBalance::handle_cancel() {
+void TWindowSoundBalance::run_task() {
+    ControllerInputContext *input;
     if (!is_active()) {
-        play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8) (this->result_flags | 2);
+        handle_lr_input();
+        handle_gain_input();
+        input = &controller_input_state.controllers[0];
+        if (test_pressed_buttons_packed(input, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+            play_open_sound();
+        }
+        if (test_pressed_buttons_packed(input, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+            handle_cancel();
+        }
+    }
+    update_window();
+    update_fade();
+    update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>(&entry_list));
+}
+
+#pragma push
+#pragma opt_common_subs off
+
+void TWindowSoundBalance::render() {
+    WindowDrawContext *entry = draw_default_entry();
+    draw_window_frame(entry);
+    draw_visible_window_entries(
+        this,
+        &entry_list,
+        entry);
+    entry->inner_x += 174.0f;
+    entry->inner_w -= 348.0f;
+    apply_balance(entry);
+}
+#pragma pop
+
+void TWindowSoundBalance::handle_lr_input() {
+    ControllerInputContext *input;
+    input = &controller_input_state.controllers[0];
+    if (test_buttons_press_or_repeat_color(input, 0x30, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x30, 6, 1)) {
+        play_sound_effect(0x54100, NULL, 0, 0);
+        if (test_buttons_press_or_repeat_color(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            this->selection = (this->selection - 1);
+        }
+        if (test_buttons_press_or_repeat_color(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            this->selection = (this->selection + 1);
+        }
+        if ((s8) this->selection < 0) {
+            this->selection = 0U;
+        }
+        if ((s8) this->selection > 1) {
+            this->selection = 1U;
+        }
     }
 }
-
-
-void TWindowSoundBalance::play_open_sound() {
-    play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8) (this->result_flags | 1);
-}
-
 
 void TWindowSoundBalance::handle_gain_input() {
     ControllerInputContext *input = &controller_input_state.controllers[0];
@@ -109,87 +157,39 @@ void TWindowSoundBalance::handle_gain_input() {
     }
 }
 
-
-void TWindowSoundBalance::handle_lr_input() {
-    ControllerInputContext *input;
-    input = &controller_input_state.controllers[0];
-    if (test_buttons_press_or_repeat_color(input, 0x30, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x30, 6, 1)) {
-        play_sound_effect(0x54100, NULL, 0, 0);
-        if (test_buttons_press_or_repeat_color(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
-            this->selection = (this->selection - 1);
-        }
-        if (test_buttons_press_or_repeat_color(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
-            this->selection = (this->selection + 1);
-        }
-        if ((s8) this->selection < 0) {
-            this->selection = 0U;
-        }
-        if ((s8) this->selection > 1) {
-            this->selection = 1U;
-        }
-    }
+void TWindowSoundBalance::play_open_sound() {
+    play_sound_effect(0x52D01, 0, 0, 0);
+    this->result_flags = (u8) (this->result_flags | 1);
 }
 
-#pragma push
-#pragma opt_common_subs off
-void TWindowSoundBalance::render() {
-    WindowDrawContext *entry = draw_default_entry();
-    draw_window_frame(entry);
-    draw_visible_window_entries(
-        this,
-        &entry_list,
-        entry);
-    entry->inner_x += 174.0f;
-    entry->inner_w -= 348.0f;
-    apply_balance(entry);
-}
-#pragma pop
-
-void TWindowSoundBalance::run_task() {
-    ControllerInputContext *input;
+void TWindowSoundBalance::handle_cancel() {
     if (!is_active()) {
-        handle_lr_input();
-        handle_gain_input();
-        input = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(input, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
-            play_open_sound();
-        }
-        if (test_pressed_buttons_packed(input, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
-            handle_cancel();
-        }
-    }
-    update_window();
-    update_fade();
-    update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>(&entry_list));
-}
-
-TWindowSoundBalance::~TWindowSoundBalance() {}
-#pragma fp_contract on
-TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
-    : TWindowBase((u8 *)&window_sound_balance_settings, 4, (u8 *)position) {
-    WindowTextEntry *e;
-    SystemSaveData *st;
-
-    this->m_name = TWindowSoundBalance::class_name;
-    this->result_flags = 0;
-    this->selection = 0;
-    this->music_gain = 1;
-    this->sound_effect_gain = 1;
-    e = static_cast<WindowTextEntry *>(get_array_entry(0));
-    char *label = e->get_text();
-    e->x = FUSED_SUB_MUL(231.0f, 0.5f, calc_text_width(label));
-    measure_message_text_width_default(e);
-    e = static_cast<WindowTextEntry *>(get_array_entry(1));
-    label = e->get_text();
-    e->x = __fnmsubs(0.5f, calc_text_width(label), 231.0f);
-    measure_message_text_width_default(e);
-    st = TAdSinglePlyChrSelectGC::get_global_state();
-    if (st == 0) {
-        this->set_music_gain(0);
-        this->set_sound_effect_gain(0);
-    } else {
-        this->set_music_gain(st->music_stream_gain);
-        this->set_sound_effect_gain(st->cue_stream_gain);
+        play_sound_effect(0x52F16, 0, 0, 0);
+        this->result_flags = (u8) (this->result_flags | 2);
     }
 }
-#pragma fp_contract reset
+
+void TWindowSoundBalance::apply_balance(WindowDrawContext *context) {
+    TWindowLayoutRect *entry = static_cast<TWindowLayoutRect *>(get_array_entry(selection));
+    draw_selection_bar(context, entry, is_active());
+}
+
+void TWindowSoundBalance::set_music_gain(s16 gain) {
+    if (music_gain != gain) {
+        music_gain = gain;
+        update_music_stream_gain(gain);
+        TWindowStatusGauge *gauge = (TWindowStatusGauge *)get_array_entry(2);
+        gauge->target = gain + 250;
+        gauge->calc_bar_width();
+    }
+}
+
+void TWindowSoundBalance::set_sound_effect_gain(s16 gain) {
+    if (sound_effect_gain != gain) {
+        sound_effect_gain = gain;
+        set_cue_stream_user_gain(gain);
+        TWindowStatusGauge *gauge = (TWindowStatusGauge *)get_array_entry(3);
+        gauge->target = gain + 100;
+        gauge->calc_bar_width();
+    }
+}

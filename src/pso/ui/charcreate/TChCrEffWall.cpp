@@ -30,6 +30,17 @@ ColorLineVertex chcr_eff_wall_right_strip[4] = {
 u32 chcr_eff_wall_right_gradient_table[4] = {
     0xEC181818, 0xFF181818, 0xFF181818, 0xEC181818,
 };
+
+TChCrEffWall *create_TChCrEffWall(TObject *parent) {
+    return new TChCrEffWall(parent);
+}
+
+TChCrEffWall::TChCrEffWall(TObject *object) : TObject(object) {
+    m_name = name;
+}
+
+TChCrEffWall::~TChCrEffWall() {}
+
 void TChCrEffWall::render() {
     ColorLineList args;
     s32 i;
@@ -51,13 +62,4 @@ void TChCrEffWall::render() {
     args.draw_strip_swap_color(4, 6, -9934.0f);
     TCameraCtrl::restore_saved_view();
     restore_saved_depth_alpha_state();
-}
-
-TChCrEffWall::~TChCrEffWall() {}
-TChCrEffWall::TChCrEffWall(TObject *object) : TObject(object) {
-    m_name = name;
-}
-
-TChCrEffWall *create_TChCrEffWall(TObject *parent) {
-    return new TChCrEffWall(parent);
 }

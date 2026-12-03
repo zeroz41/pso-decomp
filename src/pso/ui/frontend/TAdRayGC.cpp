@@ -14,87 +14,6 @@
 extern f32 TAdRayGC_ray_quad_table[4][8];
 NJS_TEXLIST *TAdRayGC::ray_texture_list;
 
-void TAdRayGC::draw_ray_quads(s32 frame, s32 color, s32 side) {
-    u32 texture;
-    u32 i;
-    switch (side) {
-    case 0:
-        texture = frame;
-        for (i = 0; i < 2; i++) {
-            begin_screen_draw(1);
-            set_texture_list(TAdRayGC::ray_texture_list);
-            set_draw_texture_and_color(texture, color);
-            draw_textured_quad_at_depth(TAdRayGC_ray_quad_table[i], 0.007142857f);
-            end_screen_draw();
-        }
-        break;
-    case 1:
-        texture = frame + 20;
-        for (i = 2; i < ARRAY_COUNT(TAdRayGC_ray_quad_table); i++) {
-            begin_screen_draw(1);
-            set_texture_list(TAdRayGC::ray_texture_list);
-            set_draw_texture_and_color(texture, color);
-            draw_textured_quad_at_depth(TAdRayGC_ray_quad_table[i], 0.007142857f);
-            end_screen_draw();
-        }
-        break;
-    }
-}
-
-void TAdRayGC::render() {
-
-    if (TMainTask::get_render_pass() != 1) {
-        set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 10);
-        switch (state) {
-        case 0:
-            draw_ray_quads(frames, -1, 0);
-            break;
-        case 1:
-            draw_ray_quads(frames, -1, 0);
-            draw_ray_quads(frames - 13, -1, 1);
-            break;
-        case 2:
-            draw_ray_quads(frames - 13, -1, 1);
-            break;
-        }
-        set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 6);
-    }
-}
-
-void TAdRayGC::run_task() {
-
-    frames = frames + 1;
-    switch (state) {
-    case 0:
-        if (frames > 12) {
-            state = 1;
-        }
-        break;
-    case 1:
-        if (frames > 18) {
-            state = 2;
-            return;
-        }
-        break;
-    case 2:
-        if (frames > 31) {
-            frames = 32;
-            queue_destruction();
-        }
-        break;
-    }
-}
-
-
-TAdRayGC::~TAdRayGC() {}
-TAdRayGC::TAdRayGC(TObject *parent) : TObject(parent) {
-    m_name = TAdRayGC::name;
-    state = 0;
-    frames = -1;
-}
-
 NJS_TEXNAME ray_texnames[40] = {
     { "f128_ray_left01", 0, 0 },
     { "f128_ray_left02", 0, 0 },
@@ -148,6 +67,8 @@ f32 TAdRayGC_ray_quad_table[4][8] = {
 
 const char *TAdRayGC::name = "TAdRayGC";
 
+void register_texture_f128_ray(void) { TAdRayGC::ray_texture_list = &ray_texture_list; load_streamed_prs_texture("f128_ray", &ray_texture_list); }
+
 void TAdRayGC::destroy_instance() {
     if (TAdRayGC::ray_texture_list != NULL) {
         release_texture_list(TAdRayGC::ray_texture_list);
@@ -155,5 +76,83 @@ void TAdRayGC::destroy_instance() {
     }
 }
 
+TAdRayGC::TAdRayGC(TObject *parent) : TObject(parent) {
+    m_name = TAdRayGC::name;
+    state = 0;
+    frames = -1;
+}
 
-void register_texture_f128_ray(void) { TAdRayGC::ray_texture_list = &ray_texture_list; load_streamed_prs_texture("f128_ray", &ray_texture_list); }
+TAdRayGC::~TAdRayGC() {}
+
+void TAdRayGC::run_task() {
+
+    frames = frames + 1;
+    switch (state) {
+    case 0:
+        if (frames > 12) {
+            state = 1;
+        }
+        break;
+    case 1:
+        if (frames > 18) {
+            state = 2;
+            return;
+        }
+        break;
+    case 2:
+        if (frames > 31) {
+            frames = 32;
+            queue_destruction();
+        }
+        break;
+    }
+}
+
+void TAdRayGC::render() {
+
+    if (TMainTask::get_render_pass() != 1) {
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 10);
+        switch (state) {
+        case 0:
+            draw_ray_quads(frames, -1, 0);
+            break;
+        case 1:
+            draw_ray_quads(frames, -1, 0);
+            draw_ray_quads(frames - 13, -1, 1);
+            break;
+        case 2:
+            draw_ray_quads(frames - 13, -1, 1);
+            break;
+        }
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 6);
+    }
+}
+
+void TAdRayGC::draw_ray_quads(s32 frame, s32 color, s32 side) {
+    u32 texture;
+    u32 i;
+    switch (side) {
+    case 0:
+        texture = frame;
+        for (i = 0; i < 2; i++) {
+            begin_screen_draw(1);
+            set_texture_list(TAdRayGC::ray_texture_list);
+            set_draw_texture_and_color(texture, color);
+            draw_textured_quad_at_depth(TAdRayGC_ray_quad_table[i], 0.007142857f);
+            end_screen_draw();
+        }
+        break;
+    case 1:
+        texture = frame + 20;
+        for (i = 2; i < ARRAY_COUNT(TAdRayGC_ray_quad_table); i++) {
+            begin_screen_draw(1);
+            set_texture_list(TAdRayGC::ray_texture_list);
+            set_draw_texture_and_color(texture, color);
+            draw_textured_quad_at_depth(TAdRayGC_ray_quad_table[i], 0.007142857f);
+            end_screen_draw();
+        }
+        break;
+    }
+}

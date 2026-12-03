@@ -27,37 +27,7 @@ __declspec(section ".rodata") extern const char TAdStorySelectGC_class_name_stri
 const char *TAdStorySelectGC::class_name = TAdStorySelectGC_class_name_string;
 
 s32 story_select_cursor;
-void TAdStorySelectGC::render() {  }
-void TAdStorySelectGC::run_task() {
-    TAdMultiChgGameModeGC::set_default_camera();
-    if (story_select_cursor != cursor->selection_index()) {
-        guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(20, cursor->selection_index() + 1)));
-    }
-    story_select_cursor = cursor->selection_index();
-    switch (cursor->confirmation_result()) {
-    case 1:
-        switch (TAdStorySelectGC::get_story_select()) {
-        case EPISODE_1:
-            select_episode(EPISODE_1);
-            break;
-        case EPISODE_2:
-            select_episode(EPISODE_2);
-            break;
-        }
-        queue_destruction();
-        TAdMultiChgGameModeGC::open_level_select_scene();
-        break;
-    case 0:
-    default:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
-            play_sound_effect(0x52F16, 0, 0, 0);
-            TAdMultiChgGameModeGC::open_single_ply_chr_select_scene();
-        }
-        break;
-    }
-}
-TAdStorySelectGC::~TAdStorySelectGC() {}
+
 TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
     m_name = TAdStorySelectGC::class_name;
     story_select_cursor = EPISODE_1;
@@ -100,4 +70,35 @@ TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
     guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(20, 1)));
     create_draw_line_ctrl(this, 10, 0.0f);
 }
+TAdStorySelectGC::~TAdStorySelectGC() {}
 
+void TAdStorySelectGC::run_task() {
+    TAdMultiChgGameModeGC::set_default_camera();
+    if (story_select_cursor != cursor->selection_index()) {
+        guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(20, cursor->selection_index() + 1)));
+    }
+    story_select_cursor = cursor->selection_index();
+    switch (cursor->confirmation_result()) {
+    case 1:
+        switch (TAdStorySelectGC::get_story_select()) {
+        case EPISODE_1:
+            select_episode(EPISODE_1);
+            break;
+        case EPISODE_2:
+            select_episode(EPISODE_2);
+            break;
+        }
+        queue_destruction();
+        TAdMultiChgGameModeGC::open_level_select_scene();
+        break;
+    case 0:
+    default:
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+            play_sound_effect(0x52F16, 0, 0, 0);
+            TAdMultiChgGameModeGC::open_single_ply_chr_select_scene();
+        }
+        break;
+    }
+}
+void TAdStorySelectGC::render() {  }

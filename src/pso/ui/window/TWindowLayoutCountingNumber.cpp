@@ -7,30 +7,29 @@
 #include "pso/system/SoundEffect.h"
 
 
-void TWindowLayoutCountingNumber::set_all_values(s32 value) {
-    this->target = (f32) value;
-    this->current = (f32) value;
-    this->value = value;
+TWindowLayoutCountingNumber::TWindowLayoutCountingNumber(ValueLayoutRecord *rec, s32 client) : TWindowLayoutNumber(rec, client) {
+    this->target = this->value;
+    this->current = this->value;
     this->step = 0.0f;
 }
 
-void TWindowLayoutCountingNumber::set_animated_target(s32 value, f32 frames) {
-    f32 target;
-    f32 delta;
+TWindowLayoutCountingNumber::~TWindowLayoutCountingNumber() {}
 
-    if (this->target != (f32) value) {
-        this->target = (f32) value;
-        target = this->target;
-        delta = target - this->current;
-        delta = delta / frames;
-        if (fabs_float(delta) < 1.0f) {
-            if (delta > 0.0f) {
-                delta = 1.0f;
-            } else {
-                delta = -1.0f;
-            }
+void TWindowLayoutCountingNumber::update() {
+    f32 target;
+    f32 distance;
+    if (this->target != this->current) {
+        if (this->flags & 8) {
+            play_persistent_sound(0x44E03, this, NULL, 0, 0);
         }
-        this->step = delta;
+        target = this->target;
+        distance = target - this->current;
+        if (fabs_float(distance) < fabs_float(this->step)) {
+            this->current = this->target;
+        } else {
+            this->current = this->current + this->step;
+        }
+        this->value = (s32)this->current;
     }
 }
 
@@ -58,28 +57,29 @@ void TWindowLayoutCountingNumber::set_status_entry_target(s32 value) {
   }
 }
 
-void TWindowLayoutCountingNumber::update() {
+void TWindowLayoutCountingNumber::set_animated_target(s32 value, f32 frames) {
     f32 target;
-    f32 distance;
-    if (this->target != this->current) {
-        if (this->flags & 8) {
-            play_persistent_sound(0x44E03, this, NULL, 0, 0);
-        }
+    f32 delta;
+
+    if (this->target != (f32) value) {
+        this->target = (f32) value;
         target = this->target;
-        distance = target - this->current;
-        if (fabs_float(distance) < fabs_float(this->step)) {
-            this->current = this->target;
-        } else {
-            this->current = this->current + this->step;
+        delta = target - this->current;
+        delta = delta / frames;
+        if (fabs_float(delta) < 1.0f) {
+            if (delta > 0.0f) {
+                delta = 1.0f;
+            } else {
+                delta = -1.0f;
+            }
         }
-        this->value = (s32)this->current;
+        this->step = delta;
     }
 }
 
-TWindowLayoutCountingNumber::~TWindowLayoutCountingNumber() {}
-
-TWindowLayoutCountingNumber::TWindowLayoutCountingNumber(ValueLayoutRecord *rec, s32 client) : TWindowLayoutNumber(rec, client) {
-    this->target = this->value;
-    this->current = this->value;
+void TWindowLayoutCountingNumber::set_all_values(s32 value) {
+    this->target = (f32) value;
+    this->current = (f32) value;
+    this->value = value;
     this->step = 0.0f;
 }

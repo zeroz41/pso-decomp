@@ -14,31 +14,18 @@ s32 get_small_font_glyph_id(s32);
 void build_small_font_glyph_quad(s32, TexturedQuad *);
 }
 
-void TWindowLayoutNumber::calc_size() {
-    s32 n;
-    n = this->value;
-    if (this->flags & 4) {
-        n /= 10;
-        this->width = 10.0f;
-        this->height = 13.0f;
-        while (n > 0) {
-            n /= 10;
-            this->width += 10.0f;
-        }
-        return;
-    }
-    this->height = 18.0f;
-    if (n <= 0) {
-        this->width = (u8)get_font_char_advance(map_char_to_font_code(0x30));
-        return;
-    }
-    this->width = 0.0f;
-    while (n > 0) {
-        u16 glyph = ((u16 (*)(s32))map_char_to_font_code)((u16)(n % 10) + 0x30);
-        this->width += (u8)get_font_char_advance(glyph);
-        n /= 10;
-    }
+TWindowLayoutNumber::TWindowLayoutNumber(ValueLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
+    this->x = rec->pos[0];
+    this->y = rec->pos[1];
+    this->depth = rec->depth;
+    this->flags = rec->flags;
+    this->color = rec->color;
+    this->value = rec->value;
 }
+
+TWindowLayoutNumber::~TWindowLayoutNumber() {}
+
+void TWindowLayoutNumber::update() {}
 
 void TWindowLayoutNumber::render(WindowDrawContext *context) {
   f32 t;
@@ -119,15 +106,28 @@ void TWindowLayoutNumber::render(WindowDrawContext *context) {
   }
 }
 
-void TWindowLayoutNumber::update() {}
-
-TWindowLayoutNumber::~TWindowLayoutNumber() {}
-
-TWindowLayoutNumber::TWindowLayoutNumber(ValueLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
-    this->x = rec->pos[0];
-    this->y = rec->pos[1];
-    this->depth = rec->depth;
-    this->flags = rec->flags;
-    this->color = rec->color;
-    this->value = rec->value;
+void TWindowLayoutNumber::calc_size() {
+    s32 n;
+    n = this->value;
+    if (this->flags & 4) {
+        n /= 10;
+        this->width = 10.0f;
+        this->height = 13.0f;
+        while (n > 0) {
+            n /= 10;
+            this->width += 10.0f;
+        }
+        return;
+    }
+    this->height = 18.0f;
+    if (n <= 0) {
+        this->width = (u8)get_font_char_advance(map_char_to_font_code(0x30));
+        return;
+    }
+    this->width = 0.0f;
+    while (n > 0) {
+        u16 glyph = ((u16 (*)(s32))map_char_to_font_code)((u16)(n % 10) + 0x30);
+        this->width += (u8)get_font_char_advance(glyph);
+        n /= 10;
+    }
 }

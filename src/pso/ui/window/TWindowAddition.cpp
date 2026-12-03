@@ -3,10 +3,21 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowAddition.h"
 
-
 const char *TWindowAddition::class_name = "TWindowAddition";
 
-void TWindowAddition::set_position_xy(f32 a, f32 b) { this->content_scale[0] = a; this->content_scale[1] = b; }
+void TWindowAddition::init_addition(u8 *) {
+    m_name = TWindowAddition::class_name;
+    scroll_offset[0] = 0.0f;
+    scroll_offset[1] = 0.0f;
+    set_position_xy(1.0f, 1.0f);
+}
+
+WindowDrawContext *TWindowAddition::get_draw_context() {
+    WindowDrawContext *context = setup_window_draw_context(content_scale);
+    context->inner_x -= scroll_offset[0];
+    context->inner_y -= scroll_offset[1];
+    return context;
+}
 
 void TWindowAddition::step_window_tween() {
     f32 d;
@@ -25,16 +36,4 @@ void TWindowAddition::step_window_tween() {
     scroll_offset[1] = __fnmsubs(0.5f, d, scroll_offset[1]);
 }
 
-WindowDrawContext *TWindowAddition::get_draw_context() {
-    WindowDrawContext *context = setup_window_draw_context(content_scale);
-    context->inner_x -= scroll_offset[0];
-    context->inner_y -= scroll_offset[1];
-    return context;
-}
-
-void TWindowAddition::init_addition(u8 *) {
-    m_name = TWindowAddition::class_name;
-    scroll_offset[0] = 0.0f;
-    scroll_offset[1] = 0.0f;
-    set_position_xy(1.0f, 1.0f);
-}
+void TWindowAddition::set_position_xy(f32 a, f32 b) { this->content_scale[0] = a; this->content_scale[1] = b; }

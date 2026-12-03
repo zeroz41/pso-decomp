@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/system/BmlAccessors.h"
@@ -141,7 +142,6 @@ void reset_target_part_entry(LockOnTargetPart *);
 // TMainCursor and TLockOnCursor are one translation unit: their vtables and the lock-on tasks' sit
 // together in .data in reverse key-function order. Deferred code generation is switched on and off
 // across the file; each deferred stretch is written last to first.
-#pragma defer_codegen off
 
 void TLOC_ListClear::run_task() {
     if (m_target.resolve() != 0 && m_target.get_player()->lock_on_cursor != NULL) {

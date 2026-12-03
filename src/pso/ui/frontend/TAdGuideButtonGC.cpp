@@ -14,45 +14,53 @@ extern "C" s32 draw_menu_font_string_white(const char *, f32, f32, f32);
 extern const GuideButtonPoint guide_button_atlas_origins[4] = {
     {212.0f,78.0f},{190.0f,78.0f},{234.0f,78.0f},{190.0f,100.0f},
 };
-#pragma push
 const char *guide_button_type_name = "TAdGuideButtonGC";
-#pragma pop
 NJS_TEXLIST *guide_button_texture_handle;
 TAdGuideButtonGC *guide_button_instance;
+GuideButtonSpec::GuideButtonSpec() {
+    kind = 0;
+    from.x = 0.0f;
+    from.y = 0.0f;
+    to.x = 0.0f;
+    to.y = 0.0f;
+    alpha = 0xFF;
+    alpha_step = 0xFF;
+    duration = 0;
+    label = "";
+}
 
-void TAdGuideButtonGC::draw_label(int style, const char *text) {
-    draw_menu_font_string_white(text, 22.0f + quads[0].x0, 1.0f + quads[0].y0, 22.0f);
-}
-void TAdGuideButtonGC::draw_quad(int style) {
-    if (guide_button_texture_handle != NULL) {
-        set_texture_list(guide_button_texture_handle);
-        begin_screen_draw(1);
-        set_draw_texture_and_color(0,-1);
-        draw_textured_quad_at_depth((f32 *)quads, 0.5f);
-        end_screen_draw();
+void create_guide_button(TObject *parent, GuideButtonSpec *spec) {
+    if (guide_button_instance == NULL) {
+        guide_button_instance = new TAdGuideButtonGC(parent);
+        if (guide_button_instance != NULL) guide_button_instance->setup_button(spec);
     }
 }
-void TAdGuideButtonGC::render() {
-    if (TMainTask::get_render_pass() != 1) {
-        draw_quad(0);
-        draw_label(0,label);
-    }
+
+TAdGuideButtonGC::TAdGuideButtonGC(TObject *parent) : TObject(parent) {
+    m_name = guide_button_type_name;
+    frame = -1;
+    settled_frames = 0;
+    guide_button_texture_handle = get_player_tex_texture_list();
+    active = 0;
 }
-void TAdGuideButtonGC::setup_button(GuideButtonSpec *spec) {
+
+TAdGuideButtonGC::~TAdGuideButtonGC() {
+    if (guide_button_instance != NULL) guide_button_instance = NULL;
+}
+
+void TAdGuideButtonGC::run_task() {
     s32 i;
-    this->kind = spec->kind;
-    copy_vec2((&this->from), &spec->from);
-    copy_vec2((&this->to), &spec->to);
-    this->alpha_step = spec->alpha_step;
-    this->duration = spec->duration;
-    this->label = spec->label;
-    this->active = 1;
-    for (i = 0; i < ARRAY_COUNT(this->quads); i++) {
-        this->quads[i].u0 = guide_button_atlas_origins[this->kind].x / 256.0f;
-        this->quads[i].v0 = guide_button_atlas_origins[this->kind].y / 256.0f;
-        this->quads[i].u1 = (20.0f + guide_button_atlas_origins[this->kind].x) / 256.0f;
-        this->quads[i].v1 = (20.0f + guide_button_atlas_origins[this->kind].y) / 256.0f;
-        this->alpha[i] = spec->alpha;
+    if (this->active != 0) {
+        if (this->frame < this->duration) {
+            this->frame++;
+        }
+        for (i = 0; i < ARRAY_COUNT(this->alpha); i++) {
+            if (this->alpha[i] < 0xFF) {
+                this->alpha[i] += this->alpha_step;
+            }
+            this->alpha[i] = this->alpha[i] > 0xFF ? 0xFF : this->alpha[i];
+        }
+        update_trail_quads();
     }
 }
 
@@ -84,49 +92,41 @@ void TAdGuideButtonGC::update_trail_quads() {
     }
 }
 
-void TAdGuideButtonGC::run_task() {
+void TAdGuideButtonGC::setup_button(GuideButtonSpec *spec) {
     s32 i;
-    if (this->active != 0) {
-        if (this->frame < this->duration) {
-            this->frame++;
-        }
-        for (i = 0; i < ARRAY_COUNT(this->alpha); i++) {
-            if (this->alpha[i] < 0xFF) {
-                this->alpha[i] += this->alpha_step;
-            }
-            this->alpha[i] = this->alpha[i] > 0xFF ? 0xFF : this->alpha[i];
-        }
-        update_trail_quads();
+    this->kind = spec->kind;
+    copy_vec2((&this->from), &spec->from);
+    copy_vec2((&this->to), &spec->to);
+    this->alpha_step = spec->alpha_step;
+    this->duration = spec->duration;
+    this->label = spec->label;
+    this->active = 1;
+    for (i = 0; i < ARRAY_COUNT(this->quads); i++) {
+        this->quads[i].u0 = guide_button_atlas_origins[this->kind].x / 256.0f;
+        this->quads[i].v0 = guide_button_atlas_origins[this->kind].y / 256.0f;
+        this->quads[i].u1 = (20.0f + guide_button_atlas_origins[this->kind].x) / 256.0f;
+        this->quads[i].v1 = (20.0f + guide_button_atlas_origins[this->kind].y) / 256.0f;
+        this->alpha[i] = spec->alpha;
     }
 }
 
-TAdGuideButtonGC::~TAdGuideButtonGC() {
-    if (guide_button_instance != NULL) guide_button_instance = NULL;
-}
-TAdGuideButtonGC::TAdGuideButtonGC(TObject *parent) : TObject(parent) {
-    m_name = guide_button_type_name;
-    frame = -1;
-    settled_frames = 0;
-    guide_button_texture_handle = get_player_tex_texture_list();
-    active = 0;
-}
-void create_guide_button(TObject *parent, GuideButtonSpec *spec) {
-    if (guide_button_instance == NULL) {
-        guide_button_instance = new TAdGuideButtonGC(parent);
-        if (guide_button_instance != NULL) guide_button_instance->setup_button(spec);
+void TAdGuideButtonGC::render() {
+    if (TMainTask::get_render_pass() != 1) {
+        draw_quad(0);
+        draw_label(0,label);
     }
 }
-#pragma push
-GuideButtonSpec::GuideButtonSpec() {
-    kind = 0;
-    from.x = 0.0f;
-    from.y = 0.0f;
-    to.x = 0.0f;
-    to.y = 0.0f;
-    alpha = 0xFF;
-    alpha_step = 0xFF;
-    duration = 0;
-    label = "";
+
+void TAdGuideButtonGC::draw_quad(int style) {
+    if (guide_button_texture_handle != NULL) {
+        set_texture_list(guide_button_texture_handle);
+        begin_screen_draw(1);
+        set_draw_texture_and_color(0,-1);
+        draw_textured_quad_at_depth((f32 *)quads, 0.5f);
+        end_screen_draw();
+    }
 }
 
-#pragma pop
+void TAdGuideButtonGC::draw_label(int style, const char *text) {
+    draw_menu_font_string_white(text, 22.0f + quads[0].x0, 1.0f + quads[0].y0, 22.0f);
+}

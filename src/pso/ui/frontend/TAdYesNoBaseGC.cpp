@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/system/vector.h"
 #include "pso/ui/window/WindowMenuFactory.h"

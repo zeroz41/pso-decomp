@@ -24,6 +24,45 @@ NJS_TEXNAME chr_select_ad_pic_2_texnames[8] = {
 __declspec(section ".data") NJS_TEXLIST chr_select_ad_pic_2_texture_descriptor = {chr_select_ad_pic_2_texnames, 8};
 const char *TAdBackGC::class_name = "TAdBackGC";
 
+NJS_TEXLIST *chr_select_ad_pic_texture;
+void register_texture_f256_ad_pic_2(void) { chr_select_ad_pic_texture = &chr_select_ad_pic_2_texture_descriptor; load_streamed_prs_texture("f256_ad_pic_2", &chr_select_ad_pic_2_texture_descriptor); }
+
+void free_global() {
+    if (chr_select_ad_pic_texture != NULL) {
+        release_texture_list(chr_select_ad_pic_texture);
+        chr_select_ad_pic_texture = NULL;
+    }
+}
+
+TAdBackGC::TAdBackGC(TObject *parent) : TObject(parent) {
+    m_name = TAdBackGC::class_name;
+    m_depth = -400.0f;
+    render_direct = 1;
+}
+
+TAdBackGC::~TAdBackGC() {}
+
+void TAdBackGC::run_task() {  }
+
+void TAdBackGC::render() {
+    if (render_direct == 0) {
+        if (defer_render() == 0) {
+            set_depth_buffer_settings_2();
+            goto draw;
+        }
+    } else if (TMainTask::get_render_pass() != 1) {
+draw:
+        draw_backdrop();
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 10);
+        draw_title_background_layer(&chr_select_ad_pic_2_texture_descriptor, 0, -1, m_depth);
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 6);
+        if (render_direct == 0) {
+            restore_saved_depth_alpha_state();
+        }
+    }
+}
 
 void TAdBackGC::draw_backdrop() {
     ColorLineVertex pos[4];
@@ -48,44 +87,3 @@ void TAdBackGC::draw_backdrop() {
     fan.colors[3] = 0xFF;
     draw_polygon_2d((NJS_POINT2COL *)&fan, 4, 3, this->m_depth - 0.01f);
 }
-
-
-void TAdBackGC::render() {
-    if (render_direct == 0) {
-        if (defer_render() == 0) {
-            set_depth_buffer_settings_2();
-            goto draw;
-        }
-    } else if (TMainTask::get_render_pass() != 1) {
-draw:
-        draw_backdrop();
-        set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 10);
-        draw_title_background_layer(&chr_select_ad_pic_2_texture_descriptor, 0, -1, m_depth);
-        set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 6);
-        if (render_direct == 0) {
-            restore_saved_depth_alpha_state();
-        }
-    }
-}
-
-void TAdBackGC::run_task() {  }
-
-TAdBackGC::~TAdBackGC() {}
-TAdBackGC::TAdBackGC(TObject *parent) : TObject(parent) {
-    m_name = TAdBackGC::class_name;
-    m_depth = -400.0f;
-    render_direct = 1;
-}
-
-NJS_TEXLIST *chr_select_ad_pic_texture;
-
-void free_global() {
-    if (chr_select_ad_pic_texture != NULL) {
-        release_texture_list(chr_select_ad_pic_texture);
-        chr_select_ad_pic_texture = NULL;
-    }
-}
-void register_texture_f256_ad_pic_2(void) { chr_select_ad_pic_texture = &chr_select_ad_pic_2_texture_descriptor; load_streamed_prs_texture("f256_ad_pic_2", &chr_select_ad_pic_2_texture_descriptor); }
-

@@ -29,44 +29,9 @@ WindowDescriptor quantity_window_layout = {
 
 const char *TWindowQuantity::class_name = "TWindowQuantity";
 
-void TWindowQuantity::set_quantity(s32 quantity) {
-    ((TWindowLayoutNumber *)get_array_entry(1))->value = quantity;
+TWindowQuantity *create_window_quantity(s32 client) {
+    return new TWindowQuantity(client);
 }
-
-// Shows how many of the item the player carries (1 for an item that does not stack).
-void TWindowQuantity::set_entry_count(TItem *item) {
-    s32 amount;
-    TWindowLayoutNumber *entry;
-
-    entry = (TWindowLayoutNumber *)get_array_entry(1);
-    if (item == NULL) {
-        entry->value = 0;
-        return;
-    }
-    amount = item->get_amount();
-    if (amount <= 0) {
-        entry->value = 1;
-        return;
-    }
-    entry->value = amount;
-}
-
-void TWindowQuantity::set_position(WindowDrawContext *context) {
-    draw_window_tab(context, &context->inner_x, width, 3);
-}
-
-void TWindowQuantity::render() {
-    WindowDrawContext *context = setup_window_draw_context(scale);
-    set_position(context);
-    draw_visible_window_entries(this, &entry_list, context);
-}
-
-void TWindowQuantity::run_task() {
-    update_window();
-    update_window_entry_list(&entry_list);
-}
-
-TWindowQuantity::~TWindowQuantity() {}
 
 TWindowQuantity::TWindowQuantity(s32 client) : TWindowBase((u8 *)&quantity_window_layout, (s16)client, (u8 *)(get_window_layout_position(42))) {
     TWindowLayoutRect *e1;
@@ -92,6 +57,41 @@ TWindowQuantity::TWindowQuantity(s32 client) : TWindowBase((u8 *)&quantity_windo
     }
 }
 
-TWindowQuantity *create_window_quantity(s32 client) {
-    return new TWindowQuantity(client);
+TWindowQuantity::~TWindowQuantity() {}
+
+void TWindowQuantity::run_task() {
+    update_window();
+    update_window_entry_list(&entry_list);
+}
+
+void TWindowQuantity::render() {
+    WindowDrawContext *context = setup_window_draw_context(scale);
+    set_position(context);
+    draw_visible_window_entries(this, &entry_list, context);
+}
+
+void TWindowQuantity::set_position(WindowDrawContext *context) {
+    draw_window_tab(context, &context->inner_x, width, 3);
+}
+
+// Shows how many of the item the player carries (1 for an item that does not stack).
+void TWindowQuantity::set_entry_count(TItem *item) {
+    s32 amount;
+    TWindowLayoutNumber *entry;
+
+    entry = (TWindowLayoutNumber *)get_array_entry(1);
+    if (item == NULL) {
+        entry->value = 0;
+        return;
+    }
+    amount = item->get_amount();
+    if (amount <= 0) {
+        entry->value = 1;
+        return;
+    }
+    entry->value = amount;
+}
+
+void TWindowQuantity::set_quantity(s32 quantity) {
+    ((TWindowLayoutNumber *)get_array_entry(1))->value = quantity;
 }

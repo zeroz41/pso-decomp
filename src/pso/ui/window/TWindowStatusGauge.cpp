@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "types.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/ui/window/WindowDrawContext.h"
@@ -16,7 +14,6 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/object/base/TObjCharaHelpers.h"
-
 
 TWindowStatusGauge::TWindowStatusGauge(StatusGaugeLayout *source, s32 client)
     : TWindowLayoutEntry(client) {

@@ -15,16 +15,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/HeadingEntry.h"
 
-void TWindowMenuIconLine::add_list_entry(u8 icon, const char *src, s32 item) {
-    if (this->entry_count < this->entry_capacity) {
-        ((ItemListRow *)get_array_entry(entry_count))->init_list_entry(icon, src, item);
-        this->entry_count = (this->entry_count + 1);
-    }
-}
-
-
-
-
 const char *TWindowShop::class_name = "TWindowShop";
 
 // Item list window position per camera id (1, 2, 3-4).
@@ -32,41 +22,19 @@ static const NJS_POINT2 shop_judgment_item_list_rect_table[3] = {
     { 385.0f, 184.0f }, { 385.0f, 104.0f }, { 300.0f, 104.0f }
 };
 
-
-void TWindowShop::init_list_window(const char *title) {
-    this->m_name = TWindowShop::class_name;
-    ensure_status_display(title);
-    create_menu_scroll_bar();
-    this->set_depth(39000.0f);
-    if (TCameraCtrl::get_camera_id() > 2) {
-        set_position_xy(0.75f, 0.75f);
-    }
-    this->capacity = 0;
+TWindowShop::TWindowShop(const char *title, u32 count, s32 client)
+    : TWindowMenuIconLine((u8 *)get_window_layout_position(38), count, client) {
+    init_list_window(title);
 }
 
-
-TWindowShop *create_item_list_window(const char *title, s32 count, s32 client) {
-    s32 camera_id;
-    camera_id = TCameraCtrl::get_camera_id();
-    switch (camera_id) {
-    case 1:
-        set_menu_icon_line_params(&shop_judgment_item_list_rect_table[0], count);
-        break;
-    case 2:
-        set_menu_icon_line_params(&shop_judgment_item_list_rect_table[1], count);
-        break;
-    case 3:
-    case 4:
-        set_menu_icon_line_params(&shop_judgment_item_list_rect_table[2], count);
-        break;
-    }
-    return new TWindowShop(title, count, client);
+TWindowShop::TWindowShop(u8 *parent, const char *title, u32 count, u8 *descriptor)
+    : TWindowMenuIconLine(parent, count, local_client_id, descriptor) {
+    init_list_window(title);
 }
 
+TWindowShop::~TWindowShop() {}
 
-TWindowShop *open_default(const char *title) {
-    return create_item_list_window(title, 64, local_client_id);
-}
+void TWindowShop::run_task() { TWindowMenuIconLine::run_task(); }
 
 void TWindowShop::render() {
     WindowDrawContext *context;
@@ -92,16 +60,42 @@ void TWindowShop::render() {
     }
 }
 
-void TWindowShop::run_task() { TWindowMenuIconLine::run_task(); }
-
-TWindowShop::~TWindowShop() {}
-
-TWindowShop::TWindowShop(u8 *parent, const char *title, u32 count, u8 *descriptor)
-    : TWindowMenuIconLine(parent, count, local_client_id, descriptor) {
-    init_list_window(title);
+TWindowShop *open_default(const char *title) {
+    return create_item_list_window(title, 64, local_client_id);
 }
 
-TWindowShop::TWindowShop(const char *title, u32 count, s32 client)
-    : TWindowMenuIconLine((u8 *)get_window_layout_position(38), count, client) {
-    init_list_window(title);
+TWindowShop *create_item_list_window(const char *title, s32 count, s32 client) {
+    s32 camera_id;
+    camera_id = TCameraCtrl::get_camera_id();
+    switch (camera_id) {
+    case 1:
+        set_menu_icon_line_params(&shop_judgment_item_list_rect_table[0], count);
+        break;
+    case 2:
+        set_menu_icon_line_params(&shop_judgment_item_list_rect_table[1], count);
+        break;
+    case 3:
+    case 4:
+        set_menu_icon_line_params(&shop_judgment_item_list_rect_table[2], count);
+        break;
+    }
+    return new TWindowShop(title, count, client);
+}
+
+void TWindowShop::init_list_window(const char *title) {
+    this->m_name = TWindowShop::class_name;
+    ensure_status_display(title);
+    create_menu_scroll_bar();
+    this->set_depth(39000.0f);
+    if (TCameraCtrl::get_camera_id() > 2) {
+        set_position_xy(0.75f, 0.75f);
+    }
+    this->capacity = 0;
+}
+
+void TWindowMenuIconLine::add_list_entry(u8 icon, const char *src, s32 item) {
+    if (this->entry_count < this->entry_capacity) {
+        ((ItemListRow *)get_array_entry(entry_count))->init_list_entry(icon, src, item);
+        this->entry_count = (this->entry_count + 1);
+    }
 }

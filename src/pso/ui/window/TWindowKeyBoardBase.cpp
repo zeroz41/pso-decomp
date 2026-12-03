@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include <dolphin/ar.h>
 #include "pso/ui/font/TNECFontEORFunction.h"
 #include "pso/player/LocalClientId.h"

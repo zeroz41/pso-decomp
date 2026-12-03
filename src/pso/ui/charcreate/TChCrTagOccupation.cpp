@@ -8,7 +8,43 @@
 #include "fused.h"
 
 const char *chcr_tag_occupation_class_name = "TChCrTagOccupation";
+
+void TChCrTagOccupation::create_all() {
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        TChCrTagOccupation::create(i);
+    }
+}
+
+TChCrTagOccupation *TChCrTagOccupation::create(s32 index) {
+    return new TChCrTagOccupation(tl_03, index);
+}
+
+#pragma push
 #pragma fp_contract on
+
+TChCrTagOccupation::TChCrTagOccupation(TObject *parent, s32 index) : TChCrTag(parent, index) {
+    m_name = chcr_tag_occupation_class_name;
+    m_fade_in_step = 0.033333335f;
+    m_fade_out_step = -0.022222223f;
+    m_highlight_in_step = 0.6666667f;
+    m_highlight_out_step = -0.06666667f;
+    m_slide_start = FUSED_MUL_ADD(0.053333331f, (f32)m_index, 0.8f);
+    m_slide_end = 1.0f;
+}
+#pragma pop
+
+TChCrTagOccupation::~TChCrTagOccupation() {}
+
+s32 TChCrTagOccupation::is_selected() {
+    if (TChCrCharSelect::get_selected_char() == m_index) return 1;
+    return 0;
+}
+
+void TChCrTagOccupation::render() { draw_occupation(); }
+#pragma push
+#pragma fp_contract on
+
 void TChCrTagOccupation::draw_occupation() {
     f32 t;
     f32 s;
@@ -38,36 +74,4 @@ void TChCrTagOccupation::draw_occupation() {
     pos.y = __fmadds(108.0f, (f32)m_index, pos.y);
     draw_ui_sprite_shaded(id, &pos, &scale, depth, 1.0f, FUSED_MUL_ADD(0.75f, s * s, 0.25f));
 }
-#pragma fp_contract reset
-
-void TChCrTagOccupation::render() { draw_occupation(); }
-
-s32 TChCrTagOccupation::is_selected() {
-    if (TChCrCharSelect::get_selected_char() == m_index) return 1;
-    return 0;
-}
-
-TChCrTagOccupation::~TChCrTagOccupation() {}
-
-#pragma fp_contract on
-TChCrTagOccupation::TChCrTagOccupation(TObject *parent, s32 index) : TChCrTag(parent, index) {
-    m_name = chcr_tag_occupation_class_name;
-    m_fade_in_step = 0.033333335f;
-    m_fade_out_step = -0.022222223f;
-    m_highlight_in_step = 0.6666667f;
-    m_highlight_out_step = -0.06666667f;
-    m_slide_start = FUSED_MUL_ADD(0.053333331f, (f32)m_index, 0.8f);
-    m_slide_end = 1.0f;
-}
-#pragma fp_contract reset
-
-TChCrTagOccupation *TChCrTagOccupation::create(s32 index) {
-    return new TChCrTagOccupation(tl_03, index);
-}
-
-void TChCrTagOccupation::create_all() {
-    s32 i;
-    for (i = 0; i < 3; i++) {
-        TChCrTagOccupation::create(i);
-    }
-}
+#pragma pop

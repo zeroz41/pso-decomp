@@ -7,41 +7,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 
-
-void TWindowMenuIconLine::disable_decide_sound() {
-    state_flags |= 0x100;
-}
-
-void TWindowMenuIconLine::refresh_equipment_list() {
-    save_cursor_selection();
-    reset_list();
-    build_equipment_list();
-    clamp_selection_to_valid_entry();
-}
-
-u8 TWindowMenuIconLine::get_class_weapon_icon_index(TObjPlayer *player) {
-    CharacterAppearanceFields *appearance = &player->appearance;
-    if (appearance == NULL) return 51;
-    if (appearance->classFlags & 0x20) return 0;
-    if (appearance->classFlags & 0x40) return 1;
-    return 2;
-}
-
-void TWindowMenuIconLine::add_status_line(u8 category_icon, TItem *item, s32 slot) {
-    ItemListRow *row = (ItemListRow *)get_array_entry(entry_count);
-    if (item == NULL) {
-        row->init_status_entry(category_icon, 0, slot);
-        row->x += 18.0f;
-        row->category_style = 0xFFAAAAAA;
-    } else {
-        row->init_item_row(item, slot);
-    }
-    if (category_icon == 4) {
-        row->x += 18.0f;
-    }
-    entry_count++;
-}
-
 // The equip menu's list: weapon, armor and the units in its slots, shield,
 // mag.
 void TWindowMenuIconLine::build_equipment_list() {
@@ -72,4 +37,38 @@ void TWindowMenuIconLine::build_equipment_list() {
         item = TObjPlayer::get_slot_value(player->equipped_items.items, 1);
         add_status_line(3, item, 1);
     }
+}
+
+void TWindowMenuIconLine::add_status_line(u8 category_icon, TItem *item, s32 slot) {
+    ItemListRow *row = (ItemListRow *)get_array_entry(entry_count);
+    if (item == NULL) {
+        row->init_status_entry(category_icon, 0, slot);
+        row->x += 18.0f;
+        row->category_style = 0xFFAAAAAA;
+    } else {
+        row->init_item_row(item, slot);
+    }
+    if (category_icon == 4) {
+        row->x += 18.0f;
+    }
+    entry_count++;
+}
+
+u8 TWindowMenuIconLine::get_class_weapon_icon_index(TObjPlayer *player) {
+    CharacterAppearanceFields *appearance = &player->appearance;
+    if (appearance == NULL) return 51;
+    if (appearance->classFlags & 0x20) return 0;
+    if (appearance->classFlags & 0x40) return 1;
+    return 2;
+}
+
+void TWindowMenuIconLine::refresh_equipment_list() {
+    save_cursor_selection();
+    reset_list();
+    build_equipment_list();
+    clamp_selection_to_valid_entry();
+}
+
+void TWindowMenuIconLine::disable_decide_sound() {
+    state_flags |= 0x100;
 }

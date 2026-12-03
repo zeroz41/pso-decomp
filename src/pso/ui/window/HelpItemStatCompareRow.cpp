@@ -16,71 +16,29 @@
 #include "pso/system/vector.h"
 #include <string.h>
 
-void HelpItemStatCompareRow::update_visible_flags() {
-    if ((flags & 4) || (flags & 8)) {
-        if (!(flags & 4)) {
-            set_value(0);
-        }
-        if (!(flags & 8)) {
-            set_compare_value(0);
-        }
-    }
+int HelpItemStatCompareRow::is_flag20_set() {
+    return flags & 0x20;
 }
 
-void HelpItemStatCompareRow::draw_number_value(f32 *pos, s32 value, s32 color, s32 percent) {
-    f32 xy[2];
-
-    text_builder_reset();
-    text_builder_append_int(value);
-    if (percent) {
-        text_builder_append("%");
-    }
-    xy[0] = pos[0] - (f32)calc_text_width(get_shared_text_buffer());
-    xy[1] = pos[1];
-    draw_window_text(xy, get_shared_text_buffer(), color, 0, 1000000.0f);
-}
-
-void HelpItemStatCompareRow::set_compare_enabled(s32 enable) {
-    if (enable != 0) {
-        flags |= 0x10;
-        return;
-    }
-    flags &= ~0x10;
-}
-
-void HelpItemStatCompareRow::set_compare_value(s32 value) {
-    flags |= 8;
-    compare_value = value;
-}
-
-void HelpItemStatCompareRow::set_compare_color(s32 new_value) {
-    if (value == new_value) {
-        color = -1;
-        return;
-    }
-    if (value > new_value) {
-        color = 0xFF77E8FF;
-    } else {
-        color = 0xFFDD8C41;
-    }
-    highlight_timer = 30;
-    set_value(new_value);
-}
-
-void HelpItemStatCompareRow::set_value(s32 value) {
-    flags |= 4;
-    this->value = value;
-}
-
-void HelpItemStatCompareRow::set_help_text(const char *str) {
-    s32 len;
-
-    delete[] label;
+HelpItemStatCompareRow::HelpItemStatCompareRow(PointLayoutRecord *rec, s32 client) : TWindowLayoutEntry(client) {
+    copy_vec2(pos, rec->pos);
+    color = -1;
+    highlight_timer = 0;
     label = NULL;
-    if (str != NULL) {
-        len = (s32)measure_string_len(str);
-        label = new char[len + 1];
-        strncpy(label, str, (u32)len + 1);
+    value = 0;
+    compare_value = 0;
+}
+
+HelpItemStatCompareRow::~HelpItemStatCompareRow() {
+    delete[] label;
+}
+
+void HelpItemStatCompareRow::update() {
+    if (highlight_timer > 0) {
+        highlight_timer--;
+        if (highlight_timer <= 0) {
+            color = -1;
+        }
     }
 }
 
@@ -120,28 +78,70 @@ void HelpItemStatCompareRow::render(WindowDrawContext *context) {
     }
 }
 
-void HelpItemStatCompareRow::update() {
-    if (highlight_timer > 0) {
-        highlight_timer--;
-        if (highlight_timer <= 0) {
-            color = -1;
-        }
+void HelpItemStatCompareRow::set_help_text(const char *str) {
+    s32 len;
+
+    delete[] label;
+    label = NULL;
+    if (str != NULL) {
+        len = (s32)measure_string_len(str);
+        label = new char[len + 1];
+        strncpy(label, str, (u32)len + 1);
     }
 }
 
-HelpItemStatCompareRow::~HelpItemStatCompareRow() {
-    delete[] label;
+void HelpItemStatCompareRow::set_value(s32 value) {
+    flags |= 4;
+    this->value = value;
 }
 
-HelpItemStatCompareRow::HelpItemStatCompareRow(PointLayoutRecord *rec, s32 client) : TWindowLayoutEntry(client) {
-    copy_vec2(pos, rec->pos);
-    color = -1;
-    highlight_timer = 0;
-    label = NULL;
-    value = 0;
-    compare_value = 0;
+void HelpItemStatCompareRow::set_compare_color(s32 new_value) {
+    if (value == new_value) {
+        color = -1;
+        return;
+    }
+    if (value > new_value) {
+        color = 0xFF77E8FF;
+    } else {
+        color = 0xFFDD8C41;
+    }
+    highlight_timer = 30;
+    set_value(new_value);
 }
 
-int HelpItemStatCompareRow::is_flag20_set() {
-    return flags & 0x20;
+void HelpItemStatCompareRow::set_compare_value(s32 value) {
+    flags |= 8;
+    compare_value = value;
+}
+
+void HelpItemStatCompareRow::set_compare_enabled(s32 enable) {
+    if (enable != 0) {
+        flags |= 0x10;
+        return;
+    }
+    flags &= ~0x10;
+}
+
+void HelpItemStatCompareRow::draw_number_value(f32 *pos, s32 value, s32 color, s32 percent) {
+    f32 xy[2];
+
+    text_builder_reset();
+    text_builder_append_int(value);
+    if (percent) {
+        text_builder_append("%");
+    }
+    xy[0] = pos[0] - (f32)calc_text_width(get_shared_text_buffer());
+    xy[1] = pos[1];
+    draw_window_text(xy, get_shared_text_buffer(), color, 0, 1000000.0f);
+}
+
+void HelpItemStatCompareRow::update_visible_flags() {
+    if ((flags & 4) || (flags & 8)) {
+        if (!(flags & 4)) {
+            set_value(0);
+        }
+        if (!(flags & 8)) {
+            set_compare_value(0);
+        }
+    }
 }

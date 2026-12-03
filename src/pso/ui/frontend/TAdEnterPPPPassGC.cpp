@@ -28,35 +28,79 @@ const char *TAdEnterPPPPassGC::name = "TAdEnterPPPPassGC";
 
 typedef void (TAdEnterPPPPassGC::*StateHandler)();
 
+char ppp_password_buffer[32] = "";
 
-void TAdEnterPPPPassGC::render() {
-    if (TMainTask::get_render_pass() == 1) { return;
+TAdEnterPPPPassGC::TAdEnterPPPPassGC(TObject *parent) : TAdEnterBaseGC(parent) {
+    s32 ok;
+    m_name = TAdEnterPPPPassGC::name;
+    reset(3);
+    password_entry_dispatch_state = 0;
+    text_length = 0;
+    if (load_network_info() != 0) {
+        init_account_entries();
+    } else {
+        request_main_phase(MAIN_PHASE_MODEM_CHECK);
+        queue_destruction();
+        return;
+    }
+    ok = 0;
+    if (has_broadband_adapter() != 0) {
+        if (is_pppoe_selected()) {
+            if (*get_ppp_password() != 0) {
+                ok = 1;
+            }
+        } else {
+            ok = 1;
+        }
+    } else if (has_network_adapter(1) != 0 && *get_modem_login_password() != 0) {
+        ok = 1;
+    }
+    if (ok != 0) {
+        TAdMultiChgGameModeGC::open_enter_serial_access_scene();
+        queue_destruction();
+        return;
+    }
+    create_parts();
+}
+
+TAdEnterPPPPassGC::~TAdEnterPPPPassGC() {}
+
+void TAdEnterPPPPassGC::set_password(const char *password) {
+    if ((has_broadband_adapter() != 0) && is_pppoe_selected()) {
+        set_ppp_password(password);
+        return;
+    }
+    memset(ppp_password_buffer, 0, sizeof(ppp_password_buffer));
+    strncpy(ppp_password_buffer, password, sizeof(ppp_password_buffer) - 1);
+}
+
+void TAdEnterPPPPassGC::run_task() {
+    this->get_title_position(password_screen_status_line_position);
+    this->prev_state = password_entry_dispatch_state;
+    static StateHandler tbl[5] = {
+        (StateHandler)&TAdEnterPPPPassGC::open_keyboard_window,
+        (StateHandler)&TAdEnterPPPPassGC::update_password_input,
+        (StateHandler)&TAdEnterPPPPassGC::request_transition,
+        (StateHandler)&TAdEnterPPPPassGC::forward_chg_game_mode,
+        (StateHandler)&TAdEnterPPPPassGC::close_windows_and_advance,
+    };
+    (this->*tbl[password_entry_dispatch_state])();
+    if (this->prev_state != password_entry_dispatch_state) {
+        this->close_delay_ticks = 0;
     }
 }
 
-void TAdEnterPPPPassGC::close_windows_and_advance(void *arg) {
-    s32 tick;
-    if (prompt_window != NULL) {
-        prompt_window->close();
-        prompt_window = NULL;
+void TAdEnterPPPPassGC::open_keyboard_window(void *arg) {
+    prompt_window = show_message_window(this, 3);
+    callback_window = create_default_callback();
+    if (select_cursor != NULL) {
+        select_cursor->reset_entries();
+        select_cursor->append_entry(pass_selection_positions[2]);
+        select_cursor->lock_navigation();
     }
-    if (callback_window != NULL) {
-        callback_window->close();
-        callback_window = NULL;
-    }
-    if (password_entry_keyboard_control != NULL) {
-        password_entry_keyboard_control->queue_destruction();
-        password_entry_keyboard_control = NULL;
-    }
-    tick = close_delay_ticks + 1;
-    close_delay_ticks = tick;
-    if ((f32)tick > 5.5f) {
-        password_entry_dispatch_state = pending_dispatch_state;
-    }
+    password_entry_keyboard_control = TAdEnterSerialAccessGC::create_keyboard_control(this, 3);
+    password_entry_dispatch_state = 1;
 }
-
-void TAdEnterPPPPassGC::forward_chg_game_mode(void *arg) { TAdMultiChgGameModeGC::open_enter_serial_access_scene(); }
-void TAdEnterPPPPassGC::request_transition(void *arg) { TAdMultiChgGameModeGC::open_lic_agreement_scene(); }
 
 void TAdEnterPPPPassGC::update_password_input(void *arg) {
     char *buf;
@@ -116,77 +160,32 @@ void TAdEnterPPPPassGC::update_password_input(void *arg) {
     text_length = strlen(buf);
     delete[] buf;
 }
+void TAdEnterPPPPassGC::request_transition(void *arg) { TAdMultiChgGameModeGC::open_lic_agreement_scene(); }
 
-void TAdEnterPPPPassGC::open_keyboard_window(void *arg) {
-    prompt_window = show_message_window(this, 3);
-    callback_window = create_default_callback();
-    if (select_cursor != NULL) {
-        select_cursor->reset_entries();
-        select_cursor->append_entry(pass_selection_positions[2]);
-        select_cursor->lock_navigation();
+void TAdEnterPPPPassGC::forward_chg_game_mode(void *arg) { TAdMultiChgGameModeGC::open_enter_serial_access_scene(); }
+
+void TAdEnterPPPPassGC::close_windows_and_advance(void *arg) {
+    s32 tick;
+    if (prompt_window != NULL) {
+        prompt_window->close();
+        prompt_window = NULL;
     }
-    password_entry_keyboard_control = TAdEnterSerialAccessGC::create_keyboard_control(this, 3);
-    password_entry_dispatch_state = 1;
-}
-
-char ppp_password_buffer[32] = "";
-
-void TAdEnterPPPPassGC::run_task() {
-    this->get_title_position(password_screen_status_line_position);
-    this->prev_state = password_entry_dispatch_state;
-    static StateHandler tbl[5] = {
-        (StateHandler)&TAdEnterPPPPassGC::open_keyboard_window,
-        (StateHandler)&TAdEnterPPPPassGC::update_password_input,
-        (StateHandler)&TAdEnterPPPPassGC::request_transition,
-        (StateHandler)&TAdEnterPPPPassGC::forward_chg_game_mode,
-        (StateHandler)&TAdEnterPPPPassGC::close_windows_and_advance,
-    };
-    (this->*tbl[password_entry_dispatch_state])();
-    if (this->prev_state != password_entry_dispatch_state) {
-        this->close_delay_ticks = 0;
+    if (callback_window != NULL) {
+        callback_window->close();
+        callback_window = NULL;
+    }
+    if (password_entry_keyboard_control != NULL) {
+        password_entry_keyboard_control->queue_destruction();
+        password_entry_keyboard_control = NULL;
+    }
+    tick = close_delay_ticks + 1;
+    close_delay_ticks = tick;
+    if ((f32)tick > 5.5f) {
+        password_entry_dispatch_state = pending_dispatch_state;
     }
 }
 
-void TAdEnterPPPPassGC::set_password(const char *password) {
-    if ((has_broadband_adapter() != 0) && is_pppoe_selected()) {
-        set_ppp_password(password);
-        return;
+void TAdEnterPPPPassGC::render() {
+    if (TMainTask::get_render_pass() == 1) { return;
     }
-    memset(ppp_password_buffer, 0, sizeof(ppp_password_buffer));
-    strncpy(ppp_password_buffer, password, sizeof(ppp_password_buffer) - 1);
-}
-
-TAdEnterPPPPassGC::~TAdEnterPPPPassGC() {}
-
-TAdEnterPPPPassGC::TAdEnterPPPPassGC(TObject *parent) : TAdEnterBaseGC(parent) {
-    s32 ok;
-    m_name = TAdEnterPPPPassGC::name;
-    reset(3);
-    password_entry_dispatch_state = 0;
-    text_length = 0;
-    if (load_network_info() != 0) {
-        init_account_entries();
-    } else {
-        request_main_phase(MAIN_PHASE_MODEM_CHECK);
-        queue_destruction();
-        return;
-    }
-    ok = 0;
-    if (has_broadband_adapter() != 0) {
-        if (is_pppoe_selected()) {
-            if (*get_ppp_password() != 0) {
-                ok = 1;
-            }
-        } else {
-            ok = 1;
-        }
-    } else if (has_network_adapter(1) != 0 && *get_modem_login_password() != 0) {
-        ok = 1;
-    }
-    if (ok != 0) {
-        TAdMultiChgGameModeGC::open_enter_serial_access_scene();
-        queue_destruction();
-        return;
-    }
-    create_parts();
 }

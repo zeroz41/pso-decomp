@@ -1,4 +1,3 @@
-#pragma defer_codegen on
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -31,6 +30,7 @@
 #include "pso/system/GameModeQueries.h"
 
 const char *shop_delete_item_window_name = "TShopDeleteItemWindow";
+
 TShopDeleteItemWindow::TShopDeleteItemWindow(TObject *parent, TShopWindowBase *owner, TObjPlayer *player) : TShopWindowBase(parent) {
     m_name = shop_delete_item_window_name;
     state = 0;
@@ -166,6 +166,7 @@ void TShopDeleteItemWindow::open_item_list() {
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
+
 void TShopDeleteItemWindow::update_item_select() {
     TItemData item;
     s32 count;

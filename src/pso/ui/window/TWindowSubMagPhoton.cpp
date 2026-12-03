@@ -33,36 +33,11 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/vector.h"
 #include "pso/system/SoundEffect.h"
-#pragma push
 
 extern const s8 photon_blast_slot_order[4] = { 1, 2, 0, 0 };
 extern const u8 photon_blast_entry_indices[4] = { 3, 1, 2, 0 };
 
-void TWindowSubMagPhoton::get_cursor_origin(NJS_POINT2 *position) {
-    WindowSpritePart *entry = static_cast<WindowSpritePart *>(get_array_entry(photon_blast_entry_indices[static_cast<s8>(selected_blast_index)]));
-    set_relative_pos(position, entry);
-}
-
-void TWindowSubMagPhoton::init_photon_blast_entries() {
-    MagStats stats;
-    s32 i;
-    stats.init();
-    mag_item->deserialize_mag(&stats);
-    for (i = 0; i < 3; i++) {
-        s32 blast = stats.get_photon_blast(i);
-        photon_blasts[photon_blast_slot_order[i]] = blast;
-        WindowSpritePart *e = (WindowSpritePart *)this->get_array_entry(i + 1);
-        if (blast != -1) {
-            draw_action_palette_icon(e, 5, blast);
-        } else {
-            draw_action_palette_icon(e, 0, 0);
-        }
-    }
-}
-
 const char *TWindowSubMagPhoton::class_name = "TWindowSubMagPhoton";
-#pragma pop
-
 
 SubMagPhotonWindowLayout window_sub_mag_photon_layout_entries = {
     4, 1,
@@ -77,17 +52,55 @@ WindowDescriptor TWindowSubMagPhoton::layout_descriptor = {
     {186.0f, 160.0f}, 50050.0f, &window_sub_mag_photon_layout_entries, 3,
 };
 
-
-void TWindowSubMagPhoton::handle_cancel() {
-    if (get_active_flag() == 0) {
-        play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8) (this->result_flags | 2);
-    }
+TWindowSubMagPhoton::TWindowSubMagPhoton(const NJS_POINT2 *position, TItemData *mag_state, s32 client)
+    : TWindowBase((u8 *)&TWindowSubMagPhoton::layout_descriptor, client, (u8 *)position) {
+    m_name = class_name;
+    copy_vec2(target_position, const_cast<NJS_POINT2 *>(position));
+    save_position();
+    client_index = client;
+    mag_item = mag_state;
+    result_flags = 0;
+    selected_blast_index = 1;
+    cursor_frame++;
+    init_photon_blast_entries();
 }
 
-void TWindowSubMagPhoton::play_open_sound() {
-    play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8) (this->result_flags | 1);
+TWindowSubMagPhoton::~TWindowSubMagPhoton() {}
+
+void TWindowSubMagPhoton::run_task() {
+    s32 controller_index;
+    ControllerInputContext *context;
+    controller_index = is_player_input_active(((s32) this->client_index));
+    if (this->get_active_flag() == 0) {
+        update_selection_input();
+        context = &controller_input_state.controllers[controller_index];
+        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+            play_open_sound();
+        }
+        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+            handle_cancel();
+        }
+    }
+    update_window();
+    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
+    this->cursor_frame = (this->cursor_frame + 1);
+}
+
+void TWindowSubMagPhoton::render() {
+    WindowDrawContext *ctx;
+    ctx = draw_default_entry();
+    draw_window_frame(ctx);
+    draw_visible_window_entries(
+        this,
+        &this->entry_list,
+        ctx);
+    draw_cursor(ctx);
+}
+
+void TWindowSubMagPhoton::draw_cursor(WindowDrawContext *context) {
+    NJS_POINT2 position;
+    get_cursor_origin(&position);
+    TWindowSubCustomEquip::draw_cursor_sprite(0.8f, context, &position, cursor_frame);
 }
 
 void TWindowSubMagPhoton::update_selection_input() {
@@ -120,53 +133,37 @@ void TWindowSubMagPhoton::update_selection_input() {
     }
 }
 
-void TWindowSubMagPhoton::draw_cursor(WindowDrawContext *context) {
-    NJS_POINT2 position;
-    get_cursor_origin(&position);
-    TWindowSubCustomEquip::draw_cursor_sprite(0.8f, context, &position, cursor_frame);
+void TWindowSubMagPhoton::play_open_sound() {
+    play_sound_effect(0x52D01, 0, 0, 0);
+    this->result_flags = (u8) (this->result_flags | 1);
 }
 
-void TWindowSubMagPhoton::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
-    draw_window_frame(ctx);
-    draw_visible_window_entries(
-        this,
-        &this->entry_list,
-        ctx);
-    draw_cursor(ctx);
+void TWindowSubMagPhoton::handle_cancel() {
+    if (get_active_flag() == 0) {
+        play_sound_effect(0x52F16, 0, 0, 0);
+        this->result_flags = (u8) (this->result_flags | 2);
+    }
 }
 
-void TWindowSubMagPhoton::run_task() {
-    s32 controller_index;
-    ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32) this->client_index));
-    if (this->get_active_flag() == 0) {
-        update_selection_input();
-        context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
-            play_open_sound();
-        }
-        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
-            handle_cancel();
+
+void TWindowSubMagPhoton::init_photon_blast_entries() {
+    MagStats stats;
+    s32 i;
+    stats.init();
+    mag_item->deserialize_mag(&stats);
+    for (i = 0; i < 3; i++) {
+        s32 blast = stats.get_photon_blast(i);
+        photon_blasts[photon_blast_slot_order[i]] = blast;
+        WindowSpritePart *e = (WindowSpritePart *)this->get_array_entry(i + 1);
+        if (blast != -1) {
+            draw_action_palette_icon(e, 5, blast);
+        } else {
+            draw_action_palette_icon(e, 0, 0);
         }
     }
-    update_window();
-    this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
-    this->cursor_frame = (this->cursor_frame + 1);
 }
 
-TWindowSubMagPhoton::~TWindowSubMagPhoton() {}
-
-TWindowSubMagPhoton::TWindowSubMagPhoton(const NJS_POINT2 *position, TItemData *mag_state, s32 client)
-    : TWindowBase((u8 *)&TWindowSubMagPhoton::layout_descriptor, client, (u8 *)position) {
-    m_name = class_name;
-    copy_vec2(target_position, const_cast<NJS_POINT2 *>(position));
-    save_position();
-    client_index = client;
-    mag_item = mag_state;
-    result_flags = 0;
-    selected_blast_index = 1;
-    cursor_frame++;
-    init_photon_blast_entries();
+void TWindowSubMagPhoton::get_cursor_origin(NJS_POINT2 *position) {
+    WindowSpritePart *entry = static_cast<WindowSpritePart *>(get_array_entry(photon_blast_entry_indices[static_cast<s8>(selected_blast_index)]));
+    set_relative_pos(position, entry);
 }

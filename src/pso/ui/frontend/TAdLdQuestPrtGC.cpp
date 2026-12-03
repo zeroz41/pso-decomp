@@ -15,7 +15,47 @@ const u32 particle_tint_colors[6] = {
 };
 const char *TAdLdQuestPrtGC::class_name = "TAdLdQuestPrtGC";
 
-void TAdLdQuestPrtGC::render() {
+int TAdLdQuestPrtGC::get_abs(int value) {
+    return ansi_fp_abs(value);
+}
+
+TAdLdQuestPrtGC::TAdLdQuestPrtGC(TObject *parent) : TObject(parent) {
+    u32 i;
+    m_name = TAdLdQuestPrtGC::class_name;
+    tint_index = 0;
+    tint_timer = 0;
+    frame_count = 0;
+    for (i = 0; i < ARRAY_COUNT(tints); i++) {
+        tints[i].a = (u8)(particle_tint_colors[0] >> 24);
+        tints[i].r = (u8)(particle_tint_colors[0] >> 16);
+        tints[i].g = (u8)(particle_tint_colors[0] >> 8);
+        tints[i].b = (u8)particle_tint_colors[0];
+        particle_pos[i].x = __fmadds(100.0f, ninja_camera.vx, ninja_camera.px) - 11.0f;
+        particle_pos[i].y = __fmadds(100.0f, ninja_camera.vy, ninja_camera.py);
+        particle_pos[i].z = __fmadds(100.0f, ninja_camera.vz, ninja_camera.pz);
+        particle_angles[i].x = i * ANGLE_DEGREES(15);
+        particle_angles[i].y = 0;
+        particle_angles[i].z = i * ANGLE_DEGREES(15);
+        particles[i] = (TParticleCtrl *)create_particle_controller_with_angles(&particle_pos[i], &particle_angles[i], 27, 1, 0x800);
+    }
+    angle_speed[0].x = 0;
+    angle_speed[0].z = 91;
+    angle_speed[1].x = 0;
+    angle_speed[1].z = -91;
+    angle_speed[2].x = 0;
+    angle_speed[2].z = 182;
+    angle_speed[3].x = 0;
+    angle_speed[3].z = -91;
+}
+
+TAdLdQuestPrtGC::~TAdLdQuestPrtGC() {
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(particles); i++) {
+        if (particles[i] != NULL) {
+            particles[i]->queue_destruction();
+            particles[i] = NULL;
+        }
+    }
 }
 
 void TAdLdQuestPrtGC::run_task() {
@@ -60,45 +100,5 @@ void TAdLdQuestPrtGC::run_task() {
     frame_count++;
 }
 
-TAdLdQuestPrtGC::~TAdLdQuestPrtGC() {
-    u32 i;
-    for (i = 0; i < ARRAY_COUNT(particles); i++) {
-        if (particles[i] != NULL) {
-            particles[i]->queue_destruction();
-            particles[i] = NULL;
-        }
-    }
-}
-
-TAdLdQuestPrtGC::TAdLdQuestPrtGC(TObject *parent) : TObject(parent) {
-    u32 i;
-    m_name = TAdLdQuestPrtGC::class_name;
-    tint_index = 0;
-    tint_timer = 0;
-    frame_count = 0;
-    for (i = 0; i < ARRAY_COUNT(tints); i++) {
-        tints[i].a = (u8)(particle_tint_colors[0] >> 24);
-        tints[i].r = (u8)(particle_tint_colors[0] >> 16);
-        tints[i].g = (u8)(particle_tint_colors[0] >> 8);
-        tints[i].b = (u8)particle_tint_colors[0];
-        particle_pos[i].x = __fmadds(100.0f, ninja_camera.vx, ninja_camera.px) - 11.0f;
-        particle_pos[i].y = __fmadds(100.0f, ninja_camera.vy, ninja_camera.py);
-        particle_pos[i].z = __fmadds(100.0f, ninja_camera.vz, ninja_camera.pz);
-        particle_angles[i].x = i * ANGLE_DEGREES(15);
-        particle_angles[i].y = 0;
-        particle_angles[i].z = i * ANGLE_DEGREES(15);
-        particles[i] = (TParticleCtrl *)create_particle_controller_with_angles(&particle_pos[i], &particle_angles[i], 27, 1, 0x800);
-    }
-    angle_speed[0].x = 0;
-    angle_speed[0].z = 91;
-    angle_speed[1].x = 0;
-    angle_speed[1].z = -91;
-    angle_speed[2].x = 0;
-    angle_speed[2].z = 182;
-    angle_speed[3].x = 0;
-    angle_speed[3].z = -91;
-}
-
-int TAdLdQuestPrtGC::get_abs(int value) {
-    return ansi_fp_abs(value);
+void TAdLdQuestPrtGC::render() {
 }

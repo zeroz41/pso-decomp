@@ -1,8 +1,6 @@
 #include "pso/system/TLanguage.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
-#pragma defer_codegen on
-
 
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/ui/window/TObjBagWarnWin4P.h"
@@ -24,14 +22,12 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/TPlyItem.h"
 
-
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
 const char *TObjBagWarnWin::class_name = "TObjBagWarnWin";
 
 const char *TObjBagWarnWin4P::class_name = "TObjBagWarnWin4P";
-
 
 #include "pso/quest/challenge/ChallengeMode.h"
 
@@ -48,20 +44,8 @@ const char *TObjBagWarnWin4P::class_name = "TObjBagWarnWin4P";
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+__declspec(section ".data") f32 TObjBagWarnWin::message_window_size[2] = {350.0f, 120.0f};
+__declspec(section ".data") f32 TObjBagWarnWin4P::message_window_size[2] = {350.0f, 120.0f};
 
 const char *get_message_text(s32 text) {
     return text_language_group_table[11][text];
@@ -238,6 +222,3 @@ s32 is_map_visible() {
     }
     return is_challenge_quest_active() ? 1 : 0;
 }
-
-__declspec(section ".data") f32 TObjBagWarnWin::message_window_size[2] = {350.0f, 120.0f};
-__declspec(section ".data") f32 TObjBagWarnWin4P::message_window_size[2] = {350.0f, 120.0f};

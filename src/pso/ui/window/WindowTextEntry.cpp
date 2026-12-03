@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/ui/font/TNECFontEORFunction.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "types.h"
