@@ -262,7 +262,7 @@ public:
     // Bit 1: hit by a ranged attack (calc_distance_accuracy_penalty); bit 2: a
     // Recon whose Recobox died. Cleared with the attack receipts.
     u32 hit_flags;
-    u8 pad_2E0[0x4];
+    s32 pad_2E0;  // the constructor clears it; nothing else reads it
     u32 target_attribute_mask;  // 1 native, 2 A.Beast, 4 machine (androids), 8 dark: what a weapon's attribute bonus targets
     s16 element_attack[5];  // added to a physical hit, each scaled by the target's element_resist
     s16 element_resist[5];  // percent of the attacker's element_attack taken away

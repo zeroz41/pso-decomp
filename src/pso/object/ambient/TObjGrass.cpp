@@ -910,8 +910,6 @@ void TObjGrass::update_swing_attack() {
     minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
-#pragma push
-#pragma opt_common_subs off
 void TObjGrass::update_charge_attack() {
     if (this->targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(this->targetId);
@@ -996,14 +994,12 @@ void TObjGrass::update_charge_attack() {
         }
         break;
     case 1: {
-        s32 k;
         s32 i;
         this->clear_actor_flags(0x4000000);
         this->clear_player_status_flag(0, 0x80);
         this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         this->advance_animation();
         for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
-            k = i * 4 + 980;
             if (this->hit_targets[i] == NULL) {
                 TObjChara *p = TObjPlayer::get_player_data(i);
                 if (p == NULL) {
@@ -1020,7 +1016,7 @@ void TObjGrass::update_charge_attack() {
                     if (!is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
                         TCameraCtrl::set_shake_preset(1);
                     }
-                    *(TObjChara **)((u8 *)this + k) = p;
+                    this->hit_targets[i] = p;
                 }
             }
         }
@@ -1089,7 +1085,6 @@ void TObjGrass::update_charge_attack() {
     this->refresh_collision_body_centers();
     minimap_render_dot(&this->position, RADAR_ENEMY_COLOR, 1, 0);
 }
-#pragma pop
 
 void TObjGrass::update_web_attack() {
     Vec v;
