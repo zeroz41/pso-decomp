@@ -198,7 +198,7 @@ os/__start.c
 pad/Pad.c
 adx/AdxEncoder.cpp
 gcrna/GcrnaError.cpp
-gcrna/GcrnaStream.cpp
+gcrna/GcrnaStreamControl.cpp
 pso/boss/galgryphon/Boss5GryphonActionScripts.cpp
 pso/boss/galgryphon/TBoss5Gryphon.cpp
 pso/boss/galgryphon/Boss5GryphonBehaviorSdata2.cpp
@@ -771,7 +771,6 @@ adx/AixDemuxer.cpp
 adx/AixPlayer.cpp
 adx/AdxfInit.cpp
 gcrna/GcrnaBridge.cpp
-gcrna/GcrnaStreamControl.cpp
 adx/AdxHeader.cpp
 adx/AdxDecode4.cpp
 adx/AdxError.cpp

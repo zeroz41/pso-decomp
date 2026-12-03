@@ -9959,10 +9959,7 @@ mfci/Mfci.cpp:
 	.sdata2     start:0x805E0DC0 end:0x805E0DC8
 
 gcrna/GcrnaStreamControl.cpp:
-	.text       start:0x803D43C8 end:0x803D4CA0
-
-gcrna/GcrnaStream.cpp:
-	.text       start:0x803D4CA0 end:0x803D6140
+	.text       start:0x803D43C8 end:0x803D6140
 	.rodata     start:0x8047E220 end:0x8047E3C8
 	.data       start:0x804FA088 end:0x804FA4F0
 	.bss        start:0x8058C0E0 end:0x8058C960
