@@ -2120,6 +2120,7 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
         "name": "orig_asm",
         "command": "$python tools/orig_asm.py $asm_dir $symbols $out",
         "description": "ORIG_ASM $asm_dir",
+        "restat": True,
     }]
     steps = config.custom_build_steps = dict(config.custom_build_steps or {})
     steps["pre-compile"] = [*steps.get("pre-compile", []), {
