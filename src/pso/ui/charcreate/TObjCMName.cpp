@@ -1,6 +1,3 @@
-#pragma defer_codegen off
-#pragma defer_codegen on
-
 #include "pso/render/Draw2D.h"
 #include "pso/render/ColorLineList.h"
 #include "pso/ui/MenuText.h"
