@@ -3,6 +3,9 @@
 
     tools/shared_inlines.py           # every object under build/GPOE8P/src (exit 1 on any finding)
 
+The objects are those of the build objdiff.json describes (build/GPOE8P unless configure.py was given
+--build-dir, --version or --target). Exit 2 if there are none, or binutils are missing or fail on an object.
+
 CodeWarrior emits an inline it does not inline everywhere as a weak copy at the end of its unit,
 after __sinit, and the game places some functions there by defining them `inline` in their .cpp
 or a helper header. When another unit calls that copy through a plain declaration, the game links,
@@ -19,27 +22,25 @@ from __future__ import annotations
 import argparse
 import functools
 import re
-import subprocess
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from fused_marks import BUILD, ROOT, find_unit, included_headers, source_lines
+from fused_marks import (BINUTILS, BUILD, EXE, READELF, ROOT, ToolError, find_unit, included_headers, map_objects,
+                         source_lines, tool_output)
 
-NM = ROOT / "build/binutils/powerpc-eabi-nm"
-READELF = ROOT / "build/binutils/powerpc-eabi-readelf"
+NM = BINUTILS / f"powerpc-eabi-nm{EXE}"
 
 
 def scan(obj: Path) -> tuple[Path, dict[str, str], set[str], set[str]]:
     """(object, {defined symbol: nm type}, symbols its code calls or takes the address of, symbols its data points
     to)."""
     defined = {}
-    for line in subprocess.run([NM, obj], capture_output=True, text=True).stdout.splitlines():
+    for line in tool_output([NM, obj]).splitlines():
         parts = line.split()
         if len(parts) == 3 and parts[1] != "U":
             defined[parts[2]] = parts[1]
     called, pointed = set(), set()
     section = ""
-    for line in subprocess.run([READELF, "-rW", obj], capture_output=True, text=True).stdout.splitlines():
+    for line in tool_output([READELF, "-rW", obj]).splitlines():
         m = re.match(r"^Relocation section '\.rela(\S*)'", line)
         if m:
             section = m[1]
@@ -109,13 +110,16 @@ def inline_definition(unit: Path, mangled: str) -> str | None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.parse_args()
-    if not NM.exists():
-        parser.exit(2, f"missing {NM}: run `python configure.py && ninja` first\n")
+    for tool in (NM, READELF):
+        if not tool.exists():
+            parser.exit(2, f"missing {tool}: run `python configure.py && ninja` first\n")
     objects = sorted((BUILD / "src").rglob("*.o"))
     if not objects:
         parser.exit(2, f"no objects under {BUILD / 'src'}: run `ninja` first\n")
-    with ThreadPoolExecutor() as pool:
-        scans = list(pool.map(scan, objects))
+    try:
+        scans = map_objects(scan, objects)
+    except ToolError as e:
+        parser.exit(2, f"{e}\n")
     strong, weak, pointed = set(), {}, set()
     for obj, defined, _, data in scans:
         pointed |= data
