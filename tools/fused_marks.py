@@ -27,22 +27,34 @@ from __future__ import annotations
 
 import argparse
 import functools
+import os
 import re
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build/GPOE8P"
 OBJDUMP = ROOT / "build/binutils/powerpc-eabi-objdump"
 READELF = ROOT / "build/binutils/powerpc-eabi-readelf"
+WORKERS = min(32, getattr(os, "process_cpu_count", os.cpu_count)() or 1)
 SOURCE_ROOTS = [ROOT / "src", ROOT / "include", ROOT / "libs", ROOT / "middleware"]
 FUSED = re.compile(r"\bf(n?m(?:add|sub))s?\.?\s")
 MARK = re.compile(r"\b__fn?m(?:add|sub)s?\s*\(|\bFUSED_\w+\s*\(")
 BY_NAME = "<by name>"
 ASM = "<asm>"
 UNROLL = 9   # CW unrolls a counted loop up to 8 times and keeps a copy for the remainder
+
+
+def map_objects(func, objects: list[Path]) -> list:
+    """[func(obj) for obj in objects], in worker processes."""
+    with ProcessPoolExecutor(max(1, min(WORKERS, len(objects)))) as pool:
+        try:
+            return list(pool.map(func, objects))
+        except BaseException:   # a crash or Ctrl-C: don't scan the remaining objects first
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
 
 
 @functools.cache
@@ -340,8 +352,7 @@ def main() -> int:
     objects = [o.resolve() for o in args.objects] or sorted((BUILD / "src").rglob("*.o"))
     if not objects:
         parser.exit(2, f"no objects under {BUILD / 'src'}: run `ninja` first\n")
-    with ThreadPoolExecutor() as pool:
-        results = list(pool.map(check_object, objects))
+    results = map_objects(check_object, objects)
     fused = in_asm = unchecked = short = 0
     for summary, lines in results:
         if args.verbose or lines:

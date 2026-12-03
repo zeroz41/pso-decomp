@@ -20,10 +20,9 @@ import argparse
 import functools
 import re
 import subprocess
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from fused_marks import BUILD, ROOT, find_unit, included_headers, source_lines
+from fused_marks import BUILD, ROOT, find_unit, included_headers, map_objects, source_lines
 
 NM = ROOT / "build/binutils/powerpc-eabi-nm"
 READELF = ROOT / "build/binutils/powerpc-eabi-readelf"
@@ -114,8 +113,7 @@ def main() -> int:
     objects = sorted((BUILD / "src").rglob("*.o"))
     if not objects:
         parser.exit(2, f"no objects under {BUILD / 'src'}: run `ninja` first\n")
-    with ThreadPoolExecutor() as pool:
-        scans = list(pool.map(scan, objects))
+    scans = map_objects(scan, objects)
     strong, weak, pointed = set(), {}, set()
     for obj, defined, _, data in scans:
         pointed |= data
