@@ -4,7 +4,8 @@
     tools/fused_marks.py              # every object under build/GPOE8P/src (exit 1 if any is short)
     tools/fused_marks.py OBJ...       # just these objects
 
-Exit 2 if there are no objects, or binutils are missing or fail on an object.
+The objects are those of the build objdiff.json describes (build/GPOE8P unless configure.py was given
+--build-dir, --version or --target). Exit 2 if there are none, or binutils are missing or fail on an object.
 
 A fused multiply-add (fmadds, fmsubs, fnmadds, fnmsubs and the double forms) rounds once,
 where a multiply then an add rounds twice. CodeWarrior fuses `a * c + b` under
@@ -29,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import functools
+import json
 import os
 import re
 import subprocess
@@ -37,9 +39,44 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD = ROOT / "build/GPOE8P"
-OBJDUMP = ROOT / "build/binutils/powerpc-eabi-objdump"
-READELF = ROOT / "build/binutils/powerpc-eabi-readelf"
+
+
+def configured_build() -> Path:
+    """The build directory of the configured version and target (build/GPOE8P by default): the directory above
+    the `src` that holds every unit's object in objdiff.json, which configure.py writes."""
+    try:
+        units = json.loads((ROOT / "objdiff.json").read_text(encoding="utf-8"))["units"]
+        objects = os.path.commonpath([u["base_path"] for u in units if "base_path" in u])
+    except (OSError, ValueError, KeyError, TypeError):
+        objects = "build/GPOE8P/src"
+    return (ROOT / (objects if Path(objects).name == "src" else "build/GPOE8P/src")).parent.resolve()
+
+
+def configured_binutils() -> Path:
+    """The binutils directory configure.py was last run with: --binutils, else <--build-dir>/binutils (its
+    arguments are in build.ninja)."""
+    head = ""   # configure_args is written near the top, before any rule
+    try:
+        with open(ROOT / "build.ninja", encoding="utf-8", errors="replace") as ninja:
+            for line in ninja:
+                head += line
+                if line.startswith("rule "):
+                    break
+    except OSError:
+        pass
+    m = re.search(r"^configure_args = (.*)$", re.sub(r" \$\n\s*", " ", head), re.M)
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--build-dir", type=Path, default=Path("build"))
+    parser.add_argument("--binutils", type=Path)
+    args, _ = parser.parse_known_args(m[1].split() if m else [])
+    return ROOT / (args.binutils or args.build_dir / "binutils")
+
+
+BUILD = configured_build()
+BINUTILS = configured_binutils()
+EXE = ".exe" if os.name == "nt" else ""
+OBJDUMP = BINUTILS / f"powerpc-eabi-objdump{EXE}"
+READELF = BINUTILS / f"powerpc-eabi-readelf{EXE}"
 WORKERS = min(32, getattr(os, "process_cpu_count", os.cpu_count)() or 1)
 SOURCE_ROOTS = [ROOT / "src", ROOT / "include", ROOT / "libs", ROOT / "middleware"]
 FUSED = re.compile(r"\bf(n?m(?:add|sub))s?\.?\s")
@@ -223,7 +260,7 @@ def header_inlines(src: Path) -> dict[str, int]:
 
 
 def find_unit(obj: Path) -> Path | None:
-    """The source file an object under build/GPOE8P/src was compiled from: src/X, libs/X, libs/*/src/X or
+    """The source file an object under BUILD/src was compiled from: src/X, libs/X, libs/*/src/X or
     middleware/*/src/X."""
     rel = obj.relative_to(BUILD / "src") if obj.is_relative_to(BUILD / "src") else Path(obj.name)
     for suffix in (".cpp", ".c"):
@@ -380,7 +417,8 @@ def check_object(obj: Path) -> tuple[str, list[str]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("objects", nargs="*", type=Path, help="objects to check (default: build/GPOE8P/src/**/*.o)")
+    parser.add_argument("objects", nargs="*", type=Path,
+                        help="objects to check (default: the configured build's, e.g. build/GPOE8P/src/**/*.o)")
     parser.add_argument("-v", "--verbose", action="store_true", help="print every object, not only the short ones")
     args = parser.parse_args()
     for tool in (OBJDUMP, READELF):

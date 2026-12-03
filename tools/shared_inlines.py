@@ -3,7 +3,8 @@
 
     tools/shared_inlines.py           # every object under build/GPOE8P/src (exit 1 on any finding)
 
-Exit 2 if there are no objects, or binutils are missing or fail on an object.
+The objects are those of the build objdiff.json describes (build/GPOE8P unless configure.py was given
+--build-dir, --version or --target). Exit 2 if there are none, or binutils are missing or fail on an object.
 
 CodeWarrior emits an inline it does not inline everywhere as a weak copy at the end of its unit,
 after __sinit, and the game places some functions there by defining them `inline` in their .cpp
@@ -23,10 +24,10 @@ import functools
 import re
 from pathlib import Path
 
-from fused_marks import BUILD, ROOT, ToolError, find_unit, included_headers, map_objects, source_lines, tool_output
+from fused_marks import (BINUTILS, BUILD, EXE, READELF, ROOT, ToolError, find_unit, included_headers, map_objects,
+                         source_lines, tool_output)
 
-NM = ROOT / "build/binutils/powerpc-eabi-nm"
-READELF = ROOT / "build/binutils/powerpc-eabi-readelf"
+NM = BINUTILS / f"powerpc-eabi-nm{EXE}"
 
 
 def scan(obj: Path) -> tuple[Path, dict[str, str], set[str], set[str]]:
