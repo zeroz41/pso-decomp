@@ -168,6 +168,9 @@ class ProjectConfig:
         self.build_rels: bool = True  # Build REL files
         self.check_sha_path: Optional[Path] = None  # Path to version.sha1
         self.config_path: Optional[Path] = None  # Path to config.yml
+        self.split_outputs: Optional[List[Path]] = (
+            None  # Files the split step also writes (config.yml extract entries)
+        )
         self.generate_map: bool = False  # Generate map file(s)
         self.asflags: Optional[List[str]] = None  # Assembler flags
         self.ldflags: Optional[List[str]] = None  # Linker flags
@@ -1499,12 +1502,14 @@ def generate_build_ninja(
         description="SPLIT $in",
         depfile="$out_dir/dep",
         deps="gcc",
+        restat=True,
     )
     n.build(
         inputs=config.config_path,
         outputs=build_config_path,
         rule="split",
         implicit=dtk,
+        implicit_outputs=config.split_outputs,
         variables={"out_dir": build_path},
     )
     n.newline()

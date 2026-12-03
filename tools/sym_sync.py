@@ -15,10 +15,11 @@ A config.yml `force_active` entry is unused when no global symbol has its
 name: the linker warns and ignores it, usually after a rename.
 
 --write renames the entry (keeping its flags) here and in config.yml's
-symbol lists, cuts its size to the source object's size, and adds an entry
-for each source object it covered, and drops unused force_active entries. Names
-that differ only in a compiler number (`tbl$101`/`tbl$105`) or that the
-compiler made up (`@101`) are left alone. Function entries are not touched.
+symbol lists and `extract` entries, cuts its size to the source object's
+size, adds an entry for each source object it covered, and drops unused
+force_active entries. Names that differ only in a compiler number
+(`tbl$101`/`tbl$105`) or that the compiler made up (`@101`) are left alone.
+Function entries are not touched.
 Rebuild, then check `ninja` and `tools/link_units.py check` stay green.
 """
 from __future__ import annotations
@@ -158,11 +159,20 @@ def main() -> int:
     old = {name: renames[i] for i, name, _, _, _ in entries if i in renames}
     config = CONFIG.read_text().split("\n")
     unused = set()
-    in_block = False
+    in_block = in_extract = False
     for i, l in enumerate(config):
+        if l.startswith("extract:"):
+            in_extract = True
+            continue
+        if in_extract and l.strip() and not l.startswith((" ", "\t", "#")):
+            in_extract = False
         if l.startswith("force_active:"):
             in_block = True
             continue
+        e = re.fullmatch(r"(\s*(?:-\s+)?symbol:\s+)(\S+)(\s*(?:#.*)?)", l) if in_extract else None
+        if e and e[2].strip("\"'") in old:
+            quote = e[2][0] if e[2][0] in "\"'" else ""
+            config[i] = l = e[1] + quote + old[e[2].strip("\"'")] + quote + e[3]
         m = re.fullmatch(r"(\s*-\s+)(\S+)\s*", l)
         if m and m[2].strip('"') in old:
             config[i] = l = m[1] + old[m[2].strip('"')]

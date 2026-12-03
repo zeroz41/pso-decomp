@@ -301,7 +301,7 @@ OWNERSHIP = {   # key -> (name, example)
     "this_cast": ("Casts of this to an unrelated class", "((TObjPlayer *)this)->f()"),
     "subobject_call": ("Own member called on a sub-object", "TEnemy__f((char *)this + 0x3C)"),
 }
-STALE_FORCE_ACTIVE = "force_active entries the change left naming no symbol in symbols.txt"
+STALE_FORCE_ACTIVE = "force_active and extract entries the change left naming no symbol in symbols.txt"
 # Addresses in comments count when they fall in the executable's image (PsoV3.dol: its first section to the
 # end of .bss); other 0x8xxxxxxx values (masks, OS globals, heap addresses) are not code or data addresses.
 IMAGE = (0x8000C000, 0x805E1224)
@@ -3206,6 +3206,12 @@ def force_active(text: str) -> list[str]:
     return [] if not block else [x.strip().strip("\"'") for x in re.findall(r"^\s*-\s*(.+?)\s*$", block[1], re.M)]
 
 
+def extract_symbols(text: str) -> list[str]:
+    """The symbols config.yml's `extract` entries write out of the DOL."""
+    block = re.search(r"^extract:\n((?:[ \t]+.*\n|[ \t]*#.*\n|\n)*)", text + "\n", re.M)
+    return [] if not block else [x.strip("\"'") for x in re.findall(r"^\s*(?:-\s+)?symbol:\s*(\S+)", block[1], re.M)]
+
+
 _CONFIG_PATHS = re.compile(r"^(symbols|splits):\s*(\S+)", re.M)
 _SPLIT_TEXT = re.compile(r"^\s+\.text\s+start:(0x[0-9A-Fa-f]+)\s+end:(0x[0-9A-Fa-f]+)")
 
@@ -3324,7 +3330,7 @@ def read_config(repo: "Repo", rev: str) -> Config:
 
 def config_review(repo: Repo, base: str, head: str, changed: list[str] | None = None) -> dict:
     """Symbols the change renamed or added (flagged when the name is flat or still a placeholder), and
-    force_active entries the change left naming no symbol (added, or stale after a rename)."""
+    force_active and extract entries the change left naming no symbol (added, or stale after a rename)."""
     if changed is None:
         changed, _ = repo.diff(base, head, ["config"])
     renames, added, stale = [], [], []
@@ -3358,7 +3364,7 @@ def config_review(repo: Repo, base: str, head: str, changed: list[str] | None = 
             if not symbols_path:
                 return set()
             names = {n for n, _ in symbols(text(rev, symbols_path[1])).values()}
-            return {n for n in force_active(config) if n not in names}
+            return {n for n in force_active(config) + extract_symbols(config) if n not in names}
         stale += [{"file": path, "name": n} for n in sorted(unresolved(head) - unresolved(base))]
     return {"renames": renames, "added_symbols": added, "stale_force_active": stale}
 

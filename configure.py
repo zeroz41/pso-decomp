@@ -2097,6 +2097,19 @@ _ORIG_ASM = re.compile(r'^#include "(orig_asm/[\w/]+\.inc)"$', re.M)
 _ORIG_ASM_UNITS = ["TRK_MINNOW_DOLPHIN/targsupp.s", "TRK_MINNOW_DOLPHIN/exception.s"]
 
 
+_SOURCE_TEXTS: List[Tuple[Path, str]] = []
+
+
+def source_texts() -> List[Tuple[Path, str]]:
+    # Every source file and header, read once for the include checks below.
+    if not _SOURCE_TEXTS:
+        for root in (Path("include"), Path("libs"), Path("middleware"), Path("src")):
+            for path in sorted(root.rglob("*")):
+                if path.suffix in (".c", ".cp", ".cpp", ".h", ".hpp") and path.is_file():
+                    _SOURCE_TEXTS.append((path, path.read_text(encoding="utf-8", errors="replace")))
+    return _SOURCE_TEXTS
+
+
 def add_orig_asm_steps(config: ProjectConfig) -> None:
     # Each include names the unit whose disassembly holds the body. A stale
     # build/asm keeps the .s of a unit that was renamed, so check the name here
@@ -2104,16 +2117,13 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
     splits = Path("config") / config.version / "psov3" / "splits.txt"
     units = set(re.findall(r"^(\S+)\.(?:c|cp|cpp|s):$", splits.read_text(encoding="utf-8"), re.M))
     outputs: List[Path] = []
-    for root in (Path("libs"), Path("middleware"), Path("src")):
-        for path in sorted(root.rglob("*")):
-            if path.suffix in (".c", ".cp", ".cpp") and path.is_file():
-                text = path.read_text(encoding="utf-8", errors="replace")
-                if "orig_asm/" in text:
-                    for inc in _ORIG_ASM.findall(text):
-                        unit = inc[len("orig_asm/"):].rsplit("/", 1)[0]
-                        if unit not in units:
-                            sys.exit(f"{path}: {inc} names unit {unit}, which is not in {splits}")
-                        outputs.append(config.out_path() / "include" / inc)
+    for path, text in source_texts():
+        if path.parts[0] != "include" and path.suffix in (".c", ".cp", ".cpp") and "orig_asm/" in text:
+            for inc in _ORIG_ASM.findall(text):
+                unit = inc[len("orig_asm/"):].rsplit("/", 1)[0]
+                if unit not in units:
+                    sys.exit(f"{path}: {inc} names unit {unit}, which is not in {splits}")
+                outputs.append(config.out_path() / "include" / inc)
     outputs += [config.out_path() / "orig_asm" / unit for unit in _ORIG_ASM_UNITS]
     symbols = Path("config") / config.version / "psov3" / "symbols.txt"
     config.custom_build_rules = [*(config.custom_build_rules or []), {
@@ -2131,6 +2141,38 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
         "variables": {"asm_dir": str(config.out_path() / "asm"), "symbols": str(symbols)},
     }]
     config.reconfig_deps = [*(config.reconfig_deps or []), Path("tools/orig_asm.py")]
+
+
+# ===================================================================
+# Files the game embeds
+# ===================================================================
+# Files the game carries inside the executable (font textures, debug models)
+# are not in this repository either. An `extract` entry in config.yml has the
+# split step write the symbol's bytes to build/<version>/bin/<binary> and, as an
+# initializer list, to build/<version>/include/<header>; the array's definition
+# is `{ #include "assets/<name>.inc" }`.
+_ASSET = re.compile(r'^\s*#\s*include\s*["<](assets/[^">]+)[">]', re.M)
+
+
+def add_extract_outputs(config: ProjectConfig) -> None:
+    # Declare the extracted files as outputs of the split, so ninja splits again
+    # when one is missing, and check every include names an extract entry.
+    text = config.config_path.read_text(encoding="utf-8")
+    block = re.search(r"^extract:\n((?:[ \t]+.*\n|[ \t]*#.*\n|\n)*)", text + "\n", re.M)
+    entries = block[1] if block else ""
+
+    def values(key: str) -> List[str]:
+        return [v.strip("\"'") for v in re.findall(rf"^\s*(?:-\s+)?{key}:\s*(\S+)", entries, re.M)]
+
+    binaries, headers = values("binary"), values("header")
+    for path, text in source_texts():
+        if "assets/" in text:
+            for inc in _ASSET.findall(text):
+                if inc not in headers:
+                    sys.exit(f"{path}: {inc} is not the header of an extract entry in {config.config_path}")
+    config.split_outputs = [config.out_path() / "bin" / b for b in binaries] + \
+        [config.out_path() / "include" / h for h in headers]
+    config.reconfig_deps = [*(config.reconfig_deps or []), config.config_path]
 
 
 def refuse_fp_contract(config: ProjectConfig) -> None:
@@ -2155,6 +2197,7 @@ def refuse_fp_contract(config: ProjectConfig) -> None:
 refuse_fp_contract(config)
 if args.target == "psov3":
     add_orig_asm_steps(config)
+    add_extract_outputs(config)
     # A disc image in orig/GPOE8P/, or the disc extracted there by wit.
     _disc_root = Path("orig/GPOE8P/P-GPOE")
     if not _disc_root.is_dir():
