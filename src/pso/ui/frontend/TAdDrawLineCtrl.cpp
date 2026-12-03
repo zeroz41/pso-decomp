@@ -32,8 +32,8 @@ DRAW_LINE_CONST extern const f32 draw_line_zero;
 DRAW_LINE_CONST extern const f32 draw_line_minus_one;
 DRAW_LINE_CONST extern const f32 draw_line_half;
 
-// The TObject and TMainTask accessors whose kept out-of-line copies sit at
-// the end of this file; deferred code generation emits them last.
+// The TObject and TMainTask accessors whose kept out-of-line copies come
+// last in this unit's code.
 void TObject::disallow_rendering() { m_flags |= DISALLOW_RENDER; }
 
 void TObject::allow_rendering() { m_flags &= ~DISALLOW_RENDER; }

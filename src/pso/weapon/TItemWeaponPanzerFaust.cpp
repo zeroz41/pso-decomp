@@ -14,8 +14,6 @@
 #include "pso/system/task/TObject.h"
 #include "AngleUnits.h"
 
-// Built with -inline off,deferred: functions are written last to first.
-
 void spawn_faust_explosion(TItemWeapon *weapon, const Vec &pos);
 
 TItem *create_panzer_faust(u8 *item) {

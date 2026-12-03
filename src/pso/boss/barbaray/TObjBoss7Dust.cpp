@@ -21,9 +21,8 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-// TObjBoss7DustCtrl and TObjBoss7Dust share one TU, built deferred and written from the unit's last
-// function back: Dust's code comes first in .text, yet DustCtrl's class name precedes Dust's in .sdata
-// and .rodata, and Dust's vtable precedes DustCtrl's in .data (reverse key-function order).
+// TObjBoss7DustCtrl and TObjBoss7Dust share one TU: DustCtrl's class name precedes Dust's in .sdata and .rodata,
+// and Dust's vtable precedes DustCtrl's in .data.
 
 Vec TObjBoss7DustCtrl::helix_points[6];
 s32 TObjBoss7DustCtrl::rotation_pairs[20];

@@ -57,8 +57,6 @@ s32 quest_download_graph_current_bytes;
 THunterGuildSeqOnline_Server *hunter_guild_seq_online_server_instance;
 THunterGuildSeqOnline_Client *hunter_guild_seq_online_client_instance;
 
-// Written last-to-first: the unit is built with deferred code generation (see configure.py).
-
 
 THunterGuildSeqOnline_Server::THunterGuildSeqOnline_Server(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {
     m_name = hunter_guild_seq_online_server_name;

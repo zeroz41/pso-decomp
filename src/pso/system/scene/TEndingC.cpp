@@ -24,8 +24,6 @@ NJS_TEXNAME ending_c_wall_texnames[2] = { {ending_c_texture_ed_128al, 0, 0}, {en
 __declspec(section ".data") NJS_TEXLIST ending_c_wall_texlist = { ending_c_wall_texnames, 2 };
 const char *ending_c_class_name = ending_c_class_name_text;
 
-// Built with -inline off,deferred: functions are written last to first.
-
 NJS_TEXLIST *ending_c_wall_texture_list;
 
 s32 TObjEneBalClaw::update_action_hold_status() {

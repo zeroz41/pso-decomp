@@ -146,8 +146,6 @@ BmlResource *online_ending_resource;
 s8 online_ending_scene_translation_initialized;
 s8 online_ending_quad_vertices_initialized;
 
-// Built with -inline off,deferred: functions are emitted last to first, so they are written in reverse.
-
 void load_online_ending_resource() {
     if (online_ending_resource == NULL) {
         online_ending_resource = new BmlResource(5, &onlineending_dat_resource_descriptor, NULL, NULL, NULL);

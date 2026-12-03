@@ -66,7 +66,6 @@ f32 window_depth_order_cursor;
 void draw_viewport_fill(s32 viewport_index);
 WindowControlState TWindowCtrlMain::viewport_states[6];
 
-// -inline off,deferred: these sit at the end of the TU's text, so they come first in the source.
 s32 TWindowCtrlPlayer::is_main_menu_locked() { return (flags >> 6) & 0x1; }
 void TWindowMainMenu::close_main_menu() {  }
 void TWindowMainMenu::open_main_menu() {  }

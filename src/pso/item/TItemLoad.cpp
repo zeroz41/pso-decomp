@@ -21,9 +21,6 @@
 #include "pso/render/ScreenSpriteDraw.h"
 #include "ArrayCount.h"
 
-// The loaders are written from their last function back: the unit is built
-// with deferred code generation, which emits functions in reverse order.
-
 __declspec(section ".data") const char *item_model_names[15] = {
     "gun_bullet.gj", "armor_scan.gj", "ixm_box01.gj", "ixm_box02.gj", "ixm_box03.gj", "ixm_box04.gj", "ixm_box05.gj",
     "ixm_box06.gj", "ixm_box07_gift.gj", "ixm_box08_xmas.gj", "ixm_box09_egg.gj", "ixm_box10_pumpkin.gj",

@@ -6,9 +6,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
 
-// Written from its last function back: the unit is built -inline off,deferred
-// (configure.py), which emits the functions in reverse.
-
 
 const char *obj_particle_lobby_class_name = "TObjParticleLobby";
 

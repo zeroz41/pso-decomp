@@ -12,8 +12,7 @@
 #include "pso/system/ModelNodePositionCapture.h"
 
 // Small queries and helpers of the Pan Arms halves, defined here and compiled only by TObjEnePanBARA.cpp, which
-// includes this after TObjEnePanarms::create_bara. The unit is built -inline off,deferred, which emits functions
-// last to first, so they are written here in reverse address order.
+// includes this after TObjEnePanarms::create_bara.
 
 void ModelNodePositionCapture::clear() { set_chunk_model_node_callback(0); }
 

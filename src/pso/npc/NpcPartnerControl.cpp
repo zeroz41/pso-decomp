@@ -36,8 +36,6 @@ PartnerRemark npc_partner_dialogue_state[25] = { 0 };
 
 PartnerDialogueSet partner_dialogue_table[4];
 int partner_chatter_flags;
-// Compiled with -inline off,deferred: the functions are written in reverse of their
-// address order (the .text order is the reverse of the source order).
 
 void G_NPCControl_6x69::init() {
     header.subcommand = 0x69;

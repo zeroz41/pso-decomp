@@ -25,9 +25,6 @@ static const s32 armor_particle_ids[12] = {
     224, 50, 283, 381, 446, 34, 107, 176, 225, 262, 402, 444,
 };
 
-// The functions below run from the last one in the object back to the first
-// (deferred code generation, see configure.py).
-
 TItemProArmorParticle::~TItemProArmorParticle() {}
 
 // This object's copy of the timer event constructor (on_equip calls it).

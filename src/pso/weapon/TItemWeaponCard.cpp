@@ -1,6 +1,4 @@
-// The card weapons. One TU: its vtables and the jump table of create fill
-// .data in text order, which -inline off,deferred only gives with the source
-// written last to first (as below).
+// The card weapons.
 #include "pso/weapon/TItemWeaponCard.h"
 #include "types.h"
 #include "pso/effect/particle/ParticleFactory.h"

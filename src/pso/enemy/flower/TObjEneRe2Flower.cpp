@@ -89,8 +89,6 @@ TObjMotionAction re2_flower_animation_descriptors[8] = {
 };
 
 
-// The file is compiled -inline off,deferred, which emits the functions in the
-// reverse of the order they are written in.
 void load_re2_flower_resources(void) {
     NpcAnimationBinding binding;
     BmlModelEntry *models;

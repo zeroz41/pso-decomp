@@ -34,8 +34,6 @@ const char *TWindowSubTrade::class_name = "TWindowSubTrade"; // TWindowSubTrade:
 extern const f32 trade_message_window_size[2] = {384.0f, 120.0f};
 TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *);
 
-// Built with deferred code generation (the vtable precedes run_task's jump
-// table in .data), so the functions are written from the last one back.
 TWindowSubTrade::TWindowSubTrade(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     this->m_name = TWindowSubTrade::class_name;
     parent_menu = parent;

@@ -1,7 +1,5 @@
 // The De Rol Le breakup effects: TBoss2BodyBreakUp (the pieces TBoss2DeRolLe spawns), TBoss2JointBreakUp (the pieces
 // TBoss2Joint spawns), their base TBoss2BreakUp and the breakup models they start from.
-// Built -inline off,deferred: the functions below are written last to first (the vtables
-// and TBoss2JointBreakUp::render's .rodata templates before TBoss2BodyBreakUp::render's only come out in that order).
 #include "types.h"
 #include <ginja/MatrixStack.h>
 #include "pso/boss/derolle/TBoss2BreakUp.h"

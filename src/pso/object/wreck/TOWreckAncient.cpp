@@ -31,10 +31,6 @@
 #include <ginja/MatrixVector.h>
 #include "ArrayCount.h"
 
-// The wreck family is one TU built with -inline off,deferred: its code runs Brakable05, Brakable, 07, 06, 05,
-// 04, 01, TOWreckAncient while its strings, name pointers and vtables run the other way, so the source is
-// written last function first.
-
 static __declspec(section ".rodata") const char wreck_model_02[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai02.gj";
 static __declspec(section ".rodata") const char wreck_model_01[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai01.gj";
 static __declspec(section ".rodata") const char wreck_model_03[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_zangai03.gj";

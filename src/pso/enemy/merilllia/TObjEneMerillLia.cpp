@@ -131,8 +131,6 @@ CollisionBody merill_lia_collision_bodies[3] = {
     {{0.0f, 10.0f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
 };
 
-// This unit is built with -inline off,deferred: CW then emits .text in reverse definition order, so the
-// functions below are defined from the last one in the DOL (select_model_record) back to the first (run_demo_task).
 void TObjEneMerillLia::select_model_record(s32 i) {
     model = merill_lia_bml_resource->models[i].model;
     texlist = merill_lia_bml_resource->models[i].texlist;

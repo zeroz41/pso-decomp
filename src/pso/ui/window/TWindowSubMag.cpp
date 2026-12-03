@@ -59,7 +59,6 @@ extern const NJS_POINT2 mag_feed_equip_kind_window_size = {308.0f, 124.0f};
 extern const f32 mag_message_window_size[2] = {214.0f, 184.0f};
 
 extern "C" const char mag_empty_line[] = "";
-// Deferred code generation: the functions are written last to first (see configure.py).
 
 TItemData *TWindowHelpItem::get_mag_state() { return active_item; }
 

@@ -20,9 +20,7 @@
 #include "ArrayCount.h"
 
 // The Falz plot script: one {name, enter, idle, update, advance} entry per
-// plot state, run by TBoss6PlotFalz::run_phase_action. Built with deferred
-// code generation, so the actions below are written in table order and come
-// out in reverse.
+// plot state, run by TBoss6PlotFalz::run_phase_action.
 
 
 

@@ -4,9 +4,6 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
 
-// Built with -inline deferred (GAME_EXCEPTIONS in configure.py), which emits functions
-// in reverse source order: bodies here run from the highest address down.
-
 #include "types.h"
 #include "pso/camera/CameraPlayback.h"
 #include "pso/render/NinjaUtil.h"

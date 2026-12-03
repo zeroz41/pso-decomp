@@ -16,9 +16,6 @@
 #include "pso/ui/Language.h"
 #include "ArrayCount.h"
 
-// Built with -inline off,deferred: .text comes out last function first, so the functions are written
-// in reverse address order; the data below stays in source order.
-
 // The player texture list loaded for the title: the Japanese build's, and the English one the other
 // languages share (the loader below picks one by current_language).
 static NJS_TEXNAME player_tex_eng_texture_names[1] = {  // inferred: from the file name

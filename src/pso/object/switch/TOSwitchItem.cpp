@@ -1,4 +1,3 @@
-// Built -inline off,deferred: the functions are written from the last back.
 #include "types.h"
 #include "pso/item/TItem.h"
 #include "pso/object/switch/TOSwitchItem.h"

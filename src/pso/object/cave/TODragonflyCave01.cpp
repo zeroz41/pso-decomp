@@ -24,9 +24,6 @@
 #include <stdlib.h>
 #include "AngleUnits.h"
 
-// The source is written from the last function back: the unit is built
-// -inline off,deferred, which emits it in reverse.
-
 const char *bm_fs_obj_tombo_model_names[2] = { "fs_obj_tombo.gj", NULL };
 const char *bm_fs_obj_tombo_motion_names[2] = { "fs_obj_tombo.njm", NULL };
 BmlResourceDescriptor bm_fs_obj_tombo_resource_descriptor = {

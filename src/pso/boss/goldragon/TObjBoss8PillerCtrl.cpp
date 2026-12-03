@@ -17,8 +17,6 @@ const PillerGridStep boss8_piller_ctrl_params[41] = {
     {3, 0}, {-3, 0}, {-2, 1}, {-2, -1}, {3, 1}, {3, -1}, {2, 2}, {2, -2}, {-2, 2}, {-2, -2}, {-1, 3}, {-1, -3}, {0, 3}, {0, -3}, {1, 3}, {1, -3}, {2, 3}, {2, -3}, {0xFFFF, 0xFFFF},
 };
 
-// Written last to first: the unit is generated deferred (see configure.py).
-
 TObjBoss8PillerCtrl::TObjBoss8PillerCtrl(TObject *parent, f32, const Vec *pos, u16 id) : TObject(parent) {
     m_name = TObjBoss8PillerCtrl::class_name;
     VecCopy(&position, pos);

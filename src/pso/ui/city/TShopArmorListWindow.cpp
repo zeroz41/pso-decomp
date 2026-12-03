@@ -44,8 +44,6 @@ const char *shop_armor_list_window_class_name = "TShopArmorListWindow";
 extern const s32 local_client_id;
 }
 
-// Written last-to-first: the unit is built with deferred code generation (see configure.py).
-
 TShopArmorListWindow::TShopArmorListWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player) : TShopWindowBase(parent) {
     s32 count;
     this->m_name = shop_armor_list_window_class_name;

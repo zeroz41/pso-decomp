@@ -19,8 +19,6 @@
 
 NJS_TEXLIST *scroll_win_texture_handle;
 
-// Functions are written last-to-first: with -inline off,deferred CodeWarrior emits them in reverse source order.
-
 
 TAdScrollWinGC::TAdScrollWinGC(TObject *parent, s32 mode, const char *text) : TObject(parent) {
     static const f32 pos[2] = { 44.0f, 131.0f };

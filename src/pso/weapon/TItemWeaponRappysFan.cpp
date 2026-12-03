@@ -39,7 +39,6 @@
 
 // Rappy's fan (TItemWeaponRappysFan) and the TItemWeaponRikasClaw weapon: its own TU, since its
 // 2.0f literal is followed by a 4-byte pad before the next pool.
-// Built with -inline off,deferred like TItemEffPG.cpp: functions are written last to first.
 
 TItem *TItemWeaponRappysFan::create(u8 *item) {
     if (item != NULL) {

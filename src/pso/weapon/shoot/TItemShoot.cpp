@@ -4,9 +4,6 @@
 // One TU: the class-name strings of all five classes and the gun's star-light
 // parameters share one .rodata block and one .sdata block, the [0.0, 255.0, 1.0]
 // .sdata2 pool is shared, and the five vtables sit in one .data block.
-// The vtables come out RotZ, Gun, Particle, Model, Shoot (the .text order), so
-// the file is built with deferred code generation and written from its last
-// function back (configure.py).
 #include "pso/render/GinjaMaterialTextureSlot.h"
 #include "types.h"
 #include "pso/weapon/shoot/TItemShoot.h"

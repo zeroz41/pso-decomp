@@ -34,8 +34,6 @@ static const NJS_POINT2 equip_kind_window_size = {308.0f, 124.0f};
 
 
 
-// Built with deferred code generation (the vtable precedes the switch table
-// in .data), so the functions are written from the last one back.
 TWindowSubEquip::TWindowSubEquip(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     m_name = TWindowSubEquip::class_name;
     this->parent = parent;

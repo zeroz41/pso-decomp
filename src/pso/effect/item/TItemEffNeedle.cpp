@@ -1,5 +1,4 @@
-// The needle effects a weapon leaves where it hits. Built with deferred code
-// generation, so its functions come out in reverse source order.
+// The needle effects a weapon leaves where it hits.
 #include "pso/effect/item/TItemEffNeedle.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"

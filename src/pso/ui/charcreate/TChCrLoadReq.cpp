@@ -18,10 +18,6 @@
 #include "FourCC.h"
 #include "ArrayCount.h"
 
-// Built with -inline off,deferred: .text comes out last function first, so the functions are
-// written in reverse address order; the data (the node range statics, the load slot count, run_task's
-// table, then the preview tables) stays in source order.
-
 const char *TChCrLoadReq::name = "TChCrLoadReq";
 
 // A node tree is valid when no node, child, sibling or model pointer lies in the low 2 MB.

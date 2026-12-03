@@ -21,9 +21,6 @@ __declspec(section ".data") NJS_TEXLIST player_ad_eng_texture_list = { &player_a
 const char *TAdMultiPlayerNoGC::name = "TAdMultiPlayerNoGC";
 NJS_TEXLIST *player_ad_texture_list_ptr;
 
-// Built with deferred inlining: functions are written in the reverse of
-// their address order.
-
 void update_menu_cursor_selection() {
     update_menu_cursor();
     const char *names[5] = {

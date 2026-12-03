@@ -49,10 +49,6 @@ void (*logo_load_callback_table[18])(void) = {
     load_adx_logo_texture, free_adx_logo_texture,
 };
 
-// This unit was built with deferred inlining (-inline off,deferred): the compiler emits
-// function bodies in reverse source order, so the functions below are listed from the
-// highest address down to the lowest.
-
 int is_logo_clear_flag_set(void) {  return logo_clear_flag; }
 
 s32 TAdVIConfigGC::is_answered() { return answered; }

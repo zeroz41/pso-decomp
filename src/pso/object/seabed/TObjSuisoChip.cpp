@@ -2,9 +2,6 @@
 // The seabed tanks: the set object TObjSeabedSuiso_CH, the breakable tank
 // TObjSeabedSuisoBrakable and its debris chip TObjSuisoChip. The tank
 // resources they share are loaded by TObjSeabedSuisoBrakable.cpp.
-//
-// Built -inline off,deferred: the functions come out last to first, so the
-// file is written from the end of the unit's .text back.
 #include "types.h"
 #include "pso/object/seabed/TObjSuisoChip.h"
 #include "pso/object/seabed/TObjSeabedSuisoBrakable.h"

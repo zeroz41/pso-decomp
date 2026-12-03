@@ -28,13 +28,12 @@ const char *ad_title_gc_class_name = "TAdTitleGC";
 extern "C" {
 NJS_TEXLIST *title_midashi_texlist_current;
 
-// The title texture helpers. The TU is compiled deferred, so its functions come out backwards:
-// these are written first and land last.
 extern const s32 current_language;
 }
 
 int game_files_modified() { return game_files_modified_flag; }
 
+// The title texture helpers.
 void load_title_midashi_texture() {
     update_menu_cursor();
     const char *names[5] = { "f512_midashi", "f512_midashi_eng", "f512_midashi_eng", "f512_midashi_eng", "f512_midashi_eng" };

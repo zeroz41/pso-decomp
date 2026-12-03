@@ -7,9 +7,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/TItem.h"
 
-// Written from the last function back (deferred code generation), which also
-// puts the vtable before the switch table.
-
 
 TItem *TItemToolMaterial::create(u8 *item) {
     if (item != NULL) {

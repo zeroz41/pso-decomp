@@ -34,9 +34,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-// The whole unit is built with deferred inlining, so the compiler emits the
-// functions in reverse order: the last function here sits first in the DOL.
-
 static const char *TObjEnemyCustom_name = "TObjEnemyCustom";
 
 static NJS_OBJECT **visible_node_cursor;

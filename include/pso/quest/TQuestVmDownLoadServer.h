@@ -128,8 +128,8 @@ struct StatusWindowPos { f32 a; f32 b; };
 
 struct DownloadWindowPos { f32 a, b; };
 
-// TMCFormatSequence: its class name and window position sit in this TU's
-// .sdata/.rodata, so it is the tail of this file (deferred: the source runs backwards from the text).
+// TMCFormatSequence: its class name and window position sit in TQuestVmDownLoadServer.cpp's
+// .sdata/.rodata, so it belongs to that unit (the first code in its .text, defined last in the source).
 struct FormatWindowPos { f32 a; f32 b; };
 
 #endif

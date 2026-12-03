@@ -33,8 +33,6 @@ TEffIndirectRecipe *indirect_recipe_buffer;
 u8 indirect_effect_ctrl_count;
 u16 *indirect_effect_tile_buffer;
 
-// Built -inline off,deferred: functions come out in reverse source order.
-
 TEffIndirectRecipe *get_indirect_recipe(s32 index) {
     if (index >= INDIRECT_RECIPE_COUNT) return 0;
     return &indirect_recipe_buffer[index];

@@ -138,8 +138,6 @@ BmlResource *gibbles_resource_bundle;
 s32 gibbles_render_node_index;
 s32 gibbles_render_rotation_x;
 
-// The file is compiled -inline off,deferred, which emits the functions in the
-// reverse of the order they are written in.
 void TObjEneGibbles::select_model_record(s32 i) {
     model = gibbles_resource_bundle->models[i].model;
     texlist = gibbles_resource_bundle->models[i].texlist;

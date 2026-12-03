@@ -31,8 +31,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "AngleUnits.h"
 
-// Built with -inline off,deferred: functions are written last to first, so
-// the vtables come out in the original's order.
 const char *TItemEffPG::class_name = "TItemEffPG";
 
 ItemEffPGParams *ItemEffPGParams::init_params() {

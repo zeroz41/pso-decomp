@@ -14,9 +14,6 @@
 
 const char *item_pro_unit_class_name = "TItemProUnit";
 
-// The functions below run from the last one in the object back to the first
-// (deferred code generation, see configure.py).
-
 // This object's copy of the timer event constructor (on_equip calls it).
 TItemTimerEventPbCharge::TItemTimerEventPbCharge(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
 

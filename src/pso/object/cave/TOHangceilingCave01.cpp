@@ -38,7 +38,6 @@
 #include "pso/quest/QuestFloorDesignation.h"
 
 
-
 BmlResource *hangceiling_cave01_model_archive;
 NJS_TEXLIST **turiten_singo_texture_lists;
 s32 lbl_805D59D8;

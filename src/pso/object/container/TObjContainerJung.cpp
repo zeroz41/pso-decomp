@@ -108,10 +108,6 @@ extern const TObjChipParams container_jung_enemy_spawn_params_b = {
 
 
 
-// This TU was compiled -inline deferred: the functions below are written
-// last-to-first, so the compiler emits them (and the three vtables) in
-// address order.
-
 void TObjContainerJungEx::load_resource_instance() {
     BmlResource *bundle = new BmlResource(5, &fe_obj_hako02_resource_descriptor, 0, 0, NULL);
     jungle_container_ex_archive = bundle;

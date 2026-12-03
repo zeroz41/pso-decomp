@@ -34,9 +34,6 @@ const char *shield_entry_filename = "ItemShieldEntry.dat";
 
 ShieldEffectEntry *TItemProShield::shield_table;
 
-// The functions below run from the last one in the object back to the first
-// (deferred code generation, see configure.py).
-
 TItemProShield::~TItemProShield() {}
 
 void TItemProShield::load_data() {

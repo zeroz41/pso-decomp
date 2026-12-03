@@ -15,9 +15,6 @@
 
 // TBoss6Type2 state handlers and their state-action table (one TU: the table's
 // strings and "DPB" lead this TU's .rodata and .sdata2, its __sinit ends the .text).
-// Built with -inline off,deferred, so the functions are written last-to-first: the
-// function-local statics' .sbss slots run backwards against the code, which only the
-// deferred build of a reversed source gives.
 //
 // 36 rows of {name, s32, s32, enter / idle / update handler}. The handlers are pointers
 // to members, so CodeWarrior builds the table in __sinit from a per-handler template

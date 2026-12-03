@@ -20,9 +20,6 @@ TDLGraph *TDLGraph::graph_object;
 static const NJS_POINT2 bar_pos = {473.0f, 440.0f};
 static const NJS_POINT2 bar_size = {142.0f, 8.0f};
 
-// Built with -inline off,deferred: the functions are emitted last to first, so they are written here in
-// reverse address order.
-
 TDLGraph *TDLGraph::create() {
     return new TDLGraph(tl_clipout);
 }

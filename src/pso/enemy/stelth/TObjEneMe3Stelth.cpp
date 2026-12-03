@@ -108,15 +108,6 @@ f32 me3_stelth_body_node_position[3];
 u32 *me3_stelth_material_color_pointers[4];
 
 
-
-
-}
-
-extern "C" {
-
-
-
-
 EnemyMoveParams me3_stelth_shared_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody me3_stelth_collision_body_template = {
     {0.0f, 0.0f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f,
@@ -158,9 +149,6 @@ TObjMotionAction me3_stelth_animation_descriptors[13] = {
     {MOTION_MODE_ONCE, 0, 3, 0.7f, 0},
     {MOTION_MODE_ONCE, 0, 8, 1.0f, 0},
 };
-
-
-
 
 
 void TObjEneMe3Stelth::draw_model() {

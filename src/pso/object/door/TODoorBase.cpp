@@ -8,10 +8,6 @@
 #include "pso/network/TProtocol.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
-// This unit is compiled with deferred code generation (its vtable comes ahead
-// of its switch tables), which emits the functions in reverse: the file is
-// written from the last function back to the first.
-
 s32 switch_doors_force_closed;
 
 void TODoorBase::update_demo() {}

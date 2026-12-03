@@ -41,10 +41,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "ArrayCount.h"
 
-// The source is written from the last function back: the unit is built
-// -inline off,deferred, which emits it in reverse (the class-name and
-// vtable order of .sdata/.data, against the code order, show it).
-
 extern const char *bm_o_rock_cave01_motion_names[1];
 extern const char *bm_o_rock_cave02_motion_names[1];
 extern const char *bm_o_rock_cave03_motion_names[1];

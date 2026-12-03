@@ -12,9 +12,6 @@
 #include <stdlib.h>
 #include "AngleUnits.h"
 
-// The source is written from the last function back: the unit is built
-// -inline off,deferred, which emits it in reverse.
-
 const char *bm_obj_meka_fish_0_model_names[2] = { "uotitti_30_a.gj", NULL };
 const char *bm_obj_meka_fish_0_motion_names[2] = { "uotitti_30_a.njm", NULL };
 BmlResourceDescriptor bm_obj_meka_fish_0_resource_descriptor = {

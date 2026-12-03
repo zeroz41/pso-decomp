@@ -9,9 +9,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 
-// Written from the last function back (deferred code generation), which puts
-// TItemTrapVisionTask's vtable before this class's.
-
 TItem *TItemToolTrapVision::create(u8 *item) {
     if (item != NULL) {
         return new TItemToolTrapVision(tl_05, item);

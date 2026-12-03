@@ -18,10 +18,6 @@
 
 struct NJS_TEXLIST;
 
-// Compiled with deferred code generation like TODoorAncient01.cpp, which
-// emits the functions in reverse: the file is written from the last function
-// back to the first.
-
 __declspec(section ".data") const char *bm_fe_obj_o_door04l_model_names[2] = {
     "fs_obj_o_door04l.gj",
     NULL,

@@ -1564,6 +1564,71 @@ def generate_build_ninja(
 AUTO_PLATFORM_TEXT_START = 0x8036F8BC
 
 
+def source_defer_codegen(path: Path) -> Optional[bool]:
+    """True/False when `path` sets `#pragma defer_codegen on/off` for the whole file: before its first function
+    definition, outside a push/pop stretch, and never switched the other way later. None otherwise."""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    text = re.sub(
+        r"//[^\n]*|/\*.*?\*/|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'",
+        lambda m: "" if m.group(0)[0] == "/" and m.group(0)[1] == "/" else
+        ("\n" * m.group(0).count("\n") if m.group(0)[0] == "/" else '""'),
+        text,
+        flags=re.S,
+    )
+    lines: List[str] = []
+    dead: List[bool] = []  # per open #if: is this branch skipped
+    for line in text.splitlines():
+        directive = re.match(r"\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b(.*)", line)
+        if directive:
+            kind, rest = directive.group(1), directive.group(2).strip()
+            if kind.startswith("if"):
+                dead.append(any(dead) or (kind == "if" and rest == "0"))
+            elif kind in ("elif", "else") and dead:
+                outer = any(dead[:-1])
+                dead[-1] = outer or (kind == "elif" and rest == "0")
+            elif kind == "endif" and dead:
+                dead.pop()
+            continue
+        if not any(dead):
+            lines.append(line)
+    pushed = 0
+    depth = 0
+    head = ""
+    for i, line in enumerate(lines):
+        pragma = re.match(r"\s*#\s*pragma\s+(push|pop|defer_codegen\s+(on|off))\b", line)
+        if pragma:
+            if pragma.group(1) == "push":
+                pushed += 1
+            elif pragma.group(1) == "pop":
+                pushed = max(0, pushed - 1)
+            else:
+                state = pragma.group(2)
+                opposite = "off" if state == "on" else "on"
+                other = re.compile(r"\s*#\s*pragma\s+defer_codegen\s+" + opposite + r"\b")
+                if pushed or any(other.match(rest) for rest in lines[i + 1 :]):
+                    return None
+                return state == "on"
+            continue
+        if line.lstrip().startswith("#"):
+            continue
+        for ch in line + " ":
+            if depth:
+                depth += (ch == "{") - (ch == "}")
+            elif ch == "{":
+                declaration = re.match(r"\s*(struct|class|union|enum|namespace|extern\s*\"\"|typedef)\b", head)
+                if ")" in head and not head.rstrip().endswith("=") and not declaration:
+                    return None  # the first function definition
+                if not re.match(r'\s*extern\s*""\s*$|\s*namespace\b', head):
+                    depth = 1
+                head = ""
+            elif ch in ";}":
+                head = ""
+            else:
+                head += ch
+    return None
+
+
+
 def generate_objdiff_config(
     config: ProjectConfig,
     objects: Dict[str, Object],
@@ -1738,6 +1803,11 @@ def generate_objdiff_config(
                     reverse_fn_order = True
                 elif value == "nodeferred":
                     reverse_fn_order = False
+        # A source that sets `#pragma defer_codegen on/off` for the whole file overrides the flag.
+        if obj.src_path is not None and obj.src_path.exists():
+            whole_file = source_defer_codegen(obj.src_path)
+            if whole_file is not None:
+                reverse_fn_order = whole_file
 
         compiler_version = COMPILER_MAP.get(obj.options["mw_version"])
         if compiler_version is None:

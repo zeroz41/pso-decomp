@@ -19,9 +19,6 @@
 #include <stdlib.h>
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
-// The unit is compiled with deferred code generation: functions are emitted last to first, so the source runs
-// from the LineFade constructor (the unit's last function) back to EffLight::render (its first).
-
 const char *TObjEneMe1Canadin_EffLineFade::class_name = "TObjEneMe1Canadin_EffLineFade";
 const char *TObjEneMe1Canadin_EffLine::name = "TObjEneMe1Canadin_EffLine";
 const char *TObjEneMe1Canadin_EffDischarge::name = "TObjEneMe1Canadin_EffDischarge";

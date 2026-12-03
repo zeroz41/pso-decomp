@@ -169,9 +169,6 @@ NJS_TEXLIST *technique_texture_list;
     }                                                                   \
     VecCopy(&aim, &ent->bodies[targets->index].center);
 
-// This unit was built with deferred inlining, which emits functions in reverse
-// order: they are defined here from the last address to the first.
-
 void load_technique_resources(void) {
     technique_effect_bml = new BmlResource(1, &technique_resource_descriptor, 0, 0, NULL);
     technique_texture_list = LoadPvmFileTls("technic.gvm");

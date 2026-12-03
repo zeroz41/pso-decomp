@@ -29,10 +29,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-// The source is written from the last function back: the unit is built
-// -inline off,deferred, which emits it in reverse (the vtables L01, M01, S01
-// follow the code order while the class names and chip tables do not).
-
 extern const char *bm_o_rock_jungle_motion_names[1];
 
 // The jungle rocks (gc11m, gc31m, gc52m) and the pieces the small and

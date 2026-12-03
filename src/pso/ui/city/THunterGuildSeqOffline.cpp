@@ -245,8 +245,6 @@ THunterGuildSeqOffline *THunterGuildSeqOffline::active_instance;
 
 const char *hunter_guild_seq_offline_class_name = "THunterGuildSeqOffline";
 
-// Written last-to-first: the unit is built with deferred code generation (see configure.py).
-
 void THunterGuildSeqOnline_Client::open_judgment_item_window() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         choice_menu = create_yes_no_window(get_window_layout_position(43), (u16)player->get_entity_id(), NULL, NULL);

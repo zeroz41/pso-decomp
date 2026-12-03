@@ -33,8 +33,6 @@ const char *obj_chip_class_name_ptr = "TObjChip";
 }
 
 
-// Built with -inline off,deferred: functions are written last to first.
-
 TObjChipSpawnParams *TObjChip::copy_transform(TObjChipSpawnParams *spawn, TObjChipParams *params) {
     TObjChipParams *src = params;
     TObjChipParams &dst = spawn->chip;

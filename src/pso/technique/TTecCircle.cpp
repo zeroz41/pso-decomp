@@ -16,8 +16,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-// Built with deferred code generation (configure.py): the functions run last to first.
-
 TTecCircle::TTecCircle(TObjBase *source, Vec *pos, Vec *target, s32 level) : TEffect() {
     this->sourceId = NO_ENTITY_ID;
     VecCopy(&this->position, pos);

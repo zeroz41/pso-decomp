@@ -28,9 +28,6 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 
-// Written from the last function back: the unit is compiled with deferred
-// code generation (its vtable precedes its switch tables).
-
 const char *fs_obj_o_door06l_model_names[] = {"fs_obj_o_door06l.gj", NULL};
 const char *fs_obj_o_door06l_motion_names[] = {"fs_obj_o_door06l.njm", NULL};
 BmlResourceDescriptor door_ancient08_resource_descriptor = {

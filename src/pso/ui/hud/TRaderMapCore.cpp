@@ -165,9 +165,6 @@ RadarMapViewState radar_map_view_state[3];
 s16 *TRaderMapCore::floor_discovery_table[FLOOR_COUNT];
 
 
-// The unit was built -inline off,deferred, which emits functions in reverse source order: they are
-// written here last to first.
-
 TUnk_804C88A8::~TUnk_804C88A8() {}
 
 NJS_OBJECT *TRaderMapCore::init_map_ptr(const s32 *, s32 index) {

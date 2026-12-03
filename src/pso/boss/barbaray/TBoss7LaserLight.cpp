@@ -1,8 +1,5 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 
-// Built with -inline deferred (GAME_EXCEPTIONS in configure.py), which emits functions
-// in reverse source order: bodies here run from the highest address down.
-
 #include "types.h"
 #include "pso/system/task/TObject.h"
 #include "pso/effect/particle/TParticleCtrl.h"

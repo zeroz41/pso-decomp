@@ -89,8 +89,6 @@ Mtx34 df_captured_matrix_pair[2];
 #include "fused.h"
 
 
-// Written last to first: the unit is generated deferred (see configure.py).
-
 #pragma push
 #pragma opt_common_subs off
 
@@ -325,13 +323,9 @@ void TObjPlayer::draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, 
         TCharaMaking::clear_flag_bit0();
     }
 }
-}
 
-extern "C" {
 void TObjDFTenchuFuru::draw_node_tree(NJS_OBJECT *node) { matrix_node_index = 0; push_matrix(); set_matrix_identity(NULL); transform_node_tree(node); pop_matrix(); }
-}
 
-extern "C" {
 void TObjDFTenchuFuru::transform_node_tree(NJS_OBJECT *node) {
     do {
         push_matrix();
@@ -354,17 +348,11 @@ void TObjDFTenchuFuru::transform_node_tree(NJS_OBJECT *node) {
         node = node->sibling;
     } while (node != NULL);
 }
-}
 
-extern "C" {
 void TObjDFTenchuFuru::register_callback() { matrix_node_index = 0; set_chunk_model_node_callback(TObjDFTenchuFuru::capture_matrix_by_frame); }
-}
 
-extern "C" {
 void TObjDFTenchuFuru::unregister_callback() { set_chunk_model_node_callback(0); }
-}
 
-extern "C" {
 void TObjDFTenchuFuru::capture_matrix_by_frame(NJS_OBJECT *) {
     switch (matrix_node_index) {
     case 59:

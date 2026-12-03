@@ -23,10 +23,6 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/ui/frontend/TAdVIConfigGC.h"
 
-// Built -inline off,deferred: the functions below are written last-to-first, which puts
-// __vt__19TObjGoalWarpAncient before __vt__18TObjMapWarpAncient in .data (the key function
-// ~TObjGoalWarpAncient is defined after ~TObjMapWarpAncient) and the literals in the order of .text.
-
 const char *bm_o_warp_ancient_model_names[7] = {
     "dd_obj3_swarp_ksita.gj", "de_obj2_swarp_beam.gj", "de_obj1_swarp_beam_n.gj", "fd_obj1_swarp_gawa.gj",
     "fd_obj2_swarp_nsita_1.gj", "fe_obj3_swarp_naka.gj", NULL,
