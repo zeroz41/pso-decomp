@@ -31,6 +31,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from extract_config import extract_entries   # noqa: E402  (tools/, next to this file)
+
 
 ROOT = Path(__file__).resolve().parent.parent
 SYMBOLS = ROOT / "config/GPOE8P/psov3/symbols.txt"
@@ -159,17 +162,16 @@ def main() -> int:
     old = {name: renames[i] for i, name, _, _, _ in entries if i in renames}
     config = CONFIG.read_text().split("\n")
     unused = set()
-    in_block = in_extract = False
+    try:
+        symbol_lines = {e["symbol"][0] for e in extract_entries("\n".join(config)) if "symbol" in e}
+    except ValueError as err:
+        sys.exit(f"{CONFIG}: {err}")
+    in_block = False
     for i, l in enumerate(config):
-        if l.startswith("extract:"):
-            in_extract = True
-            continue
-        if in_extract and l.strip() and not l.startswith((" ", "\t", "#")):
-            in_extract = False
         if l.startswith("force_active:"):
             in_block = True
             continue
-        e = re.fullmatch(r"(\s*(?:-\s+)?symbol:\s+)(\S+)(\s*(?:#.*)?)", l) if in_extract else None
+        e = re.fullmatch(r"(\s*(?:-\s+)?symbol:\s+)(\S+)(\s*(?:#.*)?)", l) if i in symbol_lines else None
         if e and e[2].strip("\"'") in old:
             quote = e[2][0] if e[2][0] in "\"'" else ""
             config[i] = l = e[1] + quote + old[e[2].strip("\"'")] + quote + e[3]

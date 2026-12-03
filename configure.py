@@ -2154,36 +2154,47 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
 # ===================================================================
 # Files the game embeds
 # ===================================================================
-# Files the game carries inside the executable (font textures, debug models)
-# are not in this repository either. An `extract` entry in config.yml has the
-# split step write the symbol's bytes to build/<version>/bin/<binary> and, as an
-# initializer list, to build/<version>/include/<header>; the array's definition
-# is `{ #include "assets/<name>.inc" }`.
+# Files the game carries inside the executable (font textures, the MusyX DSP
+# program, debug models) are not in this repository either. An `extract` entry
+# in config.yml has the split step write the symbol's bytes to
+# build/<version>/bin/<binary> and, as an initializer list, to
+# build/<version>/include/<header>; the array's definition is
+# `{ #include "assets/<name>.inc" }`.
 _ASSET = re.compile(r'^\s*#\s*include\s*["<](assets/[^">]+)[">]', re.M)
 
 
 def add_extract_outputs(config: ProjectConfig) -> None:
-    # Declare the extracted files as outputs of the split, so ninja splits again
-    # when one is missing, and check every include names an extract entry.
-    text = config.config_path.read_text(encoding="utf-8")
-    block = re.search(r"^extract:\n((?:[ \t]+.*\n|[ \t]*#.*\n|\n)*)", text + "\n", re.M)
-    entries = block[1] if block else ""
+    # Declare the extracted files as outputs of the split, so ninja makes them
+    # again when one is missing, and check every include names an extract entry.
+    from tools.extract_config import extract_values
 
-    def values(key: str) -> List[str]:
-        return [v.strip("\"'") for v in re.findall(rf"^\s*(?:-\s+)?{key}:\s*(\S+)", entries, re.M)]
-
-    binaries, headers = values("binary"), values("header")
+    try:
+        entries = extract_values(config.config_path.read_text(encoding="utf-8"))
+    except ValueError as err:
+        sys.exit(f"{config.config_path}: {err}")
+    for e in entries:
+        name = e.get("symbol", "?")
+        if "symbol" not in e or "binary" not in e or "header" not in e:
+            sys.exit(f"{config.config_path}: extract entry {name} needs a symbol, a binary and a header")
+        for key in ("binary", "header"):
+            if sum(other[key] == e[key] for other in entries) > 1:
+                sys.exit(f"{config.config_path}: extract {key} {e[key]} is named by more than one entry")
+        if e.get("header_type") != "raw":
+            sys.exit(f"{config.config_path}: extract entry {name} needs header_type: raw")
+    headers = [e["header"] for e in entries]
     for path, text in source_texts():
         if "assets/" in text:
             for inc in _ASSET.findall(text):
                 if inc not in headers:
                     sys.exit(f"{path}: {inc} is not the header of an extract entry in {config.config_path}")
-    config.split_outputs = [config.out_path() / "bin" / b for b in binaries] + \
-        [config.out_path() / "include" / h for h in headers]
+    bin_dir, include_dir = config.out_path() / "bin", config.out_path() / "include"
+    config.split_outputs = [bin_dir / e["binary"] for e in entries] + \
+        [include_dir / e["header"] for e in entries]
     steps = config.custom_build_steps = dict(config.custom_build_steps or {})
     steps["pre-compile"] = [*steps.get("pre-compile", []),
-                            *generated_header_aliases([config.out_path() / "include" / h for h in headers])]
-    config.reconfig_deps = [*(config.reconfig_deps or []), config.config_path]
+                            *generated_header_aliases([include_dir / h for h in headers])]
+    config.reconfig_deps = [*(config.reconfig_deps or []), config.config_path,
+                            Path("tools/extract_config.py")]
 
 
 def refuse_fp_contract(config: ProjectConfig) -> None:
