@@ -35,12 +35,29 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "build/GPOE8P/baseline.json"
 REPORT = ROOT / "build/GPOE8P/report.json"
+# fused_marks.py and shared_inlines.py exit 2 when they cannot read the built objects
+OBJECTS_UNREADABLE = ("the built objects could not be read: none were found, binutils are missing, or a binutils "
+                      "tool failed on an object (see the output above); rebuild with `ninja`, check "
+                      "configure.py's --binutils, or remove unreadable leftover objects")
+TOOL_CRASHED = "the check tool crashed or could not start (see the output above)"
+
+
+def tool_reason(code: int, out: str, finding: str) -> str:
+    """check_pr's reason for a failed fused_marks.py or shared_inlines.py run."""
+    if code not in (0, 1, 2) or "Traceback (most recent call last)" in out or "can't open file" in out:
+        return TOOL_CRASHED
+    return OBJECTS_UNREADABLE if code == 2 else finding
+
+
+def run_code(title: str, command: list[str]) -> tuple[int, str]:
+    print(f"== {title}", flush=True)
+    result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    return result.returncode, result.stdout
 
 
 def run(title: str, command: list[str]) -> tuple[bool, str]:
-    print(f"== {title}", flush=True)
-    result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    return result.returncode == 0, result.stdout
+    code, out = run_code(title, command)
+    return code == 0, out
 
 
 def check(name: str, ok: bool | None, output: str = "", reason: str = "") -> dict:
@@ -111,17 +128,20 @@ def main() -> int:
         failed.append(f"sym_sync.py: {reason}")
     checks.append(check("sym_sync", ok, out, "" if ok else reason))
 
-    ok, out = run("fused_marks.py", [python, "tools/fused_marks.py"])
+    code, out = run_code("fused_marks.py", [python, "tools/fused_marks.py"])
+    ok = code == 0
     print(out.rstrip())
-    reason = ("a fused multiply-add is not written in its source; spell it with an intrinsic or a FUSED_ macro "
-              "(include/fused.h)")
+    reason = tool_reason(code, out, "a fused multiply-add is not written in its source; spell it with an intrinsic "
+                                    "or a FUSED_ macro (include/fused.h)")
     if not ok:
         failed.append(f"fused_marks.py: {reason}")
     checks.append(check("fused_marks", ok, out, "" if ok else reason))
 
-    ok, out = run("shared_inlines.py", [python, "tools/shared_inlines.py"])
+    code, out = run_code("shared_inlines.py", [python, "tools/shared_inlines.py"])
+    ok = code == 0
     print(out.rstrip())
-    reason = "another unit calls an inline's weak copy; spell that inline SHARED_INLINE (include/types.h)"
+    reason = tool_reason(code, out, "another unit calls an inline's weak copy; spell that inline SHARED_INLINE "
+                                    "(include/types.h)")
     if not ok:
         failed.append(f"shared_inlines.py: {reason}")
     checks.append(check("shared_inlines", ok, out, "" if ok else reason))

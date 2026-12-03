@@ -4,6 +4,8 @@
     tools/fused_marks.py              # every object under build/GPOE8P/src (exit 1 if any is short)
     tools/fused_marks.py OBJ...       # just these objects
 
+Exit 2 if there are no objects, or binutils are missing or fail on an object.
+
 A fused multiply-add (fmadds, fmsubs, fnmadds, fnmsubs and the double forms) rounds once,
 where a multiply then an add rounds twice. CodeWarrior fuses `a * c + b` under
 `#pragma fp_contract on`; another compiler may fuse it or not. So every one is spelled in
@@ -47,14 +49,49 @@ ASM = "<asm>"
 UNROLL = 9   # CW unrolls a counted loop up to 8 times and keeps a copy for the remainder
 
 
+class ToolError(Exception):
+    """A binutils tool could not run, or failed on one or more objects (missing, truncated or not an ELF file)."""
+
+
+def tool_output(command: list) -> str:
+    """The stdout of a binutils command; ToolError if it fails or writes to stderr (readelf reports a section it
+    could not read there and still exits 0), so a broken object is never taken for an empty one."""
+    name = Path(command[0]).name
+    try:
+        result = subprocess.run([str(c) for c in command], capture_output=True, text=True)
+    except (FileNotFoundError, PermissionError) as e:
+        raise ToolError(f"{name} could not run: {e}") from None
+    # nm notes an object without symbols on stderr: that object is fine
+    stderr = "\n".join(line for line in result.stderr.splitlines() if line.strip() and
+                       not line.endswith(": no symbols"))
+    if result.returncode or stderr:
+        stderr = stderr.replace(f"{command[0]}: ", "").replace("readelf: ", "")   # the tool names itself
+        message = " ".join(stderr.split()) or "no message"
+        raise ToolError(f"{name} failed on {command[-1]} (exit {result.returncode}): {message}")
+    return result.stdout
+
+
+def _or_tool_error(func, obj: Path):
+    try:
+        return func(obj)
+    except ToolError as e:
+        return e
+
+
 def map_objects(func, objects: list[Path]) -> list:
-    """[func(obj) for obj in objects], in worker processes."""
+    """[func(obj) for obj in objects], in worker processes; one ToolError naming the objects a tool failed on."""
     with ProcessPoolExecutor(max(1, min(WORKERS, len(objects)))) as pool:
         try:
-            return list(pool.map(func, objects))
+            results = list(pool.map(functools.partial(_or_tool_error, func), objects))
         except BaseException:   # a crash or Ctrl-C: don't scan the remaining objects first
             pool.shutdown(wait=False, cancel_futures=True)
             raise
+    errors = [str(r) for r in results if isinstance(r, ToolError)]
+    if len(errors) > 20:
+        errors[20:] = [f"... and {len(errors) - 20} more"]
+    if errors:
+        raise ToolError("\n".join(errors))
+    return results
 
 
 @functools.cache
@@ -75,7 +112,7 @@ def source_lines(path: Path) -> list[str]:
 
 def text_symbols(obj: Path) -> dict[int, set[str]]:
     """{n: names of the symbols defined in the object's n-th .text section (1-based)}, from `readelf -sSW`."""
-    out = subprocess.run([str(READELF), "-sSW", str(obj)], capture_output=True, text=True).stdout
+    out = tool_output([READELF, "-sSW", obj])
     texts = [int(m[1]) for m in re.finditer(r"^\s*\[\s*(\d+)\]\s+\.text\s", out, re.M)]
     by_index: dict[int, set[str]] = {}
     for m in re.finditer(r"^\s*\d+:\s+[0-9a-f]+\s+\d+\s+\w+\s+\w+\s+\w+\s+(\d+)\s+(\S+)$", out, re.M):
@@ -287,8 +324,7 @@ def body_end(path: Path, start: int, last: int) -> int:
 
 def check_object(obj: Path) -> tuple[str, list[str]]:
     """(summary line, SHORT lines) for one object."""
-    dump = subprocess.run([str(OBJDUMP), "-dl", "--no-show-raw-insn", str(obj)], capture_output=True, text=True)
-    funcs = functions(dump.stdout, text_symbols(obj))
+    funcs = functions(tool_output([OBJDUMP, "-dl", "--no-show-raw-insn", obj]), text_symbols(obj))
     # A function's span runs from just after the previous function in the same file (line info can start a line
     # or more into the body) to its closing brace (line info can stop before the last statements).
     ends: dict[Path, int] = {}
@@ -347,12 +383,16 @@ def main() -> int:
     parser.add_argument("objects", nargs="*", type=Path, help="objects to check (default: build/GPOE8P/src/**/*.o)")
     parser.add_argument("-v", "--verbose", action="store_true", help="print every object, not only the short ones")
     args = parser.parse_args()
-    if not OBJDUMP.exists():
-        parser.exit(2, f"missing {OBJDUMP}: run `python configure.py && ninja` first\n")
+    for tool in (OBJDUMP, READELF):
+        if not tool.exists():
+            parser.exit(2, f"missing {tool}: run `python configure.py && ninja` first\n")
     objects = [o.resolve() for o in args.objects] or sorted((BUILD / "src").rglob("*.o"))
     if not objects:
         parser.exit(2, f"no objects under {BUILD / 'src'}: run `ninja` first\n")
-    results = map_objects(check_object, objects)
+    try:
+        results = map_objects(check_object, objects)
+    except ToolError as e:
+        parser.exit(2, f"{e}\n")
     fused = in_asm = unchecked = short = 0
     for summary, lines in results:
         if args.verbose or lines:
