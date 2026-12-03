@@ -51,7 +51,8 @@ through [wibo](https://github.com/decompals/wibo); to use Wine instead, pass its
 `ninja` rebuilds `PsoV3.dol` and checks it against the original's SHA-1, along with the 648 relocatable data files
 and the language files the game loads. Code that is not decompiled yet still comes from the disc, so a passing
 build does not mean the decompilation is complete. The same goes for the functions Nintendo and Metrowerks wrote
-in assembly: `tools/orig_asm.py` rebuilds their bodies from your disc before anything is compiled.
+in assembly: `tools/orig_asm.py` rebuilds their bodies from your disc before anything is compiled. Files the game
+embeds in its executable (font textures, debug models) are written out of your disc's executable by the split step.
 
 ## Objdiff and the progress page
 

@@ -55,7 +55,8 @@ It must end in `PASS`. It runs these checks, which you can also run one at a tim
   that `symbols.txt` still exports as a global.
 - `python tools/sym_sync.py` checks that `symbols.txt` names and sizes each data object the way the source does,
   and that every `force_active` entry in `config.yml` still names a symbol. After you rename a table, split one
-  into several or rename a function, run `python tools/sym_sync.py --write`.
+  into several or rename a function, run `python tools/sym_sync.py --write`; it renames `force_active` and
+  `extract` entries too.
 - `python tools/fused_marks.py` checks that every fused multiply-add (`fmadds` and the rest) in the built objects is
   written in its source, as an intrinsic or a `FUSED_` macro, so every compiler rounds it once. See the
   `fp_contract` row below.
@@ -160,7 +161,8 @@ only in C files is not a duplicate.
 **Symbols.** Renamed or new names in `symbols.txt` are flagged when they are flat C names, still built from an
 address, or members of a class still named after one. A member's symbol is its CodeWarrior name,
 `poll_default__9TLoadCtrlFv`, which the compiler produces once the function is a real member. New or renamed
-symbols that leave a `force_active` entry in `config.yml` naming nothing are listed too: rename both together.
+symbols that leave a `force_active` or `extract` entry in `config.yml` naming nothing are listed too: rename both
+together.
 
 **Numbered case labels** are listed by `python tools/case_labels.py`, not counted in the total: `switch`
 statements whose labels are bare numbers (`case 3:`), by directory, by what they switch on, and the largest. Where
@@ -175,7 +177,10 @@ shows the counts before and after a pull request and lists the switches it adds 
 - No assembly, anywhere. A function Nintendo or Metrowerks wrote in assembly keeps its C signature with the body
   `#include "orig_asm/<unit>/<function>.inc"`, and `tools/orig_asm.py` generates that body from the disc during the
   build. Never write assembly by hand; a function that can only be matched that way stays unmatched.
-- No data copied out of the game: no byte dumps of textures, models, sounds or other assets.
+- No data copied out of the game: no byte dumps of textures, models, sounds or other assets. A file the game
+  embeds in the executable gets an `extract` entry in its version's `config.yml`, and the array's initializer is
+  `#include "assets/<name>.inc"` (the binary's name without its extension), the header the split step writes from
+  the disc.
 - Write source, not decompiler output: use class members and real types instead of raw pointer offsets,
   `void *` parameters, hand-mangled names, decompiler helper macros or hand-written vtables.
   [Source quality](#source-quality) lists what counts and how to check a change.
