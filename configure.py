@@ -331,6 +331,8 @@ cflags_pso = [
     # consts (lfs @sda21, everywhere in target game code) small-data while
     # pushing 8-byte pool literals to .rodata like the original.
     "-sdata2 4",
+    # Likewise its 8-byte variables sit in .data/.bss, only those of 4 bytes or less in .sdata/.sbss.
+    "-sdata 4",
     # Built with debug info: functions defined in headers (inline or not, and
     # the compiler-generated functions they use) are emitted into extra .text
     # sections after the file's own code and its __sinit.
@@ -446,8 +448,6 @@ GAME_COMPILER = "GC/2.6"
 # keeps an object until its source changes) or with other switches. Every
 # entry is here because a function or data section matches only this way.
 GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
-    # The ending credits keep their 8-byte texture list in .data.
-    "pso/ui/frontend/TAdEndText.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # pack_movie_frame keeps every named local in one register, recomputes its pad and
     # stride shifts and leaves invariant hoisting to the backend. The frame-buffer
     # functions after it (flush_cache..flush_framebuffer, same TU) match under these too.
@@ -465,10 +465,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # .data holds dispatch_item_help's page tables ahead of the member pointers the
     # earlier page functions store: deferred generation of the last-to-first source.
     "pso/ui/window/TWindowHelpItem.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: the 8-byte texture lists (clitical_texture_list, technique_ringwave_texture_list) are outside small data.
-    "pso/effect/TEffClitical.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # -sdata 4: its 8-byte leader selection 0x805011D8 sits in .bss, not .sbss.
-    "pso/ui/font/TFontSmallTask.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # .data holds the vtable ahead of run_task's jump table: deferred generation of the last-to-first source.
     "pso/ui/window/TWindowMakeTeam.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # .data holds the vtable (0x804CF038) ahead of create's jump table: deferred generation of the last-to-first source.
@@ -495,20 +491,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # vtables come out TCameraConversation, TCameraPan then TCameraFixed (the text order of their
     # dtors): written last to first, deferred.
     "pso/camera/TCameraConversation.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: its last .bss object (0x8050BEB8) is 8 bytes.
-    "pso/network/TLobby.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # -sdata 4: the 8-byte load/release callback tables of BOSS01 (0x804A7358), BOSS02 (0x804A7360)
-    # and BOSS05 (0x804A7368) sit in .data, not .sdata.
-    "pso/map/area/AreaBoss01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/map/area/AreaBoss02.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/map/area/AreaBoss05.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # -sdata 4: the 8-byte camera bank list 0x80488B98 sits in .data, not .sdata.
-    "pso/camera/TCameraWatchPlayer.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # -sdata 4: the 8-byte creation_sprite_table and ccconsole_pvm_file_name_table sit in .data while
-    # the 4-byte ui_sprite_scale is in .sdata.
-    "pso/ui/UISprite.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # -sdata 4: its 8-byte task list sits in .bss, not .sbss.
-    "pso/technique/TTecZondeEff.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # The TBoss8DragonEffBullet constructor reaches each of its three .rodata particle tables with its own lis/addi: -pool off.
     "pso/boss/goldragon/TBoss8DragonEffBullet.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # run_task and get_target_position reach each .rodata object with its own lis/addi: -pool off.
@@ -539,8 +521,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TItemWeaponCard (text order of their dtors): written last to first, deferred.
     "pso/weapon/TItemWeaponCard.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # vtables come out TUnk_804E70A8 then TUnk_804E71A0: written last to first, deferred.
-    # -sdata 4: the 8-byte shared_capture_texture_list is addressed outside small data.
-    "pso/ui/frontend/EndingSequence.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    "pso/ui/frontend/EndingSequence.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # vtables come out TItemTimerEventParalysisCurse..0688 (text order of their vfunc_6) then
     # TItemTimerEvent: written last to first, deferred.
     "pso/item/TItemTimerEvent.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
@@ -571,17 +552,15 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/enemy/canadin/TObjEneMe1Canadin.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/enemy/deldepth/TObjEneDelDepth.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/enemy/panarms/TObjEnePanarms.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: the four 8-byte tables 0x80495914-0x80495934 sit in .data, not .sdata.
-    "pso/enemy/panarms/TObjEnePanBARA.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    "pso/enemy/panarms/TObjEnePanBARA.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/enemy/moja/TObjEneMoja.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # -inline off,deferred: the constructor reaches __vt__16TObjEneRe2Flower through the .data anchor
     # (setup_data + 388) and the vtable sits before dispatch_action's jump table.
     "pso/enemy/flower/TObjEneRe2Flower.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # -inline off,deferred: .data is the attach-joint table, then __vt__10TObjPlayer, then the
     # jump tables; written last to first, deferred.
-    "pso/player/TObjPlayer.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: the two 8-byte name tables 0x804809B0-0x804809C0 sit in .data, not .sdata.
-    "pso/ui/frontend/TAdRicoRingCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    "pso/player/TObjPlayer.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 8")},
+    "pso/ui/frontend/TAdRicoRingCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/enemy/dd/TObjEneDD.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/enemy/dubchik/TObjEneDubchik.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/ui/city/TShopKeepItemWindow.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
@@ -597,32 +576,25 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # (no shared .rodata base, though the tables precede the unit's pooled double): -pool off.
     "pso/ui/window/WindowDrawContext.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/ui/frontend/TAdMultiSaveGC.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: the 8-byte model name table 0x80494A40 sits in .data, the 4-byte motion name table in .sdata.
-    "pso/boss/volopt/EnemyEffectHelpers.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # -inline off,deferred: functions come out in reverse source order (the .rodata local initialisers 0x804661E4
     # precede the scale table and the conversion doubles).
-    # -sdata 4: the 8-byte texlists 0x804DCA78/98 sit in .data.
-    "pso/ui/frontend/TAdTitleGC.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    "pso/ui/frontend/TAdTitleGC.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/ui/frontend/TAdMultiPlayerNoGC.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # TAdMultiPlyChrSelectGC (0x802DBCC4-0x802E0064): deferred, written last to first, since the
     # functions' slot descriptors 0x80472848-0x804728A8 run in the reverse of their functions' order.
     "pso/ui/frontend/TAdMultiPlyChrSelectGC.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: the 8-byte texlists 0x804DCB98/B8 sit in .data.
-    "pso/ui/frontend/TAdSelectTxtGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # -inline off: the TPlyItem part sits in a defer_codegen region (written backwards),
     # the TItemList part after it is forward.
     "pso/player/TPlyItem.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
-    # -sdata 4: the 8-byte kind tables 0x80542FBC-0x80542FDC sit in .bss, not .sbss.
-    "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-sdata 4")},
-    "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-opt nopropagation", "-pool off", "-sdata 4")},
+    "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-opt nopropagation", "-pool off")},
     # Its three vtables sit in .data as TBoss2TargetMine, TBoss2FloorMine, TBoss2Mine: key-function text order, so deferred with the source written backwards.
     "pso/boss/derolle/TBoss2Mine.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/enemy/gigue/TObjEneMe1GiGueHomingShot.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/enemy/epsilon/TObjEneEpsilonGuard.cpp": {"mw_version": "GC/2.0"},
-    "pso/enemy/epsilon/TObjEneEpsilonBody.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
-    # Functions in reverse source order (0x8008DC18-0x80090448 is written last-to-first) and the four 8-byte
-    # .bss arrays 0x805007A8-0x805007C0 reached through one lis/addi pool base in the ctor, not r13.
-    "pso/enemy/balclaw/TObjEneBalClawBody.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    "pso/enemy/epsilon/TObjEneEpsilonBody.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
+    # Functions in reverse source order (0x8008DC18-0x80090448 is written last-to-first).
+    "pso/enemy/balclaw/TObjEneBalClawBody.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/enemy/balclaw/TObjEneBalClawClaw.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/effect/particle/TPlyFollowParticleCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/boss/derolle/TBoss2BreakUp.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
@@ -630,17 +602,13 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/enemy/gibbles/TObjEneGibbles.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/object/door/TODoorLabo.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/object/fence/TObjLazerFenceNorm.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: the four 8-byte model name tables 0x804E07A0/0x804E07D4/0x804E0800/0x804E082C sit in .data, not .sdata.
     # vtables come out TUnk_804E0898, 08D4, 0910, 094C, 0988 then TObjPathObj: written last to first, deferred.
-    "pso/object/lobby/TObjPathObj.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    "pso/object/lobby/TObjPathObj.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # load_area_enemy_set/load_area_object_set reach each .rodata object with their own lis/addi: -pool off.
     "pso/map/MapSetData.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/npc/TObjNpcNgcBase.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     "pso/object/trap/TOMine.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/object/trap/TOMineIcon04.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    "pso/object/warp/TObjLaboMapWarp.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-pool off", "-sdata 4")},
-    # -sdata 4: the 8-byte name lists 0x804B5E8C/0x804B5EC0 sit in .data, the 4-byte {NULL} lists in .sdata.
-    "pso/object/city/CitySeasonResources.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
+    "pso/object/warp/TObjLaboMapWarp.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-pool off")},
     # The .rodata initialisers (0x8044A698-0x8044A7A0) all precede the code literals and the vtables come out
     # TRaderMapCore then TUnk_804C88A8: written last to first, deferred.
     "pso/ui/hud/TRaderMapCore.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
@@ -663,15 +631,12 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/TLevelSelect.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # Its ctor reaches each .rodata object with its own lis/addi (no shared base): -pool off.
     "pso/ui/frontend/TAdMultiChgGameModeGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # -sdata 4: the 8-byte menu position 0x804EF8D8 sits in .data, the 4-byte menu width in .sbss.
-    "pso/system/save/TCheckMemoryCard.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # -sdata 4: the 8-byte window positions 0x804E3040-58 sit in .data, the 4-byte menu width in .sbss.
     # -inline off,deferred: __vt__18T_ATS_DrawCalendar (0x804E34FC) sits before __vt__12TAdTimeSetGC (0x804E3514)
     # although the functions and literals are in address order; the source is written last function first.
     # The CharacterPreview/TAdPlyStatusGC accessors at 0x802E1128 come first in .text: they sit in a
     # defer_codegen off region.
     "pso/ui/frontend/TAdTimeSetGC.cpp": {
-        "cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")
+        "cflags": _switch(cflags_pso, "-inline off,deferred")
     },
     "pso/ui/frontend/TAdScrollWinGC.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/ui/window/ChallengeWindow.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -680,27 +645,16 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # .data holds the vtable ahead of update_stat_messages's jump table: deferred generation of the last-to-first source.
     "pso/ui/window/TWindowSetLevelUp.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
     "pso/boss/olgaflow/TBoss6PlotFalz_Phases.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    "pso/object/trap/TOTrapSeabed01.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-sdata 4")},
-    "pso/object/trap/TOTrapAncient02.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    "pso/object/trap/TOTrapSeabed01.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
+    "pso/object/trap/TOTrapAncient02.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/npc/TObjNpcMoja.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # Deferred files: the constructor reads the vtable from the pooled .data base.
     "pso/npc/TObjNpcLappy.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/npc/TObjNpcBringer.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/system/movie/TMovie.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # -sdata 4: the 8-byte texture lists (lbl_804CC868, technique_ringwave_texture_list) are outside small data.
-    "pso/technique/TTecGrants.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/ui/window/WindowHeading.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # -inline off,deferred: the named float constants 0x805DE9C8-0x805DEA04 sit in .sdata2, are loaded
     # by address (not folded), and precede the TU's own literal pool (76.0/-75.0): written last to first.
     "pso/boss/barbaray/TBoss7BreakUp.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: the 8-byte technique_ringwave_texture_list sits in .data, not .sdata.
-    "pso/technique/TechniqueRingwaveList.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # -sdata 4: the 8-byte NJS_TEXLISTs sit in .data, not .sdata.
-    "pso/render/CameraCapture.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # -sdata 4: the 8-byte motion name list sits in .data, the 4-byte name pointer in .sdata.
-    "pso/object/lobby/TObjButterflyLobby.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # -sdata 4: the 8-byte texture lists sit in .data, the 4-byte pointers in .sdata/.sbss.
-    "pso/ui/frontend/TAdSelectCurGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # .sdata2 starts with the {44, 46} template of sub_800D6D64 (near the end of .text), then the floats in
     # forward .text order; .rodata has the two templates in reverse .text order: -inline off,deferred.
     "pso/enemy/merilllia/TObjEneMerillLia.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
@@ -728,9 +682,9 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TEnding: start_ending_scene reaches each .rodata object with its own lis/addi.
     "pso/system/scene/TEnding.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TAdEnterBaseGC (+5 folded parts): the source is written last function first (validate_input's templates precede
-    # draw_masked's double in .rodata); the 8-byte status-line position sits in .data;
+    # draw_masked's double in .rodata);
     # draw_masked_password_field reaches each .rodata object with its own lis/addi.
-    "pso/ui/frontend/TAdEnterBaseGC.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4", "-pool off")},
+    "pso/ui/frontend/TAdEnterBaseGC.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-pool off")},
     # debug_draw_label reaches the QUEST/RICO label names and its formats each with its own lis/addi
     # (no shared base): -pool off.
     "pso/object/TObjMesBase.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -740,8 +694,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/quest/TObjQuestCol.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # TAdTitleTexGC (+ former TLobby_802A5120): GC/1.3.2 for TLobby__sub_802A5154; its array templates precede
     # update_title_tex_positions' pooled double although that code comes first (written last to first,
-    # deferred); the 8-byte texlists in .data.
-    "pso/ui/frontend/TAdTitleTexGC.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    # deferred).
+    "pso/ui/frontend/TAdTitleTexGC.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off,deferred")},
     # TItemDrop::load_drop_tables loads each string with its own lis/addi: -pool off.
     "pso/item/drop/TItemDrop.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # -inline off,deferred: .text runs Brakable05..TOWreckAncient but the strings, __name pointers and tables run the other way.
@@ -758,18 +712,12 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/quest/QuestFlagSync.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TTecGiFoie.cpp reaches each .rodata object with its own lis/addi: -pool off.
     "pso/technique/TTecGiFoie.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # -sdata 4: the 8-byte gogo_ball_team_scores this unit owns for LobbyGoGoBall sits in
-    # .bss, not .sbss; its own 4-byte small data is unaffected.
-    "pso/object/TObjSinBoard.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     "pso/object/ambient/TObjGrass.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    "pso/object/lobby/LobbyGoGoBall.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
+    "pso/object/lobby/LobbyGoGoBall.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 8")},
     # -inline off,deferred: .rodata is in reverse .text order: run_task's (0x8029B640) Vec templates 0x804653E8/0x804653F4,
     # then render's (0x8029B428) id template 0x80465400, then load_resources' (0x8029B3C8) gvm string 0x80465418.
-    # -sdata 4: the 8-byte bm_o_jungle_doormain_motion_names 0x804DBFFC sits in .data, not .sdata.
-    "pso/object/door/TODoorJungleMain.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
-    # -sdata 4: the 8-byte TObjDoor__motion_table 0x8050DC78 sits in .bss, not .sbss, while the
-    # unit's 4-byte objects stay in .sdata/.sbss.
-    "pso/object/door/TObjDoor.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    "pso/object/door/TODoorJungleMain.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
+    "pso/object/door/TObjDoor.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # TObjGoalWarpAncient's methods lead .text but its vtable follows TObjMapWarpAncient's in .data and the
     # literals run in .text order: deferred codegen of a last-to-first source, as TObjLaboMapWarp.
     "pso/object/warp/TObjMapWarpAncient.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
@@ -788,10 +736,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # -inline off,deferred: .data holds the TUnk_804CC9D4, TUnk_804CCA0C and TTecLuker vtables in the
     # order of their key functions in .text, the order deferred generation of the last-to-first source gives.
     "pso/technique/TTecLuker.cpp": {"cflags": _switch(cflags_pso, "-pool off", "-inline off,deferred")},
-    # -sdata 4: the 8-byte recovery_technique_charge_particle_ids 0x804CC988 sits in .data, not .sdata.
-    "pso/technique/TTecLightCharge.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # -sdata 4: the 8-byte fake_tec_texlist is addressed with lis/addi, not r13.
-    "pso/enemy/saver/TObjEneSaver.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     "pso/enemy/darkgunner/TObjEneDarkGunner.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/ui/frontend/TAdChrMoveEffectGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/boss/derolle/TObjBoss2CeilJunk.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -800,8 +744,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # .data opens with the rank table, then TDelayedAreaMusic's vtable ahead of handle_6x7D_set_battle_mode_data's jump
     # table: deferred generation of the last-to-first source; .rodata then runs local initialisers backwards and the code
     # strings and int-to-float constant in .text order. Each string is reached by its own lis/addi: -pool off.
-    # -sdata 4: the 8-byte battle_mode_data_table sits in .bss, not .sbss.
-    "pso/player/TPlayerBattleCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-pool off", "-sdata 4")},
+    "pso/player/TPlayerBattleCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-pool off")},
     # TObjChip: render's colour template sits after draw_chips' in .rodata
     # while render comes first in .text, so the source runs backwards.
     "pso/object/TObjChip.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
@@ -817,8 +760,7 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # __vt__8TTecCtrl before the four switch jump tables (0x804CC5F4 < 0x804CC60C), which only
     # deferred code generation emits. -pool off: create_technique_charge_light loads each case's colour and
     # direction templates by their own lis/addi; pooled data would share one .rodata base instead.
-    # -sdata 4: the 8-byte technique_ringwave_texture_list is addressed with lis/addi, not r13.
-    "pso/technique/TTecCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off", "-sdata 4")},
+    "pso/technique/TTecCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred", "-pool off")},
     # deferred: the original .data holds __vt__16TPlayerFootStamp
     # (0x804DE4F8) before the ctor's switch jump table (0x804DE510), which only deferred code
     # generation emits.
@@ -829,13 +771,11 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/ambient/TObjEnvSoundGlobal.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/object/TObjBigTuitate.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # GC/2.0: compiler-expanded struct copies take 2.0's registers.
-    # -sdata 4: the 8-byte effect id pair lbl_80485B08 sits in .data, not .sdata.
     # -inline off,deferred: the ctor reaches the compiler-made vtable off the TU's pooled
     # .data base (addi r0,r28,1860), so the vtable existed before the functions were
     # compiled; with the source last-to-first every function lands at its address.
-    "pso/boss/darkfalz/TBoss4Type1.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
-    # -sdata 4: the 8-byte name list lbl_80487858 sits in .data, not .sdata.
-    "pso/boss/galgryphon/TBoss5Gryphon.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-sdata 4")},
+    "pso/boss/darkfalz/TBoss4Type1.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
+    "pso/boss/galgryphon/TBoss5Gryphon.cpp": {"mw_version": "GC/2.0"},
     "pso/enemy/gyaranzo/TObjEneGyaranzo.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/object/trap/TOExplosiveMachine.cpp": {"mw_version": "GC/2.0"},
     # The debris-chip spawners below build const TObjChipParams aggregates whose position, model and
@@ -859,13 +799,11 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # functions while the codegen literals after them lie in forward order: data in parse order, code deferred.
     "pso/boss/derolle/TBoss2DeRolLe.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/effect/TEffIndirectCtrl.cpp": {"mw_version": "GC/2.0", "cflags": [*_switch(cflags_pso, "-inline off,deferred"), "-DPSO_SDK_COMPACT_MATH"]},
-    "pso/boss/darkfalz/TObjDFDemo1.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/boss/darkfalz/TObjDFDemo4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred", "-sdata 4")},
-    # -sdata 4: the 8-byte motion id table 0x804EF9D8 sits in .data, the 4-byte class name in .sdata.
+    "pso/boss/darkfalz/TObjDFDemo4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # deferred: the ctor addresses .data from one base with the vtable at +0x14, and the .sdata2
     # pool order only comes out with the functions emitted last to first. Inlining on: the ctor's
     # three .rodata tables are local statics of inline helpers, addressed by symbol, not pooled.
-    "pso/boss/olgaflow/TBoss6Demo11_TYPE1_DEAD.cpp": {"cflags": _switch(cflags_pso, "-inline deferred", "-sdata 4")},
+    "pso/boss/olgaflow/TBoss6Demo11_TYPE1_DEAD.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # GC/1.3.2: the container files 0x8018807C-0x8018D900, the CRC-32 pair
     # (`xoris/xori 0xFFFF`; 2.x always emits `li -1; xor`), and five others.
     # TObjCamera: 1.3.2 copies CameraSoundEvent member by member unscheduled.
@@ -892,13 +830,10 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # The two below also schedule the by-value DirectAttackPayload read of
     # their receive_direct_attack overrides only the way 1.3.2 does.
     "pso/object/container/TObjContainerItem.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: its 8-byte effect tables sit in .bss and its small data is all 4-byte words.
     # One deferred file for both container classes: the R vtable comes first and both constructors
     # read their vtables from the pooled .data base.
-    "pso/object/container/TContainerAncient01.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
-    # -sdata 4: its 8-byte objects (chr_select_serial_seeds, lbl_80513918, the save message text position) sit in
-    # .bss/.data, not .sbss/.sdata, and its small data is all 4-byte words or smaller.
-    "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-sdata 4")},
+    "pso/object/container/TContainerAncient01.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off,deferred")},
+    "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp": {"mw_version": "GC/1.3.2"},
     "pso/quest/TQuestVmDownLoadServer.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline deferred")},
     "pso/camera/TCameraCtrl.cpp": {"mw_version": "GC/1.3.2", "cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/ui/window/TWindowKeyBoardHard.cpp": {"mw_version": "GC/1.3.2"},
@@ -965,13 +900,12 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # generation; the data keeps source order) and built with GC/2.0, like the
     # struct-copy units above.
     # The dragonfly base and its cave subclass: vtables come out subclass first.
-    "pso/object/ambient/TOBiwaMushi.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
-    "pso/object/cave/TODragonflyCave01.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    "pso/object/ambient/TOBiwaMushi.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
+    "pso/object/cave/TODragonflyCave01.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # The cave rocks: one file, written from its last function back.
     "pso/object/cave/TORockCave.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # The jungle rocks: vtables come out L01, M01 then S01 (code order): written last to first, deferred.
     "pso/object/jungle/TORockJungleL01.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    "pso/object/mine/TODragonflyMachine01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # GC/2.0: apply_use_effect only schedules its effect-table copy as the original with 2.0, like TItem.cpp.
     "pso/item/ItemUseEffects.cpp": {"mw_version": "GC/2.0"},
     "pso/item/TItem.cpp": {"mw_version": "GC/2.0", "cflags": _switch(cflags_pso, "-inline off,deferred")},
@@ -982,9 +916,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TODoorBase's vtable precedes its switch tables: deferred, written from
     # its last function back.
     "pso/object/door/TODoorBase.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # vtable before run_task's jump table: written last to first, deferred. -sdata 4: the 8-byte
-    # model-name table sits in .data.
-    "pso/enemy/dubchik/TOCtrlDubchik.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
+    # vtable before run_task's jump table: written last to first, deferred.
+    "pso/enemy/dubchik/TOCtrlDubchik.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # TOBarrierEnergy01's vtable precedes its switch table too.
     "pso/object/fence/TOBarrierEnergy01.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/object/door/TODoorAncient01.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
@@ -1025,19 +958,10 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # deferred code generation gives (TItemEffNeedlePos keeps the implicit
     # destructor).
     "pso/effect/item/TItemEffNeedle.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: TODoorAncient07's 8-byte model/motion name lists stay in .data.
-    "pso/object/door/TODoorAncient07.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # 08 and 09 are written from their last function back (each vtable
     # precedes its switch tables: deferred code generation).
-    "pso/object/door/TODoorAncient08.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
-    "pso/object/door/TODoorAncient09.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-sdata 4")},
-    "pso/object/door/TODoorCave01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/door/TODoorCave02.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/door/TODoorMachine01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/door/TODoorMachine02.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/door/TODoorVoShip.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/door/TODoorVS2Door01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/door/TODoorCave03.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
+    "pso/object/door/TODoorAncient08.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
+    "pso/object/door/TODoorAncient09.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # TItemMagSub.cpp (with TItemMagGrowEff) is written from its last function back:
     # deferred code generation puts the TItemMagGrowEff vtable first.
     "pso/item/mag/TItemMagSub.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
@@ -1052,38 +976,17 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # Its ctor's switch table follows the vtable in .data.
     "pso/weapon/TItemWeaponSRank.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/effect/item/TItemWpnCardEffect.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # Vol Opt's second form also keeps eight-byte tables in .data, a six-byte
-    # one in .bss and four-byte pointers in .sbss; its .rodata initializers run
-    # from the last function back and its vtable precedes the switch tables.
-    "pso/boss/volopt/TBoss3VoloptP02.cpp": {"cflags": _switch(cflags_pso, "-inline deferred", "-sdata 4")},
-    # The character appearance tables keep eight-byte descriptors in .data
-    # but four-byte pointer lists in .sdata.
-    "pso/ui/charcreate/CharacterAppearanceTables.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # Vol Opt keeps its six-byte P01 order in .bss and its four-byte globals
-    # in .sbss; its vtable precedes the switch tables in .data.
-    "pso/boss/volopt/TBoss3Volopt.cpp": {"cflags": _switch(cflags_pso, "-inline deferred", "-sdata 4")},
-    # Vol Opt's monitors keep their eight-byte texture lists in .data but the
-    # four-byte class-name pointer in .sdata.
-    "pso/boss/volopt/TBoss3VoloptMonitor.cpp": {"cflags": _switch(cflags_pso, "-inline deferred", "-sdata 4")},
-    # The cave and machine map objects keep their eight-byte model-name lists
-    # in .data but the four-byte motion-name list and class-name pointer in
-    # .sdata.
-    "pso/object/cave/TOAirconCave01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/cave/TOAirconCave02.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/ruins/TOCapsuleAncient01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/fence/TOFenceAncient01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/fence/TOFenceAncient02.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/fence/TOFenceAncient03.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/fence/TOFenceAncient04.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/mine/TOCapsuleMachine01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/lab/TOCapsuleLabo.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/mine/TOComputerMachine01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
+    # Vol Opt's second form: its .rodata initializers run from the last function
+    # back and its vtable precedes the switch tables.
+    "pso/boss/volopt/TBoss3VoloptP02.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
+    # Vol Opt: its vtable precedes the switch tables in .data.
+    "pso/boss/volopt/TBoss3Volopt.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
+    "pso/boss/volopt/TBoss3VoloptMonitor.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     # load_container_fragment_textures reaches each .rodata object with its own lis/addi: -pool off.
     # GC/1.3: the const vfunc_79 overrides load through const this in source
     # order; 1.3.2 and 2.x hoist those loads above the stores (whole unit exact on 1.3).
     "pso/object/container/TOContainerAncientEnemy.cpp": {"mw_version": "GC/1.3", "cflags": _switch(cflags_pso, "-pool off", "-inline off,deferred")},
-    "pso/object/ruins/TOMonumentAncient01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/boss/darkfalz/TOBoss4.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-inline deferred")},
+    "pso/boss/darkfalz/TOBoss4.cpp": {"cflags": _switch(cflags_pso, "-inline deferred")},
     "pso/boss/olgaflow/TBoss6Rock.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # .data holds the vtable (0x804DFADC) ahead of the switch table of sub_802BBC74: deferred generation of the
     # last-to-first source. Inlining stays on: copy_block's struct assignment and the two motion-track constant
@@ -1104,30 +1007,20 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/boss/olgaflow/TBoss6Type1.cpp": {"cflags": _switch(cflags_pso, "-inline deferred", "-pool off")},
     "pso/object/warp/TObjCityMainWarpChallenge.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/object/TObjTombstone.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    "pso/object/cave/TOCakeshopCave01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/mine/TOHangerMachine01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/mine/TOMonitorMachine01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/cave/TORainbowCave01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/cave/TORevlightCave01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/cave/TOSignCave01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/cave/TOSignCave02.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/cave/TOSignCave03.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/ruins/TOMonumentAncient02.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # Kurage addresses each debug label on its own (no shared .rodata base).
-    "pso/object/ambient/TOKurage.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-pool off")},
+    "pso/object/ambient/TOKurage.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # The TBinModel ctor (0x8002058C) inlines its list helpers and
     # every literal gets its own lis/addi (no pool base).
     "pso/system/BmlResource.cpp": {"cflags": _switch(cflags_pso, "-inline on", "-pool off")},
-    "pso/object/TOHealGeneral.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # The key subclasses address each of their texture names on its own
     # (no shared .rodata base): built -pool off.
-    "pso/object/key/TOKeyAncient01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-pool off")},
-    "pso/object/key/TOKeyAncient02.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-pool off")},
-    "pso/object/key/TOKeyAncient03.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-pool off")},
-    "pso/object/key/TOKeyCave01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-pool off")},
-    "pso/object/key/TOKeyCol.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-pool off")},
-    "pso/object/key/TOKeyMachine01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-pool off")},
-    "pso/object/key/TOKeyJungleMain.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-pool off")},
+    "pso/object/key/TOKeyAncient01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/object/key/TOKeyAncient02.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/object/key/TOKeyAncient03.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/object/key/TOKeyCave01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/object/key/TOKeyCol.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/object/key/TOKeyMachine01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/object/key/TOKeyJungleMain.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TObjFish::run_task reaches its .rodata frame tables, the int->float magic and 10430.38 with a lis/addi each
     # (no shared .rodata base): built -pool off.
     "pso/object/ambient/TObjFish.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -1149,10 +1042,8 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/frontend/TAdMultiConfirmGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/object/TObjRoomId.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/object/switch/TOSwitchAttackSub.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/switch/TOSensorAncient01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-pool off")},
-    "pso/object/switch/TOSensorGeneral01.cpp": {"cflags": _switch(cflags_pso, "-sdata 4", "-pool off")},
-    # Unlike the other keys it addresses its descriptors off one .data base.
-    "pso/object/key/TOKeyGenericSw.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
+    "pso/object/switch/TOSensorAncient01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
+    "pso/object/switch/TOSensorGeneral01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # The character creation camera: deferred with nothing inlined.
     "pso/camera/CreationCamera.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # Its vtable sits after TFogCtrl_EOR's: deferred generation of the last-to-first source. Inlining stays
@@ -1185,18 +1076,10 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/ui/chat/TWindowChatSymbol.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TSymbolChatMenu.cpp's ctor reaches each .rodata point with its own lis/addi: -pool off.
     "pso/ui/chat/TSymbolChatMenu.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # -sdata 4: the 8-byte model name table sits in .data and the 8-byte 0x805007D4 in .bss, next to the 4-byte .sdata name pointer.
-    "pso/enemy/berura/TObjEneRe7Berura.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # vtables come out TBoss5GryphonColli then TBoss5GryphonColli_C (text order of their dtors): written last to first, deferred.
     "pso/boss/galgryphon/TBoss5GryphonColli.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # .data holds __vt__19TObjBoss8PillerCtrl ahead of run_task's jump table: deferred generation of the last-to-first source.
     "pso/boss/goldragon/TObjBoss8PillerCtrl.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -sdata 4: the 8-byte name tables sit in .data while 4-byte objects sit in .sdata.
-    "pso/npc/NightsNpcResource.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    # Same as its nights sibling: the chao file names sit in .rodata (0x80479808) and the 8-byte
-    # model-name table in .data (0x804F1D00) while the 4-byte resource handle sits in .sbss.
-    "pso/npc/ChaoNpcSpawn.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
-    "pso/object/ambient/TObjCGrass.cpp": {"cflags": _switch(cflags_pso, "-sdata 4")},
     # One TU 0x8034CC00-0x8034D3D0 written last to first, deferred: its .rodata runs the class name, then
     # open_card_info_window's, show_card_a7's and set_message_index's tables (reverse text order), and .data
     # holds the vtable ahead of run_task's jump table.
@@ -1216,17 +1099,24 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # from the last function back.
     "pso/system/scene/TEndingC.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/ui/window/TWindowMainMenu.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
+    # -sdata 8: these units keep an 8-byte variable in small data (lbl_805D5DD8 in .sbss;
+    # particle_texture_lists, ad_game_start_name_ptr and game_start_sub_class_name in .sdata), as do
+    # TObjPlayer.cpp (shared_state_flags in .sbss) and LobbyGoGoBall.cpp (biri_ball_motion_names in .sdata).
+    "pso/player/ZeroedGlobalObject.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
+    "pso/effect/particle/ParticleDefinition.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
+    "pso/ui/frontend/TAdGameStartGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
+    "pso/ui/frontend/TAdGameStartSubGC.cpp": {"cflags": _switch(cflags_pso, "-sdata 8")},
 }
 
 # MusyX (Factor 5). Its objects carry extab/extabindex for every non-leaf
 # function: C++ with exceptions on reproduces them and leaves .text alone.
-cflags_musyx = _switch(cflags_pso, "-O4,p", "-str reuse", "-sdata2 8", "-Cpp_exceptions on", drop=("-sym",)) + ["-lang=c++"]
+cflags_musyx = _switch(cflags_pso, "-O4,p", "-str reuse", "-sdata2 8", "-Cpp_exceptions on", drop=("-sdata", "-sym")) + ["-lang=c++"]
 
 # Prebuilt middleware after MusyX, in link order: (name, first .text address,
 # compiler, flags, per-file exceptions). Each library runs to the next one's
 # address; the version strings in their data name them.
-# Unlike the game code, they keep writable string literals (-str reuse).
-cflags_middleware = _switch(cflags_pso, "-O4,p", "-str reuse", drop=("-sdata2", "-sym"))
+# Unlike the game code, they keep writable string literals (-str reuse) and the default -sdata 8.
+cflags_middleware = _switch(cflags_pso, "-O4,p", "-str reuse", drop=("-sdata", "-sdata2", "-sym"))
 # CRI built its libraries with -inline auto (the RE4 decomp builds every CRI file with it).
 cflags_cri = _switch(cflags_middleware, "-inline auto")
 cflags_ginja = _switch(cflags_middleware, "-O3,p", "-opt nopeephole", "-inline on")
