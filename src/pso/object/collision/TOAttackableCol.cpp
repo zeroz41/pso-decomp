@@ -287,8 +287,8 @@ TOAttackableCol::TOAttackableCol(ObjectSetData *set_data) : TObjChara(tl_05) {
     set_indexed_flags(0, 0x718);
     register_object_by_id();
     this->mode = 0;
-    this->pad_334 = 500.0f;
-    this->pad_338 = 50.0f;
+    this->view_range = 500.0f;
+    this->model_radius = 50.0f;
     this->init_params();
 }
 
