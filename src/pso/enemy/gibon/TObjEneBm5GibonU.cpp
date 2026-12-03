@@ -1,4 +1,3 @@
-#pragma defer_codegen off
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/CollisionActorLookup.h"
@@ -81,7 +80,6 @@ struct NJS_OBJECT;
 
 extern "C" {
 BmlResource * bm5_gibon_u_model_archive;
-#pragma push
 EnemyMoveParams bm5_gibon_u_movement_parameters = {
     225.0f, 0.0f, 0x600, { 0, 0, 0, 0 },
 };
@@ -142,1714 +140,10 @@ __declspec(section ".data") f32 bm5_gibon_u_zero_vector[3];  // zeroed by the re
 __declspec(section ".data") TObjEneBm5GibonUList bm5_gibon_u_pack_member_list;
 __declspec(section ".data") TObjEneBm5GibonUList bm5_gibon_u_instance_list;
 
-#pragma pop
-#pragma push
-
 extern "C" {
 s32 bm5_gibon_u_render_node_index;
 s32 bm5_gibon_u_render_joint_y_rotation;
 }
-extern "C" {
-
-s32 TObjEneBm5GibonU::get_clamped_level() {
-    player_stats *p = stat_block;
-    s32 v = 0;
-    if (p != 0) {
-        v = p->level;
-        if (v < 0) {
-            v = 0;
-        } else if (game_difficulty_selection == 3) {
-            if (v > 29) {
-                v = 29;
-            }
-        } else if (v > 14) {
-            v = 14;
-        }
-    }
-    return v;
-}
-
-s32 TObjEneBm5GibonU::check_hit_sphere(int angle, f32 scale) {
-    CollisionBody *body;
-    u8 hit;
-    s32 saved_rotation;
-    u32 saved_flags;
-    scale *= 0.5f;
-    body = bodies;
-    saved_rotation = rotation.y;
-    saved_flags = body->flags;
-    body->offset.x = 0.0f;
-    body->offset.z = scale;
-    body->radius = scale;
-    body->half_width = 8.0f;
-    body->shape = 1;
-    body->flags = 0x9D01;
-    rotation.y = angle;
-    check_collisions();
-    update_enemy_collision_flags();
-    hit = (body->flags & 0x380000) != 0;
-    if (is_leader == 1) {
-        copy_collision_body(body, &gibon_collision_body_templates[1]);
-    } else {
-        copy_collision_body(body, &gibon_collision_body_templates[0]);
-    }
-    body->flags = saved_flags;
-    rotation.y = saved_rotation;
-    return hit;
-}
-
-void TObjEneBm5GibonU::get_attack_state(Vec *pos) { spawn_landing_effect(pos); }
-
-void TObjEneBm5GibonU::spawn_landing_effect(Vec *pos) {
-    Vec v;
-    CsnHit *hit;
-    TParticleCtrl *p;
-    VecCopy(&v, pos);
-    v.y += 15.0f;
-    hit = csnVectorUnder(&v, ground_candidates.groups, 5);
-    if (hit != NULL && (hit->hit_mask & 4)) {
-        p = spawn_particle_effect(&hit->contact[2].point, 73);
-        if (p != NULL) {
-            attach_particle_model(p, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
-            if (is_leader == 1) {
-                p->set_scale(1.5f, 1.0f);
-            }
-        }
-        p = spawn_particle_effect(&hit->contact[2].point, 164);
-        if (p != NULL && is_leader == 1) {
-            p->set_scale(1.5f, 1.0f);
-        }
-        play_ground_landing_sound(&position);
-        return;
-    }
-    play_sound_effect(remap_sound_for_area(0x3BC21), &position, 0, 0);
-}
-
-void TObjEneBm5GibonU::play_jump_footsteps() {
-    if (this->is_passing_frame(7.0f) || this->is_passing_frame(28.0f)) {
-        this->spawn_landing_effect(&this->position);
-    }
-}
-
-void TObjEneBm5GibonU::play_run_footstep() {
-    if (this->is_passing_frame(10.0f)) {
-        this->get_attack_state(&this->position);
-    }
-}
-
-void TObjEneBm5GibonU::play_walk_footsteps() {
-    if (this->is_passing_frame(12.0f) || this->is_passing_frame(28.0f)) {
-        this->get_attack_state(&this->position);
-    }
-}
-
-#pragma pool_data off
-void TObjEneBm5GibonU::render_debug() {
-    Vec v;
-    s32 idx;
-    f32 frame;
-    NJS_MOTION *motion;
-    TObjEneBm5GibonU *other;
-    if (this->get_target_info() != 0) {
-        debug_printf_at(pack_debug_text_position(0, 2), "GROUP:%2d", group_id);
-        if (appear_mode == 1) {
-            debug_printf_at(pack_debug_text_position(0, 3), "SPOT APPEAR");
-        } else {
-            debug_printf_at(pack_debug_text_position(0, 3), "JUMP APPEAR");
-        }
-        if (is_leader != 0) {
-            debug_printf_at(pack_debug_text_position(0, 9), "L/M:LEADER");
-        } else {
-            debug_printf_at(pack_debug_text_position(0, 9), "L/M:MEMBER");
-        }
-        debug_printf_at(pack_debug_text_position(0, 4), "BACKJUMP(+0.4f)");
-        debug_printf_at(pack_debug_text_position(0, 5), "RUN_FOIE(+0.3f)");
-        debug_printf_at(pack_debug_text_position(0, 6), "BACK_FOIE(+0.3f)");
-    }
-    if (update_object_view_visibility(400.0f, 20.0f) != 0) {
-        draw_ground_shadow(0, 0);
-        set_texture_list(texlist);
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(0, rotation.y);
-        if (is_leader == 1) {
-            scale_matrix(0, 1.5f, 1.5f, 1.5f);
-        } else {
-            scale_matrix(0, 2.0f, 2.0f, 2.0f);
-        }
-        idx = (s32)parameters[3];
-        if (idx < 0) {
-            idx = 0;
-        } else if (idx >= 17) {
-            idx = 16;
-        }
-        motion = motion_list[action_table[idx].motion].motion;
-        frame = parameters[4];
-        if (frame < 0.0f) {
-            frame = 0.0f;
-        } else if (frame > (motion->nbFrame - 1)) {
-            frame = (f32)motion->nbFrame;
-        }
-        translate_matrix(0, 0.0f, 0.0f, -10.0f);
-        toggle_particle_effect();
-        set_motion_packed_rotation();
-        draw_model_motion(model, motion, frame);
-        clear_motion_packed_rotation();
-        end_effect_render();
-        pop_matrix();
-    }
-    other = TObjEneBm5GibonU::find_pack_leader(group_id);
-    if (other != 0) {
-        debug_draw_line(&body_center, &other->body_center, 0xFFC0C0C0, 0xFF6060FF);
-        return;
-    }
-    VecCopy(&v, &body_center);
-    v.y += 50.0f;
-    debug_draw_line(&body_center, &v, 0xFFC0C0C0, 0xFF6060FF);
-}
-#pragma pool_data reset
-
-void TObjEneBm5GibonU::run_demo_task() {
-    s32 was_leader;
-
-    if (this->get_target_info() != 0) {
-        was_leader = is_leader;
-        select_subtype();
-        if (was_leader != is_leader) {
-            if (was_leader != 0) {
-                remove_from_instance_list();
-            } else {
-                add_to_instance_list();
-            }
-        }
-        update_center_position();
-    }
-}
-
-void TObjEneBm5GibonU::render() {
-    s32 rot[3];
-    s32 cam;
-    s32 vis;
-    s32 fade;
-    if (check_demo_mode()) {
-        render_debug();
-        return;
-    }
-    cam = 0;
-    if (is_split_screen()) {
-        cam = TCameraCtrl::get_camera_mode();
-    }
-    if (!(status_flags & 2) && this->mode != 18) {
-        fade = 0;
-        if (is_leader != 0) {
-            camera_fades[cam].update();
-            fade = camera_fades[cam].updateFromCamera(&body_center);
-        }
-        if (is_online()) {
-            vis = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 20.0f);
-        } else if (update_object_view_visibility(400.0f, 20.0f) != 0) {
-            vis = 1;
-        } else {
-            vis = 0;
-        }
-        if (vis != 0) {
-            if (this->mode != 17) {
-                direction_to_rotation_xz((u8 *)&ground_normal, &rot[0], &rot[2]);
-                push_matrix();
-                post_translate_matrix(&position.x);
-                translate_matrix(0, 0.0f, 0.3f, 0.0f);
-                rotate_matrix_z(0, rot[2]);
-                rotate_matrix_x(0, rot[0]);
-                rotate_matrix_y(0, this->rotation.y);
-                translate_matrix(0, 0.0f, 0.0f, -3.0f);
-                scale_matrix(0, 2.0f, 1.0f, 3.0f);
-                rotate_matrix_x(0, -ANGLE_DEGREES(90));
-                draw_blob_shadow(0);
-                pop_matrix();
-            }
-            this->update_secondary_light();
-            set_texture_list(this->texlist);
-            push_matrix();
-            if (this->mode == 1 || this->mode == 2) {
-                appear_fade.set_flags_and_apply_damage_color();
-            } else if (fade != 0) {
-                camera_fades[cam].set_flags_and_apply_damage_color();
-            }
-            post_translate_matrix(&position.x);
-            rotate_matrix_y(0, this->rotation.y);
-            translate_matrix(0, 0.0f, 0.0f, -10.0f);
-            if (is_leader == 1) {
-                scale_matrix(0, 1.5f, 1.5f, 1.5f);
-            } else {
-                scale_matrix(0, 2.0f, 2.0f, 2.0f);
-            }
-            bm5_gibon_u_render_node_index = 0;
-            bm5_gibon_u_render_joint_y_rotation = -(turn_offset / 2);
-            set_chunk_model_node_callback(TObjEneBm5GibonU::advance_anim_frame);
-            TObjEneDD::enable_model_depth_write();
-            toggle_particle_effect();
-            if (fade != 0) {
-                if (defer_render() == 0) {
-                    if (vis == 1) {
-                        this->draw();
-                    } else {
-                        this->draw_motion_model();
-                    }
-                }
-            } else if (vis == 1) {
-                this->draw();
-            } else {
-                this->draw_motion_model();
-            }
-            set_chunk_model_node_callback(NULL);
-            if (this->mode == 1 || this->mode == 2) {
-                appear_fade.clear_flag_and_notify();
-            } else if (fade != 0) {
-                camera_fades[cam].clear_flag_and_notify();
-            }
-            pop_matrix();
-            this->update_primary_light();
-        }
-        end_effect_render();
-    }
-}
-
-void TObjEneBm5GibonU::advance_anim_frame(NJS_OBJECT *) {
-    if (((s32) bm5_gibon_u_render_node_index >= 48) && ((s32) bm5_gibon_u_render_node_index < 50)) {
-        rotate_matrix_y(0, bm5_gibon_u_render_joint_y_rotation);
-    }
-    bm5_gibon_u_render_node_index += 1;
-}
-
-void TObjEneBm5GibonU::handle_message(s32 msg) {
-    switch (msg) {
-    case 0:
-        return;
-    case 3:
-        queue_destruction();
-        return;
-    }
-}
-
-void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
-    Vec v;
-    Vec p;
-    Angle3 ang;
-    s32 r;
-    switch (msg) {
-    case 4:
-        requested_action = 0;
-        set_next_mode(14);
-        clear_intangible();
-        status_flags &= ~2;
-        enemy_copy_target_destination();
-        substate = 0;
-        break;
-    case 3:
-        if (substate == 2) {
-            transition_enemy_state(8);
-        }
-        break;
-    case 0:
-        update_prev_position();
-        if (substate != 1) {
-            if (current_target == 0) {
-                transition_enemy_state(8);
-            } else {
-                if (select_enemy_destination(this, destination, 1) != 0) {
-                    copy_position_if_valid(this, body_center);
-                    r = enemy_turn_toward_dest(movementParameters->turn_speed);
-                    enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
-                    move_with_wall_slide(this);
-                } else {
-                    VecCopy(&v, &destination);
-                    subtract_vector(&v, &body_center);
-                    r = turn_toward_direction(movementParameters->turn_speed, &v);
-                }
-                if (r < 256) {
-                    substate = 1;
-                    requested_action = 13;
-                } else {
-                    requested_action = 1;
-                }
-            }
-        } else {
-            advance_animation();
-            if (test_motion_held()) {
-                substate = 2;
-            }
-            if (is_passing_frame(15.0f)) {
-                p.x = 0.0f;
-                p.y = 15.0f;
-                p.z = 12.0f;
-                push_matrix_from(identity_matrix);
-                rotate_matrix_y(0, rotation.y);
-                rotate_vector_by_matrix(0, &p, &p);
-                pop_matrices(1);
-                vec3_add_to(&p, &body_center);
-                if (current_target != 0) {
-                    VecCopy(&v, &destination);
-                    subtract_vector(&v, &body_center);
-                    r = turn_toward_direction(movementParameters->turn_speed, &v);
-                } else {
-                    r = attack_params->get_attack_angle();
-                }
-                if (game_difficulty_selection == 3) {
-                    switch (technique_type) {
-                    case 1:
-                        if (r < attack_params->get_attack_angle() / 2 && current_target != 0) {
-                            TTecMegid::create(this, &p, &destination, (s32)(get_clamped_level()));
-                        } else {
-                            TTecMegid::create_ex(this, &p, rotation.y, (s32)(get_clamped_level()));
-                        }
-                        play_sound_effect(0x4002A60B, &p, 0, 0);
-                        break;
-                    default:
-                        if (r < attack_params->get_attack_angle() / 2 && current_target != 0) {
-                            clear_target_cursor_list(&targets);
-                            targets.count = 1;
-                            targets.records[0].id = current_target->get_entity_id();
-                            targets.records[0].flag = 0;
-                            TTecGiZonde::create(this, &p, &targets, get_clamped_level());
-                        } else {
-                            void *e;
-                            spawn_particle_effect(&p, 185);
-                            spawn_particle_effect(&p, 186);
-                            v.x = 0.0f;
-                            v.y = 0.0f;
-                            v.z = 1.0f;
-                            push_matrix_from(identity_matrix);
-                            rotate_matrix_y(0, rotation.y);
-                            rotate_vector_by_matrix(0, &v, &v);
-                            pop_matrix();
-                            new TTecZondeEff(tl_07, &p, &v, 0x14000000, 20, (f32)(attack_params->get_attack_range()), 1.8f);
-                        }
-                        play_sound_effect(0x4002A408, &p, 0, 0);
-                        break;
-                    }
-                } else {
-                    switch (technique_type) {
-                    case 1:
-                        TTecGiBarta::create_ex(this, &p, rotation.y, (get_clamped_level()));
-                        break;
-                    default:
-                        if (r < attack_params->get_attack_angle() / 2 && current_target != 0) {
-                            TTecFoie::create_ex(this, &p, &current_target->body_center, get_clamped_level());
-                        } else {
-                            TTecFoie::create(this, &p, rotation.y, get_clamped_level());
-                        }
-                        break;
-                    }
-                    v.x = 0.0f;
-                    v.y = 0.0f;
-                    v.z = 0.0f;
-                    push_matrix_from(identity_matrix);
-                    rotate_matrix_y(0, rotation.y);
-                    rotate_vector_by_matrix(0, &v, &v);
-                    pop_matrices(1);
-                    if (technique_type != 1) {
-                        ang.x = (s32)(RADIANS_TO_ANGLE * atan2_float(v.z, newton_sqrtf(v.x * v.x + v.y * v.y)));
-                        ang.y = 0;
-                        ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.y));
-                        spawn_directional_particle(&p, &ang, 204);
-                    }
-                }
-            }
-        }
-        break;
-    case 5:
-        break;
-    }
-    update_collisions();
-}
-
-void TObjEneBm5GibonU::backjump_state(s32 msg) {
-    s32 offs[3];
-    switch (msg) {
-    case 4:
-        this->requested_action = 12;
-        this->set_next_mode(14);
-        this->clear_intangible();
-        this->status_flags &= ~2;
-        this->substate = 0;
-        this->base_heading = 0;
-        offs[0] = (s32)(3.0f * this->random_ratio()) - 1;
-        offs[1] = (s32)(2.0f * this->random_ratio()) - 1;
-        if (offs[1] <= offs[0]) {
-            offs[1]++;
-        }
-        this->destination_direction.x = 0.0f;
-        this->destination_direction.y = 0.0f;
-        this->destination_direction.z = 0.0f;
-        offs[2] = -(offs[0] + offs[1]);
-        this->destination_distance = 0.0f;
-        if (this->update_target() != 0) {
-            s32 d;
-            int ang;
-            s32 i;
-            this->enemy_copy_target_destination();
-            this->update_velocity();
-            this->target_heading = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
-            for (i = 0; i < ARRAY_COUNT(offs); i++) {
-                d = offs[i] * 0x1FFF;
-                ang = this->target_heading + ANGLE_DEGREES(360) + d - ANGLE_DEGREES(180);
-                if (this->check_hit_sphere(ang, 160.0f) == 0) {
-                    f32 dx = 2.0f * (60.0f * sin_table_lookup(ang));
-                    f32 dz = 2.0f * (60.0f * cos_table_lookup(ang));
-                    if (enemy_probe_wall_ahead(dx, dz, 1.0f) == NULL) {
-                        Vec v;
-                        VecCopy(&v, (const Vec *)&this->body_center);
-                        v.x += dx;
-                        v.z += dz;
-                        if (csnVectorUnder(&v, this->ground_candidates.groups, 0x15) != 0) {
-                            this->destination_direction.x = sin_table_lookup(ang);
-                            this->destination_direction.y = 0.0f;
-                            this->destination_direction.z = cos_table_lookup(ang);
-                            this->destination_distance = 60.0f;
-                            this->target_heading += d / 2;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        this->current_speed = this->desired_speed = this->destination_distance / 33.0f;
-        this->substate = 0;
-        this->set_invulnerable();
-        break;
-    case 3:
-        if (this->substate == 1) {
-            if (this->random_ratio() < this->back_foie_chance) {
-                this->transition_enemy_state(20);
-            } else {
-                this->transition_enemy_state(8);
-            }
-        }
-        break;
-    case 0:
-        switch (this->substate) {
-        case 0:
-            this->advance_animation();
-            if (this->test_motion_held()) {
-                this->substate = 1;
-            }
-            play_jump_footsteps();
-            if (this->is_passing_frame(8.0f)) {
-                play_sound_effect(this->remap_sound_for_area(0x3B22A), &this->position, 0, 0);
-            }
-            if (this->is_passing_frame(33.0f)) {
-                this->clear_invulnerable();
-                clear_battle_param_slots();
-                this->check_object_collisions();
-                if (this->attack_collider->bodies->flags & 0x80000) {
-                    s32 i;
-                    for (i = 0; i < 16; i++) {
-                        TObjPlayer *p = (TObjPlayer *)TObjPlayer::get_battle_param(i);
-                        if (p == 0) {
-                            break;
-                        }
-                        if (obj_is_hit_receivable(p) && p->select_melee_contact_body(this, 1.0f) != 0) {
-                            p->apply_knockback_from_attacker(this, 1.0f);
-                            p->receive_physical_attack(this, 1.0f);
-                        }
-                    }
-                }
-            }
-            this->approach_target(0.1f);
-            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0x1000);
-            this->rotation.y = (s16)this->rotation.y;
-            this->turn_toward_angle(this->rotation.y);
-            if (this->frame <= 33.0f) {
-                this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, this->current_speed);
-            }
-            break;
-        }
-        this->check_collisions();
-        this->update_enemy_collision_flags();
-        break;
-    case 5:
-        this->play_sound_variant();
-        this->clear_invulnerable();
-        break;
-    }
-}
-
-void TObjEneBm5GibonU::update_dying_state(s32 msg) {
-    Vec spot;
-    Vec dir;
-    f32 k;
-    TObjEneBm5GibonUNode *n;
-    TObjEneBm5GibonU *o;
-    switch (msg) {
-    case 4:
-        this->clear_intangible();
-        this->refresh_and_send_entity_flags();
-        play_sound_effect(this->remap_sound_for_area(0x3A826), &this->position, 0, 0);
-        this->requested_action = 11;
-        debug_effect_hook(241);
-        this->substate = 0;
-        this->stopping_distance = this->calc_anim_speed(this->action_table[7].speed);
-        this->sink_depth = 0.0f;
-        this->wall_reach = 0.0f;
-        if (this->is_leader != 0) {
-            k = 50.0f;
-            for (n = bm5_gibon_u_pack_member_list.head; n != NULL; n = n->next) {
-                o = n->get_owner();
-                if (o != NULL && o->group_id == this->group_id) {
-                    o->schedule_pack_reaction((s32)(k * this->random_ratio()) + 0x14, this->attacker_id);
-                }
-            }
-        }
-        this->set_active();
-        return;
-    case 3:
-        if (this->substate == 2) {
-            this->transition_enemy_state(18);
-        }
-    case 1:
-        return;
-    case 0:
-        switch (this->substate) {
-        case 0:
-            this->advance_animation();
-            if (this->test_motion_held()) {
-                this->substate = 1;
-                spot.x = 0.0f;
-                spot.y = 0.0f;
-                spot.z = -10.0f;
-                rotate_xz_pair_by_angle(&spot.x, &spot.z, this->rotation.y);
-                vec3_add_to(&spot, &this->position);
-                if (this->is_leader == 1) {
-                    spawn_dead_spot_kind2_scale15(&spot, 50);
-                } else {
-                    spawn_dead_spot_kind2_scale7_5(&spot, 50);
-                }
-                spawn_effect_at_ground(&spot, 70);
-            }
-            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0x300);
-            this->rotation.y = (s16)this->rotation.y;
-            if (this->wall_reach < 28.0f) {
-                this->wall_reach += this->stopping_distance;
-            }
-            VecCopy(&dir, (const Vec *)&this->velocity.x);
-            {
-                f32 v = normalize_vector_xz(&dir);
-                this->move_clamped_on_ground(dir.x, dir.z, v);
-            }
-            if (this->is_passing_frame(26.0f)) {
-                spawn_recoil_dust(&dir);
-            }
-            this->velocity.x *= 0.8f;
-            this->velocity.z *= 0.8f;
-            this->turn_toward_angle(this->rotation.y);
-            this->update_body_colliders();
-            break;
-        case 1:
-            this->position.y -= 0.1f;
-            this->sink_depth += 0.1f;
-            if (this->sink_depth > 20.0f) {
-                this->substate = 2;
-            }
-            break;
-        }
-        break;
-    case 5:
-        this->clear_active_flags();
-        return;
-    }
-}
-
-void TObjEneBm5GibonU::hurt_state(s32 msg) {
-    Vec dir;
-    switch (msg) {
-    case 4:
-        this->clear_intangible();
-        debug_effect_hook(241);
-        this->state_timer = 0;
-        this->target_heading = 0;
-        this->requested_action = 6;
-        this->substate = 0;
-        if (this->referenceHp - this->hp < 20) {
-            play_sound_effect(this->remap_sound_for_area(0x3A824), &this->position, 0, 0);
-        }
-        this->set_active();
-        break;
-    case 3:
-        if (this->motion_flags & MOTION_HELD) {
-            switch (this->next_mode) {
-            case 12:
-                this->transition_enemy_state(14);
-                break;
-            case 3:
-                this->transition_enemy_state(8);
-                break;
-            default:
-                this->transition_enemy_state(this->next_mode);
-                break;
-            }
-        }
-        break;
-    case 0:
-        this->advance_animation();
-        VecCopy(&dir, (const Vec *)&this->velocity.x);
-        {
-            f32 v = normalize_vector_xz(&dir);
-            this->move_with_wall_slide_on_ground(dir.x, dir.z, v);
-        }
-        if (this->substate == 0) {
-            this->velocity.x *= 0.5f;
-            this->velocity.z *= 0.5f;
-        } else {
-            this->velocity.x *= 0.9f;
-            this->velocity.z *= 0.9f;
-            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0x300);
-            this->rotation.y = (s16) this->rotation.y;
-            if (this->is_passing_frame(26.0f)) {
-                spawn_recoil_dust(&dir);
-            }
-        }
-        this->check_collisions();
-        this->update_enemy_collision_flags();
-        break;
-    case 5:
-        this->clear_attack_receipts();
-        this->clear_active_flags();
-        break;
-    }
-}
-
-void TObjEneBm5GibonU::action(s32 msg) {
-
-    switch (msg) {
-    case 4:
-        this->clear_intangible();
-        this->set_next_mode(8);
-        this->requested_action = 9;
-        this->substate = 0;
-        TObjEneBm5GibonU::find_pack_leader(this->group_id);
-        return;
-    case 3:
-        if (this->test_motion_held()) {
-            this->transition_enemy_state(8);
-        }
-    case 5:
-        return;
-    case 0:
-        this->advance_animation();
-        this->turn_toward_angle(this->rotation.y);
-        if (this->is_passing_frame(10.0f)) {
-            play_sound_effect(this->remap_sound_for_area(0x3AA22), &this->position, 0, 0);
-        }
-        this->substate++;
-        if (this->substate == 30) {
-            this->damage_linked_entity_type10();
-        } else if (this->substate == 40) {
-            this->damage_linked_entity();
-        }
-        this->check_collisions();
-        this->update_enemy_collision_flags();
-        break;
-    }
-}
-
-void TObjEneBm5GibonU::repositioning_state(s32 msg) {
-    Vec v;
-    f32 dx;
-    f32 dz;
-    switch (msg) {
-    case 4:
-        this->requested_action = 0;
-        this->set_next_mode(14);
-        this->clear_intangible();
-        this->substate = 0;
-        this->target_heading = 0;
-        this->state_timer = 0;
-        break;
-    case 3:
-        if (this->substate == 2) {
-            if (this->current_target != NULL) {
-                this->transition_enemy_state(11);
-            } else {
-                this->transition_enemy_state(8);
-            }
-        }
-        break;
-    case 5:
-        break;
-    case 0:
-        this->advance_animation();
-        switch (this->substate) {
-        case 0:
-            this->target_heading = ((this->state_timer >> 1) << 12) + 0x1800;
-            if (this->state_timer & 1) {
-                this->target_heading = -this->target_heading;
-            }
-            if (!this->is_active()) {
-                this->target_heading = -this->target_heading;
-            }
-            this->target_heading += this->rotation.y;
-            (this->state_timer)++;
-            if (this->state_timer > 8) {
-                this->substate = 2;
-            }
-            dx = 16.0f * sin_table_lookup(this->target_heading);
-            dz = 16.0f * cos_table_lookup(this->target_heading);
-            this->attack_collider->position.x = this->position.x + dx;
-            this->attack_collider->position.y = this->position.y;
-            this->attack_collider->position.z = this->position.z + dz;
-            this->attack_collider->update_collisions();
-            if (!(this->attack_collider->bodies->flags & 0x380000)) {
-                dx *= 2.0f;
-                dz *= 2.0f;
-                if (enemy_probe_wall_ahead(dx, dz, 1.0f) == NULL) {
-                    VecCopy(&v, &this->body_center);
-                    v.x += dx;
-                    v.z += dz;
-                    if (csnVectorUnder(&v, this->ground_candidates.groups, 0x15) != NULL) {
-                        this->substate = 1;
-                        this->requested_action = 16;
-                        this->destination_direction.x = sin_table_lookup(this->target_heading);
-                        this->destination_direction.y = 0.0f;
-                        this->destination_direction.z = cos_table_lookup(this->target_heading);
-                    }
-                }
-            }
-            break;
-        case 1:
-            if (this->test_motion_held()) {
-                this->update_target();
-                this->substate = 2;
-            }
-            play_run_footstep();
-            this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, 1.8f);
-            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0xF00);
-            this->turn_toward_angle(this->target_heading);
-            this->check_collisions();
-            this->update_enemy_collision_flags();
-            break;
-        }
-        break;
-    }
-}
-
-void TObjEneBm5GibonU::returning_state(s32 msg) {
-    Vec dir;
-    Vec diff;
-    Vec *home = &this->work_vector;
-    f32 range = this->stopping_distance;
-    TObjChara *tgt;
-    switch (msg) {
-    case 4:
-        this->requested_action = 1;
-        this->set_next_mode(13);
-        this->clear_intangible();
-        this->desired_speed = 1.6f;
-        this->substate = 0;
-        VecCopy(home, &this->position);
-        TObjBoss2Tunnel::calc_scaled_value(512, 1.6f);
-        this->base_heading = this->rotation.y;
-        if (this->enemy_has_live_target() != 0) {
-            dir.x = sin_table_lookup(this->rotation.y);
-            dir.z = cos_table_lookup(this->rotation.y);
-            tgt = this->current_target;
-            diff.x = tgt->position.x - this->position.x;
-            diff.z = tgt->position.z - this->position.z;
-            if (is_vec_xz_cross_negative(&dir, &diff)) {
-                this->target_heading = 0x5000;
-            } else {
-                this->target_heading = -0x5000;
-            }
-        } else if (this->random_ratio() < 0.5f) {
-            this->target_heading = 0x5000;
-        } else {
-            this->target_heading = -0x5000;
-        }
-        this->target_heading += this->base_heading;
-        return;
-    case 3:
-        if (this->current_target == NULL || this->substate > 150) {
-            this->transition_enemy_state(8);
-            return;
-        }
-        if (this->destination_distance < range) {
-            this->transition_enemy_state(11);
-        }
-    case 5:
-        return;
-    case 0:
-        (this->substate)++;
-        this->advance_animation();
-        if (validate_target() != 0) {
-            play_walk_footsteps();
-            this->target_heading = approach_angle_limited(this->target_heading, this->base_heading, 0x100);
-            this->destination.x = __fmadds(90.0f, sin_table_lookup(this->target_heading), home->x);
-            this->destination.z = __fmadds(90.0f, cos_table_lookup(this->target_heading), home->z);
-            this->update_velocity();
-            this->approach_target(0.2f);
-            this->play_speed = 1.05f * this->current_speed;
-            enemy_turn_and_move_on_ground(0x500, this->current_speed);
-            this->face_target();
-            this->check_collisions();
-            this->update_enemy_collision_flags();
-        }
-        break;
-    }
-}
-
-void TObjEneBm5GibonU::update_lunge(s32 msg) {
-    f32 speed;
-    s32 flags;
-    switch (msg) {
-    case 4:
-        this->requested_action = 10;
-        this->set_next_mode(14);
-        this->clear_intangible();
-        flags = this->status_flags & 0xFFFFFFFD;
-        this->status_flags = flags;
-        this->substate = 0;
-        this->state_timer = 0;
-        this->target_heading = calc_lunge_aim(flags);
-        this->base_heading = 0;
-        {
-            f32 lim = 40.0f;
-            if (this->destination_distance > lim) {
-                this->destination_distance = lim;
-            }
-        }
-        speed = this->destination_distance / 14.666667f;
-        this->desired_speed = speed;
-        this->current_speed = speed;
-        this->near_target = 0;
-        return;
-    case 3:
-        if ((s32) this->substate == 1) {
-            this->transition_enemy_state(14);
-        }
-        break;
-    case 5:
-        break;
-    case 0:
-        switch (this->substate) {
-        case 0:
-            (this->advance_animation());
-            if (this->test_motion_held()) {
-                this->substate = 1;
-            }
-            play_jump_footsteps();
-            if (this->is_passing_frame(8.0f)) {
-                play_sound_effect(this->remap_sound_for_area(0x3A828), &this->position, 0, 0);
-            }
-            if (this->is_passing_frame(22.0f)) {
-                play_sound_effect(this->remap_sound_for_area(0x3A529), &this->position, 0, 0);
-            }
-            if (this->is_passing_frame(22.0f)) {
-                this->near_target = 0;
-                if (enemy_validate_retained_target() != 0) {
-                    if (this->current_target->select_melee_contact_body(this, 1.0f) != 0) {
-                        this->current_target->receive_physical_attack(this, 1.0f);
-                        this->current_target->apply_knockback_from_attacker(this, 7.0f);
-                        this->near_target = 1;
-                        if (TObjEneDD::check_v2_mode() && (this->random_ratio() <= 0.1f)) {
-                            if ((s32) this->is_leader != 0) {
-                                TObjEneDD::inflict_paralysis(this, this->current_target);
-                            } else {
-                                TObjEneDD::inflict_slow(this, this->current_target);
-                            }
-                        }
-                    }
-                }
-            }
-            this->approach_target(0.1f);
-            this->rotation.y = approach_angle_limited((s32)(this->rotation.y), (s32)(this->target_heading), 0x1000);
-            this->rotation.y = (s32) (s16) this->rotation.y;
-            this->turn_toward_angle(this->rotation.y);
-            if (this->frame <= 28.0f) {
-                this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, this->current_speed);
-            } else if ((s32) this->near_target == 0) {
-                this->current_speed *= 0.8f;
-                this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, this->current_speed);
-            }
-            break;
-        }
-        this->check_collisions();
-        this->update_enemy_collision_flags();
-        break;
-    }
-}
-extern "C" {
-void TObjEneBm5GibonU::run_idle_state(s32 msg) {
-  s32 ang;
-  Vec *a = &((TObjEneBm5GibonU *)this)->work_point;
-  Vec *b = &work_vector;
-  f32 fx;
-  f32 fz;
-  switch (msg)
-  {
-    case 4:
-      requested_action = 1;
-      set_next_mode(11);
-      clear_intangible();
-      desired_speed = 0.7f;
-      substate = 0;
-      state_timer = 0;
-      random_phase = 0 & 0xFFFF;
-      circle_shift_timer = 0;
-      target_heading = 0;
-      stopping_distance = 0.0f;
-      circle_radius = 0.0f;
-      a->x = 0.0f;
-      a->y = 0.0f;
-      a->z = 0.0f;
-      b->x = 0.0f;
-      b->y = 0.0f;
-      b->z = 0.0f;
-      set_active();
-      break;
-
-    case 3:
-      if (current_target == 0)
-    {
-      transition_enemy_state(8);
-      break;
-    }
-      if (substate > 450)
-    {
-      substate = 0;
-      if (random_ratio() < 0.5f)
-      {
-        if (random_ratio() < backjump_chance)
-        {
-          transition_enemy_state(19);
-        }
-        else
-        {
-          transition_enemy_state(12);
-        }
-      }
-    }
-    else
-      if (substate > 45)
-    {
-      f32 dz = position.z - current_target->position.z;
-      f32 dx = position.x - current_target->position.x;
-      f32 d = __fmadds(dx, dx, dz * dz);
-      if (d >= 10000.0f)
-      {
-        select_attack_by_range();
-      }
-      else
-        if (d < 900.0f)
-      {
-        if (random_ratio() < backjump_chance)
-        {
-          transition_enemy_state(19);
-        }
-        else
-        {
-          transition_enemy_state(12);
-        }
-      }
-      else
-      {
-        fx = sin_table_lookup(current_target->rotation.y);
-        fz = cos_table_lookup(current_target->rotation.y);
-        fz = __fmadds(fx, b->x, fz * b->z);
-        if (fz < cos_table_lookup(ANGLE_DEGREES(150)))
-        {
-          if (random_ratio() < backjump_chance)
-          {
-            transition_enemy_state(19);
-          }
-          else
-          {
-            transition_enemy_state(12);
-          }
-        }
-      }
-    }
-      break;
-
-    case 0:
-      advance_animation();
-      if (validate_target() != 0)
-    {
-      if (random_phase == 0)
-      {
-        Vec fwd;
-        Vec to;
-        random_phase = 1;
-        VecCopy(a, &current_target->position);
-        stopping_distance = calc_xz_direction_to(a, b);
-        circle_radius = rand_range(50.0f, 80.0f);
-        fwd.x = sin_table_lookup(rotation.y);
-        fwd.y = 0.0f;
-        fwd.z = cos_table_lookup(rotation.y);
-        to.x = current_target->position.x - position.x;
-        to.y = 0.0f;
-        to.z = current_target->position.z - position.z;
-        if (is_vec_xz_cross_negative(&fwd, &to))
-        {
-          target_heading = -1;
-        }
-        else
-        {
-          target_heading = 1;
-        }
-      }
-      substate++;
-      play_walk_footsteps();
-      if (circle_shift_timer > 0)
-      {
-        circle_shift_timer--;
-        if (target_heading > 0)
-        {
-          stopping_distance -= 0.5f;
-        }
-        else
-        {
-          stopping_distance += 0.5f;
-        }
-      }
-      else
-      {
-        f32 cur = stopping_distance;
-        f32 tgt = circle_radius;
-        f32 diff = cur - tgt;
-        if (diff > 0.2f)
-        {
-          stopping_distance = cur - 0.2f;
-        }
-        else
-          if (diff < -0.2f)
-        {
-          stopping_distance += 0.2f;
-        }
-        else
-        {
-          stopping_distance = tgt;
-        }
-      }
-      switch (random_phase)
-      {
-        case 1:
-        {
-          desired_speed = 0.7f;
-          approach_target(0.12f);
-          calc_xz_direction_to(&((TObjEneBm5GibonU *)this)->work_point, b);
-          if (target_heading >= 0)
-          {
-            fx = b->z;
-            fz = -b->x;
-          }
-          else
-          {
-            fz = b->x;
-            fx = -b->z;
-          }
-          if (has_move_failures(1))
-          {
-            set_active();
-          }
-          else
-          {
-            clear_active_flags();
-          }
-          move_with_wall_slide_on_ground(fx, fz, current_speed);
-          if (has_move_failures(10))
-          {
-            state_timer = 0;
-            random_phase = 2;
-          }
-          break;
-        }
-
-        case 2:
-        {
-          desired_speed = 0.5f;
-          approach_target(0.12f);
-          state_timer++;
-          if (state_timer >= 40)
-          {
-            ang = rotation.y;
-          }
-          else
-          {
-            ang = rotation.y + (target_heading << 11);
-          }
-          fz = sin_table_lookup(ang);
-          fx = cos_table_lookup(ang);
-          if (has_move_failures(2))
-          {
-            state_timer = 0;
-            set_active();
-          }
-          else
-          {
-            clear_active_flags();
-          }
-          move_with_wall_slide_on_ground(fz, fx, current_speed);
-          if (state_timer >= 80)
-          {
-            random_phase = 0;
-          }
-          break;
-        }
-
-      }
-
-      rotation.y = approach_angle_limited(rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(position.x - prev_position.x, position.z - prev_position.z)), 0x200);
-      rotation.y = (s16) rotation.y;
-      play_speed = 1.05f * current_speed;
-      face_target();
-      check_collisions();
-      update_enemy_collision_flags();
-      if (bodies->flags & 0x380000)
-      {
-        circle_shift_timer = 20;
-      }
-    }
-      break;
-
-    case 5:
-      clear_active_flags();
-      break;
-
-  }
-
-}
-}
-void TObjEneBm5GibonU::flanking_state(s32 msg) {
-    s32 *rot = &this->target_heading;
-    Vec *vel = &this->work_point;
-    Vec *dir = &this->work_vector;
-    f32 t;
-    switch (msg) {
-    case 4:
-        this->requested_action = 3;
-        this->set_next_mode(10);
-        this->clear_intangible();
-        this->desired_speed = 2.0f;
-        this->substate = 0;
-        this->state_timer = 0;
-        calc_rotated_vector(ANGLE_DEGREES(40), dir, rot);
-        VecCopy(vel, dir);
-        this->base_heading = *rot;
-        return;
-    case 3:
-        if (this->current_target == NULL) {
-            this->transition_enemy_state(8);
-            return;
-        }
-        if (this->substate == 1) {
-            this->transition_enemy_state(20);
-            return;
-        }
-        if (this->is_passing_frame(this->frame_count - 1.0001f) &&
-            this->destination_distance < 90.0f) {
-            this->transition_enemy_state(11);
-        }
-    case 5:
-    case 1:
-        return;
-    case 0:
-        this->advance_animation();
-        if (validate_target() == 0) {
-            return;
-        }
-        if (this->is_passing_frame(13.0f)) {
-            this->spawn_landing_effect(&this->position);
-        }
-        play_run_footstep();
-        if (this->is_passing_frame(10.0f)) {
-            this->enemy_copy_target_destination();
-            this->update_velocity();
-            if (this->state_timer == 0) {
-                this->state_timer = 1;
-                calc_rotated_vector(-ANGLE_DEGREES(40), dir, rot);
-            } else {
-                this->state_timer = 0;
-                calc_rotated_vector(ANGLE_DEGREES(40), dir, rot);
-            }
-        }
-        if (this->is_passing_frame(this->frame_count - 1.0001f)) {
-            VecCopy(vel, dir);
-            this->base_heading = *rot;
-        }
-        this->rotation.y = approach_angle_limited(this->rotation.y, this->base_heading, 0x800);
-        this->rotation.y = (s16)this->rotation.y;
-        if (this->is_passing_frame(18.0f)) {
-            this->current_speed = 6.0f;
-        }
-        t = this->frame;
-        if (t >= 10.0f && t <= 18.0f) {
-            this->move_with_wall_slide_on_ground(vel->x, vel->z, 1.0f);
-        } else {
-            this->current_speed *= 0.9f;
-            this->move_with_wall_slide_on_ground(vel->x, vel->z, this->current_speed);
-        }
-        this->run_distance += this->current_speed;
-        if (this->run_distance >= 50.0f) {
-            this->run_distance -= 50.0f;
-            if (this->random_ratio() < this->run_foie_chance) {
-                this->substate = 1;
-            }
-        }
-        this->face_target();
-        this->check_collisions();
-        this->update_enemy_collision_flags();
-        break;
-    }
-}
-
-void TObjEneBm5GibonU::chasing_state(s32 msg) {
-    f32 frame;
-    f32 speed;
-    switch (msg) {
-    case 4:
-        this->requested_action = 2;
-        this->set_next_mode(9);
-        this->clear_intangible();
-        this->desired_speed = 1.6f;
-        this->substate = 0;
-        return;
-    case 3:
-        if (this->current_target == NULL) {
-            this->transition_enemy_state(8);
-        } else if (this->has_move_failures(10)) {
-            this->transition_enemy_state(10);
-        } else if ((s32) this->substate == 1) {
-            this->transition_enemy_state(20);
-        } else if (this->is_passing_frame((f32) (this->frame_count - 1.0001f)) && (this->destination_distance < 90.0f)) {
-            this->transition_enemy_state(11);
-        }
-        break;
-    case 5:
-    case 1:
-        break;
-    case 0:
-        this->advance_animation();
-        if (this->is_passing_frame(13.0f)) {
-            this->spawn_landing_effect(&this->position);
-        }
-        if ((s16) this->requested_action == 2) {
-            play_run_footstep();
-        }
-        if (validate_target() != 0) {
-            this->enemy_copy_target_destination();
-            this->update_velocity();
-            if (this->is_passing_frame(18.0f)) {
-                this->current_speed = 4.0f;
-            }
-            frame = this->frame;
-            if ((frame >= 10.0f) && (frame <= 18.0f)) {
-                enemy_turn_and_move_on_ground((768.0f * this->current_speed), 1.0f);
-            } else {
-                this->current_speed *= 0.9f;
-                speed = this->current_speed;
-                enemy_turn_and_move_on_ground((768.0f * speed), speed);
-            }
-            this->run_distance += this->current_speed;
-            if (this->run_distance >= 50.0f) {
-                this->run_distance -= 50.0f;
-                if (this->random_ratio() < this->run_foie_chance) {
-                    this->substate = 1;
-                }
-            }
-            this->face_target();
-            this->check_collisions();
-            this->update_enemy_collision_flags();
-        }
-        break;
-    }
-}
-}
-extern "C" {
-
-#pragma fp_contract on
-void TObjEneBm5GibonU::roaming_state(s32 msg) {
-    s32 angle;
-    f32 radius;
-    TObjChara *target;
-    f32 dx;
-    f32 dz;
-
-    switch (msg) {
-    case 4:
-        this->requested_action = 1;
-        this->set_next_mode(8);
-        this->clear_intangible();
-        this->state_timer = 0;
-        this->substate = 0;
-        this->random_phase = actor_rand_int(this, 20);
-        this->near_target = 0;
-        angle = (s32)(65536.0f * this->random_ratio());
-        radius = 120.0f * this->random_ratio();
-        this->destination.x = __fmadds(radius, sin_table_lookup(angle), this->group_anchor.x);
-        this->destination.z = __fmadds(radius, cos_table_lookup(angle), this->group_anchor.z);
-        this->desired_speed = __fmadds(0.7f, this->random_ratio(), 0.3f);
-        this->current_speed = 0.0f;
-        this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
-        this->update_velocity();
-        break;
-    case 3:
-        if (this->near_target != 0) {
-            this->select_attack_by_range();
-        }
-        break;
-    case 5:
-        break;
-    case 0:
-        this->advance_animation();
-        if (this->play_sound_variant() != 0) {
-            f32 dist;
-            target = this->current_target;
-            dx = target->position.x - this->position.x;
-            dz = target->position.z - this->position.z;
-            dist = dx * dx;
-            FUSED_ADD_TO(dist, dz, dz);
-            if (dist < 22500.0f) {
-                this->near_target = 1;
-            }
-            this->face_target();
-        } else {
-            this->turn_toward_angle(this->rotation.y);
-        }
-        switch (this->substate) {
-        case 0:
-            play_walk_footsteps();
-            this->update_velocity();
-            this->approach_target(0.05f);
-            this->state_timer += 1;
-            if (this->destination_distance < this->stopping_distance || this->state_timer > 100) {
-                this->substate = 1;
-                this->desired_speed = 0.0f;
-            } else if (this->has_move_failures(20)) {
-                this->state_timer = 0;
-                this->pick_wander_destination();
-                this->desired_speed = this->rand_range(0.3f, 1.0f);
-                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
-            }
-            this->play_speed = 1.05f * this->current_speed;
-            enemy_turn_and_move_on_ground(512.0f * this->current_speed, this->current_speed);
-            break;
-        case 1:
-            play_walk_footsteps();
-            this->update_velocity();
-            this->approach_target(0.020000001f);
-            if (this->current_speed <= 0.1f) {
-                this->substate = 2;
-                this->state_timer = this->rand_range(240.0f, 360.0f);
-                this->requested_action = 0;
-            }
-            this->play_speed = 1.05f * this->current_speed;
-            enemy_turn_and_move_on_ground(512.0f * this->current_speed, this->current_speed);
-            break;
-        case 2:
-            this->requested_action = 0;
-            this->state_timer -= 1;
-            if (this->state_timer <= 0) {
-                this->pick_wander_destination();
-                this->desired_speed = this->rand_range(0.3f, 1.0f);
-                this->current_speed = 0.0f;
-                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
-                this->substate = 0;
-                this->requested_action = 1;
-            }
-            this->update_ground_contact();
-            break;
-        }
-        this->check_collisions();
-        this->update_enemy_collision_flags();
-        break;
-    }
-}
-#pragma fp_contract reset
-
-void TObjEneBm5GibonU::empty_state(s32) {  }
-
-void TObjEneBm5GibonU::howling_state(s32 msg) {
-    TObjEneBm5GibonUNode *n;
-    TObjEneBm5GibonU *o;
-    switch (msg) {
-    case 4:
-        this->requested_action = 14;
-        this->set_next_mode(8);
-        this->set_intangible();
-        this->substate = 0;
-        break;
-    case 3:
-        if (this->test_motion_held()) {
-            this->transition_enemy_state(8);
-        }
-        break;
-    case 5:
-        break;
-    case 0:
-        (this->substate)++;
-        this->advance_animation();
-        if (this->is_passing_frame(20.0f)) {
-            play_sound_effect(this->remap_sound_for_area(0x3A523), &this->position, 0, 0);
-        }
-        if (this->substate == 60) {
-            for (n = bm5_gibon_u_instance_list.head; n != NULL; n = n->next) {
-                o = n->get_owner();
-                if (this->group_id == o->get_group_id()) {
-                    o->set_flag();
-                }
-            }
-        }
-        if (enemy_validate_retained_target() != 0) {
-            if (this->requested_action == 14) {
-                this->face_target();
-            } else {
-                this->turn_offset = 0;
-            }
-        } else {
-            this->play_sound_variant();
-        }
-        this->update_ground_contact();
-        this->update_body_colliders();
-        break;
-    }
-}
-
-void TObjEneBm5GibonU::standing_state(s32 msg) {
-  switch (msg)
-  {
-    case 4:
-      this->requested_action = 5;
-      this->set_next_mode(8);
-      (this->set_intangible());
-      this->substate = 0;
-      return;
-    case 3:
-      if ((this->substate) > 60)
-    {
-      this->transition_enemy_state(8);
-    }
-    case 5:
-      return;
-      return;
-    case 0:
-      this->substate = (s32) ((this->substate) + 1);
-      this->advance_animation();
-      if (this->is_passing_frame(20.0f))
-    {
-      play_sound_effect(this->remap_sound_for_area(0x3A523), &this->position, 0, 0);
-    }
-      if (enemy_validate_retained_target() != 0)
-    {
-      this->enemy_copy_target_destination();
-      this->update_velocity();
-      this->face_target();
-    }
-    else
-    {
-      this->play_sound_variant();
-    }
-      (this->update_ground_contact());
-      (this->update_body_colliders());
-      break;
-  }
-}
-
-void TObjEneBm5GibonU::alerted_state(s32 msg) {
-  switch (msg)
-  {
-    case 4:
-      this->requested_action = 4;
-      this->set_next_mode(5);
-      (this->set_intangible());
-      this->substate = (s32) (((s32) (60.0f * this->random_ratio())) + 10);
-      return;
-      return;
-      this->substate = (s32) (((s32) (60.0f * this->random_ratio())) + 10);
-    case 3:
-      if ((this->substate) <= 0)
-    {
-      this->set_anim_by_state();
-    }
-    case 5:
-      return;
-    case 0:
-      this->substate = (s32) ((this->substate) - 1);
-      this->play_sound_variant();
-      this->advance_animation();
-      (this->update_ground_contact());
-      (this->update_body_colliders());
-      break;
-  }
-}
-
-void TObjEneBm5GibonU::sleeping_state(s32 msg) {
-  u8 *entity;
-  switch (msg)
-  {
-    case 4:
-      this->requested_action = 4;
-      this->set_next_mode(3);
-      (this->clear_intangible());
-      ((TObjEneDD_ST *)(this))->enemy_clear_target();
-      this->turn_offset = 0;
-      this->status_flags = (s32) ((this->status_flags) & 0xFFFFFFFE);
-      return;
-    case 3:
-      if ((this->status_flags) & 1)
-    {
-      this->transition_enemy_state(5);
-      return;
-    }
-      if ((this->current_target) != 0U)
-    {
-      this->enemy_copy_target_destination();
-      this->set_anim_by_state();
-      entity = (u8 *) find_entity_by_id(this->leader_id);
-      if (entity != 0)
-      {
-        ((TObjEneBm5GibonU *)entity)->set_flag();
-      }
-    }
-      return;
-    case 0:
-      this->play_sound_variant();
-      this->advance_animation();
-      (this->update_ground_contact());
-      (this->update_body_colliders());
-      return;
-      return;
-    case 5:
-      this->status_flags = (s32) ((this->status_flags) & 0xFFFFFFFE);
-      break;
-  }
-}
-
-void TObjEneBm5GibonU::spot_appearing_state(s32 msg) {
-    Vec *home = &this->work_point;
-    switch (msg) {
-    case 4:
-        this->requested_action = 0;
-        this->set_next_mode(8);
-        this->set_intangible();
-        this->status_flags &= ~3;
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
-        this->turn_offset = 0;
-        VecCopy(home, &this->position);
-        this->appear_fade.start_fade_in();
-        play_area_sound_effect(&this->position);
-        break;
-    case 3:
-        if (this->appear_fade.advance_toward_max() != 0) {
-            if (this->update_target() != 0) {
-                this->transition_enemy_state(8);
-            } else {
-                this->transition_enemy_state(3);
-            }
-        }
-        break;
-    case 5:
-        break;
-    case 0:
-        this->advance_animation();
-        this->update_ground_contact();
-        this->update_body_colliders();
-        break;
-    }
-}
-
-void TObjEneBm5GibonU::appearing_state(s32 msg) {
-    Vec *home = &this->work_point;
-    switch (msg) {
-    case 4:
-        this->requested_action = 15;
-        this->set_next_mode(8);
-        this->set_intangible();
-        this->status_flags = (s32) (this->status_flags & 0xFFFFFFFC);
-        ((TObjEneDD_ST *)(this))->enemy_clear_target();
-        this->turn_offset = 0;
-        VecCopy(home, &this->position);
-        this->position.x = __fnmsubs(100.0f, sin_table_lookup(this->rotation.y), this->position.x);
-        this->position.z = __fnmsubs(100.0f, cos_table_lookup(this->rotation.y), this->position.z);
-        this->stopping_distance = 3.5714285f;
-        break;
-    case 3:
-        if (this->test_motion_held()) {
-            if (this->update_target() != 0) {
-                this->transition_enemy_state(8);
-            } else {
-                this->transition_enemy_state(3);
-            }
-        }
-        break;
-    case 5:
-        break;
-    case 0:
-        this->advance_animation();
-        if (!(this->motion_flags & MOTION_BLENDING)) {
-            play_jump_footsteps();
-            if (this->is_passing_frame(8.0f)) {
-                play_sound_effect(this->remap_sound_for_area(0x3A828), &this->position, 0, 0);
-            }
-            if (this->is_passing_frame(22.0f)) {
-                play_sound_effect(this->remap_sound_for_area(0x3A529), &this->position, 0, 0);
-            }
-            if (this->frame > 28.0f) {
-                this->stopping_distance *= 0.8f;
-            }
-            this->position.x = __fmadds(this->stopping_distance, sin_table_lookup(this->rotation.y), this->position.x);
-            this->position.z = __fmadds(this->stopping_distance, cos_table_lookup(this->rotation.y), this->position.z);
-        }
-        this->update_ground_contact();
-        this->update_body_colliders();
-        break;
-    }
-}
-
-void TObjEneBm5GibonU::handle_state(s32 msg) {
-  TObjEneBm5GibonU *other;
-  switch (msg)
-  {
-    case 4:
-      state_timer = 0;
-      set_next_mode(0);
-      set_intangible();
-      status_flags |= 2;
-      return;
-    case 3:
-      if (state_timer > 0)
-    {
-      if (appear_mode < 1)
-      {
-        transition_enemy_state(1);
-        return;
-      }
-      transition_enemy_state(2);
-    }
-    case 5:
-      return;
-    case 0:
-      other = TObjEneBm5GibonU::find_pack_leader(group_id);
-      if (other)
-    {
-      leader_id = other->get_entity_id();
-    }
-      if (is_leader != 0 || other == NULL)
-    {
-      VecCopy(&group_anchor, &spawn_position);
-    }
-    else
-    {
-      VecCopy(&group_anchor, other->get_spawn_position());
-    }
-      state_timer++;
-      break;
-  }
-}
-
-}
-
-#pragma pop
-
-#pragma defer_codegen on
 
 TObjEneBm5GibonUNode::TObjEneBm5GibonUNode() {
     prev = NULL;
@@ -2419,4 +713,1704 @@ void TObjEneBm5GibonU::dispatch_action(u32 state, s32 reason) {
         this->state_cast_technique(reason);
         break;
     }
+}
+
+extern "C" {
+
+void TObjEneBm5GibonU::handle_state(s32 msg) {
+  TObjEneBm5GibonU *other;
+  switch (msg)
+  {
+    case 4:
+      state_timer = 0;
+      set_next_mode(0);
+      set_intangible();
+      status_flags |= 2;
+      return;
+    case 3:
+      if (state_timer > 0)
+    {
+      if (appear_mode < 1)
+      {
+        transition_enemy_state(1);
+        return;
+      }
+      transition_enemy_state(2);
+    }
+    case 5:
+      return;
+    case 0:
+      other = TObjEneBm5GibonU::find_pack_leader(group_id);
+      if (other)
+    {
+      leader_id = other->get_entity_id();
+    }
+      if (is_leader != 0 || other == NULL)
+    {
+      VecCopy(&group_anchor, &spawn_position);
+    }
+    else
+    {
+      VecCopy(&group_anchor, other->get_spawn_position());
+    }
+      state_timer++;
+      break;
+  }
+}
+
+void TObjEneBm5GibonU::appearing_state(s32 msg) {
+    Vec *home = &this->work_point;
+    switch (msg) {
+    case 4:
+        this->requested_action = 15;
+        this->set_next_mode(8);
+        this->set_intangible();
+        this->status_flags = (s32) (this->status_flags & 0xFFFFFFFC);
+        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        this->turn_offset = 0;
+        VecCopy(home, &this->position);
+        this->position.x = __fnmsubs(100.0f, sin_table_lookup(this->rotation.y), this->position.x);
+        this->position.z = __fnmsubs(100.0f, cos_table_lookup(this->rotation.y), this->position.z);
+        this->stopping_distance = 3.5714285f;
+        break;
+    case 3:
+        if (this->test_motion_held()) {
+            if (this->update_target() != 0) {
+                this->transition_enemy_state(8);
+            } else {
+                this->transition_enemy_state(3);
+            }
+        }
+        break;
+    case 5:
+        break;
+    case 0:
+        this->advance_animation();
+        if (!(this->motion_flags & MOTION_BLENDING)) {
+            play_jump_footsteps();
+            if (this->is_passing_frame(8.0f)) {
+                play_sound_effect(this->remap_sound_for_area(0x3A828), &this->position, 0, 0);
+            }
+            if (this->is_passing_frame(22.0f)) {
+                play_sound_effect(this->remap_sound_for_area(0x3A529), &this->position, 0, 0);
+            }
+            if (this->frame > 28.0f) {
+                this->stopping_distance *= 0.8f;
+            }
+            this->position.x = __fmadds(this->stopping_distance, sin_table_lookup(this->rotation.y), this->position.x);
+            this->position.z = __fmadds(this->stopping_distance, cos_table_lookup(this->rotation.y), this->position.z);
+        }
+        this->update_ground_contact();
+        this->update_body_colliders();
+        break;
+    }
+}
+
+void TObjEneBm5GibonU::spot_appearing_state(s32 msg) {
+    Vec *home = &this->work_point;
+    switch (msg) {
+    case 4:
+        this->requested_action = 0;
+        this->set_next_mode(8);
+        this->set_intangible();
+        this->status_flags &= ~3;
+        ((TObjEneDD_ST *)(this))->enemy_clear_target();
+        this->turn_offset = 0;
+        VecCopy(home, &this->position);
+        this->appear_fade.start_fade_in();
+        play_area_sound_effect(&this->position);
+        break;
+    case 3:
+        if (this->appear_fade.advance_toward_max() != 0) {
+            if (this->update_target() != 0) {
+                this->transition_enemy_state(8);
+            } else {
+                this->transition_enemy_state(3);
+            }
+        }
+        break;
+    case 5:
+        break;
+    case 0:
+        this->advance_animation();
+        this->update_ground_contact();
+        this->update_body_colliders();
+        break;
+    }
+}
+
+void TObjEneBm5GibonU::sleeping_state(s32 msg) {
+  u8 *entity;
+  switch (msg)
+  {
+    case 4:
+      this->requested_action = 4;
+      this->set_next_mode(3);
+      (this->clear_intangible());
+      ((TObjEneDD_ST *)(this))->enemy_clear_target();
+      this->turn_offset = 0;
+      this->status_flags = (s32) ((this->status_flags) & 0xFFFFFFFE);
+      return;
+    case 3:
+      if ((this->status_flags) & 1)
+    {
+      this->transition_enemy_state(5);
+      return;
+    }
+      if ((this->current_target) != 0U)
+    {
+      this->enemy_copy_target_destination();
+      this->set_anim_by_state();
+      entity = (u8 *) find_entity_by_id(this->leader_id);
+      if (entity != 0)
+      {
+        ((TObjEneBm5GibonU *)entity)->set_flag();
+      }
+    }
+      return;
+    case 0:
+      this->play_sound_variant();
+      this->advance_animation();
+      (this->update_ground_contact());
+      (this->update_body_colliders());
+      return;
+      return;
+    case 5:
+      this->status_flags = (s32) ((this->status_flags) & 0xFFFFFFFE);
+      break;
+  }
+}
+
+void TObjEneBm5GibonU::alerted_state(s32 msg) {
+  switch (msg)
+  {
+    case 4:
+      this->requested_action = 4;
+      this->set_next_mode(5);
+      (this->set_intangible());
+      this->substate = (s32) (((s32) (60.0f * this->random_ratio())) + 10);
+      return;
+      return;
+      this->substate = (s32) (((s32) (60.0f * this->random_ratio())) + 10);
+    case 3:
+      if ((this->substate) <= 0)
+    {
+      this->set_anim_by_state();
+    }
+    case 5:
+      return;
+    case 0:
+      this->substate = (s32) ((this->substate) - 1);
+      this->play_sound_variant();
+      this->advance_animation();
+      (this->update_ground_contact());
+      (this->update_body_colliders());
+      break;
+  }
+}
+
+void TObjEneBm5GibonU::standing_state(s32 msg) {
+  switch (msg)
+  {
+    case 4:
+      this->requested_action = 5;
+      this->set_next_mode(8);
+      (this->set_intangible());
+      this->substate = 0;
+      return;
+    case 3:
+      if ((this->substate) > 60)
+    {
+      this->transition_enemy_state(8);
+    }
+    case 5:
+      return;
+      return;
+    case 0:
+      this->substate = (s32) ((this->substate) + 1);
+      this->advance_animation();
+      if (this->is_passing_frame(20.0f))
+    {
+      play_sound_effect(this->remap_sound_for_area(0x3A523), &this->position, 0, 0);
+    }
+      if (enemy_validate_retained_target() != 0)
+    {
+      this->enemy_copy_target_destination();
+      this->update_velocity();
+      this->face_target();
+    }
+    else
+    {
+      this->play_sound_variant();
+    }
+      (this->update_ground_contact());
+      (this->update_body_colliders());
+      break;
+  }
+}
+
+void TObjEneBm5GibonU::howling_state(s32 msg) {
+    TObjEneBm5GibonUNode *n;
+    TObjEneBm5GibonU *o;
+    switch (msg) {
+    case 4:
+        this->requested_action = 14;
+        this->set_next_mode(8);
+        this->set_intangible();
+        this->substate = 0;
+        break;
+    case 3:
+        if (this->test_motion_held()) {
+            this->transition_enemy_state(8);
+        }
+        break;
+    case 5:
+        break;
+    case 0:
+        (this->substate)++;
+        this->advance_animation();
+        if (this->is_passing_frame(20.0f)) {
+            play_sound_effect(this->remap_sound_for_area(0x3A523), &this->position, 0, 0);
+        }
+        if (this->substate == 60) {
+            for (n = bm5_gibon_u_instance_list.head; n != NULL; n = n->next) {
+                o = n->get_owner();
+                if (this->group_id == o->get_group_id()) {
+                    o->set_flag();
+                }
+            }
+        }
+        if (enemy_validate_retained_target() != 0) {
+            if (this->requested_action == 14) {
+                this->face_target();
+            } else {
+                this->turn_offset = 0;
+            }
+        } else {
+            this->play_sound_variant();
+        }
+        this->update_ground_contact();
+        this->update_body_colliders();
+        break;
+    }
+}
+
+void TObjEneBm5GibonU::empty_state(s32) {  }
+
+#pragma push
+#pragma fp_contract on
+void TObjEneBm5GibonU::roaming_state(s32 msg) {
+    s32 angle;
+    f32 radius;
+    TObjChara *target;
+    f32 dx;
+    f32 dz;
+
+    switch (msg) {
+    case 4:
+        this->requested_action = 1;
+        this->set_next_mode(8);
+        this->clear_intangible();
+        this->state_timer = 0;
+        this->substate = 0;
+        this->random_phase = actor_rand_int(this, 20);
+        this->near_target = 0;
+        angle = (s32)(65536.0f * this->random_ratio());
+        radius = 120.0f * this->random_ratio();
+        this->destination.x = __fmadds(radius, sin_table_lookup(angle), this->group_anchor.x);
+        this->destination.z = __fmadds(radius, cos_table_lookup(angle), this->group_anchor.z);
+        this->desired_speed = __fmadds(0.7f, this->random_ratio(), 0.3f);
+        this->current_speed = 0.0f;
+        this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+        this->update_velocity();
+        break;
+    case 3:
+        if (this->near_target != 0) {
+            this->select_attack_by_range();
+        }
+        break;
+    case 5:
+        break;
+    case 0:
+        this->advance_animation();
+        if (this->play_sound_variant() != 0) {
+            f32 dist;
+            target = this->current_target;
+            dx = target->position.x - this->position.x;
+            dz = target->position.z - this->position.z;
+            dist = dx * dx;
+            FUSED_ADD_TO(dist, dz, dz);
+            if (dist < 22500.0f) {
+                this->near_target = 1;
+            }
+            this->face_target();
+        } else {
+            this->turn_toward_angle(this->rotation.y);
+        }
+        switch (this->substate) {
+        case 0:
+            play_walk_footsteps();
+            this->update_velocity();
+            this->approach_target(0.05f);
+            this->state_timer += 1;
+            if (this->destination_distance < this->stopping_distance || this->state_timer > 100) {
+                this->substate = 1;
+                this->desired_speed = 0.0f;
+            } else if (this->has_move_failures(20)) {
+                this->state_timer = 0;
+                this->pick_wander_destination();
+                this->desired_speed = this->rand_range(0.3f, 1.0f);
+                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+            }
+            this->play_speed = 1.05f * this->current_speed;
+            enemy_turn_and_move_on_ground(512.0f * this->current_speed, this->current_speed);
+            break;
+        case 1:
+            play_walk_footsteps();
+            this->update_velocity();
+            this->approach_target(0.020000001f);
+            if (this->current_speed <= 0.1f) {
+                this->substate = 2;
+                this->state_timer = this->rand_range(240.0f, 360.0f);
+                this->requested_action = 0;
+            }
+            this->play_speed = 1.05f * this->current_speed;
+            enemy_turn_and_move_on_ground(512.0f * this->current_speed, this->current_speed);
+            break;
+        case 2:
+            this->requested_action = 0;
+            this->state_timer -= 1;
+            if (this->state_timer <= 0) {
+                this->pick_wander_destination();
+                this->desired_speed = this->rand_range(0.3f, 1.0f);
+                this->current_speed = 0.0f;
+                this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
+                this->substate = 0;
+                this->requested_action = 1;
+            }
+            this->update_ground_contact();
+            break;
+        }
+        this->check_collisions();
+        this->update_enemy_collision_flags();
+        break;
+    }
+}
+#pragma pop
+
+
+void TObjEneBm5GibonU::chasing_state(s32 msg) {
+    f32 frame;
+    f32 speed;
+    switch (msg) {
+    case 4:
+        this->requested_action = 2;
+        this->set_next_mode(9);
+        this->clear_intangible();
+        this->desired_speed = 1.6f;
+        this->substate = 0;
+        return;
+    case 3:
+        if (this->current_target == NULL) {
+            this->transition_enemy_state(8);
+        } else if (this->has_move_failures(10)) {
+            this->transition_enemy_state(10);
+        } else if ((s32) this->substate == 1) {
+            this->transition_enemy_state(20);
+        } else if (this->is_passing_frame((f32) (this->frame_count - 1.0001f)) && (this->destination_distance < 90.0f)) {
+            this->transition_enemy_state(11);
+        }
+        break;
+    case 5:
+    case 1:
+        break;
+    case 0:
+        this->advance_animation();
+        if (this->is_passing_frame(13.0f)) {
+            this->spawn_landing_effect(&this->position);
+        }
+        if ((s16) this->requested_action == 2) {
+            play_run_footstep();
+        }
+        if (validate_target() != 0) {
+            this->enemy_copy_target_destination();
+            this->update_velocity();
+            if (this->is_passing_frame(18.0f)) {
+                this->current_speed = 4.0f;
+            }
+            frame = this->frame;
+            if ((frame >= 10.0f) && (frame <= 18.0f)) {
+                enemy_turn_and_move_on_ground((768.0f * this->current_speed), 1.0f);
+            } else {
+                this->current_speed *= 0.9f;
+                speed = this->current_speed;
+                enemy_turn_and_move_on_ground((768.0f * speed), speed);
+            }
+            this->run_distance += this->current_speed;
+            if (this->run_distance >= 50.0f) {
+                this->run_distance -= 50.0f;
+                if (this->random_ratio() < this->run_foie_chance) {
+                    this->substate = 1;
+                }
+            }
+            this->face_target();
+            this->check_collisions();
+            this->update_enemy_collision_flags();
+        }
+        break;
+    }
+}
+
+void TObjEneBm5GibonU::flanking_state(s32 msg) {
+    s32 *rot = &this->target_heading;
+    Vec *vel = &this->work_point;
+    Vec *dir = &this->work_vector;
+    f32 t;
+    switch (msg) {
+    case 4:
+        this->requested_action = 3;
+        this->set_next_mode(10);
+        this->clear_intangible();
+        this->desired_speed = 2.0f;
+        this->substate = 0;
+        this->state_timer = 0;
+        calc_rotated_vector(ANGLE_DEGREES(40), dir, rot);
+        VecCopy(vel, dir);
+        this->base_heading = *rot;
+        return;
+    case 3:
+        if (this->current_target == NULL) {
+            this->transition_enemy_state(8);
+            return;
+        }
+        if (this->substate == 1) {
+            this->transition_enemy_state(20);
+            return;
+        }
+        if (this->is_passing_frame(this->frame_count - 1.0001f) &&
+            this->destination_distance < 90.0f) {
+            this->transition_enemy_state(11);
+        }
+    case 5:
+    case 1:
+        return;
+    case 0:
+        this->advance_animation();
+        if (validate_target() == 0) {
+            return;
+        }
+        if (this->is_passing_frame(13.0f)) {
+            this->spawn_landing_effect(&this->position);
+        }
+        play_run_footstep();
+        if (this->is_passing_frame(10.0f)) {
+            this->enemy_copy_target_destination();
+            this->update_velocity();
+            if (this->state_timer == 0) {
+                this->state_timer = 1;
+                calc_rotated_vector(-ANGLE_DEGREES(40), dir, rot);
+            } else {
+                this->state_timer = 0;
+                calc_rotated_vector(ANGLE_DEGREES(40), dir, rot);
+            }
+        }
+        if (this->is_passing_frame(this->frame_count - 1.0001f)) {
+            VecCopy(vel, dir);
+            this->base_heading = *rot;
+        }
+        this->rotation.y = approach_angle_limited(this->rotation.y, this->base_heading, 0x800);
+        this->rotation.y = (s16)this->rotation.y;
+        if (this->is_passing_frame(18.0f)) {
+            this->current_speed = 6.0f;
+        }
+        t = this->frame;
+        if (t >= 10.0f && t <= 18.0f) {
+            this->move_with_wall_slide_on_ground(vel->x, vel->z, 1.0f);
+        } else {
+            this->current_speed *= 0.9f;
+            this->move_with_wall_slide_on_ground(vel->x, vel->z, this->current_speed);
+        }
+        this->run_distance += this->current_speed;
+        if (this->run_distance >= 50.0f) {
+            this->run_distance -= 50.0f;
+            if (this->random_ratio() < this->run_foie_chance) {
+                this->substate = 1;
+            }
+        }
+        this->face_target();
+        this->check_collisions();
+        this->update_enemy_collision_flags();
+        break;
+    }
+}
+extern "C" {
+void TObjEneBm5GibonU::run_idle_state(s32 msg) {
+  s32 ang;
+  Vec *a = &((TObjEneBm5GibonU *)this)->work_point;
+  Vec *b = &work_vector;
+  f32 fx;
+  f32 fz;
+  switch (msg)
+  {
+    case 4:
+      requested_action = 1;
+      set_next_mode(11);
+      clear_intangible();
+      desired_speed = 0.7f;
+      substate = 0;
+      state_timer = 0;
+      random_phase = 0 & 0xFFFF;
+      circle_shift_timer = 0;
+      target_heading = 0;
+      stopping_distance = 0.0f;
+      circle_radius = 0.0f;
+      a->x = 0.0f;
+      a->y = 0.0f;
+      a->z = 0.0f;
+      b->x = 0.0f;
+      b->y = 0.0f;
+      b->z = 0.0f;
+      set_active();
+      break;
+
+    case 3:
+      if (current_target == 0)
+    {
+      transition_enemy_state(8);
+      break;
+    }
+      if (substate > 450)
+    {
+      substate = 0;
+      if (random_ratio() < 0.5f)
+      {
+        if (random_ratio() < backjump_chance)
+        {
+          transition_enemy_state(19);
+        }
+        else
+        {
+          transition_enemy_state(12);
+        }
+      }
+    }
+    else
+      if (substate > 45)
+    {
+      f32 dz = position.z - current_target->position.z;
+      f32 dx = position.x - current_target->position.x;
+      f32 d = __fmadds(dx, dx, dz * dz);
+      if (d >= 10000.0f)
+      {
+        select_attack_by_range();
+      }
+      else
+        if (d < 900.0f)
+      {
+        if (random_ratio() < backjump_chance)
+        {
+          transition_enemy_state(19);
+        }
+        else
+        {
+          transition_enemy_state(12);
+        }
+      }
+      else
+      {
+        fx = sin_table_lookup(current_target->rotation.y);
+        fz = cos_table_lookup(current_target->rotation.y);
+        fz = __fmadds(fx, b->x, fz * b->z);
+        if (fz < cos_table_lookup(ANGLE_DEGREES(150)))
+        {
+          if (random_ratio() < backjump_chance)
+          {
+            transition_enemy_state(19);
+          }
+          else
+          {
+            transition_enemy_state(12);
+          }
+        }
+      }
+    }
+      break;
+
+    case 0:
+      advance_animation();
+      if (validate_target() != 0)
+    {
+      if (random_phase == 0)
+      {
+        Vec fwd;
+        Vec to;
+        random_phase = 1;
+        VecCopy(a, &current_target->position);
+        stopping_distance = calc_xz_direction_to(a, b);
+        circle_radius = rand_range(50.0f, 80.0f);
+        fwd.x = sin_table_lookup(rotation.y);
+        fwd.y = 0.0f;
+        fwd.z = cos_table_lookup(rotation.y);
+        to.x = current_target->position.x - position.x;
+        to.y = 0.0f;
+        to.z = current_target->position.z - position.z;
+        if (is_vec_xz_cross_negative(&fwd, &to))
+        {
+          target_heading = -1;
+        }
+        else
+        {
+          target_heading = 1;
+        }
+      }
+      substate++;
+      play_walk_footsteps();
+      if (circle_shift_timer > 0)
+      {
+        circle_shift_timer--;
+        if (target_heading > 0)
+        {
+          stopping_distance -= 0.5f;
+        }
+        else
+        {
+          stopping_distance += 0.5f;
+        }
+      }
+      else
+      {
+        f32 cur = stopping_distance;
+        f32 tgt = circle_radius;
+        f32 diff = cur - tgt;
+        if (diff > 0.2f)
+        {
+          stopping_distance = cur - 0.2f;
+        }
+        else
+          if (diff < -0.2f)
+        {
+          stopping_distance += 0.2f;
+        }
+        else
+        {
+          stopping_distance = tgt;
+        }
+      }
+      switch (random_phase)
+      {
+        case 1:
+        {
+          desired_speed = 0.7f;
+          approach_target(0.12f);
+          calc_xz_direction_to(&((TObjEneBm5GibonU *)this)->work_point, b);
+          if (target_heading >= 0)
+          {
+            fx = b->z;
+            fz = -b->x;
+          }
+          else
+          {
+            fz = b->x;
+            fx = -b->z;
+          }
+          if (has_move_failures(1))
+          {
+            set_active();
+          }
+          else
+          {
+            clear_active_flags();
+          }
+          move_with_wall_slide_on_ground(fx, fz, current_speed);
+          if (has_move_failures(10))
+          {
+            state_timer = 0;
+            random_phase = 2;
+          }
+          break;
+        }
+
+        case 2:
+        {
+          desired_speed = 0.5f;
+          approach_target(0.12f);
+          state_timer++;
+          if (state_timer >= 40)
+          {
+            ang = rotation.y;
+          }
+          else
+          {
+            ang = rotation.y + (target_heading << 11);
+          }
+          fz = sin_table_lookup(ang);
+          fx = cos_table_lookup(ang);
+          if (has_move_failures(2))
+          {
+            state_timer = 0;
+            set_active();
+          }
+          else
+          {
+            clear_active_flags();
+          }
+          move_with_wall_slide_on_ground(fz, fx, current_speed);
+          if (state_timer >= 80)
+          {
+            random_phase = 0;
+          }
+          break;
+        }
+
+      }
+
+      rotation.y = approach_angle_limited(rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(position.x - prev_position.x, position.z - prev_position.z)), 0x200);
+      rotation.y = (s16) rotation.y;
+      play_speed = 1.05f * current_speed;
+      face_target();
+      check_collisions();
+      update_enemy_collision_flags();
+      if (bodies->flags & 0x380000)
+      {
+        circle_shift_timer = 20;
+      }
+    }
+      break;
+
+    case 5:
+      clear_active_flags();
+      break;
+
+  }
+
+}
+}
+
+void TObjEneBm5GibonU::update_lunge(s32 msg) {
+    f32 speed;
+    s32 flags;
+    switch (msg) {
+    case 4:
+        this->requested_action = 10;
+        this->set_next_mode(14);
+        this->clear_intangible();
+        flags = this->status_flags & 0xFFFFFFFD;
+        this->status_flags = flags;
+        this->substate = 0;
+        this->state_timer = 0;
+        this->target_heading = calc_lunge_aim(flags);
+        this->base_heading = 0;
+        {
+            f32 lim = 40.0f;
+            if (this->destination_distance > lim) {
+                this->destination_distance = lim;
+            }
+        }
+        speed = this->destination_distance / 14.666667f;
+        this->desired_speed = speed;
+        this->current_speed = speed;
+        this->near_target = 0;
+        return;
+    case 3:
+        if ((s32) this->substate == 1) {
+            this->transition_enemy_state(14);
+        }
+        break;
+    case 5:
+        break;
+    case 0:
+        switch (this->substate) {
+        case 0:
+            (this->advance_animation());
+            if (this->test_motion_held()) {
+                this->substate = 1;
+            }
+            play_jump_footsteps();
+            if (this->is_passing_frame(8.0f)) {
+                play_sound_effect(this->remap_sound_for_area(0x3A828), &this->position, 0, 0);
+            }
+            if (this->is_passing_frame(22.0f)) {
+                play_sound_effect(this->remap_sound_for_area(0x3A529), &this->position, 0, 0);
+            }
+            if (this->is_passing_frame(22.0f)) {
+                this->near_target = 0;
+                if (enemy_validate_retained_target() != 0) {
+                    if (this->current_target->select_melee_contact_body(this, 1.0f) != 0) {
+                        this->current_target->receive_physical_attack(this, 1.0f);
+                        this->current_target->apply_knockback_from_attacker(this, 7.0f);
+                        this->near_target = 1;
+                        if (TObjEneDD::check_v2_mode() && (this->random_ratio() <= 0.1f)) {
+                            if ((s32) this->is_leader != 0) {
+                                TObjEneDD::inflict_paralysis(this, this->current_target);
+                            } else {
+                                TObjEneDD::inflict_slow(this, this->current_target);
+                            }
+                        }
+                    }
+                }
+            }
+            this->approach_target(0.1f);
+            this->rotation.y = approach_angle_limited((s32)(this->rotation.y), (s32)(this->target_heading), 0x1000);
+            this->rotation.y = (s32) (s16) this->rotation.y;
+            this->turn_toward_angle(this->rotation.y);
+            if (this->frame <= 28.0f) {
+                this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, this->current_speed);
+            } else if ((s32) this->near_target == 0) {
+                this->current_speed *= 0.8f;
+                this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, this->current_speed);
+            }
+            break;
+        }
+        this->check_collisions();
+        this->update_enemy_collision_flags();
+        break;
+    }
+}
+
+void TObjEneBm5GibonU::returning_state(s32 msg) {
+    Vec dir;
+    Vec diff;
+    Vec *home = &this->work_vector;
+    f32 range = this->stopping_distance;
+    TObjChara *tgt;
+    switch (msg) {
+    case 4:
+        this->requested_action = 1;
+        this->set_next_mode(13);
+        this->clear_intangible();
+        this->desired_speed = 1.6f;
+        this->substate = 0;
+        VecCopy(home, &this->position);
+        TObjBoss2Tunnel::calc_scaled_value(512, 1.6f);
+        this->base_heading = this->rotation.y;
+        if (this->enemy_has_live_target() != 0) {
+            dir.x = sin_table_lookup(this->rotation.y);
+            dir.z = cos_table_lookup(this->rotation.y);
+            tgt = this->current_target;
+            diff.x = tgt->position.x - this->position.x;
+            diff.z = tgt->position.z - this->position.z;
+            if (is_vec_xz_cross_negative(&dir, &diff)) {
+                this->target_heading = 0x5000;
+            } else {
+                this->target_heading = -0x5000;
+            }
+        } else if (this->random_ratio() < 0.5f) {
+            this->target_heading = 0x5000;
+        } else {
+            this->target_heading = -0x5000;
+        }
+        this->target_heading += this->base_heading;
+        return;
+    case 3:
+        if (this->current_target == NULL || this->substate > 150) {
+            this->transition_enemy_state(8);
+            return;
+        }
+        if (this->destination_distance < range) {
+            this->transition_enemy_state(11);
+        }
+    case 5:
+        return;
+    case 0:
+        (this->substate)++;
+        this->advance_animation();
+        if (validate_target() != 0) {
+            play_walk_footsteps();
+            this->target_heading = approach_angle_limited(this->target_heading, this->base_heading, 0x100);
+            this->destination.x = __fmadds(90.0f, sin_table_lookup(this->target_heading), home->x);
+            this->destination.z = __fmadds(90.0f, cos_table_lookup(this->target_heading), home->z);
+            this->update_velocity();
+            this->approach_target(0.2f);
+            this->play_speed = 1.05f * this->current_speed;
+            enemy_turn_and_move_on_ground(0x500, this->current_speed);
+            this->face_target();
+            this->check_collisions();
+            this->update_enemy_collision_flags();
+        }
+        break;
+    }
+}
+
+void TObjEneBm5GibonU::repositioning_state(s32 msg) {
+    Vec v;
+    f32 dx;
+    f32 dz;
+    switch (msg) {
+    case 4:
+        this->requested_action = 0;
+        this->set_next_mode(14);
+        this->clear_intangible();
+        this->substate = 0;
+        this->target_heading = 0;
+        this->state_timer = 0;
+        break;
+    case 3:
+        if (this->substate == 2) {
+            if (this->current_target != NULL) {
+                this->transition_enemy_state(11);
+            } else {
+                this->transition_enemy_state(8);
+            }
+        }
+        break;
+    case 5:
+        break;
+    case 0:
+        this->advance_animation();
+        switch (this->substate) {
+        case 0:
+            this->target_heading = ((this->state_timer >> 1) << 12) + 0x1800;
+            if (this->state_timer & 1) {
+                this->target_heading = -this->target_heading;
+            }
+            if (!this->is_active()) {
+                this->target_heading = -this->target_heading;
+            }
+            this->target_heading += this->rotation.y;
+            (this->state_timer)++;
+            if (this->state_timer > 8) {
+                this->substate = 2;
+            }
+            dx = 16.0f * sin_table_lookup(this->target_heading);
+            dz = 16.0f * cos_table_lookup(this->target_heading);
+            this->attack_collider->position.x = this->position.x + dx;
+            this->attack_collider->position.y = this->position.y;
+            this->attack_collider->position.z = this->position.z + dz;
+            this->attack_collider->update_collisions();
+            if (!(this->attack_collider->bodies->flags & 0x380000)) {
+                dx *= 2.0f;
+                dz *= 2.0f;
+                if (enemy_probe_wall_ahead(dx, dz, 1.0f) == NULL) {
+                    VecCopy(&v, &this->body_center);
+                    v.x += dx;
+                    v.z += dz;
+                    if (csnVectorUnder(&v, this->ground_candidates.groups, 0x15) != NULL) {
+                        this->substate = 1;
+                        this->requested_action = 16;
+                        this->destination_direction.x = sin_table_lookup(this->target_heading);
+                        this->destination_direction.y = 0.0f;
+                        this->destination_direction.z = cos_table_lookup(this->target_heading);
+                    }
+                }
+            }
+            break;
+        case 1:
+            if (this->test_motion_held()) {
+                this->update_target();
+                this->substate = 2;
+            }
+            play_run_footstep();
+            this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, 1.8f);
+            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0xF00);
+            this->turn_toward_angle(this->target_heading);
+            this->check_collisions();
+            this->update_enemy_collision_flags();
+            break;
+        }
+        break;
+    }
+}
+
+void TObjEneBm5GibonU::action(s32 msg) {
+
+    switch (msg) {
+    case 4:
+        this->clear_intangible();
+        this->set_next_mode(8);
+        this->requested_action = 9;
+        this->substate = 0;
+        TObjEneBm5GibonU::find_pack_leader(this->group_id);
+        return;
+    case 3:
+        if (this->test_motion_held()) {
+            this->transition_enemy_state(8);
+        }
+    case 5:
+        return;
+    case 0:
+        this->advance_animation();
+        this->turn_toward_angle(this->rotation.y);
+        if (this->is_passing_frame(10.0f)) {
+            play_sound_effect(this->remap_sound_for_area(0x3AA22), &this->position, 0, 0);
+        }
+        this->substate++;
+        if (this->substate == 30) {
+            this->damage_linked_entity_type10();
+        } else if (this->substate == 40) {
+            this->damage_linked_entity();
+        }
+        this->check_collisions();
+        this->update_enemy_collision_flags();
+        break;
+    }
+}
+
+void TObjEneBm5GibonU::hurt_state(s32 msg) {
+    Vec dir;
+    switch (msg) {
+    case 4:
+        this->clear_intangible();
+        debug_effect_hook(241);
+        this->state_timer = 0;
+        this->target_heading = 0;
+        this->requested_action = 6;
+        this->substate = 0;
+        if (this->referenceHp - this->hp < 20) {
+            play_sound_effect(this->remap_sound_for_area(0x3A824), &this->position, 0, 0);
+        }
+        this->set_active();
+        break;
+    case 3:
+        if (this->motion_flags & MOTION_HELD) {
+            switch (this->next_mode) {
+            case 12:
+                this->transition_enemy_state(14);
+                break;
+            case 3:
+                this->transition_enemy_state(8);
+                break;
+            default:
+                this->transition_enemy_state(this->next_mode);
+                break;
+            }
+        }
+        break;
+    case 0:
+        this->advance_animation();
+        VecCopy(&dir, (const Vec *)&this->velocity.x);
+        {
+            f32 v = normalize_vector_xz(&dir);
+            this->move_with_wall_slide_on_ground(dir.x, dir.z, v);
+        }
+        if (this->substate == 0) {
+            this->velocity.x *= 0.5f;
+            this->velocity.z *= 0.5f;
+        } else {
+            this->velocity.x *= 0.9f;
+            this->velocity.z *= 0.9f;
+            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0x300);
+            this->rotation.y = (s16) this->rotation.y;
+            if (this->is_passing_frame(26.0f)) {
+                spawn_recoil_dust(&dir);
+            }
+        }
+        this->check_collisions();
+        this->update_enemy_collision_flags();
+        break;
+    case 5:
+        this->clear_attack_receipts();
+        this->clear_active_flags();
+        break;
+    }
+}
+
+void TObjEneBm5GibonU::update_dying_state(s32 msg) {
+    Vec spot;
+    Vec dir;
+    f32 k;
+    TObjEneBm5GibonUNode *n;
+    TObjEneBm5GibonU *o;
+    switch (msg) {
+    case 4:
+        this->clear_intangible();
+        this->refresh_and_send_entity_flags();
+        play_sound_effect(this->remap_sound_for_area(0x3A826), &this->position, 0, 0);
+        this->requested_action = 11;
+        debug_effect_hook(241);
+        this->substate = 0;
+        this->stopping_distance = this->calc_anim_speed(this->action_table[7].speed);
+        this->sink_depth = 0.0f;
+        this->wall_reach = 0.0f;
+        if (this->is_leader != 0) {
+            k = 50.0f;
+            for (n = bm5_gibon_u_pack_member_list.head; n != NULL; n = n->next) {
+                o = n->get_owner();
+                if (o != NULL && o->group_id == this->group_id) {
+                    o->schedule_pack_reaction((s32)(k * this->random_ratio()) + 0x14, this->attacker_id);
+                }
+            }
+        }
+        this->set_active();
+        return;
+    case 3:
+        if (this->substate == 2) {
+            this->transition_enemy_state(18);
+        }
+    case 1:
+        return;
+    case 0:
+        switch (this->substate) {
+        case 0:
+            this->advance_animation();
+            if (this->test_motion_held()) {
+                this->substate = 1;
+                spot.x = 0.0f;
+                spot.y = 0.0f;
+                spot.z = -10.0f;
+                rotate_xz_pair_by_angle(&spot.x, &spot.z, this->rotation.y);
+                vec3_add_to(&spot, &this->position);
+                if (this->is_leader == 1) {
+                    spawn_dead_spot_kind2_scale15(&spot, 50);
+                } else {
+                    spawn_dead_spot_kind2_scale7_5(&spot, 50);
+                }
+                spawn_effect_at_ground(&spot, 70);
+            }
+            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0x300);
+            this->rotation.y = (s16)this->rotation.y;
+            if (this->wall_reach < 28.0f) {
+                this->wall_reach += this->stopping_distance;
+            }
+            VecCopy(&dir, (const Vec *)&this->velocity.x);
+            {
+                f32 v = normalize_vector_xz(&dir);
+                this->move_clamped_on_ground(dir.x, dir.z, v);
+            }
+            if (this->is_passing_frame(26.0f)) {
+                spawn_recoil_dust(&dir);
+            }
+            this->velocity.x *= 0.8f;
+            this->velocity.z *= 0.8f;
+            this->turn_toward_angle(this->rotation.y);
+            this->update_body_colliders();
+            break;
+        case 1:
+            this->position.y -= 0.1f;
+            this->sink_depth += 0.1f;
+            if (this->sink_depth > 20.0f) {
+                this->substate = 2;
+            }
+            break;
+        }
+        break;
+    case 5:
+        this->clear_active_flags();
+        return;
+    }
+}
+
+void TObjEneBm5GibonU::backjump_state(s32 msg) {
+    s32 offs[3];
+    switch (msg) {
+    case 4:
+        this->requested_action = 12;
+        this->set_next_mode(14);
+        this->clear_intangible();
+        this->status_flags &= ~2;
+        this->substate = 0;
+        this->base_heading = 0;
+        offs[0] = (s32)(3.0f * this->random_ratio()) - 1;
+        offs[1] = (s32)(2.0f * this->random_ratio()) - 1;
+        if (offs[1] <= offs[0]) {
+            offs[1]++;
+        }
+        this->destination_direction.x = 0.0f;
+        this->destination_direction.y = 0.0f;
+        this->destination_direction.z = 0.0f;
+        offs[2] = -(offs[0] + offs[1]);
+        this->destination_distance = 0.0f;
+        if (this->update_target() != 0) {
+            s32 d;
+            int ang;
+            s32 i;
+            this->enemy_copy_target_destination();
+            this->update_velocity();
+            this->target_heading = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+            for (i = 0; i < ARRAY_COUNT(offs); i++) {
+                d = offs[i] * 0x1FFF;
+                ang = this->target_heading + ANGLE_DEGREES(360) + d - ANGLE_DEGREES(180);
+                if (this->check_hit_sphere(ang, 160.0f) == 0) {
+                    f32 dx = 2.0f * (60.0f * sin_table_lookup(ang));
+                    f32 dz = 2.0f * (60.0f * cos_table_lookup(ang));
+                    if (enemy_probe_wall_ahead(dx, dz, 1.0f) == NULL) {
+                        Vec v;
+                        VecCopy(&v, (const Vec *)&this->body_center);
+                        v.x += dx;
+                        v.z += dz;
+                        if (csnVectorUnder(&v, this->ground_candidates.groups, 0x15) != 0) {
+                            this->destination_direction.x = sin_table_lookup(ang);
+                            this->destination_direction.y = 0.0f;
+                            this->destination_direction.z = cos_table_lookup(ang);
+                            this->destination_distance = 60.0f;
+                            this->target_heading += d / 2;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        this->current_speed = this->desired_speed = this->destination_distance / 33.0f;
+        this->substate = 0;
+        this->set_invulnerable();
+        break;
+    case 3:
+        if (this->substate == 1) {
+            if (this->random_ratio() < this->back_foie_chance) {
+                this->transition_enemy_state(20);
+            } else {
+                this->transition_enemy_state(8);
+            }
+        }
+        break;
+    case 0:
+        switch (this->substate) {
+        case 0:
+            this->advance_animation();
+            if (this->test_motion_held()) {
+                this->substate = 1;
+            }
+            play_jump_footsteps();
+            if (this->is_passing_frame(8.0f)) {
+                play_sound_effect(this->remap_sound_for_area(0x3B22A), &this->position, 0, 0);
+            }
+            if (this->is_passing_frame(33.0f)) {
+                this->clear_invulnerable();
+                clear_battle_param_slots();
+                this->check_object_collisions();
+                if (this->attack_collider->bodies->flags & 0x80000) {
+                    s32 i;
+                    for (i = 0; i < 16; i++) {
+                        TObjPlayer *p = (TObjPlayer *)TObjPlayer::get_battle_param(i);
+                        if (p == 0) {
+                            break;
+                        }
+                        if (obj_is_hit_receivable(p) && p->select_melee_contact_body(this, 1.0f) != 0) {
+                            p->apply_knockback_from_attacker(this, 1.0f);
+                            p->receive_physical_attack(this, 1.0f);
+                        }
+                    }
+                }
+            }
+            this->approach_target(0.1f);
+            this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0x1000);
+            this->rotation.y = (s16)this->rotation.y;
+            this->turn_toward_angle(this->rotation.y);
+            if (this->frame <= 33.0f) {
+                this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, this->current_speed);
+            }
+            break;
+        }
+        this->check_collisions();
+        this->update_enemy_collision_flags();
+        break;
+    case 5:
+        this->play_sound_variant();
+        this->clear_invulnerable();
+        break;
+    }
+}
+
+void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
+    Vec v;
+    Vec p;
+    Angle3 ang;
+    s32 r;
+    switch (msg) {
+    case 4:
+        requested_action = 0;
+        set_next_mode(14);
+        clear_intangible();
+        status_flags &= ~2;
+        enemy_copy_target_destination();
+        substate = 0;
+        break;
+    case 3:
+        if (substate == 2) {
+            transition_enemy_state(8);
+        }
+        break;
+    case 0:
+        update_prev_position();
+        if (substate != 1) {
+            if (current_target == 0) {
+                transition_enemy_state(8);
+            } else {
+                if (select_enemy_destination(this, destination, 1) != 0) {
+                    copy_position_if_valid(this, body_center);
+                    r = enemy_turn_toward_dest(movementParameters->turn_speed);
+                    enemy_set_heading_velocity(movementParameters->move_speed, this, rotation.y);
+                    move_with_wall_slide(this);
+                } else {
+                    VecCopy(&v, &destination);
+                    subtract_vector(&v, &body_center);
+                    r = turn_toward_direction(movementParameters->turn_speed, &v);
+                }
+                if (r < 256) {
+                    substate = 1;
+                    requested_action = 13;
+                } else {
+                    requested_action = 1;
+                }
+            }
+        } else {
+            advance_animation();
+            if (test_motion_held()) {
+                substate = 2;
+            }
+            if (is_passing_frame(15.0f)) {
+                p.x = 0.0f;
+                p.y = 15.0f;
+                p.z = 12.0f;
+                push_matrix_from(identity_matrix);
+                rotate_matrix_y(0, rotation.y);
+                rotate_vector_by_matrix(0, &p, &p);
+                pop_matrices(1);
+                vec3_add_to(&p, &body_center);
+                if (current_target != 0) {
+                    VecCopy(&v, &destination);
+                    subtract_vector(&v, &body_center);
+                    r = turn_toward_direction(movementParameters->turn_speed, &v);
+                } else {
+                    r = attack_params->get_attack_angle();
+                }
+                if (game_difficulty_selection == 3) {
+                    switch (technique_type) {
+                    case 1:
+                        if (r < attack_params->get_attack_angle() / 2 && current_target != 0) {
+                            TTecMegid::create(this, &p, &destination, (s32)(get_clamped_level()));
+                        } else {
+                            TTecMegid::create_ex(this, &p, rotation.y, (s32)(get_clamped_level()));
+                        }
+                        play_sound_effect(0x4002A60B, &p, 0, 0);
+                        break;
+                    default:
+                        if (r < attack_params->get_attack_angle() / 2 && current_target != 0) {
+                            clear_target_cursor_list(&targets);
+                            targets.count = 1;
+                            targets.records[0].id = current_target->get_entity_id();
+                            targets.records[0].flag = 0;
+                            TTecGiZonde::create(this, &p, &targets, get_clamped_level());
+                        } else {
+                            void *e;
+                            spawn_particle_effect(&p, 185);
+                            spawn_particle_effect(&p, 186);
+                            v.x = 0.0f;
+                            v.y = 0.0f;
+                            v.z = 1.0f;
+                            push_matrix_from(identity_matrix);
+                            rotate_matrix_y(0, rotation.y);
+                            rotate_vector_by_matrix(0, &v, &v);
+                            pop_matrix();
+                            new TTecZondeEff(tl_07, &p, &v, 0x14000000, 20, (f32)(attack_params->get_attack_range()), 1.8f);
+                        }
+                        play_sound_effect(0x4002A408, &p, 0, 0);
+                        break;
+                    }
+                } else {
+                    switch (technique_type) {
+                    case 1:
+                        TTecGiBarta::create_ex(this, &p, rotation.y, (get_clamped_level()));
+                        break;
+                    default:
+                        if (r < attack_params->get_attack_angle() / 2 && current_target != 0) {
+                            TTecFoie::create_ex(this, &p, &current_target->body_center, get_clamped_level());
+                        } else {
+                            TTecFoie::create(this, &p, rotation.y, get_clamped_level());
+                        }
+                        break;
+                    }
+                    v.x = 0.0f;
+                    v.y = 0.0f;
+                    v.z = 0.0f;
+                    push_matrix_from(identity_matrix);
+                    rotate_matrix_y(0, rotation.y);
+                    rotate_vector_by_matrix(0, &v, &v);
+                    pop_matrices(1);
+                    if (technique_type != 1) {
+                        ang.x = (s32)(RADIANS_TO_ANGLE * atan2_float(v.z, newton_sqrtf(v.x * v.x + v.y * v.y)));
+                        ang.y = 0;
+                        ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.y));
+                        spawn_directional_particle(&p, &ang, 204);
+                    }
+                }
+            }
+        }
+        break;
+    case 5:
+        break;
+    }
+    update_collisions();
+}
+
+void TObjEneBm5GibonU::handle_message(s32 msg) {
+    switch (msg) {
+    case 0:
+        return;
+    case 3:
+        queue_destruction();
+        return;
+    }
+}
+
+void TObjEneBm5GibonU::advance_anim_frame(NJS_OBJECT *) {
+    if (((s32) bm5_gibon_u_render_node_index >= 48) && ((s32) bm5_gibon_u_render_node_index < 50)) {
+        rotate_matrix_y(0, bm5_gibon_u_render_joint_y_rotation);
+    }
+    bm5_gibon_u_render_node_index += 1;
+}
+
+void TObjEneBm5GibonU::render() {
+    s32 rot[3];
+    s32 cam;
+    s32 vis;
+    s32 fade;
+    if (check_demo_mode()) {
+        render_debug();
+        return;
+    }
+    cam = 0;
+    if (is_split_screen()) {
+        cam = TCameraCtrl::get_camera_mode();
+    }
+    if (!(status_flags & 2) && this->mode != 18) {
+        fade = 0;
+        if (is_leader != 0) {
+            camera_fades[cam].update();
+            fade = camera_fades[cam].updateFromCamera(&body_center);
+        }
+        if (is_online()) {
+            vis = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 20.0f);
+        } else if (update_object_view_visibility(400.0f, 20.0f) != 0) {
+            vis = 1;
+        } else {
+            vis = 0;
+        }
+        if (vis != 0) {
+            if (this->mode != 17) {
+                direction_to_rotation_xz((u8 *)&ground_normal, &rot[0], &rot[2]);
+                push_matrix();
+                post_translate_matrix(&position.x);
+                translate_matrix(0, 0.0f, 0.3f, 0.0f);
+                rotate_matrix_z(0, rot[2]);
+                rotate_matrix_x(0, rot[0]);
+                rotate_matrix_y(0, this->rotation.y);
+                translate_matrix(0, 0.0f, 0.0f, -3.0f);
+                scale_matrix(0, 2.0f, 1.0f, 3.0f);
+                rotate_matrix_x(0, -ANGLE_DEGREES(90));
+                draw_blob_shadow(0);
+                pop_matrix();
+            }
+            this->update_secondary_light();
+            set_texture_list(this->texlist);
+            push_matrix();
+            if (this->mode == 1 || this->mode == 2) {
+                appear_fade.set_flags_and_apply_damage_color();
+            } else if (fade != 0) {
+                camera_fades[cam].set_flags_and_apply_damage_color();
+            }
+            post_translate_matrix(&position.x);
+            rotate_matrix_y(0, this->rotation.y);
+            translate_matrix(0, 0.0f, 0.0f, -10.0f);
+            if (is_leader == 1) {
+                scale_matrix(0, 1.5f, 1.5f, 1.5f);
+            } else {
+                scale_matrix(0, 2.0f, 2.0f, 2.0f);
+            }
+            bm5_gibon_u_render_node_index = 0;
+            bm5_gibon_u_render_joint_y_rotation = -(turn_offset / 2);
+            set_chunk_model_node_callback(TObjEneBm5GibonU::advance_anim_frame);
+            TObjEneDD::enable_model_depth_write();
+            toggle_particle_effect();
+            if (fade != 0) {
+                if (defer_render() == 0) {
+                    if (vis == 1) {
+                        this->draw();
+                    } else {
+                        this->draw_motion_model();
+                    }
+                }
+            } else if (vis == 1) {
+                this->draw();
+            } else {
+                this->draw_motion_model();
+            }
+            set_chunk_model_node_callback(NULL);
+            if (this->mode == 1 || this->mode == 2) {
+                appear_fade.clear_flag_and_notify();
+            } else if (fade != 0) {
+                camera_fades[cam].clear_flag_and_notify();
+            }
+            pop_matrix();
+            this->update_primary_light();
+        }
+        end_effect_render();
+    }
+}
+
+void TObjEneBm5GibonU::run_demo_task() {
+    s32 was_leader;
+
+    if (this->get_target_info() != 0) {
+        was_leader = is_leader;
+        select_subtype();
+        if (was_leader != is_leader) {
+            if (was_leader != 0) {
+                remove_from_instance_list();
+            } else {
+                add_to_instance_list();
+            }
+        }
+        update_center_position();
+    }
+}
+
+#pragma push
+#pragma pool_data off
+
+void TObjEneBm5GibonU::render_debug() {
+    Vec v;
+    s32 idx;
+    f32 frame;
+    NJS_MOTION *motion;
+    TObjEneBm5GibonU *other;
+    if (this->get_target_info() != 0) {
+        debug_printf_at(pack_debug_text_position(0, 2), "GROUP:%2d", group_id);
+        if (appear_mode == 1) {
+            debug_printf_at(pack_debug_text_position(0, 3), "SPOT APPEAR");
+        } else {
+            debug_printf_at(pack_debug_text_position(0, 3), "JUMP APPEAR");
+        }
+        if (is_leader != 0) {
+            debug_printf_at(pack_debug_text_position(0, 9), "L/M:LEADER");
+        } else {
+            debug_printf_at(pack_debug_text_position(0, 9), "L/M:MEMBER");
+        }
+        debug_printf_at(pack_debug_text_position(0, 4), "BACKJUMP(+0.4f)");
+        debug_printf_at(pack_debug_text_position(0, 5), "RUN_FOIE(+0.3f)");
+        debug_printf_at(pack_debug_text_position(0, 6), "BACK_FOIE(+0.3f)");
+    }
+    if (update_object_view_visibility(400.0f, 20.0f) != 0) {
+        draw_ground_shadow(0, 0);
+        set_texture_list(texlist);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(0, rotation.y);
+        if (is_leader == 1) {
+            scale_matrix(0, 1.5f, 1.5f, 1.5f);
+        } else {
+            scale_matrix(0, 2.0f, 2.0f, 2.0f);
+        }
+        idx = (s32)parameters[3];
+        if (idx < 0) {
+            idx = 0;
+        } else if (idx >= 17) {
+            idx = 16;
+        }
+        motion = motion_list[action_table[idx].motion].motion;
+        frame = parameters[4];
+        if (frame < 0.0f) {
+            frame = 0.0f;
+        } else if (frame > (motion->nbFrame - 1)) {
+            frame = (f32)motion->nbFrame;
+        }
+        translate_matrix(0, 0.0f, 0.0f, -10.0f);
+        toggle_particle_effect();
+        set_motion_packed_rotation();
+        draw_model_motion(model, motion, frame);
+        clear_motion_packed_rotation();
+        end_effect_render();
+        pop_matrix();
+    }
+    other = TObjEneBm5GibonU::find_pack_leader(group_id);
+    if (other != 0) {
+        debug_draw_line(&body_center, &other->body_center, 0xFFC0C0C0, 0xFF6060FF);
+        return;
+    }
+    VecCopy(&v, &body_center);
+    v.y += 50.0f;
+    debug_draw_line(&body_center, &v, 0xFFC0C0C0, 0xFF6060FF);
+}
+#pragma pop
+
+void TObjEneBm5GibonU::play_walk_footsteps() {
+    if (this->is_passing_frame(12.0f) || this->is_passing_frame(28.0f)) {
+        this->get_attack_state(&this->position);
+    }
+}
+
+void TObjEneBm5GibonU::play_run_footstep() {
+    if (this->is_passing_frame(10.0f)) {
+        this->get_attack_state(&this->position);
+    }
+}
+
+void TObjEneBm5GibonU::play_jump_footsteps() {
+    if (this->is_passing_frame(7.0f) || this->is_passing_frame(28.0f)) {
+        this->spawn_landing_effect(&this->position);
+    }
+}
+
+void TObjEneBm5GibonU::spawn_landing_effect(Vec *pos) {
+    Vec v;
+    CsnHit *hit;
+    TParticleCtrl *p;
+    VecCopy(&v, pos);
+    v.y += 15.0f;
+    hit = csnVectorUnder(&v, ground_candidates.groups, 5);
+    if (hit != NULL && (hit->hit_mask & 4)) {
+        p = spawn_particle_effect(&hit->contact[2].point, 73);
+        if (p != NULL) {
+            attach_particle_model(p, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
+            if (is_leader == 1) {
+                p->set_scale(1.5f, 1.0f);
+            }
+        }
+        p = spawn_particle_effect(&hit->contact[2].point, 164);
+        if (p != NULL && is_leader == 1) {
+            p->set_scale(1.5f, 1.0f);
+        }
+        play_ground_landing_sound(&position);
+        return;
+    }
+    play_sound_effect(remap_sound_for_area(0x3BC21), &position, 0, 0);
+}
+
+void TObjEneBm5GibonU::get_attack_state(Vec *pos) { spawn_landing_effect(pos); }
+
+s32 TObjEneBm5GibonU::check_hit_sphere(int angle, f32 scale) {
+    CollisionBody *body;
+    u8 hit;
+    s32 saved_rotation;
+    u32 saved_flags;
+    scale *= 0.5f;
+    body = bodies;
+    saved_rotation = rotation.y;
+    saved_flags = body->flags;
+    body->offset.x = 0.0f;
+    body->offset.z = scale;
+    body->radius = scale;
+    body->half_width = 8.0f;
+    body->shape = 1;
+    body->flags = 0x9D01;
+    rotation.y = angle;
+    check_collisions();
+    update_enemy_collision_flags();
+    hit = (body->flags & 0x380000) != 0;
+    if (is_leader == 1) {
+        copy_collision_body(body, &gibon_collision_body_templates[1]);
+    } else {
+        copy_collision_body(body, &gibon_collision_body_templates[0]);
+    }
+    body->flags = saved_flags;
+    rotation.y = saved_rotation;
+    return hit;
+}
+
+s32 TObjEneBm5GibonU::get_clamped_level() {
+    player_stats *p = stat_block;
+    s32 v = 0;
+    if (p != 0) {
+        v = p->level;
+        if (v < 0) {
+            v = 0;
+        } else if (game_difficulty_selection == 3) {
+            if (v > 29) {
+                v = 29;
+            }
+        } else if (v > 14) {
+            v = 14;
+        }
+    }
+    return v;
+}
 }
