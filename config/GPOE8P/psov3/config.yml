@@ -5008,7 +5008,7 @@ force_active:
   - __ct__15TTecGrantsFlashFlP7TObjectP3Vecf
   - __ct__18TItemWeaponHandgunFP7TObjectPUc
   - __ct__17TItemFollowEffectFP7TObjectP11TItemWeaponll
-  - construct_lobby_players__FP16LobbyPlayerEntrylil
+  - construct_lobby_players__FP18TPlyJoinLobbyEntrylil
   - __ct__17TLightGlareSwitchFP13ObjectSetDataP7TObject
   - __ct__16TPlacementSearchFP7TObjectP8TObjBasePC3Vecl
   - __ct__23TItemWeaponSRankJCutterFP7TObjectPUc

@@ -1771,7 +1771,7 @@ void TLobby::process_deferred_player_setup() {
     switch (deferred_player_setup_state) {
     case 1:
     case 2:
-        construct_lobby_players((LobbyPlayerEntry *)lobby_join_entries, pending_member_count, pending_local_client_id, designated_client_id);
+        construct_lobby_players(lobby_join_entries, pending_member_count, pending_local_client_id, designated_client_id);
         break;
     case 3:
     case 4:
@@ -2226,7 +2226,7 @@ void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, 
 }
 #pragma pop
 
-void construct_lobby_players(LobbyPlayerEntry *records, s32 count, int self_id, s32 unused) {
+void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id, s32 unused) {
     s32 j;
     s32 i;
     TObjPlayer *plr;
@@ -2236,7 +2236,7 @@ void construct_lobby_players(LobbyPlayerEntry *records, s32 count, int self_id, 
         if (self_id == records[i].client_id) {
             if (get_player_by_client_id(self_id) == NULL) {
                 plr = create_player_object(self_id, 0, TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
-                plr->guild_card_tag.copy_from((PlayerGuildCardTag *)records[i].tag);
+                plr->guild_card_tag.copy_from((PlayerGuildCardTag *)&records[i].tag);
                 plr->reset_motion_fields();
                 lobby_debug_printf_stub(lobby_debug_my_player_format, self_id);
                 lobby_debug_printf_stub(lobby_list_savedata_format, sizeof(records->char_data));
@@ -2248,8 +2248,8 @@ void construct_lobby_players(LobbyPlayerEntry *records, s32 count, int self_id, 
     for (j = 0; j < count; j++) {
         if (self_id != records[j].client_id) {
             if (get_player_by_client_id(records[j].client_id) == NULL) {
-                plr = create_player_object(records[j].client_id, 4, reinterpret_cast<TPlyCharData *>(records[j].char_data));
-                plr->guild_card_tag.copy_from((PlayerGuildCardTag *)records[j].tag);
+                plr = create_player_object(records[j].client_id, 4, &records[j].char_data);
+                plr->guild_card_tag.copy_from((PlayerGuildCardTag *)&records[j].tag);
                 plr->reset_motion_fields();
                 lobby_debug_printf_stub(lobby_debug_create_player_format, records[j].client_id);
             } else {
