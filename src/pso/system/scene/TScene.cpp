@@ -54,7 +54,6 @@
 #include "pso/system/FileExtension.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-
 const char *current_floor_name = "SCENE";
 s32 area_total = 10;
 SceneNameIndex scene_format_dispatch_tables[] = {
@@ -112,327 +111,6 @@ void *floor_bin_buffer;
 s32 floor_bin_file_size;
 void *material_info_buffer;
 s32 scene_file_buffer_size;
-
-s32 player_auxiliary_surfaces_enabled() {
-    SurfaceAreaTable table = player_auxiliary_surface_flag_table;
-    return table.enabled[get_current_floor_area()];
-}
-
-NJS_OBJECT *resolve_indirect_object_record(void *, SceneMaterialAnimated *record) {
-    if (record->flags & 0x200) {
-        return record->indirect->node;
-    }
-    return record->node;
-}
-
-NJS_OBJECT *resolve_indirect_node_record(void *, SceneMaterialStatic *record) {
-    if (record->flags & 0x200) {
-        return record->indirect->node;
-    }
-    return record->node;
-}
-
-void TScene::set_instance(void (*callback)(void)) { render_callback = callback; }
-
-void TScene::set_active_scene(void (*callback)(s32 flags)) { active_scene_callback = callback; }
-
-void TScene::set_id(void (*callback)(Vec *pos, Angle3 *angles, u32 flags)) {
-    map_section_render_callback = callback;
-}
-
-s32 TContainerAncient01::is_global_state_in_table() {
-    GroupSelectionAreaList t = group_selection_area_id_table;
-    s32 area = get_current_floor_area();
-    s32 i;
-    for (i = 0; t.areas[i] != -1;) {
-        if (area == t.areas[i++]) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-s32 is_warp_excluded_area(s32 area) {
-    s32 i = 0;
-    while (boss_area_id_table[i] != -1) {
-        if (area == boss_area_id_table[i++]) return 1;
-    }
-    return 0;
-}
-
-s32 is_boss_area() {
-    s32 area = get_current_floor_area();
-    s32 i = 0;
-    while (boss_area_id_table[i] != -1) {
-        if (area == boss_area_id_table[i++]) return 1;
-    }
-    return 0;
-}
-
-void set_current_floor_area(s32 floor) {
-    FloorMapSelection selection;
-    current_floor_index = floor;
-    if (get_floor_map_selection(floor, &selection) == 1) {
-        current_floor_area_type = (floor_area)selection.area;
-    }
-}
-
-floor_area get_current_floor_area() {
-    return current_floor_area_type;
-}
-
-s32 is_item_area_enabled(s32 area) {
-    s32 i = 0;
-    while (item_disabled_area_table[i] != -1) {
-        if (area == item_disabled_area_table[i++]) return 0;
-    }
-    return 1;
-}
-
-s32 is_current_area_item_enabled() {
-    return is_item_area_enabled(get_current_floor_area());
-}
-
-s32 find_section_at_position(Vec *pos) {
-    SceneMaterialSection *r;
-    s32 best = -1;
-    s32 i;
-    f32 bestd;
-    if (scene_material_root == NULL) {
-        return -1;
-    }
-    bestd = 1000000000.0f;
-    r = scene_material_root->sections;
-    for (i = 0; i < scene_material_root->count; i++, r++) {
-        if (r->id >= 0) {
-            f32 d = xyz_distance_squared(pos, &r->position);
-            if (!(d > r->radius * r->radius) && d < bestd) {
-                bestd = d;
-                best = r->id;
-            }
-        }
-    }
-    return best;
-}
-
-s32 TScene::find_player_section(u16 client_id) {
-    TObjPlayer *player;
-
-    player = get_player_by_client_id(client_id);
-    if (player != NULL) {
-        return find_section_at_position(&player->position);
-    }
-    return -1;
-}
-
-SceneMaterialSection *find_scene_room_by_id(s32 id) {
-    s32 i;
-    s16 count = scene_material_root->count;
-    for (i = 0; i < count; i++) {
-        if (scene_material_root->sections[i].id == id) {
-            return &scene_material_root->sections[i];
-        }
-    }
-    return NULL;
-}
-
-void TScene::tick_material_fmt2() {
-    SceneMaterialSection *room;
-    s32 section;
-    SceneMaterialStatic *object;
-    s32 i;
-    SceneMaterialAnimated *anim;
-    NJS_OBJECT *node;
-    SceneMaterialUv *uv;
-    if (texture_animation_buffer == NULL || scene_material_root == NULL) {
-        return;
-    }
-    room = scene_material_root->sections;
-    for (section = 0; section < scene_material_root->count; section++, room++) {
-        SceneMaterialStatic *o2;
-        s32 k;
-        o2 = room->objects;
-        for (k = 0; k < room->count; k++, o2++) {
-            o2->flags &= ~0x20000;
-        }
-        {
-            SceneMaterialAnimated *a2;
-            s32 k2;
-            a2 = room->animated;
-            for (k2 = 0; k2 < room->animatedCount; k2++, a2++) {
-                a2->flags &= ~0x20000;
-            }
-        }
-    }
-    room = scene_material_root->sections;
-    for (section = 0; section < scene_material_root->count; section++, room++) {
-        object = room->objects;
-        for (i = 0; i < room->count; i++, object++) {
-            if (object->flags & 0x20000) {
-                continue;
-            }
-            if (object->flags & 0x04000000) {
-                continue;
-            }
-            node = resolve_indirect_node_record(this, object);
-            if (object->flags & 0x20) {
-                uv = object->uv;
-                uv->u += uv->du;
-                uv->v += uv->dv;
-                if (fabs_float(uv->u) >= 1.0f || fabs_float(uv->v) >= 1.0f) {
-                    if (uv->buffer != NULL) {
-                        uv->buffer->offset_position((s32)((s32)uv->u), (s32)((s32)uv->v));
-                    }
-                    uv->u -= (f32)(s32)uv->u;
-                    uv->v -= (f32)(s32)uv->v;
-                }
-            }
-            if (object->flags & 0x40) {
-                object->cycle->timer--;
-                if (object->cycle->timer < 0) {
-                    object->cycle->index++;
-                    load_texture_sequence_frame(this, object->cycle);
-                    set_ginja_model_texture_slot(node->ginja_model, object->cycle->texture);
-                    if (object->flags & 0x20) {
-                        object->uv->texture = object->cycle->texture;
-                    }
-                }
-            }
-            object->flags |= 0x20000;
-        }
-        anim = room->animated;
-        for (i = 0; i < room->animatedCount; i++, anim++) {
-            if (anim->flags & 0x20000) {
-                continue;
-            }
-            if (anim->flags & 0x04000000) {
-                continue;
-            }
-            node = resolve_indirect_object_record(this, anim);
-            if (anim->flags & 0x20) {
-                uv = anim->uv;
-                uv->u += uv->du;
-                uv->v += uv->dv;
-                if (uv->u >= 1.0f || uv->v >= 1.0f) {
-                    if (uv->buffer != NULL) {
-                        uv->buffer->offset_position((s32)((s32)uv->u), (s32)((s32)uv->v));
-                    }
-                    uv->u -= (f32)(s32)uv->u;
-                    uv->v -= (f32)(s32)uv->v;
-                }
-            }
-            if (anim->flags & 0x40) {
-                anim->cycle->timer--;
-                if (anim->cycle->timer < 0) {
-                    anim->cycle->index++;
-                    load_texture_sequence_frame(this, anim->cycle);
-                    set_ginja_model_texture_slot(node->ginja_model, anim->cycle->texture);
-                }
-            }
-            anim->flags |= 0x20000;
-        }
-    }
-    PPCSync();
-}
-
-void TScene::tick_material_fmt1() {
-    SceneMaterialSection *room;
-    s32 section;
-    SceneMaterialStatic *object;
-    s32 i;
-    SceneMaterialAnimated *anim;
-    NJS_OBJECT *node;
-    SceneMaterialUv *uv;
-    if (texture_animation_buffer == NULL || scene_material_root == NULL) {
-        return;
-    }
-    room = scene_material_root->sections;
-    for (section = 0; section < scene_material_root->count; section++, room++) {
-        SceneMaterialStatic *o2;
-        s32 k;
-        o2 = room->objects;
-        for (k = 0; k < room->count; k++, o2++) {
-            o2->flags &= ~0x20000;
-        }
-        {
-            SceneMaterialAnimated *a2;
-            s32 k2;
-            a2 = room->animated;
-            for (k2 = 0; k2 < room->animatedCount; k2++, a2++) {
-                a2->flags &= ~0x20000;
-            }
-        }
-    }
-    room = scene_material_root->sections;
-    for (section = 0; section < scene_material_root->count; section++, room++) {
-        object = room->objects;
-        for (i = 0; i < room->count; i++, object++) {
-            if (object->flags & 0x20000) {
-                continue;
-            }
-            if (object->flags & 0x04000000) {
-                continue;
-            }
-            node = resolve_indirect_node_record(this, object);
-            if (object->flags & 0x20) {
-                uv = object->uv;
-                uv->u += uv->du;
-                uv->v += uv->dv;
-                if (fabs_float(uv->u) >= 1.0f || fabs_float(uv->v) >= 1.0f) {
-                    GinjaModel *model = node->ginja_model;
-                    scroll_ginja_mesh_uvs(model, (s32)uv->u, (s32)uv->v, uv->texture, 1);
-                    uv->u -= (f32)(s32)uv->u;
-                    uv->v -= (f32)(s32)uv->v;
-                }
-            }
-            if (object->flags & 0x40) {
-                object->cycle->timer--;
-                if (object->cycle->timer < 0) {
-                    object->cycle->index++;
-                    load_texture_sequence_frame(this, object->cycle);
-                    set_ginja_model_texture_slot(node->ginja_model, object->cycle->texture);
-                    if (object->flags & 0x20) {
-                        object->uv->texture = object->cycle->texture;
-                    }
-                }
-            }
-            object->flags |= 0x20000;
-        }
-        anim = room->animated;
-        for (i = 0; i < room->animatedCount; i++, anim++) {
-            if (anim->flags & 0x20000) {
-                continue;
-            }
-            if (anim->flags & 0x04000000) {
-                continue;
-            }
-            node = resolve_indirect_object_record(this, anim);
-            if (anim->flags & 0x20) {
-                uv = anim->uv;
-                uv->u += uv->du;
-                uv->v += uv->dv;
-                if (uv->u >= 1.0f || uv->v >= 1.0f) {
-                    GinjaModel *model = node->ginja_model;
-                    scroll_ginja_mesh_uvs(model, (s32)uv->u, (s32)uv->v, uv->texture, 1);
-                    uv->u -= (f32)(s32)uv->u;
-                    uv->v -= (f32)(s32)uv->v;
-                }
-            }
-            if (anim->flags & 0x40) {
-                anim->cycle->timer--;
-                if (anim->cycle->timer < 0) {
-                    anim->cycle->index++;
-                    load_texture_sequence_frame(this, anim->cycle);
-                    set_ginja_model_texture_slot(node->ginja_model, anim->cycle->texture);
-                }
-            }
-            anim->flags |= 0x20000;
-        }
-    }
-    PPCSync();
-}
-
-#pragma defer_codegen on
 
 void TScene::load_current_floor() {
     FloorSceneFiles *tbl;
@@ -1134,6 +812,7 @@ void TScene::reset_root_flags() {
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 void TScene::render() {
     static void (TScene::*tbl[4])() = {
         &TScene::cull_sections_within_map_radius, &TScene::cull_sections, &TScene::update_room_visibility_from_camera, &TScene::update_records_in_range,
@@ -1176,6 +855,7 @@ s32 TScene::get_cull_mode() {
     }
     return 0;
 }
+
 void TScene::render_map_sections() {
     SceneMaterialSection *sec;
     s32 i;
@@ -1228,6 +908,7 @@ void TScene::render_map_sections() {
         end_ginja_model_draw();
     }
 }
+
 void TScene::render_static_map_section(SceneMaterialSection *scene_material_section, s32 flagged_only) {
     SceneMaterialStatic *e;
     s32 i;
@@ -1340,6 +1021,7 @@ void TScene::render_static_map_section(SceneMaterialSection *scene_material_sect
         }
     }
 }
+
 void TScene::render_animated_map_section(SceneMaterialSection *scene_material_section, s32 flagged_only) {
   TEffIndirect *texture;
   SceneMaterialAnimated *e;
@@ -1733,6 +1415,7 @@ void TScene::cull_sections() {
 #pragma push
 #pragma opt_propagation off
 #pragma opt_lifetimes off
+
 void TScene::update_room_visibility_from_camera() {
     Vec dir;
     Vec fwd;
@@ -1858,6 +1541,7 @@ void TScene::update_room_object_visibility(SceneMaterialSection *room) {
         }
     }
 }
+
 BOOL TScene::is_in_view_depth(Vec *pos, f32 depth, f32) {
     Vec view;
     matrix_mult_vec(NULL, pos, &view);
@@ -1869,6 +1553,7 @@ BOOL TScene::is_in_view_depth(Vec *pos, f32 depth, f32) {
     }
     return TRUE;
 }
+
 s32 TScene::is_node_visible(NJS_OBJECT *node, f32 depth, f32 near_depth) {
     if (node->model != NULL && camera_ctrl_instance != NULL) {
         Vec *pos = (Vec *)node->pos;
@@ -1896,6 +1581,7 @@ s32 TScene::is_within_view_edge(Vec *pos, Vec *dir, Vec *edge, f32 radius) {
     line.direction.z = edge->z;
     return project_point_onto_line(pos, &line, &closest) <= radius;
 }
+
 void TScene::advance_scene_object_animations() {
     SceneMaterialSection *g;
     s32 i;
@@ -1935,4 +1621,321 @@ void TScene::dispatch_material_animation() {
     (this->*fns[scene_format_index])();
 }
 
-#pragma defer_codegen off
+void TScene::tick_material_fmt1() {
+    SceneMaterialSection *room;
+    s32 section;
+    SceneMaterialStatic *object;
+    s32 i;
+    SceneMaterialAnimated *anim;
+    NJS_OBJECT *node;
+    SceneMaterialUv *uv;
+    if (texture_animation_buffer == NULL || scene_material_root == NULL) {
+        return;
+    }
+    room = scene_material_root->sections;
+    for (section = 0; section < scene_material_root->count; section++, room++) {
+        SceneMaterialStatic *o2;
+        s32 k;
+        o2 = room->objects;
+        for (k = 0; k < room->count; k++, o2++) {
+            o2->flags &= ~0x20000;
+        }
+        {
+            SceneMaterialAnimated *a2;
+            s32 k2;
+            a2 = room->animated;
+            for (k2 = 0; k2 < room->animatedCount; k2++, a2++) {
+                a2->flags &= ~0x20000;
+            }
+        }
+    }
+    room = scene_material_root->sections;
+    for (section = 0; section < scene_material_root->count; section++, room++) {
+        object = room->objects;
+        for (i = 0; i < room->count; i++, object++) {
+            if (object->flags & 0x20000) {
+                continue;
+            }
+            if (object->flags & 0x04000000) {
+                continue;
+            }
+            node = resolve_indirect_node_record(this, object);
+            if (object->flags & 0x20) {
+                uv = object->uv;
+                uv->u += uv->du;
+                uv->v += uv->dv;
+                if (fabs_float(uv->u) >= 1.0f || fabs_float(uv->v) >= 1.0f) {
+                    GinjaModel *model = node->ginja_model;
+                    scroll_ginja_mesh_uvs(model, (s32)uv->u, (s32)uv->v, uv->texture, 1);
+                    uv->u -= (f32)(s32)uv->u;
+                    uv->v -= (f32)(s32)uv->v;
+                }
+            }
+            if (object->flags & 0x40) {
+                object->cycle->timer--;
+                if (object->cycle->timer < 0) {
+                    object->cycle->index++;
+                    load_texture_sequence_frame(this, object->cycle);
+                    set_ginja_model_texture_slot(node->ginja_model, object->cycle->texture);
+                    if (object->flags & 0x20) {
+                        object->uv->texture = object->cycle->texture;
+                    }
+                }
+            }
+            object->flags |= 0x20000;
+        }
+        anim = room->animated;
+        for (i = 0; i < room->animatedCount; i++, anim++) {
+            if (anim->flags & 0x20000) {
+                continue;
+            }
+            if (anim->flags & 0x04000000) {
+                continue;
+            }
+            node = resolve_indirect_object_record(this, anim);
+            if (anim->flags & 0x20) {
+                uv = anim->uv;
+                uv->u += uv->du;
+                uv->v += uv->dv;
+                if (uv->u >= 1.0f || uv->v >= 1.0f) {
+                    GinjaModel *model = node->ginja_model;
+                    scroll_ginja_mesh_uvs(model, (s32)uv->u, (s32)uv->v, uv->texture, 1);
+                    uv->u -= (f32)(s32)uv->u;
+                    uv->v -= (f32)(s32)uv->v;
+                }
+            }
+            if (anim->flags & 0x40) {
+                anim->cycle->timer--;
+                if (anim->cycle->timer < 0) {
+                    anim->cycle->index++;
+                    load_texture_sequence_frame(this, anim->cycle);
+                    set_ginja_model_texture_slot(node->ginja_model, anim->cycle->texture);
+                }
+            }
+            anim->flags |= 0x20000;
+        }
+    }
+    PPCSync();
+}
+
+void TScene::tick_material_fmt2() {
+    SceneMaterialSection *room;
+    s32 section;
+    SceneMaterialStatic *object;
+    s32 i;
+    SceneMaterialAnimated *anim;
+    NJS_OBJECT *node;
+    SceneMaterialUv *uv;
+    if (texture_animation_buffer == NULL || scene_material_root == NULL) {
+        return;
+    }
+    room = scene_material_root->sections;
+    for (section = 0; section < scene_material_root->count; section++, room++) {
+        SceneMaterialStatic *o2;
+        s32 k;
+        o2 = room->objects;
+        for (k = 0; k < room->count; k++, o2++) {
+            o2->flags &= ~0x20000;
+        }
+        {
+            SceneMaterialAnimated *a2;
+            s32 k2;
+            a2 = room->animated;
+            for (k2 = 0; k2 < room->animatedCount; k2++, a2++) {
+                a2->flags &= ~0x20000;
+            }
+        }
+    }
+    room = scene_material_root->sections;
+    for (section = 0; section < scene_material_root->count; section++, room++) {
+        object = room->objects;
+        for (i = 0; i < room->count; i++, object++) {
+            if (object->flags & 0x20000) {
+                continue;
+            }
+            if (object->flags & 0x04000000) {
+                continue;
+            }
+            node = resolve_indirect_node_record(this, object);
+            if (object->flags & 0x20) {
+                uv = object->uv;
+                uv->u += uv->du;
+                uv->v += uv->dv;
+                if (fabs_float(uv->u) >= 1.0f || fabs_float(uv->v) >= 1.0f) {
+                    if (uv->buffer != NULL) {
+                        uv->buffer->offset_position((s32)((s32)uv->u), (s32)((s32)uv->v));
+                    }
+                    uv->u -= (f32)(s32)uv->u;
+                    uv->v -= (f32)(s32)uv->v;
+                }
+            }
+            if (object->flags & 0x40) {
+                object->cycle->timer--;
+                if (object->cycle->timer < 0) {
+                    object->cycle->index++;
+                    load_texture_sequence_frame(this, object->cycle);
+                    set_ginja_model_texture_slot(node->ginja_model, object->cycle->texture);
+                    if (object->flags & 0x20) {
+                        object->uv->texture = object->cycle->texture;
+                    }
+                }
+            }
+            object->flags |= 0x20000;
+        }
+        anim = room->animated;
+        for (i = 0; i < room->animatedCount; i++, anim++) {
+            if (anim->flags & 0x20000) {
+                continue;
+            }
+            if (anim->flags & 0x04000000) {
+                continue;
+            }
+            node = resolve_indirect_object_record(this, anim);
+            if (anim->flags & 0x20) {
+                uv = anim->uv;
+                uv->u += uv->du;
+                uv->v += uv->dv;
+                if (uv->u >= 1.0f || uv->v >= 1.0f) {
+                    if (uv->buffer != NULL) {
+                        uv->buffer->offset_position((s32)((s32)uv->u), (s32)((s32)uv->v));
+                    }
+                    uv->u -= (f32)(s32)uv->u;
+                    uv->v -= (f32)(s32)uv->v;
+                }
+            }
+            if (anim->flags & 0x40) {
+                anim->cycle->timer--;
+                if (anim->cycle->timer < 0) {
+                    anim->cycle->index++;
+                    load_texture_sequence_frame(this, anim->cycle);
+                    set_ginja_model_texture_slot(node->ginja_model, anim->cycle->texture);
+                }
+            }
+            anim->flags |= 0x20000;
+        }
+    }
+    PPCSync();
+}
+
+SceneMaterialSection *find_scene_room_by_id(s32 id) {
+    s32 i;
+    s16 count = scene_material_root->count;
+    for (i = 0; i < count; i++) {
+        if (scene_material_root->sections[i].id == id) {
+            return &scene_material_root->sections[i];
+        }
+    }
+    return NULL;
+}
+
+s32 TScene::find_player_section(u16 client_id) {
+    TObjPlayer *player;
+
+    player = get_player_by_client_id(client_id);
+    if (player != NULL) {
+        return find_section_at_position(&player->position);
+    }
+    return -1;
+}
+
+s32 find_section_at_position(Vec *pos) {
+    SceneMaterialSection *r;
+    s32 best = -1;
+    s32 i;
+    f32 bestd;
+    if (scene_material_root == NULL) {
+        return -1;
+    }
+    bestd = 1000000000.0f;
+    r = scene_material_root->sections;
+    for (i = 0; i < scene_material_root->count; i++, r++) {
+        if (r->id >= 0) {
+            f32 d = xyz_distance_squared(pos, &r->position);
+            if (!(d > r->radius * r->radius) && d < bestd) {
+                bestd = d;
+                best = r->id;
+            }
+        }
+    }
+    return best;
+}
+
+s32 is_current_area_item_enabled() {
+    return is_item_area_enabled(get_current_floor_area());
+}
+
+s32 is_item_area_enabled(s32 area) {
+    s32 i = 0;
+    while (item_disabled_area_table[i] != -1) {
+        if (area == item_disabled_area_table[i++]) return 0;
+    }
+    return 1;
+}
+
+floor_area get_current_floor_area() {
+    return current_floor_area_type;
+}
+
+void set_current_floor_area(s32 floor) {
+    FloorMapSelection selection;
+    current_floor_index = floor;
+    if (get_floor_map_selection(floor, &selection) == 1) {
+        current_floor_area_type = (floor_area)selection.area;
+    }
+}
+
+s32 is_boss_area() {
+    s32 area = get_current_floor_area();
+    s32 i = 0;
+    while (boss_area_id_table[i] != -1) {
+        if (area == boss_area_id_table[i++]) return 1;
+    }
+    return 0;
+}
+
+s32 is_warp_excluded_area(s32 area) {
+    s32 i = 0;
+    while (boss_area_id_table[i] != -1) {
+        if (area == boss_area_id_table[i++]) return 1;
+    }
+    return 0;
+}
+
+s32 TContainerAncient01::is_global_state_in_table() {
+    GroupSelectionAreaList t = group_selection_area_id_table;
+    s32 area = get_current_floor_area();
+    s32 i;
+    for (i = 0; t.areas[i] != -1;) {
+        if (area == t.areas[i++]) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void TScene::set_id(void (*callback)(Vec *pos, Angle3 *angles, u32 flags)) {
+    map_section_render_callback = callback;
+}
+
+void TScene::set_active_scene(void (*callback)(s32 flags)) { active_scene_callback = callback; }
+
+void TScene::set_instance(void (*callback)(void)) { render_callback = callback; }
+
+NJS_OBJECT *resolve_indirect_node_record(void *, SceneMaterialStatic *record) {
+    if (record->flags & 0x200) {
+        return record->indirect->node;
+    }
+    return record->node;
+}
+
+NJS_OBJECT *resolve_indirect_object_record(void *, SceneMaterialAnimated *record) {
+    if (record->flags & 0x200) {
+        return record->indirect->node;
+    }
+    return record->node;
+}
+
+s32 player_auxiliary_surfaces_enabled() {
+    SurfaceAreaTable table = player_auxiliary_surface_flag_table;
+    return table.enabled[get_current_floor_area()];
+}

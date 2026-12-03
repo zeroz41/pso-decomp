@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #define RENDER_UTIL_CPP
 #include "pso/render/render_util.h"
 #include <dolphin/gx.h>

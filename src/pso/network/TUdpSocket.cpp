@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include <avetcp/NetworkRuntime.h>
 #include <avetcp/UdpRuntime.h>
 #include <avetcp/NetApi.h>

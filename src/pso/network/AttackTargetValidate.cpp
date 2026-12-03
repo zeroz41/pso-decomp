@@ -3,6 +3,7 @@
 #include "pso/network/protocol/subcommand_validation.h"
 #include "pso/network/protocol/subcommand_validation_player.h"
 #include "pso/player/CapturedTargetList.h"
+
 s32 validate_attack_target_list(CapturedTargetList *list) {
     s32 i;
     if (!validate_attack_target_count(&list->count)) {

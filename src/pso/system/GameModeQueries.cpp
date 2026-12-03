@@ -10,38 +10,6 @@
 #include "pso/boss/darkfalz/TBoss4ZakoDrawCreate.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-
-
-s32 is_ult_map() {
-    if (((s32) game_difficulty_selection == 3) && (get_episode() == EPISODE_1)) {
-        return 1;
-    }
-    if (get_ult_map_flag()) {
-        return 1;
-    }
-    return 0;
-}
-
-s32 get_active_view_count() {
-    if (is_split_screen_active() == 1) {
-        return TCameraCtrl::get_view_count();
-    }
-    return 1;
-}
-
-s32 is_game_quest_active() {
-    if ((get_game_play_mode() == 2) && (is_quest_active() == 1)) {
-        return 1;
-    }
-    return 0;
-}
-
-s32 is_challenge_quest_active(void) {
-    if ((get_game_play_mode() == 1) && (is_quest_active() == 1)) {
-        return 1;
-    }
-    return 0;
-}
 s32 get_game_play_mode(void) {
     s32 n;
     s32 r;
@@ -59,3 +27,33 @@ s32 get_game_play_mode(void) {
     return r;
 }
 
+s32 is_challenge_quest_active(void) {
+    if ((get_game_play_mode() == 1) && (is_quest_active() == 1)) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 is_game_quest_active() {
+    if ((get_game_play_mode() == 2) && (is_quest_active() == 1)) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 get_active_view_count() {
+    if (is_split_screen_active() == 1) {
+        return TCameraCtrl::get_view_count();
+    }
+    return 1;
+}
+
+s32 is_ult_map() {
+    if (((s32) game_difficulty_selection == 3) && (get_episode() == EPISODE_1)) {
+        return 1;
+    }
+    if (get_ult_map_flag()) {
+        return 1;
+    }
+    return 0;
+}

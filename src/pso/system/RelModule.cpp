@@ -67,27 +67,8 @@ void (*mwPlyGetInputSj_hook)();
 void (*mwPlyGetSfdHn_hook)();
 #pragma pop
 
-
-RelModuleBuffer *destroy_rel_module(RelModuleBuffer *module, s16 should_delete) {
-    if (module != NULL) {
-        OSModuleHeader *image = get_rel_module_image(module);
-        if (image != NULL) {
-            ((void (*)(void))(uaddr)image->epilog)();
-        }
-        if (module->image != NULL) {
-            OSUnlink(&module->image->info);
-            xfree(module->image);
-            module->image = NULL;
-        }
-        if (module->bss != NULL) {
-            xfree(module->bss);
-            module->bss = NULL;
-        }
-        if (should_delete > 0) {
-            ::operator delete(module);
-        }
-    }
-    return module;
+OSModuleHeader *get_rel_module_image(RelModuleBuffer *module) {
+    return module->image;
 }
 
 RelModuleBuffer *load_rel_module(RelModuleBuffer *module, const char *filename) {
@@ -116,6 +97,24 @@ RelModuleBuffer *load_rel_module(RelModuleBuffer *module, const char *filename) 
     return module;
 }
 
-OSModuleHeader *get_rel_module_image(RelModuleBuffer *module) {
-    return module->image;
+RelModuleBuffer *destroy_rel_module(RelModuleBuffer *module, s16 should_delete) {
+    if (module != NULL) {
+        OSModuleHeader *image = get_rel_module_image(module);
+        if (image != NULL) {
+            ((void (*)(void))(uaddr)image->epilog)();
+        }
+        if (module->image != NULL) {
+            OSUnlink(&module->image->info);
+            xfree(module->image);
+            module->image = NULL;
+        }
+        if (module->bss != NULL) {
+            xfree(module->bss);
+            module->bss = NULL;
+        }
+        if (should_delete > 0) {
+            ::operator delete(module);
+        }
+    }
+    return module;
 }

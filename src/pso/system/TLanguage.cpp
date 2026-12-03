@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include <ginja/GinjaTextureHeader.h>
 #include "types.h"

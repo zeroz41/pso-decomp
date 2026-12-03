@@ -5,12 +5,6 @@
 
 s32 info_board_state_flags;
 TRecvInfoBoard *information_board_response_buffer;
-void TLobby::init_once(TRecvInfoBoard *info_board) {
-    if (!(info_board_state_flags & 2) && (information_board_response_buffer != NULL)) {
-        info_board_state_flags |= 2;
-        *information_board_response_buffer = *info_board;
-    }
-}
 
 TRecvInfoBoard *get_info_board_ptr() {
     TRecvInfoBoard *p;
@@ -22,4 +16,11 @@ TRecvInfoBoard *get_info_board_ptr() {
         return p;
     }
     return NULL;
+}
+
+void TLobby::init_once(TRecvInfoBoard *info_board) {
+    if (!(info_board_state_flags & 2) && (information_board_response_buffer != NULL)) {
+        info_board_state_flags |= 2;
+        *information_board_response_buffer = *info_board;
+    }
 }

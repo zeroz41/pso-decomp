@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/network/protocol/choice_search.h"
 #include "pso/network/protocol/packet_classes.h"

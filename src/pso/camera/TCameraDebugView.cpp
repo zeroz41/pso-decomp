@@ -13,11 +13,25 @@
 
 static const Vec default_target_position = {0.0f, 0.0f, 0.0f};
 
-TCameraController *TCameraDebugView::create() {
-    return new TCameraDebugView();
+Vec TCameraDebugView::get_demo_camera_position() {
+    Vec def = default_target_position;
+    CameraParams *camera = demo_camera_params_table[demo_camera_index];
+    if (camera != 0) {
+        return camera->position;
+    }
+    return def;
 }
 
+TCameraDebugView::TCameraDebugView() {
+    distance = 20.0f;
+    flags = 0;
+}
+
+TCameraDebugView::~TCameraDebugView() {}
+
+#pragma push
 #pragma fp_contract on
+
 void TCameraDebugView::run_task() {
     Vec focus = {0.0f, 0.0f, 0.0f};
     ControllerInputContext *pad = &controller_input_state.controllers[2];
@@ -64,20 +78,8 @@ void TCameraDebugView::run_task() {
     position.y = __fnmsubs(distance, sin_table_lookup(pitch), target.y);
     position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
-#pragma fp_contract reset
+#pragma pop
 
-TCameraDebugView::~TCameraDebugView() {}
-
-TCameraDebugView::TCameraDebugView() {
-    distance = 20.0f;
-    flags = 0;
-}
-
-Vec TCameraDebugView::get_demo_camera_position() {
-    Vec def = default_target_position;
-    CameraParams *camera = demo_camera_params_table[demo_camera_index];
-    if (camera != 0) {
-        return camera->position;
-    }
-    return def;
+TCameraController *TCameraDebugView::create() {
+    return new TCameraDebugView();
 }

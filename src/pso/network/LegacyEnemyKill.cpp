@@ -16,30 +16,16 @@ static f32 unused_param_4;
 
 static s32 legacy_enemy_kill_received[128];
 
-void restore_cameras_if_overridden() {
-    if (camera_override_active != 0) {
-        restore_player_cameras();
+void bswap_client_id_header(G_ClientIDHeader *header) { header->bswap(); }
+
+void clear_legacy_enemy_kill_flags() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(legacy_enemy_kill_received); i++) {
+        legacy_enemy_kill_received[i] = 0;
     }
 }
 
-// dead-stripped: only its literals survive. This unit's .sdata2 pool holds 0.0f, 50.0f, 15.0f in
-// that order, but init_override_params, the only live user, loads 50.0f first: a stripped function
-// before it made 0.0f. Minimal body after init_override_params' store; name inferred.
-static void clear_override_param_1() {
-    unused_param_1 = 0.0f;
-}
-
-void init_override_params() {
-    unused_param_0 = 50.0f;
-    unused_param_2 = 0;
-    unused_param_3 = 0;
-    unused_param_1 = 0.0f;
-    unused_param_4 = 15.0f;
-}
-
-void reset_camera_override() {
-    camera_override_active = 0;
-    init_override_params();
+void release_legacy_enemy_kill_flags() {
 }
 
 void handle_6x09_legacy_kill_enemy(G_LegacyKillEnemy_6x09 *cmd) {
@@ -54,14 +40,28 @@ void handle_6x09_legacy_kill_enemy(G_LegacyKillEnemy_6x09 *cmd) {
     }
 }
 
-void release_legacy_enemy_kill_flags() {
+void reset_camera_override() {
+    camera_override_active = 0;
+    init_override_params();
 }
 
-void clear_legacy_enemy_kill_flags() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(legacy_enemy_kill_received); i++) {
-        legacy_enemy_kill_received[i] = 0;
+void init_override_params() {
+    unused_param_0 = 50.0f;
+    unused_param_2 = 0;
+    unused_param_3 = 0;
+    unused_param_1 = 0.0f;
+    unused_param_4 = 15.0f;
+}
+
+// dead-stripped: only its literals survive. This unit's .sdata2 pool holds 0.0f, 50.0f, 15.0f in
+// that order, but init_override_params, the only live user, loads 50.0f first: a stripped function
+// before it made 0.0f. Minimal body after init_override_params' store; name inferred.
+static void clear_override_param_1() {
+    unused_param_1 = 0.0f;
+}
+
+void restore_cameras_if_overridden() {
+    if (camera_override_active != 0) {
+        restore_player_cameras();
     }
 }
-
-void bswap_client_id_header(G_ClientIDHeader *header) { header->bswap(); }

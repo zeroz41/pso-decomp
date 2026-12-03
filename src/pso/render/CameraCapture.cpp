@@ -1,6 +1,4 @@
 #include <ginja/GinjaTextureInput.h>
-#pragma defer_codegen on
-
 
 #include "types.h"
 #include <ginja/gjSystem.h>
@@ -98,7 +96,6 @@ NJS_TEXNAME shadow_map_texture_entry = {NULL, 0, NULL};
 NJS_TEXLIST shadow_map_texture_list = {&shadow_map_texture_entry, 1};
 // Where the shadow-map pass looks from: 102.4 units ahead of the camera, at its height.
 Vec shadow_light_position = {0.0f, 0.0f, 0.0f};
-
 
 #include "pso/system/task/TMainTask.h"
 #include "pso/camera/TLiveCameraView.h"
@@ -507,7 +504,6 @@ f32 calc_camera_vertical_fov() {
 #pragma push
 #pragma opt_common_subs off
 
-
 void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
     GC_Mtx mtx;
     f32 top;
@@ -535,6 +531,7 @@ void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
     }
 }
 #pragma pop
+
 void TScene::apply_single_screen_state() {
     if (!is_split_screen() && is_shadow_pass_active()) {
         model_render_flags &= ~0x80000;
@@ -624,7 +621,6 @@ void reset_particle_tev() {
     }
 }
 
-
 TCameraCapturePass::TCameraCapturePass(TObject *parent, s32 flags) : TObject(parent) {
     this->flags = flags;
 }
@@ -696,6 +692,7 @@ TLiveCameraView::~TLiveCameraView() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TLiveCameraView::render_shadows() {
     if (!is_split_screen()) {
         TCameraCtrl::restore_full_screen_view();
@@ -835,6 +832,7 @@ void TLiveCameraView::disable() { flags |= 4; }
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+
 void draw_capture_caption_bar() {
     QuadSpriteRect rect;
     f32 y;

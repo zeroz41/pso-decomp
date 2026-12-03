@@ -31,8 +31,6 @@
 #include "pso/system/FileExtension.h"
 #include "ArrayCount.h"
 
-
-
 s32 lbl_805D3710 = -140;
 s32 area_music_fade_frame_count = 60;
 f32 music_fade_full_scale = 200.0f;
@@ -71,63 +69,8 @@ s32 bgm_stream_active;
 s16 music_current_slot;
 
 extern char music_slot_entries[2][32];
-u8 *get_current_slot_entry() {
-    if (music_state == 1) {
-        return (u8 *)music_slot_entries[music_fade_slot_index];
-    }
-    return (u8 *)lobby_current_slot_entry;
-}
-
-void set_and_notify_default() { set_and_notify(0); }
-void send_neg30() { set_and_notify(-30); }
-
-void set_cue_stream_gain(s32 gain) {
-    s32 value;
-    value = gain;
-    if (value <= -320) {
-        value = -999;
-    }
-    if (adxt_players[2] != NULL) {
-        adxt_set_output_vol(adxt_players[2], value);
-    }
-}
-
-void set_music_streams_volume(s32 total) {
-    s32 value;
-    value = total;
-    if (value <= -320) {
-        value = -999;
-    }
-    if (bgm_stream_active == 0) {
-        adxt_set_output_vol(adxt_players[0], value);
-    }
-    adxt_set_output_vol(adxt_players[1], value);
-}
-void release_bgm_resource() {
-    if (bgm_stream_active != 0) {
-        stop_audio_stream(adxt_players[1]);
-        bgm_stream_active = 0;
-        init_layout_positions();
-    }
-}
 void *bgm_stream_buffers[32];
 extern const char *bgm_stream_files[];
-
-void start_bgm_stream(s32 index) {
-    if (index < 0 || index >= 4) {
-        return;
-    }
-    if (bgm_stream_active == 0) {
-        void *buf;
-        TLoadCtrl::step();
-        /* the original marks the stream busy while evaluating the call's arguments */
-        read_disc_file_sectors(bgm_stream_files[index],
-                               (bgm_stream_active = 1, buf = bgm_stream_buffers[0]));
-        ADXT_StartMemIdx(adxt_players[1], (u8 *)buf, 0);
-        adxt_set_output_vol(adxt_players[1], get_music_base_gain());
-        adxt_pause(adxt_players[1], 0);
-    }
-}
 
 __declspec(section ".data") s32 music_slot_cues[2];
 __declspec(section ".data") s32 music_slot_progress[2];
@@ -137,148 +80,6 @@ __declspec(section ".data") char music_slot_entries[2][32];
 u8 music_afs_work_buffer[536];
 
 extern TLoadCtrlProgram *music_programs[];
-
-void init_music_sequencer(s32 program) {
-    unlock_sequencer_flag(program);
-    music_playing_slot_number = 0;
-    release_bgm_resource();
-    music_program_index = program;
-    music_program = music_programs[program];
-    music_loop_started = 0;
-    stop_audio_streams();
-    music_active = 1;
-    music_state = 1;
-    music_fade_slot_index = 0;
-    music_sequencer_fade_state = 0;
-    music_target_id = 0;
-    music_active_mode_index = 0;
-    music_slot_progress[0] = 0;
-    music_slot_progress[1] = 0;
-    music_sequencer_timer = 0;
-    if (get_video_standard() == 1) {
-        music_cue_threshold = music_program->pal;
-    } else {
-        music_cue_threshold = music_program->ntsc;
-    }
-    music_slot_cues[0] = music_program->modes[0][0].first;
-    music_slot_cues[1] = music_slot_cues[0] + 1;
-    music_sequencer_passage_index = 0;
-    music_passage_index = 1;
-    open_afs_file_wait_input(190, music_program->archive, music_afs_work_buffer, 128);
-    ADXT_EntryAfs(adxt_players[0], 190, music_slot_cues[0]);
-    ADXT_EntryAfs(adxt_players[0], 190, music_slot_cues[1]);
-    adxt_start_seamless(adxt_players[0]);
-    close_option_window();
-    strncpy(music_slot_entries[0], music_program->archive, sizeof(music_slot_entries[0]));
-    strncpy(music_slot_entries[1], music_program->archive, sizeof(music_slot_entries[1]));
-}
-void update_music_sequencer(void) {
-    UpdateMusicSequencerPassage *passage;
-    UpdateMusicSequencerPassage *next;
-    if (music_active != 1) {
-        return;
-    }
-    if (music_state != 1) {
-        return;
-    }
-    music_slot_progress[music_fade_slot_index]++;
-    if (music_sequencer_timer > 0) {
-        music_sequencer_timer--;
-    } else if (music_sequencer_fade_state == 0 && music_target_id != music_active_mode_index) {
-        music_sequencer_fade_state = 1;
-        music_sequencer_timer = 600;
-    }
-    if (music_slot_progress[music_fade_slot_index] < music_cue_threshold && get_stream_queued_count(adxt_players[0]) != 1) {
-        return;
-    }
-    passage = &music_program->modes[music_active_mode_index][music_sequencer_passage_index];
-    switch (music_sequencer_fade_state) {
-    case 0:
-        if (++music_passage_index >= passage->count) {
-            music_sequencer_passage_index = passage->next;
-            music_passage_index = 0;
-            next = &music_program->modes[music_active_mode_index][music_sequencer_passage_index];
-            if (music_loop_started) {
-                music_next_cue = next->repeat;
-            } else {
-                music_next_cue = next->first;
-                music_loop_started = 1;
-            }
-        } else {
-            music_next_cue = passage->first + music_passage_index;
-        }
-        break;
-    case 1:
-        music_sequencer_passage_index = passage->next;
-        music_passage_index = 0;
-        music_active_mode_index = 1 - music_active_mode_index;
-        music_sequencer_timer = 600;
-        if (passage->transition >= 0) {
-            music_next_cue = passage->transition;
-            music_sequencer_fade_state = 2;
-        } else {
-            music_next_cue = music_program->modes[music_target_id][music_sequencer_passage_index].first;
-            music_loop_started = 1;
-            music_sequencer_fade_state = 0;
-        }
-        break;
-    case 2:
-        if (music_loop_started) {
-            music_next_cue = passage->repeat;
-        } else {
-            music_next_cue = passage->first;
-            music_loop_started = 1;
-        }
-        music_sequencer_fade_state = 0;
-        break;
-    }
-    music_slot_cues[music_fade_slot_index] = music_next_cue;
-    music_current_slot = music_fade_slot_index;
-    ADXT_EntryAfs(adxt_players[0], 190, music_slot_cues[music_fade_slot_index]);
-    music_fade_slot_index = 1 - music_fade_slot_index;
-    music_slot_progress[music_fade_slot_index] = 0;
-    music_slot_sample_counts[music_fade_slot_index] = adxt_get_num_samples(adxt_players[music_fade_slot_index]);
-}
-
-void set_dark_falz_music_request(s32 request) {
-    if (music_program_index == 4) {
-        music_target_id = request;
-    }
-}
-
-void set_target_id(s32 target_id) {
-    if (music_program_index != 4) {
-        music_target_id = target_id;
-    }
-}
-
-void stop_cue_stream(void) {
-    if (adxt_players[2] != NULL) {
-        stop_audio_stream(adxt_players[2]);
-    }
-}
-
-void play_cue_stream_file(const char *name) {
-    if (adxt_players[2] != NULL) {
-        ADXT_StartFname(adxt_players[2], name);
-    }
-}
-void turn_on_bgm_p2(void) {
-    s32 status;
-    adxt_pause(adxt_players[music_fade_slot_index], 0);
-    adxt_pause(adxt_players[2], 0);
-    status = adxt_get_stat(adxt_players[music_fade_slot_index]);
-    if ((status == 0) || (status == 5)) {
-        music_state = 0;
-        return;
-    }
-    music_state = 1;
-}
-void turn_off_bgm_p2(void) {
-    adxt_pause(adxt_players[music_fade_slot_index], 1);
-    adxt_pause(adxt_players[2], 1);
-    music_state = 2;
-}
 
 // The four .acx streams start_bgm_stream starts by index.
 // MusyX allocation hooks; init_adx_audio_system hands a copy to sndSetHooks (name inferred from that use).
@@ -451,114 +252,19 @@ TLoadCtrlProgram *music_programs[] = {
     &forest_music, &cave_music, &machine_music, &ancient_music, &dark_music,
     &jungle_music, &seabed_music, &ruin_music, &space_music,
 };
+void adxt_error_callback_stub(s32, const char *) {  }
+void post_retrace_callback(u32 retrace_count) { run_sound_retrace(); }
+void pre_retrace_callback(u32 retrace_count) {}
 
-void TLoadCtrl::step() { stop_audio_streams(); stop_cue_stream(); }
+void *musyx_malloc_hook(u32 size) { return xmalloc(size); }
 
-void start_music_crossfade(s32 frames) {
-    if (music_active != 0) {
-        stop_audio_streams();
-        return;
-    }
-    music_fade_slot_index = 1 - music_fade_slot_index;
-    music_fade_frames_remaining = frames;
-    music_fade_volumes[1 - music_fade_slot_index] = 0.0f;
-    music_fade_step = music_fade_full_scale / (f32)frames;
-}
+// musyx_free_hook and musyx_malloc_hook are the MusyX free/malloc hooks (snd_hooks, sndSetHooks).
+void musyx_free_hook(void *p) { xfree(p); }
 
-void stop_audio_streams() {
-    s32 i;
-    for (i = 0; i < 2; i++) {
-        stop_audio_stream(adxt_players[i]);
-        music_fade_volumes[i] = 0.0f;
-    }
-    music_fade_frames_remaining = 0;
-    music_active = 0;
-    music_state = 0;
-}
-
-void play_area_music(char *name) {
-    s32 flag;
-    update_all_zones(name);
-    release_bgm_resource();
-    flag = 1;
-    if (music_state != 0) {
-        if (music_active == 0) {
-            music_fade_slot_index = 1 - music_fade_slot_index;
-            music_fade_volumes[music_fade_slot_index] = -music_fade_full_scale;
-            flag = 0;
-            music_fade_frames_remaining = area_music_fade_frame_count;
-            music_fade_volumes[1 - music_fade_slot_index] = 0.0f;
-            music_fade_step = music_fade_full_scale / (f32)area_music_fade_frame_count;
-        } else {
-            stop_audio_streams();
-        }
-    }
-    if (flag) {
-        music_fade_slot_index = 0;
-    }
-    music_playing_slot_number = music_fade_slot_index + 1;
-    ADXT_StartFname(adxt_players[music_fade_slot_index], name);
-    adxt_pause(adxt_players[music_fade_slot_index], 0);
-    close_option_window();
-    music_active = 0;
-    music_state = 1;
-    strncpy(music_slot_entries[music_fade_slot_index], name, sizeof(music_slot_entries[music_fade_slot_index]));
-}
-
-void update_music_fade(void) {
-    s32 i;
-    if (bgm_stream_active != 0) {
-        return;
-    }
-    if (music_muted != 0) {
-        set_and_notify(-999);
-    }
-    if (music_fade_frames_remaining > 0) {
-        music_fade_volumes[music_fade_slot_index] += music_fade_step;
-        music_fade_volumes[1 - music_fade_slot_index] -= music_fade_step;
-        for (i = 0; i < 2; i++) {
-            s32 v;
-            if ((s32)music_fade_volumes[i] + get_music_base_gain() > -999) {
-                v = (s32)music_fade_volumes[i] + get_music_base_gain();
-            } else {
-                v = -999;
-            }
-            adxt_set_output_vol(adxt_players[i], v);
-        }
-        if (--music_fade_frames_remaining <= 0) {
-            s32 st;
-            stop_audio_stream(adxt_players[1 - music_fade_slot_index]);
-            st = adxt_get_stat(adxt_players[music_fade_slot_index]);
-            if (st == 0 || st == 5) {
-                music_state = 0;
-            }
-        }
-    }
-    if (adxt_players[2] != NULL && adxt_get_stat(adxt_players[2]) == 3) {
-        update_voice_stream_mix(adxt_players[2]);
-    }
-}
-
-void set_pre_retrace_callback() {
-    VISetPreRetraceCallback(pre_retrace_callback);
-}
-void shutdown_buffers() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(adxt_players); i++) {
-        adx_destroy_stream_player(adxt_players[i]);
-    }
-    if (adx_rna_work_buffer != NULL) {
-        xfree(adx_rna_work_buffer);
-        adx_rna_work_buffer = NULL;
-    }
-    adxt_finish();
-    if (lbl_805D62EC != NULL) {
-        safe_free(lbl_805D62EC);
-    }
-}
-
+#pragma push
 // snd_hooks is addressed by its own symbol here, not off a pooled .rodata base.
 #pragma pool_data off
+
 void init_adx_audio_system(void) {
     s32 i;
 
@@ -605,13 +311,312 @@ void init_adx_audio_system(void) {
     music_slot_entries[0][0] = 0;
     bgm_stream_active = 0;
 }
-#pragma pool_data reset
+#pragma pop
 
+void shutdown_buffers() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(adxt_players); i++) {
+        adx_destroy_stream_player(adxt_players[i]);
+    }
+    if (adx_rna_work_buffer != NULL) {
+        xfree(adx_rna_work_buffer);
+        adx_rna_work_buffer = NULL;
+    }
+    adxt_finish();
+    if (lbl_805D62EC != NULL) {
+        safe_free(lbl_805D62EC);
+    }
+}
 
-// musyx_free_hook and musyx_malloc_hook are the MusyX free/malloc hooks (snd_hooks, sndSetHooks).
-void musyx_free_hook(void *p) { xfree(p); }
+void set_pre_retrace_callback() {
+    VISetPreRetraceCallback(pre_retrace_callback);
+}
 
-void *musyx_malloc_hook(u32 size) { return xmalloc(size); }
-void pre_retrace_callback(u32 retrace_count) {}
-void post_retrace_callback(u32 retrace_count) { run_sound_retrace(); }
-void adxt_error_callback_stub(s32, const char *) {  }
+void update_music_fade(void) {
+    s32 i;
+    if (bgm_stream_active != 0) {
+        return;
+    }
+    if (music_muted != 0) {
+        set_and_notify(-999);
+    }
+    if (music_fade_frames_remaining > 0) {
+        music_fade_volumes[music_fade_slot_index] += music_fade_step;
+        music_fade_volumes[1 - music_fade_slot_index] -= music_fade_step;
+        for (i = 0; i < 2; i++) {
+            s32 v;
+            if ((s32)music_fade_volumes[i] + get_music_base_gain() > -999) {
+                v = (s32)music_fade_volumes[i] + get_music_base_gain();
+            } else {
+                v = -999;
+            }
+            adxt_set_output_vol(adxt_players[i], v);
+        }
+        if (--music_fade_frames_remaining <= 0) {
+            s32 st;
+            stop_audio_stream(adxt_players[1 - music_fade_slot_index]);
+            st = adxt_get_stat(adxt_players[music_fade_slot_index]);
+            if (st == 0 || st == 5) {
+                music_state = 0;
+            }
+        }
+    }
+    if (adxt_players[2] != NULL && adxt_get_stat(adxt_players[2]) == 3) {
+        update_voice_stream_mix(adxt_players[2]);
+    }
+}
+
+void play_area_music(char *name) {
+    s32 flag;
+    update_all_zones(name);
+    release_bgm_resource();
+    flag = 1;
+    if (music_state != 0) {
+        if (music_active == 0) {
+            music_fade_slot_index = 1 - music_fade_slot_index;
+            music_fade_volumes[music_fade_slot_index] = -music_fade_full_scale;
+            flag = 0;
+            music_fade_frames_remaining = area_music_fade_frame_count;
+            music_fade_volumes[1 - music_fade_slot_index] = 0.0f;
+            music_fade_step = music_fade_full_scale / (f32)area_music_fade_frame_count;
+        } else {
+            stop_audio_streams();
+        }
+    }
+    if (flag) {
+        music_fade_slot_index = 0;
+    }
+    music_playing_slot_number = music_fade_slot_index + 1;
+    ADXT_StartFname(adxt_players[music_fade_slot_index], name);
+    adxt_pause(adxt_players[music_fade_slot_index], 0);
+    close_option_window();
+    music_active = 0;
+    music_state = 1;
+    strncpy(music_slot_entries[music_fade_slot_index], name, sizeof(music_slot_entries[music_fade_slot_index]));
+}
+
+void stop_audio_streams() {
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        stop_audio_stream(adxt_players[i]);
+        music_fade_volumes[i] = 0.0f;
+    }
+    music_fade_frames_remaining = 0;
+    music_active = 0;
+    music_state = 0;
+}
+
+void start_music_crossfade(s32 frames) {
+    if (music_active != 0) {
+        stop_audio_streams();
+        return;
+    }
+    music_fade_slot_index = 1 - music_fade_slot_index;
+    music_fade_frames_remaining = frames;
+    music_fade_volumes[1 - music_fade_slot_index] = 0.0f;
+    music_fade_step = music_fade_full_scale / (f32)frames;
+}
+
+void TLoadCtrl::step() { stop_audio_streams(); stop_cue_stream(); }
+
+void turn_off_bgm_p2(void) {
+    adxt_pause(adxt_players[music_fade_slot_index], 1);
+    adxt_pause(adxt_players[2], 1);
+    music_state = 2;
+}
+
+void turn_on_bgm_p2(void) {
+    s32 status;
+    adxt_pause(adxt_players[music_fade_slot_index], 0);
+    adxt_pause(adxt_players[2], 0);
+    status = adxt_get_stat(adxt_players[music_fade_slot_index]);
+    if ((status == 0) || (status == 5)) {
+        music_state = 0;
+        return;
+    }
+    music_state = 1;
+}
+
+void play_cue_stream_file(const char *name) {
+    if (adxt_players[2] != NULL) {
+        ADXT_StartFname(adxt_players[2], name);
+    }
+}
+
+void stop_cue_stream(void) {
+    if (adxt_players[2] != NULL) {
+        stop_audio_stream(adxt_players[2]);
+    }
+}
+
+void set_target_id(s32 target_id) {
+    if (music_program_index != 4) {
+        music_target_id = target_id;
+    }
+}
+
+void set_dark_falz_music_request(s32 request) {
+    if (music_program_index == 4) {
+        music_target_id = request;
+    }
+}
+
+void update_music_sequencer(void) {
+    UpdateMusicSequencerPassage *passage;
+    UpdateMusicSequencerPassage *next;
+    if (music_active != 1) {
+        return;
+    }
+    if (music_state != 1) {
+        return;
+    }
+    music_slot_progress[music_fade_slot_index]++;
+    if (music_sequencer_timer > 0) {
+        music_sequencer_timer--;
+    } else if (music_sequencer_fade_state == 0 && music_target_id != music_active_mode_index) {
+        music_sequencer_fade_state = 1;
+        music_sequencer_timer = 600;
+    }
+    if (music_slot_progress[music_fade_slot_index] < music_cue_threshold && get_stream_queued_count(adxt_players[0]) != 1) {
+        return;
+    }
+    passage = &music_program->modes[music_active_mode_index][music_sequencer_passage_index];
+    switch (music_sequencer_fade_state) {
+    case 0:
+        if (++music_passage_index >= passage->count) {
+            music_sequencer_passage_index = passage->next;
+            music_passage_index = 0;
+            next = &music_program->modes[music_active_mode_index][music_sequencer_passage_index];
+            if (music_loop_started) {
+                music_next_cue = next->repeat;
+            } else {
+                music_next_cue = next->first;
+                music_loop_started = 1;
+            }
+        } else {
+            music_next_cue = passage->first + music_passage_index;
+        }
+        break;
+    case 1:
+        music_sequencer_passage_index = passage->next;
+        music_passage_index = 0;
+        music_active_mode_index = 1 - music_active_mode_index;
+        music_sequencer_timer = 600;
+        if (passage->transition >= 0) {
+            music_next_cue = passage->transition;
+            music_sequencer_fade_state = 2;
+        } else {
+            music_next_cue = music_program->modes[music_target_id][music_sequencer_passage_index].first;
+            music_loop_started = 1;
+            music_sequencer_fade_state = 0;
+        }
+        break;
+    case 2:
+        if (music_loop_started) {
+            music_next_cue = passage->repeat;
+        } else {
+            music_next_cue = passage->first;
+            music_loop_started = 1;
+        }
+        music_sequencer_fade_state = 0;
+        break;
+    }
+    music_slot_cues[music_fade_slot_index] = music_next_cue;
+    music_current_slot = music_fade_slot_index;
+    ADXT_EntryAfs(adxt_players[0], 190, music_slot_cues[music_fade_slot_index]);
+    music_fade_slot_index = 1 - music_fade_slot_index;
+    music_slot_progress[music_fade_slot_index] = 0;
+    music_slot_sample_counts[music_fade_slot_index] = adxt_get_num_samples(adxt_players[music_fade_slot_index]);
+}
+
+void init_music_sequencer(s32 program) {
+    unlock_sequencer_flag(program);
+    music_playing_slot_number = 0;
+    release_bgm_resource();
+    music_program_index = program;
+    music_program = music_programs[program];
+    music_loop_started = 0;
+    stop_audio_streams();
+    music_active = 1;
+    music_state = 1;
+    music_fade_slot_index = 0;
+    music_sequencer_fade_state = 0;
+    music_target_id = 0;
+    music_active_mode_index = 0;
+    music_slot_progress[0] = 0;
+    music_slot_progress[1] = 0;
+    music_sequencer_timer = 0;
+    if (get_video_standard() == 1) {
+        music_cue_threshold = music_program->pal;
+    } else {
+        music_cue_threshold = music_program->ntsc;
+    }
+    music_slot_cues[0] = music_program->modes[0][0].first;
+    music_slot_cues[1] = music_slot_cues[0] + 1;
+    music_sequencer_passage_index = 0;
+    music_passage_index = 1;
+    open_afs_file_wait_input(190, music_program->archive, music_afs_work_buffer, 128);
+    ADXT_EntryAfs(adxt_players[0], 190, music_slot_cues[0]);
+    ADXT_EntryAfs(adxt_players[0], 190, music_slot_cues[1]);
+    adxt_start_seamless(adxt_players[0]);
+    close_option_window();
+    strncpy(music_slot_entries[0], music_program->archive, sizeof(music_slot_entries[0]));
+    strncpy(music_slot_entries[1], music_program->archive, sizeof(music_slot_entries[1]));
+}
+
+void start_bgm_stream(s32 index) {
+    if (index < 0 || index >= 4) {
+        return;
+    }
+    if (bgm_stream_active == 0) {
+        void *buf;
+        TLoadCtrl::step();
+        /* the original marks the stream busy while evaluating the call's arguments */
+        read_disc_file_sectors(bgm_stream_files[index],
+                               (bgm_stream_active = 1, buf = bgm_stream_buffers[0]));
+        ADXT_StartMemIdx(adxt_players[1], (u8 *)buf, 0);
+        adxt_set_output_vol(adxt_players[1], get_music_base_gain());
+        adxt_pause(adxt_players[1], 0);
+    }
+}
+
+void release_bgm_resource() {
+    if (bgm_stream_active != 0) {
+        stop_audio_stream(adxt_players[1]);
+        bgm_stream_active = 0;
+        init_layout_positions();
+    }
+}
+
+void set_music_streams_volume(s32 total) {
+    s32 value;
+    value = total;
+    if (value <= -320) {
+        value = -999;
+    }
+    if (bgm_stream_active == 0) {
+        adxt_set_output_vol(adxt_players[0], value);
+    }
+    adxt_set_output_vol(adxt_players[1], value);
+}
+
+void set_cue_stream_gain(s32 gain) {
+    s32 value;
+    value = gain;
+    if (value <= -320) {
+        value = -999;
+    }
+    if (adxt_players[2] != NULL) {
+        adxt_set_output_vol(adxt_players[2], value);
+    }
+}
+void send_neg30() { set_and_notify(-30); }
+
+void set_and_notify_default() { set_and_notify(0); }
+
+u8 *get_current_slot_entry() {
+    if (music_state == 1) {
+        return (u8 *)music_slot_entries[music_fade_slot_index];
+    }
+    return (u8 *)lobby_current_slot_entry;
+}

@@ -22,7 +22,6 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-
 static const Vec camera_forward_axis = {0.0f, 0.0f, -1.0f};
 static const Vec actor_forward_axis = {0.0f, 0.0f, -1.0f};
 
@@ -55,6 +54,106 @@ FollowCameraInitPose *follow_camera_init_pose_table[4] = {
     follow_camera_init_poses[2],
     follow_camera_init_poses[3],
 };
+
+Vec *TObjPlayer::get_prev_position_ptr() { return &this->prev_position; }
+
+void TCameraController::run_task() {}
+
+TCameraController::TCameraController() : TObject(0) {
+    this->position.x = 0.0f;
+    this->position.y = 0.0f;
+    this->position.z = 0.0f;
+    this->pitch = 0;
+    this->yaw = 0;
+    this->roll = 0;
+    this->target.x = 0.0f;
+    this->target.y = 0.0f;
+    this->target.z = 1.0f;
+    this->obstruction_point.x = 0.0f;
+    this->obstruction_point.y = 0.0f;
+    this->obstruction_point.z = 0.0f;
+    this->pad_28 = 0;
+    this->state = 0;
+    this->flags = 0;
+    this->eye_rate = 0.0f;
+    this->at_rate = 0.289f;
+    this->fov = ANGLE_DEGREES(77);
+    this->actor_id = NO_ENTITY_ID;
+}
+
+TCameraController::~TCameraController() {
+
+}
+
+// Copies the controller's pose into the view; with view flag 4 or 8 the view snaps to it.
+void apply_camera_controller_pose(TCameraController *controller) {
+    s32 no;
+    if ((TCameraCtrl::view_state.flags & 4) || (TCameraCtrl::view_state.flags & 8)) {
+        camera_ctrl_instance->eye.x = controller->position.x;
+        camera_ctrl_instance->eye.y = controller->position.y;
+        camera_ctrl_instance->eye.z = controller->position.z;
+        camera_ctrl_instance->at.x = controller->target.x;
+        camera_ctrl_instance->at.y = controller->target.y;
+        camera_ctrl_instance->at.z = controller->target.z;
+        camera_ctrl_instance->pos.x = camera_ctrl_instance->eye.x;
+        camera_ctrl_instance->pos.y = camera_ctrl_instance->eye.y;
+        camera_ctrl_instance->pos.z = camera_ctrl_instance->eye.z;
+        camera_ctrl_instance->tgt.x = camera_ctrl_instance->at.x;
+        camera_ctrl_instance->tgt.y = camera_ctrl_instance->at.y;
+        camera_ctrl_instance->tgt.z = camera_ctrl_instance->at.z;
+        no = TCameraCtrl::get_camera_no();
+        VecCopy(&camera_ctrl_instance->split_pos[no], &controller->position);
+        VecCopy(&camera_ctrl_instance->split_tgt[no], &controller->target);
+    } else {
+        camera_ctrl_instance->eye.x = controller->position.x;
+        camera_ctrl_instance->eye.y = controller->position.y;
+        camera_ctrl_instance->eye.z = controller->position.z;
+        camera_ctrl_instance->at.x = controller->target.x;
+        camera_ctrl_instance->at.y = controller->target.y;
+        camera_ctrl_instance->at.z = controller->target.z;
+    }
+    camera_ctrl_instance->eye_rate = controller->eye_rate;
+    camera_ctrl_instance->at_rate = controller->at_rate;
+    if (camera_ctrl_instance->fov != controller->fov) {
+        TCameraCtrl::view_state.flags |= 0x40;
+        camera_ctrl_instance->fov = controller->fov;
+    }
+}
+
+void TCameraController::post_update_view() {
+    Vec look;
+    Vec d;
+    Vec *t;
+    d.x = camera_ctrl_instance->tgt.x - camera_ctrl_instance->pos.x;
+    d.y = camera_ctrl_instance->tgt.y - camera_ctrl_instance->pos.y;
+    d.z = camera_ctrl_instance->tgt.z - camera_ctrl_instance->pos.z;
+    if (0.0f == vector_length(&d)) {
+        normalize_vector(&d);
+        camera_ctrl_instance->tgt.x = camera_ctrl_instance->pos.x;
+        camera_ctrl_instance->tgt.y = camera_ctrl_instance->pos.y;
+        camera_ctrl_instance->tgt.z = 1.0f + camera_ctrl_instance->pos.z;
+    } else if (0.0f == d.x && 0.0f == d.z) {
+        camera_ctrl_instance->tgt.z += 0.01f;
+        d.z = 1.0f;
+    }
+    direction_to_pitch_yaw(&d, &camera_ctrl_instance->pitch, &camera_ctrl_instance->yaw);
+    t = camera_ctrl_instance->get_target();
+    look.x = camera_ctrl_instance->tgt.x + t->x;
+    look.y = camera_ctrl_instance->tgt.y + t->y;
+    look.z = camera_ctrl_instance->tgt.z + t->z;
+    set_camera_look_at(&camera_ctrl_instance->pos, &look, &TCameraCtrl::up_vector);
+    ninja_camera.px = camera_ctrl_instance->pos.x;
+    ninja_camera.py = camera_ctrl_instance->pos.y;
+    ninja_camera.pz = camera_ctrl_instance->pos.z;
+    if (TCameraCtrl::view_state.flags & 0x200) {
+        GXSetScissorBoxOffset((s32)-(TCameraCtrl::view_params.screen.projection.center_x - 320.0f), (s32)-(TCameraCtrl::view_params.screen.projection.center_y - 240.0f));
+        set_screen_center(TCameraCtrl::view_params.screen.projection.center_x, TCameraCtrl::view_params.screen.projection.center_y);
+        set_viewport_scissor(2, &TCameraCtrl::view_params.scissor);
+    }
+}
+void on_view_state_reset() {}
+
+void on_camera_reset() {}
 
 // Probes from the eye towards where the actor is heading; on a hit, keeps the point
 // (pulled back 2 units) in obstruction_point.
@@ -129,103 +228,3 @@ s32 TCameraController::predict_obstruction() {
     }
     return 0;
 }
-
-void on_camera_reset() {}
-void on_view_state_reset() {}
-
-void TCameraController::post_update_view() {
-    Vec look;
-    Vec d;
-    Vec *t;
-    d.x = camera_ctrl_instance->tgt.x - camera_ctrl_instance->pos.x;
-    d.y = camera_ctrl_instance->tgt.y - camera_ctrl_instance->pos.y;
-    d.z = camera_ctrl_instance->tgt.z - camera_ctrl_instance->pos.z;
-    if (0.0f == vector_length(&d)) {
-        normalize_vector(&d);
-        camera_ctrl_instance->tgt.x = camera_ctrl_instance->pos.x;
-        camera_ctrl_instance->tgt.y = camera_ctrl_instance->pos.y;
-        camera_ctrl_instance->tgt.z = 1.0f + camera_ctrl_instance->pos.z;
-    } else if (0.0f == d.x && 0.0f == d.z) {
-        camera_ctrl_instance->tgt.z += 0.01f;
-        d.z = 1.0f;
-    }
-    direction_to_pitch_yaw(&d, &camera_ctrl_instance->pitch, &camera_ctrl_instance->yaw);
-    t = camera_ctrl_instance->get_target();
-    look.x = camera_ctrl_instance->tgt.x + t->x;
-    look.y = camera_ctrl_instance->tgt.y + t->y;
-    look.z = camera_ctrl_instance->tgt.z + t->z;
-    set_camera_look_at(&camera_ctrl_instance->pos, &look, &TCameraCtrl::up_vector);
-    ninja_camera.px = camera_ctrl_instance->pos.x;
-    ninja_camera.py = camera_ctrl_instance->pos.y;
-    ninja_camera.pz = camera_ctrl_instance->pos.z;
-    if (TCameraCtrl::view_state.flags & 0x200) {
-        GXSetScissorBoxOffset((s32)-(TCameraCtrl::view_params.screen.projection.center_x - 320.0f), (s32)-(TCameraCtrl::view_params.screen.projection.center_y - 240.0f));
-        set_screen_center(TCameraCtrl::view_params.screen.projection.center_x, TCameraCtrl::view_params.screen.projection.center_y);
-        set_viewport_scissor(2, &TCameraCtrl::view_params.scissor);
-    }
-}
-
-// Copies the controller's pose into the view; with view flag 4 or 8 the view snaps to it.
-void apply_camera_controller_pose(TCameraController *controller) {
-    s32 no;
-    if ((TCameraCtrl::view_state.flags & 4) || (TCameraCtrl::view_state.flags & 8)) {
-        camera_ctrl_instance->eye.x = controller->position.x;
-        camera_ctrl_instance->eye.y = controller->position.y;
-        camera_ctrl_instance->eye.z = controller->position.z;
-        camera_ctrl_instance->at.x = controller->target.x;
-        camera_ctrl_instance->at.y = controller->target.y;
-        camera_ctrl_instance->at.z = controller->target.z;
-        camera_ctrl_instance->pos.x = camera_ctrl_instance->eye.x;
-        camera_ctrl_instance->pos.y = camera_ctrl_instance->eye.y;
-        camera_ctrl_instance->pos.z = camera_ctrl_instance->eye.z;
-        camera_ctrl_instance->tgt.x = camera_ctrl_instance->at.x;
-        camera_ctrl_instance->tgt.y = camera_ctrl_instance->at.y;
-        camera_ctrl_instance->tgt.z = camera_ctrl_instance->at.z;
-        no = TCameraCtrl::get_camera_no();
-        VecCopy(&camera_ctrl_instance->split_pos[no], &controller->position);
-        VecCopy(&camera_ctrl_instance->split_tgt[no], &controller->target);
-    } else {
-        camera_ctrl_instance->eye.x = controller->position.x;
-        camera_ctrl_instance->eye.y = controller->position.y;
-        camera_ctrl_instance->eye.z = controller->position.z;
-        camera_ctrl_instance->at.x = controller->target.x;
-        camera_ctrl_instance->at.y = controller->target.y;
-        camera_ctrl_instance->at.z = controller->target.z;
-    }
-    camera_ctrl_instance->eye_rate = controller->eye_rate;
-    camera_ctrl_instance->at_rate = controller->at_rate;
-    if (camera_ctrl_instance->fov != controller->fov) {
-        TCameraCtrl::view_state.flags |= 0x40;
-        camera_ctrl_instance->fov = controller->fov;
-    }
-}
-
-TCameraController::~TCameraController() {
-
-}
-
-TCameraController::TCameraController() : TObject(0) {
-    this->position.x = 0.0f;
-    this->position.y = 0.0f;
-    this->position.z = 0.0f;
-    this->pitch = 0;
-    this->yaw = 0;
-    this->roll = 0;
-    this->target.x = 0.0f;
-    this->target.y = 0.0f;
-    this->target.z = 1.0f;
-    this->obstruction_point.x = 0.0f;
-    this->obstruction_point.y = 0.0f;
-    this->obstruction_point.z = 0.0f;
-    this->pad_28 = 0;
-    this->state = 0;
-    this->flags = 0;
-    this->eye_rate = 0.0f;
-    this->at_rate = 0.289f;
-    this->fov = ANGLE_DEGREES(77);
-    this->actor_id = NO_ENTITY_ID;
-}
-
-void TCameraController::run_task() {}
-
-Vec *TObjPlayer::get_prev_position_ptr() { return &this->prev_position; }

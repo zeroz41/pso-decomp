@@ -10,6 +10,14 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/render/ShadowedObjectDraw.h"
 
+void draw_shadowed_object(NJS_TEXLIST *texlist, NJS_OBJECT *object) {
+    bind_shadow_map_texture();
+    set_texture_list(texlist);
+    push_matrix();
+    draw_shadowed_node_tree(object);
+    pop_matrix();
+}
+
 void draw_shadowed_node_tree(NJS_OBJECT *object) {
     if (object != NULL) {
         push_matrix();
@@ -26,12 +34,3 @@ void draw_shadowed_node_tree(NJS_OBJECT *object) {
         draw_shadowed_node_tree(object->sibling);
     }
 }
-
-void draw_shadowed_object(NJS_TEXLIST *texlist, NJS_OBJECT *object) {
-    bind_shadow_map_texture();
-    set_texture_list(texlist);
-    push_matrix();
-    draw_shadowed_node_tree(object);
-    pop_matrix();
-}
-

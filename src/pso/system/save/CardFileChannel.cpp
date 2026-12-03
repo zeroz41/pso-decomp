@@ -4,6 +4,7 @@
 #include "pso/system/save/CardFileChannel.h"
 
 s32 card_file_search_channels[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+
 s32 find_card_file_channel(const char *name) {
     s32 *p = card_file_search_channels;
     s32 i;

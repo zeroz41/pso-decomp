@@ -12,7 +12,6 @@
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/GinjaTextureMatrices.h>
 
-
 // 0 while the scene tree is drawn for geometry, particles and UI; 1 during
 // the effects traversal and the deferred-object pass (see TMainTask::render).
 u32 render_pass = 1;
@@ -39,8 +38,6 @@ u32 render_flags;
 u32 old_render_flags;
 u32 render_shadow_flags;
 u32 old_render_shadow_flags;
-
-#pragma defer_codegen on
 
 TObject::TObject(TObject *parent) {
     m_flags = NONE;
@@ -606,5 +603,3 @@ void TMainTask::render_screen_overlay() {
     }
     task_flags &= ~(MAIN_TASK_UPDATED | MAIN_TASK_RENDERED);
 }
-
-#pragma defer_codegen off

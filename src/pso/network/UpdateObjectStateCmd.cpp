@@ -5,13 +5,9 @@
 #include "pso/system/byteswap.h"
 #include "pso/network/protocol/subcmd_6x.h"
 
-
-void bswap_object_state(G_UpdateObjectState_6x0B *packet) { packet->bswap(); }
-
-void G_UpdateObjectState_6x0B::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
-    bswap_32(&flags);
-    bswap_32(&object_index);
+void G_UpdateObjectState_6x0B::init() {
+    header.subcommand = 0x0B;
+    header.size = 3;
 }
 
 void G_UpdateObjectState_6x0B::send() {
@@ -19,8 +15,10 @@ void G_UpdateObjectState_6x0B::send() {
     send_subcommand(this);
 }
 
-void G_UpdateObjectState_6x0B::init() {
-    header.subcommand = 0x0B;
-    header.size = 3;
+void G_UpdateObjectState_6x0B::bswap() {
+    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_32(&flags);
+    bswap_32(&object_index);
 }
 
+void bswap_object_state(G_UpdateObjectState_6x0B *packet) { packet->bswap(); }

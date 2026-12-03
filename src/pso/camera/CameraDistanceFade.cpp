@@ -9,27 +9,33 @@
 #include <ginja/GinjaMaterial.h>
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-s32 CameraDistanceFade::update_visibility(const Vec *pos) {
-    if (is_split_screen_active() == 1) {
-        return 1;
-    }
-    if (xz_distance_squared(&camera_ctrl_instance->pos, pos) < fade_distance * fade_distance) {
-        fade_out = 0;
-    } else {
-        fade_out = 1;
-    }
-    return is_visible();
+CameraDistanceFade::CameraDistanceFade() {
+    reset();
 }
 
-s32 CameraDistanceFade::is_translucent() {
-    if (is_split_screen_active() == 1) {
-        return 0;
-    }
-    return color.a < 0.0f;
+CameraDistanceFade::~CameraDistanceFade() {}
+
+void CameraDistanceFade::set_flags_and_apply_damage_color() {
+    saved_model_render_flags = model_render_flags;
+    saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+    saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+    copy_argb(&saved_model_draw_color, &model_material_color);
+    model_render_flags |= 0x8021;
+    set_constant_material(&color);
+    set_color_blend_mode(1, 4, 5, 0);
 }
 
-s32 CameraDistanceFade::is_visible() {
-    return color.a > -1.0f;
+void CameraDistanceFade::clear_flag_and_notify() {
+    copy_argb(&model_material_color, &saved_model_draw_color);
+    chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+    chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+    model_render_flags = saved_model_render_flags;
+}
+
+void CameraDistanceFade::reset() {
+    fade_out = 1;
+    fade_distance = 300.0f;
+    reset_obstruction_fade();
 }
 
 void CameraDistanceFade::step_fade() {
@@ -44,31 +50,25 @@ void CameraDistanceFade::step_fade() {
     color.a = a;
 }
 
-void CameraDistanceFade::reset() {
-    fade_out = 1;
-    fade_distance = 300.0f;
-    reset_obstruction_fade();
+s32 CameraDistanceFade::is_visible() {
+    return color.a > -1.0f;
 }
 
-void CameraDistanceFade::clear_flag_and_notify() {
-    copy_argb(&model_material_color, &saved_model_draw_color);
-    chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-    chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-    model_render_flags = saved_model_render_flags;
+s32 CameraDistanceFade::is_translucent() {
+    if (is_split_screen_active() == 1) {
+        return 0;
+    }
+    return color.a < 0.0f;
 }
 
-void CameraDistanceFade::set_flags_and_apply_damage_color() {
-    saved_model_render_flags = model_render_flags;
-    saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-    saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-    copy_argb(&saved_model_draw_color, &model_material_color);
-    model_render_flags |= 0x8021;
-    set_constant_material(&color);
-    set_color_blend_mode(1, 4, 5, 0);
-}
-
-CameraDistanceFade::~CameraDistanceFade() {}
-
-CameraDistanceFade::CameraDistanceFade() {
-    reset();
+s32 CameraDistanceFade::update_visibility(const Vec *pos) {
+    if (is_split_screen_active() == 1) {
+        return 1;
+    }
+    if (xz_distance_squared(&camera_ctrl_instance->pos, pos) < fade_distance * fade_distance) {
+        fade_out = 0;
+    } else {
+        fade_out = 1;
+    }
+    return is_visible();
 }

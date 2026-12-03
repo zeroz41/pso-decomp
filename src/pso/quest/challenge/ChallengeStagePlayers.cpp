@@ -14,28 +14,8 @@
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
 
-
-s32 client_cleared_stages(s32 client, s32 slot) {
-    s32 *list;
-    s32 n;
-    s32 i;
-    ChallengeClientRecords *r;
-
-    r = &challenge_mode_state.client_records[client];
-    if (r->present == 0) {
-        return 0;
-    }
-    list = challenge_set_stage_times(&r->records, slot);
-    n = challenge_set_stage_count(slot);
-    for (i = 0; i < n; i++) {
-        if (list[i] == 0) {
-            break;
-        }
-    }
-    return i;
-}
-
 extern "C" {
+
 void TObjPlayer::rebuild_players_for_stage(s32 stage) {
     Vec pos;
     disp_data_part2 chr;
@@ -100,4 +80,24 @@ void TObjPlayer::rebuild_players_for_stage(s32 stage) {
     }
 }
 
+}
+
+s32 client_cleared_stages(s32 client, s32 slot) {
+    s32 *list;
+    s32 n;
+    s32 i;
+    ChallengeClientRecords *r;
+
+    r = &challenge_mode_state.client_records[client];
+    if (r->present == 0) {
+        return 0;
+    }
+    list = challenge_set_stage_times(&r->records, slot);
+    n = challenge_set_stage_count(slot);
+    for (i = 0; i < n; i++) {
+        if (list[i] == 0) {
+            break;
+        }
+    }
+    return i;
 }

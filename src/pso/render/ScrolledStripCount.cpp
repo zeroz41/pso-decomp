@@ -4,17 +4,6 @@
 #include "pso/render/ScrolledStripCount.h"
 #include "pso/system/NinjaTypes.h"
 
-void visit_model_tree_recursive(ScrolledStripTotals *acc, NJS_OBJECT *node, s32 id) {
-    do {
-        if (node->model != NULL) {
-            count_scrolled_texture_strips(acc, node->ginja_model, id);
-        }
-        if (node->child != NULL) {
-            visit_model_tree_recursive(acc, node->child, id);
-        }
-        node = node->sibling;
-    } while (node != NULL);
-}
 void count_scrolled_texture_strips(ScrolledStripTotals *acc, GinjaModel *model, s32 id) {
     s32 hit = 0;
     GinjaVertexArray *p;
@@ -33,4 +22,16 @@ void count_scrolled_texture_strips(ScrolledStripTotals *acc, GinjaModel *model, 
             }
         }
     }
+}
+
+void visit_model_tree_recursive(ScrolledStripTotals *acc, NJS_OBJECT *node, s32 id) {
+    do {
+        if (node->model != NULL) {
+            count_scrolled_texture_strips(acc, node->ginja_model, id);
+        }
+        if (node->child != NULL) {
+            visit_model_tree_recursive(acc, node->child, id);
+        }
+        node = node->sibling;
+    } while (node != NULL);
 }

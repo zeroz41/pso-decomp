@@ -3,36 +3,46 @@
 #include "pso/system/memory.h"
 #include "pso/system/prs.h"
 
-u8 PrsReader::prs_read_control_bit() {
-    s32 bit;
-    if (--bits_left == 0) {
-        control_bits = prs_read_src_byte();
-        bits_left = 8;
-    }
-    bit = control_bits;
-    control_bits = bit >> 1;
-    return bit & 1;
-}
-
-PrsReader::~PrsReader() {}
-
-PrsReader::PrsReader() {
-    src = NULL;
-    dst_begin = NULL;
-    dst_history = NULL;
-    bits_left = 1;
-}
-
-u8 PrsReader::prs_read_src_byte() {
-    return *src++;
-}
-
-void PrsDecoder::prs_release_window() {
+PrsDecoder::PrsDecoder() {
     window = NULL;
+    src_begin = NULL;
+    dst = NULL;
+    window_len = 0;
+    reserved = 0;
+    flushed = 0;
+    user_data = 0;
+    error = 0;
+}
+
+PrsDecoder::~PrsDecoder() {}
+
+u8 *PrsDecoder::prs_next_output_byte() {
+    if (window_len >= 0x17FF) {
+        window_len = 0;
+        memmove(dst + flushed, window, 0x17FF);
+        flushed += 0x17FF;
+    }
+    u8 *p = window + window_len;
+    window_len++;
+    return p;
+}
+
+u8 PrsDecoder::prs_read_byte_at(u32 offset) {
+    u32 window_offset;
+    if (flushed > offset) {
+        return dst_history[offset];
+    }
+    window_offset = offset - flushed;
+    if (window_offset >= window_len) {
+        error = 1;
+        return 0;
+    }
+    return window[window_offset];
 }
 
 #pragma push
 #pragma opt_lifetimes off
+
 s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
     s32 n;
     s32 off;
@@ -92,39 +102,30 @@ s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
 }
 #pragma pop
 
-u8 PrsDecoder::prs_read_byte_at(u32 offset) {
-    u32 window_offset;
-    if (flushed > offset) {
-        return dst_history[offset];
-    }
-    window_offset = offset - flushed;
-    if (window_offset >= window_len) {
-        error = 1;
-        return 0;
-    }
-    return window[window_offset];
-}
-
-u8 *PrsDecoder::prs_next_output_byte() {
-    if (window_len >= 0x17FF) {
-        window_len = 0;
-        memmove(dst + flushed, window, 0x17FF);
-        flushed += 0x17FF;
-    }
-    u8 *p = window + window_len;
-    window_len++;
-    return p;
-}
-
-PrsDecoder::~PrsDecoder() {}
-
-PrsDecoder::PrsDecoder() {
+void PrsDecoder::prs_release_window() {
     window = NULL;
-    src_begin = NULL;
-    dst = NULL;
-    window_len = 0;
-    reserved = 0;
-    flushed = 0;
-    user_data = 0;
-    error = 0;
+}
+
+u8 PrsReader::prs_read_src_byte() {
+    return *src++;
+}
+
+PrsReader::PrsReader() {
+    src = NULL;
+    dst_begin = NULL;
+    dst_history = NULL;
+    bits_left = 1;
+}
+
+PrsReader::~PrsReader() {}
+
+u8 PrsReader::prs_read_control_bit() {
+    s32 bit;
+    if (--bits_left == 0) {
+        control_bits = prs_read_src_byte();
+        bits_left = 8;
+    }
+    bit = control_bits;
+    control_bits = bit >> 1;
+    return bit & 1;
 }

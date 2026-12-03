@@ -3,6 +3,16 @@
 #include "pso/player/PlayerTechniqueState.h"
 #include "pso/network/protocol/subcmd_6x.h"
 
+s32 validate_6x46_attack_finished(G_AttackFinished_6x46 *packet) {
+    if (!validate_subcommand_client(&packet->header)) {
+        return 0;
+    }
+    return validate_attack_target_list(&packet->targets) ? 1 : 0;
+}
+
+s32 validate_cast_target_entry(PhotonBlastTarget *target) {
+    return target->index < 0 ? 0 : 1;
+}
 
 s32 validate_technique_parameters(G_CastTechniqueParams_6x47 *params) {
     s8 target_count;
@@ -17,15 +27,4 @@ s32 validate_technique_parameters(G_CastTechniqueParams_6x47 *params) {
         return 0;
     }
     return 1;
-}
-
-s32 validate_cast_target_entry(PhotonBlastTarget *target) {
-    return target->index < 0 ? 0 : 1;
-}
-
-s32 validate_6x46_attack_finished(G_AttackFinished_6x46 *packet) {
-    if (!validate_subcommand_client(&packet->header)) {
-        return 0;
-    }
-    return validate_attack_target_list(&packet->targets) ? 1 : 0;
 }

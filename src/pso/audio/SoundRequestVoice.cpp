@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/network/protocol/packet_classes.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/player/GuildCardEntry.h"

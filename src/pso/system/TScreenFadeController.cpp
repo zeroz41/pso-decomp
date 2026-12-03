@@ -20,11 +20,7 @@
 #include "pso/network/client_id.h"
 #include "pso/system/prs.h"
 
-
-
 TScreenFadeController *screen_fade_controller;
-
-#pragma defer_codegen on
 
 void TScreenFade::render() {
     NJS_POINT2COL q;
@@ -69,6 +65,7 @@ TScreenFadeOut::~TScreenFadeOut() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TScreenFadeOut::run_task() {
     this->alpha += 8.0f;
     if (this->alpha >= 255.0f) {
@@ -93,6 +90,7 @@ TScreenFadeIn::~TScreenFadeIn() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TScreenFadeIn::run_task() {
     this->alpha = (f32) (this->alpha - 8.0f);
     if (this->alpha <= 0.0f) {
@@ -205,6 +203,7 @@ void TLobby::set_fade_params(void (*callback)()) {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TScreenFadeController::step_fade_opacity_decrease() {
     alpha = (f32)(alpha - 8.0f);
     if (alpha <= 0.0f) {
@@ -230,6 +229,7 @@ void init_fadeout_state(void (*callback)()) {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TScreenFadeController::step_fade_opacity_increase() {
     alpha += 8.0f;
     if (alpha >= 255.0f) {
@@ -244,6 +244,7 @@ void TScreenFadeController::step_fade_opacity_increase() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TScreenFadeController::tick_fade_counter() {
     alpha += 1.0f;
     if (alpha >= 128.0f) {

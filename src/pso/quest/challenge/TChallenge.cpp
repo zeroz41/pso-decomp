@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/object/quest/TObjTagChallenge.h"
 #include "pso/map/Episode.h"
 #include "pso/system/CharacterSaveRecordLookup.h"

@@ -19,11 +19,48 @@ const Vec vol_opt_follow_eye_offsets[2] = {
     {0.0f, 30.0f, 40.0f},
 };
 
-void TCameraController::set_target(TObjPlayer *object) {
-    actor = object;
-    if (object != NULL) {
-        actor_id = object->get_entity_id();
+void TCameraFollow::set_target_yaw(s32 yaw) { target_yaw = yaw; }
+
+TCameraVolOptFollow::TCameraVolOptFollow() {
+    flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
+    eye_rate = 0.65f;
+    follow_state = 0;
+    pad_110 = 0;
+}
+
+TCameraVolOptFollow::~TCameraVolOptFollow() {}
+
+void TCameraVolOptFollow::run_task() {
+    flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
+    if (test_previous_buttons_packed(&controller_input_state.controllers[0], 0x10000)) {
+        TCameraFollow::run_task();
+    } else {
+        update_target_follow();
     }
+    flags = flags | FLAG_SMOOTH_TARGET_HEIGHT;
+}
+
+TCameraController *TCameraVolOptFollow::create() {
+    return new TCameraVolOptFollow();
+}
+
+void TCameraVolOptFollow::update_follow_settings() {
+    Vec to_target;
+    flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
+    eye_rate = 1.65f;
+    to_target.x = camera_ctrl_instance->tgt.x - target.x;
+    to_target.y = camera_ctrl_instance->tgt.y - target.y;
+    to_target.z = camera_ctrl_instance->tgt.z - target.z;
+    at_rate = (0.7f * vector_length(&to_target)) / 100.0f;
+    if (predict_obstruction() != 0) {
+        follow_flags = follow_flags | 1;
+    } else {
+        follow_flags = follow_flags & ~1;
+    }
+    target_offset.x = 0.0f;
+    target_offset.y = 19.8f;
+    target_offset.z = -5.0f;
+    VecCopy(&eye_offset, &vol_opt_follow_eye_offsets[0]);
 }
 
 void TCameraVolOptFollow::update_target_follow() {
@@ -77,46 +114,9 @@ void TCameraVolOptFollow::update_target_follow() {
     }
 }
 
-void TCameraVolOptFollow::update_follow_settings() {
-    Vec to_target;
-    flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
-    eye_rate = 1.65f;
-    to_target.x = camera_ctrl_instance->tgt.x - target.x;
-    to_target.y = camera_ctrl_instance->tgt.y - target.y;
-    to_target.z = camera_ctrl_instance->tgt.z - target.z;
-    at_rate = (0.7f * vector_length(&to_target)) / 100.0f;
-    if (predict_obstruction() != 0) {
-        follow_flags = follow_flags | 1;
-    } else {
-        follow_flags = follow_flags & ~1;
+void TCameraController::set_target(TObjPlayer *object) {
+    actor = object;
+    if (object != NULL) {
+        actor_id = object->get_entity_id();
     }
-    target_offset.x = 0.0f;
-    target_offset.y = 19.8f;
-    target_offset.z = -5.0f;
-    VecCopy(&eye_offset, &vol_opt_follow_eye_offsets[0]);
 }
-
-TCameraController *TCameraVolOptFollow::create() {
-    return new TCameraVolOptFollow();
-}
-
-void TCameraVolOptFollow::run_task() {
-    flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[0], 0x10000)) {
-        TCameraFollow::run_task();
-    } else {
-        update_target_follow();
-    }
-    flags = flags | FLAG_SMOOTH_TARGET_HEIGHT;
-}
-
-TCameraVolOptFollow::~TCameraVolOptFollow() {}
-
-TCameraVolOptFollow::TCameraVolOptFollow() {
-    flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
-    eye_rate = 0.65f;
-    follow_state = 0;
-    pad_110 = 0;
-}
-
-void TCameraFollow::set_target_yaw(s32 yaw) { target_yaw = yaw; }

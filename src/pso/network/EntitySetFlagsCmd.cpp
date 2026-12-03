@@ -9,10 +9,16 @@
 #include "pso/enemy/TEnemyTaskList.h"
 #include "pso/enemy/TObjEnemy.h"
 
-void G_SetEntitySetFlags_6x76::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
-    bswap_16((u16 *)&floor);
-    bswap_16((u16 *)&flags);
+void append_wave_member(TEnemyTaskList *list, TObjEnemy *enemy) {
+    if (list->m_count < list->m_capacity) {
+        list->m_enemies[list->m_count] = enemy;
+        list->m_records[list->m_count++] = (EnemySetRecord *)enemy->set_entry;
+    }
+}
+
+void build_6x76_set_entity_set_flags(G_SetEntitySetFlags_6x76 *cmd) {
+    cmd->header.subcommand = 0x76;
+    cmd->header.size = sizeof(G_SetEntitySetFlags_6x76) / 4;
 }
 
 void G_SetEntitySetFlags_6x76::send() {
@@ -20,16 +26,8 @@ void G_SetEntitySetFlags_6x76::send() {
     send_subcommand(this);
 }
 
-
-
-void build_6x76_set_entity_set_flags(G_SetEntitySetFlags_6x76 *cmd) {
-    cmd->header.subcommand = 0x76;
-    cmd->header.size = sizeof(G_SetEntitySetFlags_6x76) / 4;
-}
-
-void append_wave_member(TEnemyTaskList *list, TObjEnemy *enemy) {
-    if (list->m_count < list->m_capacity) {
-        list->m_enemies[list->m_count] = enemy;
-        list->m_records[list->m_count++] = (EnemySetRecord *)enemy->set_entry;
-    }
+void G_SetEntitySetFlags_6x76::bswap() {
+    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_16((u16 *)&floor);
+    bswap_16((u16 *)&flags);
 }

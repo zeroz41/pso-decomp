@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 // Camera math helpers, and the scripted camera's view update and playback
 // entry points.
 #include "types.h"

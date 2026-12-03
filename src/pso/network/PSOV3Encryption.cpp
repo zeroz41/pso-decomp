@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include <string.h>
 #include "pso/macros.h"

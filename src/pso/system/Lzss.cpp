@@ -11,63 +11,122 @@
 #define THRESHOLD 2
 #define NIL N
 
+void Lzss::set_range(u8 *src, s32 size, u8 *dst) {
+    in = src;
+    out = dst;
+    in_end = src + size;
+}
+
+u8 Lzss::get_byte() {
+    return *in++;
+}
+
+int Lzss::at_end() {
+    return in > in_end;
+}
+
+void Lzss::put_byte(u8 c) {
+    *out++ = c;
+}
+
+void Lzss::init_tree() {
+    s32 i;
+    for (i = N + 1; i <= N + 256; i++) {
+        rson[i] = NIL;
+    }
+    for (i = 0; i < N; i++) {
+        dad[i] = NIL;
+    }
+}
+
+void Lzss::insert_node(s32 r) {
+    u8 *key;
+    s32 i;
+    s32 p;
+    s32 cmp;
+
+    cmp = 1;
+    key = &text_buf[r];
+    p = N + 1 + key[0];
+    rson[r] = lson[r] = NIL;
+    match_length = 0;
+    for (;;) {
+        if (cmp >= 0) {
+            if (rson[p] != NIL) {
+                p = rson[p];
+            } else {
+                rson[p] = r;
+                dad[r] = p;
+                return;
+            }
+        } else {
+            if (lson[p] != NIL) {
+                p = lson[p];
+            } else {
+                lson[p] = r;
+                dad[r] = p;
+                return;
+            }
+        }
+        for (i = 1; i < F; i++) {
+            if ((cmp = key[i] - text_buf[p + i]) != 0) {
+                break;
+            }
+        }
+        if (i > match_length) {
+            match_position = p;
+            if ((match_length = i) >= F) {
+                break;
+            }
+        }
+    }
+    dad[r] = dad[p];
+    lson[r] = lson[p];
+    rson[r] = rson[p];
+    dad[lson[p]] = r;
+    dad[rson[p]] = r;
+    if (rson[dad[p]] == p) {
+        rson[dad[p]] = r;
+    } else {
+        lson[dad[p]] = r;
+    }
+    dad[p] = NIL;
+}
+
+void Lzss::delete_node(s32 p) {
+    s32 q;
+    if (dad[p] == NIL) {
+        return;
+    }
+    if (rson[p] == NIL) {
+        q = lson[p];
+    } else if (lson[p] == NIL) {
+        q = rson[p];
+    } else {
+        q = lson[p];
+        if (rson[q] != NIL) {
+            do {
+                q = rson[q];
+            } while (rson[q] != NIL);
+            rson[dad[q]] = lson[q];
+            dad[lson[q]] = dad[q];
+            lson[q] = lson[p];
+            dad[lson[p]] = q;
+        }
+        rson[q] = rson[p];
+        dad[rson[p]] = q;
+    }
+    dad[q] = dad[p];
+    if (rson[dad[p]] == p) {
+        rson[dad[p]] = q;
+    } else {
+        lson[dad[p]] = q;
+    }
+    dad[p] = NIL;
+}
+
 #pragma push
 #pragma opt_propagation off
-#pragma push
-#pragma opt_lifetimes off
-s32 Lzss::decode(u8 *src, s32 size, void *dst) {
-    s16 r = N - F;
-    u32 flags = 0;
-    u8 c;
-    u8 fc;
-    LzssHeader *header = (LzssHeader *)src;
-    s32 i;
-    s32 j;
-    u32 k;
-    u8 c2;
-    bswap_32(&header->size);
-    bswap_32(&header->coded_size);
-    set_range(src + sizeof(LzssHeader), header->coded_size, (u8 *)dst);
-    for (i = 0; i < N - F; i++) {
-        text_buf[i] = 0;
-    }
-    for (;;) {
-        if (((flags >>= 1) & 0x100) == 0) {
-            fc = get_byte();
-            if (at_end()) {
-                break;
-            }
-            flags = fc | 0xFF00;
-        }
-        if (flags & 1) {
-            c = get_byte();
-            if (at_end()) {
-                break;
-            }
-            put_byte(c);
-            text_buf[r++] = c;
-            r &= N - 1;
-        } else {
-            i = get_byte();
-            if (at_end()) {
-                break;
-            }
-            j = get_byte();
-            if (at_end()) {
-                break;
-            }
-            i |= (j & 0xF0) << 4;
-            for (k = 0; k <= (j & 0x0F) + THRESHOLD; k++) {
-                c2 = text_buf[(i + k) & (N - 1)];
-                put_byte(c2);
-                text_buf[r++] = c2;
-                r &= N - 1;
-            }
-        }
-    }
-    return out - (u8 *)dst;
-}
-#pragma pop
 
 s32 Lzss::encode(void *src, s32 size, u8 *dst) {
     u8 code_buf[17];
@@ -170,118 +229,60 @@ s32 Lzss::encode(void *src, s32 size, u8 *dst) {
     ::debug_print(msg);
     return codesize;
 }
-#pragma pop
+#pragma push
+#pragma opt_lifetimes off
 
-void Lzss::delete_node(s32 p) {
-    s32 q;
-    if (dad[p] == NIL) {
-        return;
-    }
-    if (rson[p] == NIL) {
-        q = lson[p];
-    } else if (lson[p] == NIL) {
-        q = rson[p];
-    } else {
-        q = lson[p];
-        if (rson[q] != NIL) {
-            do {
-                q = rson[q];
-            } while (rson[q] != NIL);
-            rson[dad[q]] = lson[q];
-            dad[lson[q]] = dad[q];
-            lson[q] = lson[p];
-            dad[lson[p]] = q;
-        }
-        rson[q] = rson[p];
-        dad[rson[p]] = q;
-    }
-    dad[q] = dad[p];
-    if (rson[dad[p]] == p) {
-        rson[dad[p]] = q;
-    } else {
-        lson[dad[p]] = q;
-    }
-    dad[p] = NIL;
-}
-
-void Lzss::insert_node(s32 r) {
-    u8 *key;
+s32 Lzss::decode(u8 *src, s32 size, void *dst) {
+    s16 r = N - F;
+    u32 flags = 0;
+    u8 c;
+    u8 fc;
+    LzssHeader *header = (LzssHeader *)src;
     s32 i;
-    s32 p;
-    s32 cmp;
-
-    cmp = 1;
-    key = &text_buf[r];
-    p = N + 1 + key[0];
-    rson[r] = lson[r] = NIL;
-    match_length = 0;
+    s32 j;
+    u32 k;
+    u8 c2;
+    bswap_32(&header->size);
+    bswap_32(&header->coded_size);
+    set_range(src + sizeof(LzssHeader), header->coded_size, (u8 *)dst);
+    for (i = 0; i < N - F; i++) {
+        text_buf[i] = 0;
+    }
     for (;;) {
-        if (cmp >= 0) {
-            if (rson[p] != NIL) {
-                p = rson[p];
-            } else {
-                rson[p] = r;
-                dad[r] = p;
-                return;
+        if (((flags >>= 1) & 0x100) == 0) {
+            fc = get_byte();
+            if (at_end()) {
+                break;
             }
+            flags = fc | 0xFF00;
+        }
+        if (flags & 1) {
+            c = get_byte();
+            if (at_end()) {
+                break;
+            }
+            put_byte(c);
+            text_buf[r++] = c;
+            r &= N - 1;
         } else {
-            if (lson[p] != NIL) {
-                p = lson[p];
-            } else {
-                lson[p] = r;
-                dad[r] = p;
-                return;
-            }
-        }
-        for (i = 1; i < F; i++) {
-            if ((cmp = key[i] - text_buf[p + i]) != 0) {
+            i = get_byte();
+            if (at_end()) {
                 break;
             }
-        }
-        if (i > match_length) {
-            match_position = p;
-            if ((match_length = i) >= F) {
+            j = get_byte();
+            if (at_end()) {
                 break;
+            }
+            i |= (j & 0xF0) << 4;
+            for (k = 0; k <= (j & 0x0F) + THRESHOLD; k++) {
+                c2 = text_buf[(i + k) & (N - 1)];
+                put_byte(c2);
+                text_buf[r++] = c2;
+                r &= N - 1;
             }
         }
     }
-    dad[r] = dad[p];
-    lson[r] = lson[p];
-    rson[r] = rson[p];
-    dad[lson[p]] = r;
-    dad[rson[p]] = r;
-    if (rson[dad[p]] == p) {
-        rson[dad[p]] = r;
-    } else {
-        lson[dad[p]] = r;
-    }
-    dad[p] = NIL;
+    return out - (u8 *)dst;
 }
-
-void Lzss::init_tree() {
-    s32 i;
-    for (i = N + 1; i <= N + 256; i++) {
-        rson[i] = NIL;
-    }
-    for (i = 0; i < N; i++) {
-        dad[i] = NIL;
-    }
-}
-
-void Lzss::put_byte(u8 c) {
-    *out++ = c;
-}
-
-int Lzss::at_end() {
-    return in > in_end;
-}
-
-u8 Lzss::get_byte() {
-    return *in++;
-}
-
-void Lzss::set_range(u8 *src, s32 size, u8 *dst) {
-    in = src;
-    out = dst;
-    in_end = src + size;
-}
+#pragma pop
+#pragma pop

@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #define OFFLINEGAMESCENE_CPP
 #include "pso/system/scene/OfflineGameScene.h"
 #include "pso/quest/TQuestManager.h"

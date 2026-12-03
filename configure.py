@@ -1228,11 +1228,15 @@ def _middleware_src_dir(unit: str) -> str:
 
 # Game areas built with deferred code generation: each file's functions are generated at its end, last to
 # first, so the files list them from the highest address down (temporary: the areas move one at a time).
-DEFERRED_AREAS: Tuple[str, ...] = ("pso/boss/", "pso/enemy/", "pso/object/", "pso/map/", "pso/npc/", "pso/ui/", "pso/player/", "pso/item/", "pso/weapon/", "pso/technique/", "pso/effect/")
+DEFERRED_AREAS: Tuple[str, ...] = ("pso/",)
+
+
+# Built without deferral by their flags (see GAME_EXCEPTIONS).
+NOT_DEFERRED: Tuple[str, ...] = ("pso/network/TLobby.cpp",)
 
 
 def _deferred(unit: str, options: Dict[str, Any]) -> Dict[str, Any]:
-    if not unit.startswith(DEFERRED_AREAS):
+    if not unit.startswith(DEFERRED_AREAS) or unit in NOT_DEFERRED:
         return options
     flags = options.get("cflags", cflags_pso)
     inline = next(f for f in flags if f.startswith("-inline "))
