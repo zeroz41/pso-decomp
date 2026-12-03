@@ -27,6 +27,29 @@ static NJS_POINT3COL volopt_sweep_line = {
     volopt_sweep_line_points, &volopt_sweep_line_colors[0].color, NULL, 4,
 };
 
+TBoss3VoloptSweepLine::TBoss3VoloptSweepLine(Vec *from, Vec *to, s32 spread, s32 lifetime) : TObject(tl_05) {
+    this->from = from;
+    this->to = to;
+    this->lifetime = lifetime;
+    {
+        Vec dir = *to;
+        subtract_vector(&dir, from);
+        length = 2.0f * vector_length(&dir);
+        direction_to_rotation_xy(&dir, &rotation_x, &rotation_y);
+    }
+    rotation_y -= spread * ANGLE_DEGREES(10) + (s32)(1820.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    sweep_speed = spread * (s32)(1820.0f * (__fmadds(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f) / (f32)lifetime));
+}
+
+TBoss3VoloptSweepLine::~TBoss3VoloptSweepLine() {}
+
+void TBoss3VoloptSweepLine::run_task() {
+    rotation_y += sweep_speed;
+    if (--lifetime <= 0) {
+        queue_destruction();
+    }
+}
+
 void TBoss3VoloptSweepLine::render() {
     Vec *end;
     s32 alpha;
@@ -52,27 +75,4 @@ void TBoss3VoloptSweepLine::render() {
     set_additive_blend();
     draw_line_list(&volopt_sweep_line, 1, 5);
     set_default_alpha_blend();
-}
-
-void TBoss3VoloptSweepLine::run_task() {
-    rotation_y += sweep_speed;
-    if (--lifetime <= 0) {
-        queue_destruction();
-    }
-}
-
-TBoss3VoloptSweepLine::~TBoss3VoloptSweepLine() {}
-
-TBoss3VoloptSweepLine::TBoss3VoloptSweepLine(Vec *from, Vec *to, s32 spread, s32 lifetime) : TObject(tl_05) {
-    this->from = from;
-    this->to = to;
-    this->lifetime = lifetime;
-    {
-        Vec dir = *to;
-        subtract_vector(&dir, from);
-        length = 2.0f * vector_length(&dir);
-        direction_to_rotation_xy(&dir, &rotation_x, &rotation_y);
-    }
-    rotation_y -= spread * ANGLE_DEGREES(10) + (s32)(1820.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    sweep_speed = spread * (s32)(1820.0f * (__fmadds(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f) / (f32)lifetime));
 }

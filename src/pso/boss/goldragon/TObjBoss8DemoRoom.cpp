@@ -21,16 +21,27 @@ BmlResourceDescriptor TObjBoss8DemoRoom::resource_desc = {
 };
 const char *TObjBoss8DemoRoom::name = "TObjBoss8DemoRoom";
 
-
 BmlResource *TObjBoss8DemoRoom::shared_resource_object;
 
-void TObjBoss8DemoRoom::render() {
-    set_texture_list(TObjBoss8DemoRoom::shared_resource_object->models[0].texlist);
-    push_matrix();
-    draw_chunk_object(TObjBoss8DemoRoom::shared_resource_object->models[0].model);
-    set_default_alpha_blend();
-    pop_matrix();
+s32 validate_6x0E_clear_negative_status_effects(G_ClientIDHeader *packet) {
+    return validate_subcommand_client(packet) ? 1 : 0;
 }
+
+void TObjBoss8DemoRoom::load_resource() {
+    TObjBoss8DemoRoom::shared_resource_object = new BmlResource(1, &TObjBoss8DemoRoom::resource_desc, 0, 0, NULL);
+}
+
+void TObjBoss8DemoRoom::free_static_instance() {
+    if (TObjBoss8DemoRoom::shared_resource_object != 0) {
+        delete TObjBoss8DemoRoom::shared_resource_object;
+        TObjBoss8DemoRoom::shared_resource_object = 0;
+    }
+}
+
+TObjBoss8DemoRoom::TObjBoss8DemoRoom(TObject *parent) : TObject(parent) {
+    m_name = TObjBoss8DemoRoom::name;
+}
+TObjBoss8DemoRoom::~TObjBoss8DemoRoom() {}
 
 // Scrolls the UVs of the room model's first two child meshes.
 void TObjBoss8DemoRoom::run_task() {
@@ -41,23 +52,11 @@ void TObjBoss8DemoRoom::run_task() {
         this->queue_destruction();
     }
 }
-TObjBoss8DemoRoom::~TObjBoss8DemoRoom() {}
 
-TObjBoss8DemoRoom::TObjBoss8DemoRoom(TObject *parent) : TObject(parent) {
-    m_name = TObjBoss8DemoRoom::name;
-}
-
-void TObjBoss8DemoRoom::free_static_instance() {
-    if (TObjBoss8DemoRoom::shared_resource_object != 0) {
-        delete TObjBoss8DemoRoom::shared_resource_object;
-        TObjBoss8DemoRoom::shared_resource_object = 0;
-    }
-}
-
-void TObjBoss8DemoRoom::load_resource() {
-    TObjBoss8DemoRoom::shared_resource_object = new BmlResource(1, &TObjBoss8DemoRoom::resource_desc, 0, 0, NULL);
-}
-
-s32 validate_6x0E_clear_negative_status_effects(G_ClientIDHeader *packet) {
-    return validate_subcommand_client(packet) ? 1 : 0;
+void TObjBoss8DemoRoom::render() {
+    set_texture_list(TObjBoss8DemoRoom::shared_resource_object->models[0].texlist);
+    push_matrix();
+    draw_chunk_object(TObjBoss8DemoRoom::shared_resource_object->models[0].model);
+    set_default_alpha_blend();
+    pop_matrix();
 }

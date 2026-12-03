@@ -1,5 +1,4 @@
 #include "pso/system/BmlAccessors.h"
-#pragma defer_codegen on
 
 #include "pso/system/BmlResource.h"
 #include "pso/system/ModelNodePositionCapture.h"
@@ -24,7 +23,6 @@
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include <ginja/TextureState.h>
 #include "pso/boss/darkfalz/TObjDFDemo5.h"
-
 
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixOps.h>
@@ -94,6 +92,7 @@ TObjDFDemo3::~TObjDFDemo3() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjDFDemo3::run_task() {
     s32 current_timer;
     s32 next_timer;

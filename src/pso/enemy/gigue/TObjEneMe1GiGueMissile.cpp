@@ -25,9 +25,78 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 
-
 BmlResource *gigue_missile_resource;
 const char *me1_gi_gue_missile_name = "TObjEneMe1GiGueMissile";
+
+void TObjEneMe1GiGueMissile::init_global() { gigue_missile_resource = TObjEneMe1GiGue::get_resource(); }
+
+void TObjEneMe1GiGueMissile::free_global() {}
+
+TObjEneMe1GiGueMissile::TObjEneMe1GiGueMissile(TObjBase *owner, Vec *from, Vec *to, f32 speed, f32 power)
+    : TNeedleShoot(owner, from, to) {
+    m_name = me1_gi_gue_missile_name;
+    this->power = power;
+    this->speed = speed;
+    play_sound_effect(0x4002A600, &pos, 0, 0);
+    if (this->owner != NULL) {
+        owner_id = this->owner->get_entity_id();
+    }
+    if (collider != NULL) {
+        collider->bodies->radius = 1.0f;
+    }
+    contact_mode = 1;
+}
+
+#pragma push
+#pragma opt_common_subs off
+
+void TObjEneMe1GiGueMissile::run_task() {
+    f32 frame;
+    owner = find_entity_by_id(owner_id);
+    if (owner == 0) {
+        TObject::queue_destruction();
+        return;
+    }
+    motion_frame += 1.0f;
+    frame = motion_frame;
+    if (frame >= 20.0f) {
+        motion_frame = frame - 20.0f;
+    }
+    update_position();
+    update_lifetime();
+    check_target_hit(1);
+}
+#pragma pop
+
+void TObjEneMe1GiGueMissile::render() {
+    if (gigue_missile_resource == NULL) {
+        TObject::queue_destruction();
+        return;
+    }
+    push_matrix();
+    begin_effect_render();
+    post_translate_matrix(&pos.x);
+    rotate_matrix_y(NULL, rotation_y);
+    rotate_matrix_x(NULL, rotation_x);
+    set_texture_list(gigue_missile_resource->models[1].texlist);
+    set_motion_packed_rotation();
+    draw_model_motion(get_bml_model(gigue_missile_resource, 1), get_bml_motion(gigue_missile_resource, 5), motion_frame);
+    clear_motion_packed_rotation();
+    end_effect_render();
+    pop_matrix();
+}
+
+TObjEneMe1GiGueMissile::~TObjEneMe1GiGueMissile() {
+
+}
+
+void TObjEneMe1GiGueMissile::create(TObjBase *owner, Vec *from, Vec *to, f32 speed, f32 power) {
+    new TObjEneMe1GiGueMissile(owner, from, to, speed, power);
+}
+
+void TObjEneMe1GiGueMissile::on_target_hit(TObjCollidable *target) { explode(&target->position); TObject::queue_destruction(); }
+
+void TObjEneMe1GiGueMissile::on_wall_hit() { explode(&pos); TObject::queue_destruction(); }
 
 void TObjEneMe1GiGueMissile::explode(const Vec *pos) {
     TObjPlayer *p;
@@ -50,72 +119,3 @@ void TObjEneMe1GiGueMissile::explode(const Vec *pos) {
         }
     }
 }
-
-void TObjEneMe1GiGueMissile::on_wall_hit() { explode(&pos); TObject::queue_destruction(); }
-
-void TObjEneMe1GiGueMissile::on_target_hit(TObjCollidable *target) { explode(&target->position); TObject::queue_destruction(); }
-
-void TObjEneMe1GiGueMissile::create(TObjBase *owner, Vec *from, Vec *to, f32 speed, f32 power) {
-    new TObjEneMe1GiGueMissile(owner, from, to, speed, power);
-}
-
-TObjEneMe1GiGueMissile::~TObjEneMe1GiGueMissile() {
-
-}
-
-void TObjEneMe1GiGueMissile::render() {
-    if (gigue_missile_resource == NULL) {
-        TObject::queue_destruction();
-        return;
-    }
-    push_matrix();
-    begin_effect_render();
-    post_translate_matrix(&pos.x);
-    rotate_matrix_y(NULL, rotation_y);
-    rotate_matrix_x(NULL, rotation_x);
-    set_texture_list(gigue_missile_resource->models[1].texlist);
-    set_motion_packed_rotation();
-    draw_model_motion(get_bml_model(gigue_missile_resource, 1), get_bml_motion(gigue_missile_resource, 5), motion_frame);
-    clear_motion_packed_rotation();
-    end_effect_render();
-    pop_matrix();
-}
-
-#pragma push
-#pragma opt_common_subs off
-void TObjEneMe1GiGueMissile::run_task() {
-    f32 frame;
-    owner = find_entity_by_id(owner_id);
-    if (owner == 0) {
-        TObject::queue_destruction();
-        return;
-    }
-    motion_frame += 1.0f;
-    frame = motion_frame;
-    if (frame >= 20.0f) {
-        motion_frame = frame - 20.0f;
-    }
-    update_position();
-    update_lifetime();
-    check_target_hit(1);
-}
-#pragma pop
-
-TObjEneMe1GiGueMissile::TObjEneMe1GiGueMissile(TObjBase *owner, Vec *from, Vec *to, f32 speed, f32 power)
-    : TNeedleShoot(owner, from, to) {
-    m_name = me1_gi_gue_missile_name;
-    this->power = power;
-    this->speed = speed;
-    play_sound_effect(0x4002A600, &pos, 0, 0);
-    if (this->owner != NULL) {
-        owner_id = this->owner->get_entity_id();
-    }
-    if (collider != NULL) {
-        collider->bodies->radius = 1.0f;
-    }
-    contact_mode = 1;
-}
-
-void TObjEneMe1GiGueMissile::free_global() {}
-
-void TObjEneMe1GiGueMissile::init_global() { gigue_missile_resource = TObjEneMe1GiGue::get_resource(); }

@@ -22,139 +22,6 @@
 
 const char *dark_gun_center_name = "TObjEneDarkGunCenter";
 
-void TObjEneDarkGunCenter::send_gunners_home() {
-    s32 i;
-    for (i = 0; i < gunner_count; i++) {
-        TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
-        if (gunner != NULL) {
-            gunner->return_home_or_wait();
-        }
-    }
-}
-
-s32 TObjEneDarkGunCenter::all_gunners_landed() {
-    s32 i;
-    for (i = 0; i < gunner_count; i++) {
-        TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
-        if (gunner != NULL) {
-            if (!gunner->is_on_ground()) {
-                return 0;
-            }
-        }
-    }
-    return 1;
-}
-
-void TObjEneDarkGunCenter::hide_gunners() {
-    s32 i;
-    state_timer = 120;
-    state = 6;
-    for (i = 0; i < gunner_count; i++) {
-        TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
-        if (gunner != NULL) {
-            gunner->start_hide();
-        }
-    }
-}
-
-void TObjEneDarkGunCenter::start_gunners_attack() {
-    s32 i;
-    state_timer = 420;
-    state = 5;
-    for (i = 0; i < gunner_count; i++) {
-        TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
-        if (gunner != NULL) {
-            gunner->run_attack_action();
-        }
-    }
-}
-
-void TObjEneDarkGunCenter::move_gunners() {
-    s32 i;
-    for (i = 0; i < gunner_count; i++) {
-        TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
-        if (gunner != NULL) {
-            gunner->start_move();
-        }
-    }
-    state_timer = 120;
-    state = 4;
-}
-
-s32 TObjEneDarkGunCenter::select_death_gunner() {
-    TObjEneDarkGunner *gunners[16];
-    s32 n;
-    s32 i;
-    s32 j;
-    n = 0;
-    for (i = 0; i < gunner_count; i++) {
-        gunners[i] = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
-        if (gunners[i] != NULL) {
-            n++;
-        }
-    }
-    if (n == 0) {
-        return 0;
-    }
-    do {
-        selected_gunner++;
-        if (selected_gunner >= gunner_count) {
-            selected_gunner = 0;
-        }
-    } while (gunners[selected_gunner] == NULL);
-    for (j = 0; j < gunner_count; j++) {
-        if (gunners[j] != NULL) {
-            if (j == selected_gunner) {
-                gunners[j]->become_death_gunner();
-            } else {
-                gunners[j]->become_dark_gunner();
-            }
-        }
-    }
-    return 1;
-}
-
-void TObjEneDarkGunCenter::gather_gunners() {
-    s32 k;
-    TObjEneDarkGunner *a;
-    TObjEneDarkGunner *gunner;
-    s32 m;
-    TObjEneDarkGunner *b;
-    s32 i;
-    s32 j;
-    gunner_count = 0;
-    for (k = registered_player_count; k < registered_player_count + registered_enemy_count; k++) {
-        gunner = (TObjEneDarkGunner *)TObjPlayer::get_player_data(k);
-        if (gunner != NULL && gunner->check_value_equals(dark_gunner_class_name) &&
-            parameters[0] == gunner->parameters[0] && room == gunner->room) {
-            gunner->center_id = entity_id;
-            gunner_ids[gunner_count++] = gunner->get_entity_id();
-            if (gunner_count >= ARRAY_COUNT(gunner_ids)) {
-                break;
-            }
-        }
-    }
-    for (m = gunner_count; m < ARRAY_COUNT(gunner_ids); m++) {
-        gunner_ids[m] = NO_ENTITY_ID;
-    }
-    for (i = 0; i < gunner_count - 1; i++) {
-        for (j = i + 1; j < gunner_count; j++) {
-            a = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
-            b = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[j]);
-            if (a != NULL && b != NULL && a->parameters[1] > b->parameters[1]) {
-                u16 t = gunner_ids[i];
-                gunner_ids[i] = gunner_ids[j];
-                gunner_ids[j] = t;
-            }
-        }
-    }
-}
-
-void TObjEneDarkGunCenter::run_demo_task() {  }
-void TObjEneDarkGunCenter::render() {  }
-
-#pragma defer_codegen on
-
 TObjEneDarkGunCenter::TObjEneDarkGunCenter(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     s32 i;
     m_name = dark_gun_center_name;
@@ -273,6 +140,137 @@ void TObjEneDarkGunCenter::run_task() {
         } else if ((despawn_timer = t - 1) <= 0) {
             send_entity_set_flags();
             queue_destruction();
+        }
+    }
+}
+void TObjEneDarkGunCenter::render() {  }
+
+void TObjEneDarkGunCenter::run_demo_task() {  }
+
+void TObjEneDarkGunCenter::gather_gunners() {
+    s32 k;
+    TObjEneDarkGunner *a;
+    TObjEneDarkGunner *gunner;
+    s32 m;
+    TObjEneDarkGunner *b;
+    s32 i;
+    s32 j;
+    gunner_count = 0;
+    for (k = registered_player_count; k < registered_player_count + registered_enemy_count; k++) {
+        gunner = (TObjEneDarkGunner *)TObjPlayer::get_player_data(k);
+        if (gunner != NULL && gunner->check_value_equals(dark_gunner_class_name) &&
+            parameters[0] == gunner->parameters[0] && room == gunner->room) {
+            gunner->center_id = entity_id;
+            gunner_ids[gunner_count++] = gunner->get_entity_id();
+            if (gunner_count >= ARRAY_COUNT(gunner_ids)) {
+                break;
+            }
+        }
+    }
+    for (m = gunner_count; m < ARRAY_COUNT(gunner_ids); m++) {
+        gunner_ids[m] = NO_ENTITY_ID;
+    }
+    for (i = 0; i < gunner_count - 1; i++) {
+        for (j = i + 1; j < gunner_count; j++) {
+            a = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
+            b = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[j]);
+            if (a != NULL && b != NULL && a->parameters[1] > b->parameters[1]) {
+                u16 t = gunner_ids[i];
+                gunner_ids[i] = gunner_ids[j];
+                gunner_ids[j] = t;
+            }
+        }
+    }
+}
+
+s32 TObjEneDarkGunCenter::select_death_gunner() {
+    TObjEneDarkGunner *gunners[16];
+    s32 n;
+    s32 i;
+    s32 j;
+    n = 0;
+    for (i = 0; i < gunner_count; i++) {
+        gunners[i] = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
+        if (gunners[i] != NULL) {
+            n++;
+        }
+    }
+    if (n == 0) {
+        return 0;
+    }
+    do {
+        selected_gunner++;
+        if (selected_gunner >= gunner_count) {
+            selected_gunner = 0;
+        }
+    } while (gunners[selected_gunner] == NULL);
+    for (j = 0; j < gunner_count; j++) {
+        if (gunners[j] != NULL) {
+            if (j == selected_gunner) {
+                gunners[j]->become_death_gunner();
+            } else {
+                gunners[j]->become_dark_gunner();
+            }
+        }
+    }
+    return 1;
+}
+
+void TObjEneDarkGunCenter::move_gunners() {
+    s32 i;
+    for (i = 0; i < gunner_count; i++) {
+        TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
+        if (gunner != NULL) {
+            gunner->start_move();
+        }
+    }
+    state_timer = 120;
+    state = 4;
+}
+
+void TObjEneDarkGunCenter::start_gunners_attack() {
+    s32 i;
+    state_timer = 420;
+    state = 5;
+    for (i = 0; i < gunner_count; i++) {
+        TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
+        if (gunner != NULL) {
+            gunner->run_attack_action();
+        }
+    }
+}
+
+void TObjEneDarkGunCenter::hide_gunners() {
+    s32 i;
+    state_timer = 120;
+    state = 6;
+    for (i = 0; i < gunner_count; i++) {
+        TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
+        if (gunner != NULL) {
+            gunner->start_hide();
+        }
+    }
+}
+
+s32 TObjEneDarkGunCenter::all_gunners_landed() {
+    s32 i;
+    for (i = 0; i < gunner_count; i++) {
+        TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
+        if (gunner != NULL) {
+            if (!gunner->is_on_ground()) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
+void TObjEneDarkGunCenter::send_gunners_home() {
+    s32 i;
+    for (i = 0; i < gunner_count; i++) {
+        TObjEneDarkGunner *gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
+        if (gunner != NULL) {
+            gunner->return_home_or_wait();
         }
     }
 }

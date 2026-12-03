@@ -3,7 +3,7 @@
 #include "pso/enemy/darkgunner/DarkGunner.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
-#pragma defer_codegen on
+
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
@@ -47,18 +47,15 @@
 
 #include <stdlib.h>
 
-
 #include "pso/render/render_util.h"
 
 #include <ginja/ProjectedStripDraw.h>
 
 #include <ginja/MatrixStack.h>
 
-
 #include "pso/map/CsnQuery.h"
 
 #include "pso/system/task/TObject.h"
-
 
 #include "pso/system/vector.h"
 
@@ -107,16 +104,12 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-
 extern "C" {
 player_stats *dark_gunner_base_params_by_variant[1];
 
 AttackParams *dark_gunner_attack_params_by_variant[1];
 
 ActorParamBlock *dark_gunner_resistance_params_by_variant[1];
-
-
-
 
 const char *bm_ene_darkgunner_model_names[5] = {
     "re5_b_cly_cy_line.nj", "re5_b_gunner_body.nj", "re5_b_rcly_cy_line.nj", "shockwave.nj",
@@ -191,11 +184,6 @@ extern NJS_TEXLIST *dark_gunner_rcly_line_texlist;
 
 extern NJS_OBJECT *dark_gunner_shadow_chunk_object;
 
-}
-
-extern "C" {
-
-
 
 extern s32 dark_gunner_polygon_update_tick;
 
@@ -233,7 +221,6 @@ inline f32 max_f32_b(f32 a, f32 b) {
 
 #pragma pop
 f32 dark_gunner_shot_speed;
-
 
 BmlResource *TObjEneDarkGunner::bml_resource; // bm_ene_darkgunner.bml
 
@@ -277,9 +264,8 @@ void TObjEneDarkGunner::run_move_action() {  }
 void TObjEneDarkGunner::run_idle_action() {  }
 
 void TObjEneDarkGunner::refresh_target() {  }
-}
 
-extern "C" {
+
 TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) : TObjEnemyCustom(parent) {
     s32 i;
 
@@ -390,6 +376,7 @@ void *TObjEneDarkGunner::create(EnemyPlacement *set_data) {
 #pragma dont_inline off
 #pragma inline_depth(4)
 extern "C" {
+
 void TObjEneDarkGunner::run_task() {
     if (dark_gunner_polygon_update_tick != actor_frame_tick) {
         dark_gunner_polygon_update_tick = actor_frame_tick;
@@ -487,6 +474,7 @@ void TObjEneDarkGunner::return_home_or_wait() {
 
 #pragma pop
 extern "C" {
+
 void TObjEneDarkGunner::update_wait() {
     switch (state) {
     case 0:
@@ -520,6 +508,7 @@ void TObjEneDarkGunner::start_move() {
 #pragma dont_inline off
 #pragma inline_depth(4)
 extern "C" {
+
 void TObjEneDarkGunner::update_move() {
     clear_actor_flags(0x40000);
     switch ((s32)state) {
@@ -634,6 +623,7 @@ void TObjEneDarkGunner::update_move() {
 #pragma push
 #pragma opt_loop_invariants off
 extern "C" {
+
 void TObjEneDarkGunner::update_attack() {
     switch ((s32)state) {
     case 0:
@@ -736,6 +726,7 @@ void TObjEneDarkGunner::update_attack() {
 
 #pragma pop
 extern "C" {
+
 void TObjEneDarkGunner::run_hit_reaction() {
     s16 cur_mode;
     TObjEneDarkGunCenter *center;
@@ -933,6 +924,7 @@ void TObjEneDarkGunner::render_shadow() {
 #pragma push
 #pragma opt_loop_invariants off
 extern "C" {
+
 void TObjEneDarkGunner::spawn_hamon_effects(s32 type, s32 variant, f32 scale) {
     Vec p;
     HamonOffsets ofs = hamon_effect_offset_table;
@@ -1109,6 +1101,7 @@ void TObjEneDarkGunner::load_params() {
 #pragma auto_inline on
 #pragma dont_inline off
 extern "C" {
+
 void TObjEneDarkGunner::step_along_ground() {
     Vec pos;
     s32 ang;
@@ -1161,6 +1154,7 @@ void TObjEneDarkGunner::step_along_ground() {
 
 #pragma pop
 extern "C" {
+
 s32 TObjEneDarkGunner::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
         clear_state7_flag();

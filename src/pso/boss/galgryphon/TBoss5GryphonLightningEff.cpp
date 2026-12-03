@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/ui/window/WindowVertexBufferAbi.h"
 #include "pso/system/memory.h"
 #include "pso/effect/particle/ParticleFactory.h"

@@ -6,10 +6,7 @@
 #include "pso/object/ambient/PointLight.h"
 #include "pso/system/vector.h"
 
-
 const char *TBoss2LaserLight::name = "TBoss2LaserLight";
-
-#pragma defer_codegen on
 
 TBoss2LaserLight::TBoss2LaserLight(TObject *parent, Vec *position) : TObject(parent) {
     m_name = TBoss2LaserLight::name;

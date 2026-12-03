@@ -27,9 +27,6 @@
 #include <ginja/MatrixTransforms.h>
 #include "AngleUnits.h"
 
-
-#pragma defer_codegen on
-
 const char *TObjDFDemo0::name = "TObjDFDemo0";
 const ModelNodeSpec TObjDFDemo0::model_node_entries[7] = {
     {9, 1, 0}, {7, 1, 0}, {5, 2, 0}, {4, 2, 0}, {6, 2, 0}, {3, 5, 0}, {3, 94, 0},
@@ -53,9 +50,7 @@ CameraPlayback df_demo0_camera_playback = {0, 1, 0, 0.0f, 0.5f};
 Vec df_demo0_burst_offsets[5] = {
     {0.0f, 0.0f, 0.0f}, {30.0f, 0.0f, 60.0f}, {0.0f, 60.0f, 0.0f}, {-30.0f, 0.0f, 60.0f}, {0.0f, 120.0f, 0.0f},
 };
-}
 
-extern "C" {
 // The translation applied before drawing the body models.
 Vec df_demo0_model_offset = {0.0f, 0.0f, -120.0f};
 }
@@ -67,6 +62,7 @@ TObjDFDemo0 *TObjDFDemo0::create(TObject *parent) {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+
 TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     s32 k;
     BmlResource *h;

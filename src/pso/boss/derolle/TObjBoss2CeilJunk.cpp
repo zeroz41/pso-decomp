@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/vector.h"
 #include "types.h"
 #include "pso/boss/derolle/TObjBoss2CeilJunk.h"

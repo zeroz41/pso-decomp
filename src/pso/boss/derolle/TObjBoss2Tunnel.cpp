@@ -28,7 +28,6 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "ArrayCount.h"
 #include "fused.h"
-#pragma defer_codegen on
 
 u32 TObjBoss2Tunnel::global_flags;
 // Two sibling nodes of common model 10 (clear_target_flags); TObjBoss2TunnelSlide slides them apart
@@ -38,7 +37,6 @@ NJS_OBJECT *boss2_tunnel_slide_node_a;
 
 static const Vec boss2_tunnel_raft_splash_offsets[2] = {{3.0f, 0.0f, -5.0f}, {-3.0f, 0.0f, -5.0f}};
 const char *TObjBoss2Tunnel::name = "TObjBoss2Tunnel";
-
 
 s32 boss2_tunnel_model_index_table[6] = {
     0x14, 0xe, 0xf, 0x10,
@@ -95,6 +93,7 @@ TObjBoss2TunnelSlide::~TObjBoss2TunnelSlide() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjBoss2TunnelSlide::run_task() {
     f32 offset;
     frame = frame + 1;
@@ -112,6 +111,7 @@ void TObjBoss2TunnelSlide::run_task() {
 }
 
 #pragma pop
+
 void TObjBoss2Tunnel::clear_target_flags() {
     NJS_OBJECT *first;
     NJS_OBJECT *second;
@@ -254,7 +254,6 @@ void TObjBoss2Tunnel::restore_fog() {
     TObjBoss2Tunnel::global_flags |= 4;
 }
 
-
 s32 TObjBoss2Tunnel::current_texture_index() {
     if (texture_frame == 0) {
         return 0;
@@ -302,6 +301,7 @@ void TObjBoss2Tunnel::update_particles() {
 }
 
 #pragma fp_contract on
+
 void TObjBoss2Tunnel::run_task() {
     f32 tmp;
     s32 flag;
@@ -547,6 +547,7 @@ void TObjBoss2Tunnel::run_task() {
     }
 }
 #pragma fp_contract reset
+
 
 void TObjBoss2Tunnel::render() {
     GinjaTextureState *saved;

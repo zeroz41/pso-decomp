@@ -28,7 +28,6 @@
 #include "pso/enemy/sorcerer/Re4BitData.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
-#pragma defer_codegen on
 
 NJS_OBJECT *re4_bit_model;
 NJS_TEXLIST *re4_bit_texture_list;
@@ -195,6 +194,7 @@ void TObjEneRe4Bit::update_position_flag() {
     }
     behavior_flags |= 0x800;
 }
+
 
 void TObjEneRe4Bit::update_homing_velocity() {
     Vec dir;
@@ -374,6 +374,7 @@ void TObjEneRe4Bit::handle_event(s32 mode) {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+
 void TObjEneRe4Bit::update_raise_state(s32 reason) {
     u32 flags;
     switch (reason) {
@@ -417,6 +418,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneRe4Bit::update_lower_state(s32 reason) {
     switch (reason) {
     case 4:
@@ -467,6 +469,7 @@ void TObjEneRe4Bit::update_damage_state(s32 reason) {
         return;
     }
 }
+
 
 void TObjEneRe4Bit::update_death_state(s32 reason) {
     u32 flags;

@@ -28,11 +28,52 @@ BmlResourceDescriptor bm_obj_boss8_piller_resource_descriptor = {
 };
 const char *TObjBoss8Piller::class_name = "TObjBoss8Piller";
 
-
 BmlResource *TObjBoss8Piller::shared_resource;
 
+extern "C" {
+
+void TObjBoss8Piller::load_resource_descriptor() {
+    TObjBoss8Piller::shared_resource = new BmlResource(5, &bm_obj_boss8_piller_resource_descriptor, 0, 0, NULL);
+}
+
+void TObjBoss8Piller::free_held_object() {
+    if (TObjBoss8Piller::shared_resource != NULL) {
+        delete TObjBoss8Piller::shared_resource;
+        TObjBoss8Piller::shared_resource = NULL;
+    }
+}
+
+}
+
+TObjBoss8Piller::TObjBoss8Piller(TObject *parent, Vec *pos, f32, u16 dragon_id) : TObject(parent) {
+    m_name = TObjBoss8Piller::class_name;
+    VecCopy(&this->position, pos);
+    this->position.y = 0.0f;
+    this->frame = 0.0f;
+    this->dragon_id = dragon_id;
+    this->frame = 3.0f * ((1.0f / 32768.0f) * (f32)rand());
+    this->motion = TObjBoss8Piller::shared_resource->motions[0].motion;
+}
+
+TObjBoss8Piller::~TObjBoss8Piller() {}
 
 extern "C" {
+
+void TObjBoss8Piller::run_task() {
+    TBoss8Dragon *dragon;
+    u32 last_frame;
+    this->frame += 1.0f;
+    dragon = (TBoss8Dragon *)get_enemy_entity(this->dragon_id);
+    if (dragon != NULL) {
+        dragon->apply_pillar_attack(&this->position, 25.0f);
+    }
+    last_frame = this->motion->nbFrame - 1;
+    if (this->frame >= (f32)last_frame) {
+        this->frame = (f32)last_frame;
+        this->queue_destruction();
+    }
+}
+
 void TObjBoss8Piller::render() {
     NJS_OBJECT *model;
 
@@ -51,45 +92,4 @@ void TObjBoss8Piller::render() {
         set_default_alpha_blend();
     }
 }
-void TObjBoss8Piller::run_task() {
-    TBoss8Dragon *dragon;
-    u32 last_frame;
-    this->frame += 1.0f;
-    dragon = (TBoss8Dragon *)get_enemy_entity(this->dragon_id);
-    if (dragon != NULL) {
-        dragon->apply_pillar_attack(&this->position, 25.0f);
-    }
-    last_frame = this->motion->nbFrame - 1;
-    if (this->frame >= (f32)last_frame) {
-        this->frame = (f32)last_frame;
-        this->queue_destruction();
-    }
-}
-}
-
-
-TObjBoss8Piller::~TObjBoss8Piller() {}
-
-TObjBoss8Piller::TObjBoss8Piller(TObject *parent, Vec *pos, f32, u16 dragon_id) : TObject(parent) {
-    m_name = TObjBoss8Piller::class_name;
-    VecCopy(&this->position, pos);
-    this->position.y = 0.0f;
-    this->frame = 0.0f;
-    this->dragon_id = dragon_id;
-    this->frame = 3.0f * ((1.0f / 32768.0f) * (f32)rand());
-    this->motion = TObjBoss8Piller::shared_resource->motions[0].motion;
-}
-
-extern "C" {
-
-void TObjBoss8Piller::free_held_object() {
-    if (TObjBoss8Piller::shared_resource != NULL) {
-        delete TObjBoss8Piller::shared_resource;
-        TObjBoss8Piller::shared_resource = NULL;
-    }
-}
-void TObjBoss8Piller::load_resource_descriptor() {
-    TObjBoss8Piller::shared_resource = new BmlResource(5, &bm_obj_boss8_piller_resource_descriptor, 0, 0, NULL);
-}
-
 }

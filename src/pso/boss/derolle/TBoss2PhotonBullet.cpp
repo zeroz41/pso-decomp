@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "types.h"
 #include "pso/boss/derolle/TBoss2BreakUp.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
@@ -13,7 +11,6 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 
 #include "pso/boss/derolle/TBoss2PhotonBullet.h"
-
 
 #include "pso/system/vector.h"
 
@@ -30,7 +27,6 @@
 #include "pso/object/base/ActorCollision.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
-
 
 // The bullet level table, the two hit-check arguments and the class names, in their original .rodata order.
 const Boss2PhotonLevel TBoss2PhotonPad::bullet_level_param_table[3] = {
@@ -99,6 +95,7 @@ TBoss2PhotonBullet::~TBoss2PhotonBullet() {
     if (effect != NULL) { effect->queue_destruction(); effect = NULL; }
 }
 
+
 void TBoss2PhotonBullet::run_task() {
     if (travel.y > 8.7f) {
         fall += 0.05f;
@@ -140,6 +137,7 @@ void TBoss2PhotonBullet::run_task() {
         queue_destruction();
     }
 }
+
 
 void TBoss2PhotonBullet::render() {
     if (grounded & 1) {

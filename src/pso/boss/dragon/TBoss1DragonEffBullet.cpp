@@ -16,7 +16,43 @@ extern "C" {
 const s32 *dragon_fireball_particle_ids;
 }
 
-void TBoss1DragonEffBullet::render() {}
+void TBoss1Dragon::select_fireball_particle_table() {
+    switch (TBoss1Dragon::isV2Mode()) {
+    case 0:
+        dragon_fireball_particle_ids = dragon_fireball_particle_ids_v1;
+        return;
+    case 1:
+        dragon_fireball_particle_ids = dragon_fireball_particle_ids_v2;
+        return;
+    }
+}
+
+TBoss1DragonEffBullet::TBoss1DragonEffBullet(TObject *parent, const Vec *start, const Vec *target)
+    : TObject(parent) {
+    m_name = TBoss1DragonEffBullet::name;
+    VecCopy(&position, start);
+    VecCopy(&direction, target);
+    subtract_vector(&direction, &position);
+    target_distance = normalize_vector_safe(&direction);
+    traveled_distance = 0.0f;
+    lifetime = 0;
+    state = 0;
+    trail = NULL;
+    secondary_emitter = NULL;
+    play_sound_effect(0x4003B20B, &position, 0, 0);
+}
+
+TBoss1DragonEffBullet::~TBoss1DragonEffBullet() {
+    if (secondary_emitter != NULL) {
+        secondary_emitter->queue_destruction();
+        secondary_emitter = NULL;
+    }
+    if (trail != NULL) {
+        trail->queue_destruction();
+        trail = NULL;
+    }
+}
+
 
 void TBoss1DragonEffBullet::run_task() {
     switch (state) {
@@ -74,39 +110,4 @@ void TBoss1DragonEffBullet::run_task() {
     }
 }
 
-TBoss1DragonEffBullet::~TBoss1DragonEffBullet() {
-    if (secondary_emitter != NULL) {
-        secondary_emitter->queue_destruction();
-        secondary_emitter = NULL;
-    }
-    if (trail != NULL) {
-        trail->queue_destruction();
-        trail = NULL;
-    }
-}
-
-TBoss1DragonEffBullet::TBoss1DragonEffBullet(TObject *parent, const Vec *start, const Vec *target)
-    : TObject(parent) {
-    m_name = TBoss1DragonEffBullet::name;
-    VecCopy(&position, start);
-    VecCopy(&direction, target);
-    subtract_vector(&direction, &position);
-    target_distance = normalize_vector_safe(&direction);
-    traveled_distance = 0.0f;
-    lifetime = 0;
-    state = 0;
-    trail = NULL;
-    secondary_emitter = NULL;
-    play_sound_effect(0x4003B20B, &position, 0, 0);
-}
-
-void TBoss1Dragon::select_fireball_particle_table() {
-    switch (TBoss1Dragon::isV2Mode()) {
-    case 0:
-        dragon_fireball_particle_ids = dragon_fireball_particle_ids_v1;
-        return;
-    case 1:
-        dragon_fireball_particle_ids = dragon_fireball_particle_ids_v2;
-        return;
-    }
-}
+void TBoss1DragonEffBullet::render() {}

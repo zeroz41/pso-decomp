@@ -11,26 +11,14 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
 
-#pragma push
 const char *TObjBoss5PillarDemo::name = "TObjBoss5PillarDemo";
-#pragma pop
+void pillar_demo_stub_b(void) {  }
 
-void clear_pillar_target_refs(void) {
-    if (boss5_common_bml_resource != NULL) {
-        BmlModelEntry *models = boss5_common_bml_resource->models;
-        clear_child_target_refs(models[7].model, models[6].model);
-    }
-}
+void pillar_demo_stub_a(void) {  }
 
-void TObjBoss5PillarDemo::update_active_pillar() {
-    if (boss5_common_bml_resource != NULL) {
-        BmlModelEntry *models = boss5_common_bml_resource->models;
-        clear_chain_flags(models[7].model, models[6].model);
-    }
-}
-
-TObjBoss5PillarDemo::~TObjBoss5PillarDemo() {
-
+TObjBoss5PillarDemo *TObjBoss5PillarDemo::create() {
+    NJS_OBJECT *model = boss5_common_bml_resource->models[3].model;
+    return new TObjBoss5PillarDemo(tl_02, (Vec *)model->pos);
 }
 
 TObjBoss5PillarDemo::TObjBoss5PillarDemo(TObject *parent, Vec *pos) : TObjBoss5Pillar(parent, pos) {
@@ -42,10 +30,20 @@ TObjBoss5PillarDemo::TObjBoss5PillarDemo(TObject *parent, Vec *pos) : TObjBoss5P
     this->motions[1] = boss5_common_bml_resource->motions[1].motion;
 }
 
-TObjBoss5PillarDemo *TObjBoss5PillarDemo::create() {
-    NJS_OBJECT *model = boss5_common_bml_resource->models[3].model;
-    return new TObjBoss5PillarDemo(tl_02, (Vec *)model->pos);
+TObjBoss5PillarDemo::~TObjBoss5PillarDemo() {
+
 }
 
-void pillar_demo_stub_a(void) {  }
-void pillar_demo_stub_b(void) {  }
+void TObjBoss5PillarDemo::update_active_pillar() {
+    if (boss5_common_bml_resource != NULL) {
+        BmlModelEntry *models = boss5_common_bml_resource->models;
+        clear_chain_flags(models[7].model, models[6].model);
+    }
+}
+
+void clear_pillar_target_refs(void) {
+    if (boss5_common_bml_resource != NULL) {
+        BmlModelEntry *models = boss5_common_bml_resource->models;
+        clear_child_target_refs(models[7].model, models[6].model);
+    }
+}

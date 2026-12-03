@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/BmlAccessors.h"
 #include "types.h"
 #include "pso/system/ModelNodePositionCapture.h"

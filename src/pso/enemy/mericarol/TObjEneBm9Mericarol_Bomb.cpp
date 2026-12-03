@@ -21,55 +21,81 @@
 
 const char *TObjEneBm9Mericarol_Bomb::class_name = "TObjEneBm9Mericarol_Bomb";
 
-s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack, AreaAttackHistory *history, f32 range) {
-    s32 hit;
-    u32 mask;
-    TObjChara *obj;
-    s32 i;
-    s32 ok;
-    hit = 0;
-    mask = 0;
-    if (this->owner == 0) {
-        return 0;
-    }
-    clear_battle_param_slots();
-    if (contact->contact_flags & 1) {
-        update_body_contact_flag(range);
-        mask |= 0x80000;
-    }
-    if (contact->contact_flags & 2) {
-        mark_enemy_body_contacts();
-        mask |= 0x100000;
-    }
-    if (this->bodies->flags & mask) {
-        for (i = 0; i < 16; i++) {
-            obj = TObjPlayer::get_battle_param(i);
-            if (obj == 0) {
-                break;
-            }
-            if (obj_is_hit_receivable(obj) && obj != this->owner &&
-                is_target_eligible(obj->actorFlags) &&
-                !(fabs_float(pos.y - obj->body_center.y) > 30.0f)) {
-                ok = 1;
-                if (history != 0 && attack_target_history_add(history, obj) == 0) {
-                    ok = 0;
-                }
-                if (ok != 0) {
-                    area_attack_receive_direct(obj, &contact->recoil, attack);
-                    hit = 1;
-                }
-            }
+TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, Vec *start, Vec *target, f32 power, f32 speed, s32 final_blast)
+    : TAttackCollider(owner, owner) {
+    Vec d;
+    f32 k;
+    m_name = TObjEneBm9Mericarol_Bomb::class_name;
+    if (TObjEneDD::check_v2_mode()) {
+        attack.kind = 5;
+    } else {
+        switch (owner->get_phase()) {
+        case 1:
+            attack.kind = 2;
+            break;
+        case 2:
+            attack.kind = 3;
+            break;
+        case 0:
+        default:
+            this->final_blast = final_blast;
+            attack.kind = 0;
+            break;
         }
     }
-    return hit;
+    this->attack.power = power;
+    switch (owner->get_phase()) {
+    case 1:
+        phase_effect_id = 522;
+        break;
+    case 2:
+        phase_effect_id = 521;
+        break;
+    case 0:
+    default:
+        phase_effect_id = 520;
+        break;
+    }
+    bodies->radius = 2.0f;
+    owner_id = owner->get_entity_id();
+    VecCopy(&pos, start);
+    VecCopy(&position, &pos);
+    ground_normal.x = 0.0f;
+    ground_normal.y = 0.0f;
+    ground_normal.z = 0.0f;
+    d.x = target->x - start->x;
+    d.y = 12.0f + (target->y - start->y);
+    d.z = target->z - start->z;
+    if (0.0f != vector_length(&d)) {
+        normalize_vector(&d);
+    }
+    velocity.x = d.x * speed;
+    k = 3.0f + speed;
+    velocity.y = d.y * speed;
+    velocity.z = d.z * speed;
+    look_ahead.x = d.x * k;
+    look_ahead.y = d.y * k;
+    look_ahead.z = d.z * k;
+    contact.recoil = 0.0f;
+    contact.contact_flags = 1;
+    fall_speed = 0.0f;
+    age = 0;
+    state = 0;
+    effect = NULL;
+    phase_effect = NULL;
+    shadow_visible = 1;
 }
 
-void TObjEneBm9Mericarol_Bomb::render() {
-    if (shadow_visible != 0) {
-        TObjEneDD::draw_oriented_shadow(&position, &ground_normal, 0, NULL);
+TObjEneBm9Mericarol_Bomb::~TObjEneBm9Mericarol_Bomb() {
+    if (effect != NULL) {
+        effect->queue_destruction();
+        effect = NULL;
+    }
+    if (phase_effect != NULL) {
+        phase_effect->queue_destruction();
+        phase_effect = NULL;
     }
 }
-
 
 void TObjEneBm9Mericarol_Bomb::run_task() {
     Vec v;
@@ -151,80 +177,51 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
     }
 }
 
-TObjEneBm9Mericarol_Bomb::~TObjEneBm9Mericarol_Bomb() {
-    if (effect != NULL) {
-        effect->queue_destruction();
-        effect = NULL;
-    }
-    if (phase_effect != NULL) {
-        phase_effect->queue_destruction();
-        phase_effect = NULL;
+void TObjEneBm9Mericarol_Bomb::render() {
+    if (shadow_visible != 0) {
+        TObjEneDD::draw_oriented_shadow(&position, &ground_normal, 0, NULL);
     }
 }
 
-
-TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, Vec *start, Vec *target, f32 power, f32 speed, s32 final_blast)
-    : TAttackCollider(owner, owner) {
-    Vec d;
-    f32 k;
-    m_name = TObjEneBm9Mericarol_Bomb::class_name;
-    if (TObjEneDD::check_v2_mode()) {
-        attack.kind = 5;
-    } else {
-        switch (owner->get_phase()) {
-        case 1:
-            attack.kind = 2;
-            break;
-        case 2:
-            attack.kind = 3;
-            break;
-        case 0:
-        default:
-            this->final_blast = final_blast;
-            attack.kind = 0;
-            break;
+s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack, AreaAttackHistory *history, f32 range) {
+    s32 hit;
+    u32 mask;
+    TObjChara *obj;
+    s32 i;
+    s32 ok;
+    hit = 0;
+    mask = 0;
+    if (this->owner == 0) {
+        return 0;
+    }
+    clear_battle_param_slots();
+    if (contact->contact_flags & 1) {
+        update_body_contact_flag(range);
+        mask |= 0x80000;
+    }
+    if (contact->contact_flags & 2) {
+        mark_enemy_body_contacts();
+        mask |= 0x100000;
+    }
+    if (this->bodies->flags & mask) {
+        for (i = 0; i < 16; i++) {
+            obj = TObjPlayer::get_battle_param(i);
+            if (obj == 0) {
+                break;
+            }
+            if (obj_is_hit_receivable(obj) && obj != this->owner &&
+                is_target_eligible(obj->actorFlags) &&
+                !(fabs_float(pos.y - obj->body_center.y) > 30.0f)) {
+                ok = 1;
+                if (history != 0 && attack_target_history_add(history, obj) == 0) {
+                    ok = 0;
+                }
+                if (ok != 0) {
+                    area_attack_receive_direct(obj, &contact->recoil, attack);
+                    hit = 1;
+                }
+            }
         }
     }
-    this->attack.power = power;
-    switch (owner->get_phase()) {
-    case 1:
-        phase_effect_id = 522;
-        break;
-    case 2:
-        phase_effect_id = 521;
-        break;
-    case 0:
-    default:
-        phase_effect_id = 520;
-        break;
-    }
-    bodies->radius = 2.0f;
-    owner_id = owner->get_entity_id();
-    VecCopy(&pos, start);
-    VecCopy(&position, &pos);
-    ground_normal.x = 0.0f;
-    ground_normal.y = 0.0f;
-    ground_normal.z = 0.0f;
-    d.x = target->x - start->x;
-    d.y = 12.0f + (target->y - start->y);
-    d.z = target->z - start->z;
-    if (0.0f != vector_length(&d)) {
-        normalize_vector(&d);
-    }
-    velocity.x = d.x * speed;
-    k = 3.0f + speed;
-    velocity.y = d.y * speed;
-    velocity.z = d.z * speed;
-    look_ahead.x = d.x * k;
-    look_ahead.y = d.y * k;
-    look_ahead.z = d.z * k;
-    contact.recoil = 0.0f;
-    contact.contact_flags = 1;
-    fall_speed = 0.0f;
-    age = 0;
-    state = 0;
-    effect = NULL;
-    phase_effect = NULL;
-    shadow_visible = 1;
+    return hit;
 }
-

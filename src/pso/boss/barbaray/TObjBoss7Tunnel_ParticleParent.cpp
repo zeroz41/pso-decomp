@@ -16,26 +16,6 @@
 // over to, created by create_parent_object.
 TObject *TObjBoss7Tunnel::particle_parent;
 
-void TObjBoss7Tunnel::detach_children(TParticleCtrl *particle, const Vec *offset) {
-    TParticle *child;
-    while ((child = (TParticle *)particle->m_down) != NULL) {
-        vec3_add_to(&child->step, offset);
-        child->set_parent(particle_parent);
-    }
-}
-
-void TObjBoss7Tunnel::release_children(TParticleCtrl *particle, f32 speed) {
-    TParticle *child;
-    while ((child = (TParticle *)particle->m_down) != NULL) {
-        child->step.z = child->step.z + speed;
-        child->set_parent(particle_parent);
-    }
-}
-
-void TObjBoss7Tunnel::create_parent_object() {
-    particle_parent = new TObject(tl_07);
-}
-
 void TObjBoss7TunnelNode::draw_particle_effect() {
     set_draw_list_mask(3);
 
@@ -48,4 +28,24 @@ void TObjBoss7TunnelNode::draw_particle_effect() {
     clear_motion_packed_rotation();
     end_effect_render();
     restore_draw_list_mask();
+}
+
+void TObjBoss7Tunnel::create_parent_object() {
+    particle_parent = new TObject(tl_07);
+}
+
+void TObjBoss7Tunnel::release_children(TParticleCtrl *particle, f32 speed) {
+    TParticle *child;
+    while ((child = (TParticle *)particle->m_down) != NULL) {
+        child->step.z = child->step.z + speed;
+        child->set_parent(particle_parent);
+    }
+}
+
+void TObjBoss7Tunnel::detach_children(TParticleCtrl *particle, const Vec *offset) {
+    TParticle *child;
+    while ((child = (TParticle *)particle->m_down) != NULL) {
+        vec3_add_to(&child->step, offset);
+        child->set_parent(particle_parent);
+    }
 }

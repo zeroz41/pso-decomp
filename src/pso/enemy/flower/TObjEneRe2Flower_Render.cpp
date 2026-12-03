@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/enemy/flower/TObjEneRe2FlowerShared.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/effect/particle/ParticleFactory.h"

@@ -23,8 +23,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
 
-
-
 const char *TBoss6Kakusan::name = "TBoss6Kakusan";
 s32 TBoss6Kakusan::homing_start_frame;
 extern "C" {
@@ -33,67 +31,49 @@ s32 boss6_kakusan_homing_end_frame;
 }
 u8 TBoss6Kakusan::homing_end_frame_initialized;
 
-void TBoss6Kakusan::check_beam_player_hits() {
-    s32 count = TLobby::get_game_mode();
-    for (s32 i = 0; i < count; i++) {
-        TObjPlayer *player = TObjPlayer::get_player_data(i);
-        if (player == NULL) {
-            continue;
-        }
-        f32 step = radius;
-        s32 found = 0;
-        Vec dir;
-        Vec p;
-        VecCopy(&p, &position);
-        VecCopy(&dir, &prev_position);
-        subtract_vector(&dir, &p);
-        f32 len = vector_length(&dir);
-        f32 t = 0.0f;
-        if (len > 1e-05f) {
-            f32 s = step / len;
-            dir.x *= s;
-            dir.y *= s;
-            dir.z *= s;
-        }
-        while (t <= len) {
-            f32 y = player->position.y;
-            f32 hi = radius + (15.0f + y);
-            f32 py = p.y;
-            if (!(py < y - radius) && !(py > hi)) {
-                Vec q;
-                VecCopy(&q, &p);
-                subtract_vector(&q, &player->position);
-                q.y = 0.0f;
-                if (vector_length(&q) <= 5.0f) {
-                    found = 1;
-                    break;
-                }
-            }
-            t += step;
-            vec3_add_to(&p, &dir);
-        }
-        if (found != 0) {
-            DirectAttackPayload attack;
-            s32 power = TBoss6PlotFalz::rand_vary_count(damage, 0.1f);
-            attack.kind = 0;
-            attack.power = power;
-            player->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
-        }
-    }
+TBoss6Kakusan *TBoss6Type1::create_kakusan(Vec *pos, Vec *dir, u16 target_client, f32 speed) {
+    return new TBoss6Kakusan(this, pos, dir, target_client, speed);
 }
 
-s32 TBoss6Kakusan::run_task_check_stub() { return 0; }
+#pragma push
+#pragma opt_common_subs off
 
-s32 TBoss6Kakusan::is_out_of_range() {
-    if (position.y < -200.0f || position.y > 200.0f) {
-        return 1;
+TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_client, f32 radius) : TObject(parent) {
+    m_name = TBoss6Kakusan::name;
+    this->target_client = target_client;
+    this->radius = radius;
+    if (this->radius <= 0.0f) {
+        this->radius = 1.0f;
     }
-    Vec v = position;
-    v.y = 0.0f;
-    return vector_length(&v) > 400.0f;
+    VecCopy(&velocity, dir);
+    if (vector_length(&velocity) <= 1e-05f) {
+        velocity.y = 1.0f;
+    }
+    VecCopy(&position, pos);
+    VecCopy(&prev_position, &position);
+    f32 param = dispatch_shared_handler_a(43)->values.floats[1];
+    damage = (s32)param;
+    if (0.0f == param) {
+        damage = 20;
+    }
+    homing_weight = dispatch_shared_handler_a(47)->values.floats[4];
+    if (homing_weight < 0.0f) {
+        homing_weight = 0.0f;
+    }
+    particle = create_particle_emitter(&position, 532);
+    if (particle != NULL) {
+        particle->set_flags(0x40);
+    }
+    frame = 0;
 }
+#pragma pop
 
-void TBoss6Kakusan::render() {  }
+TBoss6Kakusan::~TBoss6Kakusan() {
+    if (particle != NULL) {
+        TParticleCtrl::release(particle);
+        particle = NULL;
+    }
+}
 
 void TBoss6Kakusan::run_task() {
     Vec v;
@@ -157,45 +137,64 @@ void TBoss6Kakusan::run_task() {
     frame += 1;
 }
 
-TBoss6Kakusan::~TBoss6Kakusan() {
-    if (particle != NULL) {
-        TParticleCtrl::release(particle);
-        particle = NULL;
+void TBoss6Kakusan::render() {  }
+
+s32 TBoss6Kakusan::is_out_of_range() {
+    if (position.y < -200.0f || position.y > 200.0f) {
+        return 1;
     }
+    Vec v = position;
+    v.y = 0.0f;
+    return vector_length(&v) > 400.0f;
 }
 
-#pragma push
-#pragma opt_common_subs off
-TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_client, f32 radius) : TObject(parent) {
-    m_name = TBoss6Kakusan::name;
-    this->target_client = target_client;
-    this->radius = radius;
-    if (this->radius <= 0.0f) {
-        this->radius = 1.0f;
-    }
-    VecCopy(&velocity, dir);
-    if (vector_length(&velocity) <= 1e-05f) {
-        velocity.y = 1.0f;
-    }
-    VecCopy(&position, pos);
-    VecCopy(&prev_position, &position);
-    f32 param = dispatch_shared_handler_a(43)->values.floats[1];
-    damage = (s32)param;
-    if (0.0f == param) {
-        damage = 20;
-    }
-    homing_weight = dispatch_shared_handler_a(47)->values.floats[4];
-    if (homing_weight < 0.0f) {
-        homing_weight = 0.0f;
-    }
-    particle = create_particle_emitter(&position, 532);
-    if (particle != NULL) {
-        particle->set_flags(0x40);
-    }
-    frame = 0;
-}
-#pragma pop
+s32 TBoss6Kakusan::run_task_check_stub() { return 0; }
 
-TBoss6Kakusan *TBoss6Type1::create_kakusan(Vec *pos, Vec *dir, u16 target_client, f32 speed) {
-    return new TBoss6Kakusan(this, pos, dir, target_client, speed);
+void TBoss6Kakusan::check_beam_player_hits() {
+    s32 count = TLobby::get_game_mode();
+    for (s32 i = 0; i < count; i++) {
+        TObjPlayer *player = TObjPlayer::get_player_data(i);
+        if (player == NULL) {
+            continue;
+        }
+        f32 step = radius;
+        s32 found = 0;
+        Vec dir;
+        Vec p;
+        VecCopy(&p, &position);
+        VecCopy(&dir, &prev_position);
+        subtract_vector(&dir, &p);
+        f32 len = vector_length(&dir);
+        f32 t = 0.0f;
+        if (len > 1e-05f) {
+            f32 s = step / len;
+            dir.x *= s;
+            dir.y *= s;
+            dir.z *= s;
+        }
+        while (t <= len) {
+            f32 y = player->position.y;
+            f32 hi = radius + (15.0f + y);
+            f32 py = p.y;
+            if (!(py < y - radius) && !(py > hi)) {
+                Vec q;
+                VecCopy(&q, &p);
+                subtract_vector(&q, &player->position);
+                q.y = 0.0f;
+                if (vector_length(&q) <= 5.0f) {
+                    found = 1;
+                    break;
+                }
+            }
+            t += step;
+            vec3_add_to(&p, &dir);
+        }
+        if (found != 0) {
+            DirectAttackPayload attack;
+            s32 power = TBoss6PlotFalz::rand_vary_count(damage, 0.1f);
+            attack.kind = 0;
+            attack.power = power;
+            player->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
+        }
+    }
 }

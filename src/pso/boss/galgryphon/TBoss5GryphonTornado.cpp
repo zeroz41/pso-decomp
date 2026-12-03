@@ -18,32 +18,70 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/EntityId.h"
 
-
-void TBoss5GryphonTornado::get_target_direction(Vec *dir) {
-    TObjPlayer *player;
-    dir->x = 0.0f;
-    dir->y = 0.0f;
-    dir->z = 0.0f;
-    if (this->target_client_id != NO_ENTITY_ID) {
-        player = get_player_by_client_id(this->target_client_id);
-        if (player != NULL) {
-            dir->x = player->position.x - this->position.x;
-            dir->z = player->position.z - this->position.z;
-            normalize_vector_safe(dir);
-        }
-    }
-}
-
-
-// The particle ids run_task spawns (installed by select_particle_table at the end of
-// the file). Defined first: the table opens the unit's .rodata, before the class name.
+// The particle ids run_task spawns (installed by select_particle_table). Defined first: the table opens the
+// unit's .rodata, before the class name.
 static const s32 gryphon_tornado_particle_ids[3] = {515, 516, 517};
 const char *TBoss5GryphonTornado::class_name = "TBoss5GryphonTornado";
 extern "C" {
 
 const s32 *gryphon_tornado_particle_id_table;
 
-void TBoss5GryphonTornado::render() {  }
+}
+
+void TBoss5GryphonTornado::select_particle_table() {
+    switch (get_boss_asset_variant()) {
+    case 0:
+        gryphon_tornado_particle_id_table = gryphon_tornado_particle_ids;
+        break;
+    }
+}
+
+void TBoss5GryphonTornado::release_particle_table() {  }
+
+TBoss5GryphonTornado *TBoss5GryphonTornado::spawn(TObject *parent, TBoss5Gryphon *gryphon, const Vec *pos_src,
+                                                  u16 target_client_id) {
+    Vec pos;
+    CsnHit *under;
+    f32 y;
+    TBoss5GryphonTornado *tornado;
+    VecCopy(&pos, pos_src);
+    pos.y = gryphon_max_floor_height;
+    under = csnVecterUnder(&pos, 0x16EF);
+    if (under == NULL) {
+        return NULL;
+    }
+    y = under->contact->point.y;
+    if (y > gryphon_max_floor_height) {
+        return NULL;
+    }
+    pos.y = y;
+    tornado = new TBoss5GryphonTornado(parent, gryphon, &pos, target_client_id);
+    return tornado;
+}
+
+TBoss5GryphonTornado::TBoss5GryphonTornado(TObject *parent, TBoss5Gryphon *gryphon, const Vec *pos, u16 target_client_id) : TObject(parent) {
+    m_name = TBoss5GryphonTornado::class_name;
+    VecCopy(&this->position, pos);
+    this->target_client_id = target_client_id;
+    this->gryphon = gryphon;
+    this->velocity.x = 0.0f;
+    this->velocity.y = 0.0f;
+    this->velocity.z = 0.0f;
+    this->particles[0] = NULL;
+    this->particles[1] = NULL;
+    this->particles[2] = NULL;
+    this->timer = 0;
+    this->state = 0;
+}
+
+TBoss5GryphonTornado::~TBoss5GryphonTornado() {
+    if (this->particles[2] != NULL) { this->particles[2]->queue_destruction(); this->particles[2] = NULL; }
+    if (this->particles[1] != NULL) { this->particles[1]->queue_destruction(); this->particles[1] = NULL; }
+    if (this->particles[0] != NULL) { this->particles[0]->queue_destruction(); this->particles[0] = NULL; }
+}
+
+extern "C" {
+
 
 void TBoss5GryphonTornado::run_task() {
     Vec v;
@@ -125,54 +163,20 @@ void TBoss5GryphonTornado::run_task() {
     }
 }
 
-}
-TBoss5GryphonTornado::~TBoss5GryphonTornado() {
-    if (this->particles[2] != NULL) { this->particles[2]->queue_destruction(); this->particles[2] = NULL; }
-    if (this->particles[1] != NULL) { this->particles[1]->queue_destruction(); this->particles[1] = NULL; }
-    if (this->particles[0] != NULL) { this->particles[0]->queue_destruction(); this->particles[0] = NULL; }
+void TBoss5GryphonTornado::render() {  }
 }
 
-TBoss5GryphonTornado::TBoss5GryphonTornado(TObject *parent, TBoss5Gryphon *gryphon, const Vec *pos, u16 target_client_id) : TObject(parent) {
-    m_name = TBoss5GryphonTornado::class_name;
-    VecCopy(&this->position, pos);
-    this->target_client_id = target_client_id;
-    this->gryphon = gryphon;
-    this->velocity.x = 0.0f;
-    this->velocity.y = 0.0f;
-    this->velocity.z = 0.0f;
-    this->particles[0] = NULL;
-    this->particles[1] = NULL;
-    this->particles[2] = NULL;
-    this->timer = 0;
-    this->state = 0;
-}
-
-TBoss5GryphonTornado *TBoss5GryphonTornado::spawn(TObject *parent, TBoss5Gryphon *gryphon, const Vec *pos_src,
-                                                  u16 target_client_id) {
-    Vec pos;
-    CsnHit *under;
-    f32 y;
-    TBoss5GryphonTornado *tornado;
-    VecCopy(&pos, pos_src);
-    pos.y = gryphon_max_floor_height;
-    under = csnVecterUnder(&pos, 0x16EF);
-    if (under == NULL) {
-        return NULL;
-    }
-    y = under->contact->point.y;
-    if (y > gryphon_max_floor_height) {
-        return NULL;
-    }
-    pos.y = y;
-    tornado = new TBoss5GryphonTornado(parent, gryphon, &pos, target_client_id);
-    return tornado;
-}
-
-void TBoss5GryphonTornado::release_particle_table() {  }
-void TBoss5GryphonTornado::select_particle_table() {
-    switch (get_boss_asset_variant()) {
-    case 0:
-        gryphon_tornado_particle_id_table = gryphon_tornado_particle_ids;
-        break;
+void TBoss5GryphonTornado::get_target_direction(Vec *dir) {
+    TObjPlayer *player;
+    dir->x = 0.0f;
+    dir->y = 0.0f;
+    dir->z = 0.0f;
+    if (this->target_client_id != NO_ENTITY_ID) {
+        player = get_player_by_client_id(this->target_client_id);
+        if (player != NULL) {
+            dir->x = player->position.x - this->position.x;
+            dir->z = player->position.z - this->position.z;
+            normalize_vector_safe(dir);
+        }
     }
 }

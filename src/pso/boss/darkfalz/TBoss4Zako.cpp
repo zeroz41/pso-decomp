@@ -33,12 +33,11 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 
-#pragma defer_codegen on
+
 
 CollisionBody TBoss4Zako_collision_body_parts[1] = {
     { { 0.0f, 7.5f, 0.0f }, 5.0f, 0.0f, 0, 0x807A, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
-
 
 static const char boss4_zako_class_name_string[] = "TBoss4Zako";
 static const char boss4_uro_class_name_string[] = "TBoss4Uro";
@@ -73,6 +72,7 @@ TBoss4Zako *TBoss4Zako::create(TBoss4ZakoSetData *set_data) {
 }
 
 #pragma fp_contract on
+
 TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy(parent) {
     m_name = TBoss4Zako::name;
     add_target_attributes(8);
@@ -137,6 +137,7 @@ void TBoss4Zako::run_death_reaction() {
         set_state3();
     }
 }
+
 
 void TBoss4Zako::run_task() {
     void (TBoss4Zako::*fn)();
@@ -220,6 +221,7 @@ void TBoss4Zako::update_rise_state() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss4Zako::update_move_to_target_state() {
     Vec d;
     f32 limit;
@@ -268,6 +270,7 @@ void TBoss4Zako::update_move_to_target_state() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss4Zako::update_surround_player_state() {
     TObjPlayer *pl;
     s32 ang;
@@ -329,6 +332,7 @@ void TBoss4Zako::set_state3() {
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma inline_depth(2)
+
 void TBoss4Zako::apply_contact_damage() {
     DirectAttackPayload hit;
     s32 lim;
@@ -361,6 +365,7 @@ TBoss4Uro *TBoss4Uro::create(TBoss4ZakoSetData *set_data) {
 }
 
 #pragma fp_contract on
+
 TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(parent, set_data) {
     m_name = TBoss4Uro::name;
     velocity.x = -position.x;
@@ -393,6 +398,7 @@ void TBoss4Uro::run_death_reaction() {
     }
 }
 
+
 // Keeps it at least 100 units from Dark Falz on the xz plane.
 void TBoss4Uro::clamp_min_player_distance() {
     Vec target;
@@ -422,6 +428,7 @@ void TBoss4Uro::clamp_min_player_distance() {
     position.x = __fmadds(100.0f, d.x, target.x);
     position.z = __fmadds(100.0f, d.z, target.z);
 }
+
 
 void TBoss4Uro::run_task() {
     if (state != 3 && owner->get_phase() != 6) {
@@ -477,6 +484,7 @@ void TBoss4Uro::vt4() {
     vec3_add_to(&position, &velocity);
 }
 
+
 void TBoss4Uro::update_target_position() {
     s32 angle;
     TBoss4Type1 *instance;
@@ -501,6 +509,7 @@ void TBoss4Uro::update_target_position() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss4Uro::update_orbit_velocity() {
     f32 tx;
     f32 tz;
@@ -567,6 +576,7 @@ TBoss4Bishi *TBoss4Bishi::create(TBoss4ZakoSetData *set_data) {
 
 #pragma push
 #pragma opt_common_subs off
+
 TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(parent, set_data) {
     s32 id;
     TObjPlayer *pl;
@@ -613,6 +623,7 @@ void TBoss4Bishi::enter_state_3() {
         state = 3;
     }
 }
+
 
 void TBoss4Bishi::run_task() {
     if (state != 3 && owner->get_phase() != 8) {

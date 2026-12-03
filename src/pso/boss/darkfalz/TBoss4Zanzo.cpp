@@ -12,7 +12,6 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/network/TLobby.h"
 #include "pso/object/base/TObjBase.h"
-#pragma defer_codegen on
 #pragma inline_depth(1)
 #pragma dont_inline off
 #include "types.h"
@@ -49,7 +48,6 @@
 #include "pso/technique/TTecRaFoie.h"
 #include "pso/technique/TTecResta.h"
 
-
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
@@ -78,7 +76,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-
 
 const char *boss4_type2_class_name = "TBoss4Type2";
 
@@ -129,7 +126,6 @@ static const ModelNodeSpec boss4_type2_model_node_table[6] = {
 static const Vec boss4_type2_follow_camera_offset_a = {0.0f, 19.8f, -5.0f};
 static const Vec boss4_type2_follow_camera_offset_b = {0.0f, 15.43f, 55.42f};
 const char *TBoss4Zanzo::name = "TBoss4Zanzo";
-
 
 TBoss4Type2 *TBoss4Type2::create(TBoss4FormSetData *set_data) {
     return new TBoss4Type2(new TObjControl((TObject *)tl_04), set_data);
@@ -300,6 +296,7 @@ void TBoss4Type2::init_hanger() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss4Type2::update_phase_timer() {
     f32 frame;
     anim_looped = 0;
@@ -374,6 +371,7 @@ void TBoss4Type2::draw_hanger() {
 s32 TBoss4Type2::pick_random_angle() {
     return (s32)(49152.0f * random_ratio()) + ANGLE_DEGREES(45) + angle;
 }
+
 
 void TBoss4Type2::update_orbit_position() {
     f32 radius;
@@ -471,6 +469,7 @@ void TBoss4Type2::set_grid_pos(Vec *pos) {
 
 #pragma push
 #pragma opt_propagation off
+
 void TBoss4Type2::find_target_pos(Vec *out) {
     s32 a1;
     TObjPlayer *found;
@@ -775,6 +774,7 @@ void TBoss4Type2::beam_enter() {
 
 void TBoss4Type2::beam_idle() {  }
 
+
 void TBoss4Type2::beam_update() {
     s32 idx = action - 6;
     Vec v = node_positions[idx];
@@ -1078,6 +1078,7 @@ void TBoss4Zanzo::render() {
     if (!(value <= 0.01f)) {
         push_matrix();
         set_motion_packed_rotation();
+
         post_translate_matrix(&params.pos.x);
         rotate_matrix_y(0, params.rotation_y);
         set_texture_list(params.texlist);

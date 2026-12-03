@@ -74,9 +74,7 @@ extern "C" {
 s32 select_enemy_destination(TObjChara *chara, Vec dest, s32 flags);
 f32 enemy_move_toward(TObjEnemy *enemy, s32 turn_speed, Vec dest, s32 flags, f32 *params, f32 speed);
 s32 copy_position_if_valid(TObjChara *chara, Vec pos);
-}
 
-extern "C" {
 extern const char *bm_ene_df1_saver_model_names[2];
 extern const char *bm_ene_df1_saver_motion_names[12];
 }
@@ -94,10 +92,7 @@ s32 saver_render_rotation_x;
 SampledMotionPoints *saver_attack_trail_points;
 SampledMotionPoints *saver_jump_trail_points;
 SampledMotionPoints *saver_nail_trail_points;
-}
 
-
-extern "C" {
 __declspec(section ".data") const char *bm_ene_df1_saver_model_names[2] = {
     "df1_s_kil_body.nj", NULL,
 };
@@ -136,487 +131,6 @@ CollisionBody saver_collision_body_part_table[1] = {
     {{0.0f, 12.5f, 0.0f}, 6.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
 };
 }
-
-void reset_effect_count() { fake_tec_texture = 0; }
-
-void init_fake_tec_texlist() {
-    fake_tec_texlist.textures = technique_ringwave_texnames;
-    fake_tec_texlist.nbTexture = 16;
-    fake_tec_texture = fake_tec_texlist.textures->texture->surface->id;
-}
-
-void TObjEneSaver::run_demo_task() {}
-
-void TObjEneSaver::apply_lookup_entry_effect() {
-    Vec edge[2];
-    Vec *entry;
-
-    entry = saver_attack_trail_points->lookup((f32)this->frame);
-    if (entry != 0) {
-        push_matrix();
-        set_matrix_identity(0);
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(0, this->rotation.y);
-        matrix_mult_vec_array(NULL, entry, edge, 2);
-        pop_matrix();
-        if (attack_traces[0] != NULL) {
-            attack_traces[0]->add_segment(&edge[0], &edge[1]);
-        }
-    }
-}
-
-void TObjEneSaver::update_particle_effect() {
-    switch (particle_type) {
-    case 0x0:
-        if (particle_ctrl != NULL) {
-            particle_ctrl->free_particle_ctrl();
-        }
-        break;
-    default:
-        calc_move_state();
-    case 0x107:
-    case 0x10E:
-        if (!(state_flags & 4)) {
-            if (particle_ctrl != NULL) {
-                particle_ctrl->free_particle_ctrl();
-            }
-        } else if ((s32)particle_type_b != (s32)particle_type) {
-            if (particle_ctrl != NULL) {
-                particle_ctrl->set_param(particle_type);
-            }
-            particle_type_b = particle_type;
-        }
-        break;
-    }
-    if (particle_ctrl != NULL) {
-        set_object_position(particle_ctrl, &particle_position);
-    }
-}
-
-void TObjEneSaver::calc_move_state() {
-    if (guard_hp_max == guard_hp) {
-        particle_type = 0x101;
-        return;
-    }
-    if (0.5f * guard_hp_max < guard_hp) {
-        particle_type = 0x102;
-        return;
-    }
-    if (guard_hp > 0) {
-        particle_type = 0x103;
-        return;
-    }
-    particle_type = 0;
-}
-
-void TObjEneSaver::update_collapse_and_destroy() {
-    advance_animation();
-    switch (phase) {
-    case 0:
-        phase = 1;
-        create_particle_emitter_pair(&position);
-        body_fade.start_fade_out();
-        apply_actor_gravity(this, NULL, 0.0f);
-        play_sound_effect(remap_sound_for_area(0x4003B207), &position, 0, 0);
-        return;
-    case 1:
-        step_angle_clamped(0);
-        move_with_wall_slide(this);
-        velocity.x *= 0.5f;
-        velocity.z *= 0.5f;
-        if (body_fade.decay_value_toward_floor() == 1) {
-            spawn_dead_spot_kind0_scale7_5(&position, 0);
-            phase = 2;
-        }
-        return;
-    case 2:
-        queue_destruction();
-        break;
-    }
-}
-
-void TObjEneSaver::run_death_reaction() {
-    if (mode != 10) {
-        mode = 10;
-        phase = 0;
-        if (random_ratio() < 0.5f) {
-            requested_action = 9;
-        } else {
-            requested_action = 10;
-        }
-        bodies->flags &= ~1;
-        refresh_lobby_state();
-        send_entity_set_flags();
-    }
-}
-
-void TObjEneSaver::update_entry_motion() {
-    advance_animation();
-    step_angle_clamped(0);
-    switch (phase) {
-    case 0:
-        phase = 1;
-        apply_actor_gravity(this, NULL, 0.0f);
-        break;
-    case 1:
-        velocity.z = 0.0f;
-        velocity.x = 0.0f;
-        apply_actor_gravity(this, NULL, 0.0f);
-        if (action_flags != 8) {
-            phase = 2;
-        }
-        break;
-    case 2:
-        if (!(actorFlags & 0x800000)) {
-            apply_actor_gravity(this, NULL, 0.0f);
-        }
-        actorFlags &= ~0x600;
-        bodies->flags &= ~0x04000000;
-        referenceHp = hp;
-        break;
-    }
-    check_object_collisions();
-    check_enemy_body_collisions(this);
-    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    submit_cursor_candidate(this, -1);
-    actorFlags &= ~0x200000;
-}
-
-void TObjEneSaver::update_knockback_state() {
-
-    advance_animation();
-    step_angle_clamped(0);
-    switch (phase) {
-    case 0:
-        phase = 1;
-        apply_actor_gravity(this, NULL, 0.0f);
-        break;
-    case 1:
-        move_with_wall_slide(this);
-        velocity.x *= 0.5f;
-        velocity.z *= 0.5f;
-        if (action_flags != 8) {
-            requested_action = 7;
-            phase = 2;
-        }
-        break;
-    case 2:
-        if (!(actorFlags & 0x800000)) {
-            apply_actor_gravity(this, NULL, 0.0f);
-        }
-        if (action_flags != 0x20) {
-            if (guard_hp <= 0) {
-                state_flags |= 8;
-            }
-            actorFlags &= ~0x600;
-            referenceHp = hp;
-        }
-        break;
-    }
-    check_object_collisions();
-    check_enemy_body_collisions(this);
-    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    submit_cursor_candidate(this, -1);
-    actorFlags &= ~0x200000;
-}
-void TObjEneSaver::run_hit_reaction() {
-    Vec v;
-    TObjChara *attacker;
-    s32 d;
-    if (mode >= 10 || mode < 8) {
-        attacker = (TObjChara *)get_player_by_client_id(attacker_id);
-        if (attacker != NULL) {
-            VecCopy(&v, &attacker->body_center);
-            subtract_vector(&v, &body_center);
-            d = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
-        } else {
-            d = 0;
-        }
-        if (d < ANGLE_DEGREES(60)) {
-            mode = 8;
-            requested_action = 6;
-        } else {
-            mode = 9;
-            requested_action = 8;
-        }
-        phase = 0;
-    }
-    bodies->flags |= 1;
-    actorFlags &= ~0x06240000;
-}
-
-// Mode 7: guard (action 5, motion 6 "defence").
-void TObjEneSaver::state_defence() {
-    advance_animation();
-    step_angle_clamped(0);
-    if (!(actorFlags & 0x800000)) {
-        apply_actor_gravity(this, NULL, 0.0f);
-    }
-    switch (phase) {
-    case 0:
-        phase = 1;
-        apply_actor_gravity(this, NULL, 0.0f);
-        if (last_attacker != NULL) {
-            s32 bonus;
-            s32 atp;
-            atp = last_attacker->get_actor_attack_params_atp_min();
-            bonus = last_attacker->get_atp();
-            guard_hp = __fnmsubs(0.2f, bonus + atp + last_attacker->get_atp_range() - dfp, guard_hp);
-            if (guard_hp <= 0) {
-                guard_hp = 0;
-                state_flags |= 8;
-            }
-        }
-        actorFlags |= 0x04000000;
-        play_sound_effect(remap_sound_for_area(0x4003AD05), &position, 0, 0);
-        break;
-    case 1:
-        if (is_passing_frame(5.0f)) {
-            particle_type = 0x107;
-        }
-        if (is_passing_frame(28.0f)) {
-            actorFlags &= 0xFBFFFEFF;
-            state_flags &= ~0x20;
-            if (test_flag_256() != 0) {
-                phase = 0;
-                frame = 0.0f;
-            } else {
-                phase = 2;
-            }
-            calc_move_state();
-        }
-        break;
-    case 2:
-    default:
-        actorFlags &= 0xFBFFFEFF;
-        state_flags &= ~0x20;
-        break;
-    }
-    check_object_collisions();
-    check_enemy_body_collisions(this);
-    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    actorFlags &= ~0x200000;
-}
-
-void TObjEneSaver::run_miss_reaction() {
-    if (mode != 7) {
-        mode = 7;
-        phase = 0;
-        requested_action = 5;
-    }
-    bodies->flags |= 1;
-    actorFlags &= ~0x06640000;
-}
-
-
-int TObjEneSaver::test_flag_256() {
-    Vec v;
-    TObjPlayer *p;
-    s32 i;
-    if (state_flags & 0x20) {
-        return 1;
-    }
-    if ((state_flags & 4) && guard_hp > 0) {
-        for (i = 0; i < registered_player_count; i++) {
-            p = TObjPlayer::get_player_data(i);
-            if (p == NULL || (p->actorFlags & 0x800)) {
-                continue;
-            }
-            if (!(TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f)) {
-                continue;
-            }
-            if (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) >= ANGLE_DEGREES(60)) {
-                continue;
-            }
-            if (!p->test_action_mask(0xE0)) {
-                continue;
-            }
-            VecCopy(&v, &body_center);
-            subtract_vector(&v, &p->body_center);
-            if (angle_difference_abs(p->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(60)) {
-                last_attacker = p;
-                state_flags |= 0x20;
-                return 1;
-            }
-        }
-    }
-    return 0;
-}
-
-void TObjEneSaver::state_jump_attack() {
-    Vec edge[2];
-    Vec d;
-    TObjPlayer *p;
-    Vec *e;
-    u16 id;
-    id = targetId;
-    if (id < FIRST_ENEMY_ID) {
-        p = get_player_by_client_id(id);
-        if (p != NULL && p->get_floor() == get_current_floor()) {
-            target = p;
-        } else {
-            target = NULL;
-        }
-    } else if (id < FIRST_OBJECT_ID) {
-        target = get_enemy_entity(id);
-    } else {
-        targetId = NO_ENTITY_ID;
-        target = NULL;
-    }
-    actorFlags |= 0x06000000;
-    bodies->flags &= ~1;
-    advance_animation();
-    step_angle_clamped(0);
-    switch (phase) {
-    case 0:
-        if (!(actorFlags & 0x800000)) {
-            apply_actor_gravity(this, NULL, 0.0f);
-        }
-        if (is_passing_frame(11.0f)) {
-            TObjChara *t = target;
-            if (t == NULL) {
-                goto fail;
-            }
-            if (select_enemy_destination(this, t->body_center, 1) == 0) {
-                goto fail;
-            }
-            phase = 1;
-            copy_position_if_valid(this, body_center);
-            VecCopy(&d, &move_destination);
-            subtract_vector(&d, &body_center);
-            {
-                f32 dist = newton_sqrtf(d.x * d.x + d.z * d.z);
-                dist -= 15.0f;
-                calc_velocity_toward_destination(this, move_origin, move_destination, 0.058333334f * dist);
-            }
-            play_sound_effect(remap_sound_for_area(0x4003AD03), &position, 0, 0);
-            goto done;
-        fail:
-            phase = 2;
-        done:
-            spawn_particle_effect(&position, 243);
-        }
-        break;
-    case 1:
-        move_with_wall_slide(this);
-        if (11.0f <= frame && frame <= 27.0f) {
-            if ((e = saver_jump_trail_points->lookup(frame)) != NULL) {
-                push_matrix();
-                set_matrix_identity(0);
-                post_translate_matrix(&position.x);
-                rotate_matrix_y(0, rotation.y);
-                matrix_mult_vec_array(NULL, e, edge, 2);
-                pop_matrix();
-                if (attack_traces[1] != NULL) {
-                    attack_traces[1]->add_segment(&edge[0], &edge[1]);
-                }
-            }
-        }
-        if (is_passing_frame(23.0f)) {
-            check_object_collisions();
-            check_enemy_body_collisions(this);
-            phase = 2;
-            damage_targets_in_reach();
-            spawn_particle_effect(&position, 243);
-            play_sound_effect(remap_sound_for_area(0x4003AD04), &position, 0, 0);
-            state_flags &= ~0x10;
-        }
-        break;
-    case 2:
-        if (!(actorFlags & 0x800000)) {
-            apply_actor_gravity(this, NULL, 0.0f);
-        }
-        if (action_flags != 4) {
-            enemy_set_heading_velocity(0.0f, this, rotation.y);
-            actorFlags &= ~0x06200000;
-            bodies->flags |= 1;
-        }
-        break;
-    }
-    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-}
-
-// Mode 5: the "nail" attack (action 3, motion 8); the damage it deals refills guard_hp.
-void TObjEneSaver::state_nail() {
-    Vec trail[2];
-    u16 id;
-
-    id = targetId;
-    if (id < FIRST_ENEMY_ID) {
-        TObjPlayer *p = get_player_by_client_id(id);
-        if (p != NULL && p->get_floor() == get_current_floor()) {
-            target = p;
-        } else {
-            target = NULL;
-        }
-    } else if (id < FIRST_OBJECT_ID) {
-        target = get_enemy_entity(id);
-    } else {
-        targetId = NO_ENTITY_ID;
-        target = NULL;
-    }
-    bodies->flags |= 1;
-    actorFlags &= 0xF9FBFFFF;
-    advance_animation();
-    step_angle_clamped(0);
-    switch (phase) {
-    case 0:
-        phase = 1;
-        apply_actor_gravity(this, NULL, 0.0f);
-        play_sound_effect(remap_sound_for_area(0x4003AD02), &position, 0, 0);
-        break;
-    case 1:
-        if (!(actorFlags & 0x800000)) {
-            apply_actor_gravity(this, NULL, 0.0f);
-        }
-        if (is_passing_frame(7.0f)) {
-            if (target != NULL && target->select_melee_contact_body(this, 1.0f) != 0) {
-                f32 damage = target->receive_physical_attack(this, 1.0f);
-                target->apply_knockback_from_attacker(this, damage);
-                guard_hp = guard_hp + damage;
-                particle_type = 0x10E;
-                if (guard_hp_max < guard_hp) {
-                    guard_hp = guard_hp_max;
-                }
-                play_sound_effect(remap_sound_for_area(0x4003B241), &body_center, 0, 0);
-            }
-        }
-        if (0.0f <= frame && frame <= 7.0f) {
-            Vec *entry = saver_nail_trail_points->lookup(frame);
-            if (entry != NULL) {
-                push_matrix();
-                set_matrix_identity(0);
-                post_translate_matrix(&position.x);
-                rotate_matrix_y(0, rotation.y);
-                matrix_mult_vec_array(NULL, entry, trail, 2);
-                pop_matrix();
-                if (attack_traces[2] != NULL) {
-                    attack_traces[2]->add_segment(&trail[0], &trail[1]);
-                }
-            }
-        }
-        if (action_flags != 4) {
-            phase = 2;
-            step_counter++;
-        }
-        break;
-    case 2:
-        calc_move_state();
-        if (step_counter >= 2) {
-            step_counter = 0;
-            state_flags &= ~8;
-        }
-        actorFlags &= ~0x200000;
-        break;
-    }
-    check_object_collisions();
-    check_enemy_body_collisions(this);
-    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    submit_cursor_candidate(this, -1);
-}
-
-
-#pragma defer_codegen on
 
 void TObjEneSaver::select_model_record(s32 i) {
     model = saver_bml_resource->models[i].model;
@@ -1208,7 +722,6 @@ void TObjEneSaver::run_move_action() {
     }
 }
 
-
 void TObjEneSaver::advance_motion_state() {
 
     actorFlags &= ~0x200000;
@@ -1525,3 +1038,484 @@ void TObjEneSaver::state_attack() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
+
+
+// Mode 5: the "nail" attack (action 3, motion 8); the damage it deals refills guard_hp.
+void TObjEneSaver::state_nail() {
+    Vec trail[2];
+    u16 id;
+
+    id = targetId;
+    if (id < FIRST_ENEMY_ID) {
+        TObjPlayer *p = get_player_by_client_id(id);
+        if (p != NULL && p->get_floor() == get_current_floor()) {
+            target = p;
+        } else {
+            target = NULL;
+        }
+    } else if (id < FIRST_OBJECT_ID) {
+        target = get_enemy_entity(id);
+    } else {
+        targetId = NO_ENTITY_ID;
+        target = NULL;
+    }
+    bodies->flags |= 1;
+    actorFlags &= 0xF9FBFFFF;
+    advance_animation();
+    step_angle_clamped(0);
+    switch (phase) {
+    case 0:
+        phase = 1;
+        apply_actor_gravity(this, NULL, 0.0f);
+        play_sound_effect(remap_sound_for_area(0x4003AD02), &position, 0, 0);
+        break;
+    case 1:
+        if (!(actorFlags & 0x800000)) {
+            apply_actor_gravity(this, NULL, 0.0f);
+        }
+        if (is_passing_frame(7.0f)) {
+            if (target != NULL && target->select_melee_contact_body(this, 1.0f) != 0) {
+                f32 damage = target->receive_physical_attack(this, 1.0f);
+                target->apply_knockback_from_attacker(this, damage);
+                guard_hp = guard_hp + damage;
+                particle_type = 0x10E;
+                if (guard_hp_max < guard_hp) {
+                    guard_hp = guard_hp_max;
+                }
+                play_sound_effect(remap_sound_for_area(0x4003B241), &body_center, 0, 0);
+            }
+        }
+        if (0.0f <= frame && frame <= 7.0f) {
+            Vec *entry = saver_nail_trail_points->lookup(frame);
+            if (entry != NULL) {
+                push_matrix();
+                set_matrix_identity(0);
+                post_translate_matrix(&position.x);
+                rotate_matrix_y(0, rotation.y);
+                matrix_mult_vec_array(NULL, entry, trail, 2);
+                pop_matrix();
+                if (attack_traces[2] != NULL) {
+                    attack_traces[2]->add_segment(&trail[0], &trail[1]);
+                }
+            }
+        }
+
+        if (action_flags != 4) {
+            phase = 2;
+            step_counter++;
+        }
+        break;
+    case 2:
+        calc_move_state();
+        if (step_counter >= 2) {
+            step_counter = 0;
+            state_flags &= ~8;
+        }
+        actorFlags &= ~0x200000;
+        break;
+    }
+    check_object_collisions();
+    check_enemy_body_collisions(this);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
+    submit_cursor_candidate(this, -1);
+}
+
+void TObjEneSaver::state_jump_attack() {
+    Vec edge[2];
+    Vec d;
+    TObjPlayer *p;
+    Vec *e;
+    u16 id;
+    id = targetId;
+    if (id < FIRST_ENEMY_ID) {
+        p = get_player_by_client_id(id);
+        if (p != NULL && p->get_floor() == get_current_floor()) {
+            target = p;
+        } else {
+            target = NULL;
+        }
+    } else if (id < FIRST_OBJECT_ID) {
+        target = get_enemy_entity(id);
+    } else {
+        targetId = NO_ENTITY_ID;
+        target = NULL;
+    }
+    actorFlags |= 0x06000000;
+    bodies->flags &= ~1;
+    advance_animation();
+    step_angle_clamped(0);
+    switch (phase) {
+    case 0:
+        if (!(actorFlags & 0x800000)) {
+            apply_actor_gravity(this, NULL, 0.0f);
+        }
+        if (is_passing_frame(11.0f)) {
+            TObjChara *t = target;
+            if (t == NULL) {
+                goto fail;
+            }
+            if (select_enemy_destination(this, t->body_center, 1) == 0) {
+                goto fail;
+            }
+            phase = 1;
+            copy_position_if_valid(this, body_center);
+            VecCopy(&d, &move_destination);
+            subtract_vector(&d, &body_center);
+            {
+                f32 dist = newton_sqrtf(d.x * d.x + d.z * d.z);
+                dist -= 15.0f;
+                calc_velocity_toward_destination(this, move_origin, move_destination, 0.058333334f * dist);
+            }
+            play_sound_effect(remap_sound_for_area(0x4003AD03), &position, 0, 0);
+            goto done;
+        fail:
+            phase = 2;
+        done:
+            spawn_particle_effect(&position, 243);
+        }
+        break;
+    case 1:
+        move_with_wall_slide(this);
+        if (11.0f <= frame && frame <= 27.0f) {
+            if ((e = saver_jump_trail_points->lookup(frame)) != NULL) {
+                push_matrix();
+                set_matrix_identity(0);
+                post_translate_matrix(&position.x);
+                rotate_matrix_y(0, rotation.y);
+                matrix_mult_vec_array(NULL, e, edge, 2);
+                pop_matrix();
+                if (attack_traces[1] != NULL) {
+                    attack_traces[1]->add_segment(&edge[0], &edge[1]);
+                }
+            }
+        }
+        if (is_passing_frame(23.0f)) {
+            check_object_collisions();
+            check_enemy_body_collisions(this);
+            phase = 2;
+            damage_targets_in_reach();
+            spawn_particle_effect(&position, 243);
+            play_sound_effect(remap_sound_for_area(0x4003AD04), &position, 0, 0);
+            state_flags &= ~0x10;
+        }
+        break;
+    case 2:
+        if (!(actorFlags & 0x800000)) {
+            apply_actor_gravity(this, NULL, 0.0f);
+        }
+        if (action_flags != 4) {
+            enemy_set_heading_velocity(0.0f, this, rotation.y);
+            actorFlags &= ~0x06200000;
+            bodies->flags |= 1;
+        }
+        break;
+    }
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
+}
+
+int TObjEneSaver::test_flag_256() {
+    Vec v;
+    TObjPlayer *p;
+    s32 i;
+    if (state_flags & 0x20) {
+        return 1;
+    }
+    if ((state_flags & 4) && guard_hp > 0) {
+        for (i = 0; i < registered_player_count; i++) {
+            p = TObjPlayer::get_player_data(i);
+            if (p == NULL || (p->actorFlags & 0x800)) {
+                continue;
+            }
+            if (!(TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f)) {
+                continue;
+            }
+            if (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) >= ANGLE_DEGREES(60)) {
+                continue;
+            }
+            if (!p->test_action_mask(0xE0)) {
+                continue;
+            }
+            VecCopy(&v, &body_center);
+            subtract_vector(&v, &p->body_center);
+            if (angle_difference_abs(p->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(60)) {
+                last_attacker = p;
+                state_flags |= 0x20;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+void TObjEneSaver::run_miss_reaction() {
+    if (mode != 7) {
+        mode = 7;
+        phase = 0;
+        requested_action = 5;
+    }
+    bodies->flags |= 1;
+    actorFlags &= ~0x06640000;
+}
+
+
+// Mode 7: guard (action 5, motion 6 "defence").
+void TObjEneSaver::state_defence() {
+    advance_animation();
+    step_angle_clamped(0);
+    if (!(actorFlags & 0x800000)) {
+        apply_actor_gravity(this, NULL, 0.0f);
+    }
+    switch (phase) {
+    case 0:
+        phase = 1;
+        apply_actor_gravity(this, NULL, 0.0f);
+        if (last_attacker != NULL) {
+            s32 bonus;
+            s32 atp;
+            atp = last_attacker->get_actor_attack_params_atp_min();
+            bonus = last_attacker->get_atp();
+            guard_hp = __fnmsubs(0.2f, bonus + atp + last_attacker->get_atp_range() - dfp, guard_hp);
+            if (guard_hp <= 0) {
+                guard_hp = 0;
+                state_flags |= 8;
+            }
+        }
+        actorFlags |= 0x04000000;
+        play_sound_effect(remap_sound_for_area(0x4003AD05), &position, 0, 0);
+        break;
+    case 1:
+        if (is_passing_frame(5.0f)) {
+            particle_type = 0x107;
+        }
+        if (is_passing_frame(28.0f)) {
+            actorFlags &= 0xFBFFFEFF;
+            state_flags &= ~0x20;
+            if (test_flag_256() != 0) {
+                phase = 0;
+                frame = 0.0f;
+            } else {
+                phase = 2;
+            }
+            calc_move_state();
+        }
+        break;
+    case 2:
+    default:
+        actorFlags &= 0xFBFFFEFF;
+        state_flags &= ~0x20;
+        break;
+    }
+    check_object_collisions();
+    check_enemy_body_collisions(this);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
+    actorFlags &= ~0x200000;
+}
+
+void TObjEneSaver::run_hit_reaction() {
+    Vec v;
+    TObjChara *attacker;
+    s32 d;
+    if (mode >= 10 || mode < 8) {
+        attacker = (TObjChara *)get_player_by_client_id(attacker_id);
+        if (attacker != NULL) {
+            VecCopy(&v, &attacker->body_center);
+            subtract_vector(&v, &body_center);
+            d = angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
+        } else {
+            d = 0;
+        }
+        if (d < ANGLE_DEGREES(60)) {
+            mode = 8;
+            requested_action = 6;
+        } else {
+            mode = 9;
+            requested_action = 8;
+        }
+        phase = 0;
+    }
+    bodies->flags |= 1;
+    actorFlags &= ~0x06240000;
+}
+
+void TObjEneSaver::update_knockback_state() {
+
+    advance_animation();
+    step_angle_clamped(0);
+    switch (phase) {
+    case 0:
+        phase = 1;
+        apply_actor_gravity(this, NULL, 0.0f);
+        break;
+    case 1:
+        move_with_wall_slide(this);
+        velocity.x *= 0.5f;
+        velocity.z *= 0.5f;
+        if (action_flags != 8) {
+            requested_action = 7;
+            phase = 2;
+        }
+        break;
+    case 2:
+        if (!(actorFlags & 0x800000)) {
+            apply_actor_gravity(this, NULL, 0.0f);
+        }
+        if (action_flags != 0x20) {
+            if (guard_hp <= 0) {
+                state_flags |= 8;
+            }
+            actorFlags &= ~0x600;
+            referenceHp = hp;
+        }
+        break;
+    }
+    check_object_collisions();
+    check_enemy_body_collisions(this);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
+    submit_cursor_candidate(this, -1);
+    actorFlags &= ~0x200000;
+}
+
+void TObjEneSaver::update_entry_motion() {
+    advance_animation();
+    step_angle_clamped(0);
+    switch (phase) {
+    case 0:
+        phase = 1;
+        apply_actor_gravity(this, NULL, 0.0f);
+        break;
+    case 1:
+        velocity.z = 0.0f;
+        velocity.x = 0.0f;
+        apply_actor_gravity(this, NULL, 0.0f);
+        if (action_flags != 8) {
+            phase = 2;
+        }
+        break;
+    case 2:
+        if (!(actorFlags & 0x800000)) {
+            apply_actor_gravity(this, NULL, 0.0f);
+        }
+        actorFlags &= ~0x600;
+        bodies->flags &= ~0x04000000;
+        referenceHp = hp;
+        break;
+    }
+    check_object_collisions();
+    check_enemy_body_collisions(this);
+    minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
+    submit_cursor_candidate(this, -1);
+    actorFlags &= ~0x200000;
+}
+
+void TObjEneSaver::run_death_reaction() {
+    if (mode != 10) {
+        mode = 10;
+        phase = 0;
+        if (random_ratio() < 0.5f) {
+            requested_action = 9;
+        } else {
+            requested_action = 10;
+        }
+        bodies->flags &= ~1;
+        refresh_lobby_state();
+        send_entity_set_flags();
+    }
+}
+
+void TObjEneSaver::update_collapse_and_destroy() {
+    advance_animation();
+    switch (phase) {
+    case 0:
+        phase = 1;
+        create_particle_emitter_pair(&position);
+        body_fade.start_fade_out();
+        apply_actor_gravity(this, NULL, 0.0f);
+        play_sound_effect(remap_sound_for_area(0x4003B207), &position, 0, 0);
+        return;
+    case 1:
+        step_angle_clamped(0);
+        move_with_wall_slide(this);
+        velocity.x *= 0.5f;
+        velocity.z *= 0.5f;
+        if (body_fade.decay_value_toward_floor() == 1) {
+            spawn_dead_spot_kind0_scale7_5(&position, 0);
+            phase = 2;
+        }
+        return;
+    case 2:
+        queue_destruction();
+        break;
+    }
+}
+
+void TObjEneSaver::calc_move_state() {
+    if (guard_hp_max == guard_hp) {
+        particle_type = 0x101;
+        return;
+    }
+    if (0.5f * guard_hp_max < guard_hp) {
+        particle_type = 0x102;
+        return;
+    }
+    if (guard_hp > 0) {
+        particle_type = 0x103;
+        return;
+    }
+    particle_type = 0;
+}
+
+void TObjEneSaver::update_particle_effect() {
+    switch (particle_type) {
+    case 0x0:
+        if (particle_ctrl != NULL) {
+            particle_ctrl->free_particle_ctrl();
+        }
+        break;
+    default:
+        calc_move_state();
+    case 0x107:
+    case 0x10E:
+        if (!(state_flags & 4)) {
+            if (particle_ctrl != NULL) {
+                particle_ctrl->free_particle_ctrl();
+            }
+        } else if ((s32)particle_type_b != (s32)particle_type) {
+            if (particle_ctrl != NULL) {
+                particle_ctrl->set_param(particle_type);
+            }
+            particle_type_b = particle_type;
+        }
+        break;
+    }
+    if (particle_ctrl != NULL) {
+        set_object_position(particle_ctrl, &particle_position);
+    }
+}
+
+void TObjEneSaver::apply_lookup_entry_effect() {
+    Vec edge[2];
+    Vec *entry;
+
+    entry = saver_attack_trail_points->lookup((f32)this->frame);
+    if (entry != 0) {
+        push_matrix();
+        set_matrix_identity(0);
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(0, this->rotation.y);
+        matrix_mult_vec_array(NULL, entry, edge, 2);
+        pop_matrix();
+        if (attack_traces[0] != NULL) {
+            attack_traces[0]->add_segment(&edge[0], &edge[1]);
+        }
+    }
+}
+
+void TObjEneSaver::run_demo_task() {}
+
+void init_fake_tec_texlist() {
+    fake_tec_texlist.textures = technique_ringwave_texnames;
+    fake_tec_texlist.nbTexture = 16;
+    fake_tec_texture = fake_tec_texlist.textures->texture->surface->id;
+}
+
+void reset_effect_count() { fake_tec_texture = 0; }

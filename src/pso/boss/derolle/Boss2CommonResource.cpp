@@ -49,16 +49,6 @@ BmlResource *boss2_common_resource;
 NJS_TEXLIST *boss2_common_texture_list;
 const f32 boss2_tunnel_max_scroll_speed = 9.259259f;
 
-void free_boss2_common_resource(void) {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(boss2_dermt_slot_table); i++) {
-        boss2_dermt_slot_table[i] = 0;
-    }
-    release_texture_list(boss2_common_texture_list);
-    delete boss2_common_resource;
-    boss2_common_resource = 0;
-}
-
 void load_boss2_common_resource(void) {
     BmlResource *resource = new BmlResource(5, &bm_obj_boss2_common_resource_descriptor, 0, 0, NULL);
     boss2_common_resource = resource;
@@ -68,4 +58,14 @@ void load_boss2_common_resource(void) {
     } else {
         psoLoadTexturePvmFile("obj_boss2_common.gvm", boss2_common_texture_list);
     }
+}
+
+void free_boss2_common_resource(void) {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(boss2_dermt_slot_table); i++) {
+        boss2_dermt_slot_table[i] = 0;
+    }
+    release_texture_list(boss2_common_texture_list);
+    delete boss2_common_resource;
+    boss2_common_resource = 0;
 }

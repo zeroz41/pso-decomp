@@ -6,24 +6,6 @@ extern const char TEnemyTaskList_class_name[] = "TEnemyTaskList";
 const char* TEnemyTaskList_name = TEnemyTaskList_class_name;
 }
 
-void TEnemyTaskList::run_task() {}
-
-s32 TEnemyTaskList::has_undefeated_entry() {
-    s32 i;
-    for (i = 0; i < m_count; i++) {
-        EnemySetRecord* record = m_records[i];
-        if (record != 0 && !(record->flags & 8)) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-TEnemyTaskList::~TEnemyTaskList() {
-    delete[] m_records;
-    delete[] m_enemies;
-}
-
 TEnemyTaskList::TEnemyTaskList(TObject* parent, s32 capacity) : TObject(parent) {
     s32 i;
     m_name = TEnemyTaskList_name;
@@ -36,3 +18,21 @@ TEnemyTaskList::TEnemyTaskList(TObject* parent, s32 capacity) : TObject(parent) 
         m_records[i] = 0;
     }
 }
+
+TEnemyTaskList::~TEnemyTaskList() {
+    delete[] m_records;
+    delete[] m_enemies;
+}
+
+s32 TEnemyTaskList::has_undefeated_entry() {
+    s32 i;
+    for (i = 0; i < m_count; i++) {
+        EnemySetRecord* record = m_records[i];
+        if (record != 0 && !(record->flags & 8)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void TEnemyTaskList::run_task() {}

@@ -14,7 +14,7 @@
 #include <ginja/DebugFont.h>
 #include "IntLimits.h"
 #include "pso/object/base/EntityId.h"
-#pragma defer_codegen on
+
 
 #include "types.h"
 #include "pso/system/AreaSound.h"
@@ -134,11 +134,11 @@ CollisionBody dolmolm_collision_bodies[2] = {
     {{0.0f, 12.5f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
 };
 
-
 void TObjEneDolmOlm::load_params_from_table(s32 i) {
     model = dolm_olm_resource_bundle->models[i].model;
     texlist = dolm_olm_resource_bundle->models[i].texlist;
 }
+
 TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObjEneBeastBase(parent) {
     u32 col;
     m_name = obj_ene_dolm_olm_class_name;
@@ -192,6 +192,7 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     enable_motion_blend();
     clear_lobby_object_state();
 }
+
 TObjEneDolmOlm::~TObjEneDolmOlm() {
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -242,6 +243,7 @@ void TObjEneDolmOlm::load_shared_resources() {
         }
     }
 }
+
 void TObjEneDolmOlm::free_shared_resources() {
     if (dolm_olm_combat_stat_id_pair != NULL) {
         delete[] dolm_olm_combat_stat_id_pair;
@@ -272,10 +274,12 @@ void TObjEneDolmOlm::free_shared_resources() {
         dolm_olm_resource_bundle = NULL;
     }
 }
+
 void *TObjEneDolmOlm::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl((TObject *)tl_04);
     return new TObjEneDolmOlm(control, set_data);
 }
+
 void TObjEneDolmOlm::run_task() {
     if (check_demo_mode() == 1) {
         run_demo_task();
@@ -331,6 +335,7 @@ void TObjEneDolmOlm::run_task() {
     }
     frame_timer += 1.0f;
 }
+
 void TObjEneDolmOlm::render() {
     s32 vis;
     s16 saved;
@@ -421,6 +426,7 @@ void TObjEneDolmOlm::render() {
     }
     }
 }
+
 s32 TObjEneDolmOlm::render_model_if_visible() {
     if ((s32)main_task.get_task_flags() & 0x20) {
         if (push_reflection_matrix(&floor_point) != 0) {
@@ -436,6 +442,7 @@ s32 TObjEneDolmOlm::render_model_if_visible() {
     }
     return 0;
 }
+
 void TObjEneDolmOlm::toggle_effect_render(NJS_OBJECT *) {
     switch (dolm_olm_effect_render_state) {
     case 21:
@@ -449,6 +456,7 @@ void TObjEneDolmOlm::toggle_effect_render(NJS_OBJECT *) {
     }
     dolm_olm_effect_render_state += 1;
 }
+
 void TObjEneDolmOlm::beast_update_appear() {
     advance_animation();
     switch (phase) {
@@ -474,6 +482,7 @@ void TObjEneDolmOlm::beast_update_appear() {
         break;
     }
 }
+
 void TObjEneDolmOlm::select_post_attack_mode() {
     if (random_ratio() < retreat_chance) {
         mode = 10;
@@ -482,6 +491,7 @@ void TObjEneDolmOlm::select_post_attack_mode() {
 }
 #pragma push
 #pragma opt_common_subs off
+
 // Mode 10: backs away from the target (heading turned 180 degrees) at four times its speed until it has gone 50 units or
 // is out of the target's reach, then goes back to mode 3.
 void TObjEneDolmOlm::update_retreat() {
@@ -556,6 +566,7 @@ void TObjEneDolmOlm::update_retreat() {
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
+
 // Mode 11: turns to the player, plays action 12 (the odori motion) and hits a player in front of it and in range
 // with TObjPlayer::play_effect(kind 2).
 void TObjEneDolmOlm::update_special_attack() {
@@ -663,6 +674,7 @@ void TObjEneDolmOlm::update_special_attack() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 #pragma pop
+
 void TObjEneDolmOlm::run_idle_action() {
 
     switch (this->mode) {
@@ -696,6 +708,7 @@ void TObjEneDolmOlm::run_idle_action() {
         break;
     }
 }
+
 void TObjEneDolmOlm::run_move_action() {
     if (test_actor_flags(0x1000U)) {
         mode = 4;
@@ -729,6 +742,7 @@ void TObjEneDolmOlm::run_move_action() {
         return;
     }
 }
+
 void TObjEneDolmOlm::run_attack_action() {
     f32 dist_sq;
     f32 height_diff;
@@ -799,6 +813,7 @@ void TObjEneDolmOlm::run_attack_action() {
         break;
     }
 }
+
 void TObjEneDolmOlm::advance_position() {
     VecCopy(&body_center, &position);
     body_center.y += 20.0f;
@@ -812,10 +827,12 @@ s32 TObjEneDolmOlm::check_path_ahead(s32 angle, f32 speed) {
     push_matrix_from(&identity_matrix);
     rotate_matrix_y(0, angle);
     rotate_vector_by_matrix(0, &stack, &stack);
+
     pop_matrices(1);
     vec3_add_to(&stack, &body_center);
     return check_path_obstructed(this, &stack);
 }
+
 void TObjEneDolmOlm::apply_variant() {
     if (variant < 1) {
         subtype = 0;
@@ -834,6 +851,7 @@ void TObjEneDolmOlm::apply_variant() {
     retreat_chance = 0.3f + parameters[2];
     special_attack_chance = 0.3f + parameters[3];
 }
+
 void TObjEneDolmOlm::update_attack_trail() {
     Vec trail[2];
     Vec *e;
@@ -869,6 +887,7 @@ void TObjEneDolmOlm::update_attack_trail() {
         eff->add_segment(&trail[0], &trail[1]);
     }
 }
+
 void TObjEneDolmOlm::spawn_death_effect() {
     Vec stack;
     stack.x = 0.0f;
@@ -882,21 +901,27 @@ void TObjEneDolmOlm::spawn_death_effect() {
     spawn_ground_effect(&stack, 35);
     spawn_dead_spot_kind1_scale7_5(&stack, 15);
 }
+
 void TObjEneDolmOlm::play_alert_sound() {
     play_sound_effect(remap_sound_for_area(0x4003AD00), &position, 0, 0);
 }
+
 void TObjEneDolmOlm::play_attack_sound() {
     play_sound_effect(remap_sound_for_area(0x4003B203), &position, 0, 0);
 }
+
 void TObjEneDolmOlm::play_hurt_sound() {
     play_sound_effect(remap_sound_for_area(0x4003A802), &position, 0, 0);
 }
+
 void TObjEneDolmOlm::play_death_sound() {
     play_sound_effect(remap_sound_for_area(0x4003A801), &position, 0, 0);
 }
+
 void TObjEneDolmOlm::init_body_sub() {
     spawn_ground_effects(&position);
 }
+
 void TObjEneDolmOlm::spawn_ground_effects(Vec *pos) {
     Vec v;
     CsnHit *hit;
@@ -933,6 +958,7 @@ void TObjEneDolmOlm::spawn_ground_effects(Vec *pos) {
     }
 }
 void TObjEneDolmOlm::run_demo_task() {  }
+
 s32 max_difficulty_level_stub(void) {
     return S32_MAX;
 }
@@ -940,7 +966,6 @@ void TObjEneDolmOlm::reset_count() { multi_chr_select_state = 0; }
 
 __declspec(section ".rodata") const f64 dolmolm_radians_to_angle[] = {RADIANS_TO_ANGLE};
 const char *obj_ene_dolm_olm_class_name = dolm_olm_class_name_string;
-
 
 player_stats **dolm_olm_combat_stat_id_pair;
 AttackParams **dolm_olm_shared_handler_ids;

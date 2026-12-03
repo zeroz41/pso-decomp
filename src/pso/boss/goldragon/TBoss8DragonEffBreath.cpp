@@ -9,12 +9,26 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixOps.h>
 
-
 const char *TBoss8DragonEffBreath::name = "TBoss8DragonEffBreath";
 
-extern "C" {
-void TBoss8DragonEffBreath::render() {  }
+TBoss8DragonEffBreath::TBoss8DragonEffBreath(TObject *parent, Vec *pos, Vec *direction, s32 kind, u16 owner) : TObject(parent) {
+    m_name = TBoss8DragonEffBreath::name;
+    VecCopy(&position, pos);
+    VecCopy(&velocity, direction);
+    velocity.x *= 5.0f;
+    velocity.y *= 5.0f;
+    velocity.z *= 5.0f;
+    attack_kind = kind;
+    owner_entity_id = owner;
+    attack_history = new AreaAttackHistory(4);
+}
 
+TBoss8DragonEffBreath::~TBoss8DragonEffBreath() {
+    delete attack_history;
+    attack_history = 0;
+}
+
+extern "C" {
 
 void TBoss8DragonEffBreath::run_task() {
     f32 y;
@@ -30,20 +44,5 @@ void TBoss8DragonEffBreath::run_task() {
         ent->setup_breath_instance(&position, attack_kind, attack_history);
     }
 }
-}
-
-TBoss8DragonEffBreath::~TBoss8DragonEffBreath() {
-    delete attack_history;
-    attack_history = 0;
-}
-TBoss8DragonEffBreath::TBoss8DragonEffBreath(TObject *parent, Vec *pos, Vec *direction, s32 kind, u16 owner) : TObject(parent) {
-    m_name = TBoss8DragonEffBreath::name;
-    VecCopy(&position, pos);
-    VecCopy(&velocity, direction);
-    velocity.x *= 5.0f;
-    velocity.y *= 5.0f;
-    velocity.z *= 5.0f;
-    attack_kind = kind;
-    owner_entity_id = owner;
-    attack_history = new AreaAttackHistory(4);
+void TBoss8DragonEffBreath::render() {  }
 }

@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/ActorCollision.h"

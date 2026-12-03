@@ -26,7 +26,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-
 const char TBoss6SwordWave::class_name_string[] = "TBoss6SwordWave";
 // The arena centre (boss6_arena_center); the wave ring only sparks within the 400-unit arena radius of it.
 const Vec sword_wave_arena_center = {-10000.0f, 0.0f, 0.0f};
@@ -34,9 +33,10 @@ const char TBoss6SwordShot::class_name_string[] = "TBoss6SwordShot";
 const char *TBoss6SwordWave::name = TBoss6SwordWave::class_name_string;
 const char *TBoss6SwordShot::name = TBoss6SwordShot::class_name_string;
 
-// Compiled deferred: functions are emitted last-first (the vtables land in .data SwordShot first), so they are
-// written last address first.
-#pragma defer_codegen on
+// The wave's rock bitmap has 256 bit slots (Boss6WaveArcMask::angle_to_bit maps an angle to one); a range that wraps
+// is unwrapped by one bitmap length. The code loads it from .sdata2 ahead of run_task's float literals: a file
+// constant read through an inlined reference, emitted at its first user (the TBoss6Type2.cpp form).
+static const s32 wave_bit_count = 256;
 
 void Boss6WaveArcMask::clear_all() {
     s32 i;
@@ -120,6 +120,7 @@ TBoss6SwordWave::~TBoss6SwordWave() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss6SwordWave::run_task() {
     f32 timer;
     if (TObjEneDD::query_teammate_state() == 0) {
@@ -143,11 +144,6 @@ void TBoss6SwordWave::run_task() {
 #pragma pop
 
 void TBoss6SwordWave::render() {}
-
-// The wave's rock bitmap has 256 bit slots (Boss6WaveArcMask::angle_to_bit maps an angle to one); a range that wraps
-// is unwrapped by one bitmap length. The code loads it from .sdata2 ahead of run_task's float literals: a file
-// constant read through an inlined reference, emitted at its first user (the TBoss6Type2.cpp form).
-static const s32 wave_bit_count = 256;
 
 inline const s32 &get_wave_bit_count() { return wave_bit_count; }
 
@@ -280,6 +276,7 @@ TBoss6SwordShot *TBoss6SwordShot::create(TObject *owner, const Vec *position, s3
 
 #pragma push
 #pragma opt_common_subs off
+
 TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_particles, f32 radius)
     : TObject(owner) {
     f32 scale;

@@ -10,8 +10,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/vector.h"
 
-// The original emits code in reverse definition order, including the bullet and pad vtables.
-#pragma defer_codegen on
 
 // The level table, hit-check arguments and class strings occupy consecutive .rodata.
 extern const Boss7PhotonLevel boss7_photon_bullet_level_table[3] = {
@@ -23,7 +21,6 @@ extern const DirectAttackPayload boss7_photon_bullet_attack[1] = {{0, 3.0f}};
 extern const AreaAttackContact boss7_photon_bullet_hit_args = {3.0f, 1};
 const char *TBoss7PhotonPad::name = "TBoss7PhotonPad";
 const char *TBoss7PhotonBullet::name = "TBoss7PhotonBullet";
-
 
 TBoss7PhotonPad::TBoss7PhotonPad(TObject *parent, const Vec *shot_origin, const Vec *direction, s32 shot_level)
     : TObject(parent) {
@@ -87,6 +84,7 @@ TBoss7PhotonBullet::~TBoss7PhotonBullet() {
 
 #pragma push
 #pragma opt_loop_invariants off
+
 void TBoss7PhotonBullet::run_task() {
     s32 i;
     if (travel.y > 18.7f) {

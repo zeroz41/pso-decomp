@@ -32,33 +32,46 @@ static CollisionBody volopt_shot_collision_body[1] = {
     {{0.0f, 0.0f, 0.0f}, 5.0f, 0.0f, 0, 0x10103},
 };
 
-s32 TBoss3VoloptCageShot::try_capture_target() {
-    s32 i;
-    TObjChara *target;
-    TObject *owner;
-    clear_battle_param_slots();
-    this->check_object_collisions();
-    if (bodies->flags & 0x80000) {
-        for (i = 0; i < 16; i++) {
-            target = TObjPlayer::get_battle_param(i);
-            if (target == NULL) {
-                break;
-            }
-            if (obj_is_hit_receivable(target)) {
-                DirectAttackPayload hit = {0, 0.0f};
-                target->receive_direct_attack((TObjBase *)m_up, hit, NULL, -1, -1);
-                owner = m_up;
-                if (owner != NULL) {
-                    ((TBoss3Volopt *)owner)->create_cage(target->get_entity_id());
-                }
-                return 1;
-            }
-        }
-    }
-    return 0;
+void clear_cage_shot_in_flight(TObjEnemyCustom *boss) {
+    boss->behavior_flags &= ~0x100000;
 }
 
-void TBoss3VoloptCageShot::render() {}
+// Float twin of TObjVoloptCage::get_int_param (volopt_cage_params).
+f32 TObjVoloptCage::get_float_param(s32 index) {
+    return volopt_cage_params->float_params[index];
+}
+
+TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 target) : TObjCollidable(owner) {
+    init_collision_body_parts(this, volopt_shot_collision_body, 1);
+    entity_id = owner->get_entity_id();
+    VecCopy(&position, pos);
+    target_id = target;
+    rotation.x = 0;
+    trail = spawn_particle_effect_with_rotation(&position, &rotation, 284, 2);
+    glow = spawn_particle_effect_with_rotation(&position, &rotation, 285, 2);
+    push_matrix_from(identity_matrix);
+    {
+        Vec dir = volopt_shot_forward;
+        dir.z = TObjVoloptCage::get_float_param(0);
+        rotate_matrix_y(0, ((TObjBase *)owner)->rotation.y);
+        rotate_vector_by_matrix(0, &dir, &velocity);
+    }
+    pop_matrix();
+    lifetime = TObjVoloptCage::get_int_param(0);
+}
+
+TBoss3VoloptCageShot::~TBoss3VoloptCageShot() {
+    free_collision_body_parts(this);
+    if (trail != NULL) {
+        ((TObject *)trail)->queue_destruction();
+    }
+    if (glow != NULL) {
+        ((TObject *)glow)->queue_destruction();
+    }
+    if (m_up != NULL) {
+        clear_cage_shot_in_flight((TObjEnemyCustom *)m_up);
+    }
+}
 
 void TBoss3VoloptCageShot::run_task() {
     TObjPlayer *player = get_player_by_client_id(target_id);
@@ -95,43 +108,30 @@ void TBoss3VoloptCageShot::run_task() {
     play_persistent_sound(0x4003C11D, this, &position, 0, 0);
 }
 
-TBoss3VoloptCageShot::~TBoss3VoloptCageShot() {
-    free_collision_body_parts(this);
-    if (trail != NULL) {
-        ((TObject *)trail)->queue_destruction();
-    }
-    if (glow != NULL) {
-        ((TObject *)glow)->queue_destruction();
-    }
-    if (m_up != NULL) {
-        clear_cage_shot_in_flight((TObjEnemyCustom *)m_up);
-    }
-}
+void TBoss3VoloptCageShot::render() {}
 
-TBoss3VoloptCageShot::TBoss3VoloptCageShot(TObjEnemy *owner, Vec *pos, s32 target) : TObjCollidable(owner) {
-    init_collision_body_parts(this, volopt_shot_collision_body, 1);
-    entity_id = owner->get_entity_id();
-    VecCopy(&position, pos);
-    target_id = target;
-    rotation.x = 0;
-    trail = spawn_particle_effect_with_rotation(&position, &rotation, 284, 2);
-    glow = spawn_particle_effect_with_rotation(&position, &rotation, 285, 2);
-    push_matrix_from(identity_matrix);
-    {
-        Vec dir = volopt_shot_forward;
-        dir.z = TObjVoloptCage::get_float_param(0);
-        rotate_matrix_y(0, ((TObjBase *)owner)->rotation.y);
-        rotate_vector_by_matrix(0, &dir, &velocity);
+s32 TBoss3VoloptCageShot::try_capture_target() {
+    s32 i;
+    TObjChara *target;
+    TObject *owner;
+    clear_battle_param_slots();
+    this->check_object_collisions();
+    if (bodies->flags & 0x80000) {
+        for (i = 0; i < 16; i++) {
+            target = TObjPlayer::get_battle_param(i);
+            if (target == NULL) {
+                break;
+            }
+            if (obj_is_hit_receivable(target)) {
+                DirectAttackPayload hit = {0, 0.0f};
+                target->receive_direct_attack((TObjBase *)m_up, hit, NULL, -1, -1);
+                owner = m_up;
+                if (owner != NULL) {
+                    ((TBoss3Volopt *)owner)->create_cage(target->get_entity_id());
+                }
+                return 1;
+            }
+        }
     }
-    pop_matrix();
-    lifetime = TObjVoloptCage::get_int_param(0);
-}
-
-// Float twin of TObjVoloptCage::get_int_param (volopt_cage_params).
-f32 TObjVoloptCage::get_float_param(s32 index) {
-    return volopt_cage_params->float_params[index];
-}
-
-void clear_cage_shot_in_flight(TObjEnemyCustom *boss) {
-    boss->behavior_flags &= ~0x100000;
+    return 0;
 }

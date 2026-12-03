@@ -22,7 +22,6 @@
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/system/BmlResourceDescriptor.h"
 
-
 #include <stddef.h>
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/player/PlayerAttackParams.h"
@@ -47,9 +46,6 @@ BmlResourceDescriptor epsilon_guard_resource_descriptor = { "bm_ene_epsilon.bml"
 TObjMotionAction epsilon_action_table[1] = { { MOTION_MODE_LOOP, 0, 0, 0.3f, 0 } };
 
 const char *epsilon_class_name = "TObjEneEpsilon";
-
-// The original TU was compiled deferred: functions are written last-to-first.
-#pragma defer_codegen on
 
 TObjEneEpsilon::TObjEneEpsilon(TObject *parent) : TObjEneDD_ST(parent) {
     m_name = epsilon_class_name;

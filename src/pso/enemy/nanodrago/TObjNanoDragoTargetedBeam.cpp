@@ -27,6 +27,43 @@
 
 extern const Vec nano_drago_beam_forward = {0.0f, 0.0f, 0.0f};
 
+TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay, u16 shooter_id)
+    : TObjCollidable(tl_04) {
+    Vec *target_pos;
+    this->target_id = target_id;
+    this->shooter_id = shooter_id;
+    this->origin = origin;
+    distance = 0.0f;
+    push_matrix_from(identity_matrix);
+    {
+        Vec forward = nano_drago_beam_forward;
+        Angle3 angle;
+        forward.z = nano_drago_beam_speed;
+        rotate_matrix_y(0, rotation->y);
+        rotate_matrix_x(0, rotation->x);
+        matrix_mult_vec(0, &forward, &velocity);
+        pop_matrix();
+        timer = delay;
+        target_pos = &static_cast<TObjChara *>(find_entity_by_id(target_id))->body_center;
+        angle.x = 0;
+        angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + ANGLE_DEGREES(90);
+        angle.z = ANGLE_DEGREES(90) - (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
+        effect = spawn_particle_effect_with_rotation(origin, &angle, 244, 2);
+    }
+    homing = nano_drago_beam_homing;
+    if (xz_distance_squared(target_pos, origin) < 22500.0f) {
+        homing *= 2.0f;
+    }
+    state = 0;
+}
+
+TObjNanoDragoTargetedBeam::~TObjNanoDragoTargetedBeam() {
+    if (effect != NULL) {
+        effect->queue_destruction();
+        effect = NULL;
+    }
+}
+
 void TObjNanoDragoTargetedBeam::run_task() {
     Vec dir;
     TObjCollidable *shooter;
@@ -97,41 +134,4 @@ void TObjNanoDragoTargetedBeam::run_task() {
         }
         break;
     }
-}
-
-TObjNanoDragoTargetedBeam::~TObjNanoDragoTargetedBeam() {
-    if (effect != NULL) {
-        effect->queue_destruction();
-        effect = NULL;
-    }
-}
-
-TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay, u16 shooter_id)
-    : TObjCollidable(tl_04) {
-    Vec *target_pos;
-    this->target_id = target_id;
-    this->shooter_id = shooter_id;
-    this->origin = origin;
-    distance = 0.0f;
-    push_matrix_from(identity_matrix);
-    {
-        Vec forward = nano_drago_beam_forward;
-        Angle3 angle;
-        forward.z = nano_drago_beam_speed;
-        rotate_matrix_y(0, rotation->y);
-        rotate_matrix_x(0, rotation->x);
-        matrix_mult_vec(0, &forward, &velocity);
-        pop_matrix();
-        timer = delay;
-        target_pos = &static_cast<TObjChara *>(find_entity_by_id(target_id))->body_center;
-        angle.x = 0;
-        angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + ANGLE_DEGREES(90);
-        angle.z = ANGLE_DEGREES(90) - (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
-        effect = spawn_particle_effect_with_rotation(origin, &angle, 244, 2);
-    }
-    homing = nano_drago_beam_homing;
-    if (xz_distance_squared(target_pos, origin) < 22500.0f) {
-        homing *= 2.0f;
-    }
-    state = 0;
 }

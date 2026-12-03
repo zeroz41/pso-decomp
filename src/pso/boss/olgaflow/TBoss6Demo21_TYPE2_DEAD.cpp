@@ -42,124 +42,83 @@ extern "C" const EmitterSchedule boss6_type2_death_emitter_ranges[4] = {{0, 0x8E
 extern "C" const u32 boss6_type2_dead_trail_colors[3] = {0xffff4000, 0xffffff60, 0xffff4000};
 const char *TBoss6Demo21_TYPE2_DEAD::name = TBoss6Demo21_TYPE2_DEAD::class_name_string;
 #pragma pool_data off
-void TBoss6Demo21_TYPE2_DEAD::draw_model_13() {
-    if (timer >= 428) {
-        push_matrix();
-        set_motion_packed_rotation();
-        post_translate_matrix(&camera_position.x);
-        set_texture_list(models[3].texture);
-        capture_13->install();
-        draw_model_motion(models[3].model, models[3].motion, frame);
-        capture_13->clear();
-        clear_motion_packed_rotation();
-        pop_matrix();
-    }
+
+TBoss6Demo21_TYPE2_DEAD *TBoss6Demo21_TYPE2_DEAD::create(TBoss6PlotFalz *plot, const Vec *target) {
+    return new TBoss6Demo21_TYPE2_DEAD(plot, target);
 }
-void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_8() {
-    f32 f;
-    s32 t;
-    f = 0.0f;
-    t = timer;
-    if (t > 285 && t < 428) {
-        if (t >= 300 && t <= 428) {
-            f = 1.0f;
-        } else if (t > 285 && t < 300) {
-            f = (f32)(t - 285) / 15.0f;
-        }
+#pragma push
+#pragma opt_common_subs off
+
+TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec *target) : TObject(plot) {
+    Vec delta;
+    s32 i;
+    m_name = TBoss6Demo21_TYPE2_DEAD::name;
+    this->plot = plot;
+    VecCopy(&camera_position, &boss6_type2_dead_origin);
+    VecCopy(&delta, target);
+    subtract_vector(&delta, &boss6_type2_dead_origin);
+    delta.y = 0.0f;
+    if (vector_length(&delta) > 60.0f) {
+        normalize_vector(&delta);
+        delta.x *= 60.0f;
+        delta.z *= 60.0f;
     }
-    if (0.0f != f) {
-        if (f < 1.0f) {
-            TBoss6PlotFalz::set_fade_material_color(f);
-        }
-        push_matrix();
-        set_motion_packed_rotation();
-        post_translate_matrix(&camera_position.x);
-        set_texture_list(models[2].texture);
-        capture_8->install();
-        draw_model_motion(models[2].model, models[2].motion, frame);
-        capture_8->clear();
-        clear_motion_packed_rotation();
-        pop_matrix();
-        if (f < 1.0f) {
-            TBoss6PlotFalz::restore_fade_material_color();
-        }
+    vec3_add_to(&camera_position, &delta);
+    BmlResource *archive = TBoss6PlotFalz::get_scene_archive();
+    models[0].model = get_bml_model(archive, 4);
+    models[0].texture = get_bml_texlist(archive, 4);
+    models[0].motion = get_bml_motion(archive, 7);
+    models[1].model = get_bml_model(archive, 5);
+    models[1].texture = get_bml_texlist(archive, 5);
+    models[1].motion = get_bml_motion(archive, 7);
+    models[2].model = get_bml_model(archive, 8);
+    models[2].texture = get_bml_texlist(archive, 8);
+    models[2].motion = get_bml_motion(archive, 8);
+    models[3].model = get_bml_model(archive, 13);
+    models[3].texture = get_bml_texlist(archive, 13);
+    models[3].motion = get_bml_motion(archive, 61);
+    capture_5 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_a, &effect_position_5);
+    capture_8 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_b, &effect_position_8);
+    capture_13 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_c, trail_positions);
+    activate_camera_mode(5);
+    set_scripted_camera_origin(&camera_position, &camera_position, &boss6_type2_dead_camera_angles);
+    boss6_type2_dead_camera_script.play(ANGLE_DEGREES(92));
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
+        emitters[i] = NULL;
     }
+    trail_effect = TBoss6Zanzo::create(this, 3, 15);
+    frame = 0.0f;
+    timer = 0;
 }
+#pragma pop
 
-void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_5() {
-
-    f32 f;
-    s32 t;
-
-    f = 0.0f;
-    t = timer;
-    if (t > 257 && t < 300) {
-        if (t >= 271 && t <= 285) {
-            f = 1.0f;
-        } else if (t > 257 && t < 271) {
-            f = (f32)(t - 257) / 14.0f;
-        } else if (t > 285 && t < 300) {
-            f = (f32) (300 - t) / 15.0f;
+TBoss6Demo21_TYPE2_DEAD::~TBoss6Demo21_TYPE2_DEAD() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
+        if (emitters[i] != NULL) {
+            TParticleCtrl::release(emitters[i]);
+            emitters[i] = NULL;
         }
     }
-    if (0.0f != f) {
-        if (f < 1.0f) {
-            TBoss6PlotFalz::set_fade_material_color(f);
-        }
-        push_matrix();
-        set_motion_packed_rotation();
-        post_translate_matrix(&camera_position.x);
-        set_texture_list(models[1].texture);
-        capture_5->install();
-        draw_model_motion(models[1].model, models[1].motion, frame);
-        capture_5->clear();
-        clear_motion_packed_rotation();
-        pop_matrix();
-        if (f < 1.0f) {
-            TBoss6PlotFalz::restore_fade_material_color();
-        }
+    restore_player_cameras();
+    TBoss6PlotFalz::refresh_players_equipment();
+    if (capture_5 != NULL) {
+        ModelNodePositionCapture::destroy(capture_5);
+        capture_5 = NULL;
     }
-}
-
-void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_4() {
-    f32 fade;
-    s32 t;
-    t = timer;
-    if (t < 257) {
-        fade = 1.0f;
-    } else if (t >= 271) {
-        fade = 0.0f;
-    } else {
-        fade = (f32) (271 - t) / 14.0f;
+    if (capture_8 != NULL) {
+        ModelNodePositionCapture::destroy(capture_8);
+        capture_8 = NULL;
     }
-    if (0.0f != fade) {
-        if (fade < 1.0f) {
-            TBoss6PlotFalz::set_fade_material_color(fade);
-        }
-        push_matrix();
-        set_motion_packed_rotation();
-        post_translate_matrix(&camera_position.x);
-        set_texture_list(models[0].texture);
-        capture_5->install();
-        draw_model_motion(models[0].model, models[0].motion, frame);
-        capture_5->clear();
-        clear_motion_packed_rotation();
-        pop_matrix();
-        if (fade < 1.0f) {
-            TBoss6PlotFalz::restore_fade_material_color();
-        }
+    if (capture_13 != NULL) {
+        ModelNodePositionCapture::destroy(capture_13);
+        capture_13 = NULL;
     }
-}
-
-void TBoss6Demo21_TYPE2_DEAD::render() {
-    draw_fading_model_4();
-    draw_fading_model_5();
-    draw_fading_model_8();
-    draw_model_13();
 }
 
 #pragma push
 #pragma pool_data off
+
 void TBoss6Demo21_TYPE2_DEAD::run_task() {
     Vec points[3];
     if ((frame += 0.7f) > 499.0f) {
@@ -275,74 +234,120 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
     }
 }
 #pragma pop
-TBoss6Demo21_TYPE2_DEAD::~TBoss6Demo21_TYPE2_DEAD() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
-        if (emitters[i] != NULL) {
-            TParticleCtrl::release(emitters[i]);
-            emitters[i] = NULL;
+
+void TBoss6Demo21_TYPE2_DEAD::render() {
+    draw_fading_model_4();
+    draw_fading_model_5();
+    draw_fading_model_8();
+    draw_model_13();
+}
+
+void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_4() {
+    f32 fade;
+    s32 t;
+    t = timer;
+    if (t < 257) {
+        fade = 1.0f;
+    } else if (t >= 271) {
+        fade = 0.0f;
+    } else {
+        fade = (f32) (271 - t) / 14.0f;
+    }
+    if (0.0f != fade) {
+        if (fade < 1.0f) {
+            TBoss6PlotFalz::set_fade_material_color(fade);
+        }
+        push_matrix();
+        set_motion_packed_rotation();
+        post_translate_matrix(&camera_position.x);
+        set_texture_list(models[0].texture);
+        capture_5->install();
+        draw_model_motion(models[0].model, models[0].motion, frame);
+        capture_5->clear();
+        clear_motion_packed_rotation();
+        pop_matrix();
+        if (fade < 1.0f) {
+            TBoss6PlotFalz::restore_fade_material_color();
         }
     }
-    restore_player_cameras();
-    TBoss6PlotFalz::refresh_players_equipment();
-    if (capture_5 != NULL) {
-        ModelNodePositionCapture::destroy(capture_5);
-        capture_5 = NULL;
-    }
-    if (capture_8 != NULL) {
-        ModelNodePositionCapture::destroy(capture_8);
-        capture_8 = NULL;
-    }
-    if (capture_13 != NULL) {
-        ModelNodePositionCapture::destroy(capture_13);
-        capture_13 = NULL;
-    }
 }
-#pragma push
-#pragma opt_common_subs off
-TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec *target) : TObject(plot) {
-    Vec delta;
-    s32 i;
-    m_name = TBoss6Demo21_TYPE2_DEAD::name;
-    this->plot = plot;
-    VecCopy(&camera_position, &boss6_type2_dead_origin);
-    VecCopy(&delta, target);
-    subtract_vector(&delta, &boss6_type2_dead_origin);
-    delta.y = 0.0f;
-    if (vector_length(&delta) > 60.0f) {
-        normalize_vector(&delta);
-        delta.x *= 60.0f;
-        delta.z *= 60.0f;
-    }
-    vec3_add_to(&camera_position, &delta);
-    BmlResource *archive = TBoss6PlotFalz::get_scene_archive();
-    models[0].model = get_bml_model(archive, 4);
-    models[0].texture = get_bml_texlist(archive, 4);
-    models[0].motion = get_bml_motion(archive, 7);
-    models[1].model = get_bml_model(archive, 5);
-    models[1].texture = get_bml_texlist(archive, 5);
-    models[1].motion = get_bml_motion(archive, 7);
-    models[2].model = get_bml_model(archive, 8);
-    models[2].texture = get_bml_texlist(archive, 8);
-    models[2].motion = get_bml_motion(archive, 8);
-    models[3].model = get_bml_model(archive, 13);
-    models[3].texture = get_bml_texlist(archive, 13);
-    models[3].motion = get_bml_motion(archive, 61);
-    capture_5 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_a, &effect_position_5);
-    capture_8 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_b, &effect_position_8);
-    capture_13 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_c, trail_positions);
-    activate_camera_mode(5);
-    set_scripted_camera_origin(&camera_position, &camera_position, &boss6_type2_dead_camera_angles);
-    boss6_type2_dead_camera_script.play(ANGLE_DEGREES(92));
-    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
-        emitters[i] = NULL;
-    }
-    trail_effect = TBoss6Zanzo::create(this, 3, 15);
-    frame = 0.0f;
-    timer = 0;
-}
-#pragma pop
 
-TBoss6Demo21_TYPE2_DEAD *TBoss6Demo21_TYPE2_DEAD::create(TBoss6PlotFalz *plot, const Vec *target) {
-    return new TBoss6Demo21_TYPE2_DEAD(plot, target);
+void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_5() {
+
+    f32 f;
+    s32 t;
+
+    f = 0.0f;
+    t = timer;
+    if (t > 257 && t < 300) {
+        if (t >= 271 && t <= 285) {
+            f = 1.0f;
+        } else if (t > 257 && t < 271) {
+            f = (f32)(t - 257) / 14.0f;
+        } else if (t > 285 && t < 300) {
+            f = (f32) (300 - t) / 15.0f;
+        }
+    }
+    if (0.0f != f) {
+        if (f < 1.0f) {
+            TBoss6PlotFalz::set_fade_material_color(f);
+        }
+        push_matrix();
+        set_motion_packed_rotation();
+        post_translate_matrix(&camera_position.x);
+        set_texture_list(models[1].texture);
+        capture_5->install();
+        draw_model_motion(models[1].model, models[1].motion, frame);
+        capture_5->clear();
+        clear_motion_packed_rotation();
+        pop_matrix();
+        if (f < 1.0f) {
+            TBoss6PlotFalz::restore_fade_material_color();
+        }
+    }
+}
+
+void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_8() {
+    f32 f;
+    s32 t;
+    f = 0.0f;
+    t = timer;
+    if (t > 285 && t < 428) {
+        if (t >= 300 && t <= 428) {
+            f = 1.0f;
+        } else if (t > 285 && t < 300) {
+            f = (f32)(t - 285) / 15.0f;
+        }
+    }
+    if (0.0f != f) {
+        if (f < 1.0f) {
+            TBoss6PlotFalz::set_fade_material_color(f);
+        }
+        push_matrix();
+        set_motion_packed_rotation();
+        post_translate_matrix(&camera_position.x);
+        set_texture_list(models[2].texture);
+        capture_8->install();
+        draw_model_motion(models[2].model, models[2].motion, frame);
+        capture_8->clear();
+        clear_motion_packed_rotation();
+        pop_matrix();
+        if (f < 1.0f) {
+            TBoss6PlotFalz::restore_fade_material_color();
+        }
+    }
+}
+
+void TBoss6Demo21_TYPE2_DEAD::draw_model_13() {
+    if (timer >= 428) {
+        push_matrix();
+        set_motion_packed_rotation();
+        post_translate_matrix(&camera_position.x);
+        set_texture_list(models[3].texture);
+        capture_13->install();
+        draw_model_motion(models[3].model, models[3].motion, frame);
+        capture_13->clear();
+        clear_motion_packed_rotation();
+        pop_matrix();
+    }
 }

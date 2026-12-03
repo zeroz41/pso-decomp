@@ -28,68 +28,43 @@
 #include <ginja/MatrixVector.h>
 #include "AngleUnits.h"
 
-
-s32 TObjEneNanoDrago::get_int_parameter(s32 index) {
-    return nano_drago_behavior_params->int_params[index];
+TObjNanoDragoSingleBeam::TObjNanoDragoSingleBeam(Vec *origin, Vec *target_pos, s32 trail, TObjEneNanoDrago *owner)
+    : TObjCollidable(tl_06) {
+    Angle3 angle;
+    f32 s;
+    this->trail = trail;
+    VecCopy(&pos, origin);
+    distance = 0.0f;
+    VecCopy(&velocity, target_pos);
+    subtract_vector(&velocity, origin);
+    s = nano_drago_single_beam_speed / vector_length(&velocity);
+    velocity.x *= s;
+    velocity.y *= s;
+    velocity.z *= s;
+    owner_id = owner->get_entity_id();
+    angle.x = 0;
+    angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + ANGLE_DEGREES(90);
+    angle.z = ANGLE_DEGREES(90) - (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
+    effect = spawn_particle_effect_with_rotation(origin, &angle, 245, 2);
+    if (this->trail != 0) {
+        VecCopy(&trail_pos, &pos);
+        snap_to_ground(&trail_pos);
+        trail_effect = spawn_continuous_particle_effect_with_flags(&trail_pos, 249, 2);
+        trail_snap_timer = 0;
+    } else {
+        trail_effect = NULL;
+    }
 }
 
-f32 TObjEneNanoDrago::get_float_parameter(s32 index) {
-    return nano_drago_behavior_params->float_params[index];
-}
-
-void TObjEneNanoDrago::update_attack() {  }
-
-void TObjEneNanoDrago::load_entry_params_nanodrago(s32 i) {
-    model = nano_drago_entry_params_resource->models[i].model;
-    texlist = nano_drago_entry_params_resource->models[i].texlist;
-}
-
-int TObjMotion::is_action_passing_frame(s32 action, f32 at_frame) {
-    if (requested_action == action) {
-        f32 current = frame;
-        if (current >= at_frame && current < at_frame + play_speed) {
-            return 1;
-        }
+TObjNanoDragoSingleBeam::~TObjNanoDragoSingleBeam() {
+    if (effect != NULL) {
+        effect->queue_destruction();
+        effect = NULL;
     }
-    return 0;
-}
-
-void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjChara *target, TObjCollidable *shooter) {
-    if (target == NULL) {
-        return;
+    if (trail_effect != NULL) {
+        trail_effect->queue_destruction();
+        trail_effect = NULL;
     }
-    if (target == shooter) {
-        return;
-    }
-    if (target->actorFlags & 0x4000A00) {
-        return;
-    }
-    if (xyz_distance_squared(&pos, &target->body_center) > nano_drago_single_beam_speed * nano_drago_single_beam_speed) {
-        return;
-    }
-    DirectAttackPayload payload = {0, 0.0f};
-    payload.power = nano_drago_single_beam_power;
-    target->receive_direct_attack(shooter, payload, 0, -1, -1);
-    if (shooter != NULL) {
-        TObjEneNanoDrago *nano_drago = static_cast<TObjEneNanoDrago *>(shooter);
-        if (target->actorFlags & 0x800) {
-            nano_drago->request_growth();
-        }
-        if (!is_split_screen() && local_client_id == target->get_entity_id()) {
-            nano_drago->trigger_hit_camera_shake(target);
-        }
-    }
-    spawn_particle_effect(&target->body_center, 251);
-    spawn_particle_effect(&target->body_center, 252);
-}
-
-s32 TObjNanoDragoSingleBeam::snap_to_ground(Vec *origin) {
-    CsnHit *hit = csnVecterUnder(origin, 0x16EF);
-    if (hit == NULL) {
-        return 0;
-    }
-    VecCopy(origin, &hit->contact->point);
-    return 1;
 }
 
 void TObjNanoDragoSingleBeam::run_task() {
@@ -132,41 +107,65 @@ void TObjNanoDragoSingleBeam::run_task() {
     }
 }
 
-TObjNanoDragoSingleBeam::~TObjNanoDragoSingleBeam() {
-    if (effect != NULL) {
-        effect->queue_destruction();
-        effect = NULL;
+s32 TObjNanoDragoSingleBeam::snap_to_ground(Vec *origin) {
+    CsnHit *hit = csnVecterUnder(origin, 0x16EF);
+    if (hit == NULL) {
+        return 0;
     }
-    if (trail_effect != NULL) {
-        trail_effect->queue_destruction();
-        trail_effect = NULL;
-    }
+    VecCopy(origin, &hit->contact->point);
+    return 1;
 }
 
-TObjNanoDragoSingleBeam::TObjNanoDragoSingleBeam(Vec *origin, Vec *target_pos, s32 trail, TObjEneNanoDrago *owner)
-    : TObjCollidable(tl_06) {
-    Angle3 angle;
-    f32 s;
-    this->trail = trail;
-    VecCopy(&pos, origin);
-    distance = 0.0f;
-    VecCopy(&velocity, target_pos);
-    subtract_vector(&velocity, origin);
-    s = nano_drago_single_beam_speed / vector_length(&velocity);
-    velocity.x *= s;
-    velocity.y *= s;
-    velocity.z *= s;
-    owner_id = owner->get_entity_id();
-    angle.x = 0;
-    angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + ANGLE_DEGREES(90);
-    angle.z = ANGLE_DEGREES(90) - (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
-    effect = spawn_particle_effect_with_rotation(origin, &angle, 245, 2);
-    if (this->trail != 0) {
-        VecCopy(&trail_pos, &pos);
-        snap_to_ground(&trail_pos);
-        trail_effect = spawn_continuous_particle_effect_with_flags(&trail_pos, 249, 2);
-        trail_snap_timer = 0;
-    } else {
-        trail_effect = NULL;
+void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjChara *target, TObjCollidable *shooter) {
+    if (target == NULL) {
+        return;
     }
+    if (target == shooter) {
+        return;
+    }
+    if (target->actorFlags & 0x4000A00) {
+        return;
+    }
+    if (xyz_distance_squared(&pos, &target->body_center) > nano_drago_single_beam_speed * nano_drago_single_beam_speed) {
+        return;
+    }
+    DirectAttackPayload payload = {0, 0.0f};
+    payload.power = nano_drago_single_beam_power;
+    target->receive_direct_attack(shooter, payload, 0, -1, -1);
+    if (shooter != NULL) {
+        TObjEneNanoDrago *nano_drago = static_cast<TObjEneNanoDrago *>(shooter);
+        if (target->actorFlags & 0x800) {
+            nano_drago->request_growth();
+        }
+        if (!is_split_screen() && local_client_id == target->get_entity_id()) {
+            nano_drago->trigger_hit_camera_shake(target);
+        }
+    }
+    spawn_particle_effect(&target->body_center, 251);
+    spawn_particle_effect(&target->body_center, 252);
+}
+
+int TObjMotion::is_action_passing_frame(s32 action, f32 at_frame) {
+    if (requested_action == action) {
+        f32 current = frame;
+        if (current >= at_frame && current < at_frame + play_speed) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void TObjEneNanoDrago::load_entry_params_nanodrago(s32 i) {
+    model = nano_drago_entry_params_resource->models[i].model;
+    texlist = nano_drago_entry_params_resource->models[i].texlist;
+}
+
+void TObjEneNanoDrago::update_attack() {  }
+
+f32 TObjEneNanoDrago::get_float_parameter(s32 index) {
+    return nano_drago_behavior_params->float_params[index];
+}
+
+s32 TObjEneNanoDrago::get_int_parameter(s32 index) {
+    return nano_drago_behavior_params->int_params[index];
 }

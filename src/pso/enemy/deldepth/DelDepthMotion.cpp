@@ -11,8 +11,6 @@
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 
-#pragma defer_codegen on
-
 // set_motion ids 6-9: a motion of model 1 at a speed; ids 10-11: two model/motion pairs
 DelDepthMotionBinding deldepth_part_motion_bindings[] = {{4, 0.3f}, {4, 0.3f}, {2, 0.6f}, {3, 0.4f}};
 DelDepthPairBinding deldepth_pair_motion_bindings[] = {{{1, 1}, {0, 8}, 0.6f}, {{1, 0}, {0, 7}, 0.6f}};
@@ -98,6 +96,7 @@ void DelDepthMotion::update_animation_frame() {
         }
     }
 }
+
 
 void DelDepthMotion::draw_model_part() {
     s32 current_motion;

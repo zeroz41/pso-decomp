@@ -9,9 +9,18 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 
-
 const char *TBoss4CheckEmpty::name = "TBoss4CheckEmpty";
-void TBoss4CheckEmpty::render() {  }
+
+void *TBoss4CheckEmpty::create() {
+    return new TBoss4CheckEmpty(tl_02);
+}
+
+TBoss4CheckEmpty::TBoss4CheckEmpty(TObject *parent) : TObject(parent) {
+    m_name = TBoss4CheckEmpty::name;
+    m_wait_frames = 0;
+}
+TBoss4CheckEmpty::~TBoss4CheckEmpty() {}
+
 void TBoss4CheckEmpty::run_task() {
     if (TBoss4DarkFalz::has_instance()) {
         queue_destruction();
@@ -28,13 +37,4 @@ void TBoss4CheckEmpty::run_task() {
         queue_destruction();
     }
 }
-TBoss4CheckEmpty::~TBoss4CheckEmpty() {}
-
-TBoss4CheckEmpty::TBoss4CheckEmpty(TObject *parent) : TObject(parent) {
-    m_name = TBoss4CheckEmpty::name;
-    m_wait_frames = 0;
-}
-
-void *TBoss4CheckEmpty::create() {
-    return new TBoss4CheckEmpty(tl_02);
-}
+void TBoss4CheckEmpty::render() {  }

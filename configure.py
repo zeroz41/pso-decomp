@@ -1226,6 +1226,21 @@ def _middleware_src_dir(unit: str) -> str:
     return ""
 
 
+# Game areas built with deferred code generation: each file's functions are generated at its end, last to
+# first, so the files list them from the highest address down (temporary: the areas move one at a time).
+DEFERRED_AREAS: Tuple[str, ...] = ("pso/boss/", "pso/enemy/")
+
+
+def _deferred(unit: str, options: Dict[str, Any]) -> Dict[str, Any]:
+    if not unit.startswith(DEFERRED_AREAS):
+        return options
+    flags = options.get("cflags", cflags_pso)
+    inline = next(f for f in flags if f.startswith("-inline "))
+    if "deferred" in inline:
+        return options
+    return {**options, "cflags": _switch(flags, inline + ",deferred")}
+
+
 def _game_and_middleware_libs() -> List[Dict[str, Any]]:
     """The game's units (src/pso/) and the middleware's (middleware/<folder>/src/) in
     splits.txt, sorted into the game lib and the MIDDLEWARE libs by link address."""
@@ -1240,7 +1255,7 @@ def _game_and_middleware_libs() -> List[Dict[str, Any]]:
             if src_dir:
                 sys.exit(f"{src_dir}/{unit} is linked at 0x{addr:08X}, outside the middleware")
             if unit.startswith("pso/"):
-                game.append(Unit(unit, **GAME_EXCEPTIONS.get(unit, {})))
+                game.append(Unit(unit, **_deferred(unit, GAME_EXCEPTIONS.get(unit, {}))))
             continue
         in_src = unit.startswith("pso/") or (Path(__file__).resolve().parent / "src" / unit).is_file()
         if (in_src and not src_dir) or src_dir not in ("", libs[i]["src_dir"]):

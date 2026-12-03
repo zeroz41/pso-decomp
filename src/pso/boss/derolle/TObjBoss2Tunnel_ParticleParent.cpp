@@ -10,15 +10,10 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/effect/particle/TParticle.h"
 
-
 TObject *TObjBoss2Tunnel::particle_parent;
 
-void TObjBoss2Tunnel::detach_children(TParticleCtrl *particle, const Vec *offset) {
-    TParticle *child;
-    while ((child = (TParticle *)particle->m_down) != NULL) {
-        vec3_add_to(&child->step, offset);
-        child->set_parent(particle_parent);
-    }
+void TObjBoss2Tunnel::create_parent_object() {
+    particle_parent = new TObject(tl_07);
 }
 
 void TObjBoss2Tunnel::release_children(TParticleCtrl *particle, f32 speed) {
@@ -29,6 +24,10 @@ void TObjBoss2Tunnel::release_children(TParticleCtrl *particle, f32 speed) {
     }
 }
 
-void TObjBoss2Tunnel::create_parent_object() {
-    particle_parent = new TObject(tl_07);
+void TObjBoss2Tunnel::detach_children(TParticleCtrl *particle, const Vec *offset) {
+    TParticle *child;
+    while ((child = (TParticle *)particle->m_down) != NULL) {
+        vec3_add_to(&child->step, offset);
+        child->set_parent(particle_parent);
+    }
 }

@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #define TBOSS4DARKFALZ_STATES_CPP
 #include "pso/camera/CameraHelpers.h"
 #include "pso/system/vector.h"

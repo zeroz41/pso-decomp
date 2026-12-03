@@ -26,61 +26,46 @@
 #include <ginja/AngleLookup.h>
 #include "AngleUnits.h"
 
-
 extern const DragonAttackParams flower_bomb_attack = { 0xF, 2.0f, 2.0f, { 0.0f, 1 } };
 const char *TObjEneRe2Flower_Bomb::class_name = "TObjEneRe2Flower_Bomb";
 
-// The bomb's first function: its 30.0 opens this file's literal pool, although the Flower
-// file's pool already holds 30.0.
-s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack, AreaAttackHistory *history, f32 range) {
-    s32 result;
-    s32 flags;
-    TObjChara *p;
-    s32 i;
-    s32 ok;
-    result = 0;
-    flags = 0;
-    if (this->owner == 0) {
-        return 0;
-    }
-    clear_battle_param_slots();
-    if (contact->contact_flags & 1) {
-        this->update_body_contact_flag(range);
-        flags |= 0x80000;
-    }
-    if (contact->contact_flags & 2) {
-        this->mark_enemy_body_contacts();
-        flags |= 0x100000;
-    }
-    if (this->bodies->flags & flags) {
-        for (i = 0; i < 16; i++) {
-            p = TObjPlayer::get_battle_param(i);
-            if (p == 0) {
-                break;
-            }
-            if (obj_is_hit_receivable(p) && p != this->owner &&
-                is_target_eligible(p->actorFlags) &&
-                !(fabs_float(start_position.y - p->body_center.y) > 30.0f)) {
-                ok = 1;
-                if (history != 0 && attack_target_history_add(history, p) == 0) {
-                    ok = 0;
-                }
-                if (ok != 0) {
-                    this->area_attack_receive_direct(p, &contact->recoil, attack);
-                    result = 1;
-                }
-            }
-        }
-    }
-    return result;
+TObjEneRe2Flower_Bomb::TObjEneRe2Flower_Bomb(TObjEneRe2Flower *owner, const Vec *start, s32 heading)
+    : TAttackCollider(owner, owner) {
+    f32 s;
+    f32 c;
+    m_name = class_name;
+    bodies->radius = flower_bomb_attack.radius;
+    this->heading = heading;
+    owner_id = owner->get_entity_id();
+    VecCopy(&start_position, start);
+    VecCopy(&position, &start_position);
+    ground_normal.x = 0.0f;
+    ground_normal.y = 0.0f;
+    ground_normal.z = 0.0f;
+    s = sin_table_lookup(this->heading);
+    c = cos_table_lookup(this->heading);
+    velocity.x = 4.0f * s;
+    velocity.y = 0.0f;
+    velocity.z = 4.0f * c;
+    probe_velocity.x = 7.0f * s;
+    probe_velocity.y = 0.0f;
+    probe_velocity.z = 7.0f * c;
+    contact.recoil = 0.0f;
+    contact.contact_flags = 1;
+    vertical_speed = 0.0f;
+    age = 0;
+    state = 0;
+    effect = 0;
+    has_ground = 1;
 }
 
-
-void TObjEneRe2Flower_Bomb::render() {
-    if (has_ground != 0) {
-        TObjEneDD::draw_oriented_shadow(&position, &ground_normal, 0, NULL);
+TObjEneRe2Flower_Bomb::~TObjEneRe2Flower_Bomb() {
+    if (effect != NULL) {
+        effect->queue_destruction();
+        effect = NULL;
     }
 }
+
 void TObjEneRe2Flower_Bomb::run_task() {
     Vec tmp;
     Angle3 rot;
@@ -150,39 +135,53 @@ void TObjEneRe2Flower_Bomb::run_task() {
     }
 }
 
-TObjEneRe2Flower_Bomb::~TObjEneRe2Flower_Bomb() {
-    if (effect != NULL) {
-        effect->queue_destruction();
-        effect = NULL;
+void TObjEneRe2Flower_Bomb::render() {
+    if (has_ground != 0) {
+        TObjEneDD::draw_oriented_shadow(&position, &ground_normal, 0, NULL);
     }
 }
 
-TObjEneRe2Flower_Bomb::TObjEneRe2Flower_Bomb(TObjEneRe2Flower *owner, const Vec *start, s32 heading)
-    : TAttackCollider(owner, owner) {
-    f32 s;
-    f32 c;
-    m_name = class_name;
-    bodies->radius = flower_bomb_attack.radius;
-    this->heading = heading;
-    owner_id = owner->get_entity_id();
-    VecCopy(&start_position, start);
-    VecCopy(&position, &start_position);
-    ground_normal.x = 0.0f;
-    ground_normal.y = 0.0f;
-    ground_normal.z = 0.0f;
-    s = sin_table_lookup(this->heading);
-    c = cos_table_lookup(this->heading);
-    velocity.x = 4.0f * s;
-    velocity.y = 0.0f;
-    velocity.z = 4.0f * c;
-    probe_velocity.x = 7.0f * s;
-    probe_velocity.y = 0.0f;
-    probe_velocity.z = 7.0f * c;
-    contact.recoil = 0.0f;
-    contact.contact_flags = 1;
-    vertical_speed = 0.0f;
-    age = 0;
-    state = 0;
-    effect = 0;
-    has_ground = 1;
+// The bomb's first function: its 30.0 opens this file's literal pool, although the Flower
+// file's pool already holds 30.0.
+s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack, AreaAttackHistory *history, f32 range) {
+    s32 result;
+    s32 flags;
+    TObjChara *p;
+    s32 i;
+    s32 ok;
+    result = 0;
+    flags = 0;
+    if (this->owner == 0) {
+        return 0;
+    }
+    clear_battle_param_slots();
+    if (contact->contact_flags & 1) {
+        this->update_body_contact_flag(range);
+        flags |= 0x80000;
+    }
+    if (contact->contact_flags & 2) {
+        this->mark_enemy_body_contacts();
+        flags |= 0x100000;
+    }
+    if (this->bodies->flags & flags) {
+        for (i = 0; i < 16; i++) {
+            p = TObjPlayer::get_battle_param(i);
+            if (p == 0) {
+                break;
+            }
+            if (obj_is_hit_receivable(p) && p != this->owner &&
+                is_target_eligible(p->actorFlags) &&
+                !(fabs_float(start_position.y - p->body_center.y) > 30.0f)) {
+                ok = 1;
+                if (history != 0 && attack_target_history_add(history, p) == 0) {
+                    ok = 0;
+                }
+                if (ok != 0) {
+                    this->area_attack_receive_direct(p, &contact->recoil, attack);
+                    result = 1;
+                }
+            }
+        }
+    }
+    return result;
 }

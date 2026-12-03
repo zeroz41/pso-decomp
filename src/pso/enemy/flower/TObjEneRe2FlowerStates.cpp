@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/enemy/flower/TObjEneRe2FlowerShared.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "types.h"

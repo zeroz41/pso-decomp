@@ -39,235 +39,40 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 
-
 CollisionBody TBoss6MagMine::collision_body_parts[1] = {
     {{0.0f, 0.0f, 0.0f}, 15.0f, 0.0f, 0, 0x803B, {0.0f, 0.0f, 0.0f}, 0.0f},
 };
 
 const char *TBoss6MagMine::class_name = "TBoss6MagMine";
 
-void TBoss6MagMine::run_death_reaction() {
-    if (state != 4) {
-        state = 4;
-    }
-}
+TBoss6Type2 *TBoss6PlotFalz::get_type2() { return TBoss6PlotFalz::type2_instance; }
 
-void TBoss6MagMine::run_hit_reaction() {
-    actorFlags = actorFlags & 0xFFFFFDFF;
-    hit_flash = 1.0f;
-}
+s32 TBoss6Type2::get_variant() { return variant; }
 
-void TBoss6MagMine::copy_pos() {
-    VecCopy(&body_center, &position);
-}
-
-void TBoss6MagMine::update_linked_state() {
-    NJS_TEXLIST *textures;
-    NJS_MOTION *motion;
-    NJS_OBJECT *model;
-
-    set_motion_packed_rotation();
-    textures = get_bml_texlist(archive, 2);
-    model = get_bml_model(archive, 2);
-    motion = get_bml_motion(archive, 0);
-    set_texture_list(textures);
-    apply_boss6_hit_flash_color(hit_flash, 0.0f);
-    draw_model_motion(model, motion, motion_frame);
-    TBoss6PlotFalz::update_camera_target();
-    clear_motion_packed_rotation();
-}
-
-void TBoss6MagMine::render() { push_matrix(); post_translate_matrix(&position.x); rotate_matrix_y(NULL, angle_y); update_linked_state(); pop_matrix(); }
-
-void TBoss6MagMine::damage_player(TObjPlayer *player) {
-    DirectAttackPayload attack;
-    s32 variant;
-    s32 power;
-    s32 status;
-    TBoss6Type2 *type2;
-    status = 0;
-    if ((status_count < status_chance) && (TBoss6PlotFalz::get_instance() != NULL) && ((type2 = TBoss6PlotFalz::get_type2()) != NULL)) {
-        variant = type2->get_variant();
-        switch (variant) {
-        case 2:
-        case 3:
-            status = variant;
-            break;
-        case 4:
-            status = 18;
-            break;
-        }
-    }
-    switch (status) {
-    case 2:
-        player->apply_movement_ailment(0);
-        return;
-    case 3:
-        player->apply_shock_status();
-        return;
-    case 18:
-        player->apply_confusion_status();
-        return;
-    default:
-        power = TBoss6PlotFalz::rand_vary_count(attack_power, 0.1f);
-        attack.kind = 1;
-        attack.power = power;
-        player->receive_direct_attack(this, attack, 0, -1, -1);
+void TBoss6MagMine::spawn_mag_mine_at(const Vec *origin, const Vec *destination) {
+    Boss6MagMineSetData set_data;
+    TBoss6PlotFalz *boss;
+    boss = TBoss6PlotFalz::get_instance();
+    if (boss == NULL || boss->get_scene_state() != 6) {
         return;
     }
-}
-
-void TBoss6MagMine::explode() {
-    s32 n = TLobby::get_game_mode();
-    s32 i;
-    for (i = 0; i < n; i++) {
-        TObjPlayer *player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player) && player->is_locally_controlled()) {
-            Vec v = position;
-            subtract_vector(&v, &player->position);
-            v.y = 0.0f;
-            if (!(vector_length(&v) > 22.5f)) {
-                damage_player(player);
-            }
-        }
+    copy_set_entry(&set_data.placement, boss->get_set_entry());
+    VecCopy(&set_data.origin, origin);
+    VecCopy(&set_data.destination, destination);
+    set_data.placement.room = 1;
+    VecCopy(&set_data.placement.position, &set_data.origin);
+    if (boss->get_next_point(&set_data.placement.enemy_index, &set_data.placement.id) != 0) {
+        create(&set_data);
     }
-    play_sound_effect(0x4003BA1E, &position, 0, 0);
 }
 
-s32 TBoss6MagMine::is_player_in_range() {
-    Vec d;
-    s32 n;
-    s32 i;
-    TObjPlayer *player;
-    n = TLobby::get_game_mode();
-    for (i = 0; i < n; i++) {
-        player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player)) {
-            VecCopy(&d, &player->position);
-            subtract_vector(&d, &destination);
-            d.y = 0.0f;
-            if (vector_length(&d) <= 22.5f) {
-                return 1;
-            }
-        }
-    }
-    return 0;
-}
-
-void TBoss6MagMine::state_4() { spawn_particle_effect_with_flags(&position, 252, 0x40); queue_destruction(); }
-
-void TBoss6MagMine::state_3() {
-    explode();
-    spawn_particle_effect_with_flags(&position, 251, 0x40);
-    spawn_particle_effect_with_flags(&position, 252, 0x40);
-    TBoss6PlotFalz::apply_radial_effect_to_players(&position, 0xC0, 0xF, 100.0f);
-    queue_destruction();
+TBoss6MagMine *TBoss6MagMine::create(Boss6MagMineSetData *set_data) {
+    return new TBoss6MagMine(new TObjControl(tl_04), set_data);
 }
 
 #pragma push
 #pragma opt_common_subs off
-void TBoss6MagMine::state_2() {
-    f32 frame;
-    if (is_player_in_range() != 0) {
-        state_timer = 150;
-    }
-    motion_frame += 0.33333334f;
-    frame = motion_frame;
-    if (frame >= 10.0f) {
-        motion_frame = frame - 10.0f;
-    }
-    state_timer = state_timer + 1;
-    if (state_timer >= 150) {
-        state = 3;
-    }
-}
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-void TBoss6MagMine::state_1() {
-    position.x = destination.x;
-    position.z = destination.z;
-    position.y += 1.0f;
-    if (position.y >= 10.0f) {
-        position.y = 10.0f;
-        state_timer = 0;
-        state = 2;
-    }
-}
-#pragma pop
-
-void TBoss6MagMine::state_0() {
-    flight_velocity.y += -0.25f;
-    if (flight_velocity.y < -20.0f) {
-        flight_velocity.y = -20.0f;
-    }
-    vec3_add_to(&position, &flight_velocity);
-    if (position.y < -20.0f) {
-        position.x = destination.x;
-        position.z = destination.z;
-        state = 1;
-    }
-}
-
-void TBoss6MagMine::run_task() {
-    s32 color;
-    if (check_demo_mode()) {
-        return;
-    }
-    if (!TBoss6PlotFalz::is_boss_active()) {
-        state = 4;
-    }
-    if (TObjEneDD::query_teammate_state() != 0) {
-        return;
-    }
-    VecCopy(&prev_position, &position);
-    static void (TBoss6MagMine::*const handlers[5])() = {
-        &TBoss6MagMine::state_0, &TBoss6MagMine::state_1, &TBoss6MagMine::state_2,
-        &TBoss6MagMine::state_3, &TBoss6MagMine::state_4,
-    };
-    void (TBoss6MagMine::*handler)() = handlers[state];
-    if (handler) {
-        (this->*handler)();
-    }
-    copy_pos();
-    if (state == 2) {
-        update_collisions();
-        submit_cursor_candidate(this, -1);
-    }
-    if (state != 0) {
-        color = 0xFF7F5126;
-        if (state == 2) {
-            color = RADAR_ENEMY_COLOR;
-        }
-        add_radar_scaled_marker(&position, color, 1, 1, 1.0f);
-    }
-    hit_flash += -0.06666667f;
-    if (hit_flash < 0.0f) {
-        hit_flash = 0.0f;
-    }
-    switch (state) {
-    case 0:
-        angle_y += ANGLE_DEGREES(24);
-        break;
-    case 1:
-    case 2:
-        angle_y += ANGLE_DEGREES(12);
-        break;
-    }
-    if (particle_emitter != 0) {
-        particle_emitter->set_position(&position);
-    }
-}
-
-TBoss6MagMine::~TBoss6MagMine() {
-    if (particle_emitter != NULL) { TParticleCtrl::release(particle_emitter); particle_emitter = NULL; }
-    free_collision_body_parts(this);
-}
-
-#pragma push
-#pragma opt_common_subs off
 TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : TObjEnemy(parent) {
     EnemyStateRecord record;
     f32 *params;
@@ -323,27 +128,224 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
 }
 #pragma pop
 
-TBoss6MagMine *TBoss6MagMine::create(Boss6MagMineSetData *set_data) {
-    return new TBoss6MagMine(new TObjControl(tl_04), set_data);
+TBoss6MagMine::~TBoss6MagMine() {
+    if (particle_emitter != NULL) { TParticleCtrl::release(particle_emitter); particle_emitter = NULL; }
+    free_collision_body_parts(this);
 }
 
-void TBoss6MagMine::spawn_mag_mine_at(const Vec *origin, const Vec *destination) {
-    Boss6MagMineSetData set_data;
-    TBoss6PlotFalz *boss;
-    boss = TBoss6PlotFalz::get_instance();
-    if (boss == NULL || boss->get_scene_state() != 6) {
+void TBoss6MagMine::run_task() {
+    s32 color;
+    if (check_demo_mode()) {
         return;
     }
-    copy_set_entry(&set_data.placement, boss->get_set_entry());
-    VecCopy(&set_data.origin, origin);
-    VecCopy(&set_data.destination, destination);
-    set_data.placement.room = 1;
-    VecCopy(&set_data.placement.position, &set_data.origin);
-    if (boss->get_next_point(&set_data.placement.enemy_index, &set_data.placement.id) != 0) {
-        create(&set_data);
+    if (!TBoss6PlotFalz::is_boss_active()) {
+        state = 4;
+    }
+    if (TObjEneDD::query_teammate_state() != 0) {
+        return;
+    }
+    VecCopy(&prev_position, &position);
+    static void (TBoss6MagMine::*const handlers[5])() = {
+        &TBoss6MagMine::state_0, &TBoss6MagMine::state_1, &TBoss6MagMine::state_2,
+        &TBoss6MagMine::state_3, &TBoss6MagMine::state_4,
+    };
+    void (TBoss6MagMine::*handler)() = handlers[state];
+    if (handler) {
+        (this->*handler)();
+    }
+    copy_pos();
+    if (state == 2) {
+        update_collisions();
+        submit_cursor_candidate(this, -1);
+    }
+    if (state != 0) {
+        color = 0xFF7F5126;
+        if (state == 2) {
+            color = RADAR_ENEMY_COLOR;
+        }
+        add_radar_scaled_marker(&position, color, 1, 1, 1.0f);
+    }
+    hit_flash += -0.06666667f;
+    if (hit_flash < 0.0f) {
+        hit_flash = 0.0f;
+    }
+    switch (state) {
+    case 0:
+        angle_y += ANGLE_DEGREES(24);
+        break;
+    case 1:
+    case 2:
+        angle_y += ANGLE_DEGREES(12);
+        break;
+    }
+    if (particle_emitter != 0) {
+        particle_emitter->set_position(&position);
     }
 }
 
-s32 TBoss6Type2::get_variant() { return variant; }
+void TBoss6MagMine::state_0() {
+    flight_velocity.y += -0.25f;
+    if (flight_velocity.y < -20.0f) {
+        flight_velocity.y = -20.0f;
+    }
+    vec3_add_to(&position, &flight_velocity);
+    if (position.y < -20.0f) {
+        position.x = destination.x;
+        position.z = destination.z;
+        state = 1;
+    }
+}
 
-TBoss6Type2 *TBoss6PlotFalz::get_type2() { return TBoss6PlotFalz::type2_instance; }
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+
+void TBoss6MagMine::state_1() {
+    position.x = destination.x;
+    position.z = destination.z;
+    position.y += 1.0f;
+    if (position.y >= 10.0f) {
+        position.y = 10.0f;
+        state_timer = 0;
+        state = 2;
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma opt_common_subs off
+
+void TBoss6MagMine::state_2() {
+    f32 frame;
+    if (is_player_in_range() != 0) {
+        state_timer = 150;
+    }
+    motion_frame += 0.33333334f;
+    frame = motion_frame;
+    if (frame >= 10.0f) {
+        motion_frame = frame - 10.0f;
+    }
+    state_timer = state_timer + 1;
+    if (state_timer >= 150) {
+        state = 3;
+    }
+}
+#pragma pop
+
+void TBoss6MagMine::state_3() {
+    explode();
+    spawn_particle_effect_with_flags(&position, 251, 0x40);
+    spawn_particle_effect_with_flags(&position, 252, 0x40);
+    TBoss6PlotFalz::apply_radial_effect_to_players(&position, 0xC0, 0xF, 100.0f);
+    queue_destruction();
+}
+
+void TBoss6MagMine::state_4() { spawn_particle_effect_with_flags(&position, 252, 0x40); queue_destruction(); }
+
+s32 TBoss6MagMine::is_player_in_range() {
+    Vec d;
+    s32 n;
+    s32 i;
+    TObjPlayer *player;
+    n = TLobby::get_game_mode();
+    for (i = 0; i < n; i++) {
+        player = TObjPlayer::get_player_data(i);
+        if (TBoss6PlotFalz::is_active(player)) {
+            VecCopy(&d, &player->position);
+            subtract_vector(&d, &destination);
+            d.y = 0.0f;
+            if (vector_length(&d) <= 22.5f) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+void TBoss6MagMine::explode() {
+    s32 n = TLobby::get_game_mode();
+    s32 i;
+    for (i = 0; i < n; i++) {
+        TObjPlayer *player = TObjPlayer::get_player_data(i);
+        if (TBoss6PlotFalz::is_active(player) && player->is_locally_controlled()) {
+            Vec v = position;
+            subtract_vector(&v, &player->position);
+            v.y = 0.0f;
+            if (!(vector_length(&v) > 22.5f)) {
+                damage_player(player);
+            }
+        }
+    }
+    play_sound_effect(0x4003BA1E, &position, 0, 0);
+}
+
+void TBoss6MagMine::damage_player(TObjPlayer *player) {
+    DirectAttackPayload attack;
+    s32 variant;
+    s32 power;
+    s32 status;
+    TBoss6Type2 *type2;
+    status = 0;
+    if ((status_count < status_chance) && (TBoss6PlotFalz::get_instance() != NULL) && ((type2 = TBoss6PlotFalz::get_type2()) != NULL)) {
+        variant = type2->get_variant();
+        switch (variant) {
+        case 2:
+        case 3:
+            status = variant;
+            break;
+        case 4:
+            status = 18;
+            break;
+        }
+    }
+    switch (status) {
+    case 2:
+        player->apply_movement_ailment(0);
+        return;
+    case 3:
+        player->apply_shock_status();
+        return;
+    case 18:
+        player->apply_confusion_status();
+        return;
+    default:
+        power = TBoss6PlotFalz::rand_vary_count(attack_power, 0.1f);
+        attack.kind = 1;
+        attack.power = power;
+        player->receive_direct_attack(this, attack, 0, -1, -1);
+        return;
+    }
+}
+
+void TBoss6MagMine::render() { push_matrix(); post_translate_matrix(&position.x); rotate_matrix_y(NULL, angle_y); update_linked_state(); pop_matrix(); }
+
+void TBoss6MagMine::update_linked_state() {
+    NJS_TEXLIST *textures;
+    NJS_MOTION *motion;
+    NJS_OBJECT *model;
+
+    set_motion_packed_rotation();
+    textures = get_bml_texlist(archive, 2);
+    model = get_bml_model(archive, 2);
+    motion = get_bml_motion(archive, 0);
+    set_texture_list(textures);
+    apply_boss6_hit_flash_color(hit_flash, 0.0f);
+    draw_model_motion(model, motion, motion_frame);
+    TBoss6PlotFalz::update_camera_target();
+    clear_motion_packed_rotation();
+}
+
+void TBoss6MagMine::copy_pos() {
+    VecCopy(&body_center, &position);
+}
+
+void TBoss6MagMine::run_hit_reaction() {
+    actorFlags = actorFlags & 0xFFFFFDFF;
+    hit_flash = 1.0f;
+}
+
+void TBoss6MagMine::run_death_reaction() {
+    if (state != 4) {
+        state = 4;
+    }
+}

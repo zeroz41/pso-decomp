@@ -9,53 +9,14 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "ArrayCount.h"
 
-void TBoss5GryphonLightning::get_end_position(Vec *out) {
-    VecCopy(out, &this->end);
-}
 
-void TBoss5GryphonLightning::get_start_position(Vec *out) {
-    VecCopy(out, &this->start);
-}
+const char *TBoss5GryphonLightning::class_name = "TBoss5GryphonLightning";
 
-void TBoss5GryphonLightning::update_endpoints() {
-    TBoss8Dragon::eval_bezier_curve(this->segments, this->segment_count, 0, &this->start, this->life_progress);
-    TBoss8Dragon::eval_bezier_curve(this->segments, this->segment_count, 0, &this->end, this->grow_progress);
-    if (this->effects[0] != 0) {
-        this->effects[0]->set_position(&this->start);
-    }
-    if (this->effects[1] != 0) {
-        this->effects[1]->set_position(&this->start);
-    }
-    if (this->effects[2] != 0) {
-        this->effects[2]->set_position(&this->end);
-    }
-    if (this->effects[3] != 0) {
-        this->effects[3]->set_position(&this->end);
-    }
-}
-
-void TBoss5GryphonLightning::spawn_gryphon_lightning() {
-    TBoss5GryphonLightningEff *eff;
-    if (this->age++ % 2 == 0) {
-        eff = new TBoss5GryphonLightningEff(tl_07, this->segments, this->segment_count, this->life_progress,
-                                            this->grow_progress, this->scale);
-        eff->set_two_sided();
-    }
-}
-
-TBoss5GryphonLightning::~TBoss5GryphonLightning() {
-    if (this->effects[3] != nullptr) { this->effects[3]->queue_destruction(); this->effects[3] = nullptr; }
-    if (this->effects[2] != nullptr) { this->effects[2]->queue_destruction(); this->effects[2] = nullptr; }
-    if (this->effects[1] != nullptr) { this->effects[1]->queue_destruction(); this->effects[1] = nullptr; }
-    if (this->effects[0] != nullptr) { this->effects[0]->queue_destruction(); this->effects[0] = nullptr; }
-}
 
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-
-const char *TBoss5GryphonLightning::class_name = "TBoss5GryphonLightning";
 
 TBoss5GryphonLightning::TBoss5GryphonLightning(TObject *parent, Vec *pos, f32 scale) : TObject(parent) {
     s32 i;
@@ -77,3 +38,44 @@ TBoss5GryphonLightning::TBoss5GryphonLightning(TObject *parent, Vec *pos, f32 sc
     this->segment_count = 1;
 }
 #pragma pop
+
+TBoss5GryphonLightning::~TBoss5GryphonLightning() {
+    if (this->effects[3] != nullptr) { this->effects[3]->queue_destruction(); this->effects[3] = nullptr; }
+    if (this->effects[2] != nullptr) { this->effects[2]->queue_destruction(); this->effects[2] = nullptr; }
+    if (this->effects[1] != nullptr) { this->effects[1]->queue_destruction(); this->effects[1] = nullptr; }
+    if (this->effects[0] != nullptr) { this->effects[0]->queue_destruction(); this->effects[0] = nullptr; }
+}
+
+void TBoss5GryphonLightning::spawn_gryphon_lightning() {
+    TBoss5GryphonLightningEff *eff;
+    if (this->age++ % 2 == 0) {
+        eff = new TBoss5GryphonLightningEff(tl_07, this->segments, this->segment_count, this->life_progress,
+                                            this->grow_progress, this->scale);
+        eff->set_two_sided();
+    }
+}
+
+void TBoss5GryphonLightning::update_endpoints() {
+    TBoss8Dragon::eval_bezier_curve(this->segments, this->segment_count, 0, &this->start, this->life_progress);
+    TBoss8Dragon::eval_bezier_curve(this->segments, this->segment_count, 0, &this->end, this->grow_progress);
+    if (this->effects[0] != 0) {
+        this->effects[0]->set_position(&this->start);
+    }
+    if (this->effects[1] != 0) {
+        this->effects[1]->set_position(&this->start);
+    }
+    if (this->effects[2] != 0) {
+        this->effects[2]->set_position(&this->end);
+    }
+    if (this->effects[3] != 0) {
+        this->effects[3]->set_position(&this->end);
+    }
+}
+
+void TBoss5GryphonLightning::get_start_position(Vec *out) {
+    VecCopy(out, &this->start);
+}
+
+void TBoss5GryphonLightning::get_end_position(Vec *out) {
+    VecCopy(out, &this->end);
+}

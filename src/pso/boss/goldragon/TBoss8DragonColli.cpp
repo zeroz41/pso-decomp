@@ -15,8 +15,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "ArrayCount.h"
 
-#pragma defer_codegen on
-
 const char *TBoss8DragonColli_C::name = "TBoss8DragonColli_C";
 const char *TBoss8DragonColli::name = "TBoss8DragonColli";
 

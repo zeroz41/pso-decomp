@@ -18,14 +18,52 @@
 #include "pso/object/base/TObjChara.h"
 #include <ginja/DebugFont.h>
 
-
 const char *TBoss1DragonEffTail::name = "TBoss1DragonEffTail";
 CollisionBody TBoss1DragonEffTail::collision_body_templates[17] = {
     { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003 },
 };
 
 extern "C" {
-void TBoss1DragonEffTail::render() {  }
+
+TBoss1DragonEffTail::TBoss1DragonEffTail(TBoss1Dragon *dragon, Vec *nodes)
+    : TAttackCollider(NULL, dragon, TBoss1DragonEffTail::collision_body_templates, 17) {
+    CollisionBody *data;
+    s32 i;
+    data = TBoss1DragonEffTail::collision_body_templates;
+    m_name = TBoss1DragonEffTail::name;
+    for (i = 1; i < 17; i++) {
+        copy_collision_body(&bodies[i], data);
+    }
+    this->dragon = dragon;
+    this->nodes = nodes;
+    attack_history = new AreaAttackHistory(4);
+    sweep_side = 0;
+    sweep_vector.x = 0.0f;
+    sweep_vector.y = 0.0f;
+    sweep_vector.z = 0.0f;
+}
+
+TBoss1DragonEffTail::~TBoss1DragonEffTail() {
+    delete attack_history;
+    attack_history = NULL;
+}
+void TBoss1DragonEffTail::clear_attack_history() { fill_value_array(attack_history); }
+void TBoss1DragonEffTail::disable() { this->sweep_side = 0; clear_attack_history(); }
+
+void TBoss1DragonEffTail::enable() { this->sweep_side = 1; clear_attack_history(); }
+
+void TBoss1DragonEffTail::apply_hit_if_active(TObjChara *target, const f32 *) {
+    target->receive_physical_attack((TObjChara *)this->owner, 1.0f);
+    if (TObjEneDD::check_v2_mode()) {
+        apply_dragon_hit_ailment(target);
+    }
+}
+
+// Pushes the hit object along this tail's sweep vector (its velocity, which the base
+// TAttackCollider::area_attack_apply_recoil also moves).
+void TBoss1DragonEffTail::area_attack_apply_recoil(TObjChara *target, f32) {
+    vec3_add_to(&target->velocity, &sweep_vector);
+}
 
 void TBoss1DragonEffTail::run_task() {
     CollisionBody *body;
@@ -65,44 +103,5 @@ void TBoss1DragonEffTail::run_task() {
     }
     this->dragon->reload_difficulty_stats();
 }
-
-// Pushes the hit object along this tail's sweep vector (its velocity, which the base
-// TAttackCollider::area_attack_apply_recoil also moves).
-void TBoss1DragonEffTail::area_attack_apply_recoil(TObjChara *target, f32) {
-    vec3_add_to(&target->velocity, &sweep_vector);
+void TBoss1DragonEffTail::render() {  }
 }
-
-void TBoss1DragonEffTail::apply_hit_if_active(TObjChara *target, const f32 *) {
-    target->receive_physical_attack((TObjChara *)this->owner, 1.0f);
-    if (TObjEneDD::check_v2_mode()) {
-        apply_dragon_hit_ailment(target);
-    }
-}
-
-void TBoss1DragonEffTail::enable() { this->sweep_side = 1; clear_attack_history(); }
-void TBoss1DragonEffTail::disable() { this->sweep_side = 0; clear_attack_history(); }
-void TBoss1DragonEffTail::clear_attack_history() { fill_value_array(attack_history); }
-
-TBoss1DragonEffTail::~TBoss1DragonEffTail() {
-    delete attack_history;
-    attack_history = NULL;
-}
-TBoss1DragonEffTail::TBoss1DragonEffTail(TBoss1Dragon *dragon, Vec *nodes)
-    : TAttackCollider(NULL, dragon, TBoss1DragonEffTail::collision_body_templates, 17) {
-    CollisionBody *data;
-    s32 i;
-    data = TBoss1DragonEffTail::collision_body_templates;
-    m_name = TBoss1DragonEffTail::name;
-    for (i = 1; i < 17; i++) {
-        copy_collision_body(&bodies[i], data);
-    }
-    this->dragon = dragon;
-    this->nodes = nodes;
-    attack_history = new AreaAttackHistory(4);
-    sweep_side = 0;
-    sweep_vector.x = 0.0f;
-    sweep_vector.y = 0.0f;
-    sweep_vector.z = 0.0f;
-}
-}
-

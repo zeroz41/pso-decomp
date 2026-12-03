@@ -9,21 +9,8 @@
 #include "pso/camera/CameraHelpers.h"
 #include "AngleUnits.h"
 
-
 const char *TBoss1DragonDemo::name = "TBoss1DragonDemo";
 
-void TBoss1DragonDemo::free_assets() {  }
-void TBoss1DragonDemo::load_assets() {  }
-
-void TBoss1DragonDemo::render() {  }
-
-void TBoss1DragonDemo::run_task() {
-    if ((get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) || *this->flag == 0) {
-        restore_player_cameras();
-        queue_destruction();
-    }
-}
-TBoss1DragonDemo::~TBoss1DragonDemo() {}
 TBoss1DragonDemo::TBoss1DragonDemo(TObject *parent, s32 *flag, f32 frame_step) : TObject(parent) {
     CameraPlayback playback;
     m_name = TBoss1DragonDemo::name;
@@ -51,4 +38,16 @@ TBoss1DragonDemo::TBoss1DragonDemo(TObject *parent, s32 *flag, f32 frame_step) :
         break;
     }
 }
+TBoss1DragonDemo::~TBoss1DragonDemo() {}
 
+void TBoss1DragonDemo::run_task() {
+    if ((get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) || *this->flag == 0) {
+        restore_player_cameras();
+        queue_destruction();
+    }
+}
+
+void TBoss1DragonDemo::render() {  }
+void TBoss1DragonDemo::load_assets() {  }
+
+void TBoss1DragonDemo::free_assets() {  }

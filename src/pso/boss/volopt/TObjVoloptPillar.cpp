@@ -32,25 +32,6 @@ const char *TObjVoloptPillar_name = "TObjVoloptPillar";
 const DirectAttackPayload volopt_pillar_attack = {0, 0.0f};
 const Vec volopt_pillar_push = {0.0f, 0.0f, 0.0f};
 
-// Throws three debris chips from the pillar's position.
-void TObjVoloptPillar::spawn_debris_chips() {
-    const TObjChipParams params = {
-        0.5f, 0.03f, 0.25f,
-        {this->position.x, this->position.y, this->position.z},
-        {4.5f, -3.0f, 4.5f},
-        {0x400, 0x100, 0x400},
-        4, 60,
-        0.0f, 1.0f,
-        boss3_volopt_resources->models[14].model,
-        boss3_volopt_resources->models[14].texlist,
-        2,
-    };
-    new TObjChip(tl_05, (TObjChipParams *)&params);
-    new TObjChip(tl_05, (TObjChipParams *)&params);
-    new TObjChip(tl_05, (TObjChipParams *)&params);
-}
-
-
 static NJS_OBJECT *volopt_pillar_model;
 static NJS_OBJECT *volopt_pillar_base_model;
 static NJS_TEXLIST *volopt_pillar_textures;
@@ -60,35 +41,33 @@ static CollisionBody volopt_pillar_collision_body[1] = {
     {{0.0f, 18.0f, 0.0f}, 5.0f, 0.0f, 0, 0x8005},
 };
 
-#pragma fp_contract on
-void TObjVoloptPillar::render() {
-    f32 scale;
-    if (update_object_view_visibility(400.0f, 40.0f) != 0) {
-        select_actor_lighting(this);
-        toggle_particle_effect();
-        push_matrix();
-        post_translate_matrix(&position.x);
-        set_texture_list(volopt_pillar_textures);
-        draw_chunk_object(volopt_pillar_model);
-        pop_matrix();
-        push_matrix();
-        translate_matrix(0, position.x, start_y, position.z);
-        set_texture_list(volopt_pillar_base_textures);
-        draw_chunk_object(volopt_pillar_base_model);
-        pop_matrix();
-        restore_scene_lighting();
-        end_effect_render();
-        scale = FUSED_MUL_ADD(0.011111111f, 90.0f - position.y, 1.0f);
-        push_matrix();
-        translate_matrix(0, position.x, 0.3f, position.z);
-        rotate_matrix_y(0, rotation.y);
-        rotate_matrix_x(0, -ANGLE_DEGREES(90));
-        scale_matrix(0, scale, scale, scale);
-        draw_blob_shadow(0);
-        pop_matrix();
+TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjCollidable(tl_04) {
+    f32 dist;
+    m_name = TObjVoloptPillar_name;
+    init_collision_body_parts(this, volopt_pillar_collision_body, 1);
+    VecCopy(&position, pos);
+    dist = vec_xz_distance(&position, (Vec *)(u8 *)&boss3_volopt_spawn_pos);
+    if (dist < 60.0f) {
+        position.y = 90.0f;
+    } else {
+        position.y = __fnmsubs(0.33333334f, dist - 60.0f, 90.0f);
     }
+    start_y = position.y;
+    state = 0;
+
+    this->owner = owner;
 }
-#pragma fp_contract reset
+
+TObjVoloptPillar::~TObjVoloptPillar() {
+    free_collision_body_parts(this);
+}
+
+void TObjVoloptPillar::cache_target_values() {
+    volopt_pillar_model = boss3_volopt_resources->models[23].model;
+    volopt_pillar_textures = boss3_volopt_resources->models[23].texlist;
+    volopt_pillar_base_model = boss3_volopt_resources->models[21].model;
+    volopt_pillar_base_textures = boss3_volopt_resources->models[21].texlist;
+}
 
 void TObjVoloptPillar::run_task() {
     s32 i;
@@ -164,29 +143,50 @@ void TObjVoloptPillar::run_task() {
     }
 }
 
-void TObjVoloptPillar::cache_target_values() {
-    volopt_pillar_model = boss3_volopt_resources->models[23].model;
-    volopt_pillar_textures = boss3_volopt_resources->models[23].texlist;
-    volopt_pillar_base_model = boss3_volopt_resources->models[21].model;
-    volopt_pillar_base_textures = boss3_volopt_resources->models[21].texlist;
-}
-
-TObjVoloptPillar::~TObjVoloptPillar() {
-    free_collision_body_parts(this);
-}
-
-TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjCollidable(tl_04) {
-    f32 dist;
-    m_name = TObjVoloptPillar_name;
-    init_collision_body_parts(this, volopt_pillar_collision_body, 1);
-    VecCopy(&position, pos);
-    dist = vec_xz_distance(&position, (Vec *)(u8 *)&boss3_volopt_spawn_pos);
-    if (dist < 60.0f) {
-        position.y = 90.0f;
-    } else {
-        position.y = __fnmsubs(0.33333334f, dist - 60.0f, 90.0f);
+#pragma fp_contract on
+void TObjVoloptPillar::render() {
+    f32 scale;
+    if (update_object_view_visibility(400.0f, 40.0f) != 0) {
+        select_actor_lighting(this);
+        toggle_particle_effect();
+        push_matrix();
+        post_translate_matrix(&position.x);
+        set_texture_list(volopt_pillar_textures);
+        draw_chunk_object(volopt_pillar_model);
+        pop_matrix();
+        push_matrix();
+        translate_matrix(0, position.x, start_y, position.z);
+        set_texture_list(volopt_pillar_base_textures);
+        draw_chunk_object(volopt_pillar_base_model);
+        pop_matrix();
+        restore_scene_lighting();
+        end_effect_render();
+        scale = FUSED_MUL_ADD(0.011111111f, 90.0f - position.y, 1.0f);
+        push_matrix();
+        translate_matrix(0, position.x, 0.3f, position.z);
+        rotate_matrix_y(0, rotation.y);
+        rotate_matrix_x(0, -ANGLE_DEGREES(90));
+        scale_matrix(0, scale, scale, scale);
+        draw_blob_shadow(0);
+        pop_matrix();
     }
-    start_y = position.y;
-    state = 0;
-    this->owner = owner;
+}
+#pragma fp_contract reset
+
+// Throws three debris chips from the pillar's position.
+void TObjVoloptPillar::spawn_debris_chips() {
+    const TObjChipParams params = {
+        0.5f, 0.03f, 0.25f,
+        {this->position.x, this->position.y, this->position.z},
+        {4.5f, -3.0f, 4.5f},
+        {0x400, 0x100, 0x400},
+        4, 60,
+        0.0f, 1.0f,
+        boss3_volopt_resources->models[14].model,
+        boss3_volopt_resources->models[14].texlist,
+        2,
+    };
+    new TObjChip(tl_05, (TObjChipParams *)&params);
+    new TObjChip(tl_05, (TObjChipParams *)&params);
+    new TObjChip(tl_05, (TObjChipParams *)&params);
 }

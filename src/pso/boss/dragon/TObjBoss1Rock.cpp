@@ -13,8 +13,65 @@
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
 #include "pso/system/BmlResource.h"
 
-
 const char *TObjBoss1Rock::name = "TObjBoss1Rock";
+void TObjBoss1Rock::load_resources() {}
+
+void TObjBoss1Rock::free_resources() {}
+
+TObjBoss1Rock::TObjBoss1Rock(TObject *parent, const Vec *pos, const Vec *vel) : TObject(parent) {
+    s32 kind;
+    if ((1.0f / 32768.0f) * (f32)rand() > 0.8f) {
+        kind = 0;
+    } else {
+        kind = 1;
+    }
+    init(pos, vel, kind);
+}
+
+TObjBoss1Rock::TObjBoss1Rock(TObject *parent, const Vec *pos, const Vec *vel, s32 kind) : TObject(parent) {
+    init(pos, vel, kind);
+}
+
+void TObjBoss1Rock::init(const Vec *pos, const Vec *vel, s32 kind) {
+    m_name = TObjBoss1Rock::name;
+    VecCopy(&m_position, pos);
+    VecCopy(&m_velocity, vel);
+    m_rotation_y = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    m_rotation_x = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    m_frames = 0;
+    m_color.a = 1.0f;
+    m_color.r = 1.0f;
+    m_color.g = 1.0f;
+    m_color.b = 1.0f;
+    if (kind == 0) {
+        m_model_index = 2;
+    } else {
+        m_model_index = 1;
+    }
+}
+
+TObjBoss1Rock::~TObjBoss1Rock() {}
+
+void TObjBoss1Rock::run_task() {
+    m_frames++;
+    if (m_frames > 40) {
+        m_color.a -= 0.08f;
+        if (m_color.a < 0.0f) {
+            m_color.a = 0.0f;
+            queue_destruction();
+        }
+    }
+    vec3_add_to(&m_position, &m_velocity);
+    if (m_position.y < 0.0f) {
+        m_position.y *= -1.0f;
+        m_velocity.y *= -0.4f;
+        m_velocity.x *= 0.7f;
+        m_velocity.z *= 0.7f;
+    }
+    m_velocity.y += -0.5f;
+    m_rotation_y += 0x60;
+    m_rotation_x += 0x110;
+}
 
 void TObjBoss1Rock::render() {
     if (m_color.a < 1.0f) {
@@ -41,61 +98,3 @@ void TObjBoss1Rock::render() {
         pop_matrix();
     }
 }
-
-void TObjBoss1Rock::run_task() {
-    m_frames++;
-    if (m_frames > 40) {
-        m_color.a -= 0.08f;
-        if (m_color.a < 0.0f) {
-            m_color.a = 0.0f;
-            queue_destruction();
-        }
-    }
-    vec3_add_to(&m_position, &m_velocity);
-    if (m_position.y < 0.0f) {
-        m_position.y *= -1.0f;
-        m_velocity.y *= -0.4f;
-        m_velocity.x *= 0.7f;
-        m_velocity.z *= 0.7f;
-    }
-    m_velocity.y += -0.5f;
-    m_rotation_y += 0x60;
-    m_rotation_x += 0x110;
-}
-
-TObjBoss1Rock::~TObjBoss1Rock() {}
-
-void TObjBoss1Rock::init(const Vec *pos, const Vec *vel, s32 kind) {
-    m_name = TObjBoss1Rock::name;
-    VecCopy(&m_position, pos);
-    VecCopy(&m_velocity, vel);
-    m_rotation_y = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    m_rotation_x = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    m_frames = 0;
-    m_color.a = 1.0f;
-    m_color.r = 1.0f;
-    m_color.g = 1.0f;
-    m_color.b = 1.0f;
-    if (kind == 0) {
-        m_model_index = 2;
-    } else {
-        m_model_index = 1;
-    }
-}
-
-TObjBoss1Rock::TObjBoss1Rock(TObject *parent, const Vec *pos, const Vec *vel, s32 kind) : TObject(parent) {
-    init(pos, vel, kind);
-}
-
-TObjBoss1Rock::TObjBoss1Rock(TObject *parent, const Vec *pos, const Vec *vel) : TObject(parent) {
-    s32 kind;
-    if ((1.0f / 32768.0f) * (f32)rand() > 0.8f) {
-        kind = 0;
-    } else {
-        kind = 1;
-    }
-    init(pos, vel, kind);
-}
-
-void TObjBoss1Rock::free_resources() {}
-void TObjBoss1Rock::load_resources() {}

@@ -64,9 +64,6 @@ Vec boss7_tunnel_raft_splash_positions[2] = {
 u32 boss2_tunnel_state_flags;
 s32 lbl_805D696C;
 s8 boss7_tunnel_initialized;
-// Written last-to-first: the TU was compiled with deferred codegen, which emits functions in reverse
-// order of definition (and the vtables in .text order).
-#pragma defer_codegen on
 
 f32 TObjBoss7Tunnel::get_segment_x() {
     return segment_x;
@@ -91,6 +88,7 @@ void TObjBoss7Tunnel::free_state() {}
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
+
 TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
     s32 i;
     render_nodes = new TObject(this);
@@ -162,6 +160,7 @@ f32 boss7_tunnel_particle_pos_table[12] = {
     26.0f, -19.0f, 0.0f,
     -26.0f, -19.0f, 0.0f,
 };
+
 void TObjBoss7Tunnel::update_phase_motion() {
     f32 distance;
     switch (sway_state) {
@@ -226,6 +225,7 @@ void TObjBoss7Tunnel::double_scroll_speed() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjBoss7Tunnel::update_spawn_timer(const s32 *table, s32 count, s32 hold_last) {
     Vec position;
     scroll_offset += scroll_speed;
@@ -248,6 +248,7 @@ void TObjBoss7Tunnel::update_spawn_timer(const s32 *table, s32 count, s32 hold_l
 #pragma pop
 
 #pragma fp_contract on
+
 void TObjBoss7Tunnel::update_dust_spawn() {
     Vec v;
     dust_timer--;

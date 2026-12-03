@@ -8,7 +8,7 @@
 #include "pso/boss/galgryphon/TObjBoss5PillarCtrl.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/door/TODoorFourLightSpace.h"
-
+void cleanup_boss5_pillars() { load_boss5_common_assets(); TObjBoss5PillarDemo::update_active_pillar(); cleanup_pillar_demo_stub_b(); TObjBoss5PillarCtrl::forward_pillar_2B710(); pillar_demo_stub_b(); boss5_ctrl_instance = NULL; }
 
 void cleanup_pillar_demo() {
     if (boss5_ctrl_instance != NULL) {
@@ -21,4 +21,3 @@ void cleanup_pillar_demo() {
     clear_pillar_target_refs();
     free_boss5_common_assets();
 }
-void cleanup_boss5_pillars() { load_boss5_common_assets(); TObjBoss5PillarDemo::update_active_pillar(); cleanup_pillar_demo_stub_b(); TObjBoss5PillarCtrl::forward_pillar_2B710(); pillar_demo_stub_b(); boss5_ctrl_instance = NULL; }

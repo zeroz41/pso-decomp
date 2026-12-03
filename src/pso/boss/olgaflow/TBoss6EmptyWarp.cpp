@@ -11,7 +11,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-
 const char *TBoss6EmptyWarp::name = "TBoss6EmptyWarp";
 
 // Full-screen quad drawn over the view by TBoss6EmptyWarp::render.
@@ -20,18 +19,19 @@ f32 empty_warp_overlay_vertices[8] = {
 };
 extern const f32 empty_warp_overlay_zero_vec[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
 
-void draw_empty_warp_overlay(void) {
-    ColorLineList list;
-    list.colors = (u32 *)empty_warp_overlay_zero_vec;
-    list.tex = NULL;
-    list.count = 4;
-    list.verts = (ColorLineVertex *)empty_warp_overlay_vertices;
-    set_depth_buffer_settings_1();
-    list.draw_strip_swap_color(4, 2, -1.0f);
-    restore_saved_depth_alpha_state();
+void *TBoss6EmptyWarp::create() {
+    return new TBoss6EmptyWarp(tl_02);
 }
 
-void TBoss6EmptyWarp::render() { draw_empty_warp_overlay(); }
+TBoss6EmptyWarp::TBoss6EmptyWarp(TObject *parent) : TObject(parent) {
+    m_name = TBoss6EmptyWarp::name;
+    TBoss6PlotFalz::freeze_all_players();
+    warp_delay = 0;
+}
+
+TBoss6EmptyWarp::~TBoss6EmptyWarp() {
+    TBoss6PlotFalz::end_cutscene_camera();
+}
 
 void TBoss6EmptyWarp::run_task() {
     if (TBoss6PlotFalz::is_flag_set()) {
@@ -51,16 +51,17 @@ void TBoss6EmptyWarp::run_task() {
     }
 }
 
-TBoss6EmptyWarp::~TBoss6EmptyWarp() {
-    TBoss6PlotFalz::end_cutscene_camera();
-}
+void draw_empty_warp_overlay(void);
 
-TBoss6EmptyWarp::TBoss6EmptyWarp(TObject *parent) : TObject(parent) {
-    m_name = TBoss6EmptyWarp::name;
-    TBoss6PlotFalz::freeze_all_players();
-    warp_delay = 0;
-}
+void TBoss6EmptyWarp::render() { draw_empty_warp_overlay(); }
 
-void *TBoss6EmptyWarp::create() {
-    return new TBoss6EmptyWarp(tl_02);
+void draw_empty_warp_overlay(void) {
+    ColorLineList list;
+    list.colors = (u32 *)empty_warp_overlay_zero_vec;
+    list.tex = NULL;
+    list.count = 4;
+    list.verts = (ColorLineVertex *)empty_warp_overlay_vertices;
+    set_depth_buffer_settings_1();
+    list.draw_strip_swap_color(4, 2, -1.0f);
+    restore_saved_depth_alpha_state();
 }

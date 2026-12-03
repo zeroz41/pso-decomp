@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/boss/darkfalz/TBoss4ZakoTexture.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResource.h"
@@ -38,7 +39,6 @@ s32 TBoss4ZakoDraw::draw_buffer_index;
 s32 TBoss4ZakoDraw::rotation_phase;
 
 
-
 void TBoss4ZakoDraw::render() { toggle_particle_effect(); TBoss4ZakoDraw::draw_queued(); end_effect_render(); }
 void TBoss4ZakoDraw::run_task() {
     s32 old;
@@ -55,9 +55,7 @@ void TBoss4ZakoDraw::run_task() {
 }
 TBoss4ZakoDraw::~TBoss4ZakoDraw() {}
 
-#pragma push
 const char *TBoss4ZakoDraw::class_name = "TBoss4ZakoDraw";
-#pragma pop
 
 TBoss4ZakoDraw::TBoss4ZakoDraw(TObject *parent) : TObject(parent) {
     m_name = TBoss4ZakoDraw::class_name;

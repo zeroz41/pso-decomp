@@ -122,45 +122,29 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/quest/challenge/ChallengeModeState.h"
 #include "pso/object/TDeadSpot.h"
-void G_SetEnemyLowGameFlagsUltimate_6x9C::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
-    bswap_32((u32 *)&status_effect_flags);
+
+s32 load_current_floor_resources(void) {
+    return load_floor_resources(get_current_floor_area());
 }
 
-void G_SetEnemyLowGameFlagsUltimate_6x9C::send() {
-    bswap();
-    send_subcommand(this);
+void unload_current_floor_resources(void) {
+    unload_floor_resources(get_current_floor_area());
 }
 
-void init_6x9C_enemy_low_game_flags_packet(G_SetEnemyLowGameFlagsUltimate_6x9C *packet) {
-    packet->status_effect_flags = 0;
-    packet->header.subcommand = 0x9C;
-    packet->header.size = 2;
-}
-
-void G_UpdateEnemyState_6x0A::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
-    bswap_16(&enemy_index);
-    bswap_16((u16 *)&total_damage);
-}
-
-void G_UpdateEnemyState_6x0A::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void init_6x0A_enemy_state_packet(G_UpdateEnemyState_6x0A *packet) {
-    packet->header.subcommand = 0x0A;
-    packet->header.size = sizeof(G_UpdateEnemyState_6x0A) / 4;
-}
-int get_attack_credit_slot_count(TObjEnemy *) { return 4; }
-
-f32 get_challenge4p_exp_multiplier(void) {
-    return challenge4p_mode_state.exp_multiplier;
-}
-
-f32 get_challenge_exp_multiplier(void) {
-    return challenge_mode_state.exp_multiplier;
+s32 load_floor_resources(s32 area) {
+    FloorResourceCallbacks *p = floor_resource_callback_tables[area];
+    void (*fn)();
+    if (p == 0) {
+        return 1;
+    }
+    while ((fn = p->load) != 0) {
+        if (is_area_transfer_pending()) {
+            return 0;
+        }
+        fn();
+        p++;
+    }
+    return 1;
 }
 
 void unload_floor_resources(s32 area) {
@@ -177,30 +161,48 @@ void unload_floor_resources(s32 area) {
         }
     }
 }
-s32 load_floor_resources(s32 area) {
-    FloorResourceCallbacks *p = floor_resource_callback_tables[area];
-    void (*fn)();
-    if (p == 0) {
-        return 1;
-    }
-    while ((fn = p->load) != 0) {
-        if (is_area_transfer_pending()) {
-            return 0;
-        }
-        fn();
-        p++;
-    }
-    return 1;
-}
-void unload_current_floor_resources(void) {
-    unload_floor_resources(get_current_floor_area());
+
+f32 get_challenge_exp_multiplier(void) {
+    return challenge_mode_state.exp_multiplier;
 }
 
-s32 load_current_floor_resources(void) {
-    return load_floor_resources(get_current_floor_area());
+f32 get_challenge4p_exp_multiplier(void) {
+    return challenge4p_mode_state.exp_multiplier;
+}
+int get_attack_credit_slot_count(TObjEnemy *) { return 4; }
+
+void init_6x0A_enemy_state_packet(G_UpdateEnemyState_6x0A *packet) {
+    packet->header.subcommand = 0x0A;
+    packet->header.size = sizeof(G_UpdateEnemyState_6x0A) / 4;
+}
+
+void G_UpdateEnemyState_6x0A::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+void G_UpdateEnemyState_6x0A::bswap() {
+    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_16(&enemy_index);
+    bswap_16((u16 *)&total_damage);
+}
+
+void init_6x9C_enemy_low_game_flags_packet(G_SetEnemyLowGameFlagsUltimate_6x9C *packet) {
+    packet->status_effect_flags = 0;
+    packet->header.subcommand = 0x9C;
+    packet->header.size = 2;
+}
+
+void G_SetEnemyLowGameFlagsUltimate_6x9C::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+void G_SetEnemyLowGameFlagsUltimate_6x9C::bswap() {
+    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_32((u32 *)&status_effect_flags);
 }
 extern "C" {
-
 
 FloorResourceCallbacks floor_resource_callbacks_selector_00[43] = {
     { TObjNpcBase::load_resources, TObjNpcBase::free_static },

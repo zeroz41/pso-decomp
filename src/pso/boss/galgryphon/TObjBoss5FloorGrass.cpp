@@ -11,9 +11,19 @@
 #include <ginja/MatrixStack.h>
 #include "pso/player/PhotonBlastResults.h"
 
-
-
 const char *TObjBoss5FloorGrass::name = "TObjBoss5FloorGrass";
+
+void *TObjBoss5FloorGrass::create() {
+    return new TObjBoss5FloorGrass(tl_02);
+}
+
+TObjBoss5FloorGrass::TObjBoss5FloorGrass(TObject *parent) : TObject(parent) {
+    m_name = TObjBoss5FloorGrass::name;
+}
+
+TObjBoss5FloorGrass::~TObjBoss5FloorGrass() {}
+
+void TObjBoss5FloorGrass::run_task() {  }
 
 void TObjBoss5FloorGrass::render() {
     if (!is_any_teammate_in_state()) {
@@ -22,17 +32,4 @@ void TObjBoss5FloorGrass::render() {
         draw_ginja_object(boss5_common_bml_resource->models[7].model);
         pop_matrix();
     }
-}
-
-void TObjBoss5FloorGrass::run_task() {  }
-
-
-TObjBoss5FloorGrass::~TObjBoss5FloorGrass() {}
-
-TObjBoss5FloorGrass::TObjBoss5FloorGrass(TObject *parent) : TObject(parent) {
-    m_name = TObjBoss5FloorGrass::name;
-}
-
-void *TObjBoss5FloorGrass::create() {
-    return new TObjBoss5FloorGrass(tl_02);
 }

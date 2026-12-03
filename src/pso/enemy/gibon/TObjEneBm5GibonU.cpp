@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/CollisionActorLookup.h"

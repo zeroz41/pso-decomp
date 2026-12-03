@@ -36,49 +36,40 @@ const TBoss6RockChaseKind boss6_rock_chase_model_radius_table[2] = {
 };
 const char *TBoss6RockChase::name = TBoss6RockChase::class_name_string;
 
-void TBoss6RockChase::damage_players_in_range() {
-    Vec d;
-    s32 count;
-    s32 damage;
-    s32 i;
-    TObjPlayer *player;
-    f32 range;
-    count = TLobby::get_game_mode();
-    range = boss6_rock_chase_model_radius_table[size_kind].radius;
-    damage = dispatch_shared_handler_a(44)->values.floats[3];
-    if (damage < 1) {
-        damage = 20;
+TBoss6RockChase *TBoss6RockChase::spawn(TObject *parent, const Vec *position) {
+    Vec point;
+    s32 variant;
+    VecCopy(&point, position);
+    variant = 0;
+    point.y = 450.0f;
+    if (((1.0f / 32768.0f) * (f32) rand()) < 0.5f) {
+        variant = 1;
     }
-    for (i = 0; i < count; i++) {
-        player = TObjPlayer::get_player_data(i);
-        if (TBoss6PlotFalz::is_active(player)) {
-            VecCopy(&d, &player->position);
-            subtract_vector(&d, &position);
-            d.y = 0.0f;
-            if (!(vector_length(&d) > range)) {
-                DirectAttackPayload h;
-                s32 power = TBoss6PlotFalz::rand_vary_count(damage, 0.1f);
-                h.kind = 0;
-                h.power = power;
-                player->receive_direct_attack((TObjBase *)owner, h, 0, -1, -1);
-            }
-        }
-    }
+    return new TBoss6RockChase(parent, &point, variant);
 }
 
-void TBoss6RockChase::render() {
-    push_matrix();
-    post_translate_matrix(&position.x);
-    rotate_matrix_y(NULL, rotation.y);
-    rotate_matrix_x(NULL, rotation.x);
-    rotate_matrix_z(NULL, rotation.z);
-    set_texture_list(textures);
-    draw_ginja_object(model);
-    pop_matrix();
+TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_kind) : TObjCollidable(parent) {
+    m_name = TBoss6RockChase::name;
+    owner = parent;
+    this->size_kind = size_kind;
+    delay = (s32)(15.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    rotation.x = (s32)(2048.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+    rotation.y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    rotation.z = (s32)(2048.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+    spin_speed = (s32)(8192.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+    fall_speed = 0.0f;
+    VecCopy(&this->position, position);
+    model = get_bml_model(TBoss6Rock::get_resource(), boss6_rock_chase_model_radius_table[size_kind].model);
+    textures = TBoss6Rock::get_texture_list();
+}
+
+TBoss6RockChase::~TBoss6RockChase() {
+
 }
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss6RockChase::run_task() {
     s32 delay;
     if (TObjEneDD::query_teammate_state() == 0) {
@@ -109,35 +100,43 @@ void TBoss6RockChase::run_task() {
 }
 #pragma pop
 
-TBoss6RockChase::~TBoss6RockChase() {
-
+void TBoss6RockChase::render() {
+    push_matrix();
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(NULL, rotation.y);
+    rotate_matrix_x(NULL, rotation.x);
+    rotate_matrix_z(NULL, rotation.z);
+    set_texture_list(textures);
+    draw_ginja_object(model);
+    pop_matrix();
 }
 
-
-TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_kind) : TObjCollidable(parent) {
-    m_name = TBoss6RockChase::name;
-    owner = parent;
-    this->size_kind = size_kind;
-    delay = (s32)(15.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    rotation.x = (s32)(2048.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
-    rotation.y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    rotation.z = (s32)(2048.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
-    spin_speed = (s32)(8192.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
-    fall_speed = 0.0f;
-    VecCopy(&this->position, position);
-    model = get_bml_model(TBoss6Rock::get_resource(), boss6_rock_chase_model_radius_table[size_kind].model);
-    textures = TBoss6Rock::get_texture_list();
-}
-
-TBoss6RockChase *TBoss6RockChase::spawn(TObject *parent, const Vec *position) {
-    Vec point;
-    s32 variant;
-    VecCopy(&point, position);
-    variant = 0;
-    point.y = 450.0f;
-    if (((1.0f / 32768.0f) * (f32) rand()) < 0.5f) {
-        variant = 1;
+void TBoss6RockChase::damage_players_in_range() {
+    Vec d;
+    s32 count;
+    s32 damage;
+    s32 i;
+    TObjPlayer *player;
+    f32 range;
+    count = TLobby::get_game_mode();
+    range = boss6_rock_chase_model_radius_table[size_kind].radius;
+    damage = dispatch_shared_handler_a(44)->values.floats[3];
+    if (damage < 1) {
+        damage = 20;
     }
-    return new TBoss6RockChase(parent, &point, variant);
+    for (i = 0; i < count; i++) {
+        player = TObjPlayer::get_player_data(i);
+        if (TBoss6PlotFalz::is_active(player)) {
+            VecCopy(&d, &player->position);
+            subtract_vector(&d, &position);
+            d.y = 0.0f;
+            if (!(vector_length(&d) > range)) {
+                DirectAttackPayload h;
+                s32 power = TBoss6PlotFalz::rand_vary_count(damage, 0.1f);
+                h.kind = 0;
+                h.power = power;
+                player->receive_direct_attack((TObjBase *)owner, h, 0, -1, -1);
+            }
+        }
+    }
 }
-

@@ -1,5 +1,4 @@
 #include "pso/system/BmlAccessors.h"
-#pragma defer_codegen on
 
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -31,7 +30,6 @@ Angle3 df_demof_camera_angles = {0, 0, 0};
 CameraPlayback df_demof_camera_playback = {0, 5, 0, 0.0f, 0.5f};
 Vec three_part_model_translate_offset = {-20000.0f, 0.0f, 0.0f};
 
-// With defer_codegen the functions below are emitted last to first.
 TObjDFDemoF *TObjDFDemoF::create(TObject *parent) {
     return new TObjDFDemoF(parent);
 }
@@ -39,6 +37,7 @@ TObjDFDemoF *TObjDFDemoF::create(TObject *parent) {
 #pragma push
 #pragma opt_propagation off
 #pragma opt_common_subs off
+
 TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
     s32 texture_index;
     s32 *motion_indices;
@@ -77,6 +76,7 @@ TObjDFDemoF::~TObjDFDemoF() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjDFDemoF::run_task() {
     s32 count;
     if ((frame += 1.0f) >= 120.0f) {

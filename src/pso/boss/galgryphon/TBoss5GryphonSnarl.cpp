@@ -19,14 +19,64 @@
 #include "pso/system/task/TObject.h"
 #include "ArrayCount.h"
 
-
 extern "C" {
 __declspec(section ".rodata") s32 boss5_gryphon_snarl_effect_id_table[4] = { 521, 539, 540, 538 };
 }
 const char *TBoss5GryphonSnarl::name = "TBoss5GryphonSnarl";
 s32 *TBoss5GryphonSnarl::effect_table;
 
-void TBoss5GryphonSnarl::render() {  }
+void free_boss5_common_assets(void) {
+    if (boss5_common_texture_list != NULL) {
+        release_texture_list(boss5_common_texture_list);
+        safe_free(boss5_common_texture_list);
+        boss5_common_texture_list = NULL;
+    }
+    delete boss5_common_bml_resource;
+    boss5_common_bml_resource = 0;
+}
+
+void TBoss5GryphonSnarl::select_effect_table() {
+    switch (get_boss_asset_variant()) {
+    case 0:
+        TBoss5GryphonSnarl::effect_table = boss5_gryphon_snarl_effect_id_table;
+        break;
+    }
+}
+
+void TBoss5GryphonSnarl::release_effect_table() {  }
+
+#pragma push
+#pragma opt_common_subs off
+
+TBoss5GryphonSnarl::TBoss5GryphonSnarl(TObject *parent, Vec *origin) : TObject(parent) {
+    s32 i;
+    m_name = TBoss5GryphonSnarl::name;
+    VecCopy(&position, origin);
+    position.y = 2.0f;
+    frame = 0;
+    state = 0;
+    spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[3], 0x40);
+    spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[2], 0x40);
+    for (i = 0; i < ARRAY_COUNT(children_20); i++) {
+        children_20[i] = NULL;
+        children_a0[i] = NULL;
+    }
+}
+#pragma pop
+
+TBoss5GryphonSnarl::~TBoss5GryphonSnarl() {
+    for (s32 index = ARRAY_COUNT(children_a0) - 1; index >= 0; --index) {
+        if (children_a0[index] != NULL) {
+            children_a0[index]->queue_destruction();
+            children_a0[index] = NULL;
+        }
+        if (children_20[index] != NULL) {
+            children_20[index]->queue_destruction();
+            children_20[index] = NULL;
+        }
+    }
+}
+
 
 void TBoss5GryphonSnarl::run_task() {
     Vec v;
@@ -93,54 +143,4 @@ void TBoss5GryphonSnarl::run_task() {
     }
 }
 
-TBoss5GryphonSnarl::~TBoss5GryphonSnarl() {
-    for (s32 index = ARRAY_COUNT(children_a0) - 1; index >= 0; --index) {
-        if (children_a0[index] != NULL) {
-            children_a0[index]->queue_destruction();
-            children_a0[index] = NULL;
-        }
-        if (children_20[index] != NULL) {
-            children_20[index]->queue_destruction();
-            children_20[index] = NULL;
-        }
-    }
-}
-
-#pragma push
-#pragma opt_common_subs off
-TBoss5GryphonSnarl::TBoss5GryphonSnarl(TObject *parent, Vec *origin) : TObject(parent) {
-    s32 i;
-    m_name = TBoss5GryphonSnarl::name;
-    VecCopy(&position, origin);
-    position.y = 2.0f;
-    frame = 0;
-    state = 0;
-    spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[3], 0x40);
-    spawn_particle_effect_with_flags(&position, TBoss5GryphonSnarl::effect_table[2], 0x40);
-    for (i = 0; i < ARRAY_COUNT(children_20); i++) {
-        children_20[i] = NULL;
-        children_a0[i] = NULL;
-    }
-}
-#pragma pop
-
-void TBoss5GryphonSnarl::release_effect_table() {  }
-
-
-void TBoss5GryphonSnarl::select_effect_table() {
-    switch (get_boss_asset_variant()) {
-    case 0:
-        TBoss5GryphonSnarl::effect_table = boss5_gryphon_snarl_effect_id_table;
-        break;
-    }
-}
-
-void free_boss5_common_assets(void) {
-    if (boss5_common_texture_list != NULL) {
-        release_texture_list(boss5_common_texture_list);
-        safe_free(boss5_common_texture_list);
-        boss5_common_texture_list = NULL;
-    }
-    delete boss5_common_bml_resource;
-    boss5_common_bml_resource = 0;
-}
+void TBoss5GryphonSnarl::render() {  }

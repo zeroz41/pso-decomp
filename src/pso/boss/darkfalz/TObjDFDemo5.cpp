@@ -22,12 +22,6 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
-// Built with deferred code generation: functions come out in reverse order
-// (update_particle_emitters first in .text), and the ctor's initializer
-// copies land in .rodata before the literal pool of the draw/run_task code.
-#pragma defer_codegen on
-
-
 const char *TObjDFDemo5::name = "TObjDFDemo5";
 ModelNodePositionEntry df_demo5_emitter_node_entries[3] = {{56}, {57}, {-1}};
 ModelNodePositionEntry df_demo5_tail_node_entries[2] = {{0}, {-1}};

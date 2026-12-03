@@ -4,7 +4,6 @@
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/ui/TLevelSelect.h"
 
-
 int is_boss_phase_reached() {
     s32 phase;
 

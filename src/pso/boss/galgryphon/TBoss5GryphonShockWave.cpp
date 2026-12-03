@@ -25,8 +25,46 @@ extern "C" {
 const s32 *gryphon_shockwave_particle_ids_ptr;
 }
 
-void TBoss5GryphonShockWave::render() {  }
+void TBoss5GryphonShockWave::select_particle_table() {
+    switch (get_boss_asset_variant()) {
+    case 0:
+        gryphon_shockwave_particle_ids_ptr = gryphon_shockwave_particle_ids;
+        break;
+    }
+}
 
+void TBoss5GryphonShockWave::release_particle_table() {  }
+
+TBoss5GryphonShockWave::TBoss5GryphonShockWave(TObject *parent, TBoss5Gryphon *owner, Vec *origin, Vec *target,
+                                               Vec *velocity, u16 target_client_id)
+    : TObject(parent) {
+    Vec to_target;
+    m_name = TBoss5GryphonShockWave::class_name;
+    VecCopy(&this->path[0].pos, origin);
+    VecCopy(&this->path[1].pos, origin);
+    vec3_add_to(&this->path[1].pos, velocity);
+    VecCopy(&this->path[2].pos, target);
+    this->path[2].pos.y = 5.0f;
+    VecCopy(&this->position, &this->path[0].pos);
+    this->target_client_id = target_client_id;
+    this->owner = owner;
+    this->trail = NULL;
+    VecCopy(&to_target, &this->position);
+    subtract_vector(&to_target, target);
+    this->duration = 0.07f * normalize_vector_safe(&to_target);
+    if (this->duration < 30) {
+        this->duration = 30;
+    }
+    this->frame = 0;
+    this->state = 0;
+}
+
+TBoss5GryphonShockWave::~TBoss5GryphonShockWave() {
+    if (this->trail != NULL) {
+        this->trail->queue_destruction();
+        this->trail = NULL;
+    }
+}
 
 void TBoss5GryphonShockWave::run_task() {
     TParticleCtrl *particle;
@@ -69,42 +107,4 @@ void TBoss5GryphonShockWave::run_task() {
     }
 }
 
-TBoss5GryphonShockWave::~TBoss5GryphonShockWave() {
-    if (this->trail != NULL) {
-        this->trail->queue_destruction();
-        this->trail = NULL;
-    }
-}
-
-TBoss5GryphonShockWave::TBoss5GryphonShockWave(TObject *parent, TBoss5Gryphon *owner, Vec *origin, Vec *target,
-                                               Vec *velocity, u16 target_client_id)
-    : TObject(parent) {
-    Vec to_target;
-    m_name = TBoss5GryphonShockWave::class_name;
-    VecCopy(&this->path[0].pos, origin);
-    VecCopy(&this->path[1].pos, origin);
-    vec3_add_to(&this->path[1].pos, velocity);
-    VecCopy(&this->path[2].pos, target);
-    this->path[2].pos.y = 5.0f;
-    VecCopy(&this->position, &this->path[0].pos);
-    this->target_client_id = target_client_id;
-    this->owner = owner;
-    this->trail = NULL;
-    VecCopy(&to_target, &this->position);
-    subtract_vector(&to_target, target);
-    this->duration = 0.07f * normalize_vector_safe(&to_target);
-    if (this->duration < 30) {
-        this->duration = 30;
-    }
-    this->frame = 0;
-    this->state = 0;
-}
-
-void TBoss5GryphonShockWave::release_particle_table() {  }
-void TBoss5GryphonShockWave::select_particle_table() {
-    switch (get_boss_asset_variant()) {
-    case 0:
-        gryphon_shockwave_particle_ids_ptr = gryphon_shockwave_particle_ids;
-        break;
-    }
-}
+void TBoss5GryphonShockWave::render() {  }

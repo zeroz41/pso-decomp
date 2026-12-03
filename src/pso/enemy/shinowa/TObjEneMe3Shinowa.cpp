@@ -66,15 +66,12 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-
-#pragma defer_codegen on
 BmlResource * TObjEneMe3ShinowaMirage::bml_resource;
 s32 TObjEneMe3ShinowaMirage::render_node_index;
 TBreakUpMdlData * TObjEneMe3ShinowaMirage::breakup_model;
 SampledMotionPoints * TObjEneMe3ShinowaMirage::sword_trail_a;
 SampledMotionPoints * TObjEneMe3ShinowaMirage::sword_trail_b;
 SampledMotionPoints * TObjEneMe3ShinowaMirage::attack_trail;
-
 
 // Per-variant parameter tables fetched from TLobby (TObjEneMe3Stelth names the same four
 // base/attack/resistance/behavior_params_by_variant).
@@ -135,7 +132,6 @@ const char *TObjEneMe3ShinowaMirage::class_name = "TObjEneMe3ShinowaMirage";
 const NpcAnimationBinding shinowa_mirage_spawn_binding = { NULL, shinowa_mirage_motion_param_table, 8, 9, 11 };
 // inferred: shadow scale handed to draw_ground_shadow by update_player_state_default
 const Vec shinowa_shadow_scale = { 2.5f, 1.0f, 1.5f };
-
 
 // Floor resource callback (inferred: load_shared_resources, the TObjEneMe3SinowZoa::load_resources twin):
 // loads the shared Shinowa BML, a texture-list copy for the mirage, the per-variant parameter tables,
@@ -294,6 +290,7 @@ TObjEneMe3Shinowa::TObjEneMe3Shinowa(TObject *parent) : TObjEneDD_ST(parent) {
 }
 #pragma push
 #pragma opt_propagation off
+
 void TObjEneMe3Shinowa::init_enemy() {
     init_position_vectors();
     select_gold_or_normal_variant();
@@ -334,6 +331,7 @@ void TObjEneMe3Shinowa::init_enemy() {
     particle_emitters[1] = NULL;
 }
 #pragma pop
+
 TObjEneMe3Shinowa::~TObjEneMe3Shinowa() {
     attack_traces[1]->queue_destruction();
     attack_traces[1] = NULL;
@@ -421,6 +419,7 @@ s32 TObjEneMe3Shinowa::check_body_collision_at(s32 angle, f32 length) {
     rotation.y = a;
     return res;
 }
+
 s32 TObjEneMe3Shinowa::check_in_range(f32) {
     f32 facing;
 
@@ -434,6 +433,7 @@ s32 TObjEneMe3Shinowa::check_in_range(f32) {
     }
     return 1;
 }
+
 void TObjEneMe3Shinowa::apply_sword_hits() {
     s32 late_hit;
     late_hit = is_passing_frame(19.0f);
@@ -830,6 +830,7 @@ void TObjEneMe3Shinowa::state_drop_appear(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
     switch (mode) {
     case 4:
@@ -1004,6 +1005,7 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Shinowa::state_sword_attack(s32 reason) {
     s32 angle;
     TObjEneMe3ShinowaParams *info;
@@ -1420,6 +1422,7 @@ void TObjEneMe3Shinowa::state_damage(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Shinowa::state_break_apart(s32 reason) {
     Vec effect_pos;
     Vec pos;
@@ -1548,6 +1551,7 @@ void TObjEneMe3Shinowa::render() {
 void TObjEneMe3Shinowa::update_mirage() { if (get_target_info() != 0) { demo_stub(); select_gold_or_normal_variant(); } }
 #pragma push
 #pragma pool_data off
+
 // Debug viewer: the mirage and gold-texture switches, then the model posed in
 // action parameters[2] at frame parameters[3] (unposed when mode is not 0).
 void TObjEneMe3Shinowa::render_demo() {
@@ -1627,6 +1631,7 @@ void TObjEneMe3Shinowa::render_demo() {
     }
 }
 #pragma pop
+
 TObjEneMe3ShinowaReal *TObjEneMe3ShinowaReal::create(EnemyPlacement *set_data) {
     return new TObjEneMe3ShinowaReal(tl_04, set_data);
 }
@@ -1698,6 +1703,7 @@ void TObjEneMe3ShinowaReal::spawn_mirages() {
         get_or_create_mirage(i)->init_mirage();
     }
 }
+
 void TObjEneMe3ShinowaReal::state_split_mirages(s32 mode) {
     s32 i;
     s32 n;
@@ -1842,6 +1848,7 @@ void TObjEneMe3ShinowaReal::state_toggle_cloak(s32 mode) {
         break;
     }
 }
+
 TObjEneMe3ShinowaMirage *TObjEneMe3ShinowaMirage::create(TObjEneMe3ShinowaReal *owner, s32 entity_id, s32 set_index) {
     return new TObjEneMe3ShinowaMirage(tl_04, owner, entity_id, set_index);
 }

@@ -2,7 +2,6 @@
 #include <ginja/FloatRound.h>
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
-#pragma defer_codegen on
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/boss/galgryphon/Boss5GryphonBehavior.h"
@@ -416,6 +415,7 @@ TBoss5Gryphon *TBoss5Gryphon::get_instance() { return boss5_gryphon_instance; }
 const Vec *get_arena_center(void) {
     return &boss5_gryphon_arena_center;
 }
+
 void get_gryphon_follow_camera_offsets(Vec *target_offset, Vec *eye_offset) {
     if (boss5_gryphon_instance == NULL) {
         VecCopy(target_offset, &boss5_gryphon_follow_camera_target_offset);
@@ -1089,6 +1089,7 @@ void TBoss5Gryphon::apply_lightning_hit(TBoss5Gryphon *owner, Vec *pos, f32 inne
     desc.radius = inner;
     TObjEneDD::setup_instance(owner, pos, &desc, NULL);
 }
+
 void TBoss5Gryphon::spawn_ground_splash() {
     Vec pos;
     f32 y;
@@ -1110,6 +1111,7 @@ void TBoss5Gryphon::spawn_flight_splash() {
         spawn_ground_splash();
     }
 }
+
 
 void TBoss5Gryphon::spawn_lightning_effect() {
     CurvePathPoint segs[3];
@@ -1138,6 +1140,7 @@ void TBoss5Gryphon::spawn_lightning_effect() {
     eff = new TBoss5GryphonLightningEff(this, segs, 3, 0.0f, gryphon_one, 8.0f);
     eff->set_two_sided();
 }
+
 
 void TBoss5Gryphon::spawn_attack_effect(const Vec *pos) {
     TParticleCtrl *particle;
@@ -1236,6 +1239,7 @@ void TBoss5Gryphon::update_ground_pursuit(s32 event) {
     }
 }
 
+
 void TBoss5Gryphon::update_ground_takeoff(u32 event) {
     f32 d;
     switch (event) {
@@ -1305,6 +1309,7 @@ void TBoss5Gryphon::update_ground_takeoff(u32 event) {
     case 11: return;
     }
 }
+
 
 void TBoss5Gryphon::update_shockwave_attack(u32 event) {
     Vec pos;
@@ -1455,6 +1460,7 @@ void TBoss5Gryphon::update_landing_attack(u32 event) {
 
 #pragma push
 #pragma pool_data off
+
 void TBoss5Gryphon::update_death_state(u32 event) {
     CameraPlayback cam;
     Vec v;
@@ -1549,6 +1555,7 @@ void TBoss5Gryphon::update_death_state(u32 event) {
 #pragma pop
 #pragma push
 #pragma pool_data off
+
 void TBoss5Gryphon::update_demo_state(u32 event) {
     s32 *demo_flag = &this->work.demo_flag;
     Vec pos;
@@ -1649,6 +1656,7 @@ void TBoss5Gryphon::update_demo_state(u32 event) {
 }
 
 #pragma pop
+
 void TBoss5Gryphon::wait_for_players(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
@@ -1736,6 +1744,7 @@ void TBoss5Gryphon::circle_arena(s32 event) {
     case 11: return;
     }
 }
+
 
 void TBoss5Gryphon::move_to_motion_destination(s32 event) {
     f32 dx;
@@ -1843,6 +1852,7 @@ void TBoss5Gryphon::update_glide_in(s32 event) {
     }
 }
 
+
 void TBoss5Gryphon::update_low_flight_straight(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
@@ -1876,6 +1886,7 @@ void TBoss5Gryphon::update_low_flight_straight(s32 event) {
         break;
     }
 }
+
 
 void TBoss5Gryphon::update_low_flight_circle(s32 event) {
     s32 ofs;
@@ -1947,6 +1958,7 @@ void TBoss5Gryphon::update_low_flight_circle(s32 event) {
     }
 }
 
+
 void TBoss5Gryphon::update_bezier_descent(s32 event) {
     Vec out;
     Vec at;
@@ -1998,6 +2010,7 @@ void TBoss5Gryphon::update_bezier_descent(s32 event) {
         break;
     }
 }
+
 
 void TBoss5Gryphon::update_dive_motion(s32 event) {
     f32 speed;
@@ -2143,6 +2156,7 @@ void TBoss5Gryphon::update_spiral_in(s32 event) {
     }
 }
 
+
 void TBoss5Gryphon::handle_descend_state(s32 event) {
     Vec out;
     Vec at;
@@ -2196,6 +2210,7 @@ void TBoss5Gryphon::handle_descend_state(s32 event) {
         break;
     }
 }
+
 
 void TBoss5Gryphon::handle_takeoff_state(s32 event) {
     f32 speed;
@@ -2273,6 +2288,7 @@ void TBoss5Gryphon::handle_takeoff_state(s32 event) {
         break;
     }
 }
+
 
 void TBoss5Gryphon::update_run_in(s32 event) {
     switch (event) {
@@ -2650,6 +2666,7 @@ void TBoss5Gryphon::update_offscreen_climb(s32 event) {
     }
 }
 
+
 void TBoss5Gryphon::update_offscreen_dive(u32 event) {
     Vec w;
     Vec v;
@@ -2829,6 +2846,7 @@ void TBoss5Gryphon::update_roar_state(s32 event) {
     }
 }
 
+
 void TBoss5Gryphon::update_howl_state(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
@@ -2910,6 +2928,7 @@ void TBoss5Gryphon::handle_message(s32 msg) {
 
 #pragma push
 #pragma pool_data off
+
 void TBoss5Gryphon::apply_velocity() {
     Vec shot;
     Vec v;
@@ -2935,6 +2954,7 @@ void TBoss5Gryphon::apply_velocity() {
 }
 
 #pragma pop
+
 void TBoss5Gryphon::apply_position_correction() {
     position.x = position.x + position_correction.x;
     position.z = position.z + position_correction.z;
@@ -3268,6 +3288,7 @@ void TBoss5Gryphon::set_random_param(Boss5GryphonMotionEntry *motion) {
 
 #pragma push
 #pragma scheduling off
+
 f32 TBoss5Gryphon::random_float_in_table_range(Boss5GryphonActionStep *step, s32 i) {
     return random_in_range(step->floats[i].min, step->floats[i].range);
 }
@@ -3292,6 +3313,7 @@ s32 TBoss5Gryphon::rand_scaled_offset(s32 base, s32 spread) {
 s32 TBoss5Gryphon::calc_product(Boss5GryphonActionStep *step, s32 sign_index, s32 range_index) {
     s32 value;
 
+
     value = random_in_table_range(step, range_index);
     return value * get_random_sign(step, sign_index);
 }
@@ -3311,6 +3333,7 @@ s32 TBoss5Gryphon::get_random_sign(Boss5GryphonActionStep *step, s32 i) {
     }
     return -1;
 }
+
 
 void TBoss5Gryphon::update_ground_effects() {
     Vec pts[16];
@@ -3372,6 +3395,7 @@ void TBoss5Gryphon::update_ground_effects() {
     }
 }
 
+
 void TBoss5Gryphon::enable_particles() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(this->parts); i++) {
@@ -3401,6 +3425,7 @@ void TBoss5Gryphon::update_low_flight_particles() {
     rot.x = 0;
     rot.y = rotation.y;
     rot.x = ANGLE_DEGREES(90);
+
     if (particles[0] == NULL) {
         particles[0] = spawn_continuous_particle_effect_with_flags(&pos, effect_ids[6], 0x2040);
         particles[0]->set_direction(&rot);
@@ -3421,6 +3446,7 @@ void TBoss5Gryphon::update_low_flight_particles() {
         particles[2]->set_direction(&rot);
     }
 }
+
 
 void TBoss5Gryphon::update_particle_positions() {
     if (particles[0] != NULL) {
@@ -3452,6 +3478,7 @@ void TBoss5Gryphon::free_parts() {
     }
 }
 
+
 s32 TBoss5Gryphon::is_sphere_in_camera_cone(Vec *point, f32 radius) {
     Vec dir;
     f32 dist;
@@ -3470,6 +3497,7 @@ s32 TBoss5Gryphon::is_sphere_in_camera_cone(Vec *point, f32 radius) {
 }
 
 extern "C" {
+
 void TBoss5Gryphon::capture_bone_node(NJS_OBJECT *) {
     Vec *pos;
     if (boss5_gryphon_render_node_index == boss5_gryphon_bone_capture_node_indices[boss5_gryphon_bone_capture_index]) {
@@ -3482,6 +3510,7 @@ void TBoss5Gryphon::capture_bone_node(NJS_OBJECT *) {
 }
 
 }
+
 void TBoss5Gryphon::draw_body() {
     boss5_gryphon_render_node_index = 0;
     boss5_gryphon_bone_capture_index = 0;
@@ -3637,6 +3666,7 @@ void TBoss5Gryphon::render_nodes_with_flag() {
 }
 
 extern "C" {
+
 // Strikes a lightning wing from the left or right horn at a player in its arc, else at the ground beside the boss.
 void TBoss5Gryphon::fire_horn_lightning(s32 left, s32 client_id) {
     Vec pos;
@@ -3678,6 +3708,7 @@ void TBoss5Gryphon::fire_horn_lightning(s32 left, s32 client_id) {
     TBoss5GryphonLightningWing::spawn(this, &pos, &mid, &out, 0x14, 0x11);
 }
 }
+
 s32 TBoss5Gryphon::get_player_pos_in_arc(s32 left, s32 client_id, Vec *org, Vec *out) {
     TObjPlayer *p;
     f32 dx;

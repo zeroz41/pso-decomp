@@ -116,9 +116,6 @@ s32 bm5_wolf_render_joint_y_rotation;
 #include "pso/audio/SoundRequests.h"
 #include "fused.h"
 
-#pragma defer_codegen on
-#pragma push
-
 extern "C" {
 Vec bm5_wolf_zero_vector;  // zeroed by the resource loader, never read
 }
@@ -257,6 +254,7 @@ TObjEneBm5Wolf *TObjEneBm5Wolf::find_pack_leader(s32 id) {
 }
 #pragma push
 #pragma bool off
+
 TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
     s32 n;
     m_name = bm5_wolf_class_name;
@@ -327,6 +325,7 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     dispatch_action(mode, 4);
 }
 #pragma pop
+
 TObjEneBm5Wolf::~TObjEneBm5Wolf() {
     if (attack_collider != NULL) {
         free_collision_body_parts(attack_collider);
@@ -506,7 +505,7 @@ void TObjEneBm5Wolf::calc_rotated_vector(s32 angle, Vec *out, s32 *heading) {
     out->x = (f32) __fmadds(s, destination_direction.z, c * destination_direction.x);
     *heading = (s32) (RADIANS_TO_ANGLE * atan2_float(out->x, out->z));
 }
-#pragma pop
+
 void TObjEneBm5Wolf::set_state_by_timer() {
     if (this->random_ratio() < 0.5f) {
         this->transition_enemy_state(8);
@@ -584,6 +583,7 @@ void TObjEneBm5Wolf::spawn_recoil_dust(Vec *dir) {
 void TObjEneBm5Wolf::play_footsteps() {
     if (this->is_passing_frame(7.0f) || this->is_passing_frame(24.0f)) {
         play_sound_effect(this->remap_sound_for_area(0x3C618), &this->position, 0, 0);
+
         play_effect_if_v2(-0x1000);
     }
 }
@@ -600,6 +600,7 @@ f32 TObjEneBm5Wolf::calc_death_slide_speed(f32 speed) {
 }
 
 int TObjEneBm5Wolf::get_flag_bit0() { return this->entity_id & 0x1; }
+
 s32 TObjEneBm5Wolf::calc_lunge_aim() {
     f32 dir_x;
     f32 dir_z;
@@ -628,6 +629,7 @@ s32 TObjEneBm5Wolf::calc_lunge_aim() {
     this->destination_distance = 30.0f;
     return this->rotation.y;
 }
+
 void TObjEneBm5Wolf::schedule_pack_reaction(s32 delay, u16 attacker_id) {
     this->reaction_delay = delay;
     this->reaction_attacker_id = attacker_id;
@@ -742,6 +744,7 @@ void TObjEneBm5Wolf::anchor_state(s32 event) {
         break;
     }
 }
+
 void TObjEneBm5Wolf::appearing_state(s32 event) {
     Vec *home = &this->work_point;
     f32 t;
@@ -802,6 +805,7 @@ void TObjEneBm5Wolf::appearing_state(s32 event) {
         break;
     }
 }
+
 void TObjEneBm5Wolf::sleeping_state(s32 event) {
   TObjEneBm5Wolf *entity;
   switch (event)
@@ -961,6 +965,7 @@ void TObjEneBm5Wolf::howling_state(s32 event) {
 
 void TObjEneBm5Wolf::empty_state(s32 event) {}
 #pragma fp_contract on
+
 void TObjEneBm5Wolf::roaming_state(int event) {
     f32 dz;
     f32 walk_speed;
@@ -1060,6 +1065,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
     }
 }
 #pragma fp_contract reset
+
 void TObjEneBm5Wolf::chasing_state(s32 event) {
     f32 slowed_speed;
     f32 speed;
@@ -1181,6 +1187,7 @@ void TObjEneBm5Wolf::flanking_state(s32 event) {
         break;
     }
 }
+
 void TObjEneBm5Wolf::circling_state(s32 event) {
     Vec *b;
     Vec *a;
@@ -1518,6 +1525,7 @@ void TObjEneBm5Wolf::returning_state(s32 event) {
         break;
     }
 }
+
 void TObjEneBm5Wolf::repositioning_state(s32 event) {
     switch (event) {
     case 4:
@@ -1876,6 +1884,7 @@ void TObjEneBm5Wolf::update_state() {
 #pragma push
 #pragma opt_common_subs off
 #pragma pool_data off
+
 void TObjEneBm5Wolf::render_debug() {
     f32 frame;
     s32 idx;
