@@ -491,8 +491,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # vtables come out TCameraConversation, TCameraPan then TCameraFixed (the text order of their
     # dtors): written last to first, deferred.
     "pso/camera/TCameraConversation.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # The TBoss8DragonEffBullet constructor reaches each of its three .rodata particle tables with its own lis/addi: -pool off.
-    "pso/boss/goldragon/TBoss8DragonEffBullet.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # run_task and get_target_position reach each .rodata object with its own lis/addi: -pool off.
     "pso/camera/TCameraDebugView.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # setup_photon_blast_camera reaches its four .rodata camera offsets with a lis/addi each: -pool off.
@@ -583,9 +581,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # TAdMultiPlyChrSelectGC (0x802DBCC4-0x802E0064): deferred, written last to first, since the
     # functions' slot descriptors 0x80472848-0x804728A8 run in the reverse of their functions' order.
     "pso/ui/frontend/TAdMultiPlyChrSelectGC.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # -inline off: the TPlyItem part sits in a defer_codegen region (written backwards),
-    # the TItemList part after it is forward.
-    "pso/player/TPlyItem.cpp": {"cflags": _switch(cflags_pso, "-inline off")},
     "pso/enemy/sinowzoa/TObjEneMe3SinowZoa.cpp": {"cflags": _switch(cflags_pso, "-inline on,deferred")},
     "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-opt nopropagation", "-pool off")},
     # Its three vtables sit in .data as TBoss2TargetMine, TBoss2FloorMine, TBoss2Mine: key-function text order, so deferred with the source written backwards.
@@ -1012,38 +1007,18 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # The TBinModel ctor (0x8002058C) inlines its list helpers and
     # every literal gets its own lis/addi (no pool base).
     "pso/system/BmlResource.cpp": {"cflags": _switch(cflags_pso, "-inline on", "-pool off")},
-    # The key subclasses address each of their texture names on its own
+    # TOKeyAncient01 addresses each of its texture names on its own
     # (no shared .rodata base): built -pool off.
     "pso/object/key/TOKeyAncient01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/key/TOKeyAncient02.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/key/TOKeyAncient03.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/key/TOKeyCave01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/key/TOKeyCol.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/key/TOKeyMachine01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/key/TOKeyJungleMain.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TObjFish::run_task reaches its .rodata frame tables, the int->float magic and 10430.38 with a lis/addi each
     # (no shared .rodata base): built -pool off.
     "pso/object/ambient/TObjFish.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # The sensor base: its vtable comes before its jump tables.
     "pso/object/switch/TOSensor.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     "pso/object/switch/TOSwitchItem.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
-    # TOSwitchAttackSub.cpp reaches its
-    # .rodata tables with their own lis/addi: -pool off.
     # TObjRoomId.cpp reaches each .rodata object with its own lis/addi: -pool off.
-    # TBoss6Thanks.cpp reaches each
-    # .rodata object with its own lis/addi: -pool off. It also holds any_player_has_listed_equipment:
-    # the table it reads (listed_equipment_table) sits in this TU's .rodata.
-    "pso/boss/olgaflow/TBoss6Thanks.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TAdLoadQuestCellGC.cpp's draw
-    # helpers reach each .rodata table with their own lis/addi: -pool off.
-    "pso/ui/frontend/TAdLoadQuestCellGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TAdMultiConfirmGC.cpp's camera
-    # helpers reach each .rodata object with their own lis/addi: -pool off.
-    "pso/ui/frontend/TAdMultiConfirmGC.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/object/TObjRoomId.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/switch/TOSwitchAttackSub.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/object/switch/TOSensorAncient01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    "pso/object/switch/TOSensorGeneral01.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # The character creation camera: deferred with nothing inlined.
     "pso/camera/CreationCamera.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred")},
     # Its vtable sits after TFogCtrl_EOR's: deferred generation of the last-to-first source. Inlining stays
@@ -1060,8 +1035,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     # its last function back. Its titles and window sizes are addressed one
     # by one (no shared .rodata base).
     "pso/quest/TQuestListVM.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-pool off")},
-    # load_battle_param_entry reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/network/TLobbyAutoReply.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     "pso/enemy/BattleParamTables.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TItemData.cpp reaches each .rodata object with its own lis/addi: -pool off.
     "pso/item/TItemData.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
@@ -1072,8 +1045,6 @@ GAME_EXCEPTIONS: Dict[str, Dict[str, Any]] = {
     "pso/object/collision/TObjFogCollision.cpp": {"cflags": _switch(cflags_pso, "-inline off,deferred", "-pool off")},
     # TLobby_801F3A24.cpp reaches each .rodata object with its own lis/addi: -pool off.
     "pso/quest/QuestFloorDesignation.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
-    # TWindowChatSymbol.cpp reaches each .rodata object with its own lis/addi: -pool off.
-    "pso/ui/chat/TWindowChatSymbol.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # TSymbolChatMenu.cpp's ctor reaches each .rodata point with its own lis/addi: -pool off.
     "pso/ui/chat/TSymbolChatMenu.cpp": {"cflags": _switch(cflags_pso, "-pool off")},
     # vtables come out TBoss5GryphonColli then TBoss5GryphonColli_C (text order of their dtors): written last to first, deferred.
@@ -1157,7 +1128,6 @@ MIDDLEWARE: List[Tuple[str, int, str, List[str], Dict[str, Dict[str, Any]]]] = [
         # -sdata 4: its last .bss object (0x8058D520) is 8 bytes.
         "gjSystem.c": {"cflags": _switch(cflags_ginja, "-sdata 4")},
         # Saves registers through _savegpr_N everywhere (no stmw in the unit).
-        "ProjectedStripDraw.c": {"cflags": _switch(cflags_ginja, "-use_lmw_stmw off")},
         "ChunkModelDraw.c": {"cflags": _switch(cflags_ginja, "-use_lmw_stmw off")},
     }),
     # ACCESS's kana-kanji conversion ("ASK Copyright (C) ACCESS CO.,LTD.", "ASKDIC:ARAM DMA Timeout!!"), built with
