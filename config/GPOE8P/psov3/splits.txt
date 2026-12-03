@@ -1628,13 +1628,10 @@ pso/enemy/panarms/TObjEnePanBARA.cpp:
 	.sdata2     start:0x805DA520 end:0x805DA5A0
 
 pso/system/ModelNodePositionCapture.cpp:
-	.text       start:0x800E2FFC end:0x800E31C4
-	.bss        start:0x80500FB0 end:0x80500FC0
-
-pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp:
-	.text       start:0x800E31C4 end:0x800E3970
+	.text       start:0x800E2FFC end:0x800E3970
 	.rodata     start:0x8043CDD8 end:0x8043CE00
 	.data       start:0x80495A80 end:0x80495BE0
+	.bss        start:0x80500FB0 end:0x80500FC0
 	.sdata      start:0x805D2AC0 end:0x805D2AC8
 	.sdata2     start:0x805DA5A0 end:0x805DA5B8
 
@@ -4520,17 +4517,13 @@ pso/player/TBattleMusicGainTask.cpp:
 	.sdata2     start:0x805DC2E0 end:0x805DC2E8
 
 pso/player/TPlayerBattleCtrl.cpp:
-	.text       start:0x801C25B4 end:0x801C4F80
+	.text       start:0x801C25B4 end:0x801C50A8
 	.rodata     start:0x80446F80 end:0x80447020
 	.data       start:0x804C3E78 end:0x804C3F44
 	.bss        start:0x80511C80 end:0x80511DD8
 	.sdata      start:0x805D3538 end:0x805D3558
 	.sbss       start:0x805D5D98 end:0x805D5DCC
-	.sdata2     start:0x805DC2E8 end:0x805DC300
-
-pso/network/BattleModeDataCmd.cpp:
-	.text       start:0x801C4F80 end:0x801C50A8
-	.sdata2     start:0x805DC300 end:0x805DC304
+	.sdata2     start:0x805DC2E8 end:0x805DC304
 
 pso/player/TBattleProximitySound.cpp:
 	.text       start:0x801C50A8 end:0x801C53D4
@@ -4637,10 +4630,7 @@ pso/player/TechniqueLevelLearn.cpp:
 	.text       start:0x801D98F8 end:0x801D9908
 
 pso/player/TObjPlayerTechniqueLevels.cpp:
-	.text       start:0x801D9908 end:0x801D9B18
-
-pso/player/PlayerTechniqueState.cpp:
-	.text       start:0x801D9B18 end:0x801D9E50
+	.text       start:0x801D9908 end:0x801D9E50
 	.sdata2     start:0x805DC408 end:0x805DC410
 
 pso/network/TProtocol.cpp:
@@ -4653,15 +4643,11 @@ pso/network/TProtocol.cpp:
 	.sbss       start:0x805D5E18 end:0x805D5E30
 
 pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp:
-	.text       start:0x801E0C30 end:0x801E283C
-	.rodata     start:0x80449640 end:0x804496D0
+	.text       start:0x801E0C30 end:0x801E2D1C
+	.rodata     start:0x80449640 end:0x80449730
 	.bss        start:0x80511ED0 end:0x80511F70
 	.sbss       start:0x805D5E30 end:0x805D5E48
 	.sdata2     start:0x805DC410 end:0x805DC418
-
-pso/system/data/pso_date.cpp:
-	.text       start:0x801E283C end:0x801E2D1C
-	.rodata     start:0x804496D0 end:0x80449730
 
 pso/render/GinjaMotionDraw.cpp:
 	.text       start:0x801E2D1C end:0x801E2EFC
@@ -4683,14 +4669,11 @@ pso/network/TGameProtocol.cpp:
 	.sbss       start:0x805D5E48 end:0x805D5E58
 
 pso/render/psoLoadTexture.cpp:
-	.text       start:0x801E468C end:0x801E4CF0
+	.text       start:0x801E468C end:0x801E4E7C
 	.rodata     start:0x80449798 end:0x80449850
+	.data       start:0x804C57E0 end:0x804C57F0
 	.sbss       start:0x805D5E58 end:0x805D5E5C
 	.sdata2     start:0x805DC448 end:0x805DC44C
-
-pso/render/TTextureWave.cpp:
-	.text       start:0x801E4CF0 end:0x801E4E7C
-	.data       start:0x804C57E0 end:0x804C57F0
 
 pso/effect/sprite/TQuadSprite.cpp:
 	.text       start:0x801E4E7C end:0x801E4FEC
@@ -7073,10 +7056,7 @@ pso/render/MericarolTexture.cpp:
 	.sbss       start:0x805D6880 end:0x805D6884
 
 pso/network/TradeItemList.cpp:
-	.text       start:0x802D1D48 end:0x802D23A4
-
-pso/network/TradeSession.cpp:
-	.text       start:0x802D23A4 end:0x802D3970
+	.text       start:0x802D1D48 end:0x802D3970
 	.data       start:0x804E1920 end:0x804E1A60
 	.bss        start:0x80540BD0 end:0x80540FB0
 	.sbss       start:0x805D6888 end:0x805D68A0

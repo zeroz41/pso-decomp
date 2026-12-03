@@ -405,7 +405,7 @@ pso/enemy/morfos/TObjEneMorfos.cpp
 pso/enemy/morfos/TObjEneMorfosArm.cpp
 pso/enemy/morfos/TObjEneMorfosGroundShot.cpp
 pso/enemy/nanodrago/TObjEneNanoDrago.cpp
-pso/enemy/panarms/TObjEnePanarmsAtkColli.cpp
+pso/system/ModelNodePositionCapture.cpp
 pso/enemy/panarms/TObjEnePanarms.cpp
 pso/enemy/flower/FlowerRe2Data.cpp
 pso/enemy/flower/TObjEneRe2Flower.cpp
@@ -714,7 +714,6 @@ pso/network/LobbyIdleState.cpp
 pso/system/scene/OfflineGameScene.cpp
 pso/system/scene/OnlineLobbyScene.cpp
 pso/player/TPlayerBattleCtrl.cpp
-pso/network/BattleModeDataCmd.cpp
 pso/player/PlayerMotionKey.cpp
 pso/player/PlayerBattleScore.cpp
 pso/network/LobbyRuleSettings.cpp
@@ -1154,7 +1153,7 @@ pso/quest/TQuestListOffline.cpp
 pso/effect/enemy/TeneFakeTecThunderEff.cpp
 pso/item/item_pmt.cpp
 pso/system/data/pso_const_ids4.cpp
-pso/system/data/pso_date.cpp
+pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp
 mdm.c
 NetDhcp.c
 NetworkInfoCodec.cpp
@@ -1257,7 +1256,6 @@ pso/object/door/TObjDoor.cpp
 pso/object/TObjEZBoneRotBase.cpp
 pso/object/ambient/TObjEnvSoundGlobal.cpp
 pso/object/collision/TObjEvtCollision.cpp
-pso/system/ModelNodePositionCapture.cpp
 pso/object/collision/TObjFogCollision.cpp
 pso/object/ambient/TObjGrass.cpp
 pso/enemy/gyaranzo/TObjEneGyaranzo.cpp
@@ -1355,7 +1353,6 @@ pso/player/TObjEndingPlayer.cpp
 pso/player/PlayerClassParams.cpp
 pso/player/PlayerTechniqueStateLevels.cpp
 pso/player/TObjPlayerTechniqueLevels.cpp
-pso/player/PlayerTechniqueState.cpp
 pso/render/GinjaMotionDraw.cpp
 pso/player/PrsTextureLoad.cpp
 pso/render/GinjaRenderTarget.cpp
@@ -1386,7 +1383,6 @@ pso/player/TPlyItem.cpp
 pso/render/MaterialShadeFade.cpp
 pso/weapon/TItemWeaponPanzerFaust.cpp
 pso/weapon/TItemWeaponInfernoBazooka.cpp
-pso/network/TradeSession.cpp
 pso/network/protocol/subcommand_validation_actions.cpp
 pso/network/protocol/subcommand_validation_movement.cpp
 pso/network/protocol/subcommand_validation_photon_blast.cpp
@@ -1478,7 +1474,6 @@ pso/ui/frontend/TAdMultiSaveGC.cpp
 pso/ui/frontend/TAdMultiSelGameModeGC.cpp
 pso/ui/frontend/TAdPlayerLoadGC.cpp
 pso/ui/frontend/CardLoadSequenceState.cpp
-pso/ui/frontend/TAdPlayerLoadGC_MemCard.cpp
 McFsGcRequests.cpp
 pso/ui/frontend/TAdPlyPltAnimCtrlGC.cpp
 pso/ui/frontend/TAdPlyPltAnimGC.cpp
@@ -1493,7 +1488,6 @@ pso/ui/frontend/TAdSelectTxtGC.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC_GlobalState.cpp
 pso/player/TBattleProximitySound.cpp
-pso/render/TTextureWave.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.cpp
 pso/ui/frontend/TAdSinglePlyChrSelectGC_Accessors.cpp
 pso/ui/city/BankItemRecord.cpp
