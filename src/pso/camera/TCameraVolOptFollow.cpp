@@ -26,8 +26,6 @@ void TCameraController::set_target(TObjPlayer *object) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TCameraVolOptFollow::update_target_follow() {
     Vec dir;
     Vec *focus = TBoss3Volopt::get_camera_focus();
@@ -50,8 +48,8 @@ void TCameraVolOptFollow::update_target_follow() {
             if (target.y >= 50.0f) {
                 target.y = 60.0f;
             }
-            position.x = 45.42f * dir.x + actor->position.x;
-            position.z = 45.42f * dir.z + actor->position.z;
+            position.x = __fmadds(45.42f, dir.x, actor->position.x);
+            position.z = __fmadds(45.42f, dir.z, actor->position.z);
             position.y = 15.0f + actor->position.y;
             if (distance < 100.0f) {
                 follow_state = 1;
@@ -78,7 +76,6 @@ void TCameraVolOptFollow::update_target_follow() {
         }
     }
 }
-#pragma pop
 
 void TCameraVolOptFollow::update_follow_settings() {
     Vec to_target;

@@ -475,8 +475,6 @@ int TQuestListOnline::get_selected_quest_id() {
     return -1;
 }
 
-#pragma push
-#pragma fp_contract on
 const char *TQuestListOnline::get_selected_entry() {
     TQuestListOnline *list = quest_list_online_instance;
     if (list != NULL) {
@@ -487,7 +485,6 @@ const char *TQuestListOnline::get_selected_entry() {
     }
     return NULL;
 }
-#pragma pop
 
 s32 TQuestListOnline::get_list_state() {
     if ((void *) quest_list_online_instance == NULL) {

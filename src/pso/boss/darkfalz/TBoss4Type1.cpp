@@ -63,6 +63,7 @@
 #include "AngleUnits.h"
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
@@ -199,8 +200,8 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
     out++;
     for (ang = 0, j = 0; j < 8; j++, ang += ANGLE_DEGREES(45))
     {
-      out->x = players[k]->position.x + ring * sin_table_lookup(ang);
-      out->z = players[k]->position.z + ring * cos_table_lookup(ang);
+      out->x = __fmadds(ring, sin_table_lookup(ang), players[k]->position.x);
+      out->z = __fmadds(ring, cos_table_lookup(ang), players[k]->position.z);
       out++;
       total++;
     }
@@ -210,8 +211,8 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
   tries = 0;
   while ((tries < 256) && (total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array)))
   {
-    w.x = 460.0f * (((1.0f / 32768.0f) * ((f32) rand())) - 0.5f);
-    w.z = 460.0f * (((1.0f / 32768.0f) * ((f32) rand())) - 0.5f);
+    w.x = 460.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f);
+    w.z = 460.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f);
     w.y = 0.0f;
     if (((w.x * w.x) + (w.z * w.z)) >= 52900.0f)
     {
@@ -679,8 +680,8 @@ void TBoss4Type1::update_collision_bodies() {
         s = sin_table_lookup(-rotation.y);
         c = cos_table_lookup(-rotation.y);
         Vec t = v;
-        v.x = c * t.x + s * t.z;
-        v.z = -s * t.x + c * t.z;
+        v.x = __fmadds(c, t.x, s * t.z);
+        v.z = __fmadds(-s, t.x, c * t.z);
         VecCopy(&body->offset, &v);
     }
 }
@@ -738,9 +739,9 @@ void TBoss4Type1::calc_scale_slot_indices(s32 *next_slot, s32 *next_turn) {
 }
 
 void TBoss4Type1::calc_target_position() {
-    grid_target.x = 29.375f * (0.5f + (f32)grid_x) - 235.0f;
+    grid_target.x = __fmsubs(29.375f, 0.5f + (f32)grid_x, 235.0f);
     grid_target.y = 0.0f;
-    grid_target.z = 29.375f * (0.5f + (f32)grid_z) - 235.0f;
+    grid_target.z = __fmsubs(29.375f, 0.5f + (f32)grid_z, 235.0f);
 }
 
 void TBoss4Type1::set_map_position(Vec *pos) {
@@ -898,6 +899,7 @@ void TBoss4Type1::update_effect_positions() {
     play_persistent_sound(0x4003BC0E, this, &position, 64, 2);
 }
 
+#pragma fp_contract on
 void TBoss4Type1::update_follow_camera_offsets() {
     TBoss4Type1XZ pts[7];
     Vec in;
@@ -947,15 +949,16 @@ void TBoss4Type1::update_follow_camera_offsets() {
         }
         t = best / 40.42f;
         if (t > 0.0f) {
-            a.y = -6.869999f * t + 19.8f;
+            a.y = FUSED_MUL_ADD(-6.869999f, t, 19.8f);
             a.z = -5.0f;
             b.y = 12.93f;
-            b.z = -40.42f * t + 55.42f;
+            b.z = FUSED_MUL_ADD(-40.42f, t, 55.42f);
         }
         cn = TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no());
         request_follow_camera_offsets(&a, &b, cn);
     }
 }
+#pragma fp_contract reset
 
 void TBoss4Type1::init_appear_state() { state_timer = 75; }
 

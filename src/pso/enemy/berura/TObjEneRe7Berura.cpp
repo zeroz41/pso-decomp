@@ -403,8 +403,6 @@ void TObjEneRe7Berura::update_body_colliders() {
 }
 
 void TObjEneRe7Berura::apply_parameters() {  }
-#pragma push
-#pragma fp_contract on
 s32 TObjEneRe7Berura::acquire_target_in_view() {
     Vec v;
     s32 n;
@@ -430,7 +428,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
             v.y = 0.0f;
             d = normalize_vector_xz((&v));
             if (d < 400.0f && d > best &&
-                s * v.x + c * v.z > limit &&
+                __fmadds(s, v.x, c * v.z) > limit &&
                 csnLookAt(&body_center, &p->body_center) == 0) {
                 id = p->get_entity_id();
                 best = d;
@@ -443,7 +441,6 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
     }
     return 0;
 }
-#pragma pop
 s32 TObjEneRe7Berura::is_arm_ready() {
     return !(arm_flags[current_arm] & 2);
 }

@@ -4646,8 +4646,6 @@ void qst_op_at_coords_call(u8 regs) {
     create_quest_col(&set, &qst_registers[first].i);
 }
 
-#pragma push
-#pragma fp_contract on
 void qst_op_gettime(u8 reg) {
     DateStamp date;
     int seconds;
@@ -4655,7 +4653,6 @@ void qst_op_gettime(u8 reg) {
     DateToSeconds(&date, &seconds);
     qst_registers[reg].i = seconds;
 }
-#pragma pop
 
 void qst_op_unhide_ene(s32 regs) {
     s32 v0 = qst_registers[(u8)regs++].i;
@@ -5557,13 +5554,10 @@ void qst_op_jmp_on(s32 label, u8 count, u8 *regs) {
     qst_pc = qst_function_table[(u16)label];
 }
 
-#pragma push
-#pragma fp_contract on
 void qst_op_call(u16 label) {
     qst_call_stack_push(qst_pc);
     qst_pc = qst_function_table[label];
 }
-#pragma pop
 
 void qst_op_modi(s32 dst, u32 value) {
     qst_registers[(u8)dst].i %= value;
@@ -6121,8 +6115,6 @@ void clear_lobby_count(void) { lobby_count_value = 0; }
 
 Vec *copy_position(Vec *dst, const Vec *src) { return VecCopy(dst, src); }
 
-#pragma push
-#pragma fp_contract on
 void BattleMovementParams::bswap() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(words.integers); i++) {
@@ -6130,7 +6122,6 @@ void BattleMovementParams::bswap() {
         bswap_32(&words.integers[i]);
     }
 }
-#pragma pop
 
 void PlayerTechniqueState::disable_techniques() { flags.set(2); }
 

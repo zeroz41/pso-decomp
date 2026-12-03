@@ -127,8 +127,6 @@ TObjCGrass::~TObjCGrass() {
     if (fragments != NULL) { delete[] fragments; }
 }
 
-#pragma push
-#pragma fp_contract on
 TObjCGrass::TObjCGrass(Vec origin, s32 count, s32 lifetime) : TObjMotion(tl_06) {
     CsnHit *hit;
     m_name = c_grass_name;
@@ -159,7 +157,7 @@ TObjCGrass::TObjCGrass(Vec origin, s32 count, s32 lifetime) : TObjMotion(tl_06) 
         VecCopy(&fragments[i].position, &position);
         v.x = 0.0f;
         v.y = (1.0f / 32768.0f) * (f32)rand();
-        v.z = (1.0f / 32768.0f) * (f32)rand() + 1.0f;
+        v.z = __fmadds(1.0f / 32768.0f, (f32)rand(), 1.0f);
         a = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
         fragments[i].yaw = a;
         push_matrix_from(identity_matrix);
@@ -171,5 +169,4 @@ TObjCGrass::TObjCGrass(Vec origin, s32 count, s32 lifetime) : TObjMotion(tl_06) 
     }
     remaining_frames = lifetime;
 }
-#pragma pop
 

@@ -15,6 +15,7 @@ __declspec(section ".data") NJS_TEXLIST multi_confirm_texture_descriptor = { mul
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
 #include "ArrayCount.h"
+#include "fused.h"
 NJS_TEXLIST *multi_confirm_texture_list;
 
 const char *TAdMultiOkGC::name = "TAdMultiOkGC";
@@ -29,9 +30,7 @@ void free_multi_confirm_textures(void) {
     }
 }
 
-#pragma push
 #pragma fp_contract on
-
 TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(parent) {
     TAdMultiOkRow rows[11] = { 136.0f, 332.0f, 304.0f, 85.0f, 332.0f, 203.0f, 60.0f, 332.0f, 152.0f };
     u32 colors[12] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF };
@@ -60,7 +59,7 @@ TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(pa
     }
     for (i = 0; i < m_count; i++) {
         f32 y = rows[m_count - 2].y;
-        f32 x = rows[m_count - 2].x + (f32)i * rows[m_count - 2].step;
+        f32 x = FUSED_ADD_MUL(rows[m_count - 2].x, (f32)i, rows[m_count - 2].step);
         u32 a = ((colors[m_players[i]] >> 24) / 5) << 24;
         m_entries[i].flags = 0;
         m_entries[i].frame = -1;
@@ -83,7 +82,7 @@ TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(pa
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TAdMultiOkGC::~TAdMultiOkGC() {}
 
@@ -117,7 +116,6 @@ void TAdMultiOkGC::handle_player_buttons(int i) {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TAdMultiOkGC::update_entry_animation(int index) {
     s32 i;
@@ -131,25 +129,25 @@ void TAdMultiOkGC::update_entry_animation(int index) {
                 if (d > 10) {
                     m_entries[index].flags |= 4;
                 } else if (d >= 0) {
-                    f = 3.0f - 0.2f * (f32)d;
-                    m_entries[index].quads[i].x0 = -32.0f * f + m_entries[index].x;
-                    m_entries[index].quads[i].y0 = -16.0f * f + m_entries[index].y;
-                    m_entries[index].quads[i].x1 = 32.0f * f + m_entries[index].x;
-                    m_entries[index].quads[i].y1 = 16.0f * f + m_entries[index].y;
+                    f = FUSED_SUB_MUL(3.0f, 0.2f, (f32)d);
+                    m_entries[index].quads[i].x0 = __fmadds(-32.0f, f, m_entries[index].x);
+                    m_entries[index].quads[i].y0 = __fmadds(-16.0f, f, m_entries[index].y);
+                    m_entries[index].quads[i].x1 = __fmadds(32.0f, f, m_entries[index].x);
+                    m_entries[index].quads[i].y1 = __fmadds(16.0f, f, m_entries[index].y);
                 }
             } else if (d > 5) {
                 m_entries[index].flags &= ~2;
             } else if (d >= 0) {
-                f = 1.0f - 0.2f * (f32)d;
-                m_entries[index].quads[i].x0 = -32.0f * f + m_entries[index].x;
-                m_entries[index].quads[i].y0 = -16.0f * f + m_entries[index].y;
-                m_entries[index].quads[i].x1 = 32.0f * f + m_entries[index].x;
-                m_entries[index].quads[i].y1 = 16.0f * f + m_entries[index].y;
+                f = __fnmsubs(0.2f, (f32)d, 1.0f);
+                m_entries[index].quads[i].x0 = __fmadds(-32.0f, f, m_entries[index].x);
+                m_entries[index].quads[i].y0 = __fmadds(-16.0f, f, m_entries[index].y);
+                m_entries[index].quads[i].x1 = __fmadds(32.0f, f, m_entries[index].x);
+                m_entries[index].quads[i].y1 = __fmadds(16.0f, f, m_entries[index].y);
             }
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TAdMultiOkGC::render() {
     s32 i;
@@ -162,7 +160,6 @@ void TAdMultiOkGC::render() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TAdMultiOkGC::draw_entry(int index) {
     s32 i;
@@ -174,14 +171,14 @@ void TAdMultiOkGC::draw_entry(int index) {
         for (i = 0; i < ARRAY_COUNT(m_entries[0].colors); i++) {
             set_draw_texture_and_color(0, m_entries[index].colors[i]);
             if (m_entries[index].frame - (i - 1) >= 0) {
-                f32 depth = 0.001f * (f32)i + 0.01f;
+                f32 depth = FUSED_MUL_ADD(0.001f, (f32)i, 0.01f);
                 draw_textured_quad_at_depth(&m_entries[index].quads[i].x0, depth + base);
             }
         }
         end_screen_draw();
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 s32 TAdMultiOkGC::are_all_entries_finished() {
     s32 i;

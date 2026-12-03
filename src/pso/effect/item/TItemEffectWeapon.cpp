@@ -43,8 +43,6 @@ void TItemEffectWeapon::run_task() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TItemEffectWeapon::push_trail_interpolated(const f32 *first, const f32 *second) {
     if (vertices != NULL && first != NULL && second != NULL) {
         if (vertex_count != 0) {
@@ -67,29 +65,28 @@ void TItemEffectWeapon::push_trail_interpolated(const f32 *first, const f32 *sec
             f32 length = xyz_distance((Vec *)first, (Vec *)second);
             s32 i;
             for (i = 1; i < 2; i++) {
-                base[0] = base_dx * i + base_x;
-                base[1] = base_dy * i + base_y;
-                base[2] = base_dz * i + base_z;
-                tip[0] = tip_dx * i + tip_x;
-                tip[1] = tip_dy * i + tip_y;
-                tip[2] = tip_dz * i + tip_z;
+                base[0] = __fmadds(base_dx, i, base_x);
+                base[1] = __fmadds(base_dy, i, base_y);
+                base[2] = __fmadds(base_dz, i, base_z);
+                tip[0] = __fmadds(tip_dx, i, tip_x);
+                tip[1] = __fmadds(tip_dy, i, tip_y);
+                tip[2] = __fmadds(tip_dz, i, tip_z);
                 dir[0] = tip[0] - base[0];
                 dir[1] = tip[1] - base[1];
                 dir[2] = tip[2] - base[2];
                 normalize_vector((Vec *)dir);
-                base[0] = 0.01f * dir[0] + base[0];
-                base[1] = 0.01f * dir[1] + base[1];
-                base[2] = 0.01f * dir[2] + base[2];
-                tip[0] = dir[0] * length + base[0];
-                tip[1] = dir[1] * length + base[1];
-                tip[2] = dir[2] * length + base[2];
+                base[0] = __fmadds(0.01f, dir[0], base[0]);
+                base[1] = __fmadds(0.01f, dir[1], base[1]);
+                base[2] = __fmadds(0.01f, dir[2], base[2]);
+                tip[0] = __fmadds(dir[0], length, base[0]);
+                tip[1] = __fmadds(dir[1], length, base[1]);
+                tip[2] = __fmadds(dir[2], length, base[2]);
                 push_trail_entry(base, tip);
             }
         }
         push_trail_entry(first, second);
     }
 }
-#pragma pop
 
 void TItemEffectWeapon::push_trail_entry(const f32* first, const f32* second) {
     if (vertices != NULL && first != NULL && second != NULL) {

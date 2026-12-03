@@ -47,6 +47,7 @@
 #include "pso/ui/window/TWindowMenuInfomation.h"
 #include "pso/ui/window/LabelValueRow.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
+#include "fused.h"
 
 const char *TWindowMenuIconLine::class_name = "TWindowMenuIconLine";
 
@@ -365,7 +366,6 @@ void set_menu_icon_line_flags(s32 flags) {
     list_window_descriptor.flags = flags;
 }
 
-#pragma fp_contract on
 void TWindowMenuIconLine::draw_item_list_capacity(WindowDrawContext *context, s32 current_items, s32 capacity) {
   u8 advance;
   NJS_POINT2 pt;
@@ -381,7 +381,7 @@ void TWindowMenuIconLine::draw_item_list_capacity(WindowDrawContext *context, s3
     text_builder_append_int(current_items);
     pt.x -= (f32) calc_text_width(get_shared_text_buffer());
     advance = get_font_char_advance(map_char_to_font_code(0x2F));
-    pt.x -= 0.5f * advance;
+    pt.x = __fnmsubs(0.5f, advance, pt.x);
     text_builder_append("/");
     text_builder_append_int(capacity);
     draw_window_text((f32 *)&pt, get_shared_text_buffer(), -1, 0, 100000.0f);
@@ -518,7 +518,6 @@ void TWindowMenuIconLine::shrink_to_selected_entry() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TWindowMenuIconLine::center_list_selection() {
     f32 target;
@@ -526,11 +525,11 @@ void TWindowMenuIconLine::center_list_selection() {
     if ((this->scroll_bar != 0U) && (this->tween_ticks == 0U)) {
         f32 t = (this->frame_size[1] - 16.0f) - 10.0f;
         target = 9.0f + (f32) (this->cursor * 20);
-        target -= 0.5f * t;
+        FUSED_SUB_FROM(target, 0.5f, t);
         scroll_offset[1] += target - scroll_offset[1];
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TWindowMenuIconLine::clamp_item_list_scroll() {
     NJS_POINT2 range;
@@ -565,10 +564,11 @@ void TWindowMenuIconLine::update_scroll_offset() {
   }
   else
   {
-    target_y += 0.5f * ((this->target_size[1]) - (this->frame_size[1]));
+    FUSED_ADD_TO(target_y, 0.5f, (this->target_size[1]) - (this->frame_size[1]));
     this->scroll_offset[1] += (target_y - (this->scroll_offset[1])) / ((f32) n);
   }
 }
+#pragma fp_contract reset
 
 void TWindowMenuIconLine::draw_selected_list_entry(WindowDrawContext *context) {
     TWindowLayoutRect *entry;

@@ -109,8 +109,6 @@ extern const f32 fish_frame_count_table[5][3] = { { 30.0f, 30.0f, 30.0f }, { 5.0
 extern const char fish_class_name_string[] = "TObjFish";
 #pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TObjFish::render() {
     TObjFishEntry *f;
     s32 n;
@@ -149,7 +147,7 @@ void TObjFish::render() {
                 t.x = f->target.x - f->pos.x;
                 t.y = f->target.y - f->pos.y;
                 t.z = f->target.z - f->pos.z;
-                if (f->seen == 0 || e.x * e.x + e.y * e.y + e.z * e.z < t.x * t.x + t.y * t.y + t.z * t.z) {
+                if (f->seen == 0 || __fmadds(e.z, e.z, __fmadds(e.x, e.x, e.y * e.y)) < __fmadds(t.z, t.z, __fmadds(t.x, t.x, t.y * t.y))) {
                     f->seen = 1;
                     f->target.x = d.x;
                     f->target.y = d.y;
@@ -246,7 +244,7 @@ void TObjFish::run_task() {
             ex = f->target.x - f->pos.x;
             ey = f->target.y - f->pos.y;
             ez = f->target.z - f->pos.z;
-            if (ex * ex + ey * ey + ez * ez < 10000.0f) {
+            if (__fmadds(ez, ez, __fmadds(ex, ex, ey * ey)) < 10000.0f) {
                 f->mode = 0;
             } else if (k & 7) {
                 k >>= 3;
@@ -265,7 +263,7 @@ void TObjFish::run_task() {
                 dx = (pl->position.x - position.x) - f->pos.x;
                 dy = (pl->position.y - position.y) - f->pos.y;
                 dz = (pl->position.z - position.z) - f->pos.z;
-                d = dx * dx + dy * dy + dz * dz;
+                d = __fmadds(dz, dz, __fmadds(dx, dx, dy * dy));
                 if (best > d) {
                     best = d;
                 }
@@ -286,22 +284,22 @@ void TObjFish::run_task() {
                 f32 c = f->velocity.z * f->velocity.z;
                 if (c + (a + b) <= 0.0009f) {
                     f->timer = 200.0f * ((1.0f / 32768.0f) * (f32)rand());
-                    f->velocity.x += 0.9f * (2.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f));
-                    f->velocity.y += 0.9f * (2.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f));
-                    f->velocity.z += 0.9f * (2.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f));
+                    f->velocity.x = __fmadds(0.9f, 2.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), f->velocity.x);
+                    f->velocity.y = __fmadds(0.9f, 2.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), f->velocity.y);
+                    f->velocity.z = __fmadds(0.9f, 2.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), f->velocity.z);
                 } else {
                     dx = f->pos.x - f->target.x;
                     dy = f->pos.y - f->target.y;
                     dz = f->pos.z - f->target.z;
-                    if (dx * dx + dy * dy + dz * dz > 10000.0f) {
+                    if (__fmadds(dz, dz, __fmadds(dx, dx, dy * dy)) > 10000.0f) {
                         f->mode = 1;
                     }
                 }
             }
             if ((1.0f / 32768.0f) * (f32)rand() < 6.6666665f) {
-                f->velocity.x += 0.02f * (2.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f));
-                f->velocity.y += 0.02f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f);
-                f->velocity.z += 0.02f * (2.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f));
+                f->velocity.x = __fmadds(0.02f, 2.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), f->velocity.x);
+                f->velocity.y = __fmadds(0.02f, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), f->velocity.y);
+                f->velocity.z = __fmadds(0.02f, 2.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), f->velocity.z);
             }
         }
         if (fabs_float(f->velocity.z) > 0.0f && (k & 3) == 0) {
@@ -332,11 +330,8 @@ void TObjFish::run_task() {
     }
     frame_counter++;
 }
-#pragma pop
 
 
-#pragma push
-#pragma fp_contract on
 s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {
     TObjFishEntry *p;
     s32 i;
@@ -356,9 +351,9 @@ s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {
     }
     p = fish;
     for (i = 0; i < (s32)fish_count; i++) {
-        p->pos.x = 2.0f * (extent->x * ((1.0f / 32768.0f) * (f32) rand() - 0.5f));
-        p->pos.y = 2.0f * (extent->y * ((1.0f / 32768.0f) * (f32) rand() - 0.5f));
-        p->pos.z = 2.0f * (extent->z * ((1.0f / 32768.0f) * (f32) rand() - 0.5f));
+        p->pos.x = 2.0f * (extent->x * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
+        p->pos.y = 2.0f * (extent->y * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
+        p->pos.z = 2.0f * (extent->z * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
         p->velocity.x = 0.0f;
         p->velocity.y = 0.0f;
         p->velocity.z = 0.0f;
@@ -383,7 +378,6 @@ s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {
     }
     return 1;
 }
-#pragma pop
 
 
 const char *fish_class_name = fish_class_name_string;

@@ -345,8 +345,6 @@ void TObjEneSaver::run_hit_reaction() {
     actorFlags &= ~0x06240000;
 }
 
-#pragma push
-#pragma fp_contract on
 // Mode 7: guard (action 5, motion 6 "defence").
 void TObjEneSaver::state_defence() {
     advance_animation();
@@ -363,7 +361,7 @@ void TObjEneSaver::state_defence() {
             s32 atp;
             atp = last_attacker->get_actor_attack_params_atp_min();
             bonus = last_attacker->get_atp();
-            guard_hp -= 0.2f * (bonus + atp + last_attacker->get_atp_range() - dfp);
+            guard_hp = __fnmsubs(0.2f, bonus + atp + last_attacker->get_atp_range() - dfp, guard_hp);
             if (guard_hp <= 0) {
                 guard_hp = 0;
                 state_flags |= 8;
@@ -399,7 +397,6 @@ void TObjEneSaver::state_defence() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     actorFlags &= ~0x200000;
 }
-#pragma pop
 
 void TObjEneSaver::run_miss_reaction() {
     if (mode != 7) {

@@ -5,6 +5,7 @@
 #include "pso/effect/TDuelEffectString.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 #include "pso/math/CurvePathPoint.h"
+#include "fused.h"
 
 s32 compute_bezier_curve_point(CurvePathPoint *points, f32 scale, s32 count, s32 step, s32 closed, Vec *out, s32) {
     f32 sum;
@@ -34,8 +35,6 @@ s32 compute_bezier_curve_point(CurvePathPoint *points, f32 scale, s32 count, s32
     return TBoss8Dragon::eval_bezier_curve(points, count, closed, out, ratio);
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TBoss8Dragon::eval_bezier_curve(CurvePathPoint *pts, int count, int closed, Vec *out, f32 t) {
     s32 n;
     s32 i;
@@ -56,9 +55,9 @@ s32 TBoss8Dragon::eval_bezier_curve(CurvePathPoint *pts, int count, int closed, 
             a = pow(t, (f32)i);
             b = pow(u, (f32)(n - i));
             w = ((f32)k * a) * b;
-            out->x += w * pts[i].pos.x;
-            out->y += w * pts[i].pos.y;
-            out->z += w * pts[i].pos.z;
+            out->x = __fmadds(w, pts[i].pos.x, out->x);
+            out->y = __fmadds(w, pts[i].pos.y, out->y);
+            out->z = __fmadds(w, pts[i].pos.z, out->z);
         }
     } else {
         count = n + 1;
@@ -68,13 +67,13 @@ s32 TBoss8Dragon::eval_bezier_curve(CurvePathPoint *pts, int count, int closed, 
             b = pow(u, (f32)(count - i));
             w = ((f32)k * a) * b;
             if (i == n) {
-                out->x += w * pts[0].pos.x;
-                out->y += w * pts[0].pos.y;
-                out->z += w * pts[0].pos.z;
+                out->x = __fmadds(w, pts[0].pos.x, out->x);
+                out->y = __fmadds(w, pts[0].pos.y, out->y);
+                out->z = __fmadds(w, pts[0].pos.z, out->z);
             } else {
-                out->x += w * pts[i].pos.x;
-                out->y += w * pts[i].pos.y;
-                out->z += w * pts[i].pos.z;
+                out->x = __fmadds(w, pts[i].pos.x, out->x);
+                out->y = __fmadds(w, pts[i].pos.y, out->y);
+                out->z = __fmadds(w, pts[i].pos.z, out->z);
             }
         }
     }
@@ -83,9 +82,7 @@ s32 TBoss8Dragon::eval_bezier_curve(CurvePathPoint *pts, int count, int closed, 
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 s32 get_vector_from_path(CurvePathPoint *points, f32 scale, s32 count, s32 step, s32 closed, Vec *out) {
     Vec a;
@@ -117,7 +114,7 @@ s32 get_vector_from_path(CurvePathPoint *points, f32 scale, s32 count, s32 step,
         total = (s32)sum;
     }
     seg = (s32)pos / total;
-    pos -= seg * sum;
+    FUSED_SUB_FROM(pos, seg, sum);
     if (closed == 0 && seg != 0) {
         VecCopy(out, &points[count - 1].pos);
         return 1;
@@ -144,9 +141,9 @@ s32 get_vector_from_path(CurvePathPoint *points, f32 scale, s32 count, s32 step,
     d.y = b.y - a.y;
     d.z = b.z - a.z;
     normalize_vector(&d);
-    out->x = d.x * pos + a.x;
-    out->y = d.y * pos + a.y;
-    out->z = d.z * pos + a.z;
+    out->x = __fmadds(d.x, pos, a.x);
+    out->y = __fmadds(d.y, pos, a.y);
+    out->z = __fmadds(d.z, pos, a.z);
     return 0;
 }
-#pragma pop
+#pragma fp_contract reset

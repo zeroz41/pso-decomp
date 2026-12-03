@@ -369,7 +369,6 @@ void reset_creation_shape_set(CreationModelNodeState *node) {
     copy_creation_model_node(node, &creation_empty_model_node);
 }
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs on
 #pragma scheduling on
 void reset_creation_head_shapes() {
@@ -401,7 +400,6 @@ void reset_creation_head_shapes() {
 #pragma pop
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs on
 #pragma scheduling on
 void reset_creation_body_shapes() {
@@ -703,8 +701,6 @@ void get_sorted_character_proportion_samples(f32 *point, s32 *samples) {
         }
     }
 }
-#pragma push
-#pragma fp_contract on
 // Barycentric weights of point inside the sample triangle of its region (inferred).
 void calc_shape_region_coefficients(f32 *point) {
     s32 region = find_shape_triangle_region(point);
@@ -728,7 +724,7 @@ void calc_shape_region_coefficients(f32 *point) {
     v = v;
     v = v - y0;
     d = hp[i2 * 2] - y0;
-    d = (point[1] - y0) - d * u;
+    d = __fnmsubs(d, u, point[1] - y0);
     v = d / v;
     creation_shape_blend.weights[2] = u;
     creation_shape_blend.weights[1] = v;
@@ -737,7 +733,7 @@ void calc_shape_region_coefficients(f32 *point) {
 s32 clear_creation_shape_eval_masks(f32 *dst, const f32 *a, const f32 *b, const f32 *c) {
     s32 i;
     for (i = 0; i < 3; i++) {
-        *dst++ = creation_shape_blend.weights[2] * *c++ + (creation_shape_blend.weights[0] * *a++ + creation_shape_blend.weights[1] * *b++);
+        *dst++ = __fmadds(creation_shape_blend.weights[2], *c++, __fmadds(creation_shape_blend.weights[0], *a++, creation_shape_blend.weights[1] * *b++));
     }
     return 1;
 }
@@ -791,18 +787,18 @@ s32 blend_shape_chunk_vertices(void) {
         c += 2;
         for (; count > 0; count--) {
             for (k = 3; k > 0; k--) {
-                *d++ = f32_bits(creation_shape_blend.weights[2] * bits_to_f32(*c++) +
-                                (creation_shape_blend.weights[0] * bits_to_f32(*a++) +
-                                 creation_shape_blend.weights[1] * bits_to_f32(*b++)));
+                *d++ = f32_bits(__fmadds(creation_shape_blend.weights[2], bits_to_f32(*c++),
+                                         __fmadds(creation_shape_blend.weights[0], bits_to_f32(*a++),
+                                                  creation_shape_blend.weights[1] * bits_to_f32(*b++))));
             }
             rest = extra;
             if (rest >= 3) {
-                v.x = creation_shape_blend.weights[2] * bits_to_f32(*c++) +
-                       (creation_shape_blend.weights[0] * bits_to_f32(*a++) + creation_shape_blend.weights[1] * bits_to_f32(*b++));
-                v.y = creation_shape_blend.weights[2] * bits_to_f32(*c++) +
-                       (creation_shape_blend.weights[0] * bits_to_f32(*a++) + creation_shape_blend.weights[1] * bits_to_f32(*b++));
-                v.z = creation_shape_blend.weights[2] * bits_to_f32(*c++) +
-                       (creation_shape_blend.weights[0] * bits_to_f32(*a++) + creation_shape_blend.weights[1] * bits_to_f32(*b++));
+                v.x = __fmadds(creation_shape_blend.weights[2], bits_to_f32(*c++),
+                               __fmadds(creation_shape_blend.weights[0], bits_to_f32(*a++), creation_shape_blend.weights[1] * bits_to_f32(*b++)));
+                v.y = __fmadds(creation_shape_blend.weights[2], bits_to_f32(*c++),
+                               __fmadds(creation_shape_blend.weights[0], bits_to_f32(*a++), creation_shape_blend.weights[1] * bits_to_f32(*b++)));
+                v.z = __fmadds(creation_shape_blend.weights[2], bits_to_f32(*c++),
+                               __fmadds(creation_shape_blend.weights[0], bits_to_f32(*a++), creation_shape_blend.weights[1] * bits_to_f32(*b++)));
                 if (vector_length(&v) != 0.0f) {
                     normalize_vector(&v);
                 }
@@ -816,8 +812,8 @@ s32 blend_shape_chunk_vertices(void) {
                 fa = (s32)((u32)*a++ >> 16);
                 fb = (s32)((u32)*b++ >> 16);
                 fc = (s32)((u32)*c++ >> 16);
-                *d = ((s32)(creation_shape_blend.weights[2] * fc +
-                            (creation_shape_blend.weights[0] * fa + creation_shape_blend.weights[1] * fb)) << 16) |
+                *d = ((s32)(__fmadds(creation_shape_blend.weights[2], fc,
+                                     __fmadds(creation_shape_blend.weights[0], fa, creation_shape_blend.weights[1] * fb))) << 16) |
                      (*d & 0xFFFF);
                 d++;
                 rest--;
@@ -858,9 +854,9 @@ void blend_creation_proportion_shapes(f32 *point) {
                 a = creation_shape_blend.sources[0]->node->model->center;
                 b = creation_shape_blend.sources[1]->node->model->center;
                 c = creation_shape_blend.sources[2]->node->model->center;
-                dst->center[0] = creation_shape_blend.weights[2] * c[0] + (creation_shape_blend.weights[0] * a[0] + creation_shape_blend.weights[1] * b[0]);
-                dst->center[1] = creation_shape_blend.weights[2] * c[1] + (creation_shape_blend.weights[0] * a[1] + creation_shape_blend.weights[1] * b[1]);
-                dst->center[2] = creation_shape_blend.weights[2] * c[2] + (creation_shape_blend.weights[0] * a[2] + creation_shape_blend.weights[1] * b[2]);
+                dst->center[0] = __fmadds(creation_shape_blend.weights[2], c[0], __fmadds(creation_shape_blend.weights[0], a[0], creation_shape_blend.weights[1] * b[0]));
+                dst->center[1] = __fmadds(creation_shape_blend.weights[2], c[1], __fmadds(creation_shape_blend.weights[0], a[1], creation_shape_blend.weights[1] * b[1]));
+                dst->center[2] = __fmadds(creation_shape_blend.weights[2], c[2], __fmadds(creation_shape_blend.weights[0], a[2], creation_shape_blend.weights[1] * b[2]));
             }
             if ((creation_shape_blend.sources[0]->flags | creation_shape_blend.sources[1]->flags | creation_shape_blend.sources[2]->flags) & 1) {
                 creation_shape_blend.destination->node->eval_flags &= ~1;
@@ -888,9 +884,9 @@ void blend_creation_proportion_shapes(f32 *point) {
             f32 *a = creation_shape_blend.sources[0]->node->model->center;
             f32 *b = creation_shape_blend.sources[1]->node->model->center;
             f32 *c = creation_shape_blend.sources[2]->node->model->center;
-            dst->center[0] = creation_shape_blend.weights[2] * c[0] + (creation_shape_blend.weights[0] * a[0] + creation_shape_blend.weights[1] * b[0]);
-            dst->center[1] = creation_shape_blend.weights[2] * c[1] + (creation_shape_blend.weights[0] * a[1] + creation_shape_blend.weights[1] * b[1]);
-            dst->center[2] = creation_shape_blend.weights[2] * c[2] + (creation_shape_blend.weights[0] * a[2] + creation_shape_blend.weights[1] * b[2]);
+            dst->center[0] = __fmadds(creation_shape_blend.weights[2], c[0], __fmadds(creation_shape_blend.weights[0], a[0], creation_shape_blend.weights[1] * b[0]));
+            dst->center[1] = __fmadds(creation_shape_blend.weights[2], c[1], __fmadds(creation_shape_blend.weights[0], a[1], creation_shape_blend.weights[1] * b[1]));
+            dst->center[2] = __fmadds(creation_shape_blend.weights[2], c[2], __fmadds(creation_shape_blend.weights[0], a[2], creation_shape_blend.weights[1] * b[2]));
         }
         flags = creation_shape_blend.sources[0]->flags | creation_shape_blend.sources[1]->flags | creation_shape_blend.sources[2]->flags;
         if (flags & 1) {
@@ -916,7 +912,6 @@ void blend_creation_proportion_shapes(f32 *point) {
         creation_shape_blend.sources[2]++;
     }
 }
-#pragma pop
 
 s32 count_remaining_slots() {
     CreationTextureCacheEntry *p;
@@ -1041,8 +1036,6 @@ ok:
     return 1;
 }
 
-#pragma push
-#pragma fp_contract on
 void prefetch_creation_textures(s32 part) {
     CreationTextureCacheEntry *entry;
     if (count_remaining_slots() > 0) {
@@ -1066,7 +1059,6 @@ load:
         }
     }
 }
-#pragma pop
 
 void CreationTextureCacheEntry::copy_slot_data(CharacterAppearanceFields *character) {
     s32 i;

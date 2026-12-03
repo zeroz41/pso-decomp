@@ -31,8 +31,6 @@ void bind_item_texture(TWindowLoadItemTexture *window) {
 #pragma opt_common_subs off
 
 
-#pragma push
-#pragma fp_contract on
 TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *position, const f32 *extent, s32 client) {
     TWindowLoadItemTexture *window;
     WindowSpritePart *sprite;
@@ -40,14 +38,13 @@ TWindowLoadItemTexture *create_load_item_texture_window(const NJS_POINT2 *positi
     window = new TWindowLoadItemTexture(position, (f32 *)extent, client);
     enable_item_texture_frame(window);
     sprite = static_cast<WindowSpritePart *>(window->get_array_entry(0));
-    sprite->x = 0.5f * window->target_size[0] - 32.0f - 4.0f;
-    sprite->y = 0.5f * window->target_size[1] - 32.0f - 10.0f;
+    sprite->x = __fmsubs(0.5f, window->target_size[0], 32.0f) - 4.0f;
+    sprite->y = __fmsubs(0.5f, window->target_size[1], 32.0f) - 10.0f;
     sprite->w = 64.0f;
     sprite->h = 64.0f;
     sprite->set_sprite_uv_bounds(0.0f, 0.0f, 1.0f, 1.0f);
     return window;
 }
-#pragma pop
 
 #pragma pop
 

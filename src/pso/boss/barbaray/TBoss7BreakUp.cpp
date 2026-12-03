@@ -31,7 +31,6 @@ static const s32 joint_breakup_nodes[6] = { 1, 6, 12, 18, 24, 29 };
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma fp_contract on
 // Returns 1 on the frame the piece falls past the deck into the sea.
 s32 BarbaRayBreakupPiece::update() {
     f32 vy;
@@ -78,7 +77,7 @@ s32 BarbaRayBreakupPiece::update() {
         angles[2] = angles[2] + spin * 2;
         break;
     case 1:
-        position.y = boss7_breakup_gravity * velocity.y + position.y;
+        position.y = __fmadds(boss7_breakup_gravity, velocity.y, position.y);
         position.z = position.z + velocity.z;
         break;
     }

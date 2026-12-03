@@ -252,8 +252,6 @@ TObjCityAirCar_Car::~TObjCityAirCar_Car() {
 f32 TObjCityAirCar_Car::get_path_frame() { return path_frame; }
 f32 TObjCityAirCar_Car::get_path_speed() { return path_speed; }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjCityAirCar_Car::update_path_motion() {
     Vec a;
     Vec b;
@@ -348,14 +346,12 @@ void TObjCityAirCar_Car::run_task() {
                 scale = 10.0f;
             }
             VecCopy(&v, &position);
-            v.x -= scale * sin_table_lookup(rotation.y);
-            v.z -= scale * cos_table_lookup(rotation.y);
+            v.x = __fnmsubs(scale, sin_table_lookup(rotation.y), v.x);
+            v.z = __fnmsubs(scale, cos_table_lookup(rotation.y), v.z);
             light->set_position(&v);
         }
     }
 }
-
-#pragma pop
 
 void TObjCityAirCar_Car::render() {
     u32 texture_index;

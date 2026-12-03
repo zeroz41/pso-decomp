@@ -243,8 +243,6 @@ u8 *alloc_floor_event_set(s32 floor, s32 size) {
     return NULL;
 }
 
-#pragma fp_contract on
-
 s32 add_floor_event_set(s32 floor, const void *data, s32 size) {
     u8 *set;
 

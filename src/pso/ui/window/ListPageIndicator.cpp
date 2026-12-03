@@ -14,6 +14,7 @@
 #include "pso/ui/window/PageIndicator.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/TextBuilder.h"
+#include "fused.h"
 
 void draw_page_arrow_left(WindowDrawContext *context, f32 x, f32 y, f32 depth, f32 arrow_offset) {
   TexturedQuad quad;
@@ -72,7 +73,6 @@ s32 PageIndicator::turn_to(s8 new_page) {
     return 1;
 }
 #pragma push
-#pragma fp_contract on
 #pragma readonly_strings on
 void PageIndicator::draw(WindowDrawContext *context) {
     NJS_POINT2 pos;
@@ -94,19 +94,17 @@ void PageIndicator::draw(WindowDrawContext *context) {
     text_builder_append_int(page + 1);
     pos.x -= (f32)calc_text_width(reinterpret_cast<char *>(get_shared_text_buffer()));
     u8 advance = get_font_char_advance(map_char_to_font_code('/'));
-    pos.x -= 0.5f * (f32)advance;
+    pos.x = __fnmsubs(0.5f, (f32)advance, pos.x);
     text_builder_append("/");
     text_builder_append_int(count);
     draw_window_text((f32 *)&pos, get_shared_text_buffer(), -1, 0, 100000.0f);
 }
 #pragma pop
-#pragma push
 #pragma fp_contract on
 void PageIndicator::decay_arrow_offset() {
-    arrow_offset -= 0.15f * arrow_offset;
+    FUSED_SUB_FROM(arrow_offset, 0.15f, arrow_offset);
 }
-#pragma pop
-
+#pragma fp_contract reset
 
 s32 PageIndicator::handle_flip_input() {
     ControllerInputContext *pad;

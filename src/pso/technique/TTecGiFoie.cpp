@@ -292,9 +292,9 @@ void TTecGiFoieFlame::run_task() {
     } else {
         radius += 0.55f;
         angle += (s32)(DEGREES_TO_ANGLE * (band + 9));
-        pos.y = flame_bob_heights[bob] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(frames * 15))) + center.y;
-        pos.x = radius * cos_table_lookup(angle) + center.x;
-        pos.z = radius * sin_table_lookup(angle) + center.z;
+        pos.y = __fmadds(flame_bob_heights[bob], sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(frames * 15))), center.y);
+        pos.x = __fmadds(radius, cos_table_lookup(angle), center.x);
+        pos.z = __fmadds(radius, sin_table_lookup(angle), center.z);
     }
     if (single) {
         Vec dir = {0.0f, 0.0f, 1.0f};

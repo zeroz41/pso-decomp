@@ -20,8 +20,6 @@ TCameraController *TCameraScripted::create() {
     return new TCameraScripted();
 }
 
-#pragma push
-#pragma fp_contract on
 void TCameraScripted::run_task() {
     CameraMotionSample sample;
     Vec forward;
@@ -44,9 +42,9 @@ void TCameraScripted::run_task() {
             if (length) {
                 normalize_vector(&forward);
             }
-            position.x = -(40.0f * forward.x - sample.position.x);
+            position.x = __fnmsubs(40.0f, forward.x, sample.position.x);
             position.y = sample.position.y;
-            position.z = -(40.0f * forward.z - sample.position.z);
+            position.z = __fnmsubs(40.0f, forward.z, sample.position.z);
             target.x = sample.direction.x + sample.position.x;
             target.y = sample.direction.y + sample.position.y;
             target.z = sample.direction.z + sample.position.z;
@@ -90,7 +88,6 @@ void TCameraScripted::run_task() {
         playback.flags |= CameraPlayback::FLAG_DONE;
     }
 }
-#pragma pop
 
 TCameraScripted::~TCameraScripted() {}
 

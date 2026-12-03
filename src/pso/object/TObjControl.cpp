@@ -464,18 +464,15 @@ void TObjEnemy::link_chain_nodes(TObjEnemy *source, TObjEnemy *destination) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEnemy::update_prev_position() {
     player_stats *stat_block;
     VecCopy(&this->body_center, &this->position);
     stat_block = this->stat_block;
     if (stat_block != NULL) {
-        this->body_center.y = (f32) ((0.5f * stat_block->proportions) + this->body_center.y);
+        this->body_center.y = (f32) __fmadds(0.5f, stat_block->proportions, this->body_center.y);
     }
 }
 
-#pragma pop
 void TObjEnemy::award_enemy_experience(u16 client) {
     s32 val;
     TObjPlayer *p;

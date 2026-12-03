@@ -95,8 +95,6 @@ void TObjCamera::record_lamp_positions(NJS_OBJECT *node) {
     node_scan_index += 1;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjCamera::update_object_view_visibility(f32 radius, f32 depth) {
     Vec v;
     f32 screen[2];
@@ -105,17 +103,17 @@ s32 TObjCamera::update_object_view_visibility(f32 radius, f32 depth) {
         return 0;
     }
     if (v.x < 0.0f) {
-        v.x = position.x - camera_right.x * depth;
-        v.y = camera_right.y * depth + position.y;
-        v.z = camera_right.z * depth + position.z;
+        v.x = __fnmsubs(camera_right.x, depth, position.x);
+        v.y = __fmadds(camera_right.y, depth, position.y);
+        v.z = __fmadds(camera_right.z, depth, position.z);
         project_world_to_screen(0, &v, screen);
         if (screen[0] < 0.0f) {
             return 0;
         }
     } else {
-        v.x = camera_right.x * depth + position.x;
-        v.y = position.y - camera_right.y * depth;
-        v.z = position.z - camera_right.z * depth;
+        v.x = __fmadds(camera_right.x, depth, position.x);
+        v.y = __fnmsubs(camera_right.y, depth, position.y);
+        v.z = __fnmsubs(camera_right.z, depth, position.z);
         project_world_to_screen(0, &v, screen);
         if (screen[0] > 640.0f) {
             return 0;
@@ -123,7 +121,6 @@ s32 TObjCamera::update_object_view_visibility(f32 radius, f32 depth) {
     }
     return 1;
 }
-#pragma pop
 
 void TObjCamera::render() {
     s32 i;

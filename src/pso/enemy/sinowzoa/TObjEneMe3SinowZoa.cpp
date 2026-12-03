@@ -462,9 +462,6 @@ s32 TObjEneMe3SinowZoa::check_body_collision_at(s32 angle, f32 distance) {
     return res;
 }
 
-#pragma push
-#pragma fp_contract on
-
 s32 TObjEneMe3SinowZoa::is_in_sword_range(f32) {
     f32 facing;
     if (fabs_float(current_target->position.y - position.y) >= 20.0f) {
@@ -477,14 +474,12 @@ s32 TObjEneMe3SinowZoa::is_in_sword_range(f32) {
     if (destination_distance > 25.0f) {
         return 0;
     }
-    facing = (destination_direction.x * sin_table_lookup(rotation.y)) + (destination_direction.z * cos_table_lookup(rotation.y));
+    facing = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
     if (facing < cos_table_lookup(0x1E00)) {
         return 0;
     }
     return 1;
 }
-
-#pragma pop
 
 void TObjEneMe3SinowZoa::attack_and_unequip() {
     f32 d;
@@ -765,9 +760,6 @@ void TObjEneMe3SinowZoa::state_fade_in(s32 mode) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
-
 void TObjEneMe3SinowZoa::state_chase(s32 mode) {
     s32 timer;
 
@@ -809,7 +801,7 @@ void TObjEneMe3SinowZoa::state_chase(s32 mode) {
         if (this->update_linked_position(200.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
-            this->state_values[0] = (this->destination_direction.x * sin_table_lookup(this->rotation.y)) + (this->destination_direction.z * cos_table_lookup(this->rotation.y));
+            this->state_values[0] = __fmadds(this->destination_direction.x, sin_table_lookup(this->rotation.y), this->destination_direction.z * cos_table_lookup(this->rotation.y));
             if (this->state_values[0] < cos_table_lookup(0x1000)) {
                 this->turn_toward_target_direction(1280);
                 this->update_ground_contact();
@@ -845,8 +837,6 @@ void TObjEneMe3SinowZoa::state_ambush(s32 mode) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneMe3SinowZoa::state_reveal(s32 mode) {
     // inferred: clears the green byte of the ARGB colour material_color
@@ -973,9 +963,6 @@ void TObjEneMe3SinowZoa::state_appear(s32 mode) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
-
 void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
     switch (mode) {
     case 4:
@@ -1008,7 +995,7 @@ void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             spawn_footstep_effects();
-            this->state_values[0] = (this->destination_direction.x * sin_table_lookup(this->rotation.y)) + (this->destination_direction.z * cos_table_lookup(this->rotation.y));
+            this->state_values[0] = __fmadds(this->destination_direction.x, sin_table_lookup(this->rotation.y), this->destination_direction.z * cos_table_lookup(this->rotation.y));
             if (this->state_values[0] < cos_table_lookup(0x1000)) {
                 this->turn_toward_target_direction(1280);
                 this->update_ground_contact();
@@ -1083,9 +1070,9 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
                     Vec v;
                     f32 d = this->destination_distance - 20.0f;
                     VecCopy(&v, &this->position);
-                    v.x = this->destination_direction.x * d + v.x;
+                    v.x = __fmadds(this->destination_direction.x, d, v.x);
                     v.y += 20.0f;
-                    v.z = this->destination_direction.z * d + v.z;
+                    v.z = __fmadds(this->destination_direction.z, d, v.z);
                     if (csnVecterUnder(&v, 0x15) != 0) {
                         if (this->room == find_section_at_position(&v)) {
                             if (this->stealthed != 0) {
@@ -1159,8 +1146,6 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneMe3SinowZoa::state_sword(s32 mode) {
     s32 target_angle;
@@ -1517,9 +1502,6 @@ void TObjEneMe3SinowZoa::state_knockback(s32 mode) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
-
 void TObjEneMe3SinowZoa::state_death(s32 mode) {
     Vec v;
     Vec p;
@@ -1560,8 +1542,8 @@ void TObjEneMe3SinowZoa::state_death(s32 mode) {
                 create_breakup_mdl(me3_sinow_zoa_breakup_model, &sinow_zoa_breakup_params,
                                    this->texlist, &this->position, this->rotation.y);
                 VecCopy(&p, &this->position);
-                p.x += 20.0f * sin_table_lookup(this->rotation.y);
-                p.z += 20.0f * cos_table_lookup(this->rotation.y);
+                p.x = __fmadds(20.0f, sin_table_lookup(this->rotation.y), p.x);
+                p.z = __fmadds(20.0f, cos_table_lookup(this->rotation.y), p.z);
                 trigger_dell_biter_events(&p);
                 play_sound_effect(0x4003AD2E, &this->position, 0, 0);
             }
@@ -1574,11 +1556,6 @@ void TObjEneMe3SinowZoa::state_death(s32 mode) {
         break;
     }
 }
-
-#pragma pop
-
-#pragma push
-#pragma fp_contract on
 
 void TObjEneMe3SinowZoa::state_warp(s32 mode) {
     Vec v;
@@ -1648,8 +1625,8 @@ void TObjEneMe3SinowZoa::state_warp(s32 mode) {
                         s32 ang;
                         VecCopy(&pos, &this->current_target->position);
                         ang = this->current_target->rotation.y + ((d[i] + 1) << 14);
-                        pos.x += 20.0f * cos_table_lookup(ang);
-                        pos.z -= 20.0f * sin_table_lookup(ang);
+                        pos.x = __fmadds(20.0f, cos_table_lookup(ang), pos.x);
+                        pos.z = __fnmsubs(20.0f, sin_table_lookup(ang), pos.z);
                         pos.y += 5.0f;
                         VecCopy(&tmp, &pos);
                         tmp.x += pos.x - this->current_target->position.x;
@@ -1674,8 +1651,6 @@ void TObjEneMe3SinowZoa::state_warp(s32 mode) {
         break;
     }
 }
-
-#pragma pop
 
 void TObjEneMe3SinowZoa::render() {
     s32 mode;

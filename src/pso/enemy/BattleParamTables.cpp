@@ -515,7 +515,6 @@ void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
     }
 }
 
-#pragma fp_contract on
 void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
     s32 frames;
     u32 text_color;
@@ -584,14 +583,13 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
         bar_y = 18.0f + y;
         verts[0].x = bar_end;
         verts[2].x = x;
-        verts[1].x = clock_bar_pulse * (verts[0].x - verts[2].x) + verts[2].x;
+        verts[1].x = __fmadds(clock_bar_pulse, verts[0].x - verts[2].x, verts[2].x);
         verts[0].y = bar_y;
         verts[1].y = bar_y;
         verts[2].y = bar_y;
         draw_color_lines(&lines, 3, 0x14, size);
     }
 }
-#pragma fp_contract reset
 void clock_bar_on_floor_free_stub(void) {  }
 void reset_clock_bar_pulse(void) {
     clock_bar_pulse = 0.0f;

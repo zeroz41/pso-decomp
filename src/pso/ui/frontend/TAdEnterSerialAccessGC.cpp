@@ -28,6 +28,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/window/TWindowKeyBoardBase.h"
 #include "pso/ui/MenuText.h"
+#include "fused.h"
 
 
 char serial_hex_buffer[64];
@@ -404,7 +405,6 @@ const NJS_COLOR serial_plate_color = { 0xFF };
 const NJS_POINT2 serial_narrow_plate_position = { 234.0f, 230.0f };
 const NJS_POINT2 serial_plate_position_table[3] = { { 258.0f, 230.0f }, { 293.0f, 230.0f }, { 352.0f, 230.0f } };
 
-#pragma push
 #pragma fp_contract on
 void TAdEnterSerialAccessGC::draw_serial_plates() {
     ChrSelPlateLayout wide;
@@ -431,7 +431,7 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
             break;
         case 4:
             for (i = 0; i < 3; i++) {
-                pos.x = 59.0f * (f32)i + 234.0f;
+                pos.x = FUSED_MUL_ADD(59.0f, (f32)i, 234.0f);
                 draw_selection_plate(&wide_plate, &pos, color, 0);
             }
             draw_serial_separators();
@@ -439,7 +439,7 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TAdEnterSerialAccessGC::draw_serial_separators() {
     draw_menu_text_scaled(281.0f, 230.0f, 0.8f, "-", -1);

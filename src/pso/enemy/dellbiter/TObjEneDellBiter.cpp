@@ -146,7 +146,6 @@ TObjMotionAction dell_biter_param_table[10] = {
 };
 
 const char *dell_biter_class_name = "TObjEneDellBiter";
-#pragma fp_contract on
 
 void TObjEneDellBiter::load_resources() {
     dellbiter_demo_camera_vec.x = 0.0f;
@@ -809,8 +808,8 @@ void TObjEneDellBiter::update_emerge_run_state(s32 reason) {
         VecCopy(&position, &home_position);
         VecCopy(&prev_position, &position);
         VecCopy(&body_center, &position);
-        position.x -= 100.0f * sin_table_lookup(rotation.y);
-        position.z -= 100.0f * cos_table_lookup(rotation.y);
+        position.x = __fnmsubs(100.0f, sin_table_lookup(rotation.y), position.x);
+        position.z = __fnmsubs(100.0f, cos_table_lookup(rotation.y), position.z);
         state_timer = (s32)(100.0f / dell_biter_movement_params->rush_speed);
         combo_count = 0;
         rush_count = 0;
@@ -826,8 +825,8 @@ void TObjEneDellBiter::update_emerge_run_state(s32 reason) {
         switch (step) {
         case 0:
             play_step_effect();
-            position.x = current_speed * sin_table_lookup(rotation.y) + position.x;
-            position.z = current_speed * cos_table_lookup(rotation.y) + position.z;
+            position.x = __fmadds(current_speed, sin_table_lookup(rotation.y), position.x);
+            position.z = __fmadds(current_speed, cos_table_lookup(rotation.y), position.z);
             check_rush_collisions();
             state_timer--;
             if (state_timer <= 0) {
@@ -945,7 +944,7 @@ void TObjEneDellBiter::update_walk_state(s32 reason) {
         part_rotation_x = TObjBoss2Tunnel::turn_toward_angle_limited((s32)rotation.y, (s32)part_rotation_x, angle, 0x200, ANGLE_DEGREES(45));
         delbiter_movement_parameters = dell_biter_movement_params;
         if (destination_distance <= (f32) delbiter_movement_parameters->attack_distance) {
-            facing = (destination_direction.x * sin_table_lookup(rotation.y)) + (destination_direction.z * cos_table_lookup(rotation.y));
+            facing = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
             if (facing >= cos_table_lookup(0x1800)) {
                 state_timer = 1;
             }
@@ -1035,7 +1034,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
                 VecCopy(&v, &current_target->position);
                 subtract_vector(&v, &position);
                 if (normalize_vector_xz(&v) >= 30.0f) {
-                    if (v.x * sin_table_lookup(rotation.y) + v.z * cos_table_lookup(rotation.y) < 0.0f) {
+                    if (__fmadds(v.x, sin_table_lookup(rotation.y), v.z * cos_table_lookup(rotation.y)) < 0.0f) {
                         hit = 1;
                     }
                 }
@@ -1070,8 +1069,6 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
         break;
     }
 }
-
-#pragma fp_contract off
 
 void TObjEneDellBiter::update_attack_state(s32 reason) {
     int angle;

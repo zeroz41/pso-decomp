@@ -268,8 +268,8 @@ void TObjTombstone::drop_recovery_items() {
             s32 step;
             for (step = 0; step < ANGLE_DEGREES(360); step += ANGLE_DEGREES(45)) {
                 Vec pos = position;
-                pos.x += 7.5f * cos_table_lookup(angle);
-                pos.z += 7.5f * sin_table_lookup(angle);
+                pos.x = __fmadds(7.5f, cos_table_lookup(angle), pos.x);
+                pos.z = __fmadds(7.5f, sin_table_lookup(angle), pos.z);
                 pos.y += 10.0f;
                 if (project_actor_to_ground(this, &pos, 0) != 0) {
                     pos.y += 10.0f;
@@ -507,7 +507,7 @@ void TObjTombstone::draw_name_labels() {
         NJS_POINT2 p = screen;
         name = this->labels[i];
         if (strlen(name) != 0) {
-            p.x -= 0.5f * TWindowSubStatusDisp::calc_text_width(name);
+            p.x = __fnmsubs(0.5f, TWindowSubStatusDisp::calc_text_width(name), p.x);
             if (a > 0.0f) {
                 s32 j;
                 for (j = 0; j < ARRAY_COUNT(tombstone_name_label_offset_table); j++) {

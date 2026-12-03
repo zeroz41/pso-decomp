@@ -56,8 +56,6 @@ void TParticleOrbit::retire_orbit_particle() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TParticleOrbit::run_task() {
     NJS_COLOR col;
     Vec follow_lift;
@@ -82,13 +80,13 @@ void TParticleOrbit::run_task() {
         if (rot_x != 0 && rot_y != 0 && rot_z != 0) {
             sprite.offset.x = orbit_center_x - origin.x;
             sprite.offset.z = orbit_center_z - origin.z;
-            sprite.pos.x = orbit_radius * cos_table_lookup(orbit_angle) + center->x;
-            sprite.pos.z = orbit_radius * sin_table_lookup(orbit_angle) + center->z;
+            sprite.pos.x = __fmadds(orbit_radius, cos_table_lookup(orbit_angle), center->x);
+            sprite.pos.z = __fmadds(orbit_radius, sin_table_lookup(orbit_angle), center->z);
         } else {
             sprite.offset.x = orbit_center_x - origin.x;
             sprite.offset.z = orbit_center_z - origin.z;
-            sprite.pos.x = orbit_radius * cos_table_lookup(orbit_angle) + center->x;
-            sprite.pos.z = orbit_radius * sin_table_lookup(orbit_angle) + center->z;
+            sprite.pos.x = __fmadds(orbit_radius, cos_table_lookup(orbit_angle), center->x);
+            sprite.pos.z = __fmadds(orbit_radius, sin_table_lookup(orbit_angle), center->z);
             sprite.pos.y = center->y;
             orbit_height += step.y;
             follow_lift.x = 0.0f;
@@ -105,8 +103,8 @@ void TParticleOrbit::run_task() {
             sprite.pos.z += follow_lift.z;
         }
     } else if (rot_x != 0 && rot_y != 0 && rot_z != 0) {
-        sprite.pos.x = orbit_radius * cos_table_lookup(orbit_angle) + orbit_center_x;
-        sprite.pos.z = orbit_radius * sin_table_lookup(orbit_angle) + orbit_center_z;
+        sprite.pos.x = __fmadds(orbit_radius, cos_table_lookup(orbit_angle), orbit_center_x);
+        sprite.pos.z = __fmadds(orbit_radius, sin_table_lookup(orbit_angle), orbit_center_z);
     } else {
         ring.x = orbit_radius * cos_table_lookup(orbit_angle);
         ring.z = orbit_radius * sin_table_lookup(orbit_angle);
@@ -148,24 +146,24 @@ void TParticleOrbit::run_task() {
     }
     if (particle_sprites[sprite_index]->definition->flags & 1) {
         if (flags & 0x100) {
-            ch[0] = fade_particle_channel(p->orbit_red_rate * t[0] + tint.r, t[1]);
-            ch[1] = fade_particle_channel(p->orbit_green_rate * t[0] + tint.g, t[1]);
-            ch[2] = fade_particle_channel(p->orbit_blue_rate * t[0] + tint.b, t[1]);
+            ch[0] = fade_particle_channel(__fmadds(p->orbit_red_rate, t[0], tint.r), t[1]);
+            ch[1] = fade_particle_channel(__fmadds(p->orbit_green_rate, t[0], tint.g), t[1]);
+            ch[2] = fade_particle_channel(__fmadds(p->orbit_blue_rate, t[0], tint.b), t[1]);
         } else {
-            ch[0] = fade_particle_channel(p->orbit_red_rate * t[0] + p->color_base[0], t[1]);
-            ch[1] = fade_particle_channel(p->orbit_green_rate * t[0] + p->color_base[1], t[1]);
-            ch[2] = fade_particle_channel(p->orbit_blue_rate * t[0] + p->color_base[2], t[1]);
+            ch[0] = fade_particle_channel(__fmadds(p->orbit_red_rate, t[0], p->color_base[0]), t[1]);
+            ch[1] = fade_particle_channel(__fmadds(p->orbit_green_rate, t[0], p->color_base[1]), t[1]);
+            ch[2] = fade_particle_channel(__fmadds(p->orbit_blue_rate, t[0], p->color_base[2]), t[1]);
         }
         t[1] = 1.0f;
     } else {
         if (flags & 0x100) {
-            ch[0] = clamp_particle_channel(p->orbit_red_rate * t[0] + tint.r);
-            ch[1] = clamp_particle_channel(p->orbit_green_rate * t[0] + tint.g);
-            ch[2] = clamp_particle_channel(p->orbit_blue_rate * t[0] + tint.b);
+            ch[0] = clamp_particle_channel(__fmadds(p->orbit_red_rate, t[0], tint.r));
+            ch[1] = clamp_particle_channel(__fmadds(p->orbit_green_rate, t[0], tint.g));
+            ch[2] = clamp_particle_channel(__fmadds(p->orbit_blue_rate, t[0], tint.b));
         } else {
-            ch[0] = clamp_particle_channel(p->orbit_red_rate * t[0] + p->color_base[0]);
-            ch[1] = clamp_particle_channel(p->orbit_green_rate * t[0] + p->color_base[1]);
-            ch[2] = clamp_particle_channel(p->orbit_blue_rate * t[0] + p->color_base[2]);
+            ch[0] = clamp_particle_channel(__fmadds(p->orbit_red_rate, t[0], p->color_base[0]));
+            ch[1] = clamp_particle_channel(__fmadds(p->orbit_green_rate, t[0], p->color_base[1]));
+            ch[2] = clamp_particle_channel(__fmadds(p->orbit_blue_rate, t[0], p->color_base[2]));
         }
     }
     col.argb.a = 254.0f * t[1];
@@ -203,7 +201,6 @@ void TParticleOrbit::run_task() {
     }
     retire_orbit_particle();
 }
-#pragma pop
 
 void TParticleOrbit::render() {
     Vec at;
@@ -282,8 +279,6 @@ void TParticleOrbit::render() {
 
 TParticleOrbit::~TParticleOrbit() {}
 
-#pragma push
-#pragma fp_contract on
 TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent,
                              u16 particle_flags, u16 target)
     : TParticle(entry, parent) {
@@ -291,9 +286,9 @@ TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *dire
     rot_x = direction->x;
     rot_y = direction->y;
     rot_z = direction->z;
-    orbit_center_x = (2.0f * entry->spawn_spread.x) * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f) + position->x;
-    orbit_center_z = (2.0f * entry->spawn_spread.z) * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f) + position->z;
-    sprite.pos.y = (2.0f * entry->spawn_spread.y) * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f) + position->y;
+    orbit_center_x = __fmadds(2.0f * entry->spawn_spread.x, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->x);
+    orbit_center_z = __fmadds(2.0f * entry->spawn_spread.z, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->z);
+    sprite.pos.y = __fmadds(2.0f * entry->spawn_spread.y, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->y);
     origin.x = position->x;
     origin.z = position->z;
     origin.y = sprite.pos.y;
@@ -302,30 +297,27 @@ TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *dire
         sprite.type = 1;
     }
     target_id = target;
-    size_x = entry->size_range * ((1.0f / 32768.0f) * (f32)rand()) + entry->size_min;
+    size_x = __fmadds(entry->size_range, (1.0f / 32768.0f) * (f32)rand(), entry->size_min);
     size_y = size_x;
-    life = (s32)((f32)entry->life_range * ((1.0f / 32768.0f) * (f32)rand()) + (f32)entry->life_min);
+    life = (s32)__fmadds((f32)entry->life_range, (1.0f / 32768.0f) * (f32)rand(), (f32)entry->life_min);
     if (entry->flags & 1) {
         age_rate = 1.0f / (f32)particle_sprites[sprite_index]->definition->uv_count;
     } else {
         age_rate = 1.0f / (f32)life;
     }
-    step.x = entry->orbit.angular_speed_range * ((1.0f / 32768.0f) * (f32)rand()) + entry->speed_min;
-    step.y = entry->orbit_rise_range * ((1.0f / 32768.0f) * (f32)rand()) + entry->rise_min;
+    step.x = __fmadds(entry->orbit.angular_speed_range, (1.0f / 32768.0f) * (f32)rand(), entry->speed_min);
+    step.y = __fmadds(entry->orbit_rise_range, (1.0f / 32768.0f) * (f32)rand(), entry->rise_min);
     orbit_angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-    orbit_radius = entry->orbit_radius_range * ((1.0f / 32768.0f) * (f32)rand()) + entry->orbit_radius_min;
+    orbit_radius = __fmadds(entry->orbit_radius_range, (1.0f / 32768.0f) * (f32)rand(), entry->orbit_radius_min);
     pulse_angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
     sprite.angle = orbit_angle;
-    speed = ((1.0f / 32768.0f) * (f32)rand()) - 0.5f;
+    speed = __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
     orbit_height = 0.0f;
     if (flags & 0x2000) {
         request_indirect_effect(0x1F);
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent)
     : TParticle(entry, parent) {
     ParticleParam *src = entry;
@@ -335,30 +327,29 @@ TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *dire
     rot_x = dir->x;
     rot_y = dir->y;
     rot_z = dir->z;
-    orbit_center_x = (2.0f * src->spawn_spread.x) * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f) + at->x;
-    orbit_center_z = (2.0f * src->spawn_spread.z) * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f) + at->z;
-    sprite.pos.y = (2.0f * src->spawn_spread.y) * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f) + at->y;
+    orbit_center_x = __fmadds(2.0f * src->spawn_spread.x, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), at->x);
+    orbit_center_z = __fmadds(2.0f * src->spawn_spread.z, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), at->z);
+    sprite.pos.y = __fmadds(2.0f * src->spawn_spread.y, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), at->y);
     origin.x = at->x;
     origin.z = at->z;
     origin.y = sprite.pos.y;
-    size_x = src->size_range * ((1.0f / 32768.0f) * (f32)rand()) + src->size_min;
+    size_x = __fmadds(src->size_range, (1.0f / 32768.0f) * (f32)rand(), src->size_min);
     size_y = size_x;
-    life = (s32)((f32)src->life_range * ((1.0f / 32768.0f) * (f32)rand()) + (f32)src->life_min);
+    life = (s32)__fmadds((f32)src->life_range, (1.0f / 32768.0f) * (f32)rand(), (f32)src->life_min);
     if (src->flags & 1) {
         age_rate = 1.0f / (f32)particle_sprites[sprite_index]->definition->uv_count;
     } else {
         age_rate = 1.0f / (f32)life;
     }
-    step.x = src->orbit.angular_speed_range * ((1.0f / 32768.0f) * (f32)rand()) + src->speed_min;
-    step.y = src->orbit_rise_range * ((1.0f / 32768.0f) * (f32)rand()) + src->rise_min;
+    step.x = __fmadds(src->orbit.angular_speed_range, (1.0f / 32768.0f) * (f32)rand(), src->speed_min);
+    step.y = __fmadds(src->orbit_rise_range, (1.0f / 32768.0f) * (f32)rand(), src->rise_min);
     orbit_angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-    orbit_radius = src->orbit_radius_range * ((1.0f / 32768.0f) * (f32)rand()) + src->orbit_radius_min;
+    orbit_radius = __fmadds(src->orbit_radius_range, (1.0f / 32768.0f) * (f32)rand(), src->orbit_radius_min);
     pulse_angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
     sprite.angle = orbit_angle;
-    speed = ((1.0f / 32768.0f) * (f32)rand()) - 0.5f;
+    speed = __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
     orbit_height = 0.0f;
     if (flags & 0x2000) {
         request_indirect_effect(0x1F);
     }
 }
-#pragma pop

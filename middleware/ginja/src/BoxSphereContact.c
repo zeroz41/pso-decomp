@@ -7,7 +7,6 @@
 #include "ArrayCount.h"
 
 #pragma push
-#pragma fp_contract off
 
 inline const BoxFaces *box_faces(void) {
     static const BoxFaces box_face_vertex_index_table = {

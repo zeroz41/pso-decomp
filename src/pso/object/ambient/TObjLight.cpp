@@ -30,6 +30,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "AngleUnits.h"
+#include "fused.h"
 
 extern "C" {
 
@@ -40,8 +41,8 @@ void TObjLight::render() {  }
 // The original reaches the forward vector's initialiser with its own lis/addi, not
 // from a pooled .rodata base: pool_data is off for this function.
 #pragma push
-#pragma fp_contract on
 #pragma pool_data off
+#pragma fp_contract on
 void TObjLight::run_task() {
     s32 hi;
     if (xyz_distance_squared(&position, &camera_ctrl_instance->pos) > 160000.0f) {
@@ -68,7 +69,7 @@ void TObjLight::run_task() {
     hi = set_params[0] >> 16;
     radius = 5.0f * (f32)hi;
     increment = (u16)set_params[0];
-    strength = 0.1 * (f64)(set_params[1] >> 16) + 1.0;
+    strength = FUSED_MUL_ADD_D(0.1, (f64)(set_params[1] >> 16), 1.0);
     if (flags & 1) {
         set_params[2] += increment;
         oscillation = 0;
@@ -105,12 +106,12 @@ void TObjLight::run_task() {
                     if (t > 1.0f) {
                         t = 1.0f;
                     }
-                    actor_color.r = t * (color.x - scene_color.r) + scene_color.r;
-                    actor_color.g = t * (color.y - scene_color.g) + scene_color.g;
-                    actor_color.b = t * (color.z - scene_color.b) + scene_color.b;
-                    actor_direction.x = t * (direction.x - scene_direction.x) + scene_direction.x;
-                    actor_direction.y = t * (direction.y - scene_direction.y) + scene_direction.y;
-                    actor_direction.z = t * (direction.z - scene_direction.z) + scene_direction.z;
+                    actor_color.r = __fmadds(t, color.x - scene_color.r, scene_color.r);
+                    actor_color.g = __fmadds(t, color.y - scene_color.g, scene_color.g);
+                    actor_color.b = __fmadds(t, color.z - scene_color.b, scene_color.b);
+                    actor_direction.x = __fmadds(t, direction.x - scene_direction.x, scene_direction.x);
+                    actor_direction.y = __fmadds(t, direction.y - scene_direction.y, scene_direction.y);
+                    actor_direction.z = __fmadds(t, direction.z - scene_direction.z, scene_direction.z);
                     register_actor_light(a->get_entity_id(), this);
                 }
             }
@@ -127,12 +128,12 @@ void TObjLight::run_task() {
                     if (t > 1.0f) {
                         t = 1.0f;
                     }
-                    actor_color.r = t * (color.x - scene_color.r) + scene_color.r;
-                    actor_color.g = t * (color.y - scene_color.g) + scene_color.g;
-                    actor_color.b = t * (color.z - scene_color.b) + scene_color.b;
-                    actor_direction.x = t * (direction.x - scene_direction.x) + scene_direction.x;
-                    actor_direction.y = t * (direction.y - scene_direction.y) + scene_direction.y;
-                    actor_direction.z = t * (direction.z - scene_direction.z) + scene_direction.z;
+                    actor_color.r = __fmadds(t, color.x - scene_color.r, scene_color.r);
+                    actor_color.g = __fmadds(t, color.y - scene_color.g, scene_color.g);
+                    actor_color.b = __fmadds(t, color.z - scene_color.b, scene_color.b);
+                    actor_direction.x = __fmadds(t, direction.x - scene_direction.x, scene_direction.x);
+                    actor_direction.y = __fmadds(t, direction.y - scene_direction.y, scene_direction.y);
+                    actor_direction.z = __fmadds(t, direction.z - scene_direction.z, scene_direction.z);
                     if (get_current_floor_area() != AREA_LOBBY) {
                         register_actor_light(a->get_entity_id(), this);
                     }

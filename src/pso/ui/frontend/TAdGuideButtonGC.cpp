@@ -21,12 +21,9 @@ const char *guide_button_type_name = "TAdGuideButtonGC";
 NJS_TEXLIST *guide_button_texture_handle;
 TAdGuideButtonGC *guide_button_instance;
 
-#pragma push
-#pragma fp_contract on
 void TAdGuideButtonGC::draw_label(int style, const char *text) {
     draw_menu_font_string_white(text, 22.0f + quads[0].x0, 1.0f + quads[0].y0, 22.0f);
 }
-#pragma pop
 void TAdGuideButtonGC::draw_quad(int style) {
     if (guide_button_texture_handle != NULL) {
         set_texture_list(guide_button_texture_handle);

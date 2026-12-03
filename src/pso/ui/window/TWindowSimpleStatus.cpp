@@ -212,8 +212,6 @@ void TWindowSimpleStatus::update_status_icons(NJS_POINT2 *ofs) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void draw_photon_blast_fan(TWindowSimpleStatus *window, NJS_POINT2 *center, WindowDrawContext *ctx, u32 color, f32 depth_offset, s32 start_angle, s32 end_angle, f32 radius) {
     NJS_POINT2 verts[3];
     NJS_POINT2COL prim;
@@ -224,7 +222,7 @@ void draw_photon_blast_fan(TWindowSimpleStatus *window, NJS_POINT2 *center, Wind
     f32 amp_y;
     f32 depth;
 
-    depth = window->draw_depth + 0.299f * depth_offset;
+    depth = __fmadds(0.299f, depth_offset, window->draw_depth);
     amp_x = radius * ctx->scale[0];
     amp_y = radius * ctx->scale[1];
     prim.p = verts;
@@ -232,10 +230,10 @@ void draw_photon_blast_fan(TWindowSimpleStatus *window, NJS_POINT2 *center, Wind
     prim.tex = NULL;
     prim.num = 1;
     colors[2].color = colors[1].color = colors[0].color = (color << 8) | (color >> 24);
-    verts[0].x = ctx->pivot[0] + ctx->scale[0] * (center->x - ctx->pivot[0]);
-    verts[0].y = ctx->pivot[1] + ctx->scale[1] * (center->y - ctx->pivot[1]);
-    verts[2].x = amp_x * cos_table_lookup(angle) + verts[0].x;
-    verts[2].y = amp_y * sin_table_lookup(angle) + verts[0].y;
+    verts[0].x = __fmadds(ctx->scale[0], center->x - ctx->pivot[0], ctx->pivot[0]);
+    verts[0].y = __fmadds(ctx->scale[1], center->y - ctx->pivot[1], ctx->pivot[1]);
+    verts[2].x = __fmadds(amp_x, cos_table_lookup(angle), verts[0].x);
+    verts[2].y = __fmadds(amp_y, sin_table_lookup(angle), verts[0].y);
     while (angle < end) {
         verts[1].x = verts[2].x;
         verts[1].y = verts[2].y;
@@ -243,15 +241,12 @@ void draw_photon_blast_fan(TWindowSimpleStatus *window, NJS_POINT2 *center, Wind
         if (angle > end) {
             angle = end & 0xFFFFFFFFFFFFFFFFu;
         }
-        verts[2].x = amp_x * cos_table_lookup(angle) + verts[0].x;
-        verts[2].y = amp_y * sin_table_lookup(angle) + verts[0].y;
+        verts[2].x = __fmadds(amp_x, cos_table_lookup(angle), verts[0].x);
+        verts[2].y = __fmadds(amp_y, sin_table_lookup(angle), verts[0].y);
         draw_polygon_2d(&prim, 3, 2, depth);
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TWindowSimpleStatus::apply_random_shake() {
     s32 ang;
     f32 dist;
@@ -260,11 +255,10 @@ void TWindowSimpleStatus::apply_random_shake() {
         (this->shake_ticks)--;
         ang = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
         dist = 5.0f * ((1.0f / 32768.0f) * (f32)rand());
-        this->frame_position[0] += dist * cos_table_lookup(ang);
-        this->frame_position[1] += dist * sin_table_lookup(ang);
+        this->frame_position[0] = __fmadds(dist, cos_table_lookup(ang), this->frame_position[0]);
+        this->frame_position[1] = __fmadds(dist, sin_table_lookup(ang), this->frame_position[1]);
     }
 }
-#pragma pop
 
 void TWindowSimpleStatus::update_hp_tp_level() {
     WindowSpritePart *hp_label;
@@ -377,7 +371,6 @@ void update_status_help_item(TWindowSimpleStatus *window) {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext *ctx, const NJS_POINT2 *pos, f32 charge, f32 radius) {
     NJS_POINT2 p;
@@ -386,12 +379,12 @@ void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext
         charge = 500.0f;
     }
     n = trunc_float(0.01f * charge);
-    charge -= 100.0f * n;
+    charge = __fnmsubs(100.0f, n, charge);
     if (ctx->open_tick >= 0) {
         p.x = ctx->x + pos->x;
         p.y = ctx->y + pos->y;
         draw_photon_blast_fan(window, &p, ctx, photon_blast_gauge_ring_color_table[n], 0.0f, 0, 0xD700, radius);
-        draw_photon_blast_fan(window, &p, ctx, photon_blast_gauge_ring_color_table[++n], 0.1f, 55040.0f - 0.01f * (55040.0f * charge), 0xD700, radius);
+        draw_photon_blast_fan(window, &p, ctx, photon_blast_gauge_ring_color_table[++n], 0.1f, __fnmsubs(0.01f, 55040.0f * charge, 55040.0f), 0xD700, radius);
     }
 }
 #pragma pop

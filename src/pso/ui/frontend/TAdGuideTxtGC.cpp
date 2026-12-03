@@ -6,6 +6,7 @@
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
+#include "fused.h"
 
 void TAdGuideTxtGC::render() {
     if (TMainTask::get_render_pass() != 1) {
@@ -29,7 +30,6 @@ void TAdGuideTxtGC::set_line(s32 index, const char *line) {
 #pragma readonly_strings on
 const char *TAdGuideTxtGC::class_name = "TAdGuideTxtGC";
 
-#pragma push
 #pragma fp_contract on
 void TAdGuideTxtGC::run_task() {
     u32 i;
@@ -41,10 +41,10 @@ void TAdGuideTxtGC::run_task() {
         }
         t = 640.0f - (f32)calc_text_width(const_cast<char *>(text[i]));
         position[i].x = t / 2.0f;
-        position[i].y = 20.0f * (f32)i + 370.0f;
+        position[i].y = FUSED_MUL_ADD(20.0f, (f32)i, 370.0f);
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TAdGuideTxtGC::~TAdGuideTxtGC() {
 

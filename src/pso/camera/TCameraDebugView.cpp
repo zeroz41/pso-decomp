@@ -9,6 +9,7 @@
 #include "pso/system/vector.h"
 #include <ginja/DebugFont.h>
 #include "AngleUnits.h"
+#include "fused.h"
 
 static const Vec default_target_position = {0.0f, 0.0f, 0.0f};
 
@@ -16,7 +17,6 @@ TCameraController *TCameraDebugView::create() {
     return new TCameraDebugView();
 }
 
-#pragma push
 #pragma fp_contract on
 void TCameraDebugView::run_task() {
     Vec focus = {0.0f, 0.0f, 0.0f};
@@ -25,7 +25,7 @@ void TCameraDebugView::run_task() {
     s16 stick_y = controller_input_state.controllers[2].stick_y;
     f32 radius;
     if (test_previous_buttons_packed(pad, 0x100)) {
-        debug_printf_at(0xC0014, "PERS = %d", (s32)(ANGLE_TO_DEGREES * fov + 1.0));
+        debug_printf_at(0xC0014, "PERS = %d", (s32)FUSED_MUL_ADD_D(ANGLE_TO_DEGREES, fov, 1.0));
         if (test_pressed_buttons_packed(pad, 0x20000)) {
             fov += ANGLE_DEGREES(1);
         }
@@ -60,11 +60,11 @@ void TCameraDebugView::run_task() {
         pitch = -0x3800;
     }
     radius = distance * cos_table_lookup(pitch);
-    position.x = radius * sin_table_lookup(yaw) + target.x;
-    position.y = -(distance * sin_table_lookup(pitch) - target.y);
-    position.z = radius * cos_table_lookup(yaw) + target.z;
+    position.x = __fmadds(radius, sin_table_lookup(yaw), target.x);
+    position.y = __fnmsubs(distance, sin_table_lookup(pitch), target.y);
+    position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
-#pragma pop
+#pragma fp_contract reset
 
 TCameraDebugView::~TCameraDebugView() {}
 

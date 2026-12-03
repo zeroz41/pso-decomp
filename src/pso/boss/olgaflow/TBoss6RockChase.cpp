@@ -114,23 +114,20 @@ TBoss6RockChase::~TBoss6RockChase() {
 }
 
 
-#pragma push
-#pragma fp_contract on
 TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_kind) : TObjCollidable(parent) {
     m_name = TBoss6RockChase::name;
     owner = parent;
     this->size_kind = size_kind;
     delay = (s32)(15.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    rotation.x = (s32)(2048.0f * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f));
+    rotation.x = (s32)(2048.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
     rotation.y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    rotation.z = (s32)(2048.0f * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f));
-    spin_speed = (s32)(8192.0f * (((1.0f / 32768.0f) * (f32)rand()) - 0.5f));
+    rotation.z = (s32)(2048.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+    spin_speed = (s32)(8192.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
     fall_speed = 0.0f;
     VecCopy(&this->position, position);
     model = get_bml_model(TBoss6Rock::get_resource(), boss6_rock_chase_model_radius_table[size_kind].model);
     textures = TBoss6Rock::get_texture_list();
 }
-#pragma pop
 
 TBoss6RockChase *TBoss6RockChase::spawn(TObject *parent, const Vec *position) {
     Vec point;

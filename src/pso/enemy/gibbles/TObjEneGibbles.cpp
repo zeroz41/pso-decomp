@@ -1463,8 +1463,6 @@ void TObjEneGibbles::run_miss_reaction() {
     this->actorFlags &= 0xF99BFFFF;
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneGibbles::state_guard() {
     this->advance_animation();
     this->clamp_angle(0);
@@ -1476,7 +1474,7 @@ void TObjEneGibbles::state_guard() {
         this->phase = 1;
         apply_actor_gravity(this, NULL, 0.0f);
         if (this->guarded_player != NULL) {
-            this->armor = (s16)((f32)this->armor - 0.2f * (f32)(this->guarded_player->get_atp() + this->guarded_player->get_actor_attack_params_atp_min() + this->guarded_player->get_atp_range() - this->dfp));
+            this->armor = (s16)__fnmsubs(0.2f, (f32)(this->guarded_player->get_atp() + this->guarded_player->get_actor_attack_params_atp_min() + this->guarded_player->get_atp_range() - this->dfp), (f32)this->armor);
             if (this->armor <= 0) {
                 this->armor = 0;
                 this->status_flags |= 8;
@@ -1514,7 +1512,6 @@ void TObjEneGibbles::state_guard() {
     this->actorFlags &= 0xFFDFFFFF;
 }
 
-#pragma pop
 void TObjEneGibbles::run_hit_reaction() {
     if (this->mode != 8) {
         if (this->status_flags & 0x100) {

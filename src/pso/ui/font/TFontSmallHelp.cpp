@@ -48,8 +48,6 @@ void TFontSmallHelp::set_help_text(const char *text_source) {
     text_width = (f32) calc_small_font_text_width(text);
 }
 
-#pragma push
-#pragma fp_contract on
 void TFontSmallHelp::render() {
     TObjPlayer *player;
     f32 fade;
@@ -93,7 +91,7 @@ void TFontSmallHelp::render() {
         screen[1] -= (f32)TCameraCtrl::get_viewport_y();
         screen[1] /= TCameraCtrl::get_fov();
     }
-    screen[0] -= 0.5f * text_width;
+    screen[0] = __fnmsubs(0.5f, text_width, screen[0]);
     fade = (f32)age_ticks;
     if (lifetime_ticks > 0 && fade > (lifetime_ticks - 6)) {
         fade = (f32)(lifetime_ticks - age_ticks);
@@ -110,7 +108,6 @@ void TFontSmallHelp::render() {
     size /= 0.1495f + scale;
     draw_small_font_text(rgba, text, screen[0], screen[1], size);
 }
-#pragma pop
 
 void TFontSmallHelp::run_task() {
     HelpTextPlayerState *player = (HelpTextPlayerState *)get_player_by_client_id(player_id);

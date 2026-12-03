@@ -50,8 +50,6 @@ void TPhotonMagicSquare::render() {
     end_effect_render();
 }
 
-#pragma push
-#pragma fp_contract on
 void TPhotonMagicSquare::run_task() {
     if (age > duration) {
         state = 1;
@@ -59,11 +57,11 @@ void TPhotonMagicSquare::run_task() {
     switch (state) {
     case 0:
         if (color.a < 1.0f) {
-            color.a = 2.0f * fade_rate + color.a;
+            color.a = __fmadds(2.0f, fade_rate, color.a);
         }
         if (scale.x < 1.0f) {
-            scale.x = 2.0f * fade_rate + scale.x;
-            scale.z = 2.0f * fade_rate + scale.z;
+            scale.x = __fmadds(2.0f, fade_rate, scale.x);
+            scale.z = __fmadds(2.0f, fade_rate, scale.z);
         }
         break;
     case 1:
@@ -87,7 +85,6 @@ void TPhotonMagicSquare::run_task() {
         frame = 0.0f;
     }
 }
-#pragma pop
 
 NJS_ARGB TPhotonMagicSquare::color_palette[6] = {
     { 0.0f, 1.0f, 0.15f, 0.5f },

@@ -62,6 +62,7 @@
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 TechniqueParams calculated_technique_params;
 // Per player: the technique boosts of the equipped weapon and shield.
@@ -222,6 +223,7 @@ inline s32 lowered_charge_speed(s32 level) {
     return clamp_nonnegative_int(calculated_technique_params.charge_speed - clamp_nonnegative_int(level - 4));
 }
 
+#pragma fp_contract on
 TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client) {
     s32 capped = 15;
     if (level < 15) {
@@ -235,7 +237,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
     }
     calculated_technique_params.copy(&technique_param_table[technique]);
     if (technique != TECHNIQUE_REVERSER && technique != TECHNIQUE_RYUKER) {
-        calculated_technique_params.tp_cost += level * (calculated_technique_params.tp_cost_percent / 100.0f);
+        FUSED_ADD_TO(calculated_technique_params.tp_cost, level, (calculated_technique_params.tp_cost_percent / 100.0f));
     }
     switch (technique) {
     case TECHNIQUE_FOIE:
@@ -418,6 +420,7 @@ TechniqueParams *calc_technique_parameters(int technique, s32 level, u16 client)
     }
     return &calculated_technique_params;
 }
+#pragma fp_contract reset
 
 void TTecCtrl::render() {  }
 

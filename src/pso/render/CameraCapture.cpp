@@ -403,8 +403,6 @@ void release_shadow_map_texture() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void begin_shadow_map_pass() {
     Mtx44 proj;
     Vec dir;
@@ -426,9 +424,9 @@ void begin_shadow_map_pass() {
     dir.z = camera_ctrl_instance->tgt.z - camera_ctrl_instance->pos.z;
     if (0.0f != vec_squared_length(&dir)) {
         normalize_vector(&dir);
-        shadow_light_position.x = camera_ctrl_instance->pos.x + 0.4f * (256.0f * dir.x);
+        shadow_light_position.x = __fmadds(0.4f, 256.0f * dir.x, camera_ctrl_instance->pos.x);
         shadow_light_position.y = camera_ctrl_instance->pos.y;
-        shadow_light_position.z = camera_ctrl_instance->pos.z + 0.4f * (256.0f * dir.z);
+        shadow_light_position.z = __fmadds(0.4f, 256.0f * dir.z, camera_ctrl_instance->pos.z);
     } else {
         shadow_light_position.x = 0.0f;
         shadow_light_position.y = 0.0f;
@@ -452,7 +450,7 @@ void begin_shadow_map_pass() {
 }
 
 s32 is_in_shadow_range(const Vec *pos, f32 radius) {
-    if ((camera_ctrl_instance != NULL) && (((radius * radius) + horizontal_distance_squared(pos, &shadow_light_position)) <= 8537.761f)) {
+    if ((camera_ctrl_instance != NULL) && (__fmadds(radius, radius, horizontal_distance_squared(pos, &shadow_light_position)) <= 8537.761f)) {
         return 1;
     }
     return 0;
@@ -484,7 +482,6 @@ void end_shadow_map_pass() {
     }
 }
 
-#pragma pop
 void bind_shadow_map_texture() {
     if (!is_split_screen() && is_shadow_pass_active()) {
         set_texture_list(&shadow_map_texture_list);

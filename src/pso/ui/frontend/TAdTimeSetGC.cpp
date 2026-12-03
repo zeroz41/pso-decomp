@@ -36,6 +36,7 @@
 #include "pso/ui/charcreate/CharacterPreview.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "fused.h"
 
 #pragma push
 #pragma defer_codegen off
@@ -89,7 +90,7 @@ static const NJS_POINT2 time_set_menu_pos = {
 };
 static const f32 time_set_menu_width = time_set_message_size[0] - 40.0f;
 static f32 time_set_calendar_pos[2] = {
-    time_set_message_pos[0] + 0.5f * time_set_message_size[0],
+    FUSED_ADD_MUL(time_set_message_pos[0], 0.5f, time_set_message_size[0]),
     (time_set_message_pos[1] + time_set_message_size[1]) - 85.0f,
 };
 static TAdTimeSetGCState time_set_state_table[25] = {
@@ -1044,7 +1045,7 @@ void T_ATS_DrawCalendar::render() {
     if (visible != 0) {
         T_ATS_DrawCalendarPos p = pos;
         s = get_localized_text_entry(28, 12);
-        draw_menu_font_string_white(s, -(0.5f * (f32)calc_text_width(s) - p.x), p.y);
+        draw_menu_font_string_white(s, __fnmsubs(0.5f, (f32)calc_text_width(s), p.x), p.y);
         p.y += 30.0f;
         getDateStamp(&date);
         wd = date.weekday + 13;
@@ -1063,7 +1064,7 @@ void T_ATS_DrawCalendar::render() {
         draw_menu_font_string_white(s, p.x + w, p.y);
         p.y += 22.0f;
         sprintf(buf, "%02d:%02d:%02d", date.hour, date.minute, date.second);
-        draw_menu_font_string_white(buf, -(0.5f * (f32)calc_text_width(buf) - p.x), p.y);
+        draw_menu_font_string_white(buf, __fnmsubs(0.5f, (f32)calc_text_width(buf), p.x), p.y);
     }
 }
 
@@ -1076,3 +1077,6 @@ void T_ATS_DrawCalendar::enable_calendar_draw() {
 void T_ATS_DrawCalendar::disable_calendar_draw() {
     visible = 0;
 }
+
+// The static initialisers are compiled here, at the end of the file.
+#pragma fp_contract on

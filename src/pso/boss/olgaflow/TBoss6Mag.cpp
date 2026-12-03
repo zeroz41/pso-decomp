@@ -48,6 +48,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 #pragma defer_codegen on
 #pragma inline_depth(1)
@@ -504,8 +505,6 @@ s32 TBoss6Mag::snap_to_shoulder() {
     return 1;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TBoss6Mag::fly_toward_target() {
     Vec tgt;
     Vec d;
@@ -546,8 +545,8 @@ s32 TBoss6Mag::fly_toward_target() {
         rotation.y = step_angle_toward(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)), ANGLE_DEGREES(8));
         rotation.x = approach_angle_limited(rotation.x, 0, ANGLE_DEGREES(8));
         VecCopy(&a, &position);
-        a.x += 4.4444447f * sin_table_lookup(rotation.y);
-        a.z += 4.4444447f * cos_table_lookup(rotation.y);
+        a.x = __fmadds(4.4444447f, sin_table_lookup(rotation.y), a.x);
+        a.z = __fmadds(4.4444447f, cos_table_lookup(rotation.y), a.z);
         if (project_actor_to_ground(this, &a, 0) == 0) {
             position.x = a.x;
             position.z = a.z;
@@ -585,9 +584,7 @@ s32 TBoss6Mag::fly_toward_target() {
     vec3_add_to(&position, &r);
     return 0;
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TBoss6Mag::turn_toward_target() {
     Vec v;
@@ -606,10 +603,10 @@ void TBoss6Mag::turn_toward_target() {
             VecCopy(&v, &home_position);
         } else {
             s32 ang;
-            ang = (s32)(12288.0f * apply_direction_sign(1.0f) + (f32)owner->rotation.y);
+            ang = (s32)FUSED_MUL_ADD(12288.0f, apply_direction_sign(1.0f), (f32)owner->rotation.y);
             VecCopy(&v, &owner->position);
-            v.x += 50.0f * sin_table_lookup(ang);
-            v.z += 50.0f * cos_table_lookup(ang);
+            v.x = __fmadds(50.0f, sin_table_lookup(ang), v.x);
+            v.z = __fmadds(50.0f, cos_table_lookup(ang), v.z);
         }
         v.y = 30.0f;
     } else {
@@ -628,7 +625,7 @@ void TBoss6Mag::turn_toward_target() {
     rotation.y = step_angle_toward(rotation.y, yaw, turn);
     rotation.x = approach_angle_limited(rotation.x, pitch, 0x1B4);
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss6Mag::apply_random_drift() {
     Vec v;
@@ -650,7 +647,6 @@ void TBoss6Mag::revive() {
     sync_hp();
 }
 
-#pragma push
 #pragma fp_contract on
 void TBoss6Mag::send_mine_targets() {
     Vec pts[3];
@@ -659,18 +655,18 @@ void TBoss6Mag::send_mine_targets() {
     s32 ang;
     f32 r;
     for (i = 0; i < ARRAY_COUNT(boss6_mag_mine_spread_angles); i++) {
-        ang = rotation.y + boss6_mag_mine_spread_angles[i] + (s32)(4096.0f * (0.5f - (1.0f / 32768.0f) * (f32)rand()));
-        r = 40.0f * ((1.0f / 32768.0f) * (f32)rand()) + 80.0f;
+        ang = rotation.y + boss6_mag_mine_spread_angles[i] + (s32)(4096.0f * FUSED_SUB_MUL(0.5f, 1.0f / 32768.0f, (f32)rand()));
+        r = __fmadds(40.0f, (1.0f / 32768.0f) * (f32)rand(), 80.0f);
         p = &pts[i];
         VecCopy(p, &node_positions[0]);
-        p->x = r * sin_table_lookup(ang) + p->x;
+        p->x = __fmadds(r, sin_table_lookup(ang), p->x);
         p->y = 0.0f;
-        p->z = r * cos_table_lookup(ang) + p->z;
+        p->z = __fmadds(r, cos_table_lookup(ang), p->z);
         TBoss6Rock::push_out_of_rocks(p, 10.0f);
     }
     send_6xAD_grid_positions(index, pts, 3);
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss6Mag::set_mine_targets_by_index(s32 index, Vec *points, s32 count) {
     TBoss6Mag *mag = TBoss6Mag::instance_slots[index];
@@ -749,8 +745,6 @@ s32 TBoss6Mag::is_action_ready() {
     return 0;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TBoss6Mag::is_target_in_front_range() {
     TObjPlayer *player = NULL;
     if (chase_target.client_id != NO_ENTITY_ID) {
@@ -770,15 +764,14 @@ s32 TBoss6Mag::is_target_in_front_range() {
     }
     Vec c;
     VecCopy(&c, &b);
-    c.x += 90.0f * sin_table_lookup(rotation.y);
+    c.x = __fmadds(90.0f, sin_table_lookup(rotation.y), c.x);
     c.y = 0.0f;
-    c.z += 90.0f * cos_table_lookup(rotation.y);
+    c.z = __fmadds(90.0f, cos_table_lookup(rotation.y), c.z);
     if (xyz_distance(&c, &a) <= 100.0f) {
         return 1;
     }
     return 0;
 }
-#pragma pop
 
 s32 TBoss6Mag::calc_dir_angles(s32 *yaw, s32 *pitch, Vec *dir) {
     Vec v;

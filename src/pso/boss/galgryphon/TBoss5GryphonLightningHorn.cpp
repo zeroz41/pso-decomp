@@ -21,6 +21,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/player/TObjPlayer.h"
 #include <ginja/BoxCollision.h>
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -28,8 +29,6 @@ const char *TBoss5GryphonLightningHorn::name = "TBoss5GryphonLightningHorn";
 
 void TBoss5GryphonLightningHorn::queue_destruction() { TObject::queue_destruction(); }
 
-#pragma push
-#pragma fp_contract on
 #define CHECK_DISTANCE_STEP() \
     { \
         f32 xx = d.x * d.x; \
@@ -38,9 +37,9 @@ void TBoss5GryphonLightningHorn::queue_destruction() { TObject::queue_destructio
         if (newton_sqrtf(zz + (xx + yy)) <= dist) { \
             return 0; \
         } \
-        to->x = dir->x * dist + from->x; \
-        to->y = dir->y * dist + from->y; \
-        to->z = dir->z * dist + from->z; \
+        to->x = __fmadds(dir->x, dist, from->x); \
+        to->y = __fmadds(dir->y, dist, from->y); \
+        to->z = __fmadds(dir->z, dist, from->z); \
         return 1; \
     }
 s32 TBoss5GryphonLightningHorn::clamp_to_segment(Vec *from, Vec *dir, Vec *to, f32 dist) {
@@ -66,7 +65,6 @@ s32 TBoss5GryphonLightningHorn::clamp_to_segment(Vec *from, Vec *dir, Vec *to, f
     CHECK_DISTANCE_STEP()
 }
 #undef CHECK_DISTANCE_STEP
-#pragma pop
 
 void TBoss5GryphonLightningHorn::apply_lightning_effect() {
     Line ray;
@@ -103,7 +101,6 @@ void TBoss5GryphonLightningHorn::apply_lightning_effect() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TBoss5GryphonLightningHorn::rebuild_lightning_segments() {
     Vec q;
@@ -140,13 +137,13 @@ void TBoss5GryphonLightningHorn::rebuild_lightning_segments() {
         VecCopy(&segments[i].pos, &p);
         vec3_add_to(&p, &d);
     }
-    r = 25.0f * ((1.0f / 32768.0f) * (f32)rand()) + 10.0f;
+    r = FUSED_MUL_ADD(25.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
     for (i = 1; i < segment_count - 1; i++) {
         segments[i].pos.y += r;
     }
     this->update_endpoints();
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss5GryphonLightningHorn::render() {}
 

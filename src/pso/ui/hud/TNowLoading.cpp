@@ -15,14 +15,12 @@ const char *now_loading_class_name = "TNowLoading";
 
 void TNowLoading::render() {  }
 
-#pragma push
-#pragma fp_contract on
 void TNowLoading::run_task() {
     Vec marker_position;
     if (camera_ctrl_instance == NULL) {
-        this->m_position.x = (65.0f * ninja_camera.vx) + ninja_camera.px;
-        this->m_position.y = (65.0f * ninja_camera.vy) + ninja_camera.py;
-        this->m_position.z = (65.0f * ninja_camera.vz) + ninja_camera.pz;
+        this->m_position.x = __fmadds(65.0f, ninja_camera.vx, ninja_camera.px);
+        this->m_position.y = __fmadds(65.0f, ninja_camera.vy, ninja_camera.py);
+        this->m_position.z = __fmadds(65.0f, ninja_camera.vz, ninja_camera.pz);
         if (this->m_particles[0] != NULL) {
             this->m_particles[0]->set_position(&this->m_position);
         }
@@ -36,9 +34,9 @@ void TNowLoading::run_task() {
             this->m_particles[3]->set_position(&this->m_position);
         }
     } else {
-        marker_position.x = (65.0f * ninja_camera.vx) + ninja_camera.px;
-        marker_position.y = (65.0f * ninja_camera.vy) + ninja_camera.py;
-        marker_position.z = (65.0f * ninja_camera.vz) + ninja_camera.pz;
+        marker_position.x = __fmadds(65.0f, ninja_camera.vx, ninja_camera.px);
+        marker_position.y = __fmadds(65.0f, ninja_camera.vy, ninja_camera.py);
+        marker_position.z = __fmadds(65.0f, ninja_camera.vz, ninja_camera.pz);
         if (this->m_particles[0] != NULL) {
             this->m_particles[0]->set_position(&marker_position);
         }
@@ -53,7 +51,6 @@ void TNowLoading::run_task() {
         }
     }
 }
-#pragma pop
 
 TNowLoading::~TNowLoading() {
     if (this->m_particles[0] != NULL) { this->m_particles[0]->queue_destruction(); this->m_particles[0] = NULL; }
@@ -63,8 +60,6 @@ TNowLoading::~TNowLoading() {
 }
 
 
-#pragma push
-#pragma fp_contract on
 TNowLoading::TNowLoading(TObject *parent, Vec *pos) : TObject(parent) {
     Vec dir;
     s32 out[3];
@@ -77,9 +72,9 @@ TNowLoading::TNowLoading(TObject *parent, Vec *pos) : TObject(parent) {
     dir.y = -ninja_camera.vy;
     dir.z = -ninja_camera.vz;
     direction_to_rotation_xz((u8 *)&dir, &out[0], &out[2]);
-    this->m_position.x = 65.0f * ninja_camera.vx + ninja_camera.px;
-    this->m_position.y = 65.0f * ninja_camera.vy + ninja_camera.py;
-    this->m_position.z = 65.0f * ninja_camera.vz + ninja_camera.pz;
+    this->m_position.x = __fmadds(65.0f, ninja_camera.vx, ninja_camera.px);
+    this->m_position.y = __fmadds(65.0f, ninja_camera.vy, ninja_camera.py);
+    this->m_position.z = __fmadds(65.0f, ninja_camera.vz, ninja_camera.pz);
     this->m_particles[0] = NULL;
     this->m_particles[1] = NULL;
     this->m_particles[2] = NULL;
@@ -87,7 +82,6 @@ TNowLoading::TNowLoading(TObject *parent, Vec *pos) : TObject(parent) {
     new TAdLoadNetworkGC(this, &this->m_position);
     new TLoadingCur(this, &this->m_position);
 }
-#pragma pop
 
 void TNowLoading::cleanup() {  }
 void TNowLoading::setup() {  }

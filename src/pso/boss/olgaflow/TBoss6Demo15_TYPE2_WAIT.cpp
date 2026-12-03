@@ -22,6 +22,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 const char *TBoss6Demo15_TYPE2_WAIT::class_name = "TBoss6Demo15_TYPE2_WAIT";
@@ -58,18 +59,17 @@ void TBoss6Demo15_TYPE2_WAIT::draw_parts() {
 
 s32 TBoss6Demo15_TYPE2_WAIT::get_plot_state() { return player_near; }
 
-#pragma push
 #pragma fp_contract on
 void TBoss6Demo15_TYPE2_WAIT::update_orbit_position() {
-    f32 radius = (40.0f * sin_table_lookup(radius_phase)) + 230.0f;
+    f32 radius = FUSED_MUL_ADD(40.0f, sin_table_lookup(radius_phase), 230.0f);
     f32 s = sin_table_lookup(orbit_angle);
     f32 c = cos_table_lookup(orbit_angle);
     VecCopy(&position, &wait_demo_orbit_center);
-    position.x = (s * radius) + position.x;
-    position.z = (c * radius) + position.z;
+    position.x = __fmadds(s, radius, position.x);
+    position.z = __fmadds(c, radius, position.z);
     position.y += 20.0f;
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss6Demo15_TYPE2_WAIT::advance_offset() {
     orbit_angle += 54.613335f;

@@ -5,6 +5,7 @@
 #include "pso/ui/charcreate/CharacterAppearance.h"
 #include "pso/system/task/TObject.h"
 #include <dolphin/mtx.h>
+#include "fused.h"
 
 class TObjDFBeamCursor : public TObject {
 public:
@@ -57,7 +58,7 @@ void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist
 struct YutaiRange {
     f32 min;
     f32 max;
-    f32 lerp(f32 t) const { return t * (max - min) + min; }
+    f32 lerp(f32 t) const { return FUSED_MUL_ADD(t, max - min, min); }
 };
 
 #endif

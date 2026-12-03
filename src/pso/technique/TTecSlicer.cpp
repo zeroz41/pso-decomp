@@ -163,15 +163,12 @@ void TTecSlicer::destroy_on_collision() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TTecSlicer::advance_position() {
     VecCopy(&prev_position, &position);
-    position.x = direction.x * speed + position.x;
-    position.y = direction.y * speed + position.y;
-    position.z = direction.z * speed + position.z;
+    position.x = __fmadds(direction.x, speed, position.x);
+    position.y = __fmadds(direction.y, speed, position.y);
+    position.z = __fmadds(direction.z, speed, position.z);
 }
-#pragma pop
 
 // Starts the slicer halfway between the two joints it was thrown from.
 void TTecSlicer::set_launch_midpoint(TObjPlayer *player, Vec *first, Vec *second) {

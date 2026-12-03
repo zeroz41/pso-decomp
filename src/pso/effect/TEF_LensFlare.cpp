@@ -204,7 +204,7 @@ void TEF_LensFlare::render() {
             fade = 1.0f - t;
             i = 0;
             while (i++ < 9) {
-                f32 size = e->size * (1.0f - fade * e->shrink);
+                f32 size = e->size * __fnmsubs(fade, e->shrink, 1.0f);
                 if (size < 0.0f) {
                     size = 0.0f;
                 }
@@ -214,8 +214,8 @@ void TEF_LensFlare::render() {
                 tint.argb.b = 0xFF;
                 tint.argb.a = (s32)(255.0f * (t * e->brightness));
                 sprite->color = tint.color;
-                at.x = dx * e->position + screen[0];
-                at.y = dy * e->position + screen[1];
+                at.x = __fmadds(dx, e->position, screen[0]);
+                at.y = __fmadds(dy, e->position, screen[1]);
                 at.z = 0.0f;
                 VecCopy(sprite_pos, &at);
                 sprite->scale_x = size;

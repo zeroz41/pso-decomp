@@ -438,8 +438,6 @@ TWindowMenu *TWindowSubShortMail::create_menu(void) {
     return list;
 }
 
-#pragma push
-#pragma fp_contract on
 TWindowMenu *TWindowSubShortMail::build_menu(void) {
     TWindowMenu *list;
     s32 msg;
@@ -458,7 +456,6 @@ TWindowMenu *TWindowSubShortMail::build_menu(void) {
     return list;
 }
 
-#pragma pop
 TKeyBoardControl *TWindowSubShortMail::create_keyboard() {
     TKeyBoardControl *keyboard = new TKeyBoardControl(tl_00, 198, 5, 4, local_client_id);
     keyboard->set_composer_flag62_bit4();

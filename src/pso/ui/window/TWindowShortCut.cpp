@@ -51,7 +51,6 @@ WindowDescriptor window_short_cut_layout = {
 static const u8 shortcut_kind_sprites[] = {0x12, 0x10, 0x11};
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_propagation off
 void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     u8 icon;
@@ -102,8 +101,8 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         preview->flags |= 2;
         size.x = 0.1f + (8.0f + preview->width);
         size.y = 3.0f + (20.0f + preview->height);
-        position.x = round_away_from_zero(position.x - 0.5f * size.x);
-        position.y = round_away_from_zero(position.y - 0.5f * size.y);
+        position.x = round_away_from_zero(__fnmsubs(0.5f, size.x, position.x));
+        position.y = round_away_from_zero(__fnmsubs(0.5f, size.y, position.y));
         preview_window = create_quest_message_window_at(&position, &size);
         dispatch_message_window_text(preview_window, text, 0x402);
         preview_window->set_depth(50060.0f);
@@ -118,8 +117,8 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         preview->flags |= 2;
         size.x = 0.1f + (8.0f + preview->width);
         size.y = 3.0f + (20.0f + preview->height);
-        position.x = round_away_from_zero(position.x - 0.5f * size.x);
-        position.y = round_away_from_zero(position.y - 0.5f * size.y);
+        position.x = round_away_from_zero(__fnmsubs(0.5f, size.x, position.x));
+        position.y = round_away_from_zero(__fnmsubs(0.5f, size.y, position.y));
         preview_window = create_quest_message_window_at(&position, &size);
         dispatch_message_window_text(preview_window, get_shared_text_buffer(), 2);
         preview_window->set_depth(50060.0f);
@@ -133,9 +132,9 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
         width = 203.0f;
         height = 78.0f;
         size.x = width;
-        position.x -= 0.5f * width;
+        position.x = __fnmsubs(0.5f, width, position.x);
         size.y = height;
-        position.y -= 0.5f * height;
+        position.y = __fnmsubs(0.5f, height, position.y);
         TWindowChatSymbol *symbol = new TWindowChatSymbol(&position, &size);
         symbol_preview = symbol;
         symbol_preview->set_selection(preset);

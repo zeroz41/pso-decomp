@@ -7,6 +7,7 @@
 #include "pso/system/NinjaTypes.h"
 #include <stdlib.h>
 #include "pso/system/vector.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -70,25 +71,26 @@ void TObjCMHexTile::run_task() {
 TObjCMHexTile::~TObjCMHexTile() {}
 
 #pragma push
-#pragma fp_contract on
 #pragma push
 #pragma opt_lifetimes off
+#pragma fp_contract on
 TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
     s32 v;
     this->m_name = cm_hex_tile_name;
-    this->state_end_frame[0] = v = 22.0f * ((1.0f / 32768.0f) * (f32)rand()) + 7.0f;
-    this->state_end_frame[1] = v = (f32)v + (7.0f * ((1.0f / 32768.0f) * (f32)rand()) + 22.0f);
-    v = (f32)v + (45.0f * ((1.0f / 32768.0f) * (f32)rand()) + 30.0f);
+    this->state_end_frame[0] = v = FUSED_MUL_ADD(22.0f, (1.0f / 32768.0f) * (f32)rand(), 7.0f);
+    this->state_end_frame[1] = v = (f32)v + __fmadds(7.0f, (1.0f / 32768.0f) * (f32)rand(), 22.0f);
+    v = (f32)v + FUSED_MUL_ADD(45.0f, (1.0f / 32768.0f) * (f32)rand(), 30.0f);
     this->state_end_frame[2] = v;
-    this->scale_rate = 0.033333335f * ((1.0f / 32768.0f) * (f32)rand()) + 0.008333334f;
-    this->drift_offset.x = 20.0f * ((1.0f / 32768.0f) * (f32)rand()) - 10.0f;
-    this->drift_offset.y = 20.0f * ((1.0f / 32768.0f) * (f32)rand()) - 10.0f;
+    this->scale_rate = FUSED_MUL_ADD(0.033333335f, (1.0f / 32768.0f) * (f32)rand(), 0.008333334f);
+    this->drift_offset.x = __fmsubs(20.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
+    this->drift_offset.y = __fmsubs(20.0f, (1.0f / 32768.0f) * (f32)rand(), 10.0f);
     copy_vec2(&this->pos, pos);
     this->alpha = 0.0f;
     this->scale = 1.0f;
     this->frame = 0;
     this->state = 0;
 }
+#pragma fp_contract reset
 #pragma pop
 
 #pragma pop

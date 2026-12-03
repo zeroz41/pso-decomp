@@ -66,17 +66,14 @@ void MaterialShadeFade::reset_color() { phase = 2.0f; this->color.a = 0.0f; this
 void MaterialShadeFade::set_rate_from_divisor(s32 divisor) {
     this->rate = (f32) (2.0f / (f32) divisor);
 }
-#pragma push
-#pragma fp_contract on
 void MaterialShadeFade::start_fade_out() {
     set_rate_from_divisor(10);
-    phase = 10.0f * rate + 2.0f;
+    phase = __fmadds(10.0f, rate, 2.0f);
     color.a = 1.0f;
     color.r = 1.0f;
     color.g = 1.0f;
     color.b = 1.0f;
 }
-#pragma pop
 
 void MaterialShadeFade::start_fade_in() {
     set_rate_from_divisor(10);

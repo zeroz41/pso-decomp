@@ -69,8 +69,6 @@ TDubchikPart::~TDubchikPart() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TDubchikPart::run_task() {
     f32 t;
     f32 step;
@@ -112,8 +110,8 @@ void TDubchikPart::run_task() {
         dist_sq = velocity.x * velocity.x + velocity.z * velocity.z;
         if (dist_sq > 25.0f) {
             t = 0.8f / newton_sqrtf(dist_sq);
-            pos.x = velocity.x * t + pos.x;
-            pos.z = velocity.z * t + pos.z;
+            pos.x = __fmadds(velocity.x, t, pos.x);
+            pos.z = __fmadds(velocity.z, t, pos.z);
         } else if (fabs_float(velocity.y) > 5.0f) {
             if (velocity.y > 0.0f) {
                 step = 0.8f;
@@ -130,7 +128,6 @@ void TDubchikPart::run_task() {
         break;
     }
 }
-#pragma pop
 
 void TDubchikPart::render() {
     set_texture_list(dubchik_texlist);

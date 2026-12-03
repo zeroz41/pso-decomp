@@ -154,6 +154,7 @@ TObjEnePanBARA *TObjEnePanarms::create_bara(EnemyPlacement *setData, s32 index) 
 }
 
 #include "pso/enemy/panarms/TObjEnePanBARAHelpers.h"
+#include "fused.h"
 
 TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 index) : TObjEnemy(parent) {
     s32 i;
@@ -369,8 +370,6 @@ void TObjEnePanBARA::update_linked_effect() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEnePanBARA::run_death_reaction() {
     s32 st = this->state;
     switch (st) {
@@ -381,15 +380,14 @@ void TObjEnePanBARA::run_death_reaction() {
         if (st == 0) {
             this->rotation.y = this->body->rotation.y + panarms_turn_delta_table[this->half_index];
             VecCopy(&this->position, &this->body->position);
-            this->position.x += 10.0f * sin_table_lookup(this->rotation.y);
-            this->position.z += 10.0f * cos_table_lookup(this->rotation.y);
+            this->position.x = __fmadds(10.0f, sin_table_lookup(this->rotation.y), this->position.x);
+            this->position.z = __fmadds(10.0f, cos_table_lookup(this->rotation.y), this->position.z);
             VecCopy(&this->body_center, &this->position);
         }
         set_state(7);
         break;
     }
 }
-#pragma pop
 
 void TObjEnePanBARA::run_hit_reaction() {
     switch (state) {
@@ -487,7 +485,6 @@ void TObjEnePanBARA::set_links(TObjEnePanarms *body, TObjEnePanBARA *partner) {
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
-#pragma fp_contract on
 void TObjEnePanBARA::calc_part_position(Vec *pos, s32 *rotation) {
     f32 x;
     f32 z;
@@ -499,8 +496,8 @@ void TObjEnePanBARA::calc_part_position(Vec *pos, s32 *rotation) {
     s = sin_table_lookup(this->body->rotation.y);
     c = cos_table_lookup(this->body->rotation.y);
     VecCopy(pos, &this->body->position);
-    pos->x += x * c + z * s;
-    pos->z += -x * s + z * c;
+    pos->x += __fmadds(x, c, z * s);
+    pos->z += __fmadds(-x, s, z * c);
     if (rotation != NULL) {
         *rotation = this->body->rotation.y - panbara_part_rotation_table[this->half_index];
     }
@@ -520,7 +517,6 @@ void TObjEnePanBARA::calc_default_part_position() {
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
-#pragma fp_contract on
 void TObjEnePanBARA::update_offset_from_parent() {
     f32 x;
     f32 z;
@@ -531,8 +527,8 @@ void TObjEnePanBARA::update_offset_from_parent() {
     s = sin_table_lookup(this->body->rotation.y);
     c = cos_table_lookup(this->body->rotation.y);
     VecCopy(&this->rejoin_position, &this->body->position);
-    this->rejoin_position.x += x * c + z * s;
-    this->rejoin_position.z += -x * s + z * c;
+    this->rejoin_position.x += __fmadds(x, c, z * s);
+    this->rejoin_position.z += __fmadds(-x, s, z * c);
     this->rejoin_rotation = this->body->rotation.y;
     this->rejoin_rotation += panbara_parent_rotation_table[this->half_index];
 }
@@ -542,7 +538,6 @@ void TObjEnePanBARA::update_offset_from_parent() {
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
-#pragma fp_contract on
 s32 TObjEnePanBARA::try_move_with_detour(Vec *delta) {
     Vec dir = *delta;
     Vec t;
@@ -577,9 +572,9 @@ s32 TObjEnePanBARA::try_move_with_detour(Vec *delta) {
         }
         s = sin_table_lookup(ang);
         c = cos_table_lookup(ang);
-        nx = c * dir.x - s * dir.z;
+        nx = __fmsubs(c, dir.x, s * dir.z);
         dir.x = nx;
-        dir.z = s * nx + c * dir.z;
+        dir.z = __fmadds(s, nx, c * dir.z);
     }
     return 0;
 }
@@ -711,8 +706,6 @@ void TObjEnePanBARA::start_action() {
     set_requested_action(0);
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEnePanBARA::update_wait() {
     Vec v;
     Vec a;
@@ -756,8 +749,8 @@ void TObjEnePanBARA::update_wait() {
                 scale *= -1.0f;
             }
             VecCopy(&a, &p->position);
-            a.x += scale * cos_table_lookup(this->rotation.y);
-            a.z -= scale * sin_table_lookup(this->rotation.y);
+            a.x = __fmadds(scale, cos_table_lookup(this->rotation.y), a.x);
+            a.z = __fnmsubs(scale, sin_table_lookup(this->rotation.y), a.z);
             subtract_vector(&a, &position);
             a.y = 0.0f;
             if (vector_length(&a) <= 0.01f) {
@@ -800,7 +793,6 @@ void TObjEnePanBARA::update_wait() {
         set_state(9);
     }
 }
-#pragma pop
 
 void TObjEnePanBARA::init_state_1() {
     collision_body_parts->flags |= 1;
@@ -859,7 +851,6 @@ void TObjEnePanBARA::init_state_16() {
     set_requested_action(1);
 }
 
-#pragma push
 #pragma fp_contract on
 void TObjEnePanBARA::update_slide_in() {
     Vec step;
@@ -882,13 +873,13 @@ void TObjEnePanBARA::update_slide_in() {
         step.y *= fraction;
         step.z *= fraction;
         vec3_add_to(&position, &step);
-        this->rotation.y = (s32) ((fraction * (f32) angle_diff_s16(this->rotation.y, this->rejoin_rotation)) + (f32) this->rotation.y);
+        this->rotation.y = (s32) FUSED_MUL_ADD(fraction, (f32) angle_diff_s16(this->rotation.y, this->rejoin_rotation), (f32) this->rotation.y);
     } else if (frames_left == 0) {
         set_requested_action(0);
     }
     this->action_timer--;
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TObjEnePanBARA::restore_from_linked_object() {
     collision_body_parts->flags &= ~1;
@@ -923,8 +914,6 @@ void TObjEnePanBARA::apply_effect_if_flagged() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEnePanBARA::enter_dead() {
     Vec v;
     s32 motion;
@@ -934,7 +923,7 @@ void TObjEnePanBARA::enter_dead() {
     motion = 7;
     this->motion_flags &= ~MOTION_NO_BLEND;
     if (find_nearest_visible_player(this, &v, 500.0f) != NO_ENTITY_ID) {
-        if (v.x * sin_table_lookup(this->rotation.y) + v.z * cos_table_lookup(this->rotation.y) < 0.0f) {
+        if (__fmadds(v.x, sin_table_lookup(this->rotation.y), v.z * cos_table_lookup(this->rotation.y)) < 0.0f) {
             motion = 6;
         }
     }
@@ -943,7 +932,6 @@ void TObjEnePanBARA::enter_dead() {
     play_sound_effect(sound_ids[this->half_index], &position, 0, 0);
     this->action_timer = 164;
 }
-#pragma pop
 
 void TObjEnePanBARA::update_dead() {
     Vec v;
@@ -1119,8 +1107,6 @@ void TObjEnePanBARA::enter_call_partner() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEnePanBARA::update_call_partner() {
     if (partner->has_reached_partner()) {
         set_state(15);
@@ -1134,13 +1120,12 @@ void TObjEnePanBARA::update_call_partner() {
         set_state(2);
         return;
     }
-    this->rotation.y = approach_angle_limited(this->rotation.y, (int) ((s32) ((6144.0f * sin_table_lookup((int) (this->action_timer << 12))) + (f32) this->partner_angle)), ANGLE_DEGREES(24));
+    this->rotation.y = approach_angle_limited(this->rotation.y, (int) ((s32) __fmadds(6144.0f, sin_table_lookup((int) (this->action_timer << 12)), (f32) this->partner_angle)), ANGLE_DEGREES(24));
     if (!(this->action_timer & 0x3F)) {
         play_sound_effect(this->remap_sound_for_area(0x4003BC2D), &this->position, 0, 0);
     }
     this->spawn_periodic_particle();
 }
-#pragma pop
 
 void TObjEnePanBARA::start_phase2_timer150() {
     if (this->half_index != 0) {

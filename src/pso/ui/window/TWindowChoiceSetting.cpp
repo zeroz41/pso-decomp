@@ -14,6 +14,7 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/HeadingEntry.h"
+#include "fused.h"
 
 // One TU: the class-name string comes before
 // update_scroll_tween's u32->f32 double and run_task's s32->f32 double
@@ -23,7 +24,6 @@
 const char *TWindowChoiceSetting::class_name = "TWindowChoiceSetting";
 #pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TWindowChoiceSetting::update_scroll_tween() {
     f32 target;
@@ -41,10 +41,10 @@ void TWindowChoiceSetting::update_scroll_tween() {
         scroll_offset[1] = target;
         return;
     }
-    target += 0.5f * (this->target_size[1] - this->frame_size[1]);
+    FUSED_ADD_TO(target, 0.5f, this->target_size[1] - this->frame_size[1]);
     scroll_offset[1] += (target - scroll_offset[1]) / (f32)steps;
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TWindowChoiceSetting::begin_scroll(f32 height) {
     u16 flags = choice_flags;

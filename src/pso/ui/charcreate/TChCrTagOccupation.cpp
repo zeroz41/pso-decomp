@@ -5,9 +5,9 @@
 #include "pso/ui/charcreate/TChCrTagOccupation.h"
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 #include "pso/math/TMath.h"
+#include "fused.h"
 
 const char *chcr_tag_occupation_class_name = "TChCrTagOccupation";
-#pragma push
 #pragma fp_contract on
 void TChCrTagOccupation::draw_occupation() {
     f32 t;
@@ -23,7 +23,7 @@ void TChCrTagOccupation::draw_occupation() {
     }
     switch (TChCrCharSelect::get_selected_index()) {
     case 0:
-        s = 0.4f * m_highlight + 0.6f;
+        s = FUSED_MUL_ADD(0.4f, m_highlight, 0.6f);
         break;
     default:
         s = m_highlight;
@@ -32,13 +32,13 @@ void TChCrTagOccupation::draw_occupation() {
     if (is_selected()) {
         depth = -3.375f;
     } else {
-        depth = 0.3125f * s + -3.6875f;
+        depth = FUSED_MUL_ADD(0.3125f, s, -3.6875f);
     }
-    pos.x = 25.0f * (1.0f - t) + pos.x;
-    pos.y = 108.0f * (f32)m_index + pos.y;
-    draw_ui_sprite_shaded(id, &pos, &scale, depth, 1.0f, 0.75f * (s * s) + 0.25f);
+    pos.x = __fmadds(25.0f, 1.0f - t, pos.x);
+    pos.y = __fmadds(108.0f, (f32)m_index, pos.y);
+    draw_ui_sprite_shaded(id, &pos, &scale, depth, 1.0f, FUSED_MUL_ADD(0.75f, s * s, 0.25f));
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TChCrTagOccupation::render() { draw_occupation(); }
 
@@ -49,7 +49,6 @@ s32 TChCrTagOccupation::is_selected() {
 
 TChCrTagOccupation::~TChCrTagOccupation() {}
 
-#pragma push
 #pragma fp_contract on
 TChCrTagOccupation::TChCrTagOccupation(TObject *parent, s32 index) : TChCrTag(parent, index) {
     m_name = chcr_tag_occupation_class_name;
@@ -57,11 +56,10 @@ TChCrTagOccupation::TChCrTagOccupation(TObject *parent, s32 index) : TChCrTag(pa
     m_fade_out_step = -0.022222223f;
     m_highlight_in_step = 0.6666667f;
     m_highlight_out_step = -0.06666667f;
-    m_slide_start = 0.053333331f * (f32)m_index + 0.8f;
+    m_slide_start = FUSED_MUL_ADD(0.053333331f, (f32)m_index, 0.8f);
     m_slide_end = 1.0f;
 }
-#pragma pop
-
+#pragma fp_contract reset
 
 TChCrTagOccupation *TChCrTagOccupation::create(s32 index) {
     return new TChCrTagOccupation(tl_03, index);

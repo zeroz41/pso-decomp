@@ -27,6 +27,7 @@
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "fused.h"
 // The mag data files TItemMag::load_data_files reads.
 extern const char item_mag_motion_path[20] = "itemmagmotion.dat";
 extern const char item_mag_edit_path[20] = "ItemMagEdit.prs";
@@ -75,7 +76,6 @@ void TItemMagSub::clear_growth_flag() { clear_flags(0x40); }
 
 void TObject::disallow_rendering_shadows() { m_flags = (u16)(m_flags | 0x100); }
 
-#pragma push
 #pragma fp_contract on
 TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(mag) {
     s32 i;
@@ -93,14 +93,14 @@ TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(ma
         node_ids[i] = -1;
     }
     if (0.5 < player->appearance.height) {
-        owner_height_scale = 1.1f - 0.2f * player->appearance.height;
+        owner_height_scale = FUSED_SUB_MUL(1.1f, 0.2f, player->appearance.height);
     } else {
         owner_height_scale = 1.0f;
     }
     disallow_rendering();
     disallow_rendering_shadows();
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TItemMagSub::reset() {
     VecCopy((Vec *)translation_offset, &owner->body_center);
@@ -353,22 +353,18 @@ s32 TItemMagSub::get_world_position(Vec *output) {
     return 0;
 }
 
-#pragma push
-#pragma fp_contract on
 void mag_accumulate_drift(f32 *out, s32 *phase, f32 *amplitude, s32 *velocity, s8 *offset) {
     *phase += *velocity;
-    *out += *amplitude * sin_table_lookup(*phase + (s32)(DEGREES_TO_ANGLE * (f32)*offset));
+    *out = __fmadds(*amplitude, sin_table_lookup(*phase + (s32)(DEGREES_TO_ANGLE * (f32)*offset)), *out);
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 void lerp_follow_anchor(Vec *target, Vec *anchor, f32 *t) {
-    anchor->x += *t * (target->x - anchor->x);
-    anchor->y += *t * (target->y - anchor->y);
-    anchor->z += *t * (target->z - anchor->z);
+    FUSED_ADD_TO(anchor->x, *t, (target->x - anchor->x));
+    FUSED_ADD_TO(anchor->y, *t, (target->y - anchor->y));
+    FUSED_ADD_TO(anchor->z, *t, (target->z - anchor->z));
 }
-#pragma pop
+#pragma fp_contract reset
 
 void accumulate_mag_axis_oscillation(f32 *out, s32 *phase, MagAxisOscillationParameters *axis) {
     *phase = *phase + axis->phase_velocity;

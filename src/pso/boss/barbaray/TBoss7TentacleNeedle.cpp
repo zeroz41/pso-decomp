@@ -219,8 +219,6 @@ void TBoss7Tentacle::advance_path_position() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss7Tentacle::shape_strike_arc(f32 length) {
     s32 i;
     s32 prev, ang;
@@ -238,7 +236,7 @@ void TBoss7Tentacle::shape_strike_arc(f32 length) {
         f32 d = t - half;
         Vec *pt = (Vec *)((u8 *)segment_pos + (i + 2) * sizeof(Vec));
         pt->x = scale * t;
-        pt->y = scale * (d * (a * d) + h);
+        pt->y = scale * __fmadds(d, a * d, h);
     }
     segment_pos[2].x = 0.0f;
     segment_pos[2].y = 0.0f;
@@ -256,7 +254,7 @@ void TBoss7Tentacle::shape_strike_arc(f32 length) {
         ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dy, dx));
         segment_ang[j - 1] = ang - prev;
         prev = ang;
-        segment_pos[j].x = newton_sqrtf(dy * dy + dx * dx);
+        segment_pos[j].x = newton_sqrtf(__fmadds(dy, dy, dx * dx));
         segment_pos[j].y = 0.0f;
         segment_pos[j].z = 0.0f;
     }
@@ -266,15 +264,14 @@ void TBoss7Tentacle::shape_strike_arc(f32 length) {
         k = 1.0f - w;
         k *= segment_scale;
         for (i = 2; i < 12; i++) {
-            segment_pos[i].x = segment_pos[i].x * w + k * TBoss7Tentacle::segment_offsets[i].x;
+            segment_pos[i].x = __fmadds(segment_pos[i].x, w, k * TBoss7Tentacle::segment_offsets[i].x);
         }
-        segment_ang[2] = (s32)(16384.0f * (1.0f - bend) + (f32)segment_ang[2] * w);
+        segment_ang[2] = (s32)__fmadds(16384.0f, 1.0f - bend, (f32)segment_ang[2] * w);
         for (i = 3; i < 12; i++) {
             segment_ang[i] = (s32)((f32)segment_ang[i] * w);
         }
     }
 }
-#pragma pop
 
 // The original reaches each table here by its own symbol, not off the unit's pooled .rodata base.
 #pragma push
@@ -499,8 +496,6 @@ void TBoss7TentacleNeedle::destroy_instance() {
     boss7_tentacle_needle_motions[2] = NULL;
 }
 
-#pragma push
-#pragma fp_contract on
 TBoss7TentacleNeedle::TBoss7TentacleNeedle(TObject *parent, Vec *pos) : TObject(parent) {
     s32 *pos_s32 = (s32 *)pos;
     m_name = boss7_tentacle_needle_name_ptr;
@@ -508,9 +503,9 @@ TBoss7TentacleNeedle::TBoss7TentacleNeedle(TObject *parent, Vec *pos) : TObject(
     rotation[0] = 0;
     rotation[1] = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
     rotation[2] = 0;
-    position.x = 5.0f * ((1.0f / 32768.0f) * (f32)rand()) + pos->x - 2.5f;
+    position.x = __fmadds(5.0f, (1.0f / 32768.0f) * (f32)rand(), pos->x) - 2.5f;
     position.y = pos->y;
-    position.z = 5.0f * ((1.0f / 32768.0f) * (f32)rand()) + pos->z - 2.5f;
+    position.z = __fmadds(5.0f, (1.0f / 32768.0f) * (f32)rand(), pos->z) - 2.5f;
     state = 0;
     timer = 0;
     s32 w0; s32 w1; s32 w2; s32 v[3];
@@ -528,7 +523,6 @@ TBoss7TentacleNeedle::TBoss7TentacleNeedle(TObject *parent, Vec *pos) : TObject(
     motion = boss7_tentacle_needle_motions[0];
     frame = 0.0f;
 }
-#pragma pop
 
 TBoss7TentacleNeedle::~TBoss7TentacleNeedle() {
     if (particle_emitter != NULL) {

@@ -15,6 +15,7 @@
 #include "pso/ui/window/TWindowDD.h"
 #include <ginja/DebugFont.h>
 #include "types.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -24,8 +25,6 @@ const char *TeneFakeTecThunderEff::class_name = "TeneFakeTecThunderEff";
 __declspec(section ".data") NJS_TEXLIST fake_tec_texlist;
 u32 fake_tec_texture;
 
-#pragma push
-#pragma fp_contract on
 void TeneFakeTecThunderEff::build_beam_points() {
     f32 len;
     f32 ax;
@@ -56,9 +55,9 @@ void TeneFakeTecThunderEff::build_beam_points() {
     for (i = 0; i < target_point_count; i++) {
         f32 tt = (segment_length * i) / (target_point_count - 1);
         spacing[i] = tt;
-        base_points[i].x = dx * tt + ax;
-        base_points[i].y = dy * tt + ay;
-        base_points[i].z = dz * tt + az;
+        base_points[i].x = __fmadds(dx, tt, ax);
+        base_points[i].y = __fmadds(dy, tt, ay);
+        base_points[i].z = __fmadds(dz, tt, az);
     }
     point_count = target_point_count;
     fx = fabs_float(delta.x);
@@ -93,7 +92,7 @@ void TeneFakeTecThunderEff::build_beam_points() {
             v = k * rand_signed_unit();
             p->y = u;
             p->z = v;
-            p->x = inv * (u * e1 + v * e2);
+            p->x = inv * __fmadds(u, e1, v * e2);
             normalize_vector_safe(p);
             p++;
         }
@@ -115,7 +114,7 @@ void TeneFakeTecThunderEff::build_beam_points() {
             v = k * rand_signed_unit();
             p->z = u;
             p->x = v;
-            p->y = inv * (u * e1 + v * e2);
+            p->y = inv * __fmadds(u, e1, v * e2);
             normalize_vector_safe(p);
             p++;
         }
@@ -137,7 +136,7 @@ void TeneFakeTecThunderEff::build_beam_points() {
             v = k * rand_signed_unit();
             p->x = u;
             p->y = v;
-            p->z = inv * (u * e1 + v * e2);
+            p->z = inv * __fmadds(u, e1, v * e2);
             normalize_vector_safe(p);
             p++;
         }
@@ -150,11 +149,7 @@ void TeneFakeTecThunderEff::build_beam_points() {
     jitter[0] = 0.0f;
     jitter[point_count - 1] = 0.0f;
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
-#pragma fp_contract on
 void TeneFakeTecThunderEff::render() {
     TeneFakeTecThunderVertex verts[34];
     Vec out[17];
@@ -205,9 +200,9 @@ void TeneFakeTecThunderEff::render() {
         v.y = -v.y;
         a = sh * w;
         b = sw * w;
-        out[i].x = v.x * a + cx;
+        out[i].x = __fmadds(v.x, a, cx);
         sa[i] = a;
-        out[i].y = v.y * b + cy;
+        out[i].y = __fmadds(v.y, b, cy);
         sb[i] = b;
         out[i].z = w;
     }
@@ -224,7 +219,7 @@ void TeneFakeTecThunderEff::render() {
         curX = q->x;
         dy = curY - prevY;
         dx = curX - prevX;
-        inv = one / newton_sqrtf(dx * dx + dy * dy);
+        inv = one / newton_sqrtf(__fmadds(dx, dx, dy * dy));
         dx *= inv;
         dy *= inv;
         nx = one * (dy * sa[j]);
@@ -267,9 +262,7 @@ void TeneFakeTecThunderEff::render() {
     set_constant_material(&chunk_material_color_half_alpha_f32);
     model_render_flags = saved_model_render_flags;
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TeneFakeTecThunderEff::run_task() {
     s32 i;
@@ -277,18 +270,18 @@ void TeneFakeTecThunderEff::run_task() {
         build_beam_points();
         fake_tec_texture = fake_tec_texlist.textures[texture].texture->surface->id;
         for (i = 0; i < point_count; i++) {
-            jitter[i] = 4.0f * (0.1f * sin_table_lookup(timer * 0x1800) + 0.2f);
+            jitter[i] = 4.0f * FUSED_MUL_ADD(0.1f, sin_table_lookup(timer * 0x1800), 0.2f);
         }
         for (i = 0; i < point_count; i++) {
             f32 s = jitter[i];
-            points[i].x = jitter_dirs[i].x * s + base_points[i].x;
-            points[i].y = jitter_dirs[i].y * s + base_points[i].y;
-            points[i].z = jitter_dirs[i].z * s + base_points[i].z;
+            points[i].x = __fmadds(jitter_dirs[i].x, s, base_points[i].x);
+            points[i].y = __fmadds(jitter_dirs[i].y, s, base_points[i].y);
+            points[i].z = __fmadds(jitter_dirs[i].z, s, base_points[i].z);
         }
         timer++;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TeneFakeTecThunderEff::~TeneFakeTecThunderEff() {}
 

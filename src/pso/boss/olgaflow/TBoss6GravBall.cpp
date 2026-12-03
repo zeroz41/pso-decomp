@@ -139,8 +139,8 @@ void TBoss6GravBall::push_players() {
         }
         if (d <= 10.0f) {
             s32 a = pl->get_entity_id() << 14;
-            v.x = 2.5f * sin_table_lookup(a) + v.x;
-            v.z = 2.5f * cos_table_lookup(a) + v.z;
+            v.x = __fmadds(2.5f, sin_table_lookup(a), v.x);
+            v.z = __fmadds(2.5f, cos_table_lookup(a), v.z);
             flag = 1;
         } else {
             f32 s = -33.5f + d;
@@ -178,8 +178,8 @@ void TBoss6GravBall::pull_players() {
         VecCopy(&v, &ball_position);
         {
             s32 a = pl->get_entity_id() << 14;
-            v.x = 2.5f * sin_table_lookup(a) + v.x;
-            v.z = 2.5f * cos_table_lookup(a) + v.z;
+            v.x = __fmadds(2.5f, sin_table_lookup(a), v.x);
+            v.z = __fmadds(2.5f, cos_table_lookup(a), v.z);
         }
         subtract_vector(&v, &pl->position);
         v.y = 0.0f;

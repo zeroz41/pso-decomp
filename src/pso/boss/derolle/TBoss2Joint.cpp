@@ -65,7 +65,6 @@ void TBoss2Joint::apply_flash_color() {
 void TBoss2Joint::start_pad_flash() { start_flash(1); }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TBoss2Joint::update_flash_color() {
     f32 t;
@@ -79,9 +78,9 @@ void TBoss2Joint::update_flash_color() {
     if (t > 0.0f) {
         f32 a = 255.0f * t;
         f32 b = 255.0f * (1.0f - t);
-        color |= ((u32)(joint_base_color.r * b + flash_color.r * a) << 16) & 0xFF0000;
-        color |= ((u32)(joint_base_color.g * b + flash_color.g * a) << 8) & 0xFF00;
-        color |= (u8)(u32)(joint_base_color.b * b + flash_color.b * a);
+        color |= ((u32)__fmadds(joint_base_color.r, b, flash_color.r * a) << 16) & 0xFF0000;
+        color |= ((u32)__fmadds(joint_base_color.g, b, flash_color.g * a) << 8) & 0xFF00;
+        color |= (u8)(u32)__fmadds(joint_base_color.b, b, flash_color.b * a);
         flash -= 0.05f;
         if (flash < 0.0f) {
             flash = 0.0f;

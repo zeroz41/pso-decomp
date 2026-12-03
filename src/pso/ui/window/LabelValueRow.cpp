@@ -9,8 +9,8 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/NinjaTypes.h"
 #include <string.h>
+#include "fused.h"
 #pragma readonly_strings on
-#pragma fp_contract on
 
 void LabelValueRow::set_string(const char *string) {
     s32 len;
@@ -41,6 +41,7 @@ void LabelValueRow::set_text(const char *label_text, const char *string, s32 id)
     set_string(string);
 }
 
+#pragma fp_contract on
 void LabelValueRow::set_text(const char *label_text, s32 id) {
     s32 len;
 
@@ -53,8 +54,9 @@ void LabelValueRow::set_text(const char *label_text, s32 id) {
     }
     this->id = id;
     flags |= 0x15;
-    x = 208.5f - 0.5f * (f32)calc_text_width((char *)label_text);
+    x = FUSED_SUB_MUL(208.5f, 0.5f, (f32)calc_text_width((char *)label_text));
 }
+#pragma fp_contract reset
 
 void LabelValueRow::render(WindowDrawContext *context) {
     NJS_POINT2 pos;

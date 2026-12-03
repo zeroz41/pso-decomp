@@ -18,6 +18,7 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/system/BmlResource.h"
+#include "fused.h"
 
 NJS_TEXLIST *bg_multi_textures;
 s32 split_screen_hud_animation_frame;
@@ -85,7 +86,6 @@ void draw_tiled_background() {
     end_screen_draw();
 }
 
-#pragma push
 #pragma fp_contract on
 void draw_scanline_sweep() {
     s32 i;
@@ -97,7 +97,7 @@ void draw_scanline_sweep() {
         set_draw_texture_and_color(0, -1);
         i = 0;
         buf[0] = 0.0f;
-        buf[1] = 10.133333f * split_screen_hud_animation_frame + 176.0f;
+        buf[1] = FUSED_MUL_ADD(10.133333f, split_screen_hud_animation_frame, 176.0f);
         buf[2] = 64.0f;
         buf[3] = buf[1] + 64.0f;
         buf[4] = 0.5f;
@@ -114,7 +114,7 @@ void draw_scanline_sweep() {
         set_default_alpha_blend();
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void draw_bottom_bar() {
   s32 i;

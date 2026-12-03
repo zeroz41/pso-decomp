@@ -56,6 +56,7 @@
 #include "pso/boss/dragon/TObjBoss1Crater.h"
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 
 ChunkStripGrid *dragon_trail_grid;
@@ -71,23 +72,18 @@ s32 *dragon_trail_heading_source;
 const char *TObjBoss1MokoHill_SoloM::name = "TObjBoss1MokoHill_SoloM";
 const char *TObjBoss1MokoHill_Solo::name = "TObjBoss1MokoHill_Solo";
 
-#pragma fp_contract on
-
 s16 dragon_trail_grid_u[11];
 
 s16 dragon_trail_grid_v[11];
 
-#pragma push
-#pragma fp_contract on
 f32 rand_signed_unit(void) {
-    return 2.0f * (((1.0f / 32768.0f) * (f32) rand()) - 0.5f);
+    return 2.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f);
 }
 
 f32 random_range(f32 lo, f32 hi) {
-    return ((hi - lo) * ((1.0f / 32768.0f) * (f32) rand())) + lo;
+    return __fmadds(hi - lo, (1.0f / 32768.0f) * (f32) rand(), lo);
 }
 
-#pragma pop
 f32 apply_velocity_scale(Vec *vector, f32 radius, f32 height) {
     f32 distance;
     f32 scale;
@@ -459,7 +455,6 @@ s32 TObjBoss1MokoHill_SoloM::is_dragon_trail_damaging() {
     return height >= -10.0f;
 }
 
-#pragma push
 #pragma fp_contract on
 void TObjBoss1MokoHill_SoloM::run_task() {
     Vec pos;
@@ -481,7 +476,7 @@ void TObjBoss1MokoHill_SoloM::run_task() {
         d = calc_nearest_crater_distance(dragon_trail_position_source);
         height = base_height;
         if (0.0f != d && d < 95.0f) {
-            height = -30.0f - -0.31578946f * d;
+            height = FUSED_SUB_MUL(-30.0f, -0.31578946f, d);
             if (height > base_height) {
                 height = base_height;
             }
@@ -502,17 +497,17 @@ void TObjBoss1MokoHill_SoloM::run_task() {
             c = sin_table_lookup(ang);
             {
                 f32 k = 120.0f;
-                ax = c * k + dragon_trail_position_source->x;
-                az = s * k + dragon_trail_position_source->z;
+                ax = __fmadds(c, k, dragon_trail_position_source->x);
+                az = __fmadds(s, k, dragon_trail_position_source->z);
             }
             ang += (s32)(10000.0f * rand_signed_unit());
             s = cos_table_lookup(ang);
             c = sin_table_lookup(ang);
             {
                 f32 k = 50.0f;
-                pos.x = c * k + dragon_trail_position_source->x;
+                pos.x = __fmadds(c, k, dragon_trail_position_source->x);
                 pos.y = 0.0f;
-                pos.z = s * k + dragon_trail_position_source->z;
+                pos.z = __fmadds(s, k, dragon_trail_position_source->z);
             }
             vel.x = pos.x - ax;
             vel.z = pos.z - az;
@@ -547,8 +542,8 @@ void TObjBoss1MokoHill_SoloM::run_task() {
         }
     }
 }
+#pragma fp_contract reset
 
-#pragma pop
 void TObjBoss1MokoHill_SoloM::render() {
     TrailRaisedVertex *p;
     s32 i;
@@ -581,11 +576,12 @@ void TObjBoss1MokoHill_SoloM::render() {
     }
 }
 
+#pragma fp_contract on
 TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) : TObject(parent) {
     m_name = TObjBoss1MokoHill_Solo::name;
     VecCopy(&position, get_source_position());
     height = -32.0f;
-    peak_height = -(2.0f + 8.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    peak_height = FUSED_NEG_ADD_MUL(2.0f, 8.0f, (1.0f / 32768.0f) * (f32)rand());
     pad_3C = (s32)random_range(20.0f, 40.0f);
     timer = 0;
     state = 0;
@@ -596,6 +592,7 @@ TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) :
     }
     this->hold_time = hold_time;
 }
+#pragma fp_contract reset
 
 TObjBoss1MokoHill_Solo::~TObjBoss1MokoHill_Solo() {
 

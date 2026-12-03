@@ -191,8 +191,6 @@ TWindowMessageYesNo *TAdChrSelASlotGC::create_format_message_window(NJS_POINT2 *
     return w;
 }
 
-#pragma push
-#pragma fp_contract on
 TWindowMessageYesNo *TAdChrSelASlotGC::open_replace_character_prompt(NJS_POINT2 *pos, s32 client_id) {
     TWindowMessageYesNo *w;
     w = TWindowMessageYesNo::create(this, client_id, 0, 0);
@@ -200,7 +198,6 @@ TWindowMessageYesNo *TAdChrSelASlotGC::open_replace_character_prompt(NJS_POINT2 
     w->set_menu_selected_index(1);
     return w;
 }
-#pragma pop
 
 TWindowMessageYesNo *TAdChrSelASlotGC::open_yes_no_window(NJS_POINT2 *pos, s32 client_id) {
     TWindowMessageYesNo *window;

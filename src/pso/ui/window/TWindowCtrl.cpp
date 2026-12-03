@@ -518,9 +518,6 @@ void update_timer_window(TWindowCtrl *ctrl) {
 
 
 
-#pragma push
-
-#pragma fp_contract on
 void TWindowCtrl::update_pulse_color() {
     f32 t;
     f32 a;
@@ -533,14 +530,10 @@ void TWindowCtrl::update_pulse_color() {
     if (a > 1.0f) {
         a = 1.0f;
     }
-    pulse_color = (u8)(s32)(53.0f * a + 19.0f * (1.0f - a)) |
-               ((((u8)(s32)(255.0f * a + 187.0f * (1.0f - a)) << 16) | 0xFF000000) |
-                ((u8)(s32)(174.0f * a + 83.0f * (1.0f - a)) << 8));
+    pulse_color = (u8)(s32)__fmadds(53.0f, a, 19.0f * (1.0f - a)) |
+               ((((u8)(s32)__fmadds(255.0f, a, 187.0f * (1.0f - a)) << 16) | 0xFF000000) |
+                ((u8)(s32)__fmadds(174.0f, a, 83.0f * (1.0f - a)) << 8));
 }
-
-#pragma pop
-
-
 
 const char *get_party_member_name(s32 n) {
     s32 i;
@@ -702,9 +695,6 @@ void TWindowCtrl::set_window_id(u16 id) {
 
 
 
-#pragma push
-
-#pragma fp_contract on
 s8 TWindowFukidasi::alloc_nearest_free_slot() {
     s32 i;
     s32 mask;
@@ -726,16 +716,16 @@ s8 TWindowFukidasi::alloc_nearest_free_slot() {
     mask = 0x40;
     best = -1;
     i = 0;
-    cx = (0.5f * frame_size[0]) + frame_position[0];
+    cx = __fmadds(0.5f, frame_size[0], frame_position[0]);
     bestd = 1000000.0f;
-    cy = (0.5f * frame_size[1]) + frame_position[1];
+    cy = __fmadds(0.5f, frame_size[1], frame_position[1]);
     do {
         if (!(TWindowCtrl::instance->flags & mask)) {
             m = TWindowCtrl::get_message_by_type((s8)i, get_client_index());
             if (m != NULL) {
                 dx = cx - m->x;
                 dy = cy - m->y;
-                d = (dx * dx) + (dy * dy);
+                d = __fmadds(dx, dx, dy * dy);
                 if (!(bestd <= d)) {
                     best = (s8)i;
                     bestd = d;
@@ -751,10 +741,6 @@ s8 TWindowFukidasi::alloc_nearest_free_slot() {
     TWindowCtrl::instance->flags |= (0x40 << best);
     return best;
 }
-
-#pragma pop
-
-
 
 void TWindowCtrl::release_slot(s8 *slot) {
     s8 value;

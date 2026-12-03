@@ -20,6 +20,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TObject.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 const char *TWindowMessage::class_name = "TWindowMessage";
 
 extern "C" {
@@ -145,9 +146,9 @@ void TWindowMessage::update_scroll() {
 #pragma pop
 
 #pragma push
-#pragma fp_contract on
 
 #pragma readonly_strings on
+#pragma fp_contract on
 s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u32 flags) {
     const char *sep;
     f32 x;
@@ -164,11 +165,12 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
     if (r != 0) {
         x = 0.5f * (target_size[0] - 8.0f);
         x -= (f32)calc_text_width((char *)label);
-        x -= 0.5f * (f32)calc_text_width((char *)sep);
+        FUSED_SUB_FROM(x, 0.5f, (f32)calc_text_width((char *)sep));
         e->x = x;
     }
     return r;
 }
+#pragma fp_contract reset
 #pragma readonly_strings reset
 #pragma pop
 

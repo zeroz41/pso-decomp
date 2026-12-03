@@ -604,14 +604,11 @@ s32 TObjEneEpsilonGuard::calc_angle_to_target() {
     return (s32) (RADIANS_TO_ANGLE * atan2_float(x - destination.x, position.z - destination.z));
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneEpsilonGuard::set_orbit_destination(s32 angle) {
     enemy_copy_target_destination();
-    destination.x = (epsilon_guard_movement_params->orbit_radius * sin_table_lookup(angle)) + destination.x;
-    destination.z = (epsilon_guard_movement_params->orbit_radius * cos_table_lookup(angle)) + destination.z;
+    destination.x = __fmadds(epsilon_guard_movement_params->orbit_radius, sin_table_lookup(angle), destination.x);
+    destination.z = __fmadds(epsilon_guard_movement_params->orbit_radius, cos_table_lookup(angle), destination.z);
 }
-#pragma pop
 
 void TObjEneEpsilonGuard::run_miss_reaction() {  }
 void TObjEneEpsilonGuard::run_hit_reaction() {  }

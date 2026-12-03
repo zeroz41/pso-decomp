@@ -138,8 +138,6 @@ const char *TObjLaboMapWarp::class_name = "TObjLaboMapWarp";
 
 
 
-#pragma push
-#pragma fp_contract on
 TObjPlayer *find_local_city_warp_player(TObjAreaWarp *warp, f32 range) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
@@ -151,7 +149,6 @@ TObjPlayer *find_local_city_warp_player(TObjAreaWarp *warp, f32 range) {
     }
     return NULL;
 }
-#pragma pop
 
 s32 TObjCityMainWarpChallenge::are_all_players_in_range() {
     s32 r;

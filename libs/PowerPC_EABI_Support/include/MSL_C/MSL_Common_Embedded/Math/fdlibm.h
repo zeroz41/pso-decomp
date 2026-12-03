@@ -36,6 +36,27 @@ extern "C" {
 
 #define __P(p) p
 
+/* The _D forms of include/fused.h (MSL cannot see include/): fused multiply-adds spelled for every compiler. */
+#ifdef __MWERKS__
+#define FUSED_MUL_ADD_D(a, c, b) ((a) * (c) + (b))
+#define FUSED_ADD_MUL_D(b, a, c) ((b) + (a) * (c))
+#define FUSED_MUL_SUB_D(a, c, b) ((a) * (c) - (b))
+#define FUSED_SUB_MUL_D(b, a, c) ((b) - (a) * (c))
+#define FUSED_NEG_MUL_ADD_D(a, c, b) (-((a) * (c) + (b)))
+#define FUSED_NEG_ADD_MUL_D(b, a, c) (-((b) + (a) * (c)))
+#define FUSED_ADD_TO_D(x, a, c) ((x) += (a) * (c))
+#define FUSED_SUB_FROM_D(x, a, c) ((x) -= (a) * (c))
+#else
+#define FUSED_MUL_ADD_D(a, c, b) __fmadd(a, c, b)
+#define FUSED_ADD_MUL_D(b, a, c) __fmadd(a, c, b)
+#define FUSED_MUL_SUB_D(a, c, b) __fmsub(a, c, b)
+#define FUSED_SUB_MUL_D(b, a, c) __fnmsub(a, c, b)
+#define FUSED_NEG_MUL_ADD_D(a, c, b) __fnmadd(a, c, b)
+#define FUSED_NEG_ADD_MUL_D(b, a, c) __fnmadd(a, c, b)
+#define FUSED_ADD_TO_D(x, a, c) ((x) = __fmadd(a, c, x))
+#define FUSED_SUB_FROM_D(x, a, c) ((x) = __fnmsub(a, c, x))
+#endif
+
 extern int signgam;
 
 #define MAXFLOAT ((f32)3.40282346638528860e+38)

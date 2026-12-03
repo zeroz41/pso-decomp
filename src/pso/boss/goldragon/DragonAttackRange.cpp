@@ -8,11 +8,10 @@
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 
 TObjBoss5Ctrl *boss5_ctrl_instance;
-#pragma fp_contract on
 s32 is_within_xz_distance(const Vec *pos, const NJS_OBJECT *node, f32 range_squared) {
     f32 dx = pos->x - node->pos[0];
     f32 dz = pos->z - node->pos[2];
-    return (dx * dx + dz * dz) < range_squared;
+    return __fmadds(dx, dx, dz * dz) < range_squared;
 }
 
 f32 calc_sq_offset(const DragonAttackParams *params, f32 padding) {

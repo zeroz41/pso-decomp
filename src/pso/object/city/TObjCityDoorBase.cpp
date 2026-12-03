@@ -409,9 +409,6 @@ s32 TObjCityDoor_Lobby::is_offline_game() {
     return ::is_offline_game();
 }
 
-#pragma push
-#pragma fp_contract on
-
 void TObjCityDoor_Lobby::build_door_collision_triangles() {
     Vec v[3];
     Vec sum;
@@ -468,12 +465,11 @@ void TObjCityDoor_Lobby::build_door_collision_triangles() {
         VecCopy(&t->center, &sum);
         dx = collision_vertices[t->vertex[0]].x - sum.x;
         dz = collision_vertices[t->vertex[0]].z - sum.z;
-        t->radius = newton_sqrtf(dx * dx + dz * dz);
+        t->radius = newton_sqrtf(__fmadds(dx, dx, dz * dz));
         t->flags = 0xDE0;
     }
     pop_matrix();
 }
-#pragma pop
 
 void TObjCityDoor_Lobby::dispatch_lobby_action() {
     if (is_offline_game()) {

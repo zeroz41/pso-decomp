@@ -252,8 +252,6 @@ NJS_OBJECT *get_container_breakup_model(s32 index) {
     return get_bml_model(container_breakup_model_archive, index);
 }
 
-#pragma push
-#pragma fp_contract on
 TObjContainerBase::TObjContainerBase(TObject *parent, ObjectSetData *set_data) : TObjChara(parent) {
     m_name = container_base_name;
     apply_object_set_data(set_data);
@@ -269,8 +267,6 @@ TObjContainerBase::TObjContainerBase(TObject *parent, ObjectSetData *set_data) :
     distance_fade.set_fade_distance(container_item_fade_distance);
     in_view = 0;
 }
-
-#pragma pop
 
 s32 TObjContainerBase::select_melee_contact_body(TObjChara *target, f32) {
     return xyz_distance_squared(&((TObjBase *)target)->position, &position) < melee_range_sq;

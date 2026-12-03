@@ -12,6 +12,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/base/EntityId.h"
+#include "fused.h"
 
 
 const char *mine_icon03_name = "TOMineIcon03";
@@ -32,7 +33,6 @@ TOMineIcon03::~TOMineIcon03() {
     free_collision_body_parts(this);
 }
 
-#pragma push
 #pragma fp_contract on
 TOMineIcon03::TOMineIcon03(TObject *parent, ObjectSetData *set_data) : TOMine(parent) {
     m_name = mine_icon03_name;
@@ -55,13 +55,13 @@ TOMineIcon03::TOMineIcon03(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    attack.power = (f32)set_params[0] * (2.0f * (f32)game_difficulty_selection + 1.0f);
+    attack.power = (f32)set_params[0] * FUSED_MUL_ADD(2.0f, (f32)game_difficulty_selection, 1.0f);
     if (game_difficulty_selection == 3) {
         attack.power *= 2.0f;
     }
     attack.kind = set_params[1];
-    detect_radius = 0.5f * scale.x + 30.0f;
-    trigger_radius = 0.5f * scale.y + 60.0f;
+    detect_radius = FUSED_MUL_ADD(0.5f, scale.x, 30.0f);
+    trigger_radius = __fmadds(0.5f, scale.y, 60.0f);
     update_state();
     target_id = NO_ENTITY_ID;
     actorFlags |= 0x60000000;
@@ -69,4 +69,4 @@ TOMineIcon03::TOMineIcon03(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     refresh_collision_body_centers();
     register_object_by_id();
 }
-#pragma pop
+#pragma fp_contract reset

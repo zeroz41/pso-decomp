@@ -130,8 +130,6 @@ TObjGyaranzoMissile::~TObjGyaranzoMissile() {
     free_collision_body_parts(this);
 }
 
-#pragma push
-#pragma fp_contract on
 TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissileLaunch *launch, u16 target) : TObjCollidable(tl_04) {
     m_name = gyaranzo_missile_class_name;
     init_collision_body_parts(this, &gyaranzo_missile_collision_body_b, 1);
@@ -141,7 +139,7 @@ TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissile
     rotation.x = launch->rotation_x;
     rotation.y = launch->rotation_y;
     wobble_phase = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-    wobble_speed = (s32)(launch->wobble_speed * (0.5f * (((1.0f / 32768.0f) * (f32)rand()) + 1.0f)));
+    wobble_speed = (s32)(launch->wobble_speed * (0.5f * __fmadds(1.0f / 32768.0f, (f32)rand(), 1.0f)));
     wobble_height = launch->wobble_height;
     room = owner->room;
     owner_id = owner->get_entity_id();
@@ -155,4 +153,3 @@ TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissile
     pop_matrix();
     timer = 0;
 }
-#pragma pop

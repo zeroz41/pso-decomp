@@ -1821,8 +1821,6 @@ void TObjPlayer::unequip_all_units() {
     } while (i <= 12);
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
     player_stats b;
     AttackParams a;
@@ -1876,21 +1874,18 @@ s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
         slot = b.stats.atp;
         {
         s16 sl = slot;
-        atp = (s32)((f32)sl * rate + (f32)(sl + a.get_atp_min()));
+        atp = (s32)__fmadds((f32)sl, rate, (f32)(sl + a.get_atp_min()));
         }
         range = a.get_atp_max() - a.get_atp_min();
-        out->atp = atp + (s32)((f32)range * rate + (f32)range);
+        out->atp = atp + (s32)__fmadds((f32)range, rate, (f32)range);
     }
     rate = this->get_status_effect_amount(3);
-    out->dfp = (s32)((f32)out->dfp * rate + (f32)out->dfp);
+    out->dfp = (s32)__fmadds((f32)out->dfp, rate, (f32)out->dfp);
     return 1;
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 s32 TObjPlayer::preview_unequip_stats(PlayerRequirementStats *out, s32 key) {
     AttackParams a;
     player_stats c;
@@ -1928,17 +1923,16 @@ s32 TObjPlayer::preview_unequip_stats(PlayerRequirementStats *out, s32 key) {
     i = c.stats.atp;
     {
         s16 sl = i;
-        base = (s32)((f32)sl * k + (f32)(sl + a.get_atp_min()));
+        base = (s32)__fmadds((f32)sl, k, (f32)(sl + a.get_atp_min()));
     }
     d = a.get_atp_max() - a.get_atp_min();
-    out->atp = base + (s32)((f32)d * k + (f32)d);
+    out->atp = base + (s32)__fmadds((f32)d, k, (f32)d);
     {
         f32 k2 = this->get_status_effect_amount(3);
-        out->dfp = (f32)out->dfp * k2 + (f32)out->dfp;
+        out->dfp = __fmadds((f32)out->dfp, k2, (f32)out->dfp);
     }
     return 2;
 }
-#pragma pop
 
 void TObjPlayer::send_unequip_held_item() {
     G_UnequipItem_6x26 cmd;
@@ -2017,8 +2011,6 @@ s32 TObjPlayer::update_target_lock() {
     return 0;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjPlayer::is_target_in_facing_cone(Vec *target) {
     Vec to;
     Vec fwd = {0.0f, 0.0f, 1.0f};
@@ -2028,8 +2020,8 @@ s32 TObjPlayer::is_target_in_facing_cone(Vec *target) {
     fwd.x = sin_table_lookup(rotation.y);
     fwd.y = player_zero;
     fwd.z = cos_table_lookup(rotation.y);
-    x = player_front_distance * sin_table_lookup(rotation.y + ANGLE_DEGREES(180)) + position.x;
-    z = player_front_distance * cos_table_lookup(rotation.y + ANGLE_DEGREES(180)) + position.z;
+    x = __fmadds(player_front_distance, sin_table_lookup(rotation.y + ANGLE_DEGREES(180)), position.x);
+    z = __fmadds(player_front_distance, cos_table_lookup(rotation.y + ANGLE_DEGREES(180)), position.z);
     to.x = target->x - x;
     to.y = player_zero;
     to.z = target->z - z;
@@ -2040,7 +2032,6 @@ s32 TObjPlayer::is_target_in_facing_cone(Vec *target) {
     }
     return 1;
 }
-#pragma pop
 
 s32 TObjPlayer::can_inventory_accept_item(TItemData *item) {
     s32 max;
@@ -2717,13 +2708,12 @@ CsnHit *TObjPlayer::update_actor_ground_y_at(Vec *pos) {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma scheduling off
 void calc_wall_slide_point(const Vec *movement, const Vec *normal, Vec *out) {
     f32 component = -vec3_dot(movement, normal);
-    out->x = component * normal->x + movement->x;
-    out->y = component * normal->y + movement->y;
-    out->z = component * normal->z + movement->z;
+    out->x = __fmadds(component, normal->x, movement->x);
+    out->y = __fmadds(component, normal->y, movement->y);
+    out->z = __fmadds(component, normal->z, movement->z);
 }
 #pragma pop
 
@@ -3480,18 +3470,12 @@ TPlyDispConfigSmth *TObjPlayer::select_action_palette(int secondary) {
     return action_palettes.ref_primary_palette();
 }
 
-#pragma push
-#pragma fp_contract on
 u16 get_action_palette_mode(TObjPlayer *player, s32 index) {
     return player->refresh_effect()->get_current_tag_mode(index);
 }
-#pragma pop
-#pragma push
-#pragma fp_contract on
 u16 TObjPlayer::get_action_palette_entry(s32 index) {
     return this->refresh_effect()->get_current_tag_slot(index);
 }
-#pragma pop
 
 #pragma push
 #pragma scheduling off
@@ -3514,22 +3498,14 @@ void TObjPlayer::set_action_palette_entry(s32 secondary, s32 valid, s32 idx, s32
 }
 #pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TObjPlayer::refresh_party_cursors() {
     TObjPlayer::update_party_cursors(refresh_effect(), this);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 s32 TObjPlayer::is_effect_channel_active(TObjPlayer *player, s32 index) {
     return player->refresh_effect()->is_channel_active(index);
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 s32 TObjPlayer::is_action_channel_available(s32 channel) {
     if (channel == 1) {
         if (is_action_input_disabled()) {
@@ -3541,7 +3517,6 @@ s32 TObjPlayer::is_action_channel_available(s32 channel) {
     }
     return this->refresh_effect()->is_channel_active(channel);
 }
-#pragma pop
 
 s32 TObjPlayer::has_action_palette_entry() {
     if ((this->lock_on_cursor != NULL) && (((u16)get_action_palette_entry(0)) != 0)) {
@@ -3764,8 +3739,6 @@ void handle_6x2D_release_hold(G_ReleaseHold_6x2D *command) {
 }
 
 
-#pragma push
-#pragma fp_contract on
 s32 TObjPlayer::is_outside_movement_hold(f32 *pos) {
     f32 *center;
     f32 x, y, z;
@@ -3779,9 +3752,8 @@ s32 TObjPlayer::is_outside_movement_hold(f32 *pos) {
     z = center[1];
     dx = x - y;
     dz = z - pos[2];
-    return (u32)__cntlzw(movement_hold.get_radius_sq() > (dx * dx + dz * dz)) >> 5;
+    return (u32)__cntlzw(movement_hold.get_radius_sq() > __fmadds(dx, dx, dz * dz)) >> 5;
 }
-#pragma pop
 
 PlayerSyncRecord::PlayerSyncRecord() {
     s32 i;

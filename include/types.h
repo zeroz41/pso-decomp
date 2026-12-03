@@ -67,6 +67,13 @@ typedef __SIZE_TYPE__ size_t;
 #define ATTRIBUTE_ALIGN_PARAM(num)
 #endif
 #define DECL_WEAK __declspec(weak)
+/* An inline that other units call through a plain declaration. CodeWarrior emits it as a weak copy at the end of
+   its unit, after __sinit, and those calls link to that copy; elsewhere it is the plain definition they link to. */
+#ifdef __MWERKS__
+#define SHARED_INLINE inline
+#else
+#define SHARED_INLINE
+#endif
 #define __REGISTER register
 
 /* Checks the console's layout at compile time. */

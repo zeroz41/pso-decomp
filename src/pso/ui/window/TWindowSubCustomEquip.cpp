@@ -29,6 +29,7 @@
 #include "pso/ui/window/HeadingEntry.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 
 
@@ -88,8 +89,6 @@ void TWindowSubCustomEquip::clear_flag_and_set_entry_state() {
     status_disp->set_state(1);
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContext *context, NJS_POINT2 *position, s32 frame) {
     TexturedQuad r;
     const NJS_POINT2 *t;
@@ -98,7 +97,7 @@ void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContex
         return;
     }
     t = &custom_equip_cursor_frame_uv_table[frame & 0xF];
-    scale = -1.0f / (0.299f * depth_scale + context->depth);
+    scale = -1.0f / __fmadds(0.299f, depth_scale, context->depth);
     set_additive_blend();
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
@@ -117,7 +116,6 @@ void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContex
     end_screen_draw();
     set_default_alpha_blend();
 }
-#pragma pop
 
 void TWindowSubCustomEquip::get_cursor_origin(NJS_POINT2 *position) {
     s8 idx;
@@ -323,7 +321,6 @@ void TWindowSubCustomEquip::refresh_palette_slots() {
     update_palette_slot(5, palette->get_tag_mode(this->back_bank, 3), palette->get_tag_slot(this->back_bank, 3));
 }
 
-#pragma push
 #pragma fp_contract on
 void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
     f32 shade;
@@ -342,10 +339,10 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
     sin_value = sin_table_lookup(angle);
     cos_value = cos_table_lookup(angle);
     part = static_cast<WindowSpritePart *>(this->get_array_entry(index));
-    part->x = (f32) ((TWindowSubCustomEquip::ring_scale * cos_value) + 27.0f);
-    part->y = (f32) ((ring_y_scale * sin_value) + 34.0f);
+    part->x = (f32) __fmadds(TWindowSubCustomEquip::ring_scale, cos_value, 27.0f);
+    part->y = (f32) __fmadds(ring_y_scale, sin_value, 34.0f);
     if ((angle - 0x7200) & 0x8000) {
-        shade = (0.5f * cos_table_lookup(angle + 0xFFFF4E00)) + 1.0f;
+        shade = FUSED_MUL_ADD(0.5f, cos_table_lookup(angle + 0xFFFF4E00), 1.0f);
         part->depth = 0.1f;
         brightness = (s32) (255.0f * shade);
         part->color = (s32) ((u8) brightness | (((brightness << 16) & 0xFF0000) | 0xFF000000 | ((brightness << 8) & 0xFF00)));
@@ -354,7 +351,7 @@ void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
     part->depth = 0.6f;
     part->color = -1;
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TWindowSubCustomEquip::update_rotate_anim() {
     s32 angle;

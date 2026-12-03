@@ -18,6 +18,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/vector.h"
 #include <ginja/MatrixReflect.h>
+#include "fused.h"
 
 const char *abeniji_fe_obj001_niji_model_names[] = {"abeniji_fe_obj001_niji.gj", NULL};
 const char *abeniji_fe_obj001_niji_motion_names[] = {NULL};
@@ -35,11 +36,13 @@ s32 TORainbowCave01::is_player_in_range(f32 range_sq) {
     return 0;
 }
 
+#pragma fp_contract on
 void TORainbowCave01::init_light_params() {
-    fade_step = 1.0f / (29.999998f + (f32)set_params[0] / 1024.0f);
+    fade_step = 1.0f / FUSED_ADD_DIV(29.999998f, (f32)set_params[0], 1024.0f);
     range_sq = 40000.0f + (f32)set_params[2];
     VecCopy(&model_scale, &scale);
 }
+#pragma fp_contract reset
 
 void TORainbowCave01::render() {
     NJS_ARGB color;

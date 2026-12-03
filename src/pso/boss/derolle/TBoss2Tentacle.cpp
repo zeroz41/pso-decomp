@@ -223,8 +223,6 @@ void TBoss2Tentacle::run_task() {
 void TBoss2Tentacle::run_task_stub() {  }
 void TBoss2Tentacle::strike_arc_stub() {  }
 
-#pragma push
-#pragma fp_contract on
 void TBoss2Tentacle::shape_strike_arc(f32 length) {
     s32 i;
     s32 prev, ang;
@@ -242,7 +240,7 @@ void TBoss2Tentacle::shape_strike_arc(f32 length) {
         f32 d = t - half;
         Vec *pt = (Vec *)((u8 *)segment_pos + (i + 2) * sizeof(Vec));
         pt->x = scale * t;
-        pt->y = scale * (d * (a * d) + h);
+        pt->y = scale * __fmadds(d, a * d, h);
     }
     strike_arc_stub();
     segment_pos[2].x = 0.0f;
@@ -261,7 +259,7 @@ void TBoss2Tentacle::shape_strike_arc(f32 length) {
         ang = (s32)(RADIANS_TO_ANGLE * atan2_float(dy, dx));
         segment_ang[j - 1] = ang - prev;
         prev = ang;
-        segment_pos[j].x = newton_sqrtf(dy * dy + dx * dx);
+        segment_pos[j].x = newton_sqrtf(__fmadds(dy, dy, dx * dx));
         segment_pos[j].y = 0.0f;
         segment_pos[j].z = 0.0f;
     }
@@ -272,15 +270,14 @@ void TBoss2Tentacle::shape_strike_arc(f32 length) {
         k = 1.0f - w;
         k *= segment_scale;
         for (i = 2; i < 12; i++) {
-            segment_pos[i].x = segment_pos[i].x * w + k * TBoss2Tentacle::segment_points[i].x;
+            segment_pos[i].x = __fmadds(segment_pos[i].x, w, k * TBoss2Tentacle::segment_points[i].x);
         }
-        segment_ang[2] = (s32)(16384.0f * (1.0f - bend) + (f32)segment_ang[2] * w);
+        segment_ang[2] = (s32)__fmadds(16384.0f, 1.0f - bend, (f32)segment_ang[2] * w);
         for (i = 3; i < 12; i++) {
             segment_ang[i] = (s32)((f32)segment_ang[i] * w);
         }
     }
 }
-#pragma pop
 
 void TBoss2Tentacle::advance_motion_position() {
     f32 lim = (TBoss2Tentacle::motion_data->nbFrame - 1);

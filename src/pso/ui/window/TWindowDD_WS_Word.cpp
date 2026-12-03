@@ -25,6 +25,7 @@ const char *TWindowDD_WS_Word::class_name = "TWindowDD_WS_Word";
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
+#include "fused.h"
 
 
 TWindowDD_WS_WordLayout word_select_page_layout = {
@@ -83,7 +84,7 @@ s32 TWindowDD_WS_Word::get_selected_token_index() { return selected_token_index;
 
 void TWindowDD_WS_Word::get_cursor_pos(NJS_POINT2 *position) {
     position->x = frame_position[0];
-    position->y = (f32)selected_row * window_dd_row_height + frame_position[1];
+    position->y = __fmadds((f32)selected_row, window_dd_row_height, frame_position[1]);
 }
 
 char *TWindowDD_WS_Word::get_selected_row_text() {
@@ -245,7 +246,7 @@ void TWindowDD_WS_Word::run_task() {
                     add_scroll_offset((int)((token_count - 1) - selected_token_index));
                 } else {
                     add_scroll_offset(steps);
-                    scroll_offset = (f32) (((f32) steps * window_dd_row_height) + scroll_offset);
+                    scroll_offset = (f32) __fmadds((f32) steps, window_dd_row_height, scroll_offset);
                 }
             } else {
                 selected_row = (s32) (token_count - 1);
@@ -263,7 +264,7 @@ void TWindowDD_WS_Word::run_task() {
                     add_scroll_offset((int)(-selected_token_index));
                 } else {
                     add_scroll_offset((int)(-steps_up));
-                    scroll_offset = (f32) -(((f32) steps_up * window_dd_row_height) - scroll_offset);
+                    scroll_offset = (f32) __fnmsubs((f32) steps_up, window_dd_row_height, scroll_offset);
                 }
             } else {
                 selected_row = 0;
@@ -321,6 +322,7 @@ s32 TWindowDD_WS_Word::can_scroll(s32 direction) {
     return ((u32) (this->selected_token_index - (row + 1)) >> 31U) ^ 1;
 }
 
+#pragma fp_contract on
 void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
     WindowVertex verts[8];
     WindowVertex *v;
@@ -344,7 +346,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
     if (rect->open_tick < 0) {
         return;
     }
-    c = 0.5f * frame_size[1] + frame_position[1];
+    c = __fmadds(0.5f, frame_size[1], frame_position[1]);
     f32 depth = word_select_inverse_depth(draw_depth, 0.0f);
     reset_window_vertices(verts, depth, -1);
     copy_window_point_table(verts, strip_point_index);
@@ -352,9 +354,9 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
     s = rect->scale[1];
     count = visible_row_count;
     top = -(0.5f * frame_size[1]);
-    y0 = top * s + c;
+    y0 = __fmadds(top, s, c);
     bottom = top + window_dd_row_height;
-    y1 = bottom * s + c;
+    y1 = FUSED_MUL_ADD(bottom, s, c);
     if (strip_point_index == 0) {
         v0 = word_row_strip_v;
         v1 = v0 + window_dd_row_height;
@@ -373,11 +375,11 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
             part = frac;
             frac -= window_dd_row_height;
         }
-        yb = part * s + y0;
+        yb = __fmadds(part, s, y0);
         v = verts;
         for (s32 i = 0; i < 4; i++) {
             v[0].y = y0;
-            v[0].v = v1 - part * window_dd_texel_scale;
+            v[0].v = __fnmsubs(part, window_dd_texel_scale, v1);
             v[1].y = yb;
             v[1].v = v1;
             v += 2;
@@ -406,13 +408,13 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
         }
     }
     if (0.0f != frac) {
-        yb = 0.5f * frame_size[1] * s + c;
+        yb = __fmadds(0.5f * frame_size[1], s, c);
         v = verts;
         for (s32 i = 0; i < 4; i++) {
             v[0].y = y1;
             v[0].v = v0;
             v[1].y = yb;
-            v[1].v = v0 - frac * window_dd_texel_scale;
+            v[1].v = __fnmsubs(frac, window_dd_texel_scale, v0);
             v += 2;
         }
         draw_window_vertices(verts, 8, tex, 1);
@@ -424,11 +426,11 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
         set_frame_column_vertices_x(rect, verts);
         f32 row = (f32)selected_row;
         f32 first_y = -(0.5f * frame_size[1]);
-        y0 = row * window_dd_row_height + first_y;
+        y0 = FUSED_MUL_ADD(row, window_dd_row_height, first_y);
         s = rect->scale[1];
         bottom = y0 + window_dd_row_height;
-        y0 = y0 * s + c;
-        y1 = bottom * s + c;
+        y0 = __fmadds(y0, s, c);
+        y1 = __fmadds(bottom, s, c);
         v = verts;
         for (s32 i = 0; i < 4; i++) {
             v++->y = y0;
@@ -437,6 +439,7 @@ void TWindowDD_WS_Word::draw_word_row_strips(WindowDrawContext *rect) {
         draw_window_vertices(verts, 8, tex, 1);
     }
 }
+#pragma fp_contract reset
 
 void TWindowDD_WS_Word::render() {
     WindowDrawContext *entry;

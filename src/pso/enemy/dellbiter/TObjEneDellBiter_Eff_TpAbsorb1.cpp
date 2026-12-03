@@ -19,8 +19,6 @@ const char *TObjEneDellBiter_Eff_TpAbsorb1::class_name = "TObjEneDellBiter_Eff_T
 extern const AreaAttackContact dell_biter_tp_absorb_hit_params = {3.0f, 3};
 extern const DirectAttackPayload dell_biter_tp_absorb_attack = {0, 20.0f};
 
-#pragma fp_contract on
-
 TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(
     TObject *parent, TObjBase *source, TObjChara *recipient, f32 speed)
     : TObject(parent) {
@@ -100,14 +98,14 @@ void TObjEneDellBiter_Eff_TpAbsorb1::run_task() {
     f32 step;
     if (effect != NULL) {
         VecCopy(&destination, &position);
-        destination.x += 5.0f * direction.x;
+        destination.x = __fmadds(5.0f, direction.x, destination.x);
         step = 16.0f;
-        destination.z += 5.0f * direction.z;
+        destination.z = __fmadds(5.0f, direction.z, destination.z);
         distance += 5.0f;
         while (distance > sample_distance) {
             VecCopy(&sample, &position);
-            sample.x += sample_distance * direction.x;
-            sample.z += sample_distance * direction.z;
+            sample.x = __fmadds(sample_distance, direction.x, sample.x);
+            sample.z = __fmadds(sample_distance, direction.z, sample.z);
             if (effect != NULL) {
                 effect->set_position(&sample);
             }

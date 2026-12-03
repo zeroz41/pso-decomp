@@ -25,7 +25,6 @@ extern const f64 party_marker_angle_scale;
 
 // Built with deferred code generation (the vtable precedes the switch table
 // in .data), so the functions are written from the last one back.
-#pragma fp_contract on
 TWindowSimpleStatus *get_simple_status_window(s8 i) {
     if (TWindowCtrl::instance == 0) return 0;
     return TWindowCtrl::instance->simple_status[i];
@@ -166,15 +165,15 @@ s32 TWindowEffectParty::step_toward_target(f32 to_x, f32 to_y) {
   y = to_y - pos_y;
   scr = pos_x;
   scr = to_x - scr;
-  if (((scr * scr) + (y * y)) < 25.0f)
+  if (__fmadds(scr, scr, y * y) < 25.0f)
   {
     pos_x = to_x;
     pos_y = to_y;
     return 1;
   }
   angle = (s32) (party_marker_angle_scale * atan2_float((f64) y, (f64) scr));
-  pos_x = (f32) ((5.0f * cos_table_lookup(angle)) + pos_x);
-  pos_y = (f32) ((5.0f * sin_table_lookup(angle)) + pos_y);
+  pos_x = (f32) __fmadds(5.0f, cos_table_lookup(angle), pos_x);
+  pos_y = (f32) __fmadds(5.0f, sin_table_lookup(angle), pos_y);
   return 0;
 }
 

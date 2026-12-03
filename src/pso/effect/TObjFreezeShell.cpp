@@ -210,8 +210,6 @@ TObjFreezeShell::~TObjFreezeShell() {
 }
 
 
-#pragma push
-#pragma fp_contract on
 TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : TObjChara(tl_05) {
     player_stats *stats;
     this->model = get_bml_model(freeze_shell_bml_resource, 1);
@@ -251,8 +249,6 @@ TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : T
         queue_destruction();
     }
 }
-
-#pragma pop
 
 s32 TObjFreezeShell::select_melee_contact_body(TObjChara *, f32) { return 1; }
 int TObjFreezeShell::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }

@@ -196,8 +196,6 @@ TItem::~TItem() {
     unregister_item();
 }
 
-#pragma push
-#pragma fp_contract on
 void TItem::run_task() {
     switch (get_mode()) {
     case ITEM_MODE_GROUND:
@@ -223,7 +221,6 @@ void TItem::run_task() {
         break;
     }
 }
-#pragma pop
 
 void TItem::render() {
     if (all_parents_unqueued_for_destruction()) {
@@ -330,10 +327,10 @@ void handle_6x59_pick_up_item(G_PickUpItem_6x59 *cmd) {
             item->interactor = NO_ENTITY_ID;
             if (item->get_item_type() == 4) {
                 item->handle_pickup(floor, player);
-                item->send_field_state(floor, player);
+                item->play_pickup_effect(floor, player);
             } else if (player->can_pickup_item_by_id(item) == 1) {
                 item->handle_pickup(floor, player);
-                item->send_field_state(floor, player);
+                item->play_pickup_effect(floor, player);
             }
         } else {
             FloorItem *entry = find_item_condition(floor, cmd->item_id);
@@ -365,7 +362,7 @@ void TItem::handle_pickup(s16 floor, TObjPlayer *player) {
     }
 }
 
-void TItem::send_field_state(s16 floor, TObjPlayer *player) {
+void TItem::play_pickup_effect(s16 floor, TObjPlayer *player) {
     if (floor == get_current_floor()) {
         spawn_particle_effect(&position, 155);
         player->play_sound_if_on_floor(0x52802);
@@ -1021,8 +1018,6 @@ s32 TItem::update_object_view_visibility(f32 depth, f32 radius) {
 
 // Whether a sphere of `radius` around `pos` is in front of the camera,
 // within `range` and inside the 640-pixel-wide screen.
-#pragma push
-#pragma fp_contract on
 s32 is_point_on_screen(const Vec *pos, f32 range, f32 radius) {
     Vec view;
     f32 screen[2];
@@ -1034,17 +1029,17 @@ s32 is_point_on_screen(const Vec *pos, f32 range, f32 radius) {
         return 0;
     }
     if (view.x < 0.0f) {
-        view.x = camera_right.x * radius + pos->x;
-        view.y = camera_right.y * radius + pos->y;
-        view.z = camera_right.z * radius + pos->z;
+        view.x = __fmadds(camera_right.x, radius, pos->x);
+        view.y = __fmadds(camera_right.y, radius, pos->y);
+        view.z = __fmadds(camera_right.z, radius, pos->z);
         project_world_to_screen(0, &view, screen);
         if (screen[0] < 0.0f) {
             return 0;
         }
     } else {
-        view.x = pos->x - camera_right.x * radius;
-        view.y = pos->y - camera_right.y * radius;
-        view.z = pos->z - camera_right.z * radius;
+        view.x = __fnmsubs(camera_right.x, radius, pos->x);
+        view.y = __fnmsubs(camera_right.y, radius, pos->y);
+        view.z = __fnmsubs(camera_right.z, radius, pos->z);
         project_world_to_screen(0, &view, screen);
         if (screen[0] > 640.0f) {
             return 0;
@@ -1052,7 +1047,6 @@ s32 is_point_on_screen(const Vec *pos, f32 range, f32 radius) {
     }
     return 1;
 }
-#pragma pop
 
 // Gives the owner of `item` a new item with the code in `data`, carrying
 // over what the old item's class keeps (grinds, slots, bonuses, mag stats).

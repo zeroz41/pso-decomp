@@ -45,9 +45,6 @@ const s32 *gryphon_tornado_particle_id_table;
 
 void TBoss5GryphonTornado::render() {  }
 
-#pragma push
-#pragma fp_contract on
-#pragma fp_contract on
 void TBoss5GryphonTornado::run_task() {
     Vec v;
     CsnHit *r;
@@ -99,8 +96,8 @@ void TBoss5GryphonTornado::run_task() {
         }
         TBoss5Gryphon::apply_tornado_hit(TBoss5Gryphon::get_instance(), &this->position);
         get_target_direction(&v);
-        this->velocity.x = 0.01f * v.x + this->velocity.x;
-        this->velocity.z = 0.01f * v.z + this->velocity.z;
+        this->velocity.x = __fmadds(0.01f, v.x, this->velocity.x);
+        this->velocity.z = __fmadds(0.01f, v.z, this->velocity.z);
         this->velocity.x *= 0.995f;
         this->velocity.z *= 0.995f;
         this->position.x += this->velocity.x;
@@ -127,7 +124,6 @@ void TBoss5GryphonTornado::run_task() {
         break;
     }
 }
-#pragma pop
 
 }
 TBoss5GryphonTornado::~TBoss5GryphonTornado() {

@@ -459,8 +459,6 @@ s32 TObjEneMe3Stelth::test_body_collision(s32 angle, f32 distance) {
     rotation.y = a;
     return res;
 }
-#pragma push
-#pragma fp_contract on
 s32 TObjEneMe3Stelth::is_in_sword_range(f32) {
     f32 facing;
     if (fabs_float(current_target->position.y - position.y) >= 20.0f) {
@@ -469,13 +467,12 @@ s32 TObjEneMe3Stelth::is_in_sword_range(f32) {
     if (destination_distance > 25.0f) {
         return 0;
     }
-    facing = (destination_direction.x * sin_table_lookup(rotation.y)) + (destination_direction.z * cos_table_lookup(rotation.y));
+    facing = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
     if (facing < cos_table_lookup(0x1E00)) {
         return 0;
     }
     return 1;
 }
-#pragma pop
 void TObjEneMe3Stelth::attack_and_unequip() {
     s32 near = is_passing_frame(23.0f);
     if (!is_passing_frame(15.0f) && near == 0) {
@@ -718,8 +715,6 @@ void TObjEneMe3Stelth::state_fade_in(s32 reason) {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneMe3Stelth::state_chase(s32 mode) {
     s32 timer;
     switch (mode) {
@@ -762,7 +757,7 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
         if (update_linked_position(200.0f) != 0) {
             enemy_copy_target_destination();
             update_velocity();
-            state_values[0] = (destination_direction.x * sin_table_lookup(rotation.y)) + (destination_direction.z * cos_table_lookup(rotation.y));
+            state_values[0] = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
             if (state_values[0] < cos_table_lookup(0x1000)) {
                 turn_toward_target_direction(1280);
                 update_ground_contact();
@@ -772,7 +767,6 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
         break;
     }
 }
-#pragma pop
 void TObjEneMe3Stelth::state_ambush(s32 reason) {
     Vec pos;
     switch (reason) {
@@ -921,8 +915,6 @@ void TObjEneMe3Stelth::state_appear(s32 reason) {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneMe3Stelth::state_chase_target(s32 mode) {
     switch (mode) {
     case 4:
@@ -955,7 +947,7 @@ void TObjEneMe3Stelth::state_chase_target(s32 mode) {
             enemy_copy_target_destination();
             update_velocity();
             spawn_footstep_effects();
-            state_values[0] = (destination_direction.x * sin_table_lookup(rotation.y)) + (destination_direction.z * cos_table_lookup(rotation.y));
+            state_values[0] = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
             if (state_values[0] < cos_table_lookup(0x1000)) {
                 turn_toward_target_direction(1280);
                 update_ground_contact();
@@ -967,9 +959,6 @@ void TObjEneMe3Stelth::state_chase_target(s32 mode) {
         break;
     }
 }
-#pragma pop
-#pragma push
-#pragma fp_contract on
 void TObjEneMe3Stelth::state_f_attack(s32 reason) {
     Vec v;
     Vec points[2];
@@ -1034,9 +1023,9 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
                 } else {
                     t = this->destination_distance - 20.0f;
                     VecCopy(&v, &this->position);
-                    v.x += this->destination_direction.x * t;
+                    v.x = __fmadds(this->destination_direction.x, t, v.x);
                     v.y += 20.0f;
-                    v.z += this->destination_direction.z * t;
+                    v.z = __fmadds(this->destination_direction.z, t, v.z);
                     if (csnVecterUnder(&v, 0x15) != 0) {
                         if (this->room == find_section_at_position(&v)) {
                             this->state_step = 3;
@@ -1100,9 +1089,6 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
         break;
     }
 }
-#pragma pop
-#pragma push
-#pragma fp_contract on
 void TObjEneMe3Stelth::state_sword(s32 reason) {
     s32 target_angle;
     f32 cur_frame;
@@ -1164,9 +1150,6 @@ void TObjEneMe3Stelth::state_sword(s32 reason) {
         break;
     }
 }
-#pragma pop
-#pragma push
-#pragma fp_contract on
 void TObjEneMe3Stelth::state_backstep(s32 reason) {
     switch (reason) {
     case 4:
@@ -1250,9 +1233,6 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
         break;
     }
 }
-#pragma pop
-#pragma push
-#pragma fp_contract on
 void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
     switch (reason) {
     case 4:
@@ -1302,7 +1282,6 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         break;
     }
 }
-#pragma pop
 }
 
 void TObjEneMe3Stelth::state_wait(s32 mode) {
@@ -1407,8 +1386,6 @@ void TObjEneMe3Stelth::state_knockback(s32 reason) {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneMe3Stelth::state_death(s32 reason) {
     Vec ofs;
     Vec v;
@@ -1452,8 +1429,8 @@ void TObjEneMe3Stelth::state_death(s32 reason) {
                 create_breakup_mdl(me3_stelth_breakup_model, &me3_stelth_breakup_params,
                                    texlist, &position, rotation.y);
                 VecCopy(&v, (const Vec *)&position);
-                v.x += 20.0f * sin_table_lookup(rotation.y);
-                v.z += 20.0f * cos_table_lookup(rotation.y);
+                v.x = __fmadds(20.0f, sin_table_lookup(rotation.y), v.x);
+                v.z = __fmadds(20.0f, cos_table_lookup(rotation.y), v.z);
                 trigger_dell_biter_events(&v);
                 play_sound_effect(0x3AD3A, reinterpret_cast<const Vec *>((u8 *)&position), 0, 0);
             }
@@ -1469,10 +1446,6 @@ void TObjEneMe3Stelth::state_death(s32 reason) {
         break;
     }
 }
-#pragma pop
-#pragma push
-#pragma fp_contract on
-#pragma fp_contract on
 void TObjEneMe3Stelth::state_warp(s32 reason) {
     Vec v;
     Vec p;
@@ -1540,8 +1513,8 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
                     for (i = 0; i < 3; i++) {
                         VecCopy(&p, &this->current_target->position);
                         ang = this->current_target->rotation.y + ((arr[i] + 1) << 14);
-                        p.x = 20.0f * cos_table_lookup(ang) + p.x;
-                        p.z = p.z - 20.0f * sin_table_lookup(ang);
+                        p.x = __fmadds(20.0f, cos_table_lookup(ang), p.x);
+                        p.z = __fnmsubs(20.0f, sin_table_lookup(ang), p.z);
                         p.y += 5.0f;
                         VecCopy(&q, &p);
                         q.x += p.x - this->current_target->position.x;
@@ -1566,7 +1539,6 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
         break;
     }
 }
-#pragma pop
 void TObjEneMe3Stelth::add_instance(NJS_OBJECT *node) {
     load_projection_tex_matrix(stelth_projection_texture_handle);
     me3_stelth_render_node_index = me3_stelth_render_node_index + 1;

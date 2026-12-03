@@ -9,7 +9,6 @@
 
 #pragma push
 #pragma opt_common_subs off
-#pragma fp_contract on
 void TChCrTagPlGraphic::draw_class_illustration() {
     vec2f position;
     vec2f size;
@@ -24,13 +23,14 @@ void TChCrTagPlGraphic::draw_class_illustration() {
         alpha = m_alpha;
         id = m_index * 2 + 0x66;
         draw_ui_sprite_shaded(id, &position, &size, m_depth, alpha, alpha);
-        position.y += 255.5f * m_scale;
+        position.y = __fmadds(255.5f, m_scale, position.y);
         draw_ui_sprite_shaded(id + 1, &position, &size, m_depth, alpha, alpha);
     }
 }
 #pragma pop
 
 #include "pso/ui/charcreate/TChCrCharSelect.h"
+#include "fused.h"
 
 
 void TChCrTagPlGraphic::render() {
@@ -60,7 +60,6 @@ const TChCrTagPlGraphicLayout tag_player_graphic_layout_table[12] = {
 
 const f32 tag_player_graphic_match_value_table[4] = {-3.296875f, -3.21875f, -3.140625f, -3.0625f};
 
-#pragma push
 #pragma fp_contract on
 void TChCrTagPlGraphic::update_layout() {
     const TChCrTagPlGraphicLayout *e;
@@ -69,22 +68,22 @@ void TChCrTagPlGraphic::update_layout() {
     this->m_alpha = this->m_fade * this->m_highlight;
     switch (TChCrCharSelect::get_selected_index()) {
     case 0:
-        this->m_depth += 0.25f * (e->m_depth - this->m_depth);
-        this->m_scale += 0.25f * (e->m_scale - this->m_scale);
-        this->pos.x += 0.25f * (e->pos.x - this->pos.x);
-        this->pos.y += 0.25f * (e->pos.y - this->pos.y);
+        FUSED_ADD_TO(this->m_depth, 0.25f, e->m_depth - this->m_depth);
+        this->m_scale = __fmadds(0.25f, e->m_scale - this->m_scale, this->m_scale);
+        this->pos.x = __fmadds(0.25f, e->pos.x - this->pos.x, this->pos.x);
+        this->pos.y = __fmadds(0.25f, e->pos.y - this->pos.y, this->pos.y);
         break;
     default:
         if (this->is_selected()) {
-            this->m_depth += 0.25f * (-2.75f - this->m_depth);
-            this->m_scale += 0.25f * (1.0f - this->m_scale);
-            this->pos.x += 0.25f * (e->selected_pos.x - this->pos.x);
-            this->pos.y += 0.25f * (e->selected_pos.y - this->pos.y);
+            FUSED_ADD_TO(this->m_depth, 0.25f, -2.75f - this->m_depth);
+            this->m_scale = __fmadds(0.25f, 1.0f - this->m_scale, this->m_scale);
+            this->pos.x = __fmadds(0.25f, e->selected_pos.x - this->pos.x, this->pos.x);
+            this->pos.y = __fmadds(0.25f, e->selected_pos.y - this->pos.y, this->pos.y);
         }
         break;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TChCrTagPlGraphic::run_task() {
     TChCrTag::run_task();

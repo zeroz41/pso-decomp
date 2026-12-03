@@ -14451,7 +14451,7 @@ force_active:
   - send_buy_shop_item__FP9TItemDataUs
   - send_cmd_6A__12TObjWarpBossFUs
   - send_drop_stacked_item__FP9TItemDataUsPf
-  - send_field_state__5TItemFsP10TObjPlayer
+  - play_pickup_effect__5TItemFsP10TObjPlayer
   - send_giveup_to_all_players__20TObjChallenge4PRetryFv
   - send__15G_GoGoBall_6x79Fv
   - update_in_card_file__14GuildCardEntryFv

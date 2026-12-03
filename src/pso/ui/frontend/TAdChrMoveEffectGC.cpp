@@ -1,5 +1,3 @@
-#pragma push
-
 #include "types.h"
 #include "pso/render/ColorCopy.h"
 #include "pso/render/Draw2D.h"
@@ -13,6 +11,7 @@
 #include "pso/ui/frontend/TAdMultiPlyChrSelectGC.h"
 #include "pso/system/task/TObject.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 const f32 chr_move_effect_pos_table[7][2] = {
     { 28.0f, 182.0f }, { 28.0f, 225.0f }, { 28.0f, 268.0f },
@@ -28,7 +27,6 @@ extern "C" {
 void copy_effect_data__18TAdChrMoveEffectGCFPvPv(ChrMoveEffectParamsWords *dest, ChrMoveEffectParamsWords *source);
 }
 
-#pragma push
 #pragma fp_contract on
 void TAdChrMoveEffectGC::draw_entries() {
     NJS_POINT2 pos[4];
@@ -59,14 +57,12 @@ void TAdChrMoveEffectGC::draw_entries() {
                 desc.p[3].y = this->entries[i].current.y;
                 copy4(&desc.col[3].color, src);
                 reinterpret_cast<RgbaColor *>(&desc.col[3])->rgba.a = this->entries[i].alpha;
-                draw_polygon_2d(&desc, 4, 7, 1e-05f * (f32)i + (-1.01f));
+                draw_polygon_2d(&desc, 4, 7, FUSED_MUL_ADD(1e-05f, (f32)i, -1.01f));
             }
         }
     }
 }
-#pragma pop
-
-#pragma pop
+#pragma fp_contract reset
 
 #pragma push
 
@@ -125,8 +121,6 @@ void copy_effect_data__18TAdChrMoveEffectGCFPvPv(ChrMoveEffectParamsWords *dest,
 }
 #pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TAdChrMoveEffectGC::run_task() {
     s32 i;
     f32 dx;
@@ -151,8 +145,8 @@ void TAdChrMoveEffectGC::run_task() {
             if (this->entries[i].frame < 30) {
                 dx = (this->entries[i].end.x - this->entries[i].start.x) / 14.4f;
                 dy = (this->entries[i].end.y - this->entries[i].start.y) / 14.4f;
-                vx = -dx / 30.0f * (f32)this->entries[i].frame + dx;
-                vy = -dy / 30.0f * (f32)this->entries[i].frame + dy;
+                vx = __fmadds(-dx / 30.0f, (f32)this->entries[i].frame, dx);
+                vy = __fmadds(-dy / 30.0f, (f32)this->entries[i].frame, dy);
                 if (this->entries[i].frame == 0) {
                     copy_vec2((&this->entries[i].current), &this->entries[i].start);
                     copy4(&this->entries[i].current_color, &this->entries[i].start_color);
@@ -179,7 +173,6 @@ void TAdChrMoveEffectGC::run_task() {
         }
     }
 }
-#pragma pop
 
 TAdChrMoveEffectGC::~TAdChrMoveEffectGC() {
     if (chr_move_effect_instance != NULL) {

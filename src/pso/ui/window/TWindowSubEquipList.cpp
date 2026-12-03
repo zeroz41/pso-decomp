@@ -21,8 +21,6 @@ TWindowSubEquipList *create_equip_list_window(const NJS_POINT2 *parent, const NJ
 }
 
 
-#pragma push
-#pragma fp_contract on
 void TWindowSubEquipList::render() {
     WindowDrawContext *draw_context;
     draw_context = get_draw_context();
@@ -36,7 +34,6 @@ void TWindowSubEquipList::render() {
         this->status_display->render(draw_context);
     }
 }
-#pragma pop
 
 void TWindowSubEquipList::run_task() { TWindowMenuIconLine::run_task(); }
 

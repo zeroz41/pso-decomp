@@ -67,7 +67,6 @@ TWindowTradeRequest::~TWindowTradeRequest() {
         TWindowCtrl::try_open_battle_menu(local_client_id, 0x1D);
     }
 }
-#pragma fp_contract on
 TWindowTradeRequest::TWindowTradeRequest(TObject *parent) : TObject(parent) {
     m_name = TWindowTradeRequest::class_name;
     TObjPlayer *player = get_player_by_client_id(static_cast<s8>(get_trade_mode()));

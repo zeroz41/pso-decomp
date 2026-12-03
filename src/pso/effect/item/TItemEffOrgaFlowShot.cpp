@@ -115,10 +115,6 @@ void read_be16_field2_forward(void* p) { ((G_ClientIDHeader *)p)->bswap(); }
 void build_6xAD_olga_flow_subordinate_boss_actions(void* p) { *(u8*)((char*)p + 0x0) = 173; *(u8*)((char*)p + 0x1) = 17; }
 
 
-#pragma push
-#pragma fp_contract on
-#pragma fp_contract on
-
 void TItemEffOrgaFlowShot::update_segments() {
     TrailStripVertex *dst;
     TrailStripVertex *src;
@@ -127,12 +123,12 @@ void TItemEffOrgaFlowShot::update_segments() {
     s32 i;
     dst = &trail[0];
     src = &trail[1];
-    trail[1].x = head_dir.x * spread + trail[3].x;
-    trail[1].y = head_dir.y * spread + trail[3].y;
-    trail[1].z = head_dir.z * spread + trail[3].z;
-    trail[9].x = tail_dir.x * spread + trail[7].x;
-    trail[9].y = tail_dir.y * spread + trail[7].y;
-    trail[9].z = tail_dir.z * spread + trail[7].z;
+    trail[1].x = __fmadds(head_dir.x, spread, trail[3].x);
+    trail[1].y = __fmadds(head_dir.y, spread, trail[3].y);
+    trail[1].z = __fmadds(head_dir.z, spread, trail[3].z);
+    trail[9].x = __fmadds(tail_dir.x, spread, trail[7].x);
+    trail[9].y = __fmadds(tail_dir.y, spread, trail[7].y);
+    trail[9].z = __fmadds(tail_dir.z, spread, trail[7].z);
     dx = forward.x * length;
     dz = forward.z * length;
     for (i = 0; i < 5; i++) {
@@ -144,20 +140,16 @@ void TItemEffOrgaFlowShot::update_segments() {
         src += 2;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TItemEffOrgaFlowShot::update_position_from_velocity() {
     f32 radius;
     radius = 0.5f * length;
     body.radius = radius;
     body.half_width = 4.0f + spread;
-    position.x = (forward.x * radius) + trail[5].x;
+    position.x = __fmadds(forward.x, radius, trail[5].x);
     position.y = trail[5].y;
-    position.z = (forward.z * radius) + trail[5].z;
+    position.z = __fmadds(forward.z, radius, trail[5].z);
 }
-#pragma pop
 
 void TItemEffOrgaFlowShot::render() {
     begin_effect_render();

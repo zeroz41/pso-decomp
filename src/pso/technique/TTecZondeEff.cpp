@@ -30,12 +30,6 @@ const char *TTecZondeEff_class_name = "TTecZondeEff";
 NJS_TEXLIST tec_zonde_texture_list;
 s32 TTecZondeEff::beam_texture_id;
 
-
-
-#pragma push
-#pragma fp_contract on
-
-#pragma fp_contract on
 s32 TTecZondeEff::build_lightning_strip(ParticleStripVertex *out, Vec *pts, f32 *widths, f32 *heights) {
   f32 px;
   f32 py;
@@ -67,11 +61,11 @@ s32 TTecZondeEff::build_lightning_strip(ParticleStripVertex *out, Vec *pts, f32 
     nx = p->x;
     dy = ny - py;
     dx = nx - px;
-    if (((dx * dx) + (dy * dy)) == 0.0f)
+    if (__fmadds(dx, dx, dy * dy) == 0.0f)
     {
       return 0;
     }
-    inv = 1.0f / newton_sqrtf((dx * dx) + (dy * dy));
+    inv = 1.0f / newton_sqrtf(__fmadds(dx, dx, dy * dy));
     dx *= inv;
     dy *= inv;
     ox = scale * (dy * widths[i]);
@@ -138,18 +132,15 @@ s32 TTecZondeEff::project_lightning_points(Vec *out, f32 *strip_widths, f32 *str
     v.y = -v.y;
     sx = sx0 * w;
     sy = sy0 * w;
-    out[i].x = (v.x * sx) + cx;
-    out[i].y = (v.y * sy) + cy;
+    out[i].x = __fmadds(v.x, sx, cx);
+    out[i].y = __fmadds(v.y, sy, cy);
     out[i].z = w;
     strip_widths[i] = sx * scale;
     strip_heights[i] = 1.8f * sy;
   }
   return 1;
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TTecZondeEff::calc_lightning_scatter_direction(s32 axis, Vec *out) {
 
     switch (axis) {
@@ -162,7 +153,7 @@ void TTecZondeEff::calc_lightning_scatter_direction(s32 axis, Vec *out) {
         b = 10.0f * rand_signed_unit();
         out->y = a;
         out->z = b;
-        out->x = inv * (a * p + b * q);
+        out->x = inv * __fmadds(a, p, b * q);
         normalize_vector_safe(out);
         break;
     }
@@ -175,7 +166,7 @@ void TTecZondeEff::calc_lightning_scatter_direction(s32 axis, Vec *out) {
         b = 10.0f * rand_signed_unit();
         out->z = a;
         out->x = b;
-        out->y = inv * (a * p + b * q);
+        out->y = inv * __fmadds(a, p, b * q);
         normalize_vector_safe(out);
         break;
     }
@@ -188,13 +179,12 @@ void TTecZondeEff::calc_lightning_scatter_direction(s32 axis, Vec *out) {
         b = 10.0f * rand_signed_unit();
         out->x = a;
         out->y = b;
-        out->z = inv * (a * p + b * q);
+        out->z = inv * __fmadds(a, p, b * q);
         normalize_vector_safe(out);
         break;
     }
     }
 }
-#pragma pop
 
 
 s32 TTecZondeEff::calc_dominant_axis() {
@@ -235,8 +225,6 @@ void TTecZondeEff::randomize_bolt_jitter() {
     widths[point_count - 1] = 0.0f;
 }
 
-#pragma push
-#pragma fp_contract on
 void TTecZondeEff::init_bolt_points() {
     f32 x0 = origin.x;
     f32 y0 = origin.y;
@@ -247,15 +235,14 @@ void TTecZondeEff::init_bolt_points() {
     s32 i;
     for (i = 0; i < point_count; i++) {
         f32 t = (length * (f32)i) / (point_count - 1);
-        base_points[i].x = dx * t + x0;
-        base_points[i].y = dy * t + y0;
-        base_points[i].z = dz * t + z0;
+        base_points[i].x = __fmadds(dx, t, x0);
+        base_points[i].y = __fmadds(dy, t, y0);
+        base_points[i].z = __fmadds(dz, t, z0);
         if (!is_split_screen()) {
             spawn_particle_effect(&base_points[i], 496);
         }
     }
 }
-#pragma pop
 
 void TTecZondeEff::render() {
     ParticleStripVertex verts[26];
@@ -285,8 +272,6 @@ void TTecZondeEff::render() {
     restore_saved_depth_alpha_state();
 }
 
-#pragma push
-#pragma fp_contract on
 void TTecZondeEff::run_task() {
     s32 i;
     f32 s;
@@ -303,9 +288,9 @@ void TTecZondeEff::run_task() {
     }
     for (i = 0; i < point_count; i++) {
         s = widths[i];
-        points[i].x = jitter_dirs[i].x * s + base_points[i].x;
-        points[i].y = jitter_dirs[i].y * s + base_points[i].y;
-        points[i].z = jitter_dirs[i].z * s + base_points[i].z;
+        points[i].x = __fmadds(jitter_dirs[i].x, s, base_points[i].x);
+        points[i].y = __fmadds(jitter_dirs[i].y, s, base_points[i].y);
+        points[i].z = __fmadds(jitter_dirs[i].z, s, base_points[i].z);
     }
     active = 1;
     if (timer > start) {
@@ -321,7 +306,6 @@ void TTecZondeEff::run_task() {
     }
     timer++;
 }
-#pragma pop
 
 TTecZondeEff::~TTecZondeEff() {}
 TTecZondeEff::TTecZondeEff(TObject *parent, s32 decay, s32 start, f32 scale) : TObject(parent) {

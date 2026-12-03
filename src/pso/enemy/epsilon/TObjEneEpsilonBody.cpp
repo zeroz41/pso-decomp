@@ -342,8 +342,6 @@ void TObjEneEpsilonBody::handle_fade_in_state(s32 reason) {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
     Vec *d;
     Vec *tgt;
@@ -378,7 +376,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
         if (!(flags & 0x80)) {
             enemy_copy_target_destination();
             update_velocity();
-            effect_scale = destination_direction.x * sin_table_lookup(rotation.y) + destination_direction.z * cos_table_lookup(rotation.y);
+            effect_scale = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
             if (effect_scale < cos_table_lookup(0x1000)) {
                 turn_toward_target_direction(turn_step);
                 update_ground_contact();
@@ -434,9 +432,9 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             subtract_vector(&a, d);
             normalize_vector_xz(&a);
             s = epsilon_body_shared_params->fire_step;
-            b.x += a.x * s;
+            b.x = __fmadds(a.x, s, b.x);
             b.y += 10.0f;
-            b.z += a.z * s;
+            b.z = __fmadds(a.z, s, b.z);
             if (project_actor_to_ground(this, &b, 0) != 0 && csnVector(d, &b, 0x88E0) == 0) {
                 VecCopy(d, &b);
             }
@@ -490,7 +488,6 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
         break;
     }
 }
-#pragma pop
 
 void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
     switch (reason) {
@@ -745,8 +742,6 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
         break;
     }
 }
-#pragma push
-#pragma fp_contract on
 void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
     switch (reason) {
     case 4:
@@ -794,7 +789,6 @@ void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
         break;
     }
 }
-#pragma pop
 
 void TObjEneEpsilonBody::update_fade(s32 reason) {
     switch (reason) {

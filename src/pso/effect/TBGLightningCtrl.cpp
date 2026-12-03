@@ -1,5 +1,4 @@
 #pragma defer_codegen on
-#pragma fp_contract on
 #pragma readonly_strings on
 #include "pso/system/memory.h"
 #include "types.h"
@@ -20,6 +19,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "AngleUnits.h"
+#include "fused.h"
 
 const char *TBGLightning::class_name = "TBGLightning";
 const char *TBGLightningCtrl::class_name = "TBGLightningCtrl";
@@ -77,15 +77,15 @@ void TBGLightning::draw_flash(Vec *dir) {
         alpha = 1.0f;
         break;
     default:
-        alpha = 0.5f - 0.5f * (frame - 4) / 8.0f;
+        alpha = __fnmsubs(0.5f * (frame - 4), 1.0f / 8.0f, 0.5f);
         break;
     }
     extent.x = dir->x * (64.0f * size);
     extent.y = dir->y * (64.0f * size);
     extent.z = dir->z * (64.0f * size);
-    pos.x = position.x + dir->x * (-3.0f * size) - 0.5f * extent.x;
-    pos.y = position.y + dir->y * (-24.0f * size) - extent.y;
-    pos.z = position.z + dir->z * (-3.0f * size) - 0.5f * extent.z;
+    pos.x = __fnmsubs(0.5f, extent.x, __fmadds(dir->x, -3.0f * size, position.x));
+    pos.y = __fmadds(dir->y, -24.0f * size, position.y) - extent.y;
+    pos.z = __fnmsubs(0.5f, extent.z, __fmadds(dir->z, -3.0f * size, position.z));
     bind_lightning_texture();
     set_texture_num(0);
     setup_particle_draw(1);
@@ -118,9 +118,9 @@ void TBGLightning::draw_bolt(Vec *dir) {
     extent.x = dir->x * (64.0f * size);
     extent.y = dir->y * (64.0f * size);
     extent.z = dir->z * (64.0f * size);
-    pos.x = position.x - 0.5f * extent.x;
+    pos.x = __fnmsubs(0.5f, extent.x, position.x);
     pos.y = position.y - extent.y;
-    pos.z = position.z - 0.5f * extent.z;
+    pos.z = __fnmsubs(0.5f, extent.z, position.z);
     bind_lightning_texture();
     set_texture_num(step + bolt_first_texture[bolt_set]);
     setup_particle_draw(1);
@@ -183,19 +183,21 @@ TBGLightningCtrl::~TBGLightningCtrl() {}
 void TBGLightningCtrl::run_task() {
     if (strike_timer-- <= 0) {
         spawn_lightning_at_angle((s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand())));
-        strike_timer = (s32)((f32)set_params[1] * ((1.0f / 32768.0f) * (f32)rand()) + (f32)set_params[0]);
+        strike_timer = (s32)__fmadds((f32)set_params[1], (1.0f / 32768.0f) * (f32)rand(), (f32)set_params[0]);
     }
 }
 
 void TBGLightningCtrl::render() {}
 
+#pragma fp_contract on
 void TBGLightningCtrl::spawn_lightning_at_angle(s32 angle) {
     Vec pos;
 
     pos.x = scale.x * sin_table_lookup(angle);
     pos.y = scale.y;
     pos.z = scale.x * cos_table_lookup(angle);
-    TBGLightning::create(this, &pos, scale.z * (0.3f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f));
+    TBGLightning::create(this, &pos, scale.z * FUSED_MUL_ADD(0.3f, ((1.0f / 32768.0f) * (f32)rand()), 1.0f));
 }
+#pragma fp_contract reset
 
 void bind_lightning_texture(void) { set_texture_list(bg_lightning_texture_handle); }

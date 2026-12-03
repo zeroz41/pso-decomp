@@ -46,6 +46,7 @@
 #include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 #include "pso/weapon/TItemWeapon.h"
+#include "fused.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -865,7 +866,6 @@ void TWindowHelpItem::update_stat_disp() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 void TWindowHelpItem::show_mag_growth() {
     MagStats mag;
@@ -895,7 +895,7 @@ void TWindowHelpItem::show_mag_growth() {
     sy->set_value(mag.get_synchro());
     iq->set_value(mag.get_iq());
     measure_message_text_width_default(up);
-    up->x = 110.0f - 0.5f * up->width;
+    up->x = FUSED_SUB_MUL(110.0f, 0.5f, up->width);
     up->hide();
     a = (WindowTextEntry *)get_array_entry(3);
     b = (TWindowLayoutNumber *)get_array_entry(4);
@@ -926,7 +926,7 @@ void TWindowHelpItem::show_mag_growth() {
     c->target = (f32) mag.get_mind_progress();
     c->calc_bar_width();
 }
-#pragma pop
+#pragma fp_contract reset
 
 s32 TWindowHelpItem::update_mag_status_gauges() {
     MagStats mag;

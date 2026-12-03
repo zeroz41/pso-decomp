@@ -64,6 +64,7 @@ struct NJS_OBJECT;
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/GinjaTextureMatrices.h>
 #include <ginja/GinjaDrawUtil.h>
+#include "fused.h"
 
 
 // The weapon attack code calls this with an s32 uid at one site (clrlwi at the call) and
@@ -824,7 +825,6 @@ void TItemWeapon::advance_weapon_photon_phase() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 NJS_ARGB TItemWeapon::get_weapon_color() {
     NJS_ARGB first, second;
@@ -835,10 +835,10 @@ NJS_ARGB TItemWeapon::get_weapon_color() {
         if (descriptor->mode == 1) {
             copy_argb(&first, &descriptor->first);
             copy_argb(&second, &descriptor->second);
-            first.a = photon_phase * (second.a - first.a) + first.a;
-            first.r = photon_phase * (second.r - first.r) + first.r;
-            first.g = photon_phase * (second.g - first.g) + first.g;
-            first.b = photon_phase * (second.b - first.b) + first.b;
+            first.a = FUSED_MUL_ADD(photon_phase, second.a - first.a, first.a);
+            first.r = __fmadds(photon_phase, second.r - first.r, first.r);
+            first.g = __fmadds(photon_phase, second.g - first.g, first.g);
+            first.b = __fmadds(photon_phase, second.b - first.b, first.b);
             override_alpha = get_owner_alpha();
             if (1.0f != override_alpha) {
                 first.a = override_alpha;
@@ -854,7 +854,7 @@ NJS_ARGB TItemWeapon::get_weapon_color() {
         return fallback;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TItemWeapon::write_item_data(TItemData *data) {
     s32 off;

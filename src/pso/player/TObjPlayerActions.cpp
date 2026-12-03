@@ -1741,15 +1741,13 @@ void handle_6x4C_hit_by_enemy(G_HitByEnemy_6x4C *command) {
 }
 extern "C" {
 
-#pragma push
-#pragma fp_contract on
 void TObjPlayer::begin_fall_reaction() {
     f32 x;
     f32 z;
     G_HitByEnemy_6x4C pkt;
     z = this->velocity.z;
     x = this->velocity.x;
-    if (newton_sqrtf(x * x + z * z) > 1e-05f) {
+    if (newton_sqrtf(__fmadds(x, x, z * z)) > 1e-05f) {
         this->rotation.y = (s32) ((s32) (player_radians_to_angle_scale * atan2_float(x, z)) + ANGLE_DEGREES(180));
     }
     if (test_actor_flags(0x800)) {
@@ -1766,7 +1764,6 @@ void TObjPlayer::begin_fall_reaction() {
         pkt.send();
     }
 }
-#pragma pop
 
 void TObjPlayer::fall_reaction_phase8_nop() {  }
 
@@ -4017,13 +4014,10 @@ s32 TObjPlayer::update_combat_stats() {
     return 0;
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjPlayer::calc_movement_target(s32 angle, f32 *out_x, f32 *out_z) {
-    *out_x = (8.0f * sin_table_lookup(angle)) + this->position.x;
-    *out_z = (8.0f * cos_table_lookup(angle)) + this->position.z;
+    *out_x = __fmadds(8.0f, sin_table_lookup(angle), this->position.x);
+    *out_z = __fmadds(8.0f, cos_table_lookup(angle), this->position.z);
 }
-#pragma pop
 
 void TObjPlayer::clear_velocity_and_override_speed() { clear_velocity(); clear_motion_flags(MOTION_OVERRIDE_SPEED); }
 
@@ -5566,7 +5560,6 @@ void CapturedTarget::bswap() {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(1)
-#pragma fp_contract on
 G_AttackFinished_6x46 &G_AttackFinished_6x46::operator=(G_AttackFinished_6x46 &src) {
     copy_subcommand_header(this, &src);
     __memcpy(&targets, &src.targets, sizeof(targets));

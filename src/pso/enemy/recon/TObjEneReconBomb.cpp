@@ -54,8 +54,6 @@ s32 TObjEneReconBomb::has_player_nearby() {
     return near;
 }
 
-#pragma push
-#pragma fp_contract on
 void TObjEneReconBomb::render() {
     struct { f32 x, y, z; } sc;
     s32 rot_a;
@@ -86,13 +84,12 @@ void TObjEneReconBomb::render() {
     } else if (height < 0.0f) {
         height = 0.0f;
     }
-    sc.x = sc.y = 0.65f * (1.0f - (height / 40.0f)) + 0.1f;
+    sc.x = sc.y = __fmadds(0.65f, 1.0f - (height / 40.0f), 0.1f);
     sc.z = 1.0f;
     scale_current_matrix(&sc.x);
     draw_blob_shadow(0);
     pop_matrix();
 }
-#pragma pop
 
 void TObjEneReconBomb::run_task() {
     Vec pos;

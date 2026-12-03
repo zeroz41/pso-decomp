@@ -140,6 +140,7 @@ inline const s32 &main_anim_index() { return boss6_type1_main_anim_index; }
 #include "pso/object/TObjControl.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 
 
@@ -362,10 +363,11 @@ void TBoss6Type1::send_6xA4_action(s32 t, const Boss6Type1AttackTarget *src) {
     }
 }
 
+#pragma fp_contract on
 void TBoss6Type1::init_attack_params(Boss6Type1AttackTarget *atk) {
     s8 dir = (u8)((u32)rotation.y >> 8);
     u8 radius;
-    dir += 160.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f);
+    FUSED_ADD_TO(dir, 160.0f, FUSED_MUL_SUB(1.0f / 32768.0f, (f32)rand(), 0.5f));
     atk->angle = dir;
     radius = 18;
     if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
@@ -374,6 +376,7 @@ void TBoss6Type1::init_attack_params(Boss6Type1AttackTarget *atk) {
     atk->radius = radius;
     atk->height = 10;
 }
+#pragma fp_contract reset
 void TBoss6Type1::randomize_attack(Boss6Type1AttackTarget *atk) {
     const s8 *tab;
     s8 base;
@@ -383,7 +386,7 @@ void TBoss6Type1::randomize_attack(Boss6Type1AttackTarget *atk) {
     s8 u;
     init_attack_params(atk);
     base = (u8)((u32)rotation.y >> 8);
-    v = 80.0f * ((1.0f / 32768.0f) * (f32)rand()) + 32.0f;
+    v = __fmadds(80.0f, (1.0f / 32768.0f) * (f32)rand(), 32.0f);
     if ((1.0f / 32768.0f) * (f32)rand() < 0.5f) {
         v = -v;
     }
@@ -508,7 +511,7 @@ void TBoss6Type1::send_chal_ud() {
     f32 ratio;
     s32 total;
     v = ((u32)rotation.y >> 8) & 0xFF;
-    v = 128.0f * ((1.0f / 32768.0f) * (f32)rand() - 0.5f) + v;
+    v = __fmadds(128.0f, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), v);
     ratio = 0.5f;
     atk.radius = 28;
     atk.angle = v;
@@ -847,13 +850,14 @@ void TBoss6Type1::reset_sway() {
     sway_speed = sway_target_min();
     sway_delay = sway_delay_min();
 }
+#pragma fp_contract on
 void TBoss6Type1::update_sway() {
     f32 d;
     f32 target;
     s32 v;
     if (--sway_delay < 0) {
-        sway_speed = (f32)sway_target_range() * ((1.0f / 32768.0f) * (f32)rand()) + (f32)sway_target_min();
-        sway_delay = (f32)sway_delay_range() * ((1.0f / 32768.0f) * (f32)rand()) + (f32)sway_delay_min();
+        sway_speed = FUSED_MUL_ADD((f32)sway_target_range(), (1.0f / 32768.0f) * (f32)rand(), (f32)sway_target_min());
+        sway_delay = FUSED_MUL_ADD((f32)sway_delay_range(), (1.0f / 32768.0f) * (f32)rand(), (f32)sway_delay_min());
     }
     target = 0.0f;
     switch ((s32)action_state) {
@@ -864,7 +868,7 @@ void TBoss6Type1::update_sway() {
     case 37:
         break;
     case 23:
-        target = sway_offset - 2.5f * fabs_float(sin_table_lookup(sway_phase));
+        target = __fnmsubs(2.5f, fabs_float(sin_table_lookup(sway_phase)), sway_offset);
         break;
     default:
         v = sway_speed;
@@ -883,6 +887,7 @@ void TBoss6Type1::update_sway() {
     }
     sway_offset += d;
 }
+#pragma fp_contract reset
 
 void TBoss6Type1::update_position() {
     VecCopy(&body_center, &this->position);
@@ -1079,9 +1084,9 @@ void TBoss6Type1::spawn_sword_shots() {
         } else {
             t = -a->y / d.y;
         }
-        p.x = t * d.x + a->x;
+        p.x = __fmadds(t, d.x, a->x);
         p.y = 0.0f;
-        p.z = t * d.z + a->z;
+        p.z = __fmadds(t, d.z, a->z);
         idx = game_difficulty_selection;
         if (idx < 0 || idx >= ARRAY_COUNT(TBoss6Type1::sword_shot_hit_radii)) {
             idx = 0;
@@ -1204,12 +1209,12 @@ void TBoss6Type1::check_laser_hits() {
     p3 = &pts[3];
     p2 = &pts[2];
     p1 = &pts[1];
-    A.x = laser_scale * (a->x - mid.x) + mid.x;
-    A.y = laser_scale * (a->y - mid.y) + mid.y;
-    A.z = laser_scale * (a->z - mid.z) + mid.z;
-    B.x = laser_scale * (b->x - mid.x) + mid.x;
-    B.y = laser_scale * (b->y - mid.y) + mid.y;
-    B.z = laser_scale * (b->z - mid.z) + mid.z;
+    A.x = __fmadds(laser_scale, a->x - mid.x, mid.x);
+    A.y = __fmadds(laser_scale, a->y - mid.y, mid.y);
+    A.z = __fmadds(laser_scale, a->z - mid.z, mid.z);
+    B.x = __fmadds(laser_scale, b->x - mid.x, mid.x);
+    B.y = __fmadds(laser_scale, b->y - mid.y, mid.y);
+    B.z = __fmadds(laser_scale, b->z - mid.z, mid.z);
     for (i = 0; i < n; i++) {
         pl = TObjPlayer::get_player_data(i);
         if (!TBoss6PlotFalz::is_active(pl)) {
@@ -1258,7 +1263,7 @@ void TBoss6Type1::check_laser_hits() {
         line.direction.y = 0.0f;
         line.direction.z = -cos_table_lookup(rotation.y);
         t = project_point_onto_line(&d3, &line, NULL);
-        t = 0.5f * vector_length(&d0) - t;
+        t = __fmsubs(0.5f, vector_length(&d0), t);
         if (t <= 0.0f) {
             continue;
         }
@@ -1370,10 +1375,10 @@ void TBoss6Type1::spawn_grav_ball() {
     }
     if (flag != 0) {
         ang = (b & 0xF) << 12;
-        r = 80.0f * ((f32)((b >> 3) & 0xF) / 15.0f) + 10.0f;
+        r = __fmadds(80.0f, (f32)((b >> 3) & 0xF) / 15.0f, 10.0f);
         VecCopy(&v, &position);
-        v.x += r * sin_table_lookup(ang);
-        v.z += r * cos_table_lookup(ang);
+        v.x = __fmadds(r, sin_table_lookup(ang), v.x);
+        v.z = __fmadds(r, cos_table_lookup(ang), v.z);
     }
     this->create_grav_ball(&v);
 }
@@ -1501,7 +1506,7 @@ void TBoss6Type1::render_laser() {
         if (this->laser_scale < s_grow_end) {
             height = this->laser_scale / s_grow_end;
         } else {
-            width = (this->laser_scale - s_grow_end) / (1.0f - s_grow_end) * (s_max_width - s_min_width) + s_min_width;
+            width = __fmadds((this->laser_scale - s_grow_end) / (1.0f - s_grow_end), s_max_width - s_min_width, s_min_width);
             height = 1.0f;
         }
         TObjPlayer *player = get_player_by_client_id(
@@ -1743,7 +1748,7 @@ void TBoss6Type1::fire_at_all_players(f32 dy) {
                 if (out.z < 35.42f) {
                     b = 35.42f + dist;
                     out.z = 35.42f;
-                    c = 35.42f * h - a;
+                    c = __fmsubs(35.42f, h, a);
                     if (fabs_float(b) > 1e-5f) {
                         a = c / b;
                         if (a > 10.0f) a = 10.0f;
@@ -1764,12 +1769,12 @@ void TBoss6Type1::request_laser_camera() {
     Vec target = boss6_type1_camera_target;
     f32 t = laser_scale;
     if (t > 0.0f) {
-        eye.x += t * boss6_type1_laser_camera_eye_shift.x;
-        eye.y += t * boss6_type1_laser_camera_eye_shift.y;
-        eye.z += t * boss6_type1_laser_camera_eye_shift.z;
-        target.x += t * boss6_type1_laser_camera_target_shift.x;
-        target.y += t * boss6_type1_laser_camera_target_shift.y;
-        target.z += t * boss6_type1_laser_camera_target_shift.z;
+        eye.x = __fmadds(t, boss6_type1_laser_camera_eye_shift.x, eye.x);
+        eye.y = __fmadds(t, boss6_type1_laser_camera_eye_shift.y, eye.y);
+        eye.z = __fmadds(t, boss6_type1_laser_camera_eye_shift.z, eye.z);
+        target.x = __fmadds(t, boss6_type1_laser_camera_target_shift.x, target.x);
+        target.y = __fmadds(t, boss6_type1_laser_camera_target_shift.y, target.y);
+        target.z = __fmadds(t, boss6_type1_laser_camera_target_shift.z, target.z);
     }
     request_jittered_camera(&eye, &target, CAMERA_ALL_VIEWS);
 }
@@ -1797,9 +1802,9 @@ void TBoss6Type1::request_jittered_camera(const Vec *eye, const Vec *target, u16
     if (dist < 4.0f) {
         dist = 4.0f;
     }
-    off.x = dist * ((1.0f / 32768.0f) * (f32)rand() - 0.5f);
-    off.y = dist * ((1.0f / 32768.0f) * (f32)rand() - 0.5f);
-    off.z = dist * ((1.0f / 32768.0f) * (f32)rand() - 0.5f);
+    off.x = dist * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
+    off.y = dist * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
+    off.z = dist * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
     {
         Vec p = *eye;
         vec3_add_to(&p, &off);
@@ -1830,9 +1835,9 @@ void TBoss6Type1::calc_grid_cell_position(Vec *out) {
         a = ~a & 0xF;
         c = ~c & 0xF;
     }
-    out->x = 7.9787235f * (f32)a - 63.82979f;
+    out->x = __fmsubs(7.9787235f, (f32)a, 63.82979f);
     out->y = position.y;
-    out->z = 7.9787235f * (f32)c - 63.82979f;
+    out->z = __fmsubs(7.9787235f, (f32)c, 63.82979f);
 }
 void TBoss6Type1::pick_sword_move_target(Vec *out) {
     f32 radius;
@@ -1901,7 +1906,7 @@ int TBoss6Type1::rand_range_inclusive(int lo, int hi) {
     if (lo >= hi) {
         return lo;
     }
-    return (int)((0.99f + ((f32)hi - (f32)lo)) * ((1.0f / 32768.0f) * (f32)rand()) + (f32)lo);
+    return (int)__fmadds(0.99f + ((f32)hi - (f32)lo), (1.0f / 32768.0f) * (f32)rand(), (f32)lo);
 }
 
 s32 TBoss6Type1::pick_random_entry(const s32 *table, s32 count) {
@@ -1943,7 +1948,7 @@ void TBoss6Type1::update_appear_position(s32 step, s32 total) {
     peak = sin_table_lookup(ANGLE_DEGREES(135));
     k = sin_table_lookup(angle) / peak;
     if (angle > ANGLE_DEGREES(90)) {
-        k += (1.0f - k) * TBoss6PlotFalz::cosine_ease((t - 0.6666667f) / 0.3333333f);
+        k = __fmadds(1.0f - k, TBoss6PlotFalz::cosine_ease((t - 0.6666667f) / 0.3333333f), k);
     }
     VecCopy(&pos, &boss6_type1_base_position);
     subtract_vector(&pos, &boss6_type1_spawn_position);
@@ -1953,10 +1958,11 @@ void TBoss6Type1::update_appear_position(s32 step, s32 total) {
     vec3_add_to(&pos, &boss6_type1_spawn_position);
     VecCopy(&position, &pos);
 }
+#pragma fp_contract on
 void TBoss6Type1::ease_toward_target(s32 a, s32 b) {
     s32 h = b / 2;
     if (b <= 0 || a <= h) return;
-    position.y += 0.25f * ((-300.0f + target_position.v.y) - position.y);
+    FUSED_ADD_TO(position.y, 0.25f, (-300.0f + target_position.v.y) - position.y);
 }
 void TBoss6Type1::interpolate_pos_to_target(s32 step, s32 total) {
     Vec v;
@@ -1987,12 +1993,13 @@ void TBoss6Type1::interpolate_pos_to_target(s32 step, s32 total) {
     } else {
         k = 2.0f * sin_table_lookup(32768.0f * t) / (f32)step;
     }
-    r = k * (r1 - r0) + r0;
-    a = k * (f32)angle_diff_s16(a0, a1) + (f32)a0;
+    r = __fmadds(k, r1 - r0, r0);
+    a = __fmadds(k, (f32)angle_diff_s16(a0, a1), (f32)a0);
     position.x = r * sin_table_lookup(a);
     position.z = r * cos_table_lookup(a);
-    position.y += k * (target_position.v.y - position.y);
+    FUSED_ADD_TO(position.y, k, target_position.v.y - position.y);
 }
+#pragma fp_contract reset
 
 void TBoss6Type1::rotate_around_center(s32 num, s32 den) {
     Vec v;

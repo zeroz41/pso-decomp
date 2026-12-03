@@ -29,6 +29,7 @@ static const double
     one = 1.0, two24 = 1.67772160000000000000e+07,
     twon24 = 5.96046447753906250000e-08;
 
+#pragma fp_contract on
 int __kernel_rem_pio2(double* x, double* y, int e0, int nx, int prec, const int* ipio2)
 {
     int jz, jx, jv, jp, jk, carry, n, iq[20], i, j, k, m, q0, ih;
@@ -50,7 +51,7 @@ int __kernel_rem_pio2(double* x, double* y, int e0, int nx, int prec, const int*
 
     for (i = 0; i <= jk; i++) {
         for (j = 0, fw = 0.0; j <= jx; j++)
-            fw += x[j] * f[jx + i - j];
+            FUSED_ADD_TO_D(fw, x[j], f[jx + i - j]);
         q[i] = fw;
     }
 
@@ -58,12 +59,12 @@ int __kernel_rem_pio2(double* x, double* y, int e0, int nx, int prec, const int*
 recompute:
     for (i = 0, j = jz, z = q[jz]; j > 0; i++, j--) {
         fw = (double)((int)(twon24 * z));
-        iq[i] = (int)(z - two24 * fw);
+        iq[i] = (int)FUSED_SUB_MUL_D(z, two24, fw);
         z = q[j - 1] + fw;
     }
 
     z = ldexp(z, q0);
-    z -= 8.0 * floor(z * 0.125);
+    FUSED_SUB_FROM_D(z, 8.0, floor(z * 0.125));
     n = (int)z;
     z -= (double)n;
     ih = 0;
@@ -118,7 +119,7 @@ recompute:
             for (i = jz + 1; i <= jz + k; i++) {
                 f[jx + i] = (double)ipio2[jv + i];
                 for (j = 0, fw = 0.0; j <= jx; j++)
-                    fw += x[j] * f[jx + i - j];
+                    FUSED_ADD_TO_D(fw, x[j], f[jx + i - j]);
                 q[i] = fw;
             }
             jz += k;
@@ -137,7 +138,7 @@ recompute:
         z = ldexp(z, -q0);
         if (z >= two24) {
             fw = (double)((int)(twon24 * z));
-            iq[jz] = (int)(z - two24 * fw);
+            iq[jz] = (int)FUSED_SUB_MUL_D(z, two24, fw);
             jz += 1;
             q0 += 24;
             iq[jz] = (int)fw;
@@ -153,7 +154,7 @@ recompute:
 
     for (i = jz; i >= 0; i--) {
         for (fw = 0.0, k = 0; k <= jp && k <= jz - i; k++)
-            fw += PIo2[k] * q[i + k];
+            FUSED_ADD_TO_D(fw, PIo2[k], q[i + k]);
         fq[jz - i] = fw;
     }
 
@@ -200,3 +201,4 @@ recompute:
     }
     return n & 7;
 }
+#pragma fp_contract reset

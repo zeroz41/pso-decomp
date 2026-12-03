@@ -10,8 +10,6 @@
 
 const char *chcr_tag_occ_header_class_name = "TChCrTagOccHeader";
 
-#pragma push
-#pragma fp_contract on
 void TChCrTagOccHeader::draw_header() {
   vec2f pos = {393.0f, 82.0f};
   vec2f scale;
@@ -76,7 +74,7 @@ void TChCrTagOccHeader::draw_header() {
   if (is_selected())
   {
     f32 s = sin_table_lookup((m_frame) << 9);
-    intensity = (0.25f * s) + intensity;
+    intensity = __fmadds(0.25f, s, intensity);
     if (intensity < 0.0f)
     {
       intensity = 0.0f;
@@ -89,7 +87,6 @@ void TChCrTagOccHeader::draw_header() {
   }
   draw_ui_sprite_shaded(id, &pos, &scale, -2.125f, intensity, 1.0f);
 }
-#pragma pop
 
 void TChCrTagOccHeader::render() { draw_header(); }
 

@@ -65,8 +65,6 @@ TBoss4ZakoDraw::TBoss4ZakoDraw(TObject *parent) : TObject(parent) {
 }
 
 extern "C" {
-#pragma push
-#pragma fp_contract on
 void draw_boss4_zako_entries() {
     Vec pos;
     Boss4ZakoDrawBuffer *tbl;
@@ -98,7 +96,7 @@ void draw_boss4_zako_entries() {
             continue;
         }
         t = d / zako_fade_distance;
-        k = zako_fade_full - t * (t * t);
+        k = __fnmsubs(t, t * t, zako_fade_full);
         push_matrix();
         // Copy initialization retains the native word copy without an assignment helper.
         Vec v = e->position;
@@ -108,7 +106,7 @@ void draw_boss4_zako_entries() {
         NJS_ARGB col;
         col.b = zako_fade_color;
         col.g = zako_fade_color;
-        col.a = zako_draw_height * k + zako_fade_color;
+        col.a = __fmadds(zako_draw_height, k, zako_fade_color);
         col.r = zako_fade_color;
         set_constant_material(&col);
         draw_chunk_model(falz_zako_chunk_model);
@@ -118,7 +116,6 @@ void draw_boss4_zako_entries() {
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     model_render_flags = saved_model_render_flags;
 }
-#pragma pop
 }
 
 void draw_area_chunk_objects() {

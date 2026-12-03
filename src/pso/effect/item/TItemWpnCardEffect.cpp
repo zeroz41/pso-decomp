@@ -35,8 +35,6 @@
 const char *TItemWpnCardEffect::class_name = "TItemWpnCardEffect";
 
 
-#pragma fp_contract on
-
 void create_network_object(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
     if (hit != NULL && hit->target != NULL) {
         new TItemWpnCardEffect(tl_05, hit, velocity, 0, item_id);
@@ -148,8 +146,6 @@ void TItemWpnCardEffect::run_task() {
     update_fade();
     age++;
 }
-#pragma push
-#pragma fp_contract on
 void TItemWpnCardEffect::start_card_effect_flash() {
     particles[0] = spawn_particle_effect_with_rotation(&position, &rotation, 441, 0x104);
     if (particles[0] != NULL) {
@@ -160,16 +156,12 @@ void TItemWpnCardEffect::start_card_effect_flash() {
     }
     spawn_particle_effect(&position, 48);
 }
-#pragma pop
-#pragma push
-#pragma fp_contract on
 void TItemWpnCardEffect::start_card_effect_trail() {
     particles[2] = create_particle_emitter(&position, 438);
     if (particles[2] != NULL) {
         ((TParticleCtrl *)(particles[2]))->set_tint_color(0xFFFFFF88);
     }
 }
-#pragma pop
 void TItemWpnCardEffect::update_fade() {  }
 void TItemWpnCardEffect::destroy_effect_objects() {
     s32 i;

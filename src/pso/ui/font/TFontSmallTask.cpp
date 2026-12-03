@@ -48,8 +48,6 @@ f32 TFontSmallTask::calc_font_scale() {
     return 1.0f / view_scale;
 }
 
-#pragma push
-#pragma fp_contract on
 void TFontSmallTask::render() {
     Vec forward = font_small_forward_vec;
     Vec diff;
@@ -134,16 +132,15 @@ void TFontSmallTask::render() {
         q.x0 = x;
         q.y0 = y;
         build_small_font_glyph_quad(c, &q);
-        q.x1 = scale * (q.x1 - x) + x;
-        q.y1 = scale * (q.y1 - y) + y;
+        q.x1 = __fmadds(scale, q.x1 - x, x);
+        q.y1 = __fmadds(scale, q.y1 - y, y);
         draw_textured_quad_at_depth((f32 *)&q, depth);
         adv = get_small_font_glyph_width(c);
-        x = adv * scale + x;
-        reveal = reveal - 5.5f * (adv / text_width);
+        x = __fmadds(adv, scale, x);
+        reveal = __fnmsubs(5.5f, adv / text_width, reveal);
     }
     end_screen_draw();
 }
-#pragma pop
 
 void TFontSmallTask::run_task() {
     switch (active) {
@@ -203,9 +200,6 @@ TFontSmallTask::~TFontSmallTask() {}
 
 LeaderSelection leader_selection;
 
-#pragma push
-#pragma fp_contract on
-
 TFontSmallTask::TFontSmallTask(Vec *pos, u32 color, s32 life, s32 delay, const char *str, u16 view)
     : TObject(TWindowCtrlMain::get_instance()) {
     m_name = font_small_task_class_name;
@@ -225,9 +219,8 @@ TFontSmallTask::TFontSmallTask(Vec *pos, u32 color, s32 life, s32 delay, const c
     strncpy(text, str, sizeof(text) - 1);
     text[sizeof(text) - 1] = 0;
     text_width = calc_small_font_text_width(text);
-    offset_x -= 0.5f * text_width * calc_font_scale();
+    offset_x = __fnmsubs(0.5f * text_width, calc_font_scale(), offset_x);
 }
-#pragma pop
 
 void LeaderSelection::set_section_id(s32 id) { section_id = id; }
 s32 LeaderSelection::get_section_id() { return section_id; }

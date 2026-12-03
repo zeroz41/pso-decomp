@@ -224,8 +224,6 @@ void create_reflection_target() {
 
 
 extern "C" {
-#pragma push
-#pragma fp_contract on
 s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     ReflectionPlane plane;
     Vec a;
@@ -246,9 +244,9 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
         }
     }
     VecCopy(&a, pos);
-    b.x = scale * sora_reflection_ray_direction.x + a.x;
-    b.y = a.y - 35.0f * sora_reflection_ray_direction.y;
-    b.z = scale * sora_reflection_ray_direction.z + a.z;
+    b.x = __fmadds(scale, sora_reflection_ray_direction.x, a.x);
+    b.y = __fnmsubs(35.0f, sora_reflection_ray_direction.y, a.y);
+    b.z = __fmadds(scale, sora_reflection_ray_direction.z, a.z);
     d.x = b.x - pos->x;
     d.z = b.z - pos->z;
     d.y = b.y - pos->y;
@@ -281,7 +279,6 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     }
     return 0;
 }
-#pragma pop
 
 }
 

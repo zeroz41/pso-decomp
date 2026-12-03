@@ -1046,10 +1046,6 @@ s32 SoundControlState::pop_sound_groups(s32 pop_all) {
     return 0;
 }
 
-#pragma push
-
-#pragma fp_contract on
-
 s32 SoundControlState::validate_and_set_selection(s32 bank) {
     if ((bank < 0) || (bank >= 22)) {
         return 4;
@@ -1069,8 +1065,6 @@ s32 SoundControlState::validate_and_set_selection(s32 bank) {
     next_group_state = bank;
     return 0;
 }
-
-#pragma pop
 
 SoundControlState::~SoundControlState() {
     f294 = 0;

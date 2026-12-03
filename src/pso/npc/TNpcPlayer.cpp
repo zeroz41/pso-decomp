@@ -1245,8 +1245,6 @@ s32 TNpcPlayer::choose_attack_target() {
     return 0;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TNpcPlayer::calc_follow_goal() {
     Vec dir;
     f32 keep_distance;
@@ -1264,8 +1262,8 @@ s32 TNpcPlayer::calc_follow_goal() {
                 if (0.0f != vector_length(&dir)) {
                     normalize_vector(&dir);
                 }
-                goal.x = -((ai_params.escort_keep_distance * dir.x) - goal.x);
-                goal.z = -((ai_params.escort_keep_distance * dir.z) - goal.z);
+                goal.x = __fnmsubs(ai_params.escort_keep_distance, dir.x, goal.x);
+                goal.z = __fnmsubs(ai_params.escort_keep_distance, dir.z, goal.z);
                 goal.y = self_view->player->body_center.y;
             } else {
                 VecCopy(&goal, &leader_view->player->body_center);
@@ -1278,7 +1276,6 @@ s32 TNpcPlayer::calc_follow_goal() {
     }
     return 1;
 }
-#pragma pop
 
 s32 TNpcPlayer::select_recovery_action(s32 check_leader) {
     u8 flags = 0;
@@ -1631,8 +1628,6 @@ void TNpcPlayer::update_condition_flags() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TNpcPlayer::partner_observe_surroundings() {
     f32 x;
     TObjPlayer *leader;
@@ -1687,10 +1682,7 @@ void TNpcPlayer::partner_observe_surroundings() {
         still_frames = 0;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TNpcPlayer::select_path_waypoint() {
     Vec midpoint;
     Vec hit;
@@ -1712,9 +1704,9 @@ void TNpcPlayer::select_path_waypoint() {
     }
     actor = self_view->player;
     half = len / 2.0f;
-    midpoint.x = half * dir.x + actor->body_center.x;
-    midpoint.y = half * dir.y + actor->body_center.y;
-    midpoint.z = half * dir.z + actor->body_center.z;
+    midpoint.x = __fmadds(half, dir.x, actor->body_center.x);
+    midpoint.y = __fmadds(half, dir.y, actor->body_center.y);
+    midpoint.z = __fmadds(half, dir.z, actor->body_center.z);
     if (partner_find_wall_segment(&actor->body_center, &goal, &hit, &normal) != 0) {
         Vec shortcut = {0.0f, 0.0f, 0.0f};
         clear = partner_route_around_wall(&self_view->player->body_center, &hit, &normal, &route, &shortcut);
@@ -1784,9 +1776,9 @@ void TNpcPlayer::select_path_waypoint() {
             steer_point.z = waypoint.z;
             if (vector_length(&d3) < 1.0f) {
                 detour_frames = 0;
-                steer_point.x = 40.0f * waypoint_dir.x + waypoint.x;
-                steer_point.y = 40.0f * waypoint_dir.y + waypoint.y;
-                steer_point.z = 40.0f * waypoint_dir.z + waypoint.z;
+                steer_point.x = __fmadds(40.0f, waypoint_dir.x, waypoint.x);
+                steer_point.y = __fmadds(40.0f, waypoint_dir.y, waypoint.y);
+                steer_point.z = __fmadds(40.0f, waypoint_dir.z, waypoint.z);
                 ai_flags |= NPC_AI_DETOUR_OVERSHOOT;
                 ai_flags &= ~NPC_AI_DETOUR_WAYPOINT;
             }
@@ -1823,7 +1815,6 @@ void TNpcPlayer::select_path_waypoint() {
     ai_flags &= ~NPC_AI_DETOUR_WAYPOINT;
     detour_frames = 0;
 }
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
@@ -2267,7 +2258,6 @@ s32 TNpcPlayer::partner_find_wall_segment(Vec *from, Vec *to, Vec *point, Vec *n
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, Vec *out2) {
     Line line;
@@ -2303,13 +2293,13 @@ s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, 
     if (s <= 20.0f) {
         s = 20.0f;
     }
-    out->x = perp.x * s + from->x;
+    out->x = __fmadds(perp.x, s, from->x);
     out->y = from->y;
-    out->z = perp.z * s + from->z;
+    out->z = __fmadds(perp.z, s, from->z);
     VecCopy(&tmp, &leader_view->player->body_center);
     if (csnVector(&tmp, &hit, 0x2100) != NULL) {
-        hit.x = 5.0f * perp.x + hit.x;
-        hit.z = 5.0f * perp.z + hit.z;
+        hit.x = __fmadds(5.0f, perp.x, hit.x);
+        hit.z = __fmadds(5.0f, perp.z, hit.z);
         return 0;
     }
     v.x = leader_view->player->body_center.x - hit.x;
@@ -2318,15 +2308,13 @@ s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, 
     if (0.0f != vector_length(&v)) {
         normalize_vector(&v);
     }
-    out2->x = 5.0f * perp.x + hit.x;
-    out2->z = 5.0f * perp.z + hit.z;
+    out2->x = __fmadds(5.0f, perp.x, hit.x);
+    out2->z = __fmadds(5.0f, perp.z, hit.z);
     out2->y = 0.0f;
     return 1;
 }
 #pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec *out) {
     Vec dir;
     Vec save;
@@ -2360,19 +2348,16 @@ void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec 
         VecCopy(&dir, &a);
     }
     if (stuck_frames >= 20) {
-        out->x = -((20.0f * dir.x) - from->x);
+        out->x = __fnmsubs(20.0f, dir.x, from->x);
         out->y = from->y;
-        out->z = -((20.0f * dir.z) - from->z);
+        out->z = __fnmsubs(20.0f, dir.z, from->z);
     } else {
-        out->x = 20.0f * dir.x + from->x;
+        out->x = __fmadds(20.0f, dir.x, from->x);
         out->y = from->y;
-        out->z = 20.0f * dir.z + from->z;
+        out->z = __fmadds(20.0f, dir.z, from->z);
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 s32 TNpcPlayer::route_around_object(Vec *out) {
     CollisionBody info;
     Vec perp;
@@ -2412,13 +2397,13 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
         if (0.0f != vector_length(&perp)) {
             normalize_vector(&perp);
         }
-        out->x = r * perp.x + info.center.x;
-        out->y = r * perp.y + info.center.y;
-        out->z = r * perp.z + info.center.z;
+        out->x = __fmadds(r, perp.x, info.center.x);
+        out->y = __fmadds(r, perp.y, info.center.y);
+        out->z = __fmadds(r, perp.z, info.center.z);
         if (stuck_frames > 10) {
-            out->x = info.center.x - r * perp.x;
-            out->y = info.center.y - r * perp.y;
-            out->z = info.center.z - r * perp.z;
+            out->x = __fnmsubs(r, perp.x, info.center.x);
+            out->y = __fnmsubs(r, perp.y, info.center.y);
+            out->z = __fnmsubs(r, perp.z, info.center.z);
         }
     } else {
         Vec a = {1.0f, 0.0f, 0.0f};
@@ -2465,9 +2450,9 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
             esc.z = -esc.z;
         }
         r = dist;
-        out->x = r * esc.x + self_view->player->position.x;
-        out->y = r * esc.y + self_view->player->body_center.y;
-        out->z = r * esc.z + self_view->player->position.z;
+        out->x = __fmadds(r, esc.x, self_view->player->position.x);
+        out->y = __fmadds(r, esc.y, self_view->player->body_center.y);
+        out->z = __fmadds(r, esc.z, self_view->player->position.z);
         if (partner_clip_path_point(&self_view->player->body_center, out, &clip) != 0) {
             out->x = clip.x;
             out->y = clip.y;
@@ -2481,14 +2466,13 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
                 alt.x = -alt.x;
                 alt.z = -alt.z;
             }
-            out->x = r * alt.x + self_view->player->position.x;
+            out->x = __fmadds(r, alt.x, self_view->player->position.x);
             out->y = self_view->player->body_center.y;
-            out->z = r * alt.z + self_view->player->position.z;
+            out->z = __fmadds(r, alt.z, self_view->player->position.z);
         }
     }
     return 1;
 }
-#pragma pop
 
 void TNpcPlayer::calc_box_escape_axis(Vec *a, Vec *b, Vec *c, Vec *d, Vec *pos, Vec *axis, f32 *reach) {
     Vec point1;
@@ -2571,8 +2555,6 @@ bool TNpcPlayer::is_small_obstacle(f32 size) {
     return 0.5f * size <= 12.0f;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TNpcPlayer::partner_clip_path_point(Vec *from, Vec *to, Vec *out) {
     Vec dir;
     CsnHit *hit;
@@ -2585,14 +2567,13 @@ s32 TNpcPlayer::partner_clip_path_point(Vec *from, Vec *to, Vec *out) {
             normalize_vector(&dir);
         }
         VecCopy(out, &hit->contact->point);
-        out->x = -((10.0f * dir.x) - out->x);
-        out->y = -((10.0f * dir.y) - out->y);
-        out->z = -((10.0f * dir.z) - out->z);
+        out->x = __fnmsubs(10.0f, dir.x, out->x);
+        out->y = __fnmsubs(10.0f, dir.y, out->y);
+        out->z = __fnmsubs(10.0f, dir.z, out->z);
         return 1;
     }
     return 0;
 }
-#pragma pop
 
 void TNpcPlayer::request_chatter(u32 id) {
     if (escort_leader != 0 && (id == 4 || id == 0x11)) {

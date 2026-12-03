@@ -224,7 +224,6 @@ s32 calc_section_id_from_name(s8 *name) {
     return sum;
 }
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 f32 calc_character_height(CharacterAppearanceFields *appearance) {
     f32 a;
@@ -236,7 +235,7 @@ f32 calc_character_height(CharacterAppearanceFields *appearance) {
     if (v < 0.0f || v > 1.0f) {
         v = 0.0f;
     }
-    return v * (a - b) + b;
+    return __fmadds(v, a - b, b);
 }
 #pragma pop
 

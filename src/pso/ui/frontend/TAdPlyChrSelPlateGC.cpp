@@ -11,10 +11,10 @@
 #include "pso/ui/charcreate/TObjCMHairMenu.h"
 #include "pso/system/vector.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 const char *TAdPlyChrSelPlateGC::name = "TAdPlyChrSelPlateGC";
 
-#pragma push
 #pragma fp_contract on
 void draw_selection_plate(TAdPlyChrSelPlateGC *plate, NJS_POINT2 *pos, NJS_COLOR color, u32 depth) {
     NJS_POINT2COL fan;
@@ -45,9 +45,9 @@ void draw_selection_plate(TAdPlyChrSelPlateGC *plate, NJS_POINT2 *pos, NJS_COLOR
     fan.p[3].x = fan.p[0].x + plate->plate_size.x;
     fan.p[3].y = fan.p[0].y;
     copy4(&fan.col[3], &color);
-    draw_polygon_2d(&fan, 4, 7, 0.001f * (f32)depth + (-30.0f));
+    draw_polygon_2d(&fan, 4, 7, FUSED_MUL_ADD(0.001f, (f32)depth, -30.0f));
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TAdPlyChrSelPlateGC::render() {
     u32 i;
@@ -95,8 +95,8 @@ void TAdPlyChrSelPlateGC::push_plate_position(const CharacterSlotPosition *posit
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_propagation off
+#pragma fp_contract on
 void TAdPlyChrSelPlateGC::run_task() {
     s32 half;
     s32 m;
@@ -124,7 +124,7 @@ void TAdPlyChrSelPlateGC::run_task() {
             for (j = 0; j < ARRAY_COUNT(plate_pos); j++) {
                 s32 k = 0;
                 plate_pos[j].x = target_pos[j].x;
-                plate_pos[j].y += (target_pos[j].y - target_pos[0].y) / (5.0f * (f32)k + 30.0f);
+                plate_pos[j].y += (target_pos[j].y - target_pos[0].y) / FUSED_MUL_ADD(5.0f, (f32)k, 30.0f);
                 plate_pos[j].y = (plate_pos[j].y > target_pos[j].y) ? target_pos[j].y : plate_pos[j].y;
             }
         }
@@ -137,6 +137,7 @@ void TAdPlyChrSelPlateGC::run_task() {
         }
     }
 }
+#pragma fp_contract reset
 #pragma pop
 
 TAdPlyChrSelPlateGC::~TAdPlyChrSelPlateGC() {}

@@ -8,6 +8,7 @@
 #include <ginja/AngleLookup.h>
 #include "pso/system/vector.h"
 #include "AngleUnits.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -30,7 +31,6 @@ void TChCrEffCtrlPl::render() {
 }
 #pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TChCrEffCtrlPl::run_task() {
     f32 s;
@@ -38,8 +38,8 @@ void TChCrEffCtrlPl::run_task() {
     f32 x;
     f32 y;
     blink_angle += ANGLE_DEGREES(16);
-    pos.x += 0.05f * (target_pos.x - pos.x);
-    pos.y += 0.05f * (target_pos.y - pos.y);
+    FUSED_ADD_TO(pos.x, 0.05f, target_pos.x - pos.x);
+    pos.y = __fmadds(0.05f, target_pos.y - pos.y, pos.y);
     fade += 0.011111111f;
     if (fade > 1.0f) {
         fade = 1.0f;
@@ -54,7 +54,7 @@ void TChCrEffCtrlPl::run_task() {
         overlay_alpha = s * fade;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 TChCrEffCtrlPl::~TChCrEffCtrlPl() {}
 

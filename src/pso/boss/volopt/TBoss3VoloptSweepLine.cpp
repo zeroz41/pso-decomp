@@ -1,4 +1,3 @@
-#pragma fp_contract on
 
 #include "pso/boss/volopt/TBoss3VoloptSweepLine.h"
 #include "pso/system/task/TMainTask.h"
@@ -75,5 +74,5 @@ TBoss3VoloptSweepLine::TBoss3VoloptSweepLine(Vec *from, Vec *to, s32 spread, s32
         direction_to_rotation_xy(&dir, &rotation_x, &rotation_y);
     }
     rotation_y -= spread * ANGLE_DEGREES(10) + (s32)(1820.0f * ((1.0f / 32768.0f) * (f32)rand()));
-    sweep_speed = spread * (s32)(1820.0f * ((2.0f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f) / (f32)lifetime));
+    sweep_speed = spread * (s32)(1820.0f * (__fmadds(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f) / (f32)lifetime));
 }

@@ -260,8 +260,8 @@ void TBoss6SwordWave::spawn_wave_ring_particles() {
         s32 bit = arcs.angle_to_bit(angle);
         if (arcs.test_bit(bit)) {
             Vec v = position;
-            v.x += outer_radius * sin_table_lookup(angle);
-            v.z += outer_radius * cos_table_lookup(angle);
+            v.x = __fmadds(outer_radius, sin_table_lookup(angle), v.x);
+            v.z = __fmadds(outer_radius, cos_table_lookup(angle), v.z);
             if (!(xyz_distance(&v, &sword_wave_arena_center) > 400.0f)) {
                 spawn_particle_effect_with_flags(&v, 530, 0x40);
                 if (owner->get_rotation_timer() == 0) {

@@ -28,6 +28,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
+#include "fused.h"
 
 
 
@@ -183,7 +184,6 @@ void TBoss3VoloptHiraisin::update_hit() {
     refresh_collision_body_centers();
 }
 
-#pragma push
 #pragma fp_contract on
 void TBoss3VoloptHiraisin::render() {
     f32 scale;
@@ -212,7 +212,7 @@ void TBoss3VoloptHiraisin::render() {
         model_render_flags = saved_model_render_flags;
         if (position.y < 50.0f) {
             push_matrix();
-            scale = 1.0f - 0.02202643f * (position.y - 4.6f);
+            scale = FUSED_SUB_MUL(1.0f, 0.02202643f, position.y - 4.6f);
             translate_matrix(0, position.x, 4.5f, position.z);
             scale_matrix(NULL, scale, scale, scale);
             set_texture_list(get_bml_texlist(volopt_hiraisin_resources, 0));
@@ -221,7 +221,7 @@ void TBoss3VoloptHiraisin::render() {
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 void TBoss3VoloptHiraisin::dispatch_state() {
     switch (mode) {

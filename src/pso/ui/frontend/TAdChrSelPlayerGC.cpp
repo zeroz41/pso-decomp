@@ -22,6 +22,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/render/model_render_state.h"
 #include "AngleUnits.h"
+#include "fused.h"
 
 extern const char chr_sel_player_class_name_string[] = "TAdChrSelPlayerGC";
 BmlResource *multi_ply_chr_select_resource_bundle;
@@ -69,9 +70,9 @@ void TAdChrSelPlayerGC::init_selection_model(s32 window_offset_index) {
 TAdChrSelPlayerGC *multi_chr_select_player_slot_table[4] = { NULL };
 
 #pragma push
-#pragma fp_contract on
 #pragma pool_data off
 
+#pragma fp_contract on
 void TAdChrSelPlayerGC::place_model_for_mode(s32) {
     spin_model = 0;
     switch (layout_mode) {
@@ -95,19 +96,19 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
         spin_model = 1;
         break;
     case 3:
-        position.x = 28.0f * formation_index + -14.0f;
+        position.x = FUSED_MUL_ADD(28.0f, formation_index, -14.0f);
         position.y = -10.0f;
         position.z = -110.0f;
         rotation.x = 0;
-        rotation.y = DEGREES_TO_ANGLE * (7.25f - 14.5f * formation_index);
+        rotation.y = DEGREES_TO_ANGLE * FUSED_SUB_MUL(7.25f, 14.5f, formation_index);
         rotation.z = 0;
         break;
     case 4:
-        position.x = 19.0f * formation_index + -19.0f;
+        position.x = FUSED_MUL_ADD(19.0f, formation_index, -19.0f);
         position.y = -10.0f;
         position.z = -110.0f;
         rotation.x = 0;
-        rotation.y = DEGREES_TO_ANGLE * (9.8f - 9.8f * formation_index);
+        rotation.y = DEGREES_TO_ANGLE * __fnmsubs(9.8f, formation_index, 9.8f);
         rotation.z = 0;
         break;
     case 5: {
@@ -124,6 +125,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
     }
     }
 }
+#pragma fp_contract reset
 #pragma pop
 
 void TAdChrSelPlayerGC::set_index_and_close_status(s32 index) {

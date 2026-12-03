@@ -14,8 +14,6 @@ TCameraController *TCameraOrbit::create() {
     return new TCameraOrbit();
 }
 
-#pragma push
-#pragma fp_contract on
 void TCameraOrbit::update_orbit_camera() {
     f32 new_distance = distance;
     u32 buttons = pad->buttons;
@@ -40,11 +38,10 @@ void TCameraOrbit::update_orbit_camera() {
         pitch += stick_y * 3;
     }
     radius = distance * cos_table_lookup(pitch);
-    position.x = radius * sin_table_lookup(yaw) + target.x;
-    position.y = target.y - distance * sin_table_lookup(pitch);
-    position.z = radius * cos_table_lookup(yaw) + target.z;
+    position.x = __fmadds(radius, sin_table_lookup(yaw), target.x);
+    position.y = __fnmsubs(distance, sin_table_lookup(pitch), target.y);
+    position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
-#pragma pop
 
 void TCameraOrbit::reset_behind_player() {
     Vec offset;

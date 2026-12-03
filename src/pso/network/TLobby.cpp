@@ -186,8 +186,8 @@ char lobby_ship_name[40];
 char selected_game_name[20];
 LobbyPlayerName lobby_player_names[CLIENT_SLOT_COUNT];
 s32 game_join_pending_clients[4];
-// Inline: OnlineLobbyScene uses this weak copy, which sits after __sinit.
-inline TPlyJoinLobbyData::TPlyJoinLobbyData() {}
+// OnlineLobbyScene calls this copy, which sits after __sinit.
+SHARED_INLINE TPlyJoinLobbyData::TPlyJoinLobbyData() {}
 TPlyJoinLobbyData game_join_player_records[4];
 u32 lobby_join_message_buffer[64];
 char player_joined_message[128];

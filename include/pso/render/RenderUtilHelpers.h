@@ -20,10 +20,10 @@ extern unsigned int __float_huge[];
 f64 sqrt_double(f64 x) {
     if (x > 0.0) {
         f64 guess = __frsqrte(x);
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
-        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * __fnmsub(x, guess * guess, 3.0);
+        guess = 0.5 * guess * __fnmsub(x, guess * guess, 3.0);
+        guess = 0.5 * guess * __fnmsub(x, guess * guess, 3.0);
+        guess = 0.5 * guess * __fnmsub(x, guess * guess, 3.0);
         return x * guess;
     }
     if (0.0 == x) {

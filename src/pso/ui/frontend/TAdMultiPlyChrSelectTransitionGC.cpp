@@ -43,12 +43,11 @@ void TAdMultiPlyChrSelectTransitionGC::render() {  }
 
 #pragma push
 #pragma opt_common_subs off
-#pragma fp_contract on
 void TAdMultiPlyChrSelectTransitionGC::run_task() {
-    this->position0X = 0.1f * (this->target0X - this->position0X) + this->position0X;
-    this->position0Y = 0.1f * (this->target0Y - this->position0Y) + this->position0Y;
-    this->position1X = 0.1f * (this->target1X - this->position1X) + this->position1X;
-    this->position1Y = 0.1f * (this->target1Y - this->position1Y) + this->position1Y;
+    this->position0X = __fmadds(0.1f, this->target0X - this->position0X, this->position0X);
+    this->position0Y = __fmadds(0.1f, this->target0Y - this->position0Y, this->position0Y);
+    this->position1X = __fmadds(0.1f, this->target1X - this->position1X, this->position1X);
+    this->position1Y = __fmadds(0.1f, this->target1Y - this->position1Y, this->position1Y);
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         switch (this->timer) {
         case 150:

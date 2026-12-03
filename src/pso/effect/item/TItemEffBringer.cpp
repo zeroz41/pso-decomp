@@ -16,6 +16,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
 #include "AngleUnits.h"
+#include "fused.h"
 
 const char *TItemEffBringer::class_name = "TItemEffBringer";
 
@@ -33,7 +34,6 @@ TItemEffBringer::~TItemEffBringer() {
     }
 }
 
-#pragma push
 #pragma fp_contract on
 TItemEffBringer::TItemEffBringer(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShoot(owner, pos, dir, life) {
@@ -55,7 +55,7 @@ TItemEffBringer::TItemEffBringer(TItemWeapon *owner, const Vec *pos, const Vec *
     if (cross < 0.0f) {
         cross *= -1.0f;
     }
-    count = 4.0f * cross + 1.0f;
+    count = FUSED_MUL_ADD(4.0f, cross, 1.0f);
     VecCopy(&particle_step, &m_dir);
     particle_step.x /= count;
     particle_step.y /= count;
@@ -66,7 +66,7 @@ TItemEffBringer::TItemEffBringer(TItemWeapon *owner, const Vec *pos, const Vec *
     }
     disallow_rendering();
 }
-#pragma pop
+#pragma fp_contract reset
 
 TItemShoot *TItemEffBringer::create(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
     if ((0.0f != life) && (owner != NULL)) {

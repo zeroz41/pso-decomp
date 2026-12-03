@@ -116,8 +116,6 @@ TBoss3VoloptP01::TBoss3VoloptP01(TObject *parent, EnemyPlacement *set_data) : TO
     shutter = new TObjVoloptShutter(0);
 }
 
-#pragma push
-#pragma fp_contract on
 TBoss3VoloptP01::TBoss3VoloptP01(TBoss3Volopt *parent, s32 index, u16 id, s32 group) : TObjEnemyCustom(parent) {
     s32 angle;
 
@@ -129,13 +127,12 @@ TBoss3VoloptP01::TBoss3VoloptP01(TBoss3Volopt *parent, s32 index, u16 id, s32 gr
     set_group = parent->set_group;
     init_params();
     angle = (s32)(DEGREES_TO_ANGLE * (f32)(index * 60));
-    position.x = 76.0f * cos_table_lookup(angle) + boss3_volopt_spawn_pos.x;
-    position.z = 76.0f * sin_table_lookup(angle) + boss3_volopt_spawn_pos.z;
+    position.x = __fmadds(76.0f, cos_table_lookup(angle), boss3_volopt_spawn_pos.x);
+    position.z = __fmadds(76.0f, sin_table_lookup(angle), boss3_volopt_spawn_pos.z);
     position.y = 0.0f;
     rotation.y = -ANGLE_DEGREES(90) - angle;
     shutter = new TObjVoloptShutter(index);
 }
-#pragma pop
 
 void TBoss3VoloptP01::init_params() {
     motion_list = TBoss3VoloptP01::resource_bundle->motions;
@@ -394,8 +391,6 @@ void TBoss3VoloptP01::update_idle() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss3VoloptP01::run_state_machine() {
     clear_flags_30();
     switch (state) {
@@ -460,7 +455,6 @@ void TBoss3VoloptP01::run_state_machine() {
     submit_cursor_candidate(this, -1);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
-#pragma pop
 
 void TBoss3VoloptP01::update_attack() {
     clear_flags_30();

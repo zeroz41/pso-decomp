@@ -40,8 +40,6 @@ extern const u32 text_entry_half = 0x3F000000;
 #define TEXT_ENTRY_LINE_HEIGHT (*(const f32 *)&text_entry_line_height)
 #define TEXT_ENTRY_HALF (*(const f32 *)&text_entry_half)
 
-#pragma push
-#pragma fp_contract on
 void WindowTextEntry::measure_text(f32 max_width) {
     s32 sjis;
     f32 adv;
@@ -89,7 +87,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
         p++;
         if (c == 0xA) {
             if (this->flags & 0x80) {
-                x += adv * TEXT_ENTRY_HALF;
+                x = __fmadds(adv, TEXT_ENTRY_HALF, x);
             } else {
                 if (x > maxx) {
                     maxx = x;
@@ -98,7 +96,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
                 x = TEXT_ENTRY_ZERO;
             }
         } else if (c == 0x20) {
-            x += adv * TEXT_ENTRY_HALF;
+            x = __fmadds(adv, TEXT_ENTRY_HALF, x);
         } else {
             if (sjis != 0 && ((c & 0xE0) == 0x80 || (c & 0xE0) == 0xE0)) {
                 c = ((c << 8) & 0xFF00) | *(u8 *)p;
@@ -132,7 +130,6 @@ void WindowTextEntry::measure_text(f32 max_width) {
     this->height = y;
 }
 }
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
@@ -165,8 +162,6 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
 
 void TWindowDuelResult::set_default_status(WindowTextEntry *entry, const char *text) { set_text_entry_string(entry, text, 0); }
 
-#pragma push
-#pragma fp_contract on
 void WindowTextEntry::render(WindowDrawContext *context) {
     f32 t;
     f32 a;
@@ -178,7 +173,7 @@ void WindowTextEntry::render(WindowDrawContext *context) {
     if (text != NULL && *text != 0) {
     pt.x = context->inner_x + x;
     pt.y = context->inner_y + y;
-    scale = -1.0f / (0.299f * depth + context->depth);
+    scale = -1.0f / __fmadds(0.299f, depth, context->depth);
     if (flags & 0x40) {
         clip = TEXT_ENTRY_NO_WRAP_WIDTH;
     } else {
@@ -204,7 +199,6 @@ void WindowTextEntry::render(WindowDrawContext *context) {
     }
     }
 }
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off

@@ -816,8 +816,6 @@ void *TPlacementSearch::find_obstruction(CollisionBodySet *probe) {
     return 0;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TPlacementSearch::step_placement_search() {
     CsnHit *g;
     if (check_player_action_allowed() != 0 && this->online != 0 &&
@@ -835,9 +833,9 @@ s32 TPlacementSearch::step_placement_search() {
         this->ring++;
         reset_placement_search_ring();
     }
-    this->candidate.x = this->radius * sin_table_lookup(this->angle) + this->origin.x;
+    this->candidate.x = __fmadds(this->radius, sin_table_lookup(this->angle), this->origin.x);
     this->candidate.y = this->origin.y;
-    this->candidate.z = this->radius * cos_table_lookup(this->angle) + this->origin.z;
+    this->candidate.z = __fmadds(this->radius, cos_table_lookup(this->angle), this->origin.z);
     g = csnVecterUnder(&this->candidate, 0x41);
     if (g == NULL) {
         this->angle += this->step;
@@ -860,7 +858,6 @@ s32 TPlacementSearch::step_placement_search() {
     }
     return 1;
 }
-#pragma pop
 
 TPositionSearch::TPositionSearch(TObject *parent, PositionPlacementQueue *queue, TObjBase *source, const Vec *pos,
                                  s32 slot)

@@ -16,6 +16,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/vector.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 
 extern s32 multi_ply_chr_select_slot_table[][5];
@@ -284,8 +285,6 @@ s32 TAdMultiPlyChrSelectGC::is_controller_connected(s32 port) {
     return *(s32 *)((s8 *)(*(s32 **)((s8 *)(get_pad_slot(multiplayer_controller_device_codes[port])) + 0x30)) + 0) & 1;
 }
 
-#pragma push
-#pragma fp_contract on
 void TAdChrSelPlyPlateGC::show_selected_slot_tags() {
     s32 i;
     s32 c;
@@ -305,7 +304,7 @@ void TAdChrSelPlyPlateGC::show_selected_slot_tags() {
             top = i * multi_ply_chr_select_tag_size[1];
             quad[i + 4][0].v0 = top / 256.0f;
             quad[i + 4][0].u1 = multi_ply_chr_select_tag_size[0] / 256.0f;
-            bottom = i * multi_ply_chr_select_tag_size[1] + multi_ply_chr_select_tag_size[1];
+            bottom = __fmadds(i, multi_ply_chr_select_tag_size[1], multi_ply_chr_select_tag_size[1]);
             quad[i + 4][0].v1 = bottom / 256.0f;
             s32 row = r + 1;
             s32 col = c + 1;
@@ -317,7 +316,6 @@ void TAdChrSelPlyPlateGC::show_selected_slot_tags() {
     cursor_col = cell[1] - 1;
     sel[multi_ply_chr_select_active_player][cursor_col] = cell[0] - 1;
 }
-#pragma pop
 
 void TAdMultiPlyChrSelectGC::deselect_slot(s32 slot) {
     s32 c;
@@ -660,8 +658,6 @@ void TAdChrSelPlyPlateGC::init_slot_position(const NJS_POINT2 *position, s32 row
     cursor_alpha[row][column] = 0;
 }
 
-#pragma push
-#pragma fp_contract on
 void TAdChrSelPlyPlateGC::select_slot_at_cursor() {
     u32 cell[2];
     f32 top;
@@ -684,7 +680,7 @@ void TAdChrSelPlyPlateGC::select_slot_at_cursor() {
     top = multi_ply_chr_select_active_player * multi_ply_chr_select_tag_size[1];
     quad[multi_ply_chr_select_active_player + 4][0].v0 = top / 256.0f;
     quad[multi_ply_chr_select_active_player + 4][0].u1 = multi_ply_chr_select_tag_size[0] / 256.0f;
-    bottom = multi_ply_chr_select_active_player * multi_ply_chr_select_tag_size[1] + multi_ply_chr_select_tag_size[1];
+    bottom = __fmadds(multi_ply_chr_select_active_player, multi_ply_chr_select_tag_size[1], multi_ply_chr_select_tag_size[1]);
     quad[multi_ply_chr_select_active_player + 4][0].v1 = bottom / 256.0f;
     cursor_alpha[sel[multi_ply_chr_select_active_player][cursor_col]][cursor_col] = 0;
     add_selected_slot();
@@ -693,7 +689,6 @@ void TAdChrSelPlyPlateGC::select_slot_at_cursor() {
     cursor_col = cell[1] - 1;
     sel[multi_ply_chr_select_active_player][cursor_col] = cell[0] - 1;
 }
-#pragma pop
 
 void TAdChrSelPlyPlateGC::start_selected_slot_anim() {
     NJS_POINT2 pos;
@@ -798,13 +793,11 @@ void TAdChrSelPlyPlateGC::draw_selection_cursors() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TAdChrSelPlyPlateGC::draw_slot_tags() {
     u32 i;
     for (i = 0; i < ARRAY_COUNT(multi_ply_chr_select_tag_shown); i++) {
         if (multi_ply_chr_select_tag_shown[i] == 1) {
-            s32 alpha = (s32)(255.0f * multi_ply_chr_select_tag_alpha[i] + 0.5f);
+            s32 alpha = (s32)(__fmadds(255.0f, multi_ply_chr_select_tag_alpha[i], 0.5f));
             begin_screen_draw(1);
             set_texture_list(chr_sel_plate_texlist);
             set_draw_texture_and_color(0, (alpha << 24) | 0xFFFFFF);
@@ -815,9 +808,7 @@ void TAdChrSelPlyPlateGC::draw_slot_tags() {
         }
     }
 }
-#pragma pop
 
-#pragma push
 #pragma fp_contract on
 void TAdChrSelPlyPlateGC::draw_slot_tags_shifted() {
     u32 i;
@@ -826,7 +817,7 @@ void TAdChrSelPlyPlateGC::draw_slot_tags_shifted() {
         if (multi_ply_chr_select_tag_shown[i] == 1) {
             begin_screen_draw(1);
             set_texture_list(chr_sel_plate_texlist);
-            set_draw_texture_and_color(0, ((s32)(255.0f * multi_ply_chr_select_tag_alpha[i] + 0.5f) << 24) | 0xFFFFFF);
+            set_draw_texture_and_color(0, ((s32)FUSED_MUL_ADD(255.0f, multi_ply_chr_select_tag_alpha[i], 0.5f) << 24) | 0xFFFFFF);
             q.u0 = quad[i + 4][0].u0;
             q.u1 = quad[i + 4][0].u1;
             q.v0 = quad[i + 4][0].v0;
@@ -844,4 +835,4 @@ void TAdChrSelPlyPlateGC::draw_slot_tags_shifted() {
         }
     }
 }
-#pragma pop
+#pragma fp_contract reset

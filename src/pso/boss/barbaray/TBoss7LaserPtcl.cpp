@@ -134,16 +134,13 @@ void TBoss7LaserPtcl::destroy_particles() {
     } while (n != 0);
 }
 
-#pragma push
-#pragma fp_contract on
 void TBoss7LaserPtcl::calc_position(u8 *origin, u8 *direction) {
     const Vec *from = (const Vec *)origin;
     const Vec *dir = (const Vec *)direction;
-    position.x = (2.0f * (5.0f * dir->x)) + from->x;
-    position.y = (5.0f * dir->y) + from->y;
-    position.z = (5.0f * dir->z) + from->z;
+    position.x = __fmadds(2.0f, 5.0f * dir->x, from->x);
+    position.y = __fmadds(5.0f, dir->y, from->y);
+    position.z = __fmadds(5.0f, dir->z, from->z);
 }
-#pragma pop
 
 void TBoss7LaserPtcl::init_laser() {
     destroy_particles();
@@ -175,8 +172,6 @@ void TBoss7LaserPtcl::calc_world_position(Vec *out) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 // Where the ray from the laser's origin along its displacement crosses y = 10.
 void calc_laser_ray_hit_point(TBoss7LaserPtcl *laser, Vec *out) {
     f32 y;
@@ -184,9 +179,8 @@ void calc_laser_ray_hit_point(TBoss7LaserPtcl *laser, Vec *out) {
     if (out != NULL) {
         y = laser->position.y;
         t = (10.0f - y) / (boss7_sea_level_y - y);
-        out->x = (laser->displacement.x * t) + laser->position.x;
-        out->y = (laser->displacement.y * t) + laser->position.y;
-        out->z = (laser->displacement.z * t) + laser->position.z;
+        out->x = __fmadds(laser->displacement.x, t, laser->position.x);
+        out->y = __fmadds(laser->displacement.y, t, laser->position.y);
+        out->z = __fmadds(laser->displacement.z, t, laser->position.z);
     }
 }
-#pragma pop

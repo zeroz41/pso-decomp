@@ -20,6 +20,7 @@ static const double
     S5 = -2.50507602534068634195e-08,
     S6 = 1.58969099521155010221e-10;
 
+#pragma fp_contract on
 double __kernel_sin(double x, double y, int iy)
 {
     double z, r, v;
@@ -32,9 +33,10 @@ double __kernel_sin(double x, double y, int iy)
     }
     z = x * x;
     v = z * x;
-    r = S2 + z * (S3 + z * (S4 + z * (S5 + z * S6)));
+    r = FUSED_ADD_MUL_D(S2, z, (FUSED_ADD_MUL_D(S3, z, (FUSED_ADD_MUL_D(S4, z, (FUSED_ADD_MUL_D(S5, z, S6)))))));
     if (iy == 0)
-        return x + v * (S1 + z * r);
+        return FUSED_ADD_MUL_D(x, v, (FUSED_ADD_MUL_D(S1, z, r)));
     else
-        return x - ((z * (half * y - v * r) - y) - v * S1);
+        return x - (FUSED_SUB_MUL_D((FUSED_MUL_SUB_D(z, (FUSED_MUL_SUB_D(half, y, v * r)), y)), v, S1));
 }
+#pragma fp_contract reset

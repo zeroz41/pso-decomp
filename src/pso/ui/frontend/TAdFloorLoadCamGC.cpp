@@ -28,8 +28,6 @@ extern const f32 floor_load_cam_radius = 100.0f;
 extern const f32 floor_load_cam_zero = 0.0f;
 extern const f32 floor_load_cam_target_radius = 99.3f;
 extern const f32 floor_load_cam_tilt_scale = 0.4f;
-#pragma push
-#pragma fp_contract on
 void TAdFloorLoadCamGC::run_task() {
     Vec up;
     f32 x;
@@ -56,11 +54,11 @@ void TAdFloorLoadCamGC::run_task() {
     this->target.y = (*(const f32 *)&floor_load_cam_target_radius) * cos_table_lookup(this->angle + 0x1B4);
     this->target.z = (*(const f32 *)&floor_load_cam_target_radius) * sin_table_lookup(this->angle + 0x1B4);
     if (this->mode == 0) {
-        x = (*(const f32 *)&floor_load_cam_tilt_scale) * (f32)tilt + -this->pos.x;
+        x = __fmadds(*(const f32 *)&floor_load_cam_tilt_scale, (f32)tilt, -this->pos.x);
         y = -this->pos.y;
         z = -this->pos.z;
     } else {
-        x = (*(const f32 *)&floor_load_cam_tilt_scale) * (f32)tilt + this->pos.x;
+        x = __fmadds(*(const f32 *)&floor_load_cam_tilt_scale, (f32)tilt, this->pos.x);
         y = this->pos.y;
         z = this->pos.z;
     }
@@ -79,7 +77,6 @@ void TAdFloorLoadCamGC::run_task() {
     TCameraCtrl::copy_vec_to_default(&up);
     set_active_camera_pose(&this->pos, &this->target);
 }
-#pragma pop
 
 TAdFloorLoadCamGC::~TAdFloorLoadCamGC() {
     TCameraCtrl::reset_up_vector();

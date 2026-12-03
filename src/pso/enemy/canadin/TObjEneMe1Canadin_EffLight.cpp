@@ -138,7 +138,7 @@ void TObjEneMe1Canadin_EffDischarge::run_task() {
             seg_end.y = start_height;
         } else {
             f32 t = travelled - flat_length;
-            seg_end.y = t * (arc_curve * t) + start_height;
+            seg_end.y = __fmadds(t, arc_curve * t, start_height);
         }
         seg_end.x = seg_end.x + step.x;
         seg_end.z = seg_end.z + step.z;
@@ -250,14 +250,14 @@ void TObjEneMe1Canadin_EffLight::render() {
             p = &points[i];
             w = p->width;
             c = p->color;
-            v[0].x = up.x * w + p->pos.x;
-            v[0].y = up.y * w + p->pos.y;
-            v[0].z = up.z * w + p->pos.z;
+            v[0].x = __fmadds(up.x, w, p->pos.x);
+            v[0].y = __fmadds(up.y, w, p->pos.y);
+            v[0].z = __fmadds(up.z, w, p->pos.z);
             v[0].color = c;
             w *= -1.0f;
-            v[1].x = up.x * w + p->pos.x;
-            v[1].y = up.y * w + p->pos.y;
-            v[1].z = up.z * w + p->pos.z;
+            v[1].x = __fmadds(up.x, w, p->pos.x);
+            v[1].y = __fmadds(up.y, w, p->pos.y);
+            v[1].z = __fmadds(up.z, w, p->pos.z);
             v[1].color = c;
             v += 2;
         }
@@ -265,14 +265,14 @@ void TObjEneMe1Canadin_EffLight::render() {
             p = &points[j];
             w = p->width;
             c = p->color;
-            v[0].x = up.x * w + p->pos.x;
-            v[0].y = up.y * w + p->pos.y;
-            v[0].z = up.z * w + p->pos.z;
+            v[0].x = __fmadds(up.x, w, p->pos.x);
+            v[0].y = __fmadds(up.y, w, p->pos.y);
+            v[0].z = __fmadds(up.z, w, p->pos.z);
             v[0].color = c;
             w *= -1.0f;
-            v[1].x = up.x * w + p->pos.x;
-            v[1].y = up.y * w + p->pos.y;
-            v[1].z = up.z * w + p->pos.z;
+            v[1].x = __fmadds(up.x, w, p->pos.x);
+            v[1].y = __fmadds(up.y, w, p->pos.y);
+            v[1].z = __fmadds(up.z, w, p->pos.z);
             v[1].color = c;
             v += 2;
         }
@@ -282,14 +282,14 @@ void TObjEneMe1Canadin_EffLight::render() {
             p = &points[k];
             w = p->width;
             c = p->color;
-            v[0].x = up.x * w + p->pos.x;
-            v[0].y = up.y * w + p->pos.y;
-            v[0].z = up.z * w + p->pos.z;
+            v[0].x = __fmadds(up.x, w, p->pos.x);
+            v[0].y = __fmadds(up.y, w, p->pos.y);
+            v[0].z = __fmadds(up.z, w, p->pos.z);
             v[0].color = c;
             w *= -1.0f;
-            v[1].x = up.x * w + p->pos.x;
-            v[1].y = up.y * w + p->pos.y;
-            v[1].z = up.z * w + p->pos.z;
+            v[1].x = __fmadds(up.x, w, p->pos.x);
+            v[1].y = __fmadds(up.y, w, p->pos.y);
+            v[1].z = __fmadds(up.z, w, p->pos.z);
             v[1].color = c;
             v += 2;
         }

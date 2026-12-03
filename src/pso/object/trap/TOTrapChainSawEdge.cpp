@@ -498,8 +498,6 @@ void TOTrapChainSawDamage::draw_debug_labels() {
 }
 
 void TOTrapChainSawDamage::start_run() { tick = 0; }
-#pragma push
-#pragma fp_contract on
 void TOTrapChainSawDamage::update_run() {
     TOTrapChainSawEdge *edge;
     tick = tick + 1;
@@ -511,7 +509,6 @@ void TOTrapChainSawDamage::update_run() {
     }
     play_persistent_sound(get_area_sound(0), this, &position, 0, 0);
 }
-#pragma pop
 void TOTrapChainSawDamage::reach_far_end() {
     if (edges[0] != NULL) {
         edges[0]->set_target_offset(yaw_offset);

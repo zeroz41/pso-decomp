@@ -98,10 +98,10 @@ TOBoss4Bird::TOBoss4Bird(ObjectSetData *set_data) {
         }
     }
     target.x = target.y = target.z = 0.0f;
-    bob_rate = 0.1f * (f32)set_params[1] + 1.0f;
+    bob_rate = __fmadds(0.1f, (f32)set_params[1], 1.0f);
     bob_angle_step = (s32)(DEGREES_TO_ANGLE * (360.0f / (30.0f / bob_rate)));
     bob_angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-    bob_height = 0.1f * (f32)set_params[2] + 1.0f;
+    bob_height = __fmadds(0.1f, (f32)set_params[2], 1.0f);
     bob_offset = bob_height * sin_table_lookup(bob_angle);
     flight_timer = 0;
 }
@@ -238,7 +238,7 @@ TOBoss4Rock::TOBoss4Rock(ObjectSetData *set_data) {
         positions[i].y = 0.0f;
         positions[i].z = spread * ((1.0f / 32768.0f) * (f32)rand());
         base = 0.5f * scale.y;
-        speeds[i] = base * ((1.0f / 32768.0f) * (f32)rand()) + base;
+        speeds[i] = __fmadds(base, (1.0f / 32768.0f) * (f32)rand(), base);
         rotations[i].x = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
         rotations[i].y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
         rotations[i].z = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
@@ -310,7 +310,7 @@ void TOBoss4Rock::run_task() {
             positions[i].y = 0.0f;
             positions[i].z = spread * ((1.0f / 32768.0f) * (f32)rand());
             base = 0.5f * scale.y;
-            speeds[i] = base * ((1.0f / 32768.0f) * (f32)rand()) + base;
+            speeds[i] = __fmadds(base, (1.0f / 32768.0f) * (f32)rand(), base);
             rotations[i].x = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
             rotations[i].y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
             rotations[i].z = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));

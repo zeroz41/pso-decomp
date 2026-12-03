@@ -29,10 +29,10 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
+#include "fused.h"
 
 // The original emits code in reverse definition order.
 #pragma defer_codegen on
-#pragma fp_contract on
 
 
 StripBufferPair *golla_photon_blast_buffer_pair;
@@ -267,6 +267,7 @@ void TPhotonGolla::collect_hit_targets() {
     hit_target = target;
 }
 
+#pragma fp_contract on
 void TPhotonGolla::spawn_concentrate() {
     Vec target_pos;
     Vec local;
@@ -296,7 +297,7 @@ void TPhotonGolla::spawn_concentrate() {
     subtract_vector(&direction, &beam_origin);
     normalize_vector(&direction);
 
-    angle = (u32)(360.0f * ((1.0f / 32768.0f) * (f32)rand()) + 1.0f);
+    angle = (u32)FUSED_MUL_ADD(360.0f, ((1.0f / 32768.0f) * (f32)rand()), 1.0f);
     PhotonConcentrateParams params = photon_golla_concentrate_packet;
     params.origin.x = beam_origin.x;
     params.origin.y = beam_origin.y;
@@ -311,6 +312,7 @@ void TPhotonGolla::spawn_concentrate() {
     params.angle = angle;
     beam = new TPhotonConcentrate(&params, this, owner_id);
 }
+#pragma fp_contract reset
 
 void TPhotonGolla::reset_material_color(u8 count) {
     material_color.a = 0.0f;

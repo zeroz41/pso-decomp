@@ -71,8 +71,6 @@ TAdLdQuestPrtGC::~TAdLdQuestPrtGC() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 TAdLdQuestPrtGC::TAdLdQuestPrtGC(TObject *parent) : TObject(parent) {
     u32 i;
     m_name = TAdLdQuestPrtGC::class_name;
@@ -84,9 +82,9 @@ TAdLdQuestPrtGC::TAdLdQuestPrtGC(TObject *parent) : TObject(parent) {
         tints[i].r = (u8)(particle_tint_colors[0] >> 16);
         tints[i].g = (u8)(particle_tint_colors[0] >> 8);
         tints[i].b = (u8)particle_tint_colors[0];
-        particle_pos[i].x = ninja_camera.px + 100.0f * ninja_camera.vx - 11.0f;
-        particle_pos[i].y = ninja_camera.py + 100.0f * ninja_camera.vy;
-        particle_pos[i].z = ninja_camera.pz + 100.0f * ninja_camera.vz;
+        particle_pos[i].x = __fmadds(100.0f, ninja_camera.vx, ninja_camera.px) - 11.0f;
+        particle_pos[i].y = __fmadds(100.0f, ninja_camera.vy, ninja_camera.py);
+        particle_pos[i].z = __fmadds(100.0f, ninja_camera.vz, ninja_camera.pz);
         particle_angles[i].x = i * ANGLE_DEGREES(15);
         particle_angles[i].y = 0;
         particle_angles[i].z = i * ANGLE_DEGREES(15);
@@ -101,7 +99,6 @@ TAdLdQuestPrtGC::TAdLdQuestPrtGC(TObject *parent) : TObject(parent) {
     angle_speed[3].x = 0;
     angle_speed[3].z = -91;
 }
-#pragma pop
 
 int TAdLdQuestPrtGC::get_abs(int value) {
     return ansi_fp_abs(value);

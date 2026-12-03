@@ -125,8 +125,6 @@ void TWindowInputNumber::create(const char *title) {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowInputNumber::align_digits() {
     s32 i;
     f32 step;
@@ -135,11 +133,11 @@ void TWindowInputNumber::align_digits() {
     i = 0;
     scale = 0.5f;
     step = 12.0f;
-    pos = scale * (target_size[0] - 8.0f) + scale * (f32)(digitCount * 12);
+    pos = __fmadds(scale, target_size[0] - 8.0f, scale * (f32)(digitCount * 12));
     pos -= 6.0f;
     for (; i < digitCount; i++) {
         TWindowLayoutNumber *d = static_cast<TWindowLayoutNumber *>(get_array_entry(i));
-        d->x = scale * d->width + pos;
+        d->x = __fmadds(scale, d->width, pos);
         pos -= step;
     }
     for (; i < 6; i++) {
@@ -147,7 +145,6 @@ void TWindowInputNumber::align_digits() {
         d->flags |= 2;
     }
 }
-#pragma pop
 
 void TWindowInputNumber::refresh_digit_entries() {
     s32 i;
@@ -178,8 +175,6 @@ void TWindowInputNumber::calc_digit_count() {
     digitCount++;
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowInputNumber::draw_arrows(WindowDrawContext *ctx, TWindowLayoutNumber *digit, int confirmed) {
     ArrowUVs uvs = arrow_uvs;
     ArrowUV *uv;
@@ -195,7 +190,7 @@ void TWindowInputNumber::draw_arrows(WindowDrawContext *ctx, TWindowLayoutNumber
     if (confirmed != 0) {
         uv = &uvs.uv[1];
     }
-    x = ctx->inner_x + digit->x - 0.5f * digit->width - 7.0f - 1.0f;
+    x = __fnmsubs(0.5f, digit->width, ctx->inner_x + digit->x) - 7.0f - 1.0f;
     y = ctx->inner_y + digit->y;
     depth = -1.0f / (0.22424999f + ctx->depth);
     begin_screen_draw(1);
@@ -233,7 +228,6 @@ void TWindowInputNumber::draw_arrows(WindowDrawContext *ctx, TWindowLayoutNumber
     draw_textured_quad_at_depth(&q.x0, depth);
     end_screen_draw();
 }
-#pragma pop
 
 void TWindowInputNumber::render() {
     WindowDrawContext *context = setup_window_draw_context(&scaleX);

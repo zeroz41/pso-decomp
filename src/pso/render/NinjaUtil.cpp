@@ -29,20 +29,20 @@ f32 vec_set_length(Vec *v, f32 length) {
 f32 vec_xz_distance(Vec *a, Vec *b) {
     f32 dx = a->x - b->x;
     f32 dz = a->z - b->z;
-    return newton_sqrtf(dx * dx + dz * dz);
+    return newton_sqrtf(__fmadds(dx, dx, dz * dz));
 }
 
 f32 xz_distance_squared(const Vec *a, const Vec *b) {
     f32 dx = a->x - b->x;
     f32 dz = a->z - b->z;
-    return dx * dx + dz * dz;
+    return __fmadds(dx, dx, dz * dz);
 }
 
 f32 xyz_distance_squared(const Vec *a, const Vec *b) {
     f32 dx = a->x - b->x;
     f32 dy = a->y - b->y;
     f32 dz = a->z - b->z;
-    return dz * dz + (dx * dx + dy * dy);
+    return __fmadds(dz, dz, __fmadds(dx, dx, dy * dy));
 }
 
 static s32 model_node_search_index;

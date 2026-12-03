@@ -1003,7 +1003,6 @@ void TObjEneMoja::update_punch_attack() {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TObjEneMoja::update_technique_state() {
     Vec dir;
@@ -1098,7 +1097,7 @@ void TObjEneMoja::update_technique_state() {
                         if (target != NULL) {
                             DirectAttackPayload hit;
                             hit.kind = 3;
-                            hit.power = 20.0f * (f32) calc_technique_level() + 240.0f;
+                            hit.power = __fmadds(20.0f, (f32) calc_technique_level(), 240.0f);
                             target->receive_direct_attack(this, hit, 0, -1, -1);
                         }
                     } else {

@@ -64,6 +64,7 @@ struct game_command_header;
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "fused.h"
 
 
 
@@ -259,8 +260,6 @@ int TOMine::find_target_player() {
   return target_id;
 }
 void TOMine::submit_cursor_target(s32 client) { submit_target_to_player_cursor(this, client); }
-#pragma push
-#pragma fp_contract on
 void TOMine::detonate() {
     s32 i;
     TObjChara *obj;
@@ -289,7 +288,7 @@ void TOMine::update_float_height() {
     f32 float_y;
     if (!(this->float_flags & 2)) {
         float_y = float_position.y;
-        float_position.y = (f32) (float_y + ((0.5f * ((25.0f + this->home_position.y) - float_y)) + 1.0f));
+        float_position.y = (f32) (float_y + __fmadds(0.5f, (25.0f + this->home_position.y) - float_y, 1.0f));
         y = 25.0f + this->home_position.y;
         if (y <= float_position.y) {
             float_position.y = y;
@@ -345,12 +344,11 @@ void TOMine::follow_target() {
   vec3_add_to(&this->position, &stack);
   update_enemy_collision_flags();
   prev_y = prev_position.y;
-  position.y = (f32) ((0.5f * ((25.0f + this->target->position.y) - prev_y)) + prev_y);
+  position.y = (f32) __fmadds(0.5f, (25.0f + this->target->position.y) - prev_y, prev_y);
   calc_attach_pos();
   this->rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float((f64) stack.x, (f64) stack.z));
   refresh_collision_body_centers();
 }
-#pragma pop
 void TOMine::set_armed() {
     this->mode = 2;
     set_indexed_flags(0, 1);
@@ -561,7 +559,6 @@ s32 TOMine::is_target_in_list(TObjBase *obj) {
     }
     return 0;
 }
-#pragma push
 #pragma fp_contract on
 TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
     TObjPlayer *player;
@@ -593,7 +590,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
             } else {
                 area_scale = mine_trap_area_scale_table[get_current_floor_area()];
                 attack.power = 700.0f * area_scale *
-                               (2.0f * (0.01f * (f32)player->get_actor_level_index() + 0.1f));
+                               (2.0f * FUSED_MUL_ADD(0.01f, (f32)player->get_actor_level_index(), 0.1f));
             }
             if (attack.power < 0.0f) {
                 attack.power = 0.0f;
@@ -665,8 +662,8 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
         queue_destruction();
     }
 }
+#pragma fp_contract reset
 
-#pragma pop
 TOMineTrap::~TOMineTrap() {
     unregister_object_by_id();
     free_collision_body_parts(this);

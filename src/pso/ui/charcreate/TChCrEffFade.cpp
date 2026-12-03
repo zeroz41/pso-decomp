@@ -27,8 +27,8 @@ void draw_hexagon(void *context, NJS_POINT2 *center, u32 color, f32 scale, f32 a
     s32 i;
     u32 c;
     for (i = 0; i < ARRAY_COUNT(pts); i++) {
-        pts[i].x = scale * hexagon[i].x + center->x;
-        pts[i].y = scale * hexagon[i].y + center->y;
+        pts[i].x = __fmadds(scale, hexagon[i].x, center->x);
+        pts[i].y = __fmadds(scale, hexagon[i].y, center->y);
     }
     c = (color & 0x00FFFFFF) | ((u32)(255.0f * alpha) << 24);
     for (i = 0; i < ARRAY_COUNT(colors); i++) {

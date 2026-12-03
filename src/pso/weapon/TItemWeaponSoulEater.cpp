@@ -21,8 +21,6 @@ void TItemWeaponSoulEater::transform_model_node() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TItemWeaponSoulEater::update_attack() {
     s32 flag;
     s32 ok;
@@ -59,7 +57,7 @@ void TItemWeaponSoulEater::update_attack() {
                 if (frame < flo) {
                     rotation_z = lo;
                 } else if (flo <= frame && frame <= fhi) {
-                    rotation_z = (s32)((frame - flo) * ((f32)(hi - lo) / (fhi - flo)) + (f32)lo);
+                    rotation_z = (s32)__fmadds(frame - flo, (f32)(hi - lo) / (fhi - flo), (f32)lo);
                 } else {
                     rotation_z = hi;
                 }
@@ -69,7 +67,6 @@ void TItemWeaponSoulEater::update_attack() {
         }
     }
 }
-#pragma pop
 
 void TItemWeaponSoulEater::on_equipped() {
     if (effect_objects != NULL) {

@@ -116,8 +116,6 @@ void TWindowSubSymbolChatPartsSet::set_pos(WindowSpritePart *sprite, s16 x, s16 
     sprite->y = (f32)y;
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowSubSymbolChatPartsSet::set_part_sprite(WindowSpritePart *sprite, s16 id, s32 flip_u, s32 flip_v) {
     const NJS_POINT2 *e;
     const NJS_POINT2 *size;
@@ -133,8 +131,8 @@ void TWindowSubSymbolChatPartsSet::set_part_sprite(WindowSpritePart *sprite, s16
     } else {
         size = &symbol_chat_part_size_table[2];
     }
-    sprite->x -= 0.5f * size->x;
-    sprite->y -= 0.5f * size->y;
+    sprite->x = __fnmsubs(0.5f, size->x, sprite->x);
+    sprite->y = __fnmsubs(0.5f, size->y, sprite->y);
     sprite->w = size->x;
     sprite->h = size->y;
     e = &symbol_chat_part_uv_table[id];
@@ -146,7 +144,6 @@ void TWindowSubSymbolChatPartsSet::set_part_sprite(WindowSpritePart *sprite, s16
         sprite->swap_sprite_v_edges();
     }
 }
-#pragma pop
 
 WindowSpritePart *TWindowSubSymbolChatPartsSet::get_entry_offset_d(s32 sel) {
     return (WindowSpritePart *)this->get_array_entry(sel + 13);
@@ -277,8 +274,6 @@ void TWindowChatSymbol::set_from_key(s32 index) {
     set_selection(preset);
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowChatSymbol::render() {
     WindowDrawContext *c_arg;
 
@@ -288,11 +283,10 @@ void TWindowChatSymbol::render() {
         c_arg->scale[1] = c_arg->scale[0];
     }
     draw_quest_message_frame(c_arg);
-    c_arg->inner_x = (0.5f * (frame_size[0] - 136.0f)) + c_arg->inner_x;
-    c_arg->inner_y = (0.5f * (this->frame_size[1] - 90.0f)) + c_arg->inner_y;
+    c_arg->inner_x = __fmadds(0.5f, frame_size[0] - 136.0f, c_arg->inner_x);
+    c_arg->inner_y = __fmadds(0.5f, this->frame_size[1] - 90.0f, c_arg->inner_y);
     draw_visible_window_entries(this, &this->entry_list, c_arg);
 }
-#pragma pop
 
 void TWindowChatSymbol::run_task() {
     update_window();

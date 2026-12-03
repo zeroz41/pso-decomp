@@ -10,6 +10,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/system/task/TObject.h"
+#include "fused.h"
 
 const char *TDuelEffectNumber::class_name = "TDuelEffectNumber";
 
@@ -28,7 +29,6 @@ void TDuelEffectNumber::draw_digit_quad(QuadSpriteRect *quad, f32 *center, f32 d
     draw_textured_quad_at_depth(&quad->x0, depth);
 }
 
-#pragma push
 #pragma fp_contract on
 void TDuelEffectNumber::draw_echo(QuadSpriteRect *quad) {
     f32 depth;
@@ -38,14 +38,13 @@ void TDuelEffectNumber::draw_echo(QuadSpriteRect *quad) {
     if (timer >= 5 && timer < 20) {
         depth = -1.0f / TWindowCtrlMain::get_scale(TCameraCtrl::get_camera_no());
         half = 0.5f;
-        scale = half * ((timer - 5) / 15.0f) + 1.0f;
-        draw_digit_quad(quad, pos, depth, scale, timer < 10 ? half : half - half * ((timer - 10) / 10.0f));
+        scale = FUSED_MUL_ADD(half, ((timer - 5) / 15.0f), 1.0f);
+        draw_digit_quad(quad, pos, depth, scale, timer < 10 ? half : FUSED_SUB_MUL(half, half, ((timer - 10) / 10.0f)));
     }
 }
-#pragma pop
+#pragma fp_contract reset
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TDuelEffectNumber::draw_digit(QuadSpriteRect *quad) {
     f32 depth;
@@ -56,7 +55,7 @@ void TDuelEffectNumber::draw_digit(QuadSpriteRect *quad) {
     if (timer < 5) {
         scale = 2.0f - ((f32)timer / 5.0f);
         alpha = 0.5f;
-        alpha = alpha * (f32)(timer / 5) + alpha;
+        alpha = __fmadds(alpha, (f32)(timer / 5), alpha);
     } else if (timer < 25) {
         alpha = scale = 1.0f;
     } else {

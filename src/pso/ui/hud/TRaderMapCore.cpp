@@ -73,6 +73,7 @@
 #include "pso/map/Episode.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 // View distance limits: default (and the follow view's cap), zoom minimum, zoom maximum; then the ctor's f170.
 f32 radar_camera_height_default = 2000.0f;
@@ -166,7 +167,6 @@ s16 *TRaderMapCore::floor_discovery_table[FLOOR_COUNT];
 
 // The unit was built -inline off,deferred, which emits functions in reverse source order: they are
 // written here last to first.
-#pragma fp_contract on
 
 TUnk_804C88A8::~TUnk_804C88A8() {}
 
@@ -381,9 +381,10 @@ void TRaderMapCore::run_task() {
     }
 }
 
+#pragma fp_contract on
 void TRaderMapCore::advance_scroll() {
     this->angle = (this->angle + ANGLE_DEGREES(12));
-    this->pulse_alpha = 127.0f + 64.0f * (1.0f + sin_table_lookup(this->angle));
+    this->pulse_alpha = FUSED_ADD_MUL(127.0f, 64.0f, 1.0f + sin_table_lookup(this->angle));
 }
 #pragma fp_contract reset
 
@@ -1286,8 +1287,8 @@ void TRaderMapCore::setup_overhead_projection(RadarMapViewState *view) {
     set_perspective_projection_from_fov((DEGREES_TO_ANGLE * radar_overhead_projection_scale), 1.1333334f, 1.0f, 10000.0f);
     set_camera_look_at(&eye, &at, &up);
 }
-#pragma fp_contract on
 
+#pragma fp_contract on
 void TRaderMapCore::set_view_scissor(int mode, const RadarScissorRect *rect) {
     u32 w;
     u32 h;
@@ -1295,12 +1296,13 @@ void TRaderMapCore::set_view_scissor(int mode, const RadarScissorRect *rect) {
     if (mode == 2) {
         w = 32.0f * (rect->x1 - rect->x0);
         h = 32.0f * (rect->y1 - rect->y0);
-        y = 240.0f - 0.5f * h;
-        GXSetScissor((u32)(320.0f - 0.5f * w), y, w, h);
+        y = FUSED_SUB_MUL(240.0f, 0.5f, h);
+        GXSetScissor((u32)__fnmsubs(0.5f, w, 320.0f), y, w, h);
     } else {
         GXSetScissor(0, 0, 640, 480);
     }
 }
+#pragma fp_contract reset
 
 void TRaderMapCore::configure_viewport(const RadarViewportParameters* view) {
     f32 offset_x;
@@ -1312,7 +1314,6 @@ void TRaderMapCore::configure_viewport(const RadarViewportParameters* view) {
     set_screen_center(view->center_x, view->center_y);
     GXSetScissorBoxOffset(offset_x, offset_y);
 }
-#pragma fp_contract reset
 
 void TRaderMapCore::show_radar() {
     if ((void *) (*(u8 * *)&TRaderMapCore::instance) != NULL) {

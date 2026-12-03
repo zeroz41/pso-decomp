@@ -35,15 +35,14 @@ TAdLoadNetworkGC::~TAdLoadNetworkGC() {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 TAdLoadNetworkGC::TAdLoadNetworkGC(TObject *parent, Vec *pos) : TObject(parent) {
     u32 i;
     m_name = TAdLoadNetworkGC::class_name;
     VecCopy(&this->position, pos);
-    this->position.x = 100.0f * ninja_camera.vx + ninja_camera.px;
-    this->position.y = 100.0f * ninja_camera.vy + ninja_camera.py;
-    this->position.z = 100.0f * ninja_camera.vz + ninja_camera.pz;
+    this->position.x = __fmadds(100.0f, ninja_camera.vx, ninja_camera.px);
+    this->position.y = __fmadds(100.0f, ninja_camera.vy, ninja_camera.py);
+    this->position.z = __fmadds(100.0f, ninja_camera.vz, ninja_camera.pz);
     for (i = 0; i < ARRAY_COUNT(TAdLoadNetworkGC::object_offset_table); i++) {
         this->particles[i] = 0;
         this->particles[i] = create_particle_controller_with_angles(&this->position, &TAdLoadNetworkGC::object_offset_table[i], load_network_object_id_table[i], 1);

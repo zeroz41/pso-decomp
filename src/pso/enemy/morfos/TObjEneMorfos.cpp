@@ -399,8 +399,6 @@ void TObjEneMorfos::load_params() {
     morfos_param_table_speed_copy = morfos_param_table->projectile_speed_b;
 }
 
-#pragma push
-#pragma fp_contract on
 s32 TObjEneMorfos::select_target_in_view() {
     Vec v;
     s32 n;
@@ -427,7 +425,7 @@ s32 TObjEneMorfos::select_target_in_view() {
         subtract_vector(&v, &body_center);
         v.y = 0.0f;
         d = normalize_vector_xz((&v));
-        if (d < 400.0f && d > best && dx * v.x + dz * v.z > cosLim &&
+        if (d < 400.0f && d > best && __fmadds(dx, v.x, dz * v.z) > cosLim &&
             csnLookAt(&body_center, &p->body_center) == 0) {
             id = p->get_entity_id();
             best = d;
@@ -439,7 +437,6 @@ s32 TObjEneMorfos::select_target_in_view() {
     }
     return 0;
 }
-#pragma pop
 
 
 void TObjEneMorfos::play_sound_in_band() {

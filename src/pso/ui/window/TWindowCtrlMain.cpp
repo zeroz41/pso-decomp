@@ -160,8 +160,6 @@ void TWindowCtrlPlayer::update_child_window_visibility() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TWindowCtrlPlayer::update_target_info_window() {
     if ((lock_on_window != NULL) && (!lock_on_window->all_parents_unqueued_for_destruction() || !lock_on_window->is_open_and_unblocked())) {
         lock_on_window = NULL;
@@ -183,7 +181,6 @@ void TWindowCtrlPlayer::update_target_info_window() {
         }
     }
 }
-#pragma pop
 
 void TWindowCtrlPlayer::update_main_menu_request() {
     TObjPlayer *player;
@@ -516,8 +513,6 @@ void draw_viewport_fill(s32 viewport_index) {
     draw_polygon_2d(&poly, 4, 0x16, -10.0f);
 }
 
-#pragma push
-#pragma fp_contract on
 void draw_menu_backdrop_gradients(s32 viewport_index) {
     ColorLineVertex verts[4];
     TexturedQuad q;
@@ -556,9 +551,9 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     poly.draw_strip_swap_color(4, 0x16, -10.0f);
 
     verts[0].x = 0.5f * s->left;
-    verts[0].y = 480.0f - 0.5f * (480.0f - s->bottom);
+    verts[0].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
     verts[1].x = 640.0f;
-    verts[1].y = 480.0f - 0.5f * (480.0f - s->bottom);
+    verts[1].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
     verts[2].x = 640.0f;
     verts[2].y = 480.0f;
     verts[3].x = 0.5f * s->left;
@@ -570,17 +565,17 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     verts[0].x = 0.5f * s->left;
     verts[0].y = 0.0f;
     verts[1].x = 0.5f * s->left;
-    verts[1].y = 480.0f - 0.5f * (480.0f - s->bottom);
+    verts[1].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
     verts[2].x = s->left;
-    verts[2].y = 480.0f - 0.5f * (480.0f - s->bottom);
+    verts[2].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
     verts[3].x = s->left;
     verts[3].y = 0.0f;
     poly.draw_strip_swap_color(4, 0x16, -10.0f);
 
     verts[0].x = 0.5f * s->left;
-    verts[0].y = 480.0f - 0.5f * (480.0f - s->bottom);
+    verts[0].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
     verts[1].x = 640.0f;
-    verts[1].y = 480.0f - 0.5f * (480.0f - s->bottom);
+    verts[1].y = __fnmsubs(0.5f, 480.0f - s->bottom, 480.0f);
     verts[2].x = 640.0f;
     verts[2].y = s->bottom;
     verts[3].x = 0.5f * s->left;
@@ -641,7 +636,6 @@ void draw_menu_backdrop_gradients(s32 viewport_index) {
     lverts[1].y = s->bottom;
     draw_color_lines(&line, 2, 4, -10.0f);
 }
-#pragma pop
 
 s32 has_window_task_root(void) {
     return TWindowCtrlMain::window_task_root != NULL ? 1 : 0;

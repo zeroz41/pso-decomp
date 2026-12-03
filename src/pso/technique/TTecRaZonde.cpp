@@ -36,8 +36,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-#pragma fp_contract on
-
 // Per band: the particle emitters spawn_effects places along the bolt points.
 extern const TechniqueEmitter razonde_emitters_low[1] = {{147}};
 extern const TechniqueEmitter razonde_emitters_mid[2] = {{170}, {173}};
@@ -146,9 +144,9 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
         }
         r += step;
         ang += ANGLE_DEGREES(60);
-        bolt_points[i].x = r * cos_table_lookup(ang) + position.x;
+        bolt_points[i].x = __fmadds(r, cos_table_lookup(ang), position.x);
         bolt_points[i].y = position.y;
-        bolt_points[i].z = r * sin_table_lookup(ang) + position.z;
+        bolt_points[i].z = __fmadds(r, sin_table_lookup(ang), position.z);
     }
     for (j = 0; j < 7; j++) {
         VecCopy(&a, (const Vec *)&bolt_points[j]);

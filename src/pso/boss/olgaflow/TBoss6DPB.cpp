@@ -32,12 +32,9 @@ const char *TDPBShower::class_name = "TDPBShower";
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
-#pragma push
-#pragma fp_contract on
 TBoss6DPB *TBoss6Type2::create_dpb(TObject *parent, const Vec *position, f32 radius) {
     return new TBoss6DPB(parent, position, radius);
 }
-#pragma pop
 
 TBoss6DPB::TBoss6DPB(TObject *parent, const Vec *position, f32 radius) : TObject(parent) {
     m_name = TBoss6DPB::class_name;

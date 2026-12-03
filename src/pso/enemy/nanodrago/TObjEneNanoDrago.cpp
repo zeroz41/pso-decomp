@@ -112,6 +112,7 @@ inline f32 xz_length_squared(Vec *v) { return v->x * v->x + v->z * v->z; }
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "fused.h"
 
 
 
@@ -344,7 +345,6 @@ void TObjEneNanoDrago::dispatch_action_state() {
   }
 }
 
-#pragma push
 #pragma fp_contract on
 void TObjEneNanoDrago::render() {
     Vec shadowScale;
@@ -402,7 +402,7 @@ void TObjEneNanoDrago::render() {
         restore_scene_lighting();
         end_effect_render();
         if (!(actorFlags & 0x800) && (rendered != 0)) {
-            shadowRadius = -(0.01f * flightHeight - 1.0f) * (5.0f * scale.x);
+            shadowRadius = -FUSED_MUL_SUB(0.01f, flightHeight, 1.0f) * (5.0f * scale.x);
             shadowScale.z = shadowRadius;
             shadowScale.y = shadowRadius;
             shadowScale.x = shadowRadius;
@@ -412,7 +412,7 @@ void TObjEneNanoDrago::render() {
         model_render_flags = saved_model_render_flags;
     }
 }
-#pragma pop
+#pragma fp_contract reset
 void TObjEneNanoDrago::run_demo_task() {
   }
 void TObjEneNanoDrago::update_idle_state() {
@@ -955,23 +955,20 @@ void TObjEneNanoDrago::update_dying_state() {
 }
 #pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TObjEneNanoDrago::wander_around(Vec *center, f32 radius) {
     s32 ang;
     f32 r;
     if (xz_distance_squared((Vec *)&this->position, (Vec *)&this->moveDestination) < 400.0f) {
         ang = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
         r = 0.4f * (radius * (1.0f + random_ratio()));
-        this->moveDestination.x = r * cos_table_lookup(ang) + center->x;
-        this->moveDestination.z = r * sin_table_lookup(ang) + center->z;
+        this->moveDestination.x = __fmadds(r, cos_table_lookup(ang), center->x);
+        this->moveDestination.z = __fmadds(r, sin_table_lookup(ang), center->z);
     }
     VecCopy(&this->move_destination, (const Vec *)&this->moveDestination);
     this->enemy_turn_toward_dest(this->movementParameters->turn_speed);
     enemy_set_heading_velocity(this->speed, this, this->rotation.y);
     move_with_wall_slide(this);
 }
-#pragma pop
 void TObjEneNanoDrago::spawn_beam_particle(s32 i) {
     Angle3 v;
     v.x = rotation.y + ANGLE_DEGREES(90);
@@ -1193,8 +1190,6 @@ s32 TObjEneNanoDrago::update_action_hold_status() {
 
 
 
-#pragma push
-#pragma fp_contract on
 // The hook update_action_hold_status calls: a drago still hidden in flight (behavior_flags bit 18)
 // lands back home; otherwise a pending appear (next action 7) is dropped, as in
 // TObjEneDubchik::clear_state7_flag.
@@ -1210,4 +1205,3 @@ void TObjEneNanoDrago::clear_state7_flag() {
         update_if_active(0);
     }
 }
-#pragma pop

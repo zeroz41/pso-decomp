@@ -93,8 +93,6 @@ void HeadingEntry::set_state(s8 entry_state) {
     update_color();
 }
 
-#pragma fp_contract on
-
 void HeadingEntry::draw_tab(WindowDrawContext *context) {
     f32 pos[2];
     pos[0] = context->x + x;
@@ -106,7 +104,7 @@ void draw_heading_text(HeadingEntry *heading, WindowDrawContext *context) {
   NJS_POINT2 pos;
   if (context->open_tick >= 0)
   {
-    pos.x = -((0.5f * heading->text_width) - ((0.5f * (160.0f + heading->width)) + (context->x + heading->x)));
+    pos.x = __fnmsubs(0.5f, heading->text_width, __fmadds(0.5f, 160.0f + heading->width, context->x + heading->x));
     pos.y = 4.0f + (context->y + heading->y);
     set_text_draw_params(context, 0, 1, (f32) (-1.0f / (0.0598f + context->depth)), 100000.0f);
     draw_window_text(&pos.x, (const char *)heading->text, heading->color, 1, heading->reveal_pos);

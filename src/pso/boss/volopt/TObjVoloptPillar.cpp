@@ -1,5 +1,4 @@
 #pragma readonly_strings on
-#pragma fp_contract on
 
 #include "pso/boss/volopt/TObjVoloptPillar.h"
 #include "pso/render/NinjaUtil.h"
@@ -28,6 +27,7 @@
 #include <ginja/DebugFont.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "AngleUnits.h"
+#include "fused.h"
 
 const char *TObjVoloptPillar_name = "TObjVoloptPillar";
 const DirectAttackPayload volopt_pillar_attack = {0, 0.0f};
@@ -61,6 +61,7 @@ static CollisionBody volopt_pillar_collision_body[1] = {
     {{0.0f, 18.0f, 0.0f}, 5.0f, 0.0f, 0, 0x8005},
 };
 
+#pragma fp_contract on
 void TObjVoloptPillar::render() {
     f32 scale;
     if (update_object_view_visibility(400.0f, 40.0f) != 0) {
@@ -78,7 +79,7 @@ void TObjVoloptPillar::render() {
         pop_matrix();
         restore_scene_lighting();
         end_effect_render();
-        scale = 0.011111111f * (90.0f - position.y) + 1.0f;
+        scale = FUSED_MUL_ADD(0.011111111f, 90.0f - position.y, 1.0f);
         push_matrix();
         translate_matrix(0, position.x, 0.3f, position.z);
         rotate_matrix_y(0, rotation.y);
@@ -88,6 +89,7 @@ void TObjVoloptPillar::render() {
         pop_matrix();
     }
 }
+#pragma fp_contract reset
 
 void TObjVoloptPillar::run_task() {
     s32 i;
@@ -183,7 +185,7 @@ TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjCollidable(tl
     if (dist < 60.0f) {
         position.y = 90.0f;
     } else {
-        position.y = 90.0f - 0.33333334f * (dist - 60.0f);
+        position.y = __fnmsubs(0.33333334f, dist - 60.0f, 90.0f);
     }
     start_y = position.y;
     state = 0;

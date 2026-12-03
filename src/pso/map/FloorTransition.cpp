@@ -117,8 +117,6 @@ void FloorTransition::set_next_floor(s32 floor, s32) {
     next_map = get_floor_map_terrain(next_floor);
 }
 
-#pragma push
-#pragma fp_contract on
 s32 select_area_entrance(FloorTransition *transition) {
     s32 floor_delta;
     if ((s32) transition->previous_floor > FLOOR_COUNT - 1) {
@@ -143,7 +141,6 @@ s32 select_area_entrance(FloorTransition *transition) {
     }
     return (floor_delta < 0) ? 0 : 4;
 }
-#pragma pop
 
 
 AreaInitializer area_initializer_dispatch_table[] = {

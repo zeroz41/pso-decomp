@@ -27,7 +27,7 @@ void PadRumbleLevel::accumulate(s32 client_id, s32 channel) {
                     offset.x = effect->pos.x - player->position.x;
                     offset.y = effect->pos.y - player->position.y;
                     offset.z = effect->pos.z - player->position.z;
-                    s16 felt = effect->strength - 0.1f * normalize_vector_safe(&offset);
+                    s16 felt = __fnmsubs(0.1f, normalize_vector_safe(&offset), effect->strength);
                     if (felt < 10) {
                         felt = 10;
                     }

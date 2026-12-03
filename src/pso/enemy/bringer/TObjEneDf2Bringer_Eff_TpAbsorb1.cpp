@@ -36,8 +36,6 @@ extern const DirectAttackPayload bringer_tp_absorb_attack = {0, 20.0f};
 Vec bringer_effect_vec_table[6];
 u32 bringer_effect_color_table[12];
 
-#pragma fp_contract on
-
 TObjEneDf2Bringer_Eff_Rush::TObjEneDf2Bringer_Eff_Rush(TObject *parent, TObjBase *source, TObjChara *recipient,
                                                        f32 speed)
     : TObject(parent) {
@@ -235,9 +233,9 @@ void TObjEneDf2BringerTpDrainPoint::run_task() {
         queue_destruction();
         return;
     }
-    position.x = delta.x * travelled + start.x;
-    position.y = delta.y * travelled + start.y;
-    position.z = delta.z * travelled + start.z;
+    position.x = __fmadds(delta.x, travelled, start.x);
+    position.y = __fmadds(delta.y, travelled, start.y);
+    position.z = __fmadds(delta.z, travelled, start.z);
 }
 
 void TObjEneDf2BringerTpDrainPoint::render() {}
@@ -290,8 +288,8 @@ void TObjEneDf2Bringer_Eff_TpAbsorb1::run_task() {
     }
     hit = 0;
     VecCopy(&destination, &position);
-    destination.x = 10.0f * direction.x + destination.x;
-    destination.z = 10.0f * direction.z + destination.z;
+    destination.x = __fmadds(10.0f, direction.x, destination.x);
+    destination.z = __fmadds(10.0f, direction.z, destination.z);
     step = 10.0f;
     CsnHit *contact = csnVector(&position, &destination, 0x16EF);
     if (contact != NULL) {
@@ -305,8 +303,8 @@ void TObjEneDf2Bringer_Eff_TpAbsorb1::run_task() {
     distance += step;
     while (distance > sample_distance) {
         VecCopy(&sample, &position);
-        sample.x = sample_distance * direction.x + sample.x;
-        sample.z = sample_distance * direction.z + sample.z;
+        sample.x = __fmadds(sample_distance, direction.x, sample.x);
+        sample.z = __fmadds(sample_distance, direction.z, sample.z);
         create_timed_particle_emitter(&sample, 238, 0, 1);
         sample_distance += spacing;
     }

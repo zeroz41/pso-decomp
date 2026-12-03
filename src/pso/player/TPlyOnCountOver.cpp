@@ -556,11 +556,10 @@ void PlayerLevelStats::calc_delta(PlayerLevelStats *after, PlayerLevelStats *del
     delta->tp_max = after->tp_max - tp_max;
 }
 
-#pragma fp_contract on
 void calc_marker_position(Vec *pos, TObjPlayer *player) {
     f32 proportions = player->get_stats()->proportions;
     pos->x = player->position.x;
-    pos->y = 1.2f * proportions + player->position.y;
+    pos->y = __fmadds(1.2f, proportions, player->position.y);
     pos->z = player->position.z;
 }
 

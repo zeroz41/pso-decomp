@@ -193,7 +193,7 @@ void TBoss6Rock::draw_model() {
 
 void TBoss6Rock::init_spin_params() {
     if (command != 0) {
-        fall_speed = -9.0f * (0.5f * ((rock_index & 3) / 3.0f) + 0.5f * (rock_index / 32.0f));
+        fall_speed = -9.0f * __fmadds(0.5f, (rock_index & 3) / 3.0f, 0.5f * (rock_index / 32.0f));
         fall_state = 1;
         kind_index = next_kind_index;
         fast_fall = next_fast_fall;
@@ -307,8 +307,8 @@ void TBoss6Rock::init_rock_points() {
                 return;
             }
             Vec p = boss6_arena_center;
-            p.x += r * sin_table_lookup(angle);
-            p.z += r * cos_table_lookup(angle);
+            p.x = __fmadds(r, sin_table_lookup(angle), p.x);
+            p.z = __fmadds(r, cos_table_lookup(angle), p.z);
             VecCopy(&TBoss6Rock::rock_point_table[n], &p);
             angle += step;
             n++;
@@ -324,10 +324,10 @@ const RockKindParams *TBoss6Rock::get_rock_entry(s32 i) {
 }
 
 void TBoss6Rock::randomize_motion() {
-    rotation.x = 2048.0f * ((1.0f / 32768.0f) * rand() - 0.5f);
+    rotation.x = 2048.0f * __fmsubs(1.0f / 32768.0f, rand(), 0.5f);
     rotation.y = 65535.0f * ((1.0f / 32768.0f) * rand());
-    rotation.z = 2048.0f * ((1.0f / 32768.0f) * rand() - 0.5f);
-    spin_speed = 8192.0f * ((1.0f / 32768.0f) * rand() - 0.5f);
+    rotation.z = 2048.0f * __fmsubs(1.0f / 32768.0f, rand(), 0.5f);
+    spin_speed = 8192.0f * __fmsubs(1.0f / 32768.0f, rand(), 0.5f);
     VecCopy(&position, &rock_point);
     position.y = 450.0f;
 }
@@ -502,7 +502,7 @@ s32 TBoss6Rock::get_push_target(s32 i, Vec *out, f32 *radius) {
         d = 200.0f;
     }
     normalize_vector(&c);
-    s = r - r * (1.0f - (d - 100.0f) / 100.0f);
+    s = __fnmsubs(r, 1.0f - (d - 100.0f) / 100.0f, r);
     c.x *= s;
     c.z *= s;
     vec3_add_to(&c, &b);

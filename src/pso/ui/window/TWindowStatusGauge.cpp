@@ -75,7 +75,7 @@ void TWindowStatusGauge::render(WindowDrawContext *ctx) {
     }
     pos.x = ctx->inner_x + this->x;
     pos.y = ctx->inner_y + this->y;
-    depth = -1.0f / (0.299f * this->depth + ctx->depth);
+    depth = -1.0f / __fmadds(0.299f, this->depth, ctx->depth);
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(11, -1);

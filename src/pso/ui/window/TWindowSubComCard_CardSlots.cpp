@@ -174,13 +174,6 @@ void handle_6x06_send_guild_card(G_SendGuildCard_6x06 *cmd) {
     }
 }
 
-
-
-extern "C" {
-
-#pragma push
-#pragma fp_contract on
-}
 void send_guild_card_to_client(s32 client_id) {
     G_SendGuildCard_6x06 cmd;
     const GuildCardEntry *card = TWindowSubComCard::get_own_guild_card();
@@ -188,7 +181,6 @@ void send_guild_card_to_client(s32 client_id) {
     cmd.send_to(client_id);
 }
 extern "C" {
-#pragma pop
 
 s32 TWindowSubComCard::count_leading_active(GuildCardEntry *cards, s32 count) {
     s32 i;

@@ -241,8 +241,6 @@ void TParticleCtrl::set_position(Vec *pos) {
 
 const char *TParticleCtrl::class_name = "TParticleCtrl";
 
-#pragma push
-#pragma fp_contract on
 void TParticleCtrl::run_task() {
     s32 kind;
     TParticle *p;
@@ -267,10 +265,10 @@ void TParticleCtrl::run_task() {
         return;
     }
     if (0.0f == emitter_entry->emission_frequency) {
-        emit_count += emitter_entry->emission_rate * emit_rate;
+        emit_count = __fmadds(emitter_entry->emission_rate, emit_rate, emit_count);
     } else {
         emit_phase += (s32)(DEGREES_TO_ANGLE * emitter_entry->emission_frequency);
-        emit_count += emit_rate * (emitter_entry->emission_rate * fabs_float(sin_table_lookup(emit_phase)));
+        emit_count = __fmadds(emit_rate, emitter_entry->emission_rate * fabs_float(sin_table_lookup(emit_phase)), emit_count);
     }
     if (camera_ctrl_instance != NULL && !(emit_flags & 0x40)) {
         if (is_split_screen()) {
@@ -446,7 +444,6 @@ void TParticleCtrl::run_task() {
         queue_destruction();
     }
 }
-#pragma pop
 
 void TParticleCtrl::clear_active_flag() { emit_flags &= ~1; }
 

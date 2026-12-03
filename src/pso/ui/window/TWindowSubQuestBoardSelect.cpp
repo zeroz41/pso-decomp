@@ -23,6 +23,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
+#include "fused.h"
 
 void TWindowSubQuestBoardSelect::clear_decided() {
     state_flags &= ~1;
@@ -264,7 +265,6 @@ TWindowSubQuestBoardSelect::~TWindowSubQuestBoardSelect() {
 }
 
 }
-#pragma push
 #pragma fp_contract on
 TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect() : TWindowBase((u8 *)&TWindowSubQuestBoardSelect::window_parameters, (s16)(4), (u8 *)(get_window_layout_position(112))) {
     f32 title_width;
@@ -277,10 +277,9 @@ TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect() : TWindowBase((u8 *)&TW
     entry_0 = static_cast<WindowTextEntry *>(this->get_array_entry(0));
     set_text_entry_string(entry_0, (TQuestThread::get_quest_name()), 0);
     title_width = (f32) calc_text_width(entry_0->get_text());
-    entry_0->x = 210.0f - 0.5f * title_width;
+    entry_0->x = FUSED_SUB_MUL(210.0f, 0.5f, title_width);
     slot = -1;
     update_slot_display_flags();
     this->select_next();
 }
-
-#pragma pop
+#pragma fp_contract reset

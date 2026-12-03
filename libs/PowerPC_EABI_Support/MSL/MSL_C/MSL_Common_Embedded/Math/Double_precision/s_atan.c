@@ -44,6 +44,7 @@ static const double
     one = 1.0,
     huge = 1.0e300;
 
+#pragma fp_contract on
 double atan(double x)
 {
     double w, s1, s2, z;
@@ -70,7 +71,7 @@ double atan(double x)
         if (ix < 0x3ff30000) {
             if (ix < 0x3fe60000) {
                 id = 0;
-                x = (2.0 * x - one) / (2.0 + x);
+                x = (FUSED_MUL_SUB_D(2.0, x, one)) / (2.0 + x);
             } else {
                 id = 1;
                 x = (x - one) / (x + one);
@@ -78,7 +79,7 @@ double atan(double x)
         } else {
             if (ix < 0x40038000) {
                 id = 2;
-                x = (x - 1.5) / (one + 1.5 * x);
+                x = (x - 1.5) / (FUSED_ADD_MUL_D(one, 1.5, x));
             } else {
                 id = 3;
                 x = -1.0 / x;
@@ -87,12 +88,13 @@ double atan(double x)
     }
     z = x * x;
     w = z * z;
-    s1 = z * (aT[0] + w * (aT[2] + w * (aT[4] + w * (aT[6] + w * (aT[8] + w * aT[10])))));
-    s2 = w * (aT[1] + w * (aT[3] + w * (aT[5] + w * (aT[7] + w * aT[9]))));
+    s1 = z * (FUSED_ADD_MUL_D(aT[0], w, (FUSED_ADD_MUL_D(aT[2], w, (FUSED_ADD_MUL_D(aT[4], w, (FUSED_ADD_MUL_D(aT[6], w, (FUSED_ADD_MUL_D(aT[8], w, aT[10]))))))))));
+    s2 = w * (FUSED_ADD_MUL_D(aT[1], w, (FUSED_ADD_MUL_D(aT[3], w, (FUSED_ADD_MUL_D(aT[5], w, (FUSED_ADD_MUL_D(aT[7], w, aT[9]))))))));
     if (id < 0)
-        return x - x * (s1 + s2);
+        return FUSED_SUB_MUL_D(x, x, (s1 + s2));
     else {
-        z = atanhi[id] - ((x * (s1 + s2) - atanlo[id]) - x);
+        z = atanhi[id] - ((FUSED_MUL_SUB_D(x, (s1 + s2), atanlo[id])) - x);
         return (hx < 0) ? -z : z;
     }
 }
+#pragma fp_contract reset

@@ -5,6 +5,7 @@
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/system/task/TObject.h"
 #include "ArrayCount.h"
+#include "fused.h"
 
 void TAdLoadQuestPrtTxtGC::render() {  }
 
@@ -55,9 +56,8 @@ TAdLoadQuestPrtTxtGC::~TAdLoadQuestPrtTxtGC() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 // Lays the loading-text particles out for this slot: a column (0), two rows (1) or a 4x8 grid (2).
+#pragma fp_contract on
 TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(parent) {
     s32 i;
     s32 j;
@@ -72,7 +72,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
         particle_count = 22;
         for (i = 0; i < particle_count; i++) {
             particle_pos[i].x = 8.0f;
-            particle_pos[i].y = 16.0f * i + 72.0f;
+            particle_pos[i].y = FUSED_MUL_ADD(16.0f, i, 72.0f);
             particle_pos[i].z = 0.002020202f;
             particles[i] = (TParticleCtrl *)create_particle_controller(&particle_pos[i], 15, 1);
             if (particles[i] != NULL) {
@@ -87,7 +87,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
             f32 x = i > 9 ? 462.0f : 50.0f;
             f32 y = i > 9 ? 445.0f : 35.0f;
             s32 column = i > 9 ? i - 9 : i;
-            particle_pos[i].x = 16.0f * column + x;
+            particle_pos[i].x = __fmadds(16.0f, column, x);
             particle_pos[i].y = y;
             particle_pos[i].z = 0.0022222223f;
             particles[i] = (TParticleCtrl *)create_particle_controller(&particle_pos[i], 8, 1);
@@ -99,10 +99,10 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
     case 2:
         particle_count = 32;
         for (i = 0; i < 8; i++) {
-            f32 y = 40.0f * i + 99.0f;
+            f32 y = FUSED_MUL_ADD(40.0f, i, 99.0f);
             for (j = 0; j < 4; j++) {
                 s32 n = i * 4 + j;
-                particle_pos[n].x = 16.0f * j + 555.0f;
+                particle_pos[n].x = __fmadds(16.0f, j, 555.0f);
                 particle_pos[n].y = y;
                 particle_pos[n].z = 0.1f;
                 particles[n] = (TParticleCtrl *)create_particle_controller(&particle_pos[n], 8, 1);
@@ -115,8 +115,7 @@ TAdLoadQuestPrtTxtGC::TAdLoadQuestPrtTxtGC(TObject *parent, s32 slot) : TObject(
         break;
     }
 }
-
-#pragma pop
+#pragma fp_contract reset
 
 TAdLoadQuestPrtTxtGC *TAdLoadQuestGC::get_or_create_prt_txt(int slot) {
     if (quest_load_prt_txt_by_slot[slot] == NULL) {

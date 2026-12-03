@@ -18,8 +18,6 @@
 
 #pragma readonly_strings on
 
-#pragma push
-#pragma fp_contract on
 void TObjEneHoldEffect::run_task() {
     TObjPlayer *player = get_player_by_client_id(target_id);
     if (player != NULL && player->all_parents_unqueued_for_destruction() &&
@@ -31,9 +29,9 @@ void TObjEneHoldEffect::run_task() {
             VecCopy(&to_camera, &position);
             subtract_vector(&to_camera, &camera_ctrl_instance->pos);
             normalize_vector(&to_camera);
-            pos.x = position.x - 5.0f * to_camera.x;
+            pos.x = __fnmsubs(5.0f, to_camera.x, position.x);
             pos.y = position.y;
-            pos.z = position.z - 5.0f * to_camera.z;
+            pos.z = __fnmsubs(5.0f, to_camera.z, position.z);
             particle->set_position(&pos);
         } else {
             particle->set_position(&position);
@@ -43,10 +41,7 @@ void TObjEneHoldEffect::run_task() {
         queue_destruction();
     }
 }
-#pragma pop
 
-#pragma push
-#pragma fp_contract on
 void TObjEneHoldEffect::render() {
     TObjPlayer *player = get_player_by_client_id(target_id);
     if (player != NULL && player->all_parents_unqueued_for_destruction() &&
@@ -57,13 +52,12 @@ void TObjEneHoldEffect::render() {
         VecCopy(&to_camera, &position);
         subtract_vector(&to_camera, &camera_ctrl_instance->pos);
         normalize_vector(&to_camera);
-        pos.x = position.x - 5.0f * to_camera.x;
+        pos.x = __fnmsubs(5.0f, to_camera.x, position.x);
         pos.y = position.y;
-        pos.z = position.z - 5.0f * to_camera.z;
+        pos.z = __fnmsubs(5.0f, to_camera.z, position.z);
         particle->set_position(&pos);
     }
 }
-#pragma pop
 
 TObjEneHoldEffect::~TObjEneHoldEffect() {
     if (particle != NULL) {

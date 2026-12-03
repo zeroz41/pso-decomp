@@ -181,8 +181,6 @@ void TAdEndText::render() {
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TAdEndText::run_task() {
     u32 count;
     u32 i;
@@ -190,7 +188,7 @@ void TAdEndText::run_task() {
     if (font_loaded_flag == 1) {
         count -= 9;
     }
-    m_line_pos[0].y = scroll_start_y - (one / (font_heights[m_size_index] / font_heights[0])) * ((m_height / scroll_height_scale) * (m_scroll / scroll_time_scale));
+    m_line_pos[0].y = __fnmsubs(one / (font_heights[m_size_index] / font_heights[0]), (m_height / scroll_height_scale) * (m_scroll / scroll_time_scale), scroll_start_y);
     for (i = 0; i < count; i++) {
         switch ((s8)credit_script_lines[i][0]) {
         case '#':
@@ -226,7 +224,6 @@ void TAdEndText::run_task() {
 }
 
 TAdEndText::~TAdEndText() {}
-#pragma pop
 
 TAdEndText::TAdEndText(TObject *parent) : TObject(parent) {
     s32 c;

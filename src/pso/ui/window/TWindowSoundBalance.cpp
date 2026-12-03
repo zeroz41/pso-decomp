@@ -21,6 +21,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/WindowTextEntry.h"
+#include "fused.h"
 
 #pragma readonly_strings on
 
@@ -164,7 +165,6 @@ void TWindowSoundBalance::run_task() {
 }
 
 TWindowSoundBalance::~TWindowSoundBalance() {}
-#pragma push
 #pragma fp_contract on
 TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
     : TWindowBase((u8 *)&window_sound_balance_settings, 4, (u8 *)position) {
@@ -178,11 +178,11 @@ TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
     this->sound_effect_gain = 1;
     e = static_cast<WindowTextEntry *>(get_array_entry(0));
     char *label = e->get_text();
-    e->x = 231.0f - 0.5f * calc_text_width(label);
+    e->x = FUSED_SUB_MUL(231.0f, 0.5f, calc_text_width(label));
     measure_message_text_width_default(e);
     e = static_cast<WindowTextEntry *>(get_array_entry(1));
     label = e->get_text();
-    e->x = 231.0f - 0.5f * calc_text_width(label);
+    e->x = __fnmsubs(0.5f, calc_text_width(label), 231.0f);
     measure_message_text_width_default(e);
     st = TAdSinglePlyChrSelectGC::get_global_state();
     if (st == 0) {
@@ -193,6 +193,4 @@ TWindowSoundBalance::TWindowSoundBalance(const NJS_POINT2 *position)
         this->set_sound_effect_gain(st->cue_stream_gain);
     }
 }
-
-#pragma pop
-
+#pragma fp_contract reset

@@ -23,7 +23,6 @@ NJS_TEXLIST *player_ad_texture_list_ptr;
 
 // Built with deferred inlining: functions are written in the reverse of
 // their address order.
-#pragma fp_contract on
 
 void update_menu_cursor_selection() {
     update_menu_cursor();
@@ -73,7 +72,7 @@ TAdMultiPlayerNoGC::TAdMultiPlayerNoGC(TObject *parent, s32 player_count, u32 sl
     quad[4] = 0.0f;
     quad[5] = 22.0f * this->player_no / 128.0f;
     quad[6] = 1.0f;
-    quad[7] = (22.0f * this->player_no + 22.0f) / 128.0f;
+    quad[7] = __fmadds(22.0f, this->player_no, 22.0f) / 128.0f;
 }
 
 TAdMultiPlayerNoGC::~TAdMultiPlayerNoGC() {}

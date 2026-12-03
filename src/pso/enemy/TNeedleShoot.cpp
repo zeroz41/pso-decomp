@@ -258,16 +258,13 @@ void TNeedleShoot::update_stopped() {
     queue_destruction();
 }
 
-#pragma push
-#pragma fp_contract on
 void TNeedleShoot::update_position() {
     VecCopy(&this->prev_pos, &this->pos);
-    this->pos.x = (this->dir.x * speed) + this->pos.x;
-    this->pos.y = (this->dir.y * speed) + this->pos.y;
-    this->pos.z = (this->dir.z * speed) + this->pos.z;
+    this->pos.x = __fmadds(this->dir.x, speed, this->pos.x);
+    this->pos.y = __fmadds(this->dir.y, speed, this->pos.y);
+    this->pos.z = __fmadds(this->dir.z, speed, this->pos.z);
     check_wall_hit();
 }
-#pragma pop
 
 void TNeedleShoot::run_task() {
     if (active == 1) {

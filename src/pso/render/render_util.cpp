@@ -36,10 +36,10 @@ s32 calc_triangle_normal(const Vec *tri, Vec *out) {
     b.x = tri[2].x - tri[0].x;
     b.y = tri[2].y - tri[0].y;
     b.z = tri[2].z - tri[0].z;
-    n.x = a.y * b.z - a.z * b.y;
-    n.y = a.z * b.x - a.x * b.z;
-    n.z = a.x * b.y - a.y * b.x;
-    len_sq = n.x * n.x + n.y * n.y + n.z * n.z;
+    n.x = __fmsubs(a.y, b.z, a.z * b.y);
+    n.y = __fmsubs(a.z, b.x, a.x * b.z);
+    n.z = __fmsubs(a.x, b.y, a.y * b.x);
+    len_sq = __fmadds(n.z, n.z, __fmadds(n.x, n.x, n.y * n.y));
     if (is_near_zero(len_sq)) {
         return 0;
     }
@@ -259,9 +259,9 @@ u32 calc_pulse_flash_color(u8 r, u8 g, u8 b, s32 frame, s32 period, s32 start, s
     } else {
         t = (f32)(end - phase) / (f32)(end - peak);
     }
-    r = (f32)(0xFF - r) * t + r;
-    g = (f32)(0xFF - g) * t + g;
-    b = (f32)(0xFF - b) * t + b;
+    r = __fmadds((f32)(0xFF - r), t, r);
+    g = __fmadds((f32)(0xFF - g), t, g);
+    b = __fmadds((f32)(0xFF - b), t, b);
     return 0xFF000000 | (r << 16) | (g << 8) | b;
 }
 
@@ -288,7 +288,7 @@ void debug_draw_sphere(const Vec *pos, const NJS_ARGB *color, f32 radius) {}
 f32 horizontal_distance_squared(const Vec *a, const Vec *b) {
     f32 dx = b->x - a->x;
     f32 dz = b->z - a->z;
-    return dx * dx + dz * dz;
+    return __fmadds(dx, dx, dz * dz);
 }
 
 // Normalizes v and returns 1, or returns 0 when v is (nearly) zero.
@@ -307,9 +307,9 @@ void calc_direction_vector(s32 angle, Vec *out, f32 length) {
 }
 
 void calc_circle_offset_pos(s32 angle, Vec *center, Vec *out, f32 radius) {
-    out->x = radius * sin_table_lookup(angle) + center->x;
+    out->x = __fmadds(radius, sin_table_lookup(angle), center->x);
     out->y = center->y;
-    out->z = radius * cos_table_lookup(angle) + center->z;
+    out->z = __fmadds(radius, cos_table_lookup(angle), center->z);
 }
 
 s32 calc_angle_to(Vec *from, Vec *to) {
@@ -462,7 +462,7 @@ void vsub(const Vec *a, const Vec *b, Vec *out) {
 f32 vec_distance_squared(Vec *a, Vec *b) {
     f32 dx = b->x - a->x;
     f32 dz = b->z - a->z;
-    return dz * dz + (dx * dx + (b->y - a->y) * (b->y - a->y));
+    return __fmadds(dz, dz, __fmadds(dx, dx, (b->y - a->y) * (b->y - a->y)));
 }
 
 // The original pools +1e-5f before -1e-5f although it loads -1e-5f first, which no source

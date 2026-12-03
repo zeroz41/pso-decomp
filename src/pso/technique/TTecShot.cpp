@@ -49,7 +49,6 @@ void TTecShot::advance_lifetime_or_destroy() {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma fp_contract on
 void TTecShot::step_ground_technique_projectile() {
     Vec to;
     Vec from;
@@ -62,8 +61,8 @@ void TTecShot::step_ground_technique_projectile() {
     CsnHit *wall;
     CsnContact *contact;
     VecCopy(&previous, &position);
-    position.x = (direction.x * speed) + position.x;
-    position.z = (direction.z * speed) + position.z;
+    position.x = __fmadds(direction.x, speed, position.x);
+    position.z = __fmadds(direction.z, speed, position.z);
     VecCopy(&probe, &position);
     probe.y += 10.0f;
     ground = csnVecterUnder(&probe, 0x16EF);
@@ -98,16 +97,13 @@ void TTecShot::step_ground_technique_projectile() {
 
 void TTecShot::move_ground_technique_projectile() { step_ground_technique_projectile(); }
 
-#pragma push
-#pragma fp_contract on
 void TTecShot::move_technique_projectile() {
     VecCopy(&previous, &position);
-    position.x = (direction.x * speed) + position.x;
-    position.y = (direction.y * speed) + position.y;
-    position.z = (direction.z * speed) + position.z;
+    position.x = __fmadds(direction.x, speed, position.x);
+    position.y = __fmadds(direction.y, speed, position.y);
+    position.z = __fmadds(direction.z, speed, position.z);
     check_technique_projectile_wall_hit();
 }
-#pragma pop
 
 void TTecShot::run_task() { move_technique_projectile(); this->advance_lifetime_or_destroy(); }
 

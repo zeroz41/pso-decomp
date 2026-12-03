@@ -21,8 +21,6 @@ __declspec(section ".rodata") NJS_ARGB star_light_2d_base_color = {0.5f, 1.0f, 1
 
 #pragma defer_codegen on
 
-#pragma push
-#pragma fp_contract on
 TEffStarLightChild::TEffStarLightChild(ColorLineVertex *from, ColorLineVertex *to, TObject *parent, f32 width,
                                        f32 speed)
     : TObject(parent) {
@@ -41,10 +39,10 @@ TEffStarLightChild::TEffStarLightChild(ColorLineVertex *from, ColorLineVertex *t
         direction.y = 0.0f;
         direction.z = 0.0f;
     }
-    edges[0].x = direction.y * width + to->x;
-    edges[0].y = direction.x * width + to->y;
-    edges[1].x = -direction.y * width + to->x;
-    edges[1].y = -direction.x * width + to->y;
+    edges[0].x = __fmadds(direction.y, width, to->x);
+    edges[0].y = __fmadds(direction.x, width, to->y);
+    edges[1].x = __fmadds(-direction.y, width, to->x);
+    edges[1].y = __fmadds(-direction.x, width, to->y);
     if (edges[0].y <= edges[1].y) {
         f32 low = edges[0].y;
         f32 high = edges[1].y;
@@ -55,7 +53,6 @@ TEffStarLightChild::TEffStarLightChild(ColorLineVertex *from, ColorLineVertex *t
                                    (edges[0].y - edges[1].y) * (edges[0].y - edges[1].y)) /
                       2.0f / speed;
 }
-#pragma pop
 
 TEffStarLightChild::~TEffStarLightChild() {}
 
@@ -177,7 +174,6 @@ void TEffStarLight2D::render() {
 }
 
 #pragma push
-#pragma fp_contract on
 #pragma opt_common_subs off
 void TEffStarLight2D::draw_segment(ColorLineVertex *a, ColorLineVertex *b,
                                  ColorLineVertex *c, ColorLineVertex *d, s32 index) {
@@ -188,8 +184,8 @@ void TEffStarLight2D::draw_segment(ColorLineVertex *a, ColorLineVertex *b,
     StarLightColor end_color;
     u8 alpha = parameters.color.channels.a;
     f32 step = parameters.alpha_step;
-    f32 start_alpha = (f32)index * step + (f32)alpha;
-    f32 end_alpha = (index + 1) * step + (f32)alpha;
+    f32 start_alpha = __fmadds((f32)index, step, (f32)alpha);
+    f32 end_alpha = __fmadds(index + 1, step, (f32)alpha);
     f32 clamped_start = start_alpha < 0.0f ? 0.0f
         : start_alpha < 255.0f ? start_alpha : 255.0f;
     f32 clamped_end = end_alpha < 0.0f ? 0.0f

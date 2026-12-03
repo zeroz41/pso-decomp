@@ -431,8 +431,6 @@ TObjCity_Season_FireWorkCtrl::~TObjCity_Season_FireWorkCtrl() {}
 void *TObjCity_Season_FireWorkCtrl::create(ObjectSetData *set) {
     return new TObjCity_Season_FireWorkCtrl(tl_05, set);
 }
-#pragma push
-#pragma fp_contract on
 void TObjCity_Season_FireWorkCtrl::run_task() {
     Vec to_camera;
     Vec pos;
@@ -447,7 +445,7 @@ void TObjCity_Season_FireWorkCtrl::run_task() {
             if (normalize_vector_safe(&to_camera) < 450.0f && vec3_dot(&to_camera, (Vec *)&ninja_camera.vx) > 0.0f) {
                 dx = scale.x * rand_signed_unit();
                 dz = scale.z * rand_signed_unit();
-                rise = 50.0f * ((1.0f / 32768.0f) * rand()) + scale.y;
+                rise = __fmadds(50.0f, (1.0f / 32768.0f) * rand(), scale.y);
                 VecCopy(&pos, &position);
                 pos.x += dx;
                 pos.z += dz;
@@ -457,7 +455,6 @@ void TObjCity_Season_FireWorkCtrl::run_task() {
         }
     }
 }
-#pragma pop
 
 void TObjCity_Season_FireWorkCtrl::draw_area_box() {
     if (update_object_view_visibility(250.0f, 10.0f) != 0) {

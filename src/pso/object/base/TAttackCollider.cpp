@@ -37,17 +37,14 @@ void TAttackCollider::area_attack_receive_direct(TObjChara *target, const f32 *r
     }
 }
 
-#pragma push
-#pragma fp_contract on
 void TAttackCollider::area_attack_apply_recoil(TObjChara *target, f32 recoil) {
     Vec v;
     VecCopy(&v, &target->position);
     subtract_vector(&v, &position);
     normalize_vector_xz(&v);
-    target->velocity.x = v.x * recoil + target->velocity.x;
-    target->velocity.z = v.z * recoil + target->velocity.z;
+    target->velocity.x = __fmadds(v.x, recoil, target->velocity.x);
+    target->velocity.z = __fmadds(v.z, recoil, target->velocity.z);
 }
-#pragma pop
 
 void TAttackCollider::deliver_physical_no_history(const AreaAttackContact *contact) {
     this->call_vt16_with_default(contact, 0);
@@ -99,12 +96,9 @@ s32 TAttackCollider::area_attack_deliver_physical(const AreaAttackContact *conta
     return hit;
 }
 
-#pragma push
-#pragma fp_contract on
 void TAttackCollider::call_vt16_with_default(const AreaAttackContact *contact, AreaAttackHistory *history) {
     area_attack_deliver_physical(contact, history, 100.0f);
 }
-#pragma pop
 
 s32 TAttackCollider::deliver_direct_no_history(const AreaAttackContact *contact, DirectAttackPayload *attack) {
     return call_vt13_with_default(contact, attack, NULL);

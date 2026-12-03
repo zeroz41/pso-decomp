@@ -65,8 +65,6 @@ void collect_object_body_contacts(CollisionBodySet *set) {
     collect_body_contacts(set, registered_player_count + registered_enemy_count, registered_object_count);
 }
 
-#pragma push
-#pragma fp_contract on
 // Places the set's bodies at its position and records (in the unique pair
 // table) every body of the `count` registered actors from table slot `start`
 // that one of them touches.
@@ -101,9 +99,9 @@ void collect_body_contacts(CollisionBodySet *set, s32 start, s32 count) {
         CollisionSphere sphere;
         flags = body->flags;
         shape = body->shape;
-        body->center.x = body->offset.x * s + pos.x;
+        body->center.x = __fmadds(body->offset.x, s, pos.x);
         body->center.y = pos.y + body->offset.y;
-        body->center.z = body->offset.z * c + pos.z;
+        body->center.z = __fmadds(body->offset.z, c, pos.z);
         if (body->shape == 1) {
             build_collision_box_corners(pos, facing, body, &box);
         } else {
@@ -165,8 +163,6 @@ void collect_body_contacts(CollisionBodySet *set, s32 start, s32 count) {
         }
     }
 }
-
-#pragma pop
 
 void add_unique_pair_entry(TObjCollidable *target, s32 body) {
     ActorBodyHit *p;
@@ -557,8 +553,6 @@ s32 resolve_actor_sphere_contact(TObjCollidable *actor, TObjCollidable *, Collis
     return 0;
 }
 
-#pragma push
-#pragma fp_contract on
 // Turns the step v by yaw and moves the actor there when the ground under
 // that point is found.
 #define TRY_STEP(yaw)                                                  \
@@ -590,8 +584,8 @@ s32 resolve_player_box_contact(TObjCollidable *actor, TObjCollidable *other, Col
         f32 dx;
         f32 dz;
         moved = 0;
-        xl = hw * hw + actor->get_collision_body_radius(0);
-        zl = hd * hd + actor->get_collision_body_radius(0);
+        xl = __fmadds(hw, hw, actor->get_collision_body_radius(0));
+        zl = __fmadds(hd, hd, actor->get_collision_body_radius(0));
         VecCopy(&scratch_vec, &radial);
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, -other->rotation.y);
@@ -661,7 +655,6 @@ s32 resolve_player_box_contact(TObjCollidable *actor, TObjCollidable *other, Col
     return 1;
 }
 #undef TRY_STEP
-#pragma pop
 
 s32 respond_to_body_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact) {
     if (other != NULL && contact != NULL) {

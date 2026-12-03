@@ -12,6 +12,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
+#include "fused.h"
 
 
 void WindowSpritePart::swap_sprite_v_edges() {
@@ -45,9 +46,7 @@ void WindowSpritePart::set_sprite_dimensions(f32 width, f32 height) {
     this->h = height;
 }
 
-#pragma push
 #pragma fp_contract on
-
 void WindowSpritePart::render(WindowDrawContext *context) {
     TexturedQuad q;
     f32 x;
@@ -61,7 +60,7 @@ void WindowSpritePart::render(WindowDrawContext *context) {
     f32 w;
     x = context->inner_x + this->x;
     y = context->inner_y + this->y;
-    scale = -1.0f / (0.299f * this->depth + context->depth);
+    scale = -1.0f / FUSED_MUL_ADD(0.299f, this->depth, context->depth);
     a = this->y / 21.0f;
     t = a + this->x / context->inner_w;
     t *= 7.5f;
@@ -86,10 +85,10 @@ void WindowSpritePart::render(WindowDrawContext *context) {
     w = this->w;
     lo = 0.5f - len;
     hi = 0.5f + len;
-    q.x0 = w * lo + x;
-    q.y0 = this->h * lo + y;
-    q.x1 = w * hi + x;
-    q.y1 = this->h * hi + y;
+    q.x0 = __fmadds(w, lo, x);
+    q.y0 = __fmadds(this->h, lo, y);
+    q.x1 = __fmadds(w, hi, x);
+    q.y1 = __fmadds(this->h, hi, y);
     q.u0 = this->u0;
     q.v0 = this->v0;
     q.u1 = this->u1;
@@ -103,7 +102,7 @@ void WindowSpritePart::render(WindowDrawContext *context) {
     end_screen_draw();
     set_default_alpha_blend();
 }
-#pragma pop
+#pragma fp_contract reset
 
 void WindowSpritePart::update() {}
 
