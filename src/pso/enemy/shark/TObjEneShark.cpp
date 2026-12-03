@@ -97,8 +97,7 @@ void TObjEneShark::spawn_death_effect() {
 }
 
 void TObjEneShark::update_attack_trail() {
-    Vec b;
-    Vec a;
+    Vec edge[2];
     Vec *e;
     s32 idx;
     TAttackTraceStrip *trail;
@@ -125,11 +124,11 @@ void TObjEneShark::update_attack_trail() {
     set_matrix_identity(NULL);
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
-    matrix_mult_vec_array(NULL, e, &a, 2);
+    matrix_mult_vec_array(NULL, e, edge, 2);
     pop_matrix();
     trail = attack_trails[idx];
     if (trail != NULL) {
-        trail->add_segment(&a, &b);
+        trail->add_segment(&edge[0], &edge[1]);
     }
 }
 

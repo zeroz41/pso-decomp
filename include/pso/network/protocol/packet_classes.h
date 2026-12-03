@@ -166,13 +166,15 @@ LAYOUT_ASSERT(TPlyJoinLobbyDataSize, sizeof(TPlyJoinLobbyData) == 0x20);
 // One player of a 65, 67 or 68 join: the TPlyJoinLobbyData fields and the character.
 class TPlyJoinLobbyEntry {
 public:
-    TPlyJoinLobbyEntry();
+    // Defined in TLobby.cpp, the only unit that default-constructs the records (lobby_join_entries).
+    inline TPlyJoinLobbyEntry();
     ~TPlyJoinLobbyEntry();
     TPlyJoinLobbyEntry &operator=(TPlyJoinLobbyEntry &src);
 
     TPlyGuildCardTag tag;
     u32 ip_addr;
-    u32 client_id;
+    // Signed: construct_lobby_players compares it with the client id as a signed word.
+    s32 client_id;
     char name[16];
     TPlyCharData char_data;
 public:

@@ -507,7 +507,7 @@ s32 TItem::insert_sorted_by_id() {
             item_desync_detected = 1;
             return id;
         }
-        memcpy(&item_registry_sorted_entries[lo + 1], slot, (item_registry_count - lo) * 4);
+        memcpy(&item_registry_sorted_entries[lo + 1], slot, (item_registry_count - lo) * sizeof(TItem *));
     } else {
         lo = item_registry_count;
     }
@@ -534,7 +534,7 @@ s32 TItem::unregister_item() {
     }
     TItem **slot = &item_registry_sorted_entries[lo];
     if (*slot == this) {
-        memcpy(slot, &item_registry_sorted_entries[lo + 1], (item_registry_count - (lo + 1)) * 4);
+        memcpy(slot, &item_registry_sorted_entries[lo + 1], (item_registry_count - (lo + 1)) * sizeof(TItem *));
         item_registry_count--;
         item_registry_sorted_entries[item_registry_count] = NULL;
         return id;

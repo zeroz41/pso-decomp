@@ -876,8 +876,7 @@ void TObjEneMe3Shinowa::state_chase_target(s32 mode) {
 }
 
 void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
-    Vec edge_b;
-    Vec edge_a;
+    Vec trail[2];
     Vec v;
     f32 d;
     s32 angle;
@@ -991,9 +990,9 @@ void TObjEneMe3Shinowa::state_f_attack(s32 reason) {
                 set_matrix_identity(0);
                 post_translate_matrix(&this->position.x);
                 rotate_matrix_y(0, this->rotation.y);
-                matrix_mult_vec_array(NULL, entry, &edge_a, 2);
+                matrix_mult_vec_array(NULL, entry, trail, 2);
                 pop_matrix();
-                this->attack_traces[0]->add_segment(&edge_a, &edge_b);
+                this->attack_traces[0]->add_segment(&trail[0], &trail[1]);
             }
         }
         break;

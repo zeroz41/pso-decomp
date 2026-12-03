@@ -102,8 +102,7 @@ void TObjEneBeast::spawn_death_effect() {
 }
 
 void TObjEneBeast::update_attack_trail() {
-    Vec dir;
-    Vec pos;
+    Vec trail[2];
     Vec *entry;
     s32 idx;
     TAttackTraceStrip *eff;
@@ -126,11 +125,11 @@ void TObjEneBeast::update_attack_trail() {
             set_matrix_identity(0);
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, this->rotation.y);
-            matrix_mult_vec_array(NULL, entry, &pos, 2);
+            matrix_mult_vec_array(NULL, entry, trail, 2);
             pop_matrix();
             eff = attack_trails[idx];
             if (eff != NULL) {
-                eff->add_segment(&pos, &dir);
+                eff->add_segment(&trail[0], &trail[1]);
             }
         }
     }

@@ -1,5 +1,4 @@
 #include "pso/system/BmlResource.h"
-#include "pso/system/scene/TSceneMaterial.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/object/trap/TOExplosiveMachine.h"
@@ -124,7 +123,7 @@ TOExplosiveMachine01::TOExplosiveMachine01(ObjectSetData *set_data) {
     apply_object_set_data(set_data);
     model = get_bml_model(explosive_machine_model_archive, 0);
     texlist = get_bml_texlist(explosive_machine_model_archive, 0);
-    view_radius = static_cast<SceneModel *>(model->model)->center[0];
+    view_radius = model->chunk_model->r;
     debris_models[0] = get_bml_model(explosive_machine_model_archive, 1);
     debris_textures[0] = get_bml_texlist(explosive_machine_model_archive, 1);
     debris_models[1] = get_bml_model(explosive_machine_model_archive, 2);
@@ -142,7 +141,7 @@ TOExplosiveMachine02::TOExplosiveMachine02(ObjectSetData *set_data) {
     apply_object_set_data(set_data);
     model = get_bml_model(explosive_machine_model_archive, 3);
     texlist = get_bml_texlist(explosive_machine_model_archive, 3);
-    view_radius = static_cast<SceneModel *>(model->model)->center[0];
+    view_radius = model->chunk_model->r;
     debris_models[0] = get_bml_model(explosive_machine_model_archive, 4);
     debris_textures[0] = get_bml_texlist(explosive_machine_model_archive, 4);
     debris_models[1] = get_bml_model(explosive_machine_model_archive, 5);
@@ -160,7 +159,7 @@ TOExplosiveMachine03::TOExplosiveMachine03(ObjectSetData *set_data) {
     apply_object_set_data(set_data);
     model = get_bml_model(explosive_machine_model_archive, 6);
     texlist = get_bml_texlist(explosive_machine_model_archive, 6);
-    view_radius = static_cast<SceneModel *>(model->model)->center[0];
+    view_radius = model->chunk_model->r;
     debris_models[0] = get_bml_model(explosive_machine_model_archive, 7);
     debris_textures[0] = get_bml_texlist(explosive_machine_model_archive, 7);
     debris_models[1] = get_bml_model(explosive_machine_model_archive, 8);

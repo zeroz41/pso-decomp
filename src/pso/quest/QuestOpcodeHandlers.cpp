@@ -2131,18 +2131,17 @@ void qst_op_npc_text_id(u8 a0, u8 a1, void *a2) {
 
 void qst_op_compute_bezier_curve_point() {
     Vec v;
-    ComputeBezierCurvePointGlobals *g = (ComputeBezierCurvePointGlobals *)qst_args;
-    s32 count = g->count;
-    f32 scale = g->scale;
-    f32 step = g->step;
-    s32 closed = g->closed;
-    s32 out = g->out;
+    s32 count = qst_args[0].i;
+    f32 scale = qst_args[1].f;
+    f32 step = qst_args[2].f;
+    s32 closed = qst_args[3].i;
+    s32 out = qst_args[4].i;
     CurvePathPoint *pts;
     s32 i;
     s32 ret;
     s32 j;
-    Vec *dst;
-    pts = (CurvePathPoint *)qst_label_address((u16)g->id);
+    QuestValue *dst;
+    pts = (CurvePathPoint *)qst_label_address((u16)qst_args[5].i);
     if (pts == NULL) {
         return;
     }
@@ -2150,11 +2149,12 @@ void qst_op_compute_bezier_curve_point() {
         pts[i].bswap();
     }
     ret = compute_bezier_curve_point(pts, scale, count, step, closed, &v, 100);
-    dst = (Vec *)&qst_registers[out].i;
-    dst->x = v.x;
-    dst->y = v.y;
-    dst->z = v.z;
-    *(s32 *)&((f32 *)qst_registers)[out + 3] = ret;
+    dst = &qst_registers[out];
+    dst[0].f = v.x;
+    dst[1].f = v.y;
+    dst[2].f = v.z;
+    dst = &qst_registers[out + 3];
+    dst->i = ret;
     for (j = 0; j < count; j++) {
         pts[j].bswap();
     }
@@ -2163,18 +2163,17 @@ void qst_op_compute_bezier_curve_point() {
 
 void qst_op_get_vector_from_path() {
     Vec v;
-    GetVectorFromPathGlobals *g = (GetVectorFromPathGlobals *)qst_args;
-    s32 count = g->count;
-    f32 scale = g->scale;
-    f32 step = g->step;
-    s32 closed = g->closed;
-    s32 out = g->out;
+    s32 count = qst_args[0].i;
+    f32 scale = qst_args[1].f;
+    f32 step = qst_args[2].f;
+    s32 closed = qst_args[3].i;
+    s32 out = qst_args[4].i;
     CurvePathPoint *pts;
     s32 i;
     s32 ret;
     s32 j;
-    Vec *dst;
-    pts = (CurvePathPoint *)qst_label_address((u16)g->id);
+    QuestValue *dst;
+    pts = (CurvePathPoint *)qst_label_address((u16)qst_args[5].i);
     if (pts == NULL) {
         return;
     }
@@ -2182,11 +2181,12 @@ void qst_op_get_vector_from_path() {
         pts[i].bswap();
     }
     ret = get_vector_from_path(pts, scale, count, step, closed, &v);
-    dst = (Vec *)&qst_registers[out].i;
-    dst->x = v.x;
-    dst->y = v.y;
-    dst->z = v.z;
-    *(s32 *)&((f32 *)qst_registers)[out + 3] = ret;
+    dst = &qst_registers[out];
+    dst[0].f = v.x;
+    dst[1].f = v.y;
+    dst[2].f = v.z;
+    dst = &qst_registers[out + 3];
+    dst->i = ret;
     for (j = 0; j < count; j++) {
         pts[j].bswap();
     }

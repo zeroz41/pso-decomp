@@ -1331,6 +1331,10 @@ class Body:
                 self.new_at(j, hi)
                 j += 1
                 continue
+            if t == 'delete':
+                self.delete_at(j, hi)
+                j += 1
+                continue
             if t in KW:
                 j += 1
                 continue
@@ -1719,6 +1723,22 @@ class Body:
                 self.call_at[e] = Type(c.name, 0)
                 self.skip.add(k)
 
+    def delete_at(self, j, hi):
+        """delete p (or delete[] p): p's class's destructor is a callee, as new's constructor is."""
+        toks = self.toks
+        k = j + 1
+        if k + 1 < hi and toks[k] == '[' and toks[k + 1] == ']':
+            k += 2
+        e = k
+        while e < hi and toks[e] != ';':
+            e += 1
+        if e == k or not self.cpp:
+            return
+        ty = self.type_end(e - 1, k)
+        c = self.T.cls(ty.base, self.file, self.cls) if ty is not None and ty.depth else None
+        if c is not None:
+            self.add_callee(c.name + '::~' + c.name.rsplit('::', 1)[-1])
+
     def row(self):
         fd = self.fd
         return {'q': fd.q, 'name': fd.name, 'cls': fd.cls, 'file': fd.file, 'hdr': fd.hdr, 'static': fd.static,
@@ -1731,7 +1751,7 @@ class Body:
 # A config function named Cls::f (CodeWarrior-mangled f__<n>ClsF...) is in the wrong class when its body (outside
 # headers, not virtual) touches no field of Cls's hierarchy, under a quarter of its callers belong to that hierarchy,
 # its unit is not named after Cls, and nothing else explains the placement: the unit holds Cls's name or vtable
-# (HOME_UNIT), it constructs a Cls (SELF_FACTORY), it is a small function placed after its only callers
+# (HOME_UNIT), it constructs or deletes a Cls (SELF_FACTORY), it is a small function placed after its only callers
 # (INLINE_PLACEMENT, INLINE_TAIL), it passes or calls through this (THIS_USED), or the globals it uses are Cls's own
 # (OWN_GLOBAL). A cast of this keeps it debt unless the body also passes or calls through this; so does a function at
 # the edge of its unit next to the class's home unit (UNIT_BOUNDARY). A member taken as a pointer to member
@@ -1847,7 +1867,8 @@ def _misowned(rows: list[dict], bases: dict[str, set[str]], symbols_text: str,
         own_data = (f"{cls}__name", f"__vt__{len(cls)}{cls}")
         if any(n in unit_data.get(unit, ()) for n in own_data):
             return "HOME_UNIT"
-        if any("::" in c and c.rsplit("::", 1)[0] == cls and c.rsplit("::", 1)[1] == cls.rsplit("::", 1)[-1]
+        own = cls.rsplit("::", 1)[-1]
+        if any("::" in c and c.rsplit("::", 1)[0] == cls and c.rsplit("::", 1)[1] in (own, "~" + own)
                for c in r["callees"]):
             return "SELF_FACTORY"
         calls = caller_addresses(f"{cls}::{base}")

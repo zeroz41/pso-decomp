@@ -6,7 +6,7 @@
 #include "pso/ui/window/TWindowSubTradeMain.h"
 
 
-extern const char file_extension_dot = '.';
+extern const char file_extension_dot[] = ".";
 void file_debug_printf(const char *format, ...) {}
 
 s32 replace_file_extension(char *dest, char *filename, const char *suffix) {
@@ -55,7 +55,7 @@ s32 change_file_extension(char *dest, char *filename, const char *ext) {
         return -1;
     }
     *p = 0;
-    strcat(buf, &file_extension_dot);
+    strcat(buf, file_extension_dot);
     strcat(buf, ext);
     strncpy(dest, buf, sizeof(buf));
     return 0;

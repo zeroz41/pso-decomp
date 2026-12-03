@@ -31,16 +31,6 @@ void TOSymbolchatColli::open_balloon_chat(s32 state, u16 player) {
     }
 }
 
-// switch_ids[i] and preset_ids[i] through one base; the array spellings give sthx per store
-struct SymbolChatIdPair
-{
-  u8 pad[0x378];
-  u16 hi;
-  u16 pad37a[2];
-  u16 lo;
-};
-
-
 CollisionBody symbolchatcolli_collision_body_parts[1] = {
     { { 0.0f, 80.0f, 0.0f }, 1.0f, 1.0f, 0, 0x10002, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
@@ -90,16 +80,16 @@ void TOSymbolchatColli::init_collision_params() {
       balloon_chats[i] = symbolchat_colli_param_table[i];
     }
     {
-      SymbolChatIdPair *h = (SymbolChatIdPair *) (((u8 *) this) + (i * 2));
+      u16 *switch_id = &switch_ids[i];
       if (hi < 256)
       {
-        h->hi = hi;
+        *switch_id = hi;
       }
       else
       {
-        h->hi = 0xFFFF;
+        *switch_id = 0xFFFF;
       }
-      h->lo = lo;
+      preset_ids[i] = lo;
     }
   }
 }

@@ -795,10 +795,8 @@ void TObjEneDubchik::update_scratch() {
     s32 act;
     Vec *h0;
     Vec *h1;
-    Vec b2;
-    Vec a2;
-    Vec b1;
-    Vec a1;
+    Vec trail1[2];
+    Vec trail0[2];
 
     switch ((s32)state) {
     case 0: {
@@ -845,13 +843,15 @@ void TObjEneDubchik::update_scratch() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
         if (h0 != 0) {
-            matrix_mult_vec_array(NULL, h0, &a1, 2);
-            saver->add_segment(&a1, &b1);
+            matrix_mult_vec_array(NULL, h0, trail0, 2);
+            saver->add_segment(&trail0[0], &trail0[1]);
         }
         if (h1 != 0) {
-            saddr start = (saddr)&a2;
-            matrix_mult_vec_array(NULL, h1, (Vec *)start, 2);
-            saver->add_segment((Vec *)start, &b2);
+            // The original keeps this edge's address in a saved register across the call; a plain trail1
+            // (or an initialized pointer) is folded back to two fresh addi's.
+            Vec *edge;
+            matrix_mult_vec_array(NULL, h1, edge = trail1, 2);
+            saver->add_segment(edge, &trail1[1]);
         }
         pop_matrix();
         if (action_flags != 4) {

@@ -34,6 +34,7 @@
 #include "pso/network/TPacket.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/FileExtension.h"
+#include <ginja/GinjaTextureInput.h>
 
 
 s32 psoLoadTexturePvmFile(const char *name, NJS_TEXLIST *texlist) {
@@ -252,4 +253,50 @@ void TTextureWave::distort_image() {
         }
     }
     reload_texture_num(0, output->texels, NJD_TEXATTR_TYPE_MEMORY, 0);
+}
+
+void TTextureWave::advance_wrapped_cursor() {
+    s32 cursor;
+    s32 width;
+
+    this->phase = (this->phase + 1);
+    cursor = this->phase;
+    width = this->width;
+    if (cursor >= width) {
+        this->phase = (s32) (cursor - width);
+    }
+}
+
+TTextureWave::~TTextureWave() {
+    release_texture_list(this->texture_list);
+    safe_free(this->output);
+}
+
+void TTextureWave::init_image_buffer(u8 *image, u8 *displacement_map) {
+    GvrTexture *header;
+
+    this->image_data = (GvrTexture *)image;
+    this->displacement_map = displacement_map;
+    this->width = (s32)this->image_data->width;
+    this->height = (s32)this->image_data->height;
+    header = this->image_data;
+    this->texture_id = (s32)header->global_index[0];
+    this->texture_id = (s32)(this->texture_id | (header->global_index[1] << 16));
+    this->output = (GvrTexture *)alloc((this->height * (this->width * 2)) + 32);
+    this->texture_list->textures = &this->texture_name;
+    this->texture_list->nbTexture = 1;
+    set_render_rect(&this->texture_input, this->output->texels, 5, (int)this->width, (int)this->height);
+    set_texture_name(&this->texture_name, &this->texture_input, this->texture_id, 0x40800000);
+    psoLoadTexture(this->texture_list);
+}
+
+
+TTextureWave::TTextureWave(NJS_TEXLIST *list) {
+    phase = 0;
+    image_data = 0;
+    output = NULL;
+    displacement_map = NULL;
+    height = 0;
+    width = 0;
+    texture_list = list;
 }

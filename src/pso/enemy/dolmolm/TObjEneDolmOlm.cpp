@@ -835,8 +835,7 @@ void TObjEneDolmOlm::apply_variant() {
     special_attack_chance = 0.3f + parameters[3];
 }
 void TObjEneDolmOlm::update_attack_trail() {
-    Vec b;
-    Vec a;
+    Vec trail[2];
     Vec *e;
     s32 idx;
     TAttackTraceStrip *eff;
@@ -863,11 +862,11 @@ void TObjEneDolmOlm::update_attack_trail() {
     set_matrix_identity(0);
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, this->rotation.y);
-    matrix_mult_vec_array(NULL, e, &a, 2);
+    matrix_mult_vec_array(NULL, e, trail, 2);
     pop_matrix();
     eff = attack_traces[idx];
     if (eff != NULL) {
-        eff->add_segment(&a, &b);
+        eff->add_segment(&trail[0], &trail[1]);
     }
 }
 void TObjEneDolmOlm::spawn_death_effect() {

@@ -15,8 +15,6 @@ void build_6x63_packet(G_DestroyFloorItem_6x63 *destroy);
 
 void reset_map(void);
 
-struct TLobbyPlayer { u8 pad[0x10]; void *owner; };
-
 // The floor item records ("item conditions") of each floor, sorted by item id.
 FloorItem *find_item_condition(s32 floor, s32 item_id);
 s32 remove_item_condition(s32 floor, s32 item_id);

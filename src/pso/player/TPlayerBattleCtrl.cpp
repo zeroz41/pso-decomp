@@ -29,12 +29,10 @@
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/player/TObjPlayer.h"
-#include "pso/camera/TCameraCtrl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/player/TBattleProximitySound.h"
 #include "pso/quest/TQuestThread.h"
 #include "pso/map/FloorArea.h"
-
 #include "types.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/player/TBattleMusicGainTask.h"
@@ -42,10 +40,7 @@
 #include "pso/network/LegacyEnemyKill.h"
 #include <string.h>
 #include "pso/ui/Language.h"
-
 #include "pso/object/base/TObjMotion.h"
-
-
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/object/base/TObjBase.h"
@@ -67,22 +62,19 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/network/BattleModeDataCmd.h"
 #include "pso/item/FloorItemSync.h"
-#include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/player/PlayerBattleScore.h"
 #include "pso/player/PlayerCharDataEntry.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-
-void PlayerSubObjectSlots::set_score(s32 v) { score = v; }
-
-s32 PlayerBattleScore::get_timer() { return timer; }
+#include "pso/network/protocol/protocol_types.h"
+#include "pso/network/TGameProtocol.h"
+#include "pso/system/byteswap.h"
 
 // The placement ordinals show_score_results prints; their strings open the unit's .sdata2.
 #pragma push
+
 char *lobby_rank_ordinal_text_table[] = {"1st", "2nd", "3rd", "4th"};
-
-
 TPlayerBattleCtrl *battle_mode_data_ptr;
 s32 battle_frame_rate;
 BattleRules *battle_config_ptr;
@@ -96,9 +88,9 @@ u8 battle_player_ready_flags[4];
 s32 battle_ctrl_default_value;
 f32 battle_enemy_take_damage_score;
 f32 battle_meseta_score;
-
 // "TPlayerBattleCtrl" opens the unit's .rodata, ahead of the pairs below.
 f32 battle_player_give_damage_score = 0.05f;
+
 f32 battle_player_take_damage_score = 0.02f;
 f32 battle_player_kill_score = 10.0f;
 f32 battle_player_death_score = 7.0f;
@@ -106,25 +98,51 @@ f32 battle_enemy_give_damage_score = 0.01f;
 f32 battle_enemy_kill_score = 3.0f;
 f32 battle_enemy_death_score = 7.0f;
 const char *player_battle_ctrl_name = "TPlayerBattleCtrl";
-
-
-
-
-
-extern s32 battle_intro_value_table[];
-
-extern char battle_intro_message_buffer[];
-void update_battle_exit_sequence(TPlayerBattleCtrl *ctrl);
-
-
-
-
 BattleRanking duel_result_table[4];
 s32 battle_alive_table[4];
 s16 battle_event_second_table[8];
 u16 battle_mode_data_table[4];
 s32 battle_intro_value_table[4];
 char battle_intro_message_buffer[256];
+void G_SetBattleModeData_6x7D::send_to_leader() {
+    bswap();
+    send_subcommand_to_leader(this);
+}
+
+void build_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *cmd) {
+    cmd->header.subcommand = 0x7D;
+    cmd->header.size = sizeof(G_SetBattleModeData_6x7D) / 4;
+}
+
+void G_SetBattleModeData_6x7D::bswap() {
+    int i;
+    header.bswap();
+    for (i = 0; i < ARRAY_COUNT(params); i++) {
+        bswap_32((u32 *)&params[i]);
+    }
+}
+
+void G_SetBattleModeData_6x7D::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+void DamageStatSlot::set_bonus_weight(f32 v) { bonus_weight = v; }
+
+void DamageStatSlot::set_normal_weight(f32 v) { normal_weight = v; }
+
+s32 PlayerSubObjectSlots::get_score() { return score; }
+
+void DamageStatSlot::set_accumulated(f32 v) { accumulated = v; }
+
+void DamageStatSlot::reset() {
+    set_total(0.0f);
+    set_accumulated(0.0f);
+}
+
+void PlayerSubObjectSlots::set_score(s32 v) { score = v; }
+
+s32 PlayerBattleScore::get_timer() { return timer; }
 
 TPlayerBattleCtrl::TPlayerBattleCtrl(TObject *parent) : TObject(parent) {
     TObjPlayer *player;

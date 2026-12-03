@@ -29,74 +29,30 @@
 const char *TWindowDuelResult::class_name = "TWindowDuelResult";
 
 extern "C" const char duel_result_time_separator[] = ":";
-void *TWindowDuelResult::layout_entries[140] = {
-    (void *)0x13, (void *)0x1, (void *)0x3, (void *)0x0,
-    (void *)0x0, (void *)0x3f000000, (void *)0xffffffff, (void *)0x0,
-    (void *)0x0, (void *)0x3, (void *)0x0, (void *)0x41a00000,
-    (void *)0x3f000000, (void *)0xffffffff, (void *)0x0, (void *)0x0,
-    (void *)0x3, (void *)0x42960000, (void *)0x41a00000, (void *)0x3f000000,
-    (void *)0xffffffff, (void *)0x0, (void *)&duel_result_time_separator, (void *)0x3,
-    (void *)0x42aa0000, (void *)0x41a00000, (void *)0x3f000000, (void *)0xffffffff,
-    (void *)0x0, (void *)0x0, (void *)0x3, (void *)0x43be0000,
-    (void *)0x41a00000, (void *)0x3f000000, (void *)0xffffffff, (void *)0x0,
-    (void *)0x0, (void *)0x3, (void *)0x0, (void *)0x42200000,
-    (void *)0x3f000000, (void *)0xffffffff, (void *)0x0, (void *)0x0,
-    (void *)0x3, (void *)0x42960000, (void *)0x42200000, (void *)0x3f000000,
-    (void *)0xffffffff, (void *)0x0, (void *)&duel_result_time_separator, (void *)0x3,
-    (void *)0x42aa0000, (void *)0x42200000, (void *)0x3f000000, (void *)0xffffffff,
-    (void *)0x0, (void *)0x0, (void *)0x3, (void *)0x43be0000,
-    (void *)0x42200000, (void *)0x3f000000, (void *)0xffffffff, (void *)0x0,
-    (void *)0x0, (void *)0x3, (void *)0x0, (void *)0x42700000,
-    (void *)0x3f000000, (void *)0xffffffff, (void *)0x0, (void *)0x0,
-    (void *)0x3, (void *)0x42960000, (void *)0x42700000, (void *)0x3f000000,
-    (void *)0xffffffff, (void *)0x0, (void *)&duel_result_time_separator, (void *)0x3,
-    (void *)0x42aa0000, (void *)0x42700000, (void *)0x3f000000, (void *)0xffffffff,
-    (void *)0x0, (void *)0x0, (void *)0x3, (void *)0x43be0000,
-    (void *)0x42700000, (void *)0x3f000000, (void *)0xffffffff, (void *)0x0,
-    (void *)0x0, (void *)0x3, (void *)0x0, (void *)0x42a00000,
-    (void *)0x3f000000, (void *)0xffffffff, (void *)0x0, (void *)0x0,
-    (void *)0x3, (void *)0x42960000, (void *)0x42a00000, (void *)0x3f000000,
-    (void *)0xffffffff, (void *)0x0, (void *)&duel_result_time_separator, (void *)0x3,
-    (void *)0x42aa0000, (void *)0x42a00000, (void *)0x3f000000, (void *)0xffffffff,
-    (void *)0x0, (void *)0x0, (void *)0x3, (void *)0x43be0000,
-    (void *)0x42a00000, (void *)0x3f000000, (void *)0xffffffff, (void *)0x0,
-    (void *)0x0, (void *)0x6, (void *)0x428c0000, (void *)0x43040000,
-    (void *)0x41900000, (void *)0x41900000, (void *)0x43320000, (void *)0x434b0000,
-    (void *)0x3f000000, (void *)0xffffffff, (void *)&hud_texlist, (void *)0x0,
-    (void *)0x14, (void *)0x3, (void *)0x42b00000, (void *)0x43040000,
-    (void *)0x3f000000, (void *)0xffffffff, (void *)0x100, (void *)0x0,
+TWindowDuelResult::RankingLayout TWindowDuelResult::layout_entries = {
+    19, 1,
+    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+    {
+        {{3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {75.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {3, {85.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {380.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}},
+        {{3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {75.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {3, {85.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {380.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}},
+        {{3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {75.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {3, {85.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {380.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}},
+        {{3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {75.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {3, {85.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {380.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}}
+    },
+    {6, {70.0f, 132.0f}, {18.0f, 18.0f}, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 0x14},
+    {3, {88.0f, 132.0f}, 0.5f, 0xFFFFFFFF, 0x100, NULL},
 };
-void *duel_result_window_layout_table[119] = {
-    (void *)0x10, (void *)0x1, (void *)0x3, (void *)0x0,
-    (void *)0x0, (void *)0x3f000000, (void *)0xffffffff, (void *)0x0,
-    (void *)0x0, (void *)0x3, (void *)0x0, (void *)0x41a00000,
-    (void *)0x3f000000, (void *)0xffffffff, (void *)0x0, (void *)0x0,
-    (void *)0x3, (void *)0x0, (void *)0x42200000, (void *)0x3f000000,
-    (void *)0xffffffff, (void *)0x0, (void *)0x0, (void *)0x3,
-    (void *)0x43870000, (void *)0x42200000, (void *)0x3f000000, (void *)0xffffffff,
-    (void *)0x0, (void *)&duel_result_time_separator, (void *)0x4, (void *)0x43be0000,
-    (void *)0x42200000, (void *)0x3f000000, (void *)0xffffffff, (void *)0x0,
-    (void *)0x0, (void *)0x3, (void *)0x0, (void *)0x42700000,
-    (void *)0x3f000000, (void *)0xffffffff, (void *)0x0, (void *)0x0,
-    (void *)0x3, (void *)0x43870000, (void *)0x42700000, (void *)0x3f000000,
-    (void *)0xffffffff, (void *)0x0, (void *)&duel_result_time_separator, (void *)0x4,
-    (void *)0x43be0000, (void *)0x42700000, (void *)0x3f000000, (void *)0xffffffff,
-    (void *)0x0, (void *)0x0, (void *)0x3, (void *)0x0,
-    (void *)0x42a00000, (void *)0x3f000000, (void *)0xffffffff, (void *)0x0,
-    (void *)0x0, (void *)0x3, (void *)0x43870000, (void *)0x42a00000,
-    (void *)0x3f000000, (void *)0xffffffff, (void *)0x0, (void *)&duel_result_time_separator,
-    (void *)0x4, (void *)0x43be0000, (void *)0x42a00000, (void *)0x3f000000,
-    (void *)0xffffffff, (void *)0x0, (void *)0x0, (void *)0x3,
-    (void *)0x0, (void *)0x42c80000, (void *)0x3f000000, (void *)0xffffffff,
-    (void *)0x0, (void *)0x0, (void *)0x3, (void *)0x43870000,
-    (void *)0x42c80000, (void *)0x3f000000, (void *)0xffffffff, (void *)0x0,
-    (void *)&duel_result_time_separator, (void *)0x4, (void *)0x43be0000, (void *)0x42c80000,
-    (void *)0x3f000000, (void *)0xffffffff, (void *)0x0, (void *)0x0,
-    (void *)0x6, (void *)0x428c0000, (void *)0x43040000, (void *)0x41900000,
-    (void *)0x41900000, (void *)0x43320000, (void *)0x434b0000, (void *)0x3f000000,
-    (void *)0xffffffff, (void *)&hud_texlist, (void *)0x0, (void *)0x14,
-    (void *)0x3, (void *)0x42b00000, (void *)0x43040000, (void *)0x3f000000,
-    (void *)0xffffffff, (void *)0x100, (void *)0x0,
+TWindowDuelResult::StatsLayout duel_result_window_layout_table = {
+    16, 1,
+    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+    {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+    {
+        {{3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {270.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {4, {380.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, 0}},
+        {{3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {270.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {4, {380.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, 0}},
+        {{3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {270.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {4, {380.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, 0}},
+        {{3, {0.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {270.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {4, {380.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, 0}}
+    },
+    {6, {70.0f, 132.0f}, {18.0f, 18.0f}, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 0x14},
+    {3, {88.0f, 132.0f}, 0.5f, 0xFFFFFFFF, 0x100, NULL},
 };
 WindowDescriptor window_duel_result_descriptor = {
     {388.0f, 164.0f}, 50043.0f, NULL, 3,
@@ -111,7 +67,7 @@ void TWindowDuelResult::build_stats_page() {
     WindowTextEntry *a;
     TWindowLayoutNumber *b;
     WindowTextEntry *c;
-    init_window_layout_entries(&entry_list, duel_result_window_layout_table, client_index);
+    init_window_layout_entries(&entry_list, &duel_result_window_layout_table, client_index);
     a = (WindowTextEntry *)get_array_entry(0);
     set_default_status(a, get_localized_text_entry(16, 0));
     c = (WindowTextEntry *)get_array_entry(15);
@@ -143,7 +99,7 @@ void TWindowDuelResult::build_ranking_page() {
     WindowTextEntry *b;
     WindowTextEntry *c;
     WindowTextEntry *d;
-    init_window_layout_entries(&entry_list, TWindowDuelResult::layout_entries, client_index);
+    init_window_layout_entries(&entry_list, &TWindowDuelResult::layout_entries, client_index);
     a = (WindowTextEntry *)get_array_entry(0);
     set_default_status(a, get_localized_text_entry(16, 0));
     b = (WindowTextEntry *)get_array_entry(18);

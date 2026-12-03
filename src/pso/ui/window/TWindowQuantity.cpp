@@ -70,7 +70,7 @@ void TWindowQuantity::run_task() {
 TWindowQuantity::~TWindowQuantity() {}
 
 TWindowQuantity::TWindowQuantity(s32 client) : TWindowBase((u8 *)&quantity_window_layout, (s16)client, (u8 *)(get_window_layout_position(42))) {
-    u8 *e1;
+    TWindowLayoutRect *e1;
     WindowTextEntry *e0;
     const char *id;
     f32 n;
@@ -79,9 +79,9 @@ TWindowQuantity::TWindowQuantity(s32 client) : TWindowBase((u8 *)&quantity_windo
     n = (f32)calc_text_width(id);
     width = calc_title_overflow_width(24.0f + (12.0f + n));
     e0 = (WindowTextEntry *)this->get_array_entry(0);
-    e1 = (u8 *)this->get_array_entry(1);
+    e1 = (TWindowLayoutRect *)this->get_array_entry(1);
     set_text_entry_string(e0, id, 0);
-    ((f32 *)e1)[2] = 24.0f + (12.0f + (8.0f + n));
+    e1->x = 24.0f + (12.0f + (8.0f + n));
     target_size[0] = get_base_y(width);
     this->save_position();
     if (TCameraCtrl::get_camera_id() > 2) {

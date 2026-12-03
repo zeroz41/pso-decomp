@@ -64,11 +64,11 @@ void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header);
 #pragma dont_inline off
 void reset_map(void) {
     s32 i;
-    TLobbyPlayer *p;
+    TObjPlayer *p;
     for (i = 0; i != TLobby::get_lobby_flag(); i++) {
-        p = (TLobbyPlayer *)TObjPlayer::get_player_data(i);
-        if (p != NULL && ((TObjEneBeastBase *)p)->test_elt_flag(0, 0x20000) && p->owner == tl_05) {
-            ((TObject *)p)->queue_destruction();
+        p = TObjPlayer::get_player_data(i);
+        if (p != NULL && ((TObjEneBeastBase *)p)->test_elt_flag(0, 0x20000) && p->m_up == tl_05) {
+            p->TObject::queue_destruction();
         }
     }
     reset_floor_items();

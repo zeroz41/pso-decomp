@@ -1278,7 +1278,7 @@ void render_marker(TMainCursor *main_cursor) {
 
 void TMainCursor::update_chair() {
     save_model_draw_state(&marker);
-    begin_constant_color_draw_self((NJS_ARGB *)&marker);
+    begin_constant_color_draw_self(&marker.color);
     draw_chunk_object(get_lock_on_cursor_model());
     restore_model_draw_state(&marker);
 }

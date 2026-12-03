@@ -3651,6 +3651,7 @@ force_active:
   - anchor_card_effect__18TItemWpnCardEffectFv
   - anchor_state__14TObjEneBm5WolfFl
   - ancient_boss_warp_motion_names
+  - ancient_container_bmls
   - ancient_sensor_resource_pair_table
   - animate__13TOCapsuleLaboFv
   - animate__18TOCapsuleAncient01Fv
@@ -4203,7 +4204,6 @@ force_active:
   - bm_o_boss4_motion_names
   - bm_o_boss4_resource_descriptor
   - bm_o_container_ancient_motion_names
-  - bm_o_container_ancient_resource_bundle
   - bm_o_explosive_machine_model_names
   - bm_o_explosive_machine_motion_names
   - bm_o_grass_jungle_model_names
@@ -5008,7 +5008,7 @@ force_active:
   - __ct__15TTecGrantsFlashFlP7TObjectP3Vecf
   - __ct__18TItemWeaponHandgunFP7TObjectPUc
   - __ct__17TItemFollowEffectFP7TObjectP11TItemWeaponll
-  - construct_lobby_players__FP16LobbyPlayerEntrylil
+  - construct_lobby_players__FP18TPlyJoinLobbyEntrylil
   - __ct__17TLightGlareSwitchFP13ObjectSetDataP7TObject
   - __ct__16TPlacementSearchFP7TObjectP8TObjBasePC3Vecl
   - __ct__23TItemWeaponSRankJCutterFP7TObjectPUc
@@ -5806,7 +5806,6 @@ force_active:
   - fe_obj_doa_kanban_model_names
   - fe_obj_doa_kanban_motion_names
   - fe_obj_ex_box1_motion_names
-  - fe_obj_ex_box1_resource_bundle
   - fe_obj_fuuin_model_names
   - fe_obj_fuuin_motion_names
   - fe_obj_h_s_konte_model_names
@@ -5825,7 +5824,6 @@ force_active:
   - fe_obj_lazer2_4m_model_names
   - fe_obj_lazer2_4m_motion_names
   - fe_obj_o_vs2container_motion_names
-  - fe_obj_o_vs2container_resource_bundle
   - fe_obj_switch_laz_j_model_names
   - fe_obj_switch_laz_j_motion_names
   - fe_obj_switch_laz_j_resource_descriptor

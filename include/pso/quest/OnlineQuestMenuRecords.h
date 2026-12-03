@@ -13,13 +13,11 @@ LAYOUT_ASSERT(OnlineQuestInfo_text_offset, offsetof(OnlineQuestInfo, text) == 4)
 LAYOUT_ASSERT(OnlineQuestFile_name_offset, offsetof(TRecvDownloadHead, filename) == 0x28);
 LAYOUT_ASSERT(OnlineQuestFile_size_offset, offsetof(TRecvDownloadHead, file_size) == 0x38);
 
-extern "C" {
 extern OnlineQuestMenu *quest_list_online_quest_list_buffer;
 extern OnlineQuestInfo *quest_list_online_selected_quest_info;
 extern TWindowMessage *online_quest_download_window;
 extern TWindowMessage *online_quest_info_window;
 extern TWindowMessage *online_quest_download_barrier_window;
-}
 // Set once the quest's .bin / .dat file has fully arrived.
 extern int online_quest_bin_download_complete;
 extern int online_quest_dat_download_complete;

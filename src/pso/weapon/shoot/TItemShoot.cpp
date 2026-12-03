@@ -221,21 +221,15 @@ TItemShootParticle::~TItemShootParticle() {
     }
 }
 
-// The slot's byte offset stays in one register for indexed loads and stores
-// (lwzx/stwx off this); m_emitters[slot] compiles to this + slot * 4 instead.
-#pragma push
-#pragma opt_propagation off
-s32 TItemShootParticle::spawn_slot_emitter(s32 effect_id, s32 slot) {
-    s32 offset;
+TParticleCtrl *TItemShootParticle::spawn_slot_emitter(s32 effect_id, s32 slot) {
     if (slot >= 0 && slot < 2) {
-        offset = slot * 4 + 0x58;
-        TParticleCtrl::release(*(TParticleCtrl **)((u8 *)this + offset));
-        *(TParticleCtrl **)((u8 *)this + offset) = (TParticleCtrl *)spawn_particle_effect_with_rotation(&m_pos, &rot, effect_id, (u16)(m_effect_flags | 0x40));
-        return *(s32 *)((u8 *)this + offset);
+        TParticleCtrl *&emitter = m_emitters[slot];
+        TParticleCtrl::release(emitter);
+        emitter = spawn_particle_effect_with_rotation(&m_pos, &rot, effect_id, (u16)(m_effect_flags | 0x40));
+        return emitter;
     }
-    return 0;
+    return NULL;
 }
-#pragma pop
 
 void TItemShootParticle::hook() {
     s32 i;

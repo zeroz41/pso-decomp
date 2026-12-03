@@ -1,10 +1,11 @@
 #include "pso/system/ModelNodePositionCapture.h"
+#include <ginja/ChunkModelNodeCallback.h>
+#include "pso/camera/TCameraCtrl.h"
 #include "pso/enemy/EnemyTargeting.h"
 #include "types.h"
 #include "pso/enemy/panarms/TObjEnePanarmsAtkColli.h"
 #include "pso/system/vector.h"
 #include "pso/enemy/shinowa/TObjEneMe3ShinowaMirage.h"
-
 #include "pso/enemy/lappy/TObjEneLappy.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/network/TLobby.h"
@@ -21,6 +22,57 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+
+
+ModelNodePositionCaptureState model_node_position_capture_state;
+
+void ModelNodePositionCapture::capture_node(NJS_OBJECT *) {
+    const ModelNodePositionEntry *entry = model_node_position_capture_state.entries;
+    Vec *position = model_node_position_capture_state.positions;
+    s32 index;
+    while ((index = entry->node_index) != -1) {
+        if (index == model_node_position_capture_state.node_index) {
+            TCameraCtrl::transform_to_view(&entry->offset, position);
+        }
+        entry++;
+        position++;
+    }
+    model_node_position_capture_state.node_index++;
+}
+
+void ModelNodePositionCapture::install() {
+    model_node_position_capture_state.node_index = 0;
+    model_node_position_capture_state.entries = entries;
+    model_node_position_capture_state.positions = positions;
+    set_chunk_model_node_callback(capture_node);
+}
+
+s32 ModelNodePositionCapture::is_valid(const ModelNodePositionEntry *entries) {
+    const ModelNodePositionEntry *entry = entries;
+    s32 count;
+    if (entry == 0) {
+        return 0;
+    }
+    for (count = 0; entry->node_index != -1; count++, entry++) {
+        if (count >= 64) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+void ModelNodePositionCapture::destroy(ModelNodePositionCapture *capture) {
+    delete capture;
+}
+
+ModelNodePositionCapture *ModelNodePositionCapture::create(const ModelNodePositionEntry *entries, Vec *positions) {
+    if (is_valid(entries)) {
+        return new ModelNodePositionCapture(entries, positions);
+    }
+    return 0;
+}
+
+ModelNodePositionCapture::~ModelNodePositionCapture() {}
 
 // Stored in the object name field by the constructor.
 const char *TObjEnePanarmsAtkColli_class_name = "TObjEnePanarmsAtkColli";

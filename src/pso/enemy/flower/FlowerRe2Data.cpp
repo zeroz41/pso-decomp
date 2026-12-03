@@ -3,11 +3,12 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/DragonAttackParams.h"
 #include "pso/enemy/flower/TObjEneRe2Flower.h"
+#include "pso/enemy/flower/TObjEneRe2FlowerShared.h"
 
 // The flower enemy's constant tables (TObjEneRe2Flower and TObjEneDD read them).
 
 // The normal and rare variants' self-destruct blast (state_self_destruct hands it to setup_attack_at_owner).
-__declspec(section ".rodata") extern const DragonAttackParams enemy_dd_attack_param_block ATTRIBUTE_ALIGN(4) = {
+__declspec(section ".rodata") DragonAttackParams enemy_dd_attack_param_block ATTRIBUTE_ALIGN(4) = {
     0x10, 0.0f, 30.0f, {0.0f, 1},
 };
 

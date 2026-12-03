@@ -379,7 +379,7 @@ f32 ui_sprite_scale = 1.0f;
 
 
 void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth,
-                                 f32 alpha) {
+                                 f32 alpha, f32, f32, f32) {
     NJS_TEXANIM *cells;
     s32 id;
     vec2f pos;

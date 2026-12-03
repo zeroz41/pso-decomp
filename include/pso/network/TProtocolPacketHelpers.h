@@ -248,7 +248,7 @@ inline void TPlyJoinLobby::bswap() {
 inline void TPlyJoinLobbyEntry::bswap() {
     tag.bswap();
     bswap_32(&ip_addr);
-    bswap_32(&client_id);
+    bswap_32((u32 *)&client_id);
     char_data.bswap();
 }
 

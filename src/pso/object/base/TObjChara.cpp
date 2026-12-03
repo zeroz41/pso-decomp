@@ -471,7 +471,7 @@ TObjChara::TObjChara(TObject *parent) : TObjMotion(parent) {
     this->base_dfp = 0;
     this->lck = 0;
     this->ata = 0;
-    *(s32 *)((s8 *)this + 0x2E0) = 0;
+    this->unused = 0;
     this->element_attack[4] = 0;
     this->element_attack[3] = 0;
     this->element_attack[2] = 0;
