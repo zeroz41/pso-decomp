@@ -75,9 +75,14 @@ extern const f32 ancient_container_debug_radius;
 const char *bm_o_container_ancient_motion_names[1] = { NULL };
 const char *fe_obj_o_vs2container_motion_names[1] = { NULL };
 const char *fe_obj_ex_box1_motion_names[1] = { NULL };
-AncientContainerBml bm_o_container_ancient_resource_bundle = { { ancient_container_model, ancient_container_fragment1_model, ancient_container_fragment2_model, NULL }, { ancient_container_bml, bm_o_container_ancient_resource_bundle.model_filenames, bm_o_container_ancient_motion_names, 3, 0 } };
-AncientContainerBml fe_obj_o_vs2container_resource_bundle = { { vs2_container_fragment1_model, vs2_container_fragment2_model, vs2_container_model, NULL }, { vs2_container_bml, fe_obj_o_vs2container_resource_bundle.model_filenames, fe_obj_o_vs2container_motion_names, 3, 0 } };
-AncientContainerBml fe_obj_ex_box1_resource_bundle = { { ep2_box_model, ep2_box_fragment1_model, ep2_box_fragment2_model, NULL }, { "fe_obj_ex_box1.bml", fe_obj_ex_box1_resource_bundle.model_filenames, fe_obj_ex_box1_motion_names, 3, 0 } };
+// The container's BML archive records, one per look, one object (load_ancient_container_resources reaches all
+// three from one base): [0] bm_o_container_ancient.bml, the default; [1] fe_obj_o_vs2container.bml (VR Temple,
+// Battle 2, Barba Ray); [2] fe_obj_ex_box1.bml (VR Spaceship, Battle 1, Gol Dragon).
+AncientContainerBml ancient_container_bmls[3] = {
+    { { ancient_container_model, ancient_container_fragment1_model, ancient_container_fragment2_model, NULL }, { ancient_container_bml, ancient_container_bmls[0].model_filenames, bm_o_container_ancient_motion_names, 3, 0 } },
+    { { vs2_container_fragment1_model, vs2_container_fragment2_model, vs2_container_model, NULL }, { vs2_container_bml, ancient_container_bmls[1].model_filenames, fe_obj_o_vs2container_motion_names, 3, 0 } },
+    { { ep2_box_model, ep2_box_fragment1_model, ep2_box_fragment2_model, NULL }, { "fe_obj_ex_box1.bml", ancient_container_bmls[2].model_filenames, fe_obj_ex_box1_motion_names, 3, 0 } },
+};
 CollisionBody container_ancient_enemy_collision_body_params = { { 0.0f, 6.5f, 0.0f }, 7.5f, 7.5f, 0, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f };
 
 const char *container_ancient_item_common_name = "TOContainerAncientItemCommon";
@@ -160,14 +165,12 @@ int TObjContainerBase::calc_distance_accuracy_penalty(TObjChara *, CollisionBody
 extern BmlResource *ancient_container_resource_bundle;
 
 void load_ancient_container_resources(void) {
-    // The archive bundles occupy three consecutive linker records in base, VS2,
-    // and Episode II order. Use the record layout to reach their descriptors.
-    AncientContainerBml *table = &bm_o_container_ancient_resource_bundle;
+    AncientContainerBml *bmls = ancient_container_bmls;
     s32 area = get_current_floor_area();
     BmlResource *p;
     if (enable_v2_features == 1 &&
         (area == AREA_BATTLE1 || area == AREA_VR_SPACESHIP_ALPHA || area == AREA_VR_SPACESHIP_BETA || area == AREA_GOL_DRAGON)) {
-        p = new BmlResource(1, &table[2].descriptor, 0, 0, NULL);
+        p = new BmlResource(1, &bmls[2].descriptor, 0, 0, NULL);
         ancient_container_resource_bundle = p;
         ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
         ancient_container_fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_ex_box2_texture);
@@ -175,14 +178,14 @@ void load_ancient_container_resources(void) {
         ancient_container_fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_ex_box2_hahen02_texture);
     } else if (enable_v2_features == 1 &&
                (area == AREA_BATTLE2 || area == AREA_VR_TEMPLE_ALPHA || area == AREA_VR_TEMPLE_BETA || area == AREA_BARBA_RAY)) {
-        p = new BmlResource(1, &table[1].descriptor, 0, 0, NULL);
+        p = new BmlResource(1, &bmls[1].descriptor, 0, 0, NULL);
         ancient_container_resource_bundle = p;
         ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
         ancient_container_fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_o_vs2container_r_texture);
         ancient_container_fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_o_vs2cont_hahen1_r_texture);
         ancient_container_fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_o_vs2cont_hahen2_r_texture);
     } else {
-        p = new BmlResource(1, &table[0].descriptor, 0, 0, NULL);
+        p = new BmlResource(1, &bmls[0].descriptor, 0, 0, NULL);
         ancient_container_resource_bundle = p;
         ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
         ancient_container_fragment_texture_lists[0] = LoadPvmFileTls(fe_obj_o_container_r_texture);
