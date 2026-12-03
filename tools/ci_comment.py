@@ -205,8 +205,8 @@ def render_quality(quality: dict | None, repo: str) -> list[str]:
 
     for key, one, many in (("added_symbols", "new symbol with a flat or placeholder name",
                             "new symbols with a flat or placeholder name"),
-                           ("stale_force_active", "`force_active` entry left naming no symbol",
-                            "`force_active` entries left naming no symbol")):
+                           ("stale_force_active", "`force_active` or `extract` entry left naming no symbol",
+                            "`force_active` or `extract` entries left naming no symbol")):
         items = listed(quality, key)
         if items:
             names = ", ".join(code(r.get("name"), 80) for r in items[:QUALITY_ROWS])

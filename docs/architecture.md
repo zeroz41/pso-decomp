@@ -110,3 +110,7 @@ with its original object and writes `build/GPOE8P/report.json`.
 About a hundred SDK, runtime, MetroTRK and MusyX functions were written in assembly by Nintendo and Metrowerks. The
 source keeps their signatures; before compiling, [`tools/orig_asm.py`](../tools/orig_asm.py) writes each body from
 decomp-toolkit's disassembly of your disc into `build/GPOE8P/include/orig_asm/`, so the repository holds none of it.
+The files the game embeds in its executable (the lobby and debug font textures, two debug chunk models, the MusyX
+DSP program) are `extract` entries in `config.yml`: the split step writes them from your disc to
+`build/GPOE8P/bin/assets/` and, as initializer lists, to `build/GPOE8P/include/assets/`, which the arrays' definitions
+include.
