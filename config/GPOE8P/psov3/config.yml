@@ -39,6 +39,10 @@ extract:
     binary: assets/debug_chunk_b_vertices.bin
     header: assets/debug_chunk_b_vertices.inc
     header_type: raw
+  - symbol: dspSlave
+    binary: assets/dspSlave.bin
+    header: assets/dspSlave.inc
+    header_type: raw
 # --- force_active (BEGIN) ---
 force_active:
   - "@28@__dt__17TMedicalCenterMesFv"
