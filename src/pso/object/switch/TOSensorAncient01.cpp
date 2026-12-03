@@ -1,5 +1,4 @@
 #include "types.h"
-#include "pso/system/scene/TSceneMaterial.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/MatrixTransforms.h>
@@ -183,7 +182,7 @@ TOSensorAncient01::TOSensorAncient01(TObject *parent, ObjectSetData *set_data) :
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 1.0f;
     view_range = 400.0f;
-    model_radius = static_cast<SceneModel *>(model->model)->center[0];
+    model_radius = model->chunk_model->r;
     activate_range = 50.0f + scale.x;
     if (activate_range < 0.0f) {
         activate_range = 0.0f;
