@@ -2110,6 +2110,14 @@ def source_texts() -> List[Tuple[Path, str]]:
     return _SOURCE_TEXTS
 
 
+def generated_header_aliases(headers: List[Path]) -> List[Dict[str, Any]]:
+    # Compiler depfiles name included headers by absolute path, a different
+    # ninja node from the relative output that writes the header. A phony edge
+    # from the absolute name to the relative one makes a changed header rebuild
+    # its users in the same run, and puts the header in the pre-compile phase.
+    return [{"outputs": h.absolute(), "rule": "phony", "inputs": h} for h in headers]
+
+
 def add_orig_asm_steps(config: ProjectConfig) -> None:
     # Each include names the unit whose disassembly holds the body. A stale
     # build/asm keeps the .s of a unit that was renamed, so check the name here
@@ -2139,7 +2147,7 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
         "inputs": [config.out_path() / "config.json"],
         "implicit": [Path("tools/orig_asm.py"), symbols],
         "variables": {"asm_dir": str(config.out_path() / "asm"), "symbols": str(symbols)},
-    }]
+    }, *generated_header_aliases([o for o in outputs if o.suffix == ".inc"])]
     config.reconfig_deps = [*(config.reconfig_deps or []), Path("tools/orig_asm.py")]
 
 
@@ -2172,6 +2180,9 @@ def add_extract_outputs(config: ProjectConfig) -> None:
                     sys.exit(f"{path}: {inc} is not the header of an extract entry in {config.config_path}")
     config.split_outputs = [config.out_path() / "bin" / b for b in binaries] + \
         [config.out_path() / "include" / h for h in headers]
+    steps = config.custom_build_steps = dict(config.custom_build_steps or {})
+    steps["pre-compile"] = [*steps.get("pre-compile", []),
+                            *generated_header_aliases([config.out_path() / "include" / h for h in headers])]
     config.reconfig_deps = [*(config.reconfig_deps or []), config.config_path]
 
 
