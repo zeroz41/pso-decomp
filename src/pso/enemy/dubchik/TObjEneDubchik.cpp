@@ -847,6 +847,8 @@ void TObjEneDubchik::update_scratch() {
             saver->add_segment(&trail0[0], &trail0[1]);
         }
         if (h1 != 0) {
+            // The original keeps this edge's address in a saved register across the call; a plain trail1
+            // (or an initialized pointer) is folded back to two fresh addi's.
             Vec *edge;
             matrix_mult_vec_array(NULL, h1, edge = trail1, 2);
             saver->add_segment(edge, &trail1[1]);
