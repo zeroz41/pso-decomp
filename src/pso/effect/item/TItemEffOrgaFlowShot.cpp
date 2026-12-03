@@ -24,35 +24,140 @@
 #include "pso/render/model_render_state.h"
 #include "ArrayCount.h"
 
-
-
-
 const char *TItemEffOrgaFlowShot::class_name = "TItemEffOrgaFlowShot";
 
 extern "C" {
 int olga_flow_subordinate_actions_enabled;
 }
 
-void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
-    G_OlgaFlowSubordinateBossActions_6xAD b;
+void TItemEffOrgaFlowShot::create(TObject *parent, OrgaFlowShotParams *params) {
+    new TItemEffOrgaFlowShot(parent, params);
+}
+
+TItemEffOrgaFlowShot::TItemEffOrgaFlowShot(TObject *parent, OrgaFlowShotParams *params) : TItemAttackColBase(parent, params) {
+    m_name = class_name;
+    hits_objects = 0;
+    body.shape = 1;
+    body.half_width = 10.0f;
+    rotation_y = params->rotation_y;
+    angle = params->rotation_y;
+    length = 0.0f;
+    max_length = 200.0f;
+    spread = 0.0f;
+    linger_frames = 20;
+    forward.x = sin_table_lookup(angle);
+    forward.y = 0.0f;
+    forward.z = cos_table_lookup(angle);
+    head_dir.x = params->joints[0].x - params->joints[1].x;
+    head_dir.y = params->joints[0].y - params->joints[1].y;
+    head_dir.z = params->joints[0].z - params->joints[1].z;
+    max_spread = 3.0f * normalize_vector(&head_dir);
+    tail_dir.x = params->joints[4].x - params->joints[3].x;
+    tail_dir.y = params->joints[4].y - params->joints[3].y;
+    tail_dir.z = params->joints[4].z - params->joints[3].z;
+    normalize_vector(&tail_dir);
+    trail[3].x = params->joints[1].x;
+    trail[3].y = params->joints[1].y;
+    trail[3].z = params->joints[1].z;
+    trail[3].color = 0x6040FF40;
+    trail[5].x = params->joints[2].x;
+    trail[5].y = params->joints[2].y;
+    trail[5].z = params->joints[2].z;
+    trail[5].color = 0x408840;
+    trail[7].x = params->joints[3].x;
+    trail[7].y = params->joints[3].y;
+    trail[7].z = params->joints[3].z;
+    trail[7].color = 0x6040FF40;
+    trail[1].color = 0x408840;
+    trail[9].color = 0x408840;
+    update_segments();
+    update_position_from_velocity();
+}
+
+TItemEffOrgaFlowShot::~TItemEffOrgaFlowShot() {}
+
+void TItemEffOrgaFlowShot::run_task() {
     s32 i;
-    if (is_local_client_floor_leader()) {
-        build_6xAD_olga_flow_subordinate_boss_actions(&b);
-        for (i = 0; i < ARRAY_COUNT(b.actions); i++) {
-            b.actions[i] = actions[i];
+    if (has_game_join_id()) {
+        check_hits();
+    } else {
+        queue_destruction();
+        disallow_rendering();
+    }
+    ::approach_value(&length, 50.0f, max_length);
+    if (length == max_length) {
+        ::approach_value(&spread, 0.6f, max_spread);
+    }
+    for (i = 0; i != ARRAY_COUNT(trail); i++) {
+        TObjBoss2Tunnel::decrement_packed_timer(&trail[i].color, 2);
+    }
+    if (spread == max_spread) {
+        if (linger_frames-- == 0) {
+            queue_destruction();
         }
-        ((TItemEffOrgaFlowShot *)(&b))->bswap_6xAD_subordinate_action();
     }
+    update_segments();
+    update_position_from_velocity();
 }
 
-void clear_6xAD_action_buffer(s8 *buf) {
-    s32 var_ctr;
+void TItemEffOrgaFlowShot::render() {
+    begin_effect_render();
+    saved_model_render_flags = model_render_flags;
+    set_depth_buffer_settings_1();
+    set_additive_blend();
+    setup_world_color_draw(1);
+    draw_untextured_trail_strip(trail, 10);
+    reset_player_transform();
+    set_default_alpha_blend();
+    restore_saved_depth_alpha_state();
+    model_render_flags = saved_model_render_flags;
+    end_effect_render();
+}
 
-    for (var_ctr = 64; var_ctr != 0; var_ctr -= 1) {
-        *buf = -1;
-        buf += 1;
+void TItemEffOrgaFlowShot::update_position_from_velocity() {
+    f32 radius;
+    radius = 0.5f * length;
+    body.radius = radius;
+    body.half_width = 4.0f + spread;
+    position.x = __fmadds(forward.x, radius, trail[5].x);
+    position.y = trail[5].y;
+    position.z = __fmadds(forward.z, radius, trail[5].z);
+}
+
+void TItemEffOrgaFlowShot::update_segments() {
+    TrailStripVertex *dst;
+    TrailStripVertex *src;
+    f32 dx;
+    f32 dz;
+    s32 i;
+    dst = &trail[0];
+    src = &trail[1];
+    trail[1].x = __fmadds(head_dir.x, spread, trail[3].x);
+    trail[1].y = __fmadds(head_dir.y, spread, trail[3].y);
+    trail[1].z = __fmadds(head_dir.z, spread, trail[3].z);
+    trail[9].x = __fmadds(tail_dir.x, spread, trail[7].x);
+    trail[9].y = __fmadds(tail_dir.y, spread, trail[7].y);
+    trail[9].z = __fmadds(tail_dir.z, spread, trail[7].z);
+    dx = forward.x * length;
+    dz = forward.z * length;
+    for (i = 0; i < 5; i++) {
+        dst->x = src->x + dx;
+        dst->y = src->y;
+        dst->z = src->z + dz;
+        dst->color = src->color;
+        dst += 2;
+        src += 2;
     }
 }
+void build_6xAD_olga_flow_subordinate_boss_actions(void* p) { *(u8*)((char*)p + 0x0) = 173; *(u8*)((char*)p + 0x1) = 17; }
+
+void read_be16_field2_forward(void* p) { ((G_ClientIDHeader *)p)->bswap(); }
+
+void TItemEffOrgaFlowShot::bswap_6xAD_subordinate_action() { read_be16_field2_forward(this); send_subcommand((u8 *)this); }
+
+void enable_olga_flow_subordinate_actions(void) { olga_flow_subordinate_actions_enabled = 1; }
+
+void disable_olga_flow_subordinate_actions(void) { olga_flow_subordinate_actions_enabled = 0; }
 
 void handle_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *command) {
     Vec v[3];
@@ -104,132 +209,23 @@ void handle_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossAct
     }
 }
 
-void disable_olga_flow_subordinate_actions(void) { olga_flow_subordinate_actions_enabled = 0; }
+void clear_6xAD_action_buffer(s8 *buf) {
+    s32 var_ctr;
 
-void enable_olga_flow_subordinate_actions(void) { olga_flow_subordinate_actions_enabled = 1; }
+    for (var_ctr = 64; var_ctr != 0; var_ctr -= 1) {
+        *buf = -1;
+        buf += 1;
+    }
+}
 
-void TItemEffOrgaFlowShot::bswap_6xAD_subordinate_action() { read_be16_field2_forward(this); send_subcommand((u8 *)this); }
-
-void read_be16_field2_forward(void* p) { ((G_ClientIDHeader *)p)->bswap(); }
-void build_6xAD_olga_flow_subordinate_boss_actions(void* p) { *(u8*)((char*)p + 0x0) = 173; *(u8*)((char*)p + 0x1) = 17; }
-
-
-void TItemEffOrgaFlowShot::update_segments() {
-    TrailStripVertex *dst;
-    TrailStripVertex *src;
-    f32 dx;
-    f32 dz;
+void send_6xAD_olga_flow_subordinate_boss_actions(u8 *actions) {
+    G_OlgaFlowSubordinateBossActions_6xAD b;
     s32 i;
-    dst = &trail[0];
-    src = &trail[1];
-    trail[1].x = __fmadds(head_dir.x, spread, trail[3].x);
-    trail[1].y = __fmadds(head_dir.y, spread, trail[3].y);
-    trail[1].z = __fmadds(head_dir.z, spread, trail[3].z);
-    trail[9].x = __fmadds(tail_dir.x, spread, trail[7].x);
-    trail[9].y = __fmadds(tail_dir.y, spread, trail[7].y);
-    trail[9].z = __fmadds(tail_dir.z, spread, trail[7].z);
-    dx = forward.x * length;
-    dz = forward.z * length;
-    for (i = 0; i < 5; i++) {
-        dst->x = src->x + dx;
-        dst->y = src->y;
-        dst->z = src->z + dz;
-        dst->color = src->color;
-        dst += 2;
-        src += 2;
-    }
-}
-
-void TItemEffOrgaFlowShot::update_position_from_velocity() {
-    f32 radius;
-    radius = 0.5f * length;
-    body.radius = radius;
-    body.half_width = 4.0f + spread;
-    position.x = __fmadds(forward.x, radius, trail[5].x);
-    position.y = trail[5].y;
-    position.z = __fmadds(forward.z, radius, trail[5].z);
-}
-
-void TItemEffOrgaFlowShot::render() {
-    begin_effect_render();
-    saved_model_render_flags = model_render_flags;
-    set_depth_buffer_settings_1();
-    set_additive_blend();
-    setup_world_color_draw(1);
-    draw_untextured_trail_strip(trail, 10);
-    reset_player_transform();
-    set_default_alpha_blend();
-    restore_saved_depth_alpha_state();
-    model_render_flags = saved_model_render_flags;
-    end_effect_render();
-}
-
-void TItemEffOrgaFlowShot::run_task() {
-    s32 i;
-    if (has_game_join_id()) {
-        check_hits();
-    } else {
-        queue_destruction();
-        disallow_rendering();
-    }
-    ::approach_value(&length, 50.0f, max_length);
-    if (length == max_length) {
-        ::approach_value(&spread, 0.6f, max_spread);
-    }
-    for (i = 0; i != ARRAY_COUNT(trail); i++) {
-        TObjBoss2Tunnel::decrement_packed_timer(&trail[i].color, 2);
-    }
-    if (spread == max_spread) {
-        if (linger_frames-- == 0) {
-            queue_destruction();
+    if (is_local_client_floor_leader()) {
+        build_6xAD_olga_flow_subordinate_boss_actions(&b);
+        for (i = 0; i < ARRAY_COUNT(b.actions); i++) {
+            b.actions[i] = actions[i];
         }
+        ((TItemEffOrgaFlowShot *)(&b))->bswap_6xAD_subordinate_action();
     }
-    update_segments();
-    update_position_from_velocity();
-}
-
-TItemEffOrgaFlowShot::~TItemEffOrgaFlowShot() {}
-
-TItemEffOrgaFlowShot::TItemEffOrgaFlowShot(TObject *parent, OrgaFlowShotParams *params) : TItemAttackColBase(parent, params) {
-    m_name = class_name;
-    hits_objects = 0;
-    body.shape = 1;
-    body.half_width = 10.0f;
-    rotation_y = params->rotation_y;
-    angle = params->rotation_y;
-    length = 0.0f;
-    max_length = 200.0f;
-    spread = 0.0f;
-    linger_frames = 20;
-    forward.x = sin_table_lookup(angle);
-    forward.y = 0.0f;
-    forward.z = cos_table_lookup(angle);
-    head_dir.x = params->joints[0].x - params->joints[1].x;
-    head_dir.y = params->joints[0].y - params->joints[1].y;
-    head_dir.z = params->joints[0].z - params->joints[1].z;
-    max_spread = 3.0f * normalize_vector(&head_dir);
-    tail_dir.x = params->joints[4].x - params->joints[3].x;
-    tail_dir.y = params->joints[4].y - params->joints[3].y;
-    tail_dir.z = params->joints[4].z - params->joints[3].z;
-    normalize_vector(&tail_dir);
-    trail[3].x = params->joints[1].x;
-    trail[3].y = params->joints[1].y;
-    trail[3].z = params->joints[1].z;
-    trail[3].color = 0x6040FF40;
-    trail[5].x = params->joints[2].x;
-    trail[5].y = params->joints[2].y;
-    trail[5].z = params->joints[2].z;
-    trail[5].color = 0x408840;
-    trail[7].x = params->joints[3].x;
-    trail[7].y = params->joints[3].y;
-    trail[7].z = params->joints[3].z;
-    trail[7].color = 0x6040FF40;
-    trail[1].color = 0x408840;
-    trail[9].color = 0x408840;
-    update_segments();
-    update_position_from_velocity();
-}
-
-void TItemEffOrgaFlowShot::create(TObject *parent, OrgaFlowShotParams *params) {
-    new TItemEffOrgaFlowShot(parent, params);
 }

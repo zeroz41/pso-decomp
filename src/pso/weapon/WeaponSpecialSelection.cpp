@@ -3,18 +3,18 @@
 #include "pso/weapon/TItemWeaponSRank.h"
 #include "pso/player/TObjPlayer.h"
 
-s32 weapon_has_extra_attack(TItemWeapon* weapon) {
-    if ((weapon->test_weapon_flags(0x400020U) != 0U) ||
-        (weapon->special_selector != 0)) {
-        return 1;
-    }
-    return 0;
+void TItemWeaponSRank::set_special_selector(u8 value) {
+    special_selector = value;
 }
 
 u8 TItemWeapon::get_special_selector() {
     return special_selector;
 }
 
-void TItemWeaponSRank::set_special_selector(u8 value) {
-    special_selector = value;
+s32 weapon_has_extra_attack(TItemWeapon* weapon) {
+    if ((weapon->test_weapon_flags(0x400020U) != 0U) ||
+        (weapon->special_selector != 0)) {
+        return 1;
+    }
+    return 0;
 }

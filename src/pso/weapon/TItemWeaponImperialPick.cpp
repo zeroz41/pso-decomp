@@ -9,17 +9,18 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-
-void TItemWeaponImperialPick::transform_model_node() {
-    if (get_model_node_counter() == 0) {
-        rotate_matrix_z(NULL, rotation_z);
+TItem *TItemWeaponImperialPick::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponImperialPick(tl_05, item);
     }
+    return NULL;
 }
 
-void TItemWeaponImperialPick::update_idle() {
+TItemWeaponImperialPick::TItemWeaponImperialPick(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     rotation_z = 0;
 }
 
+TItemWeaponImperialPick::~TItemWeaponImperialPick() {}
 
 void TItemWeaponImperialPick::update_attack() {
     s32 flag;
@@ -67,16 +68,12 @@ void TItemWeaponImperialPick::update_attack() {
     }
 }
 
-
-TItemWeaponImperialPick::~TItemWeaponImperialPick() {}
-
-TItemWeaponImperialPick::TItemWeaponImperialPick(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+void TItemWeaponImperialPick::update_idle() {
     rotation_z = 0;
 }
 
-TItem *TItemWeaponImperialPick::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponImperialPick(tl_05, item);
+void TItemWeaponImperialPick::transform_model_node() {
+    if (get_model_node_counter() == 0) {
+        rotate_matrix_z(NULL, rotation_z);
     }
-    return NULL;
 }

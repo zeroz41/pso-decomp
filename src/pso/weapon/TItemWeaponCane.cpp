@@ -8,24 +8,22 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-void TItemWeaponCane::transform_model_node() {
-    if (get_item_index() == 5) {
-        switch (get_model_node_counter()) {
-        case 1:
-            scale_matrix(NULL, scale, scale, scale);
-            break;
-        }
+TItem *TItemWeaponCane::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponCane(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponCane::TItemWeaponCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    scale = 1.0f;
+    attack_spawned = 0;
+    if (item[2] >= 4U) {
+        set_color_node(-1);
     }
 }
 
-void TItemWeaponCane::update_idle() {
-    if (attack_spawned == 1) {
-        attack_spawned = 0;
-    }
-    if (get_item_index() == 5) {
-        ::approach_value(&scale, -0.2f, 0.6f);
-    }
-}
+TItemWeaponCane::~TItemWeaponCane() {}
 
 void TItemWeaponCane::update_attack() {
     if (attack_spawned == 0) {
@@ -50,19 +48,21 @@ void TItemWeaponCane::update_attack() {
     }
 }
 
-TItemWeaponCane::~TItemWeaponCane() {}
-
-TItemWeaponCane::TItemWeaponCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    scale = 1.0f;
-    attack_spawned = 0;
-    if (item[2] >= 4U) {
-        set_color_node(-1);
+void TItemWeaponCane::update_idle() {
+    if (attack_spawned == 1) {
+        attack_spawned = 0;
+    }
+    if (get_item_index() == 5) {
+        ::approach_value(&scale, -0.2f, 0.6f);
     }
 }
 
-TItem *TItemWeaponCane::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponCane(tl_05, item);
+void TItemWeaponCane::transform_model_node() {
+    if (get_item_index() == 5) {
+        switch (get_model_node_counter()) {
+        case 1:
+            scale_matrix(NULL, scale, scale, scale);
+            break;
+        }
     }
-    return NULL;
 }

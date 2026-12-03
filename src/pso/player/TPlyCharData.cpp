@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 // Character record: TPlyCharData with its inventory and display config, and the
 // small record copies the lobby and player code share.
 #include "types.h"

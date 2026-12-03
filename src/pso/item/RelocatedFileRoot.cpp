@@ -11,8 +11,6 @@ extern "C" {
 void copy_draw_line_record(DrawLineRecord *d, DrawLineRecord *s);
 }
 
-void *RelocatedFile::get_root() { return root; }
-
 void copy_draw_line_record(DrawLineRecord *d, DrawLineRecord *s) {
     d->key = s->key;
     d->start = s->start;
@@ -20,3 +18,5 @@ void copy_draw_line_record(DrawLineRecord *d, DrawLineRecord *s) {
     d->speed = s->speed;
     d->width = s->width;
 }
+
+void *RelocatedFile::get_root() { return root; }

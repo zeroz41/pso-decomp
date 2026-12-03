@@ -5,6 +5,19 @@
 #include "pso/item/TItemToolKillCounter.h"
 #include "pso/player/TObjPlayer.h"
 
+TItem *TItemToolKillCounter::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemToolKillCounter(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemToolKillCounter::TItemToolKillCounter(TObject *parent, u8 *item) : TItemObject(parent, item) {
+    clear_item_flags(ITEM_FLAG_CONSUMABLE);
+}
+
+TItemToolKillCounter::~TItemToolKillCounter() {}
+
 // A kill-counting item whose count reached its target becomes item 03 17 xx,
 // xx being the kill count.
 void TItemToolKillCounter::apply_use_effect() {
@@ -15,17 +28,4 @@ void TItemToolKillCounter::apply_use_effect() {
         data.data1.data_u8[2] = get_kill_count();
         replace_item_with_new_code(&data, this);
     }
-}
-
-TItemToolKillCounter::~TItemToolKillCounter() {}
-
-TItemToolKillCounter::TItemToolKillCounter(TObject *parent, u8 *item) : TItemObject(parent, item) {
-    clear_item_flags(ITEM_FLAG_CONSUMABLE);
-}
-
-TItem *TItemToolKillCounter::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemToolKillCounter(tl_05, item);
-    }
-    return NULL;
 }

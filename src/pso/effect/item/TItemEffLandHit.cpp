@@ -8,9 +8,58 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "types.h"
 
+const char *TItemEffLandHit::class_name = "TItemEffLandHit";
+
+TItemEffLandHit::TItemEffLandHit(TObject *parent, TItem *item, Vec *start, Vec *end) : TObject(parent) {
+    m_name = class_name;
+    VecCopy(&this->end, end);
+    VecCopy(&this->start, start);
+    item_id = item->get_item_id();
+    finished = 0;
+    disallow_rendering();
+}
+
+TItemEffLandHit::~TItemEffLandHit() {}
+
+void TItemEffLandHit::run_task() {
+    if (finished) {
+        queue_destruction();
+    }
+}
+
+void spawn_land_hit_effect(TObject *parent, TItem *item, Vec *start, Vec *end, s32 frames) {
+    if (parent != NULL && start != NULL && end != NULL && item != NULL) {
+        TItemAttacker::spawn_item_timer(new TItemEffLandHit(parent, item, start, end),
+                                        TItemEffLandHit::on_timer_expired, frames);
+    }
+}
+
+void TItemEffLandHit::on_timer_expired(TObject *object) {
+    if (object != NULL) {
+        static_cast<TItemEffLandHit *>(object)->trigger_impact();
+    }
+}
+
+void TItemEffLandHit::trigger_impact() {
+    TItem *item;
+    item = find_item_by_id(item_id);
+    if (item != NULL) {
+        ((TItemWeapon *)item)->call_impact_callback(&start, &end);
+    }
+    finished = 1;
+}
+
+void spawn_weapon_impact_effect(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
+    spawn_hit_particle_trio(end);
+}
+
+void spawn_wall_hit_particles(s32 item_id, const Vec *pos, Vec *velocity) {
+    spawn_hit_particle_trio(const_cast<Vec *>(pos));
+}
 
 #pragma push
 #pragma opt_propagation off
+
 void spawn_hit_particle_trio(Vec *pos) {
     HitPositionWords *src = (HitPositionWords *)pos;
     HitPosition v;
@@ -29,52 +78,3 @@ void spawn_hit_particle_trio(Vec *pos) {
     spawn_particle_effect(&v.f, 466);
 }
 #pragma pop
-
-void spawn_wall_hit_particles(s32 item_id, const Vec *pos, Vec *velocity) {
-    spawn_hit_particle_trio(const_cast<Vec *>(pos));
-}
-
-void spawn_weapon_impact_effect(TObject *layer, TItemEquipBase *weapon, const Vec *start, Vec *end) {
-    spawn_hit_particle_trio(end);
-}
-
-void TItemEffLandHit::trigger_impact() {
-    TItem *item;
-    item = find_item_by_id(item_id);
-    if (item != NULL) {
-        ((TItemWeapon *)item)->call_impact_callback(&start, &end);
-    }
-    finished = 1;
-}
-
-void TItemEffLandHit::on_timer_expired(TObject *object) {
-    if (object != NULL) {
-        static_cast<TItemEffLandHit *>(object)->trigger_impact();
-    }
-}
-
-void spawn_land_hit_effect(TObject *parent, TItem *item, Vec *start, Vec *end, s32 frames) {
-    if (parent != NULL && start != NULL && end != NULL && item != NULL) {
-        TItemAttacker::spawn_item_timer(new TItemEffLandHit(parent, item, start, end),
-                                        TItemEffLandHit::on_timer_expired, frames);
-    }
-}
-
-const char *TItemEffLandHit::class_name = "TItemEffLandHit";
-
-void TItemEffLandHit::run_task() {
-    if (finished) {
-        queue_destruction();
-    }
-}
-
-TItemEffLandHit::~TItemEffLandHit() {}
-
-TItemEffLandHit::TItemEffLandHit(TObject *parent, TItem *item, Vec *start, Vec *end) : TObject(parent) {
-    m_name = class_name;
-    VecCopy(&this->end, end);
-    VecCopy(&this->start, start);
-    item_id = item->get_item_id();
-    finished = 0;
-    disallow_rendering();
-}

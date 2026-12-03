@@ -6,16 +6,12 @@
 #include "pso/item/TItemTimerEventHpDrain.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWeaponYamigarasu::on_equipped() {
-    if (effect_objects != NULL) {
-        new TItemTimerEventConfusionCurse(effect_objects, get_owner_client(), 3600, 0.25f);
-        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
-    }
+// This object's copy of the confusion curse timer's constructor (on_equipped
+// calls it first).
+TItemTimerEventConfusionCurse::TItemTimerEventConfusionCurse(TItemHeapObject *parent, u16 client, s32 period, f32 rate)
+    : TItemTimerEvent(parent, client, period) {
+    chance = rate;
 }
-
-TItemWeaponYamigarasu::~TItemWeaponYamigarasu() {}
-
-TItemWeaponYamigarasu::TItemWeaponYamigarasu(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
 
 TItem *TItemWeaponYamigarasu::create(u8 *item) {
     if (item != NULL) {
@@ -24,9 +20,13 @@ TItem *TItemWeaponYamigarasu::create(u8 *item) {
     return NULL;
 }
 
-// This object's copy of the confusion curse timer's constructor (on_equipped
-// calls it first).
-TItemTimerEventConfusionCurse::TItemTimerEventConfusionCurse(TItemHeapObject *parent, u16 client, s32 period, f32 rate)
-    : TItemTimerEvent(parent, client, period) {
-    chance = rate;
+TItemWeaponYamigarasu::TItemWeaponYamigarasu(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+
+TItemWeaponYamigarasu::~TItemWeaponYamigarasu() {}
+
+void TItemWeaponYamigarasu::on_equipped() {
+    if (effect_objects != NULL) {
+        new TItemTimerEventConfusionCurse(effect_objects, get_owner_client(), 3600, 0.25f);
+        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
+    }
 }

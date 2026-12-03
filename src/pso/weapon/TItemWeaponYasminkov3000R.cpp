@@ -10,30 +10,22 @@
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "AngleUnits.h"
 
-void TItemWeaponYasminkov3000R::transform_model_node() {
-    if (get_model_node_counter() == 1) {
-        post_translate_matrix(&slide.x);
+TItem *TItemWeaponYasminkov3000R::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponYasminkov3000R(tl_05, item);
     }
+    return NULL;
 }
 
-void TItemWeaponYasminkov3000R::emit_marker_effects() {
-    Vec dir;
-    s32 angle[3];
-    Vec muzzle;
-    s32 a;
-
-    slide_state = 2;
-    a = owner->rotation.y - ANGLE_DEGREES(90);
-    dir.x = sin_table_lookup(a);
-    dir.y = 1.0f;
-    dir.z = cos_table_lookup(a);
-    angle[0] = ANGLE_DEGREES(90);
-    angle[1] = owner->rotation.y;
-    angle[2] = 0;
-    launch_weapon_casing(tl_05, this, 3, &dir, angle);
-    get_joint_position(2, &muzzle);
-    spawn_particle_effect(&muzzle, 9);
+TItemWeaponYasminkov3000R::TItemWeaponYasminkov3000R(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    shot_callback = NULL;
+    impact_callback = spawn_weapon_impact_effect;
+    shot_speed = 20.0f;
+    slide.x = slide.y = slide.z = 0.0f;
+    slide_state = 0;
 }
+
+TItemWeaponYasminkov3000R::~TItemWeaponYasminkov3000R() {}
 
 void TItemWeaponYasminkov3000R::update_weapon() {
     switch (slide_state) {
@@ -61,19 +53,27 @@ void TItemWeaponYasminkov3000R::update_weapon() {
     }
 }
 
-TItemWeaponYasminkov3000R::~TItemWeaponYasminkov3000R() {}
+void TItemWeaponYasminkov3000R::emit_marker_effects() {
+    Vec dir;
+    s32 angle[3];
+    Vec muzzle;
+    s32 a;
 
-TItemWeaponYasminkov3000R::TItemWeaponYasminkov3000R(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    shot_callback = NULL;
-    impact_callback = spawn_weapon_impact_effect;
-    shot_speed = 20.0f;
-    slide.x = slide.y = slide.z = 0.0f;
-    slide_state = 0;
+    slide_state = 2;
+    a = owner->rotation.y - ANGLE_DEGREES(90);
+    dir.x = sin_table_lookup(a);
+    dir.y = 1.0f;
+    dir.z = cos_table_lookup(a);
+    angle[0] = ANGLE_DEGREES(90);
+    angle[1] = owner->rotation.y;
+    angle[2] = 0;
+    launch_weapon_casing(tl_05, this, 3, &dir, angle);
+    get_joint_position(2, &muzzle);
+    spawn_particle_effect(&muzzle, 9);
 }
 
-TItem *TItemWeaponYasminkov3000R::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponYasminkov3000R(tl_05, item);
+void TItemWeaponYasminkov3000R::transform_model_node() {
+    if (get_model_node_counter() == 1) {
+        post_translate_matrix(&slide.x);
     }
-    return NULL;
 }

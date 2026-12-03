@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/SoundEffect.h"
 #include "types.h"
 #include <ginja/MatrixOps.h>

@@ -6,6 +6,27 @@
 #include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
 
+TItem *TItemWeaponPartisanOfLightning::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponPartisanOfLightning(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponPartisanOfLightning::TItemWeaponPartisanOfLightning(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    effect_thickness = 1.0f;
+}
+
+TItemWeaponPartisanOfLightning::~TItemWeaponPartisanOfLightning() {}
+
+void TItemWeaponPartisanOfLightning::update_attack() {
+    ::approach_value(&effect_thickness, 0.3f, 1.0f);
+}
+
+void TItemWeaponPartisanOfLightning::update_idle() {
+    ::approach_value(&effect_thickness, 0.1f, 0.0f);
+}
+
 void TItemWeaponPartisanOfLightning::transform_model_node() {
     switch (get_model_node_counter()) {
     case 1:
@@ -14,25 +35,4 @@ void TItemWeaponPartisanOfLightning::transform_model_node() {
         TItem::begin_effect_render();
         break;
     }
-}
-
-void TItemWeaponPartisanOfLightning::update_idle() {
-    ::approach_value(&effect_thickness, 0.1f, 0.0f);
-}
-
-void TItemWeaponPartisanOfLightning::update_attack() {
-    ::approach_value(&effect_thickness, 0.3f, 1.0f);
-}
-
-TItemWeaponPartisanOfLightning::~TItemWeaponPartisanOfLightning() {}
-
-TItemWeaponPartisanOfLightning::TItemWeaponPartisanOfLightning(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_thickness = 1.0f;
-}
-
-TItem *TItemWeaponPartisanOfLightning::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponPartisanOfLightning(tl_05, item);
-    }
-    return NULL;
 }

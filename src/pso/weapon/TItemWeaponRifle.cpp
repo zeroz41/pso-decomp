@@ -8,26 +8,13 @@
 #include "pso/item/TItem.h"
 #include <ginja/MatrixOps.h>
 
+TItemWeaponRifle::~TItemWeaponRifle() {}
 
-
-void TItemWeaponRifle::transform_model_node() {
-    if ((get_item_index() == 5) && (get_model_node_counter() == 3)) {
-        scale_matrix(NULL, 1.0f, barrel_scale, 1.0f);
+TItem *TItemWeaponRifle::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponRifle(tl_05, item);
     }
-}
-
-
-void TItemWeaponRifle::update_idle() {
-    if (get_item_index() == 5) {
-        ::approach_value(&barrel_scale, 0.1f, 0.6f);
-    }
-}
-
-
-void TItemWeaponRifle::update_attack() {
-    if (get_item_index() == 5) {
-        ::approach_value(&barrel_scale, 0.2f, 1.0f);
-    }
+    return NULL;
 }
 
 TItemWeaponRifle::TItemWeaponRifle(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
@@ -38,11 +25,20 @@ TItemWeaponRifle::TItemWeaponRifle(TObject *parent, u8 *item) : TItemWeapon(pare
     }
 }
 
-TItem *TItemWeaponRifle::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponRifle(tl_05, item);
+void TItemWeaponRifle::update_attack() {
+    if (get_item_index() == 5) {
+        ::approach_value(&barrel_scale, 0.2f, 1.0f);
     }
-    return NULL;
 }
 
-TItemWeaponRifle::~TItemWeaponRifle() {}
+void TItemWeaponRifle::update_idle() {
+    if (get_item_index() == 5) {
+        ::approach_value(&barrel_scale, 0.1f, 0.6f);
+    }
+}
+
+void TItemWeaponRifle::transform_model_node() {
+    if ((get_item_index() == 5) && (get_model_node_counter() == 3)) {
+        scale_matrix(NULL, 1.0f, barrel_scale, 1.0f);
+    }
+}

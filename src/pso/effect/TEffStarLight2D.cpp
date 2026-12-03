@@ -19,8 +19,6 @@ const char *TEffStarLight2D::class_name = TEffStarLight2D_class_name;
 
 __declspec(section ".rodata") NJS_ARGB star_light_2d_base_color = {0.5f, 1.0f, 1.0f, 1.0f};
 
-#pragma defer_codegen on
-
 TEffStarLightChild::TEffStarLightChild(ColorLineVertex *from, ColorLineVertex *to, TObject *parent, f32 width,
                                        f32 speed)
     : TObject(parent) {
@@ -96,6 +94,7 @@ void TEffStarLightChild::render() {  }
 
 #pragma push
 #pragma opt_common_subs off
+
 TEffStarLight2D::TEffStarLight2D(Vec *start, StarLightParameters *source, TObject *parent) : TObject(parent) {
     ColorLineVertex screen;
     m_name = class_name;
@@ -175,6 +174,7 @@ void TEffStarLight2D::render() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TEffStarLight2D::draw_segment(ColorLineVertex *a, ColorLineVertex *b,
                                  ColorLineVertex *c, ColorLineVertex *d, s32 index) {
     ColorLineVertex vertices[4];

@@ -5,6 +5,28 @@
 #include "pso/object/base/TObjMotion.h"
 #include "types.h"
 
+void spawn_item_follow_effect(TObject *parent, TItemWeapon *weapon, s32 joint, s32 effect_id) {
+    if (parent != NULL && weapon != NULL) {
+        new TItemFollowEffect(parent, weapon, joint, effect_id);
+    }
+}
+
+TItemFollowEffect::TItemFollowEffect(TObject *parent, TItemWeapon *weapon, s32 joint, s32 effect_id) : TObject(parent) {
+    Vec position;
+    disallow_rendering();
+    item_id = weapon->get_item_id();
+    this->joint = joint;
+    weapon->get_joint_position(this->joint, &position);
+    particle = create_particle_emitter(&position, effect_id);
+    item_generation = get_item_system_generation();
+}
+
+TItemFollowEffect::~TItemFollowEffect() {
+    if (particle != NULL) {
+        particle->queue_destruction();
+    }
+}
+
 void TItemFollowEffect::run_task() {
     Vec pos;
     s32 found;
@@ -33,27 +55,5 @@ void TItemFollowEffect::run_task() {
     }
     if (found == 0) {
         queue_destruction();
-    }
-}
-
-TItemFollowEffect::~TItemFollowEffect() {
-    if (particle != NULL) {
-        particle->queue_destruction();
-    }
-}
-
-TItemFollowEffect::TItemFollowEffect(TObject *parent, TItemWeapon *weapon, s32 joint, s32 effect_id) : TObject(parent) {
-    Vec position;
-    disallow_rendering();
-    item_id = weapon->get_item_id();
-    this->joint = joint;
-    weapon->get_joint_position(this->joint, &position);
-    particle = create_particle_emitter(&position, effect_id);
-    item_generation = get_item_system_generation();
-}
-
-void spawn_item_follow_effect(TObject *parent, TItemWeapon *weapon, s32 joint, s32 effect_id) {
-    if (parent != NULL && weapon != NULL) {
-        new TItemFollowEffect(parent, weapon, joint, effect_id);
     }
 }

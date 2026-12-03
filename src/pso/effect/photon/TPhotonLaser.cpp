@@ -18,13 +18,29 @@
 #include "pso/object/base/ActorCollision.h"
 #include "AngleUnits.h"
 
-
-
 const char *TPhotonLaser::class_name = "TPhotonLaser";
 
-void TPhotonLaser::render() {
-    begin_effect_render();
-    end_effect_render();
+TPhotonLaser::TPhotonLaser(PhotonLaserParams *params, TObject *parent, u16 owner) : TObjChara(parent) {
+    m_name = class_name;
+    VecCopy(&origin, VecCopy(&pos, &params->pos));
+    owner_id = owner;
+    VecCopy(&vel, &params->dir);
+    vel.x *= params->speed;
+    vel.y *= params->speed;
+    vel.z *= params->speed;
+    range = params->range;
+    pad_35C = params->pad_2C;
+    emitter = create_particle_emitter(&pos, 308);
+    angle = 0;
+}
+
+TPhotonLaser::~TPhotonLaser() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+    if (emitter != NULL) {
+        emitter->queue_destruction();
+        emitter = NULL;
+    }
 }
 
 void TPhotonLaser::run_task() {
@@ -67,25 +83,7 @@ void TPhotonLaser::run_task() {
     }
 }
 
-TPhotonLaser::~TPhotonLaser() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-    if (emitter != NULL) {
-        emitter->queue_destruction();
-        emitter = NULL;
-    }
-}
-
-TPhotonLaser::TPhotonLaser(PhotonLaserParams *params, TObject *parent, u16 owner) : TObjChara(parent) {
-    m_name = class_name;
-    VecCopy(&origin, VecCopy(&pos, &params->pos));
-    owner_id = owner;
-    VecCopy(&vel, &params->dir);
-    vel.x *= params->speed;
-    vel.y *= params->speed;
-    vel.z *= params->speed;
-    range = params->range;
-    pad_35C = params->pad_2C;
-    emitter = create_particle_emitter(&pos, 308);
-    angle = 0;
+void TPhotonLaser::render() {
+    begin_effect_render();
+    end_effect_render();
 }

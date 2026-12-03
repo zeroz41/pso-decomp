@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include "types.h"
 #include <stdio.h>

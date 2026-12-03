@@ -6,14 +6,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-void TItemWeaponSRankWand::start_attack_effect() {
-    if (get_attack_stage() == 0) {
-        TItemEffCane::spawn_pair(tl_05, this, 1, 2);
-    }
-}
-
-TItemWeaponSRankWand::TItemWeaponSRankWand(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {}
-
+TItemWeaponSRankWand::~TItemWeaponSRankWand() {}
 
 TItem *TItemWeaponSRankWand::create(u8 *item) {
     if (item != NULL) {
@@ -22,5 +15,10 @@ TItem *TItemWeaponSRankWand::create(u8 *item) {
     return NULL;
 }
 
+TItemWeaponSRankWand::TItemWeaponSRankWand(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {}
 
-TItemWeaponSRankWand::~TItemWeaponSRankWand() {}
+void TItemWeaponSRankWand::start_attack_effect() {
+    if (get_attack_stage() == 0) {
+        TItemEffCane::spawn_pair(tl_05, this, 1, 2);
+    }
+}

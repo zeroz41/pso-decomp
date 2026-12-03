@@ -7,6 +7,23 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
+TItem *TItemWeaponTwinPsychogun::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponTwinPsychogun(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponTwinPsychogun::TItemWeaponTwinPsychogun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x223);
+}
+
+TItemWeaponTwinPsychogun::~TItemWeaponTwinPsychogun() {}
+
+void TItemWeaponTwinPsychogun::draw_held_model() {
+    sample_dual_muzzles(&gun_point, &second_gun_point);
+}
+
 void TItemWeaponTwinPsychogun::emit_marker_effects() {
     PlayerAttackController *attack_state;
     s32 i;
@@ -28,21 +45,4 @@ void TItemWeaponTwinPsychogun::emit_marker_effects() {
             launch_shot(&second_gun_point, 0, 0, 1);
         }
     }
-}
-
-void TItemWeaponTwinPsychogun::draw_held_model() {
-    sample_dual_muzzles(&gun_point, &second_gun_point);
-}
-
-TItemWeaponTwinPsychogun::~TItemWeaponTwinPsychogun() {}
-
-TItemWeaponTwinPsychogun::TItemWeaponTwinPsychogun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x223);
-}
-
-TItem *TItemWeaponTwinPsychogun::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponTwinPsychogun(tl_05, item);
-    }
-    return NULL;
 }

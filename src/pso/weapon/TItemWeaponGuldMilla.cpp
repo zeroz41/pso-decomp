@@ -7,20 +7,19 @@
 #include "pso/weapon/shoot/TItemShoot.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWeaponGuldMilla::emit_marker_effects() {
-    if (is_mode_two_and_ready()) {
-        shot_callback = create_shoot_model_rot_z;
-        impact_callback = NULL;
-    } else {
-        shot_callback = create_gun_shot;
-        impact_callback = spawn_weapon_impact_effect;
+TItem *TItemWeaponGuldMilla::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponGuldMilla(tl_05, item);
     }
-    if (launch_shot(&gun_point, 0, 0, 1) != 0) {
-        launch_shot(&second_gun_point, 0, 0, 0);
-    } else {
-        launch_shot(&second_gun_point, 0, 0, 1);
-    }
+    return NULL;
 }
+
+TItemWeaponGuldMilla::TItemWeaponGuldMilla(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x203);
+    impact_callback = spawn_weapon_impact_effect;
+}
+
+TItemWeaponGuldMilla::~TItemWeaponGuldMilla() {}
 
 void TItemWeaponGuldMilla::draw_held_model() {
     NJS_OBJECT *model;
@@ -34,16 +33,17 @@ void TItemWeaponGuldMilla::draw_held_model() {
     item_model = model;
 }
 
-TItemWeaponGuldMilla::~TItemWeaponGuldMilla() {}
-
-TItemWeaponGuldMilla::TItemWeaponGuldMilla(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x203);
-    impact_callback = spawn_weapon_impact_effect;
-}
-
-TItem *TItemWeaponGuldMilla::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponGuldMilla(tl_05, item);
+void TItemWeaponGuldMilla::emit_marker_effects() {
+    if (is_mode_two_and_ready()) {
+        shot_callback = create_shoot_model_rot_z;
+        impact_callback = NULL;
+    } else {
+        shot_callback = create_gun_shot;
+        impact_callback = spawn_weapon_impact_effect;
     }
-    return NULL;
+    if (launch_shot(&gun_point, 0, 0, 1) != 0) {
+        launch_shot(&second_gun_point, 0, 0, 0);
+    } else {
+        launch_shot(&second_gun_point, 0, 0, 1);
+    }
 }

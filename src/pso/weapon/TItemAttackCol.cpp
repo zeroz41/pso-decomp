@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "pso/effect/TEffStarLight2D.h"
 #include "types.h"
 #include "pso/system/data/FlagWord.h"
@@ -40,14 +38,13 @@ TItemAttackCol *attack_collider_render_owner;
 
 int attack_collider_active_count;
 
-
 extern "C" void apply_extra_node_transform(TItemAttackCol *col, NJS_OBJECT *node);
-
 
 const char *TItemAttackCol::name = "TItemAttackCol";
 
 // The particle's direction before the collider's heading is added.
 static Angle3 particle_direction = {ANGLE_DEGREES(90), 0, ANGLE_DEGREES(90)};
+
 TItemAttackColBase::TItemAttackColBase(TObject *parent, AttackColParams *params) : TObject(parent) {
     TObjPlayer *player;
     body.offset.x = 0.0f;

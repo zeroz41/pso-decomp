@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/SubtractiveRng.h"
 #include "pso/map/Episode.h"
 #include "pso/item/MagStats.h"

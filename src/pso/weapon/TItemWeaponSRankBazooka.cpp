@@ -12,11 +12,25 @@
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "AngleUnits.h"
 
-// Slides the barrel back by barrel_offset (the name s_rank_bazooka_slide_barrel was inferred).
-void TItemWeaponSRankBazooka::transform_model_node() {
-    if (get_model_node_counter() == 1) {
-        translate_matrix(0, 0.0f, -1.0f * barrel_offset, 0.0f);
+TItemWeaponSRankBazooka::~TItemWeaponSRankBazooka() {}
+
+// Starts the recoil (the name s_rank_bazooka_marker was inferred).
+void TItemWeaponSRankBazooka::start_attack_effect() { recoil_state = 1; }
+
+TItem *TItemWeaponSRankBazooka::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSRankBazooka(tl_05, item);
     }
+    return NULL;
+}
+
+TItemWeaponSRankBazooka::TItemWeaponSRankBazooka(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+    barrel_offset = 0.0f;
+    impact_callback = spawn_flame_wall_impact;
+    recoil_state = 0;
+    hit_callback = (WeaponHitCallback)play_target_impact_effect;
+    shot_callback = create_shoot_model_with_particles;
+    shot_speed = 15.0f;
 }
 
 // The recoil after a shot (the name s_rank_bazooka_recoil was inferred): the barrel
@@ -46,23 +60,9 @@ void TItemWeaponSRankBazooka::update_weapon() {
     }
 }
 
-TItemWeaponSRankBazooka::TItemWeaponSRankBazooka(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    barrel_offset = 0.0f;
-    impact_callback = spawn_flame_wall_impact;
-    recoil_state = 0;
-    hit_callback = (WeaponHitCallback)play_target_impact_effect;
-    shot_callback = create_shoot_model_with_particles;
-    shot_speed = 15.0f;
-}
-
-TItem *TItemWeaponSRankBazooka::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSRankBazooka(tl_05, item);
+// Slides the barrel back by barrel_offset (the name s_rank_bazooka_slide_barrel was inferred).
+void TItemWeaponSRankBazooka::transform_model_node() {
+    if (get_model_node_counter() == 1) {
+        translate_matrix(0, 0.0f, -1.0f * barrel_offset, 0.0f);
     }
-    return NULL;
 }
-
-// Starts the recoil (the name s_rank_bazooka_marker was inferred).
-void TItemWeaponSRankBazooka::start_attack_effect() { recoil_state = 1; }
-
-TItemWeaponSRankBazooka::~TItemWeaponSRankBazooka() {}

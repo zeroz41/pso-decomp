@@ -13,9 +13,27 @@ const char *TItemEffFlame::class_name = "TItemEffFlame";
 
 static void release_flame(TObject *flame);
 
-void spawn_flame_wall_impact(TObject *parent, TItemEquipBase *weapon, const Vec *from, Vec *hit) {
-    spawn_particle_effect(hit, 69);
-    play_sound_effect(0x4001C112, NULL, 0, 0);
+static void release_flame(TObject *flame) {
+    flame->queue_destruction();
+}
+
+void spawn_flame_effect(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
+    if (hit != NULL) {
+        TItemEffFlame *flame = new TItemEffFlame(tl_05, hit);
+        TItemAttacker::spawn_item_timer(flame, release_flame, 30);
+    }
+}
+
+TItemEffFlame::TItemEffFlame(TObject *parent, ActorBodyHit *hit) : TObject(parent) {
+    m_name = class_name;
+    target_id = hit->target->get_entity_id();
+    body_index = hit->body;
+    emitter = create_particle_emitter(&hit->target->bodies[body_index].center, 443);
+    disallow_rendering();
+}
+
+TItemEffFlame::~TItemEffFlame() {
+    TParticleCtrl::release(emitter);
 }
 
 void TItemEffFlame::run_task() {
@@ -34,25 +52,7 @@ void TItemEffFlame::run_task() {
     emitter->set_position(&pos);
 }
 
-TItemEffFlame::~TItemEffFlame() {
-    TParticleCtrl::release(emitter);
-}
-
-TItemEffFlame::TItemEffFlame(TObject *parent, ActorBodyHit *hit) : TObject(parent) {
-    m_name = class_name;
-    target_id = hit->target->get_entity_id();
-    body_index = hit->body;
-    emitter = create_particle_emitter(&hit->target->bodies[body_index].center, 443);
-    disallow_rendering();
-}
-
-void spawn_flame_effect(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
-    if (hit != NULL) {
-        TItemEffFlame *flame = new TItemEffFlame(tl_05, hit);
-        TItemAttacker::spawn_item_timer(flame, release_flame, 30);
-    }
-}
-
-static void release_flame(TObject *flame) {
-    flame->queue_destruction();
+void spawn_flame_wall_impact(TObject *parent, TItemEquipBase *weapon, const Vec *from, Vec *hit) {
+    spawn_particle_effect(hit, 69);
+    play_sound_effect(0x4001C112, NULL, 0, 0);
 }

@@ -24,183 +24,27 @@
 #include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
 
-s32 TPlyDispConfigSmth::find_action_slot_for_target(TObjPlayer *player, s16 type, s32 enabled) {
-    return find_action_slot(player, type, enabled, get_bank());
-}
-
-s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 type, s32 enabled, s32 row) {
-    LockOnPaletteOverride *forced;
-    s32 slot;
-    ActionPaletteTag *tag;
-
-    if (player != NULL && player->lock_on_cursor != NULL) {
-        forced = &player->lock_on_cursor->palette_override;
-        if (forced->is_active()) {
-            if (get_action_palette_tag_mode(forced) == 1) {
-                if (type == get_action_palette_tag_mode(forced)) {
-                    return 0;
-                }
-            } else if (matches_type_and_enabled(forced, type, enabled)) {
-                return 0;
-            }
-        }
-    }
-    tag = get_row(row);
-    slot = 0;
-    do {
-        if (get_action_palette_tag_mode(tag) == 1) {
-            if (type == get_action_palette_tag_mode(tag)) {
-                return slot;
-            }
-        } else if (matches_type_and_enabled(tag, type, enabled)) {
-            return slot;
-        }
-        slot++;
-        tag++;
-    } while (slot < 4);
-    return -1;
-}
-
-int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
-    s32 i;
-    ActionPaletteTag *tag;
-    if (bank == 0) {
-        tag = m_tags;
-    } else {
-        tag = m_tags1;
-    }
-    for (i = 0; i < ARRAY_COUNT(m_tags1); i++, tag++) {
-        if (get_action_palette_tag_mode(tag) != 0) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-extern "C" {
-
-void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *player) {
-    s32 i;
-    gc_tag *tag;
-
-    i = 0;
-    do {
-        tag = &palette->get_current_row()[i];
-        if (!player->is_palette_slot_enabled(i)) {
-            set_action_channel_inactive(tag);
-        } else if (tag->can_use_palette_action_for_entry(player) != 0) {
-            set_action_channel_active(tag);
-        } else {
-            set_action_channel_inactive(tag);
-        }
-        i += 1;
-    } while (i < 4);
-}
-
-}
-
-void TPlyDispConfigSmth::bswap() {
-    s32 i;
-
-    bswap_32((u32 *)&bank);
-    for (i = 0; i < ARRAY_COUNT(m_tags); i++) {
-        m_tags[i].bswap_disp_config_field();
-        m_tags1[i].bswap_disp_config_field();
-    }
-}
-
 extern "C" {
 
 s32 is_trap_stock_empty(void *, s32);
 }
-void TPlyDispConfigSmth::init() {
-    s32 i;
-    i = 0;
-    bank = 0;
-    do {
-        m_tags[i].init();
-        m_tags1[i].init();
-        i++;
-    } while (i < ARRAY_COUNT(m_tags));
-}
-s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
-    s32 tec;
+s32 LockOnPaletteOverride::is_active() { return active; }
 
-    switch (kind) {
-    case 0:
-        return 0;
-    case 1:
-        return 1;
-    case 2:
-        if (test_actor_flags(0x20006) || !is_current_area_item_enabled() || get_camera_field() == 0) {
-            return 0;
-        }
-        if (sub == 2) {
-            TItem *weapon = get_equipped_weapon();
-            if (weapon != NULL) {
-                if (!weapon_has_extra_attack((TItemWeapon *)weapon)) {
-                    return 0;
-                }
-            } else {
-                return 0;
-            }
-        }
-        return 1;
-    case 3:
-        if (technique_state.test_flag_2() || test_actor_flags(0x20006) || get_camera_field() == 0) {
-            return 0;
-        }
-        if (tp - calc_technique_parameters(tec = sub, technique_state.get_cast_technique_level(sub), get_entity_id())->tp_cost < 0) {
-            return 0;
-        }
-        switch (tec) {
-        case TECHNIQUE_REVERSER:
-            if (get_game_play_mode() == 1) {
-                return 0;
-            }
-            break;
-        case TECHNIQUE_RYUKER:
-            if (!is_warp_enabled()) {
-                return 0;
-            }
-            if (is_technique_ready() || get_game_play_mode() == 1) {
-                return 0;
-            }
-            break;
-        }
-        return 1;
-    case 4:
-        if (get_camera_field() == 0) {
-            return 0;
-        }
-        switch (sub) {
-        case 9:
-            if (get_game_play_mode() == 1) {
-                return 0;
-            }
-            break;
-        case 10:
-            break;
-        case 11:
-            if (!is_warp_enabled()) {
-                return 0;
-            }
-            if (is_technique_ready()) {
-                return 0;
-            }
-            break;
-        }
-        return 1;
-    case 5:
-        if (!photon_blast_gauge.has_ready_flag() || test_actor_flags(0x20006) || get_camera_field() == 0) {
-            return 0;
-        }
-        return 1;
-    case 7:
-        return 1;
+void gc_tag::bswap_disp_config_field() { bswap_16((u16 *)&tag2); }
+
+gc_tag *TPlyDispConfigSmth::get_current_row() {
+    if (bank == 0) {
+        return m_tags;
     }
-    return 0;
+    return m_tags1;
 }
+
+s32 TPlyDispConfigSmth::get_bank() { return bank; }
+
+s32 gc_tag::can_use_palette_action_for_entry(TObjPlayer *player) {
+    return player->can_use_palette_action(tag0, tag1);
+}
+
 s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
     TItemData item;
     TItem *w;
@@ -360,18 +204,177 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
     return is_palette_entry_displayable(kind, arg) ? 1 : 0;
 }
 
-s32 gc_tag::can_use_palette_action_for_entry(TObjPlayer *player) {
-    return player->can_use_palette_action(tag0, tag1);
-}
+s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
+    s32 tec;
 
-s32 TPlyDispConfigSmth::get_bank() { return bank; }
-
-gc_tag *TPlyDispConfigSmth::get_current_row() {
-    if (bank == 0) {
-        return m_tags;
+    switch (kind) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    case 2:
+        if (test_actor_flags(0x20006) || !is_current_area_item_enabled() || get_camera_field() == 0) {
+            return 0;
+        }
+        if (sub == 2) {
+            TItem *weapon = get_equipped_weapon();
+            if (weapon != NULL) {
+                if (!weapon_has_extra_attack((TItemWeapon *)weapon)) {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        }
+        return 1;
+    case 3:
+        if (technique_state.test_flag_2() || test_actor_flags(0x20006) || get_camera_field() == 0) {
+            return 0;
+        }
+        if (tp - calc_technique_parameters(tec = sub, technique_state.get_cast_technique_level(sub), get_entity_id())->tp_cost < 0) {
+            return 0;
+        }
+        switch (tec) {
+        case TECHNIQUE_REVERSER:
+            if (get_game_play_mode() == 1) {
+                return 0;
+            }
+            break;
+        case TECHNIQUE_RYUKER:
+            if (!is_warp_enabled()) {
+                return 0;
+            }
+            if (is_technique_ready() || get_game_play_mode() == 1) {
+                return 0;
+            }
+            break;
+        }
+        return 1;
+    case 4:
+        if (get_camera_field() == 0) {
+            return 0;
+        }
+        switch (sub) {
+        case 9:
+            if (get_game_play_mode() == 1) {
+                return 0;
+            }
+            break;
+        case 10:
+            break;
+        case 11:
+            if (!is_warp_enabled()) {
+                return 0;
+            }
+            if (is_technique_ready()) {
+                return 0;
+            }
+            break;
+        }
+        return 1;
+    case 5:
+        if (!photon_blast_gauge.has_ready_flag() || test_actor_flags(0x20006) || get_camera_field() == 0) {
+            return 0;
+        }
+        return 1;
+    case 7:
+        return 1;
     }
-    return m_tags1;
+    return 0;
 }
 
-void gc_tag::bswap_disp_config_field() { bswap_16((u16 *)&tag2); }
-s32 LockOnPaletteOverride::is_active() { return active; }
+void TPlyDispConfigSmth::init() {
+    s32 i;
+    i = 0;
+    bank = 0;
+    do {
+        m_tags[i].init();
+        m_tags1[i].init();
+        i++;
+    } while (i < ARRAY_COUNT(m_tags));
+}
+
+void TPlyDispConfigSmth::bswap() {
+    s32 i;
+
+    bswap_32((u32 *)&bank);
+    for (i = 0; i < ARRAY_COUNT(m_tags); i++) {
+        m_tags[i].bswap_disp_config_field();
+        m_tags1[i].bswap_disp_config_field();
+    }
+}
+
+extern "C" {
+
+void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *player) {
+    s32 i;
+    gc_tag *tag;
+
+    i = 0;
+    do {
+        tag = &palette->get_current_row()[i];
+        if (!player->is_palette_slot_enabled(i)) {
+            set_action_channel_inactive(tag);
+        } else if (tag->can_use_palette_action_for_entry(player) != 0) {
+            set_action_channel_active(tag);
+        } else {
+            set_action_channel_inactive(tag);
+        }
+        i += 1;
+    } while (i < 4);
+}
+
+}
+
+int TPlyDispConfigSmth::is_bank_empty(s32 bank) {
+    s32 i;
+    ActionPaletteTag *tag;
+    if (bank == 0) {
+        tag = m_tags;
+    } else {
+        tag = m_tags1;
+    }
+    for (i = 0; i < ARRAY_COUNT(m_tags1); i++, tag++) {
+        if (get_action_palette_tag_mode(tag) != 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+s32 TPlyDispConfigSmth::find_action_slot(TObjPlayer *player, s16 type, s32 enabled, s32 row) {
+    LockOnPaletteOverride *forced;
+    s32 slot;
+    ActionPaletteTag *tag;
+
+    if (player != NULL && player->lock_on_cursor != NULL) {
+        forced = &player->lock_on_cursor->palette_override;
+        if (forced->is_active()) {
+            if (get_action_palette_tag_mode(forced) == 1) {
+                if (type == get_action_palette_tag_mode(forced)) {
+                    return 0;
+                }
+            } else if (matches_type_and_enabled(forced, type, enabled)) {
+                return 0;
+            }
+        }
+    }
+    tag = get_row(row);
+    slot = 0;
+    do {
+        if (get_action_palette_tag_mode(tag) == 1) {
+            if (type == get_action_palette_tag_mode(tag)) {
+                return slot;
+            }
+        } else if (matches_type_and_enabled(tag, type, enabled)) {
+            return slot;
+        }
+        slot++;
+        tag++;
+    } while (slot < 4);
+    return -1;
+}
+
+s32 TPlyDispConfigSmth::find_action_slot_for_target(TObjPlayer *player, s16 type, s32 enabled) {
+    return find_action_slot(player, type, enabled, get_bank());
+}

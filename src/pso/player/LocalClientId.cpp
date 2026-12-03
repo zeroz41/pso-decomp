@@ -13,16 +13,30 @@ s32 player_control_role_base;
 s32 designated_client_id;
 TObject *stored_target;
 
-void FloorTransition::init_range(s32 floor) {
-    current_floor = floor;
-    f8 = floor + 1;
-    next_floor = floor + 1;
-    current_map = 0;
-    f14 = 0;
-    next_map = 0;
-    previous_floor = -1;
-    f1C = 0;
-    state_flags = 0;
+s32 is_stored_target(TObject *target) {
+    return stored_target == target ? TRUE : FALSE;
+}
+
+void TWindowCtrl::set_close_flag() {
+    if (instance != NULL) {
+        instance->flags |= 2;
+    }
+}
+
+void TWindowCtrl::clear_flag_2() {
+    if (instance != NULL) {
+        instance->flags &= ~2;
+    }
+}
+
+s32 has_nonfinite_position(f32 *xz) {
+    int result;
+
+    result = 0;
+    if (is_float_nonfinite(xz[0]) || is_float_nonfinite(xz[1])) {
+        result = 1;
+    }
+    return (u8) result;
 }
 
 // The validators pass the two packed floats of a position subcommand (x, z).
@@ -36,29 +50,14 @@ s32 is_xz_nonfinite(f32 *xz) {
     return result;
 }
 
-s32 has_nonfinite_position(f32 *xz) {
-    int result;
-
-    result = 0;
-    if (is_float_nonfinite(xz[0]) || is_float_nonfinite(xz[1])) {
-        result = 1;
-    }
-    return (u8) result;
-}
-
-
-void TWindowCtrl::clear_flag_2() {
-    if (instance != NULL) {
-        instance->flags &= ~2;
-    }
-}
-
-void TWindowCtrl::set_close_flag() {
-    if (instance != NULL) {
-        instance->flags |= 2;
-    }
-}
-
-s32 is_stored_target(TObject *target) {
-    return stored_target == target ? TRUE : FALSE;
+void FloorTransition::init_range(s32 floor) {
+    current_floor = floor;
+    f8 = floor + 1;
+    next_floor = floor + 1;
+    current_map = 0;
+    f14 = 0;
+    next_map = 0;
+    previous_floor = -1;
+    f1C = 0;
+    state_flags = 0;
 }

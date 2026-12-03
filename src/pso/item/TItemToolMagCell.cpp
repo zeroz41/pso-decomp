@@ -4,6 +4,17 @@
 #include "pso/item/TItemToolMagCell.h"
 #include "pso/player/TObjPlayer.h"
 
+TItem *TItemToolMagCell::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemToolMagCell(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemToolMagCell::TItemToolMagCell(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+
+TItemToolMagCell::~TItemToolMagCell() {}
+
 void TItemToolMagCell::apply_use_effect() {
     TItemMag *mag;
 
@@ -11,15 +22,4 @@ void TItemToolMagCell::apply_use_effect() {
     if (mag != NULL) {
         mag->evolve_special_form(get_item_index());
     }
-}
-
-TItemToolMagCell::~TItemToolMagCell() {}
-
-TItemToolMagCell::TItemToolMagCell(TObject *parent, u8 *item) : TItemObject(parent, item) {}
-
-TItem *TItemToolMagCell::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemToolMagCell(tl_05, item);
-    }
-    return NULL;
 }

@@ -4,10 +4,40 @@
 #include "pso/system/ControllerInput.h"
 #include "ArrayCount.h"
 
-
-
 const char *TItemReverseTechCtrl_name = "TItemReverseTechCtrl";
 extern ReverseTechCode reverse_tech_codes[3];
+
+s8 uraending_code_letters[12] = {
+    'u' - 'a', 'r' - 'a', 'a' - 'a', 'e' - 'a', 'n' - 'a', 'd' - 'a',
+    'i' - 'a', 'n' - 'a', 'g' - 'a',
+};
+s8 gyakukaiten_code_letters[12] = {
+    'g' - 'a', 'y' - 'a', 'a' - 'a', 'k' - 'a', 'u' - 'a', 'k' - 'a',
+    'a' - 'a', 'i' - 'a', 't' - 'a', 'e' - 'a', 'n' - 'a',
+};
+s8 kousokukaiten_code_letters[16] = {
+    'k' - 'a', 'o' - 'a', 'u' - 'a', 's' - 'a', 'o' - 'a', 'k' - 'a',
+    'u' - 'a', 'k' - 'a', 'a' - 'a', 'i' - 'a', 't' - 'a', 'e' - 'a', 'n' - 'a',
+};
+ReverseTechCode reverse_tech_codes[3] = {
+    { uraending_code_letters, 9, activate_uraending_code },
+    { gyakukaiten_code_letters, 11, activate_reverse_rotation_code },
+    { kousokukaiten_code_letters, 13, activate_fast_rotation_code },
+};
+
+TItemReverseTechCtrl::~TItemReverseTechCtrl() {}
+
+TItemReverseTechCtrl *TItemReverseTechCtrl::create(TObject *parent) {
+    return new TItemReverseTechCtrl(parent);
+}
+
+TItemReverseTechCtrl::TItemReverseTechCtrl(TObject *parent) : TObject(parent) {
+    m_name = TItemReverseTechCtrl_name;
+    disallow_rendering();
+    key_progress[0] = 0;
+    key_progress[1] = 0;
+    key_progress[2] = 0;
+}
 
 void TItemReverseTechCtrl::run_task() {
     s32 letter;
@@ -39,36 +69,3 @@ void TItemReverseTechCtrl::run_task() {
         }
     }
 }
-
-TItemReverseTechCtrl::TItemReverseTechCtrl(TObject *parent) : TObject(parent) {
-    m_name = TItemReverseTechCtrl_name;
-    disallow_rendering();
-    key_progress[0] = 0;
-    key_progress[1] = 0;
-    key_progress[2] = 0;
-}
-
-
-s8 uraending_code_letters[12] = {
-    'u' - 'a', 'r' - 'a', 'a' - 'a', 'e' - 'a', 'n' - 'a', 'd' - 'a',
-    'i' - 'a', 'n' - 'a', 'g' - 'a',
-};
-s8 gyakukaiten_code_letters[12] = {
-    'g' - 'a', 'y' - 'a', 'a' - 'a', 'k' - 'a', 'u' - 'a', 'k' - 'a',
-    'a' - 'a', 'i' - 'a', 't' - 'a', 'e' - 'a', 'n' - 'a',
-};
-s8 kousokukaiten_code_letters[16] = {
-    'k' - 'a', 'o' - 'a', 'u' - 'a', 's' - 'a', 'o' - 'a', 'k' - 'a',
-    'u' - 'a', 'k' - 'a', 'a' - 'a', 'i' - 'a', 't' - 'a', 'e' - 'a', 'n' - 'a',
-};
-ReverseTechCode reverse_tech_codes[3] = {
-    { uraending_code_letters, 9, activate_uraending_code },
-    { gyakukaiten_code_letters, 11, activate_reverse_rotation_code },
-    { kousokukaiten_code_letters, 13, activate_fast_rotation_code },
-};
-
-TItemReverseTechCtrl *TItemReverseTechCtrl::create(TObject *parent) {
-    return new TItemReverseTechCtrl(parent);
-}
-
-TItemReverseTechCtrl::~TItemReverseTechCtrl() {}

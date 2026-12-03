@@ -6,11 +6,7 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/item/TItem.h"
 
-TItemWeaponEggBlaster::TItemWeaponEggBlaster(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    shot_callback = spawn_shoot_particle_9f;
-    shot_speed = 11.0f;
-}
-
+TItemWeaponEggBlaster::~TItemWeaponEggBlaster() {}
 
 TItem *TItemWeaponEggBlaster::create(u8 *item) {
     if (item != NULL) {
@@ -19,5 +15,7 @@ TItem *TItemWeaponEggBlaster::create(u8 *item) {
     return NULL;
 }
 
-
-TItemWeaponEggBlaster::~TItemWeaponEggBlaster() {}
+TItemWeaponEggBlaster::TItemWeaponEggBlaster(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    shot_callback = spawn_shoot_particle_9f;
+    shot_speed = 11.0f;
+}

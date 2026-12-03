@@ -40,12 +40,10 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
-
 // One-texture list that render() fills with a copy of the ring-wave frame and draws with; same shape as
 // TEffClitical's clitical_texture_list (the 8-byte list is placed in .data, its name in .bss).
 NJS_TEXNAME grants_ring_texname[1];
 NJS_TEXLIST grants_ring_texlist = { grants_ring_texname, 1 };
-
 
 // Per level tier (get_technique_level_tier): the particle emitters TTecGrantsEffect keeps alive and
 // the effects it spawns when it ends.
@@ -75,9 +73,6 @@ const GrantsEffectSet technique_effect_entry_table[6] = {
 };
 
 const char *tec_grants_class_name = "TTecGrants";
-
-// Function definitions in reverse address order (defer_codegen emits them reversed).
-#pragma defer_codegen on
 
 TTecGrants::TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *target_list, s32 level) : TTecCircle(owner, origin, level) {
     m_name = tec_grants_class_name;
@@ -180,7 +175,6 @@ TTecGrantsEffect::TTecGrantsEffect(TObjBase *src, s32 level, TObject *parent) : 
         break;
     }
 }
-
 
 TTecGrantsEffect::~TTecGrantsEffect() {
     u32 i;
@@ -309,7 +303,6 @@ void TTecGrantsFlash::render() {
     model_render_flags = saved_model_render_flags;
 }
 
-
 void TTecGrants::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GRANTS, level, NO_ENTITY_ID);
     params.copy(scaled);
@@ -322,5 +315,3 @@ void TTecGrants::init_parameters() {
         params.power = params.power * technique_scale_table[TECHNIQUE_GRANTS].power;
     }
 }
-
-#pragma defer_codegen off

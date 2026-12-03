@@ -5,11 +5,7 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWeaponClaw::draw_held_model() { draw_weapon_at_joint(49); update_trail_slot(0); update_trail_slot(1); }
-
-TItemWeaponClaw::TItemWeaponClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(1);
-}
+TItemWeaponClaw::~TItemWeaponClaw() {}
 
 TItem *TItemWeaponClaw::create(u8 *item) {
     if (item != NULL) {
@@ -18,4 +14,8 @@ TItem *TItemWeaponClaw::create(u8 *item) {
     return NULL;
 }
 
-TItemWeaponClaw::~TItemWeaponClaw() {}
+TItemWeaponClaw::TItemWeaponClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(1);
+}
+
+void TItemWeaponClaw::draw_held_model() { draw_weapon_at_joint(49); update_trail_slot(0); update_trail_slot(1); }

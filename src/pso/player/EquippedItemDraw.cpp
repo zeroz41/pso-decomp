@@ -16,8 +16,6 @@
 #include "pso/system/task/TObject.h"
 #include "ArrayCount.h"
 
-#pragma defer_codegen on
-
 EquippedItemDrawQueue *equipped_weapon_draw_queue;
 EquippedItemDrawQueue *player_item_id_list;
 

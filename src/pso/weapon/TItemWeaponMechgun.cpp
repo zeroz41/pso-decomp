@@ -9,37 +9,15 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-void TItemWeaponMechgun::transform_model_node() {
-    if ((s32) this->effectJoint == get_model_node_counter()) {
-        rotate_matrix_y(0, this->effectAngle);
-    }
+TItemWeaponMechgun::~TItemWeaponMechgun() {
+
 }
 
-void TItemWeaponMechgun::emit_marker_effects() {
-    if (launch_shot(&muzzle[0], 0, 0, 1) != 0) {
-        launch_shot(&muzzle[1], 0, 0, 0);
-    } else {
-        launch_shot(&muzzle[1], 0, 0, 1);
+TItem *TItemWeaponMechgun::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponMechgun(tl_05, item);
     }
-    advance_angle_wrap(&effectAngle, ANGLE_DEGREES(45));
-    effectFrame = 1;
-}
-
-void TItemWeaponMechgun::update_weapon() {
-    s32 effectFrame;
-    if ((s32) this->effectScaleJoint != -1) {
-        effectFrame = this->effectFrame;
-        if (0.0f < (f32) effectFrame) {
-            this->effectFrame = (s32) ((f32) effectFrame - 0.4f);
-            if ((f32) this->effectFrame < 0.0f) {
-                this->effectFrame = 0;
-            }
-        }
-    }
-}
-
-void TItemWeaponMechgun::draw_held_model() {
-    sample_dual_muzzles(&muzzle[0], &muzzle[1]);
+    return NULL;
 }
 
 TItemWeaponMechgun::TItemWeaponMechgun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
@@ -64,13 +42,35 @@ TItemWeaponMechgun::TItemWeaponMechgun(TObject *parent, u8 *item) : TItemWeapon(
     }
 }
 
-TItem *TItemWeaponMechgun::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponMechgun(tl_05, item);
-    }
-    return NULL;
+void TItemWeaponMechgun::draw_held_model() {
+    sample_dual_muzzles(&muzzle[0], &muzzle[1]);
 }
 
-TItemWeaponMechgun::~TItemWeaponMechgun() {
+void TItemWeaponMechgun::update_weapon() {
+    s32 effectFrame;
+    if ((s32) this->effectScaleJoint != -1) {
+        effectFrame = this->effectFrame;
+        if (0.0f < (f32) effectFrame) {
+            this->effectFrame = (s32) ((f32) effectFrame - 0.4f);
+            if ((f32) this->effectFrame < 0.0f) {
+                this->effectFrame = 0;
+            }
+        }
+    }
+}
 
+void TItemWeaponMechgun::emit_marker_effects() {
+    if (launch_shot(&muzzle[0], 0, 0, 1) != 0) {
+        launch_shot(&muzzle[1], 0, 0, 0);
+    } else {
+        launch_shot(&muzzle[1], 0, 0, 1);
+    }
+    advance_angle_wrap(&effectAngle, ANGLE_DEGREES(45));
+    effectFrame = 1;
+}
+
+void TItemWeaponMechgun::transform_model_node() {
+    if ((s32) this->effectJoint == get_model_node_counter()) {
+        rotate_matrix_y(0, this->effectAngle);
+    }
 }

@@ -7,11 +7,7 @@
 #include "pso/effect/TAttackTrace.h"
 #include "pso/system/task/TObject.h"
 
-
 const char *TAttackTrace::class_name = "TAttackTrace";
-
-// Functions are written last to first (deferred code generation).
-#pragma defer_codegen on
 
 TAttackTrace::TAttackTrace(TObject *parent) : TObject(parent) {
     m_name = class_name;

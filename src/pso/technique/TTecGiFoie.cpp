@@ -48,9 +48,6 @@ static const TechniqueEmitterSourceTable gifoie_emitter_bands[6] = {
 // orbit_counts: per band, how many orbits TTecGiFoie__ct spaces evenly (360 / count degrees) around the caster.
 static const u8 orbit_counts[6] = {1, 1, 1, 2, 2, 3};
 
-// defer_codegen emits these in reverse source order: the last function in the file comes first in .text.
-#pragma defer_codegen on
-
 void TTecGiFoie::render() {  }
 
 TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
@@ -128,6 +125,7 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
+
 void TTecGiFoie::run_task() {
     f32 distance;
     if (this->collidable == NULL) {
@@ -336,4 +334,3 @@ void TTecGiFoie::calc_params() {
     }
 }
 
-#pragma defer_codegen off

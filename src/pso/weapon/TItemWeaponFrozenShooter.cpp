@@ -12,23 +12,39 @@
 #include "pso/object/base/HitEligibility.h"
 #include "AngleUnits.h"
 
-void frozen_shooter_freeze_hit(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
-    TObjChara *target;
-    if (hit != NULL && obj_is_hit_receivable(hit->target)) {
-        target = (TObjChara *)hit->target;
-        target->apply_movement_ailment(&target->bodies[hit->body]);
-        target->sync_enemy_state(0);
-    }
+// This object's copy of the freeze curse timer's constructor (on_equipped
+// calls it first).
+TItemTimerEventFreezeCurse::TItemTimerEventFreezeCurse(TItemHeapObject *parent, u16 client, s32 period, f32 rate)
+    : TItemTimerEvent(parent, client, period) {
+    chance = rate;
 }
 
-void TItemWeaponFrozenShooter::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    if (skip_freeze == 0) {
-        desc->hit_effect = frozen_shooter_freeze_hit;
+TItem *TItemWeaponFrozenShooter::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponFrozenShooter(tl_05, item);
     }
-    desc->hits = hits;
-    desc->spin[0] = ANGLE_DEGREES(90);
-    desc->scale = 2.0f;
-    desc->particle = particle;
+    return NULL;
+}
+
+TItemWeaponFrozenShooter::TItemWeaponFrozenShooter(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x22);
+    if (get_item_index() == 1) {
+        hits = 10;
+        particle = 501;
+    } else {
+        hits = 1;
+        particle = 149;
+    }
+    skip_freeze = 0;
+}
+
+TItemWeaponFrozenShooter::~TItemWeaponFrozenShooter() {}
+
+// Starts the freeze curse timer on the equip effect objects.
+void TItemWeaponFrozenShooter::on_equipped() {
+    if (effect_objects != NULL) {
+        new TItemTimerEventFreezeCurse(effect_objects, get_owner_client(), 3600, 0.25f);
+    }
 }
 
 void TItemWeaponFrozenShooter::emit_marker_effects() {
@@ -47,38 +63,23 @@ void TItemWeaponFrozenShooter::emit_marker_effects() {
     }
 }
 
-// Starts the freeze curse timer on the equip effect objects.
-void TItemWeaponFrozenShooter::on_equipped() {
-    if (effect_objects != NULL) {
-        new TItemTimerEventFreezeCurse(effect_objects, get_owner_client(), 3600, 0.25f);
+void frozen_shooter_freeze_hit(s32 item_id, ActorBodyHit *hit, Vec *velocity);
+
+void TItemWeaponFrozenShooter::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+    if (skip_freeze == 0) {
+        desc->hit_effect = frozen_shooter_freeze_hit;
     }
+    desc->hits = hits;
+    desc->spin[0] = ANGLE_DEGREES(90);
+    desc->scale = 2.0f;
+    desc->particle = particle;
 }
 
-TItemWeaponFrozenShooter::~TItemWeaponFrozenShooter() {}
-
-
-TItemWeaponFrozenShooter::TItemWeaponFrozenShooter(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
-    if (get_item_index() == 1) {
-        hits = 10;
-        particle = 501;
-    } else {
-        hits = 1;
-        particle = 149;
+void frozen_shooter_freeze_hit(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
+    TObjChara *target;
+    if (hit != NULL && obj_is_hit_receivable(hit->target)) {
+        target = (TObjChara *)hit->target;
+        target->apply_movement_ailment(&target->bodies[hit->body]);
+        target->sync_enemy_state(0);
     }
-    skip_freeze = 0;
-}
-
-TItem *TItemWeaponFrozenShooter::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponFrozenShooter(tl_05, item);
-    }
-    return NULL;
-}
-
-// This object's copy of the freeze curse timer's constructor (on_equipped
-// calls it first).
-TItemTimerEventFreezeCurse::TItemTimerEventFreezeCurse(TItemHeapObject *parent, u16 client, s32 period, f32 rate)
-    : TItemTimerEvent(parent, client, period) {
-    chance = rate;
 }

@@ -16,34 +16,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
-
 const char *TTecZonde_class_name = "TTecZonde"; // TTecZonde__name
-
-void TTecZonde::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_ZONDE, level, NO_ENTITY_ID);
-    params.copy(scaled);
-    if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_ZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_ZONDE].per_level * level);
-        return;
-    }
-    params.power = params.power + (f32)(params.power_per_level * level);
-    if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_ZONDE].power;
-    }
-
-}
-
-void TTecZonde::create(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level) {
-    new TTecZonde(source, origin, targets, level);
-}
-void TTecZonde::apply_to_target(TObjChara *target) {
-    DirectAttackPayload hit;
-    hit.kind = 3;
-    hit.power = this->params.power;
-    if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(0, 0x80)) {
-        target->receive_direct_attack(source, hit, 0, TECHNIQUE_ZONDE, -1);
-    }
-}
 
 #include "pso/technique/TTecLuker.h"
 #include <ginja/MatrixStack.h>
@@ -55,11 +28,14 @@ void TTecZonde::apply_to_target(TObjChara *target) {
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 
-
-TTecZonde::~TTecZonde() {
+TTecZonde::TTecZonde(TObjBase *source, Vec *origin, TargetCursorList *target_list, s32 level) : TTecShot(source, origin, 0, level) {
+    m_name = TTecZonde_class_name;
+    init_parameters();
+    copy_technique_target_list(&targets, target_list);
+    if (this->source != NULL) {
+        sourceId = this->source->get_entity_id();
+    }
 }
-
-void TTecZonde::render() {  }
 
 void TTecZonde::run_task() {
     ZondeBolt segs[14];
@@ -177,11 +153,34 @@ void TTecZonde::run_task() {
     queue_destruction();
 }
 
-TTecZonde::TTecZonde(TObjBase *source, Vec *origin, TargetCursorList *target_list, s32 level) : TTecShot(source, origin, 0, level) {
-    m_name = TTecZonde_class_name;
-    init_parameters();
-    copy_technique_target_list(&targets, target_list);
-    if (this->source != NULL) {
-        sourceId = this->source->get_entity_id();
+void TTecZonde::render() {  }
+
+TTecZonde::~TTecZonde() {
+}
+
+void TTecZonde::apply_to_target(TObjChara *target) {
+    DirectAttackPayload hit;
+    hit.kind = 3;
+    hit.power = this->params.power;
+    if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(0, 0x80)) {
+        target->receive_direct_attack(source, hit, 0, TECHNIQUE_ZONDE, -1);
     }
+}
+
+void TTecZonde::create(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level) {
+    new TTecZonde(source, origin, targets, level);
+}
+
+void TTecZonde::init_parameters() {
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_ZONDE, level, NO_ENTITY_ID);
+    params.copy(scaled);
+    if (level >= 15 && !is_technique_ready()) {
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_ZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_ZONDE].per_level * level);
+        return;
+    }
+    params.power = params.power + (f32)(params.power_per_level * level);
+    if (is_technique_ready()) {
+        params.power = params.power * technique_scale_table[TECHNIQUE_ZONDE].power;
+    }
+
 }

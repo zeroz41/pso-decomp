@@ -31,10 +31,6 @@
 #include "AngleUnits.h"
 #include "fused.h"
 
-// The original emits code in reverse definition order.
-#pragma defer_codegen on
-
-
 StripBufferPair *golla_photon_blast_buffer_pair;
 
 const char *TPhotonGolla::class_name = "TPhotonGolla";
@@ -267,6 +263,7 @@ void TPhotonGolla::collect_hit_targets() {
     hit_target = target;
 }
 
+#pragma push
 #pragma fp_contract on
 void TPhotonGolla::spawn_concentrate() {
     Vec target_pos;
@@ -312,7 +309,7 @@ void TPhotonGolla::spawn_concentrate() {
     params.angle = angle;
     beam = new TPhotonConcentrate(&params, this, owner_id);
 }
-#pragma fp_contract reset
+#pragma pop
 
 void TPhotonGolla::reset_material_color(u8 count) {
     material_color.a = 0.0f;

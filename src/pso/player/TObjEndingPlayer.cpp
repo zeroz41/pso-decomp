@@ -29,67 +29,59 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 
-
-
-// Poses the player for ending picture `picture`: equips the picture's item and starts its animation.
-void TObjEndingPlayer::set_animation_from_data(s32 picture) {
-    const PlayerAnimTableEntry *entry = get_anim_table_entry(picture);
-    trade_item_by_group_kind(entry->group, entry->kind);
-    set_animation_default(picture);
-}
-
-// Equips `item` from the ending record when its flag 8 is set, under a new item id.
-void TObjEndingPlayer::assign_lobby_slot_if_flagged(TPlyInventoryItem *item) {
-    if (item->m_flags & 8) {
-        item->m_data.id = advance_item_id_counter((u16)local_client_id);
-        equip_saved_item_if_slot_empty(this, item);
-    }
-}
-
-// Creates the item `item_data` describes and equips it, deleting the item in its slot first.
-void TObjPlayer::process_trade_target(TItemData *item_data) {
-    TItem *item;
-
-    item_data->id = advance_item_id_counter(get_entity_id());
-    item = create_item(item_data);
-    if (item != NULL) {
-        s32 slot = item->get_attach_slot();
-        TItem *slot_item = get_slot_value(equipped_items.items, slot);
-        if (slot_item != NULL) {
-            send_6x29_delete_item(this, slot_item->get_item_id(), 1);
-            set_equip_slot_entry(equipped_items.items, slot, 0);
-        }
-        if (pickup_item(item) != NULL) {
-            set_flag_20000();
-            equip_item_to_slot(item, 0);
-            clear_flag_20000();
-        }
-    }
-}
-
-// Creates and equips a new item of the given group and kind.
-void TObjPlayer::trade_item_by_group_kind(s16 group, s16 kind) {
-    TItemData item_data;
-    item_data.init();
-    item_data.data1.data_u8[1] = group;
-    item_data.data1.data_u8[0] = 0;
-    item_data.data1.data_u8[2] = kind;
-    process_trade_target(&item_data);
-}
-
 BmlMotionEntry **player_ending_motion_object;
-Vec *TObjEndingPlayer::set_position_from(const Vec *pos) { return TObjBase::set_position_from(pos); }
-void TObjEndingPlayer::set_animation_default(s16 index) { set_animation(index); }
 
-TObjEndingPlayer *TObjEndingPlayer::create(TPlyCharData *data) {
-    EndingPlayerRecord record;
-    copy_player_visual_record(&record.visual, &data->m_disp_part2);
-    record.stats = data->m_stats;
-    copy_equipped_weapon_and_mag(data->m_inventory.m_num_items,
-                data->m_inventory.get_items(),
-                record.equipment.items);
-    return new TObjEndingPlayer(tl_03, &record);
+#include "pso/boss/darkfalz/TBoss4DarkFalz.h"
+#include "pso/player/TPlyInventory.h"
+
+EquippedWeaponAndMag::EquippedWeaponAndMag() {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        items[i].init();
+    }
 }
+
+EndingPlayerRecord::EndingPlayerRecord() {}
+
+EndingMotionStart::EndingMotionStart() {
+    pad_0 = 1;
+    frame = 0.0f;
+}
+
+TObjEndingPlayer::~TObjEndingPlayer() {}
+
+TObjEndingPlayer::TObjEndingPlayer(TObject *parent, EndingPlayerRecord *src) : TObjPlayer(parent, src) {
+    set_floor_index(1);
+    set_floor_index(1);
+    VecCopy(&position, src->pose.get_pos());
+    rotation.y = src->pose.get_heading();
+    select_class_action_provider();
+    joint_matrices = shared_model_buffer[this->get_entity_id()];
+    init_motion((TObjMotionAction *)get_table_entry_by_clamped_index(), *player_ending_motion_object, 1);
+    frame = src->motion.frame;
+    pause_motion();
+    push_matrix();
+    translate_matrix_vec3(0, (u8 *)&position);
+    rotate_matrix_y(0, rotation.y);
+    calc_joint_matrices(current_motion, 0.0f, joint_matrices);
+    pop_matrix();
+    assign_lobby_slot_if_flagged(&src->equipment.items[0]);
+    assign_lobby_slot_if_flagged(&src->equipment.items[1]);
+}
+
+void create_player_ending_motion() {
+    TObjPlayer::alloc_shared_buffers();
+    player_ending_motion_object = static_cast<BmlMotionEntry **>(create_named_object("PlyEndingMotionData.rel"));
+}
+
+void free_player_ending_motion() {
+    TLobby::free_nodes_with_id(player_ending_motion_object);
+    player_ending_motion_object = NULL;
+    TObjPlayer::free_shared_data();
+}
+
+void TObjEndingPlayer::run_task() {}
 
 void TObjEndingPlayer::render() {
     if (!test_actor_flags(0x02000000) && ((s32)model_load_flags == 0)) {
@@ -117,55 +109,60 @@ void TObjEndingPlayer::render() {
     pop_matrix();
 }
 
-void TObjEndingPlayer::run_task() {}
+TObjEndingPlayer *TObjEndingPlayer::create(TPlyCharData *data) {
+    EndingPlayerRecord record;
+    copy_player_visual_record(&record.visual, &data->m_disp_part2);
+    record.stats = data->m_stats;
+    copy_equipped_weapon_and_mag(data->m_inventory.m_num_items,
+                data->m_inventory.get_items(),
+                record.equipment.items);
+    return new TObjEndingPlayer(tl_03, &record);
+}
+void TObjEndingPlayer::set_animation_default(s16 index) { set_animation(index); }
+Vec *TObjEndingPlayer::set_position_from(const Vec *pos) { return TObjBase::set_position_from(pos); }
 
-void free_player_ending_motion() {
-    TLobby::free_nodes_with_id(player_ending_motion_object);
-    player_ending_motion_object = NULL;
-    TObjPlayer::free_shared_data();
+// Creates and equips a new item of the given group and kind.
+void TObjPlayer::trade_item_by_group_kind(s16 group, s16 kind) {
+    TItemData item_data;
+    item_data.init();
+    item_data.data1.data_u8[1] = group;
+    item_data.data1.data_u8[0] = 0;
+    item_data.data1.data_u8[2] = kind;
+    process_trade_target(&item_data);
 }
 
-#include "pso/boss/darkfalz/TBoss4DarkFalz.h"
-#include "pso/player/TPlyInventory.h"
+// Creates the item `item_data` describes and equips it, deleting the item in its slot first.
+void TObjPlayer::process_trade_target(TItemData *item_data) {
+    TItem *item;
 
-
-void create_player_ending_motion() {
-    TObjPlayer::alloc_shared_buffers();
-    player_ending_motion_object = static_cast<BmlMotionEntry **>(create_named_object("PlyEndingMotionData.rel"));
-}
-
-TObjEndingPlayer::TObjEndingPlayer(TObject *parent, EndingPlayerRecord *src) : TObjPlayer(parent, src) {
-    set_floor_index(1);
-    set_floor_index(1);
-    VecCopy(&position, src->pose.get_pos());
-    rotation.y = src->pose.get_heading();
-    select_class_action_provider();
-    joint_matrices = shared_model_buffer[this->get_entity_id()];
-    init_motion((TObjMotionAction *)get_table_entry_by_clamped_index(), *player_ending_motion_object, 1);
-    frame = src->motion.frame;
-    pause_motion();
-    push_matrix();
-    translate_matrix_vec3(0, (u8 *)&position);
-    rotate_matrix_y(0, rotation.y);
-    calc_joint_matrices(current_motion, 0.0f, joint_matrices);
-    pop_matrix();
-    assign_lobby_slot_if_flagged(&src->equipment.items[0]);
-    assign_lobby_slot_if_flagged(&src->equipment.items[1]);
-}
-
-TObjEndingPlayer::~TObjEndingPlayer() {}
-
-EndingMotionStart::EndingMotionStart() {
-    pad_0 = 1;
-    frame = 0.0f;
-}
-
-EndingPlayerRecord::EndingPlayerRecord() {}
-
-EquippedWeaponAndMag::EquippedWeaponAndMag() {
-    s32 i;
-
-    for (i = 0; i < 2; i++) {
-        items[i].init();
+    item_data->id = advance_item_id_counter(get_entity_id());
+    item = create_item(item_data);
+    if (item != NULL) {
+        s32 slot = item->get_attach_slot();
+        TItem *slot_item = get_slot_value(equipped_items.items, slot);
+        if (slot_item != NULL) {
+            send_6x29_delete_item(this, slot_item->get_item_id(), 1);
+            set_equip_slot_entry(equipped_items.items, slot, 0);
+        }
+        if (pickup_item(item) != NULL) {
+            set_flag_20000();
+            equip_item_to_slot(item, 0);
+            clear_flag_20000();
+        }
     }
+}
+
+// Equips `item` from the ending record when its flag 8 is set, under a new item id.
+void TObjEndingPlayer::assign_lobby_slot_if_flagged(TPlyInventoryItem *item) {
+    if (item->m_flags & 8) {
+        item->m_data.id = advance_item_id_counter((u16)local_client_id);
+        equip_saved_item_if_slot_empty(this, item);
+    }
+}
+
+// Poses the player for ending picture `picture`: equips the picture's item and starts its animation.
+void TObjEndingPlayer::set_animation_from_data(s32 picture) {
+    const PlayerAnimTableEntry *entry = get_anim_table_entry(picture);
+    trade_item_by_group_kind(entry->group, entry->kind);
+    set_animation_default(picture);
 }

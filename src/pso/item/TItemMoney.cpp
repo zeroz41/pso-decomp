@@ -6,13 +6,17 @@
 
 const char *TItemMoney::name = "TItemMoney";
 
-void TItemMoney::write_item_data(TItemData *data) { data->data2.data_u32 = amount; }
-
-TItemMoney::~TItemMoney() {}
+TItem *TItemMoney::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemMoney(tl_05, reinterpret_cast<TItemData *>(item));
+    }
+    return NULL;
+}
 
 // Built without copy propagation: the clamp keeps its limit in a register.
 #pragma push
 #pragma opt_propagation off
+
 TItemMoney::TItemMoney(TObject *parent, TItemData *data) : TItem(parent, (u8 *)data) {
     s32 max = MESETA_MAX;
     m_name = TItemMoney::name;
@@ -23,9 +27,6 @@ TItemMoney::TItemMoney(TObject *parent, TItemData *data) : TItem(parent, (u8 *)d
 }
 #pragma pop
 
-TItem *TItemMoney::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemMoney(tl_05, reinterpret_cast<TItemData *>(item));
-    }
-    return NULL;
-}
+TItemMoney::~TItemMoney() {}
+
+void TItemMoney::write_item_data(TItemData *data) { data->data2.data_u32 = amount; }

@@ -7,28 +7,15 @@
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixOps.h>
 
-void TItemWeaponDagger::transform_model_node() {
-    if (get_item_index() == 5) {
-        s32 n = get_model_node_counter();
-        switch (n) {
-        case 3:
-        case 4:
-            scale_matrix(0, 1.0f, blade_scale, blade_scale);
-            break;
-        }
-    }
-}
+void TItemWeapon::set_color_node(s16 node) { color_node = node; }
 
-void TItemWeaponDagger::update_idle() {
-    if (get_item_index() == 5) {
-        ::approach_value(&blade_scale, 0.2f, 0.0f);
-    }
-}
+TItemWeaponDagger::~TItemWeaponDagger() {}
 
-void TItemWeaponDagger::update_attack() {
-    if (get_item_index() == 5) {
-        ::approach_value(&blade_scale, 0.5f, 1.0f);
+TItem *TItemWeaponDagger::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponDagger(tl_05, item);
     }
+    return NULL;
 }
 
 TItemWeaponDagger::TItemWeaponDagger(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
@@ -41,13 +28,26 @@ TItemWeaponDagger::TItemWeaponDagger(TObject *parent, u8 *item) : TItemWeapon(pa
     }
 }
 
-TItem *TItemWeaponDagger::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponDagger(tl_05, item);
+void TItemWeaponDagger::update_attack() {
+    if (get_item_index() == 5) {
+        ::approach_value(&blade_scale, 0.5f, 1.0f);
     }
-    return NULL;
 }
 
-TItemWeaponDagger::~TItemWeaponDagger() {}
+void TItemWeaponDagger::update_idle() {
+    if (get_item_index() == 5) {
+        ::approach_value(&blade_scale, 0.2f, 0.0f);
+    }
+}
 
-void TItemWeapon::set_color_node(s16 node) { color_node = node; }
+void TItemWeaponDagger::transform_model_node() {
+    if (get_item_index() == 5) {
+        s32 n = get_model_node_counter();
+        switch (n) {
+        case 3:
+        case 4:
+            scale_matrix(0, 1.0f, blade_scale, blade_scale);
+            break;
+        }
+    }
+}

@@ -7,6 +7,21 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
+TItemWeaponStingTip::~TItemWeaponStingTip() {}
+
+TItem *TItemWeaponStingTip::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponStingTip(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponStingTip::TItemWeaponStingTip(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    rotation_z = 0;
+}
+
+void TItemWeaponStingTip::update_weapon() { advance_angle_wrap(&rotation_z, ANGLE_DEGREES(18)); }
+
 void TItemWeaponStingTip::transform_model_node() {
     switch (get_model_node_counter()) {
     case 1:
@@ -22,19 +37,3 @@ void TItemWeaponStingTip::transform_model_node() {
         return;
     }
 }
-
-void TItemWeaponStingTip::update_weapon() { advance_angle_wrap(&rotation_z, ANGLE_DEGREES(18)); }
-
-TItemWeaponStingTip::TItemWeaponStingTip(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    rotation_z = 0;
-}
-
-
-TItem *TItemWeaponStingTip::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponStingTip(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemWeaponStingTip::~TItemWeaponStingTip() {}

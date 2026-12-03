@@ -9,22 +9,24 @@
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
+TItem *create_photon_field_weapon(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponTsumikiri(tl_05, item);
+    }
+    return NULL;
+}
 
-#pragma push
-#pragma inline_depth(1)
-#pragma auto_inline off
-#pragma dont_inline off
-void TItemWeaponTsumikiri::activate_effect(s32 item) {
-    if (owner != NULL && is_current_area_item_enabled()) {
-        s32 owner_floor = owner->get_floor();
-        s32 floor = get_current_floor();
-        if (floor == owner_floor && get_mode() == 2) {
-            spawn_pg_effect(&owner->body_center, item, effect_radius);
-        }
+TItemWeaponTsumikiri::TItemWeaponTsumikiri(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x22);
+    if (get_item_group() == 61) {
+        effect_radius = 70.0f;
+        set_weapon_flags(0x100000);
+    } else {
+        effect_radius = 100.0f;
     }
 }
 
-#pragma pop
+TItemWeaponTsumikiri::~TItemWeaponTsumikiri() {}
 
 void TItemWeaponTsumikiri::emit_marker_effects() {
     s32 charge;
@@ -40,21 +42,19 @@ void TItemWeaponTsumikiri::emit_marker_effects() {
     update_active_game_effect();
 }
 
-TItemWeaponTsumikiri::~TItemWeaponTsumikiri() {}
+#pragma push
+#pragma inline_depth(1)
+#pragma auto_inline off
+#pragma dont_inline off
 
-TItemWeaponTsumikiri::TItemWeaponTsumikiri(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
-    if (get_item_group() == 61) {
-        effect_radius = 70.0f;
-        set_weapon_flags(0x100000);
-    } else {
-        effect_radius = 100.0f;
+void TItemWeaponTsumikiri::activate_effect(s32 item) {
+    if (owner != NULL && is_current_area_item_enabled()) {
+        s32 owner_floor = owner->get_floor();
+        s32 floor = get_current_floor();
+        if (floor == owner_floor && get_mode() == 2) {
+            spawn_pg_effect(&owner->body_center, item, effect_radius);
+        }
     }
 }
 
-TItem *create_photon_field_weapon(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponTsumikiri(tl_05, item);
-    }
-    return NULL;
-}
+#pragma pop

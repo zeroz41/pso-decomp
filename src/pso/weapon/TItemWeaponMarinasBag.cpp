@@ -6,14 +6,16 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWeaponMarinasBag::emit_marker_effects() {
-    Vec pos;
-
-    if (is_mode_two_and_ready()) {
-        get_joint_position(2, &pos);
-        spawn_particle_effect(&pos, 446);
+TItem *TItemWeaponMarinasBag::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponMarinasBag(tl_05, item);
     }
+    return NULL;
 }
+
+TItemWeaponMarinasBag::TItemWeaponMarinasBag(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+
+TItemWeaponMarinasBag::~TItemWeaponMarinasBag() {}
 
 // Starts a 90-frame timer event on the effect objects (named
 // marina_bag_start_regen before; vtable slot 57).
@@ -23,13 +25,11 @@ void TItemWeaponMarinasBag::on_equipped() {
     }
 }
 
-TItemWeaponMarinasBag::~TItemWeaponMarinasBag() {}
+void TItemWeaponMarinasBag::emit_marker_effects() {
+    Vec pos;
 
-TItemWeaponMarinasBag::TItemWeaponMarinasBag(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
-
-TItem *TItemWeaponMarinasBag::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponMarinasBag(tl_05, item);
+    if (is_mode_two_and_ready()) {
+        get_joint_position(2, &pos);
+        spawn_particle_effect(&pos, 446);
     }
-    return NULL;
 }

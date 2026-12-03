@@ -6,15 +6,16 @@
 #include "pso/item/TItem.h"
 #include "pso/ui/TLevelSelect.h"
 
-s16 TItemToolFluid::get_max_tp() { return this->owner->get_tpmax(); }
-
-s16 TItemToolFluid::calc_large_tp() {
-    return (game_difficulty_selection * 50) + get_pmt_amount();
+TItem *TItemToolFluid::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemToolFluid(tl_05, item);
+    }
+    return NULL;
 }
 
-s16 TItemToolFluid::calc_small_tp() {
-    return (game_difficulty_selection * 25) + get_pmt_amount();
-}
+TItemToolFluid::TItemToolFluid(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+
+TItemToolFluid::~TItemToolFluid() {}
 
 void TItemToolFluid::apply_use_effect() {
     s16 stat_value;
@@ -34,13 +35,12 @@ void TItemToolFluid::apply_use_effect() {
     add_actor_tp(this->owner, stat_value);
 }
 
-TItemToolFluid::~TItemToolFluid() {}
-
-TItemToolFluid::TItemToolFluid(TObject *parent, u8 *item) : TItemObject(parent, item) {}
-
-TItem *TItemToolFluid::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemToolFluid(tl_05, item);
-    }
-    return NULL;
+s16 TItemToolFluid::calc_small_tp() {
+    return (game_difficulty_selection * 25) + get_pmt_amount();
 }
+
+s16 TItemToolFluid::calc_large_tp() {
+    return (game_difficulty_selection * 50) + get_pmt_amount();
+}
+
+s16 TItemToolFluid::get_max_tp() { return this->owner->get_tpmax(); }

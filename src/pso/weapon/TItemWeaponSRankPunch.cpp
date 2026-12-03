@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/weapon/shoot/TItemShootModel.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/effect/particle/ParticleFactory.h"

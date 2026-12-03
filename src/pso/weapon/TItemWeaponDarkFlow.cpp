@@ -9,9 +9,26 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-void TItemWeaponDarkFlow::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    desc->range = 160.0f;
-    desc->particle = 474;
+TItem *TItemWeaponDarkFlow::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponDarkFlow(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponDarkFlow::TItemWeaponDarkFlow(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x22);
+}
+
+TItemWeaponDarkFlow::~TItemWeaponDarkFlow() {}
+
+void TItemWeaponDarkFlow::update_weapon() {
+    NJS_OBJECT *model;
+
+    model = item_model;
+    if (model != NULL) {
+        scroll_item_model_uvs(model->child->sibling, 16, 0, 0);
+    }
 }
 
 void TItemWeaponDarkFlow::emit_marker_effects() {
@@ -31,24 +48,7 @@ void TItemWeaponDarkFlow::emit_marker_effects() {
     ((TItemWeapon *)this)->update_active_game_effect();
 }
 
-void TItemWeaponDarkFlow::update_weapon() {
-    NJS_OBJECT *model;
-
-    model = item_model;
-    if (model != NULL) {
-        scroll_item_model_uvs(model->child->sibling, 16, 0, 0);
-    }
-}
-
-TItemWeaponDarkFlow::~TItemWeaponDarkFlow() {}
-
-TItemWeaponDarkFlow::TItemWeaponDarkFlow(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
-}
-
-TItem *TItemWeaponDarkFlow::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponDarkFlow(tl_05, item);
-    }
-    return NULL;
+void TItemWeaponDarkFlow::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+    desc->range = 160.0f;
+    desc->particle = 474;
 }

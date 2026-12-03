@@ -10,6 +10,36 @@
 
 const char *TItemEffHeaven::class_name = "TItemEffHeaven";
 
+void spawn_heaven_effect(TObject *parent, TObjPlayer *attacker, u16 target_id, s32 body_index) {
+    if (parent != NULL && target_id != NO_ENTITY_ID && attacker != NULL) {
+        new TItemEffHeaven(parent, attacker, target_id, body_index);
+    }
+}
+
+TItemEffHeaven::TItemEffHeaven(TObject *parent, TObjPlayer *attacker, u16 target_id, s32 body_index)
+    : TObject(parent) {
+    s32 i;
+    m_name = class_name;
+    this->target_id = target_id;
+    target = NULL;
+    this->attacker = attacker;
+    this->body_index = body_index;
+    position.z = 0.0f;
+    position.y = 0.0f;
+    position.x = 0.0f;
+    frame = 0;
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
+        emitters[i] = NULL;
+    }
+    disallow_rendering();
+}
+
+TItemEffHeaven::~TItemEffHeaven() {
+    for (int i = 0; i != ARRAY_COUNT(emitters); i++) {
+        TParticleCtrl::release(emitters[i]);
+    }
+}
+
 void TItemEffHeaven::run_task() {
     s32 i;
     s32 j;
@@ -60,34 +90,4 @@ void TItemEffHeaven::run_task() {
     }
     target = NULL;
     frame++;
-}
-
-TItemEffHeaven::~TItemEffHeaven() {
-    for (int i = 0; i != ARRAY_COUNT(emitters); i++) {
-        TParticleCtrl::release(emitters[i]);
-    }
-}
-
-TItemEffHeaven::TItemEffHeaven(TObject *parent, TObjPlayer *attacker, u16 target_id, s32 body_index)
-    : TObject(parent) {
-    s32 i;
-    m_name = class_name;
-    this->target_id = target_id;
-    target = NULL;
-    this->attacker = attacker;
-    this->body_index = body_index;
-    position.z = 0.0f;
-    position.y = 0.0f;
-    position.x = 0.0f;
-    frame = 0;
-    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
-        emitters[i] = NULL;
-    }
-    disallow_rendering();
-}
-
-void spawn_heaven_effect(TObject *parent, TObjPlayer *attacker, u16 target_id, s32 body_index) {
-    if (parent != NULL && target_id != NO_ENTITY_ID && attacker != NULL) {
-        new TItemEffHeaven(parent, attacker, target_id, body_index);
-    }
 }

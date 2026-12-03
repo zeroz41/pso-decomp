@@ -5,6 +5,17 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
+TItem *TItemWeaponRabbitWand::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponRabbitWand(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponRabbitWand::TItemWeaponRabbitWand(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+
+TItemWeaponRabbitWand::~TItemWeaponRabbitWand() {}
+
 void TItemWeaponRabbitWand::transform_model_node() {
     s32 player_list;
 
@@ -13,15 +24,4 @@ void TItemWeaponRabbitWand::transform_model_node() {
     if (player_list == 9) {
         TItem::begin_effect_render();
     }
-}
-
-TItemWeaponRabbitWand::~TItemWeaponRabbitWand() {}
-
-TItemWeaponRabbitWand::TItemWeaponRabbitWand(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
-
-TItem *TItemWeaponRabbitWand::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponRabbitWand(tl_05, item);
-    }
-    return NULL;
 }

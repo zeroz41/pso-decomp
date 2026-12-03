@@ -5,6 +5,21 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/weapon/TItemWeaponPlantainHugeFan.h"
 
+TItem *TItemWeaponPlantainFan::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponPlantainFan(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponPlantainFan::TItemWeaponPlantainFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x22);
+    shot_callback = create_item_shoot_model;
+    shot_speed = 10.0f;
+}
+
+TItemWeaponPlantainFan::~TItemWeaponPlantainFan() {}
+
 void TItemWeaponPlantainFan::emit_marker_effects() {
     Vec pos;
 
@@ -14,19 +29,4 @@ void TItemWeaponPlantainFan::emit_marker_effects() {
         return;
     }
     ((TItemWeapon *)this)->update_active_game_effect();
-}
-
-TItemWeaponPlantainFan::~TItemWeaponPlantainFan() {}
-
-TItemWeaponPlantainFan::TItemWeaponPlantainFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
-    shot_callback = create_item_shoot_model;
-    shot_speed = 10.0f;
-}
-
-TItem *TItemWeaponPlantainFan::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponPlantainFan(tl_05, item);
-    }
-    return NULL;
 }

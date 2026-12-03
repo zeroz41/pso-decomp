@@ -13,47 +13,24 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "AngleUnits.h"
 
-void TItemWeaponSRankCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    NJS_ARGB color;
-    desc->scale = 5.0f;
-    desc->spin[2] = ANGLE_DEGREES(270);
-    desc->flags |= 0x282;
-    // CodeWarrior: the original passes get_weapon_color's temporary straight to copy_argb.
-#ifdef __MWERKS__
-    get_weapon_color__11TItemWeaponFv(&color, this);
-#else
-    color = get_weapon_color();
-#endif
-    copy_argb(&desc->color, &color);
-    desc->hit_effect = create_network_object;
-    desc->wall_effect = start_wall_card;
+TItemWeaponSRankCard::~TItemWeaponSRankCard() {}
+
+TItem *TItemWeaponSRankCard::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSRankCard(tl_05, item);
+    }
+    return NULL;
 }
 
-void TItemWeaponSRankCard::update_weapon() {
-    if (get_attack_stage() == 2) {
-        fan_flags |= 1;
-        return;
-    }
-    fan_flags &= ~1;
+TItemWeaponSRankCard::TItemWeaponSRankCard(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+    set_weapon_flags(3);
+    fan_flags = 0;
 }
 
-void TItemWeaponSRankCard::create_cane_if_ready(Vec *pos) {
-    if (get_attack_stage() == 0) {
-        TItemEffCane::create(tl_05, this, -1, 445);
+void TItemWeaponSRankCard::draw_held_model() {
+    if (test_weapon_flags(0x01000000U) == 0U) {
+        draw_weapon_model();
     }
-}
-
-void TItemWeaponSRankCard::emit_marker_effects() {
-    Vec pos;
-    owner->get_anim_node_position(48, &pos);
-    if (owner->attack_state.get_validated_attack_stage() == 2) {
-        fire_shot_at_target(&pos, item_model, 0);
-        fire_shot_at_target(&pos, item_model, ANGLE_DEGREES(30));
-        fire_shot_at_target(&pos, item_model, -ANGLE_DEGREES(30));
-    } else {
-        fire_shot_at_target(&pos, item_model, 0);
-    }
-    create_cane_if_ready(&pos);
 }
 
 void TItemWeaponSRankCard::transform_model_node() {
@@ -74,22 +51,45 @@ void TItemWeaponSRankCard::transform_model_node() {
     }
 }
 
-void TItemWeaponSRankCard::draw_held_model() {
-    if (test_weapon_flags(0x01000000U) == 0U) {
-        draw_weapon_model();
+void TItemWeaponSRankCard::emit_marker_effects() {
+    Vec pos;
+    owner->get_anim_node_position(48, &pos);
+    if (owner->attack_state.get_validated_attack_stage() == 2) {
+        fire_shot_at_target(&pos, item_model, 0);
+        fire_shot_at_target(&pos, item_model, ANGLE_DEGREES(30));
+        fire_shot_at_target(&pos, item_model, -ANGLE_DEGREES(30));
+    } else {
+        fire_shot_at_target(&pos, item_model, 0);
+    }
+    create_cane_if_ready(&pos);
+}
+
+void TItemWeaponSRankCard::create_cane_if_ready(Vec *pos) {
+    if (get_attack_stage() == 0) {
+        TItemEffCane::create(tl_05, this, -1, 445);
     }
 }
 
-TItemWeaponSRankCard::TItemWeaponSRankCard(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(3);
-    fan_flags = 0;
-}
-
-TItem *TItemWeaponSRankCard::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSRankCard(tl_05, item);
+void TItemWeaponSRankCard::update_weapon() {
+    if (get_attack_stage() == 2) {
+        fan_flags |= 1;
+        return;
     }
-    return NULL;
+    fan_flags &= ~1;
 }
 
-TItemWeaponSRankCard::~TItemWeaponSRankCard() {}
+void TItemWeaponSRankCard::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+    NJS_ARGB color;
+    desc->scale = 5.0f;
+    desc->spin[2] = ANGLE_DEGREES(270);
+    desc->flags |= 0x282;
+    // CodeWarrior: the original passes get_weapon_color's temporary straight to copy_argb.
+#ifdef __MWERKS__
+    get_weapon_color__11TItemWeaponFv(&color, this);
+#else
+    color = get_weapon_color();
+#endif
+    copy_argb(&desc->color, &color);
+    desc->hit_effect = create_network_object;
+    desc->wall_effect = start_wall_card;
+}

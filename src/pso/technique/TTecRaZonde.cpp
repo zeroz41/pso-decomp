@@ -45,78 +45,34 @@ extern const TechniqueEmitterSet razonde_band_emitter_table[6] = {
 };
 const char *TTecRaZonde_class_name = "TTecRaZonde";
 
-void TTecRaZonde::spawn_effects(Vec *) {
-    u32 i;
-    emitters = new TParticleCtrl *[razonde_band_emitter_table[band].count];
-    for (i = 0; i < razonde_band_emitter_table[band].count; i++) {
-        emitters[i] = create_particle_emitter(&bolt_points[i], razonde_band_emitter_table[band].emitters[i].entry);
-    }
-}
-
-void TTecRaZonde::calc_damage() {
-    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAZONDE, level, NO_ENTITY_ID);
-    params.copy(scaled);
-    if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].per_level * level);
-        return;
-    }
-    params.power = params.power + (f32)(params.power_per_level * level);
-    if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_RAZONDE].power;
-    }
-
-}
-void TTecRaZonde::apply_to_target(TObjChara *target) {
-    DirectAttackPayload hit;
-    hit.kind = 3;
-    hit.power = this->params.power;
-    target->receive_direct_attack(this->source, hit, 0, TECHNIQUE_RAZONDE, -1);
-}
-
-void TTecRaZonde::create(TObjBase *source, Vec *origin, s32 level) {
-    new TTecRaZonde(source, origin, level);
-}
-
-TTecRaZonde::~TTecRaZonde() {
-    u32 i;
-    for (i = 0; i < razonde_band_emitter_table[band].count; i++) {
-        if (emitters[i] != NULL) {
-            emitters[i]->queue_destruction();
-            emitters[i] = NULL;
+void TTecResta::play_launch_sound() {
+    s32 h;
+    switch (band) {
+    case 0:
+    case 1:
+        h = play_sound_effect(0x4002AB0E, &position, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, 0x100, 0);
         }
-    }
-    delete[] emitters;
-}
-
-void TTecRaZonde::render() {  }
-
-void TTecRaZonde::run_task() {
-    s32 i;
-    if (this->collidable == NULL) {
-        queue_destruction();
-        return;
-    }
-    this->source = find_entity_by_id(this->sourceId);
-    if (this->source == NULL) {
-        queue_destruction();
-        return;
-    }
-    for (i = 0; i < razonde_band_emitter_table[this->band].count; i++) {
-        if (this->sourceId < CLIENT_SLOT_COUNT) {
-            if (i == 1) {
-                create_timed_particle_emitter(&((TObjChara *)this->source)->body_center, razonde_band_emitter_table[this->band].emitters[i].entry, 0, 60);
-            } else {
-                spawn_particle_effect(&((TObjChara *)this->source)->body_center, razonde_band_emitter_table[this->band].emitters[i].entry);
-            }
+        break;
+    case 2:
+    case 3:
+        play_sound_effect(0x4002AB0E, &position, 0, 0);
+        break;
+    case 4:
+    case 5:
+        h = play_sound_effect(0x4002AB0E, &position, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, -0x100, 0);
         }
+        break;
     }
-    apply_technique_to_area_targets();
-    queue_destruction();
 }
 
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
+
 TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
     s32 ang;
     s32 i;
@@ -202,26 +158,72 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
 }
 #pragma pop
 
-void TTecResta::play_launch_sound() {
-    s32 h;
-    switch (band) {
-    case 0:
-    case 1:
-        h = play_sound_effect(0x4002AB0E, &position, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, 0x100, 0);
+void TTecRaZonde::run_task() {
+    s32 i;
+    if (this->collidable == NULL) {
+        queue_destruction();
+        return;
+    }
+    this->source = find_entity_by_id(this->sourceId);
+    if (this->source == NULL) {
+        queue_destruction();
+        return;
+    }
+    for (i = 0; i < razonde_band_emitter_table[this->band].count; i++) {
+        if (this->sourceId < CLIENT_SLOT_COUNT) {
+            if (i == 1) {
+                create_timed_particle_emitter(&((TObjChara *)this->source)->body_center, razonde_band_emitter_table[this->band].emitters[i].entry, 0, 60);
+            } else {
+                spawn_particle_effect(&((TObjChara *)this->source)->body_center, razonde_band_emitter_table[this->band].emitters[i].entry);
+            }
         }
-        break;
-    case 2:
-    case 3:
-        play_sound_effect(0x4002AB0E, &position, 0, 0);
-        break;
-    case 4:
-    case 5:
-        h = play_sound_effect(0x4002AB0E, &position, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, -0x100, 0);
+    }
+    apply_technique_to_area_targets();
+    queue_destruction();
+}
+
+void TTecRaZonde::render() {  }
+
+TTecRaZonde::~TTecRaZonde() {
+    u32 i;
+    for (i = 0; i < razonde_band_emitter_table[band].count; i++) {
+        if (emitters[i] != NULL) {
+            emitters[i]->queue_destruction();
+            emitters[i] = NULL;
         }
-        break;
+    }
+    delete[] emitters;
+}
+
+void TTecRaZonde::create(TObjBase *source, Vec *origin, s32 level) {
+    new TTecRaZonde(source, origin, level);
+}
+
+void TTecRaZonde::apply_to_target(TObjChara *target) {
+    DirectAttackPayload hit;
+    hit.kind = 3;
+    hit.power = this->params.power;
+    target->receive_direct_attack(this->source, hit, 0, TECHNIQUE_RAZONDE, -1);
+}
+
+void TTecRaZonde::calc_damage() {
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAZONDE, level, NO_ENTITY_ID);
+    params.copy(scaled);
+    if (level >= 15 && !is_technique_ready()) {
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].per_level * level);
+        return;
+    }
+    params.power = params.power + (f32)(params.power_per_level * level);
+    if (is_technique_ready()) {
+        params.power = params.power * technique_scale_table[TECHNIQUE_RAZONDE].power;
+    }
+
+}
+
+void TTecRaZonde::spawn_effects(Vec *) {
+    u32 i;
+    emitters = new TParticleCtrl *[razonde_band_emitter_table[band].count];
+    for (i = 0; i < razonde_band_emitter_table[band].count; i++) {
+        emitters[i] = create_particle_emitter(&bolt_points[i], razonde_band_emitter_table[band].emitters[i].entry);
     }
 }

@@ -36,10 +36,6 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
 
-// The original emits code in reverse definition order.
-#pragma defer_codegen on
-
-
 const char *TPhotonPilla::class_name = "TPhotonPilla";
 StripBufferPair *pilla_photon_blast_model;
 extern const PhotonLaserParams photon_pilla_laser_packet = {

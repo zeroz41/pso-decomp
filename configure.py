@@ -1228,7 +1228,7 @@ def _middleware_src_dir(unit: str) -> str:
 
 # Game areas built with deferred code generation: each file's functions are generated at its end, last to
 # first, so the files list them from the highest address down (temporary: the areas move one at a time).
-DEFERRED_AREAS: Tuple[str, ...] = ("pso/boss/", "pso/enemy/", "pso/object/", "pso/map/", "pso/npc/", "pso/ui/")
+DEFERRED_AREAS: Tuple[str, ...] = ("pso/boss/", "pso/enemy/", "pso/object/", "pso/map/", "pso/npc/", "pso/ui/", "pso/player/", "pso/item/", "pso/weapon/", "pso/technique/", "pso/effect/")
 
 
 def _deferred(unit: str, options: Dict[str, Any]) -> Dict[str, Any]:

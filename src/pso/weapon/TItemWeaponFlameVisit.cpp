@@ -4,10 +4,13 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWeaponFlameVisit::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    desc->particle = 443;
-    desc->hit_effect = spawn_flame_effect;
-    desc->hits = hits;
+TItemWeaponFlameVisit::~TItemWeaponFlameVisit() {}
+
+TItem *TItemWeaponFlameVisit::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponFlameVisit(tl_05, item);
+    }
+    return NULL;
 }
 
 TItemWeaponFlameVisit::TItemWeaponFlameVisit(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
@@ -20,11 +23,8 @@ TItemWeaponFlameVisit::TItemWeaponFlameVisit(TObject *parent, u8 *item) : TItemW
     }
 }
 
-TItem *TItemWeaponFlameVisit::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponFlameVisit(tl_05, item);
-    }
-    return NULL;
+void TItemWeaponFlameVisit::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+    desc->particle = 443;
+    desc->hit_effect = spawn_flame_effect;
+    desc->hits = hits;
 }
-
-TItemWeaponFlameVisit::~TItemWeaponFlameVisit() {}

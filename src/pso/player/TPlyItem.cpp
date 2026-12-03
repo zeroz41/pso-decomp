@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/save/CardFileInfo.h"
 #include "pso/item/item_create.h"
 #include "pso/item/InventoryEntryCopy.h"
@@ -61,9 +62,6 @@ u8 item_reduce_group;
 // The original .text and vtable order (TPlyItem part last-to-first, then TItemList forward) is a deferred region.
 #pragma push
 #pragma defer_codegen on
-
-// Deferred codegen emits these functions last to first: they are
-// written here from the highest address down.
 
 void TItemList::set_owner(TItem *item) { item_owner = item; }
 

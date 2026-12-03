@@ -18,56 +18,40 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
-
 const char *tec_jelin_class_name_ptr = "TTecJelin";
 
-void TTecJelin::create(TObjBase *caster, Vec *pos, TargetCursorList *targets, s32 level) {
-    new TTecJelin(caster, pos, targets, level);
-}
-
-
-void TTecJelin::init_tech_params() {
-    TechniqueParams *res;
-    res = calc_technique_parameters(TECHNIQUE_JELLEN, this->level, NO_ENTITY_ID);
-    this->params.copy(res);
-    this->params.power = (f32)(this->params.power_per_level * this->level);
-}
-
-void TTecJelin::apply_to_target(TObjChara *target) {
-    DirectAttackPayload hit;
-    hit.kind = 11;
-    hit.power = this->params.power;
-    target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_JELLEN, -1);
-}
-
-void TTecJelin::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
-    new TTecJelin(source, pos, target, level);
-}
-void TTecJelin::render() {  }
-
-void TTecJelin::run_task() {
-    s32 i;
-    TObjCollidable *target;
-    source = find_entity_by_id(sourceId);
-    if (source == NULL) {
-        queue_destruction();
-        return;
+TTecJelin::TTecJelin(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
+    s32 r;
+    m_name = tec_jelin_class_name_ptr;
+    has_targets = 0;
+    init_tech_params();
+    VecCopy(&position, &this->target);
+    if (collidable != NULL) {
+        collidable->bodies->radius = params.range;
     }
-    if (has_targets != 0) {
-        for (i = 0; i < targets.count; i++) {
-            target = find_entity_by_id(targets.records[i].id);
-            if (TObject::is_parents_unqueued(target)) {
-                apply_to_target((TObjChara *)target);
-            }
+    switch (band) {
+    case 0:
+    case 1:
+        r = play_sound_effect(0x4002A315, &position, 0, 0);
+        if (r >= 0) {
+            set_sound_pitch_request(r, 0x100, 0);
         }
-    } else {
-        apply_technique_to_area_targets();
+        break;
+    case 2:
+    case 3:
+        play_sound_effect(0x4002A315, &position, 0, 0);
+        break;
+    case 4:
+    case 5:
+        r = play_sound_effect(0x4002A315, &position, 0, 0);
+        if (r >= 0) {
+            set_sound_pitch_request(r, -0x100, 0);
+        }
+        break;
     }
-    queue_destruction();
-}
-
-TTecJelin::~TTecJelin() {
-
+    if (this->source != NULL) {
+        sourceId = this->source->get_entity_id();
+    }
 }
 
 TTecJelin::TTecJelin(TObjBase *source, Vec *pos, TargetCursorList *list, s32 level) : TTecCircle(source, pos, level) {
@@ -105,36 +89,50 @@ TTecJelin::TTecJelin(TObjBase *source, Vec *pos, TargetCursorList *list, s32 lev
     }
 }
 
-TTecJelin::TTecJelin(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecCircle(source, pos, target, level) {
-    s32 r;
-    m_name = tec_jelin_class_name_ptr;
-    has_targets = 0;
-    init_tech_params();
-    VecCopy(&position, &this->target);
-    if (collidable != NULL) {
-        collidable->bodies->radius = params.range;
+TTecJelin::~TTecJelin() {
+
+}
+
+void TTecJelin::run_task() {
+    s32 i;
+    TObjCollidable *target;
+    source = find_entity_by_id(sourceId);
+    if (source == NULL) {
+        queue_destruction();
+        return;
     }
-    switch (band) {
-    case 0:
-    case 1:
-        r = play_sound_effect(0x4002A315, &position, 0, 0);
-        if (r >= 0) {
-            set_sound_pitch_request(r, 0x100, 0);
+    if (has_targets != 0) {
+        for (i = 0; i < targets.count; i++) {
+            target = find_entity_by_id(targets.records[i].id);
+            if (TObject::is_parents_unqueued(target)) {
+                apply_to_target((TObjChara *)target);
+            }
         }
-        break;
-    case 2:
-    case 3:
-        play_sound_effect(0x4002A315, &position, 0, 0);
-        break;
-    case 4:
-    case 5:
-        r = play_sound_effect(0x4002A315, &position, 0, 0);
-        if (r >= 0) {
-            set_sound_pitch_request(r, -0x100, 0);
-        }
-        break;
+    } else {
+        apply_technique_to_area_targets();
     }
-    if (this->source != NULL) {
-        sourceId = this->source->get_entity_id();
-    }
+    queue_destruction();
+}
+void TTecJelin::render() {  }
+
+void TTecJelin::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
+    new TTecJelin(source, pos, target, level);
+}
+
+void TTecJelin::apply_to_target(TObjChara *target) {
+    DirectAttackPayload hit;
+    hit.kind = 11;
+    hit.power = this->params.power;
+    target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_JELLEN, -1);
+}
+
+void TTecJelin::init_tech_params() {
+    TechniqueParams *res;
+    res = calc_technique_parameters(TECHNIQUE_JELLEN, this->level, NO_ENTITY_ID);
+    this->params.copy(res);
+    this->params.power = (f32)(this->params.power_per_level * this->level);
+}
+
+void TTecJelin::create(TObjBase *caster, Vec *pos, TargetCursorList *targets, s32 level) {
+    new TTecJelin(caster, pos, targets, level);
 }

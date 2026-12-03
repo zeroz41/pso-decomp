@@ -32,45 +32,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-void TTecGiBarta::update_technique_by_phase() {
-    s32 handle;
-
-    switch (this->band) {
-    case 0:
-        handle = play_sound_effect(0x4002A605, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, 0x100, 0);
-        }
-        return;
-    case 1:
-        play_sound_effect(0x4002A605, &position, 0, 0);
-        return;
-    case 2:
-    case 3:
-        handle = play_sound_effect(0x4002A605, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x180, 0);
-        }
-        break;
-    case 4:
-        handle = play_sound_effect(0x4002A605, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x250, 0);
-        }
-        break;
-    case 5:
-        handle = play_sound_effect(0x4002A605, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x100, 0);
-        }
-        break;
-    }
-}
-#pragma pop
-
 #pragma inline_depth(1)
 #pragma auto_inline on
 #pragma dont_inline off
@@ -110,7 +71,105 @@ static const TechniqueEmitterSourceTable gibarta_emitter_bands[6] = {
 };
 const char *TTecGiBarta::class_name = "TTecGiBarta";
 const Vec giBarta_emitter_offset = {0.0f, 0.0f, 3.0f};
+#pragma auto_inline off
 
+void TTecGiBarta::render() {  }
+
+TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
+    : TTecShot(source, pos, angle, level) {
+    s32 i;
+    m_name = TTecGiBarta::class_name;
+    calc_params();
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
+    }
+    hitCursor = 0;
+    if (this->source != NULL) {
+        sourceId = this->source->get_entity_id();
+    }
+    create_particles();
+    update_technique_by_phase();
+}
+
+TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level)
+    : TTecShot(source, pos, target, level) {
+    s32 i;
+    m_name = TTecGiBarta::class_name;
+    calc_params();
+    halfWidth = 12.0f;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
+    }
+    hitCursor = 0;
+    if (this->source) {
+        sourceId = this->source->get_entity_id();
+    }
+    create_particles();
+    update_technique_by_phase();
+}
+
+void TTecGiBarta::run_task() {
+    this->source = find_entity_by_id(this->sourceId);
+    if (this->source == NULL) {
+        queue_destruction();
+        return;
+    }
+    move_technique_projectile();
+    advance_lifetime_or_destroy();
+    dispatch_all_technique_contacts();
+}
+
+TTecGiBarta::~TTecGiBarta() {
+    for (u32 i = 0; i < gibarta_emitter_bands[band].count; ++i) {
+        if (emitters[i]) {
+            emitters[i]->queue_destruction();
+        }
+    }
+    delete[] emitters;
+}
+
+void TTecGiBarta::create_ex(TObjBase *owner, Vec *position, s32 angle, s32 level) {
+    new TTecGiBarta(owner, position, angle, level);
+}
+
+void TTecGiBarta::create(TObjBase *owner, Vec *position, Vec *target, s32 level) {
+    new TTecGiBarta(owner, position, target, level);
+}
+
+void TTecGiBarta::apply_to_target(TObjChara *target) {
+    s32 found = 0;
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        if (hitIds[i] == target->get_entity_id()) {
+            found = 1;
+        }
+    }
+    if (found == 0) {
+        hitIds[hitCursor] = target->get_entity_id();
+        hitCursor += 1;
+        if (hitCursor >= ARRAY_COUNT(hitIds)) {
+            hitCursor = ARRAY_COUNT(hitIds) - 1;
+        }
+        DirectAttackPayload hit;
+        hit.kind = 2;
+        hit.power = params.power;
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_GIBARTA, -1);
+    }
+}
+
+void TTecGiBarta::calc_params() {
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIBARTA, level, NO_ENTITY_ID);
+    params.copy(scaled);
+    if (level >= 15 && !is_technique_ready()) {
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].base + tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].per_level * level);
+    } else {
+        params.power = params.power + (f32)(params.power_per_level * level);
+        if (is_technique_ready()) {
+            params.power = params.power * technique_scale_table[TECHNIQUE_GIBARTA].power;
+        }
+    }
+    range = params.range;
+}
 
 void TTecGiBarta::create_particles() {
     Angle3 angles;
@@ -192,102 +251,43 @@ void TTecGiBarta::create_particles() {
         }
     }
 }
-#pragma auto_inline off
 
-void TTecGiBarta::calc_params() {
-    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIBARTA, level, NO_ENTITY_ID);
-    params.copy(scaled);
-    if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].base + tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].per_level * level);
-    } else {
-        params.power = params.power + (f32)(params.power_per_level * level);
-        if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[TECHNIQUE_GIBARTA].power;
+#pragma push
+#pragma dont_inline off
+#pragma inline_depth(1)
+
+void TTecGiBarta::update_technique_by_phase() {
+    s32 handle;
+
+    switch (this->band) {
+    case 0:
+        handle = play_sound_effect(0x4002A605, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, 0x100, 0);
         }
-    }
-    range = params.range;
-}
-
-void TTecGiBarta::apply_to_target(TObjChara *target) {
-    s32 found = 0;
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
-        if (hitIds[i] == target->get_entity_id()) {
-            found = 1;
-        }
-    }
-    if (found == 0) {
-        hitIds[hitCursor] = target->get_entity_id();
-        hitCursor += 1;
-        if (hitCursor >= ARRAY_COUNT(hitIds)) {
-            hitCursor = ARRAY_COUNT(hitIds) - 1;
-        }
-        DirectAttackPayload hit;
-        hit.kind = 2;
-        hit.power = params.power;
-        target->receive_direct_attack(source, hit, contact, TECHNIQUE_GIBARTA, -1);
-    }
-}
-
-void TTecGiBarta::create(TObjBase *owner, Vec *position, Vec *target, s32 level) {
-    new TTecGiBarta(owner, position, target, level);
-}
-
-void TTecGiBarta::create_ex(TObjBase *owner, Vec *position, s32 angle, s32 level) {
-    new TTecGiBarta(owner, position, angle, level);
-}
-
-TTecGiBarta::~TTecGiBarta() {
-    for (u32 i = 0; i < gibarta_emitter_bands[band].count; ++i) {
-        if (emitters[i]) {
-            emitters[i]->queue_destruction();
-        }
-    }
-    delete[] emitters;
-}
-
-void TTecGiBarta::run_task() {
-    this->source = find_entity_by_id(this->sourceId);
-    if (this->source == NULL) {
-        queue_destruction();
         return;
+    case 1:
+        play_sound_effect(0x4002A605, &position, 0, 0);
+        return;
+    case 2:
+    case 3:
+        handle = play_sound_effect(0x4002A605, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x180, 0);
+        }
+        break;
+    case 4:
+        handle = play_sound_effect(0x4002A605, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x250, 0);
+        }
+        break;
+    case 5:
+        handle = play_sound_effect(0x4002A605, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x100, 0);
+        }
+        break;
     }
-    move_technique_projectile();
-    advance_lifetime_or_destroy();
-    dispatch_all_technique_contacts();
 }
-
-TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level)
-    : TTecShot(source, pos, target, level) {
-    s32 i;
-    m_name = TTecGiBarta::class_name;
-    calc_params();
-    halfWidth = 12.0f;
-    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
-        hitIds[i] = NO_ENTITY_ID;
-    }
-    hitCursor = 0;
-    if (this->source) {
-        sourceId = this->source->get_entity_id();
-    }
-    create_particles();
-    update_technique_by_phase();
-}
-
-TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
-    : TTecShot(source, pos, angle, level) {
-    s32 i;
-    m_name = TTecGiBarta::class_name;
-    calc_params();
-    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
-        hitIds[i] = NO_ENTITY_ID;
-    }
-    hitCursor = 0;
-    if (this->source != NULL) {
-        sourceId = this->source->get_entity_id();
-    }
-    create_particles();
-    update_technique_by_phase();
-}
-
-void TTecGiBarta::render() {  }
+#pragma pop

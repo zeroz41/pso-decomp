@@ -15,47 +15,46 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
-
-
 const char *TTecDeband::class_name = "TTecDeband";
 
-
-
-
-
-
-void TTecDeband::init_params() { spawn_support_tec_range_effect(); }
-
-void TTecDeband::update_effect_params() {
-    TechniqueParams *res;
-    res = calc_technique_parameters(TECHNIQUE_DEBAND, this->level, NO_ENTITY_ID);
-    params.copy(res);
-    this->params.power = (f32) (this->params.power_per_level * this->level);
+TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence(owner, pos, level) {
+    TObjCollidable *t;
+    m_name = class_name;
+    use_targets = 0;
+    update_effect_params();
+    t = target;
+    if (t != NULL) {
+        t->bodies->radius = 5.0f + params.range;
+    }
+    if (source != NULL) {
+        sourceId = source->get_entity_id();
+    }
+    init_params();
+    play_state_sound();
 }
 
-void TTecDeband::apply_to_player(TObjPlayer *player) {
-    DirectAttackPayload hit;
-    hit.kind = 10;
-    hit.power = params.power;
-    if (!player->is_script_controlled()) {
-        player->receive_direct_attack(source, hit, 0, TECHNIQUE_DEBAND, -1);
-        if (!is_split_screen()) {
-            TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 0xA);
-        }
+#pragma push
+#pragma opt_common_subs off
+
+TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level) : TTecPlayerInfluence(owner, pos, level) {
+    TObjCollidable *t;
+    m_name = class_name;
+    use_targets = 1;
+    copy_technique_target_list(&targets, target_list);
+    update_effect_params();
+    t = target;
+    if (t != NULL) {
+        t->bodies->radius = 5.0f + params.range;
+    }
+    if (source != NULL) {
+        sourceId = source->get_entity_id();
+    }
+    if (show_effects != 0) {
+        init_params();
+        play_state_sound();
     }
 }
-
-void TTecDeband::create(TObjBase *owner, Vec *pos, TargetCursorList *targets, s32 level) {
-    new TTecDeband(owner, pos, targets, level);
-}
-void TTecDeband::create(TObjBase *owner, Vec *pos, s32 level) {
-    new TTecDeband(owner, pos, level);
-}
-void TTecDeband::render() {  }
-
-TTecDeband::~TTecDeband() {
-
-}
+#pragma pop
 
 void TTecDeband::run_task() {
     TObjCollidable *member;
@@ -92,40 +91,36 @@ void TTecDeband::run_task() {
     queue_destruction();
 }
 
-#pragma opt_common_subs off
-TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level) : TTecPlayerInfluence(owner, pos, level) {
-    TObjCollidable *t;
-    m_name = class_name;
-    use_targets = 1;
-    copy_technique_target_list(&targets, target_list);
-    update_effect_params();
-    t = target;
-    if (t != NULL) {
-        t->bodies->radius = 5.0f + params.range;
-    }
-    if (source != NULL) {
-        sourceId = source->get_entity_id();
-    }
-    if (show_effects != 0) {
-        init_params();
-        play_state_sound();
-    }
-}
-#pragma opt_common_subs reset
+TTecDeband::~TTecDeband() {
 
-TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence(owner, pos, level) {
-    TObjCollidable *t;
-    m_name = class_name;
-    use_targets = 0;
-    update_effect_params();
-    t = target;
-    if (t != NULL) {
-        t->bodies->radius = 5.0f + params.range;
-    }
-    if (source != NULL) {
-        sourceId = source->get_entity_id();
-    }
-    init_params();
-    play_state_sound();
+}
+void TTecDeband::render() {  }
+
+void TTecDeband::create(TObjBase *owner, Vec *pos, s32 level) {
+    new TTecDeband(owner, pos, level);
 }
 
+void TTecDeband::create(TObjBase *owner, Vec *pos, TargetCursorList *targets, s32 level) {
+    new TTecDeband(owner, pos, targets, level);
+}
+
+void TTecDeband::apply_to_player(TObjPlayer *player) {
+    DirectAttackPayload hit;
+    hit.kind = 10;
+    hit.power = params.power;
+    if (!player->is_script_controlled()) {
+        player->receive_direct_attack(source, hit, 0, TECHNIQUE_DEBAND, -1);
+        if (!is_split_screen()) {
+            TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 0xA);
+        }
+    }
+}
+
+void TTecDeband::update_effect_params() {
+    TechniqueParams *res;
+    res = calc_technique_parameters(TECHNIQUE_DEBAND, this->level, NO_ENTITY_ID);
+    params.copy(res);
+    this->params.power = (f32) (this->params.power_per_level * this->level);
+}
+
+void TTecDeband::init_params() { spawn_support_tec_range_effect(); }

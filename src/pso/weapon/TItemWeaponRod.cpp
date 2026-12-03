@@ -4,7 +4,12 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 
-TItemWeaponRod::~TItemWeaponRod() {}
+TItem *TItemWeaponRod::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponRod(tl_05, item);
+    }
+    return NULL;
+}
 
 TItemWeaponRod::TItemWeaponRod(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     switch (item[2]) {
@@ -24,9 +29,4 @@ TItemWeaponRod::TItemWeaponRod(TObject *parent, u8 *item) : TItemWeapon(parent, 
     }
 }
 
-TItem *TItemWeaponRod::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponRod(tl_05, item);
-    }
-    return NULL;
-}
+TItemWeaponRod::~TItemWeaponRod() {}

@@ -57,39 +57,111 @@ const char *TShopGenerator::class_name = "TShopGenerator";
 
 s32 TShopGenerator::slot_active_table[4];
 
+int get_judgment_shop_slot_flags(int slot) { return TJudgmentSequence::slot_flags[slot]; }
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-BOOL TShopGenerator::is_player_in_service_range(TObjBase *player, f32 range) {
-    Vec to_self;
-    if (xyz_distance_squared(&player->position, &position) > (range * range)) {
-        return FALSE;
-    }
-    Vec facing = {0.0f, 0.0f, -1.0f};
-    push_matrix_from(&identity_matrix);
-    rotate_matrix_y(0, (int) player->rotation.y);
-    rotate_vector_by_matrix(0, &facing, &facing);
-    pop_matrix();
-    to_self.x = this->position.x - player->position.x;
-    to_self.y = this->position.y - player->position.y;
-    to_self.z = this->position.z - player->position.z;
-    normalize_vector(&to_self);
-    return (vec3_dot(&facing, &to_self) > -0.5f) == 0 ? TRUE : FALSE;
+void *TJudgmentSequence::create(TObjPlayer *player) {
+    return new TJudgmentSequence(tl_05, player);
 }
-#pragma pop
 
-s32 TShopGenerator::is_no_service_active(TObjBase *player) {
+int get_check_room_slot_active_flag(int slot) { return TCheckRoomSequence::slot_active_flags[slot]; }
+
+void *TCheckRoomSequence::create(TObjPlayer *player) {
+    return new TCheckRoomSequence(tl_05, player);
+}
+
+int get_item_technique_shop_slot(int slot) { return TShopItemTecSequence::slot_table[slot]; }
+
+void *create_shop_item_tec_sequence(TObjPlayer *player) {
+    return new TShopItemTecSequence(tl_05, player);
+}
+
+int get_equipment_gear_shop_window_slot(int slot) { return TShopEquipmentGearSequence::window_slot_table[slot]; }
+
+void *TShopEquipmentGearSequence::create_instance(TObjPlayer *player) {
+    return new TShopEquipmentGearSequence(tl_05, player);
+}
+
+int get_medical_center_slot_active_flag(int slot) { return medical_center_slot_active_flags[slot]; }
+
+void *create_medical_center_sequence(TObjPlayer *player) {
+    return new TMedicalCenterSequence(tl_05, player);
+}
+
+int get_equipment_shop_slot_active_flag(int slot) { return TShopEquipmentSequence::slot_active_flags[slot]; }
+
+void *TShopEquipmentSequence::create_instance(TObjPlayer *player) {
+    return new TShopEquipmentSequence(tl_05, player);
+}
+
+void TShopGenerator::run_fn_table_forward() {
+    ShopService *p;
+    s32 n;
     s32 i;
-    int (*get_slot_flag)(int);
-    for (i = 0; i < ARRAY_COUNT(service_dispatch_table); i++) {
-        get_slot_flag = service_dispatch_table[i].get_slot_flag;
-        if (get_slot_flag((u16)get_client_split_screen_slot(player->get_entity_id())) == 1) {
-            return 0;
-        }
+    n = 7;
+    p = &service_dispatch_table[0];
+    do {
+        p->forward_fn();
+        p++;
+    } while (--n > 0);
+    TMedicalCenterMes::init_slot_flags();
+    for (i = 0; i < ARRAY_COUNT(slot_active_table); i++) {
+        slot_active_table[i] = 0;
     }
-    return 1;
+}
+
+void TShopGenerator::run_fn_table_reverse() {
+    ShopService *p;
+    s32 n;
+    s32 i;
+    TMedicalCenterMes::clear_slot_flags();
+    p = &service_dispatch_table[7];
+    n = 7;
+    do {
+        void (*f)() = (p - 1)->reverse_fn;
+        p--;
+        f();
+    } while (--n > 0);
+    for (i = 0; i < ARRAY_COUNT(slot_active_table); i++) {
+        slot_active_table[i] = 0;
+    }
+}
+
+void *TShopGenerator::create(ObjectSetData *set_data) {
+    return new TShopGenerator(set_data);
+}
+
+void set_shop_slot_active(u16 client) {
+    u16 idx = get_client_split_screen_slot(client);
+    TShopGenerator::slot_active_table[idx] = 1;
+}
+
+void TShopGenerator::clear_slot_active(u16 client) {
+    u16 idx = get_client_split_screen_slot(client);
+    slot_active_table[idx] = 0;
+}
+
+int TShopGenerator::is_slot_active(u16 client) {
+    return slot_active_table[(u16)get_client_split_screen_slot(client)] == 1;
+}
+
+TShopGenerator::TShopGenerator(ObjectSetData *set_data) : TObjBase(tl_05) {
+    s32 service_index;
+    m_name = class_name;
+    this->apply_object_set_data(set_data);
+    this->pad_90 = 0;
+    this->service_check_delay = 5;
+    service_index = this->set_params[0];
+    if (service_index < 0) {
+        queue_destruction();
+        return;
+    }
+    if (service_index > 6) {
+        queue_destruction();
+        return;
+    }
+}
+
+TShopGenerator::~TShopGenerator() {
 }
 
 void TShopGenerator::run_task() {
@@ -143,110 +215,37 @@ void TShopGenerator::run_task() {
     }
 }
 
-TShopGenerator::~TShopGenerator() {
-}
-
-TShopGenerator::TShopGenerator(ObjectSetData *set_data) : TObjBase(tl_05) {
-    s32 service_index;
-    m_name = class_name;
-    this->apply_object_set_data(set_data);
-    this->pad_90 = 0;
-    this->service_check_delay = 5;
-    service_index = this->set_params[0];
-    if (service_index < 0) {
-        queue_destruction();
-        return;
-    }
-    if (service_index > 6) {
-        queue_destruction();
-        return;
-    }
-}
-
-int TShopGenerator::is_slot_active(u16 client) {
-    return slot_active_table[(u16)get_client_split_screen_slot(client)] == 1;
-}
-
-void TShopGenerator::clear_slot_active(u16 client) {
-    u16 idx = get_client_split_screen_slot(client);
-    slot_active_table[idx] = 0;
-}
-
-
-void set_shop_slot_active(u16 client) {
-    u16 idx = get_client_split_screen_slot(client);
-    TShopGenerator::slot_active_table[idx] = 1;
-}
-
-void *TShopGenerator::create(ObjectSetData *set_data) {
-    return new TShopGenerator(set_data);
-}
-
-void TShopGenerator::run_fn_table_reverse() {
-    ShopService *p;
-    s32 n;
+s32 TShopGenerator::is_no_service_active(TObjBase *player) {
     s32 i;
-    TMedicalCenterMes::clear_slot_flags();
-    p = &service_dispatch_table[7];
-    n = 7;
-    do {
-        void (*f)() = (p - 1)->reverse_fn;
-        p--;
-        f();
-    } while (--n > 0);
-    for (i = 0; i < ARRAY_COUNT(slot_active_table); i++) {
-        slot_active_table[i] = 0;
+    int (*get_slot_flag)(int);
+    for (i = 0; i < ARRAY_COUNT(service_dispatch_table); i++) {
+        get_slot_flag = service_dispatch_table[i].get_slot_flag;
+        if (get_slot_flag((u16)get_client_split_screen_slot(player->get_entity_id())) == 1) {
+            return 0;
+        }
     }
+    return 1;
 }
 
-void TShopGenerator::run_fn_table_forward() {
-    ShopService *p;
-    s32 n;
-    s32 i;
-    n = 7;
-    p = &service_dispatch_table[0];
-    do {
-        p->forward_fn();
-        p++;
-    } while (--n > 0);
-    TMedicalCenterMes::init_slot_flags();
-    for (i = 0; i < ARRAY_COUNT(slot_active_table); i++) {
-        slot_active_table[i] = 0;
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_dead_assignments off
+
+BOOL TShopGenerator::is_player_in_service_range(TObjBase *player, f32 range) {
+    Vec to_self;
+    if (xyz_distance_squared(&player->position, &position) > (range * range)) {
+        return FALSE;
     }
+    Vec facing = {0.0f, 0.0f, -1.0f};
+    push_matrix_from(&identity_matrix);
+    rotate_matrix_y(0, (int) player->rotation.y);
+    rotate_vector_by_matrix(0, &facing, &facing);
+    pop_matrix();
+    to_self.x = this->position.x - player->position.x;
+    to_self.y = this->position.y - player->position.y;
+    to_self.z = this->position.z - player->position.z;
+    normalize_vector(&to_self);
+    return (vec3_dot(&facing, &to_self) > -0.5f) == 0 ? TRUE : FALSE;
 }
-
-void *TShopEquipmentSequence::create_instance(TObjPlayer *player) {
-    return new TShopEquipmentSequence(tl_05, player);
-}
-
-int get_equipment_shop_slot_active_flag(int slot) { return TShopEquipmentSequence::slot_active_flags[slot]; }
-
-void *create_medical_center_sequence(TObjPlayer *player) {
-    return new TMedicalCenterSequence(tl_05, player);
-}
-
-int get_medical_center_slot_active_flag(int slot) { return medical_center_slot_active_flags[slot]; }
-
-void *TShopEquipmentGearSequence::create_instance(TObjPlayer *player) {
-    return new TShopEquipmentGearSequence(tl_05, player);
-}
-
-int get_equipment_gear_shop_window_slot(int slot) { return TShopEquipmentGearSequence::window_slot_table[slot]; }
-
-void *create_shop_item_tec_sequence(TObjPlayer *player) {
-    return new TShopItemTecSequence(tl_05, player);
-}
-
-int get_item_technique_shop_slot(int slot) { return TShopItemTecSequence::slot_table[slot]; }
-
-void *TCheckRoomSequence::create(TObjPlayer *player) {
-    return new TCheckRoomSequence(tl_05, player);
-}
-
-int get_check_room_slot_active_flag(int slot) { return TCheckRoomSequence::slot_active_flags[slot]; }
-
-void *TJudgmentSequence::create(TObjPlayer *player) {
-    return new TJudgmentSequence(tl_05, player);
-}
-
-int get_judgment_shop_slot_flags(int slot) { return TJudgmentSequence::slot_flags[slot]; }
+#pragma pop

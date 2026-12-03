@@ -27,7 +27,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-
 // The per-band emitter lists of megid_emitter_bands, named after their band (technique level tier)
 static const TechniqueEmitterSourceRow megid_band0_emitters[2] = {
     {453, 0, 0.0f}, {456, 0, 0.0f},
@@ -55,46 +54,130 @@ static const TechniqueEmitterSourceTable megid_emitter_bands[6] = {
 const char *TTecMegid::class_name = "TTecMegid";
 static const Vec tec_megid_offset_vec = {0.0f, 0.0f, -5.0f};
 
-
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-void TTecMegid::update_by_state() {
-    s32 handle;
-
-    switch (this->band) {
-    case 0:
-        handle = play_sound_effect(0x4002A60B, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, 0x100, 0);
-        }
-        return;
-    case 1:
-        play_sound_effect(0x4002A60B, &position, 0, 0);
-        return;
-    case 2:
-    case 3:
-        handle = play_sound_effect(0x4002A60B, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x180, 0);
-        }
-        break;
-    case 4:
-        handle = play_sound_effect(0x4002A60B, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x250, 0);
-        }
-        break;
-    case 5:
-        handle = play_sound_effect(0x4002A60B, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x100, 0);
-        }
-        break;
+// The facing form: the technique starts at `pos` and flies along the y angle `angle`.
+TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
+    s32 i;
+    m_name = TTecMegid::class_name;
+    init_parameters();
+    pad_178 = 0.0f;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
+    }
+    hitCursor = 0;
+    spawn_particle_emitters();
+    update_by_state();
+    if (TEffect::source != NULL) {
+        sourceId = TEffect::source->get_entity_id();
     }
 }
-#pragma pop
 
+// The aimed form: the technique flies from `pos` towards `target`.
+TTecMegid::TTecMegid(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
+    s32 i;
+    m_name = TTecMegid::class_name;
+    init_parameters();
+    pad_178 = 0.0f;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
+    }
+    hitCursor = 0;
+    spawn_particle_emitters();
+    update_by_state();
+    if (TEffect::source != NULL) {
+        sourceId = TEffect::source->get_entity_id();
+    }
+}
+
+void TTecMegid::run_task() {
+    u32 i;
+    source = find_entity_by_id(sourceId);
+    if (source == NULL) {
+        queue_destruction();
+        return;
+    }
+    for (i = 0; i < megid_emitter_bands[band].count; i++) {
+        if (megid_emitter_bands[band].rows[i].flags & 4) {
+            Vec off = tec_megid_offset_vec;
+            Vec p;
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, angles[1]);
+            matrix_mult_vec(0, &off, &off);
+            pop_matrices(1);
+            p.x = position.x + off.x;
+            p.y = position.y + off.y;
+            p.z = position.z + off.z;
+            ((TParticleCtrl *)emitters[i])->set_position(&p);
+        } else {
+            ((TParticleCtrl *)emitters[i])->set_position(&position);
+        }
+    }
+    move_technique_projectile();
+    advance_lifetime_or_destroy();
+    dispatch_technique_contact(1);
+}
+
+TTecMegid::~TTecMegid() {
+    for (u32 i = 0; i < megid_emitter_bands[band].count; ++i) {
+        if (emitters[i]) {
+            ((TObject *)emitters[i])->queue_destruction();
+        }
+    }
+    delete[] emitters;
+}
+void TTecMegid::render() {  }
+
+void TTecMegid::create_ex(TObjBase *source, Vec *pos, s32 angle, s32 level) {
+    new TTecMegid(source, pos, angle, level);
+}
+
+void TTecMegid::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
+    new TTecMegid(source, pos, target, level);
+}
+
+void TTecMegid::apply_to_target(TObjChara *target) {
+    s32 found = 0;
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        if (hitIds[i] == target->get_entity_id()) {
+            found = 1;
+        }
+    }
+    if (found == 0) {
+        hitIds[hitCursor] = target->get_entity_id();
+        hitCursor += 1;
+        if (hitCursor >= ARRAY_COUNT(hitIds)) {
+            hitCursor = ARRAY_COUNT(hitIds) - 1;
+        }
+        DirectAttackPayload hit;
+        hit.kind = 5;
+        hit.power = params.power;
+        if (target->get_entity_id() < 4 && target->obj_isState3_324()) {
+            return;
+        }
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_MEGID, -1);
+        play_sound_effect(0x4002AD29, &target->position, 0, 0);
+        if (sourceId < CLIENT_SLOT_COUNT) {
+            if ((get_technique_caster_flags(TECHNIQUE_MEGID, sourceId) & 1) == 0) {
+                queue_destruction();
+            }
+        }
+    }
+}
+
+void TTecMegid::init_parameters() {
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_MEGID, level, NO_ENTITY_ID);
+    params.copy(scaled);
+    if (level >= 15 && !is_technique_ready()) {
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_MEGID].base + tech_high_level_linear_power_table[TECHNIQUE_MEGID].per_level * level);
+    } else {
+        params.power = params.power + (f32)(params.power_per_level * level);
+        if (is_technique_ready()) {
+            params.power = params.power * technique_scale_table[TECHNIQUE_MEGID].power;
+        }
+    }
+    speed = params.speed + (f32)((level / 5) * 2);
+    range = params.range;
+}
 
 void TTecMegid::spawn_particle_emitters() {
   u32 flags;
@@ -140,126 +223,42 @@ void TTecMegid::spawn_particle_emitters() {
   }
 }
 
-void TTecMegid::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_MEGID, level, NO_ENTITY_ID);
-    params.copy(scaled);
-    if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_MEGID].base + tech_high_level_linear_power_table[TECHNIQUE_MEGID].per_level * level);
-    } else {
-        params.power = params.power + (f32)(params.power_per_level * level);
-        if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[TECHNIQUE_MEGID].power;
-        }
-    }
-    speed = params.speed + (f32)((level / 5) * 2);
-    range = params.range;
-}
+#pragma push
+#pragma dont_inline off
+#pragma inline_depth(1)
 
-void TTecMegid::apply_to_target(TObjChara *target) {
-    s32 found = 0;
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
-        if (hitIds[i] == target->get_entity_id()) {
-            found = 1;
-        }
-    }
-    if (found == 0) {
-        hitIds[hitCursor] = target->get_entity_id();
-        hitCursor += 1;
-        if (hitCursor >= ARRAY_COUNT(hitIds)) {
-            hitCursor = ARRAY_COUNT(hitIds) - 1;
-        }
-        DirectAttackPayload hit;
-        hit.kind = 5;
-        hit.power = params.power;
-        if (target->get_entity_id() < 4 && target->obj_isState3_324()) {
-            return;
-        }
-        target->receive_direct_attack(source, hit, contact, TECHNIQUE_MEGID, -1);
-        play_sound_effect(0x4002AD29, &target->position, 0, 0);
-        if (sourceId < CLIENT_SLOT_COUNT) {
-            if ((get_technique_caster_flags(TECHNIQUE_MEGID, sourceId) & 1) == 0) {
-                queue_destruction();
-            }
-        }
-    }
-}
+void TTecMegid::update_by_state() {
+    s32 handle;
 
-void TTecMegid::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
-    new TTecMegid(source, pos, target, level);
-}
-void TTecMegid::create_ex(TObjBase *source, Vec *pos, s32 angle, s32 level) {
-    new TTecMegid(source, pos, angle, level);
-}
-void TTecMegid::render() {  }
-
-TTecMegid::~TTecMegid() {
-    for (u32 i = 0; i < megid_emitter_bands[band].count; ++i) {
-        if (emitters[i]) {
-            ((TObject *)emitters[i])->queue_destruction();
+    switch (this->band) {
+    case 0:
+        handle = play_sound_effect(0x4002A60B, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, 0x100, 0);
         }
-    }
-    delete[] emitters;
-}
-
-void TTecMegid::run_task() {
-    u32 i;
-    source = find_entity_by_id(sourceId);
-    if (source == NULL) {
-        queue_destruction();
         return;
-    }
-    for (i = 0; i < megid_emitter_bands[band].count; i++) {
-        if (megid_emitter_bands[band].rows[i].flags & 4) {
-            Vec off = tec_megid_offset_vec;
-            Vec p;
-            push_matrix_from(identity_matrix);
-            rotate_matrix_y(0, angles[1]);
-            matrix_mult_vec(0, &off, &off);
-            pop_matrices(1);
-            p.x = position.x + off.x;
-            p.y = position.y + off.y;
-            p.z = position.z + off.z;
-            ((TParticleCtrl *)emitters[i])->set_position(&p);
-        } else {
-            ((TParticleCtrl *)emitters[i])->set_position(&position);
+    case 1:
+        play_sound_effect(0x4002A60B, &position, 0, 0);
+        return;
+    case 2:
+    case 3:
+        handle = play_sound_effect(0x4002A60B, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x180, 0);
         }
-    }
-    move_technique_projectile();
-    advance_lifetime_or_destroy();
-    dispatch_technique_contact(1);
-}
-
-// The aimed form: the technique flies from `pos` towards `target`.
-TTecMegid::TTecMegid(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
-    s32 i;
-    m_name = TTecMegid::class_name;
-    init_parameters();
-    pad_178 = 0.0f;
-    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
-        hitIds[i] = NO_ENTITY_ID;
-    }
-    hitCursor = 0;
-    spawn_particle_emitters();
-    update_by_state();
-    if (TEffect::source != NULL) {
-        sourceId = TEffect::source->get_entity_id();
+        break;
+    case 4:
+        handle = play_sound_effect(0x4002A60B, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x250, 0);
+        }
+        break;
+    case 5:
+        handle = play_sound_effect(0x4002A60B, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x100, 0);
+        }
+        break;
     }
 }
-
-// The facing form: the technique starts at `pos` and flies along the y angle `angle`.
-TTecMegid::TTecMegid(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
-    s32 i;
-    m_name = TTecMegid::class_name;
-    init_parameters();
-    pad_178 = 0.0f;
-    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
-        hitIds[i] = NO_ENTITY_ID;
-    }
-    hitCursor = 0;
-    spawn_particle_emitters();
-    update_by_state();
-    if (TEffect::source != NULL) {
-        sourceId = TEffect::source->get_entity_id();
-    }
-}
+#pragma pop

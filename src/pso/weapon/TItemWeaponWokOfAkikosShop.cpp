@@ -5,23 +5,23 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 
+TItem *TItemWeaponWokOfAkikosShop::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponWokOfAkikosShop(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponWokOfAkikosShop::TItemWeaponWokOfAkikosShop(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x800201);
+}
+
+TItemWeaponWokOfAkikosShop::~TItemWeaponWokOfAkikosShop() {}
+
 void TItemWeaponWokOfAkikosShop::draw_held_model() {
     NJS_OBJECT *saved_model = item_model;
     draw_weapon_model();
     item_model = second_model;
     draw_weapon_at_joint(35);
     item_model = saved_model;
-}
-
-TItemWeaponWokOfAkikosShop::~TItemWeaponWokOfAkikosShop() {}
-
-TItemWeaponWokOfAkikosShop::TItemWeaponWokOfAkikosShop(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x800201);
-}
-
-TItem *TItemWeaponWokOfAkikosShop::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponWokOfAkikosShop(tl_05, item);
-    }
-    return NULL;
 }

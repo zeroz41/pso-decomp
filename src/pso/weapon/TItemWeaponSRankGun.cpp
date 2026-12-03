@@ -5,9 +5,7 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
-TItemWeaponSRankGun::TItemWeaponSRankGun(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    impact_callback = spawn_weapon_impact_effect;
-}
+TItemWeaponSRankGun::~TItemWeaponSRankGun() {}
 
 TItem *TItemWeaponSRankGun::create(u8 *item) {
     if (item != NULL) {
@@ -16,4 +14,6 @@ TItem *TItemWeaponSRankGun::create(u8 *item) {
     return NULL;
 }
 
-TItemWeaponSRankGun::~TItemWeaponSRankGun() {}
+TItemWeaponSRankGun::TItemWeaponSRankGun(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+    impact_callback = spawn_weapon_impact_effect;
+}

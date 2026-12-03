@@ -8,18 +8,32 @@
 #include "pso/weapon/TExplosionCollider.h"
 #include "AngleUnits.h"
 
-void spawn_nug2000_wall_explosion(s32 item_id, const Vec *pos, Vec *velocity) {
-    TItemWeapon *weapon = static_cast<TItemWeapon *>(find_item_by_id(item_id));
-    if (weapon != NULL) {
-        spawn_fire_explosion_at(weapon, pos);
+TItemWeaponNug2000Bazooka::~TItemWeaponNug2000Bazooka() {}
+
+TItem *create_nug2000_bazooka(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponNug2000Bazooka(tl_05, item);
     }
+    return NULL;
 }
 
-void spawn_nug2000_hit_explosion(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
-    TItemWeapon *weapon = static_cast<TItemWeapon *>(find_item_by_id(item_id));
-    if (weapon != NULL) {
-        spawn_fire_explosion_at(weapon, &hit->target->bodies[hit->body].center);
-    }
+TItemWeaponNug2000Bazooka::TItemWeaponNug2000Bazooka(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(2);
+}
+
+void TItemWeaponNug2000Bazooka::emit_marker_effects() {
+    Vec origin;
+    get_joint_position(1, &origin);
+    fire_shot_at_target(&origin, second_model, 0);
+}
+
+void TItemWeaponNug2000Bazooka::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
+    desc->hit_effect = spawn_nug2000_hit_explosion;
+    desc->wall_effect = spawn_nug2000_wall_explosion;
+    desc->spin[0] = -ANGLE_DEGREES(90);
+    desc->particle = 443;
+    desc->trail_particle = 444;
+    desc->flags |= 0x80;
 }
 
 void spawn_fire_explosion_at(TItemWeapon *weapon, const Vec *pos) {
@@ -32,30 +46,16 @@ void spawn_fire_explosion_at(TItemWeapon *weapon, const Vec *pos) {
     new TFireExplosion(10.0f, &info.position, 0, tl_particle);
 }
 
-void TItemWeaponNug2000Bazooka::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
-    desc->hit_effect = spawn_nug2000_hit_explosion;
-    desc->wall_effect = spawn_nug2000_wall_explosion;
-    desc->spin[0] = -ANGLE_DEGREES(90);
-    desc->particle = 443;
-    desc->trail_particle = 444;
-    desc->flags |= 0x80;
-}
-
-void TItemWeaponNug2000Bazooka::emit_marker_effects() {
-    Vec origin;
-    get_joint_position(1, &origin);
-    fire_shot_at_target(&origin, second_model, 0);
-}
-
-TItemWeaponNug2000Bazooka::TItemWeaponNug2000Bazooka(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
-}
-
-TItem *create_nug2000_bazooka(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponNug2000Bazooka(tl_05, item);
+void spawn_nug2000_hit_explosion(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
+    TItemWeapon *weapon = static_cast<TItemWeapon *>(find_item_by_id(item_id));
+    if (weapon != NULL) {
+        spawn_fire_explosion_at(weapon, &hit->target->bodies[hit->body].center);
     }
-    return NULL;
 }
 
-TItemWeaponNug2000Bazooka::~TItemWeaponNug2000Bazooka() {}
+void spawn_nug2000_wall_explosion(s32 item_id, const Vec *pos, Vec *velocity) {
+    TItemWeapon *weapon = static_cast<TItemWeapon *>(find_item_by_id(item_id));
+    if (weapon != NULL) {
+        spawn_fire_explosion_at(weapon, pos);
+    }
+}

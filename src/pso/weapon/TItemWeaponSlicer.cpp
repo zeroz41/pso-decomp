@@ -15,31 +15,65 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 
+TItemWeaponSlicer::~TItemWeaponSlicer() {}
 
-void TItemWeaponSlicer::transform_model_node() {
-    s32 player_list;
+TItem *TItemWeaponSlicer::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSlicer(tl_05, item);
+    }
+    return NULL;
+}
 
-    switch (get_item_index()) {
+TItemWeaponSlicer::TItemWeaponSlicer(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(2);
+    rotation = 0;
+    switch (item[2]) {
+    case 6:
+        break;
     case 5:
-        player_list = get_model_node_counter();
-        switch (player_list) {
-        case 1:
-            rotate_matrix_x(0, rotation);
-            return;
-        case 2:
-            scale_current_matrix(&scale.x);
-            return;
-        }
+        scale.x = 1.0f;
+        scale.y = 1.0f;
+        scale.z = 1.0f;
         break;
     case 7:
-        switch (get_model_node_counter()) {
-        case 4:
-            post_translate_matrix(&scale.x);
-            return;
-        case 2:
-            rotate_matrix_z(0, rotation);
-            break;
+        scale.x = 0.0f;
+        scale.y = 0.0f;
+        scale.z = 0.0f;
+        break;
+    }
+}
+
+void TItemWeaponSlicer::update_attack() {
+    switch (get_item_index()) {
+    case 5:
+        ::approach_value(&scale.z, 0.2f, 1.0f);
+        if (1.0f <= scale.z) {
+            ::add_angle_clamped(&rotation, -ANGLE_DEGREES(60), 0);
         }
+    case 6:
+        return;
+    case 7:
+        ::approach_value(&scale.z, 1.6f, 0.0f);
+        ::add_angle_clamped(&rotation, ANGLE_DEGREES(60), 0);
+        break;
+    }
+}
+
+void TItemWeaponSlicer::update_idle() {
+    int limit;
+    switch (get_item_index()) {
+    case 5:
+        ::add_angle_clamped(&rotation, ANGLE_DEGREES(30), ANGLE_DEGREES(180));
+        limit = ANGLE_DEGREES(180);
+        if (limit <= rotation) {
+            ::approach_value(&scale.z, -0.1f, 0.6f);
+        }
+        break;
+    case 6:
+        break;
+    case 7:
+        ::approach_value(&scale.z, -0.7f, -2.8f);
+        ::add_angle_clamped(&rotation, -ANGLE_DEGREES(30), -ANGLE_DEGREES(180));
         break;
     }
 }
@@ -68,65 +102,30 @@ void TItemWeaponSlicer::emit_marker_effects() {
     TTecSlicer::create(&launch);
 }
 
-void TItemWeaponSlicer::update_idle() {
-    int limit;
+void TItemWeaponSlicer::transform_model_node() {
+    s32 player_list;
+
     switch (get_item_index()) {
     case 5:
-        ::add_angle_clamped(&rotation, ANGLE_DEGREES(30), ANGLE_DEGREES(180));
-        limit = ANGLE_DEGREES(180);
-        if (limit <= rotation) {
-            ::approach_value(&scale.z, -0.1f, 0.6f);
+        player_list = get_model_node_counter();
+        switch (player_list) {
+        case 1:
+            rotate_matrix_x(0, rotation);
+            return;
+        case 2:
+            scale_current_matrix(&scale.x);
+            return;
         }
         break;
-    case 6:
-        break;
     case 7:
-        ::approach_value(&scale.z, -0.7f, -2.8f);
-        ::add_angle_clamped(&rotation, -ANGLE_DEGREES(30), -ANGLE_DEGREES(180));
-        break;
-    }
-}
-
-void TItemWeaponSlicer::update_attack() {
-    switch (get_item_index()) {
-    case 5:
-        ::approach_value(&scale.z, 0.2f, 1.0f);
-        if (1.0f <= scale.z) {
-            ::add_angle_clamped(&rotation, -ANGLE_DEGREES(60), 0);
+        switch (get_model_node_counter()) {
+        case 4:
+            post_translate_matrix(&scale.x);
+            return;
+        case 2:
+            rotate_matrix_z(0, rotation);
+            break;
         }
-    case 6:
-        return;
-    case 7:
-        ::approach_value(&scale.z, 1.6f, 0.0f);
-        ::add_angle_clamped(&rotation, ANGLE_DEGREES(60), 0);
         break;
     }
 }
-
-TItemWeaponSlicer::TItemWeaponSlicer(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
-    rotation = 0;
-    switch (item[2]) {
-    case 6:
-        break;
-    case 5:
-        scale.x = 1.0f;
-        scale.y = 1.0f;
-        scale.z = 1.0f;
-        break;
-    case 7:
-        scale.x = 0.0f;
-        scale.y = 0.0f;
-        scale.z = 0.0f;
-        break;
-    }
-}
-
-TItem *TItemWeaponSlicer::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSlicer(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemWeaponSlicer::~TItemWeaponSlicer() {}

@@ -7,21 +7,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-void TItemWeaponSBeatsBlade::update_idle() { ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), ANGLE_DEGREES(60)); }
-
-void TItemWeaponSBeatsBlade::update_attack() { ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(10), 0); }
-
-void TItemWeaponSBeatsBlade::transform_model_node() {
-    if (get_model_node_counter() > 0) {
-        rotate_matrix_x(NULL, rotation_x);
-    }
-}
-
-TItemWeaponSBeatsBlade::TItemWeaponSBeatsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    rotation_x = ANGLE_DEGREES(60);
-    set_weapon_flags(0x600);
-}
-
+TItemWeaponSBeatsBlade::~TItemWeaponSBeatsBlade() {}
 
 TItem *TItemWeaponSBeatsBlade::create(u8 *item) {
     if (item != NULL) {
@@ -30,4 +16,17 @@ TItem *TItemWeaponSBeatsBlade::create(u8 *item) {
     return NULL;
 }
 
-TItemWeaponSBeatsBlade::~TItemWeaponSBeatsBlade() {}
+TItemWeaponSBeatsBlade::TItemWeaponSBeatsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    rotation_x = ANGLE_DEGREES(60);
+    set_weapon_flags(0x600);
+}
+
+void TItemWeaponSBeatsBlade::transform_model_node() {
+    if (get_model_node_counter() > 0) {
+        rotate_matrix_x(NULL, rotation_x);
+    }
+}
+
+void TItemWeaponSBeatsBlade::update_attack() { ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(10), 0); }
+
+void TItemWeaponSBeatsBlade::update_idle() { ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), ANGLE_DEGREES(60)); }

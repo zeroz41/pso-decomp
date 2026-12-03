@@ -3,7 +3,6 @@
 #include "pso/item/TItemBuff.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
-
 void TItemBuff::free_all_and_init() {
     s32 i;
     char **table;

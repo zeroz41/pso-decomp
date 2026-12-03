@@ -18,8 +18,6 @@ extern const CollisionBody equip_anchor_body = {
 };
 const char *TItemEffEquip::class_name = "TItemEffEquip";
 
-#pragma defer_codegen on
-
 TItemEffEquipAnchor::TItemEffEquipAnchor(TObject *parent, u16 client_id, s32 node) : TObjCollidable(parent) {
     this->client_id = client_id;
     this->node = node;

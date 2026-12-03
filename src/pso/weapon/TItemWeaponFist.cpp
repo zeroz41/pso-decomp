@@ -12,48 +12,35 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include <ginja/MatrixReflect.h>
 
-
-void TItemWeaponFist::on_unequipped() {
-    owner->attack_state.set_evp(1.0f);
-}
-
-
-void TItemWeaponFist::on_equipped() {
-    f32 scale;
-    u8 item_index;
-
-    scale = 1.0f;
-    item_index = get_item_index();
-    switch ((s32) item_index) {
-    case 0:
-        scale = 1.05f;
-        break;
-    case 1:
-        scale = 1.1f;
-        break;
-    case 2:
-        scale = 1.15f;
-        break;
-    case 3:
-        scale = 1.2f;
-        break;
-    }
-    owner->attack_state.set_evp(scale);
-}
-
-
 s32 knuckle_second_hand_pass;
 
-void TItemWeaponFist::transform_model_node() {
-    ReflectionPlane plane;
-    if ((get_model_node_counter() == 0) && (get_item_index() == 3) && (knuckle_second_hand_pass != 0)) {
-        plane.point.z = 0.0f;
-        plane.point.y = 0.0f;
-        plane.point.x = 0.0f;
-        plane.normal.z = 0.0f;
-        plane.normal.y = 0.0f;
-        plane.normal.x = 1.0f;
-        reflect_matrix_in_plane(NULL, &plane);
+// Joint each knuckle marker effect is spawned at, three per row.
+s32 knuckle_marker_joint_table[18] = {
+    0x09, 0x12, 0x30, 0x30, 0x12, 0x12, 0x30, 0x30, 0x30,
+    0x23, 0x30, 0x30, 0x23, 0x30, 0x12, 0x30, 0x12, 0x12,
+};
+
+TItemWeaponFist::~TItemWeaponFist() {
+
+}
+
+TItem *TItemWeaponFist::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponFist(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponFist::TItemWeaponFist(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x241);
+}
+
+void TItemWeaponFist::draw_held_model() {
+    if (get_item_index() == 3) {
+        knuckle_second_hand_pass = 0;
+        draw_weapon_model();
+        knuckle_second_hand_pass = 1;
+        draw_weapon_at_joint(35);
     }
 }
 
@@ -80,33 +67,42 @@ void TItemWeaponFist::emit_marker_effects() {
   }
 }
 
-// Joint each knuckle marker effect is spawned at, three per row.
-s32 knuckle_marker_joint_table[18] = {
-    0x09, 0x12, 0x30, 0x30, 0x12, 0x12, 0x30, 0x30, 0x30,
-    0x23, 0x30, 0x30, 0x23, 0x30, 0x12, 0x30, 0x12, 0x12,
-};
-
-
-void TItemWeaponFist::draw_held_model() {
-    if (get_item_index() == 3) {
-        knuckle_second_hand_pass = 0;
-        draw_weapon_model();
-        knuckle_second_hand_pass = 1;
-        draw_weapon_at_joint(35);
+void TItemWeaponFist::transform_model_node() {
+    ReflectionPlane plane;
+    if ((get_model_node_counter() == 0) && (get_item_index() == 3) && (knuckle_second_hand_pass != 0)) {
+        plane.point.z = 0.0f;
+        plane.point.y = 0.0f;
+        plane.point.x = 0.0f;
+        plane.normal.z = 0.0f;
+        plane.normal.y = 0.0f;
+        plane.normal.x = 1.0f;
+        reflect_matrix_in_plane(NULL, &plane);
     }
 }
 
-TItemWeaponFist::TItemWeaponFist(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x241);
-}
+void TItemWeaponFist::on_equipped() {
+    f32 scale;
+    u8 item_index;
 
-TItem *TItemWeaponFist::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponFist(tl_05, item);
+    scale = 1.0f;
+    item_index = get_item_index();
+    switch ((s32) item_index) {
+    case 0:
+        scale = 1.05f;
+        break;
+    case 1:
+        scale = 1.1f;
+        break;
+    case 2:
+        scale = 1.15f;
+        break;
+    case 3:
+        scale = 1.2f;
+        break;
     }
-    return NULL;
+    owner->attack_state.set_evp(scale);
 }
 
-TItemWeaponFist::~TItemWeaponFist() {
-
+void TItemWeaponFist::on_unequipped() {
+    owner->attack_state.set_evp(1.0f);
 }

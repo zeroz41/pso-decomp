@@ -10,6 +10,22 @@
 // launch_shot angles of the five shots (straight, then two pairs fanned out).
 const s32 five_joint_shot_angle_table[5] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25)};
 
+TItemWeaponSpreadNeedle::~TItemWeaponSpreadNeedle() {}
+
+TItem *TItemWeaponSpreadNeedle::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSpreadNeedle(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponSpreadNeedle::TItemWeaponSpreadNeedle(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(2);
+    hit_callback = (WeaponHitCallback)spawn_target_needle;
+    impact_callback = spawn_needle_wall_impact;
+    shot_callback = TItemShootModel::create_shoot_model;
+}
+
 void TItemWeaponSpreadNeedle::emit_marker_effects() {
     Vec pos;
 
@@ -24,19 +40,3 @@ void TItemWeaponSpreadNeedle::emit_marker_effects() {
     get_joint_position(1, &pos);
     launch_shot(&pos, 4, five_joint_shot_angle_table[4], 1);
 }
-
-TItemWeaponSpreadNeedle::TItemWeaponSpreadNeedle(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
-    hit_callback = (WeaponHitCallback)spawn_target_needle;
-    impact_callback = spawn_needle_wall_impact;
-    shot_callback = TItemShootModel::create_shoot_model;
-}
-
-TItem *TItemWeaponSpreadNeedle::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSpreadNeedle(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemWeaponSpreadNeedle::~TItemWeaponSpreadNeedle() {}

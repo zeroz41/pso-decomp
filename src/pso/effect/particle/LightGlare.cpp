@@ -9,7 +9,6 @@
 #include "pso/effect/particle/TParticle.h"
 #include "pso/effect/particle/TParticleBallistic.h"
 
-
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <ginja/ScreenQuadDraw.h>
@@ -31,8 +30,6 @@
 #include <ginja/MatrixVector.h>
 #include "pso/effect/sprite/TQuadSprite.h"
 
-#pragma defer_codegen on
-
 s32 light_glare_enabled = 1;
 
 TLightGlare::TLightGlare(ObjectSetData *set_data, TObject *parent) : TObjBase(parent) {
@@ -44,6 +41,7 @@ TLightGlare::TLightGlare(ObjectSetData *set_data, TObject *parent) : TObjBase(pa
 TLightGlare::~TLightGlare() {
 
 }
+
 
 void TLightGlare::run_task() {
     Vec forward;
@@ -81,6 +79,7 @@ void TLightGlare::run_task() {
         }
     }
 }
+
 
 void TLightGlare::render() {
     NJS_COLOR color;

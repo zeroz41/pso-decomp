@@ -7,8 +7,20 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
+TItem *TItemToolMoonAtomizer::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemToolMoonAtomizer(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemToolMoonAtomizer::TItemToolMoonAtomizer(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+
+TItemToolMoonAtomizer::~TItemToolMoonAtomizer() {}
+
 #pragma push
 #pragma scheduling off
+
 void TItemToolMoonAtomizer::apply_use_effect() {
     LockOnActionSlot *slot;
     TLockOnCursor *cursor;
@@ -25,14 +37,3 @@ void TItemToolMoonAtomizer::apply_use_effect() {
     }
 }
 #pragma pop
-
-TItemToolMoonAtomizer::~TItemToolMoonAtomizer() {}
-
-TItemToolMoonAtomizer::TItemToolMoonAtomizer(TObject *parent, u8 *item) : TItemObject(parent, item) {}
-
-TItem *TItemToolMoonAtomizer::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemToolMoonAtomizer(tl_05, item);
-    }
-    return NULL;
-}

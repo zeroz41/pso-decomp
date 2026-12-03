@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/weapon/shoot/TItemShootModel.h"
 #include "pso/effect/TEffStarLight2D.h"
 #include "pso/weapon/TItemWeaponDrillLauncher.h"

@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/player/PlayerClassStats.h"
 #include "pso/player/WeaponSpecialEffects.h"
 #include "pso/player/PhotonBlastRequests.h"

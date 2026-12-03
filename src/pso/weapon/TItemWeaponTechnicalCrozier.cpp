@@ -7,6 +7,18 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
+TItemWeaponTechnicalCrozier::~TItemWeaponTechnicalCrozier() {}
+
+TItem *TItemWeaponTechnicalCrozier::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponTechnicalCrozier(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponTechnicalCrozier::TItemWeaponTechnicalCrozier(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x22);
+}
 
 void TItemWeaponTechnicalCrozier::emit_marker_effects() {
     Vec pos;
@@ -21,19 +33,3 @@ void TItemWeaponTechnicalCrozier::emit_marker_effects() {
     }
     update_active_game_effect();
 }
-
-
-TItemWeaponTechnicalCrozier::TItemWeaponTechnicalCrozier(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
-}
-
-
-TItem *TItemWeaponTechnicalCrozier::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponTechnicalCrozier(tl_05, item);
-    }
-    return NULL;
-}
-
-
-TItemWeaponTechnicalCrozier::~TItemWeaponTechnicalCrozier() {}

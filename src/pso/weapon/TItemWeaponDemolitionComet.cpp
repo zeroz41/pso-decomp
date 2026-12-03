@@ -6,6 +6,30 @@
 #include <ginja/MatrixTransforms.h>
 #include "pso/system/task/TMainTask.h"
 
+TItem *TItemWeaponDemolitionComet::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponDemolitionComet(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponDemolitionComet::TItemWeaponDemolitionComet(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    z_offset = 0.0f;
+    alpha_offset = 1.0f;
+}
+
+TItemWeaponDemolitionComet::~TItemWeaponDemolitionComet() {}
+
+void TItemWeaponDemolitionComet::update_attack() {
+    ::approach_value(&z_offset, -1.0f, 0.0f);
+    ::approach_value(&alpha_offset, 0.2f, 0.0f);
+}
+
+void TItemWeaponDemolitionComet::update_idle() {
+    ::approach_value(&z_offset, 0.5f, 5.0f);
+    ::approach_value(&alpha_offset, -0.1f, -1.0f);
+}
+
 void TItemWeaponDemolitionComet::transform_model_node() {
     switch (get_model_node_counter()) {
     case 2: {
@@ -20,28 +44,4 @@ void TItemWeaponDemolitionComet::transform_model_node() {
         translate_matrix(0, 0.0f, 0.0f, z_offset);
         break;
     }
-}
-
-void TItemWeaponDemolitionComet::update_idle() {
-    ::approach_value(&z_offset, 0.5f, 5.0f);
-    ::approach_value(&alpha_offset, -0.1f, -1.0f);
-}
-
-void TItemWeaponDemolitionComet::update_attack() {
-    ::approach_value(&z_offset, -1.0f, 0.0f);
-    ::approach_value(&alpha_offset, 0.2f, 0.0f);
-}
-
-TItemWeaponDemolitionComet::~TItemWeaponDemolitionComet() {}
-
-TItemWeaponDemolitionComet::TItemWeaponDemolitionComet(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    z_offset = 0.0f;
-    alpha_offset = 1.0f;
-}
-
-TItem *TItemWeaponDemolitionComet::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponDemolitionComet(tl_05, item);
-    }
-    return NULL;
 }

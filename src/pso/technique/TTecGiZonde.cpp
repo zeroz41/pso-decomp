@@ -21,29 +21,76 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
-
 const char *TTecGiZonde_name_ref = "TTecGiZonde";
 
-void TTecGiZonde::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIZONDE, level, NO_ENTITY_ID);
-    params.copy(scaled);
-    if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].per_level * level);
-        return;
+// The chain starts at `pos` with no facing (angle 0).
+TTecGiZonde::TTecGiZonde(TObjBase *source, Vec *pos, TargetCursorList *targets, s32 level) : TTecShot(source, pos, 0, level) {
+    s32 h;
+    m_name = TTecGiZonde_name_ref;
+    init_parameters();
+    copy_technique_target_list(&this->targetList, targets);
+    switch (band) {
+    case 0:
+        if ((h = play_sound_effect(0x4002A509, &position, 0, 0)) >= 0) {
+            set_sound_pitch_request(h, 0x100, 0);
+        }
+        break;
+    case 1:
+        play_sound_effect(0x4002A509, &position, 0, 0);
+        break;
+    case 2:
+    case 3:
+        if ((h = play_sound_effect(0x4002A509, &position, 0, 0)) >= 0) {
+            set_sound_pitch_request(h, -0x180, 0);
+        }
+        break;
+    case 4:
+        if ((h = play_sound_effect(0x4002A509, &position, 0, 0)) >= 0) {
+            set_sound_pitch_request(h, -0x250, 0);
+        }
+        break;
+    case 5:
+        if ((h = play_sound_effect(0x4002A509, &position, 0, 0)) >= 0) {
+            set_sound_pitch_request(h, -0x100, 0);
+        }
+        break;
     }
-    params.power = params.power + (f32)(params.power_per_level * level);
-    if (is_technique_ready()) {
-        params.power = params.power * technique_scale_table[TECHNIQUE_GIZONDE].power;
+    if (this->source != NULL) {
+        sourceId = this->source->get_entity_id();
     }
-
 }
 
+void TTecGiZonde::run_task() {
+    this->source = find_entity_by_id(this->sourceId);
+    if (this->source == NULL) {
+        queue_destruction();
+        return;
+    }
+    if ((s32) this->targetList.count == 0) {
+        queue_destruction();
+        return;
+    }
+    if (find_chain_targets() == 1) {
+        deliver_chain_hits();
+    }
+    queue_destruction();
+}
 
-void TTecGiZonde::apply_to_target(TObjChara *target) {
-    DirectAttackPayload hit;
-    hit.kind = 3;
-    hit.power = this->params.power;
-    target->receive_direct_attack(this->source, hit, 0, TECHNIQUE_GIZONDE, -1);
+void TTecGiZonde::deliver_chain_hits() {
+    s32 i;
+    TObjCollidable *actor;
+    for (i = 0; i < targetList.count; i++) {
+        actor = find_entity_by_id(targetList.records[i].id);
+        if (TObject::is_parents_unqueued(actor) && TObjCollidable::is_valid_and_active(actor)) {
+            apply_to_target((TObjChara *)actor);
+        }
+    }
+}
+
+TTecGiZonde::~TTecGiZonde() {}
+
+void TTecGiZonde::create(TObjBase *caster, Vec *pos, TargetCursorList *targets, s32 level) {
+    new TTecGiZonde(caster, pos, targets, level);
 }
 
 s32 TTecGiZonde::find_chain_targets() {
@@ -156,71 +203,23 @@ s32 TTecGiZonde::find_chain_targets() {
     return 1;
 }
 
-void TTecGiZonde::create(TObjBase *caster, Vec *pos, TargetCursorList *targets, s32 level) {
-    new TTecGiZonde(caster, pos, targets, level);
+void TTecGiZonde::apply_to_target(TObjChara *target) {
+    DirectAttackPayload hit;
+    hit.kind = 3;
+    hit.power = this->params.power;
+    target->receive_direct_attack(this->source, hit, 0, TECHNIQUE_GIZONDE, -1);
 }
 
-TTecGiZonde::~TTecGiZonde() {}
-
-void TTecGiZonde::deliver_chain_hits() {
-    s32 i;
-    TObjCollidable *actor;
-    for (i = 0; i < targetList.count; i++) {
-        actor = find_entity_by_id(targetList.records[i].id);
-        if (TObject::is_parents_unqueued(actor) && TObjCollidable::is_valid_and_active(actor)) {
-            apply_to_target((TObjChara *)actor);
-        }
-    }
-}
-
-void TTecGiZonde::run_task() {
-    this->source = find_entity_by_id(this->sourceId);
-    if (this->source == NULL) {
-        queue_destruction();
+void TTecGiZonde::init_parameters() {
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIZONDE, level, NO_ENTITY_ID);
+    params.copy(scaled);
+    if (level >= 15 && !is_technique_ready()) {
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].per_level * level);
         return;
     }
-    if ((s32) this->targetList.count == 0) {
-        queue_destruction();
-        return;
+    params.power = params.power + (f32)(params.power_per_level * level);
+    if (is_technique_ready()) {
+        params.power = params.power * technique_scale_table[TECHNIQUE_GIZONDE].power;
     }
-    if (find_chain_targets() == 1) {
-        deliver_chain_hits();
-    }
-    queue_destruction();
-}
-// The chain starts at `pos` with no facing (angle 0).
-TTecGiZonde::TTecGiZonde(TObjBase *source, Vec *pos, TargetCursorList *targets, s32 level) : TTecShot(source, pos, 0, level) {
-    s32 h;
-    m_name = TTecGiZonde_name_ref;
-    init_parameters();
-    copy_technique_target_list(&this->targetList, targets);
-    switch (band) {
-    case 0:
-        if ((h = play_sound_effect(0x4002A509, &position, 0, 0)) >= 0) {
-            set_sound_pitch_request(h, 0x100, 0);
-        }
-        break;
-    case 1:
-        play_sound_effect(0x4002A509, &position, 0, 0);
-        break;
-    case 2:
-    case 3:
-        if ((h = play_sound_effect(0x4002A509, &position, 0, 0)) >= 0) {
-            set_sound_pitch_request(h, -0x180, 0);
-        }
-        break;
-    case 4:
-        if ((h = play_sound_effect(0x4002A509, &position, 0, 0)) >= 0) {
-            set_sound_pitch_request(h, -0x250, 0);
-        }
-        break;
-    case 5:
-        if ((h = play_sound_effect(0x4002A509, &position, 0, 0)) >= 0) {
-            set_sound_pitch_request(h, -0x100, 0);
-        }
-        break;
-    }
-    if (this->source != NULL) {
-        sourceId = this->source->get_entity_id();
-    }
+
 }

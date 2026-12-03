@@ -11,35 +11,36 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-void TItemWeaponBelraCannon::emit_marker_effects() {
-    Vec v;
-    if (is_mode_two_and_ready()) {
-        shot_callback = belra_cannon_create_extra_shot;
-        shot_ready = 0;
-        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)belra_cannon_return_timer, 30);
-        launch_rare_weapon_special(0, 1, 1.0f);
-    } else {
-        shot_callback = belra_cannon_create_shot;
-        shot_ready = 0;
-        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)belra_cannon_return_timer, 30);
-        get_joint_position(1, &v);
-        launch_shot(&v, 0, 0, 1);
+TItem *TItemWeaponBelraCannon::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponBelraCannon(tl_05, item);
     }
+    return NULL;
 }
 
-void TItemWeaponBelraCannon::update_weapon() {
-    NJS_OBJECT *model = item_model;
-    if (model != NULL) {
-        NJS_OBJECT *child = model->child;
-        u32 flags = child->evalflags;
-        if (shot_ready == 1) {
-            if (flags & 8) {
-                child->evalflags = flags & ~8;
+TItemWeaponBelraCannon::TItemWeaponBelraCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    effect_flags.set(0x20);
+    shot_speed = 7.0f;
+    set_weapon_flags(2);
+    shot_ready = 1;
+}
+
+TItemWeaponBelraCannon::~TItemWeaponBelraCannon() {}
+
+TItemShoot *belra_cannon_create_shot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
+    TItemShoot *shot = TItemShootModel::create_shoot_model(owner, pos, dir, life);
+    if (shot != NULL) {
+        NJS_OBJECT *model = owner->second_model;
+        if (model != NULL) {
+            u32 flags = model->evalflags;
+            if ((flags & (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) == (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) {
+                model->evalflags = flags & ~NJD_EVAL_UNIT_ANG;
+                model->ang[0] = -ANGLE_DEGREES(90);
+                model->ang[2] = ANGLE_DEGREES(180);
             }
-        } else if (!(flags & 8)) {
-            child->evalflags = flags | 8;
         }
     }
+    return shot;
 }
 
 TItemShoot *belra_cannon_create_extra_shot(TItemWeapon *player, const Vec *pos, const Vec *dir, f32 life) {
@@ -66,34 +67,33 @@ TItemShoot *belra_cannon_create_extra_shot(TItemWeapon *player, const Vec *pos, 
     return model_shot;
 }
 
-TItemShoot *belra_cannon_create_shot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
-    TItemShoot *shot = TItemShootModel::create_shoot_model(owner, pos, dir, life);
-    if (shot != NULL) {
-        NJS_OBJECT *model = owner->second_model;
-        if (model != NULL) {
-            u32 flags = model->evalflags;
-            if ((flags & (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) == (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) {
-                model->evalflags = flags & ~NJD_EVAL_UNIT_ANG;
-                model->ang[0] = -ANGLE_DEGREES(90);
-                model->ang[2] = ANGLE_DEGREES(180);
+void TItemWeaponBelraCannon::update_weapon() {
+    NJS_OBJECT *model = item_model;
+    if (model != NULL) {
+        NJS_OBJECT *child = model->child;
+        u32 flags = child->evalflags;
+        if (shot_ready == 1) {
+            if (flags & 8) {
+                child->evalflags = flags & ~8;
             }
+        } else if (!(flags & 8)) {
+            child->evalflags = flags | 8;
         }
     }
-    return shot;
 }
 
-TItemWeaponBelraCannon::~TItemWeaponBelraCannon() {}
-
-TItemWeaponBelraCannon::TItemWeaponBelraCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_flags.set(0x20);
-    shot_speed = 7.0f;
-    set_weapon_flags(2);
-    shot_ready = 1;
-}
-
-TItem *TItemWeaponBelraCannon::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponBelraCannon(tl_05, item);
+void TItemWeaponBelraCannon::emit_marker_effects() {
+    Vec v;
+    if (is_mode_two_and_ready()) {
+        shot_callback = belra_cannon_create_extra_shot;
+        shot_ready = 0;
+        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)belra_cannon_return_timer, 30);
+        launch_rare_weapon_special(0, 1, 1.0f);
+    } else {
+        shot_callback = belra_cannon_create_shot;
+        shot_ready = 0;
+        TItemAttacker::spawn_item_timer(this, (ItemTimerCallback)belra_cannon_return_timer, 30);
+        get_joint_position(1, &v);
+        launch_shot(&v, 0, 0, 1);
     }
-    return NULL;
 }

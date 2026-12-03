@@ -2,6 +2,19 @@
 #include "pso/weapon/TItemWeaponMusashi.h"
 #include "pso/system/task/TMainTask.h"
 
+TItemWeaponMusashi::~TItemWeaponMusashi() {}
+
+TItem *TItemWeaponMusashi::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponMusashi(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponMusashi::TItemWeaponMusashi(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x201);
+}
+
 void TItemWeaponMusashi::draw_held_model() {
     NJS_OBJECT *second;
     NJS_OBJECT *model;
@@ -17,16 +30,3 @@ void TItemWeaponMusashi::draw_held_model() {
     update_trail_slot(1);
     item_model = model;
 }
-
-TItemWeaponMusashi::TItemWeaponMusashi(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x201);
-}
-
-TItem *TItemWeaponMusashi::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponMusashi(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemWeaponMusashi::~TItemWeaponMusashi() {}

@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/player/TEquippedWeaponDrawTask.h"
 #include <ginja/MatrixStack.h>
 #include "types.h"

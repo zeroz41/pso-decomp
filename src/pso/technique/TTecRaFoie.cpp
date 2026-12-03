@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 #include "pso/system/BmlAccessors.h"

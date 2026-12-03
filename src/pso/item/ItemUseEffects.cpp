@@ -6,54 +6,16 @@
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 
-// Hits the owner with a direct attack of the given kind (15-18 by the use
-// effects below) and no power.
-void TItemToolUseEffect::inflict_status(s32 kind) {
-    if (owner != NULL) {
-        DirectAttackPayload payload;
-        payload.kind = kind;
-        payload.power = 0.0f;
-        owner->receive_direct_attack(owner, payload, NULL, -1, -1);
+TItem *TItemToolUseEffect::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemToolUseEffect(tl_05, item);
     }
+    return NULL;
 }
 
-// The use effects, picked by apply_use_effect from the item's technique byte: kinds 15-18 are poison, paralysis, slow and confusion.
-void TItemToolUseEffect::inflict_confusion() {
-    inflict_status(18);
-}
+TItemToolUseEffect::TItemToolUseEffect(TObject *parent, u8 *item) : TItemObject(parent, item) {}
 
-void TItemToolUseEffect::inflict_slow() {
-    inflict_status(17);
-}
-
-void TItemToolUseEffect::inflict_shock() {
-    if (owner->is_locally_controlled()) {
-        owner->apply_shock_status();
-    }
-}
-
-void TItemToolUseEffect::inflict_paralysis() {
-    inflict_status(16);
-}
-
-void TItemToolUseEffect::inflict_poison() {
-    inflict_status(15);
-}
-
-void TItemToolUseEffect::restore_hp() {
-    add_actor_hp(owner, owner->get_hpmax());
-}
-
-void TItemToolUseEffect::restore_tp() {
-    add_actor_tp(owner, owner->get_tpmax());
-}
-
-// The Star Atomizer's effect (see send_nearby_player_ids).
-void TItemToolUseEffect::send_nearby_players() {
-    owner->send_nearby_player_ids(10000.0f);
-}
-
-void TItemToolUseEffect::no_effect() {}
+TItemToolUseEffect::~TItemToolUseEffect() {}
 
 void TItemToolUseEffect::apply_use_effect() {
     void (TItemToolUseEffect::*effects[9])() = {
@@ -68,13 +30,51 @@ void TItemToolUseEffect::apply_use_effect() {
     }
 }
 
-TItemToolUseEffect::~TItemToolUseEffect() {}
+// The use effects, picked by apply_use_effect from the item's technique byte: kinds 15-18 are poison, paralysis, slow and confusion.
+void TItemToolUseEffect::no_effect() {}
 
-TItemToolUseEffect::TItemToolUseEffect(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+// The Star Atomizer's effect (see send_nearby_player_ids).
+void TItemToolUseEffect::send_nearby_players() {
+    owner->send_nearby_player_ids(10000.0f);
+}
 
-TItem *TItemToolUseEffect::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemToolUseEffect(tl_05, item);
+void TItemToolUseEffect::restore_tp() {
+    add_actor_tp(owner, owner->get_tpmax());
+}
+
+void TItemToolUseEffect::restore_hp() {
+    add_actor_hp(owner, owner->get_hpmax());
+}
+
+void TItemToolUseEffect::inflict_poison() {
+    inflict_status(15);
+}
+
+void TItemToolUseEffect::inflict_paralysis() {
+    inflict_status(16);
+}
+
+void TItemToolUseEffect::inflict_shock() {
+    if (owner->is_locally_controlled()) {
+        owner->apply_shock_status();
     }
-    return NULL;
+}
+
+void TItemToolUseEffect::inflict_slow() {
+    inflict_status(17);
+}
+
+void TItemToolUseEffect::inflict_confusion() {
+    inflict_status(18);
+}
+
+// Hits the owner with a direct attack of the given kind (15-18 by the use
+// effects above) and no power.
+void TItemToolUseEffect::inflict_status(s32 kind) {
+    if (owner != NULL) {
+        DirectAttackPayload payload;
+        payload.kind = kind;
+        payload.power = 0.0f;
+        owner->receive_direct_attack(owner, payload, NULL, -1, -1);
+    }
 }

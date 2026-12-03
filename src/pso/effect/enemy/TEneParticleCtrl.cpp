@@ -12,18 +12,7 @@ CollisionBody TEneParticleCtrl::collision_body = {{0.0f, 0.0f, 0.0f}, 20.0f, 0.0
 
 const char *TEneParticleCtrl::class_name = "TEneParticleCtrl";
 
-Vec *TEneParticleCtrl::get_center() { return get_position_ptr(); }
-
-void TEneParticleCtrl::set_param(s32 index) { if (particle) particle->set_param_ptr(index); }
-void TEneParticleCtrl::free_particle_ctrl() { if (particle) particle->enable(); }
-
-TEneParticleCtrl::~TEneParticleCtrl() {
-    if (particle != NULL) {
-        TParticleCtrl::release(particle);
-    }
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
+Vec *TEneParticleCtrl::get_position_ptr() { return &position; }
 
 TEneParticleCtrl::TEneParticleCtrl(TObjChara *owner, s32 effect_index) : TObjCollidable(owner) {
     m_name = class_name;
@@ -40,4 +29,15 @@ TEneParticleCtrl::TEneParticleCtrl(TObjChara *owner, s32 effect_index) : TObjCol
     }
 }
 
-Vec *TEneParticleCtrl::get_position_ptr() { return &position; }
+TEneParticleCtrl::~TEneParticleCtrl() {
+    if (particle != NULL) {
+        TParticleCtrl::release(particle);
+    }
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+void TEneParticleCtrl::free_particle_ctrl() { if (particle) particle->enable(); }
+
+void TEneParticleCtrl::set_param(s32 index) { if (particle) particle->set_param_ptr(index); }
+
+Vec *TEneParticleCtrl::get_center() { return get_position_ptr(); }

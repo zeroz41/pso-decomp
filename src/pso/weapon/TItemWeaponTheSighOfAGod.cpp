@@ -12,8 +12,27 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"
 
-extern "C" {
+TItem *TItemWeaponTheSighOfAGod::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponTheSighOfAGod(tl_05, item);
+    }
+    return NULL;
+}
 
+TItemWeaponTheSighOfAGod::TItemWeaponTheSighOfAGod(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    effect_flags.set(0x20);
+    set_weapon_flags(0x22);
+    set_technique_roll_range(5);
+}
+
+TItemWeaponTheSighOfAGod::~TItemWeaponTheSighOfAGod() {}
+
+void TItemWeaponTheSighOfAGod::on_equipped() {
+    roll_technique();
+    roll_technique();
+}
+
+extern "C" {
 
 void TItemWeaponTheSighOfAGod::emit_marker_effects() {
     CapturedTargetList *state;
@@ -47,24 +66,4 @@ void TItemWeaponTheSighOfAGod::emit_marker_effects() {
     }
 }
 
-}
-
-void TItemWeaponTheSighOfAGod::on_equipped() {
-    roll_technique();
-    roll_technique();
-}
-
-TItemWeaponTheSighOfAGod::~TItemWeaponTheSighOfAGod() {}
-
-TItemWeaponTheSighOfAGod::TItemWeaponTheSighOfAGod(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    effect_flags.set(0x20);
-    set_weapon_flags(0x22);
-    set_technique_roll_range(5);
-}
-
-TItem *TItemWeaponTheSighOfAGod::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponTheSighOfAGod(tl_05, item);
-    }
-    return NULL;
 }

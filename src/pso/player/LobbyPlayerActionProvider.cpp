@@ -184,30 +184,90 @@ BmlMotionEntry lobby_female_motions[56];
 u8 *lobby_action_motion_buffer;
 FlagWord lobby_loaded_motion_sets;
 
-int LobbyPlayerActionProvider::get_run_action() {
-    s32 t = get_body_type();
-    s32 r = 2;
-    if (t == 2) {
-        r = 5;
+LobbyPlayerActionProvider::LobbyPlayerActionProvider() {}
+
+LobbyPlayerActionProvider::~LobbyPlayerActionProvider() {}
+
+void init_lobby_player_actions() {
+    set_player_action_provider_selector(0);
+    if (alloc_lobby_action_motion_buffer() == NULL) {
+        set_player_action_provider_selector(1);
+        return;
     }
-    return r;
+    TPlyPhotonChair::load_resources();
 }
 
-int LobbyPlayerActionProvider::get_walk_action() {
-    s32 t = get_body_type();
-    s32 r = 1;
-    if (t == 2) {
-        r = 4;
+void release_lobby_player_actions() {
+    TPlyPhotonChair::free_static_model();
+    free_lobby_action_motion_buffer();
+    set_player_action_provider_selector(0);
+    LobbyPlayerActionProvider::clear_loaded_motions();
+}
+
+u8 *alloc_lobby_action_motion_buffer() {
+    return lobby_action_motion_buffer = new u8[0x1C0000];
+}
+
+void free_lobby_action_motion_buffer() {
+    if (lobby_action_motion_buffer != NULL) {
+        delete[] lobby_action_motion_buffer;
+        lobby_action_motion_buffer = NULL;
     }
-    return r;
 }
 
-int LobbyPlayerActionProvider::get_idle_action() {
-    return ((get_body_type() - 2) == 0) ? 3 : 0;
+int LobbyPlayerActionProvider::load_motions(s32) {
+    if (male_motions_loaded() == 0) {
+        set_male_motions_loaded();
+        load_action_motion_pairs(0, 0, 0);
+    }
+    if (female_motions_loaded() == 0) {
+        set_female_motions_loaded();
+        load_action_motion_pairs(1, 1, 0);
+    }
+    return 1;
 }
 
-u8 *LobbyPlayerActionProvider::get_cell_address(s32 set, s32 slot) {
-    return lobby_action_motion_buffer + (slot + set * get_motion_count()) * PLAYER_MOTION_CELL_SIZE;
+int LobbyPlayerActionProvider::load_motion_set(s32, s32, s32) { return 1; }
+
+const TObjMotionAction *LobbyPlayerActionProvider::get_motion_actions(s32 body_type, s32) {
+    s32 gender = get_gender(body_type);
+    if (is_valid_body_type(gender)) {
+        return *lobby_action_tables[gender];
+    }
+    return NULL;
+}
+
+const s32 *LobbyPlayerActionProvider::get_motion_files(s32 body_type, s32 motion_type) {
+    if (!is_valid_body_type(body_type)) {
+        return NULL;
+    }
+    if (is_valid_motion_type(motion_type)) {
+        return town_player_motion_clip_index_tables[body_type][motion_type];
+    }
+    return NULL;
+}
+
+int LobbyPlayerActionProvider::get_motion_file(s32 body_type, s32 motion_type, s32 slot) {
+    return town_player_motion_clip_index_tables[body_type][motion_type][slot];
+}
+
+BmlMotionEntry *LobbyPlayerActionProvider::get_motion_list(s32 body_type) {
+    switch (get_gender(body_type)) {
+    case 0:
+        return lobby_male_motions;
+    case 1:
+        return lobby_female_motions;
+    default:
+        return NULL;
+    }
+}
+
+BmlMotionEntry *LobbyPlayerActionProvider::get_current_motion_list() {
+    return get_motion_list(get_body_type());
+}
+
+int LobbyPlayerActionProvider::get_gender() {
+    return get_gender(get_body_type());
 }
 
 int LobbyPlayerActionProvider::get_gender(s32 body_type) {
@@ -225,88 +285,28 @@ int LobbyPlayerActionProvider::get_gender(s32 body_type) {
     }
 }
 
-int LobbyPlayerActionProvider::get_gender() {
-    return get_gender(get_body_type());
+u8 *LobbyPlayerActionProvider::get_cell_address(s32 set, s32 slot) {
+    return lobby_action_motion_buffer + (slot + set * get_motion_count()) * PLAYER_MOTION_CELL_SIZE;
 }
 
-BmlMotionEntry *LobbyPlayerActionProvider::get_current_motion_list() {
-    return get_motion_list(get_body_type());
+int LobbyPlayerActionProvider::get_idle_action() {
+    return ((get_body_type() - 2) == 0) ? 3 : 0;
 }
 
-BmlMotionEntry *LobbyPlayerActionProvider::get_motion_list(s32 body_type) {
-    switch (get_gender(body_type)) {
-    case 0:
-        return lobby_male_motions;
-    case 1:
-        return lobby_female_motions;
-    default:
-        return NULL;
+int LobbyPlayerActionProvider::get_walk_action() {
+    s32 t = get_body_type();
+    s32 r = 1;
+    if (t == 2) {
+        r = 4;
     }
+    return r;
 }
 
-int LobbyPlayerActionProvider::get_motion_file(s32 body_type, s32 motion_type, s32 slot) {
-    return town_player_motion_clip_index_tables[body_type][motion_type][slot];
-}
-
-const s32 *LobbyPlayerActionProvider::get_motion_files(s32 body_type, s32 motion_type) {
-    if (!is_valid_body_type(body_type)) {
-        return NULL;
+int LobbyPlayerActionProvider::get_run_action() {
+    s32 t = get_body_type();
+    s32 r = 2;
+    if (t == 2) {
+        r = 5;
     }
-    if (is_valid_motion_type(motion_type)) {
-        return town_player_motion_clip_index_tables[body_type][motion_type];
-    }
-    return NULL;
+    return r;
 }
-
-const TObjMotionAction *LobbyPlayerActionProvider::get_motion_actions(s32 body_type, s32) {
-    s32 gender = get_gender(body_type);
-    if (is_valid_body_type(gender)) {
-        return *lobby_action_tables[gender];
-    }
-    return NULL;
-}
-
-int LobbyPlayerActionProvider::load_motion_set(s32, s32, s32) { return 1; }
-
-int LobbyPlayerActionProvider::load_motions(s32) {
-    if (male_motions_loaded() == 0) {
-        set_male_motions_loaded();
-        load_action_motion_pairs(0, 0, 0);
-    }
-    if (female_motions_loaded() == 0) {
-        set_female_motions_loaded();
-        load_action_motion_pairs(1, 1, 0);
-    }
-    return 1;
-}
-
-void free_lobby_action_motion_buffer() {
-    if (lobby_action_motion_buffer != NULL) {
-        delete[] lobby_action_motion_buffer;
-        lobby_action_motion_buffer = NULL;
-    }
-}
-
-u8 *alloc_lobby_action_motion_buffer() {
-    return lobby_action_motion_buffer = new u8[0x1C0000];
-}
-
-void release_lobby_player_actions() {
-    TPlyPhotonChair::free_static_model();
-    free_lobby_action_motion_buffer();
-    set_player_action_provider_selector(0);
-    LobbyPlayerActionProvider::clear_loaded_motions();
-}
-
-void init_lobby_player_actions() {
-    set_player_action_provider_selector(0);
-    if (alloc_lobby_action_motion_buffer() == NULL) {
-        set_player_action_provider_selector(1);
-        return;
-    }
-    TPlyPhotonChair::load_resources();
-}
-
-LobbyPlayerActionProvider::~LobbyPlayerActionProvider() {}
-
-LobbyPlayerActionProvider::LobbyPlayerActionProvider() {}

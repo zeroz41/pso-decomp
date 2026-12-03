@@ -15,30 +15,98 @@
 #include "pso/item/TItemMenuCtrl.h"
 #include <ginja/GinjaDrawUtil.h>
 
-
 const char *TItemEffectWeapon::class_name = "TItemEffectWeapon";
 
-void TItemEffectWeapon::update_hidden() {}
+    TItemEffectWeapon::TrailVertex* item_weapon_trail_vertex_buffer;
+    s32* weapon_trail_slot_bitmap;
 
-void TItemEffectWeapon::update_shown() {}
+void TItemEffectWeapon::initialize_static_effects() {
+    item_weapon_trail_vertex_buffer = new TrailVertex[16 * 32];
+    weapon_trail_slot_bitmap = new s32[16];
+    for (s32 i = 0; i < 16; i++) {
+        weapon_trail_slot_bitmap[i] = 0;
+    }
+}
 
-void TItemEffectWeapon::run_task() {
-    s32 offset;
-    TrailVertex* segment;
-    s32 i;
-    i = 0;
-    offset = 0;
-    while (i != vertex_count / 2) {
-        segment = (TrailVertex*)((u8*)vertices + offset);
-        decrement_timer(&segment[0].color, 0x3F);
-        if ((segment[0].color & 0xFF000000) == 0) {
-            vertex_count = i << 1;
-            return;
+void TItemEffectWeapon::free_static_effects() {
+    delete[] weapon_trail_slot_bitmap;
+    delete[] item_weapon_trail_vertex_buffer;
+    weapon_trail_slot_bitmap = NULL;
+    item_weapon_trail_vertex_buffer = NULL;
+}
+
+TItemEffectWeapon::TrailVertex* TItemEffectWeapon::allocate_trail_buffer() {
+    s32* allocated = weapon_trail_slot_bitmap;
+    for (s32 i = 0; i < 16; i++) {
+        if (allocated[i] == 0) {
+            allocated[i] = 1;
+            return item_weapon_trail_vertex_buffer + i * 32;
         }
-        segment = (TrailVertex*)((u8*)vertices + offset);
-        decrement_timer(&segment[1].color, 0x3F);
-        i++;
-        offset += 2 * sizeof(TrailVertex);
+    }
+    return NULL;
+}
+
+void TItemEffectWeapon::release_trail_buffer(void* buffer) {
+    if (buffer != NULL) {
+        s32 vertex_offset = ((u8*)buffer - (u8*)item_weapon_trail_vertex_buffer) / 16;
+        weapon_trail_slot_bitmap[(u32)vertex_offset >> 5] = 0;
+    }
+}
+
+TItemEffectWeapon::TItemEffectWeapon(TObject *parent, u32 color) : TItemHeapObject(parent) {
+    m_name = class_name;
+    vertices = allocate_trail_buffer();
+    this->color = color;
+    this->vertex_count = 0;
+    this->flags = 0;
+}
+
+TItemEffectWeapon::~TItemEffectWeapon() {
+    release_trail_buffer(vertices);
+}
+
+void TItemEffectWeapon::render_trail() {
+    if ((s32)main_task.get_task_flags() & 0x200) {
+        if (vertex_count != 0 && vertices != NULL) {
+            begin_effect_render();
+            saved_model_render_flags = model_render_flags;
+            set_depth_buffer_settings_1();
+            model_render_flags |= 0x8000;
+            set_additive_blend();
+            if (vertex_count > 2) {
+                setup_world_color_draw(1);
+                draw_untextured_trail_strip(vertices, vertex_count);
+                reset_player_transform();
+            }
+            set_default_alpha_blend();
+            model_render_flags = saved_model_render_flags;
+            restore_saved_depth_alpha_state();
+            end_effect_render();
+        }
+    } else {
+        set_render_deferred();
+    }
+}
+
+void TItemEffectWeapon::push_trail_entry(const f32* first, const f32* second) {
+    if (vertices != NULL && first != NULL && second != NULL) {
+        if (vertex_count == 32) {
+            vertex_count -= 2;
+        }
+        s32 count = vertex_count;
+        if (count != 0) {
+            TrailVertex* buffer = vertices;
+            memcpy(buffer + 2, buffer, count * sizeof(TrailVertex));
+        }
+        vertices[0].x = second[0];
+        vertices[0].y = second[1];
+        vertices[0].z = second[2];
+        vertices[0].color = color;
+        vertices[1].x = first[0];
+        vertices[1].y = first[1];
+        vertices[1].z = first[2];
+        vertices[1].color = color & 0x4FFFFFFF;
+        vertex_count += 2;
     }
 }
 
@@ -87,96 +155,26 @@ void TItemEffectWeapon::push_trail_interpolated(const f32 *first, const f32 *sec
     }
 }
 
-void TItemEffectWeapon::push_trail_entry(const f32* first, const f32* second) {
-    if (vertices != NULL && first != NULL && second != NULL) {
-        if (vertex_count == 32) {
-            vertex_count -= 2;
+void TItemEffectWeapon::run_task() {
+    s32 offset;
+    TrailVertex* segment;
+    s32 i;
+    i = 0;
+    offset = 0;
+    while (i != vertex_count / 2) {
+        segment = (TrailVertex*)((u8*)vertices + offset);
+        decrement_timer(&segment[0].color, 0x3F);
+        if ((segment[0].color & 0xFF000000) == 0) {
+            vertex_count = i << 1;
+            return;
         }
-        s32 count = vertex_count;
-        if (count != 0) {
-            TrailVertex* buffer = vertices;
-            memcpy(buffer + 2, buffer, count * sizeof(TrailVertex));
-        }
-        vertices[0].x = second[0];
-        vertices[0].y = second[1];
-        vertices[0].z = second[2];
-        vertices[0].color = color;
-        vertices[1].x = first[0];
-        vertices[1].y = first[1];
-        vertices[1].z = first[2];
-        vertices[1].color = color & 0x4FFFFFFF;
-        vertex_count += 2;
+        segment = (TrailVertex*)((u8*)vertices + offset);
+        decrement_timer(&segment[1].color, 0x3F);
+        i++;
+        offset += 2 * sizeof(TrailVertex);
     }
 }
 
-void TItemEffectWeapon::render_trail() {
-    if ((s32)main_task.get_task_flags() & 0x200) {
-        if (vertex_count != 0 && vertices != NULL) {
-            begin_effect_render();
-            saved_model_render_flags = model_render_flags;
-            set_depth_buffer_settings_1();
-            model_render_flags |= 0x8000;
-            set_additive_blend();
-            if (vertex_count > 2) {
-                setup_world_color_draw(1);
-                draw_untextured_trail_strip(vertices, vertex_count);
-                reset_player_transform();
-            }
-            set_default_alpha_blend();
-            model_render_flags = saved_model_render_flags;
-            restore_saved_depth_alpha_state();
-            end_effect_render();
-        }
-    } else {
-        set_render_deferred();
-    }
-}
+void TItemEffectWeapon::update_shown() {}
 
-
-TItemEffectWeapon::~TItemEffectWeapon() {
-    release_trail_buffer(vertices);
-}
-
-TItemEffectWeapon::TItemEffectWeapon(TObject *parent, u32 color) : TItemHeapObject(parent) {
-    m_name = class_name;
-    vertices = allocate_trail_buffer();
-    this->color = color;
-    this->vertex_count = 0;
-    this->flags = 0;
-}
-
-    TItemEffectWeapon::TrailVertex* item_weapon_trail_vertex_buffer;
-    s32* weapon_trail_slot_bitmap;
-
-void TItemEffectWeapon::release_trail_buffer(void* buffer) {
-    if (buffer != NULL) {
-        s32 vertex_offset = ((u8*)buffer - (u8*)item_weapon_trail_vertex_buffer) / 16;
-        weapon_trail_slot_bitmap[(u32)vertex_offset >> 5] = 0;
-    }
-}
-
-TItemEffectWeapon::TrailVertex* TItemEffectWeapon::allocate_trail_buffer() {
-    s32* allocated = weapon_trail_slot_bitmap;
-    for (s32 i = 0; i < 16; i++) {
-        if (allocated[i] == 0) {
-            allocated[i] = 1;
-            return item_weapon_trail_vertex_buffer + i * 32;
-        }
-    }
-    return NULL;
-}
-
-void TItemEffectWeapon::free_static_effects() {
-    delete[] weapon_trail_slot_bitmap;
-    delete[] item_weapon_trail_vertex_buffer;
-    weapon_trail_slot_bitmap = NULL;
-    item_weapon_trail_vertex_buffer = NULL;
-}
-
-void TItemEffectWeapon::initialize_static_effects() {
-    item_weapon_trail_vertex_buffer = new TrailVertex[16 * 32];
-    weapon_trail_slot_bitmap = new s32[16];
-    for (s32 i = 0; i < 16; i++) {
-        weapon_trail_slot_bitmap[i] = 0;
-    }
-}
+void TItemEffectWeapon::update_hidden() {}

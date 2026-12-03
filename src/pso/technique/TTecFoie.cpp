@@ -21,40 +21,6 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
-void TTecFoie::play_foie_cast_sound() {
-    s32 h;
-    switch (band) {
-    case 0:
-        h = play_sound_effect(0x4002A600, &position, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, 0x100, 0);
-        }
-        break;
-    case 1:
-    case 2:
-        play_sound_effect(0x4002A600, &position, 0, 0);
-        break;
-    case 3:
-        h = play_sound_effect(0x4002A600, &position, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, -0x180, 0);
-        }
-        break;
-    case 4:
-        h = play_sound_effect(0x4002A600, &position, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, -0x250, 0);
-        }
-        break;
-    case 5:
-        h = play_sound_effect(0x4002A600, &position, 0, 0);
-        if (h >= 0) {
-            set_sound_pitch_request(h, -0x100, 0);
-        }
-        break;
-    }
-}
-
 // foie_emitter_rows_N: the particle parts entry N of
 // TTecFoie::emitter_bands spawns; the scale of part 20 grows with the band.
 static const TechniqueEmitterSourceRow foie_emitter_rows_0[1] = {{20, 2, 1.0f}};
@@ -70,6 +36,92 @@ const TechniqueEmitterSourceTable TTecFoie::emitter_bands[6] = {
     {foie_emitter_rows_3, 2}, {foie_emitter_rows_4, 2}, {foie_emitter_rows_5, 4},
 };
 const char *TTecFoie::name = "TTecFoie";
+
+// The facing form (create): flies along the y angle `angle`.
+TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level)
+    : TTecShot(source, pos, angle, level) {
+    m_name = TTecFoie::name;
+    if (this->source != NULL) {
+        sourceId = this->source->get_entity_id();
+    }
+    init_projectile_params();
+    create_particle_emitters();
+    play_foie_cast_sound();
+}
+
+// The aimed form (create_ex): flies from `pos` towards `target`.
+TTecFoie::TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level)
+    : TTecShot(source, pos, target, level) {
+    if (this->source != NULL) {
+        sourceId = this->source->get_entity_id();
+    }
+    init_projectile_params();
+    create_particle_emitters();
+    play_foie_cast_sound();
+}
+
+void TTecFoie::run_task() {
+    u32 i;
+    this->source = find_entity_by_id(sourceId);
+    if (this->source == NULL) {
+        queue_destruction();
+        return;
+    }
+    for (i = 0; i < TTecFoie::emitter_bands[band].count; i++) {
+        if (emitters[i] != 0) {
+            ((TParticleCtrl *)emitters[i])->set_position(&position);
+        }
+    }
+    move_technique_projectile();
+    advance_lifetime_or_destroy();
+    dispatch_technique_contact(1);
+}
+
+void TTecFoie::render() {  }
+
+TTecFoie::~TTecFoie() {
+    for (u32 i = 0; i < TTecFoie::emitter_bands[band].count; ++i) {
+        ((TObject *)emitters[i])->queue_destruction();
+    }
+    delete[] emitters;
+}
+
+void TTecFoie::create(TObjBase *source, Vec *origin, s32 angle, s32 level) {
+    new TTecFoie(source, origin, angle, level);
+}
+
+void TTecFoie::create_ex(TObjBase *source, Vec *origin, Vec *aim, s32 level) {
+    new TTecFoie(source, origin, aim, level);
+}
+
+void TTecFoie::apply_to_target(TObjChara *target) {
+    DirectAttackPayload hit;
+    hit.kind = 1;
+    hit.power = this->params.power;
+    target->receive_direct_attack(source, hit, contact, TECHNIQUE_FOIE, -1);
+    play_sound_effect(0x4002A828, &target->position, 0, 0);
+    queue_destruction();
+}
+
+void TTecFoie::spawn_miss_effect() {
+    spawn_particle_effect(&position, 476);
+    spawn_particle_effect(&position, 477);
+}
+
+void TTecFoie::init_projectile_params() {
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_FOIE, level, NO_ENTITY_ID);
+    params.copy(scaled);
+    if (level >= 15 && !is_technique_ready()) {
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_FOIE].base + tech_high_level_linear_power_table[TECHNIQUE_FOIE].per_level * level);
+    } else {
+        params.power = params.power + (f32)(params.power_per_level * level);
+        if (is_technique_ready()) {
+            params.power = params.power * technique_scale_table[TECHNIQUE_FOIE].power;
+        }
+    }
+    speed = params.speed + (f32)clamp_nonnegative_int(level - 4);
+    range = params.range;
+}
 
 void TTecFoie::create_particle_emitters() {
   Angle3 fwd;
@@ -112,87 +164,36 @@ void TTecFoie::create_particle_emitters() {
   }
 }
 
-void TTecFoie::init_projectile_params() {
-    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_FOIE, level, NO_ENTITY_ID);
-    params.copy(scaled);
-    if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_FOIE].base + tech_high_level_linear_power_table[TECHNIQUE_FOIE].per_level * level);
-    } else {
-        params.power = params.power + (f32)(params.power_per_level * level);
-        if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[TECHNIQUE_FOIE].power;
+void TTecFoie::play_foie_cast_sound() {
+    s32 h;
+    switch (band) {
+    case 0:
+        h = play_sound_effect(0x4002A600, &position, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, 0x100, 0);
         }
-    }
-    speed = params.speed + (f32)clamp_nonnegative_int(level - 4);
-    range = params.range;
-}
-
-void TTecFoie::spawn_miss_effect() {
-    spawn_particle_effect(&position, 476);
-    spawn_particle_effect(&position, 477);
-}
-
-void TTecFoie::apply_to_target(TObjChara *target) {
-    DirectAttackPayload hit;
-    hit.kind = 1;
-    hit.power = this->params.power;
-    target->receive_direct_attack(source, hit, contact, TECHNIQUE_FOIE, -1);
-    play_sound_effect(0x4002A828, &target->position, 0, 0);
-    queue_destruction();
-}
-
-void TTecFoie::create_ex(TObjBase *source, Vec *origin, Vec *aim, s32 level) {
-    new TTecFoie(source, origin, aim, level);
-}
-
-void TTecFoie::create(TObjBase *source, Vec *origin, s32 angle, s32 level) {
-    new TTecFoie(source, origin, angle, level);
-}
-TTecFoie::~TTecFoie() {
-    for (u32 i = 0; i < TTecFoie::emitter_bands[band].count; ++i) {
-        ((TObject *)emitters[i])->queue_destruction();
-    }
-    delete[] emitters;
-}
-
-void TTecFoie::render() {  }
-
-void TTecFoie::run_task() {
-    u32 i;
-    this->source = find_entity_by_id(sourceId);
-    if (this->source == NULL) {
-        queue_destruction();
-        return;
-    }
-    for (i = 0; i < TTecFoie::emitter_bands[band].count; i++) {
-        if (emitters[i] != 0) {
-            ((TParticleCtrl *)emitters[i])->set_position(&position);
+        break;
+    case 1:
+    case 2:
+        play_sound_effect(0x4002A600, &position, 0, 0);
+        break;
+    case 3:
+        h = play_sound_effect(0x4002A600, &position, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, -0x180, 0);
         }
+        break;
+    case 4:
+        h = play_sound_effect(0x4002A600, &position, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, -0x250, 0);
+        }
+        break;
+    case 5:
+        h = play_sound_effect(0x4002A600, &position, 0, 0);
+        if (h >= 0) {
+            set_sound_pitch_request(h, -0x100, 0);
+        }
+        break;
     }
-    move_technique_projectile();
-    advance_lifetime_or_destroy();
-    dispatch_technique_contact(1);
-}
-
-// The aimed form (create_ex): flies from `pos` towards `target`.
-TTecFoie::TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level)
-    : TTecShot(source, pos, target, level) {
-    if (this->source != NULL) {
-        sourceId = this->source->get_entity_id();
-    }
-    init_projectile_params();
-    create_particle_emitters();
-    play_foie_cast_sound();
-}
-
-// The facing form (create): flies along the y angle `angle`.
-TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level)
-    : TTecShot(source, pos, angle, level) {
-    m_name = TTecFoie::name;
-    if (this->source != NULL) {
-        sourceId = this->source->get_entity_id();
-    }
-    init_projectile_params();
-    create_particle_emitters();
-    play_foie_cast_sound();
 }

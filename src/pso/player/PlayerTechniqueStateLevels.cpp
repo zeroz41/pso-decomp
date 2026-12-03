@@ -3,42 +3,29 @@
 #include "pso/player/PlayerTechniqueState.h"
 #include "pso/technique/TechniqueId.h"
 
-
-s16 PlayerTechniqueState::get_section_clamped() {
-    s16 section;
-
-    section = this->target_count;
-    if ((section < 0) || (section > 10)) {
-        this->target_count = 0;
-    }
-    return this->target_count;
+void PlayerTechniqueState::level_up_all_techniques(u8 add) {
+    s32 i = 0;
+    do {
+        u8 level = get_cast_technique_level(i);
+        if (!TObjPlayer::is_invalid_slot(level)) {
+            level += add;
+            level = clamp_to_max(level, get_effective_technique_level(i));
+            set_learned_level(i, clamp_to_max(level, get_technique_level(i)));
+        }
+        i++;
+    } while (i < TECHNIQUE_COUNT);
 }
 
-s16 PlayerTechniqueState::get_technique_id() {
-    if (!is_valid_technique_id(technique)) {
-        set_technique_id((s16)0);
-    }
-    return technique;
-}
+void PlayerTechniqueState::set_learned_technique_levels(u8 level) {
+    s32 i;
 
-void TObjPlayer::split_capped_value(u8 level, u8 *capped, u8 *overflow) {
-    if (TObjPlayer::is_invalid_slot(level) || (level <= 14U)) {
-        *capped = level;
-        *overflow = 0;
-        return;
-    }
-    *capped = 14;
-    *overflow = level - 14;
-}
-
-u8 PlayerTechniqueState::get_valid_technique() {
-    u8 technique;
-
-    technique = this->level_override;
-    if (!is_valid_technique_slot(technique)) {
-        technique = 0;
-    }
-    return technique;
+    i = 0;
+    do {
+        if (!TObjPlayer::is_invalid_slot(get_cast_technique_level(i))) {
+            set_learned_level(i, level);
+        }
+        i += 1;
+    } while (i < TECHNIQUE_COUNT);
 }
 
 u8 PlayerTechniqueState::get_castable_technique_level() {
@@ -60,27 +47,39 @@ u8 PlayerTechniqueState::get_castable_technique_level() {
     return level;
 }
 
-void PlayerTechniqueState::set_learned_technique_levels(u8 level) {
-    s32 i;
+u8 PlayerTechniqueState::get_valid_technique() {
+    u8 technique;
 
-    i = 0;
-    do {
-        if (!TObjPlayer::is_invalid_slot(get_cast_technique_level(i))) {
-            set_learned_level(i, level);
-        }
-        i += 1;
-    } while (i < TECHNIQUE_COUNT);
+    technique = this->level_override;
+    if (!is_valid_technique_slot(technique)) {
+        technique = 0;
+    }
+    return technique;
 }
 
-void PlayerTechniqueState::level_up_all_techniques(u8 add) {
-    s32 i = 0;
-    do {
-        u8 level = get_cast_technique_level(i);
-        if (!TObjPlayer::is_invalid_slot(level)) {
-            level += add;
-            level = clamp_to_max(level, get_effective_technique_level(i));
-            set_learned_level(i, clamp_to_max(level, get_technique_level(i)));
-        }
-        i++;
-    } while (i < TECHNIQUE_COUNT);
+void TObjPlayer::split_capped_value(u8 level, u8 *capped, u8 *overflow) {
+    if (TObjPlayer::is_invalid_slot(level) || (level <= 14U)) {
+        *capped = level;
+        *overflow = 0;
+        return;
+    }
+    *capped = 14;
+    *overflow = level - 14;
+}
+
+s16 PlayerTechniqueState::get_technique_id() {
+    if (!is_valid_technique_id(technique)) {
+        set_technique_id((s16)0);
+    }
+    return technique;
+}
+
+s16 PlayerTechniqueState::get_section_clamped() {
+    s16 section;
+
+    section = this->target_count;
+    if ((section < 0) || (section > 10)) {
+        this->target_count = 0;
+    }
+    return this->target_count;
 }

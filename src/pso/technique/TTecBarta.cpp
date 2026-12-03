@@ -25,7 +25,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-
 const TechniqueEmitterSourceRow barta_band0_emitters[3] = {
     {400, 2, 1.0f}, {401, 0, 1.0f}, {402, 0, 1.0f},
 };
@@ -50,46 +49,157 @@ static const TechniqueEmitterSourceTable barta_emitter_bands[6] = {
     {barta_band3_emitters, 4}, {barta_band4_emitters, 4}, {barta_band5_emitters, 7},
 };
 const char *TTecBarta::class_name = "TTecBarta";
+struct TechniqueParticleEmitter;
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-void TTecBarta::update_technique_by_state() {
-    s32 handle;
-
-    switch (this->band) {
-    case 0:
-        handle = play_sound_effect(0x4002A604, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, 0x100, 0);
-        }
+void TTecCircle::apply_technique_to_area_targets() {
+    TechniqueContactList *list;
+    s32 i;
+    TObjChara *target;
+    if (collidable == 0) {
+        queue_destruction();
         return;
-    case 1:
-        play_sound_effect(0x4002A604, &position, 0, 0);
-        return;
-    case 2:
-    case 3:
-        handle = play_sound_effect(0x4002A604, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x180, 0);
+    }
+    if (source->get_entity_id() < 4) {
+        if (((TObjPlayer *)source)->pk_state.is_enabled()) {
+            list = collect_body_contacts_for_target(source);
+        } else {
+            list = find_area_contact(source);
         }
-        break;
-    case 4:
-        handle = play_sound_effect(0x4002A604, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x250, 0);
+    } else {
+        list = collect_body_contacts_for_target(source);
+    }
+    for (i = 0; i < list->count; i++) {
+        if (TObjCollidable::is_valid_and_active(list->actors[i])) {
+            target = (TObjChara *)list->actors[i];
+            contact = list->bodies[i];
+            apply_to_target(target);
         }
-        break;
-    case 5:
-        handle = play_sound_effect(0x4002A604, &position, 0, 0);
-        if (handle >= 0) {
-            set_sound_pitch_request(handle, -0x100, 0);
-        }
-        break;
     }
 }
-#pragma pop
 
+void TTecShot::spawn_miss_effect() {  }
+
+// The facing form starts 5 units higher.
+TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
+    : TTecShot(source, pos, angle, level) {
+    s32 i;
+    m_name = TTecBarta::class_name;
+    init_parameters();
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
+    }
+    hitCursor = 0;
+    collisionBody.flags = 0x40003;
+    position.y += 5.0f;
+    create_particle_emitters();
+    update_technique_by_state();
+    if (this->source) {
+        sourceId = this->source->get_entity_id();
+    }
+}
+
+TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level)
+    : TTecShot(source, pos, target, level) {
+    s32 i;
+    m_name = TTecBarta::class_name;
+    init_parameters();
+    collisionBody.flags = 0x40003;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        hitIds[i] = NO_ENTITY_ID;
+    }
+    hitCursor = 0;
+    create_particle_emitters();
+    update_technique_by_state();
+    if (this->source) {
+        sourceId = this->source->get_entity_id();
+    }
+}
+
+void TTecBarta::render() {  }
+
+void TTecBarta::run_task() {
+    s32 i;
+    this->source = find_entity_by_id(this->sourceId);
+    if (this->source == NULL) {
+        queue_destruction();
+        return;
+    }
+    for (i = 0; i < barta_emitter_bands[this->band].count; i++) {
+        Vec pos = this->position;
+        if (barta_emitter_bands[this->band].rows[i].flags & 0x20) {
+            pos.y -= 10.0f;
+        }
+        if (this->emitters[i] != NULL) {
+            ((TParticleCtrl *)this->emitters[i])->set_position(&pos);
+        }
+        if (this->band == 5 && i == 5 && this->emitters[i] != NULL) {
+            ((TParticleCtrl *)this->emitters[i])->set_position(&pos);
+        }
+    }
+    if (this->band == 5) {
+        TechniqueParticleEmitter *e = (TechniqueParticleEmitter *)create_timed_particle_emitter(&this->position, 394, 20, 1);
+        if (e != NULL) {
+            attach_particle_model(reinterpret_cast<TParticleCtrl *>(e), get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
+        }
+    }
+    move_ground_technique_projectile();
+    advance_lifetime_or_destroy();
+    dispatch_all_technique_contacts();
+}
+
+TTecBarta::~TTecBarta() {
+    for (u32 i = 0; i < barta_emitter_bands[band].count; ++i) {
+        if (emitters[i]) {
+            ((TObject *)emitters[i])->queue_destruction();
+            emitters[i] = 0;
+        }
+    }
+    delete[] emitters;
+}
+
+void TTecBarta::apply_to_target(TObjChara *target) {
+    s32 found = 0;
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
+        if (hitIds[i] == target->get_entity_id()) {
+            found = 1;
+        }
+    }
+    if (found == 0) {
+        hitIds[hitCursor] = target->get_entity_id();
+        hitCursor += 1;
+        if (hitCursor >= ARRAY_COUNT(hitIds)) {
+            hitCursor = ARRAY_COUNT(hitIds) - 1;
+        }
+        DirectAttackPayload hit;
+        hit.kind = 19;
+        hit.power = params.power;
+        target->receive_direct_attack(source, hit, contact, TECHNIQUE_BARTA, -1);
+    }
+}
+
+void TTecBarta::create_ex(TObjBase *source, Vec *origin, s32 angle, s32 level) {
+    new TTecBarta(source, origin, angle, level);
+}
+
+void TTecBarta::create(TObjBase *source, Vec *origin, Vec *aim, s32 level) {
+    new TTecBarta(source, origin, aim, level);
+}
+
+void TTecBarta::init_parameters() {
+    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_BARTA, level, NO_ENTITY_ID);
+    params.copy(scaled);
+    if (level >= 15 && !is_technique_ready()) {
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_BARTA].base + tech_high_level_linear_power_table[TECHNIQUE_BARTA].per_level * level);
+    } else {
+        params.power = params.power + (f32)(params.power_per_level * level);
+        if (is_technique_ready()) {
+            params.power = params.power * technique_scale_table[TECHNIQUE_BARTA].power;
+        }
+    }
+    speed = params.speed + (f32)((level / 5) * 2);
+    range = params.range;
+}
 
 void TTecBarta::create_particle_emitters() {
     Angle3 angles;
@@ -125,152 +235,42 @@ void TTecBarta::create_particle_emitters() {
     }
 }
 
-void TTecBarta::init_parameters() {
-    TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_BARTA, level, NO_ENTITY_ID);
-    params.copy(scaled);
-    if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_BARTA].base + tech_high_level_linear_power_table[TECHNIQUE_BARTA].per_level * level);
-    } else {
-        params.power = params.power + (f32)(params.power_per_level * level);
-        if (is_technique_ready()) {
-            params.power = params.power * technique_scale_table[TECHNIQUE_BARTA].power;
+#pragma push
+#pragma dont_inline off
+#pragma inline_depth(1)
+
+void TTecBarta::update_technique_by_state() {
+    s32 handle;
+
+    switch (this->band) {
+    case 0:
+        handle = play_sound_effect(0x4002A604, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, 0x100, 0);
         }
-    }
-    speed = params.speed + (f32)((level / 5) * 2);
-    range = params.range;
-}
-
-void TTecBarta::create(TObjBase *source, Vec *origin, Vec *aim, s32 level) {
-    new TTecBarta(source, origin, aim, level);
-}
-
-void TTecBarta::create_ex(TObjBase *source, Vec *origin, s32 angle, s32 level) {
-    new TTecBarta(source, origin, angle, level);
-}
-
-void TTecBarta::apply_to_target(TObjChara *target) {
-    s32 found = 0;
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
-        if (hitIds[i] == target->get_entity_id()) {
-            found = 1;
-        }
-    }
-    if (found == 0) {
-        hitIds[hitCursor] = target->get_entity_id();
-        hitCursor += 1;
-        if (hitCursor >= ARRAY_COUNT(hitIds)) {
-            hitCursor = ARRAY_COUNT(hitIds) - 1;
-        }
-        DirectAttackPayload hit;
-        hit.kind = 19;
-        hit.power = params.power;
-        target->receive_direct_attack(source, hit, contact, TECHNIQUE_BARTA, -1);
-    }
-}
-
-TTecBarta::~TTecBarta() {
-    for (u32 i = 0; i < barta_emitter_bands[band].count; ++i) {
-        if (emitters[i]) {
-            ((TObject *)emitters[i])->queue_destruction();
-            emitters[i] = 0;
-        }
-    }
-    delete[] emitters;
-}
-
-void TTecBarta::run_task() {
-    s32 i;
-    this->source = find_entity_by_id(this->sourceId);
-    if (this->source == NULL) {
-        queue_destruction();
         return;
-    }
-    for (i = 0; i < barta_emitter_bands[this->band].count; i++) {
-        Vec pos = this->position;
-        if (barta_emitter_bands[this->band].rows[i].flags & 0x20) {
-            pos.y -= 10.0f;
-        }
-        if (this->emitters[i] != NULL) {
-            ((TParticleCtrl *)this->emitters[i])->set_position(&pos);
-        }
-        if (this->band == 5 && i == 5 && this->emitters[i] != NULL) {
-            ((TParticleCtrl *)this->emitters[i])->set_position(&pos);
-        }
-    }
-    if (this->band == 5) {
-        TechniqueParticleEmitter *e = (TechniqueParticleEmitter *)create_timed_particle_emitter(&this->position, 394, 20, 1);
-        if (e != NULL) {
-            attach_particle_model(reinterpret_cast<TParticleCtrl *>(e), get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
-        }
-    }
-    move_ground_technique_projectile();
-    advance_lifetime_or_destroy();
-    dispatch_all_technique_contacts();
-}
-
-void TTecBarta::render() {  }
-
-TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level)
-    : TTecShot(source, pos, target, level) {
-    s32 i;
-    m_name = TTecBarta::class_name;
-    init_parameters();
-    collisionBody.flags = 0x40003;
-    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
-        hitIds[i] = NO_ENTITY_ID;
-    }
-    hitCursor = 0;
-    create_particle_emitters();
-    update_technique_by_state();
-    if (this->source) {
-        sourceId = this->source->get_entity_id();
-    }
-}
-
-// The facing form starts 5 units higher.
-TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
-    : TTecShot(source, pos, angle, level) {
-    s32 i;
-    m_name = TTecBarta::class_name;
-    init_parameters();
-    for (i = 0; i < ARRAY_COUNT(hitIds); i++) {
-        hitIds[i] = NO_ENTITY_ID;
-    }
-    hitCursor = 0;
-    collisionBody.flags = 0x40003;
-    position.y += 5.0f;
-    create_particle_emitters();
-    update_technique_by_state();
-    if (this->source) {
-        sourceId = this->source->get_entity_id();
-    }
-}
-
-void TTecShot::spawn_miss_effect() {  }
-struct TechniqueParticleEmitter;
-void TTecCircle::apply_technique_to_area_targets() {
-    TechniqueContactList *list;
-    s32 i;
-    TObjChara *target;
-    if (collidable == 0) {
-        queue_destruction();
+    case 1:
+        play_sound_effect(0x4002A604, &position, 0, 0);
         return;
-    }
-    if (source->get_entity_id() < 4) {
-        if (((TObjPlayer *)source)->pk_state.is_enabled()) {
-            list = collect_body_contacts_for_target(source);
-        } else {
-            list = find_area_contact(source);
+    case 2:
+    case 3:
+        handle = play_sound_effect(0x4002A604, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x180, 0);
         }
-    } else {
-        list = collect_body_contacts_for_target(source);
-    }
-    for (i = 0; i < list->count; i++) {
-        if (TObjCollidable::is_valid_and_active(list->actors[i])) {
-            target = (TObjChara *)list->actors[i];
-            contact = list->bodies[i];
-            apply_to_target(target);
+        break;
+    case 4:
+        handle = play_sound_effect(0x4002A604, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x250, 0);
         }
+        break;
+    case 5:
+        handle = play_sound_effect(0x4002A604, &position, 0, 0);
+        if (handle >= 0) {
+            set_sound_pitch_request(handle, -0x100, 0);
+        }
+        break;
     }
 }
+#pragma pop
