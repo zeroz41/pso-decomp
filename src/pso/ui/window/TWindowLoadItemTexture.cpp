@@ -59,7 +59,6 @@ WindowDescriptor TWindowLoadItemTexture::window_descriptor = {
 
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowLoadItemTexture::class_name = "TWindowLoadItemTexture";
 #pragma pop
 

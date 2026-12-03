@@ -11,7 +11,6 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
 
 
 extern "C" {

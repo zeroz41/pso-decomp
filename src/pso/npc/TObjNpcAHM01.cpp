@@ -18,7 +18,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/render/GinjaTexture.h"
 
-#pragma readonly_strings on
 
 void *TObjNpcAHM01::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);

@@ -13,7 +13,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/TCharSaveSequence.h"
 
-#pragma readonly_strings on
 
 NJS_TEXLIST *sonic_logo_object;
 int TAdSoniclogo::state;

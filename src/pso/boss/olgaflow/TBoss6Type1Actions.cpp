@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "types.h"
 #include "pso/boss/olgaflow/TBoss6Type1Actions.h"
 #include "pso/system/vector.h"

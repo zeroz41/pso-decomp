@@ -19,7 +19,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/player/PlayerSlots.h"
 
-#pragma readonly_strings on
 
 const char *font_small_help_class_name = "TFontSmallHelp";
 

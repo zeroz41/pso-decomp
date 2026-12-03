@@ -61,7 +61,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
-#pragma readonly_strings on
 
 
 static const char *bm_boss3_volopt_model_names[] = {

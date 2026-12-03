@@ -25,7 +25,6 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/HeadingEntry.h"
 
-#pragma readonly_strings on
 
 
 

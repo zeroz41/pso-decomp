@@ -18,7 +18,6 @@
 #include "pso/system/FileExtension.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 static const char gstream_class_name[] = "TGStream";
 const char city_gsl_path[] = "gsl_city.gsl";
 const char forest01_gsl_path[] = "gsl_forest01.gsl";

@@ -42,7 +42,6 @@ void TWindowCtrl::set_quest_board_open() {
 }
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowSubQuestBoardSelect::class_name = "TWindowSubQuestBoardSelect";
 #pragma pop
 

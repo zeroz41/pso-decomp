@@ -61,7 +61,6 @@ __declspec(section ".data") u32 creation_models_ready;
 s32 creation_resource_ready_state;
 
 #pragma push
-#pragma readonly_strings on
 // empty motion name lists of the character-making BmlResourceDescriptors (inferred)
 const char *pla_motion_files[1] = {NULL};
 const char *plb_motion_files[1] = {NULL};

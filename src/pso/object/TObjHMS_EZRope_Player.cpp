@@ -24,12 +24,9 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "AngleUnits.h"
 
-#pragma push
-#pragma readonly_strings on
 
 const char *ez_rope_base_name = "TObjEZRopeBase";
 const char *TObjHMS_EZRope_Player::class_name = "TObjHMS_EZRope_Player";
-#pragma pop
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off

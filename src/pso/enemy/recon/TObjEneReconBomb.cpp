@@ -32,7 +32,6 @@
 #include "pso/object/base/EntityId.h"
 
 
-#pragma readonly_strings on
 
 extern "C" {
 BmlResource *recon_bomb_bml_resource;

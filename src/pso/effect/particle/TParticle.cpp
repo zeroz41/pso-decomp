@@ -45,13 +45,11 @@ TParticle *generate_child_default(ParticleParam *param, Vec *pos, TObject *paren
     return alloc_child_particle(param, pos, &dir, parent);
 }
 
-#pragma readonly_strings on
 ParticleGenerator particle_ctrl_generator_table[] = {
     {"EMIT", create_random_spread},
     {"SPAIRAL", generate_child_default},
     {"VACUUM", create_random_particle},
 };
-#pragma readonly_strings reset
 
 void TParticleCtrl::init_heap(u32 size) {
     if (heap == NULL) {

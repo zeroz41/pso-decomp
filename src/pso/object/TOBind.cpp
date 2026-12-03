@@ -24,7 +24,6 @@
 #include "pso/quest/TQuestThread.h"
 
 
-#pragma readonly_strings on
 
 __declspec(section ".data") const char *bm_o_bind_model_names[3] = { "fe_obj_bind_moto.gj", "fs_obj_bind_laz_moto.gj", NULL };
 __declspec(section ".data") const char *bm_o_bind_motion_names[2] = { "fs_obj_bind_laz_moto.njm", NULL };

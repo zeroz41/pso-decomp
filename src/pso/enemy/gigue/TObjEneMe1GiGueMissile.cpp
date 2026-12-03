@@ -25,7 +25,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
 
-#pragma readonly_strings on
 
 BmlResource *gigue_missile_resource;
 const char *me1_gi_gue_missile_name = "TObjEneMe1GiGueMissile";

@@ -15,7 +15,6 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 
-#pragma readonly_strings on
 
 __declspec(section ".data") const char *bm_obj_lobby_suisou_model_names[2] = { "lobby_suisou_s_waku.gj", NULL };
 __declspec(section ".sdata") const char *bm_obj_lobby_suisou_motion_names[1] = { NULL };

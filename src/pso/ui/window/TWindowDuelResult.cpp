@@ -23,7 +23,6 @@
 #include "ArrayCount.h"
 
 
-#pragma readonly_strings on
 
 
 const char *TWindowDuelResult::class_name = "TWindowDuelResult";

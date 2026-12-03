@@ -16,7 +16,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SoundEffect.h"
 
-#pragma readonly_strings on
 
 const char *bm_n_trunk_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_trunk_i_body_model_names[2] = { "n_trunk_i_body.nj", NULL };

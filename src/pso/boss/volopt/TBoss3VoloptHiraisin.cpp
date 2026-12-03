@@ -34,7 +34,6 @@
 
 
 // A model node: evaluation flags, then the node's rotation at 0x14.
-#pragma readonly_strings on
 
 static const char *TBoss3VoloptHiraisin_name = "TBoss3VoloptHiraisin";
 

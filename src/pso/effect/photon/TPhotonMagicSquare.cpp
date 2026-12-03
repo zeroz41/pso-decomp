@@ -17,7 +17,6 @@
 #include "pso/system/vector.h"
 #include <ginja/MatrixReflect.h>
 
-#pragma readonly_strings on
 
 const char *photon_magic_square_class_name = "TPhotonMagicSquare";
 

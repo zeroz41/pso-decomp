@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #pragma defer_codegen on
 
 #include "pso/effect/TEffStarLight2D.h"

@@ -13,7 +13,6 @@
 #include "pso/network/TUdpSocket.h"
 #include "pso/network/TLobby.h"
 
-#pragma readonly_strings on
 
 // The socket class names: TTcpSocket's and TUdpSocket's constructors store them in m_name. Both strings open this
 // file's .rodata and both pointers sit in its .sdata; the TCP socket table and the status names are in its .data

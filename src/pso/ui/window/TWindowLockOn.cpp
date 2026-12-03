@@ -36,7 +36,6 @@
 #include "pso/object/base/EntityId.h"
 
 
-#pragma readonly_strings on
 #pragma defer_codegen on
 
 

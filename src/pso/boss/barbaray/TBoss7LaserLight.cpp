@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #define TOBJECT_OUT_OF_LINE_HELPERS
 
 // Built with -inline deferred (GAME_EXCEPTIONS in configure.py), which emits functions

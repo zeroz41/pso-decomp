@@ -1,6 +1,5 @@
 // The item parameter table (ItemPMT.prs): its loader, the record lookups and
 // the item drop rolls that read it.
-#pragma readonly_strings on
 #include "types.h"
 #include "clib/fp_convert.h"
 #include <stdlib.h>

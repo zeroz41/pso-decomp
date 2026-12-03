@@ -7,7 +7,6 @@
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
-#pragma readonly_strings on
 
 TLobbyEventTheme *TLobbyEventTheme::instance;
 NJS_TEXLIST *lobby_main_texture_gvm;

@@ -22,7 +22,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/CollisionActorLookup.h"
 
-#pragma readonly_strings on
 
 
 const char *TPhotonYoulla::class_name = "TPhotonYoulla";

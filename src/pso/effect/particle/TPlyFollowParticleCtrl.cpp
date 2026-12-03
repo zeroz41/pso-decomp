@@ -1,7 +1,6 @@
 // Built with -inline off,deferred (GAME_EXCEPTIONS in configure.py), which emits functions
 // in reverse source order: bodies here run from the highest address down.
 
-#pragma readonly_strings on
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/system/memory.h"

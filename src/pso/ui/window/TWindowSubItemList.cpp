@@ -9,7 +9,6 @@
 #include "pso/ui/window/HeadingEntry.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
 #include "pso/player/LocalClientId.h"
-#pragma readonly_strings on
 
 void TWindowSubItemList::draw_blinking_selection(WindowDrawContext *context) {
     s16 selected;

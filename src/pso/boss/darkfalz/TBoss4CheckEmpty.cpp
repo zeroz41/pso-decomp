@@ -9,7 +9,6 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 
-#pragma readonly_strings on
 
 const char *TBoss4CheckEmpty::name = "TBoss4CheckEmpty";
 void TBoss4CheckEmpty::render() {  }

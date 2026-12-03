@@ -8,7 +8,6 @@
 #include "pso/system/vector.h"
 #include "pso/ui/UISprite.h"
 
-#pragma readonly_strings on
 const char *TChCrEffTagStr::name = "TChCrEffTagStr";
 
 void TChCrEffTagStr::start_fade_out() { state = 1; }

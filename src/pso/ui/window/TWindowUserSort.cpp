@@ -15,7 +15,6 @@ struct TCameraCtrl;
 #include "pso/player/PlayerSlots.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowUserSort::class_name = "TWindowUserSort";
 
 UserSortWindowLayout window_user_sort_layout_entries = {

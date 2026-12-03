@@ -84,7 +84,6 @@
 #include "pso/object/base/EntityId.h"
 
 
-#pragma readonly_strings on
 
 extern "C" {
 void update_player_action_palette(TObjPlayer *player, u8 slot);

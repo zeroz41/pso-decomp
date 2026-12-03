@@ -78,7 +78,6 @@ void update_players_in_range(WarpPartyCheck *check) {
     }
 }
 
-#pragma readonly_strings on
 
 
 

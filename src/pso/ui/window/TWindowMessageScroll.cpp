@@ -23,7 +23,6 @@ TWindowMessageScroll *open_message_scroll_window(const NJS_POINT2 *position, con
     return window;
 }
 
-#pragma readonly_strings on
 
 const char *TWindowMessageScroll::class_name = "TWindowMessageScroll";
 

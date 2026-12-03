@@ -13,7 +13,6 @@
 const u32 particle_tint_colors[6] = {
     0xFF77FF3F, 0xFF333377, 0xFFB31A77, 0xFFB31A1A, 0xFFFF4D1A, 0xFFB34D00,
 };
-#pragma readonly_strings on
 const char *TAdLdQuestPrtGC::class_name = "TAdLdQuestPrtGC";
 
 void TAdLdQuestPrtGC::render() {

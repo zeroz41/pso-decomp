@@ -6,7 +6,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
 
-#pragma readonly_strings on
 
 
 void TAdLicAgreementGC::render() {

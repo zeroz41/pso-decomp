@@ -13,7 +13,6 @@
 #include "pso/network/client_id.h"
 
 
-#pragma readonly_strings on
 
 
 const char *TWindowMessagePage::class_name = "TWindowMessagePage";

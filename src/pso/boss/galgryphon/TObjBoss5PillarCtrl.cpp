@@ -9,7 +9,6 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
 
-#pragma readonly_strings on
 
 
 const char *TObjBoss5PillarCtrl::name = "TObjBoss5PillarCtrl";

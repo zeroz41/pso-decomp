@@ -12,7 +12,6 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PhotonBlastResults.h"
 
-#pragma readonly_strings on
 
 // Shows the switch hit effects of every visible floor stone node within the attack's range of pos
 // and hides those nodes.

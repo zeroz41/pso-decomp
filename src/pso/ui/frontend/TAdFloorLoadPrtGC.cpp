@@ -6,7 +6,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 #pragma pool_data off
 
 void TAdFloorLoadPrtGC::render() {  }

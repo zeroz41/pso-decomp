@@ -10,7 +10,6 @@ void TWindowCost::run_task() {
     update_window_entry_list(&entry_list);
 }
 
-#pragma readonly_strings on
 
 const char *TWindowCost::class_name = "TWindowCost";
 

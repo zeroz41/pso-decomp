@@ -16,7 +16,6 @@
 #include "pso/system/memory.h"
 #include "pso/render/psoLoadTexture.h"
 
-#pragma readonly_strings on
 
 char texture_prs_disc_filename_buffer[128];
 char texture_prs_stream_filename_buffer[128];

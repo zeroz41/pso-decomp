@@ -69,7 +69,6 @@ TAdBackTxtGC::TAdBackTxtGC(TObject *parent) : TObject(parent) {
     render_direct = 1;
 }
 
-#pragma readonly_strings on
 NJS_TEXNAME TAdBackTxtGC_backtext_tex_names[5] = {
     { "f256_backtext01", 0, 0 }, { "f256_backtext02", 0, 0 }, { "f256_backtext03", 0, 0 },
     { "f256_backtext04", 0, 0 }, { "f256_backtext05", 0, 0 },

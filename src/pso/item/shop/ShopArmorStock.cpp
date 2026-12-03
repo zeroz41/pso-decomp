@@ -12,7 +12,6 @@
 #include "pso/system/ByteBlocks.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off

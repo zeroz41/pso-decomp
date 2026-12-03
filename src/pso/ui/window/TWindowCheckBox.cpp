@@ -78,7 +78,6 @@ void TWindowCheckBox::sync_level_field() {
     }
 }
 
-#pragma readonly_strings on
 
 
 const char *TWindowCheckBox::class_name = "TWindowCheckBox";

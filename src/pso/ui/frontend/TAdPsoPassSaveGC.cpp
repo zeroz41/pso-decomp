@@ -5,7 +5,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
 
-#pragma readonly_strings on
 
 s32 pso_pass_save_accepted;
 

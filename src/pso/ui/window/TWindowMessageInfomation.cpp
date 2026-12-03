@@ -2,7 +2,6 @@
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/TWindowMessageInfomation.h"
 
-#pragma readonly_strings on
 
 
 const char *TWindowMessageInfomation::class_name = "TWindowMessageInfomation";

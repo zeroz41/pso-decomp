@@ -5,7 +5,6 @@
 #include "pso/system/task/TMainTask.h"
 
 
-#pragma readonly_strings on
 
 
 const char *TItemDisconnectCtrl::name = "TItemDisconnectCtrl";

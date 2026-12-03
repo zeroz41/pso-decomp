@@ -12,7 +12,6 @@
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
 #include <ginja/ScreenQuadDraw.h>
-#pragma readonly_strings on
 
 extern const StarUV item_rarity_star_uv_table[4] = {
     { 0.0f, 239.0f }, { 17.0f, 239.0f }, { 34.0f, 239.0f }, { 51.0f, 239.0f },

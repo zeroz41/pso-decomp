@@ -19,7 +19,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
 
 
 int TObjMotion::is_motion_blending() { return (motion_flags >> 2) & 1; }

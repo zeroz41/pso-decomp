@@ -12,7 +12,6 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
-#pragma readonly_strings on
 
 void *TObjNpcKenkyu2::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);

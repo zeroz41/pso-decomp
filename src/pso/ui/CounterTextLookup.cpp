@@ -7,7 +7,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/city/TShopGetItemWindow.h"
 
-#pragma readonly_strings on
 
 
 const char *text_shop_rel_name_table[6] = { "TextShopJapanese.rel", "TextShopEnglish.rel", "TextShopGerman.rel", "TextShopFrench.rel", "TextShopSpanish.rel", NULL };

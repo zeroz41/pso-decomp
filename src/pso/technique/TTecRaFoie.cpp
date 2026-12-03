@@ -27,7 +27,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
-#pragma readonly_strings on
 
 // Per band: the particle bursts of the explosion. Flag 0x10 bursts at the explosion's position
 // instead of 8 above it, flag 0x1000 spawns it with particle flag 0x2000.

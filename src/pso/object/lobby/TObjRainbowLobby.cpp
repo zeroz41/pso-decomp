@@ -12,7 +12,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/object/lobby/TLobbyEventTheme.h"
 
-#pragma readonly_strings on
 
 
 // Defined (returning u8) in the lobby-event module; the original callers test

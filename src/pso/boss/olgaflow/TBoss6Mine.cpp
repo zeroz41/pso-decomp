@@ -48,7 +48,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 CollisionBody TBoss6Mine::collision_body_template[1] = {
     {{0.0f, 0.0f, 0.0f}, 15.0f, 0.0f, 0, 0x801B, {0.0f, 0.0f, 0.0f}, 0.0f},

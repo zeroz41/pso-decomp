@@ -23,7 +23,6 @@
 typedef void (TChCrLoadAfsTextureReq::*TChCrLoadAfsTextureReqHandler)();
 
 #pragma push
-#pragma readonly_strings on
 const char *TChCrLoadAfsTextureReq::name = "TChCrLoadAfsTextureReq";
 #pragma pop
 

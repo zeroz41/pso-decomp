@@ -12,7 +12,6 @@
 #include "pso/ui/window/WindowLayout.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowBreakIn::class_name = "TWindowBreakIn";
 #pragma pop
 

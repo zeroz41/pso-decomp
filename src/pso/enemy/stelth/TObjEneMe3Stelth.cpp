@@ -84,7 +84,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 
-#pragma readonly_strings on
 
 // Class names the two constructors store in m_name (.sdata).
 const char *me3_stelth_class_name = stelth_class_name;

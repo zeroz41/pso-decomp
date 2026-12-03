@@ -24,7 +24,6 @@
 #include "pso/enemy/BattleParamTables.h"
 
 
-#pragma readonly_strings on
 
 const char *TBoss6Kakusan::name = "TBoss6Kakusan";
 s32 TBoss6Kakusan::homing_start_frame;

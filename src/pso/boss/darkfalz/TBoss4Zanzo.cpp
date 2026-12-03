@@ -12,7 +12,6 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/network/TLobby.h"
 #include "pso/object/base/TObjBase.h"
-#pragma readonly_strings on
 #pragma defer_codegen on
 #pragma inline_depth(1)
 #pragma dont_inline off

@@ -98,7 +98,6 @@ extern const NJS_ARGB player_lobby_marker_color_table[13] = {
     { 1.0f, 0.0f, 0.0f, 0.0f },
 };
 
-#pragma readonly_strings on
 const char *TPlyOnCreated::class_name = "TPlyOnCreated";
 const char *TPlyOnCountOver::class_name = "TPlyOnCountOver";
 const char *TForceOperate::class_name = "TForceOperate";

@@ -12,7 +12,6 @@
 #include "pso/system/vector.h"
 #include "pso/ui/window/WindowDrawContext.h"
 
-#pragma readonly_strings on
 
 
 

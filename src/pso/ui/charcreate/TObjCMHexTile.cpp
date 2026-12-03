@@ -9,7 +9,6 @@
 #include "pso/system/vector.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 
 const char *cm_hex_tile_name = "TObjCMHexTile";

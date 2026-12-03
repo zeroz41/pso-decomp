@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #define TOBJECT_OUT_OF_LINE_HELPERS
 
 #include "pso/system/TScreenFadeOut.h"

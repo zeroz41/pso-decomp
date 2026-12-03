@@ -28,7 +28,6 @@
 #include "pso/boss/darkfalz/TBoss4Zanzo.h"
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
 
 const char *TObjDFDemo2::name = "TObjDFDemo2";
 __declspec(section ".rodata") Angle3 df_demo2_zero_camera_angles = {0, 0, 0};

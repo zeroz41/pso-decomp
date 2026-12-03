@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/effect/item/TItemEffFlame.h"
 #include "pso/weapon/TItemAttacker.h"

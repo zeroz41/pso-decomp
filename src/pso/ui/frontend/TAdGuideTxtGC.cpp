@@ -27,7 +27,6 @@ void TAdGuideTxtGC::set_line(s32 index, const char *line) {
     previous_text[index] = line;
 }
 
-#pragma readonly_strings on
 const char *TAdGuideTxtGC::class_name = "TAdGuideTxtGC";
 
 #pragma fp_contract on

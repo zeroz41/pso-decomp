@@ -9,7 +9,6 @@
 #include "pso/render/render_util.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 const char *TAdGameStartBackGC::class_name = "TAdGameStartBackGC";
 NJS_TEXLIST *game_start_background_texture_list;

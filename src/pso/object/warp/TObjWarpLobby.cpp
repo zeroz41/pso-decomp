@@ -28,7 +28,6 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 // The lobby names of the warp's menu, one per lobby.
 const char *warp_lobby_directory_label_table[15] = {

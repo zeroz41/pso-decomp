@@ -25,7 +25,6 @@
 #include <ginja/TextureState.h>
 #include "pso/boss/darkfalz/TObjDFDemo5.h"
 
-#pragma readonly_strings on
 
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixOps.h>

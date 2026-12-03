@@ -10,7 +10,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/task/TObject.h"
 
-#pragma readonly_strings on
 
 const char *TAdExNetConfirmGC_class_name = "TAdExNetConfirmGC";
 

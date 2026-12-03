@@ -14,7 +14,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-#pragma readonly_strings on
 
 
 const char *shop_sequence_class_name = "TShopSequence";

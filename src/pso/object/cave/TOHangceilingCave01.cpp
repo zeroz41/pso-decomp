@@ -47,8 +47,6 @@ s32 turiten_singo_key_model_index;
 s32 hanging_ceiling_motion_index;
 
 
-#pragma push
-#pragma readonly_strings on
 const char *fe_obj_turiten_moto_model_names[] = {"fe_obj_turiten_kuro.gj", "fe_obj_turiten_moto_taiki.gj", "fs_obj_turiten_singo.gj", NULL};
 const char *fe_obj_turiten_moto_motion_names[] = {"fe_obj_turiten_moto.njm", "fe_obj_turiten_moto_taiki.njm", NULL};
 BmlResourceDescriptor fe_obj_turiten_moto_resource_descriptor = {
@@ -57,7 +55,6 @@ __declspec(section ".data") const char *bm_obj_ruins_turiten_model_names[] = {"f
 __declspec(section ".data") const char *bm_obj_ruins_turiten_motion_names[] = {"fe_obj_gc_turiten_moto.njm", NULL};
 BmlResourceDescriptor turiten_singo_resource_descriptor = {
     "bm_obj_ruins_turiten.bml", bm_obj_ruins_turiten_model_names, bm_obj_ruins_turiten_motion_names, 1, 1};
-#pragma pop
 __declspec(section ".rodata") extern HangCeilingCaveDamageScale hang_ceiling_cave_scale_params = { 1.0f, 2.0f, 3.0f, 6.0f };
 extern const char hangceiling_cave01_normal_class_name_string[] = "TOHangceilingCave01Normal";
 extern const char hangceiling_cave01_key_class_name_string[] = "TOHangceilingCave01Key";

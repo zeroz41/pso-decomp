@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "pso/effect/TEffect.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/network/TLobby.h"

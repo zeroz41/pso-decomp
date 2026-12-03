@@ -15,7 +15,6 @@
 #include "pso/enemy/bringer/TObjEneDf2Bringer.h"
 #include "pso/object/base/ActorCollision.h"
 
-#pragma readonly_strings on
 
 const char *TObjNpcBringer::name = "TObjNpcBringer";
 TObjMotionAction npc_bringer_animation_table[2] = {

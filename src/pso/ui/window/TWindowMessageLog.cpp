@@ -40,7 +40,6 @@ void TWindowMessageLog::load_chat_history() {
     this->clamp_scroll_offset();
 }
 
-#pragma readonly_strings on
 
 extern "C" {
 char *TWindowMessageLog::get_active_photon_object(u16 id) {

@@ -24,7 +24,6 @@
 #include "pso/technique/TechniqueRingwaveList.h"
 
 
-#pragma readonly_strings on
 
 const char *TTecZondeEff_class_name = "TTecZondeEff";
 NJS_TEXLIST tec_zonde_texture_list;

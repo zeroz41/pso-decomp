@@ -11,7 +11,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 
 const char *TObjBoss5Ctrl::class_name = "TObjBoss5Ctrl";

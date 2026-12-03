@@ -8,7 +8,6 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "types.h"
 
-#pragma readonly_strings on
 
 #pragma push
 #pragma opt_propagation off

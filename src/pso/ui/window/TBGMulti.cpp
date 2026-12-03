@@ -164,7 +164,6 @@ void draw_split_screen_hud() {
     }
 }
 
-#pragma readonly_strings on
 #pragma pool_data off
 extern s32 split_screen_hud_animation_frame;
 

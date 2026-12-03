@@ -37,7 +37,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 __declspec(section ".data") const char *onlineending_dat_model_names[2] = {
     "ending_blue_oya.nj", NULL,

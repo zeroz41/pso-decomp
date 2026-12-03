@@ -8,7 +8,6 @@
 #include "pso/ui/window/HeadingEntry.h"
 
 
-#pragma readonly_strings on
 
 
 const char *TWindowSubEquipList::class_name = "TWindowSubEquipList";

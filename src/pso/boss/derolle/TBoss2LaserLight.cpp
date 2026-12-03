@@ -6,7 +6,6 @@
 #include "pso/object/ambient/PointLight.h"
 #include "pso/system/vector.h"
 
-#pragma readonly_strings on
 
 const char *TBoss2LaserLight::name = "TBoss2LaserLight";
 

@@ -28,7 +28,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
-#pragma readonly_strings on
 
 
 void TAdTrialAgreementGC::render() {

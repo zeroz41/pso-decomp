@@ -59,7 +59,6 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 extern "C" {
 extern TObjMotionAction recon_animation_entries[6];

@@ -16,7 +16,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PhotonBlastResults.h"
 
-#pragma readonly_strings on
 
 const char *TObjBoss5Pillar::class_name = "TObjBoss5Pillar";
 

@@ -10,7 +10,6 @@
 #include "AngleUnits.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 const char *TChCrEffCtrlPl::name = "TChCrEffCtrlPl";
 static const vec2f start_pos = {714.0f, 82.0f};

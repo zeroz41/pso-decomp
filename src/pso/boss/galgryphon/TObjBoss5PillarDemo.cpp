@@ -12,7 +12,6 @@
 #include "pso/system/NinjaTypes.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TObjBoss5PillarDemo::name = "TObjBoss5PillarDemo";
 #pragma pop
 

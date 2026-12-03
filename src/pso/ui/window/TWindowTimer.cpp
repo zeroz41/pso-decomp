@@ -20,7 +20,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 TimerWindowLayout window_timer_layout_entries = {
     1, 1,

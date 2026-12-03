@@ -28,7 +28,6 @@ s32 boss2_dust_random_angles[10];
 s32 TObjBoss2DustCtrl_dust_counter;
 
 #pragma push
-#pragma readonly_strings on
 const char *TObjBoss2DustCtrl::name = "TObjBoss2DustCtrl";
 const char *TObjBoss2Dust::name = "TObjBoss2Dust";
 #pragma pop

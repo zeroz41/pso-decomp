@@ -93,7 +93,6 @@ TWindowSubComCardList *TWindowSubComCard::create_all_cards_list(const NJS_POINT2
 }
 
 
-#pragma readonly_strings on
 
 const char *TWindowSubComCardList::class_name = "TWindowSubComCardList";
 

@@ -18,7 +18,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/GinjaTexture.h"
 
-#pragma readonly_strings on
 
 void *TObjNpcARM00::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);

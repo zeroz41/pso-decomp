@@ -23,7 +23,6 @@
 #include "pso/ui/window/HeadingEntry.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 
 SubCustomSelectWindowLayout window_sub_custom_select_layout_entries = {

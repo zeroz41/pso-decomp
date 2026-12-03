@@ -18,7 +18,6 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
-#pragma readonly_strings on
 
 const char *tec_jelin_class_name_ptr = "TTecJelin";
 

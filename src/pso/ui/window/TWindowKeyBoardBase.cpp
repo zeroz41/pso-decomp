@@ -38,7 +38,6 @@
 #include "pso/ui/window/DeferredPackets.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowKeyBoardBase::class_name = "TWindowKeyBoardBase";
 #pragma pop
 
@@ -55,7 +54,6 @@ u16 soft_keyboard_conversion_exclusions[20] = {
 extern "C" {
 
 #pragma push
-#pragma readonly_strings on
 int TWindowKeyBoardBase::is_alnum(u16 code) {
     if ((s32) code < '0') {
         return 0;

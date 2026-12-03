@@ -3,7 +3,6 @@
 #include "pso/object/base/TObjBase.h"
 #pragma defer_codegen on
 
-#pragma readonly_strings on
 
 #include "pso/system/CharacterSaveRecordLookup.h"
 #include "pso/ui/window/TObjBagWarnWin4P.h"

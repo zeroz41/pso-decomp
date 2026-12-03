@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/boss/volopt/TObjVoloptCage.h"

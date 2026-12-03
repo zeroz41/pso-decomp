@@ -20,7 +20,6 @@
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/system/task/TObject.h"
 
-#pragma readonly_strings on
 
 const char *TWindowSubEquipKind::class_name = "TWindowSubEquipKind";
 

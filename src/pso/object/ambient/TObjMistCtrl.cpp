@@ -13,7 +13,6 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixVector.h>
 #include <ginja/MatrixOps.h>
-#pragma readonly_strings on
 
 // Where the mist sits relative to the camera: straight ahead along its view axis.
 extern Vec mist_camera_forward;

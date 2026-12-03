@@ -21,7 +21,6 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 
-#pragma readonly_strings on
 
 void *TObjNpcKenkyuW::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);

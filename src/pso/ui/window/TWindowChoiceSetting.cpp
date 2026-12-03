@@ -20,7 +20,6 @@
 // update_scroll_tween's u32->f32 double and run_task's s32->f32 double
 // in .rodata, so the name is defined ahead of the functions.
 #pragma push
-#pragma readonly_strings on
 const char *TWindowChoiceSetting::class_name = "TWindowChoiceSetting";
 #pragma pop
 

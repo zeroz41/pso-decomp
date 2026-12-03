@@ -30,7 +30,6 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 
 
-#pragma readonly_strings on
 
 s32 TSceneSora::sky_active_flag = 1;
 const char *TSceneSora::name = "TSceneSora";

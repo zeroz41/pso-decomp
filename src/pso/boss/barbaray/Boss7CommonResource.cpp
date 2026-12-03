@@ -10,7 +10,6 @@
 #include "ArrayCount.h"
 
 
-#pragma readonly_strings on
 const char *bm_obj_boss7_common_model_names[] = {
     "boss07_001_obj001.gj",
     "boss07_001_obj002.gj",

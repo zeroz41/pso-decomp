@@ -43,7 +43,6 @@ void TWindowChat::set_keyboard_flag62_bit4() {
 }
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowChat::class_name = "TWindowChat";
 #pragma pop
 extern "C" {

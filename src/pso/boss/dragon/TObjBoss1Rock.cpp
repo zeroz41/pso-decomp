@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "pso/boss/dragon/TObjBoss1Rock.h"
 
 #include "types.h"

@@ -1,5 +1,3 @@
-#pragma readonly_strings on
-
 #include "types.h"
 #include "pso/item/armor/TItemProArmor.h"
 #include "pso/item/armor/TItemProArmorParticle.h"

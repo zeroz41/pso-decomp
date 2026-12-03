@@ -7,7 +7,6 @@
 #include "pso/effect/TAttackTrace.h"
 #include "pso/system/task/TObject.h"
 
-#pragma readonly_strings on
 
 const char *TAttackTrace::class_name = "TAttackTrace";
 

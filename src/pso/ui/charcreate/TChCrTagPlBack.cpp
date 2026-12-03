@@ -8,7 +8,6 @@
 #include "pso/system/vector.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TChCrTagPlBack::name = "TChCrTagPlBack";
 #pragma pop
 

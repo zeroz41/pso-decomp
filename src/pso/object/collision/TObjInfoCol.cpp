@@ -14,7 +14,6 @@
 #include "pso/network/client_id.h"
 #include "pso/player/PlayerSlots.h"
 
-#pragma readonly_strings on
 
 extern "C" {
 const char *info_col_class_name = "TObjInfoCol";

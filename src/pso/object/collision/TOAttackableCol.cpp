@@ -28,7 +28,6 @@
 #include "pso/object/base/EntityId.h"
 
 
-#pragma readonly_strings on
 
 CollisionBody attackable_col_collision_parts = {{0.0f, 0.0f, 0.0f}, 5.0f, 0.0f, 0, 0x38003, {0.0f, 0.0f, 0.0f}, 0.0f};
 const char *attackable_col_name = "TOAttackableCol";

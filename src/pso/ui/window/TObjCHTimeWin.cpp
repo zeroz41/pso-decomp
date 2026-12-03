@@ -4,7 +4,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 
-#pragma readonly_strings on
 
 
 

@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "pso/system/task/TObject.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/vector.h"

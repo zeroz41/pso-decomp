@@ -23,7 +23,6 @@
 #include "pso/ui/window/WindowTextEntry.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 SoundBalanceWindowLayout window_sound_balance_layout_entries = {
     4, 1,

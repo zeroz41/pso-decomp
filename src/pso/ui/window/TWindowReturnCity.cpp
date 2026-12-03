@@ -22,7 +22,6 @@
 #include "pso/npc/NpcPartnerControl.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowReturnCity::class_name = "TWindowReturnCity";
 #pragma pop
 

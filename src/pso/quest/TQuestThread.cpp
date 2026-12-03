@@ -56,7 +56,6 @@
 #include "pso/map/Episode.h"
 
 
-#pragma readonly_strings on
 
 extern const char area_dialogue_file_city_off_j[] = "map_city_off_j.bin";
 extern const char area_dialogue_file_city_on_j[] = "map_city_on_j.bin";

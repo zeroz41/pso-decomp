@@ -26,7 +26,6 @@
 const char *TWindowStatus::class_name = "TWindowStatus";
 
 
-#pragma readonly_strings on
 
 StatusWindowLayout status_window_layout_entries = {
     15, 1,

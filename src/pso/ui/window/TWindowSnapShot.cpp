@@ -36,7 +36,6 @@ void alloc_player_motion_aram() {
 }
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowSnapShot::class_name = "TWindowSnapShot";
 #pragma pop
 

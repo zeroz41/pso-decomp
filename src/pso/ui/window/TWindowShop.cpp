@@ -22,7 +22,6 @@ void TWindowMenuIconLine::add_list_entry(u8 icon, const char *src, s32 item) {
     }
 }
 
-#pragma readonly_strings on
 
 
 

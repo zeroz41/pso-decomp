@@ -49,7 +49,6 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 const char *TWindowSubMag::class_name = "TWindowSubMag";
 

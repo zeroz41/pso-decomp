@@ -127,7 +127,6 @@ int TBoss6PlotFalz::is_ready() { return 0; }
 
 
 
-#pragma readonly_strings on
 const char *boss06_plotfalz_dat_model_names[15] = {
     "bossgc_laser.nj",
     "bossgc_pf_mag.nj",

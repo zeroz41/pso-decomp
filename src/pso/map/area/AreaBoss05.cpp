@@ -14,7 +14,6 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/boss/galgryphon/Boss5PillarCleanup.h"
 
-#pragma readonly_strings on
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 void (*gryphon_area_cleanup_callbacks[2])(void) = {

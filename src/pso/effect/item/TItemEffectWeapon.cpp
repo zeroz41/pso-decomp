@@ -16,7 +16,6 @@
 #include <ginja/GinjaDrawUtil.h>
 
 
-#pragma readonly_strings on
 const char *TItemEffectWeapon::class_name = "TItemEffectWeapon";
 
 void TItemEffectWeapon::update_hidden() {}

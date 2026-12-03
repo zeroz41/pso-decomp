@@ -18,7 +18,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
 
 
 const char *TPhotonLaser::class_name = "TPhotonLaser";

@@ -10,7 +10,6 @@
 #include <stdlib.h>
 #include "pso/camera/TCameraCtrl.h"
 
-#pragma readonly_strings on
 
 const char *TObjBoss7RaftSplash::name = "TObjBoss7RaftSplash";
 

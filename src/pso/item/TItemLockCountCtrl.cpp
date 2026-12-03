@@ -4,7 +4,6 @@
 #include "types.h"
 #include <string.h>
 
-#pragma readonly_strings on
 
 void TItemLockCountCtrl::unlock(s32 index) {
     if (index < count) {

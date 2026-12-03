@@ -1,5 +1,3 @@
-#pragma readonly_strings on
-
 #include "pso/boss/volopt/TObjVoloptShutter.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"

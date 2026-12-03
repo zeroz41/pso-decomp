@@ -12,7 +12,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
-#pragma readonly_strings on
 
 void *TObjNpcHosa2::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);

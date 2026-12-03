@@ -15,7 +15,6 @@
 #include "ArrayCount.h"
 
 #pragma push
-#pragma readonly_strings on
 
 const char *TWindowChallengeResult::class_name = "TWindowChallengeResult";
 #pragma pop
@@ -39,7 +38,6 @@ WindowDescriptor challenge_result_window_descriptor = {
     {466.0f, 88.0f}, 50100.0f, &challenge_result_window_layout, 0x23,
 };
 #pragma push
-#pragma readonly_strings on
 const char *challenge_result_labels[3] = {
     "Team Name : ", "Clear Time : ", "Death : ",
 };

@@ -5,7 +5,6 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
-#pragma readonly_strings on
 
 
 void TAdFloorLoadGC::render() {  }

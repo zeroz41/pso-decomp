@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/quest/TQuestManager.h"
 #include <ginja/MatrixStack.h>

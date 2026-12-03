@@ -56,7 +56,6 @@ void TBoss4ZakoDraw::run_task() {
 TBoss4ZakoDraw::~TBoss4ZakoDraw() {}
 
 #pragma push
-#pragma readonly_strings on
 const char *TBoss4ZakoDraw::class_name = "TBoss4ZakoDraw";
 #pragma pop
 

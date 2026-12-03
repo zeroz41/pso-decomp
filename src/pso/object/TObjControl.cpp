@@ -71,7 +71,6 @@ s32 area_random_seed;
 
 
 #pragma push
-#pragma readonly_strings on
 const char *TObjEnemy_class_name = "TObjEnemy";
 const char *control_name = "TObjControl";
 #pragma pop

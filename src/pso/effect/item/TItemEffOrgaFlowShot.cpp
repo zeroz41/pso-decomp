@@ -24,7 +24,6 @@
 #include "pso/render/model_render_state.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 
 

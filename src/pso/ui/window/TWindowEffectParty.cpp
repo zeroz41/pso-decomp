@@ -87,7 +87,6 @@ void TWindowEffectParty::run_task() {
 
 void TWindowEffectParty::render() {  }
 
-#pragma readonly_strings on
 const char *TWindowEffectParty::class_name = "TWindowEffectParty";
 
 void *TWindowEffectParty::create(TObject *owner, u16 from, u16 to, u32 kind) {

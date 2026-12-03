@@ -8,7 +8,6 @@
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 #include <stdlib.h>
 
-#pragma readonly_strings on
 
 void TObjBoss2RaftSplash::run_task() {
     Vec splash_position;

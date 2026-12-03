@@ -112,7 +112,6 @@ TChCrLoadAfs::~TChCrLoadAfs() {
 }
 
 #pragma push
-#pragma readonly_strings on
 const char *TChCrLoadAfs::name = "TChCrLoadAfs";
 #pragma pop
 

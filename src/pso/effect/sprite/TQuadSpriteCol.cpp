@@ -13,7 +13,6 @@
 #include <ginja/ScreenQuadDraw.h>
 #include <ginja/DebugFont.h>
 
-#pragma readonly_strings on
 
 void TQuadSprite::render() {
 }

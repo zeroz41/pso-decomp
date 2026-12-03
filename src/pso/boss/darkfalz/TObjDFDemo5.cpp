@@ -22,7 +22,6 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
 // Built with deferred code generation: functions come out in reverse order
 // (update_particle_emitters first in .text), and the ctor's initializer
 // copies land in .rodata before the literal pool of the draw/run_task code.

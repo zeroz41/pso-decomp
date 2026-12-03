@@ -500,7 +500,6 @@ u16 sound_bank_group_ids[38] = {
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSTime.h>
 #undef PSO_SDK_COMPACT_MATH
-#pragma readonly_strings on
 #pragma push
 
 #include "types.h"

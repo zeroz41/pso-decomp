@@ -12,9 +12,7 @@
 
 s32 TEndingPic::animation_state;
 
-#pragma readonly_strings on
 const char *TEndingPic::name = "TEndingPic";
-#pragma readonly_strings reset
 extern "C" {
 NJS_TEXLIST *ending_pic_wall_texture_list;
 }

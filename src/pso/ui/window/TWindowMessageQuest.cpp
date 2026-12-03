@@ -33,7 +33,6 @@ TWindowMessageQuest *create_quest_message_window_at(const NJS_POINT2 *position, 
     return new TWindowMessageQuest(position);
 }
 
-#pragma readonly_strings on
 
 const char *TWindowMessageQuest::class_name = "TWindowMessageQuest";
 

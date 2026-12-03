@@ -1,5 +1,3 @@
-#pragma readonly_strings on
-
 #include "types.h"
 #include "pso/item/TItemMoney.h"
 #include "pso/item/Meseta.h"

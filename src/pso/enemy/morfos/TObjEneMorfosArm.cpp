@@ -16,7 +16,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 
-#pragma readonly_strings on
 
 extern "C" {
 const char *morfos_arm_name = "TObjEneMorfosArm";

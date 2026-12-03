@@ -11,7 +11,6 @@
 #include "pso/object/ambient/TObjRainCtrl.h"
 #include "pso/map/FloorWaveEvents.h"
 
-#pragma readonly_strings on
 
 void cleanup_forest2_area(void) {
     refresh_render_state();

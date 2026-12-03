@@ -119,8 +119,6 @@ extern const f64 path_angle_units_per_radian[1] = {RADIANS_TO_ANGLE};
 #include "fused.h"
 
 
-#pragma push
-#pragma readonly_strings on
 void TObjPathObj::update() {  }
 
 void TObjPathObj::draw() {  }
@@ -143,7 +141,6 @@ void TObjPathObj::render() {
         draw();
     }
 }
-#pragma pop
 
 s32 TObjPathObj::sample_clamped_path_position(NJS_OBJECT *node, NJS_MOTION *motion, Vec *pos, f32 frame) {
     s32 ang[3];

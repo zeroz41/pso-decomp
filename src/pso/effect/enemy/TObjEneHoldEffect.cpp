@@ -16,7 +16,6 @@
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjBase.h"
 
-#pragma readonly_strings on
 
 void TObjEneHoldEffect::run_task() {
     TObjPlayer *player = get_player_by_client_id(target_id);

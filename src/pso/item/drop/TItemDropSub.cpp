@@ -3,7 +3,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma readonly_strings on
 
 TItemDropSub *TItemDropSub::instance;
 

@@ -29,7 +29,6 @@
 // Defined at the end of the file, where the original places it after the unit's other functions.
 static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx);
 
-#pragma readonly_strings on
 
 // The battle-control texts TPlayerBattleCtrl's constructor picks by language (shift-JIS
 // first); TPlayerBattleCtrl4P keeps the same table for its four-player window.

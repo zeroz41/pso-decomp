@@ -17,7 +17,6 @@
 #include "pso/network/client_id.h"
 
 
-#pragma readonly_strings on
 
 
 const char *TWindowPartyStatus::class_name = "TWindowPartyStatus";

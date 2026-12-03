@@ -3,7 +3,6 @@
 #include <avetcp/NetApi.h>
 #include "pso/network/NetworkConnect.h"
 #include <avetcp/NetStack.h>
-#pragma readonly_strings on
 #include "types.h"
 #include "pso/system/byteswap.h"
 #include "pso/system/main_loop.h"

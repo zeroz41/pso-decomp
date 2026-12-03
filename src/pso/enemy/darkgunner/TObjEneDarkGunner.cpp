@@ -107,7 +107,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 extern "C" {
 player_stats *dark_gunner_base_params_by_variant[1];

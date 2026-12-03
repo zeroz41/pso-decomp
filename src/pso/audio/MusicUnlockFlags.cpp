@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "types.h"
 #include <string.h>
 #include "pso/audio/MusicUnlockFlags.h"

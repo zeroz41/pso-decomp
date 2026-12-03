@@ -4,7 +4,6 @@
 #include "pso/system/ControllerInput.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 
 const char *TItemReverseTechCtrl_name = "TItemReverseTechCtrl";

@@ -11,7 +11,6 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/DebugFont.h>
 
-#pragma readonly_strings on
 
 const char *ez_bone_rot_base_name = "TObjEZBoneRotBase";
 const char *ez_bone_rot_player_name = "TObjEZBoneRotPlayer";

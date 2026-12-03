@@ -22,7 +22,6 @@
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
 
 
 LAYOUT_ASSERT(Laser_state_offset, offsetof(TBoss7LaserPtcl, state) == 0x1C);

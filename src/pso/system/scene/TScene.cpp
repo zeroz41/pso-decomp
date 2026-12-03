@@ -54,7 +54,6 @@
 #include "pso/system/FileExtension.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-#pragma readonly_strings on
 
 const char *current_floor_name = "SCENE";
 s32 area_total = 10;

@@ -10,7 +10,6 @@
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/audio/MusicControl.h"
 
-#pragma readonly_strings on
 
 
 void TAdTrialModemChkGC::exit_modem_check_phase() {  }

@@ -5,7 +5,6 @@
 #include "pso/system/task/TMainTask.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TObjPlayerSet::class_name = "TObjPlayerSet";
 #pragma pop
 

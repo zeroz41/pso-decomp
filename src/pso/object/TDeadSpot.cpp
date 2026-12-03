@@ -28,7 +28,6 @@
 
 
 #pragma push
-#pragma readonly_strings on
 const char *dead_spot_class_name = "TDeadSpot";
 #pragma pop
 

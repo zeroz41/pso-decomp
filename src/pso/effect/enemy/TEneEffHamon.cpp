@@ -23,7 +23,6 @@
 #include "pso/enemy/darkgunner/TObjEneDarkGunner.h"
 
 
-#pragma readonly_strings on
 
 const char *TEneEffHamon::class_name = "TEneEffHamon";
 NJS_OBJECT *TEneEffHamon::fish_model;

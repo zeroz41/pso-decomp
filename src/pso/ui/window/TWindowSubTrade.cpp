@@ -28,7 +28,6 @@ class TChCrTagPlBack;
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/client_id.h"
 
-#pragma readonly_strings on
 
 const char *TWindowSubTrade::class_name = "TWindowSubTrade"; // TWindowSubTrade::class_name
 // Player message window position (x, y).

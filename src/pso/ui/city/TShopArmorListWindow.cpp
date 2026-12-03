@@ -34,7 +34,6 @@
 #include "pso/item/shop/ShopSinglePurchase.h"
 #include "pso/system/GameModeQueries.h"
 
-#pragma readonly_strings on
 
 #pragma inline_depth(1)
 #pragma auto_inline off

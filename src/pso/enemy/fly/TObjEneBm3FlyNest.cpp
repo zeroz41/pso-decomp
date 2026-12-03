@@ -58,7 +58,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 extern "C" {
 

@@ -41,7 +41,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/SoundEffect.h"
 
-#pragma readonly_strings on
 
 #pragma inline_depth(1)
 

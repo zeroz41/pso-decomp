@@ -1,5 +1,4 @@
 #pragma defer_codegen on
-#pragma readonly_strings on
 
 #include "pso/system/vector.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"

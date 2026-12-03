@@ -14,7 +14,6 @@
 s32 TJudgmentSequence::slot_flags[4];
 TJudgmentSequence *judgment_sequence_instance;
 
-#pragma readonly_strings on
 void TJudgmentSequence::on_judgment_closed(TShopWindowBase *window) {
     if (window != NULL) {
         window->set_state(4);

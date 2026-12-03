@@ -25,7 +25,6 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/system/MallocLoadFilePrc.h"
 
-#pragma readonly_strings on
 
 /* Colours of the "\tC0".."\tC9" text control codes (parse_text_control_codes), ARGB. */
 const u32 text_control_color_palette[10] = {

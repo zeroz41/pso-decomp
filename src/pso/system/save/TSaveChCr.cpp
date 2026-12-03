@@ -31,7 +31,6 @@
 
 extern TSaveChCrStateActions save_chcr_state_actions[];
 
-#pragma readonly_strings on
 const char *TSaveChCr::class_name = "TSaveChCr";
 
 // Message window position and size passed to the window create in open_message_window.

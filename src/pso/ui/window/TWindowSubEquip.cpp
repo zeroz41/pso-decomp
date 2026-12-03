@@ -24,7 +24,6 @@
 #include "pso/item/TItem.h"
 #include "pso/player/TObjPlayer.h"
 
-#pragma readonly_strings on
 
 const char *TWindowSubEquip::class_name = "TWindowSubEquip";
 

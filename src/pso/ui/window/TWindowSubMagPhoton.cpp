@@ -34,7 +34,6 @@
 #include "pso/system/vector.h"
 #include "pso/system/SoundEffect.h"
 #pragma push
-#pragma readonly_strings on
 
 extern const s8 photon_blast_slot_order[4] = { 1, 2, 0, 0 };
 extern const u8 photon_blast_entry_indices[4] = { 3, 1, 2, 0 };

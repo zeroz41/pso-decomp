@@ -21,7 +21,6 @@
 #include "pso/system/vector.h"
 #include <ginja/MatrixReflect.h>
 
-#pragma readonly_strings on
 // Built with deferred code generation: functions come out in reverse order
 // (draw_zanzo_parts first in .text).
 #pragma defer_codegen on

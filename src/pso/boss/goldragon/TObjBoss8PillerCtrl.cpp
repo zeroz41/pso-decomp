@@ -6,7 +6,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 
-#pragma readonly_strings on
 
 const char *TObjBoss8PillerCtrl::class_name = "TObjBoss8PillerCtrl";
 

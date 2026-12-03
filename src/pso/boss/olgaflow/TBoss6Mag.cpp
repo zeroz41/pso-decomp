@@ -54,7 +54,6 @@
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
-#pragma readonly_strings on
 
 const char *boss6_mag_name = "TBoss6Mag";
 const TBoss6MagEmitter TBoss6Mag::effect_emitter_id_table[4] = { {555, -1}, {556, -1}, {537, -1}, {542, 0} };

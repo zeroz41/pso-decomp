@@ -24,7 +24,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 const char *TBoss6Demo15_TYPE2_WAIT::class_name = "TBoss6Demo15_TYPE2_WAIT";
 
 static const Vec wait_demo_parts_origin = {-10000.0f, 0.0f, 0.0f};

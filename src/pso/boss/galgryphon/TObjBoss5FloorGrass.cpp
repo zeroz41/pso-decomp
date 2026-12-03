@@ -11,7 +11,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/player/PhotonBlastResults.h"
 
-#pragma readonly_strings on
 
 
 const char *TObjBoss5FloorGrass::name = "TObjBoss5FloorGrass";

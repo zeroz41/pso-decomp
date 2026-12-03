@@ -18,7 +18,6 @@
 #include "pso/object/base/TObjChara.h"
 #include <ginja/DebugFont.h>
 
-#pragma readonly_strings on
 
 const char *TBoss1DragonEffTail::name = "TBoss1DragonEffTail";
 CollisionBody TBoss1DragonEffTail::collision_body_templates[17] = {

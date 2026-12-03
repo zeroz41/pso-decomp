@@ -16,7 +16,6 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/ModelDrawContext.h>
 
-#pragma readonly_strings on
 
 __declspec(section ".data") const char *bm_obj_lobby_bell_model_names[3] = { "lobby_obj_bell_D8_yane.gj", "lobby_obj_bell_VN_null1.gj", NULL };
 __declspec(section ".data") const char *bm_obj_lobby_bell_motion_names[2] = { "lobby_obj_bell_VN_null1.njm", NULL };

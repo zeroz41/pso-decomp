@@ -239,7 +239,6 @@ void THunterGuildSeqOffline::handle_window_input() {
 
 #pragma defer_codegen on
 
-#pragma readonly_strings on
 s32 quest_result_callbacks[4];
 s32 THunterGuildSeqOffline::instance_table[4];
 THunterGuildSeqOffline *THunterGuildSeqOffline::active_instance;

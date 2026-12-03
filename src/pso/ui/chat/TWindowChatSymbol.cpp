@@ -56,7 +56,6 @@ SymbolChatSpriteLayout symbol_chat_layout_sprite_records = {
 };
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowChatSymbol::class_name = "TWindowChatSymbol";
 #pragma pop
 

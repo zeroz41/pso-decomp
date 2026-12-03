@@ -20,7 +20,6 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "fused.h"
 
-#pragma readonly_strings on
 
 const char *TWindowEffectLight::class_name = "TWindowEffectLight";
 

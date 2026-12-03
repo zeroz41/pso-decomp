@@ -8,7 +8,6 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 
 
-#pragma readonly_strings on
 
 
 extern const char rain_ctrl_class_name_string[] = "TObjRainCtrl";

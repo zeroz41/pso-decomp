@@ -7,7 +7,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma readonly_strings on
 
 
 const char *trade_collision_name = "TObjTradeCollision";

@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "pso/boss/olgaflow/TBoss6EffFlowSoul.h"
 #include "pso/system/vector.h"
 

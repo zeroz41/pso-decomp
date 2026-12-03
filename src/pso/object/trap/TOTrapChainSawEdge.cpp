@@ -61,7 +61,6 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 
 // The model's light nodes (3-6) the key saw draws with the effect blend.

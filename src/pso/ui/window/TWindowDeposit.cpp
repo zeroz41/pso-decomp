@@ -31,7 +31,6 @@ WindowDescriptor window_deposit_layout = {
 };
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowDeposit::class_name = "TWindowDeposit";
 #pragma pop
 

@@ -19,7 +19,6 @@ void TWindowMeseta::set_value(s32 value) {
     static_cast<TWindowLayoutCountingNumber *>(get_array_entry(1))->set_all_values((int)meseta);
 }
 
-#pragma readonly_strings on
 
 
 

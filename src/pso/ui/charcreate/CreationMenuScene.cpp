@@ -26,7 +26,6 @@
 #include "pso/ui/window/SmallFontText.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 
-#pragma readonly_strings on
 
 
 CharacterCreationEffects character_creation_effects;

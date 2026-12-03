@@ -16,7 +16,6 @@
 #include "pso/ui/TCharSaveSequence.h"
 
 #pragma push
-#pragma readonly_strings on
 #pragma const_strings off
 // The logo textures: eight ADX, eight SEGA and eight Sonic Team frames.
 NJS_TEXNAME texture_logo_e_texnames[24] = {
@@ -99,7 +98,6 @@ void free_held_object() {
     }
 }
 
-#pragma readonly_strings on
 void register_texture_logo_e(void) {
     logo_texture_e_handle = &texture_logo_e_descriptor;
     load_streamed_prs_texture("logo_e", &texture_logo_e_descriptor);

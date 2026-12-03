@@ -12,7 +12,6 @@
 #include "types.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TChCrLoadGmNjReq::class_name = "TChCrLoadGmNjReq";
 #pragma pop
 

@@ -33,7 +33,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/GameModeQueries.h"
 
-#pragma readonly_strings on
 
 #pragma inline_depth(1)
 

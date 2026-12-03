@@ -27,7 +27,6 @@
 #include <ginja/GinjaTextureMatrices.h>
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 CollisionBody TObjNpcEnemy::collision_body_parts = {{0.0f, 7.5f, 0.0f}, 7.0f, 0.0f, 0, 0x30203, {0.0f, 0.0f, 0.0f}, 0.0f};
 const char *TObjNpcEnemy::name = "TObjNpcEnemy";

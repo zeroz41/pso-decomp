@@ -1,5 +1,4 @@
 // Implements both TObject and TMainTask; they were one source file.
-#pragma readonly_strings on
 #define TOBJECT_CPP
 
 #include "pso/system/THeap.h"

@@ -66,7 +66,6 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
 
-#pragma readonly_strings on
 
 
 // The header is followed by the s16 flags of every object set, then of every enemy set.

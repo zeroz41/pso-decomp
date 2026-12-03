@@ -21,7 +21,6 @@
 #include "fused.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TLoadingCur::class_name = "TLoadingCur";
 #pragma pop
 extern const Angle3 zero_particle_angles = {0, 0, 0};

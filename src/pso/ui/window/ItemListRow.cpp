@@ -27,7 +27,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
 
-#pragma readonly_strings on
 
 
 // HUD sprite-sheet pixel origin (u, v) of each item icon, indexed by get_entry_ptr.

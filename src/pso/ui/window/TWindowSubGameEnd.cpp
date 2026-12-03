@@ -20,7 +20,6 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/ui/window/WindowLayout.h"
 
-#pragma readonly_strings on
 
 
 const char *TWindowSubGameEnd::class_name = "TWindowSubGameEnd";

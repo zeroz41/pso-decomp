@@ -12,7 +12,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 
-#pragma readonly_strings on
 
 
 extern "C" {

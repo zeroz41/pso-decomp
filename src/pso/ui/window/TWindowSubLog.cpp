@@ -13,7 +13,6 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/SoundEffect.h"
 
-#pragma readonly_strings on
 
 
 const char *TWindowSubLog::class_name = "TWindowSubLog";

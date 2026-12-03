@@ -39,9 +39,7 @@ void TChCrTagPlGraphic::render() {
     restore_saved_depth_alpha_state();
 }
 
-#pragma readonly_strings on
 const char *ch_cr_tag_pl_graphic_class_name = "TChCrTagPlGraphic";
-#pragma readonly_strings reset
 
 const TChCrTagPlGraphicLayout tag_player_graphic_layout_table[12] = {
     {0.85f, -3.0625f, {337.0f, 158.0f}, {405.0f, 127.0f}},

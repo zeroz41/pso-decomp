@@ -18,7 +18,6 @@
 #include <ginja/MatrixReflect.h>
 
 
-#pragma readonly_strings on
 
 CollisionBody TBoss5GryphonColli_sphere_chain_desc = {
     {0.0f, 0.0f, 0.0f}, 1.0f, 0.0f, 0, 0x8003,

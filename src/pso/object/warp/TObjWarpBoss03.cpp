@@ -7,7 +7,6 @@
 #include "pso/object/warp/TObjAreaWarp.h"
 #include "pso/object/warp/TObjWarpJungMain.h"
 
-#pragma readonly_strings on
 
 extern "C" {
 

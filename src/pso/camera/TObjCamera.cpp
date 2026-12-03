@@ -24,7 +24,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 
 __declspec(section ".data") const char *fe_obj_cam_model_names[2] = { "fe_obj_cam840_841.gj", NULL };

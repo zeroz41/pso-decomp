@@ -3,7 +3,6 @@
 #include "pso/system/vector.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/task/TObject.h"
-#pragma readonly_strings on
 const char *TEffGuard::class_name = "TEffGuard";
 
 void TEffGuard::run_task() {

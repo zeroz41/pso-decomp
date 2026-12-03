@@ -35,7 +35,6 @@
 #include "ArrayCount.h"
 
 
-#pragma readonly_strings on
 
 const u16 lazer_fence4_color_slots[] = {0, 1, 2, 3};
 

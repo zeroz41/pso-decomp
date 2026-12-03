@@ -11,7 +11,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/ObjectSetData.h"
 
-#pragma readonly_strings on
 
 const char *TObjCollision::class_name = "TObjCollision";
 

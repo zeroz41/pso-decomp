@@ -39,7 +39,6 @@ CollisionBody TBoss4Zako_collision_body_parts[1] = {
     { { 0.0f, 7.5f, 0.0f }, 5.0f, 0.0f, 0, 0x807A, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
-#pragma readonly_strings on
 
 static const char boss4_zako_class_name_string[] = "TBoss4Zako";
 static const char boss4_uro_class_name_string[] = "TBoss4Uro";

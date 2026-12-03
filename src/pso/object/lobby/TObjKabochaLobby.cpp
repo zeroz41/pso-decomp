@@ -12,7 +12,6 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 
-#pragma readonly_strings on
 
 const char *bm_obj_lobby_kabocha_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_obj_lobby_kabocha_model_names[2] = { "lobby_kabocya_s.gj", NULL };

@@ -13,7 +13,6 @@
 #include "pso/technique/TTecCtrl.h"
 #include "pso/technique/TechniqueId.h"
 #include "AngleUnits.h"
-#pragma readonly_strings on
 
 #include <stddef.h>
 

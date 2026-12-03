@@ -9,7 +9,6 @@
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 #include "pso/ui/charcreate/TObjCMAssignMenu.h"
 
-#pragma readonly_strings on
 
 
 const char *TChCrTagInformation::class_name = "TChCrTagInformation";

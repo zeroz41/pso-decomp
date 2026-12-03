@@ -17,7 +17,6 @@
 #include "types.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 const char *TeneFakeTecThunderEff::class_name = "TeneFakeTecThunderEff";
 // The bolt's textures (set up by init_fake_tec_texlist) and the texture

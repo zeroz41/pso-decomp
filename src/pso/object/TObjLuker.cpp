@@ -41,7 +41,6 @@
 #include "ArrayCount.h"
 
 
-#pragma readonly_strings on
 
 
 const char *luker_name = "TObjLuker";

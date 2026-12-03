@@ -5,7 +5,6 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma readonly_strings on
 
 TCineCtrl *TCineCtrl::instance;
 

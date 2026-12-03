@@ -57,7 +57,6 @@
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 const char *darkfalz_dat_model_names[] = {
     "df_event_tower.nj",

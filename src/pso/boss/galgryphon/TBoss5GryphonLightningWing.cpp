@@ -14,7 +14,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 
-#pragma readonly_strings on
 
 
 const char *TBoss5GryphonLightningWing::name = "TBoss5GryphonLightningWing";

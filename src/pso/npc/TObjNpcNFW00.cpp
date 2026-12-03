@@ -10,7 +10,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/system/MallocLoadFilePrc.h"
 
-#pragma readonly_strings on
 
 const char *TObjNpcNFW00::name = "TObjNpcNFW00";
 NJS_OBJECT **TObjNpcNFW00::named_object_resource;

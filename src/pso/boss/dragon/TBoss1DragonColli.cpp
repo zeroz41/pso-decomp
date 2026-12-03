@@ -21,7 +21,6 @@
 
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
-#pragma readonly_strings on
 
 // Stored in the object name field by the constructors.
 const char *TBoss1DragonColli_C::name = "TBoss1DragonColli_C";

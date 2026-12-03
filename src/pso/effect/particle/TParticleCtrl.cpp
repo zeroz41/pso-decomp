@@ -237,7 +237,6 @@ void TParticleCtrl::set_position(Vec *pos) {
     position.z = pos->z;
 }
 
-#pragma readonly_strings on
 
 const char *TParticleCtrl::class_name = "TParticleCtrl";
 

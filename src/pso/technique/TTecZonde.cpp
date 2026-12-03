@@ -16,7 +16,6 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 
-#pragma readonly_strings on
 
 const char *TTecZonde_class_name = "TTecZonde"; // TTecZonde__name
 

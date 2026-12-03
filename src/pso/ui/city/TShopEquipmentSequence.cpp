@@ -27,7 +27,6 @@ TShopEquipmentSequence *shop_equipment_sequence_instance;
 s32 shop_equipment_pending_message;
 s32 shop_equipment_pending_state;
 
-#pragma readonly_strings on
 const char *shop_equipment_sequence_class_name = "TShopEquipmentSequence";
 void TShopEquipmentSequence::init_slot_active_flags() {
     s32 i;

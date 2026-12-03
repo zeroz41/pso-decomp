@@ -47,7 +47,6 @@ void TBoss4Fade::run_task() {
 TBoss4Fade::~TBoss4Fade() {}
 
 
-#pragma readonly_strings on
 
 const char *TBoss4Fade::name = "TBoss4Fade";
 

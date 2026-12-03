@@ -15,7 +15,6 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
 
 
 const char *TBoss5GryphonDemo::name = "TBoss5GryphonDemo";

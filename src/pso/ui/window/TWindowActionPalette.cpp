@@ -44,7 +44,6 @@ LAYOUT_ASSERT(palette_scale_offset, offsetof(TWindowActionPalette, scale) == 0x7
 LAYOUT_ASSERT(palette_size, sizeof(TWindowActionPalette) == 0x78);
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowActionPalette::class_name = "TWindowActionPalette";
 #pragma pop
 

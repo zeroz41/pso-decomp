@@ -29,7 +29,6 @@
 #include "fused.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowSubSymbolChatParts::class_name = "TWindowSubSymbolChatParts";
 #pragma pop
 

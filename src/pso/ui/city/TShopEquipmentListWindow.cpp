@@ -37,7 +37,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/GameModeQueries.h"
 
-#pragma readonly_strings on
 
 #pragma inline_depth(1)
 

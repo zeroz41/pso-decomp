@@ -17,7 +17,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma readonly_strings on
 
 __declspec(section ".data") const char *bm_n_soutoku_i_body_model_names[2] = {"n_soutoku_i_body.nj", NULL};
 const char *bm_n_soutoku_i_body_motion_names[] = {NULL};

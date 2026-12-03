@@ -1,7 +1,6 @@
 #include "types.h"
 #include "pso/network/TPacket.h"
 
-#pragma readonly_strings on
 
 void TPacket::clear_send_buffer() { m_send_size = 0; }
 

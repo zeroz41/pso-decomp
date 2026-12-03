@@ -24,7 +24,6 @@
 #include "AngleUnits.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 const char *bm_o_light_machine01_motion_names[1] = {0};
 const char *bm_o_light_machine01_model_names[3] = { "fs_obj_light.gj", "fs_obj_toudai.gj", NULL };

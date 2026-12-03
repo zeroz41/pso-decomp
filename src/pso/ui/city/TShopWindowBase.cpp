@@ -13,7 +13,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-#pragma readonly_strings on
 
 void TShopWindowBase::update_state() {  }
 

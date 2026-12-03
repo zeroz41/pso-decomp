@@ -19,7 +19,6 @@
 #include "pso/system/task/TObject.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 extern "C" {
 __declspec(section ".rodata") s32 boss5_gryphon_snarl_effect_id_table[4] = { 521, 539, 540, 538 };

@@ -44,7 +44,6 @@ void TPhotonRainbow::run_task() {
 TPhotonRainbow::~TPhotonRainbow() {
 }
 
-#pragma readonly_strings on
 
 const char *photon_rainbow_class_name = "TPhotonRainbow";
 

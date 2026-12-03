@@ -15,7 +15,6 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/system/vector.h"
 #include <string.h>
-#pragma readonly_strings on
 
 void HelpItemStatCompareRow::update_visible_flags() {
     if ((flags & 4) || (flags & 8)) {

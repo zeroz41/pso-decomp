@@ -39,7 +39,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
 
 CollisionBody TBoss6MagMine::collision_body_parts[1] = {
     {{0.0f, 0.0f, 0.0f}, 15.0f, 0.0f, 0, 0x803B, {0.0f, 0.0f, 0.0f}, 0.0f},

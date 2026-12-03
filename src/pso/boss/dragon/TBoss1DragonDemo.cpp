@@ -9,7 +9,6 @@
 #include "pso/camera/CameraHelpers.h"
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
 
 const char *TBoss1DragonDemo::name = "TBoss1DragonDemo";
 

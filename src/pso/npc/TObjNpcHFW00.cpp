@@ -14,7 +14,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/GinjaTexture.h"
 
-#pragma readonly_strings on
 
 const char *TObjNpcHFW00::name = "TObjNpcHFW00";
 NJS_OBJECT **TObjNpcHFW00::shared_resource_obj;

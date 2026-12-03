@@ -12,7 +12,6 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/boss/dragon/TObjBoss1Floor.h"
 
-#pragma readonly_strings on
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 void (*dragon_area_scene_callbacks[2])(void) = {init_bosses, update_boss1_objects};

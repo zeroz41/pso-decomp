@@ -13,7 +13,6 @@
 #include "pso/system/vector.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 NJS_TEXLIST *multiplay_texlist;
 

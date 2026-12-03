@@ -1,5 +1,4 @@
 #pragma defer_codegen on
-#pragma readonly_strings on
 #include "pso/system/memory.h"
 #include "types.h"
 #include <stdlib.h>

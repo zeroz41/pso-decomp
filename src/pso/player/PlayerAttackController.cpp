@@ -40,7 +40,6 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/EntityId.h"
 
-#pragma readonly_strings on
 
 void CapturedTargetList::clear_lockon_list() {
     s32 i;

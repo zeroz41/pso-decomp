@@ -35,7 +35,6 @@
 #include "pso/ui/window/TWindowLayoutRect.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 
 

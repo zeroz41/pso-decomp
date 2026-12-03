@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "pso/object/TObjTailsTailsMove.h"
 #include "pso/render/render_util.h"
 #include "pso/player/TObjPlayer.h"

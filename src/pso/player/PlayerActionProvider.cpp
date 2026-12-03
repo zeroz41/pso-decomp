@@ -27,7 +27,6 @@
 // This TU's .rodata, .sdata and .sbss: each sits between GamePlayerActionProvider's and
 // TWindowSnapShot's sections, padded to an 8-byte unit boundary.
 #pragma push
-#pragma readonly_strings on
 const char *player_motion_data_filename_ptr = "PlyMotionData.rlc";
 #pragma pop
 

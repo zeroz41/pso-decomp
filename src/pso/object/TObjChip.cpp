@@ -28,7 +28,6 @@
 #pragma dont_inline off
 extern "C" {
 
-#pragma readonly_strings on
 const char *obj_chip_class_name_ptr = "TObjChip";
 
 }

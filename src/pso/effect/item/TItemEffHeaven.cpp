@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "pso/effect/item/TItemEffHeaven.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/base/TObjChara.h"

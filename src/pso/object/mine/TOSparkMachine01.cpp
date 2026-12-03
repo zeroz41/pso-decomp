@@ -18,7 +18,6 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 extern "C" {
 extern const char *bm_fe_obj_tank_hikari_motion_names[1];

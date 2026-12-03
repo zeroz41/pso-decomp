@@ -17,7 +17,6 @@ TObjTagChallenge::~TObjTagChallenge() {}
 
 #include "types.h"
 
-#pragma readonly_strings on
 
 
 const char *tag_challenge_class_name = "TObjTagChallenge";

@@ -31,7 +31,6 @@
 #include "ArrayCount.h"
 
 
-#pragma readonly_strings on
 
 extern "C" {
 s32 challenge_retry_cmd_table[3] = { 1, 0, 0 };

@@ -40,7 +40,6 @@
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 
 const char *check_room_sequence_name = "TCheckRoomSequence";

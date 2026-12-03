@@ -12,7 +12,6 @@
 #include "pso/system/task/TObject.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 TWindowCost *create_cost_window(s32 client) {
     if (TCameraCtrl::get_camera_id() <= 2) {

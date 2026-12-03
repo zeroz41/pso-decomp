@@ -12,7 +12,6 @@
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "pso/system/vector.h"
 
-#pragma readonly_strings on
 
 WindowDescriptor window_callback_base_params = {
     {0.0f, 0.0f}, 50045.0f, NULL, 0x23,

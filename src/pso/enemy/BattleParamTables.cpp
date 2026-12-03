@@ -27,7 +27,6 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 
 BattleParameterBank *battle_parameter_buffer;

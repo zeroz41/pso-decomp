@@ -1,5 +1,4 @@
 #pragma defer_codegen on
-#pragma readonly_strings on
 
 #include "pso/render/Draw2D.h"
 #include "pso/render/ColorLineList.h"

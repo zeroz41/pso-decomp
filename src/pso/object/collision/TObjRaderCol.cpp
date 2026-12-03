@@ -14,7 +14,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-#pragma readonly_strings on
 
 
 extern "C" {

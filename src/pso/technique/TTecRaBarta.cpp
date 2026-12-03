@@ -19,7 +19,6 @@
 #include "pso/technique/TFireExplosion.h"
 #include "pso/technique/TTecCircle.h"
 #include "pso/technique/TechniqueId.h"
-#pragma readonly_strings on
 
 #include <stddef.h>
 

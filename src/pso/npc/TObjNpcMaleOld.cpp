@@ -6,7 +6,6 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma readonly_strings on
 
 const char *bm_n_eom_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_eom_i_body_model_names[2] = { "n_eom_i_body.nj", NULL };

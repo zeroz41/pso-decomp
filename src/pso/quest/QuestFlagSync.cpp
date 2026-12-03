@@ -1,5 +1,3 @@
-#pragma readonly_strings on
-
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "types.h"

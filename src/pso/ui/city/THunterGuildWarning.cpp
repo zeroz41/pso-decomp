@@ -21,7 +21,6 @@
 #undef PSO_SDK_COMPACT_MATH
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 const char *hunter_guild_warning_name = "THunterGuildWarning";
 THunterGuildWarning *THunterGuildWarning::instance;

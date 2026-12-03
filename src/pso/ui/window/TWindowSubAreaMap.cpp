@@ -10,7 +10,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/SoundEffect.h"
 
-#pragma readonly_strings on
 
 
 void TWindowSubAreaMap::render() {  }

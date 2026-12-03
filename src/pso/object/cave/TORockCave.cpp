@@ -1,6 +1,5 @@
 #include "pso/system/BmlAccessors.h"
 #include <stddef.h>
-#pragma readonly_strings on
 
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"

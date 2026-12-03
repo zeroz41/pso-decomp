@@ -13,7 +13,6 @@
 #include "pso/boss/galgryphon/TObjBoss5PillarCtrl.h"
 #include "pso/system/BmlResource.h"
 
-#pragma readonly_strings on
 
 
 const char *TObjBoss5PillarSmoke::name = "TObjBoss5PillarSmoke";

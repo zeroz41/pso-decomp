@@ -133,7 +133,6 @@ TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathP
 
 __declspec(section ".sdata2") extern const f32 gryphon_lightning_points_per_unit = 0.0625f;  // one bolt point per 16 units of length
 
-#pragma readonly_strings on
 
 void TBoss5GryphonLightningEff::release_texture() {
     if (inazuma_texture_list != NULL) {

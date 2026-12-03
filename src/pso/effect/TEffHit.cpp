@@ -2,7 +2,6 @@
 #include "pso/effect/TEffHit.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
-#pragma readonly_strings on
 const char *TEffHit::class_name = "TEffHit";
 
 void TEffHit::run_task() {

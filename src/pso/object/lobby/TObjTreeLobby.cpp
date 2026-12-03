@@ -16,7 +16,6 @@
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include "pso/player/PlayerSlots.h"
 
-#pragma readonly_strings on
 
 __declspec(section ".sdata") const char *bm_obj_lobby_tree_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_obj_lobby_tree_model_names[2] = { "lobby_yukieda_hachi.gj", NULL };

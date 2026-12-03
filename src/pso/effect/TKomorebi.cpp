@@ -27,7 +27,6 @@
 #include "pso/system/NinjaTypes.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 __declspec(section ".data") const char *bm_fe_obj_komo_model_names[2] = { "fe_obj_komo.gj", NULL };
 const char *bm_fe_obj_komo_motion_names[1] = { NULL };

@@ -799,7 +799,6 @@ void TObjPlayer::place_on_area_entry() {
 }
 
 
-#pragma readonly_strings on
 
 
 

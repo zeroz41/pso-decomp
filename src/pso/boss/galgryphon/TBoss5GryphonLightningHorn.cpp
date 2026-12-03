@@ -23,7 +23,6 @@
 #include <ginja/BoxCollision.h>
 #include "fused.h"
 
-#pragma readonly_strings on
 
 const char *TBoss5GryphonLightningHorn::name = "TBoss5GryphonLightningHorn";
 

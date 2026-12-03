@@ -3,7 +3,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/charcreate/TChCrCharSelect.h"
 
-#pragma readonly_strings on
 
 s32 TChCrTag::is_selected() { return 0; }
 void TChCrTag::render() {  }

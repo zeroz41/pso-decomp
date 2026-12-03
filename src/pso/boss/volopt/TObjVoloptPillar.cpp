@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 
 #include "pso/boss/volopt/TObjVoloptPillar.h"
 #include "pso/render/NinjaUtil.h"

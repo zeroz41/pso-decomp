@@ -15,7 +15,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 
-#pragma readonly_strings on
 
 const char *me1_gi_gue_barrier_name = "TObjEneMe1GiGueBarrier";
 BmlResource *me1_gi_gue_barrier_barrier_resource_object;

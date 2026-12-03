@@ -10,7 +10,6 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/map/FloorWaveEvents.h"
 
-#pragma readonly_strings on
 
 void cleanup_cave3_area(void) {
     refresh_render_state();

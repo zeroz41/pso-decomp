@@ -10,7 +10,6 @@
 #include "pso/system/NinjaTypes.h"
 #include <string.h>
 #include "fused.h"
-#pragma readonly_strings on
 
 void LabelValueRow::set_string(const char *string) {
     s32 len;

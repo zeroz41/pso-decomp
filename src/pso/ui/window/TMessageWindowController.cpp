@@ -18,7 +18,6 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
-#pragma readonly_strings on
 __declspec(section ".rodata") extern const char message_tag_error[];
 
 void TMessageWindowController::append_file_number() {

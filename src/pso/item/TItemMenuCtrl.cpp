@@ -11,7 +11,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/effect/TEffStarLight2D.h"
 
-#pragma readonly_strings on
 
 TItemMenuCtrl *TItemMenuCtrl::instance;
 

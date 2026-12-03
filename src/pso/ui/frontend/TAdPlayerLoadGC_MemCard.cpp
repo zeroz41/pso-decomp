@@ -16,7 +16,6 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 #include <ginja/GinjaMaterial.h>
 #include <ginja/ModelDrawCallback.h>
 #include <ginja/GinjaView.h>

@@ -73,7 +73,6 @@ s32 PageIndicator::turn_to(s8 new_page) {
     return 1;
 }
 #pragma push
-#pragma readonly_strings on
 void PageIndicator::draw(WindowDrawContext *context) {
     NJS_POINT2 pos;
     f32 scale;

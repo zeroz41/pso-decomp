@@ -14,7 +14,6 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/map/FloorWaveEvents.h"
 
-#pragma readonly_strings on
 
 void cleanup_cave1_area(void) {
     refresh_render_state();

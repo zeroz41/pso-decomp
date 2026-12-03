@@ -23,7 +23,6 @@
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/MenuText.h"
 
-#pragma readonly_strings on
 
 const f32 ep3_exist_cursor_pos[2] = { 89.0f, 394.0f };
 const f32 ep3_exist_cursor_size[2] = { 462.0f, 18.0f };

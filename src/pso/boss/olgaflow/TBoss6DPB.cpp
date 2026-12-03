@@ -23,7 +23,6 @@
 #include "pso/enemy/BattleParamTables.h"
 
 #pragma push
-#pragma readonly_strings on
 const char *TBoss6DPB::class_name = "TBoss6DPB";
 const char *TDPBShower::class_name = "TDPBShower";
 #pragma pop

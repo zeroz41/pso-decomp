@@ -25,7 +25,6 @@ extern "C" {
 
 
 #pragma push
-#pragma readonly_strings on
 const char *bm_o_explosive_machine_model_names[] = {
     "fs_obj_bapipe.gj", "fs_obj_bapipe_a.gj", "fs_obj_bapipe_b.gj",
     "fs_obj_baswitch.gj", "fs_obj_baswitch_a.gj", "fs_obj_baswitch_b.gj",

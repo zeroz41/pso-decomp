@@ -9,7 +9,6 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixOps.h>
 
-#pragma readonly_strings on
 
 const char *TBoss8DragonEffBreath::name = "TBoss8DragonEffBreath";
 

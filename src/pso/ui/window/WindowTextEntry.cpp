@@ -17,7 +17,6 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include <string.h>
 #include "pso/ui/window/BoundedStrlen.h"
-#pragma readonly_strings on
 
 extern "C" {
 

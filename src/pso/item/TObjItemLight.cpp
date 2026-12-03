@@ -13,7 +13,6 @@
 #include "pso/object/TObjRoomId.h"
 
 
-#pragma readonly_strings on
 
 
 void TObjItemLight::run_task() {

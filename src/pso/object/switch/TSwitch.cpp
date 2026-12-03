@@ -43,7 +43,6 @@ u8 is_floor_switch_set(u32 id, s16 floor) {
     return (u8) (get_floor_switch_flag(id, floor) != 0);
 }
 
-#pragma readonly_strings on
 const char *switch_name = "TSwitch";
 
 

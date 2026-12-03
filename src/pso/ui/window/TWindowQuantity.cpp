@@ -1,5 +1,4 @@
 #include "pso/ui/window/WindowDrawContext.h"
-#pragma readonly_strings on
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/WindowTextEntry.h"

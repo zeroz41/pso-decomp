@@ -52,7 +52,6 @@ void TObjEneMe1Gee_NEEDLE::on_target_hit(TObjCollidable *actor) {
 TObjEneMe1Gee_NEEDLE::~TObjEneMe1Gee_NEEDLE() {
 }
 
-#pragma readonly_strings on
 
 const char *TObjEneMe1Gee_NEEDLE::name = "TObjEneMe1Gee_NEEDLE";
 BmlResource *gee_needle_resource;

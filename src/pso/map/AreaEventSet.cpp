@@ -30,7 +30,6 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/FileExtension.h"
 
-#pragma readonly_strings on
 
 
 int set_event_destroy_id;

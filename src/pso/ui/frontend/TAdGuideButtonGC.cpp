@@ -15,7 +15,6 @@ extern const GuideButtonPoint guide_button_atlas_origins[4] = {
     {212.0f,78.0f},{190.0f,78.0f},{234.0f,78.0f},{190.0f,100.0f},
 };
 #pragma push
-#pragma readonly_strings on
 const char *guide_button_type_name = "TAdGuideButtonGC";
 #pragma pop
 NJS_TEXLIST *guide_button_texture_handle;
@@ -118,7 +117,6 @@ void create_guide_button(TObject *parent, GuideButtonSpec *spec) {
     }
 }
 #pragma push
-#pragma readonly_strings on
 GuideButtonSpec::GuideButtonSpec() {
     kind = 0;
     from.x = 0.0f;

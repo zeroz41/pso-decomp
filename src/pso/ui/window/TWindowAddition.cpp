@@ -3,7 +3,6 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/TWindowAddition.h"
 
-#pragma readonly_strings on
 
 const char *TWindowAddition::class_name = "TWindowAddition";
 

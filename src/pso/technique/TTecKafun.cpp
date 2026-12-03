@@ -11,7 +11,6 @@
 #include "pso/object/base/TObjChara.h"
 
 
-#pragma readonly_strings on
 
 
 const char *tec_kafun_class_name_ptr = "TTecKafun";

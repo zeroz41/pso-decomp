@@ -9,7 +9,6 @@
 #include "pso/system/NinjaTypes.h"
 #include "ArrayCount.h"
 #include "AngleUnits.h"
-#pragma readonly_strings on
 
 void TAdLoadNetworkGC::render() {  }
 

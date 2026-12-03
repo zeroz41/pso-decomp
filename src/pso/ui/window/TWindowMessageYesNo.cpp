@@ -120,7 +120,6 @@ void TWindowMessageYesNo::open_yes_no_prompt_with_text(const char *text, const N
 
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowMessageYesNo::class_name = "TWindowMessageYesNo";
 #pragma pop
 

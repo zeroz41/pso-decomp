@@ -3,7 +3,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/ActorCollision.h"
 
-#pragma readonly_strings on
 
 
 void *TOWreckAncient03::create(ObjectSetData *set_data) {

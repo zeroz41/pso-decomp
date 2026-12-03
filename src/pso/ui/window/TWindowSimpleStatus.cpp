@@ -40,7 +40,6 @@
 
 
 #pragma push
-#pragma readonly_strings on
 const char *TWindowSimpleStatus::class_name = "TWindowSimpleStatus";
 #pragma pop
 
