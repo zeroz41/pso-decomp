@@ -12,6 +12,17 @@ fill_gaps: true
 detect_objects: true
 detect_strings: true
 mw_comment_version: 10
+# Binary files the game embeds, written out by the split step: build/GPOE8P/bin/<binary>
+# and, as a C initializer list, build/GPOE8P/include/<header>.
+extract:
+  - symbol: lobby_font_texture_prs_data
+    binary: assets/lobby_font_texture.prs
+    header: assets/lobby_font_texture.inc
+    header_type: raw
+  - symbol: debug_font_texture_i4
+    binary: assets/debug_font_texture.i4
+    header: assets/debug_font_texture.inc
+    header_type: raw
 # --- force_active (BEGIN) ---
 force_active:
   - "@28@__dt__17TMedicalCenterMesFv"
