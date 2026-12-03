@@ -64,24 +64,24 @@
 #include "pso/ui/frontend/CardFileAccess.h"
 #include "ArrayCount.h"
 
-static u8 debug_chunk_a_strips[118] ATTRIBUTE_ALIGN(2) = {
+static s16 debug_chunk_a_strips[59] = {
 #include "assets/debug_chunk_a_strips.inc"
 };
-static u8 debug_chunk_a_vertices[396] ATTRIBUTE_ALIGN(4) = {
+static DebugChunkVertices16 debug_chunk_a_vertices = {
 #include "assets/debug_chunk_a_vertices.inc"
 };
-static NJS_CNK_MODEL debug_chunk_a_model = {debug_chunk_a_vertices, (s16 *)debug_chunk_a_strips, {0.0f, 0.0f, -0.0f}, 5.385165f};
+static NJS_CNK_MODEL debug_chunk_a_model = {&debug_chunk_a_vertices, debug_chunk_a_strips, {0.0f, 0.0f, -0.0f}, 5.385165f};
 static NJS_OBJECT debug_chunk_a_object = {
     NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK, &debug_chunk_a_model,
     {0.0f, 0.0f, 0.0f}, {0, 0, 0}, {1.0f, 1.0f, 1.0f}, NULL, NULL,
 };
-static u8 debug_chunk_b_strips[322] ATTRIBUTE_ALIGN(2) = {
+static s16 debug_chunk_b_strips[161] = {
 #include "assets/debug_chunk_b_strips.inc"
 };
-static u8 debug_chunk_b_vertices[1404] ATTRIBUTE_ALIGN(4) = {
+static DebugChunkVertices58 debug_chunk_b_vertices = {
 #include "assets/debug_chunk_b_vertices.inc"
 };
-static NJS_CNK_MODEL debug_chunk_b_model = {debug_chunk_b_vertices, (s16 *)debug_chunk_b_strips, {0.0f, 0.0f, 0.0f}, 7.071068f};
+static NJS_CNK_MODEL debug_chunk_b_model = {&debug_chunk_b_vertices, debug_chunk_b_strips, {0.0f, 0.0f, 0.0f}, 7.071068f};
 NJS_OBJECT debug_chunk_b_object = {
     NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK, &debug_chunk_b_model,
     {0.0f, 0.0f, 0.0f}, {0, 0, 0}, {1.0f, 1.0f, 1.0f}, NULL, NULL,

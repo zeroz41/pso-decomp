@@ -13,7 +13,8 @@ detect_objects: true
 detect_strings: true
 mw_comment_version: 10
 # Binary files the game embeds, written out by the split step: build/GPOE8P/bin/<binary>
-# and, as a C initializer list, build/GPOE8P/include/<header>.
+# and, as a C initializer list, build/GPOE8P/include/<header>. An entry with a custom_type
+# gets its header from tools/extract_convert.py instead, as values of that type.
 extract:
   - symbol: lobby_font_texture_prs_data
     binary: assets/lobby_font_texture.prs
@@ -26,19 +27,23 @@ extract:
   - symbol: debug_chunk_a_strips
     binary: assets/debug_chunk_a_strips.bin
     header: assets/debug_chunk_a_strips.inc
-    header_type: raw
+    header_type: none
+    custom_type: s16
   - symbol: debug_chunk_a_vertices
     binary: assets/debug_chunk_a_vertices.bin
     header: assets/debug_chunk_a_vertices.inc
-    header_type: raw
+    header_type: none
+    custom_type: NJD_CV_VN
   - symbol: debug_chunk_b_strips
     binary: assets/debug_chunk_b_strips.bin
     header: assets/debug_chunk_b_strips.inc
-    header_type: raw
+    header_type: none
+    custom_type: s16
   - symbol: debug_chunk_b_vertices
     binary: assets/debug_chunk_b_vertices.bin
     header: assets/debug_chunk_b_vertices.inc
-    header_type: raw
+    header_type: none
+    custom_type: NJD_CV_VN
   - symbol: dspSlave
     binary: assets/dspSlave.bin
     header: assets/dspSlave.inc
