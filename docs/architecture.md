@@ -113,4 +113,5 @@ decomp-toolkit's disassembly of your disc into `build/GPOE8P/include/orig_asm/`,
 The files the game embeds in its executable (the lobby and debug font textures, two debug chunk models, the MusyX
 DSP program) are `extract` entries in `config.yml`: the split step writes them from your disc to
 `build/GPOE8P/bin/assets/` and, as initializer lists, to `build/GPOE8P/include/assets/`, which the arrays' definitions
-include.
+include. The debug models' strip and vertex lists keep their types: their entries name a `custom_type`, and
+[`tools/extract_convert.py`](../tools/extract_convert.py) writes their headers as `s16` words and vertex structs.

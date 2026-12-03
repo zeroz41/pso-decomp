@@ -2110,6 +2110,14 @@ def source_texts() -> List[Tuple[Path, str]]:
     return _SOURCE_TEXTS
 
 
+def generated_header_aliases(headers: List[Path]) -> List[Dict[str, Any]]:
+    # Compiler depfiles name included headers by absolute path, a different
+    # ninja node from the relative output that writes the header. A phony edge
+    # from the absolute name to the relative one makes a changed header rebuild
+    # its users in the same run, and puts the header in the pre-compile phase.
+    return [{"outputs": h.absolute(), "rule": "phony", "inputs": h} for h in headers]
+
+
 def add_orig_asm_steps(config: ProjectConfig) -> None:
     # Each include names the unit whose disassembly holds the body. A stale
     # build/asm keeps the .s of a unit that was renamed, so check the name here
@@ -2139,40 +2147,77 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
         "inputs": [config.out_path() / "config.json"],
         "implicit": [Path("tools/orig_asm.py"), symbols],
         "variables": {"asm_dir": str(config.out_path() / "asm"), "symbols": str(symbols)},
-    }]
+    }, *generated_header_aliases([o for o in outputs if o.suffix == ".inc"])]
     config.reconfig_deps = [*(config.reconfig_deps or []), Path("tools/orig_asm.py")]
 
 
 # ===================================================================
 # Files the game embeds
 # ===================================================================
-# Files the game carries inside the executable (font textures, debug models)
-# are not in this repository either. An `extract` entry in config.yml has the
-# split step write the symbol's bytes to build/<version>/bin/<binary> and, as an
-# initializer list, to build/<version>/include/<header>; the array's definition
-# is `{ #include "assets/<name>.inc" }`.
+# Files the game carries inside the executable (font textures, the MusyX DSP
+# program, debug models) are not in this repository either. An `extract` entry
+# in config.yml has the split step write the symbol's bytes to
+# build/<version>/bin/<binary> and, as an initializer list, to
+# build/<version>/include/<header>; the array's definition is
+# `{ #include "assets/<name>.inc" }`. An entry with `header_type: none` and a
+# `custom_type` gets its header from tools/extract_convert.py instead, as values
+# of that type (s16 words, a chunk vertex list) rather than bytes.
 _ASSET = re.compile(r'^\s*#\s*include\s*["<](assets/[^">]+)[">]', re.M)
 
 
 def add_extract_outputs(config: ProjectConfig) -> None:
-    # Declare the extracted files as outputs of the split, so ninja splits again
-    # when one is missing, and check every include names an extract entry.
-    text = config.config_path.read_text(encoding="utf-8")
-    block = re.search(r"^extract:\n((?:[ \t]+.*\n|[ \t]*#.*\n|\n)*)", text + "\n", re.M)
-    entries = block[1] if block else ""
+    # Declare the extracted files as outputs of the split (or of the convert
+    # step), so ninja makes them again when one is missing, and check every
+    # include names an extract entry.
+    from tools.extract_config import extract_values
+    from tools.extract_convert import CONVERTERS
 
-    def values(key: str) -> List[str]:
-        return [v.strip("\"'") for v in re.findall(rf"^\s*(?:-\s+)?{key}:\s*(\S+)", entries, re.M)]
-
-    binaries, headers = values("binary"), values("header")
+    try:
+        entries = extract_values(config.config_path.read_text(encoding="utf-8"))
+    except ValueError as err:
+        sys.exit(f"{config.config_path}: {err}")
+    for e in entries:
+        name = e.get("symbol", "?")
+        if "symbol" not in e or "binary" not in e or "header" not in e:
+            sys.exit(f"{config.config_path}: extract entry {name} needs a symbol, a binary and a header")
+        for key in ("binary", "header"):
+            if sum(other[key] == e[key] for other in entries) > 1:
+                sys.exit(f"{config.config_path}: extract {key} {e[key]} is named by more than one entry")
+        if "custom_type" not in e and e.get("header_type") != "raw":
+            sys.exit(f"{config.config_path}: extract entry {name} needs header_type: raw "
+                     "(or header_type: none and a custom_type)")
+        if "custom_type" in e and (e["custom_type"] not in CONVERTERS or e.get("header_type") != "none"):
+            sys.exit(f"{config.config_path}: extract entry {name}: custom_type must be one of "
+                     f"{', '.join(CONVERTERS)}, with header_type: none")
+    headers = [e["header"] for e in entries]
     for path, text in source_texts():
         if "assets/" in text:
             for inc in _ASSET.findall(text):
                 if inc not in headers:
                     sys.exit(f"{path}: {inc} is not the header of an extract entry in {config.config_path}")
-    config.split_outputs = [config.out_path() / "bin" / b for b in binaries] + \
-        [config.out_path() / "include" / h for h in headers]
-    config.reconfig_deps = [*(config.reconfig_deps or []), config.config_path]
+    bin_dir, include_dir = config.out_path() / "bin", config.out_path() / "include"
+    config.split_outputs = [bin_dir / e["binary"] for e in entries] + \
+        [include_dir / e["header"] for e in entries if "custom_type" not in e]
+    steps = config.custom_build_steps = dict(config.custom_build_steps or {})
+    converted = [e for e in entries if "custom_type" in e]
+    if converted:
+        config.custom_build_rules = [*(config.custom_build_rules or []), {
+            "name": "extract_convert",
+            "command": "$python tools/extract_convert.py $type $in $out",
+            "description": "CONVERT $in",
+            "restat": True,
+        }]
+        steps["pre-compile"] = [*steps.get("pre-compile", []), *({
+            "outputs": include_dir / e["header"],
+            "rule": "extract_convert",
+            "inputs": bin_dir / e["binary"],
+            "implicit": Path("tools/extract_convert.py"),
+            "variables": {"type": e["custom_type"]},
+        } for e in converted)]
+    steps["pre-compile"] = [*steps.get("pre-compile", []),
+                            *generated_header_aliases([include_dir / h for h in headers])]
+    config.reconfig_deps = [*(config.reconfig_deps or []), config.config_path,
+                            Path("tools/extract_config.py"), Path("tools/extract_convert.py")]
 
 
 def refuse_fp_contract(config: ProjectConfig) -> None:

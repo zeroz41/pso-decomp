@@ -156,6 +156,22 @@ extern NJS_OBJECT *debug_chunk_object;
 extern NJS_OBJECT *debug_cylinder_object;
 extern NJS_OBJECT debug_chunk_b_object;
 
+struct DebugChunkVertexVN {
+    f32 pos[3];
+    f32 nrm[3];
+};
+struct DebugChunkVertices16 {
+    s32 head;   // NJD_CV_VN chunk header
+    s32 range;  // index offset 0, vertex count
+    DebugChunkVertexVN vertex[16];
+    s32 end;    // NJD_CE
+};
+struct DebugChunkVertices58 {
+    s32 head;
+    s32 range;
+    DebugChunkVertexVN vertex[58];
+    s32 end;
+};
 struct ScreenQuad { f32 x0; f32 y0; f32 x1; f32 y1; f32 u0; f32 v0; f32 u1; f32 v1; };
 // screen.bin / the PSO_SCREEN card file: a 256x192 capture and who was in the room.
 struct ScreenSnapshot {

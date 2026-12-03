@@ -39,6 +39,7 @@ from pathlib import Path
 from typing import Container, Iterable, Iterator
 
 import misowned   # tools/misowned.py, next to this file
+from extract_config import extract_values   # tools/extract_config.py, next to this file
 
 ROOT = Path(__file__).resolve().parent.parent
 # The game, and the middleware the project wrote (MIDDLEWARE_FOLDERS in configure.py: keep the two in step). libs/
@@ -3207,9 +3208,11 @@ def force_active(text: str) -> list[str]:
 
 
 def extract_symbols(text: str) -> list[str]:
-    """The symbols config.yml's `extract` entries write out of the DOL."""
-    block = re.search(r"^extract:\n((?:[ \t]+.*\n|[ \t]*#.*\n|\n)*)", text + "\n", re.M)
-    return [] if not block else [x.strip("\"'") for x in re.findall(r"^\s*(?:-\s+)?symbol:\s*(\S+)", block[1], re.M)]
+    """The symbols config.yml's `extract` entries write out of the DOL (none if configure would refuse the block)."""
+    try:
+        return [e["symbol"] for e in extract_values(text) if "symbol" in e]
+    except ValueError:
+        return []
 
 
 _CONFIG_PATHS = re.compile(r"^(symbols|splits):\s*(\S+)", re.M)
