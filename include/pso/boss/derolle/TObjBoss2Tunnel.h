@@ -147,31 +147,15 @@ s32 count_tree_nodes(NJS_OBJECT *node);
 // The nodes of that tree that are drawn: NJD_EVAL_HIDE (8) skips a node, NJD_EVAL_BREAK
 // (0x10) its children.
 s32 count_visible_nodes(NJS_OBJECT *node);
-// Debug chunk model of an 8-sided cylinder (radius 2, y -5..5, named from its vertex data); the Dragon,
-// De Rol Le's mines, TBoss8Dragon and TObjFogCollision draw it scaled to show hit volumes.
+// Two debug chunk models other units draw with draw_chunk_object: debug_chunk_object (TObjEneBm3FlyNest,
+// TObjEneRecobox, and TObjHMS_EZRope_Player through debug_chunk_b_object) and debug_cylinder_object, an 8-sided
+// cylinder (radius 2, y -5..5) that TBoss1Dragon, TBoss2Mine, TObjFogCollision and TBoss8Dragon draw scaled to show
+// hit volumes. Each is a strip list and an NJD_CV_VN vertex list (extracted from the DOL at build time), an
+// NJS_CNK_MODEL and its NJS_OBJECT.
 extern NJS_OBJECT *debug_chunk_object;
 extern NJS_OBJECT *debug_cylinder_object;
 extern NJS_OBJECT debug_chunk_b_object;
 
-// Two debug chunk models other units draw with draw_chunk_object: debug_chunk_object (TObjEneBm3FlyNest,
-// TObjEneRecobox, and TObjHMS_EZRope_Player through debug_chunk_b_object) and debug_cylinder_object (TBoss1Dragon, TBoss2Mine,
-// TObjFogCollision, TBoss8Dragon). Each is a strip list, an NJD_CV_VN vertex list, an NJS_CNK_MODEL and its NJS_OBJECT.
-struct DebugChunkVertexVN {
-    f32 pos[3];
-    f32 nrm[3];
-};
-struct DebugChunkVertices16 {
-    s32 head;   // NJD_CV_VN chunk header
-    s32 range;  // index offset 0, vertex count
-    DebugChunkVertexVN vertex[16];
-    s32 end;    // NJD_CE
-};
-struct DebugChunkVertices58 {
-    s32 head;
-    s32 range;
-    DebugChunkVertexVN vertex[58];
-    s32 end;
-};
 struct ScreenQuad { f32 x0; f32 y0; f32 x1; f32 y1; f32 u0; f32 v0; f32 u1; f32 v1; };
 // screen.bin / the PSO_SCREEN card file: a 256x192 capture and who was in the room.
 struct ScreenSnapshot {

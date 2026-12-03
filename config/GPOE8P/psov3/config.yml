@@ -23,6 +23,22 @@ extract:
     binary: assets/debug_font_texture.i4
     header: assets/debug_font_texture.inc
     header_type: raw
+  - symbol: debug_chunk_a_strips
+    binary: assets/debug_chunk_a_strips.bin
+    header: assets/debug_chunk_a_strips.inc
+    header_type: raw
+  - symbol: debug_chunk_a_vertices
+    binary: assets/debug_chunk_a_vertices.bin
+    header: assets/debug_chunk_a_vertices.inc
+    header_type: raw
+  - symbol: debug_chunk_b_strips
+    binary: assets/debug_chunk_b_strips.bin
+    header: assets/debug_chunk_b_strips.inc
+    header_type: raw
+  - symbol: debug_chunk_b_vertices
+    binary: assets/debug_chunk_b_vertices.bin
+    header: assets/debug_chunk_b_vertices.inc
+    header_type: raw
 # --- force_active (BEGIN) ---
 force_active:
   - "@28@__dt__17TMedicalCenterMesFv"
