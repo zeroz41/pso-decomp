@@ -180,7 +180,8 @@ shows the counts before and after a pull request and lists the switches it adds 
 - No data copied out of the game: no byte dumps of textures, models, sounds or other assets. A file the game
   embeds in the executable gets an `extract` entry in its version's `config.yml`, and the array's initializer is
   `#include "assets/<name>.inc"` (the binary's name without its extension), the header the split step writes from
-  the disc.
+  the disc. Data that isn't bytes keeps its type: the entry gets `header_type: none` and a `custom_type`
+  (`s16`, `NJD_CV_VN`), and `tools/extract_convert.py` writes the header as values of that type.
 - Write source, not decompiler output: use class members and real types instead of raw pointer offsets,
   `void *` parameters, hand-mangled names, decompiler helper macros or hand-written vtables.
   [Source quality](#source-quality) lists what counts and how to check a change.
