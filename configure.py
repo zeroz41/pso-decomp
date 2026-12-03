@@ -2159,14 +2159,18 @@ def add_orig_asm_steps(config: ProjectConfig) -> None:
 # in config.yml has the split step write the symbol's bytes to
 # build/<version>/bin/<binary> and, as an initializer list, to
 # build/<version>/include/<header>; the array's definition is
-# `{ #include "assets/<name>.inc" }`.
+# `{ #include "assets/<name>.inc" }`. An entry with `header_type: none` and a
+# `custom_type` gets its header from tools/extract_convert.py instead, as values
+# of that type (s16 words, a chunk vertex list) rather than bytes.
 _ASSET = re.compile(r'^\s*#\s*include\s*["<](assets/[^">]+)[">]', re.M)
 
 
 def add_extract_outputs(config: ProjectConfig) -> None:
-    # Declare the extracted files as outputs of the split, so ninja makes them
-    # again when one is missing, and check every include names an extract entry.
+    # Declare the extracted files as outputs of the split (or of the convert
+    # step), so ninja makes them again when one is missing, and check every
+    # include names an extract entry.
     from tools.extract_config import extract_values
+    from tools.extract_convert import CONVERTERS
 
     try:
         entries = extract_values(config.config_path.read_text(encoding="utf-8"))
@@ -2179,8 +2183,12 @@ def add_extract_outputs(config: ProjectConfig) -> None:
         for key in ("binary", "header"):
             if sum(other[key] == e[key] for other in entries) > 1:
                 sys.exit(f"{config.config_path}: extract {key} {e[key]} is named by more than one entry")
-        if e.get("header_type") != "raw":
-            sys.exit(f"{config.config_path}: extract entry {name} needs header_type: raw")
+        if "custom_type" not in e and e.get("header_type") != "raw":
+            sys.exit(f"{config.config_path}: extract entry {name} needs header_type: raw "
+                     "(or header_type: none and a custom_type)")
+        if "custom_type" in e and (e["custom_type"] not in CONVERTERS or e.get("header_type") != "none"):
+            sys.exit(f"{config.config_path}: extract entry {name}: custom_type must be one of "
+                     f"{', '.join(CONVERTERS)}, with header_type: none")
     headers = [e["header"] for e in entries]
     for path, text in source_texts():
         if "assets/" in text:
@@ -2189,12 +2197,27 @@ def add_extract_outputs(config: ProjectConfig) -> None:
                     sys.exit(f"{path}: {inc} is not the header of an extract entry in {config.config_path}")
     bin_dir, include_dir = config.out_path() / "bin", config.out_path() / "include"
     config.split_outputs = [bin_dir / e["binary"] for e in entries] + \
-        [include_dir / e["header"] for e in entries]
+        [include_dir / e["header"] for e in entries if "custom_type" not in e]
     steps = config.custom_build_steps = dict(config.custom_build_steps or {})
+    converted = [e for e in entries if "custom_type" in e]
+    if converted:
+        config.custom_build_rules = [*(config.custom_build_rules or []), {
+            "name": "extract_convert",
+            "command": "$python tools/extract_convert.py $type $in $out",
+            "description": "CONVERT $in",
+            "restat": True,
+        }]
+        steps["pre-compile"] = [*steps.get("pre-compile", []), *({
+            "outputs": include_dir / e["header"],
+            "rule": "extract_convert",
+            "inputs": bin_dir / e["binary"],
+            "implicit": Path("tools/extract_convert.py"),
+            "variables": {"type": e["custom_type"]},
+        } for e in converted)]
     steps["pre-compile"] = [*steps.get("pre-compile", []),
                             *generated_header_aliases([include_dir / h for h in headers])]
     config.reconfig_deps = [*(config.reconfig_deps or []), config.config_path,
-                            Path("tools/extract_config.py")]
+                            Path("tools/extract_config.py"), Path("tools/extract_convert.py")]
 
 
 def refuse_fp_contract(config: ProjectConfig) -> None:
