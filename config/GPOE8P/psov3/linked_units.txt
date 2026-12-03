@@ -744,7 +744,6 @@ pso/camera/TCameraVolOptFollow.cpp
 pso/camera/TCameraDebugOrbit.cpp
 pso/camera/TCameraDebugView.cpp
 pso/network/TradeItemList.cpp
-pso/network/TradeProposalCmd.cpp
 pso/npc/NpcEnemyAnimReset.cpp
 pso/network/TradeModeQuery.cpp
 pso/ui/frontend/MultiSelRuleReset.cpp
