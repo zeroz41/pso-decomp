@@ -538,8 +538,7 @@ void TObjEneSaver::state_jump_attack() {
 
 // Mode 5: the "nail" attack (action 3, motion 8); the damage it deals refills guard_hp.
 void TObjEneSaver::state_nail() {
-    Vec w;
-    Vec v;
+    Vec trail[2];
     u16 id;
 
     id = targetId;
@@ -589,10 +588,10 @@ void TObjEneSaver::state_nail() {
                 set_matrix_identity(0);
                 post_translate_matrix(&position.x);
                 rotate_matrix_y(0, rotation.y);
-                matrix_mult_vec_array(NULL, entry, &v, 2);
+                matrix_mult_vec_array(NULL, entry, trail, 2);
                 pop_matrix();
                 if (attack_traces[2] != NULL) {
-                    attack_traces[2]->add_segment(&v, &w);
+                    attack_traces[2]->add_segment(&trail[0], &trail[1]);
                 }
             }
         }

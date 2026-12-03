@@ -806,8 +806,7 @@ void TObjGrass::run_attack_action() {
 }
 
 void TObjGrass::update_swing_attack() {
-    Vec trace_tip;
-    Vec trace_base;
+    Vec trace[2];
     Vec to_target;
     s32 ang;
     Vec *ent;
@@ -883,10 +882,10 @@ void TObjGrass::update_swing_attack() {
                 post_translate_matrix(&this->position.x);
                 rotate_matrix_y(0, this->rotation.y);
                 scale_matrix(0, 1.3f, 1.3f, 1.3f);
-                matrix_mult_vec_array(NULL, ent, &trace_base, 2);
+                matrix_mult_vec_array(NULL, ent, trace, 2);
                 pop_matrix();
                 if (this->savers[idx] != NULL) {
-                    this->savers[idx]->add_segment(&trace_base, &trace_tip);
+                    this->savers[idx]->add_segment(&trace[0], &trace[1]);
                 }
             }
         }
