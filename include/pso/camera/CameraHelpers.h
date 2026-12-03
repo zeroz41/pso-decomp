@@ -4,7 +4,6 @@
 #include "types.h"
 #include <dolphin/mtx.h>
 #include "pso/system/NinjaTypes.h"
-#include "pso/camera/CameraPlayback.h"
 
 s32 approach_camera_scalar(f32 *current, f32 *target, f32 rate);
 void step_camera_scalar(const f32 *current, const f32 *target, f32 *output, f32 step);
@@ -15,14 +14,4 @@ s32 approach_camera_angle(s32 angle, s32 target, s32 rate);
 // by 12 units once that step reaches 5. Within a step it copies current into
 // target and returns TRUE.
 BOOL approach_camera_vector(Vec *current, Vec *target, f32 rate);
-// Places the scripted camera: motions of banks without flag 4 play relative to
-// position and angles->yaw. target is kept in target_origin, which nothing reads.
-void set_scripted_camera_origin(const Vec *position, const Vec *target, const Angle3 *angles);
-// Copies playback into the scripted camera and picks its motion from the
-// current floor area's banks; fov is not used.
-void configure_scripted_camera_playback(CameraPlayback *playback, s32 fov);
-// The scripted camera's playback, or NULL; marked done while another camera
-// mode is active.
-CameraPlayback *get_scripted_camera_playback();
-
 #endif

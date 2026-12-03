@@ -13,7 +13,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
-#include "pso/camera/CameraHelpers.h"
+#include "pso/camera/TCameraScripted.h"
 #include "pso/render/TFogCtrl.h"
 #include "pso/ui/hud/TNowLoading.h"
 #include "pso/system/scene/TScene.h"

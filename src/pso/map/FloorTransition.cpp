@@ -22,6 +22,8 @@
 #include <ginja/MatrixStack.h>
 #include "pso/map/area/Delo2Scene.h"
 #include "pso/map/area/Dragon2Scene.h"
+#include "pso/map/area/JungleScene.h"
+#include "pso/map/area/SeabedScene.h"
 
 // The screen quad draw_textured_quad_at_depth reads.
 
@@ -165,19 +167,19 @@ AreaInitializer area_initializer_dispatch_table[] = {
     { "RUINS02", init_temple_area, cleanup_temple_area },
     { "SPACE01", init_spaceship_area, cleanup_spaceship_area },
     { "SPACE02", init_spaceship_area, cleanup_spaceship_area },
-    { "JUNGLE01", init_jungle_area, update_floor_state_deferred },
-    { "JUNGLE02", init_jungle_area, update_floor_state_deferred },
-    { "JUNGLE03", init_jungle_area, update_floor_state_deferred },
-    { "JUNGLE04", init_jungle_area, update_floor_state_deferred },
-    { "JUNGLE05", init_jungle_area, update_floor_state_deferred },
-    { "SEABED01", initialize_boss_scene, update_scene_alt },
-    { "SEABED02", initialize_boss_scene, update_scene_alt },
+    { "JUNGLE01", init_jungle_area, cleanup_jungle_area },
+    { "JUNGLE02", init_jungle_area, cleanup_jungle_area },
+    { "JUNGLE03", init_jungle_area, cleanup_jungle_area },
+    { "JUNGLE04", init_jungle_area, cleanup_jungle_area },
+    { "JUNGLE05", init_jungle_area, cleanup_jungle_area },
+    { "SEABED01", init_seabed_area, cleanup_seabed_area },
+    { "SEABED02", init_seabed_area, cleanup_seabed_area },
     { "BOSS05", init_gryphon_area, cleanup_gryphon_area },
     { "BOSS06", init_particle_model, refresh_lobby_state },
     { "BOSS07", init_scene_delo2, update_subsystems },
     { "BOSS08", load_dragon2_scene, update_field_state },
-    { "JUNGLE06", init_jungle_area, update_floor_state_deferred },
-    { "JUNGLE07", init_jungle_area, update_floor_state_deferred },
+    { "JUNGLE06", init_jungle_area, cleanup_jungle_area },
+    { "JUNGLE07", init_jungle_area, cleanup_jungle_area },
 };
 
 void run_area_scene_cleanup(FloorTransition *transition) {

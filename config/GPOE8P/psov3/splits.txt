@@ -718,13 +718,13 @@ pso/camera/TCameraDebugOrbit.cpp:
 	.sdata2     start:0x805D9008 end:0x805D9014
 
 pso/camera/CameraHelpers.cpp:
-	.text       start:0x8006BCD8 end:0x8006C254
-	.rodata     start:0x804383D0 end:0x804383EC
+	.text       start:0x8006BCD8 end:0x8006BFDC
+	.rodata     start:0x804383D0 end:0x804383E0
 	.sdata2     start:0x805D9018 end:0x805D9024
 
 pso/camera/TCameraScripted.cpp:
-	.text       start:0x8006C254 end:0x8006C7C4
-	.rodata     start:0x804383F0 end:0x804383F8
+	.text       start:0x8006BFDC end:0x8006C7C4
+	.rodata     start:0x804383E0 end:0x804383F8
 	.data       start:0x80488B68 end:0x80488B98
 	.bss        start:0x804FF7C0 end:0x804FF800
 	.sbss       start:0x805D4E18 end:0x805D4E20
@@ -6457,9 +6457,17 @@ pso/map/area/Delo2Scene.cpp:
 	.text       start:0x80299B90 end:0x80299C4C
 	.rodata     start:0x804651B0 end:0x804651C0
 
+pso/map/area/JungleScene.cpp:
+	.text       start:0x80299C4C end:0x80299D38
+	.rodata     start:0x804651C0 end:0x804651C8
+
+pso/map/area/SeabedScene.cpp:
+	.text       start:0x80299D38 end:0x80299E44
+	.rodata     start:0x804651C8 end:0x804651D0
+
 pso/object/TObjChallenge4PRetry.cpp:
-	.text       start:0x80299C4C end:0x8029A6EC
-	.rodata     start:0x804651C0 end:0x804651F8
+	.text       start:0x80299E44 end:0x8029A6EC
+	.rodata     start:0x804651D0 end:0x804651F8
 	.data       start:0x804DBE90 end:0x804DBEBC
 	.sdata      start:0x805D3CF8 end:0x805D3D00
 

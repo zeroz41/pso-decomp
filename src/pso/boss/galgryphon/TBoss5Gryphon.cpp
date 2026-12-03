@@ -21,7 +21,7 @@
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/render/MaterialColorFade.h"
 #include "types.h"
-#include "pso/camera/CameraHelpers.h"
+#include "pso/camera/TCameraScripted.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
