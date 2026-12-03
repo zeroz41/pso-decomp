@@ -64,25 +64,6 @@ struct BaInitialFloorTable { u32 w[FLOOR_COUNT]; };
 
 union IntFloat { s32 i; f32 f; };
 
-struct ComputeBezierCurvePointGlobals {
-    s32 count;
-    f32 scale;
-    f32 step;
-    s32 closed;
-    s32 out;
-    u32 id;
-};
-
-struct GetVectorFromPathGlobals {
-    s32 count;
-    f32 scale;
-    f32 step;
-    s32 closed;
-    s32 out;
-    u32 id;
-};
-
-
 struct SetQuestBoardHandlerEntry {
     u8 name[32];
     s32 v;
