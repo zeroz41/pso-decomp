@@ -19,12 +19,12 @@ public:
     f32 pad_1fc;
     f32 pad_200;
     u8 pad_204[0x234 - 0x204];
-    s32 reload_timer;      // 60 after a shot, counted down by update_weapon
+    s32 reload_timer; // 60 after a shot, counted down by update_weapon
     f32 pad_238;
-    u32 descriptor_flags;  // ORed into the effect descriptor's flags
+    u32 descriptor_flags; // ORed into the effect descriptor's flags
 };
-LAYOUT_ASSERT(TItemWeaponPanzerFaust_size, sizeof(TItemWeaponPanzerFaust) == 0x240);
 
+LAYOUT_ASSERT(TItemWeaponPanzerFaust_size, sizeof(TItemWeaponPanzerFaust) == 0x240);
 
 TItem *create_panzer_faust(u8 *item);
 // The Panzer Faust's hit and wall-hit callbacks.

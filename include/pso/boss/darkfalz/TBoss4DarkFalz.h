@@ -21,11 +21,11 @@ struct TBoss4DarkFalz : public TObjEnemy {
     void reset_child_ids();
     s32 alloc_child_ids(s16 *set_index_out, u16 *entity_id_out);
     virtual void run_death_reaction();
-    s32 roar_timer;          // frames to the next roar sound, 300..600 (update_roar_sound_timer)
-    s32 not_floor_leader;    // 0 on the floor leader's client (update_visible_flag)
-    s32 state_index;         // dark_falz_state_table entry, -1 before the first change_state
-    s32 state_timer; // per-state countdown: init_timer sets 30, update_timer decrements and tests < 0
-    s32 next_child_index;    // added to set_index / entity_id by alloc_child_ids
+    s32 roar_timer;       // frames to the next roar sound, 300..600 (update_roar_sound_timer)
+    s32 not_floor_leader; // 0 on the floor leader's client (update_visible_flag)
+    s32 state_index;      // dark_falz_state_table entry, -1 before the first change_state
+    s32 state_timer;      // per-state countdown: init_timer sets 30, update_timer decrements and tests < 0
+    s32 next_child_index; // added to set_index / entity_id by alloc_child_ids
     s32 minions_spawned;
     s32 minions_lost;
     s32 active_player_count; // count_active_players() when the boss was built
@@ -41,7 +41,7 @@ struct TBoss4DarkFalz : public TObjEnemy {
     static TBoss4Type1 *get_instance();
     static TBoss4Type3 *get_type3_instance();
     static TBoss4Type2 *get_type2_instance();
-    static TBoss4Type1 *type1_instance;  // the first form while it is alive
+    static TBoss4Type1 *type1_instance; // the first form while it is alive
     static TBoss4Type2 *type2_instance;
     static TBoss4Type3 *type3_instance;
     int is_floor_leader();

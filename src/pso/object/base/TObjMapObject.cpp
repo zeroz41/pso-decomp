@@ -14,8 +14,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-void TObjMapObject::run_task_stub() {
-}
+void TObjMapObject::run_task_stub() {}
 
 TObjMapObject::TObjMapObject(TObject *parent) : TObjCollidable(parent) {
     object_state = 0;
@@ -28,8 +27,7 @@ TObjMapObject::TObjMapObject(TObject *parent) : TObjCollidable(parent) {
     model_radius = 30.0f;
 }
 
-TObjMapObject::~TObjMapObject() {
-}
+TObjMapObject::~TObjMapObject() {}
 
 void TObjMapObject::render() {
     f32 range = view_range;

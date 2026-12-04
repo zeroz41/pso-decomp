@@ -24,12 +24,12 @@
 #include <ginja/GinjaTextureMatrices.h>
 #include <ginja/MatrixReflect.h>
 
-
 TObjMotionAction moja_action_table[2] = {
-    {MOTION_MODE_LOOP, 0, 0, 0.5f, 0x1},
-    {MOTION_MODE_LOOP, 0, 1, 0.6f, 0x1},
+    { MOTION_MODE_LOOP, 0, 0, 0.5f, 0x1 },
+    { MOTION_MODE_LOOP, 0, 1, 0.6f, 0x1 },
 };
-CollisionBody TObjNpcMoja::collision_body_parts = {{0.0f, 7.5f, 0.0f}, 7.0f, 0.0f, 0, 0x30203, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody TObjNpcMoja::collision_body_parts = { { 0.0f, 7.5f, 0.0f }, 7.0f, 0.0f, 0, 0x30203,
+                                                    { 0.0f, 0.0f, 0.0f }, 0.0f };
 const char *TObjNpcMoja::name = "TObjNpcMoja";
 
 TObjNpcMoja::TObjNpcMoja(TObject *parent, EnemyPlacement *set_data) : TObjNpcBase(parent) {
@@ -70,7 +70,7 @@ void TObjNpcMoja::render() {
 }
 
 void TObjNpcMoja::request_action(s32) {
-    if ((s16) this->mode != 2) {
+    if ((s16)this->mode != 2) {
         this->requested_action = 0;
         return;
     }

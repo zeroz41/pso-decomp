@@ -27,25 +27,22 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-
 BmlResource *TObjTuitate::bml_resource;
 BmlResource *TObjBigTuitate::bml_resource;
 
 __declspec(section ".data") const char *fe_obj_tutate_model_names[2] = { "fe_obj_tutate.gj", NULL };
 const char *fe_obj_tutate_motion_names[1] = { NULL };
-BmlResourceDescriptor fe_obj_tutate_resource_descriptor = {
-    "fe_obj_tutate.bml", fe_obj_tutate_model_names, fe_obj_tutate_motion_names, 1, 0
-};
+BmlResourceDescriptor fe_obj_tutate_resource_descriptor = { "fe_obj_tutate.bml", fe_obj_tutate_model_names,
+                                                            fe_obj_tutate_motion_names, 1, 0 };
 __declspec(section ".data") const char *fe_obj_bigtutate_model_names[2] = { "fe_obj_bigtutate.gj", NULL };
 const char *fe_obj_bigtutate_motion_names[1] = { NULL };
-BmlResourceDescriptor fe_obj_bigtutate_resource_descriptor = {
-    "fe_obj_bigtutate.bml", fe_obj_bigtutate_model_names, fe_obj_bigtutate_motion_names, 1, 0
-};
+BmlResourceDescriptor fe_obj_bigtutate_resource_descriptor = { "fe_obj_bigtutate.bml", fe_obj_bigtutate_model_names,
+                                                               fe_obj_bigtutate_motion_names, 1, 0 };
 CollisionBody TObjTuitate::collision_parts[1] = {
-    {{0.0f, 0.0f, 0.0f}, 6.0f, 16.0f, 1, 0x10003},
+    { { 0.0f, 0.0f, 0.0f }, 6.0f, 16.0f, 1, 0x10003 },
 };
 CollisionBody TObjBigTuitate::collision_parts[1] = {
-    {{0.0f, 0.0f, 0.0f}, 6.0f, 16.0f, 1, 0x10003},
+    { { 0.0f, 0.0f, 0.0f }, 6.0f, 16.0f, 1, 0x10003 },
 };
 const char *TObjTuitate::class_name = "TObjTuitate";
 const char *TObjBigTuitate::class_name = "TObjBigTuitate";
@@ -89,7 +86,9 @@ TObjTuitate::~TObjTuitate() {
     free_collision_body_parts(this);
 }
 
-void TObjTuitate::run_task() { fade.update(); }
+void TObjTuitate::run_task() {
+    fade.update();
+}
 
 void TObjTuitate::render() {
     Vec v;
@@ -163,7 +162,9 @@ TObjBigTuitate::~TObjBigTuitate() {
     free_collision_body_parts(this);
 }
 
-void TObjBigTuitate::run_task() { fade.update(); }
+void TObjBigTuitate::run_task() {
+    fade.update();
+}
 
 void TObjBigTuitate::render() {
     Vec v;

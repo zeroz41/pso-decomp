@@ -18,10 +18,10 @@ public:
     virtual ~TItemWeaponYasminkov9000M();
     TItemWeaponYasminkov9000M(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
-    s32 slide_state;  // 2 opening, 3 open, 1 closing, 0 closed
+    s32 slide_state; // 2 opening, 3 open, 1 closing, 0 closed
     Vec slide;
-    Vec muzzles[2];   // joint 3 of each gun
-    Vec ejectors[2];  // joint 1 of each gun
+    Vec muzzles[2];  // joint 3 of each gun
+    Vec ejectors[2]; // joint 1 of each gun
 };
 
 #endif

@@ -30,6 +30,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 
 s32 multi_sel_rule;
+
 void apply_multi_sel_rule(void) {
     if (is_split_screen()) {
         switch (multi_sel_rule) {
@@ -45,21 +46,17 @@ void apply_multi_sel_rule(void) {
     }
 }
 
-
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/player/TPlyCharData.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 #include "pso/map/FloorMapSelection.h"
 
-
 typedef void (TAdMultiSelGameModeGC::*StateAction)();
-
 
 s32 multi_sel_episode;
 
-
 static const TAdSelectTxtLayout multi_sel_text_layouts[7] = {
-    { -1, 133.0f, 145.0f }, { -1, 111.0f, 197.0f }, { -1, 89.0f, 250.0f }, { -1, 148.0f, 301.0f },
+    { -1, 133.0f, 145.0f }, { -1, 111.0f, 197.0f }, { -1, 89.0f, 250.0f },  { -1, 148.0f, 301.0f },
     { -1, 340.0f, 145.0f }, { -1, 310.0f, 197.0f }, { -1, 280.0f, 250.0f },
 };
 const char *TAdMultiSelGameModeGC::name = "TAdMultiSelGameModeGC";
@@ -67,7 +64,7 @@ extern Point3 multi_sel_game_mode_position;
 extern Int3 multi_sel_game_mode_entry_ids;
 extern Int3 multi_sel_game_mode_arr3;
 
-void TAdMultiSelGameModeGC::render() {  }
+void TAdMultiSelGameModeGC::render() {}
 
 s32 TAdMultiSelGameModeGC::is_mode_entry_enabled(s32 menu, u32 idx) {
     switch (menu) {
@@ -95,25 +92,29 @@ TWindowMenu *TAdMultiSelGameModeGC::build_mode_menu(s32 menu) {
     counts[1] = 3;
     counts[2] = 2;
     {
-    Int3 a = multi_sel_game_mode_entry_ids;
-    Int3 b = multi_sel_game_mode_arr3;
-    n = counts[menu];
-    r = create_window_menu_default(&pos.p[menu], n);
-    for (i = 0; i < n; i++) {
-        if (is_mode_entry_enabled(menu, i)) {
-            r->add_text_entry(get_localized_text_entry(24, i + b.v[menu]), 6, i + a.v[menu]);
-        } else {
-            add_gray_text_entry(r, (const char *)(get_localized_text_entry(24, i + b.v[menu])), 6, i + a.v[menu]);
+        Int3 a = multi_sel_game_mode_entry_ids;
+        Int3 b = multi_sel_game_mode_arr3;
+        n = counts[menu];
+        r = create_window_menu_default(&pos.p[menu], n);
+        for (i = 0; i < n; i++) {
+            if (is_mode_entry_enabled(menu, i)) {
+                r->add_text_entry(get_localized_text_entry(24, i + b.v[menu]), 6, i + a.v[menu]);
+            } else {
+                add_gray_text_entry(r, (const char *)(get_localized_text_entry(24, i + b.v[menu])), 6, i + a.v[menu]);
+            }
+            r->update_layout_height(206.0f);
+            r->set_selected_index(a.v[menu]);
+            r->align_menu_entry_positions();
         }
-        r->update_layout_height(206.0f);
-        r->set_selected_index(a.v[menu]);
-        r->align_menu_entry_positions();
-    }
-    return r;
+        return r;
     }
 }
 
-void TAdMultiSelGameModeGC::exit_keyboard_mode() { TObjEneDolmOlm::reset_count(); request_main_phase(MAIN_PHASE_OFFLINE_GAME); }
+void TAdMultiSelGameModeGC::exit_keyboard_mode() {
+    TObjEneDolmOlm::reset_count();
+    request_main_phase(MAIN_PHASE_OFFLINE_GAME);
+}
+
 void TAdMultiSelGameModeGC::update_transition_state() {
     switch (mode) {
     case 0:
@@ -221,17 +222,20 @@ void TAdMultiSelGameModeGC::run_state_1() {
     prev_selection = selection;
 }
 
-void TAdMultiSelGameModeGC::run_state_0() { state = 1; }
+void TAdMultiSelGameModeGC::run_state_0() {
+    state = 1;
+}
 
 void TAdMultiSelGameModeGC::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     static StateAction tbl[5] = {
-        &TAdMultiSelGameModeGC::run_state_0, &TAdMultiSelGameModeGC::run_state_1,
-        &TAdMultiSelGameModeGC::run_state_2, &TAdMultiSelGameModeGC::update_transition_state,
+        &TAdMultiSelGameModeGC::run_state_0,        &TAdMultiSelGameModeGC::run_state_1,
+        &TAdMultiSelGameModeGC::run_state_2,        &TAdMultiSelGameModeGC::update_transition_state,
         &TAdMultiSelGameModeGC::exit_keyboard_mode,
     };
     (this->*tbl[state])();
 }
+
 s32 TAdMultiSelGameModeGC::get_max_difficulty_for_party_level() {
     s32 m;
     s32 i;
@@ -259,6 +263,7 @@ s32 TAdMultiSelGameModeGC::get_max_difficulty_for_party_level() {
 TAdMultiSelGameModeGC::~TAdMultiSelGameModeGC() {}
 
 #pragma pool_data off
+
 TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObject(parent) {
     m_name = TAdMultiSelGameModeGC::name;
     state = 0;
@@ -299,13 +304,15 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
     if (multi_sel_rule == 2) {
         game_difficulty_selection = 0;
     }
-    difficulty_text = new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[4], game_difficulty_selection);
+    difficulty_text =
+        new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[4], game_difficulty_selection);
     rule_text = new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[5], multi_sel_rule + 9);
     episode_text = new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[6], multi_sel_episode + 4);
     {
         Float2 cur = { { 442.0f, 28.0f } };
         Float8 pos = { { 144.0f, 146.0f, 114.0f, 198.0f, 84.0f, 250.0f, 54.0f, 302.0f } };
-        cursor = new TAdSelectCurGC(this, reinterpret_cast<const NJS_POINT2 *>(&pos), reinterpret_cast<const NJS_POINT2 *>(&cur));
+        cursor = new TAdSelectCurGC(this, reinterpret_cast<const NJS_POINT2 *>(&pos),
+                                    reinterpret_cast<const NJS_POINT2 *>(&cur));
         cursor->append_entry(&pos.v[0]);
         cursor->append_entry(&pos.v[2]);
         cursor->append_entry(&pos.v[4]);
@@ -315,6 +322,7 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
     guide = new TAdGuideTxtGC(this);
     create_draw_line_ctrl(this, 16, 0.0f);
 }
+
 #pragma pool_data reset
 
 __declspec(section ".rodata") Point3 multi_sel_game_mode_position = { 364.0f, 145.0f, 340.0f, 197.0f, 318.0f, 250.0f };

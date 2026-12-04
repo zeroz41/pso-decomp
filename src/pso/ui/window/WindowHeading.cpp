@@ -15,19 +15,12 @@
 const f32 heading_title_offset[2] = { 0.0f, -13.0f };
 
 // The HUD palette texture names; load_hud_palette_textures loads the archive into this list.
-NJS_TEXNAME f256_hyouji_texname[13] = { // the texture names of f256_hyouji_texlist
-    { "f256_hyouji_a", 0, 0 },
-    { "f256_hyouji_b", 0, 0 },
-    { "f256_hyouji_c", 0, 0 },
-    { "f256_actionpallet_a", 0, 0 },
-    { "f256_actionpallet_b", 0, 0 },
-    { "f256_actionpallet_c", 0, 0 },
-    { "f256_duelcount", 0, 0 },
-    { "r256_symobj01", 0, 0 },
-    { "r256_symobj02", 0, 0 },
-    { "r256_symobj03", 0, 0 },
-    { "r256_symparts", 0, 0 },
-    { "b256_mainmenu", 0, 0 },
+NJS_TEXNAME f256_hyouji_texname[13] = {
+    // the texture names of f256_hyouji_texlist
+    { "f256_hyouji_a", 0, 0 },       { "f256_hyouji_b", 0, 0 },       { "f256_hyouji_c", 0, 0 },
+    { "f256_actionpallet_a", 0, 0 }, { "f256_actionpallet_b", 0, 0 }, { "f256_actionpallet_c", 0, 0 },
+    { "f256_duelcount", 0, 0 },      { "r256_symobj01", 0, 0 },       { "r256_symobj02", 0, 0 },
+    { "r256_symobj03", 0, 0 },       { "r256_symparts", 0, 0 },       { "b256_mainmenu", 0, 0 },
     { "f256_carsol", 0, 0 },
 };
 
@@ -63,7 +56,7 @@ void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
     text_builder_append(":");
     text_builder_append(get_guild_card_block_name(record));
     set_text_entry_string(entry_5, (get_shared_text_buffer()), 0x60);
-    if ((s8) *(u8 *)record->get_team_name() != 0) {
+    if ((s8) * (u8 *)record->get_team_name() != 0) {
         text_builder_reset();
         text_builder_append(":");
         text_builder_append(record->get_team_name());
@@ -84,6 +77,7 @@ void WindowLayoutEntries::fill_card_text_entries(GuildCardRecord *record) {
     }
     entry_8->hide();
 }
+
 #pragma pop
 
 WindowHeading::WindowHeading(const char *title, s32 client_id)
@@ -91,6 +85,10 @@ WindowHeading::WindowHeading(const char *title, s32 client_id)
 
 WindowHeading::~WindowHeading() {}
 
-void WindowHeading::update() { advance_reveal(); }
+void WindowHeading::update() {
+    advance_reveal();
+}
 
-void WindowHeading::render(WindowDrawContext *context) { draw(context); }
+void WindowHeading::render(WindowDrawContext *context) {
+    draw(context);
+}

@@ -27,6 +27,7 @@ public:
     void *root;
     char name[17];
 };
+
 LAYOUT_ASSERT(TRelDataFile_size, sizeof(TRelDataFile) == 0x3C);
 
 #endif

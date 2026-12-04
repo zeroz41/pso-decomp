@@ -23,7 +23,7 @@ TObjBoss5FloorGrass::TObjBoss5FloorGrass(TObject *parent) : TObject(parent) {
 
 TObjBoss5FloorGrass::~TObjBoss5FloorGrass() {}
 
-void TObjBoss5FloorGrass::run_task() {  }
+void TObjBoss5FloorGrass::run_task() {}
 
 void TObjBoss5FloorGrass::render() {
     if (!is_any_teammate_in_state()) {

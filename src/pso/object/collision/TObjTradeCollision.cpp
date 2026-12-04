@@ -21,9 +21,7 @@ TObjTradeCollision::TObjTradeCollision(TObject *parent, ObjectSetData *set_data)
     disallow_rendering();
 }
 
-TObjTradeCollision::~TObjTradeCollision() {
-
-}
+TObjTradeCollision::~TObjTradeCollision() {}
 
 void TObjTradeCollision::run_task() {
     s32 i;
@@ -38,4 +36,4 @@ void TObjTradeCollision::run_task() {
     } while (i < 4);
 }
 
-void TObjTradeCollision::render() {  }
+void TObjTradeCollision::render() {}

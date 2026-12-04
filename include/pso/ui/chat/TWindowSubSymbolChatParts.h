@@ -71,5 +71,4 @@ struct SymbolChatPartsWindowLayout {
     SpritePartLayoutRecord rec[3];
 };
 
-
 #endif

@@ -11,11 +11,11 @@
 struct TBoss2JointMaterial {
     u32 diffuse;
     u8 pad_4[0xC];
-    u16 strip_head;  // the following strip chunk's [flags|type] head
+    u16 strip_head; // the following strip chunk's [flags|type] head
 };
 
 struct TBoss2Joint : public TObjEneDD {
-    enum { SHELL_BROKEN = 1 };  // joint_flags
+    enum { SHELL_BROKEN = 1 }; // joint_flags
 
     TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, TBoss2JointMaterial *body_material,
                 TBoss2JointMaterial *rim_material);
@@ -45,14 +45,14 @@ struct TBoss2Joint : public TObjEneDD {
     void update_position_history();
     void init_params();
 
-    s32 joint_flags;     // SHELL_BROKEN
-    const Vec *anchor;   // run_task copies the joint's position from it (a TBoss2DeRolLe body point)
-    s32 shell_hp;        // damage taken while the shell holds; break_shell runs when it reaches 0
-    TBoss2JointMaterial *body_material;  // from TBoss2DeRolLe's derolle_segment_joint_node_offsets
-    TBoss2JointMaterial *rim_material;   // from TBoss2DeRolLe's boss2_derolle_segment_color_targets
-    u32 color;           // packed ARGB that apply_flash_color writes into the materials
+    s32 joint_flags;                    // SHELL_BROKEN
+    const Vec *anchor;                  // run_task copies the joint's position from it (a TBoss2DeRolLe body point)
+    s32 shell_hp;                       // damage taken while the shell holds; break_shell runs when it reaches 0
+    TBoss2JointMaterial *body_material; // from TBoss2DeRolLe's derolle_segment_joint_node_offsets
+    TBoss2JointMaterial *rim_material;  // from TBoss2DeRolLe's boss2_derolle_segment_color_targets
+    u32 color;                          // packed ARGB that apply_flash_color writes into the materials
     f32 pad_3a4;
-    f32 flash;           // flash_color's weight, fading by 0.05 per frame
+    f32 flash; // flash_color's weight, fading by 0.05 per frame
     NJS_ARGB flash_color;
     static const char *name;
     // Lobby stat ids, [0] for the intact shell and [1] for the broken one.
@@ -64,6 +64,5 @@ struct TBoss2Joint : public TObjEneDD {
 };
 
 LAYOUT_ASSERT(TBoss2Joint_size, sizeof(TBoss2Joint) == 0x3BC);
-
 
 #endif

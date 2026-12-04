@@ -21,9 +21,11 @@ public:
     void unlock(s32 index);
     // Takes a hold on slot index; the first hold calls on_first_lock.
     void lock(s32 index);
+
 public:
     static void init_effect_table();
     static void create_instance();
+
 public:
 };
 

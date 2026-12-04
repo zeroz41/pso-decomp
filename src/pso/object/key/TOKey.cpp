@@ -22,10 +22,11 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/player/PlayerSlots.h"
 
-
 const char *key_class_name = "TOKey";
 
-void CursorAction::set_use() { kind = CURSOR_ACTION_USE; }
+void CursorAction::set_use() {
+    kind = CURSOR_ACTION_USE;
+}
 
 void init_6x04_packet(G_SwitchStateChanged_6x05 *cmd) {
     cmd->unused2 = 0;
@@ -323,8 +324,7 @@ s32 TOKey::is_confirm_pressed() {
     if (m == KEY_MODE_ONCE && is_on == 1) {
         return 0;
     }
-    if (is_local_player_in_range() &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+    if (is_local_player_in_range() && test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
         return 1;
     }
     return 0;

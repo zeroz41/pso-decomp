@@ -23,12 +23,11 @@ TOSwitchAttack::TOSwitchAttack(TObject *parent, ObjectSetData *set_data) : TObjB
     effect_timer = 0;
 }
 
-TOSwitchAttack::~TOSwitchAttack() {
+TOSwitchAttack::~TOSwitchAttack() {}
 
-}
-void TOSwitchAttack::load_resources() {  }
+void TOSwitchAttack::load_resources() {}
 
-void TOSwitchAttack::free_resources() {  }
+void TOSwitchAttack::free_resources() {}
 
 void *TOSwitchAttack::create(ObjectSetData *set_data) {
     return new TOSwitchAttack(tl_05, set_data);
@@ -121,9 +120,24 @@ void TOSwitchAttack::run_task() {
                 effect_timer = 60;
             }
             break;
-        case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10:
-        case 11: case 12: case 13: case 14: case 15: case 16: case 17:
-        case 18: case 19: case 20:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+        case 20:
             if (m_down == 0) {
                 create_sub(stop_switch, trigger_switch, effect_type - 3, size);
             }
@@ -133,6 +147,7 @@ void TOSwitchAttack::run_task() {
     }
     trigger_state = r;
 }
+
 #pragma pop
 
-void TOSwitchAttack::render() {  }
+void TOSwitchAttack::render() {}

@@ -36,13 +36,18 @@ TBreakUpMdlData *epsilon_body_breakup_model;
 TBreakUpMdlData *epsilon_guard_breakup_model;
 
 const char *bm_ene_epsilon_model_names[8] = {
-    "re6_b_bcbody.nj", "re6_b_bal_body.nj", "re6_b_claw_body.nj", "bc1_bc_body.nj", "bc2_body.nj", "re6_hahen1.nj",
-    "re6_b1_hahen2.nj", NULL,
+    "re6_b_bcbody.nj", "re6_b_bal_body.nj", "re6_b_claw_body.nj", "bc1_bc_body.nj",
+    "bc2_body.nj",     "re6_hahen1.nj",     "re6_b1_hahen2.nj",   NULL,
 };
 const char *bm_ene_epsilon_motion_names[5] = {
-    "body_wait_re6_b_bcbody.njm", "bal_wait_re6_b_bal_body.njm", "claw_wait_re6_b_claw_body.njm", "bc_rot_bc1_bc_body.njm", NULL,
+    "body_wait_re6_b_bcbody.njm",
+    "bal_wait_re6_b_bal_body.njm",
+    "claw_wait_re6_b_claw_body.njm",
+    "bc_rot_bc1_bc_body.njm",
+    NULL,
 };
-BmlResourceDescriptor epsilon_guard_resource_descriptor = { "bm_ene_epsilon.bml", bm_ene_epsilon_model_names, bm_ene_epsilon_motion_names, 7, 4 };
+BmlResourceDescriptor epsilon_guard_resource_descriptor = { "bm_ene_epsilon.bml", bm_ene_epsilon_model_names,
+                                                            bm_ene_epsilon_motion_names, 7, 4 };
 TObjMotionAction epsilon_action_table[1] = { { MOTION_MODE_LOOP, 0, 0, 0.3f, 0 } };
 
 const char *epsilon_class_name = "TObjEneEpsilon";
@@ -70,10 +75,18 @@ void TObjEneEpsilon::load_assets() {
     epsilon_guard_registered_object_handle = register_object(36);
     epsilon_guard_movement_params = (TObjEneEpsilonGuardParams *)dispatch_shared_handler_a(36);
     epsilon_guard_part_color_table[0] = (u8 *)get_bml_model(epsilon_bml_resource, 0)->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[1] = (u8 *)get_bml_model(epsilon_bml_resource, 0)->child->sibling->child->child->sibling->child->child->sibling->sibling->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[2] = (u8 *)get_bml_model(epsilon_bml_resource, 0)->child->sibling->child->child->sibling->child->child->sibling->sibling->sibling->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[3] = (u8 *)get_bml_model(epsilon_bml_resource, 0)->child->sibling->child->child->sibling->child->child->sibling->sibling->sibling->sibling->child->chunk_model->polygon_list;
-    epsilon_guard_part_color_table[4] = (u8 *)get_bml_model(epsilon_bml_resource, 0)->child->sibling->child->child->sibling->child->child->sibling->sibling->sibling->sibling->sibling->child->chunk_model->polygon_list;
+    epsilon_guard_part_color_table[1] =
+        (u8 *)get_bml_model(epsilon_bml_resource, 0)
+            ->child->sibling->child->child->sibling->child->child->sibling->sibling->child->chunk_model->polygon_list;
+    epsilon_guard_part_color_table[2] = (u8 *)get_bml_model(epsilon_bml_resource, 0)
+                                            ->child->sibling->child->child->sibling->child->child->sibling->sibling
+                                            ->sibling->child->chunk_model->polygon_list;
+    epsilon_guard_part_color_table[3] = (u8 *)get_bml_model(epsilon_bml_resource, 0)
+                                            ->child->sibling->child->child->sibling->child->child->sibling->sibling
+                                            ->sibling->sibling->child->chunk_model->polygon_list;
+    epsilon_guard_part_color_table[4] = (u8 *)get_bml_model(epsilon_bml_resource, 0)
+                                            ->child->sibling->child->child->sibling->child->child->sibling->sibling
+                                            ->sibling->sibling->sibling->child->chunk_model->polygon_list;
     epsilon_guard_part_color_table[5] = (u8 *)get_bml_model(epsilon_bml_resource, 1)->child->chunk_model->polygon_list;
     epsilon_guard_part_color_table[6] = (u8 *)get_bml_model(epsilon_bml_resource, 2)->child->chunk_model->polygon_list;
     epsilon_guard_part_color_table[8] = (u8 *)get_bml_model(epsilon_bml_resource, 3)->chunk_model->polygon_list;
@@ -82,7 +95,8 @@ void TObjEneEpsilon::load_assets() {
     {
         NpcAnimationBinding binding = { NULL, epsilon_action_table, 0, 0, 1 };
         binding.motions = epsilon_bml_resource->motions;
-        TObjNpcEnemy::register_animated_chunk(0x4E, epsilon_bml_resource->models->model, epsilon_bml_resource->models->texlist, &binding, 5.0f, 15.0f);
+        TObjNpcEnemy::register_animated_chunk(0x4E, epsilon_bml_resource->models->model,
+                                              epsilon_bml_resource->models->texlist, &binding, 5.0f, 15.0f);
     }
 }
 

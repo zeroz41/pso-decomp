@@ -18,28 +18,24 @@ extern "C" {
 const char *rader_col_name = "TObjRaderCol";
 const char *rader_hide_col_name = "TObjRaderHideCol";
 const char *rader_icon_name = "TObjRaderIcon";
-
 }
 
-TObjRaderCol::~TObjRaderCol() {
-
-}
+TObjRaderCol::~TObjRaderCol() {}
 
 TObjRaderCol::TObjRaderCol(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = rader_col_name;
     apply_object_set_data(set_data);
     radius = scale.x;
-    id = (s32) set_params[0];
+    id = (s32)set_params[0];
     state = 0;
     delay = 3;
     disallow_rendering();
 }
 
 void TObjRaderCol::run_task() {
-
     switch (this->state) {
     case 0:
-        TRaderMapCore::block_region_by_id((s16) this->id);
+        TRaderMapCore::block_region_by_id((s16)this->id);
         this->state = 1;
         return;
     case 1:
@@ -102,7 +98,7 @@ void TObjRaderCol::check_any_player_in_range() {
     }
 }
 
-void TObjRaderCol::render() {  }
+void TObjRaderCol::render() {}
 
 TObjRaderHideCol::TObjRaderHideCol(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = rader_hide_col_name;
@@ -112,9 +108,7 @@ TObjRaderHideCol::TObjRaderHideCol(TObject *parent, ObjectSetData *set_data) : T
     disallow_rendering();
 }
 
-TObjRaderHideCol::~TObjRaderHideCol() {
-
-}
+TObjRaderHideCol::~TObjRaderHideCol() {}
 
 void TObjRaderHideCol::run_task() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
@@ -131,7 +125,7 @@ void TObjRaderHideCol::run_task() {
     }
 }
 
-void TObjRaderHideCol::render() {  }
+void TObjRaderHideCol::render() {}
 
 TObjRaderIcon::TObjRaderIcon(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = rader_icon_name;
@@ -140,9 +134,7 @@ TObjRaderIcon::TObjRaderIcon(TObject *parent, ObjectSetData *set_data) : TObjBas
     disallow_rendering();
 }
 
-TObjRaderIcon::~TObjRaderIcon() {
-
-}
+TObjRaderIcon::~TObjRaderIcon() {}
 
 void TObjRaderIcon::initialize_from_placement() {
     color_mode = 0;
@@ -150,20 +142,20 @@ void TObjRaderIcon::initialize_from_placement() {
     first_switch = 0;
     size = 1.0f;
     color = 0;
-    color_mode = (s32) this->set_params[0];
+    color_mode = (s32)this->set_params[0];
     if (color_mode < 0) {
         color_mode = 0;
     }
     if (color_mode > 1) {
         color_mode = 1;
     }
-    size = (f32) this->scale.x;
+    size = (f32)this->scale.x;
     if (size < 0.0f) {
         size = 0.0f;
     }
-    color = (s32) this->set_params[2];
-    switch_count = (s32) (u16) ((s32) this->set_params[1] >> 16);
-    first_switch = (s32) (u16) this->set_params[1];
+    color = (s32)this->set_params[2];
+    switch_count = (s32)(u16)((s32)this->set_params[1] >> 16);
+    first_switch = (s32)(u16)this->set_params[1];
     if (switch_count < 0) {
         switch_count = 0;
     }
@@ -201,7 +193,7 @@ void TObjRaderIcon::run_task() {
     }
 }
 
-void TObjRaderIcon::render() {  }
+void TObjRaderIcon::render() {}
 
 void *TObjRaderIcon::create(ObjectSetData *set_data) {
     return new TObjRaderIcon(tl_05, set_data);

@@ -16,5 +16,4 @@ struct TObjBoss7TunnelCol : public TObjCollidable {
 
 LAYOUT_ASSERT(TObjBoss7TunnelCol_size, sizeof(TObjBoss7TunnelCol) == 0xD8);
 
-
 #endif

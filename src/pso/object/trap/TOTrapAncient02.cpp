@@ -53,11 +53,11 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 
+const char *bm_fs_obj_o_torabasami_motion_names[] = { NULL };
+const char *bm_obj_ruins_pillar_motion_names[] = { NULL };
+const char *bm_obj_seabed_pillar_motion_names[] = { NULL };
 
-const char *bm_fs_obj_o_torabasami_motion_names[] = {NULL};
-const char *bm_obj_ruins_pillar_motion_names[] = {NULL};
-const char *bm_obj_seabed_pillar_motion_names[] = {NULL};
-
+// clang-format off
 TrapAncient02ResourceRecord trap_ancient02_resources[3] = {
     { {"fs_obj_o_torabasami.gj", NULL},
       {"bm_fs_obj_o_torabasami.bml", trap_ancient02_resources[0].model_filenames, bm_fs_obj_o_torabasami_motion_names, 1, 0} },
@@ -66,17 +66,18 @@ TrapAncient02ResourceRecord trap_ancient02_resources[3] = {
     { {"obj_o_tarabasami03.gj", NULL},
       {"bm_obj_seabed_pillar.bml", trap_ancient02_resources[2].model_filenames, bm_obj_seabed_pillar_motion_names, 1, 0} },
 };
+// clang-format on
 
 CollisionBody trap_ancient02_collision_body = {
-    {0.0f, 8.5f, 0.0f}, 2.0f, 0.0f, 0, 0x38003, {0.0f, 0.0f, 0.0f}, 0.0f,
+    { 0.0f, 8.5f, 0.0f }, 2.0f, 0.0f, 0, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f,
 };
 const char *trap_ancient02_name = "TOTrapAncient02";
 const char *trap_ancient02_r_name = "TOTrapAncient02R";
 
 BmlResource *trap_ancient02_shared_resource;
-s32 uv_scroll_last_tick;   // the actor_frame_tick the uv scroll last ran on
+s32 uv_scroll_last_tick;     // the actor_frame_tick the uv scroll last ran on
 GinjaModel *uv_scroll_model; // the model update_effects scrolls the uvs of
-s32 uv_scroll_mesh_index;   // the mesh of it that scrolls
+s32 uv_scroll_mesh_index;    // the mesh of it that scrolls
 
 void TOTrapAncient02R::init_trap_object_id() {
     switch_id = set_params[1];
@@ -222,7 +223,8 @@ void *TOTrapAncient02::create(ObjectSetData *set_data) {
 void TOTrapAncient02::render() {
     if (TMainTask::get_render_pass() != 1) {
         visible = update_object_view_visibility(400.0f, 20.0f);
-        if (visible == 1 && (particle_tev == 0 || is_split_screen() || TDeferredRenderQueue::enqueue_in_instance(this) == 0)) {
+        if (visible == 1 &&
+            (particle_tev == 0 || is_split_screen() || TDeferredRenderQueue::enqueue_in_instance(this) == 0)) {
             set_draw_list_mask(3);
             if (particle_tev != 0) {
                 render_particle_chain();
@@ -491,6 +493,7 @@ void TOTrapAncient02::run_demo() {}
 void TOTrapAncient02::draw_debug_home_marker() {}
 
 #pragma fp_contract on
+
 TOTrapAncient02R::TOTrapAncient02R(TObject *parent, ObjectSetData *set_data) : TOTrapAncient02(parent, set_data) {
     m_name = trap_ancient02_r_name;
     apply_object_set_data(set_data);
@@ -522,6 +525,7 @@ TOTrapAncient02R::TOTrapAncient02R(TObject *parent, ObjectSetData *set_data) : T
         particle_tev = 0;
     }
 }
+
 #pragma fp_contract reset
 
 TOTrapAncient02R::~TOTrapAncient02R() {}
@@ -573,6 +577,7 @@ void TOTrapAncient02R::find_target_player() {
 }
 
 #pragma fp_contract on
+
 void TOTrapAncient02R::update_springing() {
     f32 d;
     s32 ang;
@@ -600,8 +605,7 @@ void TOTrapAncient02R::update_springing() {
             TObjPlayer *p = get_player_by_client_id(player);
             target = p;
             if (target != NULL && p->get_floor() == get_current_floor() &&
-                (target->alt_room == alt_room || target->room == room ||
-                 target->room == alt_room)) {
+                (target->alt_room == alt_room || target->room == room || target->room == alt_room)) {
                 d = horizontal_distance_squared(&target->position, &position);
                 dist = range + target->get_collision_body_radius(0);
                 if (d < dist * dist) {
@@ -683,6 +687,7 @@ void TOTrapAncient02R::update_springing() {
         break;
     }
 }
+
 #pragma fp_contract reset
 
 void TOTrapAncient02R::update_holding() {
@@ -722,6 +727,7 @@ void TOTrapAncient02R::update_holding() {
 }
 
 #pragma fp_contract on
+
 void TOTrapAncient02R::calc_trap_count() {
     tech_level = scale.z + FUSED_MUL_ADD(2.0f, (f32)game_difficulty_selection, 1.0f);
     if (tech_level < 0) {
@@ -734,6 +740,7 @@ void TOTrapAncient02R::calc_trap_count() {
         tech_level = 14;
     }
 }
+
 #pragma fp_contract reset
 
 void TOTrapAncient02R::run_demo() {}

@@ -55,5 +55,4 @@ struct WindowTabUV {
     f32 u, v;
 };
 
-
 #endif

@@ -23,12 +23,14 @@
 #include "pso/quest/TQuestManager.h"
 #include "pso/quest/TQuestThread.h"
 
-__declspec(section ".data") const char *bm_o_bind_model_names[3] = { "fe_obj_bind_moto.gj", "fs_obj_bind_laz_moto.gj", NULL };
+__declspec(section ".data")
+const char *bm_o_bind_model_names[3] = { "fe_obj_bind_moto.gj", "fs_obj_bind_laz_moto.gj", NULL };
 __declspec(section ".data") const char *bm_o_bind_motion_names[2] = { "fs_obj_bind_laz_moto.njm", NULL };
-BmlResourceDescriptor bm_o_bind_resource_descriptor = { "bm_o_bind.bml", bm_o_bind_model_names, bm_o_bind_motion_names, 2, 1 };
+BmlResourceDescriptor bm_o_bind_resource_descriptor = { "bm_o_bind.bml", bm_o_bind_model_names, bm_o_bind_motion_names,
+                                                        2, 1 };
 CollisionBody bind_collision_body_parts[2] = {
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 0.0f, 0, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 20.0f, -10.0f}, 5.0f, 10.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, -10.0f }, 5.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 BmlResource *TOBind::static_model_resource;
@@ -86,7 +88,7 @@ void TOBind::render() {
         rotate_matrix_y(0, this->rotation.y);
         set_texture_list(this->texlist);
         draw_ginja_object(this->model);
-        if ((s32) this->triggered != 1) {
+        if ((s32)this->triggered != 1) {
             set_texture_list(animated_textures);
             begin_effect_render();
             draw_ginja_model_with_motion(animated_model, motion, motion_frame);
@@ -101,7 +103,7 @@ void TOBind::run_task() {
         run_task_stub();
         return;
     }
-    if ((s32) this->triggered != 1) {
+    if ((s32)this->triggered != 1) {
         if (TQuestThread::get_register(quest_mission_manager, this->index) != 0) {
             this->triggered = 1;
             clear_player_status_flag(0, 1);
@@ -121,4 +123,4 @@ void TOBind::update_motion() {
     }
 }
 
-void TOBind::run_task_stub() {  }
+void TOBind::run_task_stub() {}

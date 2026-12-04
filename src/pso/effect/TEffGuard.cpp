@@ -10,7 +10,7 @@ void TEffGuard::create(Vec *position) {
     play_sound_effect(0x4001AA00, position, 0, 0);
 }
 
-TEffGuard::TEffGuard(const Vec* initial_position) : TEffect() {
+TEffGuard::TEffGuard(const Vec *initial_position) : TEffect() {
     m_name = class_name;
     VecCopy(&position, initial_position);
     state = 0;

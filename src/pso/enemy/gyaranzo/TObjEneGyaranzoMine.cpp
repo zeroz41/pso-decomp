@@ -31,7 +31,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 
-CollisionBody gyaranzo_missile_collision_body = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x10D03, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody gyaranzo_missile_collision_body = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x10D03,
+                                                  { 0.0f, 0.0f, 0.0f }, 0.0f };
 
 TObjEneGyaranzoMine::TObjEneGyaranzoMine(TObjBase *owner, Vec *pos, s32 angle, s32 spin) : TObjCollidable(tl_04) {
     VecCopy(&position, pos);
@@ -155,7 +156,7 @@ void TObjEneGyaranzoMine::explode() {
                 break;
             }
             if (obj_is_hit_receivable(target) && target != owner) {
-                DirectAttackPayload hit = {0, 0.0f};
+                DirectAttackPayload hit = { 0, 0.0f };
                 hit.power = get_gyaranzo_missile_int_parameter(3);
                 target->receive_direct_attack(owner, hit, NULL, -1, -1);
             }
@@ -197,8 +198,13 @@ s32 get_gyaranzo_missile_int_parameter(s32 i) {
 f32 get_gyaranzo_missile_float_parameter(s32 i) {
     return gyaranzo_missile_param_table->floats[i];
 }
-void TObjEneGyaranzo::run_idle_action() {  }
-s32 TObjEneGyaranzo::is_target_in_attack_range() { return 0; }
-void TObjEneGyaranzo::run_move_action() {  }
 
-void TObjEneGyaranzo::run_miss_reaction() {  }
+void TObjEneGyaranzo::run_idle_action() {}
+
+s32 TObjEneGyaranzo::is_target_in_attack_range() {
+    return 0;
+}
+
+void TObjEneGyaranzo::run_move_action() {}
+
+void TObjEneGyaranzo::run_miss_reaction() {}

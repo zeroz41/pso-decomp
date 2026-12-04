@@ -6,12 +6,12 @@
 
 // The tuning table each city door class hands its base.
 struct CityDoorParams {
-    f32 speed;             // motion frames the door moves per tick
-    f32 open_range_sq;     // a player this close (squared) opens it
-    f32 close_range_sq;    // it closes once no player is this close
-    f32 body_radius;       // its collision box's half depth
+    f32 speed;          // motion frames the door moves per tick
+    f32 open_range_sq;  // a player this close (squared) opens it
+    f32 close_range_sq; // it closes once no player is this close
+    f32 body_radius;    // its collision box's half depth
     f32 body_half_width;
-    f32 view_far_depth;    // update_object_view_visibility's arguments
+    f32 view_far_depth; // update_object_view_visibility's arguments
     f32 view_radius;
 };
 
@@ -33,8 +33,8 @@ public:
     // The door's view check: update_object_view_visibility with the
     // params' view values; the doors draw only when it is nonzero.
     virtual s32 is_in_view();
-    s32 phase;  // 0 closed, 1 opening, 2 open, 3 closing
-    f32 end_frame;  // the open motion's last frame
+    s32 phase;     // 0 closed, 1 opening, 2 open, 3 closing
+    f32 end_frame; // the open motion's last frame
     f32 frame;
     const CityDoorParams *params;
 };

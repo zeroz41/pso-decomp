@@ -10,8 +10,8 @@ struct BreakUpParamRow;
 struct NJS_TEXLIST;
 
 // A TBreakUpMdl of model at position: the pieces a destroyed enemy or part breaks into.
-void create_breakup_mdl(TBreakUpMdlData *model, const BreakUpParamRow *params, NJS_TEXLIST *texlist, const Vec *position,
-                        s32 rotation_y);
+void create_breakup_mdl(TBreakUpMdlData *model, const BreakUpParamRow *params, NJS_TEXLIST *texlist,
+                        const Vec *position, s32 rotation_y);
 
 // Particles 251, 252 and 227 at pos; the break-apart and death states call it.
 void trigger_dell_biter_events(const Vec *pos);

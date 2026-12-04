@@ -57,7 +57,6 @@ struct NJS_OBJECT;
 #include <ginja/DebugFont.h>
 #include "pso/object/base/TObjBase.h"
 
-
 const char *TObjDFUsoTower::name = "TObjDFUsoTower";
 const char *TObjDFTenchuFuru::name = "TObjDFTenchuFuru";
 const char *TObjDFRecover::name = "TObjDFRecover";
@@ -68,12 +67,12 @@ const char *TObjDFHorming::name = "TObjDFHorming";
 const char *TObjDFYutai::name = "TObjDFYutai";
 
 // The TU's .data opens with these, ahead of the vtables.
-Vec uso_tower_start_position = {0.0f, 0.0f, -81.0f}; // name inferred: TObjDFUsoTower's ctor copies it to its position
-Vec dark_falz_jisin_zero_vec = {0.0f, 0.0f, 0.0f};
-__declspec(section ".data") s32 TObjDFHorming::particle_emitter_id_table[2] = {224, 244};
-__declspec(section ".data") YutaiRange yutai_height_range = {10.0f, 0.0f};
-__declspec(section ".data") YutaiRange yutai_scale_range = {2.0f, 1.0f};
-__declspec(section ".data") YutaiRange yutai_weight_range = {0.0f, 0.75f};
+Vec uso_tower_start_position = { 0.0f, 0.0f, -81.0f }; // name inferred: TObjDFUsoTower's ctor copies it to its position
+Vec dark_falz_jisin_zero_vec = { 0.0f, 0.0f, 0.0f };
+__declspec(section ".data") s32 TObjDFHorming::particle_emitter_id_table[2] = { 224, 244 };
+__declspec(section ".data") YutaiRange yutai_height_range = { 10.0f, 0.0f };
+__declspec(section ".data") YutaiRange yutai_scale_range = { 2.0f, 1.0f };
+__declspec(section ".data") YutaiRange yutai_weight_range = { 0.0f, 0.75f };
 
 int TObjDFTenchuFuru::matrix_node_index;
 // World positions transform_node_tree captures at player nodes 59 (where the head and hair are drawn)
@@ -87,7 +86,6 @@ Mtx34 df_captured_matrix_pair[2];
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
-
 
 #pragma push
 #pragma opt_common_subs off
@@ -224,7 +222,9 @@ void TObjPlayer::draw_player_model_by_id(s32 client_id, f32 alpha) {
     }
 }
 
-void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist, NJS_TEXLIST *part_texlist, NJS_OBJECT *body, NJS_OBJECT *head, NJS_OBJECT *hair, NJS_OBJECT *part, CharacterAppearanceFields *appearance, f32 alpha) {
+void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist, NJS_TEXLIST *part_texlist,
+                            NJS_OBJECT *body, NJS_OBJECT *head, NJS_OBJECT *hair, NJS_OBJECT *part,
+                            CharacterAppearanceFields *appearance, f32 alpha) {
     if (0.0f != alpha) {
         TObjDFTenchuFuru::draw_node_tree(body);
         if (alpha < 1.0f) {
@@ -324,7 +324,13 @@ void TObjPlayer::draw_player_model_by_client(u16 client_id, NJS_MOTION *motion, 
     }
 }
 
-void TObjDFTenchuFuru::draw_node_tree(NJS_OBJECT *node) { matrix_node_index = 0; push_matrix(); set_matrix_identity(NULL); transform_node_tree(node); pop_matrix(); }
+void TObjDFTenchuFuru::draw_node_tree(NJS_OBJECT *node) {
+    matrix_node_index = 0;
+    push_matrix();
+    set_matrix_identity(NULL);
+    transform_node_tree(node);
+    pop_matrix();
+}
 
 void TObjDFTenchuFuru::transform_node_tree(NJS_OBJECT *node) {
     do {
@@ -349,9 +355,14 @@ void TObjDFTenchuFuru::transform_node_tree(NJS_OBJECT *node) {
     } while (node != NULL);
 }
 
-void TObjDFTenchuFuru::register_callback() { matrix_node_index = 0; set_chunk_model_node_callback(TObjDFTenchuFuru::capture_matrix_by_frame); }
+void TObjDFTenchuFuru::register_callback() {
+    matrix_node_index = 0;
+    set_chunk_model_node_callback(TObjDFTenchuFuru::capture_matrix_by_frame);
+}
 
-void TObjDFTenchuFuru::unregister_callback() { set_chunk_model_node_callback(0); }
+void TObjDFTenchuFuru::unregister_callback() {
+    set_chunk_model_node_callback(0);
+}
 
 void TObjDFTenchuFuru::capture_matrix_by_frame(NJS_OBJECT *) {
     switch (matrix_node_index) {
@@ -381,7 +392,8 @@ TObjDFTenchuFuru::TObjDFTenchuFuru(TObject *parent, const Vec *position) : TObje
 }
 
 TObjDFTenchuFuru::~TObjDFTenchuFuru() {
-    if (effect != NULL) TParticleCtrl::release(effect);
+    if (effect != NULL)
+        TParticleCtrl::release(effect);
 }
 
 void TObjDFTenchuFuru::run_task() {
@@ -408,7 +420,8 @@ TObjDFRecover::TObjDFRecover(TObject *parent, u16 id, const Vec *position) : TOb
 }
 
 TObjDFRecover::~TObjDFRecover() {
-    if (effect != 0) TParticleCtrl::release(effect);
+    if (effect != 0)
+        TParticleCtrl::release(effect);
 }
 
 void TObjDFRecover::run_task() {
@@ -448,7 +461,7 @@ void TObjDFRecover::run_task() {
         if (countdown <= 0) {
             TParticleCtrl::release(effect);
             effect = NULL;
-            start_pad_rumble_client(0xC0, 15, (int) ((s16) target_id));
+            start_pad_rumble_client(0xC0, 15, (int)((s16)target_id));
             countdown = 11;
             phase = 2;
             return;
@@ -475,7 +488,7 @@ TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *ta
     m_name = TObjDFRecBall::name;
     VecCopy(&pos, position);
     VecCopy(&target, target_position);
-    angle = (s32) (65536.0f * ((1.0f / 32768.0f) * (f32) rand()));
+    angle = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
     vel.x = sin_table_lookup(angle);
     vel.y = 0.0f;
     vel.z = cos_table_lookup(angle);
@@ -487,7 +500,8 @@ TObjDFRecBall::TObjDFRecBall(TObject *parent, const Vec *position, const Vec *ta
 }
 
 TObjDFRecBall::~TObjDFRecBall() {
-    if (model != nullptr) TParticleCtrl::release(model);
+    if (model != nullptr)
+        TParticleCtrl::release(model);
 }
 
 void TObjDFRecBall::run_task() {
@@ -609,8 +623,7 @@ void TObjDFJisin::damage_players_near_point(Vec *point) {
     for (i = 0; i < TLobby::get_game_mode(); i++) {
         p = TObjPlayer::get_player_data(i);
         if (p != NULL && is_player_in_boss_area(p->get_entity_id()) &&
-            !(p->appearance.classFlags & CLASS_FLAG_ANDROID) &&
-            !(xyz_distance(&pos, &p->position) > 20.0f)) {
+            !(p->appearance.classFlags & CLASS_FLAG_ANDROID) && !(xyz_distance(&pos, &p->position) > 20.0f)) {
             DirectAttackPayload h = hit;
             p->receive_direct_attack(TBoss4DarkFalz::get_type2_instance(), h, NULL, -1, -1);
         }
@@ -622,6 +635,7 @@ TObjDFHorming *TBoss4Type3::create_horming(TObject *parent, const Vec *position,
 }
 
 #pragma fp_contract on
+
 TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id) : TObjChara(parent) {
     f32 scale;
     s32 ang;
@@ -660,6 +674,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     }
     state = 0;
 }
+
 #pragma fp_contract reset
 
 TObjDFHorming::~TObjDFHorming() {
@@ -737,7 +752,9 @@ void TObjDFHorming::run_task() {
     }
 }
 
-void TObjDFHorming::queue_destruction(TObject *object) { object->queue_destruction(); }
+void TObjDFHorming::queue_destruction(TObject *object) {
+    object->queue_destruction();
+}
 
 void TObjDFHorming::approach_target_height() {
     f32 dy;
@@ -753,14 +770,14 @@ void TObjDFHorming::approach_target_height() {
 }
 
 #pragma fp_contract on
+
 void TObjDFHorming::steer_homing_direction() {
     Vec d;
     f32 k;
     f32 inv;
     VecCopy(&d, &target_position);
     subtract_vector(&d, &body_center);
-    if (vector_length(&d) <= 0.01f ||
-        vector_length(&velocity) <= 0.01f) {
+    if (vector_length(&d) <= 0.01f || vector_length(&velocity) <= 0.01f) {
         queue_destruction();
         return;
     }
@@ -776,6 +793,7 @@ void TObjDFHorming::steer_homing_direction() {
         state = 2;
     }
 }
+
 #pragma fp_contract reset
 
 // TObjDFYutai, TBoss4Type3::create_yutai and TObjDFHorming::check_attack_trigger open the TU's text.
@@ -813,6 +831,7 @@ TObjDFYutai::~TObjDFYutai() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjDFYutai::run_task() {
     f32 progress;
     if (!is_player_in_boss_area(player_id)) {
@@ -831,11 +850,13 @@ void TObjDFYutai::run_task() {
         queue_destruction();
     }
 }
+
 #pragma pop
 
 #pragma dont_inline off
 #pragma inline_depth(1)
 #pragma fp_contract on
+
 void TObjDFYutai::render() {
     Vec v;
     TObjPlayer *p;
@@ -856,4 +877,5 @@ void TObjDFYutai::render() {
     TObjPlayer::draw_player_model_by_id(player_id, w);
     pop_matrix();
 }
+
 #pragma fp_contract reset

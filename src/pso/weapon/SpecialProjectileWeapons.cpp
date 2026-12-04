@@ -14,7 +14,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/player/TObjPlayer.h"
@@ -39,7 +38,6 @@ struct TItemEquipBase;
 #include <ginja/MatrixStack.h>
 #include "pso/render/model_render_state.h"
 #include "pso/system/scene/TScene.h"
-
 
 void TItemWeaponEvilCurst::emit_marker_effects() {
     Vec joint_position;
@@ -141,9 +139,7 @@ void TItemWeaponEvilCurst::on_equipped() {
     roll_technique();
 }
 
-TItemWeaponEvilCurst::~TItemWeaponEvilCurst() {
-
-}
+TItemWeaponEvilCurst::~TItemWeaponEvilCurst() {}
 
 TItemWeaponEvilCurst::TItemWeaponEvilCurst(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     effect_flags.set(0x20);

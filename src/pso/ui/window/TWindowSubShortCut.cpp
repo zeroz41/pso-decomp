@@ -25,12 +25,11 @@ struct TWindowShortCut;
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/window/WindowLayout.h"
 
-
-
-
 const char *TWindowSubShortCut::class_name = "TWindowSubShortCut";
 
-void TWindowChat::set_flag1e_bit80() { flags |= 0x80; }
+void TWindowChat::set_flag1e_bit80() {
+    flags |= 0x80;
+}
 
 TWindowSubShortCut::TWindowSubShortCut(TObject *parent, s32 client) : TObject(parent) {
     this->m_name = TWindowSubShortCut::class_name;
@@ -46,11 +45,26 @@ TWindowSubShortCut::TWindowSubShortCut(TObject *parent, s32 client) : TObject(pa
 }
 
 TWindowSubShortCut::~TWindowSubShortCut() {
-    if (chat_window != NULL) { chat_window->queue_destruction(); this->chat_window = 0; }
-    if (confirm_window != NULL) { confirm_window->close(); this->confirm_window = 0; }
-    if (shortcut_window != NULL) { shortcut_window->close(); this->shortcut_window = 0; }
-    if (menu != NULL) { menu->close(); menu = NULL; }
-    if (com_card_list != NULL) { com_card_list->close(); com_card_list = NULL; }
+    if (chat_window != NULL) {
+        chat_window->queue_destruction();
+        this->chat_window = 0;
+    }
+    if (confirm_window != NULL) {
+        confirm_window->close();
+        this->confirm_window = 0;
+    }
+    if (shortcut_window != NULL) {
+        shortcut_window->close();
+        this->shortcut_window = 0;
+    }
+    if (menu != NULL) {
+        menu->close();
+        menu = NULL;
+    }
+    if (com_card_list != NULL) {
+        com_card_list->close();
+        com_card_list = NULL;
+    }
 }
 
 void TWindowSubShortCut::run_task() {
@@ -143,7 +157,8 @@ void TWindowSubShortCut::run_task() {
             this->chat_window = 0U;
         }
         if (this->shortcut_window == NULL) {
-            this->shortcut_window = new TWindowShortCut(get_window_layout_position(115), this->shortcut_slot, (s32 *)&this->chat_submission);
+            this->shortcut_window = new TWindowShortCut(get_window_layout_position(115), this->shortcut_slot,
+                                                        (s32 *)&this->chat_submission);
         }
         if (this->confirm_window == NULL) {
             this->confirm_window = open_confirm_prompt();
@@ -189,7 +204,7 @@ void TWindowSubShortCut::run_task() {
     }
 }
 
-void TWindowSubShortCut::render() {  }
+void TWindowSubShortCut::render() {}
 
 TWindowSubShortCutList *TWindowSubShortCut::open_com_card_list() {
     return TWindowSubShortCutList::create(get_window_layout_position(114), shortcut_slot);
@@ -200,7 +215,8 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
     ChatShortcut *chat_shortcut;
 
     chat_shortcut = get_chat_shortcut(com_card_list->get_cursor_value());
-    list = create_titled_window_menu_default(get_window_layout_position(116), 2, TWindowSubStatusDisp::get_message_10(44));
+    list =
+        create_titled_window_menu_default(get_window_layout_position(116), 2, TWindowSubStatusDisp::get_message_10(44));
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(126)), 6, 5);
     if (chat_shortcut->kind.value != 0) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(90)), 6, 9);
@@ -215,7 +231,8 @@ TWindowMenu *TWindowSubShortCut::open_menu() {
 
 TWindowMessageYesNo *TWindowSubShortCut::open_confirm_prompt() {
     TWindowMessageYesNo *dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(32)), (TWindowSubStatusDisp::get_message_10(61)), get_window_layout_position(117), 205.0f);
+    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(32)), (TWindowSubStatusDisp::get_message_10(61)),
+                       get_window_layout_position(117), 205.0f);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
 }
@@ -224,10 +241,13 @@ TWindowMessageYesNo *TWindowSubShortCut::open_confirm_message() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(32)), (TWindowSubStatusDisp::get_message_10(62)), get_window_layout_position(118), 205.0f);
+    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(32)), (TWindowSubStatusDisp::get_message_10(62)),
+                       get_window_layout_position(118), 205.0f);
     dialog->set_menu_selected_index(1);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
 }
 
-int TWindowSubQuestBoardSelect::is_shortcut_active() { return this->state_flags & 0x4; }
+int TWindowSubQuestBoardSelect::is_shortcut_active() {
+    return this->state_flags & 0x4;
+}

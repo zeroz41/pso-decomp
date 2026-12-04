@@ -28,9 +28,11 @@ TAdFadeGC *load_ctrl_fade_task;
 
 const char *TLoadCtrl::class_name = "TLoadCtrl";
 // The TNowLoading constructor copies it to TNowLoading::m_position.
-const Vec now_loading_pos = {0.0f, 0.0f, -100.0f};
+const Vec now_loading_pos = { 0.0f, 0.0f, -100.0f };
 
-void TLoadCtrl::poll_default() { start_loading(0); }
+void TLoadCtrl::poll_default() {
+    start_loading(0);
+}
 
 void TLoadCtrl::start_loading(u32 mode) {
     TCameraCtrl::reset_view_state();
@@ -158,14 +160,14 @@ void TLoadCtrl::run_task() {
             update_keyboard_input_frame();
         }
         update_sound_request_slots();
-        Vec position = {0.0f, 0.0f, 0.0f};
-        Vec target = {0.0f, 0.0f, -1.0f};
+        Vec position = { 0.0f, 0.0f, 0.0f };
+        Vec target = { 0.0f, 0.0f, -1.0f };
         activate_camera_mode(9);
         set_active_camera_pose(&position, &target);
     }
 }
 
-void TLoadCtrl::render() {  }
+void TLoadCtrl::render() {}
 
 BOOL TLoadCtrl::is_loading() {
     return instance ? TRUE : FALSE;

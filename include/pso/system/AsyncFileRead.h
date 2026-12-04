@@ -58,8 +58,10 @@ void add_named_entry(BmlResource *resource, const char *filename);
 void notify_and_close();
 void destroy_instance();
 void pop_and_close();
-s32 create_file_load_entry(const char *name, NJS_TEXLIST *texture, AsyncFileReadCallback callback, const void *params, void **request);
-s32 create_named_entry(const char *name, void *destination, AsyncFileReadCallback callback, const void *params, void **request);
+s32 create_file_load_entry(const char *name, NJS_TEXLIST *texture, AsyncFileReadCallback callback, const void *params,
+                           void **request);
+s32 create_named_entry(const char *name, void *destination, AsyncFileReadCallback callback, const void *params,
+                       void **request);
 s32 request_file_read(const char *name, void *destination, s32 *completion, void **request);
 void destroy_game_heap();
 void init_download_state();

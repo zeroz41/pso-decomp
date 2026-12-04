@@ -80,7 +80,10 @@ static const char mericarol_low_detail_archive_name[] = "bm_ene_bm9_s_mericarol_
 static const char bm9_mericarol_class_name_string[] = "TObjEneBm9Mericarol";
 
 EnemyMoveParams mericarol_movement_params = {
-    225.0f, 0.0f, 0x200, { 0, 0, 0, 0 },
+    225.0f,
+    0.0f,
+    0x200,
+    { 0, 0, 0, 0 },
 };
 
 CollisionBody mericarol_collision_bodies[2] = {
@@ -89,13 +92,14 @@ CollisionBody mericarol_collision_bodies[2] = {
 };
 
 __declspec(section ".data") const char *mericarol_model_names[2] = {
-    mericarol_body_model_name, NULL,
+    mericarol_body_model_name,
+    NULL,
 };
 
 const char *mericarol_motion_names[9] = {
-    mericarol_attack_motion_name, mericarol_damage_motion_name, mericarol_dead_motion_name, mericarol_fire_motion_name,
-    mericarol_laugh_motion_name, mericarol_wait_motion_name, mericarol_wait2_motion_name, mericarol_wake_motion_name,
-    NULL,
+    mericarol_attack_motion_name, mericarol_damage_motion_name, mericarol_dead_motion_name,
+    mericarol_fire_motion_name,   mericarol_laugh_motion_name,  mericarol_wait_motion_name,
+    mericarol_wait2_motion_name,  mericarol_wake_motion_name,   NULL,
 };
 
 BmlResourceDescriptor mericarol_bml_descriptor = {
@@ -103,13 +107,14 @@ BmlResourceDescriptor mericarol_bml_descriptor = {
 };
 
 __declspec(section ".data") const char *mericarol_low_model_names[2] = {
-    mericarol_low_detail_body_model_name, NULL,
+    mericarol_low_detail_body_model_name,
+    NULL,
 };
 
 const char *mericarol_low_motion_names[9] = {
-    mericarol_attack_motion_name, mericarol_damage_motion_name, mericarol_dead_motion_name, mericarol_fire_motion_name,
-    mericarol_laugh_motion_name, mericarol_wait_motion_name, mericarol_wait2_motion_name, mericarol_wake_motion_name,
-    NULL,
+    mericarol_attack_motion_name, mericarol_damage_motion_name, mericarol_dead_motion_name,
+    mericarol_fire_motion_name,   mericarol_laugh_motion_name,  mericarol_wait_motion_name,
+    mericarol_wait2_motion_name,  mericarol_wake_motion_name,   NULL,
 };
 
 BmlResourceDescriptor mericarol_low_bml_descriptor = {
@@ -117,15 +122,9 @@ BmlResourceDescriptor mericarol_low_bml_descriptor = {
 };
 
 TObjMotionAction mericarol_motion_actions[9] = {
-    { MOTION_MODE_ONCE, 0, 3, 0.6f, 0 },
-    { MOTION_MODE_LOOP, 0, 5, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 6, 0.5f, 0 },
-    { MOTION_MODE_LOOP, 0, 5, 0.5f, 0 },
-    { MOTION_MODE_CHAIN, 3, 7, 0.7f, 0 },
-    { MOTION_MODE_ONCE, 0, 1, 0.8f, 0 },
-    { MOTION_MODE_ONCE, 0, 2, 0.5f, 0 },
-    { MOTION_MODE_LOOP, 0, 4, 0.6f, 0 },
-    { MOTION_MODE_LOOP, 0, 0, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.6f, 0 }, { MOTION_MODE_LOOP, 0, 5, 1.0f, 0 },  { MOTION_MODE_LOOP, 0, 6, 0.5f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 0.5f, 0 }, { MOTION_MODE_CHAIN, 3, 7, 0.7f, 0 }, { MOTION_MODE_ONCE, 0, 1, 0.8f, 0 },
+    { MOTION_MODE_ONCE, 0, 2, 0.5f, 0 }, { MOTION_MODE_LOOP, 0, 4, 0.6f, 0 },  { MOTION_MODE_LOOP, 0, 0, 0.7f, 0 },
 };
 
 static const NpcAnimationBinding mericarol_animation_binding = { NULL, mericarol_motion_actions, 3, 1, 9 };
@@ -137,7 +136,7 @@ player_stats *bm9_mericarol_phase_hp_table[3];
 AttackParams *bm9_mericarol_phase_attack_table[3];
 ActorParamBlock *bm9_mericarol_phase_resist_table[3];
 TObjEneBm9MericarolParams *mericarol_phase_param_table[3];
-f32 mericarol_zero_vector[4];  // zeroed by the resource loader, never read
+f32 mericarol_zero_vector[4]; // zeroed by the resource loader, never read
 const char *bm9_mericarol_class_name = bm9_mericarol_class_name_string;
 SampledMotionPoints *mericarol_trail0_points;
 SampledMotionPoints *mericarol_trail1_points;
@@ -168,19 +167,24 @@ void TObjEneBm9Mericarol::load_resources() {
         bm9_mericarol_phase_hp_table[i] = register_boss(mericarol_phase_hp_ids[i]);
         bm9_mericarol_phase_attack_table[i] = dispatch_shared_handler_b(mericarol_phase_attack_ids[i]);
         bm9_mericarol_phase_resist_table[i] = register_object(mericarol_phase_resist_ids[i]);
-        mericarol_phase_param_table[i] = (TObjEneBm9MericarolParams *)dispatch_shared_handler_a(mericarol_phase_param_ids[i]);
+        mericarol_phase_param_table[i] =
+            (TObjEneBm9MericarolParams *)dispatch_shared_handler_a(mericarol_phase_param_ids[i]);
     }
     mericarol_trail0_points = new SampledMotionPoints(2, 0.0f, 20.0f, 0.7f);
     mericarol_trail1_points = new SampledMotionPoints(2, 0.0f, 20.0f, 0.7f);
     set_motion_packed_rotation();
-    mericarol_trail0_points->sample_two_nodes(mericarol_bml->models[0].model, (NJS_MOTION *)mericarol_bml->motions[mericarol_motion_actions[8].motion].motion, 32, 33);
-    mericarol_trail1_points->sample_two_nodes(mericarol_bml->models[0].model, (NJS_MOTION *)mericarol_bml->motions[mericarol_motion_actions[8].motion].motion, 42, 43);
+    mericarol_trail0_points->sample_two_nodes(
+        mericarol_bml->models[0].model, (NJS_MOTION *)mericarol_bml->motions[mericarol_motion_actions[8].motion].motion,
+        32, 33);
+    mericarol_trail1_points->sample_two_nodes(
+        mericarol_bml->models[0].model, (NJS_MOTION *)mericarol_bml->motions[mericarol_motion_actions[8].motion].motion,
+        42, 43);
     clear_motion_packed_rotation();
     {
         NpcAnimationBinding params = mericarol_animation_binding;
         params.motions = mericarol_bml->motions;
-        TObjNpcEnemy::register_animated_chunk(0x42, mericarol_bml->models[0].model, mericarol_bml->models[0].texlist, &params,
-            mericarol_collision_bodies[0].radius, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0x42, mericarol_bml->models[0].model, mericarol_bml->models[0].texlist,
+                                              &params, mericarol_collision_bodies[0].radius, 0.0f);
     }
 }
 
@@ -225,7 +229,8 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     set_animation(requested_action);
     set_requested_action(requested_action);
     ph = get_phase();
-    reset_hp(bm9_mericarol_phase_hp_table[ph], bm9_mericarol_phase_attack_table[ph], bm9_mericarol_phase_resist_table[ph]);
+    reset_hp(bm9_mericarol_phase_hp_table[ph], bm9_mericarol_phase_attack_table[ph],
+             bm9_mericarol_phase_resist_table[ph]);
     trails[0] = TAttackTraceStrip::create(0xA0303030, mericarol_phase_effect_colors[ph]);
     trails[1] = TAttackTraceStrip::create(0xA0303030, mericarol_phase_effect_colors[ph]);
     add_target_attributes(0x12);
@@ -369,7 +374,7 @@ void TObjEneBm9Mericarol::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-void TObjEneBm9Mericarol::refresh_target() {  }
+void TObjEneBm9Mericarol::refresh_target() {}
 
 void TObjEneBm9Mericarol::run_death_reaction() {
     s16 state = mode;
@@ -379,7 +384,7 @@ void TObjEneBm9Mericarol::run_death_reaction() {
 }
 
 void TObjEneBm9Mericarol::run_hit_reaction() {
-    if ((s16) this->mode != 10) {
+    if ((s16)this->mode != 10) {
         if (this->flags & 0x20) {
             clear_attack_receipts();
             return;
@@ -388,7 +393,7 @@ void TObjEneBm9Mericarol::run_hit_reaction() {
     }
 }
 
-void TObjEneBm9Mericarol::run_miss_reaction() {  }
+void TObjEneBm9Mericarol::run_miss_reaction() {}
 
 void TObjEneBm9Mericarol::sync_center_position() {
     VecCopy(&body_center, &position);
@@ -400,9 +405,9 @@ void TObjEneBm9Mericarol::update_body_colliders() {
     bodies->offset.y = body_center.y - position.y;
 }
 
-void TObjEneBm9Mericarol::set_child_flags() {  }
+void TObjEneBm9Mericarol::set_child_flags() {}
 
-void TObjEneBm9Mericarol::clear_child_flags() {  }
+void TObjEneBm9Mericarol::clear_child_flags() {}
 
 s32 TObjEneBm9Mericarol::check_hit_flag() {
     if (this->flags & 2) {
@@ -453,7 +458,9 @@ void TObjEneBm9Mericarol::init_size_tier_and_offsets() {
     technique_chance = 0.1f + parameters[2];
 }
 
-s32 TObjEneBm9Mericarol::get_phase() { return phase; }
+s32 TObjEneBm9Mericarol::get_phase() {
+    return phase;
+}
 
 void TObjEneBm9Mericarol::play_move_sound() {
     play_persistent_sound((s32)(remap_sound_for_area(0x3A810)), this, &position, 0, 0);
@@ -621,8 +628,9 @@ void TObjEneBm9Mericarol::state_shoot(s32 reason) {
         advance_animation();
         if (is_passing_frame(10.0f)) {
             get_node_position(&shot_origin, 67);
-            new TObjEneBm9Mericarol_Bomb(this, &shot_origin, &current_target->position,
-                mericarol_phase_param_table[get_phase()]->bomb_power, mericarol_phase_param_table[get_phase()]->bomb_speed,
+            new TObjEneBm9Mericarol_Bomb(
+                this, &shot_origin, &current_target->position, mericarol_phase_param_table[get_phase()]->bomb_power,
+                mericarol_phase_param_table[get_phase()]->bomb_speed,
                 random_ratio() <= (f32)mericarol_phase_param_table[get_phase()]->final_blast_percent / 100.0f);
             play_sound_effect(remap_sound_for_area(0x3A307), &shot_origin, 0, 0);
         }
@@ -798,7 +806,8 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
             play_step_effect();
             hit_wall = 0;
             sync_center_position();
-            if (this->enemy_probe_wall_ahead(destination_direction.x, destination_direction.z, 30.0f * rush_speed) != NULL) {
+            if (this->enemy_probe_wall_ahead(destination_direction.x, destination_direction.z, 30.0f * rush_speed) !=
+                NULL) {
                 hit_wall = 1;
             }
             move_clamped_on_ground(destination_direction.x, destination_direction.z, rush_speed);
@@ -1093,9 +1102,8 @@ void TObjEneBm9Mericarol::state_cast_technique(s32 reason) {
             if (is_passing_frame(10.0f)) {
                 VecCopy(&pos, &position);
                 pos.y += 20.0f;
-                TTecKafun::create(this, &pos, 5, 523, 524,
-                    mericarol_phase_param_table[get_phase()]->technique_value, get_clamped_level(),
-                    mericarol_phase_param_table[get_phase()]->technique_radius);
+                TTecKafun::create(this, &pos, 5, 523, 524, mericarol_phase_param_table[get_phase()]->technique_value,
+                                  get_clamped_level(), mericarol_phase_param_table[get_phase()]->technique_radius);
                 play_sound_effect(remap_sound_for_area(0x3A80A), &position, 0, 0);
             }
             if (test_motion_held()) {
@@ -1134,7 +1142,7 @@ void TObjEneBm9Mericarol::notify_bomb_hit() {
     flags |= 2;
 }
 
-void TObjEneBm9Mericarol::run_demo_task() {  }
+void TObjEneBm9Mericarol::run_demo_task() {}
 
 void TObjEneBm9Mericarol::update_particle_effect(NJS_OBJECT *) {
     switch (mericarol_node_counter) {
@@ -1339,13 +1347,12 @@ void TObjEneBm9Mericarol::play_step_effect() {
         } else {
             play_persistent_sound(remap_sound_for_area(0x3B211), this, &position, 0, 0);
         }
-        if (is_passing_frame(5.0f) || is_passing_frame(15.0f) ||
-            is_passing_frame(25.0f)) {
+        if (is_passing_frame(5.0f) || is_passing_frame(15.0f) || is_passing_frame(25.0f)) {
             if (surface_mask != 0) {
                 TParticleCtrl *spray = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 73);
                 if (spray != NULL) {
-                    attach_particle_model(spray, TParticleCtrl::get_particle_model(2),
-                                          TParticleCtrl::get_instance(), 0, 1, 1.0f);
+                    attach_particle_model(spray, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0,
+                                          1, 1.0f);
                     spray->set_scale(5.0f, 1.0f);
                 }
                 TParticleCtrl *ripple = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 164);

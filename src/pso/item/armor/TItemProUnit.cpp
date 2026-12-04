@@ -15,12 +15,17 @@
 const char *item_pro_unit_class_name = "TItemProUnit";
 
 // This object's copy of the timer event constructor (on_equip calls it).
-TItemTimerEventPbCharge::TItemTimerEventPbCharge(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
+TItemTimerEventPbCharge::TItemTimerEventPbCharge(TItemHeapObject *parent, u16 client, s32 period)
+    : TItemTimerEvent(parent, client, period) {}
 
 // The out-of-line copies of PlayerAttackController's EVP scale accessors.
-f32 PlayerAttackController::get_evp() { return evp_scale; }
+f32 PlayerAttackController::get_evp() {
+    return evp_scale;
+}
 
-void PlayerAttackController::set_evp(f32 scale) { evp_scale = scale; }
+void PlayerAttackController::set_evp(f32 scale) {
+    evp_scale = scale;
+}
 
 TItemProUnit::~TItemProUnit() {}
 
@@ -119,6 +124,7 @@ void TItemProUnit::on_equip() {
 // every technique.
 #pragma push
 #pragma opt_common_subs off
+
 void TItemProUnit::apply_owner_bonuses() {
     u8 level;
     s16 i;
@@ -148,6 +154,7 @@ void TItemProUnit::apply_owner_bonuses() {
         }
     }
 }
+
 #pragma pop
 
 void TItemProUnit::update_equipped() {
@@ -158,7 +165,9 @@ void TItemProUnit::update_equipped() {
     }
 }
 
-void TItemProUnit::on_unequip() { set_attach_slot(9); }
+void TItemProUnit::on_unequip() {
+    set_attach_slot(9);
+}
 
 void TItemProUnit::remove_owner_bonuses() {
     s32 i;
@@ -167,8 +176,8 @@ void TItemProUnit::remove_owner_bonuses() {
     }
     i = 0;
     do {
-        owner->technique_state.set_learned_level((s16)i,
-                                                 (u8)(owner->technique_state.get_cast_technique_level((s16)i) - technique_added[i]));
+        owner->technique_state.set_learned_level(
+            (s16)i, (u8)(owner->technique_state.get_cast_technique_level((s16)i) - technique_added[i]));
         i += 1;
     } while (i != TECHNIQUE_COUNT);
     memset(technique_added, 0, sizeof(technique_added));

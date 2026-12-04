@@ -8,8 +8,7 @@
 
 struct TWindowKeyBoardBase;
 
-struct TWindowKeyBoardSoft : public TWindowBase
-{
+struct TWindowKeyBoardSoft : public TWindowBase {
     static const char *class_name;
     TWindowKeyBoardSoft(TWindowKeyBoardBase *control, s32 client);
     virtual ~TWindowKeyBoardSoft();
@@ -30,7 +29,7 @@ struct TWindowKeyBoardSoft : public TWindowBase
     s8 layout_page;
     s8 cursor_column;
     s8 cursor_row;
-    f32 page_slide;  // page-change slide, set to +-10 when layout_page steps, decays 15% a frame
+    f32 page_slide; // page-change slide, set to +-10 when layout_page steps, decays 15% a frame
     TWindowKeyBoardBase *m_control;
     f32 calc_key_coord(s32 count);
     void update_focus_flags();

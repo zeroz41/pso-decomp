@@ -9,6 +9,7 @@ public:
     virtual ~TLOC_End();
     virtual void run_task();
 };
+
 LAYOUT_ASSERT(TLOC_End_size, sizeof(TLOC_End) == 0x24);
 
 #endif

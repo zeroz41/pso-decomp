@@ -19,6 +19,7 @@
 // 36 rows of {name, s32, s32, enter / idle / update handler}. The handlers are pointers
 // to members, so CodeWarrior builds the table in __sinit from a per-handler template
 // (97 small objects).
+// clang-format off
 TBoss6Type2BattleAction boss6_type2_battle_actions[36] = {
     { "WAIT", 0, 1, &TBoss6Type2::act_wait, &TBoss6Type2::select_attack_state, &TBoss6Type2::tick_wait_timer },
     { "INFO_STAT", 4, 1, &TBoss6Type2::reset_state_timers, 0, &TBoss6Type2::update_info_stat },
@@ -57,14 +58,15 @@ TBoss6Type2BattleAction boss6_type2_battle_actions[36] = {
     { "WAITNEXT", -1, 0, 0, &TBoss6Type2::select_action, 0 },
     { "DEAD", -1, 0, 0, 0, 0 },
 };
+// clang-format on
 
-
-
-
-void TBoss6Type2::act_wait() { state_duration = 90; state_timer = 90; }
+void TBoss6Type2::act_wait() {
+    state_duration = 90;
+    state_timer = 90;
+}
 
 void TBoss6Type2::select_attack_state() {
-    if ((s32) state_timer == 0) {
+    if ((s32)state_timer == 0) {
         if (should_back_jump()) {
             send_action_packet(13);
             return;
@@ -116,7 +118,7 @@ void TBoss6Type2::init_timer_and_play_sound() {
 }
 
 void TBoss6Type2::pick_next_zako() {
-    if ((s32) state_timer == 0) {
+    if ((s32)state_timer == 0) {
         target_client = pick_target_client();
         if (target_client == NO_ENTITY_ID) {
             update_action_state();
@@ -132,9 +134,16 @@ void TBoss6Type2::tick_action_timer() {
     }
 }
 
-void TBoss6Type2::act_niramu() { state_duration = 45; state_timer = 45; }
+void TBoss6Type2::act_niramu() {
+    state_duration = 45;
+    state_timer = 45;
+}
 
-void TBoss6Type2::send_action_on_timer_end() { if (state_timer == 0) { send_state_action_packet(); } }
+void TBoss6Type2::send_action_on_timer_end() {
+    if (state_timer == 0) {
+        send_state_action_packet();
+    }
+}
 
 void TBoss6Type2::update_niramu() {
     if ((state_timer == state_duration - 30) && (target_client != NO_ENTITY_ID)) {
@@ -148,7 +157,6 @@ void TBoss6Type2::update_niramu() {
 }
 
 void TBoss6Type2::init_attack_params() {
-
     state_duration = 75;
     state_timer = 75;
     turn_done = 0;
@@ -164,7 +172,7 @@ void TBoss6Type2::init_attack_params() {
         break;
     }
     release_mags();
-    switch ((s32) action_state) {
+    switch ((s32)action_state) {
     case 5:
         spawn_particle_slot(13);
         break;
@@ -172,7 +180,7 @@ void TBoss6Type2::init_attack_params() {
 }
 
 void TBoss6Type2::update_zako_phase() {
-    if (((s32) turn_done == 0) && (turn_toward_target_position() == 0)) {
+    if (((s32)turn_done == 0) && (turn_toward_target_position() == 0)) {
         turn_done = 1;
     }
     update_zako();
@@ -196,7 +204,7 @@ void TBoss6Type2::reset_timers_and_spawn_particle() {
 }
 
 void TBoss6Type2::send_state_action() {
-    if ((s32) state_timer == 0) {
+    if ((s32)state_timer == 0) {
         switch (action_state) {
         case 6:
             last_walk_def = 0;
@@ -214,7 +222,7 @@ void TBoss6Type2::send_state_action() {
 }
 
 void TBoss6Type2::update_zako_spawn_timer() {
-    if (((s32) turn_done == 0) && (turn_toward_target_position() == 0)) {
+    if (((s32)turn_done == 0) && (turn_toward_target_position() == 0)) {
         turn_done = 1;
     }
     update_zako();
@@ -243,10 +251,14 @@ void TBoss6Type2::start_death_sequence() {
     destroy_part(13);
 }
 
-void TBoss6Type2::update_when_timer_zero() { if (state_timer == 0) { send_action_packet(next_motion); } }
+void TBoss6Type2::update_when_timer_zero() {
+    if (state_timer == 0) {
+        send_action_packet(next_motion);
+    }
+}
 
 void TBoss6Type2::update_timer() {
-    if ((s32) state_timer == (s32) (state_duration - 7)) {
+    if ((s32)state_timer == (s32)(state_duration - 7)) {
         play_sound_effect(0x4006A604, &position, 0, 0);
     }
     if (--state_timer < 0) {
@@ -259,12 +271,16 @@ void TBoss6Type2::init_timers_and_copy_pos() {
     state_timer = (state_duration = dur);
     VecCopy(&move_origin, &position);
     iai_count = 0;
-    if ((s32) berserk == 0) {
+    if ((s32)berserk == 0) {
         call_mags_to_shoulders();
     }
 }
 
-void TBoss6Type2::idle_bkjump() { if (state_timer == 45) { drop_random_rocks(0); } }
+void TBoss6Type2::idle_bkjump() {
+    if (state_timer == 45) {
+        drop_random_rocks(0);
+    }
+}
 
 void TBoss6Type2::update_death_sequence() {
     s32 d;
@@ -290,7 +306,7 @@ void TBoss6Type2::update_death_sequence() {
         TCameraCtrl::set_shake_preset(1);
     }
     if (--state_timer < 0) {
-        if ((s32) berserk != 0) {
+        if ((s32)berserk != 0) {
             set_action_state(28);
         } else {
             set_action_state(0);
@@ -302,20 +318,24 @@ void TBoss6Type2::init_attack_timers() {
     state_duration = 180;
     state_timer = 180;
     play_sound_effect(0x4006970E, &position, 0, 1);
-    if ((s32) berserk == 0) {
+    if ((s32)berserk == 0) {
         release_mags();
         return;
     }
     call_mags_to_shoulders();
 }
 
-void TBoss6Type2::update_state_34() { if (state_timer == 34) { drop_random_rocks(0); } }
+void TBoss6Type2::update_state_34() {
+    if (state_timer == 34) {
+        drop_random_rocks(0);
+    }
+}
 
 void TBoss6Type2::update_attack_sequence() {
-    if ((s32) state_timer == (s32) (state_duration - 60)) {
+    if ((s32)state_timer == (s32)(state_duration - 60)) {
         play_sound_effect(0x69C0F, &position, 0, 1);
     }
-    if ((s32) state_timer == (s32) (state_duration - 120)) {
+    if ((s32)state_timer == (s32)(state_duration - 120)) {
         create_dpbs();
     }
     switch (state_timer) {
@@ -338,12 +358,12 @@ void TBoss6Type2::update_attack_sequence() {
         destroy_part(12);
         break;
     }
-    if ((s32) state_timer == 54) {
+    if ((s32)state_timer == 54) {
         TCameraCtrl::set_shake_preset(1);
     }
     if (--state_timer < 0) {
         reset_attack_counter();
-        if ((s32) berserk != 0) {
+        if ((s32)berserk != 0) {
             set_action_state(27);
             return;
         }
@@ -359,7 +379,11 @@ void TBoss6Type2::init_timer() {
     iai_count++;
 }
 
-void TBoss6Type2::drop_rocks_before_timer_end() { if (state_timer == 4) { drop_random_rocks(0); } }
+void TBoss6Type2::drop_rocks_before_timer_end() {
+    if (state_timer == 4) {
+        drop_random_rocks(0);
+    }
+}
 
 void TBoss6Type2::update_iai() {
     s32 sound;
@@ -369,7 +393,7 @@ void TBoss6Type2::update_iai() {
     static s32 swing_sound_time = (s32)(10.0f / boss6_type2_iai_speed - 10.0f);
     if (state_timer == state_duration - swing_sound_time) {
         sound = 0x40069C05;
-        switch ((s32) action_state) {
+        switch ((s32)action_state) {
         case 17:
         case 20:
         case 23:
@@ -380,7 +404,7 @@ void TBoss6Type2::update_iai() {
     }
     static s32 hit_time = (s32)(10.0f / boss6_type2_iai_speed);
     if (state_timer == state_duration - hit_time) {
-        switch ((s32) action_state) {
+        switch ((s32)action_state) {
         case 17:
         case 20:
         case 23:
@@ -393,18 +417,18 @@ void TBoss6Type2::update_iai() {
         TCameraCtrl::set_shake_preset(1);
     }
     if (--state_timer < 0) {
-        switch ((s32) action_state) {
+        switch ((s32)action_state) {
         case 15:
         case 16:
         case 17:
-            if ((s32) berserk != 0) {
+            if ((s32)berserk != 0) {
                 set_action_state(27);
             } else {
                 set_action_state(0);
             }
             break;
         default:
-            n = (s32) action_state - 15;
+            n = (s32)action_state - 15;
             grp = n / 3;
             idx = n % 3;
             idx = ((random_factor & 1) + idx);
@@ -433,7 +457,7 @@ void TBoss6Type2::spawn_death_soul() {
 void TBoss6Type2::update_chg_to_bsk() {
     f32 ratio;
     TObjPlayer *player;
-    state_progress = (f32) (1.0f - ((f32) state_timer / (f32) state_duration));
+    state_progress = (f32)(1.0f - ((f32)state_timer / (f32)state_duration));
     ratio = state_progress;
     if (ratio < 0.0f) {
         state_progress = 0.0f;
@@ -517,6 +541,7 @@ void TBoss6Type2::start_flow_soul_effect() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss6Type2::update_charge_timer() {
     f32 progress;
     state_progress = (f32)state_timer / (f32)state_duration;
@@ -535,6 +560,7 @@ void TBoss6Type2::update_charge_timer() {
         set_action_state(0);
     }
 }
+
 #pragma pop
 
 void TBoss6Type2::init_speed_from_ratio() {
@@ -548,7 +574,7 @@ void TBoss6Type2::init_speed_from_ratio() {
 void TBoss6Type2::select_next_state() {
     u16 client;
 
-    if ((s32) state_timer == 0) {
+    if ((s32)state_timer == 0) {
         if (get_phase() == 13) {
             if (is_phase_complete()) {
                 send_action_packet(26);
@@ -606,7 +632,7 @@ void TBoss6Type2::act_b_walk() {
 
 void TBoss6Type2::idle_b_walk() {
     if (state_timer == 0) {
-        if ((s32) action_state == 29) {
+        if ((s32)action_state == 29) {
             send_action_packet(choose_random_motion());
             return;
         }
@@ -615,7 +641,7 @@ void TBoss6Type2::idle_b_walk() {
 }
 
 void TBoss6Type2::update_zako_timer() {
-    if (((s32) turn_done == 0) && (turn_toward_target_position() == 0)) {
+    if (((s32)turn_done == 0) && (turn_toward_target_position() == 0)) {
         turn_done = 1;
     }
     update_zako();
@@ -629,7 +655,7 @@ void TBoss6Type2::select_action() {
         send_action_packet(35);
         return;
     }
-    if ((s32) berserk != 0) {
+    if ((s32)berserk != 0) {
         send_action_packet(27);
         return;
     }

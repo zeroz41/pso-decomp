@@ -20,7 +20,7 @@
 
 const char *TTecSifta::class_name = "TTecSifta";
 
-void TTecSifta::render() {  }
+void TTecSifta::render() {}
 
 TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence(owner, pos, level) {
     TObjCollidable *t;
@@ -41,7 +41,8 @@ TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence
 #pragma push
 #pragma opt_common_subs off
 
-TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level) : TTecPlayerInfluence(owner, pos, level) {
+TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
+    : TTecPlayerInfluence(owner, pos, level) {
     TObjCollidable *t;
     m_name = class_name;
     use_targets = 1;
@@ -59,6 +60,7 @@ TTecSifta::TTecSifta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s
         play_sifta_cast_sound();
     }
 }
+
 #pragma pop
 
 void TTecSifta::run_task() {
@@ -92,9 +94,7 @@ void TTecSifta::run_task() {
     queue_destruction();
 }
 
-TTecSifta::~TTecSifta() {
-
-}
+TTecSifta::~TTecSifta() {}
 
 void TTecSifta::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
@@ -120,7 +120,7 @@ void TTecSifta::update_effect_params() {
     TechniqueParams *res;
     res = calc_technique_parameters(TECHNIQUE_SHIFTA, this->level, NO_ENTITY_ID);
     params.copy(res);
-    this->params.power = (f32) (this->params.power_per_level * this->level);
+    this->params.power = (f32)(this->params.power_per_level * this->level);
 }
 
 void TTecSifta::play_sifta_cast_sound() {
@@ -147,4 +147,6 @@ void TTecSifta::play_sifta_cast_sound() {
     }
 }
 
-void TTecSifta::spawn_sifta_range_effect() { spawn_support_tec_range_effect(); }
+void TTecSifta::spawn_sifta_range_effect() {
+    spawn_support_tec_range_effect();
+}

@@ -17,9 +17,10 @@ struct TObjEneDolmOlm : public TObjEneBeastBase {
     virtual void render();
     s32 render_model_if_visible();
     s32 check_path_ahead(s32 angle, f32 speed);
-    void apply_variant();          // clamps variant to 0/1, loads its model, resamples the attack trails and sets the mode odds (name inferred)
-    void update_retreat();         // mode 10 (name inferred)
-    void update_special_attack();  // mode 11 (name inferred)
+    // clamps variant to 0/1, loads its model, resamples the attack trails and sets the mode odds (name inferred)
+    void apply_variant();
+    void update_retreat();        // mode 10 (name inferred)
+    void update_special_attack(); // mode 11 (name inferred)
     void spawn_ground_effects(Vec *pos);
     virtual void run_attack_action();
     virtual void run_idle_action();
@@ -68,7 +69,7 @@ struct DolmOlmBehaviorParams {
 s32 max_difficulty_level_stub(void);
 
 extern BmlResource *dolm_olm_resource_bundle;
-extern SampledMotionPoints *dolm_olm_left_attack_samples; // the left attack's (action 3) trail samples
+extern SampledMotionPoints *dolm_olm_left_attack_samples;  // the left attack's (action 3) trail samples
 extern SampledMotionPoints *dolm_olm_right_attack_samples; // the right attack's (action 4) trail samples
 extern player_stats **dolm_olm_combat_stat_id_pair;
 extern AttackParams **dolm_olm_shared_handler_ids;

@@ -20,7 +20,7 @@ struct TAdPlyPltAnimCtrlGC : public TObject {
     u32 frame;
     PlyPltAnimVec2 plate_position;
     static void render(void *self);
-    void init(void* a1);
+    void init(void *a1);
     virtual void run_task();
     static TAdPlyPltAnimCtrlGC *get_instance(TObject *parent);
     s32 is_plate_animation_running();

@@ -22,7 +22,7 @@ TDubchikShot::TDubchikShot(Vec *start, s32 angle, TObjBase *source, s32 power) :
     VecCopy(&prev_pos, start);
     distance = 0.0f;
     push_matrix_from(&identity_matrix);
-    Vec step = {0.0f, 0.0f, 7.0f};
+    Vec step = { 0.0f, 0.0f, 7.0f };
     rotate_matrix_y(0, angle);
     rotate_vector_by_matrix(0, &step, &velocity);
     pop_matrix();
@@ -69,7 +69,7 @@ void TDubchikShot::run_task() {
 
 void TDubchikShot::try_hit_target(TObjPlayer *player) {
     if (player != NULL && !(player->actorFlags & 0xA00) && !(xz_distance_squared(&pos, &player->body_center) > 49.0f)) {
-        DirectAttackPayload hit = {0, 0.0f};
+        DirectAttackPayload hit = { 0, 0.0f };
         hit.power = power;
         player->receive_direct_attack(source, hit, 0, -1, -1);
         spawn_particle_effect(&player->body_center, 251);

@@ -15,6 +15,7 @@ public:
     virtual void run_task();
     virtual void render();
 };
+
 LAYOUT_ASSERT(TBoss7JointBreakUp_size, sizeof(TBoss7JointBreakUp) == 0x2C);
 
 #endif

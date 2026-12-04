@@ -75,13 +75,14 @@ void gx_write_u32(s32 value) {
     GXWGFifo.s32 = value;
 }
 
-void draw_2d_stub(void) {  }
+void draw_2d_stub(void) {}
 
-void set_texture_scroll(f32, f32) {  }
-void start_duel_stub_b(void) {  }
+void set_texture_scroll(f32, f32) {}
+
+void start_duel_stub_b(void) {}
 
 // Empty hooks after the byte-swap helpers; callers in the battle, Dark Falz and Sorcerer code.
-void start_duel_stub_a(s32) {  }
+void start_duel_stub_a(s32) {}
 
 void bswap_32(u32 *val) {
     u32 v = *val;
@@ -90,7 +91,7 @@ void bswap_32(u32 *val) {
 
 void bswap_16(u16 *val) {
     u32 v = *val;
-    *val = (u16) (((v >> 8) & 0xFF) | ((v << 8) & 0xFF00));
+    *val = (u16)(((v >> 8) & 0xFF) | ((v << 8) & 0xFF00));
 }
 
 s32 open_afs_file_wait_render(s32 id, const char *name, void *buf, s32 size) {
@@ -402,19 +403,23 @@ void ColorLineList::draw_strip_swap_color(s32 count, s32 flags, f32 scale) {
     }
     draw_polygon_2d((NJS_POINT2COL *)this, count, flags, scale);
     {
-    u32 *q = colors;
-    u32 y;
-    for (i = 0; i < count; i++) {
-        y = *q;
-        *q = (y >> 8) | (y << 24);
-        q++;
-    }
+        u32 *q = colors;
+        u32 y;
+        for (i = 0; i < count; i++) {
+            y = *q;
+            *q = (y >> 8) | (y << 24);
+            q++;
+        }
     }
 }
 
-void set_line_width(int a0) { current_line_width = a0; }
+void set_line_width(int a0) {
+    current_line_width = a0;
+}
 
-void reset_line_width(void) { current_line_width = 12; }
+void reset_line_width(void) {
+    current_line_width = 12;
+}
 
 void draw_line_list(NJS_POINT3COL *l, s32 count, u32 flags) {
     Vec *p;
@@ -473,9 +478,12 @@ void draw_color_lines(ColorLineList *l, s32 count, s32 flags, f32 scale) {
     draw_2d_stub();
 }
 
-void draw_window_vertices(WindowVertex *vertices, s32 count, u32 surface_id, s32 blended) { select_texture_by_surface_id(surface_id); draw_screen_textured_strip((ScreenTexturedVertex *)vertices, count, blended); }
+void draw_window_vertices(WindowVertex *vertices, s32 count, u32 surface_id, s32 blended) {
+    select_texture_by_surface_id(surface_id);
+    draw_screen_textured_strip((ScreenTexturedVertex *)vertices, count, blended);
+}
 
-void camera_renderer_setup_nop(NJS_CAMERA *camera, s32 angle) {  }
+void camera_renderer_setup_nop(NJS_CAMERA *camera, s32 angle) {}
 
 void set_screen_center(f32 x, f32 y) {
     viewport_scissor_origin_x = x;

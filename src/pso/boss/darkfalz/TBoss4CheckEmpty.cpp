@@ -19,6 +19,7 @@ TBoss4CheckEmpty::TBoss4CheckEmpty(TObject *parent) : TObject(parent) {
     m_name = TBoss4CheckEmpty::name;
     m_wait_frames = 0;
 }
+
 TBoss4CheckEmpty::~TBoss4CheckEmpty() {}
 
 void TBoss4CheckEmpty::run_task() {
@@ -26,8 +27,8 @@ void TBoss4CheckEmpty::run_task() {
         queue_destruction();
         return;
     }
-    this->m_wait_frames = (s32) (this->m_wait_frames + 1);
-    if ((s32) this->m_wait_frames > 90) {
+    this->m_wait_frames = (s32)(this->m_wait_frames + 1);
+    if ((s32)this->m_wait_frames > 90) {
         if (TBoss4Thanks::is_door_open_and_ready()) {
             TBoss4Thanks::create();
             play_area_music((char *)("T1.adx"));
@@ -37,4 +38,5 @@ void TBoss4CheckEmpty::run_task() {
         queue_destruction();
     }
 }
-void TBoss4CheckEmpty::render() {  }
+
+void TBoss4CheckEmpty::render() {}

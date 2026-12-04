@@ -59,7 +59,8 @@ void update_players_in_range(WarpPartyCheck *check) {
         do {
             player = get_player_by_client_id(i);
             if (player != NULL) {
-                if ((get_current_floor() == player->get_floor()) && (xz_distance_squared(&player->position, &check->center) <= check->radius_sq)) {
+                if ((get_current_floor() == player->get_floor()) &&
+                    (xz_distance_squared(&player->position, &check->center) <= check->radius_sq)) {
                     check->win->advance_matching_entries(1, i);
                     check->in_range_mask |= 1 << i;
                     check->any_in_range = 1;
@@ -79,12 +80,9 @@ void update_players_in_range(WarpPartyCheck *check) {
     }
 }
 
-
-
-
 s32 logo_clear_flag = 1;
 const char *TAdVIConfigGC::class_name = "TAdVIConfigGC";
-__declspec(section ".data") NJS_POINT2 player_names_window_pos = {229.0f, 104.0f};
+__declspec(section ".data") NJS_POINT2 player_names_window_pos = { 229.0f, 104.0f };
 
 void WarpPartyCheck::open_player_names_window() {
     s32 i;
@@ -93,7 +91,8 @@ void WarpPartyCheck::open_player_names_window() {
         win->close();
         win = 0;
     }
-    win = create_check_box_window_on_layer(get_window_layout_position(90), &player_names_window_pos, (s32)local_client_id);
+    win = create_check_box_window_on_layer(get_window_layout_position(90), &player_names_window_pos,
+                                           (s32)local_client_id);
     if (win != 0) {
         win->disable_input();
         win->set_close_flag();
@@ -111,7 +110,9 @@ void WarpPartyCheck::open_player_names_window() {
     }
 }
 
-s32 WarpPartyCheck::get_all_in_range() { return all_in_range; }
+s32 WarpPartyCheck::get_all_in_range() {
+    return all_in_range;
+}
 
 void WarpPartyCheck::update_visibility() {
     s32 count;
@@ -157,7 +158,6 @@ void TAdVIConfigGC::render() {
     render_dialog();
 }
 
-
 void TAdVIConfigGC::mark_answered() {
     this->answered = 1;
     logo_clear_flag = 0;
@@ -172,8 +172,13 @@ void TAdVIConfigGC::enable_progressive_mode() {
     VIWaitForRetrace();
 }
 
-void TAdVIConfigGC::disable_progressive_mode() { OSSetProgressiveMode(0); }
-const char *TAdVIConfigGC::get_message_text() { return get_localized_text_entry(29, 0); }
+void TAdVIConfigGC::disable_progressive_mode() {
+    OSSetProgressiveMode(0);
+}
+
+const char *TAdVIConfigGC::get_message_text() {
+    return get_localized_text_entry(29, 0);
+}
 
 void TAdVIConfigGC::on_cancel() {
     disable_progressive_mode();
@@ -191,11 +196,7 @@ void TAdVIConfigGC::run_task() {
     run_dialog();
 }
 
-
-TAdVIConfigGC::~TAdVIConfigGC() {
-
-}
-
+TAdVIConfigGC::~TAdVIConfigGC() {}
 
 TAdVIConfigGC::TAdVIConfigGC(TObject *parent) : TAdYesNoBaseGC(parent) {
     m_name = TAdVIConfigGC::class_name;
@@ -203,14 +204,14 @@ TAdVIConfigGC::TAdVIConfigGC(TObject *parent) : TAdYesNoBaseGC(parent) {
     answered = 0;
 }
 
-
 // Sits between the TAdVIConfigGC constructor and the TAdYesNoBaseGC::on_yes_chosen/9 copies that end this unit.
 s32 TLogo::check_progressive_ready() {
     if (VIGetDTVStatus() == 0U) {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }
-    if ((OSGetProgressiveMode() != 1U) && !test_previous_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) {
+    if ((OSGetProgressiveMode() != 1U) &&
+        !test_previous_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }

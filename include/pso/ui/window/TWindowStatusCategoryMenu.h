@@ -21,6 +21,7 @@ public:
     TWindowMenu *category_menu;
     TWindowSubStatusDisp *status_disp;
 };
+
 LAYOUT_ASSERT(TWindowStatusCategoryMenu_size, sizeof(TWindowStatusCategoryMenu) == 0x2C);
 
 #endif

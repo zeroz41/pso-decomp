@@ -11,5 +11,4 @@ struct WeaponSpecialStrike {
     f32 len;
 };
 
-
 #endif

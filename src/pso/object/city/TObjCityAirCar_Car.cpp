@@ -37,7 +37,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-
 extern "C" {
 BmlResource *city_air_car_model_resource;
 NJS_TEXLIST *city_air_car_model_handle;
@@ -62,52 +61,49 @@ NJS_MOTION *get_city_common_motion(s32 i) {
 }
 
 void measure_traffic_path_lengths(void) {
-  Vec prev;
-  Vec cur;
-  Vec a;
-  Vec b;
-  f32 q[4];
-  Vec a2;
-  Vec b2;
-  f32 q2[4];
-  NJS_MOTION *m;
-  s32 i;
-  s32 j;
-  for (i = 0; i < ARRAY_COUNT(city_traffic_path_motion_index_table); i++)
-  {
-    m = get_city_common_motion(city_traffic_path_motion_index_table[i]);
-    f32 frame;
-    f32 end = (m->nbFrame - 1);
-    frame = 0.0f;
-    f32 total = frame;
-    bind_motion_context(m, frame);
-    sample_motion_node_transform(get_city_common_model(city_aircar_model_indices[i]), &prev.x, (s32 *)&a, &b.x, q);
-    for (frame += 0.5f; frame < end; frame += 0.5f)
-    {
-      bind_motion_context(m, frame);
-      sample_motion_node_transform(get_city_common_model(city_aircar_model_indices[i]), &cur.x, (s32 *)&a2, &b2.x, q2);
-      subtract_vector(&prev, &cur);
-      total += normalize_vector_safe(&prev);
-      VecCopy(&prev, &cur);
+    Vec prev;
+    Vec cur;
+    Vec a;
+    Vec b;
+    f32 q[4];
+    Vec a2;
+    Vec b2;
+    f32 q2[4];
+    NJS_MOTION *m;
+    s32 i;
+    s32 j;
+    for (i = 0; i < ARRAY_COUNT(city_traffic_path_motion_index_table); i++) {
+        m = get_city_common_motion(city_traffic_path_motion_index_table[i]);
+        f32 frame;
+        f32 end = (m->nbFrame - 1);
+        frame = 0.0f;
+        f32 total = frame;
+        bind_motion_context(m, frame);
+        sample_motion_node_transform(get_city_common_model(city_aircar_model_indices[i]), &prev.x, (s32 *)&a, &b.x, q);
+        for (frame += 0.5f; frame < end; frame += 0.5f) {
+            bind_motion_context(m, frame);
+            sample_motion_node_transform(get_city_common_model(city_aircar_model_indices[i]), &cur.x, (s32 *)&a2, &b2.x,
+                                         q2);
+            subtract_vector(&prev, &cur);
+            total += normalize_vector_safe(&prev);
+            VecCopy(&prev, &cur);
+        }
+        air_car_lane_spacing_table[i] = total;
+        air_car_lane_speed_scale_table[i] = end / total;
     }
-    air_car_lane_spacing_table[i] = total;
-    air_car_lane_speed_scale_table[i] = end / total;
-  }
-  city_air_car_model_resource = 0;
-  city_air_car_model_handle = 0;
-  for (i = 0; i < 5; i++)
-  {
-    air_car_buffer_pair_table[i] = 0;
-  }
-  city_air_car_model_resource = get_city_season_resource(2);
-  if (city_air_car_model_resource != 0)
-  {
-    city_air_car_model_handle = get_city_season_texlist(2);
-    for (j = 0; j < ARRAY_COUNT(city_traffic_car_chunk_index_table); j++)
-    {
-      air_car_buffer_pair_table[j] = new StripBufferPair(city_air_car_model_resource->models[city_traffic_car_chunk_index_table[j]].model, 1);
+    city_air_car_model_resource = 0;
+    city_air_car_model_handle = 0;
+    for (i = 0; i < 5; i++) {
+        air_car_buffer_pair_table[i] = 0;
     }
-  }
+    city_air_car_model_resource = get_city_season_resource(2);
+    if (city_air_car_model_resource != 0) {
+        city_air_car_model_handle = get_city_season_texlist(2);
+        for (j = 0; j < ARRAY_COUNT(city_traffic_car_chunk_index_table); j++) {
+            air_car_buffer_pair_table[j] = new StripBufferPair(
+                city_air_car_model_resource->models[city_traffic_car_chunk_index_table[j]].model, 1);
+        }
+    }
 }
 
 void free_buffer_pair_table(void) {
@@ -160,11 +156,10 @@ TObjCityAirCar_Ctrl::TObjCityAirCar_Ctrl(TObject *parent) : TObject(parent) {
         }
     }
 }
+
 #pragma pop
 
-TObjCityAirCar_Ctrl::~TObjCityAirCar_Ctrl() {
-
-}
+TObjCityAirCar_Ctrl::~TObjCityAirCar_Ctrl() {}
 
 void TObjCityAirCar_Ctrl::run_task() {
     s32 i;
@@ -221,7 +216,7 @@ void TObjCityAirCar_Ctrl::run_task() {
     }
 }
 
-void TObjCityAirCar_Ctrl::render() {  }
+void TObjCityAirCar_Ctrl::render() {}
 
 TObjCityAirCar_Car::TObjCityAirCar_Car(TObject *parent, s32 lane, s32 model_type, f32 path_speed) : TObjBase(parent) {
     m_name = TObjCityAirCar_Car::class_name;
@@ -242,9 +237,13 @@ TObjCityAirCar_Car::~TObjCityAirCar_Car() {
     }
 }
 
-f32 TObjCityAirCar_Car::get_path_frame() { return path_frame; }
-f32 TObjCityAirCar_Car::get_path_speed() { return path_speed; }
+f32 TObjCityAirCar_Car::get_path_frame() {
+    return path_frame;
+}
 
+f32 TObjCityAirCar_Car::get_path_speed() {
+    return path_speed;
+}
 
 s32 TObjCityAirCar_Car::update_path_motion() {
     Vec a;
@@ -371,7 +370,8 @@ void TObjCityAirCar_Car::render() {
             }
             set_texture_list(city_air_car_model_handle);
             air_car_buffer_pair_table[model_type]->scroll_uvs(uv_scroll, 0);
-            draw_chunk_object(city_air_car_model_resource->models[city_traffic_car_chunk_index_table[model_type]].model);
+            draw_chunk_object(
+                city_air_car_model_resource->models[city_traffic_car_chunk_index_table[model_type]].model);
             city_air_car_model_handle->textures[2].global_index = texture_index;
         }
         pop_matrix();

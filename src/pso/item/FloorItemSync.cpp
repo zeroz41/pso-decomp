@@ -63,7 +63,8 @@ void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header);
 void evict_lowest_key_floor_item(s32 n);
 
 LAYOUT_ASSERT(SyncItemHeaderPlayerIds, offsetof(G_SyncItemState_6x6D_Decompressed, next_item_id_per_player) == 0x20);
-LAYOUT_ASSERT(SyncItemHeaderFloorCounts, offsetof(G_SyncItemState_6x6D_Decompressed, floor_item_count_per_floor) == 0x50);
+LAYOUT_ASSERT(SyncItemHeaderFloorCounts,
+              offsetof(G_SyncItemState_6x6D_Decompressed, floor_item_count_per_floor) == 0x50);
 
 void bswap_sync_item_state_header(G_SyncItemState_6x6D_Decompressed *header) {
     for (s32 i = 0; i < ARRAY_COUNT(header->next_drop_number_per_floor); ++i) {
@@ -111,7 +112,10 @@ void G_DestroyFloorItem_6x63::bswap() {
     bswap_32(&item_id);
     bswap_32(&floor);
 }
-int TLobby::get_lobby_flag() {  return entity_table_count; }
+
+int TLobby::get_lobby_flag() {
+    return entity_table_count;
+}
 
 void alloc_objects() {
     floor_item_entry_pool = new FloorItem[3456];
@@ -162,7 +166,9 @@ void reset_floor_items() {
     clear_object_count();
 }
 
-void clear_object_count() { floor_item_free_id_count = 0; }
+void clear_object_count() {
+    floor_item_free_id_count = 0;
+}
 
 s32 insert_item_condition(FloorItem *item) {
     s32 *counts;
@@ -305,20 +311,19 @@ void respawn_missing_floor_items(s32 floor) {
 }
 
 s32 is_entry_valid(s32 floor) {
-    if (((s32) floor_item_counts_by_floor[floor] < 192) && (floor < FLOOR_COUNT)) {
+    if (((s32)floor_item_counts_by_floor[floor] < 192) && (floor < FLOOR_COUNT)) {
         return 1;
     }
     return 0;
 }
 
 s32 push_free_entity_id(u16 id) {
-  if ((floor_item_free_id_count < 32) && (id != NO_ENTITY_ID))
-  {
-    floor_item_free_id_stack[floor_item_free_id_count] = id;
-    floor_item_free_id_count += 1;
-    return 1;
-  }
-  return 0;
+    if ((floor_item_free_id_count < 32) && (id != NO_ENTITY_ID)) {
+        floor_item_free_id_stack[floor_item_free_id_count] = id;
+        floor_item_free_id_count += 1;
+        return 1;
+    }
+    return 0;
 }
 
 u16 pop_free_entity_id() {
@@ -369,6 +374,7 @@ s32 G_SyncItemState_6x6D_Decompressed::write() {
     bswap_sync_item_state_header(dst);
     return i;
 }
+
 #pragma pop
 
 void G_SyncItemState_6x6D_Decompressed::apply() {
@@ -407,7 +413,7 @@ void G_SyncItemState_6x6D_Decompressed::apply() {
 }
 
 s32 is_stat_over_limit(s32 floor) {
-    if ((floor >= 0) && (floor < FLOOR_COUNT) && ((s32) floor_item_counts_by_floor[floor] < 50)) {
+    if ((floor >= 0) && (floor < FLOOR_COUNT) && ((s32)floor_item_counts_by_floor[floor] < 50)) {
         return 0;
     }
     return 1;

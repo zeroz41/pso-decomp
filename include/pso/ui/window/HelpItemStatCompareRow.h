@@ -12,7 +12,7 @@
 class HelpItemStatCompareRow : public TWindowLayoutEntry {
 public:
     f32 pos[2];
-    s32 color;  // -1, or the colour of the last change while highlight_timer runs
+    s32 color; // -1, or the colour of the last change while highlight_timer runs
     s32 highlight_timer;
     char *label;
     s32 value;

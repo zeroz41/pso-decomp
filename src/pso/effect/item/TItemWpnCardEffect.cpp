@@ -33,7 +33,6 @@
 
 const char *TItemWpnCardEffect::class_name = "TItemWpnCardEffect";
 
-
 void create_network_object(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
     if (hit != NULL && hit->target != NULL) {
         new TItemWpnCardEffect(tl_05, hit, velocity, 0, item_id);
@@ -64,7 +63,8 @@ void start_guardianna_wall_card(s32 item_id, const Vec *position, Vec *velocity)
     new TItemWpnCardEffect(tl_05, position, velocity, 0xFFFFFF00, item_id);
 }
 
-TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, ActorBodyHit *hit, Vec *direction, s32 tint, s32 item_id) : TObject(parent) {
+TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, ActorBodyHit *hit, Vec *direction, s32 tint, s32 item_id)
+    : TObject(parent) {
     target_id = hit->target->get_entity_id();
     this->item_id = item_id;
     copy_actor_body_hit(&hit_target, hit);
@@ -75,7 +75,8 @@ TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, ActorBodyHit *hit, Vec *
     init();
 }
 
-TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, const Vec *position, Vec *direction, s32 tint, s32 item_id) : TObject(parent) {
+TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, const Vec *position, Vec *direction, s32 tint, s32 item_id)
+    : TObject(parent) {
     hit_target.target = NULL;
     hit_target.body = 0;
     target_id = NO_ENTITY_ID;
@@ -86,7 +87,6 @@ TItemWpnCardEffect::TItemWpnCardEffect(TObject *parent, const Vec *position, Vec
     this->tint = tint;
     init();
 }
-
 
 void TItemWpnCardEffect::init() {
     f32 radius;
@@ -114,7 +114,6 @@ void TItemWpnCardEffect::init() {
 TItemWpnCardEffect::~TItemWpnCardEffect() {
     destroy_effect_objects();
 }
-
 
 void TItemWpnCardEffect::run_task() {
     s32 i;
@@ -145,6 +144,7 @@ void TItemWpnCardEffect::run_task() {
     update_fade();
     age++;
 }
+
 void TItemWpnCardEffect::start_card_effect_flash() {
     particles[0] = spawn_particle_effect_with_rotation(&position, &rotation, 441, 0x104);
     if (particles[0] != NULL) {
@@ -155,13 +155,16 @@ void TItemWpnCardEffect::start_card_effect_flash() {
     }
     spawn_particle_effect(&position, 48);
 }
+
 void TItemWpnCardEffect::start_card_effect_trail() {
     particles[2] = create_particle_emitter(&position, 438);
     if (particles[2] != NULL) {
         ((TParticleCtrl *)(particles[2]))->set_tint_color(0xFFFFFF88);
     }
 }
-void TItemWpnCardEffect::update_fade() {  }
+
+void TItemWpnCardEffect::update_fade() {}
+
 void TItemWpnCardEffect::destroy_effect_objects() {
     s32 i;
     for (i = 0; i != ARRAY_COUNT(particles); i++) {
@@ -171,6 +174,7 @@ void TItemWpnCardEffect::destroy_effect_objects() {
         }
     }
 }
+
 void TItemWpnCardEffect::anchor_card_effect() {
     CollisionBody *body;
     if (target_id != NO_ENTITY_ID) {
@@ -182,22 +186,29 @@ void TItemWpnCardEffect::anchor_card_effect() {
         }
     }
 }
+
 void create_and_init_effect(s32 item_id, ActorBodyHit *hit, Vec *velocity) {
     if (hit != NULL && hit->target != NULL) {
         new TItemWpnCardModelEffect(tl_05, hit, velocity, 0, item_id);
     }
 }
+
 void alloc_and_init(s32 item_id, const Vec *position, Vec *velocity) {
     new TItemWpnCardModelEffect(tl_05, position, velocity, 0, item_id);
 }
-TItemWpnCardModelEffect::TItemWpnCardModelEffect(TObject *parent, ActorBodyHit *hit, Vec *direction, s32 tint, s32 item_id)
+
+TItemWpnCardModelEffect::TItemWpnCardModelEffect(TObject *parent, ActorBodyHit *hit, Vec *direction, s32 tint,
+                                                 s32 item_id)
     : TItemWpnCardEffect(parent, hit, direction, tint, item_id) {
     init_offset_vectors();
 }
-TItemWpnCardModelEffect::TItemWpnCardModelEffect(TObject *parent, const Vec *position, Vec *direction, s32 tint, s32 item_id)
+
+TItemWpnCardModelEffect::TItemWpnCardModelEffect(TObject *parent, const Vec *position, Vec *direction, s32 tint,
+                                                 s32 item_id)
     : TItemWpnCardEffect(parent, position, direction, tint, item_id) {
     init_offset_vectors();
 }
+
 void TItemWpnCardModelEffect::init_offset_vectors() {
     card_flags = 0;
     scale.x = 4.0f;
@@ -208,10 +219,18 @@ void TItemWpnCardModelEffect::init_offset_vectors() {
     color.g = 0.0f;
     color.b = 0.0f;
 }
-void TItemWpnCardModelEffect::start_card_effect_flash() { card_flags |= 1; }
-void TItemWpnCardModelEffect::start_card_effect_trail() { card_flags &= ~1; }
+
+void TItemWpnCardModelEffect::start_card_effect_flash() {
+    card_flags |= 1;
+}
+
+void TItemWpnCardModelEffect::start_card_effect_trail() {
+    card_flags &= ~1;
+}
+
 #pragma push
 #pragma opt_common_subs off
+
 void TItemWpnCardModelEffect::update_fade() {
     if (card_flags & 1) {
         color.a += 0.25f;
@@ -225,7 +244,9 @@ void TItemWpnCardModelEffect::update_fade() {
         }
     }
 }
+
 #pragma pop
+
 void TItemWpnCardModelEffect::render() {
     TItem *equipped_item;
     NJS_OBJECT *model;
@@ -263,10 +284,10 @@ TItem *create_guardianna(u8 *item) {
     return NULL;
 }
 
-
 TItemWeaponGuardianna::TItemWeaponGuardianna(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     set_weapon_flags(2);
 }
+
 void TItemWeaponGuardianna::emit_marker_effects() {
     Vec origin;
 
@@ -282,6 +303,7 @@ void TItemWeaponGuardianna::emit_marker_effects() {
         TItemEffCane::spawn(tl_05, this, 4);
     }
 }
+
 void TItemWeaponGuardianna::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
     desc->particle = 374;
     desc->hit_effect = start_guardianna_hit_card;

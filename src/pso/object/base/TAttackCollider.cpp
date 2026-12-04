@@ -13,11 +13,10 @@
 #include "pso/boss/dragon/TBoss1Dragon.h"
 
 CollisionBody construct_collision_body_parts = {
-    {0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x9D03, {0.0f, 0.0f, 0.0f}, 0.0f
+    { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f
 };
 
-TAttackCollider::TAttackCollider(TObject *parent, TObjBase *owner)
-    : TObjCollidable(parent) {
+TAttackCollider::TAttackCollider(TObject *parent, TObjBase *owner) : TObjCollidable(parent) {
     init_collision_body_parts(this, &construct_collision_body_parts, 1);
     if (owner != NULL) {
         set_owner(owner);
@@ -26,8 +25,7 @@ TAttackCollider::TAttackCollider(TObject *parent, TObjBase *owner)
     }
 }
 
-TAttackCollider::TAttackCollider(TObject *parent, TObjBase *owner,
-                           const CollisionBody *parts, s32 count)
+TAttackCollider::TAttackCollider(TObject *parent, TObjBase *owner, const CollisionBody *parts, s32 count)
     : TObjCollidable(parent) {
     init_collision_body_parts(this, parts, count);
     this->owner = owner;
@@ -47,7 +45,9 @@ void TAttackCollider::set_owner(TObjBase *actor) {
     room = owner->room;
 }
 
-void TAttackCollider::set_position_from(const Vec *pos) { VecCopy(&this->position, pos); }
+void TAttackCollider::set_position_from(const Vec *pos) {
+    VecCopy(&this->position, pos);
+}
 
 extern "C" {
 
@@ -104,7 +104,8 @@ void TAttackCollider::call_vt16_with_default(const AreaAttackContact *contact, A
     area_attack_deliver_physical(contact, history, 100.0f);
 }
 
-s32 TAttackCollider::area_attack_deliver_physical(const AreaAttackContact *contact, AreaAttackHistory *history, f32 range) {
+s32 TAttackCollider::area_attack_deliver_physical(const AreaAttackContact *contact, AreaAttackHistory *history,
+                                                  f32 range) {
     s32 hit = 0;
     s32 mask = 0;
     TObjChara *t;
@@ -184,5 +185,4 @@ void TAttackCollider::apply_hit_if_active(TObjChara *target, const f32 *recoil) 
         this->area_attack_apply_recoil(target, *recoil);
     }
 }
-
 }

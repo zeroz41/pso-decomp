@@ -24,8 +24,8 @@ struct TODoorAncient05 : public TODoorBase {
     static void load_resources();
 
     static BmlResource *bml_resource;
-    static NJS_TEXLIST **texture_lists;  // [0] the bml's own (locked), [1] green (unlocked)
-    static NJS_OBJECT *model_nodes;  // three nodes copied out of the bml model
+    static NJS_TEXLIST **texture_lists; // [0] the bml's own (locked), [1] green (unlocked)
+    static NJS_OBJECT *model_nodes;     // three nodes copied out of the bml model
 };
 
 LAYOUT_ASSERT(TODoorAncient05_size, sizeof(TODoorAncient05) == 0xD4);

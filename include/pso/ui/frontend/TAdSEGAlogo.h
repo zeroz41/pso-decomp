@@ -12,6 +12,7 @@ public:
     virtual void render();
     virtual ~TAdSEGAlogo();
     virtual void run_task();
+
 public:
     static void destroy_and_mark_done(TObject *fade);
     static void request_destroy(TObject *fade);

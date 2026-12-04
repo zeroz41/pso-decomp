@@ -12,6 +12,7 @@ public:
     void submit_scene_ambient_color();
     void init_stub();
 };
+
 LAYOUT_ASSERT(TSceneAmbientLight_size, sizeof(TSceneAmbientLight) == 0x1C);
 
 #endif

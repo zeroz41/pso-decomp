@@ -9,6 +9,4 @@ TObjContainerIdoBase::TObjContainerIdoBase(TObject *parent) : TObjCollidable(par
     view_radius = 10.0f;
 }
 
-TObjContainerIdoBase::~TObjContainerIdoBase() {
-
-}
+TObjContainerIdoBase::~TObjContainerIdoBase() {}

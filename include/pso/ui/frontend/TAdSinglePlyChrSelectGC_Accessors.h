@@ -42,7 +42,8 @@ struct Pso3CharacterSaveRecord {
 };
 
 LAYOUT_ASSERT(Pso3CharacterSaveRecord_chat_shortcuts, offsetof(Pso3CharacterSaveRecord, chat_shortcuts) == 0x960);
-LAYOUT_ASSERT(Pso3CharacterSaveRecord_split_screen_battle, offsetof(Pso3CharacterSaveRecord, split_screen_battle) == 0x1374);
+LAYOUT_ASSERT(Pso3CharacterSaveRecord_split_screen_battle,
+              offsetof(Pso3CharacterSaveRecord, split_screen_battle) == 0x1374);
 LAYOUT_ASSERT(Pso3CharacterSaveRecord_size, sizeof(Pso3CharacterSaveRecord) == 0x358C);
 
 struct Pso3CharacterFileSlot {
@@ -55,9 +56,15 @@ struct Pso3CharacterFileSlot {
     s32 pad_39B0;
 };
 
-struct CardWordBlock { u32 a; u32 b[32]; };
+struct CardWordBlock {
+    u32 a;
+    u32 b[32];
+};
 
-struct CardWordPair { u32 a; u32 b; };
+struct CardWordPair {
+    u32 a;
+    u32 b;
+};
 
 // load_and_verify_character_save hands both strings to the serial-number and access-key entry.
 struct CardTailPairs {
@@ -88,27 +95,49 @@ LAYOUT_ASSERT(Pso3CharacterFile_size, sizeof(Pso3CharacterFile) == 0x194B0);
 
 Pso3CharacterFileSlot *copy_character_file_slot(Pso3CharacterFileSlot *to, Pso3CharacterFileSlot *from);
 
-struct BattleRecordBlock { u32 w[7]; };
+struct BattleRecordBlock {
+    u32 w[7];
+};
 
-struct CardAccountBlock { u32 w[7]; };
+struct CardAccountBlock {
+    u32 w[7];
+};
 
-struct CardUserNameBlock { u32 w[4]; };
+struct CardUserNameBlock {
+    u32 w[4];
+};
 
-struct CardPaddingBlock { u32 w[256]; };
+struct CardPaddingBlock {
+    u32 w[256];
+};
 
-struct GuildCardBlock { u32 w[36]; };
+struct GuildCardBlock {
+    u32 w[36];
+};
 
-struct SymbolChatBlock { u32 w[264]; };
+struct SymbolChatBlock {
+    u32 w[264];
+};
 
-struct MailTextBlock { u32 w[43]; };
+struct MailTextBlock {
+    u32 w[43];
+};
 
-struct ChallengeBlock { u32 w[64]; };
+struct ChallengeBlock {
+    u32 w[64];
+};
 
-struct ListSettingsBlock { u32 w[10]; };
+struct ListSettingsBlock {
+    u32 w[10];
+};
 
-struct Pso3SettingsBlock { u32 w[48]; };
+struct Pso3SettingsBlock {
+    u32 w[48];
+};
 
-struct Pso3TailBlock { u32 w[2175]; };
+struct Pso3TailBlock {
+    u32 w[2175];
+};
 
 struct Pso3SaveRecordView {
     s32 flags, creation_seconds, magic, play_time, card_window_flags, save_count;

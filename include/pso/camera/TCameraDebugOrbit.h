@@ -13,6 +13,7 @@ public:
     virtual void run_task();
     f32 distance; // from the target, 10 to 300
 };
+
 LAYOUT_ASSERT(TCameraDebugOrbit_size, sizeof(TCameraDebugOrbit) == 0x70);
 
 #endif

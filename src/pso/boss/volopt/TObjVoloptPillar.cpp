@@ -29,8 +29,8 @@
 #include "fused.h"
 
 const char *TObjVoloptPillar_name = "TObjVoloptPillar";
-const DirectAttackPayload volopt_pillar_attack = {0, 0.0f};
-const Vec volopt_pillar_push = {0.0f, 0.0f, 0.0f};
+const DirectAttackPayload volopt_pillar_attack = { 0, 0.0f };
+const Vec volopt_pillar_push = { 0.0f, 0.0f, 0.0f };
 
 static NJS_OBJECT *volopt_pillar_model;
 static NJS_OBJECT *volopt_pillar_base_model;
@@ -38,7 +38,7 @@ static NJS_TEXLIST *volopt_pillar_textures;
 static NJS_TEXLIST *volopt_pillar_base_textures;
 
 static CollisionBody volopt_pillar_collision_body[1] = {
-    {{0.0f, 18.0f, 0.0f}, 5.0f, 0.0f, 0, 0x8005},
+    { { 0.0f, 18.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8005 },
 };
 
 TObjVoloptPillar::TObjVoloptPillar(Vec *pos, TObject *owner) : TObjCollidable(tl_04) {
@@ -144,6 +144,7 @@ void TObjVoloptPillar::run_task() {
 }
 
 #pragma fp_contract on
+
 void TObjVoloptPillar::render() {
     f32 scale;
     if (update_object_view_visibility(400.0f, 40.0f) != 0) {
@@ -171,17 +172,22 @@ void TObjVoloptPillar::render() {
         pop_matrix();
     }
 }
+
 #pragma fp_contract reset
 
 // Throws three debris chips from the pillar's position.
 void TObjVoloptPillar::spawn_debris_chips() {
     const TObjChipParams params = {
-        0.5f, 0.03f, 0.25f,
-        {this->position.x, this->position.y, this->position.z},
-        {4.5f, -3.0f, 4.5f},
-        {0x400, 0x100, 0x400},
-        4, 60,
-        0.0f, 1.0f,
+        0.5f,
+        0.03f,
+        0.25f,
+        { this->position.x, this->position.y, this->position.z },
+        { 4.5f, -3.0f, 4.5f },
+        { 0x400, 0x100, 0x400 },
+        4,
+        60,
+        0.0f,
+        1.0f,
         boss3_volopt_resources->models[14].model,
         boss3_volopt_resources->models[14].texlist,
         2,

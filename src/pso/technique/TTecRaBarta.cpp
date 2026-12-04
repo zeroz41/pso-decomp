@@ -34,18 +34,30 @@
 #include "ArrayCount.h"
 
 // Per band: the particle emitters spawn_effects places.
-extern const TechniqueEmitter rabarta_band_emitters_0[3] = {{473, 0, 0.0f}, {475, 0, 0.0f}, {479, 0x20060, 1.0f}};
-extern const TechniqueEmitter rabarta_band_emitters_1[3] = {{473, 0, 0.0f}, {475, 0x40, 1.2f}, {404, 0x20060, 1.2f}};
-extern const TechniqueEmitter rabarta_band_emitters_2[3] = {{473, 0, 0.0f}, {475, 0x40, 1.2f}, {405, 0x20060, 1.4f}};
-extern const TechniqueEmitter rabarta_band_emitters_3[3] = {{473, 0, 0.0f}, {406, 0, 0.0f}, {409, 0x30060, 1.6f}};
-extern const TechniqueEmitter rabarta_band_emitters_4[3] = {{473, 0, 0.0f}, {406, 0x40, 1.2f}, {410, 0x30060, 1.8f}};
-extern const TechniqueEmitter rabarta_band_emitters_5[3] = {{473, 0, 0.0f}, {407, 0, 0.0f}, {411, 0x40060, 1.0f}};
+extern const TechniqueEmitter rabarta_band_emitters_0[3] = { { 473, 0, 0.0f },
+                                                             { 475, 0, 0.0f },
+                                                             { 479, 0x20060, 1.0f } };
+extern const TechniqueEmitter rabarta_band_emitters_1[3] = { { 473, 0, 0.0f },
+                                                             { 475, 0x40, 1.2f },
+                                                             { 404, 0x20060, 1.2f } };
+extern const TechniqueEmitter rabarta_band_emitters_2[3] = { { 473, 0, 0.0f },
+                                                             { 475, 0x40, 1.2f },
+                                                             { 405, 0x20060, 1.4f } };
+extern const TechniqueEmitter rabarta_band_emitters_3[3] = { { 473, 0, 0.0f },
+                                                             { 406, 0, 0.0f },
+                                                             { 409, 0x30060, 1.6f } };
+extern const TechniqueEmitter rabarta_band_emitters_4[3] = { { 473, 0, 0.0f },
+                                                             { 406, 0x40, 1.2f },
+                                                             { 410, 0x30060, 1.8f } };
+extern const TechniqueEmitter rabarta_band_emitters_5[3] = { { 473, 0, 0.0f },
+                                                             { 407, 0, 0.0f },
+                                                             { 411, 0x40060, 1.0f } };
 extern const TechniqueEmitterSet rabarta_band_emitter_table[6] = {
-    {rabarta_band_emitters_0, 3}, {rabarta_band_emitters_1, 3}, {rabarta_band_emitters_2, 3},
-    {rabarta_band_emitters_3, 3}, {rabarta_band_emitters_4, 3}, {rabarta_band_emitters_5, 3},
+    { rabarta_band_emitters_0, 3 }, { rabarta_band_emitters_1, 3 }, { rabarta_band_emitters_2, 3 },
+    { rabarta_band_emitters_3, 3 }, { rabarta_band_emitters_4, 3 }, { rabarta_band_emitters_5, 3 },
 };
 // The extra effect band 5 spawns above the point, raised by rabarta_top_effect_height.
-extern const TechniqueEmitter rabarta_top_effect = {470, 0x10828, 0.0f};
+extern const TechniqueEmitter rabarta_top_effect = { 470, 0x10828, 0.0f };
 const char *TTecRaBarta_class_name = "TTecRaBarta";
 __declspec(section ".sdata2") extern const f32 rabarta_top_effect_height;
 
@@ -66,9 +78,11 @@ void TTecRaBarta::spawn_effects(Vec *pos) {
         }
         if (rabarta_band_emitter_table[band].emitters[i].flags & 0x20) {
             u32 model = rabarta_band_emitter_table[band].emitters[i].flags >> 16;
-            if (pos && pos) {  // empty test carried over: only a two-term condition here keeps the model shift scheduled as built
+            // empty test carried over: only a two-term condition here keeps the model shift scheduled as built
+            if (pos && pos) {
             }
-            attach_particle_model(emitters[i], get_bml_model(technique_effect_bml, model), technique_texture_list, 0, 0, 1.0f);
+            attach_particle_model(emitters[i], get_bml_model(technique_effect_bml, model), technique_texture_list, 0, 0,
+                                  1.0f);
         }
     }
     if (band == 5) {
@@ -86,7 +100,8 @@ void TTecRaBarta::spawn_effects(Vec *pos) {
         emitter = spawn_particle_effect(&top, effect->entry);
         model = effect->flags >> 16;
         if (emitter != NULL) {
-            attach_particle_model(emitter, get_bml_model(technique_effect_bml, model), technique_texture_list, get_bml_motion(technique_effect_bml, 1), 0, 1.0f);
+            attach_particle_model(emitter, get_bml_model(technique_effect_bml, model), technique_texture_list,
+                                  get_bml_motion(technique_effect_bml, 1), 0, 1.0f);
         }
     }
 }
@@ -136,7 +151,8 @@ void TTecRaBarta::calc_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RABARTA, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = tech_high_level_linear_power_table[TECHNIQUE_RABARTA].base + tech_high_level_linear_power_table[TECHNIQUE_RABARTA].per_level * level;
+        params.power = tech_high_level_linear_power_table[TECHNIQUE_RABARTA].base +
+                       tech_high_level_linear_power_table[TECHNIQUE_RABARTA].per_level * level;
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
@@ -187,7 +203,7 @@ TTecRaBarta::~TTecRaBarta() {
     delete[] emitters;
 }
 
-void TTecRaBarta::render() {  }
+void TTecRaBarta::render() {}
 
 void TTecRaBarta::run_task() {
     if (this->collidable == NULL) {
@@ -201,7 +217,7 @@ void TTecRaBarta::run_task() {
     }
     this->age = this->age + 1;
     apply_technique_to_area_targets();
-    if ((s32) this->age > (s16) this->params.duration) {
+    if ((s32)this->age > (s16)this->params.duration) {
         queue_destruction();
     }
 }
@@ -228,6 +244,7 @@ TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, Vec *pos, s32 level) : T
         sourceId = this->source->get_entity_id();
     }
 }
+
 #pragma pop
 
 TTecRaBarta::TTecRaBarta(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {

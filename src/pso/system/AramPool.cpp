@@ -151,7 +151,8 @@ s32 aram_transfer_sync(s32 owner, void *source, s32 aram, s32 length) {
     DCFlushRange(source, len);
     ARQPostRequest(&request, owner, 0, 1, (uaddr)source, aram, len, aram_sync_dma_done);
     for (;;) {
-        if (aram_dma_pending == 0) break;
+        if (aram_dma_pending == 0)
+            break;
         run_frame();
     }
     return 1;
@@ -165,7 +166,8 @@ s32 aram_read_sync(s32 owner, s32 aram, void *dest, s32 length) {
     DCInvalidateRange(dest, len);
     ARQPostRequest(&request, owner, 1, 1, aram, (uaddr)dest, len, aram_sync_dma_done);
     for (;;) {
-        if (aram_dma_pending == 0) break;
+        if (aram_dma_pending == 0)
+            break;
         run_frame();
     }
     DCInvalidateRange(dest, len);
@@ -180,7 +182,8 @@ s32 aram_dma_blocking(s32 owner, s32 aram, void *dest, s32 length) {
     DCInvalidateRange(dest, len);
     ARQPostRequest(&request, owner, 1, 1, aram, (uaddr)dest, len, aram_sync_dma_done);
     for (;;) {
-        if (aram_dma_pending == 0) break;
+        if (aram_dma_pending == 0)
+            break;
     }
     DCInvalidateRange(dest, len);
     return 1;

@@ -141,7 +141,6 @@ void handle_6x16_vol_opt_boss_actions(TBoss3VoloptTargetsPacket *packet);
 void handle_6x15_vol_opt_boss_actions(TBoss3VoloptActionPacket *packet);
 void clear_volopt_cage_flag();
 
-
 extern u16 volopt_cage_id;
 extern s32 volopt_cage_group;
 extern u16 volopt_p02_id;

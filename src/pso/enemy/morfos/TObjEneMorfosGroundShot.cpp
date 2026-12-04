@@ -24,7 +24,8 @@
 #pragma auto_inline off
 #pragma dont_inline off
 
-TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner) : TObjCollidable(tl_06) {
+TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner)
+    : TObjCollidable(tl_06) {
     Angle3 a;
     VecCopy(&pos, start);
     distance = 0.0f;
@@ -97,8 +98,9 @@ void TObjEneMorfosGroundShot::hit_target_in_range(TObjChara *target, TObjCollida
     Vec v = pos;
     subtract_vector(&v, &vel);
     if (target != 0 && target != owner && !(target->actorFlags & 0x04000A00)) {
-        if (!(xz_distance_squared(&v, &target->body_center) > (1.5f * morfos_projectile_speed) * (1.5f * morfos_projectile_speed))) {
-            DirectAttackPayload hit = {0, morfos_param_table_speed_copy};
+        if (!(xz_distance_squared(&v, &target->body_center) >
+              (1.5f * morfos_projectile_speed) * (1.5f * morfos_projectile_speed))) {
+            DirectAttackPayload hit = { 0, morfos_param_table_speed_copy };
             target->receive_direct_attack(owner, hit, 0, -1, -1);
         }
     }

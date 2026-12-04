@@ -42,9 +42,7 @@ void TItemWeaponSRankPunch::clear_rico_ring_flag(TObject *object) {
     }
 }
 
-TItemShootSRankPunch::~TItemShootSRankPunch() {
-
-}
+TItemShootSRankPunch::~TItemShootSRankPunch() {}
 
 TItem *TItemWeaponSRankPunch::create(u8 *item) {
     if (item != NULL) {
@@ -105,7 +103,8 @@ void TItemWeaponSRankPunch::emit_marker_effects() {
     TObjPlayer *player;
     debug_weapon_attack_hook();
     player = owner;
-    if (player == NULL) return;
+    if (player == NULL)
+        return;
     attack_state = &player->attack_state;
     if (attack_state->get_burst_count() == 0) {
         i = 0;
@@ -125,7 +124,6 @@ void TItemWeaponSRankPunch::emit_marker_effects() {
         launch_shot(&shot_origins[1], 0, 0, 1);
     }
 }
-
 }
 
 TItemShoot *spawn_shot_effect(TItemWeapon *owner, const Vec *origin, const Vec *end, f32 frames) {
@@ -147,7 +145,7 @@ TItemShootSRankPunch::TItemShootSRankPunch(TItemWeapon *owner, const Vec *pos, c
     set_render_model(get_punch_shot_model((TItemWeaponSRankPunch *)owner), owner->get_texlist());
 }
 
-void TItemShootSRankPunch::hook() {  }
+void TItemShootSRankPunch::hook() {}
 
 void TItemShootSRankPunch::render() {
     if (is_owner_alive() && (model != NULL) && (texture_list != NULL)) {
@@ -178,4 +176,4 @@ void s_rank_punch_hit_effect(s32 layer, TObject *player, u16 target_id, s32 body
     }
 }
 
-void debug_weapon_attack_hook(void) {  }
+void debug_weapon_attack_hook(void) {}

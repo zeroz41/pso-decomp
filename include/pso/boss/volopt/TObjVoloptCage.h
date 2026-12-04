@@ -35,6 +35,7 @@ LAYOUT_ASSERT(TObjVoloptCage_size, sizeof(TObjVoloptCage) == 0x394);
 struct BreakUpParamRow;
 extern BreakUpParamRow volopt_cage_breakup_params;
 extern player_stats *volopt_cage_combat_stats;
+
 // Same layout as the P02 table (VoloptP02Params): floats first, ints at 0x18.
 struct VoloptCageParams {
     f32 float_params[6];

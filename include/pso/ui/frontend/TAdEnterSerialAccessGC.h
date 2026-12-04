@@ -49,7 +49,8 @@ struct TAdEnterSerialAccessGC : public TAdEnterBaseGC {
     void update_access_key_input();
     void update_serial_input();
     static void set_entered_value(u32 value, s32 field);
-    static TWindowCallBack *create_callback(const NJS_POINT2 *position, const NJS_POINT2 *scale, WindowCallback callback);
+    static TWindowCallBack *create_callback(const NJS_POINT2 *position, const NJS_POINT2 *scale,
+                                            WindowCallback callback);
     static char *serial_to_hex_string(const char *serial);
     static int forward_input(void *screen, s32 field, const char *text);
     // 1 when text is a valid entry for field `mode`: 0 serial and 1 access key take digits, 2 password letters and digits.

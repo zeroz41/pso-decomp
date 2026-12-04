@@ -8,7 +8,9 @@
 
 PalettexState palettex_states[4];
 
-void PalettexState::run_callback() { TQuestThread::create_in_root(get_callback_label()); }
+void PalettexState::run_callback() {
+    TQuestThread::create_in_root(get_callback_label());
+}
 
 void reset_client_quest_slot_table() {
     s32 i;

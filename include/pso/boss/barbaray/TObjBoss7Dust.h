@@ -16,6 +16,7 @@ public:
     Vec position;
     static const char *name;
 };
+
 LAYOUT_ASSERT(TObjBoss7Dust_size, sizeof(TObjBoss7Dust) == 0x30);
 
 // Twins of init_boss2_tunnel, create_boss2_tunnel and free_boss2_tunnel: the Barba Ray tunnel

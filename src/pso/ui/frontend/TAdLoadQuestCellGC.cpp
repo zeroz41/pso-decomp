@@ -9,12 +9,12 @@
 
 // Top-left corner and size of the two black bars draw_quest_load_letterbox_bars fills
 // (quest_load_letterbox_bar_positions and _sizes are inferred names).
-static const NJS_POINT2 quest_load_letterbox_bar_positions[2] = {{0.0f, 0.0f}, {0.0f, 416.0f}};
-static const NJS_POINT2 quest_load_letterbox_bar_sizes[2] = {{640.0f, 64.0f}, {640.0f, 64.0f}};
+static const NJS_POINT2 quest_load_letterbox_bar_positions[2] = { { 0.0f, 0.0f }, { 0.0f, 416.0f } };
+static const NJS_POINT2 quest_load_letterbox_bar_sizes[2] = { { 640.0f, 64.0f }, { 640.0f, 64.0f } };
 // Top-left corner and size of the two panels draw_quest_load_panel_overlays shades
 // (quest_load_panel_overlay_positions is an inferred name).
-static const NJS_POINT2 quest_load_panel_overlay_positions[2] = {{31.0f, 73.0f}, {543.0f, 75.0f}};
-static const NJS_POINT2 quest_load_panel_overlay_offsets[2] = {{455.0f, 332.0f}, {72.0f, 332.0f}};
+static const NJS_POINT2 quest_load_panel_overlay_positions[2] = { { 31.0f, 73.0f }, { 543.0f, 75.0f } };
+static const NJS_POINT2 quest_load_panel_overlay_offsets[2] = { { 455.0f, 332.0f }, { 72.0f, 332.0f } };
 
 // The class name; its string sits after the tables above in .rodata.
 const char *load_quest_cell_name = "TAdLoadQuestCellGC";
@@ -85,7 +85,7 @@ static void draw_quest_load_scanlines(void) {
     d.count = 4;
     for (i = 0; i < 120; i++) {
         d.verts[0].x = 0.0f;
-        y = 8.0f * (f32) i;
+        y = 8.0f * (f32)i;
         d.verts[0].y = y;
         d.colors[0] = 0xFF001A36;
         d.verts[1].x = 640.0f;

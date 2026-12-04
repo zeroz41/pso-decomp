@@ -37,35 +37,50 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-WindowDescriptor soft_keyboard_window_and_action_data = { {307.0f, 161.0f}, 50040.0f, NULL, 0x803 };
+WindowDescriptor soft_keyboard_window_and_action_data = { { 307.0f, 161.0f }, 50040.0f, NULL, 0x803 };
 
 const char *TWindowKeyBoardSoft::class_name = "TWindowKeyBoardSoft";
 
 /* Per key class (indexed through soft_keyboard_key_class): steps back to the class's first column,
    and soft_keyboard_key_columns_to_last the columns left to its last one (read from the cursor moves in handle_cursor_move). */
-const s8 soft_keyboard_key_first_column_offsets[20] = { 0, 0, 0, -1, 0, -1, -2, -3, 0, -1, -2, -3, -4, -5, -6, -7, -8, -9, 0, 0 };
+const s8 soft_keyboard_key_first_column_offsets[20] = { 0,  0,  0,  -1, 0,  -1, -2, -3, 0, -1,
+                                                        -2, -3, -4, -5, -6, -7, -8, -9, 0, 0 };
 const u8 soft_keyboard_key_columns_to_last[20] = { 0, 0, 1, 0, 3, 2, 1, 0, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0, 0 };
 const KeyUV keyboard_key_frame_uv_table[3] = { { 185.0f, 0.0f }, { 185.0f, 119.0f }, { 185.0f, 141.0f } };
 
 /* Function keys below the character grid: grid cell, size and texture origin. */
 const NJS_POINT2 soft_keyboard_button_cells[10] = {
     { 0.0f, 6.0f }, { 12.0f, 6.0f }, { 0.0f, 5.0f }, { 0.0f, 0.0f }, { 14.0f, 0.0f },
-    { 2.0f, 6.0f }, { 0.0f, 1.0f }, { 0.0f, 2.0f }, { 0.0f, 3.0f }, { 0.0f, 4.0f },
+    { 2.0f, 6.0f }, { 0.0f, 1.0f },  { 0.0f, 2.0f }, { 0.0f, 3.0f }, { 0.0f, 4.0f },
 };
 const NJS_POINT2 soft_keyboard_button_sizes[10] = {
     { 37.0f, 18.0f }, { 37.0f, 18.0f }, { 37.0f, 18.0f }, { 37.0f, 18.0f }, { 37.0f, 18.0f },
     { 66.0f, 18.0f }, { 18.0f, 18.0f }, { 18.0f, 18.0f }, { 18.0f, 18.0f }, { 18.0f, 18.0f },
 };
 const KeyUV soft_keyboard_button_uvs[10] = {
-    { 62.0f, 0.0f }, { 62.0f, 18.0f }, { 62.0f, 36.0f }, { 62.0f, 54.0f }, { 62.0f, 72.0f },
+    { 62.0f, 0.0f },   { 62.0f, 18.0f }, { 62.0f, 36.0f },  { 62.0f, 54.0f },  { 62.0f, 72.0f },
     { 62.0f, 108.0f }, { 107.0f, 0.0f }, { 107.0f, 18.0f }, { 107.0f, 36.0f }, { 107.0f, 54.0f },
 };
-int TWindowKeyBoardBase::get_flag62_bit8() { return this->request_flags & 0x8; }
-int TWindowKeyBoardSoft::get_flag_bit5() { return (this->state_flags >> 5) & 0x1; }
-int TWindowKeyBoardSoft::get_flag_bit6() { return (this->state_flags >> 6) & 0x1; }
-int TWindowKeyBoardSoft::is_cursor_locked() { return (this->state_flags >> 7) & 0x1; }
 
-int TWindowKeyBoardSoft::get_flag_bit0() { return this->state_flags & 0x1; }
+int TWindowKeyBoardBase::get_flag62_bit8() {
+    return this->request_flags & 0x8;
+}
+
+int TWindowKeyBoardSoft::get_flag_bit5() {
+    return (this->state_flags >> 5) & 0x1;
+}
+
+int TWindowKeyBoardSoft::get_flag_bit6() {
+    return (this->state_flags >> 6) & 0x1;
+}
+
+int TWindowKeyBoardSoft::is_cursor_locked() {
+    return (this->state_flags >> 7) & 0x1;
+}
+
+int TWindowKeyBoardSoft::get_flag_bit0() {
+    return this->state_flags & 0x1;
+}
 
 TWindowKeyBoardSoft::TWindowKeyBoardSoft(TWindowKeyBoardBase *control, s32 client)
     : TWindowBase((u8 *)&soft_keyboard_window_and_action_data, client, (u8 *)get_window_layout_position(186)) {
@@ -83,6 +98,7 @@ TWindowKeyBoardSoft::~TWindowKeyBoardSoft() {}
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowKeyBoardSoft::run_task() {
     s32 port;
 
@@ -100,6 +116,7 @@ void TWindowKeyBoardSoft::run_task() {
         FUSED_SUB_FROM(this->page_slide, 0.15f, this->page_slide);
     }
 }
+
 #pragma pop
 
 void TWindowKeyBoardSoft::render() {
@@ -113,6 +130,7 @@ void TWindowKeyBoardSoft::render() {
 /* Key frames of the character grid and the page tabs, then the tab bar ends. */
 #pragma push
 #pragma fp_contract on
+
 void TWindowKeyBoardSoft::draw_key_frames(WindowDrawContext *ctx) {
     s32 cursor;
     SoftKeyboardLayout *layout = (SoftKeyboardLayout *)soft_keyboard_layouts;
@@ -142,7 +160,8 @@ void TWindowKeyBoardSoft::draw_key_frames(WindowDrawContext *ctx) {
             } else {
                 frame = 0;
             }
-            draw_key_frame(ctx, FUSED_MUL_ADD(19.0f, (f32)i, 1.0f), FUSED_MUL_ADD(19.0f, (f32)j, 26.0f), w, depth, color, frame);
+            draw_key_frame(ctx, FUSED_MUL_ADD(19.0f, (f32)i, 1.0f), FUSED_MUL_ADD(19.0f, (f32)j, 26.0f), w, depth,
+                           color, frame);
         }
     }
 
@@ -170,13 +189,14 @@ void TWindowKeyBoardSoft::draw_key_frames(WindowDrawContext *ctx) {
     tab_x = get_tab_bar_x();
     draw_page_arrow_left(ctx, (ctx->x + tab_x) - 34.0f, 3.0f + (-1.0f + ctx->y), depth, page_slide);
     tab_x += 1.0f + (f32)(layout->tab_width * layout->page_count);
-    draw_page_arrow_right(ctx, 5.0f + (ctx->x + tab_x),
-                3.0f + (-1.0f + ctx->y), depth, page_slide);
+    draw_page_arrow_right(ctx, 5.0f + (ctx->x + tab_x), 3.0f + (-1.0f + ctx->y), depth, page_slide);
     end_screen_draw();
 }
+
 #pragma pop
 
-void TWindowKeyBoardSoft::draw_key_frame(WindowDrawContext *context, f32 x0, f32 y, f32 w, f32 scale, u32 color, s32 idx) {
+void TWindowKeyBoardSoft::draw_key_frame(WindowDrawContext *context, f32 x0, f32 y, f32 w, f32 scale, u32 color,
+                                         s32 idx) {
     TexturedQuad q;
     f32 v;
     f32 y2;
@@ -415,6 +435,7 @@ void TWindowKeyBoardSoft::draw_key_labels(WindowDrawContext *ctx) {
     }
     end_screen_draw();
 }
+
 #pragma pop
 
 void TWindowKeyBoardSoft::spawn_key_effect(s32 col, s32 row) {
@@ -540,7 +561,7 @@ void TWindowKeyBoardSoft::handle_page_cycle_input(s32 port) {
 
 void TWindowKeyBoardSoft::update_focus_flags() {
     if (current_language != LANGUAGE_JAPANESE) {
-        if ((s32) current_language < 0) {
+        if ((s32)current_language < 0) {
             return;
         }
         return;
@@ -625,10 +646,13 @@ void TWindowKeyBoardSoft::handle_cursor_move(s32 port) {
         return;
     }
     if (dx > 0) {
-        cursor_column += soft_keyboard_key_columns_to_last[soft_keyboard_key_class[(s8)cursor_column + (s8)cursor_row * 16]] + 1;
+        cursor_column +=
+            soft_keyboard_key_columns_to_last[soft_keyboard_key_class[(s8)cursor_column + (s8)cursor_row * 16]] + 1;
     }
     if (dx < 0) {
-        cursor_column += soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[(s8)cursor_column + (s8)cursor_row * 16]] - 1;
+        cursor_column +=
+            soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[(s8)cursor_column + (s8)cursor_row * 16]] -
+            1;
     }
     cursor_row += dy;
     if ((s8)cursor_column < 0) {
@@ -648,13 +672,13 @@ void TWindowKeyBoardSoft::handle_cursor_move(s32 port) {
 void TWindowKeyBoardSoft::handle_key_press(s32 port) {
     SoftKeyboardLayout *layout = (SoftKeyboardLayout *)soft_keyboard_layouts;
     static void (TWindowKeyBoardBase::*key_actions[])() = {
-        &TWindowKeyBoardBase::key_enter,  &TWindowKeyBoardBase::key_backspace,  &TWindowKeyBoardBase::key_clear,
-        &TWindowKeyBoardBase::key_f1,  &TWindowKeyBoardBase::key_f2,  &TWindowKeyBoardBase::key_f3,
-        &TWindowKeyBoardBase::key_f4,  &TWindowKeyBoardBase::key_f5,  &TWindowKeyBoardBase::key_f6,
-        &TWindowKeyBoardBase::key_f7,  &TWindowKeyBoardBase::key_f8, &TWindowKeyBoardBase::key_f9,
-        &TWindowKeyBoardBase::key_f10, &TWindowKeyBoardBase::key_f11, &TWindowKeyBoardBase::key_f12,
-        &TWindowKeyBoardBase::key_right, &TWindowKeyBoardBase::key_left, &TWindowKeyBoardBase::key_up,
-        &TWindowKeyBoardBase::key_down, &TWindowKeyBoardBase::key_space, &TWindowKeyBoardBase::key_delete,
+        &TWindowKeyBoardBase::key_enter,  &TWindowKeyBoardBase::key_backspace, &TWindowKeyBoardBase::key_clear,
+        &TWindowKeyBoardBase::key_f1,     &TWindowKeyBoardBase::key_f2,        &TWindowKeyBoardBase::key_f3,
+        &TWindowKeyBoardBase::key_f4,     &TWindowKeyBoardBase::key_f5,        &TWindowKeyBoardBase::key_f6,
+        &TWindowKeyBoardBase::key_f7,     &TWindowKeyBoardBase::key_f8,        &TWindowKeyBoardBase::key_f9,
+        &TWindowKeyBoardBase::key_f10,    &TWindowKeyBoardBase::key_f11,       &TWindowKeyBoardBase::key_f12,
+        &TWindowKeyBoardBase::key_right,  &TWindowKeyBoardBase::key_left,      &TWindowKeyBoardBase::key_up,
+        &TWindowKeyBoardBase::key_down,   &TWindowKeyBoardBase::key_space,     &TWindowKeyBoardBase::key_delete,
         &TWindowKeyBoardBase::key_escape,
     };
     u16 code;
@@ -722,7 +746,7 @@ void TWindowKeyBoardSoft::update_keyboard_child_input_from_controller(s32 port) 
 
 void TWindowKeyBoardSoft::handle_backspace_button(s32 port) {
     if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) && (m_control != NULL)) {
-        this->state_flags = (s32) (this->state_flags & 0xFFFFFFEF);
+        this->state_flags = (s32)(this->state_flags & 0xFFFFFFEF);
         play_sound_effect(0x52F16, 0, 0, 0);
         m_control->handle_backspace();
     }
@@ -775,12 +799,12 @@ void TWindowKeyBoardSoft::get_key_style(s32 key, s32 *count, u32 *color) {
 }
 
 f32 TWindowKeyBoardSoft::calc_key_coord(s32 count) {
-    return __fmadds(19.0f, (f32) count, 1.0f);
+    return __fmadds(19.0f, (f32)count, 1.0f);
 }
 
 f32 TWindowKeyBoardSoft::get_tab_bar_x() {
     SoftKeyboardLayout *layout = (SoftKeyboardLayout *)soft_keyboard_layouts;
-    return __fnmsubs(0.5f, (f32) (layout->page_count * layout->tab_width), 153.0f);
+    return __fnmsubs(0.5f, (f32)(layout->page_count * layout->tab_width), 153.0f);
 }
 
 s32 TWindowKeyBoardSoft::calc_key_index(s32 col, s32 row) {
@@ -788,15 +812,15 @@ s32 TWindowKeyBoardSoft::calc_key_index(s32 col, s32 row) {
 }
 
 f32 TWindowKeyBoardSoft::calc_key_x(s32 col, s32 row) {
-  f32 key_width;
-  s32 count;
-  s32 first_col;
-  s32 key;
-  key = calc_key_index(col, row);
-  first_col = col + soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[key]];
-  get_key_style((int) key, &count, NULL);
-  key_width = calc_key_coord(count);
-  return 1.0f + __fmadds(19.0f, (f32) first_col, 0.5f * key_width);
+    f32 key_width;
+    s32 count;
+    s32 first_col;
+    s32 key;
+    key = calc_key_index(col, row);
+    first_col = col + soft_keyboard_key_first_column_offsets[soft_keyboard_key_class[key]];
+    get_key_style((int)key, &count, NULL);
+    key_width = calc_key_coord(count);
+    return 1.0f + __fmadds(19.0f, (f32)first_col, 0.5f * key_width);
 }
 
 s32 TWindowKeyBoardSoft::get_cursor_key() {

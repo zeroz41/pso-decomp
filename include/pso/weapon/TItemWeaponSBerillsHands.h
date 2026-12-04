@@ -15,8 +15,8 @@ public:
     virtual void update_weapon();
     virtual void emit_marker_effects();
     TItemWeaponSBerillsHands(TObject *parent, u8 *item);
-    s32 charge_ticks;   // 5 at construction and on emit_marker_effects, counted down by update_weapon
-    s32 sway_offset;   // 182 * sin(sway_angle) once charge_ticks is 0
+    s32 charge_ticks; // 5 at construction and on emit_marker_effects, counted down by update_weapon
+    s32 sway_offset;  // 182 * sin(sway_angle) once charge_ticks is 0
     s32 sway_angle;   // angle, +0xB6 per update_weapon
 };
 

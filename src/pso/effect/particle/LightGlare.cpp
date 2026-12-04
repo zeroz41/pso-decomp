@@ -38,10 +38,7 @@ TLightGlare::TLightGlare(ObjectSetData *set_data, TObject *parent) : TObjBase(pa
     light_glare_enabled = 1;
 }
 
-TLightGlare::~TLightGlare() {
-
-}
-
+TLightGlare::~TLightGlare() {}
 
 void TLightGlare::run_task() {
     Vec forward;
@@ -79,7 +76,6 @@ void TLightGlare::run_task() {
         }
     }
 }
-
 
 void TLightGlare::render() {
     NJS_COLOR color;
@@ -182,9 +178,7 @@ TLightGlareSwitch::TLightGlareSwitch(ObjectSetData *set_data, TObject *parent) :
     apply_object_set_data(set_data);
 }
 
-TLightGlareSwitch::~TLightGlareSwitch() {
-
-}
+TLightGlareSwitch::~TLightGlareSwitch() {}
 
 void TLightGlareSwitch::run_task() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);

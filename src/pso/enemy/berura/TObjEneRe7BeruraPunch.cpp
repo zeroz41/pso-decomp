@@ -23,8 +23,8 @@ const char *re7_berura_punch_name = "TObjEneRe7BeruraPunch";
 
 // The punch's two collision spheres (radius 3).
 CollisionBody re7_berura_punch_collision_body_templates[2] = {
-    {{0.0f, 0.0f, 0.0f}, 3.0f, 0.0f, 0, 0x9D03, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 0.0f, 0.0f}, 3.0f, 0.0f, 0, 0x9D03, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 TObjEneRe7BeruraPunch *TObjEneRe7Berura::spawn_punch() {
@@ -163,7 +163,9 @@ void TObjEneRe7BeruraPunch::snap_to_ground() {
     }
 }
 
-void TObjEneRe7BeruraPunch::deactivate() { this->state = 0; }
+void TObjEneRe7BeruraPunch::deactivate() {
+    this->state = 0;
+}
 
 void TObjEneRe7BeruraPunch::launch(s32 arm, const Vec *position, const Vec *destination) {
     TObjCollidable *owner;
@@ -251,6 +253,7 @@ void TObjEneRe7BeruraPunch::update_flight() {
         }
     }
 }
+
 #pragma pop
 
 void TObjEneRe7BeruraPunch::update_velocity_and_snap() {
@@ -263,7 +266,6 @@ void TObjEneRe7BeruraPunch::update_velocity_and_snap() {
 }
 
 void TObjEneRe7BeruraPunch::render() {
-
     if (this->state != 0) {
         saved_model_render_flags = model_render_flags;
         TObjEneDD::enable_model_depth_write();
@@ -305,4 +307,6 @@ void TObjEneRe7BeruraPunch::apply_hit_if_active(TObjChara *target, const f32 *hi
     }
 }
 
-int TObjMotion::is_motion_blending() { return (motion_flags >> 2) & 1; }
+int TObjMotion::is_motion_blending() {
+    return (motion_flags >> 2) & 1;
+}

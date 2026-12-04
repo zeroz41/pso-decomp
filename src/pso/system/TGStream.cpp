@@ -78,19 +78,32 @@ s32 gstream_buffer_valid_size;
 int gstream_file_size;
 
 const char *area_gsl_filename_table[23] = {
-    city_gsl_path, forest01_gsl_path, forest02_gsl_path, cave01_gsl_path, cave02_gsl_path, cave03_gsl_path, machine01_gsl_path, machine02_gsl_path, ancient01_gsl_path, ancient02_gsl_path, ancient03_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, versus01_gsl_path, versus02_gsl_path, labo_gsl_path, ruins01_gsl_path, ruins01_gsl_path, space01_gsl_path, space01_gsl_path
+    city_gsl_path,      forest01_gsl_path,  forest02_gsl_path,  cave01_gsl_path,    cave02_gsl_path,
+    cave03_gsl_path,    machine01_gsl_path, machine02_gsl_path, ancient01_gsl_path, ancient02_gsl_path,
+    ancient03_gsl_path, empty_gsl_path,     empty_gsl_path,     empty_gsl_path,     empty_gsl_path,
+    empty_gsl_path,     versus01_gsl_path,  versus02_gsl_path,  labo_gsl_path,      ruins01_gsl_path,
+    ruins01_gsl_path,   space01_gsl_path,   space01_gsl_path
 };
 
 const char *ultimate_area_gsl_filename_table[23] = {
-    city_gsl_path, aforest01_gsl_path, aforest02_gsl_path, acave01_gsl_path, acave02_gsl_path, acave03_gsl_path, amachine01_gsl_path, amachine02_gsl_path, aancient01_gsl_path, aancient02_gsl_path, aancient03_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, aversus01_gsl_path, aversus02_gsl_path, labo_gsl_path, aruins01_gsl_path, aruins01_gsl_path, aspace01_gsl_path, aspace01_gsl_path
+    city_gsl_path,       aforest01_gsl_path,  aforest02_gsl_path,  acave01_gsl_path,    acave02_gsl_path,
+    acave03_gsl_path,    amachine01_gsl_path, amachine02_gsl_path, aancient01_gsl_path, aancient02_gsl_path,
+    aancient03_gsl_path, empty_gsl_path,      empty_gsl_path,      empty_gsl_path,      empty_gsl_path,
+    empty_gsl_path,      aversus01_gsl_path,  aversus02_gsl_path,  labo_gsl_path,       aruins01_gsl_path,
+    aruins01_gsl_path,   aspace01_gsl_path,   aspace01_gsl_path
 };
 
-const char *ep2_area_gsl_filename_table[13] = {
-    jungle01_gsl_path, jungle02_gsl_path, jungle03_gsl_path, jungle04_gsl_path, jungle05_gsl_path, seabed01_gsl_path, seabed02_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, jungle06_gsl_path, jungle07_gsl_path
-};
+const char *ep2_area_gsl_filename_table[13] = { jungle01_gsl_path, jungle02_gsl_path, jungle03_gsl_path,
+                                                jungle04_gsl_path, jungle05_gsl_path, seabed01_gsl_path,
+                                                seabed02_gsl_path, empty_gsl_path,    empty_gsl_path,
+                                                empty_gsl_path,    empty_gsl_path,    jungle06_gsl_path,
+                                                jungle07_gsl_path };
 
 const char *ep2_multi_area_gsl_filename_table[13] = {
-    jungle01_multi_gsl_path, jungle02_multi_gsl_path, jungle03_multi_gsl_path, jungle04_multi_gsl_path, jungle05_multi_gsl_path, seabed01_multi_gsl_path, seabed02_multi_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, jungle06_gsl_path, jungle07_gsl_path
+    jungle01_multi_gsl_path, jungle02_multi_gsl_path, jungle03_multi_gsl_path, jungle04_multi_gsl_path,
+    jungle05_multi_gsl_path, seabed01_multi_gsl_path, seabed02_multi_gsl_path, empty_gsl_path,
+    empty_gsl_path,          empty_gsl_path,          empty_gsl_path,          jungle06_gsl_path,
+    jungle07_gsl_path
 };
 
 void reset_gstream_globals(void) {
@@ -102,7 +115,7 @@ void reset_gstream_globals(void) {
     gsl_entry_count = 0;
 }
 
-void free_chr_select_stub(void) {  }
+void free_chr_select_stub(void) {}
 
 TGStream::TGStream(const char *file, s32 direct_read_mode) {
     s32 size;
@@ -166,10 +179,10 @@ s32 refill_gstream_buffer(AdxfHandle *handle) {
 }
 
 s32 get_gstream_buffered_bytes(void) {
-  unsigned long unread;
-  unread = gstream_buffer_read_offset;
-  unread = gstream_buffer_valid_size - unread;
-  return (gstream_buffer_valid_size - gstream_buffer_read_offset) & (((s32) ((-unread) & (~unread))) >> 31);
+    unsigned long unread;
+    unread = gstream_buffer_read_offset;
+    unread = gstream_buffer_valid_size - unread;
+    return (gstream_buffer_valid_size - gstream_buffer_read_offset) & (((s32)((-unread) & (~unread))) >> 31);
 }
 
 s32 TGStream::read_data(void *dst, s32 size) {
@@ -276,16 +289,21 @@ GslArchiveEntry *find_gsl_entry(const char *name, s32 unused) {
     return 0;
 }
 
-s32 TGStream::get_file_size() { return gstream_file_size; }
+s32 TGStream::get_file_size() {
+    return gstream_file_size;
+}
 
-void async_file_read_stub(void) {  }
+void async_file_read_stub(void) {}
 
 void reset_gstream_buffer(void) {
     gstream_buffer_valid_size = 0;
     gstream_buffer_read_offset = 0x40000;
 }
 
-void TGStream::reset() { gstream_read_offset = 0; reset_gstream_buffer(); }
+void TGStream::reset() {
+    gstream_read_offset = 0;
+    reset_gstream_buffer();
+}
 
 void TGStream::read_sectors_sync(s32 sector_count, void *destination) {
     ADXF_ReadNw(adxf_handle, sector_count, destination);
@@ -388,8 +406,9 @@ s32 TGStream::get_resource_file_size(const char *filename) {
     }
     return get_disc_file_size(filename);
 }
+
 GslArchiveEntry gsl_archive_entries[256];
 char gsl_archive_filename[32];
 u8 gstream_sector_buffer[0x2000];
-LAYOUT_ASSERT(GslDirectoryExtent, sizeof(gsl_archive_entries)==0x3000);
-LAYOUT_ASSERT(GstreamSectorBufferExtent, sizeof(gstream_sector_buffer)==0x2000);
+LAYOUT_ASSERT(GslDirectoryExtent, sizeof(gsl_archive_entries) == 0x3000);
+LAYOUT_ASSERT(GstreamSectorBufferExtent, sizeof(gstream_sector_buffer) == 0x2000);

@@ -24,9 +24,9 @@ public:
 
     CsnGroup *groups[512];
 };
+
 LAYOUT_ASSERT(TMapCsnCtrlExtent, sizeof(TMapCsnCtrl) == 0x81C);
 
 LAYOUT_ASSERT(TMapCsnCtrlGroupsOffset, offsetof(TMapCsnCtrl, groups) == 0x1C);
-
 
 #endif

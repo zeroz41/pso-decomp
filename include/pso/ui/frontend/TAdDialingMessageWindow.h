@@ -28,6 +28,7 @@ public:
     u32 countdown;
     TAdDialingMessageWindow *window;
 };
+
 LAYOUT_ASSERT(TAdDialingMessageTimer_size, sizeof(TAdDialingMessageTimer) == 0x24);
 
 #endif

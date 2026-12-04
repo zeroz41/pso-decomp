@@ -22,7 +22,9 @@ TItemData *shop_armor_stock_buffers[4];
 ArmorRandomTables *armor_random_rel;
 s32 shop_armor_stock_level;
 
-void ShopPool::clear() { count = 0; }
+void ShopPool::clear() {
+    count = 0;
+}
 
 void ShopPool::push(u8 entry) {
     s32 n = count;

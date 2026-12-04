@@ -70,9 +70,13 @@ s32 TObjCollidable::access_object_saved_state(QuestObjectEntry *saved_state, s16
     return 1;
 }
 
-CursorAction::CursorAction() { kind = CURSOR_ACTION_NONE; }
+CursorAction::CursorAction() {
+    kind = CURSOR_ACTION_NONE;
+}
 
-void TObjCollidable::clear_hit_receive_state() { hit_receive_state = 0; }
+void TObjCollidable::clear_hit_receive_state() {
+    hit_receive_state = 0;
+}
 
 TObjCollidable::TObjCollidable(TObject *parent) : TObjBase(parent) {
     ground_cache = NULL;
@@ -385,26 +389,33 @@ CollisionBody *refresh_actor_body_spheres(CollisionBodySet source_set, Collision
                     case 1:
                         build_collision_box_corners(worldA, facingA, source, &boxAA);
                         build_collision_box_corners(worldB, facingB, destination, &boxBB);
-                        if (test_box_overlap(boxAA.corners, boxBB.corners)) return destination;
+                        if (test_box_overlap(boxAA.corners, boxBB.corners))
+                            return destination;
                         break;
-                    case 0: default:
+                    case 0:
+                    default:
                         build_collision_box_corners(worldA, facingA, source, &boxAB);
                         test_collider_sphere_overlap_xz(worldB, destination, &sphereAB);
-                        if (test_box_sphere_contact(boxAB.corners, &sphereAB)) return destination;
+                        if (test_box_sphere_contact(boxAB.corners, &sphereAB))
+                            return destination;
                         break;
                     }
                     break;
-                case 0: default:
+                case 0:
+                default:
                     switch (destination->shape) {
                     case 1:
                         test_collider_sphere_overlap_xz(worldA, source, &sphereBA);
                         build_collision_box_corners(worldB, facingB, destination, &boxBA);
-                        if (test_box_sphere_contact(boxBA.corners, &sphereBA)) return destination;
+                        if (test_box_sphere_contact(boxBA.corners, &sphereBA))
+                            return destination;
                         break;
-                    case 0: default:
+                    case 0:
+                    default:
                         test_collider_sphere_overlap_xz(worldA, source, &sphereAA);
                         test_collider_sphere_overlap_xz(worldB, destination, &sphereBB);
-                        if (spheres_overlap(&sphereAA, &sphereBB)) return destination;
+                        if (spheres_overlap(&sphereAA, &sphereBB))
+                            return destination;
                         break;
                     }
                     break;
@@ -537,15 +548,15 @@ s32 respond_to_body_contact(TObjCollidable *actor, TObjCollidable *other, Collis
 
 // Turns the step v by yaw and moves the actor there when the ground under
 // that point is found.
-#define TRY_STEP(yaw)                                                  \
-    push_matrix_from(identity_matrix);                                 \
-    rotate_matrix_y(0, (yaw));                                         \
-    rotate_vector_by_current_matrix(&v, &v);                           \
-    pop_matrix();                                                      \
-    vec3_add_to(&v, &actor->position);                                 \
-    if (project_actor_to_ground(actor, &v, NULL) != 0) {               \
-        VecCopy(&actor->position, &v);                                 \
-        moved = 1;                                                     \
+#define TRY_STEP(yaw)                                                                                                  \
+    push_matrix_from(identity_matrix);                                                                                 \
+    rotate_matrix_y(0, (yaw));                                                                                         \
+    rotate_vector_by_current_matrix(&v, &v);                                                                           \
+    pop_matrix();                                                                                                      \
+    vec3_add_to(&v, &actor->position);                                                                                 \
+    if (project_actor_to_ground(actor, &v, NULL) != 0) {                                                               \
+        VecCopy(&actor->position, &v);                                                                                 \
+        moved = 1;                                                                                                     \
     }
 
 s32 resolve_player_box_contact(TObjCollidable *actor, TObjCollidable *other, CollisionBody *contact) {
@@ -637,6 +648,7 @@ s32 resolve_player_box_contact(TObjCollidable *actor, TObjCollidable *other, Col
     }
     return 1;
 }
+
 #undef TRY_STEP
 
 s32 resolve_actor_sphere_contact(TObjCollidable *actor, TObjCollidable *, CollisionBody *contact) {

@@ -15,8 +15,9 @@ public:
     s32 item_id;
     s32 joint;
     TEffStarLight2D *star_light;
-    u32 item_generation;  // get_item_system_generation() when built; a change ends it
+    u32 item_generation; // get_item_system_generation() when built; a change ends it
 };
+
 LAYOUT_ASSERT(TItemFollowStarLight_size, sizeof(TItemFollowStarLight) == 0x2C);
 
 void spawn_item_follow_star_light(TObject *parent, s32 item_id, s32 joint);

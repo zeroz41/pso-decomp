@@ -18,6 +18,7 @@ public:
     SymbolChatPayload *entries;
     s32 timers[4];
 };
+
 LAYOUT_ASSERT(TSymbolChatCapture_size, sizeof(TSymbolChatCapture) == 0x30);
 
 extern TSymbolChatCapture *slot_entity_dispatcher_instance;

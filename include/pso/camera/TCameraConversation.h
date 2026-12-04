@@ -28,6 +28,7 @@ public:
     Vec target;
     s32 destination;
 };
+
 LAYOUT_ASSERT(TCameraConversation_size, sizeof(TCameraConversation) == 0x38);
 
 // camera_override_flags (TCameraFollow.h).

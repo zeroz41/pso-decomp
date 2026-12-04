@@ -38,6 +38,7 @@ TBoss1DragonDemo::TBoss1DragonDemo(TObject *parent, s32 *flag, f32 frame_step) :
         break;
     }
 }
+
 TBoss1DragonDemo::~TBoss1DragonDemo() {}
 
 void TBoss1DragonDemo::run_task() {
@@ -47,7 +48,8 @@ void TBoss1DragonDemo::run_task() {
     }
 }
 
-void TBoss1DragonDemo::render() {  }
-void TBoss1DragonDemo::load_assets() {  }
+void TBoss1DragonDemo::render() {}
 
-void TBoss1DragonDemo::free_assets() {  }
+void TBoss1DragonDemo::load_assets() {}
+
+void TBoss1DragonDemo::free_assets() {}

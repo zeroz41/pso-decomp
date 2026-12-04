@@ -50,133 +50,205 @@ extern "C" const char rappy_variant_na_name[3] = "NA";
 // The Rag Rappy archive and its event variants (xs Christmas, es Easter, hw Halloween, picked by
 // TLobby::event_theme_id); the "ap" archives are the ones load_resources takes on difficulty 3.
 const char *lappy_model_names[3] = {
-    "re3_b_lappy_base.nj", "re3_s_lappy_base.nj", NULL,
+    "re3_b_lappy_base.nj",
+    "re3_s_lappy_base.nj",
+    NULL,
 };
 const char *lappy_motion_names[11] = {
-    "attack_re3_b_base.njm", "damage_re3_b_base.njm", "die_re3_b_base.njm", "run_re3_b_base.njm",
-    "tumble_re3_b_base.njm", "wait2_re3_b_base.njm", "wait_re3_b_base.njm", "wake2_re3_b_base.njm",
-    "wake_re3_b_base.njm", "walk_re3_b_base.njm", NULL,
+    "attack_re3_b_base.njm",
+    "damage_re3_b_base.njm",
+    "die_re3_b_base.njm",
+    "run_re3_b_base.njm",
+    "tumble_re3_b_base.njm",
+    "wait2_re3_b_base.njm",
+    "wait_re3_b_base.njm",
+    "wake2_re3_b_base.njm",
+    "wake_re3_b_base.njm",
+    "walk_re3_b_base.njm",
+    NULL,
 };
 BmlResourceDescriptor lappy_bml_descriptor = {
     "bm_ene_lappy.bml", lappy_model_names, lappy_motion_names, 2, 10,
 };
 const char *lappy_ap_model_names[3] = {
-    "re3_b_lappy_base.nj", "re3_s_lappy_base.nj", NULL,
+    "re3_b_lappy_base.nj",
+    "re3_s_lappy_base.nj",
+    NULL,
 };
 const char *lappy_ap_motion_names[11] = {
-    "attack_re3_b_base.njm", "damage_re3_b_base.njm", "die_re3_b_base.njm", "run_re3_b_base.njm",
-    "tumble_re3_b_base.njm", "wait2_re3_b_base.njm", "wait_re3_b_base.njm", "wake2_re3_b_base.njm",
-    "wake_re3_b_base.njm", "walk_re3_b_base.njm", NULL,
+    "attack_re3_b_base.njm",
+    "damage_re3_b_base.njm",
+    "die_re3_b_base.njm",
+    "run_re3_b_base.njm",
+    "tumble_re3_b_base.njm",
+    "wait2_re3_b_base.njm",
+    "wait_re3_b_base.njm",
+    "wake2_re3_b_base.njm",
+    "wake_re3_b_base.njm",
+    "walk_re3_b_base.njm",
+    NULL,
 };
 BmlResourceDescriptor lappy_ap_bml_descriptor = {
     "bm_ene_lappy_ap.bml", lappy_ap_model_names, lappy_ap_motion_names, 2, 10,
 };
 const char *lappy_es_model_names[3] = {
-    "re3_b_lappy_base.nj", "re3_s_elappy_base.nj", NULL,
+    "re3_b_lappy_base.nj",
+    "re3_s_elappy_base.nj",
+    NULL,
 };
 const char *lappy_es_motion_names[11] = {
-    "attack_re3_b_base.njm", "damage_re3_b_base.njm", "die_re3_b_base.njm", "run_re3_b_base.njm",
-    "tumble_re3_b_base.njm", "wait2_re3_b_base.njm", "wait_re3_b_base.njm", "wake2_re3_b_base.njm",
-    "wake_re3_b_base.njm", "walk_re3_b_base.njm", NULL,
+    "attack_re3_b_base.njm",
+    "damage_re3_b_base.njm",
+    "die_re3_b_base.njm",
+    "run_re3_b_base.njm",
+    "tumble_re3_b_base.njm",
+    "wait2_re3_b_base.njm",
+    "wait_re3_b_base.njm",
+    "wake2_re3_b_base.njm",
+    "wake_re3_b_base.njm",
+    "walk_re3_b_base.njm",
+    NULL,
 };
 BmlResourceDescriptor lappy_es_bml_descriptor = {
     "bm_ene_lappy_es.bml", lappy_es_model_names, lappy_es_motion_names, 2, 10,
 };
 const char *lappy_ap_es_model_names[3] = {
-    "re3_b_lappy_base.nj", "re3_s_elappy_base.nj", NULL,
+    "re3_b_lappy_base.nj",
+    "re3_s_elappy_base.nj",
+    NULL,
 };
 const char *lappy_ap_es_motion_names[11] = {
-    "attack_re3_b_base.njm", "damage_re3_b_base.njm", "die_re3_b_base.njm", "run_re3_b_base.njm",
-    "tumble_re3_b_base.njm", "wait2_re3_b_base.njm", "wait_re3_b_base.njm", "wake2_re3_b_base.njm",
-    "wake_re3_b_base.njm", "walk_re3_b_base.njm", NULL,
+    "attack_re3_b_base.njm",
+    "damage_re3_b_base.njm",
+    "die_re3_b_base.njm",
+    "run_re3_b_base.njm",
+    "tumble_re3_b_base.njm",
+    "wait2_re3_b_base.njm",
+    "wait_re3_b_base.njm",
+    "wake2_re3_b_base.njm",
+    "wake_re3_b_base.njm",
+    "walk_re3_b_base.njm",
+    NULL,
 };
 BmlResourceDescriptor lappy_ap_es_bml_descriptor = {
     "bm_ene_lappy_ap_es.bml", lappy_ap_es_model_names, lappy_ap_es_motion_names, 2, 10,
 };
 const char *lappy_hw_model_names[3] = {
-    "re3_b_lappy_base.nj", "re3_s_hlappy_base.nj", NULL,
+    "re3_b_lappy_base.nj",
+    "re3_s_hlappy_base.nj",
+    NULL,
 };
 const char *lappy_hw_motion_names[11] = {
-    "attack_re3_b_base.njm", "damage_re3_b_base.njm", "die_re3_b_base.njm", "run_re3_b_base.njm",
-    "tumble_re3_b_base.njm", "wait2_re3_b_base.njm", "wait_re3_b_base.njm", "wake2_re3_b_base.njm",
-    "wake_re3_b_base.njm", "walk_re3_b_base.njm", NULL,
+    "attack_re3_b_base.njm",
+    "damage_re3_b_base.njm",
+    "die_re3_b_base.njm",
+    "run_re3_b_base.njm",
+    "tumble_re3_b_base.njm",
+    "wait2_re3_b_base.njm",
+    "wait_re3_b_base.njm",
+    "wake2_re3_b_base.njm",
+    "wake_re3_b_base.njm",
+    "walk_re3_b_base.njm",
+    NULL,
 };
 BmlResourceDescriptor lappy_hw_bml_descriptor = {
     "bm_ene_lappy_hw.bml", lappy_hw_model_names, lappy_hw_motion_names, 2, 10,
 };
 const char *lappy_ap_hw_model_names[3] = {
-    "re3_b_lappy_base.nj", "re3_s_hlappy_base.nj", NULL,
+    "re3_b_lappy_base.nj",
+    "re3_s_hlappy_base.nj",
+    NULL,
 };
 const char *lappy_ap_hw_motion_names[11] = {
-    "attack_re3_b_base.njm", "damage_re3_b_base.njm", "die_re3_b_base.njm", "run_re3_b_base.njm",
-    "tumble_re3_b_base.njm", "wait2_re3_b_base.njm", "wait_re3_b_base.njm", "wake2_re3_b_base.njm",
-    "wake_re3_b_base.njm", "walk_re3_b_base.njm", NULL,
+    "attack_re3_b_base.njm",
+    "damage_re3_b_base.njm",
+    "die_re3_b_base.njm",
+    "run_re3_b_base.njm",
+    "tumble_re3_b_base.njm",
+    "wait2_re3_b_base.njm",
+    "wait_re3_b_base.njm",
+    "wake2_re3_b_base.njm",
+    "wake_re3_b_base.njm",
+    "walk_re3_b_base.njm",
+    NULL,
 };
 BmlResourceDescriptor lappy_ap_hw_bml_descriptor = {
     "bm_ene_lappy_ap_hw.bml", lappy_ap_hw_model_names, lappy_ap_hw_motion_names, 2, 10,
 };
 const char *lappy_xs_model_names[3] = {
-    "re3_b_lappy_base.nj", "re3_s_slappy_base.nj", NULL,
+    "re3_b_lappy_base.nj",
+    "re3_s_slappy_base.nj",
+    NULL,
 };
 const char *lappy_xs_motion_names[11] = {
-    "attack_re3_b_base.njm", "damage_re3_b_base.njm", "die_re3_b_base.njm", "run_re3_b_base.njm",
-    "tumble_re3_b_base.njm", "wait2_re3_b_base.njm", "wait_re3_b_base.njm", "wake2_re3_b_base.njm",
-    "wake_re3_b_base.njm", "walk_re3_b_base.njm", NULL,
+    "attack_re3_b_base.njm",
+    "damage_re3_b_base.njm",
+    "die_re3_b_base.njm",
+    "run_re3_b_base.njm",
+    "tumble_re3_b_base.njm",
+    "wait2_re3_b_base.njm",
+    "wait_re3_b_base.njm",
+    "wake2_re3_b_base.njm",
+    "wake_re3_b_base.njm",
+    "walk_re3_b_base.njm",
+    NULL,
 };
 BmlResourceDescriptor lappy_xs_bml_descriptor = {
     "bm_ene_lappy_xs.bml", lappy_xs_model_names, lappy_xs_motion_names, 2, 10,
 };
 const char *lappy_ap_xs_model_names[3] = {
-    "re3_b_lappy_base.nj", "re3_s_slappy_base.nj", NULL,
+    "re3_b_lappy_base.nj",
+    "re3_s_slappy_base.nj",
+    NULL,
 };
 const char *lappy_ap_xs_motion_names[11] = {
-    "attack_re3_b_base.njm", "damage_re3_b_base.njm", "die_re3_b_base.njm", "run_re3_b_base.njm",
-    "tumble_re3_b_base.njm", "wait2_re3_b_base.njm", "wait_re3_b_base.njm", "wake2_re3_b_base.njm",
-    "wake_re3_b_base.njm", "walk_re3_b_base.njm", NULL,
+    "attack_re3_b_base.njm",
+    "damage_re3_b_base.njm",
+    "die_re3_b_base.njm",
+    "run_re3_b_base.njm",
+    "tumble_re3_b_base.njm",
+    "wait2_re3_b_base.njm",
+    "wait_re3_b_base.njm",
+    "wake2_re3_b_base.njm",
+    "wake_re3_b_base.njm",
+    "walk_re3_b_base.njm",
+    NULL,
 };
 BmlResourceDescriptor lappy_ap_xs_bml_descriptor = {
     "bm_ene_lappy_ap_xs.bml", lappy_ap_xs_model_names, lappy_ap_xs_motion_names, 2, 10,
 };
 TObjMotionAction lappy_motion_actions[10] = {
-    {MOTION_MODE_LOOP, 0, 6, 0.9f, 0},
-    {MOTION_MODE_LOOP, 1, 5, 0.7f, 0},
-    {MOTION_MODE_CHAIN, 3, 8, 0.7f, 0},
-    {MOTION_MODE_LOOP, 3, 9, 1.8f, 0x1},
-    {MOTION_MODE_LOOP, 4, 3, 1.2f, 0x1},
-    {MOTION_MODE_CHAIN, 1, 0, 1.0f, 0x4},
-    {MOTION_MODE_CHAIN, 1, 1, 1.0f, 0x8},
-    {MOTION_MODE_ONCE, 6, 2, 0.6f, 0x10},
-    {MOTION_MODE_CHAIN, 4, 4, 0.9f, 0x1},
-    {MOTION_MODE_CHAIN, 4, 7, 0.5f, 0},
+    { MOTION_MODE_LOOP, 0, 6, 0.9f, 0 },    { MOTION_MODE_LOOP, 1, 5, 0.7f, 0 },
+    { MOTION_MODE_CHAIN, 3, 8, 0.7f, 0 },   { MOTION_MODE_LOOP, 3, 9, 1.8f, 0x1 },
+    { MOTION_MODE_LOOP, 4, 3, 1.2f, 0x1 },  { MOTION_MODE_CHAIN, 1, 0, 1.0f, 0x4 },
+    { MOTION_MODE_CHAIN, 1, 1, 1.0f, 0x8 }, { MOTION_MODE_ONCE, 6, 2, 0.6f, 0x10 },
+    { MOTION_MODE_CHAIN, 4, 4, 0.9f, 0x1 }, { MOTION_MODE_CHAIN, 4, 7, 0.5f, 0 },
 };
 const char *lappy_variant_names[3] = {
-    "RAG-LAPPY", "AL-LAPPY", rappy_variant_na_name,
+    "RAG-LAPPY",
+    "AL-LAPPY",
+    rappy_variant_na_name,
 };
 EnemyMoveParams lappy_movement_params[2] = {
-    {150.0f, 0.537037f, 0x400, {0x1E0000, 0, 1, 0}},
-    {150.0f, 0.537037f, 0x400, {0x1E0000, 0, 1, 0}},
+    { 150.0f, 0.537037f, 0x400, { 0x1E0000, 0, 1, 0 } },
+    { 150.0f, 0.537037f, 0x400, { 0x1E0000, 0, 1, 0 } },
 };
 CollisionBody lappy_collision_bodies[1] = {
-    {{0.0f, 7.5f, 0.0f}, 7.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 7.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 const char *lappy_class_name = "TObjEneLappy";
 
-
 const NpcAnimationBinding lappy_resource_binding_desc = { NULL, lappy_motion_actions, 1, 3, 10 };
 
-const Vec lappy_target_zero_vec = {0.0f, 0.0f, 0.0f};
+const Vec lappy_target_zero_vec = { 0.0f, 0.0f, 0.0f };
 
 extern "C" __declspec(section ".data") f32 *lappy_variant_speed_ptr_table[2];
-
 
 #include <stddef.h>
 #include "pso/enemy/AreaSoundRemap.h"
 #include "pso/npc/TargetPlayerLookup.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-
-
-
 
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixStack.h>
@@ -292,6 +364,7 @@ void TObjEneLappy::play_walk_sound() {
         play_sound_effect(remap_area_sound_id(0x3D20C, 5), &position, 0, 0);
     }
 }
+
 void TObjEneLappy::run_task_stub() {}
 
 void TObjEneLappy::render() {
@@ -348,14 +421,15 @@ void TObjEneLappy::start_fleeing() {
     if (!(flags & LAPPY_FLEEING)) {
         this->lappy_flags = (flags | LAPPY_FLEEING);
         flee_turn_timer = 0;
-        this->flee_heading = (s32) (DEGREES_TO_ANGLE * (360.0f * random_ratio()));
+        this->flee_heading = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
     }
     this->mode = 1;
     this->move_phase = 3;
     clear_harmful_statuses();
     this->hp = 1;
-    this->actorFlags = (s32) (this->actorFlags & ~0xA00);
+    this->actorFlags = (s32)(this->actorFlags & ~0xA00);
 }
+
 void TObjEneLappy::update_dying() {
     clear_flag_1();
     advance_animation();
@@ -369,18 +443,19 @@ void TObjEneLappy::update_dying() {
         this->velocity.z *= 0.5f;
     }
 }
+
 void TObjEneLappy::run_death_reaction() {
     s16 flags;
-    this->actorFlags = (s32) (this->actorFlags & 0xFFFFFFC0);
+    this->actorFlags = (s32)(this->actorFlags & 0xFFFFFFC0);
     flags = this->lappy_flags;
     if (flags & LAPPY_FLEEING) {
         if (!(flags & LAPPY_FLEE_KILLED)) {
-            this->lappy_flags = (s16) (flags | LAPPY_FLEE_KILLED);
+            this->lappy_flags = (s16)(flags | LAPPY_FLEE_KILLED);
             play_sound_effect(remap_area_sound_id(0x3AD13, 5), &position, 0, 0);
             query_lobby_state();
             this->requested_action = 8;
         }
-    } else if ((s16) this->mode != 5) {
+    } else if ((s16)this->mode != 5) {
         this->mode = 5;
         this->requested_action = 7;
         if (!(this->lappy_flags & LAPPY_NO_EXPERIENCE)) {
@@ -418,17 +493,17 @@ void TObjEneLappy::update_hurt() {
 
 void TObjEneLappy::run_hit_reaction() {
     TObjPlayer *attacker;
-    this->actorFlags = (s32) (this->actorFlags & 0xFFDFFFFF);
+    this->actorFlags = (s32)(this->actorFlags & 0xFFDFFFFF);
     if (this->lappy_flags & LAPPY_FLEEING) {
         this->clear_actor_flags(0x23F);
         return;
     }
-    if ((s16) this->mode != 4) {
+    if ((s16)this->mode != 4) {
         this->mode = 4;
         this->requested_action = 6;
         attacker = get_player_by_client_id(this->attacker_id);
         if ((attacker != NULL) && !(xyz_distance_squared(&position, &attacker->position) < 10000.0f)) {
-            this->lappy_flags = (s16) (this->lappy_flags | LAPPY_FLEEING);
+            this->lappy_flags = (s16)(this->lappy_flags | LAPPY_FLEEING);
             set_flag_and_notify();
         }
         play_sound_effect(remap_area_sound_id(0x3B10F, 5), &position, 0, 0);
@@ -442,17 +517,17 @@ void TObjEneLappy::update_invuln_timer() {
     }
     update_collisions();
     if (this->timer-- < 0) {
-        this->actorFlags = (s32) (this->actorFlags & 0xFFFFFEFF);
-        this->timer = (s16) this->resetTimer;
-        this->referenceHp = (s16) this->hp;
+        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFEFF);
+        this->timer = (s16)this->resetTimer;
+        this->referenceHp = (s16)this->hp;
     }
 }
 
 void TObjEneLappy::run_miss_reaction() {
-    if ((s16) this->mode != 3) {
+    if ((s16)this->mode != 3) {
         this->mode = 3;
         this->requested_action = 1;
-        this->actorFlags = (s32) (this->actorFlags & 0xFF9FFFFF);
+        this->actorFlags = (s32)(this->actorFlags & 0xFF9FFFFF);
     }
 }
 
@@ -512,20 +587,21 @@ void TObjEneLappy::update_attacking() {
 
 void TObjEneLappy::run_attack_action() {
     u16 id;
-    if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) && !test_actor_flags(0xA02) && ((s16) this->mode != 2)) {
+    if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) && !test_actor_flags(0xA02) && ((s16)this->mode != 2)) {
         this->mode = 2;
         this->requested_action = 5;
         this->phase = 0;
         this->actorFlags |= 0x200000;
-        if ((s16) this->last_attack_target != (s32) (id = this->targetId)) {
-            this->last_attack_target = (s16) id;
+        if ((s16)this->last_attack_target != (s32)(id = this->targetId)) {
+            this->last_attack_target = (s16)id;
             this->attack_streak = 0;
         } else {
-            this->attack_streak = (s16) (this->attack_streak + 1);
+            this->attack_streak = (s16)(this->attack_streak + 1);
         }
         this->pad_388 = 0;
     }
 }
+
 #pragma push
 #pragma opt_common_subs off
 
@@ -561,7 +637,8 @@ void TObjEneLappy::update_moving() {
                     pad_39c = 0.0f;
                 }
                 params = movementParameters;
-                if (params->search_range * params->search_range < dist || dist < params->move_speed * params->move_speed) {
+                if (params->search_range * params->search_range < dist ||
+                    dist < params->move_speed * params->move_speed) {
                     target = NULL;
                 }
             } else {
@@ -580,7 +657,8 @@ void TObjEneLappy::update_moving() {
                 }
                 turn_toward_direction(movementParameters->turn_speed, &velocity);
                 params = movementParameters;
-                if (params->search_range * params->search_range < dist || dist < params->move_speed * params->move_speed) {
+                if (params->search_range * params->search_range < dist ||
+                    dist < params->move_speed * params->move_speed) {
                     target = NULL;
                 }
             } else {
@@ -605,7 +683,10 @@ void TObjEneLappy::update_moving() {
             if (flags == 1U) {
                 enemy_set_heading_velocity(3.5f * movementParameters->move_speed, this, rotation.y);
                 flee_turn_timer++;
-                if (((f32)flee_turn_timer > 15.0f) && (find_nearest_visible_player(this, &probe, 300.0f) != NO_ENTITY_ID) && (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(probe.x, probe.z))) < ANGLE_DEGREES(15))) {
+                if (((f32)flee_turn_timer > 15.0f) &&
+                    (find_nearest_visible_player(this, &probe, 300.0f) != NO_ENTITY_ID) &&
+                    (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(probe.x, probe.z))) <
+                     ANGLE_DEGREES(15))) {
                     if (random_ratio() >= 0.5f) {
                         turn = -ANGLE_DEGREES(90);
                     } else {
@@ -636,7 +717,7 @@ void TObjEneLappy::update_moving() {
 void TObjEneLappy::run_move_action() {
     TObjChara *chased;
     if (!(this->lappy_flags & (LAPPY_FLEEING | LAPPY_FALLING)) && !(this->actorFlags & 0xA00)) {
-        if ((s16) this->mode != 1) {
+        if ((s16)this->mode != 1) {
             chased = this->target;
             if (chased != NULL) {
                 if (select_enemy_destination(this, chased->body_center, 1) == 1) {
@@ -652,7 +733,7 @@ void TObjEneLappy::run_move_action() {
                     this->down_timer = 0;
                     this->idle_mode = 0U;
                     this->mode = 1;
-                    this->actorFlags = (s32) (this->actorFlags & 0xFFDBFFFF);
+                    this->actorFlags = (s32)(this->actorFlags & 0xFFDBFFFF);
                 }
             }
         }
@@ -662,6 +743,7 @@ void TObjEneLappy::run_move_action() {
 
 #pragma push
 #pragma opt_common_subs on
+
 void TObjEneLappy::update_idle_state() {
     f32 range;
 
@@ -732,6 +814,7 @@ void TObjEneLappy::update_idle_state() {
         }
     }
 }
+
 #pragma pop
 
 void TObjEneLappy::run_idle_action() {
@@ -749,7 +832,7 @@ void TObjEneLappy::run_idle_action() {
         if (this->mode != 0) {
             this->mode = 0;
             this->phase = 0;
-            switch ((s8) this->idle_mode) {
+            switch ((s8)this->idle_mode) {
             case 0:
                 this->requested_action = 3;
                 break;
@@ -873,22 +956,20 @@ void TObjEneLappy::run_task() {
     }
     if (test_actor_flags(0x800) && !(lappy_flags & 2)) {
         down_timer++;
-        if (is_actor_cadence_frame(30) && (((u16)find_nearest_visible_player(this, NULL, 120.0f) == NO_ENTITY_ID) || (down_timer >= 900))) {
+        if (is_actor_cadence_frame(30) &&
+            (((u16)find_nearest_visible_player(this, NULL, 120.0f) == NO_ENTITY_ID) || (down_timer >= 900))) {
             start_fleeing();
             requested_action = 9;
         }
     }
 }
+
 #pragma pop
-
-
-
 
 void *TObjEneLappy::create(EnemyPlacement *set) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneLappy(control, set);
 }
-
 
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
@@ -922,7 +1003,6 @@ void TObjEneLappy::free_resources() {
         rappy_bml_resource = NULL;
     }
 }
-
 
 void TObjEneLappy::load_resources() {
     int rare;
@@ -992,18 +1072,20 @@ void TObjEneLappy::load_resources() {
         BmlResource *res = rappy_bml_resource;
         NpcAnimationBinding d = lappy_resource_binding_desc;
         d.motions = res->motions;
-        TObjNpcEnemy::register_animated_chunk(5, rappy_bml_resource->models[0].model, rappy_bml_resource->models[0].texlist, &d, 10.0f, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(5, rappy_bml_resource->models[0].model,
+                                              rappy_bml_resource->models[0].texlist, &d, 10.0f, 0.0f);
         if (get_episode() == EPISODE_1) {
-            TObjNpcEnemy::register_animated_chunk(6, rappy_bml_resource->models[0].model, rappy_alternate_texture_list, &d, 10.0f, 0.0f);
+            TObjNpcEnemy::register_animated_chunk(6, rappy_bml_resource->models[0].model, rappy_alternate_texture_list,
+                                                  &d, 10.0f, 0.0f);
         } else {
-            TObjNpcEnemy::register_animated_chunk(6, rappy_bml_resource->models[1].model, rappy_bml_resource->models[1].texlist, &d, 10.0f, 0.0f);
+            TObjNpcEnemy::register_animated_chunk(6, rappy_bml_resource->models[1].model,
+                                                  rappy_bml_resource->models[1].texlist, &d, 10.0f, 0.0f);
         }
     }
 }
 
 __declspec(section ".rodata") const char re3_b_lappy_base_niji_gvm[] = "re3_b_lappy_base_niji.gvm";
 __declspec(section ".rodata") const char re3_b_lappy_base_ao_gvm[] = "re3_b_lappy_base_ao.gvm";
-
 
 TObjEneLappy::~TObjEneLappy() {
     free_collision_body_parts(this);
@@ -1012,11 +1094,11 @@ TObjEneLappy::~TObjEneLappy() {
 #pragma defer_codegen on
 
 void TObjEneLappy::set_flag_1() {
-    this->lappy_flags = (s16) (this->lappy_flags | LAPPY_NODE_VISIBLE);
+    this->lappy_flags = (s16)(this->lappy_flags | LAPPY_NODE_VISIBLE);
 }
 
 void TObjEneLappy::clear_flag_1() {
-    this->lappy_flags = (s16) (this->lappy_flags & ~LAPPY_NODE_VISIBLE);
+    this->lappy_flags = (s16)(this->lappy_flags & ~LAPPY_NODE_VISIBLE);
 }
 
 void TObjEneLappy::set_speed_params(s32 variant) {
@@ -1041,7 +1123,9 @@ void TObjEneLappy::set_speed_params(s32 variant) {
     texlist = textures;
 }
 
-int TObjEneLappy::test_flag_256() { return 0; }
+int TObjEneLappy::test_flag_256() {
+    return 0;
+}
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) < (hi) ? (x) : (hi)))
 
@@ -1106,7 +1190,8 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
         actorFlags &= ~0x800000;
         bodies->flags &= ~1;
     }
-    bind_enemy_combat_stats(lappy_boss_stats_handles[variant], lappy_boss_stats_ptrs_b[variant], lappy_object_handles[variant]);
+    bind_enemy_combat_stats(lappy_boss_stats_handles[variant], lappy_boss_stats_ptrs_b[variant],
+                            lappy_object_handles[variant]);
     apply_variant_speeds();
     hp = hpmax;
     tp = tpmax;

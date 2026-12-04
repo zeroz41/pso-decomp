@@ -1,6 +1,5 @@
 // Emit the follower vtable before the status-icon jump table.
 
-
 #include "pso/ui/window/WindowSpritePart.h"
 #include "types.h"
 #include "pso/system/NinjaTypes.h"
@@ -16,12 +15,16 @@
 #include "pso/ui/window/WindowLayoutEntries.h"
 
 ComCardFollowerLayout com_card_follower_layout_entries = {
-    1, 1,
-    {6, {0.0f, 0.0f}, {32.0f, 28.0f}, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4},
+    1,
+    1,
+    { 6, { 0.0f, 0.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
 };
 
 WindowDescriptor com_card_follower_window_descriptor = {
-    {32.0f, 28.0f}, 70050.0f, &com_card_follower_layout_entries, 0x82B,
+    { 32.0f, 28.0f },
+    70050.0f,
+    &com_card_follower_layout_entries,
+    0x82B,
 };
 
 void request_active_window_close(void) {

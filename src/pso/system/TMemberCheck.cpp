@@ -19,7 +19,7 @@
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
 
-__declspec(section ".data") f32 member_name_window_pos[2] = {219.0f, 100.0f};
+__declspec(section ".data") f32 member_name_window_pos[2] = { 219.0f, 100.0f };
 
 extern "C" {
 const char *member_check_name_ptr = "TMemberCheck";
@@ -27,7 +27,7 @@ extern const char *member_check_name_ptr;
 }
 s32 TMemberCheck::previous_member_count;
 
-TMemberCheck::TMemberCheck(TObject* parent) : TObject(parent) {
+TMemberCheck::TMemberCheck(TObject *parent) : TObject(parent) {
     m_name = member_check_name_ptr;
     member_window = 0;
     memset(names, 0, sizeof(names));
@@ -57,7 +57,8 @@ void TMemberCheck::open_member_name_window() {
         ((TWindowBase *)member_window)->close();
         member_window = 0;
     }
-    member_window = create_check_box_window_for_local_client((const NJS_POINT2 *)get_window_layout_position(189), member_name_window_pos);
+    member_window = create_check_box_window_for_local_client((const NJS_POINT2 *)get_window_layout_position(189),
+                                                             member_name_window_pos);
     if (member_window != 0) {
         member_window->disable_input();
         member_window->set_close_flag();
@@ -82,7 +83,7 @@ void TMemberCheck::update_member_proximity() {
         designated_player = get_player_by_client_id(designated_client_id);
         i = 0;
         do {
-            if (i != (s32) designated_client_id) {
+            if (i != (s32)designated_client_id) {
                 player = get_player_by_client_id(i);
                 if (player != 0) {
                     if (xz_distance_squared(&designated_player->position, &player->position) <= 625.0f) {
@@ -144,7 +145,7 @@ s32 is_near_designated_player(void) {
     TObjPlayer *player;
     TObjPlayer *designated_player;
     s32 area;
-    if ((s32) designated_client_id == (s32) local_client_id) {
+    if ((s32)designated_client_id == (s32)local_client_id) {
         return 0;
     }
     player = get_player_by_client_id(local_client_id);
@@ -162,12 +163,18 @@ s32 is_near_designated_player(void) {
     return (u32)__cntlzw((u32)((xz_distance_squared(&player->position, &designated_player->position) > 625.0f))) >> 5;
 }
 
-s32 get_offline_instance(s32 client_id) { return THunterGuildSeqOffline::instance_table[client_id]; }
+s32 get_offline_instance(s32 client_id) {
+    return THunterGuildSeqOffline::instance_table[client_id];
+}
 
 THunterGuildSeqOffline *THunterGuildSeqOffline::create(TObjPlayer *player) {
     return new THunterGuildSeqOffline(tl_05, player);
 }
 
-s32 get_online_server_instance(s32 client_id) { return hunter_guild_online_server_instance_table[client_id]; }
+s32 get_online_server_instance(s32 client_id) {
+    return hunter_guild_online_server_instance_table[client_id];
+}
 
-s32 get_online_client_instance(s32 client_id) { return hunter_guild_online_client_instance_table[client_id]; }
+s32 get_online_client_instance(s32 client_id) {
+    return hunter_guild_online_client_instance_table[client_id];
+}

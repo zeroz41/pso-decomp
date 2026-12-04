@@ -23,15 +23,13 @@
 extern "C" {
 
 const char *bm_o_explosive_machine_model_names[] = {
-    "fs_obj_bapipe.gj", "fs_obj_bapipe_a.gj", "fs_obj_bapipe_b.gj",
-    "fs_obj_baswitch.gj", "fs_obj_baswitch_a.gj", "fs_obj_baswitch_b.gj",
-    "fs_obj_batank.gj", "fs_obj_batank_a.gj", "fs_obj_batank_b.gj", NULL
+    "fs_obj_bapipe.gj",     "fs_obj_bapipe_a.gj", "fs_obj_bapipe_b.gj", "fs_obj_baswitch.gj", "fs_obj_baswitch_a.gj",
+    "fs_obj_baswitch_b.gj", "fs_obj_batank.gj",   "fs_obj_batank_a.gj", "fs_obj_batank_b.gj", NULL
 };
-__declspec(section ".sdata") const char *bm_o_explosive_machine_motion_names[] = {NULL};
-BmlResourceDescriptor explosive_machine_resource_desc = {
-    "bm_o_explosive_machine.bml", bm_o_explosive_machine_model_names,
-    bm_o_explosive_machine_motion_names, 9, 0
-};
+__declspec(section ".sdata") const char *bm_o_explosive_machine_motion_names[] = { NULL };
+BmlResourceDescriptor explosive_machine_resource_desc = { "bm_o_explosive_machine.bml",
+                                                          bm_o_explosive_machine_model_names,
+                                                          bm_o_explosive_machine_motion_names, 9, 0 };
 __declspec(section ".rodata") const char explosive_machine_class_name_string[] = "TOExplosiveMachine";
 __declspec(section ".rodata") const char explosive_machine01_class_name_string[] = "TOExplosiveMachine01";
 __declspec(section ".rodata") const char explosive_machine02_class_name_string[] = "TOExplosiveMachine02";
@@ -41,9 +39,7 @@ const char *explosive_machine01_class_name = explosive_machine01_class_name_stri
 const char *explosive_machine02_class_name = explosive_machine02_class_name_string;
 const char *explosive_machine03_class_name = explosive_machine03_class_name_string;
 BmlResource *explosive_machine_model_archive;
-
 }
-
 
 TOExplosiveMachine::TOExplosiveMachine() : TObjBase(tl_05) {
     m_name = explosive_machine_class_name;
@@ -91,16 +87,32 @@ void TOExplosiveMachine::run_task() {
         TObjPlayer *player = get_player_by_client_id(client);
         if (player != NULL && !player->test_actor_flags(0x800) &&
             horizontal_distance_squared(&player->position, &position) <= trigger_radius * trigger_radius) {
-            const TObjChipParams first = {
-                0.5f, 0.03f, 0.2f, {position.x, position.y, position.z}, {3, 5, 3},
-                {0x800, 0x100, 0x800}, 7, 50, -100, 1,
-                debris_models[0], debris_textures[0], 22
-            };
-            const TObjChipParams second = {
-                0.5f, 0.03f, 0.2f, {position.x, position.y, position.z}, {3, 5, 3},
-                {0x800, 0x100, 0x800}, 7, 50, -100, 1,
-                debris_models[1], debris_textures[1], 22
-            };
+            const TObjChipParams first = { 0.5f,
+                                           0.03f,
+                                           0.2f,
+                                           { position.x, position.y, position.z },
+                                           { 3, 5, 3 },
+                                           { 0x800, 0x100, 0x800 },
+                                           7,
+                                           50,
+                                           -100,
+                                           1,
+                                           debris_models[0],
+                                           debris_textures[0],
+                                           22 };
+            const TObjChipParams second = { 0.5f,
+                                            0.03f,
+                                            0.2f,
+                                            { position.x, position.y, position.z },
+                                            { 3, 5, 3 },
+                                            { 0x800, 0x100, 0x800 },
+                                            7,
+                                            50,
+                                            -100,
+                                            1,
+                                            debris_models[1],
+                                            debris_textures[1],
+                                            22 };
             spawn_particle_effect(&position, 69);
             spawn_particle_effect(&position, 70);
             new TObjChip(tl_05, &first);

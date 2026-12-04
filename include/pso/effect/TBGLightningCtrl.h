@@ -17,7 +17,7 @@ public:
     static const char *class_name;
     static const s32 bolt_first_texture[3];
 
-    s8 bolt_set;    // which of the two bolt animations in bg_lightning.gvm
+    s8 bolt_set; // which of the two bolt animations in bg_lightning.gvm
     s8 frame;
     Vec position;
     f32 size;
@@ -33,7 +33,7 @@ struct TBGLightningCtrl : public TObjBase {
     void spawn_lightning_at_angle(s32 angle);
     virtual void run_task();
     virtual void render();
-    s32 strike_timer;   // frames until the next strike
+    s32 strike_timer; // frames until the next strike
     static void *create(ObjectSetData *set_data);
     static void destroy_instance();
     static const char *class_name;

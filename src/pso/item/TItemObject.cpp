@@ -23,15 +23,18 @@
 #include "pso/player/PlayerSlots.h"
 #include "ArrayCount.h"
 
-
 extern "C" {
 const char *TItemObject_name = "TItemObject";
 }
 extern const char *TItemObject_name;
 
-LockOnTargetRecord *LockOnTargetRecordList::get_record(s32 index) { return &records[index]; }
+LockOnTargetRecord *LockOnTargetRecordList::get_record(s32 index) {
+    return &records[index];
+}
 
-u16 LockOnTargetRecord::get_entity_id() { return id; }
+u16 LockOnTargetRecord::get_entity_id() {
+    return id;
+}
 
 void G_UseStarAtomizer_6x66::init_header() {
     header.subcommand = 0x66;
@@ -53,7 +56,9 @@ void G_UseStarAtomizer_6x66::bswap() {
     }
 }
 
-s32 TItem::get_item_flags() { return this->item_flags; }
+s32 TItem::get_item_flags() {
+    return this->item_flags;
+}
 
 s32 TItemObject::get_amount() {
     return encoded_amount ^ (s32)(uaddr)&encoded_amount;
@@ -223,30 +228,44 @@ s32 get_tool_palette_index(TItem *item) {
         switch (group) {
         case 0:
             switch (index) {
-            case 0: return 0;
-            case 1: return 1;
-            case 2: return 2;
+            case 0:
+                return 0;
+            case 1:
+                return 1;
+            case 2:
+                return 2;
             }
             break;
         case 1:
             switch (index) {
-            case 0: return 3;
-            case 1: return 4;
-            case 2: return 5;
+            case 0:
+                return 3;
+            case 1:
+                return 4;
+            case 2:
+                return 5;
             }
             break;
         case 6:
             switch (index) {
-            case 0: return 6;
-            case 1: return 7;
+            case 0:
+                return 6;
+            case 1:
+                return 7;
             }
             break;
-        case 3: return 8;
-        case 4: return 9;
-        case 5: return 10;
-        case 7: return 11;
-        case 8: return 12;
-        default: return -1;
+        case 3:
+            return 8;
+        case 4:
+            return 9;
+        case 5:
+            return 10;
+        case 7:
+            return 11;
+        case 8:
+            return 12;
+        default:
+            return -1;
         }
     }
     return -1;
@@ -262,7 +281,9 @@ u8 TItemObject::get_pmt_amount() {
     return pmt->amount;
 }
 
-u8 TItemObject::get_technique() { return technique; }
+u8 TItemObject::get_technique() {
+    return technique;
+}
 
 void TItemObject::set_amount(s32 amount) {
     encoded_amount = amount ^ (s32)(uaddr)&encoded_amount;

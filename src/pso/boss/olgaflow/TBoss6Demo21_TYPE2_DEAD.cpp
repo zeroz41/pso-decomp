@@ -30,22 +30,25 @@
 #include "AngleUnits.h"
 
 const char TBoss6Demo21_TYPE2_DEAD::class_name_string[] = "TBoss6Demo21_TYPE2_DEAD";
-extern "C" const Vec boss6_type2_dead_origin = {-10000.0f, 0.0f, 0.0f};
-extern "C" const Vec boss6_type2_dead_burst_offset = {0.0f, 0.0f, -142.0f};
-extern "C" const Vec boss6_type2_dead_final_offset = {0.0f, -2.0f, 6.4f};
-extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_a[] = {{36}, {-1}};
-extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_b[] = {{25}, {-1}};
-extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_c[] = {{2}, {3}, {-1}};
-extern "C" const Angle3 boss6_type2_dead_camera_angles = {0, 0, 0};
-extern "C" const CameraPlayback boss6_type2_dead_camera_script = {1, 1, 0, 0.0f, 0.7f};
-extern "C" const EmitterSchedule boss6_type2_death_emitter_ranges[4] = {{0, 0x8E, 0x228}, {0xFA, 0x13A, 0x22A}, {0x11D, 0x1AC, 0x22E}, {0xF2, 0x13A, 0x179}};
-extern "C" const u32 boss6_type2_dead_trail_colors[3] = {0xffff4000, 0xffffff60, 0xffff4000};
+extern "C" const Vec boss6_type2_dead_origin = { -10000.0f, 0.0f, 0.0f };
+extern "C" const Vec boss6_type2_dead_burst_offset = { 0.0f, 0.0f, -142.0f };
+extern "C" const Vec boss6_type2_dead_final_offset = { 0.0f, -2.0f, 6.4f };
+extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_a[] = { { 36 }, { -1 } };
+extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_b[] = { { 25 }, { -1 } };
+extern "C" const ModelNodePositionEntry boss6_type2_death_effect_desc_c[] = { { 2 }, { 3 }, { -1 } };
+extern "C" const Angle3 boss6_type2_dead_camera_angles = { 0, 0, 0 };
+extern "C" const CameraPlayback boss6_type2_dead_camera_script = { 1, 1, 0, 0.0f, 0.7f };
+extern "C" const EmitterSchedule boss6_type2_death_emitter_ranges[4] = {
+    { 0, 0x8E, 0x228 }, { 0xFA, 0x13A, 0x22A }, { 0x11D, 0x1AC, 0x22E }, { 0xF2, 0x13A, 0x179 }
+};
+extern "C" const u32 boss6_type2_dead_trail_colors[3] = { 0xffff4000, 0xffffff60, 0xffff4000 };
 const char *TBoss6Demo21_TYPE2_DEAD::name = TBoss6Demo21_TYPE2_DEAD::class_name_string;
 #pragma pool_data off
 
 TBoss6Demo21_TYPE2_DEAD *TBoss6Demo21_TYPE2_DEAD::create(TBoss6PlotFalz *plot, const Vec *target) {
     return new TBoss6Demo21_TYPE2_DEAD(plot, target);
 }
+
 #pragma push
 #pragma opt_common_subs off
 
@@ -90,6 +93,7 @@ TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec
     frame = 0.0f;
     timer = 0;
 }
+
 #pragma pop
 
 TBoss6Demo21_TYPE2_DEAD::~TBoss6Demo21_TYPE2_DEAD() {
@@ -233,6 +237,7 @@ void TBoss6Demo21_TYPE2_DEAD::run_task() {
         queue_destruction();
     }
 }
+
 #pragma pop
 
 void TBoss6Demo21_TYPE2_DEAD::render() {
@@ -251,7 +256,7 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_4() {
     } else if (t >= 271) {
         fade = 0.0f;
     } else {
-        fade = (f32) (271 - t) / 14.0f;
+        fade = (f32)(271 - t) / 14.0f;
     }
     if (0.0f != fade) {
         if (fade < 1.0f) {
@@ -273,7 +278,6 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_4() {
 }
 
 void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_5() {
-
     f32 f;
     s32 t;
 
@@ -285,7 +289,7 @@ void TBoss6Demo21_TYPE2_DEAD::draw_fading_model_5() {
         } else if (t > 257 && t < 271) {
             f = (f32)(t - 257) / 14.0f;
         } else if (t > 285 && t < 300) {
-            f = (f32) (300 - t) / 15.0f;
+            f = (f32)(300 - t) / 15.0f;
         }
     }
     if (0.0f != f) {

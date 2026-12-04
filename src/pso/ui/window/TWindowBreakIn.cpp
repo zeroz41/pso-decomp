@@ -14,29 +14,33 @@
 const char *TWindowBreakIn::class_name = "TWindowBreakIn";
 
 BreakInWindowLayout window_break_in_layout_entries = {
-    8, 1,
+    8,
+    1,
     {
-        {6, {72.0f, 0.0f}, {40.0f, 30.0f}, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6},
-        {6, {76.0f, 0.0f}, {32.0f, 30.0f}, 185.0f, 62.0f, 0.6f, -1, &hud_texlist, 0, 10},
-        {6, {48.0f, 0.0f}, {40.0f, 30.0f}, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6},
-        {6, {52.0f, 0.0f}, {32.0f, 30.0f}, 224.0f, 185.0f, 0.6f, -1, &hud_texlist, 0, 10},
-        {6, {24.0f, 0.0f}, {40.0f, 30.0f}, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6},
-        {6, {28.0f, 0.0f}, {32.0f, 30.0f}, 224.0f, 152.0f, 0.6f, -1, &hud_texlist, 0, 10},
-        {6, {0.0f, 0.0f}, {40.0f, 30.0f}, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6},
-        {6, {4.0f, 0.0f}, {32.0f, 30.0f}, 224.0f, 119.0f, 0.6f, -1, &hud_texlist, 0, 10},
+        { 6, { 72.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
+        { 6, { 76.0f, 0.0f }, { 32.0f, 30.0f }, 185.0f, 62.0f, 0.6f, -1, &hud_texlist, 0, 10 },
+        { 6, { 48.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
+        { 6, { 52.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 185.0f, 0.6f, -1, &hud_texlist, 0, 10 },
+        { 6, { 24.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
+        { 6, { 28.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 152.0f, 0.6f, -1, &hud_texlist, 0, 10 },
+        { 6, { 0.0f, 0.0f }, { 40.0f, 30.0f }, 137.0f, 203.0f, 0.4f, -1, &hud_texlist, 0, 6 },
+        { 6, { 4.0f, 0.0f }, { 32.0f, 30.0f }, 224.0f, 119.0f, 0.6f, -1, &hud_texlist, 0, 10 },
     },
 };
 
 WindowDescriptor window_break_in_layout = {
-    {112.0f, 30.0f}, 50000.0f, &window_break_in_layout_entries, 0x823,
+    { 112.0f, 30.0f },
+    50000.0f,
+    &window_break_in_layout_entries,
+    0x823,
 };
 
 s32 is_guild_card_receive_active(void) {
-    return ((u16) short_mail_flags >> 1U) & 1;
+    return ((u16)short_mail_flags >> 1U) & 1;
 }
 
 s32 is_com_card_active(void) {
-    return ((u16) short_mail_flags >> 2U) & 1;
+    return ((u16)short_mail_flags >> 2U) & 1;
 }
 
 s32 TWindowSubShortMail::is_active() {
@@ -44,16 +48,21 @@ s32 TWindowSubShortMail::is_active() {
 }
 
 s32 is_trade_active(void) {
-    return ((u16) short_mail_flags >> 3U) & 1;
+    return ((u16)short_mail_flags >> 3U) & 1;
 }
 
-TWindowBreakIn::TWindowBreakIn() : TWindowBase((u8 *)&window_break_in_layout, (s16)(4), (u8 *)(get_window_layout_position(170))) {
+TWindowBreakIn::TWindowBreakIn()
+    : TWindowBase((u8 *)&window_break_in_layout, (s16)(4), (u8 *)(get_window_layout_position(170))) {
     m_name = TWindowBreakIn::class_name;
 }
 
 TWindowBreakIn::~TWindowBreakIn() {}
 
-void TWindowBreakIn::run_task() { update_entry_visibility(); update_window(); update_window_entry_list(&entry_list); }
+void TWindowBreakIn::run_task() {
+    update_entry_visibility();
+    update_window();
+    update_window_entry_list(&entry_list);
+}
 
 void TWindowBreakIn::render() {
     WindowDrawContext *context = draw_default_entry();

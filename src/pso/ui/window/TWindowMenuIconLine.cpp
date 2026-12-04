@@ -52,11 +52,13 @@
 const char *TWindowMenuIconLine::class_name = "TWindowMenuIconLine";
 
 extern "C" {
-s32 list_window_layout[3] = {1, 0, 8};
+s32 list_window_layout[3] = { 1, 0, 8 };
 WindowDescriptor list_window_descriptor = {
-    {0.0f, 0.0f}, 50050.0f, list_window_layout, 3,
+    { 0.0f, 0.0f },
+    50050.0f,
+    list_window_layout,
+    3,
 };
-
 }
 
 void TWindowMenuInfomation::add_text_entry(const char *label_text, s32 id) {
@@ -130,11 +132,17 @@ s32 TWindowMenuInfomation::update_selected_entry() {
     return ((LabelValueRow *)get_array_entry(index))->get_entry_id();
 }
 
-int TWindowLayoutEntry::is_flag80_set() const { return flags & 0x80; }
+int TWindowLayoutEntry::is_flag80_set() const {
+    return flags & 0x80;
+}
 
-void TWindowMenuIconLine::clear_close_flag() { state_flags &= ~0x80; }
+void TWindowMenuIconLine::clear_close_flag() {
+    state_flags &= ~0x80;
+}
 
-void TWindowMenuIconLine::enable_input() { state_flags &= ~0x40; }
+void TWindowMenuIconLine::enable_input() {
+    state_flags &= ~0x40;
+}
 
 // The default form: the list window descriptor of this unit.
 TWindowMenuIconLine::TWindowMenuIconLine(u8 *parent, u32 count, s16 client)
@@ -159,34 +167,40 @@ void TWindowMenuIconLine::run_task() {
     ControllerInputContext *input;
     ControllerInputContext *pad;
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32) this->client_index));
+    controller_index = is_player_input_active(((s32)this->client_index));
     if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
         if (this->state_flags & 0x10) {
             input = &controller_input_state.controllers[controller_index];
-            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 this->move_cursor();
             }
-            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 this->move_cursor_next();
             }
         } else {
             pad = &controller_input_state.controllers[controller_index];
-            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 this->move_cursor();
             }
-            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 this->move_cursor_next();
             }
         }
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, 4) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             this->handle_open();
         }
-        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             this->set_flag4();
         }
     }
-    if ((f32) this->open_tick >= 7.5f) {
+    if ((f32)this->open_tick >= 7.5f) {
         if (status_display != NULL) {
             status_display->update();
         }
@@ -208,10 +222,7 @@ void TWindowMenuIconLine::render() {
 
     draw_context = get_draw_context();
     draw_window_frame(draw_context);
-    draw_visible_window_entries(
-        this,
-        &entry_list,
-        draw_context);
+    draw_visible_window_entries(this, &entry_list, draw_context);
     this->draw_selected_list_entry(draw_context);
     if (this->status_display != NULL) {
         this->status_display->render(draw_context);
@@ -264,30 +275,26 @@ void TWindowMenuIconLine::draw_selected_list_entry(WindowDrawContext *context) {
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowMenuIconLine::update_scroll_offset() {
-  WindowTextEntry *entry;
-  f32 target_y;
-  u32 n;
-  if ((this->state_flags) & 0x20)
-  {
-    entry = (WindowTextEntry *)get_array_entry(this->cursor);
-    target_y = entry->y;
-  }
-  else
-  {
-    target_y = 0.0f;
-  }
-  n = this->tween_ticks;
-  if (n == 0)
-  {
-    this->scroll_offset[1] = target_y;
-  }
-  else
-  {
-    FUSED_ADD_TO(target_y, 0.5f, (this->target_size[1]) - (this->frame_size[1]));
-    this->scroll_offset[1] += (target_y - (this->scroll_offset[1])) / ((f32) n);
-  }
+    WindowTextEntry *entry;
+    f32 target_y;
+    u32 n;
+    if ((this->state_flags) & 0x20) {
+        entry = (WindowTextEntry *)get_array_entry(this->cursor);
+        target_y = entry->y;
+    } else {
+        target_y = 0.0f;
+    }
+    n = this->tween_ticks;
+    if (n == 0) {
+        this->scroll_offset[1] = target_y;
+    } else {
+        FUSED_ADD_TO(target_y, 0.5f, (this->target_size[1]) - (this->frame_size[1]));
+        this->scroll_offset[1] += (target_y - (this->scroll_offset[1])) / ((f32)n);
+    }
 }
+
 #pragma pop
 
 void TWindowMenuIconLine::clamp_item_list_scroll() {
@@ -304,16 +311,18 @@ void TWindowMenuIconLine::clamp_item_list_scroll() {
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowMenuIconLine::center_list_selection() {
     f32 target;
 
     if ((this->scroll_bar != 0U) && (this->tween_ticks == 0U)) {
         f32 t = (this->frame_size[1] - 16.0f) - 10.0f;
-        target = 9.0f + (f32) (this->cursor * 20);
+        target = 9.0f + (f32)(this->cursor * 20);
         FUSED_SUB_FROM(target, 0.5f, t);
         scroll_offset[1] += target - scroll_offset[1];
     }
 }
+
 #pragma pop
 
 void TWindowMenuIconLine::shrink_to_selected_entry() {
@@ -347,7 +356,7 @@ void TWindowMenuIconLine::ensure_status_display(const char *title) {
     if (this->status_display == NULL) {
         heading = new WindowHeading(title, this->client_index);
         this->status_display = heading;
-        (this->window_flags) = (s32) ((this->window_flags) | 0x40);
+        (this->window_flags) = (s32)((this->window_flags) | 0x40);
     }
 }
 
@@ -390,7 +399,7 @@ void TWindowMenuIconLine::move_cursor() {
             }
             candidate = this->entry_capacity - 1;
         }
-        if (candidate == (s16) this->cursor) {
+        if (candidate == (s16)this->cursor) {
             return;
         }
         if (is_entry_selectable(candidate)) {
@@ -407,13 +416,13 @@ void TWindowMenuIconLine::move_cursor_next() {
     candidate = this->cursor;
     while (1) {
         candidate += 1;
-        if (candidate >= (s16) this->entry_capacity) {
+        if (candidate >= (s16)this->entry_capacity) {
             if (this->state_flags & 1) {
                 return;
             }
             candidate = 0;
         }
-        if (candidate == (s16) this->cursor) {
+        if (candidate == (s16)this->cursor) {
             return;
         }
         if (is_entry_selectable(candidate)) {
@@ -433,7 +442,7 @@ void TWindowMenuIconLine::handle_open() {
     if (!(this->state_flags & 0x100)) {
         play_sound_effect(0x52D01, 0, 0, 0);
     }
-    this->state_flags = (u16) (this->state_flags | 2);
+    this->state_flags = (u16)(this->state_flags | 2);
     if (this->status_display != NULL) {
         this->status_display->set_state(2);
     }
@@ -442,30 +451,29 @@ void TWindowMenuIconLine::handle_open() {
 void TWindowMenuIconLine::set_flag4() {
     if (!(this->state_flags & 8) && !is_decided()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state_flags = (u16) (this->state_flags | 4);
+        this->state_flags = (u16)(this->state_flags | 4);
     }
 }
 
 void TWindowMenuIconLine::draw_item_list_capacity(WindowDrawContext *context, s32 current_items, s32 capacity) {
-  u8 advance;
-  NJS_POINT2 pt;
-  if (context->open_tick >= 0)
-  {
-    pt.x = (166.0f + context->x) - 8.0f;
-    pt.y = context->y - 13.0f;
-    draw_window_tab(context, &pt.x, -60.0f, 0);
-    pt.x += 50.0f;
-    pt.y += 4.0f;
-    set_text_draw_params(context, 0, 0, (f32)(-1.0f / (0.1794f + context->depth)), 100000.0f);
-    text_builder_reset();
-    text_builder_append_int(current_items);
-    pt.x -= (f32) calc_text_width(get_shared_text_buffer());
-    advance = get_font_char_advance(map_char_to_font_code(0x2F));
-    pt.x = __fnmsubs(0.5f, advance, pt.x);
-    text_builder_append("/");
-    text_builder_append_int(capacity);
-    draw_window_text((f32 *)&pt, get_shared_text_buffer(), -1, 0, 100000.0f);
-  }
+    u8 advance;
+    NJS_POINT2 pt;
+    if (context->open_tick >= 0) {
+        pt.x = (166.0f + context->x) - 8.0f;
+        pt.y = context->y - 13.0f;
+        draw_window_tab(context, &pt.x, -60.0f, 0);
+        pt.x += 50.0f;
+        pt.y += 4.0f;
+        set_text_draw_params(context, 0, 0, (f32)(-1.0f / (0.1794f + context->depth)), 100000.0f);
+        text_builder_reset();
+        text_builder_append_int(current_items);
+        pt.x -= (f32)calc_text_width(get_shared_text_buffer());
+        advance = get_font_char_advance(map_char_to_font_code(0x2F));
+        pt.x = __fnmsubs(0.5f, advance, pt.x);
+        text_builder_append("/");
+        text_builder_append_int(capacity);
+        draw_window_text((f32 *)&pt, get_shared_text_buffer(), -1, 0, 100000.0f);
+    }
 }
 
 void set_menu_icon_line_flags(s32 flags) {
@@ -640,9 +648,10 @@ void TWindowSubShortCutList::draw_entry(s32 index, s32 status_style, const char 
     u8 status_icon;
     u8 category_icon;
 
-    if ((s16) this->entry_count < (s16) this->entry_capacity) {
+    if ((s16)this->entry_count < (s16)this->entry_capacity) {
         get_shortcut_entry_codes(index, &status_icon, &category_icon, this->client_index);
-        ((ItemListRow *)get_array_entry(this->entry_count))->init_entry(status_icon, category_icon, status_style, src, item);
+        ((ItemListRow *)get_array_entry(this->entry_count))
+            ->init_entry(status_icon, category_icon, status_style, src, item);
         this->entry_count = (this->entry_count + 1);
     }
 }
@@ -694,7 +703,7 @@ void TWindowMenuIconLine::calc_content_extent() {
         if (scroll_bar != NULL) {
             extent.x -= 5.0f;
         }
-        extent.y = (f32) (entry_count * 20 - 2);
+        extent.y = (f32)(entry_count * 20 - 2);
         scroll_bar->set_extent(&extent);
     }
 }
@@ -759,9 +768,9 @@ void TWindowMenuIconLine::activate() {
 void get_shortcut_entry_codes(s32 index, u8 *first, u8 *second, s32 player) {
     // pairs of entry codes handed to init_entry by TWindowSubShortCutList::draw_entry
     static const u8 entry_code_pairs[20][2] = {
-        {0x33, 0x1C}, {0x33, 0x1E}, {0x33, 0x1F}, {0x33, 0x1D}, {0x1A, 0x1C}, {0x1A, 0x1E}, {0x1A, 0x1F},
-        {0x1A, 0x1D}, {0x33, 0x20}, {0x33, 0x21}, {0x33, 0x22}, {0x33, 0x23}, {0x33, 0x24}, {0x33, 0x25},
-        {0x33, 0x26}, {0x33, 0x27}, {0x33, 0x28}, {0x33, 0x29}, {0x33, 0x2A}, {0x33, 0x2B},
+        { 0x33, 0x1C }, { 0x33, 0x1E }, { 0x33, 0x1F }, { 0x33, 0x1D }, { 0x1A, 0x1C }, { 0x1A, 0x1E }, { 0x1A, 0x1F },
+        { 0x1A, 0x1D }, { 0x33, 0x20 }, { 0x33, 0x21 }, { 0x33, 0x22 }, { 0x33, 0x23 }, { 0x33, 0x24 }, { 0x33, 0x25 },
+        { 0x33, 0x26 }, { 0x33, 0x27 }, { 0x33, 0x28 }, { 0x33, 0x29 }, { 0x33, 0x2A }, { 0x33, 0x2B },
     };
     const u8 *entry = entry_code_pairs[index];
     *first = *entry++;

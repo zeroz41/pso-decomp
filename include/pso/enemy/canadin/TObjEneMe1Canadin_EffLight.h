@@ -31,6 +31,7 @@ public:
     s32 alpha_step;
     f32 width_decay;
 };
+
 LAYOUT_ASSERT(TObjEneMe1Canadin_EffLight_size, sizeof(TObjEneMe1Canadin_EffLight) == 0x38);
 
 #endif

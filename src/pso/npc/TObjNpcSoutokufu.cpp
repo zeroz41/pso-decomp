@@ -14,7 +14,8 @@
 
 const char *bm_npc_soutokufu_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_npc_soutokufu_model_names[2] = { "soutokufu_body.nj", NULL };
-BmlResourceDescriptor bm_npc_soutokufu_resource_descriptor = { "bm_npc_soutokufu.bml", bm_npc_soutokufu_model_names, bm_npc_soutokufu_motion_names, 1, 0 };
+BmlResourceDescriptor bm_npc_soutokufu_resource_descriptor = { "bm_npc_soutokufu.bml", bm_npc_soutokufu_model_names,
+                                                               bm_npc_soutokufu_motion_names, 1, 0 };
 const char *TObjNpcSoutokufu::name = "TObjNpcSoutokufu";
 BmlResource *TObjNpcSoutokufu::shared_model_resource;
 

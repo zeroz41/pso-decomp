@@ -28,7 +28,8 @@ const char *TTecZonde_class_name = "TTecZonde"; // TTecZonde__name
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 
-TTecZonde::TTecZonde(TObjBase *source, Vec *origin, TargetCursorList *target_list, s32 level) : TTecShot(source, origin, 0, level) {
+TTecZonde::TTecZonde(TObjBase *source, Vec *origin, TargetCursorList *target_list, s32 level)
+    : TTecShot(source, origin, 0, level) {
     m_name = TTecZonde_class_name;
     init_parameters();
     copy_technique_target_list(&targets, target_list);
@@ -153,10 +154,9 @@ void TTecZonde::run_task() {
     queue_destruction();
 }
 
-void TTecZonde::render() {  }
+void TTecZonde::render() {}
 
-TTecZonde::~TTecZonde() {
-}
+TTecZonde::~TTecZonde() {}
 
 void TTecZonde::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
@@ -175,12 +175,12 @@ void TTecZonde::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_ZONDE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_ZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_ZONDE].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_ZONDE].base +
+                             tech_high_level_linear_power_table[TECHNIQUE_ZONDE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
         params.power = params.power * technique_scale_table[TECHNIQUE_ZONDE].power;
     }
-
 }

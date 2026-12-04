@@ -14,8 +14,8 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-const char *bm_fs_obj_yukakaiten01_model_names[] = {"fs_obj_yukakaiten01.gj", NULL};
-const char *bm_fs_obj_yukakaiten01_motion_names[] = {"fs_obj_yukakaiten01.njm", NULL};
+const char *bm_fs_obj_yukakaiten01_model_names[] = { "fs_obj_yukakaiten01.gj", NULL };
+const char *bm_fs_obj_yukakaiten01_motion_names[] = { "fs_obj_yukakaiten01.njm", NULL };
 BmlResourceDescriptor bm_fs_obj_yukakaiten01_resource_descriptor = {
     "bm_fs_obj_yukakaiten01.bml", bm_fs_obj_yukakaiten01_model_names, bm_fs_obj_yukakaiten01_motion_names, 1, 1,
 };

@@ -54,11 +54,9 @@ f32 TMotionModel::get_frame() {
 }
 
 // Inline: the weak copy follows its first caller here; the vtable it brings is the one TPlyPhotonChair uses.
-inline TDrawableModel::~TDrawableModel() {
-}
+inline TDrawableModel::~TDrawableModel() {}
 
-TMotionModel::~TMotionModel() {
-}
+TMotionModel::~TMotionModel() {}
 
 TObjMotion::TObjMotion(TObject *parent) : TObjCollidable(parent) {
     m_name = class_name;
@@ -70,8 +68,7 @@ TObjMotion::TObjMotion(TObject *parent) : TObjCollidable(parent) {
     extra = 0;
 }
 
-TObjMotion::~TObjMotion() {
-}
+TObjMotion::~TObjMotion() {}
 
 void TObjMotion::reset_motion_fields() {
     motion_flags = 0;
@@ -189,8 +186,8 @@ void TObjMotion::change_action(s16 action) {
 
     motion_flags &= ~MOTION_HELD;
     action_flags = entry->flags;
-    if ((motion_flags & MOTION_NO_BLEND) || (motion_flags & MOTION_KEEP_FRAME) ||
-        (action_flags & ACTION_NO_BLEND_IN) || (action_table[current_action].flags & ACTION_NO_BLEND_OUT)) {
+    if ((motion_flags & MOTION_NO_BLEND) || (motion_flags & MOTION_KEEP_FRAME) || (action_flags & ACTION_NO_BLEND_IN) ||
+        (action_table[current_action].flags & ACTION_NO_BLEND_OUT)) {
         motion_flags &= ~MOTION_BLENDING;
         set_action_motion(action);
         if (test_motion_flags(MOTION_OVERRIDE_SPEED)) {
@@ -328,10 +325,8 @@ void save_joint_matrix_callback(NJS_OBJECT *) {
 
 int TObjMotion::is_passing_frame(f32 at_frame) {
     u32 flags = motion_flags;
-    if (!((flags & MOTION_BLENDING) && !(flags & MOTION_NO_BLEND)) &&
-        requested_action == current_action &&
-        at_frame < frame &&
-        frame <= at_frame + play_speed)
+    if (!((flags & MOTION_BLENDING) && !(flags & MOTION_NO_BLEND)) && requested_action == current_action &&
+        at_frame < frame && frame <= at_frame + play_speed)
         return 1;
     return 0;
 }
@@ -550,8 +545,6 @@ void TMotionModel::draw_model() {
     draw_model_motion(get_model(), get_motion(), get_frame());
 }
 
-void setup_actor_draw_lighting() {
-}
+void setup_actor_draw_lighting() {}
 
-void restore_actor_draw_lighting(const char *) {
-}
+void restore_actor_draw_lighting(const char *) {}

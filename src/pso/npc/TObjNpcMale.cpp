@@ -15,7 +15,9 @@ TObjNpcMale::TObjNpcMale(TObject *parent) : TObjNpcBase(parent) {
 
 TObjNpcMale::~TObjNpcMale() {}
 
-void TObjNpcMale::load_resources() { shared_resource = town_npc_shared_resource; }
+void TObjNpcMale::load_resources() {
+    shared_resource = town_npc_shared_resource;
+}
 
 void TObjNpcMale::free_resources() {
     if (shared_resource != 0U) {

@@ -9,9 +9,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "ArrayCount.h"
 
-
 const char *TBoss5GryphonLightning::class_name = "TBoss5GryphonLightning";
-
 
 #pragma push
 #pragma opt_common_subs off
@@ -37,13 +35,26 @@ TBoss5GryphonLightning::TBoss5GryphonLightning(TObject *parent, Vec *pos, f32 sc
     this->grow_progress = 0.0f;
     this->segment_count = 1;
 }
+
 #pragma pop
 
 TBoss5GryphonLightning::~TBoss5GryphonLightning() {
-    if (this->effects[3] != nullptr) { this->effects[3]->queue_destruction(); this->effects[3] = nullptr; }
-    if (this->effects[2] != nullptr) { this->effects[2]->queue_destruction(); this->effects[2] = nullptr; }
-    if (this->effects[1] != nullptr) { this->effects[1]->queue_destruction(); this->effects[1] = nullptr; }
-    if (this->effects[0] != nullptr) { this->effects[0]->queue_destruction(); this->effects[0] = nullptr; }
+    if (this->effects[3] != nullptr) {
+        this->effects[3]->queue_destruction();
+        this->effects[3] = nullptr;
+    }
+    if (this->effects[2] != nullptr) {
+        this->effects[2]->queue_destruction();
+        this->effects[2] = nullptr;
+    }
+    if (this->effects[1] != nullptr) {
+        this->effects[1]->queue_destruction();
+        this->effects[1] = nullptr;
+    }
+    if (this->effects[0] != nullptr) {
+        this->effects[0]->queue_destruction();
+        this->effects[0] = nullptr;
+    }
 }
 
 void TBoss5GryphonLightning::spawn_gryphon_lightning() {

@@ -63,6 +63,7 @@ void TDuelEffectNumber::calc_digit_uv(QuadSpriteRect *quad, s32 index) {
     quad->u1 *= 0.00390625f;
     quad->v1 *= 0.00390625f;
 }
+
 #pragma pop
 
 #pragma push
@@ -86,10 +87,12 @@ void TDuelEffectNumber::draw_digit(QuadSpriteRect *quad) {
     }
     draw_digit_quad(quad, pos, depth, scale, alpha);
 }
+
 #pragma pop
 
 #pragma push
 #pragma fp_contract on
+
 void TDuelEffectNumber::draw_echo(QuadSpriteRect *quad) {
     f32 depth;
     f32 scale;
@@ -102,6 +105,7 @@ void TDuelEffectNumber::draw_echo(QuadSpriteRect *quad) {
         draw_digit_quad(quad, pos, depth, scale, timer < 10 ? half : FUSED_SUB_MUL(half, half, ((timer - 10) / 10.0f)));
     }
 }
+
 #pragma pop
 
 void TDuelEffectNumber::draw_digit_quad(QuadSpriteRect *quad, f32 *center, f32 depth, f32 scale, f32 alpha) {

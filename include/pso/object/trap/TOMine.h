@@ -44,16 +44,16 @@ struct TOMine : public TObjChara {
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
     virtual s32 try_start_action(TObjChara *, s32, f32);
     virtual s32 roll_physical_accuracy(TObjChara *, s32, f32);
-    Vec float_position; // copied from position on spawn; y bobs in update_float_height
-    u32 float_flags;  // bit 2: it has reached its float height
-    s32 behavior;  // 0 stays put, 1 triggered with its group, 2 follows its target (from scale.z)
-    s32 group_id;  // scale.z: mines of one group are triggered together (behavior 1)
-    f32 detect_radius;              // inferred: detection radius (find_target_in_range squares it)
-    f32 trigger_radius;                // trigger radius (squared against horizontal_distance_squared)
+    Vec float_position;         // copied from position on spawn; y bobs in update_float_height
+    u32 float_flags;            // bit 2: it has reached its float height
+    s32 behavior;               // 0 stays put, 1 triggered with its group, 2 follows its target (from scale.z)
+    s32 group_id;               // scale.z: mines of one group are triggered together (behavior 1)
+    f32 detect_radius;          // inferred: detection radius (find_target_in_range squares it)
+    f32 trigger_radius;         // trigger radius (squared against horizontal_distance_squared)
     DirectAttackPayload attack; // passed by value to receive_direct_attack
     u16 target_id;
     u8 pad_35E[0x2];
-    NJS_ARGB color;           // the constant material colour render draws it with
+    NJS_ARGB color; // the constant material colour render draws it with
     u32 facing;
     NJS_OBJECT *light_model;
     NJS_TEXLIST *light_textures;

@@ -26,7 +26,11 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-struct VecWords { s32 a; s32 b; s32 c; };
+struct VecWords {
+    s32 a;
+    s32 b;
+    s32 c;
+};
 
 TItemWeaponCard::~TItemWeaponCard() {}
 
@@ -245,6 +249,7 @@ void TItemWeaponDancingHitogata::update_weapon() {
 
 __declspec(section ".rodata") Vec ring_point_template = { 0 };
 __declspec(section ".rodata") Vec player_pb_zero_vec_block = { 0 };
+
 void TItemWeaponDancingHitogata::update_orbit_points() {
     Vec *axis_base;
     Vec *point_base;
@@ -361,6 +366,7 @@ void TItemWeaponSectionIdCard::spawn_hit_particles_at_vec(s32 item_id, const Vec
 }
 
 extern const f64 radians_to_angle_scale[1] = { RADIANS_TO_ANGLE };
+
 void TItemWeaponSectionIdCard::spawn_hit_particles(Vec *pos, const Vec *dir) {
     Angle3 angles;
     create_timed_particle_emitter(pos, 495, 0, 15);

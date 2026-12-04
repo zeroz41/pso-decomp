@@ -33,7 +33,8 @@ TChCrLoadAfs::TChCrLoadAfs(TObject *object, u32 archive, u32 entry) : TObject(ob
 TChCrLoadAfs::~TChCrLoadAfs() {
     AdxfHandle *handle = load_handle;
     if (handle != 0) {
-        if (ADXF_GetStat(handle) == 2) ADXF_Stop(load_handle);
+        if (ADXF_GetStat(handle) == 2)
+            ADXF_Stop(load_handle);
         ADXF_Close(load_handle);
         load_handle = 0;
     }
@@ -99,9 +100,10 @@ void TChCrLoadAfs::poll_load() {
     release_load_slot();
     load_state = 2;
 }
-void TChCrLoadAfs::empty_state_2() {  }
 
-void TChCrLoadAfs::empty_state_3() {  }
+void TChCrLoadAfs::empty_state_2() {}
+
+void TChCrLoadAfs::empty_state_3() {}
 
 s32 TChCrLoadAfs::try_begin_load() {
     if (state_30 != 0) {

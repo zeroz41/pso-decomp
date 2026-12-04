@@ -24,18 +24,19 @@
 const char *TWindowMenuMainMenu::class_name = "TWindowMenuMainMenu";
 
 const MainMenuLabelUV main_menu_label_uv_table[31] = {
-    {0.0f, 18.0f},  {0.0f, 18.0f},  {0.0f, 0.0f},   {0.0f, 54.0f},
-    {0.0f, 54.0f},  {0.0f, 36.0f},  {0.0f, 72.0f},  {0.0f, 90.0f},
-    {0.0f, 90.0f},  {0.0f, 108.0f}, {0.0f, 108.0f}, {0.0f, 126.0f},
-    {0.0f, 162.0f}, {0.0f, 162.0f}, {0.0f, 234.0f}, {0.0f, 180.0f},
-    {0.0f, 180.0f}, {0.0f, 198.0f}, {0.0f, 216.0f}, {98.0f, 0.0f},
-    {98.0f, 0.0f},  {98.0f, 18.0f}, {98.0f, 72.0f}, {0.0f, 144.0f},
-    {0.0f, 144.0f}, {98.0f, 36.0f}, {98.0f, 54.0f}, {98.0f, 54.0f},
-    {98.0f, 54.0f}, {98.0f, 54.0f}, {98.0f, 54.0f},
+    { 0.0f, 18.0f },  { 0.0f, 18.0f },  { 0.0f, 0.0f },   { 0.0f, 54.0f },  { 0.0f, 54.0f },  { 0.0f, 36.0f },
+    { 0.0f, 72.0f },  { 0.0f, 90.0f },  { 0.0f, 90.0f },  { 0.0f, 108.0f }, { 0.0f, 108.0f }, { 0.0f, 126.0f },
+    { 0.0f, 162.0f }, { 0.0f, 162.0f }, { 0.0f, 234.0f }, { 0.0f, 180.0f }, { 0.0f, 180.0f }, { 0.0f, 198.0f },
+    { 0.0f, 216.0f }, { 98.0f, 0.0f },  { 98.0f, 0.0f },  { 98.0f, 18.0f }, { 98.0f, 72.0f }, { 0.0f, 144.0f },
+    { 0.0f, 144.0f }, { 98.0f, 36.0f }, { 98.0f, 54.0f }, { 98.0f, 54.0f }, { 98.0f, 54.0f }, { 98.0f, 54.0f },
+    { 98.0f, 54.0f },
 };
 
 WindowDescriptor window_menu_main_menu_params = {
-    {116.0f, 0.0f}, 50050.0f, NULL, 0x803,
+    { 116.0f, 0.0f },
+    50050.0f,
+    NULL,
+    0x803,
 };
 
 TWindowMenuMainMenu *TWindowMainMenu::create_menu(const NJS_POINT2 *position, s32 client) {
@@ -75,7 +76,7 @@ void TWindowMenuMainMenu::run_task() {
     TMainMenuEntry *entry;
     flags = state_flags;
     if (flags & 8) {
-        state_flags = (u8) (flags | 4);
+        state_flags = (u8)(flags | 4);
     }
     entry = entries;
     i = 0;
@@ -90,7 +91,7 @@ void TWindowMenuMainMenu::run_task() {
     update_fade();
     flags_after = state_flags;
     if (flags_after & 8) {
-        state_flags = (u8) (flags_after & 0xFFFFFFF3);
+        state_flags = (u8)(flags_after & 0xFFFFFFF3);
     }
 }
 
@@ -102,18 +103,23 @@ void TWindowMenuMainMenu::render() {
 
 void TWindowMenuMainMenu::handle_navigation_input() {
     ControllerInputContext *window_choice_setting;
-    if (TWindowBase::is_window_reveal_complete() && (this->get_menu_flag() == 0) && !this->is_flag_set() && !(this->state_flags & 4)) {
+    if (TWindowBase::is_window_reveal_complete() && (this->get_menu_flag() == 0) && !this->is_flag_set() &&
+        !(this->state_flags & 4)) {
         window_choice_setting = &controller_input_state.controllers[is_player_input_active((this->client_index))];
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
             play_cursor_sound(-1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
             play_cursor_sound(1);
         }
-        if (test_pressed_buttons_packed(window_choice_setting, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(window_choice_setting, 4) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             this->handle_confirm();
         }
-        if ((this->get_menu_flag() == 0) && (test_pressed_buttons_packed(window_choice_setting, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
+        if ((this->get_menu_flag() == 0) && (test_pressed_buttons_packed(window_choice_setting, 2) ||
+                                             test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
             this->handle_cancel();
         }
     }
@@ -148,13 +154,13 @@ void TWindowMenuMainMenu::handle_confirm() {
 
 void TWindowMenuMainMenu::handle_cancel() {
     play_sound_effect(0x52F16, 0, 0, 0);
-    this->state_flags = (u8) (this->state_flags | 2);
+    this->state_flags = (u8)(this->state_flags | 2);
 }
 
 void TWindowMenuMainMenu::update_slide_position() {
     if (is_closed()) {
         set_target_y(0.0f);
-        this->tween_ticks = (u32) (4.5f - (f32) this->closing_tick);
+        this->tween_ticks = (u32)(4.5f - (f32)this->closing_tick);
         return;
     }
     update_scaled_position();
@@ -348,7 +354,8 @@ s32 TWindowMenuMainMenu::count_active_items() {
 int TWindowMenuMainMenu::find_free_item_slot() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(slots); i++) {
-        if (slots[i] == 0) return i;
+        if (slots[i] == 0)
+            return i;
     }
     return ARRAY_COUNT(slots);
 }
@@ -383,14 +390,20 @@ TMainMenuEntry *TWindowMenuMainMenu::find_active_item_by_id(int id) {
     return NULL;
 }
 
-int TWindowMenuMainMenu::get_menu_flag() { return this->state_flags & 0x1; }
+int TWindowMenuMainMenu::get_menu_flag() {
+    return this->state_flags & 0x1;
+}
 
-int TWindowMenuMainMenu::is_flag_set() { return (this->state_flags >> 1) & 0x1; }
+int TWindowMenuMainMenu::is_flag_set() {
+    return (this->state_flags >> 1) & 0x1;
+}
 
-void TWindowMenuMainMenu::clear_menu_flags() { state_flags &= 0xfc; }
+void TWindowMenuMainMenu::clear_menu_flags() {
+    state_flags &= 0xfc;
+}
 
 int TWindowMenuMainMenu::get_selected_slot() {
-  return selected_slot;
+    return selected_slot;
 }
 
 void TWindowMenuMainMenu::set_selected_slot(int slot) {
@@ -400,7 +413,8 @@ void TWindowMenuMainMenu::set_selected_slot(int slot) {
 
 int TWindowMenuMainMenu::get_selected_item_type() {
     TMainMenuEntry *p = slots[selected_slot];
-    if (p == 0) return 31;
+    if (p == 0)
+        return 31;
     return p->icon;
 }
 
@@ -491,9 +505,13 @@ void TMainMenuEntry::set_row_target(NJS_POINT2 *row) {
     tween = 8;
 }
 
-void TMainMenuEntry::disable_choice() { flags |= 2; }
+void TMainMenuEntry::disable_choice() {
+    flags |= 2;
+}
 
-int TMainMenuEntry::is_item_active() { return flags & 1; }
+int TMainMenuEntry::is_item_active() {
+    return flags & 1;
+}
 
 void TMainMenuEntry::draw_item_labels(WindowDrawContext *context) {
     TexturedQuad r;

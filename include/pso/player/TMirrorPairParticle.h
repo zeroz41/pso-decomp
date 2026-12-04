@@ -23,6 +23,7 @@ public:
     s32 frames_left;         // inferred: 10 frames, then it queues its own destruction
     TParticleCtrl *particle; // the particle it moves, released by the destructor
 };
+
 LAYOUT_ASSERT(TMirrorPairParticle_size, sizeof(TMirrorPairParticle) == 0x50);
 
 #endif

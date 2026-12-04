@@ -17,8 +17,8 @@ public:
     // The model a shot draws: second_model while punch_flags 4 is set.
     NJS_OBJECT *get_shot_model();
 
-    FlagWord punch_flags;     // 1 drawing the first fist, 2 a fist is out, 4 the second shot
-    Vec shot_origins[2];      // the two fists' joint 1, where launch_shot starts
+    FlagWord punch_flags; // 1 drawing the first fist, 2 a fist is out, 4 the second shot
+    Vec shot_origins[2];  // the two fists' joint 1, where launch_shot starts
 };
 
 LAYOUT_ASSERT(TItemWeaponRocketPunch_size, sizeof(TItemWeaponRocketPunch) == 0x214);

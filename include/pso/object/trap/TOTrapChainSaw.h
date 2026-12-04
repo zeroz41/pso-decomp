@@ -37,14 +37,14 @@ struct TOTrapChainSaw : public TObjMapObject {
     virtual void render();
     virtual void run_task();
     NJS_OBJECT *saw_model;
-    s32 max_offset;     // set_params[1] high half: how far it extends or sweeps
-    s32 step;           // set_params[1] low half: the extension or yaw step per frame
+    s32 max_offset; // set_params[1] high half: how far it extends or sweeps
+    s32 step;       // set_params[1] low half: the extension or yaw step per frame
     s32 yaw_offset;
     s32 hit_cooldown[4];
-    s32 switch_id;      // set_params[0] clamped to 0-255: the floor switch it follows
-    s32 pause_timer;    // frames it waits after turning around
-    s32 switch_on;      // the switch's state this frame
-    u32 behavior;       // set_params[2] high half (0 or 1): which update runs, 0 update_extension, 1 update_sweep
+    s32 switch_id;   // set_params[0] clamped to 0-255: the floor switch it follows
+    s32 pause_timer; // frames it waits after turning around
+    s32 switch_on;   // the switch's state this frame
+    u32 behavior;    // set_params[2] high half (0 or 1): which update runs, 0 update_extension, 1 update_sweep
     void update_demo();
     // The sound of the current area's table (index 0 run, 1 key lit, 2 key idle).
     s32 get_area_sound(s32 index);

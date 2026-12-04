@@ -7,8 +7,15 @@
 #include <dolphin/mtx.h>
 #include <stddef.h>
 
-struct Boss6TrailPoint { RgbaColor color; Vec position; };
-struct Boss6TrailFrame { s32 active; Boss6TrailPoint *points; };
+struct Boss6TrailPoint {
+    RgbaColor color;
+    Vec position;
+};
+
+struct Boss6TrailFrame {
+    s32 active;
+    Boss6TrailPoint *points;
+};
 
 struct TBoss6Zanzo : public TObject {
     TBoss6Zanzo(TObject *object, s32 points, s32 trail_length);
@@ -20,8 +27,8 @@ struct TBoss6Zanzo : public TObject {
     virtual void run_task();
     Boss6TrailFrame *frames;
     Boss6TrailFrame *current;
-    s32 point_count;  // points in each trail frame (at least 2)
-    s32 frame_count;  // trail frames kept (at least 2)
+    s32 point_count; // points in each trail frame (at least 2)
+    s32 frame_count; // trail frames kept (at least 2)
     virtual void render();
     static const char *name;
 };

@@ -30,12 +30,14 @@ struct NJS_TEXLIST;
 #include "pso/object/base/ActorCollision.h"
 #include "ArrayCount.h"
 
-const char *bm_obj_beamdoa_model_names[3] = {"fe_obj_beamdoa.gj", "fe_obj_beamdoa_singo.gj", NULL};
-const char *bm_obj_beamdoa_motion_names[1] = {NULL};
+const char *bm_obj_beamdoa_model_names[3] = { "fe_obj_beamdoa.gj", "fe_obj_beamdoa_singo.gj", NULL };
+const char *bm_obj_beamdoa_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_obj_beamdoa_resource_descriptor = {
     "bm_obj_beamdoa.bml", bm_obj_beamdoa_model_names, bm_obj_beamdoa_motion_names, 2, 0,
 };
-CollisionBody door_jung_collision_desc = {{0.0f, 20.0f, 0.0f}, 10.0f, 30.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody door_jung_collision_desc = {
+    { 0.0f, 20.0f, 0.0f }, 10.0f, 30.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f
+};
 const char *door_jung_class_name = "TObjDoorJung";
 
 GinjaModel *door_jung_child_table[4];
@@ -65,17 +67,17 @@ TObjDoorJung::~TObjDoorJung() {
 }
 
 void TObjDoorJung::run_task() {
-    if ((s32) switch_doors_force_closed != 0) {
-        this->door_flags = (s32) (this->door_flags & 0xFFFFFFFE);
+    if ((s32)switch_doors_force_closed != 0) {
+        this->door_flags = (s32)(this->door_flags & 0xFFFFFFFE);
         this->clear_player_status_flag(0, 8);
     } else {
         this->update_door_switch_state();
     }
     if (this->door_flags & 1) {
-        minimap_render_gate(&this->position, 0xFF00FF00, (u16) this->rotation.y, 0, 0);
+        minimap_render_gate(&this->position, 0xFF00FF00, (u16)this->rotation.y, 0, 0);
         return;
     }
-    minimap_render_gate(&this->position, 0xFFFF0000, (u16) this->rotation.y, 0, 0);
+    minimap_render_gate(&this->position, 0xFFFF0000, (u16)this->rotation.y, 0, 0);
 }
 
 void TObjDoorJung::update_door_switch_state() {
@@ -117,7 +119,8 @@ void TObjDoorJung::render() {
         for (i = 0; i < this->active_light_count; i++) {
             if (is_current_floor_switch_set((u16)(this->switch_id + i)) == 1) {
                 if (door_jung_signal_blue_texture >= 0) {
-                    set_ginja_model_texture_slot(door_jung_child_table[i], static_cast<u16>(door_jung_signal_blue_texture));
+                    set_ginja_model_texture_slot(door_jung_child_table[i],
+                                                 static_cast<u16>(door_jung_signal_blue_texture));
                 }
             } else if (door_jung_signal_red_texture >= 0) {
                 set_ginja_model_texture_slot(door_jung_child_table[i], static_cast<u16>(door_jung_signal_red_texture));
@@ -164,7 +167,8 @@ void load_door_jung_resources(void) {
     door_jung_child_table[3] = node->child->child->child->ginja_model;
     door_jung_child_list = model->child->sibling->ginja_model;
     door_jung_scroll_tick = 0;
-    const char *parts[4] = {"ts032_beamdoa_singo_aka", "ts032_beamdoa_singo_ao", "ts064_beamdoa_aka", "ts064_beamdoa_ao"};
+    const char *parts[4] = { "ts032_beamdoa_singo_aka", "ts032_beamdoa_singo_ao", "ts064_beamdoa_aka",
+                             "ts064_beamdoa_ao" };
     door_jung_signal_red_texture = find_texture_entry_by_name(door_jung_texlist, parts[0]);
     door_jung_signal_blue_texture = find_texture_entry_by_name(door_jung_texlist, parts[1]);
     door_jung_beam_red_texture = find_texture_entry_by_name(door_jung_texlist, parts[2]);

@@ -24,15 +24,13 @@
 
 const char *bm_fs_obj_mekatombo_model_names[2] = { "fs_obj_mekatombo.gj", NULL };
 const char *bm_fs_obj_mekatombo_motion_names[2] = { "fs_obj_mekatombo.njm", NULL };
-BmlResourceDescriptor bm_fs_obj_mekatombo_resource_descriptor = {
-    "bm_fs_obj_mekatombo.bml", bm_fs_obj_mekatombo_model_names, bm_fs_obj_mekatombo_motion_names, 1, 1
-};
+BmlResourceDescriptor bm_fs_obj_mekatombo_resource_descriptor = { "bm_fs_obj_mekatombo.bml",
+                                                                  bm_fs_obj_mekatombo_model_names,
+                                                                  bm_fs_obj_mekatombo_motion_names, 1, 1 };
 TObjMotionAction dragonfly_machine_motion_actions[1] = { { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 } };
 
 const char *TODragonflyMachine01::class_name = "TODragonflyMachine01";
-const NpcAnimationBinding dragonfly_machine_attack_effect_params = {
-    NULL, dragonfly_machine_motion_actions, 0, 0, 1
-};
+const NpcAnimationBinding dragonfly_machine_attack_effect_params = { NULL, dragonfly_machine_motion_actions, 0, 0, 1 };
 BmlResource *TODragonflyMachine01::model_resource;
 s32 TODragonflyMachine01::node_index;
 s32 TODragonflyMachine01::node_yaw;
@@ -102,8 +100,8 @@ void TODragonflyMachine01::load_resources() {
     node_yaw = 0;
     NpcAnimationBinding setup = dragonfly_machine_attack_effect_params;
     setup.motions = resource->motions;
-    TObjNpcEnemy::register_animated_ginja(0x38, resource->models->model,
-                                             resource->models->texlist, &setup, 3.0f, 15.0f);
+    TObjNpcEnemy::register_animated_ginja(0x38, resource->models->model, resource->models->texlist, &setup, 3.0f,
+                                          15.0f);
 }
 
 void TODragonflyMachine01::unload_static_data() {
@@ -118,8 +116,8 @@ void *TODragonflyMachine01::create(ObjectSetData *set_data) {
 }
 
 void TODragonflyMachine01::run_task() {
-    bob_angle = (s32) (bob_angle + bob_angle_step);
-    bob_offset = (f32) (bob_height * sin_table_lookup(bob_angle));
+    bob_angle = (s32)(bob_angle + bob_angle_step);
+    bob_offset = (f32)(bob_height * sin_table_lookup(bob_angle));
     if (check_demo_mode() == 1) {
         update_demo();
         return;
@@ -180,26 +178,35 @@ void TODragonflyMachine01::update_yaw_animation() {
     switch (yaw_animation_state) {
     case 0:
         choice = (1.0f / 32768.0f) * (f32)rand();
-        if (choice <= 0.125f) yaw_animation_state = 1;
-        else if (choice <= 0.25f) yaw_animation_state = 2;
-        else if (choice <= 0.375f) yaw_animation_state = 3;
-        else if (choice <= 0.5f) yaw_animation_state = 4;
-        else yaw_animation_state = 5;
+        if (choice <= 0.125f)
+            yaw_animation_state = 1;
+        else if (choice <= 0.25f)
+            yaw_animation_state = 2;
+        else if (choice <= 0.375f)
+            yaw_animation_state = 3;
+        else if (choice <= 0.5f)
+            yaw_animation_state = 4;
+        else
+            yaw_animation_state = 5;
         break;
     case 1:
         animation_yaw += 0x97B;
         if (animation_yaw >= ANGLE_DEGREES(50)) {
             animation_yaw = ANGLE_DEGREES(50);
-            if (++yaw_animation_cycles < 4) yaw_animation_state = 2;
-            else yaw_animation_state = 5;
+            if (++yaw_animation_cycles < 4)
+                yaw_animation_state = 2;
+            else
+                yaw_animation_state = 5;
         }
         break;
     case 2:
         animation_yaw -= 0x97B;
         if (animation_yaw <= -ANGLE_DEGREES(50)) {
             animation_yaw = -ANGLE_DEGREES(50);
-            if (++yaw_animation_cycles < 4) yaw_animation_state = 1;
-            else yaw_animation_state = 5;
+            if (++yaw_animation_cycles < 4)
+                yaw_animation_state = 1;
+            else
+                yaw_animation_state = 5;
         }
         break;
     case 3:
@@ -207,16 +214,20 @@ void TODragonflyMachine01::update_yaw_animation() {
         full_turn = 0xFFFF;
         if (full_turn <= animation_yaw) {
             animation_yaw = full_turn;
-            if (++yaw_animation_cycles < 1) yaw_animation_state = 4;
-            else yaw_animation_state = 5;
+            if (++yaw_animation_cycles < 1)
+                yaw_animation_state = 4;
+            else
+                yaw_animation_state = 5;
         }
         break;
     case 4:
         animation_yaw -= 0x97B;
         if (animation_yaw <= -0xFFFF) {
             animation_yaw = -0xFFFF;
-            if (++yaw_animation_cycles < 1) yaw_animation_state = 3;
-            else yaw_animation_state = 5;
+            if (++yaw_animation_cycles < 1)
+                yaw_animation_state = 3;
+            else
+                yaw_animation_state = 5;
         }
         break;
     case 5:

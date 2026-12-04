@@ -66,6 +66,7 @@ public:
 
     static TCameraController *create();
 };
+
 LAYOUT_ASSERT(CreationCamera_size, sizeof(CreationCamera) == 0x90);
 LAYOUT_ASSERT(CreationCamera_distance, offsetof(CreationCamera, distance) == 0x6C);
 

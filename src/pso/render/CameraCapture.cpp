@@ -31,71 +31,44 @@
 #include "AngleUnits.h"
 
 static NJS_TEXNAME effect_textures[54] = {
-    {"f008_white_npr01", 0, NULL},
-    {"f032_awa_apn01", 0, NULL},
-    {"f032_chun_npn01", 0, NULL},
-    {"f032_flash_apr01", 0, NULL},
-    {"f032_fog_npn01", 0, NULL},
-    {"f032_gunbullet_apr01", 0, NULL},
-    {"f032_kisekigreen_apn01", 0, NULL},
-    {"f032_kisekired_apn01", 0, NULL},
-    {"f032_kisekiviolet_apn01", 0, NULL},
-    {"f032_lens01_apn01", 0, NULL},
-    {"f032_lens02_apn01", 0, NULL},
-    {"f032_lens03_apn01", 0, NULL},
-    {"f032_lens04_apn01", 0, NULL},
-    {"f032_lens05_apn01", 0, NULL},
-    {"f032_lens06_apn01", 0, NULL},
-    {"f032_lens07_apn01", 0, NULL},
-    {"f032_mshield01_apn01", 0, NULL},
-    {"f032_mshield02_apn01", 0, NULL},
-    {"f032_netload_apr01", 0, NULL},
-    {"f032_redgray_apn01", 0, NULL},
-    {"f032_senkou_apr01", 0, NULL},
-    {"f032_sennkou_apr01", 0, NULL},
-    {"f032_shield01_apn01", 0, NULL},
-    {"f032_slow_apn01", 0, NULL},
-    {"f032_tama_apn01", 0, NULL},
-    {"f064_hane_apr01", 0, NULL},
-    {"f064_hitfirec_apr01", 0, NULL},
-    {"f064_hitfirered_apr01", 0, NULL},
-    {"f064_hitmark_apr01", 0, NULL},
-    {"f064_hitmarkblue_apr01", 0, NULL},
-    {"f064_impacte_apn01", 0, NULL},
-    {"f064_lens01resize_apn01", 0, NULL},
-    {"f064_megido_apr01", 0, NULL},
-    {"f064_monshou_apr01", 0, NULL},
-    {"f064_questloadapn16", 0, NULL},
-    {"f064_senblue_apn01", 0, NULL},
-    {"f064_shield02_apn01", 0, NULL},
-    {"f064_shield03_apn01", 0, NULL},
-    {"f064_shield04_apn01", 0, NULL},
-    {"f064_shield05_apn01", 0, NULL},
-    {"f128_bakuhatu_apn16", 0, NULL},
-    {"f128_blackfog_nln16", 0, NULL},
-    {"f128_feio_aln16", 0, NULL},
-    {"f128_fog_aln16", 0, NULL},
-    {"f128_granz_aln16", 0, NULL},
-    {"f128_hibana_aln16", 0, NULL},
-    {"f128_houden_apr16", 0, NULL},
-    {"f128_lightning_alr16", 0, NULL},
-    {"f128_smoke_apn16", 0, NULL},
-    {"f128_worm_alr16", 0, NULL},
-    {"f256_zonde_alr16", 0, NULL},
-    {"k016_happa_npr01", 0, NULL},
-    {"t032_heart_apn01", 0, NULL},
-    {"u064_glasshahen_npr01", 0, NULL},
+    { "f008_white_npr01", 0, NULL },        { "f032_awa_apn01", 0, NULL },
+    { "f032_chun_npn01", 0, NULL },         { "f032_flash_apr01", 0, NULL },
+    { "f032_fog_npn01", 0, NULL },          { "f032_gunbullet_apr01", 0, NULL },
+    { "f032_kisekigreen_apn01", 0, NULL },  { "f032_kisekired_apn01", 0, NULL },
+    { "f032_kisekiviolet_apn01", 0, NULL }, { "f032_lens01_apn01", 0, NULL },
+    { "f032_lens02_apn01", 0, NULL },       { "f032_lens03_apn01", 0, NULL },
+    { "f032_lens04_apn01", 0, NULL },       { "f032_lens05_apn01", 0, NULL },
+    { "f032_lens06_apn01", 0, NULL },       { "f032_lens07_apn01", 0, NULL },
+    { "f032_mshield01_apn01", 0, NULL },    { "f032_mshield02_apn01", 0, NULL },
+    { "f032_netload_apr01", 0, NULL },      { "f032_redgray_apn01", 0, NULL },
+    { "f032_senkou_apr01", 0, NULL },       { "f032_sennkou_apr01", 0, NULL },
+    { "f032_shield01_apn01", 0, NULL },     { "f032_slow_apn01", 0, NULL },
+    { "f032_tama_apn01", 0, NULL },         { "f064_hane_apr01", 0, NULL },
+    { "f064_hitfirec_apr01", 0, NULL },     { "f064_hitfirered_apr01", 0, NULL },
+    { "f064_hitmark_apr01", 0, NULL },      { "f064_hitmarkblue_apr01", 0, NULL },
+    { "f064_impacte_apn01", 0, NULL },      { "f064_lens01resize_apn01", 0, NULL },
+    { "f064_megido_apr01", 0, NULL },       { "f064_monshou_apr01", 0, NULL },
+    { "f064_questloadapn16", 0, NULL },     { "f064_senblue_apn01", 0, NULL },
+    { "f064_shield02_apn01", 0, NULL },     { "f064_shield03_apn01", 0, NULL },
+    { "f064_shield04_apn01", 0, NULL },     { "f064_shield05_apn01", 0, NULL },
+    { "f128_bakuhatu_apn16", 0, NULL },     { "f128_blackfog_nln16", 0, NULL },
+    { "f128_feio_aln16", 0, NULL },         { "f128_fog_aln16", 0, NULL },
+    { "f128_granz_aln16", 0, NULL },        { "f128_hibana_aln16", 0, NULL },
+    { "f128_houden_apr16", 0, NULL },       { "f128_lightning_alr16", 0, NULL },
+    { "f128_smoke_apn16", 0, NULL },        { "f128_worm_alr16", 0, NULL },
+    { "f256_zonde_alr16", 0, NULL },        { "k016_happa_npr01", 0, NULL },
+    { "t032_heart_apn01", 0, NULL },        { "u064_glasshahen_npr01", 0, NULL },
 };
 
-NJS_TEXLIST shared_effect_texture_list = {effect_textures, 54};
+NJS_TEXLIST shared_effect_texture_list = { effect_textures, 54 };
 
-NJS_TEXNAME shared_capture_texture_entry = {NULL, 0, NULL};
-NJS_TEXLIST shared_capture_texture_list = {&shared_capture_texture_entry, 1};
+NJS_TEXNAME shared_capture_texture_entry = { NULL, 0, NULL };
+NJS_TEXLIST shared_capture_texture_list = { &shared_capture_texture_entry, 1 };
 
-NJS_TEXNAME shadow_map_texture_entry = {NULL, 0, NULL};
-NJS_TEXLIST shadow_map_texture_list = {&shadow_map_texture_entry, 1};
+NJS_TEXNAME shadow_map_texture_entry = { NULL, 0, NULL };
+NJS_TEXLIST shadow_map_texture_list = { &shadow_map_texture_entry, 1 };
 // Where the shadow-map pass looks from: 102.4 units ahead of the camera, at its height.
-Vec shadow_light_position = {0.0f, 0.0f, 0.0f};
+Vec shadow_light_position = { 0.0f, 0.0f, 0.0f };
 
 #include "pso/system/task/TMainTask.h"
 #include "pso/camera/TLiveCameraView.h"
@@ -135,7 +108,9 @@ int shadow_pass_requested;
 u8 camera_capture_flags;
 GinjaRenderTarget *camera_render_target_singleton;
 
-int TObjPlayer::is_inactive() { return this->model_load_flags == 0; }
+int TObjPlayer::is_inactive() {
+    return this->model_load_flags == 0;
+}
 
 // The SDK's GXPosition3f32, GXColor1u32 and GXTexCoord2f32 out of line: each
 // writes its vertex attribute straight into the GX write-gather FIFO.
@@ -165,7 +140,9 @@ static void set_tex_coord_gen(GXTexCoordID dst, GXTexGenType func, GXTexGenSrc s
     GXSetTexCoordGen2(dst, func, src, mtx, GX_FALSE, GX_PTIDENTITY);
 }
 
-u8 get_camera_capture_flags() { return camera_capture_flags; }
+u8 get_camera_capture_flags() {
+    return camera_capture_flags;
+}
 
 s32 is_capture_overlay_ready() {
     if ((camera_capture_flags & CAPTURE_OVERLAY_REQUESTED) && (camera_capture_flags & CAPTURE_VIEWPORT_CAPTURED)) {
@@ -179,15 +156,25 @@ void disable_camera_capture_overlay() {
     camera_capture_overlay_alpha = 0x8F;
 }
 
-void set_viewport_captured() { camera_capture_flags |= CAPTURE_VIEWPORT_CAPTURED; }
+void set_viewport_captured() {
+    camera_capture_flags |= CAPTURE_VIEWPORT_CAPTURED;
+}
 
-s32 is_screen_bw_requested() { return (camera_capture_flags >> 4) & 1; }
+s32 is_screen_bw_requested() {
+    return (camera_capture_flags >> 4) & 1;
+}
 
-void clear_screen_bw_request() { camera_capture_flags &= ~CAPTURE_SCREEN_BW; }
+void clear_screen_bw_request() {
+    camera_capture_flags &= ~CAPTURE_SCREEN_BW;
+}
 
-void begin_live_view_render() { camera_capture_flags |= CAPTURE_LIVE_VIEW_RENDERING; }
+void begin_live_view_render() {
+    camera_capture_flags |= CAPTURE_LIVE_VIEW_RENDERING;
+}
 
-void end_live_view_render() { camera_capture_flags &= ~CAPTURE_LIVE_VIEW_RENDERING; }
+void end_live_view_render() {
+    camera_capture_flags &= ~CAPTURE_LIVE_VIEW_RENDERING;
+}
 
 void init_capture_texture(s32 wide) {
     GinjaTextureInput input;
@@ -235,7 +222,7 @@ u32 *get_capture_texture_pixels() {
 
 void capture_viewport_texture() {
     if (!(camera_capture_flags & CAPTURE_LIVE_VIEW_RENDERING)) {
-        GXColor clear = {0, 0, 0, 0};
+        GXColor clear = { 0, 0, 0, 0 };
         GXSetCopyClear(clear, 0xFFFFFF);
         GXSetTexCopySrc(0, 0, 640, 480);
         GXSetTexCopyDst(640, 480, GX_TF_RGB565, GX_FALSE);
@@ -379,11 +366,17 @@ s32 is_shadow_pass_active() {
     return active;
 }
 
-void clear_shadow_pass_request() { shadow_pass_requested = 0; }
+void clear_shadow_pass_request() {
+    shadow_pass_requested = 0;
+}
 
-void TObjPlayer::request_shadow_pass() { shadow_pass_requested = 1; }
+void TObjPlayer::request_shadow_pass() {
+    shadow_pass_requested = 1;
+}
 
-int is_shadow_pass_requested() { return shadow_pass_requested; }
+int is_shadow_pass_requested() {
+    return shadow_pass_requested;
+}
 
 void init_shadow_map_texture() {
     GinjaTextureInput input;
@@ -446,7 +439,8 @@ void begin_shadow_map_pass() {
 }
 
 s32 is_in_shadow_range(const Vec *pos, f32 radius) {
-    if ((camera_ctrl_instance != NULL) && (__fmadds(radius, radius, horizontal_distance_squared(pos, &shadow_light_position)) <= 8537.761f)) {
+    if ((camera_ctrl_instance != NULL) &&
+        (__fmadds(radius, radius, horizontal_distance_squared(pos, &shadow_light_position)) <= 8537.761f)) {
         return 1;
     }
     return 0;
@@ -457,7 +451,7 @@ void end_shadow_map_pass() {
     if (!is_split_screen() && is_shadow_pass_active() && (camera_ctrl_instance != NULL)) {
         pop_matrix();
         pop_matrix();
-        GXColor clear = {0, 0, 0, 0};
+        GXColor clear = { 0, 0, 0, 0 };
         GXSetCopyFilter(GX_FALSE, NULL, GX_FALSE, NULL);
         set_cull_none();
         GXSetCopyClear(clear, 0xFFFFFF);
@@ -530,6 +524,7 @@ void render_projected_shadow_receiver(const f32 *pos, const s32 *ang) {
         set_ginja_post_texgen_count(1);
     }
 }
+
 #pragma pop
 
 void TScene::apply_single_screen_state() {
@@ -625,8 +620,7 @@ TCameraCapturePass::TCameraCapturePass(TObject *parent, s32 flags) : TObject(par
     this->flags = flags;
 }
 
-TCameraCapturePass::~TCameraCapturePass() {
-}
+TCameraCapturePass::~TCameraCapturePass() {}
 
 void TCameraCapturePass::run_task() {}
 
@@ -698,7 +692,7 @@ void TLiveCameraView::render_shadows() {
         TCameraCtrl::restore_full_screen_view();
         GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
         GXSetScissor(0, 0, 640, 480);
-        Vec up = {0.0f, 1.0f, 0.0f};
+        Vec up = { 0.0f, 1.0f, 0.0f };
         set_perspective_projection_from_fov((camera_ctrl_instance->fov), 1.1333334f, 1.0f, 21000.0f);
         set_camera_look_at(&eye, &target, &up);
         if (camera_ctrl_instance != NULL) {
@@ -715,7 +709,7 @@ void TLiveCameraView::render_shadows() {
         main_task.render_scene_passes();
         end_live_view_render();
         if (camera_render_target_singleton != NULL) {
-            GXColor clear = {0, 0, 0, 0};
+            GXColor clear = { 0, 0, 0, 0 };
             GXSetCopyClear(clear, 0xFFFFFF);
             GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
             GXSetTexCopySrc(0, 0, 640, 480);
@@ -732,6 +726,7 @@ void TLiveCameraView::render_shadows() {
 }
 
 #pragma pop
+
 void TLiveCameraView::run_task() {}
 
 void TLiveCameraView::render() {}
@@ -763,7 +758,7 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
     f32 size[2];
     NJS_POINT2 corner;
     ControllerInputContext *pad;
-    GXColor clear = {0, 0, 0, 0};
+    GXColor clear = { 0, 0, 0, 0 };
     GXSetCopyClear(clear, 0xFFFFFF);
     switch (mode) {
     case 0:
@@ -798,7 +793,7 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
         GXPixModeSync();
         break;
     case 1:
-        GXColor full_clear = {0, 0, 0, 0};
+        GXColor full_clear = { 0, 0, 0, 0 };
         GXSetCopyClear(full_clear, 0xFFFFFF);
         GXSetTexCopySrc(0, 0, 640, 480);
         GXSetTexCopyDst(640, 480, GX_TF_RGB565, GX_FALSE);
@@ -825,9 +820,13 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
     }
 }
 
-void TLiveCameraView::enable() { flags &= ~4; }
+void TLiveCameraView::enable() {
+    flags &= ~4;
+}
 
-void TLiveCameraView::disable() { flags |= 4; }
+void TLiveCameraView::disable() {
+    flags |= 4;
+}
 
 #pragma push
 #pragma opt_common_subs off

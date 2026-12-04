@@ -6,6 +6,7 @@
 #include "pso/system/SoundEffect.h"
 #include <stdlib.h>
 
+// clang-format off
 TBoss6Type1Action boss6_type1_action_table[41] = {
     { "APPEAR", 2, 1, &TBoss6Type1::init_effect_slot_1, 0, &TBoss6Type1::update_appear },
     { "RND_FLOAT", 2, 1, &TBoss6Type1::init_attack_timers, &TBoss6Type1::choose_next_action, &TBoss6Type1::tick_countdown },
@@ -49,15 +50,16 @@ TBoss6Type1Action boss6_type1_action_table[41] = {
     { "WAITNEXT", -1, 0, 0, &TBoss6Type1::idle_waitnext, 0 },
     { "DEAD", -1, 0, 0, 0, 0 },
 };
+// clang-format on
 
-static const Vec centop_pos = {0.0f, 275.0f, 0.0f};
-static const Vec centop_down_pos = {0.0f, 225.0f, 0.0f};
-static const Vec down_centop_pos = {0.0f, 144.0f, 0.0f};
-static const Vec down_centop_land_pos = {0.0f, 64.0f, 0.0f};
-static const Vec cenbtm_pos = {0.0f, -145.0f, 0.0f};
-static const Vec cenbtm_down_pos = {0.0f, -180.0f, 0.0f};
-static Vec tkof_centop_low_pos = {0.0f, 114.0f, 0.0f};
-static Vec tkof_centop_high_pos = {0.0f, 264.0f, 0.0f};
+static const Vec centop_pos = { 0.0f, 275.0f, 0.0f };
+static const Vec centop_down_pos = { 0.0f, 225.0f, 0.0f };
+static const Vec down_centop_pos = { 0.0f, 144.0f, 0.0f };
+static const Vec down_centop_land_pos = { 0.0f, 64.0f, 0.0f };
+static const Vec cenbtm_pos = { 0.0f, -145.0f, 0.0f };
+static const Vec cenbtm_down_pos = { 0.0f, -180.0f, 0.0f };
+static Vec tkof_centop_low_pos = { 0.0f, 114.0f, 0.0f };
+static Vec tkof_centop_high_pos = { 0.0f, 264.0f, 0.0f };
 
 void TBoss6Type1::init_effect_slot_1() {
     VecCopy(&target_position.v, &boss6_type1_base_position);

@@ -8,4 +8,6 @@ void TShopJudgmentItemEntry::set(TItem *item, s32 index) {
     this->item = item;
 }
 
-void TWindowMenuIconLine::set_flag70_bit10() { this->state_flags |= 0x10; }
+void TWindowMenuIconLine::set_flag70_bit10() {
+    this->state_flags |= 0x10;
+}

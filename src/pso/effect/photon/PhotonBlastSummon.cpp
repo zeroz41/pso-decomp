@@ -201,7 +201,9 @@ void publish_photon_blast_joint_origins(NJS_OBJECT *) {
 
 #pragma pop
 
-void TPhotonBlastSummon::clear_photon_blast_joint_callback() { set_chunk_model_node_callback(0); }
+void TPhotonBlastSummon::clear_photon_blast_joint_callback() {
+    set_chunk_model_node_callback(0);
+}
 
 void TPhotonBlastSummon::set_photon_blast_joint_callback() {
     photon_blast_joint_index = 0;
@@ -228,13 +230,22 @@ void TPhotonBlastSummon::update_photon_blast_attachments() {
     }
 }
 
-void TPhotonBlastSummon::free_photon() { void *m = attachments; if (m) ::operator delete[](m); }
+void TPhotonBlastSummon::free_photon() {
+    void *m = attachments;
+    if (m)
+        ::operator delete[](m);
+}
 
 void TPhotonBlastSummon::spawn_photon_blast_attachment_effects(s32 kind) {
     PhotonBlastEffectSet *set = &photon_blast_attachment_table[kind];
     attachment_count = set->attachment_count;
     if (attachment_count != 0) {
-        struct { s32 delay; s32 duration; s32 id; } params;
+        struct {
+            s32 delay;
+            s32 duration;
+            s32 id;
+        } params;
+
         s32 angles[3];
         PhotonAttachmentDef *def;
         PhotonAttachmentDef *defs;
@@ -268,15 +279,21 @@ void TPhotonBlastSummon::spawn_photon_blast_attachment_effects(s32 kind) {
                 rot.y = 0;
                 rot.z = 0;
             }
-            attachments[i].obj = create_timed_particle_emitter_with_angles(&position, &rot, params.id, params.delay, params.duration, flags);
+            attachments[i].obj = create_timed_particle_emitter_with_angles(&position, &rot, params.id, params.delay,
+                                                                           params.duration, flags);
             attachments[i].joint = def->joint;
             copy_xyz(attachments[i].angles, angles);
         }
     }
 }
 
-void TPhotonBlastSummon::restore_fog() { TFogCtrl::update_all(0); }
-void TPhotonBlastSummon::apply_fog() { TFogCtrl::apply_all(63, 0); }
+void TPhotonBlastSummon::restore_fog() {
+    TFogCtrl::update_all(0);
+}
+
+void TPhotonBlastSummon::apply_fog() {
+    TFogCtrl::apply_all(63, 0);
+}
 
 void TPhotonBlastSummon::update_if_active() {
     if (!(summon_flags & 1)) {
@@ -320,20 +337,24 @@ void TPhotonBlastSummon::update_state() {
         update_camera_pose(1.0f);
         return;
     case 1:
-        if ((get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) || (TCameraCtrl::get_active_controller() != 5)) {
+        if ((get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) ||
+            (TCameraCtrl::get_active_controller() != 5)) {
             queue_destruction();
         }
         return;
     }
 }
 
-void TPhotonBlastSummon::restore_camera() { restore_player_cameras(); TCameraCtrl::release_photon_blast_camera(); }
+void TPhotonBlastSummon::restore_camera() {
+    restore_player_cameras();
+    TCameraCtrl::release_photon_blast_camera();
+}
 
 void TPhotonBlastSummon::setup_photon_blast_camera() {
-    Vec position = {-3.0f, 6.7f, 11.0f};
-    Vec position_goal = {-9.0f, 58.0f, 32.0f};
-    Vec target = {0.0f, 8.0f, 0.0f};
-    Vec target_goal = {0.0f, 56.0f, 0.0f};
+    Vec position = { -3.0f, 6.7f, 11.0f };
+    Vec position_goal = { -9.0f, 58.0f, 32.0f };
+    Vec target = { 0.0f, 8.0f, 0.0f };
+    Vec target_goal = { 0.0f, 56.0f, 0.0f };
     TObjPlayer *player;
     if (blast_kind == 0) {
         // Farlla's camera: the y values are lower; the original assigns x twice.
@@ -404,164 +425,142 @@ TPhotonBlastSummon::TPhotonBlastSummon() : TObjMotion(tl_06) {
 }
 
 PhotonAttachmentDef pilla_attachment_effects[10] = {
-    {310, 30, 20, 39, {0, 0, 0}, 0},
-    {311, 20, 40, 17, {0, 0, 0}, 0},
-    {311, 20, 40, 27, {0, 0, 0}, 0},
-    {312, 45, 1, 39, {0, 0, 0}, 0},
-    {313, 10, 50, 39, {0, 0, 0}, 0},
-    {314, 52, 20, 39, {0, 0, 0}, 0},
-    {315, 52, 20, 39, {0, 0, 0}, 0},
-    {317, 57, 1, 39, {0, 0, 0}, 0},
-    {316, 107, 1, -2, {0, 0, 0}, 0},
-    {320, 107, 1, -2, {0, 0, 0}, 0},
+    { 310, 30, 20, 39, { 0, 0, 0 }, 0 }, { 311, 20, 40, 17, { 0, 0, 0 }, 0 }, { 311, 20, 40, 27, { 0, 0, 0 }, 0 },
+    { 312, 45, 1, 39, { 0, 0, 0 }, 0 },  { 313, 10, 50, 39, { 0, 0, 0 }, 0 }, { 314, 52, 20, 39, { 0, 0, 0 }, 0 },
+    { 315, 52, 20, 39, { 0, 0, 0 }, 0 }, { 317, 57, 1, 39, { 0, 0, 0 }, 0 },  { 316, 107, 1, -2, { 0, 0, 0 }, 0 },
+    { 320, 107, 1, -2, { 0, 0, 0 }, 0 },
 };
 
 PhotonAttachmentDef golla_attachment_effects[9] = {
-    {304, 10, 66, 33, {0, 0, 0}, 0},
-    {305, 55, 15, 33, {0, 0, 0}, 0},
-    {306, 55, 20, 33, {0, 0, 0}, 0},
-    {306, 85, 3, 33, {ANGLE_DEGREES(90), 0, 0}, 0},
-    {307, 57, 1, 33, {0, 0, 0}, 0},
-    {307, 75, 1, 33, {ANGLE_DEGREES(90), 0, 0}, 0},
-    {321, 90, 40, 4, {0, 0, 0}, 0},
-    {321, 135, 5, 4, {0, 0, 0}, 0},
-    {321, 145, 2, 4, {0, 0, 0}, 0},
+    { 304, 10, 66, 33, { 0, 0, 0 }, 0 }, { 305, 55, 15, 33, { 0, 0, 0 }, 0 },
+    { 306, 55, 20, 33, { 0, 0, 0 }, 0 }, { 306, 85, 3, 33, { ANGLE_DEGREES(90), 0, 0 }, 0 },
+    { 307, 57, 1, 33, { 0, 0, 0 }, 0 },  { 307, 75, 1, 33, { ANGLE_DEGREES(90), 0, 0 }, 0 },
+    { 321, 90, 40, 4, { 0, 0, 0 }, 0 },  { 321, 135, 5, 4, { 0, 0, 0 }, 0 },
+    { 321, 145, 2, 4, { 0, 0, 0 }, 0 },
 };
 
 PhotonAttachmentDef leilla_attachment_effects[32] = {
-    {340, 1, 115, 21, {0, 0, 0}, 0},
-    {341, 2, 115, 21, {0, 0, 0}, 0},
-    {340, 1, 115, 28, {0, 0, 0}, 0},
-    {341, 2, 115, 28, {0, 0, 0}, 0},
-    {340, 1, 110, 34, {0, 0, 0}, 0},
-    {341, 2, 110, 34, {0, 0, 0}, 0},
-    {340, 1, 110, 41, {0, 0, 0}, 0},
-    {341, 2, 110, 41, {0, 0, 0}, 0},
-    {340, 1, 110, 55, {0, 0, 0}, 0},
-    {341, 2, 110, 55, {0, 0, 0}, 0},
-    {340, 1, 110, 62, {0, 0, 0}, 0},
-    {341, 2, 110, 62, {0, 0, 0}, 0},
-    {340, 1, 110, 49, {0, 0, 0}, 0},
-    {341, 2, 110, 49, {0, 0, 0}, 0},
-    {340, 1, 110, 70, {0, 0, 0}, 0},
-    {341, 2, 110, 70, {0, 0, 0}, 0},
-    {340, 1, 115, 78, {0, 0, 0}, 0},
-    {341, 2, 115, 78, {0, 0, 0}, 0},
-    {344, 1, 1, 2, {0, 0, 0}, 0},
-    {344, 60, 1, 2, {0, 0, 0}, 0},
-    {347, 1, 1, 2, {0, 0, 0}, 0},
-    {347, 60, 1, 2, {0, 0, 0}, 0},
-    {350, 106, 1, 12, {0, 0, 0}, 0},
-    {350, 108, 1, 12, {0, 0, 0}, 0},
-    {345, 108, 7, 12, {0, ANGLE_DEGREES(180), 0}, 0},
-    {342, 117, 1, 78, {0, ANGLE_DEGREES(180), 0}, 0},
-    {343, 117, 1, 78, {0, ANGLE_DEGREES(180), 0}, 0},
-    {342, 119, 1, 78, {0, ANGLE_DEGREES(180), 0}, 0},
-    {343, 119, 1, 78, {0, ANGLE_DEGREES(180), 0}, 0},
-    {342, 121, 1, 78, {0, ANGLE_DEGREES(180), 0}, 0},
-    {343, 121, 1, 78, {0, ANGLE_DEGREES(180), 0}, 0},
-    {372, 106, 1, 78, {0, 0, 0}, 0},
+    { 340, 1, 115, 21, { 0, 0, 0 }, 0 },
+    { 341, 2, 115, 21, { 0, 0, 0 }, 0 },
+    { 340, 1, 115, 28, { 0, 0, 0 }, 0 },
+    { 341, 2, 115, 28, { 0, 0, 0 }, 0 },
+    { 340, 1, 110, 34, { 0, 0, 0 }, 0 },
+    { 341, 2, 110, 34, { 0, 0, 0 }, 0 },
+    { 340, 1, 110, 41, { 0, 0, 0 }, 0 },
+    { 341, 2, 110, 41, { 0, 0, 0 }, 0 },
+    { 340, 1, 110, 55, { 0, 0, 0 }, 0 },
+    { 341, 2, 110, 55, { 0, 0, 0 }, 0 },
+    { 340, 1, 110, 62, { 0, 0, 0 }, 0 },
+    { 341, 2, 110, 62, { 0, 0, 0 }, 0 },
+    { 340, 1, 110, 49, { 0, 0, 0 }, 0 },
+    { 341, 2, 110, 49, { 0, 0, 0 }, 0 },
+    { 340, 1, 110, 70, { 0, 0, 0 }, 0 },
+    { 341, 2, 110, 70, { 0, 0, 0 }, 0 },
+    { 340, 1, 115, 78, { 0, 0, 0 }, 0 },
+    { 341, 2, 115, 78, { 0, 0, 0 }, 0 },
+    { 344, 1, 1, 2, { 0, 0, 0 }, 0 },
+    { 344, 60, 1, 2, { 0, 0, 0 }, 0 },
+    { 347, 1, 1, 2, { 0, 0, 0 }, 0 },
+    { 347, 60, 1, 2, { 0, 0, 0 }, 0 },
+    { 350, 106, 1, 12, { 0, 0, 0 }, 0 },
+    { 350, 108, 1, 12, { 0, 0, 0 }, 0 },
+    { 345, 108, 7, 12, { 0, ANGLE_DEGREES(180), 0 }, 0 },
+    { 342, 117, 1, 78, { 0, ANGLE_DEGREES(180), 0 }, 0 },
+    { 343, 117, 1, 78, { 0, ANGLE_DEGREES(180), 0 }, 0 },
+    { 342, 119, 1, 78, { 0, ANGLE_DEGREES(180), 0 }, 0 },
+    { 343, 119, 1, 78, { 0, ANGLE_DEGREES(180), 0 }, 0 },
+    { 342, 121, 1, 78, { 0, ANGLE_DEGREES(180), 0 }, 0 },
+    { 343, 121, 1, 78, { 0, ANGLE_DEGREES(180), 0 }, 0 },
+    { 372, 106, 1, 78, { 0, 0, 0 }, 0 },
 };
 
 PhotonAttachmentDef mylla_attachment_effects[6] = {
-    {356, 78, 1, 33, {0, 0, 0}, 0},
-    {359, 1, 110, 37, {0, 0, 0}, 0},
-    {359, 1, 110, 41, {0, 0, 0}, 0},
-    {360, 87, 1, 5, {0, 0, 0}, 0},
-    {360, 89, 1, 5, {0, 0, 0}, 0},
-    {358, 1, 1, 5, {0, 0, 0}, 0},
+    { 356, 78, 1, 33, { 0, 0, 0 }, 0 }, { 359, 1, 110, 37, { 0, 0, 0 }, 0 }, { 359, 1, 110, 41, { 0, 0, 0 }, 0 },
+    { 360, 87, 1, 5, { 0, 0, 0 }, 0 },  { 360, 89, 1, 5, { 0, 0, 0 }, 0 },   { 358, 1, 1, 5, { 0, 0, 0 }, 0 },
 };
 
 PhotonAttachmentDef youlla_attachment_effects[6] = {
-    {356, 88, 1, 33, {0, 0, 0}, 0},
-    {359, 1, 110, 37, {0, 0, 0}, 0},
-    {359, 1, 110, 41, {0, 0, 0}, 0},
-    {360, 87, 1, 5, {0, 0, 0}, 0},
-    {360, 89, 1, 5, {0, 0, 0}, 0},
-    {358, 1, 1, 5, {0, 0, 0}, 0},
+    { 356, 88, 1, 33, { 0, 0, 0 }, 0 }, { 359, 1, 110, 37, { 0, 0, 0 }, 0 }, { 359, 1, 110, 41, { 0, 0, 0 }, 0 },
+    { 360, 87, 1, 5, { 0, 0, 0 }, 0 },  { 360, 89, 1, 5, { 0, 0, 0 }, 0 },   { 358, 1, 1, 5, { 0, 0, 0 }, 0 },
 };
 
 PhotonAttachmentDef farlla_attachment_effects[6] = {
-    {338, 109, 15, 17, {0, 0, 0}, 0},
-    {338, 124, 15, 12, {0, 0, 0}, 0},
-    {357, 1, 1, 49, {0, 0, 0}, 0},
-    {347, 1, 1, 49, {0, 0, 0}, 0},
-    {371, 66, 54, 30, {0, 0, 0}, 0},
-    {371, 66, 54, 40, {0, 0, 0}, 0},
+    { 338, 109, 15, 17, { 0, 0, 0 }, 0 }, { 338, 124, 15, 12, { 0, 0, 0 }, 0 }, { 357, 1, 1, 49, { 0, 0, 0 }, 0 },
+    { 347, 1, 1, 49, { 0, 0, 0 }, 0 },    { 371, 66, 54, 30, { 0, 0, 0 }, 0 },  { 371, 66, 54, 40, { 0, 0, 0 }, 0 },
 };
 
 PhotonAttachmentDef estlla_attachment_effects[19] = {
-    {348, 1, 110, 34, {0, 0, 0}, 0},
-    {348, 1, 110, 35, {0, 0, 0}, 0},
-    {349, 85, 22, 12, {-ANGLE_DEGREES(90), -ANGLE_DEGREES(5), 0}, 0},
-    {349, 85, 22, 17, {-ANGLE_DEGREES(90), ANGLE_DEGREES(5), 0}, 0},
-    {345, 87, 12, 7, {ANGLE_DEGREES(90), 0, 0}, 0},
-    {373, 95, 1, 7, {0, 0, 0}, 0},
-    {373, 100, 1, 7, {0, 0, 0}, 0},
-    {373, 110, 1, 7, {0, 0, 0}, 0},
-    {355, 24, 2, 29, {0, 0, 0}, 0},
-    {355, 58, 2, 7, {0, 0, 0}, 0},
-    {354, 59, 2, 7, {0, 0, 0}, 0},
-    {355, 85, 2, 29, {0, 0, 0}, 0},
-    {346, 5, 1, 7, {0, 0, 0}, 0},
-    {370, 4, 1, 7, {0, 0, 0}, 0},
-    {347, 6, 1, 7, {0, 0, 0}, 0},
-    {346, 65, 1, 7, {0, 0, 0}, 0},
-    {370, 63, 1, 7, {0, 0, 0}, 0},
-    {347, 64, 1, 7, {0, 0, 0}, 0},
-    {372, 108, 1, 7, {0, 0, 0}, 0},
+    { 348, 1, 110, 34, { 0, 0, 0 }, 0 },
+    { 348, 1, 110, 35, { 0, 0, 0 }, 0 },
+    { 349, 85, 22, 12, { -ANGLE_DEGREES(90), -ANGLE_DEGREES(5), 0 }, 0 },
+    { 349, 85, 22, 17, { -ANGLE_DEGREES(90), ANGLE_DEGREES(5), 0 }, 0 },
+    { 345, 87, 12, 7, { ANGLE_DEGREES(90), 0, 0 }, 0 },
+    { 373, 95, 1, 7, { 0, 0, 0 }, 0 },
+    { 373, 100, 1, 7, { 0, 0, 0 }, 0 },
+    { 373, 110, 1, 7, { 0, 0, 0 }, 0 },
+    { 355, 24, 2, 29, { 0, 0, 0 }, 0 },
+    { 355, 58, 2, 7, { 0, 0, 0 }, 0 },
+    { 354, 59, 2, 7, { 0, 0, 0 }, 0 },
+    { 355, 85, 2, 29, { 0, 0, 0 }, 0 },
+    { 346, 5, 1, 7, { 0, 0, 0 }, 0 },
+    { 370, 4, 1, 7, { 0, 0, 0 }, 0 },
+    { 347, 6, 1, 7, { 0, 0, 0 }, 0 },
+    { 346, 65, 1, 7, { 0, 0, 0 }, 0 },
+    { 370, 63, 1, 7, { 0, 0, 0 }, 0 },
+    { 347, 64, 1, 7, { 0, 0, 0 }, 0 },
+    { 372, 108, 1, 7, { 0, 0, 0 }, 0 },
 };
 
 PhotonOpeningEffect pilla_opening_effects[4] = {
-    {318, 0, 1, {0.0f, 40.0f, 0.0f}, 0},
-    {319, 0, 30, {0.0f, 0.0f, 0.0f}, 0},
-    {322, 10, 20, {0.0f, 40.0f, 0.0f}, 0},
-    {323, 20, 10, {0.0f, 40.0f, 0.0f}, 0},
+    { 318, 0, 1, { 0.0f, 40.0f, 0.0f }, 0 },
+    { 319, 0, 30, { 0.0f, 0.0f, 0.0f }, 0 },
+    { 322, 10, 20, { 0.0f, 40.0f, 0.0f }, 0 },
+    { 323, 20, 10, { 0.0f, 40.0f, 0.0f }, 0 },
 };
 
 PhotonOpeningEffect golla_opening_effects[4] = {
-    {318, 0, 1, {0.0f, 20.0f, 50.0f}, 0},
-    {319, 0, 30, {0.0f, 0.0f, 50.0f}, 0},
-    {322, 10, 20, {0.0f, 20.0f, 50.0f}, 0},
-    {323, 20, 10, {0.0f, 20.0f, 50.0f}, 0},
+    { 318, 0, 1, { 0.0f, 20.0f, 50.0f }, 0 },
+    { 319, 0, 30, { 0.0f, 0.0f, 50.0f }, 0 },
+    { 322, 10, 20, { 0.0f, 20.0f, 50.0f }, 0 },
+    { 323, 20, 10, { 0.0f, 20.0f, 50.0f }, 0 },
 };
 
 PhotonOpeningEffect leilla_opening_effects[4] = {
-    {318, 0, 1, {0.0f, 40.0f, 0.0f}, 0},
-    {319, 0, 30, {0.0f, 0.0f, 0.0f}, 0},
-    {322, 10, 20, {0.0f, 40.0f, 0.0f}, 0},
-    {323, 20, 10, {0.0f, 40.0f, 0.0f}, 0},
+    { 318, 0, 1, { 0.0f, 40.0f, 0.0f }, 0 },
+    { 319, 0, 30, { 0.0f, 0.0f, 0.0f }, 0 },
+    { 322, 10, 20, { 0.0f, 40.0f, 0.0f }, 0 },
+    { 323, 20, 10, { 0.0f, 40.0f, 0.0f }, 0 },
 };
 
 PhotonOpeningEffect mylla_opening_effects[4] = {
-    {318, 0, 1, {0.0f, 40.0f, 0.0f}, 0},
-    {319, 0, 30, {0.0f, 0.0f, 0.0f}, 0},
-    {322, 10, 20, {0.0f, 40.0f, 0.0f}, 0},
-    {323, 20, 10, {0.0f, 40.0f, 0.0f}, 0},
+    { 318, 0, 1, { 0.0f, 40.0f, 0.0f }, 0 },
+    { 319, 0, 30, { 0.0f, 0.0f, 0.0f }, 0 },
+    { 322, 10, 20, { 0.0f, 40.0f, 0.0f }, 0 },
+    { 323, 20, 10, { 0.0f, 40.0f, 0.0f }, 0 },
 };
 
 PhotonOpeningEffect farlla_opening_effects[4] = {
-    {318, 0, 1, {0.0f, 40.0f, 0.0f}, 0},
-    {319, 0, 30, {0.0f, 0.0f, 0.0f}, 0},
-    {322, 10, 20, {0.0f, 40.0f, 0.0f}, 0},
-    {323, 20, 10, {0.0f, 40.0f, 0.0f}, 0},
+    { 318, 0, 1, { 0.0f, 40.0f, 0.0f }, 0 },
+    { 319, 0, 30, { 0.0f, 0.0f, 0.0f }, 0 },
+    { 322, 10, 20, { 0.0f, 40.0f, 0.0f }, 0 },
+    { 323, 20, 10, { 0.0f, 40.0f, 0.0f }, 0 },
 };
 
 PhotonOpeningEffect estlla_opening_effects[4] = {
-    {318, 0, 1, {0.0f, 40.0f, 0.0f}, 0},
-    {319, 0, 30, {0.0f, 0.0f, 0.0f}, 0},
-    {322, 10, 20, {0.0f, 40.0f, 0.0f}, 0},
-    {323, 20, 10, {0.0f, 40.0f, 0.0f}, 0},
+    { 318, 0, 1, { 0.0f, 40.0f, 0.0f }, 0 },
+    { 319, 0, 30, { 0.0f, 0.0f, 0.0f }, 0 },
+    { 322, 10, 20, { 0.0f, 40.0f, 0.0f }, 0 },
+    { 323, 20, 10, { 0.0f, 40.0f, 0.0f }, 0 },
 };
 
 PhotonBlastEffectSet photon_blast_attachment_table[7] = {
-    {farlla_attachment_effects, 6, farlla_opening_effects, 4},
-    {estlla_attachment_effects, 19, estlla_opening_effects, 4},
-    {golla_attachment_effects, 9, golla_opening_effects, 4},
-    {pilla_attachment_effects, 10, pilla_opening_effects, 4},
-    {leilla_attachment_effects, 32, leilla_opening_effects, 4},
-    {mylla_attachment_effects, 6, mylla_opening_effects, 4},
-    {youlla_attachment_effects, 6, mylla_opening_effects, 4},
+    { farlla_attachment_effects, 6, farlla_opening_effects, 4 },
+    { estlla_attachment_effects, 19, estlla_opening_effects, 4 },
+    { golla_attachment_effects, 9, golla_opening_effects, 4 },
+    { pilla_attachment_effects, 10, pilla_opening_effects, 4 },
+    { leilla_attachment_effects, 32, leilla_opening_effects, 4 },
+    { mylla_attachment_effects, 6, mylla_opening_effects, 4 },
+    { youlla_attachment_effects, 6, mylla_opening_effects, 4 },
 };
 
 PhotonBlastJointList photon_blast_joint_origins[1];

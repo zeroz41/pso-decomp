@@ -54,7 +54,6 @@ public:
 };
 struct WindowDrawContext;
 
-
 LAYOUT_ASSERT(TWindowDD_WS_Word_size, sizeof(TWindowDD_WS_Word) == 0x90);
 
 LAYOUT_ASSERT(TWindowDD_WS_Word_pad_64, offsetof(TWindowDD_WS_Word, strip_point_index) == 0x64);
@@ -71,6 +70,5 @@ struct TWindowDD_WS_WordLayout {
     u32 rows;
     TextLayoutRecord rec_0;
 };
-
 
 #endif

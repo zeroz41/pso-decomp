@@ -25,15 +25,26 @@
 #include "pso/network/TPlyOnCreated.h"
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
-void TObjPlayer::set_flag_80000() { set_state_flags(0x80000); }
 
-void TObjPlayer::clear_flag_80000() { clear_state_flags(0x80000); }
+void TObjPlayer::set_flag_80000() {
+    set_state_flags(0x80000);
+}
 
-void TPlyDispConfigSmth::init_tag(s32 row, s32 index, s32 mode, u16 slot) { set_tag(row, index, mode, slot); }
+void TObjPlayer::clear_flag_80000() {
+    clear_state_flags(0x80000);
+}
 
-void init_character_action_config(TPlyDispConfig *config) { config->m_secondary_palette.init(); }
+void TPlyDispConfigSmth::init_tag(s32 row, s32 index, s32 mode, u16 slot) {
+    set_tag(row, index, mode, slot);
+}
 
-void TPlyCharData::mark_game_files_modified() { m_inventory.m_items[0].m_present[3] |= 0x40; }
+void init_character_action_config(TPlyDispConfig *config) {
+    config->m_secondary_palette.init();
+}
+
+void TPlyCharData::mark_game_files_modified() {
+    m_inventory.m_items[0].m_present[3] |= 0x40;
+}
 
 u8 *TPlyCharData::technique_level_overflow(s32 tech) {
     return (u8 *)&m_inventory.m_items[tech].m_present[2];
@@ -66,15 +77,38 @@ void TPlyCharData::stamp_save_time() {
     DateToSeconds(&date, &seconds);
     set_save_time(seconds);
 }
-void TPlyCharData::set_class_flag_1(u8 value) { m_inventory.m_items[14].m_present[3] = value; }
-void TPlyCharData::set_battle_mode(u8 mode) { m_inventory.m_items[15].m_present[3] = mode; }
-void TPlyCharData::set_power_materials_used(u8 count) { m_inventory.m_items[8].m_present[3] = count; }
-void TPlyCharData::set_mind_materials_used(u8 count) { m_inventory.m_items[9].m_present[3] = count; }
-void TPlyCharData::set_evade_materials_used(u8 count) { m_inventory.m_items[10].m_present[3] = count; }
-void TPlyCharData::set_def_materials_used(u8 count) { m_inventory.m_items[11].m_present[3] = count; }
-void TPlyCharData::set_luck_materials_used(u8 count) { m_inventory.m_items[12].m_present[3] = count; }
 
-u8 *TPlyCharData::get_technique_levels() { return m_tech_levels; }
+void TPlyCharData::set_class_flag_1(u8 value) {
+    m_inventory.m_items[14].m_present[3] = value;
+}
+
+void TPlyCharData::set_battle_mode(u8 mode) {
+    m_inventory.m_items[15].m_present[3] = mode;
+}
+
+void TPlyCharData::set_power_materials_used(u8 count) {
+    m_inventory.m_items[8].m_present[3] = count;
+}
+
+void TPlyCharData::set_mind_materials_used(u8 count) {
+    m_inventory.m_items[9].m_present[3] = count;
+}
+
+void TPlyCharData::set_evade_materials_used(u8 count) {
+    m_inventory.m_items[10].m_present[3] = count;
+}
+
+void TPlyCharData::set_def_materials_used(u8 count) {
+    m_inventory.m_items[11].m_present[3] = count;
+}
+
+void TPlyCharData::set_luck_materials_used(u8 count) {
+    m_inventory.m_items[12].m_present[3] = count;
+}
+
+u8 *TPlyCharData::get_technique_levels() {
+    return m_tech_levels;
+}
 
 void TPlyCharData::set_technique_level(s32 tech, u8 level) {
     TObjPlayer::is_slot_within_limit(m_disp_part2.char_class, tech, level);
@@ -92,7 +126,9 @@ void TPlyCharData::clear_inventory() {
     }
 }
 
-void TPlyCharData::set_mag_level(u8 level) { m_inventory.m_items[13].m_present[3] = level; }
+void TPlyCharData::set_mag_level(u8 level) {
+    m_inventory.m_items[13].m_present[3] = level;
+}
 
 void TPlyCharData::copy_from_player(TObjPlayer *player) {
     u8 *overflow;
@@ -112,8 +148,7 @@ void TPlyCharData::copy_from_player(TObjPlayer *player) {
     m_config = player->action_palettes;
     for (i = 0; i < 19; i++) {
         overflow = technique_level_overflow(i);
-        TObjPlayer::split_capped_value(player->technique_state.get_learned_level(i),
-            technique_level(i), overflow);
+        TObjPlayer::split_capped_value(player->technique_state.get_learned_level(i), technique_level(i), overflow);
     }
     m_inventory.m_language = current_language;
     if (game_files_modified() != 0) {
@@ -126,7 +161,9 @@ void TPlyCharData::copy_from_player(TObjPlayer *player) {
     player->clear_flag_80000();
 }
 
-void init_battle_selection() { capture_local_player(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)); }
+void init_battle_selection() {
+    capture_local_player(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+}
 
 s32 capture_local_player(TPlyCharData *record) {
     TObjPlayer *player = get_local_player();
@@ -146,7 +183,9 @@ s32 TPlyCharData::capture_client_player(u16 client) {
     return 1;
 }
 
-s32 sync_char_select_state() { return capture_local_player_state(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)); }
+s32 sync_char_select_state() {
+    return capture_local_player_state(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+}
 
 // Saves the local player into `record`. With no local player yet it asks for one and returns 0.
 s32 capture_local_player_state(TPlyCharData *record) {
@@ -266,8 +305,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
     character->m_config = action_palettes;
     for (j = 0; j < 19; j++) {
         overflow = character->technique_level_overflow(j);
-        split_capped_value(technique_state.get_learned_level(j),
-            character->technique_level(j), overflow);
+        split_capped_value(technique_state.get_learned_level(j), character->technique_level(j), overflow);
     }
     for (k = 0; k != 13; k++) {
         item = get_equipped_item(k);
@@ -287,8 +325,7 @@ void TObjPlayer::export_character_data(TPlyCharData *character) {
 
 s32 TNpcPlayer::send_command(s8 cls, s32 count, const TPlyInventoryItem *source, s32 level, TPlyCharData *character) {
     character->m_inventory.m_num_items = count;
-    copy_item_entry_array(count, source,
-        character->m_inventory.get_items());
+    copy_item_entry_array(count, source, character->m_inventory.get_items());
     init_character_stats_for_level(cls, character, level);
     return 1;
 }
@@ -313,7 +350,9 @@ void TObjPlayer::copy_battle_mode(TPlyCharData *record) {
     record->set_battle_mode(get_battle_mode());
 }
 
-void begin_action_from_char_select() { TObjPlayer::begin_action_state(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)); }
+void begin_action_from_char_select() {
+    TObjPlayer::begin_action_state(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
+}
 
 s32 TObjPlayer::begin_action_state(TPlyCharData *character) {
     s8 class_index;
@@ -335,9 +374,8 @@ s32 TObjPlayer::begin_action_state(TPlyCharData *character) {
 void init_class_starting_inventory(TPlyCharData *character) {
     s8 class_index = character->m_disp_part2.char_class;
     character->m_inventory.m_num_items = 5;
-    copy_item_entry_array(character->m_inventory.m_num_items,
-        get_class_starting_inventory(class_index),
-        character->m_inventory.get_items());
+    copy_item_entry_array(character->m_inventory.m_num_items, get_class_starting_inventory(class_index),
+                          character->m_inventory.get_items());
 }
 
 // The template copy keeps the two reserved presence bytes already in the destination.
@@ -346,7 +384,8 @@ void copy_item_entry_array(s32 count, const TPlyInventoryItem *src, TPlyInventor
     for (i = 0; i < count; i++) {
         // The retail copy stores the presence bytes before the flags word.
         *reinterpret_cast<volatile u8 *>(&dst->m_present[0]) = *reinterpret_cast<const u8 *>(&src->m_present[0]);
-        *reinterpret_cast<volatile u8 *>(&dst->m_present[1]) = *reinterpret_cast<const volatile u8 *>(&src->m_present[1]);
+        *reinterpret_cast<volatile u8 *>(&dst->m_present[1]) =
+            *reinterpret_cast<const volatile u8 *>(&src->m_present[1]);
         *static_cast<volatile u32 *>(&dst->m_flags) = *static_cast<const volatile u32 *>(&src->m_flags);
         dst->m_data.copy_from(const_cast<TItemData *>(&src->m_data));
         dst++;

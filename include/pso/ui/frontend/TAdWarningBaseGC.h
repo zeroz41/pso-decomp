@@ -14,15 +14,15 @@ struct TAdWarningBaseGC : public TObject {
     TAdWarningBaseGC(TObject *parent);
     virtual ~TAdWarningBaseGC();
     virtual void on_close() = 0;
-    virtual const char *get_message_text() = 0;  // the warning text: get_localized_text_entry
+    virtual const char *get_message_text() = 0; // the warning text: get_localized_text_entry
     virtual void update_state();
     virtual void render_dialog();
-    TWindowMessage *create_message_window();   // creates the message window holding get_message_text's text
-    s32 state;               // 0x1C: the update_state switch
-    s32 prev_state;          // 0x20: state when update_state began; a change restarts frames
-    s32 next_state;          // 0x24: entered when the closing state's frames run out
-    s32 frames;              // 0x28: frames spent in the closing state
-    TWindowBase *message_window; // 0x2C: create_message_window's message window
+    TWindowMessage *create_message_window(); // creates the message window holding get_message_text's text
+    s32 state;                               // 0x1C: the update_state switch
+    s32 prev_state;                          // 0x20: state when update_state began; a change restarts frames
+    s32 next_state;                          // 0x24: entered when the closing state's frames run out
+    s32 frames;                              // 0x28: frames spent in the closing state
+    TWindowBase *message_window;             // 0x2C: create_message_window's message window
     static void create();
     static void init_heap();
     static s32 load_from_aram_sync(void *buf);

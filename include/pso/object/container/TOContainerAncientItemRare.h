@@ -15,5 +15,4 @@ struct TOContainerAncientItemRare : public TOContainerAncientItem {
 
 LAYOUT_ASSERT(TOContainerAncientItemRare_size, sizeof(TOContainerAncientItemRare) == 0x368);
 
-
 #endif

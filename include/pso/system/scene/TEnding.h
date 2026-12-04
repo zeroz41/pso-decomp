@@ -25,6 +25,7 @@ public:
     s32 elapsed_ticks;
     u8 unresolved_2c[0x6E0];
     TAdRicoRingCtrl *ring_controller;
+
 public:
     static void start_secret_ending_scene();
     static void start_ending_scene();

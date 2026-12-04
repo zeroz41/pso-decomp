@@ -10,7 +10,7 @@ struct NJS_OBJECT;
 
 // One fish of a school (0x44 bytes; init_fish_school allocates fish_count of them at fish).
 struct TObjFishEntry {
-    Vec pos;         // relative to the school's position
+    Vec pos; // relative to the school's position
     Vec target;
     Vec velocity;
     s32 yaw;
@@ -19,8 +19,8 @@ struct TObjFishEntry {
     s16 target_angle;
     s16 anim;
     s16 timer;
-    s32 seen;        // render sets it when it retargets the fish at the camera; run_task clears it
-    s32 mode;        // 1 while it swims back to its target
+    s32 seen; // render sets it when it retargets the fish at the camera; run_task clears it
+    s32 mode; // 1 while it swims back to its target
     u8 pad_3c[0x8];
 };
 
@@ -33,10 +33,10 @@ struct TObjFish : public TObjBase {
     virtual void run_task();
     s16 school_state;
     s16 state_timer;
-    u32 fish_count;              // fish count
-    u32 frame_counter;              // frame counter
-    f32 school_radius;     // the larger of scale.x and scale.y
-    TObjFishEntry *fish;   // the fish
+    u32 fish_count;      // fish count
+    u32 frame_counter;   // frame counter
+    f32 school_radius;   // the larger of scale.x and scale.y
+    TObjFishEntry *fish; // the fish
     static void free_resource();
     static void load_area_resource();
     static void *create(ObjectSetData *set_data);

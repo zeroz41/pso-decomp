@@ -21,7 +21,6 @@ struct TBoss6Type2;
 
 class TBoss6Demo15_TYPE2_WAIT;
 
-
 struct TBoss6PlotFalz;
 
 // The plot owner, copied set entry and variant passed to both body factories.
@@ -44,26 +43,26 @@ struct TBoss6PlotFalz : public TObjEnemy {
     // How many child ids get_next_point can still hand out.
     s32 count_free_child_ids();
     void run_death_reaction();
-    s32 not_floor_leader;  // 0 on the floor leader's client (set_visible_flag)
-    s32 state_index;  // index into boss6_plot_falz_script_states
-    u8 spawn_variant;  // the 6xA3 mode; handed to the bodies as Boss6BodySpawnParams::variant
+    s32 not_floor_leader; // 0 on the floor leader's client (set_visible_flag)
+    s32 state_index;      // index into boss6_plot_falz_script_states
+    u8 spawn_variant;     // the 6xA3 mode; handed to the bodies as Boss6BodySpawnParams::variant
     u8 pad_37D[0x3];
     TBoss4Fade *fade;
-    TBoss6Tube *tube;  // the warp tube; ensure_tube creates it
+    TBoss6Tube *tube; // the warp tube; ensure_tube creates it
     // The placement the constructor was given, kept with child_count cleared; spawn_type1/2
     // copy it (copy_set_entry) and renumber it for the bodies.
     EnemyPlacement set_entry;
-    s32 next_child_index;  // added to set_index / entity_id by get_next_point
-    s32 state_timer;  // frames in the current plot state
+    s32 next_child_index; // added to set_index / entity_id by get_next_point
+    s32 state_timer;      // frames in the current plot state
     s32 shake_active;
     s32 shake_timer;
     s32 shake_preset;
-    TBoss6Demo15_TYPE2_WAIT *wait_demo;  // the DEMO_WAIT_T2 scene object
+    TBoss6Demo15_TYPE2_WAIT *wait_demo; // the DEMO_WAIT_T2 scene object
     static TBoss6PlotFalz *get_instance();
     static TBoss6Type2 *get_type2();
     static s32 damage_player_hp(u16 client, u32 damage);
     static s32 sort_active_players();
-    static u16 get_sorted_player(s32 i);  // i-th client id of sort_active_players' order
+    static u16 get_sorted_player(s32 i); // i-th client id of sort_active_players' order
     static u16 pick_random_active_player();
     int is_idle();
     EnemyPlacement *get_set_entry();
@@ -166,6 +165,5 @@ void apply_boss6_hit_flash_color(f32 fade, f32 hp_ratio);
 
 // TRUE when the sphere (pos, r) is out of the arena (inferred from TBoss6Rock).
 s32 boss6_sphere_blocks_player_view(Vec *pos, f32 r);
-
 
 #endif

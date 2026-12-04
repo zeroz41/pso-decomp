@@ -15,5 +15,4 @@ struct TOContainerAncientItemCommon : public TOContainerAncientItem {
 
 LAYOUT_ASSERT(TOContainerAncientItemCommon_size, sizeof(TOContainerAncientItemCommon) == 0x368);
 
-
 #endif

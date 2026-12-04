@@ -10,7 +10,6 @@
 
 // The Sinow Zoa code's constant objects; string objects are named after their contents.
 
-
 extern const BreakUpParamRow sinow_zoa_breakup_params = { 20, 0.07f, 2.0f, 0.97f, 0.2f, 2.0f, 1.5f };
 // TLobby kind ids for the two Sinow Zoa kinds, one list per TLobby table
 // TObjEneMe3SinowZoa::load_resources registers them with.
@@ -35,9 +34,11 @@ extern const char sinow_zoa_low_model[] = "lo_me3_y_me3.nj";
 extern const char sinow_zoa_low_bml[] = "bm_ene_me3_zoa_low.bml";
 extern const char sinow_zoa_class_name[] = "TObjEneMe3SinowZoa";
 extern const char sinow_zoa_real_class_name[] = "TObjEneMe3SinowZoaReal";
-extern const NpcAnimationBinding sinow_zoa_attack_binding_desc_a = { NULL, me3_sinow_zoa_animation_descriptors, 9, 10, 13 };
-extern const NpcAnimationBinding sinow_zoa_attack_binding_desc_b = { NULL, me3_sinow_zoa_animation_descriptors, 0, 0, 13 };
-extern const Vec sinow_zoa_barta_origin_offset = {0.0f, 0.0f, 0.0f};
+extern const NpcAnimationBinding sinow_zoa_attack_binding_desc_a = { NULL, me3_sinow_zoa_animation_descriptors, 9, 10,
+                                                                     13 };
+extern const NpcAnimationBinding sinow_zoa_attack_binding_desc_b = { NULL, me3_sinow_zoa_animation_descriptors, 0, 0,
+                                                                     13 };
+extern const Vec sinow_zoa_barta_origin_offset = { 0.0f, 0.0f, 0.0f };
 extern const char sinow_zoa_debug_stelth_enable[] = "STELTH:ENABLE";
 extern const char sinow_zoa_debug_stelth_disable[] = "STELTH:DISABLE";
 extern const char sinow_zoa_debug_appear_ground[] = "APPEAR:GROUND";

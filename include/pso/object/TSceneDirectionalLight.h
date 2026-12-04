@@ -13,6 +13,7 @@ public:
     void submit_scene_light_direction();
     void update_stub();
 };
+
 LAYOUT_ASSERT(TSceneDirectionalLight_size, sizeof(TSceneDirectionalLight) == 0x1C);
 
 #endif

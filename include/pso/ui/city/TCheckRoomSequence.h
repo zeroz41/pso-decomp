@@ -65,14 +65,14 @@ struct TCheckRoomSequence : public TShopSequence {
     static void remove_bank_item_amount(int index, int amount, int slot);
     static s32 copy_item_record(int index, TItemData *data, int slot);
 
-    s32 menu_step;                  // 0x2C: 0 builds the choice menu, 1 waits on it
-    void *scratch_buffer;           // 0x30: freed with safe_free
+    s32 menu_step;                    // 0x2C: 0 builds the choice menu, 1 waits on it
+    void *scratch_buffer;             // 0x30: freed with safe_free
     TWindowInputNumber *number_input; // 0x34: the meseta amount input
-    TWindowBase *meseta_window;     // 0x38: create_meseta_window
-    TWindowMenu *choice_menu;       // 0x3C: the room menu
-    TWindowDeposit *deposit_window; // 0x40: created by open_bank
-    TWindowBase *extra_window;      // 0x44: closed by the dtor, never opened
-    TObject *counter_camera;        // 0x48: set_service_counter_camera
+    TWindowBase *meseta_window;       // 0x38: create_meseta_window
+    TWindowMenu *choice_menu;         // 0x3C: the room menu
+    TWindowDeposit *deposit_window;   // 0x40: created by open_bank
+    TWindowBase *extra_window;        // 0x44: closed by the dtor, never opened
+    TObject *counter_camera;          // 0x48: set_service_counter_camera
 };
 
 s32 bank_has_free_row(s32 slot);

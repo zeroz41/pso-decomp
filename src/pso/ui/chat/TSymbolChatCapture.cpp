@@ -7,9 +7,10 @@
 #include "ArrayCount.h"
 
 TSymbolChatCapture *slot_entity_dispatcher_instance;
-void symbol_chat_capture_on_floor_load(void) {  }
 
-void symbol_chat_capture_on_floor_free(void) {  }
+void symbol_chat_capture_on_floor_load(void) {}
+
+void symbol_chat_capture_on_floor_free(void) {}
 
 void TSymbolChatCapture::create_singleton(TObject *parent) {
     if (slot_entity_dispatcher_instance == NULL) {

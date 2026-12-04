@@ -14,28 +14,25 @@
 #include "pso/macros.h"
 #include "pso/system/task/TObject.h"
 
-#define X_OR_Y_CHILD(flags, old_flags, one_prefix, zero_prefix, suffix) \
-    if (flags != old_flags) { \
-        TMainTask *child; \
-        u32 bit = 1; \
-        for (child = (TMainTask *)main_task.m_down; child != NULL; child = (TMainTask *)child->m_next, bit <<= 1) { \
-            if (flags & bit) { \
-                child->one_prefix##_##suffix(); \
-            } else { \
-                child->zero_prefix##_##suffix(); \
-            } \
-        } \
-        old_flags = flags; \
+#define X_OR_Y_CHILD(flags, old_flags, one_prefix, zero_prefix, suffix)                                                \
+    if (flags != old_flags) {                                                                                          \
+        TMainTask *child;                                                                                              \
+        u32 bit = 1;                                                                                                   \
+        for (child = (TMainTask *)main_task.m_down; child != NULL; child = (TMainTask *)child->m_next, bit <<= 1) {    \
+            if (flags & bit) {                                                                                         \
+                child->one_prefix##_##suffix();                                                                        \
+            } else {                                                                                                   \
+                child->zero_prefix##_##suffix();                                                                       \
+            }                                                                                                          \
+        }                                                                                                              \
+        old_flags = flags;                                                                                             \
     }
 
-#define PAUSE_OR_RESUME_CHILD(flags, old_flags) \
-    X_OR_Y_CHILD(flags, old_flags, pause, resume, update)
+#define PAUSE_OR_RESUME_CHILD(flags, old_flags) X_OR_Y_CHILD(flags, old_flags, pause, resume, update)
 
-#define DISALLOW_OR_ALLOW_CHILD(flags, old_flags, flag_name) \
-    X_OR_Y_CHILD(flags, old_flags, allow, disallow, flag_name)
+#define DISALLOW_OR_ALLOW_CHILD(flags, old_flags, flag_name) X_OR_Y_CHILD(flags, old_flags, allow, disallow, flag_name)
 
-#define ALLOW_OR_DISALLOW_CHILD(flags, old_flags, flag_name) \
-    X_OR_Y_CHILD(flags, old_flags, disallow, allow, flag_name)
+#define ALLOW_OR_DISALLOW_CHILD(flags, old_flags, flag_name) X_OR_Y_CHILD(flags, old_flags, disallow, allow, flag_name)
 
 #define o(var, name) extern const char *var##_name;
 TL_OBJECTS
@@ -78,14 +75,14 @@ extern u32 render_shadow_flags;
 extern u32 old_render_shadow_flags;
 
 enum main_task_flags {
-    MAIN_TASK_UPDATING          = 0x001, // inside run_task / run_tl_camera_tasks
-    MAIN_TASK_RENDERING         = 0x002, // inside render / render_clipout_and_fade
-    MAIN_TASK_SCENE_PASSES      = 0x010, // inside render_scene_passes
-    MAIN_TASK_OBJECT_LAYERS     = 0x020, // inside render_object_layers
-    MAIN_TASK_LAYER_02          = 0x040, // inside render_task_layer_02
-    MAIN_TASK_UPDATED           = 0x080, // run_task finished this frame
-    MAIN_TASK_RENDERED          = 0x100, // render finished this frame
-    MAIN_TASK_DEFERRED_OBJECTS  = 0x200  // inside render_objects
+    MAIN_TASK_UPDATING = 0x001,        // inside run_task / run_tl_camera_tasks
+    MAIN_TASK_RENDERING = 0x002,       // inside render / render_clipout_and_fade
+    MAIN_TASK_SCENE_PASSES = 0x010,    // inside render_scene_passes
+    MAIN_TASK_OBJECT_LAYERS = 0x020,   // inside render_object_layers
+    MAIN_TASK_LAYER_02 = 0x040,        // inside render_task_layer_02
+    MAIN_TASK_UPDATED = 0x080,         // run_task finished this frame
+    MAIN_TASK_RENDERED = 0x100,        // render finished this frame
+    MAIN_TASK_DEFERRED_OBJECTS = 0x200 // inside render_objects
 };
 
 class TMainTask : public TObject {
@@ -121,6 +118,7 @@ public:
     virtual void run_task();
     virtual void render();
     virtual void render_shadows();
+
 public:
     s32 get_task_flags();
     static s32 get_render_pass();

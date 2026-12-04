@@ -13,8 +13,8 @@ public:
     static TItem *create(u8 *item);
     virtual void start_attack_effect();
     virtual ~TItemWeaponSRankBazooka();
-    f32 barrel_offset;  // translate_matrix y offset in transform_model_node, 0 to -2
-    s32 recoil_state;   // 1 sliding back, 2 returning, 0 at rest
+    f32 barrel_offset; // translate_matrix y offset in transform_model_node, 0 to -2
+    s32 recoil_state;  // 1 sliding back, 2 returning, 0 at rest
 };
 
 #endif

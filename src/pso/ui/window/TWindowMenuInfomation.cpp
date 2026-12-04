@@ -26,19 +26,27 @@
 #include "fused.h"
 
 const char *TWindowMenuInfomation::class_name = "TWindowMenuInfomation";
-static const NJS_POINT2 choice_setting_popup_extent = {425.0f, 188.0f};
+static const NJS_POINT2 choice_setting_popup_extent = { 425.0f, 188.0f };
 
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
 
-ChoiceSettingPopupLayout choice_setting_popup_layout_entries = {1, 0, {9}};
+ChoiceSettingPopupLayout choice_setting_popup_layout_entries = { 1, 0, { 9 } };
 WindowDescriptor choice_setting_popup_window_descriptor = {
-    {0.0f, 0.0f}, 50050.0f, &choice_setting_popup_layout_entries, 3,
+    { 0.0f, 0.0f },
+    50050.0f,
+    &choice_setting_popup_layout_entries,
+    3,
 };
-int LabelValueRow::is_flag80_set() { return flags & 0x80; }
 
-s32 LabelValueRow::get_entry_id() { return id; }
+int LabelValueRow::is_flag80_set() {
+    return flags & 0x80;
+}
+
+s32 LabelValueRow::get_entry_id() {
+    return id;
+}
 
 TWindowMenuInfomation::TWindowMenuInfomation(const NJS_POINT2 *position, s32 rows)
     : TWindowAddition((u8 *)&choice_setting_popup_window_descriptor, 4, (u8 *)position) {
@@ -59,30 +67,36 @@ void TWindowMenuInfomation::run_task() {
     if (!this->is_selected() && !this->is_open()) {
         if (state_flags & 0x10) {
             input = &controller_input_state.controllers[0];
-            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 this->move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 this->move_next_choice();
             }
         } else {
             pad = &controller_input_state.controllers[0];
-            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 this->move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 this->move_next_choice();
             }
         }
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, 4) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             this->draw();
         }
-        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             this->request_close();
         }
     }
-    if ((f32) open_tick >= 7.5f) {
+    if ((f32)open_tick >= 7.5f) {
         heading_window = heading;
         if (heading_window != NULL) {
             heading_window->update();
@@ -180,6 +194,7 @@ void TWindowMenuInfomation::update_scroll_offset() {
         scroll_offset[1] += v - scroll_offset[1];
     }
 }
+
 #pragma pop
 
 // Dead-stripped: only its literals survive. 0.0f, 20.0f and 6.0f open the .sdata2 pool ahead of
@@ -218,7 +233,7 @@ void TWindowMenuInfomation::move_cursor_prev() {
             }
             candidate = entry_capacity - 1;
         }
-        if (candidate == (s16) this->index) {
+        if (candidate == (s16)this->index) {
             return;
         }
         if (is_entry_selectable(candidate)) {
@@ -241,7 +256,7 @@ void TWindowMenuInfomation::move_next_choice() {
             }
             candidate = 0;
         }
-        if (candidate == (s16) this->index) {
+        if (candidate == (s16)this->index) {
             return;
         }
         if (is_entry_selectable(candidate)) {
@@ -254,7 +269,7 @@ void TWindowMenuInfomation::move_next_choice() {
 void TWindowMenuInfomation::draw() {
     if (!static_cast<LabelValueRow *>(get_array_entry(this->index))->is_flag80_set()) {
         play_sound_effect(0x52D01, 0, 0, 0);
-        this->state_flags = (u16) (this->state_flags | 2);
+        this->state_flags = (u16)(this->state_flags | 2);
         if (this->heading != 0) {
             this->heading->set_state(2);
         }
@@ -264,7 +279,7 @@ void TWindowMenuInfomation::draw() {
 void TWindowMenuInfomation::request_close() {
     if (!(this->state_flags & 8) && !TWindowMenuInfomation::is_open()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state_flags = (u16) (this->state_flags | 4);
+        this->state_flags = (u16)(this->state_flags | 4);
     }
 }
 }

@@ -94,64 +94,106 @@ int TAdPlayerLoadGC::load_state;
 
 // The scene camera's start pose (init_game_mode_select_scene). File-scope objects: they open the
 // unit's .rodata, before set_default_camera's own initialisers.
-static const Vec game_mode_scene_camera_eye = {0.0f, 0.0f, 0.0f};
-static const Vec game_mode_scene_camera_target = {0.0f, 0.0f, -100.0f};
+static const Vec game_mode_scene_camera_eye = { 0.0f, 0.0f, 0.0f };
+static const Vec game_mode_scene_camera_target = { 0.0f, 0.0f, -100.0f };
 
 // Load and release hooks of the scene, in pairs: init_game_mode_select_scene runs each load
 // front to back (run_load_callback_table), release_scene_resources each release back
 // to front (call_funcs_reverse).
 FloorResourceCallbacks game_mode_select_scene_callbacks[23] = {
-    {TCameraCtrl::reset_view_state, TCameraCtrl::reset},
-    {TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view},
-    {update_keyboard_menu, free_keyboard_soft_resources},
-    {register_texture_f256_ad_pic_2, free_global},
-    {register_texture_f256_backtext, free_texture_f256_backtext},
-    {register_texture_f128_ray, TAdRayGC::destroy_instance},
-    {load_multi_ply_chr_select_resources, free_multi_ply_chr_select_resources},
-    {TAdTimeSetGC::load_scene_resources, TAdTimeSetGC::free_scene_resources},
-    {register_texture_f512_multiplay, release_texture_f512_multiplay},
-    {TAdSinglePlyChrSelectGC::alloc_char_buffers, TAdSinglePlyChrSelectGC::free_callbacks},
-    {TAdMultiChgGameModeGC::load_scene_resources, TAdMultiChgGameModeGC::free_scene_resources},
-    {load_multi_confirm_textures, free_multi_confirm_textures},
-    {register_texture_logo_e, free_held_object},
-    {load_sonic_logo_texture, free_sonic_logo_texture},
-    {init_chat_log_heap, free_chat_log_lines},
-    {register_player_prate, free_player_prate},
-    {load_data_buffers, TObjBoss2Tunnel::free_buffers},
-    {KeyboardKeyState::reset_global_keys_b, KeyboardKeyState::reset_global_keys_a},
-    {TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows},
-    {set_ending_callback, free_ending_callback},
-    {load_keyboard_resources, free_keyboard_resources},
-    {alloc_quest_download_buffer, free_chr_select_singleton},
-    {load_draw_line_task_resource, free_draw_line_task_resource},
+    { TCameraCtrl::reset_view_state, TCameraCtrl::reset },
+    { TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view },
+    { update_keyboard_menu, free_keyboard_soft_resources },
+    { register_texture_f256_ad_pic_2, free_global },
+    { register_texture_f256_backtext, free_texture_f256_backtext },
+    { register_texture_f128_ray, TAdRayGC::destroy_instance },
+    { load_multi_ply_chr_select_resources, free_multi_ply_chr_select_resources },
+    { TAdTimeSetGC::load_scene_resources, TAdTimeSetGC::free_scene_resources },
+    { register_texture_f512_multiplay, release_texture_f512_multiplay },
+    { TAdSinglePlyChrSelectGC::alloc_char_buffers, TAdSinglePlyChrSelectGC::free_callbacks },
+    { TAdMultiChgGameModeGC::load_scene_resources, TAdMultiChgGameModeGC::free_scene_resources },
+    { load_multi_confirm_textures, free_multi_confirm_textures },
+    { register_texture_logo_e, free_held_object },
+    { load_sonic_logo_texture, free_sonic_logo_texture },
+    { init_chat_log_heap, free_chat_log_lines },
+    { register_player_prate, free_player_prate },
+    { load_data_buffers, TObjBoss2Tunnel::free_buffers },
+    { KeyboardKeyState::reset_global_keys_b, KeyboardKeyState::reset_global_keys_a },
+    { TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows },
+    { set_ending_callback, free_ending_callback },
+    { load_keyboard_resources, free_keyboard_resources },
+    { alloc_quest_download_buffer, free_chr_select_singleton },
+    { load_draw_line_task_resource, free_draw_line_task_resource },
 };
 
 // The front-end screens' hooks, run after the table above and released before it.
 FloorResourceCallbacks lobby_scene_release_callback_table[7] = {
-    {initialize_lobby_title_scene, destroy_global_object},
-    {load_title_midashi_texture, free_title_midashi_texture},
-    {load_player_tex_texture, free_player_tex_texture},
-    {load_select_gamen_texture, free_select_gamen_texture},
-    {load_select_cursor_texture, free_select_cursor_texture},
-    {load_chr_sel_slot_texture, free_chr_sel_slot_texture},
-    {update_menu_cursor_selection, free_global_object},
+    { initialize_lobby_title_scene, destroy_global_object },
+    { load_title_midashi_texture, free_title_midashi_texture },
+    { load_player_tex_texture, free_player_tex_texture },
+    { load_select_gamen_texture, free_select_gamen_texture },
+    { load_select_cursor_texture, free_select_cursor_texture },
+    { load_chr_sel_slot_texture, free_chr_sel_slot_texture },
+    { update_menu_cursor_selection, free_global_object },
 };
-void TAdMultiChgGameModeGC::sync_mode_state() { chg_game_mode_state_synced = multi_chg_game_mode_state; }
-void TAdMultiChgGameModeGC::init_title_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_title_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_story_select_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_story_select_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_time_set_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_time_set_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_multi_save_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_multi_save_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_enter_password_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_enter_password_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_trial_agreement_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_trial_agreement_scene(); render_tick(); }
+
+void TAdMultiChgGameModeGC::sync_mode_state() {
+    chg_game_mode_state_synced = multi_chg_game_mode_state;
+}
+
+void TAdMultiChgGameModeGC::init_title_phase() {
+    init_game_mode_select_scene();
+    TAdMultiChgGameModeGC::open_title_scene();
+    render_tick();
+}
+
+void TAdMultiChgGameModeGC::init_story_select_phase() {
+    init_game_mode_select_scene();
+    TAdMultiChgGameModeGC::open_story_select_scene();
+    render_tick();
+}
+
+void TAdMultiChgGameModeGC::init_time_set_phase() {
+    init_game_mode_select_scene();
+    TAdMultiChgGameModeGC::open_time_set_scene();
+    render_tick();
+}
+
+void TAdMultiChgGameModeGC::init_multi_save_phase() {
+    init_game_mode_select_scene();
+    TAdMultiChgGameModeGC::open_multi_save_scene();
+    render_tick();
+}
+
+void TAdMultiChgGameModeGC::init_enter_password_phase() {
+    init_game_mode_select_scene();
+    TAdMultiChgGameModeGC::open_enter_password_scene();
+    render_tick();
+}
+
+void TAdMultiChgGameModeGC::init_trial_agreement_phase() {
+    init_game_mode_select_scene();
+    TAdMultiChgGameModeGC::open_trial_agreement_scene();
+    render_tick();
+}
 
 void TAdMultiChgGameModeGC::open_ep3_exist_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
     multi_chg_game_mode_state = 28;
     game_mode_scene_change_state = 1;
 }
-void TAdMultiChgGameModeGC::init_level_select_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_level_select_scene(); render_tick(); }
 
-void TAdMultiChgGameModeGC::init_dialing_select_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_dialing_select_scene(); render_tick(); }
+void TAdMultiChgGameModeGC::init_level_select_phase() {
+    init_game_mode_select_scene();
+    TAdMultiChgGameModeGC::open_level_select_scene();
+    render_tick();
+}
+
+void TAdMultiChgGameModeGC::init_dialing_select_phase() {
+    init_game_mode_select_scene();
+    TAdMultiChgGameModeGC::open_dialing_select_scene();
+    render_tick();
+}
 
 void run_game_mode_select_frame(void) {
     switch (game_mode_scene_change_state) {
@@ -513,8 +555,8 @@ void TAdMultiChgGameModeGC::open_dialing_select_scene() {
 }
 
 void TAdMultiChgGameModeGC::set_default_camera() {
-    Vec a = {0.0f, 0.0f, 0.0f};
-    Vec b = {0.0f, 0.0f, -100.0f};
+    Vec a = { 0.0f, 0.0f, 0.0f };
+    Vec b = { 0.0f, 0.0f, -100.0f };
     activate_camera_mode(9);
     set_active_camera_pose(&a, &b);
 }

@@ -11,6 +11,7 @@ public:
     TPlySmth &operator=(const TPlySmth &other);
 
     void bswap();
+
 public:
     u8 m_high[4];
     u8 m_low[4];

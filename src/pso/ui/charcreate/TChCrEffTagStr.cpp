@@ -10,7 +10,6 @@
 
 const char *TChCrEffTagStr::name = "TChCrEffTagStr";
 
-
 TChCrEffTagStr *TChCrEffTagStr::create(TObject *parent, s32 sprite_id, vec2f *pos) {
     return new TChCrEffTagStr(parent, sprite_id, pos);
 }
@@ -56,6 +55,7 @@ void TChCrEffTagStr::run_task() {
         break;
     }
 }
+
 #pragma pop
 
 void TChCrEffTagStr::render() {
@@ -71,4 +71,6 @@ void TChCrEffTagStr::render() {
     restore_saved_depth_alpha_state();
 }
 
-void TChCrEffTagStr::start_fade_out() { state = 1; }
+void TChCrEffTagStr::start_fade_out() {
+    state = 1;
+}

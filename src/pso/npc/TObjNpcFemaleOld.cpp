@@ -8,7 +8,8 @@
 
 const char *bm_n_eow_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_eow_i_body_model_names[2] = { "n_eow_i_body_2.nj", NULL };
-BmlResourceDescriptor bm_n_eow_i_body_resource_descriptor = { "bm_n_eow_i_body.bml", bm_n_eow_i_body_model_names, bm_n_eow_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_eow_i_body_resource_descriptor = { "bm_n_eow_i_body.bml", bm_n_eow_i_body_model_names,
+                                                              bm_n_eow_i_body_motion_names, 1, 0 };
 const char *TObjNpcFemaleOld::name = "TObjNpcFemaleOld";
 BmlResource *TObjNpcFemaleOld::static_instance;
 

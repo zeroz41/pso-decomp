@@ -7,8 +7,7 @@
 const char TBoss1DragonEffBreath::class_name_string[] = "TBoss1DragonEffBreath";
 const char *TBoss1DragonEffBreath::name = TBoss1DragonEffBreath::class_name_string;
 
-TBoss1DragonEffBreath::TBoss1DragonEffBreath(TObject *parent, Vec *initial_position,
-                                             Vec *direction) : TObject(parent) {
+TBoss1DragonEffBreath::TBoss1DragonEffBreath(TObject *parent, Vec *initial_position, Vec *direction) : TObject(parent) {
     m_name = TBoss1DragonEffBreath::name;
     VecCopy(&position, initial_position);
     VecCopy(&velocity, direction);

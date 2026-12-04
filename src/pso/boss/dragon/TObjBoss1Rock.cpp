@@ -14,6 +14,7 @@
 #include "pso/system/BmlResource.h"
 
 const char *TObjBoss1Rock::name = "TObjBoss1Rock";
+
 void TObjBoss1Rock::load_resources() {}
 
 void TObjBoss1Rock::free_resources() {}

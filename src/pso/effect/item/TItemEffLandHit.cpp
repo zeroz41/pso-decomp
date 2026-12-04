@@ -77,4 +77,5 @@ void spawn_hit_particle_trio(Vec *pos) {
     v.f.y = v.f.y - 15.0f;
     spawn_particle_effect(&v.f, 466);
 }
+
 #pragma pop

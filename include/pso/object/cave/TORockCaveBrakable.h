@@ -13,7 +13,7 @@ struct TORockCaveBrakable : public TORockCave {
     virtual void play_break_sound();
     virtual void run_demo_task();
     u32 state;
-    s32 switch_id;  // floor switch that breaks it (0-0xFF), -1 for none
+    s32 switch_id; // floor switch that breaks it (0-0xFF), -1 for none
 };
 
 LAYOUT_ASSERT(TORockCaveBrakable_size, sizeof(TORockCaveBrakable) == 0xBC);

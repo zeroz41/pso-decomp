@@ -14,18 +14,18 @@ struct QuestObjectEntry;
 // TTecSlicer copies into its own playerId..spinVelocity block; the struct
 // name is inferred from init_slicer_launch_state.
 struct SlicerLaunchState {
-    u16 player_id;           // get_entity_id(owner), NO_ENTITY_ID for none
+    u16 player_id; // get_entity_id(owner), NO_ENTITY_ID for none
     u8 pad_2[2];
-    NJS_TEXLIST *texlist;    // the weapon's texture list
-    NJS_OBJECT *model;       // the weapon's second_model
-    s32 item_id;             // get_item_id(), -1 for none
-    s16 attack_kind;         // -1 for none
-    s16 combo_stage;         // get_validated_attack_stage, -1 for none
-    f32 damage_multiplier;   // query_extended_state, 1.0 by default
-    NJS_ARGB color;          // get_weapon_color, all 0.0 by default
-    s32 facing;              // the owner's rotation_y
-    s32 spin_velocity;       // -60 degrees by default
-    Vec first_joint;         // get_joint_position results
+    NJS_TEXLIST *texlist;  // the weapon's texture list
+    NJS_OBJECT *model;     // the weapon's second_model
+    s32 item_id;           // get_item_id(), -1 for none
+    s16 attack_kind;       // -1 for none
+    s16 combo_stage;       // get_validated_attack_stage, -1 for none
+    f32 damage_multiplier; // query_extended_state, 1.0 by default
+    NJS_ARGB color;        // get_weapon_color, all 0.0 by default
+    s32 facing;            // the owner's rotation_y
+    s32 spin_velocity;     // -60 degrees by default
+    Vec first_joint;       // get_joint_position results
     Vec second_joint;
 };
 

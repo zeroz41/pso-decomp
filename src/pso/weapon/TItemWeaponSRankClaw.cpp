@@ -17,4 +17,8 @@ TItemWeaponSRankClaw::TItemWeaponSRankClaw(TObject *parent, u8 *item) : TItemWea
     set_weapon_flags(1);
 }
 
-void TItemWeaponSRankClaw::draw_held_model() { draw_weapon_at_joint(49); update_trail_slot(0); update_trail_slot(1); }
+void TItemWeaponSRankClaw::draw_held_model() {
+    draw_weapon_at_joint(49);
+    update_trail_slot(0);
+    update_trail_slot(1);
+}

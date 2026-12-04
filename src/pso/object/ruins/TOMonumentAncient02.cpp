@@ -37,23 +37,23 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 
 // One monument model per area: Cave 1 (default), Cave 2 and Mine 2.
-const char *bm_fs_obj_o_monument01_model_names[] = {"fs_obj_o_monument01.gj", NULL};
-const char *bm_fs_obj_o_monument01_motion_names[] = {NULL};
+const char *bm_fs_obj_o_monument01_model_names[] = { "fs_obj_o_monument01.gj", NULL };
+const char *bm_fs_obj_o_monument01_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_o_monument01_resource_descriptor = {
     "bm_fs_obj_o_monument01.bml", bm_fs_obj_o_monument01_model_names, bm_fs_obj_o_monument01_motion_names, 1, 0,
 };
-const char *bm_fs_obj_o_monument02_model_names[] = {"fs_obj_o_monument02.gj", NULL};
-const char *bm_fs_obj_o_monument02_motion_names[] = {NULL};
+const char *bm_fs_obj_o_monument02_model_names[] = { "fs_obj_o_monument02.gj", NULL };
+const char *bm_fs_obj_o_monument02_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_o_monument02_resource_descriptor = {
     "bm_fs_obj_o_monument02.bml", bm_fs_obj_o_monument02_model_names, bm_fs_obj_o_monument02_motion_names, 1, 0,
 };
-const char *bm_fs_obj_o_monument03_model_names[] = {"fs_obj_o_monument03.gj", NULL};
-const char *bm_fs_obj_o_monument03_motion_names[] = {NULL};
+const char *bm_fs_obj_o_monument03_model_names[] = { "fs_obj_o_monument03.gj", NULL };
+const char *bm_fs_obj_o_monument03_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_o_monument03_resource_descriptor = {
     "bm_fs_obj_o_monument03.bml", bm_fs_obj_o_monument03_model_names, bm_fs_obj_o_monument03_motion_names, 1, 0,
 };
 CollisionBody monument_ancient02_collision_parts[] = {
-    {{0.0f, 10.0f, 0.0f}, 20.0f, 0.0f, 0, 0x30003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 10.0f, 0.0f }, 20.0f, 0.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 const char *monument_ancient02_class_name = "TOMonumentAncient02";
 BmlResource *monument_ancient02_bml_resource;
@@ -184,7 +184,6 @@ void TOMonumentAncient02::render() {
 }
 
 void TOMonumentAncient02::run_task() {
-
     switch (object_state) {
     default:
         object_state = 1;

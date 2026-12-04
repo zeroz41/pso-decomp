@@ -43,19 +43,19 @@ struct TCheckMemoryCard : public TObject {
     void update_display_state();
     void close_and_update_display();
 
-    s32 system_file_only;            // 0x1C: check_card() looks for the system file only, not for all three save files
-    s32 state;                       // 0x20: index into the state table
-    s32 busy_count;                  // 0x24: consecutive check_card() calls that found the card busy
-    s32 status;                      // 0x28: check_card() result bits; 0 when every check passed
-    s32 status_checked;              // 0x2C: the save files of the inserted card were already checked
-    TWindowMessage *message_window;  // 0x30
-    TWindowMenu *menu_window;        // 0x34
-    s32 close_wait;                  // 0x38: set to 7 when a window closes, counted down by run_task
-    s32 card_ready;                  // 0x3C: 1 while the poll state sees a card that passes every check
-    s32 prompt;                      // 0x40: failed checks go to the menu state instead of the message state
-    s32 prompt_accepted;             // 0x44: menu entry 0 was chosen
+    s32 system_file_only;           // 0x1C: check_card() looks for the system file only, not for all three save files
+    s32 state;                      // 0x20: index into the state table
+    s32 busy_count;                 // 0x24: consecutive check_card() calls that found the card busy
+    s32 status;                     // 0x28: check_card() result bits; 0 when every check passed
+    s32 status_checked;             // 0x2C: the save files of the inserted card were already checked
+    TWindowMessage *message_window; // 0x30
+    TWindowMenu *menu_window;       // 0x34
+    s32 close_wait;                 // 0x38: set to 7 when a window closes, counted down by run_task
+    s32 card_ready;                 // 0x3C: 1 while the poll state sees a card that passes every check
+    s32 prompt;                     // 0x40: failed checks go to the menu state instead of the message state
+    s32 prompt_accepted;            // 0x44: menu entry 0 was chosen
     void *pad_48;
-    s32 use_main_ctrl;               // 0x4C: windows are created under the main window control
+    s32 use_main_ctrl; // 0x4C: windows are created under the main window control
     u8 pad_50[0x200];
 };
 

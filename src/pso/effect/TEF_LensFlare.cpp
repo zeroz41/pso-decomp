@@ -30,24 +30,20 @@ const char *TEF_LensFlare::class_name = lens_flare_class_name_string;
 
 // The reflections the constructor hands to every flare (render() draws the first nine).
 LensFlareElement lens_flare_reflected_element_descriptors[10] = {
-    {1, 0.1f, 0.8f, 0.0f, 0.7f, -10.0f},
-    {2, 0.4f, 0.6f, 0.5f, 0.7f, -10.1f},
-    {3, 0.6f, 0.8f, 0.6f, 0.7f, -10.2f},
-    {1, 0.8f, 1.2f, 0.6f, 0.4f, -10.3f},
-    {3, 1.0f, 1.2f, -0.3f, 0.7f, -10.4f},
-    {4, 1.2f, 0.7f, 1.0f, 0.7f, -10.5f},
-    {2, 1.4f, 1.7f, 0.0f, 0.7f, -10.6f},
-    {5, 1.5f, 0.6f, 1.0f, 0.7f, -10.7f},
-    {6, 1.8f, 1.5f, 0.0f, 0.7f, -10.8f},
-    {2, 0.0f, 4.0f, 2.0f, 0.4f, -10.9f},
+    { 1, 0.1f, 0.8f, 0.0f, 0.7f, -10.0f },  { 2, 0.4f, 0.6f, 0.5f, 0.7f, -10.1f },
+    { 3, 0.6f, 0.8f, 0.6f, 0.7f, -10.2f },  { 1, 0.8f, 1.2f, 0.6f, 0.4f, -10.3f },
+    { 3, 1.0f, 1.2f, -0.3f, 0.7f, -10.4f }, { 4, 1.2f, 0.7f, 1.0f, 0.7f, -10.5f },
+    { 2, 1.4f, 1.7f, 0.0f, 0.7f, -10.6f },  { 5, 1.5f, 0.6f, 1.0f, 0.7f, -10.7f },
+    { 6, 1.8f, 1.5f, 0.0f, 0.7f, -10.8f },  { 2, 0.0f, 4.0f, 2.0f, 0.4f, -10.9f },
 };
 
 void TEF_PvrWave::run_task() {
     wave->update_texture_wave_image();
 }
-void TEF_PvrWave::render() {  }
 
-void TEF_LensFlare::run_task() {  }
+void TEF_PvrWave::render() {}
+
+void TEF_LensFlare::run_task() {}
 
 TEF_LensFlare::TEF_LensFlare(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = class_name;
@@ -92,7 +88,7 @@ void TEF_LensFlare::render() {
         }
         push_matrix_from(&identity_matrix);
         Vec view;
-        Vec forward = {0.0f, 0.0f, -1.0f};
+        Vec forward = { 0.0f, 0.0f, -1.0f };
         rotate_matrix_y(0, camera_ctrl_instance->yaw);
         rotate_matrix_x(0, camera_ctrl_instance->pitch);
         rotate_vector_by_matrix(0, &forward, &view);
@@ -247,11 +243,10 @@ void TEF_LensFlare::render() {
         end_effect_render();
     }
 }
+
 #pragma pop
 
-TEF_LensFlare::~TEF_LensFlare() {
-
-}
+TEF_LensFlare::~TEF_LensFlare() {}
 
 void *TEF_LensFlare::create(ObjectSetData *set_data) {
     if (is_split_screen()) {
@@ -265,5 +260,5 @@ int TEF_LensFlare::is_player_out_of_range(f32 range_sq) {
     if (player == NULL) {
         return 0;
     }
-    return (u32) __cntlzw(horizontal_distance_squared(&player->position, &position) < range_sq) >> 5;
+    return (u32)__cntlzw(horizontal_distance_squared(&player->position, &position) < range_sq) >> 5;
 }

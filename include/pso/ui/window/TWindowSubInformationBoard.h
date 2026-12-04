@@ -19,14 +19,14 @@ struct TWindowSubInformationBoard : public TObject {
     u8 state;
     u8 _pad1D[0x3];
     s32 client;
-    u32 shown_index;    // index set_page/set_message_index last showed; -1 after a new message window
+    u32 shown_index; // index set_page/set_message_index last showed; -1 after a new message window
     TWindowMainMenu *parent_menu;
-    TWindowMenu *menu_window;    // create_info_board_menu (TWindowMenu)
-    TWindowMenu *page_menu;      // create_board_menu: one entry per info-board page, picks set_page
+    TWindowMenu *menu_window;       // create_info_board_menu (TWindowMenu)
+    TWindowMenu *page_menu;         // create_board_menu: one entry per info-board page, picks set_page
     TWindowMessage *message_window; // TWindowMessage::create (open_card_info_window, show_card_a7)
     TWindowMessageYesNo *dialog_window;
     TKeyBoardControl *keyboard;
-    TRecvInfoBoard board;  // request_info_board copies the D8 reply here
+    TRecvInfoBoard board; // request_info_board copies the D8 reply here
     virtual void render();
     virtual void run_task();
     static void clear_if_current(TRecvInfoBoard *board);

@@ -18,22 +18,23 @@
 
 // The player texture list loaded for the title: the Japanese build's, and the English one the other
 // languages share (the loader below picks one by current_language).
-static NJS_TEXNAME player_tex_eng_texture_names[1] = {  // inferred: from the file name
+static NJS_TEXNAME player_tex_eng_texture_names[1] = {
+    // inferred: from the file name
     { "f256_player_tex_eng", 0, 0 },
 };
 
-static NJS_TEXLIST player_tex_eng_texture_list = { player_tex_eng_texture_names, 1 };  // inferred
+static NJS_TEXLIST player_tex_eng_texture_list = { player_tex_eng_texture_names, 1 }; // inferred
 
-static NJS_TEXNAME player_tex_texture_names[1] = {  // inferred: from the file name
+static NJS_TEXNAME player_tex_texture_names[1] = {
+    // inferred: from the file name
     { "f256_player_tex", 0, 0 },
 };
 
-static NJS_TEXLIST player_tex_texture_list = { player_tex_texture_names, 1 };  // inferred
+static NJS_TEXLIST player_tex_texture_list = { player_tex_texture_names, 1 }; // inferred
 
 const char *TAdTitleTexGC::name = "TAdTitleTexGC";
 
 NJS_TEXLIST *player_tex_texture_list_ptr;
-
 
 void load_player_tex_texture() {
     if (player_tex_texture_list_ptr != NULL) {
@@ -41,7 +42,7 @@ void load_player_tex_texture() {
     }
     update_menu_cursor();
     NJS_TEXLIST *lists[5] = {
-        &player_tex_texture_list, &player_tex_eng_texture_list, &player_tex_eng_texture_list,
+        &player_tex_texture_list,     &player_tex_eng_texture_list, &player_tex_eng_texture_list,
         &player_tex_eng_texture_list, &player_tex_eng_texture_list,
     };
     const char *files[5] = {
@@ -112,10 +113,10 @@ void TAdTitleTexGC::update_title_tex_positions() {
 void TAdTitleTexGC::render() {
     if (TMainTask::get_render_pass() != 1) {
         render_status_pair((alpha << 24) | 0xFF0000 | 0xFFFF);
-        draw_status_texts((alpha << 24) | 0xFF0000 | 0xFFFF, (u8 *)(get_localized_text_entry(40, 0)), (u8 *)(get_localized_text_entry(40, 1)));
+        draw_status_texts((alpha << 24) | 0xFF0000 | 0xFFFF, (u8 *)(get_localized_text_entry(40, 0)),
+                          (u8 *)(get_localized_text_entry(40, 1)));
     }
 }
-
 
 void TAdTitleTexGC::render_status_pair(s32 color) {
     begin_screen_draw(1);
@@ -132,9 +133,10 @@ void TAdTitleTexGC::render_status_pair(s32 color) {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TAdTitleTexGC::draw_status_texts(s32 color, u8 *text, u8 *label) {
     draw_menu_text(22.0f + rects[0].x0, 1.0f + rects[0].y0, (const char *)text, color);
     draw_menu_text(22.0f + rects[1].x0, 1.0f + rects[1].y0, (const char *)label, color);
 }
-#pragma pop
 
+#pragma pop

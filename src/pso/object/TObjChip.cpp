@@ -15,7 +15,6 @@
 #include "pso/render/render_util.h"
 #include <ginja/MatrixStack.h>
 
-
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -29,9 +28,7 @@
 extern "C" {
 
 const char *obj_chip_class_name_ptr = "TObjChip";
-
 }
-
 
 TObjChipSpawnParams *TObjChip::copy_transform(TObjChipSpawnParams *spawn, TObjChipParams *params) {
     TObjChipParams *src = params;
@@ -55,7 +52,6 @@ TObjChipSpawnParams *TObjChip::copy_transform(TObjChipSpawnParams *spawn, TObjCh
     return spawn;
 }
 
-
 TObjChip::TObjChip(TObject *parent, const TObjChipParams *params) : TObject(parent) {
     m_name = obj_chip_class_name_ptr;
     copy_debris_params(&this->params, params);
@@ -69,8 +65,13 @@ TObjChip::TObjChip(TObject *parent, const TObjChipParams *params) : TObject(pare
 
 #pragma push
 #pragma scheduling off
-void TObjChip::copy_debris_params(TObjChipParams *dst, const TObjChipParams *src) { *dst = *src; }
+
+void TObjChip::copy_debris_params(TObjChipParams *dst, const TObjChipParams *src) {
+    *dst = *src;
+}
+
 #pragma pop
+
 TObjChip::TObjChip(TObject *parent, TObjChipSpawnParams *params) : TObject(parent) {
     m_name = obj_chip_class_name_ptr;
     copy_debris_params(&this->params, &params->chip);
@@ -81,6 +82,7 @@ TObjChip::TObjChip(TObject *parent, TObjChipSpawnParams *params) : TObject(paren
         alive = 0;
     }
 }
+
 TObjChip::~TObjChip() {}
 
 void TObjChip::run_task() {
@@ -128,6 +130,7 @@ s32 TObjChip::is_in_view(Vec *center, f32 max_depth, f32 radius) {
     }
     return 1;
 }
+
 s32 TObjChip::init_chips() {
     TObjChipPiece *c;
     s32 i;
@@ -152,6 +155,7 @@ s32 TObjChip::init_chips() {
     }
     return 1;
 }
+
 s32 TObjChip::spawn_chips(s32 *rotation) {
     TObjChipPiece *c;
     s32 i;
@@ -178,6 +182,7 @@ s32 TObjChip::spawn_chips(s32 *rotation) {
     }
     return 1;
 }
+
 void TObjChip::tick_chips() {
     s32 active;
     TObjChipPiece *c;
@@ -220,6 +225,7 @@ void TObjChip::tick_chips() {
         alive = 0;
     }
 }
+
 void TObjChip::render_chips() {
     set_texture_list(params.textures);
     if (params.flags & 0x10) {
@@ -228,6 +234,7 @@ void TObjChip::render_chips() {
     }
     draw_chips();
 }
+
 void TObjChip::draw_chips() {
     TObjChipPiece *c = pieces;
     if (params.flags & 8) {
@@ -294,6 +301,7 @@ void TObjChip::draw_chips() {
         }
     }
 }
+
 void TObjChip::draw_ginja_chips() {
     TObjChipPiece *p = pieces;
     s32 i;

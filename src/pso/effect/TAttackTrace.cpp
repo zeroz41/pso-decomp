@@ -32,9 +32,7 @@ TAttackTraceStrip::TAttackTraceStrip(TObject *parent, u32 color_a, u32 color_b) 
     }
 }
 
-TAttackTraceStrip::~TAttackTraceStrip() {
-
-}
+TAttackTraceStrip::~TAttackTraceStrip() {}
 
 void TAttackTraceStrip::shift_line_buffer_down() {
     TrailStripVertex *p;
@@ -123,7 +121,7 @@ void TAttackTraceStrip::run_task() {
 }
 
 void TAttackTraceStrip::render() {
-    if (((s32)this->defer_render() == 0) && ((s32) this->segment_count > 1)) {
+    if (((s32)this->defer_render() == 0) && ((s32)this->segment_count > 1)) {
         set_additive_blend();
         draw_trail_strip(vertices, (this->segment_count * 2), 1);
     }

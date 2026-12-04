@@ -34,47 +34,51 @@
 const char *TWindowSubCustomEquip::class_name = "TWindowSubCustomEquip";
 
 // Window entries of the palette icon and of its count label, per cursor cell (column + row * 3).
-static const u8 custom_equip_slot_icon_entries[6] = {12, 10, 11, 3, 1, 2};
-static const u8 custom_equip_slot_number_entries[6] = {15, 13, 14, 6, 4, 5};
+static const u8 custom_equip_slot_icon_entries[6] = { 12, 10, 11, 3, 1, 2 };
+static const u8 custom_equip_slot_number_entries[6] = { 15, 13, 14, 6, 4, 5 };
 
 static const NJS_POINT2 custom_equip_entry_offset_table[3] = {
-    {50.0f, 32.0f},
-    {6.0f, 58.0f},
-    {94.0f, 6.0f},
+    { 50.0f, 32.0f },
+    { 6.0f, 58.0f },
+    { 94.0f, 6.0f },
 };
 
 // Texel origin of each cursor animation frame (4 x 4 grid of 64 x 64 cells).
 static const NJS_POINT2 custom_equip_cursor_frame_uv_table[16] = {
-    {0.0f, 0.0f}, {64.0f, 0.0f}, {128.0f, 0.0f}, {192.0f, 0.0f},
-    {0.0f, 64.0f}, {64.0f, 64.0f}, {128.0f, 64.0f}, {192.0f, 64.0f},
-    {0.0f, 128.0f}, {64.0f, 128.0f}, {128.0f, 128.0f}, {192.0f, 128.0f},
-    {0.0f, 192.0f}, {64.0f, 192.0f}, {128.0f, 192.0f}, {192.0f, 192.0f},
+    { 0.0f, 0.0f },   { 64.0f, 0.0f },   { 128.0f, 0.0f },   { 192.0f, 0.0f },
+    { 0.0f, 64.0f },  { 64.0f, 64.0f },  { 128.0f, 64.0f },  { 192.0f, 64.0f },
+    { 0.0f, 128.0f }, { 64.0f, 128.0f }, { 128.0f, 128.0f }, { 192.0f, 128.0f },
+    { 0.0f, 192.0f }, { 64.0f, 192.0f }, { 128.0f, 192.0f }, { 192.0f, 192.0f },
 };
 
 CustomEquipLayout custom_equip_layout_entries = {
-    18, 1,
-    {6, {51.0f, 59.0f}, {150.0f, 107.0f}, 0.0f, 0.0f, 0.1f, -1, &hud_texlist, 2, 4},
-    {6, {0.0f, 0.0f}, {50.0f, 43.0f}, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4},
-    {6, {0.0f, 0.0f}, {50.0f, 43.0f}, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4},
-    {6, {0.0f, 0.0f}, {50.0f, 43.0f}, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4},
-    {4, {79.0f, 85.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
-    {4, {79.0f, 85.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
-    {4, {79.0f, 85.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
-    {6, {96.0f, 112.0f}, {91.0f, 54.0f}, 92.0f, 0.0f, 0.6f, 0xFF666666, &hud_texlist, 0, 6},
-    {6, {96.0f, 112.0f}, {91.0f, 54.0f}, 93.0f, 108.0f, 0.6f, -1, &hud_texlist, 2, 6},
-    {6, {3.0f, 9.0f}, {150.0f, 107.0f}, 0.0f, 0.0f, 0.6f, -1, &hud_texlist, 2, 4},
-    {6, {0.0f, 0.0f}, {50.0f, 43.0f}, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4},
-    {6, {0.0f, 0.0f}, {50.0f, 43.0f}, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4},
-    {6, {0.0f, 0.0f}, {50.0f, 43.0f}, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4},
-    {4, {79.0f, 85.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
-    {4, {79.0f, 85.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
-    {4, {79.0f, 85.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
-    {6, {48.0f, 62.0f}, {91.0f, 54.0f}, 92.0f, 0.0f, 0.6f, 0xFF666666, &hud_texlist, 0, 6},
-    {6, {48.0f, 62.0f}, {91.0f, 54.0f}, 93.0f, 108.0f, 0.6f, -1, &hud_texlist, 2, 6},
+    18,
+    1,
+    { 6, { 51.0f, 59.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.1f, -1, &hud_texlist, 2, 4 },
+    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4 },
+    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4 },
+    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.2f, -1, &hud_texlist, 4, 4 },
+    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { 6, { 96.0f, 112.0f }, { 91.0f, 54.0f }, 92.0f, 0.0f, 0.6f, 0xFF666666, &hud_texlist, 0, 6 },
+    { 6, { 96.0f, 112.0f }, { 91.0f, 54.0f }, 93.0f, 108.0f, 0.6f, -1, &hud_texlist, 2, 6 },
+    { 6, { 3.0f, 9.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.6f, -1, &hud_texlist, 2, 4 },
+    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
+    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
+    { 6, { 0.0f, 0.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.7f, -1, &hud_texlist, 4, 4 },
+    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { 6, { 48.0f, 62.0f }, { 91.0f, 54.0f }, 92.0f, 0.0f, 0.6f, 0xFF666666, &hud_texlist, 0, 6 },
+    { 6, { 48.0f, 62.0f }, { 91.0f, 54.0f }, 93.0f, 108.0f, 0.6f, -1, &hud_texlist, 2, 6 },
 };
 
 WindowDescriptor custom_equip_window_descriptor = {
-    {212.0f, 188.0f}, 50050.0f, &custom_equip_layout_entries, 3,
+    { 212.0f, 188.0f },
+    50050.0f,
+    &custom_equip_layout_entries,
+    3,
 };
 
 f32 TWindowSubCustomEquip::ring_scale;
@@ -86,7 +90,8 @@ const PaletteAction *TWindowSubCustomSelect::get_selected_action() {
     return &action_table[static_cast<s8>(column) + static_cast<s8>(row) * 3];
 }
 
-TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot) : TWindowBase((u8 *)&custom_equip_window_descriptor, slot, (u8 *)get_window_layout_position(15)) {
+TWindowSubCustomEquip::TWindowSubCustomEquip(s32 slot)
+    : TWindowBase((u8 *)&custom_equip_window_descriptor, slot, (u8 *)get_window_layout_position(15)) {
     WindowHeading *heading;
     this->m_name = TWindowSubCustomEquip::class_name;
     this->client_index = slot;
@@ -110,14 +115,16 @@ TWindowSubCustomEquip::~TWindowSubCustomEquip() {
 void TWindowSubCustomEquip::run_task() {
     s32 controller_index;
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32) this->client_index));
+    controller_index = is_player_input_active(((s32)this->client_index));
     if (!this->is_selected()) {
         this->handle_cursor_input();
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, 4) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             handle_decide();
         }
-        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             handle_cancel();
         }
     }
@@ -152,7 +159,7 @@ void TWindowSubCustomEquip::handle_cursor_input() {
     entry_16 = static_cast<WindowSpritePart *>(get_array_entry(16));
     array_entry = static_cast<WindowSpritePart *>(get_array_entry(7));
     timer = this->bank_swap_timer;
-    if ((s8) timer > 0) {
+    if ((s8)timer > 0) {
         this->bank_swap_timer = (timer - 1);
         entry_16->color = -1;
         array_entry->color = -1;
@@ -161,30 +168,37 @@ void TWindowSubCustomEquip::handle_cursor_input() {
         array_entry->color = 0xFF666666;
     }
     window_choice_setting = &controller_input_state.controllers[controller_index];
-    if (test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) || test_pressed_buttons_packed(window_choice_setting, (int) (get_control_button_mask((int)this->client_index))) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
+    if (test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) ||
+        test_pressed_buttons_packed(window_choice_setting, (int)(get_control_button_mask((int)this->client_index))) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if (test_pressed_buttons_packed(window_choice_setting, (int) (get_control_button_mask((int)this->client_index)))) {
-            this->bank = (u8) (1 - this->bank);
+        if (test_pressed_buttons_packed(window_choice_setting,
+                                        (int)(get_control_button_mask((int)this->client_index)))) {
+            this->bank = (u8)(1 - this->bank);
             this->bank_swap_timer = 3U;
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
             this->slot = (this->slot - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
             this->slot = (this->slot + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
             this->slot = (this->slot - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
             this->slot = (this->slot + 1);
         }
         slot_now = this->slot;
-        if ((s8) slot_now < 0) {
+        if ((s8)slot_now < 0) {
             this->slot = (slot_now + 3);
         }
         slot_wrapped = this->slot;
-        if ((s8) slot_wrapped >= 3) {
+        if ((s8)slot_wrapped >= 3) {
             this->slot = (slot_wrapped - 3);
         }
     }
@@ -192,14 +206,14 @@ void TWindowSubCustomEquip::handle_cursor_input() {
 
 void TWindowSubCustomEquip::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->state_flags = (u8) (this->state_flags | 1);
+    this->state_flags = (u8)(this->state_flags | 1);
     status_disp->set_state(2);
 }
 
 void TWindowSubCustomEquip::handle_cancel() {
     if (!is_selected()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state_flags = (u8) (this->state_flags | 2);
+        this->state_flags = (u8)(this->state_flags | 2);
     }
 }
 
@@ -208,12 +222,12 @@ void TWindowSubCustomEquip::update_rotate_anim() {
     s32 target_angle;
 
     target_angle = 0xB200;
-    if ((s8) this->bank > 0) {
+    if ((s8)this->bank > 0) {
         target_angle = 0x13200;
     }
     angle = this->angle;
     if (target_angle != angle) {
-        if ((s32) (u16) (target_angle - angle) < 0xC00) {
+        if ((s32)(u16)(target_angle - angle) < 0xC00) {
             this->angle = target_angle;
         } else {
             this->angle = (angle + 0xC00);
@@ -234,35 +248,38 @@ void TWindowSubCustomEquip::update_rotate_anim() {
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowSubCustomEquip::place_bank_slot_on_ring(s32 angle, s32 index) {
     f32 shade;
     f32 sin_value;
     f32 cos_value;
     s32 brightness;
     WindowSpritePart *part;
-    if ((s8) TWindowSubCustomEquip::bank_ring_init_done == 0) {
+    if ((s8)TWindowSubCustomEquip::bank_ring_init_done == 0) {
         TWindowSubCustomEquip::bank_ring_init_done = 1;
         TWindowSubCustomEquip::ring_scale = 75.0f;
     }
-    if ((s8) ring_y_scale_init_done == 0) {
+    if ((s8)ring_y_scale_init_done == 0) {
         ring_y_scale_init_done = 1;
         ring_y_scale = 25.0f;
     }
     sin_value = sin_table_lookup(angle);
     cos_value = cos_table_lookup(angle);
     part = static_cast<WindowSpritePart *>(this->get_array_entry(index));
-    part->x = (f32) __fmadds(TWindowSubCustomEquip::ring_scale, cos_value, 27.0f);
-    part->y = (f32) __fmadds(ring_y_scale, sin_value, 34.0f);
+    part->x = (f32)__fmadds(TWindowSubCustomEquip::ring_scale, cos_value, 27.0f);
+    part->y = (f32)__fmadds(ring_y_scale, sin_value, 34.0f);
     if ((angle - 0x7200) & 0x8000) {
         shade = FUSED_MUL_ADD(0.5f, cos_table_lookup(angle + 0xFFFF4E00), 1.0f);
         part->depth = 0.1f;
-        brightness = (s32) (255.0f * shade);
-        part->color = (s32) ((u8) brightness | (((brightness << 16) & 0xFF0000) | 0xFF000000 | ((brightness << 8) & 0xFF00)));
+        brightness = (s32)(255.0f * shade);
+        part->color =
+            (s32)((u8)brightness | (((brightness << 16) & 0xFF0000) | 0xFF000000 | ((brightness << 8) & 0xFF00)));
         return;
     }
     part->depth = 0.6f;
     part->color = -1;
 }
+
 #pragma pop
 
 void TWindowSubCustomEquip::refresh_palette_slots() {
@@ -280,29 +297,32 @@ void TWindowSubCustomEquip::refresh_palette_slots() {
     update_palette_slot(5, palette->get_tag_mode(this->back_bank, 3), palette->get_tag_slot(this->back_bank, 3));
 }
 
-void TWindowSubCustomEquip::reset_selection() { layout_entry_group(9); layout_entry_group(0); layout_selection_parts(9); }
+void TWindowSubCustomEquip::reset_selection() {
+    layout_entry_group(9);
+    layout_entry_group(0);
+    layout_selection_parts(9);
+}
 
 void TWindowSubCustomEquip::layout_entry_group(s32 index) {
-  WindowSpritePart *base;
-  WindowSpritePart *e1;
-  TWindowLayoutNumber *e2;
-  u32 i;
-  s32 idx;
-  s32 v;
-  base = static_cast<WindowSpritePart *>(get_array_entry(index));
-  for (i = 0; i < ARRAY_COUNT(custom_equip_entry_offset_table); i++)
-  {
-    idx = index + i;
-    e1 = static_cast<WindowSpritePart *>(get_array_entry(idx + 1));
-    e2 = static_cast<TWindowLayoutNumber *>(get_array_entry(idx + 4));
-    e1->x = base->x + custom_equip_entry_offset_table[i].x;
-    e1->y = base->y + custom_equip_entry_offset_table[i].y;
-    e1->depth = 0.1f + base->depth;
-    e2->depth = 0.2f + base->depth;
-    e2->color = base->color;
-    v = 0.003921569f * (((unsigned char) (((u32)base->color) & 0xFF)) * (((u32)e1->color) & 0xFF));
-    e1->color = (v & 0xFF) | ((((v & 0xFF) << 16) | 0xFF000000) | ((v & 0xFF) << 8));
-  }
+    WindowSpritePart *base;
+    WindowSpritePart *e1;
+    TWindowLayoutNumber *e2;
+    u32 i;
+    s32 idx;
+    s32 v;
+    base = static_cast<WindowSpritePart *>(get_array_entry(index));
+    for (i = 0; i < ARRAY_COUNT(custom_equip_entry_offset_table); i++) {
+        idx = index + i;
+        e1 = static_cast<WindowSpritePart *>(get_array_entry(idx + 1));
+        e2 = static_cast<TWindowLayoutNumber *>(get_array_entry(idx + 4));
+        e1->x = base->x + custom_equip_entry_offset_table[i].x;
+        e1->y = base->y + custom_equip_entry_offset_table[i].y;
+        e1->depth = 0.1f + base->depth;
+        e2->depth = 0.2f + base->depth;
+        e2->color = base->color;
+        v = 0.003921569f * (((unsigned char)(((u32)base->color) & 0xFF)) * (((u32)e1->color) & 0xFF));
+        e1->color = (v & 0xFF) | ((((v & 0xFF) << 16) | 0xFF000000) | ((v & 0xFF) << 8));
+    }
 }
 
 void TWindowSubCustomEquip::layout_selection_parts(s32 selection) {
@@ -349,7 +369,8 @@ void TWindowSubCustomEquip::toggle_action_binding(PaletteAction *tag) {
     TPlyDispConfigSmth *palette;
     s32 valid;
     s32 idx;
-    if ((player = get_player_by_client_id(this->client_index)) == NULL || (palette = player->select_action_palette(0)) == NULL) {
+    if ((player = get_player_by_client_id(this->client_index)) == NULL ||
+        (palette = player->select_action_palette(0)) == NULL) {
         return;
     }
     valid = is_type_valid(this->bank);
@@ -365,7 +386,8 @@ void TWindowSubCustomEquip::toggle_action_binding(PaletteAction *tag) {
 void TWindowSubCustomEquip::remove_duplicate_bindings(const PaletteAction *tag) {
     TObjPlayer *player;
     TPlyDispConfigSmth *palette;
-    if ((player = get_player_by_client_id(this->client_index)) == NULL || (palette = player->select_action_palette(0)) == NULL) {
+    if ((player = get_player_by_client_id(this->client_index)) == NULL ||
+        (palette = player->select_action_palette(0)) == NULL) {
         return;
     }
     if (tag->mode == (u16)palette->get_tag_mode(0, 1) && tag->slot == (u16)palette->get_tag_slot(0, 1)) {
@@ -395,7 +417,8 @@ void TWindowSubCustomEquip::get_cursor_pos(PaletteAction *tag) {
     s32 saved_slot;
     TPlyDispConfigSmth *palette;
 
-    if ((player = get_player_by_client_id(this->client_index)) == NULL || (palette = player->select_action_palette(0)) == NULL) {
+    if ((player = get_player_by_client_id(this->client_index)) == NULL ||
+        (palette = player->select_action_palette(0)) == NULL) {
         tag->mode = 0;
         tag->slot = 0;
         return;
@@ -412,14 +435,14 @@ s32 TWindowSubCustomEquip::get_saved_slot_for_index(u8 slot) {
         return 2;
     case 1:
         return 1;
-    case 2: break;
+    case 2:
+        break;
     }
     return 3;
 }
 
 s32 TWindowSubCustomEquip::is_type_valid(u8 type) {
-
-    switch ((s8) this->bank) {
+    switch ((s8)this->bank) {
     case 0:
         return 0;
     default:
@@ -463,7 +486,8 @@ void TWindowSubCustomEquip::get_cursor_origin(NJS_POINT2 *position) {
     set_relative_pos(position, entry);
 }
 
-void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContext *context, NJS_POINT2 *position, s32 frame) {
+void TWindowSubCustomEquip::draw_cursor_sprite(f32 depth_scale, WindowDrawContext *context, NJS_POINT2 *position,
+                                               s32 frame) {
     TexturedQuad r;
     const NJS_POINT2 *t;
     f32 scale;
@@ -495,6 +519,11 @@ void TWindowSubCustomEquip::clear_flag_and_set_entry_state() {
     this->state_flags &= ~1;
     status_disp->set_state(1);
 }
-int is_custom_equip_cancelled(TWindowSubCustomEquip *custom_equip) { return custom_equip->state_flags & 0x2; }
 
-int TWindowSubCustomEquip::is_selected() { return this->state_flags & 0x1; }
+int is_custom_equip_cancelled(TWindowSubCustomEquip *custom_equip) {
+    return custom_equip->state_flags & 0x2;
+}
+
+int TWindowSubCustomEquip::is_selected() {
+    return this->state_flags & 0x1;
+}

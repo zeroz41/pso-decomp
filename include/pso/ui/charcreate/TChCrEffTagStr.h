@@ -23,5 +23,4 @@ public:
 
 LAYOUT_ASSERT(TChCrEffTagStr_size, sizeof(TChCrEffTagStr) == 0x30);
 
-
 #endif

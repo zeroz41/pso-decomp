@@ -30,17 +30,19 @@
 
 // Per band: the particle bursts of the explosion. Flag 0x10 bursts at the explosion's position
 // instead of 8 above it, flag 0x1000 spawns it with particle flag 0x2000.
-extern const TechniqueEmitter rafoie_bursts_low[1] = {{494, 0, 1.0f}};
-extern const TechniqueEmitter rafoie_bursts_band_3[2] = {{491, 0, 1.0f}, {494, 0, 1.0f}};
-extern const TechniqueEmitter rafoie_bursts_band_4[2] = {{393, 0, 1.0f}, {494, 0, 1.0f}};
-extern const TechniqueEmitter rafoie_bursts_band_5[4] = {{396, 0, 1.0f}, {494, 0, 1.0f}, {482, 0x1000, 1.0f}, {486, 0x10, 1.0f}};
+extern const TechniqueEmitter rafoie_bursts_low[1] = { { 494, 0, 1.0f } };
+extern const TechniqueEmitter rafoie_bursts_band_3[2] = { { 491, 0, 1.0f }, { 494, 0, 1.0f } };
+extern const TechniqueEmitter rafoie_bursts_band_4[2] = { { 393, 0, 1.0f }, { 494, 0, 1.0f } };
+extern const TechniqueEmitter rafoie_bursts_band_5[4] = {
+    { 396, 0, 1.0f }, { 494, 0, 1.0f }, { 482, 0x1000, 1.0f }, { 486, 0x10, 1.0f }
+};
 extern const TechniqueEmitterSet rafoie_burst_table[6] = {
-    {rafoie_bursts_low, 1}, {rafoie_bursts_low, 1}, {rafoie_bursts_low, 1},
-    {rafoie_bursts_band_3, 2}, {rafoie_bursts_band_4, 2}, {rafoie_bursts_band_5, 4},
+    { rafoie_bursts_low, 1 },    { rafoie_bursts_low, 1 },    { rafoie_bursts_low, 1 },
+    { rafoie_bursts_band_3, 2 }, { rafoie_bursts_band_4, 2 }, { rafoie_bursts_band_5, 4 },
 };
 const char *TTecRaFoie_class_name = "TTecRaFoie";
 // The colour the burst fades to (all clear).
-extern const NJS_ARGB rafoie_fade_color = {0.0f, 0.0f, 0.0f, 0.0f};
+extern const NJS_ARGB rafoie_fade_color = { 0.0f, 0.0f, 0.0f, 0.0f };
 
 #include "pso/system/scene/TScene.h"
 #include "pso/technique/TTecAnti.h"
@@ -53,7 +55,8 @@ extern const NJS_ARGB rafoie_fade_color = {0.0f, 0.0f, 0.0f, 0.0f};
 #include "pso/system/task/TMainTask.h"
 #include <ginja/GinjaMaterial.h>
 
-TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s32 level) : TTecCircle(source, origin, origin, level) {
+TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s32 level)
+    : TTecCircle(source, origin, origin, level) {
     m_name = TTecRaFoie_class_name;
     calc_area_parameters();
     bursts_in_place = 0;
@@ -85,11 +88,10 @@ TTecRaFoie::TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level) : TTe
     spawn_effects(0);
     play_cast_sound();
 }
+
 #pragma pop
 
-TTecRaFoie::~TTecRaFoie() {
-
-}
+TTecRaFoie::~TTecRaFoie() {}
 
 void TTecRaFoie::create_ex(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level) {
     new TTecRaFoie(source, origin, targets, level);
@@ -167,7 +169,7 @@ void TTecRaFoie::run_task() {
     }
 }
 
-void TTecRaFoie::render() {  }
+void TTecRaFoie::render() {}
 
 void TTecRaFoie::apply_to_target(TObjChara *target) {
     DirectAttackPayload attack;
@@ -224,9 +226,7 @@ TFireExplosion::TFireExplosion(Vec *pos, s16 band, s16 level, TObject *parent, f
     target_scale = 1.9f;
 }
 
-TFireExplosion::~TFireExplosion() {
-
-}
+TFireExplosion::~TFireExplosion() {}
 
 #pragma push
 #pragma opt_common_subs off
@@ -311,7 +311,8 @@ void TTecRaFoie::calc_area_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAFOIE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].base + tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].base +
+                             tech_high_level_linear_power_table[TECHNIQUE_RAFOIE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
@@ -319,6 +320,7 @@ void TTecRaFoie::calc_area_parameters() {
         params.power = params.power * technique_scale_table[TECHNIQUE_RAFOIE].power;
     }
 }
+
 #pragma pop
 
 void TTecRaFoie::spawn_effects(Vec *) {
@@ -330,7 +332,8 @@ void TTecRaFoie::spawn_effects(Vec *) {
         } else {
             emitter = spawn_particle_effect(&target, 26);
             if (emitter != NULL) {
-                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1, 1.0f);
+                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1,
+                                      1.0f);
             }
         }
         spawn_particle_effect(&target, 58);
@@ -344,7 +347,8 @@ void TTecRaFoie::spawn_effects(Vec *) {
             spawn_particle_effect(&point, 57);
             emitter = spawn_particle_effect(&point, 26);
             if (emitter != NULL) {
-                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1, 1.0f);
+                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 9), technique_texture_list, 0, 1,
+                                      1.0f);
             }
         }
     }

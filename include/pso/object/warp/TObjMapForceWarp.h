@@ -13,7 +13,7 @@ struct TObjMapForceWarp : public TObjMapWarp {
     virtual void open_confirm_window(s32);
     virtual s32 is_choice_confirmed_by(s32 client_id);
     virtual void draw_debug_destinations();
-    s32 display_number;  // inferred: 0 when set_params[2] > 0; printed as "<- DISP NUMBER"
+    s32 display_number; // inferred: 0 when set_params[2] > 0; printed as "<- DISP NUMBER"
     virtual void render();
     static void *create(ObjectSetData *set_data);
 };

@@ -15,6 +15,9 @@ void send_chat_shortcut(s32 index);
 ChatShortcut *store_chat_shortcut(s32 index, const ChatShortcut *src);
 void submit_chat_text(char *text);
 
-struct SubmitChatTextTag { u32 a; u32 b; };
+struct SubmitChatTextTag {
+    u32 a;
+    u32 b;
+};
 
 #endif

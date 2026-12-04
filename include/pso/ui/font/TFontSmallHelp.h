@@ -26,6 +26,7 @@ public:
 
     void set_color(u32 text_color);
     void set_help_text(const char *text_source);
+
 public:
 };
 

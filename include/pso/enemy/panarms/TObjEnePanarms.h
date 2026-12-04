@@ -22,27 +22,27 @@ struct TObjEnePanarms : public TObjEnemy {
     void run_death_reaction();
     void run_hit_reaction();
     void run_miss_reaction();
-    s32 state; // index into the TU's {enter, update} state table
+    s32 state;         // index into the TU's {enter, update} state table
     Vec move_velocity; // added to position every frame (0x378)
-    f32 ground_y; // height of the ground under the body (snap_to_ground); hidden, it waits 39.6 below it
-    s32 state_timer; // countdown of the current state (wait_frames hidden, 0xA4 dead, 0x5A arm attacks)
-    s32 step_right; // toggled by enter_move: 1 steps right (walkr), 0 left (walkl); picks the next state
-    CollisionBody *collision_body_parts; // init_collision_body_parts / free_collision_body_parts
-    TParticleCtrl *particle_handles[2]; // released by destroy_handles
+    f32 ground_y;      // height of the ground under the body (snap_to_ground); hidden, it waits 39.6 below it
+    s32 state_timer;   // countdown of the current state (wait_frames hidden, 0xA4 dead, 0x5A arm attacks)
+    s32 step_right;    // toggled by enter_move: 1 steps right (walkr), 0 left (walkl); picks the next state
+    CollisionBody *collision_body_parts;    // init_collision_body_parts / free_collision_body_parts
+    TParticleCtrl *particle_handles[2];     // released by destroy_handles
     ModelNodePositionCapture *node_capture; // panarms_model_node_desc -> draw_positions
     Vec draw_positions[5];
-    s32 visible; // nonzero: drawn, animated, targetable and on the minimap (run_task, render)
-    s32 shadow_visible; // render draws the shadow; cleared while hidden and as the body sinks dead
+    s32 visible;               // nonzero: drawn, animated, targetable and on the minimap (run_task, render)
+    s32 shadow_visible;        // render draws the shadow; cleared while hidden and as the body sinks dead
     TObjEnePanBARA *halves[2]; // create_bara(index 0 / 1)
-    s32 attack_count; // bit 0 / bit 1 pick the next arm attack
+    s32 attack_count;          // bit 0 / bit 1 pick the next arm attack
     s32 spin_count;
     s32 max_hp; // the split starts at max_hp / 3
     s32 has_split;
-    s32 move_count; // moves since the last split check
+    s32 move_count;           // moves since the last split check
     RenderFadeState fades[4]; // one per camera (render)
     f32 pad_470;
     s32 search_range; // range passed to find_nearest_visible_player while waiting hidden
-    s32 wait_frames; // state timer start value of the hidden wait
+    s32 wait_frames;  // state timer start value of the hidden wait
     int find_nearest_enemy_with_flag(Vec *direction, f32 range);
     static void spawn_npc_pair();
     static TObjEnePanBARA *create_bara(EnemyPlacement *setData, s32 index);
@@ -108,8 +108,12 @@ struct TObjEnePanarms : public TObjEnemy {
 extern BmlResource *panarms_entry_params_resource;
 
 typedef void (TObjEnePanarms::*PanarmsStateFn)();
+
 // State table entry of TObjEnePanarms: {enter, update} per state.
-struct PanarmsState { PanarmsStateFn enter; PanarmsStateFn update; };
+struct PanarmsState {
+    PanarmsStateFn enter;
+    PanarmsStateFn update;
+};
 
 // What dispatch_shared_handler_a(49) returns for Pan Arms.
 struct PanarmsParams {

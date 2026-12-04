@@ -19,7 +19,6 @@
 
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 
-
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/save/CharacterFile.h"
 
@@ -38,7 +37,6 @@
 
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 
-
 #include "pso/system/NinjaTypes.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/network/client_id.h"
@@ -46,53 +44,56 @@
 #include "pso/ui/MenuText.h"
 #include "ArrayCount.h"
 
-
 // show_message_window: position and size of the message window it opens.
-const f32 enter_base_message_window_position[2] = {46.0f, 110.0f};
+const f32 enter_base_message_window_position[2] = { 46.0f, 110.0f };
 
-const f32 enter_base_message_window_size[2] = {548.0f, 120.0f};
+const f32 enter_base_message_window_size[2] = { 548.0f, 120.0f };
 
 // create_default_callback: the two rects passed to TAdEnterSerialAccessGC::create_callback.
-const NJS_POINT2 enter_base_callback_position = {73.0f, 220.0f};
+const NJS_POINT2 enter_base_callback_position = { 73.0f, 220.0f };
 
-const NJS_POINT2 enter_base_callback_size = {494.0f, 60.0f};
+const NJS_POINT2 enter_base_callback_size = { 494.0f, 60.0f };
 
 // create_parts: TAdSelectCurGC rects; entry mode 3 starts at the third position and the second size.
-const TAdEnterBaseGC::Position enter_base_cursor_positions[4] = {{155.0f, 231.0f}, {155.0f, 251.0f}, {87.0f, 231.0f}, {87.0f, 251.0f}};
+const TAdEnterBaseGC::Position enter_base_cursor_positions[4] = {
+    { 155.0f, 231.0f }, { 155.0f, 251.0f }, { 87.0f, 231.0f }, { 87.0f, 251.0f }
+};
 
-const TAdEnterBaseGC::Position enter_base_cursor_sizes[2] = {{330.0f, 20.0f}, {466.0f, 18.0f}};
+const TAdEnterBaseGC::Position enter_base_cursor_sizes[2] = { { 330.0f, 20.0f }, { 466.0f, 18.0f } };
 
-const s32 serial_keyboard_field_width_table[4] = {10, 12, 8, 31};
+const s32 serial_keyboard_field_width_table[4] = { 10, 12, 8, 31 };
 
 // The anchor of the centred prompt text.
-const f32 enter_base_text_anchor[2] = {320.0f, 250.0f};
+const f32 enter_base_text_anchor[2] = { 320.0f, 250.0f };
 
-const f32 serial_keyboard_position_table[4][2] = {{234.0f, 500.0f}, {234.0f, 500.0f}, {256.0f, 230.0f}, {87.0f, 500.0f}};
+const f32 serial_keyboard_position_table[4][2] = {
+    { 234.0f, 500.0f }, { 234.0f, 500.0f }, { 256.0f, 230.0f }, { 87.0f, 500.0f }
+};
 
 // inferred: names follow the users. The entry field and the password field each draw a box
 // (position, 4-byte vertex color) on a TAdPlyChrSelPlateGC of the given size.
-const NJS_POINT2 entry_field_box_pos = {256.0f, 230.0f};
+const NJS_POINT2 entry_field_box_pos = { 256.0f, 230.0f };
 
-const f32 entry_field_box_size[2] = {120.0f, 18.0f};
+const f32 entry_field_box_size[2] = { 120.0f, 18.0f };
 
-const NJS_POINT2 password_field_box_pos = {87.0f, 230.0f};
+const NJS_POINT2 password_field_box_pos = { 87.0f, 230.0f };
 
-const f32 password_field_box_size[2] = {466.0f, 18.0f};
+const f32 password_field_box_size[2] = { 466.0f, 18.0f };
 
-const f32 password_field_text_pos[2] = {87.0f, 230.0f};
+const f32 password_field_text_pos[2] = { 87.0f, 230.0f };
 
-const NJS_COLOR entry_field_box_color = {0xFF};
+const NJS_COLOR entry_field_box_color = { 0xFF };
 
-const NJS_COLOR password_field_box_color = {0xFF};
+const NJS_COLOR password_field_box_color = { 0xFF };
 
 // inferred: per-field mode passed to the TKeyBoardControl ctor by create_keyboard_control.
-const KeyboardModes serial_keyboard_mode_table = {3, 3, 2, 0};
+const KeyboardModes serial_keyboard_mode_table = { 3, 3, 2, 0 };
 
 const char *TAdEnterBaseGC::class_name = "TAdEnterBaseGC";
 
-TAdEnterBaseGC::Position password_screen_status_line_position[1] = {0.0f, 0.0f};
+TAdEnterBaseGC::Position password_screen_status_line_position[1] = { 0.0f, 0.0f };
 
-u32 serial_access_entered_value_table[4] = {0};
+u32 serial_access_entered_value_table[4] = { 0 };
 
 // The TU's .sbss, in this order; TAdEnterPasswordGC and TAdEnterPPPPassGC share the first two.
 TKeyBoardControl *password_entry_keyboard_control;
@@ -102,7 +103,6 @@ s32 password_entry_dispatch_state;
 s32 TAdEnterBaseGC::entry_mode;
 
 char serial_access_hex_string_buf[64];
-
 
 s32 is_pso_pass_save_accepted(void) {
     return pso_pass_save_accepted;
@@ -114,28 +114,48 @@ TAdEnterBaseGC::TAdEnterBaseGC(TObject *parent) : TObject(parent) {
 }
 
 TAdEnterBaseGC::~TAdEnterBaseGC() {
-    if (this->select_cursor != NULL) { ((TObject *)this->select_cursor)->queue_destruction(); this->select_cursor = NULL; }
-    if (prompt_window != NULL) { prompt_window->queue_destruction(); prompt_window = NULL; }
-    if (callback_window != NULL) { callback_window->queue_destruction(); callback_window = NULL; }
+    if (this->select_cursor != NULL) {
+        ((TObject *)this->select_cursor)->queue_destruction();
+        this->select_cursor = NULL;
+    }
+    if (prompt_window != NULL) {
+        prompt_window->queue_destruction();
+        prompt_window = NULL;
+    }
+    if (callback_window != NULL) {
+        callback_window->queue_destruction();
+        callback_window = NULL;
+    }
 }
 
-void TAdEnterBaseGC::reset(int a1) { this->close_delay_ticks = 0; this->pending_dispatch_state = 0; TAdEnterBaseGC::entry_mode = a1; input_valid = 0; prev_input_valid = 0; this->m_28 = 0; this->select_cursor = NULL; prompt_window = NULL; callback_window = NULL; password_entry_keyboard_control = 0; }
+void TAdEnterBaseGC::reset(int a1) {
+    this->close_delay_ticks = 0;
+    this->pending_dispatch_state = 0;
+    TAdEnterBaseGC::entry_mode = a1;
+    input_valid = 0;
+    prev_input_valid = 0;
+    this->m_28 = 0;
+    this->select_cursor = NULL;
+    prompt_window = NULL;
+    callback_window = NULL;
+    password_entry_keyboard_control = 0;
+}
 
 void TAdEnterBaseGC::create_parts() {
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
     if (TAdEnterBaseGC::entry_mode == 3) {
-        this->select_cursor = new TAdSelectCurGC(tl_clipout,
-            reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_positions[2]),
-            reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_sizes[1]));
+        this->select_cursor =
+            new TAdSelectCurGC(tl_clipout, reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_positions[2]),
+                               reinterpret_cast<const NJS_POINT2 *>(&enter_base_cursor_sizes[1]));
         return;
     }
-    this->select_cursor = new TAdSelectCurGC(tl_clipout,
-        reinterpret_cast<const NJS_POINT2 *>(enter_base_cursor_positions),
-        reinterpret_cast<const NJS_POINT2 *>(enter_base_cursor_sizes));
+    this->select_cursor =
+        new TAdSelectCurGC(tl_clipout, reinterpret_cast<const NJS_POINT2 *>(enter_base_cursor_positions),
+                           reinterpret_cast<const NJS_POINT2 *>(enter_base_cursor_sizes));
 }
 
-void TAdEnterBaseGC::run_task() {  }
+void TAdEnterBaseGC::run_task() {}
 
 void TAdEnterBaseGC::get_title_position(Position *position) {
     u32 half_width = calc_text_width(get_localized_text_entry(23, 4)) >> 1;
@@ -146,16 +166,18 @@ void TAdEnterBaseGC::get_title_position(Position *position) {
     position->y = enter_base_text_anchor[1];
 }
 
-int TAdEnterSerialAccessGC::forward_input(void *window, s32 mode, const char *buf) { return validate_input(window, mode, buf); }
+int TAdEnterSerialAccessGC::forward_input(void *window, s32 mode, const char *buf) {
+    return validate_input(window, mode, buf);
+}
 
 int TAdEnterSerialAccessGC::validate_input(void *window, s32 mode, const char *text) {
     s32 i;
     s32 n;
 
-    LengthLimits max = {10, 12, 8, 31};
+    LengthLimits max = { 10, 12, 8, 31 };
     max.n[2] = strlen(text);
     max.n[3] = strlen(text);
-    LengthLimits min = {10, 12, 1, 0};
+    LengthLimits min = { 10, 12, 1, 0 };
     if (strlen(text) < min.n[mode]) {
         return 0;
     }
@@ -240,7 +262,8 @@ u8 *TAdEnterSerialAccessGC::get_serial_text(TObject *owner, s32 field) {
     if (TAdSinglePlyChrSelectGC::get_instance()->serial_number[0] != 0) {
         switch (field) {
         case 0:
-            return (u8 *) TAdEnterSerialAccessGC::serial_to_hex_string(TAdSinglePlyChrSelectGC::get_instance()->serial_number);
+            return (u8 *)TAdEnterSerialAccessGC::serial_to_hex_string(
+                TAdSinglePlyChrSelectGC::get_instance()->serial_number);
         case 1:
             return (u8 *)TAdSinglePlyChrSelectGC::get_instance()->access_key;
         case 2:
@@ -260,13 +283,15 @@ u8 *TAdEnterSerialAccessGC::get_serial_text(TObject *owner, s32 field) {
 }
 
 TWindowBase *show_message_window(void *owner, s32 message_index) {
-    TWindowMessage *window = create_message_window_for_size((NJS_POINT2 *)enter_base_message_window_position, (NJS_POINT2 *)enter_base_message_window_size);
+    TWindowMessage *window = create_message_window_for_size((NJS_POINT2 *)enter_base_message_window_position,
+                                                            (NJS_POINT2 *)enter_base_message_window_size);
     window->append_line(get_localized_text_entry(23, message_index), 1);
     return window;
 }
 
 TWindowCallBack *TAdEnterBaseGC::create_default_callback() {
-    return TAdEnterSerialAccessGC::create_callback(&enter_base_callback_position, &enter_base_callback_size, render_entry_window);
+    return TAdEnterSerialAccessGC::create_callback(&enter_base_callback_position, &enter_base_callback_size,
+                                                   render_entry_window);
 }
 
 TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *parent, s32 field) {
@@ -292,7 +317,8 @@ TKeyBoardControl *TAdEnterSerialAccessGC::create_keyboard_control(TObject *paren
 void render_entry_window(void *window, void *context) {
     WindowDrawContext *draw_context = (WindowDrawContext *)context;
     ((TWindowBase *)window)->draw_window_frame(draw_context);
-    draw_menu_text_scaled(password_screen_status_line_position[0].x, password_screen_status_line_position[0].y, 0.8f, get_localized_text_entry(23, 4), -1);
+    draw_menu_text_scaled(password_screen_status_line_position[0].x, password_screen_status_line_position[0].y, 0.8f,
+                          get_localized_text_entry(23, 4), -1);
     switch (TAdEnterBaseGC::entry_mode) {
     case 0:
     case 1:
@@ -307,9 +333,9 @@ void render_entry_window(void *window, void *context) {
     }
 }
 
-void TAdEnterBaseGC::render() {  }
+void TAdEnterBaseGC::render() {}
 
-void entry_window_render_stub(void) {  }
+void entry_window_render_stub(void) {}
 
 void draw_entry_field_box(void) {
     ChrSelPlateLayout layout;
@@ -346,9 +372,8 @@ void draw_masked_password_field(WindowDrawContext *context) {
         len = calc_text_width("*");
         draw_menu_font_string_white(buf, password_field_text_pos[0], password_field_text_pos[1]);
         NJS_POINT2 p2;
-        p2.x = password_field_text_pos[0] + (f32) (len * password_entry_keyboard_control->get_cursor_position());
+        p2.x = password_field_text_pos[0] + (f32)(len * password_entry_keyboard_control->get_cursor_position());
         p2.y = password_field_text_pos[1];
         draw_text_cursor(context, &p2);
     }
 }
-

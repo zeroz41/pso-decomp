@@ -33,5 +33,4 @@ struct QuantityWindowLayout {
     ValueLayoutRecord rec_1;
 };
 
-
 #endif

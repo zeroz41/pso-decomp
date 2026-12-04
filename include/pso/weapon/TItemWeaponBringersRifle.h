@@ -9,7 +9,7 @@ public:
     virtual void update_weapon();
     TItemWeaponBringersRifle(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
-    s16 uv_scroll;  // scroll_item_model_uvs du
+    s16 uv_scroll; // scroll_item_model_uvs du
     u8 pad_1fa[0x1FC - 0x1FA];
 };
 

@@ -38,8 +38,12 @@ void *falz_zako_chunk_model;
 s32 TBoss4ZakoDraw::draw_buffer_index;
 s32 TBoss4ZakoDraw::rotation_phase;
 
+void TBoss4ZakoDraw::render() {
+    toggle_particle_effect();
+    TBoss4ZakoDraw::draw_queued();
+    end_effect_render();
+}
 
-void TBoss4ZakoDraw::render() { toggle_particle_effect(); TBoss4ZakoDraw::draw_queued(); end_effect_render(); }
 void TBoss4ZakoDraw::run_task() {
     s32 old;
     if (dark_falz_controller_instance == NULL) {
@@ -53,6 +57,7 @@ void TBoss4ZakoDraw::run_task() {
         TBoss4ZakoDraw::rotation_phase = 0;
     }
 }
+
 TBoss4ZakoDraw::~TBoss4ZakoDraw() {}
 
 const char *TBoss4ZakoDraw::class_name = "TBoss4ZakoDraw";
@@ -177,10 +182,11 @@ void TBoss4DarkFalz::clear_uro_link_state() {
     TBoss4ZakoDraw::draw_buffer_index = 0;
 }
 
-
 Boss4ZakoDrawBuffer boss4_zako_draw_buffers[2];
 
-void TBoss4DarkFalz::release_uro_link() { clear_uro_link_state(); }
+void TBoss4DarkFalz::release_uro_link() {
+    clear_uro_link_state();
+}
 
 void TBoss4DarkFalz::init_uro_link() {
     falz_zako_texture_list = get_bml_texlist(TBoss4DarkFalz::get_dat_resource(), 8);

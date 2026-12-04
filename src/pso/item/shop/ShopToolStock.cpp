@@ -27,7 +27,7 @@ TItemData *shop_tool_stock_buffers[4];
 #pragma dont_inline off
 
 const ShopToolCode shop_tool_group_subtype_table[16] = {
-    { 0, 0 }, { 0, 1 }, { 0, 2 }, { 1, 0 }, { 1, 1 }, { 1, 2 }, { 6, 0 }, { 6, 1 },
+    { 0, 0 }, { 0, 1 }, { 0, 2 }, { 1, 0 }, { 1, 1 }, { 1, 2 }, { 6, 0 },  { 6, 1 },
     { 3, 0 }, { 4, 0 }, { 5, 0 }, { 7, 0 }, { 8, 0 }, { 9, 0 }, { 10, 0 }, { -1, -1 },
 };
 // The technique (item data1[4]) of each technique pool kind.

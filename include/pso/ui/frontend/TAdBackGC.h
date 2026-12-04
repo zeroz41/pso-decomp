@@ -13,6 +13,7 @@ public:
     void draw_backdrop();
     virtual void run_task();
     virtual void render();
+
 public:
     void set_render_direct(s32 v);
     void set_depth(f32 v);

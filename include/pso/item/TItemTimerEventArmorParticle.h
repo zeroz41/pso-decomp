@@ -12,6 +12,7 @@ public:
     virtual ~TItemTimerEventArmorParticle();
     s32 particle_id;
 };
+
 LAYOUT_ASSERT(TItemTimerEventArmorParticle_size, sizeof(TItemTimerEventArmorParticle) == 0x30);
 
 #endif

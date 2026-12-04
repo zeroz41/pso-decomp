@@ -24,9 +24,11 @@ TBoss6Zanzo::TBoss6Zanzo(TObject *object, s32 points, s32 trail_length) : TObjec
     Boss6TrailFrame *end;
     m_name = TBoss6Zanzo::name;
     point_count = points;
-    if (point_count < 2) point_count = 2;
+    if (point_count < 2)
+        point_count = 2;
     frame_count = trail_length;
-    if (frame_count < 2) frame_count = 2;
+    if (frame_count < 2)
+        frame_count = 2;
     frames = new Boss6TrailFrame[frame_count];
     for (p = frames, end = p + frame_count; p < end; p++) {
         p->active = 0;
@@ -53,7 +55,8 @@ void TBoss6Zanzo::run_task() {
     Boss6TrailFrame *p;
     if (!check_demo_mode()) {
         base = frames;
-        for (p = base + frame_count - 1; p > base; p--) copy_trail_buffer(p, p - 1);
+        for (p = base + frame_count - 1; p > base; p--)
+            copy_trail_buffer(p, p - 1);
         copy_trail_buffer(p, current);
         current->active = 0;
     }
@@ -142,6 +145,7 @@ void TBoss6Zanzo::draw_trail() {
 void copy_boss6_trail_point(Boss6TrailPoint *dest, const Boss6TrailPoint *source) {
     *dest = *source;
 }
+
 #pragma pop
 
 void TBoss6Zanzo::copy_trail_buffer(Boss6TrailFrame *dest, Boss6TrailFrame *source) {
@@ -154,7 +158,8 @@ void TBoss6Zanzo::copy_trail_buffer(Boss6TrailFrame *dest, Boss6TrailFrame *sour
         dst = dest->points;
         end = dst + count;
         src = source->points;
-        for (; dst < end; ++dst, ++src) copy_boss6_trail_point(dst, src);
+        for (; dst < end; ++dst, ++src)
+            copy_boss6_trail_point(dst, src);
     }
 }
 

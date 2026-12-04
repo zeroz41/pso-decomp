@@ -25,11 +25,11 @@ void update_menu_cursor() {
 
     global_state = TAdSinglePlyChrSelectGC::get_global_state();
     if (global_state == NULL) {
-        current_language = (language) TLanguage::get_default_language();
+        current_language = (language)TLanguage::get_default_language();
         return;
     }
     if (global_state->language >= 5) {
         global_state->language = 1;
     }
-    current_language = (language) global_state->language;
+    current_language = (language)global_state->language;
 }

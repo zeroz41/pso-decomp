@@ -30,7 +30,7 @@ TItemDrop *item_mgr;
 const char *item_pmt_filename_descriptor = "ItemPMT.prs";
 
 // Channel count per weapon star class, rolled by roll_weapon_special_for_stars.
-const s32 weapon_special_roll_channel_table[4] = {8, 10, 11, 11};
+const s32 weapon_special_roll_channel_table[4] = { 8, 10, 11, 11 };
 
 void ItemSoundRequest::clear() {
     group = 0;
@@ -355,7 +355,7 @@ ItemStatBoost *get_item_stat_boost_record(s32 item_type, s32 type, s32 id) {
     WeaponParams *weapon;
     ArmorPmtRecord *armor;
     idx = 0;
-    switch ((u8) item_type) {
+    switch ((u8)item_type) {
     case 0:
         weapon = get_item_pmt_record((u8)type, (u8)id);
         if (weapon != NULL) {
@@ -363,7 +363,7 @@ ItemStatBoost *get_item_stat_boost_record(s32 item_type, s32 type, s32 id) {
         }
         break;
     case 1:
-        switch ((u8) type) {
+        switch ((u8)type) {
         case 1:
         case 2:
             armor = get_armor_pmt_record((u8)type, (u8)id);
@@ -420,14 +420,14 @@ u32 roll_item_channel_below(u32 count, s32 channel) {
     if (item_mgr != NULL) {
         return item_mgr->roll_channel_below(count, channel);
     }
-    return (u32)((f32) count * get_drop_random_float(channel));
+    return (u32)((f32)count * get_drop_random_float(channel));
 }
 
 f32 get_drop_random_float(u32 channel) {
     if (item_mgr != NULL) {
         return item_mgr->roll_table_ratio(channel);
     }
-    return (1.0f / 32768.0f) * (f32) rand();
+    return (1.0f / 32768.0f) * (f32)rand();
 }
 
 void find_tool_pmt_base_id(s32 tool_id, u8 *item) {

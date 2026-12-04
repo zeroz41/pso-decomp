@@ -14,6 +14,7 @@ public:
     TPlayerFootStamp(TObjPlayer *player, s32 side);
     virtual ~TPlayerFootStamp();
     void select_texture(s32);
+
 public:
     static TPlayerFootStamp *create(TObjPlayer *player, s32 side);
     static void free_instance();
@@ -23,12 +24,12 @@ public:
     static const char *class_name;
 
     ParticleStripVertex verts[4]; // 0x1C
-    Vec position;             // 0x7C: the ground point under the foot
-    Vec corners[4];           // 0x88: the quad's corners around position
-    u32 color;                // 0xB8: the floor's footprint colour
-    s16 side;                 // 0xBC: 0 or 1 (the caller's foot), else none is made
-    s16 texture;              // 0xBE: select_texture index, 1 for android feet
-    s32 timer;                // 0xC0: frames left
+    Vec position;                 // 0x7C: the ground point under the foot
+    Vec corners[4];               // 0x88: the quad's corners around position
+    u32 color;                    // 0xB8: the floor's footprint colour
+    s16 side;                     // 0xBC: 0 or 1 (the caller's foot), else none is made
+    s16 texture;                  // 0xBE: select_texture index, 1 for android feet
+    s32 timer;                    // 0xC0: frames left
 };
 
 void load_player_footstamp(void);

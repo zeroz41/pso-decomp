@@ -31,8 +31,8 @@
 __declspec(section ".rodata") char TBoss6RockChase::class_name_string[] = "TBoss6RockChase";
 extern const TBoss6RockChaseKind boss6_rock_chase_model_radius_table[2];
 const TBoss6RockChaseKind boss6_rock_chase_model_radius_table[2] = {
-    {4, 20.0f},
-    {0, 30.0f},
+    { 4, 20.0f },
+    { 0, 30.0f },
 };
 const char *TBoss6RockChase::name = TBoss6RockChase::class_name_string;
 
@@ -42,7 +42,7 @@ TBoss6RockChase *TBoss6RockChase::spawn(TObject *parent, const Vec *position) {
     VecCopy(&point, position);
     variant = 0;
     point.y = 450.0f;
-    if (((1.0f / 32768.0f) * (f32) rand()) < 0.5f) {
+    if (((1.0f / 32768.0f) * (f32)rand()) < 0.5f) {
         variant = 1;
     }
     return new TBoss6RockChase(parent, &point, variant);
@@ -63,9 +63,7 @@ TBoss6RockChase::TBoss6RockChase(TObject *parent, const Vec *position, s32 size_
     textures = TBoss6Rock::get_texture_list();
 }
 
-TBoss6RockChase::~TBoss6RockChase() {
-
-}
+TBoss6RockChase::~TBoss6RockChase() {}
 
 #pragma push
 #pragma opt_common_subs off
@@ -98,6 +96,7 @@ void TBoss6RockChase::run_task() {
         }
     }
 }
+
 #pragma pop
 
 void TBoss6RockChase::render() {

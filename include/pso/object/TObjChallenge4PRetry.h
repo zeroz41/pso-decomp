@@ -11,7 +11,7 @@ class TObjChallenge4PRetry : public TObject {
 public:
     s32 state;
     s32 is_designated;  // is_designated_client(), refreshed every frame
-    s32 selection_sent;  // set once the retry choice went out
+    s32 selection_sent; // set once the retry choice went out
     s32 countdown;
     TWindowSubComCardList *menu;
     TWindowMessage *message;
@@ -34,6 +34,7 @@ public:
     s32 is_designated_client();
     void giveup_window_handle_select();
     virtual void run_task();
+
 public:
     static void *create(TObject *parent);
 };

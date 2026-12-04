@@ -16,8 +16,8 @@
 NJS_TEXLIST *multiplay_texlist;
 
 // Shine quad origin and extent the constructor lays the quad out from.
-static const vec2f game_start_shine_origin = {94.0f, 196.0f};
-static const vec2f game_start_shine_extent = {512.0f, 128.0f};
+static const vec2f game_start_shine_origin = { 94.0f, 196.0f };
+static const vec2f game_start_shine_extent = { 512.0f, 128.0f };
 const char *TAdGameStartShineGC_class_name = "TAdGameStartShineGC";
 
 TAdGameStartShineGC::TAdGameStartShineGC(TObject *parent) : TObject(parent) {
@@ -40,9 +40,12 @@ TAdGameStartShineGC::TAdGameStartShineGC(TObject *parent) : TObject(parent) {
     m_visible = 0;
     multiplay_texlist = get_multiplay_texture_list();
 }
+
 TAdGameStartShineGC::~TAdGameStartShineGC() {}
+
 #pragma push
 #pragma fp_contract on
+
 void TAdGameStartShineGC::run_task() {
     f32 center;
     s32 frame;
@@ -60,19 +63,20 @@ void TAdGameStartShineGC::run_task() {
         m_scale_x = FUSED_SUB_MUL(1.0f, -0.011111114f, m_frame - 11);
         m_scale_y = 1.0f;
         center = m_center_x;
-        m_quad.x0 = (f32) __fmadds(m_scale_x, m_rest_x0 - center, center);
+        m_quad.x0 = (f32)__fmadds(m_scale_x, m_rest_x0 - center, center);
         center = m_center_y;
-        m_quad.y0 = (f32) __fmadds(m_scale_y, m_rest_y0 - center, center);
+        m_quad.y0 = (f32)__fmadds(m_scale_y, m_rest_y0 - center, center);
         center = m_center_x;
-        m_quad.x1 = (f32) __fmadds(m_scale_x, m_rest_x1 - center, center);
+        m_quad.x1 = (f32)__fmadds(m_scale_x, m_rest_x1 - center, center);
         center = m_center_y;
-        m_quad.y1 = (f32) __fmadds(m_scale_y, m_rest_y1 - center, center);
+        m_quad.y1 = (f32)__fmadds(m_scale_y, m_rest_y1 - center, center);
     }
 }
+
 #pragma pop
 
 void TAdGameStartShineGC::render() {
-    if ((TMainTask::get_render_pass() != 1) && ((s32) m_visible != 0)) {
+    if ((TMainTask::get_render_pass() != 1) && ((s32)m_visible != 0)) {
         set_color_blending_mode(0, 8);
         set_color_blending_mode(1, 10);
         render_status_box();

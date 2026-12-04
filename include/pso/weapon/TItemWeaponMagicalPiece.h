@@ -13,5 +13,4 @@ public:
     static TItem *create(u8 *item);
 };
 
-
 #endif

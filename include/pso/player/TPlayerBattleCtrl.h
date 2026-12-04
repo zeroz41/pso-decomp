@@ -13,9 +13,14 @@ struct TWindowMenu;
 struct TWindowDuelResult;
 
 // Window size {width, height} passed to TWindowMessage::create.
-struct BattleIntroWindowSize { f32 x, y; };
+struct BattleIntroWindowSize {
+    f32 x, y;
+};
+
 // Score or player count of the two teams.
-struct BattleTeamTotals { s32 team[2]; };
+struct BattleTeamTotals {
+    s32 team[2];
+};
 
 class TPlayerBattleCtrl : public TObject {
 public:
@@ -55,18 +60,18 @@ public:
     s64 start_time;
     s32 time_left;
     s32 time_limit;
-    const char **text;  // player_battle_ctrl_text_japanese or _english
+    const char **text; // player_battle_ctrl_text_japanese or _english
     s32 timeout;
     s32 end_wait;
     TWindowMessage *window_4c;
     TWindowMenu *window_50;
     TWindowDuelResult *window_54;
-    s32 aborted_after_result;  // a team emptied while the duel result was up, not mid-fight
+    s32 aborted_after_result; // a team emptied while the duel result was up, not mid-fight
     s32 pad_5c;
     s32 state_send_wait;
-    s32 battle_ctrl_default;  // battle_ctrl_default_value when the duel starts
-    char intro_text[512];     // the quest's ba_start text, shown by the intro window
-    s8 timed_event_flags[8];  // one per battle_event_second_table entry still to send
+    s32 battle_ctrl_default; // battle_ctrl_default_value when the duel starts
+    char intro_text[512];    // the quest's ba_start text, shown by the intro window
+    s8 timed_event_flags[8]; // one per battle_event_second_table entry still to send
     s32 timed_event_state;
     s32 pad_274;
 };
@@ -81,7 +86,6 @@ LAYOUT_ASSERT(TPlayerBattleCtrl_window_54_offset, offsetof(TPlayerBattleCtrl, wi
 LAYOUT_ASSERT(TPlayerBattleCtrl_intro_text_offset, offsetof(TPlayerBattleCtrl, intro_text) == 0x68);
 LAYOUT_ASSERT(TPlayerBattleCtrl_timed_event_state_offset, offsetof(TPlayerBattleCtrl, timed_event_state) == 0x270);
 LAYOUT_ASSERT(TPlayerBattleCtrl_size, sizeof(TPlayerBattleCtrl) == 0x278);
-
 
 s32 is_battle_mode_running(void);
 s32 get_ranked_battle_ctrl_value(void);
@@ -105,7 +109,6 @@ void finish_chr_select_scene_init(void);
 void send_battle_mode_params(s8 command, s32 value, s32 extra);
 void apply_battle_rules_to_players(void);
 s32 get_battle_ctrl_default(void);
-
 
 // Copies one ranking row; the ranking sorts swap rows through it.
 void copy_battle_ranking(BattleRanking *dst, BattleRanking *src);
@@ -137,6 +140,8 @@ extern f32 battle_enemy_death_score;
 extern f32 battle_enemy_take_damage_score;
 extern f32 battle_meseta_score;
 
-struct UpdateBattleIntroName { char s[16]; };
+struct UpdateBattleIntroName {
+    char s[16];
+};
 
 #endif

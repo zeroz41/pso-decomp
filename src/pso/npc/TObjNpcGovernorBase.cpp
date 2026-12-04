@@ -17,8 +17,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-__declspec(section ".data") const char *bm_n_soutoku_i_body_model_names[2] = {"n_soutoku_i_body.nj", NULL};
-const char *bm_n_soutoku_i_body_motion_names[] = {NULL};
+__declspec(section ".data") const char *bm_n_soutoku_i_body_model_names[2] = { "n_soutoku_i_body.nj", NULL };
+const char *bm_n_soutoku_i_body_motion_names[] = { NULL };
 BmlResourceDescriptor bm_n_soutoku_i_body_resource_descriptor = {
     "bm_n_soutoku_i_body.bml", bm_n_soutoku_i_body_model_names, bm_n_soutoku_i_body_motion_names, 1, 0,
 };

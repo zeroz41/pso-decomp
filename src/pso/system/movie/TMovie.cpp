@@ -29,17 +29,25 @@ s32 DVDCheckDisk();
 
 const char *TMovie::class_name = "TMovie";
 // The eye, target and up of the view a movie plays in.
-static const Vec movie_camera_eye = {0.0f, 0.0f, 0.0f};
-static const Vec movie_camera_target = {0.0f, 0.0f, 1.0f};
-static const Vec movie_camera_up = {0.0f, 1.0f, 0.0f};
+static const Vec movie_camera_eye = { 0.0f, 0.0f, 0.0f };
+static const Vec movie_camera_target = { 0.0f, 0.0f, 1.0f };
+static const Vec movie_camera_up = { 0.0f, 1.0f, 0.0f };
 
-void set_ending_movie_active(void) { ending_movie_active_flag = 1; }
+void set_ending_movie_active(void) {
+    ending_movie_active_flag = 1;
+}
 
-void set_movie_reset_requested(void) { movie_reset_requested = 1; }
+void set_movie_reset_requested(void) {
+    movie_reset_requested = 1;
+}
 
-int get_opening_movie_selector(void) { return opening_movie_selector; }
+int get_opening_movie_selector(void) {
+    return opening_movie_selector;
+}
 
-TMovie::TMovie(TObject *parent, const char *filename, void (*finish_callback)(TMovie *), s32 movie_mode, s32 is_normal_ending, s32) : TObject(parent) {
+TMovie::TMovie(TObject *parent, const char *filename, void (*finish_callback)(TMovie *), s32 movie_mode,
+               s32 is_normal_ending, s32)
+    : TObject(parent) {
     m_name = TMovie::class_name;
     this->finish_callback = finish_callback;
     module = NULL;
@@ -51,7 +59,7 @@ TMovie::TMovie(TObject *parent, const char *filename, void (*finish_callback)(TM
         loaded = load_rel_module(loaded, "movie.rel");
     }
     module = loaded;
-    player = new MovieState(filename, this->movie_mode, (u8)!this->movie_mode, is_normal_ending);
+    player = new MovieState(filename, this->movie_mode, (u8) !this->movie_mode, is_normal_ending);
 }
 
 void TMovie::run_task() {
@@ -101,7 +109,8 @@ s32 TMovie::check_skip_input() {
     s32 reset_pressed;
 
     if (is_ending_sequence_active()) {
-        if ((run_disk_error_check() == 0) || this->player->is_playback_finished() || (static_cast<s8>(poll_reset_request()) != 0)) {
+        if ((run_disk_error_check() == 0) || this->player->is_playback_finished() ||
+            (static_cast<s8>(poll_reset_request()) != 0)) {
             if ((run_disk_error_check() == 0) || (static_cast<s8>(poll_reset_request()) != 0)) {
                 set_ending_movie_active();
             }
@@ -112,24 +121,40 @@ s32 TMovie::check_skip_input() {
     switch (get_opening_movie_purpose()) {
     case 0:
         context = &controller_physical_port_bank.controllers[0];
-        if (test_pressed_buttons_packed(context, 4)) goto end_movie;
-        if (test_pressed_buttons_packed(context, 2)) goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x400)) goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x200)) goto end_movie;
-        if (test_pressed_buttons_packed(context, 8)) goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x10)) goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x20)) goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x40)) goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x80)) goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x20000)) goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x10000)) goto end_movie;
+        if (test_pressed_buttons_packed(context, 4))
+            goto end_movie;
+        if (test_pressed_buttons_packed(context, 2))
+            goto end_movie;
+        if (test_pressed_buttons_packed(context, 0x400))
+            goto end_movie;
+        if (test_pressed_buttons_packed(context, 0x200))
+            goto end_movie;
+        if (test_pressed_buttons_packed(context, 8))
+            goto end_movie;
+        if (test_pressed_buttons_packed(context, 0x10))
+            goto end_movie;
+        if (test_pressed_buttons_packed(context, 0x20))
+            goto end_movie;
+        if (test_pressed_buttons_packed(context, 0x40))
+            goto end_movie;
+        if (test_pressed_buttons_packed(context, 0x80))
+            goto end_movie;
+        if (test_pressed_buttons_packed(context, 0x20000))
+            goto end_movie;
+        if (test_pressed_buttons_packed(context, 0x10000))
+            goto end_movie;
         context = &controller_input_state.keyboard;
-        if (test_controller_flag_4c_color(context, 4)) goto end_movie;
-        if (test_controller_flag_4c_color(context, 2)) goto end_movie;
-        if (run_disk_error_check() == 0) goto end_movie;
-        if (check_reset_button() != 0) goto end_movie;
-        if (!this->player->is_playback_finished()) goto block_return0;
-end_movie:
+        if (test_controller_flag_4c_color(context, 4))
+            goto end_movie;
+        if (test_controller_flag_4c_color(context, 2))
+            goto end_movie;
+        if (run_disk_error_check() == 0)
+            goto end_movie;
+        if (check_reset_button() != 0)
+            goto end_movie;
+        if (!this->player->is_playback_finished())
+            goto block_return0;
+    end_movie:
         set_queued_main_phase(MAIN_PHASE_TIME_SET);
         return 1;
     case 1:
@@ -138,15 +163,22 @@ end_movie:
             reset_pressed = 1;
         }
         context = &controller_physical_port_bank.controllers[0];
-        if (test_pressed_buttons_packed(context, 2)) goto block_call_func;
-        if (test_pressed_buttons_packed(context, 8)) goto block_call_func;
+        if (test_pressed_buttons_packed(context, 2))
+            goto block_call_func;
+        if (test_pressed_buttons_packed(context, 8))
+            goto block_call_func;
         context = &controller_input_state.keyboard;
-        if (test_controller_flag_4c_color(context, 4)) goto block_call_func;
-        if (test_controller_flag_4c_color(context, 2)) goto block_call_func;
-        if (run_disk_error_check() == 0) goto block_call_func;
-        if (reset_pressed != 0) goto block_call_func;
-        if (!this->player->is_playback_finished()) goto block_return0;
-block_call_func:
+        if (test_controller_flag_4c_color(context, 4))
+            goto block_call_func;
+        if (test_controller_flag_4c_color(context, 2))
+            goto block_call_func;
+        if (run_disk_error_check() == 0)
+            goto block_call_func;
+        if (reset_pressed != 0)
+            goto block_call_func;
+        if (!this->player->is_playback_finished())
+            goto block_return0;
+    block_call_func:
         if ((static_cast<s8>(poll_reset_request()) != 0) || (reset_pressed != 0)) {
             set_movie_reset_requested();
         }

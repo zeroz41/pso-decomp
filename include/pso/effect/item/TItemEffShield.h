@@ -20,17 +20,18 @@ public:
 
     static const char *class_name;
 
-    Vec position;  // the player's node
-    s32 rotation_x;  // the player's rotation, the particles' direction
+    Vec position;   // the player's node
+    s32 rotation_x; // the player's rotation, the particles' direction
     s32 rotation_y;
     s32 rotation_z;
     ShieldEffectEntry *entry;
     s32 timer;
-    s32 burst;  // bursts played; the effect ends at entry->burst_count
+    s32 burst; // bursts played; the effect ends at entry->burst_count
     s32 node;
     u16 client_id;
     u8 pad_46[0x2];
 };
+
 LAYOUT_ASSERT(TItemEffShield_size, sizeof(TItemEffShield) == 0x48);
 
 // The particle an equipped shield with item index 0x53-0x82 plays on its
@@ -42,13 +43,14 @@ public:
     virtual void run_task();
 
     s32 timer;
-    s32 particle_id;  // -1 for none
-    s32 oneshot;      // 0 plays a timed emitter instead of a one-shot effect
+    s32 particle_id; // -1 for none
+    s32 oneshot;     // 0 plays a timed emitter instead of a one-shot effect
     u16 client_id;
     u8 item_index;
     u8 pad_2B;
-    u32 item_generation;  // get_item_system_generation when it was made
+    u32 item_generation; // get_item_system_generation when it was made
 };
+
 LAYOUT_ASSERT(TItemEffShieldPulse_size, sizeof(TItemEffShieldPulse) == 0x30);
 
 // The particle an equipped shield with item index 26 plays at its wearer's
@@ -61,11 +63,12 @@ public:
     virtual void run_task();
 
     TParticleCtrl *particle;
-    s32 floor;  // the current floor when the particle was made
+    s32 floor; // the current floor when the particle was made
     u16 client_id;
     u8 pad_26[0x2];
-    u32 item_generation;  // get_item_system_generation when it was made
+    u32 item_generation; // get_item_system_generation when it was made
 };
+
 LAYOUT_ASSERT(TItemEffShieldAura_size, sizeof(TItemEffShieldAura) == 0x2C);
 
 #endif

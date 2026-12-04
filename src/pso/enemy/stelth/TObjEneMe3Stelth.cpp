@@ -84,11 +84,9 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 
-
 // Class names the two constructors store in m_name (.sdata).
 const char *me3_stelth_class_name = stelth_class_name;
 const char *me3_stelth_real_class_name = stelth_real_class_name;
-
 
 extern "C" {
 extern StelthBehaviorParams *me3_stelth_behavior_params_by_variant[];
@@ -98,7 +96,7 @@ s32 me3_stelth_render_node_index;
 TBreakUpMdlData *me3_stelth_breakup_model;
 SampledMotionPoints *me3_stelth_trail_buffer;
 s32 stelth_projection_texture_handle;
-f32 me3_stelth_zero_vector[3];  // zeroed by the resource loader, never read
+f32 me3_stelth_zero_vector[3]; // zeroed by the resource loader, never read
 __declspec(section ".data") player_stats *me3_stelth_base_params_by_variant[2];
 __declspec(section ".data") AttackParams *me3_stelth_attack_params_by_variant[2];
 __declspec(section ".data") ActorParamBlock *me3_stelth_resistance_params_by_variant[2];
@@ -107,59 +105,62 @@ __declspec(section ".data") NJS_TEXLIST me3_stelth_alternate_texture_list;
 f32 me3_stelth_body_node_position[3];
 u32 *me3_stelth_material_color_pointers[4];
 
-
 EnemyMoveParams me3_stelth_shared_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody me3_stelth_collision_body_template = {
-    {0.0f, 0.0f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f,
+    { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f,
 };
 __declspec(section ".data") const char *stelth_model_names[2] = {
-    stelth_model, NULL,
+    stelth_model,
+    NULL,
 };
 const char *stelth_motion_names[12] = {
-    stelth_t_wait_motion, stelth_apper_motion, stelth_backstep_motion, stelth_bareta_motion,
-    stelth_damage_motion, stelth_death_motion, stelth_f_attack_motion, stelth_sword_motion,
-    stelth_transform_motion, stelth_wait_motion, stelth_walk_motion, NULL,
+    stelth_t_wait_motion,    stelth_apper_motion, stelth_backstep_motion, stelth_bareta_motion,
+    stelth_damage_motion,    stelth_death_motion, stelth_f_attack_motion, stelth_sword_motion,
+    stelth_transform_motion, stelth_wait_motion,  stelth_walk_motion,     NULL,
 };
 BmlResourceDescriptor stelth_bml_resource_desc = {
     stelth_bml, stelth_model_names, stelth_motion_names, 1, 11,
 };
 __declspec(section ".data") const char *stelth_low_model_names[2] = {
-    stelth_low_model, NULL,
+    stelth_low_model,
+    NULL,
 };
 const char *stelth_low_motion_names[12] = {
-    stelth_t_wait_motion, stelth_apper_motion, stelth_backstep_motion, stelth_bareta_motion,
-    stelth_damage_motion, stelth_death_motion, stelth_f_attack_motion, stelth_sword_motion,
-    stelth_transform_motion, stelth_wait_motion, stelth_walk_motion, NULL,
+    stelth_t_wait_motion,    stelth_apper_motion, stelth_backstep_motion, stelth_bareta_motion,
+    stelth_damage_motion,    stelth_death_motion, stelth_f_attack_motion, stelth_sword_motion,
+    stelth_transform_motion, stelth_wait_motion,  stelth_walk_motion,     NULL,
 };
 BmlResourceDescriptor me3_stelth_bml_resource_desc = {
     stelth_low_bml, stelth_low_model_names, stelth_low_motion_names, 1, 11,
 };
 TObjMotionAction me3_stelth_animation_descriptors[13] = {
-    {MOTION_MODE_LOOP, 0, 0, 0.5f, ACTION_NO_BLEND_IN},
-    {MOTION_MODE_ONCE, 0, 1, 0.7f, ACTION_NO_BLEND_IN},
-    {MOTION_MODE_LOOP, 0, 9, 0.5f, ACTION_NO_BLEND_IN},
-    {MOTION_MODE_ONCE, 0, 2, 0.8f, 0},
-    {MOTION_MODE_ONCE, 0, 4, 0.4f, 0},
-    {MOTION_MODE_ONCE, 0, 5, 0.6f, 0},
-    {MOTION_MODE_ONCE, 0, 6, 0.7f, 0},
-    {MOTION_MODE_ONCE, 0, 7, 1.0f, 0},
-    {MOTION_MODE_ONCE, 0, 8, 1.0f, 0},
-    {MOTION_MODE_LOOP, 0, 9, 0.5f, 0},
-    {MOTION_MODE_LOOP, 0, 10, 1.1f, 0},
-    {MOTION_MODE_ONCE, 0, 3, 0.7f, 0},
-    {MOTION_MODE_ONCE, 0, 8, 1.0f, 0},
+    { MOTION_MODE_LOOP, 0, 0, 0.5f, ACTION_NO_BLEND_IN },
+    { MOTION_MODE_ONCE, 0, 1, 0.7f, ACTION_NO_BLEND_IN },
+    { MOTION_MODE_LOOP, 0, 9, 0.5f, ACTION_NO_BLEND_IN },
+    { MOTION_MODE_ONCE, 0, 2, 0.8f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.4f, 0 },
+    { MOTION_MODE_ONCE, 0, 5, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 6, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 7, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 8, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 9, 0.5f, 0 },
+    { MOTION_MODE_LOOP, 0, 10, 1.1f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 8, 1.0f, 0 },
 };
-
 
 void TObjEneMe3Stelth::draw_model() {
     this->draw_ginja_motion_model();
 }
+
 void TObjChara::add_immunity_flags(s32 mask) {
-    this->immunity_flags = (s16) (this->immunity_flags | mask);
+    this->immunity_flags = (s16)(this->immunity_flags | mask);
 }
+
 void TObjChara::remove_immunity_flags(s32 mask) {
-    this->immunity_flags = (s16) (this->immunity_flags & ~mask);
+    this->immunity_flags = (s16)(this->immunity_flags & ~mask);
 }
+
 void TObjEneMe3Stelth::load_shared_resources() {
     s32 i;
     const NJS_TEXLIST *src;
@@ -185,7 +186,8 @@ void TObjEneMe3Stelth::load_shared_resources() {
         copy_ginja_texture_entry(&me3_stelth_alternate_texture_list.textures[i], &src->textures[i]);
     }
     for (i = 0; i < 3; i++) {
-        me3_stelth_alternate_texture_list.textures[i].texture = me3_stelth_alternate_texture_list.textures[i + 3].texture;
+        me3_stelth_alternate_texture_list.textures[i].texture =
+            me3_stelth_alternate_texture_list.textures[i + 3].texture;
     }
     for (i = 0; i < 2; i++) {
         me3_stelth_base_params_by_variant[i] = register_boss(stelth_base_stat_ids[i]);
@@ -197,7 +199,8 @@ void TObjEneMe3Stelth::load_shared_resources() {
         me3_stelth_resistance_params_by_variant[i] = register_object(stelth_resist_stat_ids[i]);
     }
     for (i = 0; i < 2; i++) {
-        me3_stelth_behavior_params_by_variant[i] = (StelthBehaviorParams *)dispatch_shared_handler_a(stelth_param_ids[i]);
+        me3_stelth_behavior_params_by_variant[i] =
+            (StelthBehaviorParams *)dispatch_shared_handler_a(stelth_param_ids[i]);
     }
     d = me3_stelth_behavior_params_by_variant[0];
     TObjEneMe3Stelth::set_slot_min_clamped_value(7, d->sword_motion_speed);
@@ -227,9 +230,11 @@ void TObjEneMe3Stelth::load_shared_resources() {
     }
     motion = me3_stelth_bml_resource->motions[me3_stelth_animation_descriptors[5].motion].motion;
     if (is_split_screen()) {
-        me3_stelth_breakup_model = new TBreakUpMdlData(me3_stelth_bml_resource->models->model, motion, (f32)(motion->nbFrame - 1));
+        me3_stelth_breakup_model =
+            new TBreakUpMdlData(me3_stelth_bml_resource->models->model, motion, (f32)(motion->nbFrame - 1));
     } else {
-        me3_stelth_breakup_model = new TBreakUpMdlData((long)(saddr)me3_stelth_bml_resource->models->model, (long)motion, (f32)(motion->nbFrame - 1));
+        me3_stelth_breakup_model = new TBreakUpMdlData((long)(saddr)me3_stelth_bml_resource->models->model,
+                                                       (long)motion, (f32)(motion->nbFrame - 1));
     }
     {
         Vec va;
@@ -255,12 +260,16 @@ void TObjEneMe3Stelth::load_shared_resources() {
         NpcAnimationBinding b = stelth_attack_binding_desc_b;
         b.motions = me3_stelth_bml_resource->motions;
         TObjNpcEnemy::register_animated_ginja(0x2B, me3_stelth_bml_resource->models->model,
-                                                  me3_stelth_bml_resource->models->texlist, &a, 8.0f, 0.0f);
+                                              me3_stelth_bml_resource->models->texlist, &a, 8.0f, 0.0f);
         TObjNpcEnemy::register_animated_ginja(0x2D, me3_stelth_bml_resource->models->model,
-                                                  me3_stelth_bml_resource->models->texlist, &b, 8.0f, 0.0f);
+                                              me3_stelth_bml_resource->models->texlist, &b, 8.0f, 0.0f);
     }
 }
-void *TObjEneMe3Stelth::create_real(EnemyPlacement *set_data) { return TObjEneMe3StelthReal::create(set_data); }
+
+void *TObjEneMe3Stelth::create_real(EnemyPlacement *set_data) {
+    return TObjEneMe3StelthReal::create(set_data);
+}
+
 void TObjEneMe3Stelth::free_shared_resources() {
     if (me3_stelth_trail_buffer != NULL) {
         delete me3_stelth_trail_buffer;
@@ -279,17 +288,21 @@ void TObjEneMe3Stelth::free_shared_resources() {
         me3_stelth_bml_resource = NULL;
     }
 }
+
 void TObjEneMe3Stelth::set_slot_min_clamped_value(s32 index, f32 speed) {
     if (speed < 0.1f) {
         speed = 0.1f;
     }
     me3_stelth_animation_descriptors[index].speed = speed;
 }
+
 TObjEneMe3Stelth::TObjEneMe3Stelth(TObject *parent) : TObjEneDD_ST(parent) {
     m_name = me3_stelth_class_name;
 }
+
 #pragma push
 #pragma opt_propagation off
+
 void TObjEneMe3StelthReal::init_common() {
     BmlModelEntry *entry;
     f32 y;
@@ -305,7 +318,8 @@ void TObjEneMe3StelthReal::init_common() {
     set_motion_list(me3_stelth_bml_resource->motions);
     set_animation(requested_action);
     v = variant_index;
-    reset_hp(me3_stelth_base_params_by_variant[v], me3_stelth_attack_params_by_variant[v], me3_stelth_resistance_params_by_variant[v]);
+    reset_hp(me3_stelth_base_params_by_variant[v], me3_stelth_attack_params_by_variant[v],
+             me3_stelth_resistance_params_by_variant[v]);
     add_machine_attribute();
     movementParameters = &me3_stelth_shared_params;
     wall_reach = 10.0f;
@@ -336,7 +350,9 @@ void TObjEneMe3StelthReal::init_common() {
     }
     clear_player_status_flag(0, 0x08000000);
 }
+
 #pragma pop
+
 TObjEneMe3Stelth::~TObjEneMe3Stelth() {
     if (owned_objects[0] != NULL) {
         owned_objects[0]->queue_destruction();
@@ -348,6 +364,7 @@ TObjEneMe3Stelth::~TObjEneMe3Stelth() {
     }
     free_collision_body_parts(this);
 }
+
 void TObjEneMe3Stelth::run_task() {
     s32 flags;
     if (check_demo_mode()) {
@@ -366,12 +383,15 @@ void TObjEneMe3Stelth::run_task() {
     }
     submit_default_cursor_candidate();
 }
-void TObjEneMe3Stelth::refresh_target() {  }
+
+void TObjEneMe3Stelth::refresh_target() {}
+
 void TObjEneMe3Stelth::run_death_reaction() {
     if (mode != 15) {
         transition_enemy_state(15);
     }
 }
+
 void TObjEneMe3Stelth::run_hit_reaction() {
     if (behavior_flags & 1) {
         clear_attack_receipts();
@@ -382,15 +402,19 @@ void TObjEneMe3Stelth::run_hit_reaction() {
         transition_enemy_state(14);
     }
 }
-void TObjEneMe3Stelth::run_miss_reaction() {  }
+
+void TObjEneMe3Stelth::run_miss_reaction() {}
+
 void TObjEneMe3Stelth::copy_pos_with_height_offset() {
     VecCopy(&body_center, &position);
     body_center.y += 12.0f + body_offset_y;
     VecCopy(&center, &body_center);
 }
+
 void TObjEneMe3Stelth::update_body_colliders() {
     bodies->offset.y = body_center.y - position.y;
 }
+
 void TObjEneMe3Stelth::setup_move_bounds() {
     if (starts_stealthed()) {
         stealthed = 1;
@@ -409,6 +433,7 @@ void TObjEneMe3Stelth::setup_move_bounds() {
     warp_chance = 0.5f + parameters[3];
     texture_variant = variant;
 }
+
 f32 TObjEneMe3Stelth::get_node_world_y() {
     Vec v;
     NJS_OBJECT *node;
@@ -424,6 +449,7 @@ f32 TObjEneMe3Stelth::get_node_world_y() {
     pop_matrix();
     return v.y;
 }
+
 // inferred parameter names: the callers pass a facing (rotation_y, backstep_angle + 180 degrees) and the
 // distance to test, which becomes a body of radius half that distance, centred half that far ahead.
 s32 TObjEneMe3Stelth::test_body_collision(s32 angle, f32 distance) {
@@ -446,6 +472,7 @@ s32 TObjEneMe3Stelth::test_body_collision(s32 angle, f32 distance) {
     rotation.y = a;
     return res;
 }
+
 s32 TObjEneMe3Stelth::is_in_sword_range(f32) {
     f32 facing;
     if (fabs_float(current_target->position.y - position.y) >= 20.0f) {
@@ -454,12 +481,14 @@ s32 TObjEneMe3Stelth::is_in_sword_range(f32) {
     if (destination_distance > 25.0f) {
         return 0;
     }
-    facing = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
+    facing = __fmadds(destination_direction.x, sin_table_lookup(rotation.y),
+                      destination_direction.z * cos_table_lookup(rotation.y));
     if (facing < cos_table_lookup(0x1E00)) {
         return 0;
     }
     return 1;
 }
+
 void TObjEneMe3Stelth::attack_and_unequip() {
     s32 near = is_passing_frame(23.0f);
     if (!is_passing_frame(15.0f) && near == 0) {
@@ -484,7 +513,9 @@ void TObjEneMe3Stelth::attack_and_unequip() {
     }
     play_sound_effect(0x3AA37, reinterpret_cast<const Vec *>((u8 *)&position), 0, 0);
 }
-void TObjEneMe3Stelth::update_player_state_default() {  }
+
+void TObjEneMe3Stelth::update_player_state_default() {}
+
 s32 TObjEneMe3Stelth::check_target_in_range() {
     f32 distance;
     u8 in_range;
@@ -498,7 +529,9 @@ s32 TObjEneMe3Stelth::check_target_in_range() {
     }
     return in_range;
 }
-void TObjEneMe3Stelth::select_next_attack_state() {  }
+
+void TObjEneMe3Stelth::select_next_attack_state() {}
+
 s32 TObjEneMe3Stelth::apply_fade_if_flag_4() {
     if (behavior_flags & 4) {
         fade.set_flags_and_apply_damage_color();
@@ -506,6 +539,7 @@ s32 TObjEneMe3Stelth::apply_fade_if_flag_4() {
     }
     return 0;
 }
+
 s32 TObjEneMe3Stelth::clear_fade_if_flag_4() {
     if (behavior_flags & 4) {
         fade.clear_flag_and_notify();
@@ -513,10 +547,21 @@ s32 TObjEneMe3Stelth::clear_fade_if_flag_4() {
     }
     return 0;
 }
-void TObjEneMe3Stelth::on_target_lost() {  }
-void TObjEneMe3Stelth::set_intangible() { TObjEneDD::set_intangible(); add_immunity_flags(0x26); }
-void TObjEneMe3Stelth::clear_intangible() { TObjEneDD::clear_intangible(); remove_immunity_flags(0x26); }
-void TObjEneMe3Stelth::apply_effect_pair() {  }
+
+void TObjEneMe3Stelth::on_target_lost() {}
+
+void TObjEneMe3Stelth::set_intangible() {
+    TObjEneDD::set_intangible();
+    add_immunity_flags(0x26);
+}
+
+void TObjEneMe3Stelth::clear_intangible() {
+    TObjEneDD::clear_intangible();
+    remove_immunity_flags(0x26);
+}
+
+void TObjEneMe3Stelth::apply_effect_pair() {}
+
 void TObjEneMe3Stelth::update_distance_state() {
     if (body_y - position.y > 30.0f) {
         set_colliders_contact_high();
@@ -524,23 +569,30 @@ void TObjEneMe3Stelth::update_distance_state() {
     }
     set_colliders_contact_low();
 }
+
 void TObjEneMe3Stelth::check_collisions() {
     update_body_colliders();
     check_object_collisions();
     check_enemy_body_collisions(this);
     update_enemy_collision_flags();
 }
+
 s32 TObjEneMe3Stelth::starts_stealthed() {
     return parameters[0] < 2.0f;
 }
+
 s32 TObjEneMe3Stelth::is_angle_in_range() {
-    return parameters[0] < 1.0f ||
-           (parameters[0] >= 2.0f && parameters[0] < 3.0f);
+    return parameters[0] < 1.0f || (parameters[0] >= 2.0f && parameters[0] < 3.0f);
 }
-s32 TObjEneMe3Stelth::acquire_target(f32 f) { return select_and_apply_target(f); }
+
+s32 TObjEneMe3Stelth::acquire_target(f32 f) {
+    return select_and_apply_target(f);
+}
+
 s32 TObjEneMe3Stelth::is_alternate_variant() {
     return texture_variant >= 1;
 }
+
 void TObjEneMe3Stelth::init_variant() {
     if (is_alternate_variant()) {
         texlist = &me3_stelth_alternate_texture_list;
@@ -552,10 +604,13 @@ void TObjEneMe3Stelth::init_variant() {
     initialize_enemy_state(62);
     variant_index = 0;
 }
+
 void TObjEneMe3Stelth::create_resta_effect() {
-    s32 f = TObjEneDD::clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_level);
+    s32 f =
+        TObjEneDD::clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_level);
     TTecResta::create(this, &this->position, f);
 }
+
 void TObjEneMe3Stelth::dispatch_action(u32 state, s32 reason) {
     switch (state) {
     case 0:
@@ -620,6 +675,7 @@ void TObjEneMe3Stelth::dispatch_action(u32 state, s32 reason) {
         render_minimap_dot();
     }
 }
+
 void TObjEneMe3Stelth::state_reset(s32 reason) {
     switch (reason) {
     case 4:
@@ -664,6 +720,7 @@ void TObjEneMe3Stelth::state_reset(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_fade_in(s32 reason) {
     Vec v;
     switch (reason) {
@@ -702,6 +759,7 @@ void TObjEneMe3Stelth::state_fade_in(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_chase(s32 mode) {
     s32 timer;
     switch (mode) {
@@ -744,7 +802,8 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
         if (update_linked_position(200.0f) != 0) {
             enemy_copy_target_destination();
             update_velocity();
-            state_values[0] = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
+            state_values[0] = __fmadds(destination_direction.x, sin_table_lookup(rotation.y),
+                                       destination_direction.z * cos_table_lookup(rotation.y));
             if (state_values[0] < cos_table_lookup(0x1000)) {
                 turn_toward_target_direction(1280);
                 update_ground_contact();
@@ -754,6 +813,7 @@ void TObjEneMe3Stelth::state_chase(s32 mode) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_ambush(s32 reason) {
     Vec pos;
     switch (reason) {
@@ -779,6 +839,7 @@ void TObjEneMe3Stelth::state_ambush(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_reveal(s32 reason) {
     s32 t;
     switch (reason) {
@@ -829,6 +890,7 @@ void TObjEneMe3Stelth::state_reveal(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_appear(s32 reason) {
     f32 node_world_y;
     f32 node_height;
@@ -902,6 +964,7 @@ void TObjEneMe3Stelth::state_appear(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_chase_target(s32 mode) {
     switch (mode) {
     case 4:
@@ -934,7 +997,8 @@ void TObjEneMe3Stelth::state_chase_target(s32 mode) {
             enemy_copy_target_destination();
             update_velocity();
             spawn_footstep_effects();
-            state_values[0] = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
+            state_values[0] = __fmadds(destination_direction.x, sin_table_lookup(rotation.y),
+                                       destination_direction.z * cos_table_lookup(rotation.y));
             if (state_values[0] < cos_table_lookup(0x1000)) {
                 turn_toward_target_direction(1280);
                 update_ground_contact();
@@ -946,6 +1010,7 @@ void TObjEneMe3Stelth::state_chase_target(s32 mode) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_f_attack(s32 reason) {
     Vec v;
     Vec points[2];
@@ -987,7 +1052,8 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
             if (validate_target() != 0) {
                 this->enemy_copy_target_destination();
                 this->update_velocity();
-                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+                ang =
+                    (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
             } else {
                 ang = this->rotation.y;
             }
@@ -1037,7 +1103,8 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
                 this->clear_invulnerable();
                 this->play_hit_effect();
             }
-            this->move_with_wall_slide_commit(this->destination_direction.x, this->destination_direction.z, this->state_values[0]);
+            this->move_with_wall_slide_commit(this->destination_direction.x, this->destination_direction.z,
+                                              this->state_values[0]);
             this->check_collisions();
             break;
         case 4:
@@ -1052,7 +1119,8 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
                 play_sound_effect(0x3A838, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
             }
             this->state_values[0] *= 0.85f;
-            this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, this->state_values[0]);
+            this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z,
+                                                 this->state_values[0]);
             this->check_collisions();
             break;
         }
@@ -1076,6 +1144,7 @@ void TObjEneMe3Stelth::state_f_attack(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_sword(s32 reason) {
     s32 target_angle;
     f32 cur_frame;
@@ -1104,7 +1173,8 @@ void TObjEneMe3Stelth::state_sword(s32 reason) {
                 if (validate_target() != 0) {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
-                    target_angle = (s32) (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+                    target_angle = (s32)(RADIANS_TO_ANGLE *
+                                         atan2_float(this->destination_direction.x, this->destination_direction.z));
                 } else {
                     target_angle = this->rotation.y;
                 }
@@ -1116,7 +1186,8 @@ void TObjEneMe3Stelth::state_sword(s32 reason) {
             spawn_footstep_effects();
             cur_frame = this->frame;
             if ((cur_frame >= 0.0f) && (cur_frame <= 5.0f)) {
-                move_to_shot_position(this->destination_direction.x, this->destination_direction.z, me3_stelth_behavior_params_by_variant[this->variant_index]->sword_lunge_speed);
+                move_to_shot_position(this->destination_direction.x, this->destination_direction.z,
+                                      me3_stelth_behavior_params_by_variant[this->variant_index]->sword_lunge_speed);
             } else {
                 this->update_ground_contact();
             }
@@ -1137,6 +1208,7 @@ void TObjEneMe3Stelth::state_sword(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_backstep(s32 reason) {
     switch (reason) {
     case 4:
@@ -1149,7 +1221,8 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
         if (this->acquire_target(200.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
-            this->backstep_angle = (s32) (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+            this->backstep_angle =
+                (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
             if (this->test_body_collision(this->backstep_angle + ANGLE_DEGREES(180), 80.0f) == 0) {
                 this->destination_direction.x *= -1.0f;
                 this->destination_direction.z *= -1.0f;
@@ -1167,7 +1240,8 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
             }
             if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
-                    if (this->random_ratio() > me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_chance) {
+                    if (this->random_ratio() >
+                        me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_chance) {
                         this->transition_enemy_state(16);
                         return;
                     }
@@ -1203,7 +1277,8 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
                 this->clear_invulnerable();
                 this->play_hit_effect();
             }
-            this->move_clamped_on_ground(this->destination_direction.x, this->destination_direction.z, this->move_speed);
+            this->move_clamped_on_ground(this->destination_direction.x, this->destination_direction.z,
+                                         this->move_speed);
             return;
         case 2:
             if (this->test_motion_held()) {
@@ -1220,6 +1295,7 @@ void TObjEneMe3Stelth::state_backstep(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
     switch (reason) {
     case 4:
@@ -1257,9 +1333,13 @@ void TObjEneMe3Stelth::state_cast_technique(s32 reason) {
         case 2:
             state_timer++;
             if (state_timer == 5) {
-                TTecSifta::create(this, &position, TObjEneDD::clamp_frame_index(me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level));
+                TTecSifta::create(this, &position,
+                                  TObjEneDD::clamp_frame_index(
+                                      me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level));
             } else if (state_timer == 10) {
-                TTecDeband::create(this, &position, (s32)(TObjEneDD::clamp_frame_index(me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level)));
+                TTecDeband::create(this, &position,
+                                   (s32)(TObjEneDD::clamp_frame_index(
+                                       me3_stelth_behavior_params_by_variant[variant_index]->support_tech_level)));
                 state_step = 1;
                 state_timer = 0;
             }
@@ -1297,12 +1377,9 @@ void TObjEneMe3Stelth::state_wait(s32 mode) {
         this->check_collisions();
         break;
     }
-
 }
 
-
 void TObjEneMe3Stelth::state_vanish(s32 reason) {
-
     switch (reason) {
     case 4:
         this->requested_action = 8;
@@ -1339,6 +1416,7 @@ void TObjEneMe3Stelth::state_vanish(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_knockback(s32 reason) {
     Vec v;
     f32 c;
@@ -1373,6 +1451,7 @@ void TObjEneMe3Stelth::state_knockback(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_death(s32 reason) {
     Vec ofs;
     Vec v;
@@ -1413,8 +1492,8 @@ void TObjEneMe3Stelth::state_death(s32 reason) {
             if (state_timer >= 20) {
                 state_step = 2;
                 behavior_flags |= 2;
-                create_breakup_mdl(me3_stelth_breakup_model, &me3_stelth_breakup_params,
-                                   texlist, &position, rotation.y);
+                create_breakup_mdl(me3_stelth_breakup_model, &me3_stelth_breakup_params, texlist, &position,
+                                   rotation.y);
                 VecCopy(&v, (const Vec *)&position);
                 v.x = __fmadds(20.0f, sin_table_lookup(rotation.y), v.x);
                 v.z = __fmadds(20.0f, cos_table_lookup(rotation.y), v.z);
@@ -1433,6 +1512,7 @@ void TObjEneMe3Stelth::state_death(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_warp(s32 reason) {
     Vec v;
     Vec p;
@@ -1456,7 +1536,8 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
             this->set_indexed_flags(0, 0x8000000);
             if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
-                    if (this->random_ratio() > me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_chance) {
+                    if (this->random_ratio() >
+                        me3_stelth_behavior_params_by_variant[this->variant_index]->support_tech_chance) {
                         this->transition_enemy_state(16);
                     } else {
                         this->transition_enemy_state(11);
@@ -1526,10 +1607,12 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::add_instance(NJS_OBJECT *node) {
     load_projection_tex_matrix(stelth_projection_texture_handle);
     me3_stelth_render_node_index = me3_stelth_render_node_index + 1;
 }
+
 void TObjEneMe3Stelth::render() {
     s32 mode;
     s32 draw;
@@ -1671,12 +1754,14 @@ void TObjEneMe3Stelth::render() {
     }
     end_effect_render();
 }
+
 void TObjEneMe3Stelth::setup_move() {
     if (get_target_info() != 0) {
         setup_move_bounds();
         init_variant();
     }
 }
+
 void TObjEneMe3Stelth::draw_with_debug_info() {
     GinjaTextureState *save[3];
     s32 flag;
@@ -1766,6 +1851,7 @@ void TObjEneMe3Stelth::draw_with_debug_info() {
         end_effect_render();
     }
 }
+
 void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
     switch (mode) {
     case 4:
@@ -1820,6 +1906,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
     switch (reason) {
     case 4:
@@ -1876,6 +1963,7 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
         break;
     }
 }
+
 void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
     Vec d;
     Vec out;
@@ -1952,10 +2040,15 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
                 }
                 if (r < this->attack_params->attack_angle / 2 && this->current_target != NULL) {
                     if (game_difficulty_selection == 3) {
-        TTecRaFoie::create(this, &out, &this->destination,
-                           TObjEneDD::clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->attack_tech_level));
+                        TTecRaFoie::create(
+                            this, &out, &this->destination,
+                            TObjEneDD::clamp_frame_index(
+                                me3_stelth_behavior_params_by_variant[this->variant_index]->attack_tech_level));
                     } else {
-                        TTecGiFoie::create(this, &out, TObjEneDD::clamp_frame_index(me3_stelth_behavior_params_by_variant[this->variant_index]->attack_tech_level));
+                        TTecGiFoie::create(
+                            this, &out,
+                            TObjEneDD::clamp_frame_index(
+                                me3_stelth_behavior_params_by_variant[this->variant_index]->attack_tech_level));
                     }
                 } else {
                     this->state_step = 3;
@@ -1974,6 +2067,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
     }
     update_collisions();
 }
+
 s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
     CollisionBody *body;
     s32 result;
@@ -2004,7 +2098,9 @@ s32 TObjEneMe3Stelth::check_move_collision(Vec *pos) {
     body->flags = saved;
     return result;
 }
-f32 TObjEneMe3Stelth::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32, s32) {
+
+f32 TObjEneMe3Stelth::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32,
+                                            s32) {
     if (stealthed == 1 && source->get_entity_id() < FIRST_ENEMY_ID && random_ratio() <= stealth_off_chance) {
         transition_enemy_state(18);
     } else if (mode == 2) {
@@ -2012,9 +2108,11 @@ f32 TObjEneMe3Stelth::receive_direct_attack(TObjBase *source, DirectAttackPayloa
     }
     return TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
 }
+
 void *TObjEneMe3StelthReal::create(EnemyPlacement *set_data) {
     return new TObjEneMe3StelthReal(tl_04, set_data);
 }
+
 TObjEneMe3StelthReal::TObjEneMe3StelthReal(TObject *parent, EnemyPlacement *set_data) : TObjEneMe3Stelth(parent) {
     m_name = me3_stelth_real_class_name;
     invoke_initialization_hook(set_data);
@@ -2023,9 +2121,17 @@ TObjEneMe3StelthReal::TObjEneMe3StelthReal(TObject *parent, EnemyPlacement *set_
     mode = 0;
     dispatch_action(mode, 4);
 }
+
 TObjEneMe3StelthReal::~TObjEneMe3StelthReal() {}
-void TObjEneMe3StelthReal::run_death_reaction() { TObjEneMe3Stelth::run_death_reaction(); }
-void TObjEneMe3StelthReal::run_hit_reaction() { TObjEneMe3Stelth::run_hit_reaction(); }
+
+void TObjEneMe3StelthReal::run_death_reaction() {
+    TObjEneMe3Stelth::run_death_reaction();
+}
+
+void TObjEneMe3StelthReal::run_hit_reaction() {
+    TObjEneMe3Stelth::run_hit_reaction();
+}
+
 void TObjEneMe3StelthReal::select_next_attack_state() {
     attack_count = attack_count + 1;
     if (attack_count >= 2 || random_ratio() < 0.5f) {
@@ -2034,7 +2140,8 @@ void TObjEneMe3StelthReal::select_next_attack_state() {
     }
     transition_enemy_state(6);
 }
-void TObjEneMe3StelthReal::on_target_lost() {  }
+
+void TObjEneMe3StelthReal::on_target_lost() {}
 
 void TObjEneMe3Stelth::spawn_footstep_effects() {
     if (this->is_passing_frame(12.0f) || this->is_passing_frame(28.0f)) {
@@ -2069,7 +2176,8 @@ s32 TObjEneMe3Stelth::try_spawn_ground_effect(const Vec *origin) {
     if (hit != NULL && (hit->hit_mask & 4)) {
         effect = spawn_particle_effect(&hit->contact[2].point, 73);
         if (effect != NULL) {
-            attach_particle_model(effect, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
+            attach_particle_model(effect, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1,
+                                  1.0f);
         }
         spawn_particle_effect(&hit->contact[2].point, 164);
         play_ground_contact_sound(&position);

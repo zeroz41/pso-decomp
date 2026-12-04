@@ -20,7 +20,8 @@
 __declspec(section ".rodata") extern char ending_c_texture_ed_128al[] = "ed_128al";
 __declspec(section ".rodata") extern char ending_c_texture_ed_512kabe_c[] = "ed_512kabe_C";
 __declspec(section ".rodata") extern const char ending_c_class_name_text[] = "TEndingC";
-NJS_TEXNAME ending_c_wall_texnames[2] = { {ending_c_texture_ed_128al, 0, 0}, {ending_c_texture_ed_512kabe_c, 0, 0} };
+NJS_TEXNAME ending_c_wall_texnames[2] = { { ending_c_texture_ed_128al, 0, 0 },
+                                          { ending_c_texture_ed_512kabe_c, 0, 0 } };
 __declspec(section ".data") NJS_TEXLIST ending_c_wall_texlist = { ending_c_wall_texnames, 2 };
 const char *ending_c_class_name = ending_c_class_name_text;
 
@@ -49,13 +50,22 @@ void TObjEneBalClaw::clear_flag_in_state7() {
     }
 }
 
-u32 get_ending_frame_counter(void) { return ending_frame_counter; }
+u32 get_ending_frame_counter(void) {
+    return ending_frame_counter;
+}
 
-void start_ending_pic_sequence(void) { TEndingPic::animation_state = 1; }
+void start_ending_pic_sequence(void) {
+    TEndingPic::animation_state = 1;
+}
 
-void start_ending_ab_fade(void) { TEndingAB::fade_sequence_state = 1; }
+void start_ending_ab_fade(void) {
+    TEndingAB::fade_sequence_state = 1;
+}
 
-void register_texture_ed_512kabe_c(void) { ending_c_wall_texture_list = &ending_c_wall_texlist; bind_gvm_texture_list(ending_c_texture_ed_512kabe_c, &ending_c_wall_texlist); }
+void register_texture_ed_512kabe_c(void) {
+    ending_c_wall_texture_list = &ending_c_wall_texlist;
+    bind_gvm_texture_list(ending_c_texture_ed_512kabe_c, &ending_c_wall_texlist);
+}
 
 void TEndingC::release_lobby() {
     if (ending_c_wall_texture_list != NULL) {
@@ -198,10 +208,10 @@ void TEndingC::run_task() {
 void TEndingC::render() {
     set_texture_list(reinterpret_cast<NJS_TEXLIST *>(&ending_c_wall_texlist));
     begin_screen_draw(1);
-    set_draw_texture_and_color(1, ((s32) (255.0f * primary_opacity) << 24) | 0xFF0000 | 0xFFFF);
+    set_draw_texture_and_color(1, ((s32)(255.0f * primary_opacity) << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(render_geometry[0], 0.98f);
     draw_textured_quad_at_depth(render_geometry[1], 0.98f);
-    set_draw_texture_and_color(0, ((s32) (255.0f * secondary_opacity) << 24) | 0xFF0000 | 0xFFFF);
+    set_draw_texture_and_color(0, ((s32)(255.0f * secondary_opacity) << 24) | 0xFF0000 | 0xFFFF);
     draw_textured_quad_at_depth(render_geometry[2], 0.99f);
     end_screen_draw();
 }

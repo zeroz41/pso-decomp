@@ -159,7 +159,7 @@ public:
     f32 unk_4;
     gc_tag unk_8;
     CursorTarget target;
-    CursorTarget cursor_target;  // update_cursor_pos copies target here
+    CursorTarget cursor_target; // update_cursor_pos copies target here
 
     LockOnSelection();
     ~LockOnSelection();

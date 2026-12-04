@@ -42,7 +42,8 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/boss/derolle/RandomAngle.h"
 
-const CollisionBody city_season_collision_template = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
+const CollisionBody city_season_collision_template = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x10003,
+                                                       { 0.0f, 0.0f, 0.0f }, 0.0f };
 const char *TObjCity_Season_EasterEgg::class_name = "TObjCity_Season_EasterEgg";
 const char *TObjCity_Season_ValentineHeart::class_name = "TObjCity_Season_ValentineHeart";
 const char *TObjCity_Season_XmasTree::class_name = "TObjCity_Season_XmasTree";
@@ -54,9 +55,10 @@ const char *TObjCity_Season_Board::class_name = "TObjCity_Season_Board";
 const char *TObjCity_Season_FireWorkCtrl::class_name = "TObjCity_Season_FireWorkCtrl";
 const char *TObjCity_Season_FireWork::class_name = "TObjCity_Season_FireWork";
 // The firework area's debug box colour.
-const NJS_ARGB firework_area_box_color = {0.8f, 0.2f, 1.0f, 0.9f};
+const NJS_ARGB firework_area_box_color = { 0.8f, 0.2f, 1.0f, 0.9f };
 
-TObjCitySeasonBase::TObjCitySeasonBase(TObject *parent, ObjectSetData *set_data, s32 kind, f32 radius) : TObjCollidable(parent) {
+TObjCitySeasonBase::TObjCitySeasonBase(TObject *parent, ObjectSetData *set_data, s32 kind, f32 radius)
+    : TObjCollidable(parent) {
     apply_object_set_data(set_data);
     model_index = kind;
     if (get_anim_frame() != NULL) {
@@ -77,8 +79,9 @@ TObjCitySeasonBase::~TObjCitySeasonBase() {
     }
 }
 
-BmlResource *TObjCitySeasonBase::get_anim_frame() { return city_season_resources[model_index]; }
-
+BmlResource *TObjCitySeasonBase::get_anim_frame() {
+    return city_season_resources[model_index];
+}
 
 s32 TObjCitySeasonBase::advance_anim_time(s32 motion, f32 step) {
     BmlResource *resource;
@@ -124,10 +127,10 @@ TObjCity_Season_EasterEgg::~TObjCity_Season_EasterEgg() {
     }
 }
 
-
 void *TObjCity_Season_EasterEgg::create(ObjectSetData *set) {
     return new TObjCity_Season_EasterEgg(tl_05, set);
 }
+
 void TObjCity_Season_EasterEgg::run_task() {
     if (get_anim_frame() != NULL) {
         uv_scroll += 2;
@@ -136,6 +139,7 @@ void TObjCity_Season_EasterEgg::run_task() {
         }
     }
 }
+
 void TObjCity_Season_EasterEgg::render() {
     BmlResource *resource = get_anim_frame();
     if (resource != NULL && update_object_view_visibility(800.0f, 50.0f) != 0) {
@@ -169,11 +173,14 @@ TObjCity_Season_ValentineHeart::~TObjCity_Season_ValentineHeart() {
     }
 }
 
-
 void *TObjCity_Season_ValentineHeart::create(ObjectSetData *set) {
     return new TObjCity_Season_ValentineHeart(tl_05, set);
 }
-void TObjCity_Season_ValentineHeart::run_task() { advance_anim_time(1, 0.2f); }
+
+void TObjCity_Season_ValentineHeart::run_task() {
+    advance_anim_time(1, 0.2f);
+}
+
 void TObjCity_Season_ValentineHeart::render() {
     BmlResource *resource = get_anim_frame();
     if (resource != NULL && update_object_view_visibility(800.0f, 50.0f) != 0) {
@@ -206,11 +213,13 @@ TObjCity_Season_XmasTree::~TObjCity_Season_XmasTree() {
     }
 }
 
-
 void *TObjCity_Season_XmasTree::create(ObjectSetData *set) {
     return new TObjCity_Season_XmasTree(tl_05, set);
 }
-void TObjCity_Season_XmasTree::run_task() { advance_anim_time(1, 0.2f); }
+
+void TObjCity_Season_XmasTree::run_task() {
+    advance_anim_time(1, 0.2f);
+}
 
 void TObjCity_Season_XmasTree::render() {
     BmlResource *resource = get_anim_frame();
@@ -234,10 +243,10 @@ TObjCity_Season_XmasWreath::TObjCity_Season_XmasWreath(TObject *parent, ObjectSe
 
 TObjCity_Season_XmasWreath::~TObjCity_Season_XmasWreath() {}
 
-
 void *TObjCity_Season_XmasWreath::create(ObjectSetData *set) {
     return new TObjCity_Season_XmasWreath(tl_05, set);
 }
+
 void TObjCity_Season_XmasWreath::render() {
     BmlResource *resource;
     resource = city_season_resources[2];
@@ -251,17 +260,18 @@ void TObjCity_Season_XmasWreath::render() {
     }
 }
 
-TObjCity_Season_HalloweenPumpkin::TObjCity_Season_HalloweenPumpkin(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+TObjCity_Season_HalloweenPumpkin::TObjCity_Season_HalloweenPumpkin(TObject *parent, ObjectSetData *set_data)
+    : TObjBase(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
 }
 
 TObjCity_Season_HalloweenPumpkin::~TObjCity_Season_HalloweenPumpkin() {}
 
-
 void *TObjCity_Season_HalloweenPumpkin::create(ObjectSetData *set) {
     return new TObjCity_Season_HalloweenPumpkin(tl_05, set);
 }
+
 void TObjCity_Season_HalloweenPumpkin::run_task() {
     if (city_season_resources[3] != NULL) {
         this->rotation.y = (this->rotation.y + 0x40);
@@ -302,10 +312,10 @@ TObjCity_Season_21_21::~TObjCity_Season_21_21() {
     }
 }
 
-
 void *TObjCity_Season_21_21::create(ObjectSetData *set) {
     return new TObjCity_Season_21_21(tl_05, set);
 }
+
 void TObjCity_Season_21_21::run_task() {
     if (advance_anim_time(0, 0.3f) != 0) {
         uv_scroll += 2;
@@ -314,6 +324,7 @@ void TObjCity_Season_21_21::run_task() {
         }
     }
 }
+
 void TObjCity_Season_21_21::render() {
     BmlResource *resource = get_anim_frame();
     if (resource != NULL) {
@@ -337,10 +348,10 @@ TObjCity_Season_SonicAdv2::TObjCity_Season_SonicAdv2(TObject *parent, ObjectSetD
 
 TObjCity_Season_SonicAdv2::~TObjCity_Season_SonicAdv2() {}
 
-
 void *TObjCity_Season_SonicAdv2::create(ObjectSetData *set) {
     return new TObjCity_Season_SonicAdv2(tl_05, set);
 }
+
 s32 TObjCity_Season_SonicAdv2::get_model_variant() {
     if (this->set_params[0] < 0) {
         return 0;
@@ -350,7 +361,11 @@ s32 TObjCity_Season_SonicAdv2::get_model_variant() {
     }
     return 3;
 }
-void TObjCity_Season_SonicAdv2::run_task() { advance_anim_time(get_model_variant(), 0.3f); }
+
+void TObjCity_Season_SonicAdv2::run_task() {
+    advance_anim_time(get_model_variant(), 0.3f);
+}
+
 void TObjCity_Season_SonicAdv2::render() {
     BmlResource *resource;
     s32 model;
@@ -393,16 +408,17 @@ TObjCity_Season_Board::TObjCity_Season_Board(TObject *parent, ObjectSetData *set
 
 TObjCity_Season_Board::~TObjCity_Season_Board() {}
 
-
 void *TObjCity_Season_Board::create(ObjectSetData *set) {
     return new TObjCity_Season_Board(tl_05, set);
 }
+
 void TObjCity_Season_Board::run_task() {
     uv_scroll += 2;
     if (uv_scroll >= 256) {
         uv_scroll -= 256;
     }
 }
+
 void TObjCity_Season_Board::render() {
     if ((city_season_board_resource != NULL) && (update_object_view_visibility(800.0f, 200.0f) != 0)) {
         set_texture_list(city_season_board_texlist);
@@ -416,7 +432,8 @@ void TObjCity_Season_Board::render() {
     }
 }
 
-TObjCity_Season_FireWorkCtrl::TObjCity_Season_FireWorkCtrl(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+TObjCity_Season_FireWorkCtrl::TObjCity_Season_FireWorkCtrl(TObject *parent, ObjectSetData *set_data)
+    : TObjBase(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
     spawn_delay = 0;
@@ -424,10 +441,10 @@ TObjCity_Season_FireWorkCtrl::TObjCity_Season_FireWorkCtrl(TObject *parent, Obje
 
 TObjCity_Season_FireWorkCtrl::~TObjCity_Season_FireWorkCtrl() {}
 
-
 void *TObjCity_Season_FireWorkCtrl::create(ObjectSetData *set) {
     return new TObjCity_Season_FireWorkCtrl(tl_05, set);
 }
+
 void TObjCity_Season_FireWorkCtrl::run_task() {
     Vec to_camera;
     Vec pos;
@@ -465,6 +482,7 @@ void TObjCity_Season_FireWorkCtrl::draw_area_box() {
         debug_draw_box(&position, &rotation.x, &size, &color);
     }
 }
+
 void TObjCity_Season_FireWorkCtrl::draw_debug_labels(s32) {
     draw_area_box();
     set_debug_text_color(0xFF00FF);
@@ -475,7 +493,8 @@ void TObjCity_Season_FireWorkCtrl::draw_debug_labels(s32) {
     set_debug_text_color(0xF0F0F0FF);
 }
 
-TObjCity_Season_FireWork::TObjCity_Season_FireWork(TObject *parent, const Vec *position, f32 riseHeight) : TObject(parent) {
+TObjCity_Season_FireWork::TObjCity_Season_FireWork(TObject *parent, const Vec *position, f32 riseHeight)
+    : TObject(parent) {
     m_name = class_name;
     VecCopy(&pos, position);
     state = 0;
@@ -487,7 +506,10 @@ TObjCity_Season_FireWork::TObjCity_Season_FireWork(TObject *parent, const Vec *p
 }
 
 TObjCity_Season_FireWork::~TObjCity_Season_FireWork() {
-    if (handle != NULL) { handle->queue_destruction(); handle = NULL; }
+    if (handle != NULL) {
+        handle->queue_destruction();
+        handle = NULL;
+    }
 }
 
 void TObjCity_Season_FireWork::run_task() {

@@ -36,6 +36,7 @@ struct NetworkConfig {
     u16 proxy_port;
     s32 valid; /* 1 once load_network_configs read the settings */
 };
+
 LAYOUT_ASSERT(NetworkConfig_size, sizeof(NetworkConfig) == 0x124);
 
 // --- C functions defined in NetworkConnect.cpp ---

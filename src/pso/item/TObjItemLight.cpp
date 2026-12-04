@@ -18,7 +18,7 @@ TObjItemLight::TObjItemLight(TObject *parent, ObjectSetData *set_data) : TObjBas
     m_name = TObjItemLight::class_name;
     apply_object_set_data(set_data);
     m_particle = 0;
-    m_radius = (f32) scale.x;
+    m_radius = (f32)scale.x;
     if (m_radius < 0.0f) {
         m_radius = 30.0f;
     }
@@ -26,7 +26,10 @@ TObjItemLight::TObjItemLight(TObject *parent, ObjectSetData *set_data) : TObjBas
 }
 
 TObjItemLight::~TObjItemLight() {
-    if (m_particle != 0) { TParticleCtrl::release(m_particle); m_particle = 0; }
+    if (m_particle != 0) {
+        TParticleCtrl::release(m_particle);
+        m_particle = 0;
+    }
 }
 
 void TObjItemLight::run_task() {
@@ -41,9 +44,8 @@ void TObjItemLight::run_task() {
     }
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
-        if (p != 0 && p->get_floor() == get_current_floor()
-            && p->is_locally_controlled()
-            && xz_distance_squared(&p->position, &position) < m_radius * m_radius) {
+        if (p != 0 && p->get_floor() == get_current_floor() && p->is_locally_controlled() &&
+            xz_distance_squared(&p->position, &position) < m_radius * m_radius) {
             set_event_source_flag(8);
             queue_destruction();
             return;

@@ -28,7 +28,6 @@
 #include <dolphin/os/OSInterrupt.h>
 #include "pso/enemy/BattleParamTables.h"
 
-
 GuildCardRecord selected_guild_card_record;
 // inferred: the com-card list; init_player_entry fills it, com_card_entry_count records are live
 GuildCardRecord com_card_entries[8];
@@ -36,7 +35,9 @@ GuildCardRecord com_card_entries[8];
 s32 guild_card_next_serial;
 int com_card_entry_count;
 
-void handle_user_search_answer(TUserAns &response) { add_found_user_com_card(response); }
+void handle_user_search_answer(TUserAns &response) {
+    add_found_user_com_card(response);
+}
 
 void TLobby::send_find_user_self_tag(s32 gc_num) {
     if (protocol_instance != NULL) {
@@ -45,28 +46,28 @@ void TLobby::send_find_user_self_tag(s32 gc_num) {
 }
 
 void load_selected_guild_card_record(ChoiceSearchResult *src) {
-  char *list;
-  char *cursor;
-  selected_guild_card_record.id = src->guildcard_number;
-  selected_guild_card_record.serial = 0;
-  memset(selected_guild_card_record.name, 0, sizeof(selected_guild_card_record.name));
-  strncpy(selected_guild_card_record.name, src->name, sizeof(selected_guild_card_record.name) - 1);
-  selected_guild_card_record.name[sizeof(selected_guild_card_record.name) - 1] = 0;
-  list = src->location;
-  list = build_text_from_comma_list(list);
-  cursor = list;
-  cursor = parse_csv_token(cursor, selected_guild_card_record.ship_name);
-  cursor = parse_csv_token(cursor, selected_guild_card_record.block_name);
-  cursor = parse_csv_token(cursor, selected_guild_card_record.block_name);
-  parse_csv_token(cursor, selected_guild_card_record.team_name);
-  copy_recv_port(&selected_guild_card_record.recv_port, &src->reconnect);
-  selected_guild_card_record.ext = src->extension;
+    char *list;
+    char *cursor;
+    selected_guild_card_record.id = src->guildcard_number;
+    selected_guild_card_record.serial = 0;
+    memset(selected_guild_card_record.name, 0, sizeof(selected_guild_card_record.name));
+    strncpy(selected_guild_card_record.name, src->name, sizeof(selected_guild_card_record.name) - 1);
+    selected_guild_card_record.name[sizeof(selected_guild_card_record.name) - 1] = 0;
+    list = src->location;
+    list = build_text_from_comma_list(list);
+    cursor = list;
+    cursor = parse_csv_token(cursor, selected_guild_card_record.ship_name);
+    cursor = parse_csv_token(cursor, selected_guild_card_record.block_name);
+    cursor = parse_csv_token(cursor, selected_guild_card_record.block_name);
+    parse_csv_token(cursor, selected_guild_card_record.team_name);
+    copy_recv_port(&selected_guild_card_record.recv_port, &src->reconnect);
+    selected_guild_card_record.ext = src->extension;
 }
 
 void copy_recv_port(void *dst, void *src) {
-    *(s32 *)((s8 *)dst + 0) = (s32) *(s32 *)((s8 *)src + 0);
-    *(s32 *)((s8 *)dst + 4) = (s32) *(s32 *)((s8 *)src + 4);
-    *(s16 *)((s8 *)dst + 8) = (s16) *(s16 *)((s8 *)src + 8);
+    *(s32 *)((s8 *)dst + 0) = (s32) * (s32 *)((s8 *)src + 0);
+    *(s32 *)((s8 *)dst + 4) = (s32) * (s32 *)((s8 *)src + 4);
+    *(s16 *)((s8 *)dst + 8) = (s16) * (s16 *)((s8 *)src + 8);
 }
 
 void find_and_load_com_card(u32 serial) {
@@ -74,7 +75,8 @@ void find_and_load_com_card(u32 serial) {
     s32 i;
     n = TLobby::get_com_card_data();
     for (i = 0; i < n; i++) {
-        if (serial == TLobby::get_com_card_entry(i)->get_serial()) break;
+        if (serial == TLobby::get_com_card_entry(i)->get_serial())
+            break;
     }
     if (i < n) {
         selected_guild_card_record.copy_com_card_entry(TLobby::get_com_card_entry(i));
@@ -84,21 +86,27 @@ void find_and_load_com_card(u32 serial) {
 #pragma push
 #pragma inline_depth(1)
 #pragma dont_inline off
+
 GuildCardRecord *GuildCardRecord::copy_com_card_entry(GuildCardRecord *src) {
     *this = *src;
     return this;
 }
 
-GuildCardRecord *TLobby::get_com_card_entry(int a0) { return &com_card_entries[a0]; }
+GuildCardRecord *TLobby::get_com_card_entry(int a0) {
+    return &com_card_entries[a0];
+}
 
 #pragma pop
+
 char *parse_csv_token(char *src, char *dst) {
     s32 i;
     for (i = 16; i != 0; i--) {
         char c = *src;
-        if (c == 0) break;
+        if (c == 0)
+            break;
         src++;
-        if (c == ',') break;
+        if (c == ',')
+            break;
         *dst = c;
         dst++;
     }
@@ -112,8 +120,10 @@ char *parse_csv_token(char *src, char *dst) {
 char *skip_to_comma_field(char *s, s32 a, s32 b) {
     s32 i;
     for (i = a + 1; i < b;) {
-        if (*s == '\0') return s;
-        if (*s++ == ',') i++;
+        if (*s == '\0')
+            return s;
+        if (*s++ == ',')
+            i++;
     }
     return s;
 }
@@ -154,7 +164,6 @@ void jump_to_guild_card_owner(GuildCardRecord *entry) {
         TLobby::protocol_instance->seq_jump(entry->recv_port, entry->ext);
     }
 }
-
 
 void init_player_entry(GuildCardRecord *entry, TUserAns *response) {
     s32 serial_no;
@@ -216,10 +225,17 @@ s32 remove_com_card_by_id(u32 id) {
     return 7;
 }
 
-void TLobby::reset_com_card_list() { com_card_entry_count = 0; TLobby::clear_flag_bit2(); }
+void TLobby::reset_com_card_list() {
+    com_card_entry_count = 0;
+    TLobby::clear_flag_bit2();
+}
 
-void TLobby::reset_state() { TLobby::reset_com_card_list(); }
+void TLobby::reset_state() {
+    TLobby::reset_com_card_list();
+}
 
 #include "pso/network/GuildCardRecordHelpers.h"
 
-void reset_com_card_list_callback(void) { TLobby::reset_com_card_list(); }
+void reset_com_card_list_callback(void) {
+    TLobby::reset_com_card_list();
+}

@@ -48,11 +48,21 @@ TItemWeaponNeisClaw::TItemWeaponNeisClaw(TObject *parent, u8 *item) : TItemWeapo
 
 TItemWeaponNeisClaw::~TItemWeaponNeisClaw() {}
 
-void TItemWeaponNeisClaw::update_attack() { add_angle_clamped(&spin_angle, ANGLE_DEGREES(90), 0); add_angle_clamped(&second_spin_angle, ANGLE_DEGREES(20), 0); }
+void TItemWeaponNeisClaw::update_attack() {
+    add_angle_clamped(&spin_angle, ANGLE_DEGREES(90), 0);
+    add_angle_clamped(&second_spin_angle, ANGLE_DEGREES(20), 0);
+}
 
-void TItemWeaponNeisClaw::update_idle() { add_angle_clamped(&spin_angle, -ANGLE_DEGREES(45), -ANGLE_DEGREES(170)); add_angle_clamped(&second_spin_angle, -ANGLE_DEGREES(10), -ANGLE_DEGREES(40)); }
+void TItemWeaponNeisClaw::update_idle() {
+    add_angle_clamped(&spin_angle, -ANGLE_DEGREES(45), -ANGLE_DEGREES(170));
+    add_angle_clamped(&second_spin_angle, -ANGLE_DEGREES(10), -ANGLE_DEGREES(40));
+}
 
-void TItemWeaponNeisClaw::draw_held_model() { draw_weapon_at_joint(49); update_trail_slot(0); update_trail_slot(1); }
+void TItemWeaponNeisClaw::draw_held_model() {
+    draw_weapon_at_joint(49);
+    update_trail_slot(0);
+    update_trail_slot(1);
+}
 
 void TItemWeaponNeisClaw::transform_model_node() {
     s32 player_list;
@@ -84,9 +94,17 @@ TItemWeaponGiGueBazooka::TItemWeaponGiGueBazooka(TObject *parent, u8 *item) : TI
 
 TItemWeaponGiGueBazooka::~TItemWeaponGiGueBazooka() {}
 
-void TItemWeaponGiGueBazooka::update_attack() { add_angle_clamped(&spin_angle, -ANGLE_DEGREES(20), 0); add_angle_clamped(&second_spin_angle, ANGLE_DEGREES(15), 0); add_angle_clamped(&third_spin_angle, -ANGLE_DEGREES(10), 0); }
+void TItemWeaponGiGueBazooka::update_attack() {
+    add_angle_clamped(&spin_angle, -ANGLE_DEGREES(20), 0);
+    add_angle_clamped(&second_spin_angle, ANGLE_DEGREES(15), 0);
+    add_angle_clamped(&third_spin_angle, -ANGLE_DEGREES(10), 0);
+}
 
-void TItemWeaponGiGueBazooka::update_idle() { add_angle_clamped(&spin_angle, ANGLE_DEGREES(10), ANGLE_DEGREES(40)); add_angle_clamped(&second_spin_angle, -ANGLE_DEGREES(10), -ANGLE_DEGREES(30)); add_angle_clamped(&third_spin_angle, ANGLE_DEGREES(10), ANGLE_DEGREES(50)); }
+void TItemWeaponGiGueBazooka::update_idle() {
+    add_angle_clamped(&spin_angle, ANGLE_DEGREES(10), ANGLE_DEGREES(40));
+    add_angle_clamped(&second_spin_angle, -ANGLE_DEGREES(10), -ANGLE_DEGREES(30));
+    add_angle_clamped(&third_spin_angle, ANGLE_DEGREES(10), ANGLE_DEGREES(50));
+}
 
 void TItemWeaponGiGueBazooka::transform_model_node() {
     s32 player_list;

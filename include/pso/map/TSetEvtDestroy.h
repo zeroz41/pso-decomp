@@ -7,7 +7,7 @@
 #include "pso/map/Episode.h"
 
 struct SetDestroyEventRecord {
-    s32 id;          // matched by activate_first_floor_event and set_floor_event_flags (name inferred)
+    s32 id; // matched by activate_first_floor_event and set_floor_event_flags (name inferred)
     s16 flags;
     s16 create_type; // index into floor_event_create_table: 0 none, 1 TSetEvtDestroy (name inferred)
     s16 spawn_arg0;
@@ -35,19 +35,19 @@ class TEnemyTaskList;
 
 class TSetEvtDestroy : public TObject {
 public:
- SetDestroyEventRecord* m_event_record;
- WaveEventContext m_event_context;
- s32 m_countdown;
- s32 m_phase;
- TEnemyTaskList* m_enemy_tasks;
+    SetDestroyEventRecord *m_event_record;
+    WaveEventContext m_event_context;
+    s32 m_countdown;
+    s32 m_phase;
+    TEnemyTaskList *m_enemy_tasks;
 
 public:
-    TSetEvtDestroy(TObject* parent, SetDestroyEventRecord* event);
+    TSetEvtDestroy(TObject *parent, SetDestroyEventRecord *event);
     virtual ~TSetEvtDestroy();
     virtual void run_task();
 };
 
-void queue_destroy_event_descendants(TObject* root);
+void queue_destroy_event_descendants(TObject *root);
 
 #include <stddef.h>
 LAYOUT_ASSERT(TSetEvtDestroySize, sizeof(TSetEvtDestroy) == 0x34);

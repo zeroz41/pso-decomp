@@ -17,8 +17,9 @@ public:
     static void free_global();
     static void init_global();
     f32 power;
-    s32 linger_frames;  // frames the needle stays stuck after a wall hit (150)
+    s32 linger_frames; // frames the needle stays stuck after a wall hit (150)
 };
+
 LAYOUT_ASSERT(TObjEneMe1Gee_NEEDLE_size, sizeof(TObjEneMe1Gee_NEEDLE) == 0xC4);
 
 #endif

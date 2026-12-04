@@ -8,9 +8,14 @@
 #include "pso/ui/window/TWindowKeyBoardSoft.h"
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSubTradeMain.h"
-int TKeyBoardControl::is_confirmed() { return m_base->is_confirmed(); }
 
-int TKeyBoardControl::is_cancelled() { return m_base->is_cancelled(); }
+int TKeyBoardControl::is_confirmed() {
+    return m_base->is_confirmed();
+}
+
+int TKeyBoardControl::is_cancelled() {
+    return m_base->is_cancelled();
+}
 
 char *TKeyBoardControl::realloc_buffer() {
     char *out;
@@ -49,7 +54,6 @@ void TKeyBoardControl::set_soft_position(u8 *pos) {
 }
 
 void TKeyBoardControl::set_position(NJS_POINT2 *point) {
-
     m_base->target_position[0] = point->x - 4.0f;
     m_base->target_position[1] = point->y - 10.0f;
     m_base->tween_ticks = 3;

@@ -7,9 +7,14 @@
 #include <ginja/MatrixOps.h>
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
-void TItemWeapon::set_technique_roll_range(s32 range) { technique_roll_range = range; }
 
-s32 TItemWeapon::get_tp() { return (this->previous_technique_roll); }
+void TItemWeapon::set_technique_roll_range(s32 range) {
+    technique_roll_range = range;
+}
+
+s32 TItemWeapon::get_tp() {
+    return (this->previous_technique_roll);
+}
 
 TItem *TItemWeaponHildebearsCane::create(u8 *item) {
     if (item != NULL) {

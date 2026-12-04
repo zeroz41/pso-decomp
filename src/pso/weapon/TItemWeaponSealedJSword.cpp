@@ -20,7 +20,9 @@ TItemTimerEventSlowCurse::TItemTimerEventSlowCurse(TItemHeapObject *parent, u16 
     chance = rate;
 }
 
-s16 TObjPlayer::get_kill_count() { return this->kill_count; }
+s16 TObjPlayer::get_kill_count() {
+    return this->kill_count;
+}
 
 TItem *TItemWeaponSealedJSword::create(u8 *item) {
     if (item != NULL) {

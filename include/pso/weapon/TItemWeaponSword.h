@@ -12,7 +12,7 @@ public:
     virtual void update_weapon();
     TItemWeaponSword(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
-    s32 glows;  // item[2] == 5 or item[1] == 0x8F: projection-tex model pass, weapon flag 0x800 (name inferred)
+    s32 glows; // item[2] == 5 or item[1] == 0x8F: projection-tex model pass, weapon flag 0x800 (name inferred)
 };
 
 #endif

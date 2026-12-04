@@ -41,14 +41,18 @@ ChallengeModeState challenge_default_settings = {
 ChallengeModeState challenge4p_mode_state = challenge_default_settings;
 __declspec(section ".data") char the_best_text[] = "theBest";
 
+void update_screen() {
+    if (is_challenge_mode_active()) {
+        is_multi_ready();
+    }
+}
 
-
-void update_screen() { if (is_challenge_mode_active()) { is_multi_ready(); } }
 void set_challenge_split_flag() {
     if (is_challenge_mode_active()) {
         challenge4p_mode_state.retry_menu_disabled = 1;
     }
 }
+
 void challenge_set_min_clear_time(s32 v) {
     if (is_challenge_mode_active()) {
         if (v < 60 || v > 3600) {
@@ -67,6 +71,7 @@ s32 get_normalized_mode() {
     }
     return challenge4p_mode_state.boss_warp_disabled;
 }
+
 void challenge_set_boss_warp_disabled(s32 disabled) {
     s32 value;
     value = disabled;
@@ -80,15 +85,11 @@ void challenge_set_boss_warp_disabled(s32 disabled) {
     challenge4p_mode_state.boss_warp_disabled = value;
 }
 
-
-
-
-
-
 char split_screen_player_name[32];
 // challenge_check_rank_time passes card unextended: it saw an int card, the definition takes u16.
 s32 record_challenge_stage_clear(s32 seed, u16 card);
-#define record_challenge_stage_clear ((s32 (*)(s32, s32))record_challenge_stage_clear)
+#define record_challenge_stage_clear ((s32(*)(s32, s32))record_challenge_stage_clear)
+
 void draw_if_ready2() {
     if (is_challenge_mode_active() && is_multi_ready() && (challenge_retry_object != NULL)) {
         TObjChallenge4PRetry::create(challenge_retry_object);
@@ -167,6 +168,7 @@ s32 challenge_get_time_record(void) {
     }
     return best;
 }
+
 TChallenge4P *challenge_retry_object;
 extern "C" {
 s32 split_screen_challenge_created; // setup_split_screen sets it once it has created the TChallenge4P
@@ -191,11 +193,13 @@ void store_challenge_seeds(s32 seed) {
 
 void challenge_set_time_record(s32 seed) {
     TLobby::is_value_out_of_range(seed);
-    fabs_float((f32) (seed - challenge4p_mode_state.base_time));
+    fabs_float((f32)(seed - challenge4p_mode_state.base_time));
     store_challenge_seeds(seed);
 }
-s32 challenge_set_rank_override(const char *match, const char *title, s32 color) { return 1; }
 
+s32 challenge_set_rank_override(const char *match, const char *title, s32 color) {
+    return 1;
+}
 
 s32 challenge_check_rank_time(s32 seed, s32 card) {
     s32 r;
@@ -225,6 +229,7 @@ s32 challenge_check_rank_time(s32 seed, s32 card) {
     challenge4p_mode_state.result_rank = r;
     return r;
 }
+
 #undef record_challenge_stage_clear
 
 s32 challenge_set_rank_threshold(s32 idx, s32 value, s32 arg) {
@@ -277,25 +282,25 @@ s32 challenge_create_reward_item(TItemData *item, u16 slot_index) {
     }
     return 0;
 }
+
 void set_challenge4p_rank_result(const char *title, s32 color) {
-    encode_obfuscated_string(challenge4p_mode_state.rank_result_title, title, sizeof(challenge4p_mode_state.rank_result_title));
+    encode_obfuscated_string(challenge4p_mode_state.rank_result_title, title,
+                             sizeof(challenge4p_mode_state.rank_result_title));
     challenge4p_mode_state.rank_result_color = color | 0xFF000000;
 }
+
 void set_split_screen_name(const char *name) {
     strncpy(split_screen_player_name, name, sizeof(split_screen_player_name));
     split_screen_player_name[sizeof(split_screen_player_name) - 1] = 0;
 }
+
 void update_challenge_timer(s32 time) {
     if (is_challenge_mode_active()) {
-        fabs_float((f32) (time - challenge4p_mode_state.base_time));
+        fabs_float((f32)(time - challenge4p_mode_state.base_time));
         challenge4p_mode_state.base_time = time;
         set_challenge_time_window_timer(time);
     }
 }
-
-
-
-
 
 s32 set_camera_height_if_valid(f32 multiplier) {
     if (!is_challenge_mode_active()) {
@@ -315,6 +320,7 @@ s32 try_set_split_screen(s32 difficulty) {
     game_difficulty_selection = difficulty;
     return 1;
 }
+
 void rebuild_players_for_stage(s32 stage) {
     disp_data_part2 info;
     Vec pos;
@@ -374,7 +380,6 @@ void rebuild_players_for_stage(s32 stage) {
     }
 }
 
-
 void save_challenge_tombstone_spot(s32);
 s32 challenge_check_any_player_dead(void);
 s32 challenge_check_all_players_dead(void);
@@ -404,17 +409,18 @@ s32 challenge_check_any_player_dead(void) {
     do {
         player = get_player_by_client_id(i);
         if ((player != NULL) && player->check_player_state_flag_2()) {
-            save_challenge_tombstone_spot((s32) i);
+            save_challenge_tombstone_spot((s32)i);
             found = 1;
         }
         i += 1;
-    } while ((s32) i < 4);
+    } while ((s32)i < 4);
     if (found != 0) {
         challenge4p_mode_state.failed = 1;
         return 1;
     }
     return 0;
 }
+
 s32 challenge_check_all_players_dead(void) {
     s32 i;
     TObjPlayer *player;
@@ -522,8 +528,6 @@ s32 count_card_layout_entries(s32 client) {
     return n;
 }
 
-
-
 s32 calc_min_challenge_progress() {
     s32 progress;
     s32 min_progress;
@@ -542,6 +546,7 @@ s32 calc_min_challenge_progress() {
     } while (i < 4);
     return min_progress;
 }
+
 s32 record_challenge_stage_clear(s32 seed, u16 card) {
     s32 result;
     s32 total;
@@ -573,8 +578,6 @@ s32 record_challenge_stage_clear(s32 seed, u16 card) {
     }
 }
 
-
-
 s32 TLobby::get_clamped_time_limit() {
     s32 valid_slot;
 
@@ -588,22 +591,24 @@ s32 TLobby::get_clamped_time_limit() {
     return valid_slot;
 }
 
-
-
-
 s32 TLobby::is_value_out_of_range(s32 seed) {
     if ((seed < TLobby::get_clamped_time_limit()) || (seed > 0x8C9F)) {
         return 1;
     }
     return 0;
 }
+
 s32 is_challenge_time_limit_invalid(s32 limit) {
     if ((limit < 60) || (limit > 0x8C9F)) {
         return 1;
     }
     return 0;
 }
-int get_camera_view_count(void) { return TCameraCtrl::get_view_count(); }
+
+int get_camera_view_count(void) {
+    return TCameraCtrl::get_view_count();
+}
+
 s32 get_challenge_mode_flag() {
     if (is_challenge_mode_active()) {
         return challenge4p_mode_state.retry_menu_disabled;
@@ -620,7 +625,6 @@ void start_challenge_countdown() {
         }
     }
 }
-
 
 void set_retry_selection(s32 choice) {
     s32 selection;
@@ -647,10 +651,15 @@ s32 is_challenge_mode_active(void) {
     return 0;
 }
 
+void clear_challenge_and_split_screen_flags(void) {
+    challenge_mode_active_flag = 0;
+    split_screen_flag = 0;
+}
 
-void clear_challenge_and_split_screen_flags(void) { challenge_mode_active_flag = 0; split_screen_flag = 0; }
-
-void enable_split_screen_challenge_mode(void) { challenge_mode_active_flag = 1; split_screen_flag = 1; }
+void enable_split_screen_challenge_mode(void) {
+    challenge_mode_active_flag = 1;
+    split_screen_flag = 1;
+}
 
 const char *challenge4p_class_name = "TChallenge4P";
 
@@ -658,18 +667,13 @@ TChallenge4P *TChallenge4P::create() {
     return new TChallenge4P(tl_su);
 }
 
-void destroy_tombstone() { TObjTombstone::destroy(); }
-void load_tombstone_resources() { TObjTombstone::load_resources(); }
+void destroy_tombstone() {
+    TObjTombstone::destroy();
+}
 
-
-
-
-
-
-
-
-
-
+void load_tombstone_resources() {
+    TObjTombstone::load_resources();
+}
 
 void setup_split_screen(void) {
     u32 i;
@@ -702,6 +706,7 @@ void setup_split_screen(void) {
         } while (i != 4U);
     }
 }
+
 void save_challenge_tombstone_spot(s32 client) {
     TObjPlayer *p = get_player_by_client_id(client);
     if (p != NULL) {
@@ -747,8 +752,7 @@ void spawn_player_tombstones2() {
         r = &challenge4p_mode_state.client_records[i];
         if (r->present != 0 && get_player_by_client_id(i) != NULL) {
             t = &r->records.tombstone_spot;
-            if (t->phase == resolve_challenge_record_set(-1) &&
-                t->layout == challenge4p_mode_state.stage &&
+            if (t->phase == resolve_challenge_record_set(-1) && t->layout == challenge4p_mode_state.stage &&
                 t->floor == challenge4p_mode_state.current_floor) {
                 TObjTombstone::create_tombstone(tl_07, i, t);
             }
@@ -799,7 +803,8 @@ void TChallenge4P::refresh_challenge_windows() {
 
 void TChallenge4P::clear_four_slots() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_records); i++) challenge4p_mode_state.client_records[i].present = 0;
+    for (i = 0; i < ARRAY_COUNT(challenge4p_mode_state.client_records); i++)
+        challenge4p_mode_state.client_records[i].present = 0;
 }
 
 void TChallenge4P::restore_challenge_from_save() {

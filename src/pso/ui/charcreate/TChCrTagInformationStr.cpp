@@ -68,6 +68,7 @@ void TChCrTagInformationStr::run_task() {
         break;
     }
 }
+
 #pragma pop
 
 // Seven lines of text; while fading in, each line also gets rings of faint copies that close in on it.
@@ -75,7 +76,7 @@ void TChCrTagInformationStr::render() {
     if (0.0f != alpha) {
         TCameraCtrl::restore_full_screen_view();
         set_depth_buffer_settings_1();
-        vec2f pos = {315.0f, 280.0f};  // the first line; each line goes 20 below the last
+        vec2f pos = { 315.0f, 280.0f }; // the first line; each line goes 20 below the last
         f32 radius_step;
         f32 spread;
         f32 sq;

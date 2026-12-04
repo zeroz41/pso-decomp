@@ -58,7 +58,8 @@ s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
     this->user_data = user_data;
     window = prs_output_window;
     for (;;) {
-        if (error != 0) break;
+        if (error != 0)
+            break;
         while (prs_read_control_bit()) {
             p = prs_next_output_byte();
             *p = prs_read_src_byte();
@@ -67,7 +68,8 @@ s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
         if (prs_read_control_bit()) {
             size = prs_read_src_byte();
             hi = prs_read_src_byte();
-            if ((hi | size) == 0) break;
+            if ((hi | size) == 0)
+                break;
             off = (s32)(hi << 5) + (s32)(size >> 3) - 0x2000;
             size &= 7;
             if (size != 0) {
@@ -100,6 +102,7 @@ s32 PrsDecoder::prs_decompress(u8 *out, u8 *in, s32 user_data) {
     prs_release_window();
     return size;
 }
+
 #pragma pop
 
 void PrsDecoder::prs_release_window() {

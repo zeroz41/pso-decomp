@@ -24,15 +24,20 @@
 const char *TWindowMessage::class_name = "TWindowMessage";
 
 MessageWindowLayout message_window_layout_entries = {
-    1, 0,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+    1,
+    0,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
 WindowDescriptor message_window_settings = {
-    {0.0f, 0.0f}, 50100.0f, &message_window_layout_entries, 3,
+    { 0.0f, 0.0f },
+    50100.0f,
+    &message_window_layout_entries,
+    3,
 };
 
-TWindowMessage::TWindowMessage(const NJS_POINT2 *position, u32 rows, s32 client) : TWindowAddition((u8 *)&message_window_settings, (s16)client, (u8 *)position) {
+TWindowMessage::TWindowMessage(const NJS_POINT2 *position, u32 rows, s32 client)
+    : TWindowAddition((u8 *)&message_window_settings, (s16)client, (u8 *)position) {
     u32 i;
     TWindowMessageLine *line;
     m_name = TWindowMessage::class_name;
@@ -53,7 +58,9 @@ TWindowMessage::TWindowMessage(const NJS_POINT2 *position, u32 rows, s32 client)
 }
 
 TWindowMessage::~TWindowMessage() {
-    if (this->lines != NULL) { delete[] this->lines; }
+    if (this->lines != NULL) {
+        delete[] this->lines;
+    }
 }
 
 void TWindowMessage::run_task() {
@@ -84,7 +91,8 @@ void set_message_window_size(const void *extent, u32 rows) {
 }
 
 TWindowMessage *create_message_window_for_size(NJS_POINT2 *pos, NJS_POINT2 *size) {
-    return TWindowMessage::create(pos, (const f32 *)size, (s32)((s32)((s32) round_away_from_zero((size->y - 20.0f) / 20.0f) + 2)));
+    return TWindowMessage::create(pos, (const f32 *)size,
+                                  (s32)((s32)((s32)round_away_from_zero((size->y - 20.0f) / 20.0f) + 2)));
 }
 
 TWindowMessage *TWindowMessage::create(const NJS_POINT2 *pos, const f32 *size, s32 rows) {
@@ -108,7 +116,9 @@ void set_message_window_default_flags(void) {
     message_window_settings.flags = 3;
 }
 
-int TWindowMessage::append_line(const char *text, int flags) { return append_line_colored(text, flags, -1); }
+int TWindowMessage::append_line(const char *text, int flags) {
+    return append_line_colored(text, flags, -1);
+}
 
 s32 TWindowMessage::append_line_colored(const char *text, s32 flags, s32 color) {
     WindowTextEntry *e;
@@ -211,6 +221,7 @@ s32 TWindowMessage::add_label_value_line(const char *label, const char *value, u
     }
     return r;
 }
+
 #pragma pop
 
 #pragma push
@@ -232,6 +243,7 @@ void TWindowMessage::update_scroll() {
     }
     scroll_offset[1] += step;
 }
+
 #pragma pop
 
 void TWindowMessage::retire_scrolled_lines() {
@@ -332,5 +344,4 @@ void TWindowMessage::scroll_up_line(WindowTextEntry *entry) {
     entry->height = 0.0f;
     TWindowDuelResult::set_default_status(entry, 0);
 }
-
 }

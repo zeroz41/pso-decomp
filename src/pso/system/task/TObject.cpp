@@ -72,7 +72,8 @@ void TObject::run_tasks() {
         TObject *node = child;
         child = child->m_next;
         if (node->m_flags & DISALLOW_UPDATE) {
-            if (node->m_flags & QUEUE_DESTRUCTION && (node->m_flags &= ~QUEUE_DESTRUCTION, !(node->m_flags & DISALLOW_DESTRUCTION))) {
+            if (node->m_flags & QUEUE_DESTRUCTION &&
+                (node->m_flags &= ~QUEUE_DESTRUCTION, !(node->m_flags & DISALLOW_DESTRUCTION))) {
                 delete node;
             } else {
                 if (node->m_flags & CHILD_QUEUE_DESTRUCTION) {
@@ -124,30 +125,20 @@ void TObject::render_deferred_nodes() {
     }
 }
 
-void TObject::debug_render() {
-
-}
+void TObject::debug_render() {}
 
 void TObject::set_parent(TObject *parent) {
     remove_parent();
     add_parent(parent, true);
 }
 
-void TObject::run_task() {
+void TObject::run_task() {}
 
-}
+void TObject::render() {}
 
-void TObject::render() {
+void TObject::render_shadows() {}
 
-}
-
-void TObject::render_shadows() {
-
-}
-
-void TObject::debug_update() {
-
-}
+void TObject::debug_update() {}
 
 void TObject::log(const char *str) {
     debug_print(str);
@@ -202,11 +193,11 @@ TMainTask::TMainTask() : TObject(NULL) {
 void TMainTask::init_main_task() {
     obj_heap = new THeap(0x7a000, 0x10);
     alt_heap = new THeap(0x17000, 0x10);
-    #define o(var, dummy) \
-        var = new TObject(this); \
-        var->m_name = var##_name;
-        TL_OBJECTS
-    #undef o
+#define o(var, dummy)                                                                                                  \
+    var = new TObject(this);                                                                                           \
+    var->m_name = var##_name;
+    TL_OBJECTS
+#undef o
 }
 
 TMainTask::~TMainTask() {
@@ -455,9 +446,7 @@ void TMainTask::render_objects() {
     restore_draw_list_mask();
 }
 
-void TMainTask::render_after_scene() {
-
-}
+void TMainTask::render_after_scene() {}
 
 void TMainTask::render() {
     ALLOW_OR_DISALLOW_CHILD(render_flags, old_render_flags, rendering);
@@ -483,9 +472,7 @@ void TMainTask::run_tl_camera_tasks() {
     task_flags &= ~MAIN_TASK_UPDATING;
 }
 
-void TMainTask::debug_render_overlay() {
-
-}
+void TMainTask::debug_render_overlay() {}
 
 void TMainTask::resume_game_layers() {
     tl_02->resume_update();
@@ -590,9 +577,7 @@ void TMainTask::toggle_pause_layers() {
     tl_fadeafter->toggle_pause();
 }
 
-void TMainTask::begin_frame() {
-
-}
+void TMainTask::begin_frame() {}
 
 void TMainTask::render_screen_overlay() {
     if (task_flags & MAIN_TASK_RENDERED) {

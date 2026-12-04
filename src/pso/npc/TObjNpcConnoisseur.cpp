@@ -15,40 +15,60 @@
 
 const char *bm_n_kanteib_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteib_i_body_model_names[2] = { "n_kanteib_i_body_1.nj", NULL };
-BmlResourceDescriptor bm_n_kanteib_i_body_resource_descriptor = { "bm_n_kanteib_i_body.bml", bm_n_kanteib_i_body_model_names, bm_n_kanteib_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_kanteib_i_body_resource_descriptor = { "bm_n_kanteib_i_body.bml",
+                                                                  bm_n_kanteib_i_body_model_names,
+                                                                  bm_n_kanteib_i_body_motion_names, 1, 0 };
 const char *bm_n_kanteib2_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteib2_i_body_model_names[2] = { "n_kanteib2_i_body.nj", NULL };
-BmlResourceDescriptor bm_n_kanteib2_i_body_resource_descriptor = { "bm_n_kanteib2_i_body.bml", bm_n_kanteib2_i_body_model_names, bm_n_kanteib2_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_kanteib2_i_body_resource_descriptor = { "bm_n_kanteib2_i_body.bml",
+                                                                   bm_n_kanteib2_i_body_model_names,
+                                                                   bm_n_kanteib2_i_body_motion_names, 1, 0 };
 const char *bm_n_kanteif_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteif_i_body_model_names[2] = { "n_kanteif_i_body.nj", NULL };
-BmlResourceDescriptor bm_n_kanteif_i_body_resource_descriptor = { "bm_n_kanteif_i_body.bml", bm_n_kanteif_i_body_model_names, bm_n_kanteif_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_kanteif_i_body_resource_descriptor = { "bm_n_kanteif_i_body.bml",
+                                                                  bm_n_kanteif_i_body_model_names,
+                                                                  bm_n_kanteif_i_body_motion_names, 1, 0 };
 const char *bm_n_kanteif2_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteif2_i_body_model_names[2] = { "n_kanteif2_i_body.nj", NULL };
-BmlResourceDescriptor bm_n_kanteif2_i_body_resource_descriptor = { "bm_n_kanteif2_i_body.bml", bm_n_kanteif2_i_body_model_names, bm_n_kanteif2_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_kanteif2_i_body_resource_descriptor = { "bm_n_kanteif2_i_body.bml",
+                                                                   bm_n_kanteif2_i_body_model_names,
+                                                                   bm_n_kanteif2_i_body_motion_names, 1, 0 };
 const char *bm_n_kanteifs_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteifs_i_body_model_names[2] = { "n_kanteifs_i_body.nj", NULL };
-BmlResourceDescriptor bm_n_kanteifs_i_body_resource_descriptor = { "bm_n_kanteifs_i_body.bml", bm_n_kanteifs_i_body_model_names, bm_n_kanteifs_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_kanteifs_i_body_resource_descriptor = { "bm_n_kanteifs_i_body.bml",
+                                                                   bm_n_kanteifs_i_body_model_names,
+                                                                   bm_n_kanteifs_i_body_motion_names, 1, 0 };
 const char *bm_n_kanteifs2_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteifs2_i_body_model_names[2] = { "n_kanteifs2_i_body.nj", NULL };
-BmlResourceDescriptor bm_n_kanteifs2_i_body_resource_descriptor = { "bm_n_kanteifs2_i_body.bml", bm_n_kanteifs2_i_body_model_names, bm_n_kanteifs2_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_kanteifs2_i_body_resource_descriptor = { "bm_n_kanteifs2_i_body.bml",
+                                                                    bm_n_kanteifs2_i_body_model_names,
+                                                                    bm_n_kanteifs2_i_body_motion_names, 1, 0 };
 const char *bm_n_kanteio_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteio_i_body_model_names[2] = { "n_kanteio_i_body.nj", NULL };
-BmlResourceDescriptor bm_n_kanteio_i_body_resource_descriptor = { "bm_n_kanteio_i_body.bml", bm_n_kanteio_i_body_model_names, bm_n_kanteio_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_kanteio_i_body_resource_descriptor = { "bm_n_kanteio_i_body.bml",
+                                                                  bm_n_kanteio_i_body_model_names,
+                                                                  bm_n_kanteio_i_body_motion_names, 1, 0 };
 const char *bm_n_kanteio2_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteio2_i_body_model_names[2] = { "n_kanteio2_i_body.nj", NULL };
-BmlResourceDescriptor bm_n_kanteio2_i_body_resource_descriptor = { "bm_n_kanteio2_i_body.bml", bm_n_kanteio2_i_body_model_names, bm_n_kanteio2_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_kanteio2_i_body_resource_descriptor = { "bm_n_kanteio2_i_body.bml",
+                                                                   bm_n_kanteio2_i_body_model_names,
+                                                                   bm_n_kanteio2_i_body_motion_names, 1, 0 };
 const char *bm_n_kanteit_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteit_i_body_model_names[2] = { "n_kanteit_i_body.nj", NULL };
-BmlResourceDescriptor bm_n_kanteit_i_body_resource_descriptor = { "bm_n_kanteit_i_body.bml", bm_n_kanteit_i_body_model_names, bm_n_kanteit_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_kanteit_i_body_resource_descriptor = { "bm_n_kanteit_i_body.bml",
+                                                                  bm_n_kanteit_i_body_model_names,
+                                                                  bm_n_kanteit_i_body_motion_names, 1, 0 };
 const char *bm_n_kanteit2_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteit2_i_body_model_names[2] = { "n_kanteit2_i_body.nj", NULL };
-BmlResourceDescriptor bm_n_kanteit2_i_body_resource_descriptor = { "bm_n_kanteit2_i_body.bml", bm_n_kanteit2_i_body_model_names, bm_n_kanteit2_i_body_motion_names, 1, 0 };
+BmlResourceDescriptor bm_n_kanteit2_i_body_resource_descriptor = { "bm_n_kanteit2_i_body.bml",
+                                                                   bm_n_kanteit2_i_body_model_names,
+                                                                   bm_n_kanteit2_i_body_motion_names, 1, 0 };
 BmlResourceDescriptor *tekker_descriptor_selector_table[10] = {
-    &bm_n_kanteifs_i_body_resource_descriptor, &bm_n_kanteif_i_body_resource_descriptor,
+    &bm_n_kanteifs_i_body_resource_descriptor,  &bm_n_kanteif_i_body_resource_descriptor,
     &bm_n_kanteifs2_i_body_resource_descriptor, &bm_n_kanteib_i_body_resource_descriptor,
-    &bm_n_kanteif2_i_body_resource_descriptor, &bm_n_kanteit_i_body_resource_descriptor,
-    &bm_n_kanteio_i_body_resource_descriptor, &bm_n_kanteit2_i_body_resource_descriptor,
-    &bm_n_kanteio2_i_body_resource_descriptor, &bm_n_kanteib2_i_body_resource_descriptor,
+    &bm_n_kanteif2_i_body_resource_descriptor,  &bm_n_kanteit_i_body_resource_descriptor,
+    &bm_n_kanteio_i_body_resource_descriptor,   &bm_n_kanteit2_i_body_resource_descriptor,
+    &bm_n_kanteio2_i_body_resource_descriptor,  &bm_n_kanteib2_i_body_resource_descriptor,
 };
 const char *TObjNpcConnoisseur::name = "TObjNpcConnoisseur";
 

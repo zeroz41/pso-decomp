@@ -26,7 +26,6 @@ TObjEneBm9Mericarol_EffCurse3::~TObjEneBm9Mericarol_EffCurse3() {
     }
 }
 
-
 void TObjEneBm9Mericarol_EffCurse3::run_task() {
     Vec a;
     Vec b;

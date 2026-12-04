@@ -34,8 +34,8 @@ extern TSaveChCrStateActions save_chcr_state_actions[];
 const char *TSaveChCr::class_name = "TSaveChCr";
 
 // Message window position and size passed to the window create in open_message_window.
-static const NJS_POINT2 save_ch_cr_message_window_pos = {46.0f, 131.0f};
-static const NJS_POINT2 save_ch_cr_message_window_size = {548.0f, 220.0f};
+static const NJS_POINT2 save_ch_cr_message_window_pos = { 46.0f, 131.0f };
+static const NJS_POINT2 save_ch_cr_message_window_size = { 548.0f, 220.0f };
 
 TSaveChCr *TSaveChCr::create(s32 mode) {
     return new TSaveChCr(tl_03, mode);
@@ -64,25 +64,23 @@ TSaveChCr::~TSaveChCr() {
 #pragma opt_common_subs off
 
 void TSaveChCr::run_task() {
-  TSaveChCrStateActions *entry;
-  TChCrCharSelect::reset_proportions();
-  card_status = poll_memcard_status();
-  if (card_status & 1)
-  {
-    set_state(0);
-  }
-  entry = &save_chcr_state_actions[state_index];
-  TSaveChCrStateAction action = (*entry).task;
-  if (action != 0)
-  {
-    (this->*action)();
-  }
-  --timer;
-  if (timer < 0)
-  {
-    timer = 0;
-  }
+    TSaveChCrStateActions *entry;
+    TChCrCharSelect::reset_proportions();
+    card_status = poll_memcard_status();
+    if (card_status & 1) {
+        set_state(0);
+    }
+    entry = &save_chcr_state_actions[state_index];
+    TSaveChCrStateAction action = (*entry).task;
+    if (action != 0) {
+        (this->*action)();
+    }
+    --timer;
+    if (timer < 0) {
+        timer = 0;
+    }
 }
+
 #pragma pop
 
 void TSaveChCr::set_state(s32 next_state) {
@@ -100,7 +98,9 @@ s32 TSaveChCr::save_character() {
     return TAdSinglePlyChrSelectGC::load_character_from_card(1);
 }
 
-s32 TSaveChCr::load_card_character() { return TAdSinglePlyChrSelectGC::load_character_from_card(0); }
+s32 TSaveChCr::load_card_character() {
+    return TAdSinglePlyChrSelectGC::load_character_from_card(0);
+}
 
 void TSaveChCr::create_backgrounds() {
     backdrop = new TAdBackGC(this);
@@ -117,7 +117,8 @@ void TSaveChCr::close_window() {
 
 void TSaveChCr::open_message_window(const char *text) {
     if (owned_window == NULL) {
-        owned_window = create_message_window_for_size((NJS_POINT2 *)&save_ch_cr_message_window_pos, (NJS_POINT2 *)&save_ch_cr_message_window_size);
+        owned_window = create_message_window_for_size((NJS_POINT2 *)&save_ch_cr_message_window_pos,
+                                                      (NJS_POINT2 *)&save_ch_cr_message_window_size);
         if (owned_window != NULL) {
             if (text != NULL) {
                 owned_window->append_line(text, 3);
@@ -128,7 +129,7 @@ void TSaveChCr::open_message_window(const char *text) {
 }
 
 void TSaveChCr::set_message_by_index(s32 message) {
-    SaveChCrMessageText texts[4] = {{0x20, 0}, {0xB, 0x62}, {0xB, 0xC}, {0xB, 0xB}};
+    SaveChCrMessageText texts[4] = { { 0x20, 0 }, { 0xB, 0x62 }, { 0xB, 0xC }, { 0xB, 0xB } };
     SaveChCrMessageText *text = &texts[message];
     open_message_window(get_localized_text_entry(text->group, text->entry));
 }
@@ -163,7 +164,7 @@ s32 TSaveChCr::poll_memcard_status() {
         this->status_checked = 0;
         return 4;
     }
-    if ((s32) this->status_checked != 0) {
+    if ((s32)this->status_checked != 0) {
         return this->card_status;
     }
     status = 0;
@@ -178,7 +179,9 @@ s32 TSaveChCr::poll_memcard_status() {
 }
 
 s32 TSaveChCr::has_no_save_files() {
-    if ((TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != 0) || (TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != 0) || (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != 0)) {
+    if ((TAdPlayerLoadGC::find_card_file(0, pso_system_card_filename) != 0) ||
+        (TAdPlayerLoadGC::find_card_file(0, pso_character_card_filename.filename) != 0) ||
+        (TAdPlayerLoadGC::find_card_file(0, pso_guildcard_card_filename.filename) != 0)) {
         return 0;
     }
     return 1;
@@ -211,17 +214,24 @@ void TSaveChCr::update_save_state() {
         }
     }
 }
-void TSaveChCr::save_1() { close_and_advance(1); }
+
+void TSaveChCr::save_1() {
+    close_and_advance(1);
+}
+
 void TSaveChCr::update_saving() {}
-void TSaveChCr::close_and_advance_step2() { close_and_advance(2); }
+
+void TSaveChCr::close_and_advance_step2() {
+    close_and_advance(2);
+}
 
 void TSaveChCr::update_save_status() {
     s32 result;
 
-    if ((s32) this->timer <= 0) {
+    if ((s32)this->timer <= 0) {
         this->status_checked = 0;
         this->card_status = poll_memcard_status();
-        if ((s32) this->card_status != 0) {
+        if ((s32)this->card_status != 0) {
             set_state(1);
             return;
         }
@@ -238,18 +248,34 @@ void TSaveChCr::update_save_status() {
         request_main_phase(MAIN_PHASE_TIME_SET);
     }
 }
-void TSaveChCr::close_and_advance_to_3() { close_and_advance(3); }
-void TSaveChCr::save_if_dirty() { if (is_confirm_pressed()) { set_state(4); } }
-void TSaveChCr::enter_close_state() { close_window(); }
 
-void TSaveChCr::destroy_if_keyboard_idle() { if (this->timer == 0) { queue_destruction(); request_queued_main_phase(); } }
+void TSaveChCr::close_and_advance_to_3() {
+    close_and_advance(3);
+}
+
+void TSaveChCr::save_if_dirty() {
+    if (is_confirm_pressed()) {
+        set_state(4);
+    }
+}
+
+void TSaveChCr::enter_close_state() {
+    close_window();
+}
+
+void TSaveChCr::destroy_if_keyboard_idle() {
+    if (this->timer == 0) {
+        queue_destruction();
+        request_queued_main_phase();
+    }
+}
 
 // Per-state actions of TSaveChCr: the first runs when set_state enters the
 // state, the task runs every frame from run_task.
 TSaveChCrStateActions save_chcr_state_actions[5] = {
-    {&TSaveChCr::enter_check_state, &TSaveChCr::update_save_state},
-    {&TSaveChCr::save_1, &TSaveChCr::update_saving},
-    {&TSaveChCr::close_and_advance_step2, &TSaveChCr::update_save_status},
-    {&TSaveChCr::close_and_advance_to_3, &TSaveChCr::save_if_dirty},
-    {&TSaveChCr::enter_close_state, &TSaveChCr::destroy_if_keyboard_idle},
+    { &TSaveChCr::enter_check_state, &TSaveChCr::update_save_state },
+    { &TSaveChCr::save_1, &TSaveChCr::update_saving },
+    { &TSaveChCr::close_and_advance_step2, &TSaveChCr::update_save_status },
+    { &TSaveChCr::close_and_advance_to_3, &TSaveChCr::save_if_dirty },
+    { &TSaveChCr::enter_close_state, &TSaveChCr::destroy_if_keyboard_idle },
 };

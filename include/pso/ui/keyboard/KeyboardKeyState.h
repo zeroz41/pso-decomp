@@ -55,7 +55,6 @@ struct KeyboardKeyState {
 LAYOUT_ASSERT(KeyboardKeyState_size, sizeof(KeyboardKeyState) == 0xB0);
 extern KeyboardKeyState hardware_keyboard_state;
 
-
 struct TKeyBoardControl;
 
 void free_keyboard_resources();

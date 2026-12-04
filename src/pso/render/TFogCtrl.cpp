@@ -45,11 +45,11 @@ extern const f32 fog_ctrl_zero = 0.0f;
 // The fog range-adjust width limit on a full screen (a split-screen view clamps to 320).
 extern const f32 fog_range_adjust_max_width = 640.0f;
 #define FOG_ZERO (*(const f32 *)&fog_ctrl_zero)
-#define FOG_MAX (*(const f32 *)&fog_range_adjust_max_width)
+#define FOG_MAX  (*(const f32 *)&fog_range_adjust_max_width)
 }
 
 s32 area_fog_row_table[AREA_COUNT] = {
-    33, 1, 2, 3, 4, 5, 14, 15, 30, 31, 32, 23, 16, 34, 35, 34, 19, 47,
+    33, 1,  2,  3,  4,  5,  14, 15, 30, 31, 32, 23, 16, 34, 35,  34, 19, 47,
     96, 97, 98, 64, 65, 24, 25, 26, 27, 28, 40, 41, 66, 99, 100, 16, 73, 75,
 };
 // The TFogCtrl of each view (one per player in split screen).
@@ -58,7 +58,6 @@ FogEntry fog_default_entry;
 FogEntry *fog_entry_array;
 s32 fog_update_flags;
 TFogCtrl_EOR *fog_ctrl_instance;
-
 
 void init_scene_fog_system(void) {
     s32 i;
@@ -135,7 +134,7 @@ void TFogCtrl::update_fog_entries() {
     end_effect_render();
 }
 
-void TFogCtrl::on_entries_loaded() { }
+void TFogCtrl::on_entries_loaded() {}
 
 void TFogCtrl::release_fog_entries() {
     s32 i;
@@ -146,10 +145,11 @@ void TFogCtrl::release_fog_entries() {
     }
 }
 
-void TFogCtrl::on_entries_released() { }
+void TFogCtrl::on_entries_released() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     s32 i;
     f32 zero;
@@ -181,6 +181,7 @@ TFogCtrl::TFogCtrl(TObject *parent, s32 index) : TObject(parent) {
     dirty = 0;
     apply_slot_params(0);
 }
+
 #pragma pop
 
 TFogCtrl::~TFogCtrl() {
@@ -263,9 +264,12 @@ void TFogCtrl::run_task() {
             mixed->params.waves[2] = __fmadds(from->params.waves[2], inv, to->params.waves[2] * amount);
             mixed->params.waves[4] = __fmadds(from->params.waves[4], inv, to->params.waves[4] * amount);
             mixed->params.waves[6] = __fmadds(from->params.waves[6], inv, to->params.waves[6] * amount);
-            mixed->params.wave_phases[2] = __fmadds(from->params.wave_phases[2], inv, to->params.wave_phases[2] * amount);
-            mixed->params.wave_phases[4] = __fmadds(from->params.wave_phases[4], inv, to->params.wave_phases[4] * amount);
-            mixed->params.wave_phases[6] = __fmadds(from->params.wave_phases[6], inv, to->params.wave_phases[6] * amount);
+            mixed->params.wave_phases[2] =
+                __fmadds(from->params.wave_phases[2], inv, to->params.wave_phases[2] * amount);
+            mixed->params.wave_phases[4] =
+                __fmadds(from->params.wave_phases[4], inv, to->params.wave_phases[4] * amount);
+            mixed->params.wave_phases[6] =
+                __fmadds(from->params.wave_phases[6], inv, to->params.wave_phases[6] * amount);
             blend_amount += blend_rate;
         }
         update = 1;
@@ -276,7 +280,7 @@ void TFogCtrl::run_task() {
     }
 }
 
-void TFogCtrl::render() {  }
+void TFogCtrl::render() {}
 
 void TFogCtrl::load_entry_into_slot(s32 i, s32 entry) {
     s32 k;
@@ -301,7 +305,8 @@ s32 TFogCtrl::is_controller_animated(s32 idx) {
     FogSlot *slot = slots[idx];
     u32 flags = slot->params.flags;
     if (flags & 2) {
-        if (FOG_ZERO != slot->params.waves[2] || FOG_ZERO != slot->params.waves[4] || slot->params.wave_phases[6] != 0) {
+        if (FOG_ZERO != slot->params.waves[2] || FOG_ZERO != slot->params.waves[4] ||
+            slot->params.wave_phases[6] != 0) {
             return 1;
         }
         return 0;
@@ -323,6 +328,7 @@ s32 TFogCtrl::is_controller_animated(s32 idx) {
 }
 
 #pragma fp_contract on
+
 void TFogCtrl::apply_slot_params(s32 idx) {
     FogEntry *row = &slots[idx]->params;
     f32 t;
@@ -331,26 +337,34 @@ void TFogCtrl::apply_slot_params(s32 idx) {
     start = row->start;
     width = FOG_MAX;
     if (FOG_ZERO != row->waves[2]) {
-        t = row->waves[2] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * __fmadds((f32)actor_frame_tick, row->waves[0], (f32)row->wave_phases[2])));
+        t = row->waves[2] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * __fmadds((f32)actor_frame_tick, row->waves[0],
+                                                                               (f32)row->wave_phases[2])));
         end += t;
     }
     if (FOG_ZERO != row->waves[4]) {
-        t = row->waves[4] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * __fmadds((f32)actor_frame_tick, row->waves[0], (f32)row->wave_phases[4])));
+        t = row->waves[4] * sin_table_lookup((s32)(DEGREES_TO_ANGLE * __fmadds((f32)actor_frame_tick, row->waves[0],
+                                                                               (f32)row->wave_phases[4])));
         start += t;
     }
     if (FOG_ZERO != row->waves[6]) {
-        width = FUSED_MUL_ADD((f32)row->wave_phases[6], sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)actor_frame_tick * row->waves[0]))), row->waves[6]);
+        width = FUSED_MUL_ADD((f32)row->wave_phases[6],
+                              sin_table_lookup((s32)(DEGREES_TO_ANGLE * ((f32)actor_frame_tick * row->waves[0]))),
+                              row->waves[6]);
     }
     dirty |= 1;
 }
+
 #pragma fp_contract reset
 
-s32 TFogCtrl::get_param() { return locked; }
+s32 TFogCtrl::get_param() {
+    return locked;
+}
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 void TFogCtrl::request_transition(s32 slot, s32 flags) {
     if (flags & 1) {
         mode = 1;
@@ -361,12 +375,14 @@ void TFogCtrl::request_transition(s32 slot, s32 flags) {
     request_to = 2;
     request_selected = slot;
 }
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 s32 TFogCtrl::request_fog(s32 entry, s32 flags) {
     if (get_param() != 0) {
         return 0;
@@ -378,12 +394,14 @@ s32 TFogCtrl::request_fog(s32 entry, s32 flags) {
     request_transition(0, flags);
     return 1;
 }
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 s32 TFogCtrl::select_fog(s32 entry, s32 flags) {
     if (get_param() != 0) {
         return 0;
@@ -395,12 +413,14 @@ s32 TFogCtrl::select_fog(s32 entry, s32 flags) {
     request_transition(1, flags);
     return 1;
 }
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 s32 TFogCtrl::restore_fog(s32 flags) {
     s32 current;
     if (get_param() != 0) {
@@ -423,12 +443,14 @@ s32 TFogCtrl::restore_fog(s32 flags) {
     request_selected = 0;
     return 1;
 }
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 void TFogCtrl::apply_fog_entry() {
     GXFogAdjTable tbl;
     set_scene_fog_type(2);
@@ -453,12 +475,14 @@ void TFogCtrl::apply_fog_entry() {
     }
     end_effect_render();
 }
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 void TFogCtrl::clear_active_flag() {
     s32 dirty_flags;
 
@@ -473,12 +497,14 @@ void TFogCtrl::clear_active_flag() {
         dirty &= ~1;
     }
 }
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 void TFogCtrl::update_all() {
     s32 i;
     if (!is_split_screen()) {
@@ -489,12 +515,14 @@ void TFogCtrl::update_all() {
         }
     }
 }
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 void TFogCtrl::clear_split_screen_fog() {
     TFogCtrl *fog;
     if (is_split_screen() == 1) {
@@ -504,36 +532,48 @@ void TFogCtrl::clear_split_screen_fog() {
         }
     }
 }
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
-FogEntry *TFogCtrl::get_entry(int a0) { return &fog_entry_array[a0]; }
+
+FogEntry *TFogCtrl::get_entry(int a0) {
+    return &fog_entry_array[a0];
+}
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 FogEntry *copy_fog_entry(FogEntry *dst, FogEntry *src) {
     *dst = *src;
     return dst;
 }
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
-s32 TFogCtrl::get_current_entry() { return slots[0]->entry; }
+
+s32 TFogCtrl::get_current_entry() {
+    return slots[0]->entry;
+}
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 s32 TFogCtrl::restore_fog_for_player(s32 owner_client_id, s32 player) {
     if (!is_split_screen()) {
         owner_client_id = 0;
@@ -545,12 +585,14 @@ s32 TFogCtrl::restore_fog_for_player(s32 owner_client_id, s32 player) {
     }
     return 0;
 }
+
 #pragma pop
 
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 s32 TFogCtrl::select_fog_for_viewport(s32 view, s32 entry, s32 flags) {
     if (!is_split_screen()) {
         view = 0;
@@ -560,6 +602,7 @@ s32 TFogCtrl::select_fog_for_viewport(s32 view, s32 entry, s32 flags) {
     }
     return 0;
 }
+
 #pragma pop
 
 s32 TFogCtrl::update_all(s32 flags) {
@@ -617,12 +660,16 @@ TFogCtrl_EOR::TFogCtrl_EOR() : TObject(&end_of_render_root) {
     m_name = TFogCtrl_EOR_name;
 }
 
-TFogCtrl_EOR::~TFogCtrl_EOR() {
+TFogCtrl_EOR::~TFogCtrl_EOR() {}
 
+void TFogCtrl_EOR::run_task() {
+    TFogCtrl::update_all();
 }
 
-void TFogCtrl_EOR::run_task() { TFogCtrl::update_all(); }
+s32 TQuestVmDownLoadServer::poll_serial_access() {
+    return TAdEnterSerialAccessGC::parse_serial_value();
+}
 
-s32 TQuestVmDownLoadServer::poll_serial_access() { return TAdEnterSerialAccessGC::parse_serial_value(); }
-
-s32 TQuestVmDownLoadServer::get_serial_access() { return TAdEnterSerialAccessGC::parse_serial_value(); }
+s32 TQuestVmDownLoadServer::get_serial_access() {
+    return TAdEnterSerialAccessGC::parse_serial_value();
+}

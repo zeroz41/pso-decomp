@@ -10,6 +10,7 @@ class WindowTextEntry;
 
 struct TWindowDuelResult : public TWindowBase {
     static const char *class_name;
+
     // The ranking page (build_ranking_page): the title, a line per rank, an icon and the text beside it.
     struct RankingLayout {
         u32 cols;
@@ -20,12 +21,14 @@ struct TWindowDuelResult : public TWindowBase {
         SpritePartLayoutRecord icon;
         TextLayoutRecord icon_text;
     };
+
     // One count of the stats page: its label, the ':' separator and the number.
     struct StatsRow {
         TextLayoutRecord label;
         TextLayoutRecord separator;
         ValueLayoutRecord value;
     };
+
     // The stats page (build_stats_page): the title, the player's name, the kills, deaths, damage given and
     // damage taken counts, an icon and the text beside it.
     struct StatsLayout {

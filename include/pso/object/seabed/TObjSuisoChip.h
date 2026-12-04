@@ -18,9 +18,9 @@ public:
 
     static const char *class_name;
 
-    Vec origin;      // the owner's position
-    s32 rotation_y;  // the owner's y turn
-    s32 hide_chips;     // 1 hides the chips in draw_ginja_chips
+    Vec origin;     // the owner's position
+    s32 rotation_y; // the owner's y turn
+    s32 hide_chips; // 1 hides the chips in draw_ginja_chips
     s32 pad_248;
 };
 
@@ -28,17 +28,17 @@ LAYOUT_ASSERT(TObjSuisoChip_size, sizeof(TObjSuisoChip) == 0x24C);
 
 // One kind of TObjSeabedSuiso_CH.
 struct SeabedSuisoKind {
-    s32 model;         // model index in the tank archive
-    s32 motion;        // motion index, -1 for none
-    f32 motion_speed;  // frames per update
-    s32 particle;      // particle effect id, -1 for none
+    s32 model;        // model index in the tank archive
+    s32 motion;       // motion index, -1 for none
+    f32 motion_speed; // frames per update
+    s32 particle;     // particle effect id, -1 for none
     f32 view_range;
     f32 model_radius;
 };
 
 // One piece of a broken tank: its model and where it sits on the tank.
 struct SeabedSuisoPiece {
-    s32 model;  // model index in the tank archive, -1 ends the set
+    s32 model; // model index in the tank archive, -1 ends the set
     Vec pos;
 };
 

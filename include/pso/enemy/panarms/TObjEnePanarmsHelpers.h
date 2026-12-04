@@ -12,7 +12,9 @@
 // State queries of Pan Arms and its halves and TObjMotion::init, defined here and compiled only by
 // TObjEnePanarms.cpp, which includes this after TObjEnePanarms::create.
 
-int TObjEnePanarms::get_state_flag() { return (this->actorFlags >> 4) & 0x1; }
+int TObjEnePanarms::get_state_flag() {
+    return (this->actorFlags >> 4) & 0x1;
+}
 
 s32 TObjEnePanBARA::is_dead() {
     return (u8)(state == 8);
@@ -30,7 +32,9 @@ int TObjEnePanBARA::is_slide_in_done() {
     return result;
 }
 
-int TObjEnePanBARA::get_state_flag() { return (this->actorFlags >> 4) & 0x1; }
+int TObjEnePanBARA::get_state_flag() {
+    return (this->actorFlags >> 4) & 0x1;
+}
 
 s32 TObjEnePanBARA::is_dying() {
     return state == 7 || state == 8;

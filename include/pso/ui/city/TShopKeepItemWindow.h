@@ -30,16 +30,16 @@ struct TShopKeepItemWindow : public TShopWindowBase {
     virtual void display_shop_message(s32 id, s32 flags);
     TShopKeepItemEntry entries[30];
     u32 unused_370;
-    s32 entry_count;          // rows filled in entries
-    s32 deposit_count;        // how many to deposit
-    s32 help_item_index;      // row the help window shows
-    TShopWindowBase *sequence;        // the bank sequence that opened it; messages go to it
-    TWindowMenuIconLine *item_list_window;  // TWindowMenuIconLine listing the items
-    TWindowMenu *confirm_window;            // the yes/no window
-    TWindowInputNumber *number_window;      // for a stack count
-    TWindowHelpItem *help_window;           // for the selected item
-    void (*ok_callback)(TShopWindowBase *);      // run by close_with_ok_callback
-    void (*cancel_callback)(TShopWindowBase *);  // run by close_with_cancel_callback
+    s32 entry_count;                            // rows filled in entries
+    s32 deposit_count;                          // how many to deposit
+    s32 help_item_index;                        // row the help window shows
+    TShopWindowBase *sequence;                  // the bank sequence that opened it; messages go to it
+    TWindowMenuIconLine *item_list_window;      // TWindowMenuIconLine listing the items
+    TWindowMenu *confirm_window;                // the yes/no window
+    TWindowInputNumber *number_window;          // for a stack count
+    TWindowHelpItem *help_window;               // for the selected item
+    void (*ok_callback)(TShopWindowBase *);     // run by close_with_ok_callback
+    void (*cancel_callback)(TShopWindowBase *); // run by close_with_cancel_callback
     void close_with_cancel_callback();
     void close_with_ok_callback();
     void close();

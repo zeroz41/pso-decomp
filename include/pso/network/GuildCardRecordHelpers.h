@@ -16,13 +16,21 @@ extern int com_card_entry_count;
 
 GuildCardRecord::GuildCardRecord() {}
 
-s32 GuildCardRecord::get_serial() const { return serial; }
+s32 GuildCardRecord::get_serial() const {
+    return serial;
+}
 
-int TLobby::get_com_card_data() { return com_card_entry_count; }
+int TLobby::get_com_card_data() {
+    return com_card_entry_count;
+}
 
-char *GuildCardRecord::get_sub_disp_ptr() { return ext.player_name; }
+char *GuildCardRecord::get_sub_disp_ptr() {
+    return ext.player_name;
+}
 
-s32 GuildCardRecord::get_id() { return id; }
+s32 GuildCardRecord::get_id() {
+    return id;
+}
 
 void set_short_mail_flag_bit2(void) {
     short_mail_flags |= 4;

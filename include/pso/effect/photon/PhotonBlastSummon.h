@@ -13,19 +13,19 @@ class TParticleCtrl;
 // One target of a photon blast: queue_photon_blast_hit fills it, the
 // deliver_photon_blast_results_* functions apply it.
 struct PhotonBlastHit {
-    u32 identity;  // entity id of the target
-    f32 value;     // the blast entry's base value
-    s32 kind;      // photon blast kind
+    u32 identity; // entity id of the target
+    f32 value;    // the blast entry's base value
+    s32 kind;     // photon blast kind
 };
 
 // What the photon blast sequence passes to each summon it creates.
 struct PhotonSummonParams {
     Vec position;
-    u16 owner_id;   // entity id of the player who fired the blast
-    s32 is_first;   // 0 when an earlier summon of the same chain already ran its opening
-    s32 has_more;   // 1 when another summon follows this one
+    u16 owner_id; // entity id of the player who fired the blast
+    s32 is_first; // 0 when an earlier summon of the same chain already ran its opening
+    s32 has_more; // 1 when another summon follows this one
     u8 pad_18[4];
-    u8 count;       // summons in the chain
+    u8 count; // summons in the chain
     f32 level;
 };
 
@@ -33,7 +33,7 @@ struct PhotonSummonParams {
 struct PhotonBlastAttachment {
     TParticleCtrl *obj;
     Vec pos;
-    s32 joint;  // the model joint whose position it follows, or < 0 to follow the summon
+    s32 joint; // the model joint whose position it follows, or < 0 to follow the summon
     s32 angles[3];
 };
 
@@ -59,7 +59,7 @@ struct PhotonOpeningEffect {
     s32 effect_id;
     s32 delay;
     s32 duration;
-    Vec offset;  // rotated by the owner's heading, 30 above its position
+    Vec offset; // rotated by the owner's heading, 30 above its position
     s32 flags;
 };
 
@@ -105,14 +105,14 @@ public:
     Vec camera_position;
     Vec camera_target_goal;
     Vec camera_position_goal;
-    s32 camera_script;  // the camera script begin_photon_summon_camera plays
-    s32 blast_kind;     // photon blast kind, the index into photon_blast_attachment_table
+    s32 camera_script; // the camera script begin_photon_summon_camera plays
+    s32 blast_kind;    // photon blast kind, the index into photon_blast_attachment_table
     f32 pad_13C[3];
     PhotonBlastAttachment *attachments;
-    s16 uv_scroll;      // scrolls the model's strip UVs, advanced 15 a frame
+    s16 uv_scroll; // scrolls the model's strip UVs, advanced 15 a frame
     u8 pad_14E[2];
-    f32 power;          // the summon's level; scales the hits it queues
-    u32 summon_flags;   // bit 0: another summon follows, leave the scene state alone
+    f32 power;        // the summon's level; scales the hits it queues
+    u32 summon_flags; // bit 0: another summon follows, leave the scene state alone
 };
 
 LAYOUT_ASSERT(TPhotonBlastSummon_camera_state, offsetof(TPhotonBlastSummon, camera_state) == 0xFC);

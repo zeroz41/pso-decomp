@@ -19,17 +19,18 @@ public:
     TSetManager(TObject *parent);
     virtual ~TSetManager();
     virtual void run_task();
+
 public:
     static void create();
     static const char *class_name;
     void update_decoration_spawning();
     void apply_floor_set_rows();
-    void post_step();  // empty; run_task calls it after every step
+    void post_step(); // empty; run_task calls it after every step
 
-    s32 step;  // which of run_task's steps (apply_floor_set_rows, update_decoration_spawning) runs
+    s32 step; // which of run_task's steps (apply_floor_set_rows, update_decoration_spawning) runs
 };
-LAYOUT_ASSERT(TSetManagerSize, sizeof(TSetManager) == 0x20);
 
+LAYOUT_ASSERT(TSetManagerSize, sizeof(TSetManager) == 0x20);
 
 // Floor set state: allocated by init_item_drop_tables and released by free_item_drop_tables (a scene callback
 // pair); arrive/depart_floor_population restore and save a floor's set rows around a floor change.
@@ -49,7 +50,12 @@ void free_floor_decorations();
 extern s32 object_condition_count;
 extern s32 enemy_condition_count;
 
-struct IsRoomFreeOfActiveEnemiesRow { s16 type, flags; u8 u4[8]; s16 room; u8 ue[0x3a]; };
+struct IsRoomFreeOfActiveEnemiesRow {
+    s16 type, flags;
+    u8 u4[8];
+    s16 room;
+    u8 ue[0x3a];
+};
 
 s32 link_matching_objects(s16 room, s16 wave);
 s32 find_floor_object_factory(s32 area, s16 *object_type);

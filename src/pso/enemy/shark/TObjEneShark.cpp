@@ -62,7 +62,7 @@ extern s32 shark_render_node_index;
 extern const char *TObjEneShark_name_ref;
 extern __declspec(section ".rodata") char bm_ene_bm1_shark_a_bml_filename[];
 
-void TObjEneShark::run_demo_task() {  }
+void TObjEneShark::run_demo_task() {}
 
 void TObjEneShark::play_death_sound() {
     play_sound_effect(remap_sound_for_area(0x4003A60C), &position, 0, 0);
@@ -198,165 +198,133 @@ void update_particle_by_phase(NJS_OBJECT *) {
 }
 
 void TObjEneShark::render() {
-  s32 res;
-  s32 mode;
-  s32 fade;
-  s32 v28;
-  s16 v27;
-  s16 v26;
-  if (actorFlags & 0x02000000)
-  {
-    return;
-  }
-  mode = 0;
-  if (is_split_screen())
-  {
-    mode = TCameraCtrl::get_camera_mode();
-  }
-  res = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
-  if (res == 0)
-  {
-    return;
-  }
-  fade = 0;
-  if (TObjEneDD::check_v2_mode())
-  {
-    RenderFadeState *f = &camera_fades[mode];
-    f->update();
-    fade = f->updateFromCamera(&body_center);
-  }
-  select_actor_lighting(this);
-  model_render_flags |= 1;
-  set_texture_list(texlist);
-  push_matrix();
-  translate_matrix(0, 0.0f, corpse_offset_y, 0.0f);
-  post_translate_matrix(&position.x);
-  rotate_matrix_y(0, rotation.y);
-  if (check_demo_mode() == 1)
-  {
-    draw_chunk_object(model);
-  }
-  else
-  {
-    switch (this->mode)
-    {
-      case 0:
-      case 1:
-      case 8:
-      case 9:
-      {
-        s16 *p = model->child->sibling->chunk_model->polygon_list;
-        s16 t = p[3];
-        model->child->sibling->chunk_model->polygon_list[3] = (u8) (p[3]);
-        v28 = t;
-      }
-        break;
+    s32 res;
+    s32 mode;
+    s32 fade;
+    s32 v28;
+    s16 v27;
+    s16 v26;
+    if (actorFlags & 0x02000000) {
+        return;
     }
-    if (in_group == 0)
-    {
-      s16 a;
-      s16 b;
-      s16 *p = model->child->sibling->sibling->chunk_model->polygon_list;
-      a = p[2];
-      b = p[3];
-      p[2] = -180;
-      v26 = a;
-      v27 = b;
-      model->child->sibling->sibling->chunk_model->polygon_list[3] = -1;
+    mode = 0;
+    if (is_split_screen()) {
+        mode = TCameraCtrl::get_camera_mode();
     }
-    toggle_particle_effect();
-    shark_render_node_index = 0;
-    set_chunk_model_node_callback(update_particle_by_phase);
-    if (appearing == 1)
-    {
-      if (this->fade.has_visible_opacity())
-      {
-        saved_model_render_flags = model_render_flags;
-        saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-        saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        this->fade.set_flags_and_apply_damage_color();
-        if (defer_render() == 0)
-        {
-          model_render_flags |= 1;
-          draw();
-          model_render_flags &= ~1;
+    res = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
+    if (res == 0) {
+        return;
+    }
+    fade = 0;
+    if (TObjEneDD::check_v2_mode()) {
+        RenderFadeState *f = &camera_fades[mode];
+        f->update();
+        fade = f->updateFromCamera(&body_center);
+    }
+    select_actor_lighting(this);
+    model_render_flags |= 1;
+    set_texture_list(texlist);
+    push_matrix();
+    translate_matrix(0, 0.0f, corpse_offset_y, 0.0f);
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(0, rotation.y);
+    if (check_demo_mode() == 1) {
+        draw_chunk_object(model);
+    } else {
+        switch (this->mode) {
+        case 0:
+        case 1:
+        case 8:
+        case 9: {
+            s16 *p = model->child->sibling->chunk_model->polygon_list;
+            s16 t = p[3];
+            model->child->sibling->chunk_model->polygon_list[3] = (u8)(p[3]);
+            v28 = t;
+        } break;
         }
-        this->fade.clear_flag_and_notify();
-        chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-        chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-        model_render_flags = saved_model_render_flags;
-      }
-    }
-    else
-    {
-      if (fade != 0)
-      {
-        camera_fades[mode].set_flags_and_apply_damage_color();
-      }
-      if (fade != 0)
-      {
-        if (defer_render() == 0)
-        {
-          if (res == 1)
-          {
-            draw();
-          }
-          else
-          {
-            draw_motion_model();
-          }
+        if (in_group == 0) {
+            s16 a;
+            s16 b;
+            s16 *p = model->child->sibling->sibling->chunk_model->polygon_list;
+            a = p[2];
+            b = p[3];
+            p[2] = -180;
+            v26 = a;
+            v27 = b;
+            model->child->sibling->sibling->chunk_model->polygon_list[3] = -1;
         }
-      }
-      else
-        if (res == 1)
-      {
-        draw();
-      }
-      else
-      {
-        draw_motion_model();
-      }
-      if (fade != 0)
-      {
-        camera_fades[mode].clear_flag_and_notify();
-      }
+        toggle_particle_effect();
+        shark_render_node_index = 0;
+        set_chunk_model_node_callback(update_particle_by_phase);
+        if (appearing == 1) {
+            if (this->fade.has_visible_opacity()) {
+                saved_model_render_flags = model_render_flags;
+                saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+                saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+                this->fade.set_flags_and_apply_damage_color();
+                if (defer_render() == 0) {
+                    model_render_flags |= 1;
+                    draw();
+                    model_render_flags &= ~1;
+                }
+                this->fade.clear_flag_and_notify();
+                chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+                chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+                model_render_flags = saved_model_render_flags;
+            }
+        } else {
+            if (fade != 0) {
+                camera_fades[mode].set_flags_and_apply_damage_color();
+            }
+            if (fade != 0) {
+                if (defer_render() == 0) {
+                    if (res == 1) {
+                        draw();
+                    } else {
+                        draw_motion_model();
+                    }
+                }
+            } else if (res == 1) {
+                draw();
+            } else {
+                draw_motion_model();
+            }
+            if (fade != 0) {
+                camera_fades[mode].clear_flag_and_notify();
+            }
+        }
+        set_chunk_model_node_callback(0);
+        end_effect_render();
+        if (in_group == 0) {
+            model->child->sibling->sibling->chunk_model->polygon_list[2] = v26;
+            model->child->sibling->sibling->chunk_model->polygon_list[3] = v27;
+        }
+        switch (this->mode) {
+        case 0:
+        case 1:
+        case 8:
+        case 9:
+            model->child->sibling->chunk_model->polygon_list[3] = v28;
+            break;
+        }
     }
-    set_chunk_model_node_callback(0);
-    end_effect_render();
-    if (in_group == 0)
-    {
-      model->child->sibling->sibling->chunk_model->polygon_list[2] = v26;
-      model->child->sibling->sibling->chunk_model->polygon_list[3] = v27;
-    }
-    switch (this->mode)
-    {
-      case 0:
-      case 1:
-      case 8:
-      case 9:
-        model->child->sibling->chunk_model->polygon_list[3] = v28;
-        break;
-    }
-  }
-  pop_matrix();
-  model_render_flags &= ~1;
-  restore_scene_lighting();
-  switch (this->mode)
-  {
+    pop_matrix();
+    model_render_flags &= ~1;
+    restore_scene_lighting();
+    switch (this->mode) {
     case 0:
     case 1:
     case 8:
     case 9:
-      return;
-    default:
-    {
-      Vec v;
-      v.x = 1.5f;
-      v.y = 1.0f;
-      v.z = 2.0f;
-      draw_ground_shadow(&v, 0);
+        return;
+    default: {
+        Vec v;
+        v.x = 1.5f;
+        v.y = 1.0f;
+        v.z = 2.0f;
+        draw_ground_shadow(&v, 0);
     }
-  }
+    }
 }
 
 __declspec(section ".rodata") char shark_model_name_bm1f_s_wala_body_nj[] = "bm1f_s_wala_body.nj";
@@ -378,35 +346,42 @@ __declspec(section ".rodata") char bm_ene_bm1_shark_bml_filename[] = "bm_ene_bm1
 __declspec(section ".rodata") char shark_class_name_string[] = "TObjEneShark";
 
 const char *bm_ene_bm1_shark_model_names[4] = {
-    shark_model_name_bm1f_s_wala_body_nj, shark_model_name_bm1tl_s_wala_body_nj, shark_model_name_bm1_s_wala_body_nj, NULL,
+    shark_model_name_bm1f_s_wala_body_nj,
+    shark_model_name_bm1tl_s_wala_body_nj,
+    shark_model_name_bm1_s_wala_body_nj,
+    NULL,
 };
 const char *bm_ene_bm1_shark_motion_names[13] = {
-    shark_motion_name_appear_bm1_s_wala_body_njm, shark_motion_name_atackl_bm1_s_wala_body_njm, shark_motion_name_atackr_bm1_s_wala_body_njm, shark_motion_name_damage_bm1_s_wala_body_njm,
-    shark_motion_name_deadb_bm1_s_wala_body_njm, shark_motion_name_dead_bm1_s_wala_body_njm, shark_motion_name_leader_bm1_s_wala_body_njm, shark_motion_name_mihari_bm1_s_wala_body_njm,
-    shark_motion_name_run_bm1_s_wala_body_njm, shark_motion_name_stund_bm1_s_wala_body_njm, shark_motion_name_wakeup_bm1_s_wala_body_njm, shark_motion_name_walk_bm1_s_wala_body_njm,
+    shark_motion_name_appear_bm1_s_wala_body_njm,
+    shark_motion_name_atackl_bm1_s_wala_body_njm,
+    shark_motion_name_atackr_bm1_s_wala_body_njm,
+    shark_motion_name_damage_bm1_s_wala_body_njm,
+    shark_motion_name_deadb_bm1_s_wala_body_njm,
+    shark_motion_name_dead_bm1_s_wala_body_njm,
+    shark_motion_name_leader_bm1_s_wala_body_njm,
+    shark_motion_name_mihari_bm1_s_wala_body_njm,
+    shark_motion_name_run_bm1_s_wala_body_njm,
+    shark_motion_name_stund_bm1_s_wala_body_njm,
+    shark_motion_name_wakeup_bm1_s_wala_body_njm,
+    shark_motion_name_walk_bm1_s_wala_body_njm,
     NULL,
 };
 BmlResourceDescriptor bm_ene_bm1_shark_resource_descriptor = {
     bm_ene_bm1_shark_bml_filename, bm_ene_bm1_shark_model_names, bm_ene_bm1_shark_motion_names, 3, 12,
 };
 TObjMotionAction shark_action_table[11] = {
-    { MOTION_MODE_LOOP, 0, 9, 0.6f, 0x1 },
-    { MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x20 },
-    { MOTION_MODE_LOOP, 2, 11, 1.0f, 0x1 },
-    { MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4 },
-    { MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x4 },
-    { MOTION_MODE_LOOP, 0, 8, 1.0f, 0x1 },
-    { MOTION_MODE_CHAIN, 0, 3, 1.0f, 0x8 },
-    { MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x20 },
-    { MOTION_MODE_ONCE, 0, 5, 0.6f, 0x10 },
-    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10 },
+    { MOTION_MODE_LOOP, 0, 9, 0.6f, 0x1 },   { MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x20 },
+    { MOTION_MODE_LOOP, 2, 11, 1.0f, 0x1 },  { MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x4 },  { MOTION_MODE_LOOP, 0, 8, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 3, 1.0f, 0x8 },  { MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x20 },
+    { MOTION_MODE_ONCE, 0, 5, 0.6f, 0x10 },  { MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10 },
     { MOTION_MODE_CHAIN, 0, 6, 0.6f, 0x20 },
 };
 // Per-subtype movement parameters the ctor points movementParameters at.
 EnemyMoveParams shark_movement_params[3] = {
-    {225.0f, 0.75f, 0x400, {0, 0x1E0000, 1, 0}},
-    {250.0f, 0.9f, 0x400, {0, 0x1E0000, 1, 0}},
-    {300.0f, 1.0f, 0x400, {0, 0x1E0000, 1, 0}},
+    { 225.0f, 0.75f, 0x400, { 0, 0x1E0000, 1, 0 } },
+    { 250.0f, 0.9f, 0x400, { 0, 0x1E0000, 1, 0 } },
+    { 300.0f, 1.0f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
 // Per-subtype collision body the ctor hands init_collision_body_parts.
 CollisionBody shark_collision_body_table[3] = {
@@ -454,14 +429,19 @@ void TObjEneShark::free_resources() {
 void TObjEneShark::load_resources() {
     s32 i;
     if (TObjEneDD::check_v2_mode()) {
-        shark_bml_resource = load_enemy_bml_resource_named(&bm_ene_bm1_shark_resource_descriptor, bm_ene_bm1_shark_a_bml_filename);
+        shark_bml_resource =
+            load_enemy_bml_resource_named(&bm_ene_bm1_shark_resource_descriptor, bm_ene_bm1_shark_a_bml_filename);
     } else {
         shark_bml_resource = new BmlResource(1, &bm_ene_bm1_shark_resource_descriptor, 0, 0, NULL);
     }
     shark_attack_motion_3_trail = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
     shark_attack4_trail_buffer = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
-    shark_attack_motion_3_trail->sample_two_nodes(shark_bml_resource->models->model, (NJS_MOTION *)shark_bml_resource->motions[shark_action_table[3].motion].motion, 5, 8);
-    shark_attack4_trail_buffer->sample_two_nodes(shark_bml_resource->models->model, (NJS_MOTION *)shark_bml_resource->motions[shark_action_table[4].motion].motion, 10, 13);
+    shark_attack_motion_3_trail->sample_two_nodes(
+        shark_bml_resource->models->model,
+        (NJS_MOTION *)shark_bml_resource->motions[shark_action_table[3].motion].motion, 5, 8);
+    shark_attack4_trail_buffer->sample_two_nodes(
+        shark_bml_resource->models->model,
+        (NJS_MOTION *)shark_bml_resource->motions[shark_action_table[4].motion].motion, 10, 13);
     shark_resource_node = new player_stats *[3];
     shark_resource_buf = new AttackParams *[3];
     shark_resource_data = new ActorParamBlock *[3];
@@ -483,8 +463,8 @@ void TObjEneShark::load_resources() {
         s16 ids[3] = { 0x2F, 0x30, 0x31 };
         NpcAnimationBinding anim = { shark_bml_resource->motions, shark_action_table, 0, 2, 12 };
         for (i = 0; i < ARRAY_COUNT(ids); i++) {
-            TObjNpcEnemy::register_animated_chunk(ids[i], shark_bml_resource->models[i].model, shark_bml_resource->models[i].texlist, &anim,
-                7.5f, 0.0f);
+            TObjNpcEnemy::register_animated_chunk(ids[i], shark_bml_resource->models[i].model,
+                                                  shark_bml_resource->models[i].texlist, &anim, 7.5f, 0.0f);
         }
     }
 }
@@ -528,14 +508,14 @@ s32 TObjEneMoja::calc_technique_level() {
     return v;
 }
 
-void moja_run_task_stub(void *) {  }
+void moja_run_task_stub(void *) {}
 
 void TObjEneShark::set_model_variant(s32 i) {
     model = shark_bml_resource->models[i].model;
     texlist = shark_bml_resource->models[i].texlist;
 }
 
-void TObjEneBeastBase::play_group_chase_sound() {  }
+void TObjEneBeastBase::play_group_chase_sound() {}
 
 TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBeastBase(parent) {
     s32 color;
@@ -610,7 +590,6 @@ TObjEneShark::TObjEneShark(TObject *parent, EnemyPlacement *setData) : TObjEneBe
     }
     clear_lobby_object_state();
 }
-
 
 const char *TObjEneShark_name_ref = shark_class_name_string;
 

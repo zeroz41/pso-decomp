@@ -13,11 +13,11 @@ struct TObjLazerFence4 : public TObjCollidable {
     virtual ~TObjLazerFence4();
     void wait_for_switch();
     virtual s32 update_object_view_visibility(f32, f32);
-    u32 state;            // 0 closed (beam drawn, blocking), 1 open (switch set)
-    f32 animation_frame;  // the beam motion's frame
+    u32 state;           // 0 closed (beam drawn, blocking), 1 open (switch set)
+    f32 animation_frame; // the beam motion's frame
     u8 _padB4[0x4];
-    u16 color_slot;       // beam colour, from scale.x (0-3)
-    u16 id;               // set_params[0]: the floor switch that opens it
+    u16 color_slot; // beam colour, from scale.x (0-3)
+    u16 id;         // set_params[0]: the floor switch that opens it
     virtual void run_task();
     void init_models();
     void draw();
@@ -25,10 +25,10 @@ struct TObjLazerFence4 : public TObjCollidable {
     void reset_if_door_closed();
     virtual void render();
     static void *create(ObjectSetData *set_data);
-    NJS_OBJECT *beam_model;  // drawn posed by motion
-    NJS_OBJECT *post_model;  // the posts, drawn alone when open
+    NJS_OBJECT *beam_model; // drawn posed by motion
+    NJS_OBJECT *post_model; // the posts, drawn alone when open
     NJS_MOTION *motion;
-    GinjaModel *beam_nodes[12];    // the beam model's pieces, recoloured by color_slot
+    GinjaModel *beam_nodes[12]; // the beam model's pieces, recoloured by color_slot
 };
 
 LAYOUT_ASSERT(TObjLazerFence4_size, sizeof(TObjLazerFence4) == 0xF8);

@@ -21,7 +21,7 @@
 #include "fused.h"
 
 const char *TLoadingCur::class_name = "TLoadingCur";
-extern const Angle3 zero_particle_angles = {0, 0, 0};
+extern const Angle3 zero_particle_angles = { 0, 0, 0 };
 
 TLoadingCur::TLoadingCur(TObject *parent, Vec *pos) : TObject(parent) {
     Angle3 angles;
@@ -57,6 +57,7 @@ TLoadingCur::~TLoadingCur() {
 
 #pragma push
 #pragma fp_contract on
+
 void TLoadingCur::run_task() {
     f32 x;
     f32 y;
@@ -114,10 +115,13 @@ void TLoadingCur::run_task() {
         }
     }
 }
+
 #pragma pop
 #pragma pop
 
-void TLoadingCur::render() { keep_on_screen(); }
+void TLoadingCur::render() {
+    keep_on_screen();
+}
 
 void TLoadingCur::keep_on_screen() {
     f32 screen[2];

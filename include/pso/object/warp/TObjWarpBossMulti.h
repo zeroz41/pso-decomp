@@ -33,13 +33,13 @@ struct TObjWarpBossMulti : public TObjAreaWarp {
     static s32 get_boss_warp_flag();
     // Field names follow the get_boss_warp_* getters init_warp_params stores; the rest are inferred.
     s32 player_in_range[4];         // per player slot: a local player stands within warp_range + 25 (run_task)
-    NJS_OBJECT *base_model;                 // get_boss_warp_base_model(), drawn with model_handle's textures
-    NJS_OBJECT *confirmation_model;         // get_boss_warp_confirmation_model(), drawn with motion while state == 0
-    NJS_OBJECT *warp_model;                 // get_boss_warp_model(), drawn with bml_motion while state == 1
-    NJS_MOTION *motion;        // get_boss_warp_motion()
-    NJS_MOTION *bml_motion;    // get_boss_warp_bml_motion()
-    NJS_TEXLIST *model_handle;               // get_boss_warp_base_textures(): textures of base_model
-    NJS_TEXLIST *effect_textures;            // get_boss_warp_effect_textures(): textures of the two animated models
+    NJS_OBJECT *base_model;         // get_boss_warp_base_model(), drawn with model_handle's textures
+    NJS_OBJECT *confirmation_model; // get_boss_warp_confirmation_model(), drawn with motion while state == 0
+    NJS_OBJECT *warp_model;         // get_boss_warp_model(), drawn with bml_motion while state == 1
+    NJS_MOTION *motion;             // get_boss_warp_motion()
+    NJS_MOTION *bml_motion;         // get_boss_warp_bml_motion()
+    NJS_TEXLIST *model_handle;      // get_boss_warp_base_textures(): textures of base_model
+    NJS_TEXLIST *effect_textures;   // get_boss_warp_effect_textures(): textures of the two animated models
     s32 state;                      // 1 once the key_id floor switch is set: the warp is usable
     s32 key_id;                     // floor switch, printed as "<- KEY ID : %d"; -1 for none
     f32 frame;                      // animation frame, + frame_step per run_task

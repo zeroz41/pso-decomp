@@ -29,14 +29,18 @@ struct TObjNpcBase : public TObjEnemy {
     void set_object_number(s32 number);
     virtual void run_move_action();
     virtual void run_idle_action();
-    virtual s32 is_target_in_attack_range() { return 0; }
+
+    virtual s32 is_target_in_attack_range() {
+        return 0;
+    }
+
     virtual void refresh_target();
     u8 pad_374[0x10];
-    s32 home_rotation_y;        // rotation_y on setup; update_standing turns back to it
+    s32 home_rotation_y; // rotation_y on setup; update_standing turns back to it
     s32 pad_388;
-    s32 uses_area_flags;        // disp flags >= 1000: read from the area quest's registers
-    s32 visible;                // the disp on/off quest registers allow drawing
-    s32 draws_chunk_model;      // lobby NPCs draw `model` as a chunk object
+    s32 uses_area_flags;   // disp flags >= 1000: read from the area quest's registers
+    s32 visible;           // the disp on/off quest registers allow drawing
+    s32 draws_chunk_model; // lobby NPCs draw `model` as a chunk object
     f32 view_distance;
     f32 view_radius;
     s32 disp_on_flag;           // quest register that shows the NPC (0: always shown)

@@ -62,21 +62,21 @@ extern "C" {
 
 EnemyMoveParams bm3_fly_nest_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody bm3_flynest_collider_params[1] = {
-    {{0.0f, 0.0f, 0.0f}, 10.0f, 0.0f, 0, 0x8003},
+    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003 },
 };
 const char *bm_ene_bm3_fly_model_names[3] = { "bm3_fly_body.nj", "bm3_s_nest.nj", NULL };
-const char *bm_ene_bm3_fly_motion_names[16] = { "atack_bm3_fly_body.njm", "damage_bm3_fly_body.njm", "dam_bm3_s_nest.njm", "dead_bm3_fly_body.njm", "dead_bm3_s_nest.njm", "down_bm3_s_nest.njm", "dwndam_bm3_s_nest.njm", "dwnexit_bm3_s_nest.njm", "dwnwait_bm3_s_nest.njm", "exit_bm3_s_nest.njm", "fly_bm3_fly_body.njm", "land_bm3_s_nest.njm", "move_bm3_fly_body.njm", "trance_bm3_s_nest.njm", "wait_bm3_s_nest.njm", NULL };
-BmlResourceDescriptor bm3_fly_nest_resource_desc = { "bm_ene_bm3_fly.bml", bm_ene_bm3_fly_model_names, bm_ene_bm3_fly_motion_names, 2, 15 };
+const char *bm_ene_bm3_fly_motion_names[16] = {
+    "atack_bm3_fly_body.njm", "damage_bm3_fly_body.njm", "dam_bm3_s_nest.njm",    "dead_bm3_fly_body.njm",
+    "dead_bm3_s_nest.njm",    "down_bm3_s_nest.njm",     "dwndam_bm3_s_nest.njm", "dwnexit_bm3_s_nest.njm",
+    "dwnwait_bm3_s_nest.njm", "exit_bm3_s_nest.njm",     "fly_bm3_fly_body.njm",  "land_bm3_s_nest.njm",
+    "move_bm3_fly_body.njm",  "trance_bm3_s_nest.njm",   "wait_bm3_s_nest.njm",   NULL
+};
+BmlResourceDescriptor bm3_fly_nest_resource_desc = { "bm_ene_bm3_fly.bml", bm_ene_bm3_fly_model_names,
+                                                     bm_ene_bm3_fly_motion_names, 2, 15 };
 TObjMotionAction bm3_flynest_hit_action_table[10] = {
-    { MOTION_MODE_LOOP, 0, 14, 0.3f, 0 },
-    { MOTION_MODE_ONCE, 0, 9, 0.7f, 0 },
-    { MOTION_MODE_ONCE, 0, 2, 1.0f, 0 },
-    { MOTION_MODE_ONCE, 0, 5, 0.5f, 0 },
-    { MOTION_MODE_LOOP, 0, 8, 0.3f, 0 },
-    { MOTION_MODE_ONCE, 0, 7, 0.7f, 0 },
-    { MOTION_MODE_ONCE, 0, 6, 1.0f, 0 },
-    { MOTION_MODE_ONCE, 0, 4, 0.3f, 0 },
-    { MOTION_MODE_LOOP, 0, 13, 0.3f, 0 },
+    { MOTION_MODE_LOOP, 0, 14, 0.3f, 0 }, { MOTION_MODE_ONCE, 0, 9, 0.7f, 0 }, { MOTION_MODE_ONCE, 0, 2, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 5, 0.5f, 0 },  { MOTION_MODE_LOOP, 0, 8, 0.3f, 0 }, { MOTION_MODE_ONCE, 0, 7, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 6, 1.0f, 0 },  { MOTION_MODE_ONCE, 0, 4, 0.3f, 0 }, { MOTION_MODE_LOOP, 0, 13, 0.3f, 0 },
     { MOTION_MODE_ONCE, 0, 11, 0.2f, 0 },
 };
 static const s32 bm3_fly_nest_attachment_sample_table[8] = { 2, 4, 9, 11, 16, 18, 24, 26 };
@@ -111,7 +111,9 @@ void TObjEneBm3FlyNest::init_vertex_table() {
     fly_nest_vertex_list.count = 2;
 }
 
-TObjEneBm3FlyNest_CarryFly::TObjEneBm3FlyNest_CarryFly(TObject *parent, Vec *origin, Vec *target, Vec *unused, s32 *arrived, s32 index) : TObject(parent) {
+TObjEneBm3FlyNest_CarryFly::TObjEneBm3FlyNest_CarryFly(TObject *parent, Vec *origin, Vec *target, Vec *unused,
+                                                       s32 *arrived, s32 index)
+    : TObject(parent) {
     Vec v;
     m_name = TObjEneBm3FlyNest_CarryFly::name;
     this->origin = origin;
@@ -121,12 +123,12 @@ TObjEneBm3FlyNest_CarryFly::TObjEneBm3FlyNest_CarryFly(TObject *parent, Vec *ori
     VecCopy(&v, this->origin);
     subtract_vector(&v, this->target);
     normalize_vector_safe(&v);
-    angle = (s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
+    angle = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z));
     offset.x = 6.0f * v.x;
     offset.y = 6.0f;
     offset.z = 6.0f * v.z;
     motion = bm3_fly_nest_bml->motions[10].motion;
-    frame = (f32) (this->index * 2);
+    frame = (f32)(this->index * 2);
     pad_3c = 1.0f;
     pad_44 = 0;
     velocity.x = 0.0f;
@@ -204,6 +206,7 @@ void TObjEneBm3FlyNest_CarryFly::run_task() {
         break;
     }
 }
+
 #pragma fp_contract reset
 
 void TObjEneBm3FlyNest_CarryFly::render() {
@@ -246,7 +249,8 @@ void TObjEneBm3FlyNest::load_resources() {
         NpcAnimationBinding anim = { NULL, bm3_flynest_hit_action_table, 0, 8, 10 };
         anim.motions = bm3_fly_nest_bml->motions;
         models = bm3_fly_nest_bml->models;
-        TObjNpcEnemy::register_animated_chunk(8, models[1].model, models[0].texlist, &anim, bm3_flynest_collider_params[0].radius, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(8, models[1].model, models[0].texlist, &anim,
+                                              bm3_flynest_collider_params[0].radius, 0.0f);
     }
 }
 
@@ -262,7 +266,9 @@ void TObjEneBm3FlyNest::free_fly() {
     }
 }
 
-BmlResource *TObjEneBm3FlyNest::get_bml_resource() { return bm3_fly_nest_bml; }
+BmlResource *TObjEneBm3FlyNest::get_bml_resource() {
+    return bm3_fly_nest_bml;
+}
 
 #pragma push
 #pragma opt_loop_invariants off
@@ -332,7 +338,6 @@ TObjEneBm3FlyNest::~TObjEneBm3FlyNest() {
     free_collision_body_parts(this);
 }
 
-
 void TObjEneBm3FlyNest::run_task() {
     if (check_demo_mode()) {
         init();
@@ -385,7 +390,7 @@ void TObjEneBm3FlyNest::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-void TObjEneBm3FlyNest::refresh_target() {  }
+void TObjEneBm3FlyNest::refresh_target() {}
 
 void TObjEneBm3FlyNest::run_death_reaction() {
     s16 m;
@@ -417,11 +422,15 @@ void TObjEneBm3FlyNest::run_hit_reaction() {
     }
 }
 
-void TObjEneBm3FlyNest::run_miss_reaction() {  }
+void TObjEneBm3FlyNest::run_miss_reaction() {}
 
-void TObjEneBm3FlyNest::copy_pos() { VecCopy(&center, &body_center); }
+void TObjEneBm3FlyNest::copy_pos() {
+    VecCopy(&center, &body_center);
+}
 
-void TObjEneBm3FlyNest::update_body_colliders() { set_part_local_pos(&body_center, 0); }
+void TObjEneBm3FlyNest::update_body_colliders() {
+    set_part_local_pos(&body_center, 0);
+}
 
 void TObjEneBm3FlyNest::update_replenish() {
     s32 room_left;
@@ -461,7 +470,7 @@ s32 TObjEneBm3FlyNest::has_pending_spawns() {
 }
 
 void TObjEneBm3FlyNest::spawn_child() {
-    Vec velocity = {0.0f, 3.0f, 0.0f};
+    Vec velocity = { 0.0f, 3.0f, 0.0f };
     Vec pos;
     s32 n;
     if (child_count <= 6) {
@@ -530,7 +539,8 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
             if (counter == 1) {
                 *cnt = 0;
                 for (i = 0; i < 6; i++) {
-                    new TObjEneBm3FlyNest_CarryFly(this, &carry_origins[i], &attachment_points[1], &position, cnt, i + 1);
+                    new TObjEneBm3FlyNest_CarryFly(this, &carry_origins[i], &attachment_points[1], &position, cnt,
+                                                   i + 1);
                 }
             }
             height_offset = height_offset - FUSED_MUL_ADD(0.3f, (1.0f + sin_table_lookup(descent_wave)), 0.2f);
@@ -564,6 +574,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
         break;
     }
 }
+
 #pragma fp_contract reset
 
 void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
@@ -731,6 +742,7 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
         break;
     }
 }
+
 #pragma pop
 
 void TObjEneBm3FlyNest::update_state(s32 reason) {
@@ -827,7 +839,6 @@ void TObjEneBm3FlyNest::handle_motion_event(s32 reason) {
         break;
     }
 }
-
 
 void TObjEneBm3FlyNest::state_dying(s32 reason) {
     Vec v;
@@ -938,15 +949,22 @@ void TObjEneBm3FlyNest::remove_child(TObjEneBm3Fly *child) {
     }
 }
 
-Vec *TObjEneBm3FlyNest::get_spawn_point() { return &attachment_points[1]; }
+Vec *TObjEneBm3FlyNest::get_spawn_point() {
+    return &attachment_points[1];
+}
 
-s32 TObjEneBm3FlyNest::copy_target_state(s32 sound_id) { return remap_sound_for_area(sound_id); }
+s32 TObjEneBm3FlyNest::copy_target_state(s32 sound_id) {
+    return remap_sound_for_area(sound_id);
+}
 
-void TObjEneBm3FlyNest::init() { init_params(); }
+void TObjEneBm3FlyNest::init() {
+    init_params();
+}
 
 void TObjEneBm3FlyNest::capture_attachment(NJS_OBJECT *object) {
     switch (bm3_fly_nest_node_index) {
-    case 36: case 45:
+    case 36:
+    case 45:
         forward_transform_to_view(&bm3_fly_nest_attachment_sample_origin, TObjEneBm3FlyNest_attachment_point_ptr++);
         break;
     }
@@ -1002,7 +1020,7 @@ void TObjEneBm3FlyNest::render() {
                 }
             }
             if (mode != 9) {
-                Vec v = {5.0f, 1.0f, 5.0f};
+                Vec v = { 5.0f, 1.0f, 5.0f };
                 if (mode == 0) {
                     t = 10.0f / (height_offset - 2.0f);
                     if (t < 1.0f && t > 0.0f) {
@@ -1087,7 +1105,7 @@ void TObjEneBm3FlyNest::render_with_state_debug() {
         break;
     }
     if (this->update_object_view_visibility(500.0f, 120.0f) != 0) {
-        Vec v = {5.0f, 1.0f, 5.0f};
+        Vec v = { 5.0f, 1.0f, 5.0f };
         draw_ground_shadow(&v, 1);
         set_texture_list(this->texlist);
         push_matrix();

@@ -18,9 +18,11 @@ struct gc_tag {
     gc_tag();
     ~gc_tag();
     void init();
+
     void bswap() {
         bswap_16((u16 *)&tag2);
     };
+
     // Out-of-line copy for the action palette tags (TPlyDispConfigSmth rows).
     void bswap_disp_config_field();
     // As an action palette tag: whether player can use the action of kind tag0, index tag1.
@@ -55,6 +57,7 @@ public:
     u8 m_tag1;
     u16 m_tag2;
     u32 m_guildcard_number;
+
 public:
     static void bswap_lobby_entry(void *entry);
 };

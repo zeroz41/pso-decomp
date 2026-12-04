@@ -20,6 +20,7 @@ public:
     f32 line_depth;
     s32 render_mode;
 };
+
 LAYOUT_ASSERT(TAdDrawLineCtrlSize, sizeof(TAdDrawLineCtrl) == 0x2C);
 LAYOUT_ASSERT(TAdDrawLineCtrlDataOffset, offsetof(TAdDrawLineCtrl, line_data) == 0x1C);
 LAYOUT_ASSERT(TAdDrawLineCtrlRootOffset, offsetof(TAdDrawLineCtrl, child_root) == 0x20);

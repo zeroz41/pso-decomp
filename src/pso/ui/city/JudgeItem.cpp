@@ -10,12 +10,15 @@
 #include "pso/item/item_create.h"
 
 // Grind/percentage steps picked by the JudgeItem appraisal rolls.
-static const s8 item_appraisal_adjust_table[] = {-10, -5, -3, -2, -1, 0, 1, 2, 3, 5, 10, 0};
+static const s8 item_appraisal_adjust_table[] = { -10, -5, -3, -2, -1, 0, 1, 2, 3, 5, 10, 0 };
 
 ItemAppraisalRules *item_appraisal_rules;
 s32 item_appraisal_favored_weapon;
 s32 item_appraisal_score;
-void load_judge_item(void) { item_appraisal_rules = static_cast<ItemAppraisalRules *>(create_named_object("JudgeItem.rel")); }
+
+void load_judge_item(void) {
+    item_appraisal_rules = static_cast<ItemAppraisalRules *>(create_named_object("JudgeItem.rel"));
+}
 
 void free_judge_item() {
     if (item_appraisal_rules != NULL) {

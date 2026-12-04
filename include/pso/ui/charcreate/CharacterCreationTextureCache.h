@@ -16,8 +16,8 @@ struct CharacterTextureLoadSet {
     NJS_TEXNAME entries[8];
     NJS_TEXLIST list;
 
-    void build_appearance_texture_names(CharacterAppearanceFields *appearance,
-        CharacterClassAppearance *definition, CharacterTextureList *source);
+    void build_appearance_texture_names(CharacterAppearanceFields *appearance, CharacterClassAppearance *definition,
+                                        CharacterTextureList *source);
 };
 
 struct CreationTextureLoadSlot {
@@ -44,7 +44,9 @@ struct CreationTextureCacheEntry {
     // Releases the texture lists of the parts that finished loading.
     void release_texture_lists();
 };
+
 enum { CREATION_TEXTURE_CACHE_CAPACITY = 128 };
+
 LAYOUT_ASSERT(CreationTextureLoadSlot_size, sizeof(CreationTextureLoadSlot) == 0x174);
 LAYOUT_ASSERT(CharacterTextureLoadSet_size, sizeof(CharacterTextureLoadSet) == 0x16C);
 LAYOUT_ASSERT(CharacterTextureLoadSet_entries, offsetof(CharacterTextureLoadSet, entries) == 0x104);
@@ -55,8 +57,8 @@ LAYOUT_ASSERT(CreationTextureCacheEntry_size, sizeof(CreationTextureCacheEntry) 
 LAYOUT_ASSERT(CreationTextureCacheEntry_hair, offsetof(CreationTextureCacheEntry, hair_textures) == 0x10);
 LAYOUT_ASSERT(CreationTextureCacheEntry_head, offsetof(CreationTextureCacheEntry, head_textures) == 0x184);
 LAYOUT_ASSERT(CreationTextureCacheEntry_body, offsetof(CreationTextureCacheEntry, body_textures) == 0x2F8);
-void bind_appearance_texture_lists(CharacterTextureLoadSet *hair,
-    CharacterTextureLoadSet *head, CharacterTextureLoadSet *body, CharacterAppearanceFields *appearance);
+void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextureLoadSet *head,
+                                   CharacterTextureLoadSet *body, CharacterAppearanceFields *appearance);
 extern CreationHeadModelStates creation_head_shape_destination;
 extern CreationHeadModelStates creation_head_shape_samples[7];
 extern CreationBodyModelStates creation_body_shape_destination;

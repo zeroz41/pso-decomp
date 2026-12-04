@@ -11,11 +11,12 @@ public:
     TTimedSoundEffect(Vec *pos, s16 frames, s32 sound, s32 pitch, TObject *parent);
     virtual ~TTimedSoundEffect();
     virtual void run_task();
-    s16 frames; // name inferred: run_task destroys the object once age passes it
-    s16 age; // name inferred: counted up by run_task
-    s32 sound; // name inferred: the sound effect id play_sound_effect takes
+    s16 frames;       // name inferred: run_task destroys the object once age passes it
+    s16 age;          // name inferred: counted up by run_task
+    s32 sound;        // name inferred: the sound effect id play_sound_effect takes
     s32 sound_handle; // name inferred: play_sound_effect's result, stopped by the dtor
 };
+
 LAYOUT_ASSERT(TTimedSoundEffect_size, sizeof(TTimedSoundEffect) == 0x28);
 
 #endif

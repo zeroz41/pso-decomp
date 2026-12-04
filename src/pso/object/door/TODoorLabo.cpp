@@ -38,7 +38,6 @@
 struct BmlResource;
 struct NJS_TEXLIST;
 
-
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
@@ -46,19 +45,26 @@ struct NJS_TEXLIST;
 extern "C" {
 __declspec(section ".data") const char *bm_o_door_seabed01_model_names[2] = { "fs_obj_doorx4_atui.gj", NULL };
 __declspec(section ".data") const char *bm_o_door_seabed01_motion_names[2] = { "fs_obj_doorx4_atui.njm", NULL };
-BmlResourceDescriptor bm_o_door_seabed01_resource_descriptor = { "bm_o_door_seabed01.bml", bm_o_door_seabed01_model_names, bm_o_door_seabed01_motion_names, 1, 1 };
+BmlResourceDescriptor bm_o_door_seabed01_resource_descriptor = { "bm_o_door_seabed01.bml",
+                                                                 bm_o_door_seabed01_model_names,
+                                                                 bm_o_door_seabed01_motion_names, 1, 1 };
 __declspec(section ".data") const char *bm_o_door_seabed01_u_model_names[2] = { "fs_obj_doorx4_u.gj", NULL };
 __declspec(section ".data") const char *bm_o_door_seabed01_u_motion_names[2] = { "fs_obj_doorx4_u.njm", NULL };
-BmlResourceDescriptor bm_o_door_seabed01_u_resource_descriptor = { "bm_o_door_seabed01_u.bml", bm_o_door_seabed01_u_model_names, bm_o_door_seabed01_u_motion_names, 1, 1 };
-__declspec(section ".data") const char *bm_obj_door_labo_model_names[3] = { "obj_o_labodoor_l.gj", "obj_o_labodoor_l2.gj", NULL };
+BmlResourceDescriptor bm_o_door_seabed01_u_resource_descriptor = { "bm_o_door_seabed01_u.bml",
+                                                                   bm_o_door_seabed01_u_model_names,
+                                                                   bm_o_door_seabed01_u_motion_names, 1, 1 };
+__declspec(section ".data")
+const char *bm_obj_door_labo_model_names[3] = { "obj_o_labodoor_l.gj", "obj_o_labodoor_l2.gj", NULL };
 __declspec(section ".data") const char *bm_obj_door_labo_motion_names[2] = { "obj_o_labodoor_l.njm", NULL };
-BmlResourceDescriptor labo_door_resource_descriptor = { "bm_obj_door_labo.bml", bm_obj_door_labo_model_names, bm_obj_door_labo_motion_names, 2, 1 };
+BmlResourceDescriptor labo_door_resource_descriptor = { "bm_obj_door_labo.bml", bm_obj_door_labo_model_names,
+                                                        bm_obj_door_labo_motion_names, 2, 1 };
 __declspec(section ".data") const char *bm_obj_labodoor_nrm_model_names[2] = { "obj_m_cdoor_l.gj", NULL };
 __declspec(section ".data") const char *bm_obj_labodoor_nrm_motion_names[2] = { "obj_m_cdoor_l.njm", NULL };
-BmlResourceDescriptor labo_door_resource_descriptor_2 = { "bm_obj_labodoor_nrm.bml", bm_obj_labodoor_nrm_model_names, bm_obj_labodoor_nrm_motion_names, 1, 1 };
+BmlResourceDescriptor labo_door_resource_descriptor_2 = { "bm_obj_labodoor_nrm.bml", bm_obj_labodoor_nrm_model_names,
+                                                          bm_obj_labodoor_nrm_motion_names, 1, 1 };
 }
 CollisionBody labo_door_collision_body_parts[] = {
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 // The BML archives and texture lists the door classes load and free (TODoorFourLightSeabed,
 // TODoorFourLightSeabedU, TODoorLabo, TODoorLaboNormal), in address order.
@@ -88,9 +94,7 @@ TODoorFourLightBase::TODoorFourLightBase(TObject *parent, ObjectSetData *set_dat
     light_count = 0;
 }
 
-TODoorFourLightBase::~TODoorFourLightBase() {
-
-}
+TODoorFourLightBase::~TODoorFourLightBase() {}
 
 void TODoorFourLightBase::render() {
     if (update_object_view_visibility(view_range, model_radius) != 1) {
@@ -265,20 +269,20 @@ void TODoorFourLightBase::update_door_switch_state() {
 
 void TODoorFourLightBase::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32) (this->door_flags | 1);
+        this->door_flags = (s32)(this->door_flags | 1);
     }
 }
 
 s32 TODoorFourLightBase::init_door_switch_binding() {
     s32 switch_id;
 
-    this->switch_id = (s32) this->set_params[0];
+    this->switch_id = (s32)this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
         this->lock_mode = 0;
     } else if (switch_id < 0) {
         this->lock_mode = 1;
-    } else if ((s32) this->set_params[2] < 0) {
+    } else if ((s32)this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
             this->lock_mode = 3;
         } else {
@@ -291,10 +295,10 @@ s32 TODoorFourLightBase::init_door_switch_binding() {
 }
 
 void TODoorFourLightBase::clamp_light_index() {
-    if ((s32) this->set_params[1] < 0) {
+    if ((s32)this->set_params[1] < 0) {
         this->set_params[1] = 0;
     }
-    if ((s32) this->set_params[1] > 4) {
+    if ((s32)this->set_params[1] > 4) {
         this->set_params[1] = 4;
     }
     light_count = this->set_params[1];
@@ -333,10 +337,12 @@ void free_seabed_four_light_door_resources() {
         door_labo_bml_resource = NULL;
     }
 }
-const char *door_four_light_seabed_class_name = "TODoorFourLightSeabed";
-const FourLightNodeTable door_four_light_seabed_index_table = {{2, 4, 9, 11, 3, 5, 10, 12}};
 
-TODoorFourLightSeabed::TODoorFourLightSeabed(TObject *parent, ObjectSetData *set_data) : TODoorFourLightBase(parent, set_data) {
+const char *door_four_light_seabed_class_name = "TODoorFourLightSeabed";
+const FourLightNodeTable door_four_light_seabed_index_table = { { 2, 4, 9, 11, 3, 5, 10, 12 } };
+
+TODoorFourLightSeabed::TODoorFourLightSeabed(TObject *parent, ObjectSetData *set_data)
+    : TODoorFourLightBase(parent, set_data) {
     s32 i;
     m_name = door_four_light_seabed_class_name;
     init_collision_body_parts(this, labo_door_collision_body_parts, 1);
@@ -403,9 +409,10 @@ void free_seabed_u_four_light_door_resources() {
 }
 
 const char *odoor_four_light_seabed_u_class_name = "TODoorFourLightSeabedU";
-const FourLightNodeTable door_four_light_seabed_u_table = {{2, 4, 7, 9, 3, 5, 8, 10}};
+const FourLightNodeTable door_four_light_seabed_u_table = { { 2, 4, 7, 9, 3, 5, 8, 10 } };
 
-TODoorFourLightSeabedU::TODoorFourLightSeabedU(TObject *parent, ObjectSetData *set_data) : TODoorFourLightBase(parent, set_data) {
+TODoorFourLightSeabedU::TODoorFourLightSeabedU(TObject *parent, ObjectSetData *set_data)
+    : TODoorFourLightBase(parent, set_data) {
     s32 i;
     m_name = odoor_four_light_seabed_u_class_name;
     init_collision_body_parts(this, labo_door_collision_body_parts, 1);
@@ -445,7 +452,7 @@ void load_labo_door_resources(void) {
 }
 
 const char *odoor_labo_class_name = "TODoorLabo";
-const FourLightNodeTable door_labo_link_table = {{1, -1, -1, -1, 4, -1, -1, -1}};
+const FourLightNodeTable door_labo_link_table = { { 1, -1, -1, -1, 4, -1, -1, -1 } };
 
 void free_labo_door_resources(void) {
     if (labo_door_red_textures != NULL) {
@@ -500,7 +507,7 @@ NJS_TEXLIST *TODoorLabo::get_lit_textures() {
 }
 
 void TODoorLabo::init_model_by_type() {
-    s32 tbl[2] = {0, 1};
+    s32 tbl[2] = { 0, 1 };
     if (this->set_params[1] < 0) {
         this->set_params[1] = 0;
     }
@@ -547,7 +554,7 @@ TODoorLaboNormal::TODoorLaboNormal(TObject *parent, ObjectSetData *set_data) : T
     animation_end_frame = (f32)motion->nbFrame - 1.0f;
     animation_step = 0.5f;
     {
-        FourLightNodeTable t = {{1, -1, -1, -1, 4, -1, -1, -1}};
+        FourLightNodeTable t = { { 1, -1, -1, -1, 4, -1, -1, -1 } };
         for (i = 0; i < ARRAY_COUNT(t.node); i++) {
             if (t.node[i] != -1) {
                 light_nodes[i] = NULL;
@@ -571,4 +578,6 @@ NJS_TEXLIST *TODoorLaboNormal::get_lit_textures() {
     return door_labo_normal_green_texture_list;
 }
 
-void TODoorLaboNormal::load_model() { model = get_bml_model(door_labo_model_archive, 0); }
+void TODoorLaboNormal::load_model() {
+    model = get_bml_model(door_labo_model_archive, 0);
+}

@@ -14,13 +14,13 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-const char *bm_fs_obj_hanger_moto_model_names[] = {"fs_obj_hanger_moto.gj", NULL};
-const char *bm_fs_obj_hanger_moto_motion_names[] = {NULL};
+const char *bm_fs_obj_hanger_moto_model_names[] = { "fs_obj_hanger_moto.gj", NULL };
+const char *bm_fs_obj_hanger_moto_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_hanger_moto_resource_descriptor = {
     "bm_fs_obj_hanger_moto.bml", bm_fs_obj_hanger_moto_model_names, bm_fs_obj_hanger_moto_motion_names, 1, 0,
 };
 CollisionBody hanger_machine01_collision_body_parts[] = {
-    {{0.0f, 22.5f, 0.0f}, 25.0f, 25.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 22.5f, 0.0f }, 25.0f, 25.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 const char *hanger_machine01_class_name = "TOHangerMachine01";
 BmlResource *hanger_machine01_bml_resource;

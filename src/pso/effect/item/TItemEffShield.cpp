@@ -179,5 +179,10 @@ void TItemEffShieldPulse::run_task() {
     timer++;
 }
 
-NJS_OBJECT *TItem::get_item_model() { return item_model; }
-NJS_TEXLIST *TObjBase::get_texlist() { return texlist; }
+NJS_OBJECT *TItem::get_item_model() {
+    return item_model;
+}
+
+NJS_TEXLIST *TObjBase::get_texlist() {
+    return texlist;
+}

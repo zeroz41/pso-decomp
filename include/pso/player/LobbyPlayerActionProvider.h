@@ -83,6 +83,7 @@ public:
     static s32 male_motions_loaded();
     static void clear_loaded_motions();
 };
+
 // The lobby motion buffer: 0x38 motions of 0x4000 bytes for each of the two sets.
 extern u8 *lobby_action_motion_buffer;
 // Bit 1 once the male motion set is loaded, bit 2 once the female one is.

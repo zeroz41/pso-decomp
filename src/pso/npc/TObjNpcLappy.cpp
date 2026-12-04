@@ -10,27 +10,21 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/boss/volopt/TBoss3VoloptHiraisin.h"
 
-
 #include "pso/npc/TObjNpcMaleBase.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/BmlResource.h"
 #include "pso/enemy/lappy/TObjEneLappy.h"
 #include "pso/object/base/ActorCollision.h"
 
-
 TObjMotionAction npc_lappy_animation_table[10] = {
-    {MOTION_MODE_LOOP, 0, 5, 0.7f, 0},
-    {MOTION_MODE_LOOP, 1, 9, 1.8f, 0x1},
-    {MOTION_MODE_LOOP, 2, 6, 0.9f, 0},
-    {MOTION_MODE_CHAIN, 1, 8, 0.7f, 0},
-    {MOTION_MODE_LOOP, 4, 3, 1.2f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 0, 1.0f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x8},
-    {MOTION_MODE_ONCE, 6, 2, 0.6f, 0x10},
-    {MOTION_MODE_CHAIN, 4, 4, 0.9f, 0x1},
-    {MOTION_MODE_CHAIN, 4, 7, 0.5f, 0},
+    { MOTION_MODE_LOOP, 0, 5, 0.7f, 0 },    { MOTION_MODE_LOOP, 1, 9, 1.8f, 0x1 },
+    { MOTION_MODE_LOOP, 2, 6, 0.9f, 0 },    { MOTION_MODE_CHAIN, 1, 8, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 4, 3, 1.2f, 0x1 },  { MOTION_MODE_CHAIN, 0, 0, 1.0f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x8 }, { MOTION_MODE_ONCE, 6, 2, 0.6f, 0x10 },
+    { MOTION_MODE_CHAIN, 4, 4, 0.9f, 0x1 }, { MOTION_MODE_CHAIN, 4, 7, 0.5f, 0 },
 };
-CollisionBody TObjNpcLappy::collision_body_parts = {{0.0f, 7.5f, 0.0f}, 7.0f, 0.0f, 0, 0x30203, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody TObjNpcLappy::collision_body_parts = { { 0.0f, 7.5f, 0.0f }, 7.0f, 0.0f, 0, 0x30203,
+                                                     { 0.0f, 0.0f, 0.0f }, 0.0f };
 const char *TObjNpcLappy::name = "TObjNpcLappy";
 
 TObjNpcLappy::TObjNpcLappy(TObject *parent, EnemyPlacement *set_data) : TObjNpcBase(parent) {
@@ -57,7 +51,7 @@ void *TObjNpcLappy::create(EnemyPlacement *set_data) {
 }
 
 void TObjNpcLappy::request_action(s32) {
-    if ((s16) this->mode != 2) {
+    if ((s16)this->mode != 2) {
         this->requested_action = 0;
         return;
     }

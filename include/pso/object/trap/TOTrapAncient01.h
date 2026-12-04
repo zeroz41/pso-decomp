@@ -20,7 +20,7 @@ struct TOTrapAncient01 : public TOTrap {
     virtual f32 receive_physical_attack(TObjChara *, f32);
     virtual void render();
     DirectAttackPayload payload; // name inferred: sent to every player in reach by update_holding
-    f32 scale_step; // name inferred: added to scale.y each frame by update_springing, -scale.y / scale.z in the ctor
+    f32 scale_step;   // name inferred: added to scale.y each frame by update_springing, -scale.y / scale.z in the ctor
     f32 damage_delay; // name inferred: 30 + set param 3 frames, damage_timer's reload value
     f32 damage_timer; // name inferred: counts down by 1 per update_holding frame; at < 0 the trap strikes
     RenderFadeState fades[4];

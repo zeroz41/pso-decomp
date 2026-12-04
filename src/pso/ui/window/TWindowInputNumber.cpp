@@ -23,18 +23,22 @@
 
 const char *TWindowInputNumber::class_name = "TWindowInputNumber";
 // Value of one step at each digit position (1 .. 1000000).
-static const s32 number_input_decimal_place_values[7] = {1, 10, 100, 1000, 10000, 100000, 1000000};
+static const s32 number_input_decimal_place_values[7] = { 1, 10, 100, 1000, 10000, 100000, 1000000 };
 
 InputNumberWindowLayout window_input_number_layout_entries = {
-    1, 6,
-    {4, {52.0f, 18.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
+    1,
+    6,
+    { 4, { 52.0f, 18.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
 };
 
 WindowDescriptor window_input_number_layout = {
-    {104.0f, 74.0f}, 50050.0f, &window_input_number_layout_entries, 3,
+    { 104.0f, 74.0f },
+    50050.0f,
+    &window_input_number_layout_entries,
+    3,
 };
 
-static const ArrowUVs arrow_uvs = {{{224.0f, 0.0f}, {240.0f, 0.0f}}};
+static const ArrowUVs arrow_uvs = { { { 224.0f, 0.0f }, { 240.0f, 0.0f } } };
 
 s32 TWindowInputNumber::is_locked(s32 buttons) {
     if (this->inputFlags & 0x20) {
@@ -68,7 +72,9 @@ TWindowInputNumber::TWindowInputNumber(const NJS_POINT2 *position, s32 low, s32 
 }
 
 TWindowInputNumber::~TWindowInputNumber() {
-    if (heading != NULL) { delete heading; }
+    if (heading != NULL) {
+        delete heading;
+    }
 }
 
 void TWindowInputNumber::run_task() {
@@ -121,7 +127,7 @@ void TWindowInputNumber::run_task() {
         }
     }
     heading_window = heading;
-    if ((heading_window != NULL) && ((f32) open_tick >= 7.5f)) {
+    if ((heading_window != NULL) && ((f32)open_tick >= 7.5f)) {
         heading_window->update();
     }
     update_window();
@@ -250,7 +256,7 @@ void TWindowInputNumber::create(const char *title) {
     if (this->heading == NULL) {
         created = new WindowHeading(title, this->client_index);
         this->heading = created;
-        this->window_flags = (s32) (this->window_flags | 0x40);
+        this->window_flags = (s32)(this->window_flags | 0x40);
         this->target_size[1] += 6.0f;
     }
 }
@@ -265,7 +271,7 @@ void TWindowInputNumber::move_cursor_next() {
     s8 digits;
 
     play_sound_effect(0x54100, 0, 0, 0);
-    this->selectedDigit = (u8) (this->selectedDigit + 1);
+    this->selectedDigit = (u8)(this->selectedDigit + 1);
     if (this->selectedDigit >= (digits = this->digitCount)) {
         if (this->inputFlags & 1) {
             this->selectedDigit = (digits - 1);
@@ -278,7 +284,7 @@ void TWindowInputNumber::move_cursor_next() {
 void TWindowInputNumber::handle_decrement() {
     play_sound_effect(0x54100, 0, 0, 0);
     this->selectedDigit = (this->selectedDigit - 1);
-    if ((s8) this->selectedDigit < 0) {
+    if ((s8)this->selectedDigit < 0) {
         if (this->inputFlags & 1) {
             this->selectedDigit = 0U;
             return;
@@ -289,9 +295,9 @@ void TWindowInputNumber::handle_decrement() {
 
 void TWindowInputNumber::update_value() {
     play_sound_effect(0x54100, 0, 0, 0);
-    this->value = (s32) (this->value + number_input_decimal_place_values[(s8) this->selectedDigit]);
-    if ((s32) this->value > (s32) this->maximum) {
-        this->value = (s32) this->minimum;
+    this->value = (s32)(this->value + number_input_decimal_place_values[(s8)this->selectedDigit]);
+    if ((s32)this->value > (s32)this->maximum) {
+        this->value = (s32)this->minimum;
     }
     refresh_digit_entries();
     align_digits();
@@ -299,9 +305,9 @@ void TWindowInputNumber::update_value() {
 
 void TWindowInputNumber::update() {
     play_sound_effect(0x54100, 0, 0, 0);
-    this->value = (s32) (this->value - number_input_decimal_place_values[(s8) this->selectedDigit]);
-    if ((s32) this->value < (s32) this->minimum) {
-        this->value = (s32) this->maximum;
+    this->value = (s32)(this->value - number_input_decimal_place_values[(s8)this->selectedDigit]);
+    if ((s32)this->value < (s32)this->minimum) {
+        this->value = (s32)this->maximum;
     }
     refresh_digit_entries();
     align_digits();
@@ -312,12 +318,12 @@ void TWindowInputNumber::confirm_input() {
     WindowHeading *heading_window;
 
     current = this->value;
-    if ((current < (s32) this->minimum) || (current > (s32) this->maximum)) {
+    if ((current < (s32)this->minimum) || (current > (s32)this->maximum)) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->inputFlags = (u16) (this->inputFlags | 2);
+    this->inputFlags = (u16)(this->inputFlags | 2);
     heading_window = this->heading;
     if (heading_window != NULL) {
         heading_window->set_state(2);
@@ -326,6 +332,6 @@ void TWindowInputNumber::confirm_input() {
 
 void TWindowInputNumber::mark_confirmed() {
     if (!(this->inputFlags & 8) && !TWindowInputNumber::is_confirmed()) {
-        this->inputFlags = (u16) (this->inputFlags | 4);
+        this->inputFlags = (u16)(this->inputFlags | 4);
     }
 }

@@ -156,7 +156,9 @@ void submit_particle_quad(void *owner, f32 *pos, f32 *extent, s32 color) {
     emit_particle_strip_vertices(quad, 4);
 }
 
-void load_bg_lightning(void) { bg_lightning_texture_handle = LoadPvmFileTls("bg_lightning.gvm"); }
+void load_bg_lightning(void) {
+    bg_lightning_texture_handle = LoadPvmFileTls("bg_lightning.gvm");
+}
 
 void TBGLightningCtrl::destroy_instance() {
     if (bg_lightning_texture_handle != NULL) {
@@ -189,6 +191,7 @@ void TBGLightningCtrl::render() {}
 
 #pragma push
 #pragma fp_contract on
+
 void TBGLightningCtrl::spawn_lightning_at_angle(s32 angle) {
     Vec pos;
 
@@ -197,6 +200,9 @@ void TBGLightningCtrl::spawn_lightning_at_angle(s32 angle) {
     pos.z = scale.x * cos_table_lookup(angle);
     TBGLightning::create(this, &pos, scale.z * FUSED_MUL_ADD(0.3f, ((1.0f / 32768.0f) * (f32)rand()), 1.0f));
 }
+
 #pragma pop
 
-void bind_lightning_texture(void) { set_texture_list(bg_lightning_texture_handle); }
+void bind_lightning_texture(void) {
+    set_texture_list(bg_lightning_texture_handle);
+}

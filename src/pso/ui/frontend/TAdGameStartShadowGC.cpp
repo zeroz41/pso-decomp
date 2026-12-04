@@ -41,6 +41,7 @@ TAdGameStartShadowGC::TAdGameStartShadowGC(TObject *parent) : TObject(parent) {
     self->m_quads[4].u1 = 0.75f;
     self->m_quads[4].v1 = 1.0f;
 }
+
 TAdGameStartShadowGC::~TAdGameStartShadowGC() {}
 
 void TAdGameStartShadowGC::run_task() {
@@ -65,10 +66,14 @@ void TAdGameStartShadowGC::run_task() {
         }
         m_alpha = faded;
     }
-    m_color = (s32) ((m_alpha << 24) | 0xFF0000 | 0xFFFF);
+    m_color = (s32)((m_alpha << 24) | 0xFF0000 | 0xFFFF);
 }
 
-void TAdGameStartShadowGC::render() { if (TMainTask::get_render_pass() != 1) { draw_band(); } }
+void TAdGameStartShadowGC::render() {
+    if (TMainTask::get_render_pass() != 1) {
+        draw_band();
+    }
+}
 
 void TAdGameStartShadowGC::draw_band() {
     u32 i;

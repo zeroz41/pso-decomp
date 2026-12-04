@@ -14,6 +14,7 @@ public:
     void draw_outline_quad(s32);
     virtual void render();
     virtual void run_task();
+
 public:
     f32 calc_scale();
     u32 calc_alpha();
@@ -30,6 +31,5 @@ LAYOUT_ASSERT(TWindowEffectLight_size, sizeof(TWindowEffectLight) == 0x2C);
 LAYOUT_ASSERT(TWindowEffectLight_kind_offset, offsetof(TWindowEffectLight, effect_kind) == 0x24);
 LAYOUT_ASSERT(TWindowEffectLight_age_offset, offsetof(TWindowEffectLight, age) == 0x26);
 LAYOUT_ASSERT(TWindowEffectLight_player_offset, offsetof(TWindowEffectLight, player_id) == 0x28);
-
 
 #endif

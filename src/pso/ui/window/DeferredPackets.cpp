@@ -38,7 +38,7 @@ void flush_packet_send_buffer(TPacket *packet) {
     if (length > 0) {
         if (length & 3) {
             packet->m_send_size = (length + 3);
-            packet->m_send_size = (s32) (packet->m_send_size & 0xFFFFFFFC);
+            packet->m_send_size = (s32)(packet->m_send_size & 0xFFFFFFFC);
         }
         packet->send(packet->m_send_buffer, packet->m_send_size);
     }
@@ -52,7 +52,10 @@ void alloc_work_buffer(void) {
     memset(deferred_packet_buffer, 0, DEFERRED_PACKET_BUFFER_SIZE);
 }
 
-void free_deferred_packet_buffer(void) { delete[] deferred_packet_buffer; deferred_packet_buffer = NULL; }
+void free_deferred_packet_buffer(void) {
+    delete[] deferred_packet_buffer;
+    deferred_packet_buffer = NULL;
+}
 
 void buffer_reset(void) {
     deferred_packet_buffer_used = 0;
@@ -64,7 +67,7 @@ void buffer_reset(void) {
 void copy_packet(packet *pkt) {
     s32 len;
 
-    len = (u16) to_be_uint16_t(pkt->pkt.header.size);
+    len = (u16)to_be_uint16_t(pkt->pkt.header.size);
     if (deferred_packet_buffer_used + len <= DEFERRED_PACKET_BUFFER_SIZE) {
         memcpy(deferred_packet_buffer + deferred_packet_buffer_used, pkt, len);
         deferred_packet_buffer_used += len;
@@ -99,8 +102,8 @@ void set_card_window_flags(s32 client_id, s32 bits, s32 keep_mask) {
 
     character_save_record = get_character_save_record((u32)client_id);
     if (character_save_record != NULL) {
-        character_save_record->card_window_flags = (s32) (character_save_record->card_window_flags & keep_mask);
-        character_save_record->card_window_flags = (s32) (character_save_record->card_window_flags | bits);
+        character_save_record->card_window_flags = (s32)(character_save_record->card_window_flags & keep_mask);
+        character_save_record->card_window_flags = (s32)(character_save_record->card_window_flags | bits);
     }
 }
 

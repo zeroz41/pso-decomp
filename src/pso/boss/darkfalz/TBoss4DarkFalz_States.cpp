@@ -59,13 +59,14 @@ extern const char dark_falz_state_name_ol_ending[] = "OL ENDING";
 extern "C" {
 extern Vec dark_falz_demo5_position;
 
-
 extern Vec dark_falz_demo1_position;
-
 }
 
-
-void TBoss4DarkFalz::update_leader_editor() { if (!check_demo_mode()) { change_state(1); } }
+void TBoss4DarkFalz::update_leader_editor() {
+    if (!check_demo_mode()) {
+        change_state(1);
+    }
+}
 
 #include "pso/boss/darkfalz/TBoss4DarkFalz_StatesHelpers.h"
 
@@ -89,7 +90,15 @@ void TBoss4DarkFalz::check_players_near_center() {
     }
 }
 
-void TBoss4DarkFalz::start_demo() { place_players_for_demo(); push_players_out_of_zone(1); freeze_all_players(); TObjDFDemoF::create(this); set_dark_falz_music_request(1); unlock_music_flag(23); state_timer = 120; }
+void TBoss4DarkFalz::start_demo() {
+    place_players_for_demo();
+    push_players_out_of_zone(1);
+    freeze_all_players();
+    TObjDFDemoF::create(this);
+    set_dark_falz_music_request(1);
+    unlock_music_flag(23);
+    state_timer = 120;
+}
 
 void TBoss4DarkFalz::update_demo_warp0() {
     f32 t;
@@ -126,7 +135,7 @@ void TBoss4DarkFalz::update_demo_warp1() {
     f32 ratio;
     s32 timer;
 
-    ratio = (f32) state_timer / 30.0f;
+    ratio = (f32)state_timer / 30.0f;
     set_fade(0xFFFFFF, ratio * (ratio * (ratio * ratio)));
     timer = state_timer - 1;
     state_timer = timer;
@@ -159,7 +168,7 @@ void TBoss4DarkFalz::start_effect() {
     state_timer = 0;
 }
 
-void TBoss4DarkFalz::update_leader_app_type1() {  }
+void TBoss4DarkFalz::update_leader_app_type1() {}
 
 void TBoss4DarkFalz::update_intro_demo() {
     s32 timer;
@@ -167,7 +176,7 @@ void TBoss4DarkFalz::update_intro_demo() {
 
     timer = state_timer;
     if (timer < 4) {
-        set_fade(0xFFFFFF, (f32) (4 - timer) / 4.0f);
+        set_fade(0xFFFFFF, (f32)(4 - timer) / 4.0f);
     }
     if (state_timer == 45) {
         if (intro_tower != NULL) {
@@ -208,7 +217,8 @@ void TBoss4DarkFalz::spawn_type1() {
 }
 
 void TBoss4DarkFalz::request_action_7() {
-    if ((TBoss4DarkFalz::type1_instance == NULL) || (TBoss4DarkFalz::type1_instance->get_state() == 3) || (TBoss4DarkFalz::type1_instance->get_state() == 4) || (force_action_stub() != 0)) {
+    if ((TBoss4DarkFalz::type1_instance == NULL) || (TBoss4DarkFalz::type1_instance->get_state() == 3) ||
+        (TBoss4DarkFalz::type1_instance->get_state() == 4) || (force_action_stub() != 0)) {
         send_action_packet(7);
     }
 }
@@ -235,7 +245,7 @@ void TBoss4DarkFalz::start_demo1() {
     state_timer = 300;
 }
 
-void TBoss4DarkFalz::update_leader_app_type2() {  }
+void TBoss4DarkFalz::update_leader_app_type2() {}
 
 void TBoss4DarkFalz::update_spawn_type2_countdown() {
     TBoss4FormSetData set_data;
@@ -252,15 +262,19 @@ void TBoss4DarkFalz::update_spawn_type2_countdown() {
     }
 }
 
-void TBoss4DarkFalz::update_parts() { end_player_camera_pans(); refresh_player_equipment(); }
+void TBoss4DarkFalz::update_parts() {
+    end_player_camera_pans();
+    refresh_player_equipment();
+}
 
 void TBoss4DarkFalz::request_action_9() {
-    if ((TBoss4DarkFalz::type2_instance == NULL) || (TBoss4DarkFalz::type2_instance->get_phase() == 3) || (TBoss4DarkFalz::type2_instance->get_phase() == 2) || (force_action_stub() != 0)) {
+    if ((TBoss4DarkFalz::type2_instance == NULL) || (TBoss4DarkFalz::type2_instance->get_phase() == 3) ||
+        (TBoss4DarkFalz::type2_instance->get_phase() == 2) || (force_action_stub() != 0)) {
         send_action_packet(9);
     }
 }
 
-void TBoss4DarkFalz::update_type2() {  }
+void TBoss4DarkFalz::update_type2() {}
 
 void TBoss4DarkFalz::enter_demo2_phase() {
     u16 arr[4];
@@ -298,8 +312,7 @@ void TBoss4DarkFalz::enter_demo2_phase() {
     state_timer = 280;
 }
 
-void TBoss4DarkFalz::update_leader_die_type2() {  }
-
+void TBoss4DarkFalz::update_leader_die_type2() {}
 
 void TBoss4DarkFalz::update_timer() {
     s32 timer;
@@ -320,7 +333,7 @@ void TBoss4DarkFalz::enter_get_ring() {
     state_timer = 142;
 }
 
-void TBoss4DarkFalz::update_leader_get_ring() {  }
+void TBoss4DarkFalz::update_leader_get_ring() {}
 
 void TBoss4DarkFalz::update_get_ring() {
     f32 v;
@@ -356,7 +369,7 @@ void TBoss4DarkFalz::init_state() {
 void TBoss4DarkFalz::update_countdown_shrink() {
     f32 ratio;
     s32 timer;
-    ratio = 1.0f - ((f32) state_timer / 114.0f);
+    ratio = 1.0f - ((f32)state_timer / 114.0f);
     set_fade(0xFFFFFF, ratio * (ratio * (ratio * ratio)));
     timer = state_timer - 1;
     state_timer = timer;
@@ -365,13 +378,18 @@ void TBoss4DarkFalz::update_countdown_shrink() {
     }
 }
 
-void TBoss4DarkFalz::enter_demo_warp3() { state_timer = 126; dark_falz_form_index = 2; place_players_on_ring(); push_players_out_of_zone(2); }
+void TBoss4DarkFalz::enter_demo_warp3() {
+    state_timer = 126;
+    dark_falz_form_index = 2;
+    place_players_on_ring();
+    push_players_out_of_zone(2);
+}
 
 void TBoss4DarkFalz::update_demo_warp3() {
     TBoss4FormSetData set_data;
     f32 ratio;
     s32 timer;
-    ratio = (f32) state_timer / 126.0f;
+    ratio = (f32)state_timer / 126.0f;
     set_fade(0xFFFFFF, ratio * (ratio * (ratio * ratio)));
     timer = state_timer - 1;
     state_timer = timer;
@@ -386,14 +404,20 @@ void TBoss4DarkFalz::update_demo_warp3() {
         change_state(13);
     }
 }
-void TBoss4DarkFalz::start_phase() { end_player_camera_pans(); refresh_player_equipment(); }
+
+void TBoss4DarkFalz::start_phase() {
+    end_player_camera_pans();
+    refresh_player_equipment();
+}
 
 void TBoss4DarkFalz::request_action_e() {
-    if ((TBoss4DarkFalz::type3_instance == NULL) || (TBoss4DarkFalz::type3_instance->get_action_state() == 3) || (TBoss4DarkFalz::type3_instance->get_action_state() == 2) || (force_action_stub() != 0)) {
+    if ((TBoss4DarkFalz::type3_instance == NULL) || (TBoss4DarkFalz::type3_instance->get_action_state() == 3) ||
+        (TBoss4DarkFalz::type3_instance->get_action_state() == 2) || (force_action_stub() != 0)) {
         send_action_packet(14);
     }
 }
-void TBoss4DarkFalz::update_type3() {  }
+
+void TBoss4DarkFalz::update_type3() {}
 
 void TBoss4DarkFalz::begin_defeat_sequence() {
     u16 defeat_params[4];
@@ -445,7 +469,11 @@ void TBoss4DarkFalz::update_fade_countdown() {
     }
 }
 
-void TBoss4DarkFalz::set_state() { freeze_all_players(); TObjOnlineEnding::create(this); state_timer = 454; }
+void TBoss4DarkFalz::set_state() {
+    freeze_all_players();
+    TObjOnlineEnding::create(this);
+    state_timer = 454;
+}
 
 void TBoss4DarkFalz::update_ol_ending() {
     f32 v;
@@ -465,10 +493,24 @@ void TBoss4DarkFalz::update_ol_ending() {
         handle_defeat();
     }
 }
-void G_DarkFalzActions_6x19::init() { header.subcommand = 0x19; header.size = 4; }
-void G_DarkFalzActions_6x19::bswap() { header.bswap(); bswap_16((u16 *)&state); bswap_16(&pad_06); bswap_32((u32 *)&form_action); bswap_32(&unused); }
 
-void G_DarkFalzActions_6x19::send() { bswap(); send_subcommand(this); }
+void G_DarkFalzActions_6x19::init() {
+    header.subcommand = 0x19;
+    header.size = 4;
+}
+
+void G_DarkFalzActions_6x19::bswap() {
+    header.bswap();
+    bswap_16((u16 *)&state);
+    bswap_16(&pad_06);
+    bswap_32((u32 *)&form_action);
+    bswap_32(&unused);
+}
+
+void G_DarkFalzActions_6x19::send() {
+    bswap();
+    send_subcommand(this);
+}
 
 Vec *TObjBase::set_position_from(const Vec *pos) {
     return VecCopy(&position, pos);
@@ -477,12 +519,26 @@ Vec *TObjBase::set_position_from(const Vec *pos) {
 void TObjBase::save_previous_position() {
     VecCopy(&prev_position, &position);
 }
-Angle3 *TObjBase::get_rotation() { return &rotation; }
-s32 TBoss4Type1::get_state() { return state; }
-s32 TBoss4Type2::get_phase() { return action; }
-s32 TBoss4Type3::get_action_state() { return state; }
 
-int TBoss4DarkFalz::is_floor_leader() { return this->not_floor_leader == 0; }
+Angle3 *TObjBase::get_rotation() {
+    return &rotation;
+}
+
+s32 TBoss4Type1::get_state() {
+    return state;
+}
+
+s32 TBoss4Type2::get_phase() {
+    return action;
+}
+
+s32 TBoss4Type3::get_action_state() {
+    return state;
+}
+
+int TBoss4DarkFalz::is_floor_leader() {
+    return this->not_floor_leader == 0;
+}
 
 TBoss4Type1 *TBoss4DarkFalz::get_instance() {
     return TBoss4DarkFalz::type1_instance;
@@ -492,9 +548,12 @@ TBoss4Type2 *TBoss4DarkFalz::get_type2_instance() {
     return TBoss4DarkFalz::type2_instance;
 }
 
-TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() { return TBoss4DarkFalz::type3_instance; }
+TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() {
+    return TBoss4DarkFalz::type3_instance;
+}
 }
 
+// clang-format off
 TBoss4DarkFalzState dark_falz_state_table[16] = {
     { dark_falz_state_name_editor, 0, 0, &TBoss4DarkFalz::update_leader_editor, 0 },
     { dark_falz_state_name_wait_casket, 0, 0, &TBoss4DarkFalz::check_players_near_center, 0 },
@@ -513,10 +572,11 @@ TBoss4DarkFalzState dark_falz_state_table[16] = {
     { dark_falz_state_name_die_type3, &TBoss4DarkFalz::begin_defeat_sequence, 0, 0, &TBoss4DarkFalz::update_fade_countdown },
     { dark_falz_state_name_ol_ending, &TBoss4DarkFalz::set_state, 0, 0, &TBoss4DarkFalz::update_ol_ending },
 };
+// clang-format on
 
 // Zero positions passed to create_demo1 (start_demo1) and TObjDFDemo5::create (begin_defeat_sequence);
 // they follow the state table in .data.
 extern "C" {
-Vec dark_falz_demo1_position = {0.0f, 0.0f, 0.0f};
-Vec dark_falz_demo5_position = {0.0f, 0.0f, 0.0f};
+Vec dark_falz_demo1_position = { 0.0f, 0.0f, 0.0f };
+Vec dark_falz_demo5_position = { 0.0f, 0.0f, 0.0f };
 }

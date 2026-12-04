@@ -7,8 +7,8 @@
 
 const char *TAdDialingMessageWindow::name = "TAdDialingMessageWindow";
 
-const NJS_POINT2 dialing_rectangle_pos = {0.0f, 28.0f};
-const NJS_POINT2 dialing_rectangle_size = {640.0f, 84.0f};
+const NJS_POINT2 dialing_rectangle_pos = { 0.0f, 28.0f };
+const NJS_POINT2 dialing_rectangle_size = { 640.0f, 84.0f };
 
 TAdDialingMessageWindow::TAdDialingMessageWindow(const char *message, u32 delay) : TObject(tl_fadeafter) {
     m_name = TAdDialingMessageWindow::name;
@@ -50,13 +50,13 @@ void TAdDialingMessageWindow::set_flag_and_notify() {
     create_draw_line_ctrl(line_root, 17, 0.0f);
 }
 
-TAdDialingMessageTimer::TAdDialingMessageTimer(TObject *parent, TAdDialingMessageWindow *window, u32 delay) : TObject(parent) {
+TAdDialingMessageTimer::TAdDialingMessageTimer(TObject *parent, TAdDialingMessageWindow *window, u32 delay)
+    : TObject(parent) {
     this->window = window;
     countdown = delay;
 }
 
-TAdDialingMessageTimer::~TAdDialingMessageTimer() {
-}
+TAdDialingMessageTimer::~TAdDialingMessageTimer() {}
 
 void TAdDialingMessageTimer::run_task() {
     if (window != NULL) {

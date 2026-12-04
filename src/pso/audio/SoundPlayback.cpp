@@ -25,14 +25,12 @@
 extern "C" {
 
 extern const s32 floor_sound_bank_table[AREA_COUNT] = {
-    1, 2, 2, 4, 4, 4, 6, 6, 8, 8, 8, 3,
-    5, 7, 9, -1, 10, 11, 1, 14, 14, 15, 15, 12,
-    12, 12, 12, 12, 16, 16, 13, 17, 18, 21, 19, 20,
+    1, 2,  2,  4,  4,  4,  6,  6,  8,  8,  8,  3,  5,  7,  9,  -1, 10, 11,
+    1, 14, 14, 15, 15, 12, 12, 12, 12, 12, 16, 16, 13, 17, 18, 21, 19, 20,
 };
 extern const f32 floor_reverb_level_table[AREA_COUNT] = {
-    0.0f, 0.0f, 0.0f, 0.5f, 0.4f, 0.3f, 0.2f, 0.2f, 0.35f, 0.35f, 0.35f, 0.1f,
-    0.4f, 0.0f, 0.2f, 0.0f, 0.05f, 0.0f, 0.0f, 0.0f, 0.0f, 0.05f, 0.05f, 0.1f,
-    0.1f, 0.1f, 0.1f, 0.1f, 0.5f, 0.5f, 0.1f, 0.5f, 0.0f, 0.1f, 0.1f, 0.2f,
+    0.0f, 0.0f, 0.0f, 0.5f,  0.4f,  0.3f, 0.2f, 0.2f, 0.35f, 0.35f, 0.35f, 0.1f, 0.4f, 0.0f, 0.2f, 0.0f, 0.05f, 0.0f,
+    0.0f, 0.0f, 0.0f, 0.05f, 0.05f, 0.1f, 0.1f, 0.1f, 0.1f,  0.1f,  0.5f,  0.5f, 0.1f, 0.5f, 0.0f, 0.1f, 0.1f,  0.2f,
 };
 }
 
@@ -80,7 +78,11 @@ void load_floor_sound_bank(s32 area) {
     }
 }
 
-void refresh_render_state() { sound_control_state.pop_sound_groups(0); set_sound_reverb_level(0.0f); render_tick(); }
+void refresh_render_state() {
+    sound_control_state.pop_sound_groups(0);
+    set_sound_reverb_level(0.0f);
+    render_tick();
+}
 
 s32 is_sound_enabled(void) {
     return sound_control_state.is_ready();
@@ -174,9 +176,13 @@ s32 normalize_sound_request(u32 id, const void *actor, const Vec *position, s32 
     return -1;
 }
 
-void fade_all_voice_channels(void) { fade_voice_channels(0); }
+void fade_all_voice_channels(void) {
+    fade_voice_channels(0);
+}
 
-void release_sound_with_fade(s32 slot) { fade_out_sound_slot(slot, 64); }
+void release_sound_with_fade(s32 slot) {
+    fade_out_sound_slot(slot, 64);
+}
 
 void set_menu_index_main(s32 index) {
     sound_control_state.set_voice_volume_adjustment(index);
@@ -236,12 +242,16 @@ s32 is_special_sound_id(u32 x) {
     return 0;
 }
 
-void set_sound_request_position(s32 slot, const Vec *position) { set_sound_voice_position(slot, position); }
+void set_sound_request_position(s32 slot, const Vec *position) {
+    set_sound_voice_position(slot, position);
+}
 
 void update_voice_stream_mix(AdxtPlayer *tracks) {
     sound_control_state.set_stream_mix(tracks, get_sound_voice_volume_adjustment() + 85, 64, 64, 0);
 }
 
-int get_music_base_gain(void) {  return music_stream_base_gain; }
+int get_music_base_gain(void) {
+    return music_stream_base_gain;
+}
 
 SoundControlState sound_control_state;

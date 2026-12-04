@@ -9,6 +9,7 @@
 // A homing missile of Vol Opt: it steers towards a player and explodes on
 // contact, on the floor or when its time runs out, damaging what it hits.
 class TParticleCtrl;
+
 class TBoss3VoloptMissile : public TObjCollidable {
 public:
     NJS_OBJECT *model;
@@ -30,6 +31,5 @@ public:
 };
 
 LAYOUT_ASSERT(TBoss3VoloptMissile_size, sizeof(TBoss3VoloptMissile) == 0xF0);
-
 
 #endif

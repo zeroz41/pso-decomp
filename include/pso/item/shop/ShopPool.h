@@ -16,6 +16,7 @@ public:
     u8 entries[100];
     s32 count;
 };
+
 LAYOUT_ASSERT(ShopPoolSize, sizeof(ShopPool) == 0x68);
 
 #endif

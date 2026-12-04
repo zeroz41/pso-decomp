@@ -18,7 +18,8 @@ static char active_challenge_title[12];
 
 char *get_active_challenge_title() {
     CharacterSaveRecord *record = get_character_save_record(0xFFFF);
-    decode_obfuscated_string(active_challenge_title, record->challenge.rank_title, sizeof(record->challenge.rank_title));
+    decode_obfuscated_string(active_challenge_title, record->challenge.rank_title,
+                             sizeof(record->challenge.rank_title));
     return active_challenge_title;
 }
 
@@ -42,42 +43,32 @@ CreationCamera::CreationCamera() {
     fov = ANGLE_DEGREES(95);
 }
 
-CreationCamera::~CreationCamera() {
-}
+CreationCamera::~CreationCamera() {}
 
 s32 creation_camera_mode;
 
 void CreationCamera::run_task() {
     static void (CreationCamera::*modes[5])() = {
-        &CreationCamera::update_auto, &CreationCamera::begin_review,
-        &CreationCamera::advance_review, &CreationCamera::update_idle,
-        &CreationCamera::advance_manual,
+        &CreationCamera::update_auto, &CreationCamera::begin_review,   &CreationCamera::advance_review,
+        &CreationCamera::update_idle, &CreationCamera::advance_manual,
     };
     (this->*modes[creation_camera_mode])();
     calc_spherical_camera_position();
 }
 
 static CreationHeightBounds creation_camera_height_bounds_table[12] = {
-    {1.05f, 1.58f},
-    {1.18f, 1.53f},
-    {1.5f, 1.88f},
-    {1.23f, 1.63f},
-    {1.3f, 1.65f},
-    {1.13f, 1.58f},
-    {1.08f, 1.38f},
-    {1.28f, 1.68f},
-    {1.08f, 1.48f},
-    {1.08f, 1.5f},
-    {1.2f, 1.7f},
-    {1.13f, 1.5f},
+    { 1.05f, 1.58f }, { 1.18f, 1.53f }, { 1.5f, 1.88f },  { 1.23f, 1.63f }, { 1.3f, 1.65f }, { 1.13f, 1.58f },
+    { 1.08f, 1.38f }, { 1.28f, 1.68f }, { 1.08f, 1.48f }, { 1.08f, 1.5f },  { 1.2f, 1.7f },  { 1.13f, 1.5f },
 };
 
 // The view with the character centred, and the one shifted right for a
 // panel open on the left.
+// clang-format off
 static CameraViewParams creation_view_parameters[2] = {
     {{{1.0f, 1.0f, 320.0f, 240.0f, 1.0f, 1.0f, 500.0f, 1.0f, 1.0f, 1.0f}, 640.0f, 480.0f}, {0.0f, 0.0f, 20.0f, 15.0f}, {1.0f, 1.0f}},
     {{{1.0f, 1.0f, 640.0f * 0.72f, 240.0f, 1.0f, 1.0f, 500.0f, 1.0f, 1.0f, 1.0f}, 640.0f, 480.0f}, {0.0f, 0.0f, 20.0f, 15.0f}, {1.0f, 1.0f}},
 };
+// clang-format on
 
 TCameraController *CreationCamera::create() {
     return new CreationCamera;
@@ -187,7 +178,10 @@ void CreationCamera::begin_review() {
         distance = 0.375f * calc_character_height(creation_player_character);
         review_start_distance = distance;
         f32 minimum = creation_camera_height_bounds_table[creation_player_character->classId].minimum;
-        target.y = 10.0f * __fmadds(1.0f - creation_player_character->height, creation_camera_height_bounds_table[creation_player_character->classId].maximum - minimum, minimum);
+        target.y =
+            10.0f * __fmadds(1.0f - creation_player_character->height,
+                             creation_camera_height_bounds_table[creation_player_character->classId].maximum - minimum,
+                             minimum);
         yaw = 0;
         pitch = 0;
         creation_camera_mode = CREATION_CAMERA_REVIEW;
@@ -317,10 +311,12 @@ f32 creation_view_shift = 1.0f;
 // Slides the projection centre from the middle of the screen (shift 0) to
 // 72% across (shift 1), keeping the character beside an open panel.
 #pragma fp_contract on
+
 void set_creation_projection_center(f32 shift) {
     CameraViewParams params = creation_view_parameters[0];
     params.screen.projection.center_x = 640.0f * FUSED_ADD_MUL(0.5f, (0.72f - 0.5f), shift);
     params.apply_if_overridden();
     creation_view_shift = shift;
 }
+
 #pragma fp_contract reset

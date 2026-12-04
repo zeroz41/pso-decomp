@@ -22,7 +22,9 @@
 #include "pso/player/PlayerAttackController.h"
 #include "AngleUnits.h"
 
-s16 PlayerAttackController::get_hit_count() { return hit_count; }
+s16 PlayerAttackController::get_hit_count() {
+    return hit_count;
+}
 
 TItem *TItemWeaponDoubleCannon::create(u8 *item) {
     if (item != NULL) {
@@ -37,9 +39,7 @@ TItemWeaponDoubleCannon::TItemWeaponDoubleCannon(TObject *parent, u8 *item) : TI
     rotation_z = 0;
 }
 
-TItemWeaponDoubleCannon::~TItemWeaponDoubleCannon() {
-
-}
+TItemWeaponDoubleCannon::~TItemWeaponDoubleCannon() {}
 
 void TItemWeaponDoubleCannon::update_weapon() {
     rotation_z += ANGLE_DEGREES(15);

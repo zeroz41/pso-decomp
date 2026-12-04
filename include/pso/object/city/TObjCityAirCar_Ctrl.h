@@ -9,8 +9,9 @@ class TObjCityAirCar_Car;
 class TObjCityAirCar_Ctrl : public TObject {
 public:
     static const char *class_name;
+
     struct Lane {
-        s32 timer;  // frames to the next spawn
+        s32 timer; // frames to the next spawn
         s32 count;
         TObjCityAirCar_Car *cars[2];
     };
@@ -22,9 +23,10 @@ public:
 
     s32 pad_1C;
     f32 pad_20;
-    s32 rare_car_counter;  // lanes 1 and 2 let car type 4 through once every 40 spawns
+    s32 rare_car_counter; // lanes 1 and 2 let car type 4 through once every 40 spawns
     Lane lanes[5];
 };
+
 LAYOUT_ASSERT(TObjCityAirCar_Ctrl_size, sizeof(TObjCityAirCar_Ctrl) == 0x78);
 
 #endif

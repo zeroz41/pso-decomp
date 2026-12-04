@@ -75,23 +75,18 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/technique/TechniqueId.h"
 
-
 // The two colours of the present box, by wrapping colour (box_color).
 NJS_ARGB item_box_primary_colors[6] = {
-    {1.0f, 1.0f, 1.0f, 1.0f},
-    {1.0f, 1.0f, 1.0f, 0.0f},
-    {1.0f, 0.298039228f, 0.298039228f, 0.298039228f},
-    {1.0f, 0.0f, 0.698039234f, 1.0f},
-    {1.0f, 1.0f, 0.400000006f, 0.800000012f},
-    {1.0f, 1.0f, 0.0f, 0.0f},
+    { 1.0f, 1.0f, 1.0f, 1.0f },
+    { 1.0f, 1.0f, 1.0f, 0.0f },
+    { 1.0f, 0.298039228f, 0.298039228f, 0.298039228f },
+    { 1.0f, 0.0f, 0.698039234f, 1.0f },
+    { 1.0f, 1.0f, 0.400000006f, 0.800000012f },
+    { 1.0f, 1.0f, 0.0f, 0.0f },
 };
 NJS_ARGB item_box_secondary_colors[6] = {
-    {1.0f, 1.0f, 0.0f, 0.400000006f},
-    {1.0f, 0.0f, 0.0f, 1.0f},
-    {1.0f, 1.0f, 1.0f, 0.0f},
-    {1.0f, 0.90196079f, 0.298039228f, 0.0f},
-    {1.0f, 0.0f, 1.0f, 0.0f},
-    {1.0f, 0.0f, 1.0f, 0.0f},
+    { 1.0f, 1.0f, 0.0f, 0.400000006f },        { 1.0f, 0.0f, 0.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 0.0f },
+    { 1.0f, 0.90196079f, 0.298039228f, 0.0f }, { 1.0f, 0.0f, 1.0f, 0.0f }, { 1.0f, 0.0f, 1.0f, 0.0f },
 };
 
 // Counts the model nodes drawn this frame.
@@ -107,10 +102,10 @@ GC_Mtx *model_node_matrix_output_cursor;
 
 const char *TItem::name = "TItem";
 
-const CollisionBody item_collider_body = {{0.0f, 0.0f, 0.0f}, 3.0f, 0.0f, 0, 0x31F0B};
+const CollisionBody item_collider_body = { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x31F0B };
 
 // The ground model of each item type (weapon, armor, mag, tool, meseta).
-const u8 item_type_drop_models[5] = {0, 1, 1, 2, 3};
+const u8 item_type_drop_models[5] = { 0, 1, 1, 2, 3 };
 
 int item_system_generation;
 
@@ -142,15 +137,25 @@ void free_item_system() {
     item_registry_count = 0;
 }
 
-TItem *create_item(TItemData *data) { return construct_item(data); }
+TItem *create_item(TItemData *data) {
+    return construct_item(data);
+}
 
-void advance_item_system_generation() { item_system_generation++; }
+void advance_item_system_generation() {
+    item_system_generation++;
+}
 
-int get_item_system_generation() { return item_system_generation; }
+int get_item_system_generation() {
+    return item_system_generation;
+}
 
-void *TItem::operator new(size_t size) { return obj_heap->heap_alloc(size); }
+void *TItem::operator new(size_t size) {
+    return obj_heap->heap_alloc(size);
+}
 
-void TItem::operator delete(void *p) { obj_heap->heap_free(p); }
+void TItem::operator delete(void *p) {
+    obj_heap->heap_free(p);
+}
 
 TItem::TItem(TObject *parent, u8 *item) : TObjCollidable(parent) {
     TItemData *data = (TItemData *)item;
@@ -562,9 +567,13 @@ TItem *find_item_by_id(s32 id) {
     return NULL;
 }
 
-int get_item_registry_count() { return item_registry_count; }
+int get_item_registry_count() {
+    return item_registry_count;
+}
 
-TItem *get_sorted_item_registry_entry(int index) { return item_registry_sorted_entries[index]; }
+TItem *get_sorted_item_registry_entry(int index) {
+    return item_registry_sorted_entries[index];
+}
 
 s32 is_item_stackable(s32 type, s32 kind) {
     if (type == 4) {
@@ -639,7 +648,9 @@ void TItem::draw_model_nodes(GC_Mtx *matrices) {
     set_default_alpha_blend();
 }
 
-void TItem::draw_model() { draw_ginja_object(item_model); }
+void TItem::draw_model() {
+    draw_ginja_object(item_model);
+}
 
 void draw_node_tree_with_callback(NJS_OBJECT *object, void (*visit)(NJS_OBJECT *)) {
     model_node_visit_callback = visit;
@@ -658,8 +669,8 @@ void draw_node_tree_with_callback(NJS_OBJECT *object, void (*visit)(NJS_OBJECT *
 void draw_model_node_tree(NJS_OBJECT *object) {
     do {
         u32 flags = object->evalflags;
-        if ((flags & (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL))
-            == (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) {
+        if ((flags & (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) ==
+            (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) {
             push_matrix();
             if (model_node_matrix_output_cursor != NULL) {
                 get_current_matrix(model_node_matrix_output_cursor);
@@ -911,7 +922,9 @@ void TItem::end_particle_tev() {
     }
 }
 
-void TItem::request_particle_indirect_effect() { request_indirect_effect(0x1F); }
+void TItem::request_particle_indirect_effect() {
+    request_indirect_effect(0x1F);
+}
 
 void TItem::end_shield_tev() {
     if (item_render_state.test_flags_any(ITEM_RENDER_SHIELD_TEV)) {
@@ -929,8 +942,8 @@ void TItem::load_projection_tex(s32 rotation_y) {
 // Hides the item while its owner is hidden or out of the local view.
 void TItem::update_owner_visibility() {
     if (owner != NULL) {
-        if (!owner->is_body_collision_inactive() && is_current_area_item_enabled() == 1
-            && !owner->is_flag_20000_set()) {
+        if (!owner->is_body_collision_inactive() && is_current_area_item_enabled() == 1 &&
+            !owner->is_flag_20000_set()) {
             show();
             return;
         }
@@ -960,9 +973,13 @@ s32 TItem::get_icon_index() {
     return get_item_data(&data);
 }
 
-void TItem::set_item_group(u8 value) { item_group = value; }
+void TItem::set_item_group(u8 value) {
+    item_group = value;
+}
 
-void TItem::set_item_index(u8 value) { item_index = value; }
+void TItem::set_item_index(u8 value) {
+    item_index = value;
+}
 
 s32 TItem::get_name_style() {
     TItemData data;
@@ -977,7 +994,9 @@ s32 TItem::is_model_shown() {
     return 0;
 }
 
-s32 TItem::has_no_defer_render() { return m_flags & NO_DEFER_RENDER; }
+s32 TItem::has_no_defer_render() {
+    return m_flags & NO_DEFER_RENDER;
+}
 
 s32 is_default_camera() {
     return get_main_phase() != MAIN_PHASE_OFFLINE_GAME || TCameraCtrl::get_camera_no() == 0;
@@ -1164,7 +1183,9 @@ void TItem::render_equipped_shadow() {}
 
 void TItem::render_equipped_deferred() {}
 
-u32 TItem::get_attack_flags() { return 0; }
+u32 TItem::get_attack_flags() {
+    return 0;
+}
 
 void TItem::set_attach_slot(s8) {}
 
@@ -1172,15 +1193,25 @@ void TItem::activate_effect(s32) {}
 
 void TItem::refresh_special() {}
 
-s32 TItem::is_identified() { return 1; }
+s32 TItem::is_identified() {
+    return 1;
+}
 
-s32 TItem::get_amount() { return 0; }
+s32 TItem::get_amount() {
+    return 0;
+}
 
-s32 TItem::remove_amount(s32) { return 0; }
+s32 TItem::remove_amount(s32) {
+    return 0;
+}
 
-s32 TItem::add_amount(s32) { return 0; }
+s32 TItem::add_amount(s32) {
+    return 0;
+}
 
-u8 TItem::get_slot_count() { return 0; }
+u8 TItem::get_slot_count() {
+    return 0;
+}
 
 void TItem::add_slot() {}
 
@@ -1193,7 +1224,9 @@ s32 feed_item_to_mag(TItem *mag, TItem *item) {
     return 0;
 }
 
-s32 TItem::feed(TItemData *) { return 0; }
+s32 TItem::feed(TItemData *) {
+    return 0;
+}
 
 void TItem::update_in_inventory() {}
 
@@ -1237,7 +1270,9 @@ void TItem::set_kill_count(u16 count) {
     }
 }
 
-u16 TItem::get_kill_count() { return kill_count; }
+u16 TItem::get_kill_count() {
+    return kill_count;
+}
 
 void TItem::set_drop_model(u8 index) {
     drop_model = index;
@@ -1254,17 +1289,9 @@ void TItem::set_drop_model(u8 index) {
 void TItem::render_ground() {
     if (update_object_view_visibility(200.0f, 5.0f)) {
         void (TItem::*draw[ITEM_MODEL_COUNT])() = {
-            &TItem::render_model,
-            &TItem::render_model,
-            &TItem::render_model,
-            &TItem::render_model,
-            &TItem::render_model,
-            &TItem::render_model,
-            &TItem::render_present_box,
-            &TItem::render_present_box,
-            &TItem::render_model,
-            &TItem::render_model,
-            &TItem::render_model,
+            &TItem::render_model, &TItem::render_model, &TItem::render_model,       &TItem::render_model,
+            &TItem::render_model, &TItem::render_model, &TItem::render_present_box, &TItem::render_present_box,
+            &TItem::render_model, &TItem::render_model, &TItem::render_model,
         };
         if (drop_model < ITEM_MODEL_COUNT) {
             if (test_item_flags(ITEM_FLAG_WRAPPED)) {

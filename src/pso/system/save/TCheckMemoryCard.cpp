@@ -22,10 +22,10 @@ LAYOUT_ASSERT(CheckMemoryCardState_run_offset, offsetof(CheckMemoryCardState, ru
 
 const char *TCheckMemoryCard::class_name = "TCheckMemoryCard";
 
-static const NJS_POINT2 check_memory_card_message_pos = {46.0f, 131.0f};
-static const f32 check_memory_card_message_size[2] = {548.0f, 220.0f};
+static const NJS_POINT2 check_memory_card_message_pos = { 46.0f, 131.0f };
+static const f32 check_memory_card_message_size[2] = { 548.0f, 220.0f };
 static const CheckMemoryCardText check_memory_card_text[1] = {
-    {0xB, 0x62, 0xA},
+    { 0xB, 0x62, 0xA },
 };
 static const NJS_POINT2 check_memory_card_menu_pos = {
     20.0f + check_memory_card_message_pos.x,
@@ -33,10 +33,10 @@ static const NJS_POINT2 check_memory_card_menu_pos = {
 };
 static const f32 check_memory_card_menu_width = check_memory_card_message_size[0] - 40.0f;
 static CheckMemoryCardState check_memory_card_state_table[4] = {
-    {&TCheckMemoryCard::close_and_update_display, &TCheckMemoryCard::update_display_state},
-    {&TCheckMemoryCard::enter_message_state, &TCheckMemoryCard::run_message_state},
-    {&TCheckMemoryCard::enter_poll_state, &TCheckMemoryCard::poll_card_status},
-    {&TCheckMemoryCard::enter_prompt_state, &TCheckMemoryCard::handle_menu_selection},
+    { &TCheckMemoryCard::close_and_update_display, &TCheckMemoryCard::update_display_state },
+    { &TCheckMemoryCard::enter_message_state, &TCheckMemoryCard::run_message_state },
+    { &TCheckMemoryCard::enter_poll_state, &TCheckMemoryCard::poll_card_status },
+    { &TCheckMemoryCard::enter_prompt_state, &TCheckMemoryCard::handle_menu_selection },
 };
 
 TCheckMemoryCard *TCheckMemoryCard::create(TObject *parent, void *context, s32 main_ctrl) {
@@ -83,8 +83,7 @@ void TCheckMemoryCard::run_task() {
     }
 }
 
-void TCheckMemoryCard::render() {
-}
+void TCheckMemoryCard::render() {}
 
 void TCheckMemoryCard::close_and_update_display() {
     close_windows();
@@ -167,8 +166,7 @@ void TCheckMemoryCard::enter_message_state() {
     update_card_display(0, -1, -1, -1);
 }
 
-void TCheckMemoryCard::run_message_state() {
-}
+void TCheckMemoryCard::run_message_state() {}
 
 void TCheckMemoryCard::enter_poll_state() {
     close_windows();
@@ -229,7 +227,8 @@ void TCheckMemoryCard::close_windows() {
 }
 
 // sel -1: message only; -2: one menu entry; otherwise two entries with entry sel selected.
-void TCheckMemoryCard::create_message_and_menu(const char *text, s32 sel, const char *first_entry, const char *second_entry) {
+void TCheckMemoryCard::create_message_and_menu(const char *text, s32 sel, const char *first_entry,
+                                               const char *second_entry) {
     const char *entry_text;
 
     if (message_window != NULL || menu_window != NULL) {
@@ -238,7 +237,8 @@ void TCheckMemoryCard::create_message_and_menu(const char *text, s32 sel, const 
     if (use_main_ctrl != 0) {
         message_window = TWindowMessage::create(&check_memory_card_message_pos, check_memory_card_message_size, 1, 4);
     } else {
-        message_window = create_message_window_for_size((NJS_POINT2 *)&check_memory_card_message_pos, (NJS_POINT2 *)check_memory_card_message_size);
+        message_window = create_message_window_for_size((NJS_POINT2 *)&check_memory_card_message_pos,
+                                                        (NJS_POINT2 *)check_memory_card_message_size);
     }
     if (message_window == NULL) {
         return;
@@ -312,7 +312,8 @@ void TCheckMemoryCard::create_card_message(s32 kind, s32 sel, s32 sub_entry, s32
     create_message_and_menu(text, sel, sub_text, 0);
 }
 
-void TCheckMemoryCard::recreate_message_and_menu(const char *text, s32 sel, const char *first_entry, const char *second_entry) {
+void TCheckMemoryCard::recreate_message_and_menu(const char *text, s32 sel, const char *first_entry,
+                                                 const char *second_entry) {
     close_windows();
     create_message_and_menu(text, sel, first_entry, second_entry);
 }
@@ -380,7 +381,9 @@ s32 TCheckMemoryCard::has_no_system_file(s32 chan) {
 }
 
 s32 TCheckMemoryCard::has_no_save_files(s32 chan) {
-    if (TAdPlayerLoadGC::find_card_file(chan, pso_system_card_filename) != 0 || TAdPlayerLoadGC::find_card_file(chan, pso_character_card_filename.filename) != 0 || TAdPlayerLoadGC::find_card_file(chan, pso_guildcard_card_filename.filename) != 0) {
+    if (TAdPlayerLoadGC::find_card_file(chan, pso_system_card_filename) != 0 ||
+        TAdPlayerLoadGC::find_card_file(chan, pso_character_card_filename.filename) != 0 ||
+        TAdPlayerLoadGC::find_card_file(chan, pso_guildcard_card_filename.filename) != 0) {
         return 0;
     }
     return 1;
@@ -390,8 +393,14 @@ s32 TCheckMemoryCard::is_card_ready() {
     return card_ready == 1;
 }
 
-void TCheckMemoryCard::select_main_window_controller() { use_main_ctrl = 1; }
+void TCheckMemoryCard::select_main_window_controller() {
+    use_main_ctrl = 1;
+}
 
-void TCheckMemoryCard::enable_prompt() { prompt = 1; }
+void TCheckMemoryCard::enable_prompt() {
+    prompt = 1;
+}
 
-s32 TCheckMemoryCard::prompt_was_accepted() { return prompt_accepted; }
+s32 TCheckMemoryCard::prompt_was_accepted() {
+    return prompt_accepted;
+}

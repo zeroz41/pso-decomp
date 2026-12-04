@@ -23,10 +23,9 @@
 #include "ArrayCount.h"
 
 extern "C" {
-__declspec(section ".data") f32 challenge_window_extent[2] = {240.0f, 200.0f};
+__declspec(section ".data") f32 challenge_window_extent[2] = { 240.0f, 200.0f };
 char challenge_progress_text_buffer[256];
-const char *challenge_grade_letter_table[4] = {"", "B", "A", "S"};
-
+const char *challenge_grade_letter_table[4] = { "", "B", "A", "S" };
 
 void TChallenge::clear_challenge_record_window() {
     challenge_mode_state.record_window_mode = 0;
@@ -96,7 +95,6 @@ void TChallenge::open_challenge_progress_window(s32 slot) {
     }
     challenge_mode_state.record_window->append_line(challenge_progress_text_buffer, 0);
 }
-
 }
 
 void open_challenge_window(TChallenge *challenge, s32 challenge_id) {
@@ -175,5 +173,7 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
 }
 
 extern "C" {
-int TWindowMenu::is_decided() { return (this->menu_flags >> 1) & 0x1; }
+int TWindowMenu::is_decided() {
+    return (this->menu_flags >> 1) & 0x1;
+}
 }

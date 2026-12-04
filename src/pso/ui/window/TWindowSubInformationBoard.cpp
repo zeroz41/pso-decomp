@@ -66,7 +66,6 @@ TWindowSubInformationBoard::~TWindowSubInformationBoard() {
     TWindowSubInformationBoard::clear_if_current(&this->board);
 }
 
-
 void TWindowSubInformationBoard::run_task() {
     char *info_text;
     switch (this->state) {
@@ -97,7 +96,8 @@ void TWindowSubInformationBoard::run_task() {
         request_info_board(&this->board);
         this->state = 4U;
     case 4:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = 5U;
         }
@@ -167,24 +167,22 @@ void TWindowSubInformationBoard::run_task() {
     }
 }
 
-void TWindowSubInformationBoard::render() {  }
+void TWindowSubInformationBoard::render() {}
 
 TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
-  TWindowMenu *list;
-  list = create_titled_window_menu_default(get_window_layout_position(164), 2, TWindowSubStatusDisp::get_message_10(29));
-  if (get_main_phase() == MAIN_PHASE_ONLINE)
-  {
-    list->add_text_entry((TWindowSubStatusDisp::get_message_10(279)), 6, 3);
-  }
-  else
-  {
-    add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(279)), 6, 3);
-  }
-  list->add_text_entry((TWindowSubStatusDisp::get_message_10(280)), 6, 9);
-  list->set_flag70_bit10();
-  list->update_layout_height(179.0f);
-  list->align_menu_entry_positions();
-  return list;
+    TWindowMenu *list;
+    list =
+        create_titled_window_menu_default(get_window_layout_position(164), 2, TWindowSubStatusDisp::get_message_10(29));
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
+        list->add_text_entry((TWindowSubStatusDisp::get_message_10(279)), 6, 3);
+    } else {
+        add_gray_text_entry(list, (const char *)(TWindowSubStatusDisp::get_message_10(279)), 6, 3);
+    }
+    list->add_text_entry((TWindowSubStatusDisp::get_message_10(280)), 6, 9);
+    list->set_flag70_bit10();
+    list->update_layout_height(179.0f);
+    list->align_menu_entry_positions();
+    return list;
 }
 
 TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
@@ -197,7 +195,8 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
     if (board == NULL) {
         return NULL;
     }
-    w = create_titled_window_menu_default(get_window_layout_position(166), 12, TWindowSubStatusDisp::get_message_10(29));
+    w = create_titled_window_menu_default(get_window_layout_position(166), 12,
+                                          TWindowSubStatusDisp::get_message_10(29));
     // The packet's header flags carry the entry count; an entry with no text is listed grayed out.
     n = board->header.flags;
     it = board->entries;
@@ -217,7 +216,7 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
 }
 
 TWindowMessage *TWindowSubInformationBoard::open_card_info_window() {
-    static const f32 size[2] = {188.0f, 160.0f};
+    static const f32 size[2] = { 188.0f, 160.0f };
     TWindowMessage *window;
     window = TWindowMessage::create((const NJS_POINT2 *)get_window_layout_position(165), size, 1);
     this->shown_index = -1;
@@ -225,7 +224,7 @@ TWindowMessage *TWindowSubInformationBoard::open_card_info_window() {
 }
 
 TWindowMessage *TWindowSubInformationBoard::show_card_a7() {
-    static const f32 size[2] = {206.0f, 180.0f};
+    static const f32 size[2] = { 206.0f, 180.0f };
     TWindowMessage *window;
     window = TWindowMessage::create((const NJS_POINT2 *)get_window_layout_position(167), size, 1);
     this->shown_index = -1;
@@ -242,8 +241,8 @@ TKeyBoardControl *TWindowSubInformationBoard::open_keyboard() {
 }
 
 void TWindowSubInformationBoard::set_message_index(s32 index) {
-    static const s32 message_ids[3] = {0x119, 0x11A, 0};
-    if ((s32) this->shown_index != index) {
+    static const s32 message_ids[3] = { 0x119, 0x11A, 0 };
+    if ((s32)this->shown_index != index) {
         this->shown_index = index;
         this->message_window->append_line(TWindowSubStatusDisp::get_message_10(message_ids[index]), 0x80);
     }
@@ -252,7 +251,7 @@ void TWindowSubInformationBoard::set_message_index(s32 index) {
 void TWindowSubInformationBoard::set_page(s32 page) {
     TRecvInfoBoard *board;
 
-    if (((s32) this->shown_index != page) && (page != -1)) {
+    if (((s32)this->shown_index != page) && (page != -1)) {
         board = get_info_board_ptr();
         if (board != NULL) {
             this->shown_index = page;
@@ -260,4 +259,3 @@ void TWindowSubInformationBoard::set_page(s32 page) {
         }
     }
 }
-

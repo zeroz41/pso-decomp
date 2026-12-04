@@ -8,9 +8,9 @@
 // What a photon blast passes to the line it fires.
 struct PhotonLineParams {
     Vec pos;
-    Vec dir;    // unit vector, scaled by speed
+    Vec dir; // unit vector, scaled by speed
     f32 speed;
-    f32 power;  // scale of the photon blast hit it deals
+    f32 power; // scale of the photon blast hit it deals
 };
 
 // A wave that sweeps along the ground and hits each player it crosses once
@@ -27,7 +27,7 @@ public:
     f32 power;
     u8 pad_348[0x8];
     TObjCollidable *owner;
-    u16 hit_ids[10];  // entity ids already hit
+    u16 hit_ids[10]; // entity ids already hit
     u16 hit_count;
     u8 pad_36A[0xE];
 };

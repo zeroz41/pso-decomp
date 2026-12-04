@@ -28,18 +28,19 @@ public:
     void count_if_within_range();
     virtual void render();
     virtual void run_task();
-    f32 lifetime;  // tick_lifetime destroys it once age passes this
+    f32 lifetime; // tick_lifetime destroys it once age passes this
     s32 pad_74;
     s16 level;
-    s16 band;  // get_technique_level_tier(level)
-    Vec target;  // where the circle travels to before it spreads
-    TechniqueParams params;  // calc_technique_parameters for the cast's level; range is the radius the area grows to
+    s16 band;               // get_technique_level_tier(level)
+    Vec target;             // where the circle travels to before it spreads
+    TechniqueParams params; // calc_technique_parameters for the cast's level; range is the radius the area grows to
     u16 sourceId;
     u8 pad_B6[0x2];
-    CollisionBody *contact;  // the body of the target being hit
+    CollisionBody *contact; // the body of the target being hit
     CollisionBody collisionBody;
     TObjCollidable *collidable;
 };
+
 LAYOUT_ASSERT(TTecCircleSize, sizeof(TTecCircle) == 0xEC);
 
 #endif

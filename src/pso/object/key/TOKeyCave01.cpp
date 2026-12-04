@@ -29,22 +29,22 @@
 // The default constant-material colour (owner unit not split yet; 27 files
 // declare it with their own types, see the lane report).
 
-const char *bm_fs_obj_do_doa_panel_model_names[] = {"fs_obj_do_doa_panel.gj", NULL};
-const char *bm_fs_obj_do_doa_panel_motion_names[] = {NULL};
+const char *bm_fs_obj_do_doa_panel_model_names[] = { "fs_obj_do_doa_panel.gj", NULL };
+const char *bm_fs_obj_do_doa_panel_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_do_doa_panel_resource_descriptor = {
     "bm_fs_obj_do_doa_panel.bml", bm_fs_obj_do_doa_panel_model_names, bm_fs_obj_do_doa_panel_motion_names, 1, 0,
 };
-const char *fs_obj_key_jungle_model_names[] = {"fs_obj_ki_doa_panel.gj", NULL};
-const char *fs_obj_key_jungle_motion_names[] = {NULL};
+const char *fs_obj_key_jungle_model_names[] = { "fs_obj_ki_doa_panel.gj", NULL };
+const char *fs_obj_key_jungle_motion_names[] = { NULL };
 BmlResourceDescriptor fs_obj_key_jungle_resource_descriptor = {
     "fs_obj_key_jungle.bml", fs_obj_key_jungle_model_names, fs_obj_key_jungle_motion_names, 1, 0,
 };
 // The press and release sound for each floor area (-1 for none).
 const s32 key_cave01_switch_sounds[] = {
-    0x4320C, 0x4320C, 0x4320C, 0x4320C, 0x4320C, 0x4320C, 0x4320C, 0x4320C, 0x4320C,
-    0x4320C, 0x4320C, 0x4320C, 0x4320C, 0x4320C, 0x4320C, 0x4320C, 0x4004B204, 0x4004B204,
-    0x4320C, 0x4B204, 0x4B204, 0x4004B204, 0x4004B204, 0x4B214, 0x4B214, 0x4B214, 0x4B214,
-    0x4B214, 0x4004B214, 0x4004B214, 0x4320C, 0x4320C, 0x4320C, 0x4320C, 0x4004B214, 0x4004B214,
+    0x4320C, 0x4320C,    0x4320C,    0x4320C,    0x4320C,    0x4320C, 0x4320C, 0x4320C,    0x4320C,
+    0x4320C, 0x4320C,    0x4320C,    0x4320C,    0x4320C,    0x4320C, 0x4320C, 0x4004B204, 0x4004B204,
+    0x4320C, 0x4B204,    0x4B204,    0x4004B204, 0x4004B204, 0x4B214, 0x4B214, 0x4B214,    0x4B214,
+    0x4B214, 0x4004B214, 0x4004B214, 0x4320C,    0x4320C,    0x4320C, 0x4320C, 0x4004B214, 0x4004B214,
 };
 const char *key_cave01_class_name = "TOKeyCave01";
 BmlResource *key_cave01_resource_bundle;
@@ -84,7 +84,8 @@ void TOKeyCave01::load_resources() {
     s32 area = get_current_floor_area();
     BmlResource *resource;
 
-    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER || area == AREA_SEABED_LOWER) {
+    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER ||
+        area == AREA_SEABED_LOWER) {
         resource = new BmlResource(1, &fs_obj_key_jungle_resource_descriptor, 0, 0, NULL);
         key_cave01_resource_bundle = resource;
         key_cave01_texture_lists = new NJS_TEXLIST *[2];
@@ -215,7 +216,8 @@ void TOKeyCave01::update_switch_off() {
 
 void TOKeyCave01::trigger_activate_sound() {
     s32 sound;
-    if (enable_v2_features == 1 && (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
+    if (enable_v2_features == 1 &&
+        (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
         sound = key_cave01_switch_sounds[get_current_floor_area()];
         if (sound >= 0) {
             play_sound_effect(sound, &position, 0, 0);
@@ -230,7 +232,8 @@ void TOKeyCave01::trigger_activate_sound() {
 
 void TOKeyCave01::trigger_deactivate_sound() {
     s32 sound;
-    if (enable_v2_features == 1 && (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
+    if (enable_v2_features == 1 &&
+        (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
         sound = key_cave01_switch_sounds[get_current_floor_area()];
         if (sound >= 0) {
             play_sound_effect(sound, &position, 0, 0);

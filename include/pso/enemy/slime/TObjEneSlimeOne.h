@@ -24,27 +24,27 @@ struct TObjEneSlimeOne : public TObjEnemy {
     virtual void render();
     virtual void run_task();
     Vec trail_position;
-    BmlResource *model_archive;  // get_instance(); its texlist and bml models
-    s32 state;  // index into the {enter, update} state table; set_state
+    BmlResource *model_archive; // get_instance(); its texlist and bml models
+    s32 state;                  // index into the {enter, update} state table; set_state
     SlimeAnimationState *animation;
-    CollisionBody *collision_body_parts;  // init_collision_body_parts / free_collision_body_parts
-    s32 state_timer;  // set_random_timer, counted down by the states
+    CollisionBody *collision_body_parts; // init_collision_body_parts / free_collision_body_parts
+    s32 state_timer;                     // set_random_timer, counted down by the states
     s32 effect_timer;
-    f32 state_value;  // grow/shrink progress (0 puddle .. 1 full size); the slide distance left in update_slide
+    f32 state_value; // grow/shrink progress (0 puddle .. 1 full size); the slide distance left in update_slide
     s32 motion_phase;
-    f32 alpha;  // render skips the slime at 0 and fades it below 1
-    f32 draw_offset_y;  // render adds it to the position's y
-    Vec draw_scale;  // render's scale_matrix_vec3
+    f32 alpha;         // render skips the slime at 0 and fades it below 1
+    f32 draw_offset_y; // render adds it to the position's y
+    Vec draw_scale;    // render's scale_matrix_vec3
     f32 move_speed;
-    Vec movement_direction;  // position += move_speed * movement_direction
-    s32 turn_speed;  // added to rotation.yaw per frame: +-12 degrees while aiming; while scanning +-1024 units (5.6 degrees) scaled by the scan phase
-    s32 search_count;  // update_wait_search: searches without a player in range; at 5 it snaps back home
-    s32 target_client_id;  // NO_ENTITY_ID for none; calc_distance_to_client
+    Vec movement_direction; // position += move_speed * movement_direction
+    s32 turn_speed; // added to rotation.yaw per frame: +-12 degrees while aiming; while scanning +-1024 units (5.6 degrees) scaled by the scan phase
+    s32 search_count;     // update_wait_search: searches without a player in range; at 5 it snaps back home
+    s32 target_client_id; // NO_ENTITY_ID for none; calc_distance_to_client
     Vec attack_position;
-    Vec launch_velocity;  // the ctor's start vector; falls by 0.075 per frame, added to position
-    TParticleCtrl *particle;  // TParticleCtrl, released in the dtor
-    u32 targetable;  // 1 only in set_display_mode 2 (fully out): run_task submits it as a lock-on candidate; while 0, clear_child_flag drops collision flag bit 0
-    TObjEneSlime *parent_slime;  // the ctor's spawner; try_spawn_child is called on it when this one is hit
+    Vec launch_velocity;     // the ctor's start vector; falls by 0.075 per frame, added to position
+    TParticleCtrl *particle; // TParticleCtrl, released in the dtor
+    u32 targetable; // 1 only in set_display_mode 2 (fully out): run_task submits it as a lock-on candidate; while 0, clear_child_flag drops collision flag bit 0
+    TObjEneSlime *parent_slime; // the ctor's spawner; try_spawn_child is called on it when this one is hit
     s32 variant;
     s32 get_attack_target();
     s32 is_in_water_bomb_states();
@@ -112,5 +112,9 @@ LAYOUT_ASSERT(TObjEneSlimeOne_size, sizeof(TObjEneSlimeOne) == 0x3F8);
 
 // State table entry of TObjEneSlimeOne: {enter, update} per state.
 typedef void (TObjEneSlimeOne::*SlimeOneStateFn)();
-struct SlimeOneState { SlimeOneStateFn enter; SlimeOneStateFn update; };
+
+struct SlimeOneState {
+    SlimeOneStateFn enter;
+    SlimeOneStateFn update;
+};
 #endif

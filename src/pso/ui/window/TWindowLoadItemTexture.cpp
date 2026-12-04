@@ -13,19 +13,25 @@
 #include "pso/system/task/TMainTask.h"
 
 LoadItemTextureWindowLayout TWindowLoadItemTexture::layout_entries = {
-    1, 1,
-    {6, {-4.0f, -10.0f}, {0.0f, 0.0f}, 0.0f, 0.0f, 0.5f, -1, NULL, 0, 6},
+    1,
+    1,
+    { 6, { -4.0f, -10.0f }, { 0.0f, 0.0f }, 0.0f, 0.0f, 0.5f, -1, NULL, 0, 6 },
 };
 
 WindowDescriptor TWindowLoadItemTexture::window_descriptor = {
-    {0.0f, 0.0f}, 38000.0f, &TWindowLoadItemTexture::layout_entries, 0x2B,
+    { 0.0f, 0.0f },
+    38000.0f,
+    &TWindowLoadItemTexture::layout_entries,
+    0x2B,
 };
 
 const char *TWindowLoadItemTexture::class_name = "TWindowLoadItemTexture";
 
 extern const f32 load_item_texture_window_extent[2] = { 160.0f, 120.0f };
 
-void enable_item_texture_frame(TWindowLoadItemTexture *window) { window->frame_flags |= 1; }
+void enable_item_texture_frame(TWindowLoadItemTexture *window) {
+    window->frame_flags |= 1;
+}
 
 TWindowLoadItemTexture::TWindowLoadItemTexture(const NJS_POINT2 *position, f32 *extent, s32 client)
     : TWindowBase((u8 *)&TWindowLoadItemTexture::window_descriptor, (s16)client, (u8 *)position) {
@@ -79,8 +85,10 @@ void TWindowLoadItemTexture::render() {
 }
 
 TWindowLoadItemTexture *TWindowLoadItemTexture::create(const NJS_POINT2 *position, s32 client) {
-    TWindowLoadItemTexture *window = new TWindowLoadItemTexture(position, (f32 *)load_item_texture_window_extent, client);
-    reinterpret_cast<WindowSpritePart *>(window->get_array_entry(0))->set_sprite_uv_bounds(0.0f, 0.0f, 0.625f, 0.46875f);
+    TWindowLoadItemTexture *window =
+        new TWindowLoadItemTexture(position, (f32 *)load_item_texture_window_extent, client);
+    reinterpret_cast<WindowSpritePart *>(window->get_array_entry(0))
+        ->set_sprite_uv_bounds(0.0f, 0.0f, 0.625f, 0.46875f);
     return window;
 }
 

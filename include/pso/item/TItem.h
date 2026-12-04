@@ -20,17 +20,17 @@ enum {
     ITEM_FLAG_EQUIPPABLE = 0x4,
     ITEM_FLAG_EQUIPPED = 0x8,
     ITEM_FLAG_CONSUMABLE = 0x10,
-    ITEM_FLAG_HIDDEN = 0x40,         // the owner is not drawn, so neither is the item
-    ITEM_FLAG_AT_TEKKER = 0x80,      // handed to the tekker for judging
-    ITEM_FLAG_KILL_COUNTER = 0x100,  // kill_count counts kills (sealed weapons)
-    ITEM_FLAG_UNSEALED = 0x200,      // the kill count reached its target
-    ITEM_FLAG_WRAPPED = 0x400,       // shown as a present box until unwrapped
+    ITEM_FLAG_HIDDEN = 0x40,        // the owner is not drawn, so neither is the item
+    ITEM_FLAG_AT_TEKKER = 0x80,     // handed to the tekker for judging
+    ITEM_FLAG_KILL_COUNTER = 0x100, // kill_count counts kills (sealed weapons)
+    ITEM_FLAG_UNSEALED = 0x200,     // the kill count reached its target
+    ITEM_FLAG_WRAPPED = 0x400,      // shown as a present box until unwrapped
 };
 
 // item_render_state bits: what the item model draw switched on.
 enum {
-    ITEM_RENDER_MATERIAL = 0x1,       // the material colour was overridden
-    ITEM_RENDER_EFFECT = 0x2,         // begin_effect_render ran
+    ITEM_RENDER_MATERIAL = 0x1, // the material colour was overridden
+    ITEM_RENDER_EFFECT = 0x2,   // begin_effect_render ran
     ITEM_RENDER_PARTICLE_TEV = 0x8,
     ITEM_RENDER_SHIELD_TEV = 0x10,
 };
@@ -38,8 +38,8 @@ enum {
 // TItem::mode values.
 enum {
     ITEM_MODE_GROUND = 0,
-    ITEM_MODE_OWNED = 1,     // in an inventory
-    ITEM_MODE_EQUIPPED = 2,  // carried and drawn with its owner
+    ITEM_MODE_OWNED = 1,    // in an inventory
+    ITEM_MODE_EQUIPPED = 2, // carried and drawn with its owner
     ITEM_MODE_INACTIVE = 3,
 };
 
@@ -183,21 +183,21 @@ struct TItem : public TObjCollidable {
     NJS_OBJECT *get_item_model();
     static void push_equipped_id(s32 id);
 
-    CollisionBody collision_body;  // the pick-up sphere (item_collider_body)
+    CollisionBody collision_body; // the pick-up sphere (item_collider_body)
     u32 item_id;
-    u32 item_flags;                // ITEM_FLAG_*
-    void (*model_node_callback)(NJS_OBJECT *object);  // visit callback for draw_model_nodes
-    u16 owner_client_id;           // NO_ENTITY_ID: nobody's
-    s16 pickup_wait_frames;        // frames a pick-up request has been pending
-    u16 kill_count;                // ITEM_FLAG_KILL_COUNTER items
-    char box_color;                // present/drop box colour (item_box_*_colors)
-    u8 mode;                       // ITEM_MODE_*
-    u8 item_type;                  // the item code bytes data1[0..2]
+    u32 item_flags;                                  // ITEM_FLAG_*
+    void (*model_node_callback)(NJS_OBJECT *object); // visit callback for draw_model_nodes
+    u16 owner_client_id;                             // NO_ENTITY_ID: nobody's
+    s16 pickup_wait_frames;                          // frames a pick-up request has been pending
+    u16 kill_count;                                  // ITEM_FLAG_KILL_COUNTER items
+    char box_color;                                  // present/drop box colour (item_box_*_colors)
+    u8 mode;                                         // ITEM_MODE_*
+    u8 item_type;                                    // the item code bytes data1[0..2]
     u8 item_group;
     u8 item_index;
-    u8 drop_model;                 // ground model, < ITEM_MODEL_COUNT
-    TObjPlayer *owner;             // the player carrying it
-    NJS_OBJECT *item_model;        // the object tree drawn for it
+    u8 drop_model;          // ground model, < ITEM_MODEL_COUNT
+    TObjPlayer *owner;      // the player carrying it
+    NJS_OBJECT *item_model; // the object tree drawn for it
     static const char *name;
 };
 
@@ -212,6 +212,7 @@ extern NJS_ARGB item_box_secondary_colors[6];
 
 // The item registry: every live item, sorted by id.
 enum item_registry_capacity { ITEM_REGISTRY_CAPACITY = 1024 };
+
 extern int item_registry_count;
 extern TItem **item_registry_sorted_entries;
 

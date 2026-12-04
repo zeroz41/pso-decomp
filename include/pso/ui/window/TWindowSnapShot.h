@@ -69,5 +69,4 @@ struct SnapShotWindowLayout {
     TextLayoutRecord rec_1;
 };
 
-
 #endif

@@ -38,13 +38,17 @@
 void set_window_menu_rows(s32 rows);
 
 const f64 com_card_minimum_entry_height = 0.0;
-MenuWindowLayout menu_window_layout = {1, 0, {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, 0}};
-WindowDescriptor menu_window_descriptor = {{0.0f, 0.0f}, 50050.0f, &menu_window_layout, 3};
+MenuWindowLayout menu_window_layout = { 1, 0, { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 } };
+WindowDescriptor menu_window_descriptor = { { 0.0f, 0.0f }, 50050.0f, &menu_window_layout, 3 };
 const char *TWindowMenu::class_name = "TWindowMenu";
 
-void TWindowMenu::reset_selection() { marked_row = -1; }
+void TWindowMenu::reset_selection() {
+    marked_row = -1;
+}
 
-int TWindowMenu::is_input_disabled() { return (this->menu_flags >> 6) & 0x1; }
+int TWindowMenu::is_input_disabled() {
+    return (this->menu_flags >> 6) & 0x1;
+}
 
 s32 TWindowMenu::is_locked(s32 buttons) {
     if (this->menu_flags & 0x200) {
@@ -71,9 +75,11 @@ void WindowScrollBar::set_extent(const NJS_POINT2 *size) {
     extent.x = size->x;
     extent.y = size->y;
 }
+
 #pragma pop
 
-TWindowMenu::TWindowMenu(u32 count, s32 client, const NJS_POINT2 *position) : TWindowAddition((u8 *)&menu_window_descriptor, (s16)client, (u8 *)position) {
+TWindowMenu::TWindowMenu(u32 count, s32 client, const NJS_POINT2 *position)
+    : TWindowAddition((u8 *)&menu_window_descriptor, (s16)client, (u8 *)position) {
     u32 i;
     TWindowMenuRow *p;
     m_name = class_name;
@@ -111,7 +117,8 @@ void TWindowMenu::run_task() {
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }
-    if (!this->is_input_disabled() && !this->is_decided() && (this->open_tick > 2) && is_window_display_enabled() && this->is_open_and_unblocked()) {
+    if (!this->is_input_disabled() && !this->is_decided() && (this->open_tick > 2) && is_window_display_enabled() &&
+        this->is_open_and_unblocked()) {
         player_idx = is_player_input_active((this->client_index));
         if (this->menu_flags & 0x10) {
             input = &controller_input_state.controllers[player_idx];
@@ -138,7 +145,7 @@ void TWindowMenu::run_task() {
             set_active_flag();
         }
     }
-    if ((f32) this->open_tick >= 7.5f) {
+    if ((f32)this->open_tick >= 7.5f) {
         if (this->heading != 0) {
             this->heading->update();
         }
@@ -160,10 +167,7 @@ void TWindowMenu::render() {
 
     ctx = this->get_draw_context();
     draw_window_frame(ctx);
-    draw_visible_window_entries(
-        this,
-        &this->entry_list,
-        ctx);
+    draw_visible_window_entries(this, &this->entry_list, ctx);
     if (!(this->menu_flags & 0x80)) {
         this->render_selected_entry(ctx);
         this->draw_selected_bar(ctx);
@@ -191,7 +195,7 @@ void TWindowMenu::draw_selected_bar(WindowDrawContext *context) {
     if (!(actor_frame_tick & 0x10)) {
         selected_row = marked_row;
         if (selected_row >= 0) {
-            entry = (TWindowLayoutRect *)get_array_entry((s32) selected_row);
+            entry = (TWindowLayoutRect *)get_array_entry((s32)selected_row);
             if (entry->flags & 1) {
                 draw_selection_bar(context, entry, 1);
             }
@@ -220,35 +224,30 @@ TWindowMenu *create_window_menu(const NJS_POINT2 *position, s32 count, s32 clien
     return new TWindowMenu(count, client_id, position);
 }
 
-TWindowMenu *init_shop_judgment_window(const NJS_POINT2 *p) { return create_yes_no_window(p, 4, NULL, NULL); }
+TWindowMenu *init_shop_judgment_window(const NJS_POINT2 *p) {
+    return create_yes_no_window(p, 4, NULL, NULL);
+}
 
 TWindowMenu *create_yes_no_window(const NJS_POINT2 *position, s32 id, const char *yes_text, const char *no_text) {
-  TWindowMenu *window_menu = create_window_menu(position, 2, id);
-  if (yes_text == NULL)
-  {
-    window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(91)), 6, 0);
-  }
-  else
-  {
-    window_menu->add_text_entry(yes_text, 6, 0);
-  }
-  if (no_text == NULL)
-  {
-    window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(92)), 6, 1);
-  }
-  else
-  {
-    window_menu->add_text_entry(no_text, 6, 1);
-  }
-  window_menu->calc_window_size();
-  if (window_menu->frame_size[0] < 104.0f)
-  {
-    window_menu->update_layout_height(104.0f);
-  }
-  window_menu->align_menu_entry_positions();
-  window_menu->set_ready_flag();
-  window_menu->set_depth(50030.0f);
-  return window_menu;
+    TWindowMenu *window_menu = create_window_menu(position, 2, id);
+    if (yes_text == NULL) {
+        window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(91)), 6, 0);
+    } else {
+        window_menu->add_text_entry(yes_text, 6, 0);
+    }
+    if (no_text == NULL) {
+        window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(92)), 6, 1);
+    } else {
+        window_menu->add_text_entry(no_text, 6, 1);
+    }
+    window_menu->calc_window_size();
+    if (window_menu->frame_size[0] < 104.0f) {
+        window_menu->update_layout_height(104.0f);
+    }
+    window_menu->align_menu_entry_positions();
+    window_menu->set_ready_flag();
+    window_menu->set_depth(50030.0f);
+    return window_menu;
 }
 
 void set_window_menu_rows(s32 rows) {
@@ -313,7 +312,7 @@ void TWindowMenu::open() {
 
     open_flags = menu_flags;
     if (!(open_flags & 0x20)) {
-        menu_flags = (u16) (open_flags | 0x20);
+        menu_flags = (u16)(open_flags | 0x20);
         selected_entry = static_cast<WindowTextEntry *>(get_selected_entry());
         target_size[1] = 20.0f + selected_entry->height;
         if (window_flags & 0x40) {
@@ -408,7 +407,7 @@ void TWindowMenu::set_scroll_target(f32 width, f32 max_height) {
         ensure_scroll_bar();
     }
     this->target_size[1] = max_height;
-    layout_height = (f32) (max_height - 20.0f);
+    layout_height = (f32)(max_height - 20.0f);
     save_position();
     update_scroll_target_position();
 }
@@ -464,6 +463,7 @@ s32 TWindowMenu::get_selected_value() {
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowMenu::update_scroll_value() {
     f32 v;
     u32 *ticks;
@@ -483,6 +483,7 @@ void TWindowMenu::update_scroll_value() {
     FUSED_ADD_TO(v, 0.5f, target_size[1] - frame_size[1]);
     scroll_offset[1] += (v - scroll_offset[1]) / (f32)n;
 }
+
 #pragma pop
 
 void TWindowMenu::advance_past_disabled_menu_rows() {
@@ -521,6 +522,7 @@ void TWindowMenu::clamp_menu_choice_scroll() {
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowMenu::update_target_y() {
     f32 v;
     f32 t;
@@ -535,6 +537,7 @@ void TWindowMenu::update_target_y() {
         this->scroll_offset[1] = t + (v - t);
     }
 }
+
 #pragma pop
 
 void TWindowMenu::move_cursor_prev() {
@@ -596,7 +599,7 @@ void TWindowMenu::confirm_selection() {
             if (!(row_flags & 0x20)) {
                 play_sound_effect(0x52D01, 0, 0, 0);
             }
-            this->menu_flags = (u16) (this->menu_flags | 2);
+            this->menu_flags = (u16)(this->menu_flags | 2);
             window_sub_status_disp = (u8 *)this->heading;
             if (window_sub_status_disp != NULL) {
                 ((WindowHeading *)window_sub_status_disp)->set_state(2);
@@ -610,7 +613,7 @@ void TWindowMenu::set_active_flag() {
         if (!(this->menu_flags & 0x400)) {
             play_sound_effect(0x52F16, 0, 0, 0);
         }
-        this->menu_flags = (u16) (this->menu_flags | 4);
+        this->menu_flags = (u16)(this->menu_flags | 4);
     }
 }
 
@@ -643,7 +646,8 @@ void TWindowMenu::disable_row(s16 row) {
 }
 
 s32 TWindowMenu::is_row_enabled(s16 row) {
-    if (rows[row].flags & 0x10) return 0;
+    if (rows[row].flags & 0x10)
+        return 0;
     return 1;
 }
 
@@ -671,7 +675,7 @@ void TWindowMenu::ensure_scroll_bar() {
         extent.y = 0.0f;
         extent.x = extent_x;
         scroll_bar = new WindowScrollBar(&extent);
-        this->window_flags = (s32) (this->window_flags | 0x80);
+        this->window_flags = (s32)(this->window_flags | 0x80);
     }
 }
 
@@ -694,7 +698,7 @@ void TWindowMenu::update_scroll_target_position() {
     WindowScrollBar *scroll = scroll_bar;
     if (scroll != NULL) {
         extent.x = (frame_size[0] - 4.0f) - 9.0f;
-        extent.y = (f32) ((entry_count * 20) - 2);
+        extent.y = (f32)((entry_count * 20) - 2);
         scroll->set_extent(&extent);
     }
 }
@@ -706,7 +710,9 @@ void TWindowMenuInfomation::clear_flag_and_release2() {
     }
 }
 
-int TWindowMenuInfomation::get_flag() { return (state_flags >> 2) & 1; }
+int TWindowMenuInfomation::get_flag() {
+    return (state_flags >> 2) & 1;
+}
 
 void TKeyBoardControl::set_composer_flag62_bit4() {
     TWindowKeyBoardBase *keyboard = m_base;

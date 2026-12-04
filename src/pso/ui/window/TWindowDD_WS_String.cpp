@@ -15,13 +15,17 @@
 const char *TWindowDD_WS_String::class_name = "TWindowDD_WS_String";
 
 TWindowDD_WS_StringLayout word_select_string_layout_entries = {
-    1, 1,
-    {3, {0.0f, 0.0f}, 0.2f, window_dd_color_white, 0x40, NULL},
+    1,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.2f, window_dd_color_white, 0x40, NULL },
 };
 
 // Size is written by TWindowDD_WS_String::create before each window is built.
 WindowDescriptor word_select_string_descriptor = {
-    {0.0f, 0.0f}, word_label_depth, &word_select_string_layout_entries, 3,
+    { 0.0f, 0.0f },
+    word_label_depth,
+    &word_select_string_layout_entries,
+    3,
 };
 
 TWindowDD_WS_String *TWindowDD_WS_String::create(f32 width, f32 *pos, f32 *size, const char *str, s32 style) {
@@ -107,8 +111,5 @@ void TWindowDD_WS_String::render() {
     draw_entry_if_visible(context);
     y = context->inner_y;
     context->inner_y += 1.0f;
-    draw_visible_window_entries(
-        this,
-        &entry_list,
-        context);
+    draw_visible_window_entries(this, &entry_list, context);
 }

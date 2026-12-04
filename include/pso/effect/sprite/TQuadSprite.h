@@ -16,7 +16,7 @@ struct QuadSpriteNode {
     f32 scale_y;
     u32 color;
     s8 uv_index;
-    s8 type;  // 1: pos is already in screen space
+    s8 type; // 1: pos is already in screen space
     s16 angle;
 };
 
@@ -37,9 +37,9 @@ public:
     void append_node_to_tail(QuadSpriteNode *node);
     void quad_sprite_reset_entries();
     virtual void render();
-    QuadSpriteNode *lists;   // one head node per uv cell; lists[i].next is the first sprite
-    QuadSpriteNode **tails;  // last node of each list
-    s32 queued;              // set when a sprite is added, cleared after the draw
+    QuadSpriteNode *lists;  // one head node per uv cell; lists[i].next is the first sprite
+    QuadSpriteNode **tails; // last node of each list
+    s32 queued;             // set when a sprite is added, cleared after the draw
     ParticleDefinition *definition;
 };
 

@@ -33,26 +33,28 @@ s32 game_files_modified_flag;
 
 // File size and CRC-32 of the files checked by verify_game_file_integrity (crc 0: size check only).
 FileIntegrityEntry file_integrity_table[11] = {
-    {"ending_normal.sfd", 0x75C7800, 0},
-    {"psogc_j.sfd", 0x35FC7D8, 0},
-    {"psogc_j2.sfd", 0x512229E, 0},
-    {"ult01.sfd", 0x15FA000, 0},
-    {"ult02.sfd", 0x1940000, 0},
-    {"ult03.sfd", 0x1973000, 0},
-    {"ult04.sfd", 0x541000, 0},
-    {"ItemPMT.prs", 0x3D39, 0x67F7CD63},
-    {"itemrt.gsl", 0x3F000, 0x55A2BDA0},
-    {"itempt.gsl", 0xA3000, 0x976CE1D9},
-    {"PlyLevelTbl.cpt", 0x2DFE, 0x4A62F666},
+    { "ending_normal.sfd", 0x75C7800, 0 },
+    { "psogc_j.sfd", 0x35FC7D8, 0 },
+    { "psogc_j2.sfd", 0x512229E, 0 },
+    { "ult01.sfd", 0x15FA000, 0 },
+    { "ult02.sfd", 0x1940000, 0 },
+    { "ult03.sfd", 0x1973000, 0 },
+    { "ult04.sfd", 0x541000, 0 },
+    { "ItemPMT.prs", 0x3D39, 0x67F7CD63 },
+    { "itemrt.gsl", 0x3F000, 0x55A2BDA0 },
+    { "itempt.gsl", 0xA3000, 0x976CE1D9 },
+    { "PlyLevelTbl.cpt", 0x2DFE, 0x4A62F666 },
 };
 
 // [opening_movie_selector][current_language]
 const char *opening_movie_path_table[10] = {
-    "psogc_j.sfd", "psogc_j.sfd", "psogc_j.sfd", "psogc_j.sfd", "psogc_j.sfd",
+    "psogc_j.sfd",  "psogc_j.sfd",  "psogc_j.sfd",  "psogc_j.sfd",  "psogc_j.sfd",
     "psogc_j2.sfd", "psogc_j2.sfd", "psogc_j2.sfd", "psogc_j2.sfd", "psogc_j2.sfd",
 };
 
-int TAdSelectGameModeGC::get_mode_data() { return TAdSelectGameModeGC::cached_mode_value; }
+int TAdSelectGameModeGC::get_mode_data() {
+    return TAdSelectGameModeGC::cached_mode_value;
+}
 
 // Plays the opening movie (or, from the lobby keyboard path, the movie of
 // opening_movie_purpose) and raises movie_finished_flag when it ends.
@@ -63,20 +65,23 @@ TOpeningMovie::TOpeningMovie() : TObject(tl_01) {
         return;
     }
     if (opening_movie_purpose == 0) {
-        new TMovie(tl_00, opening_movie_path_table[current_language + (opening_movie_selector * 5)], set_movie_finished_flag, 1, 1, 0);
+        new TMovie(tl_00, opening_movie_path_table[current_language + (opening_movie_selector * 5)],
+                   set_movie_finished_flag, 1, 1, 0);
         opening_movie_selector = 1 - opening_movie_selector;
     } else {
         new TMovie(tl_00, opening_movie_path_table[current_language], set_movie_finished_flag, 1, 1, 0);
     }
 }
 
-TOpeningMovie::~TOpeningMovie() {
+TOpeningMovie::~TOpeningMovie() {}
 
+void set_movie_finished_flag(TMovie *) {
+    movie_finished_flag = 1;
 }
-void set_movie_finished_flag(TMovie *) { movie_finished_flag = 1; }
-void TOpeningMovie::run_task() {  }
 
-void TOpeningMovie::render() {  }
+void TOpeningMovie::run_task() {}
+
+void TOpeningMovie::render() {}
 
 void init_movie_phase(void) {
     set_copy_clear_color_argb(0, 0, 0);
@@ -126,9 +131,13 @@ void exit_movie_phase(void) {
     render_tick();
 }
 
-void set_opening_movie_purpose(int a0) { opening_movie_purpose = a0; }
+void set_opening_movie_purpose(int a0) {
+    opening_movie_purpose = a0;
+}
 
-s8 get_opening_movie_purpose(void) { return opening_movie_purpose; }
+s8 get_opening_movie_purpose(void) {
+    return opening_movie_purpose;
+}
 
 s32 verify_game_file_integrity(void) {
     s32 i;

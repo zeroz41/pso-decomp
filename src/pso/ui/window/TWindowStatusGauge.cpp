@@ -15,8 +15,7 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 
-TWindowStatusGauge::TWindowStatusGauge(StatusGaugeLayout *source, s32 client)
-    : TWindowLayoutEntry(client) {
+TWindowStatusGauge::TWindowStatusGauge(StatusGaugeLayout *source, s32 client) : TWindowLayoutEntry(client) {
     width = 0.0f;
     x = source->pos[0];
     y = source->pos[1];
@@ -193,7 +192,7 @@ void TWindowStatusGauge::calc_bar_width() {
     this->width = v;
 }
 
-void TWindowLayoutEntry::render(WindowDrawContext *) {  }
+void TWindowLayoutEntry::render(WindowDrawContext *) {}
 
 void TWindowLayoutEntry::update() {}
 

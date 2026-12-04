@@ -21,15 +21,16 @@ public:
     Vec pos;
     Vec velocity;
     u8 pad_C4[0x18];
-    f32 distance;  // travelled so far; the beam ends at 500
+    f32 distance; // travelled so far; the beam ends at 500
     TParticleCtrl *effect;
     TParticleCtrl *trail_effect;
-    Vec trail_pos;  // on the ground under the beam
+    Vec trail_pos; // on the ground under the beam
     s32 trail;
-    s32 trail_snap_timer;  // trail_pos is snapped to the ground every fifth update
+    s32 trail_snap_timer; // trail_pos is snapped to the ground every fifth update
     u16 owner_id;
     u8 pad_FE[0x2];
 };
+
 LAYOUT_ASSERT(TObjNanoDragoSingleBeam_size, sizeof(TObjNanoDragoSingleBeam) == 0x100);
 
 #endif

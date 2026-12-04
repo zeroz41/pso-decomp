@@ -22,101 +22,101 @@
 #pragma dont_inline off
 
 GlyphMetrics status_alphabet_metrics_table[95] = {
-    {6.0f, 0.0f},   // ' '
-    {6.0f, 0.0f},   // '!'
-    {10.0f, 0.0f},  // '"'
-    {11.0f, 0.0f},  // '#'
-    {11.0f, 0.0f},  // '$'
-    {15.0f, 0.0f},  // '%'
-    {13.0f, 0.0f},  // '&'
-    {6.0f, 0.0f},   // '''
-    {7.0f, 0.0f},   // '('
-    {7.0f, 0.0f},   // ')'
-    {11.0f, 0.0f},  // '*'
-    {11.0f, 0.0f},  // '+'
-    {6.0f, 0.0f},   // ','
-    {11.0f, 0.0f},  // '-'
-    {6.0f, 0.0f},   // '.'
-    {12.0f, 0.0f},  // '/'
-    {10.0f, 0.0f},  // '0'
-    {10.0f, 0.0f},  // '1'
-    {10.0f, 0.0f},  // '2'
-    {10.0f, 0.0f},  // '3'
-    {10.0f, 0.0f},  // '4'
-    {10.0f, 0.0f},  // '5'
-    {10.0f, 0.0f},  // '6'
-    {10.0f, 0.0f},  // '7'
-    {10.0f, 0.0f},  // '8'
-    {10.0f, 0.0f},  // '9'
-    {5.0f, 0.0f},   // ':'
-    {5.0f, 0.0f},   // ';'
-    {11.0f, 0.0f},  // '<'
-    {11.0f, 0.0f},  // '='
-    {12.0f, 0.0f},  // '>'
-    {11.0f, 0.0f},  // '?'
-    {14.0f, 0.0f},  // '@'
-    {13.0f, 0.0f},  // 'A'
-    {12.0f, 0.0f},  // 'B'
-    {13.0f, 0.0f},  // 'C'
-    {12.0f, 0.0f},  // 'D'
-    {11.0f, 0.0f},  // 'E'
-    {11.0f, 0.0f},  // 'F'
-    {13.0f, 0.0f},  // 'G'
-    {12.0f, 0.0f},  // 'H'
-    {9.0f, 0.0f},   // 'I'
-    {10.0f, 0.0f},  // 'J'
-    {11.0f, 0.0f},  // 'K'
-    {11.0f, 0.0f},  // 'L'
-    {13.0f, 0.0f},  // 'M'
-    {12.0f, 0.0f},  // 'N'
-    {12.0f, 0.0f},  // 'O'
-    {11.0f, 0.0f},  // 'P'
-    {13.0f, 0.0f},  // 'Q'
-    {12.0f, 0.0f},  // 'R'
-    {11.0f, 0.0f},  // 'S'
-    {12.0f, 0.0f},  // 'T'
-    {12.0f, 0.0f},  // 'U'
-    {13.0f, 0.0f},  // 'V'
-    {15.0f, 0.0f},  // 'W'
-    {13.0f, 0.0f},  // 'X'
-    {14.0f, 0.0f},  // 'Y'
-    {11.0f, 0.0f},  // 'Z'
-    {8.0f, 0.0f},   // '['
-    {11.0f, 0.0f},  // '\'
-    {8.0f, 0.0f},   // ']'
-    {10.0f, 0.0f},  // '^'
-    {9.0f, 0.0f},   // '_'
-    {5.0f, 0.0f},   // '`'
-    {11.0f, 0.0f},  // 'a'
-    {11.0f, 0.0f},  // 'b'
-    {10.0f, 0.0f},  // 'c'
-    {11.0f, 0.0f},  // 'd'
-    {10.0f, 0.0f},  // 'e'
-    {9.0f, 0.0f},   // 'f'
-    {10.0f, 3.0f},  // 'g'
-    {10.0f, 0.0f},  // 'h'
-    {5.0f, 0.0f},   // 'i'
-    {9.0f, 1.0f},   // 'j'
-    {11.0f, 0.0f},  // 'k'
-    {5.0f, 0.0f},   // 'l'
-    {13.0f, 0.0f},  // 'm'
-    {10.0f, 0.0f},  // 'n'
-    {11.0f, 0.0f},  // 'o'
-    {10.0f, 3.0f},  // 'p'
-    {10.0f, 3.0f},  // 'q'
-    {9.0f, 0.0f},   // 'r'
-    {10.0f, 0.0f},  // 's'
-    {9.0f, 0.0f},   // 't'
-    {10.0f, 0.0f},  // 'u'
-    {12.0f, 0.0f},  // 'v'
-    {14.0f, 0.0f},  // 'w'
-    {12.0f, 0.0f},  // 'x'
-    {12.0f, 3.0f},  // 'y'
-    {10.0f, 0.0f},  // 'z'
-    {7.0f, 0.0f},   // '{'
-    {5.0f, 0.0f},   // '|'
-    {7.0f, 0.0f},   // '}'
-    {12.0f, 0.0f},  // '~'
+    { 6.0f, 0.0f },  // ' '
+    { 6.0f, 0.0f },  // '!'
+    { 10.0f, 0.0f }, // '"'
+    { 11.0f, 0.0f }, // '#'
+    { 11.0f, 0.0f }, // '$'
+    { 15.0f, 0.0f }, // '%'
+    { 13.0f, 0.0f }, // '&'
+    { 6.0f, 0.0f },  // '''
+    { 7.0f, 0.0f },  // '('
+    { 7.0f, 0.0f },  // ')'
+    { 11.0f, 0.0f }, // '*'
+    { 11.0f, 0.0f }, // '+'
+    { 6.0f, 0.0f },  // ','
+    { 11.0f, 0.0f }, // '-'
+    { 6.0f, 0.0f },  // '.'
+    { 12.0f, 0.0f }, // '/'
+    { 10.0f, 0.0f }, // '0'
+    { 10.0f, 0.0f }, // '1'
+    { 10.0f, 0.0f }, // '2'
+    { 10.0f, 0.0f }, // '3'
+    { 10.0f, 0.0f }, // '4'
+    { 10.0f, 0.0f }, // '5'
+    { 10.0f, 0.0f }, // '6'
+    { 10.0f, 0.0f }, // '7'
+    { 10.0f, 0.0f }, // '8'
+    { 10.0f, 0.0f }, // '9'
+    { 5.0f, 0.0f },  // ':'
+    { 5.0f, 0.0f },  // ';'
+    { 11.0f, 0.0f }, // '<'
+    { 11.0f, 0.0f }, // '='
+    { 12.0f, 0.0f }, // '>'
+    { 11.0f, 0.0f }, // '?'
+    { 14.0f, 0.0f }, // '@'
+    { 13.0f, 0.0f }, // 'A'
+    { 12.0f, 0.0f }, // 'B'
+    { 13.0f, 0.0f }, // 'C'
+    { 12.0f, 0.0f }, // 'D'
+    { 11.0f, 0.0f }, // 'E'
+    { 11.0f, 0.0f }, // 'F'
+    { 13.0f, 0.0f }, // 'G'
+    { 12.0f, 0.0f }, // 'H'
+    { 9.0f, 0.0f },  // 'I'
+    { 10.0f, 0.0f }, // 'J'
+    { 11.0f, 0.0f }, // 'K'
+    { 11.0f, 0.0f }, // 'L'
+    { 13.0f, 0.0f }, // 'M'
+    { 12.0f, 0.0f }, // 'N'
+    { 12.0f, 0.0f }, // 'O'
+    { 11.0f, 0.0f }, // 'P'
+    { 13.0f, 0.0f }, // 'Q'
+    { 12.0f, 0.0f }, // 'R'
+    { 11.0f, 0.0f }, // 'S'
+    { 12.0f, 0.0f }, // 'T'
+    { 12.0f, 0.0f }, // 'U'
+    { 13.0f, 0.0f }, // 'V'
+    { 15.0f, 0.0f }, // 'W'
+    { 13.0f, 0.0f }, // 'X'
+    { 14.0f, 0.0f }, // 'Y'
+    { 11.0f, 0.0f }, // 'Z'
+    { 8.0f, 0.0f },  // '['
+    { 11.0f, 0.0f }, // '\'
+    { 8.0f, 0.0f },  // ']'
+    { 10.0f, 0.0f }, // '^'
+    { 9.0f, 0.0f },  // '_'
+    { 5.0f, 0.0f },  // '`'
+    { 11.0f, 0.0f }, // 'a'
+    { 11.0f, 0.0f }, // 'b'
+    { 10.0f, 0.0f }, // 'c'
+    { 11.0f, 0.0f }, // 'd'
+    { 10.0f, 0.0f }, // 'e'
+    { 9.0f, 0.0f },  // 'f'
+    { 10.0f, 3.0f }, // 'g'
+    { 10.0f, 0.0f }, // 'h'
+    { 5.0f, 0.0f },  // 'i'
+    { 9.0f, 1.0f },  // 'j'
+    { 11.0f, 0.0f }, // 'k'
+    { 5.0f, 0.0f },  // 'l'
+    { 13.0f, 0.0f }, // 'm'
+    { 10.0f, 0.0f }, // 'n'
+    { 11.0f, 0.0f }, // 'o'
+    { 10.0f, 3.0f }, // 'p'
+    { 10.0f, 3.0f }, // 'q'
+    { 9.0f, 0.0f },  // 'r'
+    { 10.0f, 0.0f }, // 's'
+    { 9.0f, 0.0f },  // 't'
+    { 10.0f, 0.0f }, // 'u'
+    { 12.0f, 0.0f }, // 'v'
+    { 14.0f, 0.0f }, // 'w'
+    { 12.0f, 0.0f }, // 'x'
+    { 12.0f, 3.0f }, // 'y'
+    { 10.0f, 0.0f }, // 'z'
+    { 7.0f, 0.0f },  // '{'
+    { 5.0f, 0.0f },  // '|'
+    { 7.0f, 0.0f },  // '}'
+    { 12.0f, 0.0f }, // '~'
 };
 
 GlyphMetrics *small_font_metrics_table_ptr;
@@ -125,7 +125,8 @@ void set_ending_callback() {
     small_font_metrics_table_ptr = status_alphabet_metrics_table;
 }
 
-void free_ending_callback() {  }
+void free_ending_callback() {}
+
 extern "C" {
 
 void build_small_font_glyph_quad(u8 c, TexturedQuad *q) {
@@ -155,7 +156,9 @@ void calc_plain_glyph_quad(u8 c, TexturedQuad *q) {
 }
 
 // The small font indexes its glyphs by character code.
-s32 get_small_font_glyph_id(s32 c) { return c; }
+s32 get_small_font_glyph_id(s32 c) {
+    return c;
+}
 
 u8 get_small_font_glyph_width(u8 c) {
     return small_font_metrics_table_ptr[c - 0x20].width;
@@ -178,7 +181,11 @@ u32 calc_small_font_text_width(const char *s) {
             }
             w = 0;
         } else if (c == ' ') {
-            { f32 t = (f32)w; t += 5.0f; w = t; }
+            {
+                f32 t = (f32)w;
+                t += 5.0f;
+                w = t;
+            }
         } else {
             w += get_small_font_glyph_width(c);
         }
@@ -189,7 +196,9 @@ u32 calc_small_font_text_width(const char *s) {
     return max;
 }
 
-u32 get_name_text_width(void* p) { return ((u32 (*)(void*))calc_small_font_text_width)(p); }
+u32 get_name_text_width(void *p) {
+    return ((u32(*)(void *))calc_small_font_text_width)(p);
+}
 
 void draw_small_font_text(u32 color, const char *s, f32 x, f32 y, f32 scale) {
     TexturedQuad pos;
@@ -205,7 +214,7 @@ void draw_small_font_text(u32 color, const char *s, f32 x, f32 y, f32 scale) {
         id = get_small_font_glyph_id(c);
         ((void (*)(s32, TexturedQuad *))build_small_font_glyph_quad)(id, &pos);
         draw_textured_quad_at_depth(&pos.x0, scale);
-        x += ((u8 (*)(s32))get_small_font_glyph_width)(id);
+        x += ((u8(*)(s32))get_small_font_glyph_width)(id);
     }
     end_screen_draw();
 }
@@ -220,7 +229,7 @@ void draw_number_digits(u32 color, s16 value, u16 digits, f32 x, f32 y, f32 scal
     set_draw_texture_and_color(0, color);
     for (i = 0; i < digits; i++) {
         id = get_small_font_glyph_id((u8)(value % 10) + '0');
-        x -= ((u8 (*)(s32))get_small_font_glyph_width)(id);
+        x -= ((u8(*)(s32))get_small_font_glyph_width)(id);
         pos.x0 = x;
         pos.y0 = y;
         ((void (*)(s32, TexturedQuad *))build_small_font_glyph_quad)(id, &pos);

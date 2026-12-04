@@ -19,6 +19,7 @@ public:
     virtual void render();
     virtual ~TAdPlayerLoadGC();
     virtual void run_task();
+
 public:
     static void set_state(int state);
     static void reset_load_state(s32 channel, u64 *serial_number);
@@ -34,6 +35,7 @@ public:
     static s32 check_memcard_status(s32 chan);
     static s32 query_memcard_capacity(s32 channel, s32 unused);
     static s32 delete_memcard_file(s32 chan, const char *name);
+
 public:
     static s32 get_card_file_info(s32 channel, const char *name, CardFileInfo *info);
     // Defined at the end of TAdChrSelASlotGC.cpp, its only user (the original's last function there).
@@ -42,10 +44,10 @@ public:
     u32 state;
     int mode; // 0, 1 or 2, given by the creator; from state 12 on, mode 1 also watches slot B
 };
+
 LAYOUT_ASSERT(TAdPlayerLoadGCExtent, sizeof(TAdPlayerLoadGC) == 0x24);
 
 int get_player_load_state(void);
 void set_character_select_b_slot_state(int a0);
-
 
 #endif

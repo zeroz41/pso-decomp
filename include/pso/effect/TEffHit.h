@@ -4,7 +4,7 @@
 
 class TEffHit : public TEffect {
 public:
-    TEffHit(const Vec* position);
+    TEffHit(const Vec *position);
     virtual ~TEffHit();
     virtual void run_task();
     static const char *class_name;
@@ -12,6 +12,7 @@ public:
 
     s32 state;
 };
+
 LAYOUT_ASSERT(HitEffectSize, sizeof(TEffHit) == 0x74);
 LAYOUT_ASSERT(HitEffectStateOffset, offsetof(TEffHit, state) == 0x70);
 #endif

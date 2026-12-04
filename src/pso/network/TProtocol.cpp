@@ -24,7 +24,8 @@
 #include "pso/network/TProtocolHelpers.h"
 
 LAYOUT_ASSERT(TradeResultCallbackOffset, offsetof(TProtocol, m_recv_handlers.handle_D4_trade_result_packet) == 0xBC9C);
-LAYOUT_ASSERT(TradeAdvanceCallbackOffset, offsetof(TProtocol, m_recv_handlers.handle_D1_advance_trade_state_packet) == 0xBCA0);
+LAYOUT_ASSERT(TradeAdvanceCallbackOffset,
+              offsetof(TProtocol, m_recv_handlers.handle_D1_advance_trade_state_packet) == 0xBCA0);
 LAYOUT_ASSERT(ProtocolConnectedOffset, offsetof(TProtocol, m_connected) == 0x1910);
 LAYOUT_ASSERT(PacketHeaderSize, sizeof(packet_header) == 4);
 LAYOUT_ASSERT(PacketFlagsOffset, offsetof(packet_header, flags) == 1);
@@ -148,7 +149,7 @@ void TProtocol::send_cancel_trade() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8*)&header, sizeof(header));
+    send((u8 *)&header, sizeof(header));
 }
 
 void TProtocol::recv_trade_result(packet &pkt) {
@@ -168,13 +169,14 @@ void TProtocol::handle_cmd_D3(packet &pkt) {
         m_recv_handlers.handle_D3_execute_trade_packet(&trade_list);
     }
 }
+
 void TProtocol::send_trade_ready() {
     packet_header header;
     header.command = 0xD2;
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8*)&header, sizeof(header));
+    send((u8 *)&header, sizeof(header));
 }
 
 void TProtocol::recv_advance_trade_state(packet &pkt) {
@@ -225,7 +227,7 @@ void TProtocol::send_info_board_request() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8*)&header, sizeof(header));
+    send((u8 *)&header, sizeof(header));
 }
 
 void TProtocol::send_disable_auto_reply() {
@@ -234,21 +236,22 @@ void TProtocol::send_disable_auto_reply() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8*)&header, sizeof(header));
+    send((u8 *)&header, sizeof(header));
 }
+
 void TProtocol::send_text_packet_c7(char *str) {
     if (m_connected != 0) {
-    TPlyText<512> pkt;
-    s32 n;
-    memset(&pkt, 0, sizeof(pkt));
-    pkt.header.command = 0xC7;
-    pkt.header.flags = 0;
-    char *t = pkt.text;
-    strncpy(t, str, sizeof(pkt.text) - 1);
-    n = (strlen(t) + 8) & ~3;
-    pkt.header.size = n;
-    pkt.bswap();
-    send((u8 *)&pkt, n);
+        TPlyText<512> pkt;
+        s32 n;
+        memset(&pkt, 0, sizeof(pkt));
+        pkt.header.command = 0xC7;
+        pkt.header.flags = 0;
+        char *t = pkt.text;
+        strncpy(t, str, sizeof(pkt.text) - 1);
+        n = (strlen(t) + 8) & ~3;
+        pkt.header.size = n;
+        pkt.bswap();
+        send((u8 *)&pkt, n);
     }
 }
 
@@ -303,6 +306,7 @@ void TProtocol::handle_cmd_9C(packet &pkt) {
         m_recv_handlers.handle_92_9C_register_response_packet(header.flags);
     }
 }
+
 void TProtocol::handle_cmd_02(packet &pkt) {
     TRecvPsoRegistConnect tmp = as(TRecvPsoRegistConnect &, pkt);
     tmp.bswap();
@@ -409,7 +413,7 @@ void TProtocol::send_lobby_name_request() {
     header.flags = 0;
     header.size = sizeof(header);
     header.bswap();
-    send((u8*)&header, sizeof(header));
+    send((u8 *)&header, sizeof(header));
 }
 
 void TProtocol::handle_cmd_8A(packet &pkt) {
@@ -426,7 +430,7 @@ void TProtocol::send_lobby_arrow(int arrow) {
     header.flags = arrow;
     header.size = sizeof(header);
     header.bswap();
-    send((u8*)&header, sizeof(header));
+    send((u8 *)&header, sizeof(header));
 }
 
 void TProtocol::handle_cmd_88(packet &pkt) {
@@ -458,7 +462,7 @@ void TProtocol::send_choice_search(TPlyChoiceSearchConfig &parameters) {
         packet.header.size = sizeof(packet);
         packet.parameters = parameters;
         packet.bswap();
-        send((u8*)&packet, sizeof(packet));
+        send((u8 *)&packet, sizeof(packet));
     }
 }
 
@@ -471,7 +475,7 @@ void TProtocol::send_choice_search_parameters(TPlyChoiceSearchConfig &parameters
         packet.header.size = sizeof(packet);
         packet.parameters = parameters;
         packet.bswap();
-        send((u8*)&packet, sizeof(packet));
+        send((u8 *)&packet, sizeof(packet));
     }
 }
 
@@ -491,7 +495,7 @@ void TProtocol::send_choice_search_options_request() {
         header.flags = 0;
         header.size = sizeof(header);
         header.bswap();
-        send((u8*)&header, sizeof(header));
+        send((u8 *)&header, sizeof(header));
     }
 }
 
@@ -526,7 +530,7 @@ void TProtocol::send_server_time_request() {
         header.flags = 0;
         header.size = sizeof(header);
         header.bswap();
-        send((u8*)&header, sizeof(header));
+        send((u8 *)&header, sizeof(header));
     }
 }
 
@@ -537,7 +541,7 @@ void TProtocol::send_server_time_accepted() {
         header.flags = 0;
         header.size = sizeof(header);
         header.bswap();
-        send((u8*)&header, sizeof(header));
+        send((u8 *)&header, sizeof(header));
     }
 }
 
@@ -558,18 +562,16 @@ void TProtocol::send_6F_burst_done() {
 
 // ---- pso/network/TProtocol_801DB5C4
 
-
 void TProtocol::send_quest_menu_closed() {
     packet_header header;
     memset(&header, 0, sizeof(header));
     header.command = 0xA9;
     header.size = sizeof(header);
     header.bswap();
-    send((u8*)&header, sizeof(header));
+    send((u8 *)&header, sizeof(header));
 }
 
 // ---- pso/network/TProtocol_801DB630
-
 
 void TProtocol::handle_cmd_97(packet &pkt) {
     packet_header header = pkt.pkt.header;
@@ -647,7 +649,6 @@ void TProtocol::send_simple_mail(TChatMessage &message) {
 
 // ---- pso/network/TProtocol_801DB8EC
 
-
 void TProtocol::handle_cmd_95(packet &pkt) {
     packet_header header = pkt.pkt.header;
     header.bswap();
@@ -655,6 +656,7 @@ void TProtocol::handle_cmd_95(packet &pkt) {
         m_recv_handlers.handle_95_request_character_data_packet();
     }
 }
+
 void TProtocol::handle_cmd_92(packet &pkt) {
     packet_header header = pkt.pkt.header;
     header.bswap();
@@ -680,7 +682,6 @@ void TProtocol::send_register_9c() {
 }
 
 // ---- pso/network/TProtocol_801DBA58
-
 
 void TProtocol::handle_cmd_90(packet &pkt) {
     packet_header header = pkt.pkt.header;
@@ -714,161 +715,160 @@ void TProtocol::handle_cmd_90(packet &pkt) {
 
 extern packet *server_packet;
 
-
 #include "pso/item/TItem.h"
 
 void TProtocol::recv_pso_regist_check(packet &pkt) {
-	packet_header tmp = pkt.pkt.header;
-	tmp.bswap();
-	m_regist_state = tmp.flags;
-	if (m_recv_handlers.handle_18_90_9A_recv_pso_regist_check != nullptr) {
-		m_recv_handlers.handle_18_90_9A_recv_pso_regist_check(tmp.flags);
-	}
+    packet_header tmp = pkt.pkt.header;
+    tmp.bswap();
+    m_regist_state = tmp.flags;
+    if (m_recv_handlers.handle_18_90_9A_recv_pso_regist_check != nullptr) {
+        m_recv_handlers.handle_18_90_9A_recv_pso_regist_check(tmp.flags);
+    }
 }
 
 void TProtocol::recv_pso_regist_connect(packet &pkt) {
-	TRecvPsoRegistConnect tmp = as(TRecvPsoRegistConnect &, pkt);
-	tmp.bswap();
-	if (!strcmp(port_map_copyright, tmp.copyright)) {
-		TSendPsoRegistConnect tmp2;
-		m_recv_crypt.reset(tmp.server_key);
-		m_send_crypt.reset(tmp.client_key);
-		m_is_encrypted = true;
-		memset(&tmp2, 0, sizeof(tmp2));
-		tmp2.header.command = 0x90;
-		tmp2.header.size = sizeof(tmp2);
-		strncpy(tmp2.serial_number, m_serial_number_v1, sizeof(tmp2.serial_number)-1);
-		strncpy(tmp2.access_key, m_access_key_v1, sizeof(tmp2.access_key)-1);
-		tmp2.bswap();
-		send(as(u8 *, &tmp2), sizeof(tmp2));
-	} else {
-		close();
-	}
+    TRecvPsoRegistConnect tmp = as(TRecvPsoRegistConnect &, pkt);
+    tmp.bswap();
+    if (!strcmp(port_map_copyright, tmp.copyright)) {
+        TSendPsoRegistConnect tmp2;
+        m_recv_crypt.reset(tmp.server_key);
+        m_send_crypt.reset(tmp.client_key);
+        m_is_encrypted = true;
+        memset(&tmp2, 0, sizeof(tmp2));
+        tmp2.header.command = 0x90;
+        tmp2.header.size = sizeof(tmp2);
+        strncpy(tmp2.serial_number, m_serial_number_v1, sizeof(tmp2.serial_number) - 1);
+        strncpy(tmp2.access_key, m_access_key_v1, sizeof(tmp2.access_key) - 1);
+        tmp2.bswap();
+        send(as(u8 *, &tmp2), sizeof(tmp2));
+    } else {
+        close();
+    }
 }
 
 void TProtocol::recv_exit_lobby(packet &pkt) {
-	TRecvExit<true> tmp = as(TRecvExit<true> &, pkt);
-	tmp.bswap();
+    TRecvExit<true> tmp = as(TRecvExit<true> &, pkt);
+    tmp.bswap();
 
-	if (m_recv_handlers.handle_69_recv_exit_lobby != nullptr) {
-		m_recv_handlers.handle_69_recv_exit_lobby(tmp.client_id, tmp.leader_id);
-	}
+    if (m_recv_handlers.handle_69_recv_exit_lobby != nullptr) {
+        m_recv_handlers.handle_69_recv_exit_lobby(tmp.client_id, tmp.leader_id);
+    }
 }
 
 void TProtocol::recv_burst_lobby(packet &pkt) {
-	TPlyJoinLobby tmp = as(TPlyJoinLobby &, pkt);
-	tmp.bswap();
+    TPlyJoinLobby tmp = as(TPlyJoinLobby &, pkt);
+    tmp.bswap();
 
-	if (m_recv_handlers.handle_68_recv_burst_lobby != nullptr) {
-		m_recv_handlers.handle_68_recv_burst_lobby(tmp.entries, tmp.leader_id);
-	}
+    if (m_recv_handlers.handle_68_recv_burst_lobby != nullptr) {
+        m_recv_handlers.handle_68_recv_burst_lobby(tmp.entries, tmp.leader_id);
+    }
 }
 
 void TProtocol::recv_exit_game(packet &pkt) {
-	TRecvExit<false> tmp = as(TRecvExit<false> &, pkt);
-	tmp.bswap();
+    TRecvExit<false> tmp = as(TRecvExit<false> &, pkt);
+    tmp.bswap();
 
-	if (m_recv_handlers.handle_66_recv_exit_game != nullptr) {
-		m_recv_handlers.handle_66_recv_exit_game(tmp.client_id, tmp.leader_id, tmp.disable_udp);
-	}
+    if (m_recv_handlers.handle_66_recv_exit_game != nullptr) {
+        m_recv_handlers.handle_66_recv_exit_game(tmp.client_id, tmp.leader_id, tmp.disable_udp);
+    }
 }
 
 void TProtocol::recv_burst_game(packet &pkt) {
-	TPlyJoinLobby tmp = as(TPlyJoinLobby &, pkt);
-	tmp.bswap();
+    TPlyJoinLobby tmp = as(TPlyJoinLobby &, pkt);
+    tmp.bswap();
 
-	if (m_recv_handlers.handle_65_recv_burst_game != nullptr) {
-		m_recv_handlers.handle_65_recv_burst_game(tmp.entries, tmp.leader_id, tmp.disable_udp);
-	}
+    if (m_recv_handlers.handle_65_recv_burst_game != nullptr) {
+        m_recv_handlers.handle_65_recv_burst_game(tmp.entries, tmp.leader_id, tmp.disable_udp);
+    }
 }
 
-void TProtocol::send_create_game(char *name, char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode, s32 episode) {
-	if (m_connected) {
-		TCreateGame tmp;
-		tmp.header.command = 0xC1;
-		tmp.header.flags = 3;
-		tmp.header.size = sizeof(tmp);
-		tmp.tag = TPlyGuildCardTag(0, 0);
-		tmp.difficulty = difficulty;
-		tmp.battle_mode = battle_mode;
-		tmp.challenge_mode = challenge_mode;
-		tmp.episode = episode;
-		strncpy(tmp.name, name, sizeof(tmp.name));
-		strncpy(tmp.password, password, sizeof(tmp.password));
-		tmp.bswap();
-		send(as(u8 *, &tmp), sizeof(tmp));
-	}
+void TProtocol::send_create_game(char *name, char *password, u8 difficulty, u8 battle_mode, u8 challenge_mode,
+                                 s32 episode) {
+    if (m_connected) {
+        TCreateGame tmp;
+        tmp.header.command = 0xC1;
+        tmp.header.flags = 3;
+        tmp.header.size = sizeof(tmp);
+        tmp.tag = TPlyGuildCardTag(0, 0);
+        tmp.difficulty = difficulty;
+        tmp.battle_mode = battle_mode;
+        tmp.challenge_mode = challenge_mode;
+        tmp.episode = episode;
+        strncpy(tmp.name, name, sizeof(tmp.name));
+        strncpy(tmp.password, password, sizeof(tmp.password));
+        tmp.bswap();
+        send(as(u8 *, &tmp), sizeof(tmp));
+    }
 }
 
 void TProtocol::send_find_user(TPlyGuildCardTag tag, u32 gc_num) {
-	if (m_connected) {
-		TFindUser tmp;
-		memset(&tmp, 0, sizeof(tmp));
-		tmp.header.command = 0x40;
-		tmp.header.size = sizeof(tmp);
-		tmp.tag = tag;
-		tmp.target_gc = gc_num;
-		tmp.bswap();
-		send(as(u8 *, &tmp), sizeof(tmp));
-	}
+    if (m_connected) {
+        TFindUser tmp;
+        memset(&tmp, 0, sizeof(tmp));
+        tmp.header.command = 0x40;
+        tmp.header.size = sizeof(tmp);
+        tmp.tag = tag;
+        tmp.target_gc = gc_num;
+        tmp.bswap();
+        send(as(u8 *, &tmp), sizeof(tmp));
+    }
 }
 
 void TProtocol::send_room_change(int idx) {
-	if (m_connected) {
-		TRoomChange tmp;
-		tmp.header.command = 0x84;
-		tmp.header.flags = 0;
-		tmp.header.size = sizeof(tmp);
-		tmp.tag = m_lobby_entries[idx].tag;
-		tmp.bswap();
-		send(as(u8 *, &tmp), sizeof(tmp));
-	}
+    if (m_connected) {
+        TRoomChange tmp;
+        tmp.header.command = 0x84;
+        tmp.header.flags = 0;
+        tmp.header.size = sizeof(tmp);
+        tmp.tag = m_lobby_entries[idx].tag;
+        tmp.bswap();
+        send(as(u8 *, &tmp), sizeof(tmp));
+    }
 }
 
 // The linker removed a function here that nothing calls; it used TRecvGenerateID::bswap, which is
 // why that bswap is generated at this point. Its name and the rest of its body are unknown.
 void bswap_generate_id_packet(TRecvGenerateID &pkt) {
-	pkt.bswap();
+    pkt.bswap();
 }
 
 void TProtocol::send_pso_data_long2(u32 flags, long_game_command &packet, size_t size) {
-	const int header_size = sizeof(packet_header);
-	const int command_size = sizeof(long_game_command);
-	if (m_connected) {
-		TRecvPsoDataLong *tmp = (TRecvPsoDataLong *)::operator new(sizeof(TRecvPsoDataLong));
-		u8 *pkt = as(u8 *, tmp);
-		int packet_size;
-		int cmd_count;
-		int leftover;
-		int offset;
+    const int header_size = sizeof(packet_header);
+    const int command_size = sizeof(long_game_command);
+    if (m_connected) {
+        TRecvPsoDataLong *tmp = (TRecvPsoDataLong *)::operator new(sizeof(TRecvPsoDataLong));
+        u8 *pkt = as(u8 *, tmp);
+        int packet_size;
+        int cmd_count;
+        int leftover;
+        int offset;
 
-		memcpy(tmp->data.bytes, &packet, size);
-		tmp->header.command = 0x6d;
-		tmp->header.flags = flags;
-		tmp->header.size = size + header_size;
-		tmp->bswap();
+        memcpy(tmp->data.bytes, &packet, size);
+        tmp->header.command = 0x6d;
+        tmp->header.flags = flags;
+        tmp->header.size = size + header_size;
+        tmp->bswap();
 
-		packet_size = (int)size + header_size;
-		cmd_count = packet_size/command_size;
-		leftover = packet_size - (cmd_count * command_size);
+        packet_size = (int)size + header_size;
+        cmd_count = packet_size / command_size;
+        leftover = packet_size - (cmd_count * command_size);
 
-		for (offset = 0; cmd_count > 0; --cmd_count, offset += command_size) {
-			if (test_connection()) {
-				goto end;
-			} else {
-				send(&pkt[offset], command_size);
-			}
-		}
+        for (offset = 0; cmd_count > 0; --cmd_count, offset += command_size) {
+            if (test_connection()) {
+                goto end;
+            } else {
+                send(&pkt[offset], command_size);
+            }
+        }
 
-		if (!test_connection() && leftover > 0) {
-			send(&pkt[offset], leftover);
-		}
+        if (!test_connection() && leftover > 0) {
+            send(&pkt[offset], leftover);
+        }
 
-		end:
-		delete tmp;
-	}
+    end:
+        delete tmp;
+    }
 }
-
 
 void TProtocol::send_pso_data2(u32 flags, game_command &packet, u32 size) {
     char buf[128];
@@ -902,8 +902,10 @@ void TProtocol::send_pso_data(game_command &packet, u32 size) {
     }
 }
 
-void TProtocol::send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge, TPlyChoiceSearchConfig &choice_search_config,
-                                          TBlockedSenders &blocked_senders, TPlyText<512> &auto_reply, char *info_board) {
+void TProtocol::send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge,
+                                          TPlyChoiceSearchConfig &choice_search_config,
+                                          TBlockedSenders &blocked_senders, TPlyText<512> &auto_reply,
+                                          char *info_board) {
     if (m_connected) {
         validate_player_visual_record(&char_data.m_disp_part2);
         m_character_data = char_data;
@@ -929,8 +931,9 @@ void TProtocol::send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge
     }
 }
 
-void TProtocol::send_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge, TPlyChoiceSearchConfig &choice_search_config,
-                                   TBlockedSenders &blocked_senders, TPlyText<512> &auto_reply, char *info_board) {
+void TProtocol::send_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge,
+                                   TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders,
+                                   TPlyText<512> &auto_reply, char *info_board) {
     if (m_connected) {
         validate_player_visual_record(&char_data.m_disp_part2);
         m_character_data = char_data;
@@ -957,340 +960,341 @@ void TProtocol::send_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &chall
 }
 
 void TProtocol::send_text_list() {
-	if (m_connected) {
-		packet_header tmp;
+    if (m_connected) {
+        packet_header tmp;
 
-		tmp.command = 0x1F;
-		tmp.flags = 0;
-		tmp.size = sizeof(tmp);
+        tmp.command = 0x1F;
+        tmp.flags = 0;
+        tmp.size = sizeof(tmp);
 
-		tmp.bswap();
-		send(as(u8 *, &tmp), sizeof(tmp));
-	}
+        tmp.bswap();
+        send(as(u8 *, &tmp), sizeof(tmp));
+    }
 }
 
 void TProtocol::send_game_list() {
-	if (m_connected) {
-		packet_header tmp;
+    if (m_connected) {
+        packet_header tmp;
 
-		tmp.command = 0x08;
-		tmp.flags = 0;
-		tmp.size = sizeof(tmp);
+        tmp.command = 0x08;
+        tmp.flags = 0;
+        tmp.size = sizeof(tmp);
 
-		tmp.bswap();
-		send(as(u8 *, &tmp), sizeof(tmp));
-	}
+        tmp.bswap();
+        send(as(u8 *, &tmp), sizeof(tmp));
+    }
 }
 
 void TProtocol::send_info(TPlyGuildCardTag &tag) {
-	if (m_connected) {
-		TSendAction<0> tmp;
+    if (m_connected) {
+        TSendAction<0> tmp;
 
-		tmp.header.command = 0x09;
-		tmp.header.flags = 0;
-		tmp.header.size = sizeof(tmp);
-		tmp.tag = tag;
+        tmp.header.command = 0x09;
+        tmp.header.flags = 0;
+        tmp.header.size = sizeof(tmp);
+        tmp.tag = tag;
 
-		tmp.bswap();
-		send(as(u8 *, &tmp), sizeof(tmp));
-	}
+        tmp.bswap();
+        send(as(u8 *, &tmp), sizeof(tmp));
+    }
 }
+
 void TProtocol::send_action(GameListEntry &selection, u8 flags, char *action_name, char *password) {
-	if (m_connected) {
-		switch (selection.flags & 3) {
-			case 0: {
-				TSendAction<0> action;
+    if (m_connected) {
+        switch (selection.flags & 3) {
+        case 0: {
+            TSendAction<0> action;
 
-				action.header.command = 0x10;
-				action.header.flags = flags;
-				action.header.size = sizeof(action);
-				action.tag = selection.tag;
+            action.header.command = 0x10;
+            action.header.flags = flags;
+            action.header.size = sizeof(action);
+            action.tag = selection.tag;
 
-				action.bswap();
-				send(as(u8 *, &action), sizeof(action));
-				break;
-			}
-			case 1: {
-				TSendAction<1> action;
+            action.bswap();
+            send(as(u8 *, &action), sizeof(action));
+            break;
+        }
+        case 1: {
+            TSendAction<1> action;
 
-				action.header.command = 0x10;
-				action.header.flags = 1;
-				action.header.size = sizeof(action);
-				action.tag = selection.tag;
-				strncpy(action.name, action_name, sizeof(action.name));
+            action.header.command = 0x10;
+            action.header.flags = 1;
+            action.header.size = sizeof(action);
+            action.tag = selection.tag;
+            strncpy(action.name, action_name, sizeof(action.name));
 
-				action.bswap();
-				send(as(u8 *, &action), sizeof(action));
-				break;
-			}
-			case 2: {
-				TSendAction<2> action;
+            action.bswap();
+            send(as(u8 *, &action), sizeof(action));
+            break;
+        }
+        case 2: {
+            TSendAction<2> action;
 
-				action.header.command = 0x10;
-				action.header.flags = 2;
-				action.header.size = sizeof(action);
-				action.tag = selection.tag;
-				strncpy(action.password, password, sizeof(action.password));
+            action.header.command = 0x10;
+            action.header.flags = 2;
+            action.header.size = sizeof(action);
+            action.tag = selection.tag;
+            strncpy(action.password, password, sizeof(action.password));
 
-				action.bswap();
-				send(as(u8 *, &action), sizeof(action));
-				break;
-			}
-			case 3: {
-				TSendAction<3> action;
+            action.bswap();
+            send(as(u8 *, &action), sizeof(action));
+            break;
+        }
+        case 3: {
+            TSendAction<3> action;
 
-				action.header.command = 0x10;
-				action.header.flags = 3;
-				action.header.size = sizeof(action);
-				action.tag = selection.tag;
-				strncpy(action.name, action_name, sizeof(action.name));
-				strncpy(action.password, password, sizeof(action.password));
+            action.header.command = 0x10;
+            action.header.flags = 3;
+            action.header.size = sizeof(action);
+            action.tag = selection.tag;
+            strncpy(action.name, action_name, sizeof(action.name));
+            strncpy(action.password, password, sizeof(action.password));
 
-				action.bswap();
-				send(as(u8 *, &action), sizeof(action));
-				break;
-			}
-		}
-	}
+            action.bswap();
+            send(as(u8 *, &action), sizeof(action));
+            break;
+        }
+        }
+    }
 }
 
 void TProtocol::send_action(GameListEntry &selection, char *action_name, char *password) {
-	if (m_connected) {
-		switch (selection.flags & 3) {
-			case 0: {
-				TSendAction<0> action;
+    if (m_connected) {
+        switch (selection.flags & 3) {
+        case 0: {
+            TSendAction<0> action;
 
-				action.header.command = 0x10;
-				action.header.flags = 0;
-				action.header.size = sizeof(action);
-				action.tag = selection.tag;
+            action.header.command = 0x10;
+            action.header.flags = 0;
+            action.header.size = sizeof(action);
+            action.tag = selection.tag;
 
-				action.bswap();
-				send(as(u8 *, &action), sizeof(action));
-				break;
-			}
-			case 1: {
-				TSendAction<1> action;
+            action.bswap();
+            send(as(u8 *, &action), sizeof(action));
+            break;
+        }
+        case 1: {
+            TSendAction<1> action;
 
-				action.header.command = 0x10;
-				action.header.flags = 1;
-				action.header.size = sizeof(action);
-				action.tag = selection.tag;
-				strncpy(action.name, action_name, sizeof(action.name));
+            action.header.command = 0x10;
+            action.header.flags = 1;
+            action.header.size = sizeof(action);
+            action.tag = selection.tag;
+            strncpy(action.name, action_name, sizeof(action.name));
 
-				action.bswap();
-				send(as(u8 *, &action), sizeof(action));
-				break;
-			}
-			case 2: {
-				TSendAction<2> action;
+            action.bswap();
+            send(as(u8 *, &action), sizeof(action));
+            break;
+        }
+        case 2: {
+            TSendAction<2> action;
 
-				action.header.command = 0x10;
-				action.header.flags = 2;
-				action.header.size = sizeof(action);
-				action.tag = selection.tag;
-				strncpy(action.password, password, sizeof(action.password));
+            action.header.command = 0x10;
+            action.header.flags = 2;
+            action.header.size = sizeof(action);
+            action.tag = selection.tag;
+            strncpy(action.password, password, sizeof(action.password));
 
-				action.bswap();
-				send(as(u8 *, &action), sizeof(action));
-				break;
-			}
-			case 3: {
-				TSendAction<3> action;
+            action.bswap();
+            send(as(u8 *, &action), sizeof(action));
+            break;
+        }
+        case 3: {
+            TSendAction<3> action;
 
-				action.header.command = 0x10;
-				action.header.flags = 3;
-				action.header.size = sizeof(action);
-				action.tag = selection.tag;
-				strncpy(action.name, action_name, sizeof(action.name));
-				strncpy(action.password, password, sizeof(action.password));
+            action.header.command = 0x10;
+            action.header.flags = 3;
+            action.header.size = sizeof(action);
+            action.tag = selection.tag;
+            strncpy(action.name, action_name, sizeof(action.name));
+            strncpy(action.password, password, sizeof(action.password));
 
-				action.bswap();
-				send(as(u8 *, &action), sizeof(action));
-				break;
-			}
-		}
-	}
+            action.bswap();
+            send(as(u8 *, &action), sizeof(action));
+            break;
+        }
+        }
+    }
 }
 
 void TProtocol::send_chat(TPlyGuildCardTag &tag, char *mesg) {
-	if (m_connected) {
-		TMessageBox tmp;
+    if (m_connected) {
+        TMessageBox tmp;
 
-		memset(&tmp, 0, sizeof(tmp));
-		tmp.header.command = 0x06;
-		tmp.header.flags = 0;
-		tmp.tag = tag;
-		strncpy(tmp.mesg, mesg, sizeof(tmp.mesg) - 1);
-		tmp.header.size = (strlen(tmp.mesg) + 16) & ~3;
-		const u16 size = tmp.header.size;
+        memset(&tmp, 0, sizeof(tmp));
+        tmp.header.command = 0x06;
+        tmp.header.flags = 0;
+        tmp.tag = tag;
+        strncpy(tmp.mesg, mesg, sizeof(tmp.mesg) - 1);
+        tmp.header.size = (strlen(tmp.mesg) + 16) & ~3;
+        const u16 size = tmp.header.size;
 
-		tmp.bswap();
+        tmp.bswap();
 
-		send(as(u8 *, &tmp), size);
-	}
+        send(as(u8 *, &tmp), size);
+    }
 }
 
 void TProtocol::send_logout() {
-	packet_header tmp;
-	tmp.command = 0x05;
-	tmp.flags = 0;
-	tmp.size = sizeof(tmp);
-	tmp.bswap();
+    packet_header tmp;
+    tmp.command = 0x05;
+    tmp.flags = 0;
+    tmp.size = sizeof(tmp);
+    tmp.bswap();
 
-	send(as(u8 *, &tmp), sizeof(tmp));
-	m_connected = 0;
+    send(as(u8 *, &tmp), sizeof(tmp));
+    m_connected = 0;
 }
 
 int TProtocol::send_login3() {
-	int ret;
-	set_ip_address(new_ip_addr);
-	set_port(new_port);
+    int ret;
+    set_ip_address(new_ip_addr);
+    set_port(new_port);
 
-	if (open() >= 0) {
-		ret = 0;
-	} else {
-		return 1;
-	}
-	return ret;
+    if (open() >= 0) {
+        ret = 0;
+    } else {
+        return 1;
+    }
+    return ret;
 }
 
 int TProtocol::send_login2(int disable_udp) {
-	m_udp_disabled = disable_udp;
-	TRegister tmp;
+    m_udp_disabled = disable_udp;
+    TRegister tmp;
 
-	memset(&tmp, 0, sizeof(tmp));
-	tmp.header.command = 0x04;
-	tmp.header.flags = m_udp_disabled;
-	tmp.header.size = sizeof(tmp);
-	tmp.hardware_id = m_hardware_id;
-	tmp.sub_version = m_sub_version;
-	tmp.language = m_language;
-	strncpy(tmp.serial_number, m_serial_number, sizeof(tmp.serial_number));
-	strncpy(tmp.access_key, m_access_key, sizeof(tmp.access_key));
+    memset(&tmp, 0, sizeof(tmp));
+    tmp.header.command = 0x04;
+    tmp.header.flags = m_udp_disabled;
+    tmp.header.size = sizeof(tmp);
+    tmp.hardware_id = m_hardware_id;
+    tmp.sub_version = m_sub_version;
+    tmp.language = m_language;
+    strncpy(tmp.serial_number, m_serial_number, sizeof(tmp.serial_number));
+    strncpy(tmp.access_key, m_access_key, sizeof(tmp.access_key));
 
-	tmp.bswap();
-	send(as(u8 *, &tmp), sizeof(tmp));
-	return 0;
+    tmp.bswap();
+    send(as(u8 *, &tmp), sizeof(tmp));
+    return 0;
 }
 
 void TProtocol::send_regist() {
-	TRegister tmp;
+    TRegister tmp;
 
-	memset(&tmp, 0, sizeof(tmp));
-	tmp.header.command = 0x03;
-	tmp.header.size = sizeof(tmp);
-	tmp.hardware_id = m_hardware_id;
-	tmp.sub_version = m_sub_version;
-	tmp.language = m_language;
-	strncpy(tmp.serial_number, m_serial_number, sizeof(tmp.serial_number));
-	strncpy(tmp.access_key, m_access_key, sizeof(tmp.access_key));
+    memset(&tmp, 0, sizeof(tmp));
+    tmp.header.command = 0x03;
+    tmp.header.size = sizeof(tmp);
+    tmp.hardware_id = m_hardware_id;
+    tmp.sub_version = m_sub_version;
+    tmp.language = m_language;
+    strncpy(tmp.serial_number, m_serial_number, sizeof(tmp.serial_number));
+    strncpy(tmp.access_key, m_access_key, sizeof(tmp.access_key));
 
-	tmp.bswap();
-	send(as(u8 *, &tmp), sizeof(tmp));
+    tmp.bswap();
+    send(as(u8 *, &tmp), sizeof(tmp));
 }
 
 void TProtocol::recv_emergency_call(packet &pkt) {
-	TMessageBox tmp = as(TMessageBox &, pkt);
-	tmp.bswap();
-	if (m_recv_handlers.handle_B0_recv_emergency_call != nullptr) {
-		m_recv_handlers.handle_B0_recv_emergency_call(tmp.mesg);
-	}
+    TMessageBox tmp = as(TMessageBox &, pkt);
+    tmp.bswap();
+    if (m_recv_handlers.handle_B0_recv_emergency_call != nullptr) {
+        m_recv_handlers.handle_B0_recv_emergency_call(tmp.mesg);
+    }
 };
 
 void TProtocol::recv_quest_info(packet &pkt) {
-	TPlyText<288> tmp = as(TPlyText<288> &, pkt);
-	tmp.bswap();
+    TPlyText<288> tmp = as(TPlyText<288> &, pkt);
+    tmp.bswap();
 
-	if (m_recv_handlers.handle_A5_recv_quest_info != nullptr) {
-		m_recv_handlers.handle_A5_recv_quest_info(tmp);
-	}
+    if (m_recv_handlers.handle_A5_recv_quest_info != nullptr) {
+        m_recv_handlers.handle_A5_recv_quest_info(tmp);
+    }
 };
 
 void TProtocol::recv_quest_list(packet &pkt) {
-	typedef TMenuList<QuestListEntry, 30, 0> quest_list;
-	quest_list tmp = as(quest_list &, pkt);
-	tmp.bswap();
+    typedef TMenuList<QuestListEntry, 30, 0> quest_list;
+    quest_list tmp = as(quest_list &, pkt);
+    tmp.bswap();
 
-	m_entry_count = tmp.header.flags;
+    m_entry_count = tmp.header.flags;
 
-	for (int i = 0; i < m_entry_count; ++i) {
-		m_quest_entries[i] = tmp.entries[i];
-	}
+    for (int i = 0; i < m_entry_count; ++i) {
+        m_quest_entries[i] = tmp.entries[i];
+    }
 
-	if (m_recv_handlers.handle_A4_recv_quest_list != nullptr) {
-		m_recv_handlers.handle_A4_recv_quest_list(tmp.header.flags, tmp);
-	}
+    if (m_recv_handlers.handle_A4_recv_quest_list != nullptr) {
+        m_recv_handlers.handle_A4_recv_quest_list(tmp.header.flags, tmp);
+    }
 };
 
 void TProtocol::recv_quest_menu_info(packet &pkt) {
-	TPlyText<288> tmp = as(TPlyText<288> &, pkt);
-	tmp.bswap();
+    TPlyText<288> tmp = as(TPlyText<288> &, pkt);
+    tmp.bswap();
 
-	if (m_recv_handlers.handle_A3_recv_quest_menu_info != nullptr) {
-		m_recv_handlers.handle_A3_recv_quest_menu_info(tmp);
-	}
+    if (m_recv_handlers.handle_A3_recv_quest_menu_info != nullptr) {
+        m_recv_handlers.handle_A3_recv_quest_menu_info(tmp);
+    }
 };
 
 void TProtocol::recv_quest_menu_list(packet &pkt) {
-	typedef TMenuList<QuestListEntry, 30, 0> quest_list;
-	quest_list tmp = as(quest_list &, pkt);
-	tmp.bswap();
+    typedef TMenuList<QuestListEntry, 30, 0> quest_list;
+    quest_list tmp = as(quest_list &, pkt);
+    tmp.bswap();
 
-	if (m_recv_handlers.handle_A2_recv_quest_menu_list != nullptr) {
-		m_recv_handlers.handle_A2_recv_quest_menu_list(tmp);
-	}
+    if (m_recv_handlers.handle_A2_recv_quest_menu_list != nullptr) {
+        m_recv_handlers.handle_A2_recv_quest_menu_list(tmp);
+    }
 };
 
 void TProtocol::recv_chat_message(packet &pkt) {
-	TChatMessage tmp = as(TChatMessage &, pkt);
-	tmp.bswap();
+    TChatMessage tmp = as(TChatMessage &, pkt);
+    tmp.bswap();
 
-	if (m_recv_handlers.handle_81_recv_chat_message != nullptr) {
-		m_recv_handlers.handle_81_recv_chat_message(tmp);
-	}
+    if (m_recv_handlers.handle_81_recv_chat_message != nullptr) {
+        m_recv_handlers.handle_81_recv_chat_message(tmp);
+    }
 };
 
 void TProtocol::recv_ping(packet &pkt) {
-	packet_header tmp;
-	tmp.command = 0x1D;
-	tmp.flags = 0;
-	tmp.size = sizeof(tmp);
-	tmp.bswap();
+    packet_header tmp;
+    tmp.command = 0x1D;
+    tmp.flags = 0;
+    tmp.size = sizeof(tmp);
+    tmp.bswap();
 
-	send(as(u8 *, &tmp), sizeof(tmp));
+    send(as(u8 *, &tmp), sizeof(tmp));
 };
 
 void TProtocol::recv_user_ans(packet &pkt) {
-	TUserAns tmp = as(TUserAns &, pkt);
-	tmp.bswap();
+    TUserAns tmp = as(TUserAns &, pkt);
+    tmp.bswap();
 
-	if (m_recv_handlers.handle_41_recv_user_ans != nullptr) {
-		m_recv_handlers.handle_41_recv_user_ans(tmp);
-	}
+    if (m_recv_handlers.handle_41_recv_user_ans != nullptr) {
+        m_recv_handlers.handle_41_recv_user_ans(tmp);
+    }
 };
 
-
 void TProtocol::recv_room_info(packet &pkt) {
-	typedef TMenuList<LobbyListEntry, 16, 0> lobby_list;
-	lobby_list tmp = as(lobby_list &, pkt);
-	tmp.bswap();
+    typedef TMenuList<LobbyListEntry, 16, 0> lobby_list;
+    lobby_list tmp = as(lobby_list &, pkt);
+    tmp.bswap();
 
-	m_lobby_list_count = tmp.header.flags;
+    m_lobby_list_count = tmp.header.flags;
 
-	if (enable_v2_features) {
-		for (int i = 0; i < m_lobby_list_count; ++i) {
-			m_lobby_entries[i] = tmp.entries[i];
-		}
-	} else {
-		for (int i = 0; i < 10; ++i) {
-			m_lobby_entries[i] = tmp.entries[i];
-		}
-	}
+    if (enable_v2_features) {
+        for (int i = 0; i < m_lobby_list_count; ++i) {
+            m_lobby_entries[i] = tmp.entries[i];
+        }
+    } else {
+        for (int i = 0; i < 10; ++i) {
+            m_lobby_entries[i] = tmp.entries[i];
+        }
+    }
 };
 
 #pragma push
 #pragma scheduling off
+
 LobbyListEntry &LobbyListEntry::operator=(const LobbyListEntry &other) {
 #ifdef __MWERKS__
     __memcpy(&tag, &other.tag, sizeof(tag));
@@ -1300,224 +1304,228 @@ LobbyListEntry &LobbyListEntry::operator=(const LobbyListEntry &other) {
     smth = other.smth;
     return *this;
 }
+
 #pragma pop
 
 void TProtocol::recv_generate_id(packet &pkt) {
-	TRecvGenerateID tmp = as(TRecvGenerateID &, pkt);
-	tmp.bswap();
+    TRecvGenerateID tmp = as(TRecvGenerateID &, pkt);
+    tmp.bswap();
 
-	if (m_recv_handlers.handle_80_recv_generate_id != nullptr) {
-		m_recv_handlers.handle_80_recv_generate_id(tmp);
-	}
+    if (m_recv_handlers.handle_80_recv_generate_id != nullptr) {
+        m_recv_handlers.handle_80_recv_generate_id(tmp);
+    }
 };
 
 void TProtocol::recv_pso_data_long(packet &pkt) {
-	TRecvPsoDataLong &tmp = as(TRecvPsoDataLong &, pkt);
-	tmp.bswap();
-	tmp.data.recv_pso_data_buf(tmp.header.size - sizeof(packet_header));
+    TRecvPsoDataLong &tmp = as(TRecvPsoDataLong &, pkt);
+    tmp.bswap();
+    tmp.data.recv_pso_data_buf(tmp.header.size - sizeof(packet_header));
 };
 
 void TProtocol::recv_pso_data(packet &pkt) {
-	TRecvPsoData tmp = as(TRecvPsoData &, pkt);
-	tmp.bswap();
-	tmp.data.recv_pso_data_buf(tmp.header.size - sizeof(packet_header));
+    TRecvPsoData tmp = as(TRecvPsoData &, pkt);
+    tmp.bswap();
+    tmp.data.recv_pso_data_buf(tmp.header.size - sizeof(packet_header));
 };
 
 void TProtocol::recv_system_file(packet &pkt) {};
 
 void TProtocol::recv_battle_data(packet &pkt) {
-	packet_header tmp = pkt.pkt.header;
-	tmp.bswap();
+    packet_header tmp = pkt.pkt.header;
+    tmp.bswap();
 };
 
 void TProtocol::seq_jump(TRecvPort &port_info, TPlyMeetUserExtension &extension) {
-	new_ip_addr = port_info.ip_addr;
-	new_port = port_info.port;
-	meet_user_settings = extension;
+    new_ip_addr = port_info.ip_addr;
+    new_port = port_info.port;
+    meet_user_settings = extension;
 
-	close();
-	m_is_encrypted = false;
-	m_connected = false;
-	m_has_meet_user_settings = true;
-	m_packet_offset = 0;
-	m_packet_size = 0;
+    close();
+    m_is_encrypted = false;
+    m_connected = false;
+    m_has_meet_user_settings = true;
+    m_packet_offset = 0;
+    m_packet_size = 0;
 
-	if (send_login3()) {
-		m_is_invalid_packet = true;
-	} else {
-		recv();
-	}
+    if (send_login3()) {
+        m_is_invalid_packet = true;
+    } else {
+        recv();
+    }
 }
 
 void TProtocol::recv_port(packet &pkt) {
-	TRecvPort tmp = as(TRecvPort &, pkt);
-	tmp.bswap();
+    TRecvPort tmp = as(TRecvPort &, pkt);
+    tmp.bswap();
 
-	new_ip_addr = tmp.ip_addr;
-	new_port = tmp.port;
+    new_ip_addr = tmp.ip_addr;
+    new_port = tmp.port;
 
-	close();
-	m_is_encrypted = false;
-	m_connected = false;
-	m_packet_offset = 0;
-	m_packet_size = 0;
+    close();
+    m_is_encrypted = false;
+    m_connected = false;
+    m_packet_offset = 0;
+    m_packet_size = 0;
 
-	if (send_login3()) {
-		m_is_invalid_packet = true;
-	}
+    if (send_login3()) {
+        m_is_invalid_packet = true;
+    }
 };
 
 void TProtocol::recv_message(packet &pkt) {
-	TMessageBox tmp = as(TMessageBox &, pkt);
-	tmp.bswap();
-	if (m_recv_handlers.handle_11_recv_message != nullptr) {
-		m_recv_handlers.handle_11_recv_message(tmp.mesg, tmp.header.flags);
-	}
+    TMessageBox tmp = as(TMessageBox &, pkt);
+    tmp.bswap();
+    if (m_recv_handlers.handle_11_recv_message != nullptr) {
+        m_recv_handlers.handle_11_recv_message(tmp.mesg, tmp.header.flags);
+    }
 };
 
 void TProtocol::recv_upload(packet &pkt) {};
 
 void TProtocol::recv_download(packet &pkt) {
-	TSendDownloadHead tmp2;
-	TRecvDownload tmp = as(TRecvDownload &, pkt);
-	tmp.bswap();
+    TSendDownloadHead tmp2;
+    TRecvDownload tmp = as(TRecvDownload &, pkt);
+    tmp.bswap();
 
-	tmp2.header.command = tmp.header.command;
-	tmp2.header.flags = tmp.header.flags;
-	tmp2.header.size = sizeof(tmp2);
-	strncpy(tmp2.filename, tmp.filename, sizeof(tmp2.filename));
-	tmp2.bswap();
+    tmp2.header.command = tmp.header.command;
+    tmp2.header.flags = tmp.header.flags;
+    tmp2.header.size = sizeof(tmp2);
+    strncpy(tmp2.filename, tmp.filename, sizeof(tmp2.filename));
+    tmp2.bswap();
 
-	if (m_recv_handlers.handle_13_recv_download != nullptr) {
-		m_recv_handlers.handle_13_recv_download(tmp);
-	}
+    if (m_recv_handlers.handle_13_recv_download != nullptr) {
+        m_recv_handlers.handle_13_recv_download(tmp);
+    }
 
-	send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
+    send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
 };
 
 void TProtocol::recv_vm_download(packet &pkt) {
-	TSendDownloadHead tmp2;
-	TRecvDownload tmp = as(TRecvDownload &, pkt);
-	tmp.bswap();
+    TSendDownloadHead tmp2;
+    TRecvDownload tmp = as(TRecvDownload &, pkt);
+    tmp.bswap();
 
-	tmp2.header.command = tmp.header.command;
-	tmp2.header.flags = tmp.header.flags;
-	tmp2.header.size = sizeof(tmp2);
-	strncpy(tmp2.filename, tmp.filename, sizeof(tmp2.filename));
-	tmp2.bswap();
+    tmp2.header.command = tmp.header.command;
+    tmp2.header.flags = tmp.header.flags;
+    tmp2.header.size = sizeof(tmp2);
+    strncpy(tmp2.filename, tmp.filename, sizeof(tmp2.filename));
+    tmp2.bswap();
 
-	if (m_recv_handlers.handle_A7_recv_vm_download != nullptr) {
-		m_recv_handlers.handle_A7_recv_vm_download(tmp);
-	}
+    if (m_recv_handlers.handle_A7_recv_vm_download != nullptr) {
+        m_recv_handlers.handle_A7_recv_vm_download(tmp);
+    }
 
-	send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
+    send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
 };
 
 void TProtocol::recv_vm_download_head(packet &pkt) {
-	TSendDownloadHead tmp2;
-	TRecvDownloadHead tmp = as(TRecvDownloadHead &, pkt);
-	tmp.bswap();
+    TSendDownloadHead tmp2;
+    TRecvDownloadHead tmp = as(TRecvDownloadHead &, pkt);
+    tmp.bswap();
 
-	tmp2.header.command = tmp.header.command;
-	tmp2.header.flags = tmp.header.flags;
-	tmp2.header.size = sizeof(tmp2);
-	strncpy(tmp2.filename, tmp.filename, sizeof(tmp2.filename));
-	tmp2.bswap();
+    tmp2.header.command = tmp.header.command;
+    tmp2.header.flags = tmp.header.flags;
+    tmp2.header.size = sizeof(tmp2);
+    strncpy(tmp2.filename, tmp.filename, sizeof(tmp2.filename));
+    tmp2.bswap();
 
-	if (m_recv_handlers.handle_A6_recv_vm_download_head != nullptr) {
-		m_recv_handlers.handle_A6_recv_vm_download_head(tmp);
-	}
+    if (m_recv_handlers.handle_A6_recv_vm_download_head != nullptr) {
+        m_recv_handlers.handle_A6_recv_vm_download_head(tmp);
+    }
 
-	send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
+    send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
 };
 
 void TProtocol::recv_download_head(packet &pkt) {
-	TSendDownloadHead tmp2;
-	TRecvDownloadHead tmp = as(TRecvDownloadHead &, pkt);
-	tmp.bswap();
+    TSendDownloadHead tmp2;
+    TRecvDownloadHead tmp = as(TRecvDownloadHead &, pkt);
+    tmp.bswap();
 
-	tmp2.header.command = tmp.header.command;
-	tmp2.header.flags = tmp.header.flags;
-	tmp2.header.size = sizeof(tmp2);
-	strncpy(tmp2.filename, tmp.filename, sizeof(tmp2.filename));
-	tmp2.bswap();
+    tmp2.header.command = tmp.header.command;
+    tmp2.header.flags = tmp.header.flags;
+    tmp2.header.size = sizeof(tmp2);
+    strncpy(tmp2.filename, tmp.filename, sizeof(tmp2.filename));
+    tmp2.bswap();
 
-	if (m_recv_handlers.handle_44_recv_download_head != nullptr) {
-		m_recv_handlers.handle_44_recv_download_head(tmp);
-	}
+    if (m_recv_handlers.handle_44_recv_download_head != nullptr) {
+        m_recv_handlers.handle_44_recv_download_head(tmp);
+    }
 
-	send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
+    send(reinterpret_cast<u8 *>(&tmp2), sizeof(tmp2));
 };
 
 void TProtocol::recv_banner_head(packet &pkt) {};
 void TProtocol::recv_banner(packet &pkt) {};
 
 void TProtocol::recv_start_lobby2(packet &pkt) {
-	TPlyJoinLobby tmp = as(TPlyJoinLobby &, pkt);
-	tmp.bswap();
+    TPlyJoinLobby tmp = as(TPlyJoinLobby &, pkt);
+    tmp.bswap();
 
-	m_joined_game = true;
+    m_joined_game = true;
 
-	if (m_recv_handlers.handle_67_recv_start_lobby2 != nullptr) {
-		m_recv_handlers.handle_67_recv_start_lobby2(tmp.entries, tmp.header.flags, tmp.client_id, tmp.leader_id, tmp.lobby_number, tmp.block_number, tmp.enable_battle_mode, tmp.event);
-	}
+    if (m_recv_handlers.handle_67_recv_start_lobby2 != nullptr) {
+        m_recv_handlers.handle_67_recv_start_lobby2(tmp.entries, tmp.header.flags, tmp.client_id, tmp.leader_id,
+                                                    tmp.lobby_number, tmp.block_number, tmp.enable_battle_mode,
+                                                    tmp.event);
+    }
 };
 
 void TProtocol::recv_start_game3(packet &pkt) {
-	TPlyJoinGame tmp = as(TPlyJoinGame &, pkt);
-	tmp.bswap();
+    TPlyJoinGame tmp = as(TPlyJoinGame &, pkt);
+    tmp.bswap();
 
-	memcpy(game_variations, tmp.variations, sizeof(game_variations));
-	m_joined_game = true;
+    memcpy(game_variations, tmp.variations, sizeof(game_variations));
+    m_joined_game = true;
 
-	if (m_recv_handlers.handle_64_recv_start_game3 != nullptr) {
-		m_recv_handlers.handle_64_recv_start_game3(tmp);
-	}
+    if (m_recv_handlers.handle_64_recv_start_game3 != nullptr) {
+        m_recv_handlers.handle_64_recv_start_game3(tmp);
+    }
 };
 
 void TProtocol::recv_start_game(packet &pkt) {
-	int lobby_entry_idx;
-	TPlyStartGame tmp = as(TPlyStartGame &, pkt);
-	tmp.bswap();
+    int lobby_entry_idx;
+    TPlyStartGame tmp = as(TPlyStartGame &, pkt);
+    tmp.bswap();
 
-	meet_user_settings = tmp.extension;
+    meet_user_settings = tmp.extension;
 
-	lobby_entry_idx = -1;
-	for (int i = 0; i < tmp.header.flags && i < 4; ++i) {
-		if ((tmp.lobby_data[i].tag == m_guildcard_tag) == 1) {
-			lobby_entry_idx = i;
-		}
-	}
+    lobby_entry_idx = -1;
+    for (int i = 0; i < tmp.header.flags && i < 4; ++i) {
+        if ((tmp.lobby_data[i].tag == m_guildcard_tag) == 1) {
+            lobby_entry_idx = i;
+        }
+    }
 
-	if (lobby_entry_idx == -1) {
-		for (;;) {}
-	} else {
-		m_joined_game = true;
-		if (m_recv_handlers.handle_0E_recv_start_game != nullptr) {
-			m_recv_handlers.handle_0E_recv_start_game(tmp.lobby_data, tmp.header.flags, lobby_entry_idx);
-		}
-	}
-
+    if (lobby_entry_idx == -1) {
+        for (;;) {
+        }
+    } else {
+        m_joined_game = true;
+        if (m_recv_handlers.handle_0E_recv_start_game != nullptr) {
+            m_recv_handlers.handle_0E_recv_start_game(tmp.lobby_data, tmp.header.flags, lobby_entry_idx);
+        }
+    }
 };
 
 void TProtocol::recv_text_list(packet &pkt) {
-	typedef TMenuList<GameListEntry, 64, 1> text_list;
-	text_list tmp = as(text_list &, pkt);
-	tmp.bswap();
+    typedef TMenuList<GameListEntry, 64, 1> text_list;
+    text_list tmp = as(text_list &, pkt);
+    tmp.bswap();
 
-	m_entry_count = tmp.header.flags;
+    m_entry_count = tmp.header.flags;
 
-	for (int i = 0; i < m_entry_count; ++i) {
-		m_game_entries[i] = tmp.entries[i];
-	}
+    for (int i = 0; i < m_entry_count; ++i) {
+        m_game_entries[i] = tmp.entries[i];
+    }
 
-	if (m_recv_handlers.handle_1F_recv_text_list != nullptr) {
-		m_recv_handlers.handle_1F_recv_text_list(m_entry_count, m_game_entries, tmp.pad_entries[0]);
-	}
+    if (m_recv_handlers.handle_1F_recv_text_list != nullptr) {
+        m_recv_handlers.handle_1F_recv_text_list(m_entry_count, m_game_entries, tmp.pad_entries[0]);
+    }
 };
 
 #pragma push
 #pragma scheduling off
+
 GameListEntry &GameListEntry::operator=(const GameListEntry &other) {
 #ifdef __MWERKS__
     __memcpy(&tag, &other.tag, sizeof(tag));
@@ -1535,345 +1543,345 @@ GameListEntry &GameListEntry::operator=(const GameListEntry &other) {
     flags = other.flags;
     return *this;
 }
+
 #pragma pop
 
 void TProtocol::recv_game_list(packet &pkt) {
-	typedef TMenuList<GameListEntry, 64, 1> game_list;
-	game_list tmp = as(game_list &, pkt);
-	tmp.bswap();
+    typedef TMenuList<GameListEntry, 64, 1> game_list;
+    game_list tmp = as(game_list &, pkt);
+    tmp.bswap();
 
-	m_entry_count = tmp.header.flags;
+    m_entry_count = tmp.header.flags;
 
-	for (int i = 0; i < m_entry_count; ++i) {
-		m_game_entries[i] = tmp.entries[i];
-	}
+    for (int i = 0; i < m_entry_count; ++i) {
+        m_game_entries[i] = tmp.entries[i];
+    }
 
-	if (m_recv_handlers.handle_08_recv_game_list != nullptr) {
-		m_recv_handlers.handle_08_recv_game_list(m_entry_count, m_game_entries, tmp.pad_entries[0]);
-	}
+    if (m_recv_handlers.handle_08_recv_game_list != nullptr) {
+        m_recv_handlers.handle_08_recv_game_list(m_entry_count, m_game_entries, tmp.pad_entries[0]);
+    }
 };
 
 void TProtocol::recv_dir_list(packet &pkt) {
-	typedef TMenuList<GameListEntry, 64, 1> dir_list;
-	dir_list tmp = as(dir_list &, pkt);
-	tmp.bswap();
+    typedef TMenuList<GameListEntry, 64, 1> dir_list;
+    dir_list tmp = as(dir_list &, pkt);
+    tmp.bswap();
 
-	m_entry_count = tmp.header.flags;
+    m_entry_count = tmp.header.flags;
 
-	for (int i = 0; i < m_entry_count; ++i) {
-		m_game_entries[i] = tmp.entries[i];
-	}
+    for (int i = 0; i < m_entry_count; ++i) {
+        m_game_entries[i] = tmp.entries[i];
+    }
 
-	if (m_recv_handlers.handle_07_A0_A1_recv_dir_list != nullptr) {
-		m_recv_handlers.handle_07_A0_A1_recv_dir_list(m_entry_count, m_game_entries, tmp.pad_entries[0]);
-	}
+    if (m_recv_handlers.handle_07_A0_A1_recv_dir_list != nullptr) {
+        m_recv_handlers.handle_07_A0_A1_recv_dir_list(m_entry_count, m_game_entries, tmp.pad_entries[0]);
+    }
 };
 
 void TProtocol::recv_chat(packet &pkt) {
-	TMessageBox tmp = as(TMessageBox &, pkt);
-	tmp.bswap();
-	if (m_recv_handlers.handle_06_recv_chat != nullptr) {
-		m_recv_handlers.handle_06_recv_chat(tmp.tag, tmp.mesg);
-	}
+    TMessageBox tmp = as(TMessageBox &, pkt);
+    tmp.bswap();
+    if (m_recv_handlers.handle_06_recv_chat != nullptr) {
+        m_recv_handlers.handle_06_recv_chat(tmp.tag, tmp.mesg);
+    }
 };
 
 void TProtocol::recv_logout(packet &pkt) {
-	close();
+    close();
 
-	m_is_encrypted = false;
-	m_connected = false;
-	m_packet_offset = 0;
-	m_packet_size = 0;
+    m_is_encrypted = false;
+    m_connected = false;
+    m_packet_offset = 0;
+    m_packet_size = 0;
 
-	if (m_recv_handlers.handle_05_recv_logout != nullptr) {
-		m_recv_handlers.handle_05_recv_logout();
-	}
+    if (m_recv_handlers.handle_05_recv_logout != nullptr) {
+        m_recv_handlers.handle_05_recv_logout();
+    }
 };
 
 void TProtocol::recv_login(packet &pkt) {
-	TPlyRecvLogin tmp = as(TPlyRecvLogin &, pkt);
-	tmp.bswap();
-	if (!tmp.header.flags) {
-		m_guildcard_tag = tmp.tag;
-		m_client_config = tmp.client_config;
-		m_connected = true;
-	}
+    TPlyRecvLogin tmp = as(TPlyRecvLogin &, pkt);
+    tmp.bswap();
+    if (!tmp.header.flags) {
+        m_guildcard_tag = tmp.tag;
+        m_client_config = tmp.client_config;
+        m_connected = true;
+    }
 
-	if (m_recv_handlers.handle_04_recv_login != nullptr) {
-		m_recv_handlers.handle_04_recv_login(tmp.header.flags);
-	}
+    if (m_recv_handlers.handle_04_recv_login != nullptr) {
+        m_recv_handlers.handle_04_recv_login(tmp.header.flags);
+    }
 };
 
 void TProtocol::recv_regist(packet &pkt) {
-	packet_header tmp = pkt.pkt.header;
-	tmp.bswap();
-	m_regist_state = tmp.flags;
-	if (m_recv_handlers.handle_03_recv_regist != nullptr) {
-		m_recv_handlers.handle_03_recv_regist(tmp.flags);
-	}
+    packet_header tmp = pkt.pkt.header;
+    tmp.bswap();
+    m_regist_state = tmp.flags;
+    if (m_recv_handlers.handle_03_recv_regist != nullptr) {
+        m_recv_handlers.handle_03_recv_regist(tmp.flags);
+    }
 };
 
 void TProtocol::recv_text(packet &pkt) {
-	TPlyText<1024> tmp = as(TPlyText<1024> &, pkt);
-	if (m_recv_handlers.handle_1A_D5_recv_text != nullptr) {
-		m_recv_handlers.handle_1A_D5_recv_text(tmp.text);
-	}
+    TPlyText<1024> tmp = as(TPlyText<1024> &, pkt);
+    if (m_recv_handlers.handle_1A_D5_recv_text != nullptr) {
+        m_recv_handlers.handle_1A_D5_recv_text(tmp.text);
+    }
 };
 
 void TProtocol::recv_error(packet &pkt) {
-	TMessageBox tmp = as(TMessageBox &, pkt);
-	tmp.bswap();
-	if (m_recv_handlers.handle_01_recv_error != nullptr) {
-		m_recv_handlers.handle_01_recv_error(tmp.mesg);
-	}
+    TMessageBox tmp = as(TMessageBox &, pkt);
+    tmp.bswap();
+    if (m_recv_handlers.handle_01_recv_error != nullptr) {
+        m_recv_handlers.handle_01_recv_error(tmp.mesg);
+    }
 };
 
 int TProtocol::handle_command(union packet *pkt) {
-	static const command_handler_entry handlers[] = {
-		{ 0x01, &TProtocol::recv_error },
-		{ 0x03, &TProtocol::recv_regist },
-		{ 0x04, &TProtocol::recv_login },
-		{ 0x05, &TProtocol::recv_logout },
-		{ 0x06, &TProtocol::recv_chat },
-		{ 0x07, &TProtocol::recv_dir_list },
-		{ 0x08, &TProtocol::recv_game_list },
-		{ 0x0E, &TProtocol::recv_start_game },
-		{ 0x64, &TProtocol::recv_start_game3 },
-		{ 0x12, &TProtocol::recv_banner },
-		{ 0x16, &TProtocol::recv_banner_head },
-		{ 0x44, &TProtocol::recv_download_head },
-		{ 0x13, &TProtocol::recv_download },
-		{ 0x14, &TProtocol::recv_upload },
-		{ 0x11, &TProtocol::recv_message },
-		{ 0x18, &TProtocol::handle_cmd_90 },
-		{ 0x17, &TProtocol::handle_cmd_9B },
-		{ 0x19, &TProtocol::recv_port },
-		{ 0x1A, &TProtocol::recv_text },
-		{ 0x1B, &TProtocol::recv_battle_data },
-		{ 0x1C, &TProtocol::recv_system_file },
-		{ 0x60, &TProtocol::recv_pso_data },
-		{ 0x62, &TProtocol::recv_pso_data },
-		{ 0x6C, &TProtocol::recv_pso_data_long },
-		{ 0x6D, &TProtocol::recv_pso_data_long },
-		{ 0x81, &TProtocol::recv_chat_message },
-		{ 0x41, &TProtocol::recv_user_ans },
-		{ 0x88, &TProtocol::handle_cmd_88 },
-		{ 0x8A, &TProtocol::handle_cmd_8A },
-		{ 0x80, &TProtocol::recv_generate_id },
-		{ 0x67, &TProtocol::recv_start_lobby2 },
-		{ 0x83, &TProtocol::recv_room_info },
-		{ 0x1D, &TProtocol::recv_ping },
-		{ 0x65, &TProtocol::recv_burst_game },
-		{ 0x66, &TProtocol::recv_exit_game },
-		{ 0x68, &TProtocol::recv_burst_lobby },
-		{ 0x69, &TProtocol::recv_exit_lobby },
-		{ 0x90, &TProtocol::handle_cmd_90 },
-		{ 0x91, &TProtocol::recv_pso_regist_connect },
-		{ 0x92, &TProtocol::handle_cmd_92 },
-		{ 0x95, &TProtocol::handle_cmd_95 },
-		{ 0xA0, &TProtocol::recv_dir_list },
-		{ 0xA1, &TProtocol::recv_dir_list },
-		{ 0xA2, &TProtocol::recv_quest_menu_list },
-		{ 0xA3, &TProtocol::recv_quest_menu_info },
-		{ 0xA4, &TProtocol::recv_quest_list },
-		{ 0xA5, &TProtocol::recv_quest_info },
-		{ 0xA6, &TProtocol::recv_vm_download_head },
-		{ 0xA7, &TProtocol::recv_vm_download },
-		{ 0x97, &TProtocol::handle_cmd_97 },
-		{ 0xB0, &TProtocol::recv_emergency_call },
-		{ 0x1F, &TProtocol::recv_text_list },
-		{ 0xB1, &TProtocol::handle_cmd_B1 },
-		{ 0xC0, &TProtocol::handle_cmd_C0 },
-		{ 0xC4, &TProtocol::handle_cmd_C4 },
-		{ 0x02, &TProtocol::handle_cmd_02 },
-		{ 0x9A, &TProtocol::handle_cmd_9A },
-		{ 0x9B, &TProtocol::handle_cmd_9B },
-		{ 0x9C, &TProtocol::handle_cmd_9C },
-		{ 0xC5, &TProtocol::handle_cmd_C5 },
-		{ 0xD1, &TProtocol::recv_advance_trade_state },
-		{ 0xD4, &TProtocol::recv_trade_result },
-		{ 0xD3, &TProtocol::handle_cmd_D3 },
-		{ 0xD5, &TProtocol::handle_cmd_D5 },
-		{ 0xD7, &TProtocol::handle_cmd_D7 },
-		{ 0xD8, &TProtocol::handle_cmd_D8 },
-		{ 0xDA, &TProtocol::handle_cmd_DA },
-		{ 0x9F, &TProtocol::handle_cmd_9F },
-		{ 0xAB, &TProtocol::handle_cmd_AB },
-		{ 0xAC, &TProtocol::handle_cmd_AC },
-		{ 0, nullptr }
-	};
-	u8 command = pkt->pkt.header.command;
-	for (int i = 0; handlers[i].command; ++i) {
-		if (command == handlers[i].command) {
-			(this->*handlers[i].handler)(*pkt);
-			return 0;
-		}
-	}
-	m_is_invalid_packet = true;
-	return 1;
+    static const command_handler_entry handlers[] = { { 0x01, &TProtocol::recv_error },
+                                                      { 0x03, &TProtocol::recv_regist },
+                                                      { 0x04, &TProtocol::recv_login },
+                                                      { 0x05, &TProtocol::recv_logout },
+                                                      { 0x06, &TProtocol::recv_chat },
+                                                      { 0x07, &TProtocol::recv_dir_list },
+                                                      { 0x08, &TProtocol::recv_game_list },
+                                                      { 0x0E, &TProtocol::recv_start_game },
+                                                      { 0x64, &TProtocol::recv_start_game3 },
+                                                      { 0x12, &TProtocol::recv_banner },
+                                                      { 0x16, &TProtocol::recv_banner_head },
+                                                      { 0x44, &TProtocol::recv_download_head },
+                                                      { 0x13, &TProtocol::recv_download },
+                                                      { 0x14, &TProtocol::recv_upload },
+                                                      { 0x11, &TProtocol::recv_message },
+                                                      { 0x18, &TProtocol::handle_cmd_90 },
+                                                      { 0x17, &TProtocol::handle_cmd_9B },
+                                                      { 0x19, &TProtocol::recv_port },
+                                                      { 0x1A, &TProtocol::recv_text },
+                                                      { 0x1B, &TProtocol::recv_battle_data },
+                                                      { 0x1C, &TProtocol::recv_system_file },
+                                                      { 0x60, &TProtocol::recv_pso_data },
+                                                      { 0x62, &TProtocol::recv_pso_data },
+                                                      { 0x6C, &TProtocol::recv_pso_data_long },
+                                                      { 0x6D, &TProtocol::recv_pso_data_long },
+                                                      { 0x81, &TProtocol::recv_chat_message },
+                                                      { 0x41, &TProtocol::recv_user_ans },
+                                                      { 0x88, &TProtocol::handle_cmd_88 },
+                                                      { 0x8A, &TProtocol::handle_cmd_8A },
+                                                      { 0x80, &TProtocol::recv_generate_id },
+                                                      { 0x67, &TProtocol::recv_start_lobby2 },
+                                                      { 0x83, &TProtocol::recv_room_info },
+                                                      { 0x1D, &TProtocol::recv_ping },
+                                                      { 0x65, &TProtocol::recv_burst_game },
+                                                      { 0x66, &TProtocol::recv_exit_game },
+                                                      { 0x68, &TProtocol::recv_burst_lobby },
+                                                      { 0x69, &TProtocol::recv_exit_lobby },
+                                                      { 0x90, &TProtocol::handle_cmd_90 },
+                                                      { 0x91, &TProtocol::recv_pso_regist_connect },
+                                                      { 0x92, &TProtocol::handle_cmd_92 },
+                                                      { 0x95, &TProtocol::handle_cmd_95 },
+                                                      { 0xA0, &TProtocol::recv_dir_list },
+                                                      { 0xA1, &TProtocol::recv_dir_list },
+                                                      { 0xA2, &TProtocol::recv_quest_menu_list },
+                                                      { 0xA3, &TProtocol::recv_quest_menu_info },
+                                                      { 0xA4, &TProtocol::recv_quest_list },
+                                                      { 0xA5, &TProtocol::recv_quest_info },
+                                                      { 0xA6, &TProtocol::recv_vm_download_head },
+                                                      { 0xA7, &TProtocol::recv_vm_download },
+                                                      { 0x97, &TProtocol::handle_cmd_97 },
+                                                      { 0xB0, &TProtocol::recv_emergency_call },
+                                                      { 0x1F, &TProtocol::recv_text_list },
+                                                      { 0xB1, &TProtocol::handle_cmd_B1 },
+                                                      { 0xC0, &TProtocol::handle_cmd_C0 },
+                                                      { 0xC4, &TProtocol::handle_cmd_C4 },
+                                                      { 0x02, &TProtocol::handle_cmd_02 },
+                                                      { 0x9A, &TProtocol::handle_cmd_9A },
+                                                      { 0x9B, &TProtocol::handle_cmd_9B },
+                                                      { 0x9C, &TProtocol::handle_cmd_9C },
+                                                      { 0xC5, &TProtocol::handle_cmd_C5 },
+                                                      { 0xD1, &TProtocol::recv_advance_trade_state },
+                                                      { 0xD4, &TProtocol::recv_trade_result },
+                                                      { 0xD3, &TProtocol::handle_cmd_D3 },
+                                                      { 0xD5, &TProtocol::handle_cmd_D5 },
+                                                      { 0xD7, &TProtocol::handle_cmd_D7 },
+                                                      { 0xD8, &TProtocol::handle_cmd_D8 },
+                                                      { 0xDA, &TProtocol::handle_cmd_DA },
+                                                      { 0x9F, &TProtocol::handle_cmd_9F },
+                                                      { 0xAB, &TProtocol::handle_cmd_AB },
+                                                      { 0xAC, &TProtocol::handle_cmd_AC },
+                                                      { 0, nullptr } };
+    u8 command = pkt->pkt.header.command;
+    for (int i = 0; handlers[i].command; ++i) {
+        if (command == handlers[i].command) {
+            (this->*handlers[i].handler)(*pkt);
+            return 0;
+        }
+    }
+    m_is_invalid_packet = true;
+    return 1;
 }
 
 void TProtocol::parse_packet() {
-	const int max_packet_size = sizeof(union packet);
-	while (!is_empty()) {
-		m_packet.bytes[m_packet_offset++] = next();
-		if (m_packet_offset == sizeof(packet_header)) {
-			if (m_is_encrypted) {
-				m_recv_crypt.encrypt(&m_packet.pkt.header, sizeof(packet_header));
-			}
-			const int &packet_size = m_packet_size = to_be_uint16_t(m_packet.pkt.header.size);
-			if (packet_size > max_packet_size || !packet_size) {
-				m_packet_size = 0;
-				m_packet_offset = 0;
-				m_is_invalid_packet = true;
-				break;
-			}
-		}
+    const int max_packet_size = sizeof(union packet);
+    while (!is_empty()) {
+        m_packet.bytes[m_packet_offset++] = next();
+        if (m_packet_offset == sizeof(packet_header)) {
+            if (m_is_encrypted) {
+                m_recv_crypt.encrypt(&m_packet.pkt.header, sizeof(packet_header));
+            }
+            const int &packet_size = m_packet_size = to_be_uint16_t(m_packet.pkt.header.size);
+            if (packet_size > max_packet_size || !packet_size) {
+                m_packet_size = 0;
+                m_packet_offset = 0;
+                m_is_invalid_packet = true;
+                break;
+            }
+        }
 
-		if (m_packet_size > 0 && m_packet_offset >= m_packet_size) {
-			if (m_is_encrypted) {
-				m_recv_crypt.encrypt(&m_packet.pkt.data, m_packet_size-sizeof(packet_header));
-			}
-			union packet *pkt = &m_packet;
-			m_packet_size = 0;
-			m_packet_offset = 0;
-			if (m_handle_pings_only) {
-				if (pkt->pkt.header.command == 0x1d) {
-					if (!handle_command(pkt)) {
-						continue;
-					} else {
-						break;
-					}
-				} else {
-					copy_packet(pkt);
-				}
-			} else if (handle_command(pkt)) {
-				break;
-			}
-		}
-	}
+        if (m_packet_size > 0 && m_packet_offset >= m_packet_size) {
+            if (m_is_encrypted) {
+                m_recv_crypt.encrypt(&m_packet.pkt.data, m_packet_size - sizeof(packet_header));
+            }
+            union packet *pkt = &m_packet;
+            m_packet_size = 0;
+            m_packet_offset = 0;
+            if (m_handle_pings_only) {
+                if (pkt->pkt.header.command == 0x1d) {
+                    if (!handle_command(pkt)) {
+                        continue;
+                    } else {
+                        break;
+                    }
+                } else {
+                    copy_packet(pkt);
+                }
+            } else if (handle_command(pkt)) {
+                break;
+            }
+        }
+    }
 }
 
 short TProtocol::send(u8 *data, size_t size) {
-	const short ret = TTcpSocket::send(data, size);
-	return ret;
+    const short ret = TTcpSocket::send(data, size);
+    return ret;
 }
 
 void TProtocol::run_task() {
-	TTcpSocket::some_stub();
-	some_stub();
-	if (m_is_invalid_packet) {
-		close();
-		m_is_encrypted = 0;
-		m_connected = 0;
-		m_packet_offset = 0;
-		m_packet_size = 0;
-	} else if (!m_buffer_cleared) {
-		server_packet = &m_packet;
-		parse_packet();
-		recv();
-	}
+    TTcpSocket::some_stub();
+    some_stub();
+    if (m_is_invalid_packet) {
+        close();
+        m_is_encrypted = 0;
+        m_connected = 0;
+        m_packet_offset = 0;
+        m_packet_size = 0;
+    } else if (!m_buffer_cleared) {
+        server_packet = &m_packet;
+        parse_packet();
+        recv();
+    }
 }
 
 void TProtocol::some_stub() {}
 
-TProtocol::~TProtocol() {
-
-}
+TProtocol::~TProtocol() {}
 
 #define fill_with(name, value) memset(&m_##name, value, sizeof(m_##name))
-#define copy(name) strncpy(m_##name, name, sizeof(m_##name))
+#define copy(name)             strncpy(m_##name, name, sizeof(m_##name))
 
 inline QuestListEntry::QuestListEntry() {}
+
 inline LobbyListEntry::LobbyListEntry() {}
 
-TProtocol::TProtocol(TObject *parent, u16 sub_version, int language, char *serial_number, char *access_key, char *password) : TTcpSocket(parent) {
-	u8 hardware_id[6];
-	m_name = TProtocol_name;
-	memset(hardware_id, 0, sizeof(hardware_id));
-	{
-		int i = 0;
-		int j = 0;
-		m_hardware_id.m_high[i++] = 0;
-		m_hardware_id.m_high[i++] = 0;
-		m_hardware_id.m_high[i++] = hardware_id[j++];
-		m_hardware_id.m_high[i++] = hardware_id[j++];
-		i = 0;
-		m_hardware_id.m_low[i++] = hardware_id[j++];
-		m_hardware_id.m_low[i++] = hardware_id[j++];
-		m_hardware_id.m_low[i++] = hardware_id[j++];
-		m_hardware_id.m_low[i++] = hardware_id[j++];
-	}
-	m_guildcard_tag = TPlyGuildCardTag(-1, -1);
-	m_regist_state = 0;
-	m_connected = 0;
-	m_joined_game = 0;
-	m_has_meet_user_settings = 0;
-	m_handle_pings_only = false;
-	m_entry_count = 0;
-	m_unused = 0;
-	m_lobby_list_count = 0;
-	m_unused5[0] = 0;
-	m_unused2 = 0;
-	m_udp_disabled = 0;
-	m_packet_offset = 0;
-	m_packet_size = 0;
-	m_sub_version = sub_version;
-	m_language = language;
+TProtocol::TProtocol(TObject *parent, u16 sub_version, int language, char *serial_number, char *access_key,
+                     char *password)
+    : TTcpSocket(parent) {
+    u8 hardware_id[6];
+    m_name = TProtocol_name;
+    memset(hardware_id, 0, sizeof(hardware_id));
+    {
+        int i = 0;
+        int j = 0;
+        m_hardware_id.m_high[i++] = 0;
+        m_hardware_id.m_high[i++] = 0;
+        m_hardware_id.m_high[i++] = hardware_id[j++];
+        m_hardware_id.m_high[i++] = hardware_id[j++];
+        i = 0;
+        m_hardware_id.m_low[i++] = hardware_id[j++];
+        m_hardware_id.m_low[i++] = hardware_id[j++];
+        m_hardware_id.m_low[i++] = hardware_id[j++];
+        m_hardware_id.m_low[i++] = hardware_id[j++];
+    }
+    m_guildcard_tag = TPlyGuildCardTag(-1, -1);
+    m_regist_state = 0;
+    m_connected = 0;
+    m_joined_game = 0;
+    m_has_meet_user_settings = 0;
+    m_handle_pings_only = false;
+    m_entry_count = 0;
+    m_unused = 0;
+    m_lobby_list_count = 0;
+    m_unused5[0] = 0;
+    m_unused2 = 0;
+    m_udp_disabled = 0;
+    m_packet_offset = 0;
+    m_packet_size = 0;
+    m_sub_version = sub_version;
+    m_language = language;
 
-	fill_with(serial_number, 0);
-	fill_with(access_key, 0);
-	fill_with(password, 0);
+    fill_with(serial_number, 0);
+    fill_with(access_key, 0);
+    fill_with(password, 0);
 
-	copy(serial_number);
-	copy(access_key);
-	strncpy(m_password, password, sizeof(m_serial_number));
+    copy(serial_number);
+    copy(access_key);
+    strncpy(m_password, password, sizeof(m_serial_number));
 
-	fill_with(client_config, 0);
+    fill_with(client_config, 0);
 
-	m_recv_handlers.handle_unused_login = nullptr;
-	m_recv_handlers.handle_03_recv_regist = nullptr;
-	m_recv_handlers.handle_04_recv_login = nullptr;
-	m_recv_handlers.handle_05_recv_logout = nullptr;
-	m_recv_handlers.handle_07_A0_A1_recv_dir_list = nullptr;
-	m_recv_handlers.handle_01_recv_error = nullptr;
-	m_recv_handlers.handle_06_recv_chat = nullptr;
-	m_recv_handlers.handle_11_recv_message = nullptr;
-	m_recv_handlers.handle_0E_recv_start_game = nullptr;
-	m_recv_handlers.unused7 = nullptr;
-	m_recv_handlers.handle_64_recv_start_game3 = nullptr;
-	m_recv_handlers.unused8 = nullptr;
-	m_recv_handlers.handle_67_recv_start_lobby2 = nullptr;
-	m_recv_handlers.handle_13_recv_download = nullptr;
-	m_recv_handlers.handle_80_recv_generate_id = nullptr;
-	m_recv_handlers.unused9 = nullptr;
-	m_recv_handlers.handle_65_recv_burst_game = nullptr;
-	m_recv_handlers.handle_66_recv_exit_game = nullptr;
-	m_recv_handlers.handle_68_recv_burst_lobby = nullptr;
-	m_recv_handlers.handle_69_recv_exit_lobby = nullptr;
-	m_recv_handlers.handle_92_9C_register_response_packet = nullptr;
-	m_recv_handlers.unused10 = nullptr;
-	m_recv_handlers.handle_81_recv_chat_message = nullptr;
-	m_recv_handlers.handle_41_recv_user_ans = nullptr;
-	m_recv_handlers.handle_A2_recv_quest_menu_list = nullptr;
-	m_recv_handlers.handle_A3_recv_quest_menu_info = nullptr;
-	m_recv_handlers.handle_44_recv_download_head = nullptr;
-	m_recv_handlers.handle_13_recv_download = nullptr;
-	m_recv_handlers.handle_A4_recv_quest_list = nullptr;
-	m_recv_handlers.handle_A5_recv_quest_info = nullptr;
-	m_recv_handlers.unused11 = nullptr;
-	m_recv_handlers.handle_97_checksum_reply_packet = nullptr;
-	m_recv_handlers.handle_B0_recv_emergency_call = nullptr;
-	m_recv_handlers.handle_1F_recv_text_list = nullptr;
-	m_recv_handlers.handle_88_player_arrow_color_list_packet = nullptr;
-	m_recv_handlers.handle_8A_lobby_name_packet = nullptr;
-	m_recv_handlers.handle_C5_player_challenge_data_packet = nullptr;
-	m_recv_handlers.handle_D3_execute_trade_packet = nullptr;
-	m_recv_handlers.handle_D4_trade_result_packet = nullptr;
-	m_recv_handlers.handle_D1_advance_trade_state_packet = nullptr;
-	m_recv_handlers.handle_D8_infoboard_packet = nullptr;
-	m_recv_handlers.handle_DA_lobby_event_packet = nullptr;
-	m_recv_handlers.handle_AB_quest_stats_response_packet = nullptr;
+    m_recv_handlers.handle_unused_login = nullptr;
+    m_recv_handlers.handle_03_recv_regist = nullptr;
+    m_recv_handlers.handle_04_recv_login = nullptr;
+    m_recv_handlers.handle_05_recv_logout = nullptr;
+    m_recv_handlers.handle_07_A0_A1_recv_dir_list = nullptr;
+    m_recv_handlers.handle_01_recv_error = nullptr;
+    m_recv_handlers.handle_06_recv_chat = nullptr;
+    m_recv_handlers.handle_11_recv_message = nullptr;
+    m_recv_handlers.handle_0E_recv_start_game = nullptr;
+    m_recv_handlers.unused7 = nullptr;
+    m_recv_handlers.handle_64_recv_start_game3 = nullptr;
+    m_recv_handlers.unused8 = nullptr;
+    m_recv_handlers.handle_67_recv_start_lobby2 = nullptr;
+    m_recv_handlers.handle_13_recv_download = nullptr;
+    m_recv_handlers.handle_80_recv_generate_id = nullptr;
+    m_recv_handlers.unused9 = nullptr;
+    m_recv_handlers.handle_65_recv_burst_game = nullptr;
+    m_recv_handlers.handle_66_recv_exit_game = nullptr;
+    m_recv_handlers.handle_68_recv_burst_lobby = nullptr;
+    m_recv_handlers.handle_69_recv_exit_lobby = nullptr;
+    m_recv_handlers.handle_92_9C_register_response_packet = nullptr;
+    m_recv_handlers.unused10 = nullptr;
+    m_recv_handlers.handle_81_recv_chat_message = nullptr;
+    m_recv_handlers.handle_41_recv_user_ans = nullptr;
+    m_recv_handlers.handle_A2_recv_quest_menu_list = nullptr;
+    m_recv_handlers.handle_A3_recv_quest_menu_info = nullptr;
+    m_recv_handlers.handle_44_recv_download_head = nullptr;
+    m_recv_handlers.handle_13_recv_download = nullptr;
+    m_recv_handlers.handle_A4_recv_quest_list = nullptr;
+    m_recv_handlers.handle_A5_recv_quest_info = nullptr;
+    m_recv_handlers.unused11 = nullptr;
+    m_recv_handlers.handle_97_checksum_reply_packet = nullptr;
+    m_recv_handlers.handle_B0_recv_emergency_call = nullptr;
+    m_recv_handlers.handle_1F_recv_text_list = nullptr;
+    m_recv_handlers.handle_88_player_arrow_color_list_packet = nullptr;
+    m_recv_handlers.handle_8A_lobby_name_packet = nullptr;
+    m_recv_handlers.handle_C5_player_challenge_data_packet = nullptr;
+    m_recv_handlers.handle_D3_execute_trade_packet = nullptr;
+    m_recv_handlers.handle_D4_trade_result_packet = nullptr;
+    m_recv_handlers.handle_D1_advance_trade_state_packet = nullptr;
+    m_recv_handlers.handle_D8_infoboard_packet = nullptr;
+    m_recv_handlers.handle_DA_lobby_event_packet = nullptr;
+    m_recv_handlers.handle_AB_quest_stats_response_packet = nullptr;
 }
 
 #undef fill_with
@@ -1881,6 +1889,5 @@ TProtocol::TProtocol(TObject *parent, u16 sub_version, int language, char *seria
 
 TPlyMeetUserExtension meet_user_settings;
 u32 game_variations[16][2];
-
 
 #include "pso/network/TProtocolLateHelpers.h"

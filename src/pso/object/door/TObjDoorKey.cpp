@@ -40,24 +40,21 @@
 struct BmlResource;
 struct NJS_TEXLIST;
 
-const char *abeno_fs_obj001_fosuno_model_names[4] = { "abeno_fs_obj001_fosuno.gj", "abesu_fs_obj001_fosu.gj", "abesu_fs_obj001_fotutu.gj", NULL };
+const char *abeno_fs_obj001_fosuno_model_names[4] = { "abeno_fs_obj001_fosuno.gj", "abesu_fs_obj001_fosu.gj",
+                                                      "abesu_fs_obj001_fotutu.gj", NULL };
 const char *abeno_fs_obj001_fosuno_motion_names[1] = { NULL };
-BmlResourceDescriptor door_key_resource_descriptor = { "abeno_fs_obj001_fosuno.bml", abeno_fs_obj001_fosuno_model_names, abeno_fs_obj001_fosuno_motion_names, 3, 0 };
+BmlResourceDescriptor door_key_resource_descriptor = { "abeno_fs_obj001_fosuno.bml", abeno_fs_obj001_fosuno_model_names,
+                                                       abeno_fs_obj001_fosuno_motion_names, 3, 0 };
 CollisionBody door_key_collision_body_parts[] = {
-    {{0.0f, 10.0f, 0.0f}, 7.0f, 50.0f, 0, 0x30003, {0.0f, 0.0f, 0.0f}, 0.0f}
+    { { 0.0f, 10.0f, 0.0f }, 7.0f, 50.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f }
 };
 /* beam colour (a, r, g, b) per key id */
 NJS_ARGB door_key_beam_color_table[10] = {
-    { 1.0f, 0.8235294f, 0.09803922f, 0.09803922f },
-    { 1.0f, 0.09803922f, 0.09803922f, 0.8235294f },
-    { 1.0f, 0.8235294f, 0.8235294f, 0.09803922f },
-    { 1.0f, 0.09803922f, 0.8235294f, 0.8235294f },
-    { 1.0f, 0.8235294f, 0.09803922f, 0.8235294f },
-    { 1.0f, 0.8235294f, 0.5019608f, 0.09803922f },
-    { 1.0f, 0.09803922f, 0.5019608f, 0.8235294f },
-    { 1.0f, 0.7058824f, 0.9019608f, 0.09803922f },
-    { 1.0f, 0.8235294f, 0.09803922f, 0.39215687f },
-    { 1.0f, 1.0f, 1.0f, 1.0f },
+    { 1.0f, 0.8235294f, 0.09803922f, 0.09803922f }, { 1.0f, 0.09803922f, 0.09803922f, 0.8235294f },
+    { 1.0f, 0.8235294f, 0.8235294f, 0.09803922f },  { 1.0f, 0.09803922f, 0.8235294f, 0.8235294f },
+    { 1.0f, 0.8235294f, 0.09803922f, 0.8235294f },  { 1.0f, 0.8235294f, 0.5019608f, 0.09803922f },
+    { 1.0f, 0.09803922f, 0.5019608f, 0.8235294f },  { 1.0f, 0.7058824f, 0.9019608f, 0.09803922f },
+    { 1.0f, 0.8235294f, 0.09803922f, 0.39215687f }, { 1.0f, 1.0f, 1.0f, 1.0f },
 };
 const char *door_key_class_name = "TObjDoorKey";
 
@@ -136,9 +133,14 @@ TObjDoorKey::~TObjDoorKey() {
 void TObjDoorKey::run_task() {
     update_armed_switch();
 }
-void TObjDoorKey::update_armed_switch() { TOKey::update_armed_switch(); }
 
-void TObjDoorKey::update_switch_off() { submit_cursor_candidate(this, -1); }
+void TObjDoorKey::update_armed_switch() {
+    TOKey::update_armed_switch();
+}
+
+void TObjDoorKey::update_switch_off() {
+    submit_cursor_candidate(this, -1);
+}
 
 void TObjDoorKey::update_switch_on() {
     pad_F4 = pad_F4 + 0x14;
@@ -167,7 +169,7 @@ void TObjDoorKey::trigger_activate_sound() {
     activated = 1;
 }
 
-void TObjDoorKey::trigger_deactivate_sound() {  }
+void TObjDoorKey::trigger_deactivate_sound() {}
 
 void TObjDoorKey::debug_draw_key_id() {
     TOKey::debug_draw_key_id();
@@ -230,7 +232,6 @@ void TObjDoorKey::draw_active_beam() {
 }
 
 void TObjDoorKey::render() {
-
     if (this->update_object_view_visibility(400.0f, 20.0f) == 0) {
         if (particle != NULL) {
             particle->enable();

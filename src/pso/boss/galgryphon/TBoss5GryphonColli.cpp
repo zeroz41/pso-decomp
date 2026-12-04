@@ -17,16 +17,15 @@
 #include <ginja/DebugFont.h>
 #include <ginja/MatrixReflect.h>
 
-
-
 CollisionBody TBoss5GryphonColli_sphere_chain_desc = {
-    {0.0f, 0.0f, 0.0f}, 1.0f, 0.0f, 0, 0x8003,
+    { 0.0f, 0.0f, 0.0f }, 1.0f, 0.0f, 0, 0x8003,
 };
 
 const char *TBoss5GryphonColli_C::name = "TBoss5GryphonColli_C";
 const char *TBoss5GryphonColli::name = "TBoss5GryphonColli";
 
-TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec *pos, f32 len) : TObjCollidable(parent) {
+TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec *pos, f32 len)
+    : TObjCollidable(parent) {
     f32 zero;
     f32 step;
     f32 z;
@@ -89,9 +88,11 @@ void TBoss5GryphonColli_C::enable_at(Vec *pos, s32 angle) {
     this->set_segment_flags();
 }
 
-void TBoss5GryphonColli_C::disable() { this->clear_segment_flags(); }
+void TBoss5GryphonColli_C::disable() {
+    this->clear_segment_flags();
+}
 
-void TBoss5GryphonColli_C::render() {  }
+void TBoss5GryphonColli_C::render() {}
 
 TBoss5GryphonColli::TBoss5GryphonColli(TObject *parent) : TObject(parent) {
     Vec offset;
@@ -111,6 +112,10 @@ TBoss5GryphonColli::~TBoss5GryphonColli() {
     }
 }
 
-void TBoss5GryphonColli::enable_blocking_bodies(Vec *pos, s32 angle) { this->objects[0]->enable_at(pos, angle); }
+void TBoss5GryphonColli::enable_blocking_bodies(Vec *pos, s32 angle) {
+    this->objects[0]->enable_at(pos, angle);
+}
 
-void TBoss5GryphonColli::disable_blocking_bodies() { this->objects[0]->disable(); }
+void TBoss5GryphonColli::disable_blocking_bodies() {
+    this->objects[0]->disable();
+}

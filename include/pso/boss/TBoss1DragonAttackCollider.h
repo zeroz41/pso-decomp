@@ -10,6 +10,7 @@ public:
     virtual void apply_hit_if_active(TObjChara *target, const f32 *recoil);
     virtual void area_attack_receive_direct(TObjChara *target, const f32 *recoil, DirectAttackPayload *attack);
 };
+
 LAYOUT_ASSERT(TBoss1DragonAttackCollider_size, sizeof(TBoss1DragonAttackCollider) == 0xB0);
 
 #endif

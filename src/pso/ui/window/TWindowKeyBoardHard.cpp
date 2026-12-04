@@ -16,24 +16,18 @@ u8 keyboard_key_repeat_mask_table[4] = { 0x1D, 0x1F, 0x07, 0x00 };
 // The vowels and N/Y that take an accent, upper and lower case in pairs.
 const u8 *keyboard_accent_base_chars = (const u8 *)"AaEeIiOoUuNnYy";
 
-WindowDescriptor keyboard_hard_window_descriptor = { {0.0f, 0.0f}, 50030.0f, NULL, 0x823 };
+WindowDescriptor keyboard_hard_window_descriptor = { { 0.0f, 0.0f }, 50030.0f, NULL, 0x823 };
 __declspec(section ".data") u8 keyboard_repeat_key_codes[7] = { 0x60, 0xB4, 0x5E, 0x7E, 0xA8, 0xB0, 0xB8 };
 u8 keyboard_layout_mode_table[7][7] = {
-    { 0x07, 0x07, 0x07, 0x07, 0x07, 0x00, 0x00 },
-    { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 },
-    { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 },
-    { 0x07, 0x07, 0x07, 0x07, 0x07, 0x00, 0x00 },
-    { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 },
-    { 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00 },
+    { 0x07, 0x07, 0x07, 0x07, 0x07, 0x00, 0x00 }, { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 },
+    { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 }, { 0x07, 0x07, 0x07, 0x07, 0x07, 0x00, 0x00 },
+    { 0x07, 0x07, 0x07, 0x00, 0x07, 0x00, 0x00 }, { 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00 },
     { 0x00, 0x07, 0x00, 0x00, 0x07, 0x00, 0x00 },
 };
 u8 keyboard_accent_composed_chars[7][7] = {
-    { 0xC0, 0xC1, 0xC2, 0xC3, 0xC4, 0xC5, 0x00 },
-    { 0xC8, 0xC9, 0xCA, 0x00, 0xCB, 0x00, 0x00 },
-    { 0xCC, 0xCD, 0xCE, 0x00, 0xCF, 0x00, 0x00 },
-    { 0xD2, 0xD3, 0xD4, 0xD5, 0xD6, 0x00, 0x00 },
-    { 0xD9, 0xDA, 0xDB, 0x00, 0xDC, 0x00, 0x00 },
-    { 0x00, 0x00, 0x00, 0xD1, 0x00, 0x00, 0x00 },
+    { 0xC0, 0xC1, 0xC2, 0xC3, 0xC4, 0xC5, 0x00 }, { 0xC8, 0xC9, 0xCA, 0x00, 0xCB, 0x00, 0x00 },
+    { 0xCC, 0xCD, 0xCE, 0x00, 0xCF, 0x00, 0x00 }, { 0xD2, 0xD3, 0xD4, 0xD5, 0xD6, 0x00, 0x00 },
+    { 0xD9, 0xDA, 0xDB, 0x00, 0xDC, 0x00, 0x00 }, { 0x00, 0x00, 0x00, 0xD1, 0x00, 0x00, 0x00 },
     { 0x00, 0xDD, 0x00, 0x00, 0xDF, 0x00, 0x00 },
 };
 
@@ -48,9 +42,18 @@ u8 keyboard_accent_composed_chars[7][7] = {
 
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayout.h"
-int TWindowKeyBoardHard::is_key_active() { return this->input_flags & 0x200; }
-int TWindowKeyBoardHard::is_caps_lock_on() { return (this->input_flags >> 10) & 0x1; }
-int TWindowKeyBoardHard::is_input_mode_3() { return (this->input_flags >> 6) & 0x1; }
+
+int TWindowKeyBoardHard::is_key_active() {
+    return this->input_flags & 0x200;
+}
+
+int TWindowKeyBoardHard::is_caps_lock_on() {
+    return (this->input_flags >> 10) & 0x1;
+}
+
+int TWindowKeyBoardHard::is_input_mode_3() {
+    return (this->input_flags >> 6) & 0x1;
+}
 
 void TWindowKeyBoardHard::set_card_window_flag(s32 client_id, s32 value) {
     set_card_window_flags(client_id, (s32)(value << 5), -0x21);
@@ -68,7 +71,8 @@ void TWindowKeyBoardHard::set_bits_shift7(s32 client_id, s32 value) {
     set_card_window_flags(client_id, (s32)(value << 7), -0x81);
 }
 
-TWindowKeyBoardHard::TWindowKeyBoardHard(TWindowKeyBoardBase *control) : TWindowBase((u8 *)&keyboard_hard_window_descriptor, (s16)(4), (u8 *)(get_window_layout_position(185))) {
+TWindowKeyBoardHard::TWindowKeyBoardHard(TWindowKeyBoardBase *control)
+    : TWindowBase((u8 *)&keyboard_hard_window_descriptor, (s16)(4), (u8 *)(get_window_layout_position(185))) {
     this->m_name = TWindowKeyBoardHard::class_name;
     this->input_flags = 0;
     m_control = control;
@@ -89,7 +93,7 @@ void TWindowKeyBoardHard::run_task() {
                 if (current_language == LANGUAGE_JAPANESE) {
                     this->mode_label_timer = 60;
                 }
-                this->input_flags = (s32) (this->input_flags & 0xFFFFFEFF);
+                this->input_flags = (s32)(this->input_flags & 0xFFFFFEFF);
                 m_control->composition_flags &= ~0x40;
                 if (!(this->input_flags & 0x40)) {
                     m_control->load_input_mode_options();
@@ -132,9 +136,11 @@ void TWindowKeyBoardHard::draw_status_text(WindowDrawContext *ctx) {
             draw_window_text((f32 *)&pt, "\x91\x53\x89\x70\x90\x94", -1, 0, 1000000.0f); // 全英数
         } else if (flags & 4) {
             if (flags & 8) {
-                draw_window_text((f32 *)&pt, "\x91\x53\x83\x8D\x81\x5B\x83\x7D\x83\x4A\x83\x69", -1, 0, 1000000.0f); // 全ローマカナ
+                // 全ローマカナ
+                draw_window_text((f32 *)&pt, "\x91\x53\x83\x8D\x81\x5B\x83\x7D\x83\x4A\x83\x69", -1, 0, 1000000.0f);
             } else {
-                draw_window_text((f32 *)&pt, "\x91\x53\x83\x8D\x81\x5B\x83\x7D\x82\xA9\x82\xC8", -1, 0, 1000000.0f); // 全ローマかな
+                // 全ローマかな
+                draw_window_text((f32 *)&pt, "\x91\x53\x83\x8D\x81\x5B\x83\x7D\x82\xA9\x82\xC8", -1, 0, 1000000.0f);
             }
         } else if (flags & 8) {
             draw_window_text((f32 *)&pt, "\x91\x53\x83\x4A\x83\x69", -1, 0, 1000000.0f); // 全カナ
@@ -143,6 +149,7 @@ void TWindowKeyBoardHard::draw_status_text(WindowDrawContext *ctx) {
         }
     }
 }
+
 #pragma pop
 
 void TWindowKeyBoardHard::release_keyboard() {
@@ -265,12 +272,12 @@ void TWindowKeyBoardHard::process_key_input(u8 key) {
         return;
     }
     if (poll_input() < 3U) {
-        if (lookup_key_repeat_state(key, (u8) ch) != 0) {
+        if (lookup_key_repeat_state(key, (u8)ch) != 0) {
             return;
         }
-        ch = (u16) apply_accent((u8) ch);
+        ch = (u16)apply_accent((u8)ch);
     }
-    if (is_caps_lock_on() && ((s32) ch >= 'a') && ((s32) ch <= 'z')) {
+    if (is_caps_lock_on() && ((s32)ch >= 'a') && ((s32)ch <= 'z')) {
         ch -= 'a' - 'A';
     }
     m_control->set_input_mode(mode);
@@ -452,11 +459,10 @@ u8 TWindowKeyBoardHard::apply_accent(u8 key) {
 }
 
 s32 TWindowKeyBoardHard::poll_input() {
-
     if (input_flags & 0x40) {
         return 3;
     }
-    switch ((s32) hardware_keyboard_state.get_key_state()) {
+    switch ((s32)hardware_keyboard_state.get_key_state()) {
     case 4:
         return 1;
     case 2:

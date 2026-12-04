@@ -37,20 +37,15 @@ const u32 text_control_color_palette[10] = {
 __declspec(section ".data") u32 *menu_font_glyph_pixel_buffers[2];
 GinjaTextureInput menu_font_render_rects[2];
 NJS_TEXNAME menu_font_texnames[2];
-__declspec(section ".data") NJS_TEXLIST menu_font_texture_list[1] = {{menu_font_texnames, 2}};
+__declspec(section ".data") NJS_TEXLIST menu_font_texture_list[1] = { { menu_font_texnames, 2 } };
 s32 menu_font_char_advance_table[191] = {
-    7, 9, 13, 11, 15, 14, 7, 8, 8, 11, 11, 7, 11, 7, 11, 12,
-    12, 12, 12, 12, 12, 12, 12, 12, 12, 7, 7, 9, 11, 9, 10, 15,
-    13, 12, 13, 12, 11, 11, 13, 12, 8, 11, 12, 11, 15, 12, 13, 11,
-    13, 12, 11, 13, 12, 13, 15, 12, 13, 11, 8, 11, 8, 8, 9, 8,
-    12, 11, 12, 11, 12, 10, 12, 11, 6, 9, 11, 6, 14, 11, 12, 11,
-    11, 9, 11, 10, 11, 12, 15, 11, 11, 11, 9, 8, 9, 9, 9, 12,
-    7, 10, 13, 10, 10, 7, 10, 8, 17, 9, 12, 11, 9, 17, 9, 7,
-    11, 8, 8, 8, 11, 11, 8, 7, 6, 9, 12, 13, 13, 13, 10, 13,
-    13, 13, 13, 13, 13, 17, 13, 11, 11, 11, 11, 8, 8, 8, 8, 12,
-    12, 13, 13, 13, 13, 13, 11, 13, 12, 12, 12, 12, 15, 11, 10, 12,
-    12, 12, 12, 12, 12, 17, 12, 12, 12, 12, 12, 6, 6, 6, 6, 11,
-    11, 12, 12, 12, 12, 12, 11, 12, 11, 11, 11, 11, 11, 11, 11,
+    7,  9,  13, 11, 15, 14, 7,  8,  8,  11, 11, 7,  11, 7,  11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 7,  7,  9,
+    11, 9,  10, 15, 13, 12, 13, 12, 11, 11, 13, 12, 8,  11, 12, 11, 15, 12, 13, 11, 13, 12, 11, 13, 12, 13, 15, 12,
+    13, 11, 8,  11, 8,  8,  9,  8,  12, 11, 12, 11, 12, 10, 12, 11, 6,  9,  11, 6,  14, 11, 12, 11, 11, 9,  11, 10,
+    11, 12, 15, 11, 11, 11, 9,  8,  9,  9,  9,  12, 7,  10, 13, 10, 10, 7,  10, 8,  17, 9,  12, 11, 9,  17, 9,  7,
+    11, 8,  8,  8,  11, 11, 8,  7,  6,  9,  12, 13, 13, 13, 10, 13, 13, 13, 13, 13, 13, 17, 13, 11, 11, 11, 11, 8,
+    8,  8,  8,  12, 12, 13, 13, 13, 13, 13, 11, 13, 12, 12, 12, 12, 15, 11, 10, 12, 12, 12, 12, 12, 12, 17, 12, 12,
+    12, 12, 12, 6,  6,  6,  6,  11, 11, 12, 12, 12, 12, 12, 11, 12, 11, 11, 11, 11, 11, 11, 11,
 };
 
 const char *nec_font_eor_class_name = "TNECFontEORFunction";
@@ -151,78 +146,69 @@ void draw_menu_text_scaled(f32 x, f32 y, f32 scale, const char *text, u32 color)
 }
 
 void draw_menu_font_string(const char *s, s32 color, u32 flags, f32 x, f32 y, f32 scale) {
-  s32 mb = 0;
-  TexturedQuad quad;
-  s32 c;
-  unsigned char hi;
-  u8 lo;
-  int code;
-  u8 w;
-  if ((*s) == 0)
-  {
-    return;
-  }
-  if (current_language == LANGUAGE_JAPANESE)
-  {
-    mb = 1;
-  }
-  quad.x0 = x;
-  quad.y0 = y;
-  set_default_alpha_blend();
-  reset_gauge((0));
-  flags &= 1;
-  while ((*s) != 0)
-  {
-    s = parse_text_control_codes(s, &mb, 0);
-    c = *((u8 *) s);
-    if (((s8) c) == 0)
-    {
-      continue;
+    s32 mb = 0;
+    TexturedQuad quad;
+    s32 c;
+    unsigned char hi;
+    u8 lo;
+    int code;
+    u8 w;
+    if ((*s) == 0) {
+        return;
     }
-    hi = c;
-    s++;
-    if (c == 10)
-    {
-      if (flags != 0)
-      {
-        quad.x0 += 9.0f;
-      }
-      else
-      {
-        quad.x0 = x;
-        quad.y0 += 20.0f;
-      }
+    if (current_language == LANGUAGE_JAPANESE) {
+        mb = 1;
     }
-    else
-      if (c == ' ')
-    {
-      quad.x0 += 9.0f;
-    }
-    else
-    {
-      if ((mb != 0) && (((c & 0xE0) == 0x80) || ((c & 0xE0) == 0xE0)))
-      {
-        lo = *((u8 *) s);
+    quad.x0 = x;
+    quad.y0 = y;
+    set_default_alpha_blend();
+    reset_gauge((0));
+    flags &= 1;
+    while ((*s) != 0) {
+        s = parse_text_control_codes(s, &mb, 0);
+        c = *((u8 *)s);
+        if (((s8)c) == 0) {
+            continue;
+        }
+        hi = c;
         s++;
-      }
-      else
-      {
-        lo = hi;
-        hi = 0;
-      }
-      code = (hi << 8) & 0xFF00;
-      code = code | lo;
-      w = bind_menu_font_glyph(((u16 (*)(u32)) map_char_to_font_code)(code), &quad, color);
-      set_glyph_quad_extents(w, &quad);
-      draw_textured_quad_at_depth(&quad.x0, scale);
-      quad.x0 += (f32) w;
+        if (c == 10) {
+            if (flags != 0) {
+                quad.x0 += 9.0f;
+            } else {
+                quad.x0 = x;
+                quad.y0 += 20.0f;
+            }
+        } else if (c == ' ') {
+            quad.x0 += 9.0f;
+        } else {
+            if ((mb != 0) && (((c & 0xE0) == 0x80) || ((c & 0xE0) == 0xE0))) {
+                lo = *((u8 *)s);
+                s++;
+            } else {
+                lo = hi;
+                hi = 0;
+            }
+            code = (hi << 8) & 0xFF00;
+            code = code | lo;
+            w = bind_menu_font_glyph(((u16(*)(u32))map_char_to_font_code)(code), &quad, color);
+            set_glyph_quad_extents(w, &quad);
+            draw_textured_quad_at_depth(&quad.x0, scale);
+            quad.x0 += (f32)w;
+        }
     }
-  }
-  end_render_forward();
+    end_render_forward();
 }
-void reset_gauge(void *p) { begin_screen_draw(1); set_gauge_param(p); set_draw_texture_and_color(0, -1); }
 
-void end_render_forward() { end_screen_draw(); }
+void reset_gauge(void *p) {
+    begin_screen_draw(1);
+    set_gauge_param(p);
+    set_draw_texture_and_color(0, -1);
+}
+
+void end_render_forward() {
+    end_screen_draw();
+}
 
 void set_gauge_param(void *gauge) {
     set_texture_list(menu_font_texture_list);
@@ -233,8 +219,8 @@ u8 bind_menu_font_glyph(u16 glyph, TexturedQuad *pos, s32 color) {
     MenuGlyphEntry *entry = find_cached_glyph(glyph);
     entry->epoch = menu_font_upload_epoch;
     set_draw_texture_and_color(entry->page, color);
-    pos->u0 = (f32) ((f32) entry->x / 256.0f);
-    pos->v0 = (f32) ((f32) entry->y / 256.0f);
+    pos->u0 = (f32)((f32)entry->x / 256.0f);
+    pos->v0 = (f32)((f32)entry->y / 256.0f);
     return entry->width;
 }
 
@@ -429,7 +415,7 @@ u32 calc_fullwidth_text_width(const char *s) {
             }
             code = (hi << 8) & 0xFF00;
             code = code | lo;
-            w += (u8)((u32 (*)(u32))get_font_char_advance)(code);
+            w += (u8)((u32(*)(u32))get_font_char_advance)(code);
         }
     }
     if (max < (f32)w) {
@@ -439,54 +425,41 @@ u32 calc_fullwidth_text_width(const char *s) {
 }
 
 u32 calc_text_width(const char *s) {
-  f32 max = 0.0f;
-  u32 w = 0;
-  u8 c;
-  s32 hi;
-  int code;
-  u8 lo;
-  if (s == 0)
-  {
-    return 0;
-  }
-  while ((*s) != 0)
-  {
-    c = *(s++);
-    hi = c;
-    if (c == '\n')
-    {
-      if (max < ((f32) w))
-      {
-        max = (f32) w;
-      }
-      w = 0;
+    f32 max = 0.0f;
+    u32 w = 0;
+    u8 c;
+    s32 hi;
+    int code;
+    u8 lo;
+    if (s == 0) {
+        return 0;
     }
-    else
-      if (c == ' ')
-    {
-      w += 9;
+    while ((*s) != 0) {
+        c = *(s++);
+        hi = c;
+        if (c == '\n') {
+            if (max < ((f32)w)) {
+                max = (f32)w;
+            }
+            w = 0;
+        } else if (c == ' ') {
+            w += 9;
+        } else {
+            if ((c & 0xE0) == 0x80) {
+                lo = (u8)(*(s++));
+            } else {
+                lo = c;
+                hi = 0;
+            }
+            code = (hi << 8) & 0xFF00;
+            code = code | lo;
+            w += (u8)get_font_char_advance(((u16(*)(u32))map_char_to_font_code)(code));
+        }
     }
-    else
-    {
-      if ((c & 0xE0) == 0x80)
-      {
-        lo = (u8) (*(s++));
-      }
-      else
-      {
-        lo = c;
-        hi = 0;
-      }
-      code = (hi << 8) & 0xFF00;
-      code = code | lo;
-      w += (u8) get_font_char_advance(((u16 (*)(u32)) map_char_to_font_code)(code));
+    if (max < ((f32)w)) {
+        max = (f32)w;
     }
-  }
-  if (max < ((f32) w))
-  {
-    max = (f32) w;
-  }
-  return max;
+    return max;
 }
 
 u32 TWindowSubStatusDisp::calc_text_width(const char *s) {
@@ -514,8 +487,8 @@ u32 TWindowSubStatusDisp::calc_text_width(const char *s) {
             }
             code = (hi << 8) & 0xFF00;
             code = code | lo;
-            ((u16 (*)(u32))map_char_to_font_code)(code);
-            w += (u8)((u32 (*)(void))get_font_char_advance)();
+            ((u16(*)(u32))map_char_to_font_code)(code);
+            w += (u8)((u32(*)(void))get_font_char_advance)();
         }
     }
     if (0.0f < (f32)w) {
@@ -530,7 +503,6 @@ void set_glyph_quad_extents(u8 advance, TexturedQuad *quad) {
     quad->u1 = __fmadds(advance, 1.0f / 256.0f, quad->u0);
     quad->v1 = 0.0703125f + quad->v0;
 }
-
 
 const char *parse_text_control_codes(const char *p, s32 *mb, s32 *color) {
     while (*p == '\t') {
@@ -561,6 +533,7 @@ const char *parse_text_control_codes(const char *p, s32 *mb, s32 *color) {
 TNECFontEORFunction::TNECFontEORFunction() : TObject((TObject *)(&end_of_render_root)) {
     this->m_name = nec_font_eor_class_name;
 }
+
 TNECFontEORFunction::~TNECFontEORFunction() {}
 
 void TNECFontEORFunction::run_task() {

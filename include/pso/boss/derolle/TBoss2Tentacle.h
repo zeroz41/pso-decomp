@@ -18,6 +18,7 @@ public:
     void enter_sway();
     virtual void render();
     virtual void run_task();
+
 public:
     // Load and release the shared tentacle model nodes (the boss's resource callbacks).
     static void load_shared_model();
@@ -47,12 +48,12 @@ public:
 
     s32 state;
     s32 next_state;
-    s32 attack_phase;          // state 3: shrink, reach out, hold, pull back
+    s32 attack_phase; // state 3: shrink, reach out, hold, pull back
     u8 pad_28[0x4];
-    s32 index;                 // which of the four tentacles; picks its angle-table entries
+    s32 index; // which of the four tentacles; picks its angle-table entries
     Vec segment_pos[14];
     s32 segment_ang[14];
-    const f32 (*joint)[4];      // the boss matrix the tentacle hangs from
+    const f32 (*joint)[4]; // the boss matrix the tentacle hangs from
     f32 frame;
     f32 frame_speed;
     s32 yaw;
@@ -62,13 +63,13 @@ public:
     Vec target;
     f32 reach;
     f32 bend;
-    Vec position;              // the joint's origin, set while striking
+    Vec position; // the joint's origin, set while striking
     s32 timer;
     f32 segment_scale;
     s32 hold_time;
     static const char *name;
     static Vec segment_points[14];
-    static NJS_MOTION * motion_data;
+    static NJS_MOTION *motion_data;
     static s32 segment_point_defaults[14];
 };
 

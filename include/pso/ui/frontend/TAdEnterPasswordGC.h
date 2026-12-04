@@ -4,7 +4,10 @@
 #include "types.h"
 #include "pso/ui/frontend/TAdEnterBaseGC.h"
 
-struct TAdEnterPasswordGCInputBuffer { char value; u8 remaining[8]; };
+struct TAdEnterPasswordGCInputBuffer {
+    char value;
+    u8 remaining[8];
+};
 
 struct TAdEnterPasswordGC : public TAdEnterBaseGC {
     static TAdEnterPasswordGCInputBuffer input_buffer;
@@ -23,7 +26,6 @@ struct TAdEnterPasswordGC : public TAdEnterBaseGC {
 };
 
 LAYOUT_ASSERT(TAdEnterPasswordGC_size, sizeof(TAdEnterPasswordGC) == 0x44);
-
 
 // TAdEnterPasswordGC::input_buffer: layout known from its uses only.
 

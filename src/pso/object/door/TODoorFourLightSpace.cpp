@@ -33,19 +33,22 @@
 #pragma auto_inline off
 #pragma dont_inline off
 
-__declspec(section ".data") const char *bm_obj_door_ruins_model_names[2] = {"obj_o_vs2door02l.gj", NULL};
-__declspec(section ".data") const char *bm_obj_door_ruins_motion_names[2] = {"obj_o_vs2door02l.njm", NULL};
-BmlResourceDescriptor bm_obj_door_ruins_resource_descriptor = {"bm_obj_door_ruins.bml", bm_obj_door_ruins_model_names, bm_obj_door_ruins_motion_names, 1, 1};
-__declspec(section ".data") const char *bm_obj_door_space_model_names[2] = {"fs_obj_ex_doa02.gj", NULL};
-__declspec(section ".data") const char *bm_obj_door_space_motion_names[2] = {"fs_obj_ex_doa02.njm", NULL};
-BmlResourceDescriptor bm_obj_door_space_resource_descriptor = {"bm_obj_door_space.bml", bm_obj_door_space_model_names, bm_obj_door_space_motion_names, 1, 1};
+__declspec(section ".data") const char *bm_obj_door_ruins_model_names[2] = { "obj_o_vs2door02l.gj", NULL };
+__declspec(section ".data") const char *bm_obj_door_ruins_motion_names[2] = { "obj_o_vs2door02l.njm", NULL };
+BmlResourceDescriptor bm_obj_door_ruins_resource_descriptor = { "bm_obj_door_ruins.bml", bm_obj_door_ruins_model_names,
+                                                                bm_obj_door_ruins_motion_names, 1, 1 };
+__declspec(section ".data") const char *bm_obj_door_space_model_names[2] = { "fs_obj_ex_doa02.gj", NULL };
+__declspec(section ".data") const char *bm_obj_door_space_motion_names[2] = { "fs_obj_ex_doa02.njm", NULL };
+BmlResourceDescriptor bm_obj_door_space_resource_descriptor = { "bm_obj_door_space.bml", bm_obj_door_space_model_names,
+                                                                bm_obj_door_space_motion_names, 1, 1 };
 
-CollisionBody door_four_light_collision_body_params = {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody door_four_light_collision_body_params = { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003,
+                                                        { 0.0f, 0.0f, 0.0f },  0.0f };
 
 const char *door_four_light_ruins_class_name = "TODoorFourLightRuins";
-const FourLightNodeTable door_four_light_ruins_index_table = {3, 4, 6, 8, 2, 5, 7, 9};
+const FourLightNodeTable door_four_light_ruins_index_table = { 3, 4, 6, 8, 2, 5, 7, 9 };
 const char *door_four_light_space_class_name = "TODoorFourLightSpace";
-const FourLightNodeTable door_four_light_space_index_table = {4, 6, 8, 10, 5, 7, 9, 11};
+const FourLightNodeTable door_four_light_space_index_table = { 4, 6, 8, 10, 5, 7, 9, 11 };
 
 #pragma push
 #pragma inline_depth(1)
@@ -83,7 +86,8 @@ TODoorFourLightRuins::~TODoorFourLightRuins() {
 void TODoorFourLightRuins::render() {
     s32 cc;
 
-    if ((this->update_object_view_visibility(this->view_range, this->model_radius) == 1) && (this->is_in_view_depth(30.0f) == 1)) {
+    if ((this->update_object_view_visibility(this->view_range, this->model_radius) == 1) &&
+        (this->is_in_view_depth(30.0f) == 1)) {
         switch (this->object_state) {
         case 1:
         case 3:
@@ -139,13 +143,13 @@ void TODoorFourLightRuins::draw_model_and_lights() {
     lamp = &this->light_nodes[0];
     glow = &this->light_nodes[4];
     {
-    NJS_OBJECT *body = this->model_tree;
-    push_matrix();
-    set_texture_list(this->texlist);
-    post_translate_matrix(&this->position.x);
-    rotate_matrix_y(0, this->rotation.y);
-    draw_ginja_model(body->model);
-    draw_ginja_model(body->child->model);
+        NJS_OBJECT *body = this->model_tree;
+        push_matrix();
+        set_texture_list(this->texlist);
+        post_translate_matrix(&this->position.x);
+        rotate_matrix_y(0, this->rotation.y);
+        draw_ginja_model(body->model);
+        draw_ginja_model(body->child->model);
     }
     begin_effect_render();
     for (s32 i = 0; i < ARRAY_COUNT(lit); i++) {
@@ -228,20 +232,20 @@ void TODoorFourLightRuins::update_door_switch_state() {
 
 void TODoorFourLightRuins::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32) (this->door_flags | 1);
+        this->door_flags = (s32)(this->door_flags | 1);
     }
 }
 
 s32 TODoorFourLightRuins::init_door_switch_binding() {
     s32 switch_id;
 
-    this->switch_id = (s32) this->set_params[0];
+    this->switch_id = (s32)this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
         this->lock_mode = 0;
     } else if (switch_id < 0) {
         this->lock_mode = 1;
-    } else if ((s32) this->set_params[2] < 0) {
+    } else if ((s32)this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
             this->lock_mode = 3;
         } else {
@@ -282,7 +286,8 @@ TODoorFourLightSpace::~TODoorFourLightSpace() {
 void TODoorFourLightSpace::render() {
     s32 cc;
 
-    if ((this->update_object_view_visibility(this->view_range, this->model_radius) == 1) && (this->is_in_view_depth(30.0f) == 1)) {
+    if ((this->update_object_view_visibility(this->view_range, this->model_radius) == 1) &&
+        (this->is_in_view_depth(30.0f) == 1)) {
         switch (this->object_state) {
         case 1:
         case 3:
@@ -420,8 +425,7 @@ void TODoorFourLightSpace::update_door_switch_state() {
             } else {
                 this->door_flags &= ~1;
             }
-            if (bad == 0 && this->set_entry != 0 &&
-                this->access_object_saved_state(&saved_state, 1) == 1) {
+            if (bad == 0 && this->set_entry != 0 && this->access_object_saved_state(&saved_state, 1) == 1) {
                 saved_state.flags = 1;
                 this->send_object_state_update(&saved_state);
                 this->access_object_saved_state(&saved_state, 0);
@@ -436,20 +440,20 @@ void TODoorFourLightSpace::update_door_switch_state() {
 
 void TODoorFourLightSpace::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32) (this->door_flags | 1);
+        this->door_flags = (s32)(this->door_flags | 1);
     }
 }
 
 s32 TODoorFourLightSpace::init_door_switch_binding() {
     s32 switch_id;
 
-    this->switch_id = (s32) this->set_params[0];
+    this->switch_id = (s32)this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
         this->lock_mode = 0;
     } else if (switch_id < 0) {
         this->lock_mode = 1;
-    } else if ((s32) this->set_params[2] < 0) {
+    } else if ((s32)this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
             this->lock_mode = 3;
         } else {
@@ -461,6 +465,6 @@ s32 TODoorFourLightSpace::init_door_switch_binding() {
     return this->switch_id;
 }
 
-void cleanup_pillar_demo_stub_b(void) {  }
+void cleanup_pillar_demo_stub_b(void) {}
 
-void cleanup_pillar_demo_stub_a(void) {  }
+void cleanup_pillar_demo_stub_a(void) {}

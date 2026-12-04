@@ -45,7 +45,6 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixOps.h>
 
-
 #include "pso/system/SoundEffect.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -59,10 +58,16 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/quest/QuestFloorDesignation.h"
 
-struct ItemParamWords { u8 pad[0x30]; s32 data[3]; };
+struct ItemParamWords {
+    u8 pad[0x30];
+    s32 data[3];
+};
 
 static const char *fe_obj_hako01_hahen02_model_names[4] = {
-    "fe_obj_hako01_hahen02.gj", "fs_obj_hako01.gj", "fs_obj_hako01_hahen01.gj", NULL,
+    "fe_obj_hako01_hahen02.gj",
+    "fs_obj_hako01.gj",
+    "fs_obj_hako01_hahen01.gj",
+    NULL,
 };
 const char *fe_obj_hako01_hahen02_motion_names[1] = { NULL };
 static BmlResourceDescriptor fe_obj_hako01_hahen02_resource_descriptor = {
@@ -78,7 +83,10 @@ static BmlResourceDescriptor fe_obj_con_hahen1_resource_descriptor = {
 };
 
 static const char *bm_obj_seabed_con_model_names[4] = {
-    "obj_o_sea_container_hahen04.gj", "obj_o_sea_container.gj", "obj_o_sea_container_hahen03.gj", NULL,
+    "obj_o_sea_container_hahen04.gj",
+    "obj_o_sea_container.gj",
+    "obj_o_sea_container_hahen03.gj",
+    NULL,
 };
 const char *bm_obj_seabed_con_motion_names[1] = { NULL };
 static BmlResourceDescriptor bm_obj_seabed_con_resource_descriptor = {
@@ -86,7 +94,10 @@ static BmlResourceDescriptor bm_obj_seabed_con_resource_descriptor = {
 };
 
 static const char *bm_obj_seabed_con_rare_model_names[4] = {
-    "obj_o_sea_container_hahen01_r.gj", "obj_o_sea_container_hahen02_r.gj", "obj_o_sea_container_r.gj", NULL,
+    "obj_o_sea_container_hahen01_r.gj",
+    "obj_o_sea_container_hahen02_r.gj",
+    "obj_o_sea_container_r.gj",
+    NULL,
 };
 const char *bm_obj_seabed_con_rare_motion_names[1] = { NULL };
 static BmlResourceDescriptor bm_obj_seabed_con_rare_resource_descriptor = {
@@ -97,12 +108,14 @@ CollisionBody forest_box_collision_body_parts = {
     { 0.0f, 6.0f, 0.0f }, 9.0f, 9.0f, 0, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f,
 };
 
+// clang-format off
 static TObjChipParams forest_box_break_params[4] = {
     { 0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 50, 0.0f, 1.0f, 0, 0, 0x16 },
     { 0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 1.0f, 0, 0, 0x16 },
     { 0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 50, 0.0f, 0.5f, 0, 0, 0x16 },
     { 0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.5f, 0, 0, 0x16 },
 };
+// clang-format on
 
 // TObjContainerBase's name (its constructor and TObjContainerAbeItem's install it)
 const char *container_base_name = "TObjContainerBase";
@@ -111,25 +124,28 @@ const char *container_enemy_name = "TObjContainerEnemy";
 const char *container_no_item_name = "TObjContainerNoItem";
 
 extern const TObjChipParams container_break_particle_parameters = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f, 0, 0, 0x14,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f,
+    0,    0,     0x14,
 };
 extern const TObjChipParams container_break_small_debris_parameters = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f, 0, 0, 0x14,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f,
+    0,    0,     0x14,
 };
 
 const char *container_abe_enemy_name = "TObjContainerAbeEnemy";
 
 extern const TObjChipParams container_break_debris_desc = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f, 0, 0, 0x14,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f,
+    0,    0,     0x14,
 };
 extern const TObjChipParams container_break_debris_desc_b = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f, 0, 0, 0x14,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f,
+    0,    0,     0x14,
 };
 static __declspec(section ".rodata") const char container_event_number_format[] ATTRIBUTE_ALIGN(4) = "EVT NO : %d";
 static __declspec(section ".rodata") const char container_random_item_message[] ATTRIBUTE_ALIGN(4) = "<- RANDOM ITEM";
 static __declspec(section ".rodata") const char container_fixed_item_message[] ATTRIBUTE_ALIGN(4) = "<- FIXED ITEM";
 static __declspec(section ".rodata") const char container_item_parameter_message[] ATTRIBUTE_ALIGN(4) = "<- ITEM PARAM";
-
 
 // Texture archive names for load_forest_box_resources. They stay outside this unit's
 // .rodata claim: the original reaches them by address while pooling .data, and a stock
@@ -151,14 +167,15 @@ extern const f32 container_item_view_range;
 extern const f32 container_item_model_radius;
 extern const f32 container_item_fade_distance;
 
+void CameraDistanceFade::set_fade_distance(f32 distance) {
+    fade_distance = distance;
+}
 
-void CameraDistanceFade::set_fade_distance(f32 distance) { fade_distance = distance; }
+void TObjContainerBase::spawn_break_effects() const {}
 
-void TObjContainerBase::spawn_break_effects() const {  }
+void TObjContainerBase::update_state() {}
 
-void TObjContainerBase::update_state() {  }
-
-void TObjContainerBase::draw_model() {  }
+void TObjContainerBase::draw_model() {}
 
 void load_forest_box_resources(void) {
     BmlResource *bundle;
@@ -182,12 +199,14 @@ void load_forest_box_resources(void) {
     default:
         bundle = new BmlResource(5, &fe_obj_hako01_hahen02_resource_descriptor, 0, 0, NULL);
         forest_box_model_archive = bundle;
-        forest_box_textures = is_ult_map() ? LoadPvmFileTls(forest_box_texture_filename_a) : LoadPvmFileTls(forest_box_texture_filename_n);
+        forest_box_textures = is_ult_map() ? LoadPvmFileTls(forest_box_texture_filename_a)
+                                           : LoadPvmFileTls(forest_box_texture_filename_n);
         forest_box_debris_primary = &forest_box_break_params[0];
         forest_box_debris_secondary = &forest_box_break_params[1];
         break;
     }
-    TObjNpcEnemy::register_ginja(1, get_forest_box_model(1), forest_box_textures, forest_box_ginja_radius, container_item_zero);
+    TObjNpcEnemy::register_ginja(1, get_forest_box_model(1), forest_box_textures, forest_box_ginja_radius,
+                                 container_item_zero);
 }
 
 void free_forest_box_resources() {
@@ -202,7 +221,9 @@ void free_forest_box_resources() {
     }
 }
 
-NJS_OBJECT *get_forest_box_model(s32 index) { return get_bml_model(forest_box_model_archive, index); }
+NJS_OBJECT *get_forest_box_model(s32 index) {
+    return get_bml_model(forest_box_model_archive, index);
+}
 
 void load_container_breakup_resources() {
     BmlResource *p;
@@ -260,7 +281,8 @@ s32 TObjContainerBase::select_melee_contact_body(TObjChara *target, f32) {
     return xyz_distance_squared(&((TObjBase *)target)->position, &position) < melee_range_sq;
 }
 
-f32 TObjContainerBase::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *, s32, s32) {
+f32 TObjContainerBase::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *, s32,
+                                             s32) {
     s32 kind;
 
     kind = payload.kind;
@@ -272,7 +294,8 @@ f32 TObjContainerBase::receive_direct_attack(TObjBase *attacker, DirectAttackPay
 
 f32 TObjContainerBase::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
-    if (((u16) this->entity_id >= 0x1000U) && (set_entry != NULL) && (this->access_object_saved_state(&saved_state, 1) != 0)) {
+    if (((u16)this->entity_id >= 0x1000U) && (set_entry != NULL) &&
+        (this->access_object_saved_state(&saved_state, 1) != 0)) {
         saved_state.flags = 1;
         this->access_object_saved_state(&saved_state, 0);
         this->send_object_state_update(&saved_state);
@@ -304,6 +327,7 @@ void TObjContainerBase::render() {
 }
 
 #pragma pool_data off
+
 void TObjContainerBase::debug_print_item_box_info() {
     ItemParamWords item;
     if (this->scale.x > container_item_zero) {
@@ -325,6 +349,7 @@ void TObjContainerBase::debug_print_item_box_info() {
     }
     set_debug_text_color(0xF0F0F0FF);
 }
+
 #pragma pool_data reset
 
 void play_container_break_sound(const TObjContainerBase *container) {
@@ -408,10 +433,9 @@ void *TObjContainerItem::create(ObjectSetData *set_data) {
 }
 
 void TObjContainerItem::update_state() {
-
     switch (this->mode) {
     case 0:
-        if ((s32) this->in_view != 0) {
+        if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -497,10 +521,9 @@ void *TObjContainerEnemy::create(ObjectSetData *set_data) {
 }
 
 void TObjContainerEnemy::update_state() {
-
     switch (this->mode) {
     case 0:
-        if ((s32) this->in_view != 0) {
+        if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -588,7 +611,8 @@ void TObjContainerEnemy::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
 }
 
-TObjContainerNoItem::TObjContainerNoItem(TObject *parent, ObjectSetData *set_data) : TObjContainerBase(parent, set_data) {
+TObjContainerNoItem::TObjContainerNoItem(TObject *parent, ObjectSetData *set_data)
+    : TObjContainerBase(parent, set_data) {
     m_name = container_no_item_name;
     model = get_forest_box_model(1);
     mode = 0;
@@ -610,10 +634,9 @@ void *TObjContainerNoItem::create(ObjectSetData *set_data) {
 }
 
 void TObjContainerNoItem::update_state() {
-
     switch (this->mode) {
     case 0:
-        if ((s32) this->in_view != 0) {
+        if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -627,13 +650,13 @@ void TObjContainerNoItem::draw_model() {
         case 1:
             break;
         case 0:
-        set_texture_list(forest_box_textures);
-        push_matrix();
-        post_translate_matrix(&this->position.x);
-        rotate_matrix_y(0, this->rotation.y);
-        scale_matrix(0, container_item_model_scale, container_item_model_scale, container_item_model_scale);
-        draw_ginja_box_tree(this->model);
-        pop_matrix();
+            set_texture_list(forest_box_textures);
+            push_matrix();
+            post_translate_matrix(&this->position.x);
+            rotate_matrix_y(0, this->rotation.y);
+            scale_matrix(0, container_item_model_scale, container_item_model_scale, container_item_model_scale);
+            draw_ginja_box_tree(this->model);
+            pop_matrix();
             break;
         }
     }
@@ -641,7 +664,8 @@ void TObjContainerNoItem::draw_model() {
 
 f32 TObjContainerNoItem::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
-    if (((u16) this->entity_id >= 0x1000U) && (set_entry != NULL) && (this->access_object_saved_state(&saved_state, 1) != 0)) {
+    if (((u16)this->entity_id >= 0x1000U) && (set_entry != NULL) &&
+        (this->access_object_saved_state(&saved_state, 1) != 0)) {
         saved_state.flags = 1;
         this->access_object_saved_state(&saved_state, 0);
         this->send_object_state_update(&saved_state);
@@ -686,7 +710,8 @@ void TObjContainerNoItem::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
 }
 
-TObjContainerAbeItem::TObjContainerAbeItem(TObject *parent, ObjectSetData *set_data) : TObjContainerBase(parent, set_data) {
+TObjContainerAbeItem::TObjContainerAbeItem(TObject *parent, ObjectSetData *set_data)
+    : TObjContainerBase(parent, set_data) {
     m_name = container_base_name;
     mode = 0;
     actorFlags |= 0x60000000;
@@ -703,10 +728,9 @@ TObjContainerAbeItem::~TObjContainerAbeItem() {
 }
 
 void TObjContainerAbeItem::update_state() {
-
     switch (this->mode) {
     case 0:
-        if ((s32) this->in_view != 0) {
+        if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -733,6 +757,7 @@ void TObjContainerAbeItem::draw_model() {
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjContainerAbeItem::spawn_break_effects() const {
     TObjChipParams a = container_break_particle_parameters;
     f32 za;
@@ -789,7 +814,8 @@ void *TObjContainerAbeItem::create(ObjectSetData *set_data) {
     return new TObjContainerAbeItem(tl_05, set_data);
 }
 
-TObjContainerAbeEnemy::TObjContainerAbeEnemy(TObject *parent, ObjectSetData *set_data) : TObjContainerBase(parent, set_data) {
+TObjContainerAbeEnemy::TObjContainerAbeEnemy(TObject *parent, ObjectSetData *set_data)
+    : TObjContainerBase(parent, set_data) {
     m_name = container_abe_enemy_name;
     mode = 0;
     actorFlags |= 0x60000000;
@@ -806,10 +832,9 @@ TObjContainerAbeEnemy::~TObjContainerAbeEnemy() {
 }
 
 void TObjContainerAbeEnemy::update_state() {
-
     switch (this->mode) {
     case 0:
-        if ((s32) this->in_view != 0) {
+        if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -860,6 +885,7 @@ f32 TObjContainerAbeEnemy::receive_physical_attack(TObjChara *, f32) {
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjContainerAbeEnemy::spawn_break_effects() const {
     if (this->mode != 1) {
         TObjChipParams a = container_break_debris_desc;
@@ -912,7 +938,6 @@ void TObjContainerAbeEnemy::apply_saved_state(QuestObjectEntry *state, s32 live)
         this->mode = 1;
     }
 }
-
 
 extern const f32 container_item_one = 1.0f;
 extern const f32 container_item_zero = 0.0f;

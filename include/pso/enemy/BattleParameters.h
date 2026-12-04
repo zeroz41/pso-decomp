@@ -10,6 +10,7 @@ union BattleMovementParams {
         f32 floats[6];
         s32 integers[6];
     } values;
+
     struct {
         u32 floats[6];
         u32 integers[6];

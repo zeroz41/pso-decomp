@@ -36,7 +36,8 @@ struct TWindowMessageYesNo : public TObject {
 };
 
 void initialize_option_dialog(TWindowMessageYesNo *dialog, const char *message, const NJS_POINT2 *position, f32 width);
-void open_yes_no_prompt(TWindowMessageYesNo *dialog, const char *title, const char *text, const NJS_POINT2 *position, f32 width);
+void open_yes_no_prompt(TWindowMessageYesNo *dialog, const char *title, const char *text, const NJS_POINT2 *position,
+                        f32 width);
 
 LAYOUT_ASSERT(TWindowMessageYesNoChoiceMenuOffset, offsetof(TWindowMessageYesNo, choice_menu) == 0x2C);
 LAYOUT_ASSERT(TWindowMessageYesNo_size, sizeof(TWindowMessageYesNo) == 0x30);

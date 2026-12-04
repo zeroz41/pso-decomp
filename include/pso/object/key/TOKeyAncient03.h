@@ -27,7 +27,7 @@ public:
     static void cleanup_refs();
     static void load_resources();
 
-    NJS_ARGB glow_color;  // the constant material while up
+    NJS_ARGB glow_color; // the constant material while up
     s32 glow_rising;
 };
 

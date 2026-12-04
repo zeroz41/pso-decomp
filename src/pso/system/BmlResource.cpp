@@ -37,9 +37,9 @@ s32 tmp_buf_free_flag;
 u8 *bml_load_buffer;
 AdxfHandle *lobby_bml_file_handle;
 BmlArchiveHeader *bml_archive_header;
-BmlArchiveEntry * bml_header_record_ptr;
+BmlArchiveEntry *bml_header_record_ptr;
 s32 bml_load_entry_index;
-u8 * lobby_bml_read_buffer;
+u8 *lobby_bml_read_buffer;
 }
 s32 LoadBinMotionSub(BmlResource *resource, s32 index, u8 *bytes);
 s32 LoadBinModelSub(BmlResource *resource, u32 size, s32 index, u8 *bytes);
@@ -70,16 +70,15 @@ static inline void request_motions(BmlResource *resource, const char **list) {
     for (i = 0; *list != 0; list++, i++) {
         req.motion = &resource->motions[i].motion;
         req.resource = resource;
-        create_named_entry(*list, lobby_download_buffer,
-                reinterpret_cast<BmlLoadCallback>(LoadBinMotionCallBack), &req, &handle);
+        create_named_entry(*list, lobby_download_buffer, reinterpret_cast<BmlLoadCallback>(LoadBinMotionCallBack), &req,
+                           &handle);
         resource->add_resource_handle(handle);
     }
 }
 
 // TBinModel constructor (inferred: strings "TBinModel_NORMAL" / "TBinModel_REQ", operator new(1088) at each caller).
-BmlResource *init_bin_model_request(BmlResource *resource, s32 kind,
-    const char **models, const char **motions,
-    BmlLoadCallback on_loaded, void *context, void *arena) {
+BmlResource *init_bin_model_request(BmlResource *resource, s32 kind, const char **models, const char **motions,
+                                    BmlLoadCallback on_loaded, void *context, void *arena) {
     BmlModelLoadRequest req;
     void *handle;
     const char **p;
@@ -107,7 +106,8 @@ BmlResource *init_bin_model_request(BmlResource *resource, s32 kind,
         resource->motion_count++;
     }
     if (resource->motion_count > 0) {
-        resource->motions = static_cast<BmlMotionEntry *>(::operator new[](resource->motion_count * sizeof(BmlMotionEntry)));
+        resource->motions =
+            static_cast<BmlMotionEntry *>(::operator new[](resource->motion_count * sizeof(BmlMotionEntry)));
         for (s32 i = 0; i < resource->motion_count; i++) {
             resource->motions[i].motion = NULL;
         }
@@ -130,8 +130,8 @@ BmlResource *init_bin_model_request(BmlResource *resource, s32 kind,
             req.resource = resource;
             req.entry = &resource->models[i];
             req.size = TGStream::get_resource_file_size(*p);
-            create_named_entry(*p, lobby_download_buffer,
-                reinterpret_cast<BmlLoadCallback>(LoadBinModelCallBack), &req, &handle);
+            create_named_entry(*p, lobby_download_buffer, reinterpret_cast<BmlLoadCallback>(LoadBinModelCallBack), &req,
+                               &handle);
             resource->add_resource_handle(handle);
         }
         request_motions(resource, motions);
@@ -139,7 +139,8 @@ BmlResource *init_bin_model_request(BmlResource *resource, s32 kind,
     return resource;
 }
 
-BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCallback on_loaded, void *on_loaded_arg, void *load_buffer) {
+BmlResource::BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCallback on_loaded, void *on_loaded_arg,
+                         void *load_buffer) {
     char name[32];
     BmlArchiveHeader *hdr;
     s32 blk;
@@ -469,7 +470,8 @@ void LoadBinMotionCallBack(BmlMotionLoadRequest *request) {
     u32 kind;
     *request->motion = NULL;
     position = 0;
-    NJS_MOTION *data = (NJS_MOTION *)request->resource->allocate_bml_chunk((u8 *)lobby_download_buffer, &position, &kind);
+    NJS_MOTION *data =
+        (NJS_MOTION *)request->resource->allocate_bml_chunk((u8 *)lobby_download_buffer, &position, &kind);
     if (data == 0) {
         file_debug_printf("LoadBinMotionCallBack: Illegal format.");
     }
@@ -490,8 +492,7 @@ void increment_ref_and_set_flag(void *context) {
 
 // Marks the archive loaded once every model, motion and texture has arrived.
 void check_bin_model_loaded(BmlResource *resource) {
-    if (resource->model_count <= resource->loaded_models &&
-        resource->motion_count <= resource->loaded_motions &&
+    if (resource->model_count <= resource->loaded_models && resource->motion_count <= resource->loaded_motions &&
         resource->expected_textures <= resource->loaded_textures) {
         resource->set_flag_and_notify();
         resource->handle_count = 0;
@@ -568,7 +569,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             bml->load_state = 9;
         } else if (bml->loaded_models < bml->model_count) {
             n = (bml_header_record_ptr->size + 0x7FF) / 0x800;
-            switch ((s8) bml_load_state) {
+            switch ((s8)bml_load_state) {
             case 0:
             case 1:
                 ADXF_ReadNw(lobby_bml_file_handle, n, lobby_bml_read_buffer);
@@ -590,7 +591,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             bml->load_state = 9;
         } else if (ADXF_GetStat(lobby_bml_file_handle) == 3) {
             reset_read_state();
-            switch ((s8) bml_load_state) {
+            switch ((s8)bml_load_state) {
             case 1: {
                 u8 *p = static_cast<u8 *>(alloc(bml_header_record_ptr->rawSize));
                 if (p != NULL) {
@@ -617,7 +618,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             bml->load_state = 9;
         } else if (bml->loaded_motions < bml->motion_count) {
             n = (bml_header_record_ptr->size + 0x7FF) / 0x800;
-            switch ((s8) bml_load_state) {
+            switch ((s8)bml_load_state) {
             case 0:
             case 1:
                 ADXF_ReadNw(lobby_bml_file_handle, n, lobby_bml_read_buffer);
@@ -642,7 +643,7 @@ s32 LoadBmlExec(BmlResource *bml, const char *name) {
             bml->load_state = 9;
         } else if (ADXF_GetStat(lobby_bml_file_handle) == 3) {
             reset_read_state();
-            switch ((s8) bml_load_state) {
+            switch ((s8)bml_load_state) {
             case 1: {
                 u8 *p = static_cast<u8 *>(alloc(bml_header_record_ptr->rawSize));
                 if (p != NULL) {
@@ -803,7 +804,7 @@ s32 tmp_buf_release(const char *name) {
 }
 
 void tmp_buf_release_if_owner(const char *name) {
-    if (((s32) tmp_buf_free_flag == 0) && (strcmp(tmp_buf_name, name) == 0)) {
+    if (((s32)tmp_buf_free_flag == 0) && (strcmp(tmp_buf_name, name) == 0)) {
         tmp_buf_free_flag = 1;
         tmp_buf_name[0] = 0;
     }

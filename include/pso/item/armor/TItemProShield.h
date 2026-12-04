@@ -11,9 +11,9 @@ struct TechniqueBoostParam;
 
 // One entry of ItemShieldEntry.dat (byte-swapped by load_data).
 struct ShieldEffectEntry {
-    s32 particle_ids[8];  // played together at each burst, -1 for none
-    s32 first_delay;      // frames before the first burst
-    s32 interval;         // frames between the later bursts
+    s32 particle_ids[8]; // played together at each burst, -1 for none
+    s32 first_delay;     // frames before the first burst
+    s32 interval;        // frames between the later bursts
     s32 burst_count;
 };
 

@@ -24,12 +24,12 @@
 
 __declspec(section ".data") const char *fs_obj_tank_model_names[2] = { "fs_obj_tank.gj", NULL };
 const char *fs_obj_tank_motion_names[1] = { NULL };
-BmlResourceDescriptor fs_obj_tank_resource_descriptor = {
-    "fs_obj_tank.bml", fs_obj_tank_model_names, fs_obj_tank_motion_names, 1, 0
-};
+BmlResourceDescriptor fs_obj_tank_resource_descriptor = { "fs_obj_tank.bml", fs_obj_tank_model_names,
+                                                          fs_obj_tank_motion_names, 1, 0 };
 const char *tank_class_name = "TObjTank";
 
-CollisionBody tobjtank_collision_body_parts = {{0.0f, 0.0f, 0.0f}, 20.0f, 10.0f, 0, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody tobjtank_collision_body_parts = { { 0.0f, 0.0f, 0.0f }, 20.0f, 10.0f, 0, 0x10003,
+                                                { 0.0f, 0.0f, 0.0f }, 0.0f };
 
 BmlResource *tank_bml_resource;
 NJS_TEXLIST *tank_texture_list;
@@ -71,7 +71,7 @@ TObjTank::~TObjTank() {
     free_collision_body_parts(this);
 }
 
-void TObjTank::run_task() {  }
+void TObjTank::run_task() {}
 
 void TObjTank::render() {
     NJS_TEXLIST *textures;

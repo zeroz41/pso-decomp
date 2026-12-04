@@ -22,8 +22,17 @@ TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, u8 *item) : TIte
 TItemWeaponDragonsClaw::~TItemWeaponDragonsClaw() {}
 
 extern "C" {
-void TItemWeaponDragonsClaw::on_equipped() { this->roll_technique(); this->roll_technique(); }
-void TItemWeaponDragonsClaw::draw_held_model() { draw_weapon_at_joint(49); update_trail_slot(0); update_trail_slot(1); update_trail_slot(2); }
+void TItemWeaponDragonsClaw::on_equipped() {
+    this->roll_technique();
+    this->roll_technique();
+}
+
+void TItemWeaponDragonsClaw::draw_held_model() {
+    draw_weapon_at_joint(49);
+    update_trail_slot(0);
+    update_trail_slot(1);
+    update_trail_slot(2);
+}
 
 void TItemWeaponDragonsClaw::emit_marker_effects() {
     Vec origin;
@@ -39,5 +48,4 @@ void TItemWeaponDragonsClaw::emit_marker_effects() {
         ((TItemWeapon *)this)->update_active_game_effect();
     }
 }
-
 }

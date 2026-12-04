@@ -36,19 +36,16 @@ extern const f32 hashi_start_drop; // how far below its raised height it starts
 
 __declspec(section ".data") const char *fe_obj_hashi_model_names[2] = { "fe_obj_hashi.gj", NULL };
 __declspec(section ".sdata") const char *fe_obj_hashi_motion_names[1] = { NULL };
-BmlResourceDescriptor fe_obj_hashi_resource_descriptor = {
-    "fe_obj_hashi.bml", fe_obj_hashi_model_names, fe_obj_hashi_motion_names, 1, 0
-};
+BmlResourceDescriptor fe_obj_hashi_resource_descriptor = { "fe_obj_hashi.bml", fe_obj_hashi_model_names,
+                                                           fe_obj_hashi_motion_names, 1, 0 };
 __declspec(section ".data") const char *fe_obj306_hashi_model_names[2] = { "fe_obj306_hashi.gj", NULL };
 __declspec(section ".sdata") const char *fe_obj306_hashi_motion_names[1] = { NULL };
-BmlResourceDescriptor fe_obj306_hashi_resource_descriptor = {
-    "fe_obj306_hashi.bml", fe_obj306_hashi_model_names, fe_obj306_hashi_motion_names, 1, 0
-};
+BmlResourceDescriptor fe_obj306_hashi_resource_descriptor = { "fe_obj306_hashi.bml", fe_obj306_hashi_model_names,
+                                                              fe_obj306_hashi_motion_names, 1, 0 };
 __declspec(section ".data") const char *fe_obj321_hashi_model_names[2] = { "fe_obj321_hashi.gj", NULL };
 __declspec(section ".sdata") const char *fe_obj321_hashi_motion_names[1] = { NULL };
-BmlResourceDescriptor fe_obj321_hashi_resource_descriptor = {
-    "fe_obj321_hashi.bml", fe_obj321_hashi_model_names, fe_obj321_hashi_motion_names, 1, 0
-};
+BmlResourceDescriptor fe_obj321_hashi_resource_descriptor = { "fe_obj321_hashi.bml", fe_obj321_hashi_model_names,
+                                                              fe_obj321_hashi_motion_names, 1, 0 };
 
 const char *TObjHashiBase::class_name = "TObjHashiBase";
 const char *TObjHashi::class_name = "TObjHashi";
@@ -120,7 +117,6 @@ TObjHashiBase::TObjHashiBase(TObject *parent, ObjectSetData *set_data) : TObjMap
     }
 }
 
-
 TObjHashiBase::~TObjHashiBase() {}
 
 void TObjHashiBase::run_task() {
@@ -169,12 +165,12 @@ void TObjHashiBase::render() {
     }
 }
 
-
 // Kept from the old unit: with the pool constants read through their DOL
 // symbols (above), common-subexpression elimination keeps 0.0f in a different
 // register; with literals the function matches without it.
 #pragma push
 #pragma opt_common_subs off
+
 s32 TObjHashiBase::update_object_view_visibility(f32 depth, f32 radius) {
     f32 screen[2];
     Vec view;
@@ -216,6 +212,7 @@ s32 TObjHashiBase::update_object_view_visibility(f32 depth, f32 radius) {
     visibility = 1;
     return 1;
 }
+
 #pragma pop
 
 TObjHashi::TObjHashi(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(parent, set_data) {

@@ -11,7 +11,7 @@ struct TOJungleDesign : public TObjCollidable {
     TOJungleDesign(TObject *parent, ObjectSetData *set_data);
     virtual ~TOJungleDesign();
     NJS_OBJECT *design_model;
-    s32 variant;  // set_params[0], clamped to 0..2
+    s32 variant; // set_params[0], clamped to 0..2
     void init_design_variant();
     // The floor table's resource pair (free_shared_resource: name inferred).
     static void free_shared_resource();

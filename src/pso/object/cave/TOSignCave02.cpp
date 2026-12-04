@@ -15,8 +15,8 @@
 #pragma dont_inline off
 #pragma inline_depth(1)
 
-const char *bm_fs_obj_dokanban02_model_names[] = {"fs_obj_dokanban02.gj", NULL};
-const char *bm_fs_obj_dokanban02_motion_names[] = {NULL};
+const char *bm_fs_obj_dokanban02_model_names[] = { "fs_obj_dokanban02.gj", NULL };
+const char *bm_fs_obj_dokanban02_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_dokanban02_resource_descriptor = {
     "bm_fs_obj_dokanban02.bml", bm_fs_obj_dokanban02_model_names, bm_fs_obj_dokanban02_motion_names, 1, 0,
 };
@@ -49,7 +49,6 @@ void TOSignCave02::release_static_resource() {
 void *TOSignCave02::create(ObjectSetData *set_data) {
     return new TOSignCave02(tl_05, set_data);
 }
-
 
 void TOSignCave02::render() {
     render_cave_sign(this);

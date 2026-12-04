@@ -12,7 +12,7 @@ struct NJS_TEXLIST;
 // One node record of a breakup model: where its piece starts and how it flies off (the De Rol Le breakup
 // effects copy pos into each piece's position and rotate vel into its velocity).
 struct BreakupNodeRecord {
-    void *model;    // the node's model
+    void *model; // the node's model
     Vec pos;
     Vec vel;
 };
@@ -22,7 +22,7 @@ class TBreakUpMdlData {
 public:
     s32 m_count;
     BreakupNodeRecord *m_records;
-    s32 is_ginja;   // the node models are Ginja models (else chunk models)
+    s32 is_ginja; // the node models are Ginja models (else chunk models)
     TBreakUpMdlData(long model, long motion, f32 frame);
     TBreakUpMdlData(NJS_OBJECT *model, NJS_MOTION *motion, f32 frame);
     TBreakUpMdlData(NJS_OBJECT *model);
@@ -50,14 +50,14 @@ struct BreakUpPiece {
     Vec pos;
     Vec velocity;
     s32 angle[3];
-    s32 spin;       // added to angle[0] each frame, half of it to angle[1]
+    s32 spin; // added to angle[0] each frame, half of it to angle[1]
 };
 
 // A model that falls apart: each node of a breakup model flies off from where it sits and the whole
 // thing fades out.
 struct TBreakUpMdl : public TObject {
-    TBreakUpMdl(TObject *parent, TBreakUpMdlData *model, BreakUpParamRow *params, NJS_TEXLIST *texlist,
-                Vec *position, s32 rotation_y);
+    TBreakUpMdl(TObject *parent, TBreakUpMdlData *model, BreakUpParamRow *params, NJS_TEXLIST *texlist, Vec *position,
+                s32 rotation_y);
     virtual ~TBreakUpMdl();
     s32 piece_count;
     TBreakUpMdlData *model;

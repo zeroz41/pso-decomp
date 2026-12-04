@@ -10,7 +10,7 @@ class TOSwitchAttackSub : public TObject {
 public:
     u16 stopSwitchId;
     u16 requiredSwitchId;
-    TParticleCtrl *particle;  // the effect it keeps alive
+    TParticleCtrl *particle; // the effect it keeps alive
     Vec position;
 
     TOSwitchAttackSub(TObject *parent, s32 stop_switch, s32 required_switch, u32 type, f32 scale);

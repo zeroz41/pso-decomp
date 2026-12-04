@@ -24,11 +24,19 @@
 #include "pso/ui/frontend/TAdVIConfigGC.h"
 
 const char *bm_o_warp_ancient_model_names[7] = {
-    "dd_obj3_swarp_ksita.gj", "de_obj2_swarp_beam.gj", "de_obj1_swarp_beam_n.gj", "fd_obj1_swarp_gawa.gj",
-    "fd_obj2_swarp_nsita_1.gj", "fe_obj3_swarp_naka.gj", NULL,
+    "dd_obj3_swarp_ksita.gj",
+    "de_obj2_swarp_beam.gj",
+    "de_obj1_swarp_beam_n.gj",
+    "fd_obj1_swarp_gawa.gj",
+    "fd_obj2_swarp_nsita_1.gj",
+    "fe_obj3_swarp_naka.gj",
+    NULL,
 };
 const char *bm_o_warp_ancient_motion_names[4] = {
-    "de_obj2_swarp_beam.njm", "de_obj1_swarp_beam_n.njm", "fe_obj3_swarp_naka.njm", NULL,
+    "de_obj2_swarp_beam.njm",
+    "de_obj1_swarp_beam_n.njm",
+    "fe_obj3_swarp_naka.njm",
+    NULL,
 };
 BmlResourceDescriptor bm_o_warp_ancient_resource_descriptor = {
     "bm_o_warp_ancient.bml", bm_o_warp_ancient_model_names, bm_o_warp_ancient_motion_names, 6, 3,
@@ -37,7 +45,6 @@ const char *map_warp_ancient_class_name = "TObjMapWarpAncient";
 const char *goal_warp_ancient_class_name = "TObjGoalWarpAncient";
 BmlResource *ancient_warp_shared_resource;
 NJS_TEXLIST *goal_warp_ancient_gvm_texture;
-
 
 extern "C" NJS_OBJECT *get_ancient_warp_model(s32 index) {
     return get_bml_model(ancient_warp_shared_resource, index);

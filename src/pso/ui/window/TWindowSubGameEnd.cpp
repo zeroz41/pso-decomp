@@ -23,9 +23,13 @@
 const char *TWindowSubGameEnd::class_name = "TWindowSubGameEnd";
 int window_sub_game_end_active_flag;
 
-void clear_game_end_window_on_floor_load(void) { window_sub_game_end_active_flag = 0; }
+void clear_game_end_window_on_floor_load(void) {
+    window_sub_game_end_active_flag = 0;
+}
 
-void clear_game_end_window_on_floor_free(void) { window_sub_game_end_active_flag = 0; }
+void clear_game_end_window_on_floor_free(void) {
+    window_sub_game_end_active_flag = 0;
+}
 
 TWindowSubGameEnd::TWindowSubGameEnd(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     f32 width;
@@ -86,7 +90,8 @@ void TWindowSubGameEnd::run_task() {
         break;
     }
 }
-void TWindowSubGameEnd::render() {  }
+
+void TWindowSubGameEnd::render() {}
 
 void init_char_select(TObject *) {
     if (is_split_screen()) {

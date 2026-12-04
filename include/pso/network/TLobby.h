@@ -122,7 +122,7 @@ struct TLobby : public TObject {
     void enter_game_mode_change();
     void enter_chg_game_mode();
     static void init_once(TRecvInfoBoard *info_board);
-    static char *get_info_board_text();  // the player's own info board text (CharacterSaveRecord)
+    static char *get_info_board_text(); // the player's own info board text (CharacterSaveRecord)
     static TAdDialingMessageWindow *create_dialing_message_window(const char *message, u32 delay);
     static void send_game_character();
     static void open_udp_socket_for_player(s32 client);
@@ -151,7 +151,7 @@ struct TLobby : public TObject {
     static void handle_info_board(TRecvInfoBoard *info_board);
     static void handle_choice_search_results(ChoiceSearchResultList *results);
     static void handle_choice_search_options(TRecvChoiceSearchOptions *options);
-    static void send_battle_mode_data(void * _w0);
+    static void send_battle_mode_data(void *_w0);
     static void clear_quest_vm_flag();
     static void free_luker_object();
     static int is_warning_aram_load_done();
@@ -183,7 +183,7 @@ struct TLobby : public TObject {
     static void append_float_value(s32 reg);
     static void append_int_param(s32 reg);
     static void send_simple_mail(s32 target_card_id, void *message);
-    void*get_com_card_list();
+    void *get_com_card_list();
     s32 get_lobby_id();
     static int get_short_mail_ctrl();
     static void clear_lobby_flag();
@@ -285,7 +285,7 @@ struct TLobby : public TObject {
     static void update_ship_select_window();
     static void update_short_list();
     static void update_state();
-    static saddr get_object_count(void*);
+    static saddr get_object_count(void *);
     static u8 is_ready(void *);
     static void send_modify_trade_proposal(int);
     static void set_mode(void *, int);
@@ -295,7 +295,7 @@ struct TLobby : public TObject {
     // Lobby state shared by the lobby screens.
     static TProtocol *protocol_instance;
     static TWindowMenuIconLine *list_window;
-    static s32 lobby_state;  // the run_task state
+    static s32 lobby_state; // the run_task state
     static TWindowMessage *current_dialog_window;
     static TWindowMessage *download_list_window;
     static TWindowMessage *join_entry_window_obj;
@@ -307,17 +307,17 @@ struct TLobby : public TObject {
     static TLobby *join_lobby_controller;
     static s16 pending_member_count;
     static s32 idle_timeout_active;
-    static s32 block_number;  // from the 0x67 lobby join packet
+    static s32 block_number; // from the 0x67 lobby join packet
     static s32 join_lobby_idle_timer;
     static s32 player_setup_pending;
-    static s16 pending_local_client_id;  // add_lobby_members' client id, for construct_lobby_players
+    static s16 pending_local_client_id; // add_lobby_members' client id, for construct_lobby_players
     static s32 date_seconds;
     static s32 card_list_selected_index;
-    static s32 room_change_pending;  // set by send_room_change, cleared when the lobby is entered
+    static s32 room_change_pending; // set by send_room_change, cleared when the lobby is entered
     static s32 login_pending_flag;
     static s32 connection_lost;
     static s32 lobby_entered_flag;
-    static s32 lobby_block_high;  // high byte of the 0x67 lobby join packet's block number; never read
+    static s32 lobby_block_high; // high byte of the 0x67 lobby join packet's block number; never read
 };
 
 void call_funcs_reverse(void *table, unsigned int size);
@@ -384,6 +384,7 @@ struct LobbyPlayerEntry {
     char name[16];
     u8 char_data[1052];
 };
+
 void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id, s32 unused);
 
 u8 *get_password_input_buffer(void);

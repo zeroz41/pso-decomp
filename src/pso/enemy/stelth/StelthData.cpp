@@ -10,8 +10,7 @@
 
 // The Stelth code's constant objects; string objects are named after their contents.
 
-
-extern const NJS_ARGB me3_stelth_offset_vec = {-0.8f, 0.0f, 0.0f, 0.0f};
+extern const NJS_ARGB me3_stelth_offset_vec = { -0.8f, 0.0f, 0.0f, 0.0f };
 extern const BreakUpParamRow me3_stelth_breakup_params = { 20, 0.07f, 2.0f, 0.97f, 0.2f, 2.0f, 1.5f };
 // TLobby kind ids, one list per TLobby table
 // TObjEneMe3Stelth::load_shared_resources registers them with.
@@ -36,13 +35,13 @@ extern const char stelth_low_model[] = "lo_me3_y_me3.gj";
 extern const char stelth_low_bml[] = "bm_ene_me3_beril_low.bml";
 extern const char stelth_class_name[] = "TObjEneMe3Stelth";
 extern const char stelth_real_class_name[] = "TObjEneMe3StelthReal";
-extern const NpcAnimationBinding stelth_attack_binding_desc_a = {NULL, me3_stelth_animation_descriptors, 9, 10, 13};
-extern const NpcAnimationBinding stelth_attack_binding_desc_b = {NULL, me3_stelth_animation_descriptors, 0, 0, 13};
-extern const NJS_ARGB stelth_render_color_a = {-0.8f, 0.0f, 0.0f, 0.0f};
-extern const NJS_ARGB stelth_render_color_b = {0.5f, 0.0f, 0.0f, 0.0f};
-extern const NJS_ARGB me3_stelth_render_color = {0.5f, 0.0f, 0.0f, 0.0f};
-extern const NJS_ARGB me3_stelth_secondary_render_color = {0.5f, 0.0f, 0.0f, 0.0f};
-extern const Vec stelth_foie_origin_offset = {0.0f, 0.0f, 0.0f};
+extern const NpcAnimationBinding stelth_attack_binding_desc_a = { NULL, me3_stelth_animation_descriptors, 9, 10, 13 };
+extern const NpcAnimationBinding stelth_attack_binding_desc_b = { NULL, me3_stelth_animation_descriptors, 0, 0, 13 };
+extern const NJS_ARGB stelth_render_color_a = { -0.8f, 0.0f, 0.0f, 0.0f };
+extern const NJS_ARGB stelth_render_color_b = { 0.5f, 0.0f, 0.0f, 0.0f };
+extern const NJS_ARGB me3_stelth_render_color = { 0.5f, 0.0f, 0.0f, 0.0f };
+extern const NJS_ARGB me3_stelth_secondary_render_color = { 0.5f, 0.0f, 0.0f, 0.0f };
+extern const Vec stelth_foie_origin_offset = { 0.0f, 0.0f, 0.0f };
 extern const char stelth_debug_stelth_enable[] = "STELTH:ENABLE";
 extern const char stelth_debug_stelth_disable[] = "STELTH:DISABLE";
 extern const char stelth_debug_appear_ground[] = "APPEAR:GROUND";

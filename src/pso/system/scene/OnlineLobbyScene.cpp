@@ -117,49 +117,49 @@ void online_lobby_frame_stub(void);
 // each load front to back (run_load_callback_table), cleanup_online_lobby_scene each release
 // back to front (call_funcs_reverse).
 FloorResourceCallbacks online_lobby_scene_callback_table[43] = {
-    {TAdSelectGameModeGC::setup_views, (FloorResourceCallback)TAdSelectGameModeGC::call_enable_camera},
-    {init_game_player_actions, release_game_player_actions},
-    {init_player_shared, finalize_player_shared},
-    {clear_story_flag_list_and_reload, clear_story_flag_list},
-    {update_keyboard_menu, free_keyboard_soft_resources},
-    {set_ending_callback, free_ending_callback},
-    {load_keyboard_resources, free_keyboard_resources},
-    {TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows},
-    {TWindowCtrl::close, TWindowCtrl::shutdown},
-    {reset_clock_bar_pulse, clock_bar_on_floor_free_stub},
-    {alloc_battle_param_tables, free_battle_param_tables},
-    {reset_id_counters, free_id_counters},
-    {init_entity_tables, clear_entity_tables},
-    {init_scene_fog_system, TFogCtrl::reset},
-    {load_light_entry_file, TObjLight::free_shared_data},
-    {alloc_quest_download_buffer, free_chr_select_singleton},
-    {init_item_system, free_item_system},
-    {load_item_data, free_forest_rel_work_buffer},
-    {init_item_drop_tables, free_item_drop_tables},
-    {create_area_event_set_heap, free_area_event_set_heap},
-    {TRaderMapCore::create_heap, TRaderMapCore::free_heap},
-    {alloc_work_buffer, free_deferred_packet_buffer},
-    {init_switch_table, clear_switch_table},
-    {TObjFreezeShell::load_freeze_ice_resource, TObjFreezeShell::free_freeze_ice_resource},
-    {reset_shop_stock_and_params, clear_all_shop_stock},
-    {THunterGuildSeqOffline::reset_quest_result_callbacks, THunterGuildSeqOffline::unload_quest_result_callbacks},
-    {TQuestThread::clear_all_floor_handlers, clear_quest_floor_handlers},
-    {TObjCityMainWarp::reset, TObjCityMainWarp::free_resources},
-    {clear_short_mail_on_load, clear_short_mail_on_unload},
-    {(FloorResourceCallback)reset_auto_reply_flags_callback, (FloorResourceCallback)clear_auto_reply_flags},
-    {reset_info_board_on_load, reset_info_board_on_unload},
-    {init_received_guild_cards, free_received_guild_cards},
-    {reset_com_card_list_callback, TLobby::reset_state},
-    {clear_received_symbol_chat, symbol_chat_on_floor_free_stub},
-    {reset_choice_search_data, free_choice_search_data},
-    {load_word_select_data, TWindowDD::free_buffers},
-    {reset_globals, NULL},
-    {init_char_slots, free_char_slots},
-    {init_jungle_key_slots, unload_jungle_key_slots},
-    {reset_trade_state_on_scene_load, reset_trade_state_on_scene_unload},
-    {load_draw_line_task_resource, free_draw_line_task_resource},
-    {TObjBoss2Tunnel::reset_state, TObjBoss2Tunnel::free_resources},
-    {clear_boss6_player_snapshots, NULL},
+    { TAdSelectGameModeGC::setup_views, (FloorResourceCallback)TAdSelectGameModeGC::call_enable_camera },
+    { init_game_player_actions, release_game_player_actions },
+    { init_player_shared, finalize_player_shared },
+    { clear_story_flag_list_and_reload, clear_story_flag_list },
+    { update_keyboard_menu, free_keyboard_soft_resources },
+    { set_ending_callback, free_ending_callback },
+    { load_keyboard_resources, free_keyboard_resources },
+    { TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows },
+    { TWindowCtrl::close, TWindowCtrl::shutdown },
+    { reset_clock_bar_pulse, clock_bar_on_floor_free_stub },
+    { alloc_battle_param_tables, free_battle_param_tables },
+    { reset_id_counters, free_id_counters },
+    { init_entity_tables, clear_entity_tables },
+    { init_scene_fog_system, TFogCtrl::reset },
+    { load_light_entry_file, TObjLight::free_shared_data },
+    { alloc_quest_download_buffer, free_chr_select_singleton },
+    { init_item_system, free_item_system },
+    { load_item_data, free_forest_rel_work_buffer },
+    { init_item_drop_tables, free_item_drop_tables },
+    { create_area_event_set_heap, free_area_event_set_heap },
+    { TRaderMapCore::create_heap, TRaderMapCore::free_heap },
+    { alloc_work_buffer, free_deferred_packet_buffer },
+    { init_switch_table, clear_switch_table },
+    { TObjFreezeShell::load_freeze_ice_resource, TObjFreezeShell::free_freeze_ice_resource },
+    { reset_shop_stock_and_params, clear_all_shop_stock },
+    { THunterGuildSeqOffline::reset_quest_result_callbacks, THunterGuildSeqOffline::unload_quest_result_callbacks },
+    { TQuestThread::clear_all_floor_handlers, clear_quest_floor_handlers },
+    { TObjCityMainWarp::reset, TObjCityMainWarp::free_resources },
+    { clear_short_mail_on_load, clear_short_mail_on_unload },
+    { (FloorResourceCallback)reset_auto_reply_flags_callback, (FloorResourceCallback)clear_auto_reply_flags },
+    { reset_info_board_on_load, reset_info_board_on_unload },
+    { init_received_guild_cards, free_received_guild_cards },
+    { reset_com_card_list_callback, TLobby::reset_state },
+    { clear_received_symbol_chat, symbol_chat_on_floor_free_stub },
+    { reset_choice_search_data, free_choice_search_data },
+    { load_word_select_data, TWindowDD::free_buffers },
+    { reset_globals, NULL },
+    { init_char_slots, free_char_slots },
+    { init_jungle_key_slots, unload_jungle_key_slots },
+    { reset_trade_state_on_scene_load, reset_trade_state_on_scene_unload },
+    { load_draw_line_task_resource, free_draw_line_task_resource },
+    { TObjBoss2Tunnel::reset_state, TObjBoss2Tunnel::free_resources },
+    { clear_boss6_player_snapshots, NULL },
 };
 
 // Area resources reloaded on a floor change and released with the lobby scene.
@@ -175,8 +175,8 @@ FloorResourceCallbacks lobby_area_reload_callbacks[9] = {
     { clear_boss6_player_snapshots, NULL },
 };
 UdpTestGameEntry lobby_udp_test_game_entries[2] = {
-    {0x9D6D3202, 0},
-    {0x9D6D3201, 0},
+    { 0x9D6D3202, 0 },
+    { 0x9D6D3201, 0 },
 };
 
 s16 lobby_floor_reload_pending;
@@ -208,10 +208,21 @@ TAdDialingGC *TAdDialingGC::get_instance(void) {
     return TAdDialingGC::instance;
 }
 
-void select_game_player_actions(void) { player_action_provider_selector = 1; }
-void TLobby::reset_counter() { challenge_task_created = 0; }
-void FloorTransition::set_next_floor_index(s32 floor) { next_floor = floor; }
-void set_floor_transition_ready(FloorTransition *transition) { transition->state_flags |= 1; }
+void select_game_player_actions(void) {
+    player_action_provider_selector = 1;
+}
+
+void TLobby::reset_counter() {
+    challenge_task_created = 0;
+}
+
+void FloorTransition::set_next_floor_index(s32 floor) {
+    next_floor = floor;
+}
+
+void set_floor_transition_ready(FloorTransition *transition) {
+    transition->state_flags |= 1;
+}
 
 void update_periodic_tick() {
     if ((lobby_state_flags & 1) && ((actor_frame_tick % 900) == 0) && (TLobby::protocol_instance != NULL)) {
@@ -335,7 +346,8 @@ void run_main_frame() {
     noop();
     take_snapshot();
     run_challenge_frame();
-    if ((TLobby::connection_lost == 0) && (poll_memcard_result((int) ((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
+    if ((TLobby::connection_lost == 0) &&
+        (poll_memcard_result((int)((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
         if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
             online_lobby_frame_counter = 0;
         } else {
@@ -362,7 +374,7 @@ void run_main_frame() {
     if (lobby_floor_reload_pending == 1) {
         reload_lobby_floor_scene();
     }
-    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32) TLobby::idle_timeout_active == 1)) {
+    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32)TLobby::idle_timeout_active == 1)) {
         init_chr_select();
     }
     if (is_ready() != 0) {
@@ -387,7 +399,8 @@ void run_lobby_frame() {
     TAdSinglePlyChrSelectGC::run_save_load_sequence();
     noop();
     take_snapshot();
-    if ((TLobby::connection_lost == 0) && (poll_memcard_result((int) ((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
+    if ((TLobby::connection_lost == 0) &&
+        (poll_memcard_result((int)((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
         if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
             online_lobby_frame_counter = 0;
         } else {
@@ -399,7 +412,7 @@ void run_lobby_frame() {
         }
     }
     update_periodic_tick();
-    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32) TLobby::idle_timeout_active == 1)) {
+    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32)TLobby::idle_timeout_active == 1)) {
         reset_to_chr_select();
     }
     if (is_ready() != 0) {
@@ -650,7 +663,7 @@ void reload_floor_scene() {
 void blocking_vsync() {
     TLoadCtrl::set_poll_input(0);
     begin_gx_frame();
-    if ((s32) blocking_vsync_render_only != 0) {
+    if ((s32)blocking_vsync_render_only != 0) {
         main_task.begin_frame();
         main_task.run_tl_camera_tasks();
         main_task.render();
@@ -673,7 +686,9 @@ void blocking_vsync() {
     render_tick();
 }
 
-void send_and_handle() { blocking_vsync(); }
+void send_and_handle() {
+    blocking_vsync();
+}
 
 void reload_lobby_floor_scene(void) {
     TObject holder(NULL);
@@ -719,9 +734,12 @@ void reload_lobby_floor_scene(void) {
     init_jungle_key_slots();
     lobby_floor_reload_pending = 0;
 }
-void reload_lobby_floor_stub(void) {  }
 
-int online_lobby_check_stub(void) { return 0; }
+void reload_lobby_floor_stub(void) {}
+
+int online_lobby_check_stub(void) {
+    return 0;
+}
 
 void UdpTestGameEntry::bswap_udp_test_header() {
     u8 *bytes = (u8 *)&address;
@@ -753,8 +771,29 @@ void start_udp_test_game() {
     game_protocol_instance->delete_children();
     TLobby::open_udp_socket_for_player(1 - local_client_id);
 }
-void online_lobby_frame_stub(void) {  }
-void reset_to_chr_select() { reset_controller_input_state(); TLobby::send_logout(); TLobby::free_objects(); clear_keyboard_input_flag(); TLobby::clear_counter(); TAdSinglePlyChrSelectGC::init(); set_queued_main_phase(MAIN_PHASE_TIME_SET); request_main_phase(MAIN_PHASE_CHAR_SELECT); }
 
-void init_chr_select() { clear_controller_reset_request(); TLobby::send_logout(); TAdSinglePlyChrSelectGC::init(); set_queued_main_phase(MAIN_PHASE_TIME_SET); request_main_phase(MAIN_PHASE_CHAR_SELECT); }
-void TLobby::set_flag_and_update() { new_game_setup_flags = (new_game_setup_flags | 0x1); set_floor_transition_ready(&floor_transition_state); }
+void online_lobby_frame_stub(void) {}
+
+void reset_to_chr_select() {
+    reset_controller_input_state();
+    TLobby::send_logout();
+    TLobby::free_objects();
+    clear_keyboard_input_flag();
+    TLobby::clear_counter();
+    TAdSinglePlyChrSelectGC::init();
+    set_queued_main_phase(MAIN_PHASE_TIME_SET);
+    request_main_phase(MAIN_PHASE_CHAR_SELECT);
+}
+
+void init_chr_select() {
+    clear_controller_reset_request();
+    TLobby::send_logout();
+    TAdSinglePlyChrSelectGC::init();
+    set_queued_main_phase(MAIN_PHASE_TIME_SET);
+    request_main_phase(MAIN_PHASE_CHAR_SELECT);
+}
+
+void TLobby::set_flag_and_update() {
+    new_game_setup_flags = (new_game_setup_flags | 0x1);
+    set_floor_transition_ready(&floor_transition_state);
+}

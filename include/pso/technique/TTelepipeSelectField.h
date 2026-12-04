@@ -18,6 +18,7 @@ public:
     s32 always_selectable;
     s32 interacted;
 };
+
 LAYOUT_ASSERT(TTelepipeSelectField_size, sizeof(TTelepipeSelectField) == 0xB4);
 
 #endif

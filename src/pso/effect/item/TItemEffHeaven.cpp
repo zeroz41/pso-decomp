@@ -16,8 +16,7 @@ void spawn_heaven_effect(TObject *parent, TObjPlayer *attacker, u16 target_id, s
     }
 }
 
-TItemEffHeaven::TItemEffHeaven(TObject *parent, TObjPlayer *attacker, u16 target_id, s32 body_index)
-    : TObject(parent) {
+TItemEffHeaven::TItemEffHeaven(TObject *parent, TObjPlayer *attacker, u16 target_id, s32 body_index) : TObject(parent) {
     s32 i;
     m_name = class_name;
     this->target_id = target_id;

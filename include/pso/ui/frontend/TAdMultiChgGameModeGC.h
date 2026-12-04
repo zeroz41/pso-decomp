@@ -16,8 +16,9 @@ public:
     virtual ~TAdMultiChgGameModeGC();
     virtual void run_task();
     virtual void render();
+
 public:
-    static s32 check_players_ready(void * _w0);
+    static s32 check_players_ready(void *_w0);
     static s32 is_input_phase_active();
     static void set_default_camera();
     static void open_dialing_select_scene();
@@ -59,8 +60,8 @@ public:
     static void load_scene_resources();
     static void free_scene_resources();
     static void sync_mode_state();
-public:
 
+public:
     s32 pad_1C;
     s32 selection;
     s32 prev_selection;
@@ -81,9 +82,14 @@ void init_game_mode_select_scene(void);
 // TAdMultiChgGameModeGC_Scenes.cpp.
 void run_game_mode_select_frame(void);
 
-struct MultiChgGameModeTextLayouts { TAdSelectTxtLayout v[3]; };
+struct MultiChgGameModeTextLayouts {
+    TAdSelectTxtLayout v[3];
+};
 
-struct MultiChgGameModePositions { NJS_POINT2 v[3]; };
+struct MultiChgGameModePositions {
+    NJS_POINT2 v[3];
+};
+
 extern s32 multi_chr_select_state;
 // The game mode state TAdMultiChgGameModeGC::sync_mode_state copies from multi_chg_game_mode_state.
 extern int chg_game_mode_state_synced;

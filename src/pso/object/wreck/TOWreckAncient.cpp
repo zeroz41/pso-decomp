@@ -51,32 +51,18 @@ static __declspec(section ".rodata") const char debris_model_09[] ATTRIBUTE_ALIG
 static __declspec(section ".rodata") const char debris_archive[] ATTRIBUTE_ALIGN(4) = "bm_fe_obj_o_hahen.bml";
 
 const char *bm_o_wreck_ancient_model_names[8] = {
-    wreck_model_02,
-    wreck_model_01,
-    wreck_model_03,
-    wreck_model_05,
-    wreck_model_04,
-    wreck_model_07,
-    wreck_model_06,
-    NULL,
+    wreck_model_02, wreck_model_01, wreck_model_03, wreck_model_05,
+    wreck_model_04, wreck_model_07, wreck_model_06, NULL,
 };
-const char *bm_o_wreck_ancient_motion_names[1] = {NULL};
+const char *bm_o_wreck_ancient_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_o_wreck_ancient_resource_descriptor = {
     wreck_archive, bm_o_wreck_ancient_model_names, bm_o_wreck_ancient_motion_names, 7, 0,
 };
 const char *bm_fe_obj_o_hahen_model_names[10] = {
-    debris_model_01,
-    debris_model_02,
-    debris_model_03,
-    debris_model_04,
-    debris_model_05,
-    debris_model_06,
-    debris_model_07,
-    debris_model_08,
-    debris_model_09,
-    NULL,
+    debris_model_01, debris_model_02, debris_model_03, debris_model_04, debris_model_05,
+    debris_model_06, debris_model_07, debris_model_08, debris_model_09, NULL,
 };
-const char *bm_fe_obj_o_hahen_motion_names[1] = {NULL};
+const char *bm_fe_obj_o_hahen_motion_names[1] = { NULL };
 BmlResourceDescriptor wreck_ancient_resource_descriptor = {
     debris_archive, bm_fe_obj_o_hahen_model_names, bm_fe_obj_o_hahen_motion_names, 9, 0,
 };
@@ -84,12 +70,9 @@ const char *wreck_ancient_name = "TOWreckAncient";
 
 // One sphere per wreck model: the subclass passes its model's entry (TOWreckAncient02/03 use it too).
 __declspec(section ".data") const CollisionBody TOWreckAncient::collision_body_templates[7] = {
-    { { 0.0f, 0.0f, 0.0f }, 20.0f, 0.0f, 0, 0x10003 },
-    { { 0.0f, 0.0f, 0.0f }, 12.0f, 0.0f, 0, 0x10003 },
-    { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x10003 },
-    { { 0.0f, 0.0f, 0.0f }, 17.0f, 0.0f, 0, 0x10003 },
-    { { 0.0f, 0.0f, 0.0f }, 23.0f, 0.0f, 0, 0x10003 },
-    { { 0.0f, 0.0f, 0.0f }, 18.0f, 0.0f, 0, 0x10003 },
+    { { 0.0f, 0.0f, 0.0f }, 20.0f, 0.0f, 0, 0x10003 }, { { 0.0f, 0.0f, 0.0f }, 12.0f, 0.0f, 0, 0x10003 },
+    { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x10003 }, { { 0.0f, 0.0f, 0.0f }, 17.0f, 0.0f, 0, 0x10003 },
+    { { 0.0f, 0.0f, 0.0f }, 23.0f, 0.0f, 0, 0x10003 }, { { 0.0f, 0.0f, 0.0f }, 18.0f, 0.0f, 0, 0x10003 },
     { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x10003 },
 };
 
@@ -101,28 +84,21 @@ const char *wreck_ancient07_name = "TOWreckAncient07";
 const char *wreck_ancient_brakable_name = "TOWreckAncientBrakable";
 const char *wreck_ancient_brakable05_name = "TOWreckAncientBrakable05";
 
-extern const AncientWreckDebrisOffsets wreck_ancient_brakable_debris_table = {
-    {
-        { -7.0f, 12.0f, 9.0f },
-        { 0.0f, 25.0f, -5.0f },
-        { -8.0f, 12.0f, -6.0f },
-        { -8.0f, 27.0f, 5.0f },
-        { 8.0f, 14.0f, -6.0f },
-        { 8.0f, 15.0f, 9.0f },
-        { 4.0f, 30.0f, 9.0f },
-        { -7.0f, 32.0f, 4.0f },
-        { 3.0f, 29.0f, -1.0f },
-    }
-};
+extern const AncientWreckDebrisOffsets wreck_ancient_brakable_debris_table = { {
+    { -7.0f, 12.0f, 9.0f },
+    { 0.0f, 25.0f, -5.0f },
+    { -8.0f, 12.0f, -6.0f },
+    { -8.0f, 27.0f, 5.0f },
+    { 8.0f, 14.0f, -6.0f },
+    { 8.0f, 15.0f, 9.0f },
+    { 4.0f, 30.0f, 9.0f },
+    { -7.0f, 32.0f, 4.0f },
+    { 3.0f, 29.0f, -1.0f },
+} };
 
 extern const TObjChipParams wreck_ancient_brakable_debris_param_table = {
-    0.25f, 0.07f, 0.26f,
-    { 0.0f, 0.0f, 0.0f },
-    { 5.0f, 7.5f, 5.0f },
-    { 0x400, 0x100, 0x400 },
-    1, 30,
-    0.0f, 0.6f,
-    0, 0, 0x1E,
+    0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f }, { 0x400, 0x100, 0x400 }, 1, 30, 0.0f, 0.6f,
+    0,     0,     0x1E,
 };
 
 BmlResource *wreck_ancient_bml_resource;
@@ -179,8 +155,7 @@ TOWreckAncient01::TOWreckAncient01(ObjectSetData *set_data) : TOWreckAncient(1) 
     register_object_by_id();
 }
 
-TOWreckAncient01::~TOWreckAncient01() {
-}
+TOWreckAncient01::~TOWreckAncient01() {}
 
 void *TOWreckAncient01::create(ObjectSetData *set_data) {
     return new TOWreckAncient01(set_data);
@@ -195,8 +170,7 @@ TOWreckAncient04::TOWreckAncient04(ObjectSetData *set_data) : TOWreckAncient(4) 
     register_object_by_id();
 }
 
-TOWreckAncient04::~TOWreckAncient04() {
-}
+TOWreckAncient04::~TOWreckAncient04() {}
 
 void *TOWreckAncient04::create(ObjectSetData *set_data) {
     return new TOWreckAncient04(set_data);
@@ -211,8 +185,7 @@ TOWreckAncient05::TOWreckAncient05(ObjectSetData *set_data) : TOWreckAncient(3) 
     register_object_by_id();
 }
 
-TOWreckAncient05::~TOWreckAncient05() {
-}
+TOWreckAncient05::~TOWreckAncient05() {}
 
 void *TOWreckAncient05::create(ObjectSetData *set_data) {
     return new TOWreckAncient05(set_data);
@@ -227,8 +200,7 @@ TOWreckAncient06::TOWreckAncient06(ObjectSetData *set_data) : TOWreckAncient(6) 
     register_object_by_id();
 }
 
-TOWreckAncient06::~TOWreckAncient06() {
-}
+TOWreckAncient06::~TOWreckAncient06() {}
 
 void *TOWreckAncient06::create(ObjectSetData *set_data) {
     return new TOWreckAncient06(set_data);
@@ -243,8 +215,7 @@ TOWreckAncient07::TOWreckAncient07(ObjectSetData *set_data) : TOWreckAncient(5) 
     register_object_by_id();
 }
 
-TOWreckAncient07::~TOWreckAncient07() {
-}
+TOWreckAncient07::~TOWreckAncient07() {}
 
 void *TOWreckAncient07::create(ObjectSetData *set_data) {
     return new TOWreckAncient07(set_data);
@@ -252,15 +223,13 @@ void *TOWreckAncient07::create(ObjectSetData *set_data) {
 
 // --- TOWreckAncientBrakable ---
 
-
 TOWreckAncientBrakable::TOWreckAncientBrakable(s32 model_index) : TOWreckAncient(model_index) {
     m_name = wreck_ancient_brakable_name;
     state = 0;
     switch_id = -1;
 }
 
-TOWreckAncientBrakable::~TOWreckAncientBrakable() {
-}
+TOWreckAncientBrakable::~TOWreckAncientBrakable() {}
 
 void TOWreckAncientBrakable::run_task() {
     s32 id;
@@ -274,7 +243,7 @@ void TOWreckAncientBrakable::run_task() {
         state = 0;
     case 0:
         id = switch_id;
-        if ((id >= 0) && (id < 256) && (is_current_floor_switch_set((u16) id) == 1)) {
+        if ((id >= 0) && (id < 256) && (is_current_floor_switch_set((u16)id) == 1)) {
             state = 1;
             play_sound_effect(0x43C11, reinterpret_cast<const Vec *>((u8 *)&this->position), 0, 0);
             spawn_particle_effect(&this->position, 69);
@@ -312,8 +281,7 @@ void TOWreckAncientBrakable::spawn_debris() {
     }
 }
 
-void TOWreckAncientBrakable::run_task_stub() {  }
-
+void TOWreckAncientBrakable::run_task_stub() {}
 
 // --- TOWreckAncientBrakable05 ---
 
@@ -328,8 +296,7 @@ TOWreckAncientBrakable05::TOWreckAncientBrakable05(ObjectSetData *set_data) : TO
     }
 }
 
-TOWreckAncientBrakable05::~TOWreckAncientBrakable05() {
-}
+TOWreckAncientBrakable05::~TOWreckAncientBrakable05() {}
 
 void *TOWreckAncientBrakable05::create(ObjectSetData *set_data) {
     return new TOWreckAncientBrakable05(set_data);

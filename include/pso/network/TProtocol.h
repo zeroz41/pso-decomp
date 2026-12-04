@@ -26,7 +26,6 @@
  * Adapted for GPOE8P (PSO EP I&II Plus, MWCC 2.6).
  */
 
-
 EXTERN_OBJECT_NAME(TProtocol);
 extern int enable_v2_features;
 extern u32 new_ip_addr;
@@ -43,9 +42,11 @@ class TBlockedSenders {
 public:
     packet_header header;
     u32 blocked_senders[30];
+
 public:
     void bswap();
 };
+
 LAYOUT_ASSERT(TBlockedSendersSize, sizeof(TBlockedSenders) == 0x7C);
 
 // 90: the serial number and access key the client answers the port map's 91 greeting with
@@ -56,6 +57,7 @@ public:
     char serial_number[17];
     char access_key[17];
     u16 padding;
+
 public:
     void bswap();
 };
@@ -69,9 +71,11 @@ public:
     char copyright[64];
     u32 server_key;
     u32 client_key;
+
 public:
     void bswap();
 };
+
 LAYOUT_ASSERT(TRecvPsoRegistConnectSize, sizeof(TRecvPsoRegistConnect) == 0x4C);
 
 // DB: the account check the client answers a 9B greeting with.
@@ -91,6 +95,7 @@ public:
     char access_key2[48];
     char password[48];
 };
+
 LAYOUT_ASSERT(TSendVerifyLicenseSize, sizeof(TSendVerifyLicense) == 0xE0);
 
 // 9E: the login the client sends after the lobby server's 02 greeting. Without the
@@ -117,6 +122,7 @@ public:
     TPlyClientConfig client_config;
     TPlyMeetUserExtension extension;
 };
+
 LAYOUT_ASSERT(TSendLoginConfigOffset, offsetof(TSendLogin, client_config) == 0xCC);
 LAYOUT_ASSERT(TSendLoginSize, sizeof(TSendLogin) == 0x150);
 
@@ -124,6 +130,7 @@ struct _packet {
     void bswap() {
         header.bswap();
     };
+
     packet_header header;
     u8 data[0x7c00 - sizeof(packet_header)];
 };
@@ -141,6 +148,7 @@ struct TRecvLobbyName {
 
     void bswap();
 };
+
 LAYOUT_ASSERT(TRecvLobbyNameSize, sizeof(TRecvLobbyName) == 0x14);
 
 // 88: one player's lobby arrow colour.
@@ -150,6 +158,7 @@ struct TArrowColorEntry {
 
     void bswap();
 };
+
 LAYOUT_ASSERT(TArrowColorEntrySize, sizeof(TArrowColorEntry) == 0xC);
 
 // 88: the lobby arrow colours of the players in the lobby (TProtocol::handle_cmd_88 passes them to
@@ -161,6 +170,7 @@ struct TArrowColorList {
 
     void bswap();
 };
+
 LAYOUT_ASSERT(TArrowColorListSize, sizeof(TArrowColorList) == 0xC4);
 
 // B1: the server's current time as text, the answer to TProtocol::send_server_time_request. The three
@@ -175,6 +185,7 @@ struct TRecvServerTime {
 
     void bswap();
 };
+
 LAYOUT_ASSERT(TRecvServerTimeSize, sizeof(TRecvServerTime) == 0x20);
 
 // 96: the character's creation time and save counter, sent before it is saved
@@ -204,6 +215,7 @@ struct TInfoBoardEntry {
     char name[16];
     char text[172];
 };
+
 LAYOUT_ASSERT(TInfoBoardEntrySize, sizeof(TInfoBoardEntry) == 0xBC);
 
 // D8: the info boards of the players in the lobby, the answer to TProtocol::send_info_board_request.
@@ -214,6 +226,7 @@ struct TRecvInfoBoard {
 
     void bswap();
 };
+
 LAYOUT_ASSERT(TRecvInfoBoardSize, sizeof(TRecvInfoBoard) == 0x8D4);
 
 // C5: the challenge mode records of the players in the lobby; header.flags is the record count.
@@ -224,6 +237,7 @@ struct TRecvChallengeData {
 
     void bswap();
 };
+
 LAYOUT_ASSERT(TRecvChallengeDataSize, sizeof(TRecvChallengeData) == 0xD54);
 
 // D0 and D3: the items one player offers in a trade. TProtocol::send_trade_list sends the client's offer
@@ -238,6 +252,7 @@ struct TTradeList {
     // Fills the list with the local player's offer, addressed to the trade partner.
     void build_from_trade_window();
 };
+
 LAYOUT_ASSERT(TTradeListSize, sizeof(TTradeList) == 0x288);
 
 // AA: a quest statistic the client reports to the server (TProtocol::send_statistic, the quest opcode
@@ -252,6 +267,7 @@ struct TSendQuestStatistic {
 
     void bswap();
 };
+
 LAYOUT_ASSERT(TSendQuestStatisticSize, sizeof(TSendQuestStatistic) == 0x2C);
 
 // AB: the server's answer to a quest statistic query. TProtocol::handle_cmd_AB passes the value to the
@@ -270,61 +286,69 @@ struct TSendClientConfig {
 
     void bswap();
 };
+
 LAYOUT_ASSERT(TSendClientConfigSize, sizeof(TSendClientConfig) == 0x24);
 
-#define RECV_PACKET_HANDLERS \
-    o(handle_unused_login, int ok) \
-    o(handle_03_recv_regist, int state) \
-    o(handle_04_recv_login, unsigned int error_code) \
-    o(handle_05_recv_logout, void) \
-    o(handle_07_A0_A1_recv_dir_list, int entry_count, GameListEntry *entries, GameListEntry &entry_0) \
-    o(handle_08_recv_game_list, int entry_count, GameListEntry *entries, GameListEntry &entry_0) \
-    o(handle_01_recv_error, const char *mesg) \
-    o(handle_06_recv_chat, TPlyGuildCardTag &tag, char *mesg) \
-    o(handle_11_recv_message, const char *mesg, u8 unused) \
-    o(handle_1A_D5_recv_text, const char *text) \
-    o(handle_0E_recv_start_game, TPlyJoinLobbyData *entries, u8 entry_count, int lobby_entry_idx) \
-    o(unused7, void) \
-    o(handle_64_recv_start_game3, TPlyJoinGame &join_data) \
-    o(unused8, void) \
-    o(handle_67_recv_start_lobby2, TPlyJoinLobbyEntry *entries, int entry_count, int client_id, int leader_id, int lobby_number, int block_number, int enable_battle_mode, int event) \
-    o(handle_80_recv_generate_id, TRecvGenerateID gen_id) \
-    o(unused9, void) \
-    o(handle_65_recv_burst_game, TPlyJoinLobbyEntry *entries, int leader_id, int disable_udp) \
-    o(handle_66_recv_exit_game, unsigned int client_id, int leader_id, int disable_udp) \
-    o(handle_68_recv_burst_lobby, TPlyJoinLobbyEntry *entries, int leader_id) \
-    o(handle_69_recv_exit_lobby, int client_id, int leader_id) \
-    o(handle_18_90_9A_recv_pso_regist_check, unsigned int state) \
-    o(handle_92_9C_register_response_packet, int state) \
-    o(unused10, void) \
-    o(handle_95_request_character_data_packet, void) \
-    o(handle_81_recv_chat_message, TChatMessage &chat_message) \
-    o(handle_41_recv_user_ans, TUserAns &user_ans) \
-    o(send_96_unused, void) \
-    o(handle_97_checksum_reply_packet, int flags) \
-    o(handle_B1_current_time_packet, char *time) \
-    o(handle_C0_choice_search_option_packet, TRecvChoiceSearchOptions *options) \
-    o(handle_C4_choice_search_reply_packet, ChoiceSearchResultList *results) \
-    o(handle_D8_infoboard_packet, TRecvInfoBoard *info_board) \
-    o(handle_A2_recv_quest_menu_list, TMenuList<QuestListEntry, 30, 0> &quest_list) \
-    o(handle_A3_recv_quest_menu_info, TPlyText<288> &info) \
-    o(handle_44_recv_download_head, TRecvDownloadHead &download_head) \
-    o(handle_13_recv_download, TRecvDownload &download) \
-    o(handle_A4_recv_quest_list, int entry_count, TMenuList<QuestListEntry, 30, 0> &quest_list) \
-    o(handle_A5_recv_quest_info, TPlyText<288> &info) \
-    o(handle_A6_recv_vm_download_head, TRecvDownloadHead &download_head) \
-    o(handle_A7_recv_vm_download, TRecvDownload &download) \
-    o(unused11, void) \
-    o(handle_1F_recv_text_list, int entry_count, GameListEntry *entries, GameListEntry &entry_0) \
-    o(handle_B0_recv_emergency_call, const char *mesg) \
-    o(handle_88_player_arrow_color_list_packet, TArrowColorList *list) \
-    o(handle_8A_lobby_name_packet, char *name) \
-    o(handle_C5_player_challenge_data_packet, TPlyChallenge *records, s32 count) \
-    o(handle_DA_lobby_event_packet, int theme) \
-    o(handle_AB_quest_stats_response_packet, u16 value) \
-    o(handle_D3_execute_trade_packet, TTradeList *trade_list) \
-    o(handle_D4_trade_result_packet, s32 state) \
-    o(handle_D1_advance_trade_state_packet, u8 state)
+#define RECV_PACKET_HANDLERS                                                                                           \
+    o(handle_unused_login, int ok) o(handle_03_recv_regist, int state) o(                                              \
+        handle_04_recv_login, unsigned int error_code) o(handle_05_recv_logout, void)                                  \
+        o(handle_07_A0_A1_recv_dir_list, int entry_count, GameListEntry *entries, GameListEntry &entry_0) o(           \
+            handle_08_recv_game_list, int entry_count, GameListEntry *entries,                                         \
+            GameListEntry &entry_0) o(handle_01_recv_error, const char *mesg) o(handle_06_recv_chat,                   \
+                                                                                TPlyGuildCardTag &tag, char *mesg)     \
+            o(handle_11_recv_message, const char *mesg, u8 unused) o(handle_1A_D5_recv_text, const char *text) o(      \
+                handle_0E_recv_start_game, TPlyJoinLobbyData *entries, u8 entry_count, int lobby_entry_idx)            \
+                o(unused7, void) o(handle_64_recv_start_game3, TPlyJoinGame &join_data) o(unused8, void) o(            \
+                    handle_67_recv_start_lobby2, TPlyJoinLobbyEntry *entries, int entry_count, int client_id,          \
+                    int leader_id, int lobby_number,                                                                   \
+                    int block_number,                                                                                  \
+                    int enable_battle_mode,                                                                            \
+                    int event) o(handle_80_recv_generate_id,                                                           \
+                                 TRecvGenerateID gen_id) o(unused9, void)                                              \
+                    o(handle_65_recv_burst_game, TPlyJoinLobbyEntry *entries, int leader_id, int disable_udp) o(       \
+                        handle_66_recv_exit_game,                                                                      \
+                        unsigned int client_id,                                                                        \
+                        int leader_id,                                                                                 \
+                        int disable_udp) o(handle_68_recv_burst_lobby, TPlyJoinLobbyEntry *entries,                    \
+                                           int leader_id) o(handle_69_recv_exit_lobby, int client_id, int leader_id)   \
+                        o(handle_18_90_9A_recv_pso_regist_check, unsigned int state) o(                                \
+                            handle_92_9C_register_response_packet,                                                     \
+                            int state) o(unused10,                                                                     \
+                                         void) o(handle_95_request_character_data_packet,                              \
+                                                 void) o(handle_81_recv_chat_message, TChatMessage &chat_message)      \
+                            o(handle_41_recv_user_ans, TUserAns &user_ans) o(send_96_unused, void) o(                  \
+                                handle_97_checksum_reply_packet,                                                       \
+                                int flags) o(handle_B1_current_time_packet, char *time)                                \
+                                o(handle_C0_choice_search_option_packet, TRecvChoiceSearchOptions *options) o(         \
+                                    handle_C4_choice_search_reply_packet,                                              \
+                                    ChoiceSearchResultList                                                             \
+                                        *results) o(handle_D8_infoboard_packet, TRecvInfoBoard *info_board)            \
+                                    o(handle_A2_recv_quest_menu_list, TMenuList<QuestListEntry, 30, 0> &quest_list) o( \
+                                        handle_A3_recv_quest_menu_info,                                                \
+                                        TPlyText<288>                                                                  \
+                                            &info) o(handle_44_recv_download_head, TRecvDownloadHead &download_head)   \
+                                        o(handle_13_recv_download, TRecvDownload &download) o(                         \
+                                            handle_A4_recv_quest_list,                                                 \
+                                            int entry_count,                                                           \
+                                            TMenuList<QuestListEntry, 30, 0>                                           \
+                                                &quest_list) o(handle_A5_recv_quest_info, TPlyText<288> &info)         \
+                                            o(handle_A6_recv_vm_download_head, TRecvDownloadHead &download_head) o(    \
+                                                handle_A7_recv_vm_download,                                            \
+                                                TRecvDownload                                                          \
+                                                    &download) o(unused11, void)                                       \
+                                                o(handle_1F_recv_text_list, int entry_count, GameListEntry *entries,   \
+                                                  GameListEntry                                                        \
+                                                      &entry_0) o(handle_B0_recv_emergency_call, const char *mesg)     \
+                                                    o(handle_88_player_arrow_color_list_packet, TArrowColorList *list) \
+                                                        o(handle_8A_lobby_name_packet, char *name) o(                  \
+                                                            handle_C5_player_challenge_data_packet,                    \
+                                                            TPlyChallenge *records,                                    \
+                                                            s32 count) o(handle_DA_lobby_event_packet, int theme)      \
+                                                            o(handle_AB_quest_stats_response_packet, u16 value) o(     \
+                                                                handle_D3_execute_trade_packet,                        \
+                                                                TTradeList *trade_list)                                \
+                                                                o(handle_D4_trade_result_packet, s32 state)            \
+                                                                    o(handle_D1_advance_trade_state_packet, u8 state)
 
 #define recv_packet_handler(name) recv_packet_handler_##name
 
@@ -333,9 +357,9 @@ RECV_PACKET_HANDLERS;
 #undef o
 
 struct recv_packet_handlers {
-    #define o(name, ...) recv_packet_handler(name) name;
+#define o(name, ...) recv_packet_handler(name) name;
     RECV_PACKET_HANDLERS;
-    #undef o
+#undef o
 };
 
 typedef void (TProtocol::*command_handler)(packet &pkt);
@@ -382,6 +406,7 @@ public:
     int m_packet_size;
     union packet m_packet;
     struct recv_packet_handlers m_recv_handlers;
+
 public:
     static void *operator new(size_t size);
     static inline void operator delete(void *ptr);
@@ -506,8 +531,12 @@ public:
     void send_info(TPlyGuildCardTag &tag);
     void send_game_list();
     void send_text_list();
-    void send_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge, TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders, TPlyText<512> &auto_reply, char *info_board);
-    void send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge, TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders, TPlyText<512> &auto_reply, char *info_board);
+    void send_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge,
+                            TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders,
+                            TPlyText<512> &auto_reply, char *info_board);
+    void send_update_chara_data_v2(TPlyCharData &char_data, TPlyChallenge &challenge,
+                                   TPlyChoiceSearchConfig &choice_search_config, TBlockedSenders &blocked_senders,
+                                   TPlyText<512> &auto_reply, char *info_board);
     void send_pso_data(game_command &packet, u32 size);
     void send_pso_data2(u32 flags, game_command &packet, u32 size);
     void send_pso_data_long2(u32 flags, long_game_command &packet, size_t size);

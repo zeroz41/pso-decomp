@@ -58,9 +58,8 @@ TObjEneHoldEffect::~TObjEneHoldEffect() {
 
 void TObjEneHoldEffect::render() {
     TObjPlayer *player = get_player_by_client_id(target_id);
-    if (player != NULL && player->all_parents_unqueued_for_destruction() &&
-        !player->test_actor_flags(0x800) && particle != NULL &&
-        particle->all_parents_unqueued_for_destruction()) {
+    if (player != NULL && player->all_parents_unqueued_for_destruction() && !player->test_actor_flags(0x800) &&
+        particle != NULL && particle->all_parents_unqueued_for_destruction()) {
         Vec to_camera;
         Vec pos;
         VecCopy(&to_camera, &position);
@@ -75,9 +74,8 @@ void TObjEneHoldEffect::render() {
 
 void TObjEneHoldEffect::run_task() {
     TObjPlayer *player = get_player_by_client_id(target_id);
-    if (player != NULL && player->all_parents_unqueued_for_destruction() &&
-        !player->test_actor_flags(0x800) && particle != NULL &&
-        particle->all_parents_unqueued_for_destruction()) {
+    if (player != NULL && player->all_parents_unqueued_for_destruction() && !player->test_actor_flags(0x800) &&
+        particle != NULL && particle->all_parents_unqueued_for_destruction()) {
         if (effect == 527 && !is_split_screen()) {
             Vec to_camera;
             Vec pos;

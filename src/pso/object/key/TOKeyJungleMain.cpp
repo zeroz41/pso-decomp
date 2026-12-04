@@ -22,13 +22,13 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "ArrayCount.h"
 
-const char *bm_obj_jungle_mkey_model_names[] = {"fe_obj_start_sw_naka.gj", "fe_obj_start_switch.gj", NULL};
-const char *bm_obj_jungle_mkey_motion_names[] = {"fe_obj_start_sw_naka.njm", "fe_obj_start_switch.njm", NULL};
+const char *bm_obj_jungle_mkey_model_names[] = { "fe_obj_start_sw_naka.gj", "fe_obj_start_switch.gj", NULL };
+const char *bm_obj_jungle_mkey_motion_names[] = { "fe_obj_start_sw_naka.njm", "fe_obj_start_switch.njm", NULL };
 BmlResourceDescriptor bm_obj_jungle_mkey_resource_descriptor = {
     "bm_obj_jungle_mkey.bml", bm_obj_jungle_mkey_model_names, bm_obj_jungle_mkey_motion_names, 2, 2,
 };
 CollisionBody TOKeyJungleMain_collision_body_parts[] = {
-    {{0.0f, 10.0f, 0.0f}, 5.0f, 5.0f, 0, 0x30003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 10.0f, 0.0f }, 5.0f, 5.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 const char *key_jungle_main_class_name = "TOKeyJungleMain";
 BmlResource *key_jungle_main_static_model_resource;

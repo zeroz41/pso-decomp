@@ -70,10 +70,17 @@ static s16 debug_chunk_a_strips[59] = {
 static DebugChunkVertices16 debug_chunk_a_vertices = {
 #include "assets/debug_chunk_a_vertices.inc"
 };
-static NJS_CNK_MODEL debug_chunk_a_model = {&debug_chunk_a_vertices, debug_chunk_a_strips, {0.0f, 0.0f, -0.0f}, 5.385165f};
+static NJS_CNK_MODEL debug_chunk_a_model = {
+    &debug_chunk_a_vertices, debug_chunk_a_strips, { 0.0f, 0.0f, -0.0f }, 5.385165f
+};
 static NJS_OBJECT debug_chunk_a_object = {
-    NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK, &debug_chunk_a_model,
-    {0.0f, 0.0f, 0.0f}, {0, 0, 0}, {1.0f, 1.0f, 1.0f}, NULL, NULL,
+    NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK,
+    &debug_chunk_a_model,
+    { 0.0f, 0.0f, 0.0f },
+    { 0, 0, 0 },
+    { 1.0f, 1.0f, 1.0f },
+    NULL,
+    NULL,
 };
 static s16 debug_chunk_b_strips[161] = {
 #include "assets/debug_chunk_b_strips.inc"
@@ -81,16 +88,22 @@ static s16 debug_chunk_b_strips[161] = {
 static DebugChunkVertices58 debug_chunk_b_vertices = {
 #include "assets/debug_chunk_b_vertices.inc"
 };
-static NJS_CNK_MODEL debug_chunk_b_model = {&debug_chunk_b_vertices, debug_chunk_b_strips, {0.0f, 0.0f, 0.0f}, 7.071068f};
+static NJS_CNK_MODEL debug_chunk_b_model = {
+    &debug_chunk_b_vertices, debug_chunk_b_strips, { 0.0f, 0.0f, 0.0f }, 7.071068f
+};
 NJS_OBJECT debug_chunk_b_object = {
-    NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK, &debug_chunk_b_model,
-    {0.0f, 0.0f, 0.0f}, {0, 0, 0}, {1.0f, 1.0f, 1.0f}, NULL, NULL,
+    NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK,
+    &debug_chunk_b_model,
+    { 0.0f, 0.0f, 0.0f },
+    { 0, 0, 0 },
+    { 1.0f, 1.0f, 1.0f },
+    NULL,
+    NULL,
 };
 NJS_OBJECT *debug_chunk_object = &debug_chunk_b_object;
 NJS_OBJECT *debug_cylinder_object = &debug_chunk_a_object;
 
 LAYOUT_ASSERT(ScreenSnapshot_size, sizeof(ScreenSnapshot) == 0x1818C);
-
 
 u8 boss2_tunnel_state_flag;
 u16 TObjBoss2Tunnel::snapshot_state;
@@ -101,11 +114,12 @@ s32 TObjBoss2Tunnel::snapshot_saved_flag;
 // The snapshot's memory card file: name, comment and icon; screen.bin is the same capture on disc.
 const char snapshot_card_filename[32] = "PSO_SCREEN";
 const char snapshot_card_title[36] = "SNAPSHOT_FILE"; // inferred: copied into the card header's title
-const u8 snapshot_card_icon[16] = {0x35, 0x04, 0x08, 0x1A, 0x0A, 0x07, 0x57, 0x54, 0x54, 0x54}; // inferred: copied into the card header's icon
+// inferred: copied into the card header's icon
+const u8 snapshot_card_icon[16] = { 0x35, 0x04, 0x08, 0x1A, 0x0A, 0x07, 0x57, 0x54, 0x54, 0x54 };
 const char screen_binary_filename_string[] = "screen.bin";
 const char *screen_binary_filename = screen_binary_filename_string;
 // Centre of the capture frame, moved with the C stick.
-NJS_POINT2 snapshot_frame_center = {320.0f, 240.0f};
+NJS_POINT2 snapshot_frame_center = { 320.0f, 240.0f };
 
 // Fills in the 6xB2 header: subcommand 0xB2, size 3 (in words).
 void init_6xB2_play_sound(G_PlaySound_6xB2 *cmd) {
@@ -123,7 +137,6 @@ void send_6xB2_play_sound(G_PlaySound_6xB2 *cmd) {
     bswap_6xB2_play_sound(cmd);
     send_subcommand((u8 *)cmd);
 }
-
 
 f32 normalize_vector_safe(Vec *vector) {
     f32 length;
@@ -342,7 +355,6 @@ void AccelerationCurve::reset_coords() {
     accelDist = 0.0f;
 }
 
-
 void AccelerationCurve::init(f32 accel, f32 decel, f32 dist, f32 peak) {
     f32 sq;
     f32 up;
@@ -387,9 +399,9 @@ f32 AccelerationCurve::sample(f32 t) {
     }
     if (t < this->accelEnd) {
         {
-        f32 k = 0.5f * this->accel;
-        k *= t;
-        return t * k;
+            f32 k = 0.5f * this->accel;
+            k *= t;
+            return t * k;
         }
     }
     if (t < this->decelStart) {
@@ -399,9 +411,9 @@ f32 AccelerationCurve::sample(f32 t) {
     if (t < this->end) {
         t = this->end - t;
         {
-        f32 k = 0.5f * this->decel;
-        k *= t;
-        return __fmadds(t, k, this->dist);
+            f32 k = 0.5f * this->decel;
+            k *= t;
+            return __fmadds(t, k, this->dist);
         }
     }
     return this->dist;
@@ -507,6 +519,7 @@ s32 PiecewiseCurve::sample(f32 *out, f32 t) {
     }
     return done;
 }
+
 s32 PiecewiseCurve::advance(f32 *out) {
     s32 done = this->sample(out, this->t);
     this->t += 1.0f;
@@ -523,7 +536,7 @@ void TObjBoss2Tunnel::reset_state() {
     TQuestListVM::reset();
 }
 
-void TObjBoss2Tunnel::free_resources(void) {  }
+void TObjBoss2Tunnel::free_resources(void) {}
 
 /* Moves the capture frame with the C stick and keeps it on screen. */
 void move_snapshot_frame(void) {
@@ -979,11 +992,11 @@ s32 TObjBoss2Tunnel::save_snapshot() {
 
     memcard_check_snapshot(1, &status);
     if (status == 1) {
-        if ((s32) TObjBoss2Tunnel::snapshot_saved_flag != 0) {
+        if ((s32)TObjBoss2Tunnel::snapshot_saved_flag != 0) {
             return -9;
         }
         save_screen_snapshot();
-retry_load:
+    retry_load:
         if (TAdPlayerLoadGC::probe_card_slot(1) == 0) {
             TObjBoss2Tunnel::snapshot_saved_flag = 0;
             return -5;
@@ -1051,7 +1064,8 @@ s32 TObjBoss2Tunnel::load_snapshot() {
     CardSaveDescriptor file;
     void *buf;
     if (poll_memcard_result(1) == 0) {
-        if (((s32) TObjBoss2Tunnel::snapshot_state != 0) && ((s32) TObjBoss2Tunnel::snapshot_state >= 0) && ((s32) TObjBoss2Tunnel::snapshot_state < 3)) {
+        if (((s32)TObjBoss2Tunnel::snapshot_state != 0) && ((s32)TObjBoss2Tunnel::snapshot_state >= 0) &&
+            ((s32)TObjBoss2Tunnel::snapshot_state < 3)) {
             buf = get_capture_texture_pixels();
             if (verify_card_save_header(&file, TObjBoss2Tunnel::snapshot_buffer) == 0) {
                 memcpy(buf, file.data + 8, 0x1818C);
@@ -1096,10 +1110,10 @@ void draw_screen_snapshot(f32 *pos) {
 }
 
 void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
-    static const f32 window_pos[2] = {46.0f, 131.0f};
-    static const f32 window_size[2] = {548.0f, 220.0f};
+    static const f32 window_pos[2] = { 46.0f, 131.0f };
+    static const f32 window_size[2] = { 548.0f, 220.0f };
     // Text position and width inside the window, set on first call (the retail build never reads them).
-    static f32 text_pos[2] = {20.0f + window_pos[0], 10.0f + (window_pos[1] + window_size[1])};
+    static f32 text_pos[2] = { 20.0f + window_pos[0], 10.0f + (window_pos[1] + window_size[1]) };
     static f32 text_width = window_size[0] - 40.0f;
     TWindowMessage *win;
     s32 frames;
@@ -1155,9 +1169,9 @@ void TObjBoss2Tunnel::poll_pso_screen_load() {
 
 s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     s32 result = 0;
-    static const f32 window_pos[2] = {46.0f, 131.0f};
-    static const f32 window_size[2] = {548.0f, 220.0f};
-    static f32 text_pos[2] = {20.0f + window_pos[0], 10.0f + (window_pos[1] + window_size[1])};
+    static const f32 window_pos[2] = { 46.0f, 131.0f };
+    static const f32 window_size[2] = { 548.0f, 220.0f };
+    static f32 text_pos[2] = { 20.0f + window_pos[0], 10.0f + (window_pos[1] + window_size[1]) };
     static f32 text_width = window_size[0] - 40.0f;
     ControllerInputContext *pad;
     TWindowMessage *win;
@@ -1222,4 +1236,3 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     }
     return result;
 }
-

@@ -31,4 +31,12 @@ s32 init_scene_delo2(void) {
     return 1;
 }
 
-void update_subsystems() { refresh_render_state(); stop_audio_streams(); stop_cue_stream(); free_boss7_tunnel(); unload_current_floor_resources(); update_current_floor(); TLobby::clear_session_buffers(); }
+void update_subsystems() {
+    refresh_render_state();
+    stop_audio_streams();
+    stop_cue_stream();
+    free_boss7_tunnel();
+    unload_current_floor_resources();
+    update_current_floor();
+    TLobby::clear_session_buffers();
+}

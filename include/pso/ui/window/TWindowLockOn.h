@@ -14,11 +14,11 @@ struct TWindowLockOn : public TWindowBase {
     TWindowLockOn(s32 player, u16 id);
     virtual ~TWindowLockOn();
     virtual void render();
-    u16 target_id;  // entity id of the locked target, NO_ENTITY_ID for none
+    u16 target_id; // entity id of the locked target, NO_ENTITY_ID for none
     u8 _pad62[0x2];
-    s32 frames_left;  // the window closes when this runs out
+    s32 frames_left; // the window closes when this runs out
     f32 scale;
-    f32 height_scale;  // scales the window height when it is placed above its target
+    f32 height_scale; // scales the window height when it is placed above its target
     void (TWindowLockOn::*refresh)();
     void validate_target();
     void refresh_ground_item();

@@ -21,25 +21,22 @@
 NJS_TEXLIST *multiplay_texture_f512_handle;
 
 const char *online_ending_hex_move_name = "TObjOnlineEndingHexMove";
-static const NJS_POINT2 ending_hex_screen_center[] = {{320.0f, 240.0f}};
+static const NJS_POINT2 ending_hex_screen_center[] = { { 320.0f, 240.0f } };
 const char *online_ending_hex_line_name = "TObjOnlineEndingHexLine";
 
 EndingHexLineParams online_ending_hex_line_defaults = { 0.25f, 1.0f, 0, 10.0f };
 EndingHexLineParams TObjOnlineEndingHexLine::hex_line_params = online_ending_hex_line_defaults;
 EndingHexLineParams online_ending_hex_line_param = online_ending_hex_line_defaults;
-EndingHexPoint online_ending_hex_corner_offsets[4] = { {0, 0}, {21, 0}, {0, 19}, {21, 19} };
+EndingHexPoint online_ending_hex_corner_offsets[4] = { { 0, 0 }, { 21, 0 }, { 0, 19 }, { 21, 19 } };
 EndingHexLineParams online_ending_hex_move_default_params = { 0.0f, 0.0f, 0, 0.0f };
 EndingHexPoint online_ending_hex_direction_table[18] = {
-    { -1, 0 }, { 0, -1 }, { 0, 1 },
-    { 0, 0 }, { 0, 0 }, { 0, 0 },
-    { 1, 0 }, { -1, -1 }, { -1, 1 },
-    { 1, 0 }, { 0, -1 }, { 0, 1 },
-    { -1, 0 }, { 1, -1 }, { 1, 1 },
-    { 0, 0 }, { 0, 0 }, { 0, 0 },
+    { -1, 0 }, { 0, -1 }, { 0, 1 }, { 0, 0 },  { 0, 0 },  { 0, 0 }, { 1, 0 }, { -1, -1 }, { -1, 1 },
+    { 1, 0 },  { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, -1 }, { 1, 1 }, { 0, 0 }, { 0, 0 },   { 0, 0 },
 };
 
 void reset_hex_line_params(void) {
-    TObjOnlineEndingHexMove::copy_move_params(&TObjOnlineEndingHexLine::hex_line_params,
+    TObjOnlineEndingHexMove::copy_move_params(
+        &TObjOnlineEndingHexLine::hex_line_params,
         TObjOnlineEndingHexMove::copy_move_params(&online_ending_hex_line_param, &online_ending_hex_line_defaults));
 }
 
@@ -49,13 +46,16 @@ TObjOnlineEndingHexMove *TObjOnlineEndingHexMove::create(TObject *parent) {
 
 #pragma push
 #pragma scheduling off
-EndingHexLineParams *TObjOnlineEndingHexMove::copy_move_params(EndingHexLineParams *dest, const EndingHexLineParams *src) {
+
+EndingHexLineParams *TObjOnlineEndingHexMove::copy_move_params(EndingHexLineParams *dest,
+                                                               const EndingHexLineParams *src) {
     dest->speed = src->speed;
     dest->scale = src->scale;
     dest->angle = src->angle;
     dest->count = src->count;
     return dest;
 }
+
 #pragma pop
 
 TObjOnlineEndingHexMove::TObjOnlineEndingHexMove(TObject *parent) : TObject(parent) {
@@ -156,7 +156,8 @@ void TObjOnlineEndingHexMove::update_line_params() {
                 TObjOnlineEndingHexLine::hex_line_params.speed = online_ending_hex_line_param.speed;
                 online_ending_hex_line_state.speed = 0.0f;
             } else {
-                TObjOnlineEndingHexLine::hex_line_params.speed = TObjOnlineEndingHexLine::hex_line_params.speed + online_ending_hex_line_state.speed;
+                TObjOnlineEndingHexLine::hex_line_params.speed =
+                    TObjOnlineEndingHexLine::hex_line_params.speed + online_ending_hex_line_state.speed;
             }
         }
     }
@@ -170,7 +171,8 @@ void TObjOnlineEndingHexMove::update_line_params() {
                 TObjOnlineEndingHexLine::hex_line_params.scale = online_ending_hex_line_param.scale;
                 online_ending_hex_line_state.scale = 0.0f;
             } else {
-                TObjOnlineEndingHexLine::hex_line_params.scale = TObjOnlineEndingHexLine::hex_line_params.scale + online_ending_hex_line_state.scale;
+                TObjOnlineEndingHexLine::hex_line_params.scale =
+                    TObjOnlineEndingHexLine::hex_line_params.scale + online_ending_hex_line_state.scale;
             }
         }
     }
@@ -180,7 +182,8 @@ void TObjOnlineEndingHexMove::update_line_params() {
             TObjOnlineEndingHexLine::hex_line_params.angle = online_ending_hex_line_param.angle;
             online_ending_hex_line_state.angle = 0;
         } else {
-            TObjOnlineEndingHexLine::hex_line_params.angle = TObjOnlineEndingHexLine::hex_line_params.angle + online_ending_hex_line_state.angle;
+            TObjOnlineEndingHexLine::hex_line_params.angle =
+                TObjOnlineEndingHexLine::hex_line_params.angle + online_ending_hex_line_state.angle;
         }
     }
     if (0.0f != online_ending_hex_line_state.count) {
@@ -193,7 +196,8 @@ void TObjOnlineEndingHexMove::update_line_params() {
                 TObjOnlineEndingHexLine::hex_line_params.count = online_ending_hex_line_param.count;
                 online_ending_hex_line_state.count = 0.0f;
             } else {
-                TObjOnlineEndingHexLine::hex_line_params.count = TObjOnlineEndingHexLine::hex_line_params.count + online_ending_hex_line_state.count;
+                TObjOnlineEndingHexLine::hex_line_params.count =
+                    TObjOnlineEndingHexLine::hex_line_params.count + online_ending_hex_line_state.count;
             }
         }
     }
@@ -207,11 +211,11 @@ s32 TObjOnlineEndingHexLine::calc_rotated_hex_point(NJS_POINT2 *out, EndingHexPo
     s32 ang;
 
     if (ending_hex_point->y & 1) {
-        p.x = 30.0f * (0.5f + (f32) ending_hex_point->x);
+        p.x = 30.0f * (0.5f + (f32)ending_hex_point->x);
     } else {
-        p.x = (f32) (ending_hex_point->x * 30);
+        p.x = (f32)(ending_hex_point->x * 30);
     }
-    f32 y = (f32) (ending_hex_point->y * 25);
+    f32 y = (f32)(ending_hex_point->y * 25);
     NJS_POINT2 ctr = ending_hex_screen_center[0];
     ang = hex_line_params.angle;
     p.x = p.x - ctr.x;
@@ -260,8 +264,10 @@ void handle_6x92(u8 *packet) {
             online_ending_hex_line_state.scale = (1.0f / 30.0f) * d;
             break;
         case 2:
-            online_ending_hex_line_param.angle = (s32) v;
-            online_ending_hex_line_state.angle = (s32) ((1.0f / 30.0f) * (f32) angle_diff_s16(TObjOnlineEndingHexLine::hex_line_params.angle, online_ending_hex_line_param.angle));
+            online_ending_hex_line_param.angle = (s32)v;
+            online_ending_hex_line_state.angle =
+                (s32)((1.0f / 30.0f) * (f32)angle_diff_s16(TObjOnlineEndingHexLine::hex_line_params.angle,
+                                                           online_ending_hex_line_param.angle));
             break;
         case 3:
             if (v < 3.0f || v > 32.0f) {
@@ -307,7 +313,7 @@ TObjOnlineEndingHexLine::TObjOnlineEndingHexLine(TObject *parent, EndingHexPoint
 TObjOnlineEndingHexLine::~TObjOnlineEndingHexLine() {}
 
 void TObjOnlineEndingHexLine::run_task() {
-    progress = (f32) (progress + hex_line_params.speed);
+    progress = (f32)(progress + hex_line_params.speed);
     if (progress >= 1.0f) {
         step_line();
     }
@@ -315,6 +321,7 @@ void TObjOnlineEndingHexLine::run_task() {
 
 #pragma push
 #pragma opt_loop_invariants off
+
 void TObjOnlineEndingHexLine::render() {
     NJS_POINT2 q1;
     NJS_POINT2 q0;
@@ -328,7 +335,7 @@ void TObjOnlineEndingHexLine::render() {
     s32 n;
     s32 i;
     s32 last;
-    n = (s32) hex_line_params.count;
+    n = (s32)hex_line_params.count;
     last = n - 1;
     for (i = 0; i < n; i++) {
         if (i == 0) {
@@ -352,14 +359,17 @@ void TObjOnlineEndingHexLine::render() {
     d.count = n;
     draw_color_lines(&d, n, 0x15, -117.0f);
 }
+
 #pragma pop
 
 #pragma push
 #pragma scheduling off
+
 void copy_ending_hex_point(EndingHexPoint *point, const EndingHexPoint *source) {
     point->x = source->x;
     point->y = source->y;
 }
+
 #pragma pop
 
 void TObjOnlineEndingHexLine::step_line() {

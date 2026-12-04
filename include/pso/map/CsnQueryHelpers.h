@@ -25,14 +25,18 @@ void CsnContact::reset() {
     flags = 0;
 }
 
-CsnContact::CsnContact() { reset(); }
+CsnContact::CsnContact() {
+    reset();
+}
 
 void init_csn_hit(CsnHit *hit) {
     hit->hit_mask = 0;
     hit->contact = csn_query_contacts;
 }
 
-CsnHit::CsnHit() { init_csn_hit(this); }
+CsnHit::CsnHit() {
+    init_csn_hit(this);
+}
 
 WallRayResult::WallRayResult() {
     index = -1;
@@ -43,6 +47,8 @@ TMapCsnCtrl *TObjMapCsn::get_collision_controller() {
     return map_csn_ctrl_instance;
 }
 
-CsnGroup **TMapCsnCtrl::get_collision_groups() { return groups; }
+CsnGroup **TMapCsnCtrl::get_collision_groups() {
+    return groups;
+}
 
 #endif

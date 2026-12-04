@@ -26,8 +26,7 @@ void TObjEneMe1Gee_NEEDLE::init_global() {
     gee_needle_resource = TObjEneMe1Gee::get_resource_bundle();
 }
 
-void TObjEneMe1Gee_NEEDLE::free_global() {
-}
+void TObjEneMe1Gee_NEEDLE::free_global() {}
 
 TObjEneMe1Gee_NEEDLE::TObjEneMe1Gee_NEEDLE(TObjBase *owner, Vec *from, Vec *to, f32 speed, f32 power)
     : TNeedleShoot(owner, from, to) {
@@ -72,8 +71,7 @@ void TObjEneMe1Gee_NEEDLE::render() {
     pop_matrix();
 }
 
-TObjEneMe1Gee_NEEDLE::~TObjEneMe1Gee_NEEDLE() {
-}
+TObjEneMe1Gee_NEEDLE::~TObjEneMe1Gee_NEEDLE() {}
 
 void TObjEneMe1Gee_NEEDLE::on_target_hit(TObjCollidable *actor) {
     TObjChara *target = static_cast<TObjChara *>(actor);
@@ -103,4 +101,6 @@ void TObjEneMe1Gee_NEEDLE::queue_destruction() {
     }
 }
 
-Vec *TNeedleShoot::get_shoot_data() { return &prev_pos; }
+Vec *TNeedleShoot::get_shoot_data() {
+    return &prev_pos;
+}

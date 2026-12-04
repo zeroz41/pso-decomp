@@ -28,7 +28,6 @@ LAYOUT_ASSERT(TWindowMainMenu1P_size, sizeof(TWindowMainMenu1P) == 0xAC);
 LAYOUT_ASSERT(MainMenu1PTransitionOffset, offsetof(TWindowMainMenu1P, transition_x) == 0x60);
 LAYOUT_ASSERT(MainMenu1PBackdropOffset, offsetof(TWindowMainMenu1P, backdrop) == 0x64);
 
-
 // Window screen positions by window id, read by get_window_layout_position: the full-screen
 // table covers every window id (get_option_entry reads ids 0xCF and 0xD0), the split-screen
 // table only the first 92.

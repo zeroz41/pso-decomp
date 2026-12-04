@@ -14,8 +14,8 @@ struct BankItemRecord {
     s32 is_empty();
 
     TItemData item;
-    s16 amount;     // the stack held
-    s16 used;       // 0 for an empty record
+    s16 amount; // the stack held
+    s16 used;   // 0 for an empty record
 };
 
 // The bank's sort keys, as sort_shop_items': 1 when `a` sorts after `b`.

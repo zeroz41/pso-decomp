@@ -13,5 +13,4 @@ public:
     virtual void init_weapon_effect_descriptor(WeaponEffectDescriptor *desc);
 };
 
-
 #endif

@@ -46,26 +46,30 @@ NJS_TEXNAME *TItemReverseTech::texnames;
 char *TItemReverseTech::name_buffer;
 TItemReverseTechPart1 *TItemReverseTechPart1::instance;
 
-static const f32 picture_origin[1] = {0.0f};
-static const f32 screen_height[1] = {480.0f};
+static const f32 picture_origin[1] = { 0.0f };
+static const f32 screen_height[1] = { 480.0f };
 
 const char *TItemReverseTech::name = "TItemReverseTech";
 
 TItemReverseTechSceneHook TItemReverseTech::cleanup_callback_table[7] = {
-    {TCameraCtrl::reset_view_state, TCameraCtrl::reset},
-    {TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view},
-    {update_keyboard_menu, free_keyboard_soft_resources},
-    {set_ending_callback, free_ending_callback},
-    {TAdRicoRingCtrl::load_static_resource, TAdRicoRingCtrl::release_static_resource},
-    {TAdEndText::load_ending_font, TAdEndText::free_resources},
-    {TItemReverseTech::load_textures, TItemReverseTech::free},
+    { TCameraCtrl::reset_view_state, TCameraCtrl::reset },
+    { TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view },
+    { update_keyboard_menu, free_keyboard_soft_resources },
+    { set_ending_callback, free_ending_callback },
+    { TAdRicoRingCtrl::load_static_resource, TAdRicoRingCtrl::release_static_resource },
+    { TAdEndText::load_ending_font, TAdEndText::free_resources },
+    { TItemReverseTech::load_textures, TItemReverseTech::free },
 };
 
+void activate_uraending_code(void) {}
 
+void activate_reverse_rotation_code(void) {
+    set_global_flags(1);
+}
 
-void activate_uraending_code(void) {  }
-void activate_reverse_rotation_code(void) { set_global_flags(1); }
-void activate_fast_rotation_code(void) { set_global_flags(2); }
+void activate_fast_rotation_code(void) {
+    set_global_flags(2);
+}
 
 TItemReverseTechPicture::TItemReverseTechPicture() {
     u1 = 1.0f;
@@ -90,8 +94,8 @@ void TItemReverseTech::init_scene() {
     }
     init_map_lights(&default_scene_light_config);
     new TCameraCtrl(tl_camera);
-    Vec eye = {0.0f, 0.0f, 0.0f};
-    Vec at = {0.0f, 0.0f, -100.0f};
+    Vec eye = { 0.0f, 0.0f, 0.0f };
+    Vec at = { 0.0f, 0.0f, -100.0f };
     TCameraCtrl::select_active_controller(9);
     set_active_camera_pose(&eye, &at);
     set_fallback_main_phase(MAIN_PHASE_TITLE);
@@ -170,6 +174,7 @@ void TItemReverseTech::load_textures() {
     }
     safe_free(file);
 }
+
 #pragma pop
 
 void TItemReverseTech::free() {
@@ -202,8 +207,8 @@ TItemReverseTech::~TItemReverseTech() {
 #pragma opt_common_subs off
 
 void TItemReverseTech::run_task() {
-    Vec eye = {0.0f, 0.0f, 0.0f};
-    Vec at = {0.0f, 0.0f, -100.0f};
+    Vec eye = { 0.0f, 0.0f, 0.0f };
+    Vec at = { 0.0f, 0.0f, -100.0f };
 
     activate_camera_mode(9);
     set_active_camera_pose(&eye, &at);
@@ -216,6 +221,7 @@ void TItemReverseTech::run_task() {
         queue_destruction();
     }
 }
+
 #pragma opt_common_subs reset
 
 const char *TItemReverseTechPart1::name = "TItemReverseTechPart1";
@@ -392,7 +398,7 @@ void TItemReverseTechPart2::run_task() {
     frame++;
 }
 
-void TItemReverseTechPart2::render() {  }
+void TItemReverseTechPart2::render() {}
 
 const char *TItemReverseTechBG::name = "TItemReverseTechBG";
 

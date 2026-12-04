@@ -54,7 +54,7 @@ void UvScrollBuffer::apply_uv_offset(s16 du, s16 dv) {
 }
 
 void UvScrollBuffer::offset_position(s32 du, s32 dv) {
-    this->u = (s16) (this->u + du);
-    this->v = (s16) (this->v + dv);
+    this->u = (s16)(this->u + du);
+    this->v = (s16)(this->v + dv);
     apply_uv_offset(this->u, this->v);
 }

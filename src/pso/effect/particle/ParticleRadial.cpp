@@ -53,8 +53,7 @@ void destroy_keyboard_objects(TObject *fade) {
     stop_cue_stream();
 }
 
-TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *parent)
-    : TParticle(entry, parent) {
+TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *parent) : TParticle(entry, parent) {
     ParticleParam *src = entry;
     Vec *at = position;
     s32 life;
@@ -81,8 +80,7 @@ TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *p
     }
 }
 
-TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *parent, u16 particle_flags,
-                             u16 target)
+TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *parent, u16 particle_flags, u16 target)
     : TParticle(entry, parent) {
     s32 life;
     sprite.pos.x = __fmadds(entry->spawn_spread.x, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->x);
@@ -225,7 +223,7 @@ void TParticleRadial::render() {
 void TParticleRadial::run_task() {
     NJS_COLOR col;
     Vec target;
-    f32 t[2];                  // [0] age this sprite.uv_index, [1] fade alpha; kept in memory
+    f32 t[2]; // [0] age this sprite.uv_index, [1] fade alpha; kept in memory
     f32 fade_in;
     f32 fade_out;
     f32 rest;
@@ -320,7 +318,6 @@ TParticle *create_random_particle(ParticleParam *param, Vec *pos, TObject *paren
     return new TParticleRadial(param, pos, parent);
 }
 
-TParticle *create_radial_particle(ParticleParam *entry, Vec *position, TObject *parent, u16 flags,
-                                      u16 target_id) {
+TParticle *create_radial_particle(ParticleParam *entry, Vec *position, TObject *parent, u16 flags, u16 target_id) {
     return new TParticleRadial(entry, position, parent, flags, target_id);
 }

@@ -19,16 +19,20 @@
 const char *TWindowPartyStatus::class_name = "TWindowPartyStatus";
 
 PartyStatusWindowLayout party_status_layout_entries = {
-    5, 1,
-    {6, {7.0f, 7.0f}, {34.0f, 29.0f}, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4},
-    {3, {45.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 4, NULL},
-    {4, {100.0f, 19.0f}, 0.5f, 0xFFFFFFFF, 4, 1},
-    {{2, {44.0f, 7.0f}, 0.5f, 0xFF00FF15, 0x20, 57.0f, 0, 0}, 0xFF00CA9E, 0xFFFF2924},
-    {3, {48.0f, 19.0f}, 0.5f, 0xFFFFFFFF, 4, "Lv"},
+    5,
+    1,
+    { 6, { 7.0f, 7.0f }, { 34.0f, 29.0f }, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { 3, { 45.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 4, NULL },
+    { 4, { 100.0f, 19.0f }, 0.5f, 0xFFFFFFFF, 4, 1 },
+    { { 2, { 44.0f, 7.0f }, 0.5f, 0xFF00FF15, 0x20, 57.0f, 0, 0 }, 0xFF00CA9E, 0xFFFF2924 },
+    { 3, { 48.0f, 19.0f }, 0.5f, 0xFFFFFFFF, 4, "Lv" },
 };
 
 WindowDescriptor party_status_window_params = {
-    {114.0f, 46.0f}, 70100.0f, &party_status_layout_entries, 0xB28,
+    { 114.0f, 46.0f },
+    70100.0f,
+    &party_status_layout_entries,
+    0xB28,
 };
 
 #pragma push
@@ -40,6 +44,7 @@ TWindowPartyStatus *create_party_status_window(s32 slot_offset) {
     u32 slot = (u32)(g + n) & 3;
     return new TWindowPartyStatus(slot, (u8 *)&party_status_window_params);
 }
+
 #pragma pop
 
 TWindowPartyStatus::TWindowPartyStatus(s32 slot, u8 *descriptor)
@@ -48,9 +53,7 @@ TWindowPartyStatus::TWindowPartyStatus(s32 slot, u8 *descriptor)
     client_index = (s16)slot;
 }
 
-TWindowPartyStatus::~TWindowPartyStatus() {
-
-}
+TWindowPartyStatus::~TWindowPartyStatus() {}
 
 void TWindowPartyStatus::run_task() {
     update_lockon_window(this);
@@ -95,4 +98,7 @@ void TWindowPartyStatus::draw_background(WindowDrawContext *context) {
     }
 }
 
-void TWindowPartyStatus::draw() { update_hp_entry(); update_status_entry(); }
+void TWindowPartyStatus::draw() {
+    update_hp_entry();
+    update_status_entry();
+}

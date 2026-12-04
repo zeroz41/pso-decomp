@@ -24,11 +24,12 @@ public:
     Vec position;
     NJS_OBJECT *model;
     NJS_TEXLIST *texlist;
-    NJS_ARGB color;     // alpha drops by 0.2 a frame; gone below zero
+    NJS_ARGB color; // alpha drops by 0.2 a frame; gone below zero
     Vec scale;
-    u32 weapon_handle;  // the slicer weapon's item id; the copy hides once it is unequipped
-    s32 has_color;      // set when the slicer had a colour override
+    u32 weapon_handle; // the slicer weapon's item id; the copy hides once it is unequipped
+    s32 has_color;     // set when the slicer had a colour override
 };
+
 LAYOUT_ASSERT(TSlicerHistorySize, sizeof(TSlicerHistory) == 0x60);
 
 #endif

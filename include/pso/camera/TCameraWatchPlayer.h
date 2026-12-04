@@ -12,6 +12,7 @@ public:
     virtual void apply_camera_params(s32 pass);
     virtual void run_task();
 };
+
 LAYOUT_ASSERT(TCameraWatchPlayer_size, sizeof(TCameraWatchPlayer) == 0x6C);
 
 #endif

@@ -17,5 +17,11 @@ void free_player_data_load_buffer(void) {
         player_data_load_buffer = NULL;
     }
 }
-void load_player_data() { init_memcard(0, 0, player_data_load_buffer, 0); }
-u8 *get_player_data_load_buffer() {  return player_data_load_buffer; }
+
+void load_player_data() {
+    init_memcard(0, 0, player_data_load_buffer, 0);
+}
+
+u8 *get_player_data_load_buffer() {
+    return player_data_load_buffer;
+}

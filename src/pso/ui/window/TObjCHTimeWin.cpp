@@ -17,7 +17,10 @@ TObjCHTimeWin::TObjCHTimeWin(TObject *parent) : TObject(parent) {
 
 TObjCHTimeWin::~TObjCHTimeWin() {}
 
-void TObjCHTimeWin::init_timer(void) { TWindowCtrl::create_alt_timer(); TWindowCtrl::set_timer_window_time(TObjCHTimeWin::timer_value); }
+void TObjCHTimeWin::init_timer(void) {
+    TWindowCtrl::create_alt_timer();
+    TWindowCtrl::set_timer_window_time(TObjCHTimeWin::timer_value);
+}
 
 void TObjCHTimeWin::run_task() {
     if (timer_created != 0) {

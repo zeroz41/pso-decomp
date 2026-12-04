@@ -21,31 +21,23 @@
 #include "AngleUnits.h"
 
 const NpcCameraDestination fixed_npc_camera_destination_table[20] = {
-    {-158.0f, 15.0f, 269.0f, -165.0f, 19.0f, 287.0f},
-    {-206.0f, 15.0f, 262.0f, -210.0f, 18.0f, 290.0f},
-    {-226.0f, 13.0f, 231.0f, -240.0f, 19.0f, 244.0f},
-    {-127.0f, 12.0f, 240.0f, -114.0f, 24.0f, 276.0f},
-    {-256.0f, 12.0f, -32.0f, -271.0f, 15.0f, -19.0f},
-    {184.4f, 11.8f, 330.8f, 174.0f, 17.5f, 353.1f},
-    {208.6f, 15.1f, -281.4f, 219.4f, 23.0f, -308.2f},
-    {-4.8f, 11.7f, -2015.1f, 0.4f, 20.0f, -2032.5f},
-    {-34.7f, 14.5f, -1994.0f, -58.0f, 18.8f, -2004.0f},
-    {33.9f, 12.7f, -1996.6f, 71.4f, 22.4f, -2006.6f},
-    {-158.8f, 13.5f, -125.4f, -189.3f, 19.8f, -150.5f},
-    {-144.6f, 13.0f, -187.0f, -170.4f, 19.9f, -214.1f},
-    {-93.0f, 14.6f, -197.7f, -99.8f, 20.0f, -236.8f},
-    {-91.5f, 13.1f, -110.0f, -62.0f, 20.0f, -110.0f},
-    {-122.0f, 12.7f, -73.8f, -164.3f, 21.9f, -26.6f},
-    {-1.0f, 13.0f, 209.9f, -56.0f, 20.0f, 202.8f},
-    {-0.58f, 12.0f, -210.3f, -32.26f, 16.64f, -221.77f},
-    {-10000.0f, 48.0f, -198.4f, -10000.0f, 46.5f, -236.3f},
-    {-10039.4f, 43.3f, -176.9f, -10063.5f, 53.8f, -212.1f},
-    {-9953.2f, 42.4f, -168.1f, -9924.0f, 50.0f, -183.9f},
+    { -158.0f, 15.0f, 269.0f, -165.0f, 19.0f, 287.0f },       { -206.0f, 15.0f, 262.0f, -210.0f, 18.0f, 290.0f },
+    { -226.0f, 13.0f, 231.0f, -240.0f, 19.0f, 244.0f },       { -127.0f, 12.0f, 240.0f, -114.0f, 24.0f, 276.0f },
+    { -256.0f, 12.0f, -32.0f, -271.0f, 15.0f, -19.0f },       { 184.4f, 11.8f, 330.8f, 174.0f, 17.5f, 353.1f },
+    { 208.6f, 15.1f, -281.4f, 219.4f, 23.0f, -308.2f },       { -4.8f, 11.7f, -2015.1f, 0.4f, 20.0f, -2032.5f },
+    { -34.7f, 14.5f, -1994.0f, -58.0f, 18.8f, -2004.0f },     { 33.9f, 12.7f, -1996.6f, 71.4f, 22.4f, -2006.6f },
+    { -158.8f, 13.5f, -125.4f, -189.3f, 19.8f, -150.5f },     { -144.6f, 13.0f, -187.0f, -170.4f, 19.9f, -214.1f },
+    { -93.0f, 14.6f, -197.7f, -99.8f, 20.0f, -236.8f },       { -91.5f, 13.1f, -110.0f, -62.0f, 20.0f, -110.0f },
+    { -122.0f, 12.7f, -73.8f, -164.3f, 21.9f, -26.6f },       { -1.0f, 13.0f, 209.9f, -56.0f, 20.0f, 202.8f },
+    { -0.58f, 12.0f, -210.3f, -32.26f, 16.64f, -221.77f },    { -10000.0f, 48.0f, -198.4f, -10000.0f, 46.5f, -236.3f },
+    { -10039.4f, 43.3f, -176.9f, -10063.5f, 53.8f, -212.1f }, { -9953.2f, 42.4f, -168.1f, -9924.0f, 50.0f, -183.9f },
 };
 
 s32 fixed_npc_camera_active;
 
-s32 get_camera_override_flags() { return camera_override_flags; }
+s32 get_camera_override_flags() {
+    return camera_override_flags;
+}
 
 Vec *TCameraCtrl::get_split_pos(s32 view) {
     return &split_pos[view];
@@ -88,6 +80,7 @@ TCameraController *TCameraFixed::create() {
 
 #pragma push
 #pragma opt_common_subs off
+
 TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObject(parent) {
     Vec d;
     f32 dist;
@@ -113,6 +106,7 @@ TCameraPan::TCameraPan(Vec *goal, s32 frames, s32 hold, TObject *parent) : TObje
     frame = 0;
     set_fixed_camera_override(&camera_ctrl_instance->pos, &camera_ctrl_instance->tgt);
 }
+
 #pragma pop
 
 TCameraPan::~TCameraPan() {

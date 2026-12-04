@@ -26,14 +26,12 @@
 
 const char *bm_fs_obj_tombo_model_names[2] = { "fs_obj_tombo.gj", NULL };
 const char *bm_fs_obj_tombo_motion_names[2] = { "fs_obj_tombo.njm", NULL };
-BmlResourceDescriptor bm_fs_obj_tombo_resource_descriptor = {
-    "bm_fs_obj_tombo.bml", bm_fs_obj_tombo_model_names, bm_fs_obj_tombo_motion_names, 1, 1
-};
+BmlResourceDescriptor bm_fs_obj_tombo_resource_descriptor = { "bm_fs_obj_tombo.bml", bm_fs_obj_tombo_model_names,
+                                                              bm_fs_obj_tombo_motion_names, 1, 1 };
 const char *fs_obj_ex_entombo_model_names[2] = { "fs_obj_ex_entombo.gj", NULL };
 const char *fs_obj_ex_entombo_motion_names[2] = { "fs_obj_ex_entombo.njm", NULL };
-BmlResourceDescriptor fs_obj_ex_entombo_resource_descriptor = {
-    "fs_obj_ex_entombo.bml", fs_obj_ex_entombo_model_names, fs_obj_ex_entombo_motion_names, 1, 1
-};
+BmlResourceDescriptor fs_obj_ex_entombo_resource_descriptor = { "fs_obj_ex_entombo.bml", fs_obj_ex_entombo_model_names,
+                                                                fs_obj_ex_entombo_motion_names, 1, 1 };
 
 const char *TODragonfly::class_name = "TODragonfly";
 const char *TODragonflyCave01::class_name = "TODragonflyCave01";
@@ -102,7 +100,8 @@ void TODragonfly::update_idle() {
     } else {
         wait = wait_timer;
         wait_timer = wait + 1;
-        if (30.0f < (f32)wait && pick_random_destination(scale.y * __fmsubs(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f)) == 1) {
+        if (30.0f < (f32)wait &&
+            pick_random_destination(scale.y * __fmsubs(2.0f, (1.0f / 32768.0f) * (f32)rand(), 1.0f)) == 1) {
             object_state = 1;
             wait_timer = 0;
         }

@@ -12,8 +12,8 @@ struct TAdMultiConfirmGC : public TObject {
     TAdMultiConfirmGC(TObject *parent);
     virtual ~TAdMultiConfirmGC();
     u32 state;
-    u32 count;                          // players taking part
-    s32 ids[4];                         // multiplayer slot of each of them
+    u32 count;  // players taking part
+    s32 ids[4]; // multiplayer slot of each of them
     TAdChrSelPlayerGC *players[4];
     TAdGuideTxtGC *guide;
     TAdMultiOkGC *ok;

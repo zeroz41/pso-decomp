@@ -32,18 +32,16 @@
 extern "C" {
 BmlResource *TObjCGrass_bml_resource;
 
-const char *bm_ene_cgrass_model_names[2] = {"re1c_b_cgrass_base.nj", NULL};
-const char *bm_ene_cgrass_motion_names[2] = {"re1c_b_cgrass_base.njm", NULL};
+const char *bm_ene_cgrass_model_names[2] = { "re1c_b_cgrass_base.nj", NULL };
+const char *bm_ene_cgrass_motion_names[2] = { "re1c_b_cgrass_base.njm", NULL };
 BmlResourceDescriptor bm_ene_cgrass_resource_descriptor = {
     "bm_ene_cgrass.bml", bm_ene_cgrass_model_names, bm_ene_cgrass_motion_names, 1, 1,
 };
-TObjMotionAction cgrass_action_desc[1] = {{MOTION_MODE_LOOP, 0, 0, 4.0f, 0x1}};
+TObjMotionAction cgrass_action_desc[1] = { { MOTION_MODE_LOOP, 0, 0, 4.0f, 0x1 } };
 // inferred: the class name pointer the TObjCGrass constructor stores in the object's name field
 const char *c_grass_name = "TObjCGrass";
-const NpcAnimationBinding cgrass_anim_binding = {NULL, cgrass_action_desc, 0, 0, 1};
-
+const NpcAnimationBinding cgrass_anim_binding = { NULL, cgrass_action_desc, 0, 0, 1 };
 }
-
 
 TObjCGrass::TObjCGrass(Vec origin, s32 count, s32 lifetime) : TObjMotion(tl_06) {
     CsnHit *hit;
@@ -68,38 +66,41 @@ TObjCGrass::TObjCGrass(Vec origin, s32 count, s32 lifetime) : TObjMotion(tl_06) 
         fragments = NULL;
     }
     {
-    s32 i;
-    for (i = 0; i < fragment_count; i++) {
-        s32 a;
-        Vec v;
-        VecCopy(&fragments[i].position, &position);
-        v.x = 0.0f;
-        v.y = (1.0f / 32768.0f) * (f32)rand();
-        v.z = __fmadds(1.0f / 32768.0f, (f32)rand(), 1.0f);
-        a = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-        fragments[i].yaw = a;
-        push_matrix_from(identity_matrix);
-        rotate_matrix_y(0, a);
-        rotate_vector_by_matrix(0, &v, &fragments[i].velocity);
-        pop_matrices(1);
-        fragments[i].flags = 0;
-    }
+        s32 i;
+        for (i = 0; i < fragment_count; i++) {
+            s32 a;
+            Vec v;
+            VecCopy(&fragments[i].position, &position);
+            v.x = 0.0f;
+            v.y = (1.0f / 32768.0f) * (f32)rand();
+            v.z = __fmadds(1.0f / 32768.0f, (f32)rand(), 1.0f);
+            a = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+            fragments[i].yaw = a;
+            push_matrix_from(identity_matrix);
+            rotate_matrix_y(0, a);
+            rotate_vector_by_matrix(0, &v, &fragments[i].velocity);
+            pop_matrices(1);
+            fragments[i].flags = 0;
+        }
     }
     remaining_frames = lifetime;
 }
 
 TObjCGrass::~TObjCGrass() {
-    if (fragments != NULL) { delete[] fragments; }
+    if (fragments != NULL) {
+        delete[] fragments;
+    }
 }
 
 extern "C" {
 
 void TObjCGrass::load_resources() {
     if (TObjEneDD::check_v2_mode()) {
-        TObjCGrass_bml_resource = (BmlResource *)load_enemy_bml_resource_named(
-            &bm_ene_cgrass_resource_descriptor, "bm_ene_cgrass_a.bml");
+        TObjCGrass_bml_resource =
+            (BmlResource *)load_enemy_bml_resource_named(&bm_ene_cgrass_resource_descriptor, "bm_ene_cgrass_a.bml");
     } else {
-        BmlResource *archive = new BmlResource(1, (BmlResourceDescriptor *)&bm_ene_cgrass_resource_descriptor, 0, 0, NULL);
+        BmlResource *archive =
+            new BmlResource(1, (BmlResourceDescriptor *)&bm_ene_cgrass_resource_descriptor, 0, 0, NULL);
         TObjCGrass_bml_resource = archive;
     }
     NpcAnimationBinding binding = cgrass_anim_binding;

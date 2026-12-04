@@ -23,7 +23,7 @@
 #include <string.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
 
-static const f32 enter_password_item_rect_table[2][2] = {{155.0f, 231.0f}, {155.0f, 251.0f}};
+static const f32 enter_password_item_rect_table[2][2] = { { 155.0f, 231.0f }, { 155.0f, 251.0f } };
 const char *TAdEnterPasswordGC::class_name = "TAdEnterPasswordGC";
 
 typedef void (TAdEnterPasswordGC::*StateHandler)();
@@ -83,87 +83,73 @@ void TAdEnterPasswordGC::open_keyboard_window(void *arg) {
 }
 
 void TAdEnterPasswordGC::update_password_input(void *arg) {
-  char *buf = password_entry_keyboard_control->realloc_buffer();
-  s32 prev;
-  int cur;
-  if (((len == 0) && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) || ((len == 0) && test_controller_flag_4c_color(&controller_input_state.keyboard, 2)))
-  {
+    char *buf = password_entry_keyboard_control->realloc_buffer();
+    s32 prev;
+    int cur;
+    if (((len == 0) && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) ||
+        ((len == 0) && test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
+        delete[] buf;
+        memset(&TAdEnterPasswordGC::input_buffer.value, 0, 9);
+        pending_dispatch_state = 2;
+        password_entry_dispatch_state = 4;
+        return;
+    }
+    prev_input_valid = input_valid;
+    if (password_entry_keyboard_control != 0) {
+        if (password_entry_keyboard_control->is_confirmed()) {
+            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+                password_entry_keyboard_control->clear_keyboard_flag60_bit1();
+                input_valid = 0;
+                if (select_cursor != NULL) {
+                    select_cursor->lock_navigation();
+                }
+            } else if (TAdEnterSerialAccessGC::forward_input(this, 2, buf) == 0) {
+                password_entry_keyboard_control->clear_keyboard_flag60_bit1();
+                play_sound_effect(0x53F06, 0, 0, 0);
+            } else {
+                input_valid = 1;
+                if (select_cursor != NULL) {
+                    select_cursor->request_navigation_unlock();
+                }
+            }
+        } else {
+            input_valid = 0;
+            if (select_cursor != NULL) {
+                select_cursor->lock_navigation();
+            }
+        }
+    }
+    prev = prev_input_valid;
+    cur = input_valid;
+    if (prev != cur) {
+        if (cur != 0) {
+            if (select_cursor != NULL) {
+                select_cursor->reset_entries();
+                select_cursor->append_entry(enter_password_item_rect_table[1]);
+            }
+        } else if (select_cursor != NULL) {
+            select_cursor->reset_entries();
+            select_cursor->append_entry(enter_password_item_rect_table[0]);
+        }
+    }
+    if ((select_cursor->confirmation_result() == 1) && password_entry_keyboard_control->is_confirmed()) {
+        strncpy((char *)&TAdEnterPasswordGC::input_buffer.value, buf, 9);
+        TAdEnterSerialAccessGC::set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 2);
+        pending_dispatch_state = 3;
+        password_entry_dispatch_state = 4;
+    }
+    len = strlen(buf);
     delete[] buf;
-    memset(&TAdEnterPasswordGC::input_buffer.value, 0, 9);
-    pending_dispatch_state = 2;
-    password_entry_dispatch_state = 4;
-    return;
-  }
-  prev_input_valid = input_valid;
-  if (password_entry_keyboard_control != 0)
-  {
-    if (password_entry_keyboard_control->is_confirmed())
-    {
-      if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2))
-      {
-        password_entry_keyboard_control->clear_keyboard_flag60_bit1();
-        input_valid = 0;
-        if (select_cursor != NULL)
-        {
-          select_cursor->lock_navigation();
-        }
-      }
-      else
-        if (TAdEnterSerialAccessGC::forward_input(this, 2, buf) == 0)
-      {
-        password_entry_keyboard_control->clear_keyboard_flag60_bit1();
-        play_sound_effect(0x53F06, 0, 0, 0);
-      }
-      else
-      {
-        input_valid = 1;
-        if (select_cursor != NULL)
-        {
-          select_cursor->request_navigation_unlock();
-        }
-      }
-    }
-    else
-    {
-      input_valid = 0;
-      if (select_cursor != NULL)
-      {
-        select_cursor->lock_navigation();
-      }
-    }
-  }
-  prev = prev_input_valid;
-  cur = input_valid;
-  if (prev != cur)
-  {
-    if (cur != 0)
-    {
-      if (select_cursor != NULL)
-      {
-        select_cursor->reset_entries();
-        select_cursor->append_entry(enter_password_item_rect_table[1]);
-      }
-    }
-    else
-      if (select_cursor != NULL)
-    {
-      select_cursor->reset_entries();
-      select_cursor->append_entry(enter_password_item_rect_table[0]);
-    }
-  }
-  if ((select_cursor->confirmation_result() == 1) && password_entry_keyboard_control->is_confirmed())
-  {
-    strncpy((char *)&TAdEnterPasswordGC::input_buffer.value, buf, 9);
-    TAdEnterSerialAccessGC::set_entered_value(TAdEnterSerialAccessGC::get_serial_seed(), 2);
-    pending_dispatch_state = 3;
-    password_entry_dispatch_state = 4;
-  }
-  len = strlen(buf);
-  delete[] buf;
 }
-void TAdEnterPasswordGC::request_transition(void *arg) { TAdMultiChgGameModeGC::open_lic_agreement_scene(); }
 
-void TAdEnterPasswordGC::open_sn_ak_pass_confirm(void *arg) { TAdMultiChgGameModeGC::open_sn_ak_pass_confirm_scene(); }
+void TAdEnterPasswordGC::request_transition(void *arg) {
+    TAdMultiChgGameModeGC::open_lic_agreement_scene();
+}
+
+void TAdEnterPasswordGC::open_sn_ak_pass_confirm(void *arg) {
+    TAdMultiChgGameModeGC::open_sn_ak_pass_confirm_scene();
+}
 
 void TAdEnterPasswordGC::close_window_and_destroy(void *arg) {
     s32 tick;
@@ -187,6 +173,7 @@ void TAdEnterPasswordGC::close_window_and_destroy(void *arg) {
 }
 
 void TAdEnterPasswordGC::render() {
-    if (TMainTask::get_render_pass() == 1) { return;
+    if (TMainTask::get_render_pass() == 1) {
+        return;
     }
 }

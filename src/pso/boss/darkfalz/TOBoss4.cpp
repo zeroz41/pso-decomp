@@ -27,10 +27,15 @@
 #include "AngleUnits.h"
 
 const char *bm_o_boss4_model_names[7] = {
-    "df_obj_bird.gj", "df_obj_iwa_l.gj", "df_obj_iwa_m.gj", "df_obj_iwa_s1.gj",
-    "df_obj_iwa_s2.gj", "fd_obj810_df2_tower.gj", NULL,
+    "df_obj_bird.gj",
+    "df_obj_iwa_l.gj",
+    "df_obj_iwa_m.gj",
+    "df_obj_iwa_s1.gj",
+    "df_obj_iwa_s2.gj",
+    "fd_obj810_df2_tower.gj",
+    NULL,
 };
-const char *bm_o_boss4_motion_names[2] = {"df_obj_bird.njm", NULL};
+const char *bm_o_boss4_motion_names[2] = { "df_obj_bird.njm", NULL };
 BmlResourceDescriptor bm_o_boss4_resource_descriptor = {
     "bm_o_boss4.bml", bm_o_boss4_model_names, bm_o_boss4_motion_names, 6, 1,
 };
@@ -40,10 +45,14 @@ const char *TOBoss4Tower::class_name = "TOBoss4Tower";
 const char *TOBoss4Rock::class_name = "TOBoss4Rock";
 BmlResource *TOBoss4::model_resource;
 
-const TOBoss4BirdFormation boss4_bird_vec_table = {{
-    {0.0f, 0.0f, 0.0f},     {-10.0f, 5.0f, -10.0f}, {10.0f, 0.0f, -10.0f},
-    {-20.0f, 5.0f, -20.0f}, {0.0f, 0.0f, -20.0f},   {20.0f, 5.0f, -20.0f},
-}};
+const TOBoss4BirdFormation boss4_bird_vec_table = { {
+    { 0.0f, 0.0f, 0.0f },
+    { -10.0f, 5.0f, -10.0f },
+    { 10.0f, 0.0f, -10.0f },
+    { -20.0f, 5.0f, -20.0f },
+    { 0.0f, 0.0f, -20.0f },
+    { 20.0f, 5.0f, -20.0f },
+} };
 
 TOBoss4::TOBoss4() : TObjBase(tl_05) {
     m_name = class_name;
@@ -51,8 +60,7 @@ TOBoss4::TOBoss4() : TObjBase(tl_05) {
     model_radius = 0.0f;
 }
 
-TOBoss4::~TOBoss4() {
-}
+TOBoss4::~TOBoss4() {}
 
 void TOBoss4::load_static_resource() {
     BmlResource *resource = new BmlResource(1, &bm_o_boss4_resource_descriptor, 0, 0, NULL);
@@ -160,8 +168,8 @@ void TOBoss4Bird::run_task() {
     case 1:
         VecCopy(&scratch_vec, &target);
         subtract_vector(&scratch_vec, &position);
-        rotation.y = approach_angle_limited(
-            rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z)), 0x100);
+        rotation.y = approach_angle_limited(rotation.y,
+                                            (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z)), 0x100);
         scratch_vec2.x = scratch_vec2.y = 0.0f;
         scratch_vec2.z = speed;
         push_matrix_from(&identity_matrix);
@@ -185,8 +193,7 @@ TOBoss4Tower::TOBoss4Tower(ObjectSetData *set_data) {
     texlist = get_bml_texlist(model_resource, 5);
 }
 
-TOBoss4Tower::~TOBoss4Tower() {
-}
+TOBoss4Tower::~TOBoss4Tower() {}
 
 void TOBoss4Tower::render() {
     if (update_object_view_visibility(view_range, model_radius) != 0) {

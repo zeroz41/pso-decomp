@@ -6,6 +6,7 @@
 struct ObjectSetData;
 
 typedef void *(*ObjectFactoryFunction)(ObjectSetData *placement);
+
 struct ObjectFactoryEntry {
     s16 type;
     ObjectFactoryFunction create;
@@ -14,6 +15,6 @@ struct ObjectFactoryEntry {
 };
 
 extern "C" {
-extern ObjectFactoryEntry* floor_object_factory_tables[AREA_COUNT];
+extern ObjectFactoryEntry *floor_object_factory_tables[AREA_COUNT];
 }
 #endif

@@ -67,7 +67,12 @@ void init_download_state() {
     game_heap = new THeap(0x4000, 0x20);
 }
 
-void destroy_game_heap() { process_pending_resources(); safe_free(async_file_read_sector_buffer); free_chr_select_data(); delete game_heap; }
+void destroy_game_heap() {
+    process_pending_resources();
+    safe_free(async_file_read_sector_buffer);
+    free_chr_select_data();
+    delete game_heap;
+}
 
 void process_async_file_reads(void) {
     switch (async_file_read_state) {
@@ -81,7 +86,8 @@ void process_async_file_reads(void) {
                     async_file_read_texture_buffer = tmp_buf_use_req("FSVR_READPVM");
                     if (async_file_read_texture_buffer != NULL) {
                         lobby_download_state_ptr = ADXF_Open(async_file_read_current_request->name, 0);
-                        ADXF_ReadNw(lobby_download_state_ptr, async_file_read_current_request->count, async_file_read_texture_buffer);
+                        ADXF_ReadNw(lobby_download_state_ptr, async_file_read_current_request->count,
+                                    async_file_read_texture_buffer);
                         async_file_read_state = 3;
                     }
                 } else if (async_file_read_current_request->flags & 4) {
@@ -90,7 +96,8 @@ void process_async_file_reads(void) {
                     AdxfHandle *h = lobby_download_state_ptr = ADXF_Open(async_file_read_current_request->name, 0);
                     if (h != 0) {
                         if (async_file_read_current_request->count > 1) {
-                            ADXF_ReadNw(h, async_file_read_current_request->count - 1, async_file_read_current_request->dst);
+                            ADXF_ReadNw(h, async_file_read_current_request->count - 1,
+                                        async_file_read_current_request->dst);
                             async_file_read_state = 1;
                         } else {
                             ADXF_ReadNw(h, 1, async_file_read_sector_buffer);
@@ -190,7 +197,8 @@ s32 request_file_read(const char *filename, void *destination, s32 *completion, 
     return entry->size;
 }
 
-s32 create_named_entry(const char *name, void *buffer, AsyncFileReadCallback callback, const void *params, void **request) {
+s32 create_named_entry(const char *name, void *buffer, AsyncFileReadCallback callback, const void *params,
+                       void **request) {
     AsyncFileReadRequest *entry;
     AdxfHandle *file;
 
@@ -230,7 +238,8 @@ void process_pending_resources(void) {
     }
 }
 
-s32 create_file_load_entry(const char *name, NJS_TEXLIST *texture, AsyncFileReadCallback callback, const void *params, void **request) {
+s32 create_file_load_entry(const char *name, NJS_TEXLIST *texture, AsyncFileReadCallback callback, const void *params,
+                           void **request) {
     AsyncFileReadRequest *entry;
     AdxfHandle *file;
 
@@ -271,7 +280,10 @@ void pop_and_close() {
     async_file_read_current_request = next;
 }
 
-void destroy_instance() { ADXF_Close(lobby_download_state_ptr); lobby_download_state_ptr = 0; }
+void destroy_instance() {
+    ADXF_Close(lobby_download_state_ptr);
+    lobby_download_state_ptr = 0;
+}
 
 void notify_and_close() {
     s32 *completion = async_file_read_current_request->completion;
@@ -329,6 +341,10 @@ void pump_frames() {
     }
 }
 
-void *alloc_from_heap(size_t size) { return game_heap->heap_alloc(size); }
+void *alloc_from_heap(size_t size) {
+    return game_heap->heap_alloc(size);
+}
 
-void free_static_buffer(void *ptr) { game_heap->heap_free(ptr); }
+void free_static_buffer(void *ptr) {
+    game_heap->heap_free(ptr);
+}

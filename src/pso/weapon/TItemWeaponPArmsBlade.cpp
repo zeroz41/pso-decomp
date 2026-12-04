@@ -6,9 +6,14 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 #include <stdlib.h>
-s16 TItemWeaponPArmsBlade::get_photon_color_id() { return this->photon_color_id; }
 
-void TItemWeaponPArmsBlade::set_photon_color_id(s16 v) { this->photon_color_id = v; }
+s16 TItemWeaponPArmsBlade::get_photon_color_id() {
+    return this->photon_color_id;
+}
+
+void TItemWeaponPArmsBlade::set_photon_color_id(s16 v) {
+    this->photon_color_id = v;
+}
 
 TItemWeaponPArmsBlade::~TItemWeaponPArmsBlade() {}
 
@@ -52,5 +57,5 @@ void TItemWeaponPArmsBlade::draw_held_model() {
 }
 
 s32 TItemWeaponPArmsBlade::is_rand_below_threshold() {
-    return (u32)__cntlzw((((1.0f / 32768.0f) * (f32) rand()) < 0.3f)) >> 5;
+    return (u32)__cntlzw((((1.0f / 32768.0f) * (f32)rand()) < 0.3f)) >> 5;
 }

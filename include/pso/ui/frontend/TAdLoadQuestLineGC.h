@@ -14,8 +14,13 @@ struct QuestLineRect {
 };
 
 // The rectangle lists of each state; the draw functions copy one to the stack before drawing it.
-struct QuestLineRects6 { QuestLineRect items[6]; };
-struct QuestLineRects2 { QuestLineRect items[2]; };
+struct QuestLineRects6 {
+    QuestLineRect items[6];
+};
+
+struct QuestLineRects2 {
+    QuestLineRect items[2];
+};
 
 class TAdLoadQuestLineGC : public TObject {
 public:

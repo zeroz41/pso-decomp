@@ -13,11 +13,12 @@ public:
     void init_launch(Vec *pos, TObjBase *owner, s32 slot);
     virtual void update_body_colliders();
     // Set by init_launch and followed by move_mine (names inferred):
-    TObjBase *owner;     // the object the mine rides on
-    s32 slot;           // its launch slot, 0-2
-    Vec owner_offset;   // where it sits relative to the owner
-    Vec direction;      // its launch direction
+    TObjBase *owner;  // the object the mine rides on
+    s32 slot;         // its launch slot, 0-2
+    Vec owner_offset; // where it sits relative to the owner
+    Vec direction;    // its launch direction
 };
+
 LAYOUT_ASSERT(TBoss2TargetMine_size, sizeof(TBoss2TargetMine) == 0x410);
 
 #endif

@@ -13,16 +13,16 @@ class TParticleCtrl;
 // The kind's parameter block (kind_params, from dispatch_shared_handler_a); the field layout is
 // shared with TObjEneMe1GeeParams.
 struct TObjEneMe1CanadinParams {
-    f32 melee_speed;          // chase step of the melee attack
-    f32 ranged_power;         // power of the discharge (deliver_discharge_attack)
-    f32 self_destruct_power;  // power of the self-destruct blast
+    f32 melee_speed;         // chase step of the melee attack
+    f32 ranged_power;        // power of the discharge (deliver_discharge_attack)
+    f32 self_destruct_power; // power of the self-destruct blast
     u8 pad_c[0xC];
-    s32 aim_time;             // ranged attack: frames the beam tracks the target
-    s32 fire_delay;           // ranged attack: frames from the end of the aim to the discharge
-    s32 shot_interval;        // ranged attack: frames after a shot before the next aim
-    s32 shots_per_attack;     // ranged attack: shots before the attack ends
-    s32 hurt_wait_time;       // hurt state: frames of the last stage
-    s32 group_size;           // members per attack group (spawn_members, remove_member)
+    s32 aim_time;         // ranged attack: frames the beam tracks the target
+    s32 fire_delay;       // ranged attack: frames from the end of the aim to the discharge
+    s32 shot_interval;    // ranged attack: frames after a shot before the next aim
+    s32 shots_per_attack; // ranged attack: shots before the attack ends
+    s32 hurt_wait_time;   // hurt state: frames of the last stage
+    s32 group_size;       // members per attack group (spawn_members, remove_member)
 };
 
 struct TObjEneMe1Canadin : public TObjEneDD_ST {
@@ -64,7 +64,7 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     s32 move_action;
     s32 attack_delay;
     s32 attack_count;
-    TObjEneMe1Canadin_EffLight *eff_light;  // created in setup_enemy, queued in the dtor
+    TObjEneMe1Canadin_EffLight *eff_light; // created in setup_enemy, queued in the dtor
     s32 pad_40c;
     s32 alt_model_color;
     Vec node_points[7];
@@ -76,12 +76,12 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     s32 pad_47c;
     s32 orbit_angle_step;
     // Scratch of the attack states, shared with the TObjEneMe1Gee twin at the same place.
-    f32 work_speed;         // melee: approach step; orbit: climb step; hurt: fall speed; move forward: x step
-    f32 orbit_radius;       // orbit: radius; melee: climb step; hurt: fall acceleration; move forward: z step
-    f32 orbit_radius_step;  // orbit: radius step towards 70
-    Vec work_point;         // ranged attack: aim point; orbit: direction from the target
+    f32 work_speed;        // melee: approach step; orbit: climb step; hurt: fall speed; move forward: x step
+    f32 orbit_radius;      // orbit: radius; melee: climb step; hurt: fall acceleration; move forward: z step
+    f32 orbit_radius_step; // orbit: radius step towards 70
+    Vec work_point;        // ranged attack: aim point; orbit: direction from the target
     TObjEneMe1Canadin_EffLine *eff_line;
-    TParticleCtrl *particle_emitter;  // queued for destruction in the dtor
+    TParticleCtrl *particle_emitter; // queued for destruction in the dtor
     NJS_ARGB core_color;
     s32 core_color_packed;
     s32 fade_mode;
@@ -125,7 +125,7 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     void state_melee_attack(s32 msg);
     void state_ranged_attack(s32 msg);
     void state_appear(s32 msg);
-    s32 is_hover_low();  // hover_offset < 20; gates the melee contact checks (name inferred)
+    s32 is_hover_low(); // hover_offset < 20; gates the melee contact checks (name inferred)
     s32 find_attack_target(f32 *out, f32 squared_range);
     void clear_melee_body_flags();
     void set_melee_body_flags();
@@ -138,7 +138,8 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     void start_fade_sequence(s32 sequence);
     void deliver_discharge_attack(Vec *pos);
     void order_activation_now();
-    TObjChara *get_attacking_target();  // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
+    // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
+    TObjChara *get_attacking_target();
     void wake_leader();
     void hover_toward(f32 height);
     void approach_hover_y(f32 height);

@@ -63,22 +63,23 @@ public:
     // Empty.
     static void free_state();
     // Size 0x94 (create's operator new).
-    s32 phase;          // index into run_task's phase handlers
+    s32 phase;            // index into run_task's phase handlers
     PiecewiseCurve curve; // update_phase_motion's sideways sway
-    s32 sway_state;     // update_phase_motion's switch (0..3)
-    f32 sway_sign;      // 1.0 or -1.0, the sway direction
-    f32 segment_x;      // get_segment_x: a segment's position.x
-    f32 scroll_offset;  // update_spawn_timer adds scroll_speed, spawns a segment per 800
-    f32 scroll_speed;   // get_scroll_speed: a segment's z step per frame
+    s32 sway_state;       // update_phase_motion's switch (0..3)
+    f32 sway_sign;        // 1.0 or -1.0, the sway direction
+    f32 segment_x;        // get_segment_x: a segment's position.x
+    f32 scroll_offset;    // update_spawn_timer adds scroll_speed, spawns a segment per 800
+    f32 scroll_speed;     // get_scroll_speed: a segment's z step per frame
     u8 pad_60[0x10];
     s32 spawn_index;    // update_spawn_timer's index into its spawn table
     s32 dust_timer;     // update_dust_spawn spawns a TObjBoss7Dust every 30 frames
     Vec kind4_position; // copy_position: the kind-4 segment's position; phase 2 starts when its z < 1
     f32 half_length;
-    TObject *tunnel_col; // the TObjBoss7TunnelCol the constructor creates
+    TObject *tunnel_col;   // the TObjBoss7TunnelCol the constructor creates
     TObject *effect_nodes; // parent of the segments spawn creates
     TObject *render_nodes; // parent of the three TObjBoss7TunnelNode; render walks its children
 };
+
 LAYOUT_ASSERT(TObjBoss7Tunnel_size, sizeof(TObjBoss7Tunnel) == 0x94);
 
 // count + index list; the TObjBoss7TunnelSegment constructor copies both into the segment it builds

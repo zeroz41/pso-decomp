@@ -19,7 +19,7 @@ const char *TBoss8DragonColli_C::name = "TBoss8DragonColli_C";
 const char *TBoss8DragonColli::name = "TBoss8DragonColli";
 
 CollisionBody boss8_collision_segment_desc = {
-    {0.0f, 0.0f, 0.0f}, 25.0f, 0.0f, 0, 0x8003,
+    { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x8003,
 };
 
 TBoss8DragonColli_C::TBoss8DragonColli_C(TObject *parent, s32 count, Vec *offset, f32 scale) : TObjCollidable(parent) {
@@ -59,12 +59,14 @@ TBoss8DragonColli_C::~TBoss8DragonColli_C() {
 
 void TBoss8DragonColli_C::set_segment_flags() {
     s32 i;
-    for (i = 0; i < body_count; i++) bodies[i].flags |= 1;
+    for (i = 0; i < body_count; i++)
+        bodies[i].flags |= 1;
 }
 
 void TBoss8DragonColli_C::clear_segment_flags() {
     s32 i;
-    for (i = 0; i < body_count; i++) bodies[i].flags &= ~1;
+    for (i = 0; i < body_count; i++)
+        bodies[i].flags &= ~1;
 }
 
 // Places the chain at local_position from pos turned by angle and enables its bodies.
@@ -80,9 +82,11 @@ void TBoss8DragonColli_C::enable_at(Vec *pos, s32 angle) {
     set_segment_flags();
 }
 
-void TBoss8DragonColli_C::disable() { clear_segment_flags(); }
+void TBoss8DragonColli_C::disable() {
+    clear_segment_flags();
+}
 
-void TBoss8DragonColli_C::render() {  }
+void TBoss8DragonColli_C::render() {}
 
 TBoss8DragonColli::TBoss8DragonColli(TObject *parent) : TObject(parent) {
     Vec offset;

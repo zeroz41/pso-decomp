@@ -24,18 +24,15 @@
 
 #include "pso/object/base/TObjCharaHelpers.h"
 
-
 #include "pso/system/task/TObject.h"
 
-static const f32 ancient01_one[1] = {1.0f};
+static const f32 ancient01_one[1] = { 1.0f };
 
-static const f32 ancient01_zero[1] = {0.0f};
+static const f32 ancient01_zero[1] = { 0.0f };
 
 #include "pso/player/TObjPlayer.h"
 
-
 #include "pso/system/vector.h"
-
 
 #include "pso/enemy/panarms/TObjEnePanarms.h"
 
@@ -53,8 +50,6 @@ static const f32 ancient01_zero[1] = {0.0f};
 s32 container_ancient01_effect_id_table[2];
 
 s32 container_ancient01_open_effect_table[2];
-
-
 
 const char *fe_obj_h_s_konte_model_names[3] = { "fe_obj_h_s_konte.gj", "fe_obj_h_s_konte2.gj", NULL };
 
@@ -77,9 +72,9 @@ CollisionBody container_ancient01_collision_body_parts = {
 };
 
 TObjMotionAction container_ancient01_anim_table[3] = {
-    {MOTION_MODE_LOOP, 0, 0, 1.0f, 0x1},
-    {MOTION_MODE_LOOP, 0, 0, 6.0f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4},
+    { MOTION_MODE_LOOP, 0, 0, 1.0f, 0x1 },
+    { MOTION_MODE_LOOP, 0, 0, 6.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x4 },
 };
 
 // The constructors install these names (TObject::m_name).
@@ -96,9 +91,7 @@ const char *container_ancient01_r_name = "TContainerAncient01R";
 
 #include <ginja/MatrixStack.h>
 
-
 #include "pso/npc/TObjNpcEnemy.h"
-
 
 #include "pso/render/RenderFadeState.h"
 
@@ -117,11 +110,15 @@ const char *container_ancient01_r_name = "TContainerAncient01R";
 BmlResource *container_ancient01_bml_resource;
 BmlResource *container_ancient01_r_bml_resource;
 
-s32 TContainerAncient01::roll_physical_accuracy(TObjChara *, s32, f32) { return 1; }
+s32 TContainerAncient01::roll_physical_accuracy(TObjChara *, s32, f32) {
+    return 1;
+}
 
-s32 TContainerAncient01::try_start_action(TObjChara *, s32, f32) { return 1; }
+s32 TContainerAncient01::try_start_action(TObjChara *, s32, f32) {
+    return 1;
+}
 
-void TContainerAncient01::apply_knockback_from_attacker(TObjBase *, f32) {  }
+void TContainerAncient01::apply_knockback_from_attacker(TObjBase *, f32) {}
 
 f32 TContainerAncient01::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
     receive_physical_attack(NULL, ancient01_one[0]);
@@ -132,13 +129,19 @@ BmlResource *TContainerAncient01::get_bml_resource() {
     return container_ancient01_bml_resource;
 }
 
-int TContainerAncient01::get_table_entry(int a0) {  return container_ancient01_effect_id_table[a0]; }
+int TContainerAncient01::get_table_entry(int a0) {
+    return container_ancient01_effect_id_table[a0];
+}
 
-s32 TContainerAncient01R::roll_physical_accuracy(TObjChara *, s32, f32) { return 1; }
+s32 TContainerAncient01R::roll_physical_accuracy(TObjChara *, s32, f32) {
+    return 1;
+}
 
-s32 TContainerAncient01R::try_start_action(TObjChara *, s32, f32) { return 1; }
+s32 TContainerAncient01R::try_start_action(TObjChara *, s32, f32) {
+    return 1;
+}
 
-void TContainerAncient01R::apply_knockback_from_attacker(TObjBase *, f32) {  }
+void TContainerAncient01R::apply_knockback_from_attacker(TObjBase *, f32) {}
 
 f32 TContainerAncient01R::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
     receive_physical_attack(NULL, ancient01_one[0]);
@@ -155,12 +158,12 @@ TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_dat
     this->motion_list = container_ancient01_bml_resource->motions;
     this->requested_action = 0;
     this->set_animation((this->requested_action));
-    this->set_requested_action((int) (this->requested_action));
-    this->actorFlags = (s32) (this->actorFlags | 0x60000000);
+    this->set_requested_action((int)(this->requested_action));
+    this->actorFlags = (s32)(this->actorFlags | 0x60000000);
     init_collision_body_parts(this, &container_ancient01_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
-    center.y = (f32) __fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
+    center.y = (f32)__fmadds(container_ancient01_collision_body_parts.offset.y, 0.5f, center.y);
     VecCopy(&body_center, &center);
     this->mode = 0;
     this->init_state_vectors();
@@ -188,8 +191,8 @@ void TContainerAncient01::load_resources() {
     NpcAnimationBinding prm = container_ancient_anim_binding;
     prm.motions = container_ancient01_bml_resource->motions;
     TObjNpcEnemy::register_animated_ginja(0x3B, get_bml_model(container_ancient01_bml_resource, 0),
-                                             get_bml_texlist(container_ancient01_bml_resource, 0), &prm,
-                                             10.0f, ancient01_zero[0]);
+                                          get_bml_texlist(container_ancient01_bml_resource, 0), &prm, 10.0f,
+                                          ancient01_zero[0]);
 }
 
 void TContainerAncient01::release_static_resource() {
@@ -207,7 +210,7 @@ void TContainerAncient01::run_task() {
     f32 frame_timer;
     f32 y;
     if (!check_demo_mode()) {
-        if ((s32) this->opened == 0) {
+        if ((s32)this->opened == 0) {
             switch (this->mode) {
             case 0:
                 this->update_wait_for_player();
@@ -220,23 +223,23 @@ void TContainerAncient01::run_task() {
                 break;
             default:
                 this->mode = 0;
-                this->requested_action = (s16) this->mode;
-                this->frame_timer = (f32) (-1.0f);
+                this->requested_action = (s16)this->mode;
+                this->frame_timer = (f32)(-1.0f);
                 this->update_wait_for_player();
                 break;
             }
             frame_timer = this->frame_timer;
-            this->frame_timer = (f32) (frame_timer + ancient01_one[0]);
+            this->frame_timer = (f32)(frame_timer + ancient01_one[0]);
             submit_cursor_candidate(this, -1);
         } else {
             y = this->open_scale.y;
             if (y <= 0.2f) {
-                position.y = (f32) (position.y - 0.025f);
+                position.y = (f32)(position.y - 0.025f);
                 if (position.y <= (-10.0f * this->open_scale.y)) {
                     this->TObject::queue_destruction();
                 }
             } else {
-                this->open_scale.y = (f32) (y - 0.025f);
+                this->open_scale.y = (f32)(y - 0.025f);
             }
         }
     }
@@ -255,7 +258,7 @@ void TContainerAncient01::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        if ((s32) this->opened != 0) {
+        if ((s32)this->opened != 0) {
             scale_current_matrix(&this->open_scale.x);
         }
         if (check_demo_mode() == 1) {
@@ -271,7 +274,9 @@ s32 TContainerAncient01::select_melee_contact_body(TObjChara *target, f32) {
     return xyz_distance_squared(&target->position, &position) < 400.0f;
 }
 
-int TContainerAncient01::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }
+int TContainerAncient01::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+    return 1;
+}
 
 f32 TContainerAncient01::receive_direct_attack(TObjBase *, DirectAttackPayload payload, CollisionBody *, s32, s32) {
     s32 kind;
@@ -286,7 +291,7 @@ f32 TContainerAncient01::receive_direct_attack(TObjBase *, DirectAttackPayload p
 f32 TContainerAncient01::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
 
-    if ((u16) this->entity_id >= 0x1000U) {
+    if ((u16)this->entity_id >= 0x1000U) {
         reset_state();
         if ((this->set_entry != NULL) && (access_object_saved_state(&saved_state, 1) != 0)) {
             saved_state.flags = 1;
@@ -320,19 +325,22 @@ void TContainerAncient01::apply_saved_state(QuestObjectEntry *state, s32 live) {
         this->opened = 1;
     }
 }
+
 void TContainerAncient01::init_state_vectors() {
-    this->wait_limit = (f32) (300.0f + (this->scale.x - ancient01_one[0]));
-    this->active_limit = (f32) (210.0f + (this->scale.y - ancient01_one[0]));
-    this->range = (f32) (400.0f + (this->scale.z - ancient01_one[0]));
+    this->wait_limit = (f32)(300.0f + (this->scale.x - ancient01_one[0]));
+    this->active_limit = (f32)(210.0f + (this->scale.y - ancient01_one[0]));
+    this->range = (f32)(400.0f + (this->scale.z - ancient01_one[0]));
     this->spawns_per_second = this->set_params[2] + 4;
     VecCopy(&this->lower_effect_position, &this->position);
-    this->lower_effect_position.y = (f32) (this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
+    this->lower_effect_position.y =
+        (f32)(this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
     VecCopy(&this->upper_effect_position, &this->lower_effect_position);
-    this->upper_effect_position.y = (f32) __fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
+    this->upper_effect_position.y =
+        (f32)__fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
     this->opened = 0;
-    this->open_scale.x = (f32) ancient01_one[0];
-    this->open_scale.y = (f32) ancient01_one[0];
-    this->open_scale.z = (f32) ancient01_one[0];
+    this->open_scale.x = (f32)ancient01_one[0];
+    this->open_scale.y = (f32)ancient01_one[0];
+    this->open_scale.z = (f32)ancient01_one[0];
 }
 
 void TContainerAncient01::update_wait_for_player() {
@@ -359,18 +367,17 @@ void TContainerAncient01::update_wait_for_player() {
         this->frame_timer = -1.0f;
     }
 }
+
 void TContainerAncient01::update_spawning() {
-  advance_animation();
-  if (((u32)this->frame_timer % 15) == 0)
-  {
-    spawn_effect(&this->lower_effect_position, 125);
-  }
-  if (60.0f <= (this->frame_timer))
-  {
-    this->mode = 2;
-    this->requested_action = this->mode;
-    this->frame_timer = (f32) (-1.0f);
-  }
+    advance_animation();
+    if (((u32)this->frame_timer % 15) == 0) {
+        spawn_effect(&this->lower_effect_position, 125);
+    }
+    if (60.0f <= (this->frame_timer)) {
+        this->mode = 2;
+        this->requested_action = this->mode;
+        this->frame_timer = (f32)(-1.0f);
+    }
 }
 
 void TContainerAncient01::update_blast() {
@@ -418,7 +425,11 @@ void TContainerAncient01::update_blast() {
     }
 }
 
-void TContainerAncient01::reset_state() { this->mode = 0; this->requested_action = this->mode; this->frame_timer = -1.0f; }
+void TContainerAncient01::reset_state() {
+    this->mode = 0;
+    this->requested_action = this->mode;
+    this->frame_timer = -1.0f;
+}
 
 void TContainerAncient01::attack_nearby_players(f32 range) {
     u16 i;
@@ -440,6 +451,7 @@ void TContainerAncient01::attack_nearby_players(f32 range) {
 void TContainerAncient01::spawn_effect(const Vec *position, s32 effect_id) {
     spawn_particle_effect(position, effect_id);
 }
+
 TContainerAncient01R::TContainerAncient01R(TObject *parent, ObjectSetData *set_data) : TObjChara(parent) {
     m_name = container_ancient01_r_name;
     apply_object_set_data(set_data);
@@ -460,6 +472,7 @@ TContainerAncient01R::TContainerAncient01R(TObject *parent, ObjectSetData *set_d
     mode = 0;
     init_positions();
 }
+
 TContainerAncient01R::~TContainerAncient01R() {
     unregister_object_by_id();
     free_collision_body_parts(this);
@@ -471,7 +484,9 @@ void TContainerAncient01R::init_table_entries() {
     container_ancient01_open_effect_table[1] = TContainerAncient01::get_table_entry(1);
 }
 
-void TContainerAncient01R::free_resources() { container_ancient01_r_bml_resource = NULL; }
+void TContainerAncient01R::free_resources() {
+    container_ancient01_r_bml_resource = NULL;
+}
 
 void *TContainerAncient01R::create(ObjectSetData *parent) {
     return new TContainerAncient01R(tl_05, parent);
@@ -481,7 +496,7 @@ void TContainerAncient01R::run_task() {
     f32 frame_timer;
     f32 y;
     if (!check_demo_mode()) {
-        if ((s32) this->opened == 0) {
+        if ((s32)this->opened == 0) {
             switch (this->mode) {
             case 0:
                 this->check_open_trigger();
@@ -494,23 +509,23 @@ void TContainerAncient01R::run_task() {
                 break;
             default:
                 this->mode = 0;
-                this->requested_action = (s16) this->mode;
-                this->frame_timer = (f32) (-1.0f);
+                this->requested_action = (s16)this->mode;
+                this->frame_timer = (f32)(-1.0f);
                 this->check_open_trigger();
                 break;
             }
             frame_timer = this->frame_timer;
-            this->frame_timer = (f32) (frame_timer + ancient01_one[0]);
+            this->frame_timer = (f32)(frame_timer + ancient01_one[0]);
             submit_cursor_candidate(this, -1);
         } else {
             y = this->open_scale.y;
             if (y <= 0.2f) {
-                position.y = (f32) (position.y - 0.025f);
+                position.y = (f32)(position.y - 0.025f);
                 if (position.y <= (-10.0f * this->open_scale.y)) {
                     this->TObject::queue_destruction();
                 }
             } else {
-                this->open_scale.y = (f32) (y - 0.025f);
+                this->open_scale.y = (f32)(y - 0.025f);
             }
         }
     }
@@ -529,7 +544,7 @@ void TContainerAncient01R::render() {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
-        if ((s32) this->opened != 0) {
+        if ((s32)this->opened != 0) {
             scale_current_matrix(&this->open_scale.x);
         }
         if (check_demo_mode() == 1) {
@@ -545,7 +560,9 @@ s32 TContainerAncient01R::select_melee_contact_body(TObjChara *target, f32) {
     return xyz_distance_squared(&target->position, &position) < 400.0f;
 }
 
-int TContainerAncient01R::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }
+int TContainerAncient01R::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+    return 1;
+}
 
 f32 TContainerAncient01R::receive_direct_attack(TObjBase *, DirectAttackPayload payload, CollisionBody *, s32, s32) {
     s32 kind;
@@ -559,7 +576,7 @@ f32 TContainerAncient01R::receive_direct_attack(TObjBase *, DirectAttackPayload 
 
 f32 TContainerAncient01R::receive_physical_attack(TObjChara *, f32) {
     QuestObjectEntry saved_state;
-    if ((u16) this->entity_id >= 0x1000U) {
+    if ((u16)this->entity_id >= 0x1000U) {
         this->hit_count = (this->hit_count + 1);
         if ((this->set_entry != NULL) && (access_object_saved_state(&saved_state, 1) != 0)) {
             saved_state.flags = this->hit_count;
@@ -595,25 +612,29 @@ void TContainerAncient01R::apply_saved_state(QuestObjectEntry *state, s32 live) 
         this->opened = 1;
     }
 }
+
 void TContainerAncient01R::init_positions() {
-    this->wait_limit = (f32) (300.0f + (this->scale.x - ancient01_one[0]));
-    this->active_limit = (f32) (210.0f + (this->scale.y - ancient01_one[0]));
-    this->range = (f32) (400.0f + (this->scale.z - ancient01_one[0]));
+    this->wait_limit = (f32)(300.0f + (this->scale.x - ancient01_one[0]));
+    this->active_limit = (f32)(210.0f + (this->scale.y - ancient01_one[0]));
+    this->range = (f32)(400.0f + (this->scale.z - ancient01_one[0]));
     this->spawns_per_second = (this->set_params[2] + 4);
     VecCopy(&this->lower_effect_position, &this->position);
-    this->lower_effect_position.y = (f32) (this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
+    this->lower_effect_position.y =
+        (f32)(this->lower_effect_position.y + container_ancient01_collision_body_parts.offset.y);
     VecCopy(&this->upper_effect_position, &this->lower_effect_position);
-    this->upper_effect_position.y = (f32) __fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
+    this->upper_effect_position.y =
+        (f32)__fmadds(1.25f, container_ancient01_collision_body_parts.offset.y, this->upper_effect_position.y);
     this->opened = 0;
-    this->open_scale.x = (f32) ancient01_one[0];
-    this->open_scale.y = (f32) ancient01_one[0];
-    this->open_scale.z = (f32) ancient01_one[0];
-    this->hp = (s16) this->rotation.z;
-    if ((s16) this->hp < 1) {
+    this->open_scale.x = (f32)ancient01_one[0];
+    this->open_scale.y = (f32)ancient01_one[0];
+    this->open_scale.z = (f32)ancient01_one[0];
+    this->hp = (s16)this->rotation.z;
+    if ((s16)this->hp < 1) {
         this->hp = 1;
     }
     this->hit_count = 0;
 }
+
 void TContainerAncient01R::check_open_trigger() {
     s32 hit;
     u16 i;
@@ -641,17 +662,15 @@ void TContainerAncient01R::check_open_trigger() {
 }
 
 void TContainerAncient01R::update_spawning() {
-  advance_animation();
-  if (((u32)this->frame_timer % 15) == 0)
-  {
-    trigger_spawn(&this->lower_effect_position, 125);
-  }
-  if (60.0f <= (this->frame_timer))
-  {
-    this->mode = 2;
-    this->requested_action = this->mode;
-    this->frame_timer = (f32) (-1.0f);
-  }
+    advance_animation();
+    if (((u32)this->frame_timer % 15) == 0) {
+        trigger_spawn(&this->lower_effect_position, 125);
+    }
+    if (60.0f <= (this->frame_timer)) {
+        this->mode = 2;
+        this->requested_action = this->mode;
+        this->frame_timer = (f32)(-1.0f);
+    }
 }
 
 void TContainerAncient01R::update_blast() {
@@ -700,7 +719,11 @@ void TContainerAncient01R::update_blast() {
     }
 }
 
-void TContainerAncient01R::reset_state() { this->mode = 0; this->requested_action = this->mode; this->frame_timer = -1.0f; }
+void TContainerAncient01R::reset_state() {
+    this->mode = 0;
+    this->requested_action = this->mode;
+    this->frame_timer = -1.0f;
+}
 
 void TContainerAncient01R::attack_nearby_players(f32 range) {
     u16 i;

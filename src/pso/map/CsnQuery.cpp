@@ -32,8 +32,9 @@ CsnGroup *csn_query_groups[256];
 __declspec(section ".data") CsnHit csn_hit_storage;
 WallRayResult csn_query_map_object;
 
-
-void alloc_wall_query_buffer(void) { wall_query_scene_buffer = new WallPolygon[512]; }
+void alloc_wall_query_buffer(void) {
+    wall_query_scene_buffer = new WallPolygon[512];
+}
 
 void free_wall_query_buffer(void) {
     if (wall_query_scene_buffer != NULL) {
@@ -195,6 +196,7 @@ void WallPolygon::copy_wall_polygon(const CsnFace *source) {
     __memcpy(&face.center, &source->center, sizeof(Vec));
     face.radius = source->radius;
 }
+
 #pragma pop
 
 s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
@@ -304,45 +306,41 @@ CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to) {
 }
 
 CsnGroup *select_ground_query_groups(const Vec *origin, u32 mask) {
-  const volatile Vec *position = origin;
-  f32 dx;
-  f32 dz;
-  f32 r;
-  int capacityReached;
-  s32 count = 0;
-  CsnGroup **input;
-  CsnGroup *group;
-  float zSquared;
-  CsnGroup **output;
-  float zDelta;
-  input = TObjMapCsn::get_collision_controller()->get_collision_groups();
-  output = csn_query_groups;
-  while ((group = *(input++)) != 0)
-  {
-    if (group->flags & mask)
-    {
-      const volatile f32 *groupZ = &group->center.z;
-      f32 centerZ = *groupZ;
-      zDelta = centerZ - position->z;
-      dz = zDelta;
-      r = group->radius;
-      r = r * r;
-      dx = group->center.x - position->x;
-      zSquared = dz * dz;
-      if (__fmadds(dx, dx, zSquared) <= r)
-      {
-        count++;
-        capacityReached = count >= 256;
-        if (capacityReached)
-        {
-          break;
+    const volatile Vec *position = origin;
+    f32 dx;
+    f32 dz;
+    f32 r;
+    int capacityReached;
+    s32 count = 0;
+    CsnGroup **input;
+    CsnGroup *group;
+    float zSquared;
+    CsnGroup **output;
+    float zDelta;
+    input = TObjMapCsn::get_collision_controller()->get_collision_groups();
+    output = csn_query_groups;
+    while ((group = *(input++)) != 0) {
+        if (group->flags & mask) {
+            const volatile f32 *groupZ = &group->center.z;
+            f32 centerZ = *groupZ;
+            zDelta = centerZ - position->z;
+            dz = zDelta;
+            r = group->radius;
+            r = r * r;
+            dx = group->center.x - position->x;
+            zSquared = dz * dz;
+            if (__fmadds(dx, dx, zSquared) <= r) {
+                count++;
+                capacityReached = count >= 256;
+                if (capacityReached) {
+                    break;
+                }
+                *(output++) = group;
+            }
         }
-        *(output++) = group;
-      }
     }
-  }
-  *output = 0;
-  return csn_query_groups[0];
+    *output = 0;
+    return csn_query_groups[0];
 }
 
 CsnGroup *refill_csn_candidate_cache(Vec *origin, CsnGroup **out_groups, u32 mask) {
@@ -563,192 +561,179 @@ s32 query_wall_segment(Vec *from, Vec *to, u32 mask, CsnContact *hit) {
 
 // Drops a vertical ray from origin through the faces of the listed groups and
 // records the nearest ground contact plus one contact per special surface bit.
-#define GT_DOWN (-10000.0f)  /* ray length downwards */
-#define GT_TMAX 2.0f       /* no hit yet */
-#define GT_EPS_NY (1e-5f)    /* skip walls (normal y) */
-#define GT_EPS_EDGE (-1e-4f) /* edge test tolerance */
+#define GT_DOWN     (-10000.0f) /* ray length downwards */
+#define GT_TMAX     2.0f        /* no hit yet */
+#define GT_EPS_NY   (1e-5f)     /* skip walls (normal y) */
+#define GT_EPS_EDGE (-1e-4f)    /* edge test tolerance */
 
 #pragma push
 #pragma fp_contract on
+
 s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg) {
-  Vec *origin = origin_arg;
-  u32 mask = mask_arg;
-  u32 m10;
-  u32 m4;
-  u32 m2;
-  f32 ax;
-  u32 m8;
-  u32 mz;
-  s32 i;
-  s32 count;
-  Vec *verts;
-  CsnFace *poly;
-  CsnContact *hits;
-  CsnModel *mesh;
-  Vec tmp;
-  f32 minT;
-  f32 ox;
-  f32 oy;
-  f32 oz;
-  CsnContact *hit;
-  CsnHit *hdr;
-  csn_hit_storage.hit_mask = 0;
-  hdr = &csn_hit_storage;
-  hits = csn_hit_storage.contact;
-  minT = GT_TMAX;
-  scratch_vec5.x = origin->x;
-  scratch_vec5.y = GT_DOWN + origin->y;
-  scratch_vec5.z = origin->z;
-  vsub(origin, &scratch_vec5, &tmp);
-  ox = origin->x;
-  oy = origin->y;
-  oz = origin->z;
-  m10 = mask & 0x10;
-  m4 = mask & 0x4;
-  m2 = mask & 0x2;
-  m8 = mask & 0x8;
-  mz = mask & (~0x1E);
-  for (; (*list_arg) != 0; list_arg++)
-  {
-    mesh = (*list_arg)->model;
-    count = mesh->face_count;
-    poly = mesh->faces;
-    verts = mesh->vertices;
-    for (i = 0; i < count; i++, poly++)
-    {
-      f32 dx;
-      f32 nx;
-      f32 ny;
-      f32 nz;
-      f32 k;
-      f32 t;
-      f32 ay;
-      f32 az;
-      f32 bx;
-      f32 bz;
-      f32 cx;
-      f32 cz;
-      Vec *a;
-      Vec *b;
-      Vec *c;
-      f32 hy;
-      f32 dz;
-      if (!(poly->flags & mask))
-      {
-        continue;
-      }
-      dx = poly->center.x - ox;
-      t = poly->radius * poly->radius;
-      dz = (0, poly->center.z - oz);
-      if (FUSED_MUL_ADD(dx, dx, (dz * dz)) > t)
-      {
-        continue;
-      }
-      if (poly->normal.y < GT_EPS_NY)
-      {
-        continue;
-      }
-      a = &verts[poly->vertex[0]];
-      b = &verts[poly->vertex[1]];
-      c = &verts[poly->vertex[2]];
-      if (((a->y > oy) && (b->y > oy)) && (c->y > oy))
-      {
-        continue;
-      }
-      ax = a->x - ox;
-      az = a->z - oz;
-      bx = b->x - ox;
-      bz = b->z - oz;
-      if (FUSED_MUL_SUB(az, bx, (ax * bz)) < GT_EPS_EDGE)
-      {
-        continue;
-      }
-      cx = c->x - ox;
-      cz = c->z - oz;
-      if (FUSED_MUL_SUB(bz, cx, (bx * cz)) < GT_EPS_EDGE)
-      {
-        continue;
-      }
-      if (FUSED_MUL_SUB(cz, ax, (cx * az)) < GT_EPS_EDGE)
-      {
-        continue;
-      }
-      ny = poly->normal.y;
-      nx = poly->normal.x;
-      nz = poly->normal.z;
-      k = GT_DOWN;
-      ay = a->y - oy;
-      t = FUSED_NEG_ADD_MUL(FUSED_MUL_ADD(ax, poly->normal.x, (ay * ny)), az, poly->normal.z) / (k * ny);
-      t = -t;
-      if (m10 && (poly->flags & 0x10))
-      {
-        hdr->hit_mask |= 0x10;
-        hit = &hits[1];
-        hit->point.x = ox;
-        hit->point.y = __fmadds(GT_DOWN, t, oy);
-        hit->point.z = oz;
-        hit->normal.x = nx;
-        hit->normal.y = ny;
-        hit->normal.z = nz;
-        hit->flags = poly->flags;
-      }
-      if (m4 && (poly->flags & 0x4))
-      {
-        hdr->hit_mask |= 0x4;
-        hit = &hits[2];
-        hit->point.x = ox;
-        hit->point.y = __fmadds(GT_DOWN, t, oy);
-        hit->point.z = oz;
-        hit->normal.x = nx;
-        hit->normal.y = ny;
-        hit->normal.z = nz;
-        hit->flags = poly->flags;
-      }
-      if (m2 && (poly->flags & 0x2))
-      {
-        hdr->hit_mask |= 0x2;
-        hit = &hits[3];
-        hit->point.x = ox;
-        hit->point.y = __fmadds(GT_DOWN, t, oy);
-        hit->point.z = oz;
-        hit->normal.x = nx;
-        hit->normal.y = ny;
-        hit->normal.z = nz;
-        hit->flags = poly->flags;
-      }
-      if (m8 && (poly->flags & 0x8))
-      {
-        hdr->hit_mask |= 0x8;
-        hit = &hits[4];
-        hit->point.x = ox;
-        hit->point.y = __fmadds(GT_DOWN, t, oy);
-        hit->point.z = oz;
-        hit->normal.x = nx;
-        hit->normal.y = ny;
-        hit->normal.z = nz;
-        hit->flags = poly->flags;
-      }
-      if ((poly->flags & mz) && (t < minT))
-      {
-        minT = t;
-        hdr->hit_mask |= 0x1;
-        hit = &hits[0];
-        hit->point.x = ox;
-        hit->point.y = __fmadds(GT_DOWN, t, oy);
-        hit->point.z = oz;
-        hit->normal.x = nx;
-        hit->normal.y = ny;
-        hit->normal.z = nz;
-        hit->flags = poly->flags;
-      }
-      csn_debug_hook_hit_record(hdr);
-      csn_debug_hook_contact_color(hit, &debug_color_blue);
+    Vec *origin = origin_arg;
+    u32 mask = mask_arg;
+    u32 m10;
+    u32 m4;
+    u32 m2;
+    f32 ax;
+    u32 m8;
+    u32 mz;
+    s32 i;
+    s32 count;
+    Vec *verts;
+    CsnFace *poly;
+    CsnContact *hits;
+    CsnModel *mesh;
+    Vec tmp;
+    f32 minT;
+    f32 ox;
+    f32 oy;
+    f32 oz;
+    CsnContact *hit;
+    CsnHit *hdr;
+    csn_hit_storage.hit_mask = 0;
+    hdr = &csn_hit_storage;
+    hits = csn_hit_storage.contact;
+    minT = GT_TMAX;
+    scratch_vec5.x = origin->x;
+    scratch_vec5.y = GT_DOWN + origin->y;
+    scratch_vec5.z = origin->z;
+    vsub(origin, &scratch_vec5, &tmp);
+    ox = origin->x;
+    oy = origin->y;
+    oz = origin->z;
+    m10 = mask & 0x10;
+    m4 = mask & 0x4;
+    m2 = mask & 0x2;
+    m8 = mask & 0x8;
+    mz = mask & (~0x1E);
+    for (; (*list_arg) != 0; list_arg++) {
+        mesh = (*list_arg)->model;
+        count = mesh->face_count;
+        poly = mesh->faces;
+        verts = mesh->vertices;
+        for (i = 0; i < count; i++, poly++) {
+            f32 dx;
+            f32 nx;
+            f32 ny;
+            f32 nz;
+            f32 k;
+            f32 t;
+            f32 ay;
+            f32 az;
+            f32 bx;
+            f32 bz;
+            f32 cx;
+            f32 cz;
+            Vec *a;
+            Vec *b;
+            Vec *c;
+            f32 hy;
+            f32 dz;
+            if (!(poly->flags & mask)) {
+                continue;
+            }
+            dx = poly->center.x - ox;
+            t = poly->radius * poly->radius;
+            dz = (0, poly->center.z - oz);
+            if (FUSED_MUL_ADD(dx, dx, (dz * dz)) > t) {
+                continue;
+            }
+            if (poly->normal.y < GT_EPS_NY) {
+                continue;
+            }
+            a = &verts[poly->vertex[0]];
+            b = &verts[poly->vertex[1]];
+            c = &verts[poly->vertex[2]];
+            if (((a->y > oy) && (b->y > oy)) && (c->y > oy)) {
+                continue;
+            }
+            ax = a->x - ox;
+            az = a->z - oz;
+            bx = b->x - ox;
+            bz = b->z - oz;
+            if (FUSED_MUL_SUB(az, bx, (ax * bz)) < GT_EPS_EDGE) {
+                continue;
+            }
+            cx = c->x - ox;
+            cz = c->z - oz;
+            if (FUSED_MUL_SUB(bz, cx, (bx * cz)) < GT_EPS_EDGE) {
+                continue;
+            }
+            if (FUSED_MUL_SUB(cz, ax, (cx * az)) < GT_EPS_EDGE) {
+                continue;
+            }
+            ny = poly->normal.y;
+            nx = poly->normal.x;
+            nz = poly->normal.z;
+            k = GT_DOWN;
+            ay = a->y - oy;
+            t = FUSED_NEG_ADD_MUL(FUSED_MUL_ADD(ax, poly->normal.x, (ay * ny)), az, poly->normal.z) / (k * ny);
+            t = -t;
+            if (m10 && (poly->flags & 0x10)) {
+                hdr->hit_mask |= 0x10;
+                hit = &hits[1];
+                hit->point.x = ox;
+                hit->point.y = __fmadds(GT_DOWN, t, oy);
+                hit->point.z = oz;
+                hit->normal.x = nx;
+                hit->normal.y = ny;
+                hit->normal.z = nz;
+                hit->flags = poly->flags;
+            }
+            if (m4 && (poly->flags & 0x4)) {
+                hdr->hit_mask |= 0x4;
+                hit = &hits[2];
+                hit->point.x = ox;
+                hit->point.y = __fmadds(GT_DOWN, t, oy);
+                hit->point.z = oz;
+                hit->normal.x = nx;
+                hit->normal.y = ny;
+                hit->normal.z = nz;
+                hit->flags = poly->flags;
+            }
+            if (m2 && (poly->flags & 0x2)) {
+                hdr->hit_mask |= 0x2;
+                hit = &hits[3];
+                hit->point.x = ox;
+                hit->point.y = __fmadds(GT_DOWN, t, oy);
+                hit->point.z = oz;
+                hit->normal.x = nx;
+                hit->normal.y = ny;
+                hit->normal.z = nz;
+                hit->flags = poly->flags;
+            }
+            if (m8 && (poly->flags & 0x8)) {
+                hdr->hit_mask |= 0x8;
+                hit = &hits[4];
+                hit->point.x = ox;
+                hit->point.y = __fmadds(GT_DOWN, t, oy);
+                hit->point.z = oz;
+                hit->normal.x = nx;
+                hit->normal.y = ny;
+                hit->normal.z = nz;
+                hit->flags = poly->flags;
+            }
+            if ((poly->flags & mz) && (t < minT)) {
+                minT = t;
+                hdr->hit_mask |= 0x1;
+                hit = &hits[0];
+                hit->point.x = ox;
+                hit->point.y = __fmadds(GT_DOWN, t, oy);
+                hit->point.z = oz;
+                hit->normal.x = nx;
+                hit->normal.y = ny;
+                hit->normal.z = nz;
+                hit->flags = poly->flags;
+            }
+            csn_debug_hook_hit_record(hdr);
+            csn_debug_hook_contact_color(hit, &debug_color_blue);
+        }
     }
 
-  }
-
-  return hdr->hit_mask & 1;
+    return hdr->hit_mask & 1;
 }
+
 #pragma pop
 
 s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const Vec *d, f32 radius, f32 hsq, f32 inv) {
@@ -785,17 +770,25 @@ s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const 
     }
     return dist <= radius * radius;
 }
+
 #undef GT_DOWN
 #undef GT_TMAX
 #undef GT_EPS_NY
 #undef GT_EPS_EDGE
-void csn_debug_hook_segment(const Vec *, const Vec *) {  }
-void csn_debug_hook_origin_vector(const Vec *) {  }
-void csn_debug_hook_query_begin(void) {  }
-// name is the calling query's own name, such as "csnLookAt()".
-void csn_debug_hook_query_name(const char *name) {  }
-void csn_debug_hook_group_list(CsnGroup *const *groups) {  }
-void csn_debug_hook_hit_record(CsnHit *hit) {  }
-void csn_debug_hook_contact_color(CsnContact *contact, NJS_ARGB *color) {  }
 
-void csn_debug_hook_under_query(void) {  }
+void csn_debug_hook_segment(const Vec *, const Vec *) {}
+
+void csn_debug_hook_origin_vector(const Vec *) {}
+
+void csn_debug_hook_query_begin(void) {}
+
+// name is the calling query's own name, such as "csnLookAt()".
+void csn_debug_hook_query_name(const char *name) {}
+
+void csn_debug_hook_group_list(CsnGroup *const *groups) {}
+
+void csn_debug_hook_hit_record(CsnHit *hit) {}
+
+void csn_debug_hook_contact_color(CsnContact *contact, NJS_ARGB *color) {}
+
+void csn_debug_hook_under_query(void) {}

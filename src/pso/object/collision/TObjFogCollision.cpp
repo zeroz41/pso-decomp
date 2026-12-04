@@ -38,16 +38,15 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-
 const char *fog_collision_name = "TObjFogCollision";
 const char *fog_collision_switch_name = "TObjFogCollisionSwitch";
 const char *fog_collision_poison_name = "TObjFogCollisionPoison";
-
 
 void *TObjFogCollision::create(ObjectSetData *set) {
     void *o = new TObjFogCollision(tl_05, set);
     return o;
 }
+
 TObjFogCollision::TObjFogCollision(TObject *parent, ObjectSetData *set) : TObjBase(parent) {
     m_name = fog_collision_name;
     ((TObjFogCollision *)(((u8 *)this)))->apply_object_set_data(set);
@@ -56,14 +55,15 @@ TObjFogCollision::TObjFogCollision(TObject *parent, ObjectSetData *set) : TObjBa
     ((TObject *)(((u8 *)this)))->disallow_rendering();
 }
 
-TObjFogCollision::~TObjFogCollision() {
+TObjFogCollision::~TObjFogCollision() {}
 
+int TObjFogCollision::debug_text_enabled() {
+    return 0;
 }
 
-int TObjFogCollision::debug_text_enabled() { return 0; }
-int TObjFogCollision::debug_draw_enabled() { return 0; }
-
-
+int TObjFogCollision::debug_draw_enabled() {
+    return 0;
+}
 
 void TObjFogCollision::init_params() {
     s32 level;
@@ -131,9 +131,9 @@ void TObjFogCollision::render() {
 void TObjFogCollision::draw_volume() {
     f32 s;
     if (this->update_object_view_visibility(150.0f, this->scale.x) != 0) {
-        NJS_ARGB c0 = {0.7f, 0.5f, 0.5f, 0.5f};
-        NJS_ARGB c3 = {0.2f, 0.5f, 0.5f, 0.5f};
-        NJS_ARGB cd = {0.5f, 0.5f, 1.0f, 1.0f};
+        NJS_ARGB c0 = { 0.7f, 0.5f, 0.5f, 0.5f };
+        NJS_ARGB c3 = { 0.2f, 0.5f, 0.5f, 0.5f };
+        NJS_ARGB cd = { 0.5f, 0.5f, 1.0f, 1.0f };
         saved_model_render_flags = model_render_flags;
         copy_argb(&saved_model_draw_color, &model_material_color);
         saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
@@ -175,11 +175,7 @@ TObjFogCollisionSwitch::TObjFogCollisionSwitch(TObject *parent, ObjectSetData *s
     m_name = fog_collision_switch_name;
 }
 
-
-TObjFogCollisionSwitch::~TObjFogCollisionSwitch() {
-
-}
-
+TObjFogCollisionSwitch::~TObjFogCollisionSwitch() {}
 
 void TObjFogCollisionSwitch::init_params() {
     s32 switch_id;
@@ -229,7 +225,8 @@ void *TObjFogCollisionPoison::create(ObjectSetData *set) {
     return new TObjFogCollisionPoison(tl_05, set);
 }
 
-TObjFogCollisionPoison::TObjFogCollisionPoison(TObject *parent, ObjectSetData *set) : TObjFogCollisionSwitch(parent, set) {
+TObjFogCollisionPoison::TObjFogCollisionPoison(TObject *parent, ObjectSetData *set)
+    : TObjFogCollisionSwitch(parent, set) {
     u16 i;
     TObject *ticker_parent = this;
     m_name = fog_collision_poison_name;
@@ -243,17 +240,13 @@ TObjFogCollisionPoison::TObjFogCollisionPoison(TObject *parent, ObjectSetData *s
     }
 }
 
-
-TObjFogCollisionPoison::~TObjFogCollisionPoison() {
-
-}
-
+TObjFogCollisionPoison::~TObjFogCollisionPoison() {}
 
 void TObjFogCollisionPoison::init_params() {
     f32 multiplier;
 
-    this->poison_damage = (s32) floor_to_float(this->scale.y);
-    switch ((s32) game_difficulty_selection) {
+    this->poison_damage = (s32)floor_to_float(this->scale.y);
+    switch ((s32)game_difficulty_selection) {
     default:
     case 0:
         multiplier = 1.0f;
@@ -268,7 +261,7 @@ void TObjFogCollisionPoison::init_params() {
         multiplier = 6.0f;
         break;
     }
-    this->poison_damage = (s32) ((f32) this->poison_damage * multiplier);
+    this->poison_damage = (s32)((f32)this->poison_damage * multiplier);
 }
 
 void TObjFogCollisionPoison::run_task() {
@@ -280,7 +273,6 @@ void TObjFogCollisionPoison::run_task() {
     }
 }
 
-
 // ---- poison area sounds, damage and the per-client fog managers ----
 
 // inferred: name pointer of TObjFogCollision_Manager (its string is the class name; the
@@ -288,7 +280,6 @@ void TObjFogCollisionPoison::run_task() {
 const char *TObjFogCollision_Manager::class_name = "TObjFogCollision_Manager";
 
 TObjFogCollision_Manager *fog_collision_poison_instances[12];
-
 
 void TObjFogCollisionPoison::play_poison_sound() {
     switch (get_current_floor_area()) {
@@ -323,7 +314,7 @@ void TObjFogCollisionPoison::play_poison_persistent_sound() {
 }
 
 void TObjFogCollisionPoison::record_poison_hit(u16 client) {
-    record_fog_collision_hit(client, this->set_params[0], (s32)((int) ((u8) (this->set_params[1] == 0))));
+    record_fog_collision_hit(client, this->set_params[0], (s32)((int)((u8)(this->set_params[1] == 0))));
 }
 
 void TObjFogCollisionPoison::apply_poison_damage(s32 client) {
@@ -343,7 +334,7 @@ s32 TObjFogCollisionPoison::check_switch() {
     s32 switch_mode;
 
     switch_mode = get_switch_mode();
-    return (u8)((u8) (switch_mode == is_current_floor_switch_set((u16) this->set_params[2])));
+    return (u8)((u8)(switch_mode == is_current_floor_switch_set((u16)this->set_params[2])));
 }
 
 void TObjFogCollisionPoison::draw_debug_text() {
@@ -358,7 +349,7 @@ void TObjFogCollisionPoison::clear_state_array() {
     }
 }
 
-void fog_reset_stub(void) {  }
+void fog_reset_stub(void) {}
 
 void TObjFogCollisionPoison::create() {
     s32 i;
@@ -455,9 +446,7 @@ TObjFogCollisionPoison_Ticker::TObjFogCollisionPoison_Ticker(TObject *parent, u1
     contact_ticks = 0;
 }
 
-TObjFogCollisionPoison_Ticker::~TObjFogCollisionPoison_Ticker() {
-
-}
+TObjFogCollisionPoison_Ticker::~TObjFogCollisionPoison_Ticker() {}
 
 void TObjFogCollisionPoison_Ticker::run_task() {
     TObjFogCollisionPoison *poison;

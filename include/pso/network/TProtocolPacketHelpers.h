@@ -23,7 +23,6 @@
 #include "pso/item/TItem.h"
 #include <stddef.h>
 
-
 inline void packet_header::bswap() {
     bswap_16(&size);
 }
@@ -55,11 +54,13 @@ inline void TSendClientConfig::bswap() {
 #pragma auto_inline off
 #pragma dont_inline off
 
-inline TPlyClientConfig& TPlyClientConfig::operator=(const TPlyClientConfig& other) {
+inline TPlyClientConfig &TPlyClientConfig::operator=(const TPlyClientConfig &other) {
     __memcpy(this, &other, sizeof(*this));
     return *this;
 }
+
 #pragma pop
+
 inline void TSendDownloadHead::bswap() {
     header.bswap();
 }
@@ -73,11 +74,17 @@ inline void TTradeList::bswap() {
     }
 }
 
-template <> inline void TPlyText<172>::bswap() { header.bswap(); }
+template <> inline void TPlyText<172>::bswap() {
+    header.bswap();
+}
 
-inline void TRecvInfoBoard::bswap() { header.bswap(); }
+inline void TRecvInfoBoard::bswap() {
+    header.bswap();
+}
 
-template <> inline void TPlyText<512>::bswap() { header.bswap(); }
+template <> inline void TPlyText<512>::bswap() {
+    header.bswap();
+}
 
 inline void TBlockedSenders::bswap() {
     header.bswap();
@@ -137,7 +144,9 @@ inline void TSendVerifyLicense::bswap() {
 
 inline TSendVerifyLicense::TSendVerifyLicense() {}
 
-inline void TRecvLobbyName::bswap() { header.bswap(); }
+inline void TRecvLobbyName::bswap() {
+    header.bswap();
+}
 
 inline void TArrowColorList::bswap() {
     header.bswap();
@@ -195,9 +204,13 @@ inline void TRecvChoiceSearchOptions::bswap() {
     }
 }
 
-inline void ChoiceSearchOption::bswap() { choice.bswap(); }
+inline void ChoiceSearchOption::bswap() {
+    choice.bswap();
+}
 
-inline void TRecvServerTime::bswap() { header.bswap(); }
+inline void TRecvServerTime::bswap() {
+    header.bswap();
+}
 
 inline void CharacterSaveInfoPacket::bswap() {
     header.bswap();

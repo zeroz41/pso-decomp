@@ -33,31 +33,40 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 
-
 const char *logo_class_name = "TLogo";
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 void (*logo_load_callback_table[18])(void) = {
-    TCameraCtrl::reset_view_state, TCameraCtrl::reset,
+    TCameraCtrl::reset_view_state,  TCameraCtrl::reset,
     TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view,
-    update_keyboard_menu, free_keyboard_soft_resources,
+    update_keyboard_menu,           free_keyboard_soft_resources,
     register_texture_f256_ad_pic_2, free_global,
     register_texture_f256_backtext, free_texture_f256_backtext,
-    register_texture_logo_e, free_held_object,
-    load_sonic_logo_texture, free_sonic_logo_texture,
+    register_texture_logo_e,        free_held_object,
+    load_sonic_logo_texture,        free_sonic_logo_texture,
     TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows,
-    load_adx_logo_texture, free_adx_logo_texture,
+    load_adx_logo_texture,          free_adx_logo_texture,
 };
 
-int is_logo_clear_flag_set(void) {  return logo_clear_flag; }
+int is_logo_clear_flag_set(void) {
+    return logo_clear_flag;
+}
 
-s32 TAdVIConfigGC::is_answered() { return answered; }
+s32 TAdVIConfigGC::is_answered() {
+    return answered;
+}
 
-int is_sega_logo_done(TAdSEGAlogo *logo) {  return sega_logo_done_flag; }
+int is_sega_logo_done(TAdSEGAlogo *logo) {
+    return sega_logo_done_flag;
+}
 
-int is_logo_exit_requested(TAdSoniclogo *logo) {  return TLogo::exit_requested_flag; }
+int is_logo_exit_requested(TAdSoniclogo *logo) {
+    return TLogo::exit_requested_flag;
+}
 
-int is_adx_logo_done(TAdADXlogo *logo) {  return TAdADXlogo::done; }
+int is_adx_logo_done(TAdADXlogo *logo) {
+    return TAdADXlogo::done;
+}
 
 void TLogo::init_logo_scene() {
     s32 i;
@@ -68,8 +77,8 @@ void TLogo::init_logo_scene() {
     }
     init_menu_scene_lights(&default_scene_light_config, 4);
     new TCameraCtrl(tl_camera);
-    Vec a = {0.0f, 0.0f, 0.0f};
-    Vec b = {0.0f, 0.0f, -100.0f};
+    Vec a = { 0.0f, 0.0f, 0.0f };
+    Vec b = { 0.0f, 0.0f, -100.0f };
     TCameraCtrl::select_active_controller(9);
     set_active_camera_pose(&a, &b);
     set_fallback_main_phase(MAIN_PHASE_LOGO);
@@ -89,8 +98,8 @@ void TLogo::init_logo_scene() {
 
 void TLogo::run_frame() {
     begin_gx_frame();
-    Vec a = {0.0f, 0.0f, 0.0f};
-    Vec b = {0.0f, 0.0f, -100.0f};
+    Vec a = { 0.0f, 0.0f, 0.0f };
+    Vec b = { 0.0f, 0.0f, -100.0f };
     activate_camera_mode(9);
     set_active_camera_pose(&a, &b);
     update_controller_input();
@@ -194,6 +203,10 @@ void TLogo::run_task() {
 
 void TLogo::render() {}
 
-s32 CursorAction::get() { return kind; }
+s32 CursorAction::get() {
+    return kind;
+}
 
-s32 TObjCollidable::get_cursor_action() { return cursor_action.get(); }
+s32 TObjCollidable::get_cursor_action() {
+    return cursor_action.get();
+}

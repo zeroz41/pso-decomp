@@ -59,12 +59,16 @@ s32 PageIndicator::handle_flip_input() {
     }
     return 1;
 }
+
 #pragma push
 #pragma fp_contract on
+
 void PageIndicator::decay_arrow_offset() {
     FUSED_SUB_FROM(arrow_offset, 0.15f, arrow_offset);
 }
+
 #pragma pop
+
 void PageIndicator::draw(WindowDrawContext *context) {
     NJS_POINT2 pos;
     f32 scale;
@@ -111,39 +115,37 @@ s32 PageIndicator::reset(s8 new_count) {
 }
 
 void draw_page_arrow_right(WindowDrawContext *context, f32 x, f32 y, f32 depth, f32 arrow_offset) {
-  float bottom;
-  TexturedQuad quad;
-  quad.x0 = x;
-  quad.y0 = y;
-  if (arrow_offset > 0.0f)
-  {
-    quad.x0 = ((f32) ((double) x)) + arrow_offset;
-  }
-  quad.x1 = 29.0f + quad.x0;
-  bottom = 15.0f + quad.y0;
-  quad.y1 = bottom;
-  quad.u0 = 0.84375f;
-  quad.v0 = 0.3984375f;
-  quad.u1 = 0.95703125f;
-  quad.v1 = 0.45703125f;
-  context->transform_quad(&quad);
-  draw_textured_quad_at_depth(&quad.x0, depth);
+    float bottom;
+    TexturedQuad quad;
+    quad.x0 = x;
+    quad.y0 = y;
+    if (arrow_offset > 0.0f) {
+        quad.x0 = ((f32)((double)x)) + arrow_offset;
+    }
+    quad.x1 = 29.0f + quad.x0;
+    bottom = 15.0f + quad.y0;
+    quad.y1 = bottom;
+    quad.u0 = 0.84375f;
+    quad.v0 = 0.3984375f;
+    quad.u1 = 0.95703125f;
+    quad.v1 = 0.45703125f;
+    context->transform_quad(&quad);
+    draw_textured_quad_at_depth(&quad.x0, depth);
 }
 
 void draw_page_arrow_left(WindowDrawContext *context, f32 x, f32 y, f32 depth, f32 arrow_offset) {
-  TexturedQuad quad;
-  quad.x0 = x;
-  quad.y0 = y;
-  if (arrow_offset < 0.0f)
-  {
-    quad.x0 = ((f32) ((double) x)) + arrow_offset;
-  }
-  quad.x1 = 29.0f + quad.x0;
-  quad.y1 = 15.0f + quad.y0;
-  quad.u0 = 0.72265625f;
-  quad.v0 = 0.3984375f;
-  quad.u1 = 0.8359375f;
-  quad.v1 = 0.45703125f;
-  context->transform_quad(&quad);
-  draw_textured_quad_at_depth(&quad.x0, depth);
+    TexturedQuad quad;
+    quad.x0 = x;
+    quad.y0 = y;
+    if (arrow_offset < 0.0f) {
+        quad.x0 = ((f32)((double)x)) + arrow_offset;
+    }
+    quad.x1 = 29.0f + quad.x0;
+    quad.y1 = 15.0f + quad.y0;
+    quad.u0 = 0.72265625f;
+    quad.v0 = 0.3984375f;
+    quad.u1 = 0.8359375f;
+    quad.v1 = 0.45703125f;
+    context->transform_quad(&quad);
+    draw_textured_quad_at_depth(&quad.x0, depth);
 }

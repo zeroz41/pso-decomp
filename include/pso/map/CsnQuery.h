@@ -21,8 +21,8 @@ struct WallRayQuery {
 
 // The deepest contact of a wall ray query (field names inferred).
 struct WallRayResult {
-    CsnHit header;  // one contact per ray
-    s32 index;  // the ray that went deepest
+    CsnHit header; // one contact per ray
+    s32 index;     // the ray that went deepest
     f32 depth;
 
     WallRayResult();

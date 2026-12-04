@@ -37,6 +37,7 @@ TAdFloorLoadCamGC::TAdFloorLoadCamGC(TObject *parent, s32 mode) : TObject(parent
 TAdFloorLoadCamGC::~TAdFloorLoadCamGC() {
     TCameraCtrl::reset_up_vector();
 }
+
 void TAdFloorLoadCamGC::run_task() {
     Vec up;
     f32 x;
@@ -50,7 +51,11 @@ void TAdFloorLoadCamGC::run_task() {
     activate_camera_mode(9);
     this->ticks++;
     tilt = controller_physical_port_bank.controllers[0].stick_x;
-    this->angle += (s32)((*(const f32 *)&floor_load_cam_angle_units_per_degree) * (f32)(s32)((*(const f32 *)&floor_load_cam_stick_scale) * (f32)controller_physical_port_bank.controllers[0].cstick_y)) / 10 + 0x1B4;
+    this->angle += (s32)((*(const f32 *)&floor_load_cam_angle_units_per_degree) *
+                         (f32)(s32)((*(const f32 *)&floor_load_cam_stick_scale) *
+                                    (f32)controller_physical_port_bank.controllers[0].cstick_y)) /
+                       10 +
+                   0x1B4;
     a = this->angle;
     if (a >= 0x10000) {
         a -= 0x10000;
@@ -86,8 +91,17 @@ void TAdFloorLoadCamGC::run_task() {
     TCameraCtrl::copy_vec_to_default(&up);
     set_active_camera_pose(&this->pos, &this->target);
 }
-void TAdFloorLoadCamGC::render() {  }
-void set_player_hold_flag(TObjPlayer *player) { player->state_flags |= 0x40000000; }
-void clear_player_hold_flag(TObjPlayer *player) { player->state_flags &= ~0x40000000; }
 
-s32 TChallenge4PResult::get_slot_index() { return slot_index; }
+void TAdFloorLoadCamGC::render() {}
+
+void set_player_hold_flag(TObjPlayer *player) {
+    player->state_flags |= 0x40000000;
+}
+
+void clear_player_hold_flag(TObjPlayer *player) {
+    player->state_flags &= ~0x40000000;
+}
+
+s32 TChallenge4PResult::get_slot_index() {
+    return slot_index;
+}

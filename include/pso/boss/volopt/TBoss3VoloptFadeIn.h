@@ -15,6 +15,7 @@ public:
     virtual ~TBoss3VoloptFadeIn();
     virtual void run_task();
 };
+
 LAYOUT_ASSERT(TBoss3VoloptFadeIn_size, sizeof(TBoss3VoloptFadeIn) == 0x28);
 
 // Fades the screen out to white for Vol Opt: alpha rises from 0 to 255, then
@@ -27,6 +28,7 @@ public:
     virtual ~TBoss3VoloptFadeOut();
     virtual void run_task();
 };
+
 LAYOUT_ASSERT(TBoss3VoloptFadeOut_size, sizeof(TBoss3VoloptFadeOut) == 0x28);
 
 extern s32 volopt_fade_out_done;

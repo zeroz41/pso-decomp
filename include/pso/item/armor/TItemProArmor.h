@@ -44,8 +44,8 @@ struct TItemProArmor : public TItemEquipBase {
     void apply_armor_effect_flags();
 
     ArmorPmtEntry *pmt;
-    u16 armor_flags;   // ARMOR_FLAG_*
-    u8 slot_count;     // data1 byte 5, at most ARMOR_MAX_SLOTS
+    u16 armor_flags; // ARMOR_FLAG_*
+    u8 slot_count;   // data1 byte 5, at most ARMOR_MAX_SLOTS
     u8 dfp_bonus;
     u8 evp_bonus;
     u8 dfp_range;

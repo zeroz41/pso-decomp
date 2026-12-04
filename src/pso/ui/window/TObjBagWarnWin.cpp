@@ -44,8 +44,8 @@ const char *TObjBagWarnWin4P::class_name = "TObjBagWarnWin4P";
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
 
-__declspec(section ".data") f32 TObjBagWarnWin::message_window_size[2] = {350.0f, 120.0f};
-__declspec(section ".data") f32 TObjBagWarnWin4P::message_window_size[2] = {350.0f, 120.0f};
+__declspec(section ".data") f32 TObjBagWarnWin::message_window_size[2] = { 350.0f, 120.0f };
+__declspec(section ".data") f32 TObjBagWarnWin4P::message_window_size[2] = { 350.0f, 120.0f };
 
 const char *get_message_text(s32 text) {
     return text_language_group_table[11][text];
@@ -61,6 +61,7 @@ TObjBagWarnWin::TObjBagWarnWin(TObject *parent) : TObject(parent) {
     message_window = NULL;
     open_delay = 0;
 }
+
 TObjBagWarnWin::~TObjBagWarnWin() {}
 
 void TObjBagWarnWin::open_message_window() {
@@ -203,7 +204,8 @@ s32 TObjBagWarnWin4P::check_can_open() {
     i = 0;
     j = 0;
     do {
-        if ((get_player_by_client_id(j) != NULL) && ((record = get_character_save_record(j)) != NULL) && record->is_bank_full()) {
+        if ((get_player_by_client_id(j) != NULL) && ((record = get_character_save_record(j)) != NULL) &&
+            record->is_bank_full()) {
             i = 1;
         }
         j += 1;

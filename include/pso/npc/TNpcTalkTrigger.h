@@ -16,11 +16,12 @@ public:
     virtual ~TNpcTalkTrigger();
     virtual void render();
     virtual void run_task();
-    u16 npc_slot;  // the client slot the NPC player takes
+    u16 npc_slot; // the client slot the NPC player takes
     u8 pad_ae[0x2];
-    s32 record;    // TNpcPlayer::build_npc_player_record argument
-    s32 spawned;   // 1 while the NPC player is out
+    s32 record;  // TNpcPlayer::build_npc_player_record argument
+    s32 spawned; // 1 while the NPC player is out
 };
+
 LAYOUT_ASSERT(TNpcTalkTrigger_size, sizeof(TNpcTalkTrigger) == 0xB8);
 
 // npc_talk_kill: every trigger whose set_params[2] is id removes itself.

@@ -11,12 +11,12 @@
 // whose telepipe the player is travelling through.
 struct PlayerTelepipe {
     TelepipeState state;
-    FlagWord travel_owner;  // set on entering a pipe, NO_ENTITY_ID once consume_telepipe_arrival used it
+    FlagWord travel_owner; // set on entering a pipe, NO_ENTITY_ID once consume_telepipe_arrival used it
 
     PlayerTelepipe &operator=(PlayerTelepipe &src);
     // No telepipe: owner NO_ENTITY_ID, floor 0, at the origin.
     PlayerTelepipe();
-    s32 is_placed();  // a telepipe is open (floor set)
+    s32 is_placed(); // a telepipe is open (floor set)
     void bswap();
 };
 

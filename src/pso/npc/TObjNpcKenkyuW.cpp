@@ -21,8 +21,8 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/TObjBase.h"
 
-__declspec(section ".data") const char *bm_npc_kenkyu_w_model_names[2] = {"kenkyu_w_hone_body.nj", NULL};
-const char *bm_npc_kenkyu_w_motion_names[] = {NULL};
+__declspec(section ".data") const char *bm_npc_kenkyu_w_model_names[2] = { "kenkyu_w_hone_body.nj", NULL };
+const char *bm_npc_kenkyu_w_motion_names[] = { NULL };
 BmlResourceDescriptor bm_npc_kenkyu_w_resource_descriptor = {
     "bm_npc_kenkyu_w.bml", bm_npc_kenkyu_w_model_names, bm_npc_kenkyu_w_motion_names, 1, 0,
 };

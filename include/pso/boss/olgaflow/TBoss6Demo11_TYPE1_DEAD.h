@@ -20,17 +20,18 @@ public:
     virtual void render();
     virtual void run_task();
 
-    Vec position;            // 0x1C, copied from the start position in the ctor
-    OlgaFlowScenePart parts[2];           // 0x28
-    f32 frame;               // 0x40, animation frame (inferred)
-    s32 timer;               // 0x44, frame counter (inferred)
-    TBoss6PlotFalz *plot;         // 0x48, the parent passed to the ctor (get_phase() polled)
+    Vec position;               // 0x1C, copied from the start position in the ctor
+    OlgaFlowScenePart parts[2]; // 0x28
+    f32 frame;                  // 0x40, animation frame (inferred)
+    s32 timer;                  // 0x44, frame counter (inferred)
+    TBoss6PlotFalz *plot;       // 0x48, the parent passed to the ctor (get_phase() polled)
     Vec effect_points[5];
     ModelNodePositionCapture *node_effect;
-    TParticleCtrl *emitter;  // 0x8C, create_particle_emitter result
+    TParticleCtrl *emitter; // 0x8C, create_particle_emitter result
     static const char *name;
     static const char class_name_string[];
 };
+
 LAYOUT_ASSERT(TBoss6Demo11_TYPE1_DEAD_size, sizeof(TBoss6Demo11_TYPE1_DEAD) == 0x90);
 
 // Frame window -> effect point that carries the smoke emitter.

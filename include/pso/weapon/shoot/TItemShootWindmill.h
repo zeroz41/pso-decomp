@@ -11,6 +11,7 @@ public:
     virtual ~TItemShootWindmill();
     virtual void hook();
 };
+
 LAYOUT_ASSERT(TItemShootWindmill_size, sizeof(TItemShootWindmill) == 0x6C);
 
 #endif

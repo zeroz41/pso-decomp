@@ -11,16 +11,16 @@ struct BmlResource;
 struct TObjKabochaLobby : public TObjMapObject {
     TObjKabochaLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjKabochaLobby();
-    s32 state;  // 0 hidden, 2 growing, 3 shown, 1 shrinking
+    s32 state; // 0 hidden, 2 growing, 3 shown, 1 shrinking
     virtual void render();
     virtual void run_task();
     static void *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
-    f32 scale;  // the scale it grows and shrinks by
+    f32 scale; // the scale it grows and shrinks by
 
     static BmlResource *model_resource;
-    static NJS_TEXLIST *lobby_texlist;  // the lobby's shared texture list
+    static NJS_TEXLIST *lobby_texlist; // the lobby's shared texture list
 };
 
 LAYOUT_ASSERT(TObjKabochaLobby_size, sizeof(TObjKabochaLobby) == 0xD0);

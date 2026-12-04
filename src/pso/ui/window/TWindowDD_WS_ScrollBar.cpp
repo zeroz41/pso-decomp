@@ -19,10 +19,10 @@
 // Screen positions and scales of the word-select quad sets (word_select_quad_points), set up by
 // load_word_select_data. Names from that use.
 extern const NJS_POINT2 window_dd_quad_positions[7] = {
-    {72.0f, 199.0f}, {122.0f, 199.0f}, {72.0f, 219.0f}, {122.0f, 219.0f},
-    {172.0f, 199.0f}, {172.0f, 219.0f}, {222.0f, 199.0f},
+    { 72.0f, 199.0f },  { 122.0f, 199.0f }, { 72.0f, 219.0f },  { 122.0f, 219.0f },
+    { 172.0f, 199.0f }, { 172.0f, 219.0f }, { 222.0f, 199.0f },
 };
-extern const f32 window_dd_quad_scales[8] = {16.0f, 16.0f, 16.0f, 16.0f, 20.0f, 20.0f, 16.0f, 0.0f};
+extern const f32 window_dd_quad_scales[8] = { 16.0f, 16.0f, 16.0f, 16.0f, 20.0f, 20.0f, 16.0f, 0.0f };
 
 const char *TWindowDD_WS_ScrollBar::class_name = "TWindowDD_WS_ScrollBar";
 
@@ -45,16 +45,23 @@ f32 scroll_track_bottom_v1 = 100.0f * scroll_texel_scale;
 f32 scroll_thumb_v0 = 72.0f * scroll_texel_scale;
 f32 scroll_thumb_v1 = 86.0f * scroll_texel_scale;
 
-__declspec(section ".data") NJS_POINT2 scroll_bar_position = {scroll_bar_x, scroll_bar_y};
-WindowDescriptor scroll_bar_descriptor = {{scroll_bar_width, scroll_bar_height}, scroll_bar_depth, 0, 3};
+__declspec(section ".data") NJS_POINT2 scroll_bar_position = { scroll_bar_x, scroll_bar_y };
+WindowDescriptor scroll_bar_descriptor = { { scroll_bar_width, scroll_bar_height }, scroll_bar_depth, 0, 3 };
 
 // Edges of a span around its centre.
 // span_start/span_end: the original computes the bar's x edges through
 // an inline helper, whose return value schedules differently from a plain `c - t`.
-static inline f32 span_start(f32 center, f32 half_extent) { return center - half_extent; }
-static inline f32 span_end(f32 center, f32 half_extent) { return center + half_extent; }
+static inline f32 span_start(f32 center, f32 half_extent) {
+    return center - half_extent;
+}
 
-TWindowDD_WS_ScrollBar *TWindowDD_WS_ScrollBar::create() { return new TWindowDD_WS_ScrollBar; }
+static inline f32 span_end(f32 center, f32 half_extent) {
+    return center + half_extent;
+}
+
+TWindowDD_WS_ScrollBar *TWindowDD_WS_ScrollBar::create() {
+    return new TWindowDD_WS_ScrollBar;
+}
 
 TWindowDD_WS_ScrollBar::TWindowDD_WS_ScrollBar()
     : TWindowBase((u8 *)&scroll_bar_descriptor, 4, (u8 *)&scroll_bar_position) {
@@ -84,6 +91,7 @@ void TWindowDD_WS_ScrollBar::run_task() {
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowDD_WS_ScrollBar::render() {
     WindowDrawContext *rect = draw_default_entry();
     WindowVertex verts[8];
@@ -203,4 +211,5 @@ void TWindowDD_WS_ScrollBar::render() {
     draw_textured_quad_at_depth(quad, z);
     end_screen_draw();
 }
+
 #pragma pop

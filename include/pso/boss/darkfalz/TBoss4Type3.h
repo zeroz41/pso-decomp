@@ -23,7 +23,9 @@ struct TBoss4DarkFalz;
 // Dark Falz's third form. Field names are inferred from their uses in TBoss4Type3.cpp.
 // A row of TBoss4Type3__anim_state_table: how the animation ends (0 loops, 1 holds
 // its last frame, 2 goes on to next) and the motion of each of the three models.
-struct Type3MotionView { s32 kind, next, motions[3]; };
+struct Type3MotionView {
+    s32 kind, next, motions[3];
+};
 
 struct TBoss4Type3 : public TObjEnemy {
     TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data);
@@ -46,45 +48,45 @@ struct TBoss4Type3 : public TObjEnemy {
     virtual void apply_slow_status();
     virtual void apply_paralysis();
     virtual void apply_poison_status();
-    s32 state;                  // row of boss4_type3_states
+    s32 state; // row of boss4_type3_states
     ModelNodeTables node_tables;
-    TBoss4DarkFalz *owner;      // relays the packed actions (send_code_25_4)
+    TBoss4DarkFalz *owner; // relays the packed actions (send_code_25_4)
     BmlResource *archive;
     CollisionBody *collision;
     s32 state_timer;
-    f32 move_ratio;             // 0 at prev_node, 1 at node
-    s32 node;                   // 0-15 a ring position, 16 the centre, 17 above it
+    f32 move_ratio; // 0 at prev_node, 1 at node
+    s32 node;       // 0-15 a ring position, 16 the centre, 17 above it
     s32 prev_node;
-    s32 heading;                // in sixteenths of a turn
+    s32 heading; // in sixteenths of a turn
     s32 prev_heading;
-    f32 fade;                   // 1 shown, 0 hidden
+    f32 fade; // 1 shown, 0 hidden
     s32 fade_timer;
-    u16 capture_target;         // client id it reaches for, NO_ENTITY_ID for none
-    u16 captured_player;        // client id it holds, NO_ENTITY_ID for none
+    u16 capture_target;  // client id it reaches for, NO_ENTITY_ID for none
+    u16 captured_player; // client id it holds, NO_ENTITY_ID for none
     s32 move_count;
     s32 radar_frame;
     u32 radar_color;
-    f32 captured_fade;          // draw_player_model_by_id's fade for the held player
+    f32 captured_fade; // draw_player_model_by_id's fade for the held player
     s32 radius_shown;
     s32 radius_hidden;
     s32 prev_hp;
     s32 rumble_timer;
     f32 texture_scroll;
-    s32 capture_hp;             // at or below this hp it captures a player
-    s32 drained_hp;             // hp the held player was last drained at
+    s32 capture_hp; // at or below this hp it captures a player
+    s32 drained_hp; // hp the held player was last drained at
     f32 hit_flash;
     f32 hp_ratio;
-    s32 anim;                   // row of TBoss4Type3__anim_state_table
+    s32 anim; // row of TBoss4Type3__anim_state_table
     f32 anim_frame;
     f32 anim_speed;
     s32 anim_looped;
     s32 anim_mode;
     TParticleCtrl *effect_parts[13];
     ModelNodePositionCapture *render_lists[3];
-    Vec node_positions[3][6];   // render_lists' captured node positions
+    Vec node_positions[3][6]; // render_lists' captured node positions
     SampledMotionPoints *trail_samples[2];
     TAttackTraceStrip *trails[2];
-    s32 camera_mode;            // 1 for the close follow camera
+    s32 camera_mode; // 1 for the close follow camera
 
     void update_libera();
     void advance_libera();
@@ -155,6 +157,7 @@ struct TBoss4Type3 : public TObjEnemy {
 };
 
 typedef void (TBoss4Type3::*TBoss4Type3Handler)();
+
 struct TBoss4Type3State {
     const char *name;
     s32 animation;
@@ -162,21 +165,22 @@ struct TBoss4Type3State {
     TBoss4Type3Handler advance;
     TBoss4Type3Handler update;
 };
-LAYOUT_ASSERT(Type3StateSize, sizeof(TBoss4Type3State)==0x2C);
-LAYOUT_ASSERT(Type3StateEnter, offsetof(TBoss4Type3State,enter)==0x8);
-LAYOUT_ASSERT(Type3StateAdvance, offsetof(TBoss4Type3State,advance)==0x14);
-LAYOUT_ASSERT(Type3StateUpdate, offsetof(TBoss4Type3State,update)==0x20);
-LAYOUT_ASSERT(Type3Offset_374, (offsetof(TBoss4Type3,state) == 0x374));
-LAYOUT_ASSERT(Type3Offset_38c, (offsetof(TBoss4Type3,owner) == 0x38c));
-LAYOUT_ASSERT(Type3Offset_398, (offsetof(TBoss4Type3,state_timer) == 0x398));
-LAYOUT_ASSERT(Type3Offset_3b8, (offsetof(TBoss4Type3,capture_target) == 0x3b8));
-LAYOUT_ASSERT(Type3Offset_3c0, (offsetof(TBoss4Type3,radar_frame) == 0x3c0));
-LAYOUT_ASSERT(Type3Offset_3f0, (offsetof(TBoss4Type3,anim) == 0x3f0));
-LAYOUT_ASSERT(Type3Offset_400, (offsetof(TBoss4Type3,anim_mode) == 0x400));
-LAYOUT_ASSERT(Type3Offset_404, (offsetof(TBoss4Type3,effect_parts) == 0x404));
-LAYOUT_ASSERT(Type3Offset_444, (offsetof(TBoss4Type3,node_positions) == 0x444));
-LAYOUT_ASSERT(Type3Offset_51c, (offsetof(TBoss4Type3,trail_samples) == 0x51c));
-LAYOUT_ASSERT(Type3Size, (sizeof(TBoss4Type3)==0x530));
+
+LAYOUT_ASSERT(Type3StateSize, sizeof(TBoss4Type3State) == 0x2C);
+LAYOUT_ASSERT(Type3StateEnter, offsetof(TBoss4Type3State, enter) == 0x8);
+LAYOUT_ASSERT(Type3StateAdvance, offsetof(TBoss4Type3State, advance) == 0x14);
+LAYOUT_ASSERT(Type3StateUpdate, offsetof(TBoss4Type3State, update) == 0x20);
+LAYOUT_ASSERT(Type3Offset_374, (offsetof(TBoss4Type3, state) == 0x374));
+LAYOUT_ASSERT(Type3Offset_38c, (offsetof(TBoss4Type3, owner) == 0x38c));
+LAYOUT_ASSERT(Type3Offset_398, (offsetof(TBoss4Type3, state_timer) == 0x398));
+LAYOUT_ASSERT(Type3Offset_3b8, (offsetof(TBoss4Type3, capture_target) == 0x3b8));
+LAYOUT_ASSERT(Type3Offset_3c0, (offsetof(TBoss4Type3, radar_frame) == 0x3c0));
+LAYOUT_ASSERT(Type3Offset_3f0, (offsetof(TBoss4Type3, anim) == 0x3f0));
+LAYOUT_ASSERT(Type3Offset_400, (offsetof(TBoss4Type3, anim_mode) == 0x400));
+LAYOUT_ASSERT(Type3Offset_404, (offsetof(TBoss4Type3, effect_parts) == 0x404));
+LAYOUT_ASSERT(Type3Offset_444, (offsetof(TBoss4Type3, node_positions) == 0x444));
+LAYOUT_ASSERT(Type3Offset_51c, (offsetof(TBoss4Type3, trail_samples) == 0x51c));
+LAYOUT_ASSERT(Type3Size, (sizeof(TBoss4Type3) == 0x530));
 
 // A model set drawn faded: its model id table and its weight.
 struct ModelFadeEntry {

@@ -18,12 +18,14 @@ public:
     TPlyCharData &operator=(TPlyCharData &src);
     void bswap();
     void some_stub() {};
+
 public:
     TPlyInventory m_inventory;
     player_stats m_stats;
     disp_data_part2 m_disp_part2;
     TPlyDispConfig m_config;
     u8 m_tech_levels[20];
+
 public:
     void init_inventory_items();
     void initialize_player_data();

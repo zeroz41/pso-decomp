@@ -13,11 +13,11 @@ void collect_scroll_uv_entries(UvScrollBuffer *, GinjaModel *model, s32 id) {
     s32 i;
     u16 n;
     hit = 0;
-    if (model->primary != 0 && has_texture_scroll_entry(model->primary, (u16) id) == 1) {
+    if (model->primary != 0 && has_texture_scroll_entry(model->primary, (u16)id) == 1) {
         set_ginja_texture_wrap_repeat(model->primary);
         hit = 1;
     }
-    if (model->secondary != 0 && has_texture_scroll_entry(model->secondary, (u16) id) == 1) {
+    if (model->secondary != 0 && has_texture_scroll_entry(model->secondary, (u16)id) == 1) {
         set_ginja_texture_wrap_repeat(model->secondary);
         hit = 1;
     }

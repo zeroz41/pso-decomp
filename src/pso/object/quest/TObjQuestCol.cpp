@@ -61,7 +61,7 @@ void TQuestColCtrl::clear_warp_pending() {
     quest_collision_warp_pending = 0;
 }
 
-TObjQuestCol2::~TObjQuestCol2() { }
+TObjQuestCol2::~TObjQuestCol2() {}
 
 // --- TObjQuestColBase ---
 
@@ -94,7 +94,7 @@ void TObjQuestColBase::run_task() {
     }
 }
 
-void TObjQuestColBase::render() { }
+void TObjQuestColBase::render() {}
 
 void TObjQuestColBase::draw_debug_bounds() {
     if (update_object_view_visibility(200.0f, 10.0f) != 0) {
@@ -458,7 +458,7 @@ void TQuestColCtrl::run_task() {
     }
 }
 
-void TQuestColCtrl::render() { }
+void TQuestColCtrl::render() {}
 
 void TQuestColCtrl::init() {
     quest_collision_task_root = new TObject(NULL);
@@ -475,13 +475,11 @@ void TQuestColCtrl::delete_by_param(s32 id) {
     while (quest_collision_task_root->m_down != 0 && next != 0) {
         cur = next;
         next = cur->m_next;
-        if ((cur->check_value_equals(quest_col_class_name)
-             || cur->check_value_equals(quest_col_a_class_name)
-             || cur->check_value_equals(obj_quest_col_alock_class_name)
-             || cur->check_value_equals(obj_quest_col_apc_class_name)
-             || cur->check_value_equals(quest_col_apc_in_name)
-             || cur->check_value_equals(quest_col_apc_inw_name))
-            && cur->m_id == id) {
+        if ((cur->check_value_equals(quest_col_class_name) || cur->check_value_equals(quest_col_a_class_name) ||
+             cur->check_value_equals(obj_quest_col_alock_class_name) ||
+             cur->check_value_equals(obj_quest_col_apc_class_name) || cur->check_value_equals(quest_col_apc_in_name) ||
+             cur->check_value_equals(quest_col_apc_inw_name)) &&
+            cur->m_id == id) {
             cur->queue_destruction();
             return;
         }
@@ -495,13 +493,11 @@ TObjQuestColBase *TQuestColCtrl::find_by_id(u16 id) {
     while (quest_collision_task_root->m_down != 0 && next != 0) {
         cur = static_cast<TObjQuestColBase *>(next);
         next = cur->m_next;
-        if ((cur->check_value_equals(quest_col_class_name)
-             || cur->check_value_equals(quest_col_a_class_name)
-             || cur->check_value_equals(obj_quest_col_alock_class_name)
-             || cur->check_value_equals(obj_quest_col_apc_class_name)
-             || cur->check_value_equals(quest_col_apc_in_name)
-             || cur->check_value_equals(quest_col_apc_inw_name))
-            && id == cur->get_entity_id()) {
+        if ((cur->check_value_equals(quest_col_class_name) || cur->check_value_equals(quest_col_a_class_name) ||
+             cur->check_value_equals(obj_quest_col_alock_class_name) ||
+             cur->check_value_equals(obj_quest_col_apc_class_name) || cur->check_value_equals(quest_col_apc_in_name) ||
+             cur->check_value_equals(quest_col_apc_inw_name)) &&
+            id == cur->get_entity_id()) {
             return cur;
         }
     }

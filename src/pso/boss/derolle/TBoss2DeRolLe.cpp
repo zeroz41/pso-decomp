@@ -25,7 +25,6 @@ struct NJS_OBJECT;
 #include "pso/network/protocol/protocol.h"
 #include "pso/object/TObjControl.h"
 
-
 #include "types.h"
 #include "clib/fp_convert.h"
 
@@ -57,7 +56,6 @@ struct NJS_OBJECT;
 
 #include <ginja/AngleLookup.h>
 
-
 #include <ginja/ProjectedStripDraw.h>
 
 #include <ginja/MatrixStack.h>
@@ -66,7 +64,6 @@ struct NJS_OBJECT;
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
 #include "pso/effect/TBreakUpMdl.h"
-
 
 #include "pso/boss/derolle/TBoss2Tentacle.h"
 
@@ -130,88 +127,74 @@ struct NJS_OBJECT;
 
 #include <ginja/TextureState.h>
 
-
 #include "pso/system/BmlResourceDescriptor.h"
 
 #include <stddef.h>
 
 // The model nodes whose positions derolle_capture_node_points records into node_positions, -1 ended.
 const s32 derolle_position_node_ids[21] = {
-    24, 26, 28, 29, 30, 31, 34, 69, 74, 95, 96,
-    97, 98, 99, 100, 101, 102, 103, 104, 105, -1,
+    24, 26, 28, 29, 30, 31, 34, 69, 74, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, -1,
 };
 
 const Vec TBoss2DeRolLe::position_point_table[4] = {
-    {-175.0f, 7.0f, 25.0f},
-    {0.0f, 7.0f, 500.0f},
-    {175.0f, 7.0f, 25.0f},
-    {0.0f, 7.0f, -250.0f},
+    { -175.0f, 7.0f, 25.0f },
+    { 0.0f, 7.0f, 500.0f },
+    { 175.0f, 7.0f, 25.0f },
+    { 0.0f, 7.0f, -250.0f },
 };
 
-const DragonAttackParams derolle_effect_params = {0, 0.0f, 8.0f, {5.0f, 1}};
+const DragonAttackParams derolle_effect_params = { 0, 0.0f, 8.0f, { 5.0f, 1 } };
 
 // inferred: the five mine positions load_resources grounds into TBoss2DeRolLe::mine_ground_targets
 const Vec derolle_mine_offsets[5] = {
-    {0.0f, 0.0f, 0.0f},
-    {45.0f, 0.0f, 30.0f},
-    {45.0f, 0.0f, -30.0f},
-    {-45.0f, 0.0f, 30.0f},
-    {-45.0f, 0.0f, -30.0f},
+    { 0.0f, 0.0f, 0.0f },    { 45.0f, 0.0f, 30.0f },   { 45.0f, 0.0f, -30.0f },
+    { -45.0f, 0.0f, 30.0f }, { -45.0f, 0.0f, -30.0f },
 };
 
 // inferred: the effect handle_laser_attack_state spawns where the laser hits
-const DragonAttackParams derolle_laser_hit_effect_params = {0, 120.0f, 16.0f, {20.0f, 1}};
+const DragonAttackParams derolle_laser_hit_effect_params = { 0, 120.0f, 16.0f, { 20.0f, 1 } };
 
-s32 de_rol_le_base_param_ids[1] = {15};
+s32 de_rol_le_base_param_ids[1] = { 15 };
 
-s32 de_rol_le_resistance_param_ids[1] = {15};
+s32 de_rol_le_resistance_param_ids[1] = { 15 };
 
 // inferred: the ids load_resources passes to dispatch_shared_handler_a, the
 // counterpart of TBoss2DeRolLe::shared_handler_id_table (dispatch_shared_handler_b)
-s32 de_rol_le_shared_handler_a_ids[1] = {15};
+s32 de_rol_le_shared_handler_a_ids[1] = { 15 };
 
 // The four points matrix_mult_vec_array places along a breakup piece (derolle_capture_node_points).
 Vec derolle_part_transform_template[4] = {
-    {0.0f, 0.0f, 0.0f},
-    {0.0f, 0.0f, 1.0f},
-    {0.0f, 0.0f, 4.0f},
-    {0.0f, 0.0f, 13.0f},
+    { 0.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, 4.0f },
+    { 0.0f, 0.0f, 13.0f },
 };
 
 s32 derolle_action_mode_sequence_table[44] = {
-    1, 3, 24, 6, 17, 9, 12, 18, 20, 22, 3,
-    6, 17, 9, 13, 25, 8, 16, 4, 19, 21, 23,
-    9, 15, 33, 34, 26, 27, 27, 27, 27, 28, 35,
-    36, 37, 33, 34, 26, 27, 27, 27, 27, 29, 44,
+    1, 3,  24, 6,  17, 9,  12, 18, 20, 22, 3,  6,  17, 9,  13, 25, 8,  16, 4,  19, 21, 23,
+    9, 15, 33, 34, 26, 27, 27, 27, 27, 28, 35, 36, 37, 33, 34, 26, 27, 27, 27, 27, 29, 44,
 };
 
 s32 derolle_action_sequence_table[50] = {
-    1, 40, 41, 42, 43, 34, 13, 37, 33, 40,
-    39, 41, 42, 43, 39, 34, 15, 33, 40, 39,
-    40, 39, 40, 34, 26, 27, 27, 27, 27, 27,
-    28, 13, 37, 33, 40, 41, 42, 43, 40, 34,
-    26, 27, 27, 27, 27, 27, 27, 27, 29, 44,
+    1,  40, 41, 42, 43, 34, 13, 37, 33, 40, 39, 41, 42, 43, 39, 34, 15, 33, 40, 39, 40, 39, 40, 34, 26,
+    27, 27, 27, 27, 27, 28, 13, 37, 33, 40, 41, 42, 43, 40, 34, 26, 27, 27, 27, 27, 27, 27, 27, 29, 44,
 };
 
-s32 TBoss2DeRolLe::shared_handler_id_table[3] = {15, 16, 17};
+s32 TBoss2DeRolLe::shared_handler_id_table[3] = { 15, 16, 17 };
 
-EnemyMoveParams boss2_derolle_movement = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};
+EnemyMoveParams boss2_derolle_movement = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 
 CollisionBody boss2_derolle_collision_bodies[3] = {
-    {{0.0f, 0.0f, 0.0f}, 25.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 0.0f, 0.0f}, 10.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 0.0f, 0.0f}, 10.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 const char *bm_boss2_de_rol_le_model_names[8] = {
-    "boss2_b_derorure_fin_b.nj",
-    "boss2_b_derorure_fin_a.nj",
-    "boss2_b_derorure_body.nj",
-    "boss2_b_derorure_sting.nj",
-    "boss2_b_derorure_tentacle.nj",
-    "boss2_b_helm_break.nj",
-    "boss2_b_shell_break.nj",
-    NULL,
+    "boss2_b_derorure_fin_b.nj",    "boss2_b_derorure_fin_a.nj",
+    "boss2_b_derorure_body.nj",     "boss2_b_derorure_sting.nj",
+    "boss2_b_derorure_tentacle.nj", "boss2_b_helm_break.nj",
+    "boss2_b_shell_break.nj",       NULL,
 };
 
 const char *bm_boss2_de_rol_le_motion_names[19] = {
@@ -241,28 +224,28 @@ BmlResourceDescriptor boss2_derolle_bml_descriptor = {
 };
 
 TObjMotionAction boss2_derolle_action_table[17] = {
-    {MOTION_MODE_ONCE, 0, 8, 0.8f, ACTION_NO_BLEND_IN | ACTION_NO_BLEND_OUT},
-    {MOTION_MODE_LOOP, 0, 11, 0.6f, 0},
-    {MOTION_MODE_LOOP, 0, 9, 1.0f, 0},
-    {MOTION_MODE_ONCE, 0, 0, 0.4f, 0},
-    {MOTION_MODE_CHAIN, 1, 10, 0.3f, 0},
-    {MOTION_MODE_CHAIN, 1, 14, 0.5f, 0},
-    {MOTION_MODE_CHAIN, 1, 12, 0.5f, 0},
-    {MOTION_MODE_CHAIN, 9, 15, 0.28f, 0},
-    {MOTION_MODE_CHAIN, 10, 13, 0.28f, 0},
-    {MOTION_MODE_LOOP, 0, 6, 2.0f, 0},
-    {MOTION_MODE_LOOP, 0, 5, 2.0f, 0},
-    {MOTION_MODE_ONCE, 0, 16, 0.6f, 0},
-    {MOTION_MODE_CHAIN, 15, 2, 0.4f, 0},
-    {MOTION_MODE_ONCE, 0, 3, 0.3f, 0},
-    {MOTION_MODE_CHAIN, 1, 4, 0.4f, 0},
-    {MOTION_MODE_LOOP, 0, 1, 0.5f, 0},
-    {MOTION_MODE_ONCE, 0, 7, 0.7f, 0},
+    { MOTION_MODE_ONCE, 0, 8, 0.8f, ACTION_NO_BLEND_IN | ACTION_NO_BLEND_OUT },
+    { MOTION_MODE_LOOP, 0, 11, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 9, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 0, 0.4f, 0 },
+    { MOTION_MODE_CHAIN, 1, 10, 0.3f, 0 },
+    { MOTION_MODE_CHAIN, 1, 14, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 1, 12, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 9, 15, 0.28f, 0 },
+    { MOTION_MODE_CHAIN, 10, 13, 0.28f, 0 },
+    { MOTION_MODE_LOOP, 0, 6, 2.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 2.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 16, 0.6f, 0 },
+    { MOTION_MODE_CHAIN, 15, 2, 0.4f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.3f, 0 },
+    { MOTION_MODE_CHAIN, 1, 4, 0.4f, 0 },
+    { MOTION_MODE_LOOP, 0, 1, 0.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 7, 0.7f, 0 },
 };
 
-s32 boss2_derolle_particle_node_indices[3] = {0, 5, 9};
+s32 boss2_derolle_particle_node_indices[3] = { 0, 5, 9 };
 
-f32 boss2_derolle_particle_limits[3] = {32.0f, 30.0f, 30.0f};
+f32 boss2_derolle_particle_limits[3] = { 32.0f, 30.0f, 30.0f };
 
 const char *boss2_de_rol_le_class_name = "TBoss2DeRolLe";
 
@@ -287,10 +270,8 @@ Vec *derolle_capture_part_points;
 GC_Mtx *derolle_capture_tentacle_matrices;
 GC_Mtx *derolle_capture_node_matrices;
 TBoss2DeRolLe *TBoss2DeRolLe::instance;
-NJS_OBJECT *derolle_breakup_node;        // body node 77; its children are swapped while broken up
-NJS_OBJECT *derolle_breakup_node_child;  // the node's own first child
-
-
+NJS_OBJECT *derolle_breakup_node;       // body node 77; its children are swapped while broken up
+NJS_OBJECT *derolle_breakup_node_child; // the node's own first child
 
 Vec TBoss2DeRolLe::mine_ground_targets[5];
 
@@ -301,8 +282,8 @@ TBoss2JointMaterial *derolle_segment_joint_node_offsets[10];
 TBoss2JointMaterial *boss2_derolle_segment_color_targets[10];
 
 AttackParams *TBoss2DeRolLe::attack_params_table[3];
-NJS_ARGB derolle_capture_color;  // the body colour while it draws (derolle_begin_node_capture)
-Vec derolle_capture_origin;      // the node-local point derolle_capture_node_points places
+NJS_ARGB derolle_capture_color; // the body colour while it draws (derolle_begin_node_capture)
+Vec derolle_capture_origin;     // the node-local point derolle_capture_node_points places
 
 // The hidden nodes that stand in for derolle_breakup_node's children while the body is broken up.
 NJS_OBJECT derolle_breakup_stub_nodes[11];
@@ -340,19 +321,19 @@ void TBoss2DeRolLe::swap_endian(DeRolLeActionTargetPacket *packet) {
     bswap_32((u32 *)&packet->target_id);
 }
 
-void TBoss2DeRolLe::clear_harmful_statuses() {  }
+void TBoss2DeRolLe::clear_harmful_statuses() {}
 
-void TBoss2DeRolLe::apply_shock_status() {  }
+void TBoss2DeRolLe::apply_shock_status() {}
 
-void TBoss2DeRolLe::apply_movement_ailment(CollisionBody *) {  }
+void TBoss2DeRolLe::apply_movement_ailment(CollisionBody *) {}
 
-void TBoss2DeRolLe::apply_confusion_status() {  }
+void TBoss2DeRolLe::apply_confusion_status() {}
 
-void TBoss2DeRolLe::apply_slow_status() {  }
+void TBoss2DeRolLe::apply_slow_status() {}
 
-void TBoss2DeRolLe::apply_paralysis() {  }
+void TBoss2DeRolLe::apply_paralysis() {}
 
-void TBoss2DeRolLe::apply_poison_status() {  }
+void TBoss2DeRolLe::apply_poison_status() {}
 
 TBoss2DeRolLe *TBoss2DeRolLe::get_instance() {
     return (TBoss2DeRolLe *)TBoss2DeRolLe::instance;
@@ -547,7 +528,6 @@ void TBoss2DeRolLe::reset_parts() {
         boss2_derolle_resource = NULL;
     }
 }
-
 }
 
 #pragma push
@@ -612,13 +592,14 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
         set_matrix_identity((u8 *)tentacle_matrices[i]);
         tentacles[i] = new TBoss2Tentacle(&part_group, tentacle_matrices[i], i);
     }
-    Vec v = {10000.0f, 10000.0f, 10000.0f};
+    Vec v = { 10000.0f, 10000.0f, 10000.0f };
     id = entity_id + 1;
     set = set_index + 1;
     for (j = 0; j < ARRAY_COUNT(joint_positions); j++) {
         VecCopy(&joint_positions[j], &v);
         pad_5B8[j] = -1;
-        joints[j] = new TBoss2Joint(this, id++, set++, &joint_positions[j], derolle_segment_joint_node_offsets[j], boss2_derolle_segment_color_targets[j]);
+        joints[j] = new TBoss2Joint(this, id++, set++, &joint_positions[j], derolle_segment_joint_node_offsets[j],
+                                    boss2_derolle_segment_color_targets[j]);
     }
     for (i = 0; i < ARRAY_COUNT(mines); i++) {
         mines[i] = new TBoss2FloorMine(&part_group, id++, set++);
@@ -769,113 +750,87 @@ TBoss2DeRolLe::~TBoss2DeRolLe() {
 extern "C" {
 
 void TBoss2DeRolLe::run_task() {
-  s32 teammate_state;
-  s32 flags;
-  if (get_target_info() != 0)
-  {
-    vfunc_105();
-    return;
-  }
-  flags = state_flags;
-  if (flags & 0x8000)
-  {
-    send_entity_set_flags();
-    queue_destruction();
-    return;
-  }
-  if (flags & 0x80)
-  {
-    state_flags = flags & ~0x80;
-    state_flags |= 0x40;
-    new TBoss2BodyBreakUp(this, node_matrices[0]);
-  }
-  if (is_online() && (debug_pad_active == 0))
-  {
-    if (is_local_floor_leader())
-    {
-      run_mode = 0;
+    s32 teammate_state;
+    s32 flags;
+    if (get_target_info() != 0) {
+        vfunc_105();
+        return;
     }
-    else
-    {
-      run_mode = 1;
+    flags = state_flags;
+    if (flags & 0x8000) {
+        send_entity_set_flags();
+        queue_destruction();
+        return;
     }
-  }
-  if ((debug_pad_active != 0) && (debug_pad->pressed_buttons & 0x10000))
-  {
-    switch (run_mode)
-    {
-      case 1:
-        run_mode = 0;
-        advance_action_sequence();
-        break;
-      case 0:
-        run_mode = 2;
-        break;
-      case 2:
-        run_mode = 1;
-        break;
+    if (flags & 0x80) {
+        state_flags = flags & ~0x80;
+        state_flags |= 0x40;
+        new TBoss2BodyBreakUp(this, node_matrices[0]);
     }
-  }
-  teammate_state = TObjEneDD::query_teammate_state();
-  update_attack_stat_status();
-  update_defense_stat_status();
-  if (teammate_state == 0)
-  {
-    if (mode == 31 || mode == 32 || mode == 30)
-    {
-      actorFlags |= 0x800;
-    }
-    else
-    {
-      actorFlags &= ~0x800;
-    }
-    if (run_mode != 1)
-    {
-      if (run_mode == 2)
-      {
-        if (is_ready())
-        {
-          start_death_sequence();
+    if (is_online() && (debug_pad_active == 0)) {
+        if (is_local_floor_leader()) {
+            run_mode = 0;
+        } else {
+            run_mode = 1;
         }
-        else
-        {
-          dispatch_action(mode, 2);
+    }
+    if ((debug_pad_active != 0) && (debug_pad->pressed_buttons & 0x10000)) {
+        switch (run_mode) {
+        case 1:
+            run_mode = 0;
+            advance_action_sequence();
+            break;
+        case 0:
+            run_mode = 2;
+            break;
+        case 2:
+            run_mode = 1;
+            break;
         }
-      }
-      else
-      {
-        update_or_dispatch();
-      }
-      if (was_hit())
-      {
-        run_hit_reaction();
-      }
-      dispatch_action(mode, 8);
-      dispatch_action(mode, 0);
     }
-    else
-    {
-      if (was_hit())
-      {
-        run_hit_reaction();
-      }
-      dispatch_action(mode, 0);
+    teammate_state = TObjEneDD::query_teammate_state();
+    update_attack_stat_status();
+    update_defense_stat_status();
+    if (teammate_state == 0) {
+        if (mode == 31 || mode == 32 || mode == 30) {
+            actorFlags |= 0x800;
+        } else {
+            actorFlags &= ~0x800;
+        }
+        if (run_mode != 1) {
+            if (run_mode == 2) {
+                if (is_ready()) {
+                    start_death_sequence();
+                } else {
+                    dispatch_action(mode, 2);
+                }
+            } else {
+                update_or_dispatch();
+            }
+            if (was_hit()) {
+                run_hit_reaction();
+            }
+            dispatch_action(mode, 8);
+            dispatch_action(mode, 0);
+        } else {
+            if (was_hit()) {
+                run_hit_reaction();
+            }
+            dispatch_action(mode, 0);
+        }
+        advance_phase_wrap();
+        update_projectile_spawns();
     }
-    advance_phase_wrap();
-    update_projectile_spawns();
-  }
-  save_mode();
-  update_body_colliders();
-  backup_pos();
-  submit_default_cursor_candidate();
-  add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
-  update_particle_ctrls();
-  if (teammate_state == 0)
-  {
-    part_group.run_tasks();
-  }
+    save_mode();
+    update_body_colliders();
+    backup_pos();
+    submit_default_cursor_candidate();
+    add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
+    update_particle_ctrls();
+    if (teammate_state == 0) {
+        part_group.run_tasks();
+    }
 }
-
 }
 
 void TBoss2DeRolLe::update_or_dispatch() {
@@ -888,10 +843,9 @@ void TBoss2DeRolLe::update_or_dispatch() {
 
 extern "C" {
 
-void TBoss2DeRolLe::refresh_target() {  }
+void TBoss2DeRolLe::refresh_target() {}
 
-void TBoss2DeRolLe::run_death_reaction() {  }
-
+void TBoss2DeRolLe::run_death_reaction() {}
 }
 
 extern "C" {
@@ -914,7 +868,7 @@ void TBoss2DeRolLe::run_hit_reaction() {
     clear_attack_receipts();
 }
 
-void TBoss2DeRolLe::run_miss_reaction() {  }
+void TBoss2DeRolLe::run_miss_reaction() {}
 
 void TBoss2DeRolLe::backup_pos() {
     VecCopy(&body_center, &position);
@@ -928,7 +882,6 @@ void TBoss2DeRolLe::update_body_colliders() {
     VecCopy(&offsets[2], &part_points[3]);
     update_local_colliders_from_world(offsets);
 }
-
 }
 
 void TBoss2DeRolLe::set_state_and_send(s32 state) {
@@ -973,7 +926,8 @@ void TBoss2DeRolLe::reload_stats_for_phase(s32 kind) {
         b = 0;
         break;
     }
-    reload_stats_keep_hp_tp(TBoss2DeRolLe::base_params[a], TBoss2DeRolLe::attack_params_table[i], TBoss2DeRolLe::resistance_params[b]);
+    reload_stats_keep_hp_tp(TBoss2DeRolLe::base_params[a], TBoss2DeRolLe::attack_params_table[i],
+                            TBoss2DeRolLe::resistance_params[b]);
 }
 
 extern "C" {
@@ -1013,7 +967,6 @@ f32 TBoss2DeRolLe::get_mine_power() {
 s32 TBoss2DeRolLe::get_shell_max_hp() {
     return derolle_params[0]->shell_max_hp;
 }
-
 }
 
 void TBoss2DeRolLe::set_position_index(s32 index) {
@@ -1070,7 +1023,7 @@ void TBoss2DeRolLe::get_node_world_pos(Vec *out) {
     out->z = 0.0f;
     push_matrix();
     set_matrix_identity(0);
-    Vec scale = {2.0f, 2.0f, 2.0f};
+    Vec scale = { 2.0f, 2.0f, 2.0f };
     scale_current_matrix(&scale.x);
     bind_motion_context(current_motion, frame);
     compose_motion_node_matrix(model);
@@ -1162,7 +1115,6 @@ void TBoss2DeRolLe::init_move_params() {
 }
 
 s32 TBoss2DeRolLe::update_state() {
-
     motion_z.advance();
     switch (travel_step_zx) {
     case 0:
@@ -1309,7 +1261,6 @@ void TBoss2DeRolLe::enable_body_collision() {
         clear_play_flags();
     }
 }
-
 }
 
 void TBoss2DeRolLe::apply_hp_damage_with_sound(s32 damage, u16) {
@@ -1351,7 +1302,6 @@ void TBoss2DeRolLe::start_death_sequence() {
     }
 }
 
-
 void handle_6x13_de_rol_le_boss_actions(DeRolLeActionPacket *packet) {
     TBoss2DeRolLe *boss;
     TBoss2DeRolLe::swap_6x13_fields(packet);
@@ -1385,9 +1335,6 @@ void TBoss2DeRolLe::reset_action_sequence() {
     pad_3D0 = 0;
     action_index = 0;
 }
-
-
-
 
 void TBoss2DeRolLe::advance_action_sequence() {
     s32 retry;
@@ -1584,7 +1531,7 @@ void TBoss2DeRolLe::update_projectile_spawns() {
     }
 }
 
-void TBoss2DeRolLe::position_travel_stub() {  }
+void TBoss2DeRolLe::position_travel_stub() {}
 
 s32 play_sound(s32 id, Vec *position) {
     return play_sound_effect(id, position, 0, 0);
@@ -1754,21 +1701,33 @@ void TBoss2DeRolLe::dispatch_action(u32 state, s32 reason) {
         return;
     }
 }
-
 }
 
 void TBoss2DeRolLe::handle_opening_state(u32 reason) {
     switch (reason) {
-    case 4: requested_action = 1; return;
-    case 2: set_state_and_send(1); return;
-    case 0: advance_animation(); return;
-    case 1: return;
-    case 3: return;
-    case 5: return;
-    case 6: return;
-    case 7: return;
-    case 8: return;
-    case 9: return;
+    case 4:
+        requested_action = 1;
+        return;
+    case 2:
+        set_state_and_send(1);
+        return;
+    case 0:
+        advance_animation();
+        return;
+    case 1:
+        return;
+    case 3:
+        return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
     }
 }
 
@@ -2021,13 +1980,20 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
             }
         }
         break;
-    case 1: return;
-    case 3: return;
-    case 5: return;
-    case 6: return;
-    case 7: return;
-    case 8: return;
-    case 9: return;
+    case 1:
+        return;
+    case 3:
+        return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
     }
 }
 
@@ -2162,6 +2128,7 @@ void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
 }
 
 #pragma fp_contract on
+
 void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
     switch (reason) {
     case 4:
@@ -2343,10 +2310,11 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
         break;
     }
 }
+
 #pragma fp_contract reset
 
-
 #pragma fp_contract on
+
 void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
     Vec va;
     Vec vb;
@@ -2507,8 +2475,8 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
         break;
     }
 }
-#pragma fp_contract reset
 
+#pragma fp_contract reset
 
 void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
     switch (reason) {
@@ -2812,14 +2780,12 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
     case 6:
         pick_random_target();
         break;
-    case 5:
-        {
-            s32 j;
-            for (j = 0; j < ARRAY_COUNT(tentacles); j++) {
-                tentacles[j]->drop_back();
-            }
+    case 5: {
+        s32 j;
+        for (j = 0; j < ARRAY_COUNT(tentacles); j++) {
+            tentacles[j]->drop_back();
         }
-        break;
+    } break;
     }
 }
 
@@ -3697,7 +3663,7 @@ void TBoss2DeRolLe::render() {
     rotate_matrix_x(0, rotation.x);
     rotate_matrix_z(0, rotation.z);
     {
-        Vec sc = {2.0f, 2.0f, 2.0f};
+        Vec sc = { 2.0f, 2.0f, 2.0f };
         scale_current_matrix(&sc.x);
     }
     update_pulsing_colors();
@@ -3713,18 +3679,18 @@ void TBoss2DeRolLe::render() {
     set_texture_list(texlist);
     set_chunk_model_node_callback(derolle_capture_node_points);
     {
-    NJS_ARGB saved;
-    col = &scene_light_state.color;
-    copy_argb(&saved, col);
-    if (TObjBoss2Tunnel::is_active()) {
-        scene_light_state.color.r = 0.3f;
-        scene_light_state.color.g = 0.4f;
-        scene_light_state.color.b = 0.5f;
-        current_scene_light->apply_scene_light_stub(&scene_light_state);
-        ambient_light_instance->update_stub();
-    }
-    this->draw();
-    copy_argb(col, &saved);
+        NJS_ARGB saved;
+        col = &scene_light_state.color;
+        copy_argb(&saved, col);
+        if (TObjBoss2Tunnel::is_active()) {
+            scene_light_state.color.r = 0.3f;
+            scene_light_state.color.g = 0.4f;
+            scene_light_state.color.b = 0.5f;
+            current_scene_light->apply_scene_light_stub(&scene_light_state);
+            ambient_light_instance->update_stub();
+        }
+        this->draw();
+        copy_argb(col, &saved);
     }
     set_chunk_model_node_callback(NULL);
     current_scene_light->debug_scene_light_hook();
@@ -3734,35 +3700,37 @@ void TBoss2DeRolLe::render() {
     model_render_flags = saved_model_render_flags;
     end_effect_render();
     {
-    Vec v;
-    out = joint_positions;
-    VecCopy(&v, &node_positions[0]);
-    vec3_add_to(&v, &node_positions[9]);
-    v.x *= 0.5f;
-    v.y *= 0.5f;
-    v.z *= 0.5f;
-    VecCopy(out, &v);
-    VecCopy(&v, &node_positions[9]);
-    vec3_add_to(&v, &node_positions[11]);
-    v.x *= 0.5f;
-    v.y *= 0.5f;
-    v.z *= 0.5f;
-    VecCopy(out + 1, &v);
-    out += 2;
-    for (i = 0; i < 8; i++) {
-        VecCopy(&v, &node_positions[i + 11]);
-        vec3_add_to(&v, &node_positions[i + 12]);
+        Vec v;
+        out = joint_positions;
+        VecCopy(&v, &node_positions[0]);
+        vec3_add_to(&v, &node_positions[9]);
         v.x *= 0.5f;
         v.y *= 0.5f;
         v.z *= 0.5f;
         VecCopy(out, &v);
-        out++;
-    }
+        VecCopy(&v, &node_positions[9]);
+        vec3_add_to(&v, &node_positions[11]);
+        v.x *= 0.5f;
+        v.y *= 0.5f;
+        v.z *= 0.5f;
+        VecCopy(out + 1, &v);
+        out += 2;
+        for (i = 0; i < 8; i++) {
+            VecCopy(&v, &node_positions[i + 11]);
+            vec3_add_to(&v, &node_positions[i + 12]);
+            v.x *= 0.5f;
+            v.y *= 0.5f;
+            v.z *= 0.5f;
+            VecCopy(out, &v);
+            out++;
+        }
     }
     part_group.render_nodes();
 }
 
-int TBoss2DeRolLe::vfunc_105() { return this->get_target_info(); }
+int TBoss2DeRolLe::vfunc_105() {
+    return this->get_target_info();
+}
 
 #pragma push
 #pragma opt_common_subs off
@@ -3781,7 +3749,7 @@ void TBoss2DeRolLe::render_body() {
     rotate_matrix_y(0, this->rotation.y);
     rotate_matrix_x(0, this->rotation.x);
     rotate_matrix_z(0, this->rotation.z);
-    Vec scale = {2.0f, 2.0f, 2.0f};
+    Vec scale = { 2.0f, 2.0f, 2.0f };
     TObjEneDD::check_v2_mode();
     scale_current_matrix(&scale.x);
     for (i = 0; i < ARRAY_COUNT(joints); i++) {
@@ -3820,6 +3788,5 @@ void TBoss2DeRolLe::render_body() {
     current_scene_light->debug_scene_light_hook();
     pop_matrix();
 }
-
 
 #pragma pop

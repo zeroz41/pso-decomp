@@ -61,7 +61,14 @@ void update_ending_sequence() {
     render_tick();
 }
 
-void exit_ending_sequence() { ending_sequence_active = 0; main_task.delete_layer_children(); free_ending_callback(); free_keyboard_soft_resources(); TAdEndText::free_resources(); render_tick(); }
+void exit_ending_sequence() {
+    ending_sequence_active = 0;
+    main_task.delete_layer_children();
+    free_ending_callback();
+    free_keyboard_soft_resources();
+    TAdEndText::free_resources();
+    render_tick();
+}
 
 TEndingMovie::TEndingMovie() : TObject(tl_04) {
     ending_movie_active_flag = 0;

@@ -13,16 +13,17 @@ public:
     virtual ~TItemReverseTechPart1();
     virtual void run_task();
 
-    s32 state;  // 0 waiting, 1 ring fading in, 2 shown, 3 fading out, 4 done
+    s32 state; // 0 waiting, 1 ring fading in, 2 shown, 3 fading out, 4 done
     s32 timer;
     s32 fade_in_time;
     s32 hold_time;
     s32 fade_out_time;
     TAdRicoRingCtrl *ring;
 
-    static TItemReverseTechPart1 *instance;  // set by the constructor; TItemReverseTechPart2::destroy_and_flag starts it
+    static TItemReverseTechPart1 *instance; // set by the constructor; TItemReverseTechPart2::destroy_and_flag starts it
     static const char *name;
 };
+
 LAYOUT_ASSERT(TItemReverseTechPart1Size, sizeof(TItemReverseTechPart1) == 0x34);
 
 #endif

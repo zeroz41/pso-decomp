@@ -32,9 +32,7 @@ TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, u8 *item) : TItemWea
     floor_area = -1;
 }
 
-TItemWeaponTwinBlaze::~TItemWeaponTwinBlaze() {
-
-}
+TItemWeaponTwinBlaze::~TItemWeaponTwinBlaze() {}
 
 void TItemWeaponTwinBlaze::update_weapon() {
     s32 area;
@@ -56,7 +54,10 @@ void TItemWeaponTwinBlaze::on_equipped() {
     this->roll_technique();
     this->roll_technique();
 }
-void TItemWeaponTwinBlaze::on_unequipped() { floor_area = -1; }
+
+void TItemWeaponTwinBlaze::on_unequipped() {
+    floor_area = -1;
+}
 
 void TItemWeaponTwinBlaze::emit_marker_effects() {
     Vec pos;

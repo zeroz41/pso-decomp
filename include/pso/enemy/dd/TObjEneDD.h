@@ -63,7 +63,8 @@ struct TObjEneDD : public TObjEnemy {
     static void draw_oriented_shadow(const Vec *position, const Vec *normal, s32 angle, const Vec *scale);
     void update_primary_light();
     void update_secondary_light();
-    void reload_stats_keep_hp_tp(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats);
+    void reload_stats_keep_hp_tp(player_stats *base_stats, AttackParams *attack_stats,
+                                 ActorParamBlock *resistance_stats);
     void reset_hp(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats);
     void initialize_enemy_state(s32 parameter);
     s32 get_random_scaled();
@@ -73,16 +74,18 @@ struct TObjEneDD : public TObjEnemy {
     void add_machine_attribute();
     void add_altered_beast_attribute();
     void add_native_attribute();
-    static void inflict_slow(TObjChara *attacker, TObjChara *target);  // direct attack kind 17
-    static void inflict_paralysis(TObjChara *attacker, TObjChara *target);  // kind 16
-    static void inflict_confusion(TObjChara *attacker, TObjChara *target);  // kind 18
+    static void inflict_slow(TObjChara *attacker, TObjChara *target);      // direct attack kind 17
+    static void inflict_paralysis(TObjChara *attacker, TObjChara *target); // kind 16
+    static void inflict_confusion(TObjChara *attacker, TObjChara *target); // kind 18
     static void inflict_poison(TObjChara *attacker, TObjChara *target);
     void emit_effect_at_position(const DragonAttackParams *params);
     static void emit_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params);
-    static void emit_enemy_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params, AreaAttackHistory *attack_history);
+    static void emit_enemy_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params,
+                                  AreaAttackHistory *attack_history);
     // Fires the shared DD hitbox (obj_ene_dd_instance) at pos for owner with the given attack.
     static void setup(TObjBase *owner, Vec *pos, DragonAttackParams *params);
-    static void setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *params, AreaAttackHistory *attack_history);
+    static void setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *params,
+                               AreaAttackHistory *attack_history);
     void transform_part_positions();
     void init_model(CollisionBody *bodies, s32 count);
     void clear_active_flags();

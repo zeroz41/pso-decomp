@@ -26,15 +26,16 @@ public:
     virtual s32 select_melee_contact_body(TObjChara *, f32);
     virtual void render();
     virtual void run_task();
-    s32 state;            // 0 grow, 1 hold, 2 fade, 3 done
-    f32 max_scale;        // the shell grows until its scale passes this
-    s32 grow_frames;      // frames spent growing; a mist particle every third
-    NJS_ARGB color;       // the fade colour; alpha drops each fading frame
-    void *emitter;        // the cold particles around the shell
-    s32 hit_count;        // the shell breaks on the third physical hit
-    u16 owner_id;         // entity id of the frozen character
-    Vec owner_position;   // where the character stood when it froze
+    s32 state;          // 0 grow, 1 hold, 2 fade, 3 done
+    f32 max_scale;      // the shell grows until its scale passes this
+    s32 grow_frames;    // frames spent growing; a mist particle every third
+    NJS_ARGB color;     // the fade colour; alpha drops each fading frame
+    void *emitter;      // the cold particles around the shell
+    s32 hit_count;      // the shell breaks on the third physical hit
+    u16 owner_id;       // entity id of the frozen character
+    Vec owner_position; // where the character stood when it froze
 };
+
 LAYOUT_ASSERT(TObjFreezeShell_state, offsetof(TObjFreezeShell, state) == 0x334);
 LAYOUT_ASSERT(TObjFreezeShell_owner_position, offsetof(TObjFreezeShell, owner_position) == 0x35C);
 LAYOUT_ASSERT(TObjFreezeShell_size, sizeof(TObjFreezeShell) == 0x368);

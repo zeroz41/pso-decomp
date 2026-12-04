@@ -6,22 +6,22 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 
-static const NJS_POINT2 quest_line_rect1_origins[3] = { {31.0f, 73.0f}, {31.0f, 73.0f}, {31.0f, 405.0f} };
-static const NJS_POINT2 quest_line_rect1_sizes[3] = { {28.0f, 1.0f}, {1.0f, 333.0f}, {28.0f, 1.0f} };
-static const NJS_POINT2 quest_line_rect2_origins[3] = { {459.0f, 73.0f}, {486.0f, 73.0f}, {459.0f, 405.0f} };
-static const NJS_POINT2 quest_line_rect2_sizes[3] = { {28.0f, 1.0f}, {1.0f, 333.0f}, {28.0f, 1.0f} };
-static const NJS_POINT2 quest_line_rect3_origins[3] = { {543.0f, 73.0f}, {543.0f, 73.0f}, {543.0f, 405.0f} };
-static const NJS_POINT2 quest_line_rect3_sizes[3] = { {19.0f, 1.0f}, {1.0f, 333.0f}, {19.0f, 1.0f} };
-static const NJS_POINT2 quest_line_rect4_origins[3] = { {595.0f, 73.0f}, {615.0f, 73.0f}, {595.0f, 405.0f} };
-static const NJS_POINT2 quest_line_rect4_sizes[3] = { {19.0f, 1.0f}, {1.0f, 333.0f}, {19.0f, 1.0f} };
-static const NJS_POINT2 quest_line_rect5_origins[2] = { {543.0f, 241.0f}, {543.0f, 318.0f} };
-static const NJS_POINT2 quest_line_rect5_sizes[2] = { {19.0f, 1.0f}, {19.0f, 1.0f} };
-static const NJS_POINT2 quest_line_rect6_origins[2] = { {595.0f, 241.0f}, {595.0f, 318.0f} };
-static const NJS_POINT2 quest_line_rect6_sizes[2] = { {19.0f, 1.0f}, {19.0f, 1.0f} };
-static const NJS_POINT2 quest_line_rect7_origins[2] = { {0.0f, 55.0f}, {229.0f, 24.0f} };
-static const NJS_POINT2 quest_line_rect7_sizes[2] = { {213.0f, 1.0f}, {411.0f, 1.0f} };
-static const NJS_POINT2 quest_line_rect8_origins[2] = { {0.0f, 456.0f}, {426.0f, 425.0f} };
-static const NJS_POINT2 quest_line_rect8_sizes[2] = { {410.0f, 1.0f}, {214.0f, 1.0f} };
+static const NJS_POINT2 quest_line_rect1_origins[3] = { { 31.0f, 73.0f }, { 31.0f, 73.0f }, { 31.0f, 405.0f } };
+static const NJS_POINT2 quest_line_rect1_sizes[3] = { { 28.0f, 1.0f }, { 1.0f, 333.0f }, { 28.0f, 1.0f } };
+static const NJS_POINT2 quest_line_rect2_origins[3] = { { 459.0f, 73.0f }, { 486.0f, 73.0f }, { 459.0f, 405.0f } };
+static const NJS_POINT2 quest_line_rect2_sizes[3] = { { 28.0f, 1.0f }, { 1.0f, 333.0f }, { 28.0f, 1.0f } };
+static const NJS_POINT2 quest_line_rect3_origins[3] = { { 543.0f, 73.0f }, { 543.0f, 73.0f }, { 543.0f, 405.0f } };
+static const NJS_POINT2 quest_line_rect3_sizes[3] = { { 19.0f, 1.0f }, { 1.0f, 333.0f }, { 19.0f, 1.0f } };
+static const NJS_POINT2 quest_line_rect4_origins[3] = { { 595.0f, 73.0f }, { 615.0f, 73.0f }, { 595.0f, 405.0f } };
+static const NJS_POINT2 quest_line_rect4_sizes[3] = { { 19.0f, 1.0f }, { 1.0f, 333.0f }, { 19.0f, 1.0f } };
+static const NJS_POINT2 quest_line_rect5_origins[2] = { { 543.0f, 241.0f }, { 543.0f, 318.0f } };
+static const NJS_POINT2 quest_line_rect5_sizes[2] = { { 19.0f, 1.0f }, { 19.0f, 1.0f } };
+static const NJS_POINT2 quest_line_rect6_origins[2] = { { 595.0f, 241.0f }, { 595.0f, 318.0f } };
+static const NJS_POINT2 quest_line_rect6_sizes[2] = { { 19.0f, 1.0f }, { 19.0f, 1.0f } };
+static const NJS_POINT2 quest_line_rect7_origins[2] = { { 0.0f, 55.0f }, { 229.0f, 24.0f } };
+static const NJS_POINT2 quest_line_rect7_sizes[2] = { { 213.0f, 1.0f }, { 411.0f, 1.0f } };
+static const NJS_POINT2 quest_line_rect8_origins[2] = { { 0.0f, 456.0f }, { 426.0f, 425.0f } };
+static const NJS_POINT2 quest_line_rect8_sizes[2] = { { 410.0f, 1.0f }, { 214.0f, 1.0f } };
 static const f32 quest_line_color_quad_coordinates[8] = { 212.0f, 55.0f, 212.0f, 56.0f, 229.0f, 25.0f, 229.0f, 24.0f };
 static const f32 quest_line_quad_vertices[8] = { 409.0f, 456.0f, 409.0f, 457.0f, 426.0f, 426.0f, 426.0f, 425.0f };
 extern const char load_quest_line_class_name_string[] = "TAdLoadQuestLineGC";
@@ -160,6 +160,7 @@ void TAdLoadQuestLineGC::draw_color_quad(f32 *coords, s32 color) {
     quad.col[3].color = color;
     draw_polygon_2d(poly, 4, 3, -1.0f);
 }
+
 #pragma pop
 
 __declspec(section ".data") TAdLoadQuestLineGC *ad_load_quest_line_instances[2] = { NULL, NULL };

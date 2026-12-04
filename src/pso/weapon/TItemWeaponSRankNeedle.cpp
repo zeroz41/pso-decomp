@@ -9,7 +9,9 @@
 #include "AngleUnits.h"
 
 // The spread of the five needles (launch_shot angles).
-const s32 needle_spread_angles[6] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25), 0};
+const s32 needle_spread_angles[6] = {
+    0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25), 0
+};
 
 TItemWeaponSRankNeedle::~TItemWeaponSRankNeedle() {}
 

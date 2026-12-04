@@ -37,46 +37,45 @@
 #pragma dont_inline off
 
 static const TechniqueEmitterSourceRow giBarta_band0_emitters[3] = {
-    {384, 4, 0.0f},
-    {385, 0x42, 1.0f},
-    {386, 0x20022, 0.0f},
+    { 384, 4, 0.0f },
+    { 385, 0x42, 1.0f },
+    { 386, 0x20022, 0.0f },
 };
 static const TechniqueEmitterSourceRow giBarta_band1_emitters[3] = {
-    {384, 4, 0.0f},
-    {385, 0x42, 1.2f},
-    {387, 0x20062, 1.4f},
+    { 384, 4, 0.0f },
+    { 385, 0x42, 1.2f },
+    { 387, 0x20062, 1.4f },
 };
 static const TechniqueEmitterSourceRow giBarta_band2_emitters[3] = {
-    {384, 4, 0.0f},
-    {385, 0x42, 1.4f},
-    {388, 0x20062, 1.4f},
+    { 384, 4, 0.0f },
+    { 385, 0x42, 1.4f },
+    { 388, 0x20062, 1.4f },
 };
 static const TechniqueEmitterSourceRow giBarta_band3_emitters[3] = {
-    {384, 4, 0.0f},
-    {385, 0x42, 1.6f},
-    {389, 0x30062, 1.6f},
+    { 384, 4, 0.0f },
+    { 385, 0x42, 1.6f },
+    { 389, 0x30062, 1.6f },
 };
 static const TechniqueEmitterSourceRow giBarta_band4_emitters[3] = {
-    {384, 4, 0.0f},
-    {385, 0x42, 1.8f},
-    {390, 0x30062, 1.8f},
+    { 384, 4, 0.0f },
+    { 385, 0x42, 1.8f },
+    { 390, 0x30062, 1.8f },
 };
 static const TechniqueEmitterSourceRow giBarta_band5_emitters[2] = {
-    {385, 0x42, 2.2f},
-    {398, 0x30062, 2.2f},
+    { 385, 0x42, 2.2f },
+    { 398, 0x30062, 2.2f },
 };
 static const TechniqueEmitterSourceTable gibarta_emitter_bands[6] = {
-    {giBarta_band0_emitters, 3}, {giBarta_band1_emitters, 3}, {giBarta_band2_emitters, 3},
-    {giBarta_band3_emitters, 3}, {giBarta_band4_emitters, 3}, {giBarta_band5_emitters, 2},
+    { giBarta_band0_emitters, 3 }, { giBarta_band1_emitters, 3 }, { giBarta_band2_emitters, 3 },
+    { giBarta_band3_emitters, 3 }, { giBarta_band4_emitters, 3 }, { giBarta_band5_emitters, 2 },
 };
 const char *TTecGiBarta::class_name = "TTecGiBarta";
-const Vec giBarta_emitter_offset = {0.0f, 0.0f, 3.0f};
+const Vec giBarta_emitter_offset = { 0.0f, 0.0f, 3.0f };
 #pragma auto_inline off
 
-void TTecGiBarta::render() {  }
+void TTecGiBarta::render() {}
 
-TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
-    : TTecShot(source, pos, angle, level) {
+TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
     s32 i;
     m_name = TTecGiBarta::class_name;
     calc_params();
@@ -91,8 +90,7 @@ TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
     update_technique_by_phase();
 }
 
-TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level)
-    : TTecShot(source, pos, target, level) {
+TTecGiBarta::TTecGiBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
     s32 i;
     m_name = TTecGiBarta::class_name;
     calc_params();
@@ -161,7 +159,8 @@ void TTecGiBarta::calc_params() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIBARTA, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].base + tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].base +
+                             tech_high_level_linear_power_table[TECHNIQUE_GIBARTA].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
@@ -195,8 +194,8 @@ void TTecGiBarta::create_particles() {
             pos.y -= 5.0f;
         }
         if (gibarta_emitter_bands[band].rows[i].flags & 2) {
-            emitter = static_cast<TParticleCtrl *>(spawn_continuous_particle_with_direction(
-                &pos, &angles, gibarta_emitter_bands[band].rows[i].entry));
+            emitter = static_cast<TParticleCtrl *>(
+                spawn_continuous_particle_with_direction(&pos, &angles, gibarta_emitter_bands[band].rows[i].entry));
         } else {
 #ifdef __MWERKS__
             __memcpy(&off, &giBarta_emitter_offset, sizeof(off));
@@ -217,10 +216,14 @@ void TTecGiBarta::create_particles() {
         }
         if (emitter != NULL) {
             if (gibarta_emitter_bands[band].rows[i].flags & 0x40) {
-                emitter->set_scale(gibarta_emitter_bands[band].rows[i].scale, gibarta_emitter_bands[band].rows[i].scale);
+                emitter->set_scale(gibarta_emitter_bands[band].rows[i].scale,
+                                   gibarta_emitter_bands[band].rows[i].scale);
             }
             if (gibarta_emitter_bands[band].rows[i].flags & 0x20) {
-                attach_particle_model(emitter, get_bml_model(technique_effect_bml, (u16)(gibarta_emitter_bands[band].rows[i].flags >> 16)), technique_texture_list, 0, 0, 1.0f);
+                attach_particle_model(
+                    emitter,
+                    get_bml_model(technique_effect_bml, (u16)(gibarta_emitter_bands[band].rows[i].flags >> 16)),
+                    technique_texture_list, 0, 0, 1.0f);
             }
         }
         emitters[i] = emitter;
@@ -234,19 +237,23 @@ void TTecGiBarta::create_particles() {
         if (src != NULL) {
             emitter = spawn_particle_effect(&src->position, 395);
             if (emitter != NULL) {
-                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 6), technique_texture_list, get_bml_motion(technique_effect_bml, 2), 0, 1.0f);
+                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 6), technique_texture_list,
+                                      get_bml_motion(technique_effect_bml, 2), 0, 1.0f);
             }
             emitter = create_timed_particle_emitter(&src->position, 395, 5, 1);
             if (emitter != NULL) {
-                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 7), technique_texture_list, get_bml_motion(technique_effect_bml, 2), 0, 1.0f);
+                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 7), technique_texture_list,
+                                      get_bml_motion(technique_effect_bml, 2), 0, 1.0f);
             }
             emitter = create_timed_particle_emitter(&src->position, 395, 10, 1);
             if (emitter != NULL) {
-                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 8), technique_texture_list, get_bml_motion(technique_effect_bml, 2), 0, 1.0f);
+                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 8), technique_texture_list,
+                                      get_bml_motion(technique_effect_bml, 2), 0, 1.0f);
             }
             emitter = create_timed_particle_emitter(&src->position, 399, 20, 1);
             if (emitter != NULL) {
-                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
+                attach_particle_model(emitter, get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0,
+                                      1.0f);
             }
         }
     }
@@ -290,4 +297,5 @@ void TTecGiBarta::update_technique_by_phase() {
         break;
     }
 }
+
 #pragma pop

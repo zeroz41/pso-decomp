@@ -21,11 +21,11 @@ struct TLoadingCur : public TObject {
     static const char *class_name;
 
     TParticleCtrl *particle;
-    Vec offset;   // steered position, relative to anchor
-    Vec pos;      // offset turned to face the camera, plus anchor
+    Vec offset; // steered position, relative to anchor
+    Vec pos;    // offset turned to face the camera, plus anchor
     Vec velocity;
-    Vec anchor;   // 100 units in front of the camera
-    Vec facing;   // reverse of the camera view vector
+    Vec anchor; // 100 units in front of the camera
+    Vec facing; // reverse of the camera view vector
 };
 
 LAYOUT_ASSERT(TLoadingCur_size, sizeof(TLoadingCur) == 0x5C);

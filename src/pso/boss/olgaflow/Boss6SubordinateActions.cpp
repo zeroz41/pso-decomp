@@ -9,8 +9,13 @@
 static const u8 random_action_flag = 0x40;
 static const u8 forced_action_flag = 0x20;
 
-inline const u8 &get_random_action_flag() { return random_action_flag; }
-inline const u8 &get_forced_action_flag() { return forced_action_flag; }
+inline const u8 &get_random_action_flag() {
+    return random_action_flag;
+}
+
+inline const u8 &get_forced_action_flag() {
+    return forced_action_flag;
+}
 
 void send_subordinate_actions(s32 kind, const s32 *ids, s32 n, s32 force) {
     u8 actions[64];

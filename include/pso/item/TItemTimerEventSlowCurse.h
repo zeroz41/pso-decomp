@@ -12,6 +12,7 @@ public:
     virtual ~TItemTimerEventSlowCurse();
     f32 chance;
 };
+
 LAYOUT_ASSERT(TItemTimerEventSlowCurse_size, sizeof(TItemTimerEventSlowCurse) == 0x30);
 
 #endif

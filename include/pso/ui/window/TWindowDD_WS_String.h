@@ -22,6 +22,7 @@ public:
     f32 start_position[2]; // position given to the ctor; move_to_start tweens back to it
     f32 end_position[2];   // second ctor vector (update_position: negative x/y anchor right/bottom)
 };
+
 LAYOUT_ASSERT(TWindowDD_WS_String_size, sizeof(TWindowDD_WS_String) == 0x74);
 
 // Entry layout table of the window: one column, one row, one text record (type 3).
@@ -30,6 +31,5 @@ struct TWindowDD_WS_StringLayout {
     u32 rows;
     TextLayoutRecord rec_0;
 };
-
 
 #endif

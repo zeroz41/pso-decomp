@@ -23,7 +23,6 @@ TItemWeaponMadamsUmbrella::TItemWeaponMadamsUmbrella(TObject *parent, u8 *item) 
 
 TItemWeaponMadamsUmbrella::~TItemWeaponMadamsUmbrella() {}
 
-
 void TItemWeaponMadamsUmbrella::update_attack() {
     scale.close();
 }

@@ -15,9 +15,9 @@ struct TBoss6Type2;
 // The per-kind parameters of a falling rock (boss6_rock_kind_params).
 struct RockKindParams {
     s32 model_id;
-    f32 radius;      // the marker's radius; players are pushed out to it
-    f32 height;      // TObjMapCsn box: set y scale
-    f32 width;       // TObjMapCsn box: set x/z scale
+    f32 radius; // the marker's radius; players are pushed out to it
+    f32 height; // TObjMapCsn box: set y scale
+    f32 width;  // TObjMapCsn box: set x/z scale
     f32 pad_10;
 };
 
@@ -32,19 +32,19 @@ struct TBoss6Rock : public TObjCollidable {
     virtual void run_task();
     virtual void render();
     void create_map_csn();
-    s32 rock_index;                  // index into TBoss6Rock__instance_table and the point table
-    TObjMapCsn *map_csn;             // the TObjMapCsn made when it lands
-    s32 kind_index;                  // kind (index into boss6_rock_kind_params)
-    s32 next_kind_index;             // kind of the next fall
-    s32 fast_fall;                   // fast fall (1)
-    s32 next_fast_fall;              // fast fall of the next fall
-    s32 fall_state;                  // state: 0 waiting, 1 falling, 2 landed
-    s32 command;                     // command: 0 none, 2 hold the landed rock
-    f32 fall_speed;                  // fall speed
-    s32 spin_speed;                  // y spin per frame
-    Vec rock_point;                  // its point
-    s32 push_timer;                  // frame counter of the landed push-out
-    TBoss6RockMarker *marker;           // the marker object
+    s32 rock_index;           // index into TBoss6Rock__instance_table and the point table
+    TObjMapCsn *map_csn;      // the TObjMapCsn made when it lands
+    s32 kind_index;           // kind (index into boss6_rock_kind_params)
+    s32 next_kind_index;      // kind of the next fall
+    s32 fast_fall;            // fast fall (1)
+    s32 next_fast_fall;       // fast fall of the next fall
+    s32 fall_state;           // state: 0 waiting, 1 falling, 2 landed
+    s32 command;              // command: 0 none, 2 hold the landed rock
+    f32 fall_speed;           // fall speed
+    s32 spin_speed;           // y spin per frame
+    Vec rock_point;           // its point
+    s32 push_timer;           // frame counter of the landed push-out
+    TBoss6RockMarker *marker; // the marker object
     static const char *class_name;
     static TBoss6RockMarker *create();
     static TBoss6Rock *create(s32 index);
@@ -77,7 +77,7 @@ struct TBoss6Rock : public TObjCollidable {
     // The model resource and texture list load_resources loads (TBoss6CrushRock's ctor).
     static BmlResource *get_resource();
     static NJS_TEXLIST *get_texture_list();
-    static TBoss6Rock * instance_table[32];
+    static TBoss6Rock *instance_table[32];
     static Vec rock_point_table[32];
 };
 

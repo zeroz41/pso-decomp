@@ -25,17 +25,17 @@
 // The default constant-material colour (owner unit not split yet; 27 files
 // declare it with their own types, see the lane report).
 
-const char *bm_fs_obj_ki_doa_panel_model_names[] = {"fs_obj_ki_doa_panel.gj", NULL};
-const char *bm_fs_obj_ki_doa_panel_motion_names[] = {NULL};
+const char *bm_fs_obj_ki_doa_panel_model_names[] = { "fs_obj_ki_doa_panel.gj", NULL };
+const char *bm_fs_obj_ki_doa_panel_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_ki_doa_panel_resource_descriptor = {
     "bm_fs_obj_ki_doa_panel.bml", bm_fs_obj_ki_doa_panel_model_names, bm_fs_obj_ki_doa_panel_motion_names, 1, 0,
 };
 // The press and release sound for each floor area (-1 for none).
 const s32 key_machine01_switch_sounds[] = {
-    0x4004B206, 0x4B20D, 0x4B20D, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206,
+    0x4004B206, 0x4B20D,    0x4B20D,    0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206,
     0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B204, 0x4004B204,
-    0x4004B206, 0x4B204, 0x4B204, 0x4004B204, 0x4004B204, 0x4C611, 0x4C611, 0x4C611, 0x4C611,
-    0x4C611, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4C611, 0x4C611,
+    0x4004B206, 0x4B204,    0x4B204,    0x4004B204, 0x4004B204, 0x4C611,    0x4C611,    0x4C611,    0x4C611,
+    0x4C611,    0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4004B206, 0x4C611,    0x4C611,
 };
 const char *key_machine01_class_name = "TOKeyMachine01";
 BmlResource *key_machine01_resource_bundle;
@@ -179,12 +179,14 @@ void TOKeyMachine01::update_switch_off() {
 
 void TOKeyMachine01::trigger_activate_sound() {
     s32 sound;
-    if (enable_v2_features == 1 && (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
+    if (enable_v2_features == 1 &&
+        (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
         sound = key_machine01_switch_sounds[get_current_floor_area()];
         if (sound >= 0) {
             play_sound_effect(sound, &position, 0, 0);
         }
-    } else if (enable_v2_features == 1 && (get_current_floor_area() == AREA_FOREST1 || get_current_floor_area() == AREA_FOREST2)) {
+    } else if (enable_v2_features == 1 &&
+               (get_current_floor_area() == AREA_FOREST1 || get_current_floor_area() == AREA_FOREST2)) {
         sound = key_machine01_switch_sounds[get_current_floor_area()];
         if (sound >= 0) {
             play_sound_effect(sound, &position, 0, 0);
@@ -199,12 +201,14 @@ void TOKeyMachine01::trigger_activate_sound() {
 
 void TOKeyMachine01::trigger_deactivate_sound() {
     s32 sound;
-    if (enable_v2_features == 1 && (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
+    if (enable_v2_features == 1 &&
+        (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
         sound = key_machine01_switch_sounds[get_current_floor_area()];
         if (sound >= 0) {
             play_sound_effect(sound, &position, 0, 0);
         }
-    } else if (enable_v2_features == 1 && (get_current_floor_area() == AREA_FOREST1 || get_current_floor_area() == AREA_FOREST2)) {
+    } else if (enable_v2_features == 1 &&
+               (get_current_floor_area() == AREA_FOREST1 || get_current_floor_area() == AREA_FOREST2)) {
         sound = key_machine01_switch_sounds[get_current_floor_area()];
         if (sound >= 0) {
             play_sound_effect(sound, &position, 0, 0);

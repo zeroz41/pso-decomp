@@ -22,12 +22,12 @@ struct TPhotonMagicSquare : public TObjBase {
     f32 frame_step;
     f32 frame;
     NJS_ARGB color;
-    u32 age;        // frames since it appeared
-    u32 state;      // 0 growing in, 1 fading out
-    Vec pos;        // where it is drawn
-    u32 duration;   // frames before it starts to fade
-    f32 fade_rate;  // scale and alpha change per frame
-    u32 flash_period;  // every this many frames it draws grey
+    u32 age;          // frames since it appeared
+    u32 state;        // 0 growing in, 1 fading out
+    Vec pos;          // where it is drawn
+    u32 duration;     // frames before it starts to fade
+    f32 fade_rate;    // scale and alpha change per frame
+    u32 flash_period; // every this many frames it draws grey
 
     static NJS_ARGB color_palette[6];
 };

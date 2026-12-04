@@ -19,7 +19,11 @@ NJS_TEXNAME TAdBackTxtGC_backtext_tex_names[5] = {
 };
 __declspec(section ".data") NJS_TEXLIST TAdBackTxtGC_backtext_tex_list = { TAdBackTxtGC_backtext_tex_names, 5 };
 const char *TAdBackTxtGC::name = "TAdBackTxtGC";
-void register_texture_f256_backtext(void) { TAdBackTxtGC::backtext_texture_list = &TAdBackTxtGC_backtext_tex_list; load_streamed_prs_texture("f256_backtext", &TAdBackTxtGC_backtext_tex_list); }
+
+void register_texture_f256_backtext(void) {
+    TAdBackTxtGC::backtext_texture_list = &TAdBackTxtGC_backtext_tex_list;
+    load_streamed_prs_texture("f256_backtext", &TAdBackTxtGC_backtext_tex_list);
+}
 
 void free_texture_f256_backtext() {
     if (TAdBackTxtGC::backtext_texture_list != NULL) {
@@ -35,9 +39,7 @@ TAdBackTxtGC::TAdBackTxtGC(TObject *parent) : TObject(parent) {
     render_direct = 1;
 }
 
-TAdBackTxtGC::~TAdBackTxtGC() {
-
-}
+TAdBackTxtGC::~TAdBackTxtGC() {}
 
 void TAdBackTxtGC::run_task() {
     if (frame >= 14) {

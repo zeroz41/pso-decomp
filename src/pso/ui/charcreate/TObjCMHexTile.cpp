@@ -67,6 +67,7 @@ TObjCMHexTile::TObjCMHexTile(TObject *parent, void *pos) : TObject(parent) {
     this->frame = 0;
     this->state = 0;
 }
+
 #pragma pop
 
 #pragma pop
@@ -83,11 +84,11 @@ void TObjCMHexTile::run_task() {
     s32 next_frame;
     switch (state) {
     case 0:
-        t = (f32) frame / (f32) state_end_frame[0];
+        t = (f32)frame / (f32)state_end_frame[0];
         alpha = t;
         inv_t = 1.0f - t;
-        offset.x = (f32) (inv_t * drift_offset.x);
-        offset.y = (f32) (inv_t * drift_offset.y);
+        offset.x = (f32)(inv_t * drift_offset.x);
+        offset.y = (f32)(inv_t * drift_offset.y);
         break;
     case 1:
         alpha = 1.0f;
@@ -96,13 +97,13 @@ void TObjCMHexTile::run_task() {
         offset.x = 0.0f;
         break;
     case 2:
-        scale = (f32) (scale + scale_rate);
+        scale = (f32)(scale + scale_rate);
         end_frame = state_end_frame[2];
-        fade_t = (f32) (end_frame - frame) / (f32) (end_frame - state_end_frame[1]);
-        alpha = (f32) (fade_t * fade_t);
+        fade_t = (f32)(end_frame - frame) / (f32)(end_frame - state_end_frame[1]);
+        alpha = (f32)(fade_t * fade_t);
         neg_inv_t = -(1.0f - fade_t);
-        offset.x = (f32) (neg_inv_t * drift_offset.x);
-        offset.y = (f32) (neg_inv_t * drift_offset.y);
+        offset.x = (f32)(neg_inv_t * drift_offset.x);
+        offset.y = (f32)(neg_inv_t * drift_offset.y);
         break;
     }
     next_frame = frame + 1;
@@ -110,7 +111,7 @@ void TObjCMHexTile::run_task() {
     cur_state = state;
     if (next_frame >= state_end_frame[cur_state]) {
         state = (cur_state + 1);
-        if ((s32) state == 3) {
+        if ((s32)state == 3) {
             queue_destruction();
         }
     }

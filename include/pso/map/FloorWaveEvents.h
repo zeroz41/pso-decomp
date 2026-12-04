@@ -9,7 +9,10 @@ struct ObjectSetData;
 struct FloorObjectSetRow;
 
 // Where the wave event action stream is read from: its start and the byte the next read takes.
-struct WaveEventContext { u8* stream; s32 cursor; };
+struct WaveEventContext {
+    u8 *stream;
+    s32 cursor;
+};
 
 void copy_game_variations(u32 *variations, s32 size);
 void init_city_area_stub(void);
@@ -63,7 +66,15 @@ struct FloorSceneEntry {
 // The variants of an area's maps (the Ultimate set when is_ult_map), indexed by terrain; NULL past the last area.
 FloorSceneFiles *get_floor_scene_table(s32 area);
 
-struct Send6x05WaveSetSwitchPacket { u8 hdr[2]; u16 a; s16 b; s16 pad; s16 c; s8 d; s8 e; };
+struct Send6x05WaveSetSwitchPacket {
+    u8 hdr[2];
+    u16 a;
+    s16 b;
+    s16 pad;
+    s16 c;
+    s8 d;
+    s8 e;
+};
 
 struct Send6x05WaveClearSwitchPacket {
     u8 cmd;
@@ -79,6 +90,7 @@ struct Send6x05WaveClearSwitchPacket {
 // Wave event script opcodes, indexed by the opcode byte: decode reads the opcode's operands from the script
 // stream and calls action with them, so each action has the signature its decoder calls it with.
 typedef void (*WaveEventActionFunc)();
+
 struct WaveEventAction {
     void (*decode)(u8 opcode);
     WaveEventActionFunc action;

@@ -37,7 +37,6 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/quest/QuestFloorDesignation.h"
 
-
 BmlResource *hangceiling_cave01_model_archive;
 NJS_TEXLIST **turiten_singo_texture_lists;
 s32 lbl_805D59D8;
@@ -45,20 +44,24 @@ NJS_OBJECT *hangceiling_cave01_model_root;
 s32 turiten_singo_key_model_index;
 s32 hanging_ceiling_motion_index;
 
-
-const char *fe_obj_turiten_moto_model_names[] = {"fe_obj_turiten_kuro.gj", "fe_obj_turiten_moto_taiki.gj", "fs_obj_turiten_singo.gj", NULL};
-const char *fe_obj_turiten_moto_motion_names[] = {"fe_obj_turiten_moto.njm", "fe_obj_turiten_moto_taiki.njm", NULL};
-BmlResourceDescriptor fe_obj_turiten_moto_resource_descriptor = {
-    "fe_obj_turiten_moto.bml", fe_obj_turiten_moto_model_names, fe_obj_turiten_moto_motion_names, 3, 2};
-__declspec(section ".data") const char *bm_obj_ruins_turiten_model_names[] = {"fe_obj_gc_turiten_moto.gj", NULL};
-__declspec(section ".data") const char *bm_obj_ruins_turiten_motion_names[] = {"fe_obj_gc_turiten_moto.njm", NULL};
-BmlResourceDescriptor turiten_singo_resource_descriptor = {
-    "bm_obj_ruins_turiten.bml", bm_obj_ruins_turiten_model_names, bm_obj_ruins_turiten_motion_names, 1, 1};
-__declspec(section ".rodata") extern HangCeilingCaveDamageScale hang_ceiling_cave_scale_params = { 1.0f, 2.0f, 3.0f, 6.0f };
+const char *fe_obj_turiten_moto_model_names[] = { "fe_obj_turiten_kuro.gj", "fe_obj_turiten_moto_taiki.gj",
+                                                  "fs_obj_turiten_singo.gj", NULL };
+const char *fe_obj_turiten_moto_motion_names[] = { "fe_obj_turiten_moto.njm", "fe_obj_turiten_moto_taiki.njm", NULL };
+BmlResourceDescriptor fe_obj_turiten_moto_resource_descriptor = { "fe_obj_turiten_moto.bml",
+                                                                  fe_obj_turiten_moto_model_names,
+                                                                  fe_obj_turiten_moto_motion_names, 3, 2 };
+__declspec(section ".data") const char *bm_obj_ruins_turiten_model_names[] = { "fe_obj_gc_turiten_moto.gj", NULL };
+__declspec(section ".data") const char *bm_obj_ruins_turiten_motion_names[] = { "fe_obj_gc_turiten_moto.njm", NULL };
+BmlResourceDescriptor turiten_singo_resource_descriptor = { "bm_obj_ruins_turiten.bml",
+                                                            bm_obj_ruins_turiten_model_names,
+                                                            bm_obj_ruins_turiten_motion_names, 1, 1 };
+__declspec(section ".rodata") extern HangCeilingCaveDamageScale hang_ceiling_cave_scale_params = { 1.0f, 2.0f, 3.0f,
+                                                                                                   6.0f };
 extern const char hangceiling_cave01_normal_class_name_string[] = "TOHangceilingCave01Normal";
 extern const char hangceiling_cave01_key_class_name_string[] = "TOHangceilingCave01Key";
 extern const char hangceiling_cave01_key_quick_class_name_string[] = "TOHangceilingCave01KeyQuick";
-CollisionBody hangceiling_cave01_collision_body_parts = {{0.0f, 80.0f, 0.0f}, 17.0f, 17.0f, 0, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody hangceiling_cave01_collision_body_parts = { { 0.0f, 80.0f, 0.0f }, 17.0f, 17.0f, 0, 0x10003,
+                                                          { 0.0f, 0.0f, 0.0f },  0.0f };
 
 const char *hangceiling_cave01_normal_class_name = hangceiling_cave01_normal_class_name_string;
 const char *hangceiling_cave01_key_class_name = hangceiling_cave01_key_class_name_string;
@@ -70,8 +73,7 @@ void TOHangceilingCaveBase::set_damage(f32 v) {
     damage = v;
 }
 
-void TOHangceilingCaveBase::apply_knockback_from_attacker(TObjBase *, f32) {
-}
+void TOHangceilingCaveBase::apply_knockback_from_attacker(TObjBase *, f32) {}
 
 f32 TOHangceilingCaveBase::receive_physical_attack(TObjChara *, f32) {
     return 0.0f;
@@ -243,11 +245,9 @@ void TOHangceilingCaveBase::render() {
     }
 }
 
-void TOHangceilingCaveBase::begin_wait() {
-}
+void TOHangceilingCaveBase::begin_wait() {}
 
-void TOHangceilingCaveBase::update_state() {
-}
+void TOHangceilingCaveBase::update_state() {}
 
 f32 TOHangceilingCaveBase::receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32) {
     return 0.0f;
@@ -399,8 +399,7 @@ TOHangceilingCave01Normal::TOHangceilingCave01Normal(TObject *parent, ObjectSetD
     init_geometry();
 }
 
-TOHangceilingCave01Normal::~TOHangceilingCave01Normal() {
-}
+TOHangceilingCave01Normal::~TOHangceilingCave01Normal() {}
 
 void TOHangceilingCave01Normal::update_state() {
     switch (mode) {
@@ -453,8 +452,7 @@ TOHangceilingCave01Key::TOHangceilingCave01Key(TObject *parent, ObjectSetData *s
     init_geometry();
 }
 
-TOHangceilingCave01Key::~TOHangceilingCave01Key() {
-}
+TOHangceilingCave01Key::~TOHangceilingCave01Key() {}
 
 void TOHangceilingCave01Key::update_state() {
     switch (mode) {
@@ -504,8 +502,7 @@ TOHangceilingCave01KeyQuick::TOHangceilingCave01KeyQuick(TObject *parent, Object
     set_damage(100.0f + scale.z);
 }
 
-TOHangceilingCave01KeyQuick::~TOHangceilingCave01KeyQuick() {
-}
+TOHangceilingCave01KeyQuick::~TOHangceilingCave01KeyQuick() {}
 
 void TOHangceilingCave01KeyQuick::update_state() {
     switch (mode) {

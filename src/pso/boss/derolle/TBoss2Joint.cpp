@@ -14,20 +14,20 @@
 #include "pso/enemy/BattleParamTables.h"
 
 // The colour a flash fades back to (update_flash_color reads r, g and b).
-static const NJS_ARGB joint_base_color = {1.0f, 1.0f, 1.0f, 1.0f};
+static const NJS_ARGB joint_base_color = { 1.0f, 1.0f, 1.0f, 1.0f };
 // The colours start_flash fades from: [0] a hit on the shell, [1] a photon pad spawning at the joint.
 static const NJS_ARGB joint_flash_colors[2] = {
-    {1.0f, 0.0f, 1.0f, 1.0f},
-    {1.0f, 0.0f, 1.0f, 0.0f},
+    { 1.0f, 0.0f, 1.0f, 1.0f },
+    { 1.0f, 0.0f, 1.0f, 0.0f },
 };
 const char *TBoss2Joint::name = "TBoss2Joint";
 static const u32 joint_white_rgb = 0x00FFFFFF;
 
-__declspec(section ".data") s32 TBoss2Joint::param_table[2] = {16, 16};
-__declspec(section ".data") s32 TBoss2Joint::attack_stats[2] = {15, 15};
-__declspec(section ".data") s32 TBoss2Joint::resistance_stats[2] = {16, 16};
-EnemyMoveParams TBoss2Joint::movement = {225.0f, 0.0f, 0x600};
-CollisionBody TBoss2Joint::body = {{0.0f, 0.0f, 0.0f}, 50.0f, 0.0f, 0, 0x8003};
+__declspec(section ".data") s32 TBoss2Joint::param_table[2] = { 16, 16 };
+__declspec(section ".data") s32 TBoss2Joint::attack_stats[2] = { 15, 15 };
+__declspec(section ".data") s32 TBoss2Joint::resistance_stats[2] = { 16, 16 };
+EnemyMoveParams TBoss2Joint::movement = { 225.0f, 0.0f, 0x600 };
+CollisionBody TBoss2Joint::body = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003 };
 
 void TBoss2DeRolLeLaserTrail::run_task() {
     if (m_particle == NULL) {
@@ -60,17 +60,23 @@ void TBoss2DeRolLeLaserTrail::run_task() {
         }
     }
 }
+
 void TBoss2Joint::clear_harmful_statuses() {}
+
 void TBoss2Joint::apply_shock_status() {}
+
 void TBoss2Joint::apply_movement_ailment(CollisionBody *) {}
+
 void TBoss2Joint::apply_confusion_status() {}
+
 void TBoss2Joint::apply_slow_status() {}
+
 void TBoss2Joint::apply_paralysis() {}
 
 void TBoss2Joint::apply_poison_status() {}
 
-TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor, TBoss2JointMaterial *body_material,
-                         TBoss2JointMaterial *rim_material)
+TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Vec *anchor,
+                         TBoss2JointMaterial *body_material, TBoss2JointMaterial *rim_material)
     : TObjEneDD(parent) {
     m_name = TBoss2Joint::name;
     init_common_from(static_cast<TObjBase *>(parent));
@@ -109,6 +115,7 @@ void TBoss2Joint::init_params() {
     flash = 0.0f;
     copy_argb(&flash_color, (NJS_ARGB *)joint_flash_colors);
 }
+
 #pragma pop
 
 TBoss2Joint::~TBoss2Joint() {
@@ -131,9 +138,12 @@ void TBoss2Joint::run_task() {
         add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 1.2f);
     }
 }
+
 void TBoss2Joint::refresh_target() {}
 
-void TBoss2Joint::run_death_reaction() { actorFlags &= 0xfffff7ff; }
+void TBoss2Joint::run_death_reaction() {
+    actorFlags &= 0xfffff7ff;
+}
 
 void TBoss2Joint::run_hit_reaction() {
     s32 damage = hpmax - hp;
@@ -185,8 +195,7 @@ void TBoss2Joint::enable_body_collision() {
 // Breaks the shell: marks it broken, reloads the broken stats and throws the breakup pieces.
 void TBoss2Joint::break_shell() {
     joint_flags |= SHELL_BROKEN;
-    reload_stats_keep_hp_tp(register_boss(param_table[1]),
-                            dispatch_shared_handler_b(attack_stats[1]),
+    reload_stats_keep_hp_tp(register_boss(param_table[1]), dispatch_shared_handler_b(attack_stats[1]),
                             register_object(resistance_stats[1]));
     hp = 20000;
     hpmax = 20000;
@@ -224,9 +233,12 @@ void TBoss2Joint::update_flash_color() {
         color |= joint_white_rgb;
     }
 }
+
 #pragma pop
 
-void TBoss2Joint::start_pad_flash() { start_flash(1); }
+void TBoss2Joint::start_pad_flash() {
+    start_flash(1);
+}
 
 // Writes color into the segment's materials; a broken shell draws with its alpha.
 void TBoss2Joint::apply_flash_color() {
@@ -257,6 +269,7 @@ void TBoss2Joint::dispatch_action(u32 state, s32 reason) {
         break;
     }
 }
+
 void TBoss2Joint::handle_state_0(s32 reason) {}
 
 void TBoss2Joint::render() {}

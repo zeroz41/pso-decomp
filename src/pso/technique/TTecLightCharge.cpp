@@ -9,7 +9,7 @@
 #include "pso/system/task/TObject.h"
 
 // The particles the recovery technique charge spawns every 10 frames.
-u32 recovery_technique_charge_particle_ids[2] = {183, 184};
+u32 recovery_technique_charge_particle_ids[2] = { 183, 184 };
 
 TTecLightCharge::TTecLightCharge(TObjPlayer *actor, TObject *parent) : TObject(parent) {
     this->actor = actor;
@@ -25,8 +25,11 @@ TTecLightCharge::~TTecLightCharge() {
 void TTecLightCharge::run_task() {
     ++age;
     if (age % 10 == 0) {
-        for (int i = 0; i < 2; ++i) spawn_particle_effect(&position, recovery_technique_charge_particle_ids[i]);
+        for (int i = 0; i < 2; ++i)
+            spawn_particle_effect(&position, recovery_technique_charge_particle_ids[i]);
     }
-    if (!actor->is_technique_charging()) queue_destruction();
-    else if (age >= 180) queue_destruction();
+    if (!actor->is_technique_charging())
+        queue_destruction();
+    else if (age >= 180)
+        queue_destruction();
 }

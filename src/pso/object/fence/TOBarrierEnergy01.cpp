@@ -31,14 +31,10 @@ __declspec(section ".data") const char *bm_fs_obj_lazerguard_motion_names[2] = {
     NULL,
 };
 BmlResourceDescriptor bm_fs_obj_lazerguard_resource_descriptor = {
-    "bm_fs_obj_lazerguard.bml",
-    bm_fs_obj_lazerguard_model_names,
-    bm_fs_obj_lazerguard_motion_names,
-    2,
-    1,
+    "bm_fs_obj_lazerguard.bml", bm_fs_obj_lazerguard_model_names, bm_fs_obj_lazerguard_motion_names, 2, 1,
 };
 CollisionBody barrier_energy01_collision_body_parts[1] = {
-    {{0.0f, 0.0f, 0.0f}, 5.0f, 20.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 0.0f, 0.0f }, 5.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 const char *TOBarrierEnergy01_name = "TOBarrierEnergy01";

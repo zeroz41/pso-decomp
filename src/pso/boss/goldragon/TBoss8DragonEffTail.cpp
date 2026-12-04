@@ -33,7 +33,8 @@ BmlResource *boss8_eff_tail_bml_resource;
 NJS_TEXLIST *dragon_tail_gvm_texture_handle;
 
 void TBoss8DragonEffTail::load_statics() {
-    boss8_eff_tail_bml_resource = load_enemy_bml_resource((BmlResourceDescriptor *)&bm_obj_boss1_common_j_resource_descriptor);
+    boss8_eff_tail_bml_resource =
+        load_enemy_bml_resource((BmlResourceDescriptor *)&bm_obj_boss1_common_j_resource_descriptor);
     dragon_tail_gvm_texture_handle = LoadPvmFileTls(obj_boss1_common_j_texture_filename);
 }
 
@@ -69,10 +70,20 @@ TBoss8DragonEffTail::~TBoss8DragonEffTail() {
     delete attack_history;
     attack_history = NULL;
 }
-void TBoss8DragonEffTail::clear_attack_history() { fill_value_array(attack_history); }
-void TBoss8DragonEffTail::disable() { this->sweep_side = 0; clear_attack_history(); }
 
-void TBoss8DragonEffTail::enable() { this->sweep_side = 1; clear_attack_history(); }
+void TBoss8DragonEffTail::clear_attack_history() {
+    fill_value_array(attack_history);
+}
+
+void TBoss8DragonEffTail::disable() {
+    this->sweep_side = 0;
+    clear_attack_history();
+}
+
+void TBoss8DragonEffTail::enable() {
+    this->sweep_side = 1;
+    clear_attack_history();
+}
 
 void TBoss8DragonEffTail::apply_hit_if_active(TObjChara *target, const f32 *) {
     target->receive_physical_attack((TObjChara *)this->owner, 1.0f);
@@ -120,6 +131,7 @@ void TBoss8DragonEffTail::run_task() {
     }
     this->dragon->reload_boss_stats();
 }
-void TBoss8DragonEffTail::render() {  }
 
-void TBoss8DragonEffTail::load_resources() {  }
+void TBoss8DragonEffTail::render() {}
+
+void TBoss8DragonEffTail::load_resources() {}

@@ -22,7 +22,6 @@ struct NJS_MOTION;
 
 #include "pso/object/door/TODoorBase.h"
 
-
 #include "pso/object/key/TOKeyJungleMain.h"
 
 #include "pso/ui/TLevelSelect.h"
@@ -35,14 +34,11 @@ struct NJS_MOTION;
 
 #include "pso/player/TObjPlayer.h"
 
-
 #include "pso/system/BmlResourceDescriptor.h"
-
 
 #include "pso/player/PlayerCommands.h"
 
 #include "pso/object/base/TObjCharaHelpers.h"
-
 
 #include <ginja/MatrixStack.h>
 
@@ -62,38 +58,32 @@ struct NJS_MOTION;
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/quest/QuestFloorDesignation.h"
 
-
-
-
 const char *bm_o_jungle_doormain_model_names[5] = {
     "map_jungle01_light1.gj", "map_jungle01_light2.gj", "map_jungle01_light3.gj", "map_jungle01_tobira.gj", NULL,
 };
 
-const char *bm_o_jungle_doormain_motion_names[2] = {"tobira.njm", NULL};
+const char *bm_o_jungle_doormain_motion_names[2] = { "tobira.njm", NULL };
 
 BmlResourceDescriptor bm_o_jungle_doormain_resource_descriptor = {
     "bm_o_jungle_doormain.bml", bm_o_jungle_doormain_model_names, bm_o_jungle_doormain_motion_names, 4, 1,
 };
 
 CollisionBody TODoorJungleMain_collision_body_parts[1] = {
-    {{0.0f, 0.0f, 0.0f}, 20.0f, 80.0f, 1, 0x10003},
+    { { 0.0f, 0.0f, 0.0f }, 20.0f, 80.0f, 1, 0x10003 },
 };
 
-
 // Story-flag ids of the three jungle switches (shared with TOKeyJungleMain).
-const s32 TOKeyJungleMain::story_flags[3] = {0x46, 0x47, 0x48};
+const s32 TOKeyJungleMain::story_flags[3] = { 0x46, 0x47, 0x48 };
 
 const char *TODoorJungleMain::class_name = "TODoorJungleMain";
 
 s32 is_any_player_near(TObjBase *door);
-
 
 #pragma inline_depth(1)
 
 #pragma auto_inline off
 
 #pragma dont_inline off
-
 
 BmlResource *TODoorJungleMain::bml_resource;
 
@@ -130,7 +120,6 @@ TODoorJungleMain::~TODoorJungleMain() {
     free_collision_body_parts(this);
 }
 
-
 void TODoorJungleMain::run_task() {
     GC_Mtx mtx;
     s32 flag;
@@ -141,8 +130,7 @@ void TODoorJungleMain::run_task() {
         flag = 0;
         animation_end_frame += this->animation_step;
         t = animation_end_frame;
-        if ((f32)(u32)(motion->nbFrame - 1) - 70.0f < t &&
-            t < (f32)(u32)(motion->nbFrame - 1)) {
+        if ((f32)(u32)(motion->nbFrame - 1) - 70.0f < t && t < (f32)(u32)(motion->nbFrame - 1)) {
             set_indexed_flags(0, 8);
             if (map_csn != NULL) {
                 map_csn->queue_destruction();
@@ -159,8 +147,8 @@ void TODoorJungleMain::run_task() {
         }
         if (flag != 0) {
             if (++smoke_timer % 30 == 0) {
-                Vec a = {40.0f, 0.0f, 0.0f};
-                Vec b = {-40.0f, 0.0f, 0.0f};
+                Vec a = { 40.0f, 0.0f, 0.0f };
+                Vec b = { -40.0f, 0.0f, 0.0f };
                 set_matrix_identity((u8 *)&mtx);
                 translate_matrix_vec3((u8 *)&mtx, (u8 *)&this->position);
                 rotate_matrix_y(mtx, this->rotation.y);
@@ -208,7 +196,7 @@ void TODoorJungleMain::update_door_switch_state() {
 }
 
 void TODoorJungleMain::render() {
-    s32 ids[3] = {2, 1, 0};
+    s32 ids[3] = { 2, 1, 0 };
     s32 i;
     if (update_object_view_visibility(view_range, model_radius) == 1) {
         set_texture_list(door_jungle_main_gvm_texture);
@@ -258,8 +246,9 @@ void init_jungle_key_slots() {
     }
 }
 
-void unload_jungle_key_slots() { init_jungle_key_slots(); }
-
+void unload_jungle_key_slots() {
+    init_jungle_key_slots();
+}
 
 s32 is_any_player_near(TObjBase *door) {
     f32 max_dist_sq;
@@ -273,7 +262,8 @@ s32 is_any_player_near(TObjBase *door) {
         if (player != NULL) {
             player_floor = player->get_floor();
             current_floor = get_current_floor();
-            if (current_floor == player_floor && xz_distance_squared(&player->position, &door->position) < max_dist_sq) {
+            if (current_floor == player_floor &&
+                xz_distance_squared(&player->position, &door->position) < max_dist_sq) {
                 return 1;
             }
         }
@@ -281,12 +271,11 @@ s32 is_any_player_near(TObjBase *door) {
     return 0;
 }
 
-
 void TODoorJungleMain::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if ((state != NULL) && (state->flags == 1)) {
-        this->door_flags = (s32) (this->door_flags | 1);
+        this->door_flags = (s32)(this->door_flags | 1);
         if (live == 0) {
-            this->animation_end_frame = (f32) (this->motion->nbFrame - 1);
+            this->animation_end_frame = (f32)(this->motion->nbFrame - 1);
             set_indexed_flags(0, 8);
             if (map_csn != NULL) {
                 map_csn->queue_destruction();
@@ -302,4 +291,3 @@ s32 TODoorJungleMain::update_object_view_visibility(f32 far_dist, f32 near_dist)
     }
     return TObjBase::update_object_view_visibility(far_dist, near_dist);
 }
-

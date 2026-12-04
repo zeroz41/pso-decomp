@@ -15,6 +15,7 @@ struct QuestObjectEntry {
     void copy_from(QuestObjectEntry *src);
     void bswap();
 };
+
 extern QuestObjectEntry *quest_object_entries;
 
 // Stores entry as quest object index's state; 0 when index is past the table.

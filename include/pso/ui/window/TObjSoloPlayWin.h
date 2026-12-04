@@ -12,7 +12,7 @@ public:
     TWindowMessage *m_result_window;
     s32 m_countdown;
 
-    TObjSoloPlayWin(TObject* parent);
+    TObjSoloPlayWin(TObject *parent);
     virtual ~TObjSoloPlayWin();
     virtual void run_task();
     s32 has_at_most_one_player();
@@ -21,12 +21,13 @@ public:
     void open_result_window();
     void update_close_timer();
     void start_win_timer();
-    static TObjSoloPlayWin* create(TObject* parent);
+    static TObjSoloPlayWin *create(TObject *parent);
 };
+
 #include <stddef.h>
-LAYOUT_ASSERT(SoloWinBaseSize, sizeof(TObject)==0x1C);
-LAYOUT_ASSERT(SoloWinSize, sizeof(TObjSoloPlayWin)==0x28);
-LAYOUT_ASSERT(SoloWinState, offsetof(TObjSoloPlayWin,m_state)==0x1C);
-LAYOUT_ASSERT(SoloWinWindow, offsetof(TObjSoloPlayWin,m_result_window)==0x20);
-LAYOUT_ASSERT(SoloWinCountdown, offsetof(TObjSoloPlayWin,m_countdown)==0x24);
+LAYOUT_ASSERT(SoloWinBaseSize, sizeof(TObject) == 0x1C);
+LAYOUT_ASSERT(SoloWinSize, sizeof(TObjSoloPlayWin) == 0x28);
+LAYOUT_ASSERT(SoloWinState, offsetof(TObjSoloPlayWin, m_state) == 0x1C);
+LAYOUT_ASSERT(SoloWinWindow, offsetof(TObjSoloPlayWin, m_result_window) == 0x20);
+LAYOUT_ASSERT(SoloWinCountdown, offsetof(TObjSoloPlayWin, m_countdown) == 0x24);
 #endif

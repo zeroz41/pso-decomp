@@ -14,13 +14,12 @@ struct TWindowSubEquipKind : public TWindowMenuIconLine {
     void draw_tab_label(WindowDrawContext *context);
     void set_trade_state(s16 trade_state);
     virtual void render();
-    s16 trade_state;  // indexes the status-display tab labels; 4 after the list opens
-    s16 state_timer;  // 60 when set_trade_state enters state 3, counted down to 0
+    s16 trade_state; // indexes the status-display tab labels; 4 after the list opens
+    s16 state_timer; // 60 when set_trade_state enters state 3, counted down to 0
     virtual void run_task();
 };
 
 LAYOUT_ASSERT(TWindowSubEquipKind_size, sizeof(TWindowSubEquipKind) == 0x8C);
-
 
 struct NJS_POINT2;
 

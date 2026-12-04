@@ -10,8 +10,8 @@
 #include "fused.h"
 
 const char *TChCrEffCtrlPl::name = "TChCrEffCtrlPl";
-static const vec2f start_pos = {714.0f, 82.0f};
-static const vec2f target_pos = {542.0f, 82.0f};
+static const vec2f start_pos = { 714.0f, 82.0f };
+static const vec2f target_pos = { 542.0f, 82.0f };
 
 TChCrEffCtrlPl *TChCrEffCtrlPl::create(TObject *parent) {
     return new TChCrEffCtrlPl(parent);
@@ -52,6 +52,7 @@ void TChCrEffCtrlPl::run_task() {
         overlay_alpha = s * fade;
     }
 }
+
 #pragma fp_contract reset
 
 #pragma push
@@ -68,4 +69,5 @@ void TChCrEffCtrlPl::render() {
     draw_ui_sprite(overlay_sprite_id, &pos, -1.8125f, overlay_alpha);
     restore_saved_depth_alpha_state();
 }
+
 #pragma pop

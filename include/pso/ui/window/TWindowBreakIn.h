@@ -24,7 +24,6 @@ struct BreakInWindowLayout {
     SpritePartLayoutRecord rec[8];
 };
 
-
 // The break-in indicators: short_mail_flags bit 3 trade, bit 2 com card, bit 1 guild card receive.
 s32 is_com_card_active(void);
 s32 is_guild_card_receive_active(void);

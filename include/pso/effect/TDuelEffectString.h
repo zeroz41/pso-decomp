@@ -3,7 +3,6 @@
 #include "pso/system/task/TObject.h"
 #include "types.h"
 
-
 // One text quad of a duel banner: offset from the effect position (scaled with
 // it), size, and texel origin in the duel texture.
 struct DuelEffectQuad {
@@ -28,9 +27,9 @@ public:
     void calc_scale_and_alpha(f32 *scale, f32 *alpha, s32 time);
     virtual void run_task();
     virtual void render();
-    f32 pos[2];  // screen position
+    f32 pos[2]; // screen position
     s32 kind;
-    s32 timer;   // frames since the banner appeared
+    s32 timer; // frames since the banner appeared
 };
 
 f32 pow(f32 x, f32 y);

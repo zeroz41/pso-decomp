@@ -40,6 +40,7 @@ TeneFakeTecThunderEff::~TeneFakeTecThunderEff() {}
 
 #pragma push
 #pragma fp_contract on
+
 void TeneFakeTecThunderEff::run_task() {
     s32 i;
     if (active != 0) {
@@ -57,6 +58,7 @@ void TeneFakeTecThunderEff::run_task() {
         timer++;
     }
 }
+
 #pragma pop
 
 void TeneFakeTecThunderEff::render() {

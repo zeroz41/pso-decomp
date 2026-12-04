@@ -46,7 +46,8 @@ static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGe
 #include <ginja/MatrixReflect.h>
 
 s32 is_central_control_area() {
-    if ((get_current_floor_area() == AREA_SEABED_UPPER) || (get_current_floor_area() == AREA_SEABED_LOWER) || (get_current_floor_area() == AREA_BARBA_RAY) || (get_current_floor_area() == AREA_OLGA_FLOW)) {
+    if ((get_current_floor_area() == AREA_SEABED_UPPER) || (get_current_floor_area() == AREA_SEABED_LOWER) ||
+        (get_current_floor_area() == AREA_BARBA_RAY) || (get_current_floor_area() == AREA_OLGA_FLOW)) {
         return 1;
     }
     return 0;
@@ -61,44 +62,39 @@ GinjaRenderTarget *scene_sora_recon_object;
 
 // The direction the reflection ray is cast along (straight up until
 // set_reflection_ray_direction replaces it).
-Vec sora_reflection_ray_direction = {0.0f, 1.0f, 0.0f};
+Vec sora_reflection_ray_direction = { 0.0f, 1.0f, 0.0f };
 
 s32 find_reflective_floor(const Vec *pos, ReflectionPlane *plane) {
-  Vec probe;
-  s32 area;
-  s32 mask;
-  CsnHit *hit;
-  CsnContact *contact;
-  area = get_current_floor_area();
-  mask = 0x56EF;
-  if (area == AREA_BARBA_RAY)
-  {
-    mask = 0x4000;
-  }
-  VecCopy(&probe, pos);
-  probe.y += 35.0f;
-  hit = csnVecterUnder(&probe, mask);
-  if (hit != 0)
-  {
-    contact = hit->contact;
-    if (!(contact->flags & 0x4000))
-    {
-      return 0;
+    Vec probe;
+    s32 area;
+    s32 mask;
+    CsnHit *hit;
+    CsnContact *contact;
+    area = get_current_floor_area();
+    mask = 0x56EF;
+    if (area == AREA_BARBA_RAY) {
+        mask = 0x4000;
     }
-    if (plane != NULL)
-    {
-      plane->point.x = contact->point.x;
-      plane->point.y = hit->contact->point.y;
-      plane->point.z = hit->contact->point.z;
-      plane->normal.x = hit->contact->normal.x;
-      plane->normal.y = hit->contact->normal.y;
-      plane->normal.z = hit->contact->normal.z;
+    VecCopy(&probe, pos);
+    probe.y += 35.0f;
+    hit = csnVecterUnder(&probe, mask);
+    if (hit != 0) {
+        contact = hit->contact;
+        if (!(contact->flags & 0x4000)) {
+            return 0;
+        }
+        if (plane != NULL) {
+            plane->point.x = contact->point.x;
+            plane->point.y = hit->contact->point.y;
+            plane->point.z = hit->contact->point.z;
+            plane->normal.x = hit->contact->normal.x;
+            plane->normal.y = hit->contact->normal.y;
+            plane->normal.z = hit->contact->normal.z;
+        }
+        return 1;
     }
-    return 1;
-  }
-  return 0;
+    return 0;
 }
-
 
 s32 push_player_reflection_matrix(u16 client_id, s32 clip) {
     ReflectionPlane plane;
@@ -151,7 +147,6 @@ s32 push_reflection_matrix(Vec *point) {
         reflect_matrix_in_plane(NULL, &plane);
     }
     return visible;
-
 }
 
 void restore_render_scissor(s32 reset_scissor) {
@@ -208,7 +203,6 @@ void destroy_reflection_target() {
     }
 }
 
-
 void create_reflection_target() {
     GinjaRenderTarget *target;
 
@@ -223,7 +217,6 @@ void create_reflection_target() {
     }
 }
 
-
 extern "C" {
 s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     ReflectionPlane plane;
@@ -235,7 +228,8 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     CsnContact *e;
     f32 scale;
     p = get_player_by_client_id(local_client_id);
-    if (p == 0) return 0;
+    if (p == 0)
+        return 0;
     scale = 80.0f;
     if (get_current_floor_area() == AREA_SEABED_UPPER) {
         if ((s16)p->get_room() == 90) {
@@ -268,7 +262,8 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     }
     if (r != 0) {
         e = r->contact;
-        if (!(e->flags & 0x4000)) return 0;
+        if (!(e->flags & 0x4000))
+            return 0;
         plane.point.x = e->point.x;
         plane.point.y = e->point.y;
         plane.point.z = e->point.z;
@@ -280,7 +275,6 @@ s32 reflect_matrix_at_floor(Vec *pos, s32 mask) {
     }
     return 0;
 }
-
 }
 
 void load_reflection_texture(void) {
@@ -288,10 +282,9 @@ void load_reflection_texture(void) {
     load_list_texture(0, 0, 0, 2);
 }
 
-
 const f64 reflection_angle_to_degrees = ANGLE_TO_DEGREES;
 
-const Vec sora_reflection_up_vec = {0.0f, 1.0f, 0.0f};
+const Vec sora_reflection_up_vec = { 0.0f, 1.0f, 0.0f };
 
 void end_projection_texture(s32 flags) {
     if (flags & 0x80) {
@@ -311,9 +304,9 @@ void setup_projection_texture(Vec *, Angle3 *, u32 flags) {
         calc_projection_screen_offset(&x, &y);
         if (flags & 0x80) {
             push_matrix();
-            fov_y = (f32) (reflection_angle_to_degrees * calc_camera_vertical_fov());
+            fov_y = (f32)(reflection_angle_to_degrees * calc_camera_vertical_fov());
             if (TCameraCtrl::is_view_offset()) {
-                C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, (f32) (0.5f - x), (f32) (0.5f - y));
+                C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, (f32)(0.5f - x), (f32)(0.5f - y));
             } else {
                 C_MTXLightPerspective(mtx, fov_y, 1.1333334f, 0.5f, -0.5f, 0.5f, 0.5f);
             }
@@ -459,7 +452,8 @@ void TFloorReflection::render_shadows() {
     set_reflection_texture_list(&recon_object->texture_list);
 }
 
-void TFloorReflection::render() {  }
+void TFloorReflection::render() {}
+
 void TFloorReflection::run_task() {
     TScene::set_id(setup_projection_texture);
     TScene::set_active_scene(end_projection_texture);
@@ -496,9 +490,14 @@ TFloorReflection::TFloorReflection(TObject *parent) : TObject(parent) {
     reflect_plane.normal.z = 0.0f;
 }
 
+TEffIndirectSampler *TFloorReflection::get_indirect_effect() {
+    return indirect_effect;
+}
 
-TEffIndirectSampler *TFloorReflection::get_indirect_effect() { return indirect_effect; }
-void set_reflection_texture_list(NJS_TEXLIST *texture_list) { reflection_texture_list = texture_list; }
+void set_reflection_texture_list(NJS_TEXLIST *texture_list) {
+    reflection_texture_list = texture_list;
+}
+
 void set_reflection_ray_direction(const Vec *direction) {
     VecCopy(&sora_reflection_ray_direction, direction);
 }
@@ -508,15 +507,21 @@ static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGe
     GXSetTexCoordGen2(dst_coord, func, src_param, mtx, GX_FALSE, GX_PTIDENTITY);
 }
 
-inline void TScene::end_reflection_pass() { reflection_pass_active = 0; }
+inline void TScene::end_reflection_pass() {
+    reflection_pass_active = 0;
+}
 
-inline void TScene::set_visibility_radius_margin(f32 margin) { visibility_radius_margin = margin; }
+inline void TScene::set_visibility_radius_margin(f32 margin) {
+    visibility_radius_margin = margin;
+}
 
-inline void TScene::begin_reflection_pass() { reflection_pass_active = 1; }
+inline void TScene::begin_reflection_pass() {
+    reflection_pass_active = 1;
+}
 
 // Copies the 640x480 frame into the render target's texture as RGB565 and clears it.
 inline void GinjaRenderTarget::copy_efb_to_texture() {
-    GXColor clear_color = {0, 0, 0, 0};
+    GXColor clear_color = { 0, 0, 0, 0 };
     GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
     GXSetCopyClear(clear_color, 0xFFFFFF);
     GXSetTexCopySrc(0, 0, 640, 480);

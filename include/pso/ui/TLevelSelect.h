@@ -14,6 +14,7 @@ public:
     virtual ~TLevelSelect();
     virtual void run_task();
     virtual void render();
+
 public:
     int count_unlocked_difficulties();
 

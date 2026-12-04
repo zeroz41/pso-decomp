@@ -14,14 +14,16 @@
 #include "fused.h"
 
 const f32 chr_move_effect_pos_table[7][2] = {
-    { 28.0f, 182.0f }, { 28.0f, 225.0f }, { 28.0f, 268.0f },
-    { 434.0f, 182.0f }, { 434.0f, 225.0f }, { 434.0f, 268.0f }, { 434.0f, 311.0f },
+    { 28.0f, 182.0f },  { 28.0f, 225.0f },  { 28.0f, 268.0f },  { 434.0f, 182.0f },
+    { 434.0f, 225.0f }, { 434.0f, 268.0f }, { 434.0f, 311.0f },
 };
 const u32 chr_move_effect_color_table[2] = { 0x257668FF, 0x257630FF };
 const f32 chr_move_effect_size[2] = { 180.0f, 38.0f };
 const char *TAdChrMoveEffectGC::class_name = "TAdChrMoveEffectGC";
 
-struct ChrMoveEffectParamsWords { u32 w[8]; };
+struct ChrMoveEffectParamsWords {
+    u32 w[8];
+};
 
 extern "C" {
 void copy_effect_data__18TAdChrMoveEffectGCFPvPv(ChrMoveEffectParamsWords *dest, ChrMoveEffectParamsWords *source);
@@ -105,18 +107,29 @@ void TAdChrMoveEffectGC::run_task() {
 
 void copy_effect_data__18TAdChrMoveEffectGCFPvPv(ChrMoveEffectParamsWords *dest, ChrMoveEffectParamsWords *source) {
     u32 b, a;
-    a = source->w[0]; b = source->w[1]; dest->w[0] = a; dest->w[1] = b;
-    a = source->w[2]; b = source->w[3]; dest->w[2] = a; dest->w[3] = b;
+    a = source->w[0];
+    b = source->w[1];
+    dest->w[0] = a;
+    dest->w[1] = b;
+    a = source->w[2];
+    b = source->w[3];
+    dest->w[2] = a;
+    dest->w[3] = b;
     dest->w[4] = source->w[4];
     dest->w[5] = source->w[5];
-    a = source->w[6]; b = source->w[7]; dest->w[6] = a; dest->w[7] = b;
+    a = source->w[6];
+    b = source->w[7];
+    dest->w[6] = a;
+    dest->w[7] = b;
 }
+
 #pragma pop
 
 void TAdChrMoveEffectGC::start_move_effect(ChrMoveEffectParams *params) {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(entries); i++) {
-        copy_effect_data__18TAdChrMoveEffectGCFPvPv((ChrMoveEffectParamsWords *)(&entries[i]), (ChrMoveEffectParamsWords *)(params));
+        copy_effect_data__18TAdChrMoveEffectGCFPvPv((ChrMoveEffectParamsWords *)(&entries[i]),
+                                                    (ChrMoveEffectParamsWords *)(params));
     }
     reset_effect_entries();
     active = 1;
@@ -152,10 +165,19 @@ void TAdChrMoveEffectGC::reset_effect_entries() {
     }
 }
 
-void TAdChrMoveEffectGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); draw_entries(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
+void TAdChrMoveEffectGC::render() {
+    if (TMainTask::get_render_pass() != 1) {
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 10);
+        draw_entries();
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 6);
+    }
+}
 
 #pragma push
 #pragma fp_contract on
+
 void TAdChrMoveEffectGC::draw_entries() {
     NJS_POINT2 pos[4];
     NJS_POINT2COL desc;
@@ -190,4 +212,5 @@ void TAdChrMoveEffectGC::draw_entries() {
         }
     }
 }
+
 #pragma pop

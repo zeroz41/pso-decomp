@@ -47,9 +47,12 @@ extern "C" {
 extern const s32 local_client_id;
 }
 
-int get_shop_weapon_stock_count(int slot) { return shop_weapon_stock_counts[slot]; }
+int get_shop_weapon_stock_count(int slot) {
+    return shop_weapon_stock_counts[slot];
+}
 
-TShopEquipmentListWindow::TShopEquipmentListWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player) : TShopWindowBase(parent) {
+TShopEquipmentListWindow::TShopEquipmentListWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player)
+    : TShopWindowBase(parent) {
     s32 count;
     this->m_name = shop_equipment_list_window_class_name;
     this->player = player;
@@ -69,11 +72,26 @@ TShopEquipmentListWindow::TShopEquipmentListWindow(TObject *parent, TShopWindowB
 }
 
 TShopEquipmentListWindow::~TShopEquipmentListWindow() {
-    if (item_list != NULL) { item_list->close(); item_list = NULL; }
-    if (confirm_menu != NULL) { confirm_menu->close(); confirm_menu = NULL; }
-    if (help_window != NULL) { help_window->close(); help_window = NULL; }
-    if (unused_window != NULL) { unused_window->close(); unused_window = NULL; }
-    if (cost_window != NULL) { cost_window->close(); cost_window = NULL; }
+    if (item_list != NULL) {
+        item_list->close();
+        item_list = NULL;
+    }
+    if (confirm_menu != NULL) {
+        confirm_menu->close();
+        confirm_menu = NULL;
+    }
+    if (help_window != NULL) {
+        help_window->close();
+        help_window = NULL;
+    }
+    if (unused_window != NULL) {
+        unused_window->close();
+        unused_window = NULL;
+    }
+    if (cost_window != NULL) {
+        cost_window->close();
+        cost_window = NULL;
+    }
 }
 
 void TShopEquipmentListWindow::update_state() {
@@ -255,7 +273,9 @@ void TShopEquipmentListWindow::handle_confirm() {
     }
 }
 
-void TShopEquipmentListWindow::get_list_item8() { set_state(8); }
+void TShopEquipmentListWindow::get_list_item8() {
+    set_state(8);
+}
 
 void TShopEquipmentListWindow::open_menu_window() {
     f32 scale;
@@ -350,7 +370,8 @@ void TShopEquipmentListWindow::handle_equip_offer() {
             if (can_equip != 0) {
                 display_shop_message(24, 1);
                 confirm_menu->close();
-                confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
+                confirm_menu =
+                    create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
                 sc = get_scale();
                 confirm_menu->set_position_xy(get_scale(), sc);
                 set_state(9);

@@ -3,4 +3,6 @@
 #include "pso/ui/city/JudgeItem.h"
 #include "pso/ui/city/AppraisalScore.h"
 
-int get_shop_value() { return item_appraisal_score; }
+int get_shop_value() {
+    return item_appraisal_score;
+}

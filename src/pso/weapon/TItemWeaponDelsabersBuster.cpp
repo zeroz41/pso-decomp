@@ -11,6 +11,7 @@ TItem *TItemWeaponDelsabersBuster::create(u8 *item) {
     }
     return NULL;
 }
+
 TItemWeaponDelsabersBuster::TItemWeaponDelsabersBuster(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
 
 TItemWeaponDelsabersBuster::~TItemWeaponDelsabersBuster() {}

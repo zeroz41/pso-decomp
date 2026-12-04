@@ -26,32 +26,53 @@ const char *TWindowDuelResult::class_name = "TWindowDuelResult";
 
 extern "C" const char duel_result_time_separator[] = ":";
 TWindowDuelResult::RankingLayout TWindowDuelResult::layout_entries = {
-    19, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {
-        {{3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {75.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {3, {85.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {380.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}},
-        {{3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {75.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {3, {85.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {380.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}},
-        {{3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {75.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {3, {85.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {380.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}},
-        {{3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {75.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {3, {85.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {380.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}}
-    },
-    {6, {70.0f, 132.0f}, {18.0f, 18.0f}, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 0x14},
-    {3, {88.0f, 132.0f}, 0.5f, 0xFFFFFFFF, 0x100, NULL},
+    19,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { { { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 75.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator },
+        { 3, { 85.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 380.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL } },
+      { { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 75.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator },
+        { 3, { 85.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 380.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL } },
+      { { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 75.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator },
+        { 3, { 85.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 380.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL } },
+      { { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 75.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator },
+        { 3, { 85.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 380.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL } } },
+    { 6, { 70.0f, 132.0f }, { 18.0f, 18.0f }, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 0x14 },
+    { 3, { 88.0f, 132.0f }, 0.5f, 0xFFFFFFFF, 0x100, NULL },
 };
 TWindowDuelResult::StatsLayout duel_result_window_layout_table = {
-    16, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {
-        {{3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {270.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {4, {380.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, 0}},
-        {{3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {270.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {4, {380.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, 0}},
-        {{3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {270.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {4, {380.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, 0}},
-        {{3, {0.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, NULL}, {3, {270.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator}, {4, {380.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, 0}}
-    },
-    {6, {70.0f, 132.0f}, {18.0f, 18.0f}, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 0x14},
-    {3, {88.0f, 132.0f}, 0.5f, 0xFFFFFFFF, 0x100, NULL},
+    16,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { { { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 270.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator },
+        { 4, { 380.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 } },
+      { { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 270.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator },
+        { 4, { 380.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 } },
+      { { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 270.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator },
+        { 4, { 380.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 } },
+      { { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 270.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, duel_result_time_separator },
+        { 4, { 380.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 } } },
+    { 6, { 70.0f, 132.0f }, { 18.0f, 18.0f }, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 0x14 },
+    { 3, { 88.0f, 132.0f }, 0.5f, 0xFFFFFFFF, 0x100, NULL },
 };
 WindowDescriptor window_duel_result_descriptor = {
-    {388.0f, 164.0f}, 50043.0f, NULL, 3,
+    { 388.0f, 164.0f },
+    50043.0f,
+    NULL,
+    3,
 };
 
 TWindowDuelResult::TWindowDuelResult(s32 client)
@@ -167,7 +188,7 @@ void TWindowDuelResult::build_ranking_page() {
     }
 }
 
-void TWindowDuelResult::update_ranking_page() {  }
+void TWindowDuelResult::update_ranking_page() {}
 
 void TWindowDuelResult::build_stats_page() {
     s32 vals[4];
@@ -197,4 +218,4 @@ void TWindowDuelResult::build_stats_page() {
     }
 }
 
-void TWindowDuelResult::update_stats_page() {  }
+void TWindowDuelResult::update_stats_page() {}

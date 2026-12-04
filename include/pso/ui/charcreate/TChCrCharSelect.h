@@ -13,6 +13,7 @@ public:
     TChCrCharSelect(TObject *parent);
     virtual ~TChCrCharSelect();
     virtual void run_task();
+
 public:
     void wrap_slot_index_to_range();
     void clamp_slot_index_to_range();
@@ -25,6 +26,7 @@ public:
     static int get_selected_index();
     static int get_selected_char();
     static int get_instance();
+
 public:
     void tick_and_apply_selection();
 
@@ -36,6 +38,9 @@ LAYOUT_ASSERT(TChCrCharSelect_size, sizeof(TChCrCharSelect) == 0x20);
 // The class id of a character select slot (char_select_class_id_table).
 int get_char_select_class_id(int index);
 
-struct ClassGroupRange { s32 min; s32 max; };
+struct ClassGroupRange {
+    s32 min;
+    s32 max;
+};
 
 #endif

@@ -9,6 +9,7 @@ public:
     virtual void apply_effect();
     virtual ~TItemTimerEventTpRegen();
 };
+
 LAYOUT_ASSERT(TItemTimerEventTpRegen_size, sizeof(TItemTimerEventTpRegen) == 0x2C);
 
 #endif

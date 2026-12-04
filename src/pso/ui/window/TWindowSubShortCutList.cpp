@@ -19,7 +19,7 @@
 
 const char *TWindowSubShortCutList::class_name = "TWindowSubShortCutList";
 // Size argument of the shortcut list window.
-static const NJS_POINT2 short_cut_list_icon_line_size = {405.0f, 188.0f};
+static const NJS_POINT2 short_cut_list_icon_line_size = { 405.0f, 188.0f };
 
 // index: the shortcut slot; its page (index / 4) picks the list page, its column the cursor.
 TWindowSubShortCutList::TWindowSubShortCutList(u8 *parent, s32 index)
@@ -86,7 +86,8 @@ void TWindowSubShortCutList::refresh_entries() {
             draw_entry(index, 18, text, index);
             break;
         case 2:
-            TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(chat_shortcut + 1), reinterpret_cast<char *>(get_shared_text_buffer()), (u16)local_client_id);
+            TWindowDD::format_message(reinterpret_cast<WordSelectMessage *>(chat_shortcut + 1),
+                                      reinterpret_cast<char *>(get_shared_text_buffer()), (u16)local_client_id);
             draw_entry(index, 16, get_shared_text_buffer(), index);
             break;
         case 3: {

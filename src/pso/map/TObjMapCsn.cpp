@@ -16,18 +16,17 @@ const char *TMapCsnCtrl::class_name = "TMapCsnCtrl";
 
 // Corner indices of the 8 side triangles of the collision box (two per side face).
 s8 map_csn_box_triangle_indices[24] = {
-    2, 1, 0, 0, 3, 2, 6, 2, 3, 3, 7, 6,
-    5, 6, 7, 7, 4, 5, 1, 5, 4, 4, 0, 1,
+    2, 1, 0, 0, 3, 2, 6, 2, 3, 3, 7, 6, 5, 6, 7, 7, 4, 5, 1, 5, 4, 4, 0, 1,
 };
 
 // Normal of each side triangle: +z, +x, -z, -x faces.
 Vec map_csn_box_face_normals[8] = {
-    {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f}, {1.0f, 0.0f, 0.0f},
-    {0.0f, 0.0f, -1.0f}, {0.0f, 0.0f, -1.0f}, {-1.0f, 0.0f, 0.0f}, {-1.0f, 0.0f, 0.0f},
+    { 0.0f, 0.0f, 1.0f },  { 0.0f, 0.0f, 1.0f },  { 1.0f, 0.0f, 0.0f },  { 1.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, -1.0f }, { 0.0f, 0.0f, -1.0f }, { -1.0f, 0.0f, 0.0f }, { -1.0f, 0.0f, 0.0f },
 };
 
 // Collision flags by the set data's collision kind (1..5).
-s32 map_csn_collision_flag_table[5] = {0, 0x8000, 0x8900, 0x800, 0x2000};
+s32 map_csn_collision_flag_table[5] = { 0, 0x8000, 0x8900, 0x800, 0x2000 };
 
 TObjMapCsn::TObjMapCsn(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
     f32 half_width;

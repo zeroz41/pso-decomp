@@ -40,9 +40,10 @@ public:
     s16 next_entry;
     s16 index;
     s16 entry_capacity;
-    WindowHeading *heading;  // type-1 heading made by create_sub_window
+    WindowHeading *heading; // type-1 heading made by create_sub_window
     WindowScrollBar *scroll_bar;
 };
+
 LAYOUT_ASSERT(TWindowMenuInfomation_size, sizeof(TWindowMenuInfomation) == 0x80);
 
 #endif

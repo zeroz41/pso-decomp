@@ -40,17 +40,18 @@ public:
     void destroy_csn_objects();
     void create_csn_objects();
 
-    TBoss6PlotFalz *plot;        // 0x1C
-    TParticleCtrl *emitter;      // 0x20
-    s32 player_near;             // 0x24: set by check_any_player_near
-    WaitDemoPart parts[2];       // 0x28
-    Vec position;                // 0x40
-    Vec prev_position;           // 0x4C
-    s32 orbit_angle;             // 0x58
-    s32 radius_phase;            // 0x5C: swings the orbit radius 190..270
-    TObject *csn_objects[10];    // 0x60: TObjMapCsn objects (create_csn_objects creates them)
+    TBoss6PlotFalz *plot;     // 0x1C
+    TParticleCtrl *emitter;   // 0x20
+    s32 player_near;          // 0x24: set by check_any_player_near
+    WaitDemoPart parts[2];    // 0x28
+    Vec position;             // 0x40
+    Vec prev_position;        // 0x4C
+    s32 orbit_angle;          // 0x58
+    s32 radius_phase;         // 0x5C: swings the orbit radius 190..270
+    TObject *csn_objects[10]; // 0x60: TObjMapCsn objects (create_csn_objects creates them)
     static const char *class_name;
 };
+
 LAYOUT_ASSERT(TBoss6Demo15_TYPE2_WAIT_size, sizeof(TBoss6Demo15_TYPE2_WAIT) == 0x88);
 
 #endif

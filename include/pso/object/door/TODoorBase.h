@@ -11,19 +11,16 @@
 class TODoorBase : public TObjMapObject {
 public:
     // Door states, kept in m_ac.
-    enum {
-        DOOR_CLOSED = 0,
-        DOOR_OPENING = 1,
-        DOOR_OPEN = 2,
-        DOOR_CLOSING = 3
-    };
+    enum { DOOR_CLOSED = 0, DOOR_OPENING = 1, DOOR_OPEN = 2, DOOR_CLOSING = 3 };
+
     // How lock_mode ties the lock to switch_id.
     enum {
-        LOCK_LOCKED = 0,     // never unlocks
-        LOCK_UNLOCKED = 1,   // never locks
-        LOCK_SWITCH = 2,     // unlocked while the switch is set
+        LOCK_LOCKED = 0,      // never unlocks
+        LOCK_UNLOCKED = 1,    // never locks
+        LOCK_SWITCH = 2,      // unlocked while the switch is set
         LOCK_SWITCH_LATCH = 3 // unlocks for good once the switch is set
     };
+
     enum { DOOR_FLAG_UNLOCKED = 1 };
 
     TODoorBase(TObject *parent);
@@ -39,7 +36,7 @@ public:
     virtual void update_demo();
     void play_door_sound();
 
-    s32 switch_id;  // the floor switch, set_params[0]
+    s32 switch_id; // the floor switch, set_params[0]
     s32 lock_mode;
     s32 door_flags; // DOOR_FLAG_UNLOCKED; subclasses keep more bits here
 };

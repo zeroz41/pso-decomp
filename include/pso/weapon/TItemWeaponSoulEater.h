@@ -18,7 +18,7 @@ public:
     TItemWeaponSoulEater(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
     virtual ~TItemWeaponSoulEater();
-    s32 rotation_z;  // rotate_matrix_z angle of the model hook
+    s32 rotation_z; // rotate_matrix_z angle of the model hook
 };
 
 #endif

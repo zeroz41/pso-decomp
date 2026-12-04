@@ -40,10 +40,14 @@ s32 default_clock_offset_frames(void);
 char *get_shared_text_buffer(void);
 void load_battle_param_entry(void);
 
+struct CopyDataBlk {
+    s32 w[6];
+};
 
-struct CopyDataBlk { s32 w[6]; };
-
-struct CopyDataObject { CopyDataBlk a; CopyDataBlk b; };
+struct CopyDataObject {
+    CopyDataBlk a;
+    CopyDataBlk b;
+};
 
 BattleMovementParams *dispatch_shared_handler_a(s32 index);
 ActorParamBlock *register_object(s32 index);

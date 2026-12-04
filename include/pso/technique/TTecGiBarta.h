@@ -23,6 +23,7 @@ struct TTecGiBarta : public TTecShot {
     void run_task();
     void render();
 };
-LAYOUT_ASSERT(TTecGiBarta_size, sizeof(TTecGiBarta)==0x178);
+
+LAYOUT_ASSERT(TTecGiBarta_size, sizeof(TTecGiBarta) == 0x178);
 
 #endif

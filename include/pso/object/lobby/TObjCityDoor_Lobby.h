@@ -23,7 +23,7 @@ struct TObjCityDoor_Lobby : public TObjBase {
     CsnFace collision_faces[8];
     Vec collision_vertices[10];
 
-    s32 collision_registered;  // collision_group is in the map's collision controller
+    s32 collision_registered; // collision_group is in the map's collision controller
     static void *create(ObjectSetData *set_data);
 };
 

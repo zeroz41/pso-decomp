@@ -12,7 +12,7 @@ class TObjBase;
 class TActorLight : public TObject {
 public:
     TActorLight(f32 step, f32 peak, f32 intensity, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source,
-                  TObject *parent);
+                TObject *parent);
     TActorLight(f32 step, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source, TObject *parent);
     virtual ~TActorLight();
     virtual void run_task();
@@ -29,6 +29,7 @@ public:
     u16 actor;
     u8 pad_62[0x2];
 };
+
 LAYOUT_ASSERT(TActorLight_size, sizeof(TActorLight) == 0x64);
 
 // Moves `center` `distance` units toward the camera into `out`.

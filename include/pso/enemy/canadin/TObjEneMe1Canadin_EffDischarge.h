@@ -25,6 +25,7 @@ public:
     Vec seg_end;
     Vec step;
 };
+
 LAYOUT_ASSERT(TObjEneMe1Canadin_EffDischarge_size, sizeof(TObjEneMe1Canadin_EffDischarge) == 0x68);
 
 #endif

@@ -31,7 +31,8 @@
 
 const char *shop_delete_item_window_name = "TShopDeleteItemWindow";
 
-TShopDeleteItemWindow::TShopDeleteItemWindow(TObject *parent, TShopWindowBase *owner, TObjPlayer *player) : TShopWindowBase(parent) {
+TShopDeleteItemWindow::TShopDeleteItemWindow(TObject *parent, TShopWindowBase *owner, TObjPlayer *player)
+    : TShopWindowBase(parent) {
     m_name = shop_delete_item_window_name;
     state = 0;
     this->player = player;
@@ -49,10 +50,22 @@ TShopDeleteItemWindow::TShopDeleteItemWindow(TObject *parent, TShopWindowBase *o
 }
 
 TShopDeleteItemWindow::~TShopDeleteItemWindow() {
-    if (item_list != NULL) { item_list->close(); item_list = 0; }
-    if (confirm_menu != NULL) { confirm_menu->close(); confirm_menu = 0; }
-    if (number_input != NULL) { number_input->close(); number_input = 0; }
-    if (help_window != NULL) { help_window->close(); help_window = 0; }
+    if (item_list != NULL) {
+        item_list->close();
+        item_list = 0;
+    }
+    if (confirm_menu != NULL) {
+        confirm_menu->close();
+        confirm_menu = 0;
+    }
+    if (number_input != NULL) {
+        number_input->close();
+        number_input = 0;
+    }
+    if (help_window != NULL) {
+        help_window->close();
+        help_window = 0;
+    }
 }
 
 void TShopDeleteItemWindow::update_state() {
@@ -187,13 +200,15 @@ void TShopDeleteItemWindow::update_item_select() {
     } else if (is_decide_pressed()) {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, base) != 0) {
             if (item.data1.data_u8[0] == 3 && count > 1) {
-                number_input = new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
+                number_input =
+                    new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
                 if (number_input != NULL && get_active_view_count() > 2) {
                     number_input->set_scale(0.75f, 0.75f);
                 }
                 set_state(2);
             } else {
-                confirm_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
+                confirm_menu =
+                    create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
                 confirm_menu->set_ready_flag();
                 confirm_menu->set_selected_index(1);
                 confirm_menu->set_position_xy(get_scale(), get_scale());

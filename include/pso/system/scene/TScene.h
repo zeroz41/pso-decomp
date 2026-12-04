@@ -44,26 +44,40 @@ struct TextureWaveEntry {
 };
 
 // A scene format tag and the scene_format_index it selects (scene_format_dispatch_tables).
-struct SceneNameIndex { char *name; s32 idx; };
+struct SceneNameIndex {
+    char *name;
+    s32 idx;
+};
 
 // Per area, whether players use the auxiliary surface flags there.
-struct SurfaceAreaTable { s32 enabled[AREA_COUNT]; };
+struct SurfaceAreaTable {
+    s32 enabled[AREA_COUNT];
+};
 
 // The areas of the group-selection list, ended by -1 (a struct so it copies by value).
-struct GroupSelectionAreaList { s32 areas[8]; };
+struct GroupSelectionAreaList {
+    s32 areas[8];
+};
 
 // The floor b.bin room visibility table: per room, the run of room ids seen from it;
 // the s16 room ids follow the entries.
-struct RoomVisibilityEntry { s32 id; s32 count; s32 start; };
-struct RoomVisibilityTable { u32 pad_00; s32 count; RoomVisibilityEntry entries[1]; };
+struct RoomVisibilityEntry {
+    s32 id;
+    s32 count;
+    s32 start;
+};
 
+struct RoomVisibilityTable {
+    u32 pad_00;
+    s32 count;
+    RoomVisibilityEntry entries[1];
+};
 
-class TScene : public TObject
-{
+class TScene : public TObject {
 public:
     u32 visible_section_count; // sections the culling pass marked visible this frame
     u8 _pad20[0x10];
-    u32 pad_30;  // pad_30-pad_3C: 0, 0, 50, 0 from the constructor
+    u32 pad_30; // pad_30-pad_3C: 0, 0, 50, 0 from the constructor
     u32 pad_34;
     u32 pad_38;
     u32 pad_3C;
@@ -92,6 +106,7 @@ public:
     void dispatch_material_animation();
     void tick_material_fmt1();
     void tick_material_fmt2();
+
 public:
     static const char *class_name;
 

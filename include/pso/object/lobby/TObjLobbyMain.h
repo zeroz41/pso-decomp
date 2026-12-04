@@ -26,11 +26,11 @@ struct TObjLobbyMain : public TObjMapObject {
     void update_fade_in();
     void update_fade();
     void check_event_theme();
-    s32 fade_state;       // 0 fading out, 1 fading in, 2 shown
-    s32 event_theme;      // the theme resolve_theme_index last read
-    s16 model_index;      // the model (and motion) shown
-    s16 set_model_index;  // the model the set data picks with no event
-    f32 fade_scale;       // 0..1, the xz scale it fades out and in with
+    s32 fade_state;      // 0 fading out, 1 fading in, 2 shown
+    s32 event_theme;     // the theme resolve_theme_index last read
+    s16 model_index;     // the model (and motion) shown
+    s16 set_model_index; // the model the set data picks with no event
+    f32 fade_scale;      // 0..1, the xz scale it fades out and in with
     TParticleCtrl *emitter0;
     TParticleCtrl *emitter1;
     virtual void render();
@@ -40,7 +40,7 @@ struct TObjLobbyMain : public TObjMapObject {
     static void load_resources();
 
     static BmlResource *model_resource;
-    static NJS_TEXLIST *lobby_texlist;  // the lobby's shared texture list
+    static NJS_TEXLIST *lobby_texlist; // the lobby's shared texture list
     // The two computer-screen meshes whose UVs scroll once per frame.
     static GinjaModel *computer_screen_model;
     static GinjaModel *computer_screen_model_b;

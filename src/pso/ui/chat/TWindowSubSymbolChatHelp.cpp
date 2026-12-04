@@ -15,20 +15,23 @@
 
 const char *TWindowSubSymbolChatHelp::class_name = "TWindowSubSymbolChatHelp";
 const HelpIconUv symbol_chat_help_icon_uv_table[6] = {
-    {216.0f, 54.0f}, {216.0f, 70.0f}, {216.0f, 86.0f},
-    {216.0f, 102.0f}, {216.0f, 118.0f}, {216.0f, 134.0f},
+    { 216.0f, 54.0f }, { 216.0f, 70.0f }, { 216.0f, 86.0f }, { 216.0f, 102.0f }, { 216.0f, 118.0f }, { 216.0f, 134.0f },
 };
 const HelpEntryUv symbol_chat_help_entry_uv_table[7] = {
-    {0.0f, 0.0f}, {0.0f, 16.0f}, {0.0f, 32.0f}, {0.0f, 48.0f},
-    {0.0f, 64.0f}, {0.0f, 80.0f}, {0.0f, 96.0f},
+    { 0.0f, 0.0f },  { 0.0f, 16.0f }, { 0.0f, 32.0f }, { 0.0f, 48.0f },
+    { 0.0f, 64.0f }, { 0.0f, 80.0f }, { 0.0f, 96.0f },
 };
 
 WindowDescriptor symbol_chat_help_window_layout = {
-    {242.0f, 116.0f}, 50050.0f, NULL, 3,
+    { 242.0f, 116.0f },
+    50050.0f,
+    NULL,
+    3,
 };
 
 TWindowSubSymbolChatHelp::TWindowSubSymbolChatHelp(s8 *selection, s32 *mode)
-    : TWindowBase((u8 *)&symbol_chat_help_window_layout, 4, reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(get_window_layout_position(126)))) {
+    : TWindowBase((u8 *)&symbol_chat_help_window_layout, 4,
+                  reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(get_window_layout_position(126)))) {
     m_name = class_name;
     feature_flags = 0;
     color_selection = selection;
@@ -39,7 +42,11 @@ TWindowSubSymbolChatHelp::TWindowSubSymbolChatHelp(s8 *selection, s32 *mode)
 
 TWindowSubSymbolChatHelp::~TWindowSubSymbolChatHelp() {}
 
-void TWindowSubSymbolChatHelp::run_task() { handle_page_input(); handle_toggle_input(); update_window(); }
+void TWindowSubSymbolChatHelp::run_task() {
+    handle_page_input();
+    handle_toggle_input();
+    update_window();
+}
 
 void TWindowSubSymbolChatHelp::render() {
     WindowDrawContext *entry;
@@ -67,7 +74,7 @@ void TWindowSubSymbolChatHelp::handle_toggle_input() {
         context = &controller_input_state.controllers[0];
         if (test_pressed_buttons_packed(context, 0x10000)) {
             first_flag = flip_u;
-            if ((s32) *first_flag != 0) {
+            if ((s32)*first_flag != 0) {
                 *first_flag = 0;
             } else {
                 *first_flag = 1;
@@ -75,7 +82,7 @@ void TWindowSubSymbolChatHelp::handle_toggle_input() {
         }
         if (test_pressed_buttons_packed(context, 0x20000)) {
             second_flag = flip_v;
-            if ((s32) *second_flag != 0) {
+            if ((s32)*second_flag != 0) {
                 *second_flag = 0;
                 return;
             }
@@ -181,6 +188,7 @@ void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 r
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
     TexturedQuad q;
     f32 scale;
@@ -221,4 +229,5 @@ void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
     context->transform_quad(&q);
     draw_textured_quad_at_depth((f32 *)&q, scale);
 }
+
 #pragma pop

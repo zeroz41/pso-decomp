@@ -5,7 +5,6 @@
 
 struct NJS_TEXLIST;
 
-
 class TAdADXlogo : public TObject {
 public:
     static u32 done;

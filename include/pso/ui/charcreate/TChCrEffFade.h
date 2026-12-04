@@ -13,6 +13,7 @@ public:
     virtual ~TChCrEffFade();
     virtual void run_task();
     virtual void render();
+
 public:
     void update_fade();
     void draw_fade_strip(f32 alpha);

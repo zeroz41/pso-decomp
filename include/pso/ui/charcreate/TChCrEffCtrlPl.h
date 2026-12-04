@@ -11,6 +11,7 @@ public:
     virtual ~TChCrEffCtrlPl();
     virtual void run_task();
     virtual void render();
+
 public:
     static const char *name;
     static s32 get_clamped_player_index();

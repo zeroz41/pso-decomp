@@ -25,27 +25,27 @@ struct ItemDropLevelRange {
 // one column per area group (10) and one row per choice; a weight of 0 is
 // never chosen.
 struct ItemDropTable {
-    u8 *weapon_kind_weights;             // 12 weapon kinds
-    s8 *weapon_tier_bases;               // per weapon kind: the area of its first tier
-    s8 *weapon_tier_lengths;             // per weapon kind: areas per tier
-    u8 *grind_weights;                   // 9 grinds x 4 area columns
-    u8 *armor_level_weights;             // 5 level bonuses
-    u8 *slot_count_weights;              // 5 slot counts
-    ItemDropMesetaRange *enemy_meseta;   // per enemy type
-    u8 *enemy_drop_chance;               // per enemy type, percent
-    u8 *enemy_drop_kind;                 // per enemy type
-    ItemDropMesetaRange *box_meseta;     // per area
-    u16 *attribute_value_weights;        // 23 values x 6 rows
-    s8 *attribute_rows;                  // 3 attributes x 10 areas, -1 for none
-    u8 *attribute_kind_weights;          // 6 attribute kinds x 10 areas
-    u8 *special_stars;                   // per area
-    u8 *special_chance;                  // per area, percent
-    u16 *tool_weights;                   // 28 tools x 10 areas
-    u8 *technique_weights;               // 19 techniques x 10 areas
+    u8 *weapon_kind_weights;              // 12 weapon kinds
+    s8 *weapon_tier_bases;                // per weapon kind: the area of its first tier
+    s8 *weapon_tier_lengths;              // per weapon kind: areas per tier
+    u8 *grind_weights;                    // 9 grinds x 4 area columns
+    u8 *armor_level_weights;              // 5 level bonuses
+    u8 *slot_count_weights;               // 5 slot counts
+    ItemDropMesetaRange *enemy_meseta;    // per enemy type
+    u8 *enemy_drop_chance;                // per enemy type, percent
+    u8 *enemy_drop_kind;                  // per enemy type
+    ItemDropMesetaRange *box_meseta;      // per area
+    u16 *attribute_value_weights;         // 23 values x 6 rows
+    s8 *attribute_rows;                   // 3 attributes x 10 areas, -1 for none
+    u8 *attribute_kind_weights;           // 6 attribute kinds x 10 areas
+    u8 *special_stars;                    // per area
+    u8 *special_chance;                   // per area, percent
+    u16 *tool_weights;                    // 28 tools x 10 areas
+    u8 *technique_weights;                // 19 techniques x 10 areas
     ItemDropLevelRange *technique_levels; // 19 techniques x 10 areas
     u8 armor_level_bias;
-    u8 *unit_max_stars;                  // per area
-    u8 *box_kind_weights;                // 7 kinds x 10 areas
+    u8 *unit_max_stars;   // per area
+    u8 *box_kind_weights; // 7 kinds x 10 areas
 };
 
 // A rare drop: its chance (5-bit exponent, 3-bit mantissa) and item type.
@@ -146,6 +146,8 @@ s32 item_drop_rng_below(SubtractiveRng *rng, u32 count);
 
 u8 default_rule_value_stub(void *lobby);
 
-struct DifficultyLetters { char *n[4]; };
+struct DifficultyLetters {
+    char *n[4];
+};
 
 #endif

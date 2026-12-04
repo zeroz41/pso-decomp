@@ -15,19 +15,20 @@ struct LightningStripSegment {
 
 class TBoss5GryphonLightningEff : public TTecZondeEff {
 public:
-    TBoss5GryphonLightningEff(TObject *parent, CurvePathPoint *segments, int segment_count, f32 from,
-                              f32 to, f32 scale);
+    TBoss5GryphonLightningEff(TObject *parent, CurvePathPoint *segments, int segment_count, f32 from, f32 to,
+                              f32 scale);
     virtual ~TBoss5GryphonLightningEff();
     void set_two_sided();
     virtual void run_task();
     virtual void render();
+
 public:
-    s32 calc_segment_uvs(void *vertices);  // vertices: a LightningStripSegment strip
+    s32 calc_segment_uvs(void *vertices); // vertices: a LightningStripSegment strip
     // The f512_inazuma.gvm bolt textures: load_boss5_gryphon_resources loads them, TBoss5Gryphon::cleanup frees them.
     static void load_texture();
     static void release_texture();
 
-    u8 two_sided;  // render draws the strip a second time with its sides swapped
+    u8 two_sided; // render draws the strip a second time with its sides swapped
 };
 
 #endif

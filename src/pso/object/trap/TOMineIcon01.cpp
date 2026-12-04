@@ -53,6 +53,7 @@ TOMineIcon01::TOMineIcon01(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     refresh_collision_body_centers();
     register_object_by_id();
 }
+
 #pragma fp_contract reset
 
 TOMineIcon01::~TOMineIcon01() {
@@ -64,4 +65,4 @@ void *TOMineIcon01::create(ObjectSetData *set_data) {
     return new TOMineIcon01(tl_05, set_data);
 }
 
-void TOMineIcon01::vfunc_84() {  }
+void TOMineIcon01::vfunc_84() {}

@@ -45,7 +45,10 @@ NJS_POINT3 rico_ring_quad_vertices[4] = { 0.0f };
 NJS_POINT3COL rico_ring_quad = { rico_ring_quad_vertices, rico_ring_quad_colors, NULL, 4 };
 // inferred: the screen rectangle and colours of the fade TAdRicoRingCtrl::render draws in 2D
 NJS_POINT2 rico_ring_fade_positions[4] = {
-    {350.0f, 0.0f}, {640.0f, 0.0f}, {640.0f, 600.0f}, {350.0f, 600.0f},
+    { 350.0f, 0.0f },
+    { 640.0f, 0.0f },
+    { 640.0f, 600.0f },
+    { 350.0f, 600.0f },
 };
 NJS_COLOR rico_ring_fade_colors[4];
 const char *TAdRicoRing::class_name = "TAdRicoRing";
@@ -92,8 +95,12 @@ TAdRicoRing::TAdRicoRing(TObject *parent) : TObject(parent) {
     angular_velocity = ANGLE_DEGREES(8);
     flags.set(4);
     switch (get_video_standard()) {
-    case 0: angular_acceleration = 18; break;
-    case 1: angular_acceleration = 21; break;
+    case 0:
+        angular_acceleration = 18;
+        break;
+    case 1:
+        angular_acceleration = 21;
+        break;
     }
 }
 
@@ -222,6 +229,7 @@ TAdRicoRingCtrl::~TAdRicoRingCtrl() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TAdRicoRingCtrl::run_task() {
     f32 value;
     fade += fade_step;
@@ -234,6 +242,7 @@ void TAdRicoRingCtrl::run_task() {
         fade = 1.0f;
     }
 }
+
 #pragma pop
 
 // inferred: the ring's base position the fade corners are laid out from
@@ -241,6 +250,7 @@ const f32 rico_ring_base_pos[3] = { 1.8f, 0.3f, -5.0f };
 
 #pragma push
 #pragma opt_common_subs off
+
 void TAdRicoRingCtrl::render() {
     f32 t = fade;
     if (t >= 1.0f) {
@@ -304,6 +314,7 @@ void TAdRicoRingCtrl::render() {
         draw_polygon_2d(&args, 4, 6, -2.0f);
     }
 }
+
 #pragma pop
 
 void TAdRicoRingCtrl::start_fade_all(f32 duration) {

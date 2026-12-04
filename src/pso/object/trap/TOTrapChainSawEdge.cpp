@@ -1,7 +1,6 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 
-
 #include "pso/object/trap/TOTrapAncient02R.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceLoad.h"
@@ -65,12 +64,12 @@ NJS_OBJECT *chain_saw_sekigai2m_light_nodes[5];
 NJS_OBJECT *chain_saw_sekigai4m_light_nodes[5];
 
 const char *chainsaw_ginja_model_filenames[6] = {
-    "fe_obj_nokogiri_2m.gj", "fe_obj_nokogiri_4m.gj", "fe_obj_sekigai_light_moto.gj",
+    "fe_obj_nokogiri_2m.gj",    "fe_obj_nokogiri_4m.gj",    "fe_obj_sekigai_light_moto.gj",
     "fe_obj_sekigai2m_moto.gj", "fe_obj_sekigai4m_moto.gj", NULL,
 };
 
 const char *bm_obj_jungle_nokogiri_motion_names[6] = {
-    "fe_obj_nokogiri_2m.njm", "fe_obj_nokogiri_4m.njm", "fe_obj_sekigai_light_moto.njm",
+    "fe_obj_nokogiri_2m.njm",    "fe_obj_nokogiri_4m.njm",    "fe_obj_sekigai_light_moto.njm",
     "fe_obj_sekigai2m_moto.njm", "fe_obj_sekigai4m_moto.njm", NULL,
 };
 
@@ -82,17 +81,25 @@ const char *trap_chain_saw_name = "TOTrapChainSaw";
 
 // Two collision bodies per variant, picked by the variant word at 0xF8.
 CollisionBody chain_saw_damage_collision_body_parts[2][2] = {
-    { { { -5.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10403, { 0.0f, 0.0f, 0.0f }, 0.0f },
-      { { -12.0f, 0.0f, 0.0f }, 2.0f, 8.0f, 1, 0x10503, { 0.0f, 0.0f, 0.0f }, 0.0f }, },
-    { { { -5.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10403, { 0.0f, 0.0f, 0.0f }, 0.0f },
-      { { -20.0f, 0.0f, 0.0f }, 2.0f, 16.0f, 1, 0x10503, { 0.0f, 0.0f, 0.0f }, 0.0f }, },
+    {
+        { { -5.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10403, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { -12.0f, 0.0f, 0.0f }, 2.0f, 8.0f, 1, 0x10503, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    },
+    {
+        { { -5.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10403, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { -20.0f, 0.0f, 0.0f }, 2.0f, 16.0f, 1, 0x10503, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    },
 };
 
 CollisionBody chain_saw_collision_body_part_table[2][2] = {
-    { { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10403, { 0.0f, 0.0f, 0.0f }, 0.0f },
-      { { -10.0f, 0.0f, 0.0f }, 2.0f, 8.0f, 1, 0x10503, { 0.0f, 0.0f, 0.0f }, 0.0f }, },
-    { { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10403, { 0.0f, 0.0f, 0.0f }, 0.0f },
-      { { -20.0f, 0.0f, 0.0f }, 2.0f, 18.0f, 1, 0x10503, { 0.0f, 0.0f, 0.0f }, 0.0f }, },
+    {
+        { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10403, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { -10.0f, 0.0f, 0.0f }, 2.0f, 8.0f, 1, 0x10503, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    },
+    {
+        { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x10403, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { -20.0f, 0.0f, 0.0f }, 2.0f, 18.0f, 1, 0x10503, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    },
 };
 
 BmlResource *jungle_nokogiri_resource;
@@ -104,25 +111,29 @@ BmlResource *jungle_nokogiri_resource;
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
 
-void TOTrapChainSaw::select_model() {  }
+void TOTrapChainSaw::select_model() {}
 
-void TOTrapChainSaw::draw_model() {  }
+void TOTrapChainSaw::draw_model() {}
 
-void TOTrapChainSawEdge::queue_runs(s32 count) { pending_starts += count; }
+void TOTrapChainSawEdge::queue_runs(s32 count) {
+    pending_starts += count;
+}
 
-void TOTrapChainSawEdge::set_target_offset(s32 offset) { extent = offset; }
+void TOTrapChainSawEdge::set_target_offset(s32 offset) {
+    extent = offset;
+}
 
-void TOTrapChainSaw::reach_home() {  }
+void TOTrapChainSaw::reach_home() {}
 
-void TOTrapChainSaw::reach_far_end() {  }
+void TOTrapChainSaw::reach_far_end() {}
 
-void TOTrapChainSaw::update_run() {  }
+void TOTrapChainSaw::update_run() {}
 
-void TOTrapChainSaw::start_run() {  }
+void TOTrapChainSaw::start_run() {}
 
-void TOTrapChainSaw::hit_player(TObjPlayer *) {  }
+void TOTrapChainSaw::hit_player(TObjPlayer *) {}
 
-void TOTrapChainSawEdge::check_player_contact() {  }
+void TOTrapChainSawEdge::check_player_contact() {}
 
 void TOTrapChainSaw::load_shared_resource() {
     BmlResource *p;
@@ -250,6 +261,7 @@ void TOTrapChainSaw::run_task() {
     }
     switch_on = 0;
 }
+
 #pragma push
 #pragma opt_propagation off
 
@@ -263,6 +275,7 @@ void TOTrapChainSaw::update_state() {
         }
     }
 }
+
 #pragma pop
 
 void TOTrapChainSaw::update_sweep() {
@@ -366,7 +379,9 @@ void TOTrapChainSaw::set_hit_cooldown_for_player(TObjPlayer *player) {
     }
 }
 
-void TOTrapChainSaw::clear_hit_cooldowns() { memset(hit_cooldown, 0, sizeof(hit_cooldown)); }
+void TOTrapChainSaw::clear_hit_cooldowns() {
+    memset(hit_cooldown, 0, sizeof(hit_cooldown));
+}
 
 void TOTrapChainSaw::render() {
     if (update_object_view_visibility(400.0f, 50.0f) == 1) {
@@ -375,7 +390,7 @@ void TOTrapChainSaw::render() {
     }
 }
 
-void TOTrapChainSaw::draw_debug_labels() {  }
+void TOTrapChainSaw::draw_debug_labels() {}
 
 void TOTrapChainSaw::update_demo() {
     s32 base_yaw;
@@ -392,6 +407,7 @@ f32 TOTrapChainSaw::scale_by_level(f32 level) {
     f32 scales[4] = { 1.0f, 2.0f, 3.0f, 6.0f };
     return level * scales[game_difficulty_selection];
 }
+
 #pragma push
 #pragma auto_inline off
 #pragma dont_inline off
@@ -417,7 +433,8 @@ s32 TOTrapChainSaw::get_area_sound(s32 index) {
 
 const char *TOTrapChainSawDamage_class_name = "TOTrapChainSawDamage";
 
-TOTrapChainSawDamage::TOTrapChainSawDamage(TObject *parent, ObjectSetData *set_data) : TOTrapChainSaw(parent, set_data) {
+TOTrapChainSawDamage::TOTrapChainSawDamage(TObject *parent, ObjectSetData *set_data)
+    : TOTrapChainSaw(parent, set_data) {
     m_name = TOTrapChainSawDamage_class_name;
     decode_params();
     select_model();
@@ -478,6 +495,7 @@ void TOTrapChainSawDamage::update_state() {
     }
     set_indexed_flags(1, 0x100);
 }
+
 #pragma pop
 
 void TOTrapChainSawDamage::draw_model() {
@@ -500,7 +518,9 @@ void TOTrapChainSawDamage::draw_debug_labels() {
     set_debug_text_color(0xF0F0F0FF);
 }
 
-void TOTrapChainSawDamage::start_run() { tick = 0; }
+void TOTrapChainSawDamage::start_run() {
+    tick = 0;
+}
 
 void TOTrapChainSawDamage::update_run() {
     TOTrapChainSawEdge *edge;
@@ -543,7 +563,9 @@ void *TOTrapChainSawKey::create(ObjectSetData *set_data) {
     return new TOTrapChainSawKey(tl_05, set_data);
 }
 
-void TOTrapChainSawKey::decode_params() { TOTrapChainSaw::decode_params(); }
+void TOTrapChainSawKey::decode_params() {
+    TOTrapChainSaw::decode_params();
+}
 
 void TOTrapChainSawKey::select_model() {
     s32 models[2] = { 3, 4 };
@@ -619,7 +641,7 @@ void TOTrapChainSawKey::check_player_contact() {
     }
 }
 
-void TOTrapChainSawKey::update_run() {  }
+void TOTrapChainSawKey::update_run() {}
 
 void TOTrapChainSawKey::draw_node_callback(NJS_OBJECT *object) {
     s32 i;

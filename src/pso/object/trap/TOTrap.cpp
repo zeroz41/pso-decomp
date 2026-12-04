@@ -20,13 +20,12 @@
 
 const char *TOTrap::class_name = "TOTrap";
 
-
 f32 TOTrap::scale_by_table_value(f32 table_value) {
-    f32 scale[4] = {1.0f, 2.0f, 3.0f, 6.0f};
+    f32 scale[4] = { 1.0f, 2.0f, 3.0f, 6.0f };
     return table_value * scale[game_difficulty_selection];
 }
 
-void TOTrap::vfunc_89() {  }
+void TOTrap::vfunc_89() {}
 
 s32 TOTrap::is_any_player_matching_stat() {
     s32 i;
@@ -47,7 +46,7 @@ void TOTrap::update_holding() {
 
     calc_attach_pos();
     refresh_collision_body_centers();
-    if ((s32) this->set_params[0] < 0) {
+    if ((s32)this->set_params[0] < 0) {
         TObjChara *p;
         this->receive_physical_attack(this->target, 1.0f);
         p = (TObjChara *)this->target;
@@ -72,11 +71,12 @@ void TOTrap::update_springing() {
         pl = get_player_by_client_id(this->player);
         this->target = pl;
         if (this->target != 0) {
-            if (horizontal_distance_squared(&((TObjChara *)this->target)->position, &position) < this->dist * this->dist) {
+            if (horizontal_distance_squared(&((TObjChara *)this->target)->position, &position) <
+                this->dist * this->dist) {
                 this->mode = 3;
                 if (pl->is_locally_controlled()) {
-                    ((void (*)(f32, TObjPlayer *, Vec *, s32, s32))send_6x2C_impose_hold)(
-                        this->dist, pl, &position, this->set_params[0], 0);
+                    ((void (*)(f32, TObjPlayer *, Vec *, s32, s32))send_6x2C_impose_hold)(this->dist, pl, &position,
+                                                                                          this->set_params[0], 0);
                 }
             } else {
                 this->player = NO_ENTITY_ID;
@@ -99,7 +99,8 @@ void TOTrap::find_target_player() {
     if (this->player != (u16)NO_ENTITY_ID) {
         this->target = get_player_by_client_id(this->player);
         if (this->target != 0) {
-            if (horizontal_distance_squared(&((TObjChara *)this->target)->position, &position) < this->range * this->range) {
+            if (horizontal_distance_squared(&((TObjChara *)this->target)->position, &position) <
+                this->range * this->range) {
                 this->mode = 2;
             }
         } else {
@@ -175,18 +176,16 @@ void TOTrap::run_task() {
     }
 }
 
-
 #include <ginja/ChunkModelDraw.h>
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 #include <ginja/ProjectedStripDraw.h>
 
-
 #include <ginja/TextureState.h>
 #include "pso/player/PlayerSlots.h"
 
-
 #pragma explicit_unused_unused_members on
+
 void TOTrap::render() {
     if (!is_any_teammate_in_state()) {
         this->visible = this->update_object_view_visibility(400.0f, 20.0f);
@@ -204,7 +203,6 @@ void TOTrap::render() {
         }
     }
 }
-
 
 TOTrap::~TOTrap() {}
 

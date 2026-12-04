@@ -21,17 +21,18 @@ public:
     void draw_translucent_models();
     void draw_tunnel_segment();
     // A tunnel segment; TObjBoss7Tunnel::spawn builds it under the controller's segment list.
-    Vec position;      // x follows the controller's segment_x, z scrolls by its scroll_speed
-    s32 rotation_x;    // rotate_matrix_yxz angles, zeroed by the constructor
+    Vec position;   // x follows the controller's segment_x, z scrolls by its scroll_speed
+    s32 rotation_x; // rotate_matrix_yxz angles, zeroed by the constructor
     s32 rotation_y;
     s32 rotation_z;
     TObjBoss7Tunnel *controller; // the segment list's m_up: the TObjBoss7Tunnel that spawned it
-    s32 model_count;   // boss2_tunnel_effect_name_table[kind].count
-    const s32 *model_indices; // boss2_tunnel_effect_name_table[kind].indices (bml object indices)
-    s32 kind;          // spawn's table index (0..4)
-    f32 half_length;   // the controller's half_length; destroyed once z <= -half_length
-    Mtx34 matrix;      // update_collision: identity, translate(position), rotate(rotation)
+    s32 model_count;             // boss2_tunnel_effect_name_table[kind].count
+    const s32 *model_indices;    // boss2_tunnel_effect_name_table[kind].indices (bml object indices)
+    s32 kind;                    // spawn's table index (0..4)
+    f32 half_length;             // the controller's half_length; destroyed once z <= -half_length
+    Mtx34 matrix;                // update_collision: identity, translate(position), rotate(rotation)
 };
+
 LAYOUT_ASSERT(TObjBoss7TunnelSegment_size, sizeof(TObjBoss7TunnelSegment) == 0x78);
 
 #endif

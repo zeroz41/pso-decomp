@@ -58,6 +58,7 @@ void TBattleProximitySound::run_task() {
         }
     }
 }
+
 #pragma fp_contract reset
 
 s32 TBattleProximitySound::create() {
@@ -73,7 +74,9 @@ s32 TBattleProximitySound::create() {
     return 1;
 }
 
-void TBattleProximitySound::clear_battle_proximity_sound() { instance = NULL; }
+void TBattleProximitySound::clear_battle_proximity_sound() {
+    instance = NULL;
+}
 
 void TBattleProximitySound::destroy() {
     if (instance != NULL) {
@@ -81,15 +84,46 @@ void TBattleProximitySound::destroy() {
     }
 }
 
-void clear_duel_result_window() { duel_result_window = NULL; }
-u16 get_active_first_place_count() { return active_character_save_record->online_battle.place_counts[0]; }
-void set_active_first_place_count(u16 count) { active_character_save_record->online_battle.place_counts[0] = count; }
-u16 get_active_second_place_count() { return active_character_save_record->online_battle.place_counts[1]; }
-void set_active_second_place_count(u16 count) { active_character_save_record->online_battle.place_counts[1] = count; }
-u16 get_active_third_place_count() { return active_character_save_record->online_battle.place_counts[2]; }
-void set_active_third_place_count(u16 count) { active_character_save_record->online_battle.place_counts[2] = count; }
-u16 get_active_fourth_place_count() { return active_character_save_record->online_battle.place_counts[3]; }
-void set_active_fourth_place_count(u16 count) { active_character_save_record->online_battle.place_counts[3] = count; }
-u16 get_active_disconnect_count() { return active_character_save_record->online_battle.disconnect_count; }
+void clear_duel_result_window() {
+    duel_result_window = NULL;
+}
 
-void set_active_disconnect_count(u16 count) { active_character_save_record->online_battle.disconnect_count = count; }
+u16 get_active_first_place_count() {
+    return active_character_save_record->online_battle.place_counts[0];
+}
+
+void set_active_first_place_count(u16 count) {
+    active_character_save_record->online_battle.place_counts[0] = count;
+}
+
+u16 get_active_second_place_count() {
+    return active_character_save_record->online_battle.place_counts[1];
+}
+
+void set_active_second_place_count(u16 count) {
+    active_character_save_record->online_battle.place_counts[1] = count;
+}
+
+u16 get_active_third_place_count() {
+    return active_character_save_record->online_battle.place_counts[2];
+}
+
+void set_active_third_place_count(u16 count) {
+    active_character_save_record->online_battle.place_counts[2] = count;
+}
+
+u16 get_active_fourth_place_count() {
+    return active_character_save_record->online_battle.place_counts[3];
+}
+
+void set_active_fourth_place_count(u16 count) {
+    active_character_save_record->online_battle.place_counts[3] = count;
+}
+
+u16 get_active_disconnect_count() {
+    return active_character_save_record->online_battle.disconnect_count;
+}
+
+void set_active_disconnect_count(u16 count) {
+    active_character_save_record->online_battle.disconnect_count = count;
+}

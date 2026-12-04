@@ -23,7 +23,6 @@ struct TAdSnAkPassConfirmGC : public TAdYesNoBaseGC {
 
 LAYOUT_ASSERT(TAdSnAkPassConfirmGC_size, sizeof(TAdSnAkPassConfirmGC) == 0x4C);
 
-
 // --- C functions defined in TAdSnAkPassConfirmGC.cpp ---
 // --- end of C functions
 

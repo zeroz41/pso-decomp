@@ -29,10 +29,8 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "ArrayCount.h"
 
-
-static const f32 actor_light_one[1] = {1.0f};
-static const f32 actor_light_zero[1] = {0.0f};
-
+static const f32 actor_light_one[1] = { 1.0f };
+static const f32 actor_light_zero[1] = { 0.0f };
 
 void TActorLight::run_task() {
     Vec baseDir;
@@ -45,40 +43,38 @@ void TActorLight::run_task() {
         return;
     }
     TObjLight::find_light_params(&baseDir, &baseColor, actor);
-    mid = 0.5f * (f32) duration;
-    if (age < (s32) mid) {
+    mid = 0.5f * (f32)duration;
+    if (age < (s32)mid) {
         f32 amb1;
         f32 inten1;
-        frac = (f32) age / mid;
+        frac = (f32)age / mid;
         amb1 = __fmadds(frac, peak - scene_light_state.ambient, scene_light_state.ambient);
         inten1 = __fmadds(frac, intensity - scene_light_state.intensity, scene_light_state.intensity);
-        publish_actor_light_scalars((u16) source->get_entity_id(), inten1, amb1);
+        publish_actor_light_scalars((u16)source->get_entity_id(), inten1, amb1);
         copy_argb(&unused, &baseColor);
         approach_vector_fixed_distance(&direction, &desired, &direction, step);
         approach_rgb_clamped(&unused, &color, 0.1f);
     } else {
         f32 amb2;
         f32 inten2;
-        frac = ((f32) age - mid) / mid;
+        frac = ((f32)age - mid) / mid;
         amb2 = __fmadds(frac, scene_light_state.ambient - peak, peak);
         inten2 = __fmadds(frac, scene_light_state.intensity - intensity, intensity);
-        publish_actor_light_scalars((u16) source->get_entity_id(), inten2, amb2);
+        publish_actor_light_scalars((u16)source->get_entity_id(), inten2, amb2);
         approach_vector_fixed_distance(&direction, &baseDir, &direction, step);
         approach_rgb_clamped(&color, &baseColor, 0.1f);
     }
-    publish_light_direction_color((u16) source->get_entity_id(), &direction, &color);
+    publish_light_direction_color((u16)source->get_entity_id(), &direction, &color);
     age++;
     if (duration < age) {
         queue_destruction();
     }
 }
 
-TActorLight::~TActorLight() {
-
-}
+TActorLight::~TActorLight() {}
 
 TActorLight::TActorLight(f32 step, f32 peak, f32 intensity, NJS_ARGB *color, Vec *desired, s32 duration,
-                             TObjBase *source, TObject *parent)
+                         TObjBase *source, TObject *parent)
     : TObject(parent) {
     NJS_ARGB scene_color;
     copy_argb(&this->color, color);
@@ -93,6 +89,7 @@ TActorLight::TActorLight(f32 step, f32 peak, f32 intensity, NJS_ARGB *color, Vec
     actor = this->source->get_entity_id();
     TObjLight::find_light_params(&direction, &scene_color, actor);
 }
+
 TActorLight::TActorLight(f32 step, NJS_ARGB *color, Vec *desired, s32 duration, TObjBase *source, TObject *parent)
     : TObject(parent) {
     NJS_ARGB scene_color;
@@ -124,7 +121,6 @@ void offset_point_toward_camera(Vec *center, Vec *out, f32 distance) {
     }
 }
 
-
 s32 TObject::is_parents_unqueued(TObject *object) {
     if (object == NULL) {
         return 0;
@@ -135,10 +131,9 @@ s32 TObject::is_parents_unqueued(TObject *object) {
     return 0;
 }
 
-
 extern "C" {
 
-const f64 actor_light_half[1] = {0.5};
+const f64 actor_light_half[1] = { 0.5 };
 }
 
 s32 TObjCollidable::is_valid_and_active(const TObjCollidable *actor) {
@@ -150,11 +145,13 @@ s32 TObjCollidable::is_valid_and_active(const TObjCollidable *actor) {
     }
     return 0;
 }
+
 TechniqueContactList technique_contact_query_results;
 
 void resetTechniqueContactQuery();
 
-TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjCollidable *target, CollisionBody *body, TObjBase *player) {
+TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjCollidable *target, CollisionBody *body,
+                                                                          TObjBase *player) {
     Vec pos;
     f32 range;
     s32 i;
@@ -188,7 +185,8 @@ TechniqueContactList *TTecPlayerInfluence::find_support_technique_contact(TObjCo
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjCollidable *target, CollisionBody *body, void *player) {
+TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjCollidable *target, CollisionBody *body,
+                                                                  void *player) {
     Vec pos;
     TObjPlayer *pl;
     s32 i;
@@ -216,7 +214,8 @@ TechniqueContactList *TTecPlayerInfluence::gather_player_contacts(TObjCollidable
     return &technique_contact_query_results;
 }
 
-TechniqueContactList *TTecCircle::find_area_technique_contact(TObjCollidable *target, CollisionBody *body, TObjBase *player) {
+TechniqueContactList *TTecCircle::find_area_technique_contact(TObjCollidable *target, CollisionBody *body,
+                                                              TObjBase *player) {
     Vec pos;
     f32 range;
     TObjPlayer *pd;
@@ -360,9 +359,11 @@ TechniqueContactList *TTecShot::query_technique_enemy_contacts(TObjBase *source)
     copy_xyz(&collidable->rotation, angles);
     for (i = TLobby::get_game_mode(); i < TLobby::get_lobby_flag(); i++) {
         pd = TObjPlayer::get_player_data(i);
-        if (pd == 0) continue;
+        if (pd == 0)
+            continue;
         if (pd->actorFlags & 0x20000000) {
-            if (pd->get_entity_id() == source->get_entity_id()) continue;
+            if (pd->get_entity_id() == source->get_entity_id())
+                continue;
             c = (CollisionBody *)collidable->find_actor_body_contact(pd, range);
             if (c != 0 && ((c->flags & 1) || !(c->flags & 0x02000000))) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
@@ -420,10 +421,13 @@ TechniqueContactList *TTecShot::query_technique_player_contacts(TObjBase *source
         n = TLobby::get_lobby_flag();
         for (i = 0; i < n; i++) {
             pd = TObjPlayer::get_player_data(i);
-            if (pd == 0) continue;
-            if (pd->get_entity_id() == source->get_entity_id()) continue;
+            if (pd == 0)
+                continue;
+            if (pd->get_entity_id() == source->get_entity_id())
+                continue;
             c = (CollisionBody *)collidable->find_actor_body_contact(pd, range);
-            if (c != 0 && ((pd->actorFlags & 0x20000000) || (pd->actorFlags & 0x10000000)) && ((c->flags & 1) || !(c->flags & 0x02000000))) {
+            if (c != 0 && ((pd->actorFlags & 0x20000000) || (pd->actorFlags & 0x10000000)) &&
+                ((c->flags & 1) || !(c->flags & 0x02000000))) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
                 technique_contact_query_results.actors[technique_contact_query_results.count] = pd;
                 if (++technique_contact_query_results.count >= 16) {
@@ -435,8 +439,10 @@ TechniqueContactList *TTecShot::query_technique_player_contacts(TObjBase *source
     } else {
         for (j = 0; j < 4; j++) {
             e = find_entity_by_id(j);
-            if (e == 0) continue;
-            if (e->get_entity_id() == source->get_entity_id()) continue;
+            if (e == 0)
+                continue;
+            if (e->get_entity_id() == source->get_entity_id())
+                continue;
             c = (CollisionBody *)collidable->find_actor_body_contact(e, 10000.0f);
             if (c != 0 && (e->actorFlags & 0x10000000)) {
                 technique_contact_query_results.bodies[technique_contact_query_results.count] = c;
@@ -459,4 +465,6 @@ void resetTechniqueContactQuery() {
     technique_contact_query_results.count = 0;
 }
 
-Vec *TTecShot::get_pos_ptr() { return &previous; }
+Vec *TTecShot::get_pos_ptr() {
+    return &previous;
+}

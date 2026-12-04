@@ -70,17 +70,17 @@ struct TAdChrSelBSlotGC : public TObject {
     static TAdChrSelBSlotGC *create(TObject *parent);
     int get_global_state();
     static TAdChrSelASlotGC *get_global_slot_data();
-    TAdChrSelSlotGC *slot_gc; // 0x28
-    TAdPlyChrSelPlateGC *plate;                   // 0x2C
+    TAdChrSelSlotGC *slot_gc;   // 0x28
+    TAdPlyChrSelPlateGC *plate; // 0x2C
     TAdSubPlyItemGC *player_items;
-    TAdChrSelMovePlateGC *move_plate;             // 0x34
-    TAdDrawLineCtrl *draw_line[2];                // 0x38
-    TWindowBase *wait_message[11];                // 0x40  message i shows text 2 * i + 1 while the card load waits on step i
-    TWindowMessageYesNo *format_prompt;           // 0x6C  show_format_prompt
-    TWindowMessageYesNo *format_confirm;          // 0x70  opened when format_prompt is accepted
-    TWindowBase *formatted_message;               // 0x74
-    TWindowBase *not_formatted_message;           // 0x78
-    TWindowBase *format_failed_message;           // 0x7C
+    TAdChrSelMovePlateGC *move_plate;    // 0x34
+    TAdDrawLineCtrl *draw_line[2];       // 0x38
+    TWindowBase *wait_message[11];       // 0x40  message i shows text 2 * i + 1 while the card load waits on step i
+    TWindowMessageYesNo *format_prompt;  // 0x6C  show_format_prompt
+    TWindowMessageYesNo *format_confirm; // 0x70  opened when format_prompt is accepted
+    TWindowBase *formatted_message;      // 0x74
+    TWindowBase *not_formatted_message;  // 0x78
+    TWindowBase *format_failed_message;  // 0x7C
 };
 
 LAYOUT_ASSERT(TAdChrSelBSlotGC_size, sizeof(TAdChrSelBSlotGC) == 0x80);

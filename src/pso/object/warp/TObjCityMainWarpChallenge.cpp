@@ -60,10 +60,17 @@ s32 city_main_warp_destination_id;
 static const char debug_next_stage_format[] = "<- NEXT STAGE No.%d";
 static const char debug_key_id_format_challenge[] = "<- KEY ID : %d";
 
-void TWindowMenuIconLine::disable_input() { state_flags |= 0x40; }
-void TWindowMenuIconLine::set_close_flag() { state_flags |= 0x80; }
+void TWindowMenuIconLine::disable_input() {
+    state_flags |= 0x40;
+}
 
-int TWindowSubTradeMain::get_warp_state() { return quest_warp_enabled; }
+void TWindowMenuIconLine::set_close_flag() {
+    state_flags |= 0x80;
+}
+
+int TWindowSubTradeMain::get_warp_state() {
+    return quest_warp_enabled;
+}
 
 void G_SetBossWarpState_6x6A::init() {
     header.subcommand = 0x6A;
@@ -81,7 +88,8 @@ void G_SetBossWarpState_6x6A::send() {
     send_subcommand(this);
 }
 
-TObjCityMainWarpChallenge::TObjCityMainWarpChallenge(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
+TObjCityMainWarpChallenge::TObjCityMainWarpChallenge(TObject *parent, ObjectSetData *set_data)
+    : TObjAreaWarp(parent, set_data) {
     m_name = class_name;
     frame = 0.0f;
     warp_range = 19.0f;
@@ -158,7 +166,8 @@ void TObjCityMainWarpChallenge::render() {
     rotate_matrix_y(0, this->rotation.y);
     draw_ginja_object(city_common_model_archive->models[12].model);
     begin_effect_render();
-    draw_ginja_model_with_motion(city_common_model_archive->models[0].model, city_common_model_archive->motions[5].motion, (f32)frame);
+    draw_ginja_model_with_motion(city_common_model_archive->models[0].model,
+                                 city_common_model_archive->motions[5].motion, (f32)frame);
     end_effect_render();
     pop_matrix();
 }
@@ -178,7 +187,6 @@ void TObjCityMainWarpChallenge::debug_print_area_num() {
 }
 
 void TObjCityMainWarpChallenge::update_state() {
-
     switch (state) {
     case 0:
         update_challenge_state();
@@ -210,7 +218,8 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         if (this->yes_no_window == 0) {
             this->yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (this->yes_no_window != 0) {
-                this->yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(65), get_window_layout_position(54), 368.0f);
+                this->yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(65),
+                                                                  get_window_layout_position(54), 368.0f);
                 this->yes_no_window->set_menu_selected_index(1);
                 this->yes_no_window->set_choice_menu_flag70_bit10();
                 TWindowCtrl::begin_client_keyboard_hold(local_client_id);
@@ -223,7 +232,8 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         if (this->yes_no_window == 0) {
             this->yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
             if (this->yes_no_window != 0) {
-                initialize_option_dialog(this->yes_no_window, TWindowSubStatusDisp::get_message_10(66), get_window_layout_position(54), 368.0f);
+                initialize_option_dialog(this->yes_no_window, TWindowSubStatusDisp::get_message_10(66),
+                                         get_window_layout_position(54), 368.0f);
             }
         }
         break;
@@ -245,8 +255,7 @@ void TObjCityMainWarpChallenge::update_warp_dialogs() {
         for (j = 0; j < this->player_count; j++) {
             this->player_list_window->advance_matching_entries(this->player_in_range[j] != 0, j);
             color = 0xF0F0F0FF;
-            if (this->state == 1 && (player = get_player_by_client_id(j)) != NULL &&
-                (player)->check_player_flag1()) {
+            if (this->state == 1 && (player = get_player_by_client_id(j)) != NULL && (player)->check_player_flag1()) {
                 color = 0xFFFF00FF;
             }
             this->player_list_window->set_item_color(color, j);
@@ -458,7 +467,6 @@ void TObjCityMainWarpChallenge::update_area_transfer() {
 }
 
 void TObjCityMainWarpChallenge::update_warp_window() {
-
     switch (state_step) {
     case 0:
         state_step = 1;

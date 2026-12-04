@@ -4,7 +4,6 @@
 class TParticleCtrl;
 class AreaAttackHistory;
 
-
 class TObjEneDellBiter_Eff_TpAbsorb1 : public TAttackCollider {
 public:
     static const char *class_name;
@@ -19,5 +18,6 @@ public:
     f32 power;
     TParticleCtrl *effect;
 };
+
 LAYOUT_ASSERT(TObjEneDellBiter_Eff_TpAbsorb1_size, sizeof(TObjEneDellBiter_Eff_TpAbsorb1) == 0xD0);
 #endif

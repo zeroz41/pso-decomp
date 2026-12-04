@@ -7,7 +7,10 @@
 #include <dolphin/mtx/GeoTypes.h>
 
 union StarLightColor {
-    struct { u8 a, r, g, b; } channels;
+    struct {
+        u8 a, r, g, b;
+    } channels;
+
     u32 packed;
 };
 
@@ -27,12 +30,12 @@ public:
     virtual ~TEffStarLight2D();
     virtual void render();
     virtual void run_task();
+
 public:
     void set_parameters(StarLightParameters *source);
     void copy_position(const Vec *position);
     void queue_child_destruction();
-    void draw_segment(ColorLineVertex *a, ColorLineVertex *b,
-                      ColorLineVertex *c, ColorLineVertex *d, s32 index);
+    void draw_segment(ColorLineVertex *a, ColorLineVertex *b, ColorLineVertex *c, ColorLineVertex *d, s32 index);
 
     ColorLineVertex screen_position;
     ColorLineVertex previous_screen_position;

@@ -9,19 +9,19 @@ struct TOSymbolchatColli : public TObjChara {
     TOSymbolchatColli(TObject *parent, ObjectSetData *set_data);
     virtual ~TOSymbolchatColli();
     virtual void run_task();
-    void open_balloon_chat(s32 state, u16 player);  // opens the state's balloon chat over the player
+    void open_balloon_chat(s32 state, u16 player); // opens the state's balloon chat over the player
     s32 get_state();
     void init_collision_params();
     virtual void render();
     static void *create(ObjectSetData *set_data);
     static void free_rock();
     static void load_symbol_chat_data();
-    f32 radius_sq;            // scale.x squared
-    s32 player_inside[4];     // set while that player is inside the radius
+    f32 radius_sq;        // scale.x squared
+    s32 player_inside[4]; // set while that player is inside the radius
     player_stats collision_stats;
-    u8 *balloon_chats[3];     // per state: the param table entry, else the preset picked by preset_ids
-    u16 switch_ids[3];        // set param high half, 0xFFFF when not a switch
-    u16 preset_ids[3];        // set param low half
+    u8 *balloon_chats[3]; // per state: the param table entry, else the preset picked by preset_ids
+    u16 switch_ids[3];    // set param high half, 0xFFFF when not a switch
+    u16 preset_ids[3];    // set param low half
 };
 
 // The quest labels qst_op_set_symbol_chat_collision passes to the next TOSymbolchatColli it creates.

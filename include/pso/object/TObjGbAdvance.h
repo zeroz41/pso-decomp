@@ -12,7 +12,7 @@ struct TObjGbAdvance : public TObjMesBase {
     static void load_resource_instance();
     virtual void render();
     static void *create(ObjectSetData *set_data);
-    static BmlResource *resource;  // the shared model archive
+    static BmlResource *resource; // the shared model archive
 };
 
 LAYOUT_ASSERT(TObjGbAdvance_size, sizeof(TObjGbAdvance) == 0xBC);

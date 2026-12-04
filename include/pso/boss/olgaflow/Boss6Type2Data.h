@@ -9,9 +9,21 @@
 // The constructor addresses every table on its own (no shared .rodata base); TBoss6Rock reads
 // boss6_arena_center as well.
 
-struct ParticleAttachment { s32 effect_id; s32 node; };
-struct MotionIndexBlock { s32 a; s32 b; s32 rest[7]; };
-struct CollisionBodyNode { s32 kind; s32 idx; };
+struct ParticleAttachment {
+    s32 effect_id;
+    s32 node;
+};
+
+struct MotionIndexBlock {
+    s32 a;
+    s32 b;
+    s32 rest[7];
+};
+
+struct CollisionBodyNode {
+    s32 kind;
+    s32 idx;
+};
 struct TBoss6Type2MotionTrack;
 
 // Fallbacks load_battle_params uses when the boss parameter entries are not positive.
@@ -26,12 +38,12 @@ extern const Vec boss6_arena_center;
 // motion speeds the action handlers turn into durations (frames / speed).
 extern "C" {
 extern const f32 boss6_arena_radius;
-extern const f32 boss6_type2_search_speed;      // SEARCH
-extern const f32 boss6_type2_bkjump_speed;      // BKJUMP
-extern const f32 boss6_type2_iai_speed;         // IAI_*
-extern const f32 boss6_type2_bsk_speed;         // CHG_TO_BSK, BSK_AGAIN
-extern const f32 boss6_type2_chg_to_cmn_speed;  // CHG_TO_CMN
-extern const f32 boss6_type2_b_wait_speed;      // B_WAIT
+extern const f32 boss6_type2_search_speed;     // SEARCH
+extern const f32 boss6_type2_bkjump_speed;     // BKJUMP
+extern const f32 boss6_type2_iai_speed;        // IAI_*
+extern const f32 boss6_type2_bsk_speed;        // CHG_TO_BSK, BSK_AGAIN
+extern const f32 boss6_type2_chg_to_cmn_speed; // CHG_TO_CMN
+extern const f32 boss6_type2_b_wait_speed;     // B_WAIT
 }
 extern const ModelNodePositionEntry boss6_type2_effect_desc_table[20];
 extern const s32 boss6_type2_variant_id_table[4];

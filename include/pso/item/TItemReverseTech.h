@@ -21,6 +21,7 @@ public:
     u32 pad_1C;
     TObject *part_one;
     TObject *part_two;
+
 public:
     static void create();
     static void load_textures();

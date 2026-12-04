@@ -55,11 +55,17 @@ void G_NPCControl_6x69::bswap() {
     bswap_16((u16 *)&npc_type);
 }
 
-void TObjPlayer::set_npc_controller(u16 client) { npc_control.controller_client_id = client; }
+void TObjPlayer::set_npc_controller(u16 client) {
+    npc_control.controller_client_id = client;
+}
 
-void TObjPlayer::set_npc_control_state(s32 state) { npc_control.state = state; }
+void TObjPlayer::set_npc_control_state(s32 state) {
+    npc_control.state = state;
+}
 
-s32 TObjPlayer::get_npc_control_state() { return npc_control.state; }
+s32 TObjPlayer::get_npc_control_state() {
+    return npc_control.state;
+}
 
 void apply_to_battle_player_slot(u16 client, s16 photon_blast) {
     TObjPlayer *player;
@@ -103,7 +109,9 @@ void init_partner_dialogue() {
     }
 }
 
-void release_partner_dialogue() { partner_chatter_flags = 0; }
+void release_partner_dialogue() {
+    partner_chatter_flags = 0;
+}
 
 void send_npc_create(s32 controller_id, s32 npc_type) {
     G_NPCControl_6x69 cmd;
@@ -324,8 +332,8 @@ void show_partner_chatter_for_key(s16 key) {
     TObjPlayer *player;
     for (i = 0; i < 4; i++) {
         player = get_player_by_client_id(i);
-        if (player && player->obj_isState3_324() && key == player->get_room()
-            && !(partner_chatter_flags & 2) && npc_partner_dialogue_state[21].text[0]) {
+        if (player && player->obj_isState3_324() && key == player->get_room() && !(partner_chatter_flags & 2) &&
+            npc_partner_dialogue_state[21].text[0]) {
             TWindowCtrl::open(player->get_entity_id(), npc_partner_dialogue_state[21].text, 0x1B);
         }
     }
@@ -338,7 +346,8 @@ void notify_partner_room_cleared(s32 room) {
     i = 0;
     do {
         player = get_player_by_client_id(i);
-        if (player != NULL && player->obj_isState3_324() && room == player->get_room() && !(partner_chatter_flags & 2) && *remark != 0) {
+        if (player != NULL && player->obj_isState3_324() && room == player->get_room() &&
+            !(partner_chatter_flags & 2) && *remark != 0) {
             TWindowCtrl::open(player->get_entity_id(), remark, 0x1B);
         }
         i += 1;
@@ -367,9 +376,13 @@ void delete_npc_players() {
     } while (i < 4);
 }
 
-void disable_partner_chatter() { partner_chatter_flags |= 2; }
+void disable_partner_chatter() {
+    partner_chatter_flags |= 2;
+}
 
-void enable_partner_chatter() { partner_chatter_flags &= ~2; }
+void enable_partner_chatter() {
+    partner_chatter_flags &= ~2;
+}
 
 void send_stop_at_position(u16 id, const Vec *pos, s32 angle) {
     G_StopAtPosition_6x3E cmd;
@@ -488,8 +501,8 @@ void send_warp_toward_player(u16 id, const Vec *destination) {
     }
     if (npc->get_npc_controller() != NO_ENTITY_ID) {
         send_6x55_intra_map_warp(id, destination,
-            RADIANS_TO_ANGLE * atan2_float(destination->x - local_player->position.x,
-                                                       destination->z - local_player->position.z));
+                                 RADIANS_TO_ANGLE * atan2_float(destination->x - local_player->position.x,
+                                                                destination->z - local_player->position.z));
     }
 }
 
@@ -551,11 +564,12 @@ void TNpcPlayer::AiParams::copy_entry_by_index(s32 index) {
 
 // Where prepare_hospital_return sends the NPC partners; indexed by get_episode(). The same spot in
 // both episodes, unlike the player's own hospital return spot.
-static const Vec npc_hospital_return_positions[EPISODE_COUNT] = {{214.0f, 0.0f, -236.0f}, {214.0f, 0.0f, -236.0f}};
-static const s32 npc_hospital_return_yaws[EPISODE_COUNT] = {ANGLE_DEGREES(180), ANGLE_DEGREES(180)};
+static const Vec npc_hospital_return_positions[EPISODE_COUNT] = { { 214.0f, 0.0f, -236.0f },
+                                                                  { 214.0f, 0.0f, -236.0f } };
+static const s32 npc_hospital_return_yaws[EPISODE_COUNT] = { ANGLE_DEGREES(180), ANGLE_DEGREES(180) };
 // Where prepare_guild_return sends the NPC partners; indexed by get_episode().
-static const Vec npc_guild_return_positions[EPISODE_COUNT] = {{200.0f, 0.0f, 320.0f}, {30.0f, 0.0f, 212.0f}};
-static const s32 npc_guild_return_yaws[EPISODE_COUNT] = {0xE400, ANGLE_DEGREES(270)};  // 0xE400 = 320.625 degrees
+static const Vec npc_guild_return_positions[EPISODE_COUNT] = { { 200.0f, 0.0f, 320.0f }, { 30.0f, 0.0f, 212.0f } };
+static const s32 npc_guild_return_yaws[EPISODE_COUNT] = { 0xE400, ANGLE_DEGREES(270) }; // 0xE400 = 320.625 degrees
 
 const Vec *get_npc_hospital_return_position() {
     return &npc_hospital_return_positions[get_episode()];
@@ -604,7 +618,7 @@ TNpcPartnerSpawner::~TNpcPartnerSpawner() {
     } while (i < 4);
 }
 
-void TNpcPartnerSpawner::run_task() {  }
+void TNpcPartnerSpawner::run_task() {}
 
 void apply_player_slot_status(s32 client, u32 status) {
     TObjPlayer *player;
@@ -632,22 +646,22 @@ void apply_player_slot_status(s32 client, u32 status) {
         player->set_actor_flags(0x10);
         break;
     case 6: {
-        StatStatusReceipt shifta = {9, 20.0f};
+        StatStatusReceipt shifta = { 9, 20.0f };
         player->apply_attack_stat_status(&shifta);
         break;
     }
     case 7: {
-        StatStatusReceipt deband = {10, 20.0f};
+        StatStatusReceipt deband = { 10, 20.0f };
         player->apply_defense_stat_status(&deband);
         break;
     }
     case 8: {
-        StatStatusReceipt jellen = {11, 20.0f};
+        StatStatusReceipt jellen = { 11, 20.0f };
         player->apply_attack_stat_status(&jellen);
         break;
     }
     case 9: {
-        StatStatusReceipt zalure = {12, 20.0f};
+        StatStatusReceipt zalure = { 12, 20.0f };
         player->apply_defense_stat_status(&zalure);
         break;
     }
@@ -659,6 +673,7 @@ void apply_player_slot_status(s32 client, u32 status) {
         break;
     }
 }
+
 void set_partner_dialogue_override(const char *text, s32 kind, u16 player) {
     s32 i;
     if (player >= ARRAY_COUNT(partner_dialogue_table)) {
@@ -672,6 +687,7 @@ void set_partner_dialogue_override(const char *text, s32 kind, u16 player) {
         }
     }
 }
+
 const char *get_partner_custom_text(s32 kind, u16 player) {
     s32 i;
     if (player >= ARRAY_COUNT(partner_dialogue_table)) {

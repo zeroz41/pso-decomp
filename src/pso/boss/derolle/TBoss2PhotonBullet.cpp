@@ -37,7 +37,7 @@ const Boss2PhotonLevel TBoss2PhotonPad::bullet_level_param_table[3] = {
 
 extern const DirectAttackPayload boss2_photon_bullet_attack[1] = { { 0, 3.0f } };
 
-extern const AreaAttackContact boss2_photon_bullet_hit_args = {3.0f, 1};
+extern const AreaAttackContact boss2_photon_bullet_hit_args = { 3.0f, 1 };
 
 const char *TBoss2PhotonPad::name = "TBoss2PhotonPad";
 
@@ -53,9 +53,7 @@ TBoss2PhotonPad::TBoss2PhotonPad(TObject *parent, Vec *start, Vec *dir, s32 leve
     timer = 0;
 }
 
-TBoss2PhotonPad::~TBoss2PhotonPad() {
-
-}
+TBoss2PhotonPad::~TBoss2PhotonPad() {}
 
 void TBoss2PhotonPad::run_task() {
     timer--;
@@ -65,7 +63,8 @@ void TBoss2PhotonPad::run_task() {
             new TBoss2PhotonBullet(m_up, boss, origin, &pos, 1.5f * bullet_level_param_table[level].speed);
         }
         timer = bullet_level_param_table[level].interval;
-        rotate_xz_pair_by_angle(&pos.x, &pos.z, (s32)(bullet_level_param_table[level].spread / bullet_level_param_table[level].shots));
+        rotate_xz_pair_by_angle(&pos.x, &pos.z,
+                                (s32)(bullet_level_param_table[level].spread / bullet_level_param_table[level].shots));
         shots--;
         if (shots == 0) {
             queue_destruction();
@@ -73,9 +72,10 @@ void TBoss2PhotonPad::run_task() {
     }
 }
 
-void TBoss2PhotonPad::render() {  }
+void TBoss2PhotonPad::render() {}
 
-TBoss2PhotonBullet::TBoss2PhotonBullet(TObject *parent, TObjBase *owner, Vec *pos, Vec *dir, f32 speed) : TAttackCollider(parent, owner) {
+TBoss2PhotonBullet::TBoss2PhotonBullet(TObject *parent, TObjBase *owner, Vec *pos, Vec *dir, f32 speed)
+    : TAttackCollider(parent, owner) {
     m_name = TBoss2PhotonBullet::name;
     VecCopy(&travel, pos);
     VecCopy(&position, &travel);
@@ -92,9 +92,11 @@ TBoss2PhotonBullet::TBoss2PhotonBullet(TObject *parent, TObjBase *owner, Vec *po
 }
 
 TBoss2PhotonBullet::~TBoss2PhotonBullet() {
-    if (effect != NULL) { effect->queue_destruction(); effect = NULL; }
+    if (effect != NULL) {
+        effect->queue_destruction();
+        effect = NULL;
+    }
 }
-
 
 void TBoss2PhotonBullet::run_task() {
     if (travel.y > 8.7f) {
@@ -137,7 +139,6 @@ void TBoss2PhotonBullet::run_task() {
         queue_destruction();
     }
 }
-
 
 void TBoss2PhotonBullet::render() {
     if (grounded & 1) {

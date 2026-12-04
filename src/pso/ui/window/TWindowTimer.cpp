@@ -21,12 +21,16 @@
 #include "fused.h"
 
 TimerWindowLayout window_timer_layout_entries = {
-    1, 1,
-    {3, {0.0f, 4.0f}, 0.7f, 0xFFFFFFFF, 0x40, NULL},
+    1,
+    1,
+    { 3, { 0.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
 };
 
 WindowDescriptor window_timer_layout = {
-    {104.0f, 27.0f}, 50100.0f, &window_timer_layout_entries, 0x828,
+    { 104.0f, 27.0f },
+    50100.0f,
+    &window_timer_layout_entries,
+    0x828,
 };
 
 const char *TWindowTimer::class_name = "TWindowTimer";
@@ -123,10 +127,12 @@ void TWindowTimer::update_chat_parts() {
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowTimer::ease_window_timer_position() {
     FUSED_ADD_TO(frame_position[0], 0.21f, target_position[0] - frame_position[0]);
     FUSED_ADD_TO(frame_position[1], 0.21f, target_position[1] - frame_position[1]);
 }
+
 #pragma pop
 
 void TWindowTimer::init_timer_window_layout_alt() {
@@ -140,6 +146,7 @@ void TWindowTimer::init_timer_window_layout_alt() {
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowTimer::init_timer_window_layout() {
     f32 width;
     WindowTextEntry *entry;
@@ -148,4 +155,5 @@ void TWindowTimer::init_timer_window_layout() {
     entry = (WindowTextEntry *)this->get_array_entry(0);
     entry->x = FUSED_SUB_MUL(48.0f, 0.5f, width);
 }
+
 #pragma pop

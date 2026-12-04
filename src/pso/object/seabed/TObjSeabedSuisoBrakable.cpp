@@ -97,6 +97,7 @@ void TObjSeabedSuisoBrakable::load_resources() {
         }
     }
 }
+
 #pragma pop
 
 void TObjSeabedSuisoBrakable::free_static_resources() {

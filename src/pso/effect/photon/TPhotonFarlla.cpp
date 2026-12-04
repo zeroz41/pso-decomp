@@ -31,12 +31,12 @@ const char *TPhotonFarlla::class_name = "TPhotonFarlla";
 StripBufferPair *farlla_photon_blast_model_buffers;
 
 TObjMotionAction photon_blast_farlla_params[2] = {
-    {MOTION_MODE_ONCE, 0, 0, 1.0f, 0},
-    {MOTION_MODE_LOOP, 0, 8, 1.0f, 0},
+    { MOTION_MODE_ONCE, 0, 0, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 8, 1.0f, 0 },
 };
 
 CollisionBody farlla_collision_bodies[1] = {
-    {{0.0f, 0.0f, 0.0f}, 170.0f, 30.0f, 0, 0x2003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 0.0f, 0.0f }, 170.0f, 30.0f, 0, 0x2003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 void create_farlla_photon_blast_model(void) {
@@ -79,8 +79,14 @@ TPhotonFarlla::TPhotonFarlla(PhotonSummonParams *params) : TPhotonBlastSummon() 
     enter_scene();
     frame = 0;
     switch (get_current_floor_area()) {
-    case AREA_DRAGON: case AREA_DE_ROL_LE: case AREA_VOL_OPT: case AREA_DARK_FALZ:
-    case AREA_GAL_GRYPHON: case AREA_OLGA_FLOW: case AREA_BARBA_RAY: case AREA_GOL_DRAGON:
+    case AREA_DRAGON:
+    case AREA_DE_ROL_LE:
+    case AREA_VOL_OPT:
+    case AREA_DARK_FALZ:
+    case AREA_GAL_GRYPHON:
+    case AREA_OLGA_FLOW:
+    case AREA_BARBA_RAY:
+    case AREA_GOL_DRAGON:
         new TPhotonRainbow(this, &position, 1);
         break;
     default:

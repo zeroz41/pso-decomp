@@ -29,6 +29,7 @@ public:
     s32 direct_read_mode;
     GslArchiveEntry *archive_entry;
 };
+
 LAYOUT_ASSERT(TGStreamExtent, sizeof(TGStream) == 0x2C);
 LAYOUT_ASSERT(TGStreamHandleOffset, offsetof(TGStream, adxf_handle) == 0x20);
 LAYOUT_ASSERT(TGStreamReadModeOffset, offsetof(TGStream, direct_read_mode) == 0x24);

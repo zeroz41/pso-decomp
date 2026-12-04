@@ -19,7 +19,7 @@ struct TOCapsuleAncient01 : public TOQuestTalkBase {
     static const char *class_name;
     static BmlResource *model_resource;
 
-    s32 spin_angle;  // the lid's y rotation
+    s32 spin_angle; // the lid's y rotation
 };
 
 LAYOUT_ASSERT(TOCapsuleAncient01_size, sizeof(TOCapsuleAncient01) == 0xE8);

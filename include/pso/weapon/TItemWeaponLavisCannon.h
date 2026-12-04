@@ -12,8 +12,7 @@ public:
     virtual void emit_marker_effects();
     TItemWeaponLavisCannon(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
-    s32 rotation_z;  // rotate_matrix_z angle of the model hook, spun there
+    s32 rotation_z; // rotate_matrix_z angle of the model hook, spun there
 };
-
 
 #endif

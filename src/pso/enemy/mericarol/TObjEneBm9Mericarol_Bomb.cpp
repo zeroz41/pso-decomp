@@ -21,7 +21,8 @@
 
 const char *TObjEneBm9Mericarol_Bomb::class_name = "TObjEneBm9Mericarol_Bomb";
 
-TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, Vec *start, Vec *target, f32 power, f32 speed, s32 final_blast)
+TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, Vec *start, Vec *target, f32 power,
+                                                   f32 speed, s32 final_blast)
     : TAttackCollider(owner, owner) {
     Vec d;
     f32 k;
@@ -183,7 +184,8 @@ void TObjEneBm9Mericarol_Bomb::render() {
     }
 }
 
-s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack, AreaAttackHistory *history, f32 range) {
+s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack,
+                                                         AreaAttackHistory *history, f32 range) {
     s32 hit;
     u32 mask;
     TObjChara *obj;
@@ -209,8 +211,7 @@ s32 TObjEneBm9Mericarol_Bomb::area_attack_deliver_direct(const AreaAttackContact
             if (obj == 0) {
                 break;
             }
-            if (obj_is_hit_receivable(obj) && obj != this->owner &&
-                is_target_eligible(obj->actorFlags) &&
+            if (obj_is_hit_receivable(obj) && obj != this->owner && is_target_eligible(obj->actorFlags) &&
                 !(fabs_float(pos.y - obj->body_center.y) > 30.0f)) {
                 ok = 1;
                 if (history != 0 && attack_target_history_add(history, obj) == 0) {

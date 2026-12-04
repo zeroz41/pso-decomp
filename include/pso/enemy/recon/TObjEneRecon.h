@@ -11,14 +11,14 @@ class TParticleCtrl;
 
 // The Recon parameter block dispatch_shared_handler_a(66) hands out (recon_behavior_params).
 struct ReconParams {
-    f32 collide_distance;  // distance update_collide_flag probes ahead with
-    f32 bomb_radius;       // TObjEneReconBomb blast radius
-    f32 bomb_power;        // TObjEneReconBomb blast power
-    f32 bomb_speed;        // TObjEneReconBomb launch speed
+    f32 collide_distance; // distance update_collide_flag probes ahead with
+    f32 bomb_radius;      // TObjEneReconBomb blast radius
+    f32 bomb_power;       // TObjEneReconBomb blast power
+    f32 bomb_speed;       // TObjEneReconBomb launch speed
     f32 pad_10;
     f32 pad_14;
-    s32 bomb_seconds;      // a bomb's lifetime in seconds (calc_scaled_value: x30 frames)
-    s32 strike_delay;      // frames it hovers in range before a strike
+    s32 bomb_seconds; // a bomb's lifetime in seconds (calc_scaled_value: x30 frames)
+    s32 strike_delay; // frames it hovers in range before a strike
 };
 
 struct TObjEneRecon : public TObjEneDD_ST {
@@ -75,38 +75,38 @@ struct TObjEneRecon : public TObjEneDD_ST {
     void aim_above_target();
     void sync_height();
 
-    s32 state_step;               // step inside the current action state
-    s32 state_timer;              // frames spent in the current step (bomb wind-up, strike wait)
-    s32 hit_window;               // 1 between strike frames 7 and 31: players near root_node_position are hit
+    s32 state_step;  // step inside the current action state
+    s32 state_timer; // frames spent in the current step (bomb wind-up, strike wait)
+    s32 hit_window;  // 1 between strike frames 7 and 31: players near root_node_position are hit
     s32 pad_3CC;
-    s32 orbit_angle;              // angle around the target that the orbit destination is placed at
-    s32 orbit_step;               // orbit_angle change per frame: +-speed / circumference, in angle units
-    s32 bob_phase;                // phase of the 10-unit height bob while orbiting
+    s32 orbit_angle; // angle around the target that the orbit destination is placed at
+    s32 orbit_step;  // orbit_angle change per frame: +-speed / circumference, in angle units
+    s32 bob_phase;   // phase of the 10-unit height bob while orbiting
     s32 pad_3DC;
-    f32 rise_speed;               // vertical speed added to hover_height while knocked back (gravity 0.1)
-    f32 move_speed;               // horizontal speed: length of velocity, decays by 0.98
+    f32 rise_speed; // vertical speed added to hover_height while knocked back (gravity 0.1)
+    f32 move_speed; // horizontal speed: length of velocity, decays by 0.98
     f32 pad_3E8[9];
-    Vec root_node_position;       // world position of the model's first node, refreshed by render; bombs and
-                                  // the strike start here
-    s32 floor_flags;             // flags of the floor under it (update_ground_probe); 0x4000 = reflective
-    Vec floor_point;              // that floor point
-    Vec spawn_direction;          // the box's launch direction (ctor)
-    u16 owner_id;                 // entity id of the TObjEneRecobox that spawned it
+    Vec root_node_position; // world position of the model's first node, refreshed by render; bombs and
+                            // the strike start here
+    s32 floor_flags;        // flags of the floor under it (update_ground_probe); 0x4000 = reflective
+    Vec floor_point;        // that floor point
+    Vec spawn_direction;    // the box's launch direction (ctor)
+    u16 owner_id;           // entity id of the TObjEneRecobox that spawned it
     u8 pad_436[0x2];
-    Vec owner_position;           // where that box stood at the spawn
-    u32 recon_flags;              // bit 1: done for (exploded, faded out or let go by its box)
+    Vec owner_position; // where that box stood at the spawn
+    u32 recon_flags;    // bit 1: done for (exploded, faded out or let go by its box)
     f32 hover_height;
-    Vec velocity;                 // xz drift of the knockback (normalize_vector_xz)
+    Vec velocity; // xz drift of the knockback (normalize_vector_xz)
     f32 pad_458;
     s32 pad_45C;
-    f32 offset_max;               // orbit height over the box: 45 + 2x + the box's recon_offset_max
-    f32 strike_height;            // height over the target it closes in at before a strike: 15 + 2x
-    f32 rotate_rad;               // orbit radius: 50 + 5x + the box's recon_rotate_rad
-    s32 orbit_since_strike;       // angle orbited since the last strike; past half a turn it strikes
-    s32 orbit_since_bomb;         // angle orbited since the last bomb; past 0x5000 it drops one
-    s32 attacking;                // set while a strike or bomb state runs; get_attack_target_id reports the target then
-    TParticleCtrl *emitter;       // particle emitter 0x217 trailing the body
-    s32 emitter_side;             // flips each frame: the emitter swings 3 units to either side
+    f32 offset_max;         // orbit height over the box: 45 + 2x + the box's recon_offset_max
+    f32 strike_height;      // height over the target it closes in at before a strike: 15 + 2x
+    f32 rotate_rad;         // orbit radius: 50 + 5x + the box's recon_rotate_rad
+    s32 orbit_since_strike; // angle orbited since the last strike; past half a turn it strikes
+    s32 orbit_since_bomb;   // angle orbited since the last bomb; past 0x5000 it drops one
+    s32 attacking;          // set while a strike or bomb state runs; get_attack_target_id reports the target then
+    TParticleCtrl *emitter; // particle emitter 0x217 trailing the body
+    s32 emitter_side;       // flips each frame: the emitter swings 3 units to either side
     TObjEnemyColorFade fade;
     u8 pad_49C[0x48];
 };

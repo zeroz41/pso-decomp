@@ -58,8 +58,7 @@ u32 drain_player_hp(u16 client, u32 damage) {
     TObjPlayer *p;
     s32 hp;
     drained = damage;
-    if (client == NO_ENTITY_ID || (p = get_player_by_client_id(client)) == NULL ||
-        !is_player_in_boss_area(client)) {
+    if (client == NO_ENTITY_ID || (p = get_player_by_client_id(client)) == NULL || !is_player_in_boss_area(client)) {
         return 0;
     }
     hp = p->get_actor_hp();
@@ -82,7 +81,7 @@ f32 ease_out_pow6(f32 t) {
 }
 
 f32 compute_wave_offset(f32 wave) {
-    return 0.5f * (1.0f - cos_table_lookup((s32) (boss4_half_turn_scale * wave)));
+    return 0.5f * (1.0f - cos_table_lookup((s32)(boss4_half_turn_scale * wave)));
 }
 
 s32 is_player_in_boss_area(u16 id) {

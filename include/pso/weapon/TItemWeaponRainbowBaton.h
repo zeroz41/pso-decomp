@@ -11,5 +11,4 @@ public:
     virtual void emit_marker_effects();
 };
 
-
 #endif

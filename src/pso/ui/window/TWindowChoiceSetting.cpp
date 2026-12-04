@@ -21,19 +21,25 @@
 // in .rodata, so the name is defined ahead of the functions.
 const char *TWindowChoiceSetting::class_name = "TWindowChoiceSetting";
 
-int TWindowMenuInfomation::is_selected() { return (this->state_flags >> 5) & 0x1; }
+int TWindowMenuInfomation::is_selected() {
+    return (this->state_flags >> 5) & 0x1;
+}
 
-int TWindowMenuInfomation::is_open() { return (this->state_flags >> 1) & 0x1; }
+int TWindowMenuInfomation::is_open() {
+    return (this->state_flags >> 1) & 0x1;
+}
 
-s16 TWindowChoiceSetting::get_index() { return this->index; }
+s16 TWindowChoiceSetting::get_index() {
+    return this->index;
+}
 
-TWindowChoiceSetting::TWindowChoiceSetting(const NJS_POINT2 *position, s32 rows) : TWindowMenuInfomation(position, rows) {
+TWindowChoiceSetting::TWindowChoiceSetting(const NJS_POINT2 *position, s32 rows)
+    : TWindowMenuInfomation(position, rows) {
     m_name = TWindowChoiceSetting::class_name;
     choice_flags = 0;
 }
 
-TWindowChoiceSetting::~TWindowChoiceSetting() {
-}
+TWindowChoiceSetting::~TWindowChoiceSetting() {}
 
 void TWindowChoiceSetting::run_task() {
     WindowScrollBar *scroll;
@@ -43,30 +49,36 @@ void TWindowChoiceSetting::run_task() {
     if (!is_selected() && !is_open()) {
         if (this->state_flags & 0x10) {
             input = &controller_input_state.controllers[0];
-            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 move_next_choice();
             }
         } else {
             pad = &controller_input_state.controllers[0];
-            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
                 move_cursor_prev();
             }
-            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
                 move_next_choice();
             }
         }
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, 4) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             draw();
         }
-        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             request_close();
         }
     }
-    if ((f32) this->open_tick >= 7.5f) {
+    if ((f32)this->open_tick >= 7.5f) {
         if (this->heading != 0) {
             this->heading->update();
         }
@@ -86,10 +98,7 @@ void TWindowChoiceSetting::run_task() {
 void TWindowChoiceSetting::render() {
     WindowDrawContext *context = get_draw_context();
     draw_window_frame(context);
-    draw_visible_window_entries(
-        this,
-        &entry_list,
-        context);
+    draw_visible_window_entries(this, &entry_list, context);
     draw_setting(context);
     if (heading != 0) {
         heading->render(context);
@@ -103,8 +112,8 @@ void TWindowChoiceSetting::set_popup_size(const NJS_POINT2 *extent, s32 rows) {
     set_choice_setting_popup_size(extent, rows);
 }
 
-TWindowChoiceSetting *TWindowChoiceSetting::create_choice_setting_window(
-    const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows) {
+TWindowChoiceSetting *TWindowChoiceSetting::create_choice_setting_window(const NJS_POINT2 *position,
+                                                                         const NJS_POINT2 *extent, s32 rows) {
     set_popup_size(extent, rows);
     return new TWindowChoiceSetting(position, rows);
 }
@@ -155,4 +164,5 @@ void TWindowChoiceSetting::update_scroll_tween() {
     FUSED_ADD_TO(target, 0.5f, this->target_size[1] - this->frame_size[1]);
     scroll_offset[1] += (target - scroll_offset[1]) / (f32)steps;
 }
+
 #pragma pop

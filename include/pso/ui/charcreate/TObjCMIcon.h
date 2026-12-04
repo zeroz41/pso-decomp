@@ -29,6 +29,7 @@ public:
     virtual ~TObjCMIcon();
     virtual void render();
     virtual void run_task();
+
 public:
     s32 get_sprite_id(s32 sprite_id);
 

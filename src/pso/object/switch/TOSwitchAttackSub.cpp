@@ -26,25 +26,25 @@ const char *switch_attack_sub_name = "TOSwitchAttackSub";
 void TOSwitchAttack::init_params() {
     f32 x;
 
-    this->effect_type = (u8) this->rotation.x;
+    this->effect_type = (u8)this->rotation.x;
     x = this->scale.x;
-    this->range_sq = (f32) (x * x);
-    this->damage = (f32) (this->scale.y * (2.0f * (game_difficulty_selection + 1)));
-    this->size = (f32) this->scale.z;
-    if ((u8) this->effect_type >= 21U) {
+    this->range_sq = (f32)(x * x);
+    this->damage = (f32)(this->scale.y * (2.0f * (game_difficulty_selection + 1)));
+    this->size = (f32)this->scale.z;
+    if ((u8)this->effect_type >= 21U) {
         this->effect_type = 0U;
     }
     this->fired = 0;
-    this->trigger_switch = (u16) this->set_params[0];
-    if ((u16) this->trigger_switch >= 256U) {
+    this->trigger_switch = (u16)this->set_params[0];
+    if ((u16)this->trigger_switch >= 256U) {
         this->trigger_switch = 0xFFFFU;
     }
-    this->stop_switch = (u16) this->set_params[1];
-    if ((u16) this->stop_switch >= 256U) {
+    this->stop_switch = (u16)this->set_params[1];
+    if ((u16)this->stop_switch >= 256U) {
         this->stop_switch = 0xFFFFU;
     }
-    this->repeatable = (u16) this->set_params[2];
-    if ((u16) this->repeatable > 1U) {
+    this->repeatable = (u16)this->set_params[2];
+    if ((u16)this->repeatable > 1U) {
         this->repeatable = 1U;
     }
 }
@@ -53,7 +53,8 @@ void TOSwitchAttack::create_sub(s32 stop_switch, s32 required_switch, s32 type, 
     new TOSwitchAttackSub(this, stop_switch, required_switch, (u32)type, scale);
 }
 
-TOSwitchAttackSub::TOSwitchAttackSub(TObject *parent, s32 stop_switch, s32 required_switch, u32 type, f32 scale) : TObject(parent) {
+TOSwitchAttackSub::TOSwitchAttackSub(TObject *parent, s32 stop_switch, s32 required_switch, u32 type, f32 scale)
+    : TObject(parent) {
     Angle3 rotation;
     m_name = switch_attack_sub_name;
     disallow_rendering();
@@ -63,9 +64,8 @@ TOSwitchAttackSub::TOSwitchAttackSub(TObject *parent, s32 stop_switch, s32 requi
     VecCopy(&position, &((TOSwitchAttack *)parent)->position);
     // Particle effect id and roll per sub type; the roll is the third angle
     // of the rotation spawn_particle_effect_with_rotation reads.
-    s32 effect_ids[18] = {132, 149, 175, 196, 207, 223, 225, 371, 430,
-                          34, 69, 232, 332, 333, 412, 200, 244, 452};
-    s32 rotation_z[18] = {ANGLE_DEGREES(180), 0, ANGLE_DEGREES(180), ANGLE_DEGREES(180)};
+    s32 effect_ids[18] = { 132, 149, 175, 196, 207, 223, 225, 371, 430, 34, 69, 232, 332, 333, 412, 200, 244, 452 };
+    s32 rotation_z[18] = { ANGLE_DEGREES(180), 0, ANGLE_DEGREES(180), ANGLE_DEGREES(180) };
     if (type < ARRAY_COUNT(rotation_z)) {
         rotation.y = 0;
         rotation.x = 0;
@@ -82,7 +82,8 @@ TOSwitchAttackSub::TOSwitchAttackSub(TObject *parent, s32 stop_switch, s32 requi
 }
 
 TOSwitchAttackSub::~TOSwitchAttackSub() {
-    if (particle != nullptr) ((TObject *)particle)->queue_destruction();
+    if (particle != nullptr)
+        ((TObject *)particle)->queue_destruction();
 }
 
 void TOSwitchAttackSub::run_task() {

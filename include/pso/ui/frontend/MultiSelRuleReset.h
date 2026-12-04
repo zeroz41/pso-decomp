@@ -3,7 +3,6 @@
 
 #include "types.h"
 
-
 // --- C functions defined in MultiSelRuleReset.cpp ---
 // --- end of C functions
 

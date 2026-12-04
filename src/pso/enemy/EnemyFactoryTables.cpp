@@ -107,57 +107,33 @@
 extern "C" {
 
 EnemyFactoryEntry enemy_factories_floor_00[40] = {
-    { 0x0001, TObjNpcFemaleBase::create, 250000.0f, 0 },
-    { 0x0002, TObjNpcFemaleChild::create, 250000.0f, 0 },
-    { 0x0003, TObjNpcFemaleDwarf::create, 250000.0f, 0 },
-    { 0x0004, TObjNpcFemaleFat::create, 250000.0f, 0 },
-    { 0x0005, TObjNpcFemaleMacho::create, 250000.0f, 0 },
-    { 0x0006, TObjNpcFemaleOld::create, 250000.0f, 0 },
-    { 0x0007, TObjNpcFemaleTall::create, 250000.0f, 0 },
-    { 0x0008, TObjNpcMaleBase::create, 250000.0f, 0 },
-    { 0x0009, TObjNpcMaleChild::create, 250000.0f, 0 },
-    { 0x000A, TObjNpcMaleDwarf::create, 250000.0f, 0 },
-    { 0x000B, TObjNpcMaleFat::create, 250000.0f, 0 },
-    { 0x000C, TObjNpcMaleMacho::create, 250000.0f, 0 },
-    { 0x000D, TObjNpcMaleOld::create, 250000.0f, 0 },
-    { 0x000E, TObjNpcMaleTall::create, 250000.0f, 0 },
-    { 0x001C, TObjNpcConnoisseur::create, 250000.0f, 0 },
-    { 0x0019, TObjNpcSoldierBase::create, 250000.0f, 0 },
-    { 0x001A, TObjNpcSoldierMacho::create, 250000.0f, 0 },
-    { 0x001B, TObjNpcGovernorBase::create, 250000.0f, 0 },
-    { 0x001D, TObjNpcCloakroomBase::create, 250000.0f, 0 },
-    { 0x001E, TObjNpcExpertBase::create, 250000.0f, 0 },
-    { 0x001F, TObjNpcNurseBase::create, 250000.0f, 0 },
-    { 0x0020, TObjNpcSecretaryBase::create, 250000.0f, 0 },
-    { 0x0021, TObjNpcHHM00::create, 250000.0f, 0 },
-    { 0x0022, TObjNpcNHW00::create, 250000.0f, 0 },
-    { 0x0024, TObjNpcHRM00::create, 250000.0f, 0 },
-    { 0x0025, TObjNpcARM00::create, 250000.0f, 0 },
-    { 0x0026, TObjNpcARW00::create, 250000.0f, 0 },
-    { 0x0027, TObjNpcHFW00::create, 250000.0f, 0 },
-    { 0x0028, TObjNpcNFM00::create, 250000.0f, 0 },
-    { 0x0029, TObjNpcNFW00::create, 250000.0f, 0 },
-    { 0x002B, TObjNpcNHW01::create, 250000.0f, 0 },
-    { 0x002C, TObjNpcAHM01::create, 250000.0f, 0 },
-    { 0x002D, TObjNpcHRM01::create, 250000.0f, 0 },
-    { 0x0030, TObjNpcHFW01::create, 250000.0f, 0 },
-    { 0x0031, TObjNpcNFM01::create, 250000.0f, 0 },
-    { 0x0032, TObjNpcNFW01::create, 250000.0f, 0 },
-    { 0x00D0, TObjNpcKenkyu::create, 250000.0f, 0 },
-    { 0x00D1, TObjNpcSoutokufu::create, 250000.0f, 0 },
-    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
-    { -1, 0, 250000.0f, 0 },
+    { 0x0001, TObjNpcFemaleBase::create, 250000.0f, 0 },    { 0x0002, TObjNpcFemaleChild::create, 250000.0f, 0 },
+    { 0x0003, TObjNpcFemaleDwarf::create, 250000.0f, 0 },   { 0x0004, TObjNpcFemaleFat::create, 250000.0f, 0 },
+    { 0x0005, TObjNpcFemaleMacho::create, 250000.0f, 0 },   { 0x0006, TObjNpcFemaleOld::create, 250000.0f, 0 },
+    { 0x0007, TObjNpcFemaleTall::create, 250000.0f, 0 },    { 0x0008, TObjNpcMaleBase::create, 250000.0f, 0 },
+    { 0x0009, TObjNpcMaleChild::create, 250000.0f, 0 },     { 0x000A, TObjNpcMaleDwarf::create, 250000.0f, 0 },
+    { 0x000B, TObjNpcMaleFat::create, 250000.0f, 0 },       { 0x000C, TObjNpcMaleMacho::create, 250000.0f, 0 },
+    { 0x000D, TObjNpcMaleOld::create, 250000.0f, 0 },       { 0x000E, TObjNpcMaleTall::create, 250000.0f, 0 },
+    { 0x001C, TObjNpcConnoisseur::create, 250000.0f, 0 },   { 0x0019, TObjNpcSoldierBase::create, 250000.0f, 0 },
+    { 0x001A, TObjNpcSoldierMacho::create, 250000.0f, 0 },  { 0x001B, TObjNpcGovernorBase::create, 250000.0f, 0 },
+    { 0x001D, TObjNpcCloakroomBase::create, 250000.0f, 0 }, { 0x001E, TObjNpcExpertBase::create, 250000.0f, 0 },
+    { 0x001F, TObjNpcNurseBase::create, 250000.0f, 0 },     { 0x0020, TObjNpcSecretaryBase::create, 250000.0f, 0 },
+    { 0x0021, TObjNpcHHM00::create, 250000.0f, 0 },         { 0x0022, TObjNpcNHW00::create, 250000.0f, 0 },
+    { 0x0024, TObjNpcHRM00::create, 250000.0f, 0 },         { 0x0025, TObjNpcARM00::create, 250000.0f, 0 },
+    { 0x0026, TObjNpcARW00::create, 250000.0f, 0 },         { 0x0027, TObjNpcHFW00::create, 250000.0f, 0 },
+    { 0x0028, TObjNpcNFM00::create, 250000.0f, 0 },         { 0x0029, TObjNpcNFW00::create, 250000.0f, 0 },
+    { 0x002B, TObjNpcNHW01::create, 250000.0f, 0 },         { 0x002C, TObjNpcAHM01::create, 250000.0f, 0 },
+    { 0x002D, TObjNpcHRM01::create, 250000.0f, 0 },         { 0x0030, TObjNpcHFW01::create, 250000.0f, 0 },
+    { 0x0031, TObjNpcNFM01::create, 250000.0f, 0 },         { 0x0032, TObjNpcNFW01::create, 250000.0f, 0 },
+    { 0x00D0, TObjNpcKenkyu::create, 250000.0f, 0 },        { 0x00D1, TObjNpcSoutokufu::create, 250000.0f, 0 },
+    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },         { -1, 0, 250000.0f, 0 },
 };
 
 EnemyFactoryEntry enemy_factories_floor_01[8] = {
-    { 0x0044, TObjEneBeast::create, 250000.0f, 0 },
-    { 0x0041, TObjEneLappy::create, 250000.0f, 0 },
-    { 0x0042, TObjEneBm3FlyNest::create, 250000.0f, 30 },
-    { 0x0043, TObjEneBm5Wolf::create, 250000.0f, 0 },
-    { 0x0044, TObjEneBeast::create, 250000.0f, 0 },
-    { 0x0045, TObjNpcLappy::create, 250000.0f, 0 },
-    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
-    { -1, 0, 250000.0f, 0 },
+    { 0x0044, TObjEneBeast::create, 250000.0f, 0 },       { 0x0041, TObjEneLappy::create, 250000.0f, 0 },
+    { 0x0042, TObjEneBm3FlyNest::create, 250000.0f, 30 }, { 0x0043, TObjEneBm5Wolf::create, 250000.0f, 0 },
+    { 0x0044, TObjEneBeast::create, 250000.0f, 0 },       { 0x0045, TObjNpcLappy::create, 250000.0f, 0 },
+    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },       { -1, 0, 250000.0f, 0 },
 };
 
 EnemyFactoryEntry enemy_factories_floor_02[9] = {
@@ -193,14 +169,10 @@ EnemyFactoryEntry enemy_factories_floor_04[7] = {
 };
 
 EnemyFactoryEntry enemy_factories_floor_05[8] = {
-    { 0x0061, TObjEneRe2Flower::create, 250000.0f, 0 },
-    { 0x0062, TObjEneNanoDrago::create, 250000.0f, 0 },
-    { 0x0063, TObjEneShark::create, 250000.0f, 0 },
-    { 0x0064, TObjEneSlime::create, 250000.0f, 4 },
-    { 0x0065, TObjEnePanarms::create, 250000.0f, 2 },
-    { 0x001D, TObjNpcCloakroomBase::create, 250000.0f, 0 },
-    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
-    { -1, 0, 250000.0f, 0 },
+    { 0x0061, TObjEneRe2Flower::create, 250000.0f, 0 }, { 0x0062, TObjEneNanoDrago::create, 250000.0f, 0 },
+    { 0x0063, TObjEneShark::create, 250000.0f, 0 },     { 0x0064, TObjEneSlime::create, 250000.0f, 4 },
+    { 0x0065, TObjEnePanarms::create, 250000.0f, 2 },   { 0x001D, TObjNpcCloakroomBase::create, 250000.0f, 0 },
+    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },     { -1, 0, 250000.0f, 0 },
 };
 
 EnemyFactoryEntry enemy_factories_floors_06_07[8] = {
@@ -215,14 +187,10 @@ EnemyFactoryEntry enemy_factories_floors_06_07[8] = {
 };
 
 EnemyFactoryEntry enemy_factories_floor_08[8] = {
-    { 0x00A0, create_ene_saver, 250000.0f, 0 },
-    { 0x00A1, TObjEneRe4Sorcerer::create, 250000.0f, 2 },
-    { 0x00A5, TObjEneRe7Berura::create, 250000.0f, 0 },
-    { 0x00A6, TObjEneDimedian::create, 250000.0f, 0 },
-    { 0x00A7, TObjEneBalClawBody::create, 250000.0f, 4 },
-    { 0x00A8, TObjEneBalClawClaw::create, 250000.0f, 0 },
-    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
-    { -1, 0, 250000.0f, 0 },
+    { 0x00A0, create_ene_saver, 250000.0f, 0 },           { 0x00A1, TObjEneRe4Sorcerer::create, 250000.0f, 2 },
+    { 0x00A5, TObjEneRe7Berura::create, 250000.0f, 0 },   { 0x00A6, TObjEneDimedian::create, 250000.0f, 0 },
+    { 0x00A7, TObjEneBalClawBody::create, 250000.0f, 4 }, { 0x00A8, TObjEneBalClawClaw::create, 250000.0f, 0 },
+    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },       { -1, 0, 250000.0f, 0 },
 };
 
 EnemyFactoryEntry enemy_factories_floor_09[10] = {
@@ -265,14 +233,10 @@ EnemyFactoryEntry enemy_factories_floor_12[3] = {
 };
 
 EnemyFactoryEntry enemy_factories_floor_13[8] = {
-    { 0x00C2, TBoss3Volopt::create, 250000.0f, 35 },
-    { 0x00C3, TBoss3VoloptP01::create, 250000.0f, 0 },
-    { 0x00C4, TBoss3VoloptCore::create, 250000.0f, 0 },
-    { 0x00C5, TBoss3VoloptP02::create, 250000.0f, 0 },
-    { 0x00C6, TBoss3VoloptMonitor::create, 250000.0f, 0 },
-    { 0x00C7, TBoss3VoloptHiraisin::create, 250000.0f, 0 },
-    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
-    { -1, 0, 250000.0f, 0 },
+    { 0x00C2, TBoss3Volopt::create, 250000.0f, 35 },       { 0x00C3, TBoss3VoloptP01::create, 250000.0f, 0 },
+    { 0x00C4, TBoss3VoloptCore::create, 250000.0f, 0 },    { 0x00C5, TBoss3VoloptP02::create, 250000.0f, 0 },
+    { 0x00C6, TBoss3VoloptMonitor::create, 250000.0f, 0 }, { 0x00C7, TBoss3VoloptHiraisin::create, 250000.0f, 0 },
+    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },        { -1, 0, 250000.0f, 0 },
 };
 
 EnemyFactoryEntry enemy_factories_floor_14[3] = {
@@ -306,25 +270,17 @@ EnemyFactoryEntry enemy_factories_floor_15[3] = {
 };
 
 EnemyFactoryEntry enemy_factories_floor_16[8] = {
-    { 0x0040, TObjEneMoja::create, 250000.0f, 0 },
-    { 0x0063, TObjEneShark::create, 250000.0f, 0 },
-    { 0x0060, TObjGrass::create, 250000.0f, 0 },
-    { 0x0082, TObjEneMe3ShinowaMirage::create_real, 250000.0f, 4 },
-    { 0x00A0, create_ene_saver, 250000.0f, 0 },
-    { 0x00A4, TObjEneDf2Bringer::create, 250000.0f, 0 },
-    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
-    { -1, 0, 250000.0f, 0 },
+    { 0x0040, TObjEneMoja::create, 250000.0f, 0 },  { 0x0063, TObjEneShark::create, 250000.0f, 0 },
+    { 0x0060, TObjGrass::create, 250000.0f, 0 },    { 0x0082, TObjEneMe3ShinowaMirage::create_real, 250000.0f, 4 },
+    { 0x00A0, create_ene_saver, 250000.0f, 0 },     { 0x00A4, TObjEneDf2Bringer::create, 250000.0f, 0 },
+    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 }, { -1, 0, 250000.0f, 0 },
 };
 
 EnemyFactoryEntry enemy_factories_floor_17[8] = {
-    { 0x0040, TObjEneMoja::create, 250000.0f, 0 },
-    { 0x0063, TObjEneShark::create, 250000.0f, 0 },
-    { 0x0060, TObjGrass::create, 250000.0f, 0 },
-    { 0x0082, TObjEneMe3ShinowaMirage::create_real, 250000.0f, 4 },
-    { 0x00A0, create_ene_saver, 250000.0f, 0 },
-    { 0x00A4, TObjEneDf2Bringer::create, 250000.0f, 0 },
-    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
-    { -1, 0, 250000.0f, 0 },
+    { 0x0040, TObjEneMoja::create, 250000.0f, 0 },  { 0x0063, TObjEneShark::create, 250000.0f, 0 },
+    { 0x0060, TObjGrass::create, 250000.0f, 0 },    { 0x0082, TObjEneMe3ShinowaMirage::create_real, 250000.0f, 4 },
+    { 0x00A0, create_ene_saver, 250000.0f, 0 },     { 0x00A4, TObjEneDf2Bringer::create, 250000.0f, 0 },
+    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 }, { -1, 0, 250000.0f, 0 },
 };
 
 EnemyFactoryEntry enemy_factories_floor_18[39] = {
@@ -370,25 +326,17 @@ EnemyFactoryEntry enemy_factories_floor_18[39] = {
 };
 
 EnemyFactoryEntry enemy_factories_floor_21[8] = {
-    { 0x0085, TOCtrlDubchik::create, 250000.0f, 0 },
-    { 0x0080, TObjEneDubchik::create, 250000.0f, 0 },
-    { 0x0081, TObjEneGyaranzo::create, 250000.0f, 0 },
-    { 0x0043, TObjEneBm5Wolf::create, 250000.0f, 0 },
-    { 0x0065, TObjEnePanarms::create, 250000.0f, 2 },
-    { 0x00A0, create_ene_saver, 250000.0f, 0 },
-    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
-    { -1, 0, 250000.0f, 0 },
+    { 0x0085, TOCtrlDubchik::create, 250000.0f, 0 },   { 0x0080, TObjEneDubchik::create, 250000.0f, 0 },
+    { 0x0081, TObjEneGyaranzo::create, 250000.0f, 0 }, { 0x0043, TObjEneBm5Wolf::create, 250000.0f, 0 },
+    { 0x0065, TObjEnePanarms::create, 250000.0f, 2 },  { 0x00A0, create_ene_saver, 250000.0f, 0 },
+    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },    { -1, 0, 250000.0f, 0 },
 };
 
 EnemyFactoryEntry enemy_factories_floor_22[8] = {
-    { 0x0085, TOCtrlDubchik::create, 250000.0f, 0 },
-    { 0x0080, TObjEneDubchik::create, 250000.0f, 0 },
-    { 0x0043, TObjEneBm5Wolf::create, 250000.0f, 0 },
-    { 0x0065, TObjEnePanarms::create, 250000.0f, 2 },
-    { 0x00A0, create_ene_saver, 250000.0f, 0 },
-    { 0x00A1, TObjEneRe4Sorcerer::create, 250000.0f, 2 },
-    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
-    { -1, 0, 250000.0f, 0 },
+    { 0x0085, TOCtrlDubchik::create, 250000.0f, 0 },  { 0x0080, TObjEneDubchik::create, 250000.0f, 0 },
+    { 0x0043, TObjEneBm5Wolf::create, 250000.0f, 0 }, { 0x0065, TObjEnePanarms::create, 250000.0f, 2 },
+    { 0x00A0, create_ene_saver, 250000.0f, 0 },       { 0x00A1, TObjEneRe4Sorcerer::create, 250000.0f, 2 },
+    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },   { -1, 0, 250000.0f, 0 },
 };
 
 EnemyFactoryEntry enemy_factories_floors_19_20[9] = {
@@ -404,18 +352,12 @@ EnemyFactoryEntry enemy_factories_floors_19_20[9] = {
 };
 
 EnemyFactoryEntry enemy_factories_floors_23_24_25_26_27[12] = {
-    { 0x00D4, TObjEneMe3Stelth::create_real, 250000.0f, 4 },
-    { 0x00D5, TObjEneMerillLia::create, 250000.0f, 0 },
-    { 0x00D6, TObjEneBm9Mericarol::create, 250000.0f, 0 },
-    { 0x00D7, TObjEneBm5GibonU::create, 250000.0f, 0 },
-    { 0x00D8, TObjEneGibbles::create, 250000.0f, 0 },
-    { 0x00D9, TObjEneMe1Gee::create, 250000.0f, 0 },
-    { 0x00DA, TObjEneMe1GiGue::create, 250000.0f, 0 },
-    { 0x00F6, TObjNpcNgcBase::create_delta_w, 250000.0f, 0 },
-    { 0x00FD, TObjNpcNgcBase::create_nctrunk, 250000.0f, 0 },
-    { 0x0045, TObjNpcLappy::create, 250000.0f, 0 },
-    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
-    { -1, 0, 250000.0f, 0 },
+    { 0x00D4, TObjEneMe3Stelth::create_real, 250000.0f, 4 },  { 0x00D5, TObjEneMerillLia::create, 250000.0f, 0 },
+    { 0x00D6, TObjEneBm9Mericarol::create, 250000.0f, 0 },    { 0x00D7, TObjEneBm5GibonU::create, 250000.0f, 0 },
+    { 0x00D8, TObjEneGibbles::create, 250000.0f, 0 },         { 0x00D9, TObjEneMe1Gee::create, 250000.0f, 0 },
+    { 0x00DA, TObjEneMe1GiGue::create, 250000.0f, 0 },        { 0x00F6, TObjNpcNgcBase::create_delta_w, 250000.0f, 0 },
+    { 0x00FD, TObjNpcNgcBase::create_nctrunk, 250000.0f, 0 }, { 0x0045, TObjNpcLappy::create, 250000.0f, 0 },
+    { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },           { -1, 0, 250000.0f, 0 },
 };
 
 EnemyFactoryEntry enemy_factories_floor_34[9] = {
@@ -461,9 +403,8 @@ EnemyFactoryEntry enemy_factories_floor_30[3] = {
     { 0x0033, TObjNpcEnemy::create, 250000.0f, 0 },
     { -1, 0, 250000.0f, 0 },
 };
-
 }
-EnemyFactoryEntry* enemy_factory_area_table[AREA_COUNT] = {
+EnemyFactoryEntry *enemy_factory_area_table[AREA_COUNT] = {
     enemy_factories_floor_00,
     enemy_factories_floor_01,
     enemy_factories_floor_02,

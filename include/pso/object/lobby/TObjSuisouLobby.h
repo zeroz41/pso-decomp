@@ -16,11 +16,11 @@ struct TObjSuisouLobby : public TObjMapObject {
     virtual ~TObjSuisouLobby();
     virtual void render();
     virtual void run_task();
-    s32 fade_state;  // 0 hidden, 2 fading in, 3 shown, 1 fading out
-    f32 fade_scale;  // 0..1, the xz scale it fades in and out with
+    s32 fade_state; // 0 hidden, 2 fading in, 3 shown, 1 fading out
+    f32 fade_scale; // 0..1, the xz scale it fades in and out with
     u8 pad_d0[0x4];
-    TParticleCtrl *emitter0;  // the bubbles in front of it
-    TParticleCtrl *emitter1;  // the bubbles behind it
+    TParticleCtrl *emitter0; // the bubbles in front of it
+    TParticleCtrl *emitter1; // the bubbles behind it
     void demo_step();
     void update_particle();
     void init_stub();
@@ -29,7 +29,7 @@ struct TObjSuisouLobby : public TObjMapObject {
     static void load_resources();
 
     static BmlResource *model_resource;
-    static NJS_TEXLIST *lobby_texlist;  // the lobby's shared texture list
+    static NJS_TEXLIST *lobby_texlist; // the lobby's shared texture list
 };
 
 LAYOUT_ASSERT(TObjSuisouLobby_size, sizeof(TObjSuisouLobby) == 0xDC);

@@ -42,8 +42,9 @@ public:
     s32 find_action_slot_for_target(TObjPlayer *player, s16 type, s32 enabled);
     // Whether every tag of the given row (bank) is mode 0.
     int is_bank_empty(s32 bank);
+
 public:
-    s32 bank;  // the bank shown: 0 or 1
+    s32 bank; // the bank shown: 0 or 1
     gc_tag m_tags[4];
     gc_tag m_tags1[4];
 };
@@ -54,9 +55,11 @@ public:
     TPlyDispConfig();
     ~TPlyDispConfig();
     void bswap();
+
 public:
     TPlyDispConfigSmth m_primary_palette;
     TPlyDispConfigSmth m_secondary_palette;
+
 public:
     TPlyDispConfig *copy_full(TPlyDispConfig *src);
     // Initialises both palettes.

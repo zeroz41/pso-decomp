@@ -42,7 +42,7 @@ const char *TWindowSimpleStatus::class_name = "TWindowSimpleStatus";
 
 // photon_blast_gauge_ring_offset, the ring's offset inside the window that
 // draw_background passes to draw_photon_blast_gauge_ring.
-static const NJS_POINT2 photon_blast_gauge_ring_offset = {24.0f, 19.0f};
+static const NJS_POINT2 photon_blast_gauge_ring_offset = { 24.0f, 19.0f };
 
 // One colour per hundred points of photon blast charge (0..500); the ring draws [n] and [n + 1].
 const u32 photon_blast_gauge_ring_color_table[7] = {
@@ -50,18 +50,22 @@ const u32 photon_blast_gauge_ring_color_table[7] = {
 };
 
 SimpleStatusWindowLayout simple_status_window_layout_entries = {
-    8, 1,
-    {6, {7.0f, 5.0f}, {34.0f, 29.0f}, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4},
-    {3, {47.0f, 26.0f}, 0.5f, 0xFFFFFFFF, 4, NULL},
-    {4, {47.0f, 39.0f}, 0.5f, 0xFFFFFFFF, 4, 1},
-    {{2, {67.0f, 4.0f}, 0.5f, 0xFF00FF15, 0x28, 85.0f, 0, 0}, 0xFF00CA9E, 0xFFFF2924},
-    {{2, {67.0f, 16.0f}, 0.5f, 0xFF008CFC, 0x28, 85.0f, 0, 0}, 0xFF008DEE, 0xFFFF2924},
-    {6, {2.0f, 39.0f}, {15.0f, 11.0f}, 230.0f, 104.0f, 0.5f, -1, &hud_texlist, 0xB, 4},
-    {6, {47.0f, 3.0f}, {19.0f, 10.0f}, 230.0f, 80.0f, 0.5f, -1, &hud_texlist, 0xB, 4},
-    {6, {47.0f, 15.0f}, {19.0f, 10.0f}, 230.0f, 92.0f, 0.5f, -1, &hud_texlist, 0xB, 4},
+    8,
+    1,
+    { 6, { 7.0f, 5.0f }, { 34.0f, 29.0f }, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { 3, { 47.0f, 26.0f }, 0.5f, 0xFFFFFFFF, 4, NULL },
+    { 4, { 47.0f, 39.0f }, 0.5f, 0xFFFFFFFF, 4, 1 },
+    { { 2, { 67.0f, 4.0f }, 0.5f, 0xFF00FF15, 0x28, 85.0f, 0, 0 }, 0xFF00CA9E, 0xFFFF2924 },
+    { { 2, { 67.0f, 16.0f }, 0.5f, 0xFF008CFC, 0x28, 85.0f, 0, 0 }, 0xFF008DEE, 0xFFFF2924 },
+    { 6, { 2.0f, 39.0f }, { 15.0f, 11.0f }, 230.0f, 104.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
+    { 6, { 47.0f, 3.0f }, { 19.0f, 10.0f }, 230.0f, 80.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
+    { 6, { 47.0f, 15.0f }, { 19.0f, 10.0f }, 230.0f, 92.0f, 0.5f, -1, &hud_texlist, 0xB, 4 },
 };
 WindowDescriptor simple_status_window_layout = {
-    {153.0f, 50.0f}, 50100.0f, &simple_status_window_layout_entries, 0xB28,
+    { 153.0f, 50.0f },
+    50100.0f,
+    &simple_status_window_layout_entries,
+    0xB28,
 };
 
 TWindowSimpleStatus *TWindowSimpleStatus::create(const NJS_POINT2 *position, s32 client) {
@@ -150,7 +154,8 @@ void TWindowSimpleStatus::draw_background(WindowDrawContext *ctx) {
 #pragma push
 #pragma opt_common_subs off
 
-void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext *ctx, const NJS_POINT2 *pos, f32 charge, f32 radius) {
+void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext *ctx, const NJS_POINT2 *pos,
+                                  f32 charge, f32 radius) {
     NJS_POINT2 p;
     u32 n;
     if (charge > 500.0f) {
@@ -162,9 +167,11 @@ void draw_photon_blast_gauge_ring(TWindowSimpleStatus *window, WindowDrawContext
         p.x = ctx->x + pos->x;
         p.y = ctx->y + pos->y;
         draw_photon_blast_fan(window, &p, ctx, photon_blast_gauge_ring_color_table[n], 0.0f, 0, 0xD700, radius);
-        draw_photon_blast_fan(window, &p, ctx, photon_blast_gauge_ring_color_table[++n], 0.1f, __fnmsubs(0.01f, 55040.0f * charge, 55040.0f), 0xD700, radius);
+        draw_photon_blast_fan(window, &p, ctx, photon_blast_gauge_ring_color_table[++n], 0.1f,
+                              __fnmsubs(0.01f, 55040.0f * charge, 55040.0f), 0xD700, radius);
     }
 }
+
 #pragma pop
 
 void update_status_help_item(TWindowSimpleStatus *window) {
@@ -290,7 +297,8 @@ void TWindowSimpleStatus::apply_random_shake() {
     }
 }
 
-void draw_photon_blast_fan(TWindowSimpleStatus *window, NJS_POINT2 *center, WindowDrawContext *ctx, u32 color, f32 depth_offset, s32 start_angle, s32 end_angle, f32 radius) {
+void draw_photon_blast_fan(TWindowSimpleStatus *window, NJS_POINT2 *center, WindowDrawContext *ctx, u32 color,
+                           f32 depth_offset, s32 start_angle, s32 end_angle, f32 radius) {
     NJS_POINT2 verts[3];
     NJS_POINT2COL prim;
     NJS_COLOR colors[3];

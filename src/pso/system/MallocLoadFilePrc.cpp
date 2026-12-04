@@ -65,6 +65,7 @@ const char *disc_read_filename = empty_string;
 const char *get_player_name_copy_buffer(void) {
     return player_name_copy_buffer;
 }
+
 void copy_name(char *name) {
     strncpy(player_name_copy_buffer, name, sizeof(player_name_copy_buffer));
     if (strncmp(name, "..", 16) == 0) {
@@ -92,6 +93,7 @@ u8 lobby_state_byte_flag;
 u8 lobby_wait_ready_flag;
 u8 area_transfer_pending_flag;
 char load_file_prc_buffer_tag[] = "MallocLoadFilePrc";
+// clang-format off
 DiskErrorMsg disk_error_msg_table[5] = {
     { "An error has occurred.\nTurn the power off and refer to the Nintendo\nGameCube Instruction Booklet \nfor more information.", 80.0f, 230.0f },
     { "Please insert the PSO Episode 1 & 2 Plus Game Disc.", 80.0f, 230.0f },
@@ -99,6 +101,7 @@ DiskErrorMsg disk_error_msg_table[5] = {
     { "This is not the PSO Episode 1 & 2 Plus Game Disc.\nPlease insert the PSO Episode 1 & 2 Plus Game Disc.", 80.0f, 230.0f },
     { "The Game Disc could not be read.\nPlease read the Nintendo GameCube Instruction\nBooklet for more information.", 80.0f, 230.0f },
 };
+// clang-format on
 // Shown instead of the cover-open message while online (MAIN_PHASE_ONLINE).
 DiskErrorMsg disk_error_msg_last = { "Ths Disc Cover is open,\nconnection has been lost.", 130.0f, 240.0f };
 // The font archive (PRS-compressed GVM), decompressed by load_font_texture.
@@ -107,16 +110,14 @@ u8 lobby_font_texture_prs_data[11072] ATTRIBUTE_ALIGN(32) = {
 };
 // The five disk error message textures (er_mes01..05), loaded from the font archive.
 NJS_TEXNAME er_mes_texnames[5] = {
-    { "er_mes01", 0, 0 },
-    { "er_mes02", 0, 0 },
-    { "er_mes03", 0, 0 },
-    { "er_mes04", 0, 0 },
-    { "er_mes05", 0, 0 },
+    { "er_mes01", 0, 0 }, { "er_mes02", 0, 0 }, { "er_mes03", 0, 0 }, { "er_mes04", 0, 0 }, { "er_mes05", 0, 0 },
 };
 __declspec(section ".data") NJS_TEXLIST er_mes_texlist = { er_mes_texnames, 5 };
 
-void reset_keyboard_state() { area_transfer_pending_flag = 0; clear_controller_reset_request(); }
-
+void reset_keyboard_state() {
+    area_transfer_pending_flag = 0;
+    clear_controller_reset_request();
+}
 
 void flag_pending_area_transfer(void) {
     if (main_phase_deferred_callback != NULL) {
@@ -124,9 +125,14 @@ void flag_pending_area_transfer(void) {
     }
 }
 
-s32 is_area_transfer_pending() { return area_transfer_pending_flag ? 1 : 0; }
+s32 is_area_transfer_pending() {
+    return area_transfer_pending_flag ? 1 : 0;
+}
 
-void TLobby::clear_callback_and_reset_keyboard() { TLobby::set_keyboard_mode(0); clear_controller_reset_request(); }
+void TLobby::clear_callback_and_reset_keyboard() {
+    TLobby::set_keyboard_mode(0);
+    clear_controller_reset_request();
+}
 
 void apply_phase_keyboard_mode() {
     switch (get_main_phase()) {
@@ -154,7 +160,10 @@ void apply_phase_keyboard_mode() {
     }
 }
 
-void reset_to_fallback_main_phase(void) { clear_controller_reset_request(); switch_to_fallback_main_phase(); }
+void reset_to_fallback_main_phase(void) {
+    clear_controller_reset_request();
+    switch_to_fallback_main_phase();
+}
 
 void invoke_callback() {
     if (main_phase_deferred_callback != NULL) {
@@ -162,7 +171,9 @@ void invoke_callback() {
     }
 }
 
-void TLobby::set_keyboard_mode(void (*callback)()) { main_phase_deferred_callback = callback; }
+void TLobby::set_keyboard_mode(void (*callback)()) {
+    main_phase_deferred_callback = callback;
+}
 
 void flush_pending() {
     void *destination;
@@ -184,13 +195,20 @@ void flush_checked_reads() {
     s32 i;
 
     for (i = 0; i < ARRAY_COUNT(lobby_checked_read_ptr_table); i++) {
-        if (lobby_checked_read_ptr_table[i] != NULL && lobby_checked_read_sector_counts[i] != 0 && lobby_checked_read_buffers[i] != 0) {
-            ADXF_ReadNw(*lobby_checked_read_ptr_table[i], lobby_checked_read_sector_counts[i], lobby_checked_read_buffers[i]);
+        if (lobby_checked_read_ptr_table[i] != NULL && lobby_checked_read_sector_counts[i] != 0 &&
+            lobby_checked_read_buffers[i] != 0) {
+            ADXF_ReadNw(*lobby_checked_read_ptr_table[i], lobby_checked_read_sector_counts[i],
+                        lobby_checked_read_buffers[i]);
         }
     }
 }
 
-void reset_read_state() { (pending_file_read_handle_ref) = 0; pending_file_read_sector_count = 0; pending_file_read_destination = NULL; }
+void reset_read_state() {
+    (pending_file_read_handle_ref) = 0;
+    pending_file_read_sector_count = 0;
+    pending_file_read_destination = NULL;
+}
+
 void clear_player_slot_tables(s32 n) {
     s32 i;
     if (n == -1) {
@@ -214,11 +232,15 @@ void set_entry_params(AdxfHandle **handle, s32 index, s32 sector_count, void *bu
     lobby_checked_read_buffers[index] = buffer;
 }
 
+void set_read_params(AdxfHandle **handle_ref, int sector_count, void *destination) {
+    pending_file_read_handle_ref = handle_ref;
+    pending_file_read_sector_count = sector_count;
+    pending_file_read_destination = destination;
+}
 
-void set_read_params(AdxfHandle **handle_ref, int sector_count, void *destination) { pending_file_read_handle_ref = handle_ref; pending_file_read_sector_count = sector_count; pending_file_read_destination = destination; }
-
-void request_pending_file_read_flush(void) { pending_file_read_flush_requested = 1; }
-
+void request_pending_file_read_flush(void) {
+    pending_file_read_flush_requested = 1;
+}
 
 void draw_fullscreen_texture_quad(s32 texture) {
     f32 v[8];
@@ -255,15 +277,16 @@ void load_font_texture() {
         }
     }
 }
-void set_lobby_state_byte_flag(void) { lobby_state_byte_flag = 1; }
 
+void set_lobby_state_byte_flag(void) {
+    lobby_state_byte_flag = 1;
+}
 
 void reset_state_byte() {
     if (lobby_wait_ready_flag == 0) {
         lobby_state_byte_flag = 0;
     }
 }
-
 
 void wait_ready_loop() {
     lobby_wait_ready_flag = 0;
@@ -279,7 +302,6 @@ void wait_ready_loop() {
         render_tick();
     }
 }
-
 
 #define show_disk_error_msg(arr, i) draw_menu_text(arr[i].x, arr[i].y, arr[i].str, 0x8FFFFFFF)
 
@@ -327,7 +349,8 @@ s32 run_disk_error_check() {
         break;
     case 1:
         update_controller_input();
-        if (pending_file_read_flush_requested != 0 && (check_reset_button() != 0 || static_cast<s8>(poll_reset_request()) != 0)) {
+        if (pending_file_read_flush_requested != 0 &&
+            (check_reset_button() != 0 || static_cast<s8>(poll_reset_request()) != 0)) {
             system_reset();
         }
         break;
@@ -400,7 +423,6 @@ s32 run_disk_error_check() {
     return 1;
 }
 
-
 #undef pending_file_read_flush_requested
 
 // The GSL archive close hook, the resource load tasks (TRelDataFile children of
@@ -411,7 +433,6 @@ void on_gsl_archive_close(char *filename, GslArchiveEntry *entries, s32 count) {
 }
 
 TRelDataFile::~TRelDataFile() {}
-
 
 void *relocate_rel_data(void *data, s32 size) {
     TRelDataFile file;
@@ -436,9 +457,13 @@ void *load_relocatable_file(const char *name, void *buffer) {
     return NULL;
 }
 
-void free_data_file(void *p) { safe_free(p); }
+void free_data_file(void *p) {
+    safe_free(p);
+}
 
-void *load_data_file(const char *path) { return load_disc_file(path); }
+void *load_data_file(const char *path) {
+    return load_disc_file(path);
+}
 
 void TLobby::free_nodes_with_id(const void *root) {
     TRelDataFile *file = (TRelDataFile *)resource_load_task_root.m_down;
@@ -503,7 +528,6 @@ void *QuestDownloadFile::alloc_download_quest(s32 size, s32 *out_size) {
     }
     return ret;
 }
-
 
 void *load_encrypted_text_archive(char *name, s32 *out_size) {
     s32 size;
@@ -608,7 +632,6 @@ void clear_resource_load_tasks(void) {
     resource_load_task_root.delete_children();
 }
 
-
 void *apply_pointer_relocations(TRelDataFile *file, RelFileTrailer *relocs) {
     u32 i;
     u32 n = relocs->reloc_count;
@@ -672,7 +695,6 @@ s32 get_resource_file_size(const char *filename) {
     return TGStream::get_resource_file_size(filename);
 }
 
-
 s32 get_disc_file_size(const char *filename) {
     AdxfHandle *handle = ADXF_Open(filename, 0);
     if (handle == NULL) {
@@ -723,8 +745,9 @@ void run_frame() {
     render_tick();
 }
 
-void TAdPlayerLoadGC::set_state(int state) { TAdPlayerLoadGC::load_state = state; }
-
+void TAdPlayerLoadGC::set_state(int state) {
+    TAdPlayerLoadGC::load_state = state;
+}
 
 TObject *get_load_fade_task(void) {
     return (TObject *)load_ctrl_fade_task;

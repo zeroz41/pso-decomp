@@ -26,6 +26,7 @@ public:
     // The floor plane under the player that find_reflective_floor last found.
     ReflectionPlane reflect_plane;
 };
+
 LAYOUT_ASSERT(TFloorReflection_size, sizeof(TFloorReflection) == 0x3C);
 
 #endif

@@ -24,9 +24,11 @@ u16 TBoss8DragonLeaderPart::get_part_entity_id(s32 index) {
     return this->set_entry.id + index;
 }
 
-void clear_boss8_dragon_leader_part(void) { boss8_dragon_leader_part = 0; }
+void clear_boss8_dragon_leader_part(void) {
+    boss8_dragon_leader_part = 0;
+}
 
-void release_boss8_dragon_leader_part(void) {  }
+void release_boss8_dragon_leader_part(void) {}
 
 TBoss8DragonLeaderPart *create_boss8_dragon_leader_part(TObject *parent, EnemyPlacement *set_data) {
     return new TBoss8DragonLeaderPart(parent, set_data);
@@ -45,9 +47,9 @@ TBoss8DragonLeaderPart::~TBoss8DragonLeaderPart() {
     }
 }
 
-void TBoss8DragonLeaderPart::run_task() {  }
+void TBoss8DragonLeaderPart::run_task() {}
 
-void TBoss8DragonLeaderPart::render() {  }
+void TBoss8DragonLeaderPart::render() {}
 
 s32 TBoss8DragonLeaderPart::setup_attack_slot(Vec *pos, s32 angle, s32 index, EnemyPlacement *dst) {
     if ((index < 0) || (index > 5)) {
@@ -94,7 +96,6 @@ s32 TBoss8Dragon::is_near_other_part() {
     }
     return 0;
 }
-
 
 s32 TBoss8Dragon::push_apart_from_parts() {
     Vec v;

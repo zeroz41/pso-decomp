@@ -10,6 +10,7 @@ public:
     virtual void run_task();
     s32 card_status_bits;
 };
+
 LAYOUT_ASSERT(TFontPlayerStatusHelp_size, sizeof(TFontPlayerStatusHelp) == 0x64);
 
 #endif

@@ -28,6 +28,7 @@ const char *TDPBShower::class_name = "TDPBShower";
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
 TBoss6DPB *TBoss6Type2::create_dpb(TObject *parent, const Vec *position, f32 radius) {
     return new TBoss6DPB(parent, position, radius);
 }
@@ -67,7 +68,7 @@ void TBoss6DPB::run_task() {
     }
 }
 
-void TBoss6DPB::render() {  }
+void TBoss6DPB::render() {}
 
 #pragma push
 #pragma opt_common_subs off
@@ -100,6 +101,7 @@ void TBoss6DPB::apply_shower_damage_to_players() {
         }
     }
 }
+
 #pragma pop
 
 void TBoss6DPB::spawn_shower() {
@@ -109,6 +111,7 @@ void TBoss6DPB::spawn_shower() {
     spawn_particle_effect_with_flags(&v, 541, 0x40);
     create_TDPBShower(tl_02, &position);
 }
+
 #pragma pop
 
 TDPBShower *create_TDPBShower(TObject *parent, const Vec *position) {
@@ -126,7 +129,8 @@ TDPBShower::TDPBShower(TObject *parent, const Vec *pos) : TObject(parent) {
 }
 
 TDPBShower::~TDPBShower() {
-    if (particle_emitter != nullptr) TParticleCtrl::release(particle_emitter);
+    if (particle_emitter != nullptr)
+        TParticleCtrl::release(particle_emitter);
 }
 
 void TDPBShower::run_task() {

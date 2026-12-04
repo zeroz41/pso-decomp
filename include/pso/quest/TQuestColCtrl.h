@@ -23,7 +23,7 @@ TObjQuestColApcINW *create_quest_col_apc_inw(ObjectSetData *set, s32 *out_id);
 void send_quest_collision_warp();
 Vec *set_quest_col_warp_position(TObjQuestColApcINW *trigger, const Vec *position);
 
-extern s32 quest_collision_warp_pending;  // set by TObjQuestColApcINW's trigger check
+extern s32 quest_collision_warp_pending; // set by TObjQuestColApcINW's trigger check
 
 struct TQuestColCtrl : public TObject {
     TQuestColCtrl(TObject *parent);
@@ -33,7 +33,7 @@ struct TQuestColCtrl : public TObject {
     static TObjQuestColBase *find_by_id(u16 entity_id);
     static void delete_by_param(s32 id);
     static void init();
-    static void clear_warp_pending();  // clears quest_collision_warp_pending
+    static void clear_warp_pending(); // clears quest_collision_warp_pending
 };
 
 LAYOUT_ASSERT(TQuestColCtrl_size, sizeof(TQuestColCtrl) == 0x1C);

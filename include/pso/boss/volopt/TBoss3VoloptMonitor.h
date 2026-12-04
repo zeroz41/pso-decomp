@@ -45,6 +45,7 @@ struct BossStats {
     u8 pad_0[0x6];
     s16 hp;
 };
+
 struct MonitorStatTable {
     u8 pad_0[0x18];
     s32 hp[2];

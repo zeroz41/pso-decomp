@@ -16,9 +16,11 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/ModelDrawContext.h>
 
-__declspec(section ".data") const char *bm_obj_lobby_bell_model_names[3] = { "lobby_obj_bell_D8_yane.gj", "lobby_obj_bell_VN_null1.gj", NULL };
+__declspec(section ".data")
+const char *bm_obj_lobby_bell_model_names[3] = { "lobby_obj_bell_D8_yane.gj", "lobby_obj_bell_VN_null1.gj", NULL };
 __declspec(section ".data") const char *bm_obj_lobby_bell_motion_names[2] = { "lobby_obj_bell_VN_null1.njm", NULL };
-BmlResourceDescriptor bm_obj_lobby_bell_resource_descriptor = { "bm_obj_lobby_bell.bml", bm_obj_lobby_bell_model_names, bm_obj_lobby_bell_motion_names, 2, 1 };
+BmlResourceDescriptor bm_obj_lobby_bell_resource_descriptor = { "bm_obj_lobby_bell.bml", bm_obj_lobby_bell_model_names,
+                                                                bm_obj_lobby_bell_motion_names, 2, 1 };
 const char *obj_wedding_lobby_class_name = "TObjWeddingLobby";
 BmlResource *TObjWeddingLobby::resource_bundle;
 NJS_TEXLIST *TObjWeddingLobby::lobby_texlist;
@@ -103,7 +105,8 @@ void TObjWeddingLobby::render() {
             scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
         }
         draw_ginja_object(get_bml_model(resource_bundle, 0));
-        draw_ginja_model_with_motion(get_bml_model(resource_bundle, 1), get_bml_motion(resource_bundle, 0), (f32)animation_frame);
+        draw_ginja_model_with_motion(get_bml_model(resource_bundle, 1), get_bml_motion(resource_bundle, 0),
+                                     (f32)animation_frame);
         pop_matrix();
         end_effect_render();
     }

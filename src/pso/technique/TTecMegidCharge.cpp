@@ -11,7 +11,7 @@
 #include "pso/system/SoundEffect.h"
 #include "ArrayCount.h"
 
-u32 dark_technique_charge_effect_ids[3] = {487, 488, 495};
+u32 dark_technique_charge_effect_ids[3] = { 487, 488, 495 };
 
 void TTecDeband::play_state_sound() {
     s32 r;
@@ -50,11 +50,14 @@ TTecMegidCharge::~TTecMegidCharge() {
 
 void TTecMegidCharge::run_task() {
     ++m_age;
-    if(m_age%10==0) {
-        for(int i=0;i<ARRAY_COUNT(dark_technique_charge_effect_ids);++i)spawn_particle_effect(&m_position,dark_technique_charge_effect_ids[i]);
+    if (m_age % 10 == 0) {
+        for (int i = 0; i < ARRAY_COUNT(dark_technique_charge_effect_ids); ++i)
+            spawn_particle_effect(&m_position, dark_technique_charge_effect_ids[i]);
     }
-    if(!m_actor->is_technique_charging())queue_destruction();
-    else if(m_age>=180)queue_destruction();
+    if (!m_actor->is_technique_charging())
+        queue_destruction();
+    else if (m_age >= 180)
+        queue_destruction();
 }
 
 TechniqueBoostTable::TechniqueBoostTable() {

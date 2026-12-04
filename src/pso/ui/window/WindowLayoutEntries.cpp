@@ -74,7 +74,8 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 rec += sizeof(StatusGaugeLayout) / 4;
                 break;
             case 2:
-                o = (WindowSpritePart *)(new TWindowStatusGaugeFeedback(reinterpret_cast<LayoutEntryCopyRecord *>(rec), client));
+                o = (WindowSpritePart *)(new TWindowStatusGaugeFeedback(reinterpret_cast<LayoutEntryCopyRecord *>(rec),
+                                                                        client));
                 *out = o;
                 rec += sizeof(LayoutEntryCopyRecord) / 4;
                 break;
@@ -82,7 +83,8 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(44));
                 if (o != NULL) {
-                    o = (WindowSpritePart *)__ct__15WindowTextEntryFP16TextLayoutRecordl(o, reinterpret_cast<TextLayoutRecord *>(rec), client);
+                    o = (WindowSpritePart *)__ct__15WindowTextEntryFP16TextLayoutRecordl(
+                        o, reinterpret_cast<TextLayoutRecord *>(rec), client);
                 }
 #else
                 o = (WindowSpritePart *)(new WindowTextEntry(reinterpret_cast<TextLayoutRecord *>(rec), client));
@@ -94,7 +96,8 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(36));
                 if (o != NULL) {
-                    o = (WindowSpritePart *)__ct__19TWindowLayoutNumberFP17ValueLayoutRecordl(o, reinterpret_cast<ValueLayoutRecord *>(rec), client);
+                    o = (WindowSpritePart *)__ct__19TWindowLayoutNumberFP17ValueLayoutRecordl(
+                        o, reinterpret_cast<ValueLayoutRecord *>(rec), client);
                 }
 #else
                 o = (WindowSpritePart *)(new TWindowLayoutNumber(reinterpret_cast<ValueLayoutRecord *>(rec), client));
@@ -106,10 +109,12 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(48));
                 if (o != NULL) {
-                    o = (WindowSpritePart *)__ct__27TWindowLayoutCountingNumberFP17ValueLayoutRecordl(o, reinterpret_cast<ValueLayoutRecord *>(rec), client);
+                    o = (WindowSpritePart *)__ct__27TWindowLayoutCountingNumberFP17ValueLayoutRecordl(
+                        o, reinterpret_cast<ValueLayoutRecord *>(rec), client);
                 }
 #else
-                o = (WindowSpritePart *)(new TWindowLayoutCountingNumber(reinterpret_cast<ValueLayoutRecord *>(rec), client));
+                o = (WindowSpritePart *)(new TWindowLayoutCountingNumber(reinterpret_cast<ValueLayoutRecord *>(rec),
+                                                                         client));
 #endif
                 *out = o;
                 rec += 28 / 4;
@@ -118,7 +123,8 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(sizeof(WindowSpritePart)));
                 if (o != NULL) {
-                    o = (WindowSpritePart *)__ct__16WindowSpritePartFP22SpritePartLayoutRecordl(o, reinterpret_cast<SpritePartLayoutRecord *>(rec), client);
+                    o = (WindowSpritePart *)__ct__16WindowSpritePartFP22SpritePartLayoutRecordl(
+                        o, reinterpret_cast<SpritePartLayoutRecord *>(rec), client);
                 }
 #else
                 o = (WindowSpritePart *)(new WindowSpritePart(reinterpret_cast<SpritePartLayoutRecord *>(rec), client));
@@ -130,10 +136,12 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(sizeof(WindowSpritePart)));
                 if (o != NULL) {
-                    o = (WindowSpritePart *)__ct__16WindowSpritePartFP28DirectSpritePartLayoutRecordl(o, reinterpret_cast<DirectSpritePartLayoutRecord *>(rec), client);
+                    o = (WindowSpritePart *)__ct__16WindowSpritePartFP28DirectSpritePartLayoutRecordl(
+                        o, reinterpret_cast<DirectSpritePartLayoutRecord *>(rec), client);
                 }
 #else
-                o = (WindowSpritePart *)(new WindowSpritePart(reinterpret_cast<DirectSpritePartLayoutRecord *>(rec), client));
+                o = (WindowSpritePart *)(new WindowSpritePart(reinterpret_cast<DirectSpritePartLayoutRecord *>(rec),
+                                                              client));
 #endif
                 *out = o;
                 rec += sizeof(DirectSpritePartLayoutRecord) / 4;
@@ -166,7 +174,8 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(20));
                 if (o != NULL) {
-                    o = (WindowSpritePart *)__ct__21HelpItemRarityStarRowFP17PointLayoutRecordl(o, reinterpret_cast<PointLayoutRecord *>(rec), client);
+                    o = (WindowSpritePart *)__ct__21HelpItemRarityStarRowFP17PointLayoutRecordl(
+                        o, reinterpret_cast<PointLayoutRecord *>(rec), client);
                 }
 #else
                 o = (WindowSpritePart *)(new HelpItemRarityStarRow(reinterpret_cast<PointLayoutRecord *>(rec), client));
@@ -178,10 +187,12 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
 #ifdef __MWERKS__
                 o = (WindowSpritePart *)(::operator new(36));
                 if (o != NULL) {
-                    o = (WindowSpritePart *)__ct__22HelpItemStatCompareRowFP17PointLayoutRecordl(o, reinterpret_cast<PointLayoutRecord *>(rec), client);
+                    o = (WindowSpritePart *)__ct__22HelpItemStatCompareRowFP17PointLayoutRecordl(
+                        o, reinterpret_cast<PointLayoutRecord *>(rec), client);
                 }
 #else
-                o = (WindowSpritePart *)(new HelpItemStatCompareRow(reinterpret_cast<PointLayoutRecord *>(rec), client));
+                o = (WindowSpritePart *)(new HelpItemStatCompareRow(reinterpret_cast<PointLayoutRecord *>(rec),
+                                                                    client));
 #endif
                 *out = o;
                 rec += 12 / 4;

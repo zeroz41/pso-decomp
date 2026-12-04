@@ -12,6 +12,7 @@ struct TrailUV {
     s16 u;
     s16 v;
 };
+
 // A trail model vertex higher than 15 that bobs while the mound is active (load_resources lists them).
 struct TrailRaisedVertex {
     f32 *dst;

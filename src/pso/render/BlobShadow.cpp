@@ -14,10 +14,12 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/ScreenSpriteDraw.h"
 
-NJS_TEXANIM blob_shadow_rect_desc = {5, 5, 0, 0, 5, 5, 253, 253, 0, 0};
+NJS_TEXANIM blob_shadow_rect_desc = { 5, 5, 0, 0, 5, 5, 253, 253, 0, 0 };
 NJS_TEXLIST *blob_shadow_texture_list;
 
-void load_ha_u032_kage(void) { blob_shadow_texture_list = LoadPvmFileTls("ha_u032_kage.gvm"); }
+void load_ha_u032_kage(void) {
+    blob_shadow_texture_list = LoadPvmFileTls("ha_u032_kage.gvm");
+}
 
 void release_blob_shadow_texture(void) {
     if (blob_shadow_texture_list != NULL) {

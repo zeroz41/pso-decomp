@@ -41,9 +41,13 @@ TBoss7LaserLight::~TBoss7LaserLight() {
     }
 }
 
-void TBoss7LaserLight::turn_on() { m_request = REQUEST_ON; }
+void TBoss7LaserLight::turn_on() {
+    m_request = REQUEST_ON;
+}
 
-void TBoss7LaserLight::turn_off() { m_request = REQUEST_OFF; }
+void TBoss7LaserLight::turn_off() {
+    m_request = REQUEST_OFF;
+}
 
 void TBoss7LaserLight::run_task() {
     f32 range;

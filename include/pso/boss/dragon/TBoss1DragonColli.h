@@ -9,9 +9,11 @@
 class TBoss1DragonColli : public TObject {
 public:
     TBoss1DragonColli_C *objects[3];
+
 public:
     TBoss1DragonColli(TObject *parent);
     virtual ~TBoss1DragonColli();
+
 public:
     TBoss1DragonColli_C *get_object(s32 index);
     void disable_blocking_bodies();

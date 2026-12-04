@@ -27,8 +27,8 @@
 
 const char *bringer_rush_effect_name = "TObjEneDf2Bringer_Eff_Rush";
 const char *bringer_tp_absorb_effect_name = "TObjEneDf2Bringer_Eff_TpAbsorb1";
-extern const AreaAttackContact bringer_tp_absorb_hit_params = {3.0f, 3};
-extern const DirectAttackPayload bringer_tp_absorb_attack = {0, 20.0f};
+extern const AreaAttackContact bringer_tp_absorb_hit_params = { 3.0f, 3 };
+extern const DirectAttackPayload bringer_tp_absorb_attack = { 0, 20.0f };
 
 Vec bringer_effect_vec_table[6];
 u32 bringer_effect_color_table[12];
@@ -208,7 +208,8 @@ void TObjEneDf2BringerRing::render() {
     pop_matrix();
 }
 
-TObjEneDf2BringerTpDrainPoint::TObjEneDf2BringerTpDrainPoint(TObject *parent, const Vec *from, const Vec *to) : TObject(parent) {
+TObjEneDf2BringerTpDrainPoint::TObjEneDf2BringerTpDrainPoint(TObject *parent, const Vec *from, const Vec *to)
+    : TObject(parent) {
     m_name = bringer_tp_absorb_effect_name;
     VecCopy(&start, from);
     VecCopy(&end, to);
@@ -237,7 +238,8 @@ void TObjEneDf2BringerTpDrainPoint::run_task() {
 
 void TObjEneDf2BringerTpDrainPoint::render() {}
 
-TObjEneDf2Bringer_Eff_TpAbsorb1::TObjEneDf2Bringer_Eff_TpAbsorb1(TObject *parent, TObjBase *owner, AreaAttackHistory *history)
+TObjEneDf2Bringer_Eff_TpAbsorb1::TObjEneDf2Bringer_Eff_TpAbsorb1(TObject *parent, TObjBase *owner,
+                                                                 AreaAttackHistory *history)
     : TAttackCollider(parent, owner) {
     m_name = bringer_tp_absorb_effect_name;
     active = 0;
@@ -271,7 +273,9 @@ void TObjEneDf2Bringer_Eff_TpAbsorb1::setup_dir_shot(const Vec *origin, s32 angl
     timer = 25;
 }
 
-void TObjEneDf2Bringer_Eff_TpAbsorb1::deactivate() { active = 0; }
+void TObjEneDf2Bringer_Eff_TpAbsorb1::deactivate() {
+    active = 0;
+}
 
 void TObjEneDf2Bringer_Eff_TpAbsorb1::run_task() {
     Vec destination;

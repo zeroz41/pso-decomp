@@ -52,7 +52,7 @@ public:
     s16 shot;        // a Shot
     s16 shot_frames; // until the next shot is picked; -1 holds the shot
     s32 enabled;
-    u16 target_id;   // the followed player's client id or the boss part's entity id
+    u16 target_id; // the followed player's client id or the boss part's entity id
     u8 pad_26[0x2];
     s32 orbit_angle; // around the followed player or enemy
     s32 orbit_speed;

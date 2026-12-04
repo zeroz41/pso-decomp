@@ -78,6 +78,7 @@ void RenderFadeState::update_fast() {
     }
     color.a = v;
 }
+
 #pragma pop
 
 __declspec(section ".data") u32 lbl_804949A0[2] = { 0 };

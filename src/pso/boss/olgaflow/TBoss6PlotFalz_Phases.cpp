@@ -22,11 +22,18 @@
 // The Falz plot script: one {name, enter, idle, update, advance} entry per
 // plot state, run by TBoss6PlotFalz::run_phase_action.
 
-
-
 // --- FALL_ELEV ---
-void TBoss6PlotFalz::enter_fall_elev() { shake_active = 0; state_timer = 0; }
-void TBoss6PlotFalz::advance_if_ready() { if (is_ready()) { send_6xA3_action(2); } }
+void TBoss6PlotFalz::enter_fall_elev() {
+    shake_active = 0;
+    state_timer = 0;
+}
+
+void TBoss6PlotFalz::advance_if_ready() {
+    if (is_ready()) {
+        send_6xA3_action(2);
+    }
+}
+
 void TBoss6PlotFalz::advance_intro_timer() {
     if (state_timer == 105) {
         play_sound_effect(0x40030F00, 0, 0, 0);
@@ -46,7 +53,13 @@ void TBoss6PlotFalz::init_proto1_adx() {
     set_story_flag_or_send_quest_flag(0x56);
     TBoss6Demo10_TYPE1_APPEAR::create(this);
 }
-void TBoss6PlotFalz::tick_demo_start() { if (is_ready()) { send_6xA3_action(2); } }
+
+void TBoss6PlotFalz::tick_demo_start() {
+    if (is_ready()) {
+        send_6xA3_action(2);
+    }
+}
+
 void TBoss6PlotFalz::tick_timeout() {
     TBoss6PlotFalz::refresh_players_equipment();
     if (++state_timer > 500) {
@@ -62,12 +75,14 @@ void TBoss6PlotFalz::enter_active_state() {
     state_timer = 0;
     spawn_type1();
 }
+
 void TBoss6PlotFalz::update_phase() {
     if (!TBoss6PlotFalz::is_type1_active() || is_ready()) {
         send_6xA3_action(3);
     }
 }
-void TBoss6PlotFalz::update_vs_type1() {  }
+
+void TBoss6PlotFalz::update_vs_type1() {}
 
 // --- DEMO_DED_T1 ---
 void TBoss6PlotFalz::reset_and_recreate() {
@@ -80,7 +95,13 @@ void TBoss6PlotFalz::reset_and_recreate() {
     state_timer = 0;
     TBoss6Demo11_TYPE1_DEAD::create(this, &target);
 }
-void TBoss6PlotFalz::set_state4_if_ready() { if (is_ready()) { send_6xA3_action(4); } }
+
+void TBoss6PlotFalz::set_state4_if_ready() {
+    if (is_ready()) {
+        send_6xA3_action(4);
+    }
+}
+
 void TBoss6PlotFalz::update_demo_ded_t1() {
     f32 f;
     TBoss6PlotFalz::refresh_players_equipment();
@@ -105,12 +126,14 @@ void TBoss6PlotFalz::init_hall_boss_scene() {
     state_timer = 0;
     wait_demo = TBoss6Demo15_TYPE2_WAIT::alloc(this);
 }
+
 void TBoss6PlotFalz::check_and_advance_state() {
     TBoss6Demo15_TYPE2_WAIT *wait = wait_demo;
     if ((wait != NULL) && ((wait->get_plot_state() != 0) || is_ready())) {
         send_6xA3_action(5);
     }
 }
+
 void TBoss6PlotFalz::update_cutscene_fade() {
     s32 t = state_timer;
     if (t <= 45) {
@@ -136,7 +159,13 @@ void TBoss6PlotFalz::stop_adx_audio() {
     state_timer = 0;
     TBoss6Demo20_TYPE2_APPEAR::create(this);
 }
-void TBoss6PlotFalz::advance_phase_if_ready() { if (is_ready()) { this->send_6xA3_action(6); } }
+
+void TBoss6PlotFalz::advance_phase_if_ready() {
+    if (is_ready()) {
+        this->send_6xA3_action(6);
+    }
+}
+
 void TBoss6PlotFalz::advance_timer() {
     TBoss6PlotFalz::refresh_players_equipment();
     if (++state_timer > 408) {
@@ -152,12 +181,14 @@ void TBoss6PlotFalz::enter_vs_type2() {
     state_timer = 0;
     spawn_type2();
 }
+
 void TBoss6PlotFalz::check_action_7() {
     if (!TBoss6PlotFalz::is_boss_active() || is_ready()) {
         send_6xA3_action(7);
     }
 }
-void TBoss6PlotFalz::update_vs_type2() {  }
+
+void TBoss6PlotFalz::update_vs_type2() {}
 
 // --- DEMO_END ---
 void TBoss6PlotFalz::finish_and_dispatch_next_phase() {
@@ -183,6 +214,7 @@ void TBoss6PlotFalz::finish_and_dispatch_next_phase() {
     TBoss6Thanks::try_dispatch_darkfalz_phase();
     TBoss6Demo21_TYPE2_DEAD::create(this, &target);
 }
+
 void TBoss6PlotFalz::update_plot_timer() {
     refresh_players_equipment();
     if ((state_timer > 1) && is_ready()) {
@@ -205,6 +237,7 @@ void TBoss6PlotFalz::reset_ending_state() {
     state_timer = 0;
     TObjOnlineEnding::create(this);
 }
+
 void TBoss6PlotFalz::update_ol_ending() {
     if (++state_timer > 454) {
         TBoss6PlotFalz::end_cutscene_camera();
@@ -213,22 +246,20 @@ void TBoss6PlotFalz::update_ol_ending() {
 }
 
 TBoss6PlotFalzScriptState boss6_plot_falz_script_states[9] = {
-    { "FALL_ELEV", &TBoss6PlotFalz::enter_fall_elev, 0,
-      &TBoss6PlotFalz::advance_if_ready, &TBoss6PlotFalz::advance_intro_timer },
-    { "DEMO_START", &TBoss6PlotFalz::init_proto1_adx, 0,
-      &TBoss6PlotFalz::tick_demo_start, &TBoss6PlotFalz::tick_timeout },
-    { "VS_TYPE1", &TBoss6PlotFalz::enter_active_state, 0,
-      &TBoss6PlotFalz::update_phase, &TBoss6PlotFalz::update_vs_type1 },
-    { "DEMO_DED_T1", &TBoss6PlotFalz::reset_and_recreate, 0,
-      &TBoss6PlotFalz::set_state4_if_ready, &TBoss6PlotFalz::update_demo_ded_t1 },
-    { "DEMO_WAIT_T2", &TBoss6PlotFalz::init_hall_boss_scene, 0,
-      &TBoss6PlotFalz::check_and_advance_state, &TBoss6PlotFalz::update_cutscene_fade },
-    { "DEMO_APP_T2", &TBoss6PlotFalz::stop_adx_audio, 0,
-      &TBoss6PlotFalz::advance_phase_if_ready, &TBoss6PlotFalz::advance_timer },
-    { "VS_TYPE2", &TBoss6PlotFalz::enter_vs_type2, 0,
-      &TBoss6PlotFalz::check_action_7, &TBoss6PlotFalz::update_vs_type2 },
-    { "DEMO_END", &TBoss6PlotFalz::finish_and_dispatch_next_phase, 0, 0,
-      &TBoss6PlotFalz::update_plot_timer },
-    { "OL_ENDING", &TBoss6PlotFalz::reset_ending_state, 0, 0,
-      &TBoss6PlotFalz::update_ol_ending },
+    { "FALL_ELEV", &TBoss6PlotFalz::enter_fall_elev, 0, &TBoss6PlotFalz::advance_if_ready,
+      &TBoss6PlotFalz::advance_intro_timer },
+    { "DEMO_START", &TBoss6PlotFalz::init_proto1_adx, 0, &TBoss6PlotFalz::tick_demo_start,
+      &TBoss6PlotFalz::tick_timeout },
+    { "VS_TYPE1", &TBoss6PlotFalz::enter_active_state, 0, &TBoss6PlotFalz::update_phase,
+      &TBoss6PlotFalz::update_vs_type1 },
+    { "DEMO_DED_T1", &TBoss6PlotFalz::reset_and_recreate, 0, &TBoss6PlotFalz::set_state4_if_ready,
+      &TBoss6PlotFalz::update_demo_ded_t1 },
+    { "DEMO_WAIT_T2", &TBoss6PlotFalz::init_hall_boss_scene, 0, &TBoss6PlotFalz::check_and_advance_state,
+      &TBoss6PlotFalz::update_cutscene_fade },
+    { "DEMO_APP_T2", &TBoss6PlotFalz::stop_adx_audio, 0, &TBoss6PlotFalz::advance_phase_if_ready,
+      &TBoss6PlotFalz::advance_timer },
+    { "VS_TYPE2", &TBoss6PlotFalz::enter_vs_type2, 0, &TBoss6PlotFalz::check_action_7,
+      &TBoss6PlotFalz::update_vs_type2 },
+    { "DEMO_END", &TBoss6PlotFalz::finish_and_dispatch_next_phase, 0, 0, &TBoss6PlotFalz::update_plot_timer },
+    { "OL_ENDING", &TBoss6PlotFalz::reset_ending_state, 0, 0, &TBoss6PlotFalz::update_ol_ending },
 };

@@ -15,4 +15,6 @@ TItemToolStarAtomizer::TItemToolStarAtomizer(TObject *parent, u8 *item) : TItemO
 
 TItemToolStarAtomizer::~TItemToolStarAtomizer() {}
 
-void TItemToolStarAtomizer::apply_use_effect() { send_star_atomizer_targets(this->owner); }
+void TItemToolStarAtomizer::apply_use_effect() {
+    send_star_atomizer_targets(this->owner);
+}

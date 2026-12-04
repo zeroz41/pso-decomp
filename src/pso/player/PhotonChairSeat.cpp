@@ -22,10 +22,10 @@ PhotonChairSeat::~PhotonChairSeat() {}
 int PhotonChairSeat::create_chair() {
     TPlyPhotonChair *chair;
 
-    for (TPlyPhotonChair *node = (TPlyPhotonChair *)tl_05->m_down; node != NULL; node = (TPlyPhotonChair *)node->m_next) {
-        if (node->check_value_equals(TPlyPhotonChair::class_name)
-            && owner_id == node->get_owner_id()
-            && node->is_owner_seated()) {
+    for (TPlyPhotonChair *node = (TPlyPhotonChair *)tl_05->m_down; node != NULL;
+         node = (TPlyPhotonChair *)node->m_next) {
+        if (node->check_value_equals(TPlyPhotonChair::class_name) && owner_id == node->get_owner_id() &&
+            node->is_owner_seated()) {
             return 0;
         }
     }
@@ -35,10 +35,12 @@ int PhotonChairSeat::create_chair() {
     }
     return 1;
 }
-void PhotonChairSeat::update() {}
-void load_static_resource() {  }
 
-void TBoss7LaserImpact::destroy_instance() {  }
+void PhotonChairSeat::update() {}
+
+void load_static_resource() {}
+
+void TBoss7LaserImpact::destroy_instance() {}
 
 TBoss7LaserImpact::TBoss7LaserImpact(TObject *parent, const Vec *origin) : TObject(parent) {
     hit_body.offset.x = 0.0f;

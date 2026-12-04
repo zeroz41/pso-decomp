@@ -16,22 +16,23 @@ public:
     virtual void run_task();
     virtual void render();
 
-    Vec offset;     // 0x1C, drawn relative to origin (state 0) or target
-    s32 index;      // 0x28
-    s32 state;      // 0x2C
-    Vec *origin;    // 0x30
-    Vec *target;    // 0x34
-    s32 *arrived;   // 0x38
-    f32 pad_3c;     // 0x3C, set to 1.0f
-    s32 angle;      // 0x40
-    s32 pad_44;     // 0x44, set to 0
-    NJS_MOTION *motion;  // 0x48, drawn with draw_model_motion
-    f32 frame;      // 0x4C
-    Vec velocity;   // 0x50
-    f32 distance;   // 0x5C
-    f32 arc;        // 0x60
-    f32 height;     // 0x64
+    Vec offset;         // 0x1C, drawn relative to origin (state 0) or target
+    s32 index;          // 0x28
+    s32 state;          // 0x2C
+    Vec *origin;        // 0x30
+    Vec *target;        // 0x34
+    s32 *arrived;       // 0x38
+    f32 pad_3c;         // 0x3C, set to 1.0f
+    s32 angle;          // 0x40
+    s32 pad_44;         // 0x44, set to 0
+    NJS_MOTION *motion; // 0x48, drawn with draw_model_motion
+    f32 frame;          // 0x4C
+    Vec velocity;       // 0x50
+    f32 distance;       // 0x5C
+    f32 arc;            // 0x60
+    f32 height;         // 0x64
 };
+
 LAYOUT_ASSERT(TObjEneBm3FlyNest_CarryFly_size, sizeof(TObjEneBm3FlyNest_CarryFly) == 0x68);
 
 #endif

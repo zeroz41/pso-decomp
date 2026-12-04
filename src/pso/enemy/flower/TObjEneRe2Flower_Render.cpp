@@ -168,7 +168,7 @@ void TObjEneRe2Flower::render() {
 }
 
 void update_effect_sequence(NJS_OBJECT *) {
-    switch ((s32) re2_flower_node_index) {
+    switch ((s32)re2_flower_node_index) {
     case 1:
         rotate_matrix_y(0, re2_flower_node_yaw);
         break;
@@ -182,9 +182,11 @@ void update_effect_sequence(NJS_OBJECT *) {
     re2_flower_node_index += 1;
 }
 
-void TObjEneRe2Flower::run_demo_task() {  }
+void TObjEneRe2Flower::run_demo_task() {}
 
-void TObjEneRe2Flower::notify_bomb_hit() { flags |= 0x2; }
+void TObjEneRe2Flower::notify_bomb_hit() {
+    flags |= 0x2;
+}
 
 void TObjEneRe2Flower::state_self_destruct(s32 reason) {
     s32 step;

@@ -10,18 +10,17 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "pso/player/PlayerSlots.h"
 
-
 const char *TWindowSetLevelUp::class_name = "TWindowSetLevelUp";
 
-void TWindowShop::set_capacity(s32 capacity) { this->capacity = capacity; }
-
+void TWindowShop::set_capacity(s32 capacity) {
+    this->capacity = capacity;
+}
 
 void PlayerLevelStats::copy_stat_block(const PlayerLevelStats *src) {
     __memcpy(this, src, sizeof(PlayerRequirementStats));
     hp_max = src->hp_max;
     tp_max = src->tp_max;
 }
-
 
 TWindowSetLevelUp::TWindowSetLevelUp(TObject *parent, const PlayerLevelStats *stats, s32 client) : TObject(parent) {
     m_name = class_name;
@@ -31,8 +30,7 @@ TWindowSetLevelUp::TWindowSetLevelUp(TObject *parent, const PlayerLevelStats *st
     state = 0;
 }
 
-TWindowSetLevelUp::~TWindowSetLevelUp() {
-}
+TWindowSetLevelUp::~TWindowSetLevelUp() {}
 
 void TWindowSetLevelUp::run_task() {
     if (timer-- <= 0) {
@@ -40,7 +38,7 @@ void TWindowSetLevelUp::run_task() {
     }
 }
 
-void TWindowSetLevelUp::render() {  }
+void TWindowSetLevelUp::render() {}
 
 void TWindowSetLevelUp::update_stat_messages() {
     TObjPlayer *player;

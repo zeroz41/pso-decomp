@@ -52,6 +52,7 @@ public:
     void store_position();
     PositionPlacementQueue *queue;
 };
+
 LAYOUT_ASSERT(TPositionSearch_size, sizeof(TPositionSearch) == 0x58);
 
 // Finds the spot for a pending item drop, then drops the item there.
@@ -66,6 +67,7 @@ public:
     PendingItemDrop *get_record();
     ItemDropQueue *queue;
 };
+
 LAYOUT_ASSERT(TItemDropSearch_size, sizeof(TItemDropSearch) == 0x58);
 
 #endif

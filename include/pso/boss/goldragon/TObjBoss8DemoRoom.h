@@ -13,6 +13,7 @@ public:
     virtual ~TObjBoss8DemoRoom();
     virtual void run_task();
     virtual void render();
+
 public:
     static void free_static_instance();
     static void load_resource();

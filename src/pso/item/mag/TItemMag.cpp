@@ -52,12 +52,11 @@ s8 **item_mag_motion_tables;
 MagFollowParameters *item_mag_motions;
 
 // The mag levels at which it takes its first, second and third forms.
-static const s32 evolution_levels[3] = {10, 35, 50};
+static const s32 evolution_levels[3] = { 10, 35, 50 };
 // The rare forms evolve_rare_form picks: by the owner's class (6 apart)
 // and section id (2 apart), the second of each pair for a female owner.
 static const u8 rare_forms[18] = {
-    0x39, 0x3B, 0x3A, 0x3B, 0x3A, 0x3B, 0x3D, 0x3C, 0x3D,
-    0x3C, 0x3D, 0x3E, 0x41, 0x3F, 0x41, 0x40, 0x41, 0x40,
+    0x39, 0x3B, 0x3A, 0x3B, 0x3A, 0x3B, 0x3D, 0x3C, 0x3D, 0x3C, 0x3D, 0x3E, 0x41, 0x3F, 0x41, 0x40, 0x41, 0x40,
 };
 
 s32 MagNodeOscillationState::is_disabled() {
@@ -179,6 +178,7 @@ s32 MagStats::has_photon_blast(u8 blast) {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+
 void MagStats::add_def(s16 amount) {
     s16 progress;
     s16 level;
@@ -200,10 +200,12 @@ void MagStats::add_def(s16 amount) {
         }
     }
 }
+
 #pragma pop
 
 #pragma push
 #pragma opt_propagation off
+
 void MagStats::add_pow(s16 amount) {
     s16 progress;
     s16 level;
@@ -225,11 +227,13 @@ void MagStats::add_pow(s16 amount) {
         }
     }
 }
+
 #pragma pop
 
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+
 void MagStats::add_dex(s16 amount) {
     s16 progress;
     s16 level;
@@ -251,10 +255,12 @@ void MagStats::add_dex(s16 amount) {
         }
     }
 }
+
 #pragma pop
 
 #pragma push
 #pragma opt_propagation off
+
 void MagStats::add_mind(s16 amount) {
     s16 progress;
     s16 level;
@@ -276,6 +282,7 @@ void MagStats::add_mind(s16 amount) {
         }
     }
 }
+
 #pragma pop
 
 void MagStats::add_iq(s32 amount) {
@@ -328,20 +335,37 @@ void MagStats::add_photon_blast(u8 blast) {
     }
 }
 
-u32 MagOwnerWatch::test_flags(u32 mask) { return flags & mask; }
-void MagOwnerWatch::set_flags(u32 mask) { flags |= mask; }
-void MagOwnerWatch::clear_flags(u32 mask) { flags &= ~mask; }
+u32 MagOwnerWatch::test_flags(u32 mask) {
+    return flags & mask;
+}
 
-int PlayerScaleState::is_scaled() { return flags.test_flags_any(1); }
-f32 PlayerScaleState::get_scalar() { return scalar; }
+void MagOwnerWatch::set_flags(u32 mask) {
+    flags |= mask;
+}
 
-s32 ProtectionTimer::get_frames() { return frames; }
+void MagOwnerWatch::clear_flags(u32 mask) {
+    flags &= ~mask;
+}
+
+int PlayerScaleState::is_scaled() {
+    return flags.test_flags_any(1);
+}
+
+f32 PlayerScaleState::get_scalar() {
+    return scalar;
+}
+
+s32 ProtectionTimer::get_frames() {
+    return frames;
+}
 
 void PhotonBlastGauge::clear_charge() {
     charge = 0.0f;
 }
 
-f32 PhotonBlastGauge::get_charge() { return charge; }
+f32 PhotonBlastGauge::get_charge() {
+    return charge;
+}
 
 void PhotonBlastGauge::set_blast_level(s16 blast, s8 level) {
     blast_levels[blast] = level;
@@ -354,10 +378,22 @@ s32 TObjChara::is_in_fixed_pose() {
 s32 TObjPlayer::get_photon_blast_charge() {
     return photon_blast_gauge.get_charge();
 }
-int TObjPlayer::is_frozen() { return (state_flags >> 9) & 1; }
-s16 MagStats::get_synchro() { return synchro; }
-s16 MagStats::get_iq() { return iq; }
-u8 MagStats::get_color() { return color; }
+
+int TObjPlayer::is_frozen() {
+    return (state_flags >> 9) & 1;
+}
+
+s16 MagStats::get_synchro() {
+    return synchro;
+}
+
+s16 MagStats::get_iq() {
+    return iq;
+}
+
+u8 MagStats::get_color() {
+    return color;
+}
 
 void MagNodeOscillationState::copy_from(MagNodeOscillationState *src) {
     flags = src->flags;
@@ -367,20 +403,49 @@ void MagNodeOscillationState::copy_from(MagNodeOscillationState *src) {
     maximum = src->maximum;
 }
 
-void MagNodeOscillationState::disable() { flags = -32; }
-int TItemMag::is_local() { return state & MAG_LOCAL; }
+void MagNodeOscillationState::disable() {
+    flags = -32;
+}
 
-s16 TItemMag::get_def_level() { return stats.get_def_level(); }
-s16 TItemMag::get_pow_level() { return stats.get_pow_level(); }
-s16 TItemMag::get_dex_level() { return stats.get_dex_level(); }
-s16 TItemMag::get_mind_level() { return stats.get_mind_level(); }
-s16 TItemMag::get_iq() { return stats.iq; }
-s16 TItemMag::get_synchro() { return stats.synchro; }
-u32 TItemMagSub::test_flags(u32 mask) { return flags & mask; }
+int TItemMag::is_local() {
+    return state & MAG_LOCAL;
+}
 
-int TItemMagSub::is_growth_inactive() { return test_flags(0x40) == 0; }
+s16 TItemMag::get_def_level() {
+    return stats.get_def_level();
+}
 
-void TItemMagSub::scale_owner_height(f32 factor) { owner_height_scale *= factor; }
+s16 TItemMag::get_pow_level() {
+    return stats.get_pow_level();
+}
+
+s16 TItemMag::get_dex_level() {
+    return stats.get_dex_level();
+}
+
+s16 TItemMag::get_mind_level() {
+    return stats.get_mind_level();
+}
+
+s16 TItemMag::get_iq() {
+    return stats.iq;
+}
+
+s16 TItemMag::get_synchro() {
+    return stats.synchro;
+}
+
+u32 TItemMagSub::test_flags(u32 mask) {
+    return flags & mask;
+}
+
+int TItemMagSub::is_growth_inactive() {
+    return test_flags(0x40) == 0;
+}
+
+void TItemMagSub::scale_owner_height(f32 factor) {
+    owner_height_scale *= factor;
+}
 
 void TItemMagSub::set_model(NJS_OBJECT *model_arg, NJS_TEXLIST *textures_arg, NJS_MOTION *animation_arg) {
     model = model_arg;
@@ -399,9 +464,13 @@ void TItemMagSub::set_material_node(s32 node, NJS_ARGB *parameters) {
     }
 }
 
-void TItemMagSub::set_node_id(s32 index, s32 id) { node_ids[index] = id; }
+void TItemMagSub::set_node_id(s32 index, s32 id) {
+    node_ids[index] = id;
+}
 
-void TItemMagSub::set_flags(u32 value) { flags |= value; }
+void TItemMagSub::set_flags(u32 value) {
+    flags |= value;
+}
 
 void TItemMag::load_data_files() {
     s32 i;
@@ -459,6 +528,7 @@ TItem *TItemMag::create(u8 *item) {
 
 #pragma push
 #pragma opt_common_subs off
+
 TItemMag::TItemMag(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     s32 i;
     stats.init();
@@ -477,6 +547,7 @@ TItemMag::TItemMag(TObject *parent, u8 *item) : TItemEquipBase(parent, item) {
     }
     load_param_record();
 }
+
 #pragma pop
 
 TItemMag::~TItemMag() {}
@@ -612,7 +683,9 @@ void TItemMag::update_owned() {
     }
 }
 
-void TItemMag::update_in_inventory() { tick_fullness_timer(); }
+void TItemMag::update_in_inventory() {
+    tick_fullness_timer();
+}
 
 void TItemMag::update_equipped() {
     s8 events;
@@ -812,7 +885,9 @@ void TItemMag::start_action(s32 action) {
     set_subs_visible(1);
 }
 
-void TItemMag::activate_effect(s32 action) { start_action(action); }
+void TItemMag::activate_effect(s32 action) {
+    start_action(action);
+}
 
 s32 TItemMag::apply_feed(MagStats *change) {
     TItem *weapon;
@@ -1611,7 +1686,9 @@ void TItemMag::set_action_motion() {
     }
 }
 
-s32 TItemMag::get_model_variant() { return 0; }
+s32 TItemMag::get_model_variant() {
+    return 0;
+}
 
 void TItemMag::evolve_special_form(u8 kind) {
     u8 before;
@@ -1838,7 +1915,8 @@ void TItemMag::snap_to_owner() {
     for (i = 0; i != 2; i++) {
         if (children[i] != NULL) {
             children[i]->set_flags(2);
-            TItemAttacker::spawn_item_timer(children[i], (ItemTimerCallback)TItemMagSub::clear_optional_oscillation_flag, 30);
+            TItemAttacker::spawn_item_timer(children[i],
+                                            (ItemTimerCallback)TItemMagSub::clear_optional_oscillation_flag, 30);
         }
     }
 }
@@ -1857,6 +1935,7 @@ void TItemMag::carry_over_stats(TItemData *data, TItem *mag) {
 
 #pragma push
 #pragma opt_lifetimes off
+
 void TItemMag::resolve_color() {
     u8 color;
 
@@ -1874,4 +1953,5 @@ void TItemMag::resolve_color() {
     }
     stats.color = color;
 }
+
 #pragma pop

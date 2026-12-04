@@ -22,12 +22,12 @@ public:
     virtual void render();
     // run_task's demo-mode step, empty in this build.
     void run_task_stub();
-    s32 object_state;           // the object's state (TODoorBase: DOOR_CLOSED..DOOR_CLOSING); compared signed
-    f32 animation_frame;        // the motion frame update_anim_phase advances
-    f32 animation_end_frame;    // where animation_frame wraps
-    f32 animation_step;         // frames per update
-    NJS_MOTION *motion;    // the looped motion, NULL for a static model
-    f32 view_range;             // range classify_actor_view_detail is asked with
+    s32 object_state;        // the object's state (TODoorBase: DOOR_CLOSED..DOOR_CLOSING); compared signed
+    f32 animation_frame;     // the motion frame update_anim_phase advances
+    f32 animation_end_frame; // where animation_frame wraps
+    f32 animation_step;      // frames per update
+    NJS_MOTION *motion;      // the looped motion, NULL for a static model
+    f32 view_range;          // range classify_actor_view_detail is asked with
     f32 model_radius;
 };
 

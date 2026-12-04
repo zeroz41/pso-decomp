@@ -29,13 +29,15 @@ void *youlla_photon_blast_buffer_pair;
 #include <ginja/MatrixStack.h>
 
 TObjMotionAction photon_blast_youlla_params[2] = {
-    {MOTION_MODE_ONCE, 0, 7, 1.0f, 0},
-    {MOTION_MODE_LOOP, 0, 14, 1.0f, 0},
+    { MOTION_MODE_ONCE, 0, 7, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 14, 1.0f, 0 },
 };
 
-void create_youlla_photon_blast_model(void) {  }
+void create_youlla_photon_blast_model(void) {}
 
-void destroy_youlla_photon_blast_model(void) { youlla_photon_blast_buffer_pair = NULL; }
+void destroy_youlla_photon_blast_model(void) {
+    youlla_photon_blast_buffer_pair = NULL;
+}
 
 TPhotonYoulla::TPhotonYoulla(PhotonSummonParams *params) {
     TObjCollidable *owner_object;

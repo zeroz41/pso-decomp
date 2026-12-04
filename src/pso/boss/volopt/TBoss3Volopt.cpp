@@ -62,7 +62,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-
 static const char *bm_boss3_volopt_model_names[] = {
     "fe_obj_hira_kage.nj",
     "fe_obj_vo_mo_dai_aka.gj",
@@ -93,24 +92,12 @@ static const char *bm_boss3_volopt_model_names[] = {
 };
 
 static const char *bm_boss3_volopt_motion_names[] = {
-    "attack_me5p01_y_all.njm",
-    "b_attack_me5p02_y_all.njm",
-    "damage_me5_y_all.njm",
-    "damage_me5p01_y_all.njm",
-    "damage_me5p02_y_all.njm",
-    "death_me5p02_y_all.njm",
-    "fs_obj_hiraishin_a.njm",
-    "fs_obj_hiraishin_b.njm",
-    "fs_obj_hiraishin_c.njm",
-    "f_attack_me5p02_y_all.njm",
-    "l_attack_me5p02_y_all.njm",
-    "r_attack_me5p02_y_all.njm",
-    "start_me5p01_y_all.njm",
-    "start_me5p02_y_all.njm",
-    "wait_me5_y_all.njm",
-    "wait_me5p01_y_all.njm",
-    "wait_me5p02_y_all.njm",
-    NULL,
+    "attack_me5p01_y_all.njm",   "b_attack_me5p02_y_all.njm", "damage_me5_y_all.njm",
+    "damage_me5p01_y_all.njm",   "damage_me5p02_y_all.njm",   "death_me5p02_y_all.njm",
+    "fs_obj_hiraishin_a.njm",    "fs_obj_hiraishin_b.njm",    "fs_obj_hiraishin_c.njm",
+    "f_attack_me5p02_y_all.njm", "l_attack_me5p02_y_all.njm", "r_attack_me5p02_y_all.njm",
+    "start_me5p01_y_all.njm",    "start_me5p02_y_all.njm",    "wait_me5_y_all.njm",
+    "wait_me5p01_y_all.njm",     "wait_me5p02_y_all.njm",     NULL,
 };
 
 static BmlResourceDescriptor bm_boss3_volopt_resource_descriptor = {
@@ -147,44 +134,33 @@ static const char *bm_boss3_volopt_ap_model_names[] = {
 };
 
 static const char *bm_boss3_volopt_ap_motion_names[] = {
-    "attack_me5p01_y_all.njm",
-    "b_attack_me5p02_y_all.njm",
-    "damage_me5_y_all.njm",
-    "damage_me5p01_y_all.njm",
-    "damage_me5p02_y_all.njm",
-    "death_me5p02_y_all.njm",
-    "fs_obj_hiraishin_a.njm",
-    "fs_obj_hiraishin_b.njm",
-    "fs_obj_hiraishin_c.njm",
-    "f_attack_me5p02_y_all.njm",
-    "l_attack_me5p02_y_all.njm",
-    "r_attack_me5p02_y_all.njm",
-    "start_me5p01_y_all.njm",
-    "start_me5p02_y_all.njm",
-    "wait_me5_y_all.njm",
-    "wait_me5p01_y_all.njm",
-    "wait_me5p02_y_all.njm",
-    NULL,
+    "attack_me5p01_y_all.njm",   "b_attack_me5p02_y_all.njm", "damage_me5_y_all.njm",
+    "damage_me5p01_y_all.njm",   "damage_me5p02_y_all.njm",   "death_me5p02_y_all.njm",
+    "fs_obj_hiraishin_a.njm",    "fs_obj_hiraishin_b.njm",    "fs_obj_hiraishin_c.njm",
+    "f_attack_me5p02_y_all.njm", "l_attack_me5p02_y_all.njm", "r_attack_me5p02_y_all.njm",
+    "start_me5p01_y_all.njm",    "start_me5p02_y_all.njm",    "wait_me5_y_all.njm",
+    "wait_me5p01_y_all.njm",     "wait_me5p02_y_all.njm",     NULL,
 };
 
 static BmlResourceDescriptor bm_boss3_volopt_ap_resource_descriptor = {
     "bm_boss3_volopt_ap.bml", bm_boss3_volopt_ap_model_names, bm_boss3_volopt_ap_motion_names, 25, 17,
 };
 
-static u16 volopt_target_entity_ids[6] = {NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID};
+static u16 volopt_target_entity_ids[6] = { NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID,
+                                           NO_ENTITY_ID, NO_ENTITY_ID, NO_ENTITY_ID };
 static Vec boss3_volopt_intro_camera_poses[4] = {
-    {0.0f, 20.0f, -4890.0f},
-    {0.0f, 20.0f, -6000.0f},
-    {0.0f, 20.0f, -4890.0f},
-    {0.0f, 20.0f, -6000.0f},
+    { 0.0f, 20.0f, -4890.0f },
+    { 0.0f, 20.0f, -6000.0f },
+    { 0.0f, 20.0f, -4890.0f },
+    { 0.0f, 20.0f, -6000.0f },
 };
 static Vec volopt_phase2_player_positions[4] = {
-    {0.0f, 0.0f, -5090.0f},
-    {0.0f, 0.0f, -4910.0f},
-    {-90.0f, 0.0f, -5000.0f},
-    {90.0f, 0.0f, -5000.0f},
+    { 0.0f, 0.0f, -5090.0f },
+    { 0.0f, 0.0f, -4910.0f },
+    { -90.0f, 0.0f, -5000.0f },
+    { 90.0f, 0.0f, -5000.0f },
 };
-static s32 volopt_phase2_player_angles[4] = {0, ANGLE_DEGREES(180), ANGLE_DEGREES(90), ANGLE_DEGREES(270)};
+static s32 volopt_phase2_player_angles[4] = { 0, ANGLE_DEGREES(180), ANGLE_DEGREES(90), ANGLE_DEGREES(270) };
 
 u16 volopt_cage_id = NO_ENTITY_ID;
 s32 volopt_cage_group = 0xFFFF;
@@ -481,7 +457,8 @@ void TBoss3Volopt::dispatch_mode() {
             boss3_volopt_seq2_camera_target.x = 0.0f;
             boss3_volopt_seq2_camera_target.y = camera->target_y;
             boss3_volopt_seq2_camera_target.z = camera->target_z;
-            request_follow_camera_offsets(&boss3_volopt_seq2_camera_position, &boss3_volopt_seq2_camera_target, CAMERA_ALL_VIEWS);
+            request_follow_camera_offsets(&boss3_volopt_seq2_camera_position, &boss3_volopt_seq2_camera_target,
+                                          CAMERA_ALL_VIEWS);
         }
         break;
     case 3:
@@ -502,7 +479,8 @@ void TBoss3Volopt::dispatch_mode() {
             boss3_volopt_seq4_camera_target.x = 0.0f;
             boss3_volopt_seq4_camera_target.y = camera->target_y;
             boss3_volopt_seq4_camera_target.z = camera->target_z;
-            request_follow_camera_offsets(&boss3_volopt_seq4_camera_position, &boss3_volopt_seq4_camera_target, CAMERA_ALL_VIEWS);
+            request_follow_camera_offsets(&boss3_volopt_seq4_camera_position, &boss3_volopt_seq4_camera_target,
+                                          CAMERA_ALL_VIEWS);
         }
         break;
     case 5:
@@ -537,7 +515,8 @@ void TBoss3Volopt::move_to_arena(s32 phase2) {
         if (phase2 != 0) {
             for (i = 0; i < registered_player_count; i++) {
                 player = TObjPlayer::get_player_data(i);
-                if (player != NULL && get_entity_id_kind(player->get_entity_id()) == FIRST_PLAYER_ID && player->get_area() == AREA_VOL_OPT) {
+                if (player != NULL && get_entity_id_kind(player->get_entity_id()) == FIRST_PLAYER_ID &&
+                    player->get_area() == AREA_VOL_OPT) {
                     send_position(player, &volopt_phase2_player_positions[i], volopt_phase2_player_angles[i]);
                 }
             }
@@ -561,136 +540,136 @@ void TBoss3Volopt::select_phase1_attack() {
     s32 count_v1;
 
     if (are_p01s_idle() && find_nearest_visible_player(this, 0, 400.0f) != NO_ENTITY_ID) {
-    if (attack_delay > 0) {
-        attack_delay--;
-    } else if (is_v2_mode()) {
-        switch (attack_step) {
-        case 0:
-            found = 0;
-            for (i = 0; i < 6; i++) {
-                if (volopt_target_slot_used[i * 4] == 0) {
-                    found = 1;
+        if (attack_delay > 0) {
+            attack_delay--;
+        } else if (is_v2_mode()) {
+            switch (attack_step) {
+            case 0:
+                found = 0;
+                for (i = 0; i < 6; i++) {
+                    if (volopt_target_slot_used[i * 4] == 0) {
+                        found = 1;
+                    }
                 }
-            }
-            if (found != 0) {
-                if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_mode_0()) {
-                    moves = (s32)(2.0f * random_ratio()) + 2;
-                    move_core.init();
-                    move_core.header.entity_id = entity_id;
-                    move_core.action = 0;
-                    move_core.param = core_slot;
-                    move_core.moves = moves;
-                    move_core.send();
-                    core_slot -= moves;
-                    if (core_slot < 0) {
-                        core_slot += 6;
+                if (found != 0) {
+                    if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_mode_0()) {
+                        moves = (s32)(2.0f * random_ratio()) + 2;
+                        move_core.init();
+                        move_core.header.entity_id = entity_id;
+                        move_core.action = 0;
+                        move_core.param = core_slot;
+                        move_core.moves = moves;
+                        move_core.send();
+                        core_slot -= moves;
+                        if (core_slot < 0) {
+                            core_slot += 6;
+                        }
+                        attack_delay = 30;
+                        attack_step = 1;
+                    }
+                } else {
+                    attack_step = 2;
+                }
+                break;
+            case 1:
+                if (boss3_volopt_core_active_flag != 0) {
+                    attack_step = 2;
+                }
+                break;
+            case 2:
+                breakup_tries = 0;
+                volopt_breakup_flag = 0;
+                attack_step = 3;
+                break;
+            case 3:
+                if (volopt_breakup_flag == 1 || breakup_tries >= 2) {
+                    volopt_breakup_flag = 1;
+                    release_core.init();
+                    release_core.header.entity_id = entity_id;
+                    release_core.action = 1;
+                    release_core.send();
+                    attack_step = 0;
+                    attack_delay = 30;
+                } else {
+                    breakup_tries++;
+                    count = shuffle_p01_order();
+                    attack.init();
+                    attack.header.entity_id = entity_id;
+                    attack.count = max_targets < count ? max_targets : count;
+                    attack.tech = 3.0f * random_ratio();
+                    move_data(attack.order, volopt_p01_order, sizeof(volopt_p01_order));
+                    attack.send();
+                    if (max_targets < 5) {
+                        max_targets++;
                     }
                     attack_delay = 30;
-                    attack_step = 1;
                 }
-            } else {
-                attack_step = 2;
+                break;
             }
-            break;
-        case 1:
-            if (boss3_volopt_core_active_flag != 0) {
-                attack_step = 2;
-            }
-            break;
-        case 2:
-            breakup_tries = 0;
-            volopt_breakup_flag = 0;
-            attack_step = 3;
-            break;
-        case 3:
-            if (volopt_breakup_flag == 1 || breakup_tries >= 2) {
-                volopt_breakup_flag = 1;
-                release_core.init();
-                release_core.header.entity_id = entity_id;
-                release_core.action = 1;
-                release_core.send();
-                attack_step = 0;
-                attack_delay = 30;
-            } else {
-                breakup_tries++;
-                count = shuffle_p01_order();
-                attack.init();
-                attack.header.entity_id = entity_id;
-                attack.count = max_targets < count ? max_targets : count;
-                attack.tech = 3.0f * random_ratio();
-                move_data(attack.order, volopt_p01_order, sizeof(volopt_p01_order));
-                attack.send();
-                if (max_targets < 5) {
-                    max_targets++;
+        } else {
+            switch (attack_step) {
+            case 0:
+                found = 0;
+                for (i = 0; i < 6; i++) {
+                    if (volopt_target_slot_used[i * 4] == 0) {
+                        found = 1;
+                    }
                 }
-                attack_delay = 30;
-            }
-            break;
-        }
-    } else {
-        switch (attack_step) {
-        case 0:
-            found = 0;
-            for (i = 0; i < 6; i++) {
-                if (volopt_target_slot_used[i * 4] == 0) {
-                    found = 1;
+                if (found != 0) {
+                    if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_mode_0()) {
+                        moves = (s32)(2.0f * random_ratio()) + 2;
+                        move_core_v1.init();
+                        move_core_v1.header.entity_id = entity_id;
+                        move_core_v1.action = 0;
+                        move_core_v1.param = core_slot;
+                        move_core_v1.moves = moves;
+                        move_core_v1.send();
+                        core_slot -= moves;
+                        if (core_slot < 0) {
+                            core_slot += 6;
+                        }
+                        attack_delay = 30;
+                        attack_step = 1;
+                    }
+                } else {
+                    attack_step = 2;
                 }
-            }
-            if (found != 0) {
-                if ((core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id)) != NULL && core->is_mode_0()) {
-                    moves = (s32)(2.0f * random_ratio()) + 2;
-                    move_core_v1.init();
-                    move_core_v1.header.entity_id = entity_id;
-                    move_core_v1.action = 0;
-                    move_core_v1.param = core_slot;
-                    move_core_v1.moves = moves;
-                    move_core_v1.send();
-                    core_slot -= moves;
-                    if (core_slot < 0) {
-                        core_slot += 6;
+                break;
+            case 1:
+                if (boss3_volopt_core_active_flag != 0) {
+                    attack_step = 2;
+                }
+                break;
+            case 2:
+                breakup_tries = 0;
+                volopt_breakup_flag = 0;
+                attack_step = 3;
+                break;
+            case 3:
+                if (volopt_breakup_flag == 1 || breakup_tries >= 2) {
+                    volopt_breakup_flag = 1;
+                    release_core_v1.init();
+                    release_core_v1.header.entity_id = entity_id;
+                    release_core_v1.action = 1;
+                    release_core_v1.send();
+                    attack_step = 0;
+                    attack_delay = 30;
+                } else {
+                    breakup_tries++;
+                    count_v1 = shuffle_p01_order();
+                    targets.init();
+                    targets.header.entity_id = entity_id;
+                    targets.count = max_targets < count_v1 ? max_targets : count_v1;
+                    move_data(targets.order, volopt_p01_order, sizeof(volopt_p01_order));
+                    targets.send();
+                    if (max_targets < 5) {
+                        max_targets++;
                     }
                     attack_delay = 30;
-                    attack_step = 1;
                 }
-            } else {
-                attack_step = 2;
+                break;
             }
-            break;
-        case 1:
-            if (boss3_volopt_core_active_flag != 0) {
-                attack_step = 2;
-            }
-            break;
-        case 2:
-            breakup_tries = 0;
-            volopt_breakup_flag = 0;
-            attack_step = 3;
-            break;
-        case 3:
-            if (volopt_breakup_flag == 1 || breakup_tries >= 2) {
-                volopt_breakup_flag = 1;
-                release_core_v1.init();
-                release_core_v1.header.entity_id = entity_id;
-                release_core_v1.action = 1;
-                release_core_v1.send();
-                attack_step = 0;
-                attack_delay = 30;
-            } else {
-                breakup_tries++;
-                count_v1 = shuffle_p01_order();
-                targets.init();
-                targets.header.entity_id = entity_id;
-                targets.count = max_targets < count_v1 ? max_targets : count_v1;
-                move_data(targets.order, volopt_p01_order, sizeof(volopt_p01_order));
-                targets.send();
-                if (max_targets < 5) {
-                    max_targets++;
-                }
-                attack_delay = 30;
-            }
-            break;
         }
-    }
     }
 }
 
@@ -984,13 +963,12 @@ void TBoss3Volopt::update_intro_cutscene() {
             next_action = 2;
         }
         break;
-    case -1:
-        {
-            TBoss3VoloptHiraisin *hiraisin = (TBoss3VoloptHiraisin *)find_entity_by_id(volopt_hiraisin_id);
-            if (hiraisin != NULL) {
-                hiraisin->include_in_lock_on();
-            }
+    case -1: {
+        TBoss3VoloptHiraisin *hiraisin = (TBoss3VoloptHiraisin *)find_entity_by_id(volopt_hiraisin_id);
+        if (hiraisin != NULL) {
+            hiraisin->include_in_lock_on();
         }
+    }
         TWindowCtrl::unsuppress_all_slots();
         restore_player_cameras();
         release_players_from_cutscene();
@@ -1111,13 +1089,12 @@ void TBoss3Volopt::update_phase2_intro() {
             return;
         }
         break;
-    case -1:
-        {
-            TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
-            if (p02 != NULL) {
-                p02->include_in_lock_on();
-            }
+    case -1: {
+        TBoss3VoloptP02 *p02 = (TBoss3VoloptP02 *)find_entity_by_id(volopt_p02_id);
+        if (p02 != NULL) {
+            p02->include_in_lock_on();
         }
+    }
         TWindowCtrl::unsuppress_all_slots();
         release_players_from_cutscene();
         break;
@@ -1155,6 +1132,7 @@ void TBoss3Volopt::update_phase2() {
 #pragma push
 #pragma opt_lifetimes off
 #pragma fp_contract on
+
 void TBoss3Volopt::spawn_parts() {
     s32 timer;
     s32 i;
@@ -1181,6 +1159,7 @@ void TBoss3Volopt::spawn_parts() {
         break;
     }
 }
+
 #pragma fp_contract reset
 #pragma pop
 
@@ -1231,6 +1210,7 @@ BOOL TBoss3Volopt::is_dead() {
 
 #pragma push
 #pragma opt_lifetimes off
+
 s32 TBoss3Volopt::shuffle_p01_order() {
     s32 count;
     s32 i;
@@ -1260,6 +1240,7 @@ s32 TBoss3Volopt::shuffle_p01_order() {
     }
     return count;
 }
+
 #pragma pop
 
 void TBoss3Volopt::set_primary_p01s(s32 count) {
@@ -1296,11 +1277,16 @@ void TBoss3Volopt::push_actors_out(s32 phase2) {
     center_z = (f32)((phase2 != 0) ? -5000 : 0);
     for (i = registered_player_count + registered_enemy_count; i < entity_table_count; i++) {
         actor = TObjPlayer::get_player_data(i);
-        if (actor == NULL) continue;
-        if (actor->bodies == NULL) continue;
-        if (actor->check_value_equals(TOCapsuleAncient01::class_name)) continue;
-        if (actor->check_value_equals(door_vo_ship_class_name)) continue;
-        if (!(actor->bodies->flags & 0x20000)) continue;
+        if (actor == NULL)
+            continue;
+        if (actor->bodies == NULL)
+            continue;
+        if (actor->check_value_equals(TOCapsuleAncient01::class_name))
+            continue;
+        if (actor->check_value_equals(door_vo_ship_class_name))
+            continue;
+        if (!(actor->bodies->flags & 0x20000))
+            continue;
         if (fabs_float(actor->position.z - center_z) > 1000.0f) {
             Vec pos = *&actor->position;
             pos.z += (f32)((phase2 != 0) ? -5000 : 5000);

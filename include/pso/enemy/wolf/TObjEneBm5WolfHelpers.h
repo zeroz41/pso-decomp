@@ -12,7 +12,7 @@
 #include "pso/enemy/wolf/TObjEneBm5Wolf.h"
 
 SHARED_INLINE s32 actor_rand_int(TObjChara *actor, s32 range) {
-    return (s32) ((f32) range * actor->random_ratio());
+    return (s32)((f32)range * actor->random_ratio());
 }
 
 #endif

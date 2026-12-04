@@ -10,7 +10,7 @@ struct BmlResource;
 
 // A sound the camera plays once per motion loop, when its frame comes up.
 struct CameraSoundEvent {
-    Vec position;  // relative to the camera until init_sound_events places it
+    Vec position; // relative to the camera until init_sound_events places it
     f32 frame;
     s32 sound_id;
     u32 played;
@@ -39,8 +39,8 @@ struct TObjCamera : public TObjMapObject {
     static BmlResource *model_resource;
     static s32 node_scan_index; // the model node record_lamp_positions is at
 
-    s32 lights_visible;  // 1 while the local player is near enough to see its lights
-    TEffStarLight2D *lights[8];  // its TEffStarLight2D lights, none in split screen
+    s32 lights_visible;         // 1 while the local player is near enough to see its lights
+    TEffStarLight2D *lights[8]; // its TEffStarLight2D lights, none in split screen
     CameraSoundEvent sound_events[8];
 };
 

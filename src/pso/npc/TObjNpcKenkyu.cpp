@@ -16,7 +16,8 @@
 
 const char *bm_npc_kenkyu_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_npc_kenkyu_model_names[2] = { "kenkyu_body.nj", NULL };
-BmlResourceDescriptor bm_npc_kenkyu_resource_descriptor = { "bm_npc_kenkyu.bml", bm_npc_kenkyu_model_names, bm_npc_kenkyu_motion_names, 1, 0 };
+BmlResourceDescriptor bm_npc_kenkyu_resource_descriptor = { "bm_npc_kenkyu.bml", bm_npc_kenkyu_model_names,
+                                                            bm_npc_kenkyu_motion_names, 1, 0 };
 const char *TObjNpcKenkyu::name = "TObjNpcKenkyu";
 BmlResource *TObjNpcKenkyu::static_model;
 

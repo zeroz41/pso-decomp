@@ -8,9 +8,14 @@
 #include "pso/network/TLobbyAutoReply.h"
 
 s32 auto_reply_flags;
-void reset_auto_reply_flags_callback(void* p) { reset_auto_reply_flags(p); }
 
-void clear_auto_reply_flags(void* p) { reset_auto_reply_flags(p); }
+void reset_auto_reply_flags_callback(void *p) {
+    reset_auto_reply_flags(p);
+}
+
+void clear_auto_reply_flags(void *p) {
+    reset_auto_reply_flags(p);
+}
 
 void reset_auto_reply_flags(void *p) {
     auto_reply_flags = 0;
@@ -36,7 +41,9 @@ s32 set_flag_bit0(s32 enabled) {
     return 1;
 }
 
-int get_flag_bit0() { return (auto_reply_flags & 0x1); }
+int get_flag_bit0() {
+    return (auto_reply_flags & 0x1);
+}
 
 void set_short_mail_text(char *text) {
     char *mail_text;

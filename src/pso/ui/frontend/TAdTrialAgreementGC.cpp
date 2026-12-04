@@ -42,9 +42,7 @@ TAdTrialAgreementGC::TAdTrialAgreementGC(TObject *parent) : TAdAgreementBaseGC(p
     scroll_window = new TAdScrollWinGC(this, 1, 0);
 }
 
-TAdTrialAgreementGC::~TAdTrialAgreementGC() {
-
-}
+TAdTrialAgreementGC::~TAdTrialAgreementGC() {}
 
 void TAdTrialAgreementGC::run_task() {
     update_state();
@@ -79,10 +77,21 @@ void TAdTrialAgreementGC::wait_for_load() {
         render_tick();
     }
 }
-void TAdTrialAgreementGC::on_closing() { if (scroll_window != NULL) { scroll_window->close_window(); scroll_window = NULL; } }
-void TAdTrialAgreementGC::on_agree() { TAdMultiChgGameModeGC::open_time_set_scene(); }
 
-void TAdTrialAgreementGC::on_decline() { request_main_phase(MAIN_PHASE_RESET); }
+void TAdTrialAgreementGC::on_closing() {
+    if (scroll_window != NULL) {
+        scroll_window->close_window();
+        scroll_window = NULL;
+    }
+}
+
+void TAdTrialAgreementGC::on_agree() {
+    TAdMultiChgGameModeGC::open_time_set_scene();
+}
+
+void TAdTrialAgreementGC::on_decline() {
+    request_main_phase(MAIN_PHASE_RESET);
+}
 
 void TAdTrialAgreementGC::render() {
     check_main_task_state();

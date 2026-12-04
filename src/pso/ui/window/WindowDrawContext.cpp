@@ -15,16 +15,24 @@ WindowDrawContext *shared_window_draw_context;
 // Window offsets per player viewport for two, three and four split-screen views (camera ids 2-4).
 // _3p/_4p names from the camera-count switch in get_viewport_offset.
 extern const NJS_POINT2 window_viewport_offset_table[2] = {
-    {0.0f, 40.0f}, {0.0f, 0.0f},
+    { 0.0f, 40.0f },
+    { 0.0f, 0.0f },
 };
 extern const NJS_POINT2 window_viewport_offset_table_3p[3] = {
-    {8.0f, 40.0f}, {0.0f, 40.0f}, {0.0f, 0.0f},
+    { 8.0f, 40.0f },
+    { 0.0f, 40.0f },
+    { 0.0f, 0.0f },
 };
 extern const NJS_POINT2 window_viewport_offset_table_4p[4] = {
-    {8.0f, 40.0f}, {0.0f, 40.0f}, {8.0f, 0.0f}, {0.0f, 0.0f},
+    { 8.0f, 40.0f },
+    { 0.0f, 40.0f },
+    { 8.0f, 0.0f },
+    { 0.0f, 0.0f },
 };
 
-void clear_shared_window_draw_context(void) { shared_window_draw_context = NULL; }
+void clear_shared_window_draw_context(void) {
+    shared_window_draw_context = NULL;
+}
 
 void TWindowCtrlMain::free_shared_draw_context() {
     if (shared_window_draw_context != NULL) {
@@ -204,7 +212,8 @@ s32 WindowDrawContext::clip_textured_quad(TexturedQuad *quad) {
 }
 
 s32 WindowDrawContext::is_point_in_bounds(TexturedQuad *quad) {
-    if ((quad->x1 < this->clip_x0) || (quad->y1 < this->clip_y0) || (quad->x0 > this->clip_x1) || (quad->y0 > this->clip_y1)) {
+    if ((quad->x1 < this->clip_x0) || (quad->y1 < this->clip_y0) || (quad->x0 > this->clip_x1) ||
+        (quad->y0 > this->clip_y1)) {
         return 0;
     }
     return 1;
@@ -217,11 +226,16 @@ void WindowDrawContext::animate_scale() {
 }
 
 void WindowDrawContext::shrink_clip_right() {
-    this->inner_w = (f32) (this->inner_w - 5.0f);
-    this->clip_x1 = (f32) (this->clip_x1 - 5.0f);
+    this->inner_w = (f32)(this->inner_w - 5.0f);
+    this->clip_x1 = (f32)(this->clip_x1 - 5.0f);
 }
 
-void WindowDrawContext::set_bounds(f32 a, f32 b, f32 c, f32 d) { clip_x0 = a; clip_y0 = b; clip_x1 = c; clip_y1 = d; }
+void WindowDrawContext::set_bounds(f32 a, f32 b, f32 c, f32 d) {
+    clip_x0 = a;
+    clip_y0 = b;
+    clip_x1 = c;
+    clip_y1 = d;
+}
 
 void WindowDrawContext::set_open_tick(s32 tick) {
     open_tick = tick;
@@ -248,6 +262,7 @@ void WindowDrawContext::apply_closing_stretch(int ticks) {
 
 #pragma push
 #pragma fp_contract on
+
 void WindowDrawContext::transform_quad(TexturedQuad *quad) {
     if (1.0f != scale[0]) {
         quad->x0 = FUSED_MUL_ADD(scale[0], quad->x0 - pivot[0], pivot[0]);
@@ -258,10 +273,12 @@ void WindowDrawContext::transform_quad(TexturedQuad *quad) {
         quad->y1 = __fmadds(scale[1], quad->y1 - pivot[1], pivot[1]);
     }
 }
+
 #pragma pop
 
 #pragma push
 #pragma fp_contract on
+
 void WindowDrawContext::scale_point_about_pivot(f32 *q) {
     if (1.0f != scale[0]) {
         q[0] = FUSED_MUL_ADD(scale[0], q[0] - pivot[0], pivot[0]);
@@ -270,4 +287,5 @@ void WindowDrawContext::scale_point_about_pivot(f32 *q) {
         q[1] = FUSED_MUL_ADD(scale[1], q[1] - pivot[1], pivot[1]);
     }
 }
+
 #pragma pop

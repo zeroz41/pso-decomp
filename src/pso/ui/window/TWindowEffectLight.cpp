@@ -22,7 +22,6 @@
 
 const char *TWindowEffectLight::class_name = "TWindowEffectLight";
 
-
 void *TWindowEffectLight::create(void *position, s16 effect_kind, u32 player_id) {
     return new TWindowEffectLight(position, effect_kind, player_id);
 }
@@ -30,7 +29,8 @@ void *TWindowEffectLight::create(void *position, s16 effect_kind, u32 player_id)
 TWindowEffectLight::TWindowEffectLight(void *position, s16 kind, u32 id) : TObject(tl_window) {
     this->m_name = TWindowEffectLight::class_name;
     copy_vec2(&x, position);
-    WindowDrawContext::adjust_pos_for_split_screen(reinterpret_cast<NJS_POINT2 *>(&x), TCameraCtrl::get_split_screen_view_index(id));
+    WindowDrawContext::adjust_pos_for_split_screen(reinterpret_cast<NJS_POINT2 *>(&x),
+                                                   TCameraCtrl::get_split_screen_view_index(id));
     effect_kind = kind;
     age = -1;
     player_id = id;
@@ -45,44 +45,44 @@ void TWindowEffectLight::run_task() {
 }
 
 void TWindowEffectLight::render() {
-  if (is_window_display_enabled() && (!is_split_screen() || ((s32)this->player_id == (s32)TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no()))))
-  {
-    begin_effect_render();
-    TCameraCtrl::restore_full_screen_view();
-    set_additive_blend();
-    begin_screen_draw(1);
-    set_texture_list(hud_texlist);
-    {
-      switch (this->effect_kind)
-      {
-        case 0:
-          draw_outline_quad(0xAA0E);
-          break;
-        case 1:
-          draw_outline_quad(0xFF2417);
-          break;
-        case 2:
-          draw_outline_quad(0xFFFFFF);
-          break;
-        case 3:
-          draw_capped_bar(20.0f);
-          break;
-        case 4:
-          draw_capped_bar(39.0f);
-          break;
-        case 5:
-          draw_capped_bar(77.0f);
-          break;
-        case 6:
-          draw_capped_bar(191.0f);
-          break;
-      }
+    if (is_window_display_enabled() &&
+        (!is_split_screen() ||
+         ((s32)this->player_id == (s32)TCameraCtrl::get_nth_view_player_id(TCameraCtrl::get_camera_no())))) {
+        begin_effect_render();
+        TCameraCtrl::restore_full_screen_view();
+        set_additive_blend();
+        begin_screen_draw(1);
+        set_texture_list(hud_texlist);
+        {
+            switch (this->effect_kind) {
+            case 0:
+                draw_outline_quad(0xAA0E);
+                break;
+            case 1:
+                draw_outline_quad(0xFF2417);
+                break;
+            case 2:
+                draw_outline_quad(0xFFFFFF);
+                break;
+            case 3:
+                draw_capped_bar(20.0f);
+                break;
+            case 4:
+                draw_capped_bar(39.0f);
+                break;
+            case 5:
+                draw_capped_bar(77.0f);
+                break;
+            case 6:
+                draw_capped_bar(191.0f);
+                break;
+            }
+        }
+        end_screen_draw();
+        set_default_alpha_blend();
+        TCameraCtrl::restore_saved_view();
+        end_effect_render();
     }
-    end_screen_draw();
-    set_default_alpha_blend();
-    TCameraCtrl::restore_saved_view();
-    end_effect_render();
-  }
 }
 
 void TWindowEffectLight::draw_outline_quad(s32 color) {
@@ -157,8 +157,10 @@ u32 TWindowEffectLight::calc_alpha() {
 
 #pragma push
 #pragma fp_contract on
+
 f32 TWindowEffectLight::calc_scale() {
     s16 frame = this->age;
     return FUSED_DIV_ADD(0.5f * (f32)frame, 8.0f, 1.0f);
 }
+
 #pragma pop

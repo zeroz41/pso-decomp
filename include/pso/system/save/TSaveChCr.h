@@ -51,6 +51,7 @@ public:
 };
 
 typedef void (TSaveChCr::*TSaveChCrStateAction)();
+
 struct TSaveChCrStateActions {
     TSaveChCrStateAction first;
     TSaveChCrStateAction task;

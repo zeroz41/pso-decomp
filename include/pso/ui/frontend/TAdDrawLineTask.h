@@ -7,6 +7,7 @@ class TAdDrawLineCtrl;
 
 union DrawLineColor {
     u32 value;
+
     struct {
         u8 alpha;
         u8 red;

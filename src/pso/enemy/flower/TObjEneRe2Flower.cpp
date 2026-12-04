@@ -54,7 +54,6 @@ s32 re2_flower_node_index;
 s32 re2_flower_node_yaw;
 Vec *re2_flower_node_points;
 
-
 EnemyMoveParams re2_flower_setup_data = { 225.0f, 0.0f, 0x200, { 0, 0, 0, 0 } };
 // The two collision part lists the constructor chooses between: the common
 // kinds, then the one is_tower_variant() selects.
@@ -68,26 +67,24 @@ CollisionBody re2_flower_tower_collision_bodies[2] = {
     { { 0.0f, 0.0f, 0.0f }, 20.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f }
 };
 
-__declspec(section ".data") const char *bm_ene_re2_flower_model_names[2] = {
-    re2_flower_model_name_re2_b_flower_root_nj, NULL
-};
+__declspec(section ".data")
+const char *bm_ene_re2_flower_model_names[2] = { re2_flower_model_name_re2_b_flower_root_nj, NULL };
 const char *bm_ene_re2_flower_motion_names[8] = {
-    re2_flower_motion_name_attack_re2_b_root_njm, re2_flower_motion_name_damege_re2_b_root_njm, re2_flower_motion_name_die_re2_b_root_njm, re2_flower_motion_name_laugh_re2_b_root_njm,
-    re2_flower_motion_name_waitc_re2_b_root_njm, re2_flower_motion_name_waito_re2_b_root_njm, re2_flower_motion_name_wake_re2_b_root_njm, NULL
+    re2_flower_motion_name_attack_re2_b_root_njm, re2_flower_motion_name_damege_re2_b_root_njm,
+    re2_flower_motion_name_die_re2_b_root_njm,    re2_flower_motion_name_laugh_re2_b_root_njm,
+    re2_flower_motion_name_waitc_re2_b_root_njm,  re2_flower_motion_name_waito_re2_b_root_njm,
+    re2_flower_motion_name_wake_re2_b_root_njm,   NULL
 };
 
-BmlResourceDescriptor re2_flower_resource_descriptor = {
-    re2_flower_bml_name_bm_ene_re2_flower_bml, bm_ene_re2_flower_model_names,
-    bm_ene_re2_flower_motion_names, 1, 7
-};
+BmlResourceDescriptor re2_flower_resource_descriptor = { re2_flower_bml_name_bm_ene_re2_flower_bml,
+                                                         bm_ene_re2_flower_model_names, bm_ene_re2_flower_motion_names,
+                                                         1, 7 };
 
 TObjMotionAction re2_flower_animation_descriptors[8] = {
-    {MOTION_MODE_ONCE, 0, 0, 0.6f, 0}, {MOTION_MODE_LOOP, 0, 4, 0.3f, 0},
-    {MOTION_MODE_LOOP, 0, 5, 0.5f, 0}, {MOTION_MODE_CHAIN, 2, 6, 0.6f, 0},
-    {MOTION_MODE_ONCE, 0, 1, 0.5f, 0}, {MOTION_MODE_ONCE, 0, 2, 0.5f, 0},
-    {MOTION_MODE_LOOP, 0, 3, 0.6f, 0}, {MOTION_MODE_LOOP, 0, 0, 2.0f, 0}
+    { MOTION_MODE_ONCE, 0, 0, 0.6f, 0 },  { MOTION_MODE_LOOP, 0, 4, 0.3f, 0 }, { MOTION_MODE_LOOP, 0, 5, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 2, 6, 0.6f, 0 }, { MOTION_MODE_ONCE, 0, 1, 0.5f, 0 }, { MOTION_MODE_ONCE, 0, 2, 0.5f, 0 },
+    { MOTION_MODE_LOOP, 0, 3, 0.6f, 0 },  { MOTION_MODE_LOOP, 0, 0, 2.0f, 0 }
 };
-
 
 void load_re2_flower_resources(void) {
     NpcAnimationBinding binding;
@@ -96,7 +93,8 @@ void load_re2_flower_resources(void) {
     if (get_current_floor_area() == AREA_TOWER) {
         re2_flower_bml_resource = load_enemy_bml_resource_named(&re2_flower_resource_descriptor, "bm_ene_dkflower.bml");
     } else if (TObjEneDD::check_v2_mode()) {
-        re2_flower_bml_resource = load_enemy_bml_resource_named(&re2_flower_resource_descriptor, "bm_ene_re2_flower_a.bml");
+        re2_flower_bml_resource =
+            load_enemy_bml_resource_named(&re2_flower_resource_descriptor, "bm_ene_re2_flower_a.bml");
     } else {
         re2_flower_bml_resource = load_enemy_bml_resource(&re2_flower_resource_descriptor);
     }
@@ -108,7 +106,8 @@ void load_re2_flower_resources(void) {
     __memcpy(&binding, &re2_flower_animation_binding, sizeof(binding));
     binding.motions = re2_flower_bml_resource->motions;
     models = re2_flower_bml_resource->models;
-    TObjNpcEnemy::register_animated_chunk(0x37, models->model, models->texlist, &binding, re2_flower_five, re2_flower_zero);
+    TObjNpcEnemy::register_animated_chunk(0x37, models->model, models->texlist, &binding, re2_flower_five,
+                                          re2_flower_zero);
 }
 
 void *TObjEneRe2Flower::create(EnemyPlacement *setData) {
@@ -271,7 +270,7 @@ void TObjEneRe2Flower::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-void TObjEneRe2Flower::refresh_target() {  }
+void TObjEneRe2Flower::refresh_target() {}
 
 void TObjEneRe2Flower::run_death_reaction() {
     s16 mode;
@@ -296,7 +295,7 @@ void TObjEneRe2Flower::run_hit_reaction() {
     }
 }
 
-void TObjEneRe2Flower::run_miss_reaction() {  }
+void TObjEneRe2Flower::run_miss_reaction() {}
 
 void TObjEneRe2Flower::sync_center_offset() {
     VecCopy(&this->body_center, &this->position);
@@ -354,13 +353,14 @@ TObjPlayer *TObjEneRe2Flower::find_target_in_range() {
             break;
         }
     }
-    if (result->is_valid_target() && horizontal_distance_squared(&position, &result->position) < re2_flower_player_range_sq) {
+    if (result->is_valid_target() &&
+        horizontal_distance_squared(&position, &result->position) < re2_flower_player_range_sq) {
         return result;
     }
     return NULL;
 }
 
-void TObjEneRe2Flower::init_stub() {  }
+void TObjEneRe2Flower::init_stub() {}
 
 s32 TObjEneRe2Flower::is_rare_variant() {
     u32 variant = flags;
@@ -370,7 +370,9 @@ s32 TObjEneRe2Flower::is_rare_variant() {
     return (variant & 0x400) != 0;
 }
 
-int TObjEneRe2Flower::is_tower_variant() { return (flags >> 11) & 0x1; }
+int TObjEneRe2Flower::is_tower_variant() {
+    return (flags >> 11) & 0x1;
+}
 
 s32 TObjEneRe2Flower::remap_sound_for_variant(s32 sound_id) {
     if (is_tower_variant()) {
@@ -578,7 +580,8 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
             VecCopy(&pos, &node_points[0]);
             pos.y = re2_flower_twelve + position.y;
             if (is_tower_variant() || TObjEneDD::check_v2_mode()) {
-                TTecMegid::create_ex(this, &pos, rotation.y, TObjEneDD::clamp_frame_index(re2_flower_movement_params->values.integers[0]));
+                TTecMegid::create_ex(this, &pos, rotation.y,
+                                     TObjEneDD::clamp_frame_index(re2_flower_movement_params->values.integers[0]));
             } else {
                 new TObjEneRe2Flower_Bomb(this, &pos, rotation.y);
             }

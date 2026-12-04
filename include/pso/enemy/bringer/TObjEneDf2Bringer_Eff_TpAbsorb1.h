@@ -16,15 +16,16 @@ public:
     virtual void run_task();
     virtual void render();
     void setup_dir_shot(const Vec *origin, s32 angle, f32 attack_power);
-    void deactivate();  // active = 0: a hit wall, a hit body or the timer stops the shot
+    void deactivate(); // active = 0: a hit wall, a hit body or the timer stops the shot
     s32 active;
-    s32 timer;  // frames left before the shot stops
+    s32 timer; // frames left before the shot stops
     Vec direction;
     AreaAttackHistory *attack_history;
     f32 distance;
     f32 sample_distance;
     f32 power;
 };
+
 LAYOUT_ASSERT(TObjEneDf2Bringer_Eff_TpAbsorb1_size, sizeof(TObjEneDf2Bringer_Eff_TpAbsorb1) == 0xD4);
 
 #endif

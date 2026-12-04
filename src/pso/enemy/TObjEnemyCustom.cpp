@@ -52,8 +52,7 @@ TObjEnemyCustom::TObjEnemyCustom(TObject *parent) : TObjEnemy(parent) {
     behavior_flags = 0;
 }
 
-TObjEnemyCustom::~TObjEnemyCustom() {
-}
+TObjEnemyCustom::~TObjEnemyCustom() {}
 
 void TObjEnemyCustom::run_task() {
     if (check_demo_mode() == 1) {
@@ -104,10 +103,11 @@ void TObjEnemyCustom::dispatch_state() {
     }
 }
 
-void TObjEnemyCustom::refresh_target() {
-}
+void TObjEnemyCustom::refresh_target() {}
 
-void TObjEnemyCustom::run_idle_action() { this->update_if_active(0); }
+void TObjEnemyCustom::run_idle_action() {
+    this->update_if_active(0);
+}
 
 void TObjEnemyCustom::update_state() {
     switch (state) {
@@ -126,7 +126,9 @@ void TObjEnemyCustom::update_state() {
     }
 }
 
-void TObjEnemyCustom::run_move_action() { this->update_if_active(1); }
+void TObjEnemyCustom::run_move_action() {
+    this->update_if_active(1);
+}
 
 void TObjEnemyCustom::update_wander_state() {
     switch (state) {
@@ -138,8 +140,7 @@ void TObjEnemyCustom::update_wander_state() {
     case 1:
         advance_animation();
         if (target != NULL) {
-            f32 distance = update_enemy_wander_move(this, target->body_center, 1,
-                                                    movementParameters->move_speed);
+            f32 distance = update_enemy_wander_move(this, target->body_center, 1, movementParameters->move_speed);
             EnemyMoveParams *params = movementParameters;
             if (params->search_range < distance || distance < params->move_speed) {
                 target = NULL;
@@ -152,7 +153,9 @@ void TObjEnemyCustom::update_wander_state() {
     }
 }
 
-void TObjEnemyCustom::run_attack_action() { this->update_if_active(2); }
+void TObjEnemyCustom::run_attack_action() {
+    this->update_if_active(2);
+}
 
 void TObjEnemyCustom::update() {
     switch (state) {
@@ -181,8 +184,7 @@ void TObjEnemyCustom::update() {
     }
 }
 
-void TObjEnemyCustom::run_miss_reaction() {
-}
+void TObjEnemyCustom::run_miss_reaction() {}
 
 void TObjEnemyCustom::update_state_machine() {
     s16 remaining;
@@ -294,8 +296,7 @@ void TObjEnemyCustom::render() {
     }
 }
 
-void TObjEnemyCustom::run_demo_task() {
-}
+void TObjEnemyCustom::run_demo_task() {}
 
 void TObjEnemyCustom::render_anim_model_at_pos() {
     push_matrix_from(identity_matrix);
@@ -306,7 +307,7 @@ void TObjEnemyCustom::render_anim_model_at_pos() {
 }
 
 void TObjEnemyCustom::get_anim_node_position(s32 node, Vec *out) {
-    Vec origin = {0.0f, 0.0f, 0.0f};
+    Vec origin = { 0.0f, 0.0f, 0.0f };
     push_matrix_from(&anim_model_matrix_array[node]);
     matrix_mult_vec(0, &origin, out);
     pop_matrix();
@@ -448,9 +449,8 @@ BOOL TObjEnemyCustom::select_nearest_target(f32 radius) {
         targetId = player;
     } else {
         player_distance = xz_distance_squared(&position, (Vec *)&find_entity_by_id(player)->position);
-        targetId = player_distance < xz_distance_squared(&position, (Vec *)&find_entity_by_id(enemy)->position)
-                       ? player
-                       : enemy;
+        targetId = player_distance < xz_distance_squared(&position, (Vec *)&find_entity_by_id(enemy)->position) ? player
+                                                                                                                : enemy;
     }
     target = static_cast<TObjChara *>(find_active_entity_by_id(targetId));
     if (target != NULL) {
@@ -607,7 +607,7 @@ void TObjEnemyCustom::pick_open_direction(f32 *dir, f32 reach, f32 radius) {
     eye.y += 5.0f;
     push_matrix_from(identity_matrix);
     {
-        Vec probe = {reach + radius, 0.0f, 0.0f};
+        Vec probe = { reach + radius, 0.0f, 0.0f };
         rotate_matrix_y(0, angle);
         for (i = 0; i < 3; i++) {
             matrix_mult_vec(0, &probe, &move_destination);
@@ -629,7 +629,7 @@ void TObjEnemyCustom::pick_open_direction(f32 *dir, f32 reach, f32 radius) {
     pop_matrix();
     push_matrix_from(identity_matrix);
     {
-        Vec offset = {best, 0.0f, 0.0f};
+        Vec offset = { best, 0.0f, 0.0f };
         rotate_matrix_y(0, best_angle);
         matrix_mult_vec(0, &offset, &move_destination);
     }

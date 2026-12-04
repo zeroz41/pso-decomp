@@ -53,7 +53,9 @@ Vec follow_camera_default_eye_offsets[2] = {
     { 0.0f, 0.0f, 0.0f },
 };
 
-s32 TObjPlayer::is_flag_4000_set() { return check_flag(0x4000); }
+s32 TObjPlayer::is_flag_4000_set() {
+    return check_flag(0x4000);
+}
 
 s32 TWindowCtrl::get_flag_bit3() {
     if (instance == NULL) {
@@ -75,9 +77,14 @@ void FollowCameraSlot::clear() {
     pad_0[4] = 0.0f;
     pad_0[5] = 0.0f;
 }
-s32 TCameraFollow::get_target_yaw() { return this->target_yaw; }
 
-void TCameraFollow::set_close_up(s32 on) { this->close_up = on; }
+s32 TCameraFollow::get_target_yaw() {
+    return this->target_yaw;
+}
+
+void TCameraFollow::set_close_up(s32 on) {
+    this->close_up = on;
+}
 
 TCameraFollow::TCameraFollow() {
     s32 i;
@@ -176,7 +183,9 @@ void TCameraFollow::run_task() {
         player = get_player_by_client_id(i);
         if ((player != NULL && !player->is_controls_locked()) || TWindowCtrl::get_flag_bit3() == 1) {
             i = get_camera_reset_button(i);
-            if ((test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], i) && close_up == 0) || recenter_requested != 0) {
+            if ((test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], i) &&
+                 close_up == 0) ||
+                recenter_requested != 0) {
                 recenter_requested = 0;
                 yaw = this->actor->rotation.y + ANGLE_DEGREES(180);
             }
@@ -270,19 +279,22 @@ void TCameraFollow::init_pose() {
             VecCopy(&this->position, &follow_camera_init_pose_table[0][0].pos);
             VecCopy(&this->target, &follow_camera_init_pose_table[0][0].target);
             this->fov = follow_camera_init_pose_table[0][0].fov;
-            set_clip_planes(follow_camera_init_pose_table[0][0].near_clip, follow_camera_init_pose_table[0][0].far_clip);
+            set_clip_planes(follow_camera_init_pose_table[0][0].near_clip,
+                            follow_camera_init_pose_table[0][0].far_clip);
             break;
         case AREA_LOBBY:
             VecCopy(&this->position, &follow_camera_init_pose_table[0][1].pos);
             VecCopy(&this->target, &follow_camera_init_pose_table[0][1].target);
             this->fov = follow_camera_init_pose_table[0][1].fov;
-            set_clip_planes(follow_camera_init_pose_table[0][1].near_clip, follow_camera_init_pose_table[0][1].far_clip);
+            set_clip_planes(follow_camera_init_pose_table[0][1].near_clip,
+                            follow_camera_init_pose_table[0][1].far_clip);
             break;
         case AREA_PIONEER2_EP2:
             VecCopy(&this->position, &follow_camera_init_pose_table[0][2].pos);
             VecCopy(&this->target, &follow_camera_init_pose_table[0][2].target);
             this->fov = follow_camera_init_pose_table[0][2].fov;
-            set_clip_planes(follow_camera_init_pose_table[0][2].near_clip, follow_camera_init_pose_table[0][2].far_clip);
+            set_clip_planes(follow_camera_init_pose_table[0][2].near_clip,
+                            follow_camera_init_pose_table[0][2].far_clip);
             break;
         }
     }
@@ -290,7 +302,7 @@ void TCameraFollow::init_pose() {
     update_camera_state(this->position.x, this->position.y, this->position.z);
 }
 
-void TCameraFollow::apply_camera_params(s32) {  }
+void TCameraFollow::apply_camera_params(s32) {}
 
 void TCameraFollow::reset_to_actor(TObjPlayer *actor) {
     Vec v = follow_camera_reset_eye_offset;
@@ -339,7 +351,9 @@ void TCameraFollow::reset_to_actor_offset(TObjPlayer *actor, Vec *offset) {
     }
 }
 
-void TCameraFollow::clear_follow_flags() { this->follow_flags = 0; }
+void TCameraFollow::clear_follow_flags() {
+    this->follow_flags = 0;
+}
 
 void TCameraFollow::update_follow_settings() {
     Vec *src;
@@ -488,7 +502,8 @@ void TCameraFollow::update_follow_motion_state() {
                 rate = (follow & 4) ? 2 : 5;
                 locked_on = 0;
                 cursor = this->actor->lock_on_cursor;
-                if ((cursor != NULL) && (cursor->nearest_target.published_target_id != NO_ENTITY_ID) && (cursor->nearest_target.published_target_dist <= 4900.0f)) {
+                if ((cursor != NULL) && (cursor->nearest_target.published_target_id != NO_ENTITY_ID) &&
+                    (cursor->nearest_target.published_target_dist <= 4900.0f)) {
                     locked_on = 1;
                 }
                 if (locked_on == 0) {

@@ -44,20 +44,20 @@ public:
     virtual s32 update_movement_status();
     virtual void run_attack_action();
     virtual int test_flag_256();
-    s16 retreat_timer;      // frames left of mode 4's backing away (beast_update_group_chase)
-    u16 pad_376;            // cleared by every beast ctor, read nowhere
-    s32 in_group;           // has_group() when it starts idling; it then takes its group root's target
-    s32 child_count;        // countChildren(); idling evens it out against the next beast's
-    f32 corpse_offset_y;    // render raises the model by it; the corpse sinks by corpse_sink_speed a frame
+    s16 retreat_timer;   // frames left of mode 4's backing away (beast_update_group_chase)
+    u16 pad_376;         // cleared by every beast ctor, read nowhere
+    s32 in_group;        // has_group() when it starts idling; it then takes its group root's target
+    s32 child_count;     // countChildren(); idling evens it out against the next beast's
+    f32 corpse_offset_y; // render raises the model by it; the corpse sinks by corpse_sink_speed a frame
     f32 corpse_sink_speed;
-    f32 corpse_sink_limit;  // beast_update_dead retires the corpse once corpse_offset_y reaches it
-    u32 home_chase_frames;  // frames it has headed home since the target left its reach
-    s32 appearing;          // 1 until the appear action has played
-    f32 move_speed;         // this frame's chase speed: near_move_speed while the target is near, else far_move_speed
+    f32 corpse_sink_limit; // beast_update_dead retires the corpse once corpse_offset_y reaches it
+    u32 home_chase_frames; // frames it has headed home since the target left its reach
+    s32 appearing;         // 1 until the appear action has played
+    f32 move_speed;        // this frame's chase speed: near_move_speed while the target is near, else far_move_speed
     f32 far_move_speed;
     f32 near_move_speed;
-    f32 far_anim_speed;     // play_speed to go with far_move_speed
-    f32 near_anim_speed;    // ... and with near_move_speed
+    f32 far_anim_speed;  // play_speed to go with far_move_speed
+    f32 near_anim_speed; // ... and with near_move_speed
 };
 
 u16 get_enemy_target_id(TObjEnemy *enemy);

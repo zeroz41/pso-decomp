@@ -24,7 +24,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 
-
 ModelNodePositionCaptureState model_node_position_capture_state;
 
 void ModelNodePositionCapture::capture_node(NJS_OBJECT *) {
@@ -78,9 +77,8 @@ ModelNodePositionCapture::~ModelNodePositionCapture() {}
 // Stored in the object name field by the constructor.
 const char *TObjEnePanarmsAtkColli_class_name = "TObjEnePanarmsAtkColli";
 
-__declspec(section ".data") s32 panarms_atk_colli_type_index_table[2] = {1, 2};
-Vec panarms_atk_zero_vec = {0.0f, 0.0f, 0.0f};
-
+__declspec(section ".data") s32 panarms_atk_colli_type_index_table[2] = { 1, 2 };
+Vec panarms_atk_zero_vec = { 0.0f, 0.0f, 0.0f };
 
 extern "C" {
 __declspec(section ".rodata") DirectAttackPayload panarms_atk_colli_player_attack[] = { 0 };
@@ -140,6 +138,7 @@ void TObjEnePanarmsAtkColli::hit_player(TObjChara *player) {
 
 #pragma push
 #pragma opt_loop_invariants off
+
 void TObjEnePanarmsAtkColli::sweep_segment_collisions() {
     Vec step;
     f32 len;
@@ -162,7 +161,7 @@ void TObjEnePanarmsAtkColli::sweep_segment_collisions() {
         player = TObjPlayer::get_player_data(i);
         if (player != NULL && !(player->actorFlags & 0x02000A00)) {
             Vec point = position;
-            for (dist = 0.0f; dist < len; ) {
+            for (dist = 0.0f; dist < len;) {
                 if (!(horizontal_distance_squared(&point, &player->body_center) > lim)) {
                     hit_player(player);
                     break;
@@ -173,13 +172,13 @@ void TObjEnePanarmsAtkColli::sweep_segment_collisions() {
         }
     }
     {
-    Vec point = position;
-    f32 dist2;
-    for (dist2 = 0.0f; dist2 < len; ) {
-        hit_enemy_near(&point);
-        dist2 += radius;
-        vec3_add_to(&point, &step);
-    }
+        Vec point = position;
+        f32 dist2;
+        for (dist2 = 0.0f; dist2 < len;) {
+            hit_enemy_near(&point);
+            dist2 += radius;
+            vec3_add_to(&point, &step);
+        }
     }
 }
 
@@ -191,7 +190,8 @@ void TObjEnePanarmsAtkColli::check_radius_collisions() {
     f32 lim = radius * radius;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player != NULL && !(player->actorFlags & 0x02000A00) && !(horizontal_distance_squared(&position, &player->body_center) > lim)) {
+        if (player != NULL && !(player->actorFlags & 0x02000A00) &&
+            !(horizontal_distance_squared(&position, &player->body_center) > lim)) {
             hit_player(player);
         }
     }
@@ -221,14 +221,14 @@ TObjEnePanarmsAtkColli *TObjEnePanarmsAtkColli::create(TObject *parent, Vec *pos
     return new TObjEnePanarmsAtkColli(parent, position, velocity, type);
 }
 
-TObjEnePanarmsAtkColli::~TObjEnePanarmsAtkColli() {
-
-}
+TObjEnePanarmsAtkColli::~TObjEnePanarmsAtkColli() {}
 
 // Speeds of the beam_down (type 1) and beam_up (type 0) colliders.
 extern const f32 panarms_beam_down_speed = 10.0f;
 extern const f32 panarms_beam_up_speed = 2.8f;
-TObjEnePanarmsAtkColli::TObjEnePanarmsAtkColli(TObject *parent, Vec *position, Vec *velocity, s32 type) : TObjEnemy(parent) {
+
+TObjEnePanarmsAtkColli::TObjEnePanarmsAtkColli(TObject *parent, Vec *position, Vec *velocity, s32 type)
+    : TObjEnemy(parent) {
     f32 speed;
     m_name = TObjEnePanarmsAtkColli_class_name;
     VecCopy(&this->position, position);

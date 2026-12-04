@@ -47,13 +47,16 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-static const ItemIconIndexTable item_icon_index_by_category_table = {{1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 1, 3, 2}};
-static const f32 mag_stat_bonus_scale[4] = {2.0f, 0.5f, 1.0f, 2.0f};
+static const ItemIconIndexTable item_icon_index_by_category_table = { { 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,
+                                                                        1, 3, 2 } };
+static const f32 mag_stat_bonus_scale[4] = { 2.0f, 0.5f, 1.0f, 2.0f };
 extern "C" {
 extern const u8 item_wrapped_flag = 0x40;
 }
 
-const char *TWindowSubStatusDisp::get_meseta_unit() { return get_message_text(0); }
+const char *TWindowSubStatusDisp::get_meseta_unit() {
+    return get_message_text(0);
+}
 
 const char *get_text_collection(s32 index) {
     return text_language_group_table[0][index];
@@ -148,7 +151,7 @@ void TItemData::init_meseta(s32 amount) {
 }
 
 s32 TItemData::check_item_flags() {
-    if (((u8) this->data1.data_u8[0] == 0) && (this->data1.data_u8[4] & 0x80)) {
+    if (((u8)this->data1.data_u8[0] == 0) && (this->data1.data_u8[4] & 0x80)) {
         return is_wrapped() ? 1 : 0;
     }
     return 1;
@@ -191,9 +194,9 @@ int TItemData::calc_display_grade() {
     int base_rarity;
 
     base_rarity = get_base_rarity();
-    switch ((s32) (u8) this->data1.data_u8[0]) {
+    switch ((s32)(u8)this->data1.data_u8[0]) {
     case 0:
-        if ((u8) base_rarity < 9U) {
+        if ((u8)base_rarity < 9U) {
             temp_b = this->data1.data_u8[4];
             if (!(temp_b & 0x80)) {
                 base_rarity += get_weapon_special_star_count(temp_b);
@@ -203,7 +206,7 @@ int TItemData::calc_display_grade() {
         }
         break;
     case 1:
-        if ((u8) this->data1.data_u8[1] == 3) {
+        if ((u8)this->data1.data_u8[1] == 3) {
             rarity_modifier = get_unit_modifier(data1.data_u8);
             if (rarity_modifier < 0) {
                 base_rarity -= 1;
@@ -213,7 +216,7 @@ int TItemData::calc_display_grade() {
         }
         break;
     }
-    if ((u8) base_rarity > 12U) {
+    if ((u8)base_rarity > 12U) {
         base_rarity = 12;
     }
     return base_rarity;
@@ -395,7 +398,8 @@ const char *format_item_description(TItemData *item) {
             } else if (item->data1.data_u8[0] == 1 && item->data1.data_u8[1] == 3) {
                 if (name < 0x2E2) {
                     if (p != NULL && out != NULL && p->stat != 28) {
-                        sprintf(out, get_item_description_text(name), p->stat_amount + TItemData::get_unit_modifier(item));
+                        sprintf(out, get_item_description_text(name),
+                                p->stat_amount + TItemData::get_unit_modifier(item));
                         return out;
                     }
                 } else {
@@ -408,7 +412,7 @@ const char *format_item_description(TItemData *item) {
         if (format != NULL) {
             sprintf(out, format, item->get_packed_value());
         }
-    return out;
+        return out;
     }
     return empty_string;
 }
@@ -418,7 +422,7 @@ extern "C" {
 const char *TItemData::calc_buy_price() {
     u8 special;
 
-    if ((u8) this->data1.data_u8[0] == 0) {
+    if ((u8)this->data1.data_u8[0] == 0) {
         special = this->data1.data_u8[4];
         if ((special != 0) && (special < 0x29U) && !is_rare_item()) {
             if (check_item_flags() == 1) {
@@ -451,138 +455,112 @@ void TItemData::init() {
 #pragma fp_contract on
 
 s32 TItemData::calc_price() {
-  WeaponParams *weapon;
-  ArmorPmtEntry *armor;
-  s32 price;
-  f32 coef;
-  f32 power;
-  f32 atp;
-  f32 stars;
-  s32 bonus;
-  s32 i;
-  price = 0;
-  switch (data1.data_u8[0])
-  {
+    WeaponParams *weapon;
+    ArmorPmtEntry *armor;
+    s32 price;
+    f32 coef;
+    f32 power;
+    f32 atp;
+    f32 stars;
+    s32 bonus;
+    s32 i;
+    price = 0;
+    switch (data1.data_u8[0]) {
     case 0:
-      if (data1.data_u8[4] & 0x80)
-    {
-      price = 8;
-    }
-    else
-      if (is_rare_item())
-    {
-      price = 80;
-    }
-    else
-    {
-      weapon = (WeaponParams *) lookup_item_pmt_record(data1.data_u8);
-      coef = get_item_price_coefficient(data1.data_u8[0], (unsigned long) data1.data_u8[1]);
-      if ((0.0f != coef) && (weapon != 0))
-      {
-        atp = ((f32) weapon->atp_max) + ((f32) data1.data_u8[3]);
-        power = (atp * atp) / coef;
-        bonus = 0;
-        // The three percent attributes: (kind, value) pairs from byte 6.
-        for (i = 0; i < 3; i++)
-        {
-          if ((data1.data_u8_pair[i + 3][0] != 0) && (data1.data_u8_pair[i + 3][0] <= 5))
-          {
-            bonus = (data1.data_s8[i * 2 + 7] + bonus) + 100;
-          }
-          else
-          {
-            bonus += 100;
-          }
-        }
+        if (data1.data_u8[4] & 0x80) {
+            price = 8;
+        } else if (is_rare_item()) {
+            price = 80;
+        } else {
+            weapon = (WeaponParams *)lookup_item_pmt_record(data1.data_u8);
+            coef = get_item_price_coefficient(data1.data_u8[0], (unsigned long)data1.data_u8[1]);
+            if ((0.0f != coef) && (weapon != 0)) {
+                atp = ((f32)weapon->atp_max) + ((f32)data1.data_u8[3]);
+                power = (atp * atp) / coef;
+                bonus = 0;
+                // The three percent attributes: (kind, value) pairs from byte 6.
+                for (i = 0; i < 3; i++) {
+                    if ((data1.data_u8_pair[i + 3][0] != 0) && (data1.data_u8_pair[i + 3][0] <= 5)) {
+                        bonus = (data1.data_s8[i * 2 + 7] + bonus) + 100;
+                    } else {
+                        bonus += 100;
+                    }
+                }
 
-        stars = (f32) (u8)get_weapon_special_star_count(data1.data_u8[4]);
-        price = (s32) FUSED_ADD_MUL(((power * ((f32) bonus)) / 100.0f), 1000.0f, (stars * stars));
-      }
-    }
-      break;
+                stars = (f32)(u8)get_weapon_special_star_count(data1.data_u8[4]);
+                price = (s32)FUSED_ADD_MUL(((power * ((f32)bonus)) / 100.0f), 1000.0f, (stars * stars));
+            }
+        }
+        break;
 
     case 1:
-      if (is_rare_item())
-    {
-      price = 80;
-    }
-    else
-      if (data1.data_u8[1] != 3)
-    {
-      coef = get_item_price_coefficient(data1.data_u8[0], data1.data_u8[1]);
-      // A shield's record has the same DFP, EVP and level fields.
-      armor = (ArmorPmtEntry *) lookup_item_pmt_record(data1.data_u8);
-      if ((0.0f != coef) && (armor != 0))
-      {
-        s32 a = get_dfp_bonus(data1.data_u8);
-        atp = (f32) (((armor->dfp + armor->evp) + a) + get_evp_bonus(data1.data_u8));
-        {
-          s32 dv = (s32) ((atp * atp) / coef);
-          f32 sl = 70.0f * ((f32)(data1.data_u8[5] + 1));
-          f32 lv = (f32)(armor->required_level + 1);
-          price = (s32) __fmadds(sl, lv, (f32) dv);
+        if (is_rare_item()) {
+            price = 80;
+        } else if (data1.data_u8[1] != 3) {
+            coef = get_item_price_coefficient(data1.data_u8[0], data1.data_u8[1]);
+            // A shield's record has the same DFP, EVP and level fields.
+            armor = (ArmorPmtEntry *)lookup_item_pmt_record(data1.data_u8);
+            if ((0.0f != coef) && (armor != 0)) {
+                s32 a = get_dfp_bonus(data1.data_u8);
+                atp = (f32)(((armor->dfp + armor->evp) + a) + get_evp_bonus(data1.data_u8));
+                {
+                    s32 dv = (s32)((atp * atp) / coef);
+                    f32 sl = 70.0f * ((f32)(data1.data_u8[5] + 1));
+                    f32 lv = (f32)(armor->required_level + 1);
+                    price = (s32)__fmadds(sl, lv, (f32)dv);
+                }
+            }
+        } else {
+            coef = get_item_price_coefficient(data1.data_u8[0], data1.data_u8[1]);
+            stars = (f32)((u8)this->calc_display_grade());
+            price = (s32)(stars * coef);
         }
-      }
-    }
-    else
-    {
-      coef = get_item_price_coefficient(data1.data_u8[0], data1.data_u8[1]);
-      stars = (f32) ((u8) this->calc_display_grade());
-      price = (s32) (stars * coef);
-    }
-      break;
+        break;
 
     case 4:
-      price = data2.meseta;
-      break;
+        price = data2.meseta;
+        break;
 
-    case 3:
-    {
-      ItemToolPmt *tool = (ItemToolPmt *) lookup_item_pmt_record(data1.data_u8);
-      if (tool != 0)
-    {
-      if (data1.data_u8[1] != 2)
-      {
-        price = tool->cost;
-      }
-      else
-      {
-        price = tool->cost * ((u8)(data1.data_u8[2] + 1));
-      }
-    }
-      break;
+    case 3: {
+        ItemToolPmt *tool = (ItemToolPmt *)lookup_item_pmt_record(data1.data_u8);
+        if (tool != 0) {
+            if (data1.data_u8[1] != 2) {
+                price = tool->cost;
+            } else {
+                price = tool->cost * ((u8)(data1.data_u8[2] + 1));
+            }
+        }
+        break;
     }
 
     case 2:
-      price = (s32) (((f32)(data1.data_u8[2] + 1)) * get_item_price_coefficient(data1.data_u8[0], data1.data_u8[1]));
-      break;
+        price = (s32)(((f32)(data1.data_u8[2] + 1)) * get_item_price_coefficient(data1.data_u8[0], data1.data_u8[1]));
+        break;
+    }
 
-  }
-
-  if (price < 0)
-  {
-    price = 0;
-  }
-  return price;
+    if (price < 0) {
+        price = 0;
+    }
+    return price;
 }
+
 #pragma pop
 
 s32 TItemData::is_rare_item() {
-    return (u8) get_base_rarity() >= 9 ? 1 : 0;
+    return (u8)get_base_rarity() >= 9 ? 1 : 0;
 }
 
-void TItemData::apply_equip_effects(TObjPlayer *owner, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
-                                    EquipHpTpBonus *hp_tp) {
-
+void TItemData::apply_equip_effects(TObjPlayer *owner, AttackParams *attack, ActorParamBlock *params,
+                                    EquipStatBonus *stats, EquipHpTpBonus *hp_tp) {
     if ((owner != 0) || (owner = get_player_by_client_id(local_client_id), ((owner == 0) == 0))) {
         get_set_bonus_multiplier(owner);
         calc_clock_bonus(owner);
-        switch ((s32) (this->data1.data_u8[0])) {
+        switch ((s32)(this->data1.data_u8[0])) {
         case 0:
             add_weapon_stat_bonuses(owner, attack, params, stats, hp_tp);
             break;
         case 1:
-            switch ((s32) (this->data1.data_u8[1])) {
+            switch ((s32)(this->data1.data_u8[1])) {
             case 1:
                 add_armor_stat_contribution(owner, attack, params, stats, hp_tp);
                 break;
@@ -620,61 +598,56 @@ f32 TItemData::get_set_bonus_multiplier(TObjPlayer *player) {
 }
 
 f32 TItemData::get_weapon_set_multiplier(TObjPlayer *player) {
-  f32 multiplier;
-  TItem *first;
-  TItem *second;
-  TItem *first_2;
-  TItem *first_3;
-  TItem *second_2;
-  TItem *second_3;
-  u8 weapon_type;
-  TItem *item;
-  weapon_type = this->data1.data_u8[1];
-  multiplier = 1.0f;
-  switch ((s32) weapon_type)
-  {
+    f32 multiplier;
+    TItem *first;
+    TItem *second;
+    TItem *first_2;
+    TItem *first_3;
+    TItem *second_2;
+    TItem *second_3;
+    u8 weapon_type;
+    TItem *item;
+    weapon_type = this->data1.data_u8[1];
+    multiplier = 1.0f;
+    switch ((s32)weapon_type) {
     case 1:
-      if (((u8) (this->data1.data_u8[2])) == 5)
-    {
-      first = player->get_equipped_shield();
-      second = player->get_equipped_armor();
-      if (((first != NULL) && (second != NULL)) && (first->get_item_index() == 38) && (second->get_item_index() == 40))
-      {
-        multiplier = 1.5f;
-      }
-    }
-      break;
+        if (((u8)(this->data1.data_u8[2])) == 5) {
+            first = player->get_equipped_shield();
+            second = player->get_equipped_armor();
+            if (((first != NULL) && (second != NULL)) && (first->get_item_index() == 38) &&
+                (second->get_item_index() == 40)) {
+                multiplier = 1.5f;
+            }
+        }
+        break;
     case 2:
-      if (((u8) (this->data1.data_u8[2])) == 5)
-    {
-      first_2 = player->get_equipped_shield();
-      second_2 = player->get_equipped_armor();
-      if (((first_2 != NULL) && (second_2 != NULL)) && (first_2->get_item_index() == 36) && (second_2->get_item_index() == 38))
-      {
-        multiplier = 1.5f;
-      }
-    }
-      break;
+        if (((u8)(this->data1.data_u8[2])) == 5) {
+            first_2 = player->get_equipped_shield();
+            second_2 = player->get_equipped_armor();
+            if (((first_2 != NULL) && (second_2 != NULL)) && (first_2->get_item_index() == 36) &&
+                (second_2->get_item_index() == 38)) {
+                multiplier = 1.5f;
+            }
+        }
+        break;
     case 6:
-      if (((u8) (this->data1.data_u8[2])) == 6)
-    {
-      first_3 = player->get_equipped_shield();
-      second_3 = player->get_equipped_armor();
-      if (((first_3 != NULL) && (second_3 != NULL)) && (first_3->get_item_index() == 37) && (second_3->get_item_index() == 39))
-      {
-        multiplier = 1.5f;
-      }
-    }
-      break;
+        if (((u8)(this->data1.data_u8[2])) == 6) {
+            first_3 = player->get_equipped_shield();
+            second_3 = player->get_equipped_armor();
+            if (((first_3 != NULL) && (second_3 != NULL)) && (first_3->get_item_index() == 37) &&
+                (second_3->get_item_index() == 39)) {
+                multiplier = 1.5f;
+            }
+        }
+        break;
     case 26:
-      item = player->get_equipped_shield();
-      if ((item != 0) && (item->get_item_index() == 26))
-    {
-      multiplier = 2.0f;
+        item = player->get_equipped_shield();
+        if ((item != 0) && (item->get_item_index() == 26)) {
+            multiplier = 2.0f;
+        }
+        break;
     }
-      break;
-  }
-  return multiplier;
+    return multiplier;
 }
 
 f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
@@ -747,21 +720,24 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
     case 40:
         a1 = player->get_equipped_weapon();
         b1 = player->get_equipped_shield();
-        if (a1 != NULL && b1 != NULL && a1->get_item_group() == 1 && a1->get_item_index() == 5 && b1->get_item_index() == 38) {
+        if (a1 != NULL && b1 != NULL && a1->get_item_group() == 1 && a1->get_item_index() == 5 &&
+            b1->get_item_index() == 38) {
             v = 1.5f;
         }
         break;
     case 38:
         a2 = player->get_equipped_weapon();
         b2 = player->get_equipped_shield();
-        if (a2 != NULL && b2 != NULL && a2->get_item_group() == 2 && a2->get_item_index() == 5 && b2->get_item_index() == 36) {
+        if (a2 != NULL && b2 != NULL && a2->get_item_group() == 2 && a2->get_item_index() == 5 &&
+            b2->get_item_index() == 36) {
             v = 1.5f;
         }
         break;
     case 39:
         a3 = player->get_equipped_weapon();
         b3 = player->get_equipped_shield();
-        if (a3 != NULL && b3 != NULL && a3->get_item_group() == 6 && a3->get_item_index() == 6 && b3->get_item_index() == 37) {
+        if (a3 != NULL && b3 != NULL && a3->get_item_group() == 6 && a3->get_item_index() == 6 &&
+            b3->get_item_index() == 37) {
             v = 1.5f;
         }
         break;
@@ -775,52 +751,53 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
 }
 
 f32 TItemData::get_shield_set_multiplier(TObjPlayer *player) {
-  TItem *item;
-  f32 multiplier;
-  TItem *partner;
-  TItem *weapon_2;
-  TItem *weapon_3;
-  TItem *partner_2;
-  TItem *partner_3;
-  u8 set_id;
-  TItem *weapon;
-  set_id = this->data1.data_u8[2];
-  multiplier = 1.0f;
-  switch ((s32) set_id)
-  {
+    TItem *item;
+    f32 multiplier;
+    TItem *partner;
+    TItem *weapon_2;
+    TItem *weapon_3;
+    TItem *partner_2;
+    TItem *partner_3;
+    u8 set_id;
+    TItem *weapon;
+    set_id = this->data1.data_u8[2];
+    multiplier = 1.0f;
+    switch ((s32)set_id) {
     case 26:
-      weapon = player->get_equipped_weapon();
-      if ((weapon != 0) && (weapon->get_item_group() == 26))
-    {
-      multiplier = 2.0f;
-    }
-      break;
+        weapon = player->get_equipped_weapon();
+        if ((weapon != 0) && (weapon->get_item_group() == 26)) {
+            multiplier = 2.0f;
+        }
+        break;
     case 38:
-      item = player->get_equipped_weapon();
-      partner = player->get_equipped_armor();
-      if (((((item != NULL) && (partner != NULL)) && (item->get_item_group() == 1)) && (item->get_item_index() == 5)) && (partner->get_item_index() == 40))
-    {
-      multiplier = 1.5f;
-    }
-      break;
+        item = player->get_equipped_weapon();
+        partner = player->get_equipped_armor();
+        if (((((item != NULL) && (partner != NULL)) && (item->get_item_group() == 1)) &&
+             (item->get_item_index() == 5)) &&
+            (partner->get_item_index() == 40)) {
+            multiplier = 1.5f;
+        }
+        break;
     case 36:
-      weapon_2 = player->get_equipped_weapon();
-      partner_2 = player->get_equipped_armor();
-      if (((((weapon_2 != NULL) && (partner_2 != NULL)) && (weapon_2->get_item_group() == 2)) && (weapon_2->get_item_index() == 5)) && (partner_2->get_item_index() == 38))
-    {
-      multiplier = 1.5f;
-    }
-      break;
+        weapon_2 = player->get_equipped_weapon();
+        partner_2 = player->get_equipped_armor();
+        if (((((weapon_2 != NULL) && (partner_2 != NULL)) && (weapon_2->get_item_group() == 2)) &&
+             (weapon_2->get_item_index() == 5)) &&
+            (partner_2->get_item_index() == 38)) {
+            multiplier = 1.5f;
+        }
+        break;
     case 37:
-      weapon_3 = player->get_equipped_weapon();
-      partner_3 = player->get_equipped_armor();
-      if (((((weapon_3 != NULL) && (partner_3 != NULL)) && (weapon_3->get_item_group() == 6)) && (weapon_3->get_item_index() == 6)) && (partner_3->get_item_index() == 39))
-    {
-      multiplier = 1.5f;
+        weapon_3 = player->get_equipped_weapon();
+        partner_3 = player->get_equipped_armor();
+        if (((((weapon_3 != NULL) && (partner_3 != NULL)) && (weapon_3->get_item_group() == 6)) &&
+             (weapon_3->get_item_index() == 6)) &&
+            (partner_3->get_item_index() == 39)) {
+            multiplier = 1.5f;
+        }
+        break;
     }
-      break;
-  }
-  return multiplier;
+    return multiplier;
 }
 
 void TItemData::deserialize_mag(MagStats *dst) {
@@ -839,7 +816,12 @@ void TItemData::deserialize_mag(MagStats *dst) {
     }
 }
 
-void TItemData::bswap_fields() { bswap_16(&this->data1.data_u16[2]); bswap_16(&this->data1.data_u16[3]); bswap_16(&this->data1.data_u16[4]); bswap_16(&this->data1.data_u16[5]); }
+void TItemData::bswap_fields() {
+    bswap_16(&this->data1.data_u16[2]);
+    bswap_16(&this->data1.data_u16[3]);
+    bswap_16(&this->data1.data_u16[4]);
+    bswap_16(&this->data1.data_u16[5]);
+}
 
 void TItemData::serialize_mag(const MagStats *mag) {
     TItemData copy;
@@ -861,234 +843,189 @@ void TItemData::serialize_mag(const MagStats *mag) {
 }
 
 s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
-  s32 result;
-  u16 id;
-  s32 hit;
-  ItemToolPmt *tool;
-  s32 flags;
-  s32 lvl;
-  TItemData weapon_data;
-  result = 0;
-  if (player == 0)
-  {
-    player = get_player_by_client_id(local_client_id);
-    id = (u16) local_client_id;
-  }
-  else
-  {
-    id = player->get_entity_id();
-  }
-  if (player == 0)
-  {
-    return 0;
-  }
-  if (TItemData::is_item_usable(player, this))
-  {
-    result |= 2;
-  }
-  if (is_wrapped())
-  {
-    return result & mask;
-  }
-  if (data1.data_u8[0] != 3)
-  {
-    result |= 8;
-    if (check_equip_requirements(player, this, 0) == 0)
-    {
-      result |= 0x10000;
+    s32 result;
+    u16 id;
+    s32 hit;
+    ItemToolPmt *tool;
+    s32 flags;
+    s32 lvl;
+    TItemData weapon_data;
+    result = 0;
+    if (player == 0) {
+        player = get_player_by_client_id(local_client_id);
+        id = (u16)local_client_id;
+    } else {
+        id = player->get_entity_id();
     }
-  }
-  else
-  {
-    s32 perm;
-    tool = (ItemToolPmt *) lookup_item_pmt_record(data1.data_u8);
-    perm = check_class_equip_permission(player, 0xD7);
-    if (tool != 0)
-    {
-      flags = tool->flags;
-      if (!(flags & 2))
-      {
-        result |= 0x10;
-      }
-      if (flags & 4)
-      {
-        result |= 4;
-      }
-      if ((!(flags & 8)) && (perm != 0))
-      {
-        result |= 0x10001;
-      }
-      if (!(flags & 0x10) && !is_current_area_item_enabled())
-      {
-        result |= 1;
-      }
-      if (!(flags & 0x20) && is_boss_area())
-      {
-        result |= 1;
-      }
-      if (!(flags & 0x40) && (is_challenge_mode() || is_challenge_mode_active()))
-      {
-        result |= 1;
-      }
+    if (player == 0) {
+        return 0;
     }
-    switch (data1.data_u8[1])
-    {
-      case 6:
-        switch (data1.data_u8[2])
-      {
-        case 0:
-          if (player->get_status_effect_type(0) != 15)
-        {
-          result |= 1;
+    if (TItemData::is_item_usable(player, this)) {
+        result |= 2;
+    }
+    if (is_wrapped()) {
+        return result & mask;
+    }
+    if (data1.data_u8[0] != 3) {
+        result |= 8;
+        if (check_equip_requirements(player, this, 0) == 0) {
+            result |= 0x10000;
         }
-          break;
-        case 1:
-          if (player->get_status_effect_type(0) != 16)
-        {
-          result |= 1;
+    } else {
+        s32 perm;
+        tool = (ItemToolPmt *)lookup_item_pmt_record(data1.data_u8);
+        perm = check_class_equip_permission(player, 0xD7);
+        if (tool != 0) {
+            flags = tool->flags;
+            if (!(flags & 2)) {
+                result |= 0x10;
+            }
+            if (flags & 4) {
+                result |= 4;
+            }
+            if ((!(flags & 8)) && (perm != 0)) {
+                result |= 0x10001;
+            }
+            if (!(flags & 0x10) && !is_current_area_item_enabled()) {
+                result |= 1;
+            }
+            if (!(flags & 0x20) && is_boss_area()) {
+                result |= 1;
+            }
+            if (!(flags & 0x40) && (is_challenge_mode() || is_challenge_mode_active())) {
+                result |= 1;
+            }
         }
-          break;
-      }
-        break;
-      case 7:
-        if (!player->is_warp_enabled())
-      {
-        result |= 1;
-      }
-        break;
-      case 2:
-      {
-        TechniqueParams *tech;
-        u8 cur;
-        u8 lim;
-        lvl = data1.data_u8[2];
-        tech = calc_technique_parameters(data1.data_u8[4], lvl, NO_ENTITY_ID);
-        if (tech != 0)
-        {
-          if (player->get_stats()->stats.mst < tech->mental)
-          {
-            result |= 0x10001;
-          }
-          cur = player->technique_state.get_cast_technique_level((s32) data1.data_u8[4]);
-          if (!TObjPlayer::is_invalid_slot(cur) && (data1.data_u8[2] <= cur))
-          {
-            result |= 0x10001;
-          }
-          // player->char_class (s8) schedules the this[4] load after it; the original reads the byte first.
-          lim = get_technique_learn_limit(((u8 *)player)[0x88D], (short) data1.data_u8[4]);
-          if ((lim == 0xFF) || (lim < lvl))
-          {
-            result |= 0x10001;
-          }
-        }
-        break;
-      }
-      case 10:
-      {
-        TItem *weapon = player->get_equipped_weapon();
-        if (weapon != 0)
-        {
-          WeaponParams *params;
-          weapon->copy_to_item_data(&weapon_data);
-          params = (WeaponParams *) lookup_item_pmt_record(weapon_data.data1.data_u8);
-          if ((params != 0) && (params->max_grind <= weapon_data.data1.data_u8[3]))
-          {
-            result |= 1;
-          }
-        }
-        else
-        {
-          result |= 1;
-        }
-        break;
-      }
-      case 11:
-      {
-        player_stats *stats = player->get_stats();
-        if (stats != 0)
-        {
-          hit = 0;
-          switch (data1.data_u8[2])
-          {
+        switch (data1.data_u8[1]) {
+        case 6:
+            switch (data1.data_u8[2]) {
             case 0:
-              if ((player->get_class_stat_entry()->stats.atp <= stats->stats.atp) || player->can_use_more_materials_for_class())
-            {
-              hit = 1;
-            }
-              break;
+                if (player->get_status_effect_type(0) != 15) {
+                    result |= 1;
+                }
+                break;
             case 1:
-              if ((player->get_class_stat_entry()->stats.mst <= stats->stats.mst) || player->can_use_more_materials_for_class())
-            {
-              hit = 1;
+                if (player->get_status_effect_type(0) != 16) {
+                    result |= 1;
+                }
+                break;
             }
-              break;
-            case 2:
-              if ((player->get_class_stat_entry()->stats.evp <= stats->stats.evp) || player->can_use_more_materials_for_class())
-            {
-              hit = 1;
+            break;
+        case 7:
+            if (!player->is_warp_enabled()) {
+                result |= 1;
             }
-              break;
-            case 3:
-              if (calc_base_hp_bonus(id) >= 0xFA)
-            {
-              hit = 1;
+            break;
+        case 2: {
+            TechniqueParams *tech;
+            u8 cur;
+            u8 lim;
+            lvl = data1.data_u8[2];
+            tech = calc_technique_parameters(data1.data_u8[4], lvl, NO_ENTITY_ID);
+            if (tech != 0) {
+                if (player->get_stats()->stats.mst < tech->mental) {
+                    result |= 0x10001;
+                }
+                cur = player->technique_state.get_cast_technique_level((s32)data1.data_u8[4]);
+                if (!TObjPlayer::is_invalid_slot(cur) && (data1.data_u8[2] <= cur)) {
+                    result |= 0x10001;
+                }
+                // player->char_class (s8) schedules the this[4] load after it; the original reads the byte first.
+                lim = get_technique_learn_limit(((u8 *)player)[0x88D], (short)data1.data_u8[4]);
+                if ((lim == 0xFF) || (lim < lvl)) {
+                    result |= 0x10001;
+                }
             }
-              break;
-            case 4:
-              if (calc_base_tp_bonus(id) >= 0xFA)
-            {
-              hit = 1;
-            }
-              break;
-            case 5:
-              if ((player->get_class_stat_entry()->stats.dfp <= stats->stats.dfp) || player->can_use_more_materials_for_class())
-            {
-              hit = 1;
-            }
-              break;
-            case 6:
-              if ((player->get_class_stat_entry()->stats.lck <= stats->stats.lck) || player->can_use_more_materials_for_class())
-            {
-              hit = 1;
-            }
-              break;
-          }
-          if (hit != 0)
-          {
-            result |= 0x10001;
-          }
+            break;
         }
-        break;
-      }
-      case 12:
-        if (!TItemMag::check_evolution_cond(player, (s32)(data1.data_u8[2])))
-      {
-        result |= 1;
-      }
-        break;
-      case 15:
-      {
-        TItem *armor = player->get_equipped_armor();
-        if (armor != 0)
-        {
-          if (armor->get_slot_count() >= 4)
-          {
-            result |= 1;
-          }
+        case 10: {
+            TItem *weapon = player->get_equipped_weapon();
+            if (weapon != 0) {
+                WeaponParams *params;
+                weapon->copy_to_item_data(&weapon_data);
+                params = (WeaponParams *)lookup_item_pmt_record(weapon_data.data1.data_u8);
+                if ((params != 0) && (params->max_grind <= weapon_data.data1.data_u8[3])) {
+                    result |= 1;
+                }
+            } else {
+                result |= 1;
+            }
+            break;
         }
-        else
-        {
-          result |= 1;
+        case 11: {
+            player_stats *stats = player->get_stats();
+            if (stats != 0) {
+                hit = 0;
+                switch (data1.data_u8[2]) {
+                case 0:
+                    if ((player->get_class_stat_entry()->stats.atp <= stats->stats.atp) ||
+                        player->can_use_more_materials_for_class()) {
+                        hit = 1;
+                    }
+                    break;
+                case 1:
+                    if ((player->get_class_stat_entry()->stats.mst <= stats->stats.mst) ||
+                        player->can_use_more_materials_for_class()) {
+                        hit = 1;
+                    }
+                    break;
+                case 2:
+                    if ((player->get_class_stat_entry()->stats.evp <= stats->stats.evp) ||
+                        player->can_use_more_materials_for_class()) {
+                        hit = 1;
+                    }
+                    break;
+                case 3:
+                    if (calc_base_hp_bonus(id) >= 0xFA) {
+                        hit = 1;
+                    }
+                    break;
+                case 4:
+                    if (calc_base_tp_bonus(id) >= 0xFA) {
+                        hit = 1;
+                    }
+                    break;
+                case 5:
+                    if ((player->get_class_stat_entry()->stats.dfp <= stats->stats.dfp) ||
+                        player->can_use_more_materials_for_class()) {
+                        hit = 1;
+                    }
+                    break;
+                case 6:
+                    if ((player->get_class_stat_entry()->stats.lck <= stats->stats.lck) ||
+                        player->can_use_more_materials_for_class()) {
+                        hit = 1;
+                    }
+                    break;
+                }
+                if (hit != 0) {
+                    result |= 0x10001;
+                }
+            }
+            break;
         }
-        break;
-      }
+        case 12:
+            if (!TItemMag::check_evolution_cond(player, (s32)(data1.data_u8[2]))) {
+                result |= 1;
+            }
+            break;
+        case 15: {
+            TItem *armor = player->get_equipped_armor();
+            if (armor != 0) {
+                if (armor->get_slot_count() >= 4) {
+                    result |= 1;
+                }
+            } else {
+                result |= 1;
+            }
+            break;
+        }
+        }
     }
-  }
-  if ((is_quest_active() && (data1.data_u8[0] == 3)) && (TItemMenuCtrl::query_flag(6) == 1))
-  {
-    result |= 0x10001;
-  }
-  return result & mask;
+    if ((is_quest_active() && (data1.data_u8[0] == 3)) && (TItemMenuCtrl::query_flag(6) == 1)) {
+        result |= 0x10001;
+    }
+    return result & mask;
 }
 
 s32 TItemData::has_bonus_stats() {
@@ -1135,7 +1072,7 @@ s32 TItemData::has_bonus_stats() {
 s16 TItemData::get_technique_level() {
     TechniqueParams *tech_params;
 
-    if (((u8) this->data1.data_u8[0] == 3) && ((u8) this->data1.data_u8[1] == 2)) {
+    if (((u8)this->data1.data_u8[0] == 3) && ((u8)this->data1.data_u8[1] == 2)) {
         tech_params = calc_technique_parameters(this->data1.data_u8[4], this->data1.data_u8[2], NO_ENTITY_ID);
         if (tech_params != NULL) {
             return tech_params->mental;
@@ -1184,14 +1121,17 @@ s32 TItemData::lookup_item_def() {
 
 s32 TItemData::get_max_stack_size() {
     if (lookup_item_def() != 0) {
-        if (((u8) this->data1.data_u8[0] == 3) && ((u8) this->data1.data_u8[1] == 0x10)) {
+        if (((u8)this->data1.data_u8[0] == 3) && ((u8)this->data1.data_u8[1] == 0x10)) {
             return 99;
         }
         return 10;
     }
     return 1;
 }
-void TItemData::register_drop() { register_item_drop(this); }
+
+void TItemData::register_drop() {
+    register_item_drop(this);
+}
 
 u8 TItemData::get_max_grind() {
     WeaponParams *weapon;
@@ -1202,6 +1142,7 @@ u8 TItemData::get_max_grind() {
     }
     return 0U;
 }
+
 void TItemData::encode_for_network() {}
 
 void TItemData::decode_from_network() {}
@@ -1221,45 +1162,40 @@ s32 TItemData::is_custom_name_srank() {
 }
 
 void TItemData::pack_three_colors(u8 *in) {
-  s32 i;
-  if (in != 0)
-  {
-    for (i = 0; i != 3; i++)
-    {
-      s8 a = char_to_letter_index((s8) in[(i * 3) + 0]);
-      s8 b = char_to_letter_index((s8) in[(i * 3) + 1]);
-      s8 c = char_to_letter_index((s8) in[(i * 3) + 2]);
-      u32 v = c | (((a << 1) << 9) | (b << 5));
-      u8 *o = &data1.data_u8[i * 2];
-      a = ((u8) (v >> 8)) | 0x80;
-      o[6] = a;
-      o[7] = v;
+    s32 i;
+    if (in != 0) {
+        for (i = 0; i != 3; i++) {
+            s8 a = char_to_letter_index((s8)in[(i * 3) + 0]);
+            s8 b = char_to_letter_index((s8)in[(i * 3) + 1]);
+            s8 c = char_to_letter_index((s8)in[(i * 3) + 2]);
+            u32 v = c | (((a << 1) << 9) | (b << 5));
+            u8 *o = &data1.data_u8[i * 2];
+            a = ((u8)(v >> 8)) | 0x80;
+            o[6] = a;
+            o[7] = v;
+        }
     }
-  }
 }
 
 void TItemData::decode_packed_name_chars(s8 *out) {
-  u16 h;
-  s8 *p;
-  s32 i;
-  if (out != 0)
-  {
-    p = out;
-    i = 0;
-    do
-    {
-      u8 *q = &data1.data_u8[i * 2];
-      u8 hi = q[6] & 0xFFFFFFFFFFFFFFFFu;
-      u8 lo = q[7];
-      h = lo | ((hi << 8) & 0x7F00);
-      p[0] = letter_index_to_char((h >> 10) & 0x3F);
-      p[1] = letter_index_to_char((h >> 5) & 0x1F);
-      p[2] = letter_index_to_char(h & 0x1F);
-      i++;
-      p += 3;
+    u16 h;
+    s8 *p;
+    s32 i;
+    if (out != 0) {
+        p = out;
+        i = 0;
+        do {
+            u8 *q = &data1.data_u8[i * 2];
+            u8 hi = q[6] & 0xFFFFFFFFFFFFFFFFu;
+            u8 lo = q[7];
+            h = lo | ((hi << 8) & 0x7F00);
+            p[0] = letter_index_to_char((h >> 10) & 0x3F);
+            p[1] = letter_index_to_char((h >> 5) & 0x1F);
+            p[2] = letter_index_to_char(h & 0x1F);
+            i++;
+            p += 3;
+        } while (i != 3);
     }
-    while (i != 3);
-  }
 }
 
 s8 TItemData::char_to_letter_index(s8 c) {
@@ -1294,24 +1230,30 @@ int TItemData::isValidGroundDrop() {
     u8 category;
     u8 group;
     if (find_item_by_id(id) == 0U) {
-        category=data1.data_u8[0];
+        category = data1.data_u8[0];
         switch ((s32)category) {
         case 3:
         case 0:
-            if (lookup_item_pmt_record(data1.data_u8) == NULL) return 0;
+            if (lookup_item_pmt_record(data1.data_u8) == NULL)
+                return 0;
             break;
         case 1:
-            group=data1.data_u8[1];
-            if ((group == 0) && (group >= 4U)) return 0;
+            group = data1.data_u8[1];
+            if ((group == 0) && (group >= 4U))
+                return 0;
             break;
-        case 2:return 1;
+        case 2:
+            return 1;
         case 4:
-            if ((s32)data2.data_u32 == 0) return 0;
+            if ((s32)data2.data_u32 == 0)
+                return 0;
             break;
-        default:return 0;
+        default:
+            return 0;
         }
         return 1;
-    } else return 0;
+    } else
+        return 0;
 }
 
 s32 get_item_icon_index(const TItemData *item) {
@@ -1327,6 +1269,7 @@ s32 get_item_icon_index(const TItemData *item) {
     }
     return 0;
 }
+
 extern "C" {
 
 void TItemData::unpack_from_item(ObjectSetData *set) {
@@ -1335,37 +1278,37 @@ void TItemData::unpack_from_item(ObjectSetData *set) {
 
     if (set != NULL) {
         init();
-        this->data1.data_u8[0] = (u8) (((u32) set->set_params[0] >> 24U) & 0xF);
-        this->data1.data_u8[1] = (u8) ((u32) set->set_params[0] >> 16U);
+        this->data1.data_u8[0] = (u8)(((u32)set->set_params[0] >> 24U) & 0xF);
+        this->data1.data_u8[1] = (u8)((u32)set->set_params[0] >> 16U);
         item_kind = this->data1.data_u8[0];
         if ((item_kind == 0) || (item_kind == 1)) {
-            this->data1.data_u8[1] = (u8) (this->data1.data_u8[1] + 1);
+            this->data1.data_u8[1] = (u8)(this->data1.data_u8[1] + 1);
         }
-        this->data1.data_u8[2] = (u8) ((u32) set->set_params[0] >> 8U);
-        switch ((s32) (this->data1.data_u8[0])) {
+        this->data1.data_u8[2] = (u8)((u32)set->set_params[0] >> 8U);
+        switch ((s32)(this->data1.data_u8[0])) {
         case 0:
-            this->data1.data_u8[6] = (u8) ((u32) set->set_params[1] >> 8U);
-            this->data1.data_u8[7] = (u8) set->set_params[1];
-            this->data1.data_u8[8] = (u8) ((u32) set->set_params[2] >> 24U);
-            this->data1.data_u8[9] = (u8) ((u32) set->set_params[2] >> 16U);
-            this->data1.data_u8[10] = (u8) ((u32) set->set_params[2] >> 8U);
-            this->data1.data_u8[11] = (u8) set->set_params[2];
-            this->data1.data_u8[3] = (u8) ((u32) set->set_params[1] >> 24U);
-            this->data1.data_u8[4] = (u8) set->set_params[0];
+            this->data1.data_u8[6] = (u8)((u32)set->set_params[1] >> 8U);
+            this->data1.data_u8[7] = (u8)set->set_params[1];
+            this->data1.data_u8[8] = (u8)((u32)set->set_params[2] >> 24U);
+            this->data1.data_u8[9] = (u8)((u32)set->set_params[2] >> 16U);
+            this->data1.data_u8[10] = (u8)((u32)set->set_params[2] >> 8U);
+            this->data1.data_u8[11] = (u8)set->set_params[2];
+            this->data1.data_u8[3] = (u8)((u32)set->set_params[1] >> 24U);
+            this->data1.data_u8[4] = (u8)set->set_params[0];
             return;
         case 3:
-            if ((u8) this->data1.data_u8[1] == 2) {
-                this->data1.data_u8[4] = (u8) set->set_params[0];
+            if ((u8)this->data1.data_u8[1] == 2) {
+                this->data1.data_u8[4] = (u8)set->set_params[0];
             }
             set_stack_count(1);
             return;
         case 4:
-            this->data2.data_u32 = (s32) (((u32) set->set_params[1] >> 16U) * 10);
+            this->data2.data_u32 = (s32)(((u32)set->set_params[1] >> 16U) * 10);
             return;
         case 1:
-            this->data1.data_u8[5] = (u8) set->set_params[0];
-            this->data1.data_u8[3] = (u8) ((u32) set->set_params[1] >> 24U);
-            this->data1.data_u8[4] = (u8) ((u32) set->set_params[1] >> 16U);
+            this->data1.data_u8[5] = (u8)set->set_params[0];
+            this->data1.data_u8[3] = (u8)((u32)set->set_params[1] >> 24U);
+            this->data1.data_u8[4] = (u8)((u32)set->set_params[1] >> 16U);
             return;
         case 2:
             mag.init();
@@ -1374,9 +1317,12 @@ void TItemData::unpack_from_item(ObjectSetData *set) {
         }
     }
 }
+
 void TItemData::convert_from_version(s32) {}
 
-s32 TItemData::get_name_style() { return 0; }
+s32 TItemData::get_name_style() {
+    return 0;
+}
 
 void TItemData::bswap() {
     bswap_32(&data2.data_u32);
@@ -1397,22 +1343,22 @@ s32 TItemData::is_usable() {
 
 u16 TItemData::get_packed_value() {
     if (is_usable()) {
-        return (u16) (((this->data1.data_u8[10] << 8) & 0x7F00) | this->data1.data_u8[11]);
+        return (u16)(((this->data1.data_u8[10] << 8) & 0x7F00) | this->data1.data_u8[11]);
     }
     return 0U;
 }
 
 void TItemData::set_packed_value(u16 kill_count) {
-    this->data1.data_u8[10] = (u8) (kill_count >> 8U);
+    this->data1.data_u8[10] = (u8)(kill_count >> 8U);
     this->data1.data_u8[11] = kill_count;
-    this->data1.data_u8[10] = (u8) (this->data1.data_u8[10] | 0x80);
+    this->data1.data_u8[10] = (u8)(this->data1.data_u8[10] | 0x80);
 }
 
 f32 TItemData::calc_clock_bonus(TObjPlayer *player) {
     f32 bonus = 0.0f;
     switch (data1.data_u8[1]) {
     case 0x94:
-        bonus = (f32) (get_internet_beat() / 4);
+        bonus = (f32)(get_internet_beat() / 4);
         break;
     }
     return bonus;
@@ -1457,36 +1403,32 @@ void TItemData::set_wrapped() {
 
 void TItemData::add_weapon_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
                                         EquipStatBonus *stats, EquipHpTpBonus *hp_tp) {
-  s32 hi;
-  s32 i;
-  WeaponParams *parm;
-  f32 mult = get_set_bonus_multiplier(player);
-  f32 add = calc_clock_bonus(player);
-  parm = (WeaponParams *)lookup_item_pmt_record(data1.data_u8);
-  if (parm != 0)
-  {
-    if (attack != 0)
-    {
-      s16 grind = ((u8) (hi = data1.data_s8[3])) * 2;
-      s32 lo = FUSED_MUL_ADD(mult, ((f32) (parm->atp_min + grind)), add);
-      hi = FUSED_MUL_ADD(mult, ((f32) (parm->atp_max + grind)), add);
-      attack->add_atp_min(lo);
-      attack->add_atp_max(hi);
-      attack->add_ata(parm->ata * 10);
-      for (i = 0; i != 3; i++)
-      {
-        if (data1.data_u8[6 + (i * 2)] == 5)
-        {
-          attack->add_ata(data1.data_s8[7 + (i * 2)] * 10);
+    s32 hi;
+    s32 i;
+    WeaponParams *parm;
+    f32 mult = get_set_bonus_multiplier(player);
+    f32 add = calc_clock_bonus(player);
+    parm = (WeaponParams *)lookup_item_pmt_record(data1.data_u8);
+    if (parm != 0) {
+        if (attack != 0) {
+            s16 grind = ((u8)(hi = data1.data_s8[3])) * 2;
+            s32 lo = FUSED_MUL_ADD(mult, ((f32)(parm->atp_min + grind)), add);
+            hi = FUSED_MUL_ADD(mult, ((f32)(parm->atp_max + grind)), add);
+            attack->add_atp_min(lo);
+            attack->add_atp_max(hi);
+            attack->add_ata(parm->ata * 10);
+            for (i = 0; i != 3; i++) {
+                if (data1.data_u8[6 + (i * 2)] == 5) {
+                    attack->add_ata(data1.data_s8[7 + (i * 2)] * 10);
+                }
+            }
         }
-      }
+        if (stats != 0) {
+            stats->mst += parm->mst;
+        }
     }
-    if (stats != 0)
-    {
-      stats->mst += parm->mst;
-    }
-  }
 }
+
 #pragma pop
 
 void TItemData::add_armor_stat_contribution(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
@@ -1497,7 +1439,7 @@ void TItemData::add_armor_stat_contribution(TObjPlayer *player, AttackParams *at
     f32 add = calc_clock_bonus(player);
     parm = (ArmorPmtEntry *)lookup_item_pmt_record(data1.data_u8);
     if (parm != 0) {
-        dfpBonus = ((s32 (*)(void *))TItemData::get_dfp_bonus)(this);
+        dfpBonus = ((s32(*)(void *))TItemData::get_dfp_bonus)(this);
         s16 evpBonus = get_evp_bonus(data1.data_u8);
         s32 dfp = (s32)__fmadds(parm->dfp, mult, add);
         if (params != 0) {
@@ -1520,8 +1462,8 @@ void TItemData::add_shield_stat_contribution(TObjPlayer *player, AttackParams *a
     f32 add = calc_clock_bonus(player);
     parm = (ShieldPmtEntry *)lookup_item_pmt_record(data1.data_u8);
     if (parm != 0) {
-        b06 = ((s32 (*)(void *))TItemData::get_dfp_bonus)(this);
-        s32 b08 = ((s32 (*)(void *))TItemData::get_evp_bonus)(this);
+        b06 = ((s32(*)(void *))TItemData::get_dfp_bonus)(this);
+        s32 b08 = ((s32(*)(void *))TItemData::get_evp_bonus)(this);
         s32 v = (s32)__fmadds(parm->evp, mult, add);
         if (params != 0) {
             params->add_evp((s16)(v + b08));
@@ -1535,80 +1477,80 @@ void TItemData::add_shield_stat_contribution(TObjPlayer *player, AttackParams *a
     }
 }
 
-void TItemData::apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
-                                      EquipHpTpBonus *hp_tp) {
+void TItemData::apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
+                                      EquipStatBonus *stats, EquipHpTpBonus *hp_tp) {
     UnitPmtEntry *parm;
     s32 kind;
     s16 amount;
     parm = (UnitPmtEntry *)lookup_item_pmt_record(data1.data_u8);
     if (parm != NULL && stats != NULL && params != NULL) {
-    kind = parm->stat;
-    amount = parm->stat_amount + get_unit_modifier(data1.data_u8);
-    switch (kind) {
-    case 0:
-        stats->atp += amount;
-        break;
-    case 1:
-        stats->mst += amount;
-        break;
-    case 2:
-        stats->ata += amount * 10;
-        break;
-    case 3:
-        stats->evp += amount;
-        break;
-    case 4:
-        if (hp_tp != NULL) {
-            hp_tp->hp += amount;
+        kind = parm->stat;
+        amount = parm->stat_amount + get_unit_modifier(data1.data_u8);
+        switch (kind) {
+        case 0:
+            stats->atp += amount;
+            break;
+        case 1:
+            stats->mst += amount;
+            break;
+        case 2:
+            stats->ata += amount * 10;
+            break;
+        case 3:
+            stats->evp += amount;
+            break;
+        case 4:
+            if (hp_tp != NULL) {
+                hp_tp->hp += amount;
+            }
+            break;
+        case 5:
+            if (hp_tp != NULL) {
+                hp_tp->tp += amount;
+            }
+            break;
+        case 6:
+            stats->dfp += amount;
+            break;
+        case 7:
+            stats->lck += amount;
+            break;
+        case 8:
+            stats->atp += amount;
+            stats->mst += amount;
+            stats->ata += amount;
+            stats->evp += amount;
+            stats->dfp += amount;
+            stats->lck += amount;
+            break;
+        case 9:
+            params->add_efr(amount);
+            break;
+        case 10:
+            params->add_eic(amount);
+            break;
+        case 11:
+            params->add_eth(amount);
+            break;
+        case 12:
+            params->add_elt(amount);
+            break;
+        case 13:
+            params->add_edk(amount);
+            break;
+        case 14:
+            params->add_efr(amount);
+            params->add_eic(amount);
+            params->add_eth(amount);
+            params->add_elt(amount);
+            params->add_edk(amount);
+            break;
         }
-        break;
-    case 5:
-        if (hp_tp != NULL) {
-            hp_tp->tp += amount;
-        }
-        break;
-    case 6:
-        stats->dfp += amount;
-        break;
-    case 7:
-        stats->lck += amount;
-        break;
-    case 8:
-        stats->atp += amount;
-        stats->mst += amount;
-        stats->ata += amount;
-        stats->evp += amount;
-        stats->dfp += amount;
-        stats->lck += amount;
-        break;
-    case 9:
-        params->add_efr(amount);
-        break;
-    case 10:
-        params->add_eic(amount);
-        break;
-    case 11:
-        params->add_eth(amount);
-        break;
-    case 12:
-        params->add_elt(amount);
-        break;
-    case 13:
-        params->add_edk(amount);
-        break;
-    case 14:
-        params->add_efr(amount);
-        params->add_eic(amount);
-        params->add_eth(amount);
-        params->add_elt(amount);
-        params->add_edk(amount);
-        break;
-    }
     }
 }
 
-void TItemData::add_mag_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
-                                     EquipHpTpBonus *hp_tp) {
+void TItemData::add_mag_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
+                                     EquipStatBonus *stats, EquipHpTpBonus *hp_tp) {
     MagStats mag;
 
     mag.init();
@@ -1630,70 +1572,70 @@ void TItemData::apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorPar
     case 1:
         boost = get_item_stat_boost_record(type, data1.data_u8[1], data1.data_u8[2]);
         if (boost != NULL && attack != NULL && params != NULL && stats != NULL)
-        switch (boost->stat) {
-        case 1:
-            attack->add_atp_min(boost->amount);
-            attack->add_atp_max(boost->amount);
-            break;
-        case 2:
-            attack->add_ata(boost->amount * 10);
-            break;
-        case 3:
-            params->add_evp(boost->amount);
-            break;
-        case 4:
-            params->add_dfp(boost->amount);
-            break;
-        case 5:
-            stats->mst += boost->amount;
-            break;
-        case 6:
-            stats->hp += boost->amount;
-            break;
-        case 7:
-            stats->lck += boost->amount;
-            break;
-        case 8:
-            attack->add_atp_min(boost->amount);
-            attack->add_atp_max(boost->amount);
-            attack->add_ata(boost->amount * 10);
-            params->add_evp(boost->amount);
-            params->add_dfp(boost->amount);
-            stats->mst += boost->amount;
-            stats->lck += boost->amount;
-            break;
-        case 9:
-            attack->sub_atp_min(boost->amount);
-            attack->sub_atp_max(boost->amount);
-            break;
-        case 10:
-            attack->sub_ata(boost->amount * 10);
-            break;
-        case 11:
-            params->sub_evp(boost->amount);
-            break;
-        case 12:
-            params->sub_dfp(boost->amount);
-            break;
-        case 13:
-            stats->mst -= boost->amount;
-            break;
-        case 14:
-            stats->hp -= boost->amount;
-            break;
-        case 15:
-            stats->lck -= boost->amount;
-            break;
-        case 16:
-            attack->sub_atp_min(boost->amount);
-            attack->sub_atp_max(boost->amount);
-            attack->sub_ata(boost->amount * 10);
-            params->sub_evp(boost->amount);
-            params->sub_dfp(boost->amount);
-            stats->mst -= boost->amount;
-            stats->lck -= boost->amount;
-            break;
-        }
+            switch (boost->stat) {
+            case 1:
+                attack->add_atp_min(boost->amount);
+                attack->add_atp_max(boost->amount);
+                break;
+            case 2:
+                attack->add_ata(boost->amount * 10);
+                break;
+            case 3:
+                params->add_evp(boost->amount);
+                break;
+            case 4:
+                params->add_dfp(boost->amount);
+                break;
+            case 5:
+                stats->mst += boost->amount;
+                break;
+            case 6:
+                stats->hp += boost->amount;
+                break;
+            case 7:
+                stats->lck += boost->amount;
+                break;
+            case 8:
+                attack->add_atp_min(boost->amount);
+                attack->add_atp_max(boost->amount);
+                attack->add_ata(boost->amount * 10);
+                params->add_evp(boost->amount);
+                params->add_dfp(boost->amount);
+                stats->mst += boost->amount;
+                stats->lck += boost->amount;
+                break;
+            case 9:
+                attack->sub_atp_min(boost->amount);
+                attack->sub_atp_max(boost->amount);
+                break;
+            case 10:
+                attack->sub_ata(boost->amount * 10);
+                break;
+            case 11:
+                params->sub_evp(boost->amount);
+                break;
+            case 12:
+                params->sub_dfp(boost->amount);
+                break;
+            case 13:
+                stats->mst -= boost->amount;
+                break;
+            case 14:
+                stats->hp -= boost->amount;
+                break;
+            case 15:
+                stats->lck -= boost->amount;
+                break;
+            case 16:
+                attack->sub_atp_min(boost->amount);
+                attack->sub_atp_max(boost->amount);
+                attack->sub_ata(boost->amount * 10);
+                params->sub_evp(boost->amount);
+                params->sub_dfp(boost->amount);
+                stats->mst -= boost->amount;
+                stats->lck -= boost->amount;
+                break;
+            }
         break;
     }
 }
@@ -1708,7 +1650,7 @@ void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *atta
         if (id >= 0x53 && id <= 0x82) {
             s32 count = TObjPlayer::count_nearby_players_with_shield(player->get_entity_id(), data1.data_u8);
             u8 kind = (data1.data_u8[2] - 0x53) % 8;
-            s16 bonus_per_player[8] = {0, 50, 25, 25, 100, 50, 50, 10};
+            s16 bonus_per_player[8] = { 0, 50, 25, 25, 100, 50, 50, 10 };
             s16 amount = count * bonus_per_player[kind];
             switch (kind) {
             case 1:
@@ -1741,6 +1683,7 @@ void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *atta
         }
     }
 }
+
 #pragma pop
 
 s32 TItemData::get_type_nibble() {
@@ -1760,13 +1703,13 @@ s32 TItemData::get_type_nibble() {
 void TItemData::set_present_color(s8 box_color) {
     switch (data1.data_u8[0]) {
     case 0:
-        data1.data_u8[5] = (u8) (data1.data_u8[5] | (box_color & 0xF));
+        data1.data_u8[5] = (u8)(data1.data_u8[5] | (box_color & 0xF));
         return;
     case 1:
-        data1.data_u8[4] = (u8) (data1.data_u8[4] | (box_color & 0xF));
+        data1.data_u8[4] = (u8)(data1.data_u8[4] | (box_color & 0xF));
         return;
     case 3:
-        data1.data_u8[3] = (u8) (data1.data_u8[3] | (box_color & 0xF));
+        data1.data_u8[3] = (u8)(data1.data_u8[3] | (box_color & 0xF));
         return;
     case 2:
         return;

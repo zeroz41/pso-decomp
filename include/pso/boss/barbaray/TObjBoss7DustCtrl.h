@@ -11,6 +11,7 @@ public:
     TObjBoss7DustCtrl(TObject *parent);
     virtual ~TObjBoss7DustCtrl();
     virtual void run_task();
+
 public:
     static void create();
     // Twins of TObjBoss2DustCtrl's. Names inferred from the bodies and callers.

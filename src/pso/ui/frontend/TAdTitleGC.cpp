@@ -31,13 +31,17 @@ NJS_TEXLIST *title_midashi_texlist_current;
 extern const s32 current_language;
 }
 
-int game_files_modified() { return game_files_modified_flag; }
+int game_files_modified() {
+    return game_files_modified_flag;
+}
 
 // The title texture helpers.
 void load_title_midashi_texture() {
     update_menu_cursor();
-    const char *names[5] = { "f512_midashi", "f512_midashi_eng", "f512_midashi_eng", "f512_midashi_eng", "f512_midashi_eng" };
-    NJS_TEXLIST *lists[5] = { &title_midashi_texlist, &title_midashi_texlist_eng, &title_midashi_texlist_eng, &title_midashi_texlist_eng, &title_midashi_texlist_eng };
+    const char *names[5] = { "f512_midashi", "f512_midashi_eng", "f512_midashi_eng", "f512_midashi_eng",
+                             "f512_midashi_eng" };
+    NJS_TEXLIST *lists[5] = { &title_midashi_texlist, &title_midashi_texlist_eng, &title_midashi_texlist_eng,
+                              &title_midashi_texlist_eng, &title_midashi_texlist_eng };
     title_midashi_texlist_current = lists[current_language];
     load_streamed_prs_texture(names[current_language], lists[current_language]);
 }
@@ -49,9 +53,9 @@ void free_title_midashi_texture() {
     }
 }
 
-
 #pragma push
 #pragma opt_common_subs off
+
 TAdTitleGC::TAdTitleGC(TObject *parent, s32 idx) : TObject(parent) {
     s32 off;
     s32 i;
@@ -72,8 +76,8 @@ TAdTitleGC::TAdTitleGC(TObject *parent, s32 idx) : TObject(parent) {
 }
 
 TAdTitleGC::~TAdTitleGC() {}
-#pragma pop
 
+#pragma pop
 
 void TAdTitleGC::run_task() {
     if (frames < 10) {
@@ -101,7 +105,7 @@ void TAdTitleGC::update_title_rects() {
 }
 
 void TAdTitleGC::calc_text_pos(f32 *pos, const char *text) {
-    pos[0] = (f32) (620.0f - (f32) calc_text_width((char *)text));
+    pos[0] = (f32)(620.0f - (f32)calc_text_width((char *)text));
     pos[1] = 86.0f;
 }
 

@@ -14,10 +14,11 @@ public:
     virtual ~TObjDFBeamCursor();
     virtual void run_task();
 
-    s32 timer;    // spawns its particle effect at position when it runs out
+    s32 timer; // spawns its particle effect at position when it runs out
     Vec position;
     static const char *name;
 };
+
 class TObjDFRecBall : public TObject {
 public:
     TObjDFRecBall(TObject *parent, const Vec *position, const Vec *target);
@@ -48,17 +49,21 @@ public:
     static const char *name;
 };
 
-
 // Draws a player-like model set (body, two attached parts, hair) at alpha; used by TBoss6Type2.
 // head is the part drawn at node 0x3B (with the hair), part the one at node 0x3A (names inferred).
 struct CharacterAppearanceFields;
-void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist, NJS_TEXLIST *part_texlist, NJS_OBJECT *body, NJS_OBJECT *head, NJS_OBJECT *hair, NJS_OBJECT *part, CharacterAppearanceFields *appearance, f32 alpha);
+void boss6type2_draw_models(NJS_TEXLIST *body_texlist, NJS_TEXLIST *head_texlist, NJS_TEXLIST *part_texlist,
+                            NJS_OBJECT *body, NJS_OBJECT *head, NJS_OBJECT *hair, NJS_OBJECT *part,
+                            CharacterAppearanceFields *appearance, f32 alpha);
 
 // TObjDFYutai's lerp ranges over its fade (t, 0..1): render's height offset, scale and draw weight.
 struct YutaiRange {
     f32 min;
     f32 max;
-    f32 lerp(f32 t) const { return FUSED_MUL_ADD(t, max - min, min); }
+
+    f32 lerp(f32 t) const {
+        return FUSED_MUL_ADD(t, max - min, min);
+    }
 };
 
 #endif

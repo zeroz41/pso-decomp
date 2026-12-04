@@ -23,7 +23,8 @@ void load_quest_story_flags(u16 client) {
     CharacterSaveRecord *character_save_record;
     character_save_record = get_character_save_record(client);
     if (character_save_record != NULL) {
-        memcpy(quest_story_flags_by_difficulty, character_save_record->quest_story_flags, sizeof(character_save_record->quest_story_flags));
+        memcpy(quest_story_flags_by_difficulty, character_save_record->quest_story_flags,
+               sizeof(character_save_record->quest_story_flags));
     }
 }
 
@@ -60,8 +61,10 @@ void set_story_flag(s32 flag) {
     s32 v;
     s32 bit;
     s32 byteIdx;
-    if (flag < 0 || flag > 0x3FF) return;
-    if (game_difficulty_selection < 0 || game_difficulty_selection >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return;
+    if (flag < 0 || flag > 0x3FF)
+        return;
+    if (game_difficulty_selection < 0 || game_difficulty_selection >= ARRAY_COUNT(quest_story_flags_by_difficulty))
+        return;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -84,8 +87,10 @@ void set_story_flag_in_bank(s32 bank, s32 flag) {
     s32 v;
     s32 bit;
     s32 byteIdx;
-    if (flag < 0 || flag > 0x3FF) return;
-    if (bank < 0 || bank >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return;
+    if (flag < 0 || flag > 0x3FF)
+        return;
+    if (bank < 0 || bank >= ARRAY_COUNT(quest_story_flags_by_difficulty))
+        return;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -100,8 +105,10 @@ void clear_story_flag(s32 flag) {
     s32 v;
     s32 bit;
     s32 byteIdx;
-    if (flag < 0 || flag > 0x3FF) return;
-    if (game_difficulty_selection < 0 || game_difficulty_selection >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return;
+    if (flag < 0 || flag > 0x3FF)
+        return;
+    if (game_difficulty_selection < 0 || game_difficulty_selection >= ARRAY_COUNT(quest_story_flags_by_difficulty))
+        return;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -116,8 +123,10 @@ void clear_story_flag_in_bank(s32 bank, s32 flag) {
     s32 v;
     s32 bit;
     s32 byteIdx;
-    if (flag < 0 || flag > 0x3FF) return;
-    if (bank < 0 || bank >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return;
+    if (flag < 0 || flag > 0x3FF)
+        return;
+    if (bank < 0 || bank >= ARRAY_COUNT(quest_story_flags_by_difficulty))
+        return;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -135,9 +144,11 @@ s32 get_story_flag(s32 flag) {
     s32 bit;
     s32 shift;
 
-    if (flag < 0 || flag > 0x3FF) return -1;
+    if (flag < 0 || flag > 0x3FF)
+        return -1;
     n = game_difficulty_selection;
-    if (n < 0 || n >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return -1;
+    if (n < 0 || n >= ARRAY_COUNT(quest_story_flags_by_difficulty))
+        return -1;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -154,8 +165,10 @@ s32 get_story_flag_in_bank(s32 bank, s32 flag) {
     s32 byteIdx;
     s32 shift;
 
-    if (flag < 0 || flag > 0x3FF) return -1;
-    if (bank < 0 || bank >= ARRAY_COUNT(quest_story_flags_by_difficulty)) return -1;
+    if (flag < 0 || flag > 0x3FF)
+        return -1;
+    if (bank < 0 || bank >= ARRAY_COUNT(quest_story_flags_by_difficulty))
+        return -1;
     v = flag + 1;
     byteIdx = v / 8;
     bit = v % 8;
@@ -175,7 +188,8 @@ void save_quest_story_flags(void) {
         }
         character_save_record = get_character_save_record(0);
         if (character_save_record != NULL) {
-            memcpy(character_save_record->quest_story_flags, quest_story_flags_by_difficulty, sizeof(character_save_record->quest_story_flags));
+            memcpy(character_save_record->quest_story_flags, quest_story_flags_by_difficulty,
+                   sizeof(character_save_record->quest_story_flags));
         }
     }
 }

@@ -11,9 +11,10 @@ public:
     virtual ~TDelayedAreaMusic();
     virtual void run_task();
 
-    s32 delay_frames;      // name inferred
-    char music_name[32];   // passed to play_area_music
+    s32 delay_frames;    // name inferred
+    char music_name[32]; // passed to play_area_music
 };
+
 LAYOUT_ASSERT(TDelayedAreaMusic_size, sizeof(TDelayedAreaMusic) == 0x40);
 
 #endif

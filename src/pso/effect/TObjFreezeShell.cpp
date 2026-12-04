@@ -38,21 +38,30 @@
 
 __declspec(section ".data") const char *bm_eff_ice_model_names[3] = { "ice_break_root.gj", "ice_root.gj", NULL };
 __declspec(section ".data") const char *bm_eff_ice_motion_names[2] = { "ice_break_root.njm", NULL };
-BmlResourceDescriptor enemy_freeze_ice_resource_descriptor = { "bm_eff_ice.bml", bm_eff_ice_model_names, bm_eff_ice_motion_names, 2, 1 };
+BmlResourceDescriptor enemy_freeze_ice_resource_descriptor = { "bm_eff_ice.bml", bm_eff_ice_model_names,
+                                                               bm_eff_ice_motion_names, 2, 1 };
 
 // The bm_eff_ice.bml models and motion every freeze shell draws with.
 BmlResource *freeze_shell_bml_resource;
 
-s32 PlayerTechniqueState::get_state() { return state; }
-
-s32 TObjPlayer::test_action_mask(s32 bits) {
-    return (u8) ((mode_mask & bits) != 0);
+s32 PlayerTechniqueState::get_state() {
+    return state;
 }
 
-f32 TObjChara::get_frame() { return this->frame; }
-void TParticleCtrl::set_scale(f32 a, f32 b) { scale_x = a; scale_y = b; }
+s32 TObjPlayer::test_action_mask(s32 bits) {
+    return (u8)((mode_mask & bits) != 0);
+}
 
-void TObjFreezeShell::apply_knockback_from_attacker(TObjBase *, f32) {  }
+f32 TObjChara::get_frame() {
+    return this->frame;
+}
+
+void TParticleCtrl::set_scale(f32 a, f32 b) {
+    scale_x = a;
+    scale_y = b;
+}
+
+void TObjFreezeShell::apply_knockback_from_attacker(TObjBase *, f32) {}
 
 f32 TObjFreezeShell::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
     return 0.0f;
@@ -61,9 +70,14 @@ f32 TObjFreezeShell::receive_weapon_special_attack(TObjChara *, CollisionBody *)
 f32 TObjFreezeShell::receive_direct_attack(TObjBase *, DirectAttackPayload, CollisionBody *, s32, s32) {
     return 0.0f;
 }
-int TObjFreezeShell::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }
 
-s32 TObjFreezeShell::select_melee_contact_body(TObjChara *, f32) { return 1; }
+int TObjFreezeShell::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+    return 1;
+}
+
+s32 TObjFreezeShell::select_melee_contact_body(TObjChara *, f32) {
+    return 1;
+}
 
 TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : TObjChara(tl_05) {
     player_stats *stats;
@@ -73,16 +87,16 @@ TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : T
         VecCopy(&this->owner_position, &chara->position);
         if (body != NULL) {
             VecCopy(&this->position, &body->center);
-            this->max_scale = (f32) (0.15f * body->radius);
+            this->max_scale = (f32)(0.15f * body->radius);
         } else if (chara->bodies != NULL) {
             chara->refresh_collision_body_centers();
             VecCopy(&this->position, &chara->bodies->center);
-            this->max_scale = (f32) (0.15f * chara->bodies->radius);
+            this->max_scale = (f32)(0.15f * chara->bodies->radius);
         } else {
             VecCopy(&this->position, &chara->body_center);
             stats = chara->get_stats();
             if (stats != NULL) {
-                this->max_scale = (f32) (0.075f * stats->proportions);
+                this->max_scale = (f32)(0.075f * stats->proportions);
             } else {
                 this->max_scale = 1.5f;
             }
@@ -106,7 +120,9 @@ TObjFreezeShell::TObjFreezeShell(TObjChara *chara, CollisionBody *body, s32) : T
 }
 
 TObjFreezeShell::~TObjFreezeShell() {
-    if (this->emitter != NULL) { TParticleCtrl::release(this->emitter); }
+    if (this->emitter != NULL) {
+        TParticleCtrl::release(this->emitter);
+    }
 }
 
 void TObjFreezeShell::load_freeze_ice_resource() {
@@ -216,7 +232,7 @@ void TObjFreezeShell::freeze_shell_grow() {
         mist_pos.y = 0.0f;
         mist_pos.z = 10.0f * this->scale.x;
         push_matrix_from(&identity_matrix);
-        rotate_matrix_y(0, (int) (this->rotation.y * 2));
+        rotate_matrix_y(0, (int)(this->rotation.y * 2));
         rotate_vector_by_matrix(0, &mist_pos, &mist_pos);
         pop_matrix();
         vec3_add_to(&mist_pos, &this->position);
@@ -244,26 +260,30 @@ void TObjFreezeShell::freeze_shell_hold() {
     }
     effect = spawn_particle_effect(&this->position, 51);
     if (effect != NULL) {
-        attach_particle_model(effect, get_bml_model(freeze_shell_bml_resource, 0), get_bml_texlist(freeze_shell_bml_resource, 1), get_bml_motion(freeze_shell_bml_resource, 0), 0, 1.0f);
+        attach_particle_model(effect, get_bml_model(freeze_shell_bml_resource, 0),
+                              get_bml_texlist(freeze_shell_bml_resource, 1),
+                              get_bml_motion(freeze_shell_bml_resource, 0), 0, 1.0f);
         effect->set_scale(this->scale.x, this->scale.y);
     }
     this->frame = 0.0f;
 }
 
 void TObjFreezeShell::update_freeze_shell_timer() {
-    this->color.a = (f32) (this->color.a - 0.4f);
+    this->color.a = (f32)(this->color.a - 0.4f);
     if (this->color.a <= -1.0f) {
         this->state = 3;
         this->color.a = -1.0f;
     }
 }
 
-void TObjPlayer::queue_destruction() { TObject::queue_destruction(); }
+void TObjPlayer::queue_destruction() {
+    TObject::queue_destruction();
+}
 
 f32 TObjFreezeShell::receive_physical_attack(TObjChara *attacker, f32) {
     if (attacker != NULL) {
         this->hit_count = (this->hit_count + 1);
-        if ((s32) this->hit_count >= 3) {
+        if ((s32)this->hit_count >= 3) {
             this->state = 2;
         }
     }

@@ -40,7 +40,11 @@ void TPlyInventoryItem::clear() {
     m_flags = 0;
     m_data.init();
 }
-void TPlyInventoryItem::clear_equipped() { m_flags &= ~8; }
+
+void TPlyInventoryItem::clear_equipped() {
+    m_flags &= ~8;
+}
+
 // CodeWarrior: the original calls GuildCardEntry's generated constructor, which placement new reaches only past a null check.
 #ifdef __MWERKS__
 extern "C" {
@@ -48,7 +52,11 @@ extern "C" {
 // The generated GuildCardEntry constructor (emitted in TWindowSubComCard_CardSlots.cpp).
 void *__ct__14GuildCardEntryFv(void *card);
 }
-void*TAdSinglePlyChrSelectGC::init_guild_card_tag() { __ct__14GuildCardEntryFv(this); return this; }
+
+void *TAdSinglePlyChrSelectGC::init_guild_card_tag() {
+    __ct__14GuildCardEntryFv(this);
+    return this;
+}
 #else
 
 void *TAdSinglePlyChrSelectGC::init_guild_card_tag() {
@@ -148,7 +156,9 @@ void CharacterSelectionRequest::reset_slot_lists() {
     }
 }
 
-void TAdSinglePlyChrSelectGC::set_chr_select_state(int a0) { chr_select_game_mode = a0; }
+void TAdSinglePlyChrSelectGC::set_chr_select_state(int a0) {
+    chr_select_game_mode = a0;
+}
 
 void CharacterSelectionRequest::clear_slot_lists() {
     s32 i;
@@ -159,11 +169,13 @@ void CharacterSelectionRequest::clear_slot_lists() {
     }
 }
 
-void TAdSinglePlyChrSelectGC::set_state(int a0) { chr_select_scene_state = a0; }
+void TAdSinglePlyChrSelectGC::set_state(int a0) {
+    chr_select_scene_state = a0;
+}
 
 s32 TAdSinglePlyChrSelectGC::check_flag(s32 flags) {
     if (active_character_save_record != NULL) {
-        return (u8)((u8) ((active_character_save_record->flags & flags) != 0));
+        return (u8)((u8)((active_character_save_record->flags & flags) != 0));
     }
     return (u8)(0U);
 }
@@ -174,11 +186,17 @@ void TAdSinglePlyChrSelectGC::clear_flags(s32 flags) {
     }
 }
 
-void TAdSinglePlyChrSelectGC::set_save_slot(int a0) { chr_select_save_slot = a0; }
+void TAdSinglePlyChrSelectGC::set_save_slot(int a0) {
+    chr_select_save_slot = a0;
+}
 
-void TAdSinglePlyChrSelectGC::set_player_index(int a0) { card_load_sequence_state = a0; }
+void TAdSinglePlyChrSelectGC::set_player_index(int a0) {
+    card_load_sequence_state = a0;
+}
 
-CharacterFile *TAdSinglePlyChrSelectGC::get_instance() { return card_character_save_buffer; }
+CharacterFile *TAdSinglePlyChrSelectGC::get_instance() {
+    return card_character_save_buffer;
+}
 
 void TAdSinglePlyChrSelectGC::set_global_flags(s32 flags) {
     if (active_character_save_record != NULL) {
@@ -186,7 +204,9 @@ void TAdSinglePlyChrSelectGC::set_global_flags(s32 flags) {
     }
 }
 
-int TAdSinglePlyChrSelectGC::get_selection() {  return TAdSinglePlyChrSelectGC::selection_index; }
+int TAdSinglePlyChrSelectGC::get_selection() {
+    return TAdSinglePlyChrSelectGC::selection_index;
+}
 
 void TPlyInventory::clear_item(s32 index) {
     m_items[index].clear();
@@ -196,7 +216,9 @@ TItemData *TPlyInventory::get_item_data(s32 index) {
     return &m_items[index].m_data;
 }
 
-u8 TPlyInventory::get_item_count() { return m_num_items; }
+u8 TPlyInventory::get_item_count() {
+    return m_num_items;
+}
 
 TPlyInventoryItem *TPlyInventory::get_item(s32 index) {
     return &m_items[index];

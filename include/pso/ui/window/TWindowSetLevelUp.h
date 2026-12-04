@@ -14,6 +14,7 @@ public:
     void update_stat_messages();
     virtual void run_task();
     virtual void render();
+
 public:
     static const char *class_name;
 

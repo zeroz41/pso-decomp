@@ -100,8 +100,7 @@ extern const char dark_attribute_label[];
 
 const char *get_help_text_string(s32 id);
 
-struct TWindowHelpItem : public TWindowBase
-{
+struct TWindowHelpItem : public TWindowBase {
     static const char *class_name;
     static HelpItemDescriptionLayout description_text_layout;
     static HelpItemResistanceLayout resistance_layout_entries;
@@ -134,14 +133,14 @@ struct TWindowHelpItem : public TWindowBase
     TItemData *active_item;
     TItemData *secondary_item; // shown when no primary item is set (secondary_id)
     TItemData *primary_item;   // takes precedence; compared with the equipped one
-    TItemData item_copy;      // copy of the item secondary_id names
+    TItemData item_copy;       // copy of the item secondary_id names
     TItemData displayed_item;
-    s32 active_id;  // id of the item on show, -1 for none
+    s32 active_id; // id of the item on show, -1 for none
     s32 secondary_id;
     s32 primary_id;
     f32 scale_x;
     f32 scale_y;
-    void (TWindowHelpItem::*m_callback)();  // run each frame for the page on show
+    void (TWindowHelpItem::*m_callback)(); // run each frame for the page on show
 
     TWindowHelpItem(const NJS_POINT2 *position, s32 index);
     void update_displayed_item();

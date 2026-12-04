@@ -13,6 +13,7 @@ public:
     u32 unknown;
     char player_name[16];
     char player_name2[16];
+
 public:
     void bswap();
 };

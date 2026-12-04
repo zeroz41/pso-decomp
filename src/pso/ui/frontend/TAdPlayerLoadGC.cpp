@@ -12,10 +12,13 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 const char *TAdPlayerLoadGC::class_name = "TAdPlayerLoadGC";
 
+void set_character_select_b_slot_state(int a0) {
+    TAdChrSelBSlotGC::global_state = a0;
+}
 
-void set_character_select_b_slot_state(int a0) { TAdChrSelBSlotGC::global_state = a0; }
-
-int get_player_load_state(void) { return TAdPlayerLoadGC::load_state; }
+int get_player_load_state(void) {
+    return TAdPlayerLoadGC::load_state;
+}
 
 TAdPlayerLoadGC::TAdPlayerLoadGC(TObject *parent, int mode) : TObject(parent) {
     m_name = TAdPlayerLoadGC::class_name;
@@ -144,7 +147,8 @@ void TAdPlayerLoadGC::run_task() {
     case 19:
         if (probe_card_slot(1) == 0) {
             state = 13U;
-        } else if ((find_card_file(1, pso_character_card_filename.filename) == 0) && (get_card_load_sequence_state() == 0)) {
+        } else if ((find_card_file(1, pso_character_card_filename.filename) == 0) &&
+                   (get_card_load_sequence_state() == 0)) {
             state = 20U;
         }
         break;
@@ -158,7 +162,8 @@ void TAdPlayerLoadGC::run_task() {
     case 21:
         if (probe_card_slot(1) == 0) {
             state = 13U;
-        } else if ((find_card_file(1, pso_character_card_filename.filename) == 0) && ((u32)TAdSinglePlyChrSelectGC::check_system_load_result() != 0xFFFFFF05U)) {
+        } else if ((find_card_file(1, pso_character_card_filename.filename) == 0) &&
+                   ((u32)TAdSinglePlyChrSelectGC::check_system_load_result() != 0xFFFFFF05U)) {
             state = 22U;
         }
         break;

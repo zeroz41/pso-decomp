@@ -47,19 +47,32 @@ const char TEnding::class_name_string[] = "TEnding";
 // Load and release hooks of the ending scene, in pairs: run_load_callback_table
 // calls the first of each pair, call_funcs_reverse the second, last pair first.
 void (*ending_scene_callbacks[26])(void) = {
-    TCameraCtrl::reset_view_state, TCameraCtrl::reset,
-    TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view,
-    update_keyboard_menu, free_keyboard_soft_resources,
-    set_ending_callback, free_ending_callback,
-    ending_scene_nop_load, ending_scene_nop_release,
-    register_texture_ed_512kabe_c, TEndingC::release_lobby,
-    TEndingAB::bind_ending_wall_textures, TEndingAB::destroy_instance,
-    alloc_quest_download_buffer, free_chr_select_singleton,
-    init_item_system, free_item_system,
-    create_player_ending_motion, free_player_ending_motion,
-    init_game_player_actions, release_game_player_actions,
-    TAdEndText::load_ending_font, TAdEndText::free_resources,
-    TAdRicoRingCtrl::load_static_resource, TAdRicoRingCtrl::release_static_resource,
+    TCameraCtrl::reset_view_state,
+    TCameraCtrl::reset,
+    TCameraCtrl::init_default_view,
+    TCameraCtrl::reset_default_view,
+    update_keyboard_menu,
+    free_keyboard_soft_resources,
+    set_ending_callback,
+    free_ending_callback,
+    ending_scene_nop_load,
+    ending_scene_nop_release,
+    register_texture_ed_512kabe_c,
+    TEndingC::release_lobby,
+    TEndingAB::bind_ending_wall_textures,
+    TEndingAB::destroy_instance,
+    alloc_quest_download_buffer,
+    free_chr_select_singleton,
+    init_item_system,
+    free_item_system,
+    create_player_ending_motion,
+    free_player_ending_motion,
+    init_game_player_actions,
+    release_game_player_actions,
+    TAdEndText::load_ending_font,
+    TAdEndText::free_resources,
+    TAdRicoRingCtrl::load_static_resource,
+    TAdRicoRingCtrl::release_static_resource,
 };
 
 u32 ending_frame_counter;
@@ -75,8 +88,12 @@ TEnding::TEnding() : TObject(tl_window) {
     cleanup_game_objects();
     set_current_floor_area(1);
     switch (get_video_standard()) {
-    case 0: timing_rate = 30; break;
-    case 1: timing_rate = 25; break;
+    case 0:
+        timing_rate = 30;
+        break;
+    case 1:
+        timing_rate = 25;
+        break;
     }
     new TEndingPic(tl_01);
     new TEndingAB(this);
@@ -128,9 +145,12 @@ void TEnding::run_task() {
     }
 }
 
-int get_ending_c_start_seconds(void) { return 140; }
+int get_ending_c_start_seconds(void) {
+    return 140;
+}
 
 void TEnding::render() {}
+
 void ending_scene_nop_load() {}
 
 // The empty load/unload pair in ending_scene_callbacks
@@ -142,8 +162,8 @@ void TEnding::start_ending_scene() {
     reset_controller_input_state();
     init_map_lights(&default_scene_light_config);
     new TCameraCtrl(tl_camera);
-    Vec a = {0.0f, 0.0f, 0.0f};
-    Vec b = {0.0f, 0.0f, -100.0f};
+    Vec a = { 0.0f, 0.0f, 0.0f };
+    Vec b = { 0.0f, 0.0f, -100.0f };
     TCameraCtrl::select_active_controller(9);
     set_active_camera_pose(&a, &b);
     clear_resource_load_tasks();

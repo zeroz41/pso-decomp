@@ -42,14 +42,20 @@ s32 get_floor_area(s32 floor);
 s32 set_floor_map_selection(s32 floor, s32 area, s32 terrain, s32 entities);
 void set_floor_map_variant(s32 floor, s32 terrain);
 
-struct FloorAreaIds { s32 by_floor[FLOOR_COUNT]; };
+struct FloorAreaIds {
+    s32 by_floor[FLOOR_COUNT];
+};
 
 // The boss warp destination of each floor, per episode.
-struct BossWarpDestinationTable { s32 by_episode[EPISODE_COUNT][FLOOR_COUNT]; };
+struct BossWarpDestinationTable {
+    s32 by_episode[EPISODE_COUNT][FLOOR_COUNT];
+};
 
 // The challenge-mode boss warp destinations, indexed by area id: each entry is a floor of that
 // area's episode.
-struct ChallengeBossWarpDestinationTable { s32 by_area[AREA_COUNT]; };
+struct ChallengeBossWarpDestinationTable {
+    s32 by_area[AREA_COUNT];
+};
 
 void apply_pending_story_episode();
 s32 request_story_episode(s32 episode);

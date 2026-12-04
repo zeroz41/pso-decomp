@@ -21,14 +21,14 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/GameModeQueries.h"
 
-const char *fs_obj_do_doa03_model_names[] = {"fs_obj_do_doa03.gj", NULL};
-const char *fs_obj_do_doa03_motion_names[] = {"fs_obj_do_doa03.njm", NULL};
+const char *fs_obj_do_doa03_model_names[] = { "fs_obj_do_doa03.gj", NULL };
+const char *fs_obj_do_doa03_motion_names[] = { "fs_obj_do_doa03.njm", NULL };
 BmlResourceDescriptor door_cave03_resource_descriptor = {
     "bm_fs_obj_do_doa03.bml", fs_obj_do_doa03_model_names, fs_obj_do_doa03_motion_names, 1, 1,
 };
 // The version-2 model set.
-const char *fs_obj_do_doa03_a_model_names[] = {"fs_obj_do_doa03.gj", NULL};
-const char *fs_obj_do_doa03_a_motion_names[] = {"fs_obj_do_doa03.njm", NULL};
+const char *fs_obj_do_doa03_a_model_names[] = { "fs_obj_do_doa03.gj", NULL };
+const char *fs_obj_do_doa03_a_motion_names[] = { "fs_obj_do_doa03.njm", NULL };
 BmlResourceDescriptor door_cave03_a_resource_descriptor = {
     "bm_fs_obj_do_doa03_a.bml", fs_obj_do_doa03_a_model_names, fs_obj_do_doa03_a_motion_names, 1, 1,
 };
@@ -36,7 +36,7 @@ BmlResourceDescriptor door_cave03_a_resource_descriptor = {
 const char *door_cave03_class_name = "TODoorCave03";
 
 static CollisionBody door_cave03_collision_body[1] = {
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x10003},
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
 };
 
 BmlResource *TODoorCave03::bml_resource;

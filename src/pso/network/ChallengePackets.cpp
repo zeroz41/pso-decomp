@@ -22,7 +22,7 @@ enum challenge_records_request { CHALLENGE_RECORDS_REQUEST_ALL = 0xFFFF };
 
 void TLobby::send_challenge_records(TChallenge *challenge) {
     G_SetChallengeRecords_V3_6x7C packet;
-    packet.__base_G_SetChallengeRecordsBase_6x7C.client_id = (s16) local_client_id;
+    packet.__base_G_SetChallengeRecordsBase_6x7C.client_id = (s16)local_client_id;
     packet.records = get_character_save_record(0xFFFF)->challenge;
     packet.send();
 }

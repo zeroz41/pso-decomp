@@ -35,10 +35,12 @@ extern const s32 motorcycle_model_ids[];
 extern CollisionBody motorcycle_collision_parts[1];
 extern const char *motorcycle_class_name;
 
-__declspec(section ".data") const char *fe_obj_baiku_model_names[3] = { "fe_obj_baiku.gj", "fe_obj_baiku_jimen.gj", NULL };
-BmlResourceDescriptor motorcycle_resource_descriptor = { "fe_obj_baiku.bml", fe_obj_baiku_model_names, fe_obj_baiku_motion_names, 2, 0 };
+__declspec(section ".data")
+const char *fe_obj_baiku_model_names[3] = { "fe_obj_baiku.gj", "fe_obj_baiku_jimen.gj", NULL };
+BmlResourceDescriptor motorcycle_resource_descriptor = { "fe_obj_baiku.bml", fe_obj_baiku_model_names,
+                                                         fe_obj_baiku_motion_names, 2, 0 };
 CollisionBody motorcycle_collision_parts[1] = {
-    {{0.0f, 5.0f, 0.0f}, 24.0f, 7.0f, 1, 0x30003},
+    { { 0.0f, 5.0f, 0.0f }, 24.0f, 7.0f, 1, 0x30003 },
 };
 // model index picked by placement parity (TMotorcycle__ct; debug_draw_label prints it)
 const s32 motorcycle_model_ids[2] = { 1, 0 };
@@ -64,10 +66,8 @@ void TMotorcycle::load_resources() {
     BmlResource *storage = new BmlResource(5, &motorcycle_resource_descriptor, 0, 0, NULL);
     motorcycle_bml_resource = storage;
     motorcycle_texture_list = LoadPvmFileTls("obj_motorcycle.GVM");
-    TObjNpcEnemy::register_ginja(0x3C, get_bml_model(motorcycle_bml_resource, 0),
-                           motorcycle_texture_list, 16.0f, 0.0f);
-    TObjNpcEnemy::register_ginja(0x3D, get_bml_model(motorcycle_bml_resource, 1),
-                           motorcycle_texture_list, 16.0f, 0.0f);
+    TObjNpcEnemy::register_ginja(0x3C, get_bml_model(motorcycle_bml_resource, 0), motorcycle_texture_list, 16.0f, 0.0f);
+    TObjNpcEnemy::register_ginja(0x3D, get_bml_model(motorcycle_bml_resource, 1), motorcycle_texture_list, 16.0f, 0.0f);
 }
 
 void TMotorcycle::free_statics() {
@@ -86,7 +86,7 @@ void *create_stage_motorcycle(ObjectSetData *placement) {
     return new TMotorcycle(static_cast<TObject *>(tl_05), placement);
 }
 
-void TMotorcycle::update_idle() {  }
+void TMotorcycle::update_idle() {}
 
 void TMotorcycle::render() {
     if ((TMainTask::get_render_pass() != 1) && (update_object_view_visibility(400.0f, 50.0f) != 0)) {

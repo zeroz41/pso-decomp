@@ -37,15 +37,18 @@ void TWindowCtrl::clear_return_city_open() {
     }
 }
 
-void reset_return_city_scan_on_floor_load(void) { TWindowReturnCity::client_scan_index = 4; }
+void reset_return_city_scan_on_floor_load(void) {
+    TWindowReturnCity::client_scan_index = 4;
+}
 
-void return_city_on_floor_free(void) {  }
+void return_city_on_floor_free(void) {}
 
 TWindowReturnCity::TWindowReturnCity(TObject *parent, s32 client) : TObject(parent) {
     m_name = class_name;
     this->client = client;
     yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);
-    yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(67), get_window_layout_position(35), 206.0f);
+    yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(67),
+                                                get_window_layout_position(35), 206.0f);
     yes_no_window->set_menu_selected_index(1);
     TWindowCtrl::hide_client_lock_on_window(this->client);
     TWindowCtrl::set_close_flag();
@@ -71,7 +74,7 @@ void TWindowReturnCity::run_task() {
         case 0:
             state = 1;
         case 1:
-            if ((query_battle_state() == 0) || ((s32) TWindowReturnCity::client_scan_index != 4)) {
+            if ((query_battle_state() == 0) || ((s32)TWindowReturnCity::client_scan_index != 4)) {
                 TWindowCtrl::clear_return_city_open();
                 TWindowCtrl::show_client_lock_on_window(client);
                 TWindowCtrl::clear_flag_2();
@@ -107,7 +110,7 @@ void TWindowReturnCity::run_task() {
     }
 }
 
-void TWindowReturnCity::render() {  }
+void TWindowReturnCity::render() {}
 
 s32 TWindowReturnCity::query_battle_state() {
     TObjPlayer *player = get_player_by_client_id(client);
@@ -118,12 +121,12 @@ s32 TWindowReturnCity::query_battle_state() {
 }
 
 void return_to_city_after_defeat(TObject *) {
-    if ((TLobby::connection_lost != 1) && ((s32) TWindowReturnCity::client_scan_index < 4)) {
+    if ((TLobby::connection_lost != 1) && ((s32)TWindowReturnCity::client_scan_index < 4)) {
         TObjPlayer *player = get_player_by_client_id(TWindowReturnCity::client_scan_index);
         if (player != NULL) {
             player->prepare_hospital_return();
         }
-        floor_transition_state.set_next_floor(0, (int) (get_floor_map_terrain(0)));
+        floor_transition_state.set_next_floor(0, (int)(get_floor_map_terrain(0)));
         mark_area_change_pending();
         send_inter_level_warp_all(floor_transition_state.get_next_floor());
         TWindowReturnCity::client_scan_index = 4;

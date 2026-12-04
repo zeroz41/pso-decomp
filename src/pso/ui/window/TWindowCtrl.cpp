@@ -58,42 +58,35 @@
 TWindowCtrl *TWindowCtrl::instance;
 u16 short_mail_flags;
 
-
-
-
-
-
-
-
-
-
-
 const char *TWindowCtrl::class_name = "TWindowCtrl";
 /* frame of the open sequence at which each window appears: split screen / single player */
-static const s16 split_open_times[6] = {0, 4, 8, 12, 0, 0};
-static const s16 open_times[4] = {24, 30, 36, 0};
-
-
-
+static const s16 split_open_times[6] = { 0, 4, 8, 12, 0, 0 };
+static const s16 open_times[4] = { 24, 30, 36, 0 };
 
 void prune_destroyed_balloons(TWindowCtrl *ctrl);
-
-
 
 LAYOUT_ASSERT(WindowCtrlFlagsOffset, offsetof(TWindowCtrl, flags) == 0x1C);
 LAYOUT_ASSERT(WindowCtrlChildOffset, offsetof(TWindowCtrl, com_card_window) == 0x3C);
 
-s32 TWindowSimpleStatus::get_width() { return this->client_index; }
+s32 TWindowSimpleStatus::get_width() {
+    return this->client_index;
+}
 
-s16 TWindowFukidasi::get_client_index() { return this->client_index; }
+s16 TWindowFukidasi::get_client_index() {
+    return this->client_index;
+}
 
-s32 TWindowCtrlPlayer::is_suppressed() { return this->flags & 0x1; }
+s32 TWindowCtrlPlayer::is_suppressed() {
+    return this->flags & 0x1;
+}
 
 s32 TWindowCtrlPlayer::is_status_window_hidden() {
     return (this->flags >> 4) & 1;
 }
 
-s32 TWindowCtrlPlayer::is_keyboard_held() { return (this->flags >> 3) & 0x1; }
+s32 TWindowCtrlPlayer::is_keyboard_held() {
+    return (this->flags >> 3) & 0x1;
+}
 
 s32 TWindowCtrlPlayer::is_lock_on_window_hidden() {
     return (this->flags >> 2) & 1;
@@ -157,7 +150,6 @@ void TWindowCtrlPlayer::lock_main_menu() {
     this->flags |= 0x40;
 }
 
-
 s32 TWindowCtrl::get_display_flag() {
     if (is_split_screen()) {
         return 0;
@@ -165,22 +157,21 @@ s32 TWindowCtrl::get_display_flag() {
     if (instance == NULL) {
         return 0;
     }
-    return ((u16) instance->flags >> 1U) & 1;
+    return ((u16)instance->flags >> 1U) & 1;
 }
-
 
 s32 TWindowCtrl::get_flag_bit5() {
     if (instance == NULL) {
         return 0;
     }
-    return ((u16) instance->flags >> 5U) & 1;
+    return ((u16)instance->flags >> 5U) & 1;
 }
 
 s32 TWindowCtrl::get_flag_bit4() {
     if (instance == NULL) {
         return 0;
     }
-    return ((u16) instance->flags >> 4U) & 1;
+    return ((u16)instance->flags >> 4U) & 1;
 }
 
 TWindowCtrlPlayer *TWindowCtrl::get_window(s32 client_id) {
@@ -196,30 +187,35 @@ TWindowCtrlPlayer *TWindowCtrl::get_window(s32 client_id) {
     return instance->players[client_id];
 }
 
+int TWindowFukidasi::get_flag_bit1() {
+    return ((this->balloon_flags) >> 1) & 0x1;
+}
 
-int TWindowFukidasi::get_flag_bit1() { return ((this->balloon_flags) >> 1) & 0x1; }
+u16 TWindowFukidasi::get_speaker_id() {
+    return this->speaker_id;
+}
 
-
-
-u16 TWindowFukidasi::get_speaker_id() { return this->speaker_id; }
-
-
-
-void TWindowChat::set_flag1e_bit40() { flags |= 0x40; }
-
-
+void TWindowChat::set_flag1e_bit40() {
+    flags |= 0x40;
+}
 
 s32 is_chat_flag2_clear(const TWindowChat *chat) {
-    if (chat->flags & 2) return 0;
+    if (chat->flags & 2)
+        return 0;
     return 1;
 }
 
+void TWindowChat::clear_flag1e_bit8() {
+    flags &= 0xfffffff7;
+}
 
-void TWindowChat::clear_flag1e_bit8() { flags &= 0xfffffff7; }
+void TWindowChat::set_flag1e_bit8() {
+    flags |= 0x8;
+}
 
-void TWindowChat::set_flag1e_bit8() { flags |= 0x8; }
-
-int TObject::is_update_suspended() { return m_flags & SUSPEND_UPDATE; }
+int TObject::is_update_suspended() {
+    return m_flags & SUSPEND_UPDATE;
+}
 
 void TWindowCtrl::close() {
     window_ctrl_close_stub();
@@ -235,7 +231,6 @@ void TWindowCtrl::shutdown() {
     free_chat_log_lines();
     window_ctrl_shutdown_stub();
 }
-
 
 TWindowCtrl::TWindowCtrl(TObject *parent) : TObject(parent) {
     s32 i;
@@ -290,7 +285,6 @@ TWindowCtrl::TWindowCtrl(TObject *parent) : TObject(parent) {
     }
 }
 
-
 TWindowCtrl::~TWindowCtrl() {
     s32 i;
     for (i = 3; i >= 0; i--) {
@@ -344,10 +338,13 @@ TWindowCtrl::~TWindowCtrl() {
     }
 }
 
-void TWindowCtrl::run_task() { update_open_sequence(); update(); update_game_modes(); }
+void TWindowCtrl::run_task() {
+    update_open_sequence();
+    update();
+    update_game_modes();
+}
 
-void TWindowCtrl::render() {  }
-
+void TWindowCtrl::render() {}
 
 void TWindowCtrl::update_open_sequence() {
     if (is_split_screen()) {
@@ -373,11 +370,17 @@ void TWindowCtrl::update_open_sequence() {
     tick++;
 }
 
-
-
-void TWindowCtrl::update() { update_party_status_rows(); update_window_visibility(); update_com_card_window(); update_trade_request_window(); prune_destroyed_balloons(this); handle_controller(); update_trade_window(); update_timer_window(this); update_pulse_color(); }
-
-
+void TWindowCtrl::update() {
+    update_party_status_rows();
+    update_window_visibility();
+    update_com_card_window();
+    update_trade_request_window();
+    prune_destroyed_balloons(this);
+    handle_controller();
+    update_trade_window();
+    update_timer_window(this);
+    update_pulse_color();
+}
 
 void TWindowCtrl::update_party_status_rows() {
     f32 y;
@@ -390,10 +393,8 @@ void TWindowCtrl::update_party_status_rows() {
         if (w != NULL && !w->is_update_suspended()) {
             pl = get_player_by_client_id(w->get_width());
             if (pl == NULL || TWindowCtrl::has_player_active_menu(local_client_id) ||
-                TWindowCtrl::is_slot_suppressed(local_client_id) || is_flag_bit2_set() ||
-                pl->is_script_controlled() ||
-                (pl->obj_isState3_324() &&
-                 (pl->is_pk_enabled() || pl->get_npc_controller() == 0xFFFF))) {
+                TWindowCtrl::is_slot_suppressed(local_client_id) || is_flag_bit2_set() || pl->is_script_controlled() ||
+                (pl->obj_isState3_324() && (pl->is_pk_enabled() || pl->get_npc_controller() == 0xFFFF))) {
                 w->request_close();
             } else {
                 w->request_show();
@@ -406,8 +407,6 @@ void TWindowCtrl::update_party_status_rows() {
         }
     }
 }
-
-
 
 void TWindowCtrl::update_window_visibility() {
     s32 submit_cooldown;
@@ -423,7 +422,9 @@ void TWindowCtrl::update_window_visibility() {
             return;
         }
         current_target_id = TObjPlayer::get_current_target_id();
-        if ((TWindowCtrl::get_display_flag() != 0) || TWindowCtrl::has_player_active_menu(local_client_id) || TWindowCtrl::is_slot_suppressed(local_client_id) || has_client_short_list(local_client_id) || ((current_target_id != NO_ENTITY_ID) && (current_target_id != local_client_id))) {
+        if ((TWindowCtrl::get_display_flag() != 0) || TWindowCtrl::has_player_active_menu(local_client_id) ||
+            TWindowCtrl::is_slot_suppressed(local_client_id) || has_client_short_list(local_client_id) ||
+            ((current_target_id != NO_ENTITY_ID) && (current_target_id != local_client_id))) {
             chat_window->update();
             return;
         }
@@ -437,8 +438,6 @@ void TWindowCtrl::update_window_visibility() {
     }
 }
 
-
-
 void TWindowCtrl::update_com_card_window() {
     TWindowGetComCard *card_before;
     TWindowChat *chat;
@@ -447,7 +446,9 @@ void TWindowCtrl::update_com_card_window() {
     if ((card_before != NULL) && !card_before->all_parents_unqueued_for_destruction()) {
         this->com_card_window = NULL;
     }
-    if (!is_guild_card_receive_active() || TWindowCtrl::has_player_active_menu(local_client_id) || TWindowCtrl::is_slot_suppressed(local_client_id) || (TWindowCtrl::get_flag_bit5() != 0) || (trade_request != NULL) || ((chat = chat_window, ((chat == NULL) == 0)) && chat->is_chat_in_use())) {
+    if (!is_guild_card_receive_active() || TWindowCtrl::has_player_active_menu(local_client_id) ||
+        TWindowCtrl::is_slot_suppressed(local_client_id) || (TWindowCtrl::get_flag_bit5() != 0) ||
+        (trade_request != NULL) || ((chat = chat_window, ((chat == NULL) == 0)) && chat->is_chat_in_use())) {
         card = this->com_card_window;
         if (card != NULL) {
             card->queue_destruction();
@@ -458,10 +459,10 @@ void TWindowCtrl::update_com_card_window() {
     }
 }
 
-
-
 void TWindowCtrl::update_trade_request_window() {
-    if (!is_trade_active() || TWindowCtrl::has_player_active_menu(local_client_id) || TWindowCtrl::is_slot_suppressed(local_client_id) || (this->com_card_window != 0U) || ((chat_window != NULL) && chat_window->is_chat_in_use())) {
+    if (!is_trade_active() || TWindowCtrl::has_player_active_menu(local_client_id) ||
+        TWindowCtrl::is_slot_suppressed(local_client_id) || (this->com_card_window != 0U) ||
+        ((chat_window != NULL) && chat_window->is_chat_in_use())) {
         if (trade_request != NULL) {
             trade_request->queue_destruction();
             trade_request = NULL;
@@ -470,7 +471,6 @@ void TWindowCtrl::update_trade_request_window() {
         trade_request = new TWindowTradeRequest(this);
     }
 }
-
 
 void prune_destroyed_balloons(TWindowCtrl *ctrl) {
     u32 i;
@@ -485,26 +485,24 @@ void prune_destroyed_balloons(TWindowCtrl *ctrl) {
     }
 }
 
-
 void TWindowCtrl::handle_controller() {
-    if ((get_current_floor_area() == AREA_LOBBY) && !TWindowCtrl::is_slot_suppressed(local_client_id) && !is_client_main_menu_disabled(local_client_id) && !TWindowCtrl::has_player_active_menu(local_client_id) && test_pressed_buttons_packed(&controller_input_state.controllers[0], get_control_button_mask(local_client_id))) {
+    if ((get_current_floor_area() == AREA_LOBBY) && !TWindowCtrl::is_slot_suppressed(local_client_id) &&
+        !is_client_main_menu_disabled(local_client_id) && !TWindowCtrl::has_player_active_menu(local_client_id) &&
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], get_control_button_mask(local_client_id))) {
         advance_card_status(local_client_id);
     }
 }
 
-
-
 void TWindowCtrl::update_trade_window() {
     if (this->area_window != NULL) {
-        if (TWindowCtrl::is_slot_suppressed(local_client_id) || is_client_main_menu_disabled(local_client_id) || (is_split_screen() && (TRaderMapCore::is_active() == 0))) {
+        if (TWindowCtrl::is_slot_suppressed(local_client_id) || is_client_main_menu_disabled(local_client_id) ||
+            (is_split_screen() && (TRaderMapCore::is_active() == 0))) {
             this->area_window->request_close();
             return;
         }
         this->area_window->request_show();
     }
 }
-
-
 
 void update_timer_window(TWindowCtrl *ctrl) {
     if (ctrl->timer_window != NULL) {
@@ -515,8 +513,6 @@ void update_timer_window(TWindowCtrl *ctrl) {
         ctrl->timer_window->request_show();
     }
 }
-
-
 
 void TWindowCtrl::update_pulse_color() {
     f32 t;
@@ -531,8 +527,8 @@ void TWindowCtrl::update_pulse_color() {
         a = 1.0f;
     }
     pulse_color = (u8)(s32)__fmadds(53.0f, a, 19.0f * (1.0f - a)) |
-               ((((u8)(s32)__fmadds(255.0f, a, 187.0f * (1.0f - a)) << 16) | 0xFF000000) |
-                ((u8)(s32)__fmadds(174.0f, a, 83.0f * (1.0f - a)) << 8));
+                  ((((u8)(s32)__fmadds(255.0f, a, 187.0f * (1.0f - a)) << 16) | 0xFF000000) |
+                   ((u8)(s32)__fmadds(174.0f, a, 83.0f * (1.0f - a)) << 8));
 }
 
 const char *get_party_member_name(s32 n) {
@@ -559,23 +555,23 @@ const char *get_party_member_name(s32 n) {
     return NULL;
 }
 
-
 void TWindowCtrl::dispatch_to_child(s32 client, s32 kind) {
     if (instance != NULL && instance->players[client] != NULL) {
         instance->players[client]->spawn_palette_slot_light(kind);
     }
 }
 
-void TWindowCtrl::create_party_effect(u16 from, u16 to) { TWindowEffectParty::create(tl_07, from, to, 0); }
+void TWindowCtrl::create_party_effect(u16 from, u16 to) {
+    TWindowEffectParty::create(tl_07, from, to, 0);
+}
 
-
-void TWindowCtrl::show_party_effect(u16 from, u16 to, u32 kind) { TWindowEffectParty::create(tl_07, from, to, kind); }
-
+void TWindowCtrl::show_party_effect(u16 from, u16 to, u32 kind) {
+    TWindowEffectParty::create(tl_07, from, to, kind);
+}
 
 void TWindowCtrl::append_message_all(const char *text) {
     TWindowCtrl::append_message_all(text, 0);
 }
-
 
 void TWindowCtrl::append_message_all(const char *text, s32 mode) {
     s32 i;
@@ -584,11 +580,9 @@ void TWindowCtrl::append_message_all(const char *text, s32 mode) {
     }
 }
 
-
 void TWindowCtrl::append_client_message(s32 client, const char *text) {
     TWindowCtrl::append_client_message(client, text, 0);
 }
-
 
 void TWindowCtrl::append_client_message(s32 client, const char *text, s32 mode) {
     TWindowCtrlPlayer *window = TWindowCtrl::get_window(client);
@@ -597,13 +591,13 @@ void TWindowCtrl::append_client_message(s32 client, const char *text, s32 mode) 
     }
 }
 
-
 void TWindowCtrl::create_level_up_window(const PlayerLevelStats *stats, s32 client) {
     new TWindowSetLevelUp(tl_07, stats, client);
 }
 
-TWindowFukidasi *TWindowCtrl::open_default(u16 id, const char *text) { return TWindowCtrl::open(id, text, 0xF); }
-
+TWindowFukidasi *TWindowCtrl::open_default(u16 id, const char *text) {
+    return TWindowCtrl::open(id, text, 0xF);
+}
 
 TWindowFukidasi *TWindowCtrl::open(u16 id, const char *text, s32 flags) {
     TWindowFukidasi *balloon;
@@ -621,7 +615,6 @@ TWindowFukidasi *TWindowCtrl::open(u16 id, const char *text, s32 flags) {
     balloon->set_text(text, flags);
     return balloon;
 }
-
 
 TWindowFukidasi *TWindowCtrl::open_balloon(u16 player, u8 *text, s32 flags, s32 client) {
     TWindowFukidasi *balloon;
@@ -644,7 +637,8 @@ s32 is_actor_speech_balloon_done(u16 id) {
     }
     for (i = 0; i < ARRAY_COUNT(TWindowCtrl::instance->balloons); i++) {
         w = TWindowCtrl::instance->balloons[i];
-        if (w != NULL && w->all_parents_unqueued_for_destruction() && id == w->get_speaker_id() && !w->is_speech_balloon_ready()) {
+        if (w != NULL && w->all_parents_unqueued_for_destruction() && id == w->get_speaker_id() &&
+            !w->is_speech_balloon_ready()) {
             return 0;
         }
     }
@@ -677,7 +671,6 @@ void TWindowCtrl::close_windows_by_flags(u16 flags) {
     }
 }
 
-
 u16 TWindowCtrl::get_window_id() {
     if (instance == NULL) {
         return 0xFFFFU;
@@ -685,15 +678,11 @@ u16 TWindowCtrl::get_window_id() {
     return instance->window_id;
 }
 
-
-
 void TWindowCtrl::set_window_id(u16 id) {
     if (instance != NULL) {
         instance->window_id = id;
     }
 }
-
-
 
 s8 TWindowFukidasi::alloc_nearest_free_slot() {
     s32 i;
@@ -754,8 +743,6 @@ void TWindowCtrl::release_slot(s8 *slot) {
     }
 }
 
-
-
 const NJS_POINT2 *TWindowCtrl::get_message_by_type(s8 type, s32 client_id) {
     TWindowCtrlPlayer *window;
     s32 base;
@@ -774,7 +761,6 @@ const NJS_POINT2 *TWindowCtrl::get_message_by_type(s8 type, s32 client_id) {
     return get_window_layout_position(base + type);
 }
 
-
 s32 TWindowCtrl::query_window(s32 client_id, PlayerWindowQuery pmf) {
     TWindowCtrlPlayer *w = TWindowCtrl::get_window(client_id);
     if (w == NULL) {
@@ -788,7 +774,9 @@ s32 TWindowCtrl::is_slot_suppressed(s32 client) {
     return TWindowCtrl::query_window(client, callback);
 }
 
-s32 TWindowCtrl::is_flag_bit2_set() { return (flags >> 2) & 0x1; }
+s32 TWindowCtrl::is_flag_bit2_set() {
+    return (flags >> 2) & 0x1;
+}
 
 s32 TWindowCtrl::is_client_main_menu_disabled(s32 client_id) {
     PlayerWindowQuery callback = &TWindowCtrlPlayer::is_main_menu_disabled;
@@ -896,8 +884,11 @@ void TWindowCtrl::lock_client_main_menu(s32 client_id) {
     TWindowCtrl::call_window_method(client_id, &TWindowCtrlPlayer::lock_main_menu);
 }
 
-void close_window_if_active(s32 client) { if (TWindowCtrl::get_flag_bit4() == 0) { TWindowCtrl::disable_client_main_menu(client); } }
-
+void close_window_if_active(s32 client) {
+    if (TWindowCtrl::get_flag_bit4() == 0) {
+        TWindowCtrl::disable_client_main_menu(client);
+    }
+}
 
 void TWindowCtrl::try_open_battle_menu(s32 client_id, s16 key) {
     TWindowCtrlPlayer *window = TWindowCtrl::get_window(client_id);
@@ -906,16 +897,12 @@ void TWindowCtrl::try_open_battle_menu(s32 client_id, s16 key) {
     }
 }
 
-
-
 void TWindowCtrl::replace_submenu(s32 client_id, s16 id) {
     TWindowCtrlPlayer *window = TWindowCtrl::get_window(client_id);
     if (window != NULL) {
         window->replace_submenu(id);
     }
 }
-
-
 
 void TWindowCtrl::handle_recv_chat(TPlyGuildCardTag &tag, char *message) {
     s32 i;
@@ -939,8 +926,6 @@ void TWindowCtrl::handle_recv_chat(TPlyGuildCardTag &tag, char *message) {
     }
 }
 
-
-
 TWindowFukidasi *TWindowCtrl::show_chat_balloon(u16 player, s32 flags, const char *text, s32 client) {
     u32 i;
     if (instance == NULL) {
@@ -949,8 +934,7 @@ TWindowFukidasi *TWindowCtrl::show_chat_balloon(u16 player, s32 flags, const cha
     if (flags & 8) {
         for (i = 0; i < ARRAY_COUNT(balloons); i++) {
             TWindowFukidasi *b = balloons[i];
-            if (b != 0 && b->all_parents_unqueued_for_destruction() &&
-                player == b->get_speaker_id() &&
+            if (b != 0 && b->all_parents_unqueued_for_destruction() && player == b->get_speaker_id() &&
                 b->check_card_match_enabled(text)) {
                 b->rearm_balloon(flags);
                 return 0;
@@ -959,8 +943,6 @@ TWindowFukidasi *TWindowCtrl::show_chat_balloon(u16 player, s32 flags, const cha
     }
     return instance->acquire_balloon_slot(player, flags, client);
 }
-
-
 
 TWindowFukidasi *TWindowCtrl::acquire_balloon_slot(u16 player, s32 flags, s32 client) {
     f32 f;
@@ -972,8 +954,7 @@ TWindowFukidasi *TWindowCtrl::acquire_balloon_slot(u16 player, s32 flags, s32 cl
     if (!(flags & 0x10)) {
         for (i = 0; i < ARRAY_COUNT(balloons); i++) {
             b = balloons[i];
-            if (b != 0 && b->all_parents_unqueued_for_destruction() &&
-                player == b->get_speaker_id()) {
+            if (b != 0 && b->all_parents_unqueued_for_destruction() && player == b->get_speaker_id()) {
                 break;
             }
         }
@@ -995,19 +976,16 @@ TWindowFukidasi *TWindowCtrl::acquire_balloon_slot(u16 player, s32 flags, s32 cl
     return balloons[i];
 }
 
-
-
 s32 TWindowCtrl::count_balloon_slots() {
     s32 n = 0;
     s32 i;
     for (i = 0; i < ARRAY_COUNT(balloons); i++) {
-        if (balloons[i] == 0) break;
+        if (balloons[i] == 0)
+            break;
         n++;
     }
     return n;
 }
-
-
 
 s32 TWindowCtrl::find_farthest_balloon_slot(u16 speaker) {
     s32 i;
@@ -1038,29 +1016,23 @@ s32 TWindowCtrl::find_farthest_balloon_slot(u16 speaker) {
     return result;
 }
 
-
-
 f32 TWindowCtrl::get_squared_distance_to_entity(TObjBase *from, u16 id) {
-  f32 dz;
-  f32 dy;
-  f32 dx;
-  TObjCollidable *entity;
-  if (id == ((-1) & 0xFFFF))
-  {
-    return 1000000.0f;
-  }
-  entity = find_entity_by_id(id);
-  if (entity == 0)
-  {
-    return 1000000.0f;
-  }
-  dx = from->position.x - entity->position.x;
-  dy = from->position.y - entity->position.y;
-  dz = from->position.z - entity->position.z;
-  return (dz * dz) + ((dx * dx) + (dy * dy));
+    f32 dz;
+    f32 dy;
+    f32 dx;
+    TObjCollidable *entity;
+    if (id == ((-1) & 0xFFFF)) {
+        return 1000000.0f;
+    }
+    entity = find_entity_by_id(id);
+    if (entity == 0) {
+        return 1000000.0f;
+    }
+    dx = from->position.x - entity->position.x;
+    dy = from->position.y - entity->position.y;
+    dz = from->position.z - entity->position.z;
+    return (dz * dz) + ((dx * dx) + (dy * dy));
 }
-
-
 
 void TWindowCtrl::get_speaker_balloon_anchor(u16 id, f32 *height, char **name) {
     TObjPlayer *entity;
@@ -1095,19 +1067,16 @@ void TWindowCtrl::get_speaker_balloon_anchor(u16 id, f32 *height, char **name) {
     *name = 0;
 }
 
-
-
-
 char *TWindowCtrl::skip_name_prefix(char *s) {
     char *p;
     for (p = s; *p != '\0'; p++) {
-        if (*p == '\t') break;
+        if (*p == '\t')
+            break;
     }
-    if (*p == '\0') return s;
+    if (*p == '\0')
+        return s;
     return p + 1;
 }
-
-
 
 void TWindowCtrl::create_alt_timer() {
     if ((instance != NULL) && (instance->timer_window == NULL)) {
@@ -1115,16 +1084,12 @@ void TWindowCtrl::create_alt_timer() {
     }
 }
 
-
-
 void TWindowCtrl::close_timer_window() {
     if ((instance != NULL) && (instance->timer_window != NULL)) {
         instance->timer_window->close();
         instance->timer_window = NULL;
     }
 }
-
-
 
 void TWindowCtrl::set_timer_window_time(u32 secs) {
     TWindowTimer *timer;
@@ -1136,23 +1101,17 @@ void TWindowCtrl::set_timer_window_time(u32 secs) {
     }
 }
 
-
-
 void TWindowCtrl::create_timer() {
     if ((instance != NULL) && (instance->timer_window == NULL)) {
         instance->timer_window = TWindowTimer::create();
     }
 }
 
-
-
 void TWindowCtrl::ensure_initialized() {
     if ((instance != NULL) && (instance->area_window == NULL)) {
         instance->area_window = create_window_area();
     }
 }
-
-
 
 void TWindowCtrl::close_active_window() {
     if ((instance != NULL) && (instance->area_window != NULL)) {
@@ -1161,23 +1120,17 @@ void TWindowCtrl::close_active_window() {
     }
 }
 
-
-
 void TWindowCtrl::open_battle_area_window() {
     if ((instance != NULL) && (instance->area_window == NULL)) {
         instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(274));
     }
 }
 
-
-
 void TWindowCtrl::open_challenge_area_window() {
     if ((instance != NULL) && (instance->area_window == NULL)) {
         instance->area_window = create_area_window(TWindowSubStatusDisp::get_message_10(273));
     }
 }
-
-
 
 s32 TWindowCtrl::is_chat_window_in_use() {
     if (TWindowCtrl::instance == NULL) {
@@ -1189,8 +1142,6 @@ s32 TWindowCtrl::is_chat_window_in_use() {
     return TWindowCtrl::instance->chat_window->is_chat_in_use();
 }
 
-
-
 s32 TWindowCtrl::get_active_sub() {
     if (instance == NULL) {
         return 0;
@@ -1201,15 +1152,11 @@ s32 TWindowCtrl::get_active_sub() {
     return is_chat_flag2_clear(instance->chat_window);
 }
 
-
-
 void TWindowCtrl::update_focused() {
     if ((instance != NULL) && (instance->chat_window != NULL)) {
         instance->chat_window->update();
     }
 }
-
-
 
 s32 TWindowCtrl::is_submit_cooldown_clear() {
     if (instance == NULL) {
@@ -1218,12 +1165,10 @@ s32 TWindowCtrl::is_submit_cooldown_clear() {
     return instance->submit_cooldown <= 0 ? 1 : 0;
 }
 
-
 s32 TWindowCtrl::is_client_countdown_done(s32 client_id) {
     PlayerWindowQuery callback = &TWindowCtrlPlayer::is_countdown_done;
     return TWindowCtrl::query_window(client_id, callback);
 }
-
 
 void TWindowCtrl::start_submit_cooldown() {
     if (instance != NULL) {
@@ -1231,14 +1176,10 @@ void TWindowCtrl::start_submit_cooldown() {
     }
 }
 
-
-
 void TWindowCtrl::start_client_countdown(s32 client_id) {
     PlayerWindowCommand callback = &TWindowCtrlPlayer::start_countdown;
     TWindowCtrl::call_window_method(client_id, callback);
 }
-
-
 
 s32 is_com_card_window_open(void) {
     if (TWindowCtrl::instance == NULL) {
@@ -1246,8 +1187,6 @@ s32 is_com_card_window_open(void) {
     }
     return TWindowCtrl::instance->com_card_window != NULL ? TRUE : FALSE;
 }
-
-
 
 void send_card_window_state() {
     TPlyChoiceSearchConfig parameters;
@@ -1258,8 +1197,6 @@ void send_card_window_state() {
     copy_choice_search_selections(card->choice_search.entries, &parameters);
     TLobby::protocol_instance->send_choice_search_parameters(parameters);
 }
-
-
 
 s32 is_player_input_active(s32 client) {
     if (client >= 4) {
@@ -1275,8 +1212,6 @@ s32 is_player_input_active(s32 client) {
     return player->get_controller_port();
 }
 
-
-
 void destroy_com_card_window(void) {
     TObject *object;
     short_mail_flags &= 0xFFFFFFFD;
@@ -1289,11 +1224,8 @@ void destroy_com_card_window(void) {
     }
 }
 
-
-
 void TWindowCtrl::clear_flag() {
     if ((instance != NULL) && (instance->chat_window != NULL)) {
         instance->chat_window->clear_flag1e_bit8();
     }
 }
-

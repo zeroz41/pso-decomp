@@ -7,7 +7,7 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "ArrayCount.h"
 
-static const EffectTextureFile effect_texture_file = {&shared_effect_texture_list, "effect_nt.gvm"};
+static const EffectTextureFile effect_texture_file = { &shared_effect_texture_list, "effect_nt.gvm" };
 const char *TEffect::class_name = "TEffect";
 
 NJS_OBJECT **effect_rel;

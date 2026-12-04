@@ -28,7 +28,6 @@ LAYOUT_ASSERT(TAdMcCheckGC_slot_offset, offsetof(TAdMcCheckGC, card_slot) == 0x2
 LAYOUT_ASSERT(TAdMcCheckGC_warnings_offset, offsetof(TAdMcCheckGC, warning_windows) == 0x2C);
 LAYOUT_ASSERT(TAdMcCheckGC_size, sizeof(TAdMcCheckGC) == 0x3C);
 
-
 // The check task of each card slot, cleared when the task ends.
 extern TAdMcCheckGC *memcard_cursor_instance_table[];
 

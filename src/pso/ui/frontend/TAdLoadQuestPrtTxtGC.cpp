@@ -7,7 +7,7 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-TAdLoadQuestPrtTxtGC *quest_load_prt_txt_by_slot[3] = {NULL, NULL, NULL};
+TAdLoadQuestPrtTxtGC *quest_load_prt_txt_by_slot[3] = { NULL, NULL, NULL };
 const char *TAdLoadQuestPrtTxtGC::name = "TAdLoadQuestPrtTxtGC";
 
 TAdLoadQuestPrtTxtGC *TAdLoadQuestGC::get_or_create_prt_txt(int slot) {
@@ -125,4 +125,4 @@ void TAdLoadQuestPrtTxtGC::run_task() {
     }
 }
 
-void TAdLoadQuestPrtTxtGC::render() {  }
+void TAdLoadQuestPrtTxtGC::render() {}

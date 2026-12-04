@@ -14,14 +14,15 @@ public:
     virtual void render();
     virtual void run_task();
     Vec pos;
-    s32 team0;        // the goal scores for team 0 (sync goal flags 1/0x10), else team 1 (2/0x20)
-    s32 age;          // frames since the goal was created
-    s32 goal_frames;  // frames since the current goal was scored; times the celebration effects
-    s32 lifetime;     // run_task destroys the goal when age reaches it
-    s32 flap_angle;   // opening angle of the two flaps, 0 to 90 degrees
-    s32 active;       // set while the sync goal flags report a goal here
-    s32 three_point;  // a three-point goal
+    s32 team0;       // the goal scores for team 0 (sync goal flags 1/0x10), else team 1 (2/0x20)
+    s32 age;         // frames since the goal was created
+    s32 goal_frames; // frames since the current goal was scored; times the celebration effects
+    s32 lifetime;    // run_task destroys the goal when age reaches it
+    s32 flap_angle;  // opening angle of the two flaps, 0 to 90 degrees
+    s32 active;      // set while the sync goal flags report a goal here
+    s32 three_point; // a three-point goal
 };
+
 LAYOUT_ASSERT(TGoGoBallGoal_size, sizeof(TGoGoBallGoal) == 0x44);
 
 #endif

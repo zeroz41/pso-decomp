@@ -7,7 +7,9 @@
 #include "pso/system/task/TMainTask.h"
 #include <ginja/MatrixOps.h>
 
-void TItemWeapon::set_color_node(s16 node) { color_node = node; }
+void TItemWeapon::set_color_node(s16 node) {
+    color_node = node;
+}
 
 TItemWeaponDagger::~TItemWeaponDagger() {}
 

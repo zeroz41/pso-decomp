@@ -12,9 +12,9 @@
 
 const char item_kt_archive_filename[] = "ItemKT.afs";
 const char TItemTexLoad_class_name[] = "TItemTexLoad";
-const char* TItemTexLoad_name = TItemTexLoad_class_name;
-void* item_texture_afs_work_buffer;
-char* item_texture_filename_buffer;
+const char *TItemTexLoad_name = TItemTexLoad_class_name;
+void *item_texture_afs_work_buffer;
+char *item_texture_filename_buffer;
 
 void load_item_kt_afs(void) {
     // The partition record of ItemKT.afs, an archive of 379 files.
@@ -31,11 +31,11 @@ void TItemTexLoad::free_textures() {
     item_texture_afs_work_buffer = 0;
 }
 
-TItemTexLoad* TItemTexLoad::create(TObject* parent) {
+TItemTexLoad *TItemTexLoad::create(TObject *parent) {
     return new TItemTexLoad(parent);
 }
 
-TItemTexLoad::TItemTexLoad(TObject* parent) : TObject(parent) {
+TItemTexLoad::TItemTexLoad(TObject *parent) : TObject(parent) {
     m_name = TItemTexLoad_name;
     bind_texture_name_table(&m_texture_list, &m_texture_entry, (uaddr)item_texture_filename_buffer, 1);
     m_texture_entry.attr = 0;
@@ -56,8 +56,10 @@ void TItemTexLoad::run_task() {
         switch (ADXF_GetStat(m_archive_handle)) {
         case 3:
             ADXF_Close(m_archive_handle);
-            if (tmp_buf_is_free()) load_texture_archive();
-            else m_state = 3;
+            if (tmp_buf_is_free())
+                load_texture_archive();
+            else
+                m_state = 3;
             break;
         case 1:
         case 4: {
@@ -68,16 +70,18 @@ void TItemTexLoad::run_task() {
         }
         }
     } else if (m_state == 3) {
-        if (tmp_buf_is_free()) load_texture_archive();
+        if (tmp_buf_is_free())
+            load_texture_archive();
     }
 }
 
-NJS_TEXLIST* TItemTexLoad::ready_texture_list() {
-    if (m_state == 2) return &m_texture_list;
+NJS_TEXLIST *TItemTexLoad::ready_texture_list() {
+    if (m_state == 2)
+        return &m_texture_list;
     return NULL;
 }
 
-s32 TItemTexLoad::load_item_icon(TItemData* item) {
+s32 TItemTexLoad::load_item_icon(TItemData *item) {
     const ItemPmtHeader *rec;
     s32 id;
     if (item != NULL) {
@@ -86,12 +90,14 @@ s32 TItemTexLoad::load_item_icon(TItemData* item) {
         if (rec != NULL) {
             switch (item->data1.data_u8[0]) {
             case 0:
-                if (id >= 0x94 && id < 0x20E) return load_texture(id - 0x94);
+                if (id >= 0x94 && id < 0x20E)
+                    return load_texture(id - 0x94);
                 return load_texture(378);
             case 1:
                 break;
             case 2:
-                if (item->data1.data_u8[1] < 0x42U) return load_texture(item->data1.data_u8[1] + 302);
+                if (item->data1.data_u8[1] < 0x42U)
+                    return load_texture(item->data1.data_u8[1] + 302);
                 return load_texture(302);
             }
         }
@@ -101,7 +107,8 @@ s32 TItemTexLoad::load_item_icon(TItemData* item) {
 
 s32 TItemTexLoad::load_texture(s32 index) {
     if ((index >= 0) && (index < 379) && (m_archive_buffer != NULL)) {
-        if (index == m_texture_index) return 1;
+        if (index == m_texture_index)
+            return 1;
         unload_texture();
         m_texture_index = index;
         m_archive_handle = ADXF_OpenAfs(184, m_texture_index);
@@ -124,8 +131,10 @@ s32 TItemTexLoad::load_texture(s32 index) {
 }
 
 void TItemTexLoad::unload_texture() {
-    if (m_state == 2) free_texture_if_valid(&m_texture_list);
-    if (m_state == 1) ADXF_Close(m_archive_handle);
+    if (m_state == 2)
+        free_texture_if_valid(&m_texture_list);
+    if (m_state == 1)
+        ADXF_Close(m_archive_handle);
     m_state = 0;
     m_texture_index = -1;
 }

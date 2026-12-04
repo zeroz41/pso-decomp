@@ -43,14 +43,15 @@ public:
     void open_message_window(s32 index);
     void close_menu_window();
 
-    s32 state;          // the entry of multi_chg_game_mode_entry_table that is running
-    s32 status;         // what check_system_file_status reported
+    s32 state;  // the entry of multi_chg_game_mode_entry_table that is running
+    s32 status; // what check_system_file_status reported
     s32 language;
     void *back;
     void *back_text;
     TWindowMessage *message_window;
     TWindowMenu *menu_window;
 };
+
 LAYOUT_ASSERT(TAdSystemFileCheckGC_size, sizeof(TAdSystemFileCheckGC) == 0x38);
 
 typedef void (TAdSystemFileCheckGC::*TAdSystemFileCheckGCAction)();

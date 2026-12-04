@@ -30,10 +30,12 @@ void TItemToolMoonAtomizer::apply_use_effect() {
             slot = cursor->find_by_pos(4, 9);
             if (slot != NULL) {
                 if (slot->target_records.get_record(0)->get_entity_id() != NO_ENTITY_ID) {
-                    send_6x33_revive_player(this->owner->get_entity_id(), slot->target_records.get_record(0)->get_entity_id());
+                    send_6x33_revive_player(this->owner->get_entity_id(),
+                                            slot->target_records.get_record(0)->get_entity_id());
                 }
             }
         }
     }
 }
+
 #pragma pop

@@ -15,7 +15,7 @@ struct SlicerLaunchState;
 // one, get_next_captured_target hands out the next one still alive.
 struct SlicerTargetList {
     u16 ids[10];
-    s8 parts[10];  // the collision body locked on
+    s8 parts[10]; // the collision body locked on
     s8 count;
     s8 idx;
     SlicerTargetList();
@@ -39,16 +39,16 @@ public:
     static const char *class_name;
 
     Vec direction;
-    Vec origin;       // where it was thrown; hits land within range of it
-    Vec destination;  // the target it flies at
+    Vec origin;      // where it was thrown; hits land within range of it
+    Vec destination; // the target it flies at
     f32 speed, range, radius;
-    FlagWord flags;  // 1 no target left, 2 done
+    FlagWord flags; // 1 no target left, 2 done
     u16 targetId;
     s8 targetPart;
     u8 paddingC7;
     SlicerTargetList capturedTargets;
     SlicerTargetList secondaryTargets;
-    TItemWeapon *currentWeapon;  // looked up again every frame
+    TItemWeapon *currentWeapon; // looked up again every frame
     TObjPlayer *currentPlayer;
     NJS_OBJECT *model;
     u16 playerId, padding116;
@@ -68,9 +68,10 @@ public:
     void init_launch_angles(TObjPlayer *player, s32 angle);
     void update();
 };
-LAYOUT_ASSERT(SlicerSize, sizeof(TTecSlicer)==0x140);
-LAYOUT_ASSERT(SlicerPosition, offsetof(TTecSlicer,position)==0x38);
-LAYOUT_ASSERT(SlicerDirection, offsetof(TTecSlicer,direction)==0x90);
-LAYOUT_ASSERT(SlicerCapturedTargets, offsetof(TTecSlicer,capturedTargets)==0xC8);
-LAYOUT_ASSERT(SlicerColor, offsetof(TTecSlicer,argb)==0x128);
+
+LAYOUT_ASSERT(SlicerSize, sizeof(TTecSlicer) == 0x140);
+LAYOUT_ASSERT(SlicerPosition, offsetof(TTecSlicer, position) == 0x38);
+LAYOUT_ASSERT(SlicerDirection, offsetof(TTecSlicer, direction) == 0x90);
+LAYOUT_ASSERT(SlicerCapturedTargets, offsetof(TTecSlicer, capturedTargets) == 0xC8);
+LAYOUT_ASSERT(SlicerColor, offsetof(TTecSlicer, argb) == 0x128);
 #endif

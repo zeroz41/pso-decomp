@@ -25,6 +25,7 @@ TAdLoadQuestLineGC *TAdLoadQuestGC::get_line(int slot) {
 TAdLoadQuestCellGC *TAdLoadQuestGC::get_cell(int slot) {
     return ad_load_quest_cell_table[slot];
 }
+
 void TAdLoadQuestGC::setup() {}
 
 void TAdLoadQuestGC::cleanup() {}
@@ -52,17 +53,21 @@ TAdLoadQuestGC::~TAdLoadQuestGC() {
     }
     for (u32 i = 0; i < ARRAY_COUNT(arrows); ++i) {
         arrows[i] = TAdLoadQuestGC::get_text(2 - i);
-        if (arrows[i] != NULL) arrows[i]->queue_destruction();
+        if (arrows[i] != NULL)
+            arrows[i]->queue_destruction();
     }
     for (u32 i = 0; i < 2; ++i) {
         lines[i] = TAdLoadQuestGC::get_line(1 - i);
-        if (lines[i] != NULL) lines[i]->queue_destruction();
+        if (lines[i] != NULL)
+            lines[i]->queue_destruction();
     }
     for (u32 i = 0; i < ARRAY_COUNT(cells); ++i) {
         cells[i] = TAdLoadQuestGC::get_cell(2 - i);
-        if (cells[i] != NULL) cells[i]->queue_destruction();
+        if (cells[i] != NULL)
+            cells[i]->queue_destruction();
     }
 }
+
 void TAdLoadQuestGC::run_task() {}
 
 void TAdLoadQuestGC::render() {}

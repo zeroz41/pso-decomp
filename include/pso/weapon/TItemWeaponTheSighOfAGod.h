@@ -14,8 +14,8 @@ public:
     virtual void emit_marker_effects();
     TItemWeaponTheSighOfAGod(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
-    Vec cast_point;   // 0x1F8: joint 0, where Gizonde starts (inferred name)
-    TargetCursorList targets;  // 0x204: Gizonde's targets
+    Vec cast_point;           // 0x1F8: joint 0, where Gizonde starts (inferred name)
+    TargetCursorList targets; // 0x204: Gizonde's targets
 };
 
 #endif

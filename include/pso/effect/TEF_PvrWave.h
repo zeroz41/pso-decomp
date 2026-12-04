@@ -19,9 +19,10 @@ public:
 
     TTextureWave *wave;
     s32 texture_index;
-    NJS_TEXLIST texture_list;  // the wave's one-entry texture list
+    NJS_TEXLIST texture_list; // the wave's one-entry texture list
     NJS_TEXNAME saved_entry;  // the scene entry it replaced, put back on destruction
 };
+
 LAYOUT_ASSERT(TEF_PvrWave_size, sizeof(TEF_PvrWave) == 0x38);
 
 SceneMaterialRoot *get_scene_material_root();

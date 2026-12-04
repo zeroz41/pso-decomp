@@ -60,6 +60,7 @@ TItemEffBringer::TItemEffBringer(TItemWeapon *owner, const Vec *pos, const Vec *
     }
     disallow_rendering();
 }
+
 #pragma fp_contract reset
 
 TItemEffBringer::~TItemEffBringer() {

@@ -13,7 +13,8 @@ class TObjEneRe2Flower_Bomb : public TAttackCollider {
 public:
     TObjEneRe2Flower_Bomb(TObjEneRe2Flower *owner, const Vec *start, s32 heading);
     virtual ~TObjEneRe2Flower_Bomb();
-    virtual s32 area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack, AreaAttackHistory *history, f32 range);
+    virtual s32 area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack,
+                                           AreaAttackHistory *history, f32 range);
     virtual void render();
     virtual void run_task();
     static const char *class_name;
@@ -31,6 +32,7 @@ public:
     TParticleCtrl *effect;
     s32 has_ground;
 };
+
 LAYOUT_ASSERT(TObjEneRe2Flower_Bomb_size, sizeof(TObjEneRe2Flower_Bomb) == 0x104);
 
 LAYOUT_ASSERT(FlowerBombStartOffset, offsetof(TObjEneRe2Flower_Bomb, start_position) == 0xB4);

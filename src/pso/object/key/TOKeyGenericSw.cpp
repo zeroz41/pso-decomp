@@ -18,28 +18,28 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 
-const char *fs_obj_hanyousu_body1_model_names[] = {"fs_obj_hanyousu_body1.gj", NULL};
-const char *fs_obj_hanyousu_body1_motion_names[] = {NULL};
+const char *fs_obj_hanyousu_body1_model_names[] = { "fs_obj_hanyousu_body1.gj", NULL };
+const char *fs_obj_hanyousu_body1_motion_names[] = { NULL };
 BmlResourceDescriptor fs_obj_hanyousu_body1_resource_descriptor = {
     "fs_obj_hanyousu_body1.bml", fs_obj_hanyousu_body1_model_names, fs_obj_hanyousu_body1_motion_names, 1, 0,
 };
-const char *fs_obj_hanyousu_light_model_names[] = {"fs_obj_hanyousu_light.gj", NULL};
-const char *fs_obj_hanyousu_light_motion_names[] = {"fs_obj_hanyousu_light.njm", NULL};
+const char *fs_obj_hanyousu_light_model_names[] = { "fs_obj_hanyousu_light.gj", NULL };
+const char *fs_obj_hanyousu_light_motion_names[] = { "fs_obj_hanyousu_light.njm", NULL };
 BmlResourceDescriptor fs_obj_hanyousu_light_resource_descriptor = {
     "fs_obj_hanyousu_light.bml", fs_obj_hanyousu_light_model_names, fs_obj_hanyousu_light_motion_names, 1, 1,
 };
-const char *fs_obj_hanyousu_body1_j_model_names[] = {"fs_obj_hanyousu_body1.gj", NULL};
-const char *fs_obj_hanyousu_body1_j_motion_names[] = {NULL};
+const char *fs_obj_hanyousu_body1_j_model_names[] = { "fs_obj_hanyousu_body1.gj", NULL };
+const char *fs_obj_hanyousu_body1_j_motion_names[] = { NULL };
 BmlResourceDescriptor fs_obj_hanyousu_body1_j_resource_descriptor = {
     "fs_obj_hanyousu_body1_j.bml", fs_obj_hanyousu_body1_j_model_names, fs_obj_hanyousu_body1_j_motion_names, 1, 0,
 };
-const char *fs_obj_hanyousu_light_j_model_names[] = {"fs_obj_hanyousu_light.gj", NULL};
-const char *fs_obj_hanyousu_light_j_motion_names[] = {"fs_obj_hanyousu_light.njm", NULL};
+const char *fs_obj_hanyousu_light_j_model_names[] = { "fs_obj_hanyousu_light.gj", NULL };
+const char *fs_obj_hanyousu_light_j_motion_names[] = { "fs_obj_hanyousu_light.njm", NULL };
 BmlResourceDescriptor fs_obj_hanyousu_light_j_resource_descriptor = {
     "fs_obj_hanyousu_light_j.bml", fs_obj_hanyousu_light_j_model_names, fs_obj_hanyousu_light_j_motion_names, 1, 1,
 };
 CollisionBody key_generic_sw_collision_body[] = {
-    {{0.0f, 10.0f, 0.0f}, 5.0f, 5.0f, 0, 0x30003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 10.0f, 0.0f }, 5.0f, 5.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 const char *key_generic_sw_name = "TOKeyGenericSw";
 // The body and the light.
@@ -84,7 +84,8 @@ void TOKeyGenericSw::load_resources() {
     s32 area = get_current_floor_area();
     BmlResource *resource;
 
-    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER || area == AREA_SEABED_LOWER) {
+    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER ||
+        area == AREA_SEABED_LOWER) {
         resource = new BmlResource(1, &fs_obj_hanyousu_body1_j_resource_descriptor, 0, 0, NULL);
         key_generic_sw_shared_resource_ptrs[0] = resource;
         resource = new BmlResource(1, &fs_obj_hanyousu_light_j_resource_descriptor, 0, 0, NULL);

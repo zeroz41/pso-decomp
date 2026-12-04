@@ -66,6 +66,7 @@ TBoss6Kakusan::TBoss6Kakusan(TObject *parent, Vec *pos, Vec *dir, u16 target_cli
     }
     frame = 0;
 }
+
 #pragma pop
 
 TBoss6Kakusan::~TBoss6Kakusan() {
@@ -82,8 +83,10 @@ void TBoss6Kakusan::run_task() {
     Vec step;
     f32 speed;
     TObjPlayer *player;
-    if (check_demo_mode()) return;
-    if (TObjEneDD::query_teammate_state() != 0) return;
+    if (check_demo_mode())
+        return;
+    if (TObjEneDD::query_teammate_state() != 0)
+        return;
     VecCopy(&prev_position, &position);
     if ((s8)boss6_kakusan_homing_start_initialized == 0) {
         TBoss6Kakusan::homing_start_frame = 7;
@@ -137,7 +140,7 @@ void TBoss6Kakusan::run_task() {
     frame += 1;
 }
 
-void TBoss6Kakusan::render() {  }
+void TBoss6Kakusan::render() {}
 
 s32 TBoss6Kakusan::is_out_of_range() {
     if (position.y < -200.0f || position.y > 200.0f) {
@@ -148,7 +151,9 @@ s32 TBoss6Kakusan::is_out_of_range() {
     return vector_length(&v) > 400.0f;
 }
 
-s32 TBoss6Kakusan::run_task_check_stub() { return 0; }
+s32 TBoss6Kakusan::run_task_check_stub() {
+    return 0;
+}
 
 void TBoss6Kakusan::check_beam_player_hits() {
     s32 count = TLobby::get_game_mode();

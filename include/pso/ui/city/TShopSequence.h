@@ -26,7 +26,7 @@ struct TShopSequence : public TShopWindowBase {
     virtual int is_message_ready();
     void close_if_single_screen(); // every caller passes this in r3
 
-    TMessageWindowController *message_window;   // 0x28: created by the ctor, deleted by the dtor
+    TMessageWindowController *message_window; // 0x28: created by the ctor, deleted by the dtor
 };
 
 LAYOUT_ASSERT(TShopSequence_size, sizeof(TShopSequence) == 0x2C);

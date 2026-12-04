@@ -11,9 +11,9 @@
 
 const char *bm_fd_obj_n_saku_6x4_model_names[2] = { "fd_obj_n_saku_6x4.gj", NULL };
 const char *bm_fd_obj_n_saku_6x4_motion_names[2] = { "fd_obj_n_saku_6x4.njm", NULL };
-BmlResourceDescriptor bm_fd_obj_n_saku_6x4_resource_descriptor = {
-    "bm_fd_obj_n_saku_6x4.bml", bm_fd_obj_n_saku_6x4_model_names, bm_fd_obj_n_saku_6x4_motion_names, 1, 1
-};
+BmlResourceDescriptor bm_fd_obj_n_saku_6x4_resource_descriptor = { "bm_fd_obj_n_saku_6x4.bml",
+                                                                   bm_fd_obj_n_saku_6x4_model_names,
+                                                                   bm_fd_obj_n_saku_6x4_motion_names, 1, 1 };
 // The fence's four 60-long walls and the four corner posts.
 CollisionBody fence_ancient04_collision_bodies[8] = {
     { { 0.0f, 0.0f, 30.0f }, 3.0f, 30.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },

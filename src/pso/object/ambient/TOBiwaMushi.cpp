@@ -14,19 +14,19 @@
 
 const char *bm_obj_meka_fish_0_model_names[2] = { "uotitti_30_a.gj", NULL };
 const char *bm_obj_meka_fish_0_motion_names[2] = { "uotitti_30_a.njm", NULL };
-BmlResourceDescriptor bm_obj_meka_fish_0_resource_descriptor = {
-    "bm_obj_meka_fish_0.bml", bm_obj_meka_fish_0_model_names, bm_obj_meka_fish_0_motion_names, 1, 1
-};
+BmlResourceDescriptor bm_obj_meka_fish_0_resource_descriptor = { "bm_obj_meka_fish_0.bml",
+                                                                 bm_obj_meka_fish_0_model_names,
+                                                                 bm_obj_meka_fish_0_motion_names, 1, 1 };
 const char *bm_obj_meka_fish_1_model_names[2] = { "uotitti_30_a_1.gj", NULL };
 const char *bm_obj_meka_fish_1_motion_names[2] = { "uotitti_30_a_1.njm", NULL };
-BmlResourceDescriptor bm_obj_meka_fish_1_resource_descriptor = {
-    "bm_obj_meka_fish_1.bml", bm_obj_meka_fish_1_model_names, bm_obj_meka_fish_1_motion_names, 1, 1
-};
+BmlResourceDescriptor bm_obj_meka_fish_1_resource_descriptor = { "bm_obj_meka_fish_1.bml",
+                                                                 bm_obj_meka_fish_1_model_names,
+                                                                 bm_obj_meka_fish_1_motion_names, 1, 1 };
 const char *bm_obj_jungle_biwamushi_model_names[2] = { "fe_obj_biwamushi.gj", NULL };
 const char *bm_obj_jungle_biwamushi_motion_names[2] = { "fe_obj_biwamushi.njm", NULL };
-BmlResourceDescriptor bm_obj_jungle_biwamushi_resource_descriptor = {
-    "bm_obj_jungle_biwamushi.bml", bm_obj_jungle_biwamushi_model_names, bm_obj_jungle_biwamushi_motion_names, 1, 1
-};
+BmlResourceDescriptor bm_obj_jungle_biwamushi_resource_descriptor = { "bm_obj_jungle_biwamushi.bml",
+                                                                      bm_obj_jungle_biwamushi_model_names,
+                                                                      bm_obj_jungle_biwamushi_motion_names, 1, 1 };
 
 const char *TOMekaFish00::class_name = "TOMekaFish00";
 const char *TOMekaFish01::class_name = "TOMekaFish01";
@@ -34,7 +34,6 @@ const char *TOBiwaMushi::class_name = "TOBiwaMushi";
 BmlResource *TOMekaFish00::model_resource;
 BmlResource *TOMekaFish01::model_resource;
 BmlResource *TOBiwaMushi::model_resource;
-
 
 TOMekaFish00::TOMekaFish00(ObjectSetData *set_data) {
     m_name = class_name;

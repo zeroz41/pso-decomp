@@ -13,9 +13,9 @@ struct TOMonitorMachine01 : public TObjMapObject {
     static void reset_static_state();
     static void load_resources();
     u8 pad_C8[0x4];
-    f32 slide;  // the screen halves' slide offset
-    f32 screen_scale;  // the screen's scale
-    f32 hold_timer;  // frames in the current hold phase
+    f32 slide;        // the screen halves' slide offset
+    f32 screen_scale; // the screen's scale
+    f32 hold_timer;   // frames in the current hold phase
 };
 
 LAYOUT_ASSERT(TOMonitorMachine01_size, sizeof(TOMonitorMachine01) == 0xD8);

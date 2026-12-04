@@ -113,13 +113,17 @@ TObjEndingPlayer *TObjEndingPlayer::create(TPlyCharData *data) {
     EndingPlayerRecord record;
     copy_player_visual_record(&record.visual, &data->m_disp_part2);
     record.stats = data->m_stats;
-    copy_equipped_weapon_and_mag(data->m_inventory.m_num_items,
-                data->m_inventory.get_items(),
-                record.equipment.items);
+    copy_equipped_weapon_and_mag(data->m_inventory.m_num_items, data->m_inventory.get_items(), record.equipment.items);
     return new TObjEndingPlayer(tl_03, &record);
 }
-void TObjEndingPlayer::set_animation_default(s16 index) { set_animation(index); }
-Vec *TObjEndingPlayer::set_position_from(const Vec *pos) { return TObjBase::set_position_from(pos); }
+
+void TObjEndingPlayer::set_animation_default(s16 index) {
+    set_animation(index);
+}
+
+Vec *TObjEndingPlayer::set_position_from(const Vec *pos) {
+    return TObjBase::set_position_from(pos);
+}
 
 // Creates and equips a new item of the given group and kind.
 void TObjPlayer::trade_item_by_group_kind(s16 group, s16 kind) {

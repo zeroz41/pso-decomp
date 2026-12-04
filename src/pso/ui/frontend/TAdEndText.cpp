@@ -16,22 +16,19 @@
 #include "pso/system/scene/TEnding.h"
 
 NJS_TEXNAME TAdEndText::ending_font_textures[5] = {
-    { "end_font-gc_01", 0, 0 },
-    { "end_font-gc_02", 0, 0 },
-    { "end_font-gc_03", 0, 0 },
-    { "adx_logo", 0, 0 },
-    { "sofdec_logo", 0, 0 },
+    { "end_font-gc_01", 0, 0 }, { "end_font-gc_02", 0, 0 }, { "end_font-gc_03", 0, 0 },
+    { "adx_logo", 0, 0 },       { "sofdec_logo", 0, 0 },
 };
 NJS_TEXLIST TAdEndText::ending_font_texture_list = { TAdEndText::ending_font_textures, 5 };
 const f32 TAdEndText::font_heights[2] = { 281.992f, 322.958f };
 const f32 TAdEndText::glyph_widths[3][36] = {
-    { 14.0f, 13.0f, 14.0f, 13.0f, 12.0f, 12.0f, 14.0f, 13.0f, 6.0f, 12.0f, 13.0f, 12.0f,
+    { 14.0f, 13.0f, 14.0f, 13.0f, 12.0f, 12.0f, 14.0f, 13.0f, 6.0f,  12.0f, 13.0f, 12.0f,
       15.0f, 13.0f, 15.0f, 13.0f, 14.0f, 13.0f, 13.0f, 13.0f, 13.0f, 14.0f, 16.0f, 13.0f,
-      13.0f, 13.0f, 9.0f, 9.0f, 13.0f, 6.0f, 7.0f, 15.0f, 14.0f, 20.0f, 10.0f, 6.0f },
-    { 13.0f, 13.0f, 12.0f, 12.0f, 12.0f, 10.0f, 14.0f, 13.0f, 7.0f, 8.0f, 12.0f, 8.0f,
+      13.0f, 13.0f, 9.0f,  9.0f,  13.0f, 6.0f,  7.0f,  15.0f, 14.0f, 20.0f, 10.0f, 6.0f },
+    { 13.0f, 13.0f, 12.0f, 12.0f, 12.0f, 10.0f, 14.0f, 13.0f, 7.0f,  8.0f,  12.0f, 8.0f,
       16.0f, 13.0f, 13.0f, 13.0f, 13.0f, 10.0f, 13.0f, 10.0f, 13.0f, 12.0f, 12.0f, 13.0f,
-      13.0f, 13.0f, 12.0f, 9.0f, 12.0f, 12.0f, 13.0f, 12.0f, 12.0f, 12.0f, 12.0f, 12.0f },
-    { 9.0f, 13.0f, 16.0f, 17.0f, 15.0f, 17.0f, 19.0f, 20.0f, 17.0f, 15.0f, 20.0f, 20.0f,
+      13.0f, 13.0f, 12.0f, 9.0f,  12.0f, 12.0f, 13.0f, 12.0f, 12.0f, 12.0f, 12.0f, 12.0f },
+    { 9.0f,  13.0f, 16.0f, 17.0f, 15.0f, 17.0f, 19.0f, 20.0f, 17.0f, 15.0f, 20.0f, 20.0f,
       20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f,
       20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f, 20.0f },
 };
@@ -131,7 +128,8 @@ void TAdEndText::run_task() {
     if (font_loaded_flag == 1) {
         count -= 9;
     }
-    m_line_pos[0].y = __fnmsubs(one / (font_heights[m_size_index] / font_heights[0]), (m_height / scroll_height_scale) * (m_scroll / scroll_time_scale), scroll_start_y);
+    m_line_pos[0].y = __fnmsubs(one / (font_heights[m_size_index] / font_heights[0]),
+                                (m_height / scroll_height_scale) * (m_scroll / scroll_time_scale), scroll_start_y);
     for (i = 0; i < count; i++) {
         switch ((s8)credit_script_lines[i][0]) {
         case '#':
@@ -251,19 +249,45 @@ void TAdEndText::draw_end_font_text(s32 col, char *str, f32 x, f32 y, f32 depth)
             }
         } else {
             switch (ch[0]) {
-            case '(': glyph = 26; break;
-            case ')': glyph = 27; break;
-            case '/': glyph = 28; break;
-            case '.': glyph = 29; break;
-            case ':': glyph = 30; break;
-            case '&': glyph = 31; break;
-            case '~': glyph = 32; break;
-            case '^': glyph = 33; break;
-            case '-': glyph = 34; break;
-            case ',': glyph = 35; break;
-            case '<': glyph = 72; break;
-            case '>': glyph = 73; break;
-            default: glyph = 82; break;
+            case '(':
+                glyph = 26;
+                break;
+            case ')':
+                glyph = 27;
+                break;
+            case '/':
+                glyph = 28;
+                break;
+            case '.':
+                glyph = 29;
+                break;
+            case ':':
+                glyph = 30;
+                break;
+            case '&':
+                glyph = 31;
+                break;
+            case '~':
+                glyph = 32;
+                break;
+            case '^':
+                glyph = 33;
+                break;
+            case '-':
+                glyph = 34;
+                break;
+            case ',':
+                glyph = 35;
+                break;
+            case '<':
+                glyph = 72;
+                break;
+            case '>':
+                glyph = 73;
+                break;
+            default:
+                glyph = 82;
+                break;
             }
         }
         if (glyph == 82) {

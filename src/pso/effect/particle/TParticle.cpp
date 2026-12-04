@@ -41,14 +41,14 @@
 THeap *TParticleCtrl::heap;
 
 TParticle *generate_child_default(ParticleParam *param, Vec *pos, TObject *parent) {
-    Angle3 dir = {0, 0, 0};
+    Angle3 dir = { 0, 0, 0 };
     return alloc_child_particle(param, pos, &dir, parent);
 }
 
 ParticleGenerator particle_ctrl_generator_table[] = {
-    {"EMIT", create_random_spread},
-    {"SPAIRAL", generate_child_default},
-    {"VACUUM", create_random_particle},
+    { "EMIT", create_random_spread },
+    { "SPAIRAL", generate_child_default },
+    { "VACUUM", create_random_particle },
 };
 
 void TParticleCtrl::init_heap(u32 size) {
@@ -180,10 +180,30 @@ void TParticle::draw_particle_refraction_quad() {
     p.x = sprite.pos.x + sprite.offset.x;
     p.y = sprite.pos.y + sprite.offset.y;
     p.z = sprite.pos.z + sprite.offset.z;
-    v[0].x = 10.0f * sprite.scale_x; v[0].y = 10.0f * sprite.scale_y; v[0].z = 0.0f; v[0].u = uv[0]; v[0].v = uv[1]; v[0].color = sprite.color;
-    v[1].x = 10.0f * sprite.scale_x; v[1].y = -10.0f * sprite.scale_y; v[1].z = 0.0f; v[1].u = uv[2]; v[1].v = uv[1]; v[1].color = sprite.color;
-    v[2].x = -10.0f * sprite.scale_x; v[2].y = 10.0f * sprite.scale_y; v[2].z = 0.0f; v[2].u = uv[0]; v[2].v = uv[3]; v[2].color = sprite.color;
-    v[3].x = -10.0f * sprite.scale_x; v[3].y = -10.0f * sprite.scale_y; v[3].z = 0.0f; v[3].u = uv[2]; v[3].v = uv[3]; v[3].color = sprite.color;
+    v[0].x = 10.0f * sprite.scale_x;
+    v[0].y = 10.0f * sprite.scale_y;
+    v[0].z = 0.0f;
+    v[0].u = uv[0];
+    v[0].v = uv[1];
+    v[0].color = sprite.color;
+    v[1].x = 10.0f * sprite.scale_x;
+    v[1].y = -10.0f * sprite.scale_y;
+    v[1].z = 0.0f;
+    v[1].u = uv[2];
+    v[1].v = uv[1];
+    v[1].color = sprite.color;
+    v[2].x = -10.0f * sprite.scale_x;
+    v[2].y = 10.0f * sprite.scale_y;
+    v[2].z = 0.0f;
+    v[2].u = uv[0];
+    v[2].v = uv[3];
+    v[2].color = sprite.color;
+    v[3].x = -10.0f * sprite.scale_x;
+    v[3].y = -10.0f * sprite.scale_y;
+    v[3].z = 0.0f;
+    v[3].u = uv[2];
+    v[3].v = uv[3];
+    v[3].color = sprite.color;
     push_matrix();
     post_translate_matrix(&p.x);
     rotate_matrix_y(0, camera_ctrl_instance->yaw);

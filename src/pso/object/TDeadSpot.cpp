@@ -32,7 +32,9 @@ const char *dead_spot_class_name = "TDeadSpot";
 #pragma opt_common_subs off
 
 #pragma fp_contract on
-TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay, f32 maxScale) : TObject(parent) {
+
+TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay, f32 maxScale)
+    : TObject(parent) {
     Vec basis[2];
     Vec probe;
     Vec tmp;
@@ -145,9 +147,11 @@ TDeadSpot::TDeadSpot(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s3
         }
     }
 }
+
 #pragma fp_contract reset
 
 TDeadSpot::~TDeadSpot() {}
+
 #pragma pop
 
 void TDeadSpot::run_task() {
@@ -173,7 +177,8 @@ void TDeadSpot::run_task() {
 }
 
 void TDeadSpot::render() {
-    if ((TMainTask::get_render_pass() != 1) && (scale > 0.0f) && (horizontal_distance_squared(&center, &camera_ctrl_instance->pos) < 22500.0f)) {
+    if ((TMainTask::get_render_pass() != 1) && (scale > 0.0f) &&
+        (horizontal_distance_squared(&center, &camera_ctrl_instance->pos) < 22500.0f)) {
         saved_model_render_flags = model_render_flags;
         set_default_alpha_blend();
         setup_alpha_test_render_state(0x8F);
@@ -184,9 +189,12 @@ void TDeadSpot::render() {
         model_render_flags = saved_model_render_flags;
     }
 }
+
 #pragma fp_contract on
 
-TDeadSpotFade::TDeadSpotFade(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay, f32 maxScale) : TDeadSpot(parent, point, texture, selector, delay, maxScale) {
+TDeadSpotFade::TDeadSpotFade(TObject *parent, const Vec *point, NJS_TEXLIST *texture, s32 selector, s32 delay,
+                             f32 maxScale)
+    : TDeadSpot(parent, point, texture, selector, delay, maxScale) {
     ParticleStripVertex *p;
     s32 i;
     f32 bx, by, bz, s;
@@ -204,7 +212,9 @@ TDeadSpotFade::TDeadSpotFade(TObject *parent, const Vec *point, NJS_TEXLIST *tex
         p++;
     }
 }
+
 #pragma fp_contract reset
+
 TDeadSpotFade::~TDeadSpotFade() {}
 
 void TDeadSpotFade::run_task() {

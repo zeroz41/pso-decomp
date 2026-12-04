@@ -20,9 +20,10 @@ struct PlayerAnimationState {
 
     s16 state;
     s16 action_id;
-    s32 angle;      // (name inferred) set from rotation_y
-    s16 animation;  // (name inferred) idle animation or requested_action
+    s32 angle;     // (name inferred) set from rotation_y
+    s16 animation; // (name inferred) idle animation or requested_action
 };
+
 LAYOUT_ASSERT(PlayerAnimationState_size, sizeof(PlayerAnimationState) == 0xC);
 
 #endif

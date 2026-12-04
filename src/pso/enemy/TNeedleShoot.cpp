@@ -21,7 +21,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-
 const char *TNeedleShoot::class_name = "TNeedleShoot";
 
 TechniqueContactList technique_contact_list;
@@ -50,7 +49,8 @@ TechniqueContactList *TNeedleShoot::collect_contacts(TObjBase *src) {
     CollisionBody *r;
     VecCopy(&a, &pos);
     clear_technique_contacts();
-    if (collider == 0) return &technique_contact_list;
+    if (collider == 0)
+        return &technique_contact_list;
     sd = get_shoot_data();
     d.x = a.x - sd->x;
     d.y = a.y - sd->y;
@@ -63,11 +63,14 @@ TechniqueContactList *TNeedleShoot::collect_contacts(TObjBase *src) {
     copy_xyz(&collider->rotation, &rotation_x);
     for (i = 0; i < TLobby::get_lobby_flag(); i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p == 0) continue;
+        if (p == 0)
+            continue;
         if ((p->actorFlags & 0x20000000) || (p->actorFlags & 0x10000000)) {
-            if ((u16)p->get_entity_id() == (u16)src->get_entity_id()) continue;
+            if ((u16)p->get_entity_id() == (u16)src->get_entity_id())
+                continue;
             r = collider->find_actor_body_contact(p, 10000.0f);
-            if (r == 0) continue;
+            if (r == 0)
+                continue;
             technique_contact_list.bodies[technique_contact_list.count] = r;
             technique_contact_list.actors[technique_contact_list.count] = p;
             if (++technique_contact_list.count >= 16) {
@@ -75,7 +78,8 @@ TechniqueContactList *TNeedleShoot::collect_contacts(TObjBase *src) {
                 break;
             }
         } else if ((p->actorFlags & 0x40000000) && !(p->actorFlags & 0x80000000)) {
-            if (collider->find_actor_body_contact(p, 10000.0f) != 0) return 0;
+            if (collider->find_actor_body_contact(p, 10000.0f) != 0)
+                return 0;
         }
     }
     return &technique_contact_list;
@@ -90,7 +94,8 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
     CollisionBody *r;
     VecCopy(&a, &pos);
     clear_technique_contacts();
-    if (collider == 0) return &technique_contact_list;
+    if (collider == 0)
+        return &technique_contact_list;
     sd = get_shoot_data();
     d.x = a.x - sd->x;
     d.y = a.y - sd->y;
@@ -103,7 +108,8 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
     copy_xyz(&collider->rotation, &rotation_x);
     for (i = TLobby::get_game_mode(); i < TLobby::get_lobby_flag(); i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p == 0) continue;
+        if (p == 0)
+            continue;
         if (p->actorFlags & 0x20000000) {
             if ((u16)p->get_entity_id() != (u16)src->get_entity_id()) {
                 r = collider->find_actor_body_contact(p, 10000.0f);
@@ -117,7 +123,8 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
                 }
             }
         } else if ((p->actorFlags & 0x40000000) && !(p->actorFlags & 0x80000000)) {
-            if (collider->find_actor_body_contact(p, 10000.0f) != 0) return 0;
+            if (collider->find_actor_body_contact(p, 10000.0f) != 0)
+                return 0;
         }
     }
     return &technique_contact_list;
@@ -133,7 +140,8 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
     CollisionBody *r;
     VecCopy(&a, &pos);
     clear_technique_contacts();
-    if (collider == 0) return &technique_contact_list;
+    if (collider == 0)
+        return &technique_contact_list;
     sd = get_shoot_data();
     d.x = a.x - sd->x;
     d.y = a.y - sd->y;
@@ -148,10 +156,13 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
         n = TLobby::get_lobby_flag();
         for (i = 0; i < n; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p == 0) continue;
-            if ((u16)p->get_entity_id() == (u16)src->get_entity_id()) continue;
+            if (p == 0)
+                continue;
+            if ((u16)p->get_entity_id() == (u16)src->get_entity_id())
+                continue;
             r = collider->find_actor_body_contact(p, 10000.0f);
-            if (r == 0) continue;
+            if (r == 0)
+                continue;
             if ((p->actorFlags & 0x20000000) || (p->actorFlags & 0x10000000)) {
                 technique_contact_list.bodies[technique_contact_list.count] = r;
                 technique_contact_list.actors[technique_contact_list.count] = p;
@@ -165,10 +176,13 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
         s32 j;
         for (j = 0; j < 4; j++) {
             p = find_entity_by_id(j);
-            if (p == 0) continue;
-            if ((u16)p->get_entity_id() == (u16)src->get_entity_id()) continue;
+            if (p == 0)
+                continue;
+            if ((u16)p->get_entity_id() == (u16)src->get_entity_id())
+                continue;
             r = collider->find_actor_body_contact(p, 10000.0f);
-            if (r == 0) continue;
+            if (r == 0)
+                continue;
             if (p->actorFlags & 0x10000000) {
                 technique_contact_list.bodies[technique_contact_list.count] = r;
                 technique_contact_list.actors[technique_contact_list.count] = p;
@@ -185,6 +199,7 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
 #pragma push
 #pragma scheduling off
 #pragma global_optimizer off
+
 void TNeedleShoot::check_target_hit(s32) {
     TechniqueContactList *list;
     if (this->collider == 0) {
@@ -214,12 +229,14 @@ void TNeedleShoot::check_target_hit(s32) {
         }
     }
 }
+
 #pragma pop
 
-void TNeedleShoot::vfunc_8() {  }
+void TNeedleShoot::vfunc_8() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TNeedleShoot::check_wall_hit() {
     Vec to;
     Vec from;
@@ -236,10 +253,11 @@ void TNeedleShoot::check_wall_hit() {
         on_wall_hit();
     }
 }
+
 #pragma pop
 
 void TNeedleShoot::render() {
-    NJS_ARGB color = {1.0f, 1.0f, 1.0f, 1.0f};
+    NJS_ARGB color = { 1.0f, 1.0f, 1.0f, 1.0f };
     debug_draw_sphere(&this->pos, &color, 10.0f);
 }
 
@@ -276,7 +294,10 @@ void TNeedleShoot::run_task() {
 }
 
 TNeedleShoot::~TNeedleShoot() {
-    if (this->collider != NULL) { free_collision_body_parts(this->collider); this->collider = 0; }
+    if (this->collider != NULL) {
+        free_collision_body_parts(this->collider);
+        this->collider = 0;
+    }
 }
 
 TNeedleShoot::TNeedleShoot(TObjBase *owner, Vec *from, Vec *to) : TObject(tl_06) {
@@ -323,6 +344,12 @@ TNeedleShoot::TNeedleShoot(TObjBase *owner, Vec *from, Vec *to) : TObject(tl_06)
     }
 }
 
-void TNeedleShoot::on_wall_hit() { TObject::queue_destruction(); }
-void TNeedleShoot::queue_destruction() { TObject::queue_destruction(); }
-void TNeedleShoot::on_target_hit(TObjCollidable *) {  }
+void TNeedleShoot::on_wall_hit() {
+    TObject::queue_destruction();
+}
+
+void TNeedleShoot::queue_destruction() {
+    TObject::queue_destruction();
+}
+
+void TNeedleShoot::on_target_hit(TObjCollidable *) {}

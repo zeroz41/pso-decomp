@@ -17,11 +17,15 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"
-extern "C" { extern const char new_floor_window_class_name_string[16] = "TObjNewFloorWin"; }
+extern "C" {
+extern const char new_floor_window_class_name_string[16] = "TObjNewFloorWin";
+}
 
 const char *TObjNewFloorWin::class_name = new_floor_window_class_name_string;
 
-void close_current_window(void) { TWindowCtrl::close_active_window(); }
+void close_current_window(void) {
+    TWindowCtrl::close_active_window();
+}
 
 u8 *TLobby::create_new_floor_windows() {
     TObjNewFloorWin *last;
@@ -103,4 +107,6 @@ void TObjNewFloorWin::run_task() {
     }
 }
 
-void TShopWindowBase::set_state(s32 v) { state = v; }
+void TShopWindowBase::set_state(s32 v) {
+    state = v;
+}

@@ -21,6 +21,7 @@ public:
     void enter_sway();
     virtual void render();
     virtual void run_task();
+
 public:
     void update_extend_amount();
     void switch_state();
@@ -48,17 +49,17 @@ public:
     static void destroy_instance();
 
     NJS_OBJECT *model;
-    NJS_MOTION *motion;   // get_boss7_motion(17)
+    NJS_MOTION *motion; // get_boss7_motion(17)
     Vec scale;
     s32 state;
     s32 next_state;
-    s32 attack_phase;          // state 3: shrink, reach out, hold, pull back
+    s32 attack_phase; // state 3: shrink, reach out, hold, pull back
     u32 flags;
-    Vec position;              // the joint's origin, set while striking
-    s32 index;                 // which of the four tentacles; picks its angle-table entries
+    Vec position; // the joint's origin, set while striking
+    s32 index;    // which of the four tentacles; picks its angle-table entries
     Vec segment_pos[14];
     s32 segment_ang[14];
-    const f32 (*joint)[4];      // the boss matrix the tentacle hangs from
+    const f32 (*joint)[4]; // the boss matrix the tentacle hangs from
     f32 frame;
     f32 frame_speed;
     s32 yaw;

@@ -13,8 +13,7 @@ public:
     TItemWeaponStingTip(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
     virtual void update_weapon();
-    s32 rotation_z;  // rotate_matrix_z angle of the model hook
+    s32 rotation_z; // rotate_matrix_z angle of the model hook
 };
-
 
 #endif

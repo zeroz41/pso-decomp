@@ -12,9 +12,10 @@ public:
     TEffStarLightChild(ColorLineVertex *from, ColorLineVertex *to, TObject *parent, f32 width, f32 speed);
     virtual ~TEffStarLightChild();
     virtual void run_task();
+
 public:
     virtual void render();
-    f32 shrink_distance;  // each end moves this far toward the middle per frame
+    f32 shrink_distance; // each end moves this far toward the middle per frame
     ColorLineVertex edges[2];
 };
 

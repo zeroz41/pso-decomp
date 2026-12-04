@@ -27,6 +27,7 @@ struct CharacterCreationEffects {
     TChCrEffTag *heading;
     TChCrEffCtrlPl *controller_plate;
 };
+
 LAYOUT_ASSERT(CharacterCreationEffectsSize, sizeof(CharacterCreationEffects) == 0xC);
 extern CharacterCreationEffects character_creation_effects;
 

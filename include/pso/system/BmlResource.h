@@ -18,6 +18,7 @@ LAYOUT_ASSERT(BmlModelEntry_model_offset, offsetof(BmlModelEntry, model) == 0x8)
 LAYOUT_ASSERT(BmlModelEntry_texlist_offset, offsetof(BmlModelEntry, texlist) == 0xC);
 
 struct NJS_MOTION;
+
 struct BmlMotionEntry {
     BmlMotionEntry &operator=(BmlMotionEntry &other);
     u32 unknown;
@@ -32,6 +33,7 @@ LAYOUT_ASSERT(BmlMotionEntry_motion_offset, offsetof(BmlMotionEntry, motion) == 
 struct BmlResourceDescriptor;
 
 typedef void (*BmlLoadCallback)(void *);
+
 struct BmlResource {
     BmlResource(s32 kind, BmlResourceDescriptor *descriptor, BmlLoadCallback callback, void *context, void *arena);
     ~BmlResource();
@@ -53,7 +55,7 @@ struct BmlResource {
     s32 loaded_motions;
     s32 loaded_textures;
     s32 load_state;
-    s32 pad_14;  // zeroed by the constructor, never read
+    s32 pad_14; // zeroed by the constructor, never read
     void *handles[256];
     s32 handle_count;
     BmlLoadCallback callback;
@@ -76,9 +78,8 @@ LAYOUT_ASSERT(BmlResource_models_offset, offsetof(BmlResource, models) == 0x42C)
 LAYOUT_ASSERT(BmlResource_motions_offset, offsetof(BmlResource, motions) == 0x430);
 LAYOUT_ASSERT(BmlResource_model_count_offset, offsetof(BmlResource, model_count) == 0x434);
 
-BmlResource *init_bin_model_request(BmlResource *resource, s32 kind,
-    const char **models, const char **motions,
-    BmlLoadCallback on_loaded, void *context, void *arena);
+BmlResource *init_bin_model_request(BmlResource *resource, s32 kind, const char **models, const char **motions,
+                                    BmlLoadCallback on_loaded, void *context, void *arena);
 
 void check_bin_model_loaded(BmlResource *resource);
 void increment_ref_and_set_flag(void *context);
@@ -86,7 +87,6 @@ struct BmlModelLoadRequest;
 struct BmlMotionLoadRequest;
 void LoadBinModelCallBack(BmlModelLoadRequest *request);
 void LoadBinMotionCallBack(BmlMotionLoadRequest *request);
-
 
 s32 tmp_buf_is_free();
 s32 tmp_buf_release(const char *name);

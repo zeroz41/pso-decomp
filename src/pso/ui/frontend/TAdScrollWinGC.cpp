@@ -19,7 +19,6 @@
 
 NJS_TEXLIST *scroll_win_texture_handle;
 
-
 TAdScrollWinGC::TAdScrollWinGC(TObject *parent, s32 mode, const char *text) : TObject(parent) {
     static const f32 pos[2] = { 44.0f, 131.0f };
     static const f32 size[2] = { 552.0f, 220.0f };
@@ -56,9 +55,7 @@ TAdScrollWinGC::TAdScrollWinGC(TObject *parent, s32 mode, const char *text) : TO
     m_marker.v1 = 0.5546875f;
 }
 
-
 const char *TAdScrollWinGC::class_name = "TAdScrollWinGC";
-
 
 TAdScrollWinGC::~TAdScrollWinGC() {
     if (m_window != NULL) {
@@ -98,7 +95,12 @@ void TAdScrollWinGC::run_task() {
     }
 }
 
-void TAdScrollWinGC::close_window() { if (m_window != NULL) { m_window->close(); m_window = NULL; } }
+void TAdScrollWinGC::close_window() {
+    if (m_window != NULL) {
+        m_window->close();
+        m_window = NULL;
+    }
+}
 
 void TAdScrollWinGC::close() {
     close_window();
@@ -125,7 +127,15 @@ s32 TAdScrollWinGC::get_scroll_delay_for_mode() {
     return r;
 }
 
-void TAdScrollWinGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); render_status_value(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
+void TAdScrollWinGC::render() {
+    if (TMainTask::get_render_pass() != 1) {
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 10);
+        render_status_value();
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 6);
+    }
+}
 
 void TAdScrollWinGC::render_status_value() {
     begin_screen_draw(1);
@@ -134,4 +144,3 @@ void TAdScrollWinGC::render_status_value() {
     draw_textured_quad_at_depth(&m_marker.x0, 0.1f);
     end_screen_draw();
 }
-

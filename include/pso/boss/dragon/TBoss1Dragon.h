@@ -25,7 +25,9 @@ struct ControllerInputContext;
 struct NJS_OBJECT;
 struct Boss1DragonParams;
 
-struct DragonEffectResource { s32 particle_ids[8]; };
+struct DragonEffectResource {
+    s32 particle_ids[8];
+};
 
 struct TBoss1Dragon : public TObjEneDD_ST {
     TBoss1Dragon(TObject *parent, EnemyPlacement *set_data);
@@ -51,8 +53,8 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void apply_poison_status();
     void refresh_target();
     static s32 isV2Mode();
-    static NJS_OBJECT* cloneModelHierarchy(NJS_OBJECT* source, NJS_OBJECT* output, void* model);
-    static s32 countModelNodes(NJS_OBJECT* source);
+    static NJS_OBJECT *cloneModelHierarchy(NJS_OBJECT *source, NJS_OBJECT *output, void *model);
+    static s32 countModelNodes(NJS_OBJECT *source);
     void updateFacingPosition();
     void handleFallState(u32 reason);
     void apply_foot_attack_pair_1();
@@ -61,7 +63,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void setDestinationX(int x);
     void saveTargetDestination();
     void restorePosition();
-    void copySavedX(int* x);
+    void copySavedX(int *x);
     void restoreTargetPosition();
     void beginHeightTransition();
     void setPhase2();
@@ -78,25 +80,26 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     static void requestActionRefresh();
     u32 flags;
     TObject sub_tasks;
-    s32 lobby_state;  // from is_local_floor_leader: 0 runs the action sequence, 1 only animates, 2 re-sends reason 2
+    s32 lobby_state; // from is_local_floor_leader: 0 runs the action sequence, 1 only animates, 2 re-sends reason 2
     s32 phase;
-    Vec breath_node_points[3];  // dragon_capture_node_points writes them in render; breath_origin/direction come from them
-    Vec breath_origin;  // the TBoss1DragonEffBreath and the fire bullets start here
-    Vec breath_direction;  // breath_node_points[1] - [0], the breath's direction
+    // dragon_capture_node_points writes them in render; breath_origin/direction come from them
+    Vec breath_node_points[3];
+    Vec breath_origin;    // the TBoss1DragonEffBreath and the fire bullets start here
+    Vec breath_direction; // breath_node_points[1] - [0], the breath's direction
     Vec breath_effect_position;
     Vec node_positions[34];
-    Vec target_vector;  // calc_target_vector: target - breath_origin in xz, normalized
-    f32 target_distance;  // its length before normalizing
+    Vec target_vector;   // calc_target_vector: target - breath_origin in xz, normalized
+    f32 target_distance; // its length before normalizing
     f32 height;
     f32 heightOffset;
     f32 defaultHeightOffset;
     f32 pad_5e4;
-    Vec last_flight_direction;  // destination_direction when the flight state is left
+    Vec last_flight_direction; // destination_direction when the flight state is left
     AccelerationCurve curve0;  // as TBoss8Dragon::curve0
     AccelerationCurve curve1;
-    Vec sound_origin;  // as TBoss8Dragon::sound_origin
+    Vec sound_origin; // as TBoss8Dragon::sound_origin
     Vec last_body_center;
-    u32 camera_eye_raised;  // calc_follow_camera_offsets raises and pulls back the follow camera eye while it is 1
+    u32 camera_eye_raised; // calc_follow_camera_offsets raises and pulls back the follow camera eye while it is 1
     s32 airTurnVelocity;
     s32 airTurnDirection;
     s32 airTurnStartAngle;
@@ -117,42 +120,42 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     f32 savedX;
     f32 savedZ;
     s32 sector_count;
-    s32 crater_count;  // craters spawn_impact_crater has placed (at most 12)
+    s32 crater_count; // craters spawn_impact_crater has placed (at most 12)
     f32 sector_radii[12];
-    TObjBoss1MokoHill_SoloM *moko_hill; // the mound that follows the Dragon underground
-    s32 burrow_run_count;  // burrow runs so far; calc_burrow_speed grows with it
-    s32 lobby_state_locked;  // while set, run_task stops refreshing lobby_state
-    ControllerInputContext *controller_input;  // controller_input_state.controllers[2], [0] once init_control_mode runs
+    TObjBoss1MokoHill_SoloM *moko_hill;       // the mound that follows the Dragon underground
+    s32 burrow_run_count;                     // burrow runs so far; calc_burrow_speed grows with it
+    s32 lobby_state_locked;                   // while set, run_task stops refreshing lobby_state
+    ControllerInputContext *controller_input; // controller_input_state.controllers[2], [0] once init_control_mode runs
     RenderFadeState viewFade[4];
     s32 pad_758;
     s32 pad_75c;
-    s32 player_controlled;  // init_control_mode: a player (target_client_id) steers the Dragon
+    s32 player_controlled; // init_control_mode: a player (target_client_id) steers the Dragon
     u16 target_client_id;
     u8 pad_766[0x2];
     s32 controlTimer;
     s32 facingAngle;
-    s32 attack_kind;  // the fire attacks' DragonAttackParams kind: 1, 19 in V2
-    TBoss1DragonAttackCollider *attack_collider;  // the V2 attacks place this sphere instead of TObjEneDD's effects
-    DragonEffectResource* effectResource;
+    s32 attack_kind;                             // the fire attacks' DragonAttackParams kind: 1, 19 in V2
+    TBoss1DragonAttackCollider *attack_collider; // the V2 attacks place this sphere instead of TObjEneDD's effects
+    DragonEffectResource *effectResource;
     SubtractiveRng randomState;
     s32 stateStep;
     s32 impactAge;
-    s32 action_frames;  // frames into the current action step (twin TBoss8Dragon::action_frames)
-    s32 demo_flag;  // the flag TBoss1DragonDemo clears when the opening demo ends
+    s32 action_frames; // frames into the current action step (twin TBoss8Dragon::action_frames)
+    s32 demo_flag;     // the flag TBoss1DragonDemo clears when the opening demo ends
     s32 action_angle;  // the heading the current action turns to
-    s32 action_spin;  // the spinning attack's heading; the dive's roll speed
+    s32 action_spin;   // the spinning attack's heading; the dive's roll speed
     f32 fallVelocity;
     f32 rootHeight;
-    f32 action_speed;  // the dive's ground speed, the spiral's radius, the emergence's rise
-    f32 vertical_speed;  // the dive's heightOffset speed
-    f32 root_height_speed;  // the dive's rootHeight speed
-    Vec action_point;  // the current action's point or step
+    f32 action_speed;      // the dive's ground speed, the spiral's radius, the emergence's rise
+    f32 vertical_speed;    // the dive's heightOffset speed
+    f32 root_height_speed; // the dive's rootHeight speed
+    Vec action_point;      // the current action's point or step
     f32 pad_89c;
     f32 pad_8a0;
     f32 pad_8a4;
-    s32 ground_impact_done;  // the dive has made its crater and ground impact
-    TParticleCtrl *breath_particles[3];  // breath and fire particles kept at breath_effect_position / breath_origin
-    s32 lobby_state_changed;  // lobby_state became 0; the burrow states then move to the next action
+    s32 ground_impact_done;             // the dive has made its crater and ground impact
+    TParticleCtrl *breath_particles[3]; // breath and fire particles kept at breath_effect_position / breath_origin
+    s32 lobby_state_changed;            // lobby_state became 0; the burrow states then move to the next action
     void wait_for_players(s32 reason);
     void update_appearance_state(u32 reason);
     void update_wander_state(s32 reason);
@@ -184,7 +187,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void reload_stats_for_phase(Boss1DragonParams *);
     void reset_tail_hp();
     void reload_difficulty_stats();
-    f32 get_crater_attack_power();  // 0.666 of the first parameter block's power at +4 (TObjBoss1Crater's hits)
+    f32 get_crater_attack_power(); // 0.666 of the first parameter block's power at +4 (TObjBoss1Crater's hits)
     s32 advance_air_turn();
     void init_air_turn(s32 targetAngle);
     void set_air_turn_direction(s32 angle, s32 target_angle);
@@ -216,7 +219,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     void update_death_state(u32 reason);
     void update_dive_state(u32 reason);
     s32 filter_input_flags(s32 input_flags, s32 mask);
-    void start_rumble();  // pad rumble at the Dragon (start_pad_rumble_at)
+    void start_rumble(); // pad rumble at the Dragon (start_pad_rumble_at)
     f32 calc_burrow_speed();
     void calc_target_vector();
     s32 check_parts_visible(TObjCollidable *parts);
@@ -266,8 +269,7 @@ void handle_6x12_dragon_boss_actions(G_DragonBossActions_6x12 *packet);
 
 #include <stddef.h>
 #include "pso/system/ByteBlocks.h"
-#define DRAGON_OFFSET(member, offset) \
-    LAYOUT_ASSERT(DragonOffset_##member, offsetof(TBoss1Dragon, member) == offset)
+#define DRAGON_OFFSET(member, offset) LAYOUT_ASSERT(DragonOffset_##member, offsetof(TBoss1Dragon, member) == offset)
 DRAGON_OFFSET(target_id, 0x38C);
 DRAGON_OFFSET(breath_origin, 0x40C);
 DRAGON_OFFSET(breath_effect_position, 0x424);
@@ -313,7 +315,10 @@ DRAGON_OFFSET(facingAngle, 0x76C);
 LAYOUT_ASSERT(DragonSize, sizeof(TBoss1Dragon) == 0x8BC);
 #undef DRAGON_OFFSET
 
-struct DragonCaptureVectors { Vec vectors[3]; };
+struct DragonCaptureVectors {
+    Vec vectors[3];
+};
+
 // The Dragon's block from dispatch_shared_handler_a (boss1_dragon_behavior_param_ids): the powers and the
 // landing radius its attacks put in their DragonAttackParams copies, the V2 speeds, and the body parts' defenses.
 struct Boss1DragonParams {
@@ -325,7 +330,11 @@ struct Boss1DragonParams {
     f32 flight_speed;          // V2 flight speed (V1 2.0); 256 times it is the turn speed
     s32 defense[3];            // update_body_colliders: [0] body 5, [1] bodies 1 and 2, [2] bodies 0, 3, 4, 6
 };
-struct DragonModelState { s32 state[2]; f32 params[4]; };
+
+struct DragonModelState {
+    s32 state[2];
+    f32 params[4];
+};
 
 // The pad button its owner's card flag 2 picks: 0x20000 when set, else 0x10000.
 s32 get_control_button_mask(s32 client_id);

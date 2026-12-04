@@ -53,6 +53,7 @@ TOMineIcon02::TOMineIcon02(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     refresh_collision_body_centers();
     register_object_by_id();
 }
+
 #pragma fp_contract reset
 
 TOMineIcon02::~TOMineIcon02() {
@@ -69,4 +70,4 @@ void TOMineIcon02::spawn_blast_particle() {
     spawn_particle_effect(&body_center, 142);
 }
 
-void TOMineIcon02::vfunc_84() {  }
+void TOMineIcon02::vfunc_84() {}

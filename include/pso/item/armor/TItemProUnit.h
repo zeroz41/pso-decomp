@@ -41,14 +41,14 @@ struct TItemProUnit : public TItemEquipBase {
     // EVP scale or an effect_flags bit.
     void apply_unit_effect_flags();
 
-    s16 effect_type;             // UnitPmtEntry::stat
-    s16 effect_amount;           // UnitPmtEntry::stat_amount
-    s16 technique_bonus;         // added to each technique level while equipped
+    s16 effect_type;     // UnitPmtEntry::stat
+    s16 effect_amount;   // UnitPmtEntry::stat_amount
+    s16 technique_bonus; // added to each technique level while equipped
     // What apply_owner_bonuses really added.
     s16 technique_added[TECHNIQUE_COUNT];
-    f32 evp_scale;               // the owner's PlayerAttackController::evp_scale floor
-    s16 modifier;                // the item data's unit modifier
-    s16 modifier_limit;          // twice UnitPmtEntry::modifier_amount
+    f32 evp_scale;      // the owner's PlayerAttackController::evp_scale floor
+    s16 modifier;       // the item data's unit modifier
+    s16 modifier_limit; // twice UnitPmtEntry::modifier_amount
 };
 
 LAYOUT_ASSERT(TItemProUnit_size, sizeof(TItemProUnit) == 0x1C0);

@@ -37,57 +37,68 @@
 #include "ArrayCount.h"
 
 ShopService TShopGenerator::service_dispatch_table[7] = {
-    {"WEAPON STORE", TShopEquipmentSequence::init_slot_active_flags, TShopEquipmentSequence::release_slot_active_flags,
-     TShopEquipmentSequence::create_instance, get_equipment_shop_slot_active_flag},
-    {"MEDICAL CENTER", TMedicalCenterSequence::clear_window_slots, TMedicalCenterSequence::clear_slot_data,
-     create_medical_center_sequence, get_medical_center_slot_active_flag},
-    {"GEAR STORE", TShopEquipmentGearSequence::clear_window_slot_table, TShopEquipmentGearSequence::clear_window_slots,
-     TShopEquipmentGearSequence::create_instance, get_equipment_gear_shop_window_slot},
-    {"ITEM STORE", TShopItemTecSequence::init_slot_table, TShopItemTecSequence::release_slot_table,
-     create_shop_item_tec_sequence, get_item_technique_shop_slot},
-    {"HUNTER GUILD", update_guild_or_quest_phase, update_hunter_guild_phase,
-     handle_main_phase, is_in_hunter_guild},
-    {"CHECK ROOM", TCheckRoomSequence::reset_slots, TCheckRoomSequence::reset_slot_state,
-     TCheckRoomSequence::create, get_check_room_slot_active_flag},
-    {"JUDGMENT", TJudgmentSequence::init_slot_flags, TJudgmentSequence::release_slot_flags,
-     TJudgmentSequence::create, get_judgment_shop_slot_flags},
+    { "WEAPON STORE", TShopEquipmentSequence::init_slot_active_flags, TShopEquipmentSequence::release_slot_active_flags,
+      TShopEquipmentSequence::create_instance, get_equipment_shop_slot_active_flag },
+    { "MEDICAL CENTER", TMedicalCenterSequence::clear_window_slots, TMedicalCenterSequence::clear_slot_data,
+      create_medical_center_sequence, get_medical_center_slot_active_flag },
+    { "GEAR STORE", TShopEquipmentGearSequence::clear_window_slot_table, TShopEquipmentGearSequence::clear_window_slots,
+      TShopEquipmentGearSequence::create_instance, get_equipment_gear_shop_window_slot },
+    { "ITEM STORE", TShopItemTecSequence::init_slot_table, TShopItemTecSequence::release_slot_table,
+      create_shop_item_tec_sequence, get_item_technique_shop_slot },
+    { "HUNTER GUILD", update_guild_or_quest_phase, update_hunter_guild_phase, handle_main_phase, is_in_hunter_guild },
+    { "CHECK ROOM", TCheckRoomSequence::reset_slots, TCheckRoomSequence::reset_slot_state, TCheckRoomSequence::create,
+      get_check_room_slot_active_flag },
+    { "JUDGMENT", TJudgmentSequence::init_slot_flags, TJudgmentSequence::release_slot_flags, TJudgmentSequence::create,
+      get_judgment_shop_slot_flags },
 };
 
 const char *TShopGenerator::class_name = "TShopGenerator";
 
 s32 TShopGenerator::slot_active_table[4];
 
-int get_judgment_shop_slot_flags(int slot) { return TJudgmentSequence::slot_flags[slot]; }
+int get_judgment_shop_slot_flags(int slot) {
+    return TJudgmentSequence::slot_flags[slot];
+}
 
 void *TJudgmentSequence::create(TObjPlayer *player) {
     return new TJudgmentSequence(tl_05, player);
 }
 
-int get_check_room_slot_active_flag(int slot) { return TCheckRoomSequence::slot_active_flags[slot]; }
+int get_check_room_slot_active_flag(int slot) {
+    return TCheckRoomSequence::slot_active_flags[slot];
+}
 
 void *TCheckRoomSequence::create(TObjPlayer *player) {
     return new TCheckRoomSequence(tl_05, player);
 }
 
-int get_item_technique_shop_slot(int slot) { return TShopItemTecSequence::slot_table[slot]; }
+int get_item_technique_shop_slot(int slot) {
+    return TShopItemTecSequence::slot_table[slot];
+}
 
 void *create_shop_item_tec_sequence(TObjPlayer *player) {
     return new TShopItemTecSequence(tl_05, player);
 }
 
-int get_equipment_gear_shop_window_slot(int slot) { return TShopEquipmentGearSequence::window_slot_table[slot]; }
+int get_equipment_gear_shop_window_slot(int slot) {
+    return TShopEquipmentGearSequence::window_slot_table[slot];
+}
 
 void *TShopEquipmentGearSequence::create_instance(TObjPlayer *player) {
     return new TShopEquipmentGearSequence(tl_05, player);
 }
 
-int get_medical_center_slot_active_flag(int slot) { return medical_center_slot_active_flags[slot]; }
+int get_medical_center_slot_active_flag(int slot) {
+    return medical_center_slot_active_flags[slot];
+}
 
 void *create_medical_center_sequence(TObjPlayer *player) {
     return new TMedicalCenterSequence(tl_05, player);
 }
 
-int get_equipment_shop_slot_active_flag(int slot) { return TShopEquipmentSequence::slot_active_flags[slot]; }
+int get_equipment_shop_slot_active_flag(int slot) {
+    return TShopEquipmentSequence::slot_active_flags[slot];
+}
 
 void *TShopEquipmentSequence::create_instance(TObjPlayer *player) {
     return new TShopEquipmentSequence(tl_05, player);
@@ -161,8 +172,7 @@ TShopGenerator::TShopGenerator(ObjectSetData *set_data) : TObjBase(tl_05) {
     }
 }
 
-TShopGenerator::~TShopGenerator() {
-}
+TShopGenerator::~TShopGenerator() {}
 
 void TShopGenerator::run_task() {
     ShopService *service;
@@ -186,31 +196,48 @@ void TShopGenerator::run_task() {
     if (is_split_screen_active() == 1) {
         for (i = 0; i < 4; i++) {
             p = get_player_by_client_id(i);
-            if (p == 0) continue;
-            if (!is_player_in_service_range(p, 20.0f)) continue;
-            if (is_slot_active(p->get_entity_id()) == 1) continue;
-            if (TMedicalCenterMes::get_slot_flag(p->get_entity_id()) == 1) continue;
-            if (p->is_action_input_disabled() == 1) continue;
-            if (p->is_controls_locked() == 1) continue;
+            if (p == 0)
+                continue;
+            if (!is_player_in_service_range(p, 20.0f))
+                continue;
+            if (is_slot_active(p->get_entity_id()) == 1)
+                continue;
+            if (TMedicalCenterMes::get_slot_flag(p->get_entity_id()) == 1)
+                continue;
+            if (p->is_action_input_disabled() == 1)
+                continue;
+            if (p->is_controls_locked() == 1)
+                continue;
             get_slot_flag = service->get_slot_flag;
-            if (get_slot_flag((u16)get_client_split_screen_slot(p->get_entity_id())) == 1) continue;
-            if (!test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 4)) continue;
+            if (get_slot_flag((u16)get_client_split_screen_slot(p->get_entity_id())) == 1)
+                continue;
+            if (!test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 4))
+                continue;
             service->create(p);
         }
     } else {
         TObjPlayer *q;
         int (*get_slot_flag2)(int);
         q = get_player_by_client_id(local_client_id);
-        if (q == 0) return;
-        if (is_slot_active(q->get_entity_id()) == 1) return;
-        if (TMedicalCenterMes::get_slot_flag(q->get_entity_id()) == 1) return;
-        if (q->is_action_input_disabled() == 1) return;
-        if (q->is_controls_locked() == 1) return;
-        if (!is_no_service_active(q)) return;
+        if (q == 0)
+            return;
+        if (is_slot_active(q->get_entity_id()) == 1)
+            return;
+        if (TMedicalCenterMes::get_slot_flag(q->get_entity_id()) == 1)
+            return;
+        if (q->is_action_input_disabled() == 1)
+            return;
+        if (q->is_controls_locked() == 1)
+            return;
+        if (!is_no_service_active(q))
+            return;
         get_slot_flag2 = service->get_slot_flag;
-        if (get_slot_flag2((u16)get_client_split_screen_slot(q->get_entity_id())) == 1) return;
-        if (!is_player_in_service_range(q, 20.0f)) return;
-        if (!test_pressed_buttons_packed(&controller_input_state.controllers[q->get_controller_port()], 4)) return;
+        if (get_slot_flag2((u16)get_client_split_screen_slot(q->get_entity_id())) == 1)
+            return;
+        if (!is_player_in_service_range(q, 20.0f))
+            return;
+        if (!test_pressed_buttons_packed(&controller_input_state.controllers[q->get_controller_port()], 4))
+            return;
         service->create(q);
     }
 }
@@ -237,9 +264,9 @@ BOOL TShopGenerator::is_player_in_service_range(TObjBase *player, f32 range) {
     if (xyz_distance_squared(&player->position, &position) > (range * range)) {
         return FALSE;
     }
-    Vec facing = {0.0f, 0.0f, -1.0f};
+    Vec facing = { 0.0f, 0.0f, -1.0f };
     push_matrix_from(&identity_matrix);
-    rotate_matrix_y(0, (int) player->rotation.y);
+    rotate_matrix_y(0, (int)player->rotation.y);
     rotate_vector_by_matrix(0, &facing, &facing);
     pop_matrix();
     to_self.x = this->position.x - player->position.x;
@@ -248,4 +275,5 @@ BOOL TShopGenerator::is_player_in_service_range(TObjBase *player, f32 range) {
     normalize_vector(&to_self);
     return (vec3_dot(&facing, &to_self) > -0.5f) == 0 ? TRUE : FALSE;
 }
+
 #pragma pop

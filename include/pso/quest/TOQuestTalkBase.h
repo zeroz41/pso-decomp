@@ -34,14 +34,14 @@ public:
 
     // 0 never, 1 a player within 70, 2 switch_id set on this floor.
     s32 activation;
-    s32 active;  // 1 draws the model with its motion
+    s32 active; // 1 draws the model with its motion
     s32 switch_id;
     // 100-999 run quest_label on the mission manager, otherwise on the area
     // manager.
     s32 script_id;
-    s32 quest_label;  // the label the quest thread runs, 0 for none
+    s32 quest_label; // the label the quest thread runs, 0 for none
     TQuestThread *quest_thread;
-    s32 visible;  // update_object_view_visibility's last result
+    s32 visible; // update_object_view_visibility's last result
 };
 
 #endif

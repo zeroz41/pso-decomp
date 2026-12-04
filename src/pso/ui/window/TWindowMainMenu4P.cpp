@@ -11,12 +11,14 @@ TWindowMainMenu4P::TWindowMainMenu4P(TObject *parent, s32 client) : TWindowMainM
     m_name = TWindowMainMenu4P::class_name;
 }
 
-TWindowMainMenu4P::~TWindowMainMenu4P() {
+TWindowMainMenu4P::~TWindowMainMenu4P() {}
 
+void TWindowMainMenu4P::run_task() {
+    handle_menu_selection();
+    toggle_help_window();
 }
-void TWindowMainMenu4P::run_task() { handle_menu_selection(); toggle_help_window(); }
 
-void TWindowMainMenu4P::render() {  }
+void TWindowMainMenu4P::render() {}
 
 void TWindowMainMenu4P::open_main_menu() {
     u8 *player;
@@ -39,4 +41,8 @@ void TWindowMainMenu4P::close_main_menu() {
     }
 }
 
-void TWindowMainMenu4P::on_submenu_closed() { if (close_active_submenu() != 0) { this->show_child_window(); } }
+void TWindowMainMenu4P::on_submenu_closed() {
+    if (close_active_submenu() != 0) {
+        this->show_child_window();
+    }
+}

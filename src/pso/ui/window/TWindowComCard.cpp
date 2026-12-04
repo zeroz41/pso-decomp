@@ -25,19 +25,23 @@
 #include "ArrayCount.h"
 
 ComCardLayout com_card_layout_entries = {
-    6, 1,
+    6,
+    1,
     {
-        {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-        {3, {198.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-        {3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-        {3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-        {3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-        {3, {0.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+        { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { 3, { 198.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
     },
 };
 
 WindowDescriptor com_card_window_descriptor = {
-    {206.0f, 180.0f}, 50100.0f, &com_card_layout_entries, 0x23,
+    { 206.0f, 180.0f },
+    50100.0f,
+    &com_card_layout_entries,
+    0x23,
 };
 
 const char *TWindowComCard::class_name = "TWindowComCard";
@@ -45,14 +49,16 @@ const char *com_card_status_text_table[6] = {
     "Jpn.", "Eng.", "Ger.", "Fr.", "Span.", "??????",
 };
 const ComCardHelpRect com_card_help_panel_rect_table[14] = {
-    {0.0f, 180.0f}, {32.0f, 180.0f}, {64.0f, 180.0f}, {96.0f, 180.0f}, {128.0f, 180.0f},
-    {0.0f, 208.0f}, {32.0f, 208.0f}, {64.0f, 208.0f}, {96.0f, 208.0f}, {128.0f, 208.0f},
-    {72.0f, 167.0f}, {104.0f, 167.0f}, {136.0f, 167.0f}, {168.0f, 167.0f},
+    { 0.0f, 180.0f },  { 32.0f, 180.0f },  { 64.0f, 180.0f },  { 96.0f, 180.0f },  { 128.0f, 180.0f },
+    { 0.0f, 208.0f },  { 32.0f, 208.0f },  { 64.0f, 208.0f },  { 96.0f, 208.0f },  { 128.0f, 208.0f },
+    { 72.0f, 167.0f }, { 104.0f, 167.0f }, { 136.0f, 167.0f }, { 168.0f, 167.0f },
 };
 
 void update_com_card_display(WindowLayoutEntries *entries, GuildCardEntry *card);
 
-s32 get_chain_help_mode(s32 chain_slot) { return chain_slot + 10; }
+s32 get_chain_help_mode(s32 chain_slot) {
+    return chain_slot + 10;
+}
 
 void WindowSpritePart::set_help_mode(s32 help_mode) {
     const ComCardHelpRect *rect;
@@ -75,11 +81,17 @@ const char *get_class_name_text(s32 class_index) {
     return text_language_group_table[7][class_index];
 }
 
-s8 GuildCardEntry::get_language() { return language; }
+s8 GuildCardEntry::get_language() {
+    return language;
+}
 
-s8 GuildCardEntry::get_section_id() { return section_id; }
+s8 GuildCardEntry::get_section_id() {
+    return section_id;
+}
 
-char *GuildCardEntry::get_text() { return text; }
+char *GuildCardEntry::get_text() {
+    return text;
+}
 
 TWindowComCard::TWindowComCard(const NJS_POINT2 *position, GuildCardEntry *card)
     : TWindowBase((u8 *)&com_card_window_descriptor, 4, (u8 *)position) {

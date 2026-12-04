@@ -15,16 +15,20 @@ void TWindowSubAreaMapDisp::update_manual_scroll() {
     ControllerInputContext *pad;
     if (this->manual_scroll != 0) {
         pad = &controller_input_state.controllers[0];
-        if (test_previous_buttons_packed(pad, 0x10) || test_previous_buttons_color(&controller_input_state.keyboard, 0x10)) {
+        if (test_previous_buttons_packed(pad, 0x10) ||
+            test_previous_buttons_color(&controller_input_state.keyboard, 0x10)) {
             this->pan_y_speed += 6.0f;
         }
-        if (test_previous_buttons_packed(pad, 0x20) || test_previous_buttons_color(&controller_input_state.keyboard, 0x20)) {
+        if (test_previous_buttons_packed(pad, 0x20) ||
+            test_previous_buttons_color(&controller_input_state.keyboard, 0x20)) {
             this->pan_y_speed -= 6.0f;
         }
-        if (test_previous_buttons_packed(pad, 0x40) || test_previous_buttons_color(&controller_input_state.keyboard, 0x40)) {
+        if (test_previous_buttons_packed(pad, 0x40) ||
+            test_previous_buttons_color(&controller_input_state.keyboard, 0x40)) {
             this->pan_x_speed += 6.0f;
         }
-        if (test_previous_buttons_packed(pad, 0x80) || test_previous_buttons_color(&controller_input_state.keyboard, 0x80)) {
+        if (test_previous_buttons_packed(pad, 0x80) ||
+            test_previous_buttons_color(&controller_input_state.keyboard, 0x80)) {
             this->pan_x_speed -= 6.0f;
         }
         if (test_previous_buttons_packed(pad, 0x20000)) {
@@ -50,14 +54,18 @@ TWindowSubAreaMap::TWindowSubAreaMap(TObject *parent, s32 client) : TObject(pare
 }
 
 TWindowSubAreaMap::~TWindowSubAreaMap() {
-    if (map_disp != NULL) { map_disp->close(); map_disp = NULL; }
+    if (map_disp != NULL) {
+        map_disp->close();
+        map_disp = NULL;
+    }
 }
 
 void TWindowSubAreaMap::run_task() {
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
+        test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         parent_menu->on_submenu_closed();
     }
 }
 
-void TWindowSubAreaMap::render() {  }
+void TWindowSubAreaMap::render() {}

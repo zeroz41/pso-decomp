@@ -92,6 +92,7 @@ s32 keyboard_key_state;
 s32 keyboard_active_flag;
 s32 keyboard_input_flag;
 
+// clang-format off
 MainPhaseEntry main_phase_table[] = {
     { NULL, NULL, NULL },
     { TLogo::init_logo_scene, TLogo::run_frame, TLogo::exit_logo_scene },
@@ -116,6 +117,7 @@ MainPhaseEntry main_phase_table[] = {
     { NULL, NULL, NULL },
     { TItemReverseTech::init_scene, TItemReverseTech::run_frame, TItemReverseTech::run_cleanup_callbacks },
 };
+// clang-format on
 
 void main(void) {
     MainPhaseCallback fn;
@@ -241,10 +243,10 @@ void init_game_systems(void) {
 }
 
 void init_gx_lighting_defaults(void) {
-    GXColor ambient = {0x20, 0x20, 0x20, 0xFF};
-    GXColor material = {0xFF, 0xFF, 0xFF, 0xFF};
-    GXColor light = {0xFF, 0xFF, 0xFF, 0xFF};
-    GXColor clear = {0x00, 0x00, 0x00, 0x00};
+    GXColor ambient = { 0x20, 0x20, 0x20, 0xFF };
+    GXColor material = { 0xFF, 0xFF, 0xFF, 0xFF };
+    GXColor light = { 0xFF, 0xFF, 0xFF, 0xFF };
+    GXColor clear = { 0x00, 0x00, 0x00, 0x00 };
 
     GXSetCopyClear(clear, 0xFFFFFF);
     GXInitLightPos(gx_default_light_obj, 0.0f, 10000.0f, 0.0f);
@@ -369,8 +371,7 @@ int get_video_standard() {
     return 0;
 }
 
-void TKeyBoardControl::update() {
-}
+void TKeyBoardControl::update() {}
 
 void run_end_of_render_tasks(void) {
     end_of_render_root.run_tasks();

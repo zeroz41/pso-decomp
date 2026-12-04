@@ -7,9 +7,10 @@
 #include "pso/system/memory.h"
 #include "ArrayCount.h"
 
-u16 keyboard_dakuten_kana_sjis[20] = {33449, 33451, 33453, 33455, 33457, 33459, 33461, 33463, 33465, 33467, 33469, 33471, 33474, 33476, 33478, 33485, 33488, 33491, 33494, 33497};
-u16 keyboard_handakuten_kana_sjis[6] = {33485, 33488, 33491, 33494, 33497, 0};
-u16 keyboard_small_kana_sjis[10] = {33440, 33442, 33444, 33446, 33448, 33474, 33506, 33508, 33510, 33517};
+u16 keyboard_dakuten_kana_sjis[20] = { 33449, 33451, 33453, 33455, 33457, 33459, 33461, 33463, 33465, 33467,
+                                       33469, 33471, 33474, 33476, 33478, 33485, 33488, 33491, 33494, 33497 };
+u16 keyboard_handakuten_kana_sjis[6] = { 33485, 33488, 33491, 33494, 33497, 0 };
+u16 keyboard_small_kana_sjis[10] = { 33440, 33442, 33444, 33446, 33448, 33474, 33506, 33508, 33510, 33517 };
 
 KeyboardTextBuffer::KeyboardTextBuffer() {
     buffer = NULL;
@@ -29,7 +30,7 @@ void KeyboardTextBuffer::init(u32 width, u32 lines) {
     if (lines == 0) {
         capacity = width;
     } else {
-        capacity = (u32)((f32) lines * round_away_from_zero((f32) (width / 6U)));
+        capacity = (u32)((f32)lines * round_away_from_zero((f32)(width / 6U)));
     }
     if (capacity != 0) {
         buffer = new u16[capacity + 1];
@@ -183,14 +184,14 @@ void KeyboardTextBuffer::delete_char() {
     u16 c;
 
     dst = buffer + cursor;
-    if ((s32) *dst != 0) {
+    if ((s32)*dst != 0) {
         src = dst + 1;
         do {
             *dst = *src;
             dst += 1;
             c = *src;
             src += 1;
-        } while ((s32) c != 0);
+        } while ((s32)c != 0);
         length -= 1;
     }
 }
@@ -201,14 +202,14 @@ void KeyboardTextBuffer::delete_chars(s32 pos, s32 n) {
     u16 c;
 
     dst = buffer + pos;
-    if ((s32) *dst != 0) {
+    if ((s32)*dst != 0) {
         src = dst + n;
         do {
             *dst = *src;
             dst += 1;
             c = *src;
             src += 1;
-        } while ((s32) c != 0);
+        } while ((s32)c != 0);
         length -= n;
     }
 }

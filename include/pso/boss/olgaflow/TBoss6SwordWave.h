@@ -32,15 +32,15 @@ public:
     void break_rocks_in_wave();
     static TBoss6SwordWave *create(TBoss6Type2 *owner, const Vec *position, s32 start_angle, s32 end_angle, f32 radius);
 
-    TBoss6Type2 *owner;  // the parent that created it
+    TBoss6Type2 *owner; // the parent that created it
     Vec position;
-    f32 radius;          // the ring dies once outer_radius passes it
+    f32 radius; // the ring dies once outer_radius passes it
     Boss6WaveArcMask arcs;
-    f32 inner_radius;    // the ring band hurts between inner_radius and outer_radius
+    f32 inner_radius; // the ring band hurts between inner_radius and outer_radius
     f32 outer_radius;
     f32 particle_timer;
-    s32 power;           // boss parameter 0x2C
-    f32 power_scale;     // boss parameter 0x2F, applied while the owner's rotation timer runs
+    s32 power;       // boss parameter 0x2C
+    f32 power_scale; // boss parameter 0x2F, applied while the owner's rotation timer runs
     static const char *name;
     static const char class_name_string[];
 };

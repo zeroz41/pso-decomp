@@ -59,170 +59,159 @@ __declspec(section ".data") u32 creation_models_ready;
 s32 creation_resource_ready_state;
 
 // empty motion name lists of the character-making BmlResourceDescriptors (inferred)
-const char *pla_motion_files[1] = {NULL};
-const char *plb_motion_files[1] = {NULL};
-const char *plc_motion_files[1] = {NULL};
-const char *pld_motion_files[1] = {NULL};
-const char *ple_motion_files[1] = {NULL};
-const char *plf_motion_files[1] = {NULL};
-const char *plg_motion_files[1] = {NULL};
-const char *plh_motion_files[1] = {NULL};
-const char *pli_motion_files[1] = {NULL};
-const char *plj_motion_files[1] = {NULL};
-const char *plk_motion_files[1] = {NULL};
-const char *pll_motion_files[1] = {NULL};
-const char *pls_motion_files[1] = {NULL};
-const char *plt_motion_files[1] = {NULL};
-const char *plu_motion_files[1] = {NULL};
-const char *plv_motion_files[1] = {NULL};
-const char *plw_motion_files[1] = {NULL};
-const char *plx_motion_files[1] = {NULL};
-const char *ply_motion_files[1] = {NULL};
+const char *pla_motion_files[1] = { NULL };
+const char *plb_motion_files[1] = { NULL };
+const char *plc_motion_files[1] = { NULL };
+const char *pld_motion_files[1] = { NULL };
+const char *ple_motion_files[1] = { NULL };
+const char *plf_motion_files[1] = { NULL };
+const char *plg_motion_files[1] = { NULL };
+const char *plh_motion_files[1] = { NULL };
+const char *pli_motion_files[1] = { NULL };
+const char *plj_motion_files[1] = { NULL };
+const char *plk_motion_files[1] = { NULL };
+const char *pll_motion_files[1] = { NULL };
+const char *pls_motion_files[1] = { NULL };
+const char *plt_motion_files[1] = { NULL };
+const char *plu_motion_files[1] = { NULL };
+const char *plv_motion_files[1] = { NULL };
+const char *plw_motion_files[1] = { NULL };
+const char *plx_motion_files[1] = { NULL };
+const char *ply_motion_files[1] = { NULL };
 const char *pla_model_files[14] = {
-    "plAbdy00.nj", "plAcap06.nj", "plAhai00.nj", "plAhai01.nj",
-    "plAhai02.nj", "plAhai03.nj", "plAhai04.nj", "plAhai05.nj",
-    "plAhai06.nj", "plAhai07.nj", "plAhai08.nj", "plAhai09.nj",
-    "plAhed00.nj", NULL,
+    "plAbdy00.nj", "plAcap06.nj", "plAhai00.nj", "plAhai01.nj", "plAhai02.nj", "plAhai03.nj", "plAhai04.nj",
+    "plAhai05.nj", "plAhai06.nj", "plAhai07.nj", "plAhai08.nj", "plAhai09.nj", "plAhed00.nj", NULL,
 };
-BmlResourceDescriptor pla_bml_descriptor = {"planj.bml", pla_model_files, pla_motion_files, 13, 0};
+BmlResourceDescriptor pla_bml_descriptor = { "planj.bml", pla_model_files, pla_motion_files, 13, 0 };
 const char *plb_model_files[13] = {
-    "plBbdy00.nj", "plBhai00.nj", "plBhai01.nj", "plBhai02.nj",
-    "plBhai03.nj", "plBhai04.nj", "plBhai05.nj", "plBhai06.nj",
-    "plBhai07.nj", "plBhai08.nj", "plBhai09.nj", "plBhed00.nj",
+    "plBbdy00.nj", "plBhai00.nj", "plBhai01.nj", "plBhai02.nj", "plBhai03.nj", "plBhai04.nj", "plBhai05.nj",
+    "plBhai06.nj", "plBhai07.nj", "plBhai08.nj", "plBhai09.nj", "plBhed00.nj", NULL,
+};
+BmlResourceDescriptor plb_bml_descriptor = { "plbnj.bml", plb_model_files, plb_motion_files, 12, 0 };
+const char *plc_model_files[7] = {
+    "plCbdy00.nj", "plChed00.nj", "plChed01.nj", "plChed02.nj", "plChed03.nj", "plChed04.nj", NULL,
+};
+BmlResourceDescriptor plc_bml_descriptor = { "plcnj.bml", plc_model_files, plc_motion_files, 6, 0 };
+const char *pld_model_files[23] = {
+    "plDbdy00.nj", "plDcap00.nj", "plDcap01.nj", "plDcap02.nj", "plDcap03.nj", "plDcap04.nj",
+    "plDcap05.nj", "plDcap06.nj", "plDcap07.nj", "plDcap08.nj", "plDcap09.nj", "plDhai00.nj",
+    "plDhai01.nj", "plDhai02.nj", "plDhai03.nj", "plDhai04.nj", "plDhai05.nj", "plDhai06.nj",
+    "plDhai07.nj", "plDhai08.nj", "plDhai09.nj", "plDhed00.nj", NULL,
+};
+BmlResourceDescriptor pld_bml_descriptor = { "pldnj.bml", pld_model_files, pld_motion_files, 22, 0 };
+const char *ple_model_files[7] = {
+    "plEbdy00.nj", "plEhed00.nj", "plEhed01.nj", "plEhed02.nj", "plEhed03.nj", "plEhed04.nj", NULL,
+};
+BmlResourceDescriptor ple_bml_descriptor = { "plenj.bml", ple_model_files, ple_motion_files, 6, 0 };
+const char *plf_model_files[7] = {
+    "plFbdy00.nj", "plFhed00.nj", "plFhed01.nj", "plFhed02.nj", "plFhed03.nj", "plFhed04.nj", NULL,
+};
+BmlResourceDescriptor plf_bml_descriptor = { "plfnj.bml", plf_model_files, plf_motion_files, 6, 0 };
+const char *plg_model_files[23] = {
+    "plGbdy00.nj", "plGcap00.nj", "plGcap01.nj", "plGcap02.nj", "plGcap03.nj", "plGcap04.nj",
+    "plGcap05.nj", "plGcap06.nj", "plGcap07.nj", "plGcap08.nj", "plGcap09.nj", "plGhai00.nj",
+    "plGhai01.nj", "plGhai02.nj", "plGhai03.nj", "plGhai04.nj", "plGhai05.nj", "plGhai06.nj",
+    "plGhai07.nj", "plGhai08.nj", "plGhai09.nj", "plGhed00.nj", NULL,
+};
+BmlResourceDescriptor plg_bml_descriptor = { "plgnj.bml", plg_model_files, plg_motion_files, 22, 0 };
+const char *plh_model_files[23] = {
+    "plHbdy00.nj", "plHcap00.nj", "plHcap01.nj", "plHcap02.nj", "plHcap03.nj", "plHcap04.nj",
+    "plHcap05.nj", "plHcap06.nj", "plHcap07.nj", "plHcap08.nj", "plHcap09.nj", "plHhai00.nj",
+    "plHhai01.nj", "plHhai02.nj", "plHhai03.nj", "plHhai04.nj", "plHhai05.nj", "plHhai06.nj",
+    "plHhai07.nj", "plHhai08.nj", "plHhai09.nj", "plHhed00.nj", NULL,
+};
+BmlResourceDescriptor plh_bml_descriptor = { "plhnj.bml", plh_model_files, plh_motion_files, 22, 0 };
+const char *pli_model_files[23] = {
+    "plIbdy00.nj", "plIcap00.nj", "plIcap01.nj", "plIcap02.nj", "plIcap03.nj", "plIcap04.nj",
+    "plIcap05.nj", "plIcap06.nj", "plIcap07.nj", "plIcap08.nj", "plIcap09.nj", "plIhai00.nj",
+    "plIhai01.nj", "plIhai02.nj", "plIhai03.nj", "plIhai04.nj", "plIhai05.nj", "plIhai06.nj",
+    "plIhai07.nj", "plIhai08.nj", "plIhai09.nj", "plIhed00.nj", NULL,
+};
+BmlResourceDescriptor pli_bml_descriptor = { "plinj.bml", pli_model_files, pli_motion_files, 22, 0 };
+const char *plj_model_files[7] = {
+    "plJbdy00.nj", "plJhed00.nj", "plJhed01.nj", "plJhed02.nj", "plJhed03.nj", "plJhed04.nj", NULL,
+};
+BmlResourceDescriptor plj_bml_descriptor = { "pljnj.bml", plj_model_files, plj_motion_files, 6, 0 };
+const char *plk_model_files[23] = {
+    "plKbdy00.nj", "plKcap00.nj", "plKcap01.nj", "plKcap02.nj", "plKcap03.nj", "plKcap04.nj",
+    "plKcap05.nj", "plKcap06.nj", "plKcap07.nj", "plKcap08.nj", "plKcap09.nj", "plKhai00.nj",
+    "plKhai01.nj", "plKhai02.nj", "plKhai03.nj", "plKhai04.nj", "plKhai05.nj", "plKhai06.nj",
+    "plKhai07.nj", "plKhai08.nj", "plKhai09.nj", "plKhed00.nj", NULL,
+};
+BmlResourceDescriptor plk_bml_descriptor = { "plknj.bml", plk_model_files, plk_motion_files, 22, 0 };
+const char *pll_model_files[23] = {
+    "plLbdy00.nj", "plLcap00.nj", "plLcap01.nj", "plLcap02.nj", "plLcap03.nj", "plLcap04.nj",
+    "plLcap05.nj", "plLcap06.nj", "plLcap07.nj", "plLcap08.nj", "plLcap09.nj", "plLhai00.nj",
+    "plLhai01.nj", "plLhai02.nj", "plLhai03.nj", "plLhai04.nj", "plLhai05.nj", "plLhai06.nj",
+    "plLhai07.nj", "plLhai08.nj", "plLhai09.nj", "plLhed00.nj", NULL,
+};
+BmlResourceDescriptor pll_bml_descriptor = { "pllnj.bml", pll_model_files, pll_motion_files, 22, 0 };
+const char *pls_model_files[4] = {
+    "plSbdy00.nj",
+    "plShai00.nj",
+    "plShed00.nj",
     NULL,
 };
-BmlResourceDescriptor plb_bml_descriptor = {"plbnj.bml", plb_model_files, plb_motion_files, 12, 0};
-const char *plc_model_files[7] = {
-    "plCbdy00.nj", "plChed00.nj", "plChed01.nj", "plChed02.nj",
-    "plChed03.nj", "plChed04.nj", NULL,
-};
-BmlResourceDescriptor plc_bml_descriptor = {"plcnj.bml", plc_model_files, plc_motion_files, 6, 0};
-const char *pld_model_files[23] = {
-    "plDbdy00.nj", "plDcap00.nj", "plDcap01.nj", "plDcap02.nj",
-    "plDcap03.nj", "plDcap04.nj", "plDcap05.nj", "plDcap06.nj",
-    "plDcap07.nj", "plDcap08.nj", "plDcap09.nj", "plDhai00.nj",
-    "plDhai01.nj", "plDhai02.nj", "plDhai03.nj", "plDhai04.nj",
-    "plDhai05.nj", "plDhai06.nj", "plDhai07.nj", "plDhai08.nj",
-    "plDhai09.nj", "plDhed00.nj", NULL,
-};
-BmlResourceDescriptor pld_bml_descriptor = {"pldnj.bml", pld_model_files, pld_motion_files, 22, 0};
-const char *ple_model_files[7] = {
-    "plEbdy00.nj", "plEhed00.nj", "plEhed01.nj", "plEhed02.nj",
-    "plEhed03.nj", "plEhed04.nj", NULL,
-};
-BmlResourceDescriptor ple_bml_descriptor = {"plenj.bml", ple_model_files, ple_motion_files, 6, 0};
-const char *plf_model_files[7] = {
-    "plFbdy00.nj", "plFhed00.nj", "plFhed01.nj", "plFhed02.nj",
-    "plFhed03.nj", "plFhed04.nj", NULL,
-};
-BmlResourceDescriptor plf_bml_descriptor = {"plfnj.bml", plf_model_files, plf_motion_files, 6, 0};
-const char *plg_model_files[23] = {
-    "plGbdy00.nj", "plGcap00.nj", "plGcap01.nj", "plGcap02.nj",
-    "plGcap03.nj", "plGcap04.nj", "plGcap05.nj", "plGcap06.nj",
-    "plGcap07.nj", "plGcap08.nj", "plGcap09.nj", "plGhai00.nj",
-    "plGhai01.nj", "plGhai02.nj", "plGhai03.nj", "plGhai04.nj",
-    "plGhai05.nj", "plGhai06.nj", "plGhai07.nj", "plGhai08.nj",
-    "plGhai09.nj", "plGhed00.nj", NULL,
-};
-BmlResourceDescriptor plg_bml_descriptor = {"plgnj.bml", plg_model_files, plg_motion_files, 22, 0};
-const char *plh_model_files[23] = {
-    "plHbdy00.nj", "plHcap00.nj", "plHcap01.nj", "plHcap02.nj",
-    "plHcap03.nj", "plHcap04.nj", "plHcap05.nj", "plHcap06.nj",
-    "plHcap07.nj", "plHcap08.nj", "plHcap09.nj", "plHhai00.nj",
-    "plHhai01.nj", "plHhai02.nj", "plHhai03.nj", "plHhai04.nj",
-    "plHhai05.nj", "plHhai06.nj", "plHhai07.nj", "plHhai08.nj",
-    "plHhai09.nj", "plHhed00.nj", NULL,
-};
-BmlResourceDescriptor plh_bml_descriptor = {"plhnj.bml", plh_model_files, plh_motion_files, 22, 0};
-const char *pli_model_files[23] = {
-    "plIbdy00.nj", "plIcap00.nj", "plIcap01.nj", "plIcap02.nj",
-    "plIcap03.nj", "plIcap04.nj", "plIcap05.nj", "plIcap06.nj",
-    "plIcap07.nj", "plIcap08.nj", "plIcap09.nj", "plIhai00.nj",
-    "plIhai01.nj", "plIhai02.nj", "plIhai03.nj", "plIhai04.nj",
-    "plIhai05.nj", "plIhai06.nj", "plIhai07.nj", "plIhai08.nj",
-    "plIhai09.nj", "plIhed00.nj", NULL,
-};
-BmlResourceDescriptor pli_bml_descriptor = {"plinj.bml", pli_model_files, pli_motion_files, 22, 0};
-const char *plj_model_files[7] = {
-    "plJbdy00.nj", "plJhed00.nj", "plJhed01.nj", "plJhed02.nj",
-    "plJhed03.nj", "plJhed04.nj", NULL,
-};
-BmlResourceDescriptor plj_bml_descriptor = {"pljnj.bml", plj_model_files, plj_motion_files, 6, 0};
-const char *plk_model_files[23] = {
-    "plKbdy00.nj", "plKcap00.nj", "plKcap01.nj", "plKcap02.nj",
-    "plKcap03.nj", "plKcap04.nj", "plKcap05.nj", "plKcap06.nj",
-    "plKcap07.nj", "plKcap08.nj", "plKcap09.nj", "plKhai00.nj",
-    "plKhai01.nj", "plKhai02.nj", "plKhai03.nj", "plKhai04.nj",
-    "plKhai05.nj", "plKhai06.nj", "plKhai07.nj", "plKhai08.nj",
-    "plKhai09.nj", "plKhed00.nj", NULL,
-};
-BmlResourceDescriptor plk_bml_descriptor = {"plknj.bml", plk_model_files, plk_motion_files, 22, 0};
-const char *pll_model_files[23] = {
-    "plLbdy00.nj", "plLcap00.nj", "plLcap01.nj", "plLcap02.nj",
-    "plLcap03.nj", "plLcap04.nj", "plLcap05.nj", "plLcap06.nj",
-    "plLcap07.nj", "plLcap08.nj", "plLcap09.nj", "plLhai00.nj",
-    "plLhai01.nj", "plLhai02.nj", "plLhai03.nj", "plLhai04.nj",
-    "plLhai05.nj", "plLhai06.nj", "plLhai07.nj", "plLhai08.nj",
-    "plLhai09.nj", "plLhed00.nj", NULL,
-};
-BmlResourceDescriptor pll_bml_descriptor = {"pllnj.bml", pll_model_files, pll_motion_files, 22, 0};
-const char *pls_model_files[4] = {
-    "plSbdy00.nj", "plShai00.nj", "plShed00.nj", NULL,
-};
-BmlResourceDescriptor pls_bml_descriptor = {"plsnj.bml", pls_model_files, pls_motion_files, 3, 0};
+BmlResourceDescriptor pls_bml_descriptor = { "plsnj.bml", pls_model_files, pls_motion_files, 3, 0 };
 const char *plt_model_files[4] = {
-    "plTbdy00.nj", "plThai00.nj", "plThed00.nj", NULL,
+    "plTbdy00.nj",
+    "plThai00.nj",
+    "plThed00.nj",
+    NULL,
 };
-BmlResourceDescriptor plt_bml_descriptor = {"pltnj.bml", plt_model_files, plt_motion_files, 3, 0};
+BmlResourceDescriptor plt_bml_descriptor = { "pltnj.bml", plt_model_files, plt_motion_files, 3, 0 };
 const char *plu_model_files[3] = {
-    "plUbdy00.nj", "plUhed00.nj", NULL,
+    "plUbdy00.nj",
+    "plUhed00.nj",
+    NULL,
 };
-BmlResourceDescriptor plu_bml_descriptor = {"plunj.bml", plu_model_files, plu_motion_files, 2, 0};
+BmlResourceDescriptor plu_bml_descriptor = { "plunj.bml", plu_model_files, plu_motion_files, 2, 0 };
 const char *plv_model_files[3] = {
-    "plVbdy00.nj", "plVhed00.nj", NULL,
+    "plVbdy00.nj",
+    "plVhed00.nj",
+    NULL,
 };
-BmlResourceDescriptor plv_bml_descriptor = {"plvnj.bml", plv_model_files, plv_motion_files, 2, 0};
+BmlResourceDescriptor plv_bml_descriptor = { "plvnj.bml", plv_model_files, plv_motion_files, 2, 0 };
 const char *plw_model_files[3] = {
-    "plWbdy00.nj", "plWhed00.nj", NULL,
+    "plWbdy00.nj",
+    "plWhed00.nj",
+    NULL,
 };
-BmlResourceDescriptor plw_bml_descriptor = {"plwnj.bml", plw_model_files, plw_motion_files, 2, 0};
+BmlResourceDescriptor plw_bml_descriptor = { "plwnj.bml", plw_model_files, plw_motion_files, 2, 0 };
 const char *plx_model_files[3] = {
-    "plXbdy00.nj", "plXhed00.nj", NULL,
+    "plXbdy00.nj",
+    "plXhed00.nj",
+    NULL,
 };
-BmlResourceDescriptor plx_bml_descriptor = {"plxnj.bml", plx_model_files, plx_motion_files, 2, 0};
+BmlResourceDescriptor plx_bml_descriptor = { "plxnj.bml", plx_model_files, plx_motion_files, 2, 0 };
 const char *ply_model_files[3] = {
-    "plYbdy00.nj", "plYhed00.nj", NULL,
+    "plYbdy00.nj",
+    "plYhed00.nj",
+    NULL,
 };
-BmlResourceDescriptor ply_bml_descriptor = {"plynj.bml", ply_model_files, ply_motion_files, 2, 0};
+BmlResourceDescriptor ply_bml_descriptor = { "plynj.bml", ply_model_files, ply_motion_files, 2, 0 };
 BmlResourceDescriptor *character_making_resource_descriptor_table[19] = {
-    &pla_bml_descriptor, &plb_bml_descriptor, &plc_bml_descriptor, &pld_bml_descriptor,
-    &ple_bml_descriptor, &plf_bml_descriptor, &plg_bml_descriptor, &plh_bml_descriptor,
-    &pli_bml_descriptor, &plj_bml_descriptor, &plk_bml_descriptor, &pll_bml_descriptor,
-    &pls_bml_descriptor, &plt_bml_descriptor, &plu_bml_descriptor, &plv_bml_descriptor,
-    &plw_bml_descriptor, &plx_bml_descriptor, &ply_bml_descriptor,
+    &pla_bml_descriptor, &plb_bml_descriptor, &plc_bml_descriptor, &pld_bml_descriptor, &ple_bml_descriptor,
+    &plf_bml_descriptor, &plg_bml_descriptor, &plh_bml_descriptor, &pli_bml_descriptor, &plj_bml_descriptor,
+    &plk_bml_descriptor, &pll_bml_descriptor, &pls_bml_descriptor, &plt_bml_descriptor, &plu_bml_descriptor,
+    &plv_bml_descriptor, &plw_bml_descriptor, &plx_bml_descriptor, &ply_bml_descriptor,
 };
 TObjMotionAction character_making_action_table[9] = {
-    { MOTION_MODE_LOOP, 0, 33, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 1, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 31, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 32, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 30, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 47, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 48, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 46, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 33, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 1, 1.0f, 0 },  { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 31, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 32, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 30, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 47, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 48, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 46, 1.0f, 0 },
 };
 // TCMCharacter class-name pointer, stored as the object name by TCMCharacter__ct (inferred)
 
 const char *TCMCharacter::name = "TCMCharacter";
 // empty model part copied into every slot by init_entry_tables (inferred)
-__declspec(section ".rodata") CreationModelPart empty_creation_model_part = {0, 0};
-__declspec(section ".data") CreationModelNodeState creation_empty_model_node = {0,0};
+__declspec(section ".rodata") CreationModelPart empty_creation_model_part = { 0, 0 };
+__declspec(section ".data") CreationModelNodeState creation_empty_model_node = { 0, 0 };
 void load_creation_shape_rel(TCMCharacter *character);
 s32 scan_creation_resources(void *context);
 
-extern s32 creation_region_sample_index_table[24]; extern CreationShapePoint creation_shape_corners[9];
-
+extern s32 creation_region_sample_index_table[24];
+extern CreationShapePoint creation_shape_corners[9];
 
 TCMCharacter::TCMCharacter(TObject *parent) : TObjMotion(parent) {
     CreationTextureCacheEntry *p;
@@ -319,8 +308,8 @@ void TCMCharacter::load_model_parts() {
     character_display_index(appearance);
 }
 
-s32 TCMCharacter::bind_model_parts(NJS_OBJECT **selected, const char **names, CreationModelPart *parts,
-                                 s32 part, s32 model_index) {
+s32 TCMCharacter::bind_model_parts(NJS_OBJECT **selected, const char **names, CreationModelPart *parts, s32 part,
+                                   s32 model_index) {
     *selected = 0;
     if (names == NULL) {
         return model_index;
@@ -358,9 +347,12 @@ void TCMCharacter::reset_model_parts() {
 }
 
 s32 is_char_select_active() {
-    return (u8)((u8) (char_select_active_flag == 1));
+    return (u8)((u8)(char_select_active_flag == 1));
 }
-int get_char_creation_figure_draw_flag(void) { return char_creation_figure_draw_flag; }
+
+int get_char_creation_figure_draw_flag(void) {
+    return char_creation_figure_draw_flag;
+}
 
 extern "C" void copy_creation_model_node(CreationModelNodeState *dst, CreationModelNodeState *src) {
     dst->node = src->node;
@@ -370,36 +362,32 @@ extern "C" void copy_creation_model_node(CreationModelNodeState *dst, CreationMo
 void reset_creation_shape_set(CreationModelNodeState *node) {
     copy_creation_model_node(node, &creation_empty_model_node);
 }
+
 #pragma push
 #pragma opt_common_subs on
 #pragma scheduling on
 
 void reset_creation_head_shapes() {
-  CreationModelNodeState *p = creation_head_shape_destination.nodes;
-  s32 i = 0;
-  do
-  {
-    reset_creation_shape_set(p);
-    ++i;
-    ++p;
-  }
-  while (i < 5);
-  s32 group = 0;
-  do
-  {
-    CreationModelNodeState *q = creation_head_shape_samples[group].nodes;
-    s32 j = 0;
-    do
-    {
-      reset_creation_shape_set(q);
-      ++j;
-      ++q;
-    }
-    while (j < 5);
-    ++group;
-  }
-  while (group < ARRAY_COUNT(creation_head_shape_samples));
+    CreationModelNodeState *p = creation_head_shape_destination.nodes;
+    s32 i = 0;
+    do {
+        reset_creation_shape_set(p);
+        ++i;
+        ++p;
+    } while (i < 5);
+    s32 group = 0;
+    do {
+        CreationModelNodeState *q = creation_head_shape_samples[group].nodes;
+        s32 j = 0;
+        do {
+            reset_creation_shape_set(q);
+            ++j;
+            ++q;
+        } while (j < 5);
+        ++group;
+    } while (group < ARRAY_COUNT(creation_head_shape_samples));
 }
+
 #pragma pop
 
 #pragma push
@@ -407,38 +395,34 @@ void reset_creation_head_shapes() {
 #pragma scheduling on
 
 void reset_creation_body_shapes() {
-  CreationModelNodeState *p = creation_body_shape_destination.nodes;
-  s32 i = 0;
-  do
-  {
-    reset_creation_shape_set(p);
-    ++i;
-    ++p;
-  }
-  while (i < 65);
-  s32 group = 0;
-  do
-  {
-    CreationModelNodeState *q = creation_body_shape_samples[group].nodes;
-    s32 j = 0;
-    do
-    {
-      reset_creation_shape_set(q);
-      ++j;
-      ++q;
-    }
-    while (j < 65);
-    ++group;
-  }
-  while (group < ARRAY_COUNT(creation_body_shape_samples));
+    CreationModelNodeState *p = creation_body_shape_destination.nodes;
+    s32 i = 0;
+    do {
+        reset_creation_shape_set(p);
+        ++i;
+        ++p;
+    } while (i < 65);
+    s32 group = 0;
+    do {
+        CreationModelNodeState *q = creation_body_shape_samples[group].nodes;
+        s32 j = 0;
+        do {
+            reset_creation_shape_set(q);
+            ++j;
+            ++q;
+        } while (j < 65);
+        ++group;
+    } while (group < ARRAY_COUNT(creation_body_shape_samples));
 }
+
 #pragma pop
 
 void bind_body_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *model) {
     reset_creation_body_shapes();
     make_node_flag_table(model, (NodeFlagEntry *)&creation_body_shape_destination);
     for (s32 i = 0; i < ARRAY_COUNT(creation_body_shape_samples); ++i) {
-        make_node_flag_table((NJS_OBJECT *)char_creation_data_block[0][i], (NodeFlagEntry *)&creation_body_shape_samples[i]);
+        make_node_flag_table((NJS_OBJECT *)char_creation_data_block[0][i],
+                             (NodeFlagEntry *)&creation_body_shape_samples[i]);
     }
 }
 
@@ -447,7 +431,8 @@ void bind_head_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *mo
     make_node_flag_table(model, (NodeFlagEntry *)&creation_head_shape_destination);
     s32 head = appearance->head + 1;
     for (s32 i = 0; i < ARRAY_COUNT(creation_head_shape_samples); ++i) {
-        make_node_flag_table((NJS_OBJECT *)char_creation_data_block[head][i], (NodeFlagEntry *)&creation_head_shape_samples[i]);
+        make_node_flag_table((NJS_OBJECT *)char_creation_data_block[head][i],
+                             (NodeFlagEntry *)&creation_head_shape_samples[i]);
     }
 }
 
@@ -467,9 +452,8 @@ void bind_character_preview_models(const CharacterPreviewModels *models) {
 void load_creation_shape_rel(TCMCharacter *character) {
     s32 rc;
     character->shape_rel = alloc(0x44000);
-    rc = request_file_read(
-        chara_select_creation_shape_rel_files[character_display_index(creation_player_character)],
-        character->shape_rel, &character->shape_rel_ready, NULL);
+    rc = request_file_read(chara_select_creation_shape_rel_files[character_display_index(creation_player_character)],
+                           character->shape_rel, &character->shape_rel_ready, NULL);
     character->shape_rel_size = rc;
     if (rc >= 0) {
         if (character->shape_rel_size > 0x44000) {
@@ -485,26 +469,20 @@ void TCMCharacter::free_shape_rel() {
 
 void TCMCharacter::run_task() {
     static void (TCMCharacter::*modes[2])() = {
-        &TCMCharacter::apply_character_appearance, &TCMCharacter::update_chara_preview,
+        &TCMCharacter::apply_character_appearance,
+        &TCMCharacter::update_chara_preview,
     };
     (this->*modes[char_select_active_flag])();
 }
 
 // The three shape samples (corners in creation_shape_corners) of each proportion region.
 s32 creation_region_sample_index_table[24] = {
-    1, 3, 0,
-    0, 4, 3,
-    3, 5, 4,
-    1, 3, 2,
-    2, 6, 3,
-    3, 5, 6,
-    2, 6, 7,
-    8, 7, 2,
+    1, 3, 0, 0, 4, 3, 3, 5, 4, 1, 3, 2, 2, 6, 3, 3, 5, 6, 2, 6, 7, 8, 7, 2,
 };
 // The (width, height) corner of each shape sample in the proportion plane.
 CreationShapePoint creation_shape_corners[9] = {
-    {0.0f, 0.0f}, {1.0f / 3.0f, 0.0f}, {2.0f / 3.0f, 0.0f}, {1.0f / 3.0f, 0.5f}, {0.0f, 1.0f},
-    {1.0f / 3.0f, 1.0f}, {2.0f / 3.0f, 1.0f}, {1.0f, 1.0f}, {1.0f, 0.0f},
+    { 0.0f, 0.0f },        { 1.0f / 3.0f, 0.0f }, { 2.0f / 3.0f, 0.0f }, { 1.0f / 3.0f, 0.5f }, { 0.0f, 1.0f },
+    { 1.0f / 3.0f, 1.0f }, { 2.0f / 3.0f, 1.0f }, { 1.0f, 1.0f },        { 1.0f, 0.0f },
 };
 
 void TCMCharacter::apply_character_appearance() {
@@ -544,7 +522,9 @@ void TCMCharacter::update_chara_preview() {
     switch (state) {
     case 3:
         if (chara_select_head_node != 0) {
-            bind_head_shape_nodes(creation_player_character, chara_select_head_node = creation_head_model_parts[creation_player_character->head].model);
+            bind_head_shape_nodes(creation_player_character,
+                                  chara_select_head_node =
+                                      creation_head_model_parts[creation_player_character->head].model);
         }
         break;
     case 4: {
@@ -567,7 +547,10 @@ void request_creation_motion(s32 motion) {
     creation_figure_object->set_requested_action(motion * 3 + creation_motion_group(creation_player_character));
 }
 
-void TCMCharacter::draw_player_model() { set_motion_interpolation_flag(); draw_saving_joints_checked(); }
+void TCMCharacter::draw_player_model() {
+    set_motion_interpolation_flag();
+    draw_saving_joints_checked();
+}
 
 void TCMCharacter::render() {
     if (char_select_active_flag != 0) {
@@ -712,6 +695,7 @@ void get_sorted_character_proportion_samples(f32 *point, s32 *samples) {
         }
     }
 }
+
 // Barycentric weights of point inside the sample triangle of its region (inferred).
 void calc_shape_region_coefficients(f32 *point) {
     s32 region = find_shape_triangle_region(point);
@@ -745,7 +729,8 @@ void calc_shape_region_coefficients(f32 *point) {
 s32 clear_creation_shape_eval_masks(f32 *dst, const f32 *a, const f32 *b, const f32 *c) {
     s32 i;
     for (i = 0; i < 3; i++) {
-        *dst++ = __fmadds(creation_shape_blend.weights[2], *c++, __fmadds(creation_shape_blend.weights[0], *a++, creation_shape_blend.weights[1] * *b++));
+        *dst++ = __fmadds(creation_shape_blend.weights[2], *c++,
+                          __fmadds(creation_shape_blend.weights[0], *a++, creation_shape_blend.weights[1] * *b++));
     }
     return 1;
 }
@@ -806,11 +791,14 @@ s32 blend_shape_chunk_vertices(void) {
             rest = extra;
             if (rest >= 3) {
                 v.x = __fmadds(creation_shape_blend.weights[2], bits_to_f32(*c++),
-                               __fmadds(creation_shape_blend.weights[0], bits_to_f32(*a++), creation_shape_blend.weights[1] * bits_to_f32(*b++)));
+                               __fmadds(creation_shape_blend.weights[0], bits_to_f32(*a++),
+                                        creation_shape_blend.weights[1] * bits_to_f32(*b++)));
                 v.y = __fmadds(creation_shape_blend.weights[2], bits_to_f32(*c++),
-                               __fmadds(creation_shape_blend.weights[0], bits_to_f32(*a++), creation_shape_blend.weights[1] * bits_to_f32(*b++)));
+                               __fmadds(creation_shape_blend.weights[0], bits_to_f32(*a++),
+                                        creation_shape_blend.weights[1] * bits_to_f32(*b++)));
                 v.z = __fmadds(creation_shape_blend.weights[2], bits_to_f32(*c++),
-                               __fmadds(creation_shape_blend.weights[0], bits_to_f32(*a++), creation_shape_blend.weights[1] * bits_to_f32(*b++)));
+                               __fmadds(creation_shape_blend.weights[0], bits_to_f32(*a++),
+                                        creation_shape_blend.weights[1] * bits_to_f32(*b++)));
                 if (vector_length(&v) != 0.0f) {
                     normalize_vector(&v);
                 }
@@ -824,8 +812,10 @@ s32 blend_shape_chunk_vertices(void) {
                 fa = (s32)((u32)*a++ >> 16);
                 fb = (s32)((u32)*b++ >> 16);
                 fc = (s32)((u32)*c++ >> 16);
-                *d = ((s32)(__fmadds(creation_shape_blend.weights[2], fc,
-                                     __fmadds(creation_shape_blend.weights[0], fa, creation_shape_blend.weights[1] * fb))) << 16) |
+                *d = ((s32)(__fmadds(
+                          creation_shape_blend.weights[2], fc,
+                          __fmadds(creation_shape_blend.weights[0], fa, creation_shape_blend.weights[1] * fb)))
+                      << 16) |
                      (*d & 0xFFFF);
                 d++;
                 rest--;
@@ -866,16 +856,23 @@ void blend_creation_proportion_shapes(f32 *point) {
                 a = creation_shape_blend.sources[0]->node->model->center;
                 b = creation_shape_blend.sources[1]->node->model->center;
                 c = creation_shape_blend.sources[2]->node->model->center;
-                dst->center[0] = __fmadds(creation_shape_blend.weights[2], c[0], __fmadds(creation_shape_blend.weights[0], a[0], creation_shape_blend.weights[1] * b[0]));
-                dst->center[1] = __fmadds(creation_shape_blend.weights[2], c[1], __fmadds(creation_shape_blend.weights[0], a[1], creation_shape_blend.weights[1] * b[1]));
-                dst->center[2] = __fmadds(creation_shape_blend.weights[2], c[2], __fmadds(creation_shape_blend.weights[0], a[2], creation_shape_blend.weights[1] * b[2]));
+                dst->center[0] =
+                    __fmadds(creation_shape_blend.weights[2], c[0],
+                             __fmadds(creation_shape_blend.weights[0], a[0], creation_shape_blend.weights[1] * b[0]));
+                dst->center[1] =
+                    __fmadds(creation_shape_blend.weights[2], c[1],
+                             __fmadds(creation_shape_blend.weights[0], a[1], creation_shape_blend.weights[1] * b[1]));
+                dst->center[2] =
+                    __fmadds(creation_shape_blend.weights[2], c[2],
+                             __fmadds(creation_shape_blend.weights[0], a[2], creation_shape_blend.weights[1] * b[2]));
             }
-            if ((creation_shape_blend.sources[0]->flags | creation_shape_blend.sources[1]->flags | creation_shape_blend.sources[2]->flags) & 1) {
+            if ((creation_shape_blend.sources[0]->flags | creation_shape_blend.sources[1]->flags |
+                 creation_shape_blend.sources[2]->flags) &
+                1) {
                 creation_shape_blend.destination->node->eval_flags &= ~1;
-                clear_creation_shape_eval_masks(creation_shape_blend.destination->node->pos,
-                    creation_shape_blend.sources[0]->node->pos,
-                    creation_shape_blend.sources[1]->node->pos,
-                    creation_shape_blend.sources[2]->node->pos);
+                clear_creation_shape_eval_masks(
+                    creation_shape_blend.destination->node->pos, creation_shape_blend.sources[0]->node->pos,
+                    creation_shape_blend.sources[1]->node->pos, creation_shape_blend.sources[2]->node->pos);
             }
             if (creation_shape_blend.sources[0]->flags & 0x10) {
                 blend_shape_chunk_vertices();
@@ -896,24 +893,29 @@ void blend_creation_proportion_shapes(f32 *point) {
             f32 *a = creation_shape_blend.sources[0]->node->model->center;
             f32 *b = creation_shape_blend.sources[1]->node->model->center;
             f32 *c = creation_shape_blend.sources[2]->node->model->center;
-            dst->center[0] = __fmadds(creation_shape_blend.weights[2], c[0], __fmadds(creation_shape_blend.weights[0], a[0], creation_shape_blend.weights[1] * b[0]));
-            dst->center[1] = __fmadds(creation_shape_blend.weights[2], c[1], __fmadds(creation_shape_blend.weights[0], a[1], creation_shape_blend.weights[1] * b[1]));
-            dst->center[2] = __fmadds(creation_shape_blend.weights[2], c[2], __fmadds(creation_shape_blend.weights[0], a[2], creation_shape_blend.weights[1] * b[2]));
+            dst->center[0] =
+                __fmadds(creation_shape_blend.weights[2], c[0],
+                         __fmadds(creation_shape_blend.weights[0], a[0], creation_shape_blend.weights[1] * b[0]));
+            dst->center[1] =
+                __fmadds(creation_shape_blend.weights[2], c[1],
+                         __fmadds(creation_shape_blend.weights[0], a[1], creation_shape_blend.weights[1] * b[1]));
+            dst->center[2] =
+                __fmadds(creation_shape_blend.weights[2], c[2],
+                         __fmadds(creation_shape_blend.weights[0], a[2], creation_shape_blend.weights[1] * b[2]));
         }
-        flags = creation_shape_blend.sources[0]->flags | creation_shape_blend.sources[1]->flags | creation_shape_blend.sources[2]->flags;
+        flags = creation_shape_blend.sources[0]->flags | creation_shape_blend.sources[1]->flags |
+                creation_shape_blend.sources[2]->flags;
         if (flags & 1) {
             creation_shape_blend.destination->node->eval_flags &= ~1;
-            clear_creation_shape_eval_masks(creation_shape_blend.destination->node->pos,
-                creation_shape_blend.sources[0]->node->pos,
-                creation_shape_blend.sources[1]->node->pos,
-                creation_shape_blend.sources[2]->node->pos);
+            clear_creation_shape_eval_masks(
+                creation_shape_blend.destination->node->pos, creation_shape_blend.sources[0]->node->pos,
+                creation_shape_blend.sources[1]->node->pos, creation_shape_blend.sources[2]->node->pos);
         }
         if (flags & 4) {
             creation_shape_blend.destination->node->eval_flags &= ~4;
-            clear_creation_shape_eval_masks(creation_shape_blend.destination->node->scl,
-                creation_shape_blend.sources[0]->node->scl,
-                creation_shape_blend.sources[1]->node->scl,
-                creation_shape_blend.sources[2]->node->scl);
+            clear_creation_shape_eval_masks(
+                creation_shape_blend.destination->node->scl, creation_shape_blend.sources[0]->node->scl,
+                creation_shape_blend.sources[1]->node->scl, creation_shape_blend.sources[2]->node->scl);
         }
         if (flags & 0x10) {
             blend_shape_chunk_vertices();
@@ -950,7 +952,8 @@ s32 has_matching_entry(CharacterAppearanceFields *character) {
     CreationTextureCacheEntry *end;
     end = creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY;
     for (p = creation_texture_cache; p < end; p++) {
-        if (p->in_use != 0 && p->is_entry_equal(character)) return 1;
+        if (p->in_use != 0 && p->is_entry_equal(character))
+            return 1;
     }
     return 0;
 }
@@ -958,7 +961,8 @@ s32 has_matching_entry(CharacterAppearanceFields *character) {
 CreationTextureCacheEntry *find_free_slot() {
     CreationTextureCacheEntry *p;
     for (p = creation_texture_cache; p < creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY; p++) {
-        if (p->in_use == 0) return p;
+        if (p->in_use == 0)
+            return p;
     }
     return 0;
 }
@@ -966,18 +970,22 @@ CreationTextureCacheEntry *find_free_slot() {
 void CreationTextureCacheEntry::request_textures(CharacterAppearanceFields *appearance) {
     CreationTextureLoadSlot *slot;
     s32 index;
-    bind_appearance_texture_lists(&hair_textures.textures, &head_textures.textures, &body_textures.textures, appearance);
+    bind_appearance_texture_lists(&hair_textures.textures, &head_textures.textures, &body_textures.textures,
+                                  appearance);
     index = character_display_index(appearance);
     slot = &hair_textures;
     if (slot->textures.present != 0) {
-        slot->request = create_ch_cr_load_afs_texture_req(creation_figure_object, &slot->textures.list, &slot->complete, index);
+        slot->request =
+            create_ch_cr_load_afs_texture_req(creation_figure_object, &slot->textures.list, &slot->complete, index);
     }
     slot = &head_textures;
     if (slot->textures.present != 0) {
-        slot->request = create_ch_cr_load_afs_texture_req(creation_figure_object, &slot->textures.list, &slot->complete, index);
+        slot->request =
+            create_ch_cr_load_afs_texture_req(creation_figure_object, &slot->textures.list, &slot->complete, index);
     }
     slot = &body_textures;
-    slot->request = create_ch_cr_load_afs_texture_req(creation_figure_object, &slot->textures.list, &slot->complete, index);
+    slot->request =
+        create_ch_cr_load_afs_texture_req(creation_figure_object, &slot->textures.list, &slot->complete, index);
     in_use = 1;
     copy_slot_data(appearance);
 }
@@ -990,8 +998,10 @@ s32 evict_char_entries(s32 limit) {
     n = 0;
     for (k = 4; k >= 1; k--) {
         for (p = &creation_texture_cache[127]; p >= creation_texture_cache; p--) {
-            if (p != char_select_current_entry && p->in_use != 0 && (p->hair_textures.textures.present == 0 || p->hair_textures.complete != 0) && (p->head_textures.textures.present == 0 || p->head_textures.complete != 0) && p->body_textures.complete != 0 &&
-                p->count_char_diffs(creation_player_character) >= k) {
+            if (p != char_select_current_entry && p->in_use != 0 &&
+                (p->hair_textures.textures.present == 0 || p->hair_textures.complete != 0) &&
+                (p->head_textures.textures.present == 0 || p->head_textures.complete != 0) &&
+                p->body_textures.complete != 0 && p->count_char_diffs(creation_player_character) >= k) {
                 p->in_use = 0;
                 p->release_texture_lists();
                 if (++n == limit) {
@@ -1063,7 +1073,7 @@ void prefetch_creation_textures(s32 part) {
             goto load;
         }
         if (!has_matching_entry(&buf) || (select_unused_appearance_part(&buf, part) != 0)) {
-load:
+        load:
             entry = find_free_slot();
             if (entry == 0) {
                 if (evict_char_entries(1) == 0) {
@@ -1078,7 +1088,8 @@ load:
 
 void CreationTextureCacheEntry::copy_slot_data(CharacterAppearanceFields *character) {
     s32 i;
-    for (i = 0; i < 5; i++) (&costume)[i] = (&character->costume)[i];
+    for (i = 0; i < 5; i++)
+        (&costume)[i] = (&character->costume)[i];
     section = character->section;
 }
 

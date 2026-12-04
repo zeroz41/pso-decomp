@@ -18,17 +18,18 @@ public:
     virtual void update();
     virtual void draw();
     NJS_OBJECT *model;
-    NJS_MOTION *motion;   // the model's own motion
-    NJS_MOTION *path;     // the path motion of the profile
+    NJS_MOTION *motion; // the model's own motion
+    NJS_MOTION *path;   // the path motion of the profile
     f32 path_frame;
     f32 motion_frame;
-    Vec path_position;         // the path's root node at path_frame, from position
+    Vec path_position; // the path's root node at path_frame, from position
     s32 path_yaw;
     s32 path_pitch;
-    s32 path_roll;             // banks into turns, up to 45 degrees
+    s32 path_roll; // banks into turns, up to 45 degrees
     s32 roll_speed;
-    s32 profile;               // index into the path profiles, set_params[0] clamped
+    s32 profile; // index into the path profiles, set_params[0] clamped
 };
+
 LAYOUT_ASSERT(TObjJungleBird_size, sizeof(TObjJungleBird) == 0xCC);
 
 #endif

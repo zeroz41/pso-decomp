@@ -27,14 +27,16 @@ public:
     void run_task();
     void update_letterbox_hide();
 
-    f32 alpha;       // 0 .. 255
-    f32 bar_height;  // 0 .. 70 lines
+    f32 alpha;      // 0 .. 255
+    f32 bar_height; // 0 .. 70 lines
+
     // Bar colour; one word per vertex of draw_polygon_2d.
     union {
         u32 color;
         RgbaBytes rgba;
     };
-    s32 state;  // State
+
+    s32 state; // State
     Callback on_done;
 
     static TCineCtrl *instance;

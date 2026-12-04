@@ -22,8 +22,8 @@ public:
     // needle is then destroyed) and the fade-out waits.
     virtual int update_attachment();
 
-    NJS_ARGB material_color;  // the constant material; alpha fades to -1
-    s32 item_id;              // the weapon that fired it
+    NJS_ARGB material_color; // the constant material; alpha fades to -1
+    s32 item_id;             // the weapon that fired it
     Vec position;
     NJS_OBJECT *model;
     NJS_TEXLIST *texlist;
@@ -51,7 +51,7 @@ public:
 
     u16 target_id;
     s32 body_index;
-    s32 rotation_offset[3];  // rotation, its y relative to the target's
+    s32 rotation_offset[3]; // rotation, its y relative to the target's
 
     static const char *class_name;
 };

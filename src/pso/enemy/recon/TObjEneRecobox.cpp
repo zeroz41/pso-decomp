@@ -12,7 +12,6 @@
 
 #include "pso/object/base/TObjMotion.h"
 
-
 #include <ginja/MatrixStack.h>
 
 #include <ginja/ProjectedStripDraw.h>
@@ -59,7 +58,6 @@
 
 #include "pso/system/task/TMainTask.h"
 
-
 #include "pso/enemy/TObjEnemyColorFade.h"
 
 #include "pso/enemy/dd/TObjEneDD_ST.h"
@@ -79,7 +77,6 @@
 #include "pso/system/SoundEffect.h"
 
 #include <ginja/AngleLookup.h>
-
 
 #include "pso/ui/window/TWindowSubComCard.h"
 
@@ -101,21 +98,29 @@ player_stats *recobox_boss_register_id;
 AttackParams *recobox_attack_params;
 ActorParamBlock *recobox_shared_object_handle;
 
-EnemyMoveParams TObjEneRecobox::movement = {225.0f, 0.0f, 0x600};
+EnemyMoveParams TObjEneRecobox::movement = { 225.0f, 0.0f, 0x600 };
 
 CollisionBody recobox_collision_body = {
-    {0.0f, 0.0f, 0.0f}, 10.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f,
+    { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f,
 };
 
 const char *recobox_model_names[7] = {
-    "me7_all.nj", "me7_box_all.nj", "bomb_body.nj", "b_parts_b_parts01.gj",
+    "me7_all.nj",           "me7_box_all.nj",       "bomb_body.nj", "b_parts_b_parts01.gj",
     "b_parts_b_parts02.gj", "b_parts_b_parts03.gj", NULL,
 };
 
 const char *recobox_motion_name_table[11] = {
-    "close_me7_box_all.njm", "close_only_me7_box_all.njm", "open_me7_box_all.njm", "open_only_me7_box_all.njm",
-    "attack_me7_all.njm", "b_attack_me7_all.njm", "damage_me7_all.njm", "dethpose_me7_all.njm",
-    "start_me7_all.njm", "wait_me7_all.njm", NULL,
+    "close_me7_box_all.njm",
+    "close_only_me7_box_all.njm",
+    "open_me7_box_all.njm",
+    "open_only_me7_box_all.njm",
+    "attack_me7_all.njm",
+    "b_attack_me7_all.njm",
+    "damage_me7_all.njm",
+    "dethpose_me7_all.njm",
+    "start_me7_all.njm",
+    "wait_me7_all.njm",
+    NULL,
 };
 
 BmlResourceDescriptor recobox_bml_descriptor = {
@@ -123,14 +128,22 @@ BmlResourceDescriptor recobox_bml_descriptor = {
 };
 
 const char *recobox_low_model_names[7] = {
-    "lo_me7_all.nj", "lo_me7_box_all.nj", "bomb_body.nj", "b_parts_b_parts01.gj",
+    "lo_me7_all.nj",        "lo_me7_box_all.nj",    "bomb_body.nj", "b_parts_b_parts01.gj",
     "b_parts_b_parts02.gj", "b_parts_b_parts03.gj", NULL,
 };
 
 const char *recobox_resource_bundle[11] = {
-    "close_me7_box_all.njm", "close_only_me7_box_all.njm", "open_me7_box_all.njm", "open_only_me7_box_all.njm",
-    "attack_me7_all.njm", "b_attack_me7_all.njm", "damage_me7_all.njm", "dethpose_me7_all.njm",
-    "start_me7_all.njm", "wait_me7_all.njm", NULL,
+    "close_me7_box_all.njm",
+    "close_only_me7_box_all.njm",
+    "open_me7_box_all.njm",
+    "open_only_me7_box_all.njm",
+    "attack_me7_all.njm",
+    "b_attack_me7_all.njm",
+    "damage_me7_all.njm",
+    "dethpose_me7_all.njm",
+    "start_me7_all.njm",
+    "wait_me7_all.njm",
+    NULL,
 };
 
 BmlResourceDescriptor recobox_low_bml_descriptor = {
@@ -140,14 +153,13 @@ BmlResourceDescriptor recobox_low_bml_descriptor = {
 const char *TObjEneRecobox_name_ref = "TObjEneRecobox";
 
 TObjMotionAction recobox_animation_entries[4] = {
-    {MOTION_MODE_LOOP, 0, 1, 0.1f, 0},
-    {MOTION_MODE_ONCE, 0, 2, 0.6f, 0},
-    {MOTION_MODE_LOOP, 0, 3, 0.1f, 0},
-    {MOTION_MODE_ONCE, 0, 0, 0.6f, 0},
+    { MOTION_MODE_LOOP, 0, 1, 0.1f, 0 },
+    { MOTION_MODE_ONCE, 0, 2, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 3, 0.1f, 0 },
+    { MOTION_MODE_ONCE, 0, 0, 0.6f, 0 },
 };
 
-
-Vec recobox_zero_vector;  // zeroed by the resource loader, never read
+Vec recobox_zero_vector; // zeroed by the resource loader, never read
 
 BattleMovementParams *recobox_behavior_params;
 
@@ -157,6 +169,7 @@ const NpcAnimationBinding recobox_resource_binding_desc = { NULL, recobox_animat
 
 #pragma dont_inline off
 #pragma inline_depth(4)
+
 Vec *TObjEneRecobox::get_position_ptr() {
     return &position;
 }
@@ -182,7 +195,9 @@ void TObjEneRecobox::load_resources() {
     {
         NpcAnimationBinding binding = recobox_resource_binding_desc;
         binding.motions = recobox_static_instance->motions;
-        TObjNpcEnemy::register_animated_chunk(0xD, recobox_static_instance->models[1].model, recobox_static_instance->models[1].texlist, &binding, recobox_collision_body.radius, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0xD, recobox_static_instance->models[1].model,
+                                              recobox_static_instance->models[1].texlist, &binding,
+                                              recobox_collision_body.radius, 0.0f);
     }
 }
 
@@ -198,7 +213,9 @@ void TObjEneRecobox::release_static_instance() {
     }
 }
 
-BmlResource *TObjEneRecobox::get_bml_resource() { return recobox_static_instance; }
+BmlResource *TObjEneRecobox::get_bml_resource() {
+    return recobox_static_instance;
+}
 
 u32 TObjEneRecobox::remap_area_sound_id(u32 id) {
     u32 ret;
@@ -292,7 +309,7 @@ void TObjEneRecobox::run_task() {
     }
     if (this->update_status_effects() != 4) {
         this->update_action_state();
-    } else if ((s16) this->mode == 1) {
+    } else if ((s16)this->mode == 1) {
         transition_enemy_state(0);
     }
     this->update_body_colliders();
@@ -329,16 +346,23 @@ void TObjEneRecobox::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-void TObjEneRecobox::refresh_target() {  }
+void TObjEneRecobox::refresh_target() {}
 
-void TObjEneRecobox::run_death_reaction() { if (this->mode != 6) { transition_enemy_state(6); } }
+void TObjEneRecobox::run_death_reaction() {
+    if (this->mode != 6) {
+        transition_enemy_state(6);
+    }
+}
 
-void TObjEneRecobox::run_hit_reaction() { clear_attack_receipts(); }
+void TObjEneRecobox::run_hit_reaction() {
+    clear_attack_receipts();
+}
 
-void TObjEneRecobox::run_miss_reaction() {  }
+void TObjEneRecobox::run_miss_reaction() {}
 
-void TObjEneRecobox::restore_position() { VecCopy(&center, &body_center); }
-
+void TObjEneRecobox::restore_position() {
+    VecCopy(&center, &body_center);
+}
 
 void TObjEneRecobox::update_body_colliders() {
     Vec probe;
@@ -380,11 +404,11 @@ s32 TObjEneRecobox::is_out_of_range() {
     if (live_recons >= recon_max || spawned_recons >= recon_total) {
         full = 1;
     }
-    return (u8) full;
+    return (u8)full;
 }
 
 void TObjEneRecobox::update_child_spawn() {
-    Vec dir = {0.0f, 0.0f, 0.0f};
+    Vec dir = { 0.0f, 0.0f, 0.0f };
     Vec pos;
     s32 id;
     s32 set_index;
@@ -426,6 +450,7 @@ void TObjEneRecobox::update_child_spawn() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneRecobox::apply_set_parameters() {
     s32 n;
     mount_type = variant;
@@ -452,6 +477,7 @@ void TObjEneRecobox::apply_set_parameters() {
     }
     recon_total = 30;
 }
+
 #pragma pop
 
 void TObjEneRecobox::handle_state(s32 reason) {
@@ -597,23 +623,54 @@ void TObjEneRecobox::handle_death_state(s32 reason) {
 
 #pragma push
 #pragma pool_data off
+
 // Called from handle_death_state: breaks the box into three
 // debris chips (models 3-5 of the Recobox archive, textures of model 3).
 void TObjEneRecobox::spawn_debris_chips() {
     const TObjChipParams chip0 = {
-        0.5f, 0.07f, 0.26f, {this->position.x, this->position.y, this->position.z},
-        {5.0f, 5.0f, 5.0f}, {0x400, 0x100, 0x400}, 5, 50, this->position.y, 0.6f,
-        recobox_static_instance->models[3].model, recobox_static_instance->models[3].texlist, 0x14,
+        0.5f,
+        0.07f,
+        0.26f,
+        { this->position.x, this->position.y, this->position.z },
+        { 5.0f, 5.0f, 5.0f },
+        { 0x400, 0x100, 0x400 },
+        5,
+        50,
+        this->position.y,
+        0.6f,
+        recobox_static_instance->models[3].model,
+        recobox_static_instance->models[3].texlist,
+        0x14,
     };
     const TObjChipParams chip1 = {
-        0.5f, 0.07f, 0.26f, {this->position.x, this->position.y, this->position.z},
-        {4.0f, 4.5f, 4.0f}, {0x200, 0x100, 0x200}, 6, 50, this->position.y, 0.5f,
-        recobox_static_instance->models[4].model, recobox_static_instance->models[3].texlist, 0x14,
+        0.5f,
+        0.07f,
+        0.26f,
+        { this->position.x, this->position.y, this->position.z },
+        { 4.0f, 4.5f, 4.0f },
+        { 0x200, 0x100, 0x200 },
+        6,
+        50,
+        this->position.y,
+        0.5f,
+        recobox_static_instance->models[4].model,
+        recobox_static_instance->models[3].texlist,
+        0x14,
     };
     const TObjChipParams chip2 = {
-        0.5f, 0.07f, 0.26f, {this->position.x, this->position.y, this->position.z},
-        {4.0f, 4.5f, 4.0f}, {0x200, 0x100, 0x200}, 6, 50, this->position.y, 0.5f,
-        recobox_static_instance->models[5].model, recobox_static_instance->models[3].texlist, 0x14,
+        0.5f,
+        0.07f,
+        0.26f,
+        { this->position.x, this->position.y, this->position.z },
+        { 4.0f, 4.5f, 4.0f },
+        { 0x200, 0x100, 0x200 },
+        6,
+        50,
+        this->position.y,
+        0.5f,
+        recobox_static_instance->models[5].model,
+        recobox_static_instance->models[3].texlist,
+        0x14,
     };
     spawn_particle_effect_with_flags(&this->position, 69, 0x40);
     spawn_particle_effect_with_flags(&this->position, 70, 0x40);
@@ -621,6 +678,7 @@ void TObjEneRecobox::spawn_debris_chips() {
     new TObjChip(tl_05, (TObjChipParams *)&chip1);
     new TObjChip(tl_05, (TObjChipParams *)&chip2);
 }
+
 #pragma pop
 
 s32 TObjEneRecobox::is_below_child_limit(u16 id) {
@@ -682,7 +740,7 @@ void TObjEneRecobox::remove_child_entity(TObjCollidable *child) {
 }
 
 s32 TObjEneRecobox::is_anim_6() {
-    return (u8)((u8) (this->mode == 6));
+    return (u8)((u8)(this->mode == 6));
 }
 
 void TObjEneRecobox::update_floor_probe() {
@@ -706,6 +764,7 @@ void TObjEneRecobox::update_floor_probe() {
 
 #pragma push
 #pragma opt_propagation off
+
 s32 TObjEneRecobox::alloc_child_id() {
     s32 slot;
     s32 i;
@@ -720,6 +779,7 @@ s32 TObjEneRecobox::alloc_child_id() {
     }
     return (u16)0xFFFF;
 }
+
 #pragma pop
 
 void TObjEneRecobox::remove_tracked_id(s32 id) {
@@ -732,8 +792,11 @@ void TObjEneRecobox::remove_tracked_id(s32 id) {
     }
 }
 
-void TObjEneRecobox::update_demo_mode() { if (get_target_info() != 0) { apply_set_parameters(); } }
-
+void TObjEneRecobox::update_demo_mode() {
+    if (get_target_info() != 0) {
+        apply_set_parameters();
+    }
+}
 
 void TObjEneRecobox::render() {
     s32 camera_fading;
@@ -751,7 +814,8 @@ void TObjEneRecobox::render() {
     }
     if (!(status_flags & 1)) {
         if (is_online()) {
-            view_detail = this->classify_actor_view_detail(25.0f + view_detail_near_depth, 50.0f + view_detail_far_depth, 120.0f);
+            view_detail =
+                this->classify_actor_view_detail(25.0f + view_detail_near_depth, 50.0f + view_detail_far_depth, 120.0f);
         } else if (this->update_object_view_visibility(500.0f, 120.0f) != 0) {
             view_detail = 1;
         } else {
@@ -833,6 +897,7 @@ void TObjEneRecobox::render() {
 // pool_data off: each debug string is reached with its own lis/addi.
 #pragma push
 #pragma pool_data off
+
 void TObjEneRecobox::draw_with_debug_info() {
     if (get_target_info() != 0) {
         switch (this->mount_type) {
@@ -876,6 +941,7 @@ void TObjEneRecobox::draw_with_debug_info() {
     draw_chunk_object(debug_chunk_object);
     pop_matrix();
 }
+
 #pragma pop
 
 s32 TObjEneRecobox::render_trap_model_if_visible() {

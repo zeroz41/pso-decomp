@@ -13,21 +13,21 @@
 const char *ch_cr_tag_pl_graphic_class_name = "TChCrTagPlGraphic";
 
 const TChCrTagPlGraphicLayout tag_player_graphic_layout_table[12] = {
-    {0.85f, -3.0625f, {337.0f, 158.0f}, {405.0f, 127.0f}},
-    {0.8f, -3.140625f, {435.0f, 160.0f}, {448.0f, 128.0f}},
-    {0.94f, -3.21875f, {343.0f, 125.0f}, {489.0f, 127.0f}},
-    {0.88f, -3.296875f, {497.0f, 140.0f}, {476.0f, 128.0f}},
-    {0.85f, -3.0625f, {467.0f, 168.0f}, {447.0f, 122.0f}},
-    {0.8f, -3.140625f, {389.0f, 182.0f}, {457.0f, 129.0f}},
-    {1.0f, -3.296875f, {317.0f, 117.0f}, {430.0f, 132.0f}},
-    {0.75f, -3.21875f, {534.0f, 178.0f}, {488.0f, 128.0f}},
-    {0.85f, -3.140625f, {447.0f, 130.0f}, {472.0f, 124.0f}},
-    {0.83f, -3.296875f, {495.0f, 136.0f}, {465.0f, 124.0f}},
-    {0.85f, -3.21875f, {327.0f, 142.0f}, {461.0f, 129.0f}},
-    {0.85f, -3.0625f, {384.0f, 136.0f}, {458.0f, 117.0f}},
+    { 0.85f, -3.0625f, { 337.0f, 158.0f }, { 405.0f, 127.0f } },
+    { 0.8f, -3.140625f, { 435.0f, 160.0f }, { 448.0f, 128.0f } },
+    { 0.94f, -3.21875f, { 343.0f, 125.0f }, { 489.0f, 127.0f } },
+    { 0.88f, -3.296875f, { 497.0f, 140.0f }, { 476.0f, 128.0f } },
+    { 0.85f, -3.0625f, { 467.0f, 168.0f }, { 447.0f, 122.0f } },
+    { 0.8f, -3.140625f, { 389.0f, 182.0f }, { 457.0f, 129.0f } },
+    { 1.0f, -3.296875f, { 317.0f, 117.0f }, { 430.0f, 132.0f } },
+    { 0.75f, -3.21875f, { 534.0f, 178.0f }, { 488.0f, 128.0f } },
+    { 0.85f, -3.140625f, { 447.0f, 130.0f }, { 472.0f, 124.0f } },
+    { 0.83f, -3.296875f, { 495.0f, 136.0f }, { 465.0f, 124.0f } },
+    { 0.85f, -3.21875f, { 327.0f, 142.0f }, { 461.0f, 129.0f } },
+    { 0.85f, -3.0625f, { 384.0f, 136.0f }, { 458.0f, 117.0f } },
 };
 
-const f32 tag_player_graphic_match_value_table[4] = {-3.296875f, -3.21875f, -3.140625f, -3.0625f};
+const f32 tag_player_graphic_match_value_table[4] = { -3.296875f, -3.21875f, -3.140625f, -3.0625f };
 
 void TChCrTagPlGraphic::create_matching_tags() {
     s32 i, j;
@@ -83,6 +83,7 @@ void TChCrTagPlGraphic::run_task() {
 
 #pragma push
 #pragma fp_contract on
+
 void TChCrTagPlGraphic::update_layout() {
     const TChCrTagPlGraphicLayout *e;
 
@@ -105,6 +106,7 @@ void TChCrTagPlGraphic::update_layout() {
         break;
     }
 }
+
 #pragma pop
 
 void TChCrTagPlGraphic::render() {
@@ -134,4 +136,5 @@ void TChCrTagPlGraphic::draw_class_illustration() {
         draw_ui_sprite_shaded(id + 1, &position, &size, m_depth, alpha, alpha);
     }
 }
+
 #pragma pop

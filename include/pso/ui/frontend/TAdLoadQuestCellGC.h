@@ -12,6 +12,7 @@ public:
     virtual void render();
     s32 m_state;
     s32 m_frameCount;
+
 public:
     void render_state();
 };

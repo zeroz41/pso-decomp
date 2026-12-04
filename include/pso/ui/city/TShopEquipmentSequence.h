@@ -21,7 +21,7 @@ struct TShopEquipmentSequence : public TShopSequence {
     static void *create_instance(TObjPlayer *player);
     TWindowMenu *choice_menu;   // 0x2C: the buy/sell create_window_menu
     TWindowBase *meseta_window; // 0x30: create_meseta_window
-    TObject *counter_camera; // 0x34: set_service_counter_camera
+    TObject *counter_camera;    // 0x34: set_service_counter_camera
     void open_sell_window();
     void open_buy_window();
     // Window callbacks: the player left the window / has nothing the shop buys.

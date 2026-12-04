@@ -28,15 +28,21 @@ CollisionBody ply_follow_collision_body = {
     { 0.0f, 0.0f, 0.0f }, 20.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f,
 };
 
-Vec *TPlyFollowParticleCtrl::get_center() { return 0; }
+Vec *TPlyFollowParticleCtrl::get_center() {
+    return 0;
+}
 
-u16 TPlyFollowParticleCtrl::get_owner_id() { return owner_id; }
+u16 TPlyFollowParticleCtrl::get_owner_id() {
+    return owner_id;
+}
 
 PlayerHandParticlesBase::PlayerHandParticlesBase() {}
 
 PlayerHandParticlesBase::~PlayerHandParticlesBase() {}
 
-void PlayerFollowParticles::set_owner_id(u16 id) { owner_id = id; }
+void PlayerFollowParticles::set_owner_id(u16 id) {
+    owner_id = id;
+}
 
 TPlyFollowParticleCtrl::TPlyFollowParticleCtrl(TObjBase *owner) : TObjCollidable(tl_06) {
     m_name = TPlyFollowParticleCtrl::class_name;
@@ -92,7 +98,9 @@ Vec *TPlyPtclObjectRightHand::get_center() {
     return get_position_ptr();
 }
 
-TParticleCtrl *emit_player_particle(void *owner, const Vec *position, s32 id) { return spawn_particle_effect(position, id); }
+TParticleCtrl *emit_player_particle(void *owner, const Vec *position, s32 id) {
+    return spawn_particle_effect(position, id);
+}
 
 TParticleCtrl *PlayerHandParticles::emit_effect_on_entity(u16 target_id, s32 id) {
     TObjCollidable *target = find_entity_by_id(target_id);
@@ -125,7 +133,8 @@ TParticleCtrl *create_attached_oneshot_emitter(void *owner, u16 target_id, s32 i
 TParticleCtrl *emit_player_model_particle(PlayerHandParticles *owner, const Vec *position, s32 id, s32 model) {
     TParticleCtrl *emitter = emit_player_particle(owner, position, id);
     if (emitter) {
-        attach_particle_model(emitter, TParticleCtrl::get_particle_model(model), TParticleCtrl::get_instance(), 0, 1, 1.0f);
+        attach_particle_model(emitter, TParticleCtrl::get_particle_model(model), TParticleCtrl::get_instance(), 0, 1,
+                              1.0f);
     }
     return emitter;
 }
@@ -166,8 +175,9 @@ void emit_idle_water_splash(PlayerHandParticles *owner, const Vec *position) {
     emit_player_model_particle(owner, position, 166, 2);
 }
 
-
-TParticleCtrl *PlayerHandParticles::emit_heal_effect(u16 target_id) { return emit_effect_on_entity(target_id, 431); }
+TParticleCtrl *PlayerHandParticles::emit_heal_effect(u16 target_id) {
+    return emit_effect_on_entity(target_id, 431);
+}
 
 PlayerFollowParticles::PlayerFollowParticles() {
     s32 i;
@@ -200,4 +210,3 @@ void TObjPlayer::clear_foot_stamp(PlayerFollowParticles *particles, TObjPlayer *
 void TObjPlayer::enable_foot_stamp(PlayerFollowParticles *particles, TObjPlayer *player) {
     TPlayerFootStamp::create(player, 1);
 }
-

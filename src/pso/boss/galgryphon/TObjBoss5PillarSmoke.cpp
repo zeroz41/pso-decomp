@@ -17,8 +17,8 @@ const char *TObjBoss5PillarSmoke::name = "TObjBoss5PillarSmoke";
 
 // Where the smoke particles are parked (park_pillar_smoke_particles, the constructor) and the
 // node origin the model callback projects (place_pillar_smoke_at_node).
-static const Vec pillar_smoke_parked_position = {0.0f, -1000.0f, 0.0f};
-static const Vec pillar_smoke_node_origin = {0.0f, 0.0f, 0.0f};
+static const Vec pillar_smoke_parked_position = { 0.0f, -1000.0f, 0.0f };
+static const Vec pillar_smoke_node_origin = { 0.0f, 0.0f, 0.0f };
 
 // The pillar's model callback and the smoke placement: their .sbss, the two
 // templates above and the smoke layout are this unit's, so the TU starts at
@@ -26,7 +26,8 @@ static const Vec pillar_smoke_node_origin = {0.0f, 0.0f, 0.0f};
 s32 boss5_pillar_demo_index;
 TObjBoss5PillarSmoke *boss5_pillar_demo_ptr;
 
-void trigger_pillars_in_range(TObjBoss5PillarCtrl *pillar_controller, const Vec *pos, const DragonAttackParams *params) {
+void trigger_pillars_in_range(TObjBoss5PillarCtrl *pillar_controller, const Vec *pos,
+                              const DragonAttackParams *params) {
     f32 off;
     NJS_OBJECT *n;
     s32 i;
@@ -86,9 +87,10 @@ TObjBoss5PillarSmoke::~TObjBoss5PillarSmoke() {
     delete[] this->particles_b;
     delete[] this->particles_a;
 }
-void TObjBoss5PillarSmoke::run_task() {  }
 
-void TObjBoss5PillarSmoke::render() {  }
+void TObjBoss5PillarSmoke::run_task() {}
+
+void TObjBoss5PillarSmoke::render() {}
 
 void park_pillar_smoke_particles(TObjBoss5PillarSmoke *smoke) {
     s32 i;
@@ -116,7 +118,9 @@ void end_pillar_smoke_node_capture(TObjBoss5PillarSmoke *smoke) {
     }
 }
 
-void pillar_smoke_node_callback(NJS_OBJECT *node) { place_pillar_smoke_at_node(boss5_pillar_demo_ptr, node); }
+void pillar_smoke_node_callback(NJS_OBJECT *node) {
+    place_pillar_smoke_at_node(boss5_pillar_demo_ptr, node);
+}
 
 void place_pillar_smoke_at_node(TObjBoss5PillarSmoke *smoke, NJS_OBJECT *node) {
     Vec position;

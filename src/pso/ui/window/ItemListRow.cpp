@@ -29,56 +29,16 @@
 
 // HUD sprite-sheet pixel origin (u, v) of each item icon, indexed by get_entry_ptr.
 extern const NJS_POINT2 status_disp_item_icon_coord_table[51] = {
-    { 161.0f, 98.0f },
-    { 179.0f, 98.0f },
-    { 197.0f, 98.0f },
-    { 215.0f, 98.0f },
-    { 233.0f, 98.0f },
-    { 161.0f, 116.0f },
-    { 179.0f, 116.0f },
-    { 197.0f, 116.0f },
-    { 215.0f, 116.0f },
-    { 233.0f, 116.0f },
-    { 161.0f, 134.0f },
-    { 179.0f, 134.0f },
-    { 197.0f, 134.0f },
-    { 215.0f, 134.0f },
-    { 233.0f, 134.0f },
-    { 161.0f, 152.0f },
-    { 179.0f, 152.0f },
-    { 197.0f, 152.0f },
-    { 215.0f, 152.0f },
-    { 233.0f, 152.0f },
-    { 161.0f, 170.0f },
-    { 179.0f, 170.0f },
-    { 197.0f, 170.0f },
-    { 215.0f, 170.0f },
-    { 233.0f, 170.0f },
-    { 233.0f, 224.0f },
-    { 197.0f, 224.0f },
-    { 215.0f, 224.0f },
-    { 72.0f, 238.0f },
-    { 90.0f, 238.0f },
-    { 108.0f, 238.0f },
-    { 126.0f, 238.0f },
-    { 161.0f, 188.0f },
-    { 179.0f, 188.0f },
-    { 197.0f, 188.0f },
-    { 215.0f, 188.0f },
-    { 233.0f, 188.0f },
-    { 161.0f, 206.0f },
-    { 179.0f, 206.0f },
-    { 197.0f, 206.0f },
-    { 215.0f, 206.0f },
-    { 233.0f, 206.0f },
-    { 161.0f, 224.0f },
-    { 179.0f, 224.0f },
-    { 54.0f, 238.0f },
-    { 197.0f, 80.0f },
-    { 215.0f, 80.0f },
-    { 233.0f, 80.0f },
-    { 197.0f, 62.0f },
-    { 215.0f, 62.0f },
+    { 161.0f, 98.0f },  { 179.0f, 98.0f },  { 197.0f, 98.0f },  { 215.0f, 98.0f },  { 233.0f, 98.0f },
+    { 161.0f, 116.0f }, { 179.0f, 116.0f }, { 197.0f, 116.0f }, { 215.0f, 116.0f }, { 233.0f, 116.0f },
+    { 161.0f, 134.0f }, { 179.0f, 134.0f }, { 197.0f, 134.0f }, { 215.0f, 134.0f }, { 233.0f, 134.0f },
+    { 161.0f, 152.0f }, { 179.0f, 152.0f }, { 197.0f, 152.0f }, { 215.0f, 152.0f }, { 233.0f, 152.0f },
+    { 161.0f, 170.0f }, { 179.0f, 170.0f }, { 197.0f, 170.0f }, { 215.0f, 170.0f }, { 233.0f, 170.0f },
+    { 233.0f, 224.0f }, { 197.0f, 224.0f }, { 215.0f, 224.0f }, { 72.0f, 238.0f },  { 90.0f, 238.0f },
+    { 108.0f, 238.0f }, { 126.0f, 238.0f }, { 161.0f, 188.0f }, { 179.0f, 188.0f }, { 197.0f, 188.0f },
+    { 215.0f, 188.0f }, { 233.0f, 188.0f }, { 161.0f, 206.0f }, { 179.0f, 206.0f }, { 197.0f, 206.0f },
+    { 215.0f, 206.0f }, { 233.0f, 206.0f }, { 161.0f, 224.0f }, { 179.0f, 224.0f }, { 54.0f, 238.0f },
+    { 197.0f, 80.0f },  { 215.0f, 80.0f },  { 233.0f, 80.0f },  { 197.0f, 62.0f },  { 215.0f, 62.0f },
     { 233.0f, 62.0f },
 };
 
@@ -117,83 +77,67 @@ ItemListRow::~ItemListRow() {
 }
 
 void ItemListRow::update() {
-    if (is_flag_4_set()) return;
+    if (is_flag_4_set())
+        return;
 }
 
 void ItemListRow::render(WindowDrawContext *context) {
-  WindowDrawContext *win = context;
-  ItemListPosition pos;
-  f32 y;
-  f32 depth;
-  s32 style;
-  if (is_flag_4_set())
-  {
-    y = win->inner_y + this->y;
-    if (((!((this->height + y) < win->clip_y0)) && (!((win->inner_y + this->y) > win->clip_y1))) && (win->open_tick >= 0))
-    {
-      pos.x = win->inner_x + this->x;
-      pos.y = win->inner_y + this->y;
-      depth = -1.0f / (0.14949999749660492f + win->depth);
-      if (this->flags & 0x200)
-      {
-        draw_item_list_icon(win, &pos, this->status_icon, -1, depth);
-        pos.x += 18.0f;
-        draw_item_list_icon(win, &pos, this->category_icon, -1, depth);
-        pos.x += 18.0f;
-        draw_item_list_icon(win, &pos, (u8) this->status_style, -1, depth);
-        pos.x += 18.0f;
-      }
-      else
-      {
-        set_additive_blend();
-        if (this->flags & 0x100)
-        {
-          pos.x += 18.0f;
-          draw_item_list_icon(win, &pos, this->status_icon, this->status_style, depth);
+    WindowDrawContext *win = context;
+    ItemListPosition pos;
+    f32 y;
+    f32 depth;
+    s32 style;
+    if (is_flag_4_set()) {
+        y = win->inner_y + this->y;
+        if (((!((this->height + y) < win->clip_y0)) && (!((win->inner_y + this->y) > win->clip_y1))) &&
+            (win->open_tick >= 0)) {
+            pos.x = win->inner_x + this->x;
+            pos.y = win->inner_y + this->y;
+            depth = -1.0f / (0.14949999749660492f + win->depth);
+            if (this->flags & 0x200) {
+                draw_item_list_icon(win, &pos, this->status_icon, -1, depth);
+                pos.x += 18.0f;
+                draw_item_list_icon(win, &pos, this->category_icon, -1, depth);
+                pos.x += 18.0f;
+                draw_item_list_icon(win, &pos, (u8)this->status_style, -1, depth);
+                pos.x += 18.0f;
+            } else {
+                set_additive_blend();
+                if (this->flags & 0x100) {
+                    pos.x += 18.0f;
+                    draw_item_list_icon(win, &pos, this->status_icon, this->status_style, depth);
+                } else {
+                    draw_item_list_icon(win, &pos, this->status_icon, this->status_style, depth);
+                    pos.x += 18.0f;
+                }
+                set_default_alpha_blend();
+                draw_item_list_icon(win, &pos, this->category_icon, this->category_style, depth);
+                pos.x += 18.0f;
+            }
+            if (this->flags & 0x1000) {
+                set_text_draw_params(win, 1, 0, depth, (f32)win->clip_x1);
+            } else {
+                set_text_draw_params(win, 1, 1, depth, 100000.0f);
+            }
+            if (this->flags & 0x400) {
+                pos.x = __fmadds(0.5f, win->inner_w, win->inner_x);
+                pos.x = __fnmsubs(0.5f, (f32)calc_text_width(this->label), pos.x);
+            }
+            if (this->flags & 0x800) {
+                style = TWindowCtrl::get_pulse_color();
+            } else {
+                style = this->style;
+            }
+            if (this->flags & 0x1000) {
+                draw_window_text((f32 *)&pos, this->label, style, 0, 100000.0f);
+            } else {
+                draw_window_text((f32 *)&pos, this->label, style, 1, 100000.0f);
+            }
+            f32 width = (f32)calc_text_width(this->suffix);
+            pos.x = (win->inner_x + win->inner_w) - width;
+            draw_window_text((f32 *)&pos, this->suffix, this->suffix_style, 1, 100000.0f);
         }
-        else
-        {
-          draw_item_list_icon(win, &pos, this->status_icon, this->status_style, depth);
-          pos.x += 18.0f;
-        }
-        set_default_alpha_blend();
-        draw_item_list_icon(win, &pos, this->category_icon, this->category_style, depth);
-        pos.x += 18.0f;
-      }
-      if (this->flags & 0x1000)
-      {
-        set_text_draw_params(win, 1, 0, depth, (f32)win->clip_x1);
-      }
-      else
-      {
-        set_text_draw_params(win, 1, 1, depth, 100000.0f);
-      }
-      if (this->flags & 0x400)
-      {
-        pos.x = __fmadds(0.5f, win->inner_w, win->inner_x);
-        pos.x = __fnmsubs(0.5f, (f32) calc_text_width(this->label), pos.x);
-      }
-      if (this->flags & 0x800)
-      {
-        style = TWindowCtrl::get_pulse_color();
-      }
-      else
-      {
-        style = this->style;
-      }
-      if (this->flags & 0x1000)
-      {
-        draw_window_text((f32 *)&pos, this->label, style, 0, 100000.0f);
-      }
-      else
-      {
-        draw_window_text((f32 *)&pos, this->label, style, 1, 100000.0f);
-      }
-      f32 width = (f32) calc_text_width(this->suffix);
-      pos.x = (win->inner_x + win->inner_w) - width;
-      draw_window_text((f32 *)&pos, this->suffix, this->suffix_style, 1, 100000.0f);
     }
-  }
 }
 
 void draw_item_list_icon(WindowDrawContext *win, ItemListPosition *pos, s32 icon, s32 style, f32 depth) {
@@ -324,7 +268,7 @@ void ItemListRow::init_item_row(TItem *item, s32 index) {
         update_stat_line_if_positive(v);
     }
     update_item_icon_colors(item);
-    this->suffix_style = (s32) this->style;
+    this->suffix_style = (s32)this->style;
     this->item = index;
     this->flags |= 0x45;
 }
@@ -357,7 +301,7 @@ void ItemListRow::set_inventory_item(TItem *item, s32 count, s32 sid) {
         update_stat_line_if_positive(count);
     }
     update_item_icon_colors(item);
-    this->suffix_style = (s32) this->style;
+    this->suffix_style = (s32)this->style;
     this->item = sid;
     this->flags |= 0x45;
 }
@@ -429,7 +373,7 @@ void ItemListRow::setup_stat_line(const char *src, s32 stat, s32 item) {
         this->category_style = -1;
         this->flags |= 0x45;
     }
-    this->suffix_style = (s32) this->style;
+    this->suffix_style = (s32)this->style;
 }
 
 void ItemListRow::init_meseta(s32 meseta, s32 item) {
@@ -449,7 +393,7 @@ void ItemListRow::init_entry(u8 status_icon, u8 category_icon, u8 status_style, 
     this->x = 0.0f;
     this->status_icon = status_icon;
     this->category_icon = category_icon;
-    this->status_style = (s32) status_style;
+    this->status_style = (s32)status_style;
     this->category_style = -1;
     this->label = replace_owned_string(src, this->label, 8, 1);
     this->style = -1;
@@ -503,7 +447,7 @@ void ItemListRow::select_item_icon(s32 item_data, u8 item_type, u8 item_group, s
         this->category_icon = 2;
         return;
     default:
-        switch ((s32) item_type) {
+        switch ((s32)item_type) {
         case 1:
             if (item_group == 3) {
                 this->category_icon = 4;
@@ -559,7 +503,7 @@ void ItemListRow::update_item_colors(TItemData *item) {
     if (player != NULL) {
         equip_requirements = check_equip_requirements(player, item, &requirement);
         item_flags = item->check_item_flags();
-        if ((u8) this->status_icon == 51) {
+        if ((u8)this->status_icon == 51) {
             if ((item_flags == 0) && item->is_rare_item()) {
                 this->status_icon = 25U;
             } else if (requirement & 1) {
@@ -712,17 +656,17 @@ void ItemListRow::reset() {
         delete[] this->label;
     }
     this->label = NULL;
-    this->flags = (u16) (this->flags & ~0x1BFD);
+    this->flags = (u16)(this->flags & ~0x1BFD);
 }
 
 void ItemListRow::finalize_state() {
-    if ((u8) this->category_icon == 21) {
+    if ((u8)this->category_icon == 21) {
         this->category_icon = 20U;
     }
 }
 
 void ItemListRow::advance_state() {
-    if ((u8) this->category_icon == 20) {
+    if ((u8)this->category_icon == 20) {
         this->category_icon = 21U;
     }
 }

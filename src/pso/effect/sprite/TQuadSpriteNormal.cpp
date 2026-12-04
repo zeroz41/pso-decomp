@@ -19,8 +19,7 @@ TQuadSpriteNormal::TQuadSpriteNormal(TObject *parent, ParticleDefinition *sprite
     m_name = quad_sprite_normal_class_name;
 }
 
-TQuadSpriteNormal::~TQuadSpriteNormal() {
-}
+TQuadSpriteNormal::~TQuadSpriteNormal() {}
 
 void TQuadSpriteNormal::render() {
     QuadSpriteRect q;

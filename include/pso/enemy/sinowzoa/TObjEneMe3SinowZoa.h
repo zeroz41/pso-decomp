@@ -9,16 +9,16 @@
 // Per-kind parameter block from dispatch_shared_handler_a, one for each of
 // the two Sinow Zoa kinds (load_resources).
 struct TObjEneMe3SinowZoaParams {
-    f32 walk_speed;          // state_chase_target's move speed (walk motion)
+    f32 walk_speed; // state_chase_target's move speed (walk motion)
     u8 pad_04[0x4];
     f32 sword_lunge_speed;   // state_sword moves this far a frame over frames 0..5
     f32 sword_motion_speed;  // animation descriptor 7 (sword) speed
     f32 damage_motion_speed; // animation descriptor 4 (damage) speed
     f32 support_tech_chance; // a technique roll above this casts Barta instead
-    s32 support_tech_level; // level of the techniques cast_technique casts
+    s32 support_tech_level;  // level of the techniques cast_technique casts
     s32 cast_duration;       // frames state_cast_technique runs
     s32 sword_hold_frames;   // frames state_sword holds frame 25
-    s32 attack_tech_level; // level of its Gibarta
+    s32 attack_tech_level;   // level of its Gibarta
 };
 
 struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
@@ -27,7 +27,8 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     virtual f32 receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32, s32);
     virtual s32 acquire_target(f32);
     virtual void dispatch_action(u32 state, s32 reason);
-    void update_stealth_fade(); // run_task: material fade toward visible while actorFlags 0x24 is set, else toward the stealth state
+    // run_task: material fade toward visible while actorFlags 0x24 is set, else toward the stealth state
+    void update_stealth_fade();
     void state_fade_in(s32);
     virtual void run_task();
     virtual void render();
@@ -61,7 +62,7 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     void run_miss_reaction();
     void refresh_target();
     s32 stealthed;
-    s32 fade_in_start;     // parameters[0] 0 or 2: state 0 leads to fade_in (wait motion), else to ambush (t_wait)
+    s32 fade_in_start; // parameters[0] 0 or 2: state 0 leads to fade_in (wait motion), else to ambush (t_wait)
     s32 kind_index;
     s32 behavior_flags;
     s32 floor_flags; // check_floor_contact: the floor's contact flags (0x4000 reflective)
@@ -75,17 +76,17 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     f32 stealth_off_chance;
     f32 warp_chance;
     u32 material_color;
-    s32 attack_count;      // attacks since the last wait or backstep; at 2 select_next_attack_state backsteps
-    s32 texture_variant;   // the set data variant; 1 and up use the alternate texture list
-    s16 saved_evp;         // evp at construction
+    s32 attack_count;    // attacks since the last wait or backstep; at 2 select_next_attack_state backsteps
+    s32 texture_variant; // the set data variant; 1 and up use the alternate texture list
+    s16 saved_evp;       // evp at construction
     u8 pad_406[0x2];
     Vec hand_position; // the target player's hand joint when its weapon is knocked off; the particle spot
     TObjEnemyColorFade fade;
     u8 pad_430[0x4];
     s32 state_step;
     s32 state_timer;
-    s32 backstep_angle;    // state_backstep faces this (towards the target) while it backs away
-    f32 move_speed;        // the current state's move (or fall) speed
+    s32 backstep_angle; // state_backstep faces this (towards the target) while it backs away
+    f32 move_speed;     // the current state's move (or fall) speed
     // Per-state scratch values; only [0] is used: the facing cosine towards the target
     // (state_chase, state_chase_target, then is_in_sword_range), the last node height
     // (state_appear) and the lunge speed (state_sword).

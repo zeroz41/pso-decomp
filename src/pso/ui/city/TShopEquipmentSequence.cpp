@@ -28,6 +28,7 @@ s32 shop_equipment_pending_message;
 s32 shop_equipment_pending_state;
 
 const char *shop_equipment_sequence_class_name = "TShopEquipmentSequence";
+
 void TShopEquipmentSequence::init_slot_active_flags() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(TShopEquipmentSequence::slot_active_flags); i++) {
@@ -109,7 +110,6 @@ void TShopEquipmentSequence::update_state() {
     }
 }
 
-
 void TShopEquipmentSequence::open_greeting() {
     NJS_POINT2 pos;
     pos.x = 332.0f;
@@ -179,7 +179,7 @@ void TShopEquipmentSequence::close_if_done() {
     }
 }
 
-void equipment_shop_state_stub(void) {  }
+void equipment_shop_state_stub(void) {}
 
 void TShopEquipmentSequence::handle_confirm() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
@@ -203,4 +203,3 @@ void TShopEquipmentSequence::init_window(TShopWindowBase *window) {
         shop_equipment_pending_state = 2;
     }
 }
-

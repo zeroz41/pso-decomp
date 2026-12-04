@@ -9,7 +9,7 @@
 #include "ArrayCount.h"
 
 // The particles the lightning technique charge spawns every 10 frames.
-u32 lightning_charge_particle_ids[3] = {160, 161, 163};
+u32 lightning_charge_particle_ids[3] = { 160, 161, 163 };
 
 TTecThunderCharge::TTecThunderCharge(TObjPlayer *actor, TObject *parent) : TObject(parent) {
     m_actor = actor;
@@ -25,8 +25,11 @@ TTecThunderCharge::~TTecThunderCharge() {
 void TTecThunderCharge::run_task() {
     ++m_age;
     if (m_age % 10 == 0) {
-        for (int i = 0; i < ARRAY_COUNT(lightning_charge_particle_ids); ++i) spawn_particle_effect(&m_position, lightning_charge_particle_ids[i]);
+        for (int i = 0; i < ARRAY_COUNT(lightning_charge_particle_ids); ++i)
+            spawn_particle_effect(&m_position, lightning_charge_particle_ids[i]);
     }
-    if (!m_actor->is_technique_charging()) queue_destruction();
-    else if (m_age >= 180) queue_destruction();
+    if (!m_actor->is_technique_charging())
+        queue_destruction();
+    else if (m_age >= 180)
+        queue_destruction();
 }

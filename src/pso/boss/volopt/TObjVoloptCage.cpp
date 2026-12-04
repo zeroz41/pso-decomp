@@ -30,7 +30,7 @@
 static const char *TObjVoloptCage_name = "TObjVoloptCage";
 
 static CollisionBody volopt_cage_collision_body[1] = {
-    {{0.0f, 18.0f, 0.0f}, 20.0f, 0.0f, 0, 0x8003},
+    { { 0.0f, 18.0f, 0.0f }, 20.0f, 0.0f, 0, 0x8003 },
 };
 
 BreakUpParamRow volopt_cage_breakup_params = {
@@ -250,10 +250,10 @@ void TObjVoloptCage::update_breakup() {
         break;
     case 0:
         play_sound_effect(0x4001C112, &position, 0, 0);
-        create_breakup_mdl(volopt_cage_breakup_model, &volopt_cage_breakup_params,
-                           volopt_cage_textures, &body_center, rotation.y);
-        create_breakup_mdl(volopt_cage_breakup_model, &volopt_cage_breakup_params,
-                           volopt_cage_textures, &body_center, rotation.y);
+        create_breakup_mdl(volopt_cage_breakup_model, &volopt_cage_breakup_params, volopt_cage_textures, &body_center,
+                           rotation.y);
+        create_breakup_mdl(volopt_cage_breakup_model, &volopt_cage_breakup_params, volopt_cage_textures, &body_center,
+                           rotation.y);
         trigger_dell_biter_events(&body_center);
         timer = 12;
         disallow_rendering();
@@ -275,7 +275,7 @@ void TObjVoloptCage::update_breakup() {
 }
 
 void TObjVoloptCage::damage_caged_player() {
-    DirectAttackPayload attack = {0, 0.0f};
+    DirectAttackPayload attack = { 0, 0.0f };
     TObjPlayer *player;
     attack.power = TBoss3VoloptP02::get_int_param(2);
     player = get_player_by_client_id(targetId);

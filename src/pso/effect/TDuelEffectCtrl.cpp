@@ -19,7 +19,7 @@ extern const f32 duel_end_banner_pos[2] = { 320.0f, 221.0f };
 
 Vec duel_start_countdown_effect_pos = { 320.0f, 221.0f, 0.5f };
 
-TDuelEffectCtrl::TDuelEffectCtrl(TObject* parent, u8 state) : TObject(parent) {
+TDuelEffectCtrl::TDuelEffectCtrl(TObject *parent, u8 state) : TObject(parent) {
     m_name = class_name;
     m_state = state;
     m_frameCount = 0;

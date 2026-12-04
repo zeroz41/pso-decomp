@@ -24,7 +24,7 @@
 // The class name, then the direction run_task rotates by the object's yaw into normal, the plane
 // normal its vec3_dot side test uses (room_id_base_normal is an inferred name).
 const char *room_id_name = "TObjRoomId";
-static const Vec room_id_base_normal = {0.0f, 0.0f, -1.0f};
+static const Vec room_id_base_normal = { 0.0f, 0.0f, -1.0f };
 
 // The trigger sphere is scale.x * 10 around the object; normal is the facing
 // run_task turns by the yaw (set param 5).
@@ -34,7 +34,7 @@ s32 TObjPlayer::is_local_or_split_screen() {
     if (is_split_screen()) {
         return (u8)(1U);
     }
-    return (u8)((u8) (this->entity_id == local_client_id));
+    return (u8)((u8)(this->entity_id == local_client_id));
 }
 
 u16 get_entity_id_kind(u16 entity_id) {
@@ -118,7 +118,6 @@ void TObjRoomId::run_task() {
         }
     }
 }
-
 
 void TObjRoomId::render() {
     if (check_demo_mode()) {

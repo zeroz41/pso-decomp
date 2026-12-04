@@ -29,15 +29,15 @@ public:
     // Pairs: a point pushed forward by length, then the spine point (joints 0 to 4,
     // the outer two following head_dir and tail_dir) it is pushed from.
     TrailStripVertex trail[10];
-    Vec head_dir;       // params joint 0 - joint 1, normalized
-    Vec tail_dir;       // params joint 4 - joint 3, normalized
-    Vec forward;        // sin and cos of angle
-    s32 angle;          // params->rotation_y
+    Vec head_dir; // params joint 0 - joint 1, normalized
+    Vec tail_dir; // params joint 4 - joint 3, normalized
+    Vec forward;  // sin and cos of angle
+    s32 angle;    // params->rotation_y
     f32 max_length;
-    f32 length;         // grows by 50 a frame up to max_length
-    f32 spread;         // then grows by 0.6 a frame up to max_spread
-    f32 max_spread;     // 3 times the distance between joints 0 and 1
-    s32 linger_frames;  // counted down by run_task once spread is full
+    f32 length;        // grows by 50 a frame up to max_length
+    f32 spread;        // then grows by 0.6 a frame up to max_spread
+    f32 max_spread;    // 3 times the distance between joints 0 and 1
+    s32 linger_frames; // counted down by run_task once spread is full
 };
 
 LAYOUT_ASSERT(TItemEffOrgaFlowShot_size, sizeof(TItemEffOrgaFlowShot) == 0x1A0);

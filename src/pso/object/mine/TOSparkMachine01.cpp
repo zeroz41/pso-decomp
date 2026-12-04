@@ -23,13 +23,14 @@ extern const char *bm_fe_obj_tank_hikari_motion_names[1];
 extern const char *bm_fe_obj_tank_hikari_model_names[2];
 const char *bm_fe_obj_tank_hikari_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_fe_obj_tank_hikari_model_names[2] = { "fe_obj_tank_hikari.gj", NULL };
-BmlResourceDescriptor bm_fe_obj_tank_hikari_resource_descriptor = { "bm_fe_obj_tank_hikari.bml", bm_fe_obj_tank_hikari_model_names, bm_fe_obj_tank_hikari_motion_names, 1, 0 };
+BmlResourceDescriptor bm_fe_obj_tank_hikari_resource_descriptor = { "bm_fe_obj_tank_hikari.bml",
+                                                                    bm_fe_obj_tank_hikari_model_names,
+                                                                    bm_fe_obj_tank_hikari_motion_names, 1, 0 };
 const char *spark_machine01_name = "TOSparkMachine01";
 BmlResource *spark_machine01_static_resource;
 extern BmlResourceDescriptor bm_fe_obj_tank_hikari_resource_descriptor;
 extern BmlResource *spark_machine01_static_resource;
 extern const char *spark_machine01_name;
-
 }
 
 TOSparkMachine01::TOSparkMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
@@ -48,14 +49,13 @@ TOSparkMachine01::TOSparkMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
     spark_speed = -0.98f + scale.x;
 }
 
-TOSparkMachine01::~TOSparkMachine01() {
-
-}
+TOSparkMachine01::~TOSparkMachine01() {}
 
 extern "C" {
 
 void TOSparkMachine01::load_static_resource() {
-    BmlResource *archive = new BmlResource(1, (BmlResourceDescriptor *)&bm_fe_obj_tank_hikari_resource_descriptor, 0, 0, NULL);
+    BmlResource *archive =
+        new BmlResource(1, (BmlResourceDescriptor *)&bm_fe_obj_tank_hikari_resource_descriptor, 0, 0, NULL);
     spark_machine01_static_resource = archive;
 }
 

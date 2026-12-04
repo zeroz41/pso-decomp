@@ -7,23 +7,41 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
 
-int PhotonBlastRequest::get_slot_count() { return 4; }
+int PhotonBlastRequest::get_slot_count() {
+    return 4;
+}
 
-void PhotonBlastRequestSlot::add_amount(s32 n) { amount = amount + n; }
+void PhotonBlastRequestSlot::add_amount(s32 n) {
+    amount = amount + n;
+}
 
-void PhotonBlastRequestSlot::set_client_id(u16 id) { client_id = id; }
+void PhotonBlastRequestSlot::set_client_id(u16 id) {
+    client_id = id;
+}
 
-int PhotonBlastRequest::is_free() { return flags.test_flags_any(1) == 0; }
+int PhotonBlastRequest::is_free() {
+    return flags.test_flags_any(1) == 0;
+}
 
-void PhotonBlastRequest::mark_in_use() { flags.set(1); }
+void PhotonBlastRequest::mark_in_use() {
+    flags.set(1);
+}
 
-void PhotonBlastRegistry::reset_request(s32 index) { slots[index].reset(); }
+void PhotonBlastRegistry::reset_request(s32 index) {
+    slots[index].reset();
+}
 
-PhotonBlastRequestSlot *PhotonBlastRequest::get_slot(s32 i) { return &slots[i]; }
+PhotonBlastRequestSlot *PhotonBlastRequest::get_slot(s32 i) {
+    return &slots[i];
+}
 
-int get_photon_blast_request_count() { return 4; }
+int get_photon_blast_request_count() {
+    return 4;
+}
 
-int PhotonBlastGauge::is_blast_requested() { return flags.test_flags_any(4); }
+int PhotonBlastGauge::is_blast_requested() {
+    return flags.test_flags_any(4);
+}
 
 void PhotonBlastRequest::reset() {
     client_id = NO_ENTITY_ID;

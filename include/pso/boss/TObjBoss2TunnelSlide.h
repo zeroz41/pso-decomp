@@ -13,6 +13,7 @@ public:
     s32 frame;
     f32 slide;
 };
+
 LAYOUT_ASSERT(TObjBoss2TunnelSlide_size, sizeof(TObjBoss2TunnelSlide) == 0x24);
 
 #endif

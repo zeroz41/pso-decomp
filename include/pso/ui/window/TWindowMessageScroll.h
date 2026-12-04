@@ -14,7 +14,7 @@ struct TWindowMessageScroll : public TWindowMessageQuest {
     void run_task();
     void set_scroll_speed(f32 speed);
     f32 scroll_speed;
-    s32 * completion_register;
+    s32 *completion_register;
 };
 
 LAYOUT_ASSERT(TWindowMessageScroll_scroll_speed_offset, offsetof(TWindowMessageScroll, scroll_speed) == 0x94);

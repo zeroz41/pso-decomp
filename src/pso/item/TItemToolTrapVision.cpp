@@ -20,7 +20,9 @@ TItemToolTrapVision::TItemToolTrapVision(TObject *parent, u8 *item) : TItemObjec
 
 TItemToolTrapVision::~TItemToolTrapVision() {}
 
-void TItemToolTrapVision::apply_use_effect() { TItemTrapVisionTask::create(tl_05, owner); }
+void TItemToolTrapVision::apply_use_effect() {
+    TItemTrapVisionTask::create(tl_05, owner);
+}
 
 void TItemTrapVisionTask::create(TObject *parent, TObjPlayer *player) {
     if (parent != NULL && player != NULL) {

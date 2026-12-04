@@ -14,13 +14,16 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
-
-const char *bm_tec_regurar_motion_names[1] = {0};
-const char *bm_tec_regurar_model_names[4] = {"eff_f_foie.gj", "eff_sinowahamon.gj", "jungle_hamon.gj", 0};
-BmlResourceDescriptor particle_regular_bml_descriptor = {"bm_tec_regurar.bml", bm_tec_regurar_model_names, bm_tec_regurar_motion_names, 3, 0};
+const char *bm_tec_regurar_motion_names[1] = { 0 };
+const char *bm_tec_regurar_model_names[4] = { "eff_f_foie.gj", "eff_sinowahamon.gj", "jungle_hamon.gj", 0 };
+BmlResourceDescriptor particle_regular_bml_descriptor = { "bm_tec_regurar.bml", bm_tec_regurar_model_names,
+                                                          bm_tec_regurar_motion_names, 3, 0 };
 const char *particle_entry_path = "particleentry.dat";
 
-void free_system() { delete[] particle_global_entry_table; particle_global_entry_table = 0; }
+void free_system() {
+    delete[] particle_global_entry_table;
+    particle_global_entry_table = 0;
+}
 
 void TParticleCtrl::free_all() {
     delete[] particle_area_entry_table;
@@ -53,7 +56,6 @@ ParticleParam *TParticleCtrl::get_particle_by_index(s32 particle_index) {
     return &particle_global_entry_table[particle_index];
 }
 
-
 extern char particle_entry_file_name[];
 extern char particle_area_entry_file_format_0[];
 extern char particle_area_entry_file_format[];
@@ -75,8 +77,7 @@ void load_particle_entry_resources(void) {
     }
     particle_area_entry_table = new ParticleParam[64];
     read_disc_file(name, particle_area_entry_table);
-    TParticleCtrl::regular_bml_resource =
-        new BmlResource(1, &particle_regular_bml_descriptor, 0, 0, NULL);
+    TParticleCtrl::regular_bml_resource = new BmlResource(1, &particle_regular_bml_descriptor, 0, 0, NULL);
     TParticleCtrl::texture_list = LoadPvmFileTls(particle_texture_file_name);
 }
 

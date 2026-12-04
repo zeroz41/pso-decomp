@@ -15,12 +15,13 @@ public:
     virtual ~TAdEndText();
     virtual void render();
     virtual void run_task();
+
 public:
     static void free_resources();
     static void load_ending_font();
     static void draw_end_font_text(s32 color, char *str, f32 x, f32 y, f32 depth);
-public:
 
+public:
     static const char *class_name;
     // Ending font height per size index.
     static const f32 font_heights[2];

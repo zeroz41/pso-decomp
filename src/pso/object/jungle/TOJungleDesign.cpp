@@ -15,9 +15,12 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/BmlResourceDescriptor.h"
 
-const char *bm_obj_jungle_tree_model_names[4] = { "fe_obj_ryuuboku_01.gj", "fe_obj_ryuuboku_02.gj", "fe_obj_ryuuboku_03.gj", NULL };
+const char *bm_obj_jungle_tree_model_names[4] = { "fe_obj_ryuuboku_01.gj", "fe_obj_ryuuboku_02.gj",
+                                                  "fe_obj_ryuuboku_03.gj", NULL };
 const char *bm_obj_jungle_tree_motion_names[1] = { NULL };
-BmlResourceDescriptor bm_obj_jungle_tree_resource_descriptor = { "bm_obj_jungle_tree.bml", bm_obj_jungle_tree_model_names, bm_obj_jungle_tree_motion_names, 3, 0 };
+BmlResourceDescriptor bm_obj_jungle_tree_resource_descriptor = { "bm_obj_jungle_tree.bml",
+                                                                 bm_obj_jungle_tree_model_names,
+                                                                 bm_obj_jungle_tree_motion_names, 3, 0 };
 const char *jungle_design_name = "TOJungleDesign";
 // The model each design variant (clamped to 0..2) draws.
 const s32 jungle_design_variant_table[3] = { 0, 1, 2 };

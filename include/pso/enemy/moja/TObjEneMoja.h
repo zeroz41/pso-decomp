@@ -53,15 +53,16 @@ struct TObjEneMoja : public TObjEnemy {
     void update_attack_jump();
     void run_task();
 };
-LAYOUT_ASSERT(MojaSize, sizeof(TObjEneMoja)==0x40C);
+
+LAYOUT_ASSERT(MojaSize, sizeof(TObjEneMoja) == 0x40C);
 
 // The Moja model archive, shared with the town NPC TObjNpcMoja.
 extern BmlResource *moja_bml_resource;
 
 #include <stddef.h>
-#define MOJA_OFFSET(field, offset) LAYOUT_ASSERT(MojaOffset_##field, offsetof(TObjEneMoja, field)==offset)
-MOJA_OFFSET(appearance,0x374);
-MOJA_OFFSET(attackSequence,0x384);
-MOJA_OFFSET(roar,0x388);
+#define MOJA_OFFSET(field, offset) LAYOUT_ASSERT(MojaOffset_##field, offsetof(TObjEneMoja, field) == offset)
+MOJA_OFFSET(appearance, 0x374);
+MOJA_OFFSET(attackSequence, 0x384);
+MOJA_OFFSET(roar, 0x388);
 #undef MOJA_OFFSET
 #endif

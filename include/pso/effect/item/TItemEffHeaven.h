@@ -19,7 +19,7 @@ public:
     virtual void run_task();
 
     u16 target_id;
-    TObjChara *target;  // looked up again each frame
+    TObjChara *target; // looked up again each frame
     s32 body_index;
     s32 frame;
     TParticleCtrl *emitters[3];

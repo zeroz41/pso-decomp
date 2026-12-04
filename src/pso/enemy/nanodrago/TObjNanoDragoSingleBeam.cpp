@@ -43,8 +43,10 @@ TObjNanoDragoSingleBeam::TObjNanoDragoSingleBeam(Vec *origin, Vec *target_pos, s
     velocity.z *= s;
     owner_id = owner->get_entity_id();
     angle.x = 0;
-    angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + ANGLE_DEGREES(90);
-    angle.z = ANGLE_DEGREES(90) - (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
+    angle.y =
+        (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + ANGLE_DEGREES(90);
+    angle.z = ANGLE_DEGREES(90) -
+              (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
     effect = spawn_particle_effect_with_rotation(origin, &angle, 245, 2);
     if (this->trail != 0) {
         VecCopy(&trail_pos, &pos);
@@ -126,10 +128,11 @@ void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjChara *target, TObjCollid
     if (target->actorFlags & 0x4000A00) {
         return;
     }
-    if (xyz_distance_squared(&pos, &target->body_center) > nano_drago_single_beam_speed * nano_drago_single_beam_speed) {
+    if (xyz_distance_squared(&pos, &target->body_center) >
+        nano_drago_single_beam_speed * nano_drago_single_beam_speed) {
         return;
     }
-    DirectAttackPayload payload = {0, 0.0f};
+    DirectAttackPayload payload = { 0, 0.0f };
     payload.power = nano_drago_single_beam_power;
     target->receive_direct_attack(shooter, payload, 0, -1, -1);
     if (shooter != NULL) {
@@ -160,7 +163,7 @@ void TObjEneNanoDrago::load_entry_params_nanodrago(s32 i) {
     texlist = nano_drago_entry_params_resource->models[i].texlist;
 }
 
-void TObjEneNanoDrago::update_attack() {  }
+void TObjEneNanoDrago::update_attack() {}
 
 f32 TObjEneNanoDrago::get_float_parameter(s32 index) {
     return nano_drago_behavior_params->float_params[index];

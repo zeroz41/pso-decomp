@@ -28,9 +28,7 @@ void charge_ready_timer(TItemWeaponWindmill *weapon) {
     }
 }
 
-TItemShootWindmill::~TItemShootWindmill() {
-
-}
+TItemShootWindmill::~TItemShootWindmill() {}
 
 TItem *TItemWeaponWindmill::create(u8 *item) {
     if (item != NULL) {

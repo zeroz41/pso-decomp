@@ -6,7 +6,7 @@
 // The player's action palette selection (TObjPlayer::action_palette_state):
 // the tag's mode/slot pick the palette entry the player last used.
 struct PlayerActionPaletteState {
-    u32 disabled_slots;  // bit n blocks palette slot n
+    u32 disabled_slots; // bit n blocks palette slot n
     ActionPaletteTag tag;
 
     PlayerActionPaletteState();

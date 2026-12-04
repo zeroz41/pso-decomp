@@ -18,7 +18,7 @@ public:
     s32 message_group;                                   // get_localized_text_entry(message_group, message_id):
     s32 message_id;                                      // the question open_windows shows
     TWindowMessagePage *message_window;
-    TWindowMenu *confirm_menu;                           // init_shop_judgment_window's yes/no menu
+    TWindowMenu *confirm_menu; // init_shop_judgment_window's yes/no menu
 
     TMCFormatSequence(TObject *parent, s32 card_slot);
     virtual ~TMCFormatSequence();

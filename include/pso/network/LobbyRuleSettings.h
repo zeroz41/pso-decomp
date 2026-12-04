@@ -22,8 +22,8 @@ public:
     u8 drop_weapon;
     u8 is_teams;
     u8 hide_target_reticle;
-    u8 meseta_mode;           // nonzero: meseta set to 0
-    u8 enable_sonar;          // 1: sonar stock set to sonar_count
+    u8 meseta_mode;  // nonzero: meseta set to 0
+    u8 enable_sonar; // 1: sonar stock set to sonar_count
     u8 forbid_scape_dolls;
     u8 pad_0F;
     u8 lives;

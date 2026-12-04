@@ -56,6 +56,9 @@ void reset_current_char_appearance(void);
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id);
 
 // The height of a class at the top and the bottom of the height slider.
-struct CharacterHeightRange { f32 max_height; f32 min_height; };
+struct CharacterHeightRange {
+    f32 max_height;
+    f32 min_height;
+};
 
 #endif

@@ -22,6 +22,7 @@ public:
     s32 get_split_screen_slot();
     u16 get_player_entity_id();
     virtual void run_task();
+
 public:
     f32 get_scale();
 

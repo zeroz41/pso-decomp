@@ -36,8 +36,13 @@ TBoss2LaserLight::~TBoss2LaserLight() {
     }
 }
 
-void TBoss2LaserLight::turn_on() { m_request = REQUEST_ON; }
-void TBoss2LaserLight::turn_off() { m_request = REQUEST_OFF; }
+void TBoss2LaserLight::turn_on() {
+    m_request = REQUEST_ON;
+}
+
+void TBoss2LaserLight::turn_off() {
+    m_request = REQUEST_OFF;
+}
 
 void TBoss2LaserLight::run_task() {
     f32 range;

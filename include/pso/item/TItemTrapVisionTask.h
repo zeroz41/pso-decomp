@@ -16,6 +16,7 @@ public:
     u16 client_id;
     s16 frames_left;
 };
+
 LAYOUT_ASSERT(TItemTrapVisionTask_size, sizeof(TItemTrapVisionTask) == 0x20);
 
 #endif

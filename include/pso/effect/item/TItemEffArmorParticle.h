@@ -19,7 +19,7 @@ public:
     TParticleCtrl *particle;
     u16 client;
     u8 pad_26[2];
-    u32 item_generation;  // get_item_system_generation when it was made
+    u32 item_generation; // get_item_system_generation when it was made
 };
 
 LAYOUT_ASSERT(TItemEffArmorParticle_size, sizeof(TItemEffArmorParticle) == 0x2C);

@@ -28,11 +28,18 @@ NJS_TEXLIST *TAdMcSelectCursorGC::texture_entry;
 
 TAdMcSelectCursorGC *TAdMcSelectCursorGC::instance;
 
-TAdMcCheckGC *TAdMcSelectCursorGC::get_cursor_type(int slot) { return memcard_cursor_instance_table[slot]; }
+TAdMcCheckGC *TAdMcSelectCursorGC::get_cursor_type(int slot) {
+    return memcard_cursor_instance_table[slot];
+}
 
-s32 TAdMcCheckGC::get_check_step() { return check_step; }
+s32 TAdMcCheckGC::get_check_step() {
+    return check_step;
+}
 
-void TAdMcSelectCursorGC::init_resource() { TAdMcSelectCursorGC::texture_entry = &mc_select_cursor_texture_list; load_streamed_prs_texture("f256_memorycard_select", &mc_select_cursor_texture_list); }
+void TAdMcSelectCursorGC::init_resource() {
+    TAdMcSelectCursorGC::texture_entry = &mc_select_cursor_texture_list;
+    load_streamed_prs_texture("f256_memorycard_select", &mc_select_cursor_texture_list);
+}
 
 void TAdMcSelectCursorGC::release_cursor_entry() {
     if (TAdMcSelectCursorGC::texture_entry != NULL) {
@@ -76,6 +83,7 @@ TAdMcSelectCursorGC::~TAdMcSelectCursorGC() {
 
 #pragma push
 #pragma fp_contract on
+
 void TAdMcSelectCursorGC::run_task() {
     TAdMcCheckGC *t2;
     TAdMcCheckGC *t;
@@ -124,10 +132,11 @@ void TAdMcSelectCursorGC::run_task() {
     }
     previous_slot = selected_slot;
 }
+
 #pragma pop
 
 void TAdMcSelectCursorGC::render() {
-    if ((s32) this->render_direct == 1) {
+    if ((s32)this->render_direct == 1) {
         if (TMainTask::get_render_pass() == 1) {
             return;
         }
@@ -140,7 +149,7 @@ void TAdMcSelectCursorGC::render() {
     set_additive_blend();
     render_cursor();
     set_default_alpha_blend();
-    if ((s32) this->render_direct == 0) {
+    if ((s32)this->render_direct == 0) {
         restore_saved_depth_alpha_state();
     }
 }

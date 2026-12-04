@@ -26,12 +26,12 @@
 #pragma auto_inline off
 #pragma dont_inline off
 
-const char *bm_obj_comp_army_motion_filenames[1] = {0};
-const char *bm_obj_comp_norm_motion_filenames[1] = {0};
-const char *bm_obj_desk_motion_filenames[1] = {0};
-const char *bm_obj_partition_army_motion_filenames[1] = {0};
-const char *bm_obj_partition_norm_motion_filenames[1] = {0};
-const char *bm_obj_table_labo_motion_filenames[1] = {0};
+const char *bm_obj_comp_army_motion_filenames[1] = { 0 };
+const char *bm_obj_comp_norm_motion_filenames[1] = { 0 };
+const char *bm_obj_desk_motion_filenames[1] = { 0 };
+const char *bm_obj_partition_army_motion_filenames[1] = { 0 };
+const char *bm_obj_partition_norm_motion_filenames[1] = { 0 };
+const char *bm_obj_table_labo_motion_filenames[1] = { 0 };
 extern const char *bm_obj_comp_army_model_filenames[2];
 extern BmlResourceDescriptor bm_obj_comp_army_resource_descriptor;
 extern const char *bm_obj_comp_norm_model_filenames[2];
@@ -45,50 +45,56 @@ extern BmlResourceDescriptor bm_obj_partition_norm_resource_descriptor;
 extern const char *bm_obj_table_labo_model_filenames[2];
 extern BmlResourceDescriptor bm_obj_table_labo_resource_descriptor;
 __declspec(section ".data") const char *bm_obj_comp_army_model_filenames[2] = {
-    "labocity_computer_army.gj", NULL,
+    "labocity_computer_army.gj",
+    NULL,
 };
 BmlResourceDescriptor bm_obj_comp_army_resource_descriptor = {
     "bm_obj_comp_army.bml", bm_obj_comp_army_model_filenames, bm_obj_comp_army_motion_filenames, 1, 0,
 };
 __declspec(section ".data") const char *bm_obj_comp_norm_model_filenames[2] = {
-    "labocity_computer_norm.gj", NULL,
+    "labocity_computer_norm.gj",
+    NULL,
 };
 BmlResourceDescriptor bm_obj_comp_norm_resource_descriptor = {
     "bm_obj_comp_norm.bml", bm_obj_comp_norm_model_filenames, bm_obj_comp_norm_motion_filenames, 1, 0,
 };
 __declspec(section ".data") const char *bm_obj_desk_model_filenames[2] = {
-    "labocity_desk.gj", NULL,
+    "labocity_desk.gj",
+    NULL,
 };
 BmlResourceDescriptor bm_obj_desk_resource_descriptor = {
     "bm_obj_desk.bml", bm_obj_desk_model_filenames, bm_obj_desk_motion_filenames, 1, 0,
 };
 __declspec(section ".data") const char *bm_obj_partition_army_model_filenames[2] = {
-    "labocity_partition_army.gj", NULL,
+    "labocity_partition_army.gj",
+    NULL,
 };
 BmlResourceDescriptor bm_obj_partition_army_resource_descriptor = {
     "bm_obj_partition_army.bml", bm_obj_partition_army_model_filenames, bm_obj_partition_army_motion_filenames, 1, 0,
 };
 __declspec(section ".data") const char *bm_obj_partition_norm_model_filenames[2] = {
-    "labocity_partition_norm.gj", NULL,
+    "labocity_partition_norm.gj",
+    NULL,
 };
 BmlResourceDescriptor bm_obj_partition_norm_resource_descriptor = {
     "bm_obj_partition_norm.bml", bm_obj_partition_norm_model_filenames, bm_obj_partition_norm_motion_filenames, 1, 0,
 };
 __declspec(section ".data") const char *bm_obj_table_labo_model_filenames[2] = {
-    "labocity_table.gj", NULL,
+    "labocity_table.gj",
+    NULL,
 };
 BmlResourceDescriptor bm_obj_table_labo_resource_descriptor = {
     "bm_obj_table_labo.bml", bm_obj_table_labo_model_filenames, bm_obj_table_labo_motion_filenames, 1, 0,
 };
 
 LaboDesignObjectEntry labo_design_object_descriptors[7] = {
-    {0, &bm_obj_comp_army_resource_descriptor},
-    {1, &bm_obj_comp_norm_resource_descriptor},
-    {2, &bm_obj_desk_resource_descriptor},
-    {3, &bm_obj_partition_army_resource_descriptor},
-    {4, &bm_obj_partition_norm_resource_descriptor},
-    {5, &bm_obj_table_labo_resource_descriptor},
-    {-1, NULL},
+    { 0, &bm_obj_comp_army_resource_descriptor },
+    { 1, &bm_obj_comp_norm_resource_descriptor },
+    { 2, &bm_obj_desk_resource_descriptor },
+    { 3, &bm_obj_partition_army_resource_descriptor },
+    { 4, &bm_obj_partition_norm_resource_descriptor },
+    { 5, &bm_obj_table_labo_resource_descriptor },
+    { -1, NULL },
 };
 CollisionBody labo_design_entry_table[6] = {
     { { 0.0f, 20.0f, 0.0f }, 5.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -129,9 +135,13 @@ void free_object_table(void) {
     }
 }
 
-BmlResource *get_labo_design_object(int design) { return labo_design_object_table[design]; }
+BmlResource *get_labo_design_object(int design) {
+    return labo_design_object_table[design];
+}
 
-CollisionBody *get_labo_design_entry(int design) { return &labo_design_entry_table[design]; }
+CollisionBody *get_labo_design_entry(int design) {
+    return &labo_design_entry_table[design];
+}
 
 TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data, s32 state) : TObjCollidable(parent) {
     s32 design;
@@ -167,14 +177,9 @@ void TObjLaboDesignBase::run_task() {}
 
 void TObjLaboDesignBase::render() {
     static RenderAction tbl[8] = {
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
+        &TObjLaboDesignBase::render_model, &TObjLaboDesignBase::render_model, &TObjLaboDesignBase::render_model,
+        &TObjLaboDesignBase::render_model, &TObjLaboDesignBase::render_model, &TObjLaboDesignBase::render_model,
+        &TObjLaboDesignBase::render_model, &TObjLaboDesignBase::render_model,
     };
     if (update_object_view_visibility(view_depth, view_radius) == 1) {
         (this->*(tbl[state]))();

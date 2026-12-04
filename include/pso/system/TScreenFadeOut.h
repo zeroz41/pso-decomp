@@ -12,6 +12,7 @@ public:
     virtual void run_task();
     void (*callback)(TObject *fade); // called with the fade once it ends
 };
+
 LAYOUT_ASSERT(TScreenFadeOut_size, sizeof(TScreenFadeOut) == 0x28);
 
 #endif

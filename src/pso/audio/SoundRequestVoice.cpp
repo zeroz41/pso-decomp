@@ -29,7 +29,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
-
 extern "C" {
 s32 sndFXCtrl(int, int, int);
 void apply_random_sound_pitch(SoundRequestVoice *);
@@ -38,7 +37,9 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound);
 void calc_sound_spatial_params(SoundRequestVoice *);
 void send_voice_controller_updates(SoundRequestVoice *voice);
 
-s32 SoundControlState::get_ms() { return ms; }
+s32 SoundControlState::get_ms() {
+    return ms;
+}
 
 SoundRequestVoice::SoundRequestVoice() {
     owner = NULL;
@@ -48,7 +49,6 @@ SoundRequestVoice::SoundRequestVoice() {
 SoundRequestVoice::~SoundRequestVoice() {
     state = 0;
 }
-
 
 s32 SoundRequestVoice::init_sound_voice(s32 kind, s32 bank, s32 index, s32 flags) {
     state = 0;
@@ -180,7 +180,7 @@ void calc_sound_spatial_params(SoundRequestVoice *v) {
             } else if (dist > 0.0f) {
                 // inferred: direction to the source, 0x10000 units per turn
                 f64 direction = RADIANS_TO_ANGLE * atan2_float(v->position->z - camera_ctrl_instance->pos.z,
-                                                                v->position->x - camera_ctrl_instance->pos.x);
+                                                               v->position->x - camera_ctrl_instance->pos.x);
                 pan = (s8)(127.0f * -sin_table_lookup((s32)direction + camera_ctrl_instance->yaw + ANGLE_DEGREES(90)));
             }
             if (is_split_screen() || (v->flags & 8)) {
@@ -210,9 +210,9 @@ void calc_sound_spatial_params(SoundRequestVoice *v) {
 
 void SoundRequestVoice::clamp_params() {
     volume = (((fade + extra) + base) + spatial) + 0x7F;
-    pan = (s32) (64 - (panExtra + panSpatial));
-    surround = (s32) ((surroundExtra + surroundSpatial) + 64);
-    volume = (s32) (volume + owner->voice_volume_adjustment);
+    pan = (s32)(64 - (panExtra + panSpatial));
+    surround = (s32)((surroundExtra + surroundSpatial) + 64);
+    volume = (s32)(volume + owner->voice_volume_adjustment);
     if (volume < 0) {
         volume = 0;
     }
@@ -236,22 +236,22 @@ void SoundRequestVoice::clamp_params() {
 void send_voice_controller_updates(SoundRequestVoice *voice) {
     switch (voice->kind) {
     case 0:
-    if ((voice->previousVolume) != voice->volume) {
-        voice->previousVolume = voice->volume;
-        sndFXCtrl((int) (voice->token), 7, (int) ((u8) voice->volume));
-    }
-    if ((voice->previousPan) != voice->pan) {
-        voice->previousPan = voice->pan;
-        sndFXCtrl((int) (voice->token), 10, (int) ((u8) voice->pan));
-    }
-    if (voice->bank == 5) {
-        sndFXCtrl((int) (voice->token), 131, (int) (0U));
-        return;
-    }
-    if ((voice->previousSurround) != voice->surround) {
-        voice->previousSurround = voice->surround;
-        sndFXCtrl((int) (voice->token), 131, (int) ((u8) voice->surround));
-    }
+        if ((voice->previousVolume) != voice->volume) {
+            voice->previousVolume = voice->volume;
+            sndFXCtrl((int)(voice->token), 7, (int)((u8)voice->volume));
+        }
+        if ((voice->previousPan) != voice->pan) {
+            voice->previousPan = voice->pan;
+            sndFXCtrl((int)(voice->token), 10, (int)((u8)voice->pan));
+        }
+        if (voice->bank == 5) {
+            sndFXCtrl((int)(voice->token), 131, (int)(0U));
+            return;
+        }
+        if ((voice->previousSurround) != voice->surround) {
+            voice->previousSurround = voice->surround;
+            sndFXCtrl((int)(voice->token), 131, (int)((u8)voice->surround));
+        }
         break;
     }
 }
@@ -260,9 +260,12 @@ void send_sound_request_reverb(SoundRequestVoice *voice) {
     f32 request = voice->reverb;
     s32 amount;
     if (request < 0.0f) {
-        if (voice->bank == 5 || (voice->flags & 0x10)) amount = 0;
-        else amount = s32(127.0f * voice->owner->reverb_level);
-    } else amount = s32(127.0f * request);
+        if (voice->bank == 5 || (voice->flags & 0x10))
+            amount = 0;
+        else
+            amount = s32(127.0f * voice->owner->reverb_level);
+    } else
+        amount = s32(127.0f * request);
     if (voice->bank == 6) {
         switch (voice->index) {
         case 12:
@@ -288,7 +291,11 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
         switch (sound->bank) {
         case 4:
             switch (sound->index) {
-            case 5: case 6: case 7: case 8: case 9:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
                 mask = 0x3F;
                 min = 64;
                 sound->flags |= 0x80;
@@ -314,7 +321,8 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
         switch (sound->bank) {
         case 3:
             switch (sound->index) {
-            case 0: case 1:
+            case 0:
+            case 1:
                 mask = 0x3F;
                 min = 128;
                 sound->flags |= 0x80;
@@ -332,7 +340,8 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
                 min = 32;
                 sound->flags |= 0x80;
                 break;
-            case 12: case 13:
+            case 12:
+            case 13:
                 mask = 0x3F;
                 min = 96;
                 sound->flags |= 0x80;
@@ -362,7 +371,8 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
                 min = 192;
                 sound->flags |= 0x80;
                 break;
-            case 21: case 22:
+            case 21:
+            case 22:
                 mask = 0x3F;
                 min = 64;
                 sound->flags |= 0x80;
@@ -388,10 +398,24 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
     switch (v->bank) {
     case 0:
         switch (v->index) {
-        case 0: case 1: case 2: case 3: case 4:
-        case 7: case 9:
-        case 18: case 21:
-        case 23: case 24: case 25: case 26: case 27: case 28: case 29: case 30: case 31:
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 7:
+        case 9:
+        case 18:
+        case 21:
+        case 23:
+        case 24:
+        case 25:
+        case 26:
+        case 27:
+        case 28:
+        case 29:
+        case 30:
+        case 31:
             v->flags |= 0x40;
             break;
         }
@@ -404,7 +428,8 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 den = 1;
                 v->flags |= 0x40;
                 break;
-            case 1: case 24:
+            case 1:
+            case 24:
                 den = 4;
                 v->flags |= 0x40;
                 break;
@@ -419,14 +444,19 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         case 12:
             switch (v->index) {
-            case 33: case 43: case 64: case 65:
+            case 33:
+            case 43:
+            case 64:
+            case 65:
                 v->flags |= 0x40;
                 break;
             }
             break;
         case 16:
             switch (v->index) {
-            case 17: case 51: case 52:
+            case 17:
+            case 51:
+            case 52:
                 v->flags |= 0x40;
                 break;
             }
@@ -534,7 +564,8 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         case 15:
             switch (v->index) {
-            case 3: case 15:
+            case 3:
+            case 15:
                 num = 2;
                 v->flags |= 0x40;
                 break;
@@ -542,7 +573,8 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 den = 4;
                 v->flags |= 0x40;
                 break;
-            case 37: case 38:
+            case 37:
+            case 38:
                 v->flags |= 0x40;
                 break;
             case 16:
@@ -551,14 +583,17 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         case 19:
             switch (v->index) {
-            case 2: case 8: case 22:
+            case 2:
+            case 8:
+            case 22:
                 num = 2;
                 v->flags |= 0x40;
                 break;
             case 15:
                 v->flags |= 0x40;
                 break;
-            case 27: case 28:
+            case 27:
+            case 28:
                 num = 2;
                 v->flags |= 0x40;
                 break;
@@ -566,11 +601,14 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         case 4:
             switch (v->index) {
-            case 11: case 19:
+            case 11:
+            case 19:
                 den = 3;
                 v->flags |= 0x40;
                 break;
-            case 13: case 51: case 52:
+            case 13:
+            case 51:
+            case 52:
                 v->flags |= 0x40;
                 break;
             case 12:
@@ -579,7 +617,8 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         case 5:
             switch (v->index) {
-            case 1: case 6:
+            case 1:
+            case 6:
                 num = 2;
                 v->flags |= 0x40;
                 break;
@@ -587,7 +626,9 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         case 6:
             switch (v->index) {
-            case 3: case 15: case 24:
+            case 3:
+            case 15:
+            case 24:
                 num = 2;
                 v->flags |= 0x40;
                 break;
@@ -603,7 +644,10 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         case 8:
             switch (v->index) {
-            case 38: case 45: case 50: case 51:
+            case 38:
+            case 45:
+            case 50:
+            case 51:
                 num = 2;
                 v->flags |= 0x40;
                 break;
@@ -623,14 +667,21 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         case 18:
             switch (v->index) {
-            case 13: case 14:
+            case 13:
+            case 14:
                 v->flags |= 0x40;
                 break;
             }
             break;
         case 12:
             switch (v->index) {
-            case 2: case 12: case 19: case 21: case 40: case 48: case 57:
+            case 2:
+            case 12:
+            case 19:
+            case 21:
+            case 40:
+            case 48:
+            case 57:
                 num = 2;
                 v->flags |= 0x40;
                 break;
@@ -638,7 +689,11 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         case 16:
             switch (v->index) {
-            case 2: case 3: case 37: case 39: case 45:
+            case 2:
+            case 3:
+            case 37:
+            case 39:
+            case 45:
                 num = 2;
                 v->flags |= 0x40;
                 break;
@@ -648,7 +703,9 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         case 20:
             switch (v->index) {
-            case 5: case 28: case 62:
+            case 5:
+            case 28:
+            case 62:
                 num = 2;
                 v->flags |= 0x40;
                 break;
@@ -660,7 +717,9 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
         switch (v->owner->group_state) {
         case 17:
             switch (v->index) {
-            case 22: case 30: case 31:
+            case 22:
+            case 30:
+            case 31:
                 num = 2;
                 v->flags |= 0x40;
                 break;
@@ -680,10 +739,24 @@ void SoundRequestVoice::update_random_flip_flag() {
     switch (bank) {
     case 0:
         switch (index) {
-        case 0: case 1: case 2: case 3: case 4:
-        case 7: case 8: case 9:
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 7:
+        case 8:
+        case 9:
         case 21:
-        case 23: case 24: case 25: case 26: case 27: case 28: case 29: case 30: case 31:
+        case 23:
+        case 24:
+        case 25:
+        case 26:
+        case 27:
+        case 28:
+        case 29:
+        case 30:
+        case 31:
             flags |= 0x100;
             break;
         }
@@ -702,93 +775,93 @@ s32 tick_sound_voice(SoundRequestVoice *v) {
     s32 step;
     switch (v->kind) {
     case 0:
-    switch (v->state) {
-    case -1:
-        v->age++;
-        v->effect = resolve_sound_effect_bank(v->owner, v->kind, v->bank, v->index);
-        if (v->effect < 0) {
-            v->state = 0;
-            return 0;
-        }
-        if (v->delay != 0) {
-            v->delay--;
+        switch (v->state) {
+        case -1:
+            v->age++;
+            v->effect = resolve_sound_effect_bank(v->owner, v->kind, v->bank, v->index);
+            if (v->effect < 0) {
+                v->state = 0;
+                return 0;
+            }
+            if (v->delay != 0) {
+                v->delay--;
+                break;
+            }
+            voice_pitch_stub(v);
+            apply_sound_pitch_wobble(v);
+        start:
+            voice_start_stub(v);
+            apply_random_sound_pitch(v);
+            calc_sound_spatial_params(v);
+            v->clamp_params();
+            v->update();
+            params.numPara = 1;
+            params.paraArray = ctl;
+            ctl[0].ctrl = 0x80;
+            ctl[0].paraData.value14 = v->pitch;
+            if (!(lobby_state_flags & 2) && gba_joyboot_states[0].device_present == 0) {
+                level = OSDisableInterrupts();
+            }
+            v->token = sndFXStartParaInfo(v->effect, 0x7F, v->pan, v->studio, &params);
+            send_voice_controller_updates(v);
+            if (!(lobby_state_flags & 2) && gba_joyboot_states[0].device_present == 0) {
+                OSRestoreInterrupts(level);
+            }
+            send_sound_request_reverb((v));
+            v->state = 1;
             break;
-        }
-        voice_pitch_stub(v);
-        apply_sound_pitch_wobble(v);
-    start:
-        voice_start_stub(v);
-        apply_random_sound_pitch(v);
-        calc_sound_spatial_params(v);
-        v->clamp_params();
-        v->update();
-        params.numPara = 1;
-        params.paraArray = ctl;
-        ctl[0].ctrl = 0x80;
-        ctl[0].paraData.value14 = v->pitch;
-        if (!(lobby_state_flags & 2) && gba_joyboot_states[0].device_present == 0) {
-            level = OSDisableInterrupts();
-        }
-        v->token = sndFXStartParaInfo(v->effect, 0x7F, v->pan, v->studio, &params);
-        send_voice_controller_updates(v);
-        if (!(lobby_state_flags & 2) && gba_joyboot_states[0].device_present == 0) {
-            OSRestoreInterrupts(level);
-        }
-        send_sound_request_reverb((v));
-        v->state = 1;
-        break;
-    case 0:
-        break;
-    case 1:
-        if (v->flags & 0x80) {
-            v->pitchMoving += v->pitchVelocity;
-            if (v->pitchVelocity > 0) {
-                if (v->pitchMoving > v->pitchLimit) {
+        case 0:
+            break;
+        case 1:
+            if (v->flags & 0x80) {
+                v->pitchMoving += v->pitchVelocity;
+                if (v->pitchVelocity > 0) {
+                    if (v->pitchMoving > v->pitchLimit) {
+                        v->pitchVelocity = -v->pitchVelocity;
+                    }
+                } else if (v->pitchMoving < -v->pitchLimit) {
                     v->pitchVelocity = -v->pitchVelocity;
                 }
-            } else if (v->pitchMoving < -v->pitchLimit) {
-                v->pitchVelocity = -v->pitchVelocity;
             }
-        }
-        v->age++;
-        fade = v->fade;
-        if (fade <= -0x7F) {
-            sndFXKeyOff(v->token);
-            v->state = 0;
-            break;
-        }
-        step = v->fadeStep;
-        if (step != 0) {
-            v->fade = fade - step;
-        }
-        if (v->flags & 1) {
-            if (v->refresh >= 5) {
-                calc_sound_spatial_params(v);
-            }
-        } else {
-            calc_sound_spatial_params(v);
-        }
-        v->refresh--;
-        send_sound_request_reverb((v));
-        v->clamp_params();
-        v->update();
-        if (sndFXCheck(v->token) == 0xFFFFFFFF) {
-            if ((v->flags & 1) && v->refresh >= 0) {
-                sndFXKeyOff(v->token);
-                v->previousPan = v->previousSurround = v->previousVolume = 0x88888888;
-                goto start;
-            }
-            v->state = 0;
-        } else {
-            send_voice_controller_updates(v);
-            sound_request_voice_update_pitch(v);
-            if ((v->flags & 1) && v->refresh < 0) {
+            v->age++;
+            fade = v->fade;
+            if (fade <= -0x7F) {
                 sndFXKeyOff(v->token);
                 v->state = 0;
+                break;
             }
+            step = v->fadeStep;
+            if (step != 0) {
+                v->fade = fade - step;
+            }
+            if (v->flags & 1) {
+                if (v->refresh >= 5) {
+                    calc_sound_spatial_params(v);
+                }
+            } else {
+                calc_sound_spatial_params(v);
+            }
+            v->refresh--;
+            send_sound_request_reverb((v));
+            v->clamp_params();
+            v->update();
+            if (sndFXCheck(v->token) == 0xFFFFFFFF) {
+                if ((v->flags & 1) && v->refresh >= 0) {
+                    sndFXKeyOff(v->token);
+                    v->previousPan = v->previousSurround = v->previousVolume = 0x88888888;
+                    goto start;
+                }
+                v->state = 0;
+            } else {
+                send_voice_controller_updates(v);
+                sound_request_voice_update_pitch(v);
+                if ((v->flags & 1) && v->refresh < 0) {
+                    sndFXKeyOff(v->token);
+                    v->state = 0;
+                }
+            }
+            break;
         }
-        break;
-    }
         break;
     }
     return 0;
@@ -810,10 +883,10 @@ void SoundRequestVoice::update() {
     s32 remaining;
     s32 duration;
 
-    if ((u32) (pitchDuration + 0x77780000) == 0x8888U) {
+    if ((u32)(pitchDuration + 0x77780000) == 0x8888U) {
         pitchRemaining = 0;
         pitchDuration = 0;
-        pitchSlide = (s32) pitchTarget;
+        pitchSlide = (s32)pitchTarget;
     }
     duration = pitchDuration;
     if (duration > 0) {
@@ -821,18 +894,18 @@ void SoundRequestVoice::update() {
         if (remaining <= 0) {
             pitchRemaining = 0;
             pitchDuration = 0;
-            pitchSlide = (s32) pitchTarget;
+            pitchSlide = (s32)pitchTarget;
         } else {
-            pitchSlide = (s32) ((s32) (pitchTarget * (duration - remaining)) / duration);
-            pitchRemaining = (s32) (pitchRemaining - owner->get_ms());
+            pitchSlide = (s32)((s32)(pitchTarget * (duration - remaining)) / duration);
+            pitchRemaining = (s32)(pitchRemaining - owner->get_ms());
         }
     }
-    pitch = (s32) (pitchStatic + pitchMoving + pitchSlide);
-    pitch = (s32) (pitch + 0x2000);
-    if ((s32) pitch < 0) {
+    pitch = (s32)(pitchStatic + pitchMoving + pitchSlide);
+    pitch = (s32)(pitch + 0x2000);
+    if ((s32)pitch < 0) {
         pitch = 0;
     }
-    if ((s32) pitch > 0x3FFF) {
+    if ((s32)pitch > 0x3FFF) {
         pitch = 0x3FFF;
     }
 }
@@ -848,7 +921,9 @@ void sound_request_voice_update_pitch(SoundRequestVoice *v) {
     }
 }
 
-void sound_request_voice_set_refresh(SoundRequestVoice *voice) { voice->refresh = 5; }
+void sound_request_voice_set_refresh(SoundRequestVoice *voice) {
+    voice->refresh = 5;
+}
 
 void SoundRequestVoice::clamp_reverb(f32 scale) {
     f32 reverb_value;
@@ -864,4 +939,6 @@ void SoundRequestVoice::clamp_reverb(f32 scale) {
     reverb = reverb_value;
 }
 
-void SoundRequestVoice::set_owner(SoundControlState *owner) { this->owner = owner; }
+void SoundRequestVoice::set_owner(SoundControlState *owner) {
+    this->owner = owner;
+}

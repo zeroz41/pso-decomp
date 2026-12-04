@@ -43,8 +43,8 @@ TBoss5GryphonLightningWing *TBoss5GryphonLightningWing::spawn(TObject *parent, V
     return new TBoss5GryphonLightningWing(parent, start, mid, &end, grow_frames, hold_frames);
 }
 
-TBoss5GryphonLightningWing::TBoss5GryphonLightningWing(TObject *parent, Vec *start, Vec *mid, Vec *end,
-                                                       s32 grow_frames, s32 hold_frames)
+TBoss5GryphonLightningWing::TBoss5GryphonLightningWing(TObject *parent, Vec *start, Vec *mid, Vec *end, s32 grow_frames,
+                                                       s32 hold_frames)
     : TBoss5GryphonLightning(parent, start, 20.0f) {
     m_name = name;
     segment_count = 3;
@@ -95,9 +95,10 @@ void TBoss5GryphonLightningWing::run_task() {
         this->queue_destruction();
     }
 }
+
 #pragma pop
 
-void TBoss5GryphonLightningWing::render() {  }
+void TBoss5GryphonLightningWing::render() {}
 
 void TBoss5GryphonLightningWing::apply_lightning_effect() {
     Vec pos;

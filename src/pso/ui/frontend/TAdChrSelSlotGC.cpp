@@ -15,8 +15,11 @@ NJS_TEXNAME chr_sel_slot_texnames[1] = { { "f256_slot", 0, 0 } };
 __declspec(section ".data") NJS_TEXLIST chr_sel_slot_texlist = { chr_sel_slot_texnames, 1 };
 const char *TAdChrSelSlotGC::name = "TAdChrSelSlotGC";
 /* per current_language: texture archive and texture list */
-const char *const chr_sel_slot_resource_name_table[5] = { "f256_slot", "f256_slot_eng", "f256_slot_eng", "f256_slot_eng", "f256_slot_eng" };
-NJS_TEXLIST *const chr_sel_slot_texlist_table[6] = { &chr_sel_slot_texlist, &chr_sel_slot_texlist_eng, &chr_sel_slot_texlist_eng, &chr_sel_slot_texlist_eng, &chr_sel_slot_texlist_eng, NULL };
+const char *const chr_sel_slot_resource_name_table[5] = { "f256_slot", "f256_slot_eng", "f256_slot_eng",
+                                                          "f256_slot_eng", "f256_slot_eng" };
+NJS_TEXLIST *const chr_sel_slot_texlist_table[6] = { &chr_sel_slot_texlist,     &chr_sel_slot_texlist_eng,
+                                                     &chr_sel_slot_texlist_eng, &chr_sel_slot_texlist_eng,
+                                                     &chr_sel_slot_texlist_eng, NULL };
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -57,7 +60,7 @@ void free_chr_sel_slot_texture() {
 #pragma push
 #pragma fp_contract on
 
-TAdChrSelSlotGC::TAdChrSelSlotGC(TObject*object) : TObject((object)) {
+TAdChrSelSlotGC::TAdChrSelSlotGC(TObject *object) : TObject((object)) {
     u32 i;
     u32 j;
     u32 k;
@@ -152,7 +155,7 @@ void TAdChrSelSlotGC::reset_all_slots() {
 }
 
 void TAdChrSelSlotGC::render() {
-    if ((s32) this->enabled == 1) {
+    if ((s32)this->enabled == 1) {
         if (TMainTask::get_render_pass() == 1) {
             return;
         }
@@ -167,7 +170,7 @@ void TAdChrSelSlotGC::render() {
     draw_slot_icons();
     set_color_blending_mode(0, 8);
     set_color_blending_mode(1, 6);
-    if ((s32) this->enabled == 0) {
+    if ((s32)this->enabled == 0) {
         restore_saved_depth_alpha_state();
     }
 }

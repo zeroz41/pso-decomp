@@ -33,7 +33,7 @@ struct GuildCardEntry {
     char name[24];
     char text[108];
     s8 flags;
-    s8 language;  // index of the Jpn./Eng./Ger./Fr./Span. label
+    s8 language; // index of the Jpn./Eng./Ger./Fr./Span. label
     s8 section_id;
     s8 char_class;
 };
@@ -48,8 +48,7 @@ struct GuildCardNote {
 
 // Inferred name: the base GuildCardSlot derives from. It adds nothing to GuildCardEntry, but it
 // has its own generated assignment and constructor between the slot's and the entry's.
-struct GuildCardSlotBase : public GuildCardEntry {
-};
+struct GuildCardSlotBase : public GuildCardEntry {};
 
 // Number of cards in the guild card file list.
 enum guild_card_slot_count { GUILD_CARD_SLOT_COUNT = 210 };

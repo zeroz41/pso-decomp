@@ -20,7 +20,7 @@ public:
     u16 owner_id;
     u8 pad_17E[2];
     TObjCollidable *owner;
-    NJS_ARGB material_color;  // run_task fades its alpha out at the end
+    NJS_ARGB material_color; // run_task fades its alpha out at the end
     s16 last_action;
     u8 pad_196[2];
     s32 is_first;
@@ -28,6 +28,7 @@ public:
     s32 visible;
     s32 frame;
 };
+
 LAYOUT_ASSERT(TPhotonFarlla_size, sizeof(TPhotonFarlla) == 0x1A8);
 
 void destroy_farlla_photon_blast_model(void);

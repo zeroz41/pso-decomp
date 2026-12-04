@@ -57,10 +57,12 @@ TAdGameStartLineGC::TAdGameStartLineGC(TObject *parent) : TObject(parent) {
         self->m_quads[i * 2 + 1].v1 = 0.75f;
     }
 }
+
 TAdGameStartLineGC::~TAdGameStartLineGC() {}
 
 #pragma push
 #pragma fp_contract on
+
 void TAdGameStartLineGC::run_task() {
     s32 i;
     m_frame++;
@@ -89,12 +91,20 @@ void TAdGameStartLineGC::run_task() {
         m_quads[i].y1 = __fmadds(m_scale_y, m_rest[i].y1 - m_centers[i].y, m_centers[i].y);
     }
 }
+
 #pragma pop
 
-void TAdGameStartLineGC::render() { if (TMainTask::get_render_pass() != 1) { set_additive_blend(); draw_lines(); set_default_alpha_blend(); } }
+void TAdGameStartLineGC::render() {
+    if (TMainTask::get_render_pass() != 1) {
+        set_additive_blend();
+        draw_lines();
+        set_default_alpha_blend();
+    }
+}
 
 #pragma push
 #pragma fp_contract on
+
 void TAdGameStartLineGC::draw_lines() {
     begin_screen_draw(1);
     set_texture_list(texture_list);
@@ -104,4 +114,5 @@ void TAdGameStartLineGC::draw_lines() {
     }
     end_screen_draw();
 }
+
 #pragma pop

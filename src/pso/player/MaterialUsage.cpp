@@ -60,9 +60,9 @@ s32 MaterialUsage::try_add_item_count(s8 class_index, s32 index, u8 amount) {
     u8 total_materials_used;
 
     total_materials_used = get_total_materials_used();
-    if ((u8) (total_materials_used + amount) > get_material_limit_for_class(class_index)) {
+    if ((u8)(total_materials_used + amount) > get_material_limit_for_class(class_index)) {
         return 0;
     }
-    set_count(index, (u8) (amount + get_count(index)));
+    set_count(index, (u8)(amount + get_count(index)));
     return 1;
 }

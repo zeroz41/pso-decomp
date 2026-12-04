@@ -51,20 +51,29 @@ const char *epsilon_guard_class_name = "TObjEneEpsilonGuard";
 extern CollisionBody epsilon_guard_model_desc[];
 
 EnemyMoveParams epsilon_guard_params = {
-    150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 },
+    150.0f,
+    0.5555555f,
+    0x400,
+    { 0x1E0000, 0, 1, 0 },
 };
 TObjMotionAction epsilon_guard_action_table[1] = {
     { MOTION_MODE_LOOP, 0, 2, 1.0f, 0 },
 };
 CollisionBody epsilon_guard_model_desc[2] = {
-    {{0.0f, 12.0f, 0.0f}, 2.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 12.0f, 0.0f}, 36.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 12.0f, 0.0f }, 2.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.0f, 0.0f }, 36.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
-s32 TObjEneEpsilon::update_movement_status() { return 0; }
 
-s32 TObjEneEpsilon::is_target_in_attack_range() { return 0; }
+s32 TObjEneEpsilon::update_movement_status() {
+    return 0;
+}
 
-TObjEneEpsilonGuard::TObjEneEpsilonGuard(TObject *parent, TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos, s32 angle)
+s32 TObjEneEpsilon::is_target_in_attack_range() {
+    return 0;
+}
+
+TObjEneEpsilonGuard::TObjEneEpsilonGuard(TObject *parent, TObjEneEpsilonBody *body, s32 entity_id, s32 set_index,
+                                         const Vec *pos, s32 angle)
     : TObjEneEpsilon(parent) {
     s32 i;
     m_name = epsilon_guard_class_name;
@@ -135,7 +144,8 @@ TObjEneEpsilonGuard::~TObjEneEpsilonGuard() {
     free_collision_body_parts(this);
 }
 
-TObjEneEpsilonGuard *TObjEneEpsilonGuard::create(TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos, s32 angle) {
+TObjEneEpsilonGuard *TObjEneEpsilonGuard::create(TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos,
+                                                 s32 angle) {
     TObjEneEpsilonGuard *o;
     o = new TObjEneEpsilonGuard(tl_04, body, entity_id, set_index, pos, angle);
     return o;
@@ -185,11 +195,14 @@ void TObjEneEpsilonGuard::dispatch_action(u32 state, s32 msg) {
         return;
     }
 }
-void TObjEneEpsilonGuard::refresh_target() {  }
-void TObjEneEpsilonGuard::run_death_reaction() {  }
-void TObjEneEpsilonGuard::run_hit_reaction() {  }
 
-void TObjEneEpsilonGuard::run_miss_reaction() {  }
+void TObjEneEpsilonGuard::refresh_target() {}
+
+void TObjEneEpsilonGuard::run_death_reaction() {}
+
+void TObjEneEpsilonGuard::run_hit_reaction() {}
+
+void TObjEneEpsilonGuard::run_miss_reaction() {}
 
 void TObjEneEpsilonGuard::set_orbit_destination(s32 angle) {
     enemy_copy_target_destination();
@@ -202,9 +215,12 @@ s32 TObjEneEpsilonGuard::calc_angle_to_target() {
 
     enemy_copy_target_destination();
     x = position.x;
-    return (s32) (RADIANS_TO_ANGLE * atan2_float(x - destination.x, position.z - destination.z));
+    return (s32)(RADIANS_TO_ANGLE * atan2_float(x - destination.x, position.z - destination.z));
 }
-void TObjEneEpsilonGuard::update_body_colliders() { set_part_local_pos(&body_center, 0); }
+
+void TObjEneEpsilonGuard::update_body_colliders() {
+    set_part_local_pos(&body_center, 0);
+}
 
 void TObjEneEpsilonGuard::update_center_position() {
     body_center.x = position.x;
@@ -420,9 +436,11 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
         switch (state_step) {
         case 0:
             if (flags & 0x100) {
-                orbit_angle_step = (s32) ((-65536.0f * epsilon_guard_movement_params->orbit_speed) / (6.283184f * epsilon_guard_movement_params->orbit_radius));
+                orbit_angle_step = (s32)((-65536.0f * epsilon_guard_movement_params->orbit_speed) /
+                                         (6.283184f * epsilon_guard_movement_params->orbit_radius));
             } else {
-                orbit_angle_step = (s32) ((65536.0f * epsilon_guard_movement_params->orbit_speed) / (6.283184f * epsilon_guard_movement_params->orbit_radius));
+                orbit_angle_step = (s32)((65536.0f * epsilon_guard_movement_params->orbit_speed) /
+                                         (6.283184f * epsilon_guard_movement_params->orbit_radius));
             }
             state_step = 1;
             break;
@@ -436,11 +454,12 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
                     goto orbit;
                 }
             } else {
-orbit:
+            orbit:
                 orbit_angle += orbit_angle_step;
                 set_orbit_destination(orbit_angle);
                 update_velocity();
-                this->move_with_wall_slide_commit(destination_direction.x, destination_direction.z, epsilon_guard_movement_params->orbit_speed);
+                this->move_with_wall_slide_commit(destination_direction.x, destination_direction.z,
+                                                  epsilon_guard_movement_params->orbit_speed);
             }
             break;
         case 2:
@@ -506,8 +525,8 @@ void TObjEneEpsilonGuard::handle_break_state(s32 msg) {
         break_timer++;
         if (break_timer >= 20) {
             clear_intangible();
-            create_breakup_mdl(epsilon_guard_breakup_model, &epsilon_guard_breakup_params,
-                               texlist, &position, rotation.y);
+            create_breakup_mdl(epsilon_guard_breakup_model, &epsilon_guard_breakup_params, texlist, &position,
+                               rotation.y);
             play_sound_effect(0x4003AD4C, &body_center, 0, 0);
             trigger_dell_biter_events(&body_center);
             state_step = 1;
@@ -721,9 +740,12 @@ s32 TObjEneEpsilonGuard::is_following_body() {
     return ((u32)flags >> 4) & 1;
 }
 
-s32 TObjEneEpsilonGuard::test_flag_80() { return ((u32)flags >> 7) & 0x1; }
+s32 TObjEneEpsilonGuard::test_flag_80() {
+    return ((u32)flags >> 7) & 0x1;
+}
 
-f32 TObjEneEpsilonGuard::receive_direct_attack(TObjBase *attacker, DirectAttackPayload msg, CollisionBody *body, s32 tech, s32 flags) {
+f32 TObjEneEpsilonGuard::receive_direct_attack(TObjBase *attacker, DirectAttackPayload msg, CollisionBody *body,
+                                               s32 tech, s32 flags) {
     if (msg.kind == 20) {
         return TObjChara::receive_direct_attack(attacker, msg, body, tech, flags);
     }

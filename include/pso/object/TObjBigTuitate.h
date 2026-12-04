@@ -14,8 +14,8 @@ struct TObjBigTuitate : public TObjCollidable {
     void render();
     void run_task();
     static void free_instance();
-    RenderFadeState fade;    // fades the model out while the camera is close
-    TObjMapCsn *map_csn;     // the object's map collision
+    RenderFadeState fade; // fades the model out while the camera is close
+    TObjMapCsn *map_csn;  // the object's map collision
     static void *create(ObjectSetData *set_data);
     static const char *class_name;
     static CollisionBody collision_parts[1];

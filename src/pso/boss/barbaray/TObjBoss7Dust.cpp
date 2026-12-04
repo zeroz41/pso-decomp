@@ -81,6 +81,7 @@ TObjBoss7DustCtrl::~TObjBoss7DustCtrl() {}
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjBoss7DustCtrl::run_task() {
     s32 *ang;
     TrailStripVertex *out;
@@ -111,6 +112,7 @@ void TObjBoss7DustCtrl::run_task() {
     }
     pop_matrix();
 }
+
 #pragma pop
 
 s32 TObjBoss7DustCtrl::next_strip_slot() {
@@ -148,9 +150,24 @@ void TObjBoss7Dust::run_task() {
     }
 }
 
-void TObjBoss7Dust::render() { boss7_dust_draw_at(&position, strip_slot); }
+void TObjBoss7Dust::render() {
+    boss7_dust_draw_at(&position, strip_slot);
+}
 
-void init_boss7_tunnel(void) { load_boss7_common_resources(); TObjBoss7Tunnel::clear_state_flags(); TObjBoss7DustCtrl::init_strips(); }
+void init_boss7_tunnel(void) {
+    load_boss7_common_resources();
+    TObjBoss7Tunnel::clear_state_flags();
+    TObjBoss7DustCtrl::init_strips();
+}
 
-void create_boss7_tunnel(void) { TObjBoss7Tunnel::create(); TObjBoss7Tunnel::create_parent_object(); TObjBoss7DustCtrl::create(); }
-void free_boss7_tunnel(void) { TObjBoss7DustCtrl::free_strips(); TObjBoss7Tunnel::free_state(); free_boss7_common_resources(); }
+void create_boss7_tunnel(void) {
+    TObjBoss7Tunnel::create();
+    TObjBoss7Tunnel::create_parent_object();
+    TObjBoss7DustCtrl::create();
+}
+
+void free_boss7_tunnel(void) {
+    TObjBoss7DustCtrl::free_strips();
+    TObjBoss7Tunnel::free_state();
+    free_boss7_common_resources();
+}

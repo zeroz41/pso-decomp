@@ -18,7 +18,7 @@
 // pso_command_dispatch_table take it.
 struct game_command_header {
     char command;
-    u8 size;  // in 4-byte words; 0 for an extended command (size in the extended header)
+    u8 size; // in 4-byte words; 0 for an extended command (size in the extended header)
     u16 id;
 
     void bswap() {
@@ -41,18 +41,19 @@ struct extended_game_command_header {
 // One 1460-byte piece of a long subcommand; TProtocol::send_pso_data_long2 sends 6D in pieces of this size.
 struct long_game_command {
     game_command_header header;
-    u8 data[1460-sizeof(game_command_header)];
+    u8 data[1460 - sizeof(game_command_header)];
 
     void bswap() {
         header.bswap();
     };
 };
+
 LAYOUT_ASSERT(long_game_commandSize, sizeof(long_game_command) == 0x5B4);
 
 // One 1460-byte piece of an extended long subcommand.
 struct extended_long_game_command {
     extended_game_command_header header;
-    u8 data[1460-sizeof(extended_game_command_header)];
+    u8 data[1460 - sizeof(extended_game_command_header)];
 
     void bswap() {
         header.bswap();
@@ -62,11 +63,12 @@ struct extended_long_game_command {
 // A game subcommand of up to 1024 bytes as TProtocol::send_pso_data (60) and send_pso_data2 (62) send it.
 struct game_command {
     game_command_header header;
-    u8 data[1024-sizeof(game_command_header)];
+    u8 data[1024 - sizeof(game_command_header)];
 
     void bswap() {
         header.bswap();
     };
+
     // Sends the subcommand to one client; this console's own id runs it here instead.
     void send_to_client(u32 client_id);
     // Sends the subcommand to the other clients without running it here.
@@ -76,7 +78,7 @@ struct game_command {
 // An extended game subcommand of up to 1024 bytes.
 struct extended_game_command {
     extended_game_command_header header;
-    u8 data[1024-sizeof(extended_game_command_header)];
+    u8 data[1024 - sizeof(extended_game_command_header)];
 
     void bswap() {
         header.bswap();
@@ -84,29 +86,19 @@ struct extended_game_command {
 };
 
 TMenuListEntry(GameListEntry,
-    GameListEntry();
-    GameListEntry &operator=(const GameListEntry &other);
+               GameListEntry();
+               GameListEntry & operator=(const GameListEntry &other);
 
-    s8 difficulty_tag; // the difficulty + 0x22
-    u8 num_players;
-    char name[16];
-    u8 episode;
-    s8 flags;
-);
+               s8 difficulty_tag; // the difficulty + 0x22
+               u8 num_players; char name[16]; u8 episode; s8 flags;);
 
-TMenuListEntry(LobbyListEntry,
-    LobbyListEntry();
-    LobbyListEntry &operator=(const LobbyListEntry &other);
+TMenuListEntry(LobbyListEntry, LobbyListEntry(); LobbyListEntry & operator=(const LobbyListEntry &other);
 
-    u32 smth;
-);
+               u32 smth;);
 
-TMenuListEntry(QuestListEntry,
-    QuestListEntry();
+TMenuListEntry(QuestListEntry, QuestListEntry();
 
-    char name[32];
-    char short_description[112];
-);
+               char name[32]; char short_description[112];);
 
 union game_command_union {
     struct game_command game_cmd;
@@ -131,8 +123,7 @@ union long_game_command_union {
 // (TProtocol::send_text_packet_D9). C7 (512 characters): the auto-reply the client sends
 // (TProtocol::send_text_packet_c7). TPlyJoinData takes header.flags of the client's copy as
 // auto_reply_enabled.
-template<size_t size>
-struct TPlyText {
+template <size_t size> struct TPlyText {
     packet_header header;
     char text[size];
 
@@ -158,9 +149,11 @@ public:
     u32 ip_addr;
     u32 client_id;
     char name[16];
+
 public:
     void bswap();
 };
+
 LAYOUT_ASSERT(TPlyJoinLobbyDataSize, sizeof(TPlyJoinLobbyData) == 0x20);
 
 // One player of a 65, 67 or 68 join: the TPlyJoinLobbyData fields and the character.
@@ -177,9 +170,11 @@ public:
     s32 client_id;
     char name[16];
     TPlyCharData char_data;
+
 public:
     void bswap();
 };
+
 // The character follows the 0x20-byte join record: guild card tag, ip, client id, name.
 LAYOUT_ASSERT(TPlyJoinLobbyEntryCharDataOffset, offsetof(TPlyJoinLobbyEntry, char_data) == 0x20);
 
@@ -192,6 +187,7 @@ public:
     u8 tag1;
     u16 tag2;
     u32 guildcard_number;
+
 public:
     // CodeWarrior only generates a copy constructor (the game has one) for a class that declares a
     // constructor, so this class had one; its body is unknown.
@@ -199,6 +195,7 @@ public:
 
     void bswap();
 };
+
 LAYOUT_ASSERT(TGenGuildCardTagSize, sizeof(TGenGuildCardTag) == 0x8);
 
 // 80: the client id and guild card tag the server gives the client. TProtocol::recv_generate_id passes it
@@ -208,9 +205,11 @@ public:
     packet_header header;
     u32 client_id;
     TGenGuildCardTag tag;
+
 public:
     void bswap();
 };
+
 LAYOUT_ASSERT(TRecvGenerateIDSize, sizeof(TRecvGenerateID) == 0x10);
 
 // The lobby's 80 handler; it ignores the packet.
@@ -225,11 +224,13 @@ public:
     char name[16];
     u32 to_guildcard_number;
     char text[512];
+
 public:
     TChatMessage();
     void bswap();
     s32 is_text_too_long();
 };
+
 LAYOUT_ASSERT(TChatMessageSize, sizeof(TChatMessage) == 0x220);
 
 // 19: the address and port of the server to move to. TProtocol::recv_port closes the connection and connects
@@ -239,9 +240,11 @@ public:
     packet_header header;
     u32 ip_addr;
     short port;
+
 public:
     void bswap();
 };
+
 LAYOUT_ASSERT(TRecvPortSize, sizeof(TRecvPort) == 0xC);
 
 // 41: the answer to a 40 user search: where the player is and how to reach them.
@@ -254,9 +257,11 @@ public:
     TRecvPort recv_port;
     char location[68];
     TPlyMeetUserExtension extension;
+
 public:
     void bswap();
 };
+
 LAYOUT_ASSERT(TUserAnsSize, sizeof(TUserAns) == 0xC4);
 
 // 13 and A7: one chunk of a file download.
@@ -269,9 +274,11 @@ public:
     char filename[16];
     u8 data[1024];
     u32 data_size;
+
 public:
     void bswap();
 };
+
 LAYOUT_ASSERT(TRecvDownloadSize, sizeof(TRecvDownload) == 0x418);
 
 // 44 and A6: the start of a file download: the file's name and size. TProtocol::recv_download_head and
@@ -288,9 +295,11 @@ public:
     u8 pad_27;
     char filename[16];
     u32 file_size;
+
 public:
     void bswap();
 };
+
 LAYOUT_ASSERT(TRecvDownloadHeadSize, sizeof(TRecvDownloadHead) == 0x3C);
 
 // 67: the client joins a lobby; 65 and 68: players join the game or lobby the client is in.
@@ -309,11 +318,13 @@ public:
     char enable_voice_chat;
     char unused[4];
     TPlyJoinLobbyEntry entries[12];
+
 public:
     TPlyJoinLobby(const TPlyJoinLobby &other);
     ~TPlyJoinLobby();
     void bswap();
 };
+
 LAYOUT_ASSERT(TPlyJoinLobbyEntrySize, sizeof(TPlyJoinLobbyEntry) == 0x43C);
 LAYOUT_ASSERT(TPlyJoinLobbyEntriesOffset, offsetof(TPlyJoinLobby, entries) == 0x10);
 LAYOUT_ASSERT(TPlyJoinLobbySize, sizeof(TPlyJoinLobby) == 0x32E0);
@@ -340,28 +351,32 @@ public:
     u8 unused1;
     u8 solo_mode;
     u8 unused2;
+
 public:
     void bswap();
 };
+
 LAYOUT_ASSERT(TPlyJoinGameSize, sizeof(TPlyJoinGame) == 0x114);
 
 // 03 and 04: the serial number and access key the client registers (TProtocol::send_regist) or logs in
 // with (TProtocol::send_login2); header.flags of 04 says whether UDP is off.
 class TRegister {
 public:
-	TRegister();
+    TRegister();
 
-	packet_header header;
-	TPlySmth hardware_id;
-	u32 sub_version;
-	u8 is_extended;
-	u8 language;
-	u16 unused;
-	char serial_number[16];
-	char access_key[16];
+    packet_header header;
+    TPlySmth hardware_id;
+    u32 sub_version;
+    u8 is_extended;
+    u8 language;
+    u16 unused;
+    char serial_number[16];
+    char access_key[16];
+
 public:
-	void bswap();
+    void bswap();
 };
+
 LAYOUT_ASSERT(TRegisterSize, sizeof(TRegister) == 0x34);
 
 // 9C: the account registration with serial number, access key and password
@@ -369,54 +384,58 @@ LAYOUT_ASSERT(TRegisterSize, sizeof(TRegister) == 0x34);
 // TLobby::handle_register_result.
 class TSendPsoRegist {
 public:
-	TSendPsoRegist();
+    TSendPsoRegist();
 
-	packet_header header;
-	TPlySmth hardware_id;
-	u32 sub_version;
-	u8 is_extended;
-	u8 language;
-	u16 unused;
-	char serial_number[48];
-	char access_key[48];
-	char password[48];
+    packet_header header;
+    TPlySmth hardware_id;
+    u32 sub_version;
+    u8 is_extended;
+    u8 language;
+    u16 unused;
+    char serial_number[48];
+    char access_key[48];
+    char password[48];
+
 public:
-	void bswap();
+    void bswap();
 };
+
 LAYOUT_ASSERT(TSendPsoRegistSize, sizeof(TSendPsoRegist) == 0xA4);
 
 // 66 and 69: a player left the game or the lobby. TProtocol::recv_exit_game and recv_exit_lobby pass it to
 // TLobby::remove_player and TLobby::retire_lobby_player.
-template<bool is_lobby>
-class TRecvExit {
+template <bool is_lobby> class TRecvExit {
 public:
-	packet_header header;
-	char client_id;
-	char leader_id;
-	char disable_udp;
+    packet_header header;
+    char client_id;
+    char leader_id;
+    char disable_udp;
+
 public:
-	void bswap();
+    void bswap();
 };
 
-template<> void TRecvExit<true>::bswap();
-template<> void TRecvExit<false>::bswap();
+template <> void TRecvExit<true>::bswap();
+template <> void TRecvExit<false>::bswap();
 
 // C1: create a game with a name, password, difficulty, battle and challenge mode and episode
 // (TProtocol::send_create_game).
 class TCreateGame {
 public:
     TCreateGame();
-	packet_header header;
-	TPlyGuildCardTag tag;
-	char name[16];
-	char password[16];
-	u8 difficulty;
-	u8 battle_mode;
-	u8 challenge_mode;
-	u8 episode;
+    packet_header header;
+    TPlyGuildCardTag tag;
+    char name[16];
+    char password[16];
+    u8 difficulty;
+    u8 battle_mode;
+    u8 challenge_mode;
+    u8 episode;
+
 public:
-	void bswap();
+    void bswap();
 };
+
 LAYOUT_ASSERT(TCreateGameSize, sizeof(TCreateGame) == 0x30);
 
 // 40: look for a player by guild card number (TProtocol::send_find_user); the server answers with 41
@@ -430,17 +449,20 @@ public:
     TFindUser();
     void bswap();
 };
+
 LAYOUT_ASSERT(TFindUserSize, sizeof(TFindUser) == 0x10);
 
 // 84: move to another lobby of the 83 lobby list (TProtocol::send_room_change).
 class TRoomChange {
 public:
     TRoomChange();
-	packet_header header;
-	TPlyGuildCardTag tag;
+    packet_header header;
+    TPlyGuildCardTag tag;
+
 public:
-	void bswap();
+    void bswap();
 };
+
 LAYOUT_ASSERT(TRoomChangeSize, sizeof(TRoomChange) == 0xC);
 
 typedef void (*PsoCommandFn)(game_command_header *);
@@ -459,22 +481,22 @@ LAYOUT_ASSERT(PsoCommandHandler_size, sizeof(PsoCommandHandler) == 8);
 // pso_command_dispatch_table, the handlers allowed on the current floor area only.
 class TPsoDataBuf {
 public:
-	void recv_pso_data_buf(size_t size);
+    void recv_pso_data_buf(size_t size);
 };
 
 // The subcommand of a 6C or 6D command, up to 0x8000 bytes.
 class TPsoDataLong : public TPsoDataBuf {
 public:
-	union {
-		union long_game_command_union pkt;
-		u8 bytes[0x8000];
-	};
+    union {
+        union long_game_command_union pkt;
+        u8 bytes[0x8000];
+    };
 };
 
 // The subcommand of a 60 or 62 command.
 class TPsoData : public TPsoDataBuf {
 public:
-	union game_command_union pkt;
+    union game_command_union pkt;
 };
 
 // 6C and 6D: a long game subcommand. TProtocol::send_pso_data_long2 sends 6D to one client (header.flags
@@ -482,11 +504,13 @@ public:
 // TPsoDataBuf::recv_pso_data_buf.
 class TRecvPsoDataLong {
 public:
-	packet_header header;
-	TPsoDataLong data;
+    packet_header header;
+    TPsoDataLong data;
+
 public:
-	void bswap();
+    void bswap();
 };
+
 LAYOUT_ASSERT(TRecvPsoDataLongSize, sizeof(TRecvPsoDataLong) == 0x8004);
 
 // 60 and 62: a game subcommand to every client (60) or one (62, header.flags is the client).
@@ -494,60 +518,62 @@ LAYOUT_ASSERT(TRecvPsoDataLongSize, sizeof(TRecvPsoDataLong) == 0x8004);
 // TPsoDataBuf::recv_pso_data_buf.
 class TRecvPsoData {
 public:
-	packet_header header;
-	TPsoData data;
+    packet_header header;
+    TPsoData data;
+
 public:
-	void bswap();
+    void bswap();
 };
+
 LAYOUT_ASSERT(TRecvPsoDataSize, sizeof(TRecvPsoData) == 0x404);
 
 // 09 (TProtocol::send_info: ask for a menu entry's info) and 10 (TProtocol::send_action: pick a menu entry).
 // The low two bits of the entry's flags choose the form: 1 adds a name, 2 a password, 3 both.
-template<int action_type = 0>
-class TSendAction {
+template <int action_type = 0> class TSendAction {
 public:
-	packet_header header;
-	TPlyGuildCardTag tag;
+    packet_header header;
+    TPlyGuildCardTag tag;
+
 public:
-	TSendAction();
-	void bswap();
+    TSendAction();
+    void bswap();
 };
 
-template<> TSendAction<0>::TSendAction();
-template<> void TSendAction<0>::bswap();
+template <> TSendAction<0>::TSendAction();
+template <> void TSendAction<0>::bswap();
 
-template<>
-class TSendAction<1> {
+template <> class TSendAction<1> {
 public:
-	packet_header header;
-	TPlyGuildCardTag tag;
-	char name[16];
+    packet_header header;
+    TPlyGuildCardTag tag;
+    char name[16];
+
 public:
-	TSendAction();
-	void bswap();
+    TSendAction();
+    void bswap();
 };
 
-template<>
-class TSendAction<2> {
+template <> class TSendAction<2> {
 public:
-	packet_header header;
-	TPlyGuildCardTag tag;
-	char password[16];
+    packet_header header;
+    TPlyGuildCardTag tag;
+    char password[16];
+
 public:
-	TSendAction();
-	void bswap();
+    TSendAction();
+    void bswap();
 };
 
-template<>
-class TSendAction<3> {
+template <> class TSendAction<3> {
 public:
-	packet_header header;
-	TPlyGuildCardTag tag;
-	char name[16];
-	char password[16];
+    packet_header header;
+    TPlyGuildCardTag tag;
+    char name[16];
+    char password[16];
+
 public:
-	TSendAction();
-	void bswap();
+    TSendAction();
+    void bswap();
 };
 
 // A guild card tag and a text: 01 (error), 06 (chat), 11 (message box) and B0 (emergency call).
@@ -557,88 +583,99 @@ public:
 class TMessageBox {
 public:
     TMessageBox();
-	packet_header header;
-	TPlyGuildCardTag tag;
-	char mesg[512];
+    packet_header header;
+    TPlyGuildCardTag tag;
+    char mesg[512];
+
 public:
-	void bswap();
+    void bswap();
 };
+
 LAYOUT_ASSERT(TMessageBoxSize, sizeof(TMessageBox) == 0x20C);
 
 // A file name. The client acknowledges 13, 44, A6 and A7 with it (same command and flags), and asks for a
 // file with D7 (TProtocol::send_download_head, the quest opcode file_dl_req).
 class TSendDownloadHead {
 public:
-	packet_header header;
-	char filename[16];
+    packet_header header;
+    char filename[16];
+
 public:
-	void bswap();
+    void bswap();
 };
+
 LAYOUT_ASSERT(TSendDownloadHeadSize, sizeof(TSendDownloadHead) == 0x14);
 
 // A command header and a guild card tag.
 class TPlyGuildCardTagPacket {
 public:
-	packet_header header;
-	TPlyGuildCardTag tag;
+    packet_header header;
+    TPlyGuildCardTag tag;
 };
+
 LAYOUT_ASSERT(TPlyGuildCardTagPacketSize, sizeof(TPlyGuildCardTagPacket) == 0xC);
 
 // 04: the server's answer to a login. header.flags is the error code; when it is 0 TProtocol::recv_login
 // keeps the guild card tag and client config. TLobby::handle_login_result gets the code.
 class TPlyRecvLogin : public TPlyGuildCardTagPacket {
 public:
-	TPlyClientConfig client_config;
+    TPlyClientConfig client_config;
+
 public:
-	void bswap();
+    void bswap();
 };
+
 LAYOUT_ASSERT(TPlyRecvLoginSize, sizeof(TPlyRecvLogin) == 0x2C);
 
 // 0E: a game start with up to four players (TProtocol::recv_start_game); the lobby installs no 0E handler.
 class TPlyStartGame {
 public:
-	packet_header header;
-	TPlyJoinLobbyData lobby_data[4];
-	TPlyMeetUserExtension extension;
-	u8 unused0;
-	u8 unused1;
-	u8 unused2;
-	u8 unused3;
+    packet_header header;
+    TPlyJoinLobbyData lobby_data[4];
+    TPlyMeetUserExtension extension;
+    u8 unused0;
+    u8 unused1;
+    u8 unused2;
+    u8 unused3;
+
 public:
-	void bswap();
+    void bswap();
 };
+
 LAYOUT_ASSERT(TPlyStartGameSize, sizeof(TPlyStartGame) == 0xEC);
 
 // One player's records as the C5 packet and the 61/98 player data carry them
 // (newserv PlayerRecordsEntry_V3). The battle counts are separate fields.
 struct TPlyChallenge {
-	u32 client_id;
-	ChallengeRecord challenge;  // newserv PlayerRecordsChallengeV3
-	u16 battle_place_count_1;
-	u16 battle_place_count_2;
-	u16 battle_place_count_3;
-	u16 battle_place_count_4;
-	u16 battle_disconnect_count;
-	u16 battle_reserved_count_1;  // BattleRecord::reserved_counts
-	u16 battle_reserved_count_2;
-	u16 battle_reserved_count_3;
-	u32 battle_reserved_value_1;  // BattleRecord::reserved_values
-	u32 battle_reserved_value_2;
-	void bswap();
+    u32 client_id;
+    ChallengeRecord challenge; // newserv PlayerRecordsChallengeV3
+    u16 battle_place_count_1;
+    u16 battle_place_count_2;
+    u16 battle_place_count_3;
+    u16 battle_place_count_4;
+    u16 battle_disconnect_count;
+    u16 battle_reserved_count_1; // BattleRecord::reserved_counts
+    u16 battle_reserved_count_2;
+    u16 battle_reserved_count_3;
+    u32 battle_reserved_value_1; // BattleRecord::reserved_values
+    u32 battle_reserved_value_2;
+    void bswap();
 };
+
 LAYOUT_ASSERT(TPlyChallengeSize, sizeof(TPlyChallenge) == 0x11C);
 
 // The player's choice search settings (newserv ChoiceSearchConfig); sent alone in C2/C3.
 struct TPlyChoiceSearchConfig {
-	u32 disabled;
-	struct Entry {
-		u16 parent_choice_id;
-		u16 choice_id;
+    u32 disabled;
 
-		void bswap();
-	} entries[5];
+    struct Entry {
+        u16 parent_choice_id;
+        u16 choice_id;
 
-	void bswap();
+        void bswap();
+    } entries[5];
+
+    void bswap();
 };
 
 // 61 and 98: the player's character, challenge records, choice search settings, info board, blocked
@@ -647,19 +684,20 @@ struct TPlyChoiceSearchConfig {
 // send_update_chara_data_v2, which send only the auto-reply text that is used.
 class TPlyJoinData {
 public:
-	TPlyJoinData();
-	~TPlyJoinData();
+    TPlyJoinData();
+    ~TPlyJoinData();
 
-	packet_header header;
-	TPlyCharData char_data;
-	TPlyChallenge challenge;
-	TPlyChoiceSearchConfig choice_search_config;
-	char info_board[172];
-	u32 blocked_senders[30];
-	u32 auto_reply_enabled;
-	char auto_reply[512];
+    packet_header header;
+    TPlyCharData char_data;
+    TPlyChallenge challenge;
+    TPlyChoiceSearchConfig choice_search_config;
+    char info_board[172];
+    u32 blocked_senders[30];
+    u32 auto_reply_enabled;
+    char auto_reply[512];
+
 public:
-	void bswap();
+    void bswap();
 };
 
 #endif

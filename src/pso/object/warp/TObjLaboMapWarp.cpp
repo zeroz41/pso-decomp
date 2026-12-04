@@ -14,7 +14,6 @@
 
 #include "pso/object/warp/TObjMapWarp.h"
 
-
 #include "pso/object/warp/TObjAreaWarp.h"
 
 #include "pso/ui/window/TWindowMenu.h"
@@ -82,14 +81,11 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 
-
 s32 city_main_warp_enabled_destinations;
 
 s32 city_main_warp_visible_destination_mask;
 
 BmlResource *labo_map_warp_resource_bundle;
-
-
 
 const char *bm_obj_warp_labo_model_names[3] = {
     "warp_citybeam.gj",
@@ -129,21 +125,20 @@ const s32 episode2_city_warp_floor_destinations[17] = {
 
 // Group-9 text ids of the three map warp destinations ("GOVERNOR", "CITY", "LABO" in the debug
 // name tables), indexed by set_params[2] in TObjLaboMapWarp__vt13 and TObjCityMapWarp__vt13.
-const s32 map_warp_dest_text_ids[3] = {0x22, 0x23, 0x10};
+const s32 map_warp_dest_text_ids[3] = { 0x22, 0x23, 0x10 };
 
 const char *TObjCityMainWarp::class_name = "TObjCityMainWarp";
 const char *TObjCityAreaWarp::class_name = "TObjCityAreaWarp";
 const char *TObjCityMapWarp::class_name = "TObjCityMapWarp";
 const char *TObjLaboMapWarp::class_name = "TObjLaboMapWarp";
 
-
-
 TObjPlayer *find_local_city_warp_player(TObjAreaWarp *warp, f32 range) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
         s32 current_floor = get_current_floor();
         s32 player_floor = player->get_floor();
-        if ((player_floor == current_floor) && (xz_distance_squared(&warp->position, &player->position) < (range * range))) {
+        if ((player_floor == current_floor) &&
+            (xz_distance_squared(&warp->position, &player->position) < (range * range))) {
             return player;
         }
     }
@@ -158,7 +153,8 @@ s32 TObjCityMainWarpChallenge::are_all_players_in_range() {
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0) {
-            if (p->get_floor() != get_current_floor() || xz_distance_squared(&p->position, &position) > this->warp_range * this->warp_range) {
+            if (p->get_floor() != get_current_floor() ||
+                xz_distance_squared(&p->position, &position) > this->warp_range * this->warp_range) {
                 r = 0;
             }
         }
@@ -169,13 +165,19 @@ s32 TObjCityMainWarpChallenge::are_all_players_in_range() {
 s32 TObjCityMainWarp::get_phase_flag() {
     return ((get_main_phase() - MAIN_PHASE_ONLINE) == 0) ? TLobby::connection_lost : 0;
 }
+
 char *get_area_title() {
     return area_title;
 }
 
-void TWindowMenu::set_flag70_bit10() { this->menu_flags |= 0x10; }
+void TWindowMenu::set_flag70_bit10() {
+    this->menu_flags |= 0x10;
+}
 
-void TObjCityMainWarp::reset() { clear_enabled_main_warps(); update_main_warp_visible_mask(0); }
+void TObjCityMainWarp::reset() {
+    clear_enabled_main_warps();
+    update_main_warp_visible_mask(0);
+}
 
 void TObjCityMainWarp::free_resources() {}
 
@@ -327,7 +329,9 @@ void TObjCityMainWarp::clear_active_bit(s32 floor) {
     }
 }
 
-void clear_enabled_main_warps(void) { city_main_warp_enabled_destinations = 0; }
+void clear_enabled_main_warps(void) {
+    city_main_warp_enabled_destinations = 0;
+}
 
 void unlock_main_warp_destination(s32 id) {
     if (get_episode() == EPISODE_1) {
@@ -337,8 +341,15 @@ void unlock_main_warp_destination(s32 id) {
         }
     } else {
         switch (id) {
-        case 5: case 6: case 7: case 8: case 9:
-        case 12: case 13: case 14: case 15:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
             break;
         default:
             TObjCityMainWarp::set_active_bit(id);
@@ -381,6 +392,7 @@ void *TObjCityMainWarp::create(ObjectSetData *set_data) {
 
 #pragma push
 #pragma opt_lifetimes off
+
 void TObjCityMainWarp::open_confirm_window(s32 client_id) {
     s32 i;
     s32 n;
@@ -427,7 +439,8 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
                         if (get_game_play_mode() == 1) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k);
                         } else {
-                            menu_window->add_text_entry(get_localized_text_entry(9, episode1_city_warp_text_ids[j]), 0xE, k);
+                            menu_window->add_text_entry(get_localized_text_entry(9, episode1_city_warp_text_ids[j]),
+                                                        0xE, k);
                         }
                         k++;
                     }
@@ -438,7 +451,8 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
                         if (get_game_play_mode() == 1) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k2);
                         } else {
-                            menu_window->add_text_entry(get_localized_text_entry(9, episode2_city_warp_text_ids[j2]), 0xE, k2);
+                            menu_window->add_text_entry(get_localized_text_entry(9, episode2_city_warp_text_ids[j2]),
+                                                        0xE, k2);
                         }
                         k2++;
                     }
@@ -456,26 +470,36 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
     request_active_window_close();
     user_client_id = client_id;
 }
+
 #pragma pop
 
-void TObjCityMainWarp::close_menu() { if (menu_window != NULL) { TObjWarpBase::close_menu(); TWindowCtrl::clear_flag(); } }
+void TObjCityMainWarp::close_menu() {
+    if (menu_window != NULL) {
+        TObjWarpBase::close_menu();
+        TWindowCtrl::clear_flag();
+    }
+}
 
 s32 TObjCityMainWarp::is_choice_confirmed() {
     if (get_episode() == EPISODE_1) {
         if (menu_window != NULL && menu_window->is_decided()) {
-            dest_floor = episode1_city_warp_floor_destinations[episode1_menu_destinations[menu_window->get_selected_value()]];
+            dest_floor =
+                episode1_city_warp_floor_destinations[episode1_menu_destinations[menu_window->get_selected_value()]];
             return 1;
         }
         return 0;
     }
     if (menu_window != NULL && menu_window->is_decided()) {
-        dest_floor = episode2_city_warp_floor_destinations[episode2_menu_destinations[menu_window->get_selected_value()]];
+        dest_floor =
+            episode2_city_warp_floor_destinations[episode2_menu_destinations[menu_window->get_selected_value()]];
         return 1;
     }
     return 0;
 }
 
-s32 TObjCityMainWarp::is_choice_confirmed_by(s32) { return is_choice_confirmed(); }
+s32 TObjCityMainWarp::is_choice_confirmed_by(s32) {
+    return is_choice_confirmed();
+}
 
 s32 TObjCityMainWarp::is_warp_enabled() {
     if ((get_game_play_mode() == 1) && !is_quest_active()) {
@@ -502,7 +526,8 @@ void TObjCityMainWarp::render() {
         rotate_matrix_y(NULL, this->rotation.y);
         draw_ginja_object(city_common_model_archive->models[12].model);
         begin_effect_render();
-        draw_ginja_model_with_motion(city_common_model_archive->models[0].model, city_common_model_archive->motions[5].motion, this->frame);
+        draw_ginja_model_with_motion(city_common_model_archive->models[0].model,
+                                     city_common_model_archive->motions[5].motion, this->frame);
         end_effect_render();
         pop_matrix();
     }
@@ -516,7 +541,7 @@ void TObjCityMainWarp::debug_print_area_num() {
     if (select_type > 2) {
         select_type = 2;
     }
-    const char *type_names[3] = {"SELECT TYPE NORMAL", "SELECT TYPE VR", "SELECT TYPE CTRL CENTER"};
+    const char *type_names[3] = { "SELECT TYPE NORMAL", "SELECT TYPE VR", "SELECT TYPE CTRL CENTER" };
     set_debug_text_color(0xFF00FF);
     debug_printf_at(0x130021, "%s", type_names[select_type]);
     set_debug_text_color(0xF0F0F0FF);
@@ -566,15 +591,22 @@ void TObjCityAreaWarp::do_warp() {
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(NULL, this->rotation.y);
         begin_effect_render();
-        draw_ginja_model_with_motion(city_common_model_archive->models[1].model, city_common_model_archive->motions[6].motion, this->frame);
+        draw_ginja_model_with_motion(city_common_model_archive->models[1].model,
+                                     city_common_model_archive->motions[6].motion, this->frame);
         end_effect_render();
         pop_matrix();
     }
 }
 
-void TObjCityAreaWarp::render() { if (is_online()) { do_warp(); } }
+void TObjCityAreaWarp::render() {
+    if (is_online()) {
+        do_warp();
+    }
+}
 
-void TObjCityAreaWarp::debug_print_area_num() { this->do_warp(); }
+void TObjCityAreaWarp::debug_print_area_num() {
+    this->do_warp();
+}
 
 void TObjCityAreaWarp::confirm_area_transfer(TObjPlayer *) {
     play_sound_effect(0x40003205, 0, 0, 0);
@@ -598,7 +630,8 @@ void TObjCityMapWarp::open_confirm_window(s32 client_id) {
     if (playerPopups[client_id] == NULL) {
         playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
         clamp_destination_index();
-        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, map_warp_dest_text_ids[set_params[2]]), 0xA, 0, -1);
+        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, map_warp_dest_text_ids[set_params[2]]), 0xA,
+                                                0, -1);
         playerPopups[client_id]->set_flag70_bit10();
         playerPopups[client_id]->disable_input();
         playerPopups[client_id]->calc_window_size();
@@ -617,7 +650,9 @@ void TObjCityMapWarp::clamp_destination_index() {
     this->set_params[2] = dest_index;
 }
 
-int TObjCityMapWarp::is_field88_zero() { return set_params[1] == 0; }
+int TObjCityMapWarp::is_field88_zero() {
+    return set_params[1] == 0;
+}
 
 void TObjCityMapWarp::run_task() {
     u32 n = city_common_model_archive->motions[7].motion->nbFrame;
@@ -641,18 +676,20 @@ void TObjCityMapWarp::render() {
         if (is_field88_zero()) {
             draw_ginja_object(city_common_model_archive->models[13].model);
             begin_effect_render();
-            draw_ginja_model_with_motion(city_common_model_archive->models[3].model, city_common_model_archive->motions[7].motion, this->animation_frame);
+            draw_ginja_model_with_motion(city_common_model_archive->models[3].model,
+                                         city_common_model_archive->motions[7].motion, this->animation_frame);
             end_effect_render();
         } else {
             begin_effect_render();
-            draw_ginja_model_with_motion(city_common_model_archive->models[1].model, city_common_model_archive->motions[6].motion, this->animation_frame);
+            draw_ginja_model_with_motion(city_common_model_archive->models[1].model,
+                                         city_common_model_archive->motions[6].motion, this->animation_frame);
             end_effect_render();
         }
         pop_matrix();
     }
 }
 
-const char *labo_map_warp_dest_name_table_a[3] = {"GOVERNOR", "CITY", "LABO"};
+const char *labo_map_warp_dest_name_table_a[3] = { "GOVERNOR", "CITY", "LABO" };
 
 void TObjCityMapWarp::draw_debug_destinations() {
     clamp_destination_index();
@@ -695,7 +732,8 @@ void TObjLaboMapWarp::open_confirm_window(s32 client_id) {
     if (playerPopups[client_id] == NULL) {
         playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
         clamp_index();
-        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, map_warp_dest_text_ids[set_params[2]]), 0xA, 0, -1);
+        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, map_warp_dest_text_ids[set_params[2]]), 0xA,
+                                                0, -1);
         playerPopups[client_id]->set_flag70_bit10();
         playerPopups[client_id]->disable_input();
         playerPopups[client_id]->calc_window_size();
@@ -714,7 +752,9 @@ void TObjLaboMapWarp::clamp_index() {
     this->set_params[2] = dest_index;
 }
 
-int TObjLaboMapWarp::is_field88_zero() { return set_params[1] == 0; }
+int TObjLaboMapWarp::is_field88_zero() {
+    return set_params[1] == 0;
+}
 
 void TObjLaboMapWarp::run_task() {
     f32 lim;
@@ -738,18 +778,20 @@ void TObjLaboMapWarp::render() {
         if (is_field88_zero()) {
             draw_ginja_object(get_bml_model(labo_map_warp_resource_bundle, 1));
             begin_effect_render();
-            draw_ginja_model_with_motion(get_bml_model(labo_map_warp_resource_bundle, 0), get_bml_motion(labo_map_warp_resource_bundle, 0), animation_frame);
+            draw_ginja_model_with_motion(get_bml_model(labo_map_warp_resource_bundle, 0),
+                                         get_bml_motion(labo_map_warp_resource_bundle, 0), animation_frame);
             end_effect_render();
         } else {
             begin_effect_render();
-            draw_ginja_model_with_motion(get_bml_model(labo_map_warp_resource_bundle, 0), get_bml_motion(labo_map_warp_resource_bundle, 0), animation_frame);
+            draw_ginja_model_with_motion(get_bml_model(labo_map_warp_resource_bundle, 0),
+                                         get_bml_motion(labo_map_warp_resource_bundle, 0), animation_frame);
             end_effect_render();
         }
         pop_matrix();
     }
 }
 
-const char *labo_map_warp_dest_name_table_b[3] = {"GOVERNOR", "CITY", "LABO"};
+const char *labo_map_warp_dest_name_table_b[3] = { "GOVERNOR", "CITY", "LABO" };
 
 void TObjLaboMapWarp::draw_debug_destinations() {
     clamp_index();
@@ -762,4 +804,3 @@ void TObjLaboMapWarp::draw_debug_destinations() {
     debug_printf_at(0x130022, "<- MESSAGE : %s", labo_map_warp_dest_name_table_b[set_params[2]]);
     set_debug_text_color(0xF0F0F0FF);
 }
-

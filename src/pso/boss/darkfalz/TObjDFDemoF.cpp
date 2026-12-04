@@ -23,12 +23,12 @@
 
 const char *TObjDFDemoF::name = "TObjDFDemoF";
 
-s32 TObjDFDemoF::bml_model_id_table[3] = {0x0, 0x10, 0x11};
-s32 df_demof_motion_ids[3] = {-1, 38, 39};
-Vec df_demof_camera_position = {-20000.0f, 0.0f, 0.0f};
-Angle3 df_demof_camera_angles = {0, 0, 0};
-CameraPlayback df_demof_camera_playback = {0, 5, 0, 0.0f, 0.5f};
-Vec three_part_model_translate_offset = {-20000.0f, 0.0f, 0.0f};
+s32 TObjDFDemoF::bml_model_id_table[3] = { 0x0, 0x10, 0x11 };
+s32 df_demof_motion_ids[3] = { -1, 38, 39 };
+Vec df_demof_camera_position = { -20000.0f, 0.0f, 0.0f };
+Angle3 df_demof_camera_angles = { 0, 0, 0 };
+CameraPlayback df_demof_camera_playback = { 0, 5, 0, 0.0f, 0.5f };
+Vec three_part_model_translate_offset = { -20000.0f, 0.0f, 0.0f };
 
 TObjDFDemoF *TObjDFDemoF::create(TObject *parent) {
     return new TObjDFDemoF(parent);
@@ -72,6 +72,7 @@ TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
 TObjDFDemoF::~TObjDFDemoF() {
     restore_player_cameras();
 }
+
 #pragma pop
 
 #pragma push
@@ -88,6 +89,7 @@ void TObjDFDemoF::run_task() {
         queue_destruction();
     }
 }
+
 #pragma pop
 
 void TObjDFDemoF::render() {

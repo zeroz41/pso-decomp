@@ -11,7 +11,7 @@ struct BmlResource;
 struct TObjWeddingLobby : public TObjMapObject {
     TObjWeddingLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjWeddingLobby();
-    s32 fade_state;  // 0 hidden, 2 fading in, 3 shown, 1 fading out
+    s32 fade_state; // 0 hidden, 2 fading in, 3 shown, 1 fading out
     // run_task's demo-mode step, empty in this build.
     void demo_step();
     virtual void render();
@@ -19,11 +19,11 @@ struct TObjWeddingLobby : public TObjMapObject {
     static void *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
-    f32 fade_scale;  // 0..1, the xz scale it fades in and out with
+    f32 fade_scale; // 0..1, the xz scale it fades in and out with
     u8 pad_d0[0x4];
 
     static BmlResource *resource_bundle;
-    static NJS_TEXLIST *lobby_texlist;  // the lobby's shared texture list
+    static NJS_TEXLIST *lobby_texlist; // the lobby's shared texture list
 };
 
 LAYOUT_ASSERT(TObjWeddingLobby_size, sizeof(TObjWeddingLobby) == 0xD4);

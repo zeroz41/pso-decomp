@@ -35,9 +35,7 @@ LAYOUT_ASSERT(LaserHit_body_offset, offsetof(TBoss7LaserImpact, hit_body) == 0x3
 
 const char *TBoss7LaserPtcl::class_name = "TBoss7LaserPtcl";
 
-TBoss7LaserImpact::~TBoss7LaserImpact() {
-
-}
+TBoss7LaserImpact::~TBoss7LaserImpact() {}
 
 void TBoss7LaserImpact::run_task() {
     s32 i;
@@ -54,7 +52,7 @@ void TBoss7LaserImpact::run_task() {
     }
 }
 
-void TBoss7LaserImpact::render() {  }
+void TBoss7LaserImpact::render() {}
 
 TBoss7LaserPtcl::TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target) : TObject(parent) {
     m_name = TBoss7LaserPtcl::class_name;
@@ -112,9 +110,10 @@ void TBoss7LaserPtcl::run_task() {
         }
     }
 }
+
 #pragma pop
 
-void TBoss7LaserPtcl::render() {  }
+void TBoss7LaserPtcl::render() {}
 
 void TBoss7LaserPtcl::destroy_particles() {
     TParticleCtrl **particle = particles;
@@ -151,7 +150,7 @@ void TBoss7LaserPtcl::init_laser() {
 }
 
 s32 TBoss7LaserPtcl::is_state_2() {
-    return (u8)((u8) (this->state == 2));
+    return (u8)((u8)(this->state == 2));
 }
 
 void TBoss7LaserPtcl::update_position() {
@@ -168,7 +167,6 @@ void TBoss7LaserPtcl::calc_world_position(Vec *out) {
         dst->z = position.z + displacement.z;
     }
 }
-
 
 // Where the ray from the laser's origin along its displacement crosses y = 10.
 void calc_laser_ray_hit_point(TBoss7LaserPtcl *laser, Vec *out) {

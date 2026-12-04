@@ -13,7 +13,7 @@ struct TObjEneBm3FlyNest;
 struct Bm3FlyParameters {
     f32 distance;
     u8 pad_04[0x18];
-    s32 attack_wind_up_frames;  // frames the fly waits before the strike (execute_action step 1)
+    s32 attack_wind_up_frames; // frames the fly waits before the strike (execute_action step 1)
 };
 
 // The motion binding the fly and the nest pass to TLobby::spawn_npc_enemy.
@@ -27,12 +27,13 @@ struct Bm3FlyAnimationBinding {
 
 // TObjEneBm3Fly::status_flags.
 enum {
-    BM3_FLY_HIDDEN = 0x1,  // render draws nothing
-    BM3_FLY_SHADOW = 0x2   // render draws the ground shadow (ground found under it)
+    BM3_FLY_HIDDEN = 0x1, // render draws nothing
+    BM3_FLY_SHADOW = 0x2  // render draws the ground shadow (ground found under it)
 };
 
 struct TObjEneBm3Fly : public TObjEneDD_ST {
-    TObjEneBm3Fly(TObject *parent, TObjEneBm3FlyNest *nest, s32 entity_id, s32 set_index, const Vec *position, const Vec *velocity);
+    TObjEneBm3Fly(TObject *parent, TObjEneBm3FlyNest *nest, s32 entity_id, s32 set_index, const Vec *position,
+                  const Vec *velocity);
     virtual ~TObjEneBm3Fly();
     void action(s32 msg);
     void update_return_state(s32 msg);
@@ -72,56 +73,66 @@ struct TObjEneBm3Fly : public TObjEneDD_ST {
     void run_task();
     void init_child_params();
     static void release_shared_data();
-    static TObjEneBm3Fly *create(TObjEneBm3FlyNest *nest, s32 entity_id, s32 set_index, const Vec *position, const Vec *velocity);
+    static TObjEneBm3Fly *create(TObjEneBm3FlyNest *nest, s32 entity_id, s32 set_index, const Vec *position,
+                                 const Vec *velocity);
     static void load_resources();
 
-    s32 step;                     // state work variables
+    s32 step; // state work variables
     s32 counter;
-    s32 pad_3c8;                  // set to -1 entering the orbit, never read
+    s32 pad_3c8; // set to -1 entering the orbit, never read
+
     union {
-        s32 radius_wave;          // orbit: the orbit radius is 30 * cos(radius_wave / 2)
-        s32 weave_angle;          // chase: the sideways weave
-        s32 swept_angle;          // circle: how far round the target it has gone
+        s32 radius_wave; // orbit: the orbit radius is 30 * cos(radius_wave / 2)
+        s32 weave_angle; // chase: the sideways weave
+        s32 swept_angle; // circle: how far round the target it has gone
     };
+
     union {
-        s32 radius_wave_speed;    // orbit
-        s32 circle_angle;         // circle: the angle circle_destination places it at
+        s32 radius_wave_speed; // orbit
+        s32 circle_angle;      // circle: the angle circle_destination places it at
     };
+
     union {
-        s32 orbit_angle;          // orbit: the angle around the nest
-        s32 circle_speed;         // circle: circle_angle's step
+        s32 orbit_angle;  // orbit: the angle around the nest
+        s32 circle_speed; // circle: circle_angle's step
     };
+
     union {
-        s32 orbit_speed;          // orbit: orbit_angle's step
-        s32 bob_angle;            // circle: the height bob
+        s32 orbit_speed; // orbit: orbit_angle's step
+        s32 bob_angle;   // circle: the height bob
     };
+
     s32 pad_3dc;
+
     union {
-        f32 waypoint_distance;    // launch: what is left to the waypoint
-        f32 arrive_distance;      // return: back in the orbit inside this distance
-        f32 vertical_speed;       // death fall
+        f32 waypoint_distance; // launch: what is left to the waypoint
+        f32 arrive_distance;   // return: back in the orbit inside this distance
+        f32 vertical_speed;    // death fall
     };
-    f32 slide_speed;              // death fall: the speed along move_dir
+
+    f32 slide_speed; // death fall: the speed along move_dir
+
     union {
-        Vec waypoint;             // launch: the point beside the nest it flies to
-        Vec chase_velocity;       // chase
+        Vec waypoint;       // launch: the point beside the nest it flies to
+        Vec chase_velocity; // chase
     };
-    Vec chase_position;           // chase: where it would be without the weave, from position
-    Vec weave_offset;             // chase
-    Vec launch_velocity;          // launch: the velocity the nest sends it out with
-    u16 owner_id;                 // the nest
+
+    Vec chase_position;  // chase: where it would be without the weave, from position
+    Vec weave_offset;    // chase
+    Vec launch_velocity; // launch: the velocity the nest sends it out with
+    u16 owner_id;        // the nest
     u8 pad_41a[0x2];
     Vec nest_position;
-    s32 status_flags;             // BM3_FLY_*
+    s32 status_flags; // BM3_FLY_*
     f32 flightY;
     Vec moveDir;
     f32 moveSpeed;
-    s32 strike_count;             // attack: strikes so far, 4 end the attack
-    f32 hover_height;             // the orbit's height: 45 + up to 2 above the nest
-    s32 hover_angle;              // the random angle around the nest it launches and returns to
-    f32 chase_height;             // update(): destination height above position while chasing
-    f32 attack_height;            // update_height_offset(): the same while attacking
-    s32 attacking;                // get_active_id() reports target_id while set
+    s32 strike_count;  // attack: strikes so far, 4 end the attack
+    f32 hover_height;  // the orbit's height: 45 + up to 2 above the nest
+    s32 hover_angle;   // the random angle around the nest it launches and returns to
+    f32 chase_height;  // update(): destination height above position while chasing
+    f32 attack_height; // update_height_offset(): the same while attacking
+    s32 attacking;     // get_active_id() reports target_id while set
     TParticleCtrl *particle_effect;
     s32 alternate_phase;
     u8 pad_460[0x48];

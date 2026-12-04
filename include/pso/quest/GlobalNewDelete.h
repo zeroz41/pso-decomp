@@ -20,6 +20,7 @@ void debug_printf(const char *format, ...);
 class TUnk_8048DF58 : public TObject {
 public:
     TUnk_8048DF58() : TObject(0) {}
+
     virtual ~TUnk_8048DF58() {}
 };
 

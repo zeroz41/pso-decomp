@@ -26,7 +26,9 @@ void TItemWeaponSRankHarisen::update_weapon() {
     }
 }
 
-void TItemWeaponSRankHarisen::start_attack_effect() { scale.y = 0.1f; }
+void TItemWeaponSRankHarisen::start_attack_effect() {
+    scale.y = 0.1f;
+}
 
 void TItemWeaponSRankHarisen::transform_model_node() {
     if (get_model_node_counter() == 1) {

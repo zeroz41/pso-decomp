@@ -23,11 +23,11 @@ struct THunterGuildSeqOnline_Client : public TShopSequence {
     void handle_close();
     void open_greeting();
     void resolve_active_quest_result();
-    TObject *counter_camera;  // 0x2C: set_service_counter_camera
+    TObject *counter_camera; // 0x2C: set_service_counter_camera
     s32 check_step;
-    s32 exit_action;  // 1: close_window leaves through the fade-out; 0 and 2 just close
-    TQuestThread *quest_thread;    // 0x38: TQuestThread::create_in_root
-    TWindowMenu *choice_menu; // 0x3C: create_yes_no_window
+    s32 exit_action;            // 1: close_window leaves through the fade-out; 0 and 2 just close
+    TQuestThread *quest_thread; // 0x38: TQuestThread::create_in_root
+    TWindowMenu *choice_menu;   // 0x3C: create_yes_no_window
 };
 
 LAYOUT_ASSERT(THunterGuildSeqOnline_Client_size, sizeof(THunterGuildSeqOnline_Client) == 0x40);
@@ -51,9 +51,9 @@ struct THunterGuildSeqOnline_Server : public TShopSequence {
     static void on_quest_list_cancelled();
     static void on_quest_downloaded();
     static void on_quest_download_failed();
-    TObject *counter_camera;  // 0x2C: set_service_counter_camera
+    TObject *counter_camera; // 0x2C: set_service_counter_camera
     s32 check_step;
-    s32 exit_action;  // 1: close_window leaves through the fade-out; 0 and 2 just close
+    s32 exit_action;          // 1: close_window leaves through the fade-out; 0 and 2 just close
     TWindowMenu *choice_menu; // 0x38: create_yes_no_window
     TObject *quest_thread;    // 0x3C: TQuestThread::create_in_root
     s32 message_pending;

@@ -8,7 +8,10 @@
 
 // The 640x480 screen corners the fade quad is drawn over.
 f32 TBoss4Fade::fullscreen_vertices[4][2] = {
-    {0.0f, 0.0f}, {640.0f, 0.0f}, {640.0f, 480.0f}, {0.0f, 480.0f},
+    { 0.0f, 0.0f },
+    { 640.0f, 0.0f },
+    { 640.0f, 480.0f },
+    { 0.0f, 480.0f },
 };
 
 const char *TBoss4Fade::name = "TBoss4Fade";
@@ -37,26 +40,25 @@ void TBoss4Fade::run_task() {
 }
 
 void TBoss4Fade::render() {
-  u32 c;
-  int first_slot;
-  FadeStrip q;
-  s32 i = write_index ^ 1;
-  if (frames[i].active != 0)
-  {
-    c = (frames[i].color & (~0xFF000000)) | (((u32) (255.0f * frames[i].alpha)) << 24);
-    q.colors = q.col;
-    q.col[3] = c;
-    q.col[2] = c;
-    first_slot = 0;
-    q.col[1] = c;
-    q.col[first_slot] = c;
-    q.tex = NULL;
-    q.count = 4;
-    q.verts = (ColorLineVertex *)TBoss4Fade::fullscreen_vertices;
-    set_depth_buffer_settings_1();
-    q.draw_strip_swap_color(4, 6, -1.0f);
-    restore_saved_depth_alpha_state();
-  }
+    u32 c;
+    int first_slot;
+    FadeStrip q;
+    s32 i = write_index ^ 1;
+    if (frames[i].active != 0) {
+        c = (frames[i].color & (~0xFF000000)) | (((u32)(255.0f * frames[i].alpha)) << 24);
+        q.colors = q.col;
+        q.col[3] = c;
+        q.col[2] = c;
+        first_slot = 0;
+        q.col[1] = c;
+        q.col[first_slot] = c;
+        q.tex = NULL;
+        q.count = 4;
+        q.verts = (ColorLineVertex *)TBoss4Fade::fullscreen_vertices;
+        set_depth_buffer_settings_1();
+        q.draw_strip_swap_color(4, 6, -1.0f);
+        restore_saved_depth_alpha_state();
+    }
 }
 
 void TBoss4Fade::set_fade(s32 color, f32 alpha) {

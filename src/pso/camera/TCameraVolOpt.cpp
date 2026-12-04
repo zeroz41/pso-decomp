@@ -15,9 +15,7 @@ TCameraVolOpt::TCameraVolOpt() : TCameraController() {
     this->set_target(get_player_by_client_id(0));
 }
 
-TCameraVolOpt::~TCameraVolOpt() {
-
-}
+TCameraVolOpt::~TCameraVolOpt() {}
 
 void TCameraVolOpt::run_task() {
     Vec dir;
@@ -43,9 +41,13 @@ void TCameraVolOpt::run_task() {
 TCameraController *TCameraVolOpt::create() {
     return new TCameraVolOpt();
 }
-void TCameraController::init_pose() {  }
-void TCameraController::reset_to_actor(TObjPlayer *) {  }
-void TCameraController::reset_to_actor_offset(TObjPlayer *, Vec *) {  }
-void TCameraController::reset_state() {  }
 
-void TCameraController::apply_camera_params(s32) {  }
+void TCameraController::init_pose() {}
+
+void TCameraController::reset_to_actor(TObjPlayer *) {}
+
+void TCameraController::reset_to_actor_offset(TObjPlayer *, Vec *) {}
+
+void TCameraController::reset_state() {}
+
+void TCameraController::apply_camera_params(s32) {}

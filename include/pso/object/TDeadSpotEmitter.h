@@ -14,10 +14,11 @@ public:
     virtual void place_emitter();
     Vec position;
     f32 radius;
-    s32 timer;     // frames since the last emitter move (name inferred)
-    s32 interval;  // frames between moves: 2, TDeadSpotGroundEmitter 8 (name inferred)
+    s32 timer;    // frames since the last emitter move (name inferred)
+    s32 interval; // frames between moves: 2, TDeadSpotGroundEmitter 8 (name inferred)
     TParticleCtrl *emitter;
 };
+
 LAYOUT_ASSERT(TDeadSpotEmitter_size, sizeof(TDeadSpotEmitter) == 0x38);
 
 #endif

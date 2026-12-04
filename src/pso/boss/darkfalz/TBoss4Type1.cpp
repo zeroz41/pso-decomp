@@ -23,13 +23,11 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/TextureState.h>
 
-
 #include <stddef.h>
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/ui/chat/TWindowSubSymbolChatPartsSet.h"
-
 
 #include "pso/boss/darkfalz/TObjDFTenchuFuru.h"
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -68,6 +66,7 @@
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
 s32 boss4_type1_tenchu_hit_effect_ids[2] = { 251, 252 };
+// clang-format off
 TBoss4Type1State boss4_type1_states[11] = {
     { "APPEAR", 0, &TBoss4Type1::init_appear_state, &TBoss4Type1::check_state_if_idle, &TBoss4Type1::update_appear },
     { "WAITNEXT", 0, 0, &TBoss4Type1::update_flag800_state, 0 },
@@ -81,6 +80,7 @@ TBoss4Type1State boss4_type1_states[11] = {
     { "BEAM_R", 12, &TBoss4Type1::init_child_and_set_timer, &TBoss4Type1::update_scale_state, &TBoss4Type1::update_tech_charge },
     { "TENCHU", 13, &TBoss4Type1::init_timer, &TBoss4Type1::advance_tenchu, &TBoss4Type1::update_tenchu },
 };
+// clang-format on
 CollisionBody boss4_type1_collision_body_desc[3] = {
     { { 135.0f, 25.0f, 0.0f }, 30.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
     { { 0.0f, 25.0f, 135.0f }, 30.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -88,35 +88,25 @@ CollisionBody boss4_type1_collision_body_desc[3] = {
 };
 s32 boss4_type1_model_ids[6] = { 9, 7, 5, 4, 6, 3 };
 TBoss4Type1Motion boss4_type1_motion_states[15] = {
-    { 0, 0, { 80, 78, 77, 77, 77, 76 } },
-    { 1, 0, { 80, 78, 21, 21, 21, 20 } },
-    { 2, 3, { 80, 78, 42, 77, 77, 20 } },
-    { 0, 4, { 80, 78, 40, 77, 77, 20 } },
-    { 2, 0, { 80, 78, 44, 77, 77, 20 } },
-    { 2, 6, { 80, 78, 77, 42, 77, 20 } },
-    { 0, 7, { 80, 78, 77, 40, 77, 20 } },
-    { 2, 0, { 80, 78, 77, 44, 77, 20 } },
-    { 2, 9, { 80, 78, 77, 77, 42, 20 } },
-    { 0, 10, { 80, 78, 77, 77, 40, 20 } },
-    { 2, 0, { 80, 78, 77, 77, 44, 20 } },
-    { 2, 0, { 80, 78, 77, 77, 77, 0 } },
-    { 2, 0, { 80, 78, 77, 77, 77, 4 } },
-    { 2, 14, { 80, 78, 77, 77, 77, 67 } },
-    { 2, 0, { 80, 78, 77, 77, 77, 61 } },
+    { 0, 0, { 80, 78, 77, 77, 77, 76 } },  { 1, 0, { 80, 78, 21, 21, 21, 20 } },  { 2, 3, { 80, 78, 42, 77, 77, 20 } },
+    { 0, 4, { 80, 78, 40, 77, 77, 20 } },  { 2, 0, { 80, 78, 44, 77, 77, 20 } },  { 2, 6, { 80, 78, 77, 42, 77, 20 } },
+    { 0, 7, { 80, 78, 77, 40, 77, 20 } },  { 2, 0, { 80, 78, 77, 44, 77, 20 } },  { 2, 9, { 80, 78, 77, 77, 42, 20 } },
+    { 0, 10, { 80, 78, 77, 77, 40, 20 } }, { 2, 0, { 80, 78, 77, 77, 44, 20 } },  { 2, 0, { 80, 78, 77, 77, 77, 0 } },
+    { 2, 0, { 80, 78, 77, 77, 77, 4 } },   { 2, 14, { 80, 78, 77, 77, 77, 67 } }, { 2, 0, { 80, 78, 77, 77, 77, 61 } },
 };
 f32 player_collider_radius_table[6] = { 75.0f, 60.0f, 60.0f, 60.0f, 40.0f, 30.0f };
 TBoss4Type1XZ boss4_type1_xz_offset_table[6] = {
     { 0.0f, 0.0f }, { 50.0f, 0.0f }, { 0.0f, 50.0f }, { -50.0f, 0.0f }, { 0.0f, -80.0f }, { 0.0f, 0.0f },
 };
 ModelNodePositionEntry boss4_type1_node_capture_entries[3] = {
-    {26, {-15.0f, 0.0f, 0.0f}},
-    {26, {0.0f, 7.5f, 0.0f}},
-    {-1, {0.0f, 0.0f, 0.0f}},
+    { 26, { -15.0f, 0.0f, 0.0f } },
+    { 26, { 0.0f, 7.5f, 0.0f } },
+    { -1, { 0.0f, 0.0f, 0.0f } },
 };
 ModelNodePositionEntry boss4_type1_core_capture_entries[3] = {
-    {14, {0.0f, 0.0f, 0.0f}},
-    {84, {0.0f, 0.0f, 0.0f}},
-    {-1, {0.0f, 0.0f, 0.0f}},
+    { 14, { 0.0f, 0.0f, 0.0f } },
+    { 84, { 0.0f, 0.0f, 0.0f } },
+    { -1, { 0.0f, 0.0f, 0.0f } },
 };
 Vec boss4_type1_start_position = { 0.0f, 0.0f, -120.0f };
 // Stand angle of each slot, then the weighted attack picks of choose_next_attack.
@@ -126,10 +116,16 @@ s32 boss4_type1_low_hp_attacks[3] = { 8, 9, 10 };
 f32 boss4_type1_attack_weights[2] = { 0.5f, 0.5f };
 s32 boss4_type1_attacks[2] = { 8, 9 };
 Vec boss4_type1_vec_table[4] = {
-    { 50.0f, 10.0f, 0.0f }, { -50.0f, 10.0f, 0.0f }, { 0.0f, 10.0f, 50.0f }, { 0.0f, 10.0f, -50.0f },
+    { 50.0f, 10.0f, 0.0f },
+    { -50.0f, 10.0f, 0.0f },
+    { 0.0f, 10.0f, 50.0f },
+    { 0.0f, 10.0f, -50.0f },
 };
 Vec boss4_type2_motion_vec_table[4] = {
-    { 0.0f, 0.0f, -175.0f }, { 175.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 175.0f }, { -175.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, -175.0f },
+    { 175.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 175.0f },
+    { -175.0f, 0.0f, 0.0f },
 };
 s32 boss4_type1_turn_motion_ids[3] = { 2, 5, 8 };
 TBoss4Type1XZ boss4_type1_turn_xz_offsets[3] = { { 130.0f, 0.0f }, { 0.0f, 130.0f }, { -130.0f, 0.0f } };
@@ -142,117 +138,101 @@ extern const ModelNodeSpec boss4_type1_model_node_table[7] = {
 
 Vec TBoss4Type2::tenchu_furu_array[64];
 
-void pick_tenchu_furu_spots() { pick_tenchu_furu_spots_around(NULL, 0.0f); }
+void pick_tenchu_furu_spots() {
+    pick_tenchu_furu_spots_around(NULL, 0.0f);
+}
 
 void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist) {
-  Vec *out;
-  s32 total;
-  s32 cnt;
-  s32 i;
-  s32 k;
-  s32 ang;
-  s32 j;
-  TObjPlayer *players[4];
-  s32 tries;
-  f32 ring;
-  Vec w;
-  Vec v;
-  out = TBoss4Type2::tenchu_furu_array;
-  for (total = 0; total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array); total++, out++)
-  {
-    VecCopy(out, (const Vec *)lbl_80485AE0);
-  }
-
-  total = 0;
-  out = TBoss4Type2::tenchu_furu_array;
-  cnt = 0;
-  if (is_split_screen())
-  {
-    cnt = TLobby::get_game_mode();
-    if (cnt > 4)
-    {
-      cnt = 4;
-    }
-    for (i = 0; i < cnt; i++)
-    {
-      players[i] = TObjPlayer::get_player_data(i);
-      if (players[i] == 0)
-      {
-        break;
-      }
+    Vec *out;
+    s32 total;
+    s32 cnt;
+    s32 i;
+    s32 k;
+    s32 ang;
+    s32 j;
+    TObjPlayer *players[4];
+    s32 tries;
+    f32 ring;
+    Vec w;
+    Vec v;
+    out = TBoss4Type2::tenchu_furu_array;
+    for (total = 0; total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array); total++, out++) {
+        VecCopy(out, (const Vec *)lbl_80485AE0);
     }
 
-  }
-  else
-  {
-    players[0] = get_player_by_client_id(local_client_id);
-    if (players[0] != 0)
-    {
-      cnt = 1;
+    total = 0;
+    out = TBoss4Type2::tenchu_furu_array;
+    cnt = 0;
+    if (is_split_screen()) {
+        cnt = TLobby::get_game_mode();
+        if (cnt > 4) {
+            cnt = 4;
+        }
+        for (i = 0; i < cnt; i++) {
+            players[i] = TObjPlayer::get_player_data(i);
+            if (players[i] == 0) {
+                break;
+            }
+        }
+
+    } else {
+        players[0] = get_player_by_client_id(local_client_id);
+        if (players[0] != 0) {
+            cnt = 1;
+        }
     }
-  }
-  ring = 40.0f;
-  for (k = 0; k < cnt; k++)
-  {
-    total++;
-    out->x = players[k]->position.x;
-    out->z = players[k]->position.z;
-    out++;
-    for (ang = 0, j = 0; j < 8; j++, ang += ANGLE_DEGREES(45))
-    {
-      out->x = __fmadds(ring, sin_table_lookup(ang), players[k]->position.x);
-      out->z = __fmadds(ring, cos_table_lookup(ang), players[k]->position.z);
-      out++;
-      total++;
+    ring = 40.0f;
+    for (k = 0; k < cnt; k++) {
+        total++;
+        out->x = players[k]->position.x;
+        out->z = players[k]->position.z;
+        out++;
+        for (ang = 0, j = 0; j < 8; j++, ang += ANGLE_DEGREES(45)) {
+            out->x = __fmadds(ring, sin_table_lookup(ang), players[k]->position.x);
+            out->z = __fmadds(ring, cos_table_lookup(ang), players[k]->position.z);
+            out++;
+            total++;
+        }
     }
 
-  }
+    tries = 0;
+    while ((tries < 256) && (total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array))) {
+        w.x = 460.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
+        w.z = 460.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
+        w.y = 0.0f;
+        if (((w.x * w.x) + (w.z * w.z)) >= 52900.0f) {
+            goto next;
+        }
+        if (center != 0) {
+            VecCopy(&v, center);
+            subtract_vector(&v, &w);
+            v.y = 0.0f;
+            if (vector_length(&v) <= min_dist) {
+                goto next;
+            }
+        }
+        Vec *p;
+        s32 found;
+        s32 m;
+        found = 0;
+        p = TBoss4Type2::tenchu_furu_array;
+        for (m = 0; m < total; m++) {
+            if (xyz_distance(&w, p) <= 12.5f) {
+                found = 1;
+                break;
+            }
+            p++;
+        }
 
-  tries = 0;
-  while ((tries < 256) && (total < ARRAY_COUNT(TBoss4Type2::tenchu_furu_array)))
-  {
-    w.x = 460.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f);
-    w.z = 460.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f);
-    w.y = 0.0f;
-    if (((w.x * w.x) + (w.z * w.z)) >= 52900.0f)
-    {
-      goto next;
-    }
-    if (center != 0)
-    {
-      VecCopy(&v, center);
-      subtract_vector(&v, &w);
-      v.y = 0.0f;
-      if (vector_length(&v) <= min_dist)
-      {
-        goto next;
-      }
-    }
-    Vec *p;
-    s32 found;
-    s32 m;
-    found = 0;
-    p = TBoss4Type2::tenchu_furu_array;
-    for (m = 0; m < total; m++)
-    {
-      if (xyz_distance(&w, p) <= 12.5f)
-      {
-        found = 1;
-        break;
-      }
-      p++;
-    }
-
-    if (found == 0)
-    {
-      out->x = w.x;
-      out->z = w.z;
-      out++;
-      total++;
-    }
+        if (found == 0) {
+            out->x = w.x;
+            out->z = w.z;
+            out++;
+            total++;
+        }
     next:
-    tries++;
-  }
+        tries++;
+    }
 }
 
 void spawn_tenchu_furu(TObject *parent) {
@@ -380,7 +360,6 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     set_state(0);
 }
 
-
 TBoss4Type1::~TBoss4Type1() {
     s32 i;
     s32 j;
@@ -416,6 +395,7 @@ void TBoss4Type1::run_death_reaction() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss4Type1::run_task() {
     void (TBoss4Type1::*act)();
     if (owner->is_floor_leader()) {
@@ -443,6 +423,7 @@ void TBoss4Type1::run_task() {
 }
 
 #pragma pop
+
 void TBoss4Type1::render() {
     push_players_out_of_colliders();
     render_effects();
@@ -466,6 +447,7 @@ void TBoss4Type1::render_effects() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss4Type1::update_boss4_phase_timer() {
     f32 frame;
     anim_looped = 0;
@@ -500,6 +482,7 @@ void TBoss4Type1::update_boss4_phase_timer() {
 }
 
 #pragma pop
+
 void TBoss4Type1::set_motion_index(s32 index) {
     if (index != -1) {
         anim = index;
@@ -510,6 +493,7 @@ void TBoss4Type1::set_motion_index(s32 index) {
 
 #pragma push
 #pragma opt_propagation off
+
 // Body parts 2..4 are the three heads (boss4_type1_model_ids models 5, 4, 6), each with a node capture.
 void TBoss4Type1::draw_parts() {
     s32 i;
@@ -526,17 +510,20 @@ void TBoss4Type1::draw_parts() {
             head = i - 2;
             node_captures[head]->install();
             body_model = get_bml_model(archive, boss4_type1_model_ids[i]);
-            draw_model_motion(body_model, get_bml_motion(archive, boss4_type1_motion_states[anim].motions[i]), anim_frame);
+            draw_model_motion(body_model, get_bml_motion(archive, boss4_type1_motion_states[anim].motions[i]),
+                              anim_frame);
             node_captures[head]->clear();
             TBoss6PlotFalz::update_camera_target();
             break;
         case 5:
             core_capture->install();
-            draw_model_motion(get_bml_model(archive, boss4_type1_model_ids[i]), get_bml_motion(archive, boss4_type1_motion_states[anim].motions[i]), anim_frame);
+            draw_model_motion(get_bml_model(archive, boss4_type1_model_ids[i]),
+                              get_bml_motion(archive, boss4_type1_motion_states[anim].motions[i]), anim_frame);
             core_capture->clear();
             break;
         default:
-            draw_model_motion(get_bml_model(archive, boss4_type1_model_ids[i]), get_bml_motion(archive, boss4_type1_motion_states[anim].motions[i]), anim_frame);
+            draw_model_motion(get_bml_model(archive, boss4_type1_model_ids[i]),
+                              get_bml_motion(archive, boss4_type1_motion_states[anim].motions[i]), anim_frame);
             break;
         }
     }
@@ -545,6 +532,7 @@ void TBoss4Type1::draw_parts() {
 }
 
 #pragma pop
+
 s32 TBoss4Type1::calc_slot_angle(s32 slot, s32 turn) {
     return boss4_type1_slot_angles[slot] + (turn - 1) * ANGLE_DEGREES(90);
 }
@@ -584,7 +572,7 @@ void TBoss4Type1::calc_scaled_field(s32 from_angle, s32 to_angle) {
 }
 
 f32 TBoss4Type1::calc_wave_offset(f32 t) {
-    return 0.5f * (1.0f - cos_table_lookup((s32) (32768.0f * t)));
+    return 0.5f * (1.0f - cos_table_lookup((s32)(32768.0f * t)));
 }
 
 void TBoss4Type1::push_players_out_of_colliders() {
@@ -688,7 +676,8 @@ void TBoss4Type1::update_collision_bodies() {
 
 void TBoss4Type1::send_state_to_target(s32 next_state) {
     if (owner != 0) {
-        owner->send_code_25_4((next_state & 0xF) | ((slot & 3) << 4) | ((slot & 3) << 6) | ((turn & 3) << 8) | ((turn & 3) << 10) | ((grid_x & 0xF) << 12) | ((grid_z & 0xF) << 16));
+        owner->send_code_25_4((next_state & 0xF) | ((slot & 3) << 4) | ((slot & 3) << 6) | ((turn & 3) << 8) |
+                              ((turn & 3) << 10) | ((grid_x & 0xF) << 12) | ((grid_z & 0xF) << 16));
     }
 }
 
@@ -696,7 +685,16 @@ void TBoss4Type1::send_darkfalz_code(s32 next_state, s32 next_slot, s32 next_tur
     TBoss4DarkFalz *boss4_dark_falz;
     boss4_dark_falz = owner;
     if (boss4_dark_falz != NULL) {
-        boss4_dark_falz->send_code_25_4(((((((((((((slot * 0x10) & 0x30 & ~0xF) | (next_state & 0xF)) & ~0xC0) | ((next_slot << 6) & 0xC0)) & ~0x300) | ((turn << 8) & 0x300)) & ~0xC00) | ((next_turn << 10) & 0xC00)) & ~0xF000) | ((grid_x << 12) & 0xF000)) & ~0xF0000) | ((grid_z << 16) & 0xF0000));
+        boss4_dark_falz->send_code_25_4(
+            ((((((((((((slot * 0x10) & 0x30 & ~0xF) | (next_state & 0xF)) & ~0xC0) | ((next_slot << 6) & 0xC0)) &
+                   ~0x300) |
+                  ((turn << 8) & 0x300)) &
+                 ~0xC00) |
+                ((next_turn << 10) & 0xC00)) &
+               ~0xF000) |
+              ((grid_x << 12) & 0xF000)) &
+             ~0xF0000) |
+            ((grid_z << 16) & 0xF0000));
     }
 }
 
@@ -751,6 +749,7 @@ void TBoss4Type1::set_map_position(Vec *pos) {
 
 #pragma push
 #pragma opt_propagation off
+
 void TBoss4Type1::pick_target_position(Vec *out) {
     s32 a1;
     TObjPlayer *found;
@@ -798,6 +797,7 @@ void TBoss4Type1::pick_target_position(Vec *out) {
 }
 
 #pragma pop
+
 void TBoss4Type1::update_radar_markers() {
     f32 s;
     f32 c;
@@ -835,7 +835,7 @@ void TBoss4Type1::update_radar_markers() {
             add_radar_scaled_marker(&pos, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
         }
         i += 1;
-        dist = (s32) ((f32) dist + step);
+        dist = (s32)((f32)dist + step);
     } while (i < 3);
 }
 
@@ -865,7 +865,7 @@ void TBoss4Type1::choose_next_attack() {
 }
 
 void TBoss4Type1::check_state_transition() {
-    if (owner->get_live_minion_count() <= (s32) (12 - uro_limit)) {
+    if (owner->get_live_minion_count() <= (s32)(12 - uro_limit)) {
         send_state_to_target(5);
         return;
     }
@@ -900,6 +900,7 @@ void TBoss4Type1::update_effect_positions() {
 }
 
 #pragma fp_contract on
+
 void TBoss4Type1::update_follow_camera_offsets() {
     TBoss4Type1XZ pts[7];
     Vec in;
@@ -958,9 +959,12 @@ void TBoss4Type1::update_follow_camera_offsets() {
         request_follow_camera_offsets(&a, &b, cn);
     }
 }
+
 #pragma fp_contract reset
 
-void TBoss4Type1::init_appear_state() { state_timer = 75; }
+void TBoss4Type1::init_appear_state() {
+    state_timer = 75;
+}
 
 void TBoss4Type1::check_state_if_idle() {
     if (state_timer == 0) {
@@ -986,7 +990,9 @@ void TBoss4Type1::update_flag800_state() {
     send_move_stnd_pos();
 }
 
-void TBoss4Type1::init_movestndpos_state() { state_timer = move_frames; }
+void TBoss4Type1::init_movestndpos_state() {
+    state_timer = move_frames;
+}
 
 void TBoss4Type1::update_state_transition() {
     if (state_timer == 0) {
@@ -1010,9 +1016,11 @@ void TBoss4Type1::update_move_stnd_pos() {
     }
 }
 
-void TBoss4Type1::init_dead_state() { state_timer = 75; }
+void TBoss4Type1::init_dead_state() {
+    state_timer = 75;
+}
 
-void TBoss4Type1::update_dead_idle() {  }
+void TBoss4Type1::update_dead_idle() {}
 
 void TBoss4Type1::tick_state_398_timer() {
     if (--state_timer < 0) {

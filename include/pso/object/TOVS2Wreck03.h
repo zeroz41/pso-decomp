@@ -12,5 +12,4 @@ struct TOVS2Wreck03 : public TOVS2 {
 
 LAYOUT_ASSERT(TOVS2Wreck03_size, sizeof(TOVS2Wreck03) == 0xD0);
 
-
 #endif

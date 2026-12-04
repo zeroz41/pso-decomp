@@ -28,162 +28,167 @@
 const char *TWindowSubStatusDisp::class_name = "TWindowSubStatusDisp";
 
 SummaryPageLayout TWindowSubStatusDisp::summary_page_layout = {
-    18, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {210.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, "Lv"},
-    {4, {269.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, 1},
-    {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {7, {271.0f, 20.0f}, {32.0f, 32.0f}, 0.0f, 0.0f, 1.0f, 1.0f, 0.5f, 0xFFFFFFFF, NULL, 0, 4},
-    {3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {128.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {231.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {231.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, "pt"},
-    {3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {128.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {231.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {231.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, "pt"},
-    {3, {0.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {128.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {231.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {231.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+    18,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 210.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "Lv" },
+    { 4, { 269.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 1 },
+    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 7, { 271.0f, 20.0f }, { 32.0f, 32.0f }, 0.0f, 0.0f, 1.0f, 1.0f, 0.5f, 0xFFFFFFFF, NULL, 0, 4 },
+    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 128.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 231.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 231.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "pt" },
+    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 128.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 231.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 231.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "pt" },
+    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 128.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 231.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 231.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
 StatPageLayout TWindowSubStatusDisp::stat_page_layout = {
-    36, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
-    {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
-    {3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
-    {3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
-    {3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
-    {3, {0.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
+    36,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
 };
 
 ResistanceLayout TWindowSubStatusDisp::resistance_layout = {
-    30, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
-    {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
-    {3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
-    {3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
-    {3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {113.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {115.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, "("},
-    {4, {171.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {171.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, ")"},
+    30,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
+    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 113.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 115.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, "(" },
+    { 4, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 171.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ")" },
 };
 
 RecordSummaryLayout TWindowSubStatusDisp::record_summary_layout = {
-    16, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {138.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {138.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {138.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {56.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {138.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
-    {3, {0.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {134.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, ":"},
-    {4, {216.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
+    16,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 138.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 138.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 138.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 56.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 138.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
+    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 134.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, ":" },
+    { 4, { 216.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
 };
 
 RankTimeRecordsLayout TWindowSubStatusDisp::rank_time_records_layout = {
-    16, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {106.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 2, ":"},
-    {3, {116.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {106.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 2, ":"},
-    {3, {116.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {106.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 2, ":"},
-    {3, {116.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {106.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 2, ":"},
-    {3, {116.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {0.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {106.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 2, ":"},
-    {3, {116.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
+    16,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 106.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { 3, { 116.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 106.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { 3, { 116.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 106.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { 3, { 116.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 106.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { 3, { 116.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 106.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, ":" },
+    { 3, { 116.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
 };
 
 NumberedTimesLayout TWindowSubStatusDisp::numbered_times_layout = {
-    10, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {0.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {0.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {160.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {160.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {160.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
-    {3, {160.0f, 80.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
+    10,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 0.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 160.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 160.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 160.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
+    { 3, { 160.0f, 80.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
 };
 
 void *TWindowSubStatusDisp::window_layout[5] = {
-    (void *)0x439c0000, (void *)0x43200000, (void *)0x47438200, (void *)0x0,
-    (void *)0x3,
+    (void *)0x439c0000, (void *)0x43200000, (void *)0x47438200, (void *)0x0, (void *)0x3,
 };
 
 extern "C" {
-const s32 status_disp_vt5_message_ids[4] = {0x91, 0x92, 0x91, 0x92};
+const s32 status_disp_vt5_message_ids[4] = { 0x91, 0x92, 0x91, 0x92 };
 }
 
 #include "types.h"
@@ -191,9 +196,8 @@ const s32 status_disp_vt5_message_ids[4] = {0x91, 0x92, 0x91, 0x92};
 #include "pso/ui/window/TWindowComCard.h"
 #include "pso/enemy/BattleParamTables.h"
 
-
 // list type of page_indicator per page: the page-flip list kind passed to PageIndicator::reset
-const u8 status_page_list_kinds[4] = {3, 4, 4, 0};
+const u8 status_page_list_kinds[4] = { 3, 4, 4, 0 };
 
 TWindowSubStatusDisp::TWindowSubStatusDisp(s32 client)
     : TWindowBase((u8 *)TWindowSubStatusDisp::window_layout, client, (u8 *)get_window_layout_position(25)) {
@@ -212,23 +216,20 @@ TWindowSubStatusDisp::~TWindowSubStatusDisp() {
 }
 
 void TWindowSubStatusDisp::run_task() {
-  if (!((this->window_flags) & 2))
-  {
-    this->open_tick = 0x01000000;
-  }
-  if ((this->page_indicator->handle_flip_input() != 0) || ((this->page) != (this->requested_page)))
-  {
-    if ((this->page) != (this->requested_page))
-    {
-      this->page = this->requested_page;
-      this->page_indicator->reset(status_page_list_kinds[this->page]);
+    if (!((this->window_flags) & 2)) {
+        this->open_tick = 0x01000000;
     }
-    this->entry_list.destroy_all_items();
-    this->dispatch_page_init();
-  }
-  this->dispatch_page_update();
-  update_window();
-  this->update_window_entry_list(&this->entry_list);
+    if ((this->page_indicator->handle_flip_input() != 0) || ((this->page) != (this->requested_page))) {
+        if ((this->page) != (this->requested_page)) {
+            this->page = this->requested_page;
+            this->page_indicator->reset(status_page_list_kinds[this->page]);
+        }
+        this->entry_list.destroy_all_items();
+        this->dispatch_page_init();
+    }
+    this->dispatch_page_update();
+    update_window();
+    this->update_window_entry_list(&this->entry_list);
 }
 
 void TWindowSubStatusDisp::render() {
@@ -237,24 +238,27 @@ void TWindowSubStatusDisp::render() {
     if (get_player_by_client_id(this->client_index) != 0U) {
         context = this->setup_window_draw_context(&this->scale_x);
         draw_window_frame(context);
-        draw_visible_window_entries(
-            this,
-            &this->entry_list,
-            context);
+        draw_visible_window_entries(this, &this->entry_list, context);
         page_indicator->draw(context);
     }
 }
 
 void TWindowSubStatusDisp::dispatch_page_init() {
     static void (TWindowSubStatusDisp::*page0[3])() = {
-        &TWindowSubStatusDisp::vt0, &TWindowSubStatusDisp::vt1, &TWindowSubStatusDisp::vt2,
+        &TWindowSubStatusDisp::vt0,
+        &TWindowSubStatusDisp::vt1,
+        &TWindowSubStatusDisp::vt2,
     };
     static void (TWindowSubStatusDisp::*page1[4])() = {
-        &TWindowSubStatusDisp::vt3, &TWindowSubStatusDisp::vt4, &TWindowSubStatusDisp::vt5,
+        &TWindowSubStatusDisp::vt3,
+        &TWindowSubStatusDisp::vt4,
+        &TWindowSubStatusDisp::vt5,
         &TWindowSubStatusDisp::vt5,
     };
     static void (TWindowSubStatusDisp::*page2[4])() = {
-        &TWindowSubStatusDisp::vt7, &TWindowSubStatusDisp::vt4, &TWindowSubStatusDisp::vt5,
+        &TWindowSubStatusDisp::vt7,
+        &TWindowSubStatusDisp::vt4,
+        &TWindowSubStatusDisp::vt5,
         &TWindowSubStatusDisp::vt5,
     };
 
@@ -273,14 +277,20 @@ void TWindowSubStatusDisp::dispatch_page_init() {
 
 void TWindowSubStatusDisp::dispatch_page_update() {
     static void (TWindowSubStatusDisp::*page0[3])() = {
-        &TWindowSubStatusDisp::vt11, &TWindowSubStatusDisp::vt12, &TWindowSubStatusDisp::vt13,
+        &TWindowSubStatusDisp::vt11,
+        &TWindowSubStatusDisp::vt12,
+        &TWindowSubStatusDisp::vt13,
     };
     static void (TWindowSubStatusDisp::*page1[4])() = {
-        &TWindowSubStatusDisp::vt14, &TWindowSubStatusDisp::vt15, &TWindowSubStatusDisp::vt16,
+        &TWindowSubStatusDisp::vt14,
+        &TWindowSubStatusDisp::vt15,
+        &TWindowSubStatusDisp::vt16,
         &TWindowSubStatusDisp::vt16,
     };
     static void (TWindowSubStatusDisp::*page2[4])() = {
-        &TWindowSubStatusDisp::vt18, &TWindowSubStatusDisp::vt15, &TWindowSubStatusDisp::vt16,
+        &TWindowSubStatusDisp::vt18,
+        &TWindowSubStatusDisp::vt15,
+        &TWindowSubStatusDisp::vt16,
         &TWindowSubStatusDisp::vt16,
     };
 
@@ -296,6 +306,7 @@ void TWindowSubStatusDisp::dispatch_page_update() {
         break;
     }
 }
+
 extern "C" {
 void TWindowSubStatusDisp::vt0() {
     WindowTextEntry *e;
@@ -303,13 +314,10 @@ void TWindowSubStatusDisp::vt0() {
     TObjPlayer *pl;
     const char *v;
     CharacterAppearanceFields *st;
-    if ((f32) this->open_tick > 7.5f) {
+    if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
-    init_window_layout_entries(
-        &this->entry_list,
-        &TWindowSubStatusDisp::summary_page_layout,
-        this->client_index);
+    init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::summary_page_layout, this->client_index);
     e = (WindowTextEntry *)get_array_entry(6);
     set_text_entry_string(e, TWindowSubStatusDisp::get_message_10(128), 0x20);
     e = (WindowTextEntry *)get_array_entry(10);
@@ -357,13 +365,10 @@ void TWindowSubStatusDisp::vt11() {
 
 void TWindowSubStatusDisp::vt1() {
     WindowTextEntry *e;
-    if ((f32) this->open_tick > 7.5f) {
+    if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
-    init_window_layout_entries(
-        &this->entry_list,
-        &TWindowSubStatusDisp::stat_page_layout,
-        this->client_index);
+    init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::stat_page_layout, this->client_index);
     e = (WindowTextEntry *)get_array_entry(0);
     set_text_entry_string(e, TWindowSubStatusDisp::get_message_10(131), 0x20);
     e = (WindowTextEntry *)get_array_entry(6);
@@ -407,10 +412,14 @@ void TWindowSubStatusDisp::vt12() {
     }
     if (pl->build_player_equipment_requirement_stats(&cur) != 0) {
         build_player_class_stat_template(pl, &req);
-#define ROW(idx, k) \
-        e = (TWindowLayoutNumber *)get_array_entry(idx); \
-        e->value = cur.k; \
-        if (req.k <= cur.k) { e->color = 0xFFFFFF00; } else { e->color = 0xFFFFFFFF; }
+#define ROW(idx, k)                                                                                                    \
+    e = (TWindowLayoutNumber *)get_array_entry(idx);                                                                   \
+    e->value = cur.k;                                                                                                  \
+    if (req.k <= cur.k) {                                                                                              \
+        e->color = 0xFFFFFF00;                                                                                         \
+    } else {                                                                                                           \
+        e->color = 0xFFFFFFFF;                                                                                         \
+    }
         ROW(4, atp)
         ROW(10, dfp)
         ROW(22, ata)
@@ -420,15 +429,13 @@ void TWindowSubStatusDisp::vt12() {
 #undef ROW
     }
 }
+
 void TWindowSubStatusDisp::vt2() {
     WindowTextEntry *entry;
-    if ((f32) this->open_tick > 7.5f) {
+    if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
-    init_window_layout_entries(
-        &this->entry_list,
-        &TWindowSubStatusDisp::resistance_layout,
-        this->client_index);
+    init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::resistance_layout, this->client_index);
     entry = (WindowTextEntry *)get_array_entry(0);
     set_text_entry_string(entry, TWindowSubStatusDisp::get_message_10(137), 0x20);
     entry = (WindowTextEntry *)get_array_entry(6);
@@ -452,15 +459,15 @@ void TWindowSubStatusDisp::vt13() {
     player = get_player_by_client_id(this->client_index);
     if (player != NULL) {
         entry_2 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(2));
-        entry_2->value = (s32) player->get_efr();
+        entry_2->value = (s32)player->get_efr();
         entry_8 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(8));
-        entry_8->value = (s32) player->get_eic();
+        entry_8->value = (s32)player->get_eic();
         entry_e = static_cast<TWindowLayoutNumber *>(this->get_array_entry(14));
-        entry_e->value = (s32) player->get_eth();
+        entry_e->value = (s32)player->get_eth();
         entry_20 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(20));
-        entry_20->value = (s32) player->get_edk();
+        entry_20->value = (s32)player->get_edk();
         entry_26 = static_cast<TWindowLayoutNumber *>(this->get_array_entry(26));
-        entry_26->value = (s32) player->get_elt();
+        entry_26->value = (s32)player->get_elt();
     }
 }
 
@@ -468,13 +475,10 @@ void TWindowSubStatusDisp::vt3() {
     s32 card_flag;
     WindowTextEntry *label;
     TWindowLayoutNumber *number;
-    if ((f32) this->open_tick > 7.5f) {
+    if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
-    init_window_layout_entries(
-        &this->entry_list,
-        &TWindowSubStatusDisp::record_summary_layout,
-        this->client_index);
+    init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::record_summary_layout, this->client_index);
     label = (WindowTextEntry *)get_array_entry(0);
     set_text_entry_string(label, TWindowSubStatusDisp::get_message_10(142), 0);
     label = (WindowTextEntry *)get_array_entry(1);
@@ -488,32 +492,29 @@ void TWindowSubStatusDisp::vt3() {
     label = (WindowTextEntry *)get_array_entry(13);
     set_text_entry_string(label, get_localized_text_entry(16, 14), 0);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(3));
-    number->value = (s32)TAdSinglePlyChrSelectGC::get_online_first_place_count((u16) this->client_index);
+    number->value = (s32)TAdSinglePlyChrSelectGC::get_online_first_place_count((u16)this->client_index);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(6));
-    number->value = (s32)TAdSinglePlyChrSelectGC::get_online_second_place_count((u16) this->client_index);
+    number->value = (s32)TAdSinglePlyChrSelectGC::get_online_second_place_count((u16)this->client_index);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(9));
-    number->value = (s32)TAdSinglePlyChrSelectGC::get_online_third_place_count((u16) this->client_index);
+    number->value = (s32)TAdSinglePlyChrSelectGC::get_online_third_place_count((u16)this->client_index);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(12));
-    number->value = (s32)TAdSinglePlyChrSelectGC::get_online_fourth_place_count((u16) this->client_index);
-    card_flag = TAdSinglePlyChrSelectGC::get_online_disconnect_count((u16) this->client_index);
+    number->value = (s32)TAdSinglePlyChrSelectGC::get_online_fourth_place_count((u16)this->client_index);
+    card_flag = TAdSinglePlyChrSelectGC::get_online_disconnect_count((u16)this->client_index);
     if (is_battle_mode_running()) {
         card_flag -= 1;
     }
     static_cast<TWindowLayoutNumber *>(get_array_entry(15))->value = card_flag;
 }
 
-void TWindowSubStatusDisp::vt14() {  }
+void TWindowSubStatusDisp::vt14() {}
 
 void TWindowSubStatusDisp::vt7() {
     WindowTextEntry *label;
     TWindowLayoutNumber *number;
-    if ((f32) this->open_tick > 7.5f) {
+    if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
-    init_window_layout_entries(
-        &this->entry_list,
-        &TWindowSubStatusDisp::record_summary_layout,
-        this->client_index);
+    init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::record_summary_layout, this->client_index);
     label = (WindowTextEntry *)get_array_entry(0);
     set_text_entry_string(label, TWindowSubStatusDisp::get_message_10(143), 0);
     label = (WindowTextEntry *)get_array_entry(1);
@@ -527,24 +528,25 @@ void TWindowSubStatusDisp::vt7() {
     ((WindowTextEntry *)get_array_entry(13))->hide();
     ((WindowTextEntry *)get_array_entry(14))->hide();
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(3));
-    number->value = (s32)TAdSinglePlyChrSelectGC::get_split_first_place_count((u16) this->client_index);
+    number->value = (s32)TAdSinglePlyChrSelectGC::get_split_first_place_count((u16)this->client_index);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(6));
-    number->value = (s32)TAdSinglePlyChrSelectGC::get_split_second_place_count((u16) this->client_index);
+    number->value = (s32)TAdSinglePlyChrSelectGC::get_split_second_place_count((u16)this->client_index);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(9));
-    number->value = (s32)TAdSinglePlyChrSelectGC::get_split_third_place_count((u16) this->client_index);
+    number->value = (s32)TAdSinglePlyChrSelectGC::get_split_third_place_count((u16)this->client_index);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(12));
-    number->value = (s32)TAdSinglePlyChrSelectGC::get_split_fourth_place_count((u16) this->client_index);
+    number->value = (s32)TAdSinglePlyChrSelectGC::get_split_fourth_place_count((u16)this->client_index);
     ((TWindowLayoutNumber *)get_array_entry(15))->hide();
 }
 
-void TWindowSubStatusDisp::vt18() {  }
+void TWindowSubStatusDisp::vt18() {}
 
 // rank letters by clear rank
-const char *challenge_rank_letters[4] = {"", "B", "A", "S"};
+const char *challenge_rank_letters[4] = { "", "B", "A", "S" };
 
 // Best-time records page: page == 2 shows the split-screen record sets.
 void TWindowSubStatusDisp::vt4() {
     enum { RecordEntryHidden = 2 };
+
     if ((f32)(s32)open_tick > 7.5f) {
         open_tick = 7;
     }
@@ -656,7 +658,7 @@ void TWindowSubStatusDisp::vt4() {
     }
 }
 
-void TWindowSubStatusDisp::vt15() {  }
+void TWindowSubStatusDisp::vt15() {}
 
 void TWindowSubStatusDisp::vt5() {
     s32 type;
@@ -665,13 +667,10 @@ void TWindowSubStatusDisp::vt5() {
     s32 time;
     s32 i;
     int stage_in_set;
-    if ((f32) this->open_tick > 7.5f) {
+    if ((f32)this->open_tick > 7.5f) {
         this->open_tick = 7;
     }
-    init_window_layout_entries(
-        &this->entry_list,
-        &TWindowSubStatusDisp::numbered_times_layout,
-        this->client_index);
+    init_window_layout_entries(&this->entry_list, &TWindowSubStatusDisp::numbered_times_layout, this->client_index);
     type = get_display_mode();
     e = (WindowTextEntry *)get_array_entry(0);
     set_text_entry_string(e, TWindowSubStatusDisp::get_message_10(status_disp_vt5_message_ids[type]), 0);
@@ -699,7 +698,7 @@ void TWindowSubStatusDisp::vt5() {
     } while (i < 9);
 }
 
-void TWindowSubStatusDisp::vt16() {  }
+void TWindowSubStatusDisp::vt16() {}
 
 // The record set this page shows: page 2 shows the split-screen sets.
 s32 TWindowSubStatusDisp::get_display_mode() {
@@ -707,13 +706,19 @@ s32 TWindowSubStatusDisp::get_display_mode() {
     if (page == 2) {
         s8 t = page_indicator->get_type();
         r = RECORD_SET_EP2_SPLIT;
-        if (t == 2) r = RECORD_SET_EP1_SPLIT;
+        if (t == 2)
+            r = RECORD_SET_EP1_SPLIT;
         return r;
     }
     return page_indicator->get_type() != 2 ? RECORD_SET_EP2 : RECORD_SET_EP1;
 }
 }
 
-void TWindowSubStatusDisp::set_requested_page(s16 value) { requested_page = value; }
+void TWindowSubStatusDisp::set_requested_page(s16 value) {
+    requested_page = value;
+}
 
-void TWindowSubStatusDisp::set_scale(f32 x, f32 y) { scale_x = x; scale_y = y; }
+void TWindowSubStatusDisp::set_scale(f32 x, f32 y) {
+    scale_x = x;
+    scale_y = y;
+}

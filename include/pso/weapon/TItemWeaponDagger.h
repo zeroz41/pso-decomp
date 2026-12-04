@@ -11,7 +11,7 @@ public:
     virtual void update_attack();
     TItemWeaponDagger(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
-    f32 blade_scale;  // item index 5: eased to 1.0 on attack, 0.0 at idle (transform_model_node scale)
+    f32 blade_scale; // item index 5: eased to 1.0 on attack, 0.0 at idle (transform_model_node scale)
 };
 
 #endif

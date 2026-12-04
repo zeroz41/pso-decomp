@@ -99,6 +99,7 @@ public:
 
 // The model load buffer's slots, one ItemModel.afs file each while it loads.
 enum item_model_slot_count { ITEM_MODEL_SLOT_COUNT = 12 };
+
 enum item_model_slot_size { ITEM_MODEL_SLOT_SIZE = 0x2C00 };
 
 // The task request_item_model_load starts for one model slot: loads the
@@ -119,6 +120,7 @@ public:
     ItemModelResource *get_resource();
     BOOL is_done();
 };
+
 LAYOUT_ASSERT(TItemModelLoadTask_size, sizeof(TItemModelLoadTask) == 0x44);
 
 class TItemLoad : public TObject {

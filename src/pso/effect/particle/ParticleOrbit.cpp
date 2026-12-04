@@ -77,7 +77,7 @@ TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *dire
 }
 
 TParticleOrbit::TParticleOrbit(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent,
-                             u16 particle_flags, u16 target)
+                               u16 particle_flags, u16 target)
     : TParticle(entry, parent) {
     s32 life;
     rot_x = direction->x;
@@ -348,7 +348,7 @@ TParticle *alloc_child_particle(ParticleParam *param, Vec *pos, Angle3 *dir, TOb
     return new TParticleOrbit(param, pos, dir, parent);
 }
 
-TParticle *create_orbit_particle(ParticleParam *entry, Vec *position, Angle3 *direction,
-                                     TObject *parent, u16 flags, u16 target_id) {
+TParticle *create_orbit_particle(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent, u16 flags,
+                                 u16 target_id) {
     return new TParticleOrbit(entry, position, direction, parent, flags, target_id);
 }

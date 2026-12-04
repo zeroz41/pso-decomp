@@ -23,7 +23,6 @@
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
 
-
 extern "C" {
 extern Vec boss6_type1_appear_origin;
 extern ModelNodePositionEntry boss6_type1_appear_node_desc[];
@@ -55,6 +54,7 @@ void TBoss6Demo10_TYPE1_APPEAR::render() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss6Demo10_TYPE1_APPEAR::run_task() {
     Vec *origin;
     if ((frame += 0.7f) > 349.0f) {
@@ -120,7 +120,9 @@ void TBoss6Demo10_TYPE1_APPEAR::run_task() {
         queue_destruction();
     }
 }
+
 #pragma pop
+
 TBoss6Demo10_TYPE1_APPEAR::~TBoss6Demo10_TYPE1_APPEAR() {
     restore_player_cameras();
     TBoss6PlotFalz::refresh_players_equipment();
@@ -142,19 +144,19 @@ TBoss6Demo10_TYPE1_APPEAR::TBoss6Demo10_TYPE1_APPEAR(TBoss6PlotFalz *plot) : TOb
     m_name = boss6_type1_appear_name_tag.value;
     this->plot = plot;
     archive = TBoss6PlotFalz::get_scene_archive();
-    for (i = 0; i < 2; i++)
-    {
-      k = boss6_type1_part_model_ids[i];
-      k = k & 0xFFFFFFFFu;
-      parts[i].model = get_bml_model(archive, k);
-      parts[i].texture = get_bml_texlist(archive, k);
-      parts[i].motion = get_bml_motion(archive, boss6_type1_appear_motion_indices[i]);
+    for (i = 0; i < 2; i++) {
+        k = boss6_type1_part_model_ids[i];
+        k = k & 0xFFFFFFFFu;
+        parts[i].model = get_bml_model(archive, k);
+        parts[i].texture = get_bml_texlist(archive, k);
+        parts[i].motion = get_bml_motion(archive, boss6_type1_appear_motion_indices[i]);
     }
     capture = ModelNodePositionCapture::create(boss6_type1_appear_node_desc, &effect_position);
     emitter = NULL;
     scroll_strips.build_tables(boss6_type1_appear_model_node_descriptors, 2);
     activate_camera_mode(5);
-    set_scripted_camera_origin(&boss6_type1_appear_origin, &boss6_type1_appear_origin, &boss6_type1_appear_camera_angles);
+    set_scripted_camera_origin(&boss6_type1_appear_origin, &boss6_type1_appear_origin,
+                               &boss6_type1_appear_camera_angles);
     boss6_type1_appear_camera_script.play(ANGLE_DEGREES(92));
     frame = 0.0f;
     timer = 0;
@@ -164,11 +166,12 @@ TBoss6Demo10_TYPE1_APPEAR *TBoss6Demo10_TYPE1_APPEAR::create(TBoss6PlotFalz *plo
     return new TBoss6Demo10_TYPE1_APPEAR(plot);
 }
 
-__declspec(section ".rodata") extern const char boss6_type1_appear_class_name[] ATTRIBUTE_ALIGN(4) = "TBoss6Demo10_TYPE1_APPEAR";
-__declspec(section ".rodata") Vec boss6_type1_appear_origin = {0.0f, 25.0f, 75.0f};
-__declspec(section ".rodata") ModelNodePositionEntry boss6_type1_appear_node_desc[] = {{0}, {-1}};
-__declspec(section ".rodata") Boss6StripDesc boss6_type1_appear_model_node_descriptors[] = {{3, 1, 0}, {6, 1, 0}};
-__declspec(section ".rodata") Angle3 boss6_type1_appear_camera_angles = {0, 0, 0};
-__declspec(section ".rodata") CameraPlayback boss6_type1_appear_camera_script = {1, 2, 0, 0.0f, 0.7f};
-s32 boss6_type1_appear_motion_indices[] = {35, 36};
-__declspec(section ".sdata") AppearanceClassTag boss6_type1_appear_name_tag = {boss6_type1_appear_class_name, 0};
+__declspec(section ".rodata") extern const char boss6_type1_appear_class_name[] ATTRIBUTE_ALIGN(4) =
+    "TBoss6Demo10_TYPE1_APPEAR";
+__declspec(section ".rodata") Vec boss6_type1_appear_origin = { 0.0f, 25.0f, 75.0f };
+__declspec(section ".rodata") ModelNodePositionEntry boss6_type1_appear_node_desc[] = { { 0 }, { -1 } };
+__declspec(section ".rodata") Boss6StripDesc boss6_type1_appear_model_node_descriptors[] = { { 3, 1, 0 }, { 6, 1, 0 } };
+__declspec(section ".rodata") Angle3 boss6_type1_appear_camera_angles = { 0, 0, 0 };
+__declspec(section ".rodata") CameraPlayback boss6_type1_appear_camera_script = { 1, 2, 0, 0.0f, 0.7f };
+s32 boss6_type1_appear_motion_indices[] = { 35, 36 };
+__declspec(section ".sdata") AppearanceClassTag boss6_type1_appear_name_tag = { boss6_type1_appear_class_name, 0 };

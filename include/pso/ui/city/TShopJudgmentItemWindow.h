@@ -27,19 +27,19 @@ struct TShopJudgmentItemWindow : public TShopWindowBase {
     virtual void update_state();
     virtual void send_message(s32 id, s32 flags);
     virtual void display_message(const char *text, s32 flags);
-    TItemData judged_item;    // the selected item after the appraisal
-    TItemData selected_item;  // the selected item as it was
-    TItem *result_item;       // shown in the result list
+    TItemData judged_item;   // the selected item after the appraisal
+    TItemData selected_item; // the selected item as it was
+    TItem *result_item;      // shown in the result list
     TShopJudgmentItemEntry entries[30];
     u32 unused_144;
     s32 item_count;
-    s32 timer;  // frames left before the result can be dismissed
+    s32 timer; // frames left before the result can be dismissed
     u32 unused_150;
     TWindowMenuIconLine *item_list;
     TWindowMenu *yes_no_menu;
     TWindowHelpItem *help_window;
     TWindowLoadItemTexture *texture_window;
-    TShopWindowBase *sequence;  // the TJudgmentSequence that opened it; messages go to it
+    TShopWindowBase *sequence; // the TJudgmentSequence that opened it; messages go to it
     s32 at_tekker;
     void (*m_16c)(TShopWindowBase *sequence);
     void (*on_cancel)(TShopWindowBase *sequence); // state 10: the player backed out of the list

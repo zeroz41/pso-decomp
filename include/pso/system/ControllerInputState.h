@@ -13,8 +13,8 @@ struct ControllerInputContext {
     s32 is_pressed(s32 mask);
 
     u32 buttons;
-    u32 not_held;  // ~buttons
-    u32 pressed_buttons;  // set the frame a button goes down
+    u32 not_held;        // ~buttons
+    u32 pressed_buttons; // set the frame a button goes down
     u32 released;
     u16 trigger_r;
     u16 trigger_l;
@@ -29,7 +29,7 @@ struct ControllerInputContext {
     s32 cstick_angle;
     f32 stick_magnitude;
     f32 cstick_magnitude;
-    s16 hold_frames[14];  // frames each input_button_mask_table button has been held
+    s16 hold_frames[14]; // frames each input_button_mask_table button has been held
     // buttons plus the stick directions as digital bits (main stick 0x100000-0x800000,
     // C stick 0x04000000-0x20000000), and the bits of it that went down this frame.
     u32 held_with_sticks;

@@ -21,13 +21,13 @@ struct TObjBoss5Pillar : public TObject {
     static TObjBoss5Pillar *create(Vec *pos);
     void play_sound_once();
 
-    s32 state;  // 0 waiting, 1 playing the motion, 2 smoke settling, 3 done
+    s32 state; // 0 waiting, 1 playing the motion, 2 smoke settling, 3 done
     f32 frame;
     f32 frame_step;
-    s32 timer;  // frames spent in state 2
+    s32 timer; // frames spent in state 2
     Vec position;
     NJS_OBJECT *models[2];
-    NJS_MOTION *motions[2];  // played on models[0] and models[1]
+    NJS_MOTION *motions[2]; // played on models[0] and models[1]
     TObjBoss5PillarSmoke *smoke;
 };
 

@@ -17,8 +17,9 @@ public:
     s32 angle_step;
     s32 age;
 };
-LAYOUT_ASSERT(CutAttackSize, sizeof(TObjBs4CutAtk)==0x28);
-LAYOUT_ASSERT(CutAttackAngle, offsetof(TObjBs4CutAtk,angle)==0x1C);
-LAYOUT_ASSERT(CutAttackStep, offsetof(TObjBs4CutAtk,angle_step)==0x20);
-LAYOUT_ASSERT(CutAttackAge, offsetof(TObjBs4CutAtk,age)==0x24);
+
+LAYOUT_ASSERT(CutAttackSize, sizeof(TObjBs4CutAtk) == 0x28);
+LAYOUT_ASSERT(CutAttackAngle, offsetof(TObjBs4CutAtk, angle) == 0x1C);
+LAYOUT_ASSERT(CutAttackStep, offsetof(TObjBs4CutAtk, angle_step) == 0x20);
+LAYOUT_ASSERT(CutAttackAge, offsetof(TObjBs4CutAtk, age) == 0x24);
 #endif

@@ -12,8 +12,8 @@
 #include "pso/player/TObjPlayer.h"
 
 // set_motion ids 6-9: a motion of model 1 at a speed; ids 10-11: two model/motion pairs
-DelDepthMotionBinding deldepth_part_motion_bindings[] = {{4, 0.3f}, {4, 0.3f}, {2, 0.6f}, {3, 0.4f}};
-DelDepthPairBinding deldepth_pair_motion_bindings[] = {{{1, 1}, {0, 8}, 0.6f}, {{1, 0}, {0, 7}, 0.6f}};
+DelDepthMotionBinding deldepth_part_motion_bindings[] = { { 4, 0.3f }, { 4, 0.3f }, { 2, 0.6f }, { 3, 0.4f } };
+DelDepthPairBinding deldepth_pair_motion_bindings[] = { { { 1, 1 }, { 0, 8 }, 0.6f }, { { 1, 0 }, { 0, 7 }, 0.6f } };
 
 DelDepthMotion::DelDepthMotion(TObjMotion *owner) : actor(owner), motion(-1) {}
 
@@ -97,7 +97,6 @@ void DelDepthMotion::update_animation_frame() {
     }
 }
 
-
 void DelDepthMotion::draw_model_part() {
     s32 current_motion;
     current_motion = motion;
@@ -123,18 +122,26 @@ void DelDepthMotion::draw_model_part() {
     }
 }
 
-s32 DelDepthMotion::get_type() { return motion; }
+s32 DelDepthMotion::get_type() {
+    return motion;
+}
 
 int TObjEneDelDepth::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags = (s32) (this->actorFlags | 0x02000000);
+    this->actorFlags = (s32)(this->actorFlags | 0x02000000);
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags = (s32) (this->actorFlags & 0xFDFFFFFF);
+    this->actorFlags = (s32)(this->actorFlags & 0xFDFFFFFF);
     return static_cast<u16>(target_id);
 }
 
-int TObjEneDelDepth::get_flag_bit4() { return (this->actorFlags >> 4) & 0x1; }
+int TObjEneDelDepth::get_flag_bit4() {
+    return (this->actorFlags >> 4) & 0x1;
+}
 
-f32 TObjEneDelDepth::get_bomb_speed() { return bombSpeed; }
+f32 TObjEneDelDepth::get_bomb_speed() {
+    return bombSpeed;
+}
 
-BmlResource *TObjEneDelDepth::get_data() { return shared_resource; }
+BmlResource *TObjEneDelDepth::get_data() {
+    return shared_resource;
+}

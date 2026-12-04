@@ -15,8 +15,8 @@
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixReflect.h>
 
-const char *bm_fs_obj_o_sensor01_model_names[] = {"fs_obj_o_sensor01.gj", NULL};
-const char *bm_fs_obj_o_sensor01_motion_names[] = {"fe_obj_o_sensor01.njm", NULL};
+const char *bm_fs_obj_o_sensor01_model_names[] = { "fs_obj_o_sensor01.gj", NULL };
+const char *bm_fs_obj_o_sensor01_motion_names[] = { "fe_obj_o_sensor01.njm", NULL };
 BmlResourceDescriptor sensor_ancient01_resource_descriptor = {
     "bm_fs_obj_o_sensor01.bml", bm_fs_obj_o_sensor01_model_names, bm_fs_obj_o_sensor01_motion_names, 1, 1,
 };
@@ -110,7 +110,8 @@ void TOSensorAncient01::render() {
         push_matrix();
         object = object->child;
         if ((f32)lamp_timer < 30.0f) {
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(ancient_sensor_resource_pair_table[sensor_texture_table_index].plain));
+            set_texture_list(
+                reinterpret_cast<NJS_TEXLIST *>(ancient_sensor_resource_pair_table[sensor_texture_table_index].plain));
         }
         post_translate_matrix(object->pos);
         draw_ginja_model(object->model);
@@ -118,7 +119,8 @@ void TOSensorAncient01::render() {
         push_matrix();
         object = object->sibling;
         if ((f32)lamp_timer < 60.0f) {
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(ancient_sensor_resource_pair_table[sensor_texture_table_index].plain));
+            set_texture_list(
+                reinterpret_cast<NJS_TEXLIST *>(ancient_sensor_resource_pair_table[sensor_texture_table_index].plain));
         }
         post_translate_matrix(object->pos);
         draw_ginja_model(object->model);
@@ -126,7 +128,8 @@ void TOSensorAncient01::render() {
         push_matrix();
         object = object->sibling;
         if ((f32)lamp_timer < 90.0f) {
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(ancient_sensor_resource_pair_table[sensor_texture_table_index].plain));
+            set_texture_list(
+                reinterpret_cast<NJS_TEXLIST *>(ancient_sensor_resource_pair_table[sensor_texture_table_index].plain));
         }
         post_translate_matrix(object->pos);
         draw_ginja_model(object->model);

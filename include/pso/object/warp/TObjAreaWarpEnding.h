@@ -17,12 +17,12 @@ struct TObjAreaWarpEnding : public TObjAreaWarp {
     virtual void open_confirm_window(s32 client_id);
     void render();
     void run_task();
-    f32 beam_frame;  // frame of the beam motion, advanced 4 a task
+    f32 beam_frame; // frame of the beam motion, advanced 4 a task
     u32 beam_rotation;
-    NJS_OBJECT *warp_model;                // forest warp model 0, fs_obj_warp.gj
-    NJS_OBJECT *beam_model;                // model 1, fs_obj_warp_beam.gj
-    NJS_MOTION *beam_motion;  // motion 0, fs_obj_warp_beam.njm
-    NJS_TEXLIST *textures;                  // get_forest_warp_textures(), fs_obj_warp.gvm
+    NJS_OBJECT *warp_model;  // forest warp model 0, fs_obj_warp.gj
+    NJS_OBJECT *beam_model;  // model 1, fs_obj_warp_beam.gj
+    NJS_MOTION *beam_motion; // motion 0, fs_obj_warp_beam.njm
+    NJS_TEXLIST *textures;   // get_forest_warp_textures(), fs_obj_warp.gvm
     static void *create(ObjectSetData *set_data);
 };
 

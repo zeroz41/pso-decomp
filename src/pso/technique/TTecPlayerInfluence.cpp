@@ -22,67 +22,62 @@
 
 const char *TTecPlayerInfluence::class_name = "TTecPlayerInfluence";
 
-void TTecPlayerInfluence::apply_to_player(TObjPlayer *) {  }
+void TTecPlayerInfluence::apply_to_player(TObjPlayer *) {}
 
 TTecPlayerInfluence::TTecPlayerInfluence(TObjBase *owner, Vec *pos, s32 level) : TEffect() {
-  m_name = class_name;
-  sourceId = NO_ENTITY_ID;
-  VecCopy(&position, pos);
-  if (level < 0)
-  {
-    this->level = 0;
-  }
-  else
-    if (level >= 30)
-  {
-    this->level = 30;
-  }
-  else
-  {
-    this->level = level;
-  }
-  band = get_technique_level_tier(this->level);
-  speed = 3.0f;
-  lifetime = 90.0f;
-  scale.x = 1.0f;
-  scale.y = 1.0f;
-  scale.z = 1.0f;
-  source = owner;
-  color.a = 0.2f;
-  color.r = 1.0f;
-  color.g = 1.0f;
-  color.b = 1.0f;
-  pad_A0 = 0;
-  collisionBody.offset.x = 0.0f;
-  collisionBody.offset.y = 0.0f;
-  collisionBody.offset.z = 0.0f;
-  collisionBody.radius = 10.0f;
-  collisionBody.half_width = 1.0f;
-  collisionBody.shape = 0;
-  collisionBody.flags = 0x40107;
-  target = new TObjCollidable(this);
-  if (target != NULL)
-  {
-    init_collision_body_parts(target, &collisionBody, 1);
-  }
-  show_effects = 1;
-  if (source != NULL && source->get_entity_id() < 4 && (source->actorFlags & 0x02000000))
-  {
-    show_effects = 0;
-  }
+    m_name = class_name;
+    sourceId = NO_ENTITY_ID;
+    VecCopy(&position, pos);
+    if (level < 0) {
+        this->level = 0;
+    } else if (level >= 30) {
+        this->level = 30;
+    } else {
+        this->level = level;
+    }
+    band = get_technique_level_tier(this->level);
+    speed = 3.0f;
+    lifetime = 90.0f;
+    scale.x = 1.0f;
+    scale.y = 1.0f;
+    scale.z = 1.0f;
+    source = owner;
+    color.a = 0.2f;
+    color.r = 1.0f;
+    color.g = 1.0f;
+    color.b = 1.0f;
+    pad_A0 = 0;
+    collisionBody.offset.x = 0.0f;
+    collisionBody.offset.y = 0.0f;
+    collisionBody.offset.z = 0.0f;
+    collisionBody.radius = 10.0f;
+    collisionBody.half_width = 1.0f;
+    collisionBody.shape = 0;
+    collisionBody.flags = 0x40107;
+    target = new TObjCollidable(this);
+    if (target != NULL) {
+        init_collision_body_parts(target, &collisionBody, 1);
+    }
+    show_effects = 1;
+    if (source != NULL && source->get_entity_id() < 4 && (source->actorFlags & 0x02000000)) {
+        show_effects = 0;
+    }
 }
 
 TTecPlayerInfluence::~TTecPlayerInfluence() {
-    if (target != NULL) { free_collision_body_parts(target); }
+    if (target != NULL) {
+        free_collision_body_parts(target);
+    }
 }
-
 
 void TTecPlayerInfluence::run_task() {
     sync_collision_radius();
     this->tick_lifetime();
 }
 
-void TTecPlayerInfluence::sync_collision_radius() { collisionBody.radius = scale.x; }
+void TTecPlayerInfluence::sync_collision_radius() {
+    collisionBody.radius = scale.x;
+}
 
 void TTecPlayerInfluence::tick_lifetime() {
     age++;
@@ -92,7 +87,7 @@ void TTecPlayerInfluence::tick_lifetime() {
 }
 
 void TTecPlayerInfluence::render() {
-    Vec target = {50.0f, 50.0f, 50.0f};
+    Vec target = { 50.0f, 50.0f, 50.0f };
     approach_vector_in_place(&scale, &target, 2.7f);
     debug_draw_sphere(&position, &color, scale.x);
 }
@@ -116,7 +111,8 @@ void TTecPlayerInfluence::deliver_technique_to_party_targets() {
     }
 }
 
-const s32 support_tec_range_effect_id_table[4] = {493, 505, 506, 507};
+const s32 support_tec_range_effect_id_table[4] = { 493, 505, 506, 507 };
+
 void TTecPlayerInfluence::spawn_support_tec_range_effect() {
     s16 kind;
     Vec pos;
@@ -155,7 +151,7 @@ void TTecPlayerInfluence::spawn_support_tec_range_effect() {
         }
         distanceBand = TTecCtrl::classify_distance_band(kind, level, sourceId);
         {
-            SupportEffectParticles fx = {{NULL, NULL, NULL}};
+            SupportEffectParticles fx = { { NULL, NULL, NULL } };
             fx.w[0] = spawn_particle_effect(&pos, support_tec_range_effect_id_table[distanceBand]);
             if (distanceBand == 3) {
                 fx.w[1] = spawn_particle_effect(&pos, 498);
@@ -189,4 +185,3 @@ void TTecPlayerInfluence::spawn_support_tec_range_effect() {
         }
     }
 }
-

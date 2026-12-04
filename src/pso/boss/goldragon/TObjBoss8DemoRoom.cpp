@@ -16,9 +16,9 @@
 
 __declspec(section ".data") const char *bm_obj_boss8_demoroom_model_names[2] = { "fe_obj_cyl_soto.nj", NULL };
 const char *bm_obj_boss8_demoroom_motion_names[1] = { NULL };
-BmlResourceDescriptor TObjBoss8DemoRoom::resource_desc = {
-    "bm_obj_boss8_demoroom.bml", bm_obj_boss8_demoroom_model_names, bm_obj_boss8_demoroom_motion_names, 1, 0
-};
+BmlResourceDescriptor TObjBoss8DemoRoom::resource_desc = { "bm_obj_boss8_demoroom.bml",
+                                                           bm_obj_boss8_demoroom_model_names,
+                                                           bm_obj_boss8_demoroom_motion_names, 1, 0 };
 const char *TObjBoss8DemoRoom::name = "TObjBoss8DemoRoom";
 
 BmlResource *TObjBoss8DemoRoom::shared_resource_object;
@@ -41,12 +41,16 @@ void TObjBoss8DemoRoom::free_static_instance() {
 TObjBoss8DemoRoom::TObjBoss8DemoRoom(TObject *parent) : TObject(parent) {
     m_name = TObjBoss8DemoRoom::name;
 }
+
 TObjBoss8DemoRoom::~TObjBoss8DemoRoom() {}
 
 // Scrolls the UVs of the room model's first two child meshes.
 void TObjBoss8DemoRoom::run_task() {
-    scroll_chunk_plist_uvs(TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->chunk_model->polygon_list, 0, 1, 3);
-    scroll_chunk_plist_uvs(TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->sibling->chunk_model->polygon_list, 0, 20, 1);
+    scroll_chunk_plist_uvs(TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->chunk_model->polygon_list,
+                           0, 1, 3);
+    scroll_chunk_plist_uvs(
+        TObjBoss8DemoRoom::shared_resource_object->models[0].model->child->sibling->chunk_model->polygon_list, 0, 20,
+        1);
     TBoss8Dragon *leader = get_boss8_dragon_part(0);
     if ((leader != NULL) && leader->has_appeared()) {
         this->queue_destruction();

@@ -5,7 +5,6 @@
 #include "pso/technique/TTecCircle.h"
 #include "pso/player/TargetCursorList.h"
 
-
 struct TTecRaFoie : public TTecCircle {
     // Declared first: it is the key function, which puts the vtable in .data as in the original.
     virtual void run_task();
@@ -15,8 +14,8 @@ struct TTecRaFoie : public TTecCircle {
     virtual ~TTecRaFoie();
     TTecRaFoie(TObjBase *source, Vec *origin, Vec *pos, s32 level);
     TTecRaFoie(TObjBase *source, Vec *origin, TargetCursorList *list, s32 level);
-    TargetCursorList m_targets;  // the targets the list constructor copies
-    s32 bursts_in_place;              // 1: bursts where it was cast (the Vec constructor), 0: on its first target
+    TargetCursorList m_targets; // the targets the list constructor copies
+    s32 bursts_in_place;        // 1: bursts where it was cast (the Vec constructor), 0: on its first target
     void calc_area_parameters();
     virtual void render();
     void update_detonation(Vec *pos);

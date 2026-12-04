@@ -49,35 +49,39 @@ struct TBoss2Mine : public TObjEneDD {
     static void load_resources();
     static void free_resources();
 
-    u32 mine_flags;            // 1 hidden, 2 on the ground (shadow), 4 flashing, 0x100 launch requested
+    u32 mine_flags; // 1 hidden, 2 on the ground (shadow), 4 flashing, 0x100 launch requested
     Vec target_pos;
     Vec throw_dir;
-    s32 spike_angle;           // how far the eight spikes are opened
+    s32 spike_angle; // how far the eight spikes are opened
     f32 blast_scale;
-    u32 flash_level;           // flash colour, 0..255 in the high half
+    u32 flash_level; // flash colour, 0..255 in the high half
     f32 pulse;
     f32 pulse_step;
     s32 pulse_wait;
     s32 pulse_interval;
-    s32 pulse_phase;           // 0 brightening, 1 fading, 2 waiting, 3 off
+    s32 pulse_phase; // 0 brightening, 1 fading, 2 waiting, 3 off
     s32 step;
     s32 timer;
     s32 pad_3d0;
     u8 pad_3D4[0x4];
     s32 tilt;
+
     union {
-        f32 throw_distance;    // the floor mine (TBoss2FloorMine)
-        f32 launch_speed;      // the launched mine (TBoss2TargetMine)
+        f32 throw_distance; // the floor mine (TBoss2FloorMine)
+        f32 launch_speed;   // the launched mine (TBoss2TargetMine)
     };
+
     union {
         f32 throw_distance_left;
         f32 homing_weight;
     };
-    f32 drop_distance;         // distance left when the thrown mine starts to fall
+
+    f32 drop_distance; // distance left when the thrown mine starts to fall
     f32 fall_speed;
     f32 throw_speed;
     static const char *name;
 };
+
 LAYOUT_ASSERT(TBoss2Mine_size, sizeof(TBoss2Mine) == 0x3F0);
 
 #endif

@@ -59,7 +59,7 @@
 #include "ArrayCount.h"
 
 void bringer_render_node_callback(NJS_OBJECT *);
-EnemyMoveParams bringer_init_params = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};
+EnemyMoveParams bringer_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 // The body (init_model) and the two blade bodies of the attack collider, which the slash moves
 // onto the sampled blade points (update_attack_child).
 CollisionBody bringer_collision_bodies[3] = {
@@ -68,39 +68,20 @@ CollisionBody bringer_collision_bodies[3] = {
     { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x9D03, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 // The Bringer's model and motions, and the archive that holds them.
-__declspec(section ".data") const char *bm_ene_df2_bringer_model_names[2] = {
-    "bm8_s_kb_body.nj",
-    NULL
-};
+__declspec(section ".data") const char *bm_ene_df2_bringer_model_names[2] = { "bm8_s_kb_body.nj", NULL };
 const char *bm_ene_df2_bringer_motion_names[12] = {
-    "beam_bm8_s_kb_body.njm",
-    "cold_bm8_s_kb_body.njm",
-    "damage_bm8_s_kb_body.njm",
-    "dead_bm8_s_kb_body.njm",
-    "hoe_bm8_s_kb_body.njm",
-    "kamae_bm8_s_kb_body.njm",
-    "kiri_bm8_s_kb_body.njm",
-    "run_bm8_s_kb_body.njm",
-    "tpkyu_bm8_s_kb_body.njm",
-    "wait_bm8_s_kb_body.njm",
-    "walk_bm8_s_kb_body.njm",
-    NULL
+    "beam_bm8_s_kb_body.njm",  "cold_bm8_s_kb_body.njm",  "damage_bm8_s_kb_body.njm", "dead_bm8_s_kb_body.njm",
+    "hoe_bm8_s_kb_body.njm",   "kamae_bm8_s_kb_body.njm", "kiri_bm8_s_kb_body.njm",   "run_bm8_s_kb_body.njm",
+    "tpkyu_bm8_s_kb_body.njm", "wait_bm8_s_kb_body.njm",  "walk_bm8_s_kb_body.njm",   NULL
 };
-BmlResourceDescriptor bm_ene_df2_bringer_resource_descriptor = {
-    "bm_ene_df2_bringer.bml", bm_ene_df2_bringer_model_names, bm_ene_df2_bringer_motion_names, 1, 11
-};
+BmlResourceDescriptor bm_ene_df2_bringer_resource_descriptor = { "bm_ene_df2_bringer.bml",
+                                                                 bm_ene_df2_bringer_model_names,
+                                                                 bm_ene_df2_bringer_motion_names, 1, 11 };
 TObjMotionAction bringer_motion_actions[11] = {
-    { MOTION_MODE_LOOP, 0, 9, 0.8f, 0 },
-    { MOTION_MODE_LOOP, 0, 10, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 7, 1.0f, 0 },
-    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 },
-    { MOTION_MODE_ONCE, 0, 6, 0.6f, 0 },
-    { MOTION_MODE_ONCE, 0, 0, 0.6f, 0 },
-    { MOTION_MODE_ONCE, 0, 2, 0.7f, 0 },
-    { MOTION_MODE_ONCE, 0, 5, 0.6f, 0 },
-    { MOTION_MODE_LOOP, 0, 1, 0.6f, 0 },
-    { MOTION_MODE_ONCE, 0, 8, 0.4f, 0 },
-    { MOTION_MODE_ONCE, 0, 3, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 9, 0.8f, 0 }, { MOTION_MODE_LOOP, 0, 10, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 7, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 }, { MOTION_MODE_ONCE, 0, 6, 0.6f, 0 },  { MOTION_MODE_ONCE, 0, 0, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 2, 0.7f, 0 }, { MOTION_MODE_ONCE, 0, 5, 0.6f, 0 },  { MOTION_MODE_LOOP, 0, 1, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 8, 0.4f, 0 }, { MOTION_MODE_ONCE, 0, 3, 0.6f, 0 },
 };
 
 #include <stddef.h>
@@ -149,89 +130,90 @@ StripBufferPair *df2_bringer_uv_scroll_buffer;
 Vec bringer_camera_ctrl_target_vec;
 
 const char *df2_bringer_name = "TObjEneDf2Bringer";
-s32 TItem::get_item_id() { return (s32)this->item_id; }
 
-
-void TObjEneDf2Bringer::load_resources() {
-  Vec offs[4];
-  s32 ids[4];
-  Vec a;
-  Vec d;
-  void *o;
-  Vec *p3;
-  s32 n;
-  Vec *seg;
-  Vec *p1;
-  s32 i;
-  f32 len;
-  f32 s2;
-  f32 s1;
-  s32 j;
-  bringer_camera_ctrl_target_vec.x = 0.0f;
-  bringer_camera_ctrl_target_vec.y = 0.0f;
-  bringer_camera_ctrl_target_vec.z = 0.0f;
-  if (TObjEneDD::check_v2_mode())
-  {
-    TObjEneDf2Bringer::resource_bundle = load_enemy_bml_resource_named(&bm_ene_df2_bringer_resource_descriptor, "bm_ene_df2_bringer_a.bml");
-  }
-  else
-  {
-    TObjEneDf2Bringer::resource_bundle = load_enemy_bml_resource(&bm_ene_df2_bringer_resource_descriptor);
-  }
-  bringer_boss_stats_handle = register_boss(13);
-  bringer_boss_stats_ptr_b = dispatch_shared_handler_b(13);
-  bringer_object_handle = register_object(13);
-  df2_bringer_params = (BringerParameters *)dispatch_shared_handler_a(13);
-  df2_bringer_render_node_index = 0;
-  df2_bringer_render_rotation_x = 0;
-  df2_bringer_render_point_cursor = 0;
-  TObjEneDf2Bringer::set_entry_value_clamped(4, df2_bringer_params->action4_speed);
-  TObjEneDf2Bringer::set_entry_value_clamped(5, df2_bringer_params->action5_speed);
-  SampledMotionPoints *sampled = new SampledMotionPoints(4, 7.0f, 14.0f, bringer_motion_actions[4].speed);
-  df2_bringer_trail_buffer = sampled;
-  {
-    ids[0] = 0x1A;
-    ids[1] = 0x1A;
-    ids[2] = 0x1E;
-    ids[3] = 0x1E;
-    for (i = 0; i < ARRAY_COUNT(offs); i++)
-    {
-      offs[i].x = 0.0f;
-      offs[i].y = 0.0f;
-      offs[i].z = 0.0f;
-    }
-
-    sampled->sample(TObjEneDf2Bringer::resource_bundle->models[0].model, (NJS_MOTION *)TObjEneDf2Bringer::resource_bundle->motions[bringer_motion_actions[4].motion].motion, ids, offs);
-  }
-  n = df2_bringer_trail_buffer->sample_count;
-  seg = df2_bringer_trail_buffer->points;
-  for (j = 0; j < n; seg += 4, j++)
-  {
-    VecCopy(&a, &seg[0]);
-    VecCopy(&d, &seg[2]);
-    subtract_vector(&d, &a);
-    len = normalize_vector_safe(&d);
-    p1 = &seg[1];
-    s1 = 0.4f * len;
-    VecCopy(p1, &a);
-    p1->x = __fmadds(d.x, s1, p1->x);
-    p1->y = __fmadds(d.y, s1, p1->y);
-    p1->z = __fmadds(d.z, s1, p1->z);
-    p3 = &seg[3];
-    s2 = 0.7f * len;
-    VecCopy(p3, &a);
-    p3->x = __fmadds(d.x, s2, p3->x);
-    p3->y = __fmadds(d.y, s2, p3->y);
-    p3->z = __fmadds(d.z, s2, p3->z);
-  }
-  df2_bringer_uv_scroll_buffer = new StripBufferPair(TObjEneDf2Bringer::resource_bundle->models[0].model, 1);
-  init_bringer_effect_tables();
-  {
-    NpcAnimationBinding sp = { TObjEneDf2Bringer::resource_bundle->motions, bringer_motion_actions, 0, 1, 11 };
-    TObjNpcEnemy::register_animated_chunk((s16)0x16, TObjEneDf2Bringer::resource_bundle->models[0].model, TObjEneDf2Bringer::resource_bundle->models[0].texlist, &sp, 7.0f, 0.0f);
-  }
+s32 TItem::get_item_id() {
+    return (s32)this->item_id;
 }
 
+void TObjEneDf2Bringer::load_resources() {
+    Vec offs[4];
+    s32 ids[4];
+    Vec a;
+    Vec d;
+    void *o;
+    Vec *p3;
+    s32 n;
+    Vec *seg;
+    Vec *p1;
+    s32 i;
+    f32 len;
+    f32 s2;
+    f32 s1;
+    s32 j;
+    bringer_camera_ctrl_target_vec.x = 0.0f;
+    bringer_camera_ctrl_target_vec.y = 0.0f;
+    bringer_camera_ctrl_target_vec.z = 0.0f;
+    if (TObjEneDD::check_v2_mode()) {
+        TObjEneDf2Bringer::resource_bundle =
+            load_enemy_bml_resource_named(&bm_ene_df2_bringer_resource_descriptor, "bm_ene_df2_bringer_a.bml");
+    } else {
+        TObjEneDf2Bringer::resource_bundle = load_enemy_bml_resource(&bm_ene_df2_bringer_resource_descriptor);
+    }
+    bringer_boss_stats_handle = register_boss(13);
+    bringer_boss_stats_ptr_b = dispatch_shared_handler_b(13);
+    bringer_object_handle = register_object(13);
+    df2_bringer_params = (BringerParameters *)dispatch_shared_handler_a(13);
+    df2_bringer_render_node_index = 0;
+    df2_bringer_render_rotation_x = 0;
+    df2_bringer_render_point_cursor = 0;
+    TObjEneDf2Bringer::set_entry_value_clamped(4, df2_bringer_params->action4_speed);
+    TObjEneDf2Bringer::set_entry_value_clamped(5, df2_bringer_params->action5_speed);
+    SampledMotionPoints *sampled = new SampledMotionPoints(4, 7.0f, 14.0f, bringer_motion_actions[4].speed);
+    df2_bringer_trail_buffer = sampled;
+    {
+        ids[0] = 0x1A;
+        ids[1] = 0x1A;
+        ids[2] = 0x1E;
+        ids[3] = 0x1E;
+        for (i = 0; i < ARRAY_COUNT(offs); i++) {
+            offs[i].x = 0.0f;
+            offs[i].y = 0.0f;
+            offs[i].z = 0.0f;
+        }
+
+        sampled->sample(
+            TObjEneDf2Bringer::resource_bundle->models[0].model,
+            (NJS_MOTION *)TObjEneDf2Bringer::resource_bundle->motions[bringer_motion_actions[4].motion].motion, ids,
+            offs);
+    }
+    n = df2_bringer_trail_buffer->sample_count;
+    seg = df2_bringer_trail_buffer->points;
+    for (j = 0; j < n; seg += 4, j++) {
+        VecCopy(&a, &seg[0]);
+        VecCopy(&d, &seg[2]);
+        subtract_vector(&d, &a);
+        len = normalize_vector_safe(&d);
+        p1 = &seg[1];
+        s1 = 0.4f * len;
+        VecCopy(p1, &a);
+        p1->x = __fmadds(d.x, s1, p1->x);
+        p1->y = __fmadds(d.y, s1, p1->y);
+        p1->z = __fmadds(d.z, s1, p1->z);
+        p3 = &seg[3];
+        s2 = 0.7f * len;
+        VecCopy(p3, &a);
+        p3->x = __fmadds(d.x, s2, p3->x);
+        p3->y = __fmadds(d.y, s2, p3->y);
+        p3->z = __fmadds(d.z, s2, p3->z);
+    }
+    df2_bringer_uv_scroll_buffer = new StripBufferPair(TObjEneDf2Bringer::resource_bundle->models[0].model, 1);
+    init_bringer_effect_tables();
+    {
+        NpcAnimationBinding sp = { TObjEneDf2Bringer::resource_bundle->motions, bringer_motion_actions, 0, 1, 11 };
+        TObjNpcEnemy::register_animated_chunk((s16)0x16, TObjEneDf2Bringer::resource_bundle->models[0].model,
+                                              TObjEneDf2Bringer::resource_bundle->models[0].texlist, &sp, 7.0f, 0.0f);
+    }
+}
 
 void *TObjEneDf2Bringer::create(EnemyPlacement *set_data) {
     void *o = new TObjEneDf2Bringer(tl_04, set_data);
@@ -255,11 +237,10 @@ void TObjEneDf2Bringer::free_resources() {
 }
 
 void TObjEneDf2Bringer::set_entry_value_clamped(s32 index, f32 speed) {
-  if (speed < 0.1f)
-  {
-    speed = 0.1f;
-  }
-  bringer_motion_actions[index].speed = speed;
+    if (speed < 0.1f) {
+        speed = 0.1f;
+    }
+    bringer_motion_actions[index].speed = speed;
 }
 
 TObjEneDf2Bringer::TObjEneDf2Bringer(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
@@ -359,9 +340,13 @@ void TObjEneDf2Bringer::run_task() {
     render_minimap_dot();
 }
 
-void TObjEneDf2Bringer::refresh_target() {  }
+void TObjEneDf2Bringer::refresh_target() {}
 
-void TObjEneDf2Bringer::run_death_reaction() { if (mode != 10) { TObjEneDD::transition_enemy_state(10); } }
+void TObjEneDf2Bringer::run_death_reaction() {
+    if (mode != 10) {
+        TObjEneDD::transition_enemy_state(10);
+    }
+}
 
 void TObjEneDf2Bringer::run_hit_reaction() {
     if ((mode != 9) && (mode != 8)) {
@@ -376,7 +361,7 @@ void TObjEneDf2Bringer::run_hit_reaction() {
     }
 }
 
-void TObjEneDf2Bringer::run_miss_reaction() {  }
+void TObjEneDf2Bringer::run_miss_reaction() {}
 
 void TObjEneDf2Bringer::set_effect_pos_above_self() {
     VecCopy(&body_center, &position);
@@ -384,9 +369,9 @@ void TObjEneDf2Bringer::set_effect_pos_above_self() {
     VecCopy(&center, &body_center);
 }
 
-void TObjEneDf2Bringer::update_body_colliders() {  }
+void TObjEneDf2Bringer::update_body_colliders() {}
 
-void TObjEneDf2Bringer::apply_parameters() {  }
+void TObjEneDf2Bringer::apply_parameters() {}
 
 // The slash: from the swing's start frame to frame 13 the attack collider follows the blade
 // points sampled from the motion and hits through attack_history.
@@ -509,8 +494,7 @@ s32 TObjEneDf2Bringer::target_farthest_visible_player() {
         player = TObjPlayer::get_player_data(i);
         if (player->is_alive()) {
             dist = horizontal_distance_squared(&body_center, &player->position);
-            if (dist < 90000.0f && dist > best &&
-                csnLookAt(&body_center, &player->body_center) == NULL) {
+            if (dist < 90000.0f && dist > best && csnLookAt(&body_center, &player->body_center) == NULL) {
                 id = player->get_entity_id();
                 best = dist;
             }
@@ -647,7 +631,8 @@ void TObjEneDf2Bringer::update_hidden_state(s32 reason) {
         if (((s32)this->update_linked_position(300.0f)) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
-            this->rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float((f64) this->destination_direction.x, (f64) this->destination_direction.z));
+            this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float((f64)this->destination_direction.x,
+                                                                    (f64)this->destination_direction.z));
             this->transition_enemy_state(2);
         }
     case 5:
@@ -761,7 +746,6 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
     }
 }
 
-
 // The approach: walks toward the target, charges when it is farther than rush_distance and
 // slashes once it is within attack_distance and facing it.
 void TObjEneDf2Bringer::update_walk_state(s32 reason) {
@@ -795,7 +779,8 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
         }
         ang = (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
         rotation.y = approach_angle_limited(rotation.y, ang, 0x300);
-        twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, ANGLE_DEGREES(45));
+        twist_angle =
+            TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, ang, 0x200, ANGLE_DEGREES(45));
         prm = df2_bringer_params;
         if (destination_distance <= (f32)prm->attack_distance) {
             t = destination_direction.z * cos_table_lookup(rotation.y);
@@ -856,14 +841,18 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
                 enemy_copy_target_destination();
                 update_velocity();
             }
-            rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x280);
-            twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, rotation.y, 0x200, ANGLE_DEGREES(45));
+            rotation.y = approach_angle_limited(
+                rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)),
+                0x280);
+            twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(rotation.y, twist_angle, rotation.y, 0x200,
+                                                                     ANGLE_DEGREES(45));
             check_collisions();
             break;
         case 1:
             spawn_particle_if_in_band();
             hit = 0;
-            if (enemy_probe_wall_ahead(destination_direction.x, destination_direction.z, 30.0f * df2_bringer_params->rush_speed) != 0) {
+            if (enemy_probe_wall_ahead(destination_direction.x, destination_direction.z,
+                                       30.0f * df2_bringer_params->rush_speed) != 0) {
                 hit = 1;
             }
             move_clamped_on_ground(destination_direction.x, destination_direction.z, df2_bringer_params->rush_speed);
@@ -923,7 +912,6 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
         break;
     }
 }
-
 
 // The slash: sweeps the trail between the sampled blade points and hits through
 // update_attack_child, then waits slash_recover_frames.
@@ -1071,7 +1059,8 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                 if (target_farthest_visible_player() != 0) {
                     enemy_copy_target_destination();
                     update_velocity();
-                    target_angle = (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
+                    target_angle =
+                        (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
                     step = 1;
                     requested_action = 1;
                 } else {
@@ -1120,7 +1109,8 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
                         if (target_farthest_visible_player() != 0) {
                             enemy_copy_target_destination();
                             update_velocity();
-                            target_angle = (u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
+                            target_angle = (u16)(s32)(RADIANS_TO_ANGLE *
+                                                      atan2_float(destination_direction.x, destination_direction.z));
                             step = 1;
                             requested_action = 1;
                         } else {
@@ -1357,7 +1347,11 @@ void TObjEneDf2Bringer::render() {
 
 #pragma pop
 
-void TObjEneDf2Bringer::run_demo_task() { if (get_target_info() != 0) { apply_parameters(); } }
+void TObjEneDf2Bringer::run_demo_task() {
+    if (get_target_info() != 0) {
+        apply_parameters();
+    }
+}
 
 void TObjEneDf2Bringer::render_demo() {
     f32 frame;

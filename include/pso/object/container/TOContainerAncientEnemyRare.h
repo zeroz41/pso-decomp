@@ -13,7 +13,6 @@ struct TOContainerAncientEnemyRare : public TOContainerAncientEnemy {
 
 LAYOUT_ASSERT(TOContainerAncientEnemyRare_size, sizeof(TOContainerAncientEnemyRare) == 0x368);
 
-
 // --- C functions defined in TOContainerAncientEnemyRare.cpp ---
 // --- end of C functions
 

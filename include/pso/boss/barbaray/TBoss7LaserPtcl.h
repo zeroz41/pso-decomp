@@ -7,7 +7,6 @@
 
 class TParticleCtrl;
 
-
 struct TBoss7LaserPtcl : public TObject {
     TBoss7LaserPtcl(TObject *parent, Vec *origin, Vec *target);
     virtual ~TBoss7LaserPtcl();

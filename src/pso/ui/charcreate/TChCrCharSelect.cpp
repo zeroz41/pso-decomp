@@ -24,11 +24,11 @@ s32 TChCrCharSelect::selected_char_index = -1;
 s32 TChCrCharSelect::selected_slot_index = -1;
 s32 TChCrCharSelect::input_mode;
 
-const ClassGroupRange char_select_class_group_range_table[3] = {{0, 3}, {4, 7}, {8, 11}};
-const vec2f char_select_icon_position = {606.0f, 52.0f};
-const s32 char_select_icon_ids_mode1[2] = {0, 4};
-const int char_select_class_id_table[12] = {0, 1, 2, 9, 3, 11, 4, 5, 10, 6, 7, 8};
-const s32 char_select_icon_ids_mode0[1] = {4};
+const ClassGroupRange char_select_class_group_range_table[3] = { { 0, 3 }, { 4, 7 }, { 8, 11 } };
+const vec2f char_select_icon_position = { 606.0f, 52.0f };
+const s32 char_select_icon_ids_mode1[2] = { 0, 4 };
+const int char_select_class_id_table[12] = { 0, 1, 2, 9, 3, 11, 4, 5, 10, 6, 7, 8 };
+const s32 char_select_icon_ids_mode0[1] = { 4 };
 
 void TChCrCharSelect::init_and_create(TObject *parent) {
     TChCrCharSelect::selected_char_index = -1;
@@ -57,12 +57,20 @@ TChCrCharSelect::TChCrCharSelect(TObject *parent) : TObject(parent) {
 
 TChCrCharSelect::~TChCrCharSelect() {}
 
-void TChCrCharSelect::init_widgets() { TChCrTagOccupation::create_all(); TChCrTagName::create_all(); create_all_ch_cr_tag_headers(); TChCrTagPlBack::create_default(); TChCrTagPlGraphic::create_matching_tags(); TChCrTagInformation::create_default(); }
+void TChCrCharSelect::init_widgets() {
+    TChCrTagOccupation::create_all();
+    TChCrTagName::create_all();
+    create_all_ch_cr_tag_headers();
+    TChCrTagPlBack::create_default();
+    TChCrTagPlGraphic::create_matching_tags();
+    TChCrTagInformation::create_default();
+}
 
 void TChCrCharSelect::run_task() {
     reset_proportions();
     static void (TChCrCharSelect::*tbl[3])() = {
-        &TChCrCharSelect::handle_cursor_input, &TChCrCharSelect::handle_menu_input,
+        &TChCrCharSelect::handle_cursor_input,
+        &TChCrCharSelect::handle_menu_input,
         &TChCrCharSelect::tick_and_apply_selection,
     };
     (this->*tbl[TChCrCharSelect::input_mode])();
@@ -134,8 +142,11 @@ void TChCrCharSelect::tick_and_apply_selection() {
     delay = apply_delay - 1;
     apply_delay = delay;
     if (delay <= 0) {
-        character_appearance_fields = (CharacterAppearanceFields *)&TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
-        copy_player_visual_record((disp_data_part2 *)character_appearance_fields, (disp_data_part2 *)get_class_appearance_preset(get_char_select_class_id(TChCrCharSelect::selected_slot_index)));
+        character_appearance_fields =
+            (CharacterAppearanceFields *)&TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
+        copy_player_visual_record((disp_data_part2 *)character_appearance_fields,
+                                  (disp_data_part2 *)get_class_appearance_preset(
+                                      get_char_select_class_id(TChCrCharSelect::selected_slot_index)));
         character_appearance_fields->section = -1;
         character_appearance_fields->name[0] = 0;
         TCharaMaking::create(tl_03, character_appearance_fields);
@@ -161,4 +172,6 @@ void TChCrCharSelect::wrap_slot_index_to_range() {
     }
 }
 
-int get_char_select_class_id(int index) { return char_select_class_id_table[index]; }
+int get_char_select_class_id(int index) {
+    return char_select_class_id_table[index];
+}

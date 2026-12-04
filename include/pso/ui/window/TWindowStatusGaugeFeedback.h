@@ -18,10 +18,10 @@ public:
 
     s16 shown;
     s16 timer;
-    u32 goal_color;        // the colour the text fades to (0x00RRGGBB in the low bytes)
-    NJS_ARGB fade_target;  // goal_color's channels as floats
+    u32 goal_color;       // the colour the text fades to (0x00RRGGBB in the low bytes)
+    NJS_ARGB fade_target; // goal_color's channels as floats
     NJS_ARGB fade_current;
-    NJS_ARGB fade_step;    // per-frame change, (target - current) / frames
+    NJS_ARGB fade_step; // per-frame change, (target - current) / frames
     s32 rising_color;
     s32 falling_color;
 
@@ -35,7 +35,10 @@ LAYOUT_ASSERT(TWindowStatusGaugeFeedback_size, sizeof(TWindowStatusGaugeFeedback
 
 // Four colour bytes: a goal colour's channels, or TWindowStatusGauge::color copied in whole.
 union ColorBytes {
-    struct { u8 r, g, b, a; } channels;
+    struct {
+        u8 r, g, b, a;
+    } channels;
+
     NJS_COLOR word;
 };
 

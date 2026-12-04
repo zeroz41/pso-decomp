@@ -13,6 +13,7 @@ public:
     virtual void render();
     s32 beat; // inferred: get_internet_beat() of the last run_task
 };
+
 LAYOUT_ASSERT(TGoGoBallGame_size, sizeof(TGoGoBallGame) == 0x20);
 
 #endif

@@ -79,7 +79,6 @@ void update_trade_partner();
 void update_battle_mode();
 void update_trade_proposal_state();
 
-
 // Trade window steps the lobby and the trade windows run.
 void apply_trade_items(u8 state);
 void cancel_trade();

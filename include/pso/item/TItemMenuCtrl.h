@@ -10,6 +10,7 @@ class TItemMenuCtrl : public TObject {
 public:
     TItemMenuCtrl(TObject *parent);
     virtual ~TItemMenuCtrl();
+
 public:
     static s32 query_flag(s32 flag_bit);
     static void open_menu(u32 menu);
@@ -21,7 +22,6 @@ public:
 
 LAYOUT_ASSERT(TItemMenuCtrlSize, sizeof(TItemMenuCtrl) == 0x20);
 LAYOUT_ASSERT(TItemMenuCtrlFlagsOffset, offsetof(TItemMenuCtrl, menu_flags) == 0x1C);
-
 
 struct Vec;
 struct StarLightParameters;

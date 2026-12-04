@@ -28,7 +28,8 @@ TTecKafun::TTecKafun(TObjBase *source, Vec *pos, s32 kind, s32 effect, s32 level
     }
 }
 
-TTecKafun::TTecKafun(TObjBase *source, Vec *pos, s32 kind, s32 effect, s32 second_effect, s32 level, f32 value, f32 radius)
+TTecKafun::TTecKafun(TObjBase *source, Vec *pos, s32 kind, s32 effect, s32 second_effect, s32 level, f32 value,
+                     f32 radius)
     : TTecCircle(source, pos, pos, level) {
     this->m_name = tec_kafun_class_name_ptr;
     this->hit_value = value;
@@ -63,17 +64,16 @@ void TTecKafun::run_task() {
     queue_destruction();
 }
 
-void TTecKafun::render() {  }
+void TTecKafun::render() {}
 
-TTecKafun::~TTecKafun() {
-
-}
+TTecKafun::~TTecKafun() {}
 
 void TTecKafun::create(TObjBase *source, Vec *pos, s32 kind, s32 effect, s32 level, f32 value, f32 radius) {
     new TTecKafun(source, pos, kind, effect, level, value, radius);
 }
 
-void TTecKafun::create(TObjBase *source, Vec *pos, s32 kind, s32 effect, s32 second_effect, f32 value, s32 level, f32 radius) {
+void TTecKafun::create(TObjBase *source, Vec *pos, s32 kind, s32 effect, s32 second_effect, f32 value, s32 level,
+                       f32 radius) {
     new TTecKafun(source, pos, kind, effect, second_effect, level, value, radius);
 }
 

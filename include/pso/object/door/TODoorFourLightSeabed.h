@@ -11,6 +11,7 @@ struct TODoorFourLightSeabed : public TODoorFourLightBase {
     virtual NJS_TEXLIST *get_unlit_textures();
     virtual NJS_TEXLIST *get_lit_textures();
 };
+
 LAYOUT_ASSERT(TODoorFourLightSeabed_size, sizeof(TODoorFourLightSeabed) == 0xFC);
 
 #endif

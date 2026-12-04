@@ -16,6 +16,7 @@ public:
     void destroy();
     s32 state; // 0x1C: the run_task table index
 };
+
 LAYOUT_ASSERT(TGbaAramUploadTask_size, sizeof(TGbaAramUploadTask) == 0x20);
 
 #endif

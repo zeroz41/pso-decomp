@@ -10,7 +10,7 @@ class TParticleCtrl;
 struct PhotonLaserParams {
     Vec pos;
     u8 pad_0C[0xC];
-    Vec dir;    // unit vector, scaled by speed
+    Vec dir; // unit vector, scaled by speed
     f32 range;
     f32 speed;
     f32 pad_2C;
@@ -33,7 +33,7 @@ public:
     u8 pad_360[0x4];
     TParticleCtrl *emitter;
     f32 timer;
-    u32 angle;     // spin around the fall line, in degrees
+    u32 angle; // spin around the fall line, in degrees
     u16 owner_id;
     u8 pad_372[0xE];
 };

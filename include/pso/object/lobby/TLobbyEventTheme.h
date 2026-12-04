@@ -32,6 +32,7 @@ public:
     u32 change_flags;
     s32 theme;
 };
+
 LAYOUT_ASSERT(TLobbyEventTheme_size, sizeof(TLobbyEventTheme) == 0x24);
 
 // The lobby texture list (obj_lobby_main.GVM), loaded and freed with the lobby.

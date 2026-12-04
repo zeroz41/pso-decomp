@@ -25,7 +25,8 @@
 
 const char *TBoss5GryphonLightningHorn::name = "TBoss5GryphonLightningHorn";
 
-TBoss5GryphonLightningHorn *TBoss5GryphonLightningHorn::spawn_ground_lightning(TObject *parent, Vec *pos, s32 rotation_y) {
+TBoss5GryphonLightningHorn *TBoss5GryphonLightningHorn::spawn_ground_lightning(TObject *parent, Vec *pos,
+                                                                               s32 rotation_y) {
     Vec position;
     f32 ground_height;
     CsnHit *hit;
@@ -45,7 +46,8 @@ TBoss5GryphonLightningHorn *TBoss5GryphonLightningHorn::spawn_ground_lightning(T
     return new TBoss5GryphonLightningHorn(parent, &position, rotation_y);
 }
 
-TBoss5GryphonLightningHorn::TBoss5GryphonLightningHorn(TObject *parent, Vec *pos, s32 rotation_y) : TBoss5GryphonLightning(parent, pos, 10.0f) {
+TBoss5GryphonLightningHorn::TBoss5GryphonLightningHorn(TObject *parent, Vec *pos, s32 rotation_y)
+    : TBoss5GryphonLightning(parent, pos, 10.0f) {
     m_name = TBoss5GryphonLightningHorn::name;
     this->rotation_y = rotation_y;
     velocity.x = 5.0f * sin_table_lookup(this->rotation_y);
@@ -108,6 +110,7 @@ void TBoss5GryphonLightningHorn::rebuild_lightning_segments() {
     }
     this->update_endpoints();
 }
+
 #pragma fp_contract reset
 
 void TBoss5GryphonLightningHorn::apply_lightning_effect() {
@@ -145,18 +148,18 @@ void TBoss5GryphonLightningHorn::apply_lightning_effect() {
     }
 }
 
-#define CHECK_DISTANCE_STEP() \
-    { \
-        f32 xx = d.x * d.x; \
-        f32 yy = d.y * d.y; \
-        f32 zz = d.z * d.z; \
-        if (newton_sqrtf(zz + (xx + yy)) <= dist) { \
-            return 0; \
-        } \
-        to->x = __fmadds(dir->x, dist, from->x); \
-        to->y = __fmadds(dir->y, dist, from->y); \
-        to->z = __fmadds(dir->z, dist, from->z); \
-        return 1; \
+#define CHECK_DISTANCE_STEP()                                                                                          \
+    {                                                                                                                  \
+        f32 xx = d.x * d.x;                                                                                            \
+        f32 yy = d.y * d.y;                                                                                            \
+        f32 zz = d.z * d.z;                                                                                            \
+        if (newton_sqrtf(zz + (xx + yy)) <= dist) {                                                                    \
+            return 0;                                                                                                  \
+        }                                                                                                              \
+        to->x = __fmadds(dir->x, dist, from->x);                                                                       \
+        to->y = __fmadds(dir->y, dist, from->y);                                                                       \
+        to->z = __fmadds(dir->z, dist, from->z);                                                                       \
+        return 1;                                                                                                      \
     }
 
 s32 TBoss5GryphonLightningHorn::clamp_to_segment(Vec *from, Vec *dir, Vec *to, f32 dist) {
@@ -181,6 +184,9 @@ s32 TBoss5GryphonLightningHorn::clamp_to_segment(Vec *from, Vec *dir, Vec *to, f
     }
     CHECK_DISTANCE_STEP()
 }
+
 #undef CHECK_DISTANCE_STEP
 
-void TBoss5GryphonLightningHorn::queue_destruction() { TObject::queue_destruction(); }
+void TBoss5GryphonLightningHorn::queue_destruction() {
+    TObject::queue_destruction();
+}

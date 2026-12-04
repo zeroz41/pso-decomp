@@ -56,25 +56,40 @@ struct QuestCommandTable {
     QuestCommand e[12];
 };
 
-struct StartOrUpdateGbaJoybootTable { s32 w[5]; };
+struct StartOrUpdateGbaJoybootTable {
+    s32 w[5];
+};
 
-struct InitialFloorTable { u32 w[FLOOR_COUNT]; };
+struct InitialFloorTable {
+    u32 w[FLOOR_COUNT];
+};
 
-struct BaInitialFloorTable { u32 w[FLOOR_COUNT]; };
+struct BaInitialFloorTable {
+    u32 w[FLOOR_COUNT];
+};
 
-union IntFloat { s32 i; f32 f; };
+union IntFloat {
+    s32 i;
+    f32 f;
+};
 
 struct SetQuestBoardHandlerEntry {
     u8 name[32];
     s32 v;
 };
 
-struct VaCallPair { s32 a; s32 b; };
+struct VaCallPair {
+    s32 a;
+    s32 b;
+};
 
 // Size of the window disp_msg_qb opens.
 extern NJS_POINT2 qb_message_window_size[];
 
-struct QuestNpcVisualRecord { s32 value; u8 remaining[76]; };
+struct QuestNpcVisualRecord {
+    s32 value;
+    u8 remaining[76];
+};
 
 struct RunToCoordMove {
     u16 f0;

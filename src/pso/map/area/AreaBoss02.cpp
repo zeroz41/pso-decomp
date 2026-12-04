@@ -12,7 +12,7 @@
 #include "pso/map/FloorWaveEvents.h"
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
-void (*boss2_tunnel_callbacks[2])(void) = {init_boss2_tunnel, free_boss2_tunnel};
+void (*boss2_tunnel_callbacks[2])(void) = { init_boss2_tunnel, free_boss2_tunnel };
 
 void debug_area_hook(s32 _w0) {}
 

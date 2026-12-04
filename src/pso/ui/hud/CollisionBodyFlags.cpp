@@ -34,11 +34,16 @@ s32 TObjCollidable::test_body_flag(s32 index, u16 client) {
 }
 
 void set_bodies_collision_flag(CollisionBody *arr, s32 n);
-void TObjCollidable::enable_all_bodies() { set_bodies_collision_flag(bodies, body_count); }
+
+void TObjCollidable::enable_all_bodies() {
+    set_bodies_collision_flag(bodies, body_count);
+}
 
 void clear_bodies_collision_flag(CollisionBody *arr, s32 n);
 
-void TObjCollidable::disable_all_bodies() { clear_bodies_collision_flag(bodies, body_count); }
+void TObjCollidable::disable_all_bodies() {
+    clear_bodies_collision_flag(bodies, body_count);
+}
 
 void set_bodies_collision_flag(CollisionBody *arr, s32 n) {
     s32 i;
@@ -67,6 +72,7 @@ void set_collision_body_team0(TObjCollidable *actor, CollisionBody *bodies, s32 
         bodies[index].flags |= 0x80000000;
     }
 }
-void load_main_cursor_resources() {  }
 
-void free_main_cursor_resources() {  }
+void load_main_cursor_resources() {}
+
+void free_main_cursor_resources() {}

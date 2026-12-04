@@ -8,8 +8,9 @@
 struct TObjEnvSoundGlobal : public TObjBase {
     TObjEnvSoundGlobal(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjEnvSoundGlobal();
-    f32 attenuation;   // set_params[1] clamped to -127..127
-    EnvSoundRow sound; // the area's table row, cue -1 for none; mode 1 plays at its position, 2 everywhere with the attenuation
+    f32 attenuation; // set_params[1] clamped to -127..127
+    // the area's table row, cue -1 for none; mode 1 plays at its position, 2 everywhere with the attenuation
+    EnvSoundRow sound;
     s32 setup_sound();
     // Copies an area table row (cue and mode) into an object's sound.
     static void copy_env_sound_row(EnvSoundRow *dst, EnvSoundRow *src);

@@ -86,7 +86,8 @@ int is_in_hunter_guild(int client_id) {
             if (kind != 0) {
                 TObjPlayer *view_player = get_player_by_client_id(player);
                 if (view_player != NULL) {
-                    if (test_pressed_buttons_packed(&controller_input_state.controllers[view_player->get_controller_port()], 4) &&
+                    if (test_pressed_buttons_packed(
+                            &controller_input_state.controllers[view_player->get_controller_port()], 4) &&
                         !THunterGuildWarning::is_active()) {
                         switch (kind) {
                         case 1:
@@ -121,7 +122,7 @@ void *handle_main_phase(TObjPlayer *player) {
         return THunterGuildSeqOffline::create(player);
     }
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        if ((s32) local_client_id == (s32) designated_client_id) {
+        if ((s32)local_client_id == (s32)designated_client_id) {
             return TLobby::create_tl05_object(player);
         }
         return create_lobby_object_05(player);
@@ -153,7 +154,9 @@ s32 get_guild_quest_list_stage(void) {
     }
 }
 
-int get_selected_quest_id() { return TQuestListOnline::get_selected_quest_id(); }
+int get_selected_quest_id() {
+    return TQuestListOnline::get_selected_quest_id();
+}
 
 #pragma push
 #pragma optimization_level 3
@@ -180,7 +183,8 @@ s32 THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
     for (j = 0; j < 4; j++) {
         if (client_id != j) {
             TObjPlayer *other = get_player_by_client_id(j);
-            if (other != NULL && xz_distance_squared((const Vec *)&self->position.x, (const Vec *)&other->position.x) > 22500.0f) {
+            if (other != NULL &&
+                xz_distance_squared((const Vec *)&self->position.x, (const Vec *)&other->position.x) > 22500.0f) {
                 result = 2;
             }
         }
@@ -194,6 +198,7 @@ s32 THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
     }
     return result;
 }
+
 #pragma pop
 
 THunterGuildWarning::THunterGuildWarning(TObject *object, s32 initial_mode) : TObject(object) {
@@ -225,13 +230,14 @@ void THunterGuildWarning::run_task() {
 
 void clear_windows(THunterGuildWarning *warning) {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(warning->windows); i++) warning->windows[i] = NULL;
+    for (i = 0; i < ARRAY_COUNT(warning->windows); i++)
+        warning->windows[i] = NULL;
 }
 
 // Opens the warning message windows for the local or remote players.
 void THunterGuildWarning::open_warning_windows(s32) {
-    f32 size[2] = {322.0f, 120.0f};
-    f32 scale[2] = {1.0f, 1.0f};
+    f32 size[2] = { 322.0f, 120.0f };
+    f32 scale[2] = { 1.0f, 1.0f };
     int text;
     s32 i;
     u16 id;
@@ -293,12 +299,16 @@ void THunterGuildWarning::close_windows() {
     } while (i < ARRAY_COUNT(windows));
 }
 
-void clear_guild_warning_on_quest_exit(void) { THunterGuildWarning::instance = 0; }
+void clear_guild_warning_on_quest_exit(void) {
+    THunterGuildWarning::instance = 0;
+}
 
-void clear_guild_warning_on_guild_exit(void) { THunterGuildWarning::instance = 0; }
+void clear_guild_warning_on_guild_exit(void) {
+    THunterGuildWarning::instance = 0;
+}
 
 s32 THunterGuildWarning::is_active() {
-    return (u8)((u8) (THunterGuildWarning::instance != 0));
+    return (u8)((u8)(THunterGuildWarning::instance != 0));
 }
 
 void THunterGuildWarning::create_instance(s32 mode) {
@@ -308,7 +318,8 @@ void THunterGuildWarning::create_instance(s32 mode) {
 }
 
 void THunterGuildWarning::queue_destruction() {
-    if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance != NULL) && THunterGuildWarning::instance->all_parents_unqueued_for_destruction()) {
+    if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance != NULL) &&
+        THunterGuildWarning::instance->all_parents_unqueued_for_destruction()) {
         THunterGuildWarning::instance->TObject::queue_destruction();
     }
 }

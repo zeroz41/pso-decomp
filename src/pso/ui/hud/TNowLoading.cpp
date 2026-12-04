@@ -12,9 +12,10 @@
 #include "pso/system/NinjaTypes.h"
 
 const char *now_loading_class_name = "TNowLoading";
-void TNowLoading::setup() {  }
 
-void TNowLoading::cleanup() {  }
+void TNowLoading::setup() {}
+
+void TNowLoading::cleanup() {}
 
 TNowLoading::TNowLoading(TObject *parent, Vec *pos) : TObject(parent) {
     Vec dir;
@@ -40,10 +41,22 @@ TNowLoading::TNowLoading(TObject *parent, Vec *pos) : TObject(parent) {
 }
 
 TNowLoading::~TNowLoading() {
-    if (this->m_particles[0] != NULL) { this->m_particles[0]->queue_destruction(); this->m_particles[0] = NULL; }
-    if (this->m_particles[1] != NULL) { this->m_particles[1]->queue_destruction(); this->m_particles[1] = NULL; }
-    if (this->m_particles[2] != NULL) { this->m_particles[2]->queue_destruction(); this->m_particles[2] = NULL; }
-    if (this->m_particles[3] != NULL) { this->m_particles[3]->queue_destruction(); this->m_particles[3] = NULL; }
+    if (this->m_particles[0] != NULL) {
+        this->m_particles[0]->queue_destruction();
+        this->m_particles[0] = NULL;
+    }
+    if (this->m_particles[1] != NULL) {
+        this->m_particles[1]->queue_destruction();
+        this->m_particles[1] = NULL;
+    }
+    if (this->m_particles[2] != NULL) {
+        this->m_particles[2]->queue_destruction();
+        this->m_particles[2] = NULL;
+    }
+    if (this->m_particles[3] != NULL) {
+        this->m_particles[3]->queue_destruction();
+        this->m_particles[3] = NULL;
+    }
 }
 
 void TNowLoading::run_task() {
@@ -83,4 +96,4 @@ void TNowLoading::run_task() {
     }
 }
 
-void TNowLoading::render() {  }
+void TNowLoading::render() {}

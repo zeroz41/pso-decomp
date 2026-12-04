@@ -28,22 +28,18 @@
 extern const char *bm_ply_photon_chair_model_names[3];
 extern const char *bm_ply_photon_chair_motion_names[3];
 extern BmlResourceDescriptor photon_chair_resource_descriptor;
-__declspec(section ".data") const char *bm_ply_photon_chair_model_names[3] = { "fs_obj_isu_meka.nj", "fs_obj_lobby_isu.nj", NULL };
-__declspec(section ".data") const char *bm_ply_photon_chair_motion_names[3] = { "fs_obj_isu_meka.njm", "fs_obj_lobby_isu.njm", NULL };
-BmlResourceDescriptor photon_chair_resource_descriptor = { "bm_ply_photon_chair.bml", bm_ply_photon_chair_model_names, bm_ply_photon_chair_motion_names, 2, 2 };
+__declspec(section ".data")
+const char *bm_ply_photon_chair_model_names[3] = { "fs_obj_isu_meka.nj", "fs_obj_lobby_isu.nj", NULL };
+__declspec(section ".data")
+const char *bm_ply_photon_chair_motion_names[3] = { "fs_obj_isu_meka.njm", "fs_obj_lobby_isu.njm", NULL };
+BmlResourceDescriptor photon_chair_resource_descriptor = { "bm_ply_photon_chair.bml", bm_ply_photon_chair_model_names,
+                                                           bm_ply_photon_chair_motion_names, 2, 2 };
 const char *TPlyPhotonChair::class_name = "TPlyPhotonChair";
 /* radar marker colour (a, r, g, b) per section id */
 const NJS_ARGB section_id_color_table[10] = {
-    { 1.0f, 0.2f, 0.6f, 0.2f },
-    { 1.0f, 0.0f, 1.0f, 0.3f },
-    { 1.0f, 0.0f, 1.0f, 1.0f },
-    { 1.0f, 0.0f, 0.0f, 1.0f },
-    { 1.0f, 0.7f, 0.0f, 1.0f },
-    { 1.0f, 1.0f, 0.7f, 0.7f },
-    { 1.0f, 0.5f, 0.0f, 0.0f },
-    { 1.0f, 1.0f, 0.5f, 0.0f },
-    { 1.0f, 0.6f, 0.5f, 0.0f },
-    { 1.0f, 1.0f, 1.0f, 1.0f },
+    { 1.0f, 0.2f, 0.6f, 0.2f }, { 1.0f, 0.0f, 1.0f, 0.3f }, { 1.0f, 0.0f, 1.0f, 1.0f }, { 1.0f, 0.0f, 0.0f, 1.0f },
+    { 1.0f, 0.7f, 0.0f, 1.0f }, { 1.0f, 1.0f, 0.7f, 0.7f }, { 1.0f, 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 0.5f, 0.0f },
+    { 1.0f, 0.6f, 0.5f, 0.0f }, { 1.0f, 1.0f, 1.0f, 1.0f },
 };
 
 void TPlyPhotonChair::free_instance() {
@@ -53,7 +49,9 @@ void TPlyPhotonChair::free_instance() {
     }
 }
 
-void TDrawableModel::reset() { model = NULL; }
+void TDrawableModel::reset() {
+    model = NULL;
+}
 
 TDrawableModel::TDrawableModel() {
     reset();
@@ -70,22 +68,44 @@ void TMotionModel::reset() {
 TMotionModel::TMotionModel() {
     reset();
 }
-void TDrawableModel::set_model(NJS_OBJECT *model) { this->model = model; }
 
-void TMotionModel::set_motion(NJS_MOTION *motion) { this->motion = motion; }
+void TDrawableModel::set_model(NJS_OBJECT *model) {
+    this->model = model;
+}
+
+void TMotionModel::set_motion(NJS_MOTION *motion) {
+    this->motion = motion;
+}
 
 void TMotionModel::set_frame_count_from_motion() {
     if (motion != NULL) {
         frame_count = motion->nbFrame;
     }
 }
-void TMotionModel::play_to_end() { state = 2; }
-void TMotionModel::set_speed(f32 speed) { this->speed = speed; }
-void MarkerColor::get_color(NJS_ARGB *out) { copy_argb(out, &color); }
-void TPlyPhotonChair::set_owner_id(s32 owner_id) { this->owner_id = owner_id; }
-u16 TPlyPhotonChair::get_owner_id() { return owner_id; }
 
-int TPlyPhotonChair::is_owner_seated() { return owner_dismounted == 0; }
+void TMotionModel::play_to_end() {
+    state = 2;
+}
+
+void TMotionModel::set_speed(f32 speed) {
+    this->speed = speed;
+}
+
+void MarkerColor::get_color(NJS_ARGB *out) {
+    copy_argb(out, &color);
+}
+
+void TPlyPhotonChair::set_owner_id(s32 owner_id) {
+    this->owner_id = owner_id;
+}
+
+u16 TPlyPhotonChair::get_owner_id() {
+    return owner_id;
+}
+
+int TPlyPhotonChair::is_owner_seated() {
+    return owner_dismounted == 0;
+}
 
 TPlyPhotonChair::TPlyPhotonChair(s32 owner_id, TObject *parent) : TObjBase(parent) {
     TObjPlayer *player;
@@ -111,6 +131,7 @@ TPlyPhotonChair::TPlyPhotonChair(s32 owner_id, TObject *parent) : TObjBase(paren
     meka_seat.set_speed(1.0f);
     meka_seat.play_to_end();
 }
+
 TPlyPhotonChair::~TPlyPhotonChair() {}
 
 extern "C" {
@@ -196,7 +217,6 @@ void TPlyPhotonChair::render() {
         }
     }
 }
-
 }
 
 BmlResource *TPlyPhotonChair::shared_model_resource;

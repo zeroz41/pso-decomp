@@ -20,15 +20,16 @@ public:
     s32 project_lightning_points(Vec *out, f32 *strip_widths, f32 *strip_heights);
     virtual void run_task();
     virtual void render();
+
 public:
     s32 calc_dominant_axis();
     void init_bolt_points();
     static void init_resources();
 
     Vec origin;
-    Vec direction;  // unit vector from origin to the far end; length holds the distance
+    Vec direction; // unit vector from origin to the far end; length holds the distance
     f32 length;
-    s32 point_count;  // at most 13
+    s32 point_count; // at most 13
     Vec base_points[13];
     Vec points[13];
     Vec jitter_dirs[13];
@@ -39,7 +40,7 @@ public:
     s32 idx;
     u32 decay;
     s32 start;
-    s16 frame;  // the texture row (frame & 7) and texture (frame & 8)
+    s16 frame; // the texture row (frame & 7) and texture (frame & 8)
     s16 active;
 };
 

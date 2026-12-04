@@ -19,7 +19,7 @@
 EquippedItemDrawQueue *equipped_weapon_draw_queue;
 EquippedItemDrawQueue *player_item_id_list;
 
-static const NJS_ARGB default_fade_color = {0.0f, 0.0f, 0.0f, 0.0f};
+static const NJS_ARGB default_fade_color = { 0.0f, 0.0f, 0.0f, 0.0f };
 
 EquippedItemDrawQueue::EquippedItemDrawQueue() {
     reset();
@@ -112,8 +112,7 @@ TEquippedWeaponDrawTask::TEquippedWeaponDrawTask(TObject *parent) : TObject(pare
     equipped_weapon_draw_queue->reset();
 }
 
-TEquippedWeaponDrawTask::~TEquippedWeaponDrawTask() {
-}
+TEquippedWeaponDrawTask::~TEquippedWeaponDrawTask() {}
 
 void TEquippedWeaponDrawTask::run_task() {
     NJS_OBJECT *model;
@@ -179,8 +178,7 @@ TEquippedItemDrawTask::TEquippedItemDrawTask(TObject *parent) : TObject(parent) 
     player_item_id_list->reset();
 }
 
-TEquippedItemDrawTask::~TEquippedItemDrawTask() {
-}
+TEquippedItemDrawTask::~TEquippedItemDrawTask() {}
 
 void TEquippedItemDrawTask::run_task() {
     player_item_id_list->reset();

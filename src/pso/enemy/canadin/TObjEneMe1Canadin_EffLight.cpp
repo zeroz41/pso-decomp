@@ -59,6 +59,7 @@ void TObjEneMe1Canadin_EffLineFade::render() {
 
 #pragma push
 #pragma opt_propagation off
+
 TObjEneMe1Canadin_EffLine::TObjEneMe1Canadin_EffLine(TObject *parent, Vec *from, Vec *to) : TObject(parent) {
     m_name = TObjEneMe1Canadin_EffLine::name;
     tracked_from = from;
@@ -69,6 +70,7 @@ TObjEneMe1Canadin_EffLine::TObjEneMe1Canadin_EffLine(TObject *parent, Vec *from,
     end_color = 0xFFFF0033;
     timer = 5.0f * ((1.0f / 32768.0f) * (f32)rand());
 }
+
 #pragma pop
 
 TObjEneMe1Canadin_EffLine::~TObjEneMe1Canadin_EffLine() {}

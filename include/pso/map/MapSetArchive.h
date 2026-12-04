@@ -10,14 +10,17 @@ struct MapSetEntry {
     const char *enemy_set_name;
     const char *decoration_set_name;
 };
+
 struct MapSetVariant {
     MapSetEntry *entries;
     s32 count;
 };
+
 struct MapSetArea {
     MapSetVariant *variants;
     s32 count;
 };
+
 struct MapSetModule {
     MapSetArea *areas;
 };

@@ -21,8 +21,8 @@ extern const vec2f name_tag_side_scale;
 extern const vec2f name_tag_cap_scale;
 extern const vec2f name_tag_label_scale;
 
-
 #pragma fp_contract on
+
 void TChCrTagName::draw_tag_sprites() {
     s32 id;
     f32 s;
@@ -65,6 +65,7 @@ void TChCrTagName::draw_tag_sprites() {
     pos.y += 3.0f;
     draw_ui_sprite_shaded(this->m_index + 87, &pos, &scale, depth, t2, bright);
 }
+
 #pragma fp_contract reset
 
 void TChCrTagName::draw_tag_frame() {
@@ -139,12 +140,12 @@ void TChCrTagName::draw_tag_sprite() {
     draw_ui_sprite_shaded(id, &pos, &scale, depth, t * t, __fmadds(0.75f, s * s, 0.25f));
 }
 
-__declspec(section ".rodata") const vec2f name_tag_back_scale = {9.625f, 1.0f};
-__declspec(section ".rodata") const vec2f name_tag_edge_scale = {28.25f, 1.0f};
-__declspec(section ".rodata") const vec2f name_tag_corner_scale = {1.0f, 1.0f};
-__declspec(section ".rodata") const vec2f name_tag_side_scale = {1.0f, 1.75f};
-__declspec(section ".rodata") const vec2f name_tag_cap_scale = {1.0f, 3.75f};
-__declspec(section ".rodata") const vec2f name_tag_label_scale = {1.0f, 1.0f};
+__declspec(section ".rodata") const vec2f name_tag_back_scale = { 9.625f, 1.0f };
+__declspec(section ".rodata") const vec2f name_tag_edge_scale = { 28.25f, 1.0f };
+__declspec(section ".rodata") const vec2f name_tag_corner_scale = { 1.0f, 1.0f };
+__declspec(section ".rodata") const vec2f name_tag_side_scale = { 1.0f, 1.75f };
+__declspec(section ".rodata") const vec2f name_tag_cap_scale = { 1.0f, 3.75f };
+__declspec(section ".rodata") const vec2f name_tag_label_scale = { 1.0f, 1.0f };
 
 void TChCrTagName::render() {
     draw_tag_sprite();
@@ -153,6 +154,7 @@ void TChCrTagName::render() {
 }
 
 #pragma fp_contract on
+
 f32 TChCrTagName::calc_highlight_scale() {
     s32 r;
     switch (TChCrCharSelect::get_selected_index()) {
@@ -190,6 +192,7 @@ void TChCrTagName::update_slide_in() {
     }
     this->pos.x = this->pos.x + FUSED_MUL_ADD(300.0f, slide, -300.0f);
 }
+
 #pragma fp_contract reset
 
 void TChCrTagName::run_task() {
@@ -197,7 +200,6 @@ void TChCrTagName::run_task() {
     update_slide_in();
     m_frame = m_frame + 1;
 }
-
 
 s32 TChCrTagName::is_selected() {
     switch (TChCrCharSelect::get_selected_index()) {
@@ -215,9 +217,11 @@ s32 TChCrTagName::is_selected() {
     }
     return 0;
 }
+
 TChCrTagName::~TChCrTagName() {}
 
 #pragma fp_contract on
+
 TChCrTagName::TChCrTagName(TObject *parent, s32 index) : TChCrTag(parent, index) {
     m_name = class_name;
     m_fade_in_step = 0.033333335f;
@@ -229,6 +233,7 @@ TChCrTagName::TChCrTagName(TObject *parent, s32 index) : TChCrTag(parent, index)
     update_slide_in();
     m_frame = 0;
 }
+
 #pragma fp_contract reset
 
 TChCrTagName *TChCrTagName::create(s32 index) {

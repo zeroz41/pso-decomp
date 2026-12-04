@@ -32,7 +32,7 @@
 #include "AngleUnits.h"
 
 static CollisionBody volopt_missile_collision_body[1] = {
-    {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x8101},
+    { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x8101 },
 };
 
 static s32 volopt_missile_expire_tick;
@@ -129,7 +129,7 @@ void TBoss3VoloptMissile::render() {
 }
 
 void TBoss3VoloptMissile::explode_and_destroy() {
-    DirectAttackPayload attack = {0, 0.0f};
+    DirectAttackPayload attack = { 0, 0.0f };
     s32 i;
     TObjChara *target;
     attack.power = TBoss3VoloptP02::get_int_param(0);

@@ -11,11 +11,11 @@ struct TBoss6Tube : public TObject {
     virtual ~TBoss6Tube();
     // Turns the scroll_phase change since the last call into TBoss6Tube__scroll_delta.
     void update_scroll_delta();
-    u32 state;  // run_task: 0 update_timer, 1 spawn_trap, 2 update_wobble
-    u32 timer;  // update_timer's frame count; at 270 it switches to state 1
-    s32 scroll_speed;  // added to scroll_phase each frame
-    s32 scroll_phase;  // copied into TBoss6Tube__previous_scroll_phase
-    TBoss6PlotFalz *plot_falz;  // the parent; render reads its scene state
+    u32 state;                 // run_task: 0 update_timer, 1 spawn_trap, 2 update_wobble
+    u32 timer;                 // update_timer's frame count; at 270 it switches to state 1
+    s32 scroll_speed;          // added to scroll_phase each frame
+    s32 scroll_phase;          // copied into TBoss6Tube__previous_scroll_phase
+    TBoss6PlotFalz *plot_falz; // the parent; render reads its scene state
     virtual void run_task();
     virtual void render();
     static f32 scale_by_const(f32 value);

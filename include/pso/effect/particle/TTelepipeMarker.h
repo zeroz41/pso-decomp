@@ -11,7 +11,7 @@ class TEffIndirectSampler;
 class TTelepipeMarker : public TObject {
 public:
     TTelepipeMarker(const Vec *position, s8 indirect_kind, s8 texture, TObject *parent, s32 depth_override,
-                  s32 lifetime, f32 width, f32 height);
+                    s32 lifetime, f32 width, f32 height);
     virtual ~TTelepipeMarker();
     virtual void render();
     virtual void run_task();
@@ -29,6 +29,7 @@ public:
     s32 lifetime; // frames left; 0 keeps it alive
     TEffIndirectSampler *indirect;
 };
+
 LAYOUT_ASSERT(TTelepipeMarker_size, sizeof(TTelepipeMarker) == 0x44);
 
 #endif

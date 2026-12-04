@@ -24,10 +24,10 @@ public:
     static void destroy();
     static void load_resources();
 
-    s32 lamp_timer;    // frames left while on (from 120); lamps lit below 30, 60, 90
-    s32 spin_angle;    // the head's y rotation
-    f32 pulse_offset;  // how far the fins stand out
-    s32 pulse_flags;   // bit 0: pulse_offset rising
+    s32 lamp_timer;   // frames left while on (from 120); lamps lit below 30, 60, 90
+    s32 spin_angle;   // the head's y rotation
+    f32 pulse_offset; // how far the fins stand out
+    s32 pulse_flags;  // bit 0: pulse_offset rising
 };
 
 LAYOUT_ASSERT(TOSensorAncient01_size, sizeof(TOSensorAncient01) == 0xF8);

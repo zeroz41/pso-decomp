@@ -17,6 +17,7 @@ public:
     s8 sampler;
     u8 pad_1E[0x2];
 };
+
 LAYOUT_ASSERT(TEffIndirectSampler_size, sizeof(TEffIndirectSampler) == 0x20);
 
 void play_indirect_effect_recipe(u8 kind, u16 sampler, s32 second_stage);

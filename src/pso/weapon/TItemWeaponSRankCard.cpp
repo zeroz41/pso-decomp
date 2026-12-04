@@ -35,7 +35,7 @@ void TItemWeaponSRankCard::draw_held_model() {
 
 void TItemWeaponSRankCard::transform_model_node() {
     if (get_model_node_counter() == 0) {
-        Vec offset = {0.0f, 0.0f, 0.5f};
+        Vec offset = { 0.0f, 0.0f, 0.5f };
         post_translate_matrix(&offset.x);
         rotate_matrix_x(0, ANGLE_DEGREES(35));
         if (fan_flags & 1) {

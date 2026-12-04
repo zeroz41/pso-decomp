@@ -14,9 +14,9 @@ struct TObjBoss5PillarSmoke : public TObject {
     virtual void render();
     virtual void run_task();
 
-    s32 count;  // child nodes of the model
-    TParticleCtrl **particles_a;  // effect 0x213 per node
-    TParticleCtrl **particles_b;  // effect 0x214 per node
+    s32 count;                   // child nodes of the model
+    TParticleCtrl **particles_a; // effect 0x213 per node
+    TParticleCtrl **particles_b; // effect 0x214 per node
     static const char *name;
 };
 

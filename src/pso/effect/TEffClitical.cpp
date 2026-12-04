@@ -142,4 +142,5 @@ void TEffClitical::render() {
     end_effect_render();
     restore_saved_depth_alpha_state();
 }
+
 #pragma pop

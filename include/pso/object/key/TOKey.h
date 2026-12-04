@@ -7,9 +7,9 @@
 
 // What pressing a key does (TOKey::mode).
 enum {
-    KEY_MODE_ONCE = 0,    // sets its switch; ignored once the switch is on
-    KEY_MODE_TOGGLE = 1,  // flips its switch every press
-    KEY_MODE_NONE = 2,    // no valid switch id: never pressed
+    KEY_MODE_ONCE = 0,   // sets its switch; ignored once the switch is on
+    KEY_MODE_TOGGLE = 1, // flips its switch every press
+    KEY_MODE_NONE = 2,   // no valid switch id: never pressed
 };
 
 // A map object that sets or toggles one floor switch (set param 4) when a
@@ -45,14 +45,14 @@ public:
     s32 is_any_player_in_range();
     s32 is_local_player_in_range();
 
-    s32 switch_id;       // the floor switch it drives, -1 for none
-    f32 activate_range;  // how near a player must stand to press it
-    s32 mode;            // KEY_MODE_*
-    s32 is_on;           // the switch state last read
-    s32 press_delay;     // frames from a press to the 6x05 command
+    s32 switch_id;      // the floor switch it drives, -1 for none
+    f32 activate_range; // how near a player must stand to press it
+    s32 mode;           // KEY_MODE_*
+    s32 is_on;          // the switch state last read
+    s32 press_delay;    // frames from a press to the 6x05 command
     s32 press_timer;
-    s32 press_pending;   // pressed, the command not sent yet
-    s32 in_view;         // update_object_view_visibility saw it this frame
+    s32 press_pending; // pressed, the command not sent yet
+    s32 in_view;       // update_object_view_visibility saw it this frame
 };
 
 LAYOUT_ASSERT(TOKeySize, sizeof(TOKey) == 0xE8);

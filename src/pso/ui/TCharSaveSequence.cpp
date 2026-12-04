@@ -66,17 +66,24 @@ s32 lbl_805D6D88;
 s32 single_ply_quest_download_server;
 s32 char_save_message_flags;
 extern LobbyLoadCallback character_select_scene_resource_callbacks[6];
+
 void TAdSinglePlyChrSelectGC::reset_quest_id() {
     single_ply_quest_download_server = 0xFFFF;
 }
-void TAdSinglePlyChrSelectGC::set_quest_download_server(int quest_download_server) { single_ply_quest_download_server = quest_download_server; }
+
+void TAdSinglePlyChrSelectGC::set_quest_download_server(int quest_download_server) {
+    single_ply_quest_download_server = quest_download_server;
+}
+
 void init_logo_state(s32 state) {
     lbl_805D6D88 = 0;
     lbl_805D6D84 = 0;
     chr_select_logo_state = state;
     single_ply_quest_download_server = 0xFFFF;
 }
-void noop() {  }
+
+void noop() {}
+
 void TCharSaveSequence::free_buffer() {
     if (download_buffer != NULL) {
         safe_free(download_buffer);
@@ -84,24 +91,30 @@ void TCharSaveSequence::free_buffer() {
         download_buffer_size = 0;
     }
 }
+
 void TCharSaveSequence::clear_buffer() {
     if (download_buffer != NULL) {
         memset(download_buffer, 0, download_buffer_size);
     }
 }
+
 void TCharSaveSequence::alloc_download_buffer() {
     if (download_buffer == NULL) {
         download_buffer_size = 0x16000;
         download_buffer = (void *)alloc(download_buffer_size);
     }
 }
+
 void TCharSaveSequence::report_missing_file() {
     state = 11;
     char_save_message_flags &= 0xFFFFFFFE;
     set_char_slots(10, chr_select_state + 15);
     init_warps();
 }
-void TCharSaveSequence::queue_destruction() { TObject::queue_destruction(); }
+
+void TCharSaveSequence::queue_destruction() {
+    TObject::queue_destruction();
+}
 
 void TCharSaveSequence::handle_retry_menu() {
     if (menu->is_decided()) {
@@ -241,7 +254,9 @@ void TCharSaveSequence::handle_load_result() {
                 delete obj;
             }
         } else {
-            r = TAdSinglePlyChrSelectGC::compare_save_headers(obj->get_selected_record(), get_character_save_record(0xFFFF), obj, TAdSinglePlyChrSelectGC::get_instance());
+            r = TAdSinglePlyChrSelectGC::compare_save_headers(obj->get_selected_record(),
+                                                              get_character_save_record(0xFFFF), obj,
+                                                              TAdSinglePlyChrSelectGC::get_instance());
             if (r != 7) {
                 state = 12;
                 char_save_message_flags &= ~1;
@@ -269,7 +284,8 @@ void TCharSaveSequence::start_character_read() {
     switch (TAdPlayerLoadGC::get_card_file_info(chr_select_state, pso_character_card_filename.filename, 0)) {
     case 0:
         if (download_buffer != 0) {
-            switch (start_memcard_read(chr_select_state, pso_character_card_filename.filename, download_buffer, flag_count)) {
+            switch (start_memcard_read(chr_select_state, pso_character_card_filename.filename, download_buffer,
+                                       flag_count)) {
             case 0:
                 state = 3;
                 break;
@@ -301,7 +317,8 @@ void TCharSaveSequence::wait_card_check() {
             check_memory_card->queue_destruction();
             check_memory_card = NULL;
             state = 2;
-            message_window = create_message_window_for_size((NJS_POINT2 *)char_save_message_window_pos, (NJS_POINT2 *)char_save_message_window_size);
+            message_window = create_message_window_for_size((NJS_POINT2 *)char_save_message_window_pos,
+                                                            (NJS_POINT2 *)char_save_message_window_size);
             char_save_message_flags |= 1;
             return;
         }
@@ -327,6 +344,7 @@ void TCharSaveSequence::start_check_memory_card() {
     }
     state = 1;
 }
+
 void TCharSaveSequence::set_char_slots(s32 message, s32 sub_message) {
     message_window->append_line(get_message_text(message), 1);
     if (sub_message != -1) {
@@ -334,7 +352,10 @@ void TCharSaveSequence::set_char_slots(s32 message, s32 sub_message) {
     }
 }
 
-void on_chr_select_fade_out_done(TObject *) { request_queued_main_phase(); }
+void on_chr_select_fade_out_done(TObject *) {
+    request_queued_main_phase();
+}
+
 void release_single_ply_chr_select_scene(void) {
     main_task.delete_layer_children();
     stop_audio_streams();
@@ -371,10 +392,12 @@ void run_single_player_char_select_frame() {
 }
 
 #pragma pool_data off
+
 void init_single_player_char_select_scene(void) {
     set_copy_clear_color_argb(0, 0, 0);
     reset_controller_input_state();
-    run_load_callback_table(&character_select_scene_resource_callbacks, sizeof(character_select_scene_resource_callbacks));
+    run_load_callback_table(&character_select_scene_resource_callbacks,
+                            sizeof(character_select_scene_resource_callbacks));
     init_menu_scene_lights(&default_scene_light_config, 4);
     new TCameraCtrl(tl_camera);
     Vec a = char_select_camera_position;
@@ -390,6 +413,7 @@ void init_single_player_char_select_scene(void) {
     lobby_rule_settings.reset_settings_to_default();
     render_tick();
 }
+
 #pragma pool_data reset
 
 void TCharSaveSequence::close_window() {
@@ -401,12 +425,14 @@ void TCharSaveSequence::close_window() {
         }
     }
 }
+
 void TCharSaveSequence::init_warp() {
     close_window();
     menu = create_window_menu_default(&char_save_menu_position, 2);
     menu->add_text_entry(get_message_text(14), 6, 1);
     menu->update_layout_height(289.0f);
 }
+
 void TCharSaveSequence::init_warps() {
     close_window();
     menu = create_window_menu_default(&char_save_menu_position, 2);
@@ -415,20 +441,17 @@ void TCharSaveSequence::init_warps() {
     menu->update_layout_height(289.0f);
 }
 
-
 #pragma pop
-
 
 typedef void (TCharSaveSequence::*Handler)();
 
-
 LobbyLoadCallback character_select_scene_resource_callbacks[6] = {
-    {TCameraCtrl::reset_view_state, TCameraCtrl::reset},
-    {TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view},
-    {register_texture_f256_ad_pic_2, free_global},
-    {register_texture_f256_backtext, free_texture_f256_backtext},
-    {TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows},
-    {update_keyboard_menu, free_keyboard_soft_resources},
+    { TCameraCtrl::reset_view_state, TCameraCtrl::reset },
+    { TCameraCtrl::init_default_view, TCameraCtrl::reset_default_view },
+    { register_texture_f256_ad_pic_2, free_global },
+    { register_texture_f256_backtext, free_texture_f256_backtext },
+    { TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows },
+    { update_keyboard_menu, free_keyboard_soft_resources },
 };
 
 void TCharSaveSequence::close_message_window() {
@@ -443,20 +466,13 @@ void TCharSaveSequence::close_message_window() {
 
 void TCharSaveSequence::run_task() {
     static Handler table[15] = {
-        &TCharSaveSequence::start_check_memory_card,
-        &TCharSaveSequence::wait_card_check,
-        &TCharSaveSequence::start_character_read,
-        &TCharSaveSequence::handle_load_result,
-        &TCharSaveSequence::update_select_state,
-        &TCharSaveSequence::wait_character_file_write,
-        &TCharSaveSequence::check_memcard_space,
-        &TCharSaveSequence::update_setup,
-        &TCharSaveSequence::handle_player_load,
-        &TCharSaveSequence::handle_retry_menu,
-        &TCharSaveSequence::handle_retry_menu,
-        &TCharSaveSequence::handle_retry_menu,
-        &TCharSaveSequence::handle_retry_menu,
-        &TCharSaveSequence::handle_retry_menu,
+        &TCharSaveSequence::start_check_memory_card, &TCharSaveSequence::wait_card_check,
+        &TCharSaveSequence::start_character_read,    &TCharSaveSequence::handle_load_result,
+        &TCharSaveSequence::update_select_state,     &TCharSaveSequence::wait_character_file_write,
+        &TCharSaveSequence::check_memcard_space,     &TCharSaveSequence::update_setup,
+        &TCharSaveSequence::handle_player_load,      &TCharSaveSequence::handle_retry_menu,
+        &TCharSaveSequence::handle_retry_menu,       &TCharSaveSequence::handle_retry_menu,
+        &TCharSaveSequence::handle_retry_menu,       &TCharSaveSequence::handle_retry_menu,
         &TCharSaveSequence::queue_destruction,
     };
     (this->*table[state])();
@@ -489,4 +505,3 @@ void seed_character_select_serial_rng(s32 seed) {
     chr_select_serial_seeds[1] = seed;
     chr_select_serial_seeds[0] = seed;
 }
-

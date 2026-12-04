@@ -16,6 +16,7 @@ struct G_SendGuildCard_6x06 {
     void bswap();
     void send_to(u32 client);
 };
+
 LAYOUT_ASSERT(SendGuildCardPacketSize, sizeof(G_SendGuildCard_6x06) == 0x94);
 
 void handle_6x06_send_guild_card(G_SendGuildCard_6x06 *cmd);

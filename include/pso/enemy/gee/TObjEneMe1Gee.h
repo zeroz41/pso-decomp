@@ -15,15 +15,15 @@ class TParticleCtrl;
 // The kind's parameter block (kind_params, from dispatch_shared_handler_a); the field layout is
 // shared with TObjEneMe1CanadinParams.
 struct TObjEneMe1GeeParams {
-    f32 melee_speed;       // chase step of the melee attack
-    f32 ranged_power;      // power of the needle (the Canadin twin: of the discharge)
+    f32 melee_speed;  // chase step of the melee attack
+    f32 ranged_power; // power of the needle (the Canadin twin: of the discharge)
     u8 pad_8[0x10];
-    s32 aim_time;          // ranged attack: frames the aim tracks the target
+    s32 aim_time; // ranged attack: frames the aim tracks the target
     u8 pad_1c[0x4];
-    s32 shot_interval;     // ranged attack: frames after a shot before the next aim
-    s32 shots_per_attack;  // ranged attack: shots before the attack ends
-    s32 hurt_wait_time;    // hurt state: frames of the last stage
-    s32 group_size;        // members per attack group (spawn_members, remove_member)
+    s32 shot_interval;    // ranged attack: frames after a shot before the next aim
+    s32 shots_per_attack; // ranged attack: shots before the attack ends
+    s32 hurt_wait_time;   // hurt state: frames of the last stage
+    s32 group_size;       // members per attack group (spawn_members, remove_member)
 };
 
 struct TObjEneMe1Gee : public TObjEneDD_ST {
@@ -80,8 +80,8 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     f32 random_hover_height;
     f32 hover_offset;
     f32 hover_y;
-    f32 needle_speed;  // 6 + parameters[3] ("NEEDLE SPEED(+6.f ...)" in render_demo)
-    f32 appear_speed;  // 1 + parameters[2] ("APPEAR SPEED(+1.f ...)"), the climb step
+    f32 needle_speed; // 6 + parameters[3] ("NEEDLE SPEED(+6.f ...)" in render_demo)
+    f32 appear_speed; // 1 + parameters[2] ("APPEAR SPEED(+1.f ...)"), the climb step
     s32 attack_delay;
     s32 attack_count;
     s32 pad_40c;
@@ -95,10 +95,10 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     s32 pad_440;
     s32 orbit_angle_step;
     // Scratch of the attack states, shared with the TObjEneMe1Canadin twin at the same place.
-    f32 work_speed;         // melee: approach step; orbit: climb step; hurt: fall speed; move forward: x step
-    f32 orbit_radius;       // orbit: radius; melee: climb step; hurt: fall acceleration; move forward: z step
-    f32 orbit_radius_step;  // orbit: radius step towards 70
-    Vec work_point;         // ranged attack: aim point; orbit: direction from the target
+    f32 work_speed;        // melee: approach step; orbit: climb step; hurt: fall speed; move forward: x step
+    f32 orbit_radius;      // orbit: radius; melee: climb step; hurt: fall acceleration; move forward: z step
+    f32 orbit_radius_step; // orbit: radius step towards 70
+    Vec work_point;        // ranged attack: aim point; orbit: direction from the target
     TObject *eff_line;
     TParticleCtrl *particle_emitter;
     NJS_ARGB core_color;
@@ -140,13 +140,15 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     void state_melee_attack(s32 mode);
     void state_ranged_attack(s32 mode);
     void state_high_appear(s32 mode);
-    void release_from_formation();  // status_flags 0x100000 (orbit alone, no regroup) | 4 (order_attack); the leader sends it to every member at formation_state 9 (name inferred)
+    // status_flags 0x100000 (orbit alone, no regroup) | 4 (order_attack); the leader sends it to every member at formation_state 9 (name inferred)
+    void release_from_formation();
     void order_activation_now();
-    TObjChara *get_attacking_target();  // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
+    // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
+    TObjChara *get_attacking_target();
     s32 has_status_flag(s32 mask);
     int is_activated();
-    void play_high_appear_sound();  // persistent sound 0x3BC16 each frame of the high appear climb (name inferred)
-    s32 is_hover_low();  // hover_offset < 20; gates the melee contact checks (name inferred)
+    void play_high_appear_sound(); // persistent sound 0x3BC16 each frame of the high appear climb (name inferred)
+    s32 is_hover_low();            // hover_offset < 20; gates the melee contact checks (name inferred)
     s32 find_attack_target(f32 *out, f32 range);
     // bodies->flags 0x28, set for the 4-frame dash of state_melee_attack and cleared after it (names inferred)
     void clear_melee_body_flags();
@@ -154,7 +156,7 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     void climb_toward(f32 height);
     void climb_hover_y(f32 height);
     void calc_position(Vec *out);
-    static BmlResource *get_resource_bundle();  // returns me1_gee_resource_bundle
+    static BmlResource *get_resource_bundle(); // returns me1_gee_resource_bundle
 };
 
 // Stat ids of the three kinds (GeeData); load_resources registers them with TLobby.

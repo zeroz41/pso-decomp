@@ -27,9 +27,9 @@
 
 const char *TObjDFDemo4::name = "TObjDFDemo4";
 // The motions of the afterimage and body models.
-s32 df_demo4_zanzo_motion_ids[2] = {18, 17};
-s32 df_demo4_body_motion_ids[3] = {32, 33, 34};
-ModelNodePositionEntry df_demo4_node_capture_entries[3] = {{52}, {53}, {-1}};
+s32 df_demo4_zanzo_motion_ids[2] = { 18, 17 };
+s32 df_demo4_body_motion_ids[3] = { 32, 33, 34 };
+ModelNodePositionEntry df_demo4_node_capture_entries[3] = { { 52 }, { 53 }, { -1 } };
 
 TObjDFDemo4 *TObjDFDemo4::create(TObject *parent, const Vec *position, s32 angle) {
     return new TObjDFDemo4(parent, position, angle);
@@ -37,16 +37,18 @@ TObjDFDemo4 *TObjDFDemo4::create(TObject *parent, const Vec *position, s32 angle
 
 // The nodes ModelNodeTables::init builds the strips on.
 inline const ModelNodeSpec *strip_nodes() {
-    static const ModelNodeSpec df_demo4_strip_nodes[2] = {{12, 74, 1}, {14, 74, 1}};
+    static const ModelNodeSpec df_demo4_strip_nodes[2] = { { 12, 74, 1 }, { 14, 74, 1 } };
     return df_demo4_strip_nodes;
 }
+
 // The intro camera: its playback and angles (the yaw is the object's).
 inline const CameraPlayback *intro_camera_playback() {
-    static const CameraPlayback df_demo4_intro_camera_playback = {0, 3, 0, 0.0f, 0.5f};
+    static const CameraPlayback df_demo4_intro_camera_playback = { 0, 3, 0, 0.0f, 0.5f };
     return &df_demo4_intro_camera_playback;
 }
+
 inline const Angle3 *intro_camera_angles() {
-    static const Angle3 df_demo4_intro_camera_angles = {0, 0, 0};
+    static const Angle3 df_demo4_intro_camera_angles = { 0, 0, 0 };
     return &df_demo4_intro_camera_angles;
 }
 
@@ -142,8 +144,8 @@ void TObjDFDemo4::run_task() {
         }
     }
     if (timer == 114) {
-        Vec p = {10000.0f, -10.0f, 0.0f};
-        Angle3 angles = {0, 0, 0};
+        Vec p = { 10000.0f, -10.0f, 0.0f };
+        Angle3 angles = { 0, 0, 0 };
         VecCopy(&pos, &p);
         angle = 0;
         set_scripted_camera_origin(&pos, &pos, &angles);

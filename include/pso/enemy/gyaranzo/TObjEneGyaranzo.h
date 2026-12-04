@@ -51,18 +51,18 @@ struct TObjEneGyaranzo : public TObjEnemyCustom {
     void run_demo_task();
     s32 broken_part_count;
     Vec chase_destination;
-    f32 chase_distance;        // walked since the chase began
-    f32 chase_distance_limit;  // the chase ends here
-    f32 mine_drop_distance;    // walked since the last mine
-    s32 break_stage;           // 0-2, see break_off_parts
+    f32 chase_distance;       // walked since the chase began
+    f32 chase_distance_limit; // the chase ends here
+    f32 mine_drop_distance;   // walked since the last mine
+    s32 break_stage;          // 0-2, see break_off_parts
     u32 pad_3AC;
-    s32 low_hp_threshold;      // a third of the starting hp
+    s32 low_hp_threshold; // a third of the starting hp
     u32 mine_chase_count;
-    s32 fragment_cooldown;     // frames until the next spawn_hit_fragments
-    u32 target_ids[4];         // select_targets, nearest first
+    s32 fragment_cooldown; // frames until the next spawn_hit_fragments
+    u32 target_ids[4];     // select_targets, nearest first
     s32 target_count;
     TObjEnemyColorFade appear_fade;
-    RenderFadeState camera_fades[4];  // one per camera (render indexes it by camera mode)
+    RenderFadeState camera_fades[4]; // one per camera (render indexes it by camera mode)
     static void *create(EnemyPlacement *set_data);
     static void load_resources();
     static void free_static_instances();
@@ -80,6 +80,7 @@ struct GyaranzoParameters {
     f32 floats[6];
     s32 ints[4];
 };
+
 extern GyaranzoParameters *gyaranzo_missile_param_table;
 // Entries of gyaranzo_missile_param_table.
 f32 get_gyaranzo_missile_float_parameter(s32 i);

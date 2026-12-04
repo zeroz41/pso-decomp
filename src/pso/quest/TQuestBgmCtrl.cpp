@@ -6,8 +6,8 @@
 s32 quest_bgm_ctrl_bgm_issued_flag;
 s32 quest_bgm_ctrl_bgm_forced_flag;
 s32 quest_bgm_ctrl_area_bgm_index;
-TQuestBgmCtrl* quest_bgm_ctrl_instance;
-extern "C" const char* quest_bgm_ctrl_class_name;
+TQuestBgmCtrl *quest_bgm_ctrl_instance;
+extern "C" const char *quest_bgm_ctrl_class_name;
 
 extern const char *quest_bgm_area_filename_table[];
 
@@ -31,14 +31,15 @@ extern "C" __declspec(section ".rodata") const char quest_bgm_miles_filename[] =
 extern "C" __declspec(section ".rodata") const char TQuestBgmCtrl_class_name_string[] = "TQuestBgmCtrl";
 
 const char *quest_bgm_area_filename_table[17] = {
-    quest_bgm_epi1_filename, quest_bgm_epi2_filename, quest_bgm_ed_piano_filename, quest_bgm_matter_filename,
-    quest_bgm_open_filename, quest_bgm_dreams_filename, quest_bgm_mambo_filename, quest_bgm_carnaval_filename,
-    quest_bgm_hearts_filename, quest_bgm_smile_filename, quest_bgm_nomal_filename, quest_bgm_chu_f_filename,
-    quest_bgm_ending_loop_filename, quest_bgm_dreams_kids_filename, quest_bgm_escape_filename, quest_bgm_live_filename,
-    quest_bgm_miles_filename,
+    quest_bgm_epi1_filename,        quest_bgm_epi2_filename,        quest_bgm_ed_piano_filename,
+    quest_bgm_matter_filename,      quest_bgm_open_filename,        quest_bgm_dreams_filename,
+    quest_bgm_mambo_filename,       quest_bgm_carnaval_filename,    quest_bgm_hearts_filename,
+    quest_bgm_smile_filename,       quest_bgm_nomal_filename,       quest_bgm_chu_f_filename,
+    quest_bgm_ending_loop_filename, quest_bgm_dreams_kids_filename, quest_bgm_escape_filename,
+    quest_bgm_live_filename,        quest_bgm_miles_filename,
 };
 
-TQuestBgmCtrl::TQuestBgmCtrl(TObject* parent) : TObject(parent) {
+TQuestBgmCtrl::TQuestBgmCtrl(TObject *parent) : TObject(parent) {
     m_name = quest_bgm_ctrl_class_name;
     quest_bgm_ctrl_bgm_issued_flag = 0;
     quest_bgm_ctrl_bgm_forced_flag = 0;
@@ -54,7 +55,9 @@ TQuestBgmCtrl::~TQuestBgmCtrl() {
 }
 
 void TQuestBgmCtrl::run_task() {
-    if ((quest_bgm_ctrl_bgm_issued_flag == 0) && ((TQuestThread::get_register(quest_mission_manager, 0xFF) != 0) || (quest_bgm_ctrl_bgm_forced_flag != 0)) && (quest_bgm_ctrl_area_bgm_index > 0) && (quest_bgm_ctrl_area_bgm_index <= 17)) {
+    if ((quest_bgm_ctrl_bgm_issued_flag == 0) &&
+        ((TQuestThread::get_register(quest_mission_manager, 0xFF) != 0) || (quest_bgm_ctrl_bgm_forced_flag != 0)) &&
+        (quest_bgm_ctrl_area_bgm_index > 0) && (quest_bgm_ctrl_area_bgm_index <= 17)) {
         play_area_music((char *)quest_bgm_area_filename_table[quest_bgm_ctrl_area_bgm_index - 1]);
         quest_bgm_ctrl_bgm_issued_flag = 1;
     }
@@ -74,4 +77,4 @@ void TQuestBgmCtrl::force_bgm(int index) {
     }
 }
 
-extern "C" const char* quest_bgm_ctrl_class_name = TQuestBgmCtrl_class_name_string;
+extern "C" const char *quest_bgm_ctrl_class_name = TQuestBgmCtrl_class_name_string;

@@ -30,12 +30,11 @@
 
 // The lobby names of the warp's menu, one per lobby.
 const char *warp_lobby_directory_label_table[15] = {
-    "LOBBY-01", "LOBBY-02", "LOBBY-03", "LOBBY-04", "LOBBY-05",
-    "LOBBY-06", "LOBBY-07", "LOBBY-08", "LOBBY-09", "LOBBY-10",
-    "LOBBY-11", "LOBBY-12", "LOBBY-13", "LOBBY-14", "LOBBY-15",
+    "LOBBY-01", "LOBBY-02", "LOBBY-03", "LOBBY-04", "LOBBY-05", "LOBBY-06", "LOBBY-07", "LOBBY-08",
+    "LOBBY-09", "LOBBY-10", "LOBBY-11", "LOBBY-12", "LOBBY-13", "LOBBY-14", "LOBBY-15",
 };
-__declspec(section ".data") const char *bm_obj_lobby_warp_model_names[2] = {"de_obj_citybeam.gj", NULL};
-__declspec(section ".data") const char *bm_obj_lobby_warp_motion_names[2] = {"de_obj_citybeam.njm", NULL};
+__declspec(section ".data") const char *bm_obj_lobby_warp_model_names[2] = { "de_obj_citybeam.gj", NULL };
+__declspec(section ".data") const char *bm_obj_lobby_warp_motion_names[2] = { "de_obj_citybeam.njm", NULL };
 BmlResourceDescriptor warp_lobby_resource_descriptor = {
     "bm_obj_lobby_warp.bml", bm_obj_lobby_warp_model_names, bm_obj_lobby_warp_motion_names, 1, 1,
 };
@@ -45,7 +44,6 @@ BmlResource *lobby_warp_bml_resource;
 extern "C" {
 
 NJS_TEXLIST *lobby_warp_textures;
-
 }
 
 void TObjWarpLobby::load_resources() {
@@ -60,7 +58,6 @@ void TObjWarpLobby::release_static() {
 }
 
 TObjWarpLobby::TObjWarpLobby(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
-
     m_name = class_name;
     this->beam_frame = 0.0f;
     beam_phase = 0.0f;
@@ -69,10 +66,10 @@ TObjWarpLobby::TObjWarpLobby(TObject *parent, ObjectSetData *set_data) : TObjAre
     pad_D4 = 0;
     beam_motion = lobby_warp_bml_resource->motions[0].motion;
     pad_DC = 0;
-    if ((s32) set_params[1] < 0) {
+    if ((s32)set_params[1] < 0) {
         set_params[1] = 0;
     }
-    if ((s32) set_params[1] > 1) {
+    if ((s32)set_params[1] > 1) {
         set_params[1] = 1;
     }
     switch (set_params[1]) {
@@ -88,13 +85,12 @@ TObjWarpLobby::TObjWarpLobby(TObject *parent, ObjectSetData *set_data) : TObjAre
     }
 }
 
-TObjWarpLobby::~TObjWarpLobby() {
-}
+TObjWarpLobby::~TObjWarpLobby() {}
 
 void TObjWarpLobby::run_task() {
     s32 selected_menu_value;
     beam_frame += 4.0f;
-    if ((f32) (beam_motion->nbFrame - 1) < beam_frame) {
+    if ((f32)(beam_motion->nbFrame - 1) < beam_frame) {
         beam_frame = 0.0f;
     }
     beam_phase += 336.0f;
@@ -127,7 +123,8 @@ void TObjWarpLobby::render() {
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
         begin_effect_render();
-        draw_ginja_model_with_motion((NJS_OBJECT *)lobby_warp_bml_resource->models[0].model, lobby_warp_bml_resource->motions[0].motion, this->beam_frame);
+        draw_ginja_model_with_motion((NJS_OBJECT *)lobby_warp_bml_resource->models[0].model,
+                                     lobby_warp_bml_resource->motions[0].motion, this->beam_frame);
         end_effect_render();
         pop_matrix();
     }
@@ -152,10 +149,10 @@ void TObjWarpLobby::open_lobby_menu() {
 void TObjWarpLobby::debug_print_area_num() {
     s32 base;
     TObjAreaWarp::debug_print_area_num();
-    if ((s32) this->set_params[1] < 0) {
+    if ((s32)this->set_params[1] < 0) {
         this->set_params[1] = 0;
     }
-    if ((s32) this->set_params[1] > 1) {
+    if ((s32)this->set_params[1] > 1) {
         this->set_params[1] = 1;
     }
     switch (this->set_params[1]) {

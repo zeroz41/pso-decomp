@@ -22,7 +22,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "ArrayCount.h"
 
-
 CollisionBody symbolchatcolli_collision_body_parts[1] = {
     { { 0.0f, 80.0f, 0.0f }, 1.0f, 1.0f, 0, 0x10002, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
@@ -65,7 +64,10 @@ void TOSymbolchatColli::load_symbol_chat_data() {
     }
 }
 
-void TOSymbolchatColli::free_rock() { delete[] symbol_chat_colli_entries; symbol_chat_colli_entries = NULL; }
+void TOSymbolchatColli::free_rock() {
+    delete[] symbol_chat_colli_entries;
+    symbol_chat_colli_entries = NULL;
+}
 
 void *TOSymbolchatColli::create(ObjectSetData *set_data) {
     return new TOSymbolchatColli(tl_05, set_data);
@@ -104,47 +106,37 @@ void TOSymbolchatColli::render() {
 }
 
 void TOSymbolchatColli::init_collision_params() {
-  s32 i;
-  radius_sq = scale.x * scale.x;
-  memset(&collision_stats, 0, sizeof(collision_stats));
-  collision_stats.proportions = position.y / 0.92f;
-  set_motion_params(&collision_stats);
-  for (i = 0; i < ARRAY_COUNT(set_params); i++)
-  {
-    u32 v = set_params[i];
-    u32 hi;
-    u32 lo;
-    hi = v >> 16;
-    lo = (u16) v;
-    if (symbolchat_colli_param_table[i] == 0)
-    {
-      hi = v >> 16;
-      if (lo < 24)
-      {
-        balloon_chats[i] = (u8 *)&symbol_chat_colli_entries[lo].payload;
-      }
-      else
-      {
-        balloon_chats[i] = 0;
-      }
+    s32 i;
+    radius_sq = scale.x * scale.x;
+    memset(&collision_stats, 0, sizeof(collision_stats));
+    collision_stats.proportions = position.y / 0.92f;
+    set_motion_params(&collision_stats);
+    for (i = 0; i < ARRAY_COUNT(set_params); i++) {
+        u32 v = set_params[i];
+        u32 hi;
+        u32 lo;
+        hi = v >> 16;
+        lo = (u16)v;
+        if (symbolchat_colli_param_table[i] == 0) {
+            hi = v >> 16;
+            if (lo < 24) {
+                balloon_chats[i] = (u8 *)&symbol_chat_colli_entries[lo].payload;
+            } else {
+                balloon_chats[i] = 0;
+            }
+        } else {
+            balloon_chats[i] = symbolchat_colli_param_table[i];
+        }
+        {
+            u16 *switch_id = &switch_ids[i];
+            if (hi < 256) {
+                *switch_id = hi;
+            } else {
+                *switch_id = 0xFFFF;
+            }
+            preset_ids[i] = lo;
+        }
     }
-    else
-    {
-      balloon_chats[i] = symbolchat_colli_param_table[i];
-    }
-    {
-      u16 *switch_id = &switch_ids[i];
-      if (hi < 256)
-      {
-        *switch_id = hi;
-      }
-      else
-      {
-        *switch_id = 0xFFFF;
-      }
-      preset_ids[i] = lo;
-    }
-  }
 }
 
 s32 TOSymbolchatColli::get_state() {
@@ -154,7 +146,7 @@ s32 TOSymbolchatColli::get_state() {
     if (is_current_floor_switch_set(switch_ids[1]) == 1) {
         return 2;
     }
-    return (u32) __cntlzw(1 - is_current_floor_switch_set(switch_ids[0])) >> 5;
+    return (u32)__cntlzw(1 - is_current_floor_switch_set(switch_ids[0])) >> 5;
 }
 
 void TOSymbolchatColli::open_balloon_chat(s32 state, u16 player) {

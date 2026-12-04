@@ -33,7 +33,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include <ginja/MatrixStack.h>
 
-
 // The task layers (TMainTask.h), tl_07 read-only: the gun shot's constructor
 // loads tl_07 ahead of the last store of its star-light parameter copy, which
 // CodeWarrior only does for a const object.
@@ -45,7 +44,7 @@ const char *TItemShootModel::class_name = "TItemShootModel";
 const char *item_shoot_particle_class_name = "TItemShootParticle";
 const char *item_shoot_gun_class_name = "TItemShootGun";
 // The gun shot's star light; the colour is filled from the weapon's colour.
-const StarLightParameters gun_shot_star_light_parameters = {3.0f, 7.0f, {{0, 0, 0, 0}}, 0, 20.0f};
+const StarLightParameters gun_shot_star_light_parameters = { 3.0f, 7.0f, { { 0, 0, 0, 0 } }, 0, 20.0f };
 const char *item_shoot_model_rot_z_class_name = "TItemShootModelRotZ";
 
 TItemShootGun::~TItemShootGun() {}
@@ -101,8 +100,7 @@ TItemShoot *TItemShoot::spawn_shoot_particle(TItemWeapon *owner, const Vec *pos,
     return particle;
 }
 
-TItemShoot::TItemShoot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
-    : TObject(tl_05) {
+TItemShoot::TItemShoot(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) : TObject(tl_05) {
     m_name = TItemShoot::class_name;
     VecCopy(&m_pos, pos);
     VecCopy(&m_dir, VecCopy(&end_pos, dir));
@@ -193,7 +191,8 @@ void TItemShootModel::render() {
     }
 }
 
-TItemShootParticle *TItemShootParticle::spawn_shoot_particle(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
+TItemShootParticle *TItemShootParticle::spawn_shoot_particle(TItemWeapon *owner, const Vec *pos, const Vec *dir,
+                                                             f32 life) {
     if (0.0f != life && owner != NULL) {
         return new TItemShootParticle(owner, pos, dir, life);
     }

@@ -25,6 +25,7 @@ public:
     NJS_ARGB color;
     s32 frame;
 };
+
 LAYOUT_ASSERT(TTitleMenu_size, sizeof(TTitleMenu) == 0x3C);
 
 // The title menu's release and load hooks in lobby_load_callback_table; both do nothing.

@@ -27,26 +27,18 @@ extern const Vec boss6_type2_appear_origin;
 extern Vec boss6_type2_appear_offset_particle_origin;
 
 const char TBoss6Demo20_TYPE2_APPEAR::class_name[] = "TBoss6Demo20_TYPE2_APPEAR";
-const Vec boss6_type2_appear_origin = {-10000.0f, 0.0f, 0.0f};
+const Vec boss6_type2_appear_origin = { -10000.0f, 0.0f, 0.0f };
 extern "C" {
 const ModelNodePositionEntry boss6_type2_appear_model_node_descriptors[9] = {
-    {36}, {48}, {54}, {58}, {72}, {75}, {78}, {82}, {-1},
+    { 36 }, { 48 }, { 54 }, { 58 }, { 72 }, { 75 }, { 78 }, { 82 }, { -1 },
 };
 const ParticleScheduleEntry boss6_type2_appear_particle_schedule[9] = {
-    {42, 142, 554, -1},
-    {135, 385, 552, -1},
-    {148, 200, 557, 1},
-    {185, 228, 557, 2},
-    {185, 228, 557, 6},
-    {214, 257, 557, 3},
-    {214, 257, 557, 7},
-    {294, 357, 556, 0},
-    {100, 157, 377, -2}
+    { 42, 142, 554, -1 }, { 135, 385, 552, -1 }, { 148, 200, 557, 1 }, { 185, 228, 557, 2 }, { 185, 228, 557, 6 },
+    { 214, 257, 557, 3 }, { 214, 257, 557, 7 },  { 294, 357, 556, 0 }, { 100, 157, 377, -2 }
 };
-const Vec boss6_type2_appear_camera_position = {-10000.0f, 0.0f, 0.0f};
-const Angle3 boss6_type2_appear_camera_angles = {0, 0, 0};
-const CameraPlayback boss6_type2_appear_camera_script = {1, 3, 0, 0.0f, 0.7f};
-
+const Vec boss6_type2_appear_camera_position = { -10000.0f, 0.0f, 0.0f };
+const Angle3 boss6_type2_appear_camera_angles = { 0, 0, 0 };
+const CameraPlayback boss6_type2_appear_camera_script = { 1, 3, 0, 0.0f, 0.7f };
 
 __declspec(section ".data") extern s32 boss6_type2_appear_motion_indices[];
 __declspec(section ".sdata") extern AppearanceClassTag boss6_type2_appear_name_tag;
@@ -93,12 +85,14 @@ TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TOb
         emitters[i] = 0;
     }
     activate_camera_mode(5);
-    set_scripted_camera_origin(&boss6_type2_appear_camera_position, &boss6_type2_appear_camera_position, &boss6_type2_appear_camera_angles);
+    set_scripted_camera_origin(&boss6_type2_appear_camera_position, &boss6_type2_appear_camera_position,
+                               &boss6_type2_appear_camera_angles);
     boss6_type2_appear_camera_script.play(ANGLE_DEGREES(92));
     frame = 0.0f;
     secondary_frame = 0.0f;
     timer = 0;
 }
+
 #pragma pop
 
 TBoss6Demo20_TYPE2_APPEAR::~TBoss6Demo20_TYPE2_APPEAR() {
@@ -208,7 +202,7 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_pair() {
     } else if (t >= 142) {
         fade = 0.0f;
     } else {
-        fade = (f32) (142 - t) / 28.0f;
+        fade = (f32)(142 - t) / 28.0f;
     }
     if (0.0f != fade) {
         if (fade < 1.0f) {
@@ -234,7 +228,11 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_pair() {
 void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_4() {
     f32 fade;
     s32 t;
-    union { f64 d; u32 w[2]; } cvt;
+
+    union {
+        f64 d;
+        u32 w[2];
+    } cvt;
 
     t = timer;
     if (t < 114) {
@@ -265,7 +263,12 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_4() {
 
 void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_1_pair() {
     f32 fade;
-    union { f64 d; u32 w[2]; } cvt;
+
+    union {
+        f64 d;
+        u32 w[2];
+    } cvt;
+
     s32 t;
     t = timer;
     if (t < 385) {
@@ -308,9 +311,11 @@ void TBoss6Demo20_TYPE2_APPEAR::draw_model_12() {
 }
 
 // The particle origin, 50 above the appearance origin.
-__declspec(section ".data") Vec boss6_type2_appear_offset_particle_origin = {
-    boss6_type2_appear_origin.x, 50.0f + boss6_type2_appear_origin.y, boss6_type2_appear_origin.z};
+__declspec(section ".data") Vec boss6_type2_appear_offset_particle_origin = { boss6_type2_appear_origin.x,
+                                                                              50.0f + boss6_type2_appear_origin.y,
+                                                                              boss6_type2_appear_origin.z };
 extern "C" {
-__declspec(section ".data") s32 boss6_type2_appear_motion_indices[2] = {31, 33};
-__declspec(section ".sdata") AppearanceClassTag boss6_type2_appear_name_tag = {TBoss6Demo20_TYPE2_APPEAR::class_name, 0};
+__declspec(section ".data") s32 boss6_type2_appear_motion_indices[2] = { 31, 33 };
+__declspec(section ".sdata") AppearanceClassTag boss6_type2_appear_name_tag = { TBoss6Demo20_TYPE2_APPEAR::class_name,
+                                                                                0 };
 }

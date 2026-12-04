@@ -15,9 +15,9 @@ public:
     static void *create(ObjectSetData *set_data);
     static void free_static_data();
     static void load_resource_instance();
-    f32 fade_step;  // added to or taken from fade each frame
-    f32 fade;       // 0 = shown, -1 = hidden; the constant material's alpha
-    f32 range_sq;   // squared horizontal distance the player hides it within
+    f32 fade_step; // added to or taken from fade each frame
+    f32 fade;      // 0 = shown, -1 = hidden; the constant material's alpha
+    f32 range_sq;  // squared horizontal distance the player hides it within
     Vec model_scale;
 };
 

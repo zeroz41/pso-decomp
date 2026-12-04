@@ -23,7 +23,9 @@
 #include <string.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
 
-static const f32 pass_selection_positions[4][2] = {{155.0f, 231.0f}, {155.0f, 251.0f}, {87.0f, 231.0f}, {87.0f, 251.0f}};
+static const f32 pass_selection_positions[4][2] = {
+    { 155.0f, 231.0f }, { 155.0f, 251.0f }, { 87.0f, 231.0f }, { 87.0f, 251.0f }
+};
 const char *TAdEnterPPPPassGC::name = "TAdEnterPPPPassGC";
 
 typedef void (TAdEnterPPPPassGC::*StateHandler)();
@@ -151,8 +153,7 @@ void TAdEnterPPPPassGC::update_password_input(void *arg) {
             select_cursor->append_entry(pass_selection_positions[2]);
         }
     }
-    if (select_cursor->confirmation_result() == 1 &&
-        password_entry_keyboard_control->is_confirmed()) {
+    if (select_cursor->confirmation_result() == 1 && password_entry_keyboard_control->is_confirmed()) {
         TAdEnterPPPPassGC::set_password(buf);
         pending_dispatch_state = 3;
         password_entry_dispatch_state = 4;
@@ -160,9 +161,14 @@ void TAdEnterPPPPassGC::update_password_input(void *arg) {
     text_length = strlen(buf);
     delete[] buf;
 }
-void TAdEnterPPPPassGC::request_transition(void *arg) { TAdMultiChgGameModeGC::open_lic_agreement_scene(); }
 
-void TAdEnterPPPPassGC::forward_chg_game_mode(void *arg) { TAdMultiChgGameModeGC::open_enter_serial_access_scene(); }
+void TAdEnterPPPPassGC::request_transition(void *arg) {
+    TAdMultiChgGameModeGC::open_lic_agreement_scene();
+}
+
+void TAdEnterPPPPassGC::forward_chg_game_mode(void *arg) {
+    TAdMultiChgGameModeGC::open_enter_serial_access_scene();
+}
 
 void TAdEnterPPPPassGC::close_windows_and_advance(void *arg) {
     s32 tick;
@@ -186,6 +192,7 @@ void TAdEnterPPPPassGC::close_windows_and_advance(void *arg) {
 }
 
 void TAdEnterPPPPassGC::render() {
-    if (TMainTask::get_render_pass() == 1) { return;
+    if (TMainTask::get_render_pass() == 1) {
+        return;
     }
 }

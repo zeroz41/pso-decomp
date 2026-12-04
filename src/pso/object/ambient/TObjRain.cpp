@@ -17,15 +17,15 @@
 #include "AngleUnits.h"
 #include "fused.h"
 
- extern const char rain_class_name_string[9] = "TObjRain";
+extern const char rain_class_name_string[9] = "TObjRain";
 NJS_POINT3 rain_streak_points[2] = {
-    {0.0f, 0.0f, 0.0f},
-    {0.0f, 9.0f, 0.0f},
+    { 0.0f, 0.0f, 0.0f },
+    { 0.0f, 9.0f, 0.0f },
 };
 
-__declspec(section ".data") u32 rain_streak_colors[2] = {0x80808030, 0x70707020};
+__declspec(section ".data") u32 rain_streak_colors[2] = { 0x80808030, 0x70707020 };
 
-NJS_POINT3COL rain_streak_line_list = {rain_streak_points, rain_streak_colors, NULL, 2};
+NJS_POINT3COL rain_streak_line_list = { rain_streak_points, rain_streak_colors, NULL, 2 };
 
 const char *rain_class_name = rain_class_name_string;
 
@@ -34,9 +34,16 @@ TObjRain::TObjRain(TObject *parent, u32 drop_count) : TObject(parent) {
     count = drop_count > 16 ? 16 : drop_count;
     init_drops();
 }
+
 TObjRain::~TObjRain() {}
-void TObjRain::run_task() { update_drops(); }
-void TObjRain::render() { draw_streaks(); }
+
+void TObjRain::run_task() {
+    update_drops();
+}
+
+void TObjRain::render() {
+    draw_streaks();
+}
 
 #pragma fp_contract on
 
@@ -64,6 +71,7 @@ void TObjRain::init_drops() {
         d->active = 1;
     }
 }
+
 #pragma fp_contract reset
 
 void TObjRain::update_drops() {

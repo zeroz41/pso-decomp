@@ -8,7 +8,11 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/network/TProtocol.h"
-void reset_info_board() { (info_board_state_flags) = 0; (information_board_response_buffer) = 0; }
+
+void reset_info_board() {
+    (info_board_state_flags) = 0;
+    (information_board_response_buffer) = 0;
+}
 
 void set_info_board_text(char *text) {
     char *board_text;

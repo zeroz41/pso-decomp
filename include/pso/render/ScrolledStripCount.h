@@ -4,6 +4,7 @@
 #include "types.h"
 
 struct NJS_OBJECT;
+
 struct ScrolledStripTotals {
     s32 sum;
     s32 count;

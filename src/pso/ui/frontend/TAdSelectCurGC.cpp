@@ -29,23 +29,25 @@ static const f32 cursor_end_caps_width = 32.0f;
 
 /* The two one-texture lists load_select_cursor_texture picks from by language
    (f256_ad for Japanese, f256_ad_eng otherwise) and keeps in menu_selection_cursor_texture_list */
-NJS_TEXNAME select_cursor_eng_texture_entry = {"f256_ad_eng", 0, NULL};
-NJS_TEXLIST select_cursor_eng_texture_list = {&select_cursor_eng_texture_entry, 1};
-NJS_TEXNAME select_cursor_texture_entry = {"f256_ad", 0, NULL};
-NJS_TEXLIST select_cursor_texture_list = {&select_cursor_texture_entry, 1};
+NJS_TEXNAME select_cursor_eng_texture_entry = { "f256_ad_eng", 0, NULL };
+NJS_TEXLIST select_cursor_eng_texture_list = { &select_cursor_eng_texture_entry, 1 };
+NJS_TEXNAME select_cursor_texture_entry = { "f256_ad", 0, NULL };
+NJS_TEXLIST select_cursor_texture_list = { &select_cursor_texture_entry, 1 };
 const char *TAdSelectCurGC::name = "TAdSelectCurGC";
 NJS_TEXLIST *menu_selection_cursor_texture_list;
 
 // Read once: the language cannot change while the texture loads.
 extern const s32 current_language;
 
-void TAdSelectCurGC::set_draw_depth(f32 depth) { draw_depth = depth; }
+void TAdSelectCurGC::set_draw_depth(f32 depth) {
+    draw_depth = depth;
+}
 
 void load_select_cursor_texture() {
     update_menu_cursor();
-    const char *names[5] = {"f256_ad", "f256_ad_eng", "f256_ad_eng", "f256_ad_eng", "f256_ad_eng"};
+    const char *names[5] = { "f256_ad", "f256_ad_eng", "f256_ad_eng", "f256_ad_eng", "f256_ad_eng" };
     NJS_TEXLIST *lists[5] = {
-        &select_cursor_texture_list, &select_cursor_eng_texture_list, &select_cursor_eng_texture_list,
+        &select_cursor_texture_list,     &select_cursor_eng_texture_list, &select_cursor_eng_texture_list,
         &select_cursor_eng_texture_list, &select_cursor_eng_texture_list,
     };
     NJS_TEXLIST *list = lists[current_language];
@@ -60,8 +62,7 @@ void free_select_cursor_texture() {
     }
 }
 
-TAdSelectCurGC::TAdSelectCurGC(TObject *parent, const NJS_POINT2 *position, const NJS_POINT2 *size)
-    : TObject(parent) {
+TAdSelectCurGC::TAdSelectCurGC(TObject *parent, const NJS_POINT2 *position, const NJS_POINT2 *size) : TObject(parent) {
     s32 i;
     m_name = TAdSelectCurGC::name;
     copy_vec2(&entry_positions[0], const_cast<NJS_POINT2 *>(position));
@@ -160,12 +161,17 @@ void TAdSelectCurGC::append_entry(const void *position) {
         quads[entry_count].y1 = quads[entry_count].y0 + cursor_size.y;
         (quads + ARRAY_COUNT(entry_positions))[entry_count].x0 = entry_positions[entry_count].x;
         (quads + ARRAY_COUNT(entry_positions))[entry_count].y0 = entry_positions[entry_count].y;
-        (quads + ARRAY_COUNT(entry_positions))[entry_count].x1 = cursor_end_cap_width + (quads + ARRAY_COUNT(entry_positions))[entry_count].x0;
-        (quads + ARRAY_COUNT(entry_positions))[entry_count].y1 = (quads + ARRAY_COUNT(entry_positions))[entry_count].y0 + cursor_size.y;
-        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x0 = entry_positions[entry_count].x + (cursor_size.x - cursor_end_cap_width);
+        (quads + ARRAY_COUNT(entry_positions))[entry_count].x1 =
+            cursor_end_cap_width + (quads + ARRAY_COUNT(entry_positions))[entry_count].x0;
+        (quads + ARRAY_COUNT(entry_positions))[entry_count].y1 =
+            (quads + ARRAY_COUNT(entry_positions))[entry_count].y0 + cursor_size.y;
+        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x0 =
+            entry_positions[entry_count].x + (cursor_size.x - cursor_end_cap_width);
         (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y0 = entry_positions[entry_count].y;
-        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x1 = cursor_end_cap_width + (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x0;
-        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y1 = (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y0 + cursor_size.y;
+        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x1 =
+            cursor_end_cap_width + (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x0;
+        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y1 =
+            (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y0 + cursor_size.y;
         entry_count++;
     }
 }
@@ -218,7 +224,15 @@ void TAdSelectCurGC::update_texture_rectangles(s32 frame) {
     }
 }
 
-void TAdSelectCurGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); draw_quads(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
+void TAdSelectCurGC::render() {
+    if (TMainTask::get_render_pass() != 1) {
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 10);
+        draw_quads();
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 6);
+    }
+}
 
 void TAdSelectCurGC::draw_quads() {
     u32 i;

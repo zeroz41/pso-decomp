@@ -22,8 +22,8 @@
 const char *TWindowMakeTeam::class_name = "TWindowMakeTeam";
 const char *make_team_empty_text = "";
 // Menu position pairs {389, 251} of the entry and status menus.
-extern const NJS_POINT2 make_team_name_menu_position = {389.0f, 251.0f};
-extern const NJS_POINT2 make_team_comment_menu_position = {389.0f, 251.0f};
+extern const NJS_POINT2 make_team_name_menu_position = { 389.0f, 251.0f };
+extern const NJS_POINT2 make_team_comment_menu_position = { 389.0f, 251.0f };
 
 TWindowMakeTeam::TWindowMakeTeam(TObject *parent, s32 kind) : TObject(parent) {
     m_name = TWindowMakeTeam::class_name;
@@ -164,7 +164,8 @@ void TWindowMakeTeam::run_task() {
     }
 }
 
-void TWindowMakeTeam::render() {  }
+void TWindowMakeTeam::render() {}
+
 TWindowMenuInfomation *TWindowMakeTeam::create_menu() {
     TWindowMenuInfomation *information_counter_window;
 
@@ -216,7 +217,7 @@ void TWindowMakeTeam::update_ok_button() {
 }
 
 void TWindowMakeTeam::send_state() {
-    if ((s32) this->mode != 1) {
+    if ((s32)this->mode != 1) {
         m_menu->mark_entry_by_id(3);
         return;
     }
@@ -238,19 +239,21 @@ void TWindowMakeTeam::set_state(s32 state) {
         this->state = 9;
         return;
     case 4:
-        this->flags = (u8) (this->flags | 1);
+        this->flags = (u8)(this->flags | 1);
         this->state = 11;
         return;
     }
 }
 
 const char *TWindowMakeTeam::get_name() {
-    if (name) return name;
+    if (name)
+        return name;
     return make_team_empty_text;
 }
 
 const char *TWindowMakeTeam::get_comment() {
-    if (comment) return comment;
+    if (comment)
+        return comment;
     return make_team_empty_text;
 }
 
@@ -268,4 +271,3 @@ const char *TWindowMakeTeam::get_mode_label(s8 index) {
 const char *TWindowMakeTeam::get_value_label(s8 index) {
     return TWindowSubStatusDisp::get_message_10(index + 275);
 }
-

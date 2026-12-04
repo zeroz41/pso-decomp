@@ -10,13 +10,15 @@
 
 const char *TChCrEffTag::name = "TChCrEffTag";
 s32 TChCrEffTag::selected_heading = -1;
-static const s32 heading_sprite_ids[] = {0xA4, 0xA5, 0xA6, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xA3};
+static const s32 heading_sprite_ids[] = { 0xA4, 0xA5, 0xA6, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2, 0xA3 };
 
 TChCrEffTag *create_TChCrEffTag(TObject *parent) {
     return new TChCrEffTag(parent);
 }
 
-    void TChCrEffTag::set_eff_tag(int a0) { TChCrEffTag::selected_heading = a0; }
+void TChCrEffTag::set_eff_tag(int a0) {
+    TChCrEffTag::selected_heading = a0;
+}
 
 TChCrEffTag::TChCrEffTag(TObject *parent) : TObject(parent) {
     m_name = name;
@@ -29,43 +31,33 @@ TChCrEffTag::TChCrEffTag(TObject *parent) : TObject(parent) {
 
 TChCrEffTag::~TChCrEffTag() {}
 
-void TChCrEffTag::run_task()
-{
-  f32 current_width;
-  f32 target;
-  s32 current_heading;
-  if (((s32) heading) != ((s32) TChCrEffTag::selected_heading))
-  {
-    refresh_label();
-  }
-  current_heading = heading;
-  if (current_heading >= 0)
-  {
-    targetWidth = 15.0f + (f32) TObjCMMainMenu::get_creation_sprite_id(heading_sprite_ids[current_heading]);
-  }
-  target = targetWidth;
-  if (width + 12.933333f < target)
-  {
-    width += 12.933333f;
-  }
-  else if (width - 12.933333f > target)
-  {
-    width -= 12.933333f;
-  }
-  else
-  {
-    width = __fmadds(0.2f, target - width, width);
-  }
-  current_width = width;
-  if (current_width < 100.0f)
-  {
-    width = 100.0f;
-    return;
-  }
-  if (current_width > 294.0f)
-  {
-    width = 294.0f;
-  }
+void TChCrEffTag::run_task() {
+    f32 current_width;
+    f32 target;
+    s32 current_heading;
+    if (((s32)heading) != ((s32)TChCrEffTag::selected_heading)) {
+        refresh_label();
+    }
+    current_heading = heading;
+    if (current_heading >= 0) {
+        targetWidth = 15.0f + (f32)TObjCMMainMenu::get_creation_sprite_id(heading_sprite_ids[current_heading]);
+    }
+    target = targetWidth;
+    if (width + 12.933333f < target) {
+        width += 12.933333f;
+    } else if (width - 12.933333f > target) {
+        width -= 12.933333f;
+    } else {
+        width = __fmadds(0.2f, target - width, width);
+    }
+    current_width = width;
+    if (current_width < 100.0f) {
+        width = 100.0f;
+        return;
+    }
+    if (current_width > 294.0f) {
+        width = 294.0f;
+    }
 }
 
 void TChCrEffTag::refresh_label() {
@@ -75,7 +67,7 @@ void TChCrEffTag::refresh_label() {
         label->start_fade_out();
         label = NULL;
     }
-    this->heading = (s32) TChCrEffTag::selected_heading;
+    this->heading = (s32)TChCrEffTag::selected_heading;
     heading = this->heading;
     if (heading >= 0) {
         pos.x = 27.0f;
@@ -84,7 +76,12 @@ void TChCrEffTag::refresh_label() {
     }
 }
 
-void TChCrEffTag::render() { set_depth_buffer_settings_1(); draw_chcr_tag_frame(); draw_chcr_tag_heading_frame(); restore_saved_depth_alpha_state(); }
+void TChCrEffTag::render() {
+    set_depth_buffer_settings_1();
+    draw_chcr_tag_frame();
+    draw_chcr_tag_heading_frame();
+    restore_saved_depth_alpha_state();
+}
 
 void TChCrEffTag::draw_chcr_tag_frame() {
     vec2f position;

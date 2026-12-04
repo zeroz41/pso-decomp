@@ -15,9 +15,10 @@ struct TObjMapWarp : public TObjWarpBase {
     Vec destinations[4];
     TWindowMenu *playerPopups[4];
     s32 can_warp(u16 client_id);
-    virtual void open_confirm_window(s32 player);  // the slot TObjWarpBase leaves pure; opens player's warp menu
+    virtual void open_confirm_window(s32 player); // the slot TObjWarpBase leaves pure; opens player's warp menu
     void process_player_warps();
 };
+
 LAYOUT_ASSERT(TObjMapWarpDestinationsOffset, offsetof(TObjMapWarp, destinations) == 0xBC);
 LAYOUT_ASSERT(TObjMapWarpPopupsOffset, offsetof(TObjMapWarp, playerPopups) == 0xEC);
 #endif

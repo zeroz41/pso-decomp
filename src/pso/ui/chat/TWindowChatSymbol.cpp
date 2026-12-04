@@ -25,33 +25,34 @@
 #include "ArrayCount.h"
 
 SymbolChatSpriteLayout symbol_chat_layout_sprite_records = {
-    25, 1,
+    25,
+    1,
     {
-        {6, {34.0f, 5.0f}, {60.0f, 60.0f}, 0.0f, 128.0f, 0.2f, -1, &hud_texlist, 10, 4},
-        {6, {-5.0f, 0.0f}, {50.0f, 40.0f}, 178.0f, 168.0f, 0.23f, -1, &hud_texlist, 10, 20},
-        {6, {91.0f, 0.0f}, {50.0f, 40.0f}, 128.0f, 168.0f, 0.23f, -1, &hud_texlist, 10, 20},
-        {6, {-5.0f, 38.0f}, {50.0f, 40.0f}, 178.0f, 128.0f, 0.23f, -1, &hud_texlist, 10, 20},
-        {6, {91.0f, 38.0f}, {50.0f, 40.0f}, 128.0f, 128.0f, 0.23f, -1, &hud_texlist, 10, 20},
-        {6, {0.0f, 0.0f}, {32.0f, 32.0f}, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4},
-        {6, {96.0f, 0.0f}, {32.0f, 32.0f}, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4},
-        {6, {0.0f, 38.0f}, {32.0f, 32.0f}, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4},
-        {6, {96.0f, 38.0f}, {32.0f, 32.0f}, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4},
-        {6, {0.0f, 0.0f}, {32.0f, 32.0f}, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20},
-        {6, {96.0f, 0.0f}, {32.0f, 32.0f}, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20},
-        {6, {0.0f, 38.0f}, {32.0f, 32.0f}, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20},
-        {6, {96.0f, 38.0f}, {32.0f, 32.0f}, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.35f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.45f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.55f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.6f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.65f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.75f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.8f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.85f, -1, &hud_texlist, 10, 20},
-        {6, {64.0f, 35.0f}, {16.0f, 16.0f}, 0.0f, 0.0f, 0.9f, -1, &hud_texlist, 10, 20},
+        { 6, { 34.0f, 5.0f }, { 60.0f, 60.0f }, 0.0f, 128.0f, 0.2f, -1, &hud_texlist, 10, 4 },
+        { 6, { -5.0f, 0.0f }, { 50.0f, 40.0f }, 178.0f, 168.0f, 0.23f, -1, &hud_texlist, 10, 20 },
+        { 6, { 91.0f, 0.0f }, { 50.0f, 40.0f }, 128.0f, 168.0f, 0.23f, -1, &hud_texlist, 10, 20 },
+        { 6, { -5.0f, 38.0f }, { 50.0f, 40.0f }, 178.0f, 128.0f, 0.23f, -1, &hud_texlist, 10, 20 },
+        { 6, { 91.0f, 38.0f }, { 50.0f, 40.0f }, 128.0f, 128.0f, 0.23f, -1, &hud_texlist, 10, 20 },
+        { 6, { 0.0f, 0.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4 },
+        { 6, { 96.0f, 0.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4 },
+        { 6, { 0.0f, 38.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4 },
+        { 6, { 96.0f, 38.0f }, { 32.0f, 32.0f }, 0.0f, 96.0f, 0.25f, -1, &hud_texlist, 7, 4 },
+        { 6, { 0.0f, 0.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20 },
+        { 6, { 96.0f, 0.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20 },
+        { 6, { 0.0f, 38.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20 },
+        { 6, { 96.0f, 38.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.3f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.35f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.45f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.55f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.6f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.65f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.75f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.8f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.85f, -1, &hud_texlist, 10, 20 },
+        { 6, { 64.0f, 35.0f }, { 16.0f, 16.0f }, 0.0f, 0.0f, 0.9f, -1, &hud_texlist, 10, 20 },
     },
 };
 
@@ -66,34 +67,36 @@ extern const int chat_help_color_table[8];
 
 // Texture coordinates of the face sprites, one per face direction.
 const NJS_POINT2 symbol_chat_face_uv_table[4] = {
-    { 2.0f, 194.0f }, { 2.0f, 130.0f }, { 66.0f, 130.0f }, { 66.0f, 194.0f },
+    { 2.0f, 194.0f },
+    { 2.0f, 130.0f },
+    { 66.0f, 130.0f },
+    { 66.0f, 194.0f },
 };
 const NJS_POINT2 symbol_chat_parts_set_part_uv_table[4] = {
-    { 178.0f, 168.0f }, { 128.0f, 168.0f }, { 178.0f, 128.0f }, { 128.0f, 128.0f },
+    { 178.0f, 168.0f },
+    { 128.0f, 168.0f },
+    { 178.0f, 128.0f },
+    { 128.0f, 128.0f },
 };
 // Texture coordinates of the 70 symbol-chat parts in r256_symparts.
 const NJS_POINT2 symbol_chat_part_uv_table[70] = {
-    { 0.0f, 0.0f }, { 16.0f, 0.0f }, { 32.0f, 0.0f }, { 48.0f, 0.0f },
-    { 64.0f, 0.0f }, { 80.0f, 0.0f }, { 96.0f, 0.0f }, { 112.0f, 0.0f },
-    { 0.0f, 16.0f }, { 16.0f, 16.0f }, { 32.0f, 16.0f }, { 48.0f, 16.0f },
-    { 64.0f, 16.0f }, { 80.0f, 16.0f }, { 96.0f, 16.0f }, { 112.0f, 16.0f },
-    { 0.0f, 32.0f }, { 16.0f, 32.0f }, { 32.0f, 32.0f }, { 48.0f, 32.0f },
-    { 64.0f, 32.0f }, { 80.0f, 32.0f }, { 96.0f, 32.0f }, { 112.0f, 32.0f },
-    { 0.0f, 48.0f }, { 16.0f, 48.0f }, { 32.0f, 48.0f }, { 48.0f, 48.0f },
-    { 64.0f, 48.0f }, { 80.0f, 48.0f }, { 96.0f, 48.0f }, { 112.0f, 48.0f },
-    { 0.0f, 64.0f }, { 16.0f, 64.0f }, { 32.0f, 64.0f }, { 48.0f, 64.0f },
-    { 64.0f, 64.0f }, { 80.0f, 64.0f }, { 96.0f, 64.0f }, { 112.0f, 64.0f },
-    { 0.0f, 80.0f }, { 16.0f, 80.0f }, { 32.0f, 80.0f }, { 48.0f, 80.0f },
-    { 64.0f, 80.0f }, { 80.0f, 80.0f }, { 96.0f, 80.0f }, { 112.0f, 80.0f },
-    { 128.0f, 0.0f }, { 168.0f, 0.0f }, { 208.0f, 0.0f }, { 128.0f, 20.0f },
-    { 168.0f, 20.0f }, { 208.0f, 20.0f }, { 128.0f, 40.0f }, { 168.0f, 40.0f },
-    { 208.0f, 40.0f }, { 128.0f, 60.0f }, { 168.0f, 60.0f }, { 208.0f, 60.0f },
-    { 0.0f, 96.0f }, { 32.0f, 96.0f }, { 64.0f, 96.0f }, { 96.0f, 96.0f },
-    { 128.0f, 96.0f }, { 160.0f, 96.0f }, { 192.0f, 96.0f }, { 224.0f, 96.0f },
-    { 192.0f, 224.0f }, { 224.0f, 224.0f },
+    { 0.0f, 0.0f },    { 16.0f, 0.0f },   { 32.0f, 0.0f },    { 48.0f, 0.0f },    { 64.0f, 0.0f },   { 80.0f, 0.0f },
+    { 96.0f, 0.0f },   { 112.0f, 0.0f },  { 0.0f, 16.0f },    { 16.0f, 16.0f },   { 32.0f, 16.0f },  { 48.0f, 16.0f },
+    { 64.0f, 16.0f },  { 80.0f, 16.0f },  { 96.0f, 16.0f },   { 112.0f, 16.0f },  { 0.0f, 32.0f },   { 16.0f, 32.0f },
+    { 32.0f, 32.0f },  { 48.0f, 32.0f },  { 64.0f, 32.0f },   { 80.0f, 32.0f },   { 96.0f, 32.0f },  { 112.0f, 32.0f },
+    { 0.0f, 48.0f },   { 16.0f, 48.0f },  { 32.0f, 48.0f },   { 48.0f, 48.0f },   { 64.0f, 48.0f },  { 80.0f, 48.0f },
+    { 96.0f, 48.0f },  { 112.0f, 48.0f }, { 0.0f, 64.0f },    { 16.0f, 64.0f },   { 32.0f, 64.0f },  { 48.0f, 64.0f },
+    { 64.0f, 64.0f },  { 80.0f, 64.0f },  { 96.0f, 64.0f },   { 112.0f, 64.0f },  { 0.0f, 80.0f },   { 16.0f, 80.0f },
+    { 32.0f, 80.0f },  { 48.0f, 80.0f },  { 64.0f, 80.0f },   { 80.0f, 80.0f },   { 96.0f, 80.0f },  { 112.0f, 80.0f },
+    { 128.0f, 0.0f },  { 168.0f, 0.0f },  { 208.0f, 0.0f },   { 128.0f, 20.0f },  { 168.0f, 20.0f }, { 208.0f, 20.0f },
+    { 128.0f, 40.0f }, { 168.0f, 40.0f }, { 208.0f, 40.0f },  { 128.0f, 60.0f },  { 168.0f, 60.0f }, { 208.0f, 60.0f },
+    { 0.0f, 96.0f },   { 32.0f, 96.0f },  { 64.0f, 96.0f },   { 96.0f, 96.0f },   { 128.0f, 96.0f }, { 160.0f, 96.0f },
+    { 192.0f, 96.0f }, { 224.0f, 96.0f }, { 192.0f, 224.0f }, { 224.0f, 224.0f },
 };
 const NJS_POINT2 symbol_chat_part_size_table[3] = {
-    { 15.0f, 15.0f }, { 40.0f, 20.0f }, { 31.0f, 31.0f },
+    { 15.0f, 15.0f },
+    { 40.0f, 20.0f },
+    { 31.0f, 31.0f },
 };
 const int symbol_chat_parts_color_table[8] = {
     0xFFCFCFCF, 0xFFF3503C, 0xFFFFA32F, 0xFFDFFD04, 0xFF79FD79, 0xFF87ACFA, 0xFFD58BF6, 0xFF787878,
@@ -104,10 +107,14 @@ const int chat_help_color_table[8] = {
 };
 
 WindowDescriptor window_chat_symbol_settings = {
-    {203.0f, 78.0f}, 50100.0f, &symbol_chat_layout_sprite_records, 0xB,
+    { 203.0f, 78.0f },
+    50100.0f,
+    &symbol_chat_layout_sprite_records,
+    0xB,
 };
 
-TWindowChatSymbol::TWindowChatSymbol(const NJS_POINT2 *position, const NJS_POINT2 *size) : TWindowBase((u8 *)&window_chat_symbol_settings, (s16)4, (u8 *)position) {
+TWindowChatSymbol::TWindowChatSymbol(const NJS_POINT2 *position, const NJS_POINT2 *size)
+    : TWindowBase((u8 *)&window_chat_symbol_settings, (s16)4, (u8 *)position) {
     this->m_name = class_name;
     set_size((f32 *)size);
     this->selected_preset = 0;
@@ -127,7 +134,7 @@ void TWindowChatSymbol::render() {
 
     c_arg = draw_default_entry();
     if (c_arg->open_tick < 0) {
-        c_arg->scale[0] = (f32) this->open_tick / 7.5f;
+        c_arg->scale[0] = (f32)this->open_tick / 7.5f;
         c_arg->scale[1] = c_arg->scale[0];
     }
     draw_quest_message_frame(c_arg);
@@ -149,7 +156,8 @@ void TWindowChatSymbol::set_selection(SymbolChatPreset *preset) {
 }
 
 void TWindowChatSymbol::update_visibility() {
-    if (((s32) this->always_visible == 0) && (selected_preset == NULL || !is_symbol_chat_preset_in_use(selected_preset))) {
+    if (((s32)this->always_visible == 0) &&
+        (selected_preset == NULL || !is_symbol_chat_preset_in_use(selected_preset))) {
         this->disallow_rendering();
         return;
     }
@@ -194,11 +202,13 @@ int set_symbol_chat_face_sprite(WindowSpritePart *sprite, u8 b) {
     sprite->set_sprite_uv_from_pixels((f32)e->x, (f32)e->y);
     return sprite->color = TWindowSubSymbolChatPartsSet::get_parts_color((b >> 2) & 7);
 }
+
 extern "C" {
 
 void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur) {
     WindowSpritePart **p = (WindowSpritePart **)entries->items + cur;
-    TWindowSubSymbolChatPartsSet::setup_part_sprites(p[5], p[9], p[1], (u16)((u8)packed), (s32)((packed >> 8) & 7), (s32)((packed >> 11) & 1), (s32)((packed >> 12) & 1), cur);
+    TWindowSubSymbolChatPartsSet::setup_part_sprites(p[5], p[9], p[1], (u16)((u8)packed), (s32)((packed >> 8) & 7),
+                                                     (s32)((packed >> 11) & 1), (s32)((packed >> 12) & 1), cur);
 }
 }
 
@@ -214,7 +224,9 @@ WindowSpritePart *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
     return (WindowSpritePart *)window->get_array_entry(sel + 1);
 }
 
-void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *help, WindowSpritePart *alternate, WindowSpritePart *shortcut_icon, u16 code, s32 color, s32 flip_u, s32 flip_v, s32 uv_index) {
+void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *help, WindowSpritePart *alternate,
+                                                      WindowSpritePart *shortcut_icon, u16 code, s32 color, s32 flip_u,
+                                                      s32 flip_v, s32 uv_index) {
     f32 u;
     f32 v;
     const NJS_POINT2 *uv;
@@ -301,6 +313,10 @@ void TWindowSubSymbolChatPartsSet::set_pos(WindowSpritePart *sprite, s16 x, s16 
     sprite->y = (f32)y;
 }
 
-int TWindowSubSymbolChatPartsSet::get_parts_color(int index) { return symbol_chat_parts_color_table[index]; }
+int TWindowSubSymbolChatPartsSet::get_parts_color(int index) {
+    return symbol_chat_parts_color_table[index];
+}
 
-int TWindowSubSymbolChatHelp::get_chat_help_color(int index) { return chat_help_color_table[index]; }
+int TWindowSubSymbolChatHelp::get_chat_help_color(int index) {
+    return chat_help_color_table[index];
+}

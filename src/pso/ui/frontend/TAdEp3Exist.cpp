@@ -64,15 +64,22 @@ TAdEp3Exist::TAdEp3Exist(TObject *parent) : TObject(parent) {
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
     scroll_window = new TAdScrollWinGC(this, 3, get_localized_text_entry(44, 9));
-    cursor = new TAdSelectCurGC(tl_clipout, (const NJS_POINT2 *)ep3_exist_cursor_pos, (const NJS_POINT2 *)ep3_exist_cursor_size);
+    cursor = new TAdSelectCurGC(tl_clipout, (const NJS_POINT2 *)ep3_exist_cursor_pos,
+                                (const NJS_POINT2 *)ep3_exist_cursor_size);
     cursor->append_entry(ep3_exist_cursor_pos);
     cursor->set_wait_directions_released();
     cursor->set_selection_index(0);
 }
 
 TAdEp3Exist::~TAdEp3Exist() {
-    if (callback_window != NULL) { callback_window->queue_destruction(); callback_window = NULL; }
-    if (cursor != NULL) { cursor->queue_destruction(); cursor = NULL; }
+    if (callback_window != NULL) {
+        callback_window->queue_destruction();
+        callback_window = NULL;
+    }
+    if (cursor != NULL) {
+        cursor->queue_destruction();
+        cursor = NULL;
+    }
 }
 
 void TAdEp3Exist::run_task() {
@@ -124,11 +131,25 @@ void TAdEp3Exist::run_task() {
         frames = 0;
     }
 }
-void TAdEp3Exist::close_window() { if (scroll_window != NULL) { scroll_window->close_window(); scroll_window = NULL; } }
-void TAdEp3Exist::request_ppp_pass_scene() { TAdMultiChgGameModeGC::open_enter_ppp_pass_scene(); }
-void TAdEp3Exist::request_scene_change() { TAdMultiChgGameModeGC::open_time_set_scene(); }
 
-void TAdEp3Exist::request_game_mode_transition() { TAdMultiChgGameModeGC::open_lic_agreement_scene(); }
+void TAdEp3Exist::close_window() {
+    if (scroll_window != NULL) {
+        scroll_window->close_window();
+        scroll_window = NULL;
+    }
+}
+
+void TAdEp3Exist::request_ppp_pass_scene() {
+    TAdMultiChgGameModeGC::open_enter_ppp_pass_scene();
+}
+
+void TAdEp3Exist::request_scene_change() {
+    TAdMultiChgGameModeGC::open_time_set_scene();
+}
+
+void TAdEp3Exist::request_game_mode_transition() {
+    TAdMultiChgGameModeGC::open_lic_agreement_scene();
+}
 
 void TAdEp3Exist::render() {
     if (TMainTask::get_render_pass() == 1) {
@@ -143,5 +164,6 @@ void TAdEp3Exist::draw_message_window(void *window, void *frame_context) {
 }
 
 TWindowCallBack *TAdEp3Exist::create_callback_window() {
-    return TAdEnterSerialAccessGC::create_callback(&serial_access_window_pos, &serial_access_window_size, draw_message_window);
+    return TAdEnterSerialAccessGC::create_callback(&serial_access_window_pos, &serial_access_window_size,
+                                                   draw_message_window);
 }

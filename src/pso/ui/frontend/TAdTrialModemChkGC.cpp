@@ -16,21 +16,27 @@ TAdTrialModemChkGC::TAdTrialModemChkGC(TObject *parent) : TAdWarningBaseGC(paren
     m_name = TAdTrialModemChkGC::name;
 }
 
-TAdTrialModemChkGC::~TAdTrialModemChkGC() {
-
-}
+TAdTrialModemChkGC::~TAdTrialModemChkGC() {}
 
 void TAdTrialModemChkGC::run_task() {
     update_state();
 }
-void TAdTrialModemChkGC::on_close() { request_main_phase(MAIN_PHASE_RESET); }
 
-const char *TAdTrialModemChkGC::get_message_text() { return get_localized_text_entry(35, 0); }
+void TAdTrialModemChkGC::on_close() {
+    request_main_phase(MAIN_PHASE_RESET);
+}
+
+const char *TAdTrialModemChkGC::get_message_text() {
+    return get_localized_text_entry(35, 0);
+}
 
 void TAdTrialModemChkGC::render() {
     render_dialog();
 }
-void TAdTrialModemChkGC::init_modem_check_phase() { stop_audio_streams(); }
+
+void TAdTrialModemChkGC::init_modem_check_phase() {
+    stop_audio_streams();
+}
 
 void TAdTrialModemChkGC::check_modem_result() {
     if (load_network_info() != 0) {
@@ -41,4 +47,4 @@ void TAdTrialModemChkGC::check_modem_result() {
     launch_browser(1);
 }
 
-void TAdTrialModemChkGC::exit_modem_check_phase() {  }
+void TAdTrialModemChkGC::exit_modem_check_phase() {}

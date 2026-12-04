@@ -16,7 +16,9 @@
 const char *ad_select_txt_sub_gc_class_name = "TAdSelectTxtSubGC";
 NJS_TEXLIST *status_disp_texture_handle;
 
-NJS_TEXLIST *get_select_text_texture_handle(void) {  return ad_select_text_texture_handle; }
+NJS_TEXLIST *get_select_text_texture_handle(void) {
+    return ad_select_text_texture_handle;
+}
 
 TAdSelectTxtSubGC::TAdSelectTxtSubGC(TObject *parent, TAdSelectTxtEntry *entry) : TObject(parent) {
     TAdSelectTxtSubGC *self = this;
@@ -42,10 +44,12 @@ TAdSelectTxtSubGC::TAdSelectTxtSubGC(TObject *parent, TAdSelectTxtEntry *entry) 
     self->m_quad.u1 = __fmsubs(32.0f, self->m_column + 1, 1.0f) / 256.0f;
     self->m_quad.v1 = __fmsubs(28.0f, self->m_row + 1, 1.0f) / 256.0f;
 }
+
 TAdSelectTxtSubGC::~TAdSelectTxtSubGC() {}
 
 #pragma push
 #pragma fp_contract on
+
 void TAdSelectTxtSubGC::run_task() {
     f32 center;
     s32 frame;
@@ -64,9 +68,18 @@ void TAdSelectTxtSubGC::run_task() {
     center = m_center_y;
     m_quad.y1 = __fmadds(m_scale_y, m_rest.y1 - center, center);
 }
+
 #pragma pop
 
-void TAdSelectTxtSubGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); render_status(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
+void TAdSelectTxtSubGC::render() {
+    if (TMainTask::get_render_pass() != 1) {
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 10);
+        render_status();
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 6);
+    }
+}
 
 void TAdSelectTxtSubGC::render_status() {
     begin_screen_draw(1);

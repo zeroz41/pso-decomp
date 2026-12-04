@@ -24,5 +24,4 @@ struct TWindowMessagePage : public TWindowMessage {
 
 LAYOUT_ASSERT(TWindowMessagePage_size, sizeof(TWindowMessagePage) == 0x98);
 
-
 #endif

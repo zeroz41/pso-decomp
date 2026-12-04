@@ -39,14 +39,14 @@ public:
     void apply_broken_part_visibility(); // hides the node lists of detached parts
     // The state handlers run_synced_state_handler picks by mode (names from the motions they play).
     void run_synced_state_handler();
-    void update_timed_state();  // mode 0: wait
-    void update_chase();        // mode 1: walk toward the target
-    void update_scratch();      // mode 2: scratch01/scratch02 swing at the target
-    void update_knockback();    // mode 4: damage motion, pushed back
-    void update_return_home();  // mode 8: walks back to home_position
+    void update_timed_state(); // mode 0: wait
+    void update_chase();       // mode 1: walk toward the target
+    void update_scratch();     // mode 2: scratch01/scratch02 swing at the target
+    void update_knockback();   // mode 4: damage motion, pushed back
+    void update_return_home(); // mode 8: walks back to home_position
     void update_fall_apart();  // state 5 (TObjEnemyCustom::run_death_reaction): falls apart into parts, reassembles
-    void update_appear();       // mode 7: starting motion while it fades in
-    void update_shoot();        // mode 9: kamae then shoot01/shoot02 volleys
+    void update_appear();      // mode 7: starting motion while it fades in
+    void update_shoot();       // mode 9: kamae then shoot01/shoot02 volleys
     void run_demo_task();
     void start_dying();
     void update_dying();
@@ -63,23 +63,24 @@ public:
     void render_model_and_set_attach_points();
     virtual void run_task();
     virtual s32 update_movement_status();
-    s16 reassemble_count;  // 0x38C: bumped each time it falls apart; at 5 it stays dead (inferred)
-    s16 shot_count;  // 0x38E: shots left in the volley update_shoot fires (parameters[0], default 2)
-    s16 attack_count;  // 0x390: attacks since the last retarget; past 3 it retargets the nearest player (inferred)
-    s16 collapsed;  // 0x392: set while the parts lie apart; render then draws with the base texlist (inferred)
-    TDubchikPart *parts[3];  // the pieces it falls apart into
+    s16 reassemble_count;   // 0x38C: bumped each time it falls apart; at 5 it stays dead (inferred)
+    s16 shot_count;         // 0x38E: shots left in the volley update_shoot fires (parameters[0], default 2)
+    s16 attack_count;       // 0x390: attacks since the last retarget; past 3 it retargets the nearest player (inferred)
+    s16 collapsed;          // 0x392: set while the parts lie apart; render then draws with the base texlist (inferred)
+    TDubchikPart *parts[3]; // the pieces it falls apart into
     s8 part_hit[3];
     u8 pad_3A3[0x1];
-    f32 chase_distance;  // 0x3A4: distance walked while chasing; past a threshold it may switch target (inferred)
-    TParticleCtrl *effect;  // 0x3A8: particle 0x119 while it falls apart (inferred)
+    f32 chase_distance;    // 0x3A4: distance walked while chasing; past a threshold it may switch target (inferred)
+    TParticleCtrl *effect; // 0x3A8: particle 0x119 while it falls apart (inferred)
     TAttackTraceStrip *saver;
     TObjEnemyColorFade fade;
-    s32 knockback_timer;  // 0x3CC: frames update_knockback waits before set_invuln_flags
-    f32 search_range;  // 0x3D0: passed to find_target_in_range (inferred)
+    s32 knockback_timer; // 0x3CC: frames update_knockback waits before set_invuln_flags
+    f32 search_range;    // 0x3D0: passed to find_target_in_range (inferred)
     Vec part_offsets[3];
     u8 pad_3F8[0x18];
-    Vec muzzle_position;  // 0x410: node 0x22, where update_shoot's particle and shots start
+    Vec muzzle_position; // 0x410: node 0x22, where update_shoot's particle and shots start
 };
+
 LAYOUT_ASSERT(TObjEneDubchik_size, sizeof(TObjEneDubchik) == 0x41C);
 
 extern const char *dubchik_class_name;

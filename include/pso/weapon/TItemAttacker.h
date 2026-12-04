@@ -10,13 +10,13 @@
 // launch_rare_weapon_special, TItemWeaponDoubleCannon::fire_special_shots).
 struct DelayedWeaponHit {
     void copy_from(DelayedWeaponHit *source_record);
-    s32 reserved;   // always 0
-    s32 kind;       // TItemWeapon::deliver_hit's attack_kind
-    s32 weapon;     // item id of the weapon
-    u16 source;     // entity id of the attacker
-    u16 target;     // entity id of the target
-    s16 collider;   // the target's collision body
-    f32 damage;     // TItemWeapon::deliver_hit's scale
+    s32 reserved; // always 0
+    s32 kind;     // TItemWeapon::deliver_hit's attack_kind
+    s32 weapon;   // item id of the weapon
+    u16 source;   // entity id of the attacker
+    u16 target;   // entity id of the target
+    s16 collider; // the target's collision body
+    f32 damage;   // TItemWeapon::deliver_hit's scale
 };
 
 class TItemAttacker : public TObject {
@@ -25,14 +25,15 @@ public:
     TItemAttacker(TObject *parent, const Vec *position, s32 frames, DelayedWeaponHit *attack_record);
     virtual ~TItemAttacker();
     virtual void run_task();
+
 public:
     void deliver_delayed_weapon_hit();
     // Calls expire(object) after frames frames unless object is destroyed
     // first; nothing when object is NULL.
     static void spawn_item_timer(TObject *object, ItemTimerCallback expire, s32 frames);
     DelayedWeaponHit hit;
-    s32 done;          // set once the hit is delivered or the target is gone
-    Vec target_pos;    // the target body's center when spawned
+    s32 done;       // set once the hit is delivered or the target is gone
+    Vec target_pos; // the target body's center when spawned
     Vec origin;
 };
 

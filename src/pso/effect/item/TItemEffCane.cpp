@@ -9,10 +9,11 @@
 
 const char *TItemEffCane::class_name = "TItemEffCane";
 
-u32 TItemWeapon::test_weapon_flags(u32 mask) { return weapon_flags & mask; }
+u32 TItemWeapon::test_weapon_flags(u32 mask) {
+    return weapon_flags & mask;
+}
 
-TItemEffCane::TItemEffCane(TObject* parent, TItem* item, s32 attachment, s32 effect_id)
-    : TObject(parent) {
+TItemEffCane::TItemEffCane(TObject *parent, TItem *item, s32 attachment, s32 effect_id) : TObject(parent) {
     Vec position;
     m_name = class_name;
     item_id = item->get_item_id();

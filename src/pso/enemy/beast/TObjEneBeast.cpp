@@ -24,7 +24,6 @@
 
 #include "pso/player/TObjPlayer.h"
 
-
 #include <ginja/MatrixReflect.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -33,13 +32,11 @@
 #include "pso/camera/TCameraCtrl.h"
 #include <ginja/TextureState.h>
 
-
 #include "pso/render/RenderFadeState.h"
 #include "pso/system/task/TObject.h"
 
 #include "pso/system/vector.h"
 #include "pso/effect/particle/TParticleCtrl.h"
-
 
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 #include "pso/network/TLobby.h"
@@ -67,22 +64,28 @@
 
 extern SampledMotionPoints *beast_claw_trail_instance;
 extern SampledMotionPoints *boss4_type3_instance;
-void TObjEneBeast::run_demo_task() {  }
+
+void TObjEneBeast::run_demo_task() {}
+
 void TObjEneBeast::play_group_chase_sound() {
     play_sound_effect(0x4003E431, &position, 0, 0);
 }
+
 void TObjEneBeast::play_death_sound() {
     play_sound_effect(0x4003AB2D, &position, 0, 0);
     play_effect_if_v2(-0x200);
 }
+
 void TObjEneBeast::play_hurt_sound() {
     play_sound_effect(0x4003A32E, &position, 0, 0);
     play_effect_if_v2(-0x100);
 }
+
 void TObjEneBeast::play_attack_sound() {
     play_sound_effect(0x4003A62F, &position, 0, 0);
     play_effect_if_v2(-0x100);
 }
+
 void TObjEneBeast::play_alert_sound() {
     play_sound_effect(0x4003A82C, &position, 0, 0);
     play_effect_if_v2(-0x200);
@@ -158,6 +161,7 @@ void TObjEneBeast::select_subtype() {
         return;
     }
 }
+
 void TObjEneBeast::beast_update_appear() {
     switch (phase) {
     case 0:
@@ -187,6 +191,7 @@ void TObjEneBeast::beast_update_appear() {
     }
     advance_animation();
 }
+
 void TObjEneBeast::render() {
     s32 drawMode;
     s32 fade;
@@ -251,14 +256,25 @@ void TObjEneBeast::render() {
 #include "pso/system/task/TMainTask.h"
 #include "pso/enemy/BattleParamTables.h"
 
-
 const char *beast_model_name_table[4] = {
-    "re8_b_beast_wola_body.nj", "re8_b_rdbeast_wola_body.nj", "re8_b_srdbeast_wola_body.nj", NULL,
+    "re8_b_beast_wola_body.nj",
+    "re8_b_rdbeast_wola_body.nj",
+    "re8_b_srdbeast_wola_body.nj",
+    NULL,
 };
 const char *beast_motion_name_table[13] = {
-    "appear_bm1_s_wala_body.njm", "atackl_bm1_s_wala_body.njm", "atackr_bm1_s_wala_body.njm", "damage_bm1_s_wala_body.njm",
-    "deadb_bm1_s_wala_body.njm", "dead_bm1_s_wala_body.njm", "leader_bm1_s_wala_body.njm", "mihari_bm1_s_wala_body.njm",
-    "run_bm1_s_wala_body.njm", "stund_bm1_s_wala_body.njm", "wakeup_bm1_s_wala_body.njm", "walk_bm1_s_wala_body.njm",
+    "appear_bm1_s_wala_body.njm",
+    "atackl_bm1_s_wala_body.njm",
+    "atackr_bm1_s_wala_body.njm",
+    "damage_bm1_s_wala_body.njm",
+    "deadb_bm1_s_wala_body.njm",
+    "dead_bm1_s_wala_body.njm",
+    "leader_bm1_s_wala_body.njm",
+    "mihari_bm1_s_wala_body.njm",
+    "run_bm1_s_wala_body.njm",
+    "stund_bm1_s_wala_body.njm",
+    "wakeup_bm1_s_wala_body.njm",
+    "walk_bm1_s_wala_body.njm",
     NULL,
 };
 BmlResourceDescriptor beast_resource_descriptor = {
@@ -268,28 +284,22 @@ BmlResourceDescriptor beast_resource_descriptor = {
 const char *beast_class_name = "TObjEneBeast";
 extern const char beast_a_bml_filename[25];
 TObjMotionAction beast_action_table[12] = {
-    {MOTION_MODE_LOOP, 0, 9, 0.6f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x20},
-    {MOTION_MODE_LOOP, 2, 11, 0.5f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 1, 0.65f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 2, 0.85f, 0x4},
-    {MOTION_MODE_LOOP, 0, 8, 1.0f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 3, 1.5f, 0x8},
-    {MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x20},
-    {MOTION_MODE_ONCE, 0, 5, 0.6f, 0x10},
-    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10},
-    {MOTION_MODE_CHAIN, 0, 6, 0.6f, 0x20},
-    {MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x20},
+    { MOTION_MODE_LOOP, 0, 9, 0.6f, 0x1 },   { MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x20 },
+    { MOTION_MODE_LOOP, 2, 11, 0.5f, 0x1 },  { MOTION_MODE_CHAIN, 0, 1, 0.65f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 2, 0.85f, 0x4 }, { MOTION_MODE_LOOP, 0, 8, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 3, 1.5f, 0x8 },  { MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x20 },
+    { MOTION_MODE_ONCE, 0, 5, 0.6f, 0x10 },  { MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10 },
+    { MOTION_MODE_CHAIN, 0, 6, 0.6f, 0x20 }, { MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x20 },
 };
 EnemyMoveParams beast_movement_params[3] = {
-    {225.0f, 0.4f, 0x400, {0, 0x1E0000, 1, 0}},
-    {250.0f, 0.55f, 0x400, {0, 0x1E0000, 1, 0}},
-    {300.0f, 0.7f, 0x400, {0, 0x1E0000, 1, 0}},
+    { 225.0f, 0.4f, 0x400, { 0, 0x1E0000, 1, 0 } },
+    { 250.0f, 0.55f, 0x400, { 0, 0x1E0000, 1, 0 } },
+    { 300.0f, 0.7f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
 CollisionBody beast_collision_body_table[3] = {
-    {{0.0f, 12.5f, 0.0f}, 7.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 12.5f, 0.0f}, 7.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 15.0f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f }, 7.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 void *TObjEneBeast::create(EnemyPlacement *set_data) {
@@ -338,12 +348,14 @@ void free_boss4_rock_pool(void) {
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjEneBeast::load_resources() {
     BmlResource *p;
     s32 i;
 
     if (TObjEneDD::check_v2_mode()) {
-        ene_beast_bml_resource = load_enemy_bml_resource_named(&beast_resource_descriptor, (const char *)beast_a_bml_filename);
+        ene_beast_bml_resource =
+            load_enemy_bml_resource_named(&beast_resource_descriptor, (const char *)beast_a_bml_filename);
         beast_collision_body_table[0].radius = 10.0f;
         beast_collision_body_table[1].radius = 10.0f;
         beast_collision_body_table[2].radius = 9.0f;
@@ -356,8 +368,12 @@ void TObjEneBeast::load_resources() {
     }
     beast_claw_trail_instance = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
     boss4_type3_instance = new SampledMotionPoints(2, 7.0f, 12.0f, 1.0f);
-    beast_claw_trail_instance->sample_two_nodes(ene_beast_bml_resource->models->model, (NJS_MOTION *)ene_beast_bml_resource->motions[beast_action_table[3].motion].motion, 5, 8);
-    boss4_type3_instance->sample_two_nodes(ene_beast_bml_resource->models->model, (NJS_MOTION *)ene_beast_bml_resource->motions[beast_action_table[4].motion].motion, 10, 13);
+    beast_claw_trail_instance->sample_two_nodes(
+        ene_beast_bml_resource->models->model,
+        (NJS_MOTION *)ene_beast_bml_resource->motions[beast_action_table[3].motion].motion, 5, 8);
+    boss4_type3_instance->sample_two_nodes(
+        ene_beast_bml_resource->models->model,
+        (NJS_MOTION *)ene_beast_bml_resource->motions[beast_action_table[4].motion].motion, 10, 13);
     ene_beast_boss_id_buffer = new player_stats *[3];
     beast_boss4_rock_handler_ids = new AttackParams *[3];
     boss4_rock_pool = new ActorParamBlock *[3];
@@ -375,13 +391,13 @@ void TObjEneBeast::load_resources() {
     boss4_rock_shared_handler_ids[1] = (f32 *)dispatch_shared_handler_a(75);
     boss4_rock_shared_handler_ids[2] = (f32 *)dispatch_shared_handler_a(76);
     {
-        s16 ids[3] = {2, 3, 4};
+        s16 ids[3] = { 2, 3, 4 };
         NpcAnimationBinding q = { NULL, beast_action_table, 0, 2, 12 };
         q.motions = ene_beast_bml_resource->motions;
         for (i = 0; i < ARRAY_COUNT(beast_collision_body_table); i++) {
             TObjNpcEnemy::register_animated_chunk(ids[i], ene_beast_bml_resource->models[i].model,
-                                            ene_beast_bml_resource->models[i].texlist, &q,
-                                            beast_collision_body_table[i].radius, 0.0f);
+                                                  ene_beast_bml_resource->models[i].texlist, &q,
+                                                  beast_collision_body_table[i].radius, 0.0f);
         }
     }
 }
@@ -390,19 +406,30 @@ void TObjEneBeast::load_resources() {
 // Archive loaded instead of beast_resource_descriptor's when TObjEneDD::check_v2_mode() is set. Defined after
 // load_resources (it follows that function's initialisers and is not pooled there); the declaration above it would
 // otherwise send it to .data.
-__declspec(section ".rodata") const char beast_a_bml_filename[25] = "bm_ene_re8_b_beast_a.bml"; // inferred: from the string
+// inferred: from the string
+__declspec(section ".rodata") const char beast_a_bml_filename[25] = "bm_ene_re8_b_beast_a.bml";
 
 #pragma defer_codegen on
+
 void TObjEneBeast::select_model_record(s32 i) {
     model = ene_beast_bml_resource->models[i].model;
     texlist = ene_beast_bml_resource->models[i].texlist;
 }
+
 void TObjChara::init_position_vectors() {
     VecCopy(&prev_position, VecCopy(&move_origin, VecCopy(&move_destination, &position)));
 }
-void TObjEneBeastBase::request_stand_action() { this->requested_action = 0; }
-int TObjEneBeastBase::test_flag_256() { return 0; }
-void TObjEneBeastBase::select_post_attack_mode() {  }
+
+void TObjEneBeastBase::request_stand_action() {
+    this->requested_action = 0;
+}
+
+int TObjEneBeastBase::test_flag_256() {
+    return 0;
+}
+
+void TObjEneBeastBase::select_post_attack_mode() {}
+
 TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneBeastBase(parent) {
     s32 i;
 
@@ -419,7 +446,8 @@ TObjEneBeast::TObjEneBeast(TObject *parent, EnemyPlacement *set_data) : TObjEneB
     set_animation(requested_action);
     set_requested_action(requested_action);
     init_collision_body_parts(this, &beast_collision_body_table[subtype], 1);
-    bind_enemy_combat_stats(ene_beast_boss_id_buffer[subtype], beast_boss4_rock_handler_ids[subtype], boss4_rock_pool[subtype]);
+    bind_enemy_combat_stats(ene_beast_boss_id_buffer[subtype], beast_boss4_rock_handler_ids[subtype],
+                            boss4_rock_pool[subtype]);
     movementParameters = &beast_movement_params[subtype];
     referenceHp = hp;
     update_prev_position();

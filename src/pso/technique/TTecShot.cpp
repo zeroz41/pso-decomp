@@ -17,7 +17,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-void TTecShot::apply_to_target(TObjChara *) {  }
+void TTecShot::apply_to_target(TObjChara *) {}
 
 // The facing form: the technique starts at `pos` and flies along the y angle
 // `angle` instead of towards a target point.
@@ -156,7 +156,10 @@ TTecShot::~TTecShot() {
     }
 }
 
-void TTecShot::run_task() { move_technique_projectile(); this->advance_lifetime_or_destroy(); }
+void TTecShot::run_task() {
+    move_technique_projectile();
+    this->advance_lifetime_or_destroy();
+}
 
 void TTecShot::move_technique_projectile() {
     VecCopy(&previous, &position);
@@ -166,7 +169,9 @@ void TTecShot::move_technique_projectile() {
     check_technique_projectile_wall_hit();
 }
 
-void TTecShot::move_ground_technique_projectile() { step_ground_technique_projectile(); }
+void TTecShot::move_ground_technique_projectile() {
+    step_ground_technique_projectile();
+}
 
 #pragma push
 #pragma opt_common_subs off
@@ -215,6 +220,7 @@ void TTecShot::step_ground_technique_projectile() {
         }
     }
 }
+
 #pragma pop
 
 void TTecShot::advance_lifetime_or_destroy() {
@@ -225,10 +231,10 @@ void TTecShot::advance_lifetime_or_destroy() {
         queue_destruction();
         return;
     }
-    this->traveled = (f32) (distance + this->speed);
+    this->traveled = (f32)(distance + this->speed);
 }
 
-void TTecShot::render() {  }
+void TTecShot::render() {}
 
 void TTecShot::check_technique_projectile_wall_hit() {
     Vec to;

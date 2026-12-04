@@ -22,9 +22,9 @@ struct TObjDFHorming : public TObjChara {
 
     u16 target_id; // client id of the player it homes on
     u8 _pad336[0x2];
-    s32 lifetime;              // 150 frames, 300 on difficulty 3
-    Vec spawn_position;        // copied with prev_position and body_center from the spawn point
-    Vec velocity;              // normalised and scaled by speed each frame, added to body_center
+    s32 lifetime;       // 150 frames, 300 on difficulty 3
+    Vec spawn_position; // copied with prev_position and body_center from the spawn point
+    Vec velocity;       // normalised and scaled by speed each frame, added to body_center
     f32 speed;
     TParticleCtrl *effects[2]; // create_particle_emitter per particle_emitter_id_table entry
     s32 damage;                // the shared table's attack power, sent with the hit
@@ -49,24 +49,35 @@ void copy_set_entry(void *dst, void *src);
 // One arena zone of the fight (push_players_out_of_zone): players farther than radius from the center of
 // the zone being entered who stand inside another zone land at landing, spread from it along their offset
 // from that zone's center.
-struct DarkFalzPushZone { Vec center; f32 radius; Vec landing; f32 spread; };
+struct DarkFalzPushZone {
+    Vec center;
+    f32 radius;
+    Vec landing;
+    f32 spread;
+};
 
-struct SetEntryWords3 { u32 w[3]; };
-struct SetEntryWords5 { u32 w[5]; };
+struct SetEntryWords3 {
+    u32 w[3];
+};
+
+struct SetEntryWords5 {
+    u32 w[5];
+};
+
 struct SetEntryCopy {
-  s16 set_index;
-  s16 kind;
-  s16 pad_04;
-  u16 entity_id;
-  s16 room;
-  s16 wave;
-  s16 pad_0C;
-  s16 pad_0E;
-  struct SetEntryWords3 position;
-  struct SetEntryWords3 rotation;
-  struct SetEntryWords5 params;
-  s16 param_3C;
-  s16 param_3E;
+    s16 set_index;
+    s16 kind;
+    s16 pad_04;
+    u16 entity_id;
+    s16 room;
+    s16 wave;
+    s16 pad_0C;
+    s16 pad_0E;
+    struct SetEntryWords3 position;
+    struct SetEntryWords3 rotation;
+    struct SetEntryWords5 params;
+    s16 param_3C;
+    s16 param_3E;
 };
 
 #endif

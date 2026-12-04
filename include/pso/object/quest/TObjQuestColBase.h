@@ -16,10 +16,10 @@ struct TObjQuestColBase : public TObjCollidable {
     virtual TQuestThread *start_quest_thread();
     s32 update_trigger_state(f32);
     virtual void render();
-    f32 radius;  // scale.x; is_within_range tests radius squared (inferred name)
+    f32 radius; // scale.x; is_within_range tests radius squared (inferred name)
     u32 label;
-    u32 outside;  // 1 while the local player is out of range (update_trigger_state)
-    TQuestThread *quest_thread;  // the quest thread run_task started, until it is queued for destruction
+    u32 outside;                // 1 while the local player is out of range (update_trigger_state)
+    TQuestThread *quest_thread; // the quest thread run_task started, until it is queued for destruction
     s32 is_within_range(f32 range_sq);
     virtual void run_task();
 };

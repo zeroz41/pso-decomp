@@ -15,6 +15,7 @@
 // u16 id (clrlwi before the call), hence the (u16) below.
 
 void TOFenceBase::update_demo() {}
+
 void TOFenceBase::close() {}
 
 void TOFenceBase::open() {}

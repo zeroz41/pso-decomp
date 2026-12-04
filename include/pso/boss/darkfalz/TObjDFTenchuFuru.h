@@ -21,6 +21,7 @@ public:
     TObjDFTenchuFuru(TObject *parent, const Vec *position);
     virtual ~TObjDFTenchuFuru();
     virtual void run_task();
+
 public:
     static TObjDFTenchuFuru *create(TObject *parent, const Vec *position);
     static void capture_matrix_by_frame(NJS_OBJECT *);

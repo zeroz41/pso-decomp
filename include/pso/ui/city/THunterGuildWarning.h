@@ -11,10 +11,11 @@ class TObjPlayer;
 
 class THunterGuildWarning : public TObject {
 public:
-    static THunterGuildWarning * instance;
+    static THunterGuildWarning *instance;
     THunterGuildWarning(TObject *object, s32 initial_mode);
     virtual ~THunterGuildWarning();
     virtual void run_task();
+
 public:
     static void queue_destruction();
     static void create_instance(s32 mode);
@@ -23,9 +24,9 @@ public:
     void close_windows();
     void open_warning_windows(s32 unused);
 
-    s32 mode;                    // 0x1C: message set; 0 and 1 warn the local player, 2 the others
-    s32 timer;                   // 0x20: frames left before the task destroys itself
-    TWindowMessage *windows[4];  // 0x24: one message window per player
+    s32 mode;                   // 0x1C: message set; 0 and 1 warn the local player, 2 the others
+    s32 timer;                  // 0x20: frames left before the task destroys itself
+    TWindowMessage *windows[4]; // 0x24: one message window per player
 };
 
 void update_hunter_guild_phase();

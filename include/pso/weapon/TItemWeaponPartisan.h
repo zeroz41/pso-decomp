@@ -18,7 +18,7 @@ public:
     TItemWeaponPartisan(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
     void apply_scale_if_active(f32);
-    s32 rotation;                    // rotate_matrix_z angle (index 6)
+    s32 rotation;           // rotate_matrix_z angle (index 6)
     Vec scale;              // node 3 (index 5)
     Vec first_translation;  // node 1 (index 5)
     Vec second_translation; // node 2 (index 5)

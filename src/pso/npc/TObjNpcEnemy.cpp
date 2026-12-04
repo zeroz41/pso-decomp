@@ -27,7 +27,8 @@
 #include <ginja/GinjaTextureMatrices.h>
 #include "ArrayCount.h"
 
-CollisionBody TObjNpcEnemy::collision_body_parts = {{0.0f, 7.5f, 0.0f}, 7.0f, 0.0f, 0, 0x30203, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody TObjNpcEnemy::collision_body_parts = { { 0.0f, 7.5f, 0.0f }, 7.0f, 0.0f, 0, 0x30203,
+                                                     { 0.0f, 0.0f, 0.0f }, 0.0f };
 const char *TObjNpcEnemy::name = "TObjNpcEnemy";
 
 void *TObjNpcEnemy::create(EnemyPlacement *set_data) {
@@ -54,7 +55,8 @@ TObjNpcEnemy::~TObjNpcEnemy() {}
 void TObjNpcEnemy::render() {
     TObjNpcEnemyEntry *entry;
 
-    if ((this->entry != NULL) && (this->update_object_view_visibility(this->view_distance, this->view_radius) != 0) && ((s32) this->visible == 1)) {
+    if ((this->entry != NULL) && (this->update_object_view_visibility(this->view_distance, this->view_radius) != 0) &&
+        ((s32)this->visible == 1)) {
         select_actor_lighting(this);
         if (is_not_jungle_grass()) {
             model_render_flags |= 1;
@@ -108,7 +110,7 @@ void TObjNpcEnemy::draw_debug_info() {
     debug_printf_at(0x130018, "<- ENEMY NUMBER");
     debug_printf_at(0x13001A, "<- MOTION TEST");
     set_debug_text_color(0xF0F0F0FF);
-    p = TObjNpcEnemy::get_entry_by_index((s16) this->rotation.x);
+    p = TObjNpcEnemy::get_entry_by_index((s16)this->rotation.x);
     if (p != this->entry) {
         set_npc_data(p);
     }
@@ -169,7 +171,7 @@ void TObjNpcEnemy::set_npc_data(TObjNpcEnemyEntry *data) {
 
 void TObjNpcEnemy::request_action(s32) {
     TObjNpcEnemyEntry *entry = this->entry;
-    if ((s16) this->mode != 2) {
+    if ((s16)this->mode != 2) {
         this->requested_action = entry->animation.default_action;
         return;
     }
@@ -248,7 +250,7 @@ void TObjNpcEnemy::register_chunk(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlis
 }
 
 void TObjNpcEnemy::register_animated_chunk(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlist,
-                                               const NpcAnimationBinding *animation, f32 radius, f32 y_offset) {
+                                           const NpcAnimationBinding *animation, f32 radius, f32 y_offset) {
     TObjNpcEnemyEntry *entry = insert_slot_by_id(id);
     if (entry != NULL) {
         entry->id = id;
@@ -289,10 +291,11 @@ NpcAnimationBinding &NpcAnimationBinding::operator=(const NpcAnimationBinding &o
     debug_action_limit = other.debug_action_limit;
     return *this;
 }
+
 #pragma pop
 
 void TObjNpcEnemy::register_animated_ginja(s16 id, NJS_OBJECT *model, NJS_TEXLIST *texlist,
-                                              const NpcAnimationBinding *animation, f32 radius, f32 y_offset) {
+                                           const NpcAnimationBinding *animation, f32 radius, f32 y_offset) {
     TObjNpcEnemyEntry *entry = insert_slot_by_id(id);
     if (entry != NULL) {
         entry->id = id;

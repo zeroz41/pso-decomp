@@ -27,6 +27,10 @@ void TItemWeaponSBeatsBlade::transform_model_node() {
     }
 }
 
-void TItemWeaponSBeatsBlade::update_attack() { ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(10), 0); }
+void TItemWeaponSBeatsBlade::update_attack() {
+    ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(10), 0);
+}
 
-void TItemWeaponSBeatsBlade::update_idle() { ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), ANGLE_DEGREES(60)); }
+void TItemWeaponSBeatsBlade::update_idle() {
+    ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), ANGLE_DEGREES(60));
+}

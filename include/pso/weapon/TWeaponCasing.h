@@ -21,6 +21,7 @@ public:
     s32 rotation_y;
     s32 rotation_z;
 };
+
 LAYOUT_ASSERT(TWeaponCasing_size, sizeof(TWeaponCasing) == 0x44);
 
 #endif

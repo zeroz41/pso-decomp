@@ -35,7 +35,6 @@
 extern "C" {
 
 const char *light_class_name = "TObjLight";
-
 }
 
 void *TObjLight::create(ObjectSetData *set_data) {
@@ -49,11 +48,11 @@ TObjLight::TObjLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent
     TObjLight *light = this;
     light->m_name = light_class_name;
     (light)->apply_object_set_data(set_data);
-    light->light_room = (s32) set_data->room;
+    light->light_room = (s32)set_data->room;
     light->actor_color.a = 0.5f;
-    light->actor_color.r = (f32) light->scale.x;
-    light->actor_color.g = (f32) light->scale.y;
-    light->actor_color.b = (f32) light->scale.z;
+    light->actor_color.r = (f32)light->scale.x;
+    light->actor_color.g = (f32)light->scale.y;
+    light->actor_color.b = (f32)light->scale.z;
     light->actor_direction.x = 0.0f;
     light->actor_direction.y = 0.0f;
     light->actor_direction.z = 0.0f;
@@ -86,38 +85,38 @@ void TObjLight::run_task() {
         return;
     }
     {
-    Vec fwd = {0.0f, 0.0f, -1.0f};
-    VecCopy(&scene_direction, &scene_light_state.view_direction);
-    flags = 0;
-    if (scale.x >= 10000.0f) {
-        color.x = scale.x - 10000.0f;
-        flags |= 1;
-    } else {
-        color.x = scale.x;
-    }
-    if (scale.y >= 10000.0f) {
-        color.y = scale.y - 10000.0f;
-        flags |= 2;
-    } else {
-        color.y = scale.y;
-    }
-    color.z = scale.z;
-    hi = set_params[0] >> 16;
-    radius = 5.0f * (f32)hi;
-    increment = (u16)set_params[0];
-    strength = FUSED_MUL_ADD_D(0.1, (f64)(set_params[1] >> 16), 1.0);
-    if (flags & 1) {
-        set_params[2] += increment;
-        oscillation = 0;
-    } else if (flags & 2) {
-        phase += increment;
-        oscillation = 70.0f * sin_table_lookup(phase);
-    }
-    push_matrix_from(identity_matrix);
-    rotate_matrix_z(NULL, set_params[2] + (s32)(DEGREES_TO_ANGLE * (f32)oscillation));
-    rotate_matrix_y(NULL, set_params[1]);
-    matrix_mult_vec(NULL, &fwd, &direction);
-    pop_matrices(1);
+        Vec fwd = { 0.0f, 0.0f, -1.0f };
+        VecCopy(&scene_direction, &scene_light_state.view_direction);
+        flags = 0;
+        if (scale.x >= 10000.0f) {
+            color.x = scale.x - 10000.0f;
+            flags |= 1;
+        } else {
+            color.x = scale.x;
+        }
+        if (scale.y >= 10000.0f) {
+            color.y = scale.y - 10000.0f;
+            flags |= 2;
+        } else {
+            color.y = scale.y;
+        }
+        color.z = scale.z;
+        hi = set_params[0] >> 16;
+        radius = 5.0f * (f32)hi;
+        increment = (u16)set_params[0];
+        strength = FUSED_MUL_ADD_D(0.1, (f64)(set_params[1] >> 16), 1.0);
+        if (flags & 1) {
+            set_params[2] += increment;
+            oscillation = 0;
+        } else if (flags & 2) {
+            phase += increment;
+            oscillation = 70.0f * sin_table_lookup(phase);
+        }
+        push_matrix_from(identity_matrix);
+        rotate_matrix_z(NULL, set_params[2] + (s32)(DEGREES_TO_ANGLE * (f32)oscillation));
+        rotate_matrix_y(NULL, set_params[1]);
+        matrix_mult_vec(NULL, &fwd, &direction);
+        pop_matrices(1);
     }
     if (0.0f != vector_length(&direction)) {
         normalize_vector(&direction);
@@ -178,7 +177,8 @@ void TObjLight::run_task() {
         }
     }
 }
+
 #pragma pop
 
-void TObjLight::render() {  }
+void TObjLight::render() {}
 }

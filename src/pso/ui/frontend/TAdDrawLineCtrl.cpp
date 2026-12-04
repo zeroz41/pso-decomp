@@ -34,13 +34,21 @@ DRAW_LINE_CONST extern const f32 draw_line_half;
 
 // The TObject and TMainTask accessors whose kept out-of-line copies come
 // last in this unit's code.
-void TObject::disallow_rendering() { m_flags |= DISALLOW_RENDER; }
+void TObject::disallow_rendering() {
+    m_flags |= DISALLOW_RENDER;
+}
 
-void TObject::allow_rendering() { m_flags &= ~DISALLOW_RENDER; }
+void TObject::allow_rendering() {
+    m_flags &= ~DISALLOW_RENDER;
+}
 
-void TObject::suspend_update() { m_flags |= SUSPEND_UPDATE; }
+void TObject::suspend_update() {
+    m_flags |= SUSPEND_UPDATE;
+}
 
-s32 TMainTask::get_render_pass() { return render_pass; }
+s32 TMainTask::get_render_pass() {
+    return render_pass;
+}
 
 TAdDrawLineTask *create_draw_line_task(TObject *parent, const DrawLineRecord *record, TAdDrawLineCtrl *controller) {
     if (record != NULL && draw_line_zero != record->speed) {

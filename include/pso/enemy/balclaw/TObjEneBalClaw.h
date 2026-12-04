@@ -16,21 +16,21 @@ struct TObjEneBalClaw : public TObjEnemyCustom {
     virtual s32 update_movement_status();
     virtual s32 update_action_hold_status();
     virtual s32 is_target_in_attack_range();
-    s32 range_band;           // 0 near, 1 mid, 2 far: the target's xz distance band, with hysteresis
+    s32 range_band; // 0 near, 1 mid, 2 far: the target's xz distance band, with hysteresis
     MaterialShadeFade fade;
-    f32 hover_height_min;     // hover_height sinks to this (25 body, 15 claw)
-    f32 hover_height_max;     // and rises to this while behavior_flags bit 0x10000 is set (40)
-    f32 hover_height;         // height of the model and collision body above the floor
-    s32 wobble_angle;         // advanced 0x200 a frame while behavior_flags bit 0x20000 is set
-    void set_model(s32 index);  // models[index] of the Bal Claw BML: 0 bal_body, 1 bcbody, 2 claw_body
+    f32 hover_height_min;      // hover_height sinks to this (25 body, 15 claw)
+    f32 hover_height_max;      // and rises to this while behavior_flags bit 0x10000 is set (40)
+    f32 hover_height;          // height of the model and collision body above the floor
+    s32 wobble_angle;          // advanced 0x200 a frame while behavior_flags bit 0x20000 is set
+    void set_model(s32 index); // models[index] of the Bal Claw BML: 0 bal_body, 1 bcbody, 2 claw_body
     void render_scaled(s32 shadow);
     void update_wobble();
     void update_claw_angle();
     static void free_resources();
     static void load_resources();
-    static void scroll_part_uvs();  // once a frame: scrolls the UVs of the 7 balclaw_parts
+    static void scroll_part_uvs(); // once a frame: scrolls the UVs of the 7 balclaw_parts
     void clear_flag_in_state7();
-    f32 wobble_offset;        // 5 * sin(wobble_angle), added to hover_height
+    f32 wobble_offset; // 5 * sin(wobble_angle), added to hover_height
 };
 
 LAYOUT_ASSERT(TObjEneBalClaw_size, sizeof(TObjEneBalClaw) == 0x3C0);
@@ -41,7 +41,7 @@ struct NJS_OBJECT;
 // The record dispatch_shared_handler_a(31 body, 32 claw) returns (DarkGunner's layout).
 struct BalClawBehaviorParams {
     f32 float_params[6];
-    s32 int_params[4];  // body: 0 hp percent at which it turns on its target
+    s32 int_params[4]; // body: 0 hp percent at which it turns on its target
 };
 
 // The Bal Claw BML archive, loaded by TObjEneBalClaw::load_resources.
@@ -63,7 +63,7 @@ struct BalClawPartEntry {
     s16 *plist;
     s16 model_index;
     s16 part_index;
-    s16 uv_scroll_u;  // added to the u of the texture_id strips once a frame
+    s16 uv_scroll_u; // added to the u of the texture_id strips once a frame
     s16 uv_scroll_v;
     s16 texture_id;
     s16 pad_e;

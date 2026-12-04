@@ -32,9 +32,9 @@ public:
     f32 scale;
     u8 pad_38[0x8];
     f32 size;
-    f32 scale_rate;  // 1 / duration
-    f32 alpha_rate;  // -0.9 / duration
-    s32 delay;       // frames before it starts
+    f32 scale_rate; // 1 / duration
+    f32 alpha_rate; // -0.9 / duration
+    s32 delay;      // frames before it starts
     NJS_ARGB color;
 };
 

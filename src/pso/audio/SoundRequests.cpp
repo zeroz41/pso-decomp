@@ -22,7 +22,6 @@
 #include "pso/render/NinjaUtil.h"
 #include "ArrayCount.h"
 
-
 s8 sound_mode_value = 1;
 s32 last_sound_effect_slot = -1;
 
@@ -31,7 +30,6 @@ void play_effect_if_v2(s32 pitch) {
         set_sound_pitch_request(last_sound_effect_slot, pitch, 0);
     }
 }
-
 
 s8 lbl_805D6278;
 // Nonzero stops update_sound_request_slots ageing and releasing the slots.
@@ -64,11 +62,21 @@ s8 lbl_805D62CE;
 s8 lbl_805D62CF;
 s8 lbl_805D62D0;
 s8 lbl_805D62D1;
-void set_and_notify(int a0) { music_gain_adjust = a0; update_music_stream_gain(music_user_gain); }
 
-void reset_global() { lobby_layout_offset_c = 0; set_cue_stream_user_gain(cue_stream_user_gain); }
+void set_and_notify(int a0) {
+    music_gain_adjust = a0;
+    update_music_stream_gain(music_user_gain);
+}
 
-void close_option_window() { music_gain_adjust = 0; update_music_stream_gain(music_user_gain); }
+void reset_global() {
+    lobby_layout_offset_c = 0;
+    set_cue_stream_user_gain(cue_stream_user_gain);
+}
+
+void close_option_window() {
+    music_gain_adjust = 0;
+    update_music_stream_gain(music_user_gain);
+}
 
 void init_layout_positions() {
     music_gain_offset = -80;
@@ -81,7 +89,10 @@ void init_layout_positions() {
     reset_global();
 }
 
-int get_music_user_gain() { return music_user_gain; }
+int get_music_user_gain() {
+    return music_user_gain;
+}
+
 void set_cue_stream_user_gain(s32 gain) {
     set_menu_index_main(gain);
     cue_stream_user_gain = gain;
@@ -93,26 +104,27 @@ void set_cue_stream_user_gain(s32 gain) {
 }
 
 void update_music_stream_gain(s32 user) {
-  unsigned int offset;
-  s32 total;
-  offset = music_gain_offset;
-  total = user + (music_gain_adjust);
-  if (music_gain_offset && music_gain_offset)
-  {
-  }
-  total = offset + total;
-  music_user_gain = user;
-  music_stream_base_gain = total;
-  music_stream_gain = (s32) (0.42333332f * ((f32) total));
-  set_music_streams_volume(total);
+    unsigned int offset;
+    s32 total;
+    offset = music_gain_offset;
+    total = user + (music_gain_adjust);
+    if (music_gain_offset && music_gain_offset) {
+    }
+    total = offset + total;
+    music_user_gain = user;
+    music_stream_base_gain = total;
+    music_stream_gain = (s32)(0.42333332f * ((f32)total));
+    set_music_streams_volume(total);
 }
-void cleanup_city_area_stub(void) {  }
+
+void cleanup_city_area_stub(void) {}
 
 void set_sound_pitch_request(s32 slot, s32 pitch, s32 duration) {
     if ((sound_requests_enabled != 0) && (slot >= 0) && (slot < 40)) {
         set_sound_slot_pitch(slot, pitch, duration);
     }
 }
+
 extern SetSoundPitchRequestSndEnt sound_pitch_requests[];
 // The request flags a released or reused slot keeps. Defined here: CodeWarrior emits it in definition order.
 const u32 sound_pitch_request_keep_mask = 1;
@@ -126,7 +138,9 @@ void stop_sound_request(s32 idx) {
     }
 }
 
-int init_sound_output_mode(void) { return init_sound_mode(); }
+int init_sound_output_mode(void) {
+    return init_sound_mode();
+}
 
 int init_sound_mode() {
     SystemSaveData *p;
@@ -171,6 +185,7 @@ void set_sound_output_mode(s32 mode) {
     }
     apply_sound_output_mode(mode_id);
 }
+
 void reset_sound_pitch_requests(void) {
     s32 i;
     if (sound_requests_enabled != 0) {
@@ -182,7 +197,9 @@ void reset_sound_pitch_requests(void) {
         sound_pitch_requests[i].src = 0;
     }
 }
+
 s32 check_sound_admission_range(const Vec *pos);
+
 s32 check_sound_pitch_request_range(s32 slot, s32) {
     s32 r;
     if (sound_pitch_requests[slot].flags & 0x2000) {
@@ -215,6 +232,7 @@ s32 check_sound_admission(const Vec *position, s32 flags) {
     }
     return 1;
 }
+
 s32 play_persistent_sound(s32 id, const void *actor, const Vec *position, s32 volume, s32 flags) {
     s32 idx = -1;
     s32 i;
@@ -270,6 +288,7 @@ s32 play_persistent_sound(s32 id, const void *actor, const Vec *position, s32 vo
     }
     return idx;
 }
+
 s32 play_sound_effect(s32 id, const Vec *position, s32 volume, s32 flags) {
     s32 i;
     s32 idx;
@@ -283,7 +302,8 @@ s32 play_sound_effect(s32 id, const Vec *position, s32 volume, s32 flags) {
     }
     idx = -1;
     for (i = 0; i < ARRAY_COUNT(sound_pitch_requests); i++) {
-        if ((sound_pitch_requests[i].flags & 0x400) && id == sound_pitch_requests[i].id && sound_pitch_requests[i].timer >= 148) {
+        if ((sound_pitch_requests[i].flags & 0x400) && id == sound_pitch_requests[i].id &&
+            sound_pitch_requests[i].timer >= 148) {
             return -1;
         }
     }
@@ -314,7 +334,11 @@ s32 play_sound_effect(s32 id, const Vec *position, s32 volume, s32 flags) {
     return -1;
 }
 
-void update_lobby_subsystems() { reset_sound_pitch_requests(); stop_cue_stream(); }
+void update_lobby_subsystems() {
+    reset_sound_pitch_requests();
+    stop_cue_stream();
+}
+
 // Dead-stripped from the DOL: no code of it survives. Minimal body: it clears the sound listener position the way
 // update_sound_request_slots does when there is neither a player nor a camera.
 // Name inferred from that role.
@@ -323,6 +347,7 @@ void clear_sound_listener_position(void) {
     sound_listener_position[1] = 0.0f;
     sound_listener_position[0] = 0.0f;
 }
+
 s32 check_sound_admission_range(const Vec *pos) {
     if (pos == NULL) {
         return 0;
@@ -333,7 +358,7 @@ s32 check_sound_admission_range(const Vec *pos) {
     f32 dist_sq = xz_distance_squared(pos, (const Vec *)sound_listener_position);
     if (dist_sq < 90000.0f) {
         f32 t = (newton_sqrtf(dist_sq) - 40.0f) / 260.0f;
-        return (s32)-(127.0f * (t > 0.0f ? t : 0.0f));
+        return (s32) - (127.0f * (t > 0.0f ? t : 0.0f));
     }
     return -256;
 }
@@ -391,7 +416,15 @@ void update_sound_request_slots(void) {
     }
 }
 
-int enable_sound_requests(s32) { update_lobby_subsystems(); init_layout_positions(); init_sound_output_mode(); lbl_805D62B4 = 0; music_muted = 0; sound_requests_enabled = 1; return 0; }
+int enable_sound_requests(s32) {
+    update_lobby_subsystems();
+    init_layout_positions();
+    init_sound_output_mode();
+    lbl_805D62B4 = 0;
+    music_muted = 0;
+    sound_requests_enabled = 1;
+    return 0;
+}
 
 s32 reset_sound_request_state(void) {
     s32 i;

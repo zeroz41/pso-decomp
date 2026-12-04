@@ -52,22 +52,22 @@ struct TObjEneRe2Flower : public TObjEneDD_ST {
     static void *create(EnemyPlacement *setData);
     int is_tower_variant();
 
-    s32 base_yaw;            // the stem's yaw; rotation_y - base_yaw turns the head (node 1)
-    u32 flags;               // 0x800 tower, 0x400 rare colour, 0x8 fading in, 0x4 self-destruct started,
-                             // 0x2 its bomb hit (check_hit_flag laughs)
-    f32 draw_offset_y;       // render's translate_matrix y
+    s32 base_yaw;      // the stem's yaw; rotation_y - base_yaw turns the head (node 1)
+    u32 flags;         // 0x800 tower, 0x400 rare colour, 0x8 fading in, 0x4 self-destruct started,
+                       // 0x2 its bomb hit (check_hit_flag laughs)
+    f32 draw_offset_y; // render's translate_matrix y
     s32 pad_3cc;
-    s32 retarget_counter;    // tick_period_counter of the chase's target search
-    s32 hit_cooldown;        // frames before a self-destructing flower takes hits again
-    s32 blink_level;         // 0..255 self-destruct blink, render's alt model colour
-    Vec node_points[2];      // node 14 in world space: [0] the shot origin, [1] the charge effect
+    s32 retarget_counter; // tick_period_counter of the chase's target search
+    s32 hit_cooldown;     // frames before a self-destructing flower takes hits again
+    s32 blink_level;      // 0..255 self-destruct blink, render's alt model colour
+    Vec node_points[2];   // node 14 in world space: [0] the shot origin, [1] the charge effect
     TObjEnemyColorFade appear_fade;
-    s32 state_step;          // frame counter of the current state
-    s32 state_timer;         // the chase's frame count, the attack's phase, the curse's hit flag
-    s32 swing_count;         // attack motion loops before the swipe ends
+    s32 state_step;  // frame counter of the current state
+    s32 state_timer; // the chase's frame count, the attack's phase, the curse's hit flag
+    s32 swing_count; // attack motion loops before the swipe ends
     s32 pad_41c;
-    s32 target_angle;        // rotation_y turns toward it
-    f32 sink_depth;          // how far the dying flower has sunk
+    s32 target_angle;             // rotation_y turns toward it
+    f32 sink_depth;               // how far the dying flower has sunk
     TParticleCtrl *charge_effect; // the shot's charge particles at node_points[1]
 };
 

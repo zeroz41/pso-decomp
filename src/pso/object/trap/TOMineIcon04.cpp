@@ -18,10 +18,10 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 
-
 const char *mine_icon04_name = "TOMineIcon04";
 
 #pragma fp_contract on
+
 TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(parent) {
     m_name = mine_icon04_name;
     apply_object_set_data(set_data);
@@ -57,6 +57,7 @@ TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     refresh_collision_body_centers();
     register_object_by_id();
 }
+
 #pragma fp_contract reset
 
 TOMineIcon04::~TOMineIcon04() {
@@ -112,5 +113,8 @@ void TOMineIcon04::play_trigger_sound() {
     }
 }
 
-void TOMineIcon04::spawn_blast_particle() { spawn_particle_effect(&body_center, 140); }
-void TOMineIcon04::vfunc_84() {  }
+void TOMineIcon04::spawn_blast_particle() {
+    spawn_particle_effect(&body_center, 140);
+}
+
+void TOMineIcon04::vfunc_84() {}

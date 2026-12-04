@@ -18,8 +18,8 @@ public:
     static void free_static();
     static void load_resources();
 
-    s32 pulse_flags;  // bit 0: the lamp is growing
-    s32 lamp_angle;   // the lamp's y rotation
+    s32 pulse_flags; // bit 0: the lamp is growing
+    s32 lamp_angle;  // the lamp's y rotation
 };
 
 LAYOUT_ASSERT(TOKeyAncient02_size, sizeof(TOKeyAncient02) == 0xF0);

@@ -49,7 +49,7 @@ public:
     void after_state_update();
     CharacterAppearanceFields *character;
     s32 mode;
-    s32* entries;
+    s32 *entries;
     s32 entry_count;
     s32 selected_entry;
     s32 delay;
@@ -57,11 +57,12 @@ public:
     f32 reveal;
     f32 submenu_fade;
     f32 slide_offset;
-    f32 name_fade;  // 0-1 alpha of the character name draw_character_name shows under the menu
+    f32 name_fade; // 0-1 alpha of the character name draw_character_name shows under the menu
     f32 progress;
     s32 idle_ticks;
-    TObject* nodes;
+    TObject *nodes;
     f32 preview;
+
 public:
     static s32 validate_character_name(s8 *name);
     s32 is_state_4();
@@ -100,23 +101,23 @@ public:
     // What each main menu entry opens.
     static CreationMenuEntry menu_entries[10];
 };
-LAYOUT_ASSERT(CreationMainMenuSize, sizeof(TObjCMMainMenu)==0x58);
-LAYOUT_ASSERT(CreationMainMenu_character_offset, offsetof(TObjCMMainMenu,character)==0x1C);
-LAYOUT_ASSERT(CreationMainMenu_mode_offset, offsetof(TObjCMMainMenu,mode)==0x20);
-LAYOUT_ASSERT(CreationMainMenu_entries_offset, offsetof(TObjCMMainMenu,entries)==0x24);
-LAYOUT_ASSERT(CreationMainMenu_entry_count_offset, offsetof(TObjCMMainMenu,entry_count)==0x28);
-LAYOUT_ASSERT(CreationMainMenu_selected_entry_offset, offsetof(TObjCMMainMenu,selected_entry)==0x2C);
-LAYOUT_ASSERT(CreationMainMenu_delay_offset, offsetof(TObjCMMainMenu,delay)==0x30);
-LAYOUT_ASSERT(CreationMainMenu_reveal_ticks_offset, offsetof(TObjCMMainMenu,reveal_ticks)==0x34);
-LAYOUT_ASSERT(CreationMainMenu_reveal_offset, offsetof(TObjCMMainMenu,reveal)==0x38);
-LAYOUT_ASSERT(CreationMainMenu_submenu_fade_offset, offsetof(TObjCMMainMenu,submenu_fade)==0x3C);
-LAYOUT_ASSERT(CreationMainMenu_slide_offset_offset, offsetof(TObjCMMainMenu,slide_offset)==0x40);
-LAYOUT_ASSERT(CreationMainMenu_name_fade_offset, offsetof(TObjCMMainMenu,name_fade)==0x44);
-LAYOUT_ASSERT(CreationMainMenu_progress_offset, offsetof(TObjCMMainMenu,progress)==0x48);
-LAYOUT_ASSERT(CreationMainMenu_idle_ticks_offset, offsetof(TObjCMMainMenu,idle_ticks)==0x4C);
-LAYOUT_ASSERT(CreationMainMenu_nodes_offset, offsetof(TObjCMMainMenu,nodes)==0x50);
-LAYOUT_ASSERT(CreationMainMenu_preview_offset, offsetof(TObjCMMainMenu,preview)==0x54);
 
+LAYOUT_ASSERT(CreationMainMenuSize, sizeof(TObjCMMainMenu) == 0x58);
+LAYOUT_ASSERT(CreationMainMenu_character_offset, offsetof(TObjCMMainMenu, character) == 0x1C);
+LAYOUT_ASSERT(CreationMainMenu_mode_offset, offsetof(TObjCMMainMenu, mode) == 0x20);
+LAYOUT_ASSERT(CreationMainMenu_entries_offset, offsetof(TObjCMMainMenu, entries) == 0x24);
+LAYOUT_ASSERT(CreationMainMenu_entry_count_offset, offsetof(TObjCMMainMenu, entry_count) == 0x28);
+LAYOUT_ASSERT(CreationMainMenu_selected_entry_offset, offsetof(TObjCMMainMenu, selected_entry) == 0x2C);
+LAYOUT_ASSERT(CreationMainMenu_delay_offset, offsetof(TObjCMMainMenu, delay) == 0x30);
+LAYOUT_ASSERT(CreationMainMenu_reveal_ticks_offset, offsetof(TObjCMMainMenu, reveal_ticks) == 0x34);
+LAYOUT_ASSERT(CreationMainMenu_reveal_offset, offsetof(TObjCMMainMenu, reveal) == 0x38);
+LAYOUT_ASSERT(CreationMainMenu_submenu_fade_offset, offsetof(TObjCMMainMenu, submenu_fade) == 0x3C);
+LAYOUT_ASSERT(CreationMainMenu_slide_offset_offset, offsetof(TObjCMMainMenu, slide_offset) == 0x40);
+LAYOUT_ASSERT(CreationMainMenu_name_fade_offset, offsetof(TObjCMMainMenu, name_fade) == 0x44);
+LAYOUT_ASSERT(CreationMainMenu_progress_offset, offsetof(TObjCMMainMenu, progress) == 0x48);
+LAYOUT_ASSERT(CreationMainMenu_idle_ticks_offset, offsetof(TObjCMMainMenu, idle_ticks) == 0x4C);
+LAYOUT_ASSERT(CreationMainMenu_nodes_offset, offsetof(TObjCMMainMenu, nodes) == 0x50);
+LAYOUT_ASSERT(CreationMainMenu_preview_offset, offsetof(TObjCMMainMenu, preview) == 0x54);
 
 struct BmlResource;
 

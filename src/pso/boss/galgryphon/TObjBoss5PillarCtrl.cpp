@@ -17,9 +17,14 @@ void TObjBoss5Pillar::play_sound_once() {
         this->state = 1;
     }
 }
-void TObjBoss5PillarCtrl::forward_pillar_2B710() { pillar_forward_stub(); }
 
-void TObjBoss5PillarCtrl::update_pillar() { pillar_update_stub(); }
+void TObjBoss5PillarCtrl::forward_pillar_2B710() {
+    pillar_forward_stub();
+}
+
+void TObjBoss5PillarCtrl::update_pillar() {
+    pillar_update_stub();
+}
 
 TObjBoss5PillarCtrl *TObjBoss5PillarCtrl::create(TObject *parent) {
     return new TObjBoss5PillarCtrl(parent);
@@ -57,6 +62,7 @@ TObjBoss5PillarCtrl::~TObjBoss5PillarCtrl() {
     }
     delete[] this->pillars;
 }
-void TObjBoss5PillarCtrl::run_task() {  }
 
-void TObjBoss5PillarCtrl::render() {  }
+void TObjBoss5PillarCtrl::run_task() {}
+
+void TObjBoss5PillarCtrl::render() {}

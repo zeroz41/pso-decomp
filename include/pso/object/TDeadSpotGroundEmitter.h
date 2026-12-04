@@ -9,6 +9,7 @@ public:
     virtual ~TDeadSpotGroundEmitter();
     virtual void place_emitter();
 };
+
 LAYOUT_ASSERT(TDeadSpotGroundEmitter_size, sizeof(TDeadSpotGroundEmitter) == 0x38);
 
 #endif

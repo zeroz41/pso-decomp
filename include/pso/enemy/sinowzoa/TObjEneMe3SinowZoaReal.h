@@ -17,5 +17,4 @@ struct TObjEneMe3SinowZoaReal : public TObjEneMe3SinowZoa {
 
 LAYOUT_ASSERT(TObjEneMe3SinowZoaReal_size, sizeof(TObjEneMe3SinowZoaReal) == 0x45C);
 
-
 #endif

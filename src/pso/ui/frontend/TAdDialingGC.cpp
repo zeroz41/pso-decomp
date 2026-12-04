@@ -66,7 +66,6 @@ TAdDialingGC::~TAdDialingGC() {
 }
 
 void TAdDialingGC::run_task() {
-
     switch (this->dial_mode) {
     case 0:
         update_idle_dial_state();
@@ -94,14 +93,14 @@ __declspec(section ".rodata") extern const NJS_POINT2 dialing_top_rect_size[] = 
 __declspec(section ".rodata") extern const NJS_POINT2 dialing_bottom_rect_position[] = { 0, 310.0f };
 __declspec(section ".rodata") extern const NJS_POINT2 dialing_bottom_rect_size[] = { 640.0f, 136.0f };
 extern const char dialing_message_format[5] = "%s%s";
+
 void TAdDialingGC::render_if_flag_set() {
-    if ((this->dial_flags & 1) && ((s32) this->dial_mode == 0)) {
+    if ((this->dial_flags & 1) && ((s32)this->dial_mode == 0)) {
         draw_dialing_rectangle(dialing_top_rect_position, dialing_top_rect_size);
     }
 }
 
 void TAdDialingGC::draw_if_flag_set() {
-
     if (this->dial_flags & 1) {
         draw_dialing_rectangle(dialing_bottom_rect_position, dialing_bottom_rect_size);
     }
@@ -149,7 +148,9 @@ void TAdDialingGC::init_dialog() {
     draw_menu_font_string_white(get_connection_message_text(0), 23.0f, 331.0f);
 }
 
-void TAdDialingGC::refresh_display() { update_dialing_display(8); }
+void TAdDialingGC::refresh_display() {
+    update_dialing_display(8);
+}
 
 void TAdDialingGC::update_status_display() {
     switch (this->status_code) {
@@ -198,7 +199,6 @@ void TAdDialingGC::update_status_display() {
 }
 
 void TAdDialingGC::handle_state() {
-
     switch (this->status_code) {
     case 11:
         TAdDialingGC::update_dialing_display(17);
@@ -252,21 +252,20 @@ void TAdDialingGC::update_dialing_display(int id) {
 }
 
 void TAdDialingGC::update() {
-
     switch (this->dial_mode) {
     case 0:
-        if ((s32) this->dial_step != 0) {
+        if ((s32)this->dial_step != 0) {
             update_state_display();
         }
         break;
     case 1:
-        if ((s32) this->dial_step == 2) {
+        if ((s32)this->dial_step == 2) {
             update_status_message();
             return;
         }
         break;
     case 2:
-        if ((s32) this->dial_step == 2) {
+        if ((s32)this->dial_step == 2) {
             handle_state();
         }
         break;
@@ -307,7 +306,7 @@ void TAdDialingGC::show_guide_button() {
         spec.from.y = 421.0f;
         spec.to.y = 421.0f;
         create_guide_button(this, &spec);
-        this->dial_flags = (s32) (this->dial_flags | 2);
+        this->dial_flags = (s32)(this->dial_flags | 2);
     }
 }
 
@@ -326,7 +325,11 @@ void TAdDialingGC::update_state_display() {
         case 8:
             this->update_status_display();
             break;
-        case 1: case 2: case 3: case 5: case 7:
+        case 1:
+        case 2:
+        case 3:
+        case 5:
+        case 7:
             break;
         }
     }
@@ -349,7 +352,9 @@ void TAdDialingGC::update_state_display() {
         case 8:
             TAdDialingGC::update_dialing_display(23);
             break;
-        case 1: case 5: case 7:
+        case 1:
+        case 5:
+        case 7:
             break;
         }
     }
@@ -357,18 +362,19 @@ void TAdDialingGC::update_state_display() {
 
 void TAdDialingGC::update_selection() {
     this->prev_selection = this->selection;
-    if ((s32) net_session_mode != 0) {
+    if ((s32)net_session_mode != 0) {
         this->selection = 0;
         return;
     }
     ppp_stat((NetLinkStatus *)&this->_pad2C);
-    if ((s16) this->prev_selection != this->selection) {
+    if ((s16)this->prev_selection != this->selection) {
         this->frame = 0;
     }
 }
 
 s32 TAdDialingGC::is_dial_cancel_pressed() {
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x706) || test_controller_flag_4c_color(&controller_input_state.keyboard, 0x606)) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x706) ||
+        test_controller_flag_4c_color(&controller_input_state.keyboard, 0x606)) {
         return 1;
     }
     return 0;
@@ -376,11 +382,11 @@ s32 TAdDialingGC::is_dial_cancel_pressed() {
 
 void TAdDialingGC::spawn_title_screen() {
     if (!(this->dial_flags & 1)) {
-        if ((s32) this->dial_mode == 0) {
+        if ((s32)this->dial_mode == 0) {
             new TAdTitleGC(this, 5);
         }
         create_draw_line_ctrl(this, 17, 0.0f);
-        this->dial_flags = (s32) (this->dial_flags | 1);
+        this->dial_flags = (s32)(this->dial_flags | 1);
     }
 }
 
@@ -388,7 +394,7 @@ void TAdDialingGC::update_idle_dial_state() {
     switch (this->dial_step) {
     case 0:
         this->wait_frames++;
-        if ((s32) this->wait_frames > 90) {
+        if ((s32)this->wait_frames > 90) {
             spawn_title_screen();
             show_guide_button();
             this->wait_frames = 0;
@@ -404,7 +410,7 @@ void TAdDialingGC::update_idle_dial_state() {
         switch (this->status_code) {
         case 16:
         case 0:
-            if ((s32) this->wait_frames > 90) {
+            if ((s32)this->wait_frames > 90) {
                 this->dial_step = 3;
                 return;
             }

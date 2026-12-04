@@ -16,7 +16,7 @@ struct TORockCave : public TObjCollidable {
     virtual void post_draw();
     static void free_instances();
     static void load_resources();
-    f32 view_far_depth;  // with view_radius, what update_object_view_visibility culls by
+    f32 view_far_depth; // with view_radius, what update_object_view_visibility culls by
     f32 view_radius;
 };
 
@@ -24,8 +24,7 @@ LAYOUT_ASSERT(TORockCave_size, sizeof(TORockCave) == 0xB4);
 
 // The rocks of each cave floor (bm_o_rock_cave0N) and the debris pieces of its
 // breakable ones (bm_fe_obj_rbN_liwa).
-template <int ModelSlots>
-struct CaveRockArchive {
+template <int ModelSlots> struct CaveRockArchive {
     const char *model_filenames[ModelSlots];
     BmlResourceDescriptor descriptor;
 };

@@ -12,14 +12,15 @@ public:
     virtual ~TObjBoss1Floor();
     virtual void render();
     virtual void run_task();
-    Vec position;  // name inferred: zeroed by the constructor, read nowhere in this unit
-    TParticleCtrl *player_emitters[4];  // run_task keeps particle 0x144 under each present player
+    Vec position;                      // name inferred: zeroed by the constructor, read nowhere in this unit
+    TParticleCtrl *player_emitters[4]; // run_task keeps particle 0x144 under each present player
 public:
     static void create_instance();
     static void free_resources();
     static void load_resources();
     static const char *name;
 };
+
 LAYOUT_ASSERT(TObjBoss1Floor_size, sizeof(TObjBoss1Floor) == 0x38);
 void update_boss1_objects();
 void create_boss1_floor();

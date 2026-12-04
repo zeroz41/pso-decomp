@@ -19,14 +19,15 @@ public:
     Vec pos;
     Vec vel;
     u8 pad_C4[0x18];
-    f32 distance;              // travelled so far
+    f32 distance; // travelled so far
     TParticleCtrl *effect;
-    Vec ground_pos;            // pos snapped to the floor below
+    Vec ground_pos; // pos snapped to the floor below
     s32 follow_ground;
-    s32 ground_timer;          // re-snaps ground_pos every 5 frames
+    s32 ground_timer; // re-snaps ground_pos every 5 frames
     u16 owner_id;
     u8 pad_FA[0x2];
 };
+
 LAYOUT_ASSERT(TObjEneMorfosGroundShot_size, sizeof(TObjEneMorfosGroundShot) == 0xFC);
 
 #endif

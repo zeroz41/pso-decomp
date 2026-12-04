@@ -42,65 +42,77 @@ LAYOUT_ASSERT(palette_size, sizeof(TWindowActionPalette) == 0x78);
 const char *TWindowActionPalette::class_name = "TWindowActionPalette";
 
 const PaletteItemKind action_palette_item_kinds[13] = {
-    {0, 0}, {0, 1}, {0, 2}, {1, 0}, {1, 1}, {1, 2}, {6, 0},
-    {6, 1}, {3, 0}, {4, 0}, {5, 0}, {7, 0}, {8, 0},
+    { 0, 0 }, { 0, 1 }, { 0, 2 }, { 1, 0 }, { 1, 1 }, { 1, 2 }, { 6, 0 },
+    { 6, 1 }, { 3, 0 }, { 4, 0 }, { 5, 0 }, { 7, 0 }, { 8, 0 },
 };
 
 PaletteIconUV action_palette_icon_uv_tables[19] = {
-    {50.0f, 0.0f}, {50.0f, 43.0f}, {50.0f, 86.0f}, {100.0f, 0.0f},
-    {100.0f, 43.0f}, {100.0f, 86.0f}, {0.0f, 0.0f}, {0.0f, 43.0f},
-    {0.0f, 86.0f}, {200.0f, 0.0f}, {0.0f, 129.0f}, {50.0f, 172.0f},
-    {0.0f, 172.0f}, {50.0f, 129.0f}, {200.0f, 86.0f}, {150.0f, 0.0f},
-    {150.0f, 86.0f}, {150.0f, 43.0f}, {200.0f, 43.0f},
+    { 50.0f, 0.0f },   { 50.0f, 43.0f },  { 50.0f, 86.0f },  { 100.0f, 0.0f },  { 100.0f, 43.0f },
+    { 100.0f, 86.0f }, { 0.0f, 0.0f },    { 0.0f, 43.0f },   { 0.0f, 86.0f },   { 200.0f, 0.0f },
+    { 0.0f, 129.0f },  { 50.0f, 172.0f }, { 0.0f, 172.0f },  { 50.0f, 129.0f }, { 200.0f, 86.0f },
+    { 150.0f, 0.0f },  { 150.0f, 86.0f }, { 150.0f, 43.0f }, { 200.0f, 43.0f },
 };
 PaletteIconUV action_palette_item_icon_uvs[17] = {
-    {0.0f, 0.0f}, {0.0f, 43.0f}, {0.0f, 86.0f}, {50.0f, 0.0f},
-    {50.0f, 43.0f}, {50.0f, 86.0f}, {100.0f, 0.0f}, {50.0f, 129.0f},
-    {100.0f, 43.0f}, {0.0f, 172.0f}, {0.0f, 129.0f}, {150.0f, 43.0f},
-    {50.0f, 172.0f}, {0.0f, 129.0f}, {0.0f, 0.0f}, {0.0f, 86.0f},
-    {0.0f, 43.0f},
+    { 0.0f, 0.0f },    { 0.0f, 43.0f },   { 0.0f, 86.0f },   { 50.0f, 0.0f },  { 50.0f, 43.0f }, { 50.0f, 86.0f },
+    { 100.0f, 0.0f },  { 50.0f, 129.0f }, { 100.0f, 43.0f }, { 0.0f, 172.0f }, { 0.0f, 129.0f }, { 150.0f, 43.0f },
+    { 50.0f, 172.0f }, { 0.0f, 129.0f },  { 0.0f, 0.0f },    { 0.0f, 86.0f },  { 0.0f, 43.0f },
 };
 PaletteIconUV action_palette_photon_blast_icon_uvs[6] = {
-    {200.0f, 172.0f}, {150.0f, 129.0f}, {150.0f, 172.0f}, {200.0f, 129.0f},
-    {100.0f, 172.0f}, {100.0f, 129.0f},
+    { 200.0f, 172.0f }, { 150.0f, 129.0f }, { 150.0f, 172.0f },
+    { 200.0f, 129.0f }, { 100.0f, 172.0f }, { 100.0f, 129.0f },
 };
 PaletteIconUV action_palette_attack_icon_uvs[3] = {
-    {200.0f, 43.0f}, {200.0f, 0.0f}, {200.0f, 86.0f},
+    { 200.0f, 43.0f },
+    { 200.0f, 0.0f },
+    { 200.0f, 86.0f },
 };
 PaletteIconUV action_palette_group7_icon_uvs[8] = {
-    {0.0f, 0.0f}, {100.0f, 129.0f}, {100.0f, 172.0f}, {200.0f, 129.0f},
-    {200.0f, 172.0f}, {100.0f, 86.0f}, {100.0f, 86.0f}, {50.0f, 0.0f},
+    { 0.0f, 0.0f },     { 100.0f, 129.0f }, { 100.0f, 172.0f }, { 200.0f, 129.0f },
+    { 200.0f, 172.0f }, { 100.0f, 86.0f },  { 100.0f, 86.0f },  { 50.0f, 0.0f },
 };
 
 const f32 TWindowActionPalette::bank_panel_uv_origins[4][2] = {
-    {0.0f, 0.0f}, {0.0f, 56.0f}, {0.0f, 112.0f}, {92.0f, 112.0f},
+    { 0.0f, 0.0f },
+    { 0.0f, 56.0f },
+    { 0.0f, 112.0f },
+    { 92.0f, 112.0f },
 };
 
-const u8 action_palette_slot_icon_entries[3] = {2, 4, 6};
-const u8 action_palette_slot_channels[3] = {1, 2, 3};
-const u8 action_palette_slot_count_entries[3] = {3, 5, 7};
+const u8 action_palette_slot_icon_entries[3] = { 2, 4, 6 };
+const u8 action_palette_slot_channels[3] = { 1, 2, 3 };
+const u8 action_palette_slot_count_entries[3] = { 3, 5, 7 };
 
 ActionPaletteWindowLayout action_palette_layout_entries = {
-    8, 1,
-    {6, {45.0f, 53.0f}, {91.0f, 54.0f}, 92.0f, 0.0f, 0.4f, 0xFF666666, &hud_texlist, 0, 0x14},
-    {6, {13.0f, 0.0f}, {91.0f, 54.0f}, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 0, 0x14},
-    {6, {50.0f, 32.0f}, {50.0f, 43.0f}, 150.0f, 86.0f, 0.4f, -1, &hud_texlist, 4, 0x14},
-    {4, {79.0f, 85.0f}, 0.5f, 0xFFFFFFFF, 6, 0},
-    {6, {94.0f, 6.0f}, {50.0f, 43.0f}, 150.0f, 86.0f, 0.4f, -1, &hud_texlist, 4, 0x14},
-    {4, {34.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 6, 0},
-    {6, {6.0f, 58.0f}, {50.0f, 43.0f}, 150.0f, 86.0f, 0.4f, -1, &hud_texlist, 4, 0x14},
-    {4, {124.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 6, 0},
+    8,
+    1,
+    { 6, { 45.0f, 53.0f }, { 91.0f, 54.0f }, 92.0f, 0.0f, 0.4f, 0xFF666666, &hud_texlist, 0, 0x14 },
+    { 6, { 13.0f, 0.0f }, { 91.0f, 54.0f }, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 0, 0x14 },
+    { 6, { 50.0f, 32.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.4f, -1, &hud_texlist, 4, 0x14 },
+    { 4, { 79.0f, 85.0f }, 0.5f, 0xFFFFFFFF, 6, 0 },
+    { 6, { 94.0f, 6.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.4f, -1, &hud_texlist, 4, 0x14 },
+    { 4, { 34.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 6, 0 },
+    { 6, { 6.0f, 58.0f }, { 50.0f, 43.0f }, 150.0f, 86.0f, 0.4f, -1, &hud_texlist, 4, 0x14 },
+    { 4, { 124.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 6, 0 },
 };
 
 WindowDescriptor twindow_action_palette_layout = {
-    {150.0f, 107.0f}, 50000.0f, &action_palette_layout_entries, 0xB28,
+    { 150.0f, 107.0f },
+    50000.0f,
+    &action_palette_layout_entries,
+    0xB28,
 };
 
 // update_palette_item_count_label is the first caller of these two: their copies close the TU.
-void TWindowLayoutEntry::hide() { flags |= 2; }
-void TWindowLayoutEntry::show() { flags &= ~2; }
+void TWindowLayoutEntry::hide() {
+    flags |= 2;
+}
 
-TWindowActionPalette::TWindowActionPalette(s32 slot) : TWindowBase((u8 *)&twindow_action_palette_layout, (s16)slot, (u8 *)(get_window_layout_position(31))) {
+void TWindowLayoutEntry::show() {
+    flags &= ~2;
+}
+
+TWindowActionPalette::TWindowActionPalette(s32 slot)
+    : TWindowBase((u8 *)&twindow_action_palette_layout, (s16)slot, (u8 *)(get_window_layout_position(31))) {
     u32 i;
 
     this->m_name = TWindowActionPalette::class_name;
@@ -141,7 +153,8 @@ void TWindowActionPalette::run_task() {
         open_tick = 0x01000000;
     }
     slot = is_player_input_active(client_index);
-    if (test_previous_buttons_packed(&controller_input_state.controllers[slot], get_control_button_mask(client_index))) {
+    if (test_previous_buttons_packed(&controller_input_state.controllers[slot],
+                                     get_control_button_mask(client_index))) {
         state = 3;
     }
     help = static_cast<WindowSpritePart *>(get_array_entry(0));
@@ -189,15 +202,13 @@ void TWindowActionPalette::run_task() {
 
 void TWindowActionPalette::render() {
     WindowDrawContext *context = setup_window_draw_context((f32 *)&scale);
-    draw_visible_window_entries(
-        this,
-        reinterpret_cast<const WindowLayoutEntries *>(&entry_list),
-        context);
+    draw_visible_window_entries(this, reinterpret_cast<const WindowLayoutEntries *>(&entry_list), context);
     draw_frame(context);
 }
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     TexturedQuad corner;
     TexturedQuad top_row;
@@ -257,6 +268,7 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
         end_window_sweep_draw(2);
     }
 }
+
 #pragma pop
 
 void TWindowActionPalette::update_slot_sprites(int idx, u16 mode, u16 slot) {
@@ -272,7 +284,9 @@ void TWindowActionPalette::update_slot_sprites(int idx, u16 mode, u16 slot) {
         } else {
             help->color = 0xFF404040;
         }
-        update_palette_item_count_label(static_cast<TWindowLayoutNumber *>(get_array_entry(action_palette_slot_count_entries[idx])), help, mode, slot, client_index);
+        update_palette_item_count_label(
+            static_cast<TWindowLayoutNumber *>(get_array_entry(action_palette_slot_count_entries[idx])), help, mode,
+            slot, client_index);
         cursor = &resources[idx];
         if (mode != get_action_palette_tag_mode(cursor) || get_action_palette_tag_slot(cursor) != slot) {
             set_action_palette_tag_mode(cursor, mode);
@@ -302,7 +316,8 @@ void TWindowActionPalette::update_slot_icon(int idx, u16 mode, u16 slot) {
 
 void TWindowActionPalette::set_bank_panel_art(unsigned short state) {
     WindowSpritePart *sprite = (WindowSpritePart *)get_array_entry(1);
-    sprite->set_sprite_uv_from_pixels(TWindowActionPalette::bank_panel_uv_origins[state][0], TWindowActionPalette::bank_panel_uv_origins[state][1]);
+    sprite->set_sprite_uv_from_pixels(TWindowActionPalette::bank_panel_uv_origins[state][0],
+                                      TWindowActionPalette::bank_panel_uv_origins[state][1]);
 }
 
 void spawn_action_palette_slot_light(TWindowActionPalette *palette, s32 slot) {
@@ -404,7 +419,9 @@ void draw_action_palette_icon(WindowSpritePart *icon, u16 group, u16 index) {
 
 #pragma push
 #pragma fp_contract on
-void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePart *icon, u16 group, u16 index, s32 client_id) {
+
+void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePart *icon, u16 group, u16 index,
+                                     s32 client_id) {
     s32 v;
     TObjPlayer *p;
     if (group != 4) {
@@ -432,6 +449,7 @@ void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePar
     label->x = FUSED_ADD_MUL(icon->x - -25.0f, 0.5f, label->width);
     label->y = icon->y - -28.0f;
 }
+
 #pragma pop
 
 s32 get_palette_consumable_count(u16 slot, s32 client_id) {

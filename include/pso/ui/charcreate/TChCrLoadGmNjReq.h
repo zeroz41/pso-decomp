@@ -15,6 +15,7 @@ struct TChCrLoadGmNjReqArgs {
     s32 completion_mask;
     s32 *completion_flags;
 };
+
 LAYOUT_ASSERT(TChCrLoadGmNjReqArgs_size, sizeof(TChCrLoadGmNjReqArgs) == 0x14);
 
 class TChCrLoadGmNjReq : public TObject {

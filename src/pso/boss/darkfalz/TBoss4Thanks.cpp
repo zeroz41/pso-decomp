@@ -30,11 +30,16 @@
 const char *TBoss4Thanks::class_name = "TBoss4Thanks";
 extern "C" {
 // Position of the emitters and of the proximity check (x, y, z).
-__declspec(section ".rodata") Vec boss4_thanks_position = {-9860.0f, 29.0f, -238.9f};
+__declspec(section ".rodata") Vec boss4_thanks_position = { -9860.0f, 29.0f, -238.9f };
 // Equipment any_player_has_listed_item() (text_8035C9E8, this TU's code) looks for: {type, group, index}.
-extern const u8 boss4_thanks_listed_item_table[3][3] = {{0x00, 0x9D, 0x00}, {0x00, 0x9E, 0x00}, {0x00, 0x9F, 0x00}};
+extern const u8 boss4_thanks_listed_item_table[3][3] = { { 0x00, 0x9D, 0x00 },
+                                                         { 0x00, 0x9E, 0x00 },
+                                                         { 0x00, 0x9F, 0x00 } };
 extern const Boss4ThanksEmitter boss4_thanks_emitter_table[4] = {
-    {141, 0, 50}, {167, 30, 110}, {509, 50, 90}, {450, 70, 120},
+    { 141, 0, 50 },
+    { 167, 30, 110 },
+    { 509, 50, 90 },
+    { 450, 70, 120 },
 };
 }
 
@@ -50,8 +55,7 @@ s32 any_player_has_listed_item(void) {
                 s32 k;
                 for (k = 0; k < 13; k++) {
                     TItem *it = pl->get_equipped_item(k);
-                    if (it != NULL && e[0] == it->get_item_type() &&
-                        e[1] == it->get_item_group() &&
+                    if (it != NULL && e[0] == it->get_item_type() && e[1] == it->get_item_group() &&
                         e[2] == it->get_item_index()) {
                         return 1;
                     }
@@ -63,14 +67,17 @@ s32 any_player_has_listed_item(void) {
 }
 
 s32 TBoss4Thanks::check_ready() {
-    if (((s32) game_difficulty_selection == 0) || ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_item()) {
+    if (((s32)game_difficulty_selection == 0) ||
+        ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_item()) {
         return 0;
     }
     TBoss4Thanks::dispatch_main_phase();
     return 1;
 }
 
-s32 is_boss4_door_open(void) { return TBoss4Thanks::is_door_open(); }
+s32 is_boss4_door_open(void) {
+    return TBoss4Thanks::is_door_open();
+}
 
 s32 TBoss4Thanks::is_door_open_and_ready() {
     if (is_door_open() && !was_thanks_shown()) {
@@ -107,36 +114,38 @@ TBoss4Thanks::~TBoss4Thanks() {
 }
 
 void TBoss4Thanks::run_task() {
-  f32 len;
-  s32 *next_motion_ref;
-  switch (state)
-  {
+    f32 len;
+    s32 *next_motion_ref;
+    switch (state) {
     case 0:
-      mark_done();
-      break;
+        mark_done();
+        break;
     case 1:
-      advance_thanks_state();
-      break;
+        advance_thanks_state();
+        break;
     case 2:
-      update_fade_out();
-      break;
-  }
-  motion_frame += 0.6f;
-  len = ((f32) motions[current_motion]->nbFrame) - 1.0f;
-  if (motion_frame >= len)
-  {
-    motion_frame -= len;
-    if ((*(next_motion_ref = &next_motion)) != current_motion)
-    {
-      current_motion = *next_motion_ref;
+        update_fade_out();
+        break;
     }
-  }
+    motion_frame += 0.6f;
+    len = ((f32)motions[current_motion]->nbFrame) - 1.0f;
+    if (motion_frame >= len) {
+        motion_frame -= len;
+        if ((*(next_motion_ref = &next_motion)) != current_motion) {
+            current_motion = *next_motion_ref;
+        }
+    }
 }
 
-void TBoss4Thanks::mark_done() { if (is_player_nearby() != 0) { this->next_motion = 1; this->state = 1; } }
+void TBoss4Thanks::mark_done() {
+    if (is_player_nearby() != 0) {
+        this->next_motion = 1;
+        this->state = 1;
+    }
+}
 
 void TBoss4Thanks::advance_thanks_state() {
-    if ((s32) this->current_motion == 1) {
+    if ((s32)this->current_motion == 1) {
         this->next_motion = 0;
         this->state = 2;
     }
@@ -145,12 +154,12 @@ void TBoss4Thanks::advance_thanks_state() {
 void TBoss4Thanks::update_fade_out() {
     s32 frame;
 
-    if ((s32) this->current_motion != 1) {
-        if ((s32) this->fade_frame == 0) {
+    if ((s32)this->current_motion != 1) {
+        if ((s32)this->fade_frame == 0) {
             play_sound_effect(0x40033231, 0, 0, 0);
         }
         update_particle_emitters();
-        this->fade_amount = (f32) (0.99f * (1.0f - ((f32) this->fade_frame / 120.0f)));
+        this->fade_amount = (f32)(0.99f * (1.0f - ((f32)this->fade_frame / 120.0f)));
         frame = this->fade_frame;
         if (frame == 120) {
             play_sound_effect(0x40033232, 0, 0, 0);
@@ -162,25 +171,24 @@ void TBoss4Thanks::update_fade_out() {
 }
 
 void TBoss4Thanks::render() {
-  f32 fade;
-  int hidden;
-  fade = fade_amount;
-  hidden = 0.0f == fade;
-  if (hidden)
-  {
-    return;
-  }
-  {
-    begin_alpha_blend(fade);
-    push_matrix();
-    set_motion_packed_rotation();
-    post_translate_matrix(&boss4_thanks_position.x);
-    set_texture_list(texture_list);
-    draw_model_motion(model, motions[current_motion], motion_frame);
-    clear_motion_packed_rotation();
-    pop_matrix();
-    end_alpha_blend();
-  }
+    f32 fade;
+    int hidden;
+    fade = fade_amount;
+    hidden = 0.0f == fade;
+    if (hidden) {
+        return;
+    }
+    {
+        begin_alpha_blend(fade);
+        push_matrix();
+        set_motion_packed_rotation();
+        post_translate_matrix(&boss4_thanks_position.x);
+        set_texture_list(texture_list);
+        draw_model_motion(model, motions[current_motion], motion_frame);
+        clear_motion_packed_rotation();
+        pop_matrix();
+        end_alpha_blend();
+    }
 }
 
 extern "C" {
@@ -238,8 +246,14 @@ void TBoss4Thanks::update_particle_emitters() {
         }
     }
 }
-void TBoss4Thanks::dispatch_main_phase() { set_story_flag_or_send_quest_flag(0x97); }
-void TBoss4Thanks::mark_thanks_shown() { set_story_flag_or_send_quest_flag(0x99); }
+
+void TBoss4Thanks::dispatch_main_phase() {
+    set_story_flag_or_send_quest_flag(0x97);
+}
+
+void TBoss4Thanks::mark_thanks_shown() {
+    set_story_flag_or_send_quest_flag(0x99);
+}
 
 s32 TBoss4Thanks::is_door_open() {
     return get_story_flag(0x97) != 0;

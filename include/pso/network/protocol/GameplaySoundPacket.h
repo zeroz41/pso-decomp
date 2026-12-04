@@ -13,11 +13,12 @@ struct game_command_header;
 // Size checked: init_6xB2_play_sound sets the header size to 3 words.
 struct G_PlaySound_6xB2 {
     G_ClientIDHeader header;
-    s8 area;  // the sender's get_current_floor_area()
+    s8 area; // the sender's get_current_floor_area()
     u8 unused;
     u16 client_id;
     u32 sound_id;
 };
+
 LAYOUT_ASSERT(PlaySoundPacketSize, sizeof(G_PlaySound_6xB2) == 0xC);
 LAYOUT_ASSERT(PlaySoundPacketClientOffset, offsetof(G_PlaySound_6xB2, client_id) == 0x6);
 LAYOUT_ASSERT(PlaySoundPacketSoundOffset, offsetof(G_PlaySound_6xB2, sound_id) == 0x8);

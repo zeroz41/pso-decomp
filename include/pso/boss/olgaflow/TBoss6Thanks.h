@@ -18,7 +18,7 @@ struct TBoss6Thanks : public TObject {
     f32 frame0;
     f32 frame1;
     f32 opacity;
-    s32 fade_frame;  // update_fade_out counts it to 120
+    s32 fade_frame; // update_fade_out counts it to 120
     NJS_OBJECT *model0;
     NJS_OBJECT *model1;
     NJS_TEXLIST *texture0;
@@ -47,9 +47,15 @@ struct TBoss6Thanks : public TObject {
     static s32 try_dispatch_darkfalz_phase();
     static const char *class_name;
 };
+
 LAYOUT_ASSERT(TBoss6Thanks_size, sizeof(TBoss6Thanks) == 0x64);
+
 // Particle effect id and the fade_frame range in which update_particle_emitters keeps it.
-struct Boss6ThanksEmitter { s32 id; s32 first_frame; s32 last_frame; };
+struct Boss6ThanksEmitter {
+    s32 id;
+    s32 first_frame;
+    s32 last_frame;
+};
 
 s32 any_player_has_listed_equipment(void);
 

@@ -23,6 +23,7 @@ public:
     virtual void render();
     virtual ~TAdSubPlyItemGC();
     virtual void run_task();
+
 public:
     // Draws text with the menu font at (x, y). The floats come first: TAdEnterSerialAccessGC's
     // literal pool has 281.0f before "-" (separator calls), which only that argument order creates.
@@ -40,6 +41,7 @@ public:
     NJS_POINT2 name_pos[4];
     NJS_POINT2 level_pos[4];
 };
+
 LAYOUT_ASSERT(TAdSubPlyItemGCExtent, sizeof(TAdSubPlyItemGC) == 0x48C);
 
 #endif

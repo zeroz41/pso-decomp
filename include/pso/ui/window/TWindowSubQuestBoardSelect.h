@@ -46,5 +46,4 @@ struct SubQuestBoardSelectWindowLayout {
     SpritePartLayoutRecord slot[6];
 };
 
-
 #endif

@@ -15,10 +15,10 @@ class TParticleCtrl;
 
 // TItemEffPG's parameters (init_params fills in the defaults).
 struct ItemEffPGParams : AttackColParams {
-    f32 max_radius;      // at most 50
+    f32 max_radius; // at most 50
     f32 required_charge;
-    f32 radius_step;     // added to the radius each frame
-    NJS_OBJECT *model;   // the weapon's second model
+    f32 radius_step;   // added to the radius each frame
+    NJS_OBJECT *model; // the weapon's second model
     NJS_TEXLIST *texture_list;
     ItemEffPGParams *init_params();
 };
@@ -31,7 +31,7 @@ struct TItemEffPG : public TItemAttackColBase {
 
     static const char *class_name;
 
-    f32 max_radius;      // run_task grows body.radius by radius_step a frame up to it
+    f32 max_radius; // run_task grows body.radius by radius_step a frame up to it
     f32 radius_step;
     f32 required_charge; // photon blast charge spent to keep the effect alive
     TItemEffPGModel *visual;
@@ -52,6 +52,7 @@ public:
     virtual s32 consume_charge();
     s32 uses_left; // consume_charge counts it down and fails at 0
 };
+
 LAYOUT_ASSERT(TItemEffPGLimited_size, sizeof(TItemEffPGLimited) == 0xD8);
 
 // What a TItemEffPG shows: the weapon's second model and its child turning in
@@ -66,7 +67,7 @@ public:
     void begin_fade();
 
     s32 item_id;
-    NJS_OBJECT *model;  // drawn turning by rotation_y, its child by child_rotation_y
+    NJS_OBJECT *model; // drawn turning by rotation_y, its child by child_rotation_y
     NJS_TEXLIST *texture_list;
     NJS_ARGB color;
     TParticleCtrl *particle;
@@ -75,7 +76,7 @@ public:
     f32 max_scale;
     Vec scale;
     f32 scale_step;
-    s32 fading;  // set by begin_fade: color.a falls until the effect ends
+    s32 fading; // set by begin_fade: color.a falls until the effect ends
     Vec position;
 };
 

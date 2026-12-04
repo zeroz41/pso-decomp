@@ -25,6 +25,7 @@ public:
     s32 hold_time;   // 0x4C
     static const char *name;
 };
+
 LAYOUT_ASSERT(TObjBoss1MokoHill_Solo_size, sizeof(TObjBoss1MokoHill_Solo) == 0x50);
 
 #endif

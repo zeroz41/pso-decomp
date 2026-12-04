@@ -41,7 +41,7 @@ const char *TBoss1DragonColli::name = "TBoss1DragonColli";
 #pragma dont_inline off
 
 CollisionBody TBoss1DragonColli_sphere_chain_desc = {
-    {0.0f, 0.0f, 0.0f}, 25.0f, 0.0f, 0, 0x8003,
+    { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x8003,
 };
 
 #pragma push
@@ -116,9 +116,11 @@ void TBoss1DragonColli_C::enable_at(Vec *pos, s32 angle) {
     this->set_segment_flags();
 }
 
-void TBoss1DragonColli_C::disable() { this->clear_segment_flags(); }
+void TBoss1DragonColli_C::disable() {
+    this->clear_segment_flags();
+}
 
-void TBoss1DragonColli_C::render() {  }
+void TBoss1DragonColli_C::render() {}
 
 TBoss1DragonColli::TBoss1DragonColli(TObject *parent) : TObject(parent) {
     Vec stack;

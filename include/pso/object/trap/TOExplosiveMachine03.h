@@ -11,5 +11,4 @@ struct TOExplosiveMachine03 : public TOExplosiveMachine {
 
 LAYOUT_ASSERT(TOExplosiveMachine03_size, sizeof(TOExplosiveMachine03) == 0xAC);
 
-
 #endif

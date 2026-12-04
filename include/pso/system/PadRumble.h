@@ -4,9 +4,9 @@
 #include "types.h"
 #include "pso/system/vector.h"
 
-#define PAD_RUMBLE_EFFECT_COUNT 16
+#define PAD_RUMBLE_EFFECT_COUNT  16
 #define PAD_RUMBLE_CHANNEL_COUNT 4
-#define PAD_RUMBLE_NO_CLIENT 0xFFFF
+#define PAD_RUMBLE_NO_CLIENT     0xFFFF
 
 enum PadRumbleEffectFlags {
     PAD_RUMBLE_ACTIVE = 0x01,
@@ -46,7 +46,7 @@ struct PadRumbleEffect {
     Vec pos;
     s16 strength;
     s16 duration;
-    const void *id;  // the caller's key, 0 or the object that started it
+    const void *id; // the caller's key, 0 or the object that started it
 
     BOOL is_active();
     void update();

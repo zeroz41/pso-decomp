@@ -13,12 +13,13 @@
 
 const char *TAdSnAkPassConfirmGC_class_name = "TAdSnAkPassConfirmGC";
 // Serial info window position, then the message window position and size given to init_parts.
-static const NJS_POINT2 sn_ak_pass_confirm_info_window_pos = {85.0f, 131.0f};
-static const NJS_POINT2 sn_ak_pass_confirm_message_pos = {44.0f, 231.0f};
-static const NJS_POINT2 sn_ak_pass_confirm_message_size = {552.0f, 140.0f};
+static const NJS_POINT2 sn_ak_pass_confirm_info_window_pos = { 85.0f, 131.0f };
+static const NJS_POINT2 sn_ak_pass_confirm_message_pos = { 44.0f, 231.0f };
+static const NJS_POINT2 sn_ak_pass_confirm_message_size = { 552.0f, 140.0f };
 
 void TAdYesNoBaseGC::render_dialog() {
-    if (TMainTask::get_render_pass() == 1) { return;
+    if (TMainTask::get_render_pass() == 1) {
+        return;
     }
 }
 
@@ -39,12 +40,32 @@ TAdSnAkPassConfirmGC::~TAdSnAkPassConfirmGC() {
 void TAdSnAkPassConfirmGC::run_task() {
     run_dialog();
 }
-void TAdSnAkPassConfirmGC::on_accept() { TAdMultiChgGameModeGC::open_pso_pass_save_scene(); }
-void TAdSnAkPassConfirmGC::on_cancel() { TAdMultiChgGameModeGC::open_lic_agreement_scene(); }
-void TAdSnAkPassConfirmGC::on_yes_chosen() { if (info_window != NULL) { info_window->close(); info_window = NULL; } }
-void TAdSnAkPassConfirmGC::on_no_chosen() { if (info_window != NULL) { info_window->close(); info_window = NULL; } }
 
-const char *TAdSnAkPassConfirmGC::get_message_text() { return get_localized_text_entry(39, 0); }
+void TAdSnAkPassConfirmGC::on_accept() {
+    TAdMultiChgGameModeGC::open_pso_pass_save_scene();
+}
+
+void TAdSnAkPassConfirmGC::on_cancel() {
+    TAdMultiChgGameModeGC::open_lic_agreement_scene();
+}
+
+void TAdSnAkPassConfirmGC::on_yes_chosen() {
+    if (info_window != NULL) {
+        info_window->close();
+        info_window = NULL;
+    }
+}
+
+void TAdSnAkPassConfirmGC::on_no_chosen() {
+    if (info_window != NULL) {
+        info_window->close();
+        info_window = NULL;
+    }
+}
+
+const char *TAdSnAkPassConfirmGC::get_message_text() {
+    return get_localized_text_entry(39, 0);
+}
 
 void TAdSnAkPassConfirmGC::render() {
     render_dialog();

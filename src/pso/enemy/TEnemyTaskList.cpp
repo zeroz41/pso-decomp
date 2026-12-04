@@ -3,10 +3,10 @@
 
 extern "C" {
 extern const char TEnemyTaskList_class_name[] = "TEnemyTaskList";
-const char* TEnemyTaskList_name = TEnemyTaskList_class_name;
+const char *TEnemyTaskList_name = TEnemyTaskList_class_name;
 }
 
-TEnemyTaskList::TEnemyTaskList(TObject* parent, s32 capacity) : TObject(parent) {
+TEnemyTaskList::TEnemyTaskList(TObject *parent, s32 capacity) : TObject(parent) {
     s32 i;
     m_name = TEnemyTaskList_name;
     m_capacity = capacity;
@@ -27,7 +27,7 @@ TEnemyTaskList::~TEnemyTaskList() {
 s32 TEnemyTaskList::has_undefeated_entry() {
     s32 i;
     for (i = 0; i < m_count; i++) {
-        EnemySetRecord* record = m_records[i];
+        EnemySetRecord *record = m_records[i];
         if (record != 0 && !(record->flags & 8)) {
             return 1;
         }

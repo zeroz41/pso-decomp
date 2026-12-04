@@ -83,47 +83,63 @@ static const char gibbles_low_detail_archive_name[] = "bm_ene_gibbles_low.bml";
 static const char gibbles_class_name_string[] = "TObjEneGibbles";
 
 __declspec(section ".data") const char *gibbles_model_filenames[2] = {
-    gibbles_model_name, NULL,
+    gibbles_model_name,
+    NULL,
 };
 const char *gibbles_motion_names_and_resource_descriptor[11] = {
-    gibbles_attack_motion_name, gibbles_damage_motion_name, gibbles_dead_motion_name, gibbles_guard_motion_name,
-    gibbles_jump_motion_name, gibbles_ready_motion_name, gibbles_landing_motion_name, gibbles_punch_motion_name,
-    gibbles_wait_motion_name, gibbles_walk_motion_name, NULL,
+    gibbles_attack_motion_name,
+    gibbles_damage_motion_name,
+    gibbles_dead_motion_name,
+    gibbles_guard_motion_name,
+    gibbles_jump_motion_name,
+    gibbles_ready_motion_name,
+    gibbles_landing_motion_name,
+    gibbles_punch_motion_name,
+    gibbles_wait_motion_name,
+    gibbles_walk_motion_name,
+    NULL,
 };
 BmlResourceDescriptor bm_ene_gibbles_resource_descriptor = {
     gibbles_archive_name, gibbles_model_filenames, gibbles_motion_names_and_resource_descriptor, 1, 10,
 };
 __declspec(section ".data") const char *bm_ene_gibbles_low_model_names[2] = {
-    gibbles_low_detail_model_name, NULL,
+    gibbles_low_detail_model_name,
+    NULL,
 };
 const char *gibbles_motion_name_table[11] = {
-    gibbles_attack_motion_name, gibbles_damage_motion_name, gibbles_dead_motion_name, gibbles_guard_motion_name,
-    gibbles_jump_motion_name, gibbles_ready_motion_name, gibbles_landing_motion_name, gibbles_punch_motion_name,
-    gibbles_wait_motion_name, gibbles_walk_motion_name, NULL,
+    gibbles_attack_motion_name,
+    gibbles_damage_motion_name,
+    gibbles_dead_motion_name,
+    gibbles_guard_motion_name,
+    gibbles_jump_motion_name,
+    gibbles_ready_motion_name,
+    gibbles_landing_motion_name,
+    gibbles_punch_motion_name,
+    gibbles_wait_motion_name,
+    gibbles_walk_motion_name,
+    NULL,
 };
 BmlResourceDescriptor bm_ene_gibbles_low_resource_descriptor = {
     gibbles_low_detail_archive_name, bm_ene_gibbles_low_model_names, gibbles_motion_name_table, 1, 10,
 };
 // actions/action_count hold gibbles_action_table and its 10 entries (same layout as GeeAnimationBinding)
 TObjMotionAction gibbles_action_table[10] = {
-    {MOTION_MODE_LOOP, 0, 8, 0.3f, 0x1},
-    {MOTION_MODE_LOOP, 0, 9, 0.5f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 0, 0.7f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x4},
-    {MOTION_MODE_LOOP, 0, 5, 0.3f, 0x4},
-    {MOTION_MODE_CHAIN, 6, 4, 0.7f, 0x4},
-    {MOTION_MODE_LOOP, 0, 6, 0.7f, 0x4},
-    {MOTION_MODE_LOOP, 0, 3, 0.8f, 0x20},
-    {MOTION_MODE_CHAIN, 0, 1, 0.8f, 0x8},
-    {MOTION_MODE_ONCE, 0, 2, 0.7f, 0x10},
+    { MOTION_MODE_LOOP, 0, 8, 0.3f, 0x1 },  { MOTION_MODE_LOOP, 0, 9, 0.5f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 0, 0.7f, 0x4 }, { MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x4 },
+    { MOTION_MODE_LOOP, 0, 5, 0.3f, 0x4 },  { MOTION_MODE_CHAIN, 6, 4, 0.7f, 0x4 },
+    { MOTION_MODE_LOOP, 0, 6, 0.7f, 0x4 },  { MOTION_MODE_LOOP, 0, 3, 0.8f, 0x20 },
+    { MOTION_MODE_CHAIN, 0, 1, 0.8f, 0x8 }, { MOTION_MODE_ONCE, 0, 2, 0.7f, 0x10 },
 };
 const char *gibbles_class_name = gibbles_class_name_string;
 const NpcAnimationBinding gibbles_resource_binding_desc = { NULL, gibbles_action_table, 0, 1, 10 };
-const Vec gibbles_target_zero_vec = {0.0f, 0.0f, 0.0f};
-const Vec gibbles_target_pair_zero_vec = {0.0f, 0.0f, 0.0f};
-const Vec gibbles_joint_zero_vec = {0.0f, 0.0f, 0.0f};
+const Vec gibbles_target_zero_vec = { 0.0f, 0.0f, 0.0f };
+const Vec gibbles_target_pair_zero_vec = { 0.0f, 0.0f, 0.0f };
+const Vec gibbles_joint_zero_vec = { 0.0f, 0.0f, 0.0f };
 EnemyMoveParams gibbles_move_params = {
-    250.0f, 1.25f, 0x400, {0, 0x64, 0, 0},
+    250.0f,
+    1.25f,
+    0x400,
+    { 0, 0x64, 0, 0 },
 };
 CollisionBody gibbles_collision_bodies[3] = {
     { { 0.0f, 15.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -143,7 +159,9 @@ void TObjEneGibbles::select_model_record(s32 i) {
     texlist = gibbles_resource_bundle->models[i].texlist;
 }
 
-Vec *TObjEneGibbles::get_center() { return &body_center; }
+Vec *TObjEneGibbles::get_center() {
+    return &body_center;
+}
 
 TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
     s32 i;
@@ -168,7 +186,8 @@ TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *setData) : TObjE
     attack_kind = 0;
     combo_count = 0;
     movementParameters = &gibbles_move_params;
-    bind_enemy_combat_stats(gibbles_boss_stat_handle, gibbles_combat_stat_entries[attack_kind], gibbles_combat_stats_handle);
+    bind_enemy_combat_stats(gibbles_boss_stat_handle, gibbles_combat_stat_entries[attack_kind],
+                            gibbles_combat_stats_handle);
     referenceHp = hp;
     update_position();
     update_shadow_height();
@@ -226,7 +245,9 @@ void TObjEneGibbles::load_resources() {
     gibbles_ai_parameters = (GibblesAiParams *)dispatch_shared_handler_a(61);
     NpcAnimationBinding s = gibbles_resource_binding_desc;
     s.motions = gibbles_resource_bundle->motions;
-    TObjNpcEnemy::register_animated_chunk(0x44, gibbles_resource_bundle->models->model, gibbles_resource_bundle->models->texlist, &s, gibbles_collision_bodies[0].radius, 0.0f);
+    TObjNpcEnemy::register_animated_chunk(0x44, gibbles_resource_bundle->models->model,
+                                          gibbles_resource_bundle->models->texlist, &s,
+                                          gibbles_collision_bodies[0].radius, 0.0f);
 }
 
 void TObjEneGibbles::free_static() {
@@ -512,10 +533,14 @@ void TObjEneGibbles::refresh_target() {
         best2 = best;
         for (; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p == NULL) continue;
-            if (p->get_entity_id() >= FIRST_ENEMY_ID) continue;
-            if (p->get_floor() != get_current_floor()) continue;
-            if (p->actorFlags & 0x02000800) continue;
+            if (p == NULL)
+                continue;
+            if (p->get_entity_id() >= FIRST_ENEMY_ID)
+                continue;
+            if (p->get_floor() != get_current_floor())
+                continue;
+            if (p->actorFlags & 0x02000800)
+                continue;
             VecCopy(&v, &p->body_center);
             subtract_vector(&v, &body_center);
             d = v.x * v.x + v.z * v.z;
@@ -841,12 +866,11 @@ void TObjEneGibbles::state_chase_target() {
             this->actorFlags &= 0xF99BFFFF;
         }
         break;
-    case 1:
-        {
-            f32 speed = gibbles_ai_parameters->walk_speed;
-            this->state_timer += speed;
-            enemy_move_toward(this, movementParameters->turn_speed, target->body_center, 0, speed);
-        }
+    case 1: {
+        f32 speed = gibbles_ai_parameters->walk_speed;
+        this->state_timer += speed;
+        enemy_move_toward(this, movementParameters->turn_speed, target->body_center, 0, speed);
+    }
         d = horizontal_distance_squared(&move_destination, &position);
         ok = select_enemy_destination(this, target->body_center, 1);
         if (d >= 22500.0f && ok != 0) {
@@ -903,7 +927,9 @@ s32 TObjEneGibbles::is_target_in_attack_range() {
             }
             if (this->status_flags & 8) {
                 this->attack_kind = 2;
-                if (dist <= (rad + gibbles_combat_stat_entries[attack_kind]->get_attack_range()) * (rad + gibbles_combat_stat_entries[attack_kind]->get_attack_range()) && ang <= gibbles_combat_stat_entries[attack_kind]->get_attack_angle()) {
+                if (dist <= (rad + gibbles_combat_stat_entries[attack_kind]->get_attack_range()) *
+                                (rad + gibbles_combat_stat_entries[attack_kind]->get_attack_range()) &&
+                    ang <= gibbles_combat_stat_entries[attack_kind]->get_attack_angle()) {
                     return 1;
                 }
             } else if (this->status_flags & 0x10) {
@@ -913,7 +939,9 @@ s32 TObjEneGibbles::is_target_in_attack_range() {
                 }
             } else {
                 this->attack_kind = 0;
-                if (dist <= (rad + gibbles_combat_stat_entries[attack_kind]->get_attack_range()) * (rad + gibbles_combat_stat_entries[attack_kind]->get_attack_range()) && ang <= gibbles_combat_stat_entries[attack_kind]->get_attack_angle()) {
+                if (dist <= (rad + gibbles_combat_stat_entries[attack_kind]->get_attack_range()) *
+                                (rad + gibbles_combat_stat_entries[attack_kind]->get_attack_range()) &&
+                    ang <= gibbles_combat_stat_entries[attack_kind]->get_attack_angle()) {
                     return 1;
                 }
             }
@@ -931,7 +959,7 @@ void TObjEneGibbles::run_attack_action() {
         subtract_vector(&v, &this->body_center);
         f64 t = atan2_float(v.x, v.z);
         this->mode = 4;
-        if ((s32) (RADIANS_TO_ANGLE * t) < 16) {
+        if ((s32)(RADIANS_TO_ANGLE * t) < 16) {
             this->phase = 1;
             this->requested_action = 2;
         } else {
@@ -982,7 +1010,8 @@ void TObjEneGibbles::slam_damage_players(s32 node) {
             p = TObjPlayer::get_player_data(i);
             if (TObjCollidable::is_valid_and_active(p) && p->get_entity_id() < FIRST_ENEMY_ID) {
                 d = horizontal_distance_squared(&p->body_center, &v);
-                if (d <= gibbles_combat_stat_entries[0]->get_damage_radius() * gibbles_combat_stat_entries[0]->get_damage_radius()) {
+                if (d <= gibbles_combat_stat_entries[0]->get_damage_radius() *
+                             gibbles_combat_stat_entries[0]->get_damage_radius()) {
                     a.kind = 0;
                     a.power = gibbles_combat_stat_entries[0]->get_atp_min();
                     p->apply_knockback_from_attacker(this, p->receive_direct_attack(this, a, NULL, -1, -1));
@@ -994,6 +1023,7 @@ void TObjEneGibbles::slam_damage_players(s32 node) {
 
 #pragma push
 #pragma opt_loop_invariants off
+
 s32 TObjEneGibbles::landing_damage_players() {
     s32 i;
     TObjPlayer *pl;
@@ -1002,7 +1032,8 @@ s32 TObjEneGibbles::landing_damage_players() {
         pl = TObjPlayer::get_player_data(i);
         if (TObjCollidable::is_valid_and_active(pl) && pl->get_entity_id() < 0x1000U) {
             f32 dist = horizontal_distance_squared(&pl->body_center, &position);
-            if (dist <= gibbles_combat_stat_entries[1]->get_damage_radius() * gibbles_combat_stat_entries[1]->get_damage_radius()) {
+            if (dist <= gibbles_combat_stat_entries[1]->get_damage_radius() *
+                            gibbles_combat_stat_entries[1]->get_damage_radius()) {
                 DirectAttackPayload attack;
                 attack.kind = 0;
                 attack.power = gibbles_combat_stat_entries[1]->get_atp_min();
@@ -1019,6 +1050,7 @@ s32 TObjEneGibbles::landing_damage_players() {
 
 #pragma push
 #pragma opt_loop_invariants off
+
 bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
     bool hit = false;
     s32 i;
@@ -1061,10 +1093,12 @@ bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
     }
     return hit;
 }
+
 #pragma pop
 
 #pragma push
 #pragma opt_loop_invariants off
+
 bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
     bool hit = false;
     s32 i;
@@ -1107,6 +1141,7 @@ bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
     }
     return hit;
 }
+
 #pragma pop
 
 void TObjEneGibbles::state_attack() {
@@ -1148,7 +1183,8 @@ void TObjEneGibbles::state_attack() {
                 if (check_path_obstructed(this, &target->body_center) == 1) {
                     velocity.x = velocity.y = velocity.z = 0.0f;
                 } else {
-                    calc_velocity_toward_destination(this, body_center, target->body_center, movementParameters->move_speed);
+                    calc_velocity_toward_destination(this, body_center, target->body_center,
+                                                     movementParameters->move_speed);
                 }
             }
         }
@@ -1303,6 +1339,7 @@ void TObjEneGibbles::state_punch() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
+
 void TObjEneGibbles::state_jump_attack() {
     if (targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(targetId);
@@ -1422,6 +1459,7 @@ void TObjEneGibbles::state_jump_attack() {
 }
 
 #pragma pop
+
 int TObjEneGibbles::test_flag_256() {
     Vec v;
     TObjPlayer *pl;
@@ -1434,13 +1472,14 @@ int TObjEneGibbles::test_flag_256() {
     if ((flags & 4) && this->mode != 6 && this->armor > 0) {
         for (i = 0; i < registered_player_count; i++) {
             pl = TObjPlayer::get_player_data(i);
-            if (pl != NULL && !(pl->actorFlags & 0x800)
-                && TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f
-                && angle_difference_abs(this->rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(60)
-                && pl->test_action_mask(0xE0)) {
+            if (pl != NULL && !(pl->actorFlags & 0x800) && TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f &&
+                angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) <
+                    ANGLE_DEGREES(60) &&
+                pl->test_action_mask(0xE0)) {
                 VecCopy(&v, &body_center);
                 subtract_vector(&v, &pl->body_center);
-                if (angle_difference_abs(pl->rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) < ANGLE_DEGREES(60)) {
+                if (angle_difference_abs(pl->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) <
+                    ANGLE_DEGREES(60)) {
                     this->guarded_player = pl;
                     this->status_flags |= 0x20;
                     return 1;
@@ -1472,7 +1511,11 @@ void TObjEneGibbles::state_guard() {
         this->phase = 1;
         apply_actor_gravity(this, NULL, 0.0f);
         if (this->guarded_player != NULL) {
-            this->armor = (s16)__fnmsubs(0.2f, (f32)(this->guarded_player->get_atp() + this->guarded_player->get_actor_attack_params_atp_min() + this->guarded_player->get_atp_range() - this->dfp), (f32)this->armor);
+            this->armor = (s16)__fnmsubs(0.2f,
+                                         (f32)(this->guarded_player->get_atp() +
+                                               this->guarded_player->get_actor_attack_params_atp_min() +
+                                               this->guarded_player->get_atp_range() - this->dfp),
+                                         (f32)this->armor);
             if (this->armor <= 0) {
                 this->armor = 0;
                 this->status_flags |= 8;
@@ -1526,7 +1569,7 @@ void TObjEneGibbles::run_hit_reaction() {
             if (pl != NULL) {
                 VecCopy(&v, &pl->body_center);
                 subtract_vector(&v, &body_center);
-                angle_difference_abs(this->rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
+                angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)));
             }
             this->mode = 8;
             this->requested_action = 8;
@@ -1552,7 +1595,7 @@ void TObjEneGibbles::update_action_state() {
         this->velocity.z = 0.0f;
         this->velocity.x = 0.0f;
         apply_actor_gravity(this, NULL, 0.0f);
-        if ((u32) this->action_flags != 8U) {
+        if ((u32)this->action_flags != 8U) {
             this->phase = 3;
         }
         break;
@@ -1562,7 +1605,7 @@ void TObjEneGibbles::update_action_state() {
         }
         this->actorFlags &= 0xFFFFF9FF;
         this->bodies->flags &= 0xFBFFFFFF;
-        this->referenceHp = (s16) this->hp;
+        this->referenceHp = (s16)this->hp;
         if (random_ratio() < this->hit_jump_chance) {
             this->mode = 6;
             this->phase = 0;
@@ -1632,7 +1675,7 @@ void TObjEneGibbles::update_move_state() {
         this->armor_state = 0x101;
         return;
     }
-    if ((0.5f * (f32) this->armor_max) < (f32) this->armor) {
+    if ((0.5f * (f32)this->armor_max) < (f32)this->armor) {
         this->armor_state = 0x102;
         return;
     }
@@ -1703,6 +1746,7 @@ void TObjEneGibbles::render_and_get_joint_pos(Vec *out, s32 node) {
     pop_matrix();
     clear_motion_packed_rotation();
 }
+
 void TObjEneGibbles::update_position() {
     VecCopy(&this->body_center, &this->position);
     this->body_center.y += 15.0f;
@@ -1784,8 +1828,8 @@ s32 TObjEneGibbles::spawn_ground_impact_effects(const Vec *pos, f32 scale) {
     if (hit != NULL && (hit->hit_mask & 4) != 0) {
         TParticleCtrl *spray = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 73);
         if (spray != NULL) {
-            attach_particle_model(spray, TParticleCtrl::get_particle_model(2),
-                                  TParticleCtrl::get_instance(), 0, 1, 1.0f);
+            attach_particle_model(spray, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1,
+                                  1.0f);
             spray->set_scale(scale, 1.0f);
         }
         TParticleCtrl *ripple = (TParticleCtrl *)spawn_particle_effect(&hit->contact[2].point, 164);
@@ -1801,7 +1845,8 @@ void TObjEneGibbles::shake_camera_in_room() {
     s16 t;
     s16 u;
     TObjPlayer *r;
-    if ((get_main_phase() == MAIN_PHASE_ONLINE || !is_split_screen()) && (r = get_player_by_client_id(local_client_id)) != 0) {
+    if ((get_main_phase() == MAIN_PHASE_ONLINE || !is_split_screen()) &&
+        (r = get_player_by_client_id(local_client_id)) != 0) {
         t = (s32)((TObjBase *)r)->get_room();
         u = (s32)get_room();
         if (u == t) {
@@ -1809,6 +1854,7 @@ void TObjEneGibbles::shake_camera_in_room() {
         }
     }
 }
+
 void TObjEneGibbles::set_min_clamped_entry_value(s32 action, f32 speed) {
     if (speed < 0.1f) {
         speed = 0.1f;

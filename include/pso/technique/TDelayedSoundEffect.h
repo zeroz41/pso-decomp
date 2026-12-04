@@ -17,6 +17,7 @@ public:
     s32 m_sound_id;
     Vec m_pos;
 };
+
 LAYOUT_ASSERT(TDelayedSoundEffect_size, sizeof(TDelayedSoundEffect) == 0x30);
 
 #endif

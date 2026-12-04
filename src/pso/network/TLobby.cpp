@@ -113,8 +113,6 @@
 #include "ArrayCount.h"
 #include "pso/network/TLobbyHelperDecls.h"
 
-
-
 typedef char LobbyPlayerName[16];
 
 void lobby_debug_printf_stub(const char *fmt, ...);
@@ -126,7 +124,6 @@ extern NJS_POINT2 idle_timeout_window_size[1];
 void render_shadows__7TObjectFv();
 #endif
 }
-
 
 LAYOUT_ASSERT(ProtocolGameEntriesOffset, offsetof(TProtocol, m_game_entries) == 0x1DA8);
 LAYOUT_ASSERT(ProtocolEntryCountOffset, offsetof(TProtocol, m_entry_count) == 0x1920);
@@ -165,7 +162,7 @@ TKeyBoardControl *lobby_keyboard_controller;
 TAdScrollWinGC *lobby_scroll_text_window;
 s32 TLobby::player_setup_pending;
 s32 lobby_selected_game_list_index;
-TLobby * TLobby::join_lobby_controller;
+TLobby *TLobby::join_lobby_controller;
 TWindowMessage *lobby_idle_timeout_window;
 
 const char *lobby_class_name = "TLobby";
@@ -173,11 +170,15 @@ const char *lobby_class_name = "TLobby";
 const char join_lobby_game04_server_host[] = "game04.st-pso.games.sega.net";
 const char join_lobby_ss702_server_host[] = "ss702.sonicteam.com";
 const char join_lobby_ddplanet_server_host[] = "ddplanet.sega.co.jp";
-LobbyServerAddress join_lobby_server_table[2] = { { join_lobby_game04_server_host, 0x238F }, { join_lobby_game04_server_host, 0x238F } };
-LobbyServerAddress join_lobby_ss702_server_table[2] = { { join_lobby_ss702_server_host, 0x238C }, { join_lobby_ss702_server_host, 0x238C } };
-LobbyServerAddress join_lobby_ddplanet_server_table[2] = { { join_lobby_ddplanet_server_host, 0x2329 }, { join_lobby_ddplanet_server_host, 0x2329 } };
+LobbyServerAddress join_lobby_server_table[2] = { { join_lobby_game04_server_host, 0x238F },
+                                                  { join_lobby_game04_server_host, 0x238F } };
+LobbyServerAddress join_lobby_ss702_server_table[2] = { { join_lobby_ss702_server_host, 0x238C },
+                                                        { join_lobby_ss702_server_host, 0x238C } };
+LobbyServerAddress join_lobby_ddplanet_server_table[2] = { { join_lobby_ddplanet_server_host, 0x2329 },
+                                                           { join_lobby_ddplanet_server_host, 0x2329 } };
 
 inline TPlyJoinLobbyEntry::TPlyJoinLobbyEntry() {}
+
 TPlyJoinLobbyEntry lobby_join_entries[CLIENT_SLOT_COUNT];
 char lobby_room_title[32];
 TPlyChallenge lobby_player_status_records[CLIENT_SLOT_COUNT];
@@ -185,8 +186,10 @@ char lobby_ship_name[40];
 char selected_game_name[20];
 LobbyPlayerName lobby_player_names[CLIENT_SLOT_COUNT];
 s32 game_join_pending_clients[4];
+
 // OnlineLobbyScene calls this copy, which sits after __sinit.
 SHARED_INLINE TPlyJoinLobbyData::TPlyJoinLobbyData() {}
+
 TPlyJoinLobbyData game_join_player_records[4];
 u32 lobby_join_message_buffer[64];
 char player_joined_message[128];
@@ -195,7 +198,12 @@ u8 lobby_scroll_text_buffer[0x1000];
 
 // CodeWarrior: the original's idle timer vtable is built by hand, ahead of this file's jump tables.
 #ifdef __MWERKS__
-void *lobby_idle_timer_vtable[6] = { 0, 0, (void *)__dt__15TLobbyIdleTimerFv, (void *)TLobby::update_idle_timeout, (void *)render_idle_timeout, (void *)render_shadows__7TObjectFv };
+void *lobby_idle_timer_vtable[6] = { 0,
+                                     0,
+                                     (void *)__dt__15TLobbyIdleTimerFv,
+                                     (void *)TLobby::update_idle_timeout,
+                                     (void *)render_idle_timeout,
+                                     (void *)render_shadows__7TObjectFv };
 
 extern "C" {
 void *__dt__15TLobbyIdleTimerFv(void *object, s16 dtor_flags) {
@@ -211,13 +219,19 @@ void *__dt__15TLobbyIdleTimerFv(void *object, s16 dtor_flags) {
 }
 #else
 TLobbyIdleTimer::~TLobbyIdleTimer() {}
-void TLobbyIdleTimer::run_task() { TLobby::update_idle_timeout(this); }
-void TLobbyIdleTimer::render() { render_idle_timeout(); }
+
+void TLobbyIdleTimer::run_task() {
+    TLobby::update_idle_timeout(this);
+}
+
+void TLobbyIdleTimer::render() {
+    render_idle_timeout();
+}
 #endif
 
-TQuestThread *create_quest_stats_thread(s32 label) { return TQuestThread::create_in_root(label); }
-
-
+TQuestThread *create_quest_stats_thread(s32 label) {
+    return TQuestThread::create_in_root(label);
+}
 
 void TLobby::dispatch_by_index(s32 index) {
     if (index > 3 || index < 0) {
@@ -228,7 +242,8 @@ void TLobby::dispatch_by_index(s32 index) {
         clear_state();
         return;
     case 1:
-        store_serial_access_key(protocol_instance->m_serial_number2, protocol_instance->m_access_key2, protocol_instance->m_password);
+        store_serial_access_key(protocol_instance->m_serial_number2, protocol_instance->m_access_key2,
+                                protocol_instance->m_password);
         return;
     case 2:
         clear_serial_buffer();
@@ -246,8 +261,12 @@ void TLobby::open_scroll_text_window(const char *text) {
     lobby_state = 26;
 }
 
-void TLobby::render() { { (void)(get_card_load_sequence_state()); return; } }
-
+void TLobby::render() {
+    {
+        (void)(get_card_load_sequence_state());
+        return;
+    }
+}
 
 // C5: the server's player records for the lobby.
 void TLobby::copy_player_records(TPlyChallenge *records, s32 count) {
@@ -275,9 +294,7 @@ void apply_arrow_colors(TArrowColorList *list) {
     }
 }
 
-
 s32 TLobby::get_option_state() {
-
     switch (TWindowOptionCtrl::get_udp_option()) {
     case 0:
         return net_session_mode;
@@ -295,14 +312,10 @@ void TLobby::install_game_join_handlers() {
     protocol_instance->m_recv_handlers.handle_65_recv_burst_game = TLobby::on_game_player_add;
 }
 
-
-
 void TLobby::clear_counters() {
     protocol_instance->m_recv_handlers.handle_64_recv_start_game3 = NULL;
     protocol_instance->m_recv_handlers.handle_65_recv_burst_game = NULL;
 }
-
-
 
 void TLobby::disconnect_protocol() {
     TProtocol *protocol;
@@ -312,18 +325,26 @@ void TLobby::disconnect_protocol() {
     }
 }
 
+void TLobby::set_lobby_event_theme(int theme) {
+    event_theme_id = theme;
+}
 
-void TLobby::set_lobby_event_theme(int theme) { event_theme_id = theme; }
+void TLobby::handle_info_board(TRecvInfoBoard *info_board) {
+    init_once(info_board);
+}
 
-void TLobby::handle_info_board(TRecvInfoBoard *info_board) { init_once(info_board); }
-void TLobby::handle_choice_search_results(ChoiceSearchResultList *results) { store_choice_search_results(results); }
-void TLobby::handle_choice_search_options(TRecvChoiceSearchOptions *options) { store_choice_search_options(options); }
+void TLobby::handle_choice_search_results(ChoiceSearchResultList *results) {
+    store_choice_search_results(results);
+}
+
+void TLobby::handle_choice_search_options(TRecvChoiceSearchOptions *options) {
+    store_choice_search_options(options);
+}
 
 void TLobby::reset_lobby_state(char *time) {
     set_clock_offset_from_server_time(time);
     protocol_instance->send_server_time_accepted();
 }
-
 
 void TLobby::send_game_character() {
     TPlyChoiceSearchConfig choice_search_config;
@@ -357,8 +378,10 @@ void TLobby::send_game_character() {
     challenge.battle_reserved_count_2 = card->online_battle.reserved_counts[1];
     challenge.battle_reserved_value_1 = card->online_battle.reserved_values[0];
     challenge.battle_reserved_value_2 = card->online_battle.reserved_values[1];
-    protocol_instance->send_update_chara_data_v2(*TAdSinglePlyChrSelectGC::get_char_index(0xFFFF), challenge, choice_search_config, blocked_senders, auto_reply, c);
+    protocol_instance->send_update_chara_data_v2(*TAdSinglePlyChrSelectGC::get_char_index(0xFFFF), challenge,
+                                                 choice_search_config, blocked_senders, auto_reply, c);
 }
+
 void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
     NJS_POINT2 tmp = idle_timeout_window_size[0];
     DateStamp ds;
@@ -385,7 +408,8 @@ void TLobby::update_idle_timeout(TLobbyIdleTimer *t) {
             t->state = 1;
             if (lobby_idle_timeout_window == 0 && has_window_task_root()) {
                 sprintf(lobby_idle_timeout_text_buffer, (const char *)TLobby::get_seq_phase(31), t->limit - elapsed);
-                lobby_idle_timeout_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(202)), (const f32 *)(&tmp), 1);
+                lobby_idle_timeout_window = TWindowMessage::create(
+                    (const NJS_POINT2 *)(get_window_layout_position(202)), (const f32 *)(&tmp), 1);
                 lobby_idle_timeout_window->append_line(lobby_idle_timeout_text_buffer, (int)0x80);
                 lobby_idle_timeout_window->set_depth(30000.0f);
                 lobby_idle_timeout_window->complete_reveal();
@@ -433,7 +457,8 @@ void TLobby::open_udp_socket_for_player(s32 client) {
         o->m_dst_port = local_client_id + 4000;
         o->m_src_port = client + 4000;
         s32 v = o->open();
-        lobby_debug_printf_stub(lobby_debug_udp_open_format, v, o->m_dst_addr.addr_bytes[0], o->m_dst_addr.addr_bytes[1], o->m_dst_addr.addr_bytes[2], o->m_dst_addr.addr_bytes[3]);
+        lobby_debug_printf_stub(lobby_debug_udp_open_format, v, o->m_dst_addr.addr_bytes[0],
+                                o->m_dst_addr.addr_bytes[1], o->m_dst_addr.addr_bytes[2], o->m_dst_addr.addr_bytes[3]);
     }
 }
 
@@ -501,6 +526,7 @@ void handle_6x70_sync_player_disp_and_inventory(PlayerSyncPacket *pkt) {
         }
     }
 }
+
 void TLobby::send_6x70_player_data(int client_id) {
     PlayerSyncRecord record;
     PlayerSyncPacket *packet;
@@ -518,43 +544,43 @@ void TLobby::send_6x70_player_data(int client_id) {
 
 #pragma push
 #pragma peephole off
+
 void handle_6x6F_set_quest_flags_v2(G_SetQuestFlags_V2_V3_6x6F *pkt) {
-    if (((s16) lobby_floor_reload_pending == 0) && (((s32) TLobby::lobby_state == 14) || ((s32) TLobby::lobby_state == 15))) {
+    if (((s16)lobby_floor_reload_pending == 0) &&
+        (((s32)TLobby::lobby_state == 14) || ((s32)TLobby::lobby_state == 15))) {
         memcpy(quest_story_flags_by_difficulty, pkt->quest_flags, sizeof(quest_story_flags_by_difficulty));
     }
 }
+
 #pragma pop
 
 void handle_6x6E_sync_game_state(CompressedSyncPacket *pkt) {
-  Lzss *lz;
-  GameStateSyncScratch *buf;
-  s32 n;
-  if ((lobby_floor_reload_pending == 0) && ((TLobby::lobby_state == 14) || (TLobby::lobby_state == 15)))
-  {
-    lobby_debug_printf_stub(lobby_debug_rcv_set_flag_format, pkt->total_size);
-    buf = static_cast<GameStateSyncScratch *>(::operator new(sizeof(GameStateSyncScratch)));
-    if (buf != 0)
-    {
-      lz = new Lzss;
-      if (lz != 0)
-      {
-        lz->decode(pkt->data, pkt->total_size, buf);
-        delete lz;
-        buf->bswap();
-        apply_floor_set_flags_packet(reinterpret_cast<FloorSetFlagsHeader *>(buf->payload), buf->floor_flags_size);
-        n = buf->floor_flags_size;
-        import_floor_event_flags(reinterpret_cast<s16 *>(&buf->payload[n]), buf->sync_records_size);
+    Lzss *lz;
+    GameStateSyncScratch *buf;
+    s32 n;
+    if ((lobby_floor_reload_pending == 0) && ((TLobby::lobby_state == 14) || (TLobby::lobby_state == 15))) {
+        lobby_debug_printf_stub(lobby_debug_rcv_set_flag_format, pkt->total_size);
+        buf = static_cast<GameStateSyncScratch *>(::operator new(sizeof(GameStateSyncScratch)));
+        if (buf != 0) {
+            lz = new Lzss;
+            if (lz != 0) {
+                lz->decode(pkt->data, pkt->total_size, buf);
+                delete lz;
+                buf->bswap();
+                apply_floor_set_flags_packet(reinterpret_cast<FloorSetFlagsHeader *>(buf->payload),
+                                             buf->floor_flags_size);
+                n = buf->floor_flags_size;
+                import_floor_event_flags(reinterpret_cast<s16 *>(&buf->payload[n]), buf->sync_records_size);
 
-        if ((buf->sync_records_size && buf->sync_records_size) && buf->sync_records_size)
-        {
+                if ((buf->sync_records_size && buf->sync_records_size) && buf->sync_records_size) {
+                }
+                n += buf->sync_records_size;
+                restore_switch_table(&buf->payload[n], buf->switch_table_size);
+                activate_triggered_floor_events();
+            }
+            ::operator delete((0, buf));
         }
-        n += buf->sync_records_size;
-        restore_switch_table(&buf->payload[n], buf->switch_table_size);
-        activate_triggered_floor_events();
-      }
-      ::operator delete((0, buf));
     }
-  }
 }
 
 void handle_6x6D_sync_game_state(CompressedSyncPacket *pkt) {
@@ -629,6 +655,7 @@ void send_6x6F_quest_flags(s32 client_id) {
     memcpy(packet.quest_flags, quest_story_flags_by_difficulty, sizeof(packet.quest_flags));
     TLobby::bswap_and_handle_packet(&packet, client_id);
 }
+
 void TLobby::send_6x6E_sync_game_state(int client_id) {
     s32 n;
     s32 len;
@@ -771,13 +798,15 @@ void show_card_list_message(TPlyText<288> &info) {
     }
     if (TLobby::lobby_state == 17) {
         NJS_POINT2 p = card_list_message_window_size[0];
-        TLobby::card_list_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(201)), (const f32 *)(&p), 1);
+        TLobby::card_list_window =
+            TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(201)), (const f32 *)(&p), 1);
         TLobby::card_list_window->append_line(info.text, (int)3);
         TLobby::card_list_window->set_depth(37000.0f);
     }
 }
 
 #pragma defer_codegen on
+
 void TLobby::show_seq_phase_message(int id) {
     if (current_dialog_window == 0) {
         NJS_POINT2 tmp = { 342.0f, 144.0f };
@@ -790,11 +819,13 @@ void TLobby::show_seq_phase_message(int id) {
 void show_dialog_value_line(const char *text) {
     if (TLobby::current_dialog_window == 0) {
         NJS_POINT2 tmp = { 342.0f, 144.0f };
-        TLobby::current_dialog_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(193), &tmp);
+        TLobby::current_dialog_window =
+            create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(193), &tmp);
         TLobby::current_dialog_window->set_depth(30001.0f);
     }
     TLobby::current_dialog_window->append_line(text, (int)1);
 }
+
 void TLobby::close_com_card_window() {
     if (current_dialog_window != 0U) {
         current_dialog_window->close();
@@ -805,7 +836,8 @@ void TLobby::close_com_card_window() {
 void show_join_entry_message(s32 id) {
     if (TLobby::join_entry_window_obj == 0) {
         NJS_POINT2 tmp = { 558.0f, 224.0f };
-        TLobby::join_entry_window_obj = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(194), &tmp);
+        TLobby::join_entry_window_obj =
+            create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(194), &tmp);
     }
     TLobby::join_entry_window_obj->append_line((TLobby::get_seq_phase(id)), (int)1);
 }
@@ -889,6 +921,7 @@ void TLobby::run_task() {
         update_state_with_location();
     }
 }
+
 void TLobby::handle_team_select() {
     s32 idx;
     if (list_window != 0U) {
@@ -896,9 +929,8 @@ void TLobby::handle_team_select() {
             idx = list_window->get_cursor_value();
             list_window->close();
             list_window = 0U;
-            protocol_instance->send_action(
-                protocol_instance->m_game_entries[idx],
-                (char *)lobby_window_title_taisen_team, "");
+            protocol_instance->send_action(protocol_instance->m_game_entries[idx],
+                                           (char *)lobby_window_title_taisen_team, "");
             TLobby::close_and_set_state_12();
             return;
         }
@@ -908,6 +940,7 @@ void TLobby::handle_team_select() {
         }
     }
 }
+
 void TLobby::handle_game_list_select() {
     s32 cursor_value;
 
@@ -916,9 +949,7 @@ void TLobby::handle_game_list_select() {
             cursor_value = list_window->get_cursor_value();
             list_window->close();
             list_window = 0U;
-            protocol_instance->send_action(
-                protocol_instance->m_game_entries[cursor_value],
-                "", "");
+            protocol_instance->send_action(protocol_instance->m_game_entries[cursor_value], "", "");
             TLobby::close_and_set_state_12();
             return;
         }
@@ -929,6 +960,7 @@ void TLobby::handle_game_list_select() {
         }
     }
 }
+
 void TLobby::handle_warp_menu_input() {
     s32 selected_menu_value;
 
@@ -956,6 +988,7 @@ void TLobby::handle_warp_menu_input() {
         TLobby::close_all_windows();
     }
 }
+
 void TLobby::update_menu_window() {
     s32 selected_menu_value;
 
@@ -981,6 +1014,7 @@ void TLobby::update_menu_window() {
         TLobby::close_all_windows();
     }
 }
+
 void TLobby::update_game_list_menu() {
     if (list_window != 0U) {
         if (list_window->is_decided()) {
@@ -991,9 +1025,7 @@ void TLobby::update_game_list_menu() {
                 TLobby::open_keyboard_window();
                 return;
             }
-            protocol_instance->send_action(
-                protocol_instance->m_game_entries[lobby_selected_game_list_index],
-                "", "");
+            protocol_instance->send_action(protocol_instance->m_game_entries[lobby_selected_game_list_index], "", "");
             TLobby::destroy_lobby_ui();
             return;
         }
@@ -1011,6 +1043,7 @@ void TLobby::update_game_list_menu() {
         }
     }
 }
+
 void TLobby::handle_com_card() {
     s32 selected_value;
 
@@ -1033,6 +1066,7 @@ void TLobby::handle_com_card() {
         TLobby::close_all_windows();
     }
 }
+
 void TLobby::update_ship_select_window() {
     s32 idx;
     if (list_window != 0U) {
@@ -1040,9 +1074,8 @@ void TLobby::update_ship_select_window() {
             idx = list_window->get_cursor_value();
             list_window->close();
             list_window = 0U;
-            protocol_instance->send_action(
-                protocol_instance->m_game_entries[idx],
-                (char *)lobby_window_title_ship_jump, "");
+            protocol_instance->send_action(protocol_instance->m_game_entries[idx], (char *)lobby_window_title_ship_jump,
+                                           "");
             TLobby::close_and_set_state_12();
             return;
         }
@@ -1052,6 +1085,7 @@ void TLobby::update_ship_select_window() {
         }
     }
 }
+
 void TLobby::update_block_jump_list() {
     s32 idx;
     if (list_window != 0U) {
@@ -1059,9 +1093,8 @@ void TLobby::update_block_jump_list() {
             idx = list_window->get_cursor_value();
             list_window->close();
             list_window = 0U;
-            protocol_instance->send_action(
-                protocol_instance->m_game_entries[idx],
-                (char *)lobby_window_title_block_jump, "");
+            protocol_instance->send_action(protocol_instance->m_game_entries[idx],
+                                           (char *)lobby_window_title_block_jump, "");
             TLobby::close_and_set_state_12();
             return;
         }
@@ -1080,6 +1113,7 @@ void queue_join_entry_exit_on_input(TObject *task) {
         task->queue_destruction();
     }
 }
+
 void TLobby::update() {
     if (join_entry_window_obj != 0U) {
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 8)) {
@@ -1097,6 +1131,7 @@ void TLobby::update() {
     }
     reset_controller_input_state();
 }
+
 void TLobby::handle_create_game_window() {
     const char *name;
     const char *password;
@@ -1114,7 +1149,8 @@ void TLobby::handle_create_game_window() {
                 difficulty = lobby_make_team_window->is_enabled();
                 challenge_mode = (s8)lobby_make_team_window->get_mode() == 1;
                 episode = lobby_make_team_window->get_kind();
-                protocol_instance->send_create_game((char *)name, (char *)password, difficulty, battle_mode, challenge_mode, episode);
+                protocol_instance->send_create_game((char *)name, (char *)password, difficulty, battle_mode,
+                                                    challenge_mode, episode);
                 TLobby::destroy_lobby_ui();
                 return;
             }
@@ -1126,6 +1162,7 @@ void TLobby::handle_create_game_window() {
         }
     }
 }
+
 void TLobby::update_make_team_menu() {
     s32 selected_menu_value;
     static s32 last_selection = 0;
@@ -1167,6 +1204,7 @@ void TLobby::update_make_team_menu() {
         }
     }
 }
+
 void TLobby::handle_comcard_window() {
     char *text;
 
@@ -1179,9 +1217,7 @@ void TLobby::handle_comcard_window() {
         }
         if (lobby_keyboard_controller->is_confirmed()) {
             text = lobby_keyboard_controller->realloc_buffer();
-            protocol_instance->send_action(
-                protocol_instance->m_game_entries[lobby_selected_game_list_index],
-                "", text);
+            protocol_instance->send_action(protocol_instance->m_game_entries[lobby_selected_game_list_index], "", text);
             delete[] text;
             lobby_keyboard_controller->queue_destruction();
             lobby_keyboard_controller = NULL;
@@ -1193,6 +1229,7 @@ void TLobby::handle_comcard_window() {
 }
 
 GameListEntry::GameListEntry() {}
+
 void TLobby::update_card_list_window() {
     s32 sel;
     u32 btn;
@@ -1241,6 +1278,7 @@ void TLobby::update_card_list_window() {
         }
     }
 }
+
 void TLobby::update_short_list() {
     ControllerInputContext *context;
 
@@ -1264,6 +1302,7 @@ void TLobby::update_short_list() {
     }
     reset_controller_input_state();
 }
+
 void TLobby::handle_short_list_input() {
     ControllerInputContext *context;
 
@@ -1287,6 +1326,7 @@ void TLobby::handle_short_list_input() {
     }
     reset_controller_input_state();
 }
+
 void TLobby::update_scroll_close() {
     if (lobby_scroll_text_window != NULL) {
         if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 0xE)) {
@@ -1300,6 +1340,7 @@ void TLobby::update_scroll_close() {
         TLobby::close_all_windows();
     }
 }
+
 void TLobby::close_all_windows() {
     if (card_list_window != NULL) {
         card_list_window->close();
@@ -1352,6 +1393,7 @@ void TLobby::close_all_windows() {
     TLobby::update_player_window();
     lobby_state = 0;
 }
+
 void TLobby::destroy_lobby_ui() {
     if (card_list_window != NULL) {
         card_list_window->close();
@@ -1399,23 +1441,27 @@ void TLobby::destroy_lobby_ui() {
     }
     lobby_state = 14;
 }
+
 void TLobby::set_menu_mode_0() {
     TLobby::show_seq_phase_message(0);
     lobby_state = 1;
 }
+
 void TLobby::set_menu_mode_1() {
     TLobby::show_seq_phase_message(1);
     lobby_state = 1;
 }
+
 void TLobby::set_menu_mode_2() {
     TLobby::show_seq_phase_message(2);
     lobby_state = 21;
 }
+
 void TLobby::open_lobby_warp_menu() {
     const NJS_POINT2 *window_layout_position;
     TLobby::show_seq_phase_message(3);
     window_layout_position = get_window_layout_position(180);
-    if ((s32) lobby_number < 13) {
+    if ((s32)lobby_number < 13) {
         TLobby_warp_menu_window = create_window_menu_default(window_layout_position, 2);
         TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(53), 6, 0);
         TLobby_warp_menu_window->add_text_entry(TLobby::get_seq_phase(54), 6, 1);
@@ -1434,8 +1480,8 @@ void TLobby::open_lobby_warp_menu() {
 
 void update_state_with_location(void) {
     if (TLobby::join_lobby_controller != NULL) {
-        if ((s32) TLobby::player_setup_pending == 0) {
-            if ((s32) TLobby::lobby_state != 12) {
+        if ((s32)TLobby::player_setup_pending == 0) {
+            if ((s32)TLobby::lobby_state != 12) {
                 sprintf((char *)lobby_join_message_buffer, (const char *)TLobby::get_seq_phase(7), lobby_room_title);
                 show_dialog_value_line((const char *)lobby_join_message_buffer);
                 TLobby::current_dialog_window->reparent_to_main_ctrl();
@@ -1453,10 +1499,11 @@ void update_state_with_location(void) {
         TLobby::connection_lost = 1;
     }
 }
+
 void TLobby::update_state() {
     if (join_lobby_controller != NULL) {
-        if ((s32) player_setup_pending == 0) {
-            if ((s32) lobby_state != 12) {
+        if ((s32)player_setup_pending == 0) {
+            if ((s32)lobby_state != 12) {
                 TLobby::show_seq_phase_message(33);
                 current_dialog_window->reparent_to_main_ctrl();
                 TLobby::init_player_window_effect();
@@ -1473,6 +1520,7 @@ void TLobby::update_state() {
         TLobby::connection_lost = 1;
     }
 }
+
 void TLobby::reset_state(int msg) {
     show_join_entry_message(msg);
     TLobby::init_player_window_effect();
@@ -1480,11 +1528,13 @@ void TLobby::reset_state(int msg) {
     lobby_state = 12;
     TLobby::connection_lost = 1;
 }
+
 void TLobby::close_and_set_state_13(int msg) {
     show_join_entry_message(msg);
     TLobby::init_player_window_effect();
     lobby_state = 13;
 }
+
 void TLobby::create_warp_menu() {
     const NJS_POINT2 *window_layout_position;
     TLobby_warp_menu_window->open();
@@ -1497,6 +1547,7 @@ void TLobby::create_warp_menu() {
     lobby_com_card_window->set_ready_flag();
     lobby_state = 4;
 }
+
 void TLobby::request_game_list() {
     TLobby::show_seq_phase_message(4);
     if (TLobby_warp_menu_window != NULL) {
@@ -1510,6 +1561,7 @@ void TLobby::request_game_list() {
     protocol_instance->send_game_list();
     lobby_state = 6;
 }
+
 void TLobby::open_menu_window() {
     TWindowMenu *menu = lobby_com_card_window;
     if (menu != NULL) {
@@ -1525,11 +1577,16 @@ void TLobby::open_menu_window() {
     lobby_make_team_menu_window->set_selected_index(0);
     lobby_state = 24;
 }
+
 void TLobby::open_make_team_window(int mode) {
     lobby_make_team_window = new TWindowMakeTeam((TObject *)join_lobby_controller, mode);
     lobby_state = 10;
 }
-void TLobby::close_all_windows(void *) { TLobby::close_all_windows(); }
+
+void TLobby::close_all_windows(void *) {
+    TLobby::close_all_windows();
+}
+
 void TLobby::open_warp_menu() {
     const NJS_POINT2 *window_layout_position;
     TLobby_warp_menu_window->open();
@@ -1542,6 +1599,7 @@ void TLobby::open_warp_menu() {
     lobby_com_card_window->set_ready_flag();
     lobby_state = 5;
 }
+
 void TLobby::return_to_main_menu() {
     TWindowBase *t;
 
@@ -1575,6 +1633,7 @@ void TLobby::return_to_main_menu() {
     protocol_instance->send_ship_list_request();
     lobby_state = 7;
 }
+
 void TLobby::close_menu_windows() {
     TLobby::show_seq_phase_message(6);
     TLobby_warp_menu_window->close();
@@ -1585,11 +1644,13 @@ void TLobby::close_menu_windows() {
     protocol_instance->send_block_list_request();
     lobby_state = 8;
 }
+
 void TLobby::close_and_send_text_list() {
     TLobby::close_all_windows();
     TLobby::init_player_window_effect();
     protocol_instance->send_text_list();
 }
+
 void TLobby::open_keyboard_window() {
     const NJS_POINT2 *window_layout_position;
 
@@ -1612,17 +1673,20 @@ void TLobby::open_keyboard_window() {
     lobby_keyboard_controller->set_hard_position((u8 *)get_window_layout_position(197));
     lobby_state = 9;
 }
+
 void TLobby::close_and_set_state_12() {
     TLobby::close_all_windows();
     TLobby::init_player_window_effect();
     lobby_state = 18;
 }
+
 void TLobby::send_room_change(int idx) {
     room_change_pending = 1;
     TLobby::init_player_window_effect();
     protocol_instance->send_room_change(idx);
     lobby_state = 19;
 }
+
 void TLobby::open_city_warp_menu() {
     const NJS_POINT2 *window_layout_position;
     TLobby_warp_menu_window->open();
@@ -1638,6 +1702,7 @@ void TLobby::open_city_warp_menu() {
     lobby_com_card_window->set_ready_flag();
     lobby_state = 25;
 }
+
 void TLobby::update_com_card_window() {
     s32 selected_menu_value;
 
@@ -1655,6 +1720,7 @@ void TLobby::update_com_card_window() {
         TLobby::close_all_windows();
     }
 }
+
 void TLobby::init_player_window_effect() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != 0) {
@@ -1662,6 +1728,7 @@ void TLobby::init_player_window_effect() {
     }
     TWindowCtrl::suppress_slot(local_client_id);
 }
+
 void TLobby::update_player_window() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL) {
@@ -1673,7 +1740,8 @@ void TLobby::update_player_window() {
 void handle_error(const char *text) {
     if (TLobby::download_list_window == 0) {
         NJS_POINT2 tmp = { 224.0f, 188.0f };
-        TLobby::download_list_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(198), &tmp);
+        TLobby::download_list_window =
+            create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(198), &tmp);
     }
     TLobby::download_list_window->append_line(text, (int)3);
     TLobby::lobby_state = 20;
@@ -1705,6 +1773,7 @@ TLobby::~TLobby() {
     join_lobby_controller = NULL;
     lobby_challenge_mode = 0;
 }
+
 void TLobby::destroy_all_objects() {
     if (card_list_window != NULL) {
         card_list_window->queue_destruction();
@@ -1755,22 +1824,25 @@ void TLobby::destroy_all_objects() {
         lobby_scroll_text_window = NULL;
     }
 }
+
 void TLobby::reset_state_flags() {
     buffer_reset();
     protocol_instance->m_handle_pings_only = 1;
     player_setup_pending = 1;
-    if ((s32) lobby_state == 12) {
+    if ((s32)lobby_state == 12) {
         deferred_player_setup_state = 5;
         lobby_state = 23;
     }
     current_dialog_window = 0;
 }
+
 void TLobby::process_deferred_player_setup() {
     player_setup_pending = 0;
     switch (deferred_player_setup_state) {
     case 1:
     case 2:
-        construct_lobby_players(lobby_join_entries, pending_member_count, pending_local_client_id, designated_client_id);
+        construct_lobby_players(lobby_join_entries, pending_member_count, pending_local_client_id,
+                                designated_client_id);
         break;
     case 3:
     case 4:
@@ -1788,6 +1860,7 @@ void TLobby::process_deferred_player_setup() {
     pending_member_count = 0;
     pending_local_client_id = 0;
 }
+
 void TLobby::add_lobby_members(TPlyJoinLobbyEntry *src, int n, int client_id, int leader) {
     s32 i;
     deferred_player_setup_state = 2;
@@ -1798,6 +1871,7 @@ void TLobby::add_lobby_members(TPlyJoinLobbyEntry *src, int n, int client_id, in
     pending_member_count += n;
     designated_client_id = leader;
 }
+
 void TLobby::handle_regist_check(int ok) {
     if (ok) {
         lobby_debug_printf_stub(lobby_msg_regist_check_ok);
@@ -1806,6 +1880,7 @@ void TLobby::handle_regist_check(int ok) {
         protocol_instance->send_regist();
     }
 }
+
 void TLobby::handle_verify_result(unsigned int result) {
     s32 option_state;
     switch (result) {
@@ -1814,7 +1889,8 @@ void TLobby::handle_verify_result(unsigned int result) {
         lobby_debug_printf_stub(lobby_msg_regist_check_ok);
         TLobby::dispatch_by_index(1);
         option_state = TLobby::get_option_state();
-        protocol_instance->send_login_9e_extended(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.name, (int)option_state);
+        protocol_instance->send_login_9e_extended(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.name,
+                                                  (int)option_state);
         return;
     case 1:
         protocol_instance->send_register_9c();
@@ -1869,6 +1945,7 @@ void TLobby::handle_verify_result(unsigned int result) {
         return;
     }
 }
+
 void TLobby::handle_register_name_result(int ok) {
     if (ok) {
         lobby_debug_printf_stub(lobby_msg_registed);
@@ -1879,13 +1956,15 @@ void TLobby::handle_register_name_result(int ok) {
         TLobby::reset_state(13);
     }
 }
+
 void TLobby::handle_register_result(int registered) {
     s32 opt;
     if (registered != 0) {
         lobby_debug_printf_stub(lobby_msg_registed);
         get_player_by_client_id(local_client_id);
         opt = TLobby::get_option_state();
-        protocol_instance->send_login_9e_extended(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.name, opt);
+        protocol_instance->send_login_9e_extended(TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.name,
+                                                  opt);
         TLobby::dispatch_by_index(1);
         return;
     }
@@ -1893,12 +1972,14 @@ void TLobby::handle_register_result(int registered) {
     TLobby::dispatch_by_index(2);
     TLobby::reset_state(80);
 }
+
 void TLobby::handle_login_result(unsigned int result) {
     s32 event_counter;
     switch (result) {
     case 0:
         lobby_debug_printf_stub(lobby_msg_login_success);
-        store_serial_access_key(protocol_instance->m_serial_number2, protocol_instance->m_access_key2, protocol_instance->m_password);
+        store_serial_access_key(protocol_instance->m_serial_number2, protocol_instance->m_access_key2,
+                                protocol_instance->m_password);
         if (login_pending_flag != 0) {
             event_counter = TAdSinglePlyChrSelectGC::increment_frame();
             protocol_instance->send_character_save_info(TAdSinglePlyChrSelectGC::get_player_count(), event_counter);
@@ -1934,6 +2015,7 @@ void TLobby::handle_login_result(unsigned int result) {
         break;
     }
 }
+
 void TLobby::send_selected_character() {
     TPlyChoiceSearchConfig choice_search_config;
     TBlockedSenders blocked_senders;
@@ -1965,11 +2047,14 @@ void TLobby::send_selected_character() {
     challenge.battle_reserved_count_2 = card->online_battle.reserved_counts[1];
     challenge.battle_reserved_value_1 = card->online_battle.reserved_values[0];
     challenge.battle_reserved_value_2 = card->online_battle.reserved_values[1];
-    protocol_instance->send_chara_data_v2(*TAdSinglePlyChrSelectGC::get_char_index(0xFFFF), challenge, choice_search_config, blocked_senders, auto_reply, c);
+    protocol_instance->send_chara_data_v2(*TAdSinglePlyChrSelectGC::get_char_index(0xFFFF), challenge,
+                                          choice_search_config, blocked_senders, auto_reply, c);
 }
+
 void TLobby::queue_static_object_destruction() {
     join_lobby_controller->queue_destruction();
 }
+
 void TLobby::send_position_update() {
     s32 event_counter;
     s32 player_count;
@@ -1978,6 +2063,7 @@ void TLobby::send_position_update() {
     player_count = TAdSinglePlyChrSelectGC::get_player_count();
     protocol_instance->send_character_save_info(player_count, event_counter);
 }
+
 void TLobby::handle_state(int checksum_ok) {
     if (checksum_ok != 0) {
         TAdSinglePlyChrSelectGC::save_online_character();
@@ -2002,7 +2088,8 @@ void TLobby::handle_state(int checksum_ok) {
 void handle_server_message(const char *text, u8) {
     if (TLobby::download_list_window == 0) {
         NJS_POINT2 tmp = { 224.0f, 188.0f };
-        TLobby::download_list_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(199), &tmp);
+        TLobby::download_list_window =
+            create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(199), &tmp);
     }
     TLobby::download_list_window->append_line(text, (int)3);
 }
@@ -2010,12 +2097,17 @@ void handle_server_message(const char *text, u8) {
 void handle_lobby_text(const char *text) {
     if (TLobby::join_entry_window_obj == 0) {
         NJS_POINT2 tmp = { 558.0f, 224.0f };
-        TLobby::join_entry_window_obj = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(200), &tmp);
+        TLobby::join_entry_window_obj =
+            create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(200), &tmp);
     }
     TLobby::join_entry_window_obj->append_line(text, (int)3);
     TLobby::lobby_state = 22;
 }
-void TLobby::disable_window_flags(const char *mesg) { TWindowCtrl::append_client_message(local_client_id, mesg); }
+
+void TLobby::disable_window_flags(const char *mesg) {
+    TWindowCtrl::append_client_message(local_client_id, mesg);
+}
+
 void TLobby::open_ship_block_select_menu(int count, GameListEntry *list, GameListEntry &entry) {
     static void *tblA = (void *)lobby_window_title_ship_select;
     static void *tblB = (void *)lobby_window_title_block_select;
@@ -2049,6 +2141,7 @@ void TLobby::open_ship_block_select_menu(int count, GameListEntry *list, GameLis
         strncpy(lobby_ship_name, entry.name, sizeof(entry.name));
     }
 }
+
 void TLobby::open_information_list(int count, GameListEntry *list, GameListEntry &) {
     void *w = (void *)lobby_window_title_information;
     s32 i;
@@ -2100,6 +2193,7 @@ void handle_game_list(int count, GameListEntry *entries, GameListEntry &selected
     memset(selected_game_name, 0, 17);
     strncpy(selected_game_name, selected.name, 17);
 }
+
 void TLobby::handle_game_join(TPlyJoinGame &join_data) {
     PlayerGuildCardTag tag;
     TObjPlayer *p;
@@ -2182,7 +2276,9 @@ void TLobby::make_players() {
 
 #pragma push
 #pragma opt_propagation off
-void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, int leader, int lobby, int block, int block_high, int event_theme) {
+
+void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, int leader, int lobby, int block,
+                                int block_high, int event_theme) {
     s32 v4;
     TObjPlayer *p;
     s32 i;
@@ -2201,7 +2297,9 @@ void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, 
     room_change_pending = 0;
     designated_client_id = leader;
     for (node = (TPacket *)game_protocol_instance->m_down; node != NULL; node = (TPacket *)node->m_next) {
-        lobby_debug_printf_stub(lobby_debug_udp_close_ip_format, node->m_dst_addr.addr_bytes[0], node->m_dst_addr.addr_bytes[1], node->m_dst_addr.addr_bytes[2], node->m_dst_addr.addr_bytes[3]);
+        lobby_debug_printf_stub(lobby_debug_udp_close_ip_format, node->m_dst_addr.addr_bytes[0],
+                                node->m_dst_addr.addr_bytes[1], node->m_dst_addr.addr_bytes[2],
+                                node->m_dst_addr.addr_bytes[3]);
         delete node;
     }
     for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
@@ -2223,6 +2321,7 @@ void TLobby::handle_lobby_enter(TPlyJoinLobbyEntry *ents, int n, int client_id, 
     activate_keyboard();
     protocol_instance->m_recv_handlers.handle_1A_D5_recv_text = handle_lobby_text;
 }
+
 #pragma pop
 
 void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id, s32 unused) {
@@ -2261,11 +2360,13 @@ void construct_lobby_players(TPlyJoinLobbyEntry *records, s32 count, int self_id
         lobby_player_construction_window->queue_destruction();
         lobby_player_construction_window = NULL;
     }
-    sprintf(lobby_room_title, lobby_list_block_range_format, lobby_ship_name, TLobby::block_number, TLobby::lobby_number + 1);
+    sprintf(lobby_room_title, lobby_list_block_range_format, lobby_ship_name, TLobby::block_number,
+            TLobby::lobby_number + 1);
     room = new TWindowRoom(lobby_room_title);
     lobby_player_construction_window = room;
     TLobby::close_all_windows();
 }
+
 void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int disable_udp) {
     LobbyPlayerEntry e;
     G_ResumeGame_6x72 pkt;
@@ -2310,7 +2411,9 @@ void TLobby::on_game_player_add(TPlyJoinLobbyEntry *entries, int leader_id, int 
     if (p != NULL) {
         for (n = (TPacket *)game_protocol_instance->m_down; n != NULL; n = (TPacket *)n->m_next) {
             if (n->m_id == e.client_id) {
-                lobby_debug_printf_stub(lobby_debug_udp_close_player_format, e.client_id, n->m_dst_addr.addr_bytes[0], n->m_dst_addr.addr_bytes[1], n->m_dst_addr.addr_bytes[2], n->m_dst_addr.addr_bytes[3]);
+                lobby_debug_printf_stub(lobby_debug_udp_close_player_format, e.client_id, n->m_dst_addr.addr_bytes[0],
+                                        n->m_dst_addr.addr_bytes[1], n->m_dst_addr.addr_bytes[2],
+                                        n->m_dst_addr.addr_bytes[3]);
                 delete n;
                 break;
             }
@@ -2353,6 +2456,7 @@ void handle_6x72_resume_game(void) {
     }
     main_task.resume_layers();
 }
+
 void TLobby::remove_player(unsigned int client, int new_leader_id, int join_state) {
     TObjPlayer *p;
     TPacket *n;
@@ -2362,7 +2466,9 @@ void TLobby::remove_player(unsigned int client, int new_leader_id, int join_stat
     if (p != NULL) {
         for (n = (TPacket *)game_protocol_instance->m_down; n != NULL; n = (TPacket *)n->m_next) {
             if (n->m_id == client) {
-                lobby_debug_printf_stub(lobby_debug_udp_close_ip_format, n->m_dst_addr.addr_bytes[0], n->m_dst_addr.addr_bytes[1], n->m_dst_addr.addr_bytes[2], n->m_dst_addr.addr_bytes[3]);
+                lobby_debug_printf_stub(lobby_debug_udp_close_ip_format, n->m_dst_addr.addr_bytes[0],
+                                        n->m_dst_addr.addr_bytes[1], n->m_dst_addr.addr_bytes[2],
+                                        n->m_dst_addr.addr_bytes[3]);
                 delete n;
                 break;
             }
@@ -2383,6 +2489,7 @@ void TLobby::remove_player(unsigned int client, int new_leader_id, int join_stat
 }
 
 TPlyJoinLobbyEntry::~TPlyJoinLobbyEntry() {}
+
 void TLobby::on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id) {
     LobbyPlayerEntry e;
     TObjPlayer *p;
@@ -2406,6 +2513,7 @@ void TLobby::on_lobby_player_add(TPlyJoinLobbyEntry *entries, int leader_id) {
     lobby_debug_printf_stub(lobby_debug_burst_player_format, e.client_id);
     ((TPlyJoinLobbyEntry *)&e)->~TPlyJoinLobbyEntry();
 }
+
 void TLobby::retire_lobby_player(int idx, int v) {
     TObjPlayer *p;
     designated_client_id = v;
@@ -2417,7 +2525,8 @@ void TLobby::retire_lobby_player(int idx, int v) {
     strncpy(lobby_player_names[idx], "", sizeof(lobby_player_names[0]));
 }
 
-void handle_generate_id(TRecvGenerateID) {  }
+void handle_generate_id(TRecvGenerateID) {}
+
 void TLobby::open_download_list_window(int count, TMenuList<QuestListEntry, 30, 0> &list) {
     static void *tbl = (void *)lobby_window_title_download;
     s32 i;
@@ -2467,16 +2576,15 @@ void TLobby::send_logout() {
     }
 }
 
-#define CONNECT_TO_LOBBY_SERVER(res, s)                                                                   \
-    if (get_video_standard() == 0) {                                                    \
-        res = TLobby::protocol_instance->set_server_info("", "", \
-                                     TLobby::init_serial_access(), (const char *)get_access_key_input_buffer(), \
-                                     s[0].host, s[0].port);                                     \
-    } else {                                                                                        \
-        res = TLobby::protocol_instance->set_server_info("", "", \
-                                     TLobby::init_serial_access(), (const char *)get_access_key_input_buffer(), \
-                                     s[1].host, s[1].port);                                     \
+#define CONNECT_TO_LOBBY_SERVER(res, s)                                                                                \
+    if (get_video_standard() == 0) {                                                                                   \
+        res = TLobby::protocol_instance->set_server_info(                                                              \
+            "", "", TLobby::init_serial_access(), (const char *)get_access_key_input_buffer(), s[0].host, s[0].port);  \
+    } else {                                                                                                           \
+        res = TLobby::protocol_instance->set_server_info(                                                              \
+            "", "", TLobby::init_serial_access(), (const char *)get_access_key_input_buffer(), s[1].host, s[1].port);  \
     }
+
 void TLobby::run_join_lobby_connect(TObject *parent) {
     DateStamp date;
     void *p;
@@ -2525,7 +2633,6 @@ void TLobby::run_join_lobby_connect(TObject *parent) {
     }
 }
 
-
 TLobby::TLobby(TObject *parent) : TObject(parent) {
     TProtocol *protocol;
 
@@ -2569,7 +2676,8 @@ TLobby::TLobby(TObject *parent) : TObject(parent) {
     memset(lobby_room_title, 0, sizeof(lobby_room_title));
     memset(lobby_player_names, 0, sizeof(lobby_player_names));
     memset(lobby_player_status_records, 0, sizeof(lobby_player_status_records));
-    protocol = new TProtocol(this, 0x36, current_language, TLobby::init_serial_access(), (char *)get_access_key_input_buffer(), (char *)get_password_input_buffer());
+    protocol = new TProtocol(this, 0x36, current_language, TLobby::init_serial_access(),
+                             (char *)get_access_key_input_buffer(), (char *)get_password_input_buffer());
     protocol_instance = protocol;
     protocol->m_recv_handlers.handle_unused_login = TLobby::handle_regist_check;
     protocol_instance->m_recv_handlers.handle_03_recv_regist = TLobby::handle_register_name_result;
@@ -2618,19 +2726,23 @@ TLobby::TLobby(TObject *parent) : TObject(parent) {
     protocol_instance->m_recv_handlers.handle_D1_advance_trade_state_packet = apply_trade_items;
     protocol_instance->m_recv_handlers.handle_D8_infoboard_packet = TLobby::handle_info_board;
     protocol_instance->m_recv_handlers.handle_DA_lobby_event_packet = TLobby::set_lobby_event_theme;
-    protocol_instance->m_recv_handlers.handle_AB_quest_stats_response_packet = (recv_packet_handler_handle_AB_quest_stats_response_packet)create_quest_stats_thread;
+    protocol_instance->m_recv_handlers.handle_AB_quest_stats_response_packet =
+        (recv_packet_handler_handle_AB_quest_stats_response_packet)create_quest_stats_thread;
     lobby_challenge_mode = 0;
 }
-const char *TLobby::get_seq_phase(int id) { return get_online_message_text(id); }
+
+const char *TLobby::get_seq_phase(int id) {
+    return get_online_message_text(id);
+}
+
 #include "pso/network/TLobbyHelpers.h"
 
-void lobby_init_hook(void) {  }
+void lobby_init_hook(void) {}
+
 void lobby_debug_printf_stub(const char *fmt, ...) {}
 
 // Window positions copied by the message/menu openers above, and the lobby log and
 // menu strings; defined after their users so each is addressed on its own.
-
-
 
 __declspec(section ".rodata") const NJS_POINT2 card_list_message_window_size[1] = { { 332.0f, 200.0f } };
 __declspec(section ".rodata") NJS_POINT2 idle_timeout_window_size[1] = { { 342.0f, 144.0f } };

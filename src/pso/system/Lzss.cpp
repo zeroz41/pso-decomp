@@ -6,10 +6,10 @@
 #include "pso/system/byteswap.h"
 #include <ginja/ScreenQuadDraw.h>
 
-#define N 0x1000
-#define F 0x12
+#define N         0x1000
+#define F         0x12
 #define THRESHOLD 2
-#define NIL N
+#define NIL       N
 
 void Lzss::set_range(u8 *src, s32 size, u8 *dst) {
     in = src;
@@ -229,6 +229,7 @@ s32 Lzss::encode(void *src, s32 size, u8 *dst) {
     ::debug_print(msg);
     return codesize;
 }
+
 #pragma push
 #pragma opt_lifetimes off
 
@@ -284,5 +285,6 @@ s32 Lzss::decode(u8 *src, s32 size, void *dst) {
     }
     return out - (u8 *)dst;
 }
+
 #pragma pop
 #pragma pop

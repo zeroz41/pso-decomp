@@ -40,29 +40,39 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/EntityId.h"
 
-void handle_6x64(void) {  }
+void handle_6x64(void) {}
 
-void handle_6x8B(void) {  }
+void handle_6x8B(void) {}
 
-void handle_6x65(void) {  }
+void handle_6x65(void) {}
 
-void handle_6x8C(void) {  }
+void handle_6x8C(void) {}
 
-void handle_6x54(void) {  }
+void handle_6x54(void) {}
 
-void TObjPlayer::clear_flag_128() { this->clear_state_flags(128); }
+void TObjPlayer::clear_flag_128() {
+    this->clear_state_flags(128);
+}
 
 void TObjPlayer::set_action_palette_state_mode(u8 mode) {
     action_palette_state.set_mode(mode);
 }
 
-CapturedTarget *PlayerAttackController::get_first_target() { return lockon_targets.get_captured_target_entry(0); }
+CapturedTarget *PlayerAttackController::get_first_target() {
+    return lockon_targets.get_captured_target_entry(0);
+}
 
-int PlayerAttackController::is_flag32_clear() { return flags.test_flags_any(32) == 0; }
+int PlayerAttackController::is_flag32_clear() {
+    return flags.test_flags_any(32) == 0;
+}
 
-void PlayerAttackController::set_saved_attack_stage(s16 stage) { pending_stage = stage; }
+void PlayerAttackController::set_saved_attack_stage(s16 stage) {
+    pending_stage = stage;
+}
 
-s16 LockOnTargetRecord::get_part() { return flag; }
+s16 LockOnTargetRecord::get_part() {
+    return flag;
+}
 
 void PlayerAttackController::reset() {
     queued_kind = 0;
@@ -86,11 +96,14 @@ CapturedTargetList *PlayerAttackController::capture_lockon_targets(TObjPlayer *p
     CapturedTarget *entry;
     s32 i;
     LockOnTargetRecord *record;
-    if (player->lock_on_cursor == 0) return 0;
+    if (player->lock_on_cursor == 0)
+        return 0;
     lockon_targets.clear_lockon_list();
     slot = player->find_palette_lockon_slot();
-    if (slot == 0) return 0;
-    if (get_cursor_palette_mode(slot) != 2) return 0;
+    if (slot == 0)
+        return 0;
+    if (get_cursor_palette_mode(slot) != 2)
+        return 0;
     lock_range = slot->lock_range;
     horizontal_cone_cos = slot->horizontal_cone_cos;
     vertical_cone_cos = slot->vertical_cone_cos;

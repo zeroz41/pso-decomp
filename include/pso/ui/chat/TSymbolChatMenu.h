@@ -15,9 +15,10 @@ public:
     int get_selected_index();
     int is_decided();
     int is_cancelled();
-    TWindowSubComCardList *preset_list;  // the 12 symbol chat presets (inferred)
-    TWindowChatSymbol *chat_symbol;  // the symbol chat editor it opens (inferred)
+    TWindowSubComCardList *preset_list; // the 12 symbol chat presets (inferred)
+    TWindowChatSymbol *chat_symbol;     // the symbol chat editor it opens (inferred)
 };
+
 LAYOUT_ASSERT(TSymbolChatMenu_size, sizeof(TSymbolChatMenu) == 0x24);
 
 #endif

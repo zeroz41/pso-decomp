@@ -206,7 +206,8 @@ struct TObjPlayer : public TObjChara {
     void setup_fresh_player_state(TPlyCharData *char_data);
     void init_class_flags(PlayerSyncRecord *record);
     void load_pending_actions_from_sync_record(u8 *record);
-    void load_pending_actions(TPlyCharData *record);  // restores pending_actions (and record_flags_hi) from a save record; apply_pending_action is the inverse
+    // restores pending_actions (and record_flags_hi) from a save record; apply_pending_action is the inverse
+    void load_pending_actions(TPlyCharData *record);
     s32 setup_control_role(s32);
     s32 is_target_in_facing_cone(Vec *target);
     void create_inventory();
@@ -241,35 +242,35 @@ struct TObjPlayer : public TObjChara {
     void render();
     void run_task();
     TItemList *find_revival_item();
-    void request_inventory_item(TItemData* item);
+    void request_inventory_item(TItemData *item);
     TPlyDispConfigSmth *select_action_palette(int secondary);
     s32 add_meseta(s32 amount);
     void request_normal_attack_stage1();
     u32 state_flags;
-    u8 mag_level;     // class flag 0 of a character record (get_mag_level)
+    u8 mag_level; // class flag 0 of a character record (get_mag_level)
     s8 class_flag_1;
-    u8 battle_mode;   // class flag 2 of a character record (get_battle_mode)
+    u8 battle_mode; // class flag 2 of a character record (get_battle_mode)
     s8 pad_33b;
     s32 action_state;
     PlayerActionPaletteState action_palette_state;
     PhotonChairSeat chair_seat;
     ContactSurfaceState contact_surface;
     TWindowReturnCity *return_city_window;
-    s32 regen_timer;  // frames toward the next regeneration tick (tick_regen_timer)
+    s32 regen_timer; // frames toward the next regeneration tick (tick_regen_timer)
     MaterialUsage materials;
     // Inferred: the action provider init_action_provider creates
     // (GamePlayerActionProvider or LobbyPlayerActionProvider).
     PlayerActionProvider *action_provider;
     PlayerFollowParticles follow_particles;
-    s32 return_destination;  // where the player returns from the field: 0 medical center, 1 hunter's guild
-    TPlayerLobbyMarker *lobby_marker;  // set_lobby_marker creates it on the lobby floor
+    s32 return_destination;           // where the player returns from the field: 0 medical center, 1 hunter's guild
+    TPlayerLobbyMarker *lobby_marker; // set_lobby_marker creates it on the lobby floor
     s32 language;
     s16 lobby_animation;
     u8 pad_3c2[0x2];
-    f32 lobby_animation_frame;  // frame the lobby animation (action state 0x17) resumes at
+    f32 lobby_animation_frame; // frame the lobby animation (action state 0x17) resumes at
     s32 entrance_id;
     u32 sent_status_flags;  // the status bits of actorFlags last sent as 6x0C/6x0D
-    s32 controller_port; // 0-3, set by init_control_mode for a local player
+    s32 controller_port;    // 0-3, set by init_control_mode for a local player
     s32 freeze_escape_step; // added to the freeze timer on each stick escape (negative)
     s32 input_mode;
     s32 move_mode;
@@ -279,17 +280,17 @@ struct TObjPlayer : public TObjChara {
     s32 pad_3ec;
     s32 target_heading;
     s32 pad_3f4;
-    Vec move_target;  // (name inferred) run/walk-to target: calc_movement_target and handle_6x40/6x42 set x/z, update_*_movement steer to it
-    Vec facing;  // (sin, 0, cos) of rotation_y (update_facing_vector)
+    Vec move_target; // (name inferred) run/walk-to target: calc_movement_target and handle_6x40/6x42 set x/z, update_*_movement steer to it
+    Vec facing; // (sin, 0, cos) of rotation_y (update_facing_vector)
     Vec ground_normal;
-    FlagWord pending_actions;  // action bits apply_pending_action copies into the save record
-    s32 record_flags_hi;  // (name inferred) load_pending_actions restores it from the packed byte of record items 4-7
-    TLockOnCursor *lock_on_cursor;  // created by create_lockon_cursor for local players
+    FlagWord pending_actions; // action bits apply_pending_action copies into the save record
+    s32 record_flags_hi; // (name inferred) load_pending_actions restores it from the packed byte of record items 4-7
+    TLockOnCursor *lock_on_cursor; // created by create_lockon_cursor for local players
     PlayerTechniqueState technique_state;
     PhotonBlastGauge photon_blast_gauge;
     TPlyDispConfig action_palettes;
-    TObject *death_fade; // the TDeathTintFade of a dying player
-    TFontPlayerStatusHelp *lobby_label;  // the TFontSmallLobby name label on lobby floor 15
+    TObject *death_fade;                // the TDeathTintFade of a dying player
+    TFontPlayerStatusHelp *lobby_label; // the TFontSmallLobby name label on lobby floor 15
     PlayerPadBinding pad_binding;
     PlayerScaleState scale_state;
     PlayerMoveSpeed move_speed;
@@ -298,7 +299,7 @@ struct TObjPlayer : public TObjChara {
     RenderMaterialState render_material_state;
     PlayerAppearFade appear_fade;
     BattleMusicState battle_music;
-    ProtectionTimer protection;  // frames the player cannot be hurt
+    ProtectionTimer protection; // frames the player cannot be hurt
     StickEscapeDetector stick_escape_detector;
     PlayerIntraMapWarp intra_map_warp;
     UnitScale unit_scale;
@@ -310,10 +311,10 @@ struct TObjPlayer : public TObjChara {
     PlayerBattleScore battle_score;
     PlayerTrapCounts trap_counts;
     PlayerSonarStock sonar_stock;
-    PlayerAttackController attack_state;  // the attack accuracy/damage-scale block
+    PlayerAttackController attack_state; // the attack accuracy/damage-scale block
     PlayerPkState pk_state;
-    PlayerTelepipe telepipe;  // TTecLuker::init_fields, TelepipeState::send_telepipe_packet
-    PlayerMarkerPosition marker_position;  // above the head (calc_marker_position), where the lobby marker is drawn
+    PlayerTelepipe telepipe;              // TTecLuker::init_fields, TelepipeState::send_telepipe_packet
+    PlayerMarkerPosition marker_position; // above the head (calc_marker_position), where the lobby marker is drawn
     FlagWord death_flags;
     CharacterAppearanceFields appearance;
     // The part models TChCrLoadReq loads after the body (TObjMotion::model):
@@ -325,9 +326,9 @@ struct TObjPlayer : public TObjChara {
     CharacterTextureLoadSet head_textures;
     CharacterTextureLoadSet attachment_textures;
     CharacterTextureLoadSet body_textures;
-    s32 model_load_flags;  // nonzero while the models load (update_body_parts sets 255); not drawn until 0
+    s32 model_load_flags;         // nonzero while the models load (update_body_parts sets 255); not drawn until 0
     TPlyItem *inventory_objects;  // created by create_inventory
-    EquippedItems equipped_items;  // read through get_equipped_item
+    EquippedItems equipped_items; // read through get_equipped_item
     player_stats base_stats;
     AttackParams attack_stats;
     ActorParamBlock resistance_stats;
@@ -384,7 +385,7 @@ struct TObjPlayer : public TObjChara {
     // Where the player stood before this frame's move.
     Vec *get_prev_position_ptr();
     static void set_com_card_window(s32 client);
-    TItem *get_equipped_weapon();  // equipped_items[6]
+    TItem *get_equipped_weapon(); // equipped_items[6]
     static TObjPlayer *get_player_data(int index);
     void queue_destruction();
     s32 test_action_mask(s32 bits);
@@ -778,7 +779,7 @@ struct TObjPlayer : public TObjChara {
     s32 check_technique_castable();
     void sync_current_floor();
     void sync_current_area();
-    static int get_key_machine_global_state(void* p);
+    static int get_key_machine_global_state(void *p);
     void set_flag_drop_weapon_on_death();
     void disable_drop_weapon_on_death();
     static void update_photon_chair(TObjPlayer *player);
@@ -1004,7 +1005,7 @@ struct TObjPlayer : public TObjChara {
     void push_to_list(s32 id);
     u8 get_mag_level();
     const Vec *get_guild_return_position();
-    static void heap_alloc(void* a0);
+    static void heap_alloc(void *a0);
     s32 can_guard();
     // Sets the player's cast level of technique `tech`, capped at the level it has learned.
     static void set_technique_level_clamped(TObjPlayer *player, u8 level, s16 tech);

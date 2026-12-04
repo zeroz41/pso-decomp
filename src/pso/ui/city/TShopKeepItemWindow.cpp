@@ -38,10 +38,10 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/GameModeQueries.h"
 
-
 const char *TShopKeepItemWindow::class_name = "TShopKeepItemWindow";
 
-TShopKeepItemWindow::TShopKeepItemWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player) : TShopWindowBase(parent) {
+TShopKeepItemWindow::TShopKeepItemWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player)
+    : TShopWindowBase(parent) {
     m_name = class_name;
     this->unused_370 = 0;
 
@@ -61,10 +61,22 @@ TShopKeepItemWindow::TShopKeepItemWindow(TObject *parent, TShopWindowBase *seque
 }
 
 TShopKeepItemWindow::~TShopKeepItemWindow() {
-    if (this->item_list_window != 0) { this->item_list_window->close(); this->item_list_window = 0; }
-    if (this->confirm_window != 0) { this->confirm_window->close(); this->confirm_window = 0; }
-    if (this->number_window != 0) { this->number_window->close(); this->number_window = 0; }
-    if (this->help_window != 0) { this->help_window->close(); this->help_window = 0; }
+    if (this->item_list_window != 0) {
+        this->item_list_window->close();
+        this->item_list_window = 0;
+    }
+    if (this->confirm_window != 0) {
+        this->confirm_window->close();
+        this->confirm_window = 0;
+    }
+    if (this->number_window != 0) {
+        this->number_window->close();
+        this->number_window = 0;
+    }
+    if (this->help_window != 0) {
+        this->help_window->close();
+        this->help_window = 0;
+    }
 }
 
 void TShopKeepItemWindow::update_state() {
@@ -200,7 +212,8 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
         break;
     }
     if (count > 1 && this->number_window == NULL) {
-        this->number_window = new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
+        this->number_window =
+            new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
         if (this->number_window != NULL && get_active_view_count() > 2) {
             this->number_window->set_scale(0.75f, 0.75f);
         }
@@ -208,7 +221,8 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
         return;
     }
     if (this->confirm_window == NULL) {
-        this->confirm_window = create_yes_no_window(get_window_layout_position(43), (this->player->get_entity_id()), NULL, NULL);
+        this->confirm_window =
+            create_yes_no_window(get_window_layout_position(43), (this->player->get_entity_id()), NULL, NULL);
         this->confirm_window->set_ready_flag();
         f32 scale = get_scale();
         this->confirm_window->set_position_xy(get_scale(), scale);

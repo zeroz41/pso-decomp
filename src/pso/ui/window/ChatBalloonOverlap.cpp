@@ -5,9 +5,14 @@
 #include "pso/ui/window/TWindowFukidasi.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
-void TWindowFukidasi::clear_overlapped() { window_flags &= ~0x400; }
 
-void TWindowFukidasi::mark_overlapped() { window_flags |= 0x400; }
+void TWindowFukidasi::clear_overlapped() {
+    window_flags &= ~0x400;
+}
+
+void TWindowFukidasi::mark_overlapped() {
+    window_flags |= 0x400;
+}
 
 void resolve_chat_balloon_overlaps(void) {
     s32 i;

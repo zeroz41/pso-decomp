@@ -41,8 +41,8 @@ static f32 clock_bar_pulse;
 void reset_clock_bar_pulse(void) {
     clock_bar_pulse = 0.0f;
 }
-void clock_bar_on_floor_free_stub(void) {  }
 
+void clock_bar_on_floor_free_stub(void) {}
 
 void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
     s32 frames;
@@ -82,8 +82,7 @@ void draw_play_time_clock(f32 x, f32 y, f32 size, f32 alpha) {
                 append_padded_number((elapsed / 60) % 60, 2);
                 text_builder_append("/");
             }
-            draw_small_font_text(color | 0xFF0000 | 0xFFFF, get_shared_text_buffer(), x,
-                                 -1.0f + y, scale);
+            draw_small_font_text(color | 0xFF0000 | 0xFFFF, get_shared_text_buffer(), x, -1.0f + y, scale);
             x += 57.0f;
         }
         text_color = color | 0xFF0000 | 0xFFFF;
@@ -139,31 +138,27 @@ void draw_lobby_location_text(f32 x, f32 y, f32 size, f32 alpha) {
 }
 
 s32 get_clock_frames() {
-  u8 *hour;
-  SystemSaveData *g;
-  s32 base;
-  DateStamp d;
-  hour = &d.hour;
-  g = TAdSinglePlyChrSelectGC::get_global_state();
-  if (g == 0)
-  {
-    base = default_clock_offset_frames();
-  }
-  else
-  {
-    base = g->clock_offset_frames;
-  }
-  getDateStamp(&d);
-  s32 secs = (*hour) * 60;
-  s32 mins = d.minute;
-  if (g && g)
-  {
-  }
-  secs = (mins + secs) * 60;
-  secs = d.second + secs;
-  s32 t = (s32) (30.0f * ((f32) (secs)));
-  t += base;
-  return t;
+    u8 *hour;
+    SystemSaveData *g;
+    s32 base;
+    DateStamp d;
+    hour = &d.hour;
+    g = TAdSinglePlyChrSelectGC::get_global_state();
+    if (g == 0) {
+        base = default_clock_offset_frames();
+    } else {
+        base = g->clock_offset_frames;
+    }
+    getDateStamp(&d);
+    s32 secs = (*hour) * 60;
+    s32 mins = d.minute;
+    if (g && g) {
+    }
+    secs = (mins + secs) * 60;
+    secs = d.second + secs;
+    s32 t = (s32)(30.0f * ((f32)(secs)));
+    t += base;
+    return t;
 }
 
 s32 get_internet_beat() {
@@ -348,7 +343,7 @@ void set_battle_param_difficulty(s32 difficulty) {
     clamped = difficulty;
     if (clamped < 0) {
         clamped = 0;
-    } else if ((s32) enable_v2_features != 0) {
+    } else if ((s32)enable_v2_features != 0) {
         if (clamped >= 4) {
             clamped = 3;
         }
@@ -362,21 +357,37 @@ void set_battle_param_episode(s32 episode) {
     battle_param_episode = episode;
 }
 
-player_stats *get_battle_param_stats(s32 difficulty, s32 index) { return &battle_param_stats[index]; }
+player_stats *get_battle_param_stats(s32 difficulty, s32 index) {
+    return &battle_param_stats[index];
+}
 
-player_stats *register_boss(s32 index) { return get_battle_param_stats(battle_parameter_difficulty, index); }
+player_stats *register_boss(s32 index) {
+    return get_battle_param_stats(battle_parameter_difficulty, index);
+}
 
-AttackParams *get_battle_param_attack(s32 difficulty, s32 index) { return &battle_param_attacks[index]; }
+AttackParams *get_battle_param_attack(s32 difficulty, s32 index) {
+    return &battle_param_attacks[index];
+}
 
-AttackParams *dispatch_shared_handler_b(s32 index) { return get_battle_param_attack(battle_parameter_difficulty, index); }
+AttackParams *dispatch_shared_handler_b(s32 index) {
+    return get_battle_param_attack(battle_parameter_difficulty, index);
+}
 
-ActorParamBlock *get_battle_param_resistance(s32 difficulty, s32 index) { return &battle_param_resistances[index]; }
+ActorParamBlock *get_battle_param_resistance(s32 difficulty, s32 index) {
+    return &battle_param_resistances[index];
+}
 
-ActorParamBlock *register_object(s32 index) { return get_battle_param_resistance(battle_parameter_difficulty, index); }
+ActorParamBlock *register_object(s32 index) {
+    return get_battle_param_resistance(battle_parameter_difficulty, index);
+}
 
-BattleMovementParams *get_battle_param_movement(s32 difficulty, s32 index) { return &battle_param_movement[index]; }
+BattleMovementParams *get_battle_param_movement(s32 difficulty, s32 index) {
+    return &battle_param_movement[index];
+}
 
-BattleMovementParams *dispatch_shared_handler_a(s32 index) { return get_battle_param_movement(battle_parameter_difficulty, index); }
+BattleMovementParams *dispatch_shared_handler_a(s32 index) {
+    return get_battle_param_movement(battle_parameter_difficulty, index);
+}
 
 s32 is_valid_battle_param_index(s32 index) {
     u8 valid;
@@ -492,100 +503,94 @@ void set_override_enemy_bp_index(s32 index) {
     override_enemy_bp_index = index;
 }
 
-void set_enemy_physical_data(player_stats *stats) { set_battle_param_stats(override_enemy_bp_index, stats); }
+void set_enemy_physical_data(player_stats *stats) {
+    set_battle_param_stats(override_enemy_bp_index, stats);
+}
 
-void set_enemy_attack_data(AttackParams *params) { set_battle_param_attack(override_enemy_bp_index, params); }
+void set_enemy_attack_data(AttackParams *params) {
+    set_battle_param_attack(override_enemy_bp_index, params);
+}
 
-void set_enemy_resist_data(ActorParamBlock *params) { set_battle_param_resistance(override_enemy_bp_index, params); }
+void set_enemy_resist_data(ActorParamBlock *params) {
+    set_battle_param_resistance(override_enemy_bp_index, params);
+}
 
-void set_enemy_movement_data(BattleMovementParams *params) { set_battle_param_movement(override_enemy_bp_index, params); }
+void set_enemy_movement_data(BattleMovementParams *params) {
+    set_battle_param_movement(override_enemy_bp_index, params);
+}
 
 void load_battle_param_entry(void) {
-  s32 idx;
-  const char *name;
-  BattleParameterFile *file;
-  BattleParameterBank *dst;
-  BattleParameterBank *bank;
-  name = "BattleParamEntry.dat";
-  if (is_online())
-  {
-    name = "BattleParamEntry_on.dat";
-  }
-  if (is_split_screen_active() == 1)
-  {
-    name = "BattleParamEntry_on.dat";
-  }
-  if (battle_param_episode == EPISODE_2)
-  {
-    name = "BattleParamEntry_lab.dat";
-    if (is_online())
-    {
-      name = "BattleParamEntry_lab_on.dat";
+    s32 idx;
+    const char *name;
+    BattleParameterFile *file;
+    BattleParameterBank *dst;
+    BattleParameterBank *bank;
+    name = "BattleParamEntry.dat";
+    if (is_online()) {
+        name = "BattleParamEntry_on.dat";
     }
-    if (is_split_screen_active() == 1)
-    {
-      name = "BattleParamEntry_lab_on.dat";
+    if (is_split_screen_active() == 1) {
+        name = "BattleParamEntry_on.dat";
     }
-  }
-  file = (BattleParameterFile *)::operator new[](sizeof(BattleParameterFile));
-  if (file != 0)
-  {
-    read_disc_file(name, file);
-    idx = battle_parameter_difficulty;
-    bank = (dst = battle_parameter_buffer);
-    move_data(((dst->stats)), (file->stats[idx]), sizeof(dst->stats));
-    {
-      player_stats *p = dst->stats;
-      s32 i;
-      for (i = 0; i < ARRAY_COUNT(dst->stats); i++)
-      {
-        p->bswap();
-        p++;
-      }
-
-    }
-    move_data(((bank->attacks)), ((u8 *)file->attacks + idx * sizeof(dst->attacks)), sizeof(dst->attacks));
-    {
-      AttackParams *p = bank->attacks;
-      s32 i;
-      for (i = 0; i < ARRAY_COUNT(bank->attacks); i++)
-      {
-        p->byteswap_packet();
-        p++;
-      }
-
-    }
-    move_data(((bank->resistances)), ((u8 *)file->resistances + idx * sizeof(dst->resistances)), sizeof(dst->resistances));
-    {
-      s32 i;
-      ActorParamBlock *p = bank->resistances;
-      for (i = 0; i < ARRAY_COUNT(bank->resistances); i++)
-      {
-        p->swap_endian();
-        p++;
-      }
-
-    }
-    move_data(((bank->movement)), ((u8 *)file->movement + idx * sizeof(dst->movement)), sizeof(dst->movement));
-    {
-      s32 i;
-      BattleMovementParams *p = bank->movement;
-      for (i = 0; i < ARRAY_COUNT(bank->movement); i++)
-      {
-        s32 j;
-        for (j = 0; j < ARRAY_COUNT(p->words.integers); j++)
-        {
-          bswap_32(&p->words.floats[j]);
-          bswap_32(&p->words.integers[j]);
+    if (battle_param_episode == EPISODE_2) {
+        name = "BattleParamEntry_lab.dat";
+        if (is_online()) {
+            name = "BattleParamEntry_lab_on.dat";
         }
-
-        p++;
-      }
-
+        if (is_split_screen_active() == 1) {
+            name = "BattleParamEntry_lab_on.dat";
+        }
     }
-    ::operator delete[](file);
- ;
-  }
+    file = (BattleParameterFile *)::operator new[](sizeof(BattleParameterFile));
+    if (file != 0) {
+        read_disc_file(name, file);
+        idx = battle_parameter_difficulty;
+        bank = (dst = battle_parameter_buffer);
+        move_data(((dst->stats)), (file->stats[idx]), sizeof(dst->stats));
+        {
+            player_stats *p = dst->stats;
+            s32 i;
+            for (i = 0; i < ARRAY_COUNT(dst->stats); i++) {
+                p->bswap();
+                p++;
+            }
+        }
+        move_data(((bank->attacks)), ((u8 *)file->attacks + idx * sizeof(dst->attacks)), sizeof(dst->attacks));
+        {
+            AttackParams *p = bank->attacks;
+            s32 i;
+            for (i = 0; i < ARRAY_COUNT(bank->attacks); i++) {
+                p->byteswap_packet();
+                p++;
+            }
+        }
+        move_data(((bank->resistances)), ((u8 *)file->resistances + idx * sizeof(dst->resistances)),
+                  sizeof(dst->resistances));
+        {
+            s32 i;
+            ActorParamBlock *p = bank->resistances;
+            for (i = 0; i < ARRAY_COUNT(bank->resistances); i++) {
+                p->swap_endian();
+                p++;
+            }
+        }
+        move_data(((bank->movement)), ((u8 *)file->movement + idx * sizeof(dst->movement)), sizeof(dst->movement));
+        {
+            s32 i;
+            BattleMovementParams *p = bank->movement;
+            for (i = 0; i < ARRAY_COUNT(bank->movement); i++) {
+                s32 j;
+                for (j = 0; j < ARRAY_COUNT(p->words.integers); j++) {
+                    bswap_32(&p->words.floats[j]);
+                    bswap_32(&p->words.integers[j]);
+                }
+
+                p++;
+            }
+        }
+        ::operator delete[](file);
+        ;
+    }
 }
 
 char *get_shared_text_buffer(void) {

@@ -19,7 +19,7 @@ struct SummaryPageLayout;
 class ItemListRow;
 
 struct TWindowSubStatusDisp : public TWindowBase {
-    static void * window_layout[5];
+    static void *window_layout[5];
     static NumberedTimesLayout numbered_times_layout;
     static RankTimeRecordsLayout rank_time_records_layout;
     static RecordSummaryLayout record_summary_layout;
@@ -31,8 +31,8 @@ struct TWindowSubStatusDisp : public TWindowBase {
     static const char *class_name;
     virtual void run_task();
     virtual void render();
-    s16 page; // index into the dispatch_page_init/update page tables
-    s16 requested_page;  // the page the owner wants shown (set_requested_page); run_task switches to it
+    s16 page;                   // index into the dispatch_page_init/update page tables
+    s16 requested_page;         // the page the owner wants shown (set_requested_page); run_task switches to it
     NJS_TEXLIST *body_textures; // the shown player's body textures, drawn by the summary page's portrait sprite
     PageIndicator *page_indicator;
     f32 scale_x;
@@ -72,7 +72,7 @@ struct TWindowSubStatusDisp : public TWindowBase {
 
 void set_gauge_param(void *gauge);
 
-void reset_gauge(void* p);
+void reset_gauge(void *p);
 
 void end_render_forward();
 

@@ -26,12 +26,14 @@ struct PlacementSlot {
     void set_failed();
     void clear();
 };
+
 struct PlacementPosition {
     PlacementSlot head;
     Vec pos;
     PlacementPosition();
     void set_position(const Vec *v);
 };
+
 // A pending drop: the inventory item ID it came from (-1 for meseta) and the item.
 struct PendingItemDrop {
     PlacementSlot head;
@@ -41,6 +43,7 @@ struct PendingItemDrop {
     void set_source_id(s32 id);
     void copy_item_data(TItemData *source);
 };
+
 // Slots handed to placement searches (TPlacementSearch) and the number still searching.
 class PlacementQueue {
 public:
@@ -53,6 +56,7 @@ public:
     PlacementSlot *get_slot(s32 index);
     s32 is_first_slot_placed();
 };
+
 // The queue the telepipe uses: each slot gets the position its search found.
 class PositionPlacementQueue : public PlacementQueue {
 public:
@@ -61,6 +65,7 @@ public:
     virtual ~PositionPlacementQueue();
     PlacementPosition *get_position(s32 index);
 };
+
 // The queue a player's item drops wait in until a free spot on the ground is found.
 class ItemDropQueue : public PositionPlacementQueue {
 public:
@@ -71,6 +76,7 @@ public:
     void add_drop(Vec *position, TObjPlayer *owner, TItemData *item, s32 id);
     void add_drops(Vec *position, TObjPlayer *owner, PendingItemDrop *drops, s32 count);
 };
+
 class TPlyItem : public TObject {
 public:
     s16 item_count;

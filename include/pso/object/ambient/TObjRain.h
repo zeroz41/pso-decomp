@@ -21,6 +21,7 @@ public:
         Vec velocity;
         f32 floor_y;
     };
+
     Drop drops[16];
     u32 count;
 };

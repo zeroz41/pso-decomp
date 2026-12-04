@@ -10,6 +10,7 @@
 class TBoss5GryphonColli : public TObject {
 public:
     TBoss5GryphonColli_C *objects[1];
+
 public:
     TBoss5GryphonColli(TObject *parent);
     virtual ~TBoss5GryphonColli();

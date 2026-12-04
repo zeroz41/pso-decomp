@@ -20,9 +20,10 @@ public:
     void disable_calendar_draw();
     void enable_calendar_draw();
 
-    s32 visible;                // 0x1C: render() draws only while this is set
-    T_ATS_DrawCalendarPos pos;  // 0x20: centre of the first text line
+    s32 visible;               // 0x1C: render() draws only while this is set
+    T_ATS_DrawCalendarPos pos; // 0x20: centre of the first text line
 };
+
 LAYOUT_ASSERT(T_ATS_DrawCalendar_size, sizeof(T_ATS_DrawCalendar) == 0x28);
 
 #endif

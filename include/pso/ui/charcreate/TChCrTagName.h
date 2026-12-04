@@ -23,6 +23,7 @@ public:
     f32 m_slide_end;
     s32 m_frame;
     vec2f pos;
+
 public:
     static TChCrTagName *create(s32 index);
     static void create_all();

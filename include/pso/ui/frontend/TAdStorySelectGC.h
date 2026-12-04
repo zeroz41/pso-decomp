@@ -14,13 +14,14 @@ public:
     virtual ~TAdStorySelectGC();
     virtual void run_task();
     virtual void render();
+
 public:
     // The story list's cursor row (story_select_cursor): EPISODE_1 or EPISODE_2;
     // when the player takes the ending warp, dispatch_select_phase switches on it to pick the ending phase.
     static int get_story_select();
 
-    TAdSelectCurGC *cursor;  // 0x1C: the story list's cursor
-    TAdGuideTxtGC *guide;    // 0x20: the guide text; line 1 follows the cursor
+    TAdSelectCurGC *cursor; // 0x1C: the story list's cursor
+    TAdGuideTxtGC *guide;   // 0x20: the guide text; line 1 follows the cursor
 };
 
 LAYOUT_ASSERT(TAdStorySelectGC_size, sizeof(TAdStorySelectGC) == 0x24);

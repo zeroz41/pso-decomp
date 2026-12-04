@@ -15,8 +15,8 @@ struct TORockJungleM01 : public TORockCaveBrakable {
     virtual void pre_draw();
     virtual void play_break_sound();
     RenderFadeState fade;
-    s32 fade_active;         // fade.isFading() of the last pre_draw, 0 in split screen
-    TObjMapCsn *map_csn;     // the rock's map collision
+    s32 fade_active;     // fade.isFading() of the last pre_draw, 0 in split screen
+    TObjMapCsn *map_csn; // the rock's map collision
     virtual void run_task();
     static void *create(ObjectSetData *set_data);
 };

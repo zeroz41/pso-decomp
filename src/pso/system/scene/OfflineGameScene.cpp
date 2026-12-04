@@ -111,69 +111,79 @@
 // each load front to back (run_load_callback_table), teardown_scene each release
 // back to front (call_funcs_reverse).
 FloorResourceCallbacks offline_game_scene_callbacks[48] = {
-    {TAdSelectGameModeGC::setup_views, (FloorResourceCallback)TAdSelectGameModeGC::call_enable_camera},
-    {init_game_player_actions, release_game_player_actions},
-    {init_player_shared, finalize_player_shared},
-    {apply_multi_sel_rule, reset_multi_sel_rule},
-    {prepare_adventure_maps, release_adventure_maps},
-    {clear_story_flag_list_and_reload, clear_story_flag_list},
-    {start_challenge_mode, NULL},
-    {load_tombstone_resources, destroy_tombstone},
-    {update_keyboard_menu, free_keyboard_soft_resources},
-    {TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows},
-    {TWindowCtrl::close, TWindowCtrl::shutdown},
-    {reset_clock_bar_pulse, clock_bar_on_floor_free_stub},
-    {set_ending_callback, free_ending_callback},
-    {load_keyboard_resources, free_keyboard_resources},
-    {alloc_battle_param_tables, free_battle_param_tables},
-    {reset_id_counters, free_id_counters},
-    {init_entity_tables, clear_entity_tables},
-    {init_scene_fog_system, TFogCtrl::reset},
-    {load_light_entry_file, TObjLight::free_shared_data},
-    {alloc_quest_download_buffer, free_chr_select_singleton},
-    {load_item_data, free_forest_rel_work_buffer},
-    {init_item_drop_tables, free_item_drop_tables},
-    {init_item_system, free_item_system},
-    {create_area_event_set_heap, free_area_event_set_heap},
-    {TRaderMapCore::create_heap, TRaderMapCore::free_heap},
-    {load_set_gsl_files, clear_map_set_data},
-    {load_area_event_sets, (FloorResourceCallback)free_area_event_sets},
-    {alloc_work_buffer, free_deferred_packet_buffer},
-    {TObjFreezeShell::load_freeze_ice_resource, TObjFreezeShell::free_freeze_ice_resource},
-    {load_word_select_data, TWindowDD::free_buffers},
-    {init_switch_table, clear_switch_table},
-    {reset_shop_stock_and_params, clear_all_shop_stock},
-    {THunterGuildSeqOffline::reset_quest_result_callbacks, THunterGuildSeqOffline::unload_quest_result_callbacks},
-    {TQuestThread::clear_all_floor_handlers, clear_quest_floor_handlers},
-    {TObjCityMainWarp::reset, TObjCityMainWarp::free_resources},
-    {clear_short_mail_on_load, clear_short_mail_on_unload},
-    {(FloorResourceCallback)reset_auto_reply_flags_callback, (FloorResourceCallback)clear_auto_reply_flags},
-    {reset_info_board_on_load, reset_info_board_on_unload},
-    {init_received_guild_cards, free_received_guild_cards},
-    {reset_com_card_list_callback, TLobby::reset_state},
-    {clear_received_symbol_chat, symbol_chat_on_floor_free_stub},
-    {reset_choice_search_data, free_choice_search_data},
-    {init_char_slots, free_char_slots},
-    {init_jungle_key_slots, unload_jungle_key_slots},
-    {reset_trade_state_on_scene_load, reset_trade_state_on_scene_unload},
-    {TObjBoss2Tunnel::reset_state, TObjBoss2Tunnel::free_resources},
-    {load_bg_multi_textures, release_bg_multi_textures},
-    {clear_boss6_player_snapshots, NULL},
+    { TAdSelectGameModeGC::setup_views, (FloorResourceCallback)TAdSelectGameModeGC::call_enable_camera },
+    { init_game_player_actions, release_game_player_actions },
+    { init_player_shared, finalize_player_shared },
+    { apply_multi_sel_rule, reset_multi_sel_rule },
+    { prepare_adventure_maps, release_adventure_maps },
+    { clear_story_flag_list_and_reload, clear_story_flag_list },
+    { start_challenge_mode, NULL },
+    { load_tombstone_resources, destroy_tombstone },
+    { update_keyboard_menu, free_keyboard_soft_resources },
+    { TWindowCtrlMain::reset_windows, TWindowCtrlMain::free_all_windows },
+    { TWindowCtrl::close, TWindowCtrl::shutdown },
+    { reset_clock_bar_pulse, clock_bar_on_floor_free_stub },
+    { set_ending_callback, free_ending_callback },
+    { load_keyboard_resources, free_keyboard_resources },
+    { alloc_battle_param_tables, free_battle_param_tables },
+    { reset_id_counters, free_id_counters },
+    { init_entity_tables, clear_entity_tables },
+    { init_scene_fog_system, TFogCtrl::reset },
+    { load_light_entry_file, TObjLight::free_shared_data },
+    { alloc_quest_download_buffer, free_chr_select_singleton },
+    { load_item_data, free_forest_rel_work_buffer },
+    { init_item_drop_tables, free_item_drop_tables },
+    { init_item_system, free_item_system },
+    { create_area_event_set_heap, free_area_event_set_heap },
+    { TRaderMapCore::create_heap, TRaderMapCore::free_heap },
+    { load_set_gsl_files, clear_map_set_data },
+    { load_area_event_sets, (FloorResourceCallback)free_area_event_sets },
+    { alloc_work_buffer, free_deferred_packet_buffer },
+    { TObjFreezeShell::load_freeze_ice_resource, TObjFreezeShell::free_freeze_ice_resource },
+    { load_word_select_data, TWindowDD::free_buffers },
+    { init_switch_table, clear_switch_table },
+    { reset_shop_stock_and_params, clear_all_shop_stock },
+    { THunterGuildSeqOffline::reset_quest_result_callbacks, THunterGuildSeqOffline::unload_quest_result_callbacks },
+    { TQuestThread::clear_all_floor_handlers, clear_quest_floor_handlers },
+    { TObjCityMainWarp::reset, TObjCityMainWarp::free_resources },
+    { clear_short_mail_on_load, clear_short_mail_on_unload },
+    { (FloorResourceCallback)reset_auto_reply_flags_callback, (FloorResourceCallback)clear_auto_reply_flags },
+    { reset_info_board_on_load, reset_info_board_on_unload },
+    { init_received_guild_cards, free_received_guild_cards },
+    { reset_com_card_list_callback, TLobby::reset_state },
+    { clear_received_symbol_chat, symbol_chat_on_floor_free_stub },
+    { reset_choice_search_data, free_choice_search_data },
+    { init_char_slots, free_char_slots },
+    { init_jungle_key_slots, unload_jungle_key_slots },
+    { reset_trade_state_on_scene_load, reset_trade_state_on_scene_unload },
+    { TObjBoss2Tunnel::reset_state, TObjBoss2Tunnel::free_resources },
+    { load_bg_multi_textures, release_bg_multi_textures },
+    { clear_boss6_player_snapshots, NULL },
 };
 
 s32 lbl_805D5CE0;
 
 int split_screen_view_count = 1;
 
+void TScene::set_scene(int scene) {
+    scene_resource_index = scene;
+}
 
-void TScene::set_scene(int scene) { scene_resource_index = scene; }
+void clear_ult_map() {
+    ult_map_flag = 0;
+}
 
-void clear_ult_map() { ult_map_flag = 0; }
+void reset_view_count(void) {
+    split_screen_view_count = 1;
+}
 
-void reset_view_count(void) { split_screen_view_count = 1; }
-void set_view_count(int count) { split_screen_view_count = count; }
+void set_view_count(int count) {
+    split_screen_view_count = count;
+}
 
-void TLobby::clear_counter() { quest_active_flag = 0; }
+void TLobby::clear_counter() {
+    quest_active_flag = 0;
+}
 
 void init_offline_game_scene(void) {
     s32 game_mode;
@@ -580,9 +590,16 @@ s32 TCameraCtrl::get_camera_no() {
     return local_client_id;
 }
 
-void set_split_screen_views(int count) { set_view_count(count); TCameraCtrl::set_camera_id(count); }
+void set_split_screen_views(int count) {
+    set_view_count(count);
+    TCameraCtrl::set_camera_id(count);
+}
 
-void TAdSelectGameModeGC::enable_camera() { set_view_count(1); TCameraCtrl::set_camera_id(1); TCameraCtrl::reset_mode(); }
+void TAdSelectGameModeGC::enable_camera() {
+    set_view_count(1);
+    TCameraCtrl::set_camera_id(1);
+    TCameraCtrl::reset_mode();
+}
 
 #include "pso/system/scene/OfflineGameSceneHelpers.h"
 
@@ -647,11 +664,28 @@ void recreate_split_screen_players(void) {
         }
     }
 }
-void offline_scene_init_stub_c(void) {  }
-void offline_scene_init_stub_b(void) {  }
-void offline_scene_init_stub_a(void) {  }
-void shutdown_keyboard_control() { clear_controller_reset_request(); reset_quest_state(); switch_to_fallback_main_phase(); clear_keyboard_key_state(); clear_keyboard_input_flag(); TLobby::clear_counter(); }
 
-void reset_keyboard_input() { clear_controller_reset_request(); switch_to_fallback_main_phase(); clear_keyboard_key_state(); clear_keyboard_input_flag(); TLobby::clear_counter(); }
+void offline_scene_init_stub_c(void) {}
+
+void offline_scene_init_stub_b(void) {}
+
+void offline_scene_init_stub_a(void) {}
+
+void shutdown_keyboard_control() {
+    clear_controller_reset_request();
+    reset_quest_state();
+    switch_to_fallback_main_phase();
+    clear_keyboard_key_state();
+    clear_keyboard_input_flag();
+    TLobby::clear_counter();
+}
+
+void reset_keyboard_input() {
+    clear_controller_reset_request();
+    switch_to_fallback_main_phase();
+    clear_keyboard_key_state();
+    clear_keyboard_input_flag();
+    TLobby::clear_counter();
+}
 
 TPlyCharData global_character_data;

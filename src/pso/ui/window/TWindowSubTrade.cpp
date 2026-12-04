@@ -20,7 +20,6 @@ class TChCrTagPlBack;
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/network/TradeSession.h"
 
-
 #include "pso/ui/window/TWindowMenu.h"
 #include "pso/ui/window/TWindowMessageYesNo.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
@@ -28,10 +27,9 @@ class TChCrTagPlBack;
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/client_id.h"
 
-
 const char *TWindowSubTrade::class_name = "TWindowSubTrade"; // TWindowSubTrade::class_name
 // Player message window position (x, y).
-extern const f32 trade_message_window_size[2] = {384.0f, 120.0f};
+extern const f32 trade_message_window_size[2] = { 384.0f, 120.0f };
 TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *);
 
 TWindowSubTrade::TWindowSubTrade(TWindowMainMenu *parent, s32 client) : TObject(parent) {
@@ -115,12 +113,14 @@ void TWindowSubTrade::run_task() {
             this->m_confirm_prompt = NULL;
         }
         if (this->m_message_window == NULL) {
-            this->m_message_window = this->open_player_message_window(this->selected_player, TWindowSubStatusDisp::get_message_10(215));
+            this->m_message_window =
+                this->open_player_message_window(this->selected_player, TWindowSubStatusDisp::get_message_10(215));
         }
         send_6xA6_modify_trade_proposal((this->selected_player));
         this->state = 6U;
     case 6:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             cancel_trade();
             this->state = 1U;
@@ -131,7 +131,7 @@ void TWindowSubTrade::run_task() {
     }
 }
 
-void TWindowSubTrade::render() {  }
+void TWindowSubTrade::render() {}
 
 // The caller passes its TWindowSubTrade in r3; the body never reads it.
 TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
@@ -139,7 +139,8 @@ TWindowSubComCardList *create_trade_partner_menu(TWindowSubTrade *) {
     TObjPlayer *player;
     TWindowSubComCardList *list;
 
-    list = (TWindowSubComCardList *)create_titled_window_menu_default(get_window_layout_position(90), 4, (TWindowSubStatusDisp::get_message_10(31)));
+    list = (TWindowSubComCardList *)create_titled_window_menu_default(get_window_layout_position(90), 4,
+                                                                      (TWindowSubStatusDisp::get_message_10(31)));
     for (i = 0; i < 4; i++) {
         if (i == local_client_id) {
             continue;
@@ -190,7 +191,8 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
     }
     text_builder_append(TWindowSubStatusDisp::get_message_10(214));
     prompt = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(prompt, (TWindowSubStatusDisp::get_message_10(32)), (get_shared_text_buffer()), get_window_layout_position(91), 384.0f);
+    open_yes_no_prompt(prompt, (TWindowSubStatusDisp::get_message_10(32)), (get_shared_text_buffer()),
+                       get_window_layout_position(91), 384.0f);
     prompt->set_menu_selected_index(1);
     prompt->set_choice_menu_flag70_bit10();
     return prompt;

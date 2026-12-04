@@ -31,7 +31,9 @@ void TItemWeaponHugeBattleFan::update_weapon() {
     }
 }
 
-void TItemWeaponHugeBattleFan::emit_marker_effects() { scale.y = 0.1f; }
+void TItemWeaponHugeBattleFan::emit_marker_effects() {
+    scale.y = 0.1f;
+}
 
 void TItemWeaponHugeBattleFan::transform_model_node() {
     if (get_model_node_counter() == 1) {

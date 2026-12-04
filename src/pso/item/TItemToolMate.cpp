@@ -21,17 +21,14 @@ TItemToolMate::~TItemToolMate() {}
 // Monomate and dimate heal their PMT amount plus half of it per difficulty
 // level; the trimate fills HP.
 void TItemToolMate::apply_use_effect() {
-  s32 t;
-  if (get_item_index() != 2)
-  {
-    int heal;
-    t = get_pmt_amount();
-    heal = game_difficulty_selection;
-    heal = t + (heal * (t / 2));
-    add_actor_hp((TObjChara *)this->owner, heal);
-  }
-  else
-  {
-    add_actor_hp((TObjChara *)this->owner, ((TObjChara *)(this->owner))->get_hpmax());
-  }
+    s32 t;
+    if (get_item_index() != 2) {
+        int heal;
+        t = get_pmt_amount();
+        heal = game_difficulty_selection;
+        heal = t + (heal * (t / 2));
+        add_actor_hp((TObjChara *)this->owner, heal);
+    } else {
+        add_actor_hp((TObjChara *)this->owner, ((TObjChara *)(this->owner))->get_hpmax());
+    }
 }

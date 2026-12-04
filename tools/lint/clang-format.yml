@@ -1,0 +1,50 @@
+# clang-format 19.1.7 style for game code (src/pso, include/pso, include/*.h). Not used by the build.
+# Apply or check it with tools/lint/format.py (it pins the version); CI's format job runs `format.py --check`.
+# Layout only: every option that changes what the code means is off. Besides whitespace, line breaks and comments,
+# long string literals are split into adjacent literals (the compiler joins them) and c++03 writes nested template
+# closers as `> >`; nothing else changes (all game code formatted at bf6f8a3e30: every object identical apart
+# from debug sections, DOL OK). The settings under "Keep" change or break the build when switched, or would reorder
+# code (README.md). All but SortIncludes (LLVM: CaseSensitive) and SortUsingDeclarations (LLVM: LexicographicNumeric)
+# repeat LLVM's defaults, on purpose. Standard c++03 because MWCC is a C++03 compiler.
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++03
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 120
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+IndentCaseLabels: false
+AccessModifierOffset: -4
+PointerAlignment: Right
+DerivePointerAlignment: false
+IndentExternBlock: NoIndent
+NamespaceIndentation: None
+IndentPPDirectives: None
+MaxEmptyLinesToKeep: 1
+SeparateDefinitionBlocks: Always
+KeepEmptyLinesAtTheStartOfBlocks: false
+SpacesBeforeTrailingComments: 1
+AlignTrailingComments: true
+ReflowComments: false
+BreakStringLiterals: true
+InsertNewlineAtEOF: true
+FixNamespaceComments: true
+AlignConsecutiveMacros: true
+Cpp11BracedListStyle: false
+AttributeMacros: [__declspec, ATTRIBUTE_ALIGN]
+# Keep
+SortIncludes: Never
+SortUsingDeclarations: Never
+IncludeBlocks: Preserve
+RemoveBracesLLVM: false
+RemoveSemicolon: false
+RemoveParentheses: Leave
+InsertBraces: false
+IntegerLiteralSeparator:
+  Binary: 0
+  Decimal: 0
+  Hex: 0

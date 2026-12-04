@@ -26,8 +26,8 @@ struct TODragonflyMachine01 : public TODragonfly {
 
     static const char *class_name;
     static BmlResource *model_resource;
-    static s32 node_index;  // the node rotate_animated_node is called for
-    static s32 node_yaw;    // the head yaw render draws with
+    static s32 node_index; // the node rotate_animated_node is called for
+    static s32 node_yaw;   // the head yaw render draws with
 
     s16 yaw_animation_state;
     s16 yaw_animation_cycles;

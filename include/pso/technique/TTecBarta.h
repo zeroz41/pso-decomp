@@ -14,7 +14,7 @@ struct TTecBarta : public TTecShot {
     TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level);
     virtual ~TTecBarta();
     virtual void apply_to_target(TObjChara *);
-    TechniqueParticleEmitter** emitters;
+    TechniqueParticleEmitter **emitters;
     u16 hitIds[32];
     s32 hitCursor;
     void update_technique_by_state();
@@ -25,6 +25,7 @@ struct TTecBarta : public TTecShot {
     virtual void run_task();
     virtual void render();
 };
-LAYOUT_ASSERT(TTecBarta_size, sizeof(TTecBarta)==0x178);
+
+LAYOUT_ASSERT(TTecBarta_size, sizeof(TTecBarta) == 0x178);
 
 #endif

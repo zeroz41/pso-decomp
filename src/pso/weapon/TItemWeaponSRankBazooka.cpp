@@ -15,7 +15,9 @@
 TItemWeaponSRankBazooka::~TItemWeaponSRankBazooka() {}
 
 // Starts the recoil (the name s_rank_bazooka_marker was inferred).
-void TItemWeaponSRankBazooka::start_attack_effect() { recoil_state = 1; }
+void TItemWeaponSRankBazooka::start_attack_effect() {
+    recoil_state = 1;
+}
 
 TItem *TItemWeaponSRankBazooka::create(u8 *item) {
     if (item != NULL) {

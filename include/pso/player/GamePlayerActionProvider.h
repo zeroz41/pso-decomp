@@ -37,6 +37,7 @@ public:
     virtual BmlMotionEntry *get_motion_list(s32 body_type);
     virtual BmlMotionEntry *get_current_motion_list();
 };
+
 LAYOUT_ASSERT(GamePlayerActionProvider_size, sizeof(GamePlayerActionProvider) == 0x8C);
 
 #endif

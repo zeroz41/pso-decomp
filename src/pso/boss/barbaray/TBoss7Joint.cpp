@@ -24,24 +24,34 @@
 extern const CollisionBody boss7_joint_collision_body_desc = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003 };
 const char *TBoss7Joint::name = "TBoss7Joint";
 
-EnemyMoveParams boss7_joint_params = {225.0f, 0.0f, 0x600};
+EnemyMoveParams boss7_joint_params = { 225.0f, 0.0f, 0x600 };
 
 #pragma push
 #pragma opt_common_subs off
-void TBoss7Joint::clear_harmful_statuses() {  }
-void TBoss7Joint::apply_shock_status() {  }
-void TBoss7Joint::apply_movement_ailment(CollisionBody *) {  }
-void TBoss7Joint::apply_confusion_status() {  }
-void TBoss7Joint::apply_slow_status() {  }
-void TBoss7Joint::apply_paralysis() {  }
-void TBoss7Joint::apply_poison_status() {  }
 
-void TBoss7Joint::run_miss_reaction() {  }
+void TBoss7Joint::clear_harmful_statuses() {}
 
-void TBoss7Joint::run_death_reaction() { this->actorFlags &= 0xfffff7ff; }
-void TBoss7Joint::refresh_target() {  }
+void TBoss7Joint::apply_shock_status() {}
 
-void TBoss7Joint::dispatch_action(u32, s32) {  }
+void TBoss7Joint::apply_movement_ailment(CollisionBody *) {}
+
+void TBoss7Joint::apply_confusion_status() {}
+
+void TBoss7Joint::apply_slow_status() {}
+
+void TBoss7Joint::apply_paralysis() {}
+
+void TBoss7Joint::apply_poison_status() {}
+
+void TBoss7Joint::run_miss_reaction() {}
+
+void TBoss7Joint::run_death_reaction() {
+    this->actorFlags &= 0xfffff7ff;
+}
+
+void TBoss7Joint::refresh_target() {}
+
+void TBoss7Joint::dispatch_action(u32, s32) {}
 
 TBoss7Joint::TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, s32 index) : TObjEneDD(parent) {
     m_name = TBoss7Joint::name;
@@ -70,6 +80,7 @@ s32 TBoss7Joint::init_params() {
     part_flags = 0;
     return shell_hp = TBoss7Joint_get_shell_max_hp();
 }
+
 #pragma pop
 
 TBoss7Joint::~TBoss7Joint() {
@@ -142,7 +153,9 @@ void TBoss7Joint::init_boss_stats() {
     play_sound_effect(0x3A312, &position, 0, 0);
 }
 
-int TBoss7Joint::is_part_active() { return part_flags & 0x1; }
+int TBoss7Joint::is_part_active() {
+    return part_flags & 0x1;
+}
 
 void G_BarbaRayBossActions_6xAA::init() {
     header.subcommand = 0xAA;

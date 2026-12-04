@@ -68,45 +68,45 @@ void TLanguage::load_fonts(s32 language) {
     tmp_buf_release(class_name);
 
     switch (language) {
-        case LANGUAGE_JAPANESE:
-            TLanguage::load_palette_tlut(f256_symbolsetumei_jpn_gvp, &palette, 73);
-            TLanguage::load_palette_tlut(f128_keyjpn_gvp, &palette, 2);
-            TLanguage::load_palette_tlut(f064_wordmojitex_jpn_gvp, &palette, 3);
-            TLanguage::decode_font_data(b256_menutext01_j_gvp, &palette, 0x4B, 0x4C);
-            localized_alphabet_list = LoadPvmFileTls(TextureJapanese_gvm);
-            break;
+    case LANGUAGE_JAPANESE:
+        TLanguage::load_palette_tlut(f256_symbolsetumei_jpn_gvp, &palette, 73);
+        TLanguage::load_palette_tlut(f128_keyjpn_gvp, &palette, 2);
+        TLanguage::load_palette_tlut(f064_wordmojitex_jpn_gvp, &palette, 3);
+        TLanguage::decode_font_data(b256_menutext01_j_gvp, &palette, 0x4B, 0x4C);
+        localized_alphabet_list = LoadPvmFileTls(TextureJapanese_gvm);
+        break;
 
-        case LANGUAGE_GERMAN:
-            TLanguage::load_palette_tlut(f256_symbolsetumei_ger_gvp, &palette, 73);
-            TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-            TLanguage::load_palette_tlut(f064_wordmojitex_ger_gvp, &palette, 3);
-            TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
-            localized_alphabet_list = LoadPvmFileTls(TextureGerman_gvm);
-            break;
+    case LANGUAGE_GERMAN:
+        TLanguage::load_palette_tlut(f256_symbolsetumei_ger_gvp, &palette, 73);
+        TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
+        TLanguage::load_palette_tlut(f064_wordmojitex_ger_gvp, &palette, 3);
+        TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
+        localized_alphabet_list = LoadPvmFileTls(TextureGerman_gvm);
+        break;
 
-        case LANGUAGE_FRENCH:
-            TLanguage::load_palette_tlut(f256_symbolsetumei_fre_gvp, &palette, 73);
-            TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-            TLanguage::load_palette_tlut(f064_wordmojitex_fre_gvp, &palette, 3);
-            TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
-            localized_alphabet_list = LoadPvmFileTls(TextureFrench_gvm);
-            break;
+    case LANGUAGE_FRENCH:
+        TLanguage::load_palette_tlut(f256_symbolsetumei_fre_gvp, &palette, 73);
+        TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
+        TLanguage::load_palette_tlut(f064_wordmojitex_fre_gvp, &palette, 3);
+        TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
+        localized_alphabet_list = LoadPvmFileTls(TextureFrench_gvm);
+        break;
 
-        case LANGUAGE_SPANISH:
-            TLanguage::load_palette_tlut(f256_symbolsetumei_spa_gvp, &palette, 73);
-            TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-            TLanguage::load_palette_tlut(f064_wordmojitex_spa_gvp, &palette, 3);
-            TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
-            localized_alphabet_list = LoadPvmFileTls(TextureSpanish_gvm);
-            break;
+    case LANGUAGE_SPANISH:
+        TLanguage::load_palette_tlut(f256_symbolsetumei_spa_gvp, &palette, 73);
+        TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
+        TLanguage::load_palette_tlut(f064_wordmojitex_spa_gvp, &palette, 3);
+        TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
+        localized_alphabet_list = LoadPvmFileTls(TextureSpanish_gvm);
+        break;
 
-        default:
-            TLanguage::load_palette_tlut(f256_symbolsetumei_eng_gvp, &palette, 73);
-            TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
-            TLanguage::load_palette_tlut(f064_wordmojitex_eng_gvp, &palette, 3);
-            TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
-            localized_alphabet_list = LoadPvmFileTls(TextureEnglish_gvm);
-            break;
+    default:
+        TLanguage::load_palette_tlut(f256_symbolsetumei_eng_gvp, &palette, 73);
+        TLanguage::load_palette_tlut(f128_keyeng_gvp, &palette, 2);
+        TLanguage::load_palette_tlut(f064_wordmojitex_eng_gvp, &palette, 3);
+        TLanguage::decode_font_data(b256_menutext01_e_gvp, &palette, 0x4B, 0x4C);
+        localized_alphabet_list = LoadPvmFileTls(TextureEnglish_gvm);
+        break;
     }
 
     TWindowSubStatusDisp::begin_render();
@@ -170,7 +170,7 @@ __declspec(section ".rodata") extern const char TextEnglish[] = "TextEnglish";
 s32 TLanguage::set_language(s8 language) {
     SystemSaveData *save_payload;
 
-    if ((s32) current_language == language) {
+    if ((s32)current_language == language) {
         return 0;
     }
 
@@ -182,8 +182,8 @@ s32 TLanguage::set_language(s8 language) {
         save_payload->language = language;
     }
 
-    current_language = (enum language)(s8) language;
-    TLanguage::load_text_resources((s8) current_language);
+    current_language = (enum language)(s8)language;
+    TLanguage::load_text_resources((s8)current_language);
     TLanguage::load_fonts(current_language);
 
     return 1;

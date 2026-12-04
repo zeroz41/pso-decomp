@@ -20,6 +20,7 @@ public:
     // inferred from the TBoss7Crawfish entry of the same table).
     static void destroy_instance();
 };
+
 LAYOUT_ASSERT(TBoss7LaserImpact_size, sizeof(TBoss7LaserImpact) == 0x60);
 
 #endif

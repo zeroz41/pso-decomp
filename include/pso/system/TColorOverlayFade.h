@@ -17,6 +17,7 @@ public:
     u8 start_color[4];
     u8 target_color[4];
 };
+
 LAYOUT_ASSERT(TColorOverlayFade_size, sizeof(TColorOverlayFade) == 0x30);
 
 #endif

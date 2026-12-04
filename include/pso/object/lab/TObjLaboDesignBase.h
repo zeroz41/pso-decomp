@@ -20,7 +20,7 @@ struct TObjLaboDesignBase : public TObjCollidable {
     void draw_node_tree(NJS_OBJECT *node);
     BmlResource *model_resource;
     s32 state;
-    f32 view_depth;   // update_object_view_visibility's arguments (400, 50)
+    f32 view_depth; // update_object_view_visibility's arguments (400, 50)
     f32 view_radius;
     TObjMapCsn *map_csn;
     // create with state 0, create_stateN with state N: the design the model

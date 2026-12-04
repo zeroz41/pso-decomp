@@ -44,7 +44,8 @@
 
 const char *shop_judgment_item_window_class_name = "TShopJudgmentItemWindow";
 
-TShopJudgmentItemWindow::TShopJudgmentItemWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player) : TShopWindowBase(parent) {
+TShopJudgmentItemWindow::TShopJudgmentItemWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player)
+    : TShopWindowBase(parent) {
     m_name = shop_judgment_item_window_class_name;
     this->unused_144 = 0;
     this->item_count = 0;
@@ -62,10 +63,22 @@ TShopJudgmentItemWindow::TShopJudgmentItemWindow(TObject *parent, TShopWindowBas
 }
 
 TShopJudgmentItemWindow::~TShopJudgmentItemWindow() {
-    if (item_list != NULL) { item_list->close(); item_list = NULL; }
-    if (texture_window != NULL) { texture_window->close(); texture_window = NULL; }
-    if (yes_no_menu != NULL) { yes_no_menu->close(); yes_no_menu = NULL; }
-    if (result_item != NULL) { result_item->queue_destruction(); result_item = NULL; }
+    if (item_list != NULL) {
+        item_list->close();
+        item_list = NULL;
+    }
+    if (texture_window != NULL) {
+        texture_window->close();
+        texture_window = NULL;
+    }
+    if (yes_no_menu != NULL) {
+        yes_no_menu->close();
+        yes_no_menu = NULL;
+    }
+    if (result_item != NULL) {
+        result_item->queue_destruction();
+        result_item = NULL;
+    }
 }
 
 void TShopJudgmentItemWindow::update_state() {
@@ -108,7 +121,12 @@ void TShopJudgmentItemWindow::update_state() {
     }
 }
 
-void TShopJudgmentItemWindow::close() { if (this->result_item != NULL) { this->result_item->queue_destruction(); this->result_item = NULL; } }
+void TShopJudgmentItemWindow::close() {
+    if (this->result_item != NULL) {
+        this->result_item->queue_destruction();
+        this->result_item = NULL;
+    }
+}
 
 void TShopJudgmentItemWindow::build_item_list() {
     TItem *items[32];
@@ -150,14 +168,14 @@ void TShopJudgmentItemWindow::build_item_list() {
 }
 
 void TShopJudgmentItemWindow::handle_input() {
-
     if (is_cancel_pressed()) {
         set_state(10);
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
     if (is_decide_pressed()) {
-        this->yes_no_menu = create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
+        this->yes_no_menu =
+            create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
         this->yes_no_menu->set_position_xy(get_scale(), get_scale());
         send_message(3, 1);
         set_state(2);
@@ -224,7 +242,8 @@ void TShopJudgmentItemWindow::create_result_windows() {
         if (this->item_list == NULL) {
             switch (current_language) {
             case LANGUAGE_JAPANESE:
-                this->item_list = create_item_list_window("\x8A\xD3\x92\xE8\x8C\x8B\x89\xCA", 1, this->player->get_entity_id());
+                this->item_list =
+                    create_item_list_window("\x8A\xD3\x92\xE8\x8C\x8B\x89\xCA", 1, this->player->get_entity_id());
                 break;
             case LANGUAGE_ENGLISH:
             case LANGUAGE_GERMAN:
@@ -244,7 +263,8 @@ void TShopJudgmentItemWindow::create_result_windows() {
             this->item_list->calc_content_extent();
         }
         if (this->texture_window == NULL) {
-            this->texture_window = TWindowLoadItemTexture::create(get_window_layout_position(48), this->player->get_entity_id());
+            this->texture_window =
+                TWindowLoadItemTexture::create(get_window_layout_position(48), this->player->get_entity_id());
             this->texture_window->set_mag_slot_state(&judged_item);
         }
         if (this->help_window == NULL) {
@@ -410,7 +430,8 @@ void TShopJudgmentItemWindow::handle_pay_confirm() {
 
     if (this->is_message_ready()) {
         if (this->yes_no_menu == NULL) {
-            this->yes_no_menu = create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
+            this->yes_no_menu =
+                create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
             this->yes_no_menu->set_selected_index(0);
             this->yes_no_menu->set_position_xy(get_scale(), get_scale());
         }

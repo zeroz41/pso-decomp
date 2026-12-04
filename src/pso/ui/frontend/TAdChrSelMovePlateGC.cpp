@@ -25,6 +25,7 @@ TAdChrSelMovePlateGC::TAdChrSelMovePlateGC(TObject *parent) : TObject(parent) {
         owner->opacity[i] = 0;
     }
 }
+
 TAdChrSelMovePlateGC::~TAdChrSelMovePlateGC() {}
 
 void TAdChrSelMovePlateGC::run_task() {
@@ -67,7 +68,11 @@ void TAdChrSelMovePlateGC::clear_entries() {
     count = 0;
 }
 
-void TAdChrSelMovePlateGC::render() { if (TMainTask::get_render_pass() != 1) { draw_move_plate_quads(); } }
+void TAdChrSelMovePlateGC::render() {
+    if (TMainTask::get_render_pass() != 1) {
+        draw_move_plate_quads();
+    }
+}
 
 void TAdChrSelMovePlateGC::draw_move_plate_quads() {
     u32 i;

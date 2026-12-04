@@ -11,27 +11,28 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 
-
-TDeadSpotEmitter::TDeadSpotEmitter(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius) : TObject(parent) {
+TDeadSpotEmitter::TDeadSpotEmitter(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius)
+    : TObject(parent) {
     VecCopy(&this->position, position);
     this->radius = radius;
     timer = 0;
     interval = 2;
     this->emitter = emitter;
 }
+
 TDeadSpotEmitter::~TDeadSpotEmitter() {}
 
 void TDeadSpotEmitter::place_emitter() {
-  Vec stack;
-  f32 x;
-  s32 angle;
-  angle = random_angle();
-  x = radius * sin_table_lookup((int) (angle & 0xFFFFFFFFu));
-  stack.y = 0.0f;
-  stack.x = x;
-  stack.z = radius * cos_table_lookup((int) angle);
-  vec3_add_to(&stack, &position);
-  emitter->set_position(&stack);
+    Vec stack;
+    f32 x;
+    s32 angle;
+    angle = random_angle();
+    x = radius * sin_table_lookup((int)(angle & 0xFFFFFFFFu));
+    stack.y = 0.0f;
+    stack.x = x;
+    stack.z = radius * cos_table_lookup((int)angle);
+    vec3_add_to(&stack, &position);
+    emitter->set_position(&stack);
 }
 
 void TDeadSpotEmitter::run_task() {
@@ -46,11 +47,13 @@ void TDeadSpotEmitter::run_task() {
     }
 }
 
-TDeadSpotGroundEmitter::TDeadSpotGroundEmitter(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius) : TDeadSpotEmitter(parent, position, emitter, radius) {
+TDeadSpotGroundEmitter::TDeadSpotGroundEmitter(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius)
+    : TDeadSpotEmitter(parent, position, emitter, radius) {
     interval = 8;
 }
 
 TDeadSpotGroundEmitter::~TDeadSpotGroundEmitter() {}
+
 #pragma push
 #pragma opt_common_subs off
 

@@ -28,9 +28,9 @@
 #include "AngleUnits.h"
 
 const char *TObjDFDemo2::name = "TObjDFDemo2";
-__declspec(section ".rodata") Angle3 df_demo2_zero_camera_angles = {0, 0, 0};
-__declspec(section ".data") s32 TObjDFDemo2::motion_index_table[2] = {18, 17};
-CameraPlayback df_demo2_camera_playback = {0, 0, 0, 0.0f, 0.5f};
+__declspec(section ".rodata") Angle3 df_demo2_zero_camera_angles = { 0, 0, 0 };
+__declspec(section ".data") s32 TObjDFDemo2::motion_index_table[2] = { 18, 17 };
+CameraPlayback df_demo2_camera_playback = { 0, 0, 0, 0.0f, 0.5f };
 
 TObjDFDemo2 *TObjDFDemo2::create(TObject *parent, const Vec *position, s32 angle, s32 variant) {
     return new TObjDFDemo2(parent, position, angle, variant);
@@ -68,10 +68,10 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
     play_sound_effect(0x4003A325, &this->camera_position, 0, 1);
     this->timer = 0;
 }
+
 #pragma pop
 
-TObjDFDemo2::~TObjDFDemo2() {
-}
+TObjDFDemo2::~TObjDFDemo2() {}
 
 void TObjDFDemo2::run_task() {
     TParticleCtrl *effect;

@@ -35,7 +35,7 @@ struct PhotonBlastChainCopy {
 // One player who chipped in to a photon blast request: append_photon_blast_request
 // claims a free slot for them and adds 10 to amount on each donation.
 struct PhotonBlastRequestSlot {
-    u16 client_id;  // NO_ENTITY_ID while free
+    u16 client_id; // NO_ENTITY_ID while free
     s16 amount;
 
     PhotonBlastRequestSlot();
@@ -76,7 +76,9 @@ struct PhotonBlastRequest {
 
 // How many more donors share each chained kind; admit_photon_blast_sequence
 // hands count to TPhotonBlastSequence.
-struct PhotonBlastChainCounts { s32 count[4]; };
+struct PhotonBlastChainCounts {
+    s32 count[4];
+};
 
 // One entry per photon blast; +0x00 is the hit power (queue_photon_blast_hit), +0x12 is read by
 // TObjPlayerActions.cpp, +0x20 is the effect id start_photon_blast plays.

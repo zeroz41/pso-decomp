@@ -12,15 +12,17 @@
 #include "ArrayCount.h"
 
 extern const char TObjWarnChime_class_name[] = "TObjWarnChime";
-const char* TObjWarnChime_name = TObjWarnChime_class_name;
+const char *TObjWarnChime_name = TObjWarnChime_class_name;
 
-s16 TObjChara::get_hpmax() { return hpmax; }
+s16 TObjChara::get_hpmax() {
+    return hpmax;
+}
 
-TObjWarnChime* TObjWarnChime::create(TObject* parent) {
+TObjWarnChime *TObjWarnChime::create(TObject *parent) {
     return new TObjWarnChime(parent);
 }
 
-TObjWarnChime::TObjWarnChime(TObject* parent) : TObject(parent) {
+TObjWarnChime::TObjWarnChime(TObject *parent) : TObject(parent) {
     s32 i;
     m_name = TObjWarnChime_name;
     m_countdown = -1;
@@ -30,12 +32,17 @@ TObjWarnChime::TObjWarnChime(TObject* parent) : TObject(parent) {
     }
     m_state = 0;
 }
+
 TObjWarnChime::~TObjWarnChime() {}
 
 void TObjWarnChime::run_task() {
     switch (m_state) {
-    case 0: reset_state(); return;
-    case 1: update_when_camera_active(); return;
+    case 0:
+        reset_state();
+        return;
+    case 1:
+        update_when_camera_active();
+        return;
     }
 }
 

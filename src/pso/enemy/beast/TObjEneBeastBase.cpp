@@ -39,43 +39,56 @@
 
 extern const Vec beast_zero_vector = { 0.0f, 0.0f, 0.0f };
 
-#define BEAST_HUNTER_NEAR_EXIT_DISTANCE_SQ 10000.0f
+#define BEAST_HUNTER_NEAR_EXIT_DISTANCE_SQ  10000.0f
 #define BEAST_HUNTER_NEAR_ENTER_DISTANCE_SQ 2500.0f
-#define BEAST_OTHER_NEAR_EXIT_DISTANCE_SQ 22500.0f
-#define BEAST_OTHER_NEAR_ENTER_DISTANCE_SQ 10000.0f
-#define BEAST_DEATH_EFFECT_FRAME 16.0f
-#define BEAST_DEATH_SLIDE_FRAME_COUNT 30.0f
-#define BEAST_ATTACK_HIT_FRAME 7.0f
-#define BEAST_ATTACK_KNOCKBACK 3.0f
-#define BEAST_HOME_CHASE_FRAME_COUNT 60.0f
-#define BEAST_DEATH_SLIDE_FRAME_SCALE 0.5f
-#define BEAST_HORIZONTAL_SPEED_DAMPING 0.5f
-#define BEAST_ATTACK_CHOICE_THRESHOLD 0.5f
-#define BEAST_TARGET_HOLD_BASE_FRAMES 150.0f
-#define BEAST_DESTINATION_TIMEOUT_FRAMES 150.0f
-#define BEAST_GROUP_APPROACH_DISTANCE_SQ 22500.0f
-#define BEAST_ANIMATION_START_FRAME 0.0f
-#define BEAST_GROUND_HEIGHT_OFFSET 0.0f
-#define BEAST_TARGET_HOLD_BASE_SCALE 1.0f
-#define BEAST_ATTACK_SCALE 1.0f
-#define BEAST_FRAME_INCREMENT 1.0f
-#define BEAST_ZERO_SPEED 0.0f
-#define BEAST_MIN_WANDER_RANGE 0.0f
-#define BEAST_CORPSE_RETIRE_START 0.0f
-#define BEAST_CORPSE_RETIRE_STEP 0.1f
-#define BEAST_CORPSE_RETIRE_THRESHOLD (-20.0f)
-#define BEAST_DEFAULT_MOVEMENT_RATE 0.8f
-#define BEAST_NEAR_TARGET_MOVEMENT_RATE 0.4f
-#define BEAST_ZERO_VECTOR_COMPONENT 0.0f
-u16 get_enemy_target_id(TObjEnemy *enemy) { return enemy->targetId; }
+#define BEAST_OTHER_NEAR_EXIT_DISTANCE_SQ   22500.0f
+#define BEAST_OTHER_NEAR_ENTER_DISTANCE_SQ  10000.0f
+#define BEAST_DEATH_EFFECT_FRAME            16.0f
+#define BEAST_DEATH_SLIDE_FRAME_COUNT       30.0f
+#define BEAST_ATTACK_HIT_FRAME              7.0f
+#define BEAST_ATTACK_KNOCKBACK              3.0f
+#define BEAST_HOME_CHASE_FRAME_COUNT        60.0f
+#define BEAST_DEATH_SLIDE_FRAME_SCALE       0.5f
+#define BEAST_HORIZONTAL_SPEED_DAMPING      0.5f
+#define BEAST_ATTACK_CHOICE_THRESHOLD       0.5f
+#define BEAST_TARGET_HOLD_BASE_FRAMES       150.0f
+#define BEAST_DESTINATION_TIMEOUT_FRAMES    150.0f
+#define BEAST_GROUP_APPROACH_DISTANCE_SQ    22500.0f
+#define BEAST_ANIMATION_START_FRAME         0.0f
+#define BEAST_GROUND_HEIGHT_OFFSET          0.0f
+#define BEAST_TARGET_HOLD_BASE_SCALE        1.0f
+#define BEAST_ATTACK_SCALE                  1.0f
+#define BEAST_FRAME_INCREMENT               1.0f
+#define BEAST_ZERO_SPEED                    0.0f
+#define BEAST_MIN_WANDER_RANGE              0.0f
+#define BEAST_CORPSE_RETIRE_START           0.0f
+#define BEAST_CORPSE_RETIRE_STEP            0.1f
+#define BEAST_CORPSE_RETIRE_THRESHOLD       (-20.0f)
+#define BEAST_DEFAULT_MOVEMENT_RATE         0.8f
+#define BEAST_NEAR_TARGET_MOVEMENT_RATE     0.4f
+#define BEAST_ZERO_VECTOR_COMPONENT         0.0f
+
+u16 get_enemy_target_id(TObjEnemy *enemy) {
+    return enemy->targetId;
+}
+
 void TObjEneBeastBase::run_demo_task() {}
+
 void TObjEneBeastBase::play_death_sound() {}
+
 void TObjEneBeastBase::play_hurt_sound() {}
+
 void TObjEneBeastBase::play_attack_sound() {}
+
 void TObjEneBeastBase::play_alert_sound() {}
+
 void TObjEneBeastBase::spawn_death_effect() {}
+
 void TObjEneBeastBase::update_attack_trail() {}
-void TObjEneBeastBase::beast_update_appear() { mode = 1; }
+
+void TObjEneBeastBase::beast_update_appear() {
+    mode = 1;
+}
 
 TObjEneBeastBase::TObjEneBeastBase(TObject *parent) : TObjEnemy(parent) {
     mode = 0;
@@ -95,6 +108,7 @@ TObjEneBeastBase::TObjEneBeastBase(TObject *parent) : TObjEnemy(parent) {
     far_anim_speed = BEAST_DEFAULT_MOVEMENT_RATE;
     near_anim_speed = BEAST_NEAR_TARGET_MOVEMENT_RATE;
 }
+
 TObjEneBeastBase::~TObjEneBeastBase() {}
 
 void TObjEneBeastBase::run_task() {
@@ -609,8 +623,12 @@ void TObjEneBeastBase::beast_update_attack() {
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
-void TObjEneBeastBase::run_miss_reaction() { clear_actor_flags(0x100); }
-void TObjEneBeastBase::vfunc_89() {  }
+
+void TObjEneBeastBase::run_miss_reaction() {
+    clear_actor_flags(0x100);
+}
+
+void TObjEneBeastBase::vfunc_89() {}
 
 void TObjEneBeastBase::run_hit_reaction() {
     if (mode != 7) {
@@ -692,7 +710,9 @@ void TObjEneBeastBase::beast_update_dead() {
     }
 }
 
-void TObjEneBeastBase::beast_retire_corpse() { TObject::queue_destruction(); }
+void TObjEneBeastBase::beast_retire_corpse() {
+    TObject::queue_destruction();
+}
 
 void TObjEneBeastBase::update_target_near_flag() {
     TObjPlayer *player;

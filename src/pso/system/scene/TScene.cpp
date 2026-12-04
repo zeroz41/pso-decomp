@@ -57,30 +57,35 @@
 const char *current_floor_name = "SCENE";
 s32 area_total = 10;
 SceneNameIndex scene_format_dispatch_tables[] = {
-    {"fmt1", 0},
-    {"fmt2", 1},
-    {NULL, -1},
+    { "fmt1", 0 },
+    { "fmt2", 1 },
+    { NULL, -1 },
 };
-__declspec(section ".rodata") u32 indirect_sampler_table[3] = {0, 1, 2};
-__declspec(section ".rodata") u8 indirect_scale_table[8] = {0, 1, 2, 3, 4, 0, 0, 0};
+__declspec(section ".rodata") u32 indirect_sampler_table[3] = { 0, 1, 2 };
+__declspec(section ".rodata") u8 indirect_scale_table[8] = { 0, 1, 2, 3, 4, 0, 0, 0 };
 __declspec(section ".rodata") s32 boss_area_id_table[] = {
-    AREA_DRAGON, AREA_DE_ROL_LE, AREA_VOL_OPT, AREA_DARK_FALZ,
-    AREA_GAL_GRYPHON, AREA_OLGA_FLOW, AREA_BARBA_RAY, AREA_GOL_DRAGON, -1,
+    AREA_DRAGON,    AREA_DE_ROL_LE,  AREA_VOL_OPT, AREA_DARK_FALZ, AREA_GAL_GRYPHON, AREA_OLGA_FLOW,
+    AREA_BARBA_RAY, AREA_GOL_DRAGON, -1,
 };
 const char *TScene::class_name = "TScene";
 // The unrotated view axis of each culling pass; the camera yaw turns it into the view direction.
-__declspec(section ".rodata") Vec map_radius_cull_view_axis = {0.0f, 0.0f, -1.0f};
-__declspec(section ".rodata") Vec section_cull_view_axis = {0.0f, 0.0f, -1.0f};
-__declspec(section ".rodata") Vec room_visibility_view_axis = {0.0f, 0.0f, -1.0f};
-__declspec(section ".rodata") s32 item_disabled_area_table[] = {AREA_PIONEER2_EP1, AREA_LOBBY, AREA_PIONEER2_EP2, -1};
-__declspec(section ".rodata") GroupSelectionAreaList group_selection_area_id_table = {{
-    AREA_CENTRAL_CONTROL_AREA, AREA_JUNGLE_NORTH, AREA_JUNGLE_EAST, AREA_MOUNTAIN,
-    AREA_SEASIDE, AREA_SEASIDE_NIGHT, AREA_TOWER, -1,
-}};
-__declspec(section ".rodata") SurfaceAreaTable player_auxiliary_surface_flag_table = {{
-    0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0,
-    1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-}};
+__declspec(section ".rodata") Vec map_radius_cull_view_axis = { 0.0f, 0.0f, -1.0f };
+__declspec(section ".rodata") Vec section_cull_view_axis = { 0.0f, 0.0f, -1.0f };
+__declspec(section ".rodata") Vec room_visibility_view_axis = { 0.0f, 0.0f, -1.0f };
+__declspec(section ".rodata") s32 item_disabled_area_table[] = { AREA_PIONEER2_EP1, AREA_LOBBY, AREA_PIONEER2_EP2, -1 };
+__declspec(section ".rodata") GroupSelectionAreaList group_selection_area_id_table = { {
+    AREA_CENTRAL_CONTROL_AREA,
+    AREA_JUNGLE_NORTH,
+    AREA_JUNGLE_EAST,
+    AREA_MOUNTAIN,
+    AREA_SEASIDE,
+    AREA_SEASIDE_NIGHT,
+    AREA_TOWER,
+    -1,
+} };
+__declspec(section ".rodata") SurfaceAreaTable player_auxiliary_surface_flag_table = { {
+    0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+} };
 
 s32 current_floor_index;
 floor_area current_floor_area_type;
@@ -177,7 +182,7 @@ void TScene::load_scene_data(const char *name) {
     replace_file_extension(filename, (char *)name, "c.rel");
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
-        if ((size > 0) && ((u32) size <= 0x10000U)) {
+        if ((size > 0) && ((u32)size <= 0x10000U)) {
             lobby_buffer = alloc(0x10000);
             collision_file_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
@@ -282,7 +287,7 @@ void TScene::load_map_texture_archive(const char *name) {
         size = get_resource_file_size(filename);
     }
     if (area == AREA_LOBBY) {
-        if ((size > 0) && ((u32) size <= 256U)) {
+        if ((size > 0) && ((u32)size <= 256U)) {
             lobby_buffer = alloc(256);
             texture_animation_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
@@ -339,7 +344,7 @@ void TScene::load_file_to_buffer(const char *name) {
     replace_file_extension(filename, (char *)name, "i.bin");
     size = get_resource_file_size(filename);
     if (get_current_floor_area() == AREA_LOBBY) {
-        if ((size > 0) && ((u32) size <= 256U)) {
+        if ((size > 0) && ((u32)size <= 256U)) {
             lobby_buffer = alloc(256);
             material_info_buffer = lobby_buffer;
             if (lobby_buffer != NULL) {
@@ -523,7 +528,8 @@ TScene::TScene(TObject *parent) : TObject(parent) {
     pad_38 = 0x32;
     pad_3C = 0;
     initialize_materials();
-    if ((get_current_floor_area() == AREA_FOREST1) && (texture_wave_resource != NULL) && (scene_material_root != NULL) && (scene_material_root->texlist != NULL)) {
+    if ((get_current_floor_area() == AREA_FOREST1) && (texture_wave_resource != NULL) &&
+        (scene_material_root != NULL) && (scene_material_root->texlist != NULL)) {
         TScene::create_texture_wave_tasks(this);
     }
     init_material_nodes();
@@ -553,18 +559,23 @@ void TScene::initialize_fmt1_materials() {
     s32 i;
     SceneMaterialAnimated *anim;
     s32 j;
-    if (!texture_animation_buffer || !scene_material_root) return;
+    if (!texture_animation_buffer || !scene_material_root)
+        return;
     room = scene_material_root->sections;
     for (section = 0; section < scene_material_root->count; section++, room++) {
         object = room->objects;
         for (i = 0; i < room->count; i++, object++) {
-            if ((object->flags & 0x20) && !find_uv_animation((TextureUvAnimation *)object->uv)) object->flags &= ~0x20;
-            if ((object->flags & 0x40) && !load_texture_sequence_frame(this, object->cycle)) object->flags &= ~0x40;
+            if ((object->flags & 0x20) && !find_uv_animation((TextureUvAnimation *)object->uv))
+                object->flags &= ~0x20;
+            if ((object->flags & 0x40) && !load_texture_sequence_frame(this, object->cycle))
+                object->flags &= ~0x40;
         }
         anim = room->animated;
         for (j = 0; j < room->animatedCount; j++, anim++) {
-            if ((anim->flags & 0x20) && !find_uv_animation((TextureUvAnimation *)anim->uv)) anim->flags &= ~0x20;
-            if ((anim->flags & 0x40) && !load_texture_sequence_frame(this, anim->cycle)) anim->flags &= ~0x40;
+            if ((anim->flags & 0x20) && !find_uv_animation((TextureUvAnimation *)anim->uv))
+                anim->flags &= ~0x20;
+            if ((anim->flags & 0x40) && !load_texture_sequence_frame(this, anim->cycle))
+                anim->flags &= ~0x40;
         }
     }
 }
@@ -577,44 +588,57 @@ void TScene::initialize_fmt2_materials() {
     void *task = this;
     SceneMaterialAnimated *anim;
     s32 j;
-    if (!texture_animation_buffer || !scene_material_root) return;
+    if (!texture_animation_buffer || !scene_material_root)
+        return;
     room = scene_material_root->sections;
     for (section = 0; section < scene_material_root->count; section++, room++) {
         object = room->objects;
         for (i = 0; i < room->count; i++, object++) {
             if (object->flags & 0x20) {
                 SceneMaterialUv *uv = object->uv;
-                if (uv->buffer) continue;
+                if (uv->buffer)
+                    continue;
                 TextureUvAnimation def;
                 def.id = uv->id;
                 if (find_uv_animation(&def) == 1) {
-                    uv->id = def.id; uv->texture = def.texture;
-                    uv->u = def.u; uv->v = def.v; uv->du = def.du; uv->dv = def.dv;
+                    uv->id = def.id;
+                    uv->texture = def.texture;
+                    uv->u = def.u;
+                    uv->v = def.v;
+                    uv->du = def.du;
+                    uv->dv = def.dv;
                     NJS_OBJECT *node = resolve_indirect_node_record(task, object);
                     uv->buffer = new UvScrollBuffer(node, uv->texture);
                 } else {
                     object->flags &= ~0x20;
                 }
             }
-            if ((object->flags & 0x40) && !load_texture_sequence_frame(task, object->cycle)) object->flags &= ~0x40;
+            if ((object->flags & 0x40) && !load_texture_sequence_frame(task, object->cycle))
+                object->flags &= ~0x40;
         }
         anim = room->animated;
         for (j = 0; j < room->animatedCount; j++, anim++) {
             if (anim->flags & 0x20) {
                 SceneMaterialUv *uv2 = anim->uv;
-                if (uv2->buffer) continue;
+                if (uv2->buffer)
+                    continue;
                 TextureUvAnimation def2;
                 def2.id = uv2->id;
                 if (find_uv_animation(&def2) == 1) {
-                    uv2->id = def2.id; uv2->texture = def2.texture;
-                    uv2->u = def2.u; uv2->v = def2.v; uv2->du = def2.du; uv2->dv = def2.dv;
+                    uv2->id = def2.id;
+                    uv2->texture = def2.texture;
+                    uv2->u = def2.u;
+                    uv2->v = def2.v;
+                    uv2->du = def2.du;
+                    uv2->dv = def2.dv;
                     NJS_OBJECT *node2 = resolve_indirect_object_record(task, anim);
                     uv2->buffer = new UvScrollBuffer(node2, uv2->texture);
                 } else {
                     anim->flags &= ~0x20;
                 }
             }
-            if ((anim->flags & 0x40) && !load_texture_sequence_frame(task, anim->cycle)) anim->flags &= ~0x40;
+            if ((anim->flags & 0x40) && !load_texture_sequence_frame(task, anim->cycle))
+                anim->flags &= ~0x40;
         }
     }
 }
@@ -628,7 +652,7 @@ void TScene::cleanup_materials() {
     (this->*fns[scene_format_index])();
 }
 
-void TScene::cleanup_fmt1_materials() {  }
+void TScene::cleanup_fmt1_materials() {}
 
 void TScene::cleanup_fmt2_materials() {
     s32 i;
@@ -794,13 +818,18 @@ SceneMaterialInfo *TScene::find_material_entry_by_id(u16 id) {
         SceneMaterialInfo *p = t->entries;
         s32 i;
         for (i = 0; i < t->count; i++, p++) {
-            if (p->id == id) return p;
+            if (p->id == id)
+                return p;
         }
     }
     return 0;
 }
 
-void TScene::run_task() { reset_root_flags(); advance_scene_object_animations(); dispatch_material_animation(); }
+void TScene::run_task() {
+    reset_root_flags();
+    advance_scene_object_animations();
+    dispatch_material_animation();
+}
 
 void TScene::reset_root_flags() {
     if (scene_material_root != NULL) {
@@ -815,7 +844,10 @@ void TScene::reset_root_flags() {
 
 void TScene::render() {
     static void (TScene::*tbl[4])() = {
-        &TScene::cull_sections_within_map_radius, &TScene::cull_sections, &TScene::update_room_visibility_from_camera, &TScene::update_records_in_range,
+        &TScene::cull_sections_within_map_radius,
+        &TScene::cull_sections,
+        &TScene::update_room_visibility_from_camera,
+        &TScene::update_records_in_range,
     };
     s32 i;
 
@@ -830,6 +862,7 @@ void TScene::render() {
         set_material_alpha_compare_reference(0xBF);
     }
 }
+
 #pragma pop
 
 s32 TScene::get_cull_mode() {
@@ -1023,114 +1056,89 @@ void TScene::render_static_map_section(SceneMaterialSection *scene_material_sect
 }
 
 void TScene::render_animated_map_section(SceneMaterialSection *scene_material_section, s32 flagged_only) {
-  TEffIndirect *texture;
-  SceneMaterialAnimated *e;
-  s32 i;
-  NJS_OBJECT *node;
-  for (i = 0, e = scene_material_section->animated; i < scene_material_section->animatedCount; i++, e++)
-  {
-    if ((flagged_only != 0) && (!(e->flags & 0x10000)))
-    {
-      continue;
-    }
-    if (e->node == 0)
-    {
-      continue;
-    }
-    if (e->motion == 0)
-    {
-      continue;
-    }
-    if ((reflection_pass_active == 1) && (!(e->flags & 0x100)))
-    {
-      continue;
-    }
-    if ((reflection_pass_active == 0) && (e->flags & 0x100))
-    {
-      continue;
-    }
-    if (e->flags & 1)
-    {
-      begin_effect_render();
-    }
-    if (e->flags & 2)
-    {
-      model_render_flags |= 1;
-    }
-    node = resolve_indirect_object_record(this, e);
-    if (e->flags & 0x10)
-    {
-      Vec v;
-      Angle3 a;
-      v.x = node->pos[0];
-      v.y = node->pos[1];
-      v.z = node->pos[2];
-      vec3_add_to(&v, &scene_material_section->position);
-      a.x = node->ang[0] + scene_material_section->angles[0];
-      a.y = node->ang[1] + scene_material_section->angles[1];
-      a.z = node->ang[2] + scene_material_section->angles[2];
-      render_projected_shadow_receiver(&v.x, &a.x);
-    }
-    if (map_section_render_callback != 0)
-    {
-      Vec v;
-      Angle3 a;
-      v.x = node->pos[0];
-      v.y = node->pos[1];
-      v.z = node->pos[2];
-      vec3_add_to(&v, &scene_material_section->position);
-      a.x = node->ang[0] + scene_material_section->angles[0];
-      a.y = node->ang[1] + scene_material_section->angles[1];
-      a.z = node->ang[2] + scene_material_section->angles[2];
-      map_section_render_callback(&v, &a, e->flags);
-    }
-    if (e->flags & 0x200)
-    {
-      SceneIndirectRecord *m = e->indirect;
-      if (m != 0)
-      {
-
-        TEffIndirect *tex = m->effect;
-        if (tex != 0)
-        {
-          enable_indirect_tev(texture = tex, m->sampler, m->scale, 0);
-          set_texture_list(scene_material_root->texlist);
-          set_material_alpha_compare_reference(scene_material_root->flags);
-          draw_ginja_model_with_motion(node, e->motion, e->frame);
-          disable_indirect_tev(texture, 0);
+    TEffIndirect *texture;
+    SceneMaterialAnimated *e;
+    s32 i;
+    NJS_OBJECT *node;
+    for (i = 0, e = scene_material_section->animated; i < scene_material_section->animatedCount; i++, e++) {
+        if ((flagged_only != 0) && (!(e->flags & 0x10000))) {
+            continue;
         }
-
-      }
+        if (e->node == 0) {
+            continue;
+        }
+        if (e->motion == 0) {
+            continue;
+        }
+        if ((reflection_pass_active == 1) && (!(e->flags & 0x100))) {
+            continue;
+        }
+        if ((reflection_pass_active == 0) && (e->flags & 0x100)) {
+            continue;
+        }
+        if (e->flags & 1) {
+            begin_effect_render();
+        }
+        if (e->flags & 2) {
+            model_render_flags |= 1;
+        }
+        node = resolve_indirect_object_record(this, e);
+        if (e->flags & 0x10) {
+            Vec v;
+            Angle3 a;
+            v.x = node->pos[0];
+            v.y = node->pos[1];
+            v.z = node->pos[2];
+            vec3_add_to(&v, &scene_material_section->position);
+            a.x = node->ang[0] + scene_material_section->angles[0];
+            a.y = node->ang[1] + scene_material_section->angles[1];
+            a.z = node->ang[2] + scene_material_section->angles[2];
+            render_projected_shadow_receiver(&v.x, &a.x);
+        }
+        if (map_section_render_callback != 0) {
+            Vec v;
+            Angle3 a;
+            v.x = node->pos[0];
+            v.y = node->pos[1];
+            v.z = node->pos[2];
+            vec3_add_to(&v, &scene_material_section->position);
+            a.x = node->ang[0] + scene_material_section->angles[0];
+            a.y = node->ang[1] + scene_material_section->angles[1];
+            a.z = node->ang[2] + scene_material_section->angles[2];
+            map_section_render_callback(&v, &a, e->flags);
+        }
+        if (e->flags & 0x200) {
+            SceneIndirectRecord *m = e->indirect;
+            if (m != 0) {
+                TEffIndirect *tex = m->effect;
+                if (tex != 0) {
+                    enable_indirect_tev(texture = tex, m->sampler, m->scale, 0);
+                    set_texture_list(scene_material_root->texlist);
+                    set_material_alpha_compare_reference(scene_material_root->flags);
+                    draw_ginja_model_with_motion(node, e->motion, e->frame);
+                    disable_indirect_tev(texture, 0);
+                }
+            }
+        } else if (is_split_screen_active() == 1) {
+            set_material_alpha_compare_reference(scene_material_root->flags);
+            draw_ginja_object(node);
+        } else {
+            set_material_alpha_compare_reference(scene_material_root->flags);
+            draw_ginja_model_with_motion(node, e->motion, e->frame);
+        }
+        if (e->flags & 0x10) {
+            TScene::apply_single_screen_state();
+        }
+        if (e->flags & 2) {
+            model_render_flags &= ~1;
+        }
+        if (e->flags & 1) {
+            end_effect_render();
+        }
+        if (active_scene_callback != 0) {
+            active_scene_callback(e->flags);
+        }
     }
-    else
-      if (is_split_screen_active() == 1)
-    {
-      set_material_alpha_compare_reference(scene_material_root->flags);
-      draw_ginja_object(node);
-    }
-    else
-    {
-      set_material_alpha_compare_reference(scene_material_root->flags);
-      draw_ginja_model_with_motion(node, e->motion, e->frame);
-    }
-    if (e->flags & 0x10)
-    {
-      TScene::apply_single_screen_state();
-    }
-    if (e->flags & 2)
-    {
-      model_render_flags &= ~1;
-    }
-    if (e->flags & 1)
-    {
-      end_effect_render();
-    }
-    if (active_scene_callback != 0)
-    {
-      active_scene_callback(e->flags);
-    }
-  }
-
 }
 
 void TScene::cull_sections_within_map_radius() {
@@ -1497,6 +1505,7 @@ void TScene::update_room_visibility_from_camera() {
         }
     }
 }
+
 #pragma pop
 
 void TScene::update_records_in_range() {
@@ -1867,7 +1876,8 @@ s32 is_current_area_item_enabled() {
 s32 is_item_area_enabled(s32 area) {
     s32 i = 0;
     while (item_disabled_area_table[i] != -1) {
-        if (area == item_disabled_area_table[i++]) return 0;
+        if (area == item_disabled_area_table[i++])
+            return 0;
     }
     return 1;
 }
@@ -1888,7 +1898,8 @@ s32 is_boss_area() {
     s32 area = get_current_floor_area();
     s32 i = 0;
     while (boss_area_id_table[i] != -1) {
-        if (area == boss_area_id_table[i++]) return 1;
+        if (area == boss_area_id_table[i++])
+            return 1;
     }
     return 0;
 }
@@ -1896,7 +1907,8 @@ s32 is_boss_area() {
 s32 is_warp_excluded_area(s32 area) {
     s32 i = 0;
     while (boss_area_id_table[i] != -1) {
-        if (area == boss_area_id_table[i++]) return 1;
+        if (area == boss_area_id_table[i++])
+            return 1;
     }
     return 0;
 }
@@ -1917,9 +1929,13 @@ void TScene::set_id(void (*callback)(Vec *pos, Angle3 *angles, u32 flags)) {
     map_section_render_callback = callback;
 }
 
-void TScene::set_active_scene(void (*callback)(s32 flags)) { active_scene_callback = callback; }
+void TScene::set_active_scene(void (*callback)(s32 flags)) {
+    active_scene_callback = callback;
+}
 
-void TScene::set_instance(void (*callback)(void)) { render_callback = callback; }
+void TScene::set_instance(void (*callback)(void)) {
+    render_callback = callback;
+}
 
 NJS_OBJECT *resolve_indirect_node_record(void *, SceneMaterialStatic *record) {
     if (record->flags & 0x200) {

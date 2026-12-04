@@ -25,26 +25,30 @@
 const char *TWindowStatus::class_name = "TWindowStatus";
 
 StatusWindowLayout status_window_layout_entries = {
-    15, 1,
-    {6, {27.0f, 16.0f}, {34.0f, 29.0f}, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4},
-    {3, {124.0f, 67.0f}, 0.5f, 0xFFFFFFFF, 4, NULL},
-    {4, {82.0f, 59.0f}, 0.5f, 0xFFFFFFFF, 4, 1},
-    {{2, {90.0f, 24.0f}, 0.5f, 0xFF00FF15, 0x20, 120.0f, 0, 0}, 0xFF00CA9E, 0xFFFF2924},
-    {{2, {90.0f, 48.0f}, 0.5f, 0xFF008CFC, 0x20, 120.0f, 0, 0}, 0xFF008DEE, 0xFFFF2924},
-    {3, {30.0f, 59.0f}, 0.5f, 0xFFFFFFFF, 4, "Lv"},
-    {3, {90.0f, 9.0f}, 0.5f, 0xFFFFFFFF, 4, "HP"},
-    {4, {210.0f, 9.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
-    {3, {210.0f, 9.0f}, 0.5f, 0xFFFFFFFF, 4, "/"},
-    {4, {210.0f, 9.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
-    {3, {90.0f, 33.0f}, 0.5f, 0xFFFFFFFF, 4, "TP"},
-    {4, {210.0f, 33.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
-    {3, {210.0f, 33.0f}, 0.5f, 0xFFFFFFFF, 4, "/"},
-    {4, {210.0f, 33.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
-    {5, {68.0f, 13.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
+    15,
+    1,
+    { 6, { 27.0f, 16.0f }, { 34.0f, 29.0f }, 112.0f, 84.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { 3, { 124.0f, 67.0f }, 0.5f, 0xFFFFFFFF, 4, NULL },
+    { 4, { 82.0f, 59.0f }, 0.5f, 0xFFFFFFFF, 4, 1 },
+    { { 2, { 90.0f, 24.0f }, 0.5f, 0xFF00FF15, 0x20, 120.0f, 0, 0 }, 0xFF00CA9E, 0xFFFF2924 },
+    { { 2, { 90.0f, 48.0f }, 0.5f, 0xFF008CFC, 0x20, 120.0f, 0, 0 }, 0xFF008DEE, 0xFFFF2924 },
+    { 3, { 30.0f, 59.0f }, 0.5f, 0xFFFFFFFF, 4, "Lv" },
+    { 3, { 90.0f, 9.0f }, 0.5f, 0xFFFFFFFF, 4, "HP" },
+    { 4, { 210.0f, 9.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { 3, { 210.0f, 9.0f }, 0.5f, 0xFFFFFFFF, 4, "/" },
+    { 4, { 210.0f, 9.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { 3, { 90.0f, 33.0f }, 0.5f, 0xFFFFFFFF, 4, "TP" },
+    { 4, { 210.0f, 33.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { 3, { 210.0f, 33.0f }, 0.5f, 0xFFFFFFFF, 4, "/" },
+    { 4, { 210.0f, 33.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
+    { 5, { 68.0f, 13.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
 };
 
 WindowDescriptor status_window_settings = {
-    {228.0f, 76.0f}, 70050.0f, &status_window_layout_entries, 0xB28,
+    { 228.0f, 76.0f },
+    70050.0f,
+    &status_window_layout_entries,
+    0xB28,
 };
 
 TWindowSimpleStatus *create_status_window(s32 client) {
@@ -60,9 +64,7 @@ TWindowStatus::TWindowStatus(const NJS_POINT2 *position, s32 client, u8 *descrip
     m_name = TWindowStatus::class_name;
 }
 
-TWindowStatus::~TWindowStatus() {
-
-}
+TWindowStatus::~TWindowStatus() {}
 
 void TWindowStatus::run_task() {
     update_hp_tp_values();
@@ -76,6 +78,7 @@ void TWindowStatus::run_task() {
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowStatus::render() {
     TWindowLayoutNumber *entry = static_cast<TWindowLayoutNumber *>(get_array_entry(14));
     WindowDrawContext *ctx;
@@ -85,10 +88,11 @@ void TWindowStatus::render() {
     draw_background(ctx);
     draw_visible_window_entries(this, &entry_list, ctx);
 }
+
 #pragma pop
 
 void TWindowStatus::draw_background(WindowDrawContext *context) {
-    static const NJS_POINT2 pos = {44.0f, 30.5f};
+    static const NJS_POINT2 pos = { 44.0f, 30.5f };
     TexturedQuad q;
     f32 w;
     f32 s;
@@ -100,9 +104,11 @@ void TWindowStatus::draw_background(WindowDrawContext *context) {
     begin_screen_draw(1);
     set_texture_list(hud_texlist);
     set_draw_texture_and_color(11, context->color);
-    { f32 r = get_transition_progress();
-    s = -1.0f / (0.0598f + this->draw_depth);
-    q.x0 = -(69.0f * (w = 1.0f - r)); }
+    {
+        f32 r = get_transition_progress();
+        s = -1.0f / (0.0598f + this->draw_depth);
+        q.x0 = -(69.0f * (w = 1.0f - r));
+    }
     q.y0 = -(80.0f * w);
     q.x1 = 69.0f + q.x0;
     q.y1 = 80.0f + q.y0;

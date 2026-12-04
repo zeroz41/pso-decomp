@@ -66,7 +66,7 @@ public:
     f32 frame_size[2];
     u32 tween_ticks;
     f32 draw_depth;
-    f32 display_age;  // grows 0.1 a tick while a timed chat balloon shows; the older of two overlapping balloons hides
+    f32 display_age; // grows 0.1 a tick while a timed chat balloon shows; the older of two overlapping balloons hides
     s32 open_tick;
 };
 
@@ -105,6 +105,8 @@ struct NJS_TEXLIST;
 extern NJS_TEXLIST *hud_texlist;
 void load_hud_palette_textures(void);
 
-struct SelectionBarCoordinates { NJS_POINT2 e[2]; };
+struct SelectionBarCoordinates {
+    NJS_POINT2 e[2];
+};
 
 #endif

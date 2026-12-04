@@ -29,9 +29,14 @@
 const char *level_select_class_name = "TLevelSelect";
 
 s32 game_difficulty_selection;
-s32 TAdSelectCurGC::selection_index() const { return selected_index; }
 
-s32 TAdSelectCurGC::confirmation_result() const { return confirmation; }
+s32 TAdSelectCurGC::selection_index() const {
+    return selected_index;
+}
+
+s32 TAdSelectCurGC::confirmation_result() const {
+    return confirmation;
+}
 
 TLevelSelect::TLevelSelect() : TObject(tl_01) {
     u32 i;
@@ -51,8 +56,10 @@ TLevelSelect::TLevelSelect() : TObject(tl_01) {
     new TAdTitleTexGC(this);
     {
         TAdSelectTxtLayout layouts[4] = {
-            { 0x44FFFFFF, 238.0f, 145.0f }, { 0x44FFFFFF, 208.0f, 197.0f },
-            { 0x44FFFFFF, 178.0f, 249.0f }, { 0x44FFFFFF, 148.0f, 301.0f },
+            { 0x44FFFFFF, 238.0f, 145.0f },
+            { 0x44FFFFFF, 208.0f, 197.0f },
+            { 0x44FFFFFF, 178.0f, 249.0f },
+            { 0x44FFFFFF, 148.0f, 301.0f },
         };
         for (i = 0; i < m_unlocked_count + 1; i++) {
             layouts[i].text_id = -1;
@@ -87,12 +94,14 @@ TLevelSelect::TLevelSelect() : TObject(tl_01) {
     }
     create_draw_line_ctrl(this, 2, 0.0f);
 }
+
 TLevelSelect::~TLevelSelect() {}
 
 void TLevelSelect::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     if (game_difficulty_selection != m_cursor->selection_index()) {
-        m_guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(13, m_cursor->selection_index() + 1)));
+        m_guide->set_line(
+            1, reinterpret_cast<const char *>(get_localized_text_entry(13, m_cursor->selection_index() + 1)));
     }
     game_difficulty_selection = m_cursor->selection_index();
     switch (m_cursor->confirmation_result()) {
@@ -131,4 +140,4 @@ int TLevelSelect::count_unlocked_difficulties(void) {
     return n;
 }
 
-void TLevelSelect::render() {  }
+void TLevelSelect::render() {}

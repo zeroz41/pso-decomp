@@ -37,8 +37,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-
-
 enum MonitorScreen {
     MONITOR_SCREEN_TEXT = 0,
     MONITOR_SCREEN_NOISE = 8,
@@ -46,11 +44,13 @@ enum MonitorScreen {
     MONITOR_SCREEN_BROKEN = 24
 };
 
-
 static const char *TBoss3VoloptMonitor_name = "TBoss3VoloptMonitor";
 
 static EnemyMoveParams volopt_monitor_movement = {
-    150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 },
+    150.0f,
+    0.5555555f,
+    0x400,
+    { 0x1E0000, 0, 1, 0 },
 };
 
 static CollisionBody volopt_monitor_collision[4] = {
@@ -76,35 +76,18 @@ static s32 volopt_monitor_models[3][4] = {
 static NJS_TEXLIST volopt_monitor_screen = { NULL, 2 };
 
 static NJS_TEXNAME volopt_monitor_texture_entries[25] = {
-    { "ki_u256_vo_mo_moji001" },
-    { "ki_u256_vo_mo_moji002" },
-    { "ki_u256_vo_mo_moji003" },
-    { "ki_u256_vo_mo_moji004" },
-    { "ki_u256_vo_mo_moji005" },
-    { "ki_u256_vo_mo_moji006" },
-    { "ki_u256_vo_mo_moji007" },
-    { "ki_u256_vo_mo_moji008" },
-    { "ki_u256_vo_mo_noize001" },
-    { "ki_u256_vo_mo_noize002" },
-    { "ki_u256_vo_mo_noize003" },
-    { "ki_u256_vo_mo_noize004" },
-    { "ki_u256_vo_mo_noize005" },
-    { "ki_u256_vo_mo_noize006" },
-    { "ki_u256_vo_mo_noize007" },
-    { "ki_u256_vo_mo_noize008" },
-    { "ki_u256_vo_mo_target001" },
-    { "ki_u256_vo_mo_target002" },
-    { "ki_u256_vo_mo_target003" },
-    { "ki_u256_vo_mo_target004" },
-    { "ki_u256_vo_mo_target005" },
-    { "ki_u256_vo_mo_target006" },
-    { "ki_u256_vo_mo_target007" },
-    { "ki_u256_vo_mo_target008" },
+    { "ki_u256_vo_mo_moji001" },   { "ki_u256_vo_mo_moji002" },   { "ki_u256_vo_mo_moji003" },
+    { "ki_u256_vo_mo_moji004" },   { "ki_u256_vo_mo_moji005" },   { "ki_u256_vo_mo_moji006" },
+    { "ki_u256_vo_mo_moji007" },   { "ki_u256_vo_mo_moji008" },   { "ki_u256_vo_mo_noize001" },
+    { "ki_u256_vo_mo_noize002" },  { "ki_u256_vo_mo_noize003" },  { "ki_u256_vo_mo_noize004" },
+    { "ki_u256_vo_mo_noize005" },  { "ki_u256_vo_mo_noize006" },  { "ki_u256_vo_mo_noize007" },
+    { "ki_u256_vo_mo_noize008" },  { "ki_u256_vo_mo_target001" }, { "ki_u256_vo_mo_target002" },
+    { "ki_u256_vo_mo_target003" }, { "ki_u256_vo_mo_target004" }, { "ki_u256_vo_mo_target005" },
+    { "ki_u256_vo_mo_target006" }, { "ki_u256_vo_mo_target007" }, { "ki_u256_vo_mo_target008" },
     { "ki_u064_vo_mo" },
 };
 
 static NJS_TEXLIST volopt_monitor_texture_table = { volopt_monitor_texture_entries, 25 };
-
 
 static BossStats *volopt_monitor_stats;
 static AttackParams *volopt_monitor_stats_b;
@@ -119,6 +102,7 @@ s8 volopt_target_slot_used[VOLOPT_MONITOR_SLOTS];
 Vec volopt_slot_positions[VOLOPT_MONITOR_SLOTS];
 
 s32 get_monitor_hp(s32 index);
+
 s32 get_monitor_hp(s32 index) {
     return volopt_monitor_stat_table->hp[index];
 }
@@ -145,7 +129,8 @@ TBoss3VoloptMonitor::TBoss3VoloptMonitor(TObject *parent, EnemyPlacement *set_da
     set_model(1);
 }
 
-TBoss3VoloptMonitor::TBoss3VoloptMonitor(TObjBase *parent, u16 id, s32 index, s32 slot_index, s32 start_timer) : TObjEnemyCustom(parent) {
+TBoss3VoloptMonitor::TBoss3VoloptMonitor(TObjBase *parent, u16 id, s32 index, s32 slot_index, s32 start_timer)
+    : TObjEnemyCustom(parent) {
     m_name = TBoss3VoloptMonitor_name;
     entity_id = id;
     set_index = index;
@@ -176,7 +161,8 @@ TBoss3VoloptMonitor::~TBoss3VoloptMonitor() {
 void TBoss3VoloptMonitor::init_params() {
     movementParameters = &volopt_monitor_movement;
     volopt_monitor_stats->hp = get_monitor_hp(slot % 4 ? 1 : 0);
-    recalc_combat_stats((player_stats *)volopt_monitor_stats, volopt_monitor_stats_b, volopt_monitor_object_params, 1.0f, 1.0f);
+    recalc_combat_stats((player_stats *)volopt_monitor_stats, volopt_monitor_stats_b, volopt_monitor_object_params,
+                        1.0f, 1.0f);
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
@@ -202,7 +188,8 @@ void TBoss3VoloptMonitor::load_resources() {
     clear_texlist_names(&volopt_monitor_texture_table);
     psoLoadTexturePvmFile("fe_obj_vo_momitor.gvm", volopt_monitor_textures);
     for (i = 0; i < ARRAY_COUNT(volopt_monitor_screen_meshes); i++) {
-        volopt_monitor_screen_meshes[i] = get_bml_model(volopt_monitor_resources, volopt_monitor_models[2][i])->ginja_model;
+        volopt_monitor_screen_meshes[i] =
+            get_bml_model(volopt_monitor_resources, volopt_monitor_models[2][i])->ginja_model;
     }
     volopt_monitor_stats = (BossStats *)register_boss(35);
     volopt_monitor_stats_b = dispatch_shared_handler_b(35);

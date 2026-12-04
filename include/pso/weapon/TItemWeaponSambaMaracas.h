@@ -16,5 +16,4 @@ public:
     Vec shot_origins[2];
 };
 
-
 #endif

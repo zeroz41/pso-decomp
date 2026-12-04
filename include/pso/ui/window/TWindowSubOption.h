@@ -20,13 +20,14 @@ public:
     virtual void render();
     virtual void run_task();
     s8 state;
-    u8 vibration;          // the vibration option (entry 4) as last shown
+    u8 vibration; // the vibration option (entry 4) as last shown
     u8 pad_1e[0x2];
     s32 client_id;
     TWindowMainMenu *parent;
-    TWindowMenu *menu;     // the option list create_option_menu_window makes
-    TWindowCheckBox *value_window;      // the value window create_option_value_window opens for the selected option
+    TWindowMenu *menu;             // the option list create_option_menu_window makes
+    TWindowCheckBox *value_window; // the value window create_option_value_window opens for the selected option
 };
+
 LAYOUT_ASSERT(TWindowSubOption_size, sizeof(TWindowSubOption) == 0x30);
 
 #endif

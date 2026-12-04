@@ -29,6 +29,7 @@ public:
     void init_slot_entries(TAdSelectTxtLayout *layout, s32 value);
     virtual void run_task();
     virtual void render();
+
 public:
     void reset_slots(TAdSelectTxtLayout *layout, s32 value);
 

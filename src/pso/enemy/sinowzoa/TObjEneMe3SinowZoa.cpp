@@ -84,7 +84,7 @@
 // load_resources fills these per kind (0 and 1) from register_boss,
 // dispatch_shared_handler_b, register_object and
 // dispatch_shared_handler_a.
-Vec me3_sinow_zoa_zero_vector;  // zeroed by the resource loader, never read
+Vec me3_sinow_zoa_zero_vector; // zeroed by the resource loader, never read
 player_stats *me3_sinow_zoa_base_params_by_variant[2];
 AttackParams *me3_sinow_zoa_attack_params_by_variant[2];
 ActorParamBlock *me3_sinow_zoa_resistance_params_by_variant[2];
@@ -95,34 +95,32 @@ NJS_TEXLIST me3_sinow_zoa_alternate_texture_list;
 Vec me3_sinow_zoa_body_node_position;
 u32 *me3_sinow_zoa_material_color_pointers[4];
 
-BmlResource * me3_sinow_zoa_bml_resource;
+BmlResource *me3_sinow_zoa_bml_resource;
 s32 me3_sinow_zoa_render_node_index;
-TBreakUpMdlData * me3_sinow_zoa_breakup_model;
-
-
-
-
+TBreakUpMdlData *me3_sinow_zoa_breakup_model;
 
 EnemyMoveParams TObjEneMe3SinowZoa_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody sinow_zoa_collision_parts = { { 0.0f, 0.0f, 0.0f }, 12.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f };
 const char *bm_ene_me3_shinowa_zoa_model_names[] = {
-    sinow_zoa_model, NULL,
+    sinow_zoa_model,
+    NULL,
 };
 const char *bm_ene_me3_shinowa_zoa_motion_names[] = {
-    sinow_zoa_t_wait_motion, sinow_zoa_apper_motion, sinow_zoa_backstep_motion, sinow_zoa_bareta_motion,
-    sinow_zoa_damage_motion, sinow_zoa_death_motion, sinow_zoa_f_attack_motion, sinow_zoa_sword_motion,
-    sinow_zoa_transform_motion, sinow_zoa_wait_motion, sinow_zoa_walk_motion, NULL,
+    sinow_zoa_t_wait_motion,    sinow_zoa_apper_motion, sinow_zoa_backstep_motion, sinow_zoa_bareta_motion,
+    sinow_zoa_damage_motion,    sinow_zoa_death_motion, sinow_zoa_f_attack_motion, sinow_zoa_sword_motion,
+    sinow_zoa_transform_motion, sinow_zoa_wait_motion,  sinow_zoa_walk_motion,     NULL,
 };
 BmlResourceDescriptor bm_ene_me3_shinowa_zoa_resource_descriptor = {
     sinow_zoa_bml, bm_ene_me3_shinowa_zoa_model_names, bm_ene_me3_shinowa_zoa_motion_names, 1, 11,
 };
 const char *bm_ene_me3_zoa_low_model_names[] = {
-    sinow_zoa_low_model, NULL,
+    sinow_zoa_low_model,
+    NULL,
 };
 const char *bm_ene_me3_zoa_low_motion_names[] = {
-    sinow_zoa_t_wait_motion, sinow_zoa_apper_motion, sinow_zoa_backstep_motion, sinow_zoa_bareta_motion,
-    sinow_zoa_damage_motion, sinow_zoa_death_motion, sinow_zoa_f_attack_motion, sinow_zoa_sword_motion,
-    sinow_zoa_transform_motion, sinow_zoa_wait_motion, sinow_zoa_walk_motion, NULL,
+    sinow_zoa_t_wait_motion,    sinow_zoa_apper_motion, sinow_zoa_backstep_motion, sinow_zoa_bareta_motion,
+    sinow_zoa_damage_motion,    sinow_zoa_death_motion, sinow_zoa_f_attack_motion, sinow_zoa_sword_motion,
+    sinow_zoa_transform_motion, sinow_zoa_wait_motion,  sinow_zoa_walk_motion,     NULL,
 };
 BmlResourceDescriptor bm_ene_me3_zoa_low_resource_descriptor = {
     sinow_zoa_low_bml, bm_ene_me3_zoa_low_model_names, bm_ene_me3_zoa_low_motion_names, 1, 11,
@@ -172,7 +170,8 @@ void TObjEneMe3SinowZoa::load_resources() {
         copy_ginja_texture_entry(&me3_sinow_zoa_alternate_texture_list.textures[i], &src->textures[i]);
     }
     for (i = 0; i < 3; i++) {
-        me3_sinow_zoa_alternate_texture_list.textures[i].texture = me3_sinow_zoa_alternate_texture_list.textures[i + 3].texture;
+        me3_sinow_zoa_alternate_texture_list.textures[i].texture =
+            me3_sinow_zoa_alternate_texture_list.textures[i + 3].texture;
     }
     for (i = 0; i < 2; i++) {
         me3_sinow_zoa_base_params_by_variant[i] = register_boss(sinow_zoa_base_param_ids[i]);
@@ -184,7 +183,8 @@ void TObjEneMe3SinowZoa::load_resources() {
         me3_sinow_zoa_resistance_params_by_variant[i] = register_object(sinow_zoa_resistance_param_ids[i]);
     }
     for (i = 0; i < 2; i++) {
-        me3_sinow_zoa_kind_param_tbls[i] = (TObjEneMe3SinowZoaParams *)dispatch_shared_handler_a(sinow_zoa_kind_param_ids[i]);
+        me3_sinow_zoa_kind_param_tbls[i] =
+            (TObjEneMe3SinowZoaParams *)dispatch_shared_handler_a(sinow_zoa_kind_param_ids[i]);
     }
     params = me3_sinow_zoa_kind_param_tbls[0];
     set_entry_value_clamped(7, params->sword_motion_speed);
@@ -220,16 +220,22 @@ void TObjEneMe3SinowZoa::load_resources() {
         info.motions = me3_sinow_zoa_bml_resource->motions;
         NpcAnimationBinding info_b = sinow_zoa_attack_binding_desc_b;
         info_b.motions = me3_sinow_zoa_bml_resource->motions;
-        TObjNpcEnemy::register_animated_chunk(0x49, me3_sinow_zoa_bml_resource->models->model, me3_sinow_zoa_bml_resource->models->texlist, &info, 12.0f, 0.0f);
-        TObjNpcEnemy::register_animated_chunk(0x4A, me3_sinow_zoa_bml_resource->models->model, &me3_sinow_zoa_alternate_texture_list, &info, 12.0f, 0.0f);
-        TObjNpcEnemy::register_animated_chunk(0x4B, me3_sinow_zoa_bml_resource->models->model, me3_sinow_zoa_bml_resource->models->texlist, &info_b, 12.0f, 0.0f);
-        TObjNpcEnemy::register_animated_chunk(0x4C, me3_sinow_zoa_bml_resource->models->model, &me3_sinow_zoa_alternate_texture_list, &info_b, 12.0f, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0x49, me3_sinow_zoa_bml_resource->models->model,
+                                              me3_sinow_zoa_bml_resource->models->texlist, &info, 12.0f, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0x4A, me3_sinow_zoa_bml_resource->models->model,
+                                              &me3_sinow_zoa_alternate_texture_list, &info, 12.0f, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0x4B, me3_sinow_zoa_bml_resource->models->model,
+                                              me3_sinow_zoa_bml_resource->models->texlist, &info_b, 12.0f, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0x4C, me3_sinow_zoa_bml_resource->models->model,
+                                              &me3_sinow_zoa_alternate_texture_list, &info_b, 12.0f, 0.0f);
     }
 }
 
 extern "C" {
 
-void *TObjEneMe3SinowZoa::create_real(EnemyPlacement *set_data) { return TObjEneMe3SinowZoaReal::create_instance(set_data); }
+void *TObjEneMe3SinowZoa::create_real(EnemyPlacement *set_data) {
+    return TObjEneMe3SinowZoaReal::create_instance(set_data);
+}
 
 void TObjEneMe3SinowZoa::free_resources() {
     if (me3_sinow_zoa_breakup_model != NULL) {
@@ -252,7 +258,6 @@ void TObjEneMe3SinowZoa::set_entry_value_clamped(s32 index, f32 speed) {
     }
     me3_sinow_zoa_animation_descriptors[index].speed = speed;
 }
-
 }
 
 TObjEneMe3SinowZoa::TObjEneMe3SinowZoa(TObject *parent) : TObjEneDD_ST(parent) {
@@ -273,7 +278,8 @@ void TObjEneMe3SinowZoaReal::init_enemy() {
     this->set_motion_list(me3_sinow_zoa_bml_resource->motions);
     set_animation((this->requested_action));
     kind = this->kind_index;
-    reset_hp(me3_sinow_zoa_base_params_by_variant[kind], me3_sinow_zoa_attack_params_by_variant[kind], me3_sinow_zoa_resistance_params_by_variant[kind]);
+    reset_hp(me3_sinow_zoa_base_params_by_variant[kind], me3_sinow_zoa_attack_params_by_variant[kind],
+             me3_sinow_zoa_resistance_params_by_variant[kind]);
     this->add_machine_attribute();
     movementParameters = &TObjEneMe3SinowZoa_init_params;
     this->wall_reach = 10.0f;
@@ -286,7 +292,7 @@ void TObjEneMe3SinowZoaReal::init_enemy() {
     this->body_offset_y = 0.0f;
     material_color = 0;
     this->attack_count = 0;
-    this->saved_evp = (s16) this->evp;
+    this->saved_evp = (s16)this->evp;
     fade.reset_obstruction_fade();
     this->state_step = 0;
     this->state_timer = 0;
@@ -331,7 +337,7 @@ void TObjEneMe3SinowZoa::run_task() {
     this->update_body_colliders();
     flags = this->behavior_flags;
     if (flags & 0x40000) {
-        this->behavior_flags = (s32) (flags & 0xFFFBFFFF);
+        this->behavior_flags = (s32)(flags & 0xFFFBFFFF);
     } else {
         submit_default_cursor_candidate();
     }
@@ -355,7 +361,7 @@ void TObjEneMe3SinowZoa::update_stealth_fade() {
                 clear_player_status_flag(0, 0x08000000);
             }
         }
-        if ((s16) this->mode == 17) {
+        if ((s16)this->mode == 17) {
             transition_enemy_state(18);
         }
     } else {
@@ -374,9 +380,13 @@ void TObjEneMe3SinowZoa::update_stealth_fade() {
     }
 }
 
-void TObjEneMe3SinowZoa::refresh_target() {  }
+void TObjEneMe3SinowZoa::refresh_target() {}
 
-void TObjEneMe3SinowZoa::run_death_reaction() { if (this->mode != 15) { transition_enemy_state(15); } }
+void TObjEneMe3SinowZoa::run_death_reaction() {
+    if (this->mode != 15) {
+        transition_enemy_state(15);
+    }
+}
 
 void TObjEneMe3SinowZoa::run_hit_reaction() {
     if (this->behavior_flags & 1) {
@@ -384,12 +394,12 @@ void TObjEneMe3SinowZoa::run_hit_reaction() {
         if ((this->stealthed == 1) && (random_ratio() <= this->stealth_off_chance)) {
             transition_enemy_state(18);
         }
-    } else if ((s16) this->mode != 14) {
+    } else if ((s16)this->mode != 14) {
         transition_enemy_state(14);
     }
 }
 
-void TObjEneMe3SinowZoa::run_miss_reaction() {  }
+void TObjEneMe3SinowZoa::run_miss_reaction() {}
 
 void TObjEneMe3SinowZoa::copy_pos_with_height_offset() {
     VecCopy(&body_center, &position);
@@ -401,9 +411,15 @@ void TObjEneMe3SinowZoa::update_body_colliders() {
     bodies->offset.y = this->body_center.y - this->position.y;
 }
 
-void TObjEneMe3SinowZoa::set_intangible() { TObjEneDD::set_intangible(); add_immunity_flags(0x26); }
+void TObjEneMe3SinowZoa::set_intangible() {
+    TObjEneDD::set_intangible();
+    add_immunity_flags(0x26);
+}
 
-void TObjEneMe3SinowZoa::clear_intangible() { TObjEneDD::clear_intangible(); remove_immunity_flags(0x26); }
+void TObjEneMe3SinowZoa::clear_intangible() {
+    TObjEneDD::clear_intangible();
+    remove_immunity_flags(0x26);
+}
 
 void TObjEneMe3SinowZoa::setup_move_bounds() {
     if (starts_stealthed()) {
@@ -421,7 +437,7 @@ void TObjEneMe3SinowZoa::setup_move_bounds() {
     this->stealth_on_chance = 0.3f + this->parameters[1];
     this->stealth_off_chance = 0.1f + this->parameters[4];
     this->warp_chance = 0.5f + this->parameters[3];
-    this->texture_variant = (s32) this->variant;
+    this->texture_variant = (s32)this->variant;
 }
 
 f32 TObjEneMe3SinowZoa::get_node_height() {
@@ -474,7 +490,8 @@ s32 TObjEneMe3SinowZoa::is_in_sword_range(f32) {
     if (destination_distance > 25.0f) {
         return 0;
     }
-    facing = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
+    facing = __fmadds(destination_direction.x, sin_table_lookup(rotation.y),
+                      destination_direction.z * cos_table_lookup(rotation.y));
     if (facing < cos_table_lookup(0x1E00)) {
         return 0;
     }
@@ -510,7 +527,7 @@ void TObjEneMe3SinowZoa::attack_and_unequip() {
     }
 }
 
-void TObjEneMe3SinowZoa::update_player_state_default() {  }
+void TObjEneMe3SinowZoa::update_player_state_default() {}
 
 s32 TObjEneMe3SinowZoa::is_target_in_range() {
     f32 distance;
@@ -519,14 +536,15 @@ s32 TObjEneMe3SinowZoa::is_target_in_range() {
     in_range = 0;
     if (!(this->behavior_flags & 0x10000)) {
         distance = this->destination_distance;
-        if ((distance > 50.0f) && (distance < 150.0f) && (this->check_body_collision_at(this->rotation.y, distance - 20.0f) == 0)) {
+        if ((distance > 50.0f) && (distance < 150.0f) &&
+            (this->check_body_collision_at(this->rotation.y, distance - 20.0f) == 0)) {
             in_range = 1;
         }
     }
     return in_range;
 }
 
-void TObjEneMe3SinowZoa::select_next_attack_state() {  }
+void TObjEneMe3SinowZoa::select_next_attack_state() {}
 
 s32 TObjEneMe3SinowZoa::try_run_effect_m6() {
     if (this->behavior_flags & 4) {
@@ -544,9 +562,9 @@ s32 TObjEneMe3SinowZoa::try_run_effect_m7() {
     return 0;
 }
 
-void TObjEneMe3SinowZoa::on_target_lost() {  }
+void TObjEneMe3SinowZoa::on_target_lost() {}
 
-void TObjEneMe3SinowZoa::apply_effect_pair() {  }
+void TObjEneMe3SinowZoa::apply_effect_pair() {}
 
 void TObjEneMe3SinowZoa::update_distance_state() {
     f32 thr = 30.0f;
@@ -570,12 +588,14 @@ s32 TObjEneMe3SinowZoa::starts_stealthed() {
 
 s32 TObjEneMe3SinowZoa::is_outside_visible_range() {
     u8 r = 0;
-    if (parameters[0] < 1.0f ||
-        (parameters[0] >= 2.0f && parameters[0] < 3.0f)) r = 1;
+    if (parameters[0] < 1.0f || (parameters[0] >= 2.0f && parameters[0] < 3.0f))
+        r = 1;
     return r;
 }
 
-s32 TObjEneMe3SinowZoa::acquire_target(f32 range) { return select_and_apply_target(range); }
+s32 TObjEneMe3SinowZoa::acquire_target(f32 range) {
+    return select_and_apply_target(range);
+}
 
 s32 TObjEneMe3SinowZoa::is_alternate_variant() {
     u8 r = this->texture_variant >= 1;
@@ -599,11 +619,19 @@ void TObjEneMe3SinowZoa::cast_technique() {
     lv = TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level);
     if (is_alternate_variant()) {
         if (game_difficulty_selection == 3) {
-            TTecSifta::create(this, &position, TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
-            TTecDeband::create(this, &position, TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+            TTecSifta::create(
+                this, &position,
+                TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+            TTecDeband::create(
+                this, &position,
+                TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
         } else {
-            TTecZarua::create_instance(this, &position, &position, TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
-            TTecJelin::create(this, &position, &position, TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+            TTecZarua::create_instance(
+                this, &position, &position,
+                TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
+            TTecJelin::create(
+                this, &position, &position,
+                TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
         }
     } else {
         TTecResta::create(this, &position, lv);
@@ -801,7 +829,8 @@ void TObjEneMe3SinowZoa::state_chase(s32 mode) {
         if (this->update_linked_position(200.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
-            this->state_values[0] = __fmadds(this->destination_direction.x, sin_table_lookup(this->rotation.y), this->destination_direction.z * cos_table_lookup(this->rotation.y));
+            this->state_values[0] = __fmadds(this->destination_direction.x, sin_table_lookup(this->rotation.y),
+                                             this->destination_direction.z * cos_table_lookup(this->rotation.y));
             if (this->state_values[0] < cos_table_lookup(0x1000)) {
                 this->turn_toward_target_direction(1280);
                 this->update_ground_contact();
@@ -971,7 +1000,7 @@ void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
         this->clear_intangible();
         this->behavior_flags &= 0xFFEFFFF8;
         this->destination_distance = 300.0f;
-        this->move_speed = (f32) me3_sinow_zoa_kind_param_tbls[this->kind_index]->walk_speed;
+        this->move_speed = (f32)me3_sinow_zoa_kind_param_tbls[this->kind_index]->walk_speed;
         this->state_values[0] = 0.0f;
         return;
     case 3:
@@ -995,7 +1024,8 @@ void TObjEneMe3SinowZoa::state_chase_target(s32 mode) {
             this->enemy_copy_target_destination();
             this->update_velocity();
             spawn_footstep_effects();
-            this->state_values[0] = __fmadds(this->destination_direction.x, sin_table_lookup(this->rotation.y), this->destination_direction.z * cos_table_lookup(this->rotation.y));
+            this->state_values[0] = __fmadds(this->destination_direction.x, sin_table_lookup(this->rotation.y),
+                                             this->destination_direction.z * cos_table_lookup(this->rotation.y));
             if (this->state_values[0] < cos_table_lookup(0x1000)) {
                 this->turn_toward_target_direction(1280);
                 this->update_ground_contact();
@@ -1045,7 +1075,8 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
             if (validate_target() != 0) {
                 this->enemy_copy_target_destination();
                 this->update_velocity();
-                target = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+                target =
+                    (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
             } else {
                 target = this->rotation.y;
             }
@@ -1115,7 +1146,8 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
                 play_sound_effect(0x4003A82A, &this->position, 0, 0);
                 this->check_and_notify();
             }
-            this->move_with_wall_slide_commit(this->destination_direction.x, this->destination_direction.z, this->state_values[0]);
+            this->move_with_wall_slide_commit(this->destination_direction.x, this->destination_direction.z,
+                                              this->state_values[0]);
             break;
         case 5:
             if (this->frame > 15.0f && this->fade.decay_value_toward_floor() != 0) {
@@ -1133,7 +1165,8 @@ void TObjEneMe3SinowZoa::state_f_attack(s32 mode) {
                 }
             }
             this->state_values[0] *= 0.85f;
-            this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z, this->state_values[0]);
+            this->move_with_wall_slide_on_ground(this->destination_direction.x, this->destination_direction.z,
+                                                 this->state_values[0]);
             this->check_collisions();
             break;
         }
@@ -1189,7 +1222,8 @@ void TObjEneMe3SinowZoa::state_sword(s32 mode) {
                 if (validate_target() != 0) {
                     this->enemy_copy_target_destination();
                     this->update_velocity();
-                    target_angle = (s32) (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+                    target_angle = (s32)(RADIANS_TO_ANGLE *
+                                         atan2_float(this->destination_direction.x, this->destination_direction.z));
                 } else {
                     target_angle = this->rotation.y;
                 }
@@ -1202,7 +1236,8 @@ void TObjEneMe3SinowZoa::state_sword(s32 mode) {
             cur_frame = this->frame;
             if (cur_frame >= 0.0f && cur_frame <= 5.0f) {
                 TObjEneMe3SinowZoaParams *rec = me3_sinow_zoa_kind_param_tbls[this->kind_index];
-                this->move_to_shot_position(this->destination_direction.x, this->destination_direction.z, rec->sword_lunge_speed);
+                this->move_to_shot_position(this->destination_direction.x, this->destination_direction.z,
+                                            rec->sword_lunge_speed);
             } else {
                 this->update_ground_contact();
             }
@@ -1236,7 +1271,6 @@ void TObjEneMe3SinowZoa::state_sword(s32 mode) {
     }
 }
 
-
 void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
     s32 zero;
 
@@ -1252,7 +1286,8 @@ void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
         if (this->acquire_target(200.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
-            this->backstep_angle = (s32) (RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+            this->backstep_angle =
+                (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
             if (this->check_body_collision_at(this->backstep_angle + ANGLE_DEGREES(180), 80.0f) == 0) {
                 this->destination_direction.x *= -1.0f;
                 this->destination_direction.z *= -1.0f;
@@ -1303,7 +1338,8 @@ void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
                 play_sound_effect(0x4003A82A, &this->position, 0, 0);
                 this->check_and_notify();
             }
-            this->move_clamped_on_ground(this->destination_direction.x, this->destination_direction.z, this->move_speed);
+            this->move_clamped_on_ground(this->destination_direction.x, this->destination_direction.z,
+                                         this->move_speed);
             return;
         case 2:
             if (this->test_motion_held()) {
@@ -1320,7 +1356,6 @@ void TObjEneMe3SinowZoa::state_backstep(s32 mode) {
         break;
     }
 }
-
 
 void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
     switch (mode) {
@@ -1375,9 +1410,13 @@ void TObjEneMe3SinowZoa::state_cast_technique(s32 mode) {
         case 3:
             (this->state_timer)++;
             if ((this->state_timer) == 5) {
-                TTecSifta::create(this, &this->position, TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
+                TTecSifta::create(this, &this->position,
+                                  TObjEneDD::clamp_frame_index(
+                                      me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
             } else if ((this->state_timer) == 10) {
-                TTecDeband::create(this, &this->position, TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
+                TTecDeband::create(this, &this->position,
+                                   TObjEneDD::clamp_frame_index(
+                                       me3_sinow_zoa_kind_param_tbls[(this->kind_index)]->support_tech_level));
                 if ((this->behavior_flags) & 0x100000) {
                     (this->state_step) = 4;
                 } else {
@@ -1539,8 +1578,8 @@ void TObjEneMe3SinowZoa::state_death(s32 mode) {
             if (this->state_timer >= 20) {
                 this->state_step = 2;
                 this->behavior_flags |= 2;
-                create_breakup_mdl(me3_sinow_zoa_breakup_model, &sinow_zoa_breakup_params,
-                                   this->texlist, &this->position, this->rotation.y);
+                create_breakup_mdl(me3_sinow_zoa_breakup_model, &sinow_zoa_breakup_params, this->texlist,
+                                   &this->position, this->rotation.y);
                 VecCopy(&p, &this->position);
                 p.x = __fmadds(20.0f, sin_table_lookup(this->rotation.y), p.x);
                 p.z = __fmadds(20.0f, cos_table_lookup(this->rotation.y), p.z);
@@ -1730,10 +1769,14 @@ void TObjEneMe3SinowZoa::render() {
     }
     end_effect_render();
 }
-
 }
 
-void TObjEneMe3SinowZoa::setup_move() { if (get_target_info() != 0) { setup_move_bounds(); init_variant(); } }
+void TObjEneMe3SinowZoa::setup_move() {
+    if (get_target_info() != 0) {
+        setup_move_bounds();
+        init_variant();
+    }
+}
 
 extern "C" {
 
@@ -1914,6 +1957,7 @@ inline s32 TObjEneMe3SinowZoa::approach_destination() {
     this->body_center.y += 5.0f;
     return enemy_turn_toward_dest(this->movementParameters->turn_speed);
 }
+
 inline s32 TObjEneMe3SinowZoa::seek_destination(Vec *diff) {
     s32 angle;
     if (select_enemy_destination(this, this->destination, 1) != 0) {
@@ -2007,9 +2051,13 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
                 }
                 if (angle < this->attack_params->attack_angle / 2 && this->current_target != NULL) {
                     if (game_difficulty_selection == 3) {
-                        TTecRaBarta::create(this, (&out), (&this->position), TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
+                        TTecRaBarta::create(this, (&out), (&this->position),
+                                            TObjEneDD::clamp_frame_index(
+                                                me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
                     } else {
-                        TTecGiBarta::create_ex(this, &out, this->rotation.y, TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
+                        TTecGiBarta::create_ex(this, &out, this->rotation.y,
+                                               TObjEneDD::clamp_frame_index(
+                                                   me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));
                     }
                 } else if (this->behavior_flags & 0x100000) {
                     this->state_step = 4;
@@ -2073,7 +2121,8 @@ s32 TObjEneMe3SinowZoa::check_move_collision(const Vec *pos) {
     return r;
 }
 
-f32 TObjEneMe3SinowZoa::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32, s32) {
+f32 TObjEneMe3SinowZoa::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider,
+                                              s32, s32) {
     f32 damage = TObjChara::receive_direct_attack(source, payload, collider, -1, -1);
     if (this->stealthed == 1 && random_ratio() <= this->stealth_off_chance) {
         transition_enemy_state(18);
@@ -2096,12 +2145,15 @@ TObjEneMe3SinowZoaReal::TObjEneMe3SinowZoaReal(TObject *parent, EnemyPlacement *
     dispatch_action(mode, 4);
 }
 
-TObjEneMe3SinowZoaReal::~TObjEneMe3SinowZoaReal() {
+TObjEneMe3SinowZoaReal::~TObjEneMe3SinowZoaReal() {}
+
+void TObjEneMe3SinowZoaReal::run_death_reaction() {
+    TObjEneMe3SinowZoa::run_death_reaction();
 }
 
-void TObjEneMe3SinowZoaReal::run_death_reaction() { TObjEneMe3SinowZoa::run_death_reaction(); }
-
-void TObjEneMe3SinowZoaReal::run_hit_reaction() { TObjEneMe3SinowZoa::run_hit_reaction(); }
+void TObjEneMe3SinowZoaReal::run_hit_reaction() {
+    TObjEneMe3SinowZoa::run_hit_reaction();
+}
 
 void TObjEneMe3SinowZoaReal::select_next_attack_state() {
     this->attack_count = this->attack_count + 1;
@@ -2112,7 +2164,7 @@ void TObjEneMe3SinowZoaReal::select_next_attack_state() {
     transition_enemy_state(6);
 }
 
-void TObjEneMe3SinowZoaReal::on_target_lost() {  }
+void TObjEneMe3SinowZoaReal::on_target_lost() {}
 
 void TObjEneMe3SinowZoa::spawn_footstep_effects() {
     if (this->is_passing_frame(12.0f) || this->is_passing_frame(28.0f)) {
@@ -2154,7 +2206,8 @@ s32 TObjEneMe3SinowZoa::check_floor_contact(const Vec *origin) {
             play_ground_contact_sound(&this->position);
             p = spawn_particle_effect(&hit->contact[2].point, 73);
             if (p != 0) {
-                attach_particle_model(p, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
+                attach_particle_model(p, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1,
+                                      1.0f);
             }
             spawn_particle_effect(&hit->contact[2].point, 164);
             return 1;
@@ -2163,7 +2216,8 @@ s32 TObjEneMe3SinowZoa::check_floor_contact(const Vec *origin) {
             play_ground_contact_sound(&this->position);
             p = spawn_particle_effect(&hit->contact[3].point, 73);
             if (p != 0) {
-                attach_particle_model(p, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
+                attach_particle_model(p, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1,
+                                      1.0f);
             }
             spawn_particle_effect(&hit->contact[3].point, 164);
             return 1;
@@ -2171,5 +2225,4 @@ s32 TObjEneMe3SinowZoa::check_floor_contact(const Vec *origin) {
     }
     return 0;
 }
-
 }

@@ -36,7 +36,7 @@ s32 has_nonfinite_position(f32 *xz) {
     if (is_float_nonfinite(xz[0]) || is_float_nonfinite(xz[1])) {
         result = 1;
     }
-    return (u8) result;
+    return (u8)result;
 }
 
 // The validators pass the two packed floats of a position subcommand (x, z).

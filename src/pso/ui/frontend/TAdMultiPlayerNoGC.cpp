@@ -24,11 +24,10 @@ NJS_TEXLIST *player_ad_texture_list_ptr;
 void update_menu_cursor_selection() {
     update_menu_cursor();
     const char *names[5] = {
-        "f128_player_ad", "f128_player_ad_eng", "f128_player_ad_eng",
-        "f128_player_ad_eng", "f128_player_ad_eng",
+        "f128_player_ad", "f128_player_ad_eng", "f128_player_ad_eng", "f128_player_ad_eng", "f128_player_ad_eng",
     };
     NJS_TEXLIST *lists[5] = {
-        &player_ad_texture_list, &player_ad_eng_texture_list, &player_ad_eng_texture_list,
+        &player_ad_texture_list,     &player_ad_eng_texture_list, &player_ad_eng_texture_list,
         &player_ad_eng_texture_list, &player_ad_eng_texture_list,
     };
     NJS_TEXLIST *list = lists[current_language];
@@ -43,8 +42,7 @@ void free_global_object() {
     }
 }
 
-TAdMultiPlayerNoGC::TAdMultiPlayerNoGC(TObject *parent, s32 player_count, u32 slot, u32 player_no)
-    : TObject(parent) {
+TAdMultiPlayerNoGC::TAdMultiPlayerNoGC(TObject *parent, s32 player_count, u32 slot, u32 player_no) : TObject(parent) {
     m_name = TAdMultiPlayerNoGC::name;
     switch (player_count) {
     case 2:

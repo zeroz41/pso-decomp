@@ -34,7 +34,9 @@ TObjMistCtrl::~TObjMistCtrl() {
     }
 }
 
-void TObjMistCtrl::run_task() { follow_camera(); }
+void TObjMistCtrl::run_task() {
+    follow_camera();
+}
 
 // Keeps the mist particles 60 units in front of the camera.
 void TObjMistCtrl::follow_camera() {

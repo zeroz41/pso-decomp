@@ -11,12 +11,12 @@ struct NJS_TEXLIST;
 // One slot of TObjNpcEnemy::entry_table (0x24 B), filled by the register functions
 // below and read by TObjNpcEnemy::set_npc_data, which copies its fields into the NPC.
 struct TObjNpcEnemyEntry {
-    s16 id;            // 0 marks a free slot; slots are sorted by id
-    u16 kind;          // 0 chunk model, 1 animated chunk, 2 Ginja model, 3 animated Ginja, 4 empty
-    f32 y_offset;      // render height above the object (translate_matrix y)
+    s16 id;       // 0 marks a free slot; slots are sorted by id
+    u16 kind;     // 0 chunk model, 1 animated chunk, 2 Ginja model, 3 animated Ginja, 4 empty
+    f32 y_offset; // render height above the object (translate_matrix y)
     NJS_OBJECT *model;
     NJS_TEXLIST *texlist;
-    f32 radius;        // copied to the first collision body radius
+    f32 radius; // copied to the first collision body radius
     NpcAnimationBinding animation;
 
     void reset();

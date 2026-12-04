@@ -23,11 +23,15 @@
 #include <ginja/MatrixOps.h>
 #include "AngleUnits.h"
 
-void TItemWeaponInfernoBazooka::emit_marker_effects() { recoil_state = 1; }
+void TItemWeaponInfernoBazooka::emit_marker_effects() {
+    recoil_state = 1;
+}
 
 TItemWeaponInfernoBazooka::~TItemWeaponInfernoBazooka() {}
 
-void expire_weapon_casing(TObject *p) { p->queue_destruction(); }
+void expire_weapon_casing(TObject *p) {
+    p->queue_destruction();
+}
 
 TWeaponCasing::~TWeaponCasing() {}
 
@@ -72,7 +76,6 @@ void TItemWeaponInfernoBazooka::update_weapon() {
     }
 }
 
-
 void TItemWeaponInfernoBazooka::transform_model_node() {
     if (get_model_node_counter() == 1) {
         translate_matrix(0, 0.0f, -1.0f * barrel_offset, 0.0f);
@@ -81,7 +84,9 @@ void TItemWeaponInfernoBazooka::transform_model_node() {
 
 #pragma push
 #pragma opt_common_subs off
-TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *velocity, s32 *rotation) : TObject(parent) {
+
+TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *velocity, s32 *rotation)
+    : TObject(parent) {
     item_id = item->get_item_id();
     VecCopy(&this->position, position);
     copy_xyz(&rotation_x, rotation);
@@ -90,6 +95,7 @@ TWeaponCasing::TWeaponCasing(TObject *parent, TItem *item, Vec *position, Vec *v
     this->velocity.y *= __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.5f);
     this->velocity.z *= __fmadds(0.5f, (1.0f / 32768.0f) * (f32)rand(), 0.5f);
 }
+
 #pragma pop
 
 void TWeaponCasing::run_task() {
@@ -100,7 +106,6 @@ void TWeaponCasing::run_task() {
     vec3_add_to(&position, &velocity);
     velocity.y += -0.2f;
 }
-
 
 void TWeaponCasing::render() {
     NJS_OBJECT *child;
@@ -122,11 +127,11 @@ void TWeaponCasing::render() {
     }
 }
 
-
 void launch_weapon_casing(TObject *parent, TItemWeapon *item, s32 joint, Vec *velocity, s32 *angle) {
     Vec joint_pos;
     TObject *object;
-    if ((parent != NULL) && (item != NULL) && (velocity != NULL) && (angle != NULL) && (item->get_joint_position(joint, &joint_pos) != 0)) {
+    if ((parent != NULL) && (item != NULL) && (velocity != NULL) && (angle != NULL) &&
+        (item->get_joint_position(joint, &joint_pos) != 0)) {
         object = new TWeaponCasing(parent, item, &joint_pos, velocity, angle);
         TItemAttacker::spawn_item_timer(object, (ItemTimerCallback)expire_weapon_casing, 15);
     }
@@ -139,4 +144,3 @@ void spawn_weapon_casing(TObject *parent, TItem *item, Vec *pos, Vec *velocity, 
         TItemAttacker::spawn_item_timer(p, (ItemTimerCallback)expire_weapon_casing, 15);
     }
 }
-

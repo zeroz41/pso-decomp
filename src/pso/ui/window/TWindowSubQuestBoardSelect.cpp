@@ -28,37 +28,43 @@
 const char *TWindowSubQuestBoardSelect::class_name = "TWindowSubQuestBoardSelect";
 
 SubQuestBoardSelectWindowLayout window_sub_quest_board_select_layout_entries = {
-    8, 1,
+    8,
+    1,
     {
-        {3, {210.0f, 6.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-        {3, {385.0f, 53.0f}, 0.5f, 0xFFFFFFFF, 2, NULL},
+        { 3, { 210.0f, 6.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 385.0f, 53.0f }, 0.5f, 0xFFFFFFFF, 2, NULL },
     },
     {
-        {6, {39.0f, 97.0f}, {56.0f, 56.0f}, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4},
-        {6, {103.0f, 97.0f}, {56.0f, 56.0f}, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4},
-        {6, {167.0f, 97.0f}, {56.0f, 56.0f}, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4},
-        {6, {231.0f, 97.0f}, {56.0f, 56.0f}, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4},
-        {6, {295.0f, 97.0f}, {56.0f, 56.0f}, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4},
-        {6, {392.0f, 97.0f}, {56.0f, 56.0f}, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4},
+        { 6, { 39.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { 6, { 103.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { 6, { 167.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { 6, { 231.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { 6, { 295.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
+        { 6, { 392.0f, 97.0f }, { 56.0f, 56.0f }, 151.0f, 0.0f, 0.5f, -1, &hud_texlist, 2, 4 },
     },
 };
 WindowDescriptor TWindowSubQuestBoardSelect::window_parameters = {
-    {434.0f, 184.0f}, 50150.0f, &window_sub_quest_board_select_layout_entries, 3,
+    { 434.0f, 184.0f },
+    50150.0f,
+    &window_sub_quest_board_select_layout_entries,
+    3,
 };
 #pragma push
 #pragma fp_contract on
 
-TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect() : TWindowBase((u8 *)&TWindowSubQuestBoardSelect::window_parameters, (s16)(4), (u8 *)(get_window_layout_position(112))) {
+TWindowSubQuestBoardSelect::TWindowSubQuestBoardSelect()
+    : TWindowBase((u8 *)&TWindowSubQuestBoardSelect::window_parameters, (s16)(4),
+                  (u8 *)(get_window_layout_position(112))) {
     f32 title_width;
     WindowTextEntry *entry_0;
     WindowHeading *heading;
     m_name = TWindowSubQuestBoardSelect::class_name;
-    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(43), (s32)((s32) this->client_index));
+    heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(43), (s32)((s32)this->client_index));
     this->status_disp = heading;
     state_flags = 0;
     entry_0 = static_cast<WindowTextEntry *>(this->get_array_entry(0));
     set_text_entry_string(entry_0, (TQuestThread::get_quest_name()), 0);
-    title_width = (f32) calc_text_width(entry_0->get_text());
+    title_width = (f32)calc_text_width(entry_0->get_text());
     entry_0->x = FUSED_SUB_MUL(210.0f, 0.5f, title_width);
     slot = -1;
     update_slot_display_flags();
@@ -77,10 +83,12 @@ void TWindowSubQuestBoardSelect::run_task() {
     if (!this->is_open()) {
         this->select_next();
         handle_page_input();
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             this->handle_decide();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             this->handle_cancel();
         }
     }
@@ -99,10 +107,7 @@ void TWindowSubQuestBoardSelect::render() {
     draw_window_frame(ctx);
     status_disp->render(ctx);
     draw_selection_leader_line(ctx);
-    draw_visible_window_entries(
-        this,
-        &this->entry_list,
-        ctx);
+    draw_visible_window_entries(this, &this->entry_list, ctx);
 }
 
 void TWindowSubQuestBoardSelect::handle_page_input() {
@@ -110,7 +115,7 @@ void TWindowSubQuestBoardSelect::handle_page_input() {
     s8 d;
     if (!this->is_shortcut_active() &&
         (test_buttons_press_or_repeat((p = &controller_input_state.controllers[0]), 0xC0, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xC0, 6, 1))) {
+         test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xC0, 6, 1))) {
         play_sound_effect(0x54100, 0, 0, 0);
         d = 0;
         if (test_buttons_press_or_repeat(p, 0x80, 6, 1) ||
@@ -196,7 +201,6 @@ void TWindowSubQuestBoardSelect::draw_selection_leader_line(WindowDrawContext *c
     v[2].y = v[1].y;
     draw_color_lines(&d, 3, 0x10, depth);
 }
-
 }
 
 void TWindowSubQuestBoardSelect::select_next() {
@@ -206,7 +210,7 @@ void TWindowSubQuestBoardSelect::select_next() {
         do {
             this->slot = (this->slot + 1);
             slot = this->slot;
-            if ((s8) slot > 6) {
+            if ((s8)slot > 6) {
                 this->slot = (slot - 6);
             }
         } while (get_slot_flag(this->slot) == 0);
@@ -224,7 +228,7 @@ void TWindowSubQuestBoardSelect::update_slot_display_flags() {
     i = 0;
     do {
         slot_entry = static_cast<WindowTextEntry *>(get_array_entry(i + 2));
-        if (get_slot_flag((s8) i) == 0) {
+        if (get_slot_flag((s8)i) == 0) {
             slot_entry->flags |= 2;
         } else {
             no_slot_open = 0;
@@ -256,11 +260,11 @@ s32 TWindowSubQuestBoardSelect::get_slot_flag(s8 slot) {
 void TWindowSubQuestBoardSelect::update_slot_title() {
     char *str;
     WindowTextEntry *entry_1;
-    str = quest_board_handlers[(s8) this->slot].title;
+    str = quest_board_handlers[(s8)this->slot].title;
     entry_1 = static_cast<WindowTextEntry *>(this->get_array_entry(1));
     set_text_entry_string(entry_1, str, 0);
     entry_1->measure_text(100000.0f);
-    entry_1->x = (f32) (385.0f - entry_1->width);
+    entry_1->x = (f32)(385.0f - entry_1->width);
 }
 
 void TWindowCtrl::set_quest_board_open() {
