@@ -140,9 +140,11 @@ struct TObjEneMe1Gee : public TObjEneDD_ST {
     void state_melee_attack(s32 mode);
     void state_ranged_attack(s32 mode);
     void state_high_appear(s32 mode);
-    void release_from_formation();  // status_flags 0x100000 (orbit alone, no regroup) | 4 (order_attack); the leader sends it to every member at formation_state 9 (name inferred)
+    // status_flags 0x100000 (orbit alone, no regroup) | 4 (order_attack); the leader sends it to every member at formation_state 9 (name inferred)
+    void release_from_formation();
     void order_activation_now();
-    TObjChara *get_attacking_target();  // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
+    // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
+    TObjChara *get_attacking_target();
     s32 has_status_flag(s32 mask);
     int is_activated();
     void play_high_appear_sound();  // persistent sound 0x3BC16 each frame of the high appear climb (name inferred)

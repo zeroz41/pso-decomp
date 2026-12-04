@@ -206,7 +206,8 @@ struct TObjPlayer : public TObjChara {
     void setup_fresh_player_state(TPlyCharData *char_data);
     void init_class_flags(PlayerSyncRecord *record);
     void load_pending_actions_from_sync_record(u8 *record);
-    void load_pending_actions(TPlyCharData *record);  // restores pending_actions (and record_flags_hi) from a save record; apply_pending_action is the inverse
+    // restores pending_actions (and record_flags_hi) from a save record; apply_pending_action is the inverse
+    void load_pending_actions(TPlyCharData *record);
     s32 setup_control_role(s32);
     s32 is_target_in_facing_cone(Vec *target);
     void create_inventory();

@@ -66,7 +66,8 @@ void TTecRaBarta::spawn_effects(Vec *pos) {
         }
         if (rabarta_band_emitter_table[band].emitters[i].flags & 0x20) {
             u32 model = rabarta_band_emitter_table[band].emitters[i].flags >> 16;
-            if (pos && pos) {  // empty test carried over: only a two-term condition here keeps the model shift scheduled as built
+            // empty test carried over: only a two-term condition here keeps the model shift scheduled as built
+            if (pos && pos) {
             }
             attach_particle_model(emitters[i], get_bml_model(technique_effect_bml, model), technique_texture_list, 0, 0, 1.0f);
         }

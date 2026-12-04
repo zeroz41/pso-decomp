@@ -119,7 +119,8 @@ public:
     virtual int vfunc_73();
     virtual int vfunc_74();
     virtual int get_motion_count();
-    virtual BmlMotionEntry *get_current_motion_list(); // Motion list used when the player changes lobby animation state.
+    // Motion list used when the player changes lobby animation state.
+    virtual BmlMotionEntry *get_current_motion_list();
     virtual BmlMotionEntry *get_motion_list(s32 body_type);
     s32 load_motion(s32 set, s32 index, s32 size, s32 aram_addr);
     s32 load_action_motion_pairs(s32 set, s32 body_type, s32 motion_type);

@@ -187,7 +187,8 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     static void *create(EnemyPlacement *data);
     void set_random_param(Boss5GryphonMotionEntry *motion);  // the seed of the next lightning or dive
     void calc_params(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step);  // fills the circle view
-    void calc_product_and_ratio(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step);  // fills the flight turn and speed
+    // fills the flight turn and speed
+    void calc_product_and_ratio(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step);
     void calc_attack_params(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step);  // fills the flight view
     void calc_move_params(Boss5GryphonMotionEntry *motion, Boss5GryphonActionStep *step);  // fills the move view
     s32 get_random_sign(Boss5GryphonActionStep *step, s32 i);
@@ -199,7 +200,8 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     f32 random_float_in_table_range(Boss5GryphonActionStep *step, s32 i);
     s32 run_action_script_step(Boss5GryphonMotionEntry *out, Boss5GryphonActionStep *step);
     void init_packet_motion(G_GalGryphonBossActions_6xA0 *packet);
-    void fill_action_steps(G_GalGryphonBossActions_6xA0 *packet);  // runs the action script into the packet's motion entry
+    // runs the action script into the packet's motion entry
+    void fill_action_steps(G_GalGryphonBossActions_6xA0 *packet);
     void copy_angle_state(Boss5GryphonMotionEntry *dst, Boss5GryphonActionStep *src);
     void update_target_from_state();
     void choose_next_action(Boss5GryphonActionStep *step);
@@ -208,7 +210,8 @@ struct TBoss5Gryphon : public TObjEneDD_ST {
     void play_animation_index(s32 index);
     void flush_pending_effect();
     void scale_size(f32 scale, f32 scale_y, f32 turn_scale);
-    void copy_spawn_params(G_GalGryphonBossActions_6xA0 *packet);  // adds entity_id, position and rotation_y, then sends it
+    // adds entity_id, position and rotation_y, then sends it
+    void copy_spawn_params(G_GalGryphonBossActions_6xA0 *packet);
     void fill_follow_camera_params(Vec *target_offset, Vec *eye_offset);  // the follow camera offsets of the flight mode
     void set_animation_by_state();
     void init_state_zero();

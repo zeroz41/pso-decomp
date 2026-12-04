@@ -14,7 +14,8 @@ public:
     virtual void run_task();
     static void *create(ObjectSetData *set_data);
     static void load_static_resource();
-    static void free_static_resource(); // frees what load_static_resource loads (its pair in static_resource_callback_table)
+    // frees what load_static_resource loads (its pair in static_resource_callback_table)
+    static void free_static_resource();
 };
 
 LAYOUT_ASSERT(TObjLiveCamera_size, sizeof(TObjLiveCamera) == 0x90);

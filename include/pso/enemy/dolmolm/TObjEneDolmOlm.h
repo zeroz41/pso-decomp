@@ -17,7 +17,8 @@ struct TObjEneDolmOlm : public TObjEneBeastBase {
     virtual void render();
     s32 render_model_if_visible();
     s32 check_path_ahead(s32 angle, f32 speed);
-    void apply_variant();          // clamps variant to 0/1, loads its model, resamples the attack trails and sets the mode odds (name inferred)
+    // clamps variant to 0/1, loads its model, resamples the attack trails and sets the mode odds (name inferred)
+    void apply_variant();
     void update_retreat();         // mode 10 (name inferred)
     void update_special_attack();  // mode 11 (name inferred)
     void spawn_ground_effects(Vec *pos);

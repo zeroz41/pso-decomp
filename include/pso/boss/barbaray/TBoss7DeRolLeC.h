@@ -187,15 +187,19 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     s32 state_ints[6];            // per-state scratch: each state handler gives them its own meaning
     f32 state_floats[10];         // per-state scratch, as state_ints
     Vec state_vectors[2];         // the laser's aim (the target's position, or the origin) and the beam's hit point
-    TParticleCtrl *state_emitter; // the running state's emitter (0x161 on nodes 7/8 in handle_bite_state); released by the destructor
-    TParticleCtrl *splash_ctrls[6]; // splash emitters kept on the joints (update_particle_ctrls); released by the destructor
+    // the running state's emitter (0x161 on nodes 7/8 in handle_bite_state); released by the destructor
+    TParticleCtrl *state_emitter;
+    // splash emitters kept on the joints (update_particle_ctrls); released by the destructor
+    TParticleCtrl *splash_ctrls[6];
     s32 splash_joint;             // when set, the joint the first splash pair moves to for one update
     TObject *crawfish_parent;     // the group spawned crawfish are children of
     TBoss7LaserPtcl *laser_ptcl;
     TNodeMatrixRecorder *node_recorder; // walks the body model with record_node_transforms each run_task
     TParticleCtrl *aimed_emitter; // effect 0x20F; destroy_child releases it, update_attached_orientation aims it
-    Vec emitter_points[2];        // boss7_derolle_c_emitter_points: where aimed_emitter sits, and the point it is aimed away from
-    u16 needle_targets[4];        // client ids of the players handle_tentacle_needle_barrage_state sends a TBoss7TentacleNeedle under
+    // boss7_derolle_c_emitter_points: where aimed_emitter sits, and the point it is aimed away from
+    Vec emitter_points[2];
+    // client ids of the players handle_tentacle_needle_barrage_state sends a TBoss7TentacleNeedle under
+    u16 needle_targets[4];
     static void load_resources();
     static void run_exit_callbacks();
     static void *create(EnemyPlacement *set_data);

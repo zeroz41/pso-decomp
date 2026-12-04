@@ -138,7 +138,8 @@ struct TObjEneMe1Canadin : public TObjEneDD_ST {
     void start_fade_sequence(s32 sequence);
     void deliver_discharge_attack(Vec *pos);
     void order_activation_now();
-    TObjChara *get_attacking_target();  // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
+    // current_target while status 0x40000 (set by the attack states) is on, else NULL; the leader counts members on its target (name inferred)
+    TObjChara *get_attacking_target();
     void wake_leader();
     void hover_toward(f32 height);
     void approach_hover_y(f32 height);

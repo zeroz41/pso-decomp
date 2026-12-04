@@ -101,7 +101,8 @@ s32 TObjBoss2Tunnel::snapshot_saved_flag;
 // The snapshot's memory card file: name, comment and icon; screen.bin is the same capture on disc.
 const char snapshot_card_filename[32] = "PSO_SCREEN";
 const char snapshot_card_title[36] = "SNAPSHOT_FILE"; // inferred: copied into the card header's title
-const u8 snapshot_card_icon[16] = {0x35, 0x04, 0x08, 0x1A, 0x0A, 0x07, 0x57, 0x54, 0x54, 0x54}; // inferred: copied into the card header's icon
+// inferred: copied into the card header's icon
+const u8 snapshot_card_icon[16] = {0x35, 0x04, 0x08, 0x1A, 0x0A, 0x07, 0x57, 0x54, 0x54, 0x54};
 const char screen_binary_filename_string[] = "screen.bin";
 const char *screen_binary_filename = screen_binary_filename_string;
 // Centre of the capture frame, moved with the C stick.

@@ -80,7 +80,8 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     TObject sub_tasks;
     s32 lobby_state;  // from is_local_floor_leader: 0 runs the action sequence, 1 only animates, 2 re-sends reason 2
     s32 phase;
-    Vec breath_node_points[3];  // dragon_capture_node_points writes them in render; breath_origin/direction come from them
+    // dragon_capture_node_points writes them in render; breath_origin/direction come from them
+    Vec breath_node_points[3];
     Vec breath_origin;  // the TBoss1DragonEffBreath and the fire bullets start here
     Vec breath_direction;  // breath_node_points[1] - [0], the breath's direction
     Vec breath_effect_position;

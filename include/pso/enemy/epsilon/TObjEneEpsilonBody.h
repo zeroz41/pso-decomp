@@ -96,8 +96,10 @@ public:
     s32 guard_phase_frames; // init_params, reloads guard_phase_timer
     f32 move_speed;  // speed handed to enemy_turn_and_move_on_ground
     s32 turn_step;   // max turn step handed to turn_toward_target_direction
-    s32 guard_rotation_y[4];  // per guard: anchor angle, taken from the body's joint each frame (update_guard_anchor) and handed to set_target
-    Vec guard_position[4];    // per guard: anchor point, taken from the body's joint each frame (update_guard_anchor) and handed to set_target
+    // per guard: anchor angle, taken from the body's joint each frame (update_guard_anchor) and handed to set_target
+    s32 guard_rotation_y[4];
+    // per guard: anchor point, taken from the body's joint each frame (update_guard_anchor) and handed to set_target
+    Vec guard_position[4];
     NJS_ARGB color;  // copied from epsilon_body_colors[color_index], written into the guard parts
     NJS_ARGB color_step;  // per-frame step from color toward epsilon_body_colors[color_index] (handle_warp_state)
     TObjEnemyColorFade fade;
