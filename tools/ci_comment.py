@@ -2,7 +2,7 @@
 """Render the pull request comment from `check_pr.py --json` output.
 
     python tools/ci_comment.py result.json --sha <commit> --run-url <url> [--quality quality.json]
-        [--case-labels case_labels.json]
+        [--case-labels case_labels.json] [--lint lint.json] [--format format.json]
 
 A missing or unreadable result file renders as a failure that ran no checks, which is
 what a CI run that stopped before the gate looks like. The input is produced by the
@@ -61,6 +61,12 @@ def delta_cell(value: int) -> str:
 def code(value: object, limit: int = 120) -> str:
     """Untrusted text as an inline code span, safe inside a table cell."""
     value = re.sub(r"\s+", " ", str(value))[:limit].replace("`", "ˋ").replace("|", "\\|").strip()
+    return f"`{value}`" if value else ""
+
+
+def item_code(value: object, limit: int = 200) -> str:
+    """Untrusted text as an inline code span in a list item (outside a table, `|` needs no escape)."""
+    value = re.sub(r"\s+", " ", str(value))[:limit].replace("`", "ˋ").strip()
     return f"`{value}`" if value else ""
 
 
@@ -257,18 +263,86 @@ def render_case_labels(found: dict | None, repo: str) -> list[str]:
     return lines
 
 
+def render_lint(found: dict | None, repo: str) -> list[str]:
+    """The report-only lint section, from `tools/lint/run.py --base ... --json` (run by master's copy of the lint
+    over the pull request's merge commit, whose text is untrusted)."""
+    lines = ["", "### Lint"]
+    rules = (found or {}).get("rules")
+    rows = {}
+    if isinstance(rules, dict):
+        for name, row in rules.items():
+            pair = counts(row, "base", "head")
+            if pair is not None:
+                rows[str(name)] = pair
+    if not rows:
+        return lines + ["", "Not measured for this run (see the run log). Check locally with "
+                        "`python3 tools/lint/run.py`."]
+    head = found.get("head_commit")
+    head = head if isinstance(head, str) and re.fullmatch(r"[0-9a-f]{40}", head) else ""
+    new = listed(found, "new")
+    lines += ["", "Report only: config and source checks that need no build (`tools/lint/`).", "",
+              "| Rule | Before → after |", "|---|---:|"]
+    lines += [f"| {code(name, 60)} | {before_after(b, a)} |" for name, (b, a) in sorted(rows.items())]
+    if new:
+        lines += ["", f"<details><summary>{plural(len(new), 'new finding')}</summary>", "",
+                  "| Where | Rule | Finding |", "|---|---|---|"]
+        for row in new[:QUALITY_ROWS]:
+            path, line = row.get("path"), number(row.get("line"))
+            label = f"{path if isinstance(path, str) else ''}:{line or ''}"
+            where = (f"[{code(label)}](https://github.com/{repo}/blob/{head}/{urllib.parse.quote(path)}#L{line})"
+                     if repo and head and isinstance(path, str) and line else code(label))
+            lines.append(f"| {where} | {code(row.get('rule') or '', 60)} | {text(row.get('message') or '', 200)} |")
+        if len(new) > QUALITY_ROWS:
+            lines.append(f"| … {len(new) - QUALITY_ROWS:,} more in the run log | | |")
+        lines.append("</details>")
+    lines += ["", "`python3 tools/lint/run.py --base origin/master` lists what a branch adds."]
+    return lines
+
+
+def format_state(found: dict | None) -> tuple[bool | None, list[str], list[str]]:
+    """(whether game code is formatted, the files that are not, the failures) from `tools/lint/format.py --check
+    --json`, written by the pull request's own code: None when the result is missing or malformed."""
+    unformatted, failed = (found or {}).get("unformatted"), (found or {}).get("failed")
+    if not isinstance(unformatted, list) or not isinstance(failed, list):
+        return None, [], []
+    files, failed = [str(f) for f in unformatted], [str(f) for f in failed]
+    return not files and not failed, files, failed
+
+
 def render(result: dict | None, sha: str, run_url: str, quality: dict | None = None,
            measured: bool = False, repo: str = "", case_labels: dict | None = None,
-           labels_measured: bool = False) -> str:
+           labels_measured: bool = False, lint: dict | None = None, lint_measured: bool = False,
+           formatting: dict | None = None, format_measured: bool = False) -> str:
     checks = {c.get("name"): c for c in (result or {}).get("checks", []) if isinstance(c, dict)}
     passed = isinstance(result, dict) and result.get("result") == "pass" and checks.get("build", {}).get("ok") is True
+    formatted, unformatted, format_failed = format_state(formatting) if format_measured else (None, [], [])
+    passed = passed and formatted is not False
     sha = re.sub(r"[^0-9a-f]", "", sha)[:10]
     lines = [MARKER, f"### {PASS if passed else FAIL} CI {'passed' if passed else 'failed'}"
              + (f" · `{sha}`" if sha else "") + (f" · [run]({run_url})" if run_url else ""), ""]
     quality_lines = render_quality(quality, repo) if measured else []
     quality_lines += render_case_labels(case_labels, repo) if labels_measured else []
+    quality_lines += render_lint(lint, repo) if lint_measured else []
+    format_lines = []
+    if format_measured:
+        mark = PASS if formatted is True else FAIL if formatted is False else SKIP
+        problems = ([f"{plural(len(unformatted), 'file')} not formatted"] if unformatted else []) + \
+            ([f"the check did not finish ({plural(len(format_failed), 'error')})"] if format_failed else [])
+        reason = (" " + "; ".join(problems) + "; run `python3 tools/lint/format.py` with clang-format 19.1.7 "
+                  "(`pip install clang-format==19.1.7`)" if formatted is False else
+                  " not reported (see the run log)" if formatted is None else "")
+        format_lines = [f"| Game code follows `tools/lint/clang-format.yml` | {mark}{text(reason)} |"]
+        listed_items = [item_code(f) for f in unformatted] + [f"{item_code(f)} (error)" for f in format_failed]
+        if listed_items:
+            format_lines += ["", "<details><summary>Files that are not formatted or could not be checked</summary>", ""]
+            format_lines += [f"- {item}" for item in listed_items[:QUALITY_ROWS]]
+            if len(listed_items) > QUALITY_ROWS:
+                format_lines.append(f"- … {len(listed_items) - QUALITY_ROWS:,} more in the run log")
+            format_lines.append("</details>")
     if result is None:
         lines.append("The run stopped before the gate wrote its results; see the run log.")
+        if format_lines:
+            lines += ["", "| Check | Result |", "|---|:---:|"] + format_lines
         return "\n".join(lines + quality_lines) + "\n"
 
     lines += ["| Check | Result |", "|---|:---:|"]
@@ -278,6 +352,7 @@ def render(result: dict | None, sha: str, run_url: str, quality: dict | None = N
         mark = PASS if ok is True else FAIL if ok is False else SKIP
         reason = f" {text(c['reason'])}" if ok is False and c.get("reason") else ""
         lines.append(f"| {label} | {mark}{reason} |")
+    lines += format_lines[:1]
 
     delta = result.get("delta")
     if isinstance(delta, dict):
@@ -299,6 +374,8 @@ def render(result: dict | None, sha: str, run_url: str, quality: dict | None = N
         failures = delta.get("failures")
         if isinstance(failures, list) and failures:
             lines += [""] + [f"- {FAIL} {text(f)}" for f in failures[:20]]
+
+    lines += format_lines[1:]
 
     failed = [c for c in checks.values() if c.get("ok") is False and c.get("output")]
     for c in failed:
@@ -323,13 +400,20 @@ def main() -> int:
     parser.add_argument("--quality", type=Path, help="source_quality.py --json output (missing: not measured)")
     parser.add_argument("--case-labels", type=Path,
                         help="case_labels.py --base ... --json output (missing: not measured)")
+    parser.add_argument("--lint", type=Path, help="tools/lint/run.py --base ... --json output (missing: not measured)")
+    parser.add_argument("--format", type=Path,
+                        help="tools/lint/format.py --check --json output from CI's format job (missing: not reported)")
     args = parser.parse_args()
     result, quality = load(args.result), load(args.quality) if args.quality else None
     case_labels = load(args.case_labels) if args.case_labels else None
+    lint = load(args.lint) if args.lint else None
+    formatting = load(args.format) if args.format else None
     found = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)/actions/runs/\d+(/attempts/\d+)?", args.run_url)
     run_url, repo = (args.run_url, found[1]) if found else ("", "")
     print(render(result, args.sha, run_url, quality, measured=args.quality is not None, repo=repo,
-                 case_labels=case_labels, labels_measured=args.case_labels is not None), end="")
+                 case_labels=case_labels, labels_measured=args.case_labels is not None, lint=lint,
+                 lint_measured=args.lint is not None, formatting=formatting,
+                 format_measured=args.format is not None), end="")
     return 0
 
 

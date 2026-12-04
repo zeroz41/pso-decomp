@@ -9,7 +9,11 @@ python3 tools/lint/run.py --base origin/master   # only new findings; exit 1 if 
 python3 tools/lint/run.py --list
 ```
 
-`--base` compares the working tree as it is (uncommitted and untracked files included) with the commit.
+`--base` compares the working tree as it is (uncommitted and untracked files included) with the commit. With
+`--head REF` it checks that commit instead of the working tree, `--git-dir DIR` reads both commits from another
+(bare) repository and `--json PATH` writes the per-rule totals and the new findings: CI's pull request comment runs
+master's copy of the lint that way over the pull request's merge commit and shows the result, which never fails a
+pull request.
 
 A rule must only read files. A clean lint run says nothing about the match: fix findings in ordinary commits and check
 them with `tools/check_pr.py`, because edits that look harmless (a header union, a moved declaration) can change the
@@ -30,7 +34,8 @@ under `config/`.
 ## Formatting
 
 Game code (`src/pso`, `include/pso` and the shared top-level headers `include/*.h`, which library code includes too)
-follows `clang-format.yml`; library and SDK sources and headers keep their own layout.
+follows `clang-format.yml`; library and SDK sources and headers keep their own layout. CI's format job fails a pull
+request whose game code is not formatted.
 
 ```
 pip install clang-format==19.1.7       # the version the style is checked with: other releases format differently

@@ -17,6 +17,10 @@
 # The job itself needs no secrets and its token is read-only. It uploads the gate's
 # results as the `ci-result` artifact; ci-comment.yml (which runs from master, never
 # PR code) turns that into the pull request comment.
+#
+# The format job checks that game code follows tools/lint/clang-format.yml
+# (tools/lint/format.py, clang-format pinned by the script). It needs no disc, so it
+# runs on a GitHub-hosted runner, and its result joins the comment as `ci-format`.
 
 name: CI
 
@@ -41,6 +45,47 @@ defaults:
     shell: bash
 
 jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            src/pso
+            include
+            tools/lint
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install clang-format
+        run: python -m pip install --disable-pip-version-check "clang-format==$(python tools/lint/format.py --required-version)"
+
+      - name: Check formatting
+        run: python tools/lint/format.py --check --json ci-format/format.json
+
+      # format.py writes no result when it cannot start (clang-format missing, the install
+      # step failed): report that as a failure instead of leaving the comment's row empty.
+      - name: Record a check that did not finish
+        if: always() && github.event_name == 'pull_request'
+        run: |
+          if [ ! -f ci-format/format.json ]; then
+            mkdir -p ci-format
+            echo '{"unformatted": [], "failed": ["the format check did not run to the end; see the run log"]}' \
+              > ci-format/format.json
+          fi
+
+      - name: Upload the result for the PR comment
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-format
+          path: ci-format/
+          if-no-files-found: ignore
+          retention-days: 7
+
   match-gate:
     runs-on: [self-hosted, pso-lxc]
     timeout-minutes: 120

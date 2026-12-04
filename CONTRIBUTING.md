@@ -46,11 +46,12 @@ Build the commit your change starts from and save its report:
     ninja
     ninja baseline
 
-Then make your change and run:
+Then make your change, format game code (CI checks it; see [Formatting](#formatting)) and run:
 
+    python tools/lint/format.py
     python tools/check_pr.py
 
-It must end in `PASS`. It runs these checks, which you can also run one at a time:
+It must end in `PASS`. `tools/check_pr.py` runs these checks, which you can also run one at a time:
 
 - `ninja` rebuilds `PsoV3.dol` and checks it against the original's SHA-1.
 - `python tools/report_delta.py build/GPOE8P/baseline.json build/GPOE8P/report.json --check` compares the reports by
@@ -176,6 +177,19 @@ statements whose labels are bare numbers (`case 3:`), by directory, by what they
 the executable names the values (text ids, tables, the code that sends them), write an enum. Most are one class's
 own state machine with no names to give yet; leave those as numbers rather than invent `STATE_3`. The CI comment
 shows the counts before and after a pull request and lists the switches it adds or changes.
+
+## Formatting
+
+Game code (`src/pso`, `include/pso`, `include/*.h`) follows `tools/lint/clang-format.yml`. Install the version it is
+checked with, `pip install clang-format==19.1.7`, and run `python tools/lint/format.py` before you commit;
+`--check` lists what is not formatted without changing anything, and CI fails a pull request that is not formatted.
+The style changes only layout (whitespace, line breaks, comments, long strings split into adjacent literals, `> >`), but
+check a formatted change with `tools/check_pr.py` like any other. A table that reads better laid out by hand goes
+between `// clang-format off` and `// clang-format on`. Library and SDK code keep their own layout.
+
+`python tools/lint/run.py` runs report-only checks that need no build, such as `force_active` names that no longer
+exist in a version's `symbols.txt`; the CI comment shows their counts before and after a pull request
+(`tools/lint/README.md`).
 
 ## Rules
 

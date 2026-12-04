@@ -12,7 +12,9 @@
 # request's merge commit, fetched into a bare repository and read as text only. The
 # result is advisory: it is shown in the comment and never fails the pull request. The
 # numbered case label report (tools/case_labels.py, from master) is measured the same way
-# and shown after it, also advisory and outside the debt total.
+# and shown after it, also advisory and outside the debt total, and so is the lint
+# (tools/lint/run.py, from master). CI's format job uploads its result as `ci-format`;
+# it is shown as a row of the checks table.
 #
 # workflow_run only fires for workflow files on the default branch, so changes to this
 # file take effect once they are merged.
@@ -58,6 +60,7 @@ jobs:
             tools/extract_config.py
             tools/misowned.py
             tools/case_labels.py
+            tools/lint/
           sparse-checkout-cone-mode: false
 
       - name: Download results
@@ -66,6 +69,15 @@ jobs:
         with:
           name: ci-result
           path: ci-result
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Download the format result
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ci-format
+          path: ci-format
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
@@ -114,13 +126,28 @@ jobs:
           python3 tools/case_labels.py --git-dir pr.git --base 'refs/pr/merge^1' --head refs/pr/merge \
             --json case_labels.json
 
+      # Reads the merge commit fetched above; skipped the same way when it is missing or moved on.
+      # Exit 1 only means the pull request adds findings: still a report.
+      - name: Run the lint
+        if: steps.pr.outputs.number != ''
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          if [ ! -d pr.git ] || [ "$(git --git-dir pr.git rev-parse --verify --quiet 'refs/pr/merge^2')" != "$HEAD_SHA" ]; then
+            echo "No merge commit of $HEAD_SHA was fetched; not measured."
+            exit 0
+          fi
+          python3 tools/lint/run.py --git-dir pr.git --base 'refs/pr/merge^1' --head refs/pr/merge \
+            --json lint.json || [ $? -eq 1 ]
+
       - name: Post or update the comment
         if: steps.pr.outputs.number != ''
         env:
           PR: ${{ steps.pr.outputs.number }}
         run: |
           python3 tools/ci_comment.py ci-result/result.json --sha "$HEAD_SHA" --run-url "$RUN_URL" \
-            --quality quality.json --case-labels case_labels.json > comment.md
+            --quality quality.json --case-labels case_labels.json --lint lint.json \
+            --format ci-format/format.json > comment.md
           cat comment.md >> "$GITHUB_STEP_SUMMARY"
           id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
                  --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- pso-ci -->"))) | .id' \
