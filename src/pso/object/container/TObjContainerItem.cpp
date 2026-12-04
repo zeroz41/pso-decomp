@@ -97,12 +97,14 @@ CollisionBody forest_box_collision_body_parts = {
     { 0.0f, 6.0f, 0.0f }, 9.0f, 9.0f, 0, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f,
 };
 
+// clang-format off
 static TObjChipParams forest_box_break_params[4] = {
     { 0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 50, 0.0f, 1.0f, 0, 0, 0x16 },
     { 0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 1.0f, 0, 0, 0x16 },
     { 0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 50, 0.0f, 0.5f, 0, 0, 0x16 },
     { 0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.5f, 0, 0, 0x16 },
 };
+// clang-format on
 
 // TObjContainerBase's name (its constructor and TObjContainerAbeItem's install it)
 const char *container_base_name = "TObjContainerBase";

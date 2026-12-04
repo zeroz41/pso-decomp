@@ -92,6 +92,7 @@ s32 keyboard_key_state;
 s32 keyboard_active_flag;
 s32 keyboard_input_flag;
 
+// clang-format off
 MainPhaseEntry main_phase_table[] = {
     { NULL, NULL, NULL },
     { TLogo::init_logo_scene, TLogo::run_frame, TLogo::exit_logo_scene },
@@ -116,6 +117,7 @@ MainPhaseEntry main_phase_table[] = {
     { NULL, NULL, NULL },
     { TItemReverseTech::init_scene, TItemReverseTech::run_frame, TItemReverseTech::run_cleanup_callbacks },
 };
+// clang-format on
 
 void main(void) {
     MainPhaseCallback fn;

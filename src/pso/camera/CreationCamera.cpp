@@ -74,10 +74,12 @@ static CreationHeightBounds creation_camera_height_bounds_table[12] = {
 
 // The view with the character centred, and the one shifted right for a
 // panel open on the left.
+// clang-format off
 static CameraViewParams creation_view_parameters[2] = {
     {{{1.0f, 1.0f, 320.0f, 240.0f, 1.0f, 1.0f, 500.0f, 1.0f, 1.0f, 1.0f}, 640.0f, 480.0f}, {0.0f, 0.0f, 20.0f, 15.0f}, {1.0f, 1.0f}},
     {{{1.0f, 1.0f, 640.0f * 0.72f, 240.0f, 1.0f, 1.0f, 500.0f, 1.0f, 1.0f, 1.0f}, 640.0f, 480.0f}, {0.0f, 0.0f, 20.0f, 15.0f}, {1.0f, 1.0f}},
 };
+// clang-format on
 
 TCameraController *CreationCamera::create() {
     return new CreationCamera;

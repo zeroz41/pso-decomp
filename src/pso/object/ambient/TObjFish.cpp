@@ -83,6 +83,7 @@ const char *fish_class_name = fish_class_name_string;
 
 extern "C" {
 
+// clang-format off
 TObjFishAreaResource fish_resource_name_table[5] = {
     { { fish_model_name_lobby_suisou_sakana01_yellow_gj, fish_model_name_lobby_suisou_sakana02_red_gj, fish_model_name_lobby_suisou_sakana03_bule_gj, NULL },
       { fish_motion_name_lobby_suisou_sakana01_yellow_njm, fish_motion_name_lobby_suisou_sakana02_red_njm, fish_motion_name_lobby_suisou_sakana03_bule_njm, NULL },
@@ -100,6 +101,7 @@ TObjFishAreaResource fish_resource_name_table[5] = {
       { fish_motion_name_sakana04_obj1_njm, fish_motion_name_sakana05_obj1_njm, fish_motion_name_sakana06_obj1_njm, NULL },
       { bm_sakana_obj_seabed2_bml_filename, fish_resource_name_table[4].models, fish_resource_name_table[4].motions, 3, 3 } },
 };
+// clang-format on
 
 
 void TObjFish::load_area_resource() {

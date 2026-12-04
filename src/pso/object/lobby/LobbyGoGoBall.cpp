@@ -70,6 +70,7 @@ BmlResource *gogo_ball_bml_resource;
 #pragma auto_inline off
 #pragma dont_inline off
 // The ten ball setups TGoGoBallGame picks from by the internet beat.
+// clang-format off
 GoGoBallConfig gogo_ball_configs[10] = {
     {-0.5f, 0.875f, 0.0f, 3.5f, 2.5f, 2260, 0x80, 0xFF, 0x00, 0x00, 20.0f, {0.0f, 0.0f, 0.0f}, {-247.0f, 0.0f, 0.0f}, {247.0f, 0.0f, 0.0f}, 30.0f, 6, 8.0f, 3.0f},
     {-0.5f, 0.875f, 0.0f, 3.5f, 2.5f, 2260, 0x80, 0x00, 0x00, 0xFF, 10.0f, {0.0f, 0.0f, 0.0f}, {-247.0f, 0.0f, 0.0f}, {247.0f, 0.0f, 0.0f}, 30.0f, 2, 8.0f, 3.0f},
@@ -82,6 +83,7 @@ GoGoBallConfig gogo_ball_configs[10] = {
     {-0.5f, 0.875f, 0.0f, 3.5f, 2.5f, 2260, 0x80, 0xFF, 0xFF, 0x00, 10.0f, {0.0f, 0.0f, 0.0f}, {-247.0f, 0.0f, 0.0f}, {247.0f, 0.0f, 0.0f}, 30.0f, 2, 8.0f, 3.0f},
     {-0.5f, 0.875f, 0.0f, 3.5f, 2.5f, 2260, 0x80, 0xFF, 0xFF, 0x00, 10.0f, {0.0f, 0.0f, 0.0f}, {-247.0f, 0.0f, 0.0f}, {247.0f, 0.0f, 0.0f}, 30.0f, 0, 8.0f, 3.0f},
 };
+// clang-format on
 const char *biri_ball_motion_names[2] = {NULL, NULL};
 const char *biri_ball_model_names[6] = {
     "biri_ball.nj", "fd_obj804_gorl03_dai.gj", "robby_cat.nj", "robby_chu.nj", "rokeorange_churoke.nj", NULL,

@@ -58,6 +58,7 @@ const char *bm_fs_obj_o_torabasami_motion_names[] = {NULL};
 const char *bm_obj_ruins_pillar_motion_names[] = {NULL};
 const char *bm_obj_seabed_pillar_motion_names[] = {NULL};
 
+// clang-format off
 TrapAncient02ResourceRecord trap_ancient02_resources[3] = {
     { {"fs_obj_o_torabasami.gj", NULL},
       {"bm_fs_obj_o_torabasami.bml", trap_ancient02_resources[0].model_filenames, bm_fs_obj_o_torabasami_motion_names, 1, 0} },
@@ -66,6 +67,7 @@ TrapAncient02ResourceRecord trap_ancient02_resources[3] = {
     { {"obj_o_tarabasami03.gj", NULL},
       {"bm_obj_seabed_pillar.bml", trap_ancient02_resources[2].model_filenames, bm_obj_seabed_pillar_motion_names, 1, 0} },
 };
+// clang-format on
 
 CollisionBody trap_ancient02_collision_body = {
     {0.0f, 8.5f, 0.0f}, 2.0f, 0.0f, 0, 0x38003, {0.0f, 0.0f, 0.0f}, 0.0f,

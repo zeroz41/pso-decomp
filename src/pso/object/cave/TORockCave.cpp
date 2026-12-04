@@ -51,6 +51,7 @@ extern const char *bm_fe_obj_rb3_liwa_motion_names[1];
 
 
 
+// clang-format off
 static CaveRockArchives rock_cave_resource_table = {
     { { "fe_obj_liwa01.gj", "fe_obj_miwa01.gj", "fe_obj_siwa01.gj", NULL },
       { "bm_o_rock_cave01.bml", rock_cave_resource_table.cave_one.model_filenames, bm_o_rock_cave01_motion_names, 3, 0 } },
@@ -65,6 +66,7 @@ static CaveRockArchives rock_cave_resource_table = {
     { { "fe_obj_rb3_liwa01.gj", "fe_obj_rb3_liwa02.gj", "fe_obj_rb3_liwa03.gj", "fe_obj_rb3_liwa04.gj", "fe_obj_rb3_liwa05.gj", "fe_obj_rb3_liwa06.gj", NULL },
       { "bm_fe_obj_rb3_liwa.bml", rock_cave_resource_table.debris_three.model_filenames, bm_fe_obj_rb3_liwa_motion_names, 6, 0 } },
 };
+// clang-format on
 const char *bm_o_rock_cave01_motion_names[1] = { NULL };
 const char *bm_o_rock_cave02_motion_names[1] = { NULL };
 const char *bm_o_rock_cave03_motion_names[1] = { NULL };

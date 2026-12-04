@@ -96,6 +96,7 @@ typedef TBoss4Type3Handler Type3Handler;
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
+// clang-format off
 TBoss4Type3State boss4_type3_states[17] = {
     { boss4_type3_state_name_appear, 0x0, &TBoss4Type3::enter_appear, &TBoss4Type3::advance_appear, &TBoss4Type3::update_appear },
     { boss4_type3_state_name_wait_next, 0x0, 0, &TBoss4Type3::advance_wait_next, 0 },
@@ -115,6 +116,7 @@ TBoss4Type3State boss4_type3_states[17] = {
     { boss4_type3_state_name_bura, 0x0, &TBoss4Type3::enter_bura, &TBoss4Type3::advance_bura, &TBoss4Type3::update_bura },
     { boss4_type3_state_name_libera, 0x0, &TBoss4Type3::enter_libera, &TBoss4Type3::advance_libera, &TBoss4Type3::update_libera },
 };
+// clang-format on
 CollisionBody boss4_type3_collision_body_desc[1] = {
     {{0.0f, 20.0f, 0.0f}, 45.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
 };

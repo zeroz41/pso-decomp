@@ -1072,6 +1072,7 @@ void reset_trade_state() {
     close_trade_request();
 }
 
+// clang-format off
 TradeProposalHandler trade_proposal_state_handlers[10][8] = {
     { handle_state_init, 0, 0, 0, 0, 0, 0, 0 },
     { handle_trade_request_reply, 0, 0, 0, 0, 0, update_status_message, handle_trade_member_out_of_range },
@@ -1084,6 +1085,7 @@ TradeProposalHandler trade_proposal_state_handlers[10][8] = {
     { ignore_trade_proposal_event, 0, 0, 0, handle_trade_final_confirmation, handle_trade_state_cancel, 0, ignore_trade_proposal_event },
     { ignore_trade_proposal_event, 0, 0, 0, 0, handle_trade_state_cancel, 0, ignore_trade_proposal_event },
 };
+// clang-format on
 
 s32 is_trade_range_bit_set(s32 client_id) {
     return (trade_protocol_flags & (1 << client_id)) ? 1 : 0;

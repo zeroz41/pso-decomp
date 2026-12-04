@@ -74,6 +74,7 @@ static const s32 npc_player_combat_action_table[3][2] = {
 const char *npc_player_char_file_name = "npcplayerchar.dat";
 const char *TNpcPlayer::name = "TNpcPlayer";
 
+// clang-format off
 TNpcPlayer::AiParams npc_player_ai_templates[64] = {
     {0, 4, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 13.0f, 30.0f, 30.0f, 100.0f, 0, 9, 15, 0, 50.0f},
     {1, 12, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 35.0f, 25.0f, 100.0f, 0, 9, 25, 90, 50.0f},
@@ -140,6 +141,7 @@ TNpcPlayer::AiParams npc_player_ai_templates[64] = {
     {62, 9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 25.0f, 45.0f, 30.0f, 30.0f, 9, 9, 50, 80, 50.0f},
     {63, 9, TECHNIQUE_FLAGS_FOIE_GIFOIE, 60.0f, 10.0f, 25.0f, 45.0f, 30.0f, 30.0f, 1, 9, 30, 50, 50.0f},
 };
+// clang-format on
 TPlyInventoryItem npc_normal_set_00[5] = {
     { { 1, 0, 0, 0 }, 8, { { { 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }, 0xffffffff, { { 0, 0, 0, 0 } } } },
     { { 1, 0, 0, 0 }, 8, { { { 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }, 0xffffffff, { { 0, 0, 0, 0 } } } },

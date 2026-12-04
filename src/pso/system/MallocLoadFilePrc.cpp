@@ -92,6 +92,7 @@ u8 lobby_state_byte_flag;
 u8 lobby_wait_ready_flag;
 u8 area_transfer_pending_flag;
 char load_file_prc_buffer_tag[] = "MallocLoadFilePrc";
+// clang-format off
 DiskErrorMsg disk_error_msg_table[5] = {
     { "An error has occurred.\nTurn the power off and refer to the Nintendo\nGameCube Instruction Booklet \nfor more information.", 80.0f, 230.0f },
     { "Please insert the PSO Episode 1 & 2 Plus Game Disc.", 80.0f, 230.0f },
@@ -99,6 +100,7 @@ DiskErrorMsg disk_error_msg_table[5] = {
     { "This is not the PSO Episode 1 & 2 Plus Game Disc.\nPlease insert the PSO Episode 1 & 2 Plus Game Disc.", 80.0f, 230.0f },
     { "The Game Disc could not be read.\nPlease read the Nintendo GameCube Instruction\nBooklet for more information.", 80.0f, 230.0f },
 };
+// clang-format on
 // Shown instead of the cover-open message while online (MAIN_PHASE_ONLINE).
 DiskErrorMsg disk_error_msg_last = { "Ths Disc Cover is open,\nconnection has been lost.", 130.0f, 240.0f };
 // The font archive (PRS-compressed GVM), decompressed by load_font_texture.

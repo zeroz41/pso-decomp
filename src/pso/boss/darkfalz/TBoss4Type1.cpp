@@ -68,6 +68,7 @@
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
 s32 boss4_type1_tenchu_hit_effect_ids[2] = { 251, 252 };
+// clang-format off
 TBoss4Type1State boss4_type1_states[11] = {
     { "APPEAR", 0, &TBoss4Type1::init_appear_state, &TBoss4Type1::check_state_if_idle, &TBoss4Type1::update_appear },
     { "WAITNEXT", 0, 0, &TBoss4Type1::update_flag800_state, 0 },
@@ -81,6 +82,7 @@ TBoss4Type1State boss4_type1_states[11] = {
     { "BEAM_R", 12, &TBoss4Type1::init_child_and_set_timer, &TBoss4Type1::update_scale_state, &TBoss4Type1::update_tech_charge },
     { "TENCHU", 13, &TBoss4Type1::init_timer, &TBoss4Type1::advance_tenchu, &TBoss4Type1::update_tenchu },
 };
+// clang-format on
 CollisionBody boss4_type1_collision_body_desc[3] = {
     { { 135.0f, 25.0f, 0.0f }, 30.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
     { { 0.0f, 25.0f, 135.0f }, 30.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },

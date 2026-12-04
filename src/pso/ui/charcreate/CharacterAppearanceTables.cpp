@@ -6403,6 +6403,7 @@ CharacterTextureList *player_pll_hair_texture_lists[10] = {
     &player_pll_hair_08_textures, &player_pll_hair_09_textures,
 };
 
+// clang-format off
 CharacterClassAppearance class_appearance_table[19] = {
     { { 18, 4, 5, 0, 10, 256, 256, 256 }, player_pla_hair_model_names, player_pla_cap_model_names, player_pla_head_model_names, player_asset_plAbdy00_nj, player_pla_hair_texture_lists, player_pla_head_texture_lists, &player_pla_body_textures },
     { { 18, 4, 5, 0, 10, 256, 256, 256 }, player_plb_hair_model_names, 0, player_plb_head_model_names, player_asset_plBbdy00_nj, player_plb_hair_texture_lists, player_plb_head_texture_lists, &player_plb_body_textures },
@@ -6424,6 +6425,7 @@ CharacterClassAppearance class_appearance_table[19] = {
     { { 0, 0, 0, 0, 0, 0, 0, 0 }, 0, 0, player_plx_head_model_names, player_asset_plXbdy00_nj, 0, player_plx_head_texture_lists, &player_plx_body_textures },
     { { 0, 0, 0, 0, 0, 0, 0, 0 }, 0, 0, player_ply_head_model_names, player_asset_plYbdy00_nj, 0, player_ply_head_texture_lists, &player_ply_body_textures },
 };
+// clang-format on
 
 CharacterAppearanceFields class_appearance_preset_table[13] = {
     { "", { 0 }, 0xFFFFFFFF, 0, { 0 }, 0, 0, 0, 0, 2, 37, 0, 1, 0, 0, 0, 133, 73, 41, 0.3333333432674408f, 0.5f },

@@ -19,6 +19,7 @@
 // 36 rows of {name, s32, s32, enter / idle / update handler}. The handlers are pointers
 // to members, so CodeWarrior builds the table in __sinit from a per-handler template
 // (97 small objects).
+// clang-format off
 TBoss6Type2BattleAction boss6_type2_battle_actions[36] = {
     { "WAIT", 0, 1, &TBoss6Type2::act_wait, &TBoss6Type2::select_attack_state, &TBoss6Type2::tick_wait_timer },
     { "INFO_STAT", 4, 1, &TBoss6Type2::reset_state_timers, 0, &TBoss6Type2::update_info_stat },
@@ -57,6 +58,7 @@ TBoss6Type2BattleAction boss6_type2_battle_actions[36] = {
     { "WAITNEXT", -1, 0, 0, &TBoss6Type2::select_action, 0 },
     { "DEAD", -1, 0, 0, 0, 0 },
 };
+// clang-format on
 
 
 

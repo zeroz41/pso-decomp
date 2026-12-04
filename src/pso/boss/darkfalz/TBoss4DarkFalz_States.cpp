@@ -495,6 +495,7 @@ TBoss4Type2 *TBoss4DarkFalz::get_type2_instance() {
 TBoss4Type3 *TBoss4DarkFalz::get_type3_instance() { return TBoss4DarkFalz::type3_instance; }
 }
 
+// clang-format off
 TBoss4DarkFalzState dark_falz_state_table[16] = {
     { dark_falz_state_name_editor, 0, 0, &TBoss4DarkFalz::update_leader_editor, 0 },
     { dark_falz_state_name_wait_casket, 0, 0, &TBoss4DarkFalz::check_players_near_center, 0 },
@@ -513,6 +514,7 @@ TBoss4DarkFalzState dark_falz_state_table[16] = {
     { dark_falz_state_name_die_type3, &TBoss4DarkFalz::begin_defeat_sequence, 0, 0, &TBoss4DarkFalz::update_fade_countdown },
     { dark_falz_state_name_ol_ending, &TBoss4DarkFalz::set_state, 0, 0, &TBoss4DarkFalz::update_ol_ending },
 };
+// clang-format on
 
 // Zero positions passed to create_demo1 (start_demo1) and TObjDFDemo5::create (begin_defeat_sequence);
 // they follow the state table in .data.

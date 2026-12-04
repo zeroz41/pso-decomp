@@ -121,11 +121,13 @@ BmlResourceDescriptor bm7_s_paa_body_resource_descriptor = {
 CollisionBody panarms_collision_body[1] = {
     { { 0.0f, 15.000001f, 0.0f }, 12.5f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format off
 TObjMotionAction panarms_motion_param_table[12] = {
     { MOTION_MODE_LOOP, 0, 23, 0.7f, 0 }, { MOTION_MODE_LOOP, 0, 29, 0.6f, 0 }, { MOTION_MODE_LOOP, 0, 30, 0.6f, 0 }, { MOTION_MODE_ONCE, 0, 9, 0.6f, 0 },
     { MOTION_MODE_ONCE, 0, 12, 0.7f, 0 }, { MOTION_MODE_ONCE, 0, 15, 0.7f, 0 }, { MOTION_MODE_ONCE, 0, 5, 0.7f, 0 }, { MOTION_MODE_CHAIN, 0, 3, 0.9f, 0 },
     { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 }, { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0 }, { MOTION_MODE_ONCE, 0, 8, 0.6f, 0 }, { MOTION_MODE_LOOP, 0, 26, 1.0f, 0 },
 };
+// clang-format on
 
 extern const NpcAnimationBinding panarms_npc_spawn_descriptor = {
     NULL, panarms_motion_param_table, 0, 11, 12,

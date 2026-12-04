@@ -78,11 +78,13 @@ const char *fe_obj_ex_box1_motion_names[1] = { NULL };
 // The container's BML archive records, one per look, one object (load_ancient_container_resources reaches all
 // three from one base): [0] bm_o_container_ancient.bml, the default; [1] fe_obj_o_vs2container.bml (VR Temple,
 // Battle 2, Barba Ray); [2] fe_obj_ex_box1.bml (VR Spaceship, Battle 1, Gol Dragon).
+// clang-format off
 AncientContainerBml ancient_container_bmls[3] = {
     { { ancient_container_model, ancient_container_fragment1_model, ancient_container_fragment2_model, NULL }, { ancient_container_bml, ancient_container_bmls[0].model_filenames, bm_o_container_ancient_motion_names, 3, 0 } },
     { { vs2_container_fragment1_model, vs2_container_fragment2_model, vs2_container_model, NULL }, { vs2_container_bml, ancient_container_bmls[1].model_filenames, fe_obj_o_vs2container_motion_names, 3, 0 } },
     { { ep2_box_model, ep2_box_fragment1_model, ep2_box_fragment2_model, NULL }, { "fe_obj_ex_box1.bml", ancient_container_bmls[2].model_filenames, fe_obj_ex_box1_motion_names, 3, 0 } },
 };
+// clang-format on
 CollisionBody container_ancient_enemy_collision_body_params = { { 0.0f, 6.5f, 0.0f }, 7.5f, 7.5f, 0, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f };
 
 const char *container_ancient_item_common_name = "TOContainerAncientItemCommon";

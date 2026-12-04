@@ -10,12 +10,14 @@
 const char *TObjBoss8PillerCtrl::class_name = "TObjBoss8PillerCtrl";
 
 // grid steps around the centre, ring by ring; {0xFFFF, 0xFFFF} closes a ring
+// clang-format off
 const PillerGridStep boss8_piller_ctrl_params[41] = {
     {0, 0}, {0xFFFF, 0xFFFF},
     {1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {0xFFFF, 0xFFFF},
     {2, 0}, {-2, 0}, {-1, 1}, {-1, -1}, {2, 1}, {2, -1}, {-1, 2}, {-1, -2}, {0, 2}, {0, -2}, {1, 2}, {1, -2}, {0xFFFF, 0xFFFF},
     {3, 0}, {-3, 0}, {-2, 1}, {-2, -1}, {3, 1}, {3, -1}, {2, 2}, {2, -2}, {-2, 2}, {-2, -2}, {-1, 3}, {-1, -3}, {0, 3}, {0, -3}, {1, 3}, {1, -3}, {2, 3}, {2, -3}, {0xFFFF, 0xFFFF},
 };
+// clang-format on
 
 TObjBoss8PillerCtrl::TObjBoss8PillerCtrl(TObject *parent, f32, const Vec *pos, u16 id) : TObject(parent) {
     m_name = TObjBoss8PillerCtrl::class_name;
