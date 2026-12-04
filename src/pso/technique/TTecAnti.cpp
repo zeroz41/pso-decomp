@@ -10,7 +10,6 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/vector.h"
 
-
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TObject.h"
@@ -23,23 +22,20 @@
 #include "pso/technique/TechniqueId.h"
 #include "ArrayCount.h"
 
-
-
 const char *TTecAnti::class_name = "TTecAnti";
-
 
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
 
-
 AntiEmitterRow anti_self_effect_rows[4] = {
-    {0xF, 1, 0x30, 0},
-    {0xF, 1, 0x32, 0},
-    {0, 0xF, 0x31, 1},
-    {0xA, 1, 0x1EC, 1},
+    { 0xF, 1, 0x30, 0 },
+    { 0xF, 1, 0x32, 0 },
+    { 0, 0xF, 0x31, 1 },
+    { 0xA, 1, 0x1EC, 1 },
 };
-void TTecAnti::render() {  }
+
+void TTecAnti::render() {}
 
 TargetCursorList *copy_technique_target_list(TargetCursorList *d, TargetCursorList *s) {
     *d = *s;
@@ -66,7 +62,8 @@ void TechniqueParams::copy(TechniqueParams *src) {
     angle_step = src->angle_step;
 }
 
-TTecAnti::TTecAnti(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level) : TTecPlayerInfluence(owner, pos, level) {
+TTecAnti::TTecAnti(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
+    : TTecPlayerInfluence(owner, pos, level) {
     TObjCollidable *t;
     m_name = class_name;
     use_targets = 1;
@@ -117,9 +114,7 @@ void TTecAnti::run_task() {
     queue_destruction();
 }
 
-TTecAnti::~TTecAnti() {
-
-}
+TTecAnti::~TTecAnti() {}
 
 void TTecAnti::create(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level) {
     new TTecAnti(source, origin, targets, level);
@@ -177,15 +172,17 @@ TTecAntiEff::TTecAntiEff(Vec *body_pos, Vec *ground_pos, u16 owner_id, TObject *
     }
 }
 
-TTecAntiEff::~TTecAntiEff() {
+TTecAntiEff::~TTecAntiEff() {}
 
+void TTecAntiEff::run_task() {
+    queue_destruction();
 }
 
-void TTecAntiEff::run_task() { queue_destruction(); }
+void TTecAnti::setup_params() {}
 
-void TTecAnti::setup_params() {  }
-
-void TTecAnti::spawn_anti_range_effect() { spawn_support_tec_range_effect(); }
+void TTecAnti::spawn_anti_range_effect() {
+    spawn_support_tec_range_effect();
+}
 
 void TTecAnti::play_anti_cast_sound() {
     s32 r;

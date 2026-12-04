@@ -11,7 +11,7 @@ struct BmlResource;
 struct TObjCurtainLobby : public TObjMapObject {
     TObjCurtainLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjCurtainLobby();
-    s32 state;  // 0 hidden, 2 growing, 3 shown, 1 shrinking
+    s32 state; // 0 hidden, 2 growing, 3 shown, 1 shrinking
     // The filtered event theme with 13 folded into 12.
     s32 get_lobby_theme_clamped();
     // run_task's demo-mode step, empty in this build.
@@ -21,10 +21,10 @@ struct TObjCurtainLobby : public TObjMapObject {
     static void *create(ObjectSetData *set_data);
     static void free_resources();
     static void load_resources();
-    f32 scale;  // the scale it grows and shrinks by
+    f32 scale; // the scale it grows and shrinks by
 
     static BmlResource *model_resource;
-    static NJS_TEXLIST *lobby_texlist;  // the lobby's shared texture list
+    static NJS_TEXLIST *lobby_texlist; // the lobby's shared texture list
 };
 
 LAYOUT_ASSERT(TObjCurtainLobby_size, sizeof(TObjCurtainLobby) == 0xD0);

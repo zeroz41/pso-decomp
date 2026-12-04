@@ -38,7 +38,8 @@ void destroy_character_creation_effects(void) {
 
 void alloc_quest_download_buffer(void) {
     if (chr_select_load_buffer_base == 0) {
-        if ((chr_select_load_buffer_base = static_cast<u8 *>(alloc(4 * CHARACTER_LOAD_SLOT_SIZE))) == NULL) return;
+        if ((chr_select_load_buffer_base = static_cast<u8 *>(alloc(4 * CHARACTER_LOAD_SLOT_SIZE))) == NULL)
+            return;
     }
 }
 
@@ -67,10 +68,14 @@ void free_single_player_chr_select() {
 
 void check_load_buffer_slot_stub(s32 i) {
     s32 n = 4;
-    if (chr_select_load_buffer_base == 0) return;
-    if (chr_select_load_buffer != 0) n = 12;
-    if (i < 0) return;
-    if (i >= n) return;
+    if (chr_select_load_buffer_base == 0)
+        return;
+    if (chr_select_load_buffer != 0)
+        n = 12;
+    if (i < 0)
+        return;
+    if (i >= n)
+        return;
 }
 
 u8 *reset_character_load_buffer(s32 slot) {
@@ -91,7 +96,9 @@ u8 *reset_character_load_buffer(s32 slot) {
     return address;
 }
 
-void *get_character_load_buffer(s32 slot) { return advance_character_load_buffer(slot, 0); }
+void *get_character_load_buffer(s32 slot) {
+    return advance_character_load_buffer(slot, 0);
+}
 
 u8 *advance_character_load_buffer(s32 slot, s32 size) {
     u8 *p;

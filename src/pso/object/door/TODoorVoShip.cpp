@@ -18,8 +18,8 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/ProjectedStripDraw.h>
 
-const char *fe_obj_fuuin_model_names[] = {"fe_obj_fuuin_singo_moto.nj", "fe_obj_fuuin_doa.nj", NULL};
-const char *fe_obj_fuuin_motion_names[] = {"fe_obj_fuuin_doa.njm", "fe_obj_fuuin_doa.njs", NULL};
+const char *fe_obj_fuuin_model_names[] = { "fe_obj_fuuin_singo_moto.nj", "fe_obj_fuuin_doa.nj", NULL };
+const char *fe_obj_fuuin_motion_names[] = { "fe_obj_fuuin_doa.njm", "fe_obj_fuuin_doa.njs", NULL };
 BmlResourceDescriptor door_vo_ship_resource_descriptor = {
     "bm_o_door_vo_ship.bml", fe_obj_fuuin_model_names, fe_obj_fuuin_motion_names, 2, 2,
 };
@@ -27,7 +27,7 @@ BmlResourceDescriptor door_vo_ship_resource_descriptor = {
 const char *door_vo_ship_class_name = "TODoorVoShip";
 
 static CollisionBody door_vo_ship_collision_body[1] = {
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x10003},
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
 };
 
 BmlResource *TODoorVoShip::bml_resource;

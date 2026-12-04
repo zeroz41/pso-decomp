@@ -39,7 +39,9 @@
 
 const char *TShopEquipmentSellWindow::class_name = "TShopEquipmentSellWindow";
 
-TShopEquipmentSellWindow::TShopEquipmentSellWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player, s32 title_text) : TShopWindowBase(parent) {
+TShopEquipmentSellWindow::TShopEquipmentSellWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player,
+                                                   s32 title_text)
+    : TShopWindowBase(parent) {
     this->m_name = class_name;
     this->unused_370 = 0;
 
@@ -63,12 +65,30 @@ TShopEquipmentSellWindow::TShopEquipmentSellWindow(TObject *parent, TShopWindowB
 }
 
 TShopEquipmentSellWindow::~TShopEquipmentSellWindow() {
-    if (item_list != NULL) { item_list->close(); item_list = NULL; }
-    if (confirm_menu != NULL) { confirm_menu->close(); confirm_menu = NULL; }
-    if (number_input != NULL) { number_input->close(); number_input = NULL; }
-    if (help_window != NULL) { help_window->close(); help_window = NULL; }
-    if (owned_window != NULL) { owned_window->close(); owned_window = NULL; }
-    if (cost_window != NULL) { cost_window->close(); cost_window = NULL; }
+    if (item_list != NULL) {
+        item_list->close();
+        item_list = NULL;
+    }
+    if (confirm_menu != NULL) {
+        confirm_menu->close();
+        confirm_menu = NULL;
+    }
+    if (number_input != NULL) {
+        number_input->close();
+        number_input = NULL;
+    }
+    if (help_window != NULL) {
+        help_window->close();
+        help_window = NULL;
+    }
+    if (owned_window != NULL) {
+        owned_window->close();
+        owned_window = NULL;
+    }
+    if (cost_window != NULL) {
+        cost_window->close();
+        cost_window = NULL;
+    }
 }
 
 void TShopEquipmentSellWindow::update_state() {
@@ -139,7 +159,8 @@ void TShopEquipmentSellWindow::build_sell_list() {
     display_shop_message(12, 1);
     set_state(1);
     if (this->item_list == NULL) {
-        this->item_list = create_item_list_window(get_shop_text(this->title_text), this->entry_count, this->player->get_entity_id());
+        this->item_list =
+            create_item_list_window(get_shop_text(this->title_text), this->entry_count, this->player->get_entity_id());
         for (i = 0; i < this->entry_count; i++) {
             this->item_list->add_item(this->entries[i].item, this->entries[i].data.data2.price, i);
         }
@@ -226,7 +247,8 @@ void TShopEquipmentSellWindow::handle_selection() {
         if (this->entries[i].data.data1.data_u8[0] == 3) {
             type = this->entries[i].data.get_stack_count();
             if (type > 1 && this->number_input == NULL) {
-                this->number_input = new TWindowInputNumber(get_window_layout_position(43), 1, type, 1, get_player_entity_id());
+                this->number_input =
+                    new TWindowInputNumber(get_window_layout_position(43), 1, type, 1, get_player_entity_id());
                 if (this->number_input != NULL && get_active_view_count() > 2) {
                     this->number_input->set_scale(0.75f, 0.75f);
                 }
@@ -255,7 +277,6 @@ void TShopEquipmentSellWindow::close() {
 }
 
 void TShopEquipmentSellWindow::handle_input_window_result() {
-
     if (this->number_input != NULL && this->number_input->is_confirmed()) {
         if (confirm_menu == NULL) {
             this->confirm_menu = create_window_menu(get_window_layout_position(43), 2, this->player->get_entity_id());
@@ -285,7 +306,9 @@ void TShopEquipmentSellWindow::handle_sell_confirm() {
         r = this->confirm_menu->get_selected_value();
         if (r == 0) {
             s32 i = this->item_list->get_cursor_value();
-            if (this->player->try_add_sale_meseta(this->entries[i].item->get_item_id(), this->entries[i].data.data2.price * this->sell_count, this->sell_count) != 0) {
+            if (this->player->try_add_sale_meseta(this->entries[i].item->get_item_id(),
+                                                  this->entries[i].data.data2.price * this->sell_count,
+                                                  this->sell_count) != 0) {
                 this->confirm_menu->close();
                 this->confirm_menu = NULL;
                 this->cursor = i;

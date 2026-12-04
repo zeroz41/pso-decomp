@@ -34,13 +34,28 @@ static const char balclaw_bml[] = "bm_ene_balclaw.bml";
 static const char balclaw_class_name_text[] = "TObjEneBalClaw";
 
 static const char *balclaw_model_names[] = {
-    balclaw_body_model, balclaw_bcbody_model, balclaw_claw_body_model, NULL,
+    balclaw_body_model,
+    balclaw_bcbody_model,
+    balclaw_claw_body_model,
+    NULL,
 };
 static const char *balclaw_motion_names[] = {
-    balclaw_bal_attack_motion, balclaw_bal_comb_motion, balclaw_bal_damage_motion, balclaw_bal_die_motion,
-    balclaw_bal_shout_motion, balclaw_bal_wait_motion, balclaw_bc_attack_motion, balclaw_bc_damage_motion,
-    balclaw_bc_die_motion, balclaw_bc_wait_motion, balclaw_cl_attack_motion, balclaw_cl_damage_motion,
-    balclaw_cl_die_motion, balclaw_cl_lturn_motion, balclaw_cl_rturn_motion, balclaw_cl_wait_motion,
+    balclaw_bal_attack_motion,
+    balclaw_bal_comb_motion,
+    balclaw_bal_damage_motion,
+    balclaw_bal_die_motion,
+    balclaw_bal_shout_motion,
+    balclaw_bal_wait_motion,
+    balclaw_bc_attack_motion,
+    balclaw_bc_damage_motion,
+    balclaw_bc_die_motion,
+    balclaw_bc_wait_motion,
+    balclaw_cl_attack_motion,
+    balclaw_cl_damage_motion,
+    balclaw_cl_die_motion,
+    balclaw_cl_lturn_motion,
+    balclaw_cl_rturn_motion,
+    balclaw_cl_wait_motion,
     NULL,
 };
 static BmlResourceDescriptor balclaw_resource_descriptor = {
@@ -48,12 +63,8 @@ static BmlResourceDescriptor balclaw_resource_descriptor = {
 };
 s32 balclaw_motion_model_index[16] = { 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2 };
 static BalClawPartEntry balclaw_parts[7] = {
-    { NULL, 0, 1, 8, 0, 1, 0 },
-    { NULL, 1, 1, 8, 0, 2, 0 },
-    { NULL, 1, 0x1D, 8, 0, 2, 0 },
-    { NULL, 1, 0x27, 8, 0, 2, 0 },
-    { NULL, 1, 0x31, 8, 0, 2, 0 },
-    { NULL, 1, 0x3B, 8, 0, 2, 0 },
+    { NULL, 0, 1, 8, 0, 1, 0 },    { NULL, 1, 1, 8, 0, 2, 0 },    { NULL, 1, 0x1D, 8, 0, 2, 0 },
+    { NULL, 1, 0x27, 8, 0, 2, 0 }, { NULL, 1, 0x31, 8, 0, 2, 0 }, { NULL, 1, 0x3B, 8, 0, 2, 0 },
     { NULL, 2, 1, 8, 0, 1, 0 },
 };
 static s32 balclaw_part_base[4] = { 0x1C, 0x26, 0x30, 0x3A };
@@ -72,11 +83,9 @@ s32 TObjEneBalClaw::is_target_in_attack_range() {
     return 0;
 }
 
-void TObjEneBalClaw::run_move_action() {
-}
+void TObjEneBalClaw::run_move_action() {}
 
-void TObjEneBalClaw::run_miss_reaction() {
-}
+void TObjEneBalClaw::run_miss_reaction() {}
 
 TObjEneBalClaw::TObjEneBalClaw(TObject *parent) : TObjEnemyCustom(parent) {
     m_name = balclaw_class_name;
@@ -88,8 +97,7 @@ TObjEneBalClaw::TObjEneBalClaw(TObject *parent) : TObjEnemyCustom(parent) {
     behavior_flags |= 0x20000;
 }
 
-TObjEneBalClaw::~TObjEneBalClaw() {
-}
+TObjEneBalClaw::~TObjEneBalClaw() {}
 
 void TObjEneBalClaw::load_resources() {
     BalClawPartEntry *e;
@@ -119,7 +127,8 @@ void TObjEneBalClaw::load_resources() {
     }
     for (m = 0; m < ARRAY_COUNT(balclaw_parts); m++) {
         e = &balclaw_parts[m];
-        e->plist = find_model_node(get_bml_model(balclaw_bml_resource, e->model_index), e->part_index)->chunk_model->polygon_list;
+        e->plist = find_model_node(get_bml_model(balclaw_bml_resource, e->model_index), e->part_index)
+                       ->chunk_model->polygon_list;
     }
     for (n = 0; n < 2; n++) {
         balclaw_body_base_params[n] = register_boss(31);

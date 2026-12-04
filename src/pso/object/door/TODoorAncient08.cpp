@@ -28,8 +28,8 @@
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
 
-const char *fs_obj_o_door06l_model_names[] = {"fs_obj_o_door06l.gj", NULL};
-const char *fs_obj_o_door06l_motion_names[] = {"fs_obj_o_door06l.njm", NULL};
+const char *fs_obj_o_door06l_model_names[] = { "fs_obj_o_door06l.gj", NULL };
+const char *fs_obj_o_door06l_motion_names[] = { "fs_obj_o_door06l.njm", NULL };
 BmlResourceDescriptor door_ancient08_resource_descriptor = {
     "fs_obj_o_door06l.bml", fs_obj_o_door06l_model_names, fs_obj_o_door06l_motion_names, 1, 1,
 };
@@ -37,7 +37,7 @@ BmlResourceDescriptor door_ancient08_resource_descriptor = {
 const char *door_ancient08_class_name = "TODoorAncient08";
 
 static CollisionBody door_ancient08_collision_body[1] = {
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x10003},
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
 };
 
 BmlResource *TODoorAncient08::bml_resource;
@@ -267,7 +267,8 @@ void TODoorAncient08::update_door_switch_state() {
         return;
     case 2:
         if (is_current_floor_switch_set((u16)switch_id) == 1 && is_current_floor_switch_set(extra_switch_ids[0]) == 1 &&
-            is_current_floor_switch_set(extra_switch_ids[1]) == 1 && is_current_floor_switch_set(extra_switch_ids[2]) == 1) {
+            is_current_floor_switch_set(extra_switch_ids[1]) == 1 &&
+            is_current_floor_switch_set(extra_switch_ids[2]) == 1) {
             play_open_sound();
             door_flags |= 1;
             all_switches_set = 1;
@@ -278,7 +279,8 @@ void TODoorAncient08::update_door_switch_state() {
         return;
     case 3:
         if (is_current_floor_switch_set((u16)switch_id) == 1 && is_current_floor_switch_set(extra_switch_ids[0]) == 1 &&
-            is_current_floor_switch_set(extra_switch_ids[1]) == 1 && is_current_floor_switch_set(extra_switch_ids[2]) == 1) {
+            is_current_floor_switch_set(extra_switch_ids[1]) == 1 &&
+            is_current_floor_switch_set(extra_switch_ids[2]) == 1) {
             play_open_sound();
             door_flags |= 1;
             if (set_entry != NULL && access_object_saved_state(&state, 1) != 0) {

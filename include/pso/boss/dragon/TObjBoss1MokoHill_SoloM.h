@@ -29,6 +29,7 @@ public:
     s32 no_hold;         // 0x3C: the mounds it leaves sink at once instead of holding 30 frames
     static const char *name;
 };
+
 LAYOUT_ASSERT(TObjBoss1MokoHill_SoloM_size, sizeof(TObjBoss1MokoHill_SoloM) == 0x40);
 
 // Shifts the trail model's texture coordinates by position's x and z, so the ground texture stays put.

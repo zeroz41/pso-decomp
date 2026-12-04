@@ -117,8 +117,7 @@ TItemEffArmorPulse::TItemEffArmorPulse(TObject *parent, u16 client_id) : TObject
     this->client_id = client_id;
 }
 
-TItemEffArmorPulse::~TItemEffArmorPulse() {
-}
+TItemEffArmorPulse::~TItemEffArmorPulse() {}
 
 void TItemEffArmorPulse::run_task() {
     if (120.0f <= (f32)timer) {

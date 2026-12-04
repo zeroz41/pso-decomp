@@ -18,7 +18,7 @@ struct TWindowCallBack;
 struct TWindowSubSymbolChatHelp;
 
 struct TWindowSubSymbolChat : public TObject {
-    static void * instance;
+    static void *instance;
     TWindowSubSymbolChat(TObject *parent, s32 client);
     virtual ~TWindowSubSymbolChat();
     static const char *class_name;
@@ -86,6 +86,10 @@ void send_selected_symbol_chat(s32 *preset_index);
 
 // 0x58-byte record held in symbol_chat_receive_buffer; its compiler-generated operator=
 // copies the char array at +4 with __copy and the word array at +0x1C as a block.
-struct SymbolChatPresetCopy { s32 value; u8 pad_4[0x17]; u32 pad_1C[0xF]; };
+struct SymbolChatPresetCopy {
+    s32 value;
+    u8 pad_4[0x17];
+    u32 pad_1C[0xF];
+};
 
 #endif

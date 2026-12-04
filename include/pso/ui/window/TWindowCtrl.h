@@ -34,10 +34,10 @@ struct TWindowCtrl : public TObject {
     virtual ~TWindowCtrl();
     static TWindowCtrl *instance;
     u16 flags;
-    s16 tick;  // frames since the windows opened; the open sequence and the pulse colour read it
-    s16 open_step;  // next entry of the open sequence
+    s16 tick;      // frames since the windows opened; the open sequence and the pulse colour read it
+    s16 open_step; // next entry of the open sequence
     s16 submit_cooldown;
-    u32 pulse_color;  // ARGB that update_pulse_color cycles
+    u32 pulse_color; // ARGB that update_pulse_color cycles
     u16 window_id;
     u8 _pad2A[0x2];
     TWindowBreakIn *break_in;

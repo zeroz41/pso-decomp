@@ -14,7 +14,8 @@
 
 const char *TWindowMessageYesNo::class_name = "TWindowMessageYesNo";
 
-TWindowMessageYesNo::TWindowMessageYesNo(TObject *parent, s32 client_id, const char *yes_label, const char *no_label) : TObject(parent) {
+TWindowMessageYesNo::TWindowMessageYesNo(TObject *parent, s32 client_id, const char *yes_label, const char *no_label)
+    : TObject(parent) {
     m_name = TWindowMessageYesNo::class_name;
     this->client_id = client_id;
     this->message_menu = 0;
@@ -24,30 +25,43 @@ TWindowMessageYesNo::TWindowMessageYesNo(TObject *parent, s32 client_id, const c
 }
 
 TWindowMessageYesNo::~TWindowMessageYesNo() {
-    if (choice_menu != NULL) { choice_menu->close(); choice_menu = NULL; }
-    if (message_menu != NULL) { message_menu->close(); message_menu = NULL; }
+    if (choice_menu != NULL) {
+        choice_menu->close();
+        choice_menu = NULL;
+    }
+    if (message_menu != NULL) {
+        message_menu->close();
+        message_menu = NULL;
+    }
 }
 
-TWindowMessageYesNo *TWindowMessageYesNo::create(TObject *parent, s32 client_id, const char *yes_label, const char *no_label) {
+TWindowMessageYesNo *TWindowMessageYesNo::create(TObject *parent, s32 client_id, const char *yes_label,
+                                                 const char *no_label) {
     TWindowMessageYesNo *o;
     o = new TWindowMessageYesNo(parent, client_id, yes_label, no_label);
     return o;
 }
 
-void TWindowMessageYesNo::run_task() { if (is_child_visible()) { this->message_menu->confirm_selection(); } }
+void TWindowMessageYesNo::run_task() {
+    if (is_child_visible()) {
+        this->message_menu->confirm_selection();
+    }
+}
 
-void TWindowMessageYesNo::render() {  }
+void TWindowMessageYesNo::render() {}
 
 void TWindowMessageYesNo::open_yes_no_prompt_with_text(const char *text, const NJS_POINT2 *pos, f32 width) {
     open_yes_no_prompt(this, 0, text, pos, width);
 }
 
-void open_yes_no_prompt(TWindowMessageYesNo *dialog, const char *title, const char *text, const NJS_POINT2 *message_position, f32 width) {
+void open_yes_no_prompt(TWindowMessageYesNo *dialog, const char *title, const char *text,
+                        const NJS_POINT2 *message_position, f32 width) {
     NJS_POINT2 position;
     if (title == NULL) {
         dialog->message_menu = create_window_menu(message_position, 1, dialog->client_id);
     } else {
-        dialog->message_menu = reinterpret_cast<TWindowMenu *>(create_titled_window_menu(message_position, 1, title, dialog->client_id));
+        dialog->message_menu =
+            reinterpret_cast<TWindowMenu *>(create_titled_window_menu(message_position, 1, title, dialog->client_id));
     }
     dialog->message_menu->add_text_entry(text, 0x21, 0);
     reinterpret_cast<TWindowMenu *>(dialog->message_menu)->disable_input();
@@ -85,9 +99,15 @@ s32 TWindowMessageYesNo::get_selected_value() {
     }
     return choice_menu->get_selected_value();
 }
-void TWindowMessageYesNo::set_menu_selected_index(s16 index) { if (choice_menu) choice_menu->set_selected_index(index); }
 
-void TWindowMessageYesNo::close() { queue_destruction(); }
+void TWindowMessageYesNo::set_menu_selected_index(s16 index) {
+    if (choice_menu)
+        choice_menu->set_selected_index(index);
+}
+
+void TWindowMessageYesNo::close() {
+    queue_destruction();
+}
 
 void TWindowMessageYesNo::set_choice_menu_flag70_bit10() {
     TWindowMenu *menu = choice_menu;

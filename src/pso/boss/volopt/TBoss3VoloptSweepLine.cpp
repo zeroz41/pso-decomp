@@ -17,14 +17,17 @@
 #include "AngleUnits.h"
 
 __declspec(section ".data") static RgbaColor volopt_sweep_line_colors[2] = {
-    {0x80FF4040},
-    {0x80FF4040},
+    { 0x80FF4040 },
+    { 0x80FF4040 },
 };
 
 static Vec volopt_sweep_line_points[2];
 
 static NJS_POINT3COL volopt_sweep_line = {
-    volopt_sweep_line_points, &volopt_sweep_line_colors[0].color, NULL, 4,
+    volopt_sweep_line_points,
+    &volopt_sweep_line_colors[0].color,
+    NULL,
+    4,
 };
 
 TBoss3VoloptSweepLine::TBoss3VoloptSweepLine(Vec *from, Vec *to, s32 spread, s32 lifetime) : TObject(tl_05) {
@@ -64,7 +67,7 @@ void TBoss3VoloptSweepLine::render() {
     push_matrix();
     set_matrix_identity(0);
     {
-        Vec offset = {0.0f, 0.0f, 0.0f};
+        Vec offset = { 0.0f, 0.0f, 0.0f };
         offset.z = length;
         rotate_matrix_x(0, rotation_x);
         rotate_matrix_y(0, rotation_y);

@@ -46,7 +46,9 @@ void TEffIndirectSampler::disable_indirect_tev() {
     set_ginja_post_texgen_count(0);
 }
 
-void request_indirect_effect(s32 kind) { register_indirect_effect_ctrl(kind); }
+void request_indirect_effect(s32 kind) {
+    register_indirect_effect_ctrl(kind);
+}
 
 void play_indirect_effect_recipe(u8 kind, u16 sampler, s32 second_stage) {
     play_particle_at_active_slot(kind, sampler, 0, 0, 0, second_stage);
@@ -63,7 +65,7 @@ void reset_indirect_tev(s32 second_stage) {
 }
 
 TTelepipeMarker::TTelepipeMarker(const Vec *position, s8 indirect_kind, s8 texture, TObject *parent, s32 depth_override,
-                             s32 lifetime, f32 width, f32 height)
+                                 s32 lifetime, f32 width, f32 height)
     : TObject(parent) {
     this->width = width;
     this->height = height;

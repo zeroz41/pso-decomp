@@ -8,8 +8,8 @@
 
 // Marks a character copied to the other page of the file.
 struct CharacterCopyStamp {
-    u32 copied;      // set when the character is copied to the other page
-    s32 copy_time;   // seconds at the copy; both copies of one character carry the same value
+    u32 copied;    // set when the character is copied to the other page
+    s32 copy_time; // seconds at the copy; both copies of one character carry the same value
 };
 
 // One slot of the character file: the character's data and its save record.
@@ -41,15 +41,15 @@ struct CharacterFile {
     CharacterFileSlot *get_selected_slot();
     CharacterSaveRecord *get_selected_record();
 
-    u32 checksum;    // CRC32 of the file, written by encrypt_save_data
+    u32 checksum; // CRC32 of the file, written by encrypt_save_data
     CharacterFileSlot slots[7];
     // The online registration the player entered, each a NUL-terminated string of up to 15 characters.
     char serial_number[16];
     char access_key[16];
     char password[16];
     u32 music_flags[2]; // songs unlocked in the options jukebox, one bit per music flag
-    u32 save_count;  // raised on every save; the two cards' copies are compared by it
-    s32 cipher_seed; // seeds the cipher over everything before it
+    u32 save_count;     // raised on every save; the two cards' copies are compared by it
+    s32 cipher_seed;    // seeds the cipher over everything before it
 };
 
 LAYOUT_ASSERT(CharacterSaveRecord_size, sizeof(CharacterSaveRecord) == 0x2370);

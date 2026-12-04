@@ -21,9 +21,9 @@ public:
     static void free_assets();
     static void load_assets();
 
-    s32 head_angle;  // the head's y rotation
-    s32 lamps_dark;  // 3 to 0: lamp n is lit once lamps_dark < n
-    s32 lamp_timer;  // frames left while on (from 90)
+    s32 head_angle; // the head's y rotation
+    s32 lamps_dark; // 3 to 0: lamp n is lit once lamps_dark < n
+    s32 lamp_timer; // frames left while on (from 90)
 };
 
 LAYOUT_ASSERT(TOSensorGeneral01_size, sizeof(TOSensorGeneral01) == 0xF4);

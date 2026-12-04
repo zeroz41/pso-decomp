@@ -11,6 +11,7 @@ public:
     virtual void render();
     virtual s32 is_selected();
     void draw_frame();
+
 public:
     static TChCrTagPlBack *create(s32 index);
     static TChCrTagPlBack *create_default();

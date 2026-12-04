@@ -9,6 +9,7 @@
 
 #pragma push
 #pragma fp_contract on
+
 s32 get_vector_from_path(CurvePathPoint *points, f32 scale, s32 count, s32 step, s32 closed, Vec *out) {
     Vec a;
     Vec b;
@@ -71,6 +72,7 @@ s32 get_vector_from_path(CurvePathPoint *points, f32 scale, s32 count, s32 step,
     out->z = __fmadds(d.z, pos, a.z);
     return 0;
 }
+
 #pragma pop
 
 s32 TBoss8Dragon::eval_bezier_curve(CurvePathPoint *pts, int count, int closed, Vec *out, f32 t) {
@@ -138,11 +140,12 @@ s32 compute_bezier_curve_point(CurvePathPoint *points, f32 scale, s32 count, s32
         return 0;
     }
     if (closed == 0) {
-        total = (s32) (sum - points[count - 1].length);
+        total = (s32)(sum - points[count - 1].length);
     } else {
-        total = (s32) sum;
+        total = (s32)sum;
     }
-    ratio = scale * step; ratio /= total;
+    ratio = scale * step;
+    ratio /= total;
     if (ratio >= 1.0f) {
         return 1;
     }

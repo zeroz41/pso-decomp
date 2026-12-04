@@ -5,9 +5,14 @@
 #include "pso/player/PlayerClassTechniques.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
-void PlayerTechniqueState::set_field18(f32 v) { pad_18 = v; }
 
-void PlayerTechniqueState::set_field_1c(f32 v) { pad_1c = v; }
+void PlayerTechniqueState::set_field18(f32 v) {
+    pad_18 = v;
+}
+
+void PlayerTechniqueState::set_field_1c(f32 v) {
+    pad_1c = v;
+}
 
 void PlayerTechniqueState::clear_technique_level(s16 technique) {
     learned_levels[technique] = 0xFF;

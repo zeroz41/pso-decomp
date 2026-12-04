@@ -37,6 +37,7 @@ TAdGameStartBackGC::~TAdGameStartBackGC() {}
 
 #pragma push
 #pragma fp_contract on
+
 void TAdGameStartBackGC::run_task() {
     f32 center;
     s32 frame;
@@ -63,9 +64,16 @@ void TAdGameStartBackGC::run_task() {
     center = m_center_y;
     m_quad.y1 = __fmadds(m_scale_y, m_rest.y1 - center, center);
 }
+
 #pragma pop
 
-void TAdGameStartBackGC::render() { if (TMainTask::get_render_pass() != 1) { set_additive_blend(); render_background_status(); set_default_alpha_blend(); } }
+void TAdGameStartBackGC::render() {
+    if (TMainTask::get_render_pass() != 1) {
+        set_additive_blend();
+        render_background_status();
+        set_default_alpha_blend();
+    }
+}
 
 void TAdGameStartBackGC::render_background_status() {
     begin_screen_draw(1);

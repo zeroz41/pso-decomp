@@ -32,8 +32,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-static const Vec zonde_bolt_direction = {0.0f, -1.0f, 0.0f};
-static const Angle3 inward_orbit_particle_dir = {0, 0, ANGLE_DEGREES(90)};
+static const Vec zonde_bolt_direction = { 0.0f, -1.0f, 0.0f };
+static const Angle3 inward_orbit_particle_dir = { 0, 0, ANGLE_DEGREES(90) };
 
 // The weapon special effects: dispatch_weapon_special_effect calls one with phase 0 on the
 // attacker and phase 1 at the hit position (see weapon_special_effect_callbacks below).
@@ -218,7 +218,8 @@ void spawn_hit_effect(TObjPlayer *player, TObjBase *target, Vec *pos, s32 phase)
     if (phase == 1) {
         timed_particle_emitter = create_timed_particle_emitter(pos, 154, 0, 15);
         if (timed_particle_emitter != 0) {
-            attach_particle_model(timed_particle_emitter, get_bml_model(technique_effect_bml, 0), technique_texture_list, get_bml_motion(technique_effect_bml, 0), 0, 1.0f);
+            attach_particle_model(timed_particle_emitter, get_bml_model(technique_effect_bml, 0),
+                                  technique_texture_list, get_bml_motion(technique_effect_bml, 0), 0, 1.0f);
         }
     }
 }
@@ -232,7 +233,8 @@ void spawn_effect_by_type(TObjPlayer *player, TObjBase *target, Vec *pos, s32 ph
     if (phase == 1) {
         temp_a = create_timed_particle_emitter(pos, 191, 0, 15);
         if (temp_a != 0) {
-            attach_particle_model(temp_a, get_bml_model(technique_effect_bml, 0), technique_texture_list, get_bml_motion(technique_effect_bml, 0), 0, 1.0f);
+            attach_particle_model(temp_a, get_bml_model(technique_effect_bml, 0), technique_texture_list,
+                                  get_bml_motion(technique_effect_bml, 0), 0, 1.0f);
         }
     }
 }
@@ -446,7 +448,7 @@ void TMirrorPairParticle::run_task() {
     queue_destruction();
 }
 
-void TMirrorPairParticle::render() {  }
+void TMirrorPairParticle::render() {}
 
 void TMirrorPairParticle::update_inward_orbit_point() {
     point.x = __fmadds(radius, sin_table_lookup(angle), center.x);
@@ -469,8 +471,8 @@ void spawn_scattered_lightning_strikes(Vec *origin, s32 pattern) {
         if (pattern == 5 && i == 0) {
             s->pos.y = 500.0f + origin->y;
         }
-        s->pos.x = __fmadds(13.0f, (f32) i * ((1.0f / 32768.0f) * (f32) rand()), origin->x);
-        s->pos.z = __fmadds(13.0f, (f32) i * ((1.0f / 32768.0f) * (f32) rand()), origin->z);
+        s->pos.x = __fmadds(13.0f, (f32)i * ((1.0f / 32768.0f) * (f32)rand()), origin->x);
+        s->pos.z = __fmadds(13.0f, (f32)i * ((1.0f / 32768.0f) * (f32)rand()), origin->z);
         d = &s->dir;
         s->dir.x = origin->x - s->pos.x;
         s->dir.y = origin->y - s->pos.y;

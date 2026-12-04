@@ -12,6 +12,7 @@ public:
     virtual ~TItemTimerEventParalysisCurse();
     f32 chance;
 };
+
 LAYOUT_ASSERT(TItemTimerEventParalysisCurse_size, sizeof(TItemTimerEventParalysisCurse) == 0x30);
 
 #endif

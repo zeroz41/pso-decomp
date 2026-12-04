@@ -38,35 +38,42 @@
 const char *TWindowLockOn::class_name = "TWindowLockOn";
 
 LockOnPlayerLayout lock_on_window_params = {
-    2, 1,
-    {6, {10.0f, 0.0f}, {34.0f, 29.0f}, 34.0f, 202.0f, 0.5f, -1, &hud_texlist, 0, 4},
-    {3, {44.0f, 5.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+    2,
+    1,
+    { 6, { 10.0f, 0.0f }, { 34.0f, 29.0f }, 34.0f, 202.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { 3, { 44.0f, 5.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
 LockOnItemLayout lockon_window_layout_entries = {
-    2, 1,
-    {8},
-    {10, {10.0f, 20.0f}},
+    2,
+    1,
+    { 8 },
+    { 10, { 10.0f, 20.0f } },
 };
 
 LockOnEnemyLayout lock_on_window_layout_entries = {
-    9, 1,
-    {3, {10.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {10.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-    {3, {10.0f, 20.0f}, 0.7f, 0xFFFFFFFF, 0, NULL},
-    {6, {10.0f, 44.0f}, {32.0f, 28.0f}, 0.0f, 0.0f, 0.1f, -1, &hud_texlist, 1, 6},
-    {6, {26.0f, 44.0f}, {32.0f, 28.0f}, 0.0f, 0.0f, 0.2f, -1, &hud_texlist, 1, 6},
-    {6, {42.0f, 44.0f}, {32.0f, 28.0f}, 0.0f, 0.0f, 0.3f, -1, &hud_texlist, 1, 6},
-    {6, {58.0f, 44.0f}, {32.0f, 28.0f}, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 1, 6},
-    {{2, {10.0f, 50.0f}, 0.5f, 0xFF00FF15, 0x2A, 100.0f, 0, 0}, 0xFF00CA9E, 0xFFFF2924},
-    {{2, {10.0f, 62.0f}, 0.5f, 0xFF008CFC, 0x2A, 100.0f, 0, 0}, 0xFF008DEE, 0xFFFF2924},
+    9,
+    1,
+    { 3, { 10.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 10.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+    { 3, { 10.0f, 20.0f }, 0.7f, 0xFFFFFFFF, 0, NULL },
+    { 6, { 10.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.1f, -1, &hud_texlist, 1, 6 },
+    { 6, { 26.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.2f, -1, &hud_texlist, 1, 6 },
+    { 6, { 42.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.3f, -1, &hud_texlist, 1, 6 },
+    { 6, { 58.0f, 44.0f }, { 32.0f, 28.0f }, 0.0f, 0.0f, 0.4f, -1, &hud_texlist, 1, 6 },
+    { { 2, { 10.0f, 50.0f }, 0.5f, 0xFF00FF15, 0x2A, 100.0f, 0, 0 }, 0xFF00CA9E, 0xFFFF2924 },
+    { { 2, { 10.0f, 62.0f }, 0.5f, 0xFF008CFC, 0x2A, 100.0f, 0, 0 }, 0xFF008DEE, 0xFFFF2924 },
 };
 
 WindowDescriptor lock_on_window_descriptor = {
-    {0.0f, 0.0f}, 50000.0f, NULL, 0x23,
+    { 0.0f, 0.0f },
+    50000.0f,
+    NULL,
+    0x23,
 };
 
-TWindowLockOn::TWindowLockOn(s32 player, u16 id) : TWindowBase((u8 *)&lock_on_window_descriptor, player, (u8 *)get_window_layout_position(30)) {
+TWindowLockOn::TWindowLockOn(s32 player, u16 id)
+    : TWindowBase((u8 *)&lock_on_window_descriptor, player, (u8 *)get_window_layout_position(30)) {
     this->m_name = TWindowLockOn::class_name;
     if (TCameraCtrl::get_camera_id() > 2) {
         this->scale = 0.7f;
@@ -107,11 +114,9 @@ void TWindowLockOn::render() {
 
     context = setup_window_draw_context((f32 *)&scale);
     draw_window_frame(context);
-    if (target_position[0] == frame_position[0] && target_position[1] == frame_position[1] && target_size[0] == frame_size[0] && target_size[1] == frame_size[1]) {
-        draw_visible_window_entries(
-            this,
-            reinterpret_cast<const WindowLayoutEntries *>(&entry_list),
-            context);
+    if (target_position[0] == frame_position[0] && target_position[1] == frame_position[1] &&
+        target_size[0] == frame_size[0] && target_size[1] == frame_size[1]) {
+        draw_visible_window_entries(this, reinterpret_cast<const WindowLayoutEntries *>(&entry_list), context);
     }
 }
 
@@ -171,7 +176,8 @@ void TWindowLockOn::update_for_target(TObjCollidable *actor) {
 void TWindowLockOn::update_for_other_player(TObjCollidable *player) {
     WindowTextEntry *name;
     u16 id;
-    init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lock_on_window_params, client_index);
+    init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lock_on_window_params,
+                               client_index);
     refresh = &TWindowLockOn::update_photon_blast_marker;
     name = (WindowTextEntry *)get_array_entry(1);
     id = player->get_entity_id();
@@ -189,7 +195,8 @@ void TWindowLockOn::update_for_item(TItem *item) {
     ItemListRow *e;
     HelpItemRarityStarRow *e2;
     f32 r;
-    init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lockon_window_layout_entries, client_index);
+    init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lockon_window_layout_entries,
+                               client_index);
     refresh = &TWindowLockOn::refresh_ground_item;
     e = (ItemListRow *)get_array_entry(0);
     e->init_item_row(item, 0);
@@ -221,15 +228,16 @@ void TWindowLockOn::update_for_item(TItem *item) {
 #pragma opt_propagation off
 
 void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
-    static const char *type_names[5] = {"Native", "A.Beast", "Machine", "Dark", "\tCG???"};
-    static u32 type_colors[5] = {0xFFA5FFAA, 0xFFF5FF99, 0xFFFF958B, 0xFFE1A9FF, 0xFFFFFFFF};
+    static const char *type_names[5] = { "Native", "A.Beast", "Machine", "Dark", "\tCG???" };
+    static u32 type_colors[5] = { 0xFFA5FFAA, 0xFFF5FF99, 0xFFFF958B, 0xFFE1A9FF, 0xFFFFFFFF };
     u32 width;
     WindowTextEntry *e;
     s32 kind;
     TWindowStatusGaugeFeedback *p;
     u32 w2;
 
-    init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lock_on_window_layout_entries, client_index);
+    init_window_layout_entries(reinterpret_cast<WindowLayoutEntries *>(&entry_list), &lock_on_window_layout_entries,
+                               client_index);
     refresh = &TWindowLockOn::refresh_enemy_statuses;
     e = (WindowTextEntry *)get_array_entry(1);
     TWindowDuelResult::set_default_status(e, TWindowSubStatusDisp::get_message_10(165));
@@ -278,6 +286,7 @@ void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     p->maximum = (f32)enemy->get_tpmax();
     p->target = (f32)enemy->tp;
 }
+
 #pragma pop
 
 void TWindowLockOn::update_photon_blast_marker() {

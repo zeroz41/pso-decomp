@@ -42,7 +42,6 @@
 
 #include "pso/object/base/TObjChara.h"
 
-
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/TObjControl.h"
@@ -80,65 +79,34 @@ void calc_velocity_toward_destination(TObjChara *chara, Vec from, Vec to, f32 sp
 
 // The Moja's models and motions, and the archive that holds them; the second
 // set is the one Ultimate loads.
-const char *moja_model_names[] = {
-    "bm2c_s_moj_body.nj",
-    "bm2f_s_moj_body.nj",
-    "bm2w_s_moj_body.nj",
-    NULL
-};
-const char *moja_motion_names[] = {
-    "cstand_bm2c_s_moj_body.njm",
-    "cwalk_bm2c_s_moj_body.njm",
-    "damage_bm2f_s_moj_body.njm",
-    "deadb_bm2f_s_moj_body.njm",
-    "dead_bm2f_s_moj_body.njm",
-    "giva_bm2f_s_moj_body.njm",
-    "hoe_bm2f_s_moj_body.njm",
-    "jump_bm2f_s_moj_body.njm",
-    "punch_bm2f_s_moj_body.njm",
-    "stand_bm2f_s_moj_body.njm",
-    "walk_bm2f_s_moj_body.njm",
-    NULL
-};
+const char *moja_model_names[] = { "bm2c_s_moj_body.nj", "bm2f_s_moj_body.nj", "bm2w_s_moj_body.nj", NULL };
+const char *moja_motion_names[] = { "cstand_bm2c_s_moj_body.njm", "cwalk_bm2c_s_moj_body.njm",
+                                    "damage_bm2f_s_moj_body.njm", "deadb_bm2f_s_moj_body.njm",
+                                    "dead_bm2f_s_moj_body.njm",   "giva_bm2f_s_moj_body.njm",
+                                    "hoe_bm2f_s_moj_body.njm",    "jump_bm2f_s_moj_body.njm",
+                                    "punch_bm2f_s_moj_body.njm",  "stand_bm2f_s_moj_body.njm",
+                                    "walk_bm2f_s_moj_body.njm",   NULL };
 BmlResourceDescriptor moja_bml_descriptor = { "bm_ene_bm2_moja.bml", moja_model_names, moja_motion_names, 3, 11 };
-const char *moja_ultimate_model_names[] = {
-    "bm2c_s_moj_body.nj",
-    "bm2f_s_moj_body.nj",
-    "bm2w_s_moj_body.nj",
-    NULL
-};
-const char *moja_ultimate_motion_names[] = {
-    "cstand_bm2c_s_moj_body.njm",
-    "cwalk_bm2c_s_moj_body.njm",
-    "damage_bm2f_s_moj_body.njm",
-    "deadb_bm2f_s_moj_body.njm",
-    "dead_bm2f_s_moj_body.njm",
-    "giva_bm2f_s_moj_body.njm",
-    "hoe_bm2f_s_moj_body.njm",
-    "jump_bm2f_s_moj_body.njm",
-    "punch_bm2f_s_moj_body.njm",
-    "stand_bm2f_s_moj_body.njm",
-    "walk_bm2f_s_moj_body.njm",
-    NULL
-};
-BmlResourceDescriptor moja_ultimate_bml_descriptor = { "bm_ene_bm2_moja_a.bml", moja_ultimate_model_names, moja_ultimate_motion_names, 3, 11 };
+const char *moja_ultimate_model_names[] = { "bm2c_s_moj_body.nj", "bm2f_s_moj_body.nj", "bm2w_s_moj_body.nj", NULL };
+const char *moja_ultimate_motion_names[] = { "cstand_bm2c_s_moj_body.njm", "cwalk_bm2c_s_moj_body.njm",
+                                             "damage_bm2f_s_moj_body.njm", "deadb_bm2f_s_moj_body.njm",
+                                             "dead_bm2f_s_moj_body.njm",   "giva_bm2f_s_moj_body.njm",
+                                             "hoe_bm2f_s_moj_body.njm",    "jump_bm2f_s_moj_body.njm",
+                                             "punch_bm2f_s_moj_body.njm",  "stand_bm2f_s_moj_body.njm",
+                                             "walk_bm2f_s_moj_body.njm",   NULL };
+BmlResourceDescriptor moja_ultimate_bml_descriptor = { "bm_ene_bm2_moja_a.bml", moja_ultimate_model_names,
+                                                       moja_ultimate_motion_names, 3, 11 };
 
 // The Moja's actions (TObjMotion::action_table).
 TObjMotionAction moja_motion_actions[9] = {
-    { MOTION_MODE_LOOP, 0, 9, 0.5f, 0x1 },
-    { MOTION_MODE_CHAIN, 2, 6, 0.7f, 0x20 },
-    { MOTION_MODE_LOOP, 0, 10, 0.6f, 0x1 },
-    { MOTION_MODE_CHAIN, 0, 8, 0.7f, 0x4 },
-    { MOTION_MODE_CHAIN, 0, 5, 0.4f, 0x4 },
-    { MOTION_MODE_CHAIN, 0, 7, 0.5f, 0x4 },
-    { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8 },
-    { MOTION_MODE_ONCE, 7, 4, 0.7f, 0x10 },
+    { MOTION_MODE_LOOP, 0, 9, 0.5f, 0x1 },  { MOTION_MODE_CHAIN, 2, 6, 0.7f, 0x20 },
+    { MOTION_MODE_LOOP, 0, 10, 0.6f, 0x1 }, { MOTION_MODE_CHAIN, 0, 8, 0.7f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 5, 0.4f, 0x4 }, { MOTION_MODE_CHAIN, 0, 7, 0.5f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8 }, { MOTION_MODE_ONCE, 7, 4, 0.7f, 0x10 },
     { MOTION_MODE_ONCE, 7, 3, 0.7f, 0x10 }
 };
-EnemyMoveParams moja_movement_params[2] = {
-    { 250.0f, 0.75f, 0x400, { 0x1E0000, 0, 0, 0 } },
-    { 250.0f, 0.75f, 0x400, { 0, 0x1E0000, 0, 0 } }
-};
+EnemyMoveParams moja_movement_params[2] = { { 250.0f, 0.75f, 0x400, { 0x1E0000, 0, 0, 0 } },
+                                            { 250.0f, 0.75f, 0x400, { 0, 0x1E0000, 0, 0 } } };
 CollisionBody moja_collision_body = { { 0.0f, 20.0f, 0.0f }, 12.5f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f };
 
 const char *moja_name = "TObjEneMoja";
@@ -185,7 +153,7 @@ TObjEneMoja::TObjEneMoja(TObject *parent, EnemyPlacement *setData) : TObjEnemy(p
     init_collision_body_parts(this, &moja_collision_body, 1);
     attack = 0;
     bind_enemy_combat_stats(moja_boss_stats_handles[variant], moja_attack_params[attack + variant * 3],
-        moja_object_handles[variant]);
+                            moja_object_handles[variant]);
     movementParameters = &moja_movement_params[variant];
     referenceHp = hp;
     update_prev_position();
@@ -236,7 +204,8 @@ void TObjEneMoja::load_resources() {
     second.y = 0.0f;
     second.z = 0.0f;
     points->sample_node_offsets(moja_bml_resource->models[1].model,
-        (NJS_MOTION *)moja_bml_resource->motions[moja_motion_actions[3].motion].motion, 38, &first, &second);
+                                (NJS_MOTION *)moja_bml_resource->motions[moja_motion_actions[3].motion].motion, 38,
+                                &first, &second);
     moja_boss_stats_handles = new player_stats *[2];
     moja_attack_params = new AttackParams *[6];
     moja_object_handles = new ActorParamBlock *[2];
@@ -256,8 +225,9 @@ void TObjEneMoja::load_resources() {
     s16 ids[3] = { 0x32, 0x33, 0x34 };
     NpcAnimationBinding binding = { moja_bml_resource->motions, moja_motion_actions, 0, 2, 9 };
     for (s32 i = 0; i < ARRAY_COUNT(ids); i++) {
-        TObjNpcEnemy::register_animated_chunk(ids[i], moja_bml_resource->models[i].model, moja_bml_resource->models[i].texlist,
-            &binding, moja_collision_body.radius, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(ids[i], moja_bml_resource->models[i].model,
+                                              moja_bml_resource->models[i].texlist, &binding,
+                                              moja_collision_body.radius, 0.0f);
     }
 }
 
@@ -359,7 +329,7 @@ void TObjEneMoja::run_task() {
     if ((t != NULL) && (t->actorFlags & 0x02000800)) {
         this->attackSequence = -1;
         (this->timer) = 0;
-        (this->actorFlags) = (s32) ((this->actorFlags) & 0xFFDFFFFF);
+        (this->actorFlags) = (s32)((this->actorFlags) & 0xFFDFFFFF);
         this->target = NULL;
     }
     this->frame_timer++;
@@ -472,7 +442,8 @@ void TObjEneMoja::refresh_target() {
                     xx = v.x * v.x;
                     zz = v.z * v.z;
                     d = xx + zz;
-                    if (d < best && check_path_obstructed(this, &p->body_center) != 1 && csnVector(&body_center, &p->body_center, -1) == NULL) {
+                    if (d < best && check_path_obstructed(this, &p->body_center) != 1 &&
+                        csnVector(&body_center, &p->body_center, -1) == NULL) {
                         best_id = id;
                         best = d;
                     }
@@ -552,7 +523,7 @@ void TObjEneMoja::run_idle_action() {
     if ((m >= 3) || (m < 0)) {
         phase = 0;
         roar = 1;
-        (this->actorFlags) = (s32) ((this->actorFlags) | 0x40000);
+        (this->actorFlags) = (s32)((this->actorFlags) | 0x40000);
     }
     switch (appearance) {
     case 0:
@@ -586,8 +557,7 @@ void TObjEneMoja::update_idle_state() {
     }
     case 1:
         advance_animation();
-        enemy_wander_home(movementParameters->move_speed, 100.0f, 100.0f,
-            movementParameters->turn_speed);
+        enemy_wander_home(movementParameters->move_speed, 100.0f, 100.0f, movementParameters->turn_speed);
         break;
     }
     refresh_collision_body_centers();
@@ -694,9 +664,9 @@ void TObjEneMoja::update_appearance_drop() {
     default:
         VecCopy((Vec *)&scratch_vec, &home_position);
         subtract_vector(&scratch_vec, &position);
-        rotation.y = approach_angle_limited(rotation.y,
-            (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z)),
-            movementParameters->turn_speed);
+        rotation.y =
+            approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, scratch_vec.z)),
+                                   movementParameters->turn_speed);
         if (rotation.y >= movementParameters->turn_speed) {
             return;
         }
@@ -762,9 +732,9 @@ void TObjEneMoja::update_appearance_drop() {
 }
 
 void TObjEneMoja::run_move_action() {
-    if ((s16) mode != 3) {
+    if ((s16)mode != 3) {
         mode = 3;
-        switch ((s32) roar) {
+        switch ((s32)roar) {
         case 1:
             phase = 0;
             this->requested_action = 1;
@@ -775,7 +745,7 @@ void TObjEneMoja::run_move_action() {
             break;
         }
         attackSequence = -1;
-        (this->actorFlags) = (s32) ((this->actorFlags) & 0xF9FBFFFF);
+        (this->actorFlags) = (s32)((this->actorFlags) & 0xF9FBFFFF);
         bodies->flags |= 1;
         appearance = 0;
     }
@@ -805,11 +775,15 @@ void TObjEneMoja::update_approach_state() {
     default:
         t = target;
         if (t != NULL) {
-            if (movementParameters->search_range * movementParameters->search_range < enemy_pursue_point(this, movementParameters->turn_speed, t->body_center, moja_behavior_params[variant], moja_behavior_params[variant]->values.floats[2], 30.0f)) {
+            if (movementParameters->search_range * movementParameters->search_range <
+                enemy_pursue_point(this, movementParameters->turn_speed, t->body_center, moja_behavior_params[variant],
+                                   moja_behavior_params[variant]->values.floats[2], 30.0f)) {
                 target = NULL;
             }
-            if (horizontal_distance_squared(&move_destination, &position) < (movementParameters->move_speed + bodies->radius) * (movementParameters->move_speed + bodies->radius)
-                || --timer < 0) {
+            if (horizontal_distance_squared(&move_destination, &position) <
+                    (movementParameters->move_speed + bodies->radius) *
+                        (movementParameters->move_speed + bodies->radius) ||
+                --timer < 0) {
                 attackSequence = 0;
             }
         }
@@ -833,11 +807,9 @@ s32 TObjEneMoja::is_target_in_attack_range() {
     TObjChara *t;
     CollisionBody *c;
     Vec d;
-    if (this->mode > 1 && (t = this->target) != NULL &&
-        this->attack_params != NULL && !(t->actorFlags & 0x02000800)) {
+    if (this->mode > 1 && (t = this->target) != NULL && this->attack_params != NULL && !(t->actorFlags & 0x02000800)) {
         dist = calc_xz_distance_sq(this, t, &d);
-        angd = angle_difference_abs(this->rotation.y,
-                                    (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)));
+        angd = angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(d.x, d.z)));
         c = this->target->bodies;
         if (c != NULL) {
             radius = c->radius;
@@ -846,8 +818,8 @@ s32 TObjEneMoja::is_target_in_attack_range() {
         }
         for (i = 0; i < 3; i++) {
             this->attack_params = moja_attack_params[i + (this->variant) * 3];
-            sq = (radius + this->attack_params->get_attack_range()) *
-                 (radius + this->attack_params->get_attack_range());
+            sq =
+                (radius + this->attack_params->get_attack_range()) * (radius + this->attack_params->get_attack_range());
             lim = this->attack_params->get_attack_angle();
             if (dist <= sq && angd <= lim) {
                 this->attack = i;
@@ -936,7 +908,8 @@ void TObjEneMoja::update_punch_attack() {
                 if (p == NULL || p == this) {
                     break;
                 }
-                if (obj_is_hit_receivable(p) && !(p->actorFlags & 0x02000800) && (p->select_melee_contact_body(this, 1.0f) != 0)) {
+                if (obj_is_hit_receivable(p) && !(p->actorFlags & 0x02000800) &&
+                    (p->select_melee_contact_body(this, 1.0f) != 0)) {
                     f32 damage = p->receive_physical_attack(this, 1.0f);
                     p->apply_knockback_from_attacker(this, damage);
                     if (0.5f < random_ratio()) {
@@ -1002,6 +975,7 @@ void TObjEneMoja::update_punch_attack() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneMoja::update_technique_state() {
     Vec dir;
     Vec pos;
@@ -1014,8 +988,7 @@ void TObjEneMoja::update_technique_state() {
     id = targetId;
     if (id < FIRST_ENEMY_ID) {
         p = get_player_by_client_id(id);
-        if (p != NULL && p->get_floor() == get_current_floor() &&
-            get_room() == p->get_room()) {
+        if (p != NULL && p->get_floor() == get_current_floor() && get_room() == p->get_room()) {
             target = p;
         } else {
             target = NULL;
@@ -1095,7 +1068,7 @@ void TObjEneMoja::update_technique_state() {
                         if (target != NULL) {
                             DirectAttackPayload hit;
                             hit.kind = 3;
-                            hit.power = __fmadds(20.0f, (f32) calc_technique_level(), 240.0f);
+                            hit.power = __fmadds(20.0f, (f32)calc_technique_level(), 240.0f);
                             target->receive_direct_attack(this, hit, 0, -1, -1);
                         }
                     } else {
@@ -1132,10 +1105,10 @@ void TObjEneMoja::update_technique_state() {
                 {
                     f32 xx = dir.x * dir.x;
                     f32 yy = dir.y * dir.y;
-                    ang.x = (s32) (RADIANS_TO_ANGLE * atan2_float(dir.z, newton_sqrtf(xx + yy)));
+                    ang.x = (s32)(RADIANS_TO_ANGLE * atan2_float(dir.z, newton_sqrtf(xx + yy)));
                 }
                 ang.y = 0;
-                ang.z = -(s32) (RADIANS_TO_ANGLE * atan2_float(dir.x, dir.y));
+                ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(dir.x, dir.y));
                 spawn_directional_particle(&pos, &ang, 204);
                 play_sound_effect(remap_sound_for_area(0x3E405), &pos, 0, 0);
             }
@@ -1159,6 +1132,7 @@ void TObjEneMoja::update_technique_state() {
     apply_actor_gravity(this, (s32 *)(0), 0.0f);
     update_collisions();
 }
+
 #pragma pop
 
 void TObjEneMoja::update_attack_jump() {
@@ -1236,12 +1210,11 @@ void TObjEneMoja::update_attack_jump() {
 }
 
 void TObjEneMoja::run_miss_reaction() {
-
     switch (mode) {
     case 4:
         (this->actorFlags) &= 0xFFFFFEFF;
         ((this->bodies))->flags |= moja_hittable_body_flags;
-        referenceHp = (s16) hp;
+        referenceHp = (s16)hp;
         roar = 0;
         break;
     default:
@@ -1249,7 +1222,7 @@ void TObjEneMoja::run_miss_reaction() {
         (this->timer) = 15;
     case 7:
         this->requested_action = 0;
-        (this->actorFlags) = (s32) ((this->actorFlags) & 0xFF9BFFFF);
+        (this->actorFlags) = (s32)((this->actorFlags) & 0xFF9BFFFF);
         break;
     }
     appearance = 0;
@@ -1276,16 +1249,16 @@ void TObjEneMoja::update_invincibility() {
 void TObjEneMoja::run_hit_reaction() {
     switch (mode) {
     case 4:
-        (this->actorFlags) = (s32) ((this->actorFlags) & 0xF9FFF9FF);
+        (this->actorFlags) = (s32)((this->actorFlags) & 0xF9FFF9FF);
         bodies->flags &= 0xFBFFFFFF;
-        referenceHp = (s16) hp;
+        referenceHp = (s16)hp;
         roar = 0;
         break;
     default:
         mode = 8;
     case 8:
         this->requested_action = 6;
-        (this->actorFlags) = (s32) ((this->actorFlags) & 0xFFDBFFFF);
+        (this->actorFlags) = (s32)((this->actorFlags) & 0xFFDBFFFF);
         break;
     }
     appearance = 0;
@@ -1310,7 +1283,7 @@ void TObjEneMoja::update_ground_effect() {
 }
 
 void TObjEneMoja::run_death_reaction() {
-    if ((s16) this->mode != 9) {
+    if ((s16)this->mode != 9) {
         this->mode = 9;
         this->requested_action = 7;
         bodies->flags &= 0xFFFF7FFE;

@@ -22,7 +22,6 @@
 #include "pso/player/PlayerCommands.h"
 #include "pso/audio/SoundRequests.h"
 
-
 void TObjEneRe2Flower::state_destroy(s32 reason) {
     switch (reason) {
     case 0:
@@ -96,9 +95,8 @@ void TObjEneRe2Flower::state_die(s32 reason) {
     }
 }
 
-
 // The curse's hit on a target that is not a player.
-const DirectAttackPayload flower_curse_attack[1] = {{16, 0}};
+const DirectAttackPayload flower_curse_attack[1] = { { 16, 0 } };
 
 void TObjEneRe2Flower::state_damaged(s32 reason) {
     switch (reason) {

@@ -222,20 +222,12 @@ TPlyInventoryItem challenge_hunter_items_stage_15[4] = {
 // clang-format on
 
 ChallengeStageStart hunter_stage_start_parameters[16] = {
-    { 0, 5, challenge_hunter_items_stage_00, 0 },
-    { 4, 8, challenge_hunter_items_stage_01, 0 },
-    { 6, 8, challenge_hunter_items_stage_02, 0 },
-    { 9, 10, challenge_hunter_items_stage_03, 0 },
-    { 12, 11, challenge_hunter_items_stage_04, 0 },
-    { 14, 11, challenge_hunter_items_stage_05, 0 },
-    { 17, 12, challenge_hunter_items_stage_06, 0 },
-    { 19, 12, challenge_hunter_items_stage_07, 0 },
-    { 22, 12, challenge_hunter_items_stage_08, 0 },
-    { 24, 12, challenge_hunter_items_stage_09, 0 },
-    { 50, 12, challenge_hunter_items_stage_10, 0 },
-    { 99, 12, challenge_hunter_items_stage_11, 0 },
-    { 0, 4, challenge_hunter_items_stage_12, 0 },
-    { 24, 4, challenge_hunter_items_stage_13, 0 },
-    { 50, 4, challenge_hunter_items_stage_14, 0 },
-    { 99, 4, challenge_hunter_items_stage_15, 0 },
+    { 0, 5, challenge_hunter_items_stage_00, 0 },   { 4, 8, challenge_hunter_items_stage_01, 0 },
+    { 6, 8, challenge_hunter_items_stage_02, 0 },   { 9, 10, challenge_hunter_items_stage_03, 0 },
+    { 12, 11, challenge_hunter_items_stage_04, 0 }, { 14, 11, challenge_hunter_items_stage_05, 0 },
+    { 17, 12, challenge_hunter_items_stage_06, 0 }, { 19, 12, challenge_hunter_items_stage_07, 0 },
+    { 22, 12, challenge_hunter_items_stage_08, 0 }, { 24, 12, challenge_hunter_items_stage_09, 0 },
+    { 50, 12, challenge_hunter_items_stage_10, 0 }, { 99, 12, challenge_hunter_items_stage_11, 0 },
+    { 0, 4, challenge_hunter_items_stage_12, 0 },   { 24, 4, challenge_hunter_items_stage_13, 0 },
+    { 50, 4, challenge_hunter_items_stage_14, 0 },  { 99, 4, challenge_hunter_items_stage_15, 0 },
 };

@@ -51,9 +51,8 @@ s32 challenge_event_source_size;
 struct AppendRecord;
 
 extern const s32 lobby_random_slot_id_table[42] = {
-    68, 67, 65, 66, 64, 96, 97, 98, 99, 100, 101, 128, 129, 130,
-    131, 132, 133, 160, 161, 162, 163, 164, 165, 166, 167, 168, 212, 213,
-    214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 224, 225, 0,
+    68,  67,  65,  66,  64,  96,  97,  98,  99,  100, 101, 128, 129, 130, 131, 132, 133, 160, 161, 162, 163,
+    164, 165, 166, 167, 168, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 224, 225, 0,
 };
 
 LAYOUT_ASSERT(ChallengeEventHeaderSize, sizeof(ChallengeEventHeader) == 0x10);
@@ -125,9 +124,13 @@ void unpack_floor_set_flags(FloorSetFlagsHeader *block) {
     }
 }
 
-int get_obj_table_entry(int a0) {  return floor_object_set_counts[a0]; }
+int get_obj_table_entry(int a0) {
+    return floor_object_set_counts[a0];
+}
 
-int get_object_type(int a0) {  return floor_enemy_set_counts[a0]; }
+int get_object_type(int a0) {
+    return floor_enemy_set_counts[a0];
+}
 
 s32 TLobby::load_object_set_entries(s32 floor, u8 *rows, s32 byte_size) {
     if (TLobby::load_floor_enemy_group_entries(floor, (FloorObjectSetRow *)rows, byte_size) == 1) {
@@ -146,21 +149,28 @@ s32 TLobby::init_floor_enemy_count(s32 floor, u8 *source, s32 size) {
     floor_enemy_set_counts[floor] = -1;
     return 0;
 }
-FloorObjectSetRow *get_active_floor_object_rows(s32) { return get_loaded_object_set_rows(); }
 
-EnemySetRecord *get_active_floor_enemy_rows(s32) { return get_loaded_enemy_set_rows(); }
+FloorObjectSetRow *get_active_floor_object_rows(s32) {
+    return get_loaded_object_set_rows();
+}
+
+EnemySetRecord *get_active_floor_enemy_rows(s32) {
+    return get_loaded_enemy_set_rows();
+}
 
 s32 get_total_object_set_count(void) {
     s32 sum = 0;
     s32 i;
-    for (i = 0; i < FLOOR_COUNT; i++) sum += floor_object_set_counts[i];
+    for (i = 0; i < FLOOR_COUNT; i++)
+        sum += floor_object_set_counts[i];
     return sum;
 }
 
 s32 sum_floor_enemy_counts() {
     s32 sum = 0;
     s32 i;
-    for (i = 0; i < FLOOR_COUNT; i++) sum += floor_enemy_set_counts[i];
+    for (i = 0; i < FLOOR_COUNT; i++)
+        sum += floor_enemy_set_counts[i];
     return sum;
 }
 
@@ -277,7 +287,7 @@ s32 load_all_floor_object_sets() {
         }
         floor += 1;
     } while (floor < FLOOR_COUNT);
-    advance_object_id_counter(((u16) map_object_id_counter));
+    advance_object_id_counter(((u16)map_object_id_counter));
     object_condition_count = map_set_object_id_counter;
     get_total_object_set_count();
     return 1;
@@ -296,7 +306,7 @@ s32 load_all_floor_enemy_sets() {
         }
         floor += 1;
     } while (floor < FLOOR_COUNT);
-    advance_enemy_id_counter(((u16) map_set_enemy_id_counter));
+    advance_enemy_id_counter(((u16)map_set_enemy_id_counter));
     enemy_condition_count = next_enemy_set_actor_id;
     sum_floor_enemy_counts();
     return 1;
@@ -355,7 +365,9 @@ s32 load_area_object_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     return 1;
 }
 
-int TLobby::init_sub_state() { return clear_record_flags_b(); }
+int TLobby::init_sub_state() {
+    return clear_record_flags_b();
+}
 
 s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     char buf[40];
@@ -410,7 +422,9 @@ s32 load_area_enemy_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     return 1;
 }
 
-int TLobby::rebuild_entry() { return clear_record_flags_a(); }
+int TLobby::rebuild_entry() {
+    return clear_record_flags_a();
+}
 
 void assign_object_ids(FloorObjectSetRow *rows, s32 count, s32 area) {
     s32 i;
@@ -461,9 +475,9 @@ void load_map_set_data(s32 idx, const char *filename) {
     if (init_handle(0x8000) != 0) {
         load_object_set_file(idx, filename);
         load_enemy_set_file(idx, filename);
-        advance_object_id_counter((u16) map_object_id_counter);
+        advance_object_id_counter((u16)map_object_id_counter);
         object_condition_count = map_set_object_id_counter;
-        advance_enemy_id_counter((u16) map_set_enemy_id_counter);
+        advance_enemy_id_counter((u16)map_set_enemy_id_counter);
         enemy_condition_count = next_enemy_set_actor_id;
         free_map_set_file();
         floor_set_flags |= 1;
@@ -525,7 +539,10 @@ s32 load_enemy_set_file(s32 idx, const char *filename) {
     return 1;
 }
 
-void init_sub_objects() { TLobby::init_sub_state(); TLobby::rebuild_entry(); }
+void init_sub_objects() {
+    TLobby::init_sub_state();
+    TLobby::rebuild_entry();
+}
 
 void load_floor_object_set(s32 player) {
     s32 area = get_floor_area(player);
@@ -713,8 +730,8 @@ void build_challenge_enemy_set(s32 floor) {
     ChallengeEventHeader input = *reinterpret_cast<const ChallengeEventHeader *>(challenge_event_source);
     input.swap_endian();
     nextEvent = reinterpret_cast<ChallengeRandomEvent *>(challenge_event_source + input.eventOffset);
-    commandSize = challenge_event_source_size -
-                  (input.eventCount * sizeof(ChallengeRandomEvent) + sizeof(ChallengeEventHeader));
+    commandSize =
+        challenge_event_source_size - (input.eventCount * sizeof(ChallengeRandomEvent) + sizeof(ChallengeEventHeader));
 
     memset(challenge_enemy_buffer, 0, ChallengeEnemyBufferSize);
     memset(challenge_event_buffer, 0, ChallengeEventBufferSize);
@@ -736,7 +753,8 @@ void build_challenge_enemy_set(s32 floor) {
                 u8 *placement = challenge_enemy_buffer + enemyOffset;
                 if (pick_random_slot(reinterpret_cast<EnemySetRecord *>(placement)) == 0) {
                     reinterpret_cast<EnemySetRecord *>(challenge_enemy_buffer + enemyOffset)->placement.wave = wave;
-                    reinterpret_cast<EnemySetRecord *>(challenge_enemy_buffer + enemyOffset)->placement.room = event.room;
+                    reinterpret_cast<EnemySetRecord *>(challenge_enemy_buffer + enemyOffset)->placement.room =
+                        event.room;
                     ++enemyCount;
                     enemyOffset += sizeof(EnemySetRecord);
                 }
@@ -774,7 +792,8 @@ void build_challenge_enemy_set(s32 floor) {
         challenge_event_buffer[challenge_event_count].eventType = event.eventType;
         challenge_event_buffer[challenge_event_count].room = event.room;
         challenge_event_buffer[challenge_event_count].wave = wave;
-        challenge_event_buffer[challenge_event_count].delay = TLobby::clamp_min_drop(event.minDelay, event.maxDelay + 1);
+        challenge_event_buffer[challenge_event_count].delay =
+            TLobby::clamp_min_drop(event.minDelay, event.maxDelay + 1);
         ++nextEvent;
         challenge_event_buffer[challenge_event_count].commandOffset = event.commandOffset;
         ++challenge_event_count;
@@ -788,9 +807,9 @@ void build_challenge_enemy_set(s32 floor) {
 
     if (challenge_event_count > 0) {
         addedSize = (challenge_action_size + 3) & ~3;
-        output = alloc_floor_event_set(
-            floor, sizeof(ChallengeEventHeader) + challenge_event_count * sizeof(ChallengeFixedEvent) +
-                       commandSize + addedSize);
+        output = alloc_floor_event_set(floor, sizeof(ChallengeEventHeader) +
+                                                  challenge_event_count * sizeof(ChallengeFixedEvent) + commandSize +
+                                                  addedSize);
         if (output != NULL) {
             // The original copies all 16 bytes and leaves the format word unwritten.
             ChallengeEventHeader header;
@@ -807,13 +826,14 @@ void build_challenge_enemy_set(s32 floor) {
                 move_data(output, challenge_event_source + input.commandOffset, commandSize);
             }
             if (static_cast<s32>(addedSize) > 0) {
-                    u8 *tail = output;
+                u8 *tail = output;
                 tail += commandSize;
                 move_data(tail, challenge_action_buffer, addedSize);
             }
         }
     }
 }
+
 #pragma pop
 
 // A random value in [0, max) from the item drop RNG, raised to at least min.
@@ -857,7 +877,7 @@ s32 pick_random_slot(EnemySetRecord *record) {
 
     pick_weighted_entry(&key, &entry);
     if ((key != -1) && (entry != -1)) {
-        record->type = (s16) lobby_random_slot_id_table[entry];
+        record->type = (s16)lobby_random_slot_id_table[entry];
         lookup_item_data_record(record, key);
         pick_random_entry(record);
         return 0;

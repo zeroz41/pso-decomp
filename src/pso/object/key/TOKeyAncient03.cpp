@@ -24,8 +24,8 @@
 // The default constant-material colour (owner unit not split yet; 27 files
 // declare it with their own types, see the lane report).
 
-const char *bm_fs_obj_o_doorpanel_model_names[] = {"fs_obj_o_doorpanel.gj", NULL};
-const char *bm_fs_obj_o_doorpanel_motion_names[] = {NULL};
+const char *bm_fs_obj_o_doorpanel_model_names[] = { "fs_obj_o_doorpanel.gj", NULL };
+const char *bm_fs_obj_o_doorpanel_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_o_doorpanel_resource_descriptor = {
     "bm_fs_obj_o_doorpanel.bml", bm_fs_obj_o_doorpanel_model_names, bm_fs_obj_o_doorpanel_motion_names, 1, 0,
 };

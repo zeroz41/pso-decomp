@@ -37,13 +37,13 @@ public:
     Vec *get_pos_ptr();
     f32 range;
     f32 traveled;
-    Vec previous;  // position before the last move
+    Vec previous; // position before the last move
     CsnGroundCandidates ground_candidates;
     s16 level;
     s16 band;
     u16 sourceId;
     u8 pad_CA[0x2];
-    TechniqueParams params;  // calc_technique_parameters for the cast's level
+    TechniqueParams params; // calc_technique_parameters for the cast's level
     CollisionBody *contact;
     CollisionBody collisionBody;
     TObjCollidable *collidable;

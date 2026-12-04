@@ -39,24 +39,26 @@ u32 ply_status_index;
 s32 TAdPlyStatusGC::is_shown;
 
 // Status window size handed to TAdEnterSerialAccessGC::create_callback.
-static const NJS_POINT2 ply_status_window_position = {199.0f, 112.0f};
+static const NJS_POINT2 ply_status_window_position = { 199.0f, 112.0f };
 // Status window position per TAdPlyStatusGC::window_offset_index.
 static const NJS_POINT2 ply_status_window_offset_table[3] = {
-    {426.0f, 250.0f},
-    {223.0f, 243.0f},
-    {223.0f, 243.0f},
+    { 426.0f, 250.0f },
+    { 223.0f, 243.0f },
+    { 223.0f, 243.0f },
 };
 
 const char *TAdPlyStatusGC::class_name = "TAdPlyStatusGC";
 
 // The character portrait inside the status window.
-StatusPortraitQuad ply_status_portrait_quad = {83.0f, 10.0f, 115.0f, 42.0f, 0.0f, 0.0f, 1.0f, 1.0f};
+StatusPortraitQuad ply_status_portrait_quad = { 83.0f, 10.0f, 115.0f, 42.0f, 0.0f, 0.0f, 1.0f, 1.0f };
 // The label column (class, section id, play time).
-NJS_POINT2 ply_status_window_points_first[3] = {{4.0f, 42.0f}, {4.0f, 62.0f}, {4.0f, 82.0f}};
+NJS_POINT2 ply_status_window_points_first[3] = { { 4.0f, 42.0f }, { 4.0f, 62.0f }, { 4.0f, 82.0f } };
 // The value column format_status_strings fills.
-NJS_POINT2 ply_status_window_points_second[3] = {{60.0f, 42.0f}, {60.0f, 62.0f}, {60.0f, 82.0f}};
+NJS_POINT2 ply_status_window_points_second[3] = { { 60.0f, 42.0f }, { 60.0f, 62.0f }, { 60.0f, 82.0f } };
 
-TAdGuideButtonGC *TAdPlyStatusGC::get_player_index() { return guide_button_instance; }
+TAdGuideButtonGC *TAdPlyStatusGC::get_player_index() {
+    return guide_button_instance;
+}
 
 TAdPlyStatusGC *TAdPlyStatusGC::get_instance(TObject *parent, s32 window_offset_index) {
     if (ply_status_gc_instance == NULL) {
@@ -64,7 +66,6 @@ TAdPlyStatusGC *TAdPlyStatusGC::get_instance(TObject *parent, s32 window_offset_
     }
     return ply_status_gc_instance;
 }
-
 
 TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(parent) {
     m_name = TAdPlyStatusGC::class_name;
@@ -113,7 +114,9 @@ TAdPlyStatusGC::~TAdPlyStatusGC() {
 
 void TAdPlyStatusGC::run_task() {
     static void (TAdPlyStatusGC::*tbl[3])() = {
-        &TAdPlyStatusGC::close_window, &TAdPlyStatusGC::update_shown, &TAdPlyStatusGC::update_hidden,
+        &TAdPlyStatusGC::close_window,
+        &TAdPlyStatusGC::update_shown,
+        &TAdPlyStatusGC::update_hidden,
     };
     (this->*tbl[state])();
     prev_state = state;
@@ -136,7 +139,7 @@ void TAdPlyStatusGC::update_shown() {
     TAdGuideButtonGC *guide_button;
     s32 port;
     TAdPlyStatusGC::is_shown = 1;
-    if ((s32) TAdPlyStatusGC::window_offset_index < ARRAY_COUNT(ply_status_window_offset_table)) {
+    if ((s32)TAdPlyStatusGC::window_offset_index < ARRAY_COUNT(ply_status_window_offset_table)) {
         if (window == NULL) {
             window = create_status_window(&ply_status_window_offset_table[window_offset_index]);
         }
@@ -160,7 +163,7 @@ void TAdPlyStatusGC::update_hidden() {
         window->close();
         window = NULL;
     }
-    if ((s32) TAdPlyStatusGC::window_offset_index < 3) {
+    if ((s32)TAdPlyStatusGC::window_offset_index < 3) {
         guide_button = TAdPlyStatusGC::get_player_index();
         if (guide_button != NULL) {
             guide_button->allow_rendering();
@@ -178,7 +181,7 @@ void TAdPlyStatusGC::set_load_state(s32 load_result) {
     if (load_result > 0) {
         if (state == 0) {
             new_state = 2;
-            if ((s32) TAdPlyStatusGC::is_shown != 0) {
+            if ((s32)TAdPlyStatusGC::is_shown != 0) {
                 new_state = 1;
             }
             state = new_state;
@@ -189,8 +192,8 @@ void TAdPlyStatusGC::set_load_state(s32 load_result) {
 }
 
 TWindowBase *TAdPlyStatusGC::create_status_window(const NJS_POINT2 *position) {
-    TWindowBase *status_window = TAdEnterSerialAccessGC::create_callback(
-        position, &ply_status_window_position, draw_status_window);
+    TWindowBase *status_window =
+        TAdEnterSerialAccessGC::create_callback(position, &ply_status_window_position, draw_status_window);
     status_window->set_depth(60000.0f);
     return status_window;
 }

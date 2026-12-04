@@ -6,11 +6,12 @@
 #include "pso/system/NinjaTypes.h"
 
 // A screen rectangle with its texture coordinates, as the window draw code builds them before clipping.
-struct TexturedQuad { f32 x0, y0, x1, y1, u0, v0, u1, v1; };
+struct TexturedQuad {
+    f32 x0, y0, x1, y1, u0, v0, u1, v1;
+};
 
 // The rectangle, scale and depth a window is drawn with (TWindowBase::draw_default_entry returns one).
-struct WindowDrawContext
-{
+struct WindowDrawContext {
     WindowDrawContext();
     ~WindowDrawContext();
     WindowDrawContext *init_layout(f32 *pos, f32 *size, f32 *scale, u32 flags, f32 depth);

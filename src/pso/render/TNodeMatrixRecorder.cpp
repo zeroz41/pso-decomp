@@ -80,4 +80,6 @@ void record_node_matrix(NJS_OBJECT *node) {
     recorded_node_index += 1;
 }
 
-void TNodeMatrixRecorder::set_node_callback(ChunkModelNodeCallback callback) { node_callback = callback; }
+void TNodeMatrixRecorder::set_node_callback(ChunkModelNodeCallback callback) {
+    node_callback = callback;
+}

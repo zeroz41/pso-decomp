@@ -9,7 +9,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/audio/SoundRequests.h"
 extern "C" {
-__declspec(section ".data") u32 support_charge_effect_ids[2] = {500, 501};
+__declspec(section ".data") u32 support_charge_effect_ids[2] = { 500, 501 };
 }
 
 TTecSupportCharge::TTecSupportCharge(TObjPlayer *actor, TObject *parent) : TObject(parent) {
@@ -25,9 +25,12 @@ TTecSupportCharge::~TTecSupportCharge() {
 
 void TTecSupportCharge::run_task() {
     ++age;
-    if(age%10==0) {
-        for(int i=0;i<2;++i)spawn_particle_effect(&position,support_charge_effect_ids[i]);
+    if (age % 10 == 0) {
+        for (int i = 0; i < 2; ++i)
+            spawn_particle_effect(&position, support_charge_effect_ids[i]);
     }
-    if(!actor->is_technique_charging())queue_destruction();
-    else if(age>=180)queue_destruction();
+    if (!actor->is_technique_charging())
+        queue_destruction();
+    else if (age >= 180)
+        queue_destruction();
 }

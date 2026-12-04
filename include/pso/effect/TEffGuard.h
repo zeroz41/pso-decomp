@@ -4,7 +4,7 @@
 
 class TEffGuard : public TEffect {
 public:
-    TEffGuard(const Vec* position);
+    TEffGuard(const Vec *position);
     virtual ~TEffGuard();
     virtual void run_task();
 
@@ -13,6 +13,7 @@ public:
 
     s32 state;
 };
+
 LAYOUT_ASSERT(GuardEffectSize, sizeof(TEffGuard) == 0x74);
 LAYOUT_ASSERT(GuardEffectStateOffset, offsetof(TEffGuard, state) == 0x70);
 #endif

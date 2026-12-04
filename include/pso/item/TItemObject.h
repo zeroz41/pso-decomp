@@ -36,8 +36,8 @@ struct TItemObject : public TItem {
     u8 get_pmt_amount();
 
     ItemToolPmt *pmt;
-    s32 encoded_amount;     // the stack count, xor its own address
-    u8 technique;           // a technique disk's technique (item code byte 4)
+    s32 encoded_amount; // the stack count, xor its own address
+    u8 technique;       // a technique disk's technique (item code byte 4)
     u8 skip_use_feedback;
 };
 
@@ -48,7 +48,6 @@ LAYOUT_ASSERT(ItemObjectSize, sizeof(TItemObject) == 0x104);
 
 // The action palette slot a usable tool goes to (0..12), -1 for none.
 s32 get_tool_palette_index(TItem *item);
-
 
 void handle_6x66_use_star_atomizer(G_UseStarAtomizer_6x66 *packet);
 

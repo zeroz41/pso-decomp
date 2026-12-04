@@ -15,9 +15,9 @@ struct TODoorJungleMain : public TODoorBase {
     virtual s32 update_object_view_visibility(f32, f32);
     virtual void apply_saved_state(QuestObjectEntry *, s32);
     virtual void update_door_switch_state();
-    s32 switch_count;     // how many of the three jungle switches are set
-    s32 smoke_timer;      // frames the opening door has smoked; a puff every 30
-    TObjMapCsn *map_csn;  // the closed door's collision, dropped as it opens
+    s32 switch_count;    // how many of the three jungle switches are set
+    s32 smoke_timer;     // frames the opening door has smoked; a puff every 30
+    TObjMapCsn *map_csn; // the closed door's collision, dropped as it opens
     static void free_static_resources();
     static void load_resources();
     virtual void render();

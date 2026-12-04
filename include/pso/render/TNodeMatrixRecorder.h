@@ -21,12 +21,12 @@ public:
     NJS_MOTION *motion;
     f32 frame;
     GC_Mtx *node_matrices; // One matrix per model node
-    s32 node_count;      // count_tree_nodes() of the model
+    s32 node_count;        // count_tree_nodes() of the model
     s32 draw_cursor;
     ChunkModelNodeCallback draw_callback;
-    ChunkModelNodeCallback node_callback;   // called for every node record_pose draws
-
+    ChunkModelNodeCallback node_callback; // called for every node record_pose draws
 };
+
 LAYOUT_ASSERT(TNodeMatrixRecorder_size, sizeof(TNodeMatrixRecorder) == 0x3C);
 
 #endif

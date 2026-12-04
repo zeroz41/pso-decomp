@@ -29,19 +29,19 @@ struct TObjGrass : public TObjEnemy {
     void update_swing_attack();
     void update_charge_attack();
     void update_hit_reaction();
-    void update_demo();  // empty; run_task calls it in demo mode
+    void update_demo(); // empty; run_task calls it in demo mode
     Vec camera_vec;
     Vec render_vec;
     Vec origin_vec;
-    f32 charge_distance;     // how far the charge attack runs (target distance + 30, at least 100)
-    s16 move_mode;           // 1 wander near home, 2 chase (parameters[1] > 0), 0 target lost
-    s16 attack_kind;         // row of grass_attack_params bound as attack stats; picks run_attack_action's mode
-    s32 particle_timer;      // update_dying spawns a particle every 4 frames
-    s32 lost_target_frames;  // frames moved without a target; the move ends past 150
+    f32 charge_distance;    // how far the charge attack runs (target distance + 30, at least 100)
+    s16 move_mode;          // 1 wander near home, 2 chase (parameters[1] > 0), 0 target lost
+    s16 attack_kind;        // row of grass_attack_params bound as attack stats; picks run_attack_action's mode
+    s32 particle_timer;     // update_dying spawns a particle every 4 frames
+    s32 lost_target_frames; // frames moved without a target; the move ends past 150
     s32 view_detail;
     s32 fading_in;
     TObjEnemyColorFade fade;
-    TAttackTraceStrip *savers[2];  // attack traces; same type and role as TObjEneDubchik::saver (inferred name)
+    TAttackTraceStrip *savers[2]; // attack traces; same type and role as TObjEneDubchik::saver (inferred name)
     void update_dying();
     static void update_camera_vec_by_stage(NJS_OBJECT *);
     void update();
@@ -55,7 +55,7 @@ struct TObjGrass : public TObjEnemy {
     static void load_resources();
     void init_from_table_entry(s32 i);
     void clear_hit_targets();
-    TObjChara *hit_targets[CLIENT_SLOT_COUNT];  // players this charge has already hit
+    TObjChara *hit_targets[CLIENT_SLOT_COUNT]; // players this charge has already hit
 };
 
 LAYOUT_ASSERT(TObjGrassFadeOffset, offsetof(TObjGrass, fade) == 0x3B0);

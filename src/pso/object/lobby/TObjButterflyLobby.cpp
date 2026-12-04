@@ -25,8 +25,8 @@
 #include "AngleUnits.h"
 #include "fused.h"
 
-const char *bm_butterfly_lobby_model_names[3] = {"lobby_chou00_bule.gj", "lobby_chou01_red.gj", NULL};
-const char *bm_butterfly_lobby_motion_names[2] = {"lobby_chou00_bule.njm", NULL};
+const char *bm_butterfly_lobby_model_names[3] = { "lobby_chou00_bule.gj", "lobby_chou01_red.gj", NULL };
+const char *bm_butterfly_lobby_motion_names[2] = { "lobby_chou00_bule.njm", NULL };
 BmlResourceDescriptor bm_butterfly_lobby_resource_descriptor = {
     "bm_butterfly_lobby.bml", bm_butterfly_lobby_model_names, bm_butterfly_lobby_motion_names, 2, 1,
 };
@@ -71,12 +71,11 @@ TObjButterflyLobby::TObjButterflyLobby(TObject *parent, ObjectSetData *set_data)
     init_params();
 }
 
-TObjButterflyLobby::~TObjButterflyLobby() {
-
-}
+TObjButterflyLobby::~TObjButterflyLobby() {}
 
 #define FRND() ((1.0f / 32768.0f) * (f32)rand())
 #pragma fp_contract on
+
 void TObjButterflyLobby::run_task() {
     f32 base;
     update_fade();
@@ -162,27 +161,27 @@ void TObjButterflyLobby::run_task() {
         break;
     }
     {
-    Vec p;
-    VecCopy(&p, &this->position);
-    p.y += this->velocity.y;
-    if (csnVector(&this->position, &p, -1) == 0) {
-        VecCopy(&this->position, &p);
-    } else {
-        this->hover_origin.y = this->position.y;
-        if (this->velocity.y < 0.0f) {
-            this->hover_origin.y += 10.0f;
+        Vec p;
+        VecCopy(&p, &this->position);
+        p.y += this->velocity.y;
+        if (csnVector(&this->position, &p, -1) == 0) {
+            VecCopy(&this->position, &p);
         } else {
-            this->hover_origin.y -= 10.0f;
+            this->hover_origin.y = this->position.y;
+            if (this->velocity.y < 0.0f) {
+                this->hover_origin.y += 10.0f;
+            } else {
+                this->hover_origin.y -= 10.0f;
+            }
         }
-    }
-    p.x += this->velocity.x;
-    if (csnVector(&this->position, &p, -1) == 0) {
-        VecCopy(&this->position, &p);
-    }
-    p.z += this->velocity.z;
-    if (csnVector(&this->position, &p, -1) == 0) {
-        VecCopy(&this->position, &p);
-    }
+        p.x += this->velocity.x;
+        if (csnVector(&this->position, &p, -1) == 0) {
+            VecCopy(&this->position, &p);
+        }
+        p.z += this->velocity.z;
+        if (csnVector(&this->position, &p, -1) == 0) {
+            VecCopy(&this->position, &p);
+        }
     }
     if (this->position.y > 12.0f + base) {
         this->position.y = 12.0f + base;
@@ -229,6 +228,7 @@ void TObjButterflyLobby::run_task() {
     }
     this->bob_phase += (s32)FUSED_MUL_ADD(40.0f, FRND(), 160.0f);
 }
+
 #pragma fp_contract reset
 
 void TObjButterflyLobby::update_fade() {
@@ -262,7 +262,7 @@ void TObjButterflyLobby::update_fade() {
 }
 
 void TObjButterflyLobby::render() {
-    if ((this->update_object_view_visibility(400.0f, 20.0f) != 0) && ((s32) this->appear_state != 0)) {
+    if ((this->update_object_view_visibility(400.0f, 20.0f) != 0) && ((s32)this->appear_state != 0)) {
         set_texture_list(this->model_textures);
         draw_butterfly();
     }
@@ -273,7 +273,7 @@ void TObjButterflyLobby::init_params() {
     this->velocity.x = 0.0f;
     this->velocity.y = 0.0f;
     this->velocity.z = 0.0f;
-    animation_frame = (0.5f * ((1.0f / 32768.0f) * (f32) rand()));
+    animation_frame = (0.5f * ((1.0f / 32768.0f) * (f32)rand()));
     this->lift = 0.0f;
     this->flight_state = 0;
     this->rising = 0;
@@ -288,7 +288,7 @@ void TObjButterflyLobby::draw_butterfly() {
     post_translate_matrix(&position.x);
     rotate_matrix_y(0, rotation.y);
     rotate_matrix_x(0, -ANGLE_DEGREES(45));
-    if ((s32) appear_state != 3) {
+    if ((s32)appear_state != 3) {
         size = appear_scale;
         scale_matrix(0, size, size, size);
     }

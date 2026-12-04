@@ -18,7 +18,9 @@ __declspec(section ".data") NJS_TEXLIST mc_select_memorycard_texture_list = { &m
 const char *TAdMcSelectMcGC::class_name = "TAdMcSelectMcGC";
 NJS_TEXLIST *TAdMcSelectMcGC::texture_list_ptr;
 
-s32 TAdMcSelectCursorGC::get_selected_slot() { return selected_slot; }
+s32 TAdMcSelectCursorGC::get_selected_slot() {
+    return selected_slot;
+}
 
 void TAdMcSelectMcGC::init_memorycard() {
     TAdMcSelectMcGC::texture_list_ptr = &mc_select_memorycard_texture_list;
@@ -95,6 +97,7 @@ void TAdMcSelectMcGC::run_task() {
         break;
     }
 }
+
 #pragma pop
 
 void TAdMcSelectMcGC::render() {

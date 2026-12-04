@@ -13,7 +13,9 @@
 
 // Accessors of Dark Falz and its forms, defined here and compiled only by TBoss4DarkFalz_States.cpp.
 
-void TObjDFUsoTower::set_fade_state(s32 state) { fade_state = state; }
+void TObjDFUsoTower::set_fade_state(s32 state) {
+    fade_state = state;
+}
 
 s32 TBoss4DarkFalz::get_live_minion_count() {
     return minions_spawned - minions_lost;

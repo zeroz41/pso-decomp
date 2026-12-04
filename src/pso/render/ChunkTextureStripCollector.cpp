@@ -36,7 +36,6 @@ StripBufferPair::StripBufferPair(NJS_OBJECT *model, s32 texture_filter) {
     plist_texture_matches_filter = 0;
     collect_model_strips_by_texture(model, texture_filter);
 }
-
 }
 
 StripBufferPair::~StripBufferPair() {
@@ -93,11 +92,11 @@ void StripBufferPair::count_plist_strips_by_texture(s16 *plist, s32 texture_filt
                 plist_texture_matches_filter = 0;
             }
         } else if (c < 0x40) {
-            skip = *(u16 *) plist;
+            skip = *(u16 *)plist;
             plist++;
             plist += skip;
         } else {
-            s32 size = *(u16 *) plist;
+            s32 size = *(u16 *)plist;
             plist++;
             if (plist_texture_matches_filter != 0 && c == 0x41) {
                 strip_count++;
@@ -149,11 +148,11 @@ void StripBufferPair::collect_plist_strips_by_texture(s16 *plist, s32 texture_fi
                 plist_texture_matches_filter = 0;
             }
         } else if (type < 0x40) {
-            s32 skip = *(u16 *) plist;
+            s32 skip = *(u16 *)plist;
             plist++;
             plist += skip;
         } else {
-            s32 skip = *(u16 *) plist;
+            s32 skip = *(u16 *)plist;
             plist++;
             if (plist_texture_matches_filter != 0 && type == 0x41) {
                 plist_strip_write_ptr->strip = plist;

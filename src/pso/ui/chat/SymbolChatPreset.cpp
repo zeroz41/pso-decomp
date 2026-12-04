@@ -26,17 +26,27 @@ static const s32 symbol_chat_sound_ids[9] = {
     0x53507, 0x52608, 0x52A09, 0x5250A, 0x5230B, 0x5250C, 0x5280D, 0x5250E, 0x53719,
 };
 
-    extern SymbolChatPreset *selected_symbol_chat_preset;
+extern SymbolChatPreset *selected_symbol_chat_preset;
 
 SymbolChatPreset *selected_symbol_chat_preset;
 unsigned char pending_symbol_chat_count;
 
-const char *TWindowSubStatusDisp::get_message_10(s32 index) { return get_localized_text_entry(10, index); }
-void SymbolChatPreset::bswap_entry() { bswap_32(&flags); payload.byteswap_entry(); }
+const char *TWindowSubStatusDisp::get_message_10(s32 index) {
+    return get_localized_text_entry(10, index);
+}
 
-int SymbolChatPreset::is_initialized() { return flags & 1; }
+void SymbolChatPreset::bswap_entry() {
+    bswap_32(&flags);
+    payload.byteswap_entry();
+}
 
-SymbolChatPreset *TWindowSubSymbolChat::get_instance() { return selected_symbol_chat_preset; }
+int SymbolChatPreset::is_initialized() {
+    return flags & 1;
+}
+
+SymbolChatPreset *TWindowSubSymbolChat::get_instance() {
+    return selected_symbol_chat_preset;
+}
 
 void init_symbol_chat_header(G_SymbolChat_6x07 *cmd) {
     cmd->header.subcommand = 0x07;
@@ -47,7 +57,16 @@ void G_SymbolChat_6x07::send() {
     bswap();
     broadcast_subcommand(this);
 }
-void SymbolChatPayload::byteswap_entry() { bswap_32(&appearance); { int i; for (i = 0; i < ARRAY_COUNT(facial_parts); i++) { bswap_16(&facial_parts[i]); } } }
+
+void SymbolChatPayload::byteswap_entry() {
+    bswap_32(&appearance);
+    {
+        int i;
+        for (i = 0; i < ARRAY_COUNT(facial_parts); i++) {
+            bswap_16(&facial_parts[i]);
+        }
+    }
+}
 
 void G_SymbolChat_6x07::bswap() {
     header.bswap();
@@ -55,10 +74,16 @@ void G_SymbolChat_6x07::bswap() {
     data.byteswap_entry();
 }
 
-SymbolChatPayload *SymbolChatPreset::get_data_ptr() { return &payload; }
-void clear_received_symbol_chat(void) { pending_symbol_chat_count = 0; symbol_chat_receive_buffer.clear_entries(); }
+SymbolChatPayload *SymbolChatPreset::get_data_ptr() {
+    return &payload;
+}
 
-void symbol_chat_on_floor_free_stub(void) {  }
+void clear_received_symbol_chat(void) {
+    pending_symbol_chat_count = 0;
+    symbol_chat_receive_buffer.clear_entries();
+}
+
+void symbol_chat_on_floor_free_stub(void) {}
 
 void CharacterSaveRecord::load_symbol_chat_data() {
     s32 i;
@@ -136,11 +161,17 @@ void SymbolChatPreset::update_selected_symbol() {
     }
 }
 
-void TWindowSubSymbolChat::update_symbol_chat_result(s32 index) { selected_symbol_chat_preset = get_symbol_chat_preset(index); }
+void TWindowSubSymbolChat::update_symbol_chat_result(s32 index) {
+    selected_symbol_chat_preset = get_symbol_chat_preset(index);
+}
 
-s32 TWindowSubSymbolChat::update_layout() { return TWindowSubSymbolChat::get_instance()->count_used_slots(); }
+s32 TWindowSubSymbolChat::update_layout() {
+    return TWindowSubSymbolChat::get_instance()->count_used_slots();
+}
 
-s32 TWindowSubSymbolChat::count_instance_empty_slots() { return TWindowSubSymbolChat::get_instance()->count_empty_slots(); }
+s32 TWindowSubSymbolChat::count_instance_empty_slots() {
+    return TWindowSubSymbolChat::get_instance()->count_empty_slots();
+}
 
 void SymbolChatPreset::set_symbol_flags(s32 low_bits, s32 mode) {
     payload.appearance = payload.appearance & 0xFFFFFFE0;
@@ -250,7 +281,9 @@ void SymbolChatPreset::set_entry_name(const char *text) {
     flags = flags | 1;
 }
 
-int is_preset_flag_bit9_set(const SymbolChatPreset *preset) { return (preset->payload.appearance >> 9) & 1; }
+int is_preset_flag_bit9_set(const SymbolChatPreset *preset) {
+    return (preset->payload.appearance >> 9) & 1;
+}
 
 void send_selected_symbol_chat(s32 *preset_index) {
     G_SymbolChat_6x07 packet;

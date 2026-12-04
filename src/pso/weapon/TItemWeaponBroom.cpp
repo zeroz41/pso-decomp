@@ -12,6 +12,7 @@ TItem *TItemWeaponBroom::create(u8 *item) {
     }
     return NULL;
 }
+
 TItemWeaponBroom::TItemWeaponBroom(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
 
 TItemWeaponBroom::~TItemWeaponBroom() {}

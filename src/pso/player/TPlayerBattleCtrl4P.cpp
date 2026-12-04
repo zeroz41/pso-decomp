@@ -40,7 +40,6 @@
 #include "pso/ui/Language.h"
 #include "pso/object/base/TObjMotion.h"
 
-
 #include "pso/object/container/TObjContainerBase.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/hud/TRaderMapCore.h"
@@ -65,8 +64,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-
-
 TPlayerBattleCtrl4P *TPlayerBattleCtrl4P::instance;
 extern const char *TPlayerBattleCtrl4P_player_name_formats[];
 s32 TPlayerBattleCtrl4P::reload_ready;
@@ -76,21 +73,30 @@ typedef void (TPlayerBattleCtrl4P::*BattleAction)();
 s32 lbl_805D6AB0;
 // Japanese text (shift-JIS)
 const char *TPlayerBattleCtrl4P::japanese_messages[7] = {
-    "\x82\xE0\x82\xA4\x88\xEA\x93\x78\x81\x41\x93\xAF\x82\xB6\x83\x8B\x81\x5B\x83\x8B\x82\xC5\n\x8C\x88\x93\xAC\x82\xF0\x8D\x73\x82\xA2\x82\xDC\x82\xB7\x82\xA9\x81\x48", // もう一度、同じルールで 決闘を行いますか？
-    "\x82\xCD\x82\xA2", // はい
-    "\x82\xA2\x82\xA2\x82\xA6", // いいえ
-    "\x8F\x49\x97\xB9\x82\xB7\x82\xE9", // 終了する
-    "\x91\xBC\x82\xCC\x90\x6C\x82\xC6\x82\xCC\x89\xF1\x90\xFC\x82\xAA\n\x82\xAB\x82\xEA\x82\xDC\x82\xB5\x82\xBD\n\x8E\x8E\x8D\x87\x8C\x8B\x89\xCA\x82\xCD\x96\xB3\x8C\xF8\x82\xC6\x82\xB5\x82\xDC\x82\xB7\n\n\x83\x72\x83\x57\x83\x85\x83\x41\x83\x8B\x83\x8D\x83\x72\x81\x5B\x82\xD6\n\x93\x5D\x91\x97\x82\xB5\x82\xDC\x82\xB7\x81\x42\nPress start button.", // 他の人との回線が きれました 試合結果は無効とします  ビジュアルロビーへ 転送します。 Press start button.
-    "\x91\xBC\x82\xCC\x90\x6C\x82\xC6\x82\xCC\x89\xF1\x90\xFC\x82\xAA\n\x82\xAB\x82\xEA\x82\xDC\x82\xB5\x82\xBD\n\n\x83\x72\x83\x57\x83\x85\x83\x41\x83\x8B\x83\x8D\x83\x72\x81\x5B\x82\xD6\n\x93\x5D\x91\x97\x82\xB5\x82\xDC\x82\xB7\x81\x42\nPress start button.", // 他の人との回線が きれました  ビジュアルロビーへ 転送します。 Press start button.
-    "\x8D\xA1\x89\xF1\x82\xCD\x83\x60\x81\x5B\x83\x80\x90\xED\x82\xC5\x82\xB7\x81\x42\n\x82\x60\x83\x60\x81\x5B\x83\x80\n  %s\n  %s\n\x82\x61\x83\x60\x81\x5B\x83\x80\n  %s\n  %s\n", // 今回はチーム戦です。 Ａチーム   %s   %s Ｂチーム   %s   %s
+    "\x82\xE0\x82\xA4\x88\xEA\x93\x78\x81\x41\x93\xAF\x82\xB6\x83\x8B\x81\x5B\x83\x8B\x82\xC5\n\x8C\x88\x93\xAC\x82\xF0"
+    "\x8D\x73\x82\xA2\x82\xDC\x82\xB7\x82\xA9\x81\x48", // もう一度、同じルールで 決闘を行いますか？
+    "\x82\xCD\x82\xA2",                                 // はい
+    "\x82\xA2\x82\xA2\x82\xA6",                         // いいえ
+    "\x8F\x49\x97\xB9\x82\xB7\x82\xE9",                 // 終了する
+    "\x91\xBC\x82\xCC\x90\x6C\x82\xC6\x82\xCC\x89\xF1\x90\xFC\x82\xAA\n\x82\xAB\x82\xEA\x82\xDC\x82\xB5\x82\xBD\n\x8E"
+    "\x8E\x8D\x87\x8C\x8B\x89\xCA\x82\xCD\x96\xB3\x8C\xF8\x82\xC6\x82\xB5\x82\xDC\x82\xB7\n\n\x83\x72\x83\x57\x83\x85"
+    "\x83\x41\x83\x8B\x83\x8D\x83\x72\x81\x5B\x82\xD6\n\x93\x5D\x91\x97\x82\xB5\x82\xDC\x82\xB7\x81\x42\nPress start "
+    "button.", // 他の人との回線が きれました 試合結果は無効とします  ビジュアルロビーへ 転送します。 Press start button.
+    "\x91\xBC\x82\xCC\x90\x6C\x82\xC6\x82\xCC\x89\xF1\x90\xFC\x82\xAA\n\x82\xAB\x82\xEA\x82\xDC\x82\xB5\x82\xBD\n\n\x83"
+    "\x72\x83\x57\x83\x85\x83\x41\x83\x8B\x83\x8D\x83\x72\x81\x5B\x82\xD6\n\x93\x5D\x91\x97\x82\xB5\x82\xDC\x82\xB7\x81"
+    "\x42\nPress start button.", // 他の人との回線が きれました  ビジュアルロビーへ 転送します。 Press start button.
+    "\x8D\xA1\x89\xF1\x82\xCD\x83\x60\x81\x5B\x83\x80\x90\xED\x82\xC5\x82\xB7\x81\x42\n\x82\x60\x83\x60\x81\x5B\x83\x80"
+    "\n  %s\n  %s\n\x82\x61\x83\x60\x81\x5B\x83\x80\n  %s\n  %s\n", // 今回はチーム戦です。 Ａチーム   %s   %s Ｂチーム   %s   %s
 };
 const char *TPlayerBattleCtrl4P::english_messages[7] = {
     "Do you want to \nfight the same\nrules?",
     "Yes",
     "No",
     "Exit",
-    "I'm sorry that you \nweren't able to do \nit. Please try again.\n\nTransporting to the \nvisual lobby.\nPress start button.",
-    "I'm sorry that you \nweren't able to do \nit. Please try again.\n\nTransporting to the \nvisual lobby.\nPress start button.",
+    "I'm sorry that you \nweren't able to do \nit. Please try again.\n\nTransporting to the \nvisual lobby.\nPress "
+    "start button.",
+    "I'm sorry that you \nweren't able to do \nit. Please try again.\n\nTransporting to the \nvisual lobby.\nPress "
+    "start button.",
     "Team battle ok.\nA-TEAM\n  %s\n  %s\nB-TEAM\n  %s\n  %s\n",
 };
 
@@ -144,44 +150,73 @@ TPlayerBattleCtrl4P::~TPlayerBattleCtrl4P() {
 }
 
 void TPlayerBattleCtrl4P::run_task() {
-    static BattleAction tbl[6] = { &TPlayerBattleCtrl4P::initialize_battle, &TPlayerBattleCtrl4P::update_intro_phase, &TPlayerBattleCtrl4P::update_battle_phase, &TPlayerBattleCtrl4P::update_results_phase, &TPlayerBattleCtrl4P::update_return_phase, &TPlayerBattleCtrl4P::update_reload_phase };
+    static BattleAction tbl[6] = {
+        &TPlayerBattleCtrl4P::initialize_battle,   &TPlayerBattleCtrl4P::update_intro_phase,
+        &TPlayerBattleCtrl4P::update_battle_phase, &TPlayerBattleCtrl4P::update_results_phase,
+        &TPlayerBattleCtrl4P::update_return_phase, &TPlayerBattleCtrl4P::update_reload_phase
+    };
     (this->*tbl[phase])();
 }
 
-void TPlayerBattleCtrl4P::initialize_battle() { init_battle(); set_split_screen_battle_phase(1); }
+void TPlayerBattleCtrl4P::initialize_battle() {
+    init_battle();
+    set_split_screen_battle_phase(1);
+}
 
 void TPlayerBattleCtrl4P::update_intro_phase() {
-    static BattleAction tbl[9] = { &TPlayerBattleCtrl4P::open_intro_window, &TPlayerBattleCtrl4P::show_intro_text, &TPlayerBattleCtrl4P::wait_for_intro_text, &TPlayerBattleCtrl4P::show_team_matchup, &TPlayerBattleCtrl4P::wait_for_team_matchup, &TPlayerBattleCtrl4P::begin_ready_wait, &TPlayerBattleCtrl4P::update_ready_wait, &TPlayerBattleCtrl4P::wait_for_start_countdown, &TPlayerBattleCtrl4P::close_intro_and_start_battle };
+    static BattleAction tbl[9] = {
+        &TPlayerBattleCtrl4P::open_intro_window,           &TPlayerBattleCtrl4P::show_intro_text,
+        &TPlayerBattleCtrl4P::wait_for_intro_text,         &TPlayerBattleCtrl4P::show_team_matchup,
+        &TPlayerBattleCtrl4P::wait_for_team_matchup,       &TPlayerBattleCtrl4P::begin_ready_wait,
+        &TPlayerBattleCtrl4P::update_ready_wait,           &TPlayerBattleCtrl4P::wait_for_start_countdown,
+        &TPlayerBattleCtrl4P::close_intro_and_start_battle
+    };
     (this->*tbl[phase_state])();
 }
 
 void TPlayerBattleCtrl4P::update_battle_phase() {
-    static BattleAction tbl[2] = { &TPlayerBattleCtrl4P::start_battle, &TPlayerBattleCtrl4P::update_battle_time_and_rankings };
+    static BattleAction tbl[2] = { &TPlayerBattleCtrl4P::start_battle,
+                                   &TPlayerBattleCtrl4P::update_battle_time_and_rankings };
     (this->*tbl[phase_state])();
 }
 
 void TPlayerBattleCtrl4P::update_results_phase() {
-    static BattleAction tbl[10] = { &TPlayerBattleCtrl4P::begin_battle_results, &TPlayerBattleCtrl4P::wait_after_battle_end, &TPlayerBattleCtrl4P::wait_before_recording_results, &TPlayerBattleCtrl4P::open_result_windows, &TPlayerBattleCtrl4P::wait_for_result_window_close, &TPlayerBattleCtrl4P::update_rematch_menu, &TPlayerBattleCtrl4P::close_rematch_menu, &TPlayerBattleCtrl4P::wait_for_rematch_menu_button, &TPlayerBattleCtrl4P::record_battle_results_after_delay, &TPlayerBattleCtrl4P::close_battle_results };
+    static BattleAction tbl[10] = { &TPlayerBattleCtrl4P::begin_battle_results,
+                                    &TPlayerBattleCtrl4P::wait_after_battle_end,
+                                    &TPlayerBattleCtrl4P::wait_before_recording_results,
+                                    &TPlayerBattleCtrl4P::open_result_windows,
+                                    &TPlayerBattleCtrl4P::wait_for_result_window_close,
+                                    &TPlayerBattleCtrl4P::update_rematch_menu,
+                                    &TPlayerBattleCtrl4P::close_rematch_menu,
+                                    &TPlayerBattleCtrl4P::wait_for_rematch_menu_button,
+                                    &TPlayerBattleCtrl4P::record_battle_results_after_delay,
+                                    &TPlayerBattleCtrl4P::close_battle_results };
     (this->*tbl[phase_state])();
 }
 
 void TPlayerBattleCtrl4P::update_return_phase() {
-    static BattleAction tbl[3] = { &TPlayerBattleCtrl4P::return_to_hunters_guild, &TPlayerBattleCtrl4P::idle_return_step1, &TPlayerBattleCtrl4P::idle_return_step2 };
+    static BattleAction tbl[3] = { &TPlayerBattleCtrl4P::return_to_hunters_guild,
+                                   &TPlayerBattleCtrl4P::idle_return_step1, &TPlayerBattleCtrl4P::idle_return_step2 };
     (this->*tbl[phase_state])();
 }
 
 void TPlayerBattleCtrl4P::update_reload_phase() {
-    static BattleAction tbl[4] = { &TPlayerBattleCtrl4P::begin_battle_reload, &TPlayerBattleCtrl4P::begin_battle_reload_fade, &TPlayerBattleCtrl4P::finish_battle_reload, &TPlayerBattleCtrl4P::idle_reload_done };
+    static BattleAction tbl[4] = { &TPlayerBattleCtrl4P::begin_battle_reload,
+                                   &TPlayerBattleCtrl4P::begin_battle_reload_fade,
+                                   &TPlayerBattleCtrl4P::finish_battle_reload, &TPlayerBattleCtrl4P::idle_reload_done };
     (this->*tbl[phase_state])();
 }
 
 const char *TPlayerBattleCtrl4P_player_name_formats[4] = {
-    "1st", "2nd", "3rd", "4th",
+    "1st",
+    "2nd",
+    "3rd",
+    "4th",
 };
 
 void TPlayerBattleCtrl4P::open_intro_window() {
     if (this->intro_window == NULL) {
-        BattleIntroWindowSize size = {328.0f, 166.0f};
+        BattleIntroWindowSize size = { 328.0f, 166.0f };
         this->intro_window = TWindowMessage::create(get_window_layout_position(82), (const f32 *)(&size), 1);
     }
     lbl_805D6AB0 = 0;
@@ -207,7 +242,7 @@ void TPlayerBattleCtrl4P::wait_for_intro_text() {
 }
 
 void TPlayerBattleCtrl4P::show_team_matchup() {
-    BattleTeamTotals cnt = {0, 0};
+    BattleTeamTotals cnt = { 0, 0 };
     char names[4][16];
     s32 i;
     s32 team;
@@ -244,13 +279,13 @@ void TPlayerBattleCtrl4P::begin_ready_wait() {
 
 void TPlayerBattleCtrl4P::update_ready_wait() {
     ready_timer = (ready_timer - 1);
-    if (check_all_players_flag() || ((s32) ready_timer >= 0)) {
+    if (check_all_players_flag() || ((s32)ready_timer >= 0)) {
         if (this->intro_window != NULL) {
-        this->intro_window->close();
-        this->intro_window = 0U;
-        new TDuelEffectCtrl(this, 0);
-        frame_timer = 150;
-        set_phase_state(7);
+            this->intro_window->close();
+            this->intro_window = 0U;
+            new TDuelEffectCtrl(this, 0);
+            frame_timer = 150;
+            set_phase_state(7);
         }
     }
 }
@@ -270,7 +305,10 @@ void TPlayerBattleCtrl4P::close_intro_and_start_battle() {
     set_split_screen_battle_phase(2);
 }
 
-void TPlayerBattleCtrl4P::start_battle() { start_duel(); set_phase_state(1); }
+void TPlayerBattleCtrl4P::start_battle() {
+    start_duel();
+    set_phase_state(1);
+}
 
 void TPlayerBattleCtrl4P::update_battle_time_and_rankings() {
     s32 secs;
@@ -352,10 +390,16 @@ void TPlayerBattleCtrl4P::open_result_windows() {
     set_phase_state(4);
 }
 
-void TPlayerBattleCtrl4P::wait_for_result_window_close() { if (close_windows_on_button() != 0) { close_player_windows(); update_players(); set_phase_state(5); } }
+void TPlayerBattleCtrl4P::wait_for_result_window_close() {
+    if (close_windows_on_button() != 0) {
+        close_player_windows();
+        update_players();
+        set_phase_state(5);
+    }
+}
 
 void TPlayerBattleCtrl4P::update_rematch_menu() {
-    static const BattleIntroWindowSize size = {216.0f, 84.0f};
+    static const BattleIntroWindowSize size = { 216.0f, 84.0f };
     if (!TWindowCtrl::has_player_active_menu(local_client_id)) {
         if (intro_window == NULL) {
             intro_window = TWindowMessage::create(get_window_layout_position(83), (const f32 *)(&size), 1);
@@ -413,7 +457,8 @@ void TPlayerBattleCtrl4P::close_rematch_menu() {
 
 void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && !player->is_controls_locked() && test_pressed_buttons_packed(&controller_input_state.controllers[0], 6)) {
+    if ((player != NULL) && !player->is_controls_locked() &&
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], 6)) {
         set_phase_state(5);
     }
 }
@@ -421,11 +466,11 @@ void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
 void TPlayerBattleCtrl4P::record_battle_results_after_delay() {
     update_all_players();
     ready_timer--;
-    if ((set_state() != 0) || ((s32) ready_timer <= 0)) {
+    if ((set_state() != 0) || ((s32)ready_timer <= 0)) {
         reset_score_counters();
         calculate_rankings();
         record_results();
-        if ((s32) split_screen_battle_rankings[0].client_id == (s32) local_client_id) {
+        if ((s32)split_screen_battle_rankings[0].client_id == (s32)local_client_id) {
             notify_lobby("win.adx", 150);
         } else {
             notify_lobby("lose.adx", 150);
@@ -496,18 +541,23 @@ void TPlayerBattleCtrl4P::finish_battle_reload() {
     }
 }
 
-void TPlayerBattleCtrl4P::idle_reload_done() {  }
+void TPlayerBattleCtrl4P::idle_reload_done() {}
 
 void TPlayerBattleCtrl4P::return_to_hunters_guild() {
     new TScreenFadeOut(tl_00, TPlayerBattleCtrl4P::reset_random_enemies_mode);
     queue_destruction();
 }
 
-void TPlayerBattleCtrl4P::reset_random_enemies_mode(TObject *) { TLobby::clear_counter(); evt2_random_enemies_mode = 0; set_keyboard_input_flag(); lobby_rule_settings.reset_settings_to_default(); }
+void TPlayerBattleCtrl4P::reset_random_enemies_mode(TObject *) {
+    TLobby::clear_counter();
+    evt2_random_enemies_mode = 0;
+    set_keyboard_input_flag();
+    lobby_rule_settings.reset_settings_to_default();
+}
 
-void TPlayerBattleCtrl4P::idle_return_step1() {  }
+void TPlayerBattleCtrl4P::idle_return_step1() {}
 
-void TPlayerBattleCtrl4P::idle_return_step2() {  }
+void TPlayerBattleCtrl4P::idle_return_step2() {}
 
 void TPlayerBattleCtrl4P::init_battle() {
     s32 j;
@@ -674,7 +724,9 @@ void TPlayerBattleCtrl4P::set_split_screen_battle_phase(s32 phase) {
     this->phase_state = 0;
 }
 
-void TPlayerBattleCtrl4P::set_phase_state(s32 state) { this->phase_state = state; }
+void TPlayerBattleCtrl4P::set_phase_state(s32 state) {
+    this->phase_state = state;
+}
 
 s32 TPlayerBattleCtrl4P::get_time_limit() {
     return rule_data->time_limit * 60;
@@ -685,92 +737,80 @@ s32 TPlayerBattleCtrl4P::get_time_limit() {
 #pragma opt_lifetimes off
 
 void TPlayerBattleCtrl4P::apply_rule_configuration(s32 use_rules) {
-  s32 w;
-  s32 i;
-  s32 flag;
-  s32 t;
-  s32 j;
-  TObjPlayer *p;
-  lobby_rule_settings.reset_settings_to_default();
-  if (use_rules != 0)
-  {
-    lobby_rule_settings.set_tech_disk_mode(rule_data->tech_disk_mode);
-    lobby_rule_settings.set_weapon_and_armor_mode(rule_data->weapon_and_armor_mode);
-    lobby_rule_settings.set_mag_mode(rule_data->mag_mode);
-    lobby_rule_settings.set_tool_mode(rule_data->tool_mode);
-    lobby_rule_settings.set_trap_mode(rule_data->trap_mode);
-    lobby_rule_settings.set_unused_F817(rule_data->unused_F817);
-    lobby_rule_settings.set_respawn_mode(rule_data->respawn_mode);
-    lobby_rule_settings.set_replace_char(rule_data->replace_char);
-    lobby_rule_settings.set_drop_weapon(rule_data->drop_weapon);
-    lobby_rule_settings.set_hide_target_reticle(rule_data->hide_target_reticle);
-    lobby_rule_settings.set_meseta_mode(rule_data->meseta_mode);
-    lobby_rule_settings.set_death_level_up(rule_data->death_level_up);
-    for (i = 0; i < ARRAY_COUNT(rule_data->trap_counts); i++)
-    {
-      lobby_rule_settings.set_rule_slot_clamped(rule_data->trap_counts[i], i);
-    }
-    lobby_rule_settings.set_enable_sonar(rule_data->enable_sonar);
-    lobby_rule_settings.set_sonar_count(rule_data->sonar_count);
-    lobby_rule_settings.set_forbid_scape_dolls(rule_data->forbid_scape_dolls);
-    lobby_rule_settings.set_lives((u8)rule_data->lives);
-    lobby_rule_settings.set_max_tech_level((u8)rule_data->max_tech_level);
-    lobby_rule_settings.set_char_level((s16)rule_data->char_level);
-    lobby_rule_settings.set_time_limit(rule_data->time_limit);
-    lobby_rule_settings.set_death_tech_level_up((u8)rule_data->death_tech_level_up);
-    flag = 0;
-    if ((((s32) rule_data->is_teams) == 1) && (TLobby::get_game_mode() == 4))
-    {
-      t = 1;
-      for (j = 0; j < ARRAY_COUNT(player_teams); j++)
-      {
-        p = get_player_by_client_id(j);
-        if (p != 0)
-        {
-          t = 1 - t;
-          w = 2;
-          if (t != 0)
-          {
-            w = 1;
-          }
-          s32 &team = player_teams[j];
-          team = w;
-          p->pk_state.set_team(team);
+    s32 w;
+    s32 i;
+    s32 flag;
+    s32 t;
+    s32 j;
+    TObjPlayer *p;
+    lobby_rule_settings.reset_settings_to_default();
+    if (use_rules != 0) {
+        lobby_rule_settings.set_tech_disk_mode(rule_data->tech_disk_mode);
+        lobby_rule_settings.set_weapon_and_armor_mode(rule_data->weapon_and_armor_mode);
+        lobby_rule_settings.set_mag_mode(rule_data->mag_mode);
+        lobby_rule_settings.set_tool_mode(rule_data->tool_mode);
+        lobby_rule_settings.set_trap_mode(rule_data->trap_mode);
+        lobby_rule_settings.set_unused_F817(rule_data->unused_F817);
+        lobby_rule_settings.set_respawn_mode(rule_data->respawn_mode);
+        lobby_rule_settings.set_replace_char(rule_data->replace_char);
+        lobby_rule_settings.set_drop_weapon(rule_data->drop_weapon);
+        lobby_rule_settings.set_hide_target_reticle(rule_data->hide_target_reticle);
+        lobby_rule_settings.set_meseta_mode(rule_data->meseta_mode);
+        lobby_rule_settings.set_death_level_up(rule_data->death_level_up);
+        for (i = 0; i < ARRAY_COUNT(rule_data->trap_counts); i++) {
+            lobby_rule_settings.set_rule_slot_clamped(rule_data->trap_counts[i], i);
         }
-        else
-        {
-          player_teams[j] = -1;
+        lobby_rule_settings.set_enable_sonar(rule_data->enable_sonar);
+        lobby_rule_settings.set_sonar_count(rule_data->sonar_count);
+        lobby_rule_settings.set_forbid_scape_dolls(rule_data->forbid_scape_dolls);
+        lobby_rule_settings.set_lives((u8)rule_data->lives);
+        lobby_rule_settings.set_max_tech_level((u8)rule_data->max_tech_level);
+        lobby_rule_settings.set_char_level((s16)rule_data->char_level);
+        lobby_rule_settings.set_time_limit(rule_data->time_limit);
+        lobby_rule_settings.set_death_tech_level_up((u8)rule_data->death_tech_level_up);
+        flag = 0;
+        if ((((s32)rule_data->is_teams) == 1) && (TLobby::get_game_mode() == 4)) {
+            t = 1;
+            for (j = 0; j < ARRAY_COUNT(player_teams); j++) {
+                p = get_player_by_client_id(j);
+                if (p != 0) {
+                    t = 1 - t;
+                    w = 2;
+                    if (t != 0) {
+                        w = 1;
+                    }
+                    s32 &team = player_teams[j];
+                    team = w;
+                    p->pk_state.set_team(team);
+                } else {
+                    player_teams[j] = -1;
+                }
+            }
+            flag = 1;
         }
-      }
-      flag = 1;
+        lobby_rule_settings.set_is_teams((u8)(flag != 0));
+        for (j = 0; j < 4; j++) {
+            p = get_player_by_client_id(j);
+            if (p != 0) {
+                p->battle_score.damage_given.set_bonus_weight(battle_player_give_damage_score);
+                p->battle_score.damage_given.set_normal_weight(battle_enemy_give_damage_score);
+                p->battle_score.damage_taken.set_bonus_weight(battle_player_take_damage_score);
+                p->battle_score.damage_taken.set_normal_weight(battle_enemy_take_damage_score);
+                p->battle_score.kills.set_bonus_weight(battle_player_kill_score);
+                p->battle_score.kills.set_normal_weight(battle_enemy_kill_score);
+                p->battle_score.deaths.set_bonus_weight(battle_player_death_score);
+                p->battle_score.deaths.set_normal_weight(battle_enemy_death_score);
+                p->battle_score.meseta.set_bonus_weight(battle_meseta_score);
+                p->battle_score.meseta.set_normal_weight(battle_meseta_score);
+            }
+        }
+        lobby_rule_settings.set_section_id(1);
     }
-    lobby_rule_settings.set_is_teams((u8) (flag != 0));
-    for (j = 0; j < 4; j++)
-    {
-      p = get_player_by_client_id(j);
-      if (p != 0)
-      {
-        p->battle_score.damage_given.set_bonus_weight(battle_player_give_damage_score);
-        p->battle_score.damage_given.set_normal_weight(battle_enemy_give_damage_score);
-        p->battle_score.damage_taken.set_bonus_weight(battle_player_take_damage_score);
-        p->battle_score.damage_taken.set_normal_weight(battle_enemy_take_damage_score);
-        p->battle_score.kills.set_bonus_weight(battle_player_kill_score);
-        p->battle_score.kills.set_normal_weight(battle_enemy_kill_score);
-        p->battle_score.deaths.set_bonus_weight(battle_player_death_score);
-        p->battle_score.deaths.set_normal_weight(battle_enemy_death_score);
-        p->battle_score.meseta.set_bonus_weight(battle_meseta_score);
-        p->battle_score.meseta.set_normal_weight(battle_meseta_score);
-      }
+    for (j = 0; j < 4; j++) {
+        if (get_player_by_client_id(j) != NULL) {
+            apply_battle_rules_to_players();
+        }
     }
-    lobby_rule_settings.set_section_id(1);
-  }
-  for (j = 0; j < 4; j++)
-  {
-    if (get_player_by_client_id(j) != NULL)
-    {
-      apply_battle_rules_to_players();
-    }
-  }
 }
 
 #pragma pop
@@ -806,7 +846,7 @@ s32 TPlayerBattleCtrl4P::calculate_rankings() {
     }
     n = 0;
     if (lobby_rule_settings.get_is_teams() == 1) {
-        BattleTeamTotals team = {0, 0};
+        BattleTeamTotals team = { 0, 0 };
         for (k = 0; k < 4; k++) {
             p = get_player_by_client_id(k);
             if (p != 0) {
@@ -838,7 +878,8 @@ s32 TPlayerBattleCtrl4P::calculate_rankings() {
     for (i = 0; i < n - 1; i++) {
         if (split_screen_battle_rankings[i].client_id != NO_ENTITY_ID) {
             for (j = i + 1; j < n; j++) {
-                if (split_screen_battle_rankings[j].client_id != NO_ENTITY_ID && split_screen_battle_rankings[i].score < split_screen_battle_rankings[j].score) {
+                if (split_screen_battle_rankings[j].client_id != NO_ENTITY_ID &&
+                    split_screen_battle_rankings[i].score < split_screen_battle_rankings[j].score) {
                     BattleRanking tmp = split_screen_battle_rankings[i];
                     copy_battle_ranking(&split_screen_battle_rankings[i], &split_screen_battle_rankings[j]);
                     copy_battle_ranking(&split_screen_battle_rankings[j], &tmp);
@@ -881,14 +922,13 @@ void TPlayerBattleCtrl4P::release_player(u16 client_id, s32 release_input) {
     }
 }
 
-
 s32 TPlayerBattleCtrl4P::is_battle_decided() {
     s32 count = 0;
     s32 i = 0;
     s32 ok;
     s32 team;
     TObjPlayer *p;
-    BattleTeamTotals seen = {0, 0};
+    BattleTeamTotals seen = { 0, 0 };
     do {
         p = get_player_by_client_id(i);
         if (p != NULL) {
@@ -942,10 +982,13 @@ void TPlayerBattleCtrl4P::update_timed_events(s32 frames) {
     }
 }
 
-void TPlayerBattleCtrl4P::request_timed_event() { timed_event_state = 1; }
+void TPlayerBattleCtrl4P::request_timed_event() {
+    timed_event_state = 1;
+}
 
 // start_match loads each of its strings with its own lis/addi (no pooled .rodata base).
 #pragma pool_data off
+
 void TPlayerBattleCtrl4P::start_match() {
     char buf[64];
     BattleRanking *e;
@@ -964,6 +1007,7 @@ void TPlayerBattleCtrl4P::start_match() {
     }
     notify_lobby("start.adx", 60);
 }
+
 #pragma pool_data reset
 
 void TPlayerBattleCtrl4P::update_players() {
@@ -1002,38 +1046,34 @@ void TPlayerBattleCtrl4P::record_results() {
                 s16 place = entry->place;
                 if (!are_split_screen_battle_players_tied()) {
                     switch (place) {
-                    case 0:
-                        {
-                            s32 count = record->split_screen_battle.place_counts[0] + 1;
-                            s32 lim = 0xFFFF;
-                            if (count < lim) lim = count;
-                            record->split_screen_battle.place_counts[0] = lim;
-                        }
-                        break;
-                    case 1:
-                        {
-                            s32 count = record->split_screen_battle.place_counts[1] + 1;
-                            s32 lim = 0xFFFF;
-                            if (count < lim) lim = count;
-                            record->split_screen_battle.place_counts[1] = lim;
-                        }
-                        break;
-                    case 2:
-                        {
-                            s32 count = record->split_screen_battle.place_counts[2] + 1;
-                            s32 lim = 0xFFFF;
-                            if (count < lim) lim = count;
-                            record->split_screen_battle.place_counts[2] = lim;
-                        }
-                        break;
-                    case 3:
-                        {
-                            s32 count = record->split_screen_battle.place_counts[3] + 1;
-                            s32 lim = 0xFFFF;
-                            if (count < lim) lim = count;
-                            record->split_screen_battle.place_counts[3] = lim;
-                        }
-                        break;
+                    case 0: {
+                        s32 count = record->split_screen_battle.place_counts[0] + 1;
+                        s32 lim = 0xFFFF;
+                        if (count < lim)
+                            lim = count;
+                        record->split_screen_battle.place_counts[0] = lim;
+                    } break;
+                    case 1: {
+                        s32 count = record->split_screen_battle.place_counts[1] + 1;
+                        s32 lim = 0xFFFF;
+                        if (count < lim)
+                            lim = count;
+                        record->split_screen_battle.place_counts[1] = lim;
+                    } break;
+                    case 2: {
+                        s32 count = record->split_screen_battle.place_counts[2] + 1;
+                        s32 lim = 0xFFFF;
+                        if (count < lim)
+                            lim = count;
+                        record->split_screen_battle.place_counts[2] = lim;
+                    } break;
+                    case 3: {
+                        s32 count = record->split_screen_battle.place_counts[3] + 1;
+                        s32 lim = 0xFFFF;
+                        if (count < lim)
+                            lim = count;
+                        record->split_screen_battle.place_counts[3] = lim;
+                    } break;
                     }
                 }
                 {
@@ -1048,14 +1088,19 @@ void TPlayerBattleCtrl4P::record_results() {
     save_active_character_to_card();
 }
 
-void TPlayerBattleCtrl4P::reset_score_counters() { this->timed_event_state = 0; battle_team_report_count = 0; }
+void TPlayerBattleCtrl4P::reset_score_counters() {
+    this->timed_event_state = 0;
+    battle_team_report_count = 0;
+}
 
 void TPlayerBattleCtrl4P::notify_lobby(const char *file, s32 duration) {
     play_cue_stream_file(file);
     show_duel_result_window(-50, duration);
 }
 
-void TPlayerBattleCtrl4P::reset_phase() { set_split_screen_battle_phase(0); }
+void TPlayerBattleCtrl4P::reset_phase() {
+    set_split_screen_battle_phase(0);
+}
 
 void TPlayerBattleCtrl4P::init() {
     recreate_all_players();
@@ -1070,7 +1115,9 @@ void TPlayerBattleCtrl4P::reset_ctrl_to_default() {
     }
 }
 
-void TPlayerBattleCtrl4P::refresh_alive_flags() { update_player_alive_flags(); }
+void TPlayerBattleCtrl4P::refresh_alive_flags() {
+    update_player_alive_flags();
+}
 
 void TPlayerBattleCtrl4P::update_player_alive_flags() {
     s32 i;
@@ -1106,6 +1153,7 @@ s32 TPlayerBattleCtrl4P::calc_battle_score(TObjPlayer *player) {
     player->battle_score.slots.set_score(total);
     return total;
 }
+
 s32 are_split_screen_battle_players_tied(void) {
     BattleRanking *e;
     s32 result;
@@ -1120,6 +1168,7 @@ s32 are_split_screen_battle_players_tied(void) {
     }
     return result;
 }
+
 BattleRanking *get_split_screen_battle_rankings(void) {
     return split_screen_battle_rankings;
 }

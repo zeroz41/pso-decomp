@@ -49,50 +49,95 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
-__declspec(section ".rodata") extern const char city_door_asset_de_obj_bigbeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_bigbeam.gj";
-__declspec(section ".rodata") extern const char city_door_asset_de_obj_citybeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_citybeam.gj";
-__declspec(section ".rodata") extern const char city_door_asset_de_obj_o_aircar02_light_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_o_aircar02_light.gj";
-__declspec(section ".rodata") extern const char city_door_asset_de_obj_smallbeam_gj[] ATTRIBUTE_ALIGN(4) = "de_obj_smallbeam.gj";
-__declspec(section ".rodata") extern const char city_door_asset_ds_obj_o_aircar01_light_gj[] ATTRIBUTE_ALIGN(4) = "ds_obj_o_aircar01_light.gj";
-__declspec(section ".rodata") extern const char city_door_asset_ds_obj_o_aircar03_light_gj[] ATTRIBUTE_ALIGN(4) = "ds_obj_o_aircar03_light.gj";
-__declspec(section ".rodata") extern const char city_door_asset_ds_obj_o_aircar04_light_gj[] ATTRIBUTE_ALIGN(4) = "ds_obj_o_aircar04_light.gj";
-__declspec(section ".rodata") extern const char city_door_asset_ds_obj_o_aircar05_light_gj[] ATTRIBUTE_ALIGN(4) = "ds_obj_o_aircar05_light.gj";
-__declspec(section ".rodata") extern const char city_door_asset_fd_obj_n_elv_bmerge4_gj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_elv_bmerge4.gj";
-__declspec(section ".rodata") extern const char city_door_asset_fd_obj_n_tobira_shut_sita_gj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tobira_shut_sita.gj";
-__declspec(section ".rodata") extern const char city_door_asset_fd_obj_n_tobira_shut_ue_gj[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tobira_shut_ue.gj";
-__declspec(section ".rodata") extern const char city_door_asset_fd_obj_shopdoor_01_gj[] ATTRIBUTE_ALIGN(4) = "fd_obj_shopdoor_01.gj";
-__declspec(section ".rodata") extern const char city_door_asset_fd_obj_warp_big_gj[] ATTRIBUTE_ALIGN(4) = "fd_obj_warp_big.gj";
-__declspec(section ".rodata") extern const char city_door_asset_fd_obj_warp_small_gj[] ATTRIBUTE_ALIGN(4) = "fd_obj_warp_small.gj";
-__declspec(section ".rodata") extern const char city_door_asset_fe_hntdoor_fusagi_gj[] ATTRIBUTE_ALIGN(4) = "fe_hntdoor_fusagi.gj";
-__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_aircar01_nj[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_aircar01.nj";
-__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_aircar02_nj[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_aircar02.nj";
-__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_aircar03_nj[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_aircar03.nj";
-__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_aircar04_nj[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_aircar04.nj";
-__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_aircar05_nj[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_aircar05.nj";
-__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_medical_door01l_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_medical_door01l.gj";
+__declspec(section ".rodata") extern const char city_door_asset_de_obj_bigbeam_gj[] ATTRIBUTE_ALIGN(4) =
+    "de_obj_bigbeam.gj";
+__declspec(section ".rodata") extern const char city_door_asset_de_obj_citybeam_gj[] ATTRIBUTE_ALIGN(4) =
+    "de_obj_citybeam.gj";
+__declspec(section ".rodata") extern const char city_door_asset_de_obj_o_aircar02_light_gj[] ATTRIBUTE_ALIGN(4) =
+    "de_obj_o_aircar02_light.gj";
+__declspec(section ".rodata") extern const char city_door_asset_de_obj_smallbeam_gj[] ATTRIBUTE_ALIGN(4) =
+    "de_obj_smallbeam.gj";
+__declspec(section ".rodata") extern const char city_door_asset_ds_obj_o_aircar01_light_gj[] ATTRIBUTE_ALIGN(4) =
+    "ds_obj_o_aircar01_light.gj";
+__declspec(section ".rodata") extern const char city_door_asset_ds_obj_o_aircar03_light_gj[] ATTRIBUTE_ALIGN(4) =
+    "ds_obj_o_aircar03_light.gj";
+__declspec(section ".rodata") extern const char city_door_asset_ds_obj_o_aircar04_light_gj[] ATTRIBUTE_ALIGN(4) =
+    "ds_obj_o_aircar04_light.gj";
+__declspec(section ".rodata") extern const char city_door_asset_ds_obj_o_aircar05_light_gj[] ATTRIBUTE_ALIGN(4) =
+    "ds_obj_o_aircar05_light.gj";
+__declspec(section ".rodata") extern const char city_door_asset_fd_obj_n_elv_bmerge4_gj[] ATTRIBUTE_ALIGN(4) =
+    "fd_obj_n_elv_bmerge4.gj";
+__declspec(section ".rodata") extern const char city_door_asset_fd_obj_n_tobira_shut_sita_gj[] ATTRIBUTE_ALIGN(4) =
+    "fd_obj_n_tobira_shut_sita.gj";
+__declspec(section ".rodata") extern const char city_door_asset_fd_obj_n_tobira_shut_ue_gj[] ATTRIBUTE_ALIGN(4) =
+    "fd_obj_n_tobira_shut_ue.gj";
+__declspec(section ".rodata") extern const char city_door_asset_fd_obj_shopdoor_01_gj[] ATTRIBUTE_ALIGN(4) =
+    "fd_obj_shopdoor_01.gj";
+__declspec(section ".rodata") extern const char city_door_asset_fd_obj_warp_big_gj[] ATTRIBUTE_ALIGN(4) =
+    "fd_obj_warp_big.gj";
+__declspec(section ".rodata") extern const char city_door_asset_fd_obj_warp_small_gj[] ATTRIBUTE_ALIGN(4) =
+    "fd_obj_warp_small.gj";
+__declspec(section ".rodata") extern const char city_door_asset_fe_hntdoor_fusagi_gj[] ATTRIBUTE_ALIGN(4) =
+    "fe_hntdoor_fusagi.gj";
+__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_aircar01_nj[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_aircar01.nj";
+__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_aircar02_nj[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_aircar02.nj";
+__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_aircar03_nj[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_aircar03.nj";
+__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_aircar04_nj[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_aircar04.nj";
+__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_aircar05_nj[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_aircar05.nj";
+__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_medical_door01l_gj[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_medical_door01l.gj";
 __declspec(section ".rodata") extern const char city_door_asset_hunter_door_gj[] ATTRIBUTE_ALIGN(4) = "hunter_door.gj";
-__declspec(section ".rodata") extern const char city_door_asset_aircar_path1_njm[] ATTRIBUTE_ALIGN(4) = "aircar_path1.njm";
-__declspec(section ".rodata") extern const char city_door_asset_aircar_path2_njm[] ATTRIBUTE_ALIGN(4) = "aircar_path2.njm";
-__declspec(section ".rodata") extern const char city_door_asset_aircar_path3_njm[] ATTRIBUTE_ALIGN(4) = "aircar_path3.njm";
-__declspec(section ".rodata") extern const char city_door_asset_aircar_path4_njm[] ATTRIBUTE_ALIGN(4) = "aircar_path4.njm";
-__declspec(section ".rodata") extern const char city_door_asset_aircar_path5_njm[] ATTRIBUTE_ALIGN(4) = "aircar_path5.njm";
-__declspec(section ".rodata") extern const char city_door_asset_de_obj_bigbeam_njm[] ATTRIBUTE_ALIGN(4) = "de_obj_bigbeam.njm";
-__declspec(section ".rodata") extern const char city_door_asset_de_obj_citybeam_njm[] ATTRIBUTE_ALIGN(4) = "de_obj_citybeam.njm";
-__declspec(section ".rodata") extern const char city_door_asset_de_obj_smallbeam_njm[] ATTRIBUTE_ALIGN(4) = "de_obj_smallbeam.njm";
-__declspec(section ".rodata") extern const char city_door_asset_fd_obj_n_tobira_shut_sita_njm[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tobira_shut_sita.njm";
-__declspec(section ".rodata") extern const char city_door_asset_fd_obj_n_tobira_shut_ue_njm[] ATTRIBUTE_ALIGN(4) = "fd_obj_n_tobira_shut_ue.njm";
-__declspec(section ".rodata") extern const char city_door_asset_fd_obj_shopdoor_01_njm[] ATTRIBUTE_ALIGN(4) = "fd_obj_shopdoor_01.njm";
-__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_medical_door01l_njm[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_medical_door01l.njm";
-__declspec(section ".rodata") extern const char city_door_asset_hunter_door_njm[] ATTRIBUTE_ALIGN(4) = "hunter_door.njm";
-__declspec(section ".rodata") extern const char city_common_model_archive_filename[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_common.bml";
-__declspec(section ".rodata") extern const char city_common_texture_filename[] ATTRIBUTE_ALIGN(4) = "bm_obj_city_common.GVM";
-__declspec(section ".rodata") CollisionBody city_door_init_params ATTRIBUTE_ALIGN(8) = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
-__declspec(section ".rodata") CityDoorParams city_door_shop_params = {1.0f, 3600.0f, 6400.0f, 2.0f, 25.0f, 800.0f, 30.0f};
-__declspec(section ".rodata") CityDoorParams city_door_guild_params = {2.0f, 3600.0f, 6400.0f, 2.0f, 24.0f, 800.0f, 30.0f};
-__declspec(section ".rodata") CityDoorParams city_door_warp_params = {1.0f, 8100.0f, 14400.0f, 50.0f, 6.5f, 800.0f, 70.0f};
-__declspec(section ".rodata") CityDoorParams city_door_med_params = {1.0f, 3600.0f, 6400.0f, 4.0f, 25.0f, 800.0f, 30.0f};
-__declspec(section ".rodata") Vec city_door_lobby_collision_vertices[] = {{-14.0f, 0.0f, -38.0f}, {-14.0f, 40.0f, -38.0f}, {-10.0f, 0.0f, -12.0f}, {-10.0f, 40.0f, -12.0f}, {-2.0f, 0.0f, 2.0f}, {-2.0f, 40.0f, 2.0f}, {12.0f, 0.0f, 12.0f}, {12.0f, 40.0f, 12.0f}, {38.0f, 0.0f, 16.0f}, {38.0f, 40.0f, 16.0f}};
-__declspec(section ".rodata") extern const u16 city_door_lobby_quad_triangle_indices[] = {1, 0, 3, 3, 0, 2};
+__declspec(section ".rodata") extern const char city_door_asset_aircar_path1_njm[] ATTRIBUTE_ALIGN(4) =
+    "aircar_path1.njm";
+__declspec(section ".rodata") extern const char city_door_asset_aircar_path2_njm[] ATTRIBUTE_ALIGN(4) =
+    "aircar_path2.njm";
+__declspec(section ".rodata") extern const char city_door_asset_aircar_path3_njm[] ATTRIBUTE_ALIGN(4) =
+    "aircar_path3.njm";
+__declspec(section ".rodata") extern const char city_door_asset_aircar_path4_njm[] ATTRIBUTE_ALIGN(4) =
+    "aircar_path4.njm";
+__declspec(section ".rodata") extern const char city_door_asset_aircar_path5_njm[] ATTRIBUTE_ALIGN(4) =
+    "aircar_path5.njm";
+__declspec(section ".rodata") extern const char city_door_asset_de_obj_bigbeam_njm[] ATTRIBUTE_ALIGN(4) =
+    "de_obj_bigbeam.njm";
+__declspec(section ".rodata") extern const char city_door_asset_de_obj_citybeam_njm[] ATTRIBUTE_ALIGN(4) =
+    "de_obj_citybeam.njm";
+__declspec(section ".rodata") extern const char city_door_asset_de_obj_smallbeam_njm[] ATTRIBUTE_ALIGN(4) =
+    "de_obj_smallbeam.njm";
+__declspec(section ".rodata") extern const char city_door_asset_fd_obj_n_tobira_shut_sita_njm[] ATTRIBUTE_ALIGN(4) =
+    "fd_obj_n_tobira_shut_sita.njm";
+__declspec(section ".rodata") extern const char city_door_asset_fd_obj_n_tobira_shut_ue_njm[] ATTRIBUTE_ALIGN(4) =
+    "fd_obj_n_tobira_shut_ue.njm";
+__declspec(section ".rodata") extern const char city_door_asset_fd_obj_shopdoor_01_njm[] ATTRIBUTE_ALIGN(4) =
+    "fd_obj_shopdoor_01.njm";
+__declspec(section ".rodata") extern const char city_door_asset_fe_obj_o_medical_door01l_njm[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_medical_door01l.njm";
+__declspec(section ".rodata") extern const char city_door_asset_hunter_door_njm[] ATTRIBUTE_ALIGN(4) =
+    "hunter_door.njm";
+__declspec(section ".rodata") extern const char city_common_model_archive_filename[] ATTRIBUTE_ALIGN(4) =
+    "bm_obj_city_common.bml";
+__declspec(section ".rodata") extern const char city_common_texture_filename[] ATTRIBUTE_ALIGN(4) =
+    "bm_obj_city_common.GVM";
+__declspec(section ".rodata") CollisionBody city_door_init_params
+    ATTRIBUTE_ALIGN(8) = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f };
+__declspec(section ".rodata") CityDoorParams city_door_shop_params = { 1.0f,  3600.0f, 6400.0f, 2.0f,
+                                                                       25.0f, 800.0f,  30.0f };
+__declspec(section ".rodata") CityDoorParams city_door_guild_params = { 2.0f,  3600.0f, 6400.0f, 2.0f,
+                                                                        24.0f, 800.0f,  30.0f };
+__declspec(section ".rodata") CityDoorParams city_door_warp_params = { 1.0f, 8100.0f, 14400.0f, 50.0f,
+                                                                       6.5f, 800.0f,  70.0f };
+__declspec(section
+           ".rodata") CityDoorParams city_door_med_params = { 1.0f, 3600.0f, 6400.0f, 4.0f, 25.0f, 800.0f, 30.0f };
+__declspec(section ".rodata") Vec city_door_lobby_collision_vertices[] = {
+    { -14.0f, 0.0f, -38.0f }, { -14.0f, 40.0f, -38.0f }, { -10.0f, 0.0f, -12.0f }, { -10.0f, 40.0f, -12.0f },
+    { -2.0f, 0.0f, 2.0f },    { -2.0f, 40.0f, 2.0f },    { 12.0f, 0.0f, 12.0f },   { 12.0f, 40.0f, 12.0f },
+    { 38.0f, 0.0f, 16.0f },   { 38.0f, 40.0f, 16.0f }
+};
+__declspec(section ".rodata") extern const u16 city_door_lobby_quad_triangle_indices[] = { 1, 0, 3, 3, 0, 2 };
 
 extern BmObjCityCommonResourceDescriptor bm_obj_city_common_resource_descriptor;
 void load_city_common_resources(void);
@@ -136,7 +181,8 @@ s32 TObjCityDoorBase::is_any_city_player_in_range(const Vec *center, f32 range_s
         player = get_player_by_client_id(client);
         if (player != NULL) {
             area = player->get_area();
-            if ((area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) && horizontal_distance_squared(center, &player->position) < range_squared) {
+            if ((area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) &&
+                horizontal_distance_squared(center, &player->position) < range_squared) {
                 return 1;
             }
         }
@@ -167,6 +213,7 @@ void TObjCityDoorBase::city_door_tick_opening() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjCityDoorBase::city_door_tick_closing() {
     if (check_player_in_range(params->open_range_sq)) {
         phase = 1;
@@ -180,6 +227,7 @@ void TObjCityDoorBase::city_door_tick_closing() {
         }
     }
 }
+
 #pragma pop
 
 void TObjCityDoorBase::check_ground_or_fall() {
@@ -224,8 +272,7 @@ TObjCityDoor_Shop::TObjCityDoor_Shop(TObject *parent, ObjectSetData *set)
     end_frame = city_common_model_archive->motions[10].motion->nbFrame - 1;
 }
 
-TObjCityDoor_Shop::~TObjCityDoor_Shop() {
-}
+TObjCityDoor_Shop::~TObjCityDoor_Shop() {}
 
 void *TObjCityDoor_Shop::create(ObjectSetData *set) {
     return new TObjCityDoor_Shop(tl_05, set);
@@ -241,7 +288,8 @@ void TObjCityDoor_Shop::render() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
-        draw_ginja_model_with_motion(city_common_model_archive->models[11].model, city_common_model_archive->motions[10].motion, frame);
+        draw_ginja_model_with_motion(city_common_model_archive->models[11].model,
+                                     city_common_model_archive->motions[10].motion, frame);
         pop_matrix();
     }
 }
@@ -252,8 +300,7 @@ TObjCityDoor_Guild::TObjCityDoor_Guild(TObject *parent, ObjectSetData *set)
     end_frame = get_city_common_motion(12)->nbFrame - 1;
 }
 
-TObjCityDoor_Guild::~TObjCityDoor_Guild() {
-}
+TObjCityDoor_Guild::~TObjCityDoor_Guild() {}
 
 void *TObjCityDoor_Guild::create(ObjectSetData *set) {
     return new TObjCityDoor_Guild(tl_05, set);
@@ -280,8 +327,7 @@ TObjCityDoor_Warp::TObjCityDoor_Warp(TObject *parent, ObjectSetData *set)
     end_frame = get_city_common_motion(8)->nbFrame - 1;
 }
 
-TObjCityDoor_Warp::~TObjCityDoor_Warp() {
-}
+TObjCityDoor_Warp::~TObjCityDoor_Warp() {}
 
 void *TObjCityDoor_Warp::create(ObjectSetData *set) {
     return new TObjCityDoor_Warp(tl_05, set);
@@ -348,8 +394,7 @@ TObjCityDoor_Med::TObjCityDoor_Med(TObject *parent, ObjectSetData *set)
     end_frame = get_city_common_motion(11)->nbFrame - 1;
 }
 
-TObjCityDoor_Med::~TObjCityDoor_Med() {
-}
+TObjCityDoor_Med::~TObjCityDoor_Med() {}
 
 void *TObjCityDoor_Med::create(ObjectSetData *set) {
     return new TObjCityDoor_Med(tl_05, set);
@@ -479,8 +524,7 @@ void TObjCityDoor_Lobby::dispatch_lobby_action() {
     draw_door();
 }
 
-void TObjCityDoor_Lobby::run_task() {
-}
+void TObjCityDoor_Lobby::run_task() {}
 
 void TObjCityDoor_Lobby::draw_door() {
     if (update_object_view_visibility(400.0f, 70.0f) != 0) {
@@ -500,7 +544,8 @@ void TObjCityDoor_Lobby::render() {
 }
 
 void load_city_common_resources(void) {
-    BmlResource *resource = new BmlResource(5, (BmlResourceDescriptor *)&bm_obj_city_common_resource_descriptor.archive, 0, 0, NULL);
+    BmlResource *resource =
+        new BmlResource(5, (BmlResourceDescriptor *)&bm_obj_city_common_resource_descriptor.archive, 0, 0, NULL);
     city_common_model_archive = resource;
     city_common_texture_list = LoadPvmFileTls(city_common_texture_filename);
 }
@@ -515,9 +560,46 @@ void free_city_common_resources() {
     city_common_model_archive = NULL;
 }
 
-const char *bm_obj_city_common_model_names[] = {city_door_asset_de_obj_bigbeam_gj, city_door_asset_de_obj_citybeam_gj, city_door_asset_de_obj_o_aircar02_light_gj, city_door_asset_de_obj_smallbeam_gj, city_door_asset_ds_obj_o_aircar01_light_gj, city_door_asset_ds_obj_o_aircar03_light_gj, city_door_asset_ds_obj_o_aircar04_light_gj, city_door_asset_ds_obj_o_aircar05_light_gj, city_door_asset_fd_obj_n_elv_bmerge4_gj, city_door_asset_fd_obj_n_tobira_shut_sita_gj, city_door_asset_fd_obj_n_tobira_shut_ue_gj, city_door_asset_fd_obj_shopdoor_01_gj, city_door_asset_fd_obj_warp_big_gj, city_door_asset_fd_obj_warp_small_gj, city_door_asset_fe_hntdoor_fusagi_gj, city_door_asset_fe_obj_o_aircar01_nj, city_door_asset_fe_obj_o_aircar02_nj, city_door_asset_fe_obj_o_aircar03_nj, city_door_asset_fe_obj_o_aircar04_nj, city_door_asset_fe_obj_o_aircar05_nj, city_door_asset_fe_obj_o_medical_door01l_gj, city_door_asset_hunter_door_gj, 0};
-const char *bm_obj_city_common_motion_names[] = {city_door_asset_aircar_path1_njm, city_door_asset_aircar_path2_njm, city_door_asset_aircar_path3_njm, city_door_asset_aircar_path4_njm, city_door_asset_aircar_path5_njm, city_door_asset_de_obj_bigbeam_njm, city_door_asset_de_obj_citybeam_njm, city_door_asset_de_obj_smallbeam_njm, city_door_asset_fd_obj_n_tobira_shut_sita_njm, city_door_asset_fd_obj_n_tobira_shut_ue_njm, city_door_asset_fd_obj_shopdoor_01_njm, city_door_asset_fe_obj_o_medical_door01l_njm, city_door_asset_hunter_door_njm, 0};
-BmObjCityCommonResourceDescriptor bm_obj_city_common_resource_descriptor = {{city_common_model_archive_filename, bm_obj_city_common_model_names, bm_obj_city_common_motion_names, 22, 13}, 0};
+const char *bm_obj_city_common_model_names[] = { city_door_asset_de_obj_bigbeam_gj,
+                                                 city_door_asset_de_obj_citybeam_gj,
+                                                 city_door_asset_de_obj_o_aircar02_light_gj,
+                                                 city_door_asset_de_obj_smallbeam_gj,
+                                                 city_door_asset_ds_obj_o_aircar01_light_gj,
+                                                 city_door_asset_ds_obj_o_aircar03_light_gj,
+                                                 city_door_asset_ds_obj_o_aircar04_light_gj,
+                                                 city_door_asset_ds_obj_o_aircar05_light_gj,
+                                                 city_door_asset_fd_obj_n_elv_bmerge4_gj,
+                                                 city_door_asset_fd_obj_n_tobira_shut_sita_gj,
+                                                 city_door_asset_fd_obj_n_tobira_shut_ue_gj,
+                                                 city_door_asset_fd_obj_shopdoor_01_gj,
+                                                 city_door_asset_fd_obj_warp_big_gj,
+                                                 city_door_asset_fd_obj_warp_small_gj,
+                                                 city_door_asset_fe_hntdoor_fusagi_gj,
+                                                 city_door_asset_fe_obj_o_aircar01_nj,
+                                                 city_door_asset_fe_obj_o_aircar02_nj,
+                                                 city_door_asset_fe_obj_o_aircar03_nj,
+                                                 city_door_asset_fe_obj_o_aircar04_nj,
+                                                 city_door_asset_fe_obj_o_aircar05_nj,
+                                                 city_door_asset_fe_obj_o_medical_door01l_gj,
+                                                 city_door_asset_hunter_door_gj,
+                                                 0 };
+const char *bm_obj_city_common_motion_names[] = { city_door_asset_aircar_path1_njm,
+                                                  city_door_asset_aircar_path2_njm,
+                                                  city_door_asset_aircar_path3_njm,
+                                                  city_door_asset_aircar_path4_njm,
+                                                  city_door_asset_aircar_path5_njm,
+                                                  city_door_asset_de_obj_bigbeam_njm,
+                                                  city_door_asset_de_obj_citybeam_njm,
+                                                  city_door_asset_de_obj_smallbeam_njm,
+                                                  city_door_asset_fd_obj_n_tobira_shut_sita_njm,
+                                                  city_door_asset_fd_obj_n_tobira_shut_ue_njm,
+                                                  city_door_asset_fd_obj_shopdoor_01_njm,
+                                                  city_door_asset_fe_obj_o_medical_door01l_njm,
+                                                  city_door_asset_hunter_door_njm,
+                                                  0 };
+BmObjCityCommonResourceDescriptor bm_obj_city_common_resource_descriptor = {
+    { city_common_model_archive_filename, bm_obj_city_common_model_names, bm_obj_city_common_motion_names, 22, 13 }, 0
+};
 const char *TObjCityDoor_Shop::class_name = "TObjCityDoor_Shop";
 const char *TObjCityDoor_Guild::class_name = "TObjCityDoor_Guild";
 const char *TObjCityDoor_Warp::class_name = "TObjCityDoor_Warp";

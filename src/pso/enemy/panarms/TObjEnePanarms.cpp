@@ -40,7 +40,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
 
-
 #include "pso/render/RenderFadeState.h"
 #include <ginja/AngleLookup.h>
 #include "pso/render/BlobShadow.h"
@@ -59,7 +58,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-
 
 extern const char bm7_s_paa_body_model_filename[] = "bm7_s_paa_body.nj";
 extern const char bm7_s_pal_body_model_filename[] = "bm7_s_pal_body.nj";
@@ -101,18 +99,28 @@ const char *panarms_name = panarms_class_name;
 BmlResource *panarms_entry_params_resource;
 
 const char *bm7_s_paa_body_model_names[4] = {
-    bm7_s_paa_body_model_filename, bm7_s_pal_body_model_filename, bm7_s_par_body_model_filename, NULL,
+    bm7_s_paa_body_model_filename,
+    bm7_s_pal_body_model_filename,
+    bm7_s_par_body_model_filename,
+    NULL,
 };
 const char *bm7_s_paa_body_motion_names[32] = {
-    atack_bm7_s_pal_body_motion_filename, atack_bm7_s_par_body_motion_filename, beamdwn_bm7_s_paa_body_motion_filename, beamup_bm7_s_paa_body_motion_filename,
-    btamed_bm7_s_paa_body_motion_filename, btameu_bm7_s_paa_body_motion_filename, bunri_bm7_s_pal_body_motion_filename, bunri_bm7_s_par_body_motion_filename,
-    cry_bm7_s_paa_body_motion_filename, damage_bm7_s_paa_body_motion_filename, damage_bm7_s_pal_body_motion_filename, damage_bm7_s_par_body_motion_filename,
-    deada_bm7_s_paa_body_motion_filename, deada_bm7_s_pal_body_motion_filename, deada_bm7_s_par_body_motion_filename, deadb_bm7_s_paa_body_motion_filename,
-    deadb_bm7_s_pal_body_motion_filename, deadb_bm7_s_par_body_motion_filename, gattai_bm7_s_pal_body_motion_filename, gattai_bm7_s_par_body_motion_filename,
-    heal_bm7_s_pal_body_motion_filename, run_bm7_s_pal_body_motion_filename, run_bm7_s_par_body_motion_filename, wait_bm7_s_paa_body_motion_filename,
-    wait_bm7_s_pal_body_motion_filename, wait_bm7_s_par_body_motion_filename, walk_bm7_s_paa_body_motion_filename, walk_bm7_s_pal_body_motion_filename,
-    walk_bm7_s_par_body_motion_filename, walkl_bm7_s_paa_body_motion_filename, walkr_bm7_s_paa_body_motion_filename,
-    NULL,
+    atack_bm7_s_pal_body_motion_filename,   atack_bm7_s_par_body_motion_filename,
+    beamdwn_bm7_s_paa_body_motion_filename, beamup_bm7_s_paa_body_motion_filename,
+    btamed_bm7_s_paa_body_motion_filename,  btameu_bm7_s_paa_body_motion_filename,
+    bunri_bm7_s_pal_body_motion_filename,   bunri_bm7_s_par_body_motion_filename,
+    cry_bm7_s_paa_body_motion_filename,     damage_bm7_s_paa_body_motion_filename,
+    damage_bm7_s_pal_body_motion_filename,  damage_bm7_s_par_body_motion_filename,
+    deada_bm7_s_paa_body_motion_filename,   deada_bm7_s_pal_body_motion_filename,
+    deada_bm7_s_par_body_motion_filename,   deadb_bm7_s_paa_body_motion_filename,
+    deadb_bm7_s_pal_body_motion_filename,   deadb_bm7_s_par_body_motion_filename,
+    gattai_bm7_s_pal_body_motion_filename,  gattai_bm7_s_par_body_motion_filename,
+    heal_bm7_s_pal_body_motion_filename,    run_bm7_s_pal_body_motion_filename,
+    run_bm7_s_par_body_motion_filename,     wait_bm7_s_paa_body_motion_filename,
+    wait_bm7_s_pal_body_motion_filename,    wait_bm7_s_par_body_motion_filename,
+    walk_bm7_s_paa_body_motion_filename,    walk_bm7_s_pal_body_motion_filename,
+    walk_bm7_s_par_body_motion_filename,    walkl_bm7_s_paa_body_motion_filename,
+    walkr_bm7_s_paa_body_motion_filename,   NULL,
 };
 BmlResourceDescriptor bm7_s_paa_body_resource_descriptor = {
     bm7_s_paa_body_bml_filename, bm7_s_paa_body_model_names, bm7_s_paa_body_motion_names, 3, 31,
@@ -174,8 +182,8 @@ void TObjEnePanarms::load_and_spawn_npc() {
     if (resource != NULL) {
         NpcAnimationBinding binding = panarms_npc_spawn_descriptor;
         binding.motions = resource->motions;
-        TObjNpcEnemy::register_animated_chunk(0x23, resource->models[0].model,
-            resource->models[0].texlist, &binding, 12.5f, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0x23, resource->models[0].model, resource->models[0].texlist, &binding,
+                                              12.5f, 0.0f);
         TObjEnePanarms::spawn_npc_pair();
     }
 }
@@ -206,8 +214,7 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *setData) : TObjE
     velocity.x = velocity.y = velocity.z = 0.0f;
     move_velocity.x = move_velocity.y = move_velocity.z = 0.0f;
     target = NULL;
-    bind_enemy_combat_stats(register_boss(49), dispatch_shared_handler_b(49),
-                            register_object(49));
+    bind_enemy_combat_stats(register_boss(49), dispatch_shared_handler_b(49), register_object(49));
     referenceHp = hp;
     register_entity_by_id(this);
     set_param(21);
@@ -347,6 +354,7 @@ void TObjEnePanarms::draw() {
 #pragma push
 #pragma opt_common_subs off
 #pragma fp_contract on
+
 void TObjEnePanarms::draw_shadow() {
     Vec v;
     s32 angle_x;
@@ -357,7 +365,8 @@ void TObjEnePanarms::draw_shadow() {
 
     if (!(this->ground_y > 19.800001f + this->position.y)) {
         push_matrix();
-        translate_matrix(0, __fmadds(0.25f, this->position.x, 0.75f * draw_positions[0].x), 0.2f + this->ground_y, __fmadds(0.25f, this->position.z, 0.75f * draw_positions[0].z));
+        translate_matrix(0, __fmadds(0.25f, this->position.x, 0.75f * draw_positions[0].x), 0.2f + this->ground_y,
+                         __fmadds(0.25f, this->position.z, 0.75f * draw_positions[0].z));
         direction_to_rotation_xz((u8 *)&ground_normal, &angle_x, &angle_z);
         rotate_matrix_z(0, angle_z);
         rotate_matrix_y(NULL, rotation.y);
@@ -378,6 +387,7 @@ void TObjEnePanarms::draw_shadow() {
         pop_matrix();
     }
 }
+
 #pragma fp_contract reset
 
 #pragma pop
@@ -460,7 +470,8 @@ u16 TObjEnePanarms::turn_to_nearest_player(s32 max_step, s32 mode) {
                 var *= -1;
             }
         }
-        rotation.y = approach_angle_limited(rotation.y, var + (s32) (RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z)), max_step);
+        rotation.y =
+            approach_angle_limited(rotation.y, var + (s32)(RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z)), max_step);
     }
     return t;
 }
@@ -474,11 +485,12 @@ void TObjEnePanarms::turn_toward_target(s32 max_step) {
         rotation.y = rotation.y + max_step;
         return;
     }
-    rotation.y = approach_angle_limited(rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z)), max_step);
+    rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z)), max_step);
 }
 
 #pragma push
 #pragma opt_common_subs off
+
 s32 TObjEnePanarms::find_combine_position() {
     Vec probe;
     Vec step;
@@ -501,8 +513,7 @@ s32 TObjEnePanarms::find_combine_position() {
     t = 0.0f;
     while (t < dist) {
         probe.y += 10.0f;
-        if (project_actor_to_ground(this, &probe, 0) != 0 &&
-            has_ground_around(&probe) != 0 &&
+        if (project_actor_to_ground(this, &probe, 0) != 0 && has_ground_around(&probe) != 0 &&
             check_ground_along_path(&halves[0]->position, &probe, 10.0f, 10.0f) != 0 &&
             check_ground_along_path(&halves[1]->position, &probe, 10.0f, 10.0f) != 0) {
             TObjEnePanBARA *left;
@@ -510,9 +521,9 @@ s32 TObjEnePanarms::find_combine_position() {
             VecCopy(&position, &probe);
             left = halves[0];
             right = halves[1];
-            rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float(
-                right->position.x - left->position.x,
-                right->position.z - left->position.z)) + ANGLE_DEGREES(90);
+            rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(right->position.x - left->position.x,
+                                                              right->position.z - left->position.z)) +
+                         ANGLE_DEGREES(90);
             return 1;
         }
         t += 10.0f;
@@ -520,6 +531,7 @@ s32 TObjEnePanarms::find_combine_position() {
     }
     return 0;
 }
+
 #pragma pop
 
 s32 TObjEnePanarms::check_ground_along_path(Vec *from, Vec *to, f32 step, f32 rise) {
@@ -536,7 +548,7 @@ s32 TObjEnePanarms::check_ground_along_path(Vec *from, Vec *to, f32 step, f32 ri
     d.x *= step;
     d.y *= step;
     d.z *= step;
-    for (t = 0.0f; t < len; ) {
+    for (t = 0.0f; t < len;) {
         p.y += rise;
         if (project_actor_to_ground(this, &p, 0) == 0) {
             return 0;
@@ -574,6 +586,7 @@ s32 TObjEnePanarms::has_ground_around(Vec *pos) {
 
 #pragma push
 #pragma opt_loop_invariants off
+
 s32 TObjEnePanarms::is_far_from_players() {
     s32 i;
     f32 best = 250000.0f;
@@ -591,6 +604,7 @@ s32 TObjEnePanarms::is_far_from_players() {
     }
     return 1;
 }
+
 #pragma pop
 
 void TObjEnePanarms::spawn_split_effect(s32 a, s32 b) {
@@ -618,7 +632,11 @@ s32 TObjEnePanarms::check_half_dying() {
     }
 }
 
-void TObjEnePanarms::run_death_reaction() { if (this->state != 4) { set_state(4); } }
+void TObjEnePanarms::run_death_reaction() {
+    if (this->state != 4) {
+        set_state(4);
+    }
+}
 
 void TObjEnePanarms::run_hit_reaction() {
     switch (state) {
@@ -633,16 +651,25 @@ void TObjEnePanarms::run_hit_reaction() {
     }
 }
 
-void TObjEnePanarms::run_miss_reaction() { this->actorFlags &= 0xfffffeff; }
+void TObjEnePanarms::run_miss_reaction() {
+    this->actorFlags &= 0xfffffeff;
+}
 
-void TObjEnePanarms::enter_idle() { this->shadow_visible = 1; this->visible = 1; }
+void TObjEnePanarms::enter_idle() {
+    this->shadow_visible = 1;
+    this->visible = 1;
+}
 
-void TObjEnePanarms::try_activate() { if (!check_demo_mode()) { set_state(1); } }
+void TObjEnePanarms::try_activate() {
+    if (!check_demo_mode()) {
+        set_state(1);
+    }
+}
 
 void TObjEnePanarms::enter_wait_hidden() {
     VecCopy(&this->position, &this->home_position);
     this->snap_to_ground();
-    this->position.y = (f32) (-39.600002f + this->ground_y);
+    this->position.y = (f32)(-39.600002f + this->ground_y);
     set_actor_flags(0x04040000);
     this->collision_body_parts->flags &= ~1;
     this->collision_body_parts->flags |= 0x08000000;
@@ -657,8 +684,8 @@ void TObjEnePanarms::update_wait_hidden() {
     s32 t;
     if (--this->state_timer < 0) {
         r = 1;
-    } else if ((t = find_nearest_visible_player(this, &sp, (f32) this->search_range)) != NO_ENTITY_ID) {
-        this->rotation.y = (s32) (RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
+    } else if ((t = find_nearest_visible_player(this, &sp, (f32)this->search_range)) != NO_ENTITY_ID) {
+        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(sp.x, sp.z));
         r = 1;
     }
     if (r != 0) {
@@ -678,26 +705,23 @@ void TObjEnePanarms::enter_rise() {
 }
 
 void TObjEnePanarms::update_rise() {
-  Vec v;
-  this->move_velocity.y += -0.5f;
-  vec3_add_to(&this->position, &this->move_velocity);
-  if (this->move_velocity.y <= 0.0f)
-  {
-    if (this->position.y <= this->ground_y)
-    {
-      this->position.y = this->ground_y;
-      spawn_particle_effect(&this->position, 240);
-      set_state(3);
-      return;
+    Vec v;
+    this->move_velocity.y += -0.5f;
+    vec3_add_to(&this->position, &this->move_velocity);
+    if (this->move_velocity.y <= 0.0f) {
+        if (this->position.y <= this->ground_y) {
+            this->position.y = this->ground_y;
+            spawn_particle_effect(&this->position, 240);
+            set_state(3);
+            return;
+        }
     }
-  }
-  this->state_timer++;
-  if ((!(this->state_timer & 7)) && (this->move_velocity.y > 0.0f))
-  {
-    VecCopy(&v, &this->body_center);
-    v.y = 5.0f + this->ground_y;
-    spawn_particle_effect(&v, 240);
-  }
+    this->state_timer++;
+    if ((!(this->state_timer & 7)) && (this->move_velocity.y > 0.0f)) {
+        VecCopy(&v, &this->body_center);
+        v.y = 5.0f + this->ground_y;
+        spawn_particle_effect(&v, 240);
+    }
 }
 
 void TObjEnePanarms::enter_move() {
@@ -718,7 +742,7 @@ void TObjEnePanarms::enter_move() {
     this->collision_body_parts->flags &= ~0x08000000;
     this->collision_body_parts->flags |= 1;
     this->clear_actor_flags(0x04040000);
-    this->state_timer = (s32) (49.999996f * (f32) ((s32) (1.99f * random_ratio()) + 1));
+    this->state_timer = (s32)(49.999996f * (f32)((s32)(1.99f * random_ratio()) + 1));
     set_requested_action((s16)action);
 }
 
@@ -755,8 +779,7 @@ void TObjEnePanarms::update_move() {
             set_state(1);
             return;
         }
-        if (this->has_split == 0 && this->hp <= this->max_hp / 3 &&
-            has_ground_around(&this->position) != 0) {
+        if (this->has_split == 0 && this->hp <= this->max_hp / 3 && has_ground_around(&this->position) != 0) {
             set_state(9);
             return;
         }
@@ -764,8 +787,7 @@ void TObjEnePanarms::update_move() {
     if (--this->state_timer > 0) {
         return;
     }
-    if (get_state_flag() == 0 && this->move_count >= 3 &&
-        has_ground_around(&this->position) != 0) {
+    if (get_state_flag() == 0 && this->move_count >= 3 && has_ground_around(&this->position) != 0) {
         this->move_count = 0;
         set_state(9);
         return;
@@ -817,6 +839,7 @@ void TObjEnePanarms::enter_dead() {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+
 void TObjEnePanarms::update_dead() {
     Vec dust;
     Vec spot;
@@ -843,12 +866,13 @@ void TObjEnePanarms::update_dead() {
         if (this->state_timer == 90) {
             this->shadow_visible = 0;
         }
-        this->position.y = (f32) (this->position.y - 0.104166664f);
+        this->position.y = (f32)(this->position.y - 0.104166664f);
         if (this->state_timer <= 0) {
             queue_destruction();
         }
     }
 }
+
 #pragma pop
 
 void TObjEnePanarms::enter_charge_beam_up() {
@@ -863,7 +887,8 @@ void TObjEnePanarms::update_charge_beam_up() {
         for (i = 0; i < 2; i++) {
             TParticleCtrl **handle = &particle_handles[i];
             if (*handle == NULL) {
-                *handle = create_particle_emitter(&draw_positions[panarms_beam_up_charge_points[i]], panarms_beam_up_charge_effects[i]);
+                *handle = create_particle_emitter(&draw_positions[panarms_beam_up_charge_points[i]],
+                                                  panarms_beam_up_charge_effects[i]);
             }
         }
     }
@@ -917,7 +942,8 @@ void TObjEnePanarms::update_charge_beam_down() {
         for (i = 0; i < 2; i++) {
             TParticleCtrl **handle = &particle_handles[i];
             if (*handle == NULL) {
-                *handle = create_particle_emitter(&draw_positions[panarms_beam_down_charge_points[i]], panarms_beam_down_charge_effects[i]);
+                *handle = create_particle_emitter(&draw_positions[panarms_beam_down_charge_points[i]],
+                                                  panarms_beam_down_charge_effects[i]);
             }
         }
     }
@@ -1003,7 +1029,7 @@ void TObjEnePanarms::enter_separated() {
 
 void TObjEnePanarms::update_separated() {
     s32 timer;
-    this->hp = (s16) (this->halves[0]->hp + this->halves[1]->hp);
+    this->hp = (s16)(this->halves[0]->hp + this->halves[1]->hp);
     if (this->halves[0]->is_dead() && this->halves[1]->is_dead()) {
         this->send_entity_set_flags();
         queue_destruction();
@@ -1012,34 +1038,34 @@ void TObjEnePanarms::update_separated() {
     if (!this->halves[0]->is_dying()) {
         switch (this->halves[1]->is_dying()) {
         case 0:
-        this->state_timer = (this->state_timer - 1);
-        timer = this->state_timer;
-        if (timer == 0) {
-            if (this->halves[0]->is_attacking() || this->halves[1]->is_attacking()) {
-                this->state_timer += 15.0f;
-                return;
-            }
-            find_combine_position();
-            this->halves[0]->init_state();
-            this->halves[1]->init_state();
-            return;
-        }
-        if (timer < 0) {
-            if (this->halves[0]->is_slide_in_done() && this->halves[1]->is_slide_in_done()) {
-                if ((this->halves[0]->get_state_flag() != 0) || (this->halves[1]->get_state_flag() != 0)) {
-                    this->state_timer = -1;
+            this->state_timer = (this->state_timer - 1);
+            timer = this->state_timer;
+            if (timer == 0) {
+                if (this->halves[0]->is_attacking() || this->halves[1]->is_attacking()) {
+                    this->state_timer += 15.0f;
                     return;
                 }
-                set_state(11);
+                find_combine_position();
+                this->halves[0]->init_state();
+                this->halves[1]->init_state();
                 return;
             }
-            if (this->state_timer < -300) {
-                this->halves[0]->do_action_2();
-                this->halves[1]->do_action_2();
-                this->state_timer = 900;
+            if (timer < 0) {
+                if (this->halves[0]->is_slide_in_done() && this->halves[1]->is_slide_in_done()) {
+                    if ((this->halves[0]->get_state_flag() != 0) || (this->halves[1]->get_state_flag() != 0)) {
+                        this->state_timer = -1;
+                        return;
+                    }
+                    set_state(11);
+                    return;
+                }
+                if (this->state_timer < -300) {
+                    this->halves[0]->do_action_2();
+                    this->halves[1]->do_action_2();
+                    this->state_timer = 900;
+                }
             }
-        }
-        break;
+            break;
         }
     }
 }
@@ -1050,14 +1076,13 @@ void TObjEnePanarms::enter_merge() {
     clear_actor_flags(0x40000U);
     set_actor_flags((int)(0x04000000U));
     spawn_split_effect(45, 37);
-    this->hp = (s16) (this->halves[0]->hp + this->halves[1]->hp);
+    this->hp = (s16)(this->halves[0]->hp + this->halves[1]->hp);
     this->halves[0]->start_merge();
     this->halves[1]->start_merge();
     this->state_timer = 64;
 }
 
 void TObjEnePanarms::update_merge() {
-
     if (this->halves[0]->is_dying() || this->halves[1]->is_dying()) {
         set_state(10);
         return;
@@ -1101,7 +1126,6 @@ void TObjEnePanarms::enter_spin() {
 }
 
 void TObjEnePanarms::update_spin() {
-
     if (this->attack_count & 2) {
         this->rotation.y = (this->rotation.y + 0x111);
     } else {

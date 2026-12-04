@@ -32,18 +32,20 @@ public:
     void clear_hit_players();
     void set_damage(f32);
     u8 pad_334[0x4];
-    f32 damage;  // the base hit power; calc_damage scales it by the difficulty
-    TObjPlayer *hit_players[4];  // 0x33C: players hit_touching_players already hit (inferred name)
-    s32 hit_player_count; // 0x34C: entries used in hit_players (inferred name)
-    f32 wait_interval;  // frames of one wait step (the lights show one step each)
-    f32 wait_timer;     // frames left before it drops; the indicator lights follow it
-    u32 display_mode;   // set_params[2]: 0 lights follow the timer, else the switch colours the model
-    s32 switch_id;  // 0x35C: set_params[0], the floor switch it waits on (inferred name)
+    f32 damage;                 // the base hit power; calc_damage scales it by the difficulty
+    TObjPlayer *hit_players[4]; // 0x33C: players hit_touching_players already hit (inferred name)
+    s32 hit_player_count;       // 0x34C: entries used in hit_players (inferred name)
+    f32 wait_interval;          // frames of one wait step (the lights show one step each)
+    f32 wait_timer;             // frames left before it drops; the indicator lights follow it
+    u32 display_mode;           // set_params[2]: 0 lights follow the timer, else the switch colours the model
+    s32 switch_id;              // 0x35C: set_params[0], the floor switch it waits on (inferred name)
 };
 
 LAYOUT_ASSERT(TOHangceilingCaveBase_size, sizeof(TOHangceilingCaveBase) == 0x360);
 
 // calc_damage's damage multiplier for each difficulty (hang_ceiling_cave_scale_params).
-struct HangCeilingCaveDamageScale { f32 by_difficulty[4]; };
+struct HangCeilingCaveDamageScale {
+    f32 by_difficulty[4];
+};
 
 #endif

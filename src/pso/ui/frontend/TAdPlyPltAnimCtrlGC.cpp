@@ -15,7 +15,9 @@ const char *TAdPlyPltAnimCtrlGC::class_name = "TAdPlyPltAnimCtrlGC";
 
 TAdPlyPltAnimCtrlGC *plyplt_anim_ctrl_instance;
 
-TAdPlyPltAnimGC *TAdPlyPltAnimCtrlGC::get_table_value(int index) { return TAdPlyPltAnimGC::instances[index]; }
+TAdPlyPltAnimGC *TAdPlyPltAnimCtrlGC::get_table_value(int index) {
+    return TAdPlyPltAnimGC::instances[index];
+}
 
 TAdPlyPltAnimCtrlGC *TAdPlyPltAnimCtrlGC::get_instance(TObject *parent) {
     if (plyplt_anim_ctrl_instance == NULL) {
@@ -101,7 +103,11 @@ void TAdPlyPltAnimCtrlGC::run_task() {
     }
 }
 
-void TAdPlyPltAnimCtrlGC::init(void* a1) { reset_plate_animations(this); copy_vec2(&plate_position, a1); this->state = 1; }
+void TAdPlyPltAnimCtrlGC::init(void *a1) {
+    reset_plate_animations(this);
+    copy_vec2(&plate_position, a1);
+    this->state = 1;
+}
 
 void reset_plate_animations(TAdPlyPltAnimCtrlGC *ctrl) {
     s32 i;
@@ -132,5 +138,5 @@ void TAdPlyPltAnimCtrlGC::render() {
 }
 
 s32 test_flags_all(s32 *flags, s32 mask) {
-    return (u8) (mask == (mask & *flags));
+    return (u8)(mask == (mask & *flags));
 }

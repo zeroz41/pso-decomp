@@ -114,7 +114,8 @@ void TChCrLoadReq::run_task() {
         queue_destruction();
         return;
     }
-    static void (TChCrLoadReq::*tbl[3])() = { &TChCrLoadReq::update_load_progress, &TChCrLoadReq::try_advance_state, &TChCrLoadReq::close_and_destroy };
+    static void (TChCrLoadReq::*tbl[3])() = { &TChCrLoadReq::update_load_progress, &TChCrLoadReq::try_advance_state,
+                                              &TChCrLoadReq::close_and_destroy };
     (this->*tbl[state])();
 }
 
@@ -125,7 +126,7 @@ void TChCrLoadReq::update_load_progress() {
             goto claim;
         }
     } else {
-claim:
+    claim:
         if (try_claim_load_slot() != 0) {
             request_model_loads();
             request_texture_loads();
@@ -151,11 +152,12 @@ void TChCrLoadReq::close_and_destroy() {
 }
 
 u32 TChCrLoadReq::calc_preview_offset(s32 display_index, s32 head, s32 region_index) {
-    return head + (region_index * chr_select_preview_stride_table[display_index] + chr_select_preview_base_offset_table[display_index]);
+    return head + (region_index * chr_select_preview_stride_table[display_index] +
+                   chr_select_preview_base_offset_table[display_index]);
 }
 
 u32 TChCrLoadReq::calc_preview_last_index(s32 display_index, s32 region_index) {
-    s32 stride=chr_select_preview_stride_table[display_index];
+    s32 stride = chr_select_preview_stride_table[display_index];
     return stride + region_index * stride - 1 + chr_select_preview_base_offset_table[display_index];
 }
 
@@ -199,7 +201,8 @@ void TChCrLoadReq::request_model_loads() {
     body.load_slot = inputs.load_slot;
     body.completion_mask = 0x40;
     body.completion_flags = inputs.completion_flags;
-    if (create_ch_cr_load_gm_nj_req(this, &body) == NULL) return;
+    if (create_ch_cr_load_gm_nj_req(this, &body) == NULL)
+        return;
     index = inputs.appearance->hair;
     inputs.part_models[1] = 0;
     names = class_appearance->capModels;
@@ -209,7 +212,8 @@ void TChCrLoadReq::request_model_loads() {
         cap.load_slot = inputs.load_slot;
         cap.completion_mask = 8;
         cap.completion_flags = inputs.completion_flags;
-        if (create_ch_cr_load_gm_nj_req(this, &cap) == NULL) return;
+        if (create_ch_cr_load_gm_nj_req(this, &cap) == NULL)
+            return;
     } else {
         *inputs.completion_flags &= ~8;
     }
@@ -221,7 +225,8 @@ void TChCrLoadReq::request_model_loads() {
         hair.load_slot = inputs.load_slot;
         hair.completion_mask = 0x10;
         hair.completion_flags = inputs.completion_flags;
-        if (create_ch_cr_load_gm_nj_req(this, &hair) == NULL) return;
+        if (create_ch_cr_load_gm_nj_req(this, &hair) == NULL)
+            return;
     } else {
         *inputs.completion_flags &= ~0x10;
     }
@@ -231,7 +236,8 @@ void TChCrLoadReq::request_model_loads() {
     head.load_slot = inputs.load_slot;
     head.completion_mask = 0x20;
     head.completion_flags = inputs.completion_flags;
-    if (create_ch_cr_load_gm_nj_req(this, &head) == NULL) return;
+    if (create_ch_cr_load_gm_nj_req(this, &head) == NULL)
+        return;
 }
 
 void TChCrLoadReq::request_texture_loads() {
@@ -296,15 +302,19 @@ void TChCrLoadReq::load_preview_models() {
     for (i = 0; i < ARRAY_COUNT(sample_loads); i++) {
         len = 0;
         p = read_ninja_chunk(static_cast<const u8 *>(sample_loads[i]->get_load_buffer()), &len, &tag, NULL, NULL);
-        if (p == NULL || tag != FOURCC('N', 'J', 'T', 'L')) return;
+        if (p == NULL || tag != FOURCC('N', 'J', 'T', 'L'))
+            return;
         safe_free(p);
-        bufs[i] = (NJS_OBJECT *)read_ninja_chunk(static_cast<const u8 *>(sample_loads[i]->get_load_buffer()), &len, &tag, NULL, NULL);
+        bufs[i] = (NJS_OBJECT *)read_ninja_chunk(static_cast<const u8 *>(sample_loads[i]->get_load_buffer()), &len,
+                                                 &tag, NULL, NULL);
         if (bufs[i] == NULL || tag != FOURCC('N', 'J', 'C', 'M')) {
-            for (i = 0; i < ARRAY_COUNT(bufs); i++) safe_free(bufs[i]);
+            for (i = 0; i < ARRAY_COUNT(bufs); i++)
+                safe_free(bufs[i]);
             return;
         }
         if (!is_node_tree_valid(bufs[i])) {
-            for (i = 0; i < ARRAY_COUNT(bufs); i++) safe_free(bufs[i]);
+            for (i = 0; i < ARRAY_COUNT(bufs); i++)
+                safe_free(bufs[i]);
             return;
         }
     }
@@ -318,7 +328,8 @@ void TChCrLoadReq::load_preview_models() {
     }
     bind_character_preview_models(&models);
     blend_creation_proportion_shapes(&inputs.appearance->width);
-    for (j = 0; j < ARRAY_COUNT(bufs); j++) safe_free(bufs[j]);
+    for (j = 0; j < ARRAY_COUNT(bufs); j++)
+        safe_free(bufs[j]);
 }
 
 s32 TChCrLoadReq::are_preview_load_flags_clear() {
@@ -328,7 +339,8 @@ s32 TChCrLoadReq::are_preview_load_flags_clear() {
 s32 TChCrLoadReq::all_preview_loads_complete() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(sample_loads); i++) {
-        if (sample_loads[i]->is_load_complete() == 0) return 0;
+        if (sample_loads[i]->is_load_complete() == 0)
+            return 0;
     }
     return 1;
 }
@@ -340,7 +352,6 @@ s32 chr_select_preview_stride_table[19] = {
 };
 
 s32 chr_select_preview_base_offset_table[19] = {
-    0x0, 0xE, 0x1C, 0x46, 0x54, 0x7E, 0xA8, 0xB6, 0xC4, 0xD2,
+    0x0,  0xE,   0x1C,  0x46,  0x54,  0x7E,  0xA8,  0xB6,  0xC4,  0xD2,
     0xFC, 0x10A, 0x118, 0x126, 0x134, 0x142, 0x150, 0x15E, 0x16C,
 };
-

@@ -14,8 +14,7 @@ struct DragonBulletParticles {
 };
 
 struct TBoss8DragonEffBullet : public TObject {
-    TBoss8DragonEffBullet(TObject *parent, const Vec *source, const Vec *target,
-                         s32 mode, u16 owner_id);
+    TBoss8DragonEffBullet(TObject *parent, const Vec *source, const Vec *target, s32 mode, u16 owner_id);
     virtual ~TBoss8DragonEffBullet();
     virtual void render();
     virtual void run_task();

@@ -33,20 +33,21 @@
 
 extern "C" {
 BmlResource *recon_bomb_bml_resource;
-
 }
 
 extern const char *recon_bomb_name;
 
 const char *recon_bomb_name = "TObjEneReconBomb";
 
-void TObjEneReconBomb::load_resources() { recon_bomb_bml_resource = TObjEneRecobox::get_bml_resource(); }
+void TObjEneReconBomb::load_resources() {
+    recon_bomb_bml_resource = TObjEneRecobox::get_bml_resource();
+}
 
 TObjEneReconBomb *TObjEneReconBomb::create(TObject *parent, TObjEneRecon *recon, const Vec *pos) {
     return new TObjEneReconBomb(parent, recon, pos);
 }
 
-void TObjEneReconBomb::release_resources() {  }
+void TObjEneReconBomb::release_resources() {}
 
 TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const Vec *pos) : TObjChara(parent) {
     f32 s;
@@ -70,9 +71,7 @@ TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const V
     state = 0;
 }
 
-TObjEneReconBomb::~TObjEneReconBomb() {
-
-}
+TObjEneReconBomb::~TObjEneReconBomb() {}
 
 extern "C" {
 
@@ -128,7 +127,8 @@ void TObjEneReconBomb::run_task() {
         spawn_particle_effect_with_flags(&position, 70, 0x40);
         for (i = 0; i < entity_table_count; i++) {
             pl = TObjPlayer::get_player_data(i);
-            if (TObjCollidable::is_valid_and_active(pl) && pl != 0 && pl->get_entity_id() < FIRST_ENEMY_ID && !pl->is_actor_dead()) {
+            if (TObjCollidable::is_valid_and_active(pl) && pl != 0 && pl->get_entity_id() < FIRST_ENEMY_ID &&
+                !pl->is_actor_dead()) {
                 if (horizontal_distance_squared(&pl->body_center, &body_center) <= blast_radius * blast_radius) {
                     DirectAttackPayload attack;
                     attack.kind = 0;
@@ -142,9 +142,11 @@ void TObjEneReconBomb::run_task() {
     }
 }
 
-
 void TObjEneReconBomb::render() {
-    struct { f32 x, y, z; } sc;
+    struct {
+        f32 x, y, z;
+    } sc;
+
     s32 rot_a;
     s32 rot_b;
     f32 height;
@@ -189,7 +191,8 @@ s32 TObjEneReconBomb::has_player_nearby() {
     if (id != NO_ENTITY_ID) {
         player = get_player_by_client_id(id);
         if (player != 0) {
-            if (!(horizontal_distance_squared(&body_center, &player->body_center) > (1.0f + player->bodies->radius) * (1.0f + player->bodies->radius))) {
+            if (!(horizontal_distance_squared(&body_center, &player->body_center) >
+                  (1.0f + player->bodies->radius) * (1.0f + player->bodies->radius))) {
                 near = 1;
             }
         }

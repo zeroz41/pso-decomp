@@ -24,7 +24,7 @@ public:
     virtual void run_task();
 
     s32 frames_left;
-    TItemTimerCallback on_expire;  // target is the object whose lifetime ends the timer too
+    TItemTimerCallback on_expire; // target is the object whose lifetime ends the timer too
 
     static const char *class_name;
     static const char class_name_string[];

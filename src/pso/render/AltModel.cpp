@@ -79,6 +79,9 @@ void clear_alt_model_flag() {
     set_chunk_material_override_pair(NJD_FST_MASK, 0);
 }
 
-void begin_alt_model_draw() {  }
+void begin_alt_model_draw() {}
 
-void update_lights() { current_scene_light->init_directional_light(); current_scene_light->debug_scene_light_hook(); }
+void update_lights() {
+    current_scene_light->init_directional_light();
+    current_scene_light->debug_scene_light_hook();
+}

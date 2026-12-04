@@ -42,6 +42,7 @@ f32 boss2_breakup_water_level = boss2_water_level;
 
 #pragma push
 #pragma opt_common_subs off
+
 s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
     f32 vel_y;
     f32 pos_y;
@@ -93,6 +94,7 @@ s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
     }
     return sank;
 }
+
 #pragma pop
 
 void TBoss2BreakUp::scale_piece_positions(TBreakUpMdlData *model, s32 n) {
@@ -121,8 +123,7 @@ TBoss2BreakUp::TBoss2BreakUp(TObject *parent) : TObject(parent) {
     m_frames = 0;
 }
 
-TBoss2BreakUp::~TBoss2BreakUp() {
-}
+TBoss2BreakUp::~TBoss2BreakUp() {}
 
 void TBoss2JointBreakUp::create_model() {
     TBreakUpMdlData *model = new TBreakUpMdlData(boss2_derolle_resource->models[6].model);
@@ -159,8 +160,7 @@ TBoss2JointBreakUp::TBoss2JointBreakUp(TObject *parent, const Vec *pos) : TBoss2
     }
 }
 
-TBoss2JointBreakUp::~TBoss2JointBreakUp() {
-}
+TBoss2JointBreakUp::~TBoss2JointBreakUp() {}
 
 void TBoss2JointBreakUp::run_task() {
     BreakupPiece *piece;
@@ -185,9 +185,9 @@ void TBoss2JointBreakUp::run_task() {
 void TBoss2JointBreakUp::render() {
     BmlModelEntry *models = boss2_derolle_resource->models;
     NJS_OBJECT *mdl = models[6].model;
-    NJS_ARGB color = {1.0f, 1.0f, 1.0f, 1.0f};
+    NJS_ARGB color = { 1.0f, 1.0f, 1.0f, 1.0f };
     NJS_OBJECT *node = mdl->child;
-    Vec scale = {0.0f, 0.0f, 0.0f};
+    Vec scale = { 0.0f, 0.0f, 0.0f };
     BreakupPiece *p = m_pieces;
     s32 i;
 
@@ -263,8 +263,7 @@ TBoss2BodyBreakUp::TBoss2BodyBreakUp(TObject *parent, const f32 (*matrix)[4]) : 
     pop_matrix();
 }
 
-TBoss2BodyBreakUp::~TBoss2BodyBreakUp() {
-}
+TBoss2BodyBreakUp::~TBoss2BodyBreakUp() {}
 
 void TBoss2BodyBreakUp::run_task() {
     BreakupPiece *piece;
@@ -296,7 +295,7 @@ void TBoss2BodyBreakUp::render() {
     models = boss2_derolle_resource->models;
     mesh = models[5].model;
     {
-        NJS_ARGB c = {1.0f, 1.0f, 1.0f, 1.0f};
+        NJS_ARGB c = { 1.0f, 1.0f, 1.0f, 1.0f };
         n = mesh->child;
         set_texture_list(models[2].texlist);
         push_matrix();

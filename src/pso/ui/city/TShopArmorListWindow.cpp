@@ -34,7 +34,6 @@
 #include "pso/item/shop/ShopSinglePurchase.h"
 #include "pso/system/GameModeQueries.h"
 
-
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
@@ -44,7 +43,8 @@ const char *shop_armor_list_window_class_name = "TShopArmorListWindow";
 extern const s32 local_client_id;
 }
 
-TShopArmorListWindow::TShopArmorListWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player) : TShopWindowBase(parent) {
+TShopArmorListWindow::TShopArmorListWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player)
+    : TShopWindowBase(parent) {
     s32 count;
     this->m_name = shop_armor_list_window_class_name;
     this->player = player;
@@ -128,6 +128,7 @@ void TShopArmorListWindow::update_state() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TShopArmorListWindow::refresh_item_list() {
     TItemData tmp;
     u16 id;
@@ -182,6 +183,7 @@ void TShopArmorListWindow::refresh_item_list() {
     }
     display_shop_message(11, 1);
 }
+
 #pragma pop
 
 s32 TShopArmorListWindow::check_purchase_eligibility() {
@@ -270,7 +272,9 @@ void TShopArmorListWindow::update() {
     }
 }
 
-void TShopArmorListWindow::advance_to_preparation_phase() { set_state(8); }
+void TShopArmorListWindow::advance_to_preparation_phase() {
+    set_state(8);
+}
 
 void TShopArmorListWindow::open_menu_window() {
     f32 scale;

@@ -27,14 +27,10 @@ __declspec(section ".data") const char *bm_fe_obj_o_door01l_motion_names[2] = {
     NULL,
 };
 BmlResourceDescriptor bm_fe_obj_o_door01l_resource_descriptor = {
-    "bm_fe_obj_o_door01l.bml",
-    bm_fe_obj_o_door01l_model_names,
-    bm_fe_obj_o_door01l_motion_names,
-    1,
-    1,
+    "bm_fe_obj_o_door01l.bml", bm_fe_obj_o_door01l_model_names, bm_fe_obj_o_door01l_motion_names, 1, 1,
 };
 CollisionBody door_ancient01_collision_body[1] = {
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 const char *TODoorAncient01_name = "TODoorAncient01";

@@ -19,13 +19,14 @@ typedef void (*QuestHandlerS32)(s32);
 typedef void (*QuestHandlerString)(char *);
 typedef void (*SwitchJumpHandler)(s32, u8, u16 *);
 typedef void (*JumpOnHandler)(u16, u8, u8 *);
+
 struct QuestOpcodeEntry {
     QuestArgumentDecoder decode_arguments;
     QuestOpcodeHandler handler;
 };
 
 extern QuestOpcodeEntry qst_opcode_table[0x300];
-extern const char* qst_bgm_filename_table[];
+extern const char *qst_bgm_filename_table[];
 // Nonzero while a quest runs (is_quest_active).
 extern int quest_active_flag;
 

@@ -14,6 +14,7 @@ public:
     virtual void run_task();
     s32 flags;
 };
+
 LAYOUT_ASSERT(TCameraCapturePass_size, sizeof(TCameraCapturePass) == 0x20);
 
 #endif

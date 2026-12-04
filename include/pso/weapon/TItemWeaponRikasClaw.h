@@ -13,7 +13,7 @@ public:
     virtual void emit_marker_effects();
     TItemWeaponRikasClaw(TObject *parent, u8 *item);
     static TItem *create(u8 *item); // weapon_factory_table entry
-    s32 spin_angle;  // turned toward a target angle by update_idle/update_attack
+    s32 spin_angle;                 // turned toward a target angle by update_idle/update_attack
 };
 
 #endif

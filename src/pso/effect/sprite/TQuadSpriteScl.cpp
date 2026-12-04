@@ -19,8 +19,7 @@ TQuadSpriteScl::TQuadSpriteScl(TObject *parent, ParticleDefinition *sprite_defin
     m_name = quad_sprite_scl_class_name;
 }
 
-TQuadSpriteScl::~TQuadSpriteScl() {
-}
+TQuadSpriteScl::~TQuadSpriteScl() {}
 
 void TQuadSpriteScl::render() {
     QuadSpriteRect q;

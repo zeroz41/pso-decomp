@@ -44,8 +44,9 @@
 const char *TItemList::class_name = "TItemList";
 const char *TPlyItem::class_name = "TPlyItem";
 
-CollisionBody placement_search_collision_body = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
-CollisionBodySet placement_search_collision_probe = {&placement_search_collision_body, 1, {0.0f, 0.0f, 0.0f}, 0};
+CollisionBody placement_search_collision_body = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x10003,
+                                                  { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBodySet placement_search_collision_probe = { &placement_search_collision_body, 1, { 0.0f, 0.0f, 0.0f }, 0 };
 
 TObjPlayer *item_reduce_target_player;
 PendingItemDrop *player_item_collect_cursor;
@@ -63,7 +64,9 @@ u8 item_reduce_group;
 #pragma push
 #pragma defer_codegen on
 
-void TItemList::set_owner(TItem *item) { item_owner = item; }
+void TItemList::set_owner(TItem *item) {
+    item_owner = item;
+}
 
 TItem *TItemList::get_owner_if_alive() {
     if (item_owner->all_parents_unqueued_for_destruction()) {
@@ -166,7 +169,8 @@ void TItemList::unequip_invalid_items_recursive() {
         if (TItemList::is_item_valid(n)) {
             o = n->get_owner_if_alive();
             if ((o != NULL) && o->is_equipped() && !o->is_unit() &&
-                (TObjPlayer::get_slot_value(item_reduce_target_player->equipped_items.items, o->get_attach_slot()) != NULL)) {
+                (TObjPlayer::get_slot_value(item_reduce_target_player->equipped_items.items, o->get_attach_slot()) !=
+                 NULL)) {
                 item_reduce_target_player->unequip_item(o);
             }
         }
@@ -232,7 +236,8 @@ void TItemList::count_owned_items() {
 
     down = (TItemList *)m_down;
     while (down != NULL) {
-        if (TItemList::is_item_valid(down) && ((temp = down->get_owner_if_alive()) != NULL) && (temp->export_inventory_entry(owned_item_export_cursor) != 0)) {
+        if (TItemList::is_item_valid(down) && ((temp = down->get_owner_if_alive()) != NULL) &&
+            (temp->export_inventory_entry(owned_item_export_cursor) != 0)) {
             ++owned_item_export_cursor;
             inventory_walk_visit_count += 1;
         }
@@ -656,7 +661,8 @@ s32 TPlyItem::sort_items() {
     rec_checked = recs->items;
     node_checked = (TItemList *)item_list->m_down;
     while (node_checked != NULL) {
-        if (TItemList::is_item_valid(node_checked) && node_checked->get_owner_if_alive() != NULL && rec_checked->val != NULL) {
+        if (TItemList::is_item_valid(node_checked) && node_checked->get_owner_if_alive() != NULL &&
+            rec_checked->val != NULL) {
             rec_checked++;
             checked++;
         }
@@ -690,7 +696,9 @@ s32 TItem::export_inventory_entry(TPlyInventoryItem *dest) {
     return 0;
 }
 
-void *reset(void *p) { return memset(p, 0, 28); }
+void *reset(void *p) {
+    return memset(p, 0, 28);
+}
 
 s32 selected_character_has_item(s32 id) {
     s32 i;
@@ -737,7 +745,8 @@ void remove_list_entry_by_id(s32 id) {
 }
 
 s32 check_player_action_allowed() {
-    if ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) || is_technique_ready() || ((is_quest_active() == 1) && (get_game_play_mode() == 1))) {
+    if ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) || is_technique_ready() ||
+        ((is_quest_active() == 1) && (get_game_play_mode() == 1))) {
         return 0;
     }
     return TAdSinglePlyChrSelectGC::get_game_mode();
@@ -776,8 +785,7 @@ TPlacementSearch::TPlacementSearch(TObject *parent, TObjBase *source, const Vec 
     this->online = 0;
 }
 
-TPlacementSearch::~TPlacementSearch() {
-}
+TPlacementSearch::~TPlacementSearch() {}
 
 void TPlacementSearch::reset_placement_search_ring() {
     this->sample = 0;
@@ -1003,7 +1011,6 @@ TItemList::TItemList(TObject *parent) : TObject(parent) {
     disallow_rendering();
 }
 
-
 void PlacementQueue::increment_count() {
     ++count;
 }
@@ -1011,8 +1018,14 @@ void PlacementQueue::increment_count() {
 void PendingItemDrop::copy_item_data(TItemData *source) {
     item.copy_from(source);
 }
-void PlacementSlot::reserve() { state = 1; }
-s32 PlacementSlot::is_free() { return state == 0; }
+
+void PlacementSlot::reserve() {
+    state = 1;
+}
+
+s32 PlacementSlot::is_free() {
+    return state == 0;
+}
 
 PendingItemDrop *ItemDropQueue::get_record(s32 index) {
     return &records[index];
@@ -1022,16 +1035,29 @@ PlacementSlot *PlacementQueue::get_slot(s32 index) {
     return &slots[index];
 }
 
-Vec *TPlacementSearch::get_candidate() { return &candidate; }
-void TPlacementSearch::set_ring(u8 index) { ring = index; }
+Vec *TPlacementSearch::get_candidate() {
+    return &candidate;
+}
+
+void TPlacementSearch::set_ring(u8 index) {
+    ring = index;
+}
 
 void TPlacementSearch::set_slot_failed(PlacementQueue *queue) {
     queue->get_slot((s8)get_slot())->set_failed();
 }
 
-void PlacementSlot::set_failed() { state = 3; }
-u8 TPlacementSearch::get_slot() { return slot; }
-u16 TItemDropSearch::get_client_id() { return this->client_id; }
+void PlacementSlot::set_failed() {
+    state = 3;
+}
+
+u8 TPlacementSearch::get_slot() {
+    return slot;
+}
+
+u16 TItemDropSearch::get_client_id() {
+    return this->client_id;
+}
 
 PendingItemDrop *TItemDropSearch::get_record() {
     return queue->get_record((s8)get_slot());
@@ -1041,18 +1067,25 @@ void TItemDropSearch::store_position() {
     queue->get_position((s8)get_slot())->set_position(get_candidate());
 }
 
-void PlacementPosition::set_position(const Vec *v) { VecCopy(&pos, v); }
+void PlacementPosition::set_position(const Vec *v) {
+    VecCopy(&pos, v);
+}
 
 PlacementPosition *PositionPlacementQueue::get_position(s32 index) {
     return &positions[index];
 }
+
 void TPlacementSearch::set_slot_placed(PlacementQueue *queue) {
     queue->get_slot((s8)get_slot())->set_placed();
 }
 
-void PlacementSlot::set_placed() { state = 2; }
+void PlacementSlot::set_placed() {
+    state = 2;
+}
 
-void TPlacementSearch::finish(PlacementQueue *queue) { queue->decrement_count(); }
+void TPlacementSearch::finish(PlacementQueue *queue) {
+    queue->decrement_count();
+}
 
 void PlacementQueue::decrement_count() {
     s32 value;
@@ -1067,7 +1100,9 @@ void TPlacementSearch::clear_slot(PlacementQueue *queue) {
     queue->get_slot((s8)get_slot())->clear();
 }
 
-void PlacementSlot::clear() { state = 0; }
+void PlacementSlot::clear() {
+    state = 0;
+}
 
 void TPositionSearch::store_position() {
     queue->get_position((s8)get_slot())->set_position(get_candidate());
@@ -1084,16 +1119,28 @@ s32 TItemList::is_item_valid(TItemList *list) {
 }
 
 ItemDropQueue::~ItemDropQueue() {}
+
 PositionPlacementQueue::~PositionPlacementQueue() {}
+
 PlacementQueue::~PlacementQueue() {}
+
 ItemDropQueue::ItemDropQueue() {}
+
 PositionPlacementQueue::PositionPlacementQueue() {}
-PlacementPosition::PlacementPosition() { pos.x = pos.y = pos.z = 0.0f; }
-PlacementQueue::PlacementQueue() { count = 0; }
+
+PlacementPosition::PlacementPosition() {
+    pos.x = pos.y = pos.z = 0.0f;
+}
+
+PlacementQueue::PlacementQueue() {
+    count = 0;
+}
 
 TItemList::~TItemList() {}
 
-int TAdSinglePlyChrSelectGC::get_game_mode() {  return chr_select_game_mode; }
+int TAdSinglePlyChrSelectGC::get_game_mode() {
+    return chr_select_game_mode;
+}
 
 s32 TItemData::is_frame() {
     bool result = false;

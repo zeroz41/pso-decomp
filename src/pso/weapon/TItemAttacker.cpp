@@ -50,8 +50,16 @@ void free_item_buff() {
         item_buff_buffer = NULL;
     }
 }
-char *get_item_chunk_buffer(int index) { return item_nj_chunk_buffer_table[index]; }
-void TItemAttacker::run_task() { if (done != 0) { queue_destruction(); } }
+
+char *get_item_chunk_buffer(int index) {
+    return item_nj_chunk_buffer_table[index];
+}
+
+void TItemAttacker::run_task() {
+    if (done != 0) {
+        queue_destruction();
+    }
+}
 
 TItemAttacker::~TItemAttacker() {}
 
@@ -77,7 +85,8 @@ void DelayedWeaponHit::copy_from(DelayedWeaponHit *source_record) {
     damage = source_record->damage;
 }
 
-TItemAttacker::TItemAttacker(TObject *parent, const Vec *position, s32 frames, DelayedWeaponHit *attack_record) : TObject(parent) {
+TItemAttacker::TItemAttacker(TObject *parent, const Vec *position, s32 frames, DelayedWeaponHit *attack_record)
+    : TObject(parent) {
     TObjCollidable *entity;
     m_name = TItemAttacker::name;
     this->hit.copy_from(attack_record);
@@ -92,8 +101,10 @@ TItemAttacker::TItemAttacker(TObject *parent, const Vec *position, s32 frames, D
 }
 
 void spawn_item_attacker(TObject *parent, const Vec *position, s32 frames, DelayedWeaponHit *attack_record) {
-    if ((parent != NULL) && (attack_record != NULL) && (position != NULL) && (attack_record->source != NO_ENTITY_ID) && (attack_record->target != NO_ENTITY_ID)) {
-        TItemAttacker::spawn_item_timer(new TItemAttacker(parent, position, frames, attack_record), deliver_attacker_timer_hit, frames);
+    if ((parent != NULL) && (attack_record != NULL) && (position != NULL) && (attack_record->source != NO_ENTITY_ID) &&
+        (attack_record->target != NO_ENTITY_ID)) {
+        TItemAttacker::spawn_item_timer(new TItemAttacker(parent, position, frames, attack_record),
+                                        deliver_attacker_timer_hit, frames);
     }
 }
 

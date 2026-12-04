@@ -17,7 +17,6 @@
 #include "pso/map/FloorPopulation.h"
 #include "pso/network/client_id.h"
 
-
 #include <stddef.h>
 #include <string.h>
 #include "pso/network/TLobby.h"
@@ -31,27 +30,9 @@
 #include "ArrayCount.h"
 
 TWindowDDStateEntry word_select_state_table[21] = {
-    { 0x04, 0x687 },
-    { 0x03, -1 },
-    { 0x0b, -1 },
-    { 0x03, -1 },
-    { 0x03, -1 },
-    { 0x02, 0x689 },
-    { 0x03, -1 },
-    { 0x04, 0x68a },
-    { 0x02, -1 },
-    { 0x02, -1 },
-    { 0x03, -1 },
-    { 0x0b, -1 },
-    { 0x04, 0x68a },
-    { 0x02, 0x68b },
-    { 0x02, -1 },
-    { 0x02, -1 },
-    { 0x0b, -1 },
-    { 0x02, 0x688 },
-    { 0x02, -1 },
-    { 0x0b, -1 },
-    { 0x0b, 0x688 },
+    { 0x04, 0x687 }, { 0x03, -1 }, { 0x0b, -1 }, { 0x03, -1 },    { 0x03, -1 }, { 0x02, 0x689 }, { 0x03, -1 },
+    { 0x04, 0x68a }, { 0x02, -1 }, { 0x02, -1 }, { 0x03, -1 },    { 0x0b, -1 }, { 0x04, 0x68a }, { 0x02, 0x68b },
+    { 0x02, -1 },    { 0x02, -1 }, { 0x0b, -1 }, { 0x02, 0x688 }, { 0x02, -1 }, { 0x0b, -1 },    { 0x0b, 0x688 },
 };
 
 const s32 word_select_numeric_limits[6] = { 999999, 99, 30, 15, 200, 999 };
@@ -61,8 +42,6 @@ s32 get_word_next_state(TWindowDD *window, s32 id);
 s32 get_word_message_type(TWindowDD *window, s16 id);
 void push_recent_id(s16 id);
 }
-
-
 
 s32 TWindowDD::window_mode;
 
@@ -89,9 +68,9 @@ TWindowDDValueList *TWindowDD::ws_data_table;
 s16 *ws_word_string_index;
 const char *TWindowDD::class_name = "TWindowDD";
 
-
 #pragma push
 #pragma opt_common_subs off
+
 void load_word_select_data(void) {
     s32 i;
     s16 *list;
@@ -172,6 +151,7 @@ void load_word_select_data(void) {
     }
     init_ws_data_tables();
 }
+
 extern "C" {
 
 void TWindowDD::free_buffers() {
@@ -223,149 +203,137 @@ void TWindowDD::free_buffers() {
 }
 
 TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(parent) {
-  NJS_POINT2 a;
-  NJS_POINT2 b;
-  TObjPlayer *player;
-  TWindowDD_WS_Word *page;
-  TWindowDD_WS_String *text;
-  s32 floor;
-  s32 v;
-  m_name = class_name;
-  menu_index = (floor = remembered_word_select_id);
-  build_item_list();
-  *TWindowDD::work_buffer = 0;
-  enemies_active = 0;
-  {
-    player = get_player_by_client_id(local_client_id);
-    if (player != 0)
+    NJS_POINT2 a;
+    NJS_POINT2 b;
+    TObjPlayer *player;
+    TWindowDD_WS_Word *page;
+    TWindowDD_WS_String *text;
+    s32 floor;
+    s32 v;
+    m_name = class_name;
+    menu_index = (floor = remembered_word_select_id);
+    build_item_list();
+    *TWindowDD::work_buffer = 0;
+    enemies_active = 0;
     {
-      floor = get_current_floor();
-      s32 r;
-      v = player->get_room();
-      if (is_boss_area())
-      {
-        r = TWindowDD::check_all_ready(floor);
-      }
-      else
-      {
-        r = is_room_free_of_active_enemies(floor, v);
-      }
-      if (r == 0)
-      {
-        enemies_active = 1;
-      }
+        player = get_player_by_client_id(local_client_id);
+        if (player != 0) {
+            floor = get_current_floor();
+            s32 r;
+            v = player->get_room();
+            if (is_boss_area()) {
+                r = TWindowDD::check_all_ready(floor);
+            } else {
+                r = is_room_free_of_active_enemies(floor, v);
+            }
+            if (r == 0) {
+                enemies_active = 1;
+            }
+        }
     }
-  }
-  TWindowDD::build_player_word_lists();
-  output = result;
-  message.init();
-  final_message.init();
-  scroll_bar = TWindowDD_WS_ScrollBar::create();
-  {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(word_windows); i++)
+    TWindowDD::build_player_word_lists();
+    output = result;
+    message.init();
+    final_message.init();
+    scroll_bar = TWindowDD_WS_ScrollBar::create();
     {
-      word_windows[i] = 0;
-      level_states[i] = 0;
+        s32 i;
+        for (i = 0; i < ARRAY_COUNT(word_windows); i++) {
+            word_windows[i] = 0;
+            level_states[i] = 0;
+        }
     }
-  }
-  depth = 0;
-  list_ids[0] = get_initial_word_select_list();
-  list_ids[1] = -1;
-  list_ids[2] = -1;
-  {
-    TWindowDD_WS_Word *first = TWindowDD_WS_Word::create(list_ids[0], (s32) window_dd_visible_rows);
-    if (first != 0)
+    depth = 0;
+    list_ids[0] = get_initial_word_select_list();
+    list_ids[1] = -1;
+    list_ids[2] = -1;
     {
-      set_default_positions(first);
-      word_windows[0] = first;
+        TWindowDD_WS_Word *first = TWindowDD_WS_Word::create(list_ids[0], (s32)window_dd_visible_rows);
+        if (first != 0) {
+            set_default_positions(first);
+            word_windows[0] = first;
+        }
     }
-  }
-  level_states[0] = 0;
-  page = TWindowDD_WS_Word::create(list_ids[1], (s32) window_dd_visible_rows);
-  if (page != 0)
-  {
-    init_layout(page);
-    word_windows[1] = page;
-  }
-  if (!word_page_select_label_set)
-  {
-    word_page_select_label = "SELECT";
-    word_page_select_label_set = 1;
-  }
-  if (!word_page_next_label_set)
-  {
-    word_page_next_label = "NEXT";
-    word_page_next_label_set = 1;
-  }
-  {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(labels); i++)
+    level_states[0] = 0;
+    page = TWindowDD_WS_Word::create(list_ids[1], (s32)window_dd_visible_rows);
+    if (page != 0) {
+        init_layout(page);
+        word_windows[1] = page;
+    }
+    if (!word_page_select_label_set) {
+        word_page_select_label = "SELECT";
+        word_page_select_label_set = 1;
+    }
+    if (!word_page_next_label_set) {
+        word_page_next_label = "NEXT";
+        word_page_next_label_set = 1;
+    }
     {
-      labels[i] = 0;
+        s32 i;
+        for (i = 0; i < ARRAY_COUNT(labels); i++) {
+            labels[i] = 0;
+        }
     }
-  }
-  {
-    a.x = word_page_label_x;
-    a.y = word_page_label_y;
-    b.x = word_label_hidden_x;
-    b.y = word_page_label_y;
-    labels[0] = TWindowDD_WS_String::create(word_page_label_width, &a.x, &b.x, word_page_select_label, 4);
-  }
-  {
-    a.x = next_word_page_label_x;
-    a.y = next_word_page_label_y;
-    b.x = word_label_hidden_right_x;
-    b.y = next_word_page_label_y;
-    labels[1] = TWindowDD_WS_String::create(next_word_page_label_width, &a.x, &b.x, word_page_next_label, 4);
-  }
-  {
-    a.x = word_prompt_x;
-    a.y = word_prompt_y;
-    b.x = word_prompt_x;
-    b.y = word_prompt_hidden_y;
-    TWindowDD_WS_String *prompt = TWindowDD_WS_String::create(word_prompt_width, &a.x, &b.x, get_word_select_token_text(0x687), 5);
-    labels[2] = prompt;
-    if (prompt != 0)
     {
-      prompt->fit_width_to_text();
+        a.x = word_page_label_x;
+        a.y = word_page_label_y;
+        b.x = word_label_hidden_x;
+        b.y = word_page_label_y;
+        labels[0] = TWindowDD_WS_String::create(word_page_label_width, &a.x, &b.x, word_page_select_label, 4);
     }
-  }
-  TWindowDD::format_message(&message, TWindowDD::work_buffer, local_client_id);
-  {
-    a.x = message_label_x;
-    a.y = message_label_y;
-    b.x = word_label_hidden_x;
-    b.y = message_label_y;
-    text = TWindowDD_WS_String::create(message_label_width, &a.x, &b.x, TWindowDD::work_buffer, 0);
-    labels[3] = text;
-    if (text != 0)
     {
-      text->fit_width_to_text();
-      text->update_position(0);
-      text->target_position[0] = word_label_hidden_x;
-      text->frame_position[0] = word_label_hidden_x;
-      text->target_position[1] = message_label_y;
-      text->frame_position[1] = message_label_y;
-      text->target_size[0] = 2.0f;
-      text->frame_size[0] = 2.0f;
+        a.x = next_word_page_label_x;
+        a.y = next_word_page_label_y;
+        b.x = word_label_hidden_right_x;
+        b.y = next_word_page_label_y;
+        labels[1] = TWindowDD_WS_String::create(next_word_page_label_width, &a.x, &b.x, word_page_next_label, 4);
     }
-  }
-  mode_window = TWindowWordSelectMode::create();
-  number_window = 0;
-  dialog_state = 0;
-  pending_transition = 0;
-  state = 0;
-  next_state = 0;
-  dialog_locked = 0;
-  extra_window_count = 0;
-  selected_word = 55;
-  pad_100 = 0;
-  result_flags = 0;
-  token_pushed = 0;
-  last_selected_id = -1;
-  selection_confirmed = 0;
-  pad_104 = 0;
+    {
+        a.x = word_prompt_x;
+        a.y = word_prompt_y;
+        b.x = word_prompt_x;
+        b.y = word_prompt_hidden_y;
+        TWindowDD_WS_String *prompt =
+            TWindowDD_WS_String::create(word_prompt_width, &a.x, &b.x, get_word_select_token_text(0x687), 5);
+        labels[2] = prompt;
+        if (prompt != 0) {
+            prompt->fit_width_to_text();
+        }
+    }
+    TWindowDD::format_message(&message, TWindowDD::work_buffer, local_client_id);
+    {
+        a.x = message_label_x;
+        a.y = message_label_y;
+        b.x = word_label_hidden_x;
+        b.y = message_label_y;
+        text = TWindowDD_WS_String::create(message_label_width, &a.x, &b.x, TWindowDD::work_buffer, 0);
+        labels[3] = text;
+        if (text != 0) {
+            text->fit_width_to_text();
+            text->update_position(0);
+            text->target_position[0] = word_label_hidden_x;
+            text->frame_position[0] = word_label_hidden_x;
+            text->target_position[1] = message_label_y;
+            text->frame_position[1] = message_label_y;
+            text->target_size[0] = 2.0f;
+            text->frame_size[0] = 2.0f;
+        }
+    }
+    mode_window = TWindowWordSelectMode::create();
+    number_window = 0;
+    dialog_state = 0;
+    pending_transition = 0;
+    state = 0;
+    next_state = 0;
+    dialog_locked = 0;
+    extra_window_count = 0;
+    selected_word = 55;
+    pad_100 = 0;
+    result_flags = 0;
+    token_pushed = 0;
+    last_selected_id = -1;
+    selection_confirmed = 0;
+    pad_104 = 0;
 }
 
 #pragma pop
@@ -377,12 +345,19 @@ TWindowDD::~TWindowDD() {
 
 #pragma push
 #pragma optimization_level 1
+
 void TWindowDD::copy_chat_entry(WordSelectMessage *body, WordSelectMessage *src) {
     u32 a, b;
     body->count = src->count;
     body->type = src->type;
-    b = ((u32 *)src->ids)[0]; a = ((u32 *)src->ids)[1]; ((u32 *)body->ids)[0] = b; ((u32 *)body->ids)[1] = a;
-    b = ((u32 *)src->ids)[2]; a = ((u32 *)src->ids)[3]; ((u32 *)body->ids)[2] = b; ((u32 *)body->ids)[3] = a;
+    b = ((u32 *)src->ids)[0];
+    a = ((u32 *)src->ids)[1];
+    ((u32 *)body->ids)[0] = b;
+    ((u32 *)body->ids)[1] = a;
+    b = ((u32 *)src->ids)[2];
+    a = ((u32 *)src->ids)[3];
+    ((u32 *)body->ids)[2] = b;
+    ((u32 *)body->ids)[3] = a;
     body->numeric_parameter = src->numeric_parameter;
     body->reserved = src->reserved;
 }
@@ -736,7 +711,6 @@ s32 TWindowDD::update_close_flag() {
     return 0;
 }
 }
-
 
 s32 TWindowDD::update_numeric_parameter_input() {
     s32 kind;
@@ -1126,29 +1100,25 @@ void TWindowDD::handle_input() {
 }
 
 void TWindowDD::handle_final_word_state() {
-  refresh_word_select_child_list();
-  update_selection_state();
-  if (test_input_flag_4())
-  {
-    TWindowDD::play_sound();
-    if (state == 10)
-    {
-      if (static_cast<s16>(word_windows[depth]->get_selected_id()) == 0x685)
-      {
-        next_state = 20;
-        list_ids[1] = -0x3C;
-        begin_word_select_state();
+    refresh_word_select_child_list();
+    update_selection_state();
+    if (test_input_flag_4()) {
+        TWindowDD::play_sound();
+        if (state == 10) {
+            if (static_cast<s16>(word_windows[depth]->get_selected_id()) == 0x685) {
+                next_state = 20;
+                list_ids[1] = -0x3C;
+                begin_word_select_state();
+                return;
+            }
+            finish_word_select();
+            return;
+        }
+        finish_word_select();
         return;
-      }
-      finish_word_select();
-      return;
     }
-    finish_word_select();
-    return;
-  }
-  if (is_word_select_cancel_input())
-  {
-    TWindowDD::play_se();
-    apply_entry_layout();
-  }
+    if (is_word_select_cancel_input()) {
+        TWindowDD::play_se();
+        apply_entry_layout();
+    }
 }

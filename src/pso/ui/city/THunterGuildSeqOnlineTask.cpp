@@ -39,15 +39,26 @@
 #include "pso/quest/QuestActiveFlag.h"
 
 // Window sizes {width, height} of the quest download windows.
-static const NJS_POINT2 quest_info_window_size = {332.0f, 210.0f};
-static const NJS_POINT2 download_window_size = {332.0f, 80.0f};
-static const NJS_POINT2 download_barrier_window_size = {332.0f, 80.0f};
+static const NJS_POINT2 quest_info_window_size = { 332.0f, 210.0f };
+static const NJS_POINT2 download_window_size = { 332.0f, 80.0f };
+static const NJS_POINT2 download_barrier_window_size = { 332.0f, 80.0f };
 
 const char *hunter_guild_seq_online_task_name = "THunterGuildSeqOnlineTask";
 const char *hunter_guild_seq_online_server_name = "THunterGuildSeqOnline_Server";
 const char *hunter_guild_seq_online_client_name = "THunterGuildSeqOnline_Client";
 
-void reset_globals(void) { online_quest_download_window = NULL; online_quest_info_window = NULL; online_quest_download_barrier_window = NULL; quest_download_active = 0; memset(&quest_list_online_dat_download_state, 0, sizeof(OnlineQuestDownloadState)); memset(&quest_list_online_bin_download_state, 0, sizeof(OnlineQuestDownloadState)); online_quest_bin_download_complete = 0; online_quest_dat_download_complete = 0; quest_download_received_bytes = 0; quest_download_graph_current_bytes = 0; }
+void reset_globals(void) {
+    online_quest_download_window = NULL;
+    online_quest_info_window = NULL;
+    online_quest_download_barrier_window = NULL;
+    quest_download_active = 0;
+    memset(&quest_list_online_dat_download_state, 0, sizeof(OnlineQuestDownloadState));
+    memset(&quest_list_online_bin_download_state, 0, sizeof(OnlineQuestDownloadState));
+    online_quest_bin_download_complete = 0;
+    online_quest_dat_download_complete = 0;
+    quest_download_received_bytes = 0;
+    quest_download_graph_current_bytes = 0;
+}
 
 void init_quest_list_online_buffers() {
     quest_list_online_quest_list_buffer = (OnlineQuestMenu *)alloc(sizeof(OnlineQuestMenu));
@@ -118,7 +129,8 @@ void receive_quest_info(OnlineQuestInfo &info) {
                 online_quest_info_window = NULL;
             }
             NJS_POINT2 p = quest_info_window_size;
-            online_quest_info_window = TWindowMessage::create(get_window_layout_position(46), (const f32 *)&p, 1, local_client_id);
+            online_quest_info_window =
+                TWindowMessage::create(get_window_layout_position(46), (const f32 *)&p, 1, local_client_id);
             online_quest_info_window->set_depth(37000.0f);
             online_quest_info_window->append_line(quest_list_online_selected_quest_info->text, 0x80);
             if (TCameraCtrl::get_camera_id() >= 2) {
@@ -190,7 +202,8 @@ void begin_file_download(TRecvDownloadHead &file) {
             s->buffer = new u8[head->file_size];
             memset(s->buffer, 0, head->file_size);
             online_quest_bin_download_complete = 0;
-            TDLGraph::update_graph(quest_download_graph_current_bytes, quest_download_received_bytes += head->file_size);
+            TDLGraph::update_graph(quest_download_graph_current_bytes,
+                                   quest_download_received_bytes += head->file_size);
         }
     }
 }
@@ -223,7 +236,8 @@ void handle_quest_download_chunk(TRecvDownload &download) {
     if (online_quest_bin_download_complete != 0 && online_quest_dat_download_complete != 0) {
         if (online_quest_download_barrier_window == NULL) {
             NJS_POINT2 pos = download_barrier_window_size;
-            online_quest_download_barrier_window = create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(190), &pos);
+            online_quest_download_barrier_window =
+                create_message_window_for_size((NJS_POINT2 *)get_window_layout_position(190), &pos);
             online_quest_download_barrier_window->append_line((get_message_text(97)), (int)1);
             online_quest_download_barrier_window->set_depth(36000.0f);
             online_quest_download_barrier_window->complete_reveal();
@@ -345,8 +359,7 @@ void THunterGuildSeqOnlineTask::run_task() {
     ControllerInputContext *p;
     if (online_quest_info_window != NULL) {
         p = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(p, 4) ||
-            test_pressed_buttons_packed(p, 2)) {
+        if (test_pressed_buttons_packed(p, 4) || test_pressed_buttons_packed(p, 2)) {
             online_quest_info_window->close();
             online_quest_info_window = NULL;
             TWindowCtrl::unsuppress_slot(local_client_id);

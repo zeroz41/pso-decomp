@@ -27,6 +27,7 @@ public:
 
     void push_ring_point(const Vec *pos);
 };
+
 LAYOUT_ASSERT(TBoss7DeRolLeCLaserTrail_size, sizeof(TBoss7DeRolLeCLaserTrail) == 0x124);
 
 #endif

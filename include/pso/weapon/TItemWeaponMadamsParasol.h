@@ -15,8 +15,7 @@ public:
     virtual ~TItemWeaponMadamsParasol();
     TItemWeaponMadamsParasol(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
-    WeaponCanopyScale scale;  // canopy scale (scale_current_matrix)
+    WeaponCanopyScale scale; // canopy scale (scale_current_matrix)
 };
-
 
 #endif

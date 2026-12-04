@@ -25,7 +25,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/boss/galgryphon/TBoss5Gryphon.h"
 
-
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/TObjControl.h"
@@ -70,7 +69,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
-
 // TObjPlayer member defined in TObjControl.cpp with no declaration in TObjPlayer.h.
 
 player_stats **merill_lia_rock_stats_table;
@@ -80,24 +78,46 @@ MerillLiaBehaviorParams **merill_lia_behavior_params;
 BmlResource *merill_lia_bml_resource;
 
 const char *merill_lia_model_names[3] = {
-    "re8_b_beast_wola_body.nj", "re8_b_srbeast_wola_body.nj", 0,
+    "re8_b_beast_wola_body.nj",
+    "re8_b_srbeast_wola_body.nj",
+    0,
 };
 const char *merill_lia_motion_names[13] = {
-    "appear_re8_b_beast_wola_body.njm", "atk_a_re8_b_beast_wola_body.njm", "atk_b_re8_b_beast_wola_body.njm", "damage_re8_b_beast_wola_body.njm",
-    "dead_re8_b_beast_wola_body.njm", "stand_re8_b_beast_wola_body.njm", "wait_re8_b_beast_wola_body.njm", "wakeup_re8_b_beast_wola_body.njm",
-    "walk_re8_b_beast_wola_body.njm", "run_bm1_s_wala_body.njm", "kahun_re8_b_beast_wola_body.njm", "umari_re8_b_beast_wola_body.njm",
+    "appear_re8_b_beast_wola_body.njm",
+    "atk_a_re8_b_beast_wola_body.njm",
+    "atk_b_re8_b_beast_wola_body.njm",
+    "damage_re8_b_beast_wola_body.njm",
+    "dead_re8_b_beast_wola_body.njm",
+    "stand_re8_b_beast_wola_body.njm",
+    "wait_re8_b_beast_wola_body.njm",
+    "wakeup_re8_b_beast_wola_body.njm",
+    "walk_re8_b_beast_wola_body.njm",
+    "run_bm1_s_wala_body.njm",
+    "kahun_re8_b_beast_wola_body.njm",
+    "umari_re8_b_beast_wola_body.njm",
     0,
 };
 BmlResourceDescriptor bm_ene_re8_merill_lia_resource_descriptor = {
     "bm_ene_re8_merill_lia.bml", merill_lia_model_names, merill_lia_motion_names, 2, 12,
 };
 const char *merill_lia_low_model_names[3] = {
-    "lo_re8_b_beast_wola_body.nj", "lo_re8_b_srbeast_wola_body.nj", 0,
+    "lo_re8_b_beast_wola_body.nj",
+    "lo_re8_b_srbeast_wola_body.nj",
+    0,
 };
 const char *merill_lia_low_motion_names[13] = {
-    "appear_re8_b_beast_wola_body.njm", "atk_a_re8_b_beast_wola_body.njm", "atk_b_re8_b_beast_wola_body.njm", "damage_re8_b_beast_wola_body.njm",
-    "dead_re8_b_beast_wola_body.njm", "stand_re8_b_beast_wola_body.njm", "wait_re8_b_beast_wola_body.njm", "wakeup_re8_b_beast_wola_body.njm",
-    "walk_re8_b_beast_wola_body.njm", "run_bm1_s_wala_body.njm", "kahun_re8_b_beast_wola_body.njm", "umari_re8_b_beast_wola_body.njm",
+    "appear_re8_b_beast_wola_body.njm",
+    "atk_a_re8_b_beast_wola_body.njm",
+    "atk_b_re8_b_beast_wola_body.njm",
+    "damage_re8_b_beast_wola_body.njm",
+    "dead_re8_b_beast_wola_body.njm",
+    "stand_re8_b_beast_wola_body.njm",
+    "wait_re8_b_beast_wola_body.njm",
+    "wakeup_re8_b_beast_wola_body.njm",
+    "walk_re8_b_beast_wola_body.njm",
+    "run_bm1_s_wala_body.njm",
+    "kahun_re8_b_beast_wola_body.njm",
+    "umari_re8_b_beast_wola_body.njm",
     0,
 };
 BmlResourceDescriptor bm_ene_re8_merill_lia_low_resource_descriptor = {
@@ -105,30 +125,23 @@ BmlResourceDescriptor bm_ene_re8_merill_lia_low_resource_descriptor = {
 };
 const char *merill_lia_class_name = "TObjEneMerillLia";
 TObjMotionAction merill_lia_action_table[14] = {
-    {MOTION_MODE_LOOP, 0, 5, 0.6f, 0x1},
-    {MOTION_MODE_LOOP, 1, 6, 0.8f, 0x1},
-    {MOTION_MODE_LOOP, 2, 8, 0.6f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 1, 0.8f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x4},
-    {MOTION_MODE_LOOP, 0, 9, 1.0f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 3, 0.8f, 0x8},
-    {MOTION_MODE_CHAIN, 0, 7, 0.8f, 0x20},
-    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10},
-    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10},
-    {MOTION_MODE_CHAIN, 0, 5, 0.6f, 0x20},
-    {MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x20},
-    {MOTION_MODE_CHAIN, 0, 10, 0.7f, 0x4},
-    {MOTION_MODE_CHAIN, 1, 11, 0.6f, 0x20},
+    { MOTION_MODE_LOOP, 0, 5, 0.6f, 0x1 },   { MOTION_MODE_LOOP, 1, 6, 0.8f, 0x1 },
+    { MOTION_MODE_LOOP, 2, 8, 0.6f, 0x1 },   { MOTION_MODE_CHAIN, 0, 1, 0.8f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 2, 1.0f, 0x4 },  { MOTION_MODE_LOOP, 0, 9, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 3, 0.8f, 0x8 },  { MOTION_MODE_CHAIN, 0, 7, 0.8f, 0x20 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10 },  { MOTION_MODE_ONCE, 0, 4, 0.6f, 0x10 },
+    { MOTION_MODE_CHAIN, 0, 5, 0.6f, 0x20 }, { MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x20 },
+    { MOTION_MODE_CHAIN, 0, 10, 0.7f, 0x4 }, { MOTION_MODE_CHAIN, 1, 11, 0.6f, 0x20 },
 };
 EnemyMoveParams merill_lia_movement_params[3] = {
-    {225.0f, 0.4f, 0x400, {0, 0x1E0000, 1, 0}},
-    {250.0f, 0.55f, 0x400, {0, 0x1E0000, 1, 0}},
-    {300.0f, 0.7f, 0x400, {0, 0x1E0000, 1, 0}},
+    { 225.0f, 0.4f, 0x400, { 0, 0x1E0000, 1, 0 } },
+    { 250.0f, 0.55f, 0x400, { 0, 0x1E0000, 1, 0 } },
+    { 300.0f, 0.7f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
 CollisionBody merill_lia_collision_bodies[3] = {
-    {{0.0f, 7.5f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 7.5f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 10.0f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 7.5f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 7.5f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 10.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 void TObjEneMerillLia::select_model_record(s32 i) {
@@ -151,7 +164,8 @@ TObjEneMerillLia::TObjEneMerillLia(TObject *parent, EnemyPlacement *setData) : T
     set_animation(requested_action);
     set_requested_action(requested_action);
     init_collision_body_parts(this, &merill_lia_collision_bodies[subtype], 1);
-    bind_enemy_combat_stats(merill_lia_rock_stats_table[subtype], merill_lia_rock_buffer[subtype], merill_lia_rock_aux_buffer[subtype]);
+    bind_enemy_combat_stats(merill_lia_rock_stats_table[subtype], merill_lia_rock_buffer[subtype],
+                            merill_lia_rock_aux_buffer[subtype]);
     movementParameters = &merill_lia_movement_params[subtype];
     referenceHp = hp;
     update_prev_position();
@@ -188,6 +202,7 @@ TObjEneMerillLia::~TObjEneMerillLia() {
 
 #pragma push
 #pragma opt_loop_invariants off
+
 void TObjEneMerillLia::load_resources() {
     s32 i;
     BmlResource *res;
@@ -215,15 +230,17 @@ void TObjEneMerillLia::load_resources() {
     merill_lia_behavior_params[0] = (MerillLiaBehaviorParams *)dispatch_shared_handler_a(74);
     merill_lia_behavior_params[1] = (MerillLiaBehaviorParams *)dispatch_shared_handler_a(75);
     {
-        s16 ids[2] = {44, 46};
+        s16 ids[2] = { 44, 46 };
         NpcAnimationBinding motions = { NULL, merill_lia_action_table, 0, 2, 12 };
         motions.motions = merill_lia_bml_resource->motions;
         for (i = 0; i < 2; i++) {
             TObjNpcEnemy::register_animated_chunk(ids[i], merill_lia_bml_resource->models[i].model,
-                merill_lia_bml_resource->models[i].texlist, &motions, merill_lia_collision_bodies[i].radius, 0.0f);
+                                                  merill_lia_bml_resource->models[i].texlist, &motions,
+                                                  merill_lia_collision_bodies[i].radius, 0.0f);
         }
     }
 }
+
 #pragma pop
 
 void TObjEneMerillLia::free_resources() {
@@ -321,6 +338,7 @@ void TObjEneMerillLia::select_hurt_action() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneMerillLia::init_behavior_params() {
     retreat_frames = (s16)((s32)parameters[3] + 300);
     retreat_chance = parameters[0] - 0.2f;
@@ -336,6 +354,7 @@ void TObjEneMerillLia::init_behavior_params() {
         notice_range = 15.0f;
     }
 }
+
 #pragma pop
 
 void TObjEneMerillLia::render() {
@@ -571,6 +590,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneMerillLia::beast_idle_update() {
     update_target_near_flag();
     select_move_speed();
@@ -597,40 +617,21 @@ void TObjEneMerillLia::beast_idle_update() {
         }
     }
     {
-    f32 dist = horizontal_distance_squared(&position, &home_position);
-    f32 r = parameters[1] + (movementParameters->move_speed + bodies->radius);
-    if (r * r < dist) {
-        Vec *d;
-        Vec *v;
-        s32 ang;
-        VecCopy(&move_destination, &home_position);
-        VecCopy(&move_origin, &body_center);
-        VecCopy(&prev_position, &position);
-        VecCopy(&scratch_vec, &home_position);
-        subtract_vector(&scratch_vec, &position);
-        d = &scratch_vec;
-        ang = (s32)(RADIANS_TO_ANGLE * atan2_float(d->x, d->z));
-        v = &scratch_vec2;
-        v->x = v->y = 0.0f;
-        v->z = move_speed;
-        push_matrix_from(identity_matrix);
-        rotate_matrix_y(0, ang);
-        rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
-        pop_matrices(1);
-        vec3_add_to(&scratch_vec2, &position);
-        if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
-            requested_action = 2;
-            VecCopy(&position, &scratch_vec2);
-            rotation.y = approach_angle_limited(rotation.y, ang, movementParameters->turn_speed);
-        } else {
-            f32 rr = fabs_float(d->z);
-            if (fabs_float(scratch_vec.x) < rr) {
-                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
-            } else {
-                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
-            }
-            v->y = 0.0f;
-            scratch_vec2.x = 0.0f;
+        f32 dist = horizontal_distance_squared(&position, &home_position);
+        f32 r = parameters[1] + (movementParameters->move_speed + bodies->radius);
+        if (r * r < dist) {
+            Vec *d;
+            Vec *v;
+            s32 ang;
+            VecCopy(&move_destination, &home_position);
+            VecCopy(&move_origin, &body_center);
+            VecCopy(&prev_position, &position);
+            VecCopy(&scratch_vec, &home_position);
+            subtract_vector(&scratch_vec, &position);
+            d = &scratch_vec;
+            ang = (s32)(RADIANS_TO_ANGLE * atan2_float(d->x, d->z));
+            v = &scratch_vec2;
+            v->x = v->y = 0.0f;
             v->z = move_speed;
             push_matrix_from(identity_matrix);
             rotate_matrix_y(0, ang);
@@ -642,38 +643,57 @@ void TObjEneMerillLia::beast_idle_update() {
                 VecCopy(&position, &scratch_vec2);
                 rotation.y = approach_angle_limited(rotation.y, ang, movementParameters->turn_speed);
             } else {
-                s32 ang2;
-                rr = fabs_float(d->z);
+                f32 rr = fabs_float(d->z);
                 if (fabs_float(scratch_vec.x) < rr) {
-                    ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
+                    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
                 } else {
-                    ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
+                    ang = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
                 }
                 v->y = 0.0f;
                 scratch_vec2.x = 0.0f;
                 v->z = move_speed;
                 push_matrix_from(identity_matrix);
-                rotate_matrix_y(0, ang2);
+                rotate_matrix_y(0, ang);
                 rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
                 pop_matrices(1);
                 vec3_add_to(&scratch_vec2, &position);
                 if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
                     requested_action = 2;
                     VecCopy(&position, &scratch_vec2);
-                    rotation.y = approach_angle_limited(rotation.y, ang2, movementParameters->turn_speed);
+                    rotation.y = approach_angle_limited(rotation.y, ang, movementParameters->turn_speed);
                 } else {
-                    requested_action = 2;
+                    s32 ang2;
+                    rr = fabs_float(d->z);
+                    if (fabs_float(scratch_vec.x) < rr) {
+                        ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(0.0f, d->z));
+                    } else {
+                        ang2 = (s32)(RADIANS_TO_ANGLE * atan2_float(scratch_vec.x, 0.0f));
+                    }
+                    v->y = 0.0f;
+                    scratch_vec2.x = 0.0f;
+                    v->z = move_speed;
+                    push_matrix_from(identity_matrix);
+                    rotate_matrix_y(0, ang2);
+                    rotate_vector_by_matrix(0, &scratch_vec2, &scratch_vec2);
+                    pop_matrices(1);
+                    vec3_add_to(&scratch_vec2, &position);
+                    if (project_actor_to_ground(this, &scratch_vec2, 0) == 1) {
+                        requested_action = 2;
+                        VecCopy(&position, &scratch_vec2);
+                        rotation.y = approach_angle_limited(rotation.y, ang2, movementParameters->turn_speed);
+                    } else {
+                        requested_action = 2;
+                    }
                 }
             }
+        } else if (child_count == 0 && 0.0f < parameters[1]) {
+            f32 w;
+            requested_action = 2;
+            w = parameters[1];
+            enemy_wander_home(movementParameters->move_speed, w, w, movementParameters->turn_speed);
+        } else {
+            start_burrow();
         }
-    } else if (child_count == 0 && 0.0f < parameters[1]) {
-        f32 w;
-        requested_action = 2;
-        w = parameters[1];
-        enemy_wander_home(movementParameters->move_speed, w, w, movementParameters->turn_speed);
-    } else {
-        start_burrow();
-    }
     }
     if (!test_actor_flags(0x800000)) {
         apply_actor_gravity(this, NULL, 0.0f);
@@ -683,6 +703,7 @@ void TObjEneMerillLia::beast_idle_update() {
     clear_actor_flags(0x04240000);
     clear_player_status_flag(0, 0x0A000000);
 }
+
 #pragma pop
 
 void TObjEneMerillLia::beast_update_hurt() {
@@ -746,11 +767,12 @@ void TObjEneMerillLia::update_kafun_attack() {
             pop_matrix();
             push_matrix_from(anim_model_matrix_array[23]);
             {
-                Vec offset = {0.0f, 0.0f, 0.0f};
+                Vec offset = { 0.0f, 0.0f, 0.0f };
                 matrix_mult_vec(0, &offset, &pos);
             }
             pop_matrix();
-            TTecKafun::create(this, &pos, 15, 211, get_clamped_level(), merill_lia_behavior_params[subtype]->kafun_value, 20.0f);
+            TTecKafun::create(this, &pos, 15, 211, get_clamped_level(),
+                              merill_lia_behavior_params[subtype]->kafun_value, 20.0f);
             play_kafun_sound();
         }
         if (action_flags != 4) {
@@ -1015,7 +1037,7 @@ s32 TObjEneMerillLia::get_clamped_level() {
     return v;
 }
 
-void TObjEneMerillLia::update_attack_trail() {  }
+void TObjEneMerillLia::update_attack_trail() {}
 
 void TObjEneMerillLia::spawn_death_effect() {
     Vec stack;
@@ -1066,7 +1088,8 @@ void TObjEneMerillLia::spawn_ground_effect() {
         if (((s32)((f32)actor_frame_tick * ((1.0f / 32768.0f) * (f32)rand())) % 5) == 0) {
             particle = spawn_particle_effect(&hit->contact[2].point, 73);
             if (particle != NULL) {
-                attach_particle_model(particle, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
+                attach_particle_model(particle, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0,
+                                      1, 1.0f);
             }
             spawn_particle_effect(&hit->contact[2].point, 164);
         }
@@ -1076,4 +1099,4 @@ void TObjEneMerillLia::spawn_ground_effect() {
     }
 }
 
-void TObjEneMerillLia::run_demo_task() {  }
+void TObjEneMerillLia::run_demo_task() {}

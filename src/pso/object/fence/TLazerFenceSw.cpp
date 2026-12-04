@@ -43,20 +43,11 @@ struct NJS_TEXLIST;
 #include <ginja/DebugFont.h>
 #include "ArrayCount.h"
 
-
-
 extern const char *fe_obj_switch_laz_model_names[4];
 extern const char *fe_obj_switch_laz_motion_names[3];
 extern BmlResourceDescriptor laser_fence_switch_resource_descriptor;
 
-
-
-
-
-
 extern "C" {
-
-
 
 __declspec(section ".data") NJS_OBJECT *lazer_fence_sw_ginja_model_table[2];
 __declspec(section ".data") NJS_MOTION *lazer_fence_beam_motions[2];
@@ -64,15 +55,24 @@ __declspec(section ".data") NJS_MOTION *lazer_fence_beam_motions[2];
 __declspec(section ".data") GinjaModel *lazer_fence_beam_node_table[3];
 }
 
-__declspec(section ".data") const char *fe_obj_switch_laz_model_names[4] = { "fe_obj_switch_laz.gj", "fs_obj_switch_laz_moto.gj", "fs_obj_switch_laz_moto_taiki.gj", NULL };
-__declspec(section ".data") const char *fe_obj_switch_laz_motion_names[3] = { "fe_obj_switch_laz.njm", "fs_obj_switch_laz_moto.njm", NULL };
-BmlResourceDescriptor laser_fence_switch_resource_descriptor = { "fe_obj_switch_laz.bml", fe_obj_switch_laz_model_names, fe_obj_switch_laz_motion_names, 3, 2 };
+__declspec(section ".data")
+const char *fe_obj_switch_laz_model_names[4] = { "fe_obj_switch_laz.gj", "fs_obj_switch_laz_moto.gj",
+                                                 "fs_obj_switch_laz_moto_taiki.gj", NULL };
+__declspec(section ".data")
+const char *fe_obj_switch_laz_motion_names[3] = { "fe_obj_switch_laz.njm", "fs_obj_switch_laz_moto.njm", NULL };
+BmlResourceDescriptor laser_fence_switch_resource_descriptor = { "fe_obj_switch_laz.bml", fe_obj_switch_laz_model_names,
+                                                                 fe_obj_switch_laz_motion_names, 3, 2 };
 extern "C" {
-__declspec(section ".data") const char *fe_obj_switch_laz_j_model_names[4] = { "fe_obj_switch_laz.gj", "fs_obj_switch_laz_moto.gj", "fs_obj_switch_laz_moto_taiki.gj", NULL };
-__declspec(section ".data") const char *fe_obj_switch_laz_j_motion_names[3] = { "fe_obj_switch_laz.njm", "fs_obj_switch_laz_moto.njm", NULL };
-BmlResourceDescriptor fe_obj_switch_laz_j_resource_descriptor = { "fe_obj_switch_laz_j.bml", fe_obj_switch_laz_j_model_names, fe_obj_switch_laz_j_motion_names, 3, 2 };
+__declspec(section ".data")
+const char *fe_obj_switch_laz_j_model_names[4] = { "fe_obj_switch_laz.gj", "fs_obj_switch_laz_moto.gj",
+                                                   "fs_obj_switch_laz_moto_taiki.gj", NULL };
+__declspec(section ".data")
+const char *fe_obj_switch_laz_j_motion_names[3] = { "fe_obj_switch_laz.njm", "fs_obj_switch_laz_moto.njm", NULL };
+BmlResourceDescriptor fe_obj_switch_laz_j_resource_descriptor = { "fe_obj_switch_laz_j.bml",
+                                                                  fe_obj_switch_laz_j_model_names,
+                                                                  fe_obj_switch_laz_j_motion_names, 3, 2 };
 CollisionBody lazer_fence_sw_collision_body_part[] = {
-    {{0.0f, 10.0f, 0.0f}, 7.0f, 12.0f, 1, 0x30003, {0.0f, 0.0f, 0.0f}, 0.0f}
+    { { 0.0f, 10.0f, 0.0f }, 7.0f, 12.0f, 1, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f }
 };
 const u16 lazer_fence_sw_color_slots[4] = { 0, 1, 2, 3 };
 }
@@ -85,6 +85,7 @@ u8 *lazer_fence_switch_scroll_node;
 
 #pragma push
 #pragma opt_common_subs off
+
 void TLazerFenceSw::draw_laser_beam() {
     s32 i;
 
@@ -94,7 +95,8 @@ void TLazerFenceSw::draw_laser_beam() {
     set_texture_list(lazer_fence_sw_texture_list);
     if (actor_frame_tick != last_scroll_tick && uv_scroll >= 1.0f) {
         last_scroll_tick = actor_frame_tick;
-        scroll_ginja_mesh_uvs(reinterpret_cast<NJS_OBJECT *>(lazer_fence_switch_scroll_node)->ginja_model, 0, (s32)uv_scroll, 5, 1);
+        scroll_ginja_mesh_uvs(reinterpret_cast<NJS_OBJECT *>(lazer_fence_switch_scroll_node)->ginja_model, 0,
+                              (s32)uv_scroll, 5, 1);
         PPCSync();
         uv_scroll = uv_scroll - (f32)(s32)uv_scroll;
     }
@@ -106,7 +108,8 @@ void TLazerFenceSw::draw_laser_beam() {
         draw_ginja_object(lazer_fence_sw_ginja_model_table[1]);
         begin_effect_render();
         model_render_flags |= 0x01000000;
-        draw_ginja_model_with_motion(lazer_fence_sw_ginja_model_table[0], lazer_fence_beam_motions[0], (f32)animation_frame);
+        draw_ginja_model_with_motion(lazer_fence_sw_ginja_model_table[0], lazer_fence_beam_motions[0],
+                                     (f32)animation_frame);
         model_render_flags &= ~0x01000000;
         end_effect_render();
         pop_matrix();
@@ -115,16 +118,19 @@ void TLazerFenceSw::draw_laser_beam() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        draw_ginja_model_with_motion(lazer_fence_sw_ginja_model_table[1], lazer_fence_beam_motions[1], (f32)switch_frame);
+        draw_ginja_model_with_motion(lazer_fence_sw_ginja_model_table[1], lazer_fence_beam_motions[1],
+                                     (f32)switch_frame);
         begin_effect_render();
         model_render_flags |= 0x01000000;
-        draw_ginja_model_with_motion(lazer_fence_sw_ginja_model_table[0], lazer_fence_beam_motions[0], (f32)animation_frame);
+        draw_ginja_model_with_motion(lazer_fence_sw_ginja_model_table[0], lazer_fence_beam_motions[0],
+                                     (f32)animation_frame);
         model_render_flags &= ~0x01000000;
         end_effect_render();
         pop_matrix();
         break;
     }
 }
+
 void TLazerFenceSw::render() {
     if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
         if (TMainTask::get_render_pass() != 1) {
@@ -144,9 +150,11 @@ void TLazerFenceSw::render() {
         }
     }
 }
+
 #pragma pop
 
 __declspec(section ".rodata") char debug_select_color_label[16] = "<- SELECT COLOR";
+
 void TLazerFenceSw::debug_draw_key_id() {
     TOKey::debug_draw_key_id();
     if (set_params[2] < 0) {
@@ -173,21 +181,21 @@ void TLazerFenceSw::trigger_deactivate_sound() {
 void TLazerFenceSw::update_switch_on() {
     u32 beam_end;
     u32 last_frame;
-    this->animation_frame = (f32) (this->animation_frame + this->animation_step);
+    this->animation_frame = (f32)(this->animation_frame + this->animation_step);
     beam_end = lazer_fence_beam_motions[0]->nbFrame - 1;
-    if (this->animation_frame > (f32) beam_end) {
-        this->animation_frame = (f32) beam_end;
+    if (this->animation_frame > (f32)beam_end) {
+        this->animation_frame = (f32)beam_end;
     }
-    switch_frame = (f32) (switch_frame + this->animation_step);
+    switch_frame = (f32)(switch_frame + this->animation_step);
     last_frame = lazer_fence_beam_motions[1]->nbFrame - 1;
-    if (switch_frame > (f32) last_frame) {
-        switch_frame = (f32) last_frame;
+    if (switch_frame > (f32)last_frame) {
+        switch_frame = (f32)last_frame;
     }
 }
 
 void TLazerFenceSw::update_switch_off() {
-    this->animation_frame = (f32) (this->animation_frame + this->animation_step);
-    if (this->animation_frame > (f32) (lazer_fence_beam_motions[0]->nbFrame - 1)) {
+    this->animation_frame = (f32)(this->animation_frame + this->animation_step);
+    if (this->animation_frame > (f32)(lazer_fence_beam_motions[0]->nbFrame - 1)) {
         this->animation_frame = 0.0f;
     }
     this->submit_cursor_target();
@@ -215,6 +223,7 @@ void free_lazer_fence_switch_resources() {
 
 #pragma push
 #pragma opt_propagation off
+
 void TLazerFenceSw::load_resources() {
     s32 area;
     BmlResource *obj;
@@ -223,7 +232,8 @@ void TLazerFenceSw::load_resources() {
     NJS_OBJECT *n;
     lazer_fence_switch_bml_resource = NULL;
     area = get_current_floor_area();
-    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER || area == AREA_SEABED_LOWER) {
+    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER ||
+        area == AREA_SEABED_LOWER) {
         obj = new BmlResource(5, (BmlResourceDescriptor *)&fe_obj_switch_laz_j_resource_descriptor, 0, 0, NULL);
         lazer_fence_switch_bml_resource = obj;
         lazer_fence_sw_texture_list = LoadPvmFileTls(fe_obj_switch_laz_j_gvm);
@@ -257,6 +267,7 @@ void TLazerFenceSw::load_resources() {
     }
     lazer_fence_switch_scroll_node = (u8 *)find_object_node(lazer_fence_sw_ginja_model_table[1], 3);
 }
+
 #pragma pop
 
 __declspec(section ".rodata") const char fe_obj_switch_laz_j_gvm[] = "fe_obj_switch_laz_j.gvm";
@@ -270,6 +281,7 @@ TLazerFenceSw::~TLazerFenceSw() {
 
 #pragma push
 #pragma opt_common_subs off
+
 TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(parent) {
     m_name = class_name;
     init_key(set_entry);

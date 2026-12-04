@@ -7,7 +7,7 @@
 class TDuelEffectCtrl : public TObject {
 public:
     static const char *class_name;
-    TDuelEffectCtrl(TObject* parent, u8 state);
+    TDuelEffectCtrl(TObject *parent, u8 state);
     virtual ~TDuelEffectCtrl();
     void update_duel_end_effect();
     void update_duel_start_countdown();
@@ -16,7 +16,7 @@ public:
     u8 m_state;
     u8 m_padding[3];
     s32 m_frameCount;
-    TObject* m_effect;
+    TObject *m_effect;
 };
 
 LAYOUT_ASSERT(DuelFrameOffset, offsetof(TDuelEffectCtrl, m_frameCount) == 0x20);

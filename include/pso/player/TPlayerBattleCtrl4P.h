@@ -31,6 +31,7 @@ private:
     void release_player(u16 client_id, s32 release_input);
     void destroy_dead_spots(TObject *parent);
     void set_phase_state(s32 state);
+
 public:
     void idle_return_step2();
     void idle_return_step1();
@@ -84,12 +85,13 @@ public:
     s32 timed_event_state;
     s32 player_active[4];
     s32 player_teams[4];
-    s32 battle_ctrl_default;  // quest opcodes enable_win_pfx / disable_win_pfx
+    s32 battle_ctrl_default; // quest opcodes enable_win_pfx / disable_win_pfx
     u16 player_order[4];
-    s32 battle_team_report_count;  // only reset here; the online control counts 6x7D reports
-    const char** message_table;
+    s32 battle_team_report_count; // only reset here; the online control counts 6x7D reports
+    const char **message_table;
     s32 phase;
     s32 phase_state;
+
 public:
     s32 close_windows_on_button();
     void close_player_windows();
@@ -119,6 +121,7 @@ public:
     static s32 reload_ready;
     static const char *japanese_messages[7];
     static const char *english_messages[7];
+
 public:
     void update_player_alive_flags();
     void update_timed_events(s32 frames);
@@ -126,15 +129,16 @@ public:
     void start_duel();
     void init_battle();
 };
+
 #include <stddef.h>
-LAYOUT_ASSERT(BattleCtrlSize, sizeof(TPlayerBattleCtrl4P)==0x2A0);
-LAYOUT_ASSERT(BattleCtrlOffset_rule_data, offsetof(TPlayerBattleCtrl4P,rule_data)==0x1C);
-LAYOUT_ASSERT(BattleCtrlOffset_intro_window, offsetof(TPlayerBattleCtrl4P,intro_window)==0x20);
-LAYOUT_ASSERT(BattleCtrlOffset_player_windows, offsetof(TPlayerBattleCtrl4P,player_windows)==0x28);
-LAYOUT_ASSERT(BattleCtrlOffset_intro_text, offsetof(TPlayerBattleCtrl4P,intro_text)==0x38);
-LAYOUT_ASSERT(BattleCtrlOffset_frame_timer, offsetof(TPlayerBattleCtrl4P,frame_timer)==0x240);
-LAYOUT_ASSERT(BattleCtrlOffset_battle_start_ticks, offsetof(TPlayerBattleCtrl4P,battle_start_ticks)==0x250);
-LAYOUT_ASSERT(BattleCtrlOffset_message_table, offsetof(TPlayerBattleCtrl4P,message_table)==0x294);
-LAYOUT_ASSERT(BattleCtrlOffset_phase, offsetof(TPlayerBattleCtrl4P,phase)==0x298);
-LAYOUT_ASSERT(BattleCtrlOffset_phase_state, offsetof(TPlayerBattleCtrl4P,phase_state)==0x29C);
+LAYOUT_ASSERT(BattleCtrlSize, sizeof(TPlayerBattleCtrl4P) == 0x2A0);
+LAYOUT_ASSERT(BattleCtrlOffset_rule_data, offsetof(TPlayerBattleCtrl4P, rule_data) == 0x1C);
+LAYOUT_ASSERT(BattleCtrlOffset_intro_window, offsetof(TPlayerBattleCtrl4P, intro_window) == 0x20);
+LAYOUT_ASSERT(BattleCtrlOffset_player_windows, offsetof(TPlayerBattleCtrl4P, player_windows) == 0x28);
+LAYOUT_ASSERT(BattleCtrlOffset_intro_text, offsetof(TPlayerBattleCtrl4P, intro_text) == 0x38);
+LAYOUT_ASSERT(BattleCtrlOffset_frame_timer, offsetof(TPlayerBattleCtrl4P, frame_timer) == 0x240);
+LAYOUT_ASSERT(BattleCtrlOffset_battle_start_ticks, offsetof(TPlayerBattleCtrl4P, battle_start_ticks) == 0x250);
+LAYOUT_ASSERT(BattleCtrlOffset_message_table, offsetof(TPlayerBattleCtrl4P, message_table) == 0x294);
+LAYOUT_ASSERT(BattleCtrlOffset_phase, offsetof(TPlayerBattleCtrl4P, phase) == 0x298);
+LAYOUT_ASSERT(BattleCtrlOffset_phase_state, offsetof(TPlayerBattleCtrl4P, phase_state) == 0x29C);
 #endif

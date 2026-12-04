@@ -14,22 +14,36 @@
 // Quest, door and camera state accessors, defined here and compiled only by OfflineGameScene.cpp, which includes this
 // before reset_quest_state.
 
-void TLobby::reset_door_state() { switch_doors_force_closed = 0; }
+void TLobby::reset_door_state() {
+    switch_doors_force_closed = 0;
+}
 
 void TObjDoor::reset_instance() {
     door_masterkey_on = 0;
 }
 
-void TLobby::set_cleanup_flag() { quest_warp_enabled = 1; }
+void TLobby::set_cleanup_flag() {
+    quest_warp_enabled = 1;
+}
 
-void TLobby::reset_quest_counter() { lobby_quest_progress_flag = 0; }
+void TLobby::reset_quest_counter() {
+    lobby_quest_progress_flag = 0;
+}
 
-inline void TCameraCtrl::reset_mode() { camera_mode = 0; }
+inline void TCameraCtrl::reset_mode() {
+    camera_mode = 0;
+}
 
-inline void TCameraCtrl::set_camera_id(int id) { camera_id = id; }
+inline void TCameraCtrl::set_camera_id(int id) {
+    camera_id = id;
+}
 
-inline void TCameraCtrl::set_mode(int mode) { camera_mode = mode; }
+inline void TCameraCtrl::set_mode(int mode) {
+    camera_mode = mode;
+}
 
-inline s8 TCameraCtrl::get_view_state() { return active_view; }
+inline s8 TCameraCtrl::get_view_state() {
+    return active_view;
+}
 
 #endif

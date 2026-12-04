@@ -31,12 +31,9 @@ TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjCollid
     messagePhase = 0;
 }
 
-TObjMesBase::~TObjMesBase() {
-
-}
+TObjMesBase::~TObjMesBase() {}
 
 void TObjMesBase::run_task() {
-
     switch (this->messagePhase) {
     case 0:
         this->update_idle();
@@ -46,7 +43,8 @@ void TObjMesBase::run_task() {
         return;
     }
 }
-void TObjMesBase::update_idle() {  }
+
+void TObjMesBase::update_idle() {}
 
 void TObjMesBase::clear_ref_if_destroyed() {
     TQuestThread *p = this->messageChild;
@@ -61,18 +59,24 @@ void TObjMesBase::interact(u16) {
     if (label != 0) {
         TQuestManager *root = NULL;
         switch (messageBank) {
-        case 0: root = quest_mission_manager; break;
-        case 1: root = quest_area_manager; break;
+        case 0:
+            root = quest_mission_manager;
+            break;
+        case 1:
+            root = quest_area_manager;
+            break;
         }
         switch (messagePhase) {
         case 0:
             if (!messageChild && label != 0 && root) {
                 messageChild = new TQuestThread(root, messageLabel);
-                if (messageChild) messageChild->set_parent(tl_00);
+                if (messageChild)
+                    messageChild->set_parent(tl_00);
                 messagePhase = 1;
             }
             break;
-        case 1: break;
+        case 1:
+            break;
         }
     }
 }
@@ -86,10 +90,11 @@ void TObjMesBase::debug_draw_label() {
     if (messageBank > 1) {
         messageBank = 1;
     }
-    const char *names[2] = {"QUEST", "RICO"};
+    const char *names[2] = { "QUEST", "RICO" };
     set_debug_text_color(0xFF00FF);
     debug_printf_at(0x130020, "<- LABEL : %d", messageLabel);
     debug_printf_at(0x130022, "<- %s", names[messageBank]);
     set_debug_text_color(0xF0F0F0FF);
 }
+
 #undef mes_base

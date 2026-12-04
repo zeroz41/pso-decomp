@@ -29,11 +29,16 @@
 #include "pso/object/base/EntityId.h"
 
 extern "C" {
-extern const f32 customize_help_window_size[2] = {190.0f, 168.0f};
+extern const f32 customize_help_window_size[2] = { 190.0f, 168.0f };
 }
 
-int TWindowSubCustomSelect::is_cancelled() { return this->state_flags & 0x2; }
-int TWindowSubCustomSelect::is_active() { return this->state_flags & 0x1; }
+int TWindowSubCustomSelect::is_cancelled() {
+    return this->state_flags & 0x2;
+}
+
+int TWindowSubCustomSelect::is_active() {
+    return this->state_flags & 0x1;
+}
 
 TCustomizeMenuCtrl::TCustomizeMenuCtrl(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     main_menu = parent;
@@ -105,7 +110,7 @@ void TCustomizeMenuCtrl::run_task() {
     }
 }
 
-void TCustomizeMenuCtrl::render() {  }
+void TCustomizeMenuCtrl::render() {}
 
 void TCustomizeMenuCtrl::update_customize_help_text(const PaletteAction *ev) {
     TObjPlayer *pl;

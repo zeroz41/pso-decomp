@@ -33,16 +33,16 @@ extern const ModelNodeSpec df_demo1_strip_specs[6];
 
 const char *TObjDFDemo1::name = "TObjDFDemo1";
 DFDemo1Emitter df_demo1_emitters[4] = {
-    {324, 44, 124, {130.0f, 10.0f, 0.0f}},
-    {324, 44, 124, {0.0f, 10.0f, 130.0f}},
-    {324, 44, 124, {-130.0f, 10.0f, 0.0f}},
-    {335, 144, 170, {0.0f, 40.0f, 0.0f}},
+    { 324, 44, 124, { 130.0f, 10.0f, 0.0f } },
+    { 324, 44, 124, { 0.0f, 10.0f, 130.0f } },
+    { 324, 44, 124, { -130.0f, 10.0f, 0.0f } },
+    { 335, 144, 170, { 0.0f, 40.0f, 0.0f } },
 };
 // The motions of the body models and of the zanzo models.
-s32 df_demo1_body_motion_ids[6] = {80, 78, 27, 27, 27, 26};
-s32 df_demo1_zanzo_motion_ids[2] = {29, 28};
-CameraPlayback df_demo1_camera_playback = {0, 2, 0, 0.0f, 0.5f};
-DFDemo1NodeColor df_demo1_node_colors[3] = {{0, 2, 5}, {1, 6, 5}, {1, 105, 3}};
+s32 df_demo1_body_motion_ids[6] = { 80, 78, 27, 27, 27, 26 };
+s32 df_demo1_zanzo_motion_ids[2] = { 29, 28 };
+CameraPlayback df_demo1_camera_playback = { 0, 2, 0, 0.0f, 0.5f };
+DFDemo1NodeColor df_demo1_node_colors[3] = { { 0, 2, 5 }, { 1, 6, 5 }, { 1, 105, 3 } };
 
 TObjDFDemo1 *TObjDFDemo1::create(TObject *parent, const Vec *pos, s32 angle) {
     return new TObjDFDemo1(parent, pos, angle);
@@ -73,7 +73,7 @@ TObjDFDemo1::TObjDFDemo1(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     }
     activate_camera_mode(5);
     {
-        Angle3 angles = {0, this->angle, 0};
+        Angle3 angles = { 0, this->angle, 0 };
         set_scripted_camera_origin(&this->pos, &this->pos, &angles);
     }
     df_demo1_camera_playback.play(ANGLE_DEGREES(90));
@@ -85,7 +85,7 @@ TObjDFDemo1::TObjDFDemo1(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
 
 // The nodes ModelNodeTables::init builds the strips on.
 const ModelNodeSpec df_demo1_strip_specs[6] = {
-    {11, 3, 0}, {10, 5, 0}, {10, 96, 0}, {10, 99, 0}, {10, 101, 0}, {10, 104, 0},
+    { 11, 3, 0 }, { 10, 5, 0 }, { 10, 96, 0 }, { 10, 99, 0 }, { 10, 101, 0 }, { 10, 104, 0 },
 };
 
 TObjDFDemo1::~TObjDFDemo1() {
@@ -99,7 +99,6 @@ TObjDFDemo1::~TObjDFDemo1() {
     }
     restore_player_cameras();
 }
-
 
 void TObjDFDemo1::run_task() {
     DFDemo1Emitter *e;

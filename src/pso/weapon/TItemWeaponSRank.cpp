@@ -14,9 +14,7 @@
 extern "C" {
 
 TObjChara *resolve_hittable_target(s32, s32);
-
 }
-
 
 TItem *TItemWeaponSRank::create(u8 *item) {
     if (item != NULL) {
@@ -141,7 +139,6 @@ void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 
     }
 }
 
-
 void TItemWeaponSRank::send_srank_stat_extra(TObjChara *target, s32 body) {
     TObjChara *obj = target;
     TObjPlayer *sender;
@@ -166,26 +163,24 @@ void TItemWeaponSRank::send_srank_stat_extra(TObjChara *target, s32 body) {
         }
     }
 }
+
 void TItemWeaponSRank::send_srank_stat_extra_to_locks() {
-  CapturedTargetList *st;
-  s32 i;
-  CapturedTarget *e;
-  u16 uid;
-  TObjChara *r;
-  s32 v;
-  st = owner->get_extended_state();
-  if (st != 0)
-  {
-    for (i = 0; i != st->get_captured_target_count(); i++)
-    {
-      e = st->get_captured_target_entry(i);
-      uid = e->get_uid();
-      v = e->get_captured_target_collider_index();
-      r = resolve_hittable_target(uid, v);
-      if (r != NULL)
-      {
-        this->send_srank_stat_extra(r, v);
-      }
+    CapturedTargetList *st;
+    s32 i;
+    CapturedTarget *e;
+    u16 uid;
+    TObjChara *r;
+    s32 v;
+    st = owner->get_extended_state();
+    if (st != 0) {
+        for (i = 0; i != st->get_captured_target_count(); i++) {
+            e = st->get_captured_target_entry(i);
+            uid = e->get_uid();
+            v = e->get_captured_target_collider_index();
+            r = resolve_hittable_target(uid, v);
+            if (r != NULL) {
+                this->send_srank_stat_extra(r, v);
+            }
+        }
     }
-  }
 }

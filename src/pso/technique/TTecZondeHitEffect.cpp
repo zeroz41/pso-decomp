@@ -1,7 +1,8 @@
 #include "pso/technique/TTecZondeHitEffect.h"
 #include "pso/effect/particle/ParticleFactory.h"
 
-TTecZondeHitEffect::TTecZondeHitEffect(Vec *hit_pos, Vec *source_pos, TObject *parent, s32 effect_id) : TObject(parent) {
+TTecZondeHitEffect::TTecZondeHitEffect(Vec *hit_pos, Vec *source_pos, TObject *parent, s32 effect_id)
+    : TObject(parent) {
     VecCopy(&m_hit_pos, hit_pos);
     VecCopy(&m_source_pos, source_pos);
     m_effect_id = effect_id;
@@ -9,8 +10,7 @@ TTecZondeHitEffect::TTecZondeHitEffect(Vec *hit_pos, Vec *source_pos, TObject *p
     spawn_particle_effect_with_flags(&m_hit_pos, m_effect_id, 0x40);
 }
 
-TTecZondeHitEffect::~TTecZondeHitEffect() {
-}
+TTecZondeHitEffect::~TTecZondeHitEffect() {}
 
 void TTecZondeHitEffect::run_task() {
     m_timer = m_timer + 1;

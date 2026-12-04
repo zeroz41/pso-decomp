@@ -12,28 +12,33 @@ struct TechniqueContactList {
     s32 count;
     u32 reserved84;
 };
+
 // The contacts the last technique contact query found (TActorLight.cpp).
 extern TechniqueContactList technique_contact_query_results;
 struct TechniqueContactProjectile;
+
 struct TechniqueContactVtable {
     u8 beforeWall[0x18];
-    void (*wall)(TechniqueContactProjectile*);
+    void (*wall)(TechniqueContactProjectile *);
     u32 pad_1c;
-    void (*hit)(TechniqueContactProjectile*, TechniqueContactActor*);
+    void (*hit)(TechniqueContactProjectile *, TechniqueContactActor *);
 };
+
 struct TechniqueContactProjectile {
     u8 task[0x18];
-    TechniqueContactVtable* vtable;
-    TechniqueContactActor* source;
+    TechniqueContactVtable *vtable;
+    TechniqueContactActor *source;
     u8 beforeBody[0xd8];
-    CollisionBody* contact;
+    CollisionBody *contact;
     u8 beforeProxy[0x2c];
-    TechniqueContactActor* proxy;
+    TechniqueContactActor *proxy;
 };
+
 struct TechniqueContactPlayerSource {
     u8 beforeTargetMode[0x828];
     s32 targetMode;
 };
-LAYOUT_ASSERT(TechniqueContactList_size, sizeof(TechniqueContactList)==0x88);
-LAYOUT_ASSERT(TechniqueContactProjectile_size, sizeof(TechniqueContactProjectile)==0x12c);
+
+LAYOUT_ASSERT(TechniqueContactList_size, sizeof(TechniqueContactList) == 0x88);
+LAYOUT_ASSERT(TechniqueContactProjectile_size, sizeof(TechniqueContactProjectile) == 0x12c);
 #endif

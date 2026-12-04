@@ -18,6 +18,7 @@ LAYOUT_ASSERT(TObjAreaWarpEndingJung_size, sizeof(TObjAreaWarpEndingJung) == 0xD
 
 union WarpStringPos {
     s64 packed;
+
     struct {
         f32 x;
         f32 y;

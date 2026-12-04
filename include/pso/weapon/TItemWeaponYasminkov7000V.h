@@ -13,8 +13,7 @@ public:
     virtual void emit_marker_effects();
     virtual void transform_model_node();
     s32 state;
-    Vec model_offset;  // transform_model_node's translation; y slides 0..2.7 with the shot
-
+    Vec model_offset; // transform_model_node's translation; y slides 0..2.7 with the shot
 };
 
 #endif

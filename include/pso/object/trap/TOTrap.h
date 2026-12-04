@@ -25,29 +25,45 @@ struct TOTrap : public TObjChara {
     virtual void apply_saved_state(QuestObjectEntry *, s32);
     virtual void run_task();
     virtual void render();
+
     // Attacks from anyone but the held player count as a plain physical hit.
-    virtual s32 try_start_action(TObjChara *attacker, s32, f32) { return (u8)(attacker != target); }
-    virtual s32 roll_physical_accuracy(TObjChara *attacker, s32, f32) { return (u8)(attacker != target); }
-    virtual s32 select_melee_contact_body(TObjChara *attacker, f32) { return (u8)(attacker != target); }
-    virtual int calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody *, const Vec *, float) { return (u8)(attacker != target); }
+    virtual s32 try_start_action(TObjChara *attacker, s32, f32) {
+        return (u8)(attacker != target);
+    }
+
+    virtual s32 roll_physical_accuracy(TObjChara *attacker, s32, f32) {
+        return (u8)(attacker != target);
+    }
+
+    virtual s32 select_melee_contact_body(TObjChara *attacker, f32) {
+        return (u8)(attacker != target);
+    }
+
+    virtual int calc_distance_accuracy_penalty(TObjChara *attacker, CollisionBody *, const Vec *, float) {
+        return (u8)(attacker != target);
+    }
+
     virtual f32 receive_direct_attack(TObjBase *attacker, DirectAttackPayload, CollisionBody *, s32, s32) {
         if (attacker != target) {
             receive_physical_attack(NULL, 1.0f);
         }
         return 0.0f;
     }
+
     virtual f32 receive_weapon_special_attack(TObjChara *attacker, CollisionBody *) {
         if (attacker != target) {
             receive_physical_attack(NULL, 1.0f);
         }
         return 0.0f;
     }
+
     virtual void apply_knockback_from_attacker(TObjBase *, f32) {}
+
     f32 range;
     f32 dist;
     u16 player;
     u8 _pad33E[0x2];
-    s32 visible;  // update_object_view_visibility in render: 1 draws the trap
+    s32 visible; // update_object_view_visibility in render: 1 draws the trap
 };
 
 // The radius of an actor's collision body `body` (TOTrapAncient01's TU); the traps

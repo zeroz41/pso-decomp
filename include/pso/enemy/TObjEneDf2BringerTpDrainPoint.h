@@ -15,10 +15,11 @@ public:
     Vec position;
     Vec start;
     Vec end;
-    Vec delta;  // end - start
+    Vec delta; // end - start
     f32 length;
     f32 frames;
 };
+
 LAYOUT_ASSERT(TObjEneDf2BringerTpDrainPoint_size, sizeof(TObjEneDf2BringerTpDrainPoint) == 0x54);
 
 #endif

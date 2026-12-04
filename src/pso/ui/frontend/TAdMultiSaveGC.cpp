@@ -17,7 +17,6 @@
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 
-
 static const f32 save_message_window_pos[2] = { 80.0f, 176.0f };
 static const f32 save_message_window_size[2] = { 479.0f, 207.0f };
 const char *TAdMultiSaveGC::class_name = "TAdMultiSaveGC";
@@ -37,11 +36,26 @@ TAdMultiSaveGC::TAdMultiSaveGC(TObject *parent) : TObject(parent) {
 }
 
 TAdMultiSaveGC::~TAdMultiSaveGC() {
-    if (no_card_window != NULL) { no_card_window->queue_destruction(); no_card_window = NULL; }
-    if (card_status_window != NULL) { card_status_window->queue_destruction(); card_status_window = NULL; }
-    if (load_error_window != NULL) { load_error_window->queue_destruction(); load_error_window = NULL; }
-    if (saving_window != NULL) { saving_window->queue_destruction(); saving_window = NULL; }
-    if (retry_menu != NULL) { retry_menu->queue_destruction(); retry_menu = NULL; }
+    if (no_card_window != NULL) {
+        no_card_window->queue_destruction();
+        no_card_window = NULL;
+    }
+    if (card_status_window != NULL) {
+        card_status_window->queue_destruction();
+        card_status_window = NULL;
+    }
+    if (load_error_window != NULL) {
+        load_error_window->queue_destruction();
+        load_error_window = NULL;
+    }
+    if (saving_window != NULL) {
+        saving_window->queue_destruction();
+        saving_window = NULL;
+    }
+    if (retry_menu != NULL) {
+        retry_menu->queue_destruction();
+        retry_menu = NULL;
+    }
 }
 
 void TAdMultiSaveGC::run_task() {
@@ -144,36 +158,38 @@ void TAdMultiSaveGC::run_task() {
             return;
         }
         break;
-    case 8:
-        {
-            new TScreenFadeOut(tl_fade, TAdMultiSaveGC::queue_destruction);
-        }
-        break;
+    case 8: {
+        new TScreenFadeOut(tl_fade, TAdMultiSaveGC::queue_destruction);
+    } break;
     case 9:
         break;
     }
 }
 
 TWindowMessage *TAdMultiSaveGC::create_no_card_message() {
-    TWindowMessage *msg = create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
+    TWindowMessage *msg =
+        create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
     msg->append_line(get_localized_text_entry(32, 0), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_load_error_message() {
-    TWindowMessage *msg = create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
+    TWindowMessage *msg =
+        create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
     msg->append_line(get_localized_text_entry(32, 3), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_card_status_message() {
-    TWindowMessage *msg = create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
+    TWindowMessage *msg =
+        create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
     msg->append_line(get_localized_text_entry(32, 3), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_saving_message() {
-    TWindowMessage *msg = create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
+    TWindowMessage *msg =
+        create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
     msg->append_line(get_localized_text_entry(32, 2), 1);
     return msg;
 }
@@ -194,5 +210,6 @@ void TAdMultiSaveGC::queue_destruction(TObject *fade) {
 }
 
 void TAdMultiSaveGC::render() {
-    if (TMainTask::get_render_pass() == 1) return;
+    if (TMainTask::get_render_pass() == 1)
+        return;
 }

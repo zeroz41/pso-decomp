@@ -12,7 +12,7 @@ public:
     f32 frame;
     f32 frame_count;
     f32 speed;
-    s32 state;  // 0 loop, 1 stopped, 2 play to the end and stop
+    s32 state; // 0 loop, 1 stopped, 2 play to the end and stop
     virtual void draw_model();
     virtual ~TMotionModel();
     // Steps the frame back (forward) by speed, looping, or stops at the

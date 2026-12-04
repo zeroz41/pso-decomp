@@ -96,7 +96,7 @@ TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, TObj
 }
 
 TParticleBallistic::TParticleBallistic(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent,
-                             u16 particle_flags, u16 target)
+                                       u16 particle_flags, u16 target)
     : TParticle(entry, parent) {
     s32 life;
     velocity.x = 0.0f;
@@ -463,7 +463,7 @@ TParticle *create_random_spread(ParticleParam *param, Vec *pos, TObject *parent)
     return new TParticleBallistic(param, pos, parent);
 }
 
-TParticle *create_ballistic_particle(ParticleParam *entry, Vec *position, Angle3 *direction,
-                                         TObject *parent, u16 flags, u16 target_id) {
+TParticle *create_ballistic_particle(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent, u16 flags,
+                                     u16 target_id) {
     return new TParticleBallistic(entry, position, direction, parent, flags, target_id);
 }

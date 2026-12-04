@@ -12,6 +12,7 @@ struct SymbolChatPart;
 struct WindowDrawContext;
 
 class TWindowBase;
+
 struct TWindowSubSymbolChatPartsSet : public TWindowChatSymbol {
     static const char *class_name;
     TWindowSubSymbolChatPartsSet(const NJS_POINT2 *position, s16 index, s32 *first, s32 *second);
@@ -53,7 +54,8 @@ struct TWindowSubSymbolChatPartsSet : public TWindowChatSymbol {
     WindowSpritePart *get_entry_offset_d(s32 sel);
     WindowSpritePart *get_parts_entry(s32 index);
     static WindowSpritePart *get_parts_entry(TWindowBase *window, int index);
-    static void setup_part_sprites(WindowSpritePart *help, WindowSpritePart *alternate, WindowSpritePart *shortcut_icon, u16 code, s32 color, s32 flip_u, s32 flip_v, s32 uv_index);
+    static void setup_part_sprites(WindowSpritePart *help, WindowSpritePart *alternate, WindowSpritePart *shortcut_icon,
+                                   u16 code, s32 color, s32 flip_u, s32 flip_v, s32 uv_index);
 };
 
 class TWindowBase;

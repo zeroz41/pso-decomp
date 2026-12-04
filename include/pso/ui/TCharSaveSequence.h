@@ -36,15 +36,16 @@ public:
     virtual void run_task();
     s32 download_buffer_size;
     void *download_buffer;
-    s32 chr_select_state;        // TAdSinglePlyChrSelectGC::get_chr_select_state() at construction
-    s32 flag_count;            // TAdSinglePlyChrSelectGC::get_flag_count() at construction
-    s32 state;                 // run_task's handler index
+    s32 chr_select_state; // TAdSinglePlyChrSelectGC::get_chr_select_state() at construction
+    s32 flag_count;       // TAdSinglePlyChrSelectGC::get_flag_count() at construction
+    s32 state;            // run_task's handler index
     s32 unk_30;
     s32 unk_34;
     TWindowMessage *message_window; // the handlers append lines to it
     TWindowMenu *menu;
     TCheckMemoryCard *check_memory_card;
 };
+
 LAYOUT_ASSERT(TCharSaveSequence_size, sizeof(TCharSaveSequence) == 0x44);
 
 void on_chr_select_fade_out_done(TObject *fade);

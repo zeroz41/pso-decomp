@@ -15,18 +15,18 @@ class TParticleCtrl;
 
 // The Bringer's tuning row (dispatch_shared_handler_a(13)).
 struct BringerParameters {
-    f32 rush_speed;       // the charge's speed, decaying from here once it stops
-    f32 walk_speed;       // the approach
-    f32 action4_speed;    // play speeds load_resources gives actions 4 and 5
+    f32 rush_speed;    // the charge's speed, decaying from here once it stops
+    f32 walk_speed;    // the approach
+    f32 action4_speed; // play speeds load_resources gives actions 4 and 5
     f32 action5_speed;
     f32 pad_10;
-    f32 slash_recover_frames;  // frames update_slash_state waits after the slash
+    f32 slash_recover_frames; // frames update_slash_state waits after the slash
     f32 pad_18;
-    s32 stagger_frames;   // a charge that hits something staggers this long
-    s32 rush_power;       // the charge's direct-attack power
-    s32 shot_speed;       // the shot's speed, raised with the TP drained
-    s32 attack_distance;  // closer than this it slashes instead of walking
-    s32 rush_distance;    // farther than this it charges
+    s32 stagger_frames;  // a charge that hits something staggers this long
+    s32 rush_power;      // the charge's direct-attack power
+    s32 shot_speed;      // the shot's speed, raised with the TP drained
+    s32 attack_distance; // closer than this it slashes instead of walking
+    s32 rush_distance;   // farther than this it charges
 };
 
 struct TObjEneDf2Bringer : public TObjEneDD_ST {
@@ -73,26 +73,26 @@ struct TObjEneDf2Bringer : public TObjEneDD_ST {
     void spawn_offset_particle();
     void spawn_particle_if_in_band();
     void update_if_in_band();
-    s32 status_flags;  // bit 0 hidden (init_enemy), 1 body fade, 2 no flinch, 3 hit since the emerge
+    s32 status_flags; // bit 0 hidden (init_enemy), 1 body fade, 2 no flinch, 3 hit since the emerge
     MaterialShadeFade body_fade;
     RenderFadeState renderFadeStates[4];
-    Vec node_points[4];  // filled by bringer_render_node_callback: sparks [0]/[1], shot [2], TP drain [3]
-    s32 twist_angle;     // turns toward the target within +-45 degrees; render rotates a node by it
-    s32 stagger_timer;   // stagger_frames after a charge hit, counted down
-    s32 face_texture;    // texture copied into slot 1: 1, 5 or 6 by hit_count
-    s32 combo_count;     // slashes in a row
-    s32 rush_count;      // charges since the last slash; the walk charges only below 2
-    s32 hit_count;       // hits taken; 5 starts the shot (check_stage_advance)
-    TAttackCollider *collider;  // built over the Bringer's collision bodies
+    Vec node_points[4];        // filled by bringer_render_node_callback: sparks [0]/[1], shot [2], TP drain [3]
+    s32 twist_angle;           // turns toward the target within +-45 degrees; render rotates a node by it
+    s32 stagger_timer;         // stagger_frames after a charge hit, counted down
+    s32 face_texture;          // texture copied into slot 1: 1, 5 or 6 by hit_count
+    s32 combo_count;           // slashes in a row
+    s32 rush_count;            // charges since the last slash; the walk charges only below 2
+    s32 hit_count;             // hits taken; 5 starts the shot (check_stage_advance)
+    TAttackCollider *collider; // built over the Bringer's collision bodies
     AreaAttackHistory *attack_history;
     TObjEneDf2Bringer_Eff_TpAbsorb1 *shot_launcher;
     TAttackTraceStrip *attack_trail;
     s32 texture_scroll;
     s32 step;
     s32 counter;
-    s32 drained_tp;      // attack_visible_players
+    s32 drained_tp; // attack_visible_players
     s32 target_angle;
-    f32 speed;           // the charge speed, from rush_speed decaying by 0.95
+    f32 speed; // the charge speed, from rush_speed decaying by 0.95
     f32 pad_4C0;
     TParticleCtrl *emitter;
 };

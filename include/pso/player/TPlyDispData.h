@@ -12,6 +12,7 @@
 struct disp_data_part2 {
     void bswap();
     void clear();
+
     bool is_valid() {
         return false;
     };
@@ -27,6 +28,7 @@ struct disp_data_part2 {
     s8 v2_flags;
     u8 version;
     u32 v1_flags;
+
     union {
         struct {
             u16 costume;
@@ -38,14 +40,17 @@ struct disp_data_part2 {
             u16 hair_g;
             u16 hair_b;
         } appearance;
+
         u16 appearance_data[8];
     };
+
     vec2f proportions;
 };
 
 class TPlyDispData {
 public:
     void bswap();
+
 public:
     player_stats m_stats;
     disp_data_part2 m_disp_part2;

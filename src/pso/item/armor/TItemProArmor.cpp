@@ -15,7 +15,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
 
-
 // Defined in TItemData.cpp, which has no header yet.
 
 const char *item_pro_armor_class_name = "TItemProArmor";
@@ -23,13 +22,17 @@ const char *item_pro_armor_class_name = "TItemProArmor";
 // The four timer event constructors, last in this unit's code, are this object's copies of the ones on_equip
 // calls (TItemProShield and TItemProUnit call two of them too).
 
-TItemTimerEventHpRegen::TItemTimerEventHpRegen(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
+TItemTimerEventHpRegen::TItemTimerEventHpRegen(TItemHeapObject *parent, u16 client, s32 period)
+    : TItemTimerEvent(parent, client, period) {}
 
-TItemTimerEventTpRegen::TItemTimerEventTpRegen(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
+TItemTimerEventTpRegen::TItemTimerEventTpRegen(TItemHeapObject *parent, u16 client, s32 period)
+    : TItemTimerEvent(parent, client, period) {}
 
-TItemTimerEventHpDrain::TItemTimerEventHpDrain(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
+TItemTimerEventHpDrain::TItemTimerEventHpDrain(TItemHeapObject *parent, u16 client, s32 period)
+    : TItemTimerEvent(parent, client, period) {}
 
-TItemTimerEventTpDrain::TItemTimerEventTpDrain(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}
+TItemTimerEventTpDrain::TItemTimerEventTpDrain(TItemHeapObject *parent, u16 client, s32 period)
+    : TItemTimerEvent(parent, client, period) {}
 
 TItemProArmor::~TItemProArmor() {}
 
@@ -125,7 +128,9 @@ void TItemProArmor::update_owned() {
     }
 }
 
-u8 TItemProArmor::get_slot_count() { return slot_count; }
+u8 TItemProArmor::get_slot_count() {
+    return slot_count;
+}
 
 void TItemProArmor::add_slot() {
     if (slot_count < ARMOR_MAX_SLOTS) {

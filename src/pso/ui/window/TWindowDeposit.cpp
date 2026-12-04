@@ -17,13 +17,17 @@
 #include "pso/ui/window/WindowLayout.h"
 
 DepositWindowLayout window_deposit_layout_entries = {
-    2, 1,
-    {3, {8.0f, 4.0f}, 0.7f, 0xFFFFFFFF, 0x40, NULL},
-    {4, {8.0f, 4.0f}, 0.7f, 0xFFFFFFFF, 0, 0},
+    2,
+    1,
+    { 3, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
+    { 4, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0, 0 },
 };
 
 WindowDescriptor window_deposit_layout = {
-    {160.0f, 27.0f}, 50100.0f, &window_deposit_layout_entries, 0x82B,
+    { 160.0f, 27.0f },
+    50100.0f,
+    &window_deposit_layout_entries,
+    0x82B,
 };
 
 const char *TWindowDeposit::class_name = "TWindowDeposit";
@@ -56,7 +60,10 @@ TWindowDeposit::TWindowDeposit(s16 client)
 
 TWindowDeposit::~TWindowDeposit() {}
 
-void TWindowDeposit::run_task() { update_window(); update_window_entry_list(&entry_list); }
+void TWindowDeposit::run_task() {
+    update_window();
+    update_window_entry_list(&entry_list);
+}
 
 void TWindowDeposit::render() {
     WindowDrawContext *context = setup_window_draw_context(scale);

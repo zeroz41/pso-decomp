@@ -12,6 +12,7 @@ public:
     virtual ~TItemTimerEventConfusionCurse();
     f32 chance;
 };
+
 LAYOUT_ASSERT(TItemTimerEventConfusionCurse_size, sizeof(TItemTimerEventConfusionCurse) == 0x30);
 
 #endif

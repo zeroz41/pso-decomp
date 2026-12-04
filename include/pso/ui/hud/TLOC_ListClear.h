@@ -21,6 +21,7 @@ public:
 #endif
     virtual void run_task();
 };
+
 LAYOUT_ASSERT(TLOC_ListClear_size, sizeof(TLOC_ListClear) == 0x24);
 
 #ifdef __MWERKS__

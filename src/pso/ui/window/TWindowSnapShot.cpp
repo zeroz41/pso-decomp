@@ -28,21 +28,26 @@
 const char *TWindowSnapShot::class_name = "TWindowSnapShot";
 
 SnapShotWindowLayout window_snapshot_layout_entries = {
-    2, 1,
-    {6, {372.0f, 240.0f}, {18.0f, 18.0f}, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 4},
-    {3, {399.0f, 240.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+    2,
+    1,
+    { 6, { 372.0f, 240.0f }, { 18.0f, 18.0f }, 178.0f, 203.0f, 0.5f, -1, &hud_texlist, 0, 4 },
+    { 3, { 399.0f, 240.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
 
 WindowDescriptor window_snapshot_layout = {
-    {512.0f, 280.0f}, 50100.0f, &window_snapshot_layout_entries, 3,
+    { 512.0f, 280.0f },
+    50100.0f,
+    &window_snapshot_layout_entries,
+    3,
 };
 
-TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position) : TWindowBase((u8 *)&window_snapshot_layout, (s16)4, (u8 *)position) {
+TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position)
+    : TWindowBase((u8 *)&window_snapshot_layout, (s16)4, (u8 *)position) {
     WindowTextEntry *entry_1;
     m_name = TWindowSnapShot::class_name;
     this->result_flags = 0U;
     if (!TObjBoss2Tunnel::verify_snapshot_checksum()) {
-        this->result_flags = (u8) (this->result_flags | 2);
+        this->result_flags = (u8)(this->result_flags | 2);
     }
     entry_1 = static_cast<WindowTextEntry *>(this->get_array_entry(1));
     TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(15, 19));
@@ -54,7 +59,8 @@ void TWindowSnapShot::run_task() {
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
+        test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
         play_open_sound();
     }
     update_window();
@@ -80,14 +86,24 @@ void TWindowSnapShot::render() {
 
 void TWindowSnapShot::play_open_sound() {
     play_sound_effect(0x52F16, 0, 0, 0);
-    this->result_flags = (u8) (this->result_flags | 1);
+    this->result_flags = (u8)(this->result_flags | 1);
 }
 
-const char *get_player_motion_filename(void) { return player_motion_data_filename_ptr; }
-int get_player_motion_max_entries() { return 600; }
-u8 *RlcArchive::get_buffer() { return buffer; }
+const char *get_player_motion_filename(void) {
+    return player_motion_data_filename_ptr;
+}
 
-RlcHeader *RlcArchive::get_header() { return header; }
+int get_player_motion_max_entries() {
+    return 600;
+}
+
+u8 *RlcArchive::get_buffer() {
+    return buffer;
+}
+
+RlcHeader *RlcArchive::get_header() {
+    return header;
+}
 
 s32 load_player_motion_data(void) {
     if (player_motion_archive != NULL) {
@@ -113,9 +129,11 @@ void alloc_player_motion_aram() {
     player_motion_aram_addr = ARAlloc(file_size);
 }
 
-void snapshot_shutdown_stub(void) {  }
+void snapshot_shutdown_stub(void) {}
 
-void upload_player_motion_data() { aram_transfer_sync(1, player_motion_archive->get_buffer(), player_motion_aram_addr, player_motion_aram_size); }
+void upload_player_motion_data() {
+    aram_transfer_sync(1, player_motion_archive->get_buffer(), player_motion_aram_addr, player_motion_aram_size);
+}
 
 RlcArchive *player_motion_archive;
 RlcHeader *player_motion_directory;

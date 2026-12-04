@@ -36,7 +36,7 @@ struct TBoss6Mine : public TObjEnemy {
     s32 heading;
     s32 state;
     s32 damage; // boss parameter 0x2D, each player in the blast takes about this much
-    s32 seed; // state of next_random_float's sequence
+    s32 seed;   // state of next_random_float's sequence
     s32 state_frames;
     s32 yaw;   // turned towards its flight direction
     s32 pitch; // tilted to the climb of its flight, at most 45 degrees
@@ -70,6 +70,5 @@ struct TBoss6Mine : public TObjEnemy {
 
 LAYOUT_ASSERT(TBoss6MineSetData_size, sizeof(TBoss6MineSetData) == 0x64);
 LAYOUT_ASSERT(TBoss6Mine_size, sizeof(TBoss6Mine) == 0x3D0);
-
 
 #endif

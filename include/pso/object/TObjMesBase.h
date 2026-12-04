@@ -19,6 +19,7 @@ struct TObjMesBase : public TObjCollidable {
     s32 messageLabel;
     s32 messageBank;
 };
+
 LAYOUT_ASSERT(TObjMesBaseSizeCheck, sizeof(TObjMesBase) == 0xBC);
 
 #endif

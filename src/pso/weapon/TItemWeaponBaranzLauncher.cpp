@@ -27,9 +27,7 @@ TItemWeaponBaranzLauncher::TItemWeaponBaranzLauncher(TObject *parent, u8 *item) 
     shot_speed = 7.0f;
 }
 
-TItemWeaponBaranzLauncher::~TItemWeaponBaranzLauncher() {
-
-}
+TItemWeaponBaranzLauncher::~TItemWeaponBaranzLauncher() {}
 
 void TItemWeaponBaranzLauncher::update_weapon() {
     if (spin_speed > 0) {
@@ -54,7 +52,11 @@ void TItemWeaponBaranzLauncher::emit_marker_effects() {
 }
 
 // Baranz Launcher (inferred)
-void TItemWeaponBaranzLauncher::transform_model_node() { if (get_model_node_counter() == 1) { rotate_matrix_y(NULL, rotation_y); } }
+void TItemWeaponBaranzLauncher::transform_model_node() {
+    if (get_model_node_counter() == 1) {
+        rotate_matrix_y(NULL, rotation_y);
+    }
+}
 
 TItemShoot *baranz_launcher_create_shot(TItemWeapon *player, const Vec *pos, const Vec *dir, f32 life) {
     TItemShoot *model_shot;

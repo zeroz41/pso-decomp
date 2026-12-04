@@ -28,7 +28,7 @@
 
 const char TBoss6SwordWave::class_name_string[] = "TBoss6SwordWave";
 // The arena centre (boss6_arena_center); the wave ring only sparks within the 400-unit arena radius of it.
-const Vec sword_wave_arena_center = {-10000.0f, 0.0f, 0.0f};
+const Vec sword_wave_arena_center = { -10000.0f, 0.0f, 0.0f };
 const char TBoss6SwordShot::class_name_string[] = "TBoss6SwordShot";
 const char *TBoss6SwordWave::name = TBoss6SwordWave::class_name_string;
 const char *TBoss6SwordShot::name = TBoss6SwordShot::class_name_string;
@@ -89,7 +89,8 @@ s32 Boss6WaveArcMask::test_bit(s32 bit) {
     return ((1 << shift) & words[word]) != 0;
 }
 
-TBoss6SwordWave *TBoss6SwordWave::create(TBoss6Type2 *owner, const Vec *position, s32 start_angle, s32 end_angle, f32 radius) {
+TBoss6SwordWave *TBoss6SwordWave::create(TBoss6Type2 *owner, const Vec *position, s32 start_angle, s32 end_angle,
+                                         f32 radius) {
     return new TBoss6SwordWave(owner, position, start_angle, end_angle, radius);
 }
 
@@ -141,11 +142,14 @@ void TBoss6SwordWave::run_task() {
         }
     }
 }
+
 #pragma pop
 
 void TBoss6SwordWave::render() {}
 
-inline const s32 &get_wave_bit_count() { return wave_bit_count; }
+inline const s32 &get_wave_bit_count() {
+    return wave_bit_count;
+}
 
 void TBoss6SwordWave::break_rocks_in_wave() {
     Vec rock;
@@ -277,8 +281,7 @@ TBoss6SwordShot *TBoss6SwordShot::create(TObject *owner, const Vec *position, s3
 #pragma push
 #pragma opt_common_subs off
 
-TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_particles, f32 radius)
-    : TObject(owner) {
+TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_particles, f32 radius) : TObject(owner) {
     f32 scale;
     f32 v;
     TParticleCtrl *particle;
@@ -305,6 +308,7 @@ TBoss6SwordShot::TBoss6SwordShot(TObject *owner, const Vec *position, s32 with_p
         }
     }
 }
+
 #pragma pop
 
 TBoss6SwordShot::~TBoss6SwordShot() {}

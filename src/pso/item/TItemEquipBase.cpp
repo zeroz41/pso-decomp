@@ -22,25 +22,45 @@
 
 const char *item_equip_base_class_name = "TItemEquipBase";
 
-void AttackParams::add_atp_min(s16 amount) { atp_min += amount; }
+void AttackParams::add_atp_min(s16 amount) {
+    atp_min += amount;
+}
 
-void AttackParams::add_atp_max(s16 amount) { atp_max += amount; }
+void AttackParams::add_atp_max(s16 amount) {
+    atp_max += amount;
+}
 
-void AttackParams::add_ata(s16 amount) { ata += amount; }
+void AttackParams::add_ata(s16 amount) {
+    ata += amount;
+}
 
-AttackParams *get_actor_attack_params(TObjChara *actor) { return actor->attack_params; }
+AttackParams *get_actor_attack_params(TObjChara *actor) {
+    return actor->attack_params;
+}
 
-ActorParamBlock *get_actor_param_block(TObjChara *actor) { return actor->param_block; }
+ActorParamBlock *get_actor_param_block(TObjChara *actor) {
+    return actor->param_block;
+}
 
-void AttackParams::sub_atp_min(s16 amount) { atp_min -= amount; }
+void AttackParams::sub_atp_min(s16 amount) {
+    atp_min -= amount;
+}
 
-void AttackParams::sub_atp_max(s16 amount) { atp_max -= amount; }
+void AttackParams::sub_atp_max(s16 amount) {
+    atp_max -= amount;
+}
 
-void AttackParams::sub_ata(s16 amount) { ata -= amount; }
+void AttackParams::sub_ata(s16 amount) {
+    ata -= amount;
+}
 
-void PlayerAttackController::clear_item_effect() { ((FlagWord *)&flags)->clear(0x20); }
+void PlayerAttackController::clear_item_effect() {
+    ((FlagWord *)&flags)->clear(0x20);
+}
 
-void PlayerAttackController::set_item_effect() { ((FlagWord *)&flags)->set(0x20); }
+void PlayerAttackController::set_item_effect() {
+    ((FlagWord *)&flags)->set(0x20);
+}
 
 void TechniqueBoost::clear() {
     technique = -1;
@@ -48,10 +68,14 @@ void TechniqueBoost::clear() {
     amount = 0.0f;
 }
 
-TechniqueBoost::TechniqueBoost() { clear(); }
+TechniqueBoost::TechniqueBoost() {
+    clear();
+}
 
 // Not a header inline: the game keeps this one copy for all 74 callers.
-u8 TItem::get_item_index() { return item_index; }
+u8 TItem::get_item_index() {
+    return item_index;
+}
 
 TItemEquipBase::TItemEquipBase(TObject *parent, u8 *item) : TItem(parent, item) {
     m_name = item_equip_base_class_name;
@@ -68,11 +92,15 @@ TItemEquipBase::TItemEquipBase(TObject *parent, u8 *item) : TItem(parent, item) 
     model_data[1] = NULL;
 }
 
-TItemEquipBase::~TItemEquipBase() { remove_equip_effects(); }
+TItemEquipBase::~TItemEquipBase() {
+    remove_equip_effects();
+}
 
 void TItemEquipBase::request_equipped_model() {}
 
-void TItemEquipBase::request_item_model() { request_model_load(get_item_group()); }
+void TItemEquipBase::request_item_model() {
+    request_model_load(get_item_group());
+}
 
 void TItemEquipBase::request_model_load(u8 group) {
     TItemData data;
@@ -103,8 +131,7 @@ void TItemEquipBase::equip() {
         set_mode(ITEM_MODE_EQUIPPED);
         add_item_flags(ITEM_FLAG_EQUIPPED);
         add_equip_stats(1);
-        if ((get_current_floor_area() != AREA_LOBBY) &&
-            !effect_flags.test_flags_any(EQUIP_EFFECT_MODEL_REQUESTED)) {
+        if ((get_current_floor_area() != AREA_LOBBY) && !effect_flags.test_flags_any(EQUIP_EFFECT_MODEL_REQUESTED)) {
             effect_flags.set(EQUIP_EFFECT_MODEL_REQUESTED);
             request_equipped_model();
         }
@@ -257,7 +284,9 @@ void TItemEquipBase::set_attach_slot(s8 slot) {
     set_attach_joint((s8)item_equip_attach_equip_flag_table[get_attach_slot()]);
 }
 
-void TItemEquipBase::set_attach_joint(s32 joint) { attach_joint = joint; }
+void TItemEquipBase::set_attach_joint(s32 joint) {
+    attach_joint = joint;
+}
 
 s32 TItemEquipBase::stop_effect(u32 started) {
     if (effect_flags.test_flags_any(started)) {
@@ -340,8 +369,11 @@ void TItemEquipBase::apply_equip_effects() {
         lock_effect(get_owner_client(), 6);
     }
 }
+
 void TItemEquipBase::on_equip() {}
+
 void TItemEquipBase::on_unequip() {}
+
 void TItemEquipBase::apply_owner_bonuses() {}
 
 void TItemEquipBase::remove_owner_bonuses() {}
@@ -399,11 +431,17 @@ void TItemEquipBase::bind_loaded_resources() {
 
 void TItemEquipBase::on_model_loaded() {}
 
-s8 TItemEquipBase::get_attach_slot() { return attach_slot; }
+s8 TItemEquipBase::get_attach_slot() {
+    return attach_slot;
+}
 
-s8 TItemEquipBase::get_attach_joint() { return attach_joint; }
+s8 TItemEquipBase::get_attach_joint() {
+    return attach_joint;
+}
 
-EquipHpTpBonus *TItemEquipBase::get_stat_bonus_ptr() { return &hp_tp_bonus; }
+EquipHpTpBonus *TItemEquipBase::get_stat_bonus_ptr() {
+    return &hp_tp_bonus;
+}
 
 void play_target_impact_effect(TObject *layer, void *weapon, u16 actor_id, s32 collider) {
     Vec pos;

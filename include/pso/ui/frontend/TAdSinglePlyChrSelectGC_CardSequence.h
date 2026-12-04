@@ -23,8 +23,8 @@ struct GuildCardSaveData;
 struct CardSlotSummary {
     const char *name;
     s32 level;
-    u32 copied;     // the slot's CharacterFileSlot::copied
-    s32 play_time;  // seconds played (CharacterSaveRecord::play_time)
+    u32 copied;    // the slot's CharacterFileSlot::copied
+    s32 play_time; // seconds played (CharacterSaveRecord::play_time)
 };
 
 // The summary of slot i of the slot A card file, NULL when i is out of range or the slot is empty.

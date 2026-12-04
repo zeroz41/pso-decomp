@@ -63,10 +63,16 @@ void reset_shop_stock_and_params(void) {
     }
 }
 
-void clear_all_shop_stock(void) { clear_shop_weapon_flags(); clear_shop_armor_flags(); clear_shop_tool_flags(); lbl_805D6244 = 0; }
+void clear_all_shop_stock(void) {
+    clear_shop_weapon_flags();
+    clear_shop_armor_flags();
+    clear_shop_tool_flags();
+    lbl_805D6244 = 0;
+}
 
 #pragma push
 #pragma opt_dead_code off
+
 void init_shop_world_context(void) {
     s32 section_id;
     TObjPlayer *player;
@@ -103,6 +109,7 @@ void init_shop_world_context(void) {
     clear_shop_tool_flags();
     lbl_805D6244 = 0;
 }
+
 #pragma pop
 
 void calc_item_count(TObjPlayer *player, s32 *count) {
@@ -127,12 +134,16 @@ void calc_item_count(TObjPlayer *player, s32 *count) {
     *count = level;
 }
 
-s16 TWindowMenuIconLine::get_cursor_index() { return cursor; }
+s16 TWindowMenuIconLine::get_cursor_index() {
+    return cursor;
+}
 
 extern const char *shop_get_item_window_class_name;
 
 const char *shop_get_item_window_class_name = "TShopGetItemWindow";
-TShopGetItemWindow::TShopGetItemWindow(TObject *parent, TShopWindowBase *owner, TObjPlayer *player) : TShopWindowBase(parent) {
+
+TShopGetItemWindow::TShopGetItemWindow(TObject *parent, TShopWindowBase *owner, TObjPlayer *player)
+    : TShopWindowBase(parent) {
     m_name = shop_get_item_window_class_name;
     state = 0;
     this->player = player;
@@ -150,10 +161,22 @@ TShopGetItemWindow::TShopGetItemWindow(TObject *parent, TShopWindowBase *owner, 
 }
 
 TShopGetItemWindow::~TShopGetItemWindow() {
-    if (item_list != NULL) { item_list->close(); item_list = 0; }
-    if (confirm_menu != NULL) { confirm_menu->close(); confirm_menu = 0; }
-    if (number_input != NULL) { number_input->close(); number_input = 0; }
-    if (help_window != NULL) { help_window->close(); help_window = 0; }
+    if (item_list != NULL) {
+        item_list->close();
+        item_list = 0;
+    }
+    if (confirm_menu != NULL) {
+        confirm_menu->close();
+        confirm_menu = 0;
+    }
+    if (number_input != NULL) {
+        number_input->close();
+        number_input = 0;
+    }
+    if (help_window != NULL) {
+        help_window->close();
+        help_window = 0;
+    }
 }
 
 void TShopGetItemWindow::update_state() {
@@ -206,56 +229,56 @@ void TShopGetItemWindow::rebuild_item_list() {
             item_list->reset_list();
         }
     } else {
-    if (item_list == NULL) {
-        TItemData item;
-        s32 count;
-        item_list = create_item_list_window(get_shop_text(0x30), 200, player->get_entity_id());
-        item_list->set_capacity(200);
-        for (i = 0; i < 200; i++) {
-            if (copy_bank_item_with_stack_limit(i, &item, &count, x) != 0) {
-                if (count > 1) {
-                    item_list->add_item_info_entry(&item, i, count);
-                } else {
-                    item_list->add_item_info_entry(&item, i, 0);
+        if (item_list == NULL) {
+            TItemData item;
+            s32 count;
+            item_list = create_item_list_window(get_shop_text(0x30), 200, player->get_entity_id());
+            item_list->set_capacity(200);
+            for (i = 0; i < 200; i++) {
+                if (copy_bank_item_with_stack_limit(i, &item, &count, x) != 0) {
+                    if (count > 1) {
+                        item_list->add_item_info_entry(&item, i, count);
+                    } else {
+                        item_list->add_item_info_entry(&item, i, 0);
+                    }
                 }
             }
-        }
-        item_list->calc_content_extent();
-        sel = item_list->get_cursor_index();
-    } else {
-        TItemData item;
-        s32 count;
-        s32 j;
-        item_list->save_cursor_selection();
-        item_list->reset_list();
-        for (j = 0; j < 200; j++) {
-            if (copy_bank_item_with_stack_limit(j, &item, &count, x) != 0) {
-                if (count > 1) {
-                    item_list->add_item_info_entry(&item, j, count);
-                } else {
-                    item_list->add_item_info_entry(&item, j, 0);
+            item_list->calc_content_extent();
+            sel = item_list->get_cursor_index();
+        } else {
+            TItemData item;
+            s32 count;
+            s32 j;
+            item_list->save_cursor_selection();
+            item_list->reset_list();
+            for (j = 0; j < 200; j++) {
+                if (copy_bank_item_with_stack_limit(j, &item, &count, x) != 0) {
+                    if (count > 1) {
+                        item_list->add_item_info_entry(&item, j, count);
+                    } else {
+                        item_list->add_item_info_entry(&item, j, 0);
+                    }
                 }
             }
+            item_list->clamp_selection_to_valid_entry();
+            item_list->calc_content_extent();
+            item_list->clear_decided();
+            sel = item_list->get_cursor_index();
         }
-        item_list->clamp_selection_to_valid_entry();
-        item_list->calc_content_extent();
-        item_list->clear_decided();
-        sel = item_list->get_cursor_index();
-    }
-    if (help_window == NULL) {
-        if (TCheckRoomSequence::copy_item_record(sel, &displayed_item_colored, x) != 0) {
-            help_window = new TWindowHelpItem(get_window_layout_position(39), player->get_entity_id());
-            if (help_window != NULL && get_active_view_count() > 2) {
-                help_window->set_scale(0.75f, 0.75f);
+        if (help_window == NULL) {
+            if (TCheckRoomSequence::copy_item_record(sel, &displayed_item_colored, x) != 0) {
+                help_window = new TWindowHelpItem(get_window_layout_position(39), player->get_entity_id());
+                if (help_window != NULL && get_active_view_count() > 2) {
+                    help_window->set_scale(0.75f, 0.75f);
+                }
+                help_window->set_displayed_item_colored(&displayed_item_colored);
+                last_cursor = sel;
             }
+        } else if (TCheckRoomSequence::copy_item_record(sel, &displayed_item_colored, x) != 0) {
             help_window->set_displayed_item_colored(&displayed_item_colored);
             last_cursor = sel;
         }
-    } else if (TCheckRoomSequence::copy_item_record(sel, &displayed_item_colored, x) != 0) {
-        help_window->set_displayed_item_colored(&displayed_item_colored);
-        last_cursor = sel;
-    }
-    set_state(1);
+        set_state(1);
     }
 }
 
@@ -282,7 +305,8 @@ void TShopGetItemWindow::handle_withdraw_list_input() {
     if (is_decide_pressed()) {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, x) != 0) {
             if (item.data1.data_u8[0] == 3 && count > 1) {
-                number_input = new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
+                number_input =
+                    new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
                 if (number_input != NULL && get_active_view_count() > 2) {
                     number_input->set_scale(0.75f, 0.75f);
                 }

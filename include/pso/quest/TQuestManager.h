@@ -20,6 +20,7 @@ public:
     virtual ~TQuestManager();
     virtual void run_task();
 };
+
 LAYOUT_ASSERT(TQuestManager_size, sizeof(TQuestManager) == 0x1A4);
 
 extern TQuestManager *quest_mission_manager;

@@ -6,7 +6,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
 
-
 const char *TObjBoss8PillerCtrl::class_name = "TObjBoss8PillerCtrl";
 
 // grid steps around the centre, ring by ring; {0xFFFF, 0xFFFF} closes a ring
@@ -64,9 +63,9 @@ void TObjBoss8PillerCtrl::run_task() {
     }
 }
 
-void TObjBoss8PillerCtrl::render() {  }
+void TObjBoss8PillerCtrl::render() {}
 
-void TObjBoss8PillerCtrl::position_stub(Vec *pos) {  }
+void TObjBoss8PillerCtrl::position_stub(Vec *pos) {}
 
 s32 TObjBoss8PillerCtrl::is_outside_arena(const Vec *pos) {
     Vec position;

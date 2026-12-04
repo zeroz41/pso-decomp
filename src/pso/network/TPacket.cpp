@@ -12,4 +12,6 @@ TPacket::~TPacket() {
     close();
 }
 
-void TPacket::clear_send_buffer() { m_send_size = 0; }
+void TPacket::clear_send_buffer() {
+    m_send_size = 0;
+}

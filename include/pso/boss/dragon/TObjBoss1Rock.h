@@ -21,8 +21,8 @@ struct TObjBoss1Rock : public TObject {
     s32 m_rotation_y;
     s32 m_rotation_x;
     s32 m_frames;
-    NJS_ARGB m_color;    // a falls to 0 as the rock fades
-    s32 m_model_index;   // entry of the dragon ground model table: 1, or 2 when kind is 0
+    NJS_ARGB m_color;  // a falls to 0 as the rock fades
+    s32 m_model_index; // entry of the dragon ground model table: 1, or 2 when kind is 0
     static const char *name;
     static void free_resources();
     static void load_resources();

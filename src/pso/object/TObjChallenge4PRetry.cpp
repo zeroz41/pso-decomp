@@ -44,7 +44,13 @@
 #include "pso/audio/SoundPlayback.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-void update_floor_state_deferred() { refresh_render_state(); stop_audio_streams(); unload_current_floor_resources(); update_current_floor(); TLobby::clear_session_buffers(); }
+void update_floor_state_deferred() {
+    refresh_render_state();
+    stop_audio_streams();
+    unload_current_floor_resources();
+    update_current_floor();
+    TLobby::clear_session_buffers();
+}
 
 // inferred: the JUNGLE01-07 init of area_initializer_dispatch_table
 s32 init_jungle_area(void) {
@@ -72,8 +78,13 @@ s32 init_jungle_area(void) {
     return 1;
 }
 
-void update_scene_alt() { refresh_render_state(); stop_audio_streams(); unload_current_floor_resources(); update_current_floor(); TLobby::clear_session_buffers(); }
-
+void update_scene_alt() {
+    refresh_render_state();
+    stop_audio_streams();
+    unload_current_floor_resources();
+    update_current_floor();
+    TLobby::clear_session_buffers();
+}
 
 s32 initialize_boss_scene(void) {
     s32 area;
@@ -106,12 +117,12 @@ s32 initialize_boss_scene(void) {
     }
     return 1;
 }
+
 extern "C" {
 
 const char *obj_challenge4p_retry_class_name = "TObjChallenge4PRetry";
-
-
 }
+
 s32 is_multi_ready() {
     if ((get_challenge_mode_flag() != 0) || (get_camera_view_count() <= 1)) {
         return 0;
@@ -134,9 +145,7 @@ void TObjChallenge4PRetry::open_message_window() {
         this->message->close();
         this->message = NULL;
     }
-    this->message = TWindowMessage::create(
-        get_window_layout_position(57),
-        message_window_position, 1);
+    this->message = TWindowMessage::create(get_window_layout_position(57), message_window_position, 1);
     if (this->message != NULL) {
         this->message->append_line(get_message_text(94), 1);
     }
@@ -155,7 +164,8 @@ void TObjChallenge4PRetry::open_giveup_window() {
         temp->close();
         this->menu = NULL;
     }
-    this->menu = reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(58), 3));
+    this->menu =
+        reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(58), 3));
     if (this->menu != NULL) {
         this->menu->add_text_entry(get_message_text(91), 5, 0);
         this->menu->add_text_entry(get_message_text(92), 5, 1);
@@ -178,9 +188,15 @@ void TObjChallenge4PRetry::send_giveup_to_all_players() {
     }
 }
 
-void TObjChallenge4PRetry::close_giveup_window() { TWindowCtrl::suppress_slot(local_client_id); play_effect_all_players(); }
+void TObjChallenge4PRetry::close_giveup_window() {
+    TWindowCtrl::suppress_slot(local_client_id);
+    play_effect_all_players();
+}
 
-void TObjChallenge4PRetry::play_all_players_effect() { TWindowCtrl::disable_client_main_menu(local_client_id); play_effect_all_players(); }
+void TObjChallenge4PRetry::play_all_players_effect() {
+    TWindowCtrl::disable_client_main_menu(local_client_id);
+    play_effect_all_players();
+}
 
 void TObjChallenge4PRetry::play_effect_all_players() {
     s32 i;
@@ -197,7 +213,6 @@ void TObjChallenge4PRetry::play_effect_all_players() {
         i += 1;
     } while (i < 4);
 }
-
 
 s32 TObjChallenge4PRetry::is_designated_client() {
     return local_client_id == designated_client_id;
@@ -217,7 +232,6 @@ void TObjChallenge4PRetry::countdown_and_destroy() {
         queue_destruction();
     }
 }
-
 
 void TObjChallenge4PRetry::giveup_window_handle_select() {
     play_effect_all_players();
@@ -274,19 +288,18 @@ void TObjChallenge4PRetry::handle_retry_menu_select() {
     }
 }
 
-
-
-
 void TObjChallenge4PRetry::update_challenge_4p_retry() {
     TObjPlayer *player;
     play_all_players_effect();
     player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && !player->is_controls_locked() && test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+    if ((player != NULL) && !player->is_controls_locked() &&
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
         send_giveup_to_all_players();
         close_giveup_window();
         this->state = 2;
     }
 }
+
 void TObjChallenge4PRetry::update_giveup() {
     s32 flag;
     s32 i;

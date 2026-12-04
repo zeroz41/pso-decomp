@@ -18,6 +18,7 @@ public:
     s32 m_timer;
     s32 m_effect_id;
 };
+
 LAYOUT_ASSERT(TTecZondeHitEffect_size, sizeof(TTecZondeHitEffect) == 0x40);
 
 #endif

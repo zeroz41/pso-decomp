@@ -21,7 +21,6 @@ struct BattleRecord {
 
 LAYOUT_ASSERT(BattleRecord_size, sizeof(BattleRecord) == 0x1C);
 
-
 // The parts of a character's save record that are read by name.
 struct CharacterSaveRecord {
     CharacterSaveRecord();
@@ -36,36 +35,36 @@ struct CharacterSaveRecord {
     // Fills symbol_chat_presets from symbolchat.dat: six named presets, the rest cleared.
     void load_symbol_chat_data();
 
-    s32 flags;              // set_global_flags / clear_flags / check_flag
-    s32 creation_seconds;   // when the character was made; tells two records of one slot apart
-    u32 magic;              // 0xA205B064 once the slot holds a character
+    s32 flags;            // set_global_flags / clear_flags / check_flag
+    s32 creation_seconds; // when the character was made; tells two records of one slot apart
+    u32 magic;            // 0xA205B064 once the slot holds a character
     // Seconds played; update_elapsed_time adds the time since the character was selected.
     s32 play_time;
-    s32 card_window_flags;  // test_card_flag/set_card_window_flags
-    u32 save_count;         // raised before every save; the copy with the higher count is newer
-    u8 account[28];         // the account's entry, copied in when the character is created
+    s32 card_window_flags; // test_card_flag/set_card_window_flags
+    u32 save_count;        // raised before every save; the copy with the higher count is newer
+    u8 account[28];        // the account's entry, copied in when the character is created
     u8 user_name[16];
     // The story flags of each difficulty; save_quest_story_flags and load_quest_story_flags copy
     // quest_story_flags_by_difficulty to and from here.
     u8 quest_story_flags[4][0x80];
-    s32 death_count;        // raised when a local player dies (enter_death_state)
-    s32 bank_item_count;    // rows of bank_items in use
-    s32 bank_meseta;        // meseta kept in the bank
+    s32 death_count;     // raised when a local player dies (enter_death_state)
+    s32 bank_item_count; // rows of bank_items in use
+    s32 bank_meseta;     // meseta kept in the bank
     BankItemRecord bank_items[200];
     // The player's own GuildCardEntry (set_com_card_window fills it); set up by init_guild_card_tag.
     u8 guild_card[144];
     SymbolChatPreset symbol_chat_presets[12];
     ChatShortcut chat_shortcuts[20];
-    char short_mail_text[172];    // the auto-reply text
+    char short_mail_text[172]; // the auto-reply text
     char info_board_text[172];
     // Battle results sent with the character data (61/98) and shown in the lobby.
     BattleRecord online_battle;
     // Challenge mode records; the 6x7C packet carries a copy.
     ChallengeRecord challenge;
-    s16 short_list_order[20];     // filled by init_default_short_list_order
+    s16 short_list_order[20]; // filled by init_default_short_list_order
     // Choice search settings, sent in C2/C3 and with the character data.
     ChoiceSearchSelections choice_search;
-    s32 quest_counters[16];  // the quest counter opcodes (write_counter, read_counter) read and write these
+    s32 quest_counters[16]; // the quest counter opcodes (write_counter, read_counter) read and write these
     // Split-screen battles finished in each place (first to fourth), and battles left early.
     BattleRecord split_screen_battle;
 };

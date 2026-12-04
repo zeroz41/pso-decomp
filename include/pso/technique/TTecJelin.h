@@ -15,7 +15,7 @@ struct TTecJelin : public TTecCircle {
     static void create(TObjBase *source, Vec *pos, Vec *target, s32 level);
     static void create(TObjBase *caster, Vec *pos, TargetCursorList *targets, s32 level);
     virtual void render();
-    s32 has_targets;  // set by the target-list constructor: run_task hits targets, not the area
+    s32 has_targets; // set by the target-list constructor: run_task hits targets, not the area
     TargetCursorList targets;
 };
 

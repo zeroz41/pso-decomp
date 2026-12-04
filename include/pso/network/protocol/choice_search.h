@@ -16,7 +16,6 @@ struct ChoiceSearchPacket {
     void bswap();
 };
 
-
 // C0: one choice the server offers; a parent_choice_id of 0 marks a category.
 struct ChoiceSearchOption {
     TPlyChoiceSearchConfig::Entry choice;

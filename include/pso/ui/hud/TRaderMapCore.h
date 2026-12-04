@@ -11,8 +11,7 @@ struct RadarRegionMap;
 
 // Where configure_viewport puts the radar on screen; begin_map_view fills one from
 // radar_map_view_rect_table and clears the rest.
-struct RadarViewportParameters
-{
+struct RadarViewportParameters {
     u8 pad_00[0x8];
     f32 center_x;
     f32 center_y;
@@ -45,9 +44,9 @@ struct TRaderMapCore : public TObjBase {
     static void create_heap();
     static THeap *map_heap;
     static s32 render_mode;
-    static void * instance;
-    static u8 * floor_map_resource;
-    static s16 * floor_discovery_table[FLOOR_COUNT];
+    static void *instance;
+    static u8 *floor_map_resource;
+    static s16 *floor_discovery_table[FLOOR_COUNT];
     static s32 view_mode;
     TRaderMapCore(TObject *parent);
     virtual ~TRaderMapCore();
@@ -74,7 +73,7 @@ struct TRaderMapCore : public TObjBase {
     f32 pulse_alpha;
     f32 alpha_limit;
 
-    void configure_viewport(const RadarViewportParameters* view);
+    void configure_viewport(const RadarViewportParameters *view);
     s32 is_render_admitted_default();
     static s32 is_active();
     void reset_counter();

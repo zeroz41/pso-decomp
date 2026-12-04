@@ -12,9 +12,7 @@ TOWreckAncient03::TOWreckAncient03(ObjectSetData *set_data) : TOWreckAncient(2) 
     register_object_by_id();
 }
 
-TOWreckAncient03::~TOWreckAncient03() {
-
-}
+TOWreckAncient03::~TOWreckAncient03() {}
 
 void *TOWreckAncient03::create(ObjectSetData *set_data) {
     return new TOWreckAncient03(set_data);

@@ -12,6 +12,7 @@ public:
     virtual ~TItemTimerEventFreezeCurse();
     f32 chance;
 };
+
 LAYOUT_ASSERT(TItemTimerEventFreezeCurse_size, sizeof(TItemTimerEventFreezeCurse) == 0x30);
 
 #endif

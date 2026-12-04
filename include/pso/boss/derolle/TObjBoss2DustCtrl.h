@@ -10,6 +10,7 @@ public:
     TObjBoss2DustCtrl(TObject *parent);
     virtual ~TObjBoss2DustCtrl();
     virtual void run_task();
+
 public:
     static void create();
     // Hands each new TObjBoss2Dust the next of the 10 strips of

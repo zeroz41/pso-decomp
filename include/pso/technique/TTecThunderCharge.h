@@ -20,6 +20,7 @@ public:
     s32 m_age;
     s32 m_sound_handle;
 };
+
 LAYOUT_ASSERT(TTecThunderCharge_size, sizeof(TTecThunderCharge) == 0x34);
 
 #endif

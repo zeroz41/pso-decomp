@@ -136,6 +136,7 @@ void copy4(void *destination, const void *source) {
     dst[2] = src[2];
     dst[3] = src[3];
 }
+
 #pragma pop
 
 void TWindowStatusGaugeFeedback::start_text_color_transition(u32 rgb, f32 time) {

@@ -17,8 +17,8 @@
 const char *TDLGraph::class_name = "TDLGraph";
 TDLGraph *TDLGraph::graph_object;
 
-static const NJS_POINT2 bar_pos = {473.0f, 440.0f};
-static const NJS_POINT2 bar_size = {142.0f, 8.0f};
+static const NJS_POINT2 bar_pos = { 473.0f, 440.0f };
+static const NJS_POINT2 bar_size = { 142.0f, 8.0f };
 
 TDLGraph *TDLGraph::create() {
     return new TDLGraph(tl_clipout);
@@ -84,6 +84,7 @@ void TDLGraph::reset_bar_colors() {
 
 // Pulses the bar colours: the fill's alpha and red, the empty part's alpha, red and green.
 #pragma fp_contract on
+
 void TDLGraph::update_bar_colors() {
     u32 fill = FUSED_MUL_ADD(32.0f, fabs_float(sin_table_lookup(m_pulse << 11)), 64.0f);
     u32 empty;
@@ -93,6 +94,7 @@ void TDLGraph::update_bar_colors() {
     m_empty_color = (empty << 24) | ((empty & 0xFF) << 16) | ((empty & 0xFF) << 8) | 0xFF;
     m_pulse++;
 }
+
 #pragma fp_contract reset
 
 void TDLGraph::init_dl_graph_entries() {
@@ -155,7 +157,7 @@ s32 TDLGraph::estimate_remaining_frames(f32 progress) {
 void TDLGraph::draw_progress_bar(const NJS_POINT2 &pos, const NJS_POINT2 &size) {
     NJS_COLOR col[4];
     NJS_POINT2 p[4];
-    NJS_POINT2COL poly = {p, col, NULL, 4};
+    NJS_POINT2COL poly = { p, col, NULL, 4 };
 
     col[0].color = col[1].color = col[2].color = col[3].color = 0xFF;
     p[0].x = p[3].x = pos.x - 2.0f;

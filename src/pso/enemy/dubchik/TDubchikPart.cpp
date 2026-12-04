@@ -22,9 +22,10 @@
 #include "pso/object/base/TObjBase.h"
 
 // The model node of each of the three parts in the dubchik's model.
-static const s32 part_model_nodes[3] = {20, 43, 23};
+static const s32 part_model_nodes[3] = { 20, 43, 23 };
 
-TDubchikPart::TDubchikPart(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texlist, Vec *offset) : TObjCollidable(tl_06) {
+TDubchikPart::TDubchikPart(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texlist, Vec *offset)
+    : TObjCollidable(tl_06) {
     Vec v;
     Vec out;
     CsnHit *hit;
@@ -48,7 +49,9 @@ TDubchikPart::TDubchikPart(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texli
     vec3_add_to(&out, &pos);
     hit = csnLookAt(&pos, &out);
     if (hit != NULL) {
-        range = (10.0f > vec_xz_distance(&pos, &hit->contact->point) - 5.0f) ? 10.0f : vec_xz_distance(&pos, &hit->contact->point) - 5.0f;
+        range = (10.0f > vec_xz_distance(&pos, &hit->contact->point) - 5.0f)
+                    ? 10.0f
+                    : vec_xz_distance(&pos, &hit->contact->point) - 5.0f;
     }
     pop_matrix();
     velocity.y = 0.0f;
@@ -64,7 +67,6 @@ TDubchikPart::~TDubchikPart() {
         thunder_effect = NULL;
     }
 }
-
 
 void TDubchikPart::run_task() {
     f32 t;

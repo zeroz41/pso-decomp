@@ -6,7 +6,6 @@
 
 class TParticleCtrl;
 
-
 // GiGue's homing shot: waits `timer` frames, then flies from *start toward target_id and hits it
 // (made by TObjEneMe1GiGue; it overrides only the dtor and run_task).
 class TObjEneMe1GiGueHomingShot : public TObjCollidable {
@@ -25,10 +24,11 @@ public:
     TParticleCtrl *ptcl0;
     TParticleCtrl *ptcl1;
     s32 state;
-    s32 double_hit;            // 1: a second hit of kind 0x12 follows
+    s32 double_hit; // 1: a second hit of kind 0x12 follows
     u16 target_id;
     u16 src_id;
 };
+
 LAYOUT_ASSERT(TObjEneMe1GiGueHomingShot_size, sizeof(TObjEneMe1GiGueHomingShot) == 0x10C);
 
 #endif

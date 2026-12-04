@@ -109,9 +109,13 @@ TBoss7Tentacle::TBoss7Tentacle(TObject *parent, const f32 (*joint)[4], s32 index
 
 TBoss7Tentacle::~TBoss7Tentacle() {}
 
-void TBoss7Tentacle::enable_extend() { flags &= ~HIDDEN; }
+void TBoss7Tentacle::enable_extend() {
+    flags &= ~HIDDEN;
+}
 
-void TBoss7Tentacle::enable_retract() { flags |= HIDDEN; }
+void TBoss7Tentacle::enable_retract() {
+    flags |= HIDDEN;
+}
 
 void TBoss7Tentacle::raise() {
     next_state = 1;
@@ -273,6 +277,7 @@ void TBoss7Tentacle::shape_strike_arc(f32 length) {
 // The original reaches each table here by its own symbol, not off the unit's pooled .rodata base.
 #pragma push
 #pragma pool_data off
+
 void TBoss7Tentacle::run_task() {
     switch_state();
     switch (state) {
@@ -387,6 +392,7 @@ void TBoss7Tentacle::run_task() {
     }
     update_extend_amount();
 }
+
 #pragma pop
 
 void TBoss7Tentacle::switch_state() {
@@ -418,6 +424,7 @@ void TBoss7Tentacle::switch_state() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss7Tentacle::update_extend_amount() {
     if (flags & HIDDEN) {
         scale.z = scale.z - 0.1f;
@@ -431,6 +438,7 @@ void TBoss7Tentacle::update_extend_amount() {
         }
     }
 }
+
 #pragma pop
 
 void TBoss7Tentacle::render() {
@@ -505,7 +513,10 @@ TBoss7TentacleNeedle::TBoss7TentacleNeedle(TObject *parent, Vec *pos) : TObject(
     position.z = __fmadds(5.0f, (1.0f / 32768.0f) * (f32)rand(), pos->z) - 2.5f;
     state = 0;
     timer = 0;
-    s32 w0; s32 w1; s32 w2; s32 v[3];
+    s32 w0;
+    s32 w1;
+    s32 w2;
+    s32 v[3];
     w2 = pos_s32[0];
     w0 = w2;
     w1 = pos_s32[1];
@@ -641,7 +652,8 @@ void TBoss7TentacleNeedle::restart_particle_effect() {
     }
     effect = spawn_particle_effect(&position, 533);
     if (effect != NULL) {
-        attach_particle_model(effect, TBoss7DeRolLeC::get_archive_model(4), TBoss7DeRolLeC::get_archive_textures(), 0, 0, 1.0f);
+        attach_particle_model(effect, TBoss7DeRolLeC::get_archive_model(4), TBoss7DeRolLeC::get_archive_textures(), 0,
+                              0, 1.0f);
     }
     play_sound_effect(0x3A809, &position, 0, 0);
 }

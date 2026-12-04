@@ -15,10 +15,11 @@ struct PlayerDeathSink {
     void update_offset();
     void calc_height(TObjPlayer *player);
 
-    f32 offset;    // height * progress
-    f32 height;    // (name inferred) clamped to -4..3 by calc_height
-    f32 progress;  // (name inferred) 0..1
+    f32 offset;   // height * progress
+    f32 height;   // (name inferred) clamped to -4..3 by calc_height
+    f32 progress; // (name inferred) 0..1
 };
+
 LAYOUT_ASSERT(PlayerDeathSink_size, sizeof(PlayerDeathSink) == 0xC);
 
 #endif

@@ -44,7 +44,7 @@ public:
     class TWindowBase *auxiliaryWindow;
     class TSymbolChatMenu *symbolChatWindow;
     class TWindowDD *wordSelectWindow;
-    ChatShortcut *result;  // what the player chose: kind 1 text, 2 word select, 3 symbol chat, then its payload
+    ChatShortcut *result; // what the player chose: kind 1 text, 2 word select, 3 symbol chat, then its payload
 public:
     void update();
     void handle_input();
@@ -57,17 +57,22 @@ public:
     int is_open();
     static struct SymbolChatPreset *open_symbol_chat(s32 *index);
 };
+
 void consume_input_active_flag(TWindowChat *chat);
 void consume_active_flag(TWindowChat *chat);
 
 #include <stddef.h>
-LAYOUT_ASSERT(ChatBaseSize, sizeof(TObject)==0x1C);
-LAYOUT_ASSERT(ChatSize, sizeof(TWindowChat)==0x3C);
-#define CHAT_OFFSET(field, offset) LAYOUT_ASSERT(ChatOffset_##field, offsetof(TWindowChat,field)==offset)
-CHAT_OFFSET(inputMode,0x1C); CHAT_OFFSET(flags,0x1E);
-CHAT_OFFSET(composer,0x20); CHAT_OFFSET(softKeyboard,0x24);
-CHAT_OFFSET(hardKeyboard,0x28); CHAT_OFFSET(auxiliaryWindow,0x2C);
-CHAT_OFFSET(symbolChatWindow,0x30); CHAT_OFFSET(wordSelectWindow,0x34);
-CHAT_OFFSET(result,0x38);
+LAYOUT_ASSERT(ChatBaseSize, sizeof(TObject) == 0x1C);
+LAYOUT_ASSERT(ChatSize, sizeof(TWindowChat) == 0x3C);
+#define CHAT_OFFSET(field, offset) LAYOUT_ASSERT(ChatOffset_##field, offsetof(TWindowChat, field) == offset)
+CHAT_OFFSET(inputMode, 0x1C);
+CHAT_OFFSET(flags, 0x1E);
+CHAT_OFFSET(composer, 0x20);
+CHAT_OFFSET(softKeyboard, 0x24);
+CHAT_OFFSET(hardKeyboard, 0x28);
+CHAT_OFFSET(auxiliaryWindow, 0x2C);
+CHAT_OFFSET(symbolChatWindow, 0x30);
+CHAT_OFFSET(wordSelectWindow, 0x34);
+CHAT_OFFSET(result, 0x38);
 #undef CHAT_OFFSET
 #endif

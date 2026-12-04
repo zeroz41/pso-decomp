@@ -5,7 +5,6 @@
 #include "pso/effect/sprite/TQuadSprite.h"
 #include "types.h"
 
-
 // One digit of the duel start countdown: it pops in at twice its size, holds,
 // fades out, and leaves an expanding echo behind; it lives for 30 frames.
 class TDuelEffectNumber : public TObject {
@@ -19,9 +18,9 @@ public:
     void calc_digit_uv(QuadSpriteRect *quad, s32 digit);
     virtual void run_task();
     virtual void render();
-    f32 pos[2];  // screen position
+    f32 pos[2]; // screen position
     s32 digit;
-    s32 timer;   // frames since the digit appeared
+    s32 timer; // frames since the digit appeared
 };
 
 #endif

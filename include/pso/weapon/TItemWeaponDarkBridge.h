@@ -15,7 +15,7 @@ public:
     virtual void on_equipped();
     virtual void on_unequipped();
     s32 update_count;
-    s16 owner_tp;  // the owner's TP last frame (get_actor_tp)
+    s16 owner_tp; // the owner's TP last frame (get_actor_tp)
     u8 pad_1fe[0x2];
 };
 

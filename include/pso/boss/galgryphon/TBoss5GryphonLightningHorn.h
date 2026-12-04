@@ -17,10 +17,9 @@ public:
     void queue_destruction();
     static TBoss5GryphonLightningHorn *spawn_ground_lightning(TObject *parent, Vec *pos, s32 rotation_y);
 
-    Vec velocity;  // 5 units along rotation_y
+    Vec velocity; // 5 units along rotation_y
     s32 rotation_y;
     static const char *name;
 };
-
 
 #endif

@@ -14,17 +14,18 @@ public:
     virtual ~TEffect();
     static const char *class_name;
 
-    TObjBase *source;  // the object that started the effect
+    TObjBase *source; // the object that started the effect
     Vec position;
     NJS_ARGB color;
     Vec scale;
     Vec direction;
     s32 angles[3];
-    f32 pad_60;     // zeroed by the ctor, used by no effect
+    f32 pad_60; // zeroed by the ctor, used by no effect
     f32 speed;
     s32 age;
     u32 state;
 };
+
 #include <stddef.h>
 LAYOUT_ASSERT(EffectSize, sizeof(TEffect) == 0x70);
 LAYOUT_ASSERT(EffectPositionOffset, offsetof(TEffect, position) == 0x20);

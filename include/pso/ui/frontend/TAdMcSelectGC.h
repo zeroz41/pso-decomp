@@ -9,11 +9,11 @@ class TAdChrSelSlotGC;
 
 struct TAdMcSelectGC : public TObject {
     static const char *class_name;
-    static TAdMcSelectGC * instance;
+    static TAdMcSelectGC *instance;
     TAdMcSelectGC(TObject *parent);
     virtual ~TAdMcSelectGC();
     virtual void render();
-    u32 state;  // 0 on the first frame, then 1
+    u32 state; // 0 on the first frame, then 1
     u8 _pad20[0x4];
     // m_24, m_28 and m_2c are zeroed by the ctor and never read.
     u32 m_24;

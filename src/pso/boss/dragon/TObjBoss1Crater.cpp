@@ -59,8 +59,7 @@ void clear_boss1_crater_instances(void) {
     }
 }
 
-void TObjBoss1Crater::free_resources() {  }
-
+void TObjBoss1Crater::free_resources() {}
 
 f32 calc_nearest_crater_distance(Vec *position) {
     f32 best;
@@ -131,8 +130,14 @@ TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : T
 }
 
 TObjBoss1Crater::~TObjBoss1Crater() {
-    if (this->attack_history != NULL) { delete this->attack_history; this->attack_history = 0; }
-    if (emitter != NULL) { emitter->queue_destruction(); emitter = NULL; }
+    if (this->attack_history != NULL) {
+        delete this->attack_history;
+        this->attack_history = 0;
+    }
+    if (emitter != NULL) {
+        emitter->queue_destruction();
+        emitter = NULL;
+    }
 }
 
 void TObjBoss1Crater::area_attack_receive_direct(TObjChara *chara, const f32 *, DirectAttackPayload *attack) {
@@ -209,7 +214,8 @@ void load_dragon_ground_assets(void) {
         dragon_common_texture_list = LoadPvmFileTls(dragon_common_texture_filename);
         break;
     case 1:
-        dragon_ground_resource = load_enemy_bml_resource_named(&dragon_ground_resource_descriptor, dragon_common_alternate_bml_filename);
+        dragon_ground_resource =
+            load_enemy_bml_resource_named(&dragon_ground_resource_descriptor, dragon_common_alternate_bml_filename);
         dragon_common_texture_list = LoadPvmFileTls(dragon_common_alternate_texture_filename);
         break;
     }

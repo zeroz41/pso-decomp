@@ -109,10 +109,9 @@ static const NJS_ARGB radar_player_slot_color_table[4] = {
 };
 extern "C" {
 NJS_POINT2 get_follow_marker_position(TRaderMapCore *core);
-
 }
 void update_radar_auto_discovery(TRaderMapCore *core, s32 unused, Vec *pos);
-#define RADAR_REGION_MAP ((struct RadarRegionMap *) TRaderMapCore::floor_map_resource)
+#define RADAR_REGION_MAP ((struct RadarRegionMap *)TRaderMapCore::floor_map_resource)
 
 RadarBackdropColor radar_map_backdrop_color = { 1.0f, 0.3f, 0.3f, 0.3f };
 RadarViewportRect radar_map_view_rect_table[3] = {
@@ -163,7 +162,6 @@ f32 radar_overhead_projection_scale = 75.0f;
 RadarMarker radar_marker_buffer[128];
 RadarMapViewState radar_map_view_state[3];
 s16 *TRaderMapCore::floor_discovery_table[FLOOR_COUNT];
-
 
 TUnk_804C88A8::~TUnk_804C88A8() {}
 
@@ -246,13 +244,13 @@ void TRaderMapCore::unload_floor_map() {
         save_floor_discovery(get_current_floor(), map_data);
     }
     TRaderMapCore::free_statics();
-    if ((void *) TRaderMapCore::floor_map_resource != NULL) {
+    if ((void *)TRaderMapCore::floor_map_resource != NULL) {
         texlist = (NJS_TEXLIST *)RADAR_REGION_MAP->textures;
         if (texlist != NULL) {
             release_texture_list(texlist);
         }
     }
-    if ((void *) TRaderMapCore::floor_map_resource != NULL) {
+    if ((void *)TRaderMapCore::floor_map_resource != NULL) {
         TLobby::free_nodes_with_id(TRaderMapCore::floor_map_resource);
         TRaderMapCore::floor_map_resource = NULL;
     }
@@ -271,6 +269,7 @@ void TRaderMapCore::create() {
 
 #pragma push
 #pragma opt_common_subs off
+
 TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
     NJS_CAMERA *g;
     s32 i;
@@ -330,6 +329,7 @@ TRaderMapCore::TRaderMapCore(TObject *parent) : TObjBase(parent) {
         return;
     }
 }
+
 #pragma pop
 
 TRaderMapCore::~TRaderMapCore() {
@@ -379,10 +379,12 @@ void TRaderMapCore::run_task() {
 }
 
 #pragma fp_contract on
+
 void TRaderMapCore::advance_scroll() {
     this->angle = (this->angle + ANGLE_DEGREES(12));
     this->pulse_alpha = FUSED_ADD_MUL(127.0f, 64.0f, 1.0f + sin_table_lookup(this->angle));
 }
+
 #pragma fp_contract reset
 
 // The view_flags bit update_target sets while is_card_flag_set holds for the
@@ -399,7 +401,7 @@ void TRaderMapCore::update_target() {
             this->view_flags |= radar_view_target_flag;
             return;
         }
-        this->view_flags = (s32) (this->view_flags & 0xFFFFFFFE);
+        this->view_flags = (s32)(this->view_flags & 0xFFFFFFFE);
     }
 }
 
@@ -417,27 +419,34 @@ void TRaderMapCore::update_pan_zoom_input() {
     if (target_player != NULL) {
         for (j = 0; j < 4; j++) {
             p = get_player_by_client_id(j);
-            if (p != NULL && test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 0x200)) {
+            if (p != NULL &&
+                test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 0x200)) {
                 target_player = NULL;
                 return;
             }
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x10)) {
+        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
+                                         0x10)) {
             pan_z_speed += 6.0f;
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x20)) {
+        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
+                                         0x20)) {
             pan_z_speed -= 6.0f;
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x40)) {
+        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
+                                         0x40)) {
             pan_x_speed += 6.0f;
         }
-        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x80)) {
+        if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
+                                         0x80)) {
             pan_x_speed -= 6.0f;
         }
-        if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x20000, 0x27, 1)) {
+        if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()],
+                                       0x20000, 0x27, 1)) {
             zoom_speed -= 6.0f;
         }
-        if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()], 0x10000, 0x27, 1)) {
+        if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()],
+                                       0x10000, 0x27, 1)) {
             zoom_speed += 6.0f;
         }
         TRaderMapCore::pan_horizontal(pan_x_speed);
@@ -450,7 +459,8 @@ void TRaderMapCore::update_pan_zoom_input() {
     }
     for (k = 0; k < 4; k++) {
         p = get_player_by_client_id(k);
-        if (p != NULL && test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 0x200) &&
+        if (p != NULL &&
+            test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 0x200) &&
             test_flags_04_packed(&controller_input_state.controllers[p->get_controller_port()], 0x10000)) {
             target_player = p;
             NJS_CAMERA *camera = &radar_map_view_state[1].camera;
@@ -568,24 +578,24 @@ void TRaderMapCore::render_region_records(s32 mode) {
     }
     i = 0;
     {
-    RadarBackdropColor c = radar_map_backdrop_color;
-    r = RADAR_BACKDROP_MAP->recs;
-    for (; i < RADAR_BACKDROP_MAP->count; i++, r++) {
-        if (!(r->flags & 1)) {
-            r->alpha += 0.08f;
-            if (r->alpha > core->alpha_limit) {
-                r->alpha = core->alpha_limit;
+        RadarBackdropColor c = radar_map_backdrop_color;
+        r = RADAR_BACKDROP_MAP->recs;
+        for (; i < RADAR_BACKDROP_MAP->count; i++, r++) {
+            if (!(r->flags & 1)) {
+                r->alpha += 0.08f;
+                if (r->alpha > core->alpha_limit) {
+                    r->alpha = core->alpha_limit;
+                }
+                c.r = r->alpha;
+                set_constant_material((const NJS_ARGB *)(((f32 *)&c)));
+                push_matrix();
+                translate_matrix(0, r->x, r->y, r->z);
+                rotate_matrix_zyx(0, r->rx, r->ry, r->rz);
+                draw_ginja_model(r->model->mesh);
+                pop_matrix();
+                set_constant_material(&chunk_material_color_half_alpha_f32);
             }
-            c.r = r->alpha;
-            set_constant_material((const NJS_ARGB *)(((f32 *)&c)));
-            push_matrix();
-            translate_matrix(0, r->x, r->y, r->z);
-            rotate_matrix_zyx(0, r->rx, r->ry, r->rz);
-            draw_ginja_model(r->model->mesh);
-            pop_matrix();
-            set_constant_material(&chunk_material_color_half_alpha_f32);
         }
-    }
     }
     chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
@@ -595,6 +605,7 @@ void TRaderMapCore::render_region_records(s32 mode) {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TRaderMapCore::begin_map_view(int mode) {
     RadarViewportParameters viewport;
     TCameraCtrl::restore_full_screen_view();
@@ -613,6 +624,7 @@ void TRaderMapCore::begin_map_view(int mode) {
     set_light(&dir, &color, 1.0f);
     begin_effect_render();
 }
+
 #pragma pop
 
 void TRaderMapCore::setup_view(s32 mode) {
@@ -679,7 +691,9 @@ void TRaderMapCore::draw_compass(s32 mode) {
         sprite.p.y = marker_xy[1] + radar_sprite_texanims[1].cy;
         set_default_alpha_blend();
         color.rgba.a = pulse_alpha;
-        draw_compass_sprite(&sprite, 1, ((color.color & 0xFF00) << 16) | (color.color >> 16) | ((color.color & 0xFF) << 16), 0x21, 0.8f);
+        draw_compass_sprite(&sprite, 1,
+                            ((color.color & 0xFF00) << 16) | (color.color >> 16) | ((color.color & 0xFF) << 16), 0x21,
+                            0.8f);
         sprite.p.x = compass_xy[0] + radar_sprite_texanims[0].cx;
         sprite.p.y = compass_xy[1] + radar_sprite_texanims[0].cy;
         sprite.ang = map_angle;
@@ -691,6 +705,7 @@ void TRaderMapCore::draw_compass(s32 mode) {
 
 #pragma push
 #pragma scheduling off
+
 void RadarMapViewState::copy_transform(const RadarMapViewState *source) {
     camera.px = source->camera.px;
     camera.py = source->camera.py;
@@ -703,6 +718,7 @@ void RadarMapViewState::copy_transform(const RadarMapViewState *source) {
     camera.n_clip = source->camera.n_clip;
     camera.f_clip = source->camera.f_clip;
 }
+
 #pragma pop
 
 void TRaderMapCore::update_follow_projection(s32 mode) {
@@ -873,8 +889,7 @@ void TRaderMapCore::gather_player_markers() {
         }
         if (!should_show_map()) {
             p = get_player_by_client_id(i);
-            if (p != NULL && floor == p->get_floor() &&
-                !p->is_body_collision_inactive()) {
+            if (p != NULL && floor == p->get_floor() && !p->is_body_collision_inactive()) {
                 VecCopy(&e->position, &p->position);
                 e->position.y = 10.0f;
                 e->rot_y = p->rotation.y;
@@ -885,8 +900,7 @@ void TRaderMapCore::gather_player_markers() {
             }
         } else if (team != 0) {
             p = get_player_by_client_id(i);
-            if (p != NULL && floor == p->get_floor() &&
-                team == p->pk_state.get_team() &&
+            if (p != NULL && floor == p->get_floor() && team == p->pk_state.get_team() &&
                 !p->is_body_collision_inactive()) {
                 VecCopy(&e->position, &p->position);
                 e->position.y = 10.0f;
@@ -1209,7 +1223,7 @@ void TRaderMapCore::create_heap(void) {
     s32 i;
     TRaderMapCore::map_heap = new THeap(0x1000, 0x20);
     for (i = 0; i < FLOOR_COUNT; i++) {
-        ((s16* *)&TRaderMapCore::floor_discovery_table)[i] = NULL;
+        ((s16 **)&TRaderMapCore::floor_discovery_table)[i] = NULL;
     }
 }
 
@@ -1221,9 +1235,9 @@ void TRaderMapCore::free_heap() {
 void TRaderMapCore::free_map_data() {
     s32 i;
     for (i = 17; i >= 0; i--) {
-        if (((s16* *)&TRaderMapCore::floor_discovery_table)[i] != NULL) {
-            TRaderMapCore::map_heap->heap_free(((s16* *)&TRaderMapCore::floor_discovery_table)[i]);
-            ((s16* *)&TRaderMapCore::floor_discovery_table)[i] = NULL;
+        if (((s16 **)&TRaderMapCore::floor_discovery_table)[i] != NULL) {
+            TRaderMapCore::map_heap->heap_free(((s16 **)&TRaderMapCore::floor_discovery_table)[i]);
+            ((s16 **)&TRaderMapCore::floor_discovery_table)[i] = NULL;
         }
     }
 }
@@ -1239,7 +1253,7 @@ s32 init_radar_floor_flags(s32 floor, RadarPieceInitMap *map) {
             piece->flags = *p;
         }
     } else {
-        saved = (s16 *) TRaderMapCore::map_heap->heap_zalloc((u32) map->count * 2);
+        saved = (s16 *)TRaderMapCore::map_heap->heap_zalloc((u32)map->count * 2);
         if (saved != NULL) {
             TRaderMapCore::floor_discovery_table[floor] = saved;
         } else {
@@ -1253,8 +1267,8 @@ s32 init_radar_floor_flags(s32 floor, RadarPieceInitMap *map) {
 }
 
 s32 TRaderMapCore::save_floor_discovery(int floor, RadarRegionMap *map) {
-    s16* saved = ((s16* *)&TRaderMapCore::floor_discovery_table)[floor];
-    s16* p;
+    s16 *saved = ((s16 **)&TRaderMapCore::floor_discovery_table)[floor];
+    s16 *p;
     RadarRegion *region;
     s32 i;
     if (saved != NULL) {
@@ -1281,11 +1295,13 @@ void TRaderMapCore::setup_overhead_projection(RadarMapViewState *view) {
     rotate_matrix_y(0, ANGLE_DEGREES(180) - view->camera.roll);
     rotate_vector_by_matrix(0, &up, &up);
     pop_matrix();
-    set_perspective_projection_from_fov((DEGREES_TO_ANGLE * radar_overhead_projection_scale), 1.1333334f, 1.0f, 10000.0f);
+    set_perspective_projection_from_fov((DEGREES_TO_ANGLE * radar_overhead_projection_scale), 1.1333334f, 1.0f,
+                                        10000.0f);
     set_camera_look_at(&eye, &at, &up);
 }
 
 #pragma fp_contract on
+
 void TRaderMapCore::set_view_scissor(int mode, const RadarScissorRect *rect) {
     u32 w;
     u32 h;
@@ -1299,9 +1315,10 @@ void TRaderMapCore::set_view_scissor(int mode, const RadarScissorRect *rect) {
         GXSetScissor(0, 0, 640, 480);
     }
 }
+
 #pragma fp_contract reset
 
-void TRaderMapCore::configure_viewport(const RadarViewportParameters* view) {
+void TRaderMapCore::configure_viewport(const RadarViewportParameters *view) {
     f32 offset_x;
     f32 offset_y;
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
@@ -1313,20 +1330,22 @@ void TRaderMapCore::configure_viewport(const RadarViewportParameters* view) {
 }
 
 void TRaderMapCore::show_radar() {
-    if ((void *) (*(u8 * *)&TRaderMapCore::instance) != NULL) {
-        ((TRaderMapCore *)(*(u8 * *)&TRaderMapCore::instance))->reset_counter();
-        ((TObject *)(*(u8 * *)&TRaderMapCore::instance))->allow_rendering();
+    if ((void *)(*(u8 **)&TRaderMapCore::instance) != NULL) {
+        ((TRaderMapCore *)(*(u8 **)&TRaderMapCore::instance))->reset_counter();
+        ((TObject *)(*(u8 **)&TRaderMapCore::instance))->allow_rendering();
     }
 }
 
 void TRaderMapCore::hide_radar() {
-    if ((void *) (*(u8 * *)&TRaderMapCore::instance) != NULL) {
-        ((TRaderMapCore *)(*(u8 * *)&TRaderMapCore::instance))->reset_counter();
-        ((TObject *)(*(u8 * *)&TRaderMapCore::instance))->disallow_rendering();
+    if ((void *)(*(u8 **)&TRaderMapCore::instance) != NULL) {
+        ((TRaderMapCore *)(*(u8 **)&TRaderMapCore::instance))->reset_counter();
+        ((TObject *)(*(u8 **)&TRaderMapCore::instance))->disallow_rendering();
     }
 }
 
-void TRaderMapCore::reset_counter() { this->target_player = 0; }
+void TRaderMapCore::reset_counter() {
+    this->target_player = 0;
+}
 
 s32 TRaderMapCore::should_show_map(void) {
     if ((is_split_screen_active() == 1) && !is_game_quest_active()) {
@@ -1336,7 +1355,7 @@ s32 TRaderMapCore::should_show_map(void) {
 }
 
 s32 TRaderMapCore::is_active() {
-    if ((void *) TRaderMapCore::instance != NULL) {
+    if ((void *)TRaderMapCore::instance != NULL) {
         if (((TRaderMapCore *)TRaderMapCore::instance)->m_flags & 0x10) {
             return 0;
         }

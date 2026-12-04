@@ -11,11 +11,11 @@ struct NJS_ARGB;
 
 // The door BML's models, named after their files.
 struct DoorModelSet {
-    NJS_OBJECT *body;          // taiki_fe_obj_doa_oya: the door, opened by motion 0
-    NJS_OBJECT *laser;         // taiki_fe_obj_doa_laz_oya: animated by motion 1
-    NJS_OBJECT *sign;          // fe_obj_doa_kanban: drawn in the door's label colour
-    NJS_OBJECT *signal_front;  // fs_obj_doa_shingo_omote
-    NJS_OBJECT *signal_back;   // fs_obj_doa_shingo_ura
+    NJS_OBJECT *body;         // taiki_fe_obj_doa_oya: the door, opened by motion 0
+    NJS_OBJECT *laser;        // taiki_fe_obj_doa_laz_oya: animated by motion 1
+    NJS_OBJECT *sign;         // fe_obj_doa_kanban: drawn in the door's label colour
+    NJS_OBJECT *signal_front; // fs_obj_doa_shingo_omote
+    NJS_OBJECT *signal_back;  // fs_obj_doa_shingo_ura
 };
 
 struct TObjDoor : public TObjCollidable {
@@ -63,7 +63,8 @@ struct TObjDoor : public TObjCollidable {
     static DoorModelSet model_resource_ptrs;
     static NJS_TEXLIST *resource_param;
 };
-LAYOUT_ASSERT(TObjDoor_size, sizeof(TObjDoor)==0xD4);
+
+LAYOUT_ASSERT(TObjDoor_size, sizeof(TObjDoor) == 0xD4);
 // Set by the quest opcode masterkey_on; doors then run in state 0.
 extern s32 door_masterkey_on;
 // 1 when no player on this floor is within radius of the door (expect_clear 1), or when one is (expect_clear 0).

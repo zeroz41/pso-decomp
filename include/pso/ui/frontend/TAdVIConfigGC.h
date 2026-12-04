@@ -35,13 +35,13 @@ struct WarpPartyCheck {
     s32 get_all_in_range();
     void update_visibility();
     f32 radius_sq;
-    s32 member_count;      // count_members() when the window was last built
+    s32 member_count; // count_members() when the window was last built
     Vec center;
     s32 all_in_range;
     s32 any_in_range;
-    s32 confirmed_mask;    // in_range_mask of the last pass that left someone out
-    s32 in_range_mask;     // bit per client
-    TWindowCheckBox *win;  // the player-name check boxes
+    s32 confirmed_mask;   // in_range_mask of the last pass that left someone out
+    s32 in_range_mask;    // bit per client
+    TWindowCheckBox *win; // the player-name check boxes
     char names[4][24];
 };
 

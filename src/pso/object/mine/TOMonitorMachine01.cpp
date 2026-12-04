@@ -16,8 +16,8 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/player/LocalClientId.h"
 
-const char *bm_fs_obj_monitor_model_names[] = {"fs_obj_monitor.gj", NULL};
-const char *bm_fs_obj_monitor_motion_names[] = {NULL};
+const char *bm_fs_obj_monitor_model_names[] = { "fs_obj_monitor.gj", NULL };
+const char *bm_fs_obj_monitor_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_monitor_resource_descriptor = {
     "bm_fs_obj_monitor.bml", bm_fs_obj_monitor_model_names, bm_fs_obj_monitor_motion_names, 1, 0,
 };

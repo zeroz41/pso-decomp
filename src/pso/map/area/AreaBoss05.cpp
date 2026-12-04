@@ -16,7 +16,8 @@
 
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 void (*gryphon_area_cleanup_callbacks[2])(void) = {
-    cleanup_boss5_pillars, cleanup_pillar_demo,
+    cleanup_boss5_pillars,
+    cleanup_pillar_demo,
 };
 
 s32 init_gryphon_area(void) {

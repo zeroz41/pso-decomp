@@ -28,27 +28,32 @@
 const char *TWindowShortCut::class_name = "TWindowShortCut";
 
 ShortCutWindowLayout window_short_cut_layout_entries = {
-    11, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-    {3, {100.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0x40, ":"},
-    {6, {112.0f, 0.0f}, {18.0f, 18.0f}, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4},
-    {6, {130.0f, 0.0f}, {18.0f, 18.0f}, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4},
-    {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-    {3, {100.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0x40, ":"},
-    {6, {112.0f, 20.0f}, {18.0f, 18.0f}, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4},
-    {3, {130.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-    {3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-    {3, {100.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0x40, ":"},
-    {3, {112.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
+    11,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { 3, { 100.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
+    { 6, { 112.0f, 0.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { 6, { 130.0f, 0.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { 3, { 100.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
+    { 6, { 112.0f, 20.0f }, { 18.0f, 18.0f }, 0.0f, 0.0f, 0.5f, -1, &hud_texlist, 1, 4 },
+    { 3, { 130.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+    { 3, { 100.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, ":" },
+    { 3, { 112.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
 };
 WindowDescriptor window_short_cut_layout = {
-    {405.0f, 188.0f}, 50100.0f, &window_short_cut_layout_entries, 0x63,
+    { 405.0f, 188.0f },
+    50100.0f,
+    &window_short_cut_layout_entries,
+    0x63,
 };
 
 // Icon sprite of each shortcut kind, indexed by kind - 1: text, word select, symbol chat.
-static const u8 shortcut_kind_sprites[] = {0x12, 0x10, 0x11};
+static const u8 shortcut_kind_sprites[] = { 0x12, 0x10, 0x11 };
 
-TWindowShortCut::TWindowShortCut(const NJS_POINT2 *position, s32 index, s32 *chat_shortcut) : TWindowBase((u8 *)&window_short_cut_layout, (s16)4, (u8 *)position) {
+TWindowShortCut::TWindowShortCut(const NJS_POINT2 *position, s32 index, s32 *chat_shortcut)
+    : TWindowBase((u8 *)&window_short_cut_layout, (s16)4, (u8 *)position) {
     WindowHeading *heading;
     m_name = TWindowShortCut::class_name;
     heading = new WindowHeading(TWindowSubStatusDisp::get_message_10(53), this->client_index);
@@ -72,7 +77,12 @@ TWindowShortCut::~TWindowShortCut() {
     delete this->heading;
 }
 
-void TWindowShortCut::run_task() { this->heading->update(); update_window(); update_fade(); update_window_entry_list(&entry_list); }
+void TWindowShortCut::run_task() {
+    this->heading->update();
+    update_window();
+    update_fade();
+    update_window_entry_list(&entry_list);
+}
 
 void TWindowShortCut::render() {
     WindowDrawContext *ctx;
@@ -176,4 +186,5 @@ void TWindowShortCut::show_shortcut(s32 index, s32 *shortcut) {
     }
     }
 }
+
 #pragma pop

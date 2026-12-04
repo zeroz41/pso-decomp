@@ -7,7 +7,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/object/base/EntityId.h"
 const char multi_confirm_texture_archive_name[] = "f064_multiconfirm";
-NJS_TEXNAME multi_confirm_texture_entries[1] = {{(char *)multi_confirm_texture_archive_name, 0, {0}}};
+NJS_TEXNAME multi_confirm_texture_entries[1] = { { (char *)multi_confirm_texture_archive_name, 0, { 0 } } };
 __declspec(section ".data") NJS_TEXLIST multi_confirm_texture_descriptor = { multi_confirm_texture_entries, 1 };
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
@@ -19,7 +19,11 @@ __declspec(section ".data") NJS_TEXLIST multi_confirm_texture_descriptor = { mul
 NJS_TEXLIST *multi_confirm_texture_list;
 
 const char *TAdMultiOkGC::name = "TAdMultiOkGC";
-void load_multi_confirm_textures(void) { multi_confirm_texture_list = &multi_confirm_texture_descriptor; load_streamed_prs_texture(multi_confirm_texture_archive_name, &multi_confirm_texture_descriptor); }
+
+void load_multi_confirm_textures(void) {
+    multi_confirm_texture_list = &multi_confirm_texture_descriptor;
+    load_streamed_prs_texture(multi_confirm_texture_archive_name, &multi_confirm_texture_descriptor);
+}
 
 void free_multi_confirm_textures(void) {
     if (multi_confirm_texture_list != NULL) {
@@ -29,6 +33,7 @@ void free_multi_confirm_textures(void) {
 }
 
 #pragma fp_contract on
+
 TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(parent) {
     TAdMultiOkRow rows[11] = { 136.0f, 332.0f, 304.0f, 85.0f, 332.0f, 203.0f, 60.0f, 332.0f, 152.0f };
     u32 colors[12] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF };
@@ -80,6 +85,7 @@ TAdMultiOkGC::TAdMultiOkGC(TObject *parent, TAdMultiOkSetup *setup) : TObject(pa
         }
     }
 }
+
 #pragma fp_contract reset
 
 TAdMultiOkGC::~TAdMultiOkGC() {}
@@ -115,6 +121,7 @@ void TAdMultiOkGC::handle_player_buttons(int i) {
 }
 
 #pragma fp_contract on
+
 void TAdMultiOkGC::update_entry_animation(int index) {
     s32 i;
     s32 d;
@@ -145,6 +152,7 @@ void TAdMultiOkGC::update_entry_animation(int index) {
         }
     }
 }
+
 #pragma fp_contract reset
 
 void TAdMultiOkGC::render() {
@@ -159,6 +167,7 @@ void TAdMultiOkGC::render() {
 }
 
 #pragma fp_contract on
+
 void TAdMultiOkGC::draw_entry(int index) {
     s32 i;
     f32 base;
@@ -176,14 +185,18 @@ void TAdMultiOkGC::draw_entry(int index) {
         end_screen_draw();
     }
 }
+
 #pragma fp_contract reset
 
 s32 TAdMultiOkGC::are_all_entries_finished() {
     s32 i;
     for (i = 0; i < m_count; i++) {
-        if (!(m_entries[i].flags & 4)) return 0;
+        if (!(m_entries[i].flags & 4))
+            return 0;
     }
     return 1;
 }
 
-int TAdMultiOkGC::multi_confirm_cancel_requested() { return m_flags & 1; }
+int TAdMultiOkGC::multi_confirm_cancel_requested() {
+    return m_flags & 1;
+}

@@ -54,8 +54,8 @@
 #pragma dont_inline off
 
 const char *boss6_mag_name = "TBoss6Mag";
-const TBoss6MagEmitter TBoss6Mag::effect_emitter_id_table[4] = { {555, -1}, {556, -1}, {537, -1}, {542, 0} };
-extern const ModelNodePositionEntry boss6_mag_capture_nodes[2] = {{3}, {-1}};
+const TBoss6MagEmitter TBoss6Mag::effect_emitter_id_table[4] = { { 555, -1 }, { 556, -1 }, { 537, -1 }, { 542, 0 } };
+extern const ModelNodePositionEntry boss6_mag_capture_nodes[2] = { { 3 }, { -1 } };
 extern const TBoss6MagTarget boss6_mag_initial_target = { NO_ENTITY_ID, 1 };
 extern const TBoss6MagMotion boss6_type2_zero_vec3_block = { 0 };
 extern const TBoss6MagMotionTrack boss6_type2_initial_state = { NULL, 0.0f, 0.0f, 0.0f, 0.06666667f, NULL, 0.0f };
@@ -65,14 +65,11 @@ CollisionBody TBoss6Mag::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x807B, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 TBoss6MagMotionEntry boss6_type2_motion_table[5] = {
-    {0, 0, 54, 0.8f},
-    {0, 1, 49, 0.8f},
-    {2, 3, 3, 0.4f},
-    {0, 3, 50, 0.4f},
-    {2, 0, 12, 0.5f},
+    { 0, 0, 54, 0.8f }, { 0, 1, 49, 0.8f }, { 2, 3, 3, 0.4f }, { 0, 3, 50, 0.4f }, { 2, 0, 12, 0.5f },
 };
 __declspec(section ".data") TBoss6Mag *TBoss6Mag::instance_slots[2] = {
-    NULL, NULL,
+    NULL,
+    NULL,
 };
 
 TBoss6Mag *TBoss6Type2::create_mag(TBoss6MagSpawnParams *params) {
@@ -192,7 +189,9 @@ void TBoss6Mag::run_task() {
     }
 }
 
-void TBoss6Mag::render() { render_body_effects(); }
+void TBoss6Mag::render() {
+    render_body_effects();
+}
 
 void TBoss6Mag::spawn_trap_by_stat() {
     s32 sound_id;
@@ -269,7 +268,8 @@ f32 TBoss6Mag::receive_physical_attack(TObjChara *attacker, f32 scale) {
     return 0.0f;
 }
 
-f32 TBoss6Mag::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision, s32 tech, s32 flags) {
+f32 TBoss6Mag::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision,
+                                     s32 tech, s32 flags) {
     while (attackable == 0) {
         if (payload.kind != 20 && TObjEneDD::query_teammate_state() == 0) {
             return 0.0f;
@@ -360,7 +360,8 @@ void TBoss6Mag::change_motion(s32 motion) {
         motion_state.index = motion;
         row = motion * sizeof(TBoss6MagMotionEntry);
         motion_state.mode = ((TBoss6MagMotionEntry *)((u8 *)boss6_type2_motion_table + row))->mode;
-        bml_motion = get_bml_motion(scene_archive, ((TBoss6MagMotionEntry *)((u8 *)boss6_type2_motion_table + row))->motion);
+        bml_motion =
+            get_bml_motion(scene_archive, ((TBoss6MagMotionEntry *)((u8 *)boss6_type2_motion_table + row))->motion);
         motion_state.track.blend = motion_state.track.blend_step;
         motion_state.track.prev_motion = motion_state.track.motion;
         motion_state.track.prev_frame = motion_state.track.frame;
@@ -369,6 +370,7 @@ void TBoss6Mag::change_motion(s32 motion) {
         motion_state.track.frame = 0.0f;
     }
 }
+
 #pragma pop
 
 void TBoss6Mag::draw_model_motion_blend() {
@@ -424,6 +426,7 @@ void TBoss6Mag::decay_glow_and_calc_hp_ratio() {
     }
     hp_ratio = (f32)hp / (f32)referenceHp;
 }
+
 #pragma pop
 
 void TBoss6Mag::init_segment_angle_range() {
@@ -503,7 +506,6 @@ s32 TBoss6Mag::snap_to_shoulder() {
     rotation.y = t;
     return 1;
 }
-
 
 s32 TBoss6Mag::fly_toward_target() {
     Vec tgt;
@@ -626,6 +628,7 @@ void TBoss6Mag::turn_toward_target() {
     rotation.y = step_angle_toward(rotation.y, yaw, turn);
     rotation.x = approach_angle_limited(rotation.x, pitch, 0x1B4);
 }
+
 #pragma fp_contract reset
 
 void TBoss6Mag::apply_random_drift() {
@@ -657,7 +660,8 @@ void TBoss6Mag::send_mine_targets() {
     s32 ang;
     f32 r;
     for (i = 0; i < ARRAY_COUNT(boss6_mag_mine_spread_angles); i++) {
-        ang = rotation.y + boss6_mag_mine_spread_angles[i] + (s32)(4096.0f * FUSED_SUB_MUL(0.5f, 1.0f / 32768.0f, (f32)rand()));
+        ang = rotation.y + boss6_mag_mine_spread_angles[i] +
+              (s32)(4096.0f * FUSED_SUB_MUL(0.5f, 1.0f / 32768.0f, (f32)rand()));
         r = __fmadds(40.0f, (1.0f / 32768.0f) * (f32)rand(), 80.0f);
         p = &pts[i];
         VecCopy(p, &node_positions[0]);
@@ -668,6 +672,7 @@ void TBoss6Mag::send_mine_targets() {
     }
     send_6xAD_grid_positions(index, pts, 3);
 }
+
 #pragma fp_contract reset
 
 void TBoss6Mag::set_mine_targets_by_index(s32 index, Vec *points, s32 count) {
@@ -747,7 +752,6 @@ s32 TBoss6Mag::is_action_ready() {
     return 0;
 }
 
-
 s32 TBoss6Mag::is_target_in_front_range() {
     TObjPlayer *player = NULL;
     if (chase_target.client_id != NO_ENTITY_ID) {
@@ -761,7 +765,8 @@ s32 TBoss6Mag::is_target_in_front_range() {
     a.y = 0.0f;
     Vec b = node_positions[0];
     if (0.0f == ramp.aim) {
-        if (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(a.x - b.x, a.z - b.z))) > ANGLE_DEGREES(45)) {
+        if (angle_difference_abs(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(a.x - b.x, a.z - b.z))) >
+            ANGLE_DEGREES(45)) {
             return 0;
         }
     }
@@ -1021,7 +1026,6 @@ void TBoss6Mag::destroy_part_object(s32 index) {
 
 s32 TBoss6Mag::is_phase_active() {
     switch (action) {
-
     case 4:
     case 5:
         return 0;
@@ -1029,10 +1033,20 @@ s32 TBoss6Mag::is_phase_active() {
     return 1;
 }
 
-void TBoss6Mag::set_anim_frame(TBoss6Mag *partner) { this->partner = partner; }
+void TBoss6Mag::set_anim_frame(TBoss6Mag *partner) {
+    this->partner = partner;
+}
 
-void TBoss6Mag::set_target_nodes(u32 flags, s32 variant) { target_attribute_mask = flags; segment_variant = variant; update_segment_angles(); }
+void TBoss6Mag::set_target_nodes(u32 flags, s32 variant) {
+    target_attribute_mask = flags;
+    segment_variant = variant;
+    update_segment_angles();
+}
 
-void TBoss6Mag::set_chase_target_client(u16 client_id) { chase_target.client_id = client_id; }
+void TBoss6Mag::set_chase_target_client(u16 client_id) {
+    chase_target.client_id = client_id;
+}
 
-void TBoss6Mag::set_on_shoulder(s32 on_shoulder) { chase_target.on_shoulder = on_shoulder; }
+void TBoss6Mag::set_on_shoulder(s32 on_shoulder) {
+    chase_target.on_shoulder = on_shoulder;
+}

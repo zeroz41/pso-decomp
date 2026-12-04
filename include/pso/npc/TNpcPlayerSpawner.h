@@ -14,11 +14,12 @@ public:
     virtual void run_task();
     Vec position;
     s32 heading;
-    int load_state;  // request_file_read status, 1 once loaded
+    int load_state; // request_file_read status, 1 once loaded
     u16 slot;
-    s32 record;      // TNpcPlayer::build_npc_player_record argument
-    s32 mode;        // 1: injured pose and quest control flag
+    s32 record; // TNpcPlayer::build_npc_player_record argument
+    s32 mode;   // 1: injured pose and quest control flag
 };
+
 LAYOUT_ASSERT(TNpcPlayerSpawner_size, sizeof(TNpcPlayerSpawner) == 0x3C);
 
 #endif

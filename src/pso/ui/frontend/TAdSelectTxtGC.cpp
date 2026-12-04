@@ -18,15 +18,15 @@
 // The select screen's text textures, English set then Japanese set. inferred: names from the f256_selectgamen_*
 // texture files they list; load_select_gamen_texture picks a set by current_language (0 = Japanese).
 static NJS_TEXNAME select_gamen_eng_texture_names[2] = {
-    {"f256_selectgamen_a_eng", 0, 0},
-    {"f256_selectgamen_b_eng", 0, 0},
+    { "f256_selectgamen_a_eng", 0, 0 },
+    { "f256_selectgamen_b_eng", 0, 0 },
 };
-static NJS_TEXLIST select_gamen_eng_texture_list = {select_gamen_eng_texture_names, 2};
+static NJS_TEXLIST select_gamen_eng_texture_list = { select_gamen_eng_texture_names, 2 };
 static NJS_TEXNAME select_gamen_texture_names[2] = {
-    {"f256_selectgamen_a", 0, 0},
-    {"f256_selectgamen_b", 0, 0},
+    { "f256_selectgamen_a", 0, 0 },
+    { "f256_selectgamen_b", 0, 0 },
 };
-static NJS_TEXLIST select_gamen_texture_list = {select_gamen_texture_names, 2};
+static NJS_TEXLIST select_gamen_texture_list = { select_gamen_texture_names, 2 };
 // inferred: same <Class>__class_name pattern as the other frontend tasks
 const char *TAdSelectTxtGC::class_name = "TAdSelectTxtGC";
 
@@ -35,11 +35,11 @@ extern const s32 current_language;
 
 void load_select_gamen_texture() {
     update_menu_cursor();
-    const char *texture_files[5] = {"f256_selectgamen_a", "f256_selectgamen_a_eng", "f256_selectgamen_a_eng",
-                                    "f256_selectgamen_a_eng", "f256_selectgamen_a_eng"};
-    NJS_TEXLIST *texture_lists[5] = {&select_gamen_texture_list, &select_gamen_eng_texture_list,
-                                     &select_gamen_eng_texture_list, &select_gamen_eng_texture_list,
-                                     &select_gamen_eng_texture_list};
+    const char *texture_files[5] = { "f256_selectgamen_a", "f256_selectgamen_a_eng", "f256_selectgamen_a_eng",
+                                     "f256_selectgamen_a_eng", "f256_selectgamen_a_eng" };
+    NJS_TEXLIST *texture_lists[5] = { &select_gamen_texture_list, &select_gamen_eng_texture_list,
+                                      &select_gamen_eng_texture_list, &select_gamen_eng_texture_list,
+                                      &select_gamen_eng_texture_list };
     NJS_TEXLIST *list = texture_lists[current_language];
     ad_select_text_texture_handle = list;
     load_streamed_prs_texture(texture_files[current_language], list);
@@ -89,10 +89,18 @@ void TAdSelectTxtGC::reset_slots(TAdSelectTxtLayout *layout, s32 value) {
     init_slot_entries(layout, value);
 }
 
-void TAdSelectTxtGC::render() {  }
-s32 TObjPlayer::get_control_role() { return control_role; }
+void TAdSelectTxtGC::render() {}
 
-void PlayerGuildCardTag::clear() { tag0 = 0; tag1 = 0; tag2 = 0; guildcard_number = 0; }
+s32 TObjPlayer::get_control_role() {
+    return control_role;
+}
+
+void PlayerGuildCardTag::clear() {
+    tag0 = 0;
+    tag1 = 0;
+    tag2 = 0;
+    guildcard_number = 0;
+}
 
 void player_stats::clear() {
     stats.dfp = 0;

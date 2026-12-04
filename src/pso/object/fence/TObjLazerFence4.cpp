@@ -34,22 +34,22 @@
 #include "pso/object/base/ActorCollision.h"
 #include "ArrayCount.h"
 
-const u16 lazer_fence4_color_slots[] = {0, 1, 2, 3};
+const u16 lazer_fence4_color_slots[] = { 0, 1, 2, 3 };
 
 CollisionBody laser_fence4_collision_body_sets[2][5] = {
     {
-        {{0.0f, 0.0f, 0.0f}, 24.0f, 24.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{20.0f, 0.0f, 20.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{20.0f, 0.0f, -20.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{-20.0f, 0.0f, 20.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{-20.0f, 0.0f, -20.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
+        { { 0.0f, 0.0f, 0.0f }, 24.0f, 24.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { 20.0f, 0.0f, 20.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { 20.0f, 0.0f, -20.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { -20.0f, 0.0f, 20.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { -20.0f, 0.0f, -20.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
     },
     {
-        {{0.0f, 0.0f, 0.0f}, 33.0f, 33.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{30.0f, 0.0f, 30.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{30.0f, 0.0f, -30.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{-30.0f, 0.0f, 30.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{-30.0f, 0.0f, -30.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
+        { { 0.0f, 0.0f, 0.0f }, 33.0f, 33.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { 30.0f, 0.0f, 30.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { 30.0f, 0.0f, -30.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { -30.0f, 0.0f, 30.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { -30.0f, 0.0f, -30.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
     },
 };
 
@@ -89,7 +89,6 @@ void *TObjLazerFence4::create(ObjectSetData *set_data) {
 extern "C" {
 
 void TObjLazerFence4::run_task() {
-
     switch (this->state) {
     case 0:
         wait_for_switch();
@@ -101,7 +100,6 @@ void TObjLazerFence4::run_task() {
 }
 
 void TObjLazerFence4::render() {
-
     if (this->update_object_view_visibility(300.0f, 60.0f) != 0) {
         switch (this->state) {
         case 0:
@@ -133,23 +131,21 @@ void TObjLazerFence4::reset_if_door_closed() {
 }
 
 void TObjLazerFence4::draw_model() {
-  s32 i;
-  i = 0;
-  do
-  {
-    set_ginja_model_texture_slot(beam_nodes[i], color_slot);
-    i += 1;
-  }
-  while (i < ARRAY_COUNT(beam_nodes));
-  set_texture_list(lazer_fence_norm_texture_list);
-  push_matrix();
-  post_translate_matrix(&this->position.x);
-  rotate_matrix_y(0, this->rotation.y);
-  draw_ginja_object(this->post_model);
-  begin_effect_render();
-  draw_ginja_model_with_motion(this->beam_model, motion, animation_frame);
-  end_effect_render();
-  pop_matrix();
+    s32 i;
+    i = 0;
+    do {
+        set_ginja_model_texture_slot(beam_nodes[i], color_slot);
+        i += 1;
+    } while (i < ARRAY_COUNT(beam_nodes));
+    set_texture_list(lazer_fence_norm_texture_list);
+    push_matrix();
+    post_translate_matrix(&this->position.x);
+    rotate_matrix_y(0, this->rotation.y);
+    draw_ginja_object(this->post_model);
+    begin_effect_render();
+    draw_ginja_model_with_motion(this->beam_model, motion, animation_frame);
+    end_effect_render();
+    pop_matrix();
 }
 
 void TObjLazerFence4::draw() {
@@ -197,5 +193,4 @@ s32 TObjLazerFence4::update_object_view_visibility(f32 far_depth, f32 radius) {
     }
     return TObjBase::update_object_view_visibility(far_depth, radius);
 }
-
 }

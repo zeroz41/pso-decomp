@@ -25,6 +25,7 @@ public:
     static void set_fade_alpha(f32 alpha);
     static void end_fade();
 };
+
 LAYOUT_ASSERT(TEquippedWeaponDrawTask_size, sizeof(TEquippedWeaponDrawTask) == 0x1C);
 
 #endif

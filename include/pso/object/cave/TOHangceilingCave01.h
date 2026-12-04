@@ -5,8 +5,7 @@
 
 struct ObjectSetData;
 
-struct TOHangceilingCave01
-{
+struct TOHangceilingCave01 {
     static void destroy_instance();
     static void *create(ObjectSetData *set_data);
 };

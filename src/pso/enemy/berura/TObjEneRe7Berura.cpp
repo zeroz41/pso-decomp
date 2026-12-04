@@ -61,24 +61,24 @@
 extern "C" {
 player_stats *re7_berura_stat_handle_table[1];
 ActorParamBlock *re7_berura_shared_object_handles[1];
-void * re7_berura_handler_table_a[1];
-BmlResource * re7_berura_shared_resource;
+void *re7_berura_handler_table_a[1];
+BmlResource *re7_berura_shared_resource;
 s32 re7_berura_demo_state;
 // the render flags demo_frame_callback/advance_state save while one node draws with 0x8000 cleared (name inferred)
 s32 berura_node_saved_render_flags;
-Vec * re7_berura_demo_camera_ptr;
+Vec *re7_berura_demo_camera_ptr;
 s32 berura_demo_flag;
 s32 re7_berura_demo_flag;
-MaterialShadeFade * re7_berura_demo_target;
-u8 * re7_berura_static_buffer;
-s32 * berura_node_matrix_ptr_a;
-s16 * berura_node_matrix_ptr_b;
+MaterialShadeFade *re7_berura_demo_target;
+u8 *re7_berura_static_buffer;
+s32 *berura_node_matrix_ptr_a;
+s16 *berura_node_matrix_ptr_b;
 StripBufferPair *belra_uv_animation_buffer;
 s32 berura_attack_node_range_start;
 s32 berura_attack_node_range_end;
 GC_Mtx *re7_berura_node_matrix_cursor;
-Vec * berura_attack_node_vec_ptr;
-SampledMotionPoints * belra_trail_buffer;
+Vec *berura_attack_node_vec_ptr;
+SampledMotionPoints *belra_trail_buffer;
 extern TObjMotionAction re7_berura_animation_definitions[];
 }
 
@@ -88,25 +88,26 @@ extern const NpcAnimationBinding ene_re7_berura_attack_def;
 // The lobby table ids load_static_resources registers: base stats
 // (register_boss), resistances (register_object), lobby parameters
 // (dispatch_shared_handler_a); see TObjEneDD::reset_hp. Names inferred.
-const s32 berura_base_stat_ids[1] = {14};
-const s32 berura_resist_stat_ids[1] = {14};
-const s32 berura_lobby_param_ids[1] = {14};
+const s32 berura_base_stat_ids[1] = { 14 };
+const s32 berura_resist_stat_ids[1] = { 14 };
+const s32 berura_lobby_param_ids[1] = { 14 };
 
-EnemyMoveParams berura_init_params = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};
+EnemyMoveParams berura_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 
 // the collision body init_enemy hands init_model (name inferred)
 CollisionBody berura_collision_body = {
-    {0.0f, 0.0f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f,
+    { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f,
 };
 
 const char *bm_ene_re7_berura_model_names[2] = {
-    "re7_b_bell_body.nj", NULL,
+    "re7_b_bell_body.nj",
+    NULL,
 };
 
 const char *bm_ene_re7_berura_motion_names[9] = {
-    "attack_re7_b_body.njm", "damege_re7_b_body.njm", "die_re7_b_body.njm", "lattack_re7_b_body.njm",
-    "memai_re7_b_body.njm", "rattack_re7_b_body.njm", "wait_re7_b_body.njm", "walk_re7_b_body.njm",
-    NULL,
+    "attack_re7_b_body.njm",  "damege_re7_b_body.njm", "die_re7_b_body.njm",
+    "lattack_re7_b_body.njm", "memai_re7_b_body.njm",  "rattack_re7_b_body.njm",
+    "wait_re7_b_body.njm",    "walk_re7_b_body.njm",   NULL,
 };
 
 BmlResourceDescriptor ene_berura_bml_descriptor = {
@@ -117,22 +118,17 @@ BmlResourceDescriptor ene_berura_bml_descriptor = {
 const char *re7_berura_name = "TObjEneRe7Berura";
 
 TObjMotionAction re7_berura_animation_definitions[8] = {
-    {MOTION_MODE_LOOP, 0, 6, 0.8f, 0},
-    {MOTION_MODE_LOOP, 0, 7, 0.8f, 0},
-    {MOTION_MODE_ONCE, 0, 0, 0.8f, 0},
-    {MOTION_MODE_CHAIN, 0, 3, 0.8f, 0},
-    {MOTION_MODE_CHAIN, 0, 5, 0.8f, 0},
-    {MOTION_MODE_LOOP, 0, 4, 0.8f, 0},
-    {MOTION_MODE_ONCE, 0, 1, 0.8f, 0},
-    {MOTION_MODE_ONCE, 0, 2, 0.8f, 0},
+    { MOTION_MODE_LOOP, 0, 6, 0.8f, 0 },  { MOTION_MODE_LOOP, 0, 7, 0.8f, 0 },  { MOTION_MODE_ONCE, 0, 0, 0.8f, 0 },
+    { MOTION_MODE_CHAIN, 0, 3, 0.8f, 0 }, { MOTION_MODE_CHAIN, 0, 5, 0.8f, 0 }, { MOTION_MODE_LOOP, 0, 4, 0.8f, 0 },
+    { MOTION_MODE_ONCE, 0, 1, 0.8f, 0 },  { MOTION_MODE_ONCE, 0, 2, 0.8f, 0 },
 };
 
 const NpcAnimationBinding ene_re7_berura_attack_def = { NULL, re7_berura_animation_definitions, 0, 1, 9 };
 
 // the scale render hands draw_ground_shadow (name inferred)
-extern const Vec berura_shadow_scale = {2.0f, 1.0f, 2.0f};
+extern const Vec berura_shadow_scale = { 2.0f, 1.0f, 2.0f };
 
-f32 re7_berura_zero_vector[3];  // zeroed by the resource loader, never read
+f32 re7_berura_zero_vector[3]; // zeroed by the resource loader, never read
 AttackParams *re7_berura_attack_stat_handles[2];
 TObjEneRe7BeruraPart re7_berura_detached_part_states[2];
 
@@ -186,7 +182,8 @@ void TObjEneRe7Berura::load_static_resources() {
     re7_berura_detached_part_states[1].launch_frame = 29.0f;
     for (i = 0; i < 2; i++) {
         TObjEneRe7BeruraPart *e = &re7_berura_detached_part_states[i];
-        NJS_MOTION *ent = re7_berura_shared_resource->motions[re7_berura_animation_definitions[e->action].motion].motion;
+        NJS_MOTION *ent =
+            re7_berura_shared_resource->motions[re7_berura_animation_definitions[e->action].motion].motion;
         set_motion_packed_rotation();
         bind_motion_context(ent, e->launch_frame);
         TObjEneRe7Berura::capture_arm_matrices(m, e);
@@ -223,7 +220,10 @@ void TObjEneRe7Berura::load_static_resources() {
     }
     vecs[0].x = 10.0f;
     vecs[2].x = 10.0f;
-    sampled->sample((NJS_OBJECT *)re7_berura_shared_resource->models->model, (NJS_MOTION *)re7_berura_shared_resource->motions[re7_berura_animation_definitions[2].motion].motion, pair, vecs);
+    sampled->sample(
+        (NJS_OBJECT *)re7_berura_shared_resource->models->model,
+        (NJS_MOTION *)re7_berura_shared_resource->motions[re7_berura_animation_definitions[2].motion].motion, pair,
+        vecs);
     for (i = 0; i < 1; i++) {
         re7_berura_stat_handle_table[i] = register_boss(berura_base_stat_ids[i]);
     }
@@ -239,7 +239,8 @@ void TObjEneRe7Berura::load_static_resources() {
     {
         NpcAnimationBinding atk = ene_re7_berura_attack_def;
         atk.motions = re7_berura_shared_resource->motions;
-        TObjNpcEnemy::register_animated_chunk(0x15, re7_berura_shared_resource->models->model, re7_berura_shared_resource->models->texlist, &atk, 8.0f, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0x15, re7_berura_shared_resource->models->model,
+                                              re7_berura_shared_resource->models->texlist, &atk, 8.0f, 0.0f);
     }
 }
 
@@ -286,8 +287,8 @@ void TObjEneRe7Berura::init_enemy() {
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(re7_berura_stat_handle_table[re7_berura_base_stat_rows[0]],
-        re7_berura_attack_stat_handles[re7_berura_attack_stat_rows[0]],
-        re7_berura_shared_object_handles[re7_berura_resist_stat_rows[0]]);
+             re7_berura_attack_stat_handles[re7_berura_attack_stat_rows[0]],
+             re7_berura_shared_object_handles[re7_berura_resist_stat_rows[0]]);
     add_dark_attribute();
     movementParameters = &berura_init_params;
     initialize_enemy_state(37);
@@ -357,14 +358,14 @@ void TObjEneRe7Berura::run_task() {
     if (update_status_effects() != 4) {
         update_action_state();
         texture_scroll = texture_scroll + texture_scroll_speed;
-        texture_scroll = (u8) texture_scroll;
+        texture_scroll = (u8)texture_scroll;
     }
     update_collision_center();
     submit_default_cursor_candidate();
     render_minimap_dot();
 }
 
-void TObjEneRe7Berura::refresh_target() {  }
+void TObjEneRe7Berura::refresh_target() {}
 
 void TObjEneRe7Berura::run_death_reaction() {
     if (mode != 11) {
@@ -373,16 +374,16 @@ void TObjEneRe7Berura::run_death_reaction() {
 }
 
 void TObjEneRe7Berura::run_hit_reaction() {
-    if ((status_flags & 4) || ((s32) (referenceHp - hp) < (s32) ((s16) hpmax / 5))) {
+    if ((status_flags & 4) || ((s32)(referenceHp - hp) < (s32)((s16)hpmax / 5))) {
         clear_attack_receipts();
         return;
     }
-    if ((s16) mode != 10) {
+    if ((s16)mode != 10) {
         transition_enemy_state(10);
     }
 }
 
-void TObjEneRe7Berura::run_miss_reaction() {  }
+void TObjEneRe7Berura::run_miss_reaction() {}
 
 void TObjEneRe7Berura::update_collision_center() {
     body_center.x = position.x;
@@ -395,7 +396,7 @@ void TObjEneRe7Berura::update_body_colliders() {
     bodies->offset.y = body_center.y - position.y;
 }
 
-void TObjEneRe7Berura::apply_parameters() {  }
+void TObjEneRe7Berura::apply_parameters() {}
 
 s32 TObjEneRe7Berura::acquire_target_in_view() {
     Vec v;
@@ -421,8 +422,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
             subtract_vector(&v, &body_center);
             v.y = 0.0f;
             d = normalize_vector_xz((&v));
-            if (d < 400.0f && d > best &&
-                __fmadds(s, v.x, c * v.z) > limit &&
+            if (d < 400.0f && d > best && __fmadds(s, v.x, c * v.z) > limit &&
                 csnLookAt(&body_center, &p->body_center) == 0) {
                 id = p->get_entity_id();
                 best = d;
@@ -456,7 +456,8 @@ s32 TObjEneRe7Berura::collect_node_matrices(NJS_OBJECT *obj, s32 idx) {
             berura_attack_node_vec_ptr->z += 20.0f;
             get_current_matrix(&m);
             push_matrix_from(identity_matrix);
-            translate_matrix(0, -berura_attack_node_vec_ptr->x, -berura_attack_node_vec_ptr->y, -berura_attack_node_vec_ptr->z);
+            translate_matrix(0, -berura_attack_node_vec_ptr->x, -berura_attack_node_vec_ptr->y,
+                             -berura_attack_node_vec_ptr->z);
             ::concat_matrix(NULL, m);
             get_current_matrix(&m);
             pop_matrix();
@@ -592,11 +593,15 @@ void TObjEneRe7Berura::destroy_parts() {
 }
 
 void TObjEneRe7Berura::reload_stats_from_tables() {
-    this->reload_stats_keep_hp_tp(re7_berura_stat_handle_table[re7_berura_base_stat_rows[1]], re7_berura_attack_stat_handles[re7_berura_attack_stat_rows[1]], re7_berura_shared_object_handles[re7_berura_resist_stat_rows[1]]);
+    this->reload_stats_keep_hp_tp(re7_berura_stat_handle_table[re7_berura_base_stat_rows[1]],
+                                  re7_berura_attack_stat_handles[re7_berura_attack_stat_rows[1]],
+                                  re7_berura_shared_object_handles[re7_berura_resist_stat_rows[1]]);
 }
 
 void TObjEneRe7Berura::reload_base_stats() {
-    reload_stats_keep_hp_tp(re7_berura_stat_handle_table[re7_berura_base_stat_rows[0]], re7_berura_attack_stat_handles[re7_berura_attack_stat_rows[0]], re7_berura_shared_object_handles[re7_berura_resist_stat_rows[0]]);
+    reload_stats_keep_hp_tp(re7_berura_stat_handle_table[re7_berura_base_stat_rows[0]],
+                            re7_berura_attack_stat_handles[re7_berura_attack_stat_rows[0]],
+                            re7_berura_shared_object_handles[re7_berura_resist_stat_rows[0]]);
 }
 
 void TObjEneRe7Berura::play_band_sound() {
@@ -890,7 +895,8 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
         switch (counter) {
         case 0:
             if (enemy_has_live_target() != 0) {
-                target_angle = (s32) (u16) (s32) (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
+                target_angle =
+                    (s32)(u16)(s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
             } else {
                 target_angle = rotation.y;
             }
@@ -912,7 +918,8 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
                     counter = 3;
                 } else {
                     if (enemy_has_live_target() != 0) {
-                        target_angle = (s32) (u16) (s32) (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z));
+                        target_angle = (s32)(u16)(s32)(RADIANS_TO_ANGLE *
+                                                       atan2_float(destination_direction.x, destination_direction.z));
                     } else {
                         target_angle = rotation.y;
                     }
@@ -923,7 +930,8 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
                 if (accum >= 20.0f) {
                     accum = 0.0f;
                     step = step + 1;
-                    if ((step >= 2) && (destination_distance > 80.0f) && is_arm_ready() && (acquire_target_in_view() != 0)) {
+                    if ((step >= 2) && (destination_distance > 80.0f) && is_arm_ready() &&
+                        (acquire_target_in_view() != 0)) {
                         step = 0;
                         enemy_copy_target_destination();
                         update_velocity();
@@ -1085,7 +1093,9 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
             if (enemy_validate_retained_target() != 0) {
                 enemy_copy_target_destination();
                 update_velocity();
-                if (step_toward_target((s32) (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x100) != 0) {
+                if (step_toward_target(
+                        (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)),
+                        0x100) != 0) {
                     step = 1;
                     requested_action = 2;
                     reset_turn_total();
@@ -1144,6 +1154,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
         break;
     }
 }
+
 #pragma push
 #pragma opt_propagation off
 
@@ -1187,9 +1198,8 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
         }
         update_ground_contact();
         check_collisions();
-        set_sound_pitch_request(
-            play_persistent_sound(remap_sound_for_area(0x4003C61E), this, &position, 0, 0),
-            0x400, 0);
+        set_sound_pitch_request(play_persistent_sound(remap_sound_for_area(0x4003C61E), this, &position, 0, 0), 0x400,
+                                0);
         break;
     case 5:
         status_flags &= ~4;
@@ -1232,7 +1242,6 @@ void TObjEneRe7Berura::state_patrol(s32 reason) {
         status_flags = status_flags & ~4;
         break;
     }
-
 }
 
 void TObjEneRe7Berura::update_damage_state(s32 reason) {
@@ -1294,8 +1303,7 @@ void TObjEneRe7Berura::update_death_state(s32 reason) {
                 spawn_dead_spot_kind0_scale15(&position, 0);
                 queue_destruction();
             }
-        }
-            break;
+        } break;
         }
         break;
     case 3:
@@ -1491,7 +1499,11 @@ void TObjEneRe7Berura::render() {
     }
 }
 
-void TObjEneRe7Berura::run_demo_task() { if (get_target_info() != 0) { apply_parameters(); } }
+void TObjEneRe7Berura::run_demo_task() {
+    if (get_target_info() != 0) {
+        apply_parameters();
+    }
+}
 
 void TObjEneRe7Berura::render_demo() {
     s32 idx;

@@ -41,7 +41,6 @@ LAYOUT_ASSERT(FaceType_heading, offsetof(TWindowSubSymbolChatFaceType, status_di
 
 void draw_selection_corners(WindowDrawContext *ctx, f32 *pos, f32 size, f32 amp);
 
-
 void draw_face_selection(TWindowSubSymbolChatFaceType *window, WindowDrawContext *context);
 
 // symbol_chat_face_type_layout_entries, the layout table

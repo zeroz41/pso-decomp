@@ -80,51 +80,52 @@
 const char *boss4_type2_class_name = "TBoss4Type2";
 
 static TBoss4Type2Action boss4_type2_action_table[14] = {
-    {"APPEAR", 0, &TBoss4Type2::appear_enter, &TBoss4Type2::appear_idle, &TBoss4Type2::appear_update},
-    {"WAITNEXT", 0, 0, &TBoss4Type2::wait_next_idle, 0},
-    {"WAITKILL", -1, 0, 0, 0},
-    {"DEAD", 2, &TBoss4Type2::dead_enter, &TBoss4Type2::dead_idle, &TBoss4Type2::dead_update},
-    {"MOVE", 0, &TBoss4Type2::move_enter, &TBoss4Type2::move_idle, &TBoss4Type2::move_update},
-    {"JISIN", 4, &TBoss4Type2::jisin_enter, &TBoss4Type2::jisin_idle, &TBoss4Type2::jisin_update},
-    {"BEAM_L", 0, &TBoss4Type2::beam_enter, &TBoss4Type2::beam_idle, &TBoss4Type2::beam_update},
-    {"BEAM_R", 0, &TBoss4Type2::beam_enter, &TBoss4Type2::beam_idle, &TBoss4Type2::beam_update},
-    {"TENCHU", 8, &TBoss4Type2::tenchu_enter, &TBoss4Type2::tenchu_idle, &TBoss4Type2::tenchu_update},
-    {"MD_STOP1", 0, &TBoss4Type2::md_stop1_enter, &TBoss4Type2::md_stop_idle, &TBoss4Type2::md_stop_update},
-    {"MD_STOP2", 0, &TBoss4Type2::md_stop2_enter, &TBoss4Type2::md_stop_idle, &TBoss4Type2::md_stop_update},
-    {"MD_STOP3", 0, &TBoss4Type2::md_stop3_enter, &TBoss4Type2::md_stop_idle, &TBoss4Type2::md_stop_update},
-    {"MD_STOP4", 0, &TBoss4Type2::md_stop4_enter, &TBoss4Type2::md_stop_idle, &TBoss4Type2::md_stop_update},
-    {"MD_RECOVER", 3, &TBoss4Type2::md_recover_enter, &TBoss4Type2::md_recover_idle, &TBoss4Type2::md_recover_update},
+    { "APPEAR", 0, &TBoss4Type2::appear_enter, &TBoss4Type2::appear_idle, &TBoss4Type2::appear_update },
+    { "WAITNEXT", 0, 0, &TBoss4Type2::wait_next_idle, 0 },
+    { "WAITKILL", -1, 0, 0, 0 },
+    { "DEAD", 2, &TBoss4Type2::dead_enter, &TBoss4Type2::dead_idle, &TBoss4Type2::dead_update },
+    { "MOVE", 0, &TBoss4Type2::move_enter, &TBoss4Type2::move_idle, &TBoss4Type2::move_update },
+    { "JISIN", 4, &TBoss4Type2::jisin_enter, &TBoss4Type2::jisin_idle, &TBoss4Type2::jisin_update },
+    { "BEAM_L", 0, &TBoss4Type2::beam_enter, &TBoss4Type2::beam_idle, &TBoss4Type2::beam_update },
+    { "BEAM_R", 0, &TBoss4Type2::beam_enter, &TBoss4Type2::beam_idle, &TBoss4Type2::beam_update },
+    { "TENCHU", 8, &TBoss4Type2::tenchu_enter, &TBoss4Type2::tenchu_idle, &TBoss4Type2::tenchu_update },
+    { "MD_STOP1", 0, &TBoss4Type2::md_stop1_enter, &TBoss4Type2::md_stop_idle, &TBoss4Type2::md_stop_update },
+    { "MD_STOP2", 0, &TBoss4Type2::md_stop2_enter, &TBoss4Type2::md_stop_idle, &TBoss4Type2::md_stop_update },
+    { "MD_STOP3", 0, &TBoss4Type2::md_stop3_enter, &TBoss4Type2::md_stop_idle, &TBoss4Type2::md_stop_update },
+    { "MD_STOP4", 0, &TBoss4Type2::md_stop4_enter, &TBoss4Type2::md_stop_idle, &TBoss4Type2::md_stop_update },
+    { "MD_RECOVER", 3, &TBoss4Type2::md_recover_enter, &TBoss4Type2::md_recover_idle, &TBoss4Type2::md_recover_update },
 };
 static CollisionBody boss4_type2_collision_body_parts[1] = {
-    {{0.0f, 60.0f, 0.0f}, 40.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 60.0f, 0.0f }, 40.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 __declspec(section ".data") s32 boss4_zanzo_bml_index_table[2] = {
-    0xb, 0xa,
+    0xb,
+    0xa,
 };
 TBoss4Type2Motion TBoss4Type2::attack_pattern_table[10] = {
-    {0, 0, 0x52, 0x51}, {2, 0, 0xd, 0xc}, {1, 0, 0x12, 0x11}, {2, 5, 0x31, 0x30}, {2, 0, 0x33, 0x32},
-    {2, 0, 0x3f, 0x3e}, {2, 0, 0x3, 0x2}, {2, 0, 0x7, 0x6}, {2, 9, 0x52, 0x44}, {2, 0, 0x52, 0x3e},
+    { 0, 0, 0x52, 0x51 }, { 2, 0, 0xd, 0xc }, { 1, 0, 0x12, 0x11 }, { 2, 5, 0x31, 0x30 }, { 2, 0, 0x33, 0x32 },
+    { 2, 0, 0x3f, 0x3e }, { 2, 0, 0x3, 0x2 }, { 2, 0, 0x7, 0x6 },   { 2, 9, 0x52, 0x44 }, { 2, 0, 0x52, 0x3e },
 };
 ModelNodePositionEntry boss4_type2_node_capture_entries[4] = {
-    {15, {0.0f, 0.0f, 0.0f}},
-    {85, {0.0f, 0.0f, 0.0f}},
-    {107, {0.0f, 0.0f, 0.0f}},
-    {-1, {0.0f, 0.0f, 0.0f}},
+    { 15, { 0.0f, 0.0f, 0.0f } },
+    { 85, { 0.0f, 0.0f, 0.0f } },
+    { 107, { 0.0f, 0.0f, 0.0f } },
+    { -1, { 0.0f, 0.0f, 0.0f } },
 };
-static Vec boss4_type2_start_position = {0.0f, -50.0f, -300.0f};
-static f32 boss4_type2_next_action_weights_a[4] = {0.3f, 0.25f, 0.25f, 0.2f};
-static s32 boss4_type2_next_actions_a[4] = {5, 6, 7, 13};
-static f32 boss4_type2_next_action_weights_b[3] = {0.4f, 0.3f, 0.3f};
-static s32 boss4_type2_next_actions_b[3] = {5, 6, 7};
-BishiSpawnOffset bishi_spawn_offset_table[3] = {{0.0f, -12.5f}, {-10.75f, 6.25f}, {10.75f, 6.25f}};
-__declspec(section ".data") s32 boss4_type2_attack_pattern_table[2] = {6, 7};
+static Vec boss4_type2_start_position = { 0.0f, -50.0f, -300.0f };
+static f32 boss4_type2_next_action_weights_a[4] = { 0.3f, 0.25f, 0.25f, 0.2f };
+static s32 boss4_type2_next_actions_a[4] = { 5, 6, 7, 13 };
+static f32 boss4_type2_next_action_weights_b[3] = { 0.4f, 0.3f, 0.3f };
+static s32 boss4_type2_next_actions_b[3] = { 5, 6, 7 };
+BishiSpawnOffset bishi_spawn_offset_table[3] = { { 0.0f, -12.5f }, { -10.75f, 6.25f }, { 10.75f, 6.25f } };
+__declspec(section ".data") s32 boss4_type2_attack_pattern_table[2] = { 6, 7 };
 
-static const s32 boss4_type2_emitter_ids[2] = {324, 325};
+static const s32 boss4_type2_emitter_ids[2] = { 324, 325 };
 static const ModelNodeSpec boss4_type2_model_node_table[6] = {
-    {11, 3, 0}, {10, 5, 0}, {10, 96, 0}, {10, 99, 0}, {10, 101, 0}, {10, 104, 0},
+    { 11, 3, 0 }, { 10, 5, 0 }, { 10, 96, 0 }, { 10, 99, 0 }, { 10, 101, 0 }, { 10, 104, 0 },
 };
-static const Vec boss4_type2_follow_camera_offset_a = {0.0f, 19.8f, -5.0f};
-static const Vec boss4_type2_follow_camera_offset_b = {0.0f, 15.43f, 55.42f};
+static const Vec boss4_type2_follow_camera_offset_a = { 0.0f, 19.8f, -5.0f };
+static const Vec boss4_type2_follow_camera_offset_b = { 0.0f, 15.43f, 55.42f };
 const char *TBoss4Zanzo::name = "TBoss4Zanzo";
 
 TBoss4Type2 *TBoss4Type2::create(TBoss4FormSetData *set_data) {
@@ -277,7 +278,9 @@ void TBoss4Type2::run_task() {
     hp_ratio = (f32)hp / (f32)referenceHp;
 }
 
-void TBoss4Type2::render() { init_hanger(); }
+void TBoss4Type2::render() {
+    init_hanger();
+}
 
 void TBoss4Type2::advance_afterimage() {
     VecCopy(&body_center, &position);
@@ -329,6 +332,7 @@ void TBoss4Type2::update_phase_timer() {
         anim_frame = 0.0f;
     }
 }
+
 #pragma pop
 
 void TBoss4Type2::set_attack_pattern_by_index(s32 index) {
@@ -350,16 +354,14 @@ void TBoss4Type2::draw_hanger() {
             set_texture_scroll(0.0f, texture_scroll);
             node_capture->install();
             draw_model_motion(get_bml_model(archive, boss4_zanzo_bml_index_table[i]),
-                get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]),
-                anim_frame);
+                              get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]), anim_frame);
             node_capture->clear();
             model_render_flags &= ~0x20000;
             break;
         default:
             apply_boss6_hit_flash_color(hit_flash, hp_ratio);
             draw_model_motion(get_bml_model(archive, boss4_zanzo_bml_index_table[i]),
-                get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]),
-                anim_frame);
+                              get_bml_motion(archive, TBoss4Type2::attack_pattern_table[anim].motions[i]), anim_frame);
             TBoss6PlotFalz::update_camera_target();
             break;
         }
@@ -371,7 +373,6 @@ void TBoss4Type2::draw_hanger() {
 s32 TBoss4Type2::pick_random_angle() {
     return (s32)(49152.0f * random_ratio()) + ANGLE_DEGREES(45) + angle;
 }
-
 
 void TBoss4Type2::update_orbit_position() {
     f32 radius;
@@ -415,19 +416,22 @@ void TBoss4Type2::change_action(s32 next_action) {
 
 void TBoss4Type2::send_action(s32 next_action) {
     if (owner != 0) {
-        owner->send_code_25_4((next_action & 0xF) | (((angle >> 12) & 0xF) << 4) | (((angle >> 12) & 0xF) << 8) | ((grid_x & 0xF) << 12) | ((grid_z & 0xF) << 16) | ((target_player & 0xF) << 20));
+        owner->send_code_25_4((next_action & 0xF) | (((angle >> 12) & 0xF) << 4) | (((angle >> 12) & 0xF) << 8) |
+                              ((grid_x & 0xF) << 12) | ((grid_z & 0xF) << 16) | ((target_player & 0xF) << 20));
     }
 }
 
 void TBoss4Type2::send_turn_action(s32 next_action, s32 next_angle) {
     if (owner != 0) {
-        owner->send_code_25_4((next_action & 0xF) | (((angle >> 12) & 0xF) << 4) | (((next_angle >> 12) & 0xF) << 8) | ((grid_x & 0xF) << 12) | ((grid_z & 0xF) << 16) | ((target_player & 0xF) << 20));
+        owner->send_code_25_4((next_action & 0xF) | (((angle >> 12) & 0xF) << 4) | (((next_angle >> 12) & 0xF) << 8) |
+                              ((grid_x & 0xF) << 12) | ((grid_z & 0xF) << 16) | ((target_player & 0xF) << 20));
     }
 }
 
 void TBoss4Type2::send_attack_code(s32 next_action, u16 id) {
     if (owner != 0) {
-        owner->send_code_25_4((next_action & 0xF) | (((angle >> 12) & 0xF) << 4) | (((angle >> 12) & 0xF) << 8) | ((grid_x & 0xF) << 12) | ((grid_z & 0xF) << 16) | ((id & 0xF) << 20));
+        owner->send_code_25_4((next_action & 0xF) | (((angle >> 12) & 0xF) << 4) | (((angle >> 12) & 0xF) << 8) |
+                              ((grid_x & 0xF) << 12) | ((grid_z & 0xF) << 16) | ((id & 0xF) << 20));
     }
 }
 
@@ -453,7 +457,7 @@ void TBoss4Type2::apply_packed_state(u32 code) {
 }
 
 f32 TBoss4Type2::compute_wave_offset(f32 t) {
-    return 0.5f * (1.0f - cos_table_lookup((s32) (32768.0f * t)));
+    return 0.5f * (1.0f - cos_table_lookup((s32)(32768.0f * t)));
 }
 
 void TBoss4Type2::calc_grid_target_position() {
@@ -515,6 +519,7 @@ void TBoss4Type2::find_target_pos(Vec *out) {
     out->y = 0.0f;
     out->z = s * cos_table_lookup(ang);
 }
+
 #pragma pop
 
 void TBoss4Type2::send_random_action(s32 lo, s32 hi) {
@@ -600,8 +605,8 @@ void TBoss4Type2::choose_action_after_move() {
 
 void TBoss4Type2::apply_resta_heal() {
     s16 power = stat_block->stats.mst;
-    drain_player_hp(target_player, (power / 5) + (s32)TTecResta::calc_heal_amount(
-        dispatch_shared_handler_a(55)->values.integers[1]));
+    drain_player_hp(target_player,
+                    (power / 5) + (s32)TTecResta::calc_heal_amount(dispatch_shared_handler_a(55)->values.integers[1]));
 }
 
 void TBoss4Type2::spawn_bishi_around_players() {
@@ -673,7 +678,7 @@ void TBoss4Type2::dead_enter() {
     action_timer = 75;
 }
 
-void TBoss4Type2::dead_idle() {  }
+void TBoss4Type2::dead_idle() {}
 
 void TBoss4Type2::dead_update() {
     if (--action_timer < 0) {
@@ -724,7 +729,7 @@ void TBoss4Type2::jisin_enter() {
     action_timer = 75;
 }
 
-void TBoss4Type2::jisin_idle() {  }
+void TBoss4Type2::jisin_idle() {}
 
 void TBoss4Type2::jisin_update() {
     if (action_timer == 30) {
@@ -772,8 +777,7 @@ void TBoss4Type2::beam_enter() {
     action_timer = 150;
 }
 
-void TBoss4Type2::beam_idle() {  }
-
+void TBoss4Type2::beam_idle() {}
 
 void TBoss4Type2::beam_update() {
     s32 idx = action - 6;
@@ -817,7 +821,8 @@ void TBoss4Type2::beam_update() {
         if (idx == 0) {
             TTecRaBarta::create(this, &p, &p, ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->rabarta_level);
         } else {
-            const TBoss4Type2Params *params = reinterpret_cast<const TBoss4Type2Params *>(dispatch_shared_handler_a(54));
+            const TBoss4Type2Params *params =
+                reinterpret_cast<const TBoss4Type2Params *>(dispatch_shared_handler_a(54));
             TTecRaFoie::create(this, &p, &p, params->rafoie_level);
         }
         add_radar_scaled_marker(&p, RADAR_ENEMY_COLOR, 1, 1, 2.5f);
@@ -860,7 +865,7 @@ void TBoss4Type2::tenchu_enter() {
     action_timer = 150;
 }
 
-void TBoss4Type2::tenchu_idle() {  }
+void TBoss4Type2::tenchu_idle() {}
 
 void TBoss4Type2::tenchu_update() {
     Vec left = node_positions[0];
@@ -1007,7 +1012,7 @@ void TBoss4Type2::md_recover_enter() {
     action_timer = 150;
 }
 
-void TBoss4Type2::md_recover_idle() {  }
+void TBoss4Type2::md_recover_idle() {}
 
 void TBoss4Type2::md_recover_update() {
     Vec pos;
@@ -1090,13 +1095,21 @@ void TBoss4Zanzo::render() {
     }
 }
 
-Vec *TObjBase::get_position_ptr() { return &this->position; }
+Vec *TObjBase::get_position_ptr() {
+    return &this->position;
+}
 
 // Dark Falz's first form ignores every status ailment.
 void TBoss4Type1::clear_harmful_statuses() {}
+
 void TBoss4Type1::apply_shock_status() {}
+
 void TBoss4Type1::apply_movement_ailment(CollisionBody *) {}
+
 void TBoss4Type1::apply_confusion_status() {}
+
 void TBoss4Type1::apply_slow_status() {}
+
 void TBoss4Type1::apply_paralysis() {}
+
 void TBoss4Type1::apply_poison_status() {}

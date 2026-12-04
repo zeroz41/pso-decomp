@@ -27,7 +27,10 @@ TSnapshotFileSetup::TSnapshotFileSetup(TObject *parent) : TObject(parent) {
 }
 
 TSnapshotFileSetup::~TSnapshotFileSetup() {
-    if (this->message_window != NULL) { this->message_window->close(); this->message_window = NULL; }
+    if (this->message_window != NULL) {
+        this->message_window->close();
+        this->message_window = NULL;
+    }
 }
 
 void TSnapshotFileSetup::run_task() {
@@ -36,7 +39,7 @@ void TSnapshotFileSetup::run_task() {
     if (!(this->flags & 1)) {
         switch (TObjBoss2Tunnel::save_snapshot()) {
         case 1:
-            this->flags = (s32) (this->flags | 2);
+            this->flags = (s32)(this->flags | 2);
             this->result = 1;
             this->state = 16;
             break;
@@ -91,7 +94,7 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case -8:
-            if ((this->state == 4) && ((s32) this->shown_message != 15)) {
+            if ((this->state == 4) && ((s32)this->shown_message != 15)) {
                 this->shown_message = 15;
                 open_confirm_dialog(get_localized_text_entry(22, 5), 0);
             }
@@ -122,40 +125,41 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case 3:
-            this->flags = (s32) (this->flags & 0xFFFFFFFD);
+            this->flags = (s32)(this->flags & 0xFFFFFFFD);
             this->state = 4;
         case 4:
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) || test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
-                this->flags = (s32) (this->flags & 0xFFFFFFFD);
+                this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 this->result = 2;
                 this->state = 16;
                 return;
             }
             break;
         case 5:
-            this->flags = (s32) (this->flags | 1);
+            this->flags = (s32)(this->flags | 1);
             TObjBoss2Tunnel::save_snapshot_to_card();
             this->state = 6;
         case 6:
             if (TObjBoss2Tunnel::load_snapshot() != 0) {
-                this->flags = (s32) (this->flags & 0xFFFFFFFE);
+                this->flags = (s32)(this->flags & 0xFFFFFFFE);
                 this->state = 3;
                 return;
             }
             break;
         case 7:
-            this->flags = (s32) (this->flags | 2);
+            this->flags = (s32)(this->flags | 2);
             this->state = 8;
         case 8:
             if (this->message_window->is_cancelled()) {
-                this->flags = (s32) (this->flags & 0xFFFFFFFD);
+                this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 this->result = 2;
                 this->state = 16;
                 return;
             }
             if (this->message_window->is_child_visible()) {
-                this->flags = (s32) (this->flags & 0xFFFFFFFD);
+                this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 if (this->message_window->get_selected_value() == 0) {
                     this->result = 3;
                     this->state = 16;
@@ -167,17 +171,17 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case 9:
-            this->flags = (s32) (this->flags | 2);
+            this->flags = (s32)(this->flags | 2);
             this->state = 10;
         case 10:
             if (this->message_window->is_cancelled()) {
-                this->flags = (s32) (this->flags & 0xFFFFFFFD);
+                this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 this->result = 2;
                 this->state = 16;
                 return;
             }
             if (this->message_window->is_child_visible()) {
-                this->flags = (s32) (this->flags & 0xFFFFFFFD);
+                this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 if (this->message_window->get_selected_value() == 0) {
                     TObjBoss2Tunnel::poll_pso_screen_load();
                     this->result = 2;
@@ -190,17 +194,17 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case 11:
-            this->flags = (s32) (this->flags | 2);
+            this->flags = (s32)(this->flags | 2);
             this->state = 12;
         case 12:
             if (this->message_window->is_cancelled()) {
-                this->flags = (s32) (this->flags & 0xFFFFFFFD);
+                this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 this->result = 2;
                 this->state = 16;
                 return;
             }
             if (this->message_window->is_child_visible()) {
-                this->flags = (s32) (this->flags & 0xFFFFFFFD);
+                this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 if (this->message_window->get_selected_value() == 0) {
                     this->state = 13;
                     return;
@@ -213,7 +217,7 @@ void TSnapshotFileSetup::run_task() {
         case 13:
             if (start_memcard_format(1, 0, 0, 0, 0) == 0) {
                 set_option_and_confirm(8, 0);
-                this->flags = (s32) (this->flags | 1);
+                this->flags = (s32)(this->flags | 1);
                 this->state = 14;
                 return;
             }
@@ -222,18 +226,19 @@ void TSnapshotFileSetup::run_task() {
             return;
         case 14:
             if (poll_memcard_result(1) == 0) {
-                if ((u32) TAdPlayerLoadGC::get_load_result(1) == 0xFFFFFF81U) {
+                if ((u32)TAdPlayerLoadGC::get_load_result(1) == 0xFFFFFF81U) {
                     set_option_and_confirm(9, 0);
                     this->state = 15;
                     return;
                 }
-                this->flags = (s32) (this->flags & 0xFFFFFFFE);
+                this->flags = (s32)(this->flags & 0xFFFFFFFE);
                 this->state = 0;
                 return;
             }
             break;
         case 15:
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) || test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = 3;
             }
@@ -244,10 +249,15 @@ void TSnapshotFileSetup::run_task() {
     }
 }
 
-void TSnapshotFileSetup::render() { if (this->state == 6) { update_pulse_colors(1); draw_loading_overlay(); } }
+void TSnapshotFileSetup::render() {
+    if (this->state == 6) {
+        update_pulse_colors(1);
+        draw_loading_overlay();
+    }
+}
 
 void TSnapshotFileSetup::set_option_and_confirm(s32 option, s32 yes_no) {
-    if (option != (s32) this->shown_message) {
+    if (option != (s32)this->shown_message) {
         this->shown_message = option;
         open_confirm_dialog(get_localized_text_entry(36, option), yes_no);
     }
@@ -266,9 +276,15 @@ void TSnapshotFileSetup::open_confirm_dialog(const char *message, s32 yes_no) {
     initialize_option_dialog(this->message_window, message, TWindowOptionCtrl::get_option_entry(207), 470.0f);
 }
 
-s32 TSnapshotFileSetup::get_result() { return this->result; }
+s32 TSnapshotFileSetup::get_result() {
+    return this->result;
+}
 }
 
-void reset_info_board_on_load() { reset_info_board(); }
+void reset_info_board_on_load() {
+    reset_info_board();
+}
 
-void reset_info_board_on_unload() { reset_info_board(); }
+void reset_info_board_on_unload() {
+    reset_info_board();
+}

@@ -41,8 +41,8 @@ const char *TPhotonLeilla::class_name = "TPhotonLeilla";
 StripBufferPair *leilla_photon_buffer_pair;
 
 TObjMotionAction photon_blast_leilla_params[2] = {
-    {MOTION_MODE_ONCE, 0, 1, 1.0f, 0},
-    {MOTION_MODE_LOOP, 0, 9, 1.0f, 0},
+    { MOTION_MODE_ONCE, 0, 1, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 9, 1.0f, 0 },
 };
 
 void create_leilla_photon_blast_model(void) {
@@ -201,6 +201,7 @@ void TPhotonLeilla::reset_material_color(u8 count) {
     material_color.g = 0.0f;
     material_color.b = 0.0f;
 }
+
 void load_photon_laser_resources(void) {}
 
 void release_photon_laser_resources(void) {}

@@ -20,7 +20,7 @@ struct TOTrapChainSawKey : public TOTrapChainSaw {
     virtual void draw_model();
     virtual void check_player_contact();
     virtual void update_run();
-    s32 variant;                    // scale.z clamped to 0-1: the 2 m or 4 m saw
+    s32 variant; // scale.z clamped to 0-1: the 2 m or 4 m saw
     NJS_OBJECT *light_model;
     NJS_MOTION *light_motion;
     f32 light_frame;

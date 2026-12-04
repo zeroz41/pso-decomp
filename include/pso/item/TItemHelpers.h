@@ -13,9 +13,13 @@
 // Accessors of items, players and floor items and the item packets' constructors, byte swaps and senders, defined
 // here and compiled only by TItem.cpp, which includes this after init_item_system.
 
-void CursorAction::set_pick_up() { kind = CURSOR_ACTION_PICK_UP; }
+void CursorAction::set_pick_up() {
+    kind = CURSOR_ACTION_PICK_UP;
+}
 
-s32 TObjCollidable::has_interactor() { return interactor != NO_ENTITY_ID; }
+s32 TObjCollidable::has_interactor() {
+    return interactor != NO_ENTITY_ID;
+}
 
 void FloorItem::clear() {
     source_type = 0;
@@ -28,9 +32,13 @@ void FloorItem::clear() {
     item.init();
 }
 
-FloorItem::FloorItem() { clear(); }
+FloorItem::FloorItem() {
+    clear();
+}
 
-void TObjBase::set_entity_id(u16 id) { entity_id = id; }
+void TObjBase::set_entity_id(u16 id) {
+    entity_id = id;
+}
 
 G_PickUpItemRequest_6x5A::G_PickUpItemRequest_6x5A() {
     item_id = -1;
@@ -133,7 +141,9 @@ s32 G_ClientIDHeader::is_local(u16 client) {
     return dispatching_own_subcommand == 0 && client == local_client_id;
 }
 
-s32 G_ClientIDHeader::is_remote() { return !is_local(client_id); }
+s32 G_ClientIDHeader::is_remote() {
+    return !is_local(client_id);
+}
 
 G_ActivateMagEffect_6x61::G_ActivateMagEffect_6x61() {
     mag_item_id = -1;
@@ -158,40 +168,76 @@ void VectorXZF::bswap() {
     bswap_32((u32 *)&z);
 }
 
-f32 RenderMaterialState::get_alpha() { return fade_color.a; }
+f32 RenderMaterialState::get_alpha() {
+    return fade_color.a;
+}
 
-s32 TObjPlayer::is_flag_20000_set() { return check_flag(0x20000); }
+s32 TObjPlayer::is_flag_20000_set() {
+    return check_flag(0x20000);
+}
 
-TItem *TObjPlayer::get_equipped_item(s32 slot) { return get_slot_value(equipped_items.items, slot); }
+TItem *TObjPlayer::get_equipped_item(s32 slot) {
+    return get_slot_value(equipped_items.items, slot);
+}
 
-s32 TObjPlayer::get_hp_bonus() { return hp_bonus; }
+s32 TObjPlayer::get_hp_bonus() {
+    return hp_bonus;
+}
 
-s32 TObjPlayer::get_tp_bonus() { return tp_bonus; }
+s32 TObjPlayer::get_tp_bonus() {
+    return tp_bonus;
+}
 
-void TObjPlayer::set_tp(s16 value) { tp = value; }
+void TObjPlayer::set_tp(s16 value) {
+    tp = value;
+}
 
-void TItem::show() { item_flags &= ~ITEM_FLAG_HIDDEN; }
+void TItem::show() {
+    item_flags &= ~ITEM_FLAG_HIDDEN;
+}
 
-void TItem::hide() { item_flags |= ITEM_FLAG_HIDDEN; }
+void TItem::hide() {
+    item_flags |= ITEM_FLAG_HIDDEN;
+}
 
-int TItem::is_hidden() { return item_flags & ITEM_FLAG_HIDDEN; }
+int TItem::is_hidden() {
+    return item_flags & ITEM_FLAG_HIDDEN;
+}
 
-u8 TItem::get_item_type() { return item_type; }
+u8 TItem::get_item_type() {
+    return item_type;
+}
 
-u16 TItem::get_owner_client() { return owner_client_id; }
+u16 TItem::get_owner_client() {
+    return owner_client_id;
+}
 
-s8 TItem::get_mode() { return mode; }
+s8 TItem::get_mode() {
+    return mode;
+}
 
-int TItem::is_at_tekker() { return test_item_flags(0x80); }
+int TItem::is_at_tekker() {
+    return test_item_flags(0x80);
+}
 
-void TItem::add_item_flags(u32 mask) { item_flags |= mask; }
+void TItem::add_item_flags(u32 mask) {
+    item_flags |= mask;
+}
 
-void TItem::clear_item_flags(u32 mask) { item_flags &= ~mask; }
+void TItem::clear_item_flags(u32 mask) {
+    item_flags &= ~mask;
+}
 
-u32 TItem::test_item_flags(u32 mask) { return item_flags & mask; }
+u32 TItem::test_item_flags(u32 mask) {
+    return item_flags & mask;
+}
 
-u8 TItem::get_motion_type() { return 0; }
+u8 TItem::get_motion_type() {
+    return 0;
+}
 
-s8 TItem::get_attach_slot() { return 0; }
+s8 TItem::get_attach_slot() {
+    return 0;
+}
 
 #endif

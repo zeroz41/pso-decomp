@@ -21,9 +21,9 @@
 
 __declspec(section ".data") const char *bm_o_abe_butterfly_model_names[2] = { "abecyou_fe_obj001_cyou.gj", NULL };
 __declspec(section ".data") const char *bm_o_abe_butterfly_motion_names[2] = { "abecyou2_fe_obj001_cyou.njm", NULL };
-BmlResourceDescriptor bm_o_abe_butterfly_resource_descriptor = {
-    "bm_o_abe_butterfly.bml", bm_o_abe_butterfly_model_names, bm_o_abe_butterfly_motion_names, 1, 1
-};
+BmlResourceDescriptor bm_o_abe_butterfly_resource_descriptor = { "bm_o_abe_butterfly.bml",
+                                                                 bm_o_abe_butterfly_model_names,
+                                                                 bm_o_abe_butterfly_motion_names, 1, 1 };
 const char *butterfly_name = "TButterfly";
 
 BmlResource *butterfly_bml_resource;
@@ -53,9 +53,7 @@ TButterfly::TButterfly(TObject *parent, ObjectSetData *set_data) : TObjBase(pare
     this->init_motion();
 }
 
-TButterfly::~TButterfly() {
-
-}
+TButterfly::~TButterfly() {}
 
 #pragma fp_contract on
 
@@ -192,6 +190,7 @@ void TButterfly::run_task() {
     }
     this->angle = this->angle + (s32)FUSED_MUL_ADD(40.0f, ((1.0f / 32768.0f) * (f32)rand()), 160.0f);
 }
+
 #pragma fp_contract reset
 
 void TButterfly::render() {
@@ -206,7 +205,7 @@ void TButterfly::init_motion() {
     this->velocity.x = 0.0f;
     this->velocity.y = 0.0f;
     this->velocity.z = 0.0f;
-    this->motion_frame = (f32) (0.5f * ((1.0f / 32768.0f) * (f32) rand()));
+    this->motion_frame = (f32)(0.5f * ((1.0f / 32768.0f) * (f32)rand()));
     this->lift = 0.0f;
     this->state = 0;
     this->alt_mode = 0;
@@ -219,6 +218,7 @@ void TButterfly::draw_model() {
     post_translate_matrix(&this->position.x);
     rotate_matrix_y(0, this->rotation.y);
     rotate_matrix_x(0, -ANGLE_DEGREES(45));
-    draw_ginja_model_with_motion(get_bml_model(butterfly_bml_resource, 0), get_bml_motion(butterfly_bml_resource, 0), this->motion_frame);
+    draw_ginja_model_with_motion(get_bml_model(butterfly_bml_resource, 0), get_bml_motion(butterfly_bml_resource, 0),
+                                 this->motion_frame);
     pop_matrix();
 }

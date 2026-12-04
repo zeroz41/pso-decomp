@@ -21,6 +21,7 @@ public:
     static void clear_slot_flags();
     static void init_slot_flags();
 };
+
 LAYOUT_ASSERT(TMedicalCenterMes_size_check, sizeof(TMedicalCenterMes) == 0x234);
 
 #endif

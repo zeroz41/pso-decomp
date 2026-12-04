@@ -115,12 +115,13 @@ public:
     s16 entry_count;
     s16 cursor;
     s16 entry_capacity;
-    s16 saved_cursor;           // save_cursor_selection, before the list is rebuilt
+    s16 saved_cursor; // save_cursor_selection, before the list is rebuilt
     u8 pad_7A[0x2];
     s32 saved_cursor_value;
     WindowHeading *status_display;
     WindowScrollBar *scroll_bar; // created by create_menu_scroll_bar, drawn by draw_window_scrollbar
 };
+
 LAYOUT_ASSERT(TWindowMenuIconLine_size, sizeof(TWindowMenuIconLine) == 0x88);
 
 // The size, row count and flags of the next list window built from the shared list descriptor.

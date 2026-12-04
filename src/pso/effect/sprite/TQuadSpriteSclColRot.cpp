@@ -19,8 +19,7 @@ TQuadSpriteSclColRot::TQuadSpriteSclColRot(TObject *parent, ParticleDefinition *
     m_name = quad_sprite_scl_col_rot_class_name;
 }
 
-TQuadSpriteSclColRot::~TQuadSpriteSclColRot() {
-}
+TQuadSpriteSclColRot::~TQuadSpriteSclColRot() {}
 
 void TQuadSpriteSclColRot::render() {
     RotatedQuadSpriteRect q;

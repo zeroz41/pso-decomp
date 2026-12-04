@@ -13,6 +13,7 @@ public:
     virtual void apply_camera_params(s32 pass);
     virtual void run_task();
 };
+
 LAYOUT_ASSERT(TCameraFixed_size, sizeof(TCameraFixed) == 0x6C);
 
 #endif

@@ -28,14 +28,33 @@ void set_new_mail_flag(void) {
     short_mail_flags |= 1;
 }
 
-int TLobby::get_short_mail_ctrl() {  return lobby_short_mail_entry_count; }
-u32 ShortMailEntry::get_id() { return sequence_id; }
-int ShortMailEntry::is_active() { return flags & 1; }
-void ShortMailEntry::clear_unread() { flags &= ~2; }
-char *GuildCardEntry::get_name() { return name; }
-void clear_short_mail_on_load() { clear_short_mails(); }
+int TLobby::get_short_mail_ctrl() {
+    return lobby_short_mail_entry_count;
+}
 
-void clear_short_mail_on_unload() { clear_short_mails(); }
+u32 ShortMailEntry::get_id() {
+    return sequence_id;
+}
+
+int ShortMailEntry::is_active() {
+    return flags & 1;
+}
+
+void ShortMailEntry::clear_unread() {
+    flags &= ~2;
+}
+
+char *GuildCardEntry::get_name() {
+    return name;
+}
+
+void clear_short_mail_on_load() {
+    clear_short_mails();
+}
+
+void clear_short_mail_on_unload() {
+    clear_short_mails();
+}
 
 void ShortMailEntry::fill_from_packet(TChatMessage &message) {
     sender_card_id = message.tag.m_guildcard_number;
@@ -77,7 +96,8 @@ void clear_short_mails() {
 void remove_short_mail_at(s32 idx) {
     if (idx < ARRAY_COUNT(short_mail_entries) - 1) {
         ShortMailEntry *entry = &short_mail_entries[idx];
-        move_words(entry, entry + 1, (ARRAY_COUNT(short_mail_entries) - 1 - idx) * sizeof(ShortMailEntry) / sizeof(u32));
+        move_words(entry, entry + 1,
+                   (ARRAY_COUNT(short_mail_entries) - 1 - idx) * sizeof(ShortMailEntry) / sizeof(u32));
     }
     short_mail_entries[ARRAY_COUNT(short_mail_entries) - 1].flags &= ~1;
     lobby_short_mail_entry_count--;
@@ -105,21 +125,19 @@ void store_short_mail(TChatMessage &message) {
 }
 
 s32 find_free_short_mail_slot() {
-  s32 slot;
-  ShortMailEntry *entry;
-  slot = 0;
-  entry = short_mail_entries;
-  do
-  {
-    if (!entry->is_active())
-    {
-      return slot;
-    }
-    slot += 1;
-    entry++;
-  } while (slot < ARRAY_COUNT(short_mail_entries));
-  remove_short_mail_at(0);
-  return 7;
+    s32 slot;
+    ShortMailEntry *entry;
+    slot = 0;
+    entry = short_mail_entries;
+    do {
+        if (!entry->is_active()) {
+            return slot;
+        }
+        slot += 1;
+        entry++;
+    } while (slot < ARRAY_COUNT(short_mail_entries));
+    remove_short_mail_at(0);
+    return 7;
 }
 
 ShortMailEntry *get_short_mail_entry(int index) {
@@ -143,20 +161,17 @@ ShortMailEntry *find_short_mail_by_id(u32 id) {
 }
 
 void clear_unread_flags(void) {
-  s32 i;
-  ShortMailEntry *entry;
-  i = 0;
-  entry = short_mail_entries;
-  do
-  {
-    if (entry->is_active())
-    {
-      entry->clear_unread();
-    }
-    i += 1;
-    entry++;
-  }
-  while (i < 8);
+    s32 i;
+    ShortMailEntry *entry;
+    i = 0;
+    entry = short_mail_entries;
+    do {
+        if (entry->is_active()) {
+            entry->clear_unread();
+        }
+        i += 1;
+        entry++;
+    } while (i < 8);
 }
 
 void TLobby::send_simple_mail(s32 target_card_id, void *message) {
@@ -175,4 +190,8 @@ void TLobby::send_simple_mail(s32 target_card_id, void *message) {
     }
 }
 
-void receive_short_mail(TChatMessage &message) { if (!message.is_text_too_long()) { store_short_mail(message); } }
+void receive_short_mail(TChatMessage &message) {
+    if (!message.is_text_too_long()) {
+        store_short_mail(message);
+    }
+}

@@ -48,9 +48,6 @@ extern const char *bm_fe_obj_rb_liwa_motion_names[1];
 extern const char *bm_fe_obj_rb2_liwa_motion_names[1];
 extern const char *bm_fe_obj_rb3_liwa_motion_names[1];
 
-
-
-
 // clang-format off
 static CaveRockArchives rock_cave_resource_table = {
     { { "fe_obj_liwa01.gj", "fe_obj_miwa01.gj", "fe_obj_siwa01.gj", NULL },
@@ -101,8 +98,8 @@ CollisionBody cave_rock_collision_body_templates[3] = {
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
-BmlResource *cave_rock_resource_bundle;  // the floor's rock models
-BmlResource *rock_cave_model_resource;   // the floor's debris pieces
+BmlResource *cave_rock_resource_bundle; // the floor's rock models
+BmlResource *rock_cave_model_resource;  // the floor's debris pieces
 
 void TORockCave::post_draw() {}
 
@@ -123,21 +120,39 @@ void TORockCave::load_resources() {
 
     switch (get_current_floor_area()) {
     case AREA_CAVE1:
-        resource = new BmlResource(1, (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, cave_one) + offsetof(CaveRockArchive<4>, descriptor)), 0, 0, NULL);
+        resource = new BmlResource(1,
+                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, cave_one) +
+                                                             offsetof(CaveRockArchive<4>, descriptor)),
+                                   0, 0, NULL);
         cave_rock_resource_bundle = resource;
-        resource = new BmlResource(1, (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, debris_one) + offsetof(CaveRockArchive<7>, descriptor)), 0, 0, NULL);
+        resource = new BmlResource(1,
+                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, debris_one) +
+                                                             offsetof(CaveRockArchive<7>, descriptor)),
+                                   0, 0, NULL);
         rock_cave_model_resource = resource;
         break;
     case AREA_CAVE2:
-        resource = new BmlResource(1, (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, cave_two) + offsetof(CaveRockArchive<7>, descriptor)), 0, 0, NULL);
+        resource = new BmlResource(1,
+                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, cave_two) +
+                                                             offsetof(CaveRockArchive<7>, descriptor)),
+                                   0, 0, NULL);
         cave_rock_resource_bundle = resource;
-        resource = new BmlResource(1, (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, debris_two) + offsetof(CaveRockArchive<7>, descriptor)), 0, 0, NULL);
+        resource = new BmlResource(1,
+                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, debris_two) +
+                                                             offsetof(CaveRockArchive<7>, descriptor)),
+                                   0, 0, NULL);
         rock_cave_model_resource = resource;
         break;
     case AREA_CAVE3:
-        resource = new BmlResource(1, (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, cave_three) + offsetof(CaveRockArchive<4>, descriptor)), 0, 0, NULL);
+        resource = new BmlResource(1,
+                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, cave_three) +
+                                                             offsetof(CaveRockArchive<4>, descriptor)),
+                                   0, 0, NULL);
         cave_rock_resource_bundle = resource;
-        resource = new BmlResource(1, (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, debris_three) + offsetof(CaveRockArchive<7>, descriptor)), 0, 0, NULL);
+        resource = new BmlResource(1,
+                                   (BmlResourceDescriptor *)(archives + offsetof(CaveRockArchives, debris_three) +
+                                                             offsetof(CaveRockArchive<7>, descriptor)),
+                                   0, 0, NULL);
         rock_cave_model_resource = resource;
         break;
     default:
@@ -227,12 +242,12 @@ void TORockCaveBrakable::spawn_break_effect() {
 // Throws the rock's six debris chips.
 void TORockCaveBrakable::throw_debris() {
     Vec offsets[6] = {
-        { 12.0f, 7.0f, 12.0f }, { -14.0f, 16.0f, 13.0f }, { -3.0f, 51.0f, 11.0f },
+        { 12.0f, 7.0f, 12.0f },  { -14.0f, 16.0f, 13.0f }, { -3.0f, 51.0f, 11.0f },
         { 7.0f, 49.0f, -11.0f }, { -7.0f, 38.0f, -14.0f }, { 8.0f, 16.0f, -16.0f },
     };
     TObjChipParams params = {
-        0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f },
-        { 0x400, 0x100, 0x400 }, 1, 30, 0.0f, 0.6f, 0, 0, 0x16,
+        0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f }, { 0x400, 0x100, 0x400 }, 1, 30, 0.0f, 0.6f,
+        0,     0,     0x16,
     };
     Vec offset;
     s32 i;

@@ -34,5 +34,4 @@ LAYOUT_ASSERT(TWindowEffectParty_size, sizeof(TWindowEffectParty) == 0x34);
 
 TWindowSimpleStatus *get_simple_status_window(s8 i);
 
-
 #endif

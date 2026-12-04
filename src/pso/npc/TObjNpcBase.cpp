@@ -60,8 +60,11 @@
 const char *TObjNpcBase::class_name = "TObjNpcBase";
 
 #pragma pool_data off
-void TObjNpcBase::vfunc_92() {  }
-void TObjNpcBase::vfunc_91() {  }
+
+void TObjNpcBase::vfunc_92() {}
+
+void TObjNpcBase::vfunc_91() {}
+
 void TObjNpcBase::draw_debug_info() {
     home_rotation_y = rotation.y;
     uses_area_flags = 0;
@@ -86,11 +89,12 @@ void TObjNpcBase::draw_debug_info() {
     debug_printf_at(0x1A0020, "<- MESSAGE LABEL : %4d", message_label);
     set_debug_text_color(0xF0F0F0FF);
 }
+
 #pragma pool_data reset
 
-player_stats npc_default_battle_stats = { {0}, 0, 20.0f, 0.0f, 0, 0, 0 };
+player_stats npc_default_battle_stats = { { 0 }, 0, 20.0f, 0.0f, 0, 0, 0 };
 EnemyMoveParams npc_movement_parameters = { 100.0f, 0.5f, 0x400 };
-CollisionBody npc_base_collision_body_desc = { {0.0f, 10.0f, 0.0f}, 5.0f, 0.0f, 0, 0x30203 };
+CollisionBody npc_base_collision_body_desc = { { 0.0f, 10.0f, 0.0f }, 5.0f, 0.0f, 0, 0x30203 };
 
 void TObjNpcBase::setup_common() {
     set_motion_params(&npc_default_battle_stats);
@@ -114,7 +118,7 @@ void TObjNpcBase::interact(u16 client) {
                 interactor = client;
                 targetId = client;
                 target = player;
-                if ((s32) targetId == local_client_id) {
+                if ((s32)targetId == local_client_id) {
                     send_impose_hold(player, -1);
                 }
                 request_action(1);
@@ -142,18 +146,18 @@ void TObjNpcBase::apply_set_params(s32 min_variant, s32 max_variant) {
     }
     if (1000.0f <= parameters[1]) {
         uses_area_flags = 1;
-        disp_on_flag = (s32) (parameters[1] - 1000.0f);
+        disp_on_flag = (s32)(parameters[1] - 1000.0f);
     } else {
-        disp_on_flag = (s32) parameters[1];
+        disp_on_flag = (s32)parameters[1];
     }
     if (1000.0f <= parameters[2]) {
         uses_area_flags = 1;
-        disp_off_flag = (s32) (parameters[2] - 1000.0f);
+        disp_off_flag = (s32)(parameters[2] - 1000.0f);
     } else {
-        disp_off_flag = (s32) parameters[2];
+        disp_off_flag = (s32)parameters[2];
     }
-    set_message_label((s32) parameters[4]);
-    set_object_number((s32) parameters[3]);
+    set_message_label((s32)parameters[4]);
+    set_object_number((s32)parameters[3]);
     home_rotation_y = rotation.y;
     if (object_number > 0) {
         view_distance = 400.0f;
@@ -240,9 +244,11 @@ void TObjNpcBase::update_conversation() {
                 break;
             }
         }
-        if (object_number >= 100 && object_number < 1000 && quest_mission_manager != 0 && (quest_mission_manager)->all_parents_unqueued_for_destruction()) {
+        if (object_number >= 100 && object_number < 1000 && quest_mission_manager != 0 &&
+            (quest_mission_manager)->all_parents_unqueued_for_destruction()) {
             quest_thread = new TQuestThread(quest_mission_manager, message_label);
-        } else if (object_number >= 1000 && quest_area_manager != 0 && (quest_area_manager)->all_parents_unqueued_for_destruction()) {
+        } else if (object_number >= 1000 && quest_area_manager != 0 &&
+                   (quest_area_manager)->all_parents_unqueued_for_destruction()) {
             quest_thread = new TQuestThread(quest_area_manager, message_label);
         }
         break;
@@ -382,7 +388,7 @@ void TObjNpcBase::run_move_action() {
     }
 }
 
-void TObjNpcBase::update_idle() {  }
+void TObjNpcBase::update_idle() {}
 
 void TObjNpcBase::run_idle_action() {
     if (mode != 0) {
@@ -414,7 +420,7 @@ void TObjNpcBase::render() {
         model_render_flags |= 1;
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texlist));
         push_matrix_from(0);
-        translate_matrix_vec3(0, (u8 *) &position);
+        translate_matrix_vec3(0, (u8 *)&position);
         rotate_matrix_y(0, rotation.y);
         set_motion_packed_rotation();
         if (draws_chunk_model != 0) {
@@ -535,18 +541,29 @@ TObjNpcBase::TObjNpcBase(TObject *parent) : TObjEnemy(parent) {
     conversation_camera = 0;
 }
 
-void TObjNpcBase::request_action(s32) {  }
+void TObjNpcBase::request_action(s32) {}
+
 void TObjNpcBase::play_voice() {
     play_sound_effect(0x40003804, &position, 0, 0);
 }
-void TObjNpcBase::set_object_number(s32 number) { object_number = number; }
-void TObjNpcBase::set_message_label(s32 label) { message_label = label; }
-void CursorAction::set_npc_talk() { kind = CURSOR_ACTION_NPC_TALK; }
+
+void TObjNpcBase::set_object_number(s32 number) {
+    object_number = number;
+}
+
+void TObjNpcBase::set_message_label(s32 label) {
+    message_label = label;
+}
+
+void CursorAction::set_npc_talk() {
+    kind = CURSOR_ACTION_NPC_TALK;
+}
 
 void G_StopAtPosition_6x3E::send() {
     bswap();
     send_subcommand(this);
 }
+
 void G_StopAtPosition_6x3E::bswap() {
     header.bswap();
     bswap_16((u16 *)&is_near_enemy);
@@ -557,6 +574,7 @@ void G_StopAtPosition_6x3E::bswap() {
     bswap_32((u32 *)&pos.y);
     bswap_32((u32 *)&pos.z);
 }
+
 void G_StopAtPosition_6x3E::init() {
     is_near_enemy = 0;
     angle = 0;
@@ -568,11 +586,11 @@ void G_StopAtPosition_6x3E::init() {
     header.subcommand = 0x3E;
     header.size = sizeof(G_StopAtPosition_6x3E) / 4;
 }
+
 void TObjNpcBringer::request_action(s32) {
-    if ((s16) this->mode != 2) {
+    if ((s16)this->mode != 2) {
         this->requested_action = 0;
         return;
     }
     this->requested_action = 1;
 }
-

@@ -22,11 +22,11 @@ public:
     u8 pad_15A[2];
     NJS_ARGB material_color;
     u8 pad_16C[0x30];
-    TObjChara *hit_target;      // the target collect_hit_targets queued a hit on
+    TObjChara *hit_target; // the target collect_hit_targets queued a hit on
     u8 pad_1A0[4];
     TObjCollidable *owner;
-    TObjChara *target;          // the nearest enemy inside the owner's front arc
-    Vec beam_origin;            // the muzzle the beams leave from (attachment 2)
+    TObjChara *target; // the nearest enemy inside the owner's front arc
+    Vec beam_origin;   // the muzzle the beams leave from (attachment 2)
     s16 last_action;
     u8 pad_1BA[2];
     s32 is_first;
@@ -34,6 +34,7 @@ public:
     s32 visible;
     s32 frame;
 };
+
 LAYOUT_ASSERT(TPhotonGolla_size, sizeof(TPhotonGolla) == 0x1CC);
 
 void destroy_golla_photon_blast_model(void);

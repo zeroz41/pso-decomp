@@ -19,6 +19,7 @@ public:
     virtual void render();
     virtual ~TLogo();
     virtual void run_task();
+
 public:
     static void request_exit(TObject *fade);
     static s32 check_progressive_ready();
@@ -34,6 +35,7 @@ public:
     TAdSoniclogo *sonic_logo;
     TAdADXlogo *adx_logo;
 };
+
 LAYOUT_ASSERT(TLogoExtent, sizeof(TLogo) == 0x38);
 
 int is_adx_logo_done(TAdADXlogo *logo);

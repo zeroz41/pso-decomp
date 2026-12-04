@@ -17,7 +17,9 @@
 
 __declspec(section ".data") const char *bm_obj_lobby_suisou_model_names[2] = { "lobby_suisou_s_waku.gj", NULL };
 __declspec(section ".sdata") const char *bm_obj_lobby_suisou_motion_names[1] = { NULL };
-BmlResourceDescriptor bm_obj_lobby_suisou_resource_descriptor = { "bm_obj_lobby_suisou.bml", bm_obj_lobby_suisou_model_names, bm_obj_lobby_suisou_motion_names, 1, 0 };
+BmlResourceDescriptor bm_obj_lobby_suisou_resource_descriptor = { "bm_obj_lobby_suisou.bml",
+                                                                  bm_obj_lobby_suisou_model_names,
+                                                                  bm_obj_lobby_suisou_motion_names, 1, 0 };
 const char *obj_suisou_lobby_class_name = "TObjSuisouLobby";
 // Where the two bubble emitters sit, in the tank's own space.
 const Vec obj_suisou_lobby_front_bubbles = { 0.0f, 0.0f, 60.0f };

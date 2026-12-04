@@ -68,15 +68,12 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-
 extern "C" {
 // inferred: the BML resource load_resources reads through bm_ene_me1_mb_resource_descriptor
 BmlResource *bm_ene_me1_mb_resource;
 // inferred: node counter of the render callback (df2_bringer_render_node_index twin)
 u32 me1_canadin_render_node_index;
 Vec *me1_canadin_render_point_cursor;
-
-
 
 TBreakUpMdlData *canadin_leader_breakup_model;
 TBreakUpMdlData *canadin_breakup_model;
@@ -90,46 +87,32 @@ s32 *canadin_node2_diffuse;
 EnemyMoveParams canadin_setup_param_block = { 225.0f, 0.0f, 0x600 };
 CollisionBody canadin_collision_body = { { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003 };
 // The Canadin's two models and six motions, and the archive that holds them.
-const char *bm_ene_me1_mb_model_names[3] = {
-    "me1n_y_mb.nj",
-    "me1_y_mb.nj",
-    NULL
-};
-const char *bm_ene_me1_mb_motion_names[7] = {
-    "change02_me1_y_mb.njm",
-    "change01_me1_y_mb.njm",
-    "damage01_me1_y_mb.njm",
-    "damage02_me1_y_mb.njm",
-    "wait01_me1_y_mb.njm",
-    "wait02_me1_y_mb.njm",
-    NULL
-};
-BmlResourceDescriptor bm_ene_me1_mb_resource_descriptor = {
-    "bm_ene_me1_mb.bml", bm_ene_me1_mb_model_names, bm_ene_me1_mb_motion_names, 2, 6
-};
+const char *bm_ene_me1_mb_model_names[3] = { "me1n_y_mb.nj", "me1_y_mb.nj", NULL };
+const char *bm_ene_me1_mb_motion_names[7] = { "change02_me1_y_mb.njm",
+                                              "change01_me1_y_mb.njm",
+                                              "damage01_me1_y_mb.njm",
+                                              "damage02_me1_y_mb.njm",
+                                              "wait01_me1_y_mb.njm",
+                                              "wait02_me1_y_mb.njm",
+                                              NULL };
+BmlResourceDescriptor bm_ene_me1_mb_resource_descriptor = { "bm_ene_me1_mb.bml", bm_ene_me1_mb_model_names,
+                                                            bm_ene_me1_mb_motion_names, 2, 6 };
 const Vec canadin_node3_axis = { 0.0f, 0.0f, 1.0f };
 const Vec canadin_node2_axis = { 0.0f, -1.0f, 0.0f };
 const NJS_ARGB canadin_formation_reset_vec4 = { 1.0f, 0.0f, 0.2f, 1.0f };
 const NJS_ARGB me1_canadin_map_core_default_vec4 = { 1.0f, 1.0f, 0.0f, 0.2f };
 const NJS_ARGB canadin_formation_fade_start_color = { 1.0f, 0.2f, 1.0f, 0.0f };
 TObjMotionAction canadin_action_table[7] = {
-    { MOTION_MODE_LOOP, 0, 4, 0.2f, 0 },
-    { MOTION_MODE_LOOP, 0, 5, 0.2f, 0 },
-    { MOTION_MODE_CHAIN, 1, 1, 0.5f, 0 },
-    { MOTION_MODE_CHAIN, 0, 0, 0.5f, 0 },
-    { MOTION_MODE_CHAIN, 0, 2, 0.7f, 0 },
-    { MOTION_MODE_CHAIN, 1, 3, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 4, 0.2f, 0 },  { MOTION_MODE_LOOP, 0, 5, 0.2f, 0 },  { MOTION_MODE_CHAIN, 1, 1, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 0, 0, 0.5f, 0 }, { MOTION_MODE_CHAIN, 0, 2, 0.7f, 0 }, { MOTION_MODE_CHAIN, 1, 3, 0.6f, 0 },
     { MOTION_MODE_ONCE, 0, 1, 0.5f, 0 },
 };
 const char *canadin_leader_fade_sequence_table[5] = {
-    "ababaababaabbababbabbbbc",
-    "abbabbababc",
-    "ababaaabbaaabbbabbabababbbbc",
-    "abaaabababbac",
+    "ababaababaabbababbabbbbc",           "abbabbababc", "ababaaabbaaabbbabbabababbbbc", "abaaabababbac",
     "ababababaabbaabbababaabaabaaabbbbc",
 };
-const DragonAttackParams canadin_discharge_attack_params = { 3, 5.0f, 3.0f, {3.0f, 1} };
-const DragonAttackParams canadin_self_destruct_attack_params = { 3, 10.0f, 20.0f, {3.0f, 1} };
+const DragonAttackParams canadin_discharge_attack_params = { 3, 5.0f, 3.0f, { 3.0f, 1 } };
+const DragonAttackParams canadin_self_destruct_attack_params = { 3, 10.0f, 20.0f, { 3.0f, 1 } };
 const char *me1_canadin_class_name = "TObjEneMe1Canadin";
 const char *me1_canadin_leader_class_name = "TObjEneMe1CanadinLeader";
 player_stats *canadin_boss_stat_handle_table[3];
@@ -137,9 +120,7 @@ AttackParams *canadin_shared_handler_b_table[3];
 ActorParamBlock *canadin_object_handle_table[3];
 TObjEneMe1CanadinParams *canadin_shared_handler_a_table[3];
 Vec canadin_node_origin;
-
 }
-
 
 // Motion setup passed to TLobby::spawn_npc_enemy: (motions, animation table, 0, 0x70000).
 
@@ -154,7 +135,8 @@ void TObjEneMe1Canadin::load_resources() {
     canadin_node_origin.y = 0.0f;
     canadin_node_origin.z = 0.0f;
     if (TObjEneDD::check_v2_mode()) {
-        bm_ene_me1_mb_resource = load_enemy_bml_resource_named(&bm_ene_me1_mb_resource_descriptor, "bm_ene_me1_mb_a.bml");
+        bm_ene_me1_mb_resource =
+            load_enemy_bml_resource_named(&bm_ene_me1_mb_resource_descriptor, "bm_ene_me1_mb_a.bml");
     } else {
         bm_ene_me1_mb_resource = load_enemy_bml_resource(&bm_ene_me1_mb_resource_descriptor);
     }
@@ -177,7 +159,8 @@ void TObjEneMe1Canadin::load_resources() {
     s16 ids[2] = { 0x17, 0x18 };
     NpcAnimationBinding params = { bm_ene_me1_mb_resource->motions, canadin_action_table, 0, 0, 7 };
     for (i = 0; i < 2; i++) {
-        TObjNpcEnemy::register_animated_chunk(ids[i], bm_ene_me1_mb_resource->models[i].model, bm_ene_me1_mb_resource->models[1].texlist, &params, 8.0f, 15.0f);
+        TObjNpcEnemy::register_animated_chunk(ids[i], bm_ene_me1_mb_resource->models[i].model,
+                                              bm_ene_me1_mb_resource->models[1].texlist, &params, 8.0f, 15.0f);
     }
 }
 
@@ -185,7 +168,8 @@ void *TObjEneMe1Canadin::create(EnemyPlacement *set_data) {
     return new TObjEneMe1Canadin(tl_04, set_data, 0);
 }
 
-TObjEneMe1Canadin *TObjEneMe1CanadinLeader::create_canadin(TObjEneMe1Canadin *leader, Vec *position, s32 id, s32 index) {
+TObjEneMe1Canadin *TObjEneMe1CanadinLeader::create_canadin(TObjEneMe1Canadin *leader, Vec *position, s32 id,
+                                                           s32 index) {
     return new TObjEneMe1Canadin(tl_04, leader, position, id, index);
 }
 
@@ -215,7 +199,8 @@ TObjEneMe1Canadin::TObjEneMe1Canadin(TObject *parent, EnemyPlacement *set_data, 
     setup_enemy();
 }
 
-TObjEneMe1Canadin::TObjEneMe1Canadin(TObject *parent, TObjEneMe1Canadin *leader, Vec *pos, s32 id, s32 sub_id) : TObjEneDD_ST(parent) {
+TObjEneMe1Canadin::TObjEneMe1Canadin(TObject *parent, TObjEneMe1Canadin *leader, Vec *pos, s32 id, s32 sub_id)
+    : TObjEneDD_ST(parent) {
     m_name = me1_canadin_class_name;
     this->leader = leader;
     init_common_from(this->leader);
@@ -240,7 +225,8 @@ void TObjEneMe1Canadin::setup_enemy() {
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    reset_hp(canadin_boss_stat_handle_table[kind], canadin_shared_handler_b_table[kind], canadin_object_handle_table[kind]);
+    reset_hp(canadin_boss_stat_handle_table[kind], canadin_shared_handler_b_table[kind],
+             canadin_object_handle_table[kind]);
     add_machine_attribute();
     movementParameters = &canadin_setup_param_block;
     initialize_enemy_state(28);
@@ -328,7 +314,7 @@ void TObjEneMe1Canadin::run_task() {
     render_minimap_dot();
 }
 
-void TObjEneMe1Canadin::refresh_target() {  }
+void TObjEneMe1Canadin::refresh_target() {}
 
 void TObjEneMe1Canadin::run_death_reaction() {
     if ((mode != 13) && (mode != 11)) {
@@ -336,19 +322,23 @@ void TObjEneMe1Canadin::run_death_reaction() {
     }
 }
 
-void TObjEneMe1Canadin::run_hit_reaction() { if (mode != 12) { transition_enemy_state(12); } }
+void TObjEneMe1Canadin::run_hit_reaction() {
+    if (mode != 12) {
+        transition_enemy_state(12);
+    }
+}
 
-void TObjEneMe1Canadin::run_miss_reaction() {  }
+void TObjEneMe1Canadin::run_miss_reaction() {}
 
 void TObjEneMe1Canadin::copy_pos() {
-    body_center.x = (f32) position.x;
-    body_center.y = (f32) hover_y;
-    body_center.z = (f32) position.z;
+    body_center.x = (f32)position.x;
+    body_center.y = (f32)hover_y;
+    body_center.z = (f32)position.z;
     VecCopy(&center, &body_center);
 }
 
 void TObjEneMe1Canadin::update_body_colliders() {
-    hover_offset = (f32) (hover_y - position.y);
+    hover_offset = (f32)(hover_y - position.y);
     if (hover_offset < 30.0f) {
         set_colliders_contact_low();
     } else {
@@ -358,7 +348,7 @@ void TObjEneMe1Canadin::update_body_colliders() {
 }
 
 void TObjEneMe1Canadin::apply_parameters() {
-    if ((s32) floor_to_float(parameters[0]) == 0) {
+    if ((s32)floor_to_float(parameters[0]) == 0) {
         set_in_fighter();
         return;
     }
@@ -381,7 +371,7 @@ void TObjEneMe1Canadin::calc_move_vector(Vec *out) {
     x = dist * sin_table_lookup(angle);
     out->x = x;
     out->y = 0.0f;
-    out->z = (f32) (dist * cos_table_lookup(angle));
+    out->z = (f32)(dist * cos_table_lookup(angle));
     vec3_add_to(out, &position);
 }
 
@@ -394,7 +384,6 @@ CsnHit *TObjEneMe1Canadin::move_xz_on_ground(const Vec *arg) {
     }
     return result;
 }
-
 
 void TObjEneMe1Canadin::approach_hover_y(f32 height) {
     f32 delta;
@@ -414,7 +403,6 @@ void TObjEneMe1Canadin::approach_upper_hover_height() {
     approach_hover_y(position.y + upper_hover_height);
 }
 
-
 void TObjEneMe1Canadin::hover_toward(f32 height) {
     Vec pos;
     approach_hover_y(height);
@@ -432,8 +420,9 @@ void TObjEneMe1Canadin::update_upper_hover_height() {
 }
 
 void TObjEneMe1Canadin::update_angle() {
-    rotation.y = approach_angle_limited(rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x400);
-    rotation.y = (s32) (s16) rotation.y;
+    rotation.y = approach_angle_limited(
+        rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0x400);
+    rotation.y = (s32)(s16)rotation.y;
 }
 
 void TObjEneMe1Canadin::update_move() {
@@ -462,15 +451,18 @@ void TObjEneMe1Canadin::select_next_attack_state() {
     transition_enemy_state(6);
 }
 
-void TObjEneMe1Canadin::check_collisions() { TObjEneDD::check_collisions(); }
-
+void TObjEneMe1Canadin::check_collisions() {
+    TObjEneDD::check_collisions();
+}
 
 void TObjEneMe1Canadin::set_melee_body_flags() {
     bodies->flags |= 0x28;
 }
+
 void TObjEneMe1Canadin::clear_melee_body_flags() {
     bodies->flags &= ~0x28;
 }
+
 s32 TObjEneMe1Canadin::find_attack_target(f32 *out, f32 squared_range) {
     TargetCandidate list[5];
     s32 found;
@@ -503,7 +495,8 @@ s32 TObjEneMe1Canadin::check_target() {
     if (destination_distance < 70.0f) {
         in_range = 1;
         leader = (TObjEneMe1Canadin *)find_entity_by_id(leader_id);
-        if (!leader->can_member_attack_target(current_target) && (find_attack_target(&dist, 22500.0f) != 0) && (dist > 70.0f)) {
+        if (!leader->can_member_attack_target(current_target) && (find_attack_target(&dist, 22500.0f) != 0) &&
+            (dist > 70.0f)) {
             in_range = 0;
         }
     }
@@ -524,12 +517,11 @@ void TObjEneMe1Canadin::advance_state_5_to_4() {
     }
 }
 
-
 s32 TObjEneMe1Canadin::is_hover_low() {
     return hover_offset < 20.0f;
 }
 
-void TObjEneMe1Canadin::spawn_members() {  }
+void TObjEneMe1Canadin::spawn_members() {}
 
 s32 TObjEneMe1Canadin::check_retreat_trigger() {
     if (status_flags & 0x20) {
@@ -556,7 +548,9 @@ s32 TObjEneMe1Canadin::try_trigger_action() {
 
 void TObjEneMe1Canadin::noop() {}
 
-s32 TObjEneMe1Canadin::acquire_target(f32 range) { return select_and_apply_target(range); }
+s32 TObjEneMe1Canadin::acquire_target(f32 range) {
+    return select_and_apply_target(range);
+}
 
 void TObjEneMe1Canadin::update_fade_sequence() {
     switch (this->fade_mode) {
@@ -602,7 +596,6 @@ void TObjEneMe1Canadin::update_fade_sequence() {
     }
 }
 
-
 void TObjEneMe1Canadin::start_fade_sequence(s32 sequence) {
     set_core_color(&canadin_formation_fade_start_color);
     fade_mode = 3;
@@ -617,10 +610,8 @@ void TObjEneMe1Canadin::set_core_color(const NJS_ARGB *color) {
 }
 
 void TObjEneMe1Canadin::pack_color_rgba() {
-    core_color_packed = ((u8)(u32)(255.0f * core_color.g) << 24)
-        | ((u8)(u32)(255.0f * core_color.b) << 16)
-        | ((u8)(u32)(0.8f * (255.0f * core_color.a)) << 8)
-        | (u8)(u32)(255.0f * core_color.r);
+    core_color_packed = ((u8)(u32)(255.0f * core_color.g) << 24) | ((u8)(u32)(255.0f * core_color.b) << 16) |
+                        ((u8)(u32)(0.8f * (255.0f * core_color.a)) << 8) | (u8)(u32)(255.0f * core_color.r);
 }
 
 void TObjEneMe1Canadin::apply_model_color() {
@@ -628,8 +619,9 @@ void TObjEneMe1Canadin::apply_model_color() {
     *canadin_node2_diffuse = core_color_packed;
 }
 
-int TObjEneMe1Canadin::has_no_members() { return 1; }
-
+int TObjEneMe1Canadin::has_no_members() {
+    return 1;
+}
 
 void TObjEneMe1Canadin::wake_leader() {
     if (mode == 2) {
@@ -637,18 +629,25 @@ void TObjEneMe1Canadin::wake_leader() {
         leader->order_activation_now();
     }
 }
-int TObjEneMe1Canadin::is_activated() { return (status_flags >> 15) & 0x1; }
+
+int TObjEneMe1Canadin::is_activated() {
+    return (status_flags >> 15) & 0x1;
+}
+
 void TObjEneMe1Canadin::set_in_fighter() {
     status_flags |= 0x100;
     status_flags &= ~0x200;
 }
+
 void TObjEneMe1Canadin::set_out_fighter() {
     status_flags |= 0x200;
     status_flags &= ~0x100;
 }
+
 s32 TObjEneMe1Canadin::has_status_flag(s32 mask) {
     return (status_flags & mask) != 0;
 }
+
 TObjChara *TObjEneMe1Canadin::get_attacking_target() {
     if (status_flags & 0x40000) {
         return current_target;
@@ -656,10 +655,11 @@ TObjChara *TObjEneMe1Canadin::get_attacking_target() {
     return NULL;
 }
 
-void TObjEneMe1Canadin::remove_member(TObjEneMe1Canadin *) {  }
+void TObjEneMe1Canadin::remove_member(TObjEneMe1Canadin *) {}
 
-int TObjEneMe1Canadin::can_member_attack_target(TObjChara *) { return 1; }
-
+int TObjEneMe1Canadin::can_member_attack_target(TObjChara *) {
+    return 1;
+}
 
 void TObjEneMe1Canadin::order_activation_now() {
     attack_delay = 0;
@@ -672,22 +672,29 @@ void TObjEneMe1Canadin::order_activation(TObjChara *target, s32 delay) {
     status_flags |= 1;
 }
 
-void TObjEneMe1Canadin::start_formation() { status_flags |= 0x2; }
+void TObjEneMe1Canadin::start_formation() {
+    status_flags |= 0x2;
+}
 
+void TObjEneMe1Canadin::order_attack() {
+    status_flags |= 0x4;
+}
 
-void TObjEneMe1Canadin::order_attack() { status_flags |= 0x4; }
-
-void TObjEneMe1Canadin::set_flag3c8_bit8() { status_flags |= 0x8; }
-
+void TObjEneMe1Canadin::set_flag3c8_bit8() {
+    status_flags |= 0x8;
+}
 
 void TObjEneMe1Canadin::release_from_formation() {
     status_flags |= 0x100000 | 4;
 }
 
-void TObjEneMe1Canadin::set_flag3c8_bit20() { status_flags |= 0x20; }
+void TObjEneMe1Canadin::set_flag3c8_bit20() {
+    status_flags |= 0x20;
+}
 
-void TObjEneMe1Canadin::set_flag3c8_bit40() { status_flags |= 0x40; }
-
+void TObjEneMe1Canadin::set_flag3c8_bit40() {
+    status_flags |= 0x40;
+}
 
 void TObjEneMe1Canadin::deliver_discharge_attack(Vec *pos) {
     DragonAttackParams params = canadin_discharge_attack_params;
@@ -787,7 +794,6 @@ void TObjEneMe1Canadin::state_spawn(s32 msg) {
         break;
     }
 }
-
 
 void TObjEneMe1Canadin::state_appear(s32 msg) {
     switch (msg) {
@@ -1019,7 +1025,6 @@ void TObjEneMe1Canadin::state_formation(s32 msg) {
     }
 }
 
-
 void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
     Vec *pos;
     pos = &this->work_point;
@@ -1155,9 +1160,11 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
         break;
     }
 }
+
 #pragma push
 #pragma optimization_level 3
 #pragma fp_contract on
+
 void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
     switch (msg) {
     case 4:
@@ -1255,7 +1262,8 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
                 this->clear_melee_body_flags();
             }
             this->hover_y += this->orbit_radius;
-            this->move_to_wall_clamped_destination(this->destination_direction.x, this->destination_direction.z, this->work_speed);
+            this->move_to_wall_clamped_destination(this->destination_direction.x, this->destination_direction.z,
+                                                   this->work_speed);
             this->eff_light->push_history_entry(1.2f, this->node_points, this->core_color_packed);
             break;
         case 2:
@@ -1294,7 +1302,8 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
                 if (this->is_hover_low() && this->current_target->select_melee_contact_body(this, 1.0f) != 0) {
                     this->current_target->receive_physical_attack(this, 1.0f);
                     this->current_target->apply_knockback_from_attacker(this, 3.0f);
-                    if ((s32)is_player_entity_id(this->current_target->get_entity_id()) != 0 && is_target_android(this->current_target) && this->random_ratio() < 0.05f) {
+                    if ((s32)is_player_entity_id(this->current_target->get_entity_id()) != 0 &&
+                        is_target_android(this->current_target) && this->random_ratio() < 0.05f) {
                         this->current_target->apply_shock_status();
                         this->current_target->sync_enemy_state(0);
                     }
@@ -1330,8 +1339,10 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
         break;
     }
 }
+
 #pragma fp_contract reset
 #pragma pop
+
 void TObjEneMe1Canadin::state_orbit(s32 msg) {
     Vec *dir = &this->work_point;
     switch (msg) {
@@ -1457,7 +1468,6 @@ void TObjEneMe1Canadin::state_regroup(s32 msg) {
     }
 }
 
-
 void TObjEneMe1Canadin::hurt_state(s32 msg) {
     f32 t;
     Vec v;
@@ -1536,6 +1546,7 @@ void TObjEneMe1Canadin::hurt_state(s32 msg) {
         break;
     }
 }
+
 void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
     switch (msg) {
     case 4:
@@ -1588,6 +1599,7 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
         break;
     }
 }
+
 void TObjEneMe1Canadin::state_vanish(s32 msg) {
     switch (msg) {
     case 4:
@@ -1617,8 +1629,8 @@ void TObjEneMe1Canadin::state_vanish(s32 msg) {
         return;
     }
 }
-void TObjEneMe1Canadin::state_return_home(s32 msg) {
 
+void TObjEneMe1Canadin::state_return_home(s32 msg) {
     switch (msg) {
     case 4:
         this->set_next_mode(14);
@@ -1670,8 +1682,7 @@ void TObjEneMe1Canadin::state_dead(s32 msg) {
             leader = (TObjEneMe1Canadin *)find_entity_by_id(leader_id);
             leader->remove_member(this);
         }
-        create_breakup_mdl(canadin_breakup_model, NULL,
-                           texlist, &body_center, rotation.y);
+        create_breakup_mdl(canadin_breakup_model, NULL, texlist, &body_center, rotation.y);
         status_flags |= 0x400000;
         VecCopy(&pos, &body_center);
         pos.y -= 5.0f;
@@ -1699,7 +1710,7 @@ void TObjEneMe1Canadin::state_motion_test(s32 msg) {
         if (stage > 90) {
             stage = 0;
             requested_action = (requested_action + 1);
-            if ((s16) requested_action >= 7) {
+            if ((s16)requested_action >= 7) {
                 requested_action = 0;
             }
         }
@@ -1711,18 +1722,17 @@ void TObjEneMe1Canadin::state_motion_test(s32 msg) {
 }
 
 void TObjEneMe1Canadin::state_move_forward(s32 msg) {
-
     switch (msg) {
     case 4:
         requested_action = 0;
-        hover_y = (f32) (position.y + hover_height);
+        hover_y = (f32)(position.y + hover_height);
         work_speed = sin_table_lookup(rotation.y);
         orbit_radius = cos_table_lookup(rotation.y);
         return;
     case 0:
         advance_animation();
-        hover_y = (f32) (position.y + hover_height);
-        body_center.y = (f32) hover_y;
+        hover_y = (f32)(position.y + hover_height);
+        body_center.y = (f32)hover_y;
         move_with_wall_slide_commit(work_speed, orbit_radius, 0.2f);
     case 3:
     case 5:
@@ -1730,7 +1740,6 @@ void TObjEneMe1Canadin::state_move_forward(s32 msg) {
         return;
     }
 }
-
 
 void canadin_capture_node_points(NJS_OBJECT *) {
     Vec *pos;
@@ -1796,7 +1805,7 @@ void TObjEneMe1Canadin::render() {
             }
         }
         if (draw_now != 0) {
-            if ((s16) mode != 10) {
+            if ((s16)mode != 10) {
                 me1_canadin_render_node_index = 0;
                 me1_canadin_render_point_cursor = node_points;
                 VecCopy(&node_points[3], &canadin_node3_axis);
@@ -1837,9 +1846,14 @@ void TObjEneMe1Canadin::render() {
     VecCopy(&node_points[6], &body_center);
 }
 
-void TObjEneMe1Canadin::run_demo_task() { if (get_target_info() != 0) { this->apply_parameters(); } }
+void TObjEneMe1Canadin::run_demo_task() {
+    if (get_target_info() != 0) {
+        this->apply_parameters();
+    }
+}
 
 #pragma pool_data off
+
 void TObjEneMe1Canadin::render_demo() {
     if (((s32)get_target_info() != 0) && (kind == 0)) {
         if (status_flags & 0x100) {
@@ -1863,13 +1877,15 @@ void TObjEneMe1Canadin::render_demo() {
         end_effect_render();
     }
 }
+
 #pragma pool_data reset
 
 void *TObjEneMe1CanadinLeader::create(EnemyPlacement *set_data) {
     return new TObjEneMe1CanadinLeader(tl_04, set_data);
 }
 
-TObjEneMe1CanadinLeader::TObjEneMe1CanadinLeader(TObject *parent, EnemyPlacement *set_data) : TObjEneMe1Canadin(parent, set_data, 2) {
+TObjEneMe1CanadinLeader::TObjEneMe1CanadinLeader(TObject *parent, EnemyPlacement *set_data)
+    : TObjEneMe1Canadin(parent, set_data, 2) {
     s32 i;
 
     m_name = me1_canadin_leader_class_name;
@@ -1884,8 +1900,7 @@ TObjEneMe1CanadinLeader::TObjEneMe1CanadinLeader(TObject *parent, EnemyPlacement
     initialize_enemy_state(29);
 }
 
-TObjEneMe1CanadinLeader::~TObjEneMe1CanadinLeader() {
-}
+TObjEneMe1CanadinLeader::~TObjEneMe1CanadinLeader() {}
 
 void TObjEneMe1CanadinLeader::run_task() {
     if (check_demo_mode()) {
@@ -2017,7 +2032,7 @@ void TObjEneMe1CanadinLeader::apply_model_color() {
 }
 
 int TObjEneMe1CanadinLeader::has_no_members() {
-    return (u8) (member_count <= 0);
+    return (u8)(member_count <= 0);
 }
 
 void TObjEneMe1CanadinLeader::update_formation_state() {
@@ -2184,8 +2199,7 @@ void TObjEneMe1CanadinLeader::state_dead(s32 mode) {
     s32 i;
     switch (mode) {
     case 4:
-        create_breakup_mdl(canadin_leader_breakup_model, NULL,
-                           texlist, &body_center, rotation.y);
+        create_breakup_mdl(canadin_leader_breakup_model, NULL, texlist, &body_center, rotation.y);
         for (i = 0; i < member_count; i++) {
             members[i]->set_flag3c8_bit20();
         }

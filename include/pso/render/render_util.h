@@ -13,13 +13,13 @@
 
 // The z and alpha-compare state every draw list starts from.
 struct DepthAlphaState {
-    s32 alpha_compare;    // GXCompare for the first alpha test
-    u8 z_before_tex;      // GXSetZCompLoc
-    u8 z_compare;         // GXSetZMode compare enable
-    s32 z_func;           // GXSetZMode GXCompare
-    u8 z_update;          // GXSetZMode update enable
-    u8 alpha_ref;         // reference for the material alpha compare
-    u32 draw_list_mask;   // Ginja draw-list mask
+    s32 alpha_compare;  // GXCompare for the first alpha test
+    u8 z_before_tex;    // GXSetZCompLoc
+    u8 z_compare;       // GXSetZMode compare enable
+    s32 z_func;         // GXSetZMode GXCompare
+    u8 z_update;        // GXSetZMode update enable
+    u8 alpha_ref;       // reference for the material alpha compare
+    u32 draw_list_mask; // Ginja draw-list mask
 
     void copy(DepthAlphaState *src);
 };
@@ -112,6 +112,7 @@ extern NJS_ARGB color_draw_saved_color;
 extern NJS_ARGB player_feedback_light_color;
 
 void restore_saved_depth_alpha_state(void);
+
 // The 8-byte object __sinit_ZeroedGlobalObject_cpp constructs and registers for destruction; only its first word
 // is ever set.
 class ZeroedGlobalObject {
@@ -121,6 +122,7 @@ public:
     s32 first_word;
     u8 pad_4[4];
 };
+
 // Debug-draw entry points; their bodies are compiled out of the release game.
 void debug_draw_line(const Vec *from, const Vec *to, u32 from_color, u32 to_color);
 void debug_draw_marker(const Vec *pos, f32 size);

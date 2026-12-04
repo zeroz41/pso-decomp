@@ -25,9 +25,9 @@ public:
     // set_params[0]: no switch (negative) is trigger 1, a switch id up to
     // 0x100 is trigger 2, anything above never opens.
     s32 read_trigger_params();
-    s32 trigger_mode;  // 0 never, 1 a player within 70, 2 switch_id set
+    s32 trigger_mode; // 0 never, 1 a player within 70, 2 switch_id set
     s32 switch_id;
-    s32 is_open;  // 1 draws the root model posed instead of the motion
+    s32 is_open; // 1 draws the root model posed instead of the motion
     s32 texture_variant;
 };
 

@@ -11,7 +11,7 @@
 #include "AngleUnits.h"
 #include "fused.h"
 
-static const Vec default_target_position = {0.0f, 0.0f, 0.0f};
+static const Vec default_target_position = { 0.0f, 0.0f, 0.0f };
 
 Vec TCameraDebugView::get_demo_camera_position() {
     Vec def = default_target_position;
@@ -33,7 +33,7 @@ TCameraDebugView::~TCameraDebugView() {}
 #pragma fp_contract on
 
 void TCameraDebugView::run_task() {
-    Vec focus = {0.0f, 0.0f, 0.0f};
+    Vec focus = { 0.0f, 0.0f, 0.0f };
     ControllerInputContext *pad = &controller_input_state.controllers[2];
     s16 stick_x = controller_input_state.controllers[2].stick_x;
     s16 stick_y = controller_input_state.controllers[2].stick_y;
@@ -78,6 +78,7 @@ void TCameraDebugView::run_task() {
     position.y = __fnmsubs(distance, sin_table_lookup(pitch), target.y);
     position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
+
 #pragma pop
 
 TCameraController *TCameraDebugView::create() {

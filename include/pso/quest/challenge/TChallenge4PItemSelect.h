@@ -18,18 +18,19 @@ public:
     TChallenge4PResult *result;
     TChallenge4PItemSelect(TObject *parent, TChallenge4PResult *resultOwner);
     TWindowMenu *menu_window;
+
 public:
     virtual ~TChallenge4PItemSelect();
     virtual void run_task();
 };
 
 #include <stddef.h>
-LAYOUT_ASSERT(ChallengeItemSelectSize, sizeof(TChallenge4PItemSelect)==0x30);
-LAYOUT_ASSERT(ChallengeItemSelectCallback, offsetof(TChallenge4PItemSelect,onClosed)==0x1C);
-LAYOUT_ASSERT(ChallengeItemSelectState, offsetof(TChallenge4PItemSelect,state)==0x20);
-LAYOUT_ASSERT(ChallengeItemSelectTimer, offsetof(TChallenge4PItemSelect,waitFrames)==0x24);
-LAYOUT_ASSERT(ChallengeItemSelectResult, offsetof(TChallenge4PItemSelect,result)==0x28);
-LAYOUT_ASSERT(ChallengeItemSelectWindow, offsetof(TChallenge4PItemSelect,menu_window)==0x2C);
+LAYOUT_ASSERT(ChallengeItemSelectSize, sizeof(TChallenge4PItemSelect) == 0x30);
+LAYOUT_ASSERT(ChallengeItemSelectCallback, offsetof(TChallenge4PItemSelect, onClosed) == 0x1C);
+LAYOUT_ASSERT(ChallengeItemSelectState, offsetof(TChallenge4PItemSelect, state) == 0x20);
+LAYOUT_ASSERT(ChallengeItemSelectTimer, offsetof(TChallenge4PItemSelect, waitFrames) == 0x24);
+LAYOUT_ASSERT(ChallengeItemSelectResult, offsetof(TChallenge4PItemSelect, result) == 0x28);
+LAYOUT_ASSERT(ChallengeItemSelectWindow, offsetof(TChallenge4PItemSelect, menu_window) == 0x2C);
 
 s32 update_challenge_result_player_locks();
 

@@ -28,9 +28,14 @@ extern "C" {
 
 s32 is_trap_stock_empty(void *, s32);
 }
-s32 LockOnPaletteOverride::is_active() { return active; }
 
-void gc_tag::bswap_disp_config_field() { bswap_16((u16 *)&tag2); }
+s32 LockOnPaletteOverride::is_active() {
+    return active;
+}
+
+void gc_tag::bswap_disp_config_field() {
+    bswap_16((u16 *)&tag2);
+}
 
 gc_tag *TPlyDispConfigSmth::get_current_row() {
     if (bank == 0) {
@@ -39,7 +44,9 @@ gc_tag *TPlyDispConfigSmth::get_current_row() {
     return m_tags1;
 }
 
-s32 TPlyDispConfigSmth::get_bank() { return bank; }
+s32 TPlyDispConfigSmth::get_bank() {
+    return bank;
+}
 
 s32 gc_tag::can_use_palette_action_for_entry(TObjPlayer *player) {
     return player->can_use_palette_action(tag0, tag1);
@@ -231,7 +238,9 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
         if (technique_state.test_flag_2() || test_actor_flags(0x20006) || get_camera_field() == 0) {
             return 0;
         }
-        if (tp - calc_technique_parameters(tec = sub, technique_state.get_cast_technique_level(sub), get_entity_id())->tp_cost < 0) {
+        if (tp - calc_technique_parameters(tec = sub, technique_state.get_cast_technique_level(sub), get_entity_id())
+                     ->tp_cost <
+            0) {
             return 0;
         }
         switch (tec) {
@@ -323,7 +332,6 @@ void TObjPlayer::update_party_cursors(TPlyDispConfigSmth *palette, TObjPlayer *p
         i += 1;
     } while (i < 4);
 }
-
 }
 
 int TPlyDispConfigSmth::is_bank_empty(s32 bank) {

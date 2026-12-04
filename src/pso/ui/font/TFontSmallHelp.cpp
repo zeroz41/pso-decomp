@@ -22,7 +22,7 @@
 const char *font_small_help_class_name = "TFontSmallHelp";
 
 // The view axis the label must face to be drawn (render's dot test); the name is inferred.
-static const Vec help_text_forward = {0.0f, 0.0f, -1.0f};
+static const Vec help_text_forward = { 0.0f, 0.0f, -1.0f };
 
 TFontSmallHelp::TFontSmallHelp(u32 player, u32 text_color, s32 lifetime, const char *text)
     : TObject(TWindowCtrlMain::get_instance()) {
@@ -132,7 +132,7 @@ void TFontSmallHelp::set_help_text(const char *text_source) {
     }
     strncpy(text, text_source, sizeof(text) - 1);
     text[sizeof(text) - 1] = 0;
-    text_width = (f32) calc_small_font_text_width(text);
+    text_width = (f32)calc_small_font_text_width(text);
 }
 
 void TFontSmallHelp::set_color(u32 text_color) {

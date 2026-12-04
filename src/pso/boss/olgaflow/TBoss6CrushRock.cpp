@@ -71,21 +71,22 @@ TBoss6CrushRock::TBoss6CrushRock(TObject *parent, const Vec *point, s32 model_in
     model = get_bml_model((BmlResource *)TBoss6Rock::get_resource(), model_index);
     texture_list = TBoss6Rock::get_texture_list();
     VecCopy(&position, point);
-    velocity.x = (0.5f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
-    velocity.y = (0.5f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
-    velocity.z = (0.5f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
-    angles.x = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32) rand()));
-    angles.y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32) rand()));
-    angles.z = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32) rand()));
-    angular_velocity.x = (s32)(4096.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
-    angular_velocity.y = (s32)(4096.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
-    angular_velocity.z = (s32)(4096.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
+    velocity.x = (0.5f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+    velocity.y = (0.5f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+    velocity.z = (0.5f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+    angles.x = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    angles.y = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    angles.z = (s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()));
+    angular_velocity.x = (s32)(4096.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+    angular_velocity.y = (s32)(4096.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+    angular_velocity.z = (s32)(4096.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
 }
 
 TBoss6CrushRock::~TBoss6CrushRock() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss6CrushRock::run_task() {
     if (!is_falz_alive()) {
         queue_destruction();
@@ -106,6 +107,7 @@ void TBoss6CrushRock::run_task() {
         }
     }
 }
+
 #pragma pop
 
 void TBoss6CrushRock::render() {

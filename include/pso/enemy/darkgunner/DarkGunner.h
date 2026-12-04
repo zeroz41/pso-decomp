@@ -9,6 +9,7 @@ void load_darkgunner_effect_resources(void);
 struct HamonOffset {
     f32 x, z;
 };
+
 struct HamonOffsets {
     HamonOffset v[4];
 };

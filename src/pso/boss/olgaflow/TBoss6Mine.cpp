@@ -49,7 +49,7 @@
 #include "fused.h"
 
 CollisionBody TBoss6Mine::collision_body_template[1] = {
-    {{0.0f, 0.0f, 0.0f}, 15.0f, 0.0f, 0, 0x801B, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x801B, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 const char *TBoss6Mine::class_name = "TBoss6Mine";
@@ -102,7 +102,6 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     f = dispatch_shared_handler_a(45)->values.floats[0];
     damage = f;
     if (0.0f == f) {
-
         damage = 20;
     }
     fade_amount = 0.0f;
@@ -118,12 +117,18 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
         emitter->set_flags(0x40);
     }
 }
+
 #pragma pop
 
 TBoss6Mine::~TBoss6Mine() {
-    if (this->emitter != NULL) { TParticleCtrl::release(this->emitter); this->emitter = 0; }
+    if (this->emitter != NULL) {
+        TParticleCtrl::release(this->emitter);
+        this->emitter = 0;
+    }
     free_collision_body_parts(this);
-    if (this->owner != NULL) { this->owner->tick_timer(); }
+    if (this->owner != NULL) {
+        this->owner->tick_timer();
+    }
 }
 
 void TBoss6Mine::run_task() {
@@ -171,7 +176,6 @@ void TBoss6Mine::run_task() {
     }
 }
 
-
 void TBoss6Mine::state_0() {
     f32 step;
     f32 height;
@@ -188,7 +192,8 @@ void TBoss6Mine::state_0() {
     }
     this->position.x = (f32)__fmadds(step, sin_table_lookup(this->heading), this->position.x);
     this->position.z = (f32)__fmadds(step, cos_table_lookup(this->heading), this->position.z);
-    this->position.y = (f32)__fmadds(-100.0f, sin_table_lookup((s32)(this->state_frames << 15) / 30), this->start_pos.y);
+    this->position.y =
+        (f32)__fmadds(-100.0f, sin_table_lookup((s32)(this->state_frames << 15) / 30), this->start_pos.y);
     frames = this->state_frames + 1;
     this->state_frames = frames;
     if (frames > 30) {
@@ -257,6 +262,7 @@ void TBoss6Mine::state_4() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss6Mine::state_5() {
     Vec step;
     Vec ground;
@@ -283,6 +289,7 @@ void TBoss6Mine::state_5() {
         this->state = 6;
     }
 }
+
 #pragma pop
 
 void TBoss6Mine::state_6() {
@@ -381,7 +388,10 @@ void TBoss6Mine::copy_pos() {
     VecCopy(&body_center, &position);
 }
 
-void TBoss6Mine::run_hit_reaction() { this->actorFlags = (this->actorFlags & 0xfffffdff); this->fade_amount = 1.0f; }
+void TBoss6Mine::run_hit_reaction() {
+    this->actorFlags = (this->actorFlags & 0xfffffdff);
+    this->fade_amount = 1.0f;
+}
 
 void TBoss6Mine::run_death_reaction() {
     if (this->state != 7) {

@@ -6,14 +6,17 @@
 #include "pso/render/ScreenSpriteDraw.h"
 
 __declspec(section ".data") static NJS_COLOR volopt_line_colors[2] = {
-    {0x80FF4040},
-    {0x80FF4040},
+    { 0x80FF4040 },
+    { 0x80FF4040 },
 };
 
 static Vec volopt_line_points[2];
 
 static NJS_POINT3COL volopt_line = {
-    volopt_line_points, &volopt_line_colors[0].color, NULL, 4,
+    volopt_line_points,
+    &volopt_line_colors[0].color,
+    NULL,
+    4,
 };
 
 TBoss3VoloptLine::TBoss3VoloptLine(Vec *from, Vec *to) : TObject(tl_05) {

@@ -12,6 +12,7 @@ public:
     virtual ~TItemShootDrillLauncher();
     virtual void hook();
 };
+
 LAYOUT_ASSERT(TItemShootDrillLauncher_size, sizeof(TItemShootDrillLauncher) == 0x6C);
 
 #endif

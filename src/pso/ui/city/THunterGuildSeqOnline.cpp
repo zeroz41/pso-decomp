@@ -57,8 +57,8 @@ s32 quest_download_graph_current_bytes;
 THunterGuildSeqOnline_Server *hunter_guild_seq_online_server_instance;
 THunterGuildSeqOnline_Client *hunter_guild_seq_online_client_instance;
 
-
-THunterGuildSeqOnline_Server::THunterGuildSeqOnline_Server(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {
+THunterGuildSeqOnline_Server::THunterGuildSeqOnline_Server(TObject *parent, TObjPlayer *player)
+    : TShopSequence(parent) {
     m_name = hunter_guild_seq_online_server_name;
     state = 0;
     this->player = player;
@@ -101,19 +101,44 @@ void clear_slot_flags() {
 
 void THunterGuildSeqOnline_Server::update_state() {
     switch (state) {
-    case 0: restore_player_state(); break;
-    case 1: init_window(); break;
-    case 3: handle_party_check(); break;
-    case 8: open_quest_list(); break;
-    case 4: update_confirm_input(); break;
-    case 5: update(); break;
-    case 6: create_judgment_item_window(); break;
-    case 7: handle_judgment_choice(); break;
-    case 9: set_state(12); break;
-    case 10: set_state(12); break;
-    case 12: close_window(); break;
-    case 13: confirm_and_close_if_valid(); break;
-    case 14: return;
+    case 0:
+        restore_player_state();
+        break;
+    case 1:
+        init_window();
+        break;
+    case 3:
+        handle_party_check();
+        break;
+    case 8:
+        open_quest_list();
+        break;
+    case 4:
+        update_confirm_input();
+        break;
+    case 5:
+        update();
+        break;
+    case 6:
+        create_judgment_item_window();
+        break;
+    case 7:
+        handle_judgment_choice();
+        break;
+    case 9:
+        set_state(12);
+        break;
+    case 10:
+        set_state(12);
+        break;
+    case 12:
+        close_window();
+        break;
+    case 13:
+        confirm_and_close_if_valid();
+        break;
+    case 14:
+        return;
     }
 }
 
@@ -251,7 +276,7 @@ void THunterGuildSeqOnline_Server::handle_judgment_choice() {
             choice_menu = NULL;
             display_guild_message(9, 1);
             exit_action = 1;
-            if ((s32) quest_result_callbacks[2] != -1) {
+            if ((s32)quest_result_callbacks[2] != -1) {
                 quest_thread = TQuestThread::create_in_root(quest_result_callbacks[2]);
             }
             set_state(12);
@@ -276,13 +301,16 @@ void THunterGuildSeqOnline_Server::handle_judgment_choice() {
 
 void THunterGuildSeqOnline_Server::close_window() {
     if (quest_thread != NULL) {
-        if (quest_thread->all_parents_unqueued_for_destruction()) return;
+        if (quest_thread->all_parents_unqueued_for_destruction())
+            return;
         quest_thread = NULL;
     }
-    if (!is_message_ready()) return;
+    if (!is_message_ready())
+        return;
     switch (exit_action) {
     case 0:
-        if (!is_decide_pressed() && !is_cancel_pressed()) return;
+        if (!is_decide_pressed() && !is_cancel_pressed())
+            return;
         if (!is_quest_active()) {
             TLobby::protocol_instance->send_quest_menu_closed();
         }
@@ -356,13 +384,20 @@ void THunterGuildSeqOnline_Server::on_quest_downloaded() {
     }
 }
 
+void set_random_enemies_mode(TObject *) {
+    set_enemy_mode_flag();
+    evt2_random_enemies_mode = 2;
+    set_keyboard_input_flag();
+}
 
-void set_random_enemies_mode(TObject *) { set_enemy_mode_flag(); evt2_random_enemies_mode = 2; set_keyboard_input_flag(); }
+void reset_random_enemies_mode(TObject *) {
+    TLobby::clear_counter();
+    evt2_random_enemies_mode = 0;
+    set_keyboard_input_flag();
+}
 
-void reset_random_enemies_mode(TObject *) { TLobby::clear_counter(); evt2_random_enemies_mode = 0; set_keyboard_input_flag(); }
-
-
-THunterGuildSeqOnline_Client::THunterGuildSeqOnline_Client(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {
+THunterGuildSeqOnline_Client::THunterGuildSeqOnline_Client(TObject *parent, TObjPlayer *player)
+    : TShopSequence(parent) {
     m_name = hunter_guild_seq_online_client_name;
     state = 0;
     this->player = player;
@@ -398,21 +433,41 @@ void clear_online_client_instance_table(void) {
 
 void clear_slots() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(hunter_guild_online_client_instance_table); i++) hunter_guild_online_client_instance_table[i] = 0;
+    for (i = 0; i < ARRAY_COUNT(hunter_guild_online_client_instance_table); i++)
+        hunter_guild_online_client_instance_table[i] = 0;
 }
 
 void THunterGuildSeqOnline_Client::update_state() {
     switch (state) {
-    case 0: restore_player_state(); break;
-    case 1: open_greeting(); break;
-    case 2: resolve_active_quest_result(); break;
-    case 11: handle_close(); break;
-    case 4: update_close_shop(); break;
-    case 5: update_shop_close(); break;
-    case 6: open_judgment_item_window(); break;
-    case 7: handle_confirm_window(); break;
-    case 12: close_window(); break;
-    case 14: return;
+    case 0:
+        restore_player_state();
+        break;
+    case 1:
+        open_greeting();
+        break;
+    case 2:
+        resolve_active_quest_result();
+        break;
+    case 11:
+        handle_close();
+        break;
+    case 4:
+        update_close_shop();
+        break;
+    case 5:
+        update_shop_close();
+        break;
+    case 6:
+        open_judgment_item_window();
+        break;
+    case 7:
+        handle_confirm_window();
+        break;
+    case 12:
+        close_window();
+        break;
+    case 14:
+        return;
     }
 }
 
@@ -500,4 +555,3 @@ void THunterGuildSeqOnline_Client::update_shop_close() {
         set_state(12);
     }
 }
-

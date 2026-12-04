@@ -20,6 +20,7 @@ public:
     virtual void render();
     virtual void run_task();
     virtual s32 is_selected();
+
 public:
     static TChCrTagPlGraphic *create(s32 index);
     static void create_matching_tags();

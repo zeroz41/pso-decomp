@@ -78,8 +78,8 @@ void *THeap::heap_zalloc(size_t size) {
 }
 
 void THeap::heap_free(void *ptr) {
-    #define heap_ptr &ptr_u8[-sizeof(heap_node)]
-    #define ptr_heap ((heap_node *)heap_ptr)
+#define heap_ptr &ptr_u8[-sizeof(heap_node)]
+#define ptr_heap ((heap_node *)heap_ptr)
     const u8 *ptr_u8 = (u8 *)ptr;
     if (ptr == NULL) {
         return;
@@ -87,7 +87,8 @@ void THeap::heap_free(void *ptr) {
         heap_node *prev_node = heap_nodes;
         heap_node *node;
 
-        for (; node = prev_node->next, node < ptr_heap; prev_node = node);
+        for (; node = prev_node->next, node < ptr_heap; prev_node = node)
+            ;
 
         if (((u8 *)&ptr_heap->next + ptr_heap->remaining_size) == (u8 *)&node->next) {
             ptr_heap->next = node->next;
@@ -103,6 +104,6 @@ void THeap::heap_free(void *ptr) {
             prev_node->next = ptr_heap;
         }
     }
-    #undef ptr_heap
-    #undef heap_ptr
+#undef ptr_heap
+#undef heap_ptr
 }

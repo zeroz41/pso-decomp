@@ -42,7 +42,7 @@ s32 is_confirmed() {
     s32 adapter_type;
 
     get_network_adapter_type(&adapter_type);
-    return (u32) __cntlzw(1 - adapter_type) >> 5;
+    return (u32)__cntlzw(1 - adapter_type) >> 5;
 }
 
 s32 init_work(s32 unused, AccountConfigRecord *info) {
@@ -120,7 +120,7 @@ s32 is_pppoe_selected() {
     if (state == 0) {
         return 0;
     }
-    return (u32) __cntlzw(1 - state) >> 5;
+    return (u32)__cntlzw(1 - state) >> 5;
 }
 
 s32 is_tone_dialing() {
@@ -132,7 +132,9 @@ s32 is_tone_dialing() {
     return 0;
 }
 
-int is_network_info_loaded(void) {  return (network_info_flags & 0x1); }
+int is_network_info_loaded(void) {
+    return (network_info_flags & 0x1);
+}
 
 s32 has_network_adapter(s32 mode) {
     s32 adapter_type;
@@ -160,7 +162,7 @@ s32 has_network_adapter(s32 mode) {
 
 s32 load_network_info(void) {
     LoadNetworkInfoBuf buf;
-    LoadNetworkInfoIds ids = {0, 1};
+    LoadNetworkInfoIds ids = { 0, 1 };
     s32 res;
     s32 extra;
     u32 status;

@@ -33,19 +33,19 @@ struct TShopEquipmentSellWindow : public TShopWindowBase {
     TShopSellEntry entries[30];
     u32 unused_370;
     s32 entry_count;
-    s32 title_text;                     // shop text id of the item list's title
-    s32 sell_count;                     // how many of a stacked tool to sell
-    s32 cursor;                         // the list cursor kept across a sale
-    s32 last_cursor;                    // the entry the help, owned and cost windows show
-    TShopWindowBase *sequence;          // the shop sequence that opened it; messages go to it
+    s32 title_text;            // shop text id of the item list's title
+    s32 sell_count;            // how many of a stacked tool to sell
+    s32 cursor;                // the list cursor kept across a sale
+    s32 last_cursor;           // the entry the help, owned and cost windows show
+    TShopWindowBase *sequence; // the shop sequence that opened it; messages go to it
     TWindowMenuIconLine *item_list;
-    TWindowMenu *confirm_menu;          // sell yes / no
-    TWindowInputNumber *number_input;   // how many of a stacked tool to sell
-    TWindowQuantity *owned_window;      // how many of the entry the player carries
+    TWindowMenu *confirm_menu;        // sell yes / no
+    TWindowInputNumber *number_input; // how many of a stacked tool to sell
+    TWindowQuantity *owned_window;    // how many of the entry the player carries
     TWindowHelpItem *help_window;
     TWindowCost *cost_window;
-    void (*on_close)(TShopWindowBase *sequence);    // the player left the window
-    void (*on_empty)(TShopWindowBase *sequence);    // the player has nothing the shop buys
+    void (*on_close)(TShopWindowBase *sequence); // the player left the window
+    void (*on_empty)(TShopWindowBase *sequence); // the player has nothing the shop buys
     void update();
     void handle_sell_confirm();
     void handle_input_window_result();

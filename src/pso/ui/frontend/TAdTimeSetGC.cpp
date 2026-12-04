@@ -46,20 +46,45 @@
 #pragma auto_inline off
 #pragma dont_inline off
 
-NJS_OBJECT *CharacterPreview::get_hair_model() { return part_models[0]; }
-NJS_TEXLIST *CharacterPreview::get_chara_making_data() { return &head_textures.list; }
-NJS_OBJECT *CharacterPreview::get_head_model() { return part_models[1]; }
-NJS_OBJECT *CharacterPreview::get_attachment_model() { return part_models[2]; }
-NJS_TEXLIST *CharacterPreview::get_status_data() { return &other_textures.list; }
-NJS_OBJECT *CharacterPreview::get_body_model() { return body_model; }
-NJS_TEXLIST *CharacterPreview::get_status_sub() { return &body_textures.list; }
+NJS_OBJECT *CharacterPreview::get_hair_model() {
+    return part_models[0];
+}
 
-void TAdPlyStatusGC::set_status_param(CharacterPreview *preview) { ply_status_preview = preview; }
+NJS_TEXLIST *CharacterPreview::get_chara_making_data() {
+    return &head_textures.list;
+}
 
-TAdPlyStatusGC *TAdPlyStatusGC::get_index() { return ply_status_gc_instance; }
+NJS_OBJECT *CharacterPreview::get_head_model() {
+    return part_models[1];
+}
 
-void TAdPlyStatusGC::set_status_index(int index) { ply_status_index = index; }
+NJS_OBJECT *CharacterPreview::get_attachment_model() {
+    return part_models[2];
+}
 
+NJS_TEXLIST *CharacterPreview::get_status_data() {
+    return &other_textures.list;
+}
+
+NJS_OBJECT *CharacterPreview::get_body_model() {
+    return body_model;
+}
+
+NJS_TEXLIST *CharacterPreview::get_status_sub() {
+    return &body_textures.list;
+}
+
+void TAdPlyStatusGC::set_status_param(CharacterPreview *preview) {
+    ply_status_preview = preview;
+}
+
+TAdPlyStatusGC *TAdPlyStatusGC::get_index() {
+    return ply_status_gc_instance;
+}
+
+void TAdPlyStatusGC::set_status_index(int index) {
+    ply_status_index = index;
+}
 
 void TAdPlyStatusGC::close_window(s32 index) {
     TAdPlyStatusGC::window_offset_index = index;
@@ -71,13 +96,12 @@ void TAdPlyStatusGC::close_window(s32 index) {
 
 #pragma pop
 
-
 LAYOUT_ASSERT(TAdTimeSetGCState_size, sizeof(TAdTimeSetGCState) == 24);
 LAYOUT_ASSERT(TAdTimeSetGCState_run_offset, offsetof(TAdTimeSetGCState, run) == 12);
 
 const char *TAdTimeSetGC_class_name = "TAdTimeSetGC";
 
-static const f32 time_set_message_size[2] = {540.0f, 260.0f};
+static const f32 time_set_message_size[2] = { 540.0f, 260.0f };
 
 const char *T_ATS_DrawCalendar::name = "T_ATS_DrawCalendar";
 
@@ -95,38 +119,36 @@ static f32 time_set_calendar_pos[2] = {
     (time_set_message_pos[1] + time_set_message_size[1]) - 85.0f,
 };
 static TAdTimeSetGCState time_set_state_table[25] = {
-    {&TAdTimeSetGC::rebuild_and_maybe_close, &TAdTimeSetGC::report_card_status},
-    {&TAdTimeSetGC::enter_state_1, &TAdTimeSetGC::ensure_system_file_loaded},
-    {&TAdTimeSetGC::enter_state_2, &TAdTimeSetGC::run_state_2},
-    {&TAdTimeSetGC::enter_state_3, &TAdTimeSetGC::ensure_player_loaded},
-    {&TAdTimeSetGC::enter_state_4, &TAdTimeSetGC::reset_on_load_complete},
-    {&TAdTimeSetGC::open_char_select, &TAdTimeSetGC::handle_confirm_menu},
-    {&TAdTimeSetGC::close_and_next_cancel, &TAdTimeSetGC::update_load_state},
-    {&TAdTimeSetGC::arm_load_countdown, &TAdTimeSetGC::update_load_countdown},
-    {&TAdTimeSetGC::close_scene, &TAdTimeSetGC::run_state_8},
-    {&TAdTimeSetGC::arm_char_delete_timer, &TAdTimeSetGC::update_timer},
-    {&TAdTimeSetGC::enter_state_10, &TAdTimeSetGC::advance_when_load_done},
-    {&TAdTimeSetGC::arm_guildcard_delete_timer, &TAdTimeSetGC::update_char_timer},
-    {&TAdTimeSetGC::init_screen, &TAdTimeSetGC::run_state_12},
-    {&TAdTimeSetGC::enter_state_13, &TAdTimeSetGC::update_close_timer},
-    {&TAdTimeSetGC::enter_state_14, &TAdTimeSetGC::try_setup},
-    {NULL, &TAdTimeSetGC::update_close_on_load},
-    {&TAdTimeSetGC::enter_state_16, &TAdTimeSetGC::run_state_16},
-    {&TAdTimeSetGC::enter_state_17, &TAdTimeSetGC::run_states_17_18},
-    {&TAdTimeSetGC::enter_state_18, &TAdTimeSetGC::run_states_17_18},
-    {&TAdTimeSetGC::enter_state_19, &TAdTimeSetGC::run_states_19_21},
-    {&TAdTimeSetGC::init_menu_window, &TAdTimeSetGC::run_states_19_21},
-    {&TAdTimeSetGC::build_selection_summary, &TAdTimeSetGC::run_states_19_21},
-    {&TAdTimeSetGC::create_result_bg, &TAdTimeSetGC::result_bg_exit_stub},
-    {&TAdTimeSetGC::show_confirm_dialog, &TAdTimeSetGC::run_state_23},
-    {&TAdTimeSetGC::enter_state_24, &TAdTimeSetGC::update_state},
+    { &TAdTimeSetGC::rebuild_and_maybe_close, &TAdTimeSetGC::report_card_status },
+    { &TAdTimeSetGC::enter_state_1, &TAdTimeSetGC::ensure_system_file_loaded },
+    { &TAdTimeSetGC::enter_state_2, &TAdTimeSetGC::run_state_2 },
+    { &TAdTimeSetGC::enter_state_3, &TAdTimeSetGC::ensure_player_loaded },
+    { &TAdTimeSetGC::enter_state_4, &TAdTimeSetGC::reset_on_load_complete },
+    { &TAdTimeSetGC::open_char_select, &TAdTimeSetGC::handle_confirm_menu },
+    { &TAdTimeSetGC::close_and_next_cancel, &TAdTimeSetGC::update_load_state },
+    { &TAdTimeSetGC::arm_load_countdown, &TAdTimeSetGC::update_load_countdown },
+    { &TAdTimeSetGC::close_scene, &TAdTimeSetGC::run_state_8 },
+    { &TAdTimeSetGC::arm_char_delete_timer, &TAdTimeSetGC::update_timer },
+    { &TAdTimeSetGC::enter_state_10, &TAdTimeSetGC::advance_when_load_done },
+    { &TAdTimeSetGC::arm_guildcard_delete_timer, &TAdTimeSetGC::update_char_timer },
+    { &TAdTimeSetGC::init_screen, &TAdTimeSetGC::run_state_12 },
+    { &TAdTimeSetGC::enter_state_13, &TAdTimeSetGC::update_close_timer },
+    { &TAdTimeSetGC::enter_state_14, &TAdTimeSetGC::try_setup },
+    { NULL, &TAdTimeSetGC::update_close_on_load },
+    { &TAdTimeSetGC::enter_state_16, &TAdTimeSetGC::run_state_16 },
+    { &TAdTimeSetGC::enter_state_17, &TAdTimeSetGC::run_states_17_18 },
+    { &TAdTimeSetGC::enter_state_18, &TAdTimeSetGC::run_states_17_18 },
+    { &TAdTimeSetGC::enter_state_19, &TAdTimeSetGC::run_states_19_21 },
+    { &TAdTimeSetGC::init_menu_window, &TAdTimeSetGC::run_states_19_21 },
+    { &TAdTimeSetGC::build_selection_summary, &TAdTimeSetGC::run_states_19_21 },
+    { &TAdTimeSetGC::create_result_bg, &TAdTimeSetGC::result_bg_exit_stub },
+    { &TAdTimeSetGC::show_confirm_dialog, &TAdTimeSetGC::run_state_23 },
+    { &TAdTimeSetGC::enter_state_24, &TAdTimeSetGC::update_state },
 };
 
-void TAdTimeSetGC::load_scene_resources() {
-}
+void TAdTimeSetGC::load_scene_resources() {}
 
-void TAdTimeSetGC::free_scene_resources() {
-}
+void TAdTimeSetGC::free_scene_resources() {}
 
 TAdTimeSetGC::TAdTimeSetGC(TObject *parent) : TObject(parent) {
     m_name = TAdTimeSetGC_class_name;
@@ -276,8 +298,7 @@ void TAdTimeSetGC::ensure_system_file_loaded() {
     }
 }
 
-void TAdTimeSetGC::enter_state_2() {
-}
+void TAdTimeSetGC::enter_state_2() {}
 
 void TAdTimeSetGC::run_state_2() {
     if (get_card_load_sequence_state() == 0) {
@@ -301,8 +322,7 @@ void TAdTimeSetGC::ensure_player_loaded() {
     }
 }
 
-void TAdTimeSetGC::enter_state_4() {
-}
+void TAdTimeSetGC::enter_state_4() {}
 
 void TAdTimeSetGC::reset_on_load_complete() {
     if (get_card_load_sequence_state() == 0) {
@@ -632,8 +652,7 @@ void TAdTimeSetGC::create_result_bg() {
     close_and_dispatch(get_localized_text_entry(28, 28), -1, 0, 0);
 }
 
-void TAdTimeSetGC::result_bg_exit_stub() {
-}
+void TAdTimeSetGC::result_bg_exit_stub() {}
 
 void TAdTimeSetGC::show_confirm_dialog() {
     const char *files;
@@ -808,7 +827,8 @@ void TAdTimeSetGC::open_message_choice(const char *text, s32 sel, const char *fi
     if (message_window != NULL || menu_window != NULL) {
         return;
     }
-    message_window = create_message_window_for_size((NJS_POINT2 *)time_set_message_pos, (NJS_POINT2 *)time_set_message_size);
+    message_window =
+        create_message_window_for_size((NJS_POINT2 *)time_set_message_pos, (NJS_POINT2 *)time_set_message_size);
     if (message_window == NULL) {
         return;
     }
@@ -1032,10 +1052,10 @@ T_ATS_DrawCalendar::T_ATS_DrawCalendar(TObject *parent) : TObject(parent) {
     copy_vec2(&pos, time_set_calendar_pos);
 }
 
-T_ATS_DrawCalendar::~T_ATS_DrawCalendar() {
-}
+T_ATS_DrawCalendar::~T_ATS_DrawCalendar() {}
 
 #pragma pool_data off
+
 void T_ATS_DrawCalendar::render() {
     char buf[36];
     DateStamp date;

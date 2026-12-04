@@ -9,18 +9,9 @@
 #pragma pool_data off
 
 const Vec floor_load_particle_positions[12] = {
-    { 0.0f, 0.0f, 100.0f },
-    { 0.0f, 49.0f, 86.2f },
-    { 0.0f, 86.2f, 49.8f },
-    { 0.0f, 100.0f, 0.0f },
-    { 0.0f, 86.2f, -49.8f },
-    { 0.0f, 49.8f, -86.2f },
-    { 0.0f, 0.0f, -100.0f },
-    { 0.0f, -49.0f, -86.2f },
-    { 0.0f, -86.2f, -49.8f },
-    { 0.0f, -100.0f, 0.0f },
-    { 0.0f, -86.2f, 49.8f },
-    { 0.0f, -49.8f, 86.2f },
+    { 0.0f, 0.0f, 100.0f },   { 0.0f, 49.0f, 86.2f },  { 0.0f, 86.2f, 49.8f },  { 0.0f, 100.0f, 0.0f },
+    { 0.0f, 86.2f, -49.8f },  { 0.0f, 49.8f, -86.2f }, { 0.0f, 0.0f, -100.0f }, { 0.0f, -49.0f, -86.2f },
+    { 0.0f, -86.2f, -49.8f }, { 0.0f, -100.0f, 0.0f }, { 0.0f, -86.2f, 49.8f }, { 0.0f, -49.8f, 86.2f },
 };
 const Angle3 TAdFloorLoadPrtGC::emitter_angles[12] = {
     { 0, 0, 0 },
@@ -49,9 +40,11 @@ TAdFloorLoadPrtGC::TAdFloorLoadPrtGC(TObject *parent) : TObject(parent) {
         VecCopy(&emitters[i].position, &floor_load_particle_positions[i]);
         copy_xyz(&emitters[i].angles, (void *)&TAdFloorLoadPrtGC::emitter_angles[i]);
         emitters[i].particle = (TObject *)create_particle_controller_with_angles(
-            &floor_load_particle_positions[i], const_cast<Angle3 *>(&TAdFloorLoadPrtGC::emitter_angles[i]), 101, 1, 0x40);
+            &floor_load_particle_positions[i], const_cast<Angle3 *>(&TAdFloorLoadPrtGC::emitter_angles[i]), 101, 1,
+            0x40);
     }
-    origin_particle = (TObject *)create_particle_controller_with_angles(origin_particle_position, const_cast<Angle3 *>(origin_particle_angles), 47, 1, 0x40);
+    origin_particle = (TObject *)create_particle_controller_with_angles(
+        origin_particle_position, const_cast<Angle3 *>(origin_particle_angles), 47, 1, 0x40);
 }
 
 TAdFloorLoadPrtGC::~TAdFloorLoadPrtGC() {
@@ -67,6 +60,7 @@ TAdFloorLoadPrtGC::~TAdFloorLoadPrtGC() {
         }
     }
 }
-void TAdFloorLoadPrtGC::run_task() {  }
 
-void TAdFloorLoadPrtGC::render() {  }
+void TAdFloorLoadPrtGC::run_task() {}
+
+void TAdFloorLoadPrtGC::render() {}

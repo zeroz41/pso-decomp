@@ -53,16 +53,23 @@
 #include "pso/quest/QuestFloorDesignation.h"
 
 static __declspec(section ".rodata") const char ancient_container_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container.gj";
-static __declspec(section ".rodata") const char ancient_container_fragment1_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container_hahen01.gj";
-static __declspec(section ".rodata") const char ancient_container_fragment2_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container_hahen02.gj";
-static __declspec(section ".rodata") const char ancient_container_bml[] ATTRIBUTE_ALIGN(4) = "bm_o_container_ancient.bml";
-static __declspec(section ".rodata") const char vs2_container_fragment1_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_vs2container_hahen1.gj";
-static __declspec(section ".rodata") const char vs2_container_fragment2_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_vs2container_hahen2.gj";
+static __declspec(section ".rodata") const char ancient_container_fragment1_model[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_container_hahen01.gj";
+static __declspec(section ".rodata") const char ancient_container_fragment2_model[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_container_hahen02.gj";
+static __declspec(section ".rodata") const char ancient_container_bml[] ATTRIBUTE_ALIGN(4) =
+    "bm_o_container_ancient.bml";
+static __declspec(section ".rodata") const char vs2_container_fragment1_model[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_vs2container_hahen1.gj";
+static __declspec(section ".rodata") const char vs2_container_fragment2_model[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_vs2container_hahen2.gj";
 static __declspec(section ".rodata") const char vs2_container_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_o_vs2container.gj";
 static __declspec(section ".rodata") const char vs2_container_bml[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_vs2container.bml";
 static __declspec(section ".rodata") const char ep2_box_model[] ATTRIBUTE_ALIGN(4) = "fs_obj_ex_box1.gj";
-static __declspec(section ".rodata") const char ep2_box_fragment1_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_ex_box1_hahen01.gj";
-static __declspec(section ".rodata") const char ep2_box_fragment2_model[] ATTRIBUTE_ALIGN(4) = "fe_obj_ex_box1_hahen02.gj";
+static __declspec(section ".rodata") const char ep2_box_fragment1_model[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_ex_box1_hahen01.gj";
+static __declspec(section ".rodata") const char ep2_box_fragment2_model[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_ex_box1_hahen02.gj";
 
 LAYOUT_ASSERT(AncientContainerBmlSize, sizeof(AncientContainerBml) == 0x20);
 LAYOUT_ASSERT(AncientContainerBmlDescriptorOffset, offsetof(AncientContainerBml, descriptor) == 0x10);
@@ -85,7 +92,8 @@ AncientContainerBml ancient_container_bmls[3] = {
     { { ep2_box_model, ep2_box_fragment1_model, ep2_box_fragment2_model, NULL }, { "fe_obj_ex_box1.bml", ancient_container_bmls[2].model_filenames, fe_obj_ex_box1_motion_names, 3, 0 } },
 };
 // clang-format on
-CollisionBody container_ancient_enemy_collision_body_params = { { 0.0f, 6.5f, 0.0f }, 7.5f, 7.5f, 0, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody container_ancient_enemy_collision_body_params = { { 0.0f, 6.5f, 0.0f }, 7.5f, 7.5f, 0, 0x38003,
+                                                                { 0.0f, 0.0f, 0.0f }, 0.0f };
 
 const char *container_ancient_item_common_name = "TOContainerAncientItemCommon";
 const char *container_ancient_item_rare_name = "TOContainerAncientItemRare";
@@ -102,28 +110,39 @@ const char *TOContainerAncientEnemyRare::class_name = "TOContainerAncientEnemyRa
 extern NJS_TEXLIST **ancient_container_fragment_texture_lists;
 
 static const TObjChipParams fish_break_debris_desc = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f,
+    0,    0,     0x16,
 };
 static const TObjChipParams fish_break_debris_desc_b = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f,
+    0,    0,     0x16,
 };
 static const TObjChipParams ancient_enemy_break_debris_desc = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f,
+    0,    0,     0x16,
 };
 static const TObjChipParams ancient_enemy_break_debris_desc_b = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f,
+    0,    0,     0x16,
 };
 static __declspec(section ".rodata") const char ancient_enemy_event_format[] ATTRIBUTE_ALIGN(4) = "EVT NO : %d";
 static __declspec(section ".rodata") const char fs_obj_ex_box2_texture[] ATTRIBUTE_ALIGN(4) = "fs_obj_ex_box2.gvm";
-static __declspec(section ".rodata") const char fe_obj_ex_box2_hahen01_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_ex_box2_hahen01.gvm";
-static __declspec(section ".rodata") const char fe_obj_ex_box2_hahen02_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_ex_box2_hahen02.gvm";
-static __declspec(section ".rodata") const char fs_obj_o_vs2container_r_texture[] ATTRIBUTE_ALIGN(4) = "fs_obj_o_vs2container_r.gvm";
-static __declspec(section ".rodata") const char fe_obj_o_vs2cont_hahen1_r_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_vs2cont_hahen1_r.gvm";
-static __declspec(section ".rodata") const char fe_obj_o_vs2cont_hahen2_r_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_vs2cont_hahen2_r.gvm";
-static __declspec(section ".rodata") const char fe_obj_o_container_r_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container_r.gvm";
-static __declspec(section ".rodata") const char fe_obj_o_container_hahen01r_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container_hahen01r.gvm";
-static __declspec(section ".rodata") const char fe_obj_o_container_hahen02r_texture[] ATTRIBUTE_ALIGN(4) = "fe_obj_o_container_hahen02r.gvm";
-
+static __declspec(section ".rodata") const char fe_obj_ex_box2_hahen01_texture[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_ex_box2_hahen01.gvm";
+static __declspec(section ".rodata") const char fe_obj_ex_box2_hahen02_texture[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_ex_box2_hahen02.gvm";
+static __declspec(section ".rodata") const char fs_obj_o_vs2container_r_texture[] ATTRIBUTE_ALIGN(4) =
+    "fs_obj_o_vs2container_r.gvm";
+static __declspec(section ".rodata") const char fe_obj_o_vs2cont_hahen1_r_texture[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_vs2cont_hahen1_r.gvm";
+static __declspec(section ".rodata") const char fe_obj_o_vs2cont_hahen2_r_texture[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_vs2cont_hahen2_r.gvm";
+static __declspec(section ".rodata") const char fe_obj_o_container_r_texture[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_container_r.gvm";
+static __declspec(section ".rodata") const char fe_obj_o_container_hahen01r_texture[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_container_hahen01r.gvm";
+static __declspec(section ".rodata") const char fe_obj_o_container_hahen02r_texture[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_o_container_hahen02r.gvm";
 
 void G_FloorEvent_6x67::init() {
     header.subcommand = 0x67;
@@ -142,23 +161,28 @@ void G_FloorEvent_6x67::send() {
     send_subcommand(this);
 }
 
-void TObjContainerBase::apply_saved_state(QuestObjectEntry *, s32) {  }
+void TObjContainerBase::apply_saved_state(QuestObjectEntry *, s32) {}
 
-TObjContainerBase::~TObjContainerBase() {
+TObjContainerBase::~TObjContainerBase() {}
+
+s32 TObjContainerBase::roll_physical_accuracy(TObjChara *, s32, f32) {
+    return 1;
 }
 
-s32 TObjContainerBase::roll_physical_accuracy(TObjChara *, s32, f32) { return 1; }
+s32 TObjContainerBase::try_start_action(TObjChara *, s32, f32) {
+    return 1;
+}
 
-s32 TObjContainerBase::try_start_action(TObjChara *, s32, f32) { return 1; }
-
-void TObjContainerBase::apply_knockback_from_attacker(TObjBase *, f32) {  }
+void TObjContainerBase::apply_knockback_from_attacker(TObjBase *, f32) {}
 
 f32 TObjContainerBase::receive_weapon_special_attack(TObjChara *, CollisionBody *) {
     receive_physical_attack(NULL, ancient_container_one);
     return ancient_container_zero;
 }
 
-int TObjContainerBase::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }
+int TObjContainerBase::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+    return 1;
+}
 
 extern BmlResource *ancient_container_resource_bundle;
 
@@ -166,16 +190,16 @@ void load_ancient_container_resources(void) {
     AncientContainerBml *bmls = ancient_container_bmls;
     s32 area = get_current_floor_area();
     BmlResource *p;
-    if (enable_v2_features == 1 &&
-        (area == AREA_BATTLE1 || area == AREA_VR_SPACESHIP_ALPHA || area == AREA_VR_SPACESHIP_BETA || area == AREA_GOL_DRAGON)) {
+    if (enable_v2_features == 1 && (area == AREA_BATTLE1 || area == AREA_VR_SPACESHIP_ALPHA ||
+                                    area == AREA_VR_SPACESHIP_BETA || area == AREA_GOL_DRAGON)) {
         p = new BmlResource(1, &bmls[2].descriptor, 0, 0, NULL);
         ancient_container_resource_bundle = p;
         ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
         ancient_container_fragment_texture_lists[0] = LoadPvmFileTls(fs_obj_ex_box2_texture);
         ancient_container_fragment_texture_lists[1] = LoadPvmFileTls(fe_obj_ex_box2_hahen01_texture);
         ancient_container_fragment_texture_lists[2] = LoadPvmFileTls(fe_obj_ex_box2_hahen02_texture);
-    } else if (enable_v2_features == 1 &&
-               (area == AREA_BATTLE2 || area == AREA_VR_TEMPLE_ALPHA || area == AREA_VR_TEMPLE_BETA || area == AREA_BARBA_RAY)) {
+    } else if (enable_v2_features == 1 && (area == AREA_BATTLE2 || area == AREA_VR_TEMPLE_ALPHA ||
+                                           area == AREA_VR_TEMPLE_BETA || area == AREA_BARBA_RAY)) {
         p = new BmlResource(1, &bmls[1].descriptor, 0, 0, NULL);
         ancient_container_resource_bundle = p;
         ancient_container_fragment_texture_lists = new NJS_TEXLIST *[3];
@@ -309,11 +333,10 @@ TOContainerAncientItemCommon::TOContainerAncientItemCommon(ObjectSetData *set_da
     m_name = container_ancient_item_common_name;
 }
 
-TOContainerAncientItemCommon::~TOContainerAncientItemCommon() {
-}
+TOContainerAncientItemCommon::~TOContainerAncientItemCommon() {}
 
 void *TOContainerAncientItemCommon::create(ObjectSetData *set_data) {
-    if (((s32) enable_v2_features == 1) && (get_game_play_mode() == 1) && (is_quest_active() == 1)) {
+    if (((s32)enable_v2_features == 1) && (get_game_play_mode() == 1) && (is_quest_active() == 1)) {
         return new TOContainerAncientItemCommon(set_data);
     }
     return new TOContainerAncientItemCommon(set_data);
@@ -336,8 +359,7 @@ TOContainerAncientItemRare::TOContainerAncientItemRare(ObjectSetData *set_data) 
     texlist = ancient_container_fragment_texture_lists[0];
 }
 
-TOContainerAncientItemRare::~TOContainerAncientItemRare() {
-}
+TOContainerAncientItemRare::~TOContainerAncientItemRare() {}
 
 void TOContainerAncientItemRare::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if (state->flags == 1) {
@@ -355,8 +377,7 @@ TOContainerAncientItemNone::TOContainerAncientItemNone(ObjectSetData *set_data) 
     m_name = container_ancient_item_none_name;
 }
 
-TOContainerAncientItemNone::~TOContainerAncientItemNone() {
-}
+TOContainerAncientItemNone::~TOContainerAncientItemNone() {}
 
 void *TOContainerAncientItemNone::create(ObjectSetData *set_data) {
     return new TOContainerAncientItemNone(set_data);
@@ -498,15 +519,15 @@ void TOContainerAncientEnemy::apply_saved_state(QuestObjectEntry *state, s32 liv
     }
 }
 
-TOContainerAncientEnemyCommon::TOContainerAncientEnemyCommon(ObjectSetData *set_data) : TOContainerAncientEnemy(set_data) {
+TOContainerAncientEnemyCommon::TOContainerAncientEnemyCommon(ObjectSetData *set_data)
+    : TOContainerAncientEnemy(set_data) {
     m_name = container_ancient_enemy_common_name;
 }
 
-TOContainerAncientEnemyCommon::~TOContainerAncientEnemyCommon() {
-}
+TOContainerAncientEnemyCommon::~TOContainerAncientEnemyCommon() {}
 
 void *TOContainerAncientEnemyCommon::create(ObjectSetData *set_data) {
-    if (((s32) enable_v2_features == 1) && (get_game_play_mode() == 1) && (is_quest_active() == 1)) {
+    if (((s32)enable_v2_features == 1) && (get_game_play_mode() == 1) && (is_quest_active() == 1)) {
         return new TOContainerAncientEnemyCommon(set_data);
     }
     return new TOContainerAncientEnemyCommon(set_data);
@@ -517,9 +538,7 @@ TOContainerAncientEnemyRare::TOContainerAncientEnemyRare(ObjectSetData *set_data
     texlist = *ancient_container_fragment_texture_lists;
 }
 
-TOContainerAncientEnemyRare::~TOContainerAncientEnemyRare() {
-}
-
+TOContainerAncientEnemyRare::~TOContainerAncientEnemyRare() {}
 
 BmlResource *ancient_container_resource_bundle;
 NJS_TEXLIST **ancient_container_fragment_texture_lists;

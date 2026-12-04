@@ -14,7 +14,9 @@ struct TitleTexQuad {
 };
 
 // The three positions the plates of the title text stop at.
-struct TitleTexPositions { NJS_POINT2 p[3]; };
+struct TitleTexPositions {
+    NJS_POINT2 p[3];
+};
 
 class TAdTitleTexGC : public TObject {
 public:
@@ -26,10 +28,10 @@ public:
     virtual void run_task();
     virtual void render();
     void update_title_tex_positions();
-    TAdTitleRect rects[3];   // 0x1C: the status plates; render_status_pair draws the first two
-    u32 alpha;               // 0x7C: fades in by 0xC a frame up to 0xFF
-    s32 frames;              // 0x80: slide-in frames, -1 up to 20
-    NJS_POINT2 rest_pos[3];  // 0x84: where each plate stops sliding in from the right
+    TAdTitleRect rects[3];  // 0x1C: the status plates; render_status_pair draws the first two
+    u32 alpha;              // 0x7C: fades in by 0xC a frame up to 0xFF
+    s32 frames;             // 0x80: slide-in frames, -1 up to 20
+    NJS_POINT2 rest_pos[3]; // 0x84: where each plate stops sliding in from the right
 };
 
 LAYOUT_ASSERT(TAdTitleTexGC_size, sizeof(TAdTitleTexGC) == 0x9C);

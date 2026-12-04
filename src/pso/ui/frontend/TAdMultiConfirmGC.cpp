@@ -116,12 +116,13 @@ void TAdMultiConfirmGC::run_task() {
         break;
     }
 }
-void TAdMultiConfirmGC::render() {  }
+
+void TAdMultiConfirmGC::render() {}
 
 void TAdMultiConfirmGC::set_preview_camera() {
     CameraParams cam;
-    Vec b = {0.0f, 0.0f, 0.0f};
-    Vec a = {0.0f, 0.0f, -100.0f};
+    Vec b = { 0.0f, 0.0f, 0.0f };
+    Vec a = { 0.0f, 0.0f, -100.0f };
     VecCopy(&cam.position, &b);
     VecCopy(&cam.target, &a);
     cam.fov = ANGLE_DEGREES(36);
@@ -131,8 +132,8 @@ void TAdMultiConfirmGC::set_preview_camera() {
 
 void TAdMultiConfirmGC::restore_default_camera() {
     CameraParams cam;
-    Vec b = {0.0f, 0.0f, 0.0f};
-    Vec a = {0.0f, 0.0f, -100.0f};
+    Vec b = { 0.0f, 0.0f, 0.0f };
+    Vec a = { 0.0f, 0.0f, -100.0f };
     VecCopy(&cam.position, &b);
     VecCopy(&cam.target, &a);
     cam.fov = ANGLE_DEGREES(77);

@@ -16,6 +16,7 @@ public:
     Vec m_body_pos;
     Vec m_ground_pos;
 };
+
 LAYOUT_ASSERT(TTecAntiEff_size, sizeof(TTecAntiEff) == 0x48);
 
 #endif

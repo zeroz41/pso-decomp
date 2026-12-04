@@ -26,14 +26,21 @@
 #include "pso/ui/window/HeadingEntry.h"
 
 WindowDescriptor TWindowSubAreaMapDisp::window_parameters = {
-    {610.0f, 188.0f}, 50150.0f, NULL, 3,
+    { 610.0f, 188.0f },
+    50150.0f,
+    NULL,
+    3,
 };
 
 const char *TWindowSubAreaMapDisp::class_name = "TWindowSubAreaMapDisp";
 
-int get_window_count_ratio_value(void) { return TWindowArea::count_ratio_value; }
+int get_window_count_ratio_value(void) {
+    return TWindowArea::count_ratio_value;
+}
 
-void TRaderMapCore::clear() { TRaderMapCore::view_mode = 0; }
+void TRaderMapCore::clear() {
+    TRaderMapCore::view_mode = 0;
+}
 
 void TWindowCtrl::clear_active_flag() {
     if (instance != NULL) {
@@ -47,7 +54,9 @@ void TWindowCtrl::set_flag_bit0() {
     }
 }
 
-TWindowSubAreaMapDisp::TWindowSubAreaMapDisp() : TWindowBase((u8 *)&TWindowSubAreaMapDisp::window_parameters, (s16)((s16) local_client_id), (u8 *)(get_window_layout_position(89))) {
+TWindowSubAreaMapDisp::TWindowSubAreaMapDisp()
+    : TWindowBase((u8 *)&TWindowSubAreaMapDisp::window_parameters, (s16)((s16)local_client_id),
+                  (u8 *)(get_window_layout_position(89))) {
     s32 title_len;
     WindowHeading *display;
     u8 *str;

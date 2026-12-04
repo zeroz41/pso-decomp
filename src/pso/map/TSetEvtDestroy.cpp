@@ -12,7 +12,7 @@
 #include "pso/npc/NpcPartnerControl.h"
 
 extern const char TSetEvtDestroy_class_name[] = "TSetEvtDestroy";
-const char* TSetEvtDestroy_name = TSetEvtDestroy_class_name;
+const char *TSetEvtDestroy_name = TSetEvtDestroy_class_name;
 
 #include "types.h"
 
@@ -46,7 +46,8 @@ void shuffle_event_entries(EventShuffleTable *event_shuffle_table) {
 }
 
 s32 next_event_shuffle_entry(EventShuffleTable *s) {
-    if (s->count < s->cursor) return 0;
+    if (s->count < s->cursor)
+        return 0;
     return s->entries[s->cursor++];
 }
 
@@ -57,15 +58,15 @@ FloorEventSet *get_area_event_data(s32 floor) {
     return NULL;
 }
 
-TSetEvtDestroy::TSetEvtDestroy(TObject* parent, SetDestroyEventRecord* event) : TObject(parent) {
-    FloorEventSet* set;
+TSetEvtDestroy::TSetEvtDestroy(TObject *parent, SetDestroyEventRecord *event) : TObject(parent) {
+    FloorEventSet *set;
     m_name = TSetEvtDestroy_name;
     set = get_area_event_data(get_current_floor());
     m_event_record = NULL;
     m_enemy_tasks = NULL;
     if (set != NULL) {
         m_event_record = event;
-        m_event_context.stream = (u8*)set + set->action_stream_offset;
+        m_event_context.stream = (u8 *)set + set->action_stream_offset;
         m_event_context.cursor = event->action_offset;
         m_countdown = event->delay_ticks;
         m_phase = 0;
@@ -119,9 +120,9 @@ void TSetEvtDestroy::run_task() {
     }
 }
 
-void queue_destroy_event_descendants(TObject* root) {
-    TObject* p = root->m_down;
-    TObject* cur;
+void queue_destroy_event_descendants(TObject *root) {
+    TObject *p = root->m_down;
+    TObject *cur;
     while (root->m_down != 0 && p != 0) {
         cur = p;
         p = p->m_next;

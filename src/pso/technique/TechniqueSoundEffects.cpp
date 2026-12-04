@@ -11,8 +11,7 @@ TDelayedSoundEffect::TDelayedSoundEffect(Vec *pos, s16 delay, s32 sound_id, TObj
     VecCopy(&m_pos, pos);
 }
 
-TDelayedSoundEffect::~TDelayedSoundEffect() {
-}
+TDelayedSoundEffect::~TDelayedSoundEffect() {}
 
 void TDelayedSoundEffect::run_task() {
     m_timer++;

@@ -26,27 +26,39 @@
 #include "ArrayCount.h"
 
 const TechniqueEmitterSourceRow barta_band0_emitters[3] = {
-    {400, 2, 1.0f}, {401, 0, 1.0f}, {402, 0, 1.0f},
+    { 400, 2, 1.0f },
+    { 401, 0, 1.0f },
+    { 402, 0, 1.0f },
 };
 const TechniqueEmitterSourceRow barta_band1_emitters[3] = {
-    {400, 2, 1.2f}, {401, 2, 1.2f}, {402, 0, 1.0f},
+    { 400, 2, 1.2f },
+    { 401, 2, 1.2f },
+    { 402, 0, 1.0f },
 };
 const TechniqueEmitterSourceRow barta_band2_emitters[3] = {
-    {400, 2, 1.4f}, {401, 2, 1.4f}, {402, 0, 1.0f},
+    { 400, 2, 1.4f },
+    { 401, 2, 1.4f },
+    { 402, 0, 1.0f },
 };
 const TechniqueEmitterSourceRow barta_band3_emitters[4] = {
-    {400, 2, 1.0f}, {401, 2, 1.0f}, {402, 0, 1.0f}, {408, 1, 1.0f},
+    { 400, 2, 1.0f },
+    { 401, 2, 1.0f },
+    { 402, 0, 1.0f },
+    { 408, 1, 1.0f },
 };
 const TechniqueEmitterSourceRow barta_band4_emitters[4] = {
-    {400, 2, 1.2f}, {401, 2, 1.2f}, {402, 0, 1.0f}, {408, 1, 1.0f},
+    { 400, 2, 1.2f },
+    { 401, 2, 1.2f },
+    { 402, 0, 1.0f },
+    { 408, 1, 1.0f },
 };
 const TechniqueEmitterSourceRow barta_band5_emitters[7] = {
-    {400, 2, 1.6f}, {401, 2, 1.6f}, {402, 0, 1.0f}, {408, 1, 1.0f},
-    {403, 0x20, 1.0f}, {472, 0x20, 1.0f}, {471, 0x20, 1.0f},
+    { 400, 2, 1.6f },    { 401, 2, 1.6f },    { 402, 0, 1.0f },    { 408, 1, 1.0f },
+    { 403, 0x20, 1.0f }, { 472, 0x20, 1.0f }, { 471, 0x20, 1.0f },
 };
 static const TechniqueEmitterSourceTable barta_emitter_bands[6] = {
-    {barta_band0_emitters, 3}, {barta_band1_emitters, 3}, {barta_band2_emitters, 3},
-    {barta_band3_emitters, 4}, {barta_band4_emitters, 4}, {barta_band5_emitters, 7},
+    { barta_band0_emitters, 3 }, { barta_band1_emitters, 3 }, { barta_band2_emitters, 3 },
+    { barta_band3_emitters, 4 }, { barta_band4_emitters, 4 }, { barta_band5_emitters, 7 },
 };
 const char *TTecBarta::class_name = "TTecBarta";
 struct TechniqueParticleEmitter;
@@ -77,11 +89,10 @@ void TTecCircle::apply_technique_to_area_targets() {
     }
 }
 
-void TTecShot::spawn_miss_effect() {  }
+void TTecShot::spawn_miss_effect() {}
 
 // The facing form starts 5 units higher.
-TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
-    : TTecShot(source, pos, angle, level) {
+TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
     s32 i;
     m_name = TTecBarta::class_name;
     init_parameters();
@@ -98,8 +109,7 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, s32 angle, s32 level)
     }
 }
 
-TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level)
-    : TTecShot(source, pos, target, level) {
+TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
     s32 i;
     m_name = TTecBarta::class_name;
     init_parameters();
@@ -115,7 +125,7 @@ TTecBarta::TTecBarta(TObjBase *source, Vec *pos, Vec *target, s32 level)
     }
 }
 
-void TTecBarta::render() {  }
+void TTecBarta::render() {}
 
 void TTecBarta::run_task() {
     s32 i;
@@ -137,9 +147,11 @@ void TTecBarta::run_task() {
         }
     }
     if (this->band == 5) {
-        TechniqueParticleEmitter *e = (TechniqueParticleEmitter *)create_timed_particle_emitter(&this->position, 394, 20, 1);
+        TechniqueParticleEmitter *e =
+            (TechniqueParticleEmitter *)create_timed_particle_emitter(&this->position, 394, 20, 1);
         if (e != NULL) {
-            attach_particle_model(reinterpret_cast<TParticleCtrl *>(e), get_bml_model(technique_effect_bml, 5), technique_texture_list, 0, 0, 1.0f);
+            attach_particle_model(reinterpret_cast<TParticleCtrl *>(e), get_bml_model(technique_effect_bml, 5),
+                                  technique_texture_list, 0, 0, 1.0f);
         }
     }
     move_ground_technique_projectile();
@@ -190,7 +202,8 @@ void TTecBarta::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_BARTA, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_BARTA].base + tech_high_level_linear_power_table[TECHNIQUE_BARTA].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_BARTA].base +
+                             tech_high_level_linear_power_table[TECHNIQUE_BARTA].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
@@ -215,19 +228,23 @@ void TTecBarta::create_particle_emitters() {
         row = &barta_emitter_bands[this->band].rows[i];
         flags = row->flags;
         if (flags & 2) {
-            this->emitters[i] = (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(&position, &angles, row->entry);
+            this->emitters[i] =
+                (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(&position, &angles, row->entry);
         } else if (flags & 1) {
             reverse.x = this->angles[0] + ANGLE_DEGREES(180);
             reverse.y = 0;
             reverse.z = this->angles[2];
-            this->emitters[i] = (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(&position, &reverse, barta_emitter_bands[this->band].rows[i].entry);
+            this->emitters[i] = (TechniqueParticleEmitter *)spawn_continuous_particle_with_direction(
+                &position, &reverse, barta_emitter_bands[this->band].rows[i].entry);
         } else {
             this->emitters[i] = (TechniqueParticleEmitter *)create_particle_emitter(&position, row->entry);
         }
         if (this->emitters[i] != NULL) {
             row = &barta_emitter_bands[this->band].rows[i];
             if (row->flags & 0x20) {
-                attach_particle_model(reinterpret_cast<TParticleCtrl *>(this->emitters[i]), get_bml_model(technique_effect_bml, 0), technique_texture_list, get_bml_motion(technique_effect_bml, 0), 0, 1.0f);
+                attach_particle_model(reinterpret_cast<TParticleCtrl *>(this->emitters[i]),
+                                      get_bml_model(technique_effect_bml, 0), technique_texture_list,
+                                      get_bml_motion(technique_effect_bml, 0), 0, 1.0f);
             } else {
                 ((TParticleCtrl *)(this->emitters[i]))->set_scale(row->scale, row->scale);
             }
@@ -273,4 +290,5 @@ void TTecBarta::update_technique_by_state() {
         break;
     }
 }
+
 #pragma pop

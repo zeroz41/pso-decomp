@@ -28,9 +28,9 @@ public:
     static void free_objects();
     static void load_resources();
 
-    NJS_ARGB glow_color;  // the constant material while up
+    NJS_ARGB glow_color; // the constant material while up
     s32 glow_rising;
-    s32 lid_angle;        // the jungle key's lid, 0 to 45 degrees
+    s32 lid_angle; // the jungle key's lid, 0 to 45 degrees
 };
 
 LAYOUT_ASSERT(TOKeyCave01_size, sizeof(TOKeyCave01) == 0x100);

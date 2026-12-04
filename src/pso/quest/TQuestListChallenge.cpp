@@ -33,16 +33,19 @@ extern __declspec(section ".rodata") const ChallengeWindowExtentResource quest_l
 
 #pragma push
 #pragma opt_common_subs off
+
 const char *get_selected_quest_text(void) {
     if (quest_list_challenge_active_instance != NULL) {
         TWindowMenuIconLine *window = quest_list_challenge_active_instance->list_window;
         if (window != NULL) {
-            return reinterpret_cast<const char *>(get_quest_list_text(quest_list_challenge_active_instance->text_group,
+            return reinterpret_cast<const char *>(get_quest_list_text(
+                quest_list_challenge_active_instance->text_group,
                 quest_list_challenge_active_instance->entries[window->get_cursor_value()].title_text));
         }
     }
     return NULL;
 }
+
 #pragma pop
 
 void TQuestListChallenge::close_windows() {
@@ -114,11 +117,13 @@ void TQuestListChallenge::handle_confirm_select() {
     }
 }
 
-static inline TWindowMenu *create_quest_confirmation_menu(const NJS_POINT2 *position, u16 client, const char *yes_text, const char *no_text) {
+static inline TWindowMenu *create_quest_confirmation_menu(const NJS_POINT2 *position, u16 client, const char *yes_text,
+                                                          const char *no_text) {
     return create_yes_no_window(position, client, yes_text, no_text);
 }
 
-static inline TWindowMessage *create_quest_detail_window(const NJS_POINT2 *position, const f32 *size, u32 rows, u16 client) {
+static inline TWindowMessage *create_quest_detail_window(const NJS_POINT2 *position, const f32 *size, u32 rows,
+                                                         u16 client) {
     return TWindowMessage::create(position, size, rows, client);
 }
 
@@ -126,6 +131,7 @@ static inline TWindowMessage *create_quest_detail_window(const NJS_POINT2 *posit
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma inline_depth(1)
+
 void TQuestListChallenge::update_selection() {
     s32 sel;
     s32 id;
@@ -278,11 +284,9 @@ extern "C" const char str_challenge2_mlt_stg3[] = "challenge2_mlt_stg3";
 extern "C" const char str_challenge2_mlt_stg4[] = "challenge2_mlt_stg4";
 extern "C" const char str_challenge2_mlt_stg5[] = "challenge2_mlt_stg5";
 extern "C" const QuestListStageEntry quest_list_challenge2_stage_table[5] = {
-    {27, 28, 29, str_challenge2_mlt_stg1},
-    {30, 31, 32, str_challenge2_mlt_stg2},
-    {33, 34, 35, str_challenge2_mlt_stg3},
-    {36, 37, 38, str_challenge2_mlt_stg4},
-    {39, 40, 41, str_challenge2_mlt_stg5},
+    { 27, 28, 29, str_challenge2_mlt_stg1 }, { 30, 31, 32, str_challenge2_mlt_stg2 },
+    { 33, 34, 35, str_challenge2_mlt_stg3 }, { 36, 37, 38, str_challenge2_mlt_stg4 },
+    { 39, 40, 41, str_challenge2_mlt_stg5 },
 };
 extern "C" const char str_challenge_mlt_stg1[] = "challenge_mlt_stg1";
 extern "C" const char str_challenge_mlt_stg2[] = "challenge_mlt_stg2";
@@ -294,15 +298,11 @@ extern "C" const char str_challenge_mlt_stg7[] = "challenge_mlt_stg7";
 extern "C" const char str_challenge_mlt_stg8[] = "challenge_mlt_stg8";
 extern "C" const char str_challenge_mlt_stg9[] = "challenge_mlt_stg9";
 extern "C" const QuestListStageEntry quest_list_challenge_stage_table[9] = {
-    {0, 1, 2, str_challenge_mlt_stg1},
-    {3, 4, 5, str_challenge_mlt_stg2},
-    {6, 7, 8, str_challenge_mlt_stg3},
-    {9, 10, 11, str_challenge_mlt_stg4},
-    {12, 13, 14, str_challenge_mlt_stg5},
-    {15, 16, 17, str_challenge_mlt_stg6},
-    {18, 19, 20, str_challenge_mlt_stg7},
-    {21, 22, 23, str_challenge_mlt_stg8},
-    {24, 25, 26, str_challenge_mlt_stg9},
+    { 0, 1, 2, str_challenge_mlt_stg1 },    { 3, 4, 5, str_challenge_mlt_stg2 },
+    { 6, 7, 8, str_challenge_mlt_stg3 },    { 9, 10, 11, str_challenge_mlt_stg4 },
+    { 12, 13, 14, str_challenge_mlt_stg5 }, { 15, 16, 17, str_challenge_mlt_stg6 },
+    { 18, 19, 20, str_challenge_mlt_stg7 }, { 21, 22, 23, str_challenge_mlt_stg8 },
+    { 24, 25, 26, str_challenge_mlt_stg9 },
 };
 extern "C" const char str_battle_mlt_stg1[] = "battle_mlt_stg1";
 extern "C" const char str_battle_mlt_stg2[] = "battle_mlt_stg2";
@@ -313,16 +313,12 @@ extern "C" const char str_battle_mlt_stg6[] = "battle_mlt_stg6";
 extern "C" const char str_battle_mlt_stg7[] = "battle_mlt_stg7";
 extern "C" const char str_battle_mlt_stg8[] = "battle_mlt_stg8";
 extern "C" const QuestListStageEntry quest_list_battle_stage_table[8] = {
-    {0, 1, 2, str_battle_mlt_stg1},
-    {3, 4, 5, str_battle_mlt_stg2},
-    {6, 7, 8, str_battle_mlt_stg3},
-    {9, 10, 11, str_battle_mlt_stg4},
-    {12, 13, 14, str_battle_mlt_stg5},
-    {15, 16, 17, str_battle_mlt_stg6},
-    {18, 19, 20, str_battle_mlt_stg7},
-    {21, 22, 23, str_battle_mlt_stg8},
+    { 0, 1, 2, str_battle_mlt_stg1 },    { 3, 4, 5, str_battle_mlt_stg2 },    { 6, 7, 8, str_battle_mlt_stg3 },
+    { 9, 10, 11, str_battle_mlt_stg4 },  { 12, 13, 14, str_battle_mlt_stg5 }, { 15, 16, 17, str_battle_mlt_stg6 },
+    { 18, 19, 20, str_battle_mlt_stg7 }, { 21, 22, 23, str_battle_mlt_stg8 },
 };
 extern "C" const char quest_list_challenge_class_name_string[] = "TQuestListChallenge";
 extern "C" const char *quest_list_challenge_name = quest_list_challenge_class_name_string;
 
-extern "C" const ChallengeWindowExtentResource quest_list_challenge_window_extent[1] = {{{{332.0f, 210.0f}}, 0}};
+extern "C" const ChallengeWindowExtentResource quest_list_challenge_window_extent[1] = { { { { 332.0f, 210.0f } },
+                                                                                           0 } };

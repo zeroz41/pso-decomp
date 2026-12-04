@@ -9,8 +9,8 @@
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixReflect.h>
 
-const char *bm_fs_obj_aircon01_model_names[] = {"fs_obj_aircon01.gj", NULL};
-const char *bm_fs_obj_aircon01_motion_names[] = {NULL};
+const char *bm_fs_obj_aircon01_model_names[] = { "fs_obj_aircon01.gj", NULL };
+const char *bm_fs_obj_aircon01_motion_names[] = { NULL };
 BmlResourceDescriptor aircon_cave01_shared_resource_desc = {
     "bm_fs_obj_aircon01.bml", bm_fs_obj_aircon01_model_names, bm_fs_obj_aircon01_motion_names, 1, 0,
 };

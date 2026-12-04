@@ -50,7 +50,6 @@ struct NJS_OBJECT;
 // Per-colour value {1, 2, 3, 5} (get_table_value_by_index).
 // Per-colour value {9, 7, 10, 11} (get_immune_special_kind).
 
-
 player_stats *epsilon_body_boss_stat_handle;
 AttackParams *epsilon_body_shared_handler_b;
 ActorParamBlock *epsilon_body_registered_object_handle;
@@ -63,32 +62,34 @@ Vec *epsilon_guard_camera_sample_end_ptr;
 Vec epsilon_body_node_origin;
 Vec epsilon_body_debug_line_points[2];
 
-
 // The body's action table, movement parameters and collision bodies.
 TObjMotionAction epsilon_body_action_table[2] = {
-    {MOTION_MODE_LOOP, 0, 0, 0.3f, 0},
-    {MOTION_MODE_LOOP, 1, 1, 0.6f, 0},
+    { MOTION_MODE_LOOP, 0, 0, 0.3f, 0 },
+    { MOTION_MODE_LOOP, 1, 1, 0.6f, 0 },
 };
 EnemyMoveParams epsilon_body_movement_params = {
-    150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 },
+    150.0f,
+    0.5555555f,
+    0x400,
+    { 0x1E0000, 0, 1, 0 },
 };
 CollisionBody epsilon_body_collision_bodies[2] = {
-    {{0.0f, 12.0f, 0.0f}, 12.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 12.0f, 0.0f}, 20.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 12.0f, 0.0f }, 12.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.0f, 0.0f }, 20.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
-NJS_COLOR epsilon_body_debug_line_colors[2] = {{0x80FF4040}, {0x80FF4040}};
-NJS_POINT3COL epsilon_guard_debug_line_list = {epsilon_body_debug_line_points, &epsilon_body_debug_line_colors[0].color, NULL, 4};
+NJS_COLOR epsilon_body_debug_line_colors[2] = { { 0x80FF4040 }, { 0x80FF4040 } };
+NJS_POINT3COL epsilon_guard_debug_line_list = { epsilon_body_debug_line_points,
+                                                &epsilon_body_debug_line_colors[0].color, NULL, 4 };
 
 const BreakUpParamRow epsilon_guard_destroy_breakup_params = { 20, 0.05f, 1.2f, 0.9f, 0.12f, 0.55f, 0.5f };
 // Body colour per color_index, copied into the guard parts.
 const NJS_ARGB epsilon_body_colors[4] = {
-    {255.0f, 255.0f, 0.0f, 0.0f},
-    {255.0f, 0.0f, 0.0f, 255.0f},
-    {255.0f, 255.0f, 255.0f, 0.0f},
-    {255.0f, 255.0f, 0.0f, 255.0f},
+    { 255.0f, 255.0f, 0.0f, 0.0f },
+    { 255.0f, 0.0f, 0.0f, 255.0f },
+    { 255.0f, 255.0f, 255.0f, 0.0f },
+    { 255.0f, 255.0f, 0.0f, 255.0f },
 };
 const char *epsilon_body_class_name = "TObjEneEpsilonBody";
-
 
 // Writes the body's colour into the material colour bytes of the nine guard parts.
 void TObjEneEpsilonBody::set_guard_part_colors(NJS_ARGB *color) {
@@ -140,7 +141,8 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     target_position.y = 0.0f;
     target_position.z = 0.0f;
     for (i = 0; i < ARRAY_COUNT(guard_ids); i++) {
-        TObjEneEpsilonGuard *guard = TObjEneEpsilonGuard::create(this, (u16)(entity_id + 1 + i), set_index + 1 + i, &position, rotation.y);
+        TObjEneEpsilonGuard *guard =
+            TObjEneEpsilonGuard::create(this, (u16)(entity_id + 1 + i), set_index + 1 + i, &position, rotation.y);
         if (guard != NULL) {
             guard_ids[i] = guard->get_entity_id();
         }
@@ -237,17 +239,24 @@ void TObjEneEpsilonBody::dispatch_action(u32 state, s32 reason) {
         return;
     }
 }
-void TObjEneEpsilonBody::refresh_target() {  }
-void TObjEneEpsilonBody::run_death_reaction() { if (this->mode != 9) { transition_enemy_state(9); } }
+
+void TObjEneEpsilonBody::refresh_target() {}
+
+void TObjEneEpsilonBody::run_death_reaction() {
+    if (this->mode != 9) {
+        transition_enemy_state(9);
+    }
+}
+
 void TObjEneEpsilonBody::run_hit_reaction() {
-    if ((s16) this->mode != 8) {
+    if ((s16)this->mode != 8) {
         if (!(flags & 2) && !(flags & 0x40)) {
             transition_enemy_state(8);
         }
     }
 }
 
-void TObjEneEpsilonBody::run_miss_reaction() {  }
+void TObjEneEpsilonBody::run_miss_reaction() {}
 
 void TObjEneEpsilonBody::update_position() {
     body_center.x = position.x;
@@ -255,14 +264,17 @@ void TObjEneEpsilonBody::update_position() {
     body_center.z = position.z;
     VecCopy(&center, &body_center);
 }
-void TObjEneEpsilonBody::update_body_colliders() {  }
+
+void TObjEneEpsilonBody::update_body_colliders() {}
 
 void TObjEneEpsilonBody::check_collisions() {
     TObjEneDD::check_collisions();
     update_position();
 }
+
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneEpsilonBody::init_params() {
     move_speed = 0.5f + parameters[0];
     if (move_speed < 0.0f) {
@@ -283,17 +295,18 @@ void TObjEneEpsilonBody::init_params() {
     }
     guard_phase_frames *= 30.0f;
 }
+
 #pragma pop
 
 void TObjEneEpsilonBody::update_guard_flag() {
     if (update_linked_position(400.0f) == 1) {
-        this->flags = (s32) (this->flags & 0xFFFFFF7F);
+        this->flags = (s32)(this->flags & 0xFFFFFF7F);
         return;
     }
-    this->flags = (s32) (this->flags | 0x80);
+    this->flags = (s32)(this->flags | 0x80);
 }
 
-void TObjEneEpsilonBody::run_demo_task() {  }
+void TObjEneEpsilonBody::run_demo_task() {}
 
 void TObjEneEpsilonBody::handle_wait_state(s32 reason) {
     switch (reason) {
@@ -342,6 +355,7 @@ void TObjEneEpsilonBody::handle_fade_in_state(s32 reason) {
         break;
     }
 }
+
 void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
     Vec *d;
     Vec *tgt;
@@ -376,7 +390,8 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
         if (!(flags & 0x80)) {
             enemy_copy_target_destination();
             update_velocity();
-            effect_scale = __fmadds(destination_direction.x, sin_table_lookup(rotation.y), destination_direction.z * cos_table_lookup(rotation.y));
+            effect_scale = __fmadds(destination_direction.x, sin_table_lookup(rotation.y),
+                                    destination_direction.z * cos_table_lookup(rotation.y));
             if (effect_scale < cos_table_lookup(0x1000)) {
                 turn_toward_target_direction(turn_step);
                 update_ground_contact();
@@ -742,6 +757,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
         break;
     }
 }
+
 void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
     switch (reason) {
     case 4:
@@ -861,8 +877,8 @@ void TObjEneEpsilonBody::action_destroy(s32 reason) {
             action_timer++;
             if (action_timer >= 20) {
                 set_intangible();
-                create_breakup_mdl(epsilon_body_breakup_model, &epsilon_guard_destroy_breakup_params,
-                                   texlist, &body_center, rotation.y);
+                create_breakup_mdl(epsilon_body_breakup_model, &epsilon_guard_destroy_breakup_params, texlist,
+                                   &body_center, rotation.y);
                 play_sound_effect(0x4003AD4C, &body_center, 0, 0);
                 trigger_dell_biter_events(&body_center);
                 flags |= 1;
@@ -872,7 +888,9 @@ void TObjEneEpsilonBody::action_destroy(s32 reason) {
         break;
     }
 }
+
 #pragma push
+
 void TObjEneEpsilonBody::render() {
     s32 detail;
     s32 i;
@@ -897,7 +915,7 @@ void TObjEneEpsilonBody::render() {
             TObjEneDD::draw_ground_shadow(0, 0);
             this->defer_render();
             draw_with_fade(detail);
-            if ((s16) this->mode == 6) {
+            if ((s16)this->mode == 6) {
                 if (this->flags & 0x200) {
                     this->render_body_effect();
                 }
@@ -909,19 +927,21 @@ void TObjEneEpsilonBody::render() {
                 i += 1;
             } while (i < 4);
         }
-        if ((s16) this->mode == 2) {
+        if ((s16)this->mode == 2) {
             if (this->flags & 0x100) {
                 draw_debug_line();
             }
         }
     }
 }
+
 #pragma pop
 
 #pragma pool_data off
+
 void TObjEneEpsilonBody::update_guard_anchor(s32 i) {
     // Joint index per guard slot.
-    EpsilonGuardSlotValues t = {{28, 38, 48, 58}};
+    EpsilonGuardSlotValues t = { { 28, 38, 48, 58 } };
 
     if (i < 0) {
         i = 0;
@@ -937,12 +957,14 @@ void TObjEneEpsilonBody::update_guard_anchor(s32 i) {
     pop_matrix();
     push_matrix_from(anim_model_matrix_array[t.v[i]]);
     {
-        Vec v = {0.0f, 0.0f, 0.0f};
+        Vec v = { 0.0f, 0.0f, 0.0f };
         matrix_mult_vec(0, &v, &guard_position[i]);
     }
     pop_matrix();
-    guard_rotation_y[i] = (s32)(RADIANS_TO_ANGLE * atan2_float(guard_position[i].x - position.x, guard_position[i].z - position.z));
+    guard_rotation_y[i] =
+        (s32)(RADIANS_TO_ANGLE * atan2_float(guard_position[i].x - position.x, guard_position[i].z - position.z));
 }
+
 #pragma pool_data reset
 
 void TObjEneEpsilonBody::draw_debug_line() {
@@ -1059,16 +1081,19 @@ void TObjEneEpsilonBody::record_camera_angle_samples(NJS_OBJECT *) {
     case 48:
     case 58:
         forward_transform_to_view(&epsilon_body_node_origin, epsilon_guard_camera_sample_read_ptr);
-        *epsilon_guard_angle_sample_write_ptr = (s32)(RADIANS_TO_ANGLE * atan2_float(
-            epsilon_guard_camera_sample_read_ptr->x - epsilon_guard_camera_sample_end_ptr->x,
-            epsilon_guard_camera_sample_read_ptr->z - epsilon_guard_camera_sample_end_ptr->z));
+        *epsilon_guard_angle_sample_write_ptr =
+            (s32)(RADIANS_TO_ANGLE *
+                  atan2_float(epsilon_guard_camera_sample_read_ptr->x - epsilon_guard_camera_sample_end_ptr->x,
+                              epsilon_guard_camera_sample_read_ptr->z - epsilon_guard_camera_sample_end_ptr->z));
         epsilon_guard_camera_sample_read_ptr++;
         epsilon_guard_angle_sample_write_ptr++;
         break;
     }
     epsilon_guard_camera_sample_phase++;
 }
-void TObjEneEpsilonBody::render_demo() {  }
+
+void TObjEneEpsilonBody::render_demo() {}
+
 void TObjEneEpsilonBody::set_guard_state() {
     if (flags & 2) {
         guarded = 1;
@@ -1099,15 +1124,14 @@ void TObjEneEpsilonBody::tick_stun_timer() {
         flags |= 4;
     }
 }
+
 void TObjEneEpsilonBody::update_attack_pattern() {
     // 20 rows of per-guard attack flags.
-    EpsilonGuardAttackPatterns t = {{
-        {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0},
-        {0, 0, 0, 0}, {1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0},
-        {0, 0, 0, 1}, {1, 1, 0, 0}, {1, 0, 1, 0}, {1, 0, 0, 1},
-        {0, 1, 1, 0}, {0, 1, 0, 1}, {0, 0, 1, 1}, {1, 1, 1, 0},
-        {1, 1, 0, 1}, {1, 0, 1, 1}, {0, 1, 1, 1}, {1, 1, 1, 1},
-    }};
+    EpsilonGuardAttackPatterns t = { {
+        { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 1, 0, 0, 0 }, { 0, 1, 0, 0 },
+        { 0, 0, 1, 0 }, { 0, 0, 0, 1 }, { 1, 1, 0, 0 }, { 1, 0, 1, 0 }, { 1, 0, 0, 1 }, { 0, 1, 1, 0 }, { 0, 1, 0, 1 },
+        { 0, 0, 1, 1 }, { 1, 1, 1, 0 }, { 1, 1, 0, 1 }, { 1, 0, 1, 1 }, { 0, 1, 1, 1 }, { 1, 1, 1, 1 },
+    } };
     s32 *row;
     s32 i;
     if (flags & 0x400) {
@@ -1130,7 +1154,7 @@ void TObjEneEpsilonBody::update_attack_pattern() {
 // Picks the player for guard slot `slot`: the up to four nearest players in
 // range with a clear path, sorted by distance and repeated to fill four slots.
 u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
-    EpsilonGuardSlotValues order = {{2, 0, 1, 3}};
+    EpsilonGuardSlotValues order = { { 2, 0, 1, 3 } };
     EnemyTargetCandidate list[4];
     Vec d;
     EnemyTargetCandidate tmp;
@@ -1154,17 +1178,22 @@ u32 TObjEneEpsilonBody::select_slot_target(s32 slot) {
     }
     for (id = 0; id < count; id++) {
         player = TObjPlayer::get_player_data(id);
-        if (!TObjCollidable::is_valid_and_active(player)) continue;
-        if (player->actorFlags & 0x2000800) continue;
+        if (!TObjCollidable::is_valid_and_active(player))
+            continue;
+        if (player->actorFlags & 0x2000800)
+            continue;
         VecCopy(&d, &player->body_center);
         subtract_vector(&d, &body_center);
         dist = d.x * d.x + d.z * d.z;
-        if (!(dist < 160000.0f)) continue;
-        if (check_path_obstructed(this, &player->body_center) == 1) continue;
+        if (!(dist < 160000.0f))
+            continue;
+        if (check_path_obstructed(this, &player->body_center) == 1)
+            continue;
         list[n].distance_squared = dist;
         list[n].id = id;
         n++;
-        if (n >= ARRAY_COUNT(list)) break;
+        if (n >= ARRAY_COUNT(list))
+            break;
     }
     if (n <= 0) {
         return NO_ENTITY_ID;
@@ -1237,6 +1266,7 @@ void TObjEneEpsilonBody::update_flag_20() {
         }
     }
 }
+
 s32 TObjEneEpsilonBody::notify_guards_if_ready() {
     s32 i;
     TObjEneEpsilonGuard *guard;
@@ -1282,14 +1312,22 @@ s32 TObjEneEpsilonBody::assign_guard_targets() {
     }
     return 1;
 }
-s32 TObjEneEpsilonBody::is_orbit_paused() { return 0; }
-s32 TObjEneEpsilonBody::test_flag_20() { return ((u32)flags >> 5) & 1; }
 
-s32 TObjEneEpsilonBody::is_being_destroyed() { return ((u32)flags >> 11) & 1; }
+s32 TObjEneEpsilonBody::is_orbit_paused() {
+    return 0;
+}
+
+s32 TObjEneEpsilonBody::test_flag_20() {
+    return ((u32)flags >> 5) & 1;
+}
+
+s32 TObjEneEpsilonBody::is_being_destroyed() {
+    return ((u32)flags >> 11) & 1;
+}
 
 s16 TObjEneEpsilonBody::get_table_value_by_index() {
     s16 i = this->color_index;
-    EpsilonGuardSlotValues t = {{1, 2, 3, 5}};
+    EpsilonGuardSlotValues t = { { 1, 2, 3, 5 } };
     if (i < 0 || i > ARRAY_COUNT(t.v) - 1) {
         return 0;
     }
@@ -1298,7 +1336,7 @@ s16 TObjEneEpsilonBody::get_table_value_by_index() {
 
 s16 TObjEneEpsilonBody::get_immune_special_kind() {
     s16 i = this->color_index;
-    EpsilonGuardSlotValues16 t = {{9, 7, 10, 11}};
+    EpsilonGuardSlotValues16 t = { { 9, 7, 10, 11 } };
     if (i < 0 || i > ARRAY_COUNT(t.v) - 1) {
         return 0;
     }
@@ -1316,7 +1354,8 @@ void TObjEneEpsilonBody::clear_guard_state_flag(s32 slot) {
     }
 }
 
-f32 TObjEneEpsilonBody::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *source, s32 tech, s32 attack_flags) {
+f32 TObjEneEpsilonBody::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *source,
+                                              s32 tech, s32 attack_flags) {
     s32 flags = this->flags;
     if (!(flags & 2) && !(flags & 0x40)) {
         if (payload.kind != get_table_value_by_index()) {
@@ -1336,6 +1375,7 @@ f32 TObjEneEpsilonBody::receive_physical_attack(TObjChara *attacker, f32 scale) 
     try_apply_damage(&body_center, 0);
     return 0.0f;
 }
+
 f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjChara *src, CollisionBody *hit) {
     if (!(flags & 2) && !(flags & 0x40)) {
         s16 kind = src->get_special_kind();

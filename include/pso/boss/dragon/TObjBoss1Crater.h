@@ -24,7 +24,7 @@ struct TObjBoss1Crater : public TAttackCollider {
     static const char *name;
     static void free_resources();
     static s32 instance_count;
-    static TObjBoss1Crater * instance_list[20];
+    static TObjBoss1Crater *instance_list[20];
 };
 
 LAYOUT_ASSERT(TObjBoss1Crater_size, sizeof(TObjBoss1Crater) == 0xCC);

@@ -12,9 +12,10 @@
 #include "pso/system/NinjaTypes.h"
 
 const char *TObjBoss5PillarDemo::name = "TObjBoss5PillarDemo";
-void pillar_demo_stub_b(void) {  }
 
-void pillar_demo_stub_a(void) {  }
+void pillar_demo_stub_b(void) {}
+
+void pillar_demo_stub_a(void) {}
 
 TObjBoss5PillarDemo *TObjBoss5PillarDemo::create() {
     NJS_OBJECT *model = boss5_common_bml_resource->models[3].model;
@@ -30,9 +31,7 @@ TObjBoss5PillarDemo::TObjBoss5PillarDemo(TObject *parent, Vec *pos) : TObjBoss5P
     this->motions[1] = boss5_common_bml_resource->motions[1].motion;
 }
 
-TObjBoss5PillarDemo::~TObjBoss5PillarDemo() {
-
-}
+TObjBoss5PillarDemo::~TObjBoss5PillarDemo() {}
 
 void TObjBoss5PillarDemo::update_active_pillar() {
     if (boss5_common_bml_resource != NULL) {

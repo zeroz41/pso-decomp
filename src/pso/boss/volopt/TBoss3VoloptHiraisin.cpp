@@ -36,15 +36,13 @@ static const char *TBoss3VoloptHiraisin_name = "TBoss3VoloptHiraisin";
 
 static BreakUpParamRow volopt_hiraisin_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
 static TObjMotionAction volopt_hiraisin_motions[5] = {
-    {MOTION_MODE_LOOP, 0, 6, 0.7f, 0},
-    {MOTION_MODE_LOOP, 0, 6, 0.7f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 6, 0.7f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 8, 0.7f, 0x8},
-    {MOTION_MODE_ONCE, 4, 7, 0.5f, 0x10},
+    { MOTION_MODE_LOOP, 0, 6, 0.7f, 0 },    { MOTION_MODE_LOOP, 0, 6, 0.7f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 6, 0.7f, 0x4 }, { MOTION_MODE_CHAIN, 0, 8, 0.7f, 0x8 },
+    { MOTION_MODE_ONCE, 4, 7, 0.5f, 0x10 },
 };
-static EnemyMoveParams volopt_hiraisin_movement = {150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 }};
+static EnemyMoveParams volopt_hiraisin_movement = { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } };
 static CollisionBody volopt_hiraisin_body_parts[1] = {
-    {{0.0f, -5.0f, 0.0f}, 6.0f, 0.0f, 0, 0x8005, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, -5.0f, 0.0f }, 6.0f, 0.0f, 0, 0x8005, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 static player_stats *volopt_hiraisin_stats;
@@ -221,6 +219,7 @@ void TBoss3VoloptHiraisin::render() {
         }
     }
 }
+
 #pragma fp_contract reset
 
 void TBoss3VoloptHiraisin::update_hit() {

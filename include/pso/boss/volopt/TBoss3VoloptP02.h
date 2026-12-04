@@ -41,7 +41,8 @@ public:
     virtual void run_task();
     virtual void render();
     virtual f32 receive_physical_attack(TObjChara *, f32);
-    virtual f32 receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32 technique, s32 flags);
+    virtual f32 receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider,
+                                      s32 technique, s32 flags);
     virtual void apply_enemy_state(EnemyStateRecord *);
 
     // Body 0's flag 0x08000000: the lock-on cursor skips the body while it is set.
@@ -51,7 +52,7 @@ public:
     void destroy_sub_objects();
     void spawn_sub_objects();
     void update_ring_attack();
-    void start_ring_attack(f32 extra_radius);  // ring_radius = 55 + extra_radius
+    void start_ring_attack(f32 extra_radius); // ring_radius = 55 + extra_radius
     static void copy_phase2_positions_to_global(const VoloptPhase2Message *message);
     static void send_random_params();
     s32 count_dead_parts();

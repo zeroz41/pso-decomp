@@ -6,7 +6,6 @@
 #include "pso/network/TLobby.h"
 #include "pso/player/TObjPlayer.h"
 
-
 const char *obj_particle_lobby_class_name = "TObjParticleLobby";
 
 TObjParticleLobby::TObjParticleLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {

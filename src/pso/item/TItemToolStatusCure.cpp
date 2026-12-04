@@ -16,7 +16,7 @@ TItemToolStatusCure::TItemToolStatusCure(TObject *parent, u8 *item) : TItemObjec
 TItemToolStatusCure::~TItemToolStatusCure() {}
 
 void TItemToolStatusCure::apply_use_effect() {
-    switch ((s32) (this->get_item_index())) {
+    switch ((s32)(this->get_item_index())) {
     case 0:
         owner->cure_poison_ailment();
         return;

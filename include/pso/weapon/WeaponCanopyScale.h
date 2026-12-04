@@ -29,5 +29,6 @@ struct WeaponCanopyScale {
         approach_value(&z, -0.14f, 0.3f);
     }
 };
+
 LAYOUT_ASSERT(WeaponCanopyScaleSize, sizeof(WeaponCanopyScale) == 0xC);
 #endif

@@ -41,6 +41,7 @@ TBoss8DragonDemo::TBoss8DragonDemo(TObject *parent, s32 *flag, f32 frame_step) :
     activate_camera_mode(5);
     playback.play(ANGLE_DEGREES(72));
 }
+
 TBoss8DragonDemo::~TBoss8DragonDemo() {}
 
 void TBoss8DragonDemo::run_task() {
@@ -49,7 +50,8 @@ void TBoss8DragonDemo::run_task() {
         queue_destruction();
     }
 }
-void TBoss8DragonDemo::render() {  }
+
+void TBoss8DragonDemo::render() {}
 }
 
 const char *TBoss8DragonDemo::name = "TBoss8DragonDemo";

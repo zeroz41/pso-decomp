@@ -7,7 +7,8 @@
 const char *item_lock_count_ctrl_name = "TItemLockCountCtrl";
 
 TItemLockCountCtrl::TItemLockCountCtrl(TObject *parent, s32 count, TItemLockCountCallback on_first_lock,
-                                       TItemLockCountCallback on_last_unlock) : TObject(parent) {
+                                       TItemLockCountCallback on_last_unlock)
+    : TObject(parent) {
     s32 size = count * 4;
     m_name = item_lock_count_ctrl_name;
     this->count = count;

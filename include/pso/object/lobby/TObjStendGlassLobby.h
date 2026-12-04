@@ -13,7 +13,7 @@ struct TObjStendGlassLobby : public TObjMapObject {
     virtual ~TObjStendGlassLobby();
     s32 fade_state;  // 0 hidden, 2 fading in, 3 shown, 1 fading out
     f32 fade_scale;  // 0..1, the xz scale it fades in and out with
-    s32 event_theme;  // the event theme it shows for
+    s32 event_theme; // the event theme it shows for
     // run_task's demo-mode step, empty in this build.
     void demo_step();
     virtual void render();
@@ -24,7 +24,7 @@ struct TObjStendGlassLobby : public TObjMapObject {
     static void load_resources();
 
     static BmlResource *static_model_resource;
-    static NJS_TEXLIST *lobby_texlist;  // the lobby's shared texture list
+    static NJS_TEXLIST *lobby_texlist; // the lobby's shared texture list
 };
 
 LAYOUT_ASSERT(TObjStendGlassLobby_size, sizeof(TObjStendGlassLobby) == 0xD4);

@@ -54,15 +54,15 @@ TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
     new TAdTitleGC(this, 1);
     new TAdTitleTexGC(this);
     {
-        TAdSelectTxtLayout c[2] = {{-1, 208.0f, 197.0f}, {-1, 178.0f, 249.0f}};
+        TAdSelectTxtLayout c[2] = { { -1, 208.0f, 197.0f }, { -1, 178.0f, 249.0f } };
         new TAdSelectTxtGC(this, &c[0], 4);
         new TAdSelectTxtGC(this, &c[1], 5);
         {
-        NJS_POINT2 a = {302.0f, 28.0f};
-        NJS_POINT2 b[2] = {{185.0f, 198.0f}, {155.0f, 250.0f}};
-        cursor = new TAdSelectCurGC(this, b, &a);
-        cursor->append_entry(&b[0]);
-        cursor->append_entry(&b[1]);
+            NJS_POINT2 a = { 302.0f, 28.0f };
+            NJS_POINT2 b[2] = { { 185.0f, 198.0f }, { 155.0f, 250.0f } };
+            cursor = new TAdSelectCurGC(this, b, &a);
+            cursor->append_entry(&b[0]);
+            cursor->append_entry(&b[1]);
         }
     }
     guide = new TAdGuideTxtGC(this);
@@ -70,6 +70,7 @@ TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
     guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(20, 1)));
     create_draw_line_ctrl(this, 10, 0.0f);
 }
+
 TAdStorySelectGC::~TAdStorySelectGC() {}
 
 void TAdStorySelectGC::run_task() {
@@ -101,4 +102,5 @@ void TAdStorySelectGC::run_task() {
         break;
     }
 }
-void TAdStorySelectGC::render() {  }
+
+void TAdStorySelectGC::render() {}

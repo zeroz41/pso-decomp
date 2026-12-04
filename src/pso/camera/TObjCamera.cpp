@@ -26,21 +26,18 @@
 
 __declspec(section ".data") const char *fe_obj_cam_model_names[2] = { "fe_obj_cam840_841.gj", NULL };
 __declspec(section ".data") const char *fe_obj_cam_motion_names[2] = { "fe_obj_cam840_841.njm", NULL };
-BmlResourceDescriptor fe_obj_cam_resource_descriptor = { "fe_obj_cam.bml", fe_obj_cam_model_names, fe_obj_cam_motion_names, 1, 1 };
+BmlResourceDescriptor fe_obj_cam_resource_descriptor = { "fe_obj_cam.bml", fe_obj_cam_model_names,
+                                                         fe_obj_cam_motion_names, 1, 1 };
 
 // The model nodes that carry a lamp, one per light.
 const s32 camera_lamp_node_ids[8] = { 3, 6, 9, 12, 15, 18, 21, 24 };
 
 // Two sounds a side, relative to the camera; init_sound_events places them.
 const CameraSoundEvent camera_sound_events[8] = {
-    { { 0.0f, 70.0f, -80.0f }, 50.0f, 0x4004C10E, 0 },
-    { { 0.0f, 70.0f, -80.0f }, 90.0f, 0x4004C10F, 0 },
-    { { -80.0f, 70.0f, 0.0f }, 0.0f, 0x4004C10E, 0 },
-    { { -80.0f, 70.0f, 0.0f }, 100.0f, 0x4004C10F, 0 },
-    { { 0.0f, 70.0f, 80.0f }, 40.0f, 0x4004C10E, 0 },
-    { { 0.0f, 70.0f, 80.0f }, 80.0f, 0x4004C10F, 0 },
-    { { 80.0f, 70.0f, 0.0f }, 30.0f, 0x4004C10E, 0 },
-    { { 80.0f, 70.0f, 0.0f }, 100.0f, 0x4004C10F, 0 },
+    { { 0.0f, 70.0f, -80.0f }, 50.0f, 0x4004C10E, 0 }, { { 0.0f, 70.0f, -80.0f }, 90.0f, 0x4004C10F, 0 },
+    { { -80.0f, 70.0f, 0.0f }, 0.0f, 0x4004C10E, 0 },  { { -80.0f, 70.0f, 0.0f }, 100.0f, 0x4004C10F, 0 },
+    { { 0.0f, 70.0f, 80.0f }, 40.0f, 0x4004C10E, 0 },  { { 0.0f, 70.0f, 80.0f }, 80.0f, 0x4004C10F, 0 },
+    { { 80.0f, 70.0f, 0.0f }, 30.0f, 0x4004C10E, 0 },  { { 80.0f, 70.0f, 0.0f }, 100.0f, 0x4004C10F, 0 },
 };
 
 const char *obj_camera_class_name = "TObjCamera";
@@ -136,8 +133,8 @@ void TObjCamera::render() {
         rotate_matrix_y(0, rotation.y);
         node_scan_index = 0;
         set_model_node_callback(TObjCamera::record_lamp_positions);
-        draw_ginja_model_with_motion(get_bml_model(model_resource, 0),
-                                     get_bml_motion(model_resource, 0), animation_frame);
+        draw_ginja_model_with_motion(get_bml_model(model_resource, 0), get_bml_motion(model_resource, 0),
+                                     animation_frame);
         set_model_node_callback(0);
         pop_matrix();
         if (lights_visible != 0) {

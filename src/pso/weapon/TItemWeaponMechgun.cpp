@@ -9,9 +9,7 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-TItemWeaponMechgun::~TItemWeaponMechgun() {
-
-}
+TItemWeaponMechgun::~TItemWeaponMechgun() {}
 
 TItem *TItemWeaponMechgun::create(u8 *item) {
     if (item != NULL) {
@@ -48,11 +46,11 @@ void TItemWeaponMechgun::draw_held_model() {
 
 void TItemWeaponMechgun::update_weapon() {
     s32 effectFrame;
-    if ((s32) this->effectScaleJoint != -1) {
+    if ((s32)this->effectScaleJoint != -1) {
         effectFrame = this->effectFrame;
-        if (0.0f < (f32) effectFrame) {
-            this->effectFrame = (s32) ((f32) effectFrame - 0.4f);
-            if ((f32) this->effectFrame < 0.0f) {
+        if (0.0f < (f32)effectFrame) {
+            this->effectFrame = (s32)((f32)effectFrame - 0.4f);
+            if ((f32)this->effectFrame < 0.0f) {
                 this->effectFrame = 0;
             }
         }
@@ -70,7 +68,7 @@ void TItemWeaponMechgun::emit_marker_effects() {
 }
 
 void TItemWeaponMechgun::transform_model_node() {
-    if ((s32) this->effectJoint == get_model_node_counter()) {
+    if ((s32)this->effectJoint == get_model_node_counter()) {
         rotate_matrix_y(0, this->effectAngle);
     }
 }

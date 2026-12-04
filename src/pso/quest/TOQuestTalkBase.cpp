@@ -21,7 +21,9 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
 
-void CursorAction::set_talk() { kind = CURSOR_ACTION_TALK; }
+void CursorAction::set_talk() {
+    kind = CURSOR_ACTION_TALK;
+}
 
 TOQuestTalkBase::TOQuestTalkBase(TObject *parent) : TObjMapObject(parent) {
     switch_id = -1;
@@ -84,8 +86,7 @@ void TOQuestTalkBase::run_task() {
                 if (quest_thread != NULL) {
                     quest_thread->set_parent(tl_00);
                 }
-            } else if (quest_area_manager != NULL &&
-                       quest_area_manager->all_parents_unqueued_for_destruction()) {
+            } else if (quest_area_manager != NULL && quest_area_manager->all_parents_unqueued_for_destruction()) {
                 quest_thread = new TQuestThread(quest_area_manager, quest_label);
                 if (quest_thread != NULL) {
                     quest_thread->set_parent(tl_00);

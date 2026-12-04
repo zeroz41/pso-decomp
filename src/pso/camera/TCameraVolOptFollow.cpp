@@ -15,11 +15,13 @@
 
 // Eye offsets from the followed player; update_follow_settings uses the first.
 const Vec vol_opt_follow_eye_offsets[2] = {
-    {0.0f, 25.43f, 45.42f},
-    {0.0f, 30.0f, 40.0f},
+    { 0.0f, 25.43f, 45.42f },
+    { 0.0f, 30.0f, 40.0f },
 };
 
-void TCameraFollow::set_target_yaw(s32 yaw) { target_yaw = yaw; }
+void TCameraFollow::set_target_yaw(s32 yaw) {
+    target_yaw = yaw;
+}
 
 TCameraVolOptFollow::TCameraVolOptFollow() {
     flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;

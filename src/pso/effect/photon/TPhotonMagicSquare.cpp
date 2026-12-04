@@ -20,15 +20,13 @@
 const char *photon_magic_square_class_name = "TPhotonMagicSquare";
 
 NJS_ARGB TPhotonMagicSquare::color_palette[6] = {
-    { 0.0f, 1.0f, 0.15f, 0.5f },
-    { 0.0f, 0.0f, 0.65f, 1.0f },
-    { 0.0f, 0.85f, 0.4f, 1.0f },
-    { 0.0f, 0.85f, 0.4f, 1.0f },
-    { 0.0f, 0.0f, 1.0f, 0.4f },
-    { 0.0f, 0.0f, 1.0f, 0.75f },
+    { 0.0f, 1.0f, 0.15f, 0.5f }, { 0.0f, 0.0f, 0.65f, 1.0f }, { 0.0f, 0.85f, 0.4f, 1.0f },
+    { 0.0f, 0.85f, 0.4f, 1.0f }, { 0.0f, 0.0f, 1.0f, 0.4f },  { 0.0f, 0.0f, 1.0f, 0.75f },
 };
 
-int TObjPlayer::is_technique_charging() { return check_flag(0x80); }
+int TObjPlayer::is_technique_charging() {
+    return check_flag(0x80);
+}
 
 void create_magic_square_photon_blast_model(void) {}
 
@@ -104,8 +102,7 @@ TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, const
     flash_period = 0xFFFFFF;
 }
 
-TPhotonMagicSquare::~TPhotonMagicSquare() {
-}
+TPhotonMagicSquare::~TPhotonMagicSquare() {}
 
 void TPhotonMagicSquare::run_task() {
     if (age > duration) {

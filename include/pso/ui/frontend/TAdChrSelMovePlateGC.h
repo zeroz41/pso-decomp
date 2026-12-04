@@ -5,7 +5,10 @@
 
 struct CharacterSlotPosition;
 
-struct MovePlateQuad { f32 values[8]; };
+struct MovePlateQuad {
+    f32 values[8];
+};
+
 class TAdChrSelMovePlateGC : public TObject {
 public:
     TAdChrSelMovePlateGC(TObject *parent);
@@ -24,5 +27,6 @@ public:
     s32 opacity[12];
     s32 other[12];
 };
+
 LAYOUT_ASSERT(TAdChrSelMovePlateGC_size, sizeof(TAdChrSelMovePlateGC) == 0x208);
 #endif

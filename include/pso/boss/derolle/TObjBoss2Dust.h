@@ -16,6 +16,7 @@ public:
     Vec position;
     static const char *name;
 };
+
 LAYOUT_ASSERT(TObjBoss2Dust_size, sizeof(TObjBoss2Dust) == 0x30);
 
 // The De Rol Le tunnel scene's hooks: init loads the boss2 common resource and builds the dust

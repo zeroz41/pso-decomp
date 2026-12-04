@@ -40,7 +40,8 @@ TBoss6EffFlowSoul::TBoss6EffFlowSoul(TObject *parent, Vec *pos, s32 player, s32 
 }
 
 TBoss6EffFlowSoul::~TBoss6EffFlowSoul() {
-    if (emitter != nullptr) TParticleCtrl::release(emitter);
+    if (emitter != nullptr)
+        TParticleCtrl::release(emitter);
 }
 
 void TBoss6EffFlowSoul::run_task() {

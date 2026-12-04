@@ -16,7 +16,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "ArrayCount.h"
 
-
 const char *item_pro_armor_particle_class_name = "TItemProArmorParticle";
 
 // The particle of the armors with item index 0x29..0x34; the first five
@@ -28,7 +27,8 @@ static const s32 armor_particle_ids[12] = {
 TItemProArmorParticle::~TItemProArmorParticle() {}
 
 // This object's copy of the timer event constructor (on_equip calls it).
-TItemTimerEventArmorParticle::TItemTimerEventArmorParticle(TItemHeapObject *parent, u16 client, s32 duration, s32 particle)
+TItemTimerEventArmorParticle::TItemTimerEventArmorParticle(TItemHeapObject *parent, u16 client, s32 duration,
+                                                           s32 particle)
     : TItemTimerEvent(parent, client, duration) {
     particle_id = particle;
 }
@@ -95,7 +95,8 @@ TItemEffArmorParticle::TItemEffArmorParticle(TObject *parent, s32 item_id, u16 c
     item_generation = get_item_system_generation();
     player = get_player_by_client_id(client);
     if (player != NULL) {
-        this->particle = (TParticleCtrl *)spawn_continuous_particle_effect_with_flags(player->get_center(), particle, 0x10);
+        this->particle =
+            (TParticleCtrl *)spawn_continuous_particle_effect_with_flags(player->get_center(), particle, 0x10);
         if (this->particle != NULL) {
             this->particle->set_owner_id(this->client);
         }

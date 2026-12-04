@@ -13,9 +13,9 @@ struct TObjParticleLobby : public TObjMapObject {
     virtual ~TObjParticleLobby();
     virtual void render();
     virtual void run_task();
-    s32 fade_state;    // 0 hidden, 2 fading in, 3 shown, 1 fading out
-    f32 fade_scale;    // 0..1, the emitter scale it fades in and out with
-    s32 event_theme;   // the event theme it shows for
+    s32 fade_state;  // 0 hidden, 2 fading in, 3 shown, 1 fading out
+    f32 fade_scale;  // 0..1, the emitter scale it fades in and out with
+    s32 event_theme; // the event theme it shows for
     TParticleCtrl *emitter;
     s32 get_event_theme_index();
     void demo_step();

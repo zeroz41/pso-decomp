@@ -19,8 +19,7 @@ struct TBoss4ZanzoParams;
 /* Boss parameter block 0x36 from dispatch_shared_handler_a (read by TBoss4Type1.cpp and
  * TObjDFHorming). move_seconds is clamped to 1..60 and scaled by 30.0 into a frame count; the two
  * levels are the 4th (level) argument of the Ra Barta / Ra Foie create calls; power is cast to f32. */
-struct TBoss4Type2Params
-{
+struct TBoss4Type2Params {
     f32 move_seconds;
     u8 pad_04[0x14];
     s32 rafoie_level;
@@ -33,7 +32,9 @@ struct TBoss4Type2Params
 // so all clients run the same one.
 // A row of attack_pattern_table: how the animation ends (0 loops, 1 holds its
 // last frame, 2 goes on to next) and the motion of each of the two models.
-struct TBoss4Type2Motion { s32 kind, next, motions[2]; };
+struct TBoss4Type2Motion {
+    s32 kind, next, motions[2];
+};
 
 class TBoss4Type2 : public TObjEnemy {
 public:
@@ -107,44 +108,44 @@ public:
     void md_recover_idle();
     void md_recover_update();
 
-    s32 action;                      // row of boss4_type2_action_table (change_action)
+    s32 action; // row of boss4_type2_action_table (change_action)
     ModelNodeTables node_tables;
-    TBoss4DarkFalz *owner;           // params[0], the Dark Falz that spawns it; run_task waits on it
+    TBoss4DarkFalz *owner; // params[0], the Dark Falz that spawns it; run_task waits on it
     BmlResource *archive;
     CollisionBody *collision_body_parts; // init_collision_body_parts / free_collision_body_parts
-    s32 action_timer;                // frames left in the current action
-    f32 turn_ratio;                  // 0 at base_angle, 1 at target_angle
-    s32 angle;                       // where it stands on its circle round the arena centre
+    s32 action_timer;                    // frames left in the current action
+    f32 turn_ratio;                      // 0 at base_angle, 1 at target_angle
+    s32 angle;                           // where it stands on its circle round the arena centre
     s32 base_angle;
     s32 target_angle;
-    s32 grid_x;                      // set_grid_pos: grid cell x
-    s32 grid_z;                      // set_grid_pos: grid cell z
-    Vec grid_target;                 // calc_grid_target_position
+    s32 grid_x;      // set_grid_pos: grid cell x
+    s32 grid_z;      // set_grid_pos: grid cell z
+    Vec grid_target; // calc_grid_target_position
     f32 texture_scroll;
-    u16 target_player;               // NO_ENTITY_ID, or the player TObjDFRecover::create gets
+    u16 target_player; // NO_ENTITY_ID, or the player TObjDFRecover::create gets
     u8 pad_3c6[0x2];
-    s32 anim;                        // row of TBoss4Type2__attack_pattern_table
+    s32 anim; // row of TBoss4Type2__attack_pattern_table
     s32 pad_3cc;
     f32 anim_frame;
     f32 anim_speed;
     s32 anim_looped;
     s32 anim_mode;
-    s32 move_count;                  // moves since the last other action
-    s32 hit;                         // set by run_hit_reaction, cleared once drawn
-    f32 beam_ratio;                  // how far it has risen for a beam; no collision while nonzero
+    s32 move_count; // moves since the last other action
+    s32 hit;        // set by run_hit_reaction, cleared once drawn
+    f32 beam_ratio; // how far it has risen for a beam; no collision while nonzero
     s32 half_hp;
     f32 hit_flash;
-    f32 hp_ratio;                    // run_task: hp / referenceHp
+    f32 hp_ratio; // run_task: hp / referenceHp
     Vec beam_dir;
     Vec beam_side;
     Vec beam_pos;
     s32 move_frames;
     s32 move_turn_frames;
-    s32 stop_action;                 // the MD_STOP action a beam, tenchu or recover ends in
-    s32 resta_level;                 // level argument of TTecResta::create
-    TParticleCtrl *parts[8];         // particle emitters, released by the dt
+    s32 stop_action;         // the MD_STOP action a beam, tenchu or recover ends in
+    s32 resta_level;         // level argument of TTecResta::create
+    TParticleCtrl *parts[8]; // particle emitters, released by the dt
     ModelNodePositionCapture *node_capture;
-    Vec node_positions[3];           // node_capture's captured node positions
+    Vec node_positions[3]; // node_capture's captured node positions
     static Vec tenchu_furu_array[64];
     static TBoss4Type2Motion attack_pattern_table[10];
 };
@@ -171,6 +172,8 @@ struct TBoss4Type2Action {
 };
 
 // Where spawn_bishi_around_players puts its three TBoss4Bishi round each player.
-struct BishiSpawnOffset { f32 x, z; };
+struct BishiSpawnOffset {
+    f32 x, z;
+};
 
 #endif

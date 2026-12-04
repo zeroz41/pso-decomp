@@ -23,7 +23,6 @@ TItemWeaponMadamsParasol::TItemWeaponMadamsParasol(TObject *parent, u8 *item) : 
 
 TItemWeaponMadamsParasol::~TItemWeaponMadamsParasol() {}
 
-
 void TItemWeaponMadamsParasol::update_attack() {
     scale.close();
 }

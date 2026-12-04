@@ -134,7 +134,7 @@ struct TObjBoss2Tunnel : public TObject {
     static const Vec raft_splash_offset_table[2];
     static const char *name;
     static u32 global_flags;
-    static void * snapshot_buffer;
+    static void *snapshot_buffer;
     static u16 snapshot_state;
     static s32 snapshot_saved_flag;
 };
@@ -160,19 +160,32 @@ struct DebugChunkVertexVN {
     f32 pos[3];
     f32 nrm[3];
 };
+
 struct DebugChunkVertices16 {
-    s32 head;   // NJD_CV_VN chunk header
-    s32 range;  // index offset 0, vertex count
+    s32 head;  // NJD_CV_VN chunk header
+    s32 range; // index offset 0, vertex count
     DebugChunkVertexVN vertex[16];
-    s32 end;    // NJD_CE
+    s32 end; // NJD_CE
 };
+
 struct DebugChunkVertices58 {
     s32 head;
     s32 range;
     DebugChunkVertexVN vertex[58];
     s32 end;
 };
-struct ScreenQuad { f32 x0; f32 y0; f32 x1; f32 y1; f32 u0; f32 v0; f32 u1; f32 v1; };
+
+struct ScreenQuad {
+    f32 x0;
+    f32 y0;
+    f32 x1;
+    f32 y1;
+    f32 u0;
+    f32 v0;
+    f32 u1;
+    f32 v1;
+};
+
 // screen.bin / the PSO_SCREEN card file: a 256x192 capture and who was in the room.
 struct ScreenSnapshot {
     u32 checksum;
@@ -186,6 +199,7 @@ struct ScreenSnapshot {
     u32 levels[12];
     char names[12][24];
 };
+
 // The "GetFrameBuffer" temp buffer: the snapshot, then its card file image at the next 32-byte boundary.
 struct SnapshotFrameBuffer {
     ScreenSnapshot snapshot;

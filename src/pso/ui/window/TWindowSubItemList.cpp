@@ -22,7 +22,9 @@ TWindowSubItemList::TWindowSubItemList(u8 *parent, s32 client) : TWindowMenuIcon
 
 TWindowSubItemList::~TWindowSubItemList() {}
 
-void TWindowSubItemList::run_task() { TWindowMenuIconLine::run_task(); }
+void TWindowSubItemList::run_task() {
+    TWindowMenuIconLine::run_task();
+}
 
 void TWindowSubItemList::render() {
     WindowDrawContext *context = get_draw_context();
@@ -49,7 +51,7 @@ void TWindowSubItemList::draw_blinking_selection(WindowDrawContext *context) {
     TWindowLayoutRect *entry;
     selected = this->selected_index;
     if ((selected >= 0) && !(actor_frame_tick & 0x10)) {
-        entry = (TWindowLayoutRect *)get_array_entry((s32) selected);
+        entry = (TWindowLayoutRect *)get_array_entry((s32)selected);
         if (entry->flags & 1) {
             draw_selection_bar(context, entry, 1);
         }

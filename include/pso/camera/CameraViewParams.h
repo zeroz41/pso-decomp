@@ -18,7 +18,7 @@ struct ViewScreen {
 // the scene re-applies its own parameters through apply_if_overridden().
 struct CameraViewParams {
     ViewScreen screen;
-    TileRect scissor;  // the view's scissor box
+    TileRect scissor; // the view's scissor box
     // {1.0, 0.85} by default; the 1P main menu sets [0] from how far its shrunk
     // view is from the screen edges and [1] = 0.85 * [0].
     f32 view_scale[2];
@@ -30,6 +30,7 @@ struct CameraViewParams {
     // Never called; the game keeps only its constants.
     void set_fullscreen_defaults();
 };
+
 LAYOUT_ASSERT(CameraViewParams_size, sizeof(CameraViewParams) == 0x48);
 LAYOUT_ASSERT(CameraViewParams_scissor, offsetof(CameraViewParams, scissor) == 0x30);
 

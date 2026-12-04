@@ -44,22 +44,22 @@ struct TObjEneLappy : public TObjEnemy {
     void clear_flags_60();
     s32 advance_flee_step();
     void set_flag_and_notify();
-    s16 lappy_flags;          // LAPPY_* bits
+    s16 lappy_flags; // LAPPY_* bits
     u8 pad_376[0x2];
-    u8 idle_mode;             // update_idle_state: 0 wander, 1 stand, 2 walk back home
-    u8 home_idle_mode;        // idle_mode from the set data (parameters[0]); restored near home
-    s16 move_phase;           // update_moving: 0 chase, 1 close chase, 3 turn to flee_heading, 4 flee
+    u8 idle_mode;      // update_idle_state: 0 wander, 1 stand, 2 walk back home
+    u8 home_idle_mode; // idle_mode from the set data (parameters[0]); restored near home
+    s16 move_phase;    // update_moving: 0 chase, 1 close chase, 3 turn to flee_heading, 4 flee
     u8 pad_37c[0x2];
-    s16 idle_timer;           // frames until the next idle cry (sound 0x3B20B) or wander
-    s16 down_timer;           // frames spent with object flag 0x800 set; at 900 the rappy gets up and flees (inferred)
-    s16 last_attack_target;   // targetId of the last attack
-    s16 attack_streak;        // attacks in a row on last_attack_target; above 3 refresh_target picks another player
+    s16 idle_timer;         // frames until the next idle cry (sound 0x3B20B) or wander
+    s16 down_timer;         // frames spent with object flag 0x800 set; at 900 the rappy gets up and flees (inferred)
+    s16 last_attack_target; // targetId of the last attack
+    s16 attack_streak;      // attacks in a row on last_attack_target; above 3 refresh_target picks another player
     u8 pad_386[0x2];
     s32 pad_388;
-    f32 wander_distance;  // set to 30 when a wander starts, reduced by the walk speed each frame (inferred)
-    s32 flee_heading;         // random angle start_fleeing picks; move_phase 3 turns toward it
-    s16 flee_turn_timer;  // frames since the fleeing rappy last turned away from a player (inferred)
-    s16 dust_timer;           // frames until the next dust particle (0xF3) while fleeing
+    f32 wander_distance; // set to 30 when a wander starts, reduced by the walk speed each frame (inferred)
+    s32 flee_heading;    // random angle start_fleeing picks; move_phase 3 turns toward it
+    s16 flee_turn_timer; // frames since the fleeing rappy last turned away from a player (inferred)
+    s16 dust_timer;      // frames until the next dust particle (0xF3) while fleeing
     void play_walk_sound();
     void update_hurt();
     void update_attacking();

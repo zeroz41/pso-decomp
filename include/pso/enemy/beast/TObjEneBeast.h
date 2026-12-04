@@ -21,8 +21,8 @@ struct TObjEneBeast : public TObjEneBeastBase {
     void play_alert_sound();
     void spawn_death_effect();
     void update_attack_trail();
-    TAttackTraceStrip *attack_trails[2];  // fed by update_attack_trail from the claw samples
-    RenderFadeState camera_fades[4];  // one per camera (render indexes it by camera mode)
+    TAttackTraceStrip *attack_trails[2]; // fed by update_attack_trail from the claw samples
+    RenderFadeState camera_fades[4];     // one per camera (render indexes it by camera mode)
     void select_subtype();
     static void *create(EnemyPlacement *set_data);
     static void load_resources();

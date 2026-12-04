@@ -31,18 +31,19 @@ public:
     void draw_model_tinted(NJS_OBJECT *model, CharacterAppearanceFields *appearance, f32 alpha);
     void draw_model_tinted_opaque(NJS_OBJECT *model, CharacterAppearanceFields *appearance);
     void init_selection_model(s32);
-    s32 state;  // run_task switches on it; render draws in state 3
-    s32 pending_state;  // zero for no request, otherwise the state plus one
+    s32 state;         // run_task switches on it; render draws in state 3
+    s32 pending_state; // zero for no request, otherwise the state plus one
     s32 layout_mode;
     s32 formation_index;
-    s32 slot;  // its index in multi_chr_select_player_slot_table
+    s32 slot; // its index in multi_chr_select_player_slot_table
     s32 status_index;
     u8 pad_114[0x4];
     s32 animation_ticks;
     s32 spin_model;
-    CharacterAppearanceFields visual_record;  // copy_player_visual_record fills it
-    CharacterPreview *preview_data;  // the character being shown, while it loads and after
+    CharacterAppearanceFields visual_record; // copy_player_visual_record fills it
+    CharacterPreview *preview_data;          // the character being shown, while it loads and after
 };
+
 extern TAdChrSelPlayerGC *multi_chr_select_player_slot_table[4];
 extern TObjMotionAction chr_sel_player_actions[9];
 LAYOUT_ASSERT(CharacterSelectPlayerAppearanceOffset, offsetof(TAdChrSelPlayerGC, visual_record) == 0x120);

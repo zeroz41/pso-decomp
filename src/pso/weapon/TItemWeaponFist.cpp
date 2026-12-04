@@ -16,13 +16,10 @@ s32 knuckle_second_hand_pass;
 
 // Joint each knuckle marker effect is spawned at, three per row.
 s32 knuckle_marker_joint_table[18] = {
-    0x09, 0x12, 0x30, 0x30, 0x12, 0x12, 0x30, 0x30, 0x30,
-    0x23, 0x30, 0x30, 0x23, 0x30, 0x12, 0x30, 0x12, 0x12,
+    0x09, 0x12, 0x30, 0x30, 0x12, 0x12, 0x30, 0x30, 0x30, 0x23, 0x30, 0x30, 0x23, 0x30, 0x12, 0x30, 0x12, 0x12,
 };
 
-TItemWeaponFist::~TItemWeaponFist() {
-
-}
+TItemWeaponFist::~TItemWeaponFist() {}
 
 TItem *TItemWeaponFist::create(u8 *item) {
     if (item != NULL) {
@@ -45,26 +42,22 @@ void TItemWeaponFist::draw_held_model() {
 }
 
 void TItemWeaponFist::emit_marker_effects() {
-  Vec marker_pos;
-  s32 k;
-  s16 stage;
-  s32 index;
-  if (get_item_index() == 3)
-  {
-    if (get_attack_stage() == 0)
-    {
-      TItemEffCane::spawn_pair(tl_05, this, -1, -2);
+    Vec marker_pos;
+    s32 k;
+    s16 stage;
+    s32 index;
+    if (get_item_index() == 3) {
+        if (get_attack_stage() == 0) {
+            TItemEffCane::spawn_pair(tl_05, this, -1, -2);
+        }
+    } else {
+        k = this->owner->has_valid_handle() * 3;
+        stage = owner->attack_state.get_validated_attack_stage();
+        index = stage;
+        index += k;
+        this->owner->get_anim_node_position(knuckle_marker_joint_table[index], &marker_pos);
+        spawn_particle_effect(&marker_pos, 464);
     }
-  }
-  else
-  {
-    k = this->owner->has_valid_handle() * 3;
-    stage = owner->attack_state.get_validated_attack_stage();
-    index = stage;
-    index += k;
-    this->owner->get_anim_node_position(knuckle_marker_joint_table[index], &marker_pos);
-    spawn_particle_effect(&marker_pos, 464);
-  }
 }
 
 void TItemWeaponFist::transform_model_node() {
@@ -86,7 +79,7 @@ void TItemWeaponFist::on_equipped() {
 
     scale = 1.0f;
     item_index = get_item_index();
-    switch ((s32) item_index) {
+    switch ((s32)item_index) {
     case 0:
         scale = 1.05f;
         break;

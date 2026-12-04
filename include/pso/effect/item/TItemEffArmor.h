@@ -24,13 +24,13 @@ struct TItemEffArmor : public TObject {
 
     TParticleCtrl *particle;
     u8 pad_20[0x4];
-    f32 frame;       // 0 to 29, the model's motion frame
-    f32 scale;       // x and z scale of the model
-    Vec position;    // the owner's position, raised by rise over the effect
-    NJS_ARGB color;  // the model's material colour; alpha fades to 0
+    f32 frame;      // 0 to 29, the model's motion frame
+    f32 scale;      // x and z scale of the model
+    Vec position;   // the owner's position, raised by rise over the effect
+    NJS_ARGB color; // the model's material colour; alpha fades to 0
     u8 pad_48[0x10];
     f32 rise;
-    f32 light_level;  // bounces between its start and 1 by light_step
+    f32 light_level; // bounces between its start and 1 by light_step
     f32 light_intensity;
     f32 light_step;
     s32 angle_y;
@@ -51,9 +51,10 @@ public:
     virtual void run_task();
 
     s32 timer;
-    u16 client_id;  // the wearer (get_player_by_client_id)
+    u16 client_id; // the wearer (get_player_by_client_id)
     u8 pad_22[0x2];
 };
+
 LAYOUT_ASSERT(TItemEffArmorPulse_size, sizeof(TItemEffArmorPulse) == 0x24);
 
 #endif

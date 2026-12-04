@@ -15,10 +15,11 @@ public:
     virtual ~TTelepipeEffect();
     virtual void run_task();
     TParticleCtrl *particles[3];
-    TTelepipeMarker *marker;  // only outside split screen
+    TTelepipeMarker *marker; // only outside split screen
     Vec pos;
-    Vec ground_pos;  // csnVecterUnder(pos), else pos
+    Vec ground_pos; // csnVecterUnder(pos), else pos
 };
+
 LAYOUT_ASSERT(TTelepipeEffect_size, sizeof(TTelepipeEffect) == 0x44);
 
 #endif

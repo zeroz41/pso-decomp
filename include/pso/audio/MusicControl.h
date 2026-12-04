@@ -14,9 +14,15 @@ void adxt_error_callback_stub(s32, const char *);
 // Starts the loading music stream of the given index (0-3).
 void start_bgm_stream(s32 index);
 
-struct UpdateMusicSequencerPassage { s16 first, repeat, count, transition, next; };
+struct UpdateMusicSequencerPassage {
+    s16 first, repeat, count, transition, next;
+};
 
-struct TLoadCtrlProgram { char archive[32]; s32 count, ntsc, pal; UpdateMusicSequencerPassage *modes[2]; };
+struct TLoadCtrlProgram {
+    char archive[32];
+    s32 count, ntsc, pal;
+    UpdateMusicSequencerPassage *modes[2];
+};
 
 void start_music_crossfade(s32 frames);
 void play_area_music(char *name);

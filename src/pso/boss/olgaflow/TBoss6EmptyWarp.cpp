@@ -53,7 +53,9 @@ void TBoss6EmptyWarp::run_task() {
 
 void draw_empty_warp_overlay(void);
 
-void TBoss6EmptyWarp::render() { draw_empty_warp_overlay(); }
+void TBoss6EmptyWarp::render() {
+    draw_empty_warp_overlay();
+}
 
 void draw_empty_warp_overlay(void) {
     ColorLineList list;

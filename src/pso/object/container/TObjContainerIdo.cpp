@@ -44,10 +44,14 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 
 extern "C" {
-__declspec(section ".data") const char *fe_obj_hako_i_rail_model_names[3] = { "fe_obj_hako_i_rail.gj", "fe_obj_hako_ido.gj", NULL };
+__declspec(section ".data")
+const char *fe_obj_hako_i_rail_model_names[3] = { "fe_obj_hako_i_rail.gj", "fe_obj_hako_ido.gj", NULL };
 const char *fe_obj_hako_i_rail_motion_names[1] = { NULL };
-BmlResourceDescriptor container_ido_resource_descriptor = { "fe_obj_hako_i_rail.bml", fe_obj_hako_i_rail_model_names, fe_obj_hako_i_rail_motion_names, 2, 0 };
-CollisionBody container_ido_collision_parts[] = { { { 0.0f, 0.0f, 0.0f }, 20.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f } };
+BmlResourceDescriptor container_ido_resource_descriptor = { "fe_obj_hako_i_rail.bml", fe_obj_hako_i_rail_model_names,
+                                                            fe_obj_hako_i_rail_motion_names, 2, 0 };
+CollisionBody container_ido_collision_parts[] = {
+    { { 0.0f, 0.0f, 0.0f }, 20.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f }
+};
 const char *obj_container_ido_class_name = "TObjContainerIdo";
 }
 
@@ -112,7 +116,6 @@ void TObjContainerIdo::free_resources() {
 void *TObjContainerIdo::create(ObjectSetData *set) {
     return new TObjContainerIdo(tl_05, set);
 }
-
 
 void TObjContainerIdo::run_task() {
     f32 prev;
@@ -236,7 +239,6 @@ void TObjContainerIdo::render() {
         }
     }
 }
-
 
 s32 TObjContainerIdo::update_object_view_visibility(f32 far_depth, f32 radius) {
     Vec p;

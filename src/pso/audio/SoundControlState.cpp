@@ -172,109 +172,87 @@ s16 sound_bank_load_list_b7_enemy[] = { 12, -1 };
 s16 sound_bank_load_list_b6_enemy[] = { 11, -1 };
 
 u32 sound_bank_file_sizes[153] = {
-    0x200, 0x684, 0x994, 0x7B040,
-    0x3A4, 0xFB8, 0x1294, 0x12A180,
-    0x2A8, 0xCF8, 0xC1C, 0x130198,
-    0x1F0, 0x6A8, 0x904, 0xB65B0,
-    0x2E0, 0xA40, 0xCF4, 0x163750,
-    0x1A4, 0x5B8, 0x70C, 0xB3D90,
-    0x148, 0x3E8, 0x55C, 0xF5D50,
-    0x108, 0x418, 0x55C, 0x89DB8,
-    0x1A4, 0x758, 0x9DC, 0xD7898,
-    0x2D0, 0xAE8, 0xE5C, 0x251150,
-    0x168, 0x468, 0x5EC, 0xD16F8,
-    0x174, 0x498, 0x634, 0x114320,
-    0x1B0, 0x598, 0x754, 0x140A58,
-    0x2A8, 0xAB8, 0xE5C, 0x244C10,
-    0x2A8, 0x9B8, 0xD84, 0x242498,
-    0x278, 0xA98, 0xDCC, 0x190948,
-    0x1C4, 0x5F8, 0x754, 0xCFBE0,
-    0xC8, 0x248, 0x244, 0x41758,
-    0x354, 0xD18, 0x100C, 0x19F4E0,
-    0x128, 0x378, 0x4CC, 0x4E990,
-    0x354, 0xD18, 0x100C, 0x19F4E0,
-    0x128, 0x348, 0x484, 0x81BD0,
-    0x2E4, 0x948, 0xAFC, 0xDFC60,
-    0x1A0, 0x5A8, 0x70C, 0xD01E0,
-    0x414, 0xD18, 0x1294, 0x151E38,
-    0x22C, 0x7E8, 0xA24, 0x149FE0,
-    0x194, 0x688, 0x8BC, 0xFECE0,
-    0x178, 0x558, 0x6C4, 0x8BCA0,
-    0x2BC, 0x8D8, 0xC64, 0xBA3D8,
-    0x22C, 0x7E8, 0xA24, 0x149FE0,
-    0x518, 0x1148, 0x1834, 0x216A30,
-    0x22C, 0x7E8, 0xA24, 0x149FE0,
-    0x38C, 0xDE0, 0x109C, 0x168EC8,
-    0x174, 0x4B8, 0x634, 0xAF4D0,
-    0x300, 0xB68, 0xF34, 0x1EE3B0,
-    0x178, 0x4E8, 0x67C, 0x7C290,
-    0x31C, 0x978, 0xD84, 0xFFDB8,
-    0x228, 0x7D8, 0xA24, 0x184320,
-    0x0,
+    0x200, 0x684,  0x994,  0x7B040,  0x3A4, 0xFB8, 0x1294, 0x12A180, 0x2A8, 0xCF8, 0xC1C,  0x130198,
+    0x1F0, 0x6A8,  0x904,  0xB65B0,  0x2E0, 0xA40, 0xCF4,  0x163750, 0x1A4, 0x5B8, 0x70C,  0xB3D90,
+    0x148, 0x3E8,  0x55C,  0xF5D50,  0x108, 0x418, 0x55C,  0x89DB8,  0x1A4, 0x758, 0x9DC,  0xD7898,
+    0x2D0, 0xAE8,  0xE5C,  0x251150, 0x168, 0x468, 0x5EC,  0xD16F8,  0x174, 0x498, 0x634,  0x114320,
+    0x1B0, 0x598,  0x754,  0x140A58, 0x2A8, 0xAB8, 0xE5C,  0x244C10, 0x2A8, 0x9B8, 0xD84,  0x242498,
+    0x278, 0xA98,  0xDCC,  0x190948, 0x1C4, 0x5F8, 0x754,  0xCFBE0,  0xC8,  0x248, 0x244,  0x41758,
+    0x354, 0xD18,  0x100C, 0x19F4E0, 0x128, 0x378, 0x4CC,  0x4E990,  0x354, 0xD18, 0x100C, 0x19F4E0,
+    0x128, 0x348,  0x484,  0x81BD0,  0x2E4, 0x948, 0xAFC,  0xDFC60,  0x1A0, 0x5A8, 0x70C,  0xD01E0,
+    0x414, 0xD18,  0x1294, 0x151E38, 0x22C, 0x7E8, 0xA24,  0x149FE0, 0x194, 0x688, 0x8BC,  0xFECE0,
+    0x178, 0x558,  0x6C4,  0x8BCA0,  0x2BC, 0x8D8, 0xC64,  0xBA3D8,  0x22C, 0x7E8, 0xA24,  0x149FE0,
+    0x518, 0x1148, 0x1834, 0x216A30, 0x22C, 0x7E8, 0xA24,  0x149FE0, 0x38C, 0xDE0, 0x109C, 0x168EC8,
+    0x174, 0x4B8,  0x634,  0xAF4D0,  0x300, 0xB68, 0xF34,  0x1EE3B0, 0x178, 0x4E8, 0x67C,  0x7C290,
+    0x31C, 0x978,  0xD84,  0xFFDB8,  0x228, 0x7D8, 0xA24,  0x184320, 0x0,
 };
 
-const char* sound_bank_filenames[153] = {
-    sound_bank_filename_player_proj, sound_bank_filename_player_pool, sound_bank_filename_player_sdir, sound_bank_filename_player_samp,
-    sound_bank_filename_weapon_proj, sound_bank_filename_weapon_pool, sound_bank_filename_weapon_sdir, sound_bank_filename_weapon_samp,
-    sound_bank_filename_technic_proj, sound_bank_filename_technic_pool, sound_bank_filename_technic_sdir, sound_bank_filename_technic_samp,
-    sound_bank_filename_system_proj, sound_bank_filename_system_pool, sound_bank_filename_system_sdir, sound_bank_filename_system_samp,
-    sound_bank_filename_a_enemy_proj, sound_bank_filename_a_enemy_pool, sound_bank_filename_a_enemy_sdir, sound_bank_filename_a_enemy_samp,
-    sound_bank_filename_a_env_proj, sound_bank_filename_a_env_pool, sound_bank_filename_a_env_sdir, sound_bank_filename_a_env_samp,
-    sound_bank_filename_b1_enemy_proj, sound_bank_filename_b1_enemy_pool, sound_bank_filename_b1_enemy_sdir, sound_bank_filename_b1_enemy_samp,
-    sound_bank_filename_b2_enemy_proj, sound_bank_filename_b2_enemy_pool, sound_bank_filename_b2_enemy_sdir, sound_bank_filename_b2_enemy_samp,
-    sound_bank_filename_b3_enemy_proj, sound_bank_filename_b3_enemy_pool, sound_bank_filename_b3_enemy_sdir, sound_bank_filename_b3_enemy_samp,
-    sound_bank_filename_b4_enemy_proj, sound_bank_filename_b4_enemy_pool, sound_bank_filename_b4_enemy_sdir, sound_bank_filename_b4_enemy_samp,
-    sound_bank_filename_b5_enemy_proj, sound_bank_filename_b5_enemy_pool, sound_bank_filename_b5_enemy_sdir, sound_bank_filename_b5_enemy_samp,
-    sound_bank_filename_b6_enemy_proj, sound_bank_filename_b6_enemy_pool, sound_bank_filename_b6_enemy_sdir, sound_bank_filename_b6_enemy_samp,
-    sound_bank_filename_b7_enemy_proj, sound_bank_filename_b7_enemy_pool, sound_bank_filename_b7_enemy_sdir, sound_bank_filename_b7_enemy_samp,
-    sound_bank_filename_b81_enemy_proj, sound_bank_filename_b81_enemy_pool, sound_bank_filename_b81_enemy_sdir, sound_bank_filename_b81_enemy_samp,
-    sound_bank_filename_b82_enemy_proj, sound_bank_filename_b82_enemy_pool, sound_bank_filename_b82_enemy_sdir, sound_bank_filename_b82_enemy_samp,
-    sound_bank_filename_c_enemy_proj, sound_bank_filename_c_enemy_pool, sound_bank_filename_c_enemy_sdir, sound_bank_filename_c_enemy_samp,
-    sound_bank_filename_c_env_proj, sound_bank_filename_c_env_pool, sound_bank_filename_c_env_sdir, sound_bank_filename_c_env_samp,
-    sound_bank_filename_city_proj, sound_bank_filename_city_pool, sound_bank_filename_city_sdir, sound_bank_filename_city_samp,
-    sound_bank_filename_d1_enemy_proj, sound_bank_filename_d1_enemy_pool, sound_bank_filename_d1_enemy_sdir, sound_bank_filename_d1_enemy_samp,
-    sound_bank_filename_d1_env_proj, sound_bank_filename_d1_env_pool, sound_bank_filename_d1_env_sdir, sound_bank_filename_d1_env_samp,
-    sound_bank_filename_d2_enemy_proj, sound_bank_filename_d2_enemy_pool, sound_bank_filename_d2_enemy_sdir, sound_bank_filename_d2_enemy_samp,
-    sound_bank_filename_d2_env_proj, sound_bank_filename_d2_env_pool, sound_bank_filename_d2_env_sdir, sound_bank_filename_d2_env_samp,
-    sound_bank_filename_f_enemy_proj, sound_bank_filename_f_enemy_pool, sound_bank_filename_f_enemy_sdir, sound_bank_filename_f_enemy_samp,
-    sound_bank_filename_f_env_proj, sound_bank_filename_f_env_pool, sound_bank_filename_f_env_sdir, sound_bank_filename_f_env_samp,
-    sound_bank_filename_j_enemy_proj, sound_bank_filename_j_enemy_pool, sound_bank_filename_j_enemy_sdir, sound_bank_filename_j_enemy_samp,
-    sound_bank_filename_j_env_proj, sound_bank_filename_j_env_pool, sound_bank_filename_j_env_sdir, sound_bank_filename_j_env_samp,
-    sound_bank_filename_m_enemy_proj, sound_bank_filename_m_enemy_pool, sound_bank_filename_m_enemy_sdir, sound_bank_filename_m_enemy_samp,
-    sound_bank_filename_m_env_proj, sound_bank_filename_m_env_pool, sound_bank_filename_m_env_sdir, sound_bank_filename_m_env_samp,
-    sound_bank_filename_nb_enemy_proj, sound_bank_filename_nb_enemy_pool, sound_bank_filename_nb_enemy_sdir, sound_bank_filename_nb_enemy_samp,
-    sound_bank_filename_nb_env_proj, sound_bank_filename_nb_env_pool, sound_bank_filename_nb_env_sdir, sound_bank_filename_nb_env_samp,
-    sound_bank_filename_t_enemy_proj, sound_bank_filename_t_enemy_pool, sound_bank_filename_t_enemy_sdir, sound_bank_filename_t_enemy_samp,
-    sound_bank_filename_t_env_proj, sound_bank_filename_t_env_pool, sound_bank_filename_t_env_sdir, sound_bank_filename_t_env_samp,
-    sound_bank_filename_v1_enemy_proj, sound_bank_filename_v1_enemy_pool, sound_bank_filename_v1_enemy_sdir, sound_bank_filename_v1_enemy_samp,
-    sound_bank_filename_v1_env_proj, sound_bank_filename_v1_env_pool, sound_bank_filename_v1_env_sdir, sound_bank_filename_v1_env_samp,
-    sound_bank_filename_v2_enemy_proj, sound_bank_filename_v2_enemy_pool, sound_bank_filename_v2_enemy_sdir, sound_bank_filename_v2_enemy_samp,
-    sound_bank_filename_v2_env_proj, sound_bank_filename_v2_env_pool, sound_bank_filename_v2_env_sdir, sound_bank_filename_v2_env_samp,
-    sound_bank_filename_w_enemy_proj, sound_bank_filename_w_enemy_pool, sound_bank_filename_w_enemy_sdir, sound_bank_filename_w_enemy_samp,
-    sound_bank_filename_w_env_proj, sound_bank_filename_w_env_pool, sound_bank_filename_w_env_sdir, sound_bank_filename_w_env_samp,
-    sound_bank_filename_noname,
+const char *sound_bank_filenames[153] = {
+    sound_bank_filename_player_proj,    sound_bank_filename_player_pool,    sound_bank_filename_player_sdir,
+    sound_bank_filename_player_samp,    sound_bank_filename_weapon_proj,    sound_bank_filename_weapon_pool,
+    sound_bank_filename_weapon_sdir,    sound_bank_filename_weapon_samp,    sound_bank_filename_technic_proj,
+    sound_bank_filename_technic_pool,   sound_bank_filename_technic_sdir,   sound_bank_filename_technic_samp,
+    sound_bank_filename_system_proj,    sound_bank_filename_system_pool,    sound_bank_filename_system_sdir,
+    sound_bank_filename_system_samp,    sound_bank_filename_a_enemy_proj,   sound_bank_filename_a_enemy_pool,
+    sound_bank_filename_a_enemy_sdir,   sound_bank_filename_a_enemy_samp,   sound_bank_filename_a_env_proj,
+    sound_bank_filename_a_env_pool,     sound_bank_filename_a_env_sdir,     sound_bank_filename_a_env_samp,
+    sound_bank_filename_b1_enemy_proj,  sound_bank_filename_b1_enemy_pool,  sound_bank_filename_b1_enemy_sdir,
+    sound_bank_filename_b1_enemy_samp,  sound_bank_filename_b2_enemy_proj,  sound_bank_filename_b2_enemy_pool,
+    sound_bank_filename_b2_enemy_sdir,  sound_bank_filename_b2_enemy_samp,  sound_bank_filename_b3_enemy_proj,
+    sound_bank_filename_b3_enemy_pool,  sound_bank_filename_b3_enemy_sdir,  sound_bank_filename_b3_enemy_samp,
+    sound_bank_filename_b4_enemy_proj,  sound_bank_filename_b4_enemy_pool,  sound_bank_filename_b4_enemy_sdir,
+    sound_bank_filename_b4_enemy_samp,  sound_bank_filename_b5_enemy_proj,  sound_bank_filename_b5_enemy_pool,
+    sound_bank_filename_b5_enemy_sdir,  sound_bank_filename_b5_enemy_samp,  sound_bank_filename_b6_enemy_proj,
+    sound_bank_filename_b6_enemy_pool,  sound_bank_filename_b6_enemy_sdir,  sound_bank_filename_b6_enemy_samp,
+    sound_bank_filename_b7_enemy_proj,  sound_bank_filename_b7_enemy_pool,  sound_bank_filename_b7_enemy_sdir,
+    sound_bank_filename_b7_enemy_samp,  sound_bank_filename_b81_enemy_proj, sound_bank_filename_b81_enemy_pool,
+    sound_bank_filename_b81_enemy_sdir, sound_bank_filename_b81_enemy_samp, sound_bank_filename_b82_enemy_proj,
+    sound_bank_filename_b82_enemy_pool, sound_bank_filename_b82_enemy_sdir, sound_bank_filename_b82_enemy_samp,
+    sound_bank_filename_c_enemy_proj,   sound_bank_filename_c_enemy_pool,   sound_bank_filename_c_enemy_sdir,
+    sound_bank_filename_c_enemy_samp,   sound_bank_filename_c_env_proj,     sound_bank_filename_c_env_pool,
+    sound_bank_filename_c_env_sdir,     sound_bank_filename_c_env_samp,     sound_bank_filename_city_proj,
+    sound_bank_filename_city_pool,      sound_bank_filename_city_sdir,      sound_bank_filename_city_samp,
+    sound_bank_filename_d1_enemy_proj,  sound_bank_filename_d1_enemy_pool,  sound_bank_filename_d1_enemy_sdir,
+    sound_bank_filename_d1_enemy_samp,  sound_bank_filename_d1_env_proj,    sound_bank_filename_d1_env_pool,
+    sound_bank_filename_d1_env_sdir,    sound_bank_filename_d1_env_samp,    sound_bank_filename_d2_enemy_proj,
+    sound_bank_filename_d2_enemy_pool,  sound_bank_filename_d2_enemy_sdir,  sound_bank_filename_d2_enemy_samp,
+    sound_bank_filename_d2_env_proj,    sound_bank_filename_d2_env_pool,    sound_bank_filename_d2_env_sdir,
+    sound_bank_filename_d2_env_samp,    sound_bank_filename_f_enemy_proj,   sound_bank_filename_f_enemy_pool,
+    sound_bank_filename_f_enemy_sdir,   sound_bank_filename_f_enemy_samp,   sound_bank_filename_f_env_proj,
+    sound_bank_filename_f_env_pool,     sound_bank_filename_f_env_sdir,     sound_bank_filename_f_env_samp,
+    sound_bank_filename_j_enemy_proj,   sound_bank_filename_j_enemy_pool,   sound_bank_filename_j_enemy_sdir,
+    sound_bank_filename_j_enemy_samp,   sound_bank_filename_j_env_proj,     sound_bank_filename_j_env_pool,
+    sound_bank_filename_j_env_sdir,     sound_bank_filename_j_env_samp,     sound_bank_filename_m_enemy_proj,
+    sound_bank_filename_m_enemy_pool,   sound_bank_filename_m_enemy_sdir,   sound_bank_filename_m_enemy_samp,
+    sound_bank_filename_m_env_proj,     sound_bank_filename_m_env_pool,     sound_bank_filename_m_env_sdir,
+    sound_bank_filename_m_env_samp,     sound_bank_filename_nb_enemy_proj,  sound_bank_filename_nb_enemy_pool,
+    sound_bank_filename_nb_enemy_sdir,  sound_bank_filename_nb_enemy_samp,  sound_bank_filename_nb_env_proj,
+    sound_bank_filename_nb_env_pool,    sound_bank_filename_nb_env_sdir,    sound_bank_filename_nb_env_samp,
+    sound_bank_filename_t_enemy_proj,   sound_bank_filename_t_enemy_pool,   sound_bank_filename_t_enemy_sdir,
+    sound_bank_filename_t_enemy_samp,   sound_bank_filename_t_env_proj,     sound_bank_filename_t_env_pool,
+    sound_bank_filename_t_env_sdir,     sound_bank_filename_t_env_samp,     sound_bank_filename_v1_enemy_proj,
+    sound_bank_filename_v1_enemy_pool,  sound_bank_filename_v1_enemy_sdir,  sound_bank_filename_v1_enemy_samp,
+    sound_bank_filename_v1_env_proj,    sound_bank_filename_v1_env_pool,    sound_bank_filename_v1_env_sdir,
+    sound_bank_filename_v1_env_samp,    sound_bank_filename_v2_enemy_proj,  sound_bank_filename_v2_enemy_pool,
+    sound_bank_filename_v2_enemy_sdir,  sound_bank_filename_v2_enemy_samp,  sound_bank_filename_v2_env_proj,
+    sound_bank_filename_v2_env_pool,    sound_bank_filename_v2_env_sdir,    sound_bank_filename_v2_env_samp,
+    sound_bank_filename_w_enemy_proj,   sound_bank_filename_w_enemy_pool,   sound_bank_filename_w_enemy_sdir,
+    sound_bank_filename_w_enemy_samp,   sound_bank_filename_w_env_proj,     sound_bank_filename_w_env_pool,
+    sound_bank_filename_w_env_sdir,     sound_bank_filename_w_env_samp,     sound_bank_filename_noname,
 };
 
 u16 sound_bank_file_crc16[152] = {
-    0x526D, 0x59A2, 0x2B29, 0x7BED, 0x9EF6, 0x66C5, 0x7BCE, 0x28F2,
-    0x4E6B, 0xDB7E, 0xDD99, 0xF77B, 0x06AB, 0x7A22, 0xBA6D, 0x5540,
-    0xBC16, 0x4DF0, 0xA5E2, 0x36B1, 0xFFB4, 0x163B, 0x6AB5, 0xF364,
-    0x75B2, 0x378E, 0xD0F1, 0x5145, 0x172F, 0xAAB0, 0x925C, 0x88DD,
-    0x59A8, 0xB848, 0x6BEA, 0x3233, 0xC491, 0xFC36, 0x71C2, 0xCFC9,
-    0xD7C8, 0xE901, 0xE3CB, 0xD0A2, 0x7D81, 0xA391, 0xE7CF, 0x2B13,
-    0xF6CB, 0xE590, 0xD07A, 0xF8CB, 0xBEA5, 0xEB4F, 0x1E5E, 0x7A24,
-    0x859E, 0x4962, 0xC3C2, 0x93C4, 0x3957, 0xBCB9, 0x5D3C, 0x53E7,
-    0xDA66, 0x3A61, 0x84A8, 0xD12C, 0x2DF9, 0xDE89, 0x0965, 0x6920,
-    0x8F31, 0x66C5, 0xA890, 0xBF6D, 0xD73A, 0x0B8F, 0x990C, 0x67F2,
-    0xC4FA, 0x66C5, 0xA890, 0xBF6D, 0xFB0C, 0xB7BC, 0x372B, 0xCCF1,
-    0x0475, 0x6B4E, 0x60D9, 0xCD22, 0x9D4F, 0xBE45, 0x01BB, 0xE70F,
-    0x38E0, 0x471C, 0xC6B9, 0xCE1F, 0x6025, 0xD873, 0x0F39, 0x868B,
-    0x70D0, 0xF40A, 0x4E4B, 0x7C47, 0xA0E4, 0xE2C4, 0xE8A3, 0x3409,
-    0x0169, 0xD025, 0xA0CD, 0xAB1B, 0xDA1A, 0xD873, 0x0F39, 0x868B,
-    0x7160, 0x6829, 0xEBC0, 0xB4B5, 0xC60B, 0xD873, 0x0F39, 0x868B,
-    0xB9BF, 0x176F, 0xDC0F, 0x9ADB, 0xE23D, 0x16FA, 0xD8A0, 0xF046,
-    0x9BEC, 0x3215, 0xF801, 0xE139, 0x3FB9, 0x5819, 0xD53F, 0x6407,
-    0x35D4, 0xF385, 0xBE91, 0x6616, 0xF128, 0xE8D4, 0x044A, 0xDC83,
+    0x526D, 0x59A2, 0x2B29, 0x7BED, 0x9EF6, 0x66C5, 0x7BCE, 0x28F2, 0x4E6B, 0xDB7E, 0xDD99, 0xF77B, 0x06AB, 0x7A22,
+    0xBA6D, 0x5540, 0xBC16, 0x4DF0, 0xA5E2, 0x36B1, 0xFFB4, 0x163B, 0x6AB5, 0xF364, 0x75B2, 0x378E, 0xD0F1, 0x5145,
+    0x172F, 0xAAB0, 0x925C, 0x88DD, 0x59A8, 0xB848, 0x6BEA, 0x3233, 0xC491, 0xFC36, 0x71C2, 0xCFC9, 0xD7C8, 0xE901,
+    0xE3CB, 0xD0A2, 0x7D81, 0xA391, 0xE7CF, 0x2B13, 0xF6CB, 0xE590, 0xD07A, 0xF8CB, 0xBEA5, 0xEB4F, 0x1E5E, 0x7A24,
+    0x859E, 0x4962, 0xC3C2, 0x93C4, 0x3957, 0xBCB9, 0x5D3C, 0x53E7, 0xDA66, 0x3A61, 0x84A8, 0xD12C, 0x2DF9, 0xDE89,
+    0x0965, 0x6920, 0x8F31, 0x66C5, 0xA890, 0xBF6D, 0xD73A, 0x0B8F, 0x990C, 0x67F2, 0xC4FA, 0x66C5, 0xA890, 0xBF6D,
+    0xFB0C, 0xB7BC, 0x372B, 0xCCF1, 0x0475, 0x6B4E, 0x60D9, 0xCD22, 0x9D4F, 0xBE45, 0x01BB, 0xE70F, 0x38E0, 0x471C,
+    0xC6B9, 0xCE1F, 0x6025, 0xD873, 0x0F39, 0x868B, 0x70D0, 0xF40A, 0x4E4B, 0x7C47, 0xA0E4, 0xE2C4, 0xE8A3, 0x3409,
+    0x0169, 0xD025, 0xA0CD, 0xAB1B, 0xDA1A, 0xD873, 0x0F39, 0x868B, 0x7160, 0x6829, 0xEBC0, 0xB4B5, 0xC60B, 0xD873,
+    0x0F39, 0x868B, 0xB9BF, 0x176F, 0xDC0F, 0x9ADB, 0xE23D, 0x16FA, 0xD8A0, 0xF046, 0x9BEC, 0x3215, 0xF801, 0xE139,
+    0x3FB9, 0x5819, 0xD53F, 0x6407, 0x35D4, 0xF385, 0xBE91, 0x6616, 0xF128, 0xE8D4, 0x044A, 0xDC83,
 };
 
 __declspec(section ".data") SoundEffectRange sound_effect_range_player = { 0x0, 0x21 };
@@ -375,70 +353,21 @@ SoundEffectBankRoutes sound_effect_bank_range_routes = {
         0,
     },
     {
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        &sound_effect_range_b82_enemy,
-        0,
-        0,
-        0,
-        0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, &sound_effect_range_b82_enemy, 0, 0, 0, 0,
     },
 };
 
 u16 sound_bank_file_indices[38][4] = {
-    { 0, 1, 2, 3 },
-    { 4, 5, 6, 7 },
-    { 8, 9, 10, 11 },
-    { 12, 13, 14, 15 },
-    { 16, 17, 18, 19 },
-    { 20, 21, 22, 23 },
-    { 24, 25, 26, 27 },
-    { 28, 29, 30, 31 },
-    { 32, 33, 34, 35 },
-    { 36, 37, 38, 39 },
-    { 40, 41, 42, 43 },
-    { 44, 45, 46, 47 },
-    { 48, 49, 50, 51 },
-    { 52, 53, 54, 55 },
-    { 56, 57, 58, 59 },
-    { 60, 61, 62, 63 },
-    { 64, 65, 66, 67 },
-    { 68, 69, 70, 71 },
-    { 72, 73, 74, 75 },
-    { 76, 77, 78, 79 },
-    { 80, 81, 82, 83 },
-    { 84, 85, 86, 87 },
-    { 88, 89, 90, 91 },
-    { 92, 93, 94, 95 },
-    { 96, 97, 98, 99 },
-    { 100, 101, 102, 103 },
-    { 104, 105, 106, 107 },
-    { 108, 109, 110, 111 },
-    { 112, 113, 114, 115 },
-    { 116, 117, 118, 119 },
-    { 120, 121, 122, 123 },
-    { 124, 125, 126, 127 },
-    { 128, 129, 130, 131 },
-    { 132, 133, 134, 135 },
-    { 136, 137, 138, 139 },
-    { 140, 141, 142, 143 },
-    { 144, 145, 146, 147 },
-    { 148, 149, 150, 151 },
+    { 0, 1, 2, 3 },         { 4, 5, 6, 7 },         { 8, 9, 10, 11 },       { 12, 13, 14, 15 },
+    { 16, 17, 18, 19 },     { 20, 21, 22, 23 },     { 24, 25, 26, 27 },     { 28, 29, 30, 31 },
+    { 32, 33, 34, 35 },     { 36, 37, 38, 39 },     { 40, 41, 42, 43 },     { 44, 45, 46, 47 },
+    { 48, 49, 50, 51 },     { 52, 53, 54, 55 },     { 56, 57, 58, 59 },     { 60, 61, 62, 63 },
+    { 64, 65, 66, 67 },     { 68, 69, 70, 71 },     { 72, 73, 74, 75 },     { 76, 77, 78, 79 },
+    { 80, 81, 82, 83 },     { 84, 85, 86, 87 },     { 88, 89, 90, 91 },     { 92, 93, 94, 95 },
+    { 96, 97, 98, 99 },     { 100, 101, 102, 103 }, { 104, 105, 106, 107 }, { 108, 109, 110, 111 },
+    { 112, 113, 114, 115 }, { 116, 117, 118, 119 }, { 120, 121, 122, 123 }, { 124, 125, 126, 127 },
+    { 128, 129, 130, 131 }, { 132, 133, 134, 135 }, { 136, 137, 138, 139 }, { 140, 141, 142, 143 },
+    { 144, 145, 146, 147 }, { 148, 149, 150, 151 },
 };
 
 __declspec(section ".data") s16 sound_bank_load_list_common[] = { 0, 1, 2, 3, -1 };
@@ -456,37 +385,23 @@ __declspec(section ".data") s16 sound_bank_load_list_b81_enemy_b82_enemy[] = { 1
 __declspec(section ".data") s16 sound_bank_load_list_nb_enemy_nb_env[] = { 28, 29, -1 };
 __declspec(section ".data") s16 sound_bank_load_list_t_enemy_t_env[] = { 30, 31, -1 };
 
-s16* sound_bank_load_routes[22] = {
-    sound_bank_load_list_common,
-    sound_bank_load_list_city,
-    sound_bank_load_list_f_enemy_f_env,
-    sound_bank_load_list_b1_enemy,
-    sound_bank_load_list_c_enemy_c_env,
-    sound_bank_load_list_b2_enemy,
-    sound_bank_load_list_m_enemy_m_env,
-    sound_bank_load_list_b3_enemy,
-    sound_bank_load_list_a_enemy_a_env,
-    sound_bank_load_list_b4_enemy,
-    sound_bank_load_list_d1_enemy_d1_env,
-    sound_bank_load_list_d2_enemy_d2_env,
-    sound_bank_load_list_j_enemy_j_env,
-    sound_bank_load_list_b7_enemy,
-    sound_bank_load_list_v1_enemy_v1_env,
-    sound_bank_load_list_v2_enemy_v2_env,
-    sound_bank_load_list_w_enemy_w_env,
-    sound_bank_load_list_b81_enemy_b82_enemy,
-    sound_bank_load_list_b5_enemy,
-    sound_bank_load_list_nb_enemy_nb_env,
-    sound_bank_load_list_t_enemy_t_env,
-    sound_bank_load_list_b6_enemy,
+s16 *sound_bank_load_routes[22] = {
+    sound_bank_load_list_common,          sound_bank_load_list_city,
+    sound_bank_load_list_f_enemy_f_env,   sound_bank_load_list_b1_enemy,
+    sound_bank_load_list_c_enemy_c_env,   sound_bank_load_list_b2_enemy,
+    sound_bank_load_list_m_enemy_m_env,   sound_bank_load_list_b3_enemy,
+    sound_bank_load_list_a_enemy_a_env,   sound_bank_load_list_b4_enemy,
+    sound_bank_load_list_d1_enemy_d1_env, sound_bank_load_list_d2_enemy_d2_env,
+    sound_bank_load_list_j_enemy_j_env,   sound_bank_load_list_b7_enemy,
+    sound_bank_load_list_v1_enemy_v1_env, sound_bank_load_list_v2_enemy_v2_env,
+    sound_bank_load_list_w_enemy_w_env,   sound_bank_load_list_b81_enemy_b82_enemy,
+    sound_bank_load_list_b5_enemy,        sound_bank_load_list_nb_enemy_nb_env,
+    sound_bank_load_list_t_enemy_t_env,   sound_bank_load_list_b6_enemy,
 };
 
 u16 sound_bank_group_ids[38] = {
-    0, 1, 2, 5, 15, 16, 6, 10,
-    14, 17, 30, 33, 23, 36, 37, 8,
-    9, 11, 18, 19, 21, 20, 3, 4,
-    22, 7, 12, 13, 35, 34, 32, 31,
-    24, 25, 26, 27, 28, 29,
+    0,  1,  2,  5, 15, 16, 6, 10, 14, 17, 30, 33, 23, 36, 37, 8,  9,  11, 18,
+    19, 21, 20, 3, 4,  22, 7, 12, 13, 35, 34, 32, 31, 24, 25, 26, 27, 28, 29,
 };
 }
 #include "pso/audio/SoundControlState.h"
@@ -506,9 +421,9 @@ u16 sound_bank_group_ids[38] = {
 #include "ArrayCount.h"
 
 SoundRequestVoice sound_request_voices[40];
-u8 sound_bin_data[600];     // contents of SOUND.BIN (read by init_sound_aux_effects)
-void *musyx_sdir_buffers[39];    // MusyX sdir buffers per sound bank (inferred)
-u16 calculate_crc16_ccitt(const u8* bytes, s32 count);
+u8 sound_bin_data[600];       // contents of SOUND.BIN (read by init_sound_aux_effects)
+void *musyx_sdir_buffers[39]; // MusyX sdir buffers per sound bank (inferred)
+u16 calculate_crc16_ccitt(const u8 *bytes, s32 count);
 
 u16 update_crc16_ccitt(u16 crc, u8 c) {
     s32 i;
@@ -523,7 +438,7 @@ u16 update_crc16_ccitt(u16 crc, u8 c) {
     return r;
 }
 
-u16 calculate_crc16_ccitt(const u8* bytes, s32 count) {
+u16 calculate_crc16_ccitt(const u8 *bytes, s32 count) {
     u16 crc = 0;
     while (count-- > 0) {
         crc = update_crc16_ccitt(crc, *bytes);
@@ -552,7 +467,6 @@ SoundControlState::~SoundControlState() {
     f290 = 0;
     group_state = -1;
 }
-
 
 s32 SoundControlState::validate_and_set_selection(s32 bank) {
     if ((bank < 0) || (bank >= 22)) {
@@ -670,8 +584,7 @@ s32 SoundControlState::init_sound_aux_effects() {
     chorus.period = 500;
     sndAuxCallbackPrepareReverbHI(&reverb);
     sndAuxCallbackPrepareChorus(&chorus);
-    sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &reverb, 0xFF, 0, sndAuxCallbackChorus, &chorus, 0xFF,
-                                 0);
+    sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &reverb, 0xFF, 0, sndAuxCallbackChorus, &chorus, 0xFF, 0);
     memset(musyx_sdir_buffers, 0, 38 * sizeof(void *));
     for (i = 0; i < ARRAY_COUNT(sound_bank_file_indices); i++) {
         size = (sound_bank_file_sizes[sound_bank_file_indices[i][2]] + 0x7FF) & ~0x7FF;
@@ -721,12 +634,14 @@ s32 SoundControlState::update_sound_frame() {
     }
     n = 0;
     for (i = 0; i < ARRAY_COUNT(sound_request_voices); i++) {
-        if (sound_request_voices[i].state != 3 && sound_request_voices[i].index == 6 && sound_request_voices[i].index == 25) {
+        if (sound_request_voices[i].state != 3 && sound_request_voices[i].index == 6 &&
+            sound_request_voices[i].index == 25) {
             n++;
         }
     }
     for (i = 0; i < ARRAY_COUNT(sound_request_voices); i++) {
-        if (sound_request_voices[i].state != 3 && !(sound_request_voices[i].index == 6 && sound_request_voices[i].index == 25)) {
+        if (sound_request_voices[i].state != 3 &&
+            !(sound_request_voices[i].index == 6 && sound_request_voices[i].index == 25)) {
             for (j = 0; j < n; j++) {
             }
         }
@@ -735,7 +650,9 @@ s32 SoundControlState::update_sound_frame() {
     return 0;
 }
 
-int SoundControlState::sound_retrace_stub() { return 0; }
+int SoundControlState::sound_retrace_stub() {
+    return 0;
+}
 
 s32 SoundControlState::start_sound_bank_load(int id) {
     s32 i;
@@ -857,43 +774,43 @@ void SoundControlState::update_sound_bank_load() {
         }
     }
     if (errors == 0 && active != 0 && active == done) {
-    for (j = 0; j < ARRAY_COUNT(bank_file_handles); j++) {
-        if (bank_file_handles[j] != NULL) {
-            ADXF_Close(bank_file_handles[j]);
-            bank_file_handles[j] = NULL;
+        for (j = 0; j < ARRAY_COUNT(bank_file_handles); j++) {
+            if (bank_file_handles[j] != NULL) {
+                ADXF_Close(bank_file_handles[j]);
+                bank_file_handles[j] = NULL;
+            }
         }
-    }
-    clear_player_slot_tables(-1);
-    id = route[route_pos];
-    for (i = 0; i < 4; i++) {
-        file = ents[id].file_index[i];
-        crc = calculate_crc16_ccitt((const u8 *)ents[id].file_data[i], sound_bank_file_sizes[file]);
-        if (crc != sound_bank_file_crc16[file]) {
+        clear_player_slot_tables(-1);
+        id = route[route_pos];
+        for (i = 0; i < 4; i++) {
+            file = ents[id].file_index[i];
+            crc = calculate_crc16_ccitt((const u8 *)ents[id].file_data[i], sound_bank_file_sizes[file]);
+            if (crc != sound_bank_file_crc16[file]) {
+                return;
+            }
+        }
+        sndPushGroup(ents[id].file_data[0], sound_bank_group_ids[id], ents[id].file_data[3],
+                     musyx_sdir_buffers[ents[id].file_index[2] / 4], ents[id].file_data[1]);
+        stack[depth + 1] = id;
+        depth++;
+        if (ents[id].file_data[3] != 0) {
+            xfree(ents[id].file_data[3]);
+            ents[id].file_data[3] = 0;
+        }
+        route_pos++;
+        if (route[route_pos] >= 0) {
+            start_sound_bank_load(route[route_pos]);
             return;
         }
-    }
-    sndPushGroup(ents[id].file_data[0], sound_bank_group_ids[id], ents[id].file_data[3],
-                 musyx_sdir_buffers[ents[id].file_index[2] / 4], ents[id].file_data[1]);
-    stack[depth + 1] = id;
-    depth++;
-    if (ents[id].file_data[3] != 0) {
-        xfree(ents[id].file_data[3]);
-        ents[id].file_data[3] = 0;
-    }
-    route_pos++;
-    if (route[route_pos] >= 0) {
-        start_sound_bank_load(route[route_pos]);
-        return;
-    }
-    group_state = next_group_state;
-    route = NULL;
-    route_pos = -1;
-    load_state = 1;
+        group_state = next_group_state;
+        route = NULL;
+        route_pos = -1;
+        load_state = 1;
     }
 }
 
 s32 SoundControlState::is_ready() {
-    return (u8) (load_state == 1);
+    return (u8)(load_state == 1);
 }
 
 #pragma push
@@ -911,22 +828,36 @@ s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 
         case 0:
         case 1:
         case 2:
-        case 5:
-            { s32 off = bank * 4; u8 *a = t + 0x728; r = *(ResolveSoundEffectBankRange **)(a + off); }
-            break;
+        case 5: {
+            s32 off = bank * 4;
+            u8 *a = t + 0x728;
+            r = *(ResolveSoundEffectBankRange **)(a + off);
+        } break;
         case 3:
             if (owner->group_state >= 0 && owner->group_state < 22) {
-                { s32 off = owner->group_state * 4; u8 *a = t + 0x744; r = *(ResolveSoundEffectBankRange **)(a + off); }
+                {
+                    s32 off = owner->group_state * 4;
+                    u8 *a = t + 0x744;
+                    r = *(ResolveSoundEffectBankRange **)(a + off);
+                }
             }
             break;
         case 4:
             if (owner->group_state >= 0 && owner->group_state < 22) {
-                { s32 off = owner->group_state * 4; u8 *a = t + 0x79C; r = *(ResolveSoundEffectBankRange **)(a + off); }
+                {
+                    s32 off = owner->group_state * 4;
+                    u8 *a = t + 0x79C;
+                    r = *(ResolveSoundEffectBankRange **)(a + off);
+                }
             }
             break;
         case 6:
             if (owner->group_state >= 0 && owner->group_state < 22) {
-                { s32 off = owner->group_state * 4; u8 *a = t + 0x7F4; r = *(ResolveSoundEffectBankRange **)(a + off); }
+                {
+                    s32 off = owner->group_state * 4;
+                    u8 *a = t + 0x7F4;
+                    r = *(ResolveSoundEffectBankRange **)(a + off);
+                }
             }
             break;
         }
@@ -937,6 +868,7 @@ s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 
     }
     return result;
 }
+
 #pragma pop
 #pragma push
 #pragma opt_common_subs on
@@ -976,7 +908,8 @@ s32 alloc_looping_sound_slot(u32 id, const void *actor, const Vec *position, s32
     for (i = 0; i < 32; i++) {
         if ((sound_request_voices[i].state == -1 || sound_request_voices[i].state == 1) &&
             sound_request_voices[i].kind == 0 && (s32)(id >> 16) == sound_request_voices[i].bank &&
-            (s32)(id & 0xFFFF) == sound_request_voices[i].index && reinterpret_cast<saddr>(actor) == reinterpret_cast<saddr>(sound_request_voices[i].actor) &&
+            (s32)(id & 0xFFFF) == sound_request_voices[i].index &&
+            reinterpret_cast<saddr>(actor) == reinterpret_cast<saddr>(sound_request_voices[i].actor) &&
             (sound_request_voices[i].flags & 1)) {
             sound_request_voice_set_refresh(&sound_request_voices[i]);
             sound_request_voices[i].position = position;
@@ -1000,6 +933,7 @@ found:
     sound_request_voices[i].refresh = 5;
     return i;
 }
+
 #pragma pop
 
 #pragma push
@@ -1015,17 +949,18 @@ void set_sound_slot_pitch(s32 slot, s32 pitch, s32 duration) {
 }
 
 void fade_out_sound_slot(s32 slot, s32 step) {
-    if (slot < 0 || slot >= 32) return;
+    if (slot < 0 || slot >= 32)
+        return;
     start_voice_fade(&sound_request_voices[slot], step);
 }
 
 s32 get_sound_voice_state(s32 voice) {
-  if ((voice >= 0) && (voice < ARRAY_COUNT(sound_request_voices)))
-  {
-    return sound_request_voices[voice].state;
-  }
-  return -9;
+    if ((voice >= 0) && (voice < ARRAY_COUNT(sound_request_voices))) {
+        return sound_request_voices[voice].state;
+    }
+    return -9;
 }
+
 #pragma pop
 
 void SoundControlState::set_reverb_level(f32 level) {
@@ -1057,13 +992,22 @@ void SoundControlState::set_output_mode(s32 mode) {
         return;
     }
 }
-void SoundControlState::set_voice_volume_adjustment(s32 adjustment) { voice_volume_adjustment = adjustment; }
-s32 SoundControlState::get_voice_volume_adjustment() { return voice_volume_adjustment; }
 
-f32 SoundControlState::get_surround_scale() { return surround_scale; }
+void SoundControlState::set_voice_volume_adjustment(s32 adjustment) {
+    voice_volume_adjustment = adjustment;
+}
+
+s32 SoundControlState::get_voice_volume_adjustment() {
+    return voice_volume_adjustment;
+}
+
+f32 SoundControlState::get_surround_scale() {
+    return surround_scale;
+}
 
 void set_sound_slot_special_scale(s32 slot, f32 scale) {
-    if (slot < 0 || slot >= 32) return;
+    if (slot < 0 || slot >= 32)
+        return;
     sound_request_voices[slot].clamp_reverb(scale);
 }
 
@@ -1108,6 +1052,6 @@ void SoundControlState::set_stream_mix(AdxtPlayer *tracks, s32 vol, s32 pan, s32
         span = 0;
     }
     if (adxt_get_stat(tracks) == 3) {
-        sndStreamMixParameter(adx_ui_bridge_get_stream_id(tracks, 0), (u8) vol, (u8) pan, (u8) span, (u8) fxvol);
+        sndStreamMixParameter(adx_ui_bridge_get_stream_id(tracks, 0), (u8)vol, (u8)pan, (u8)span, (u8)fxvol);
     }
 }

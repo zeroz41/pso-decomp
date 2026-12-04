@@ -50,6 +50,7 @@ TObjBoss2RaftSplash::TObjBoss2RaftSplash(TObject *parent, const Vec *position, c
     VecCopy(&splash_offset, offset);
     step = speed;
 }
+
 TObjBoss2RaftSplash::~TObjBoss2RaftSplash() {}
 
 void TObjBoss2RaftSplash::run_task() {

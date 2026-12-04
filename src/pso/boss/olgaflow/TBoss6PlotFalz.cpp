@@ -34,7 +34,6 @@
 #include "pso/system/vector.h"
 #include <ginja/GinjaDrawUtil.h>
 
-
 #include "pso/object/base/TObjMotion.h"
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -81,7 +80,6 @@ extern BmlResourceDescriptor boss6_plot_falz_resource_descriptor;
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
-
 s32 TBoss6PlotFalz::is_phase_reached() {
     TBoss6PlotFalz *p = TBoss6PlotFalz::instance;
     if (!p) {
@@ -91,7 +89,7 @@ s32 TBoss6PlotFalz::is_phase_reached() {
 }
 
 s32 TBoss6PlotFalz::is_flag_set() {
-    return (u8)((u8) (TBoss6PlotFalz::instance != 0));
+    return (u8)((u8)(TBoss6PlotFalz::instance != 0));
 }
 
 s32 TBoss6PlotFalz::get_next_point(s16 *set_index_out, u16 *entity_id_out) {
@@ -113,7 +111,10 @@ s32 TBoss6PlotFalz::count_free_child_ids() {
     return 509 - n;
 }
 
-void TBoss6PlotFalz::reset_child_ids() { next_child_index = 1; }
+void TBoss6PlotFalz::reset_child_ids() {
+    next_child_index = 1;
+}
+
 s32 TBoss6PlotFalz::is_online_or_split_screen() {
     s32 result;
 
@@ -121,94 +122,46 @@ s32 TBoss6PlotFalz::is_online_or_split_screen() {
     if ((get_main_phase() == MAIN_PHASE_ONLINE) || is_split_screen()) {
         result = 1;
     }
-    return (u8) result;
+    return (u8)result;
 }
-int TBoss6PlotFalz::is_ready() { return 0; }
 
+int TBoss6PlotFalz::is_ready() {
+    return 0;
+}
 
 const char *boss06_plotfalz_dat_model_names[15] = {
-    "bossgc_laser.nj",
-    "bossgc_pf_mag.nj",
-    "bossgc_pf01_kirai.nj",
-    "bossgc_pf01_leg.nj",
-    "bossgc_pf02_body.nj",
-    "bossgc_pf02l_body.nj",
-    "bssgc_pf01_body.nj",
-    "flow_body.nj",
-    "flow_dark_body.nj",
-    "flow_sord.nj",
-    "flowen_aa_t_ok_head.nj",
-    "flowen_az_t_body.nj",
-    "op_flow_mark.nj",
-    "wxmS02_k_m_sp_rbuki.nj",
-    NULL,
+    "bossgc_laser.nj",    "bossgc_pf_mag.nj",       "bossgc_pf01_kirai.nj",
+    "bossgc_pf01_leg.nj", "bossgc_pf02_body.nj",    "bossgc_pf02l_body.nj",
+    "bssgc_pf01_body.nj", "flow_body.nj",           "flow_dark_body.nj",
+    "flow_sord.nj",       "flowen_aa_t_ok_head.nj", "flowen_az_t_body.nj",
+    "op_flow_mark.nj",    "wxmS02_k_m_sp_rbuki.nj", NULL,
 };
 const char *boss06_plotfalz_dat_motion_names[63] = {
-    "appear_bossgc_pf01_kirai.njm",
-    "bouend_bossgc_pf02_body.njm",
-    "bousou_bossgc_pf02_body.njm",
-    "dead_bossgc_pf_mag.njm",
-    "dead_bossgc_pf01_leg.njm",
-    "dead_bssgc_pf01_body.njm",
-    "dpb_bossgc_pf02_body.njm",
-    "end_bossgc_pf02_body.njm",
-    "flow_dark_body.njm",
-    "flowend1_flow_body.njm",
-    "flowend1_flow_sord.njm",
-    "flowend2_flow_body.njm",
-    "fukatu_bossgc_pf_mag.njm",
-    "grdwait_bossgc_pf01_leg.njm",
-    "grdwait_bssgc_pf01_body.njm",
-    "hoe_bssgc_pf01_body.njm",
-    "jump_bossgc_pf02_body.njm",
-    "jyut_a_bssgc_pf01_body.njm",
-    "jyut_b_bssgc_pf01_body.njm",
-    "jyut_c_bssgc_pf01_body.njm",
-    "jyut_d_bssgc_pf01_body.njm",
-    "jyut_e_bssgc_pf01_body.njm",
-    "kakusan_bssgc_pf01_body.njm",
-    "kakuside_bssgc_pf01_body.njm",
-    "kamae_bossgc_pf02_body.njm",
-    "kaming_bossgc_pf02_body.njm",
-    "kiri1_bossgc_pf02_body.njm",
-    "kiri2_bossgc_pf02_body.njm",
-    "kiri3_bossgc_pf02_body.njm",
-    "land_bossgc_pf01_leg.njm",
-    "land_bssgc_pf01_body.njm",
-    "op_bossgc_pf01_leg.njm",
-    "op_bossgc_pf02_body.njm",
-    "op_bssgc_pf01_body.njm",
-    "op_op_flow_mark.njm",
-    "op3_bossgc_pf01_leg.njm",
-    "op3_bssgc_pf01_body.njm",
-    "roll_bossgc_pf01_leg.njm",
-    "roll_bssgc_pf01_body.njm",
-    "sarch_bossgc_pf02_body.njm",
-    "sidetoup_bossgc_pf01_leg.njm",
-    "sidetoup_bssgc_pf01_body.njm",
-    "skwait2_bossgc_pf01_leg.njm",
-    "skysd_bssgc_pf01_body.njm",
-    "skywait_bossgc_pf01_leg.njm",
-    "skywait_bssgc_pf01_body.njm",
-    "sodatk_bssgc_pf01_body.njm",
-    "takeoff_bossgc_pf01_leg.njm",
-    "takeoff_bssgc_pf01_body.njm",
-    "tame_bossgc_pf_mag.njm",
-    "tinmoku_bossgc_pf_mag.njm",
-    "tlatk_bossgc_pf01_leg.njm",
-    "tlatk_bssgc_pf01_body.njm",
-    "uptoside_bssgc_pf01_body.njm",
-    "wait_bossgc_pf_mag.njm",
-    "wait_bossgc_pf02_body.njm",
-    "waitside_bssgc_pf01_body.njm",
-    "waitvsk_bossgc_pf02_body.njm",
-    "walk_bossgc_pf02_body.njm",
-    "walkgd_bossgc_pf02_body.njm",
-    "walkvsk_bossgc_pf02_body.njm",
-    "wxmS02_k_m_sp_rbuki.njm",
-    NULL,
+    "appear_bossgc_pf01_kirai.njm", "bouend_bossgc_pf02_body.njm",  "bousou_bossgc_pf02_body.njm",
+    "dead_bossgc_pf_mag.njm",       "dead_bossgc_pf01_leg.njm",     "dead_bssgc_pf01_body.njm",
+    "dpb_bossgc_pf02_body.njm",     "end_bossgc_pf02_body.njm",     "flow_dark_body.njm",
+    "flowend1_flow_body.njm",       "flowend1_flow_sord.njm",       "flowend2_flow_body.njm",
+    "fukatu_bossgc_pf_mag.njm",     "grdwait_bossgc_pf01_leg.njm",  "grdwait_bssgc_pf01_body.njm",
+    "hoe_bssgc_pf01_body.njm",      "jump_bossgc_pf02_body.njm",    "jyut_a_bssgc_pf01_body.njm",
+    "jyut_b_bssgc_pf01_body.njm",   "jyut_c_bssgc_pf01_body.njm",   "jyut_d_bssgc_pf01_body.njm",
+    "jyut_e_bssgc_pf01_body.njm",   "kakusan_bssgc_pf01_body.njm",  "kakuside_bssgc_pf01_body.njm",
+    "kamae_bossgc_pf02_body.njm",   "kaming_bossgc_pf02_body.njm",  "kiri1_bossgc_pf02_body.njm",
+    "kiri2_bossgc_pf02_body.njm",   "kiri3_bossgc_pf02_body.njm",   "land_bossgc_pf01_leg.njm",
+    "land_bssgc_pf01_body.njm",     "op_bossgc_pf01_leg.njm",       "op_bossgc_pf02_body.njm",
+    "op_bssgc_pf01_body.njm",       "op_op_flow_mark.njm",          "op3_bossgc_pf01_leg.njm",
+    "op3_bssgc_pf01_body.njm",      "roll_bossgc_pf01_leg.njm",     "roll_bssgc_pf01_body.njm",
+    "sarch_bossgc_pf02_body.njm",   "sidetoup_bossgc_pf01_leg.njm", "sidetoup_bssgc_pf01_body.njm",
+    "skwait2_bossgc_pf01_leg.njm",  "skysd_bssgc_pf01_body.njm",    "skywait_bossgc_pf01_leg.njm",
+    "skywait_bssgc_pf01_body.njm",  "sodatk_bssgc_pf01_body.njm",   "takeoff_bossgc_pf01_leg.njm",
+    "takeoff_bssgc_pf01_body.njm",  "tame_bossgc_pf_mag.njm",       "tinmoku_bossgc_pf_mag.njm",
+    "tlatk_bossgc_pf01_leg.njm",    "tlatk_bssgc_pf01_body.njm",    "uptoside_bssgc_pf01_body.njm",
+    "wait_bossgc_pf_mag.njm",       "wait_bossgc_pf02_body.njm",    "waitside_bssgc_pf01_body.njm",
+    "waitvsk_bossgc_pf02_body.njm", "walk_bossgc_pf02_body.njm",    "walkgd_bossgc_pf02_body.njm",
+    "walkvsk_bossgc_pf02_body.njm", "wxmS02_k_m_sp_rbuki.njm",      NULL,
 };
-BmlResourceDescriptor boss6_plot_falz_resource_descriptor = { "boss06_plotfalz_dat.bml", boss06_plotfalz_dat_model_names, boss06_plotfalz_dat_motion_names, 14, 62 };
+BmlResourceDescriptor boss6_plot_falz_resource_descriptor = { "boss06_plotfalz_dat.bml",
+                                                              boss06_plotfalz_dat_model_names,
+                                                              boss06_plotfalz_dat_motion_names, 14, 62 };
 const char *TBoss6PlotFalz::name = "TBoss6PlotFalz";
 f32 TBoss6PlotFalz::fade_amount = -1.0f;
 // warp_nearby_players carries players within 150 of warp_origin to the same offset from the
@@ -224,6 +177,7 @@ extern "C" {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss6PlotFalz::update_random_shake() {
     if (shake_active != 0) {
         s32 n = shake_timer - 1;
@@ -234,6 +188,7 @@ void TBoss6PlotFalz::update_random_shake() {
         }
     }
 }
+
 #pragma pop
 
 s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
@@ -258,7 +213,8 @@ s32 TBoss6PlotFalz::damage_player_hp(u16 client, u32 damage) {
 }
 
 u16 TBoss6PlotFalz::get_sorted_player(s32 i) {
-    if (i < 0 || i >= 4) return NO_ENTITY_ID;
+    if (i < 0 || i >= 4)
+        return NO_ENTITY_ID;
     return boss6_plot_falz_player_order_table[i];
 }
 
@@ -327,7 +283,6 @@ s32 TBoss6PlotFalz::is_active(TObjPlayer *player) {
     return 0;
 }
 
-
 s32 TBoss6PlotFalz::is_in_olga_flow_area(TObjPlayer *player) {
     if (player == NULL || player->get_area() != AREA_OLGA_FLOW) {
         return 0;
@@ -335,11 +290,10 @@ s32 TBoss6PlotFalz::is_in_olga_flow_area(TObjPlayer *player) {
     return 1;
 }
 
-
 void TBoss6PlotFalz::run_phase_action() {
     TBoss6PlotFalzAction action = boss6_plot_falz_script_states[this->state_index].update;
     if (action != 0) {
-      (this->*action)();
+        (this->*action)();
     }
     update_random_shake();
 }
@@ -347,14 +301,30 @@ void TBoss6PlotFalz::run_phase_action() {
 void TBoss6PlotFalz::call_state_action() {
     TBoss6PlotFalzAction action = boss6_plot_falz_script_states[this->state_index].tick;
     if (action != 0) {
-      (this->*action)();
+        (this->*action)();
     }
 }
 
-void TBoss6PlotFalz::set_state_2() { shake_timer = 0; shake_preset = 2; }
-void TBoss6PlotFalz::reset_state() { shake_timer = 0; shake_preset = 0; }
-void TBoss6PlotFalz::activate_warp() { if (tube) tube->activate_warp(); }
-void TBoss6PlotFalz::free_child() { if (tube) tube->start_wobble(); }
+void TBoss6PlotFalz::set_state_2() {
+    shake_timer = 0;
+    shake_preset = 2;
+}
+
+void TBoss6PlotFalz::reset_state() {
+    shake_timer = 0;
+    shake_preset = 0;
+}
+
+void TBoss6PlotFalz::activate_warp() {
+    if (tube)
+        tube->activate_warp();
+}
+
+void TBoss6PlotFalz::free_child() {
+    if (tube)
+        tube->start_wobble();
+}
+
 void TBoss6PlotFalz::set_state(s32 state) {
     if (state < 0 || state >= 9) {
         return;
@@ -371,7 +341,6 @@ void TBoss6PlotFalz::set_state(s32 state) {
         (this->*action)();
     }
 }
-
 
 void TBoss6PlotFalz::set_visible_flag() {
     if (is_local_client_floor_leader()) {
@@ -399,7 +368,6 @@ void TBoss6PlotFalz::spawn_player_hit_effects() {
         }
     }
 }
-
 }
 
 void TBoss6PlotFalz::award_exp_and_destroy() {
@@ -432,13 +400,16 @@ void TBoss6PlotFalz::apply_fade_alpha(s32 color, f32 alpha) {
         fade->set_fade(color, alpha);
     }
 }
+
 s32 TBoss6PlotFalz::rand_vary_count(s32 base, f32 spread) {
-    s32 v = (s32)__fmadds((f32)base, spread * sin_table_lookup((s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()))), (f32)base);
+    s32 v = (s32)__fmadds((f32)base, spread * sin_table_lookup((s32)(65535.0f * ((1.0f / 32768.0f) * (f32)rand()))),
+                          (f32)base);
     if (v < 1) {
         v = 1;
     }
     return v;
 }
+
 f32 TBoss6PlotFalz::arena_center_distance(const Vec *pos) {
     Vec d;
     VecCopy(&d, pos);
@@ -446,7 +417,9 @@ f32 TBoss6PlotFalz::arena_center_distance(const Vec *pos) {
     d.y = 0.0f;
     return vector_length(&d);
 }
+
 __declspec(section ".sdata2") const f32 plot_falz_length_epsilon[1] = { 1e-05f };
+
 s32 boss6_sphere_blocks_player_view(Vec *pos, f32 r) {
     Vec c;
     Vec pl;
@@ -525,7 +498,6 @@ s32 boss6_sphere_blocks_player_view(Vec *pos, f32 r) {
     return 0;
 }
 
-
 f32 TBoss6PlotFalz::cosine_ease(f32 t) {
     if (t < 0.0f) {
         return 0.0f;
@@ -535,25 +507,28 @@ f32 TBoss6PlotFalz::cosine_ease(f32 t) {
     }
     return 0.5f * (1.0f - cos_table_lookup((s32)(32768.0f * t)));
 }
+
 f32 TBoss6PlotFalz::get_value() {
     if (!TBoss6PlotFalz::is_type1_active() || (TBoss6PlotFalz::type1_instance == NULL)) {
         return 0.0f;
     }
     return TBoss6PlotFalz::type1_instance->position.y;
 }
+
 s32 TBoss6PlotFalz::is_boss_active() {
     if ((TBoss6PlotFalz::type2_instance == NULL) || (TBoss6PlotFalz::type2_instance->get_state() == 0x23)) {
         return 0;
     }
     return 1;
 }
+
 s32 TBoss6PlotFalz::is_type1_active() {
-    if ((TBoss6PlotFalz::type1_instance == NULL) || (TBoss6PlotFalz::type1_instance->get_gravity_attack_state() == 0x28)) {
+    if ((TBoss6PlotFalz::type1_instance == NULL) ||
+        (TBoss6PlotFalz::type1_instance->get_gravity_attack_state() == 0x28)) {
         return 0;
     }
     return 1;
 }
-
 
 void TBoss6PlotFalz::destroy_static_instance() {
     if (TBoss6PlotFalz::type2_instance != NULL) {
@@ -569,8 +544,12 @@ void TBoss6PlotFalz::queue_instance_destruction() {
     }
 }
 
-
-void TBoss6PlotFalz::release_object() { if (tube != NULL) { tube->queue_destruction(); tube = NULL; } }
+void TBoss6PlotFalz::release_object() {
+    if (tube != NULL) {
+        tube->queue_destruction();
+        tube = NULL;
+    }
+}
 
 s32 TBoss6PlotFalz::get_target_pos_a(Vec *position) {
     if (TBoss6PlotFalz::type2_instance == NULL) {
@@ -623,7 +602,7 @@ void TBoss6PlotFalz::ensure_tube() {
 
 f32 TBoss6Mine::next_random_float(s32 *seed) {
     *seed = next_random_seed(*seed);
-    return (f32) (*seed & 0x7FFF) / 32767.0f;
+    return (f32)(*seed & 0x7FFF) / 32767.0f;
 }
 
 s32 next_random_seed(s32 seed) {
@@ -638,6 +617,7 @@ void TBoss6PlotFalz::restore_fade_material_color() {
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     model_render_flags = saved_model_render_flags;
 }
+
 void TBoss6PlotFalz::apply_radial_effect_to_players(Vec *pos, s16 amount, s16 kind, f32 range) {
     s32 n;
     s32 i;
@@ -654,7 +634,9 @@ void TBoss6PlotFalz::apply_radial_effect_to_players(Vec *pos, s16 amount, s16 ki
         }
     }
 }
+
 __declspec(section ".sdata2") const s32 plot_falz_fade_render_flags[1] = { 0x8829 };
+
 void TBoss6PlotFalz::set_fade_material_color(f32 f) {
     NJS_ARGB c;
     u32 old = model_render_flags;
@@ -669,7 +651,6 @@ void TBoss6PlotFalz::set_fade_material_color(f32 f) {
     set_constant_material(&c);
 }
 
-
 void TBoss6PlotFalz::update_camera_target() {
     if (TBoss6PlotFalz::fade_amount > 0.0f) {
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -678,6 +659,7 @@ void TBoss6PlotFalz::update_camera_target() {
     }
     TBoss6PlotFalz::fade_amount = -1.0f;
 }
+
 void apply_boss6_hit_flash_color(f32 fade, f32 hp_ratio) {
     f32 tint = 0.25f * hp_ratio;
     TBoss6PlotFalz::apply_fade_material_color(fade, __fmadds(-0.75f, hp_ratio, 1.0f), tint, tint);
@@ -686,9 +668,11 @@ void apply_boss6_hit_flash_color(f32 fade, f32 hp_ratio) {
 __declspec(section ".sdata2") const s32 plot_falz_tint_render_flags[1] = { 0x8810 };
 // Tints the material toward (r, g, b) by fade; the render state is saved for restore_fade_material_color.
 #pragma fp_contract on
+
 void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
     NJS_ARGB color;
-    if ((-1.0f != TBoss6PlotFalz::fade_amount) || (fade < 0.0f) || (fade > 1.0f) || (r < 0.0f) || (r > 1.0f) || (g < 0.0f) || (g > 1.0f) || (b < 0.0f) || (b > 1.0f)) {
+    if ((-1.0f != TBoss6PlotFalz::fade_amount) || (fade < 0.0f) || (fade > 1.0f) || (r < 0.0f) || (r > 1.0f) ||
+        (g < 0.0f) || (g > 1.0f) || (b < 0.0f) || (b > 1.0f)) {
         fade = 0.0f;
     }
     TBoss6PlotFalz::fade_amount = fade;
@@ -707,6 +691,7 @@ void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
         set_constant_material(&color);
     }
 }
+
 #pragma fp_contract reset
 
 s32 is_normal_difficulty(void) {
@@ -716,7 +701,9 @@ s32 is_normal_difficulty(void) {
     return 0;
 }
 
-int TBoss6PlotFalz::get_phase() {  return plot_falz_phase; }
+int TBoss6PlotFalz::get_phase() {
+    return plot_falz_phase;
+}
 
 extern "C" {
 
@@ -782,9 +769,9 @@ void TBoss6PlotFalz::warp_nearby_players() {
     TObjPlayer *p;
     for (i = registered_player_count + registered_enemy_count; i < entity_table_count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && p->bodies != NULL && (p->bodies->flags & 0x20000)
-            && !(xyz_distance(&boss6_plot_falz_warp_origin, &p->position) > 150.0f)
-            && !(xyz_distance(&boss6_plot_falz_arena_center, &p->position) <= 300.0f)) {
+        if (p != NULL && p->bodies != NULL && (p->bodies->flags & 0x20000) &&
+            !(xyz_distance(&boss6_plot_falz_warp_origin, &p->position) > 150.0f) &&
+            !(xyz_distance(&boss6_plot_falz_arena_center, &p->position) <= 300.0f)) {
             VecCopy(&v, &p->position);
             subtract_vector(&v, &boss6_plot_falz_warp_origin);
             vec3_add_to(&v, &boss6_plot_falz_arena_center);
@@ -835,10 +822,14 @@ void place_players_in_warp_circle(void) {
         }
     }
 }
+
 void place_players_in_warp_circle(void);
 extern "C" {
 
-void TBoss6EmptyWarp::init_warp() { place_players_in_warp_circle(); TBoss6PlotFalz::warp_nearby_players(); }
+void TBoss6EmptyWarp::init_warp() {
+    place_players_in_warp_circle();
+    TBoss6PlotFalz::warp_nearby_players();
+}
 
 void TBoss6PlotFalz::end_cutscene_camera() {
     s32 i;
@@ -864,6 +855,7 @@ void TBoss6PlotFalz::freeze_all_players() {
         }
     }
 }
+
 void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
     if (player == NULL || pos == NULL) {
         return;
@@ -875,10 +867,9 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
 }
 }
 
-
 BmlResource *boss6_scene_archive;
 
-void TBoss6PlotFalz::render() {  }
+void TBoss6PlotFalz::render() {}
 
 void TBoss6PlotFalz::run_task() {
     if (TObjEneDD::query_teammate_state() == 0) {
@@ -890,7 +881,7 @@ void TBoss6PlotFalz::run_task() {
     }
 }
 
-void TBoss6PlotFalz::run_death_reaction() {  }
+void TBoss6PlotFalz::run_death_reaction() {}
 
 void handle_6xA3_olga_flow_boss_actions(game_command_header *command) {
     OlgaFlowPlotActionMsg *message = reinterpret_cast<OlgaFlowPlotActionMsg *>(command);
@@ -911,12 +902,12 @@ void handle_6xA3_olga_flow_boss_actions(game_command_header *command) {
     }
 }
 
-
 void TBoss6PlotFalz::send_6xA3_action(s8 phase) {
     struct {
         OlgaFlowPlotActionMsg message;
         u8 stack_padding[4];
     } storage;
+
     if (not_floor_leader == 0) {
         storage.message.initialize();
         storage.message.header.client_id = entity_id;
@@ -954,6 +945,7 @@ TBoss6PlotFalz::~TBoss6PlotFalz() {
 
 #pragma push
 #pragma opt_common_subs off
+
 TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(parent) {
     EnemyStateRecord record;
     player_stats *base_params;
@@ -982,7 +974,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     resistance_params = register_object(44);
     bind_enemy_combat_stats(base_params, attack_params, resistance_params);
     register_entity_by_id(this);
-    actorFlags = (s32) (actorFlags | 0x02000000);
+    actorFlags = (s32)(actorFlags | 0x02000000);
     set_visible_flag();
     TBoss6PlotFalz::update_active_flag();
     state_timer = 0;
@@ -1000,9 +992,17 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     state_index = -1;
     set_state(0);
 }
+
 #pragma pop
 
-void TBoss6PlotFalz::free_all() { TBoss4DarkFalz::free_global_instance(); TBoss6Tube::free_resources(); TBoss6Rock::free_data(); disable_olga_flow_subordinate_actions(); delete boss6_scene_archive; boss6_scene_archive = NULL; }
+void TBoss6PlotFalz::free_all() {
+    TBoss4DarkFalz::free_global_instance();
+    TBoss6Tube::free_resources();
+    TBoss6Rock::free_data();
+    disable_olga_flow_subordinate_actions();
+    delete boss6_scene_archive;
+    boss6_scene_archive = NULL;
+}
 
 void TBoss6PlotFalz::load_resources() {
     BmlResource *resource = new BmlResource(5, &boss6_plot_falz_resource_descriptor, 0, 0, NULL);
@@ -1020,9 +1020,13 @@ void *TBoss6PlotFalz::create(EnemyPlacement *set_data) {
     return new TBoss6PlotFalz(new TObjControl(tl_04), set_data);
 }
 
-s32 TBoss6PlotFalz::get_scene_state() { return state_index; }
+s32 TBoss6PlotFalz::get_scene_state() {
+    return state_index;
+}
 
-BmlResource *TBoss6PlotFalz::get_scene_archive() { return boss6_scene_archive; }
+BmlResource *TBoss6PlotFalz::get_scene_archive() {
+    return boss6_scene_archive;
+}
 
 u16 boss6_plot_falz_player_order_table[4];
 TBoss6PlotFalz *TBoss6PlotFalz::instance;

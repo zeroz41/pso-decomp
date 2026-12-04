@@ -32,12 +32,12 @@ struct TOHealGeneral : public TObjMapObject {
     static BmlResource *model_resource;
 
     u8 pad_c8[0x4];
-    s32 rotor_angle;  // render turns the rotor and the ring by it
-    f32 ring_drop;    // how far the heal ring has dropped, 0 to 22.3
+    s32 rotor_angle; // render turns the rotor and the ring by it
+    f32 ring_drop;   // how far the heal ring has dropped, 0 to 22.3
     // The two particle effects' positions; get_center returns the second.
     Vec effect_pos[2];
-    TParticleCtrl *effects[2];  // the two particle effects, released by the destructor
-    u16 heal_target;  // the player being healed, NO_ENTITY_ID for none
+    TParticleCtrl *effects[2]; // the two particle effects, released by the destructor
+    u16 heal_target;           // the player being healed, NO_ENTITY_ID for none
     u8 pad_f6[0x2];
 };
 

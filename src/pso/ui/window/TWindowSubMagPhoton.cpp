@@ -40,16 +40,20 @@ extern const u8 photon_blast_entry_indices[4] = { 3, 1, 2, 0 };
 const char *TWindowSubMagPhoton::class_name = "TWindowSubMagPhoton";
 
 SubMagPhotonWindowLayout window_sub_mag_photon_layout_entries = {
-    4, 1,
+    4,
+    1,
     {
-        {6, {14.0f, 19.0f}, {150.0f, 107.0f}, 0.0f, 0.0f, 0.2f, -1, &hud_texlist, 2, 4},
-        {6, {64.0f, 51.0f}, {50.0f, 43.0f}, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4},
-        {6, {108.0f, 25.0f}, {50.0f, 43.0f}, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4},
-        {6, {20.0f, 77.0f}, {50.0f, 43.0f}, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4},
+        { 6, { 14.0f, 19.0f }, { 150.0f, 107.0f }, 0.0f, 0.0f, 0.2f, -1, &hud_texlist, 2, 4 },
+        { 6, { 64.0f, 51.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
+        { 6, { 108.0f, 25.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
+        { 6, { 20.0f, 77.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.7f, -1, &hud_texlist, 3, 4 },
     },
 };
 WindowDescriptor TWindowSubMagPhoton::layout_descriptor = {
-    {186.0f, 160.0f}, 50050.0f, &window_sub_mag_photon_layout_entries, 3,
+    { 186.0f, 160.0f },
+    50050.0f,
+    &window_sub_mag_photon_layout_entries,
+    3,
 };
 
 TWindowSubMagPhoton::TWindowSubMagPhoton(const NJS_POINT2 *position, TItemData *mag_state, s32 client)
@@ -70,14 +74,16 @@ TWindowSubMagPhoton::~TWindowSubMagPhoton() {}
 void TWindowSubMagPhoton::run_task() {
     s32 controller_index;
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32) this->client_index));
+    controller_index = is_player_input_active(((s32)this->client_index));
     if (this->get_active_flag() == 0) {
         update_selection_input();
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, 4) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             play_open_sound();
         }
-        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             handle_cancel();
         }
     }
@@ -90,10 +96,7 @@ void TWindowSubMagPhoton::render() {
     WindowDrawContext *ctx;
     ctx = draw_default_entry();
     draw_window_frame(ctx);
-    draw_visible_window_entries(
-        this,
-        &this->entry_list,
-        ctx);
+    draw_visible_window_entries(this, &this->entry_list, ctx);
     draw_cursor(ctx);
 }
 
@@ -107,27 +110,32 @@ void TWindowSubMagPhoton::update_selection_input() {
     u8 index;
     u8 index_after;
     ControllerInputContext *window_choice_setting;
-    window_choice_setting = &controller_input_state.controllers[is_player_input_active(((s32) this->client_index))];
-    if (test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
+    window_choice_setting = &controller_input_state.controllers[is_player_input_active(((s32)this->client_index))];
+    if (test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
         play_sound_effect(0x54100, NULL, 0, 0);
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
             this->selected_blast_index = (this->selected_blast_index + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
             this->selected_blast_index = (this->selected_blast_index - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
             this->selected_blast_index = (this->selected_blast_index + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
             this->selected_blast_index = (this->selected_blast_index - 1);
         }
         index = this->selected_blast_index;
-        if ((s8) index < 0) {
+        if ((s8)index < 0) {
             this->selected_blast_index = (index + 3);
         }
         index_after = this->selected_blast_index;
-        if ((s8) index_after >= 3) {
+        if ((s8)index_after >= 3) {
             this->selected_blast_index = (index_after - 3);
         }
     }
@@ -135,16 +143,15 @@ void TWindowSubMagPhoton::update_selection_input() {
 
 void TWindowSubMagPhoton::play_open_sound() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8) (this->result_flags | 1);
+    this->result_flags = (u8)(this->result_flags | 1);
 }
 
 void TWindowSubMagPhoton::handle_cancel() {
     if (get_active_flag() == 0) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8) (this->result_flags | 2);
+        this->result_flags = (u8)(this->result_flags | 2);
     }
 }
-
 
 void TWindowSubMagPhoton::init_photon_blast_entries() {
     MagStats stats;
@@ -164,6 +171,7 @@ void TWindowSubMagPhoton::init_photon_blast_entries() {
 }
 
 void TWindowSubMagPhoton::get_cursor_origin(NJS_POINT2 *position) {
-    WindowSpritePart *entry = static_cast<WindowSpritePart *>(get_array_entry(photon_blast_entry_indices[static_cast<s8>(selected_blast_index)]));
+    WindowSpritePart *entry = static_cast<WindowSpritePart *>(
+        get_array_entry(photon_blast_entry_indices[static_cast<s8>(selected_blast_index)]));
     set_relative_pos(position, entry);
 }

@@ -66,7 +66,8 @@ struct TBoss6Mag : public TObjEnemy {
     virtual void run_task();
     virtual void render();
     virtual f32 receive_physical_attack(TObjChara *attacker, f32 scale);
-    virtual f32 receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision, s32 tech, s32 flags);
+    virtual f32 receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision,
+                                      s32 tech, s32 flags);
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
 
@@ -183,6 +184,7 @@ extern TBoss6MagAction boss6_type2_action_table[6];
 
 void copy_mag_ramp(TBoss6MagRamp *dst, TBoss6MagRamp *src);
 void copy_mag_target(TBoss6MagTarget *dst, TBoss6MagTarget *src);
+
 // Motion table row: the play mode, the row change_motion moves to when a one-shot motion ends, the motion's
 // index in the scene archive and its speed.
 struct TBoss6MagMotionEntry {
@@ -191,10 +193,12 @@ struct TBoss6MagMotionEntry {
     s32 motion;
     f32 speed;
 };
+
 // copy_vec3 copies the motion track as one block of words, which a struct with float members does not give.
 struct TBoss6MagMotionWords {
     s32 index;
     s32 mode;
+
     struct {
         s32 words[7];
     } track;

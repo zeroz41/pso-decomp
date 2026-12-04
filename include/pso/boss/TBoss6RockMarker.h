@@ -27,6 +27,7 @@ public:
     NJS_TEXLIST *texlist;
     NJS_OBJECT *model;
 };
+
 LAYOUT_ASSERT(TBoss6RockMarker_size, sizeof(TBoss6RockMarker) == 0x44);
 
 #endif

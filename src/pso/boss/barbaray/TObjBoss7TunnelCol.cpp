@@ -34,32 +34,30 @@
 #include "pso/boss/barbaray/TBoss7BreakUp.h"
 #include "fused.h"
 
-const s32 boss7_tunnel_kind0_model_indices[3] = {0, 1, 2};
-const s32 boss7_tunnel_kind1_model_indices[4] = {3, 4, 5, 6};
-const s32 boss7_tunnel_kind2_model_indices[3] = {7, 8, 9};
-const s32 boss7_tunnel_kind3_model_indices[3] = {10, 11, 12};
-const s32 boss7_tunnel_kind4_model_indices[4] = {13, 14, 15, 16};
+const s32 boss7_tunnel_kind0_model_indices[3] = { 0, 1, 2 };
+const s32 boss7_tunnel_kind1_model_indices[4] = { 3, 4, 5, 6 };
+const s32 boss7_tunnel_kind2_model_indices[3] = { 7, 8, 9 };
+const s32 boss7_tunnel_kind3_model_indices[3] = { 10, 11, 12 };
+const s32 boss7_tunnel_kind4_model_indices[4] = { 13, 14, 15, 16 };
 // Where the tunnel places its two TObjBoss7RaftSplash.
-const Vec TObjBoss2Tunnel::raft_splash_offset_table[2] = {{3.0f, 0.0f, -5.0f}, {-3.0f, 0.0f, -5.0f}};
+const Vec TObjBoss2Tunnel::raft_splash_offset_table[2] = { { 3.0f, 0.0f, -5.0f }, { -3.0f, 0.0f, -5.0f } };
 const char *TObjBoss7TunnelCol::name = "TObjBoss7TunnelCol";
-const CollisionBody TObjBoss7TunnelCol::col_desc = {{0.0f, 0.0f, 0.0f}, 100.0f, 9.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
+const CollisionBody TObjBoss7TunnelCol::col_desc = { { 0.0f, 0.0f, 0.0f }, 100.0f, 9.0f, 1, 0x10003,
+                                                     { 0.0f, 0.0f, 0.0f }, 0.0f };
 Boss2TunnelEffectEntry boss2_tunnel_effect_name_table[5] = {
-    {3, boss7_tunnel_kind0_model_indices},
-    {4, boss7_tunnel_kind1_model_indices},
-    {3, boss7_tunnel_kind2_model_indices},
-    {3, boss7_tunnel_kind3_model_indices},
-    {4, boss7_tunnel_kind4_model_indices},
+    { 3, boss7_tunnel_kind0_model_indices }, { 4, boss7_tunnel_kind1_model_indices },
+    { 3, boss7_tunnel_kind2_model_indices }, { 3, boss7_tunnel_kind3_model_indices },
+    { 4, boss7_tunnel_kind4_model_indices },
 };
 s32 boss2_tunnel_spawn_timer_table[31] = {
-    2, 1, 2, 1, 1, 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 2,
-    1, 2, 1, 2, 1, 2, 2, 1, 1, 2, 1, 2, 1, 2, 1,
+    2, 1, 2, 1, 1, 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 1, 2, 1, 2, 1, 2, 1,
 };
-s32 boss2_tunnel_spawn_timer_table_b[10] = {1, 1, 3, 4, 3, 3, 3, 3, 3, 3};
+s32 boss2_tunnel_spawn_timer_table_b[10] = { 1, 1, 3, 4, 3, 3, 3, 3, 3, 3 };
 // y comes from a float constant of another file, so this file's static
 // initializer fills it in at startup.
 Vec boss7_tunnel_raft_splash_positions[2] = {
-    {78.0f, boss7_tunnel_splash_y, 83.0f},
-    {-78.0f, boss7_tunnel_splash_y, 83.0f},
+    { 78.0f, boss7_tunnel_splash_y, 83.0f },
+    { -78.0f, boss7_tunnel_splash_y, 83.0f },
 };
 u32 boss2_tunnel_state_flags;
 s32 lbl_805D696C;
@@ -77,7 +75,9 @@ void TObjBoss7Tunnel::copy_position(const Vec *position) {
     VecCopy(&kind4_position, position);
 }
 
-void TObjBoss7Tunnel::clear_state_flags() { boss2_tunnel_state_flags = 0; }
+void TObjBoss7Tunnel::clear_state_flags() {
+    boss2_tunnel_state_flags = 0;
+}
 
 void TObjBoss7Tunnel::create() {
     new TObjBoss7Tunnel(tl_04);
@@ -112,7 +112,8 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
     kind4_position.z = 0.0f;
     dust_timer = 30;
     for (i = 0; i < 2; i++) {
-        new TObjBoss7RaftSplash((TObject *)this, (const Vec *)&boss7_tunnel_raft_splash_positions[i], &TObjBoss2Tunnel::raft_splash_offset_table[i], &scroll_speed);
+        new TObjBoss7RaftSplash((TObject *)this, (const Vec *)&boss7_tunnel_raft_splash_positions[i],
+                                &TObjBoss2Tunnel::raft_splash_offset_table[i], &scroll_speed);
     }
     new TObjBoss7TunnelNode(render_nodes, 0);
     new TObjBoss7TunnelNode(render_nodes, 1);
@@ -134,6 +135,7 @@ TObjBoss7Tunnel::TObjBoss7Tunnel(TObject *parent) : TObject(parent) {
         boss2_tunnel_state_flags |= 0x8000;
     }
 }
+
 #pragma pop
 
 TObjBoss7Tunnel::~TObjBoss7Tunnel() {
@@ -155,10 +157,7 @@ void TObjBoss7Tunnel::run_task() {
 }
 
 f32 boss7_tunnel_particle_pos_table[12] = {
-    26.0f, -19.0f, 62.0f,
-    -26.0f, -19.0f, 62.0f,
-    26.0f, -19.0f, 0.0f,
-    -26.0f, -19.0f, 0.0f,
+    26.0f, -19.0f, 62.0f, -26.0f, -19.0f, 62.0f, 26.0f, -19.0f, 0.0f, -26.0f, -19.0f, 0.0f,
 };
 
 void TObjBoss7Tunnel::update_phase_motion() {
@@ -206,12 +205,12 @@ void TObjBoss7Tunnel::update_phase_motion() {
     }
 }
 
-void TObjBoss7Tunnel::run_task_stub() {  }
+void TObjBoss7Tunnel::run_task_stub() {}
 
 void TObjBoss7Tunnel::advance_effect_timer() {
     this->scroll_speed += 0.05f;
     if (this->scroll_speed > boss7_tunnel_max_scroll_speed) {
-        this->scroll_speed = (f32) boss7_tunnel_max_scroll_speed;
+        this->scroll_speed = (f32)boss7_tunnel_max_scroll_speed;
     }
 }
 
@@ -245,6 +244,7 @@ void TObjBoss7Tunnel::update_spawn_timer(const s32 *table, s32 count, s32 hold_l
         spawn(table[spawn_index], &position);
     }
 }
+
 #pragma pop
 
 #pragma fp_contract on
@@ -260,6 +260,7 @@ void TObjBoss7Tunnel::update_dust_spawn() {
         dust_timer = 30;
     }
 }
+
 #pragma fp_contract reset
 
 void TObjBoss7Tunnel::init_effect() {
@@ -308,7 +309,7 @@ void TObjBoss7Tunnel::update_arrival() {
     }
 }
 
-void TObjBoss7Tunnel::update_stopped() {  }
+void TObjBoss7Tunnel::update_stopped() {}
 
 void TObjBoss7Tunnel::render() {
     TObject *child;
@@ -352,14 +353,18 @@ void TObjBoss7Tunnel::start_sway_positive_x() {
     boss2_tunnel_state_flags &= ~0x1000;
 }
 
-void TObjBoss7Tunnel::stop_sway() { boss2_tunnel_state_flags &= ~0x3000; }
+void TObjBoss7Tunnel::stop_sway() {
+    boss2_tunnel_state_flags &= ~0x3000;
+}
 
 void TObjBoss7Tunnel::request_phase_1() {
     boss2_tunnel_state_flags |= 0x200;
     stop_sway();
 }
 
-void TObjBoss7Tunnel::notify_end_segment_spawned() { boss2_tunnel_state_flags |= 0x8; }
+void TObjBoss7Tunnel::notify_end_segment_spawned() {
+    boss2_tunnel_state_flags |= 0x8;
+}
 
 void TObjBoss7Tunnel::spawn(s32 kind, Vec *position) {
     new TObjBoss7TunnelSegment(effect_nodes, kind, position, half_length);
@@ -367,9 +372,9 @@ void TObjBoss7Tunnel::spawn(s32 kind, Vec *position) {
 
 void TObjBoss7Tunnel::spawn_segment_row_b() {
     Vec position;
-    position.x=segment_x;
-    position.y=0.0f;
-    for (position.z=half_length;position.z > -half_length;position.z-=800.0f) {
+    position.x = segment_x;
+    position.y = 0.0f;
+    for (position.z = half_length; position.z > -half_length; position.z -= 800.0f) {
         if (799.0f > position.z && position.z > (-799.0f)) {
             spawn(0, &position);
         } else {
@@ -380,9 +385,9 @@ void TObjBoss7Tunnel::spawn_segment_row_b() {
 
 void TObjBoss7Tunnel::spawn_segment_row_a() {
     Vec position;
-    position.x=segment_x;
-    position.y=0.0f;
-    for (position.z=half_length;position.z > -half_length;position.z-=800.0f) {
+    position.x = segment_x;
+    position.y = 0.0f;
+    for (position.z = half_length; position.z > -half_length; position.z -= 800.0f) {
         if (799.0f > position.z && position.z > (-799.0f)) {
             spawn(4, &position);
         } else {
@@ -433,7 +438,7 @@ void TObjBoss7TunnelSegment::draw_opaque_model() {
         set_draw_list_mask(1);
         set_texture_list(boss7_common_texture_list);
         push_matrix();
-        ::concat_matrix(NULL, reinterpret_cast<const f32 (*)[4]>(matrix));
+        ::concat_matrix(NULL, reinterpret_cast<const f32(*)[4]>(matrix));
         draw_ginja_object(boss7_common_bml_resource->models[model_indices[0]].model);
         pop_matrix();
         restore_draw_list_mask();
@@ -445,7 +450,7 @@ void TObjBoss7TunnelSegment::draw_translucent_models() {
         set_draw_list_mask(2);
         set_texture_list(boss7_common_texture_list);
         push_matrix();
-        ::concat_matrix(NULL, reinterpret_cast<const f32 (*)[4]>(matrix));
+        ::concat_matrix(NULL, reinterpret_cast<const f32(*)[4]>(matrix));
         draw_ginja_object(boss7_common_bml_resource->models[model_indices[1]].model);
         if (model_count == 4) {
             draw_ginja_object(boss7_common_bml_resource->models[model_indices[2]].model);
@@ -463,7 +468,7 @@ void TObjBoss7TunnelSegment::draw_tunnel_segment() {
         set_texture_list(boss7_common_texture_list);
         begin_effect_render();
         push_matrix();
-        ::concat_matrix(NULL, reinterpret_cast<const f32 (*)[4]>(matrix));
+        ::concat_matrix(NULL, reinterpret_cast<const f32(*)[4]>(matrix));
         draw_ginja_object(boss7_common_bml_resource->models[model_index].model);
         pop_matrix();
         end_effect_render();
@@ -501,9 +506,9 @@ TObjBoss7TunnelCol::~TObjBoss7TunnelCol() {
     clear_collision_bodies();
 }
 
-void TObjBoss7TunnelCol::run_task() {  }
+void TObjBoss7TunnelCol::run_task() {}
 
-void TObjBoss7TunnelCol::render() {  }
+void TObjBoss7TunnelCol::render() {}
 
 TObjBoss7TunnelNode::TObjBoss7TunnelNode(TObject *parent, s32 kind) : TObject(parent) {
     model = get_bml_model(boss7_common_bml_resource, kind + 17);

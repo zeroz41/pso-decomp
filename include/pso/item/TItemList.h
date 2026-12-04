@@ -16,6 +16,7 @@ class TItemList : public TObject {
 public:
     TItemList(TObject *parent);
     virtual ~TItemList();
+
 public:
     static s32 is_item_valid(TItemList *node);
     static const char *class_name;

@@ -26,10 +26,10 @@
 #include "pso/system/SoundEffect.h"
 #include "AngleUnits.h"
 
-static const Vec volopt_shot_forward = {0.0f, 0.0f, 0.0f};
+static const Vec volopt_shot_forward = { 0.0f, 0.0f, 0.0f };
 
 static CollisionBody volopt_shot_collision_body[1] = {
-    {{0.0f, 0.0f, 0.0f}, 5.0f, 0.0f, 0, 0x10103},
+    { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x10103 },
 };
 
 void clear_cage_shot_in_flight(TObjEnemyCustom *boss) {
@@ -123,7 +123,7 @@ s32 TBoss3VoloptCageShot::try_capture_target() {
                 break;
             }
             if (obj_is_hit_receivable(target)) {
-                DirectAttackPayload hit = {0, 0.0f};
+                DirectAttackPayload hit = { 0, 0.0f };
                 target->receive_direct_attack((TObjBase *)m_up, hit, NULL, -1, -1);
                 owner = m_up;
                 if (owner != NULL) {

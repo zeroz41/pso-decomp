@@ -22,7 +22,7 @@ struct TOFenceAncient01 : public TOFenceBase {
 
     static const char *class_name;
     static BmlResource *model_resource;
-    static NJS_TEXLIST **texlists;  // read_texture_variant's four texture lists
+    static NJS_TEXLIST **texlists; // read_texture_variant's four texture lists
     static const char texture_file_b[];
     static const char texture_file_g[];
     static const char texture_file_p[];

@@ -27,8 +27,8 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-static const int boss2_tentacle_rest_angles[] = {-2048, 2048, -4864, 4864};
-static const s32 boss2_tentacle_angle_limit_table[] = {4096, -4096, 6144, -6144};
+static const int boss2_tentacle_rest_angles[] = { -2048, 2048, -4864, 4864 };
+static const s32 boss2_tentacle_angle_limit_table[] = { 4096, -4096, 6144, -6144 };
 const char *TBoss2Tentacle::name = "TBoss2Tentacle";
 
 // Shared by the four tentacles, set up by load_shared_model.
@@ -68,7 +68,7 @@ void TBoss2Tentacle::load_shared_model() {
     }
 }
 
-void TBoss2Tentacle::release_shared_model() {  }
+void TBoss2Tentacle::release_shared_model() {}
 
 TBoss2Tentacle::TBoss2Tentacle(TObject *parent, const f32 (*joint)[4], s32 index) : TObject(parent) {
     s32 i;
@@ -99,7 +99,9 @@ TBoss2Tentacle::TBoss2Tentacle(TObject *parent, const f32 (*joint)[4], s32 index
 
 TBoss2Tentacle::~TBoss2Tentacle() {}
 
-void TBoss2Tentacle::raise() { request_raise(); }
+void TBoss2Tentacle::raise() {
+    request_raise();
+}
 
 void TBoss2Tentacle::start_attack_at_target(const Vec *target_pos, s32 hold_time) {
     if ((hold_time <= 0) || (hold_time >= 600)) {
@@ -110,7 +112,9 @@ void TBoss2Tentacle::start_attack_at_target(const Vec *target_pos, s32 hold_time
     request_aim();
 }
 
-void TBoss2Tentacle::drop_back() { request_drop_back(); }
+void TBoss2Tentacle::drop_back() {
+    request_drop_back();
+}
 
 void TBoss2Tentacle::speed_up_sway() {
     frame_speed = 1.6f;
@@ -124,13 +128,30 @@ void TBoss2Tentacle::reset_segment_points() {
         segment_ang[i] = TBoss2Tentacle::segment_point_defaults[i];
     }
 }
-void TBoss2Tentacle::request_sway() { next_state = 0; }
-void TBoss2Tentacle::request_raise() { next_state = 1; }
-void TBoss2Tentacle::request_turn_to_rest() { next_state = 4; }
-void TBoss2Tentacle::request_aim() { next_state = 2; }
-void TBoss2Tentacle::request_strike() { next_state = 3; }
 
-void TBoss2Tentacle::request_drop_back() { next_state = 5; }
+void TBoss2Tentacle::request_sway() {
+    next_state = 0;
+}
+
+void TBoss2Tentacle::request_raise() {
+    next_state = 1;
+}
+
+void TBoss2Tentacle::request_turn_to_rest() {
+    next_state = 4;
+}
+
+void TBoss2Tentacle::request_aim() {
+    next_state = 2;
+}
+
+void TBoss2Tentacle::request_strike() {
+    next_state = 3;
+}
+
+void TBoss2Tentacle::request_drop_back() {
+    next_state = 5;
+}
 
 void TBoss2Tentacle::enter_sway() {
     pitch = 0;
@@ -171,7 +192,9 @@ void TBoss2Tentacle::enter_drop_back() {
 
 // The boss polls this through a declaration returning s32 (it tests the whole register), so it stays a
 // free function under its own name.
-s32 TBoss2Tentacle::is_turning_to_rest() { return state == 4; }
+s32 TBoss2Tentacle::is_turning_to_rest() {
+    return state == 4;
+}
 
 void TBoss2Tentacle::advance_motion_position() {
     f32 lim = (TBoss2Tentacle::motion_data->nbFrame - 1);
@@ -180,7 +203,6 @@ void TBoss2Tentacle::advance_motion_position() {
         frame -= lim;
     }
 }
-
 
 void TBoss2Tentacle::shape_strike_arc(f32 length) {
     s32 i;
@@ -237,9 +259,10 @@ void TBoss2Tentacle::shape_strike_arc(f32 length) {
         }
     }
 }
-void TBoss2Tentacle::strike_arc_stub() {  }
 
-void TBoss2Tentacle::run_task_stub() {  }
+void TBoss2Tentacle::strike_arc_stub() {}
+
+void TBoss2Tentacle::run_task_stub() {}
 
 #pragma push
 #pragma pool_data off
@@ -378,6 +401,7 @@ void TBoss2Tentacle::run_task() {
         break;
     }
 }
+
 #pragma pop
 
 void TBoss2Tentacle::render() {

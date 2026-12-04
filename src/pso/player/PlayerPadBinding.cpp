@@ -10,13 +10,18 @@ s32 ControllerInputContext::is_pressed(s32 mask) {
 s32 ControllerInputContext::is_held(s32 mask) {
     return (u8)((buttons & mask) != 0);
 }
-int PlayerPadBinding::buttons_enabled() { return flags & 0x1; }
+
+int PlayerPadBinding::buttons_enabled() {
+    return flags & 0x1;
+}
 
 s32 PlayerPadBinding::is_button_enabled(s32 mask) {
     return (u8)((enabled_buttons & mask) != 0);
 }
 
-int PlayerPadBinding::stick_enabled() { return (flags >> 1) & 0x1; }
+int PlayerPadBinding::stick_enabled() {
+    return (flags >> 1) & 0x1;
+}
 
 PlayerPadBinding::PlayerPadBinding() {
     entity_id = NO_ENTITY_ID;

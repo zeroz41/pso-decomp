@@ -6,8 +6,8 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/system/SoundEffect.h"
 
-
-TWindowLayoutCountingNumber::TWindowLayoutCountingNumber(ValueLayoutRecord *rec, s32 client) : TWindowLayoutNumber(rec, client) {
+TWindowLayoutCountingNumber::TWindowLayoutCountingNumber(ValueLayoutRecord *rec, s32 client)
+    : TWindowLayoutNumber(rec, client) {
     this->target = this->value;
     this->current = this->value;
     this->step = 0.0f;
@@ -34,35 +34,30 @@ void TWindowLayoutCountingNumber::update() {
 }
 
 void TWindowLayoutCountingNumber::set_status_entry_target(s32 value) {
-  f32 target;
-  f32 delta;
-  if (this->target != ((f32) value))
-  {
-    this->target = (f32) value;
-    target = this->target;
-    delta = target - this->current;
-    delta *= 0.0211f;
-    if (fabs_float(delta) < 1.0f)
-    {
-      if (delta > 0.0f)
-      {
-        delta = 1.0f;
-      }
-      else
-      {
-        delta = -1.0f;
-      }
+    f32 target;
+    f32 delta;
+    if (this->target != ((f32)value)) {
+        this->target = (f32)value;
+        target = this->target;
+        delta = target - this->current;
+        delta *= 0.0211f;
+        if (fabs_float(delta) < 1.0f) {
+            if (delta > 0.0f) {
+                delta = 1.0f;
+            } else {
+                delta = -1.0f;
+            }
+        }
+        this->step = delta;
     }
-    this->step = delta;
-  }
 }
 
 void TWindowLayoutCountingNumber::set_animated_target(s32 value, f32 frames) {
     f32 target;
     f32 delta;
 
-    if (this->target != (f32) value) {
-        this->target = (f32) value;
+    if (this->target != (f32)value) {
+        this->target = (f32)value;
         target = this->target;
         delta = target - this->current;
         delta = delta / frames;
@@ -78,8 +73,8 @@ void TWindowLayoutCountingNumber::set_animated_target(s32 value, f32 frames) {
 }
 
 void TWindowLayoutCountingNumber::set_all_values(s32 value) {
-    this->target = (f32) value;
-    this->current = (f32) value;
+    this->target = (f32)value;
+    this->current = (f32)value;
     this->value = value;
     this->step = 0.0f;
 }

@@ -12,9 +12,20 @@ struct NJS_OBJECT;
 
 // DelDepthMotion::set_motion ids 6-9 play a motion of model 1 at a speed; ids 10-11 two
 // model/motion pairs.
-struct DelDepthMotionBinding { s32 motion; f32 speed; };
-struct DelDepthModelMotion { s32 model; s32 motion; };
-struct DelDepthPairBinding { DelDepthModelMotion first, second; f32 speed; };
+struct DelDepthMotionBinding {
+    s32 motion;
+    f32 speed;
+};
+
+struct DelDepthModelMotion {
+    s32 model;
+    s32 motion;
+};
+
+struct DelDepthPairBinding {
+    DelDepthModelMotion first, second;
+    f32 speed;
+};
 
 struct DelDepthMotion {
     DelDepthMotion(TObjMotion *actor);
@@ -47,21 +58,26 @@ struct TObjEneDelDepth : public TObjEnemy {
     static void *create(EnemyPlacement *setData);
     virtual ~TObjEneDelDepth();
     typedef void (TObjEneDelDepth::*Action)();
-    struct ActionPair { Action enter; Action update; };
+
+    struct ActionPair {
+        Action enter;
+        Action update;
+    };
+
     void update_fall_to_ground();
     void enter_fall_to_ground();
     void update_death_fade();
     void enter_attack_cast();
     void update_spin_search(); // action 7: spins until an enemy flagged ahead (500 units) is in line
     void update_look_around(); // action 6: sweeps rotation_y looking for a player within 162.5 units
-    void enter_look_around(); // action 6 enter: random sweep angle and turn direction
-    void update_surface(); // action 1: grows from flat_scale to full_scale, then attacks or idles
+    void enter_look_around();  // action 6 enter: random sweep angle and turn direction
+    void update_surface();     // action 1: grows from flat_scale to full_scale, then attacks or idles
     s32 adjust_height_to_ground();
     void render_in_demo(); // render() in demo mode; empty
     void set_action_state(s32);
     void set_draw_mode(s32);
     void set_depth_offset(s32, s32);
-    void set_body_flag(); // collisionBody flag 1, set before each update
+    void set_body_flag();                   // collisionBody flag 1, set before each update
     void clear_body_flag_if_untargetable(); // clears it again after the update unless targetable
     virtual void run_death_reaction();
     virtual void run_hit_reaction();

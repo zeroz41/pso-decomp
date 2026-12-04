@@ -20,29 +20,29 @@ struct MagOwnerWatch {
     void set_flags(u32 mask);
     u32 test_flags(u32 mask);
 
-    s16 owner_level;  // a rise is the level-up event
-    s16 area;         // a change into a boss area is the boss event
+    s16 owner_level; // a rise is the level-up event
+    s16 area;        // a change into a boss area is the boss event
     u32 flags;
-    s16 hp;           // a drop is the low-HP event
+    s16 hp; // a drop is the low-HP event
     s16 tp;
 };
 
 // TItemMag::state: the support action running (low bits) and its state.
 enum {
     MAG_ACTION_MASK = 0xF,
-    MAG_LOCAL = 0x10,         // the owner is this client's player
-    MAG_INACTIVE = 0x20,      // equipped while its effects are off
-    MAG_FORM_CHANGED = 0x40,  // the next model load plays the grow effect
+    MAG_LOCAL = 0x10,        // the owner is this client's player
+    MAG_INACTIVE = 0x20,     // equipped while its effects are off
+    MAG_FORM_CHANGED = 0x40, // the next model load plays the grow effect
 };
 
 // The support actions (the low bits of TItemMag::state, and the actions a
 // mag's parameter record assigns to its triggers).
 enum {
     MAG_ACTION_IDLE = 1,
-    MAG_ACTION_LEVEL_UP = 2,     // 45 frames
-    MAG_ACTION_FED = 3,          // 90 frames
+    MAG_ACTION_LEVEL_UP = 2, // 45 frames
+    MAG_ACTION_FED = 3,      // 90 frames
     MAG_ACTION_SHIFTA_DEBAND = 4,
-    MAG_ACTION_WAIT = 5,         // 90 frames, casts nothing
+    MAG_ACTION_WAIT = 5, // 90 frames, casts nothing
     MAG_ACTION_RESTA = 6,
     MAG_ACTION_REVERSER = 7,
     MAG_ACTION_INVINCIBILITY = 8,
@@ -65,7 +65,7 @@ struct MagEditData {
     s8 **motion_tables;  // per model variant: each group's 2 x 6 motion types
     s8 *oscillation_ids; // each group's 2 oscillation states, -1 for none
     MagNodeOscillationState *oscillations;
-    u8 *material_nodes;  // per group; 0xFF (-1) for none
+    u8 *material_nodes; // per group; 0xFF (-1) for none
     NJS_ARGB *colors;
     s8 *evolution_stages;
 };
@@ -162,19 +162,19 @@ struct TItemMag : public TItemEquipBase {
     void refresh_invincibility();
     void end_invincibility();
 
-    u32 state;               // MAG_ACTION_MASK and MAG_* bits
-    f32 fullness_frames;     // until it may be fed again; 0 when hungry
+    u32 state;           // MAG_ACTION_MASK and MAG_* bits
+    f32 fullness_frames; // until it may be fed again; 0 when hungry
     f32 feeds_while_full;
     MagStats stats;
     TItemMagSub *children[2];
-    s8 *motion_types[2];     // each child's motion per support action
-    s32 feed_table;          // the feed table its parameter record names
+    s8 *motion_types[2]; // each child's motion per support action
+    s32 feed_table;      // the feed table its parameter record names
     u8 activation_rate;
-    u8 trigger_actions[4];   // PB full, low HP, death, boss area
-    u8 trigger_modes[4];     // how each trigger's chance is worked out
+    u8 trigger_actions[4]; // PB full, low HP, death, boss area
+    u8 trigger_modes[4];   // how each trigger's chance is worked out
     u8 pad_1c5[3];
     f32 action_cooldown;
-    s32 action_frames;       // frames into the support action
+    s32 action_frames; // frames into the support action
     s32 invincibility_frames;
     MagOwnerWatch owner_watch;
 };

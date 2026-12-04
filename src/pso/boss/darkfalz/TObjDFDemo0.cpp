@@ -29,30 +29,29 @@
 
 const char *TObjDFDemo0::name = "TObjDFDemo0";
 const ModelNodeSpec TObjDFDemo0::model_node_entries[7] = {
-    {9, 1, 0}, {7, 1, 0}, {5, 2, 0}, {4, 2, 0}, {6, 2, 0}, {3, 5, 0}, {3, 94, 0},
+    { 9, 1, 0 }, { 7, 1, 0 }, { 5, 2, 0 }, { 4, 2, 0 }, { 6, 2, 0 }, { 3, 5, 0 }, { 3, 94, 0 },
 };
 
 DFDemo0Emitter TObjDFDemo0::entry_table[5] = {
-    {331, 0, 130, {0.0f, 0.0f, -120.0f}},
-    {332, 80, 140, {0.0f, 0.0f, 10.0f}},
-    {332, 100, 140, {130.0f, 0.0f, -120.0f}},
-    {332, 120, 140, {-130.0f, 0.0f, -120.0f}},
-    {333, 146, 200, {0.0f, 0.0f, -120.0f}},
+    { 331, 0, 130, { 0.0f, 0.0f, -120.0f } },     { 332, 80, 140, { 0.0f, 0.0f, 10.0f } },
+    { 332, 100, 140, { 130.0f, 0.0f, -120.0f } }, { 332, 120, 140, { -130.0f, 0.0f, -120.0f } },
+    { 333, 146, 200, { 0.0f, 0.0f, -120.0f } },
 };
 extern "C" {
 // The motions of the six body models.
-s32 df_demo0_body_motion_ids[6] = {80, 78, 25, 25, 25, 24};
+s32 df_demo0_body_motion_ids[6] = { 80, 78, 25, 25, 25, 24 };
 // Where the demo plays out: the camera looks from it, effects gather on it and sounds play from it.
-Vec df_demo0_center = {0.0f, 0.0f, -120.0f};
-Angle3 df_demo0_camera_angles = {0, 0, 0};
-CameraPlayback df_demo0_camera_playback = {0, 1, 0, 0.0f, 0.5f};
+Vec df_demo0_center = { 0.0f, 0.0f, -120.0f };
+Angle3 df_demo0_camera_angles = { 0, 0, 0 };
+CameraPlayback df_demo0_camera_playback = { 0, 1, 0, 0.0f, 0.5f };
 // Offsets from df_demo0_center of the bursts spawned on frames 140-144, one per frame.
 Vec df_demo0_burst_offsets[5] = {
-    {0.0f, 0.0f, 0.0f}, {30.0f, 0.0f, 60.0f}, {0.0f, 60.0f, 0.0f}, {-30.0f, 0.0f, 60.0f}, {0.0f, 120.0f, 0.0f},
+    { 0.0f, 0.0f, 0.0f },    { 30.0f, 0.0f, 60.0f }, { 0.0f, 60.0f, 0.0f },
+    { -30.0f, 0.0f, 60.0f }, { 0.0f, 120.0f, 0.0f },
 };
 
 // The translation applied before drawing the body models.
-Vec df_demo0_model_offset = {0.0f, 0.0f, -120.0f};
+Vec df_demo0_model_offset = { 0.0f, 0.0f, -120.0f };
 }
 
 TObjDFDemo0 *TObjDFDemo0::create(TObject *parent) {
@@ -93,6 +92,7 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
     play_sound_effect(0x40039E21, &df_demo0_center, 0, 1);
     timer = 0;
 }
+
 #pragma pop
 
 TObjDFDemo0::~TObjDFDemo0() {
@@ -126,7 +126,9 @@ void TObjDFDemo0::run_task() {
                 }
             }
             switch (i) {
-            case 1: case 2: case 3: {
+            case 1:
+            case 2:
+            case 3: {
                 TParticleCtrl *p = particle_emitters[i];
                 if (p != NULL) {
                     Vec a = p->position;
@@ -139,8 +141,7 @@ void TObjDFDemo0::run_task() {
                     vec3_add_to(&a, &b);
                     particle_emitters[i]->set_position(&a);
                 }
-            }
-            break;
+            } break;
             }
         }
     }
@@ -157,18 +158,21 @@ void TObjDFDemo0::run_task() {
         }
     }
     if (timer >= 170) {
-        v = 0.1f; v = fade + v;
+        v = 0.1f;
+        v = fade + v;
         fade = v;
         if (v > 1.0f) {
             fade = 1.0f;
         }
     }
-    v = 0.5f; v = loop_frame + v;
+    v = 0.5f;
+    v = loop_frame + v;
     loop_frame = v;
     if (v >= 30.0f) {
         loop_frame = 0.0f;
     }
-    v = 0.5f; v = motion_frame + v;
+    v = 0.5f;
+    v = motion_frame + v;
     motion_frame = v;
     if (v > 139.0f) {
         motion_frame = 139.0f;

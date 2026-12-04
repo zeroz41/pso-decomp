@@ -49,7 +49,6 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 
-
 extern "C" {
 __declspec(section ".rodata") extern const char window_fukidasi_class_name_string[] = "TWindowFukidasi";
 }
@@ -59,21 +58,31 @@ extern const u32 balloon_color_table[16] = {
     0xFF90D29B, 0xFF8BB5EE, 0xFFFFB5DA, 0xFFFFFF8C, 0xFFE6E8CA, 0xFFDEFFBD, 0xFFC6C2FF, 0xFFFFE1EB,
 };
 
-extern const Vec fukidasi_forward_vec = {0.0f, 0.0f, -1.0f};
+extern const Vec fukidasi_forward_vec = { 0.0f, 0.0f, -1.0f };
 WindowFukidasiLayoutEntries window_fukidasi_layout_entries = {
-    1, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+    1,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
 };
-WindowDescriptor window_fukidasi_addition_params = {{0.0f, 0.0f}, 60000.0f, NULL, 0x7023};
+WindowDescriptor window_fukidasi_addition_params = { { 0.0f, 0.0f }, 60000.0f, NULL, 0x7023 };
 const char *TWindowFukidasi::class_name = window_fukidasi_class_name_string;
 
-void TWindowFukidasi::clear_flag2c_bit100() { this->window_flags &= 0xfffffeff; }
+void TWindowFukidasi::clear_flag2c_bit100() {
+    this->window_flags &= 0xfffffeff;
+}
 
-void TWindowFukidasi::set_flag2c_bit200() { this->window_flags |= 0x200; }
+void TWindowFukidasi::set_flag2c_bit200() {
+    this->window_flags |= 0x200;
+}
 
-void TWindowFukidasi::clear_flag2c_bit200() { this->window_flags &= 0xfffffdff; }
+void TWindowFukidasi::clear_flag2c_bit200() {
+    this->window_flags &= 0xfffffdff;
+}
 
-void TWindowFukidasi::set_flag2c_bit100() { this->window_flags |= 0x100; }
+void TWindowFukidasi::set_flag2c_bit100() {
+    this->window_flags |= 0x100;
+}
+
 TWindowFukidasi::TWindowFukidasi(u16 speaker, const char *text, s32 client, f32 scale)
     : TWindowAddition((u8 *)&window_fukidasi_addition_params, (s16)client, (u8 *)get_zero_vec2()) {
     init_balloon(speaker, text, client, scale);
@@ -91,72 +100,65 @@ TWindowFukidasi::~TWindowFukidasi() {
 }
 
 void TWindowFukidasi::run_task() {
-  switch (state)
-  {
+    switch (state) {
     case 1:
-      calc_text_size(&target_size[0]);
-      tween_ticks = 6;
-      this->clear_flag();
-      this->set_flag2c_bit100();
-      state = 2U;
+        calc_text_size(&target_size[0]);
+        tween_ticks = 6;
+        this->clear_flag();
+        this->set_flag2c_bit100();
+        state = 2U;
     case 2:
-      if (this->approach(1.0f) != 0)
-    {
-      state = 3U;
-    }
-      this->sync_display_pos();
-      break;
+        if (this->approach(1.0f) != 0) {
+            state = 3U;
+        }
+        this->sync_display_pos();
+        break;
     case 3:
-      set_active();
-      this->set_flag2c_bit100();
-      state = 4U;
+        set_active();
+        this->set_flag2c_bit100();
+        state = 4U;
     case 4:
-      if (balloon_flags & 8)
-    {
-      hide_ticks = (s16) ((hide_ticks) - 1);
-      display_age += 0.1f;
-      this->sort_depth += 0.1f;
-      if ((hide_ticks) < 0)
-      {
-        state = 7U;
-      }
-    }
-      break;
+        if (balloon_flags & 8) {
+            hide_ticks = (s16)((hide_ticks)-1);
+            display_age += 0.1f;
+            this->sort_depth += 0.1f;
+            if ((hide_ticks) < 0) {
+                state = 7U;
+            }
+        }
+        break;
     case 5:
-      this->clamp_text_size(target_size);
-      tween_ticks = 6;
-      this->clear_flag();
-      this->set_flag2c_bit100();
-      state = 6U;
+        this->clamp_text_size(target_size);
+        tween_ticks = 6;
+        this->clear_flag();
+        this->set_flag2c_bit100();
+        state = 6U;
     case 6:
-      if (this->approach(0.5f) != 0)
-    {
-      state = 1U;
-    }
-      this->sync_display_pos();
-      break;
+        if (this->approach(0.5f) != 0) {
+            state = 1U;
+        }
+        this->sync_display_pos();
+        break;
     case 7:
-      this->clear_flag();
-      this->clear_flag2c_bit100();
-      this->window_flags = (s32) ((this->window_flags) & 0xFFFFFFFE);
-      balloon_flags = (u8) (balloon_flags | 0x10);
-      state = 8U;
+        this->clear_flag();
+        this->clear_flag2c_bit100();
+        this->window_flags = (s32)((this->window_flags) & 0xFFFFFFFE);
+        balloon_flags = (u8)(balloon_flags | 0x10);
+        state = 8U;
     case 8:
-      if (this->approach(0.0f) != 0)
-    {
-      state = 9U;
-    }
-      this->sync_display_pos();
-      break;
+        if (this->approach(0.0f) != 0) {
+            state = 9U;
+        }
+        this->sync_display_pos();
+        break;
     case 9:
-      this->queue_destruction();
-      break;
-  }
-  this->update_reveal_timer();
-  if (this->is_active())
-  {
-    update_window_entry_list(&entry_list);
-  }
+        this->queue_destruction();
+        break;
+    }
+    this->update_reveal_timer();
+    if (this->is_active()) {
+        update_window_entry_list(&entry_list);
+    }
 }
 
 void TWindowFukidasi::render() {
@@ -198,10 +200,7 @@ void TWindowFukidasi::render() {
     draw_body(v, static_cast<u32>(balloon_color), off, 0.01495f + draw_depth);
     draw_tail(v, static_cast<u32>(balloon_color), off, 0.04485f + draw_depth);
     if (is_active()) {
-        draw_visible_window_entries(
-            this,
-            &entry_list,
-            v);
+        draw_visible_window_entries(this, &entry_list, v);
         draw_name_plate(v, static_cast<u32>(balloon_color));
     }
 }
@@ -251,7 +250,8 @@ void TWindowFukidasi::draw_body(WindowDrawContext *context, u32 argb, f32 *offse
     end_screen_draw();
 }
 
-void TWindowFukidasi::draw_body_row(RotatedQuadSpriteRect *slice, WindowDrawContext *context, f32 offsetX, f32 rowTop, f32 fullWidth, f32 rowHeight) {
+void TWindowFukidasi::draw_body_row(RotatedQuadSpriteRect *slice, WindowDrawContext *context, f32 offsetX, f32 rowTop,
+                                    f32 fullWidth, f32 rowHeight) {
     f32 left;
     f32 cap;
     f32 w;
@@ -323,93 +323,86 @@ void TWindowFukidasi::draw_tail(WindowDrawContext *context, u32 color, f32 *off,
 
 #pragma push
 #pragma opt_common_subs off
+
 void TWindowFukidasi::draw_name_plate(WindowDrawContext *context, u32 argb) {
-  f32 pos[2];
-  TexturedQuad q;
-  f32 scale;
-  f32 textW;
-  s32 alpha;
-  s32 alphaBits;
-  s32 color;
-  f32 left;
-  char *name_text;
-  name_text = name;
-  if ((name_text != 0) && (context->open_tick >= 0))
-  {
-    textW = (f32) ((u32) get_name_text_width(name_text));
-    if (context->open_tick < 6)
-    {
-      alpha = (s32) (0.16666667f * ((f32) ((s32) (context->open_tick * 0xFF))));
+    f32 pos[2];
+    TexturedQuad q;
+    f32 scale;
+    f32 textW;
+    s32 alpha;
+    s32 alphaBits;
+    s32 color;
+    f32 left;
+    char *name_text;
+    name_text = name;
+    if ((name_text != 0) && (context->open_tick >= 0)) {
+        textW = (f32)((u32)get_name_text_width(name_text));
+        if (context->open_tick < 6) {
+            alpha = (s32)(0.16666667f * ((f32)((s32)(context->open_tick * 0xFF))));
+        } else {
+            alpha = 0xFF;
+        }
+        alphaBits = alpha << 24;
+        color = argb & 0xffffff;
+        color |= alphaBits & 0xff000000;
+        pos[0] = context->x - 11.0f;
+        pos[1] = context->y - 10.0f;
+        scale = -1.0f / (0.0598f + context->depth);
+        begin_screen_draw(1);
+        TWindowSubStatusDisp::render_forward();
+        set_draw_texture_and_color(0, color);
+        q.x0 = pos[0];
+        q.y0 = pos[1];
+        q.x1 = 16.0f + q.x0;
+        q.y1 = 19.0f + q.y0;
+        q.u0 = 0.56640625f;
+        q.v0 = 0.92578125f;
+        q.u1 = 0.62890625f;
+        q.v1 = 1.0f;
+        context->transform_quad(&q);
+        draw_textured_quad_at_depth(&q.x0, scale);
+        if (textW < 20.0f) {
+            q.x0 = 12.0f + ((20.0f + pos[0]) - 16.0f);
+        } else {
+            q.x0 = 12.0f + ((pos[0] + textW) - 16.0f);
+        }
+        q.y0 = pos[1];
+        q.x1 = 16.0f + q.x0;
+        q.y1 = 19.0f + q.y0;
+        q.u0 = 0.69140625f;
+        q.v0 = 0.92578125f;
+        q.u1 = 0.75390625f;
+        q.v1 = 1.0f;
+        context->transform_quad(&q);
+        draw_textured_quad_at_depth(&q.x0, scale);
+        if (textW > 20.0f) {
+            {
+                f32 k = 16.0f;
+                q.x0 = (left = pos[0]) + k;
+            }
+            q.y0 = pos[1];
+            q.x1 = 12.0f + ((left + textW) - 16.0f);
+            q.y1 = 19.0f + q.y0;
+            q.u0 = 0.62890625f;
+            q.v0 = 0.92578125f;
+            q.u1 = 0.69140625f;
+            q.v1 = 1.0f;
+            context->transform_quad(&q);
+            draw_textured_quad_at_depth(&q.x0, scale);
+        }
+        end_screen_draw();
+        pos[0] += 6.0f;
+        if (textW < 20.0f) {
+            pos[0] = __fmadds(0.5f, 20.0f - textW, pos[0]);
+        }
+        pos[1] += 3.0f;
+        set_text_draw_params(context, 0, 1, -1.0f / (0.07475f + context->depth), 100000.0f);
+        draw_small_font_string_clipped(pos, name, alphaBits, 1000000.0f);
     }
-    else
-    {
-      alpha = 0xFF;
-    }
-    alphaBits = alpha << 24;
-    color = argb & 0xffffff;
-    color |= alphaBits & 0xff000000;
-    pos[0] = context->x - 11.0f;
-    pos[1] = context->y - 10.0f;
-    scale = -1.0f / (0.0598f + context->depth);
-    begin_screen_draw(1);
-    TWindowSubStatusDisp::render_forward();
-    set_draw_texture_and_color(0, color);
-    q.x0 = pos[0];
-    q.y0 = pos[1];
-    q.x1 = 16.0f + q.x0;
-    q.y1 = 19.0f + q.y0;
-    q.u0 = 0.56640625f;
-    q.v0 = 0.92578125f;
-    q.u1 = 0.62890625f;
-    q.v1 = 1.0f;
-    context->transform_quad(&q);
-    draw_textured_quad_at_depth(&q.x0, scale);
-    if (textW < 20.0f)
-    {
-      q.x0 = 12.0f + ((20.0f + pos[0]) - 16.0f);
-    }
-    else
-    {
-      q.x0 = 12.0f + ((pos[0] + textW) - 16.0f);
-    }
-    q.y0 = pos[1];
-    q.x1 = 16.0f + q.x0;
-    q.y1 = 19.0f + q.y0;
-    q.u0 = 0.69140625f;
-    q.v0 = 0.92578125f;
-    q.u1 = 0.75390625f;
-    q.v1 = 1.0f;
-    context->transform_quad(&q);
-    draw_textured_quad_at_depth(&q.x0, scale);
-    if (textW > 20.0f)
-    {
-      {
-        f32 k = 16.0f;
-        q.x0 = (left = pos[0]) + k;
-      }
-      q.y0 = pos[1];
-      q.x1 = 12.0f + ((left + textW) - 16.0f);
-      q.y1 = 19.0f + q.y0;
-      q.u0 = 0.62890625f;
-      q.v0 = 0.92578125f;
-      q.u1 = 0.69140625f;
-      q.v1 = 1.0f;
-      context->transform_quad(&q);
-      draw_textured_quad_at_depth(&q.x0, scale);
-    }
-    end_screen_draw();
-    pos[0] += 6.0f;
-    if (textW < 20.0f)
-    {
-      pos[0] = __fmadds(0.5f, 20.0f - textW, pos[0]);
-    }
-    pos[1] += 3.0f;
-    set_text_draw_params(context, 0, 1, -1.0f / (0.07475f + context->depth), 100000.0f);
-    draw_small_font_string_clipped(pos, name, alphaBits, 1000000.0f);
-  }
 }
 
 #pragma pop
+
 void TWindowFukidasi::init_balloon(u16 speaker, const char *str, s32 client, f32 scale) {
     u32 len;
 
@@ -440,22 +433,22 @@ void TWindowFukidasi::init_flags(s32 flags) {
     this->display_age = 0.0f;
     this->set_depth(60000.0f);
     if (this->is_closed()) {
-        this->window_flags = (s32) (this->window_flags | 1);
+        this->window_flags = (s32)(this->window_flags | 1);
     }
-    this->balloon_flags = (u8) (this->balloon_flags & ~0x50);
+    this->balloon_flags = (u8)(this->balloon_flags & ~0x50);
     if (flags & 2) {
-        this->balloon_flags = (u8) (this->balloon_flags | 8);
+        this->balloon_flags = (u8)(this->balloon_flags | 8);
     } else {
-        this->balloon_flags = (u8) (this->balloon_flags & 0xFFFFFFF7);
+        this->balloon_flags = (u8)(this->balloon_flags & 0xFFFFFFF7);
     }
     if (flags & 0x20) {
-        this->balloon_flags = (u8) (this->balloon_flags | 2);
+        this->balloon_flags = (u8)(this->balloon_flags | 2);
         this->set_flag();
         this->set_flag2c_bit200();
         this->slot = 4;
         return;
     }
-    this->balloon_flags = (u8) (this->balloon_flags & 0xFFFFFFFD);
+    this->balloon_flags = (u8)(this->balloon_flags & 0xFFFFFFFD);
 }
 
 // Dead-stripped from the DOL: no code of it survives, only its literal (1e6,
@@ -467,54 +460,42 @@ void TWindowFukidasi::measure_text_unbounded(WindowTextEntry *entry) {
 }
 
 void TWindowFukidasi::set_text(const char *str, s32 flags) {
-  u32 length;
-  WindowTextEntry *entry;
-  init_flags(flags);
-  clear_flag();
-  if (content_kind != 0)
-  {
-    content_kind = 0U;
-    entry_list.destroy_all_items();
-    init_window_layout_entries(&entry_list, &window_fukidasi_layout_entries, client_index);
-  }
-  entry = (WindowTextEntry *)get_array_entry(0);
-  if (flags & 1)
-  {
-    set_text_entry_string(entry, str, 0x20);
-  }
-  else
-  {
-    set_text_entry_string(entry, str, 0);
-  }
-  if (flags & 4)
-  {
-    entry->flags |= 0x40;
-    measure_message_text_width_default(entry);
-  }
-  else
-  {
-    entry->measure_text(200.0f);
-  }
-  if (flags & 0x80)
-  {
-    entry->flags |= 0x200;
-  }
-  else
-  {
-    entry->flags &= 0xFFFFFDFF;
-  }
-  entry->color = 0xFF000000;
-  length = bounded_strlen(str, (u32)256);
-  hide_ticks = (s16) __fmadds(3.3f, (f32) length, 55.5f);
-  if (TWindowSubStatusDisp::get_card_window_scale((int) ((s32) client_index)) > 0.0f)
-  {
-    open_tick = 0;
-  }
-  play_sound_effect(0x53705, 0, 0, 0);
-  if (state != 0)
-  {
-    state = 5U;
-  }
+    u32 length;
+    WindowTextEntry *entry;
+    init_flags(flags);
+    clear_flag();
+    if (content_kind != 0) {
+        content_kind = 0U;
+        entry_list.destroy_all_items();
+        init_window_layout_entries(&entry_list, &window_fukidasi_layout_entries, client_index);
+    }
+    entry = (WindowTextEntry *)get_array_entry(0);
+    if (flags & 1) {
+        set_text_entry_string(entry, str, 0x20);
+    } else {
+        set_text_entry_string(entry, str, 0);
+    }
+    if (flags & 4) {
+        entry->flags |= 0x40;
+        measure_message_text_width_default(entry);
+    } else {
+        entry->measure_text(200.0f);
+    }
+    if (flags & 0x80) {
+        entry->flags |= 0x200;
+    } else {
+        entry->flags &= 0xFFFFFDFF;
+    }
+    entry->color = 0xFF000000;
+    length = bounded_strlen(str, (u32)256);
+    hide_ticks = (s16)__fmadds(3.3f, (f32)length, 55.5f);
+    if (TWindowSubStatusDisp::get_card_window_scale((int)((s32)client_index)) > 0.0f) {
+        open_tick = 0;
+    }
+    play_sound_effect(0x53705, 0, 0, 0);
+    if (state != 0) {
+        state = 5U;
+    }
 }
 
 void TWindowFukidasi::open(u32 *symbol, s32 flags) {
@@ -544,7 +525,7 @@ void TWindowFukidasi::open(u32 *symbol, s32 flags) {
         }
     }
     set_symbol_chat_parts(&entry_list, symbol);
-    TWindowSubSymbolChat::play_symbol_sound(((u32) *symbol >> 5U) & 0xF);
+    TWindowSubSymbolChat::play_symbol_sound(((u32)*symbol >> 5U) & 0xF);
     hide_ticks = 90;
 }
 
@@ -583,7 +564,7 @@ void TWindowFukidasi::set_color(u16 color) {
     this->balloon_color = 0xFFF8F8F8;
     TObjChara *chara;
     if (((u32)color < 12U) && ((chara = get_player_by_client_id((u32)color)) != 0) && !chara->obj_isState3_324()) {
-        this->balloon_color = (s32) balloon_color_table[(u16)color];
+        this->balloon_color = (s32)balloon_color_table[(u16)color];
     }
 }
 
@@ -678,6 +659,7 @@ void TWindowFukidasi::follow_anchor() {
 }
 
 #pragma fp_contract on
+
 s32 TWindowFukidasi::is_speaker_far_or_offscreen() {
     Vec pos;
     f32 scr[2];
@@ -729,6 +711,7 @@ s32 TWindowFukidasi::is_speaker_far_or_offscreen() {
     this->set_balloon_visible();
     return this->get_flag_bit1() != 0 ? 1 : 0;
 }
+
 #pragma fp_contract reset
 
 s32 TWindowFukidasi::project_anchor(Vec *pos, f32 *out) {
@@ -843,6 +826,7 @@ s32 TWindowFukidasi::shift_rect_with_head(f32 *rect, f32 *out) {
 }
 
 #pragma fp_contract on
+
 s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     NJS_POINT2 *o = (NJS_POINT2 *)out;
     Vec world;
@@ -862,15 +846,15 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (dist < 3.0f) {
         angle = 0xD400;
     } else {
-        a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(dy, dx)));
+        a = (s32)(RADIANS_TO_ANGLE * ((f64)atan2_float(dy, dx)));
         edge[0] = __fnmsubs(reach, cos_table_lookup(a), dx);
         edge[1] = __fnmsubs(reach, sin_table_lookup(a), dy);
         edge[0] /= 14.0f + frame_size[0];
         edge[1] /= 10.0f + frame_size[1];
-        angle = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
+        angle = (s32)(RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     }
     get_boundary_offset(angle, edge);
-    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32)(RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] = __fmadds(reach, cos_table_lookup(a), edge[0]);
     edge[1] = __fmadds(reach, sin_table_lookup(a), edge[1]);
     if (fabs_float(dist - newton_sqrtf(edge[0] * edge[0] + edge[1] * edge[1])) < 10.0f) {
@@ -884,7 +868,7 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
         return 1;
     }
-    t = (1.0f / 32768.0f) * (f32) rand();
+    t = (1.0f / 32768.0f) * (f32)rand();
     FUSED_ADD_TO(edge[0], t, dx - edge[0]);
     FUSED_ADD_TO(edge[1], t, dy - edge[1]);
     o->x = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
@@ -892,9 +876,9 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) ((f32) a + __fmsubs(32768.0f, (1.0f / 32768.0f) * (f32) rand(), 16384.0f));
+    angle = (s32)((f32)a + __fmsubs(32768.0f, (1.0f / 32768.0f) * (f32)rand(), 16384.0f));
     get_boundary_offset(angle, edge);
-    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32)(RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] = __fmadds(reach, cos_table_lookup(a), edge[0]);
     edge[1] = __fmadds(reach, sin_table_lookup(a), edge[1]);
     o->x = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
@@ -905,9 +889,9 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (draw_resolved_window(&o->x, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) (65536.0f * ((1.0f / 32768.0f) * (f32) rand()));
+    angle = (s32)(65536.0f * ((1.0f / 32768.0f) * (f32)rand()));
     get_boundary_offset(angle, edge);
-    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32)(RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] = __fmadds(reach, cos_table_lookup(a), edge[0]);
     edge[1] = __fmadds(reach, sin_table_lookup(a), edge[1]);
     o->x = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
@@ -915,8 +899,9 @@ s32 TWindowFukidasi::rest_balloon(f32 *rect, f32 *out) {
     if (clamp_position(&o->x, 1.0f) != 0) {
         return 0;
     }
-    return (u32) __cntlzw((uaddr) draw_resolved_window(&o->x, target_size, 4)) >> 5;
+    return (u32)__cntlzw((uaddr)draw_resolved_window(&o->x, target_size, 4)) >> 5;
 }
+
 #pragma fp_contract reset
 
 s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
@@ -931,14 +916,14 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     reach = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, &world);
     dx = __fmadds(0.5f, frame_size[0], rect[0]) - head_position[0];
     dy = __fmadds(0.5f, frame_size[1], rect[1]) - head_position[1];
-    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(dy, dx)));
+    a = (s32)(RADIANS_TO_ANGLE * ((f64)atan2_float(dy, dx)));
     edge[0] = __fnmsubs(reach, cos_table_lookup(a), dx);
     edge[1] = __fnmsubs(reach, sin_table_lookup(a), dy);
     edge[0] /= 14.0f + frame_size[0];
     edge[1] /= 10.0f + frame_size[1];
-    angle = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
+    angle = (s32)(RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     get_boundary_offset(angle + ANGLE_DEGREES(180), edge);
-    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32)(RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] = __fmadds(reach, cos_table_lookup(a), edge[0]);
     edge[1] = __fmadds(reach, sin_table_lookup(a), edge[1]);
     o[0] = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
@@ -949,9 +934,9 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     if (draw_resolved_window(o, target_size, 4) == NULL) {
         return 1;
     }
-    angle = (s32) ((f32) a + __fmsubs(32768.0f, (1.0f / 32768.0f) * (f32) rand(), 16384.0f));
+    angle = (s32)((f32)a + __fmsubs(32768.0f, (1.0f / 32768.0f) * (f32)rand(), 16384.0f));
     get_boundary_offset(angle, edge);
-    a = (s32) (RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
+    a = (s32)(RADIANS_TO_ANGLE * ((f64)atan2_float(edge[1], edge[0])));
     edge[0] = __fmadds(reach, cos_table_lookup(a), edge[0]);
     edge[1] = __fmadds(reach, sin_table_lookup(a), edge[1]);
     o[0] = __fnmsubs(0.5f, target_size[0], head_position[0] + edge[0]);
@@ -959,7 +944,7 @@ s32 TWindowFukidasi::try_place_bubble(f32 *rect, f32 *o) {
     if (clamp_position(o, 1.0f) != 0) {
         return 0;
     }
-    return (u32) __cntlzw((uaddr) draw_resolved_window(o, target_size, 4)) >> 5;
+    return (u32)__cntlzw((uaddr)draw_resolved_window(o, target_size, 4)) >> 5;
 }
 
 s32 TWindowFukidasi::find_random_free_position(f32 *rect, f32 *out) {
@@ -968,13 +953,13 @@ s32 TWindowFukidasi::find_random_free_position(f32 *rect, f32 *out) {
     f32 y;
     f32 h;
     f32 t;
-    t = (1.0f / 32768.0f) * (f32) rand();
+    t = (1.0f / 32768.0f) * (f32)rand();
     out[0] = __fmadds(t, w, x);
     y = TWindowCtrlMain::get_top(client_index);
     h = (TWindowCtrlMain::get_bottom(client_index) - TWindowCtrlMain::get_top(client_index)) - target_size[1];
-    t = (1.0f / 32768.0f) * (f32) rand();
+    t = (1.0f / 32768.0f) * (f32)rand();
     out[1] = __fmadds(t, h, y);
-    return (u32) __cntlzw((uaddr) draw_resolved_window(out, target_size, 4)) >> 5;
+    return (u32)__cntlzw((uaddr)draw_resolved_window(out, target_size, 4)) >> 5;
 }
 
 void TWindowFukidasi::place_rect_at_head_or_slot() {
@@ -1012,7 +997,7 @@ s32 TWindowFukidasi::calc_name_plate_angle(Vec *world, f32 *scr, f32 *rect, f32 
     f32 reach = 1000.0f / xyz_distance(&camera_ctrl_instance->pos, world);
     f32 dx = (0.5f * size[0] + rect[0]) - scr[0];
     f32 dy = ((0.5f * size[1] + rect[1]) - 19.0f) - (scr[1] - reach);
-    return (s32) (RADIANS_TO_ANGLE * atan2_float(dy, dx));
+    return (s32)(RADIANS_TO_ANGLE * atan2_float(dy, dx));
 }
 
 void TWindowFukidasi::request_balloon_hide() {
@@ -1029,11 +1014,14 @@ s32 TWindowFukidasi::approach(f32 target) {
         this->tail_scale = target;
         return 1;
     }
-    this->tail_scale = (f32) (this->tail_scale + x);
+    this->tail_scale = (f32)(this->tail_scale + x);
     return 0;
 }
 
-void TWindowFukidasi::sync_display_pos() { this->content_scale[0] = this->tail_scale; this->content_scale[1] = this->tail_scale; }
+void TWindowFukidasi::sync_display_pos() {
+    this->content_scale[0] = this->tail_scale;
+    this->content_scale[1] = this->tail_scale;
+}
 
 void TWindowFukidasi::calc_text_size(f32 *out) {
     WindowTextEntry *e;
@@ -1070,10 +1058,11 @@ s32 TWindowFukidasi::check_card_match_enabled(const char *text) {
     if (content_kind != 0) {
         return 0;
     }
-    return (u32) __cntlzw(strcmp(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), text)) >> 5;
+    return (u32)__cntlzw(strcmp(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), text)) >> 5;
 }
 
 #pragma fp_contract on
+
 void TWindowFukidasi::rearm_balloon(s32 flags) {
     u32 n;
 
@@ -1084,7 +1073,7 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
     switch (content_kind) {
     case 0:
         n = bounded_strlen(static_cast<WindowTextEntry *>(get_array_entry(0))->get_text(), (u32)256);
-        hide_ticks = (s16) FUSED_MUL_ADD(3.3f, (f32) n, 55.5f);
+        hide_ticks = (s16)FUSED_MUL_ADD(3.3f, (f32)n, 55.5f);
         break;
     case 1:
         hide_ticks = 90;
@@ -1093,6 +1082,7 @@ void TWindowFukidasi::rearm_balloon(s32 flags) {
         break;
     }
 }
+
 #pragma fp_contract reset
 
 s32 TWindowFukidasi::is_speech_balloon_ready() {

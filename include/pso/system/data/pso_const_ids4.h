@@ -27,5 +27,4 @@ void assign_default_photon_blast_palette_slots(TPlyDispConfig *palettes);
 // Puts a photon blast into the first free one of slots 1-3 of the palettes.
 void assign_photon_blast_palette_slot(TPlyDispConfig *palettes, s32 slot);
 
-
 #endif

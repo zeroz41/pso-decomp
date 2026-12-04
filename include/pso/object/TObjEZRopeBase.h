@@ -35,6 +35,7 @@ public:
     TObjEZRopeEnd *ends;
     TObjEZRopeCollider *colliders;
     Vec *points;
+
 public:
     TObjEZRopeBase(TObject *parent);
     virtual ~TObjEZRopeBase();

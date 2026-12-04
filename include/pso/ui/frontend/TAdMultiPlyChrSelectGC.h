@@ -25,36 +25,38 @@ struct TWindowMessageYesNo;
 
 struct TAdMultiPlyChrSelectGC : public TObject {
     static const char *name;
-    static TAdMultiPlyChrSelectGC * instance;
+    static TAdMultiPlyChrSelectGC *instance;
     static s32 selected_slot;
     static s32 select_mode;
     static s32 selected_slot_order[4];
+
     struct SlotGridPosition {
         s32 card_slot;
         s32 cursor_column;
     };
+
     TAdMultiPlyChrSelectGC(TObject *, s32);
     virtual ~TAdMultiPlyChrSelectGC();
     static TAdChrSelPlayerGC *get_or_create_player(TObject *parent, s32 mode, s32 index, s32 slot);
     void create_widgets();
     void update_guide_text(s32);
     virtual void render();
-    s32 state_frames;   // 0x1C  frames in the current state; run_task zeroes it on a state change
-    s32 state;          // 0x20  index into run_task's state handler table
-    s32 prev_state;     // 0x24  state before this frame's handler ran
-    s32 next_state;     // 0x28  state update_idle_timer moves to once the wait ends
-    s32 exit_action;    // 0x2C  what run_state_28 does on leaving (0 opening movie, 1 start, 2 none)
-    s32 last_card_slot; // 0x30  player_plate's active card slot when last checked
-    s32 last_cursor;    // 0x34  player_plate's cursor when last checked
-    s32 swap_slot;      // 0x38  slot passed to swap_characters (swap_search + 4)
+    s32 state_frames;      // 0x1C  frames in the current state; run_task zeroes it on a state change
+    s32 state;             // 0x20  index into run_task's state handler table
+    s32 prev_state;        // 0x24  state before this frame's handler ran
+    s32 next_state;        // 0x28  state update_idle_timer moves to once the wait ends
+    s32 exit_action;       // 0x2C  what run_state_28 does on leaving (0 opening movie, 1 start, 2 none)
+    s32 last_card_slot;    // 0x30  player_plate's active card slot when last checked
+    s32 last_cursor;       // 0x34  player_plate's cursor when last checked
+    s32 swap_slot;         // 0x38  slot passed to swap_characters (swap_search + 4)
     s32 controllers_ready; // 0x3C  run_task: port 0 connected and at least two players ready
     s32 show_flag_notice;  // 0x40  the slot under the cursor has data flag 1 set (guide lines 0xD/0xE)
-    s32 guide_state;    // 0x44  which guide line is shown (0, 1, 2 = ready)
-    s32 mode;           // 0x48  constructor mode; switch in handle_event and run_state_27
-    s32 cursor;         // 0x4C  get_clamped_cursor() of this frame
-    s32 move_requested; // 0x50  "move" was chosen from the choice menu; update_select starts the move
-    s32 move_finished;  // 0x54  cleared while a move is pending or found no free slot
-    s32 swap_search;    // 0x58  first extra slot (0..2) the swap search starts from
+    s32 guide_state;       // 0x44  which guide line is shown (0, 1, 2 = ready)
+    s32 mode;              // 0x48  constructor mode; switch in handle_event and run_state_27
+    s32 cursor;            // 0x4C  get_clamped_cursor() of this frame
+    s32 move_requested;    // 0x50  "move" was chosen from the choice menu; update_select starts the move
+    s32 move_finished;     // 0x54  cleared while a move is pending or found no free slot
+    s32 swap_search;       // 0x58  first extra slot (0..2) the swap search starts from
     TAdChrSelPlyPlateGC *player_plate;
     TAdChrSelPlayerGC *player_preview;
     TAdGuideTxtGC *guide;
@@ -127,20 +129,20 @@ struct TAdMultiPlyChrSelectGC : public TObject {
     static int get_chr_select_state();
     static TAdChrMoveEffectGC *get_move_effect(TObject *ad_chr_move_effect_gc);
     static TAdChrSelASlotGC *get_or_create_slot_window(TObject *parent, s32 mode);
-    TAdChrSelASlotGC *a_slot;        // 0x68  get_or_create_slot_window
-    TAdChrSelBSlotGC *b_slot;        // 0x6C  TAdChrSelBSlotGC::create
-    TAdSelectCurGC *select_cursor;   // 0x70
+    TAdChrSelASlotGC *a_slot;      // 0x68  get_or_create_slot_window
+    TAdChrSelBSlotGC *b_slot;      // 0x6C  TAdChrSelBSlotGC::create
+    TAdSelectCurGC *select_cursor; // 0x70
     TAdFadeGC *fade_task;
     TAdGameStartGC *game_start;
-    TWindowMenu *choice_menu;                      // 0x7C  create_choice_menu (4 entries)
-    TWindowMenu *moving_notice;                    // 0x80  create_moving_notice, shown while a character moves
-    TWindowMenu *full_notice;                      // 0x84  create_full_notice, shown when no free slot was found
-    TWindowMessageYesNo *confirm_window;           // 0x88  create_confirm_window
-    TWindowMessageYesNo *yes_no_prompt;            // 0x8C  a_slot->open_yes_no_window for a transferred character
-    TWindowMessageYesNo *create_character_prompt;  // 0x90  a_slot->open_create_character_prompt
-    TWindowMessageYesNo *yes_no_dialog;            // 0x94  create_yes_no_dialog, swap search prompt
-    TWindowMessageYesNo *delete_prompt;            // 0x98  create_delete_prompt, choice menu entry 2
-    s32 resumed;                                   // 0x9C  set by handle_event when returning to the scene
+    TWindowMenu *choice_menu;                     // 0x7C  create_choice_menu (4 entries)
+    TWindowMenu *moving_notice;                   // 0x80  create_moving_notice, shown while a character moves
+    TWindowMenu *full_notice;                     // 0x84  create_full_notice, shown when no free slot was found
+    TWindowMessageYesNo *confirm_window;          // 0x88  create_confirm_window
+    TWindowMessageYesNo *yes_no_prompt;           // 0x8C  a_slot->open_yes_no_window for a transferred character
+    TWindowMessageYesNo *create_character_prompt; // 0x90  a_slot->open_create_character_prompt
+    TWindowMessageYesNo *yes_no_dialog;           // 0x94  create_yes_no_dialog, swap search prompt
+    TWindowMessageYesNo *delete_prompt;           // 0x98  create_delete_prompt, choice menu entry 2
+    s32 resumed;                                  // 0x9C  set by handle_event when returning to the scene
     void open_windows();
     void init_windows();
     void open_char_select();
@@ -149,7 +151,6 @@ struct TAdMultiPlyChrSelectGC : public TObject {
     void update_state_option();
     void update_card_confirm();
 };
-
 
 LAYOUT_ASSERT(TAdMultiPlyChrSelectGC_size, sizeof(TAdMultiPlyChrSelectGC) == 0xA0);
 LAYOUT_ASSERT(TAdMultiPlyChrSelectGC_player_preview_offset, offsetof(TAdMultiPlyChrSelectGC, player_preview) == 0x60);

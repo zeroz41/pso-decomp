@@ -12,6 +12,7 @@ struct PointLight;
 class TBoss2LaserLight : public TObject {
 public:
     enum State { OFF, FADE_IN, ON, FADE_OUT };
+
     enum Request { REQUEST_NONE, REQUEST_ON, REQUEST_OFF };
 
     Vec *m_position;

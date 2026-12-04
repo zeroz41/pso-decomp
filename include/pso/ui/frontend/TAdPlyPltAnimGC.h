@@ -15,18 +15,18 @@ struct PlyPltAnimQuad {
 class TAdPlyPltAnimGC : public TObject {
 public:
     static const char *class_name;
-    static TAdPlyPltAnimGC * instances[5];
+    static TAdPlyPltAnimGC *instances[5];
     PlyPltAnimQuad quad;   // drawn by render(), position set by run_task()
     PlyPltAnimQuad target; // position set by start_anim_rect
     f32 center_x;          // centre of the target rect
     f32 center_y;
-    f32 scale_x;           // size relative to the target rect
+    f32 scale_x; // size relative to the target rect
     f32 scale_y;
     u8 alpha;
     u8 _pad6D[0x3];
-    s32 index;             // plate index (ctor argument)
-    s32 state;             // set_anim_state: 1 while animating, 0 stopped
-    s32 frame;             // animation frame, -1 when stopped
+    s32 index; // plate index (ctor argument)
+    s32 state; // set_anim_state: 1 while animating, 0 stopped
+    s32 frame; // animation frame, -1 when stopped
 
     TAdPlyPltAnimGC(TObject *parent, s32 plate);
     virtual ~TAdPlyPltAnimGC();
@@ -39,7 +39,6 @@ public:
 };
 
 LAYOUT_ASSERT(TAdPlyPltAnimGC_size, sizeof(TAdPlyPltAnimGC) == 0x7C);
-
 
 void register_player_prate();
 void free_player_prate();

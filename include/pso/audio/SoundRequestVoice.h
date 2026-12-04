@@ -35,6 +35,7 @@ struct SoundRequestVoice {
     s32 studio, age;
     f32 reverb;
 };
+
 #include <stddef.h>
 LAYOUT_ASSERT(SoundRequestVoice_size, sizeof(SoundRequestVoice) == 0xA0);
 LAYOUT_ASSERT(SoundRequestVoice_actor_offset, offsetof(SoundRequestVoice, actor) == 0x1C);
@@ -43,7 +44,7 @@ LAYOUT_ASSERT(SoundRequestVoice_previousReverb_offset, offsetof(SoundRequestVoic
 LAYOUT_ASSERT(SoundRequestVoice_studio_offset, offsetof(SoundRequestVoice, studio) == 0x94);
 LAYOUT_ASSERT(SoundRequestVoice_reverb_offset, offsetof(SoundRequestVoice, reverb) == 0x9C);
 
-void send_sound_request_reverb(SoundRequestVoice* voice);
+void send_sound_request_reverb(SoundRequestVoice *voice);
 void voice_start_stub(SoundRequestVoice *v);
 void voice_pitch_stub(SoundRequestVoice *v);
 #endif

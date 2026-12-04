@@ -5,7 +5,9 @@
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/player/TPlyCharData.h"
 
-int CharacterPreview::is_unloaded() { return completion_flags == 0; }
+int CharacterPreview::is_unloaded() {
+    return completion_flags == 0;
+}
 
 CharacterPreview::CharacterPreview(TObject *parent, void *visual, s32 load_slot) {
     CharacterPreviewLoadArgs args;

@@ -11,7 +11,7 @@ struct BmlResource;
 struct TObjRainbowLobby : public TObjMapObject {
     TObjRainbowLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjRainbowLobby();
-    s32 state;  // 0 hidden, 2 fading in, 3 shown, 1 fading out
+    s32 state; // 0 hidden, 2 fading in, 3 shown, 1 fading out
     virtual void render();
     virtual void run_task();
     static void *create(ObjectSetData *set_data);

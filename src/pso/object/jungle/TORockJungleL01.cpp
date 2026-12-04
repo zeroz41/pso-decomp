@@ -34,8 +34,8 @@ extern const char *bm_o_rock_jungle_motion_names[1];
 // The jungle rocks (gc11m, gc31m, gc52m) and the pieces the small and
 // middle ones break into (hahen).
 const char *bm_o_rock_jungle_model_names[6] = {
-    "fe_objiwa_gc11m.gj", "fe_objiwa_gc11mhahen.gj", "fe_objiwa_gc31m.gj",
-    "fe_objiwa_gc31mhahen.gj", "fe_objiwa_gc52m.gj", NULL,
+    "fe_objiwa_gc11m.gj",      "fe_objiwa_gc11mhahen.gj", "fe_objiwa_gc31m.gj",
+    "fe_objiwa_gc31mhahen.gj", "fe_objiwa_gc52m.gj",      NULL,
 };
 BmlResourceDescriptor TORockJungleS01_resource_descriptor = {
     "bm_o_rock_jungle.bml", bm_o_rock_jungle_model_names, bm_o_rock_jungle_motion_names, 5, 0,
@@ -63,6 +63,7 @@ const char *rock_jungle_s01_name = "TORockJungleS01";
 // L01 constructor reaches its .rodata from one pooled base: pool_data is off
 // for this function only.
 #pragma pool_data off
+
 void TORockJungleS01::load_resources() {
     BmlResource *resource;
 
@@ -80,9 +81,9 @@ void TORockJungleS01::load_resources() {
         rock_jungle_s01_texture_resource = LoadPvmFileTls("o_rock_jungle_123.GVM");
         break;
     }
-    TObjNpcEnemy::register_ginja(0x3E, get_model(0),
-                           get_jungle_rock_texture_resource(0), 5.0f, 0.0f);
+    TObjNpcEnemy::register_ginja(0x3E, get_model(0), get_jungle_rock_texture_resource(0), 5.0f, 0.0f);
 }
+
 #pragma pool_data reset
 
 void TORockJungleS01::free_globals() {
@@ -147,8 +148,8 @@ void *TORockJungleS01::create(ObjectSetData *set_data) {
 void TORockJungleS01::throw_debris() {
     Vec offsets[1] = { { 0.0f, 0.0f, 0.0f } };
     TObjChipParams params = {
-        0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f },
-        { 0x400, 0x100, 0x400 }, 1, 30, 0.0f, 0.6f, 0, 0, 0x16,
+        0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f }, { 0x400, 0x100, 0x400 }, 1, 30, 0.0f, 0.6f,
+        0,     0,     0x16,
     };
     Vec offset;
     s32 i;
@@ -241,8 +242,8 @@ void *TORockJungleM01::create(ObjectSetData *set_data) {
 void TORockJungleM01::throw_debris() {
     Vec offsets[1] = { { 0.0f, 0.0f, 0.0f } };
     TObjChipParams params = {
-        0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f },
-        { 0x400, 0x100, 0x400 }, 1, 30, 0.0f, 0.6f, 0, 0, 0x16,
+        0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f }, { 0x400, 0x100, 0x400 }, 1, 30, 0.0f, 0.6f,
+        0,     0,     0x16,
     };
     Vec offset;
     s32 i;

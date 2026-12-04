@@ -16,11 +16,10 @@
 
 const char *TObjEneDellBiter_Eff_Rush::class_name = "TObjEneDellBiter_Eff_Rush";
 const char *TObjEneDellBiter_Eff_TpAbsorb1::class_name = "TObjEneDellBiter_Eff_TpAbsorb1";
-extern const AreaAttackContact dell_biter_tp_absorb_hit_params = {3.0f, 3};
-extern const DirectAttackPayload dell_biter_tp_absorb_attack = {0, 20.0f};
+extern const AreaAttackContact dell_biter_tp_absorb_hit_params = { 3.0f, 3 };
+extern const DirectAttackPayload dell_biter_tp_absorb_attack = { 0, 20.0f };
 
-TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(
-    TObject *parent, TObjBase *source, TObjChara *recipient, f32 speed)
+TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(TObject *parent, TObjBase *source, TObjChara *recipient, f32 speed)
     : TObject(parent) {
     Vec displacement;
     m_name = TObjEneDellBiter_Eff_Rush::class_name;
@@ -67,8 +66,8 @@ void TObjEneDellBiter_Eff_Rush::run_task() {
 
 void TObjEneDellBiter_Eff_Rush::render() {}
 
-TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(
-    TObject *parent, TObjBase *owner, const Vec *origin, s32 angle, AreaAttackHistory *history, f32 attack_power)
+TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(TObject *parent, TObjBase *owner, const Vec *origin,
+                                                               s32 angle, AreaAttackHistory *history, f32 attack_power)
     : TAttackCollider(parent, owner) {
     m_name = TObjEneDellBiter_Eff_TpAbsorb1::class_name;
     power = attack_power;
@@ -80,7 +79,7 @@ TObjEneDellBiter_Eff_TpAbsorb1::TObjEneDellBiter_Eff_TpAbsorb1(
     direction.z = cos_table_lookup(angle);
     attack_history = history;
     bodies->shape = 1;
-    Angle3 angles = {0, angle - ANGLE_DEGREES(90), ANGLE_DEGREES(90)};
+    Angle3 angles = { 0, angle - ANGLE_DEGREES(90), ANGLE_DEGREES(90) };
     effect = (TParticleCtrl *)create_particle_controller_with_angles(&position, &angles, 528, 0x32, 2);
     effect->clear_active_flag();
 }

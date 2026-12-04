@@ -17,14 +17,14 @@ struct TTecLuker : public TTecCircle {
     virtual ~TTecLuker();
     virtual void apply_to_target(TObjChara *);
     virtual void run_task();
-    PositionPlacementQueue *placement;  // the placement search a local caster starts for the pipe
-    TTelepipeSelectField *field;  // the selectable field at pipe_pos
-    s16 floor;  // get_current_floor() when cast
-    u16 traveller;  // the client the pipe belongs to (local_client_id or the caster)
+    PositionPlacementQueue *placement; // the placement search a local caster starts for the pipe
+    TTelepipeSelectField *field;       // the selectable field at pipe_pos
+    s16 floor;                         // get_current_floor() when cast
+    u16 traveller;                     // the client the pipe belongs to (local_client_id or the caster)
     TTelepipeEffect *visual;
     Vec pipe_pos;
-    s32 phase;  // 0 placing, 1 open, 2 warping, 3 warp, 4 done
-    s32 warp_frames;  // frames spent in phase 2
+    s32 phase;       // 0 placing, 1 open, 2 warping, 3 warp, 4 done
+    s32 warp_frames; // frames spent in phase 2
     static void apply_all_players();
     static void create_for_player(int client, Vec *pos);
     static void create(TObjBase *source, Vec *pos, Vec *target, s32 level);

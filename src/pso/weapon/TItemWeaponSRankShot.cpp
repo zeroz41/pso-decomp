@@ -11,7 +11,7 @@
 #include "AngleUnits.h"
 
 // The spread of the five shots (launch_shot angles).
-s32 s_rank_shot_marker_offsets[5] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25)};
+s32 s_rank_shot_marker_offsets[5] = { 0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25) };
 
 TItemWeaponSRankShot::~TItemWeaponSRankShot() {}
 

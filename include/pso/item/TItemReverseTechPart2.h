@@ -11,6 +11,7 @@ public:
     virtual ~TItemReverseTechPart2();
     virtual void run_task();
     virtual void render();
+
 public:
     static void destroy_and_flag(TObject *fade);
 
@@ -25,6 +26,7 @@ public:
     s32 shown_count;
     static const char *name;
 };
+
 LAYOUT_ASSERT(TItemReverseTechPart2Size, sizeof(TItemReverseTechPart2) == 0x158);
 
 #endif

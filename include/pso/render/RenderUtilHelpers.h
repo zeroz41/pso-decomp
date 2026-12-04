@@ -17,6 +17,7 @@ extern unsigned int __float_huge[];
 
 #pragma push
 #pragma pool_data off
+
 f64 sqrt_double(f64 x) {
     if (x > 0.0) {
         f64 guess = __frsqrte(x);
@@ -34,13 +35,16 @@ f64 sqrt_double(f64 x) {
     }
     return *(f32 *)__float_huge;
 }
+
 #pragma pop
 
 void set_global_draw_flag_bits(void *owner, u32 bits) {
     model_render_flags |= bits;
 }
 
-void restore_model_render_flags(void *owner) { model_render_flags = color_draw_saved_render_flags; }
+void restore_model_render_flags(void *owner) {
+    model_render_flags = color_draw_saved_render_flags;
+}
 
 void restore_model_material_color(void *owner) {
     copy_argb(&model_material_color, &color_draw_saved_color);
@@ -60,6 +64,8 @@ void save_model_material_color(void *owner) {
     copy_argb(&color_draw_saved_color, &model_material_color);
 }
 
-void save_model_render_flags(void *owner) { color_draw_saved_render_flags = model_render_flags; }
+void save_model_render_flags(void *owner) {
+    color_draw_saved_render_flags = model_render_flags;
+}
 
 #endif

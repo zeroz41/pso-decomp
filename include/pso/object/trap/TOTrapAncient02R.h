@@ -24,7 +24,7 @@ struct TOTrapAncient02R : public TOTrapAncient02 {
     virtual f32 receive_physical_attack(TObjChara *, f32);
     virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
     virtual s32 select_melee_contact_body(TObjChara *, f32);
-    s32 technique;  // name inferred: set param 6 clamped to 0-4, picks the technique update_springing casts (Foie, Zonde, Gibarta, Megid, Gifoie)
+    s32 technique; // name inferred: set param 6 clamped to 0-4, picks the technique update_springing casts (Foie, Zonde, Gibarta, Megid, Gifoie)
     s32 tech_level; // name inferred: scale.z + 2 * difficulty + 1, the level update_springing casts it at
     s32 switch_id;  // name inferred: set param 5, the floor switch find_target_player waits for (-1: none)
     s32 hits;       // name inferred: scale.y clamped to 1-256, counted down by receive_physical_attack

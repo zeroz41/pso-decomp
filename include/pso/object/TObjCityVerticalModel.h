@@ -16,6 +16,7 @@ public:
     s32 wait_timer;
     f32 y_offset;
 };
+
 LAYOUT_ASSERT(TObjCityVerticalModel_size, sizeof(TObjCityVerticalModel) == 0xA0);
 
 #endif

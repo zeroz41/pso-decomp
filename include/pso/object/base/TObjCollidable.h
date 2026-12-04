@@ -14,14 +14,15 @@ struct CsnGroundCandidates;
 // One collision body of an actor (TObjCollidable::bodies points at the actor's
 // array of them); init_collision_body_parts copies a static table of these.
 struct CollisionBody {
-    Vec offset;      // from the actor's position, turned by its y rotation
-    f32 radius;      // a sphere's radius, a box's half depth (z)
-    f32 half_width;  // a box's half width (x)
-    s32 shape;       // 0 sphere, 1 box
+    Vec offset;     // from the actor's position, turned by its y rotation
+    f32 radius;     // a sphere's radius, a box's half depth (z)
+    f32 half_width; // a box's half width (x)
+    s32 shape;      // 0 sphere, 1 box
     u32 flags;
-    Vec center;      // offset placed in the world by refresh_collision_body_centers
-    f32 defense;  // per-body defense value the bosses fill in from their parameter blocks (0 for plain bodies); name inferred
+    Vec center; // offset placed in the world by refresh_collision_body_centers
+    f32 defense; // per-body defense value the bosses fill in from their parameter blocks (0 for plain bodies); name inferred
 };
+
 // *dst = *src, the copy CodeWarrior 1.3.2 generates (TBoss1DragonColli's TU).
 void copy_collision_body(CollisionBody *dst, const CollisionBody *src);
 
@@ -42,7 +43,7 @@ public:
     static s32 is_valid_and_active(const TObjCollidable *actor);
     // Empty in this build; the ancient trap and chainsaw call it from their demo and debug-draw updates.
     void collision_update_stub();
-    void*set_collision_body(CollisionBody *body);
+    void *set_collision_body(CollisionBody *body);
     void clear_collision_bodies();
     // Clear / set the collision flag (bit 1) of every body.
     void disable_all_bodies();
@@ -78,21 +79,23 @@ public:
     // The ground polygons project_actor_to_ground last found (csnVectorUnder's
     // cache), NULL to query without one.
     CsnGroundCandidates *ground_cache;
-    u16 interactor;  // client id of the player interacting, NO_ENTITY_ID for none
-    u16 hit_receive_state;  // 1 allows this object to receive hits
+    u16 interactor;        // client id of the player interacting, NO_ENTITY_ID for none
+    u16 hit_receive_state; // 1 allows this object to receive hits
     CursorAction cursor_action;
-    FlagWord *body_flags;  // one word per collision body
-    FlagWord own_body_flags;  // body_flags of an actor with a single body
+    FlagWord *body_flags;    // one word per collision body
+    FlagWord own_body_flags; // body_flags of an actor with a single body
     CollisionBody *bodies;
     s32 body_count;
 };
+
 LAYOUT_ASSERT(TObjCollidableHitReceiveStateOffset, offsetof(TObjCollidable, hit_receive_state) == 0x96);
 
 // The actor and collision body a weapon's hit reports.
 struct ActorBodyHit {
     TObjCollidable *target;
-    s32 body;  // index into target->bodies
+    s32 body; // index into target->bodies
 };
+
 void copy_actor_body_hit(ActorBodyHit *destination, const ActorBodyHit *source);
 
 struct G_UpdateObjectState_6x0B;

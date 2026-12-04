@@ -10,7 +10,7 @@ struct BmlResource;
 // The cave door that slides up 60 units out of the floor; its light shows
 // which way it is locked and pulses red while it is shut.
 struct TODoorCave03 : public TODoorBase {
-    enum { PULSE_RISING = 0x10000 };  // door_flags: light_color.r is rising
+    enum { PULSE_RISING = 0x10000 }; // door_flags: light_color.r is rising
 
     TODoorCave03(TObject *parent, ObjectSetData *set_data);
     virtual ~TODoorCave03();

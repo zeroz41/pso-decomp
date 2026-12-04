@@ -17,7 +17,7 @@ s32 validate_6x4B_hit_by_enemy(G_HitByEnemy_6x4B_6x4C *packet) {
     if (hp < 0) {
         return 0;
     }
-    return (u32) __cntlzw(is_xz_nonfinite(packet->velocity.xz)) >> 5;
+    return (u32)__cntlzw(is_xz_nonfinite(packet->velocity.xz)) >> 5;
 }
 
 s32 validate_6x4C_hit_by_enemy(G_HitByEnemy_6x4B_6x4C *packet) {
@@ -29,7 +29,7 @@ s32 validate_6x4C_hit_by_enemy(G_HitByEnemy_6x4B_6x4C *packet) {
     if (hp < 0) {
         return 0;
     }
-    return (u32) __cntlzw(is_xz_nonfinite(packet->velocity.xz)) >> 5;
+    return (u32)__cntlzw(is_xz_nonfinite(packet->velocity.xz)) >> 5;
 }
 
 s32 validate_6x4D_player_died(G_ClientIDHeader *packet) {
@@ -56,7 +56,8 @@ s32 validate_6x52_set_animation_state(G_SetAnimationState_6x52 *packet) {
     if (!validate_subcommand_client(&packet->header)) {
         return 0;
     }
-    if ((!is_action_id_none(packet->animation) && (packet->animation < 0)) || (packet->animation >= get_player_action_motion_count())) {
+    if ((!is_action_id_none(packet->animation) && (packet->animation < 0)) ||
+        (packet->animation >= get_player_action_motion_count())) {
         return 0;
     }
     return 1;
@@ -91,7 +92,8 @@ s32 validate_6x58_lobby_animation(G_LobbyAnimation_6x58 *packet) {
     if (!validate_subcommand_client(&packet->header)) {
         return 0;
     }
-    if ((!is_action_id_none(packet->animation_number) && (packet->animation_number < 0)) || (packet->animation_number >= get_player_action_motion_count())) {
+    if ((!is_action_id_none(packet->animation_number) && (packet->animation_number < 0)) ||
+        (packet->animation_number >= get_player_action_motion_count())) {
         return 0;
     }
     return 1;
@@ -101,7 +103,8 @@ s32 validate_6xAB(G_CreateLobbyChair_6xAB *packet) {
     if (!validate_subcommand_client(&packet->header)) {
         return 0;
     }
-    if ((!is_action_id_none(packet->animation_number) && (packet->animation_number < 0)) || (packet->animation_number >= get_player_action_motion_count())) {
+    if ((!is_action_id_none(packet->animation_number) && (packet->animation_number < 0)) ||
+        (packet->animation_number >= get_player_action_motion_count())) {
         return 0;
     }
     return 1;

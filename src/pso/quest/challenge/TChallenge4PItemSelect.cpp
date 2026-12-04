@@ -46,8 +46,6 @@ TChallenge4PResult *challenge4p_result_slot_entries[4];
 void resume_challenge_result_processing(TChallenge4PResult *result);
 const char *challenge_4p_result_class_name = "TChallenge4PResult";
 
-
-
 TChallenge4PResult::TChallenge4PResult(TObject *parent, u16 slot, s32 resultCode) : TObject(parent) {
     m_name = challenge_4p_result_class_name;
     slot_index = slot;
@@ -157,7 +155,10 @@ void TChallenge4PResult::update_wait_input() {
         this->state_1c = 3;
     }
 }
-void TChallenge4PResult::queue_destruction() { TObject::queue_destruction(); }
+
+void TChallenge4PResult::queue_destruction() {
+    TObject::queue_destruction();
+}
 
 void TChallenge4PResult::wait_for_reward_message() {
     s32 wait_frames;
@@ -196,7 +197,10 @@ void TChallenge4PResult::handle_first_reward() {
     this->wait_frames = 90;
     this->state_1c = 5;
 }
-void TChallenge4PResult::finish_result() { this->state_1c = 3; }
+
+void TChallenge4PResult::finish_result() {
+    this->state_1c = 3;
+}
 
 void TChallenge4PResult::init() {
     show_message(get_localized_text_entry(43, 3));
@@ -218,8 +222,9 @@ void TChallenge4PResult::init_timer() {
 
 void TChallenge4PResult::show_message(const char *text_handle) {
     if (message_window == NULL) {
-        NJS_POINT2 pos = {332.0f, 80.0f};
-        message_window = (TWindowMessagePage *)TWindowMessagePage::create(get_window_layout_position(64), &pos, 1, slot_index);
+        NJS_POINT2 pos = { 332.0f, 80.0f };
+        message_window =
+            (TWindowMessagePage *)TWindowMessagePage::create(get_window_layout_position(64), &pos, 1, slot_index);
     }
     if (message_window != NULL) {
         message_window->set_message(text_handle, 0x81);
@@ -229,7 +234,12 @@ void TChallenge4PResult::show_message(const char *text_handle) {
     }
 }
 
-void TChallenge4PResult::close_window() { if (this->message_window != 0) { this->message_window->close(); this->message_window = 0; } }
+void TChallenge4PResult::close_window() {
+    if (this->message_window != 0) {
+        this->message_window->close();
+        this->message_window = 0;
+    }
+}
 
 void TChallenge4PResult::set_entry_item(TItemData *item, s32 slot) {
     reward_items[slot].copy_from(item);
@@ -252,7 +262,8 @@ void TChallenge4PResult::create(u16 client, s32 result_code) {
 s32 update_challenge_result_player_locks() {
     s32 active = 0;
     for (s32 i = 0; i < ARRAY_COUNT(challenge4p_result_slot_entries); ++i) {
-        if (challenge4p_result_slot_entries[i] != NULL) active = 1;
+        if (challenge4p_result_slot_entries[i] != NULL)
+            active = 1;
     }
     if (active) {
         for (s32 i = 0; i < 4; ++i) {
@@ -264,7 +275,8 @@ s32 update_challenge_result_player_locks() {
                 player->disable_palette_slot(1);
                 player->disable_palette_slot(2);
                 player->disable_palette_slot(3);
-                if (!(player)->is_hold_flag_set()) set_player_hold_flag(player);
+                if (!(player)->is_hold_flag_set())
+                    set_player_hold_flag(player);
                 TWindowCtrl::disable_client_main_menu(player->get_entity_id());
                 request_active_window_close();
                 TWindowCtrl::set_close_flag();
@@ -277,7 +289,8 @@ s32 update_challenge_result_player_locks() {
                 send_release_hold(player);
                 obj_clear_flag30_20000(player);
                 player->enable_all_palette_slots();
-                if ((player)->is_hold_flag_set()) clear_player_hold_flag(player);
+                if ((player)->is_hold_flag_set())
+                    clear_player_hold_flag(player);
                 TWindowCtrl::enable_client_main_menu(player->get_entity_id());
                 TWindowCtrl::clear_flag();
                 TWindowCtrl::clear_flag_2();
@@ -322,7 +335,10 @@ TChallenge4PItemSelect::TChallenge4PItemSelect(TObject *parent, TChallenge4PResu
 }
 
 TChallenge4PItemSelect::~TChallenge4PItemSelect() {
-    if (menu_window != nullptr) { menu_window->close(); menu_window = nullptr; }
+    if (menu_window != nullptr) {
+        menu_window->close();
+        menu_window = nullptr;
+    }
 }
 
 void TChallenge4PItemSelect::run_task() {

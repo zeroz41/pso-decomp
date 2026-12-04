@@ -9,5 +9,4 @@ struct CharacterAppearanceFields;
 // creation_player_character.
 s32 creation_motion_group(CharacterAppearanceFields *character);
 
-
 #endif

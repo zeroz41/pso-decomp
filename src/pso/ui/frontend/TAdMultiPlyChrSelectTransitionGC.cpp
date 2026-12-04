@@ -71,9 +71,10 @@ void TAdMultiPlyChrSelectTransitionGC::run_task() {
         ++this->timer;
     }
 }
+
 #pragma pop
 
-void TAdMultiPlyChrSelectTransitionGC::render() {  }
+void TAdMultiPlyChrSelectTransitionGC::render() {}
 
 void TAdMultiPlyChrSelectTransitionGC::update_transition_anim() {
     f32 fade1;
@@ -84,11 +85,11 @@ void TAdMultiPlyChrSelectTransitionGC::update_transition_anim() {
     timer = this->timer;
     if (timer <= 150) {
         fade0 = 1.0f;
-        fade1 = (15.0f - (f32) timer) / 15.0f;
+        fade1 = (15.0f - (f32)timer) / 15.0f;
     } else {
         elapsed = timer - 150;
         fade1 = 1.0f;
-        fade0 = (15.0f - (f32) elapsed) / 15.0f;
+        fade0 = (15.0f - (f32)elapsed) / 15.0f;
     }
     draw_play_time_clock(this->position0X, this->position0Y, -1.5f, fade0);
     draw_lobby_location_text(this->position1X, this->position1Y, -1.5f, fade1);

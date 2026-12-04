@@ -17,9 +17,9 @@
 
 const char *bm_obj_labo_infocapsule_model_names[2] = { "obj_o_labo_infocapsule.gj", NULL };
 const char *bm_obj_labo_infocapsule_motion_names[1] = { NULL };
-BmlResourceDescriptor bm_obj_labo_infocapsule_resource_descriptor = {
-    "bm_obj_labo_infocapsule.bml", bm_obj_labo_infocapsule_model_names, bm_obj_labo_infocapsule_motion_names, 1, 0
-};
+BmlResourceDescriptor bm_obj_labo_infocapsule_resource_descriptor = { "bm_obj_labo_infocapsule.bml",
+                                                                      bm_obj_labo_infocapsule_model_names,
+                                                                      bm_obj_labo_infocapsule_motion_names, 1, 0 };
 CollisionBody capsule_labo_collision_body = {
     { 0.0f, 10.0f, 0.0f }, 3.0f, 0.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f
 };

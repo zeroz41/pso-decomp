@@ -16,5 +16,4 @@ struct TObjItemLight : public TObjBase {
 
 LAYOUT_ASSERT(TObjItemLight_size, sizeof(TObjItemLight) == 0x98);
 
-
 #endif

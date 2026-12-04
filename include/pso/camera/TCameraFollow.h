@@ -47,15 +47,15 @@ public:
     virtual void apply_camera_params(s32 pass);
 
     FollowCameraSlot slots[4];
-    Vec eye_offset;     // calc_follow_position: the eye is the actor plus this, turned by yaw
-    Vec target_offset;  // compute_follow_target: the look point, turned by the actor's facing
-    s32 idle_frames;    // cleared whenever the actor acts; over 250 the camera recenters
-    s32 motion_state;   // update_follow_motion_state: 0 still, 1 moving, 2 recentering
+    Vec eye_offset;    // calc_follow_position: the eye is the actor plus this, turned by yaw
+    Vec target_offset; // compute_follow_target: the look point, turned by the actor's facing
+    s32 idle_frames;   // cleared whenever the actor acts; over 250 the camera recenters
+    s32 motion_state;  // update_follow_motion_state: 0 still, 1 moving, 2 recentering
     // 1: obstruction predicted, 4: eye 23 or more from the target, 8: offsets requested,
     // 0x10: obstruction close to the eye.
     s32 follow_flags;
-    s32 close_up;            // begin_conversation_camera: narrow view, lowered target
-    s32 recenter_requested;  // request_follow_camera_recenter
+    s32 close_up;           // begin_conversation_camera: narrow view, lowered target
+    s32 recenter_requested; // request_follow_camera_recenter
     f32 target_y_offset;
     s32 target_yaw;
 };
@@ -83,6 +83,7 @@ void begin_conversation_camera();
 // The pad button that turns the follow camera back behind client_id's player; which of
 // the two depends on that player's card flag 2.
 s32 get_camera_reset_button(s32 client_id);
+
 // client_id value that addresses the follow camera of every split-screen view.
 enum camera_view_client { CAMERA_ALL_VIEWS = 0xFFFF };
 

@@ -17,9 +17,13 @@ gc_tag::~gc_tag() {}
 
 TPlyDispConfig::TPlyDispConfig() {}
 
-TPlyDispConfigSmth::TPlyDispConfigSmth() { bank = 0; }
+TPlyDispConfigSmth::TPlyDispConfigSmth() {
+    bank = 0;
+}
 
-gc_tag::gc_tag() { init(); }
+gc_tag::gc_tag() {
+    init();
+}
 
 void gc_tag::init() {
     tag0 = 0;
@@ -38,13 +42,14 @@ void PlayerGuildCardTag::copy_from(PlayerGuildCardTag *src) {
 #pragma auto_inline off
 #pragma dont_inline off
 
-
 disp_data_part2 *copy_player_visual_record(disp_data_part2 *dst, disp_data_part2 *src) {
     *dst = *src;
     return dst;
 }
 
-TPlyCharData::TPlyCharData() { init_inventory_items(); }
+TPlyCharData::TPlyCharData() {
+    init_inventory_items();
+}
 
 void TPlyCharData::init_inventory_items() {
     int i;

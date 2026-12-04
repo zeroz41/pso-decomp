@@ -28,14 +28,13 @@
 
 // The mine's attack template: state_explode copies it, sets the power from the boss and
 // hands it to setup_attack_at_owner, whose setup_instance installs the collision radius.
-static const DragonAttackParams boss2_mine_collision_desc = { 1, 2.0f, 50.0f, {5.0f, 1} };
+static const DragonAttackParams boss2_mine_collision_desc = { 1, 2.0f, 50.0f, { 5.0f, 1 } };
 
 const char *TBoss2Mine::name = "TBoss2Mine";
 
 const Vec boss2_mine_shadow_scale = { 2.0f, 1.0f, 2.0f };
 
 const NJS_ARGB boss2_mine_render_color = { 0.0f, 0.0f, 0.0f, 0.0f };
-
 
 extern "C" {
 
@@ -53,32 +52,33 @@ EnemyMoveParams boss2_mine_movement[2] = {
 CollisionBody boss2_mine_collision_body = {
     { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f,
 };
-
 }
 
 #pragma inline_depth(1)
 
-void TBoss2Mine::apply_defense_stat_status(StatStatusReceipt *) {  }
+void TBoss2Mine::apply_defense_stat_status(StatStatusReceipt *) {}
 
-void TBoss2Mine::apply_attack_stat_status(StatStatusReceipt *) {  }
+void TBoss2Mine::apply_attack_stat_status(StatStatusReceipt *) {}
 
-void TBoss2Mine::clear_harmful_statuses() {  }
+void TBoss2Mine::clear_harmful_statuses() {}
 
-void TBoss2Mine::apply_shock_status() {  }
+void TBoss2Mine::apply_shock_status() {}
 
-void TBoss2Mine::apply_movement_ailment(CollisionBody *) {  }
+void TBoss2Mine::apply_movement_ailment(CollisionBody *) {}
 
-void TBoss2Mine::apply_confusion_status() {  }
+void TBoss2Mine::apply_confusion_status() {}
 
-void TBoss2Mine::apply_slow_status() {  }
+void TBoss2Mine::apply_slow_status() {}
 
-void TBoss2Mine::apply_paralysis() {  }
+void TBoss2Mine::apply_paralysis() {}
 
-void TBoss2Mine::apply_poison_status() {  }
+void TBoss2Mine::apply_poison_status() {}
 
-void TBoss2Mine::load_resources() { init_alt_model(); }
+void TBoss2Mine::load_resources() {
+    init_alt_model();
+}
 
-void TBoss2Mine::free_resources() {  }
+void TBoss2Mine::free_resources() {}
 
 TBoss2Mine::TBoss2Mine(TObject *parent, u16 entity_id, s32 set_index, s32 variant) : TObjEneDD(parent) {
     TBoss2DeRolLe *boss;
@@ -156,7 +156,7 @@ void TBoss2Mine::run_task() {
     refresh_collision_body_centers();
 }
 
-void TBoss2Mine::refresh_target() {  }
+void TBoss2Mine::refresh_target() {}
 
 void TBoss2Mine::run_death_reaction() {
     if (mode != 4) {
@@ -164,11 +164,15 @@ void TBoss2Mine::run_death_reaction() {
     }
 }
 
-void TBoss2Mine::run_hit_reaction() { clear_attack_receipts(); }
+void TBoss2Mine::run_hit_reaction() {
+    clear_attack_receipts();
+}
 
-void TBoss2Mine::run_miss_reaction() {  }
+void TBoss2Mine::run_miss_reaction() {}
 
-void TBoss2Mine::save_position() { VecCopy(&center, &body_center); }
+void TBoss2Mine::save_position() {
+    VecCopy(&center, &body_center);
+}
 
 void TBoss2Mine::update_move_flag() {
     position.x = body_center.x;
@@ -298,9 +302,9 @@ void TBoss2Mine::state_hidden(s32 reason) {
     }
 }
 
-void TBoss2Mine::state_launch(s32) {  }
+void TBoss2Mine::state_launch(s32) {}
 
-void TBoss2Mine::state_armed(s32) {  }
+void TBoss2Mine::state_armed(s32) {}
 
 void TBoss2Mine::state_explode(s32 reason) {
     DragonAttackParams hit;
@@ -402,9 +406,9 @@ void TBoss2Mine::render() {
     end_effect_render();
 }
 
-void TBoss2Mine::run_demo_task() {  }
+void TBoss2Mine::run_demo_task() {}
 
-void TBoss2Mine::render_demo() {  }
+void TBoss2Mine::render_demo() {}
 
 TBoss2FloorMine::TBoss2FloorMine(TObject *parent, u16 entity_id, s32 set_index)
     : TBoss2Mine(parent, entity_id, set_index, 0) {}

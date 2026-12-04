@@ -30,8 +30,14 @@ void clear_entry_active_flag(GuildCardEntry *entry);
 GuildCardEntry *own_guild_card;
 
 GuildCardEntry TWindowGetComCard::received_guild_card_tags[4];
-void init_received_guild_cards(void) { clear_received_guild_cards(); }
-void free_received_guild_cards(void) { clear_received_guild_cards(); }
+
+void init_received_guild_cards(void) {
+    clear_received_guild_cards();
+}
+
+void free_received_guild_cards(void) {
+    clear_received_guild_cards();
+}
 
 void clear_received_guild_cards(void) {
     destroy_com_card_window();
@@ -108,32 +114,29 @@ void __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *dst, void *src) {
 }
 
 s32 fill_guild_card_from_player(GuildCardEntry *card, u32 client) {
-  unsigned char language;
-  TObjPlayer *player;
-  PlayerGuildCardTag *player_tag;
-  player = get_player_by_client_id(client);
-  if (player == NULL)
-  {
-    return 0;
-  }
-  card->flags |= 3;
-  strncpy(card->name, player->get_name(), sizeof(card->name) - 1);
-  card->name[sizeof(card->name) - 1] = 0;
-  card->char_class = player->appearance.classId;
-  card->section_id = player->get_section_id();
-  language = player->get_language();
-  player_tag = &player->guild_card_tag;
-  card->language = language;
-  if (player_tag == 0)
-  {
-    return 0;
-  }
-  if (player_tag->guildcard_number == 0U)
-  {
-    return 0;
-  }
-  __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(card, player_tag);
-  return 1;
+    unsigned char language;
+    TObjPlayer *player;
+    PlayerGuildCardTag *player_tag;
+    player = get_player_by_client_id(client);
+    if (player == NULL) {
+        return 0;
+    }
+    card->flags |= 3;
+    strncpy(card->name, player->get_name(), sizeof(card->name) - 1);
+    card->name[sizeof(card->name) - 1] = 0;
+    card->char_class = player->appearance.classId;
+    card->section_id = player->get_section_id();
+    language = player->get_language();
+    player_tag = &player->guild_card_tag;
+    card->language = language;
+    if (player_tag == 0) {
+        return 0;
+    }
+    if (player_tag->guildcard_number == 0U) {
+        return 0;
+    }
+    __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(card, player_tag);
+    return 1;
 }
 
 s32 fill_guild_card_from_short_mail(GuildCardEntry *card, s32 id) {
@@ -152,19 +155,25 @@ s32 fill_guild_card_from_short_mail(GuildCardEntry *card, s32 id) {
     return 1;
 }
 
-void GuildCardEntry::clear_and_fill_from_char(s32 index) { clear(); fill_from_char(index); }
-void GuildCardEntry::clear() { memset(this, 0, sizeof(GuildCardEntry)); }
+void GuildCardEntry::clear_and_fill_from_char(s32 index) {
+    clear();
+    fill_from_char(index);
+}
+
+void GuildCardEntry::clear() {
+    memset(this, 0, sizeof(GuildCardEntry));
+}
 
 void clear_entry_active_flag(GuildCardEntry *entry) {
     entry->flags &= ~1;
 }
+
 extern "C" {
 
 void GuildCardEntry::set_text(const char *src) {
     strncpy(text, src, sizeof(text) - 1);
     text[sizeof(text) - 1] = 0;
 }
-
 }
 
 void replace_matching_card(GuildCardSlotBase *card, GuildCardSlotBase *entries, s32 count) {
@@ -232,6 +241,7 @@ s32 has_free_card_slot(GuildCardEntry *cards, s32 count) {
     }
     return 0;
 }
+
 extern "C" {
 
 s32 TWindowSubComCard::count_active_cards() {
@@ -254,7 +264,6 @@ s32 TWindowSubComCard::count_leading_active(GuildCardEntry *cards, s32 count) {
     }
     return i;
 }
-
 }
 
 void send_guild_card_to_client(s32 client_id) {

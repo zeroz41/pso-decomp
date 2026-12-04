@@ -85,6 +85,7 @@ struct PlayerSyncPacket {
     s32 total_size;
     PlayerSyncRecord record;
 };
+
 LAYOUT_ASSERT(PlayerSyncPacketSize, sizeof(PlayerSyncPacket) == 0x494);
 
 #endif

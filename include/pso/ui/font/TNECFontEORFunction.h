@@ -18,6 +18,7 @@ struct MenuGlyphEntry {
     u8 y;
     u8 pad_7[3];
 };
+
 LAYOUT_ASSERT(MenuGlyphEntry_size, sizeof(MenuGlyphEntry) == 0xA);
 
 extern NJS_TEXLIST menu_font_texture_list[1];
@@ -40,6 +41,7 @@ public:
     TNECFontEORFunction();
     virtual ~TNECFontEORFunction();
     virtual void run_task();
+
 public:
 };
 

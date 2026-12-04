@@ -11,9 +11,12 @@
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 
 __declspec(section ".data") f32 word_select_mode_window_position[2] = { mode_window_x, mode_window_y };
-TWindowPlacement word_select_mode_window_placement = { mode_window_placement_x, mode_window_placement_y, mode_window_depth, 0, 3 };
+TWindowPlacement word_select_mode_window_placement = { mode_window_placement_x, mode_window_placement_y,
+                                                       mode_window_depth, 0, 3 };
 
-TWindowWordSelectMode *TWindowWordSelectMode::create() { return new TWindowWordSelectMode; }
+TWindowWordSelectMode *TWindowWordSelectMode::create() {
+    return new TWindowWordSelectMode;
+}
 
 TWindowWordSelectMode::TWindowWordSelectMode()
     : TWindowBase((u8 *)&word_select_mode_window_placement, 4, (u8 *)word_select_mode_window_position) {
@@ -35,7 +38,9 @@ void TWindowWordSelectMode::set_clamped_selection(s32 clamped_selection) {
     highlight_hidden = 0;
 }
 
-void TWindowWordSelectMode::hide_selection() { highlight_hidden = 1; }
+void TWindowWordSelectMode::hide_selection() {
+    highlight_hidden = 1;
+}
 
 #pragma push
 #pragma opt_common_subs off
@@ -62,9 +67,12 @@ void TWindowWordSelectMode::handle_input() {
         TWindowDD::spawn_window();
     }
 }
+
 #pragma pop
 
-s32 TWindowWordSelectMode::get_selected_row() { return selected_row; }
+s32 TWindowWordSelectMode::get_selected_row() {
+    return selected_row;
+}
 
 void TWindowWordSelectMode::set_clamped_page(s32 clamped_page) {
     if (clamped_page < 0) {

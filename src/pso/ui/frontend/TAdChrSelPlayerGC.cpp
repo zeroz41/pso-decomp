@@ -31,15 +31,9 @@ const char *chr_sel_player_class_name = chr_sel_player_class_name_string;
 TAdChrSelPlayerGC *multi_chr_select_player_slot_table[4] = { NULL };
 
 TObjMotionAction chr_sel_player_actions[9] = {
-    { MOTION_MODE_LOOP, 0, 33, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 1, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 31, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 32, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 30, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 47, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 48, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 46, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 33, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 1, 1.0f, 0 },  { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 31, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 32, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 30, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 47, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 48, 1.0f, 0 }, { MOTION_MODE_LOOP, 0, 46, 1.0f, 0 },
 };
 
 void load_multi_ply_chr_select_resources(void) {
@@ -82,6 +76,7 @@ void TAdChrSelPlayerGC::init_selection_model(s32 window_offset_index) {
 #pragma pool_data off
 
 #pragma fp_contract on
+
 void TAdChrSelPlayerGC::place_model_for_mode(s32) {
     spin_model = 0;
     switch (layout_mode) {
@@ -134,6 +129,7 @@ void TAdChrSelPlayerGC::place_model_for_mode(s32) {
     }
     }
 }
+
 #pragma fp_contract reset
 #pragma pop
 
@@ -199,19 +195,22 @@ void TAdChrSelPlayerGC::run_task() {
         }
         switch (layout_mode) {
         case 0:
-            copy_player_visual_record((disp_data_part2 *)&visual_record, &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
+            copy_player_visual_record((disp_data_part2 *)&visual_record,
+                                      &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
             break;
         case 1:
-            copy_player_visual_record((disp_data_part2 *)&visual_record, &TAdSinglePlyChrSelectGC::get_entry(status_index)->m_disp_part2);
+            copy_player_visual_record((disp_data_part2 *)&visual_record,
+                                      &TAdSinglePlyChrSelectGC::get_entry(status_index)->m_disp_part2);
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
             break;
         case 2:
-            copy_player_visual_record((disp_data_part2 *)&visual_record, &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
+            copy_player_visual_record((disp_data_part2 *)&visual_record,
+                                      &TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2);
             p = new CharacterPreview(this, &visual_record, 0);
             preview_data = p;
             rotation.y = 0xF3D5;
@@ -219,7 +218,8 @@ void TAdChrSelPlayerGC::run_task() {
         case 3:
         case 4:
         case 5:
-            copy_player_visual_record((disp_data_part2 *)&visual_record, &TAdSinglePlyChrSelectGC::get_char_table_entry(slot)->m_disp_part2);
+            copy_player_visual_record((disp_data_part2 *)&visual_record,
+                                      &TAdSinglePlyChrSelectGC::get_char_table_entry(slot)->m_disp_part2);
             p = new CharacterPreview(this, &visual_record, slot);
             preview_data = p;
             break;
@@ -284,7 +284,7 @@ void TAdChrSelPlayerGC::init_model_animation() {
 void TAdChrSelPlayerGC::set_cursor_index(s32 index) {
     s16 requested_action;
 
-    this->requested_action = (s16) (index * 3);
+    this->requested_action = (s16)(index * 3);
     requested_action = this->requested_action;
     if ((requested_action < 0) || (requested_action > 8)) {
         this->requested_action = 0;
@@ -343,38 +343,47 @@ void TAdChrSelPlayerGC::draw_model_tinted_opaque(NJS_OBJECT *model, CharacterApp
 }
 
 void TAdChrSelPlayerGC::draw_model_tinted(NJS_OBJECT *model, CharacterAppearanceFields *appearance, f32 alpha) {
-  NJS_ARGB color;
-  int one;
-  saved_model_render_flags = model_render_flags;
-  saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-  saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-  model_render_flags |= 0x10;
-  one = 1;
-  if (alpha < 1.0f)
-  {
-    set_chunk_material_override_pair(-one, NJD_FST_UA);
-  }
-  color.a = alpha;
-  color.r = 0.003921569f * ((f32) appearance->red);
-  color.g = 0.003921569f * ((f32) appearance->green);
-  color.b = 0.003921569f * ((f32) appearance->blue);
-  set_constant_material(&color);
-  TObjPlayer::draw_part_model(model);
-  chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-  chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-  model_render_flags = saved_model_render_flags;
+    NJS_ARGB color;
+    int one;
+    saved_model_render_flags = model_render_flags;
+    saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+    saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+    model_render_flags |= 0x10;
+    one = 1;
+    if (alpha < 1.0f) {
+        set_chunk_material_override_pair(-one, NJD_FST_UA);
+    }
+    color.a = alpha;
+    color.r = 0.003921569f * ((f32)appearance->red);
+    color.g = 0.003921569f * ((f32)appearance->green);
+    color.b = 0.003921569f * ((f32)appearance->blue);
+    set_constant_material(&color);
+    TObjPlayer::draw_part_model(model);
+    chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+    chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+    model_render_flags = saved_model_render_flags;
 }
 
 BOOL is_player_model_shown(TAdChrSelPlayerGC *player) {
     return player->state == 3 ? TRUE : FALSE;
 }
 
-void enable_spin_model(TAdChrSelPlayerGC *player) { player->spin_model = 1; }
+void enable_spin_model(TAdChrSelPlayerGC *player) {
+    player->spin_model = 1;
+}
 
-void TAdChrSelPlayerGC::reset_cursor() { set_cursor_index(0); }
+void TAdChrSelPlayerGC::reset_cursor() {
+    set_cursor_index(0);
+}
 
-void TAdChrSelPlayerGC::set_cursor_index_1() { set_cursor_index(1); }
+void TAdChrSelPlayerGC::set_cursor_index_1() {
+    set_cursor_index(1);
+}
 
-void TAdChrSelPlayerGC::set_cursor_index_2() { set_cursor_index(2); }
+void TAdChrSelPlayerGC::set_cursor_index_2() {
+    set_cursor_index(2);
+}
 
-void reset_animation_ticks(TAdChrSelPlayerGC *player) { player->animation_ticks = 0; }
+void reset_animation_ticks(TAdChrSelPlayerGC *player) {
+    player->animation_ticks = 0;
+}

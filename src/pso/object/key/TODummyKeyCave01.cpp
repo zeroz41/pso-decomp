@@ -28,6 +28,7 @@
 
 const char *dummy_key_cave01_class_name = "TODummyKeyCave01";
 const char *dummy_key_cave01_sound_class_name = "TODummyKeyCave01Sound";
+
 TODummyKeyCave01::TODummyKeyCave01(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = dummy_key_cave01_class_name;
     apply_object_set_data(set_data);
@@ -43,13 +44,12 @@ TODummyKeyCave01::TODummyKeyCave01(TObject *parent, ObjectSetData *set_data) : T
     key_angle = 0;
 }
 
-TODummyKeyCave01::~TODummyKeyCave01() {
+TODummyKeyCave01::~TODummyKeyCave01() {}
 
-}
+void TODummyKeyCave01::load_resources() {}
 
+void TODummyKeyCave01::free_resources() {}
 
-void TODummyKeyCave01::load_resources() {  }
-void TODummyKeyCave01::free_resources() {  }
 void *TODummyKeyCave01::create(ObjectSetData *set_data) {
     return new TODummyKeyCave01(tl_05, set_data);
 }
@@ -116,8 +116,7 @@ void TODummyKeyCave01::render() {
     NJS_TEXLIST *v;
     NJS_OBJECT *node;
     s32 id;
-    if (this->update_object_view_visibility(400.0f, 20.0f) != 0 && this->model != NULL &&
-        (v = this->texlist) != NULL) {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0 && this->model != NULL && (v = this->texlist) != NULL) {
         set_texlist(v);
         push_matrix();
         post_translate_matrix(&this->position.x);
@@ -232,21 +231,21 @@ void TODummyKeyCave01::init_from_set_data() {
     }
 }
 
-
 TODummyKeyCave01Sound::TODummyKeyCave01Sound(TObject *parent, s32 kind, s32 delay) : TObject(parent) {
     m_name = dummy_key_cave01_sound_class_name;
     delay_frames = delay;
     sound_kind = kind;
-    if ((s32) delay_frames <= 0) {
+    if ((s32)delay_frames <= 0) {
         play_cave01_key_sound();
         queue_destruction();
     }
 }
 
 TODummyKeyCave01Sound::~TODummyKeyCave01Sound() {}
+
 void TODummyKeyCave01Sound::run_task() {
-    this->delay_frames = (s32) (this->delay_frames - 1);
-    if ((s32) this->delay_frames == 0) {
+    this->delay_frames = (s32)(this->delay_frames - 1);
+    if ((s32)this->delay_frames == 0) {
         play_cave01_key_sound();
         queue_destruction();
     }

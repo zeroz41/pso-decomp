@@ -12,7 +12,11 @@ struct TObjEnemyCustom : public TObjEnemy {
     virtual ~TObjEnemyCustom();
     u16 find_nearest_enemy(Vec *out, f32 radius);
     BOOL select_nearest_target(f32 radius);
-    bool has_target() const { return target != NULL; }
+
+    bool has_target() const {
+        return target != NULL;
+    }
+
     BOOL find_target_in_range(f32 radius);
     u16 pick_random_nearby_player(f32 radius);
     void pick_open_direction(f32 *dir, f32 reach, f32 radius);
@@ -38,10 +42,10 @@ struct TObjEnemyCustom : public TObjEnemy {
     virtual void render();
     virtual void run_task();
     s32 next_action;
-    u32 resume_action;  // the action to go back to after a reaction (Gyaranzo update_if_active(resume_action))
+    u32 resume_action; // the action to go back to after a reaction (Gyaranzo update_if_active(resume_action))
     u32 state;
-    u32 previous_action;  // set_state stores the mode it leaves
-    s32 state_timer;  // frames left in the current state
+    u32 previous_action; // set_state stores the mode it leaves
+    s32 state_timer;     // frames left in the current state
     // Bit 0 locks the action (hit, death and appear set it, update_if_active then
     // requests nothing); the other bits belong to each subclass.
     u32 behavior_flags;

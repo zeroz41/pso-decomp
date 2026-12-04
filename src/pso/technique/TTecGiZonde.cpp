@@ -24,7 +24,8 @@
 const char *TTecGiZonde_name_ref = "TTecGiZonde";
 
 // The chain starts at `pos` with no facing (angle 0).
-TTecGiZonde::TTecGiZonde(TObjBase *source, Vec *pos, TargetCursorList *targets, s32 level) : TTecShot(source, pos, 0, level) {
+TTecGiZonde::TTecGiZonde(TObjBase *source, Vec *pos, TargetCursorList *targets, s32 level)
+    : TTecShot(source, pos, 0, level) {
     s32 h;
     m_name = TTecGiZonde_name_ref;
     init_parameters();
@@ -66,7 +67,7 @@ void TTecGiZonde::run_task() {
         queue_destruction();
         return;
     }
-    if ((s32) this->targetList.count == 0) {
+    if ((s32)this->targetList.count == 0) {
         queue_destruction();
         return;
     }
@@ -104,7 +105,7 @@ s32 TTecGiZonde::find_chain_targets() {
     TObjChara *a;
     TObjChara *b;
     void *p;
-    e = (TObjChara *) find_entity_by_id(targetList.records[0].id);
+    e = (TObjChara *)find_entity_by_id(targetList.records[0].id);
     if (!TObject::is_parents_unqueued(e)) {
         return 0;
     }
@@ -154,48 +155,52 @@ s32 TTecGiZonde::find_chain_targets() {
         return 1;
     }
     for (i = 0; i < targetList.count - 1; i++) {
-        a = (TObjChara *) find_entity_by_id(targetList.records[i].id);
-        b = (TObjChara *) find_entity_by_id(targetList.records[i + 1].id);
+        a = (TObjChara *)find_entity_by_id(targetList.records[i].id);
+        b = (TObjChara *)find_entity_by_id(targetList.records[i + 1].id);
         if (TObject::is_parents_unqueued(a) && TObject::is_parents_unqueued(b)) {
-        if ((a->actorFlags & 0x20000000) && (b->actorFlags & 0x20000000) &&
-            TObjCollidable::is_valid_and_active(a) && TObjCollidable::is_valid_and_active(b) &&
-            a->is_actor_dead() && b->is_actor_dead()) {
-            return 0;
-        }
-        d2.x = b->bodies[targetList.records[i].flag].center.x - a->bodies[targetList.records[i + 1].flag].center.x;
-        d2.y = b->bodies[targetList.records[i].flag].center.y - a->bodies[targetList.records[i + 1].flag].center.y;
-        d2.z = b->bodies[targetList.records[i].flag].center.z - a->bodies[targetList.records[i + 1].flag].center.z;
-        len2 = vector_length(&d2);
-        if (0.0f != len2) {
-            normalize_vector(&d2);
-        }
-        scale = 0.5f;
-        switch (band) {
-        case 0:
-            new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, 0.5f);
-            break;
-        case 1:
-            scale *= 1.2f;
-            new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, scale);
-            break;
-        case 2:
-            scale *= 1.4f;
-            new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, scale);
-            break;
-        case 3:
-            scale *= 1.2f;
-            new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, scale);
-            break;
-        case 4:
-            scale *= 1.4f;
-            new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, scale);
-            break;
-        case 5:
-            new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, 5.0f);
-            new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, 0.5f);
-            new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, 0.5f);
-            break;
-        }
+            if ((a->actorFlags & 0x20000000) && (b->actorFlags & 0x20000000) &&
+                TObjCollidable::is_valid_and_active(a) && TObjCollidable::is_valid_and_active(b) &&
+                a->is_actor_dead() && b->is_actor_dead()) {
+                return 0;
+            }
+            d2.x = b->bodies[targetList.records[i].flag].center.x - a->bodies[targetList.records[i + 1].flag].center.x;
+            d2.y = b->bodies[targetList.records[i].flag].center.y - a->bodies[targetList.records[i + 1].flag].center.y;
+            d2.z = b->bodies[targetList.records[i].flag].center.z - a->bodies[targetList.records[i + 1].flag].center.z;
+            len2 = vector_length(&d2);
+            if (0.0f != len2) {
+                normalize_vector(&d2);
+            }
+            scale = 0.5f;
+            switch (band) {
+            case 0:
+                new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, 0.5f);
+                break;
+            case 1:
+                scale *= 1.2f;
+                new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2,
+                                 scale);
+                break;
+            case 2:
+                scale *= 1.4f;
+                new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2,
+                                 scale);
+                break;
+            case 3:
+                scale *= 1.2f;
+                new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2,
+                                 scale);
+                break;
+            case 4:
+                scale *= 1.4f;
+                new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2,
+                                 scale);
+                break;
+            case 5:
+                new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, 5.0f);
+                new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, 0.5f);
+                new TTecZondeEff(tl_07, &a->bodies[targetList.records[i].flag].center, &d2, 0x14000000, 20, len2, 0.5f);
+                break;
+            }
         } else {
             return 0;
         }
@@ -214,12 +219,12 @@ void TTecGiZonde::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIZONDE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].base +
+                             tech_high_level_linear_power_table[TECHNIQUE_GIZONDE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
         params.power = params.power * technique_scale_table[TECHNIQUE_GIZONDE].power;
     }
-
 }

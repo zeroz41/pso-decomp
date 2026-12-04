@@ -35,13 +35,14 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 
-CollisionBody gyaranzo_missile_collision_body_b = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x8001, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody gyaranzo_missile_collision_body_b = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x8001,
+                                                    { 0.0f, 0.0f, 0.0f }, 0.0f };
 
 const char *gyaranzo_missile_class_name = "TObjGyaranzoMissile";
-static const DirectAttackPayload gyaranzo_missile_explosion_attack[] = {{0, 0.0f}};
+static const DirectAttackPayload gyaranzo_missile_explosion_attack[] = { { 0, 0.0f } };
 
-
-TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissileLaunch *launch, u16 target) : TObjCollidable(tl_04) {
+TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissileLaunch *launch, u16 target)
+    : TObjCollidable(tl_04) {
     m_name = gyaranzo_missile_class_name;
     init_collision_body_parts(this, &gyaranzo_missile_collision_body_b, 1);
     bodies->radius = 4.0f;

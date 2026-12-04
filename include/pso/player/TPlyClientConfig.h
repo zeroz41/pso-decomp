@@ -6,7 +6,7 @@
 
 class TPlyClientConfig {
 public:
-    TPlyClientConfig& operator=(const TPlyClientConfig& other);
+    TPlyClientConfig &operator=(const TPlyClientConfig &other);
 
     struct Config {
         u32 magic[2];

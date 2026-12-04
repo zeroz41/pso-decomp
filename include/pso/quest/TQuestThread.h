@@ -62,7 +62,7 @@ extern QuestBoardHandler quest_board_handlers[6];
 
 class TObjItemNameEntry : public TObject {
 public:
-    TKeyBoardControl *keyboard;  // for the name
+    TKeyBoardControl *keyboard; // for the name
     TWindowMenu *prompt_menu;
 
     TObjItemNameEntry(TObject *parent);
@@ -82,10 +82,18 @@ extern char entered_item_name[16];
 
 void clear_quest_floor_handlers(void);
 
-struct ItemNameEntry { s32 text_id; s32 value; };
+struct ItemNameEntry {
+    s32 text_id;
+    s32 value;
+};
 
-struct WindowPos { f32 x; f32 y; };
+struct WindowPos {
+    f32 x;
+    f32 y;
+};
 
-struct ByteBlock_100 { u8 bytes[256]; };
+struct ByteBlock_100 {
+    u8 bytes[256];
+};
 
 #endif

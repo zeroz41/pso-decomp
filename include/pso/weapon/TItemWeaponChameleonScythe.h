@@ -15,7 +15,7 @@ public:
     virtual void update_attack();
     TItemWeaponChameleonScythe(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
-    Vec scale;  // scale_current_matrix of model 2; z eases to 4 attacking, 1 idle
+    Vec scale; // scale_current_matrix of model 2; z eases to 4 attacking, 1 idle
 };
 
 #endif

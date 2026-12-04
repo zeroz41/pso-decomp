@@ -10,6 +10,7 @@ public:
     TObjBagWarnWin(TObject *parent);
     virtual ~TObjBagWarnWin();
     virtual void run_task();
+
 public:
     s32 should_show_warning();
     static const char *class_name;

@@ -14,14 +14,15 @@
 
 class PSOV3EncryptionTCP {
 public:
-	PSOV3EncryptionTCP();
-	~PSOV3EncryptionTCP();
+    PSOV3EncryptionTCP();
+    ~PSOV3EncryptionTCP();
 
-	void reset(u32 seed);
-	void encrypt(void *void_data, int size);
+    void reset(u32 seed);
+    void encrypt(void *void_data, int size);
+
 public:
-	PSOV3Encryption m_encryption;
-	u32 m_seed;
+    PSOV3Encryption m_encryption;
+    u32 m_seed;
 };
 
 #endif

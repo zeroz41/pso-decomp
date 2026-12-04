@@ -15,7 +15,6 @@
 #include "IntLimits.h"
 #include "pso/object/base/EntityId.h"
 
-
 #include "types.h"
 #include "pso/system/AreaSound.h"
 #include "pso/enemy/beast/TObjEneBeastBase.h"
@@ -75,63 +74,82 @@
 
 extern const f64 dolmolm_radians_to_angle[];
 
-__declspec(section ".rodata") extern const char dolmolm_model_name_abgc01_wola_body_nj[20] ATTRIBUTE_ALIGN(4) = "abgc01_wola_body.nj";
-__declspec(section ".rodata") extern const char dolmolm_model_name_abgc01l_wola_body_nj[21] ATTRIBUTE_ALIGN(4) = "abgc01l_wola_body.nj";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_atack_l_abgc01_wola_body_njm[29] ATTRIBUTE_ALIGN(4) = "atack_l_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_atack_r_abgc01_wola_body_njm[29] ATTRIBUTE_ALIGN(4) = "atack_r_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_damage_abgc01_wola_body_njm[28] ATTRIBUTE_ALIGN(4) = "damage_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_dead_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "dead_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_odori_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) = "odori_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_wait_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "wait_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_wait2_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) = "wait2_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_wake_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "wake_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char dolmolm_motion_name_walk_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) = "walk_abgc01_wola_body.njm";
-__declspec(section ".rodata") extern const char bm_ene_abgc01_wola_body_bml_filename[28] ATTRIBUTE_ALIGN(4) = "bm_ene_abgc01_wola_body.bml";
-__declspec(section ".rodata") extern const char dolmolm_model_name_lo_abgc01_wola_body_nj[23] ATTRIBUTE_ALIGN(4) = "lo_abgc01_wola_body.nj";
-__declspec(section ".rodata") extern const char dolmolm_model_name_lo_abgc01l_wola_body_nj[24] ATTRIBUTE_ALIGN(4) = "lo_abgc01l_wola_body.nj";
-__declspec(section ".rodata") extern const char bm_ene_abgc01_wola_body_low_bml_filename[32] ATTRIBUTE_ALIGN(4) = "bm_ene_abgc01_wola_body_low.bml";
+__declspec(section ".rodata") extern const char dolmolm_model_name_abgc01_wola_body_nj[20] ATTRIBUTE_ALIGN(4) =
+    "abgc01_wola_body.nj";
+__declspec(section ".rodata") extern const char dolmolm_model_name_abgc01l_wola_body_nj[21] ATTRIBUTE_ALIGN(4) =
+    "abgc01l_wola_body.nj";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_atack_l_abgc01_wola_body_njm[29]
+    ATTRIBUTE_ALIGN(4) = "atack_l_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_atack_r_abgc01_wola_body_njm[29]
+    ATTRIBUTE_ALIGN(4) = "atack_r_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_damage_abgc01_wola_body_njm[28] ATTRIBUTE_ALIGN(4) =
+    "damage_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_dead_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) =
+    "dead_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_odori_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) =
+    "odori_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_wait_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) =
+    "wait_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_wait2_abgc01_wola_body_njm[27] ATTRIBUTE_ALIGN(4) =
+    "wait2_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_wake_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) =
+    "wake_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char dolmolm_motion_name_walk_abgc01_wola_body_njm[26] ATTRIBUTE_ALIGN(4) =
+    "walk_abgc01_wola_body.njm";
+__declspec(section ".rodata") extern const char bm_ene_abgc01_wola_body_bml_filename[28] ATTRIBUTE_ALIGN(4) =
+    "bm_ene_abgc01_wola_body.bml";
+__declspec(section ".rodata") extern const char dolmolm_model_name_lo_abgc01_wola_body_nj[23] ATTRIBUTE_ALIGN(4) =
+    "lo_abgc01_wola_body.nj";
+__declspec(section ".rodata") extern const char dolmolm_model_name_lo_abgc01l_wola_body_nj[24] ATTRIBUTE_ALIGN(4) =
+    "lo_abgc01l_wola_body.nj";
+__declspec(section ".rodata") extern const char bm_ene_abgc01_wola_body_low_bml_filename[32] ATTRIBUTE_ALIGN(4) =
+    "bm_ene_abgc01_wola_body_low.bml";
 __declspec(section ".rodata") extern const char dolm_olm_class_name_string[15] ATTRIBUTE_ALIGN(4) = "TObjEneDolmOlm";
 
 const char *dolmolm_model_names[3] = {
-    dolmolm_model_name_abgc01_wola_body_nj, dolmolm_model_name_abgc01l_wola_body_nj, NULL,
+    dolmolm_model_name_abgc01_wola_body_nj,
+    dolmolm_model_name_abgc01l_wola_body_nj,
+    NULL,
 };
 const char *dolmolm_motion_names[10] = {
-    dolmolm_motion_name_atack_l_abgc01_wola_body_njm, dolmolm_motion_name_atack_r_abgc01_wola_body_njm, dolmolm_motion_name_damage_abgc01_wola_body_njm, dolmolm_motion_name_dead_abgc01_wola_body_njm,
-    dolmolm_motion_name_odori_abgc01_wola_body_njm, dolmolm_motion_name_wait_abgc01_wola_body_njm, dolmolm_motion_name_wait2_abgc01_wola_body_njm, dolmolm_motion_name_wake_abgc01_wola_body_njm,
-    dolmolm_motion_name_walk_abgc01_wola_body_njm, NULL,
+    dolmolm_motion_name_atack_l_abgc01_wola_body_njm, dolmolm_motion_name_atack_r_abgc01_wola_body_njm,
+    dolmolm_motion_name_damage_abgc01_wola_body_njm,  dolmolm_motion_name_dead_abgc01_wola_body_njm,
+    dolmolm_motion_name_odori_abgc01_wola_body_njm,   dolmolm_motion_name_wait_abgc01_wola_body_njm,
+    dolmolm_motion_name_wait2_abgc01_wola_body_njm,   dolmolm_motion_name_wake_abgc01_wola_body_njm,
+    dolmolm_motion_name_walk_abgc01_wola_body_njm,    NULL,
 };
-BmlResourceDescriptor dolmolm_resource_descriptor = { bm_ene_abgc01_wola_body_bml_filename, dolmolm_model_names, dolmolm_motion_names, 2, 9 };
+BmlResourceDescriptor dolmolm_resource_descriptor = { bm_ene_abgc01_wola_body_bml_filename, dolmolm_model_names,
+                                                      dolmolm_motion_names, 2, 9 };
 const char *dolmolm_low_model_names[3] = {
-    dolmolm_model_name_lo_abgc01_wola_body_nj, dolmolm_model_name_lo_abgc01l_wola_body_nj, NULL,
+    dolmolm_model_name_lo_abgc01_wola_body_nj,
+    dolmolm_model_name_lo_abgc01l_wola_body_nj,
+    NULL,
 };
 const char *dolmolm_low_motion_names[10] = {
-    dolmolm_motion_name_atack_l_abgc01_wola_body_njm, dolmolm_motion_name_atack_r_abgc01_wola_body_njm, dolmolm_motion_name_damage_abgc01_wola_body_njm, dolmolm_motion_name_dead_abgc01_wola_body_njm,
-    dolmolm_motion_name_odori_abgc01_wola_body_njm, dolmolm_motion_name_wait_abgc01_wola_body_njm, dolmolm_motion_name_wait2_abgc01_wola_body_njm, dolmolm_motion_name_wake_abgc01_wola_body_njm,
-    dolmolm_motion_name_walk_abgc01_wola_body_njm, NULL,
+    dolmolm_motion_name_atack_l_abgc01_wola_body_njm, dolmolm_motion_name_atack_r_abgc01_wola_body_njm,
+    dolmolm_motion_name_damage_abgc01_wola_body_njm,  dolmolm_motion_name_dead_abgc01_wola_body_njm,
+    dolmolm_motion_name_odori_abgc01_wola_body_njm,   dolmolm_motion_name_wait_abgc01_wola_body_njm,
+    dolmolm_motion_name_wait2_abgc01_wola_body_njm,   dolmolm_motion_name_wake_abgc01_wola_body_njm,
+    dolmolm_motion_name_walk_abgc01_wola_body_njm,    NULL,
 };
-BmlResourceDescriptor dolmolm_low_resource_descriptor = { bm_ene_abgc01_wola_body_low_bml_filename, dolmolm_low_model_names, dolmolm_low_motion_names, 2, 9 };
+BmlResourceDescriptor dolmolm_low_resource_descriptor = { bm_ene_abgc01_wola_body_low_bml_filename,
+                                                          dolmolm_low_model_names, dolmolm_low_motion_names, 2, 9 };
 TObjMotionAction dolm_olm_param_table[13] = {
-    {MOTION_MODE_LOOP, 0, 5, 0.8f, 0x1},
-    {MOTION_MODE_LOOP, 0, 6, 0.6f, 0x20},
-    {MOTION_MODE_LOOP, 2, 8, 0.8f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 0, 0.8f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 1, 0.8f, 0x4},
-    {MOTION_MODE_LOOP, 0, 8, 0.8f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8},
-    {MOTION_MODE_CHAIN, 0, 7, 0.8f, 0x20},
-    {MOTION_MODE_ONCE, 0, 3, 0.7f, 0x10},
-    {MOTION_MODE_ONCE, 0, 3, 0.7f, 0x10},
-    {MOTION_MODE_CHAIN, 0, 5, 0.8f, 0x20},
-    {MOTION_MODE_LOOP, 0, 5, 0.8f, 0x20},
-    {MOTION_MODE_CHAIN, 0, 4, 0.8f, 0x4},
+    { MOTION_MODE_LOOP, 0, 5, 0.8f, 0x1 },   { MOTION_MODE_LOOP, 0, 6, 0.6f, 0x20 },
+    { MOTION_MODE_LOOP, 2, 8, 0.8f, 0x1 },   { MOTION_MODE_CHAIN, 0, 0, 0.8f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 1, 0.8f, 0x4 },  { MOTION_MODE_LOOP, 0, 8, 0.8f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8 },  { MOTION_MODE_CHAIN, 0, 7, 0.8f, 0x20 },
+    { MOTION_MODE_ONCE, 0, 3, 0.7f, 0x10 },  { MOTION_MODE_ONCE, 0, 3, 0.7f, 0x10 },
+    { MOTION_MODE_CHAIN, 0, 5, 0.8f, 0x20 }, { MOTION_MODE_LOOP, 0, 5, 0.8f, 0x20 },
+    { MOTION_MODE_CHAIN, 0, 4, 0.8f, 0x4 },
 };
 EnemyMoveParams dolmolm_movement_params[2] = {
-    {225.0f, 0.75f, 0x400, {0, 0x1E0000, 1, 0}},
-    {300.0f, 1.0f, 0x400, {0, 0x1E0000, 1, 0}},
+    { 225.0f, 0.75f, 0x400, { 0, 0x1E0000, 1, 0 } },
+    { 300.0f, 1.0f, 0x400, { 0, 0x1E0000, 1, 0 } },
 };
 CollisionBody dolmolm_collision_bodies[2] = {
-    {{0.0f, 12.5f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 12.5f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 12.5f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 12.5f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 void TObjEneDolmOlm::load_params_from_table(s32 i) {
@@ -152,7 +170,8 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     set_animation(requested_action);
     set_requested_action(requested_action);
     init_collision_body_parts(this, &dolmolm_collision_bodies[variant], 1);
-    bind_enemy_combat_stats(dolm_olm_combat_stat_id_pair[variant], dolm_olm_shared_handler_ids[variant], dolm_olm_registered_object_ids[variant]);
+    bind_enemy_combat_stats(dolm_olm_combat_stat_id_pair[variant], dolm_olm_shared_handler_ids[variant],
+                            dolm_olm_registered_object_ids[variant]);
     movementParameters = &dolmolm_movement_params[variant];
     referenceHp = hp;
     advance_position();
@@ -218,8 +237,12 @@ void TObjEneDolmOlm::load_shared_resources() {
     dolm_olm_left_attack_samples = new SampledMotionPoints(2, 0.0f, 20.0f, 0.8f);
     dolm_olm_right_attack_samples = new SampledMotionPoints(2, 0.0f, 20.0f, 0.8f);
     set_motion_packed_rotation();
-    dolm_olm_left_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models->model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[3].motion].motion, 28, 29);
-    dolm_olm_right_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models->model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[4].motion].motion, 20, 21);
+    dolm_olm_left_attack_samples->sample_two_nodes(
+        dolm_olm_resource_bundle->models->model,
+        (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[3].motion].motion, 28, 29);
+    dolm_olm_right_attack_samples->sample_two_nodes(
+        dolm_olm_resource_bundle->models->model,
+        (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[4].motion].motion, 20, 21);
     clear_motion_packed_rotation();
     dolm_olm_combat_stat_id_pair = new player_stats *[2];
     dolm_olm_shared_handler_ids = new AttackParams *[2];
@@ -239,7 +262,8 @@ void TObjEneDolmOlm::load_shared_resources() {
         NpcAnimationBinding d = { dolm_olm_resource_bundle->motions, dolm_olm_param_table, 0, 2, 12 };
         for (i = 0; i < 2; i++) {
             BmlModelEntry *e = &dolm_olm_resource_bundle->models[i];
-            TObjNpcEnemy::register_animated_chunk(ids[i], e->model, e->texlist, &d, dolmolm_collision_bodies[i].radius, 0.0f);
+            TObjNpcEnemy::register_animated_chunk(ids[i], e->model, e->texlist, &d, dolmolm_collision_bodies[i].radius,
+                                                  0.0f);
         }
     }
 }
@@ -347,83 +371,83 @@ void TObjEneDolmOlm::render() {
     }
     vis = classify_actor_view_detail(200.0f, 400.0f, 30.0f);
     if (vis != 0 && render_model_if_visible() == 0) {
-    select_actor_lighting(this);
-    model_render_flags |= 1;
-    set_texture_list(texlist);
-    push_matrix();
-    translate_matrix(0, 0.0f, corpse_offset_y, 0.0f);
-    post_translate_matrix(&position.x);
-    rotate_matrix_y(0, rotation.y);
-    if (check_demo_mode() == 1) {
-        draw_chunk_object(model);
-    } else {
-        switch (mode) {
-        case 0:
-        case 1:
-        case 8:
-        case 9: {
-            s16 t;
-            s16 *chunk = model->child->sibling->chunk_model->polygon_list;
-            t = chunk[3];
-            saved = t;
-            chunk[3] = (u8)t;
-            break;
-        }
-        }
-        toggle_particle_effect();
-        dolm_olm_effect_render_state = 0;
-        set_chunk_model_node_callback(TObjEneDolmOlm::toggle_effect_render);
-        if (appearing == 1) {
-            if (fade.has_visible_opacity()) {
-                saved_model_render_flags = model_render_flags;
-                saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-                saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-                fade.set_flags_and_apply_damage_color();
-                if (defer_render() == 0) {
-                    model_render_flags |= 1;
-                    draw();
-                    model_render_flags &= ~1;
-                }
-                fade.clear_flag_and_notify();
-                chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-                chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-                model_render_flags = saved_model_render_flags;
-            }
-        } else if (vis == 1) {
-            draw();
+        select_actor_lighting(this);
+        model_render_flags |= 1;
+        set_texture_list(texlist);
+        push_matrix();
+        translate_matrix(0, 0.0f, corpse_offset_y, 0.0f);
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(0, rotation.y);
+        if (check_demo_mode() == 1) {
+            draw_chunk_object(model);
         } else {
-            draw_motion_model();
+            switch (mode) {
+            case 0:
+            case 1:
+            case 8:
+            case 9: {
+                s16 t;
+                s16 *chunk = model->child->sibling->chunk_model->polygon_list;
+                t = chunk[3];
+                saved = t;
+                chunk[3] = (u8)t;
+                break;
+            }
+            }
+            toggle_particle_effect();
+            dolm_olm_effect_render_state = 0;
+            set_chunk_model_node_callback(TObjEneDolmOlm::toggle_effect_render);
+            if (appearing == 1) {
+                if (fade.has_visible_opacity()) {
+                    saved_model_render_flags = model_render_flags;
+                    saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+                    saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+                    fade.set_flags_and_apply_damage_color();
+                    if (defer_render() == 0) {
+                        model_render_flags |= 1;
+                        draw();
+                        model_render_flags &= ~1;
+                    }
+                    fade.clear_flag_and_notify();
+                    chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+                    chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+                    model_render_flags = saved_model_render_flags;
+                }
+            } else if (vis == 1) {
+                draw();
+            } else {
+                draw_motion_model();
+            }
+            set_chunk_model_node_callback(NULL);
+            end_effect_render();
+            switch (mode) {
+            case 0:
+            case 1:
+            case 8:
+            case 9:
+                model->child->sibling->chunk_model->polygon_list[3] = saved;
+                break;
+            }
         }
-        set_chunk_model_node_callback(NULL);
-        end_effect_render();
+        pop_matrix();
+        model_render_flags &= ~1;
+        restore_scene_lighting();
         switch (mode) {
         case 0:
         case 1:
         case 8:
         case 9:
-            model->child->sibling->chunk_model->polygon_list[3] = saved;
+            break;
+        default:
+            if (!(floor_flags & 0x4000)) {
+                Vec v;
+                v.x = 1.5f;
+                v.y = 1.0f;
+                v.z = 2.0f;
+                draw_ground_shadow(&v, 0);
+            }
             break;
         }
-    }
-    pop_matrix();
-    model_render_flags &= ~1;
-    restore_scene_lighting();
-    switch (mode) {
-    case 0:
-    case 1:
-    case 8:
-    case 9:
-        break;
-    default:
-        if (!(floor_flags & 0x4000)) {
-            Vec v;
-            v.x = 1.5f;
-            v.y = 1.0f;
-            v.z = 2.0f;
-            draw_ground_shadow(&v, 0);
-        }
-        break;
-    }
     }
 }
 
@@ -489,6 +513,7 @@ void TObjEneDolmOlm::select_post_attack_mode() {
         phase = 0;
     }
 }
+
 #pragma push
 #pragma opt_common_subs off
 
@@ -538,7 +563,8 @@ void TObjEneDolmOlm::update_retreat() {
                 }
                 f32 d = horizontal_distance_squared(&target->body_center, &position);
                 for (s32 i = 0; i < target->body_count; i++) {
-                    if (d > (target->bodies[i].radius + get_attack_range()) * (target->bodies[i].radius + get_attack_range())) {
+                    if (d > (target->bodies[i].radius + get_attack_range()) *
+                                (target->bodies[i].radius + get_attack_range())) {
                         phase = 2;
                         break;
                     }
@@ -563,6 +589,7 @@ void TObjEneDolmOlm::update_retreat() {
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
+
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
@@ -574,7 +601,8 @@ void TObjEneDolmOlm::update_special_attack() {
         TObjPlayer *tgt = get_player_by_client_id(targetId);
         f32 d = horizontal_distance_squared(&tgt->position, &position);
         if (tgt != 0 && tgt->get_floor() == get_current_floor() &&
-            d < dolm_olm_behavior_params_by_variant[variant]->special_range * dolm_olm_behavior_params_by_variant[variant]->special_range) {
+            d < dolm_olm_behavior_params_by_variant[variant]->special_range *
+                    dolm_olm_behavior_params_by_variant[variant]->special_range) {
             target = tgt;
         } else {
             target = 0;
@@ -621,7 +649,8 @@ void TObjEneDolmOlm::update_special_attack() {
             Vec v;
             VecCopy(&v, &target->body_center);
             subtract_vector(&v, &body_center);
-            if (turn_toward_direction(movementParameters->turn_speed, &v) < dolm_olm_behavior_params_by_variant[variant]->special_angle) {
+            if (turn_toward_direction(movementParameters->turn_speed, &v) <
+                dolm_olm_behavior_params_by_variant[variant]->special_angle) {
                 phase = 3;
                 requested_action = 12;
                 play_sound_effect(remap_sound_for_area(0x4003A804), &position, 0, 0);
@@ -648,10 +677,10 @@ void TObjEneDolmOlm::update_special_attack() {
                 u16 id = target->get_entity_id();
                 if (!((TObjCollidable *)target)->test_actor_flags(0x4000000)) {
                     TObjPlayer *pl = get_player_by_client_id(id);
-                    if (pl != 0 && pl->is_locally_controlled() &&
-                        pl->all_parents_unqueued_for_destruction() &&
+                    if (pl != 0 && pl->is_locally_controlled() && pl->all_parents_unqueued_for_destruction() &&
                         !pl->test_actor_flags(0x800) && !pl->check_player_flag1()) {
-                        TObjPlayer::play_effect(pl, (s32)(30.0f * (f32)dolm_olm_behavior_params_by_variant[variant]->special_power), 2);
+                        TObjPlayer::play_effect(
+                            pl, (s32)(30.0f * (f32)dolm_olm_behavior_params_by_variant[variant]->special_power), 2);
                     }
                 }
             }
@@ -673,13 +702,13 @@ void TObjEneDolmOlm::update_special_attack() {
     update_collisions();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
+
 #pragma pop
 
 void TObjEneDolmOlm::run_idle_action() {
-
     switch (this->mode) {
     case 1:
-        if ((s32) this->appearing != 0) {
+        if ((s32)this->appearing != 0) {
             this->mode = 0;
             this->phase = 0;
         }
@@ -687,16 +716,16 @@ void TObjEneDolmOlm::run_idle_action() {
     case 10:
         break;
     case 0:
-        switch ((s16) this->phase) {
+        switch ((s16)this->phase) {
         case 2:
-            if ((s32) this->appearing != 0) {
+            if ((s32)this->appearing != 0) {
                 this->phase = 0;
             }
             break;
         }
         break;
     default:
-        if ((s32) this->appearing != 0) {
+        if ((s32)this->appearing != 0) {
             this->mode = 0;
         } else {
             this->mode = 1;
@@ -778,7 +807,8 @@ void TObjEneDolmOlm::run_attack_action() {
                 dist_sq = horizontal_distance_squared(&player->position, &position);
                 height_diff = fabs_float(player->position.y - position.y);
                 if (player->get_floor() == get_current_floor()) {
-                    if (dist_sq < dolm_olm_behavior_params_by_variant[variant]->special_range * dolm_olm_behavior_params_by_variant[variant]->special_range &&
+                    if (dist_sq < dolm_olm_behavior_params_by_variant[variant]->special_range *
+                                      dolm_olm_behavior_params_by_variant[variant]->special_range &&
                         random_ratio() < special_attack_chance) {
                         start_special = 1;
                     }
@@ -818,7 +848,11 @@ void TObjEneDolmOlm::advance_position() {
     VecCopy(&body_center, &position);
     body_center.y += 20.0f;
 }
-void TObjEneDolmOlm::request_stand_action() { this->requested_action = 1; }
+
+void TObjEneDolmOlm::request_stand_action() {
+    this->requested_action = 1;
+}
+
 s32 TObjEneDolmOlm::check_path_ahead(s32 angle, f32 speed) {
     Vec stack;
     stack.y = 0.0f;
@@ -845,8 +879,12 @@ void TObjEneDolmOlm::apply_variant() {
     }
     load_params_from_table(variant);
     set_motion_packed_rotation();
-    dolm_olm_left_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models[variant].model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[3].motion].motion, 28, 29);
-    dolm_olm_right_attack_samples->sample_two_nodes(dolm_olm_resource_bundle->models[variant].model, (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[4].motion].motion, 20, 21);
+    dolm_olm_left_attack_samples->sample_two_nodes(
+        dolm_olm_resource_bundle->models[variant].model,
+        (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[3].motion].motion, 28, 29);
+    dolm_olm_right_attack_samples->sample_two_nodes(
+        dolm_olm_resource_bundle->models[variant].model,
+        (NJS_MOTION *)dolm_olm_resource_bundle->motions[dolm_olm_param_table[4].motion].motion, 20, 21);
     clear_motion_packed_rotation();
     retreat_chance = 0.3f + parameters[2];
     special_attack_chance = 0.3f + parameters[3];
@@ -936,7 +974,8 @@ void TObjEneDolmOlm::spawn_ground_effects(Vec *pos) {
             }
             e = spawn_particle_effect(&hit->contact[2].point, 73);
             if (e != NULL) {
-                attach_particle_model(e, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
+                attach_particle_model(e, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1,
+                                      1.0f);
             }
             spawn_particle_effect(&hit->contact[2].point, 164);
         } else if (hit->hit_mask & 2) {
@@ -945,7 +984,8 @@ void TObjEneDolmOlm::spawn_ground_effects(Vec *pos) {
             }
             e = spawn_particle_effect(&hit->contact[3].point, 73);
             if (e != NULL) {
-                attach_particle_model(e, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1, 1.0f);
+                attach_particle_model(e, TParticleCtrl::get_particle_model(2), TParticleCtrl::get_instance(), 0, 1,
+                                      1.0f);
             }
             spawn_particle_effect(&hit->contact[3].point, 164);
         }
@@ -957,14 +997,18 @@ void TObjEneDolmOlm::spawn_ground_effects(Vec *pos) {
         }
     }
 }
-void TObjEneDolmOlm::run_demo_task() {  }
+
+void TObjEneDolmOlm::run_demo_task() {}
 
 s32 max_difficulty_level_stub(void) {
     return S32_MAX;
 }
-void TObjEneDolmOlm::reset_count() { multi_chr_select_state = 0; }
 
-__declspec(section ".rodata") const f64 dolmolm_radians_to_angle[] = {RADIANS_TO_ANGLE};
+void TObjEneDolmOlm::reset_count() {
+    multi_chr_select_state = 0;
+}
+
+__declspec(section ".rodata") const f64 dolmolm_radians_to_angle[] = { RADIANS_TO_ANGLE };
 const char *obj_ene_dolm_olm_class_name = dolm_olm_class_name_string;
 
 player_stats **dolm_olm_combat_stat_id_pair;

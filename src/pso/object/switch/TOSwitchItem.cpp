@@ -9,7 +9,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
 
-
 const char *switch_item_class_name = "TOSwitchItem";
 
 s32 TItem::is_unit() {

@@ -27,14 +27,13 @@ struct TBoss7LaserPtcl;
 
 // Boss parameter block 15 from dispatch_shared_handler_a.
 struct TBoss7DeRolLeCParams {
-    f32 laser_power;              // the laser hit's attack power (handle_laser_attack_state)
-    f32 target_pos_y;             // TBoss7PhotonBullet::get_target_pos_y
+    f32 laser_power;  // the laser hit's attack power (handle_laser_attack_state)
+    f32 target_pos_y; // TBoss7PhotonBullet::get_target_pos_y
     u8 pad_08[0x10];
-    s32 body_hp;                  // TBoss7DeRolLeC::body_hp's start
-    s32 shell_max_hp;             // TBoss7Joint_get_shell_max_hp
-    s32 shell_hp;                 // TBoss7DeRolLeC::shell_hp's start
+    s32 body_hp;      // TBoss7DeRolLeC::body_hp's start
+    s32 shell_max_hp; // TBoss7Joint_get_shell_max_hp
+    s32 shell_hp;     // TBoss7DeRolLeC::shell_hp's start
 };
-
 
 struct TBoss7DeRolLeC : public TObjEneDD_ST {
     TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data);
@@ -53,8 +52,8 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     static TBoss7DeRolLeC *get_instance();
     static NJS_OBJECT *get_archive_model(s32 index);
     void emit_hit_effect(const Vec *position);
-    s32 is_ready();                // name from the TBoss2DeRolLe twin
-    void start_death_sequence();  // once is_ready: the death or deep-sink state, unless one runs (inferred name)
+    s32 is_ready();              // name from the TBoss2DeRolLe twin
+    void start_death_sequence(); // once is_ready: the death or deep-sink state, unless one runs (inferred name)
     void handle_position_travel_state(u32 event, s32 mode, s32 next_mode);
     void advance_action_sequence();
     // Resets the node-walk state that record_node_transforms advances during a draw.
@@ -86,8 +85,8 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     void turn_on_laser_light();
     void turn_off_laser_light();
     void pick_random_target();
-    void set_all_intangible();  // the body and its ten joints (inferred name)
-    void clear_all_intangible();  // the body and its ten joints (inferred name)
+    void set_all_intangible();   // the body and its ten joints (inferred name)
+    void clear_all_intangible(); // the body and its ten joints (inferred name)
     void apply_damage_and_set_effect(s32 damage, u16);
     void set_hooked_effect_target();
     void play_sound_at(s32 id, Vec *pos);
@@ -106,7 +105,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     void handle_tentacle_needle_barrage_state(u32 event);
     void retract_all_tentacles();
     void extend_all_tentacles();
-    void handle_surface_state(u32 event, s32);  // undoes handle_deep_sink_state (inferred name)
+    void handle_surface_state(u32 event, s32); // undoes handle_deep_sink_state (inferred name)
     void handle_deep_sink_state(u32 event);
     void handle_crawfish_spawn_state(u32 event, s32 variant);
     void handle_crawfish_drain_state(u32 event);
@@ -114,7 +113,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     void spawn_photon_pad(s32 joint, s32 shot_level);
     void handle_photon_pad_spawn_state(u32 event, s32 position_index);
     void handle_ceiling_attack_state(u32 event);
-    void calc_offset_position();   // name from the TBoss2DeRolLe twin: laser_light_pos = 30 units along the head axis
+    void calc_offset_position(); // name from the TBoss2DeRolLe twin: laser_light_pos = 30 units along the head axis
     void handle_laser_attack_state(u32 event);
     void handle_tentacle_attack_state(u32 event, s32 position_index);
     void handle_roll_dive_state(u32 event, s32 position_index);
@@ -140,7 +139,7 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     void set_params(G_BarbaRayBossActions_6xAA *cmd);
     // a particle at pos, lifted and pulled back along the camera's view (name from the TBoss2DeRolLe twin)
     static void spawn_offset_particle(const Vec *pos, f32 lift, f32 back);
-    void reset_action_sequence();  // zeroes pad_6B0 and action_index (inferred name)
+    void reset_action_sequence(); // zeroes pad_6B0 and action_index (inferred name)
     void handle_side_jump_state(u32 event, s32 position_index, s32 next_index);
     void handle_tentacle_volley_state(u32 event, s32 position_index);
     CollisionBody collision_body; // copy of boss7_derolle_c_collision_body, the body's collision sphere
@@ -153,24 +152,24 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     TBoss7Joint *joints[10];
     TBoss7DeRolLeCParams *boss_params; // dispatch_shared_handler_a(15)
     ControllerInputContext *debug_pad; // controller_input_state.controllers[1], read by handle_debug_pad_input
-    s32 state_flags;              // 0x4, 0x8 shell broken, 0x40/0x80 breakup pieces, 0x8000 already beaten
-    s32 stat_phase;               // the stat phase reload_stats_for_phase restores after a hit
-    TBoss2MotionProfile motion_x;       // drives position.x (handle_position_travel_state)
-    TBoss2MotionProfile motion_y;       // drives position.y
-    TBoss2MotionProfile motion_z;       // drives position.z
-    TObject part_group;           // embedded task group: the ctor builds it with TObject(TObject *), run_task/render walk it
-    s32 debug_pad_active;         // run_task steps run_mode from debug_pad when set
+    s32 state_flags;                   // 0x4, 0x8 shell broken, 0x40/0x80 breakup pieces, 0x8000 already beaten
+    s32 stat_phase;                    // the stat phase reload_stats_for_phase restores after a hit
+    TBoss2MotionProfile motion_x;      // drives position.x (handle_position_travel_state)
+    TBoss2MotionProfile motion_y;      // drives position.y
+    TBoss2MotionProfile motion_z;      // drives position.z
+    TObject part_group;   // embedded task group: the ctor builds it with TObject(TObject *), run_task/render walk it
+    s32 debug_pad_active; // run_task steps run_mode from debug_pad when set
     s32 pad_6B0;
-    s32 action_index;             // step in boss7_derolle_c_difficulty_actions[difficulty][], advanced by advance_action_sequence
-    s32 run_mode;                 // 0 runs the action sequence, 1 holds it (lobby not ready), 2 checks is_ready only
-    s32 loop_sound_frames;        // frames the body's looping sound has played (update_projectile_spawns)
-    s32 position_slot;            // the boss7_derolle_c_position_points point the body is at or leaves (inferred name)
-    s32 next_position_slot;       // the boss7_derolle_c_position_points point it moves to (handle_position_travel_state)
-    s32 travel_step_zx;           // step of the moves that run motion_z, then motion_x (update_anim_state)
-    s32 motion_y_done;            // set once motion_y finishes the running move
-    s32 travel_step_xz;           // step of the moves that run motion_x, then motion_z (update_phase_settling)
-    GC_Mtx *node_matrices;        // 12 matrices, allocated by the ctor (freed by the destructor)
-    GC_Mtx *tentacle_matrices;    // 4 matrices, one per tentacle root (freed by the destructor)
+    s32 action_index; // step in boss7_derolle_c_difficulty_actions[difficulty][], advanced by advance_action_sequence
+    s32 run_mode;     // 0 runs the action sequence, 1 holds it (lobby not ready), 2 checks is_ready only
+    s32 loop_sound_frames;     // frames the body's looping sound has played (update_projectile_spawns)
+    s32 position_slot;         // the boss7_derolle_c_position_points point the body is at or leaves (inferred name)
+    s32 next_position_slot;    // the boss7_derolle_c_position_points point it moves to (handle_position_travel_state)
+    s32 travel_step_zx;        // step of the moves that run motion_z, then motion_x (update_anim_state)
+    s32 motion_y_done;         // set once motion_y finishes the running move
+    s32 travel_step_xz;        // step of the moves that run motion_x, then motion_z (update_phase_settling)
+    GC_Mtx *node_matrices;     // 12 matrices, allocated by the ctor (freed by the destructor)
+    GC_Mtx *tentacle_matrices; // 4 matrices, one per tentacle root (freed by the destructor)
     TBoss7Tentacle *tentacles[4]; // released by the destructor
     Vec body_offset;              // added to position for the body's model matrix (run_task)
     s32 body_max_hp;              // boss_params->body_hp
@@ -178,24 +177,24 @@ struct TBoss7DeRolLeC : public TObjEneDD_ST {
     s32 shell_hp;                 // drained by hits while the shell is whole; at 0 set_hooked_effect_target breaks it
     s32 photon_pad_level;         // 0-2, cycled by handle_photon_pad_spawn_state; spawn_photon_pad's shot_level
     TBoss7LaserLight *laser_light;
-    Vec laser_light_pos;          // the position the laser light follows
+    Vec laser_light_pos; // the position the laser light follows
     AreaAttackHistory *attack_history;
-    TBoss7DeRolLeCLaserTrail *hit_trail;     // ring trail of the laser's hit point (limit 6, effect 0x208)
+    TBoss7DeRolLeCLaserTrail *hit_trail;      // ring trail of the laser's hit point (limit 6, effect 0x208)
     TBoss7DeRolLeCLaserTrail *hit_trail_long; // the same with limit 15, effect 0x209
-    s32 laser_shot_count;         // laser shots since the state that clears it
-    s32 state_step;               // the running state's step (every state handler switches on it)
-    s32 state_ints[6];            // per-state scratch: each state handler gives them its own meaning
-    f32 state_floats[10];         // per-state scratch, as state_ints
-    Vec state_vectors[2];         // the laser's aim (the target's position, or the origin) and the beam's hit point
+    s32 laser_shot_count;                     // laser shots since the state that clears it
+    s32 state_step;                           // the running state's step (every state handler switches on it)
+    s32 state_ints[6];                        // per-state scratch: each state handler gives them its own meaning
+    f32 state_floats[10];                     // per-state scratch, as state_ints
+    Vec state_vectors[2]; // the laser's aim (the target's position, or the origin) and the beam's hit point
     // the running state's emitter (0x161 on nodes 7/8 in handle_bite_state); released by the destructor
     TParticleCtrl *state_emitter;
     // splash emitters kept on the joints (update_particle_ctrls); released by the destructor
     TParticleCtrl *splash_ctrls[6];
-    s32 splash_joint;             // when set, the joint the first splash pair moves to for one update
-    TObject *crawfish_parent;     // the group spawned crawfish are children of
+    s32 splash_joint;         // when set, the joint the first splash pair moves to for one update
+    TObject *crawfish_parent; // the group spawned crawfish are children of
     TBoss7LaserPtcl *laser_ptcl;
     TNodeMatrixRecorder *node_recorder; // walks the body model with record_node_transforms each run_task
-    TParticleCtrl *aimed_emitter; // effect 0x20F; destroy_child releases it, update_attached_orientation aims it
+    TParticleCtrl *aimed_emitter;       // effect 0x20F; destroy_child releases it, update_attached_orientation aims it
     // boss7_derolle_c_emitter_points: where aimed_emitter sits, and the point it is aimed away from
     Vec emitter_points[2];
     // client ids of the players handle_tentacle_needle_barrage_state sends a TBoss7TentacleNeedle under
@@ -234,6 +233,7 @@ struct Boss7LoadCallback {
     void (*load)(void);
     void (*release)(void);
 };
+
 // Step of a De Rol Le C action sequence: the action id and its parameter, a
 // duration in seconds (the timer compares against param * 30) or the
 // boss7_derolle_c_crawfish_patterns row of a crawfish spawn.
@@ -241,8 +241,11 @@ struct Boss7ActionStep {
     s32 action;
     s32 param;
 };
+
 // Spawns a crawfish in child slot `slot` unless one with that entity id is
 // already alive.
-struct CrawfishSlotOffset { s16 value; };
+struct CrawfishSlotOffset {
+    s16 value;
+};
 
 #endif

@@ -28,8 +28,8 @@ public:
     virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
     virtual int calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float);
     virtual s32 select_melee_contact_body(TObjChara *target, f32 range);
-    f32 view_range; // 0x334: render() passes it to update_object_view_visibility (inferred name, as TOBoss4)
-    f32 model_radius; // 0x338: the radius argument of that test (inferred name)
+    f32 view_range;     // 0x334: render() passes it to update_object_view_visibility (inferred name, as TOBoss4)
+    f32 model_radius;   // 0x338: the radius argument of that test (inferred name)
     f32 melee_range_sq; // 0x33C: squared reach tested by select_melee_contact_body (inferred name)
     CameraDistanceFade distance_fade;
     s32 random_item; // 0x360: debug_print_item_box_info prints "<- RANDOM ITEM" when set, "<- FIXED ITEM" otherwise

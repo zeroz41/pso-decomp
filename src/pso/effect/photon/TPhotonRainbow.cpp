@@ -16,11 +16,9 @@
 
 const char *photon_rainbow_class_name = "TPhotonRainbow";
 
-void load_photon_rainbow_resources(void) {
-}
+void load_photon_rainbow_resources(void) {}
 
-void release_photon_rainbow_resources(void) {
-}
+void release_photon_rainbow_resources(void) {}
 
 TPhotonRainbow::TPhotonRainbow(TObject *parent, const Vec *pos, s32 boss_area) : TObjBase(parent) {
     m_name = photon_rainbow_class_name;
@@ -38,8 +36,7 @@ TPhotonRainbow::TPhotonRainbow(TObject *parent, const Vec *pos, s32 boss_area) :
     VecCopy(&position, pos);
 }
 
-TPhotonRainbow::~TPhotonRainbow() {
-}
+TPhotonRainbow::~TPhotonRainbow() {}
 
 void TPhotonRainbow::run_task() {
     rotation.y = rotation.y + ANGLE_DEGREES(1);

@@ -23,13 +23,14 @@ TOSwitchTimer::TOSwitchTimer(TObject *parent, ObjectSetData *set_data) : TObjBas
 }
 
 TOSwitchTimer::~TOSwitchTimer() {
-    if ((u32) this->mode == 0U) {
-        clear_floor_switch_flag(this->trigger_switch, (s16) this->floor);
+    if ((u32)this->mode == 0U) {
+        clear_floor_switch_flag(this->trigger_switch, (s16)this->floor);
     }
 }
-void TOSwitchTimer::load_resources() {  }
 
-void TOSwitchTimer::free_resources() {  }
+void TOSwitchTimer::load_resources() {}
+
+void TOSwitchTimer::free_resources() {}
 
 void *TOSwitchTimer::create(ObjectSetData *set_data) {
     void *o = new TOSwitchTimer(tl_05, set_data);
@@ -43,12 +44,12 @@ void TOSwitchTimer::run_task() {
     switch (this->state) {
     case 0:
         switch_state = is_current_floor_switch_set(this->trigger_switch);
-        if ((s32) this->trigger_state != (s32) switch_state) {
+        if ((s32)this->trigger_state != (s32)switch_state) {
             this->trigger_state = switch_state;
             if (switch_state == 1) {
                 this->state = 1;
                 this->timer = 0;
-                if ((u32) this->mode == 0U) {
+                if ((u32)this->mode == 0U) {
                     this->trigger_state = 0U;
                 }
             }
@@ -66,7 +67,7 @@ void TOSwitchTimer::run_task() {
         }
         elapsed = this->timer;
         this->timer = (elapsed + 1);
-        if (elapsed == (s32) this->duration) {
+        if (elapsed == (s32)this->duration) {
             send_switch_states();
             this->state = 0;
         }
@@ -131,8 +132,8 @@ void TOSwitchTimer::send_switch_states() {
     G_SetSwitchFlagFromTimer_6x93 set_packet;
     u16 *switch_id;
     s32 i;
-    if ((u32) this->mode == 0U) {
-        if ((u16) this->trigger_switch < 256U) {
+    if ((u32)this->mode == 0U) {
+        if ((u16)this->trigger_switch < 256U) {
             clear_packet.init();
             clear_packet.switch_flag_floor = this->floor;
             clear_packet.switch_flag_num = this->trigger_switch;
@@ -144,7 +145,7 @@ void TOSwitchTimer::send_switch_states() {
         switch_id = target_switches;
         i = 0;
         do {
-            if ((u16) *switch_id < 256U) {
+            if ((u16)*switch_id < 256U) {
                 set_packet.init();
                 set_packet.switch_flag_floor = this->floor;
                 set_packet.switch_flag_num = *switch_id;
@@ -156,6 +157,7 @@ void TOSwitchTimer::send_switch_states() {
         } while (i != ARRAY_COUNT(target_switches));
     }
 }
+
 #pragma pop
 
 void handle_6x93_set_switch_flag_from_timer(G_SetSwitchFlagFromTimer_6x93 *command) {

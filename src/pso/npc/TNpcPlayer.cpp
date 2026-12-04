@@ -21,7 +21,6 @@
 #include "pso/map/FloorArea.h"
 #include "pso/map/CsnQuery.h"
 
-
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/network/TLobby.h"
@@ -66,9 +65,9 @@ disp_data_part2 quest_npc_visual_record;
 // Attack techniques by tier (Foie, Barta, Zonde); the second column is used when the
 // partner is surrounded and hurt. Read by TNpcPlayer::update_combat_action.
 static const s32 npc_player_combat_action_table[3][2] = {
-    {TECHNIQUE_FOIE, TECHNIQUE_GIFOIE},
-    {TECHNIQUE_BARTA, TECHNIQUE_GIBARTA},
-    {TECHNIQUE_ZONDE, TECHNIQUE_RAZONDE},
+    { TECHNIQUE_FOIE, TECHNIQUE_GIFOIE },
+    { TECHNIQUE_BARTA, TECHNIQUE_GIBARTA },
+    { TECHNIQUE_ZONDE, TECHNIQUE_RAZONDE },
 };
 
 const char *npc_player_char_file_name = "npcplayerchar.dat";
@@ -705,76 +704,60 @@ TPlyInventoryItem npc_normal_set_34[5] = {
     { { 1, 0, 0, 0 }, 0, { { { 3, 1, 2, 0, 0, 0xa, 0, 0, 0, 0, 0, 0 } }, 0xffffffff, { { 0, 0, 0, 0 } } } },
 };
 TPlyInventoryItem *npc_player_equipment_normal[64] = {
-    npc_normal_set_00, npc_normal_set_01, npc_normal_set_02, npc_normal_set_03,
-    npc_normal_set_04, npc_normal_set_05, npc_normal_set_06, npc_normal_set_04,
-    npc_normal_set_02, npc_normal_set_09, npc_normal_set_10, npc_normal_set_11,
-    npc_normal_set_12, npc_normal_set_13, npc_normal_set_03, npc_normal_set_15,
-    npc_normal_set_16, npc_normal_set_17, npc_normal_set_02, npc_normal_set_19,
-    npc_normal_set_20, npc_normal_set_21, npc_normal_set_22, npc_normal_set_23,
-    npc_normal_set_23, npc_normal_set_25, npc_normal_set_10, npc_normal_set_00,
-    npc_normal_set_19, npc_normal_set_15, npc_normal_set_30, npc_normal_set_31,
-    npc_normal_set_32, npc_normal_set_32, npc_normal_set_34, npc_normal_set_35,
-    npc_normal_set_36, npc_normal_set_37, npc_normal_set_38, npc_normal_set_13,
-    npc_normal_set_40, npc_normal_set_41, npc_normal_set_02, npc_normal_set_43,
-    npc_normal_set_41, npc_normal_set_04, npc_normal_set_46, npc_normal_set_47,
-    npc_normal_set_43, npc_normal_set_15, npc_normal_set_17, npc_normal_set_51,
-    npc_normal_set_51, npc_normal_set_53, npc_normal_set_51, npc_normal_set_03,
-    npc_normal_set_17, npc_normal_set_57, npc_normal_set_04, npc_normal_set_40,
+    npc_normal_set_00, npc_normal_set_01, npc_normal_set_02, npc_normal_set_03, npc_normal_set_04, npc_normal_set_05,
+    npc_normal_set_06, npc_normal_set_04, npc_normal_set_02, npc_normal_set_09, npc_normal_set_10, npc_normal_set_11,
+    npc_normal_set_12, npc_normal_set_13, npc_normal_set_03, npc_normal_set_15, npc_normal_set_16, npc_normal_set_17,
+    npc_normal_set_02, npc_normal_set_19, npc_normal_set_20, npc_normal_set_21, npc_normal_set_22, npc_normal_set_23,
+    npc_normal_set_23, npc_normal_set_25, npc_normal_set_10, npc_normal_set_00, npc_normal_set_19, npc_normal_set_15,
+    npc_normal_set_30, npc_normal_set_31, npc_normal_set_32, npc_normal_set_32, npc_normal_set_34, npc_normal_set_35,
+    npc_normal_set_36, npc_normal_set_37, npc_normal_set_38, npc_normal_set_13, npc_normal_set_40, npc_normal_set_41,
+    npc_normal_set_02, npc_normal_set_43, npc_normal_set_41, npc_normal_set_04, npc_normal_set_46, npc_normal_set_47,
+    npc_normal_set_43, npc_normal_set_15, npc_normal_set_17, npc_normal_set_51, npc_normal_set_51, npc_normal_set_53,
+    npc_normal_set_51, npc_normal_set_03, npc_normal_set_17, npc_normal_set_57, npc_normal_set_04, npc_normal_set_40,
     npc_normal_set_60, npc_normal_set_60, npc_normal_set_25, npc_normal_set_57,
 };
 TPlyInventoryItem *npc_player_equipment_hard[64] = {
-    npc_hard_set_00, npc_hard_set_01, npc_hard_set_02, npc_hard_set_03,
-    npc_hard_set_04, npc_normal_set_05, npc_normal_set_06, npc_hard_set_04,
-    npc_hard_set_02, npc_hard_set_09, npc_hard_set_10, npc_hard_set_11,
-    npc_hard_set_12, npc_hard_set_13, npc_hard_set_03, npc_hard_set_15,
-    npc_hard_set_16, npc_hard_set_17, npc_hard_set_02, npc_hard_set_19,
-    npc_hard_set_20, npc_hard_set_21, npc_hard_set_22, npc_hard_set_23,
-    npc_hard_set_23, npc_hard_set_25, npc_hard_set_10, npc_hard_set_00,
-    npc_hard_set_19, npc_hard_set_29, npc_hard_set_30, npc_hard_set_31,
-    npc_hard_set_32, npc_hard_set_32, npc_normal_set_34, npc_hard_set_35,
-    npc_hard_set_36, npc_normal_set_37, npc_hard_set_38, npc_hard_set_13,
-    npc_hard_set_40, npc_hard_set_41, npc_hard_set_02, npc_hard_set_43,
-    npc_hard_set_41, npc_hard_set_04, npc_hard_set_46, npc_hard_set_47,
-    npc_hard_set_43, npc_hard_set_43, npc_hard_set_17, npc_hard_set_51,
-    npc_hard_set_51, npc_hard_set_53, npc_hard_set_51, npc_hard_set_03,
-    npc_hard_set_02, npc_hard_set_57, npc_hard_set_04, npc_hard_set_40,
-    npc_hard_set_60, npc_hard_set_60, npc_hard_set_25, npc_hard_set_57,
+    npc_hard_set_00,   npc_hard_set_01,   npc_hard_set_02, npc_hard_set_03, npc_hard_set_04,   npc_normal_set_05,
+    npc_normal_set_06, npc_hard_set_04,   npc_hard_set_02, npc_hard_set_09, npc_hard_set_10,   npc_hard_set_11,
+    npc_hard_set_12,   npc_hard_set_13,   npc_hard_set_03, npc_hard_set_15, npc_hard_set_16,   npc_hard_set_17,
+    npc_hard_set_02,   npc_hard_set_19,   npc_hard_set_20, npc_hard_set_21, npc_hard_set_22,   npc_hard_set_23,
+    npc_hard_set_23,   npc_hard_set_25,   npc_hard_set_10, npc_hard_set_00, npc_hard_set_19,   npc_hard_set_29,
+    npc_hard_set_30,   npc_hard_set_31,   npc_hard_set_32, npc_hard_set_32, npc_normal_set_34, npc_hard_set_35,
+    npc_hard_set_36,   npc_normal_set_37, npc_hard_set_38, npc_hard_set_13, npc_hard_set_40,   npc_hard_set_41,
+    npc_hard_set_02,   npc_hard_set_43,   npc_hard_set_41, npc_hard_set_04, npc_hard_set_46,   npc_hard_set_47,
+    npc_hard_set_43,   npc_hard_set_43,   npc_hard_set_17, npc_hard_set_51, npc_hard_set_51,   npc_hard_set_53,
+    npc_hard_set_51,   npc_hard_set_03,   npc_hard_set_02, npc_hard_set_57, npc_hard_set_04,   npc_hard_set_40,
+    npc_hard_set_60,   npc_hard_set_60,   npc_hard_set_25, npc_hard_set_57,
 };
 TPlyInventoryItem *npc_player_equipment_very_hard[64] = {
-    npc_hard_set_00, npc_hard_set_01, npc_hard_set_02, npc_hard_set_03,
-    npc_hard_set_04, npc_normal_set_05, npc_normal_set_06, npc_hard_set_04,
-    npc_very_hard_set_08, npc_hard_set_09, npc_hard_set_10, npc_very_hard_set_11,
-    npc_hard_set_12, npc_very_hard_set_13, npc_hard_set_03, npc_very_hard_set_15,
-    npc_very_hard_set_08, npc_hard_set_17, npc_hard_set_02, npc_hard_set_19,
-    npc_hard_set_20, npc_hard_set_21, npc_hard_set_22, npc_hard_set_23,
-    npc_hard_set_23, npc_hard_set_25, npc_hard_set_10, npc_hard_set_00,
-    npc_hard_set_19, npc_hard_set_29, npc_hard_set_30, npc_hard_set_31,
-    npc_hard_set_32, npc_hard_set_32, npc_normal_set_34, npc_very_hard_set_11,
-    npc_hard_set_36, npc_normal_set_37, npc_hard_set_38, npc_very_hard_set_13,
-    npc_hard_set_40, npc_hard_set_41, npc_hard_set_02, npc_hard_set_43,
-    npc_hard_set_41, npc_hard_set_04, npc_hard_set_46, npc_hard_set_47,
-    npc_hard_set_43, npc_hard_set_43, npc_hard_set_17, npc_hard_set_51,
-    npc_hard_set_51, npc_hard_set_53, npc_hard_set_51, npc_hard_set_03,
-    npc_hard_set_17, npc_hard_set_57, npc_hard_set_04, npc_hard_set_40,
-    npc_hard_set_60, npc_hard_set_60, npc_hard_set_25, npc_hard_set_57,
+    npc_hard_set_00,      npc_hard_set_01,      npc_hard_set_02,   npc_hard_set_03,      npc_hard_set_04,
+    npc_normal_set_05,    npc_normal_set_06,    npc_hard_set_04,   npc_very_hard_set_08, npc_hard_set_09,
+    npc_hard_set_10,      npc_very_hard_set_11, npc_hard_set_12,   npc_very_hard_set_13, npc_hard_set_03,
+    npc_very_hard_set_15, npc_very_hard_set_08, npc_hard_set_17,   npc_hard_set_02,      npc_hard_set_19,
+    npc_hard_set_20,      npc_hard_set_21,      npc_hard_set_22,   npc_hard_set_23,      npc_hard_set_23,
+    npc_hard_set_25,      npc_hard_set_10,      npc_hard_set_00,   npc_hard_set_19,      npc_hard_set_29,
+    npc_hard_set_30,      npc_hard_set_31,      npc_hard_set_32,   npc_hard_set_32,      npc_normal_set_34,
+    npc_very_hard_set_11, npc_hard_set_36,      npc_normal_set_37, npc_hard_set_38,      npc_very_hard_set_13,
+    npc_hard_set_40,      npc_hard_set_41,      npc_hard_set_02,   npc_hard_set_43,      npc_hard_set_41,
+    npc_hard_set_04,      npc_hard_set_46,      npc_hard_set_47,   npc_hard_set_43,      npc_hard_set_43,
+    npc_hard_set_17,      npc_hard_set_51,      npc_hard_set_51,   npc_hard_set_53,      npc_hard_set_51,
+    npc_hard_set_03,      npc_hard_set_17,      npc_hard_set_57,   npc_hard_set_04,      npc_hard_set_40,
+    npc_hard_set_60,      npc_hard_set_60,      npc_hard_set_25,   npc_hard_set_57,
 };
 TPlyInventoryItem *npc_player_equipment_ultimate[64] = {
-    npc_hard_set_00, npc_hard_set_01, npc_hard_set_02, npc_hard_set_03,
-    npc_hard_set_04, npc_normal_set_05, npc_normal_set_06, npc_hard_set_04,
-    npc_very_hard_set_08, npc_hard_set_09, npc_hard_set_10, npc_very_hard_set_11,
-    npc_hard_set_12, npc_very_hard_set_13, npc_hard_set_03, npc_very_hard_set_15,
-    npc_very_hard_set_08, npc_hard_set_17, npc_hard_set_02, npc_hard_set_19,
-    npc_hard_set_20, npc_hard_set_21, npc_hard_set_22, npc_hard_set_23,
-    npc_hard_set_23, npc_hard_set_25, npc_hard_set_10, npc_hard_set_00,
-    npc_hard_set_19, npc_hard_set_29, npc_hard_set_30, npc_hard_set_31,
-    npc_hard_set_32, npc_hard_set_32, npc_normal_set_34, npc_very_hard_set_11,
-    npc_hard_set_36, npc_normal_set_37, npc_hard_set_38, npc_very_hard_set_13,
-    npc_hard_set_40, npc_hard_set_41, npc_hard_set_02, npc_hard_set_43,
-    npc_hard_set_41, npc_hard_set_04, npc_hard_set_46, npc_hard_set_47,
-    npc_hard_set_43, npc_hard_set_43, npc_hard_set_17, npc_hard_set_51,
-    npc_hard_set_51, npc_hard_set_53, npc_hard_set_51, npc_hard_set_03,
-    npc_hard_set_17, npc_hard_set_57, npc_hard_set_04, npc_hard_set_40,
-    npc_hard_set_60, npc_hard_set_60, npc_hard_set_25, npc_hard_set_57,
+    npc_hard_set_00,      npc_hard_set_01,      npc_hard_set_02,   npc_hard_set_03,      npc_hard_set_04,
+    npc_normal_set_05,    npc_normal_set_06,    npc_hard_set_04,   npc_very_hard_set_08, npc_hard_set_09,
+    npc_hard_set_10,      npc_very_hard_set_11, npc_hard_set_12,   npc_very_hard_set_13, npc_hard_set_03,
+    npc_very_hard_set_15, npc_very_hard_set_08, npc_hard_set_17,   npc_hard_set_02,      npc_hard_set_19,
+    npc_hard_set_20,      npc_hard_set_21,      npc_hard_set_22,   npc_hard_set_23,      npc_hard_set_23,
+    npc_hard_set_25,      npc_hard_set_10,      npc_hard_set_00,   npc_hard_set_19,      npc_hard_set_29,
+    npc_hard_set_30,      npc_hard_set_31,      npc_hard_set_32,   npc_hard_set_32,      npc_normal_set_34,
+    npc_very_hard_set_11, npc_hard_set_36,      npc_normal_set_37, npc_hard_set_38,      npc_very_hard_set_13,
+    npc_hard_set_40,      npc_hard_set_41,      npc_hard_set_02,   npc_hard_set_43,      npc_hard_set_41,
+    npc_hard_set_04,      npc_hard_set_46,      npc_hard_set_47,   npc_hard_set_43,      npc_hard_set_43,
+    npc_hard_set_17,      npc_hard_set_51,      npc_hard_set_51,   npc_hard_set_53,      npc_hard_set_51,
+    npc_hard_set_03,      npc_hard_set_17,      npc_hard_set_57,   npc_hard_set_04,      npc_hard_set_40,
+    npc_hard_set_60,      npc_hard_set_60,      npc_hard_set_25,   npc_hard_set_57,
 };
 
 void TNpcPlayer::ensure_rock_singleton() {
@@ -816,19 +799,29 @@ TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
     }
     switch (mode) {
     case 0:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl, &npc_player_char_data);
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
+                                 (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
+                                 &npc_player_char_data);
         break;
     case 1:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl, &npc_player_char_data);
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
+                                 (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl,
+                                 &npc_player_char_data);
         break;
     case 2:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl, &npc_player_char_data);
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
+                                 (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
+                                 &npc_player_char_data);
         break;
     case 3:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl, &npc_player_char_data);
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
+                                 (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl,
+                                 &npc_player_char_data);
         break;
     default:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl, &npc_player_char_data);
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
+                                 (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
+                                 &npc_player_char_data);
         break;
     }
     copy_player_visual_record(&npc_player_char_data.m_disp_part2, &npc_player_visual_record);
@@ -871,19 +864,29 @@ TPlyCharData *load_npc_player_template(s32 index) {
     }
     switch (mode) {
     case 0:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl, &npc_player_char_data);
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
+                                 (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
+                                 &npc_player_char_data);
         break;
     case 1:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl, &npc_player_char_data);
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
+                                 (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl,
+                                 &npc_player_char_data);
         break;
     case 2:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl, &npc_player_char_data);
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
+                                 (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
+                                 &npc_player_char_data);
         break;
     case 3:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl, &npc_player_char_data);
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
+                                 (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl,
+                                 &npc_player_char_data);
         break;
     default:
-        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5, (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl, &npc_player_char_data);
+        TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
+                                 (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
+                                 &npc_player_char_data);
         break;
     }
     copy_player_visual_record(&npc_player_char_data.m_disp_part2, &npc_player_visual_record);
@@ -1011,7 +1014,8 @@ void TNpcPlayer::run_task() {
         queue_destruction();
         return;
     }
-    if (self_view->player->is_inactive() && ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != NO_ENTITY_ID))) {
+    if (self_view->player->is_inactive() &&
+        ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != NO_ENTITY_ID))) {
         init_state();
         if (!(leader_view->player->actorFlags & 0x800)) {
             if (self_view->player->actorFlags & 0x800) {
@@ -1076,16 +1080,16 @@ void TNpcPlayer::decide_action() {
             aggression = 2.0f;
         }
         if (self_view->player->can_perform_physical_action() && (attack_delay == 0)) {
-            roll = fabs_float(10.0f * ((1.0f / 32768.0f) * (f32) rand()));
-            threshold = 0.1f * (f32) ai_params.attack_probability;
+            roll = fabs_float(10.0f * ((1.0f / 32768.0f) * (f32)rand()));
+            threshold = 0.1f * (f32)ai_params.attack_probability;
             threshold *= aggression;
             if (roll < threshold) {
                 attack_delay = 0;
             } else {
-                attack_delay = (s16) (10.0f * (roll - threshold));
+                attack_delay = (s16)(10.0f * (roll - threshold));
             }
         }
-        attack_delay = (s16) (attack_delay - 1);
+        attack_delay = (s16)(attack_delay - 1);
         if (attack_delay < 0) {
             attack_delay = 0;
         }
@@ -1156,7 +1160,7 @@ s32 TNpcPlayer::update_follow_target() {
         select_path_waypoint();
         if (check_movement_progress() != 0) {
             VecCopy(&move_target, &steer_point);
-            if ((u32) ai_state != 2U) {
+            if ((u32)ai_state != 2U) {
                 change_ai_state(1);
             }
         } else {
@@ -1164,7 +1168,7 @@ s32 TNpcPlayer::update_follow_target() {
         }
         return 1;
     }
-    if ((ai_flags & NPC_AI_MOVE_STATE) && ((u32) ai_state != 8U)) {
+    if ((ai_flags & NPC_AI_MOVE_STATE) && ((u32)ai_state != 8U)) {
         change_ai_state(0);
     }
     return 0;
@@ -1193,7 +1197,8 @@ s32 TNpcPlayer::check_return_to_leader() {
                 o = (TObjChara *)find_active_entity_by_id(t->targets[0].entity_id);
                 ai_flags &= ~NPC_AI_DOUBLE_AGGRESSION;
                 if (o != 0) {
-                    if (horizontal_distance_squared(&o->position, &self_view->player->position) < ai_params.block_range * ai_params.block_range) {
+                    if (horizontal_distance_squared(&o->position, &self_view->player->position) <
+                        ai_params.block_range * ai_params.block_range) {
                         ai_flags |= NPC_AI_DOUBLE_AGGRESSION | NPC_AI_ATTACK_BLOCKER;
                     }
                 }
@@ -1234,7 +1239,8 @@ s32 TNpcPlayer::choose_attack_target() {
                 goal.x = tgt->position.x;
                 goal.y = self_view->player->body_center.y;
                 goal.z = tgt->position.z;
-                if (horizontal_distance_squared(&goal, &self_view->player->position) < (10.0f + ai_params.attack_range) * (10.0f + ai_params.attack_range)) {
+                if (horizontal_distance_squared(&goal, &self_view->player->position) <
+                    (10.0f + ai_params.attack_range) * (10.0f + ai_params.attack_range)) {
                     ai_flags |= NPC_AI_TARGET_IN_REACH;
                 }
                 ai_flags &= ~NPC_AI_NO_CLEAR_TARGET;
@@ -1296,7 +1302,8 @@ s32 TNpcPlayer::select_recovery_action(s32 check_leader) {
             ent = (TObjBase *)find_active_entity_by_id(tgt->targets[0].entity_id);
             ai_flags &= ~NPC_AI_DOUBLE_AGGRESSION;
             if (ent != NULL) {
-                if (horizontal_distance_squared(&ent->position, &self_view->player->position) < ai_params.block_range * ai_params.block_range) {
+                if (horizontal_distance_squared(&ent->position, &self_view->player->position) <
+                    ai_params.block_range * ai_params.block_range) {
                     VecCopy(&goal, &ent->position);
                     ai_flags |= NPC_AI_DOUBLE_AGGRESSION | NPC_AI_ATTACK_BLOCKER;
                     return 1;
@@ -1415,6 +1422,7 @@ s32 TNpcPlayer::select_recovery_action(s32 check_leader) {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TNpcPlayer::deliver_partner_action() {
     Vec d;
     f32 len;
@@ -1480,6 +1488,7 @@ void TNpcPlayer::deliver_partner_action() {
         partner_counters.reset(4);
     }
 }
+
 #pragma pop
 
 void TNpcPlayer::send_walk_request() {
@@ -1645,7 +1654,8 @@ void TNpcPlayer::partner_observe_surroundings() {
     self_view->update_conditions();
     x = goal.x;
     self_player = self_view->player;
-    self_view->goal_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(x - self_player->position.x, goal.z - self_player->position.z));
+    self_view->goal_angle =
+        (s32)(RADIANS_TO_ANGLE * atan2_float(x - self_player->position.x, goal.z - self_player->position.z));
     self_view->probe_obstacles();
     if (self_view->update_hp_change() != 0) {
         if (self_view->get_condition() & NPC_CONDITION_BIG_DAMAGE) {
@@ -1710,7 +1720,7 @@ void TNpcPlayer::select_path_waypoint() {
     midpoint.y = __fmadds(half, dir.y, actor->body_center.y);
     midpoint.z = __fmadds(half, dir.z, actor->body_center.z);
     if (partner_find_wall_segment(&actor->body_center, &goal, &hit, &normal) != 0) {
-        Vec shortcut = {0.0f, 0.0f, 0.0f};
+        Vec shortcut = { 0.0f, 0.0f, 0.0f };
         clear = partner_route_around_wall(&self_view->player->body_center, &hit, &normal, &route, &shortcut);
         if (!(ai_flags & NPC_AI_DETOUR_WAYPOINT)) {
             if (clear != 0) {
@@ -1821,6 +1831,7 @@ void TNpcPlayer::select_path_waypoint() {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+
 s32 TNpcPlayer::needs_movement() {
     f32 distance_sq;
     f32 range;
@@ -1839,11 +1850,12 @@ s32 TNpcPlayer::needs_movement() {
     ai_flags = ai_flags & ~NPC_AI_RETURNING_TO_LEADER;
     return 0;
 }
+
 #pragma pop
 
 void TNpcPlayer::init_follow_target() {
     TObjPlayer *t = leader_view->player;
-    Vec off = {0.0f, 0.0f, 18.0f};
+    Vec off = { 0.0f, 0.0f, 18.0f };
     if (t != NULL) {
         steer_point.x = leader_view->player->position.x + off.x;
         steer_point.y = leader_view->player->position.y + off.y;
@@ -1852,7 +1864,7 @@ void TNpcPlayer::init_follow_target() {
     }
 }
 
-void TNpcPlayer::render() {  }
+void TNpcPlayer::render() {}
 
 s32 TNpcPlayer::check_movement_progress() {
     s8 stuck;
@@ -2224,7 +2236,8 @@ s32 NpcPlayerView::probe_obstacles() {
     }
     VecCopy(&sweep->position, &player->position);
     probe->rotation.y = goal_angle;
-    for (i = TLobby::get_game_mode(); i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count() + get_registered_object_count(); i++) {
+    for (i = TLobby::get_game_mode();
+         i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count() + get_registered_object_count(); i++) {
         actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
         if ((actor != NULL) && !(actor->actorFlags & 0x80000000)) {
             contact = (CollisionBody *)probe->find_actor_body_contact(actor, 10000.0f);
@@ -2261,6 +2274,7 @@ s32 TNpcPlayer::partner_find_wall_segment(Vec *from, Vec *to, Vec *point, Vec *n
 
 #pragma push
 #pragma opt_common_subs off
+
 s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, Vec *out2) {
     Line line;
     Vec dir;
@@ -2315,6 +2329,7 @@ s32 TNpcPlayer::partner_route_around_wall(Vec *from, Vec *to, Vec *d, Vec *out, 
     out2->y = 0.0f;
     return 1;
 }
+
 #pragma pop
 
 void TNpcPlayer::partner_compute_stalled_detour(Vec *from, Vec *to, Vec *d, Vec *out) {
@@ -2408,8 +2423,8 @@ s32 TNpcPlayer::route_around_object(Vec *out) {
             out->z = __fnmsubs(r, perp.z, info.center.z);
         }
     } else {
-        Vec a = {1.0f, 0.0f, 0.0f};
-        Vec b = {0.0f, 0.0f, 1.0f};
+        Vec a = { 1.0f, 0.0f, 0.0f };
+        Vec b = { 0.0f, 0.0f, 1.0f };
         Vec c0;
         Vec c2;
         Vec c1;
@@ -2708,6 +2723,7 @@ void TNpcPlayer::dispatch_action(s32 action) {
 
 #pragma push
 #pragma scheduling off
+
 void TNpcPlayer::partner_request_physical_attack() {
     u32 prev_target;
     u32 target;
@@ -2719,6 +2735,7 @@ void TNpcPlayer::partner_request_physical_attack() {
     partner_counters.reset_if_reached(1, 3);
     send_partner_attack_stage_request();
 }
+
 #pragma pop
 
 void TNpcPlayer::send_partner_attack_stage_request() {
@@ -2739,7 +2756,8 @@ void TNpcPlayer::send_partner_attack_stage_request() {
                 player = self_view->player;
                 player->attack_state.get_lockon_targets()->set_count(1);
                 player->attack_state.get_lockon_targets()->entries[0].set_uid(self_view->get_target_id());
-                player->attack_state.get_lockon_targets()->entries[0].set_collider_index(self_view->get_target_collider());
+                player->attack_state.get_lockon_targets()->entries[0].set_collider_index(
+                    self_view->get_target_collider());
                 cmd43.send();
                 partner_counters.increment(1);
             }
@@ -2756,7 +2774,8 @@ void TNpcPlayer::send_partner_attack_stage_request() {
                 player = self_view->player;
                 player->attack_state.get_lockon_targets()->set_count(1);
                 player->attack_state.get_lockon_targets()->entries[0].set_uid(self_view->get_target_id());
-                player->attack_state.get_lockon_targets()->entries[0].set_collider_index(self_view->get_target_collider());
+                player->attack_state.get_lockon_targets()->entries[0].set_collider_index(
+                    self_view->get_target_collider());
                 cmd44.send();
                 partner_counters.increment(1);
             }
@@ -2773,7 +2792,8 @@ void TNpcPlayer::send_partner_attack_stage_request() {
                 player = self_view->player;
                 player->attack_state.get_lockon_targets()->set_count(1);
                 player->attack_state.get_lockon_targets()->entries[0].set_uid(self_view->get_target_id());
-                player->attack_state.get_lockon_targets()->entries[0].set_collider_index(self_view->get_target_collider());
+                player->attack_state.get_lockon_targets()->entries[0].set_collider_index(
+                    self_view->get_target_collider());
                 cmd45.send();
                 partner_counters.reset(1);
                 request_chatter(13);
@@ -2783,9 +2803,13 @@ void TNpcPlayer::send_partner_attack_stage_request() {
     }
 }
 
-void TNpcPlayer::partner_request_technique_cast(s32 kind) { request_technique_cast(kind); }
+void TNpcPlayer::partner_request_technique_cast(s32 kind) {
+    request_technique_cast(kind);
+}
 
-void enable_quest_npc_visual() { quest_npc_visual_pending = 1; }
+void enable_quest_npc_visual() {
+    quest_npc_visual_pending = 1;
+}
 
 void TNpcPlayer::init_equipment() {
     TObjPlayer *player;

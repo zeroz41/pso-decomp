@@ -65,7 +65,7 @@ LAYOUT_ASSERT(EnemySetRecordId, offsetof(EnemySetRecord, placement.id) == 0xA);
 LAYOUT_ASSERT(EnemySetRecordIndex, offsetof(EnemySetRecord, placement.enemy_index) == 4);
 LAYOUT_ASSERT(EnemySetRecordRoom, offsetof(EnemySetRecord, placement.room) == 0xC);
 LAYOUT_ASSERT(EnemySetRecordWave, offsetof(EnemySetRecord, placement.wave) == 0xE);
-LAYOUT_ASSERT(EnemySetRecordEnemy, offsetof(EnemySetRecord,enemy)==0x44);
+LAYOUT_ASSERT(EnemySetRecordEnemy, offsetof(EnemySetRecord, enemy) == 0x44);
 LAYOUT_ASSERT(FloorSavedSetRow_size, sizeof(FloorSavedSetRow) == 8);
 LAYOUT_ASSERT(LobbyFloorRows_size, sizeof(LobbyFloorRows) == 0x18);
 LAYOUT_ASSERT(LobbyFloorRows_object_rows_offset, offsetof(LobbyFloorRows, object_rows) == 0x10);
@@ -142,6 +142,7 @@ struct GameStateSyncScratch {
 
     void bswap();
 };
+
 LAYOUT_ASSERT(GameStateSyncScratchSize, sizeof(GameStateSyncScratch) == 0x4008);
 LAYOUT_ASSERT(GameStateSyncPayloadOffset, offsetof(GameStateSyncScratch, payload) == 8);
 

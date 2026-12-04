@@ -29,12 +29,12 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 
 const char *TWindowGetComCard::class_name = "TWindowGetComCard";
-__declspec(section ".data") NJS_POINT2 TWindowGetComCard::window_rect = {152.0f, 370.0f};
+__declspec(section ".data") NJS_POINT2 TWindowGetComCard::window_rect = { 152.0f, 370.0f };
 
 TWindowGetComCard::TWindowGetComCard(TObject *parent) : TObject(parent) {
     TObjPlayer *player;
-    static const f32 pos[2] = {10.0f, 277.0f};
-    static const f32 size[3] = {264.0f, 104.0f, 0.0f};
+    static const f32 pos[2] = { 10.0f, 277.0f };
+    static const f32 size[3] = { 264.0f, 104.0f, 0.0f };
     m_name = class_name;
     message = TWindowMessage::create((const NJS_POINT2 *)pos, size, 1);
     confirmation = NULL;
@@ -139,15 +139,44 @@ void TWindowGetComCard::run_task() {
     }
 }
 
-void TWindowGetComCard::render() {  }
-int WindowTextEntry::is_fully_shown() { return flags & 0x10; }
-int TWindowFukidasi::is_balloon_visible() { return (this->balloon_flags >> 5) & 0x1; }
-void TWindowFukidasi::clear_flag() { this->balloon_flags &= 0xfffffffb; }
-int TWindowFukidasi::is_active() { return (this->balloon_flags >> 2) & 0x1; }
-void TWindowFukidasi::clear_flag_20() { this->balloon_flags &= 0xffffffdf; }
-int TWindowFukidasi::is_flag_set() { return this->balloon_flags & 0x1; }
-void TWindowFukidasi::set_balloon_visible() { this->balloon_flags |= 0x20; }
-void TWindowFukidasi::set_flag() { this->balloon_flags |= 0x1; }
-void TWindowFukidasi::clear_visible_flag() { this->balloon_flags &= 0xfe; }
+void TWindowGetComCard::render() {}
 
-void TWindowFukidasi::set_active() { balloon_flags |= 0x4; }
+int WindowTextEntry::is_fully_shown() {
+    return flags & 0x10;
+}
+
+int TWindowFukidasi::is_balloon_visible() {
+    return (this->balloon_flags >> 5) & 0x1;
+}
+
+void TWindowFukidasi::clear_flag() {
+    this->balloon_flags &= 0xfffffffb;
+}
+
+int TWindowFukidasi::is_active() {
+    return (this->balloon_flags >> 2) & 0x1;
+}
+
+void TWindowFukidasi::clear_flag_20() {
+    this->balloon_flags &= 0xffffffdf;
+}
+
+int TWindowFukidasi::is_flag_set() {
+    return this->balloon_flags & 0x1;
+}
+
+void TWindowFukidasi::set_balloon_visible() {
+    this->balloon_flags |= 0x20;
+}
+
+void TWindowFukidasi::set_flag() {
+    this->balloon_flags |= 0x1;
+}
+
+void TWindowFukidasi::clear_visible_flag() {
+    this->balloon_flags &= 0xfe;
+}
+
+void TWindowFukidasi::set_active() {
+    balloon_flags |= 0x4;
+}

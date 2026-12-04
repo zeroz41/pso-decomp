@@ -23,9 +23,9 @@ BmlResource *grass_jungle_bml_resource;
 NJS_TEXLIST *grass_jungle_grass_gvm_texture;
 const char *bm_o_grass_jungle_motion_names[1] = { NULL };
 const char *bm_o_grass_jungle_model_names[3] = { "fe_obj_kusa_hinata.gj", "fe_obj_kusa_kage.gj", NULL };
-BmlResourceDescriptor ograss_jungle_resource_descriptor = { "bm_o_grass_jungle.bml", bm_o_grass_jungle_model_names, bm_o_grass_jungle_motion_names, 2, 0 };
+BmlResourceDescriptor ograss_jungle_resource_descriptor = { "bm_o_grass_jungle.bml", bm_o_grass_jungle_model_names,
+                                                            bm_o_grass_jungle_motion_names, 2, 0 };
 const char *grass_jungle_class_name = "TOGrassJungle";
-
 }
 
 TOGrassJungle::TOGrassJungle(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
@@ -40,9 +40,7 @@ TOGrassJungle::TOGrassJungle(TObject *parent, ObjectSetData *set_data) : TObjBas
     }
 }
 
-TOGrassJungle::~TOGrassJungle() {
-
-}
+TOGrassJungle::~TOGrassJungle() {}
 
 extern "C" {
 
@@ -62,7 +60,7 @@ void TOGrassJungle::load_resources() {
     grass_jungle_bml_resource = archive;
     grass_jungle_grass_gvm_texture = LoadPvmFileTls("o_grass_jungle.gvm");
     TObjNpcEnemy::register_ginja(0x3F, get_bml_model((BmlResource *)grass_jungle_bml_resource, 0),
-                           grass_jungle_grass_gvm_texture, 12.0f, -10.0f);
+                                 grass_jungle_grass_gvm_texture, 12.0f, -10.0f);
 }
 
 void TOGrassJungle::release_static_instance() {

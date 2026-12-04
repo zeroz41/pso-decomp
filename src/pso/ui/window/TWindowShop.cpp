@@ -18,9 +18,9 @@
 const char *TWindowShop::class_name = "TWindowShop";
 
 // Item list window position per camera id (1, 2, 3-4).
-static const NJS_POINT2 shop_judgment_item_list_rect_table[3] = {
-    { 385.0f, 184.0f }, { 385.0f, 104.0f }, { 300.0f, 104.0f }
-};
+static const NJS_POINT2 shop_judgment_item_list_rect_table[3] = { { 385.0f, 184.0f },
+                                                                  { 385.0f, 104.0f },
+                                                                  { 300.0f, 104.0f } };
 
 TWindowShop::TWindowShop(const char *title, u32 count, s32 client)
     : TWindowMenuIconLine((u8 *)get_window_layout_position(38), count, client) {
@@ -34,17 +34,16 @@ TWindowShop::TWindowShop(u8 *parent, const char *title, u32 count, u8 *descripto
 
 TWindowShop::~TWindowShop() {}
 
-void TWindowShop::run_task() { TWindowMenuIconLine::run_task(); }
+void TWindowShop::run_task() {
+    TWindowMenuIconLine::run_task();
+}
 
 void TWindowShop::render() {
     WindowDrawContext *context;
     s32 n;
     context = get_draw_context();
     draw_window_frame(context);
-    draw_visible_window_entries(
-        this,
-        &entry_list,
-        context);
+    draw_visible_window_entries(this, &entry_list, context);
     if (!(this->state_flags & 0x80)) {
         draw_selected_list_entry(context);
     }

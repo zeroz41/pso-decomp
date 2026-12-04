@@ -31,6 +31,7 @@ public:
     TrailStripVertex vertices[16]; // two per segment: edge a, edge b
     u32 edge_colors[2];
 };
+
 LAYOUT_ASSERT(TAttackTraceStrip_size, sizeof(TAttackTraceStrip) == 0x128);
 
 #endif

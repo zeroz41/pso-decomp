@@ -29,7 +29,8 @@ LabelValueRow::~LabelValueRow() {
 }
 
 void LabelValueRow::update() {
-    if (is_flag_4_set()) return;
+    if (is_flag_4_set())
+        return;
 }
 
 void LabelValueRow::render(WindowDrawContext *context) {
@@ -50,6 +51,7 @@ void LabelValueRow::render(WindowDrawContext *context) {
 
 #pragma push
 #pragma fp_contract on
+
 void LabelValueRow::set_text(const char *label_text, s32 id) {
     s32 len;
 
@@ -64,6 +66,7 @@ void LabelValueRow::set_text(const char *label_text, s32 id) {
     flags |= 0x15;
     x = FUSED_SUB_MUL(208.5f, 0.5f, (f32)calc_text_width((char *)label_text));
 }
+
 #pragma pop
 
 void LabelValueRow::set_text(const char *label_text, const char *string, s32 id) {

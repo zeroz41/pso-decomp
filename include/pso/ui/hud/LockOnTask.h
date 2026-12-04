@@ -12,6 +12,7 @@ public:
     virtual ~LockOnTask();
     PlayerRef m_target;
 };
+
 LAYOUT_ASSERT(LockOnTask_size, sizeof(LockOnTask) == 0x24);
 
 #endif

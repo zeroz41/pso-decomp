@@ -23,9 +23,7 @@
 #include "pso/map/area/Delo2Scene.h"
 #include "pso/map/area/Dragon2Scene.h"
 
-
 // The screen quad draw_textured_quad_at_depth reads.
-
 
 // Draws one frame of a sprite on the screen; flags 1 rotates the quad by the
 // sprite's angle, 2 tints it with the model material colour, 0x20 blends.
@@ -120,7 +118,7 @@ void FloorTransition::set_next_floor(s32 floor, s32) {
 
 s32 select_area_entrance(FloorTransition *transition) {
     s32 floor_delta;
-    if ((s32) transition->previous_floor > FLOOR_COUNT - 1) {
+    if ((s32)transition->previous_floor > FLOOR_COUNT - 1) {
         return 4;
     }
     if (transition->state_flags & 1) {
@@ -142,7 +140,6 @@ s32 select_area_entrance(FloorTransition *transition) {
     }
     return (floor_delta < 0) ? 0 : 4;
 }
-
 
 AreaInitializer area_initializer_dispatch_table[] = {
     { "CITY", init_city_area, cleanup_city_area },
@@ -199,7 +196,6 @@ void run_area_scene_cleanup(FloorTransition *transition) {
     trans->next_floor = 0;
 }
 
-
 s32 load_area_scene_and_init(FloorTransition *transition) {
     FloorMapSelection selection;
     FloorMapSelection *selection_ptr;
@@ -225,9 +221,9 @@ void promote_area_floor(FloorTransition *transition) {
     } else {
         area_initializer_dispatch_table[trans->current_floor].cleanup();
     }
-    trans->previous_floor = (s32) trans->current_floor;
-    trans->current_floor = (s32) trans->next_floor;
-    trans->current_map = (s32) trans->next_map;
+    trans->previous_floor = (s32)trans->current_floor;
+    trans->current_floor = (s32)trans->next_floor;
+    trans->current_map = (s32)trans->next_map;
     apply_pending_story_episode();
 }
 

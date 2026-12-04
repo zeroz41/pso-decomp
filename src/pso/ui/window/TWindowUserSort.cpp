@@ -17,22 +17,26 @@ struct TCameraCtrl;
 const char *TWindowUserSort::class_name = "TWindowUserSort";
 
 UserSortWindowLayout window_user_sort_layout_entries = {
-    9, 1,
+    9,
+    1,
     {
-        {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0x40, "Name"},
-        {3, {63.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-        {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0x40, "Ship"},
-        {3, {63.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-        {3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0x40, "Block"},
-        {3, {63.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-        {3, {0.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0x40, "Team"},
-        {3, {63.0f, 60.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
-        {3, {0.0f, 100.0f}, 0.5f, 0xFFFFFFFF, 0x40, NULL},
+        { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, "Name" },
+        { 3, { 63.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, "Ship" },
+        { 3, { 63.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, "Block" },
+        { 3, { 63.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { 3, { 0.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0x40, "Team" },
+        { 3, { 63.0f, 60.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
+        { 3, { 0.0f, 100.0f }, 0.5f, 0xFFFFFFFF, 0x40, NULL },
     },
 };
 
 WindowDescriptor window_user_sort_settings = {
-    {243.0f, 184.0f}, 50100.0f, &window_user_sort_layout_entries, 0x23,
+    { 243.0f, 184.0f },
+    50100.0f,
+    &window_user_sort_layout_entries,
+    0x23,
 };
 
 void TWindowMainMenu1P::open_main_menu() {
@@ -62,14 +66,19 @@ void TWindowMainMenu1P::on_menu_opened() {
 
     flags = menu_flags;
     if (!(flags & 2)) {
-        menu_flags = (s32) (flags | 2);
+        menu_flags = (s32)(flags | 2);
         backdrop.begin_override();
     }
 }
 
-void TWindowMainMenu1P::on_submenu_closed() { if (close_active_submenu() != 0) { this->create_char_select_slot(); } }
+void TWindowMainMenu1P::on_submenu_closed() {
+    if (close_active_submenu() != 0) {
+        this->create_char_select_slot();
+    }
+}
 
-TWindowUserSort::TWindowUserSort(const NJS_POINT2 *position, GuildCardRecord *record) : TWindowBase((u8 *)&window_user_sort_settings, (s16)4, (u8 *)position) {
+TWindowUserSort::TWindowUserSort(const NJS_POINT2 *position, GuildCardRecord *record)
+    : TWindowBase((u8 *)&window_user_sort_settings, (s16)4, (u8 *)position) {
     m_name = TWindowUserSort::class_name;
     this->record = record;
     entry_list.fill_card_text_entries(record);
@@ -77,14 +86,15 @@ TWindowUserSort::TWindowUserSort(const NJS_POINT2 *position, GuildCardRecord *re
 
 TWindowUserSort::~TWindowUserSort() {}
 
-void TWindowUserSort::run_task() { update_window(); update_fade(); update_window_entry_list(&entry_list); }
+void TWindowUserSort::run_task() {
+    update_window();
+    update_fade();
+    update_window_entry_list(&entry_list);
+}
 
 void TWindowUserSort::render() {
     WindowDrawContext *context;
     context = draw_default_entry();
     draw_window_frame(context);
-    draw_visible_window_entries(
-        this,
-        reinterpret_cast<const WindowLayoutEntries *>(&entry_list),
-        context);
+    draw_visible_window_entries(this, reinterpret_cast<const WindowLayoutEntries *>(&entry_list), context);
 }

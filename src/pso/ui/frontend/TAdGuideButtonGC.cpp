@@ -12,11 +12,15 @@
 extern "C" s32 draw_menu_font_string_white(const char *, f32, f32, f32);
 
 extern const GuideButtonPoint guide_button_atlas_origins[4] = {
-    {212.0f,78.0f},{190.0f,78.0f},{234.0f,78.0f},{190.0f,100.0f},
+    { 212.0f, 78.0f },
+    { 190.0f, 78.0f },
+    { 234.0f, 78.0f },
+    { 190.0f, 100.0f },
 };
 const char *guide_button_type_name = "TAdGuideButtonGC";
 NJS_TEXLIST *guide_button_texture_handle;
 TAdGuideButtonGC *guide_button_instance;
+
 GuideButtonSpec::GuideButtonSpec() {
     kind = 0;
     from.x = 0.0f;
@@ -32,7 +36,8 @@ GuideButtonSpec::GuideButtonSpec() {
 void create_guide_button(TObject *parent, GuideButtonSpec *spec) {
     if (guide_button_instance == NULL) {
         guide_button_instance = new TAdGuideButtonGC(parent);
-        if (guide_button_instance != NULL) guide_button_instance->setup_button(spec);
+        if (guide_button_instance != NULL)
+            guide_button_instance->setup_button(spec);
     }
 }
 
@@ -45,7 +50,8 @@ TAdGuideButtonGC::TAdGuideButtonGC(TObject *parent) : TObject(parent) {
 }
 
 TAdGuideButtonGC::~TAdGuideButtonGC() {
-    if (guide_button_instance != NULL) guide_button_instance = NULL;
+    if (guide_button_instance != NULL)
+        guide_button_instance = NULL;
 }
 
 void TAdGuideButtonGC::run_task() {
@@ -84,7 +90,9 @@ void TAdGuideButtonGC::update_trail_quads() {
             off = 8 - i;
         }
         d[i].x = ((this->to.x - this->from.x) * (f32)((cur - (base - off)) * (cur - (base - off)))) / 400.0f;
-        d[i].y = ((this->to.y - this->from.y) * (f32)((this->duration - (this->frame - off)) * (this->duration - (this->frame - off)))) / 400.0f;
+        d[i].y = ((this->to.y - this->from.y) *
+                  (f32)((this->duration - (this->frame - off)) * (this->duration - (this->frame - off)))) /
+                 400.0f;
         this->quads[i].x0 = this->from.x + d[i].x;
         this->quads[i].y0 = this->from.y + d[i].y;
         this->quads[i].x1 = 20.0f + this->quads[i].x0;
@@ -113,7 +121,7 @@ void TAdGuideButtonGC::setup_button(GuideButtonSpec *spec) {
 void TAdGuideButtonGC::render() {
     if (TMainTask::get_render_pass() != 1) {
         draw_quad(0);
-        draw_label(0,label);
+        draw_label(0, label);
     }
 }
 
@@ -121,7 +129,7 @@ void TAdGuideButtonGC::draw_quad(int style) {
     if (guide_button_texture_handle != NULL) {
         set_texture_list(guide_button_texture_handle);
         begin_screen_draw(1);
-        set_draw_texture_and_color(0,-1);
+        set_draw_texture_and_color(0, -1);
         draw_textured_quad_at_depth((f32 *)quads, 0.5f);
         end_screen_draw();
     }

@@ -51,33 +51,32 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-
 const char *seabed_trap_model_filenames[] = {
     "obj_o_seaturigane2.gj",
     "obj_o_seaturigane2_hahen01.gj",
     "obj_o_seaturigane2_hahen02.gj",
     NULL,
 };
-const char *seabed_trap_motion_filenames[] = {"obj_o_seaturigane2.njm", NULL};
+const char *seabed_trap_motion_filenames[] = { "obj_o_seaturigane2.njm", NULL };
 BmlResourceDescriptor seabed_trap_resource_descriptor = {
     "bm_obj_seabed_turigane.bml", seabed_trap_model_filenames, seabed_trap_motion_filenames, 3, 1,
 };
 CollisionBody seabed_trap_collision_body = {
-    {0.0f, 20.0f, 0.0f}, 14.0f, 0.0f, 0, 0x08011F04, {0.0f, 0.0f, 0.0f}, 0.0f,
+    { 0.0f, 20.0f, 0.0f }, 14.0f, 0.0f, 0, 0x08011F04, { 0.0f, 0.0f, 0.0f }, 0.0f,
 };
 SeabedTrapFragmentSpawn seabed_trap_fragment_spawns[6] = {
-    {2, {9.0f, 21.0f, 9.0f}, -ANGLE_DEGREES(135)},
-    {2, {9.0f, 21.0f, -9.0f}, -ANGLE_DEGREES(45)},
-    {2, {-9.0f, 21.0f, 9.0f}, ANGLE_DEGREES(135)},
-    {2, {-9.0f, 21.0f, -9.0f}, ANGLE_DEGREES(45)},
-    {1, {-4.0f, 0.0f, -4.0f}, 0},
-    {1, {4.0f, 0.0f, 4.0f}, ANGLE_DEGREES(180)},
+    { 2, { 9.0f, 21.0f, 9.0f }, -ANGLE_DEGREES(135) },
+    { 2, { 9.0f, 21.0f, -9.0f }, -ANGLE_DEGREES(45) },
+    { 2, { -9.0f, 21.0f, 9.0f }, ANGLE_DEGREES(135) },
+    { 2, { -9.0f, 21.0f, -9.0f }, ANGLE_DEGREES(45) },
+    { 1, { -4.0f, 0.0f, -4.0f }, 0 },
+    { 1, { 4.0f, 0.0f, 4.0f }, ANGLE_DEGREES(180) },
 };
 static const TObjChipParams trap_seabed01_transform_params = {
-    0.35f, 0.07f, 0.54f, {0.0f, 0.0f, 0.0f}, {2.5f, 6.5f, 2.5f},
-    {0x300, 0x250, 0x300}, 1, 60, 0.0f, 1.0f, 0, 0, 0x11,
+    0.35f, 0.07f, 0.54f, { 0.0f, 0.0f, 0.0f }, { 2.5f, 6.5f, 2.5f }, { 0x300, 0x250, 0x300 }, 1, 60, 0.0f, 1.0f,
+    0,     0,     0x11,
 };
-static const s32 trap_seabed01_param_index_table[6] = {0, 1, 2, 3, 4, 5};
+static const s32 trap_seabed01_param_index_table[6] = { 0, 1, 2, 3, 4, 5 };
 const char *TOTrapSeabed01_class_name = "TOTrapSeabed01";
 
 BmlResource *trap_seabed01_bml_resource;
@@ -201,8 +200,7 @@ void TOTrapSeabed01::update_effects() {}
 
 void TOTrapSeabed01::render() {
     if (TMainTask::get_render_pass() != 1 &&
-        (projected == 0 || is_split_screen() || TDeferredRenderQueue::enqueue_in_instance(this) == 0) &&
-        visible == 1) {
+        (projected == 0 || is_split_screen() || TDeferredRenderQueue::enqueue_in_instance(this) == 0) && visible == 1) {
         switch (mode) {
         case 0:
         case 1:
@@ -361,8 +359,7 @@ int TOTrapSeabed01::deliver_attack_hits(f32) {
     TObjChara *chara;
     for (i = 0; i < 16; i++) {
         chara = TObjPlayer::get_battle_param(i);
-        if (TObjCollidable::is_valid_and_active(chara) &&
-            chara->check_value_equals(TObjPlayer_name)) {
+        if (TObjCollidable::is_valid_and_active(chara) && chara->check_value_equals(TObjPlayer_name)) {
             chara->receive_direct_attack(this, payload, NULL, -1, -1);
             if (payload.kind < 5) {
                 chara->apply_knockback_from_attacker(this, 0.0f);
@@ -428,10 +425,10 @@ void TOTrapSeabed01::release_trapped_player() {
 // Plays the trap's sound for the floor: 0 when it grabs a player, 1 when it breaks.
 void TOTrapSeabed01::play_floor_sound(s32 which) {
     const s32 sounds[4][2] = {
-        {0x4B71E, 0x4BC16},
-        {0x4004B71E, 0x4004BC16},
-        {0x4004B71E, 0x4004BC16},
-        {0x4004B71E, 0x4004BC16},
+        { 0x4B71E, 0x4BC16 },
+        { 0x4004B71E, 0x4004BC16 },
+        { 0x4004B71E, 0x4004BC16 },
+        { 0x4004B71E, 0x4004BC16 },
     };
     switch (get_current_floor_area()) {
     case AREA_CENTRAL_CONTROL_AREA:

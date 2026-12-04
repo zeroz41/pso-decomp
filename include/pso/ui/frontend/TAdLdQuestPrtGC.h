@@ -13,11 +13,13 @@ class TParticleCtrl;
 // first controller's stick turns them and a button cycles their tint.
 struct TAdLdQuestPrtGC : public TObject {
     static const char *class_name;
+
     struct AngleSteps {
         s32 x;
         s32 y;
         s32 z;
     };
+
     // Tint unpacked from the colour table, one channel per float.
     struct Tint {
         f32 a;

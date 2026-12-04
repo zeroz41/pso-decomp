@@ -10,11 +10,12 @@ public:
     virtual ~T_OWEHMS_Exp();
     virtual void run_task();
     void start_bone_rotation();
-    static T_OWEHMS_Exp* create(TObjPlayer* player);
+    static T_OWEHMS_Exp *create(TObjPlayer *player);
 
     s32 descriptor_index;
-    TObjPlayer* player;
+    TObjPlayer *player;
 };
+
 #include <stddef.h>
 LAYOUT_ASSERT(T_OWEHMS_ExpSize, sizeof(T_OWEHMS_Exp) == 0x24);
 LAYOUT_ASSERT(T_OWEHMS_ExpIndex, offsetof(T_OWEHMS_Exp, descriptor_index) == 0x1C);

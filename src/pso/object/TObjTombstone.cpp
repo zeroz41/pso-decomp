@@ -44,30 +44,24 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-
 extern "C" {
-
 
 void set_tombstone_position(s32 i, Vec *pos);
 }
 
 __declspec(section ".data") const char *re_b_mark_base_model_names[2] = { "re_b_mark_base.gj", NULL };
 __declspec(section ".sdata") const char *re_b_mark_base_motion_names[1] = { NULL };
-BmlResourceDescriptor tombstone_resource_descriptor = {
-    "re_b_mark_base.bml", re_b_mark_base_model_names, re_b_mark_base_motion_names, 1, 0
-};
+BmlResourceDescriptor tombstone_resource_descriptor = { "re_b_mark_base.bml", re_b_mark_base_model_names,
+                                                        re_b_mark_base_motion_names, 1, 0 };
 extern "C" {
 const char *tombstone_class_name = "TObjTombstone";
 TObjTombstoneDropRates tombstone_base_matrix = { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f } };
 // Six template items: data 03 00 00/01/02 and 03 01 00/01/02 (inferred:
 // Monomate, Dimate, Trimate, Monofluid, Difluid, Trifluid), id 0xFFFFFFFF.
 TItemData tombstone_recovery_item_templates[6] = {
-    { { { 3, 0, 0, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } },
-    { { { 3, 0, 1, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } },
-    { { { 3, 0, 2, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } },
-    { { { 3, 1, 0, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } },
-    { { { 3, 1, 1, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } },
-    { { { 3, 1, 2, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } },
+    { { { 3, 0, 0, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } }, { { { 3, 0, 1, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } },
+    { { { 3, 0, 2, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } }, { { { 3, 1, 0, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } },
+    { { { 3, 1, 1, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } }, { { { 3, 1, 2, 0, 0, 1 } }, 0xFFFFFFFF, { { 0 } } },
 };
 LabelOffset tombstone_name_label_offset_table[8] = {
     { 0, -2 }, { 2, -2 }, { 2, 0 }, { 2, 2 }, { 0, 2 }, { -2, 2 }, { -2, 0 }, { -2, -2 },
@@ -77,9 +71,13 @@ s32 tombstone_first_run_flag;
 Vec tombstone_position_table[4];
 }
 
-s32 TCameraCtrl::get_viewport_x() { return TCameraCtrl::viewport_x; }
+s32 TCameraCtrl::get_viewport_x() {
+    return TCameraCtrl::viewport_x;
+}
 
-s32 TCameraCtrl::get_viewport_y() { return TCameraCtrl::viewport_y; }
+s32 TCameraCtrl::get_viewport_y() {
+    return TCameraCtrl::viewport_y;
+}
 
 TObjTombstone *TObjTombstone::create(TObject *parent, s32 client, const TObjTombstoneRecord *record) {
     return new TObjTombstone(parent, client, record);
@@ -120,8 +118,7 @@ TObjTombstone::TObjTombstone(TObject *parent, s32 client, const TObjTombstoneRec
 }
 
 // Spawns the tombstone from a short spot record (TObjTombstone::create_tombstone).
-TObjTombstone::TObjTombstone(TObject *parent, s32 client, const TObjTombstoneSpot *spot)
-    : TObjCollidable(parent) {
+TObjTombstone::TObjTombstone(TObject *parent, s32 client, const TObjTombstoneSpot *spot) : TObjCollidable(parent) {
     TObjTombstoneRecord record;
     this->m_name = tombstone_class_name;
     if (tombstone_shared_resource_object == NULL) {
@@ -153,8 +150,7 @@ void TObjTombstone::setup(s32 client, const TObjTombstoneRecord *src) {
     set_tombstone_position(this->client_id, &this->position);
 }
 
-TObjTombstone::~TObjTombstone() {
-}
+TObjTombstone::~TObjTombstone() {}
 
 void TObjTombstone::run_task() {
     if (check_owner()) {
@@ -376,8 +372,8 @@ void TObjTombstone::format_date_text() {
     day = (d >> 16) & 0x1F;
     hour = (d >> 8) & 0x1F;
     minute = d & 0x3F;
-    if (year == 15 || month <= 0 || month > 12 || day <= 0 || day > 31
-        || hour < 0 || hour >= 24 || minute < 0 || minute >= 60) {
+    if (year == 15 || month <= 0 || month > 12 || day <= 0 || day > 31 || hour < 0 || hour >= 24 || minute < 0 ||
+        minute >= 60) {
         return;
     }
     switch (current_language) {
@@ -476,22 +472,29 @@ void TObjTombstone::draw_name_labels() {
     f32 a;
     f32 b;
     u32 alpha;
-    if (0.0f == this->label_fade) return;
+    if (0.0f == this->label_fade)
+        return;
     VecCopy(&pos, &this->position);
     pos.y += 14.0f;
-    if (project_to_screen(&screen, &pos) == 0) return;
+    if (project_to_screen(&screen, &pos) == 0)
+        return;
     m = 0.0f;
     for (s32 i = 0; i < ARRAY_COUNT(this->labels); i++) {
         f32 w = calc_text_width(this->labels[i]);
-        if (m < w) m = w;
+        if (m < w)
+            m = w;
     }
     m *= 0.5f;
     if (screen.x - m < 0.0f || screen.x + m > 640.0f) {
-        if ((this->outline_fade += -0.16666667f) < 0.0f) this->outline_fade = 0.0f;
-        if ((this->text_fade += -0.016666668f) < 0.0f) this->text_fade = 0.0f;
+        if ((this->outline_fade += -0.16666667f) < 0.0f)
+            this->outline_fade = 0.0f;
+        if ((this->text_fade += -0.016666668f) < 0.0f)
+            this->text_fade = 0.0f;
     } else {
-        if ((this->outline_fade += 0.16666667f) > 1.0f) this->outline_fade = 1.0f;
-        if ((this->text_fade += 0.16666667f) > 1.0f) this->text_fade = 1.0f;
+        if ((this->outline_fade += 0.16666667f) > 1.0f)
+            this->outline_fade = 1.0f;
+        if ((this->text_fade += 0.16666667f) > 1.0f)
+            this->text_fade = 1.0f;
     }
     a = this->label_fade * this->outline_fade;
     b = this->label_fade * this->text_fade;

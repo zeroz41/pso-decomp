@@ -40,9 +40,12 @@ TAdGameStartSubGC::TAdGameStartSubGC(TObject *parent, GameStartLetterLayout *lay
     m_quad.u1 = __fmsubs(64.0f, m_cell + 1, 1.0f) / 512.0f;
     m_quad.v1 = 0.25f;
 }
+
 TAdGameStartSubGC::~TAdGameStartSubGC() {}
+
 #pragma push
 #pragma fp_contract on
+
 void TAdGameStartSubGC::run_task() {
     f32 center;
     s32 frame;
@@ -50,12 +53,12 @@ void TAdGameStartSubGC::run_task() {
     m_frame = (m_frame + 1);
     frame = m_frame;
     if (frame < 4) {
-        m_scale_x = (f32) FUSED_SUB_MUL(3.0f, 0.6666667f, (f32) frame);
-        m_scale_y = (f32) __fnmsubs(0.6666667f, (f32) m_frame, 3.0f);
+        m_scale_x = (f32)FUSED_SUB_MUL(3.0f, 0.6666667f, (f32)frame);
+        m_scale_y = (f32)__fnmsubs(0.6666667f, (f32)m_frame, 3.0f);
     } else if (frame > 28) {
-        m_scale_x = (f32) FUSED_SUB_MUL(1.0f, -0.6666667f, frame - 29);
-        m_scale_y = (f32) __fnmsubs(-0.6666667f, m_frame - 29, 1.0f);
-        if ((s32) m_frame > 29) {
+        m_scale_x = (f32)FUSED_SUB_MUL(1.0f, -0.6666667f, frame - 29);
+        m_scale_y = (f32)__fnmsubs(-0.6666667f, m_frame - 29, 1.0f);
+        if ((s32)m_frame > 29) {
             m_alpha = (m_alpha - 0x55);
         }
         alpha = m_alpha;
@@ -65,20 +68,30 @@ void TAdGameStartSubGC::run_task() {
         m_alpha = alpha;
     }
     center = m_center_x;
-    m_quad.x0 = (f32) __fmadds(m_scale_x, m_rest.x0 - center, center);
+    m_quad.x0 = (f32)__fmadds(m_scale_x, m_rest.x0 - center, center);
     center = m_center_y;
-    m_quad.y0 = (f32) __fmadds(m_scale_y, m_rest.y0 - center, center);
+    m_quad.y0 = (f32)__fmadds(m_scale_y, m_rest.y0 - center, center);
     center = m_center_x;
-    m_quad.x1 = (f32) __fmadds(m_scale_x, m_rest.x1 - center, center);
+    m_quad.x1 = (f32)__fmadds(m_scale_x, m_rest.x1 - center, center);
     center = m_center_y;
-    m_quad.y1 = (f32) __fmadds(m_scale_y, m_rest.y1 - center, center);
+    m_quad.y1 = (f32)__fmadds(m_scale_y, m_rest.y1 - center, center);
 }
+
 #pragma pop
 
-void TAdGameStartSubGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); draw_background(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
+void TAdGameStartSubGC::render() {
+    if (TMainTask::get_render_pass() != 1) {
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 10);
+        draw_background();
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 6);
+    }
+}
 
 #pragma push
 #pragma fp_contract on
+
 void TAdGameStartSubGC::draw_background() {
     begin_screen_draw(1);
     set_texture_list(game_start_player_instance);
@@ -86,6 +99,7 @@ void TAdGameStartSubGC::draw_background() {
     draw_textured_quad_at_depth(&m_quad.x0, FUSED_MUL_ADD(0.01f, (f32)m_cell, 0.8f));
     end_screen_draw();
 }
+
 #pragma pop
 
-const char *game_start_sub_class_name[2] = {TAdGameStartSubGC_class_name_string, 0};
+const char *game_start_sub_class_name[2] = { TAdGameStartSubGC_class_name_string, 0 };

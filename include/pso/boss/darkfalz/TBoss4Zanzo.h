@@ -17,10 +17,10 @@ struct TBoss4ZanzoParams {
     NJS_TEXLIST *texlist;
     NJS_OBJECT *model;
     NJS_MOTION *motion;
-    f32 frame;       // draw_model_motion's frame argument
-    f32 fade_start;  // render's value at age 0, moving to fade_end at lifetime; drawn while above 0.01
+    f32 frame;      // draw_model_motion's frame argument
+    f32 fade_start; // render's value at age 0, moving to fade_end at lifetime; drawn while above 0.01
     f32 fade_end;
-    s32 lifetime;    // frames until run_task queues its destruction
+    s32 lifetime; // frames until run_task queues its destruction
 };
 
 class TBoss4Zanzo : public TObject {
@@ -31,7 +31,7 @@ public:
     virtual void run_task();
 
     TBoss4ZanzoParams params;
-    s32 age;  // frames since the ctor
+    s32 age; // frames since the ctor
     static const char *name;
 };
 

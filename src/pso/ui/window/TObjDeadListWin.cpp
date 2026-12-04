@@ -17,20 +17,21 @@
 #include "ArrayCount.h"
 extern const char TObjDeadListWin_class_name[] = "TObjDeadListWin";
 const char *TObjDeadListWin::class_name = TObjDeadListWin_class_name;
-__declspec(section ".data") f32 dead_list_window_position[2] = {210.0f, 100.0f};
+__declspec(section ".data") f32 dead_list_window_position[2] = { 210.0f, 100.0f };
 extern const char dead_list_text_prefix[] = "\tC8";
 extern const char dead_list_name_separator[] = "\n";
 
-TObjDeadListWin* TObjDeadListWin::create(TObject* parent) {
+TObjDeadListWin *TObjDeadListWin::create(TObject *parent) {
     return new TObjDeadListWin(parent);
 }
 
-TObjDeadListWin::TObjDeadListWin(TObject* parent) : TObject(parent) {
+TObjDeadListWin::TObjDeadListWin(TObject *parent) : TObject(parent) {
     s32 i;
     m_name = class_name;
     m_window_handle = NULL;
     m_countdown = 300;
-    for (i = 0; i < ARRAY_COUNT(m_names); i++) m_names[i].text[0] = 0;
+    for (i = 0; i < ARRAY_COUNT(m_names); i++)
+        m_names[i].text[0] = 0;
     m_phase = 0;
 }
 
@@ -42,8 +43,12 @@ void TObjDeadListWin::run_task() {
         return;
     }
     switch (m_phase) {
-    case 0: refresh_names(); return;
-    case 1: update_countdown(); return;
+    case 0:
+        refresh_names();
+        return;
+    case 1:
+        update_countdown();
+        return;
     }
 }
 
@@ -59,9 +64,8 @@ void TObjDeadListWin::refresh_names() {
         }
     }
     me = get_player_by_client_id(local_client_id);
-    if ((get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2)
-        && has_window_task_root() && me != NULL
-        && !me->test_actor_flags(0x02000000)) {
+    if ((get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) &&
+        has_window_task_root() && me != NULL && !me->test_actor_flags(0x02000000)) {
         build_dead_list_window();
         m_phase = 1;
     }
@@ -75,7 +79,8 @@ void TObjDeadListWin::update_countdown() {
         queue_destruction();
         return;
     }
-    if (!player->check_player_flag1() && (m_countdown > 90)) m_countdown = 90;
+    if (!player->check_player_flag1() && (m_countdown > 90))
+        m_countdown = 90;
     countdown = m_countdown - 1;
     m_countdown = countdown;
     if (countdown < 0) {
@@ -90,7 +95,8 @@ void TObjDeadListWin::update_countdown() {
 void TObjDeadListWin::build_dead_list_window() {
     char text[68];
     s32 i;
-    m_window_handle = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(60)), (const f32 *)dead_list_window_position, 1);
+    m_window_handle = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(60)),
+                                             (const f32 *)dead_list_window_position, 1);
     if (m_window_handle != NULL) {
         text[0] = 0;
         strcat(text, dead_list_text_prefix);
@@ -98,7 +104,8 @@ void TObjDeadListWin::build_dead_list_window() {
         do {
             if (m_names[i].text[0] != 0) {
                 strcat(text, m_names[i].text);
-                if (i != ARRAY_COUNT(m_names) - 1) strcat(text, dead_list_name_separator);
+                if (i != ARRAY_COUNT(m_names) - 1)
+                    strcat(text, dead_list_name_separator);
             }
             i += 1;
         } while (i < ARRAY_COUNT(m_names));

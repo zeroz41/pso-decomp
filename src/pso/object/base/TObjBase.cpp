@@ -152,6 +152,7 @@ s32 TObjBase::update_object_view_visibility(f32 far_depth, f32 radius) {
     visibility = 1;
     return 1;
 }
+
 #pragma pop
 
 #pragma push
@@ -208,9 +209,12 @@ s32 TObjBase::classify_actor_view_detail(f32 near_depth, f32 far_depth, f32 radi
     visibility = 1;
     return 1;
 }
+
 #pragma pop
 
-Vec *TObjBase::get_center() { return &center; }
+Vec *TObjBase::get_center() {
+    return &center;
+}
 
 u16 alloc_player_ids(s32 count) {
     u16 id = next_player_id;
@@ -245,7 +249,6 @@ u16 alloc_object_ids(s32 count) {
 }
 
 u16 TObjBase::get_or_assign_entity_id(s32 count) {
-
     if (this->entity_id == NO_ENTITY_ID) {
         switch (this->actorFlags & 0x70000000) {
         case 0x10000000:
@@ -263,7 +266,7 @@ u16 TObjBase::get_or_assign_entity_id(s32 count) {
     return this->entity_id;
 }
 
-void TObjBase::apply_saved_state(QuestObjectEntry *, s32) {  }
+void TObjBase::apply_saved_state(QuestObjectEntry *, s32) {}
 
 void TObjBase::apply_object_set_data(ObjectSetData *src) {
     s32 i;
@@ -283,9 +286,10 @@ s16 TObjBase::get_room() {
     if ((get_current_floor_area() == AREA_PIONEER2_EP1) || (get_current_floor_area() == AREA_PIONEER2_EP2)) {
         return 0;
     }
-    if ((u16) this->entity_id < 0x1000U) {
+    if ((u16)this->entity_id < 0x1000U) {
         area = get_current_floor_area();
-        if (((area - 1) <= 1U) || TContainerAncient01::is_global_state_in_table() || (area == AREA_DE_ROL_LE) || (area == AREA_BARBA_RAY)) {
+        if (((area - 1) <= 1U) || TContainerAncient01::is_global_state_in_table() || (area == AREA_DE_ROL_LE) ||
+            (area == AREA_BARBA_RAY)) {
             return alt_room;
         }
         return room;
@@ -298,7 +302,8 @@ void TObjBase::set_room(s16 room) {
 
     if (entity_id < 0x1000U) {
         area = get_current_floor_area();
-        if ((area <= 2U) || ((s32) area == AREA_PIONEER2_EP2) || TContainerAncient01::is_global_state_in_table() || ((s32) area == AREA_DE_ROL_LE) || ((s32) area == AREA_BARBA_RAY)) {
+        if ((area <= 2U) || ((s32)area == AREA_PIONEER2_EP2) || TContainerAncient01::is_global_state_in_table() ||
+            ((s32)area == AREA_DE_ROL_LE) || ((s32)area == AREA_BARBA_RAY)) {
             alt_room = room;
         }
         this->room = room;
@@ -307,4 +312,6 @@ void TObjBase::set_room(s16 room) {
     this->room = room;
 }
 
-const char *TObjBase::get_name() { return NULL; }
+const char *TObjBase::get_name() {
+    return NULL;
+}

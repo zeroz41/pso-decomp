@@ -36,4 +36,7 @@ void TWindowAddition::step_window_tween() {
     scroll_offset[1] = __fnmsubs(0.5f, d, scroll_offset[1]);
 }
 
-void TWindowAddition::set_position_xy(f32 a, f32 b) { this->content_scale[0] = a; this->content_scale[1] = b; }
+void TWindowAddition::set_position_xy(f32 a, f32 b) {
+    this->content_scale[0] = a;
+    this->content_scale[1] = b;
+}

@@ -50,11 +50,13 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
 
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item);
 
-#define BACK_PRESSED(idx) (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2))
+#define BACK_PRESSED(idx)                                                                                              \
+    (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||                                       \
+     test_controller_flag_4c_color(&controller_input_state.keyboard, 2))
 const char *TWindowSubItem::class_name = "TWindowSubItem";
 
 // Item list window position (x, y).
-extern const NJS_POINT2 sub_item_list_window_position = {308.0f, 184.0f};
+extern const NJS_POINT2 sub_item_list_window_position = { 308.0f, 184.0f };
 
 void TWindowSubItemList::build_item_list() {
     s32 ids[30];
@@ -134,9 +136,13 @@ s32 TWindowSubItemList::get_selected_entry() {
     return ((ItemListRow *)get_array_entry(selected_index))->get_item();
 }
 
-void TWindowSubItemList::set_cursor(s16 index) { cursor = index; }
+void TWindowSubItemList::set_cursor(s16 index) {
+    cursor = index;
+}
 
-void TWindowSubItemList::reset_selected() { selected_index = -1; }
+void TWindowSubItemList::reset_selected() {
+    selected_index = -1;
+}
 
 void TWindowSubItemList::select_cursor_entry() {
     selected_index = cursor;
@@ -149,7 +155,9 @@ void TWindowInputNumber::clear_confirmed() {
     }
 }
 
-void TWindowInputNumber::set_flag_10() { inputFlags |= 0x10; }
+void TWindowInputNumber::set_flag_10() {
+    inputFlags |= 0x10;
+}
 
 TWindowSubItem::TWindowSubItem(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     m_name = class_name;
@@ -168,11 +176,26 @@ TWindowSubItem::TWindowSubItem(TWindowMainMenu *parent, s32 client) : TObject(pa
 }
 
 TWindowSubItem::~TWindowSubItem() {
-    if (count_input != 0) { count_input->close(); count_input = 0; }
-    if (confirm_menu != 0) { confirm_menu->close(); confirm_menu = 0; }
-    if (purpose_menu != 0) { purpose_menu->close(); purpose_menu = 0; }
-    if (help_window != 0) { help_window->close(); help_window = 0; }
-    if (item_list != 0) { item_list->close(); item_list = 0; }
+    if (count_input != 0) {
+        count_input->close();
+        count_input = 0;
+    }
+    if (confirm_menu != 0) {
+        confirm_menu->close();
+        confirm_menu = 0;
+    }
+    if (purpose_menu != 0) {
+        purpose_menu->close();
+        purpose_menu = 0;
+    }
+    if (help_window != 0) {
+        help_window->close();
+        help_window = 0;
+    }
+    if (item_list != 0) {
+        item_list->close();
+        item_list = 0;
+    }
 }
 
 void TWindowSubItem::run_task() {
@@ -430,14 +453,16 @@ void TWindowSubItem::run_task() {
 }
 
 #undef BACK_PRESSED
-void TWindowSubItem::render() {  }
+
+void TWindowSubItem::render() {}
 
 TWindowMenu *TWindowSubItem::open_purpose_window(s32 item_id) {
     TWindowMenu *titled_window_menu;
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(4), 3, TWindowSubStatusDisp::get_message_10(38), this->client_id);
+    titled_window_menu = create_titled_window_menu(get_window_layout_position(4), 3,
+                                                   TWindowSubStatusDisp::get_message_10(38), this->client_id);
     if (item_id == -0xFF) {
         this->add_meseta_purpose_actions(titled_window_menu);
-    } else if ((s32) (item_id & 0xFFFFFFF0) == -0x10) {
+    } else if ((s32)(item_id & 0xFFFFFFF0) == -0x10) {
         this->draw_slot(titled_window_menu, item_id);
     } else {
         add_item_purpose_actions(this, titled_window_menu, item_id);
@@ -451,7 +476,8 @@ TWindowMenu *TWindowSubItem::open_purpose_window(s32 item_id) {
 
 TWindowMenu *TWindowSubItem::create_menu_window() {
     TWindowMenu *titled_window_menu;
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(6), 2, TWindowSubStatusDisp::get_message_10(39), this->client_id);
+    titled_window_menu = create_titled_window_menu(get_window_layout_position(6), 2,
+                                                   TWindowSubStatusDisp::get_message_10(39), this->client_id);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(93), 6, 0);
     titled_window_menu->add_text_entry(TWindowSubStatusDisp::get_message_10(94), 6, 1);
     titled_window_menu->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 2));
@@ -464,7 +490,7 @@ TWindowMenu *TWindowSubItem::create_menu_window() {
 TWindowInputNumber *TWindowSubItem::create_count_input(s32 maximum) {
     TWindowInputNumber *window;
 
-    window = new TWindowInputNumber(get_window_layout_position(5), 1, maximum, 1, (s16) this->client_id);
+    window = new TWindowInputNumber(get_window_layout_position(5), 1, maximum, 1, (s16)this->client_id);
     window->create(TWindowSubStatusDisp::get_message_10(40));
     window->set_depth(get_main_menu_layer_depth((u8 *)this->parent_menu, 3));
     window->set_value(224.0f);
@@ -492,68 +518,50 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
 }
 
 void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id) {
-  s16 requirement;
-  TItem *item;
-  TObjPlayer *player;
-  item = find_item_by_id(item_id);
-  if (item != 0)
-  {
-    if (item->get_usable_action_flags(2, 0) != 0U)
-    {
-      if ((item->get_usable_action_flags(1, 0) != 0U) || (get_current_floor_area() == AREA_LOBBY))
-      {
-        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(96), 6, 0);
-      }
-      else
-      {
-        list->add_text_entry(TWindowSubStatusDisp::get_message_10(96), 6, 0);
-      }
-    }
-    item->get_item_type();
-    if (item->get_usable_action_flags(8, 0) != 0U)
-    {
-      if (item->test_item_flags(8) != 0U)
-      {
-        if (get_current_floor_area() == AREA_LOBBY)
-        {
-          add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(97), 6, 2);
+    s16 requirement;
+    TItem *item;
+    TObjPlayer *player;
+    item = find_item_by_id(item_id);
+    if (item != 0) {
+        if (item->get_usable_action_flags(2, 0) != 0U) {
+            if ((item->get_usable_action_flags(1, 0) != 0U) || (get_current_floor_area() == AREA_LOBBY)) {
+                add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(96), 6, 0);
+            } else {
+                list->add_text_entry(TWindowSubStatusDisp::get_message_10(96), 6, 0);
+            }
         }
-        else
-        {
-          list->add_text_entry(TWindowSubStatusDisp::get_message_10(97), 6, 2);
+        item->get_item_type();
+        if (item->get_usable_action_flags(8, 0) != 0U) {
+            if (item->test_item_flags(8) != 0U) {
+                if (get_current_floor_area() == AREA_LOBBY) {
+                    add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(97), 6, 2);
+                } else {
+                    list->add_text_entry(TWindowSubStatusDisp::get_message_10(97), 6, 2);
+                }
+            } else {
+                player = get_player_by_client_id(window_sub_item->client_id);
+                if (player != NULL) {
+                    if (((item->check_equip_requirements(player, &requirement) != 0) &&
+                         has_armor_with_unit_slot(window_sub_item, item)) &&
+                        (get_current_floor_area() != AREA_LOBBY)) {
+                        list->add_text_entry(TWindowSubStatusDisp::get_message_10(98), 6, 1);
+                    } else {
+                        add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(98), 6, 1);
+                    }
+                }
+            }
         }
-      }
-      else
-      {
-        player = get_player_by_client_id(window_sub_item->client_id);
-        if (player != NULL)
-        {
-          if (((item->check_equip_requirements(player, &requirement) != 0) && has_armor_with_unit_slot(window_sub_item, item)) && (get_current_floor_area() != AREA_LOBBY))
-          {
-            list->add_text_entry(TWindowSubStatusDisp::get_message_10(98), 6, 1);
-          }
-          else
-          {
-            add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(98), 6, 1);
-          }
+        if ((get_current_floor_area() == AREA_LOBBY) || (item->get_usable_action_flags(0x10, 0) != 0U)) {
+            add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(95), 6, 3);
+        } else {
+            list->add_text_entry(TWindowSubStatusDisp::get_message_10(95), 6, 3);
         }
-      }
+        if (get_current_floor_area() == AREA_LOBBY) {
+            add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(99), 6, 7);
+            return;
+        }
+        list->add_text_entry(TWindowSubStatusDisp::get_message_10(99), 6, 7);
     }
-    if ((get_current_floor_area() == AREA_LOBBY) || (item->get_usable_action_flags(0x10, 0) != 0U))
-    {
-      add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(95), 6, 3);
-    }
-    else
-    {
-      list->add_text_entry(TWindowSubStatusDisp::get_message_10(95), 6, 3);
-    }
-    if (get_current_floor_area() == AREA_LOBBY)
-    {
-      add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(99), 6, 7);
-      return;
-    }
-    list->add_text_entry(TWindowSubStatusDisp::get_message_10(99), 6, 7);
-  }
 }
 
 void TWindowSubItem::set_cursor_row_for_mode(s32 mode) {
@@ -672,7 +680,7 @@ s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item) {
 }
 
 void TWindowSubItem::set_displayed_item(s32 id) {
-    if ((this->help_window != NULL) && (id != (s32) this->displayed_item)) {
+    if ((this->help_window != NULL) && (id != (s32)this->displayed_item)) {
         this->displayed_item = id;
         this->help_window->set_displayed_item_by_id(id);
     }

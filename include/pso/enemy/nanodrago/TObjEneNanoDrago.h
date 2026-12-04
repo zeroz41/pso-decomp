@@ -49,7 +49,7 @@ struct TObjEneNanoDrago : public TObjEnemyCustom {
     void load_entry_params_nanodrago(s32);
     s32 get_int_parameter(s32 index);
     f32 get_float_parameter(s32 index);
-    void update_attack();   // mode 2: empty
+    void update_attack(); // mode 2: empty
     void clear_state7_flag();
     void update_growth_state();
     void update_circling_state();
@@ -85,6 +85,5 @@ extern f32 nano_drago_beam_speed;       // the beam's speed, also its hit radius
 extern f32 nano_drago_beam_homing;      // the beam's starting steering pull
 extern f32 nano_drago_beam_homing_gain; // added to the pull every frame in flight
 extern s32 nano_drago_beam_power;       // the direct attack's power
-
 
 #endif

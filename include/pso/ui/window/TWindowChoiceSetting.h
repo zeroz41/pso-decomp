@@ -14,8 +14,8 @@ struct TWindowChoiceSetting : public TWindowMenuInfomation {
     s16 get_index();
     void begin_scroll(f32 height);
     void shrink_to_selected_entry();
-    static TWindowChoiceSetting *create_choice_setting_window(
-        const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows);
+    static TWindowChoiceSetting *create_choice_setting_window(const NJS_POINT2 *position, const NJS_POINT2 *extent,
+                                                              s32 rows);
     static void set_popup_size(const NJS_POINT2 *extent, s32 rows);
     virtual void render();
     u16 choice_flags; // bit 0: shrunk onto the selected entry
@@ -34,6 +34,5 @@ struct ChoiceSettingPopupLayout {
     u32 rows;
     TypeLayoutRecord rec;
 };
-
 
 #endif

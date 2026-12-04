@@ -24,16 +24,18 @@
 #include "pso/ui/window/HeadingEntry.h"
 #include "fused.h"
 
-
-
 SubCustomSelectWindowLayout window_sub_custom_select_layout_entries = {
-    3, 1,
-    {6, {3.0f, 9.0f}, {56.0f, 47.0f}, 196.0f, 0.0f, 0.2f, -1, &hud_texlist, 1, 4},
-    {6, {6.0f, 11.0f}, {50.0f, 43.0f}, 0.0f, 0.0f, 0.3f, -1, &hud_texlist, 3, 4},
-    {4, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 4, 0},
+    3,
+    1,
+    { 6, { 3.0f, 9.0f }, { 56.0f, 47.0f }, 196.0f, 0.0f, 0.2f, -1, &hud_texlist, 1, 4 },
+    { 6, { 6.0f, 11.0f }, { 50.0f, 43.0f }, 0.0f, 0.0f, 0.3f, -1, &hud_texlist, 3, 4 },
+    { 4, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 4, 0 },
 };
 WindowDescriptor TWindowSubCustomSelect::window_settings = {
-    {204.0f, 188.0f}, 50050.0f, &window_sub_custom_select_layout_entries, 0x43,
+    { 204.0f, 188.0f },
+    50050.0f,
+    &window_sub_custom_select_layout_entries,
+    0x43,
 };
 
 const char *TWindowSubCustomSelect::class_name = "TWindowSubCustomSelect";
@@ -41,31 +43,33 @@ const char *TWindowSubCustomSelect::class_name = "TWindowSubCustomSelect";
 void TWindowSubCustomSelect::handle_cancel() {
     if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->state_flags = (u8) (this->state_flags | 2);
+        this->state_flags = (u8)(this->state_flags | 2);
     }
 }
 
 void TWindowSubCustomSelect::handle_decide() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->state_flags = (u8) (this->state_flags | 1);
+    this->state_flags = (u8)(this->state_flags | 1);
     this->status_display->set_state(2);
 }
 
 #pragma fp_contract on
+
 void TWindowSubCustomSelect::update_list_scroll() {
-  NJS_POINT2 range;
-  f32 *scroll_y;
-  f32 target_y;
-  float row_y;
-  row_y = FUSED_MUL_ADD(51.0f, (f32) ((s8)this->row), 6.0f);
-  target_y = 27.0f + row_y;
-  target_y -= 81.0f;
-  scroll_y = &this->scroll_offset[1];
-  *scroll_y = (*scroll_y) + (target_y - (this->scroll_offset[1]));
-  range.x = 0.0f;
-  range.y = ((this->frame_size[1]) - 10.0f) - 16.0f;
-  scroll_bar->clamp_offset(scroll_offset, &range);
+    NJS_POINT2 range;
+    f32 *scroll_y;
+    f32 target_y;
+    float row_y;
+    row_y = FUSED_MUL_ADD(51.0f, (f32)((s8)this->row), 6.0f);
+    target_y = 27.0f + row_y;
+    target_y -= 81.0f;
+    scroll_y = &this->scroll_offset[1];
+    *scroll_y = (*scroll_y) + (target_y - (this->scroll_offset[1]));
+    range.x = 0.0f;
+    range.y = ((this->frame_size[1]) - 10.0f) - 16.0f;
+    scroll_bar->clamp_offset(scroll_offset, &range);
 }
+
 #pragma fp_contract reset
 
 void TWindowSubCustomSelect::handle_grid_navigation() {
@@ -75,52 +79,60 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
     u8 row_wrapped;
     u8 rows;
     ControllerInputContext *window_choice_setting;
-    window_choice_setting = &controller_input_state.controllers[is_player_input_active(((s32) this->client_index))];
-    if (test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
+    window_choice_setting = &controller_input_state.controllers[is_player_input_active(((s32)this->client_index))];
+    if (test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
             this->row = (this->row - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
             this->row = (this->row + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
             this->column = (this->column + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
             this->column = (this->column - 1);
         }
         column_now = this->column;
-        if ((s8) column_now < 0) {
+        if ((s8)column_now < 0) {
             this->column = (column_now + 3);
         }
         column_wrapped = this->column;
-        if ((s8) column_wrapped >= 3) {
+        if ((s8)column_wrapped >= 3) {
             this->column = (column_wrapped - 3);
         }
         row_now = this->row;
-        if ((s8) row_now < 0) {
-            this->row = (u8) (row_now + this->row_count);
+        if ((s8)row_now < 0) {
+            this->row = (u8)(row_now + this->row_count);
         }
         row_wrapped = this->row;
         rows = this->row_count;
-        if ((s8) row_wrapped >= (s8) rows) {
-            this->row = (u8) (row_wrapped - rows);
+        if ((s8)row_wrapped >= (s8)rows) {
+            this->row = (u8)(row_wrapped - rows);
         }
     }
 }
 
 #pragma fp_contract on
+
 void TWindowSubCustomSelect::draw_cursor(WindowDrawContext *context) {
     NJS_POINT2 position;
-    position.x = FUSED_MUL_ADD(58.0f, (f32) (s8) this->column, 1.0f);
-    position.y = __fmadds(51.0f, (f32) (s8) this->row, -5.0f);
+    position.x = FUSED_MUL_ADD(58.0f, (f32)(s8)this->column, 1.0f);
+    position.y = __fmadds(51.0f, (f32)(s8)this->row, -5.0f);
     TWindowSubCustomEquip::draw_cursor_sprite(0.4f, context, &position, cursor_frame);
 }
+
 #pragma fp_contract reset
 
 #pragma push
 #pragma opt_loop_invariants off
+
 void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
     u32 i;
     TObjPlayer *p;
@@ -167,6 +179,7 @@ void TWindowSubCustomSelect::draw_palette_cells(WindowDrawContext *ctx) {
         draw_visible_window_entries(this, &entry_list, ctx);
     }
 }
+
 #pragma pop
 
 void TWindowSubCustomSelect::render() {
@@ -183,17 +196,19 @@ void TWindowSubCustomSelect::render() {
 void TWindowSubCustomSelect::run_task() {
     s32 controller_index;
     ControllerInputContext *context;
-    controller_index = is_player_input_active(((s32) this->client_index));
+    controller_index = is_player_input_active(((s32)this->client_index));
     if (!(this->window_flags & 2)) {
         this->open_tick = 0x01000000;
     }
     if (!this->is_active()) {
         handle_grid_navigation();
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, 4) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             handle_decide();
         }
-        if (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             handle_cancel();
         }
     }
@@ -204,43 +219,31 @@ void TWindowSubCustomSelect::run_task() {
     }
     update_window();
     this->update_window_entry_list(reinterpret_cast<const WindowLayoutEntries *>((u8 *)&this->entry_list));
-    this->cursor_frame = (s32) (this->cursor_frame + 1);
+    this->cursor_frame = (s32)(this->cursor_frame + 1);
 }
 
 TWindowSubCustomSelect::~TWindowSubCustomSelect() {
     delete scroll_bar;
     delete status_display;
 }
+
 // The palette actions offered per row of 3 cells; mode 8 ends the list.
 const PaletteAction custom_select_organic_action_table[40] = {
-    {2, 0x0}, {2, 0x1}, {2, 0x2},
-    {3, 0x0}, {3, 0x6}, {3, 0x3},
-    {3, 0x1}, {3, 0x7}, {3, 0x4},
-    {3, 0x2}, {3, 0x8}, {3, 0x5},
-    {3, 0x9}, {3, 0x12}, {0, 0x0},
-    {3, 0xF}, {3, 0x10}, {3, 0x11},
-    {3, 0xD}, {3, 0xA}, {3, 0xB},
-    {3, 0xC}, {3, 0xE}, {0, 0x0},
-    {4, 0x0}, {4, 0x1}, {4, 0x2},
-    {4, 0x3}, {4, 0x4}, {4, 0x5},
-    {4, 0x6}, {4, 0x7}, {4, 0x8},
-    {4, 0x9}, {4, 0xA}, {0, 0x0},
-    {4, 0xB}, {4, 0xC}, {0, 0x0},
-    {8, 0x0},
+    { 2, 0x0 },  { 2, 0x1 },  { 2, 0x2 }, { 3, 0x0 }, { 3, 0x6 }, { 3, 0x3 },  { 3, 0x1 }, { 3, 0x7 },
+    { 3, 0x4 },  { 3, 0x2 },  { 3, 0x8 }, { 3, 0x5 }, { 3, 0x9 }, { 3, 0x12 }, { 0, 0x0 }, { 3, 0xF },
+    { 3, 0x10 }, { 3, 0x11 }, { 3, 0xD }, { 3, 0xA }, { 3, 0xB }, { 3, 0xC },  { 3, 0xE }, { 0, 0x0 },
+    { 4, 0x0 },  { 4, 0x1 },  { 4, 0x2 }, { 4, 0x3 }, { 4, 0x4 }, { 4, 0x5 },  { 4, 0x6 }, { 4, 0x7 },
+    { 4, 0x8 },  { 4, 0x9 },  { 4, 0xA }, { 0, 0x0 }, { 4, 0xB }, { 4, 0xC },  { 0, 0x0 }, { 8, 0x0 },
 };
 const PaletteAction custom_select_android_action_table[20] = {
-    {2, 0x0}, {2, 0x1}, {2, 0x2},
-    {4, 0x0}, {4, 0x1}, {4, 0x2},
-    {4, 0x9}, {4, 0xA}, {0, 0x0},
-    {4, 0xB}, {4, 0x8}, {0, 0x0},
-    {4, 0xD}, {4, 0xE}, {0, 0x0},
-    {4, 0xF}, {4, 0x10}, {0, 0x0},
-    {8, 0x0}, {0, 0x0},
+    { 2, 0x0 }, { 2, 0x1 }, { 2, 0x2 },  { 4, 0x0 }, { 4, 0x1 }, { 4, 0x2 }, { 4, 0x9 },
+    { 4, 0xA }, { 0, 0x0 }, { 4, 0xB },  { 4, 0x8 }, { 0, 0x0 }, { 4, 0xD }, { 4, 0xE },
+    { 0, 0x0 }, { 4, 0xF }, { 4, 0x10 }, { 0, 0x0 }, { 8, 0x0 }, { 0, 0x0 },
 };
 
 TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
-    : TWindowAddition((u8 *)&TWindowSubCustomSelect::window_settings,
-                      static_cast<s16>(client), (u8 *)get_window_layout_position(16)) {
+    : TWindowAddition((u8 *)&TWindowSubCustomSelect::window_settings, static_cast<s16>(client),
+                      (u8 *)get_window_layout_position(16)) {
     NJS_POINT2 pos;
     TObjPlayer *player;
     CharacterAppearanceFields *q;

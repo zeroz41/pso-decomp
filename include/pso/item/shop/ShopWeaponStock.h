@@ -71,9 +71,9 @@ struct ShopStockTier {
 // WeaponRandomNormal/Hard/VeryHard/Ultimate.rel, loaded by load_weapon_random_tables: what the
 // weapon shop stocks at each level bracket.
 struct ShopWeaponRandomTables {
-    ShopStockTier *stock_tiers;          // by get_level_tier
-    ShopPoolEntry *first_bonus_ents;     // 6 per get_level_bracket
-    ShopPoolEntry *second_bonus_ents;    // 6 per classify_level_bracket_wide
+    ShopStockTier *stock_tiers;       // by get_level_tier
+    ShopPoolEntry *first_bonus_ents;  // 6 per get_level_bracket
+    ShopPoolEntry *second_bonus_ents; // 6 per classify_level_bracket_wide
     ShopRollRange *first_bonus_ranges;
     ShopRollRange *second_bonus_ranges;
     ShopPoolEntry *special_ents;         // 3 per get_special_level_bracket: none, channel 0, channel 1
@@ -82,6 +82,8 @@ struct ShopWeaponRandomTables {
 };
 
 // A stocked item copied as plain bytes, word by word.
-struct ItemDataBytes { u8 bytes[20]; };
+struct ItemDataBytes {
+    u8 bytes[20];
+};
 
 #endif

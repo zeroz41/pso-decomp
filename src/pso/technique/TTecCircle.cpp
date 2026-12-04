@@ -115,7 +115,6 @@ TTecCircle::~TTecCircle() {
 }
 
 void TTecCircle::run_task() {
-
     switch (this->state) {
     case 0:
         move_toward_target();
@@ -144,13 +143,13 @@ void TTecCircle::count_if_within_range() {
 void TTecCircle::tick_lifetime() {
     this->state = 1;
     this->age = (this->age + 1);
-    if ((f32) this->age > this->lifetime) {
+    if ((f32)this->age > this->lifetime) {
         queue_destruction();
     }
 }
 
 void TTecCircle::render() {
-    Vec full_scale = {50.0f, 50.0f, 50.0f}; // the scale it grows to once it has arrived
+    Vec full_scale = { 50.0f, 50.0f, 50.0f }; // the scale it grows to once it has arrived
     switch (this->state) {
     case 0:
         break;

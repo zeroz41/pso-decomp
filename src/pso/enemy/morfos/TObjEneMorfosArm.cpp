@@ -33,7 +33,7 @@ TObjEneMorfosArm *TObjEneMorfosArm::create(TObject *parent, TObjEneMorfos *owner
     return new TObjEneMorfosArm(parent, owner);
 }
 
-void TObjEneMorfosArm::free_global() {  }
+void TObjEneMorfosArm::free_global() {}
 
 TObjEneMorfosArm::TObjEneMorfosArm(TObject *parent, TObjEneMorfos *owner) : TObjMotion(parent) {
     BmlModelEntry *resource;
@@ -52,9 +52,7 @@ TObjEneMorfosArm::TObjEneMorfosArm(TObject *parent, TObjEneMorfos *owner) : TObj
     set_requested_action(requested_action);
 }
 
-TObjEneMorfosArm::~TObjEneMorfosArm() {
-
-}
+TObjEneMorfosArm::~TObjEneMorfosArm() {}
 
 void TObjEneMorfosArm::run_task() {
     advance_animation();

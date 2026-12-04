@@ -19,10 +19,11 @@
 #include "pso/object/base/TObjBase.h"
 
 CollisionBody dark_gunner_shot_collision_body[] = {
-    {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f}
+    { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f }
 };
 
-TObjEneDarkGunnerShot::TObjEneDarkGunnerShot(TObjEneDarkGunner *owner, Vec *start, Vec *target) : TObjCollidable(tl_04) {
+TObjEneDarkGunnerShot::TObjEneDarkGunnerShot(TObjEneDarkGunner *owner, Vec *start, Vec *target)
+    : TObjCollidable(tl_04) {
     CsnHit *wall;
     init_collision_body_parts(this, dark_gunner_shot_collision_body, 1);
     bodies->radius = 0.75f * dark_gunner_shot_speed;
@@ -94,7 +95,7 @@ s32 TObjEneDarkGunnerShot::check_player_hits(u16 id) {
                 break;
             }
             if (obj_is_hit_receivable(target) && target != owner) {
-                DirectAttackPayload hit = {0, 0.0f};
+                DirectAttackPayload hit = { 0, 0.0f };
                 hit.power = TObjEneDarkGunner::get_int_parameter(3);
                 target->receive_direct_attack(owner, hit, NULL, -1, -1);
                 target->apply_knockback_from_attacker(owner, 3.0f);

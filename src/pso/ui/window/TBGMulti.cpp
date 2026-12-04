@@ -46,6 +46,7 @@ void release_bg_multi_textures() {
         bg_multi_textures = NULL;
     }
 }
+
 #pragma pop
 
 void draw_split_screen_hud() {
@@ -71,30 +72,28 @@ void draw_split_screen_hud() {
 }
 
 void draw_bottom_bar() {
-  s32 i;
-  f32 buffer_8[8];
-  begin_screen_draw(1);
-  set_texture_list(bg_multi_textures);
-  set_draw_texture_and_color(0, -1);
-  i = 0;
-  ;
-  buffer_8[0] = 0.0f;
-  buffer_8[1] = 352.0f;
-  buffer_8[2] = 64.0f;
-  buffer_8[3] = 480.0f;
-  buffer_8[4] = 0.0f;
-  buffer_8[5] = 0.0f;
-  buffer_8[6] = 0.5f;
-  buffer_8[7] = 1.0f;
-  do
-  {
-    draw_textured_quad_at_depth((&buffer_8[0]), 0.5f);
-    i += 1;
-    buffer_8[0] += 64.0f;
-    buffer_8[2] += 64.0f;
-  }
-  while (i < 10);
-  end_screen_draw();
+    s32 i;
+    f32 buffer_8[8];
+    begin_screen_draw(1);
+    set_texture_list(bg_multi_textures);
+    set_draw_texture_and_color(0, -1);
+    i = 0;
+    ;
+    buffer_8[0] = 0.0f;
+    buffer_8[1] = 352.0f;
+    buffer_8[2] = 64.0f;
+    buffer_8[3] = 480.0f;
+    buffer_8[4] = 0.0f;
+    buffer_8[5] = 0.0f;
+    buffer_8[6] = 0.5f;
+    buffer_8[7] = 1.0f;
+    do {
+        draw_textured_quad_at_depth((&buffer_8[0]), 0.5f);
+        i += 1;
+        buffer_8[0] += 64.0f;
+        buffer_8[2] += 64.0f;
+    } while (i < 10);
+    end_screen_draw();
 }
 
 #pragma push
@@ -127,6 +126,7 @@ void draw_scanline_sweep() {
         set_default_alpha_blend();
     }
 }
+
 #pragma pop
 
 void draw_tiled_background() {

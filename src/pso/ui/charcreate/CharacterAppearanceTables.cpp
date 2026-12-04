@@ -4384,1086 +4384,1419 @@ extern CharacterTextureList *player_plx_head_texture_lists[1];
 extern const char *player_ply_head_model_names[1];
 extern CharacterTextureList *player_ply_head_texture_lists[1];
 
-u32 lbl_804D4090[6] = {0};
+u32 lbl_804D4090[6] = { 0 };
 
 const char *player_pla_archive_texture_names[137] = {
-    player_asset_pxtAb_01z_w_huku1, player_asset_pxtAb_01z_w_huku2, player_asset_pxtAb_01z_w_huku3, player_asset_pxtAb_02z_w_huku1,
-    player_asset_pxtAb_02z_w_huku2, player_asset_pxtAb_02z_w_huku3, player_asset_pxtAb_03z_w_huku1, player_asset_pxtAb_03z_w_huku2,
-    player_asset_pxtAb_03z_w_huku3, player_asset_pxtAb_04z_w_huku1, player_asset_pxtAb_04z_w_huku2, player_asset_pxtAb_04z_w_huku3,
-    player_asset_pxtAb_05z_w_huku1, player_asset_pxtAb_05z_w_huku2, player_asset_pxtAb_05z_w_huku3, player_asset_pxtAb_06z_w_huku1,
-    player_asset_pxtAb_06z_w_huku2, player_asset_pxtAb_06z_w_huku3, player_asset_pxtAb_07z_w_huku1, player_asset_pxtAb_07z_w_huku2,
-    player_asset_pxtAb_07z_w_huku3, player_asset_pxtAb_08z_w_huku1, player_asset_pxtAb_08z_w_huku2, player_asset_pxtAb_08z_w_huku3,
-    player_asset_pxtAb_09z_w_huku1, player_asset_pxtAb_09z_w_huku2, player_asset_pxtAb_09z_w_huku3, player_asset_pxtAb_10z_w_huku1,
-    player_asset_pxtAb_10z_w_huku2, player_asset_pxtAb_10z_w_huku3, player_asset_pxtAb_11z_w_huku1, player_asset_pxtAb_11z_w_huku2,
-    player_asset_pxtAb_11z_w_huku3, player_asset_pxtAb_12z_w_huku1, player_asset_pxtAb_12z_w_huku2, player_asset_pxtAb_12z_w_huku3,
-    player_asset_pxtAb_13z_w_huku1, player_asset_pxtAb_13z_w_huku2, player_asset_pxtAb_13z_w_huku3, player_asset_pxtAb_14z_w_huku1,
-    player_asset_pxtAb_14z_w_huku2, player_asset_pxtAb_14z_w_huku3, player_asset_pxtAb_15z_w_huku1, player_asset_pxtAb_15z_w_huku2,
-    player_asset_pxtAb_15z_w_huku3, player_asset_pxtAb_16z_w_huku1, player_asset_pxtAb_16z_w_huku2, player_asset_pxtAb_16z_w_huku3,
-    player_asset_pxtAb_17z_w_huku1, player_asset_pxtAb_17z_w_huku2, player_asset_pxtAb_17z_w_huku3, player_asset_pxtAb_18z_w_huku1,
-    player_asset_pxtAb_18z_w_huku2, player_asset_pxtAb_18z_w_huku3, player_asset_pxtAf_01a_w_kao1, player_asset_pxtAf_01a_w_kao2,
-    player_asset_pxtAf_01b_w_kao1, player_asset_pxtAf_01b_w_kao2, player_asset_pxtAf_01c_w_kao1, player_asset_pxtAf_01c_w_kao2,
-    player_asset_pxtAf_01d_w_kao1, player_asset_pxtAf_01d_w_kao2, player_asset_pxtAf_02a_w_kao1, player_asset_pxtAf_02a_w_kao2,
-    player_asset_pxtAf_02b_w_kao1, player_asset_pxtAf_02b_w_kao2, player_asset_pxtAf_02c_w_kao1, player_asset_pxtAf_02c_w_kao2,
-    player_asset_pxtAf_02d_w_kao1, player_asset_pxtAf_02d_w_kao2, player_asset_pxtAf_03a_w_kao1, player_asset_pxtAf_03a_w_kao2,
-    player_asset_pxtAf_03b_w_kao1, player_asset_pxtAf_03b_w_kao2, player_asset_pxtAf_03c_w_kao1, player_asset_pxtAf_03c_w_kao2,
-    player_asset_pxtAf_03d_w_kao1, player_asset_pxtAf_03d_w_kao2, player_asset_pxtAf_04a_w_kao1, player_asset_pxtAf_04a_w_kao2,
-    player_asset_pxtAf_04b_w_kao1, player_asset_pxtAf_04b_w_kao2, player_asset_pxtAf_04c_w_kao1, player_asset_pxtAf_04c_w_kao2,
-    player_asset_pxtAf_04d_w_kao1, player_asset_pxtAf_04d_w_kao2, player_asset_pxtAf_05a_w_kao1, player_asset_pxtAf_05a_w_kao2,
-    player_asset_pxtAf_05b_w_kao1, player_asset_pxtAf_05b_w_kao2, player_asset_pxtAf_05c_w_kao1, player_asset_pxtAf_05c_w_kao2,
-    player_asset_pxtAf_05d_w_kao1, player_asset_pxtAf_05d_w_kao2, player_asset_pxtAh_01z_w_kami1, player_asset_pxtAh_01z_w_kami2,
-    player_asset_pxtAh_02z_w_kami1, player_asset_pxtAh_02z_w_kami2, player_asset_pxtAh_03z_w_kami1, player_asset_pxtAh_04z_w_kami1,
-    player_asset_pxtAh_05z_w_kami1, player_asset_pxtAh_05z_w_kami2, player_asset_pxtAh_06z_w_kami1, player_asset_pxtAh_07z_w_kami1,
-    player_asset_pxtAh_08z_t_hair1, player_asset_pxtAh_09z_t_hair1, player_asset_pxtAh_09z_t_hair2, player_asset_pxtAh_10z_t_hair1,
-    player_asset_pxtAt_01z_w_te1, player_asset_pxtAt_02z_w_te1, player_asset_pxtAt_03z_w_te1, player_asset_pxtAt_04z_w_te1,
-    player_asset_pxtAt_05z_w_te1, player_asset_pxtAt_06z_w_te1, player_asset_pxtAt_07z_w_te1, player_asset_pxtAt_08z_w_te1,
-    player_asset_pxtAt_09z_w_te1, player_asset_pxtAt_10z_w_te1, player_asset_pxtAt_11z_w_te1, player_asset_pxtAt_12z_w_te1,
-    player_asset_pxtAt_13z_w_te1, player_asset_pxtAt_14z_w_te1, player_asset_pxtAt_15z_w_te1, player_asset_pxtAt_16z_w_te1,
-    player_asset_pxtAt_17z_w_te1, player_asset_pxtAt_18z_w_te1, player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core,
-    player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core,
-    player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core, player_asset_pxtZc_01j_t_core,
-    player_asset_pxtZc_01z_t_core,
+    player_asset_pxtAb_01z_w_huku1, player_asset_pxtAb_01z_w_huku2, player_asset_pxtAb_01z_w_huku3,
+    player_asset_pxtAb_02z_w_huku1, player_asset_pxtAb_02z_w_huku2, player_asset_pxtAb_02z_w_huku3,
+    player_asset_pxtAb_03z_w_huku1, player_asset_pxtAb_03z_w_huku2, player_asset_pxtAb_03z_w_huku3,
+    player_asset_pxtAb_04z_w_huku1, player_asset_pxtAb_04z_w_huku2, player_asset_pxtAb_04z_w_huku3,
+    player_asset_pxtAb_05z_w_huku1, player_asset_pxtAb_05z_w_huku2, player_asset_pxtAb_05z_w_huku3,
+    player_asset_pxtAb_06z_w_huku1, player_asset_pxtAb_06z_w_huku2, player_asset_pxtAb_06z_w_huku3,
+    player_asset_pxtAb_07z_w_huku1, player_asset_pxtAb_07z_w_huku2, player_asset_pxtAb_07z_w_huku3,
+    player_asset_pxtAb_08z_w_huku1, player_asset_pxtAb_08z_w_huku2, player_asset_pxtAb_08z_w_huku3,
+    player_asset_pxtAb_09z_w_huku1, player_asset_pxtAb_09z_w_huku2, player_asset_pxtAb_09z_w_huku3,
+    player_asset_pxtAb_10z_w_huku1, player_asset_pxtAb_10z_w_huku2, player_asset_pxtAb_10z_w_huku3,
+    player_asset_pxtAb_11z_w_huku1, player_asset_pxtAb_11z_w_huku2, player_asset_pxtAb_11z_w_huku3,
+    player_asset_pxtAb_12z_w_huku1, player_asset_pxtAb_12z_w_huku2, player_asset_pxtAb_12z_w_huku3,
+    player_asset_pxtAb_13z_w_huku1, player_asset_pxtAb_13z_w_huku2, player_asset_pxtAb_13z_w_huku3,
+    player_asset_pxtAb_14z_w_huku1, player_asset_pxtAb_14z_w_huku2, player_asset_pxtAb_14z_w_huku3,
+    player_asset_pxtAb_15z_w_huku1, player_asset_pxtAb_15z_w_huku2, player_asset_pxtAb_15z_w_huku3,
+    player_asset_pxtAb_16z_w_huku1, player_asset_pxtAb_16z_w_huku2, player_asset_pxtAb_16z_w_huku3,
+    player_asset_pxtAb_17z_w_huku1, player_asset_pxtAb_17z_w_huku2, player_asset_pxtAb_17z_w_huku3,
+    player_asset_pxtAb_18z_w_huku1, player_asset_pxtAb_18z_w_huku2, player_asset_pxtAb_18z_w_huku3,
+    player_asset_pxtAf_01a_w_kao1,  player_asset_pxtAf_01a_w_kao2,  player_asset_pxtAf_01b_w_kao1,
+    player_asset_pxtAf_01b_w_kao2,  player_asset_pxtAf_01c_w_kao1,  player_asset_pxtAf_01c_w_kao2,
+    player_asset_pxtAf_01d_w_kao1,  player_asset_pxtAf_01d_w_kao2,  player_asset_pxtAf_02a_w_kao1,
+    player_asset_pxtAf_02a_w_kao2,  player_asset_pxtAf_02b_w_kao1,  player_asset_pxtAf_02b_w_kao2,
+    player_asset_pxtAf_02c_w_kao1,  player_asset_pxtAf_02c_w_kao2,  player_asset_pxtAf_02d_w_kao1,
+    player_asset_pxtAf_02d_w_kao2,  player_asset_pxtAf_03a_w_kao1,  player_asset_pxtAf_03a_w_kao2,
+    player_asset_pxtAf_03b_w_kao1,  player_asset_pxtAf_03b_w_kao2,  player_asset_pxtAf_03c_w_kao1,
+    player_asset_pxtAf_03c_w_kao2,  player_asset_pxtAf_03d_w_kao1,  player_asset_pxtAf_03d_w_kao2,
+    player_asset_pxtAf_04a_w_kao1,  player_asset_pxtAf_04a_w_kao2,  player_asset_pxtAf_04b_w_kao1,
+    player_asset_pxtAf_04b_w_kao2,  player_asset_pxtAf_04c_w_kao1,  player_asset_pxtAf_04c_w_kao2,
+    player_asset_pxtAf_04d_w_kao1,  player_asset_pxtAf_04d_w_kao2,  player_asset_pxtAf_05a_w_kao1,
+    player_asset_pxtAf_05a_w_kao2,  player_asset_pxtAf_05b_w_kao1,  player_asset_pxtAf_05b_w_kao2,
+    player_asset_pxtAf_05c_w_kao1,  player_asset_pxtAf_05c_w_kao2,  player_asset_pxtAf_05d_w_kao1,
+    player_asset_pxtAf_05d_w_kao2,  player_asset_pxtAh_01z_w_kami1, player_asset_pxtAh_01z_w_kami2,
+    player_asset_pxtAh_02z_w_kami1, player_asset_pxtAh_02z_w_kami2, player_asset_pxtAh_03z_w_kami1,
+    player_asset_pxtAh_04z_w_kami1, player_asset_pxtAh_05z_w_kami1, player_asset_pxtAh_05z_w_kami2,
+    player_asset_pxtAh_06z_w_kami1, player_asset_pxtAh_07z_w_kami1, player_asset_pxtAh_08z_t_hair1,
+    player_asset_pxtAh_09z_t_hair1, player_asset_pxtAh_09z_t_hair2, player_asset_pxtAh_10z_t_hair1,
+    player_asset_pxtAt_01z_w_te1,   player_asset_pxtAt_02z_w_te1,   player_asset_pxtAt_03z_w_te1,
+    player_asset_pxtAt_04z_w_te1,   player_asset_pxtAt_05z_w_te1,   player_asset_pxtAt_06z_w_te1,
+    player_asset_pxtAt_07z_w_te1,   player_asset_pxtAt_08z_w_te1,   player_asset_pxtAt_09z_w_te1,
+    player_asset_pxtAt_10z_w_te1,   player_asset_pxtAt_11z_w_te1,   player_asset_pxtAt_12z_w_te1,
+    player_asset_pxtAt_13z_w_te1,   player_asset_pxtAt_14z_w_te1,   player_asset_pxtAt_15z_w_te1,
+    player_asset_pxtAt_16z_w_te1,   player_asset_pxtAt_17z_w_te1,   player_asset_pxtAt_18z_w_te1,
+    player_asset_pxtZc_01a_t_core,  player_asset_pxtZc_01b_t_core,  player_asset_pxtZc_01c_t_core,
+    player_asset_pxtZc_01d_t_core,  player_asset_pxtZc_01e_t_core,  player_asset_pxtZc_01f_t_core,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtZc_01h_t_core,  player_asset_pxtZc_01i_t_core,
+    player_asset_pxtZc_01j_t_core,  player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_plb_archive_texture_names[310] = {
-    player_asset_pxtBb_00z_t_body, player_asset_pxtBb_01a_t_body1, player_asset_pxtBb_01a_t_body2, player_asset_pxtBb_01a_t_body3,
-    player_asset_pxtBb_01b_t_body1, player_asset_pxtBb_01b_t_body2, player_asset_pxtBb_01b_t_body3, player_asset_pxtBb_01c_t_body1,
-    player_asset_pxtBb_01c_t_body2, player_asset_pxtBb_01c_t_body3, player_asset_pxtBb_01d_t_body1, player_asset_pxtBb_01d_t_body2,
-    player_asset_pxtBb_01d_t_body3, player_asset_pxtBb_01z_t_body, player_asset_pxtBb_02a_t_body1, player_asset_pxtBb_02a_t_body2,
-    player_asset_pxtBb_02a_t_body3, player_asset_pxtBb_02b_t_body1, player_asset_pxtBb_02b_t_body2, player_asset_pxtBb_02b_t_body3,
-    player_asset_pxtBb_02c_t_body1, player_asset_pxtBb_02c_t_body2, player_asset_pxtBb_02c_t_body3, player_asset_pxtBb_02d_t_body1,
-    player_asset_pxtBb_02d_t_body2, player_asset_pxtBb_02d_t_body3, player_asset_pxtBb_02z_t_body, player_asset_pxtBb_03a_t_body1,
-    player_asset_pxtBb_03a_t_body2, player_asset_pxtBb_03a_t_body3, player_asset_pxtBb_03b_t_body1, player_asset_pxtBb_03b_t_body2,
-    player_asset_pxtBb_03b_t_body3, player_asset_pxtBb_03c_t_body1, player_asset_pxtBb_03c_t_body2, player_asset_pxtBb_03c_t_body3,
-    player_asset_pxtBb_03d_t_body1, player_asset_pxtBb_03d_t_body2, player_asset_pxtBb_03d_t_body3, player_asset_pxtBb_03z_t_body,
-    player_asset_pxtBb_04a_t_body1, player_asset_pxtBb_04a_t_body2, player_asset_pxtBb_04a_t_body3, player_asset_pxtBb_04b_t_body1,
-    player_asset_pxtBb_04b_t_body2, player_asset_pxtBb_04b_t_body3, player_asset_pxtBb_04c_t_body1, player_asset_pxtBb_04c_t_body2,
-    player_asset_pxtBb_04c_t_body3, player_asset_pxtBb_04d_t_body1, player_asset_pxtBb_04d_t_body2, player_asset_pxtBb_04d_t_body3,
-    player_asset_pxtBb_04z_t_body, player_asset_pxtBb_05a_t_body1, player_asset_pxtBb_05a_t_body2, player_asset_pxtBb_05a_t_body3,
-    player_asset_pxtBb_05b_t_body1, player_asset_pxtBb_05b_t_body2, player_asset_pxtBb_05b_t_body3, player_asset_pxtBb_05c_t_body1,
-    player_asset_pxtBb_05c_t_body2, player_asset_pxtBb_05c_t_body3, player_asset_pxtBb_05d_t_body1, player_asset_pxtBb_05d_t_body2,
-    player_asset_pxtBb_05d_t_body3, player_asset_pxtBb_05z_t_body, player_asset_pxtBb_06a_t_body1, player_asset_pxtBb_06a_t_body2,
-    player_asset_pxtBb_06a_t_body3, player_asset_pxtBb_06b_t_body1, player_asset_pxtBb_06b_t_body2, player_asset_pxtBb_06b_t_body3,
-    player_asset_pxtBb_06c_t_body1, player_asset_pxtBb_06c_t_body2, player_asset_pxtBb_06c_t_body3, player_asset_pxtBb_06d_t_body1,
-    player_asset_pxtBb_06d_t_body2, player_asset_pxtBb_06d_t_body3, player_asset_pxtBb_06z_t_body, player_asset_pxtBb_07a_t_body1,
-    player_asset_pxtBb_07a_t_body2, player_asset_pxtBb_07a_t_body3, player_asset_pxtBb_07b_t_body1, player_asset_pxtBb_07b_t_body2,
-    player_asset_pxtBb_07b_t_body3, player_asset_pxtBb_07c_t_body1, player_asset_pxtBb_07c_t_body2, player_asset_pxtBb_07c_t_body3,
-    player_asset_pxtBb_07d_t_body1, player_asset_pxtBb_07d_t_body2, player_asset_pxtBb_07d_t_body3, player_asset_pxtBb_07z_t_body,
-    player_asset_pxtBb_08a_t_body1, player_asset_pxtBb_08a_t_body2, player_asset_pxtBb_08a_t_body3, player_asset_pxtBb_08b_t_body1,
-    player_asset_pxtBb_08b_t_body2, player_asset_pxtBb_08b_t_body3, player_asset_pxtBb_08c_t_body1, player_asset_pxtBb_08c_t_body2,
-    player_asset_pxtBb_08c_t_body3, player_asset_pxtBb_08d_t_body1, player_asset_pxtBb_08d_t_body2, player_asset_pxtBb_08d_t_body3,
-    player_asset_pxtBb_08z_t_body, player_asset_pxtBb_09a_t_body1, player_asset_pxtBb_09a_t_body2, player_asset_pxtBb_09a_t_body3,
-    player_asset_pxtBb_09b_t_body1, player_asset_pxtBb_09b_t_body2, player_asset_pxtBb_09b_t_body3, player_asset_pxtBb_09c_t_body1,
-    player_asset_pxtBb_09c_t_body2, player_asset_pxtBb_09c_t_body3, player_asset_pxtBb_09d_t_body1, player_asset_pxtBb_09d_t_body2,
-    player_asset_pxtBb_09d_t_body3, player_asset_pxtBb_09z_t_body, player_asset_pxtBb_10a_t_body1, player_asset_pxtBb_10a_t_body2,
-    player_asset_pxtBb_10a_t_body3, player_asset_pxtBb_10b_t_body1, player_asset_pxtBb_10b_t_body2, player_asset_pxtBb_10b_t_body3,
-    player_asset_pxtBb_10c_t_body1, player_asset_pxtBb_10c_t_body2, player_asset_pxtBb_10c_t_body3, player_asset_pxtBb_10d_t_body1,
-    player_asset_pxtBb_10d_t_body2, player_asset_pxtBb_10d_t_body3, player_asset_pxtBb_10z_t_body, player_asset_pxtBb_11a_t_body1,
-    player_asset_pxtBb_11a_t_body2, player_asset_pxtBb_11a_t_body3, player_asset_pxtBb_11b_t_body1, player_asset_pxtBb_11b_t_body2,
-    player_asset_pxtBb_11b_t_body3, player_asset_pxtBb_11c_t_body1, player_asset_pxtBb_11c_t_body2, player_asset_pxtBb_11c_t_body3,
-    player_asset_pxtBb_11d_t_body1, player_asset_pxtBb_11d_t_body2, player_asset_pxtBb_11d_t_body3, player_asset_pxtBb_11z_t_body,
-    player_asset_pxtBb_12a_t_body1, player_asset_pxtBb_12a_t_body2, player_asset_pxtBb_12a_t_body3, player_asset_pxtBb_12b_t_body1,
-    player_asset_pxtBb_12b_t_body2, player_asset_pxtBb_12b_t_body3, player_asset_pxtBb_12c_t_body1, player_asset_pxtBb_12c_t_body2,
-    player_asset_pxtBb_12c_t_body3, player_asset_pxtBb_12d_t_body1, player_asset_pxtBb_12d_t_body2, player_asset_pxtBb_12d_t_body3,
-    player_asset_pxtBb_12z_t_body, player_asset_pxtBb_13a_t_body1, player_asset_pxtBb_13a_t_body2, player_asset_pxtBb_13a_t_body3,
-    player_asset_pxtBb_13b_t_body1, player_asset_pxtBb_13b_t_body2, player_asset_pxtBb_13b_t_body3, player_asset_pxtBb_13c_t_body1,
-    player_asset_pxtBb_13c_t_body2, player_asset_pxtBb_13c_t_body3, player_asset_pxtBb_13d_t_body1, player_asset_pxtBb_13d_t_body2,
-    player_asset_pxtBb_13d_t_body3, player_asset_pxtBb_13z_t_body, player_asset_pxtBb_14a_t_body1, player_asset_pxtBb_14a_t_body2,
-    player_asset_pxtBb_14a_t_body3, player_asset_pxtBb_14b_t_body1, player_asset_pxtBb_14b_t_body2, player_asset_pxtBb_14b_t_body3,
-    player_asset_pxtBb_14c_t_body1, player_asset_pxtBb_14c_t_body2, player_asset_pxtBb_14c_t_body3, player_asset_pxtBb_14d_t_body1,
-    player_asset_pxtBb_14d_t_body2, player_asset_pxtBb_14d_t_body3, player_asset_pxtBb_14z_t_body, player_asset_pxtBb_15a_t_body1,
-    player_asset_pxtBb_15a_t_body2, player_asset_pxtBb_15a_t_body3, player_asset_pxtBb_15b_t_body1, player_asset_pxtBb_15b_t_body2,
-    player_asset_pxtBb_15b_t_body3, player_asset_pxtBb_15c_t_body1, player_asset_pxtBb_15c_t_body2, player_asset_pxtBb_15c_t_body3,
-    player_asset_pxtBb_15d_t_body1, player_asset_pxtBb_15d_t_body2, player_asset_pxtBb_15d_t_body3, player_asset_pxtBb_15z_t_body,
-    player_asset_pxtBb_16a_t_body1, player_asset_pxtBb_16a_t_body2, player_asset_pxtBb_16a_t_body3, player_asset_pxtBb_16b_t_body1,
-    player_asset_pxtBb_16b_t_body2, player_asset_pxtBb_16b_t_body3, player_asset_pxtBb_16c_t_body1, player_asset_pxtBb_16c_t_body2,
-    player_asset_pxtBb_16c_t_body3, player_asset_pxtBb_16d_t_body1, player_asset_pxtBb_16d_t_body2, player_asset_pxtBb_16d_t_body3,
-    player_asset_pxtBb_16z_t_body, player_asset_pxtBb_17a_t_body1, player_asset_pxtBb_17a_t_body2, player_asset_pxtBb_17a_t_body3,
-    player_asset_pxtBb_17b_t_body1, player_asset_pxtBb_17b_t_body2, player_asset_pxtBb_17b_t_body3, player_asset_pxtBb_17c_t_body1,
-    player_asset_pxtBb_17c_t_body2, player_asset_pxtBb_17c_t_body3, player_asset_pxtBb_17d_t_body1, player_asset_pxtBb_17d_t_body2,
-    player_asset_pxtBb_17d_t_body3, player_asset_pxtBb_17z_t_body, player_asset_pxtBb_18a_t_body1, player_asset_pxtBb_18a_t_body2,
-    player_asset_pxtBb_18a_t_body3, player_asset_pxtBb_18b_t_body1, player_asset_pxtBb_18b_t_body2, player_asset_pxtBb_18b_t_body3,
-    player_asset_pxtBb_18c_t_body1, player_asset_pxtBb_18c_t_body2, player_asset_pxtBb_18c_t_body3, player_asset_pxtBb_18d_t_body1,
-    player_asset_pxtBb_18d_t_body2, player_asset_pxtBb_18d_t_body3, player_asset_pxtBb_18z_t_body, player_asset_pxtBf_00a_t_mimi,
-    player_asset_pxtBf_00b_t_mimi, player_asset_pxtBf_00c_t_mimi, player_asset_pxtBf_00d_t_mimi, player_asset_pxtBf_01a_t_kao,
-    player_asset_pxtBf_01b_t_kao, player_asset_pxtBf_01c_t_kao, player_asset_pxtBf_01d_t_kao, player_asset_pxtBf_02a_t_kao,
-    player_asset_pxtBf_02b_t_kao, player_asset_pxtBf_02c_t_kao, player_asset_pxtBf_02d_t_kao, player_asset_pxtBf_03a_t_kao,
-    player_asset_pxtBf_03b_t_kao, player_asset_pxtBf_03c_t_kao, player_asset_pxtBf_03d_t_kao, player_asset_pxtBf_04a_t_kao,
-    player_asset_pxtBf_04b_t_kao, player_asset_pxtBf_04c_t_kao, player_asset_pxtBf_04d_t_kao, player_asset_pxtBf_05a_t_kao,
-    player_asset_pxtBf_05b_t_kao, player_asset_pxtBf_05c_t_kao, player_asset_pxtBf_05d_t_kao, player_asset_pxtBh_01z_t_hair1,
-    player_asset_pxtBh_01z_t_hair2, player_asset_pxtBh_02z_t_hair1, player_asset_pxtBh_02z_t_hair2, player_asset_pxtBh_03z_t_hair1,
-    player_asset_pxtBh_04z_t_hair1, player_asset_pxtBh_04z_t_hair2, player_asset_pxtBh_05z_t_hair1, player_asset_pxtBh_05z_t_hair2,
-    player_asset_pxtBh_06z_t_hair1, player_asset_pxtBh_07z_t_hair1, player_asset_pxtBh_07z_t_hair2, player_asset_pxtBh_08z_t_hair1,
-    player_asset_pxtBh_08z_t_hair2, player_asset_pxtBh_09z_t_hair1, player_asset_pxtBh_09z_t_hair2, player_asset_pxtBh_10z_t_hair1,
-    player_asset_pxtBh_10z_t_hair2, player_asset_pxtBt_00a_t_te, player_asset_pxtBt_00b_t_te, player_asset_pxtBt_00c_t_te,
-    player_asset_pxtBt_00d_t_te, player_asset_pxtBt_01z_t_tebukuro, player_asset_pxtBt_02z_t_tebukuro, player_asset_pxtBt_03z_t_tebukuro,
-    player_asset_pxtBt_04z_t_tebukuro, player_asset_pxtBt_05z_t_tebukuro, player_asset_pxtBt_06z_t_tebukuro, player_asset_pxtBt_07z_t_tebukuro,
-    player_asset_pxtBt_08z_t_tebukuro, player_asset_pxtBt_09z_t_tebukuro, player_asset_pxtBt_10z_t_tebukuro, player_asset_pxtBt_11z_t_tebukuro,
-    player_asset_pxtBt_12z_t_tebukuro, player_asset_pxtBt_13z_t_tebukuro, player_asset_pxtBt_14z_t_tebukuro, player_asset_pxtBt_15z_t_tebukuro,
-    player_asset_pxtBt_16z_t_tebukuro, player_asset_pxtBt_17z_t_tebukuro, player_asset_pxtBt_18z_t_tebukuro, player_asset_pxtZc_01a_t_core,
-    player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core,
-    player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
-    player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
+    player_asset_pxtBb_00z_t_body,     player_asset_pxtBb_01a_t_body1,    player_asset_pxtBb_01a_t_body2,
+    player_asset_pxtBb_01a_t_body3,    player_asset_pxtBb_01b_t_body1,    player_asset_pxtBb_01b_t_body2,
+    player_asset_pxtBb_01b_t_body3,    player_asset_pxtBb_01c_t_body1,    player_asset_pxtBb_01c_t_body2,
+    player_asset_pxtBb_01c_t_body3,    player_asset_pxtBb_01d_t_body1,    player_asset_pxtBb_01d_t_body2,
+    player_asset_pxtBb_01d_t_body3,    player_asset_pxtBb_01z_t_body,     player_asset_pxtBb_02a_t_body1,
+    player_asset_pxtBb_02a_t_body2,    player_asset_pxtBb_02a_t_body3,    player_asset_pxtBb_02b_t_body1,
+    player_asset_pxtBb_02b_t_body2,    player_asset_pxtBb_02b_t_body3,    player_asset_pxtBb_02c_t_body1,
+    player_asset_pxtBb_02c_t_body2,    player_asset_pxtBb_02c_t_body3,    player_asset_pxtBb_02d_t_body1,
+    player_asset_pxtBb_02d_t_body2,    player_asset_pxtBb_02d_t_body3,    player_asset_pxtBb_02z_t_body,
+    player_asset_pxtBb_03a_t_body1,    player_asset_pxtBb_03a_t_body2,    player_asset_pxtBb_03a_t_body3,
+    player_asset_pxtBb_03b_t_body1,    player_asset_pxtBb_03b_t_body2,    player_asset_pxtBb_03b_t_body3,
+    player_asset_pxtBb_03c_t_body1,    player_asset_pxtBb_03c_t_body2,    player_asset_pxtBb_03c_t_body3,
+    player_asset_pxtBb_03d_t_body1,    player_asset_pxtBb_03d_t_body2,    player_asset_pxtBb_03d_t_body3,
+    player_asset_pxtBb_03z_t_body,     player_asset_pxtBb_04a_t_body1,    player_asset_pxtBb_04a_t_body2,
+    player_asset_pxtBb_04a_t_body3,    player_asset_pxtBb_04b_t_body1,    player_asset_pxtBb_04b_t_body2,
+    player_asset_pxtBb_04b_t_body3,    player_asset_pxtBb_04c_t_body1,    player_asset_pxtBb_04c_t_body2,
+    player_asset_pxtBb_04c_t_body3,    player_asset_pxtBb_04d_t_body1,    player_asset_pxtBb_04d_t_body2,
+    player_asset_pxtBb_04d_t_body3,    player_asset_pxtBb_04z_t_body,     player_asset_pxtBb_05a_t_body1,
+    player_asset_pxtBb_05a_t_body2,    player_asset_pxtBb_05a_t_body3,    player_asset_pxtBb_05b_t_body1,
+    player_asset_pxtBb_05b_t_body2,    player_asset_pxtBb_05b_t_body3,    player_asset_pxtBb_05c_t_body1,
+    player_asset_pxtBb_05c_t_body2,    player_asset_pxtBb_05c_t_body3,    player_asset_pxtBb_05d_t_body1,
+    player_asset_pxtBb_05d_t_body2,    player_asset_pxtBb_05d_t_body3,    player_asset_pxtBb_05z_t_body,
+    player_asset_pxtBb_06a_t_body1,    player_asset_pxtBb_06a_t_body2,    player_asset_pxtBb_06a_t_body3,
+    player_asset_pxtBb_06b_t_body1,    player_asset_pxtBb_06b_t_body2,    player_asset_pxtBb_06b_t_body3,
+    player_asset_pxtBb_06c_t_body1,    player_asset_pxtBb_06c_t_body2,    player_asset_pxtBb_06c_t_body3,
+    player_asset_pxtBb_06d_t_body1,    player_asset_pxtBb_06d_t_body2,    player_asset_pxtBb_06d_t_body3,
+    player_asset_pxtBb_06z_t_body,     player_asset_pxtBb_07a_t_body1,    player_asset_pxtBb_07a_t_body2,
+    player_asset_pxtBb_07a_t_body3,    player_asset_pxtBb_07b_t_body1,    player_asset_pxtBb_07b_t_body2,
+    player_asset_pxtBb_07b_t_body3,    player_asset_pxtBb_07c_t_body1,    player_asset_pxtBb_07c_t_body2,
+    player_asset_pxtBb_07c_t_body3,    player_asset_pxtBb_07d_t_body1,    player_asset_pxtBb_07d_t_body2,
+    player_asset_pxtBb_07d_t_body3,    player_asset_pxtBb_07z_t_body,     player_asset_pxtBb_08a_t_body1,
+    player_asset_pxtBb_08a_t_body2,    player_asset_pxtBb_08a_t_body3,    player_asset_pxtBb_08b_t_body1,
+    player_asset_pxtBb_08b_t_body2,    player_asset_pxtBb_08b_t_body3,    player_asset_pxtBb_08c_t_body1,
+    player_asset_pxtBb_08c_t_body2,    player_asset_pxtBb_08c_t_body3,    player_asset_pxtBb_08d_t_body1,
+    player_asset_pxtBb_08d_t_body2,    player_asset_pxtBb_08d_t_body3,    player_asset_pxtBb_08z_t_body,
+    player_asset_pxtBb_09a_t_body1,    player_asset_pxtBb_09a_t_body2,    player_asset_pxtBb_09a_t_body3,
+    player_asset_pxtBb_09b_t_body1,    player_asset_pxtBb_09b_t_body2,    player_asset_pxtBb_09b_t_body3,
+    player_asset_pxtBb_09c_t_body1,    player_asset_pxtBb_09c_t_body2,    player_asset_pxtBb_09c_t_body3,
+    player_asset_pxtBb_09d_t_body1,    player_asset_pxtBb_09d_t_body2,    player_asset_pxtBb_09d_t_body3,
+    player_asset_pxtBb_09z_t_body,     player_asset_pxtBb_10a_t_body1,    player_asset_pxtBb_10a_t_body2,
+    player_asset_pxtBb_10a_t_body3,    player_asset_pxtBb_10b_t_body1,    player_asset_pxtBb_10b_t_body2,
+    player_asset_pxtBb_10b_t_body3,    player_asset_pxtBb_10c_t_body1,    player_asset_pxtBb_10c_t_body2,
+    player_asset_pxtBb_10c_t_body3,    player_asset_pxtBb_10d_t_body1,    player_asset_pxtBb_10d_t_body2,
+    player_asset_pxtBb_10d_t_body3,    player_asset_pxtBb_10z_t_body,     player_asset_pxtBb_11a_t_body1,
+    player_asset_pxtBb_11a_t_body2,    player_asset_pxtBb_11a_t_body3,    player_asset_pxtBb_11b_t_body1,
+    player_asset_pxtBb_11b_t_body2,    player_asset_pxtBb_11b_t_body3,    player_asset_pxtBb_11c_t_body1,
+    player_asset_pxtBb_11c_t_body2,    player_asset_pxtBb_11c_t_body3,    player_asset_pxtBb_11d_t_body1,
+    player_asset_pxtBb_11d_t_body2,    player_asset_pxtBb_11d_t_body3,    player_asset_pxtBb_11z_t_body,
+    player_asset_pxtBb_12a_t_body1,    player_asset_pxtBb_12a_t_body2,    player_asset_pxtBb_12a_t_body3,
+    player_asset_pxtBb_12b_t_body1,    player_asset_pxtBb_12b_t_body2,    player_asset_pxtBb_12b_t_body3,
+    player_asset_pxtBb_12c_t_body1,    player_asset_pxtBb_12c_t_body2,    player_asset_pxtBb_12c_t_body3,
+    player_asset_pxtBb_12d_t_body1,    player_asset_pxtBb_12d_t_body2,    player_asset_pxtBb_12d_t_body3,
+    player_asset_pxtBb_12z_t_body,     player_asset_pxtBb_13a_t_body1,    player_asset_pxtBb_13a_t_body2,
+    player_asset_pxtBb_13a_t_body3,    player_asset_pxtBb_13b_t_body1,    player_asset_pxtBb_13b_t_body2,
+    player_asset_pxtBb_13b_t_body3,    player_asset_pxtBb_13c_t_body1,    player_asset_pxtBb_13c_t_body2,
+    player_asset_pxtBb_13c_t_body3,    player_asset_pxtBb_13d_t_body1,    player_asset_pxtBb_13d_t_body2,
+    player_asset_pxtBb_13d_t_body3,    player_asset_pxtBb_13z_t_body,     player_asset_pxtBb_14a_t_body1,
+    player_asset_pxtBb_14a_t_body2,    player_asset_pxtBb_14a_t_body3,    player_asset_pxtBb_14b_t_body1,
+    player_asset_pxtBb_14b_t_body2,    player_asset_pxtBb_14b_t_body3,    player_asset_pxtBb_14c_t_body1,
+    player_asset_pxtBb_14c_t_body2,    player_asset_pxtBb_14c_t_body3,    player_asset_pxtBb_14d_t_body1,
+    player_asset_pxtBb_14d_t_body2,    player_asset_pxtBb_14d_t_body3,    player_asset_pxtBb_14z_t_body,
+    player_asset_pxtBb_15a_t_body1,    player_asset_pxtBb_15a_t_body2,    player_asset_pxtBb_15a_t_body3,
+    player_asset_pxtBb_15b_t_body1,    player_asset_pxtBb_15b_t_body2,    player_asset_pxtBb_15b_t_body3,
+    player_asset_pxtBb_15c_t_body1,    player_asset_pxtBb_15c_t_body2,    player_asset_pxtBb_15c_t_body3,
+    player_asset_pxtBb_15d_t_body1,    player_asset_pxtBb_15d_t_body2,    player_asset_pxtBb_15d_t_body3,
+    player_asset_pxtBb_15z_t_body,     player_asset_pxtBb_16a_t_body1,    player_asset_pxtBb_16a_t_body2,
+    player_asset_pxtBb_16a_t_body3,    player_asset_pxtBb_16b_t_body1,    player_asset_pxtBb_16b_t_body2,
+    player_asset_pxtBb_16b_t_body3,    player_asset_pxtBb_16c_t_body1,    player_asset_pxtBb_16c_t_body2,
+    player_asset_pxtBb_16c_t_body3,    player_asset_pxtBb_16d_t_body1,    player_asset_pxtBb_16d_t_body2,
+    player_asset_pxtBb_16d_t_body3,    player_asset_pxtBb_16z_t_body,     player_asset_pxtBb_17a_t_body1,
+    player_asset_pxtBb_17a_t_body2,    player_asset_pxtBb_17a_t_body3,    player_asset_pxtBb_17b_t_body1,
+    player_asset_pxtBb_17b_t_body2,    player_asset_pxtBb_17b_t_body3,    player_asset_pxtBb_17c_t_body1,
+    player_asset_pxtBb_17c_t_body2,    player_asset_pxtBb_17c_t_body3,    player_asset_pxtBb_17d_t_body1,
+    player_asset_pxtBb_17d_t_body2,    player_asset_pxtBb_17d_t_body3,    player_asset_pxtBb_17z_t_body,
+    player_asset_pxtBb_18a_t_body1,    player_asset_pxtBb_18a_t_body2,    player_asset_pxtBb_18a_t_body3,
+    player_asset_pxtBb_18b_t_body1,    player_asset_pxtBb_18b_t_body2,    player_asset_pxtBb_18b_t_body3,
+    player_asset_pxtBb_18c_t_body1,    player_asset_pxtBb_18c_t_body2,    player_asset_pxtBb_18c_t_body3,
+    player_asset_pxtBb_18d_t_body1,    player_asset_pxtBb_18d_t_body2,    player_asset_pxtBb_18d_t_body3,
+    player_asset_pxtBb_18z_t_body,     player_asset_pxtBf_00a_t_mimi,     player_asset_pxtBf_00b_t_mimi,
+    player_asset_pxtBf_00c_t_mimi,     player_asset_pxtBf_00d_t_mimi,     player_asset_pxtBf_01a_t_kao,
+    player_asset_pxtBf_01b_t_kao,      player_asset_pxtBf_01c_t_kao,      player_asset_pxtBf_01d_t_kao,
+    player_asset_pxtBf_02a_t_kao,      player_asset_pxtBf_02b_t_kao,      player_asset_pxtBf_02c_t_kao,
+    player_asset_pxtBf_02d_t_kao,      player_asset_pxtBf_03a_t_kao,      player_asset_pxtBf_03b_t_kao,
+    player_asset_pxtBf_03c_t_kao,      player_asset_pxtBf_03d_t_kao,      player_asset_pxtBf_04a_t_kao,
+    player_asset_pxtBf_04b_t_kao,      player_asset_pxtBf_04c_t_kao,      player_asset_pxtBf_04d_t_kao,
+    player_asset_pxtBf_05a_t_kao,      player_asset_pxtBf_05b_t_kao,      player_asset_pxtBf_05c_t_kao,
+    player_asset_pxtBf_05d_t_kao,      player_asset_pxtBh_01z_t_hair1,    player_asset_pxtBh_01z_t_hair2,
+    player_asset_pxtBh_02z_t_hair1,    player_asset_pxtBh_02z_t_hair2,    player_asset_pxtBh_03z_t_hair1,
+    player_asset_pxtBh_04z_t_hair1,    player_asset_pxtBh_04z_t_hair2,    player_asset_pxtBh_05z_t_hair1,
+    player_asset_pxtBh_05z_t_hair2,    player_asset_pxtBh_06z_t_hair1,    player_asset_pxtBh_07z_t_hair1,
+    player_asset_pxtBh_07z_t_hair2,    player_asset_pxtBh_08z_t_hair1,    player_asset_pxtBh_08z_t_hair2,
+    player_asset_pxtBh_09z_t_hair1,    player_asset_pxtBh_09z_t_hair2,    player_asset_pxtBh_10z_t_hair1,
+    player_asset_pxtBh_10z_t_hair2,    player_asset_pxtBt_00a_t_te,       player_asset_pxtBt_00b_t_te,
+    player_asset_pxtBt_00c_t_te,       player_asset_pxtBt_00d_t_te,       player_asset_pxtBt_01z_t_tebukuro,
+    player_asset_pxtBt_02z_t_tebukuro, player_asset_pxtBt_03z_t_tebukuro, player_asset_pxtBt_04z_t_tebukuro,
+    player_asset_pxtBt_05z_t_tebukuro, player_asset_pxtBt_06z_t_tebukuro, player_asset_pxtBt_07z_t_tebukuro,
+    player_asset_pxtBt_08z_t_tebukuro, player_asset_pxtBt_09z_t_tebukuro, player_asset_pxtBt_10z_t_tebukuro,
+    player_asset_pxtBt_11z_t_tebukuro, player_asset_pxtBt_12z_t_tebukuro, player_asset_pxtBt_13z_t_tebukuro,
+    player_asset_pxtBt_14z_t_tebukuro, player_asset_pxtBt_15z_t_tebukuro, player_asset_pxtBt_16z_t_tebukuro,
+    player_asset_pxtBt_17z_t_tebukuro, player_asset_pxtBt_18z_t_tebukuro, player_asset_pxtZc_01a_t_core,
+    player_asset_pxtZc_01b_t_core,     player_asset_pxtZc_01c_t_core,     player_asset_pxtZc_01d_t_core,
+    player_asset_pxtZc_01e_t_core,     player_asset_pxtZc_01f_t_core,     player_asset_pxtZc_01g_t_core,
+    player_asset_pxtZc_01h_t_core,     player_asset_pxtZc_01i_t_core,     player_asset_pxtZc_01j_t_core,
+    player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_plc_archive_texture_names[286] = {
-    player_asset_pxtCb_01a_w_huku1, player_asset_pxtCb_01a_w_huku2, player_asset_pxtCb_01a_w_huku3, player_asset_pxtCb_01a_w_kao1,
-    player_asset_pxtCb_01a_w_kao2, player_asset_pxtCb_01b_w_huku1, player_asset_pxtCb_01b_w_huku2, player_asset_pxtCb_01b_w_huku3,
-    player_asset_pxtCb_01b_w_kao1, player_asset_pxtCb_01b_w_kao2, player_asset_pxtCb_01c_w_huku1, player_asset_pxtCb_01c_w_huku2,
-    player_asset_pxtCb_01c_w_huku3, player_asset_pxtCb_01c_w_kao1, player_asset_pxtCb_01c_w_kao2, player_asset_pxtCb_01d_w_huku1,
-    player_asset_pxtCb_01d_w_huku2, player_asset_pxtCb_01d_w_huku3, player_asset_pxtCb_01d_w_kao1, player_asset_pxtCb_01d_w_kao2,
-    player_asset_pxtCb_01e_w_huku1, player_asset_pxtCb_01e_w_huku2, player_asset_pxtCb_01e_w_huku3, player_asset_pxtCb_01e_w_kao1,
-    player_asset_pxtCb_01e_w_kao2, player_asset_pxtCb_01f_w_huku1, player_asset_pxtCb_01f_w_huku2, player_asset_pxtCb_01f_w_huku3,
-    player_asset_pxtCb_01f_w_kao1, player_asset_pxtCb_01f_w_kao2, player_asset_pxtCb_01g_w_huku1, player_asset_pxtCb_01g_w_huku2,
-    player_asset_pxtCb_01g_w_huku3, player_asset_pxtCb_01g_w_kao1, player_asset_pxtCb_01g_w_kao2, player_asset_pxtCb_01h_w_huku1,
-    player_asset_pxtCb_01h_w_huku2, player_asset_pxtCb_01h_w_huku3, player_asset_pxtCb_01h_w_kao1, player_asset_pxtCb_01h_w_kao2,
-    player_asset_pxtCb_01i_w_huku1, player_asset_pxtCb_01i_w_huku2, player_asset_pxtCb_01i_w_huku3, player_asset_pxtCb_01i_w_kao1,
-    player_asset_pxtCb_01i_w_kao2, player_asset_pxtCb_01j_w_huku1, player_asset_pxtCb_01j_w_huku2, player_asset_pxtCb_01j_w_huku3,
-    player_asset_pxtCb_01j_w_kao1, player_asset_pxtCb_01j_w_kao2, player_asset_pxtCb_01k_w_huku1, player_asset_pxtCb_01k_w_huku2,
-    player_asset_pxtCb_01k_w_huku3, player_asset_pxtCb_01k_w_kao1, player_asset_pxtCb_01k_w_kao2, player_asset_pxtCb_01l_w_huku1,
-    player_asset_pxtCb_01l_w_huku2, player_asset_pxtCb_01l_w_huku3, player_asset_pxtCb_01l_w_kao1, player_asset_pxtCb_01l_w_kao2,
-    player_asset_pxtCb_01m_w_huku1, player_asset_pxtCb_01m_w_huku2, player_asset_pxtCb_01m_w_huku3, player_asset_pxtCb_01m_w_kao1,
-    player_asset_pxtCb_01m_w_kao2, player_asset_pxtCb_01n_w_huku1, player_asset_pxtCb_01n_w_huku2, player_asset_pxtCb_01n_w_huku3,
-    player_asset_pxtCb_01n_w_kao1, player_asset_pxtCb_01n_w_kao2, player_asset_pxtCb_01o_w_huku1, player_asset_pxtCb_01o_w_huku2,
-    player_asset_pxtCb_01o_w_huku3, player_asset_pxtCb_01o_w_kao1, player_asset_pxtCb_01o_w_kao2, player_asset_pxtCb_01p_w_huku1,
-    player_asset_pxtCb_01p_w_huku2, player_asset_pxtCb_01p_w_huku3, player_asset_pxtCb_01p_w_kao1, player_asset_pxtCb_01p_w_kao2,
-    player_asset_pxtCb_01q_w_huku1, player_asset_pxtCb_01q_w_huku2, player_asset_pxtCb_01q_w_huku3, player_asset_pxtCb_01q_w_kao1,
-    player_asset_pxtCb_01q_w_kao2, player_asset_pxtCb_01r_w_huku1, player_asset_pxtCb_01r_w_huku2, player_asset_pxtCb_01r_w_huku3,
-    player_asset_pxtCb_01r_w_kao1, player_asset_pxtCb_01r_w_kao2, player_asset_pxtCb_01s_w_huku1, player_asset_pxtCb_01s_w_huku2,
-    player_asset_pxtCb_01s_w_huku3, player_asset_pxtCb_01s_w_kao1, player_asset_pxtCb_01s_w_kao2, player_asset_pxtCb_01t_w_huku1,
-    player_asset_pxtCb_01t_w_huku2, player_asset_pxtCb_01t_w_huku3, player_asset_pxtCb_01t_w_kao1, player_asset_pxtCb_01t_w_kao2,
-    player_asset_pxtCb_01u_w_huku1, player_asset_pxtCb_01u_w_huku2, player_asset_pxtCb_01u_w_huku3, player_asset_pxtCb_01u_w_kao1,
-    player_asset_pxtCb_01u_w_kao2, player_asset_pxtCb_01v_w_huku1, player_asset_pxtCb_01v_w_huku2, player_asset_pxtCb_01v_w_huku3,
-    player_asset_pxtCb_01v_w_kao1, player_asset_pxtCb_01v_w_kao2, player_asset_pxtCb_01w_w_huku1, player_asset_pxtCb_01w_w_huku2,
-    player_asset_pxtCb_01w_w_huku3, player_asset_pxtCb_01w_w_kao1, player_asset_pxtCb_01w_w_kao2, player_asset_pxtCb_01x_w_huku1,
-    player_asset_pxtCb_01x_w_huku2, player_asset_pxtCb_01x_w_huku3, player_asset_pxtCb_01x_w_kao1, player_asset_pxtCb_01x_w_kao2,
-    player_asset_pxtCb_01y_w_huku1, player_asset_pxtCb_01y_w_huku2, player_asset_pxtCb_01y_w_huku3, player_asset_pxtCb_01y_w_kao1,
-    player_asset_pxtCb_01y_w_kao2, player_asset_pxtCb_02a_w_kao1, player_asset_pxtCb_02a_w_kao2, player_asset_pxtCb_02b_w_kao1,
-    player_asset_pxtCb_02b_w_kao2, player_asset_pxtCb_02c_w_kao1, player_asset_pxtCb_02c_w_kao2, player_asset_pxtCb_02d_w_kao1,
-    player_asset_pxtCb_02d_w_kao2, player_asset_pxtCb_02e_w_kao1, player_asset_pxtCb_02e_w_kao2, player_asset_pxtCb_02f_w_kao1,
-    player_asset_pxtCb_02f_w_kao2, player_asset_pxtCb_02g_w_kao1, player_asset_pxtCb_02g_w_kao2, player_asset_pxtCb_02h_w_kao1,
-    player_asset_pxtCb_02h_w_kao2, player_asset_pxtCb_02i_w_kao1, player_asset_pxtCb_02i_w_kao2, player_asset_pxtCb_02j_w_kao1,
-    player_asset_pxtCb_02j_w_kao2, player_asset_pxtCb_02k_w_kao1, player_asset_pxtCb_02k_w_kao2, player_asset_pxtCb_02l_w_kao1,
-    player_asset_pxtCb_02l_w_kao2, player_asset_pxtCb_02m_w_kao1, player_asset_pxtCb_02m_w_kao2, player_asset_pxtCb_02n_w_kao1,
-    player_asset_pxtCb_02n_w_kao2, player_asset_pxtCb_02o_w_kao1, player_asset_pxtCb_02o_w_kao2, player_asset_pxtCb_02p_w_kao1,
-    player_asset_pxtCb_02p_w_kao2, player_asset_pxtCb_02q_w_kao1, player_asset_pxtCb_02q_w_kao2, player_asset_pxtCb_02r_w_kao1,
-    player_asset_pxtCb_02r_w_kao2, player_asset_pxtCb_02s_w_kao1, player_asset_pxtCb_02s_w_kao2, player_asset_pxtCb_02t_w_kao1,
-    player_asset_pxtCb_02t_w_kao2, player_asset_pxtCb_02u_w_kao1, player_asset_pxtCb_02u_w_kao2, player_asset_pxtCb_02v_w_kao1,
-    player_asset_pxtCb_02v_w_kao2, player_asset_pxtCb_02w_w_kao1, player_asset_pxtCb_02w_w_kao2, player_asset_pxtCb_02x_w_kao1,
-    player_asset_pxtCb_02x_w_kao2, player_asset_pxtCb_02y_w_kao1, player_asset_pxtCb_02y_w_kao2, player_asset_pxtCb_03a_w_kao1,
-    player_asset_pxtCb_03b_w_kao1, player_asset_pxtCb_03c_w_kao1, player_asset_pxtCb_03d_w_kao1, player_asset_pxtCb_03e_w_kao1,
-    player_asset_pxtCb_03f_w_kao1, player_asset_pxtCb_03g_w_kao1, player_asset_pxtCb_03h_w_kao1, player_asset_pxtCb_03i_w_kao1,
-    player_asset_pxtCb_03j_w_kao1, player_asset_pxtCb_03k_w_kao1, player_asset_pxtCb_03l_w_kao1, player_asset_pxtCb_03m_w_kao1,
-    player_asset_pxtCb_03n_w_kao1, player_asset_pxtCb_03o_w_kao1, player_asset_pxtCb_03p_w_kao1, player_asset_pxtCb_03q_w_kao1,
-    player_asset_pxtCb_03r_w_kao1, player_asset_pxtCb_03s_w_kao1, player_asset_pxtCb_03t_w_kao1, player_asset_pxtCb_03u_w_kao1,
-    player_asset_pxtCb_03v_w_kao1, player_asset_pxtCb_03w_w_kao1, player_asset_pxtCb_03x_w_kao1, player_asset_pxtCb_03y_w_kao1,
-    player_asset_pxtCb_04a_w_kao1, player_asset_pxtCb_04b_w_kao1, player_asset_pxtCb_04c_w_kao1, player_asset_pxtCb_04d_w_kao1,
-    player_asset_pxtCb_04e_w_kao1, player_asset_pxtCb_04f_w_kao1, player_asset_pxtCb_04g_w_kao1, player_asset_pxtCb_04h_w_kao1,
-    player_asset_pxtCb_04i_w_kao1, player_asset_pxtCb_04j_w_kao1, player_asset_pxtCb_04k_w_kao1, player_asset_pxtCb_04l_w_kao1,
-    player_asset_pxtCb_04m_w_kao1, player_asset_pxtCb_04n_w_kao1, player_asset_pxtCb_04o_w_kao1, player_asset_pxtCb_04p_w_kao1,
-    player_asset_pxtCb_04q_w_kao1, player_asset_pxtCb_04r_w_kao1, player_asset_pxtCb_04s_w_kao1, player_asset_pxtCb_04t_w_kao1,
-    player_asset_pxtCb_04u_w_kao1, player_asset_pxtCb_04v_w_kao1, player_asset_pxtCb_04w_w_kao1, player_asset_pxtCb_04x_w_kao1,
-    player_asset_pxtCb_04y_w_kao1, player_asset_pxtCb_05a_w_kao1, player_asset_pxtCb_05b_w_kao1, player_asset_pxtCb_05c_w_kao1,
-    player_asset_pxtCb_05d_w_kao1, player_asset_pxtCb_05e_w_kao1, player_asset_pxtCb_05f_w_kao1, player_asset_pxtCb_05g_w_kao1,
-    player_asset_pxtCb_05h_w_kao1, player_asset_pxtCb_05i_w_kao1, player_asset_pxtCb_05j_w_kao1, player_asset_pxtCb_05k_w_kao1,
-    player_asset_pxtCb_05l_w_kao1, player_asset_pxtCb_05m_w_kao1, player_asset_pxtCb_05n_w_kao1, player_asset_pxtCb_05o_w_kao1,
-    player_asset_pxtCb_05p_w_kao1, player_asset_pxtCb_05q_w_kao1, player_asset_pxtCb_05r_w_kao1, player_asset_pxtCb_05s_w_kao1,
-    player_asset_pxtCb_05t_w_kao1, player_asset_pxtCb_05u_w_kao1, player_asset_pxtCb_05v_w_kao1, player_asset_pxtCb_05w_w_kao1,
-    player_asset_pxtCb_05x_w_kao1, player_asset_pxtCb_05y_w_kao1, player_asset_pxtCt_01a_w_te1, player_asset_pxtCt_01b_w_te1,
-    player_asset_pxtCt_01c_w_te1, player_asset_pxtCt_01d_w_te1, player_asset_pxtCt_01e_w_te1, player_asset_pxtCt_01f_w_te1,
-    player_asset_pxtCt_01g_w_te1, player_asset_pxtCt_01h_w_te1, player_asset_pxtCt_01i_w_te1, player_asset_pxtCt_01j_w_te1,
-    player_asset_pxtCt_01k_w_te1, player_asset_pxtCt_01l_w_te1, player_asset_pxtCt_01m_w_te1, player_asset_pxtCt_01n_w_te1,
-    player_asset_pxtCt_01o_w_te1, player_asset_pxtCt_01p_w_te1, player_asset_pxtCt_01q_w_te1, player_asset_pxtCt_01r_w_te1,
-    player_asset_pxtCt_01s_w_te1, player_asset_pxtCt_01t_w_te1, player_asset_pxtCt_01u_w_te1, player_asset_pxtCt_01v_w_te1,
-    player_asset_pxtCt_01w_w_te1, player_asset_pxtCt_01x_w_te1, player_asset_pxtCt_01y_w_te1, player_asset_pxtZc_01a_t_core,
-    player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core,
-    player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
-    player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
+    player_asset_pxtCb_01a_w_huku1, player_asset_pxtCb_01a_w_huku2, player_asset_pxtCb_01a_w_huku3,
+    player_asset_pxtCb_01a_w_kao1,  player_asset_pxtCb_01a_w_kao2,  player_asset_pxtCb_01b_w_huku1,
+    player_asset_pxtCb_01b_w_huku2, player_asset_pxtCb_01b_w_huku3, player_asset_pxtCb_01b_w_kao1,
+    player_asset_pxtCb_01b_w_kao2,  player_asset_pxtCb_01c_w_huku1, player_asset_pxtCb_01c_w_huku2,
+    player_asset_pxtCb_01c_w_huku3, player_asset_pxtCb_01c_w_kao1,  player_asset_pxtCb_01c_w_kao2,
+    player_asset_pxtCb_01d_w_huku1, player_asset_pxtCb_01d_w_huku2, player_asset_pxtCb_01d_w_huku3,
+    player_asset_pxtCb_01d_w_kao1,  player_asset_pxtCb_01d_w_kao2,  player_asset_pxtCb_01e_w_huku1,
+    player_asset_pxtCb_01e_w_huku2, player_asset_pxtCb_01e_w_huku3, player_asset_pxtCb_01e_w_kao1,
+    player_asset_pxtCb_01e_w_kao2,  player_asset_pxtCb_01f_w_huku1, player_asset_pxtCb_01f_w_huku2,
+    player_asset_pxtCb_01f_w_huku3, player_asset_pxtCb_01f_w_kao1,  player_asset_pxtCb_01f_w_kao2,
+    player_asset_pxtCb_01g_w_huku1, player_asset_pxtCb_01g_w_huku2, player_asset_pxtCb_01g_w_huku3,
+    player_asset_pxtCb_01g_w_kao1,  player_asset_pxtCb_01g_w_kao2,  player_asset_pxtCb_01h_w_huku1,
+    player_asset_pxtCb_01h_w_huku2, player_asset_pxtCb_01h_w_huku3, player_asset_pxtCb_01h_w_kao1,
+    player_asset_pxtCb_01h_w_kao2,  player_asset_pxtCb_01i_w_huku1, player_asset_pxtCb_01i_w_huku2,
+    player_asset_pxtCb_01i_w_huku3, player_asset_pxtCb_01i_w_kao1,  player_asset_pxtCb_01i_w_kao2,
+    player_asset_pxtCb_01j_w_huku1, player_asset_pxtCb_01j_w_huku2, player_asset_pxtCb_01j_w_huku3,
+    player_asset_pxtCb_01j_w_kao1,  player_asset_pxtCb_01j_w_kao2,  player_asset_pxtCb_01k_w_huku1,
+    player_asset_pxtCb_01k_w_huku2, player_asset_pxtCb_01k_w_huku3, player_asset_pxtCb_01k_w_kao1,
+    player_asset_pxtCb_01k_w_kao2,  player_asset_pxtCb_01l_w_huku1, player_asset_pxtCb_01l_w_huku2,
+    player_asset_pxtCb_01l_w_huku3, player_asset_pxtCb_01l_w_kao1,  player_asset_pxtCb_01l_w_kao2,
+    player_asset_pxtCb_01m_w_huku1, player_asset_pxtCb_01m_w_huku2, player_asset_pxtCb_01m_w_huku3,
+    player_asset_pxtCb_01m_w_kao1,  player_asset_pxtCb_01m_w_kao2,  player_asset_pxtCb_01n_w_huku1,
+    player_asset_pxtCb_01n_w_huku2, player_asset_pxtCb_01n_w_huku3, player_asset_pxtCb_01n_w_kao1,
+    player_asset_pxtCb_01n_w_kao2,  player_asset_pxtCb_01o_w_huku1, player_asset_pxtCb_01o_w_huku2,
+    player_asset_pxtCb_01o_w_huku3, player_asset_pxtCb_01o_w_kao1,  player_asset_pxtCb_01o_w_kao2,
+    player_asset_pxtCb_01p_w_huku1, player_asset_pxtCb_01p_w_huku2, player_asset_pxtCb_01p_w_huku3,
+    player_asset_pxtCb_01p_w_kao1,  player_asset_pxtCb_01p_w_kao2,  player_asset_pxtCb_01q_w_huku1,
+    player_asset_pxtCb_01q_w_huku2, player_asset_pxtCb_01q_w_huku3, player_asset_pxtCb_01q_w_kao1,
+    player_asset_pxtCb_01q_w_kao2,  player_asset_pxtCb_01r_w_huku1, player_asset_pxtCb_01r_w_huku2,
+    player_asset_pxtCb_01r_w_huku3, player_asset_pxtCb_01r_w_kao1,  player_asset_pxtCb_01r_w_kao2,
+    player_asset_pxtCb_01s_w_huku1, player_asset_pxtCb_01s_w_huku2, player_asset_pxtCb_01s_w_huku3,
+    player_asset_pxtCb_01s_w_kao1,  player_asset_pxtCb_01s_w_kao2,  player_asset_pxtCb_01t_w_huku1,
+    player_asset_pxtCb_01t_w_huku2, player_asset_pxtCb_01t_w_huku3, player_asset_pxtCb_01t_w_kao1,
+    player_asset_pxtCb_01t_w_kao2,  player_asset_pxtCb_01u_w_huku1, player_asset_pxtCb_01u_w_huku2,
+    player_asset_pxtCb_01u_w_huku3, player_asset_pxtCb_01u_w_kao1,  player_asset_pxtCb_01u_w_kao2,
+    player_asset_pxtCb_01v_w_huku1, player_asset_pxtCb_01v_w_huku2, player_asset_pxtCb_01v_w_huku3,
+    player_asset_pxtCb_01v_w_kao1,  player_asset_pxtCb_01v_w_kao2,  player_asset_pxtCb_01w_w_huku1,
+    player_asset_pxtCb_01w_w_huku2, player_asset_pxtCb_01w_w_huku3, player_asset_pxtCb_01w_w_kao1,
+    player_asset_pxtCb_01w_w_kao2,  player_asset_pxtCb_01x_w_huku1, player_asset_pxtCb_01x_w_huku2,
+    player_asset_pxtCb_01x_w_huku3, player_asset_pxtCb_01x_w_kao1,  player_asset_pxtCb_01x_w_kao2,
+    player_asset_pxtCb_01y_w_huku1, player_asset_pxtCb_01y_w_huku2, player_asset_pxtCb_01y_w_huku3,
+    player_asset_pxtCb_01y_w_kao1,  player_asset_pxtCb_01y_w_kao2,  player_asset_pxtCb_02a_w_kao1,
+    player_asset_pxtCb_02a_w_kao2,  player_asset_pxtCb_02b_w_kao1,  player_asset_pxtCb_02b_w_kao2,
+    player_asset_pxtCb_02c_w_kao1,  player_asset_pxtCb_02c_w_kao2,  player_asset_pxtCb_02d_w_kao1,
+    player_asset_pxtCb_02d_w_kao2,  player_asset_pxtCb_02e_w_kao1,  player_asset_pxtCb_02e_w_kao2,
+    player_asset_pxtCb_02f_w_kao1,  player_asset_pxtCb_02f_w_kao2,  player_asset_pxtCb_02g_w_kao1,
+    player_asset_pxtCb_02g_w_kao2,  player_asset_pxtCb_02h_w_kao1,  player_asset_pxtCb_02h_w_kao2,
+    player_asset_pxtCb_02i_w_kao1,  player_asset_pxtCb_02i_w_kao2,  player_asset_pxtCb_02j_w_kao1,
+    player_asset_pxtCb_02j_w_kao2,  player_asset_pxtCb_02k_w_kao1,  player_asset_pxtCb_02k_w_kao2,
+    player_asset_pxtCb_02l_w_kao1,  player_asset_pxtCb_02l_w_kao2,  player_asset_pxtCb_02m_w_kao1,
+    player_asset_pxtCb_02m_w_kao2,  player_asset_pxtCb_02n_w_kao1,  player_asset_pxtCb_02n_w_kao2,
+    player_asset_pxtCb_02o_w_kao1,  player_asset_pxtCb_02o_w_kao2,  player_asset_pxtCb_02p_w_kao1,
+    player_asset_pxtCb_02p_w_kao2,  player_asset_pxtCb_02q_w_kao1,  player_asset_pxtCb_02q_w_kao2,
+    player_asset_pxtCb_02r_w_kao1,  player_asset_pxtCb_02r_w_kao2,  player_asset_pxtCb_02s_w_kao1,
+    player_asset_pxtCb_02s_w_kao2,  player_asset_pxtCb_02t_w_kao1,  player_asset_pxtCb_02t_w_kao2,
+    player_asset_pxtCb_02u_w_kao1,  player_asset_pxtCb_02u_w_kao2,  player_asset_pxtCb_02v_w_kao1,
+    player_asset_pxtCb_02v_w_kao2,  player_asset_pxtCb_02w_w_kao1,  player_asset_pxtCb_02w_w_kao2,
+    player_asset_pxtCb_02x_w_kao1,  player_asset_pxtCb_02x_w_kao2,  player_asset_pxtCb_02y_w_kao1,
+    player_asset_pxtCb_02y_w_kao2,  player_asset_pxtCb_03a_w_kao1,  player_asset_pxtCb_03b_w_kao1,
+    player_asset_pxtCb_03c_w_kao1,  player_asset_pxtCb_03d_w_kao1,  player_asset_pxtCb_03e_w_kao1,
+    player_asset_pxtCb_03f_w_kao1,  player_asset_pxtCb_03g_w_kao1,  player_asset_pxtCb_03h_w_kao1,
+    player_asset_pxtCb_03i_w_kao1,  player_asset_pxtCb_03j_w_kao1,  player_asset_pxtCb_03k_w_kao1,
+    player_asset_pxtCb_03l_w_kao1,  player_asset_pxtCb_03m_w_kao1,  player_asset_pxtCb_03n_w_kao1,
+    player_asset_pxtCb_03o_w_kao1,  player_asset_pxtCb_03p_w_kao1,  player_asset_pxtCb_03q_w_kao1,
+    player_asset_pxtCb_03r_w_kao1,  player_asset_pxtCb_03s_w_kao1,  player_asset_pxtCb_03t_w_kao1,
+    player_asset_pxtCb_03u_w_kao1,  player_asset_pxtCb_03v_w_kao1,  player_asset_pxtCb_03w_w_kao1,
+    player_asset_pxtCb_03x_w_kao1,  player_asset_pxtCb_03y_w_kao1,  player_asset_pxtCb_04a_w_kao1,
+    player_asset_pxtCb_04b_w_kao1,  player_asset_pxtCb_04c_w_kao1,  player_asset_pxtCb_04d_w_kao1,
+    player_asset_pxtCb_04e_w_kao1,  player_asset_pxtCb_04f_w_kao1,  player_asset_pxtCb_04g_w_kao1,
+    player_asset_pxtCb_04h_w_kao1,  player_asset_pxtCb_04i_w_kao1,  player_asset_pxtCb_04j_w_kao1,
+    player_asset_pxtCb_04k_w_kao1,  player_asset_pxtCb_04l_w_kao1,  player_asset_pxtCb_04m_w_kao1,
+    player_asset_pxtCb_04n_w_kao1,  player_asset_pxtCb_04o_w_kao1,  player_asset_pxtCb_04p_w_kao1,
+    player_asset_pxtCb_04q_w_kao1,  player_asset_pxtCb_04r_w_kao1,  player_asset_pxtCb_04s_w_kao1,
+    player_asset_pxtCb_04t_w_kao1,  player_asset_pxtCb_04u_w_kao1,  player_asset_pxtCb_04v_w_kao1,
+    player_asset_pxtCb_04w_w_kao1,  player_asset_pxtCb_04x_w_kao1,  player_asset_pxtCb_04y_w_kao1,
+    player_asset_pxtCb_05a_w_kao1,  player_asset_pxtCb_05b_w_kao1,  player_asset_pxtCb_05c_w_kao1,
+    player_asset_pxtCb_05d_w_kao1,  player_asset_pxtCb_05e_w_kao1,  player_asset_pxtCb_05f_w_kao1,
+    player_asset_pxtCb_05g_w_kao1,  player_asset_pxtCb_05h_w_kao1,  player_asset_pxtCb_05i_w_kao1,
+    player_asset_pxtCb_05j_w_kao1,  player_asset_pxtCb_05k_w_kao1,  player_asset_pxtCb_05l_w_kao1,
+    player_asset_pxtCb_05m_w_kao1,  player_asset_pxtCb_05n_w_kao1,  player_asset_pxtCb_05o_w_kao1,
+    player_asset_pxtCb_05p_w_kao1,  player_asset_pxtCb_05q_w_kao1,  player_asset_pxtCb_05r_w_kao1,
+    player_asset_pxtCb_05s_w_kao1,  player_asset_pxtCb_05t_w_kao1,  player_asset_pxtCb_05u_w_kao1,
+    player_asset_pxtCb_05v_w_kao1,  player_asset_pxtCb_05w_w_kao1,  player_asset_pxtCb_05x_w_kao1,
+    player_asset_pxtCb_05y_w_kao1,  player_asset_pxtCt_01a_w_te1,   player_asset_pxtCt_01b_w_te1,
+    player_asset_pxtCt_01c_w_te1,   player_asset_pxtCt_01d_w_te1,   player_asset_pxtCt_01e_w_te1,
+    player_asset_pxtCt_01f_w_te1,   player_asset_pxtCt_01g_w_te1,   player_asset_pxtCt_01h_w_te1,
+    player_asset_pxtCt_01i_w_te1,   player_asset_pxtCt_01j_w_te1,   player_asset_pxtCt_01k_w_te1,
+    player_asset_pxtCt_01l_w_te1,   player_asset_pxtCt_01m_w_te1,   player_asset_pxtCt_01n_w_te1,
+    player_asset_pxtCt_01o_w_te1,   player_asset_pxtCt_01p_w_te1,   player_asset_pxtCt_01q_w_te1,
+    player_asset_pxtCt_01r_w_te1,   player_asset_pxtCt_01s_w_te1,   player_asset_pxtCt_01t_w_te1,
+    player_asset_pxtCt_01u_w_te1,   player_asset_pxtCt_01v_w_te1,   player_asset_pxtCt_01w_w_te1,
+    player_asset_pxtCt_01x_w_te1,   player_asset_pxtCt_01y_w_te1,   player_asset_pxtZc_01a_t_core,
+    player_asset_pxtZc_01b_t_core,  player_asset_pxtZc_01c_t_core,  player_asset_pxtZc_01d_t_core,
+    player_asset_pxtZc_01e_t_core,  player_asset_pxtZc_01f_t_core,  player_asset_pxtZc_01g_t_core,
+    player_asset_pxtZc_01h_t_core,  player_asset_pxtZc_01i_t_core,  player_asset_pxtZc_01j_t_core,
+    player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_pld_archive_texture_names[208] = {
-    player_asset_pxtDb_01z_w_hair, player_asset_pxtDb_01z_w_hel1, player_asset_pxtDb_01z_w_hg1, player_asset_pxtDb_01z_w_hgg1,
-    player_asset_pxtDb_01z_w_huku1, player_asset_pxtDb_01z_w_huku2, player_asset_pxtDb_01z_w_huku3, player_asset_pxtDb_02z_w_hair,
-    player_asset_pxtDb_02z_w_hel1, player_asset_pxtDb_02z_w_hg1, player_asset_pxtDb_02z_w_hgg1, player_asset_pxtDb_02z_w_huku1,
-    player_asset_pxtDb_02z_w_huku2, player_asset_pxtDb_02z_w_huku3, player_asset_pxtDb_03z_w_hair, player_asset_pxtDb_03z_w_hel1,
-    player_asset_pxtDb_03z_w_hg1, player_asset_pxtDb_03z_w_hgg1, player_asset_pxtDb_03z_w_huku1, player_asset_pxtDb_03z_w_huku2,
-    player_asset_pxtDb_03z_w_huku3, player_asset_pxtDb_04z_w_hair, player_asset_pxtDb_04z_w_hel1, player_asset_pxtDb_04z_w_hg1,
-    player_asset_pxtDb_04z_w_hgg1, player_asset_pxtDb_04z_w_huku1, player_asset_pxtDb_04z_w_huku2, player_asset_pxtDb_04z_w_huku3,
-    player_asset_pxtDb_05z_w_hair, player_asset_pxtDb_05z_w_hel1, player_asset_pxtDb_05z_w_hg1, player_asset_pxtDb_05z_w_hgg1,
-    player_asset_pxtDb_05z_w_huku1, player_asset_pxtDb_05z_w_huku2, player_asset_pxtDb_05z_w_huku3, player_asset_pxtDb_06z_w_hair,
-    player_asset_pxtDb_06z_w_hel1, player_asset_pxtDb_06z_w_hg1, player_asset_pxtDb_06z_w_hgg1, player_asset_pxtDb_06z_w_huku1,
-    player_asset_pxtDb_06z_w_huku2, player_asset_pxtDb_06z_w_huku3, player_asset_pxtDb_07z_w_hair, player_asset_pxtDb_07z_w_hel1,
-    player_asset_pxtDb_07z_w_hg1, player_asset_pxtDb_07z_w_hgg1, player_asset_pxtDb_07z_w_huku1, player_asset_pxtDb_07z_w_huku2,
-    player_asset_pxtDb_07z_w_huku3, player_asset_pxtDb_08z_w_hair, player_asset_pxtDb_08z_w_hel1, player_asset_pxtDb_08z_w_hg1,
-    player_asset_pxtDb_08z_w_hgg1, player_asset_pxtDb_08z_w_huku1, player_asset_pxtDb_08z_w_huku2, player_asset_pxtDb_08z_w_huku3,
-    player_asset_pxtDb_09z_w_hair, player_asset_pxtDb_09z_w_hel1, player_asset_pxtDb_09z_w_hg1, player_asset_pxtDb_09z_w_hgg1,
-    player_asset_pxtDb_09z_w_huku1, player_asset_pxtDb_09z_w_huku2, player_asset_pxtDb_09z_w_huku3, player_asset_pxtDb_10z_w_hair,
-    player_asset_pxtDb_10z_w_hel1, player_asset_pxtDb_10z_w_hg1, player_asset_pxtDb_10z_w_hgg1, player_asset_pxtDb_10z_w_huku1,
-    player_asset_pxtDb_10z_w_huku2, player_asset_pxtDb_10z_w_huku3, player_asset_pxtDb_11z_w_hair, player_asset_pxtDb_11z_w_hel1,
-    player_asset_pxtDb_11z_w_hg1, player_asset_pxtDb_11z_w_hgg1, player_asset_pxtDb_11z_w_huku1, player_asset_pxtDb_11z_w_huku2,
-    player_asset_pxtDb_11z_w_huku3, player_asset_pxtDb_12z_w_hair, player_asset_pxtDb_12z_w_hel1, player_asset_pxtDb_12z_w_hg1,
-    player_asset_pxtDb_12z_w_hgg1, player_asset_pxtDb_12z_w_huku1, player_asset_pxtDb_12z_w_huku2, player_asset_pxtDb_12z_w_huku3,
-    player_asset_pxtDb_13z_w_hair, player_asset_pxtDb_13z_w_hel1, player_asset_pxtDb_13z_w_hg1, player_asset_pxtDb_13z_w_hgg1,
-    player_asset_pxtDb_13z_w_huku1, player_asset_pxtDb_13z_w_huku2, player_asset_pxtDb_13z_w_huku3, player_asset_pxtDb_14z_w_hair,
-    player_asset_pxtDb_14z_w_hel1, player_asset_pxtDb_14z_w_hg1, player_asset_pxtDb_14z_w_hgg1, player_asset_pxtDb_14z_w_huku1,
-    player_asset_pxtDb_14z_w_huku2, player_asset_pxtDb_14z_w_huku3, player_asset_pxtDb_15z_w_hair, player_asset_pxtDb_15z_w_hel1,
-    player_asset_pxtDb_15z_w_hg1, player_asset_pxtDb_15z_w_hgg1, player_asset_pxtDb_15z_w_huku1, player_asset_pxtDb_15z_w_huku2,
-    player_asset_pxtDb_15z_w_huku3, player_asset_pxtDb_16z_w_hair, player_asset_pxtDb_16z_w_hel1, player_asset_pxtDb_16z_w_hg1,
-    player_asset_pxtDb_16z_w_hgg1, player_asset_pxtDb_16z_w_huku1, player_asset_pxtDb_16z_w_huku2, player_asset_pxtDb_16z_w_huku3,
-    player_asset_pxtDb_17z_w_hair, player_asset_pxtDb_17z_w_hel1, player_asset_pxtDb_17z_w_hg1, player_asset_pxtDb_17z_w_hgg1,
-    player_asset_pxtDb_17z_w_huku1, player_asset_pxtDb_17z_w_huku2, player_asset_pxtDb_17z_w_huku3, player_asset_pxtDb_18z_w_hair,
-    player_asset_pxtDb_18z_w_hel1, player_asset_pxtDb_18z_w_hg1, player_asset_pxtDb_18z_w_hgg1, player_asset_pxtDb_18z_w_huku1,
-    player_asset_pxtDb_18z_w_huku2, player_asset_pxtDb_18z_w_huku3, player_asset_pxtDf_01a_w_kao1, player_asset_pxtDf_01a_w_mimi1,
-    player_asset_pxtDf_01b_w_kao1, player_asset_pxtDf_01b_w_mimi1, player_asset_pxtDf_01c_w_kao1, player_asset_pxtDf_01c_w_mimi1,
-    player_asset_pxtDf_01d_w_kao1, player_asset_pxtDf_01d_w_mimi1, player_asset_pxtDf_02a_w_kao1, player_asset_pxtDf_02a_w_mimi1,
-    player_asset_pxtDf_02b_w_kao1, player_asset_pxtDf_02b_w_mimi1, player_asset_pxtDf_02c_w_kao1, player_asset_pxtDf_02c_w_mimi1,
-    player_asset_pxtDf_02d_w_kao1, player_asset_pxtDf_02d_w_mimi1, player_asset_pxtDf_03a_w_kao1, player_asset_pxtDf_03a_w_mimi1,
-    player_asset_pxtDf_03b_w_kao1, player_asset_pxtDf_03b_w_mimi1, player_asset_pxtDf_03c_w_kao1, player_asset_pxtDf_03c_w_mimi1,
-    player_asset_pxtDf_03d_w_kao1, player_asset_pxtDf_03d_w_mimi1, player_asset_pxtDf_04a_w_kao1, player_asset_pxtDf_04a_w_mimi1,
-    player_asset_pxtDf_04b_w_kao1, player_asset_pxtDf_04b_w_mimi1, player_asset_pxtDf_04c_w_kao1, player_asset_pxtDf_04c_w_mimi1,
-    player_asset_pxtDf_04d_w_kao1, player_asset_pxtDf_04d_w_mimi1, player_asset_pxtDf_05a_w_kao1, player_asset_pxtDf_05a_w_mimi1,
-    player_asset_pxtDf_05b_w_kao1, player_asset_pxtDf_05b_w_mimi1, player_asset_pxtDf_05c_w_kao1, player_asset_pxtDf_05c_w_mimi1,
-    player_asset_pxtDf_05d_w_kao1, player_asset_pxtDf_05d_w_mimi1, player_asset_pxtDh_01z_w_kami1, player_asset_pxtDh_01z_w_kami2,
-    player_asset_pxtDh_02z_w_kami1, player_asset_pxtDh_04z_w_kami1, player_asset_pxtDh_05z_w_kami1, player_asset_pxtDh_06z_w_glass,
-    player_asset_pxtDh_07z_w_kami1, player_asset_pxtDh_07z_w_kami2, player_asset_pxtDh_08z_w_kami01, player_asset_pxtDh_08z_w_kami02,
-    player_asset_pxtDh_09z_w_kami1, player_asset_pxtDh_09z_w_kami2, player_asset_pxtDh_09z_w_kami3, player_asset_pxtDt_01z_w_te1,
-    player_asset_pxtDt_02z_w_te1, player_asset_pxtDt_03z_w_te1, player_asset_pxtDt_04z_w_te1, player_asset_pxtDt_05z_w_te1,
-    player_asset_pxtDt_06z_w_te1, player_asset_pxtDt_07z_w_te1, player_asset_pxtDt_08z_w_te1, player_asset_pxtDt_09z_w_te1,
-    player_asset_pxtDt_10z_w_te1, player_asset_pxtDt_11z_w_te1, player_asset_pxtDt_12z_w_te1, player_asset_pxtDt_13z_w_te1,
-    player_asset_pxtDt_14z_w_te1, player_asset_pxtDt_15z_w_te1, player_asset_pxtDt_16z_w_te1, player_asset_pxtDt_17z_w_te1,
-    player_asset_pxtDt_18z_w_te1, player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core,
-    player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core,
-    player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core, player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
+    player_asset_pxtDb_01z_w_hair,   player_asset_pxtDb_01z_w_hel1,   player_asset_pxtDb_01z_w_hg1,
+    player_asset_pxtDb_01z_w_hgg1,   player_asset_pxtDb_01z_w_huku1,  player_asset_pxtDb_01z_w_huku2,
+    player_asset_pxtDb_01z_w_huku3,  player_asset_pxtDb_02z_w_hair,   player_asset_pxtDb_02z_w_hel1,
+    player_asset_pxtDb_02z_w_hg1,    player_asset_pxtDb_02z_w_hgg1,   player_asset_pxtDb_02z_w_huku1,
+    player_asset_pxtDb_02z_w_huku2,  player_asset_pxtDb_02z_w_huku3,  player_asset_pxtDb_03z_w_hair,
+    player_asset_pxtDb_03z_w_hel1,   player_asset_pxtDb_03z_w_hg1,    player_asset_pxtDb_03z_w_hgg1,
+    player_asset_pxtDb_03z_w_huku1,  player_asset_pxtDb_03z_w_huku2,  player_asset_pxtDb_03z_w_huku3,
+    player_asset_pxtDb_04z_w_hair,   player_asset_pxtDb_04z_w_hel1,   player_asset_pxtDb_04z_w_hg1,
+    player_asset_pxtDb_04z_w_hgg1,   player_asset_pxtDb_04z_w_huku1,  player_asset_pxtDb_04z_w_huku2,
+    player_asset_pxtDb_04z_w_huku3,  player_asset_pxtDb_05z_w_hair,   player_asset_pxtDb_05z_w_hel1,
+    player_asset_pxtDb_05z_w_hg1,    player_asset_pxtDb_05z_w_hgg1,   player_asset_pxtDb_05z_w_huku1,
+    player_asset_pxtDb_05z_w_huku2,  player_asset_pxtDb_05z_w_huku3,  player_asset_pxtDb_06z_w_hair,
+    player_asset_pxtDb_06z_w_hel1,   player_asset_pxtDb_06z_w_hg1,    player_asset_pxtDb_06z_w_hgg1,
+    player_asset_pxtDb_06z_w_huku1,  player_asset_pxtDb_06z_w_huku2,  player_asset_pxtDb_06z_w_huku3,
+    player_asset_pxtDb_07z_w_hair,   player_asset_pxtDb_07z_w_hel1,   player_asset_pxtDb_07z_w_hg1,
+    player_asset_pxtDb_07z_w_hgg1,   player_asset_pxtDb_07z_w_huku1,  player_asset_pxtDb_07z_w_huku2,
+    player_asset_pxtDb_07z_w_huku3,  player_asset_pxtDb_08z_w_hair,   player_asset_pxtDb_08z_w_hel1,
+    player_asset_pxtDb_08z_w_hg1,    player_asset_pxtDb_08z_w_hgg1,   player_asset_pxtDb_08z_w_huku1,
+    player_asset_pxtDb_08z_w_huku2,  player_asset_pxtDb_08z_w_huku3,  player_asset_pxtDb_09z_w_hair,
+    player_asset_pxtDb_09z_w_hel1,   player_asset_pxtDb_09z_w_hg1,    player_asset_pxtDb_09z_w_hgg1,
+    player_asset_pxtDb_09z_w_huku1,  player_asset_pxtDb_09z_w_huku2,  player_asset_pxtDb_09z_w_huku3,
+    player_asset_pxtDb_10z_w_hair,   player_asset_pxtDb_10z_w_hel1,   player_asset_pxtDb_10z_w_hg1,
+    player_asset_pxtDb_10z_w_hgg1,   player_asset_pxtDb_10z_w_huku1,  player_asset_pxtDb_10z_w_huku2,
+    player_asset_pxtDb_10z_w_huku3,  player_asset_pxtDb_11z_w_hair,   player_asset_pxtDb_11z_w_hel1,
+    player_asset_pxtDb_11z_w_hg1,    player_asset_pxtDb_11z_w_hgg1,   player_asset_pxtDb_11z_w_huku1,
+    player_asset_pxtDb_11z_w_huku2,  player_asset_pxtDb_11z_w_huku3,  player_asset_pxtDb_12z_w_hair,
+    player_asset_pxtDb_12z_w_hel1,   player_asset_pxtDb_12z_w_hg1,    player_asset_pxtDb_12z_w_hgg1,
+    player_asset_pxtDb_12z_w_huku1,  player_asset_pxtDb_12z_w_huku2,  player_asset_pxtDb_12z_w_huku3,
+    player_asset_pxtDb_13z_w_hair,   player_asset_pxtDb_13z_w_hel1,   player_asset_pxtDb_13z_w_hg1,
+    player_asset_pxtDb_13z_w_hgg1,   player_asset_pxtDb_13z_w_huku1,  player_asset_pxtDb_13z_w_huku2,
+    player_asset_pxtDb_13z_w_huku3,  player_asset_pxtDb_14z_w_hair,   player_asset_pxtDb_14z_w_hel1,
+    player_asset_pxtDb_14z_w_hg1,    player_asset_pxtDb_14z_w_hgg1,   player_asset_pxtDb_14z_w_huku1,
+    player_asset_pxtDb_14z_w_huku2,  player_asset_pxtDb_14z_w_huku3,  player_asset_pxtDb_15z_w_hair,
+    player_asset_pxtDb_15z_w_hel1,   player_asset_pxtDb_15z_w_hg1,    player_asset_pxtDb_15z_w_hgg1,
+    player_asset_pxtDb_15z_w_huku1,  player_asset_pxtDb_15z_w_huku2,  player_asset_pxtDb_15z_w_huku3,
+    player_asset_pxtDb_16z_w_hair,   player_asset_pxtDb_16z_w_hel1,   player_asset_pxtDb_16z_w_hg1,
+    player_asset_pxtDb_16z_w_hgg1,   player_asset_pxtDb_16z_w_huku1,  player_asset_pxtDb_16z_w_huku2,
+    player_asset_pxtDb_16z_w_huku3,  player_asset_pxtDb_17z_w_hair,   player_asset_pxtDb_17z_w_hel1,
+    player_asset_pxtDb_17z_w_hg1,    player_asset_pxtDb_17z_w_hgg1,   player_asset_pxtDb_17z_w_huku1,
+    player_asset_pxtDb_17z_w_huku2,  player_asset_pxtDb_17z_w_huku3,  player_asset_pxtDb_18z_w_hair,
+    player_asset_pxtDb_18z_w_hel1,   player_asset_pxtDb_18z_w_hg1,    player_asset_pxtDb_18z_w_hgg1,
+    player_asset_pxtDb_18z_w_huku1,  player_asset_pxtDb_18z_w_huku2,  player_asset_pxtDb_18z_w_huku3,
+    player_asset_pxtDf_01a_w_kao1,   player_asset_pxtDf_01a_w_mimi1,  player_asset_pxtDf_01b_w_kao1,
+    player_asset_pxtDf_01b_w_mimi1,  player_asset_pxtDf_01c_w_kao1,   player_asset_pxtDf_01c_w_mimi1,
+    player_asset_pxtDf_01d_w_kao1,   player_asset_pxtDf_01d_w_mimi1,  player_asset_pxtDf_02a_w_kao1,
+    player_asset_pxtDf_02a_w_mimi1,  player_asset_pxtDf_02b_w_kao1,   player_asset_pxtDf_02b_w_mimi1,
+    player_asset_pxtDf_02c_w_kao1,   player_asset_pxtDf_02c_w_mimi1,  player_asset_pxtDf_02d_w_kao1,
+    player_asset_pxtDf_02d_w_mimi1,  player_asset_pxtDf_03a_w_kao1,   player_asset_pxtDf_03a_w_mimi1,
+    player_asset_pxtDf_03b_w_kao1,   player_asset_pxtDf_03b_w_mimi1,  player_asset_pxtDf_03c_w_kao1,
+    player_asset_pxtDf_03c_w_mimi1,  player_asset_pxtDf_03d_w_kao1,   player_asset_pxtDf_03d_w_mimi1,
+    player_asset_pxtDf_04a_w_kao1,   player_asset_pxtDf_04a_w_mimi1,  player_asset_pxtDf_04b_w_kao1,
+    player_asset_pxtDf_04b_w_mimi1,  player_asset_pxtDf_04c_w_kao1,   player_asset_pxtDf_04c_w_mimi1,
+    player_asset_pxtDf_04d_w_kao1,   player_asset_pxtDf_04d_w_mimi1,  player_asset_pxtDf_05a_w_kao1,
+    player_asset_pxtDf_05a_w_mimi1,  player_asset_pxtDf_05b_w_kao1,   player_asset_pxtDf_05b_w_mimi1,
+    player_asset_pxtDf_05c_w_kao1,   player_asset_pxtDf_05c_w_mimi1,  player_asset_pxtDf_05d_w_kao1,
+    player_asset_pxtDf_05d_w_mimi1,  player_asset_pxtDh_01z_w_kami1,  player_asset_pxtDh_01z_w_kami2,
+    player_asset_pxtDh_02z_w_kami1,  player_asset_pxtDh_04z_w_kami1,  player_asset_pxtDh_05z_w_kami1,
+    player_asset_pxtDh_06z_w_glass,  player_asset_pxtDh_07z_w_kami1,  player_asset_pxtDh_07z_w_kami2,
+    player_asset_pxtDh_08z_w_kami01, player_asset_pxtDh_08z_w_kami02, player_asset_pxtDh_09z_w_kami1,
+    player_asset_pxtDh_09z_w_kami2,  player_asset_pxtDh_09z_w_kami3,  player_asset_pxtDt_01z_w_te1,
+    player_asset_pxtDt_02z_w_te1,    player_asset_pxtDt_03z_w_te1,    player_asset_pxtDt_04z_w_te1,
+    player_asset_pxtDt_05z_w_te1,    player_asset_pxtDt_06z_w_te1,    player_asset_pxtDt_07z_w_te1,
+    player_asset_pxtDt_08z_w_te1,    player_asset_pxtDt_09z_w_te1,    player_asset_pxtDt_10z_w_te1,
+    player_asset_pxtDt_11z_w_te1,    player_asset_pxtDt_12z_w_te1,    player_asset_pxtDt_13z_w_te1,
+    player_asset_pxtDt_14z_w_te1,    player_asset_pxtDt_15z_w_te1,    player_asset_pxtDt_16z_w_te1,
+    player_asset_pxtDt_17z_w_te1,    player_asset_pxtDt_18z_w_te1,    player_asset_pxtZc_01a_t_core,
+    player_asset_pxtZc_01b_t_core,   player_asset_pxtZc_01c_t_core,   player_asset_pxtZc_01d_t_core,
+    player_asset_pxtZc_01e_t_core,   player_asset_pxtZc_01f_t_core,   player_asset_pxtZc_01g_t_core,
+    player_asset_pxtZc_01h_t_core,   player_asset_pxtZc_01i_t_core,   player_asset_pxtZc_01j_t_core,
+    player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_ple_archive_texture_names[311] = {
-    player_asset_pxtEb_01a_w_cam1, player_asset_pxtEb_01a_w_huku1, player_asset_pxtEb_01a_w_huku2, player_asset_pxtEb_01a_w_huku3,
-    player_asset_pxtEb_01a_w_kao1, player_asset_pxtEb_01b_w_cam1, player_asset_pxtEb_01b_w_huku1, player_asset_pxtEb_01b_w_huku2,
-    player_asset_pxtEb_01b_w_huku3, player_asset_pxtEb_01b_w_kao1, player_asset_pxtEb_01c_w_cam1, player_asset_pxtEb_01c_w_huku1,
-    player_asset_pxtEb_01c_w_huku2, player_asset_pxtEb_01c_w_huku3, player_asset_pxtEb_01c_w_kao1, player_asset_pxtEb_01d_w_cam1,
-    player_asset_pxtEb_01d_w_huku1, player_asset_pxtEb_01d_w_huku2, player_asset_pxtEb_01d_w_huku3, player_asset_pxtEb_01d_w_kao1,
-    player_asset_pxtEb_01e_w_cam1, player_asset_pxtEb_01e_w_huku1, player_asset_pxtEb_01e_w_huku2, player_asset_pxtEb_01e_w_huku3,
-    player_asset_pxtEb_01e_w_kao1, player_asset_pxtEb_01f_w_cam1, player_asset_pxtEb_01f_w_huku1, player_asset_pxtEb_01f_w_huku2,
-    player_asset_pxtEb_01f_w_huku3, player_asset_pxtEb_01f_w_kao1, player_asset_pxtEb_01g_w_cam1, player_asset_pxtEb_01g_w_huku1,
-    player_asset_pxtEb_01g_w_huku2, player_asset_pxtEb_01g_w_huku3, player_asset_pxtEb_01g_w_kao1, player_asset_pxtEb_01h_w_cam1,
-    player_asset_pxtEb_01h_w_huku1, player_asset_pxtEb_01h_w_huku2, player_asset_pxtEb_01h_w_huku3, player_asset_pxtEb_01h_w_kao1,
-    player_asset_pxtEb_01i_w_cam1, player_asset_pxtEb_01i_w_huku1, player_asset_pxtEb_01i_w_huku2, player_asset_pxtEb_01i_w_huku3,
-    player_asset_pxtEb_01i_w_kao1, player_asset_pxtEb_01j_w_cam1, player_asset_pxtEb_01j_w_huku1, player_asset_pxtEb_01j_w_huku2,
-    player_asset_pxtEb_01j_w_huku3, player_asset_pxtEb_01j_w_kao1, player_asset_pxtEb_01k_w_cam1, player_asset_pxtEb_01k_w_huku1,
-    player_asset_pxtEb_01k_w_huku2, player_asset_pxtEb_01k_w_huku3, player_asset_pxtEb_01k_w_kao1, player_asset_pxtEb_01l_w_cam1,
-    player_asset_pxtEb_01l_w_huku1, player_asset_pxtEb_01l_w_huku2, player_asset_pxtEb_01l_w_huku3, player_asset_pxtEb_01l_w_kao1,
-    player_asset_pxtEb_01m_w_cam1, player_asset_pxtEb_01m_w_huku1, player_asset_pxtEb_01m_w_huku2, player_asset_pxtEb_01m_w_huku3,
-    player_asset_pxtEb_01m_w_kao1, player_asset_pxtEb_01n_w_cam1, player_asset_pxtEb_01n_w_huku1, player_asset_pxtEb_01n_w_huku2,
-    player_asset_pxtEb_01n_w_huku3, player_asset_pxtEb_01n_w_kao1, player_asset_pxtEb_01o_w_cam1, player_asset_pxtEb_01o_w_huku1,
-    player_asset_pxtEb_01o_w_huku2, player_asset_pxtEb_01o_w_huku3, player_asset_pxtEb_01o_w_kao1, player_asset_pxtEb_01p_w_cam1,
-    player_asset_pxtEb_01p_w_huku1, player_asset_pxtEb_01p_w_huku2, player_asset_pxtEb_01p_w_huku3, player_asset_pxtEb_01p_w_kao1,
-    player_asset_pxtEb_01q_w_cam1, player_asset_pxtEb_01q_w_huku1, player_asset_pxtEb_01q_w_huku2, player_asset_pxtEb_01q_w_huku3,
-    player_asset_pxtEb_01q_w_kao1, player_asset_pxtEb_01r_w_cam1, player_asset_pxtEb_01r_w_huku1, player_asset_pxtEb_01r_w_huku2,
-    player_asset_pxtEb_01r_w_huku3, player_asset_pxtEb_01r_w_kao1, player_asset_pxtEb_01s_w_cam1, player_asset_pxtEb_01s_w_huku1,
-    player_asset_pxtEb_01s_w_huku2, player_asset_pxtEb_01s_w_huku3, player_asset_pxtEb_01s_w_kao1, player_asset_pxtEb_01t_w_cam1,
-    player_asset_pxtEb_01t_w_huku1, player_asset_pxtEb_01t_w_huku2, player_asset_pxtEb_01t_w_huku3, player_asset_pxtEb_01t_w_kao1,
-    player_asset_pxtEb_01u_w_cam1, player_asset_pxtEb_01u_w_huku1, player_asset_pxtEb_01u_w_huku2, player_asset_pxtEb_01u_w_huku3,
-    player_asset_pxtEb_01u_w_kao1, player_asset_pxtEb_01v_w_cam1, player_asset_pxtEb_01v_w_huku1, player_asset_pxtEb_01v_w_huku2,
-    player_asset_pxtEb_01v_w_huku3, player_asset_pxtEb_01v_w_kao1, player_asset_pxtEb_01w_w_cam1, player_asset_pxtEb_01w_w_huku1,
-    player_asset_pxtEb_01w_w_huku2, player_asset_pxtEb_01w_w_huku3, player_asset_pxtEb_01w_w_kao1, player_asset_pxtEb_01x_w_cam1,
-    player_asset_pxtEb_01x_w_huku1, player_asset_pxtEb_01x_w_huku2, player_asset_pxtEb_01x_w_huku3, player_asset_pxtEb_01x_w_kao1,
-    player_asset_pxtEb_01y_w_cam1, player_asset_pxtEb_01y_w_huku1, player_asset_pxtEb_01y_w_huku2, player_asset_pxtEb_01y_w_huku3,
-    player_asset_pxtEb_01y_w_kao1, player_asset_pxtEb_02a_w_kao1, player_asset_pxtEb_02a_w_kao2, player_asset_pxtEb_02b_w_kao1,
-    player_asset_pxtEb_02b_w_kao2, player_asset_pxtEb_02c_w_kao1, player_asset_pxtEb_02c_w_kao2, player_asset_pxtEb_02d_w_kao1,
-    player_asset_pxtEb_02d_w_kao2, player_asset_pxtEb_02e_w_kao1, player_asset_pxtEb_02e_w_kao2, player_asset_pxtEb_02f_w_kao1,
-    player_asset_pxtEb_02f_w_kao2, player_asset_pxtEb_02g_w_kao1, player_asset_pxtEb_02g_w_kao2, player_asset_pxtEb_02h_w_kao1,
-    player_asset_pxtEb_02h_w_kao2, player_asset_pxtEb_02i_w_kao1, player_asset_pxtEb_02i_w_kao2, player_asset_pxtEb_02j_w_kao1,
-    player_asset_pxtEb_02j_w_kao2, player_asset_pxtEb_02k_w_kao1, player_asset_pxtEb_02k_w_kao2, player_asset_pxtEb_02l_w_kao1,
-    player_asset_pxtEb_02l_w_kao2, player_asset_pxtEb_02m_w_kao1, player_asset_pxtEb_02m_w_kao2, player_asset_pxtEb_02n_w_kao1,
-    player_asset_pxtEb_02n_w_kao2, player_asset_pxtEb_02o_w_kao1, player_asset_pxtEb_02o_w_kao2, player_asset_pxtEb_02p_w_kao1,
-    player_asset_pxtEb_02p_w_kao2, player_asset_pxtEb_02q_w_kao1, player_asset_pxtEb_02q_w_kao2, player_asset_pxtEb_02r_w_kao1,
-    player_asset_pxtEb_02r_w_kao2, player_asset_pxtEb_02s_w_kao1, player_asset_pxtEb_02s_w_kao2, player_asset_pxtEb_02t_w_kao1,
-    player_asset_pxtEb_02t_w_kao2, player_asset_pxtEb_02u_w_kao1, player_asset_pxtEb_02u_w_kao2, player_asset_pxtEb_02v_w_kao1,
-    player_asset_pxtEb_02v_w_kao2, player_asset_pxtEb_02w_w_kao1, player_asset_pxtEb_02w_w_kao2, player_asset_pxtEb_02x_w_kao1,
-    player_asset_pxtEb_02x_w_kao2, player_asset_pxtEb_02y_w_kao1, player_asset_pxtEb_02y_w_kao2, player_asset_pxtEb_03a_w_kao1,
-    player_asset_pxtEb_03b_w_kao1, player_asset_pxtEb_03c_w_kao1, player_asset_pxtEb_03d_w_kao1, player_asset_pxtEb_03e_w_kao1,
-    player_asset_pxtEb_03f_w_kao1, player_asset_pxtEb_03g_w_kao1, player_asset_pxtEb_03h_w_kao1, player_asset_pxtEb_03i_w_kao1,
-    player_asset_pxtEb_03j_w_kao1, player_asset_pxtEb_03k_w_kao1, player_asset_pxtEb_03l_w_kao1, player_asset_pxtEb_03m_w_kao1,
-    player_asset_pxtEb_03n_w_kao1, player_asset_pxtEb_03o_w_kao1, player_asset_pxtEb_03p_w_kao1, player_asset_pxtEb_03q_w_kao1,
-    player_asset_pxtEb_03r_w_kao1, player_asset_pxtEb_03s_w_kao1, player_asset_pxtEb_03t_w_kao1, player_asset_pxtEb_03u_w_kao1,
-    player_asset_pxtEb_03v_w_kao1, player_asset_pxtEb_03w_w_kao1, player_asset_pxtEb_03x_w_kao1, player_asset_pxtEb_03y_w_kao1,
-    player_asset_pxtEb_04a_w_kao1, player_asset_pxtEb_04a_w_kao2, player_asset_pxtEb_04b_w_kao1, player_asset_pxtEb_04b_w_kao2,
-    player_asset_pxtEb_04c_w_kao1, player_asset_pxtEb_04c_w_kao2, player_asset_pxtEb_04d_w_kao1, player_asset_pxtEb_04d_w_kao2,
-    player_asset_pxtEb_04e_w_kao1, player_asset_pxtEb_04e_w_kao2, player_asset_pxtEb_04f_w_kao1, player_asset_pxtEb_04f_w_kao2,
-    player_asset_pxtEb_04g_w_kao1, player_asset_pxtEb_04g_w_kao2, player_asset_pxtEb_04h_w_kao1, player_asset_pxtEb_04h_w_kao2,
-    player_asset_pxtEb_04i_w_kao1, player_asset_pxtEb_04i_w_kao2, player_asset_pxtEb_04j_w_kao1, player_asset_pxtEb_04j_w_kao2,
-    player_asset_pxtEb_04k_w_kao1, player_asset_pxtEb_04k_w_kao2, player_asset_pxtEb_04l_w_kao1, player_asset_pxtEb_04l_w_kao2,
-    player_asset_pxtEb_04m_w_kao1, player_asset_pxtEb_04m_w_kao2, player_asset_pxtEb_04n_w_kao1, player_asset_pxtEb_04n_w_kao2,
-    player_asset_pxtEb_04o_w_kao1, player_asset_pxtEb_04o_w_kao2, player_asset_pxtEb_04p_w_kao1, player_asset_pxtEb_04p_w_kao2,
-    player_asset_pxtEb_04q_w_kao1, player_asset_pxtEb_04q_w_kao2, player_asset_pxtEb_04r_w_kao1, player_asset_pxtEb_04r_w_kao2,
-    player_asset_pxtEb_04s_w_kao1, player_asset_pxtEb_04s_w_kao2, player_asset_pxtEb_04t_w_kao1, player_asset_pxtEb_04t_w_kao2,
-    player_asset_pxtEb_04u_w_kao1, player_asset_pxtEb_04u_w_kao2, player_asset_pxtEb_04v_w_kao1, player_asset_pxtEb_04v_w_kao2,
-    player_asset_pxtEb_04w_w_kao1, player_asset_pxtEb_04w_w_kao2, player_asset_pxtEb_04x_w_kao1, player_asset_pxtEb_04x_w_kao2,
-    player_asset_pxtEb_04y_w_kao1, player_asset_pxtEb_04y_w_kao2, player_asset_pxtEb_05a_w_kao1, player_asset_pxtEb_05b_w_kao1,
-    player_asset_pxtEb_05c_w_kao1, player_asset_pxtEb_05d_w_kao1, player_asset_pxtEb_05e_w_kao1, player_asset_pxtEb_05f_w_kao1,
-    player_asset_pxtEb_05g_w_kao1, player_asset_pxtEb_05h_w_kao1, player_asset_pxtEb_05i_w_kao1, player_asset_pxtEb_05j_w_kao1,
-    player_asset_pxtEb_05k_w_kao1, player_asset_pxtEb_05l_w_kao1, player_asset_pxtEb_05m_w_kao1, player_asset_pxtEb_05n_w_kao1,
-    player_asset_pxtEb_05o_w_kao1, player_asset_pxtEb_05p_w_kao1, player_asset_pxtEb_05q_w_kao1, player_asset_pxtEb_05r_w_kao1,
-    player_asset_pxtEb_05s_w_kao1, player_asset_pxtEb_05t_w_kao1, player_asset_pxtEb_05u_w_kao1, player_asset_pxtEb_05v_w_kao1,
-    player_asset_pxtEb_05w_w_kao1, player_asset_pxtEb_05x_w_kao1, player_asset_pxtEb_05y_w_kao1, player_asset_pxtEt_01a_w_te1,
-    player_asset_pxtEt_01b_w_te1, player_asset_pxtEt_01c_w_te1, player_asset_pxtEt_01d_w_te1, player_asset_pxtEt_01e_w_te1,
-    player_asset_pxtEt_01f_w_te1, player_asset_pxtEt_01g_w_te1, player_asset_pxtEt_01h_w_te1, player_asset_pxtEt_01i_w_te1,
-    player_asset_pxtEt_01j_w_te1, player_asset_pxtEt_01k_w_te1, player_asset_pxtEt_01l_w_te1, player_asset_pxtEt_01m_w_te1,
-    player_asset_pxtEt_01n_w_te1, player_asset_pxtEt_01o_w_te1, player_asset_pxtEt_01p_w_te1, player_asset_pxtEt_01q_w_te1,
-    player_asset_pxtEt_01r_w_te1, player_asset_pxtEt_01s_w_te1, player_asset_pxtEt_01t_w_te1, player_asset_pxtEt_01u_w_te1,
-    player_asset_pxtEt_01v_w_te1, player_asset_pxtEt_01w_w_te1, player_asset_pxtEt_01x_w_te1, player_asset_pxtEt_01y_w_te1,
-    player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core,
-    player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core,
-    player_asset_pxtZc_01i_t_core, player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
+    player_asset_pxtEb_01a_w_cam1,  player_asset_pxtEb_01a_w_huku1, player_asset_pxtEb_01a_w_huku2,
+    player_asset_pxtEb_01a_w_huku3, player_asset_pxtEb_01a_w_kao1,  player_asset_pxtEb_01b_w_cam1,
+    player_asset_pxtEb_01b_w_huku1, player_asset_pxtEb_01b_w_huku2, player_asset_pxtEb_01b_w_huku3,
+    player_asset_pxtEb_01b_w_kao1,  player_asset_pxtEb_01c_w_cam1,  player_asset_pxtEb_01c_w_huku1,
+    player_asset_pxtEb_01c_w_huku2, player_asset_pxtEb_01c_w_huku3, player_asset_pxtEb_01c_w_kao1,
+    player_asset_pxtEb_01d_w_cam1,  player_asset_pxtEb_01d_w_huku1, player_asset_pxtEb_01d_w_huku2,
+    player_asset_pxtEb_01d_w_huku3, player_asset_pxtEb_01d_w_kao1,  player_asset_pxtEb_01e_w_cam1,
+    player_asset_pxtEb_01e_w_huku1, player_asset_pxtEb_01e_w_huku2, player_asset_pxtEb_01e_w_huku3,
+    player_asset_pxtEb_01e_w_kao1,  player_asset_pxtEb_01f_w_cam1,  player_asset_pxtEb_01f_w_huku1,
+    player_asset_pxtEb_01f_w_huku2, player_asset_pxtEb_01f_w_huku3, player_asset_pxtEb_01f_w_kao1,
+    player_asset_pxtEb_01g_w_cam1,  player_asset_pxtEb_01g_w_huku1, player_asset_pxtEb_01g_w_huku2,
+    player_asset_pxtEb_01g_w_huku3, player_asset_pxtEb_01g_w_kao1,  player_asset_pxtEb_01h_w_cam1,
+    player_asset_pxtEb_01h_w_huku1, player_asset_pxtEb_01h_w_huku2, player_asset_pxtEb_01h_w_huku3,
+    player_asset_pxtEb_01h_w_kao1,  player_asset_pxtEb_01i_w_cam1,  player_asset_pxtEb_01i_w_huku1,
+    player_asset_pxtEb_01i_w_huku2, player_asset_pxtEb_01i_w_huku3, player_asset_pxtEb_01i_w_kao1,
+    player_asset_pxtEb_01j_w_cam1,  player_asset_pxtEb_01j_w_huku1, player_asset_pxtEb_01j_w_huku2,
+    player_asset_pxtEb_01j_w_huku3, player_asset_pxtEb_01j_w_kao1,  player_asset_pxtEb_01k_w_cam1,
+    player_asset_pxtEb_01k_w_huku1, player_asset_pxtEb_01k_w_huku2, player_asset_pxtEb_01k_w_huku3,
+    player_asset_pxtEb_01k_w_kao1,  player_asset_pxtEb_01l_w_cam1,  player_asset_pxtEb_01l_w_huku1,
+    player_asset_pxtEb_01l_w_huku2, player_asset_pxtEb_01l_w_huku3, player_asset_pxtEb_01l_w_kao1,
+    player_asset_pxtEb_01m_w_cam1,  player_asset_pxtEb_01m_w_huku1, player_asset_pxtEb_01m_w_huku2,
+    player_asset_pxtEb_01m_w_huku3, player_asset_pxtEb_01m_w_kao1,  player_asset_pxtEb_01n_w_cam1,
+    player_asset_pxtEb_01n_w_huku1, player_asset_pxtEb_01n_w_huku2, player_asset_pxtEb_01n_w_huku3,
+    player_asset_pxtEb_01n_w_kao1,  player_asset_pxtEb_01o_w_cam1,  player_asset_pxtEb_01o_w_huku1,
+    player_asset_pxtEb_01o_w_huku2, player_asset_pxtEb_01o_w_huku3, player_asset_pxtEb_01o_w_kao1,
+    player_asset_pxtEb_01p_w_cam1,  player_asset_pxtEb_01p_w_huku1, player_asset_pxtEb_01p_w_huku2,
+    player_asset_pxtEb_01p_w_huku3, player_asset_pxtEb_01p_w_kao1,  player_asset_pxtEb_01q_w_cam1,
+    player_asset_pxtEb_01q_w_huku1, player_asset_pxtEb_01q_w_huku2, player_asset_pxtEb_01q_w_huku3,
+    player_asset_pxtEb_01q_w_kao1,  player_asset_pxtEb_01r_w_cam1,  player_asset_pxtEb_01r_w_huku1,
+    player_asset_pxtEb_01r_w_huku2, player_asset_pxtEb_01r_w_huku3, player_asset_pxtEb_01r_w_kao1,
+    player_asset_pxtEb_01s_w_cam1,  player_asset_pxtEb_01s_w_huku1, player_asset_pxtEb_01s_w_huku2,
+    player_asset_pxtEb_01s_w_huku3, player_asset_pxtEb_01s_w_kao1,  player_asset_pxtEb_01t_w_cam1,
+    player_asset_pxtEb_01t_w_huku1, player_asset_pxtEb_01t_w_huku2, player_asset_pxtEb_01t_w_huku3,
+    player_asset_pxtEb_01t_w_kao1,  player_asset_pxtEb_01u_w_cam1,  player_asset_pxtEb_01u_w_huku1,
+    player_asset_pxtEb_01u_w_huku2, player_asset_pxtEb_01u_w_huku3, player_asset_pxtEb_01u_w_kao1,
+    player_asset_pxtEb_01v_w_cam1,  player_asset_pxtEb_01v_w_huku1, player_asset_pxtEb_01v_w_huku2,
+    player_asset_pxtEb_01v_w_huku3, player_asset_pxtEb_01v_w_kao1,  player_asset_pxtEb_01w_w_cam1,
+    player_asset_pxtEb_01w_w_huku1, player_asset_pxtEb_01w_w_huku2, player_asset_pxtEb_01w_w_huku3,
+    player_asset_pxtEb_01w_w_kao1,  player_asset_pxtEb_01x_w_cam1,  player_asset_pxtEb_01x_w_huku1,
+    player_asset_pxtEb_01x_w_huku2, player_asset_pxtEb_01x_w_huku3, player_asset_pxtEb_01x_w_kao1,
+    player_asset_pxtEb_01y_w_cam1,  player_asset_pxtEb_01y_w_huku1, player_asset_pxtEb_01y_w_huku2,
+    player_asset_pxtEb_01y_w_huku3, player_asset_pxtEb_01y_w_kao1,  player_asset_pxtEb_02a_w_kao1,
+    player_asset_pxtEb_02a_w_kao2,  player_asset_pxtEb_02b_w_kao1,  player_asset_pxtEb_02b_w_kao2,
+    player_asset_pxtEb_02c_w_kao1,  player_asset_pxtEb_02c_w_kao2,  player_asset_pxtEb_02d_w_kao1,
+    player_asset_pxtEb_02d_w_kao2,  player_asset_pxtEb_02e_w_kao1,  player_asset_pxtEb_02e_w_kao2,
+    player_asset_pxtEb_02f_w_kao1,  player_asset_pxtEb_02f_w_kao2,  player_asset_pxtEb_02g_w_kao1,
+    player_asset_pxtEb_02g_w_kao2,  player_asset_pxtEb_02h_w_kao1,  player_asset_pxtEb_02h_w_kao2,
+    player_asset_pxtEb_02i_w_kao1,  player_asset_pxtEb_02i_w_kao2,  player_asset_pxtEb_02j_w_kao1,
+    player_asset_pxtEb_02j_w_kao2,  player_asset_pxtEb_02k_w_kao1,  player_asset_pxtEb_02k_w_kao2,
+    player_asset_pxtEb_02l_w_kao1,  player_asset_pxtEb_02l_w_kao2,  player_asset_pxtEb_02m_w_kao1,
+    player_asset_pxtEb_02m_w_kao2,  player_asset_pxtEb_02n_w_kao1,  player_asset_pxtEb_02n_w_kao2,
+    player_asset_pxtEb_02o_w_kao1,  player_asset_pxtEb_02o_w_kao2,  player_asset_pxtEb_02p_w_kao1,
+    player_asset_pxtEb_02p_w_kao2,  player_asset_pxtEb_02q_w_kao1,  player_asset_pxtEb_02q_w_kao2,
+    player_asset_pxtEb_02r_w_kao1,  player_asset_pxtEb_02r_w_kao2,  player_asset_pxtEb_02s_w_kao1,
+    player_asset_pxtEb_02s_w_kao2,  player_asset_pxtEb_02t_w_kao1,  player_asset_pxtEb_02t_w_kao2,
+    player_asset_pxtEb_02u_w_kao1,  player_asset_pxtEb_02u_w_kao2,  player_asset_pxtEb_02v_w_kao1,
+    player_asset_pxtEb_02v_w_kao2,  player_asset_pxtEb_02w_w_kao1,  player_asset_pxtEb_02w_w_kao2,
+    player_asset_pxtEb_02x_w_kao1,  player_asset_pxtEb_02x_w_kao2,  player_asset_pxtEb_02y_w_kao1,
+    player_asset_pxtEb_02y_w_kao2,  player_asset_pxtEb_03a_w_kao1,  player_asset_pxtEb_03b_w_kao1,
+    player_asset_pxtEb_03c_w_kao1,  player_asset_pxtEb_03d_w_kao1,  player_asset_pxtEb_03e_w_kao1,
+    player_asset_pxtEb_03f_w_kao1,  player_asset_pxtEb_03g_w_kao1,  player_asset_pxtEb_03h_w_kao1,
+    player_asset_pxtEb_03i_w_kao1,  player_asset_pxtEb_03j_w_kao1,  player_asset_pxtEb_03k_w_kao1,
+    player_asset_pxtEb_03l_w_kao1,  player_asset_pxtEb_03m_w_kao1,  player_asset_pxtEb_03n_w_kao1,
+    player_asset_pxtEb_03o_w_kao1,  player_asset_pxtEb_03p_w_kao1,  player_asset_pxtEb_03q_w_kao1,
+    player_asset_pxtEb_03r_w_kao1,  player_asset_pxtEb_03s_w_kao1,  player_asset_pxtEb_03t_w_kao1,
+    player_asset_pxtEb_03u_w_kao1,  player_asset_pxtEb_03v_w_kao1,  player_asset_pxtEb_03w_w_kao1,
+    player_asset_pxtEb_03x_w_kao1,  player_asset_pxtEb_03y_w_kao1,  player_asset_pxtEb_04a_w_kao1,
+    player_asset_pxtEb_04a_w_kao2,  player_asset_pxtEb_04b_w_kao1,  player_asset_pxtEb_04b_w_kao2,
+    player_asset_pxtEb_04c_w_kao1,  player_asset_pxtEb_04c_w_kao2,  player_asset_pxtEb_04d_w_kao1,
+    player_asset_pxtEb_04d_w_kao2,  player_asset_pxtEb_04e_w_kao1,  player_asset_pxtEb_04e_w_kao2,
+    player_asset_pxtEb_04f_w_kao1,  player_asset_pxtEb_04f_w_kao2,  player_asset_pxtEb_04g_w_kao1,
+    player_asset_pxtEb_04g_w_kao2,  player_asset_pxtEb_04h_w_kao1,  player_asset_pxtEb_04h_w_kao2,
+    player_asset_pxtEb_04i_w_kao1,  player_asset_pxtEb_04i_w_kao2,  player_asset_pxtEb_04j_w_kao1,
+    player_asset_pxtEb_04j_w_kao2,  player_asset_pxtEb_04k_w_kao1,  player_asset_pxtEb_04k_w_kao2,
+    player_asset_pxtEb_04l_w_kao1,  player_asset_pxtEb_04l_w_kao2,  player_asset_pxtEb_04m_w_kao1,
+    player_asset_pxtEb_04m_w_kao2,  player_asset_pxtEb_04n_w_kao1,  player_asset_pxtEb_04n_w_kao2,
+    player_asset_pxtEb_04o_w_kao1,  player_asset_pxtEb_04o_w_kao2,  player_asset_pxtEb_04p_w_kao1,
+    player_asset_pxtEb_04p_w_kao2,  player_asset_pxtEb_04q_w_kao1,  player_asset_pxtEb_04q_w_kao2,
+    player_asset_pxtEb_04r_w_kao1,  player_asset_pxtEb_04r_w_kao2,  player_asset_pxtEb_04s_w_kao1,
+    player_asset_pxtEb_04s_w_kao2,  player_asset_pxtEb_04t_w_kao1,  player_asset_pxtEb_04t_w_kao2,
+    player_asset_pxtEb_04u_w_kao1,  player_asset_pxtEb_04u_w_kao2,  player_asset_pxtEb_04v_w_kao1,
+    player_asset_pxtEb_04v_w_kao2,  player_asset_pxtEb_04w_w_kao1,  player_asset_pxtEb_04w_w_kao2,
+    player_asset_pxtEb_04x_w_kao1,  player_asset_pxtEb_04x_w_kao2,  player_asset_pxtEb_04y_w_kao1,
+    player_asset_pxtEb_04y_w_kao2,  player_asset_pxtEb_05a_w_kao1,  player_asset_pxtEb_05b_w_kao1,
+    player_asset_pxtEb_05c_w_kao1,  player_asset_pxtEb_05d_w_kao1,  player_asset_pxtEb_05e_w_kao1,
+    player_asset_pxtEb_05f_w_kao1,  player_asset_pxtEb_05g_w_kao1,  player_asset_pxtEb_05h_w_kao1,
+    player_asset_pxtEb_05i_w_kao1,  player_asset_pxtEb_05j_w_kao1,  player_asset_pxtEb_05k_w_kao1,
+    player_asset_pxtEb_05l_w_kao1,  player_asset_pxtEb_05m_w_kao1,  player_asset_pxtEb_05n_w_kao1,
+    player_asset_pxtEb_05o_w_kao1,  player_asset_pxtEb_05p_w_kao1,  player_asset_pxtEb_05q_w_kao1,
+    player_asset_pxtEb_05r_w_kao1,  player_asset_pxtEb_05s_w_kao1,  player_asset_pxtEb_05t_w_kao1,
+    player_asset_pxtEb_05u_w_kao1,  player_asset_pxtEb_05v_w_kao1,  player_asset_pxtEb_05w_w_kao1,
+    player_asset_pxtEb_05x_w_kao1,  player_asset_pxtEb_05y_w_kao1,  player_asset_pxtEt_01a_w_te1,
+    player_asset_pxtEt_01b_w_te1,   player_asset_pxtEt_01c_w_te1,   player_asset_pxtEt_01d_w_te1,
+    player_asset_pxtEt_01e_w_te1,   player_asset_pxtEt_01f_w_te1,   player_asset_pxtEt_01g_w_te1,
+    player_asset_pxtEt_01h_w_te1,   player_asset_pxtEt_01i_w_te1,   player_asset_pxtEt_01j_w_te1,
+    player_asset_pxtEt_01k_w_te1,   player_asset_pxtEt_01l_w_te1,   player_asset_pxtEt_01m_w_te1,
+    player_asset_pxtEt_01n_w_te1,   player_asset_pxtEt_01o_w_te1,   player_asset_pxtEt_01p_w_te1,
+    player_asset_pxtEt_01q_w_te1,   player_asset_pxtEt_01r_w_te1,   player_asset_pxtEt_01s_w_te1,
+    player_asset_pxtEt_01t_w_te1,   player_asset_pxtEt_01u_w_te1,   player_asset_pxtEt_01v_w_te1,
+    player_asset_pxtEt_01w_w_te1,   player_asset_pxtEt_01x_w_te1,   player_asset_pxtEt_01y_w_te1,
+    player_asset_pxtZc_01a_t_core,  player_asset_pxtZc_01b_t_core,  player_asset_pxtZc_01c_t_core,
+    player_asset_pxtZc_01d_t_core,  player_asset_pxtZc_01e_t_core,  player_asset_pxtZc_01f_t_core,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtZc_01h_t_core,  player_asset_pxtZc_01i_t_core,
+    player_asset_pxtZc_01j_t_core,  player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_plf_archive_texture_names[386] = {
-    player_asset_pxtFb_01a_w_huku1, player_asset_pxtFb_01a_w_huku2, player_asset_pxtFb_01a_w_huku3, player_asset_pxtFb_01a_w_kao1,
-    player_asset_pxtFb_01a_w_kao2, player_asset_pxtFb_01b_w_huku1, player_asset_pxtFb_01b_w_huku2, player_asset_pxtFb_01b_w_huku3,
-    player_asset_pxtFb_01b_w_kao1, player_asset_pxtFb_01b_w_kao2, player_asset_pxtFb_01c_w_huku1, player_asset_pxtFb_01c_w_huku2,
-    player_asset_pxtFb_01c_w_huku3, player_asset_pxtFb_01c_w_kao1, player_asset_pxtFb_01c_w_kao2, player_asset_pxtFb_01d_w_huku1,
-    player_asset_pxtFb_01d_w_huku2, player_asset_pxtFb_01d_w_huku3, player_asset_pxtFb_01d_w_kao1, player_asset_pxtFb_01d_w_kao2,
-    player_asset_pxtFb_01e_w_huku1, player_asset_pxtFb_01e_w_huku2, player_asset_pxtFb_01e_w_huku3, player_asset_pxtFb_01e_w_kao1,
-    player_asset_pxtFb_01e_w_kao2, player_asset_pxtFb_01f_w_huku1, player_asset_pxtFb_01f_w_huku2, player_asset_pxtFb_01f_w_huku3,
-    player_asset_pxtFb_01f_w_kao1, player_asset_pxtFb_01f_w_kao2, player_asset_pxtFb_01g_w_huku1, player_asset_pxtFb_01g_w_huku2,
-    player_asset_pxtFb_01g_w_huku3, player_asset_pxtFb_01g_w_kao1, player_asset_pxtFb_01g_w_kao2, player_asset_pxtFb_01h_w_huku1,
-    player_asset_pxtFb_01h_w_huku2, player_asset_pxtFb_01h_w_huku3, player_asset_pxtFb_01h_w_kao1, player_asset_pxtFb_01h_w_kao2,
-    player_asset_pxtFb_01i_w_huku1, player_asset_pxtFb_01i_w_huku2, player_asset_pxtFb_01i_w_huku3, player_asset_pxtFb_01i_w_kao1,
-    player_asset_pxtFb_01i_w_kao2, player_asset_pxtFb_01j_w_huku1, player_asset_pxtFb_01j_w_huku2, player_asset_pxtFb_01j_w_huku3,
-    player_asset_pxtFb_01j_w_kao1, player_asset_pxtFb_01j_w_kao2, player_asset_pxtFb_01k_w_huku1, player_asset_pxtFb_01k_w_huku2,
-    player_asset_pxtFb_01k_w_huku3, player_asset_pxtFb_01k_w_kao1, player_asset_pxtFb_01k_w_kao2, player_asset_pxtFb_01l_w_huku1,
-    player_asset_pxtFb_01l_w_huku2, player_asset_pxtFb_01l_w_huku3, player_asset_pxtFb_01l_w_kao1, player_asset_pxtFb_01l_w_kao2,
-    player_asset_pxtFb_01m_w_huku1, player_asset_pxtFb_01m_w_huku2, player_asset_pxtFb_01m_w_huku3, player_asset_pxtFb_01m_w_kao1,
-    player_asset_pxtFb_01m_w_kao2, player_asset_pxtFb_01n_w_huku1, player_asset_pxtFb_01n_w_huku2, player_asset_pxtFb_01n_w_huku3,
-    player_asset_pxtFb_01n_w_kao1, player_asset_pxtFb_01n_w_kao2, player_asset_pxtFb_01o_w_huku1, player_asset_pxtFb_01o_w_huku2,
-    player_asset_pxtFb_01o_w_huku3, player_asset_pxtFb_01o_w_kao1, player_asset_pxtFb_01o_w_kao2, player_asset_pxtFb_01p_w_huku1,
-    player_asset_pxtFb_01p_w_huku2, player_asset_pxtFb_01p_w_huku3, player_asset_pxtFb_01p_w_kao1, player_asset_pxtFb_01p_w_kao2,
-    player_asset_pxtFb_01q_w_huku1, player_asset_pxtFb_01q_w_huku2, player_asset_pxtFb_01q_w_huku3, player_asset_pxtFb_01q_w_kao1,
-    player_asset_pxtFb_01q_w_kao2, player_asset_pxtFb_01r_w_huku1, player_asset_pxtFb_01r_w_huku2, player_asset_pxtFb_01r_w_huku3,
-    player_asset_pxtFb_01r_w_kao1, player_asset_pxtFb_01r_w_kao2, player_asset_pxtFb_01s_w_huku1, player_asset_pxtFb_01s_w_huku2,
-    player_asset_pxtFb_01s_w_huku3, player_asset_pxtFb_01s_w_kao1, player_asset_pxtFb_01s_w_kao2, player_asset_pxtFb_01t_w_huku1,
-    player_asset_pxtFb_01t_w_huku2, player_asset_pxtFb_01t_w_huku3, player_asset_pxtFb_01t_w_kao1, player_asset_pxtFb_01t_w_kao2,
-    player_asset_pxtFb_01u_w_huku1, player_asset_pxtFb_01u_w_huku2, player_asset_pxtFb_01u_w_huku3, player_asset_pxtFb_01u_w_kao1,
-    player_asset_pxtFb_01u_w_kao2, player_asset_pxtFb_01v_w_huku1, player_asset_pxtFb_01v_w_huku2, player_asset_pxtFb_01v_w_huku3,
-    player_asset_pxtFb_01v_w_kao1, player_asset_pxtFb_01v_w_kao2, player_asset_pxtFb_01w_w_huku1, player_asset_pxtFb_01w_w_huku2,
-    player_asset_pxtFb_01w_w_huku3, player_asset_pxtFb_01w_w_kao1, player_asset_pxtFb_01w_w_kao2, player_asset_pxtFb_01x_w_huku1,
-    player_asset_pxtFb_01x_w_huku2, player_asset_pxtFb_01x_w_huku3, player_asset_pxtFb_01x_w_kao1, player_asset_pxtFb_01x_w_kao2,
-    player_asset_pxtFb_01y_w_huku1, player_asset_pxtFb_01y_w_huku2, player_asset_pxtFb_01y_w_huku3, player_asset_pxtFb_01y_w_kao1,
-    player_asset_pxtFb_01y_w_kao2, player_asset_pxtFb_02a_w_kao1, player_asset_pxtFb_02a_w_kao2, player_asset_pxtFb_02a_w_kao3,
-    player_asset_pxtFb_02b_w_kao1, player_asset_pxtFb_02b_w_kao2, player_asset_pxtFb_02b_w_kao3, player_asset_pxtFb_02c_w_kao1,
-    player_asset_pxtFb_02c_w_kao2, player_asset_pxtFb_02c_w_kao3, player_asset_pxtFb_02d_w_kao1, player_asset_pxtFb_02d_w_kao2,
-    player_asset_pxtFb_02d_w_kao3, player_asset_pxtFb_02e_w_kao1, player_asset_pxtFb_02e_w_kao2, player_asset_pxtFb_02e_w_kao3,
-    player_asset_pxtFb_02f_w_kao1, player_asset_pxtFb_02f_w_kao2, player_asset_pxtFb_02f_w_kao3, player_asset_pxtFb_02g_w_kao1,
-    player_asset_pxtFb_02g_w_kao2, player_asset_pxtFb_02g_w_kao3, player_asset_pxtFb_02h_w_kao1, player_asset_pxtFb_02h_w_kao2,
-    player_asset_pxtFb_02h_w_kao3, player_asset_pxtFb_02i_w_kao1, player_asset_pxtFb_02i_w_kao2, player_asset_pxtFb_02i_w_kao3,
-    player_asset_pxtFb_02j_w_kao1, player_asset_pxtFb_02j_w_kao2, player_asset_pxtFb_02j_w_kao3, player_asset_pxtFb_02k_w_kao1,
-    player_asset_pxtFb_02k_w_kao2, player_asset_pxtFb_02k_w_kao3, player_asset_pxtFb_02l_w_kao1, player_asset_pxtFb_02l_w_kao2,
-    player_asset_pxtFb_02l_w_kao3, player_asset_pxtFb_02m_w_kao1, player_asset_pxtFb_02m_w_kao2, player_asset_pxtFb_02m_w_kao3,
-    player_asset_pxtFb_02n_w_kao1, player_asset_pxtFb_02n_w_kao2, player_asset_pxtFb_02n_w_kao3, player_asset_pxtFb_02o_w_kao1,
-    player_asset_pxtFb_02o_w_kao2, player_asset_pxtFb_02o_w_kao3, player_asset_pxtFb_02p_w_kao1, player_asset_pxtFb_02p_w_kao2,
-    player_asset_pxtFb_02p_w_kao3, player_asset_pxtFb_02q_w_kao1, player_asset_pxtFb_02q_w_kao2, player_asset_pxtFb_02q_w_kao3,
-    player_asset_pxtFb_02r_w_kao1, player_asset_pxtFb_02r_w_kao2, player_asset_pxtFb_02r_w_kao3, player_asset_pxtFb_02s_w_kao1,
-    player_asset_pxtFb_02s_w_kao2, player_asset_pxtFb_02s_w_kao3, player_asset_pxtFb_02t_w_kao1, player_asset_pxtFb_02t_w_kao2,
-    player_asset_pxtFb_02t_w_kao3, player_asset_pxtFb_02u_w_kao1, player_asset_pxtFb_02u_w_kao2, player_asset_pxtFb_02u_w_kao3,
-    player_asset_pxtFb_02v_w_kao1, player_asset_pxtFb_02v_w_kao2, player_asset_pxtFb_02v_w_kao3, player_asset_pxtFb_02w_w_kao1,
-    player_asset_pxtFb_02w_w_kao2, player_asset_pxtFb_02w_w_kao3, player_asset_pxtFb_02x_w_kao1, player_asset_pxtFb_02x_w_kao2,
-    player_asset_pxtFb_02x_w_kao3, player_asset_pxtFb_02y_w_kao1, player_asset_pxtFb_02y_w_kao2, player_asset_pxtFb_02y_w_kao3,
-    player_asset_pxtFb_03a_w_kao1, player_asset_pxtFb_03a_w_kao2, player_asset_pxtFb_03b_w_kao1, player_asset_pxtFb_03b_w_kao2,
-    player_asset_pxtFb_03c_w_kao1, player_asset_pxtFb_03c_w_kao2, player_asset_pxtFb_03d_w_kao1, player_asset_pxtFb_03d_w_kao2,
-    player_asset_pxtFb_03e_w_kao1, player_asset_pxtFb_03e_w_kao2, player_asset_pxtFb_03f_w_kao1, player_asset_pxtFb_03f_w_kao2,
-    player_asset_pxtFb_03g_w_kao1, player_asset_pxtFb_03g_w_kao2, player_asset_pxtFb_03h_w_kao1, player_asset_pxtFb_03h_w_kao2,
-    player_asset_pxtFb_03i_w_kao1, player_asset_pxtFb_03i_w_kao2, player_asset_pxtFb_03j_w_kao1, player_asset_pxtFb_03j_w_kao2,
-    player_asset_pxtFb_03k_w_kao1, player_asset_pxtFb_03k_w_kao2, player_asset_pxtFb_03l_w_kao1, player_asset_pxtFb_03l_w_kao2,
-    player_asset_pxtFb_03m_w_kao1, player_asset_pxtFb_03m_w_kao2, player_asset_pxtFb_03n_w_kao1, player_asset_pxtFb_03n_w_kao2,
-    player_asset_pxtFb_03o_w_kao1, player_asset_pxtFb_03o_w_kao2, player_asset_pxtFb_03p_w_kao1, player_asset_pxtFb_03p_w_kao2,
-    player_asset_pxtFb_03q_w_kao1, player_asset_pxtFb_03q_w_kao2, player_asset_pxtFb_03r_w_kao1, player_asset_pxtFb_03r_w_kao2,
-    player_asset_pxtFb_03s_w_kao1, player_asset_pxtFb_03s_w_kao2, player_asset_pxtFb_03t_w_kao1, player_asset_pxtFb_03t_w_kao2,
-    player_asset_pxtFb_03u_w_kao1, player_asset_pxtFb_03u_w_kao2, player_asset_pxtFb_03v_w_kao1, player_asset_pxtFb_03v_w_kao2,
-    player_asset_pxtFb_03w_w_kao1, player_asset_pxtFb_03w_w_kao2, player_asset_pxtFb_03x_w_kao1, player_asset_pxtFb_03x_w_kao2,
-    player_asset_pxtFb_03y_w_kao1, player_asset_pxtFb_03y_w_kao2, player_asset_pxtFb_04a_w_kami1, player_asset_pxtFb_04a_w_kao1,
-    player_asset_pxtFb_04b_w_kami1, player_asset_pxtFb_04b_w_kao1, player_asset_pxtFb_04c_w_kami1, player_asset_pxtFb_04c_w_kao1,
-    player_asset_pxtFb_04d_w_kami1, player_asset_pxtFb_04d_w_kao1, player_asset_pxtFb_04e_w_kami1, player_asset_pxtFb_04e_w_kao1,
-    player_asset_pxtFb_04f_w_kami1, player_asset_pxtFb_04f_w_kao1, player_asset_pxtFb_04g_w_kami1, player_asset_pxtFb_04g_w_kao1,
-    player_asset_pxtFb_04h_w_kami1, player_asset_pxtFb_04h_w_kao1, player_asset_pxtFb_04i_w_kami1, player_asset_pxtFb_04i_w_kao1,
-    player_asset_pxtFb_04j_w_kami1, player_asset_pxtFb_04j_w_kao1, player_asset_pxtFb_04k_w_kami1, player_asset_pxtFb_04k_w_kao1,
-    player_asset_pxtFb_04l_w_kami1, player_asset_pxtFb_04l_w_kao1, player_asset_pxtFb_04m_w_kami1, player_asset_pxtFb_04m_w_kao1,
-    player_asset_pxtFb_04n_w_kami1, player_asset_pxtFb_04n_w_kao1, player_asset_pxtFb_04o_w_kami1, player_asset_pxtFb_04o_w_kao1,
-    player_asset_pxtFb_04p_w_kami1, player_asset_pxtFb_04p_w_kao1, player_asset_pxtFb_04q_w_kami1, player_asset_pxtFb_04q_w_kao1,
-    player_asset_pxtFb_04r_w_kami1, player_asset_pxtFb_04r_w_kao1, player_asset_pxtFb_04s_w_kami1, player_asset_pxtFb_04s_w_kao1,
-    player_asset_pxtFb_04t_w_kami1, player_asset_pxtFb_04t_w_kao1, player_asset_pxtFb_04u_w_kami1, player_asset_pxtFb_04u_w_kao1,
-    player_asset_pxtFb_04v_w_kami1, player_asset_pxtFb_04v_w_kao1, player_asset_pxtFb_04w_w_kami1, player_asset_pxtFb_04w_w_kao1,
-    player_asset_pxtFb_04x_w_kami1, player_asset_pxtFb_04x_w_kao1, player_asset_pxtFb_04y_w_kami1, player_asset_pxtFb_04y_w_kao1,
-    player_asset_pxtFb_05a_w_kami, player_asset_pxtFb_05a_w_kao1, player_asset_pxtFb_05b_w_kami, player_asset_pxtFb_05b_w_kao1,
-    player_asset_pxtFb_05c_w_kami, player_asset_pxtFb_05c_w_kao1, player_asset_pxtFb_05d_w_kami, player_asset_pxtFb_05d_w_kao1,
-    player_asset_pxtFb_05e_w_kami, player_asset_pxtFb_05e_w_kao1, player_asset_pxtFb_05f_w_kami, player_asset_pxtFb_05f_w_kao1,
-    player_asset_pxtFb_05g_w_kami, player_asset_pxtFb_05g_w_kao1, player_asset_pxtFb_05h_w_kami, player_asset_pxtFb_05h_w_kao1,
-    player_asset_pxtFb_05i_w_kami, player_asset_pxtFb_05i_w_kao1, player_asset_pxtFb_05j_w_kami, player_asset_pxtFb_05j_w_kao1,
-    player_asset_pxtFb_05k_w_kami, player_asset_pxtFb_05k_w_kao1, player_asset_pxtFb_05l_w_kami, player_asset_pxtFb_05l_w_kao1,
-    player_asset_pxtFb_05m_w_kami, player_asset_pxtFb_05m_w_kao1, player_asset_pxtFb_05n_w_kami, player_asset_pxtFb_05n_w_kao1,
-    player_asset_pxtFb_05o_w_kami, player_asset_pxtFb_05o_w_kao1, player_asset_pxtFb_05p_w_kami, player_asset_pxtFb_05p_w_kao1,
-    player_asset_pxtFb_05q_w_kami, player_asset_pxtFb_05q_w_kao1, player_asset_pxtFb_05r_w_kami, player_asset_pxtFb_05r_w_kao1,
-    player_asset_pxtFb_05s_w_kami, player_asset_pxtFb_05s_w_kao1, player_asset_pxtFb_05t_w_kami, player_asset_pxtFb_05t_w_kao1,
-    player_asset_pxtFb_05u_w_kami, player_asset_pxtFb_05u_w_kao1, player_asset_pxtFb_05v_w_kami, player_asset_pxtFb_05v_w_kao1,
-    player_asset_pxtFb_05w_w_kami, player_asset_pxtFb_05w_w_kao1, player_asset_pxtFb_05x_w_kami, player_asset_pxtFb_05x_w_kao1,
-    player_asset_pxtFb_05y_w_kami, player_asset_pxtFb_05y_w_kao1, player_asset_pxtFt_01a_w_te1, player_asset_pxtFt_01b_w_te1,
-    player_asset_pxtFt_01c_w_te1, player_asset_pxtFt_01d_w_te1, player_asset_pxtFt_01e_w_te1, player_asset_pxtFt_01f_w_te1,
-    player_asset_pxtFt_01g_w_te1, player_asset_pxtFt_01h_w_te1, player_asset_pxtFt_01i_w_te1, player_asset_pxtFt_01j_w_te1,
-    player_asset_pxtFt_01k_w_te1, player_asset_pxtFt_01l_w_te1, player_asset_pxtFt_01m_w_te1, player_asset_pxtFt_01n_w_te1,
-    player_asset_pxtFt_01o_w_te1, player_asset_pxtFt_01p_w_te1, player_asset_pxtFt_01q_w_te1, player_asset_pxtFt_01r_w_te1,
-    player_asset_pxtFt_01s_w_te1, player_asset_pxtFt_01t_w_te1, player_asset_pxtFt_01u_w_te1, player_asset_pxtFt_01v_w_te1,
-    player_asset_pxtFt_01w_w_te1, player_asset_pxtFt_01x_w_te1, player_asset_pxtFt_01y_w_te1, player_asset_pxtZc_01a_t_core,
-    player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core,
-    player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
-    player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
+    player_asset_pxtFb_01a_w_huku1, player_asset_pxtFb_01a_w_huku2, player_asset_pxtFb_01a_w_huku3,
+    player_asset_pxtFb_01a_w_kao1,  player_asset_pxtFb_01a_w_kao2,  player_asset_pxtFb_01b_w_huku1,
+    player_asset_pxtFb_01b_w_huku2, player_asset_pxtFb_01b_w_huku3, player_asset_pxtFb_01b_w_kao1,
+    player_asset_pxtFb_01b_w_kao2,  player_asset_pxtFb_01c_w_huku1, player_asset_pxtFb_01c_w_huku2,
+    player_asset_pxtFb_01c_w_huku3, player_asset_pxtFb_01c_w_kao1,  player_asset_pxtFb_01c_w_kao2,
+    player_asset_pxtFb_01d_w_huku1, player_asset_pxtFb_01d_w_huku2, player_asset_pxtFb_01d_w_huku3,
+    player_asset_pxtFb_01d_w_kao1,  player_asset_pxtFb_01d_w_kao2,  player_asset_pxtFb_01e_w_huku1,
+    player_asset_pxtFb_01e_w_huku2, player_asset_pxtFb_01e_w_huku3, player_asset_pxtFb_01e_w_kao1,
+    player_asset_pxtFb_01e_w_kao2,  player_asset_pxtFb_01f_w_huku1, player_asset_pxtFb_01f_w_huku2,
+    player_asset_pxtFb_01f_w_huku3, player_asset_pxtFb_01f_w_kao1,  player_asset_pxtFb_01f_w_kao2,
+    player_asset_pxtFb_01g_w_huku1, player_asset_pxtFb_01g_w_huku2, player_asset_pxtFb_01g_w_huku3,
+    player_asset_pxtFb_01g_w_kao1,  player_asset_pxtFb_01g_w_kao2,  player_asset_pxtFb_01h_w_huku1,
+    player_asset_pxtFb_01h_w_huku2, player_asset_pxtFb_01h_w_huku3, player_asset_pxtFb_01h_w_kao1,
+    player_asset_pxtFb_01h_w_kao2,  player_asset_pxtFb_01i_w_huku1, player_asset_pxtFb_01i_w_huku2,
+    player_asset_pxtFb_01i_w_huku3, player_asset_pxtFb_01i_w_kao1,  player_asset_pxtFb_01i_w_kao2,
+    player_asset_pxtFb_01j_w_huku1, player_asset_pxtFb_01j_w_huku2, player_asset_pxtFb_01j_w_huku3,
+    player_asset_pxtFb_01j_w_kao1,  player_asset_pxtFb_01j_w_kao2,  player_asset_pxtFb_01k_w_huku1,
+    player_asset_pxtFb_01k_w_huku2, player_asset_pxtFb_01k_w_huku3, player_asset_pxtFb_01k_w_kao1,
+    player_asset_pxtFb_01k_w_kao2,  player_asset_pxtFb_01l_w_huku1, player_asset_pxtFb_01l_w_huku2,
+    player_asset_pxtFb_01l_w_huku3, player_asset_pxtFb_01l_w_kao1,  player_asset_pxtFb_01l_w_kao2,
+    player_asset_pxtFb_01m_w_huku1, player_asset_pxtFb_01m_w_huku2, player_asset_pxtFb_01m_w_huku3,
+    player_asset_pxtFb_01m_w_kao1,  player_asset_pxtFb_01m_w_kao2,  player_asset_pxtFb_01n_w_huku1,
+    player_asset_pxtFb_01n_w_huku2, player_asset_pxtFb_01n_w_huku3, player_asset_pxtFb_01n_w_kao1,
+    player_asset_pxtFb_01n_w_kao2,  player_asset_pxtFb_01o_w_huku1, player_asset_pxtFb_01o_w_huku2,
+    player_asset_pxtFb_01o_w_huku3, player_asset_pxtFb_01o_w_kao1,  player_asset_pxtFb_01o_w_kao2,
+    player_asset_pxtFb_01p_w_huku1, player_asset_pxtFb_01p_w_huku2, player_asset_pxtFb_01p_w_huku3,
+    player_asset_pxtFb_01p_w_kao1,  player_asset_pxtFb_01p_w_kao2,  player_asset_pxtFb_01q_w_huku1,
+    player_asset_pxtFb_01q_w_huku2, player_asset_pxtFb_01q_w_huku3, player_asset_pxtFb_01q_w_kao1,
+    player_asset_pxtFb_01q_w_kao2,  player_asset_pxtFb_01r_w_huku1, player_asset_pxtFb_01r_w_huku2,
+    player_asset_pxtFb_01r_w_huku3, player_asset_pxtFb_01r_w_kao1,  player_asset_pxtFb_01r_w_kao2,
+    player_asset_pxtFb_01s_w_huku1, player_asset_pxtFb_01s_w_huku2, player_asset_pxtFb_01s_w_huku3,
+    player_asset_pxtFb_01s_w_kao1,  player_asset_pxtFb_01s_w_kao2,  player_asset_pxtFb_01t_w_huku1,
+    player_asset_pxtFb_01t_w_huku2, player_asset_pxtFb_01t_w_huku3, player_asset_pxtFb_01t_w_kao1,
+    player_asset_pxtFb_01t_w_kao2,  player_asset_pxtFb_01u_w_huku1, player_asset_pxtFb_01u_w_huku2,
+    player_asset_pxtFb_01u_w_huku3, player_asset_pxtFb_01u_w_kao1,  player_asset_pxtFb_01u_w_kao2,
+    player_asset_pxtFb_01v_w_huku1, player_asset_pxtFb_01v_w_huku2, player_asset_pxtFb_01v_w_huku3,
+    player_asset_pxtFb_01v_w_kao1,  player_asset_pxtFb_01v_w_kao2,  player_asset_pxtFb_01w_w_huku1,
+    player_asset_pxtFb_01w_w_huku2, player_asset_pxtFb_01w_w_huku3, player_asset_pxtFb_01w_w_kao1,
+    player_asset_pxtFb_01w_w_kao2,  player_asset_pxtFb_01x_w_huku1, player_asset_pxtFb_01x_w_huku2,
+    player_asset_pxtFb_01x_w_huku3, player_asset_pxtFb_01x_w_kao1,  player_asset_pxtFb_01x_w_kao2,
+    player_asset_pxtFb_01y_w_huku1, player_asset_pxtFb_01y_w_huku2, player_asset_pxtFb_01y_w_huku3,
+    player_asset_pxtFb_01y_w_kao1,  player_asset_pxtFb_01y_w_kao2,  player_asset_pxtFb_02a_w_kao1,
+    player_asset_pxtFb_02a_w_kao2,  player_asset_pxtFb_02a_w_kao3,  player_asset_pxtFb_02b_w_kao1,
+    player_asset_pxtFb_02b_w_kao2,  player_asset_pxtFb_02b_w_kao3,  player_asset_pxtFb_02c_w_kao1,
+    player_asset_pxtFb_02c_w_kao2,  player_asset_pxtFb_02c_w_kao3,  player_asset_pxtFb_02d_w_kao1,
+    player_asset_pxtFb_02d_w_kao2,  player_asset_pxtFb_02d_w_kao3,  player_asset_pxtFb_02e_w_kao1,
+    player_asset_pxtFb_02e_w_kao2,  player_asset_pxtFb_02e_w_kao3,  player_asset_pxtFb_02f_w_kao1,
+    player_asset_pxtFb_02f_w_kao2,  player_asset_pxtFb_02f_w_kao3,  player_asset_pxtFb_02g_w_kao1,
+    player_asset_pxtFb_02g_w_kao2,  player_asset_pxtFb_02g_w_kao3,  player_asset_pxtFb_02h_w_kao1,
+    player_asset_pxtFb_02h_w_kao2,  player_asset_pxtFb_02h_w_kao3,  player_asset_pxtFb_02i_w_kao1,
+    player_asset_pxtFb_02i_w_kao2,  player_asset_pxtFb_02i_w_kao3,  player_asset_pxtFb_02j_w_kao1,
+    player_asset_pxtFb_02j_w_kao2,  player_asset_pxtFb_02j_w_kao3,  player_asset_pxtFb_02k_w_kao1,
+    player_asset_pxtFb_02k_w_kao2,  player_asset_pxtFb_02k_w_kao3,  player_asset_pxtFb_02l_w_kao1,
+    player_asset_pxtFb_02l_w_kao2,  player_asset_pxtFb_02l_w_kao3,  player_asset_pxtFb_02m_w_kao1,
+    player_asset_pxtFb_02m_w_kao2,  player_asset_pxtFb_02m_w_kao3,  player_asset_pxtFb_02n_w_kao1,
+    player_asset_pxtFb_02n_w_kao2,  player_asset_pxtFb_02n_w_kao3,  player_asset_pxtFb_02o_w_kao1,
+    player_asset_pxtFb_02o_w_kao2,  player_asset_pxtFb_02o_w_kao3,  player_asset_pxtFb_02p_w_kao1,
+    player_asset_pxtFb_02p_w_kao2,  player_asset_pxtFb_02p_w_kao3,  player_asset_pxtFb_02q_w_kao1,
+    player_asset_pxtFb_02q_w_kao2,  player_asset_pxtFb_02q_w_kao3,  player_asset_pxtFb_02r_w_kao1,
+    player_asset_pxtFb_02r_w_kao2,  player_asset_pxtFb_02r_w_kao3,  player_asset_pxtFb_02s_w_kao1,
+    player_asset_pxtFb_02s_w_kao2,  player_asset_pxtFb_02s_w_kao3,  player_asset_pxtFb_02t_w_kao1,
+    player_asset_pxtFb_02t_w_kao2,  player_asset_pxtFb_02t_w_kao3,  player_asset_pxtFb_02u_w_kao1,
+    player_asset_pxtFb_02u_w_kao2,  player_asset_pxtFb_02u_w_kao3,  player_asset_pxtFb_02v_w_kao1,
+    player_asset_pxtFb_02v_w_kao2,  player_asset_pxtFb_02v_w_kao3,  player_asset_pxtFb_02w_w_kao1,
+    player_asset_pxtFb_02w_w_kao2,  player_asset_pxtFb_02w_w_kao3,  player_asset_pxtFb_02x_w_kao1,
+    player_asset_pxtFb_02x_w_kao2,  player_asset_pxtFb_02x_w_kao3,  player_asset_pxtFb_02y_w_kao1,
+    player_asset_pxtFb_02y_w_kao2,  player_asset_pxtFb_02y_w_kao3,  player_asset_pxtFb_03a_w_kao1,
+    player_asset_pxtFb_03a_w_kao2,  player_asset_pxtFb_03b_w_kao1,  player_asset_pxtFb_03b_w_kao2,
+    player_asset_pxtFb_03c_w_kao1,  player_asset_pxtFb_03c_w_kao2,  player_asset_pxtFb_03d_w_kao1,
+    player_asset_pxtFb_03d_w_kao2,  player_asset_pxtFb_03e_w_kao1,  player_asset_pxtFb_03e_w_kao2,
+    player_asset_pxtFb_03f_w_kao1,  player_asset_pxtFb_03f_w_kao2,  player_asset_pxtFb_03g_w_kao1,
+    player_asset_pxtFb_03g_w_kao2,  player_asset_pxtFb_03h_w_kao1,  player_asset_pxtFb_03h_w_kao2,
+    player_asset_pxtFb_03i_w_kao1,  player_asset_pxtFb_03i_w_kao2,  player_asset_pxtFb_03j_w_kao1,
+    player_asset_pxtFb_03j_w_kao2,  player_asset_pxtFb_03k_w_kao1,  player_asset_pxtFb_03k_w_kao2,
+    player_asset_pxtFb_03l_w_kao1,  player_asset_pxtFb_03l_w_kao2,  player_asset_pxtFb_03m_w_kao1,
+    player_asset_pxtFb_03m_w_kao2,  player_asset_pxtFb_03n_w_kao1,  player_asset_pxtFb_03n_w_kao2,
+    player_asset_pxtFb_03o_w_kao1,  player_asset_pxtFb_03o_w_kao2,  player_asset_pxtFb_03p_w_kao1,
+    player_asset_pxtFb_03p_w_kao2,  player_asset_pxtFb_03q_w_kao1,  player_asset_pxtFb_03q_w_kao2,
+    player_asset_pxtFb_03r_w_kao1,  player_asset_pxtFb_03r_w_kao2,  player_asset_pxtFb_03s_w_kao1,
+    player_asset_pxtFb_03s_w_kao2,  player_asset_pxtFb_03t_w_kao1,  player_asset_pxtFb_03t_w_kao2,
+    player_asset_pxtFb_03u_w_kao1,  player_asset_pxtFb_03u_w_kao2,  player_asset_pxtFb_03v_w_kao1,
+    player_asset_pxtFb_03v_w_kao2,  player_asset_pxtFb_03w_w_kao1,  player_asset_pxtFb_03w_w_kao2,
+    player_asset_pxtFb_03x_w_kao1,  player_asset_pxtFb_03x_w_kao2,  player_asset_pxtFb_03y_w_kao1,
+    player_asset_pxtFb_03y_w_kao2,  player_asset_pxtFb_04a_w_kami1, player_asset_pxtFb_04a_w_kao1,
+    player_asset_pxtFb_04b_w_kami1, player_asset_pxtFb_04b_w_kao1,  player_asset_pxtFb_04c_w_kami1,
+    player_asset_pxtFb_04c_w_kao1,  player_asset_pxtFb_04d_w_kami1, player_asset_pxtFb_04d_w_kao1,
+    player_asset_pxtFb_04e_w_kami1, player_asset_pxtFb_04e_w_kao1,  player_asset_pxtFb_04f_w_kami1,
+    player_asset_pxtFb_04f_w_kao1,  player_asset_pxtFb_04g_w_kami1, player_asset_pxtFb_04g_w_kao1,
+    player_asset_pxtFb_04h_w_kami1, player_asset_pxtFb_04h_w_kao1,  player_asset_pxtFb_04i_w_kami1,
+    player_asset_pxtFb_04i_w_kao1,  player_asset_pxtFb_04j_w_kami1, player_asset_pxtFb_04j_w_kao1,
+    player_asset_pxtFb_04k_w_kami1, player_asset_pxtFb_04k_w_kao1,  player_asset_pxtFb_04l_w_kami1,
+    player_asset_pxtFb_04l_w_kao1,  player_asset_pxtFb_04m_w_kami1, player_asset_pxtFb_04m_w_kao1,
+    player_asset_pxtFb_04n_w_kami1, player_asset_pxtFb_04n_w_kao1,  player_asset_pxtFb_04o_w_kami1,
+    player_asset_pxtFb_04o_w_kao1,  player_asset_pxtFb_04p_w_kami1, player_asset_pxtFb_04p_w_kao1,
+    player_asset_pxtFb_04q_w_kami1, player_asset_pxtFb_04q_w_kao1,  player_asset_pxtFb_04r_w_kami1,
+    player_asset_pxtFb_04r_w_kao1,  player_asset_pxtFb_04s_w_kami1, player_asset_pxtFb_04s_w_kao1,
+    player_asset_pxtFb_04t_w_kami1, player_asset_pxtFb_04t_w_kao1,  player_asset_pxtFb_04u_w_kami1,
+    player_asset_pxtFb_04u_w_kao1,  player_asset_pxtFb_04v_w_kami1, player_asset_pxtFb_04v_w_kao1,
+    player_asset_pxtFb_04w_w_kami1, player_asset_pxtFb_04w_w_kao1,  player_asset_pxtFb_04x_w_kami1,
+    player_asset_pxtFb_04x_w_kao1,  player_asset_pxtFb_04y_w_kami1, player_asset_pxtFb_04y_w_kao1,
+    player_asset_pxtFb_05a_w_kami,  player_asset_pxtFb_05a_w_kao1,  player_asset_pxtFb_05b_w_kami,
+    player_asset_pxtFb_05b_w_kao1,  player_asset_pxtFb_05c_w_kami,  player_asset_pxtFb_05c_w_kao1,
+    player_asset_pxtFb_05d_w_kami,  player_asset_pxtFb_05d_w_kao1,  player_asset_pxtFb_05e_w_kami,
+    player_asset_pxtFb_05e_w_kao1,  player_asset_pxtFb_05f_w_kami,  player_asset_pxtFb_05f_w_kao1,
+    player_asset_pxtFb_05g_w_kami,  player_asset_pxtFb_05g_w_kao1,  player_asset_pxtFb_05h_w_kami,
+    player_asset_pxtFb_05h_w_kao1,  player_asset_pxtFb_05i_w_kami,  player_asset_pxtFb_05i_w_kao1,
+    player_asset_pxtFb_05j_w_kami,  player_asset_pxtFb_05j_w_kao1,  player_asset_pxtFb_05k_w_kami,
+    player_asset_pxtFb_05k_w_kao1,  player_asset_pxtFb_05l_w_kami,  player_asset_pxtFb_05l_w_kao1,
+    player_asset_pxtFb_05m_w_kami,  player_asset_pxtFb_05m_w_kao1,  player_asset_pxtFb_05n_w_kami,
+    player_asset_pxtFb_05n_w_kao1,  player_asset_pxtFb_05o_w_kami,  player_asset_pxtFb_05o_w_kao1,
+    player_asset_pxtFb_05p_w_kami,  player_asset_pxtFb_05p_w_kao1,  player_asset_pxtFb_05q_w_kami,
+    player_asset_pxtFb_05q_w_kao1,  player_asset_pxtFb_05r_w_kami,  player_asset_pxtFb_05r_w_kao1,
+    player_asset_pxtFb_05s_w_kami,  player_asset_pxtFb_05s_w_kao1,  player_asset_pxtFb_05t_w_kami,
+    player_asset_pxtFb_05t_w_kao1,  player_asset_pxtFb_05u_w_kami,  player_asset_pxtFb_05u_w_kao1,
+    player_asset_pxtFb_05v_w_kami,  player_asset_pxtFb_05v_w_kao1,  player_asset_pxtFb_05w_w_kami,
+    player_asset_pxtFb_05w_w_kao1,  player_asset_pxtFb_05x_w_kami,  player_asset_pxtFb_05x_w_kao1,
+    player_asset_pxtFb_05y_w_kami,  player_asset_pxtFb_05y_w_kao1,  player_asset_pxtFt_01a_w_te1,
+    player_asset_pxtFt_01b_w_te1,   player_asset_pxtFt_01c_w_te1,   player_asset_pxtFt_01d_w_te1,
+    player_asset_pxtFt_01e_w_te1,   player_asset_pxtFt_01f_w_te1,   player_asset_pxtFt_01g_w_te1,
+    player_asset_pxtFt_01h_w_te1,   player_asset_pxtFt_01i_w_te1,   player_asset_pxtFt_01j_w_te1,
+    player_asset_pxtFt_01k_w_te1,   player_asset_pxtFt_01l_w_te1,   player_asset_pxtFt_01m_w_te1,
+    player_asset_pxtFt_01n_w_te1,   player_asset_pxtFt_01o_w_te1,   player_asset_pxtFt_01p_w_te1,
+    player_asset_pxtFt_01q_w_te1,   player_asset_pxtFt_01r_w_te1,   player_asset_pxtFt_01s_w_te1,
+    player_asset_pxtFt_01t_w_te1,   player_asset_pxtFt_01u_w_te1,   player_asset_pxtFt_01v_w_te1,
+    player_asset_pxtFt_01w_w_te1,   player_asset_pxtFt_01x_w_te1,   player_asset_pxtFt_01y_w_te1,
+    player_asset_pxtZc_01a_t_core,  player_asset_pxtZc_01b_t_core,  player_asset_pxtZc_01c_t_core,
+    player_asset_pxtZc_01d_t_core,  player_asset_pxtZc_01e_t_core,  player_asset_pxtZc_01f_t_core,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtZc_01h_t_core,  player_asset_pxtZc_01i_t_core,
+    player_asset_pxtZc_01j_t_core,  player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_plg_archive_texture_names[337] = {
-    player_asset_pxtGb_01z_t_body1, player_asset_pxtGb_01z_t_body2, player_asset_pxtGb_01z_t_body3, player_asset_pxtGb_01z_t_cap01a,
-    player_asset_pxtGb_01z_t_cap01b, player_asset_pxtGb_01z_t_cap02a, player_asset_pxtGb_01z_t_cap02b, player_asset_pxtGb_01z_t_cap03a,
-    player_asset_pxtGb_01z_t_cap05a, player_asset_pxtGb_01z_t_cap05b, player_asset_pxtGb_01z_t_cap06a, player_asset_pxtGb_01z_t_cap07a,
-    player_asset_pxtGb_01z_t_cap07b, player_asset_pxtGb_01z_t_cap08b, player_asset_pxtGb_01z_t_cap09b, player_asset_pxtGb_01z_t_cap10b,
-    player_asset_pxtGb_02z_t_body1, player_asset_pxtGb_02z_t_body2, player_asset_pxtGb_02z_t_body3, player_asset_pxtGb_02z_t_cap01a,
-    player_asset_pxtGb_02z_t_cap01b, player_asset_pxtGb_02z_t_cap02a, player_asset_pxtGb_02z_t_cap02b, player_asset_pxtGb_02z_t_cap03a,
-    player_asset_pxtGb_02z_t_cap05a, player_asset_pxtGb_02z_t_cap05b, player_asset_pxtGb_02z_t_cap06a, player_asset_pxtGb_02z_t_cap07a,
-    player_asset_pxtGb_02z_t_cap07b, player_asset_pxtGb_02z_t_cap08b, player_asset_pxtGb_02z_t_cap09b, player_asset_pxtGb_02z_t_cap10b,
-    player_asset_pxtGb_03z_t_body1, player_asset_pxtGb_03z_t_body2, player_asset_pxtGb_03z_t_body3, player_asset_pxtGb_03z_t_cap01a,
-    player_asset_pxtGb_03z_t_cap01b, player_asset_pxtGb_03z_t_cap02a, player_asset_pxtGb_03z_t_cap02b, player_asset_pxtGb_03z_t_cap03a,
-    player_asset_pxtGb_03z_t_cap05a, player_asset_pxtGb_03z_t_cap05b, player_asset_pxtGb_03z_t_cap06a, player_asset_pxtGb_03z_t_cap07a,
-    player_asset_pxtGb_03z_t_cap07b, player_asset_pxtGb_03z_t_cap08b, player_asset_pxtGb_03z_t_cap09b, player_asset_pxtGb_03z_t_cap10b,
-    player_asset_pxtGb_04z_t_body1, player_asset_pxtGb_04z_t_body2, player_asset_pxtGb_04z_t_body3, player_asset_pxtGb_04z_t_cap01a,
-    player_asset_pxtGb_04z_t_cap01b, player_asset_pxtGb_04z_t_cap02a, player_asset_pxtGb_04z_t_cap02b, player_asset_pxtGb_04z_t_cap03a,
-    player_asset_pxtGb_04z_t_cap05a, player_asset_pxtGb_04z_t_cap05b, player_asset_pxtGb_04z_t_cap06a, player_asset_pxtGb_04z_t_cap07a,
-    player_asset_pxtGb_04z_t_cap07b, player_asset_pxtGb_04z_t_cap08b, player_asset_pxtGb_04z_t_cap09b, player_asset_pxtGb_04z_t_cap10b,
-    player_asset_pxtGb_05z_t_body1, player_asset_pxtGb_05z_t_body2, player_asset_pxtGb_05z_t_body3, player_asset_pxtGb_05z_t_cap01a,
-    player_asset_pxtGb_05z_t_cap01b, player_asset_pxtGb_05z_t_cap02a, player_asset_pxtGb_05z_t_cap02b, player_asset_pxtGb_05z_t_cap03a,
-    player_asset_pxtGb_05z_t_cap05a, player_asset_pxtGb_05z_t_cap05b, player_asset_pxtGb_05z_t_cap06a, player_asset_pxtGb_05z_t_cap07a,
-    player_asset_pxtGb_05z_t_cap07b, player_asset_pxtGb_05z_t_cap08b, player_asset_pxtGb_05z_t_cap09b, player_asset_pxtGb_05z_t_cap10b,
-    player_asset_pxtGb_06z_t_body1, player_asset_pxtGb_06z_t_body2, player_asset_pxtGb_06z_t_body3, player_asset_pxtGb_06z_t_cap01a,
-    player_asset_pxtGb_06z_t_cap01b, player_asset_pxtGb_06z_t_cap02a, player_asset_pxtGb_06z_t_cap02b, player_asset_pxtGb_06z_t_cap03a,
-    player_asset_pxtGb_06z_t_cap05a, player_asset_pxtGb_06z_t_cap05b, player_asset_pxtGb_06z_t_cap06a, player_asset_pxtGb_06z_t_cap07a,
-    player_asset_pxtGb_06z_t_cap07b, player_asset_pxtGb_06z_t_cap08b, player_asset_pxtGb_06z_t_cap09b, player_asset_pxtGb_06z_t_cap10b,
-    player_asset_pxtGb_07z_t_body1, player_asset_pxtGb_07z_t_body2, player_asset_pxtGb_07z_t_body3, player_asset_pxtGb_07z_t_cap01a,
-    player_asset_pxtGb_07z_t_cap01b, player_asset_pxtGb_07z_t_cap02a, player_asset_pxtGb_07z_t_cap02b, player_asset_pxtGb_07z_t_cap03a,
-    player_asset_pxtGb_07z_t_cap05a, player_asset_pxtGb_07z_t_cap05b, player_asset_pxtGb_07z_t_cap06a, player_asset_pxtGb_07z_t_cap07a,
-    player_asset_pxtGb_07z_t_cap07b, player_asset_pxtGb_07z_t_cap08b, player_asset_pxtGb_07z_t_cap09b, player_asset_pxtGb_07z_t_cap10b,
-    player_asset_pxtGb_08z_t_body1, player_asset_pxtGb_08z_t_body2, player_asset_pxtGb_08z_t_body3, player_asset_pxtGb_08z_t_cap01a,
-    player_asset_pxtGb_08z_t_cap01b, player_asset_pxtGb_08z_t_cap02a, player_asset_pxtGb_08z_t_cap02b, player_asset_pxtGb_08z_t_cap03a,
-    player_asset_pxtGb_08z_t_cap05a, player_asset_pxtGb_08z_t_cap05b, player_asset_pxtGb_08z_t_cap06a, player_asset_pxtGb_08z_t_cap07a,
-    player_asset_pxtGb_08z_t_cap07b, player_asset_pxtGb_08z_t_cap08b, player_asset_pxtGb_08z_t_cap09b, player_asset_pxtGb_08z_t_cap10b,
-    player_asset_pxtGb_09z_t_body1, player_asset_pxtGb_09z_t_body2, player_asset_pxtGb_09z_t_body3, player_asset_pxtGb_09z_t_cap01a,
-    player_asset_pxtGb_09z_t_cap01b, player_asset_pxtGb_09z_t_cap02a, player_asset_pxtGb_09z_t_cap02b, player_asset_pxtGb_09z_t_cap03a,
-    player_asset_pxtGb_09z_t_cap05a, player_asset_pxtGb_09z_t_cap05b, player_asset_pxtGb_09z_t_cap06a, player_asset_pxtGb_09z_t_cap07a,
-    player_asset_pxtGb_09z_t_cap07b, player_asset_pxtGb_09z_t_cap08b, player_asset_pxtGb_09z_t_cap09b, player_asset_pxtGb_09z_t_cap10b,
-    player_asset_pxtGb_10z_t_body1, player_asset_pxtGb_10z_t_body2, player_asset_pxtGb_10z_t_body3, player_asset_pxtGb_10z_t_cap01a,
-    player_asset_pxtGb_10z_t_cap01b, player_asset_pxtGb_10z_t_cap02a, player_asset_pxtGb_10z_t_cap02b, player_asset_pxtGb_10z_t_cap03a,
-    player_asset_pxtGb_10z_t_cap05a, player_asset_pxtGb_10z_t_cap05b, player_asset_pxtGb_10z_t_cap06a, player_asset_pxtGb_10z_t_cap07a,
-    player_asset_pxtGb_10z_t_cap07b, player_asset_pxtGb_10z_t_cap08b, player_asset_pxtGb_10z_t_cap09b, player_asset_pxtGb_10z_t_cap10b,
-    player_asset_pxtGb_11z_t_body1, player_asset_pxtGb_11z_t_body2, player_asset_pxtGb_11z_t_body3, player_asset_pxtGb_11z_t_cap01a,
-    player_asset_pxtGb_11z_t_cap01b, player_asset_pxtGb_11z_t_cap02a, player_asset_pxtGb_11z_t_cap02b, player_asset_pxtGb_11z_t_cap03a,
-    player_asset_pxtGb_11z_t_cap05a, player_asset_pxtGb_11z_t_cap05b, player_asset_pxtGb_11z_t_cap06a, player_asset_pxtGb_11z_t_cap07a,
-    player_asset_pxtGb_11z_t_cap07b, player_asset_pxtGb_11z_t_cap08b, player_asset_pxtGb_11z_t_cap09b, player_asset_pxtGb_11z_t_cap10b,
-    player_asset_pxtGb_12z_t_body1, player_asset_pxtGb_12z_t_body2, player_asset_pxtGb_12z_t_body3, player_asset_pxtGb_12z_t_cap01a,
-    player_asset_pxtGb_12z_t_cap01b, player_asset_pxtGb_12z_t_cap02a, player_asset_pxtGb_12z_t_cap02b, player_asset_pxtGb_12z_t_cap03a,
-    player_asset_pxtGb_12z_t_cap05a, player_asset_pxtGb_12z_t_cap05b, player_asset_pxtGb_12z_t_cap06a, player_asset_pxtGb_12z_t_cap07a,
-    player_asset_pxtGb_12z_t_cap07b, player_asset_pxtGb_12z_t_cap08b, player_asset_pxtGb_12z_t_cap09b, player_asset_pxtGb_12z_t_cap10b,
-    player_asset_pxtGb_13z_t_body1, player_asset_pxtGb_13z_t_body2, player_asset_pxtGb_13z_t_body3, player_asset_pxtGb_13z_t_cap01a,
-    player_asset_pxtGb_13z_t_cap01b, player_asset_pxtGb_13z_t_cap02a, player_asset_pxtGb_13z_t_cap02b, player_asset_pxtGb_13z_t_cap03a,
-    player_asset_pxtGb_13z_t_cap05a, player_asset_pxtGb_13z_t_cap05b, player_asset_pxtGb_13z_t_cap06a, player_asset_pxtGb_13z_t_cap07a,
-    player_asset_pxtGb_13z_t_cap07b, player_asset_pxtGb_13z_t_cap08b, player_asset_pxtGb_13z_t_cap09b, player_asset_pxtGb_13z_t_cap10b,
-    player_asset_pxtGb_14z_t_body1, player_asset_pxtGb_14z_t_body2, player_asset_pxtGb_14z_t_body3, player_asset_pxtGb_14z_t_cap01a,
-    player_asset_pxtGb_14z_t_cap01b, player_asset_pxtGb_14z_t_cap02a, player_asset_pxtGb_14z_t_cap02b, player_asset_pxtGb_14z_t_cap03a,
-    player_asset_pxtGb_14z_t_cap05a, player_asset_pxtGb_14z_t_cap05b, player_asset_pxtGb_14z_t_cap06a, player_asset_pxtGb_14z_t_cap07a,
-    player_asset_pxtGb_14z_t_cap07b, player_asset_pxtGb_14z_t_cap08b, player_asset_pxtGb_14z_t_cap09b, player_asset_pxtGb_14z_t_cap10b,
-    player_asset_pxtGb_15z_t_body1, player_asset_pxtGb_15z_t_body2, player_asset_pxtGb_15z_t_body3, player_asset_pxtGb_15z_t_cap01a,
-    player_asset_pxtGb_15z_t_cap01b, player_asset_pxtGb_15z_t_cap02a, player_asset_pxtGb_15z_t_cap02b, player_asset_pxtGb_15z_t_cap03a,
-    player_asset_pxtGb_15z_t_cap05a, player_asset_pxtGb_15z_t_cap05b, player_asset_pxtGb_15z_t_cap06a, player_asset_pxtGb_15z_t_cap07a,
-    player_asset_pxtGb_15z_t_cap07b, player_asset_pxtGb_15z_t_cap08b, player_asset_pxtGb_15z_t_cap09b, player_asset_pxtGb_15z_t_cap10b,
-    player_asset_pxtGb_16z_t_body1, player_asset_pxtGb_16z_t_body2, player_asset_pxtGb_16z_t_body3, player_asset_pxtGb_16z_t_cap01a,
-    player_asset_pxtGb_16z_t_cap01b, player_asset_pxtGb_16z_t_cap02a, player_asset_pxtGb_16z_t_cap02b, player_asset_pxtGb_16z_t_cap03a,
-    player_asset_pxtGb_16z_t_cap05a, player_asset_pxtGb_16z_t_cap05b, player_asset_pxtGb_16z_t_cap06a, player_asset_pxtGb_16z_t_cap07a,
-    player_asset_pxtGb_16z_t_cap07b, player_asset_pxtGb_16z_t_cap08b, player_asset_pxtGb_16z_t_cap09b, player_asset_pxtGb_16z_t_cap10b,
-    player_asset_pxtGb_17z_t_body1, player_asset_pxtGb_17z_t_body2, player_asset_pxtGb_17z_t_body3, player_asset_pxtGb_17z_t_cap01a,
-    player_asset_pxtGb_17z_t_cap01b, player_asset_pxtGb_17z_t_cap02a, player_asset_pxtGb_17z_t_cap02b, player_asset_pxtGb_17z_t_cap03a,
-    player_asset_pxtGb_17z_t_cap05a, player_asset_pxtGb_17z_t_cap05b, player_asset_pxtGb_17z_t_cap06a, player_asset_pxtGb_17z_t_cap07a,
-    player_asset_pxtGb_17z_t_cap07b, player_asset_pxtGb_17z_t_cap08b, player_asset_pxtGb_17z_t_cap09b, player_asset_pxtGb_17z_t_cap10b,
-    player_asset_pxtGb_18z_t_body1, player_asset_pxtGb_18z_t_body2, player_asset_pxtGb_18z_t_body3, player_asset_pxtGb_18z_t_cap01a,
-    player_asset_pxtGb_18z_t_cap01b, player_asset_pxtGb_18z_t_cap02a, player_asset_pxtGb_18z_t_cap02b, player_asset_pxtGb_18z_t_cap03a,
-    player_asset_pxtGb_18z_t_cap05a, player_asset_pxtGb_18z_t_cap05b, player_asset_pxtGb_18z_t_cap06a, player_asset_pxtGb_18z_t_cap07a,
-    player_asset_pxtGb_18z_t_cap07b, player_asset_pxtGb_18z_t_cap08b, player_asset_pxtGb_18z_t_cap09b, player_asset_pxtGb_18z_t_cap10b,
-    player_asset_pxtGf_01a_t_kao, player_asset_pxtGf_01b_t_kao, player_asset_pxtGf_01c_t_kao, player_asset_pxtGf_01d_t_kao,
-    player_asset_pxtGf_02a_t_kao, player_asset_pxtGf_02b_t_kao, player_asset_pxtGf_02c_t_kao, player_asset_pxtGf_02d_t_kao,
-    player_asset_pxtGf_03a_t_kao, player_asset_pxtGf_03b_t_kao, player_asset_pxtGf_03c_t_kao, player_asset_pxtGf_03d_t_kao,
-    player_asset_pxtGf_04a_t_kao, player_asset_pxtGf_04b_t_kao, player_asset_pxtGf_04c_t_kao, player_asset_pxtGf_04d_t_kao,
-    player_asset_pxtGf_05a_t_kao, player_asset_pxtGf_05b_t_kao, player_asset_pxtGf_05c_t_kao, player_asset_pxtGf_05d_t_kao,
-    player_asset_pxtGh_01z_t_hair, player_asset_pxtGh_02z_t_hair, player_asset_pxtGh_03z_t_hair1, player_asset_pxtGh_03z_t_hair2,
-    player_asset_pxtGh_04z_t_cap, player_asset_pxtGh_04z_t_hair1, player_asset_pxtGh_04z_t_hair2, player_asset_pxtGh_05z_t_hair1,
-    player_asset_pxtGh_06z_t_hair1, player_asset_pxtGh_06z_t_hair2, player_asset_pxtGh_07z_t_hair1, player_asset_pxtGh_07z_t_hair2,
-    player_asset_pxtGh_08z_t_hair1, player_asset_pxtGh_10z_t_hair1, player_asset_pxtGt_00a_t_te, player_asset_pxtGt_00b_t_te,
-    player_asset_pxtGt_00c_t_te, player_asset_pxtGt_00d_t_te, player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core,
-    player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core,
-    player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core, player_asset_pxtZc_01j_t_core,
+    player_asset_pxtGb_01z_t_body1,  player_asset_pxtGb_01z_t_body2,  player_asset_pxtGb_01z_t_body3,
+    player_asset_pxtGb_01z_t_cap01a, player_asset_pxtGb_01z_t_cap01b, player_asset_pxtGb_01z_t_cap02a,
+    player_asset_pxtGb_01z_t_cap02b, player_asset_pxtGb_01z_t_cap03a, player_asset_pxtGb_01z_t_cap05a,
+    player_asset_pxtGb_01z_t_cap05b, player_asset_pxtGb_01z_t_cap06a, player_asset_pxtGb_01z_t_cap07a,
+    player_asset_pxtGb_01z_t_cap07b, player_asset_pxtGb_01z_t_cap08b, player_asset_pxtGb_01z_t_cap09b,
+    player_asset_pxtGb_01z_t_cap10b, player_asset_pxtGb_02z_t_body1,  player_asset_pxtGb_02z_t_body2,
+    player_asset_pxtGb_02z_t_body3,  player_asset_pxtGb_02z_t_cap01a, player_asset_pxtGb_02z_t_cap01b,
+    player_asset_pxtGb_02z_t_cap02a, player_asset_pxtGb_02z_t_cap02b, player_asset_pxtGb_02z_t_cap03a,
+    player_asset_pxtGb_02z_t_cap05a, player_asset_pxtGb_02z_t_cap05b, player_asset_pxtGb_02z_t_cap06a,
+    player_asset_pxtGb_02z_t_cap07a, player_asset_pxtGb_02z_t_cap07b, player_asset_pxtGb_02z_t_cap08b,
+    player_asset_pxtGb_02z_t_cap09b, player_asset_pxtGb_02z_t_cap10b, player_asset_pxtGb_03z_t_body1,
+    player_asset_pxtGb_03z_t_body2,  player_asset_pxtGb_03z_t_body3,  player_asset_pxtGb_03z_t_cap01a,
+    player_asset_pxtGb_03z_t_cap01b, player_asset_pxtGb_03z_t_cap02a, player_asset_pxtGb_03z_t_cap02b,
+    player_asset_pxtGb_03z_t_cap03a, player_asset_pxtGb_03z_t_cap05a, player_asset_pxtGb_03z_t_cap05b,
+    player_asset_pxtGb_03z_t_cap06a, player_asset_pxtGb_03z_t_cap07a, player_asset_pxtGb_03z_t_cap07b,
+    player_asset_pxtGb_03z_t_cap08b, player_asset_pxtGb_03z_t_cap09b, player_asset_pxtGb_03z_t_cap10b,
+    player_asset_pxtGb_04z_t_body1,  player_asset_pxtGb_04z_t_body2,  player_asset_pxtGb_04z_t_body3,
+    player_asset_pxtGb_04z_t_cap01a, player_asset_pxtGb_04z_t_cap01b, player_asset_pxtGb_04z_t_cap02a,
+    player_asset_pxtGb_04z_t_cap02b, player_asset_pxtGb_04z_t_cap03a, player_asset_pxtGb_04z_t_cap05a,
+    player_asset_pxtGb_04z_t_cap05b, player_asset_pxtGb_04z_t_cap06a, player_asset_pxtGb_04z_t_cap07a,
+    player_asset_pxtGb_04z_t_cap07b, player_asset_pxtGb_04z_t_cap08b, player_asset_pxtGb_04z_t_cap09b,
+    player_asset_pxtGb_04z_t_cap10b, player_asset_pxtGb_05z_t_body1,  player_asset_pxtGb_05z_t_body2,
+    player_asset_pxtGb_05z_t_body3,  player_asset_pxtGb_05z_t_cap01a, player_asset_pxtGb_05z_t_cap01b,
+    player_asset_pxtGb_05z_t_cap02a, player_asset_pxtGb_05z_t_cap02b, player_asset_pxtGb_05z_t_cap03a,
+    player_asset_pxtGb_05z_t_cap05a, player_asset_pxtGb_05z_t_cap05b, player_asset_pxtGb_05z_t_cap06a,
+    player_asset_pxtGb_05z_t_cap07a, player_asset_pxtGb_05z_t_cap07b, player_asset_pxtGb_05z_t_cap08b,
+    player_asset_pxtGb_05z_t_cap09b, player_asset_pxtGb_05z_t_cap10b, player_asset_pxtGb_06z_t_body1,
+    player_asset_pxtGb_06z_t_body2,  player_asset_pxtGb_06z_t_body3,  player_asset_pxtGb_06z_t_cap01a,
+    player_asset_pxtGb_06z_t_cap01b, player_asset_pxtGb_06z_t_cap02a, player_asset_pxtGb_06z_t_cap02b,
+    player_asset_pxtGb_06z_t_cap03a, player_asset_pxtGb_06z_t_cap05a, player_asset_pxtGb_06z_t_cap05b,
+    player_asset_pxtGb_06z_t_cap06a, player_asset_pxtGb_06z_t_cap07a, player_asset_pxtGb_06z_t_cap07b,
+    player_asset_pxtGb_06z_t_cap08b, player_asset_pxtGb_06z_t_cap09b, player_asset_pxtGb_06z_t_cap10b,
+    player_asset_pxtGb_07z_t_body1,  player_asset_pxtGb_07z_t_body2,  player_asset_pxtGb_07z_t_body3,
+    player_asset_pxtGb_07z_t_cap01a, player_asset_pxtGb_07z_t_cap01b, player_asset_pxtGb_07z_t_cap02a,
+    player_asset_pxtGb_07z_t_cap02b, player_asset_pxtGb_07z_t_cap03a, player_asset_pxtGb_07z_t_cap05a,
+    player_asset_pxtGb_07z_t_cap05b, player_asset_pxtGb_07z_t_cap06a, player_asset_pxtGb_07z_t_cap07a,
+    player_asset_pxtGb_07z_t_cap07b, player_asset_pxtGb_07z_t_cap08b, player_asset_pxtGb_07z_t_cap09b,
+    player_asset_pxtGb_07z_t_cap10b, player_asset_pxtGb_08z_t_body1,  player_asset_pxtGb_08z_t_body2,
+    player_asset_pxtGb_08z_t_body3,  player_asset_pxtGb_08z_t_cap01a, player_asset_pxtGb_08z_t_cap01b,
+    player_asset_pxtGb_08z_t_cap02a, player_asset_pxtGb_08z_t_cap02b, player_asset_pxtGb_08z_t_cap03a,
+    player_asset_pxtGb_08z_t_cap05a, player_asset_pxtGb_08z_t_cap05b, player_asset_pxtGb_08z_t_cap06a,
+    player_asset_pxtGb_08z_t_cap07a, player_asset_pxtGb_08z_t_cap07b, player_asset_pxtGb_08z_t_cap08b,
+    player_asset_pxtGb_08z_t_cap09b, player_asset_pxtGb_08z_t_cap10b, player_asset_pxtGb_09z_t_body1,
+    player_asset_pxtGb_09z_t_body2,  player_asset_pxtGb_09z_t_body3,  player_asset_pxtGb_09z_t_cap01a,
+    player_asset_pxtGb_09z_t_cap01b, player_asset_pxtGb_09z_t_cap02a, player_asset_pxtGb_09z_t_cap02b,
+    player_asset_pxtGb_09z_t_cap03a, player_asset_pxtGb_09z_t_cap05a, player_asset_pxtGb_09z_t_cap05b,
+    player_asset_pxtGb_09z_t_cap06a, player_asset_pxtGb_09z_t_cap07a, player_asset_pxtGb_09z_t_cap07b,
+    player_asset_pxtGb_09z_t_cap08b, player_asset_pxtGb_09z_t_cap09b, player_asset_pxtGb_09z_t_cap10b,
+    player_asset_pxtGb_10z_t_body1,  player_asset_pxtGb_10z_t_body2,  player_asset_pxtGb_10z_t_body3,
+    player_asset_pxtGb_10z_t_cap01a, player_asset_pxtGb_10z_t_cap01b, player_asset_pxtGb_10z_t_cap02a,
+    player_asset_pxtGb_10z_t_cap02b, player_asset_pxtGb_10z_t_cap03a, player_asset_pxtGb_10z_t_cap05a,
+    player_asset_pxtGb_10z_t_cap05b, player_asset_pxtGb_10z_t_cap06a, player_asset_pxtGb_10z_t_cap07a,
+    player_asset_pxtGb_10z_t_cap07b, player_asset_pxtGb_10z_t_cap08b, player_asset_pxtGb_10z_t_cap09b,
+    player_asset_pxtGb_10z_t_cap10b, player_asset_pxtGb_11z_t_body1,  player_asset_pxtGb_11z_t_body2,
+    player_asset_pxtGb_11z_t_body3,  player_asset_pxtGb_11z_t_cap01a, player_asset_pxtGb_11z_t_cap01b,
+    player_asset_pxtGb_11z_t_cap02a, player_asset_pxtGb_11z_t_cap02b, player_asset_pxtGb_11z_t_cap03a,
+    player_asset_pxtGb_11z_t_cap05a, player_asset_pxtGb_11z_t_cap05b, player_asset_pxtGb_11z_t_cap06a,
+    player_asset_pxtGb_11z_t_cap07a, player_asset_pxtGb_11z_t_cap07b, player_asset_pxtGb_11z_t_cap08b,
+    player_asset_pxtGb_11z_t_cap09b, player_asset_pxtGb_11z_t_cap10b, player_asset_pxtGb_12z_t_body1,
+    player_asset_pxtGb_12z_t_body2,  player_asset_pxtGb_12z_t_body3,  player_asset_pxtGb_12z_t_cap01a,
+    player_asset_pxtGb_12z_t_cap01b, player_asset_pxtGb_12z_t_cap02a, player_asset_pxtGb_12z_t_cap02b,
+    player_asset_pxtGb_12z_t_cap03a, player_asset_pxtGb_12z_t_cap05a, player_asset_pxtGb_12z_t_cap05b,
+    player_asset_pxtGb_12z_t_cap06a, player_asset_pxtGb_12z_t_cap07a, player_asset_pxtGb_12z_t_cap07b,
+    player_asset_pxtGb_12z_t_cap08b, player_asset_pxtGb_12z_t_cap09b, player_asset_pxtGb_12z_t_cap10b,
+    player_asset_pxtGb_13z_t_body1,  player_asset_pxtGb_13z_t_body2,  player_asset_pxtGb_13z_t_body3,
+    player_asset_pxtGb_13z_t_cap01a, player_asset_pxtGb_13z_t_cap01b, player_asset_pxtGb_13z_t_cap02a,
+    player_asset_pxtGb_13z_t_cap02b, player_asset_pxtGb_13z_t_cap03a, player_asset_pxtGb_13z_t_cap05a,
+    player_asset_pxtGb_13z_t_cap05b, player_asset_pxtGb_13z_t_cap06a, player_asset_pxtGb_13z_t_cap07a,
+    player_asset_pxtGb_13z_t_cap07b, player_asset_pxtGb_13z_t_cap08b, player_asset_pxtGb_13z_t_cap09b,
+    player_asset_pxtGb_13z_t_cap10b, player_asset_pxtGb_14z_t_body1,  player_asset_pxtGb_14z_t_body2,
+    player_asset_pxtGb_14z_t_body3,  player_asset_pxtGb_14z_t_cap01a, player_asset_pxtGb_14z_t_cap01b,
+    player_asset_pxtGb_14z_t_cap02a, player_asset_pxtGb_14z_t_cap02b, player_asset_pxtGb_14z_t_cap03a,
+    player_asset_pxtGb_14z_t_cap05a, player_asset_pxtGb_14z_t_cap05b, player_asset_pxtGb_14z_t_cap06a,
+    player_asset_pxtGb_14z_t_cap07a, player_asset_pxtGb_14z_t_cap07b, player_asset_pxtGb_14z_t_cap08b,
+    player_asset_pxtGb_14z_t_cap09b, player_asset_pxtGb_14z_t_cap10b, player_asset_pxtGb_15z_t_body1,
+    player_asset_pxtGb_15z_t_body2,  player_asset_pxtGb_15z_t_body3,  player_asset_pxtGb_15z_t_cap01a,
+    player_asset_pxtGb_15z_t_cap01b, player_asset_pxtGb_15z_t_cap02a, player_asset_pxtGb_15z_t_cap02b,
+    player_asset_pxtGb_15z_t_cap03a, player_asset_pxtGb_15z_t_cap05a, player_asset_pxtGb_15z_t_cap05b,
+    player_asset_pxtGb_15z_t_cap06a, player_asset_pxtGb_15z_t_cap07a, player_asset_pxtGb_15z_t_cap07b,
+    player_asset_pxtGb_15z_t_cap08b, player_asset_pxtGb_15z_t_cap09b, player_asset_pxtGb_15z_t_cap10b,
+    player_asset_pxtGb_16z_t_body1,  player_asset_pxtGb_16z_t_body2,  player_asset_pxtGb_16z_t_body3,
+    player_asset_pxtGb_16z_t_cap01a, player_asset_pxtGb_16z_t_cap01b, player_asset_pxtGb_16z_t_cap02a,
+    player_asset_pxtGb_16z_t_cap02b, player_asset_pxtGb_16z_t_cap03a, player_asset_pxtGb_16z_t_cap05a,
+    player_asset_pxtGb_16z_t_cap05b, player_asset_pxtGb_16z_t_cap06a, player_asset_pxtGb_16z_t_cap07a,
+    player_asset_pxtGb_16z_t_cap07b, player_asset_pxtGb_16z_t_cap08b, player_asset_pxtGb_16z_t_cap09b,
+    player_asset_pxtGb_16z_t_cap10b, player_asset_pxtGb_17z_t_body1,  player_asset_pxtGb_17z_t_body2,
+    player_asset_pxtGb_17z_t_body3,  player_asset_pxtGb_17z_t_cap01a, player_asset_pxtGb_17z_t_cap01b,
+    player_asset_pxtGb_17z_t_cap02a, player_asset_pxtGb_17z_t_cap02b, player_asset_pxtGb_17z_t_cap03a,
+    player_asset_pxtGb_17z_t_cap05a, player_asset_pxtGb_17z_t_cap05b, player_asset_pxtGb_17z_t_cap06a,
+    player_asset_pxtGb_17z_t_cap07a, player_asset_pxtGb_17z_t_cap07b, player_asset_pxtGb_17z_t_cap08b,
+    player_asset_pxtGb_17z_t_cap09b, player_asset_pxtGb_17z_t_cap10b, player_asset_pxtGb_18z_t_body1,
+    player_asset_pxtGb_18z_t_body2,  player_asset_pxtGb_18z_t_body3,  player_asset_pxtGb_18z_t_cap01a,
+    player_asset_pxtGb_18z_t_cap01b, player_asset_pxtGb_18z_t_cap02a, player_asset_pxtGb_18z_t_cap02b,
+    player_asset_pxtGb_18z_t_cap03a, player_asset_pxtGb_18z_t_cap05a, player_asset_pxtGb_18z_t_cap05b,
+    player_asset_pxtGb_18z_t_cap06a, player_asset_pxtGb_18z_t_cap07a, player_asset_pxtGb_18z_t_cap07b,
+    player_asset_pxtGb_18z_t_cap08b, player_asset_pxtGb_18z_t_cap09b, player_asset_pxtGb_18z_t_cap10b,
+    player_asset_pxtGf_01a_t_kao,    player_asset_pxtGf_01b_t_kao,    player_asset_pxtGf_01c_t_kao,
+    player_asset_pxtGf_01d_t_kao,    player_asset_pxtGf_02a_t_kao,    player_asset_pxtGf_02b_t_kao,
+    player_asset_pxtGf_02c_t_kao,    player_asset_pxtGf_02d_t_kao,    player_asset_pxtGf_03a_t_kao,
+    player_asset_pxtGf_03b_t_kao,    player_asset_pxtGf_03c_t_kao,    player_asset_pxtGf_03d_t_kao,
+    player_asset_pxtGf_04a_t_kao,    player_asset_pxtGf_04b_t_kao,    player_asset_pxtGf_04c_t_kao,
+    player_asset_pxtGf_04d_t_kao,    player_asset_pxtGf_05a_t_kao,    player_asset_pxtGf_05b_t_kao,
+    player_asset_pxtGf_05c_t_kao,    player_asset_pxtGf_05d_t_kao,    player_asset_pxtGh_01z_t_hair,
+    player_asset_pxtGh_02z_t_hair,   player_asset_pxtGh_03z_t_hair1,  player_asset_pxtGh_03z_t_hair2,
+    player_asset_pxtGh_04z_t_cap,    player_asset_pxtGh_04z_t_hair1,  player_asset_pxtGh_04z_t_hair2,
+    player_asset_pxtGh_05z_t_hair1,  player_asset_pxtGh_06z_t_hair1,  player_asset_pxtGh_06z_t_hair2,
+    player_asset_pxtGh_07z_t_hair1,  player_asset_pxtGh_07z_t_hair2,  player_asset_pxtGh_08z_t_hair1,
+    player_asset_pxtGh_10z_t_hair1,  player_asset_pxtGt_00a_t_te,     player_asset_pxtGt_00b_t_te,
+    player_asset_pxtGt_00c_t_te,     player_asset_pxtGt_00d_t_te,     player_asset_pxtZc_01a_t_core,
+    player_asset_pxtZc_01b_t_core,   player_asset_pxtZc_01c_t_core,   player_asset_pxtZc_01d_t_core,
+    player_asset_pxtZc_01e_t_core,   player_asset_pxtZc_01f_t_core,   player_asset_pxtZc_01g_t_core,
+    player_asset_pxtZc_01h_t_core,   player_asset_pxtZc_01i_t_core,   player_asset_pxtZc_01j_t_core,
     player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_plh_archive_texture_names[355] = {
-    player_asset_pxtHb_01a_t_body1, player_asset_pxtHb_01b_t_body1, player_asset_pxtHb_01c_t_body1, player_asset_pxtHb_01d_t_body1,
-    player_asset_pxtHb_01z_t_body2, player_asset_pxtHb_01z_t_body3, player_asset_pxtHb_01z_t_cap01a, player_asset_pxtHb_01z_t_cap01b,
-    player_asset_pxtHb_01z_t_cap02a, player_asset_pxtHb_01z_t_cap02b, player_asset_pxtHb_01z_t_cap03a, player_asset_pxtHb_01z_t_cap03b,
-    player_asset_pxtHb_01z_t_cap04a, player_asset_pxtHb_01z_t_cap05a, player_asset_pxtHb_01z_t_cap06a, player_asset_pxtHb_01z_t_cap08a,
-    player_asset_pxtHb_01z_t_cap10a, player_asset_pxtHb_02a_t_body1, player_asset_pxtHb_02b_t_body1, player_asset_pxtHb_02c_t_body1,
-    player_asset_pxtHb_02d_t_body1, player_asset_pxtHb_02z_t_body2, player_asset_pxtHb_02z_t_body3, player_asset_pxtHb_02z_t_cap01a,
-    player_asset_pxtHb_02z_t_cap01b, player_asset_pxtHb_02z_t_cap02a, player_asset_pxtHb_02z_t_cap02b, player_asset_pxtHb_02z_t_cap03a,
-    player_asset_pxtHb_02z_t_cap03b, player_asset_pxtHb_02z_t_cap04a, player_asset_pxtHb_02z_t_cap05a, player_asset_pxtHb_02z_t_cap06a,
-    player_asset_pxtHb_02z_t_cap08a, player_asset_pxtHb_02z_t_cap10a, player_asset_pxtHb_03a_t_body1, player_asset_pxtHb_03b_t_body1,
-    player_asset_pxtHb_03c_t_body1, player_asset_pxtHb_03d_t_body1, player_asset_pxtHb_03z_t_body2, player_asset_pxtHb_03z_t_body3,
-    player_asset_pxtHb_03z_t_cap01a, player_asset_pxtHb_03z_t_cap01b, player_asset_pxtHb_03z_t_cap02a, player_asset_pxtHb_03z_t_cap02b,
-    player_asset_pxtHb_03z_t_cap03a, player_asset_pxtHb_03z_t_cap03b, player_asset_pxtHb_03z_t_cap04a, player_asset_pxtHb_03z_t_cap05a,
-    player_asset_pxtHb_03z_t_cap06a, player_asset_pxtHb_03z_t_cap08a, player_asset_pxtHb_03z_t_cap10a, player_asset_pxtHb_04a_t_body1,
-    player_asset_pxtHb_04b_t_body1, player_asset_pxtHb_04c_t_body1, player_asset_pxtHb_04d_t_body1, player_asset_pxtHb_04z_t_body2,
-    player_asset_pxtHb_04z_t_body3, player_asset_pxtHb_04z_t_cap01a, player_asset_pxtHb_04z_t_cap01b, player_asset_pxtHb_04z_t_cap02a,
-    player_asset_pxtHb_04z_t_cap02b, player_asset_pxtHb_04z_t_cap03a, player_asset_pxtHb_04z_t_cap03b, player_asset_pxtHb_04z_t_cap04a,
-    player_asset_pxtHb_04z_t_cap05a, player_asset_pxtHb_04z_t_cap06a, player_asset_pxtHb_04z_t_cap08a, player_asset_pxtHb_04z_t_cap10a,
-    player_asset_pxtHb_05a_t_body1, player_asset_pxtHb_05b_t_body1, player_asset_pxtHb_05c_t_body1, player_asset_pxtHb_05d_t_body1,
-    player_asset_pxtHb_05z_t_body2, player_asset_pxtHb_05z_t_body3, player_asset_pxtHb_05z_t_cap01a, player_asset_pxtHb_05z_t_cap01b,
-    player_asset_pxtHb_05z_t_cap02a, player_asset_pxtHb_05z_t_cap02b, player_asset_pxtHb_05z_t_cap03a, player_asset_pxtHb_05z_t_cap03b,
-    player_asset_pxtHb_05z_t_cap04a, player_asset_pxtHb_05z_t_cap05a, player_asset_pxtHb_05z_t_cap06a, player_asset_pxtHb_05z_t_cap08a,
-    player_asset_pxtHb_05z_t_cap10a, player_asset_pxtHb_06a_t_body1, player_asset_pxtHb_06b_t_body1, player_asset_pxtHb_06c_t_body1,
-    player_asset_pxtHb_06d_t_body1, player_asset_pxtHb_06z_t_body2, player_asset_pxtHb_06z_t_body3, player_asset_pxtHb_06z_t_cap01a,
-    player_asset_pxtHb_06z_t_cap01b, player_asset_pxtHb_06z_t_cap02a, player_asset_pxtHb_06z_t_cap02b, player_asset_pxtHb_06z_t_cap03a,
-    player_asset_pxtHb_06z_t_cap03b, player_asset_pxtHb_06z_t_cap04a, player_asset_pxtHb_06z_t_cap05a, player_asset_pxtHb_06z_t_cap06a,
-    player_asset_pxtHb_06z_t_cap08a, player_asset_pxtHb_06z_t_cap10a, player_asset_pxtHb_07a_t_body1, player_asset_pxtHb_07b_t_body1,
-    player_asset_pxtHb_07c_t_body1, player_asset_pxtHb_07d_t_body1, player_asset_pxtHb_07z_t_body2, player_asset_pxtHb_07z_t_body3,
-    player_asset_pxtHb_07z_t_cap01a, player_asset_pxtHb_07z_t_cap01b, player_asset_pxtHb_07z_t_cap02a, player_asset_pxtHb_07z_t_cap02b,
-    player_asset_pxtHb_07z_t_cap03a, player_asset_pxtHb_07z_t_cap03b, player_asset_pxtHb_07z_t_cap04a, player_asset_pxtHb_07z_t_cap05a,
-    player_asset_pxtHb_07z_t_cap06a, player_asset_pxtHb_07z_t_cap08a, player_asset_pxtHb_07z_t_cap10a, player_asset_pxtHb_08a_t_body1,
-    player_asset_pxtHb_08b_t_body1, player_asset_pxtHb_08c_t_body1, player_asset_pxtHb_08d_t_body1, player_asset_pxtHb_08z_t_body2,
-    player_asset_pxtHb_08z_t_body3, player_asset_pxtHb_08z_t_cap01a, player_asset_pxtHb_08z_t_cap01b, player_asset_pxtHb_08z_t_cap02a,
-    player_asset_pxtHb_08z_t_cap02b, player_asset_pxtHb_08z_t_cap03a, player_asset_pxtHb_08z_t_cap03b, player_asset_pxtHb_08z_t_cap04a,
-    player_asset_pxtHb_08z_t_cap05a, player_asset_pxtHb_08z_t_cap06a, player_asset_pxtHb_08z_t_cap08a, player_asset_pxtHb_08z_t_cap10a,
-    player_asset_pxtHb_09a_t_body1, player_asset_pxtHb_09b_t_body1, player_asset_pxtHb_09c_t_body1, player_asset_pxtHb_09d_t_body1,
-    player_asset_pxtHb_09z_t_body2, player_asset_pxtHb_09z_t_body3, player_asset_pxtHb_09z_t_cap01a, player_asset_pxtHb_09z_t_cap01b,
-    player_asset_pxtHb_09z_t_cap02a, player_asset_pxtHb_09z_t_cap02b, player_asset_pxtHb_09z_t_cap03a, player_asset_pxtHb_09z_t_cap03b,
-    player_asset_pxtHb_09z_t_cap04a, player_asset_pxtHb_09z_t_cap05a, player_asset_pxtHb_09z_t_cap06a, player_asset_pxtHb_09z_t_cap08a,
-    player_asset_pxtHb_09z_t_cap10a, player_asset_pxtHb_10a_t_body1, player_asset_pxtHb_10b_t_body1, player_asset_pxtHb_10c_t_body1,
-    player_asset_pxtHb_10d_t_body1, player_asset_pxtHb_10z_t_body2, player_asset_pxtHb_10z_t_body3, player_asset_pxtHb_10z_t_cap01a,
-    player_asset_pxtHb_10z_t_cap01b, player_asset_pxtHb_10z_t_cap02a, player_asset_pxtHb_10z_t_cap02b, player_asset_pxtHb_10z_t_cap03a,
-    player_asset_pxtHb_10z_t_cap03b, player_asset_pxtHb_10z_t_cap04a, player_asset_pxtHb_10z_t_cap05a, player_asset_pxtHb_10z_t_cap06a,
-    player_asset_pxtHb_10z_t_cap08a, player_asset_pxtHb_10z_t_cap10a, player_asset_pxtHb_11a_t_body1, player_asset_pxtHb_11b_t_body1,
-    player_asset_pxtHb_11c_t_body1, player_asset_pxtHb_11d_t_body1, player_asset_pxtHb_11z_t_body2, player_asset_pxtHb_11z_t_body3,
-    player_asset_pxtHb_11z_t_cap01a, player_asset_pxtHb_11z_t_cap01b, player_asset_pxtHb_11z_t_cap02a, player_asset_pxtHb_11z_t_cap02b,
-    player_asset_pxtHb_11z_t_cap03a, player_asset_pxtHb_11z_t_cap03b, player_asset_pxtHb_11z_t_cap04a, player_asset_pxtHb_11z_t_cap05a,
-    player_asset_pxtHb_11z_t_cap06a, player_asset_pxtHb_11z_t_cap08a, player_asset_pxtHb_11z_t_cap10a, player_asset_pxtHb_12a_t_body1,
-    player_asset_pxtHb_12b_t_body1, player_asset_pxtHb_12c_t_body1, player_asset_pxtHb_12d_t_body1, player_asset_pxtHb_12z_t_body2,
-    player_asset_pxtHb_12z_t_body3, player_asset_pxtHb_12z_t_cap01a, player_asset_pxtHb_12z_t_cap01b, player_asset_pxtHb_12z_t_cap02a,
-    player_asset_pxtHb_12z_t_cap02b, player_asset_pxtHb_12z_t_cap03a, player_asset_pxtHb_12z_t_cap03b, player_asset_pxtHb_12z_t_cap04a,
-    player_asset_pxtHb_12z_t_cap05a, player_asset_pxtHb_12z_t_cap06a, player_asset_pxtHb_12z_t_cap08a, player_asset_pxtHb_12z_t_cap10a,
-    player_asset_pxtHb_13a_t_body1, player_asset_pxtHb_13b_t_body1, player_asset_pxtHb_13c_t_body1, player_asset_pxtHb_13d_t_body1,
-    player_asset_pxtHb_13z_t_body2, player_asset_pxtHb_13z_t_body3, player_asset_pxtHb_13z_t_cap01a, player_asset_pxtHb_13z_t_cap01b,
-    player_asset_pxtHb_13z_t_cap02a, player_asset_pxtHb_13z_t_cap02b, player_asset_pxtHb_13z_t_cap03a, player_asset_pxtHb_13z_t_cap03b,
-    player_asset_pxtHb_13z_t_cap04a, player_asset_pxtHb_13z_t_cap05a, player_asset_pxtHb_13z_t_cap06a, player_asset_pxtHb_13z_t_cap08a,
-    player_asset_pxtHb_13z_t_cap10a, player_asset_pxtHb_14a_t_body1, player_asset_pxtHb_14b_t_body1, player_asset_pxtHb_14c_t_body1,
-    player_asset_pxtHb_14d_t_body1, player_asset_pxtHb_14z_t_body2, player_asset_pxtHb_14z_t_body3, player_asset_pxtHb_14z_t_cap01a,
-    player_asset_pxtHb_14z_t_cap01b, player_asset_pxtHb_14z_t_cap02a, player_asset_pxtHb_14z_t_cap02b, player_asset_pxtHb_14z_t_cap03a,
-    player_asset_pxtHb_14z_t_cap03b, player_asset_pxtHb_14z_t_cap04a, player_asset_pxtHb_14z_t_cap05a, player_asset_pxtHb_14z_t_cap06a,
-    player_asset_pxtHb_14z_t_cap08a, player_asset_pxtHb_14z_t_cap10a, player_asset_pxtHb_15a_t_body1, player_asset_pxtHb_15b_t_body1,
-    player_asset_pxtHb_15c_t_body1, player_asset_pxtHb_15d_t_body1, player_asset_pxtHb_15z_t_body2, player_asset_pxtHb_15z_t_body3,
-    player_asset_pxtHb_15z_t_cap01a, player_asset_pxtHb_15z_t_cap01b, player_asset_pxtHb_15z_t_cap02a, player_asset_pxtHb_15z_t_cap02b,
-    player_asset_pxtHb_15z_t_cap03a, player_asset_pxtHb_15z_t_cap03b, player_asset_pxtHb_15z_t_cap04a, player_asset_pxtHb_15z_t_cap05a,
-    player_asset_pxtHb_15z_t_cap06a, player_asset_pxtHb_15z_t_cap08a, player_asset_pxtHb_15z_t_cap10a, player_asset_pxtHb_16a_t_body1,
-    player_asset_pxtHb_16b_t_body1, player_asset_pxtHb_16c_t_body1, player_asset_pxtHb_16d_t_body1, player_asset_pxtHb_16z_t_body2,
-    player_asset_pxtHb_16z_t_body3, player_asset_pxtHb_16z_t_cap01a, player_asset_pxtHb_16z_t_cap01b, player_asset_pxtHb_16z_t_cap02a,
-    player_asset_pxtHb_16z_t_cap02b, player_asset_pxtHb_16z_t_cap03a, player_asset_pxtHb_16z_t_cap03b, player_asset_pxtHb_16z_t_cap04a,
-    player_asset_pxtHb_16z_t_cap05a, player_asset_pxtHb_16z_t_cap06a, player_asset_pxtHb_16z_t_cap08a, player_asset_pxtHb_16z_t_cap10a,
-    player_asset_pxtHb_17a_t_body1, player_asset_pxtHb_17b_t_body1, player_asset_pxtHb_17c_t_body1, player_asset_pxtHb_17d_t_body1,
-    player_asset_pxtHb_17z_t_body2, player_asset_pxtHb_17z_t_body3, player_asset_pxtHb_17z_t_cap01a, player_asset_pxtHb_17z_t_cap01b,
-    player_asset_pxtHb_17z_t_cap02a, player_asset_pxtHb_17z_t_cap02b, player_asset_pxtHb_17z_t_cap03a, player_asset_pxtHb_17z_t_cap03b,
-    player_asset_pxtHb_17z_t_cap04a, player_asset_pxtHb_17z_t_cap05a, player_asset_pxtHb_17z_t_cap06a, player_asset_pxtHb_17z_t_cap08a,
-    player_asset_pxtHb_17z_t_cap10a, player_asset_pxtHb_18a_t_body1, player_asset_pxtHb_18b_t_body1, player_asset_pxtHb_18c_t_body1,
-    player_asset_pxtHb_18d_t_body1, player_asset_pxtHb_18z_t_body2, player_asset_pxtHb_18z_t_body3, player_asset_pxtHb_18z_t_cap01a,
-    player_asset_pxtHb_18z_t_cap01b, player_asset_pxtHb_18z_t_cap02a, player_asset_pxtHb_18z_t_cap02b, player_asset_pxtHb_18z_t_cap03a,
-    player_asset_pxtHb_18z_t_cap03b, player_asset_pxtHb_18z_t_cap04a, player_asset_pxtHb_18z_t_cap05a, player_asset_pxtHb_18z_t_cap06a,
-    player_asset_pxtHb_18z_t_cap08a, player_asset_pxtHb_18z_t_cap10a, player_asset_pxtHf_00a_t_mimi, player_asset_pxtHf_00b_t_mimi,
-    player_asset_pxtHf_00c_t_mimi, player_asset_pxtHf_00d_t_mimi, player_asset_pxtHf_01a_t_kao, player_asset_pxtHf_01b_t_kao,
-    player_asset_pxtHf_01c_t_kao, player_asset_pxtHf_01d_t_kao, player_asset_pxtHf_02a_t_kao, player_asset_pxtHf_02b_t_kao,
-    player_asset_pxtHf_02c_t_kao, player_asset_pxtHf_02d_t_kao, player_asset_pxtHf_03a_t_kao, player_asset_pxtHf_03b_t_kao,
-    player_asset_pxtHf_03c_t_kao, player_asset_pxtHf_03d_t_kao, player_asset_pxtHf_04a_t_kao, player_asset_pxtHf_04b_t_kao,
-    player_asset_pxtHf_04c_t_kao, player_asset_pxtHf_04d_t_kao, player_asset_pxtHf_05a_t_kao, player_asset_pxtHf_05b_t_kao,
-    player_asset_pxtHf_05c_t_kao, player_asset_pxtHf_05d_t_kao, player_asset_pxtHh_01z_t_hair, player_asset_pxtHh_02z_t_hair,
-    player_asset_pxtHh_03z_t_hair, player_asset_pxtHh_04z_t_hair, player_asset_pxtHh_05z_t_hair, player_asset_pxtHh_06z_t_hair,
-    player_asset_pxtHh_07z_t_hair, player_asset_pxtHh_08z_t_hair1, player_asset_pxtHh_09z_t_hair1, player_asset_pxtHh_10z_t_hair,
-    player_asset_pxtHt_00a_t_te, player_asset_pxtHt_00b_t_te, player_asset_pxtHt_00c_t_te, player_asset_pxtHt_00d_t_te,
-    player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core,
-    player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core,
-    player_asset_pxtZc_01i_t_core, player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
+    player_asset_pxtHb_01a_t_body1,  player_asset_pxtHb_01b_t_body1,  player_asset_pxtHb_01c_t_body1,
+    player_asset_pxtHb_01d_t_body1,  player_asset_pxtHb_01z_t_body2,  player_asset_pxtHb_01z_t_body3,
+    player_asset_pxtHb_01z_t_cap01a, player_asset_pxtHb_01z_t_cap01b, player_asset_pxtHb_01z_t_cap02a,
+    player_asset_pxtHb_01z_t_cap02b, player_asset_pxtHb_01z_t_cap03a, player_asset_pxtHb_01z_t_cap03b,
+    player_asset_pxtHb_01z_t_cap04a, player_asset_pxtHb_01z_t_cap05a, player_asset_pxtHb_01z_t_cap06a,
+    player_asset_pxtHb_01z_t_cap08a, player_asset_pxtHb_01z_t_cap10a, player_asset_pxtHb_02a_t_body1,
+    player_asset_pxtHb_02b_t_body1,  player_asset_pxtHb_02c_t_body1,  player_asset_pxtHb_02d_t_body1,
+    player_asset_pxtHb_02z_t_body2,  player_asset_pxtHb_02z_t_body3,  player_asset_pxtHb_02z_t_cap01a,
+    player_asset_pxtHb_02z_t_cap01b, player_asset_pxtHb_02z_t_cap02a, player_asset_pxtHb_02z_t_cap02b,
+    player_asset_pxtHb_02z_t_cap03a, player_asset_pxtHb_02z_t_cap03b, player_asset_pxtHb_02z_t_cap04a,
+    player_asset_pxtHb_02z_t_cap05a, player_asset_pxtHb_02z_t_cap06a, player_asset_pxtHb_02z_t_cap08a,
+    player_asset_pxtHb_02z_t_cap10a, player_asset_pxtHb_03a_t_body1,  player_asset_pxtHb_03b_t_body1,
+    player_asset_pxtHb_03c_t_body1,  player_asset_pxtHb_03d_t_body1,  player_asset_pxtHb_03z_t_body2,
+    player_asset_pxtHb_03z_t_body3,  player_asset_pxtHb_03z_t_cap01a, player_asset_pxtHb_03z_t_cap01b,
+    player_asset_pxtHb_03z_t_cap02a, player_asset_pxtHb_03z_t_cap02b, player_asset_pxtHb_03z_t_cap03a,
+    player_asset_pxtHb_03z_t_cap03b, player_asset_pxtHb_03z_t_cap04a, player_asset_pxtHb_03z_t_cap05a,
+    player_asset_pxtHb_03z_t_cap06a, player_asset_pxtHb_03z_t_cap08a, player_asset_pxtHb_03z_t_cap10a,
+    player_asset_pxtHb_04a_t_body1,  player_asset_pxtHb_04b_t_body1,  player_asset_pxtHb_04c_t_body1,
+    player_asset_pxtHb_04d_t_body1,  player_asset_pxtHb_04z_t_body2,  player_asset_pxtHb_04z_t_body3,
+    player_asset_pxtHb_04z_t_cap01a, player_asset_pxtHb_04z_t_cap01b, player_asset_pxtHb_04z_t_cap02a,
+    player_asset_pxtHb_04z_t_cap02b, player_asset_pxtHb_04z_t_cap03a, player_asset_pxtHb_04z_t_cap03b,
+    player_asset_pxtHb_04z_t_cap04a, player_asset_pxtHb_04z_t_cap05a, player_asset_pxtHb_04z_t_cap06a,
+    player_asset_pxtHb_04z_t_cap08a, player_asset_pxtHb_04z_t_cap10a, player_asset_pxtHb_05a_t_body1,
+    player_asset_pxtHb_05b_t_body1,  player_asset_pxtHb_05c_t_body1,  player_asset_pxtHb_05d_t_body1,
+    player_asset_pxtHb_05z_t_body2,  player_asset_pxtHb_05z_t_body3,  player_asset_pxtHb_05z_t_cap01a,
+    player_asset_pxtHb_05z_t_cap01b, player_asset_pxtHb_05z_t_cap02a, player_asset_pxtHb_05z_t_cap02b,
+    player_asset_pxtHb_05z_t_cap03a, player_asset_pxtHb_05z_t_cap03b, player_asset_pxtHb_05z_t_cap04a,
+    player_asset_pxtHb_05z_t_cap05a, player_asset_pxtHb_05z_t_cap06a, player_asset_pxtHb_05z_t_cap08a,
+    player_asset_pxtHb_05z_t_cap10a, player_asset_pxtHb_06a_t_body1,  player_asset_pxtHb_06b_t_body1,
+    player_asset_pxtHb_06c_t_body1,  player_asset_pxtHb_06d_t_body1,  player_asset_pxtHb_06z_t_body2,
+    player_asset_pxtHb_06z_t_body3,  player_asset_pxtHb_06z_t_cap01a, player_asset_pxtHb_06z_t_cap01b,
+    player_asset_pxtHb_06z_t_cap02a, player_asset_pxtHb_06z_t_cap02b, player_asset_pxtHb_06z_t_cap03a,
+    player_asset_pxtHb_06z_t_cap03b, player_asset_pxtHb_06z_t_cap04a, player_asset_pxtHb_06z_t_cap05a,
+    player_asset_pxtHb_06z_t_cap06a, player_asset_pxtHb_06z_t_cap08a, player_asset_pxtHb_06z_t_cap10a,
+    player_asset_pxtHb_07a_t_body1,  player_asset_pxtHb_07b_t_body1,  player_asset_pxtHb_07c_t_body1,
+    player_asset_pxtHb_07d_t_body1,  player_asset_pxtHb_07z_t_body2,  player_asset_pxtHb_07z_t_body3,
+    player_asset_pxtHb_07z_t_cap01a, player_asset_pxtHb_07z_t_cap01b, player_asset_pxtHb_07z_t_cap02a,
+    player_asset_pxtHb_07z_t_cap02b, player_asset_pxtHb_07z_t_cap03a, player_asset_pxtHb_07z_t_cap03b,
+    player_asset_pxtHb_07z_t_cap04a, player_asset_pxtHb_07z_t_cap05a, player_asset_pxtHb_07z_t_cap06a,
+    player_asset_pxtHb_07z_t_cap08a, player_asset_pxtHb_07z_t_cap10a, player_asset_pxtHb_08a_t_body1,
+    player_asset_pxtHb_08b_t_body1,  player_asset_pxtHb_08c_t_body1,  player_asset_pxtHb_08d_t_body1,
+    player_asset_pxtHb_08z_t_body2,  player_asset_pxtHb_08z_t_body3,  player_asset_pxtHb_08z_t_cap01a,
+    player_asset_pxtHb_08z_t_cap01b, player_asset_pxtHb_08z_t_cap02a, player_asset_pxtHb_08z_t_cap02b,
+    player_asset_pxtHb_08z_t_cap03a, player_asset_pxtHb_08z_t_cap03b, player_asset_pxtHb_08z_t_cap04a,
+    player_asset_pxtHb_08z_t_cap05a, player_asset_pxtHb_08z_t_cap06a, player_asset_pxtHb_08z_t_cap08a,
+    player_asset_pxtHb_08z_t_cap10a, player_asset_pxtHb_09a_t_body1,  player_asset_pxtHb_09b_t_body1,
+    player_asset_pxtHb_09c_t_body1,  player_asset_pxtHb_09d_t_body1,  player_asset_pxtHb_09z_t_body2,
+    player_asset_pxtHb_09z_t_body3,  player_asset_pxtHb_09z_t_cap01a, player_asset_pxtHb_09z_t_cap01b,
+    player_asset_pxtHb_09z_t_cap02a, player_asset_pxtHb_09z_t_cap02b, player_asset_pxtHb_09z_t_cap03a,
+    player_asset_pxtHb_09z_t_cap03b, player_asset_pxtHb_09z_t_cap04a, player_asset_pxtHb_09z_t_cap05a,
+    player_asset_pxtHb_09z_t_cap06a, player_asset_pxtHb_09z_t_cap08a, player_asset_pxtHb_09z_t_cap10a,
+    player_asset_pxtHb_10a_t_body1,  player_asset_pxtHb_10b_t_body1,  player_asset_pxtHb_10c_t_body1,
+    player_asset_pxtHb_10d_t_body1,  player_asset_pxtHb_10z_t_body2,  player_asset_pxtHb_10z_t_body3,
+    player_asset_pxtHb_10z_t_cap01a, player_asset_pxtHb_10z_t_cap01b, player_asset_pxtHb_10z_t_cap02a,
+    player_asset_pxtHb_10z_t_cap02b, player_asset_pxtHb_10z_t_cap03a, player_asset_pxtHb_10z_t_cap03b,
+    player_asset_pxtHb_10z_t_cap04a, player_asset_pxtHb_10z_t_cap05a, player_asset_pxtHb_10z_t_cap06a,
+    player_asset_pxtHb_10z_t_cap08a, player_asset_pxtHb_10z_t_cap10a, player_asset_pxtHb_11a_t_body1,
+    player_asset_pxtHb_11b_t_body1,  player_asset_pxtHb_11c_t_body1,  player_asset_pxtHb_11d_t_body1,
+    player_asset_pxtHb_11z_t_body2,  player_asset_pxtHb_11z_t_body3,  player_asset_pxtHb_11z_t_cap01a,
+    player_asset_pxtHb_11z_t_cap01b, player_asset_pxtHb_11z_t_cap02a, player_asset_pxtHb_11z_t_cap02b,
+    player_asset_pxtHb_11z_t_cap03a, player_asset_pxtHb_11z_t_cap03b, player_asset_pxtHb_11z_t_cap04a,
+    player_asset_pxtHb_11z_t_cap05a, player_asset_pxtHb_11z_t_cap06a, player_asset_pxtHb_11z_t_cap08a,
+    player_asset_pxtHb_11z_t_cap10a, player_asset_pxtHb_12a_t_body1,  player_asset_pxtHb_12b_t_body1,
+    player_asset_pxtHb_12c_t_body1,  player_asset_pxtHb_12d_t_body1,  player_asset_pxtHb_12z_t_body2,
+    player_asset_pxtHb_12z_t_body3,  player_asset_pxtHb_12z_t_cap01a, player_asset_pxtHb_12z_t_cap01b,
+    player_asset_pxtHb_12z_t_cap02a, player_asset_pxtHb_12z_t_cap02b, player_asset_pxtHb_12z_t_cap03a,
+    player_asset_pxtHb_12z_t_cap03b, player_asset_pxtHb_12z_t_cap04a, player_asset_pxtHb_12z_t_cap05a,
+    player_asset_pxtHb_12z_t_cap06a, player_asset_pxtHb_12z_t_cap08a, player_asset_pxtHb_12z_t_cap10a,
+    player_asset_pxtHb_13a_t_body1,  player_asset_pxtHb_13b_t_body1,  player_asset_pxtHb_13c_t_body1,
+    player_asset_pxtHb_13d_t_body1,  player_asset_pxtHb_13z_t_body2,  player_asset_pxtHb_13z_t_body3,
+    player_asset_pxtHb_13z_t_cap01a, player_asset_pxtHb_13z_t_cap01b, player_asset_pxtHb_13z_t_cap02a,
+    player_asset_pxtHb_13z_t_cap02b, player_asset_pxtHb_13z_t_cap03a, player_asset_pxtHb_13z_t_cap03b,
+    player_asset_pxtHb_13z_t_cap04a, player_asset_pxtHb_13z_t_cap05a, player_asset_pxtHb_13z_t_cap06a,
+    player_asset_pxtHb_13z_t_cap08a, player_asset_pxtHb_13z_t_cap10a, player_asset_pxtHb_14a_t_body1,
+    player_asset_pxtHb_14b_t_body1,  player_asset_pxtHb_14c_t_body1,  player_asset_pxtHb_14d_t_body1,
+    player_asset_pxtHb_14z_t_body2,  player_asset_pxtHb_14z_t_body3,  player_asset_pxtHb_14z_t_cap01a,
+    player_asset_pxtHb_14z_t_cap01b, player_asset_pxtHb_14z_t_cap02a, player_asset_pxtHb_14z_t_cap02b,
+    player_asset_pxtHb_14z_t_cap03a, player_asset_pxtHb_14z_t_cap03b, player_asset_pxtHb_14z_t_cap04a,
+    player_asset_pxtHb_14z_t_cap05a, player_asset_pxtHb_14z_t_cap06a, player_asset_pxtHb_14z_t_cap08a,
+    player_asset_pxtHb_14z_t_cap10a, player_asset_pxtHb_15a_t_body1,  player_asset_pxtHb_15b_t_body1,
+    player_asset_pxtHb_15c_t_body1,  player_asset_pxtHb_15d_t_body1,  player_asset_pxtHb_15z_t_body2,
+    player_asset_pxtHb_15z_t_body3,  player_asset_pxtHb_15z_t_cap01a, player_asset_pxtHb_15z_t_cap01b,
+    player_asset_pxtHb_15z_t_cap02a, player_asset_pxtHb_15z_t_cap02b, player_asset_pxtHb_15z_t_cap03a,
+    player_asset_pxtHb_15z_t_cap03b, player_asset_pxtHb_15z_t_cap04a, player_asset_pxtHb_15z_t_cap05a,
+    player_asset_pxtHb_15z_t_cap06a, player_asset_pxtHb_15z_t_cap08a, player_asset_pxtHb_15z_t_cap10a,
+    player_asset_pxtHb_16a_t_body1,  player_asset_pxtHb_16b_t_body1,  player_asset_pxtHb_16c_t_body1,
+    player_asset_pxtHb_16d_t_body1,  player_asset_pxtHb_16z_t_body2,  player_asset_pxtHb_16z_t_body3,
+    player_asset_pxtHb_16z_t_cap01a, player_asset_pxtHb_16z_t_cap01b, player_asset_pxtHb_16z_t_cap02a,
+    player_asset_pxtHb_16z_t_cap02b, player_asset_pxtHb_16z_t_cap03a, player_asset_pxtHb_16z_t_cap03b,
+    player_asset_pxtHb_16z_t_cap04a, player_asset_pxtHb_16z_t_cap05a, player_asset_pxtHb_16z_t_cap06a,
+    player_asset_pxtHb_16z_t_cap08a, player_asset_pxtHb_16z_t_cap10a, player_asset_pxtHb_17a_t_body1,
+    player_asset_pxtHb_17b_t_body1,  player_asset_pxtHb_17c_t_body1,  player_asset_pxtHb_17d_t_body1,
+    player_asset_pxtHb_17z_t_body2,  player_asset_pxtHb_17z_t_body3,  player_asset_pxtHb_17z_t_cap01a,
+    player_asset_pxtHb_17z_t_cap01b, player_asset_pxtHb_17z_t_cap02a, player_asset_pxtHb_17z_t_cap02b,
+    player_asset_pxtHb_17z_t_cap03a, player_asset_pxtHb_17z_t_cap03b, player_asset_pxtHb_17z_t_cap04a,
+    player_asset_pxtHb_17z_t_cap05a, player_asset_pxtHb_17z_t_cap06a, player_asset_pxtHb_17z_t_cap08a,
+    player_asset_pxtHb_17z_t_cap10a, player_asset_pxtHb_18a_t_body1,  player_asset_pxtHb_18b_t_body1,
+    player_asset_pxtHb_18c_t_body1,  player_asset_pxtHb_18d_t_body1,  player_asset_pxtHb_18z_t_body2,
+    player_asset_pxtHb_18z_t_body3,  player_asset_pxtHb_18z_t_cap01a, player_asset_pxtHb_18z_t_cap01b,
+    player_asset_pxtHb_18z_t_cap02a, player_asset_pxtHb_18z_t_cap02b, player_asset_pxtHb_18z_t_cap03a,
+    player_asset_pxtHb_18z_t_cap03b, player_asset_pxtHb_18z_t_cap04a, player_asset_pxtHb_18z_t_cap05a,
+    player_asset_pxtHb_18z_t_cap06a, player_asset_pxtHb_18z_t_cap08a, player_asset_pxtHb_18z_t_cap10a,
+    player_asset_pxtHf_00a_t_mimi,   player_asset_pxtHf_00b_t_mimi,   player_asset_pxtHf_00c_t_mimi,
+    player_asset_pxtHf_00d_t_mimi,   player_asset_pxtHf_01a_t_kao,    player_asset_pxtHf_01b_t_kao,
+    player_asset_pxtHf_01c_t_kao,    player_asset_pxtHf_01d_t_kao,    player_asset_pxtHf_02a_t_kao,
+    player_asset_pxtHf_02b_t_kao,    player_asset_pxtHf_02c_t_kao,    player_asset_pxtHf_02d_t_kao,
+    player_asset_pxtHf_03a_t_kao,    player_asset_pxtHf_03b_t_kao,    player_asset_pxtHf_03c_t_kao,
+    player_asset_pxtHf_03d_t_kao,    player_asset_pxtHf_04a_t_kao,    player_asset_pxtHf_04b_t_kao,
+    player_asset_pxtHf_04c_t_kao,    player_asset_pxtHf_04d_t_kao,    player_asset_pxtHf_05a_t_kao,
+    player_asset_pxtHf_05b_t_kao,    player_asset_pxtHf_05c_t_kao,    player_asset_pxtHf_05d_t_kao,
+    player_asset_pxtHh_01z_t_hair,   player_asset_pxtHh_02z_t_hair,   player_asset_pxtHh_03z_t_hair,
+    player_asset_pxtHh_04z_t_hair,   player_asset_pxtHh_05z_t_hair,   player_asset_pxtHh_06z_t_hair,
+    player_asset_pxtHh_07z_t_hair,   player_asset_pxtHh_08z_t_hair1,  player_asset_pxtHh_09z_t_hair1,
+    player_asset_pxtHh_10z_t_hair,   player_asset_pxtHt_00a_t_te,     player_asset_pxtHt_00b_t_te,
+    player_asset_pxtHt_00c_t_te,     player_asset_pxtHt_00d_t_te,     player_asset_pxtZc_01a_t_core,
+    player_asset_pxtZc_01b_t_core,   player_asset_pxtZc_01c_t_core,   player_asset_pxtZc_01d_t_core,
+    player_asset_pxtZc_01e_t_core,   player_asset_pxtZc_01f_t_core,   player_asset_pxtZc_01g_t_core,
+    player_asset_pxtZc_01h_t_core,   player_asset_pxtZc_01i_t_core,   player_asset_pxtZc_01j_t_core,
+    player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_pli_archive_texture_names[516] = {
-    player_asset_pxtIb_01a_t_body1, player_asset_pxtIb_01a_t_body2, player_asset_pxtIb_01a_t_body3, player_asset_pxtIb_01b_t_body1,
-    player_asset_pxtIb_01b_t_body2, player_asset_pxtIb_01b_t_body3, player_asset_pxtIb_01c_t_body1, player_asset_pxtIb_01c_t_body2,
-    player_asset_pxtIb_01c_t_body3, player_asset_pxtIb_01d_t_body1, player_asset_pxtIb_01d_t_body2, player_asset_pxtIb_01d_t_body3,
-    player_asset_pxtIb_01z_t_cap01a, player_asset_pxtIb_01z_t_cap01b, player_asset_pxtIb_01z_t_cap02a, player_asset_pxtIb_01z_t_cap02b,
-    player_asset_pxtIb_01z_t_cap03a, player_asset_pxtIb_01z_t_cap03b, player_asset_pxtIb_01z_t_cap04a, player_asset_pxtIb_01z_t_cap04b,
-    player_asset_pxtIb_01z_t_cap05a, player_asset_pxtIb_01z_t_cap06a, player_asset_pxtIb_01z_t_cap06b, player_asset_pxtIb_01z_t_cap07a,
-    player_asset_pxtIb_01z_t_cap09a, player_asset_pxtIb_01z_t_cap10a, player_asset_pxtIb_02a_t_body1, player_asset_pxtIb_02a_t_body2,
-    player_asset_pxtIb_02a_t_body3, player_asset_pxtIb_02b_t_body1, player_asset_pxtIb_02b_t_body2, player_asset_pxtIb_02b_t_body3,
-    player_asset_pxtIb_02c_t_body1, player_asset_pxtIb_02c_t_body2, player_asset_pxtIb_02c_t_body3, player_asset_pxtIb_02d_t_body1,
-    player_asset_pxtIb_02d_t_body2, player_asset_pxtIb_02d_t_body3, player_asset_pxtIb_02z_t_cap01a, player_asset_pxtIb_02z_t_cap01b,
-    player_asset_pxtIb_02z_t_cap02a, player_asset_pxtIb_02z_t_cap02b, player_asset_pxtIb_02z_t_cap03a, player_asset_pxtIb_02z_t_cap03b,
-    player_asset_pxtIb_02z_t_cap04a, player_asset_pxtIb_02z_t_cap04b, player_asset_pxtIb_02z_t_cap05a, player_asset_pxtIb_02z_t_cap06a,
-    player_asset_pxtIb_02z_t_cap06b, player_asset_pxtIb_02z_t_cap07a, player_asset_pxtIb_02z_t_cap09a, player_asset_pxtIb_02z_t_cap10a,
-    player_asset_pxtIb_03a_t_body1, player_asset_pxtIb_03a_t_body2, player_asset_pxtIb_03a_t_body3, player_asset_pxtIb_03b_t_body1,
-    player_asset_pxtIb_03b_t_body2, player_asset_pxtIb_03b_t_body3, player_asset_pxtIb_03c_t_body1, player_asset_pxtIb_03c_t_body2,
-    player_asset_pxtIb_03c_t_body3, player_asset_pxtIb_03d_t_body1, player_asset_pxtIb_03d_t_body2, player_asset_pxtIb_03d_t_body3,
-    player_asset_pxtIb_03z_t_cap01a, player_asset_pxtIb_03z_t_cap01b, player_asset_pxtIb_03z_t_cap02a, player_asset_pxtIb_03z_t_cap02b,
-    player_asset_pxtIb_03z_t_cap03a, player_asset_pxtIb_03z_t_cap03b, player_asset_pxtIb_03z_t_cap04a, player_asset_pxtIb_03z_t_cap04b,
-    player_asset_pxtIb_03z_t_cap05a, player_asset_pxtIb_03z_t_cap06a, player_asset_pxtIb_03z_t_cap06b, player_asset_pxtIb_03z_t_cap07a,
-    player_asset_pxtIb_03z_t_cap09a, player_asset_pxtIb_03z_t_cap10a, player_asset_pxtIb_04a_t_body1, player_asset_pxtIb_04a_t_body2,
-    player_asset_pxtIb_04a_t_body3, player_asset_pxtIb_04b_t_body1, player_asset_pxtIb_04b_t_body2, player_asset_pxtIb_04b_t_body3,
-    player_asset_pxtIb_04c_t_body1, player_asset_pxtIb_04c_t_body2, player_asset_pxtIb_04c_t_body3, player_asset_pxtIb_04d_t_body1,
-    player_asset_pxtIb_04d_t_body2, player_asset_pxtIb_04d_t_body3, player_asset_pxtIb_04z_t_cap01a, player_asset_pxtIb_04z_t_cap01b,
-    player_asset_pxtIb_04z_t_cap02a, player_asset_pxtIb_04z_t_cap02b, player_asset_pxtIb_04z_t_cap03a, player_asset_pxtIb_04z_t_cap03b,
-    player_asset_pxtIb_04z_t_cap04a, player_asset_pxtIb_04z_t_cap04b, player_asset_pxtIb_04z_t_cap05a, player_asset_pxtIb_04z_t_cap06a,
-    player_asset_pxtIb_04z_t_cap06b, player_asset_pxtIb_04z_t_cap07a, player_asset_pxtIb_04z_t_cap09a, player_asset_pxtIb_04z_t_cap10a,
-    player_asset_pxtIb_05a_t_body1, player_asset_pxtIb_05a_t_body2, player_asset_pxtIb_05a_t_body3, player_asset_pxtIb_05b_t_body1,
-    player_asset_pxtIb_05b_t_body2, player_asset_pxtIb_05b_t_body3, player_asset_pxtIb_05c_t_body1, player_asset_pxtIb_05c_t_body2,
-    player_asset_pxtIb_05c_t_body3, player_asset_pxtIb_05d_t_body1, player_asset_pxtIb_05d_t_body2, player_asset_pxtIb_05d_t_body3,
-    player_asset_pxtIb_05z_t_cap01a, player_asset_pxtIb_05z_t_cap01b, player_asset_pxtIb_05z_t_cap02a, player_asset_pxtIb_05z_t_cap02b,
-    player_asset_pxtIb_05z_t_cap03a, player_asset_pxtIb_05z_t_cap03b, player_asset_pxtIb_05z_t_cap04a, player_asset_pxtIb_05z_t_cap04b,
-    player_asset_pxtIb_05z_t_cap05a, player_asset_pxtIb_05z_t_cap06a, player_asset_pxtIb_05z_t_cap06b, player_asset_pxtIb_05z_t_cap07a,
-    player_asset_pxtIb_05z_t_cap09a, player_asset_pxtIb_05z_t_cap10a, player_asset_pxtIb_06a_t_body1, player_asset_pxtIb_06a_t_body2,
-    player_asset_pxtIb_06a_t_body3, player_asset_pxtIb_06b_t_body1, player_asset_pxtIb_06b_t_body2, player_asset_pxtIb_06b_t_body3,
-    player_asset_pxtIb_06c_t_body1, player_asset_pxtIb_06c_t_body2, player_asset_pxtIb_06c_t_body3, player_asset_pxtIb_06d_t_body1,
-    player_asset_pxtIb_06d_t_body2, player_asset_pxtIb_06d_t_body3, player_asset_pxtIb_06z_t_cap01a, player_asset_pxtIb_06z_t_cap01b,
-    player_asset_pxtIb_06z_t_cap02a, player_asset_pxtIb_06z_t_cap02b, player_asset_pxtIb_06z_t_cap03a, player_asset_pxtIb_06z_t_cap03b,
-    player_asset_pxtIb_06z_t_cap04a, player_asset_pxtIb_06z_t_cap04b, player_asset_pxtIb_06z_t_cap05a, player_asset_pxtIb_06z_t_cap06a,
-    player_asset_pxtIb_06z_t_cap06b, player_asset_pxtIb_06z_t_cap07a, player_asset_pxtIb_06z_t_cap09a, player_asset_pxtIb_06z_t_cap10a,
-    player_asset_pxtIb_07a_t_body1, player_asset_pxtIb_07a_t_body2, player_asset_pxtIb_07a_t_body3, player_asset_pxtIb_07b_t_body1,
-    player_asset_pxtIb_07b_t_body2, player_asset_pxtIb_07b_t_body3, player_asset_pxtIb_07c_t_body1, player_asset_pxtIb_07c_t_body2,
-    player_asset_pxtIb_07c_t_body3, player_asset_pxtIb_07d_t_body1, player_asset_pxtIb_07d_t_body2, player_asset_pxtIb_07d_t_body3,
-    player_asset_pxtIb_07z_t_cap01a, player_asset_pxtIb_07z_t_cap01b, player_asset_pxtIb_07z_t_cap02a, player_asset_pxtIb_07z_t_cap02b,
-    player_asset_pxtIb_07z_t_cap03a, player_asset_pxtIb_07z_t_cap03b, player_asset_pxtIb_07z_t_cap04a, player_asset_pxtIb_07z_t_cap04b,
-    player_asset_pxtIb_07z_t_cap05a, player_asset_pxtIb_07z_t_cap06a, player_asset_pxtIb_07z_t_cap06b, player_asset_pxtIb_07z_t_cap07a,
-    player_asset_pxtIb_07z_t_cap09a, player_asset_pxtIb_07z_t_cap10a, player_asset_pxtIb_08a_t_body1, player_asset_pxtIb_08a_t_body2,
-    player_asset_pxtIb_08a_t_body3, player_asset_pxtIb_08b_t_body1, player_asset_pxtIb_08b_t_body2, player_asset_pxtIb_08b_t_body3,
-    player_asset_pxtIb_08c_t_body1, player_asset_pxtIb_08c_t_body2, player_asset_pxtIb_08c_t_body3, player_asset_pxtIb_08d_t_body1,
-    player_asset_pxtIb_08d_t_body2, player_asset_pxtIb_08d_t_body3, player_asset_pxtIb_08z_t_cap01a, player_asset_pxtIb_08z_t_cap01b,
-    player_asset_pxtIb_08z_t_cap02a, player_asset_pxtIb_08z_t_cap02b, player_asset_pxtIb_08z_t_cap03a, player_asset_pxtIb_08z_t_cap03b,
-    player_asset_pxtIb_08z_t_cap04a, player_asset_pxtIb_08z_t_cap04b, player_asset_pxtIb_08z_t_cap05a, player_asset_pxtIb_08z_t_cap06a,
-    player_asset_pxtIb_08z_t_cap06b, player_asset_pxtIb_08z_t_cap07a, player_asset_pxtIb_08z_t_cap09a, player_asset_pxtIb_08z_t_cap10a,
-    player_asset_pxtIb_09a_t_body1, player_asset_pxtIb_09a_t_body2, player_asset_pxtIb_09a_t_body3, player_asset_pxtIb_09b_t_body1,
-    player_asset_pxtIb_09b_t_body2, player_asset_pxtIb_09b_t_body3, player_asset_pxtIb_09c_t_body1, player_asset_pxtIb_09c_t_body2,
-    player_asset_pxtIb_09c_t_body3, player_asset_pxtIb_09d_t_body1, player_asset_pxtIb_09d_t_body2, player_asset_pxtIb_09d_t_body3,
-    player_asset_pxtIb_09z_t_cap01a, player_asset_pxtIb_09z_t_cap01b, player_asset_pxtIb_09z_t_cap02a, player_asset_pxtIb_09z_t_cap02b,
-    player_asset_pxtIb_09z_t_cap03a, player_asset_pxtIb_09z_t_cap03b, player_asset_pxtIb_09z_t_cap04a, player_asset_pxtIb_09z_t_cap04b,
-    player_asset_pxtIb_09z_t_cap05a, player_asset_pxtIb_09z_t_cap06a, player_asset_pxtIb_09z_t_cap06b, player_asset_pxtIb_09z_t_cap07a,
-    player_asset_pxtIb_09z_t_cap09a, player_asset_pxtIb_09z_t_cap10a, player_asset_pxtIb_10a_t_body1, player_asset_pxtIb_10a_t_body2,
-    player_asset_pxtIb_10a_t_body3, player_asset_pxtIb_10b_t_body1, player_asset_pxtIb_10b_t_body2, player_asset_pxtIb_10b_t_body3,
-    player_asset_pxtIb_10c_t_body1, player_asset_pxtIb_10c_t_body2, player_asset_pxtIb_10c_t_body3, player_asset_pxtIb_10d_t_body1,
-    player_asset_pxtIb_10d_t_body2, player_asset_pxtIb_10d_t_body3, player_asset_pxtIb_10z_t_cap01a, player_asset_pxtIb_10z_t_cap01b,
-    player_asset_pxtIb_10z_t_cap02a, player_asset_pxtIb_10z_t_cap02b, player_asset_pxtIb_10z_t_cap03a, player_asset_pxtIb_10z_t_cap03b,
-    player_asset_pxtIb_10z_t_cap04a, player_asset_pxtIb_10z_t_cap04b, player_asset_pxtIb_10z_t_cap05a, player_asset_pxtIb_10z_t_cap06a,
-    player_asset_pxtIb_10z_t_cap06b, player_asset_pxtIb_10z_t_cap07a, player_asset_pxtIb_10z_t_cap09a, player_asset_pxtIb_10z_t_cap10a,
-    player_asset_pxtIb_11a_t_body1, player_asset_pxtIb_11a_t_body2, player_asset_pxtIb_11a_t_body3, player_asset_pxtIb_11b_t_body1,
-    player_asset_pxtIb_11b_t_body2, player_asset_pxtIb_11b_t_body3, player_asset_pxtIb_11c_t_body1, player_asset_pxtIb_11c_t_body2,
-    player_asset_pxtIb_11c_t_body3, player_asset_pxtIb_11d_t_body1, player_asset_pxtIb_11d_t_body2, player_asset_pxtIb_11d_t_body3,
-    player_asset_pxtIb_11z_t_cap01a, player_asset_pxtIb_11z_t_cap01b, player_asset_pxtIb_11z_t_cap02a, player_asset_pxtIb_11z_t_cap02b,
-    player_asset_pxtIb_11z_t_cap03a, player_asset_pxtIb_11z_t_cap03b, player_asset_pxtIb_11z_t_cap04a, player_asset_pxtIb_11z_t_cap04b,
-    player_asset_pxtIb_11z_t_cap05a, player_asset_pxtIb_11z_t_cap06a, player_asset_pxtIb_11z_t_cap06b, player_asset_pxtIb_11z_t_cap07a,
-    player_asset_pxtIb_11z_t_cap09a, player_asset_pxtIb_11z_t_cap10a, player_asset_pxtIb_12a_t_body1, player_asset_pxtIb_12a_t_body2,
-    player_asset_pxtIb_12a_t_body3, player_asset_pxtIb_12b_t_body1, player_asset_pxtIb_12b_t_body2, player_asset_pxtIb_12b_t_body3,
-    player_asset_pxtIb_12c_t_body1, player_asset_pxtIb_12c_t_body2, player_asset_pxtIb_12c_t_body3, player_asset_pxtIb_12d_t_body1,
-    player_asset_pxtIb_12d_t_body2, player_asset_pxtIb_12d_t_body3, player_asset_pxtIb_12z_t_cap01a, player_asset_pxtIb_12z_t_cap01b,
-    player_asset_pxtIb_12z_t_cap02a, player_asset_pxtIb_12z_t_cap02b, player_asset_pxtIb_12z_t_cap03a, player_asset_pxtIb_12z_t_cap03b,
-    player_asset_pxtIb_12z_t_cap04a, player_asset_pxtIb_12z_t_cap04b, player_asset_pxtIb_12z_t_cap05a, player_asset_pxtIb_12z_t_cap06a,
-    player_asset_pxtIb_12z_t_cap06b, player_asset_pxtIb_12z_t_cap07a, player_asset_pxtIb_12z_t_cap09a, player_asset_pxtIb_12z_t_cap10a,
-    player_asset_pxtIb_13a_t_body1, player_asset_pxtIb_13a_t_body2, player_asset_pxtIb_13a_t_body3, player_asset_pxtIb_13b_t_body1,
-    player_asset_pxtIb_13b_t_body2, player_asset_pxtIb_13b_t_body3, player_asset_pxtIb_13c_t_body1, player_asset_pxtIb_13c_t_body2,
-    player_asset_pxtIb_13c_t_body3, player_asset_pxtIb_13d_t_body1, player_asset_pxtIb_13d_t_body2, player_asset_pxtIb_13d_t_body3,
-    player_asset_pxtIb_13z_t_cap01a, player_asset_pxtIb_13z_t_cap01b, player_asset_pxtIb_13z_t_cap02a, player_asset_pxtIb_13z_t_cap02b,
-    player_asset_pxtIb_13z_t_cap03a, player_asset_pxtIb_13z_t_cap03b, player_asset_pxtIb_13z_t_cap04a, player_asset_pxtIb_13z_t_cap04b,
-    player_asset_pxtIb_13z_t_cap05a, player_asset_pxtIb_13z_t_cap06a, player_asset_pxtIb_13z_t_cap06b, player_asset_pxtIb_13z_t_cap07a,
-    player_asset_pxtIb_13z_t_cap09a, player_asset_pxtIb_13z_t_cap10a, player_asset_pxtIb_14a_t_body1, player_asset_pxtIb_14a_t_body2,
-    player_asset_pxtIb_14a_t_body3, player_asset_pxtIb_14b_t_body1, player_asset_pxtIb_14b_t_body2, player_asset_pxtIb_14b_t_body3,
-    player_asset_pxtIb_14c_t_body1, player_asset_pxtIb_14c_t_body2, player_asset_pxtIb_14c_t_body3, player_asset_pxtIb_14d_t_body1,
-    player_asset_pxtIb_14d_t_body2, player_asset_pxtIb_14d_t_body3, player_asset_pxtIb_14z_t_cap01a, player_asset_pxtIb_14z_t_cap01b,
-    player_asset_pxtIb_14z_t_cap02a, player_asset_pxtIb_14z_t_cap02b, player_asset_pxtIb_14z_t_cap03a, player_asset_pxtIb_14z_t_cap03b,
-    player_asset_pxtIb_14z_t_cap04a, player_asset_pxtIb_14z_t_cap04b, player_asset_pxtIb_14z_t_cap05a, player_asset_pxtIb_14z_t_cap06a,
-    player_asset_pxtIb_14z_t_cap06b, player_asset_pxtIb_14z_t_cap07a, player_asset_pxtIb_14z_t_cap09a, player_asset_pxtIb_14z_t_cap10a,
-    player_asset_pxtIb_15a_t_body1, player_asset_pxtIb_15a_t_body2, player_asset_pxtIb_15a_t_body3, player_asset_pxtIb_15b_t_body1,
-    player_asset_pxtIb_15b_t_body2, player_asset_pxtIb_15b_t_body3, player_asset_pxtIb_15c_t_body1, player_asset_pxtIb_15c_t_body2,
-    player_asset_pxtIb_15c_t_body3, player_asset_pxtIb_15d_t_body1, player_asset_pxtIb_15d_t_body2, player_asset_pxtIb_15d_t_body3,
-    player_asset_pxtIb_15z_t_cap01a, player_asset_pxtIb_15z_t_cap01b, player_asset_pxtIb_15z_t_cap02a, player_asset_pxtIb_15z_t_cap02b,
-    player_asset_pxtIb_15z_t_cap03a, player_asset_pxtIb_15z_t_cap03b, player_asset_pxtIb_15z_t_cap04a, player_asset_pxtIb_15z_t_cap04b,
-    player_asset_pxtIb_15z_t_cap05a, player_asset_pxtIb_15z_t_cap06a, player_asset_pxtIb_15z_t_cap06b, player_asset_pxtIb_15z_t_cap07a,
-    player_asset_pxtIb_15z_t_cap09a, player_asset_pxtIb_15z_t_cap10a, player_asset_pxtIb_16a_t_body1, player_asset_pxtIb_16a_t_body2,
-    player_asset_pxtIb_16a_t_body3, player_asset_pxtIb_16b_t_body1, player_asset_pxtIb_16b_t_body2, player_asset_pxtIb_16b_t_body3,
-    player_asset_pxtIb_16c_t_body1, player_asset_pxtIb_16c_t_body2, player_asset_pxtIb_16c_t_body3, player_asset_pxtIb_16d_t_body1,
-    player_asset_pxtIb_16d_t_body2, player_asset_pxtIb_16d_t_body3, player_asset_pxtIb_16z_t_cap01a, player_asset_pxtIb_16z_t_cap01b,
-    player_asset_pxtIb_16z_t_cap02a, player_asset_pxtIb_16z_t_cap02b, player_asset_pxtIb_16z_t_cap03a, player_asset_pxtIb_16z_t_cap03b,
-    player_asset_pxtIb_16z_t_cap04a, player_asset_pxtIb_16z_t_cap04b, player_asset_pxtIb_16z_t_cap05a, player_asset_pxtIb_16z_t_cap06a,
-    player_asset_pxtIb_16z_t_cap06b, player_asset_pxtIb_16z_t_cap07a, player_asset_pxtIb_16z_t_cap09a, player_asset_pxtIb_16z_t_cap10a,
-    player_asset_pxtIb_17a_t_body1, player_asset_pxtIb_17a_t_body2, player_asset_pxtIb_17a_t_body3, player_asset_pxtIb_17b_t_body1,
-    player_asset_pxtIb_17b_t_body2, player_asset_pxtIb_17b_t_body3, player_asset_pxtIb_17c_t_body1, player_asset_pxtIb_17c_t_body2,
-    player_asset_pxtIb_17c_t_body3, player_asset_pxtIb_17d_t_body1, player_asset_pxtIb_17d_t_body2, player_asset_pxtIb_17d_t_body3,
-    player_asset_pxtIb_17z_t_cap01a, player_asset_pxtIb_17z_t_cap01b, player_asset_pxtIb_17z_t_cap02a, player_asset_pxtIb_17z_t_cap02b,
-    player_asset_pxtIb_17z_t_cap03a, player_asset_pxtIb_17z_t_cap03b, player_asset_pxtIb_17z_t_cap04a, player_asset_pxtIb_17z_t_cap04b,
-    player_asset_pxtIb_17z_t_cap05a, player_asset_pxtIb_17z_t_cap06a, player_asset_pxtIb_17z_t_cap06b, player_asset_pxtIb_17z_t_cap07a,
-    player_asset_pxtIb_17z_t_cap09a, player_asset_pxtIb_17z_t_cap10a, player_asset_pxtIb_18a_t_body1, player_asset_pxtIb_18a_t_body2,
-    player_asset_pxtIb_18a_t_body3, player_asset_pxtIb_18b_t_body1, player_asset_pxtIb_18b_t_body2, player_asset_pxtIb_18b_t_body3,
-    player_asset_pxtIb_18c_t_body1, player_asset_pxtIb_18c_t_body2, player_asset_pxtIb_18c_t_body3, player_asset_pxtIb_18d_t_body1,
-    player_asset_pxtIb_18d_t_body2, player_asset_pxtIb_18d_t_body3, player_asset_pxtIb_18z_t_cap01a, player_asset_pxtIb_18z_t_cap01b,
-    player_asset_pxtIb_18z_t_cap02a, player_asset_pxtIb_18z_t_cap02b, player_asset_pxtIb_18z_t_cap03a, player_asset_pxtIb_18z_t_cap03b,
-    player_asset_pxtIb_18z_t_cap04a, player_asset_pxtIb_18z_t_cap04b, player_asset_pxtIb_18z_t_cap05a, player_asset_pxtIb_18z_t_cap06a,
-    player_asset_pxtIb_18z_t_cap06b, player_asset_pxtIb_18z_t_cap07a, player_asset_pxtIb_18z_t_cap09a, player_asset_pxtIb_18z_t_cap10a,
-    player_asset_pxtIf_00a_t_mimi, player_asset_pxtIf_00b_t_mimi, player_asset_pxtIf_00c_t_mimi, player_asset_pxtIf_00d_t_mimi,
-    player_asset_pxtIf_01a_t_kao, player_asset_pxtIf_01b_t_kao, player_asset_pxtIf_01c_t_kao, player_asset_pxtIf_01d_t_kao,
-    player_asset_pxtIf_02a_t_kao, player_asset_pxtIf_02b_t_kao, player_asset_pxtIf_02c_t_kao, player_asset_pxtIf_02d_t_kao,
-    player_asset_pxtIf_03a_t_kao, player_asset_pxtIf_03b_t_kao, player_asset_pxtIf_03c_t_kao, player_asset_pxtIf_03d_t_kao,
-    player_asset_pxtIf_04a_t_kao, player_asset_pxtIf_04b_t_kao, player_asset_pxtIf_04c_t_kao, player_asset_pxtIf_04d_t_kao,
-    player_asset_pxtIf_05a_t_kao, player_asset_pxtIf_05b_t_kao, player_asset_pxtIf_05c_t_kao, player_asset_pxtIf_05d_t_kao,
-    player_asset_pxtIh_01z_t_hair, player_asset_pxtIh_02z_t_hair, player_asset_pxtIh_03z_t_hair, player_asset_pxtIh_04z_t_hair,
-    player_asset_pxtIh_05z_t_hair1, player_asset_pxtIh_05z_t_hair2, player_asset_pxtIh_06z_t_hair, player_asset_pxtIh_07z_t_hair1,
-    player_asset_pxtIh_07z_t_hair2, player_asset_pxtIt_00a_t_te, player_asset_pxtIt_00b_t_te, player_asset_pxtIt_00c_t_te,
-    player_asset_pxtIt_00d_t_te, player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core,
-    player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core,
-    player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core, player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
+    player_asset_pxtIb_01a_t_body1,  player_asset_pxtIb_01a_t_body2,  player_asset_pxtIb_01a_t_body3,
+    player_asset_pxtIb_01b_t_body1,  player_asset_pxtIb_01b_t_body2,  player_asset_pxtIb_01b_t_body3,
+    player_asset_pxtIb_01c_t_body1,  player_asset_pxtIb_01c_t_body2,  player_asset_pxtIb_01c_t_body3,
+    player_asset_pxtIb_01d_t_body1,  player_asset_pxtIb_01d_t_body2,  player_asset_pxtIb_01d_t_body3,
+    player_asset_pxtIb_01z_t_cap01a, player_asset_pxtIb_01z_t_cap01b, player_asset_pxtIb_01z_t_cap02a,
+    player_asset_pxtIb_01z_t_cap02b, player_asset_pxtIb_01z_t_cap03a, player_asset_pxtIb_01z_t_cap03b,
+    player_asset_pxtIb_01z_t_cap04a, player_asset_pxtIb_01z_t_cap04b, player_asset_pxtIb_01z_t_cap05a,
+    player_asset_pxtIb_01z_t_cap06a, player_asset_pxtIb_01z_t_cap06b, player_asset_pxtIb_01z_t_cap07a,
+    player_asset_pxtIb_01z_t_cap09a, player_asset_pxtIb_01z_t_cap10a, player_asset_pxtIb_02a_t_body1,
+    player_asset_pxtIb_02a_t_body2,  player_asset_pxtIb_02a_t_body3,  player_asset_pxtIb_02b_t_body1,
+    player_asset_pxtIb_02b_t_body2,  player_asset_pxtIb_02b_t_body3,  player_asset_pxtIb_02c_t_body1,
+    player_asset_pxtIb_02c_t_body2,  player_asset_pxtIb_02c_t_body3,  player_asset_pxtIb_02d_t_body1,
+    player_asset_pxtIb_02d_t_body2,  player_asset_pxtIb_02d_t_body3,  player_asset_pxtIb_02z_t_cap01a,
+    player_asset_pxtIb_02z_t_cap01b, player_asset_pxtIb_02z_t_cap02a, player_asset_pxtIb_02z_t_cap02b,
+    player_asset_pxtIb_02z_t_cap03a, player_asset_pxtIb_02z_t_cap03b, player_asset_pxtIb_02z_t_cap04a,
+    player_asset_pxtIb_02z_t_cap04b, player_asset_pxtIb_02z_t_cap05a, player_asset_pxtIb_02z_t_cap06a,
+    player_asset_pxtIb_02z_t_cap06b, player_asset_pxtIb_02z_t_cap07a, player_asset_pxtIb_02z_t_cap09a,
+    player_asset_pxtIb_02z_t_cap10a, player_asset_pxtIb_03a_t_body1,  player_asset_pxtIb_03a_t_body2,
+    player_asset_pxtIb_03a_t_body3,  player_asset_pxtIb_03b_t_body1,  player_asset_pxtIb_03b_t_body2,
+    player_asset_pxtIb_03b_t_body3,  player_asset_pxtIb_03c_t_body1,  player_asset_pxtIb_03c_t_body2,
+    player_asset_pxtIb_03c_t_body3,  player_asset_pxtIb_03d_t_body1,  player_asset_pxtIb_03d_t_body2,
+    player_asset_pxtIb_03d_t_body3,  player_asset_pxtIb_03z_t_cap01a, player_asset_pxtIb_03z_t_cap01b,
+    player_asset_pxtIb_03z_t_cap02a, player_asset_pxtIb_03z_t_cap02b, player_asset_pxtIb_03z_t_cap03a,
+    player_asset_pxtIb_03z_t_cap03b, player_asset_pxtIb_03z_t_cap04a, player_asset_pxtIb_03z_t_cap04b,
+    player_asset_pxtIb_03z_t_cap05a, player_asset_pxtIb_03z_t_cap06a, player_asset_pxtIb_03z_t_cap06b,
+    player_asset_pxtIb_03z_t_cap07a, player_asset_pxtIb_03z_t_cap09a, player_asset_pxtIb_03z_t_cap10a,
+    player_asset_pxtIb_04a_t_body1,  player_asset_pxtIb_04a_t_body2,  player_asset_pxtIb_04a_t_body3,
+    player_asset_pxtIb_04b_t_body1,  player_asset_pxtIb_04b_t_body2,  player_asset_pxtIb_04b_t_body3,
+    player_asset_pxtIb_04c_t_body1,  player_asset_pxtIb_04c_t_body2,  player_asset_pxtIb_04c_t_body3,
+    player_asset_pxtIb_04d_t_body1,  player_asset_pxtIb_04d_t_body2,  player_asset_pxtIb_04d_t_body3,
+    player_asset_pxtIb_04z_t_cap01a, player_asset_pxtIb_04z_t_cap01b, player_asset_pxtIb_04z_t_cap02a,
+    player_asset_pxtIb_04z_t_cap02b, player_asset_pxtIb_04z_t_cap03a, player_asset_pxtIb_04z_t_cap03b,
+    player_asset_pxtIb_04z_t_cap04a, player_asset_pxtIb_04z_t_cap04b, player_asset_pxtIb_04z_t_cap05a,
+    player_asset_pxtIb_04z_t_cap06a, player_asset_pxtIb_04z_t_cap06b, player_asset_pxtIb_04z_t_cap07a,
+    player_asset_pxtIb_04z_t_cap09a, player_asset_pxtIb_04z_t_cap10a, player_asset_pxtIb_05a_t_body1,
+    player_asset_pxtIb_05a_t_body2,  player_asset_pxtIb_05a_t_body3,  player_asset_pxtIb_05b_t_body1,
+    player_asset_pxtIb_05b_t_body2,  player_asset_pxtIb_05b_t_body3,  player_asset_pxtIb_05c_t_body1,
+    player_asset_pxtIb_05c_t_body2,  player_asset_pxtIb_05c_t_body3,  player_asset_pxtIb_05d_t_body1,
+    player_asset_pxtIb_05d_t_body2,  player_asset_pxtIb_05d_t_body3,  player_asset_pxtIb_05z_t_cap01a,
+    player_asset_pxtIb_05z_t_cap01b, player_asset_pxtIb_05z_t_cap02a, player_asset_pxtIb_05z_t_cap02b,
+    player_asset_pxtIb_05z_t_cap03a, player_asset_pxtIb_05z_t_cap03b, player_asset_pxtIb_05z_t_cap04a,
+    player_asset_pxtIb_05z_t_cap04b, player_asset_pxtIb_05z_t_cap05a, player_asset_pxtIb_05z_t_cap06a,
+    player_asset_pxtIb_05z_t_cap06b, player_asset_pxtIb_05z_t_cap07a, player_asset_pxtIb_05z_t_cap09a,
+    player_asset_pxtIb_05z_t_cap10a, player_asset_pxtIb_06a_t_body1,  player_asset_pxtIb_06a_t_body2,
+    player_asset_pxtIb_06a_t_body3,  player_asset_pxtIb_06b_t_body1,  player_asset_pxtIb_06b_t_body2,
+    player_asset_pxtIb_06b_t_body3,  player_asset_pxtIb_06c_t_body1,  player_asset_pxtIb_06c_t_body2,
+    player_asset_pxtIb_06c_t_body3,  player_asset_pxtIb_06d_t_body1,  player_asset_pxtIb_06d_t_body2,
+    player_asset_pxtIb_06d_t_body3,  player_asset_pxtIb_06z_t_cap01a, player_asset_pxtIb_06z_t_cap01b,
+    player_asset_pxtIb_06z_t_cap02a, player_asset_pxtIb_06z_t_cap02b, player_asset_pxtIb_06z_t_cap03a,
+    player_asset_pxtIb_06z_t_cap03b, player_asset_pxtIb_06z_t_cap04a, player_asset_pxtIb_06z_t_cap04b,
+    player_asset_pxtIb_06z_t_cap05a, player_asset_pxtIb_06z_t_cap06a, player_asset_pxtIb_06z_t_cap06b,
+    player_asset_pxtIb_06z_t_cap07a, player_asset_pxtIb_06z_t_cap09a, player_asset_pxtIb_06z_t_cap10a,
+    player_asset_pxtIb_07a_t_body1,  player_asset_pxtIb_07a_t_body2,  player_asset_pxtIb_07a_t_body3,
+    player_asset_pxtIb_07b_t_body1,  player_asset_pxtIb_07b_t_body2,  player_asset_pxtIb_07b_t_body3,
+    player_asset_pxtIb_07c_t_body1,  player_asset_pxtIb_07c_t_body2,  player_asset_pxtIb_07c_t_body3,
+    player_asset_pxtIb_07d_t_body1,  player_asset_pxtIb_07d_t_body2,  player_asset_pxtIb_07d_t_body3,
+    player_asset_pxtIb_07z_t_cap01a, player_asset_pxtIb_07z_t_cap01b, player_asset_pxtIb_07z_t_cap02a,
+    player_asset_pxtIb_07z_t_cap02b, player_asset_pxtIb_07z_t_cap03a, player_asset_pxtIb_07z_t_cap03b,
+    player_asset_pxtIb_07z_t_cap04a, player_asset_pxtIb_07z_t_cap04b, player_asset_pxtIb_07z_t_cap05a,
+    player_asset_pxtIb_07z_t_cap06a, player_asset_pxtIb_07z_t_cap06b, player_asset_pxtIb_07z_t_cap07a,
+    player_asset_pxtIb_07z_t_cap09a, player_asset_pxtIb_07z_t_cap10a, player_asset_pxtIb_08a_t_body1,
+    player_asset_pxtIb_08a_t_body2,  player_asset_pxtIb_08a_t_body3,  player_asset_pxtIb_08b_t_body1,
+    player_asset_pxtIb_08b_t_body2,  player_asset_pxtIb_08b_t_body3,  player_asset_pxtIb_08c_t_body1,
+    player_asset_pxtIb_08c_t_body2,  player_asset_pxtIb_08c_t_body3,  player_asset_pxtIb_08d_t_body1,
+    player_asset_pxtIb_08d_t_body2,  player_asset_pxtIb_08d_t_body3,  player_asset_pxtIb_08z_t_cap01a,
+    player_asset_pxtIb_08z_t_cap01b, player_asset_pxtIb_08z_t_cap02a, player_asset_pxtIb_08z_t_cap02b,
+    player_asset_pxtIb_08z_t_cap03a, player_asset_pxtIb_08z_t_cap03b, player_asset_pxtIb_08z_t_cap04a,
+    player_asset_pxtIb_08z_t_cap04b, player_asset_pxtIb_08z_t_cap05a, player_asset_pxtIb_08z_t_cap06a,
+    player_asset_pxtIb_08z_t_cap06b, player_asset_pxtIb_08z_t_cap07a, player_asset_pxtIb_08z_t_cap09a,
+    player_asset_pxtIb_08z_t_cap10a, player_asset_pxtIb_09a_t_body1,  player_asset_pxtIb_09a_t_body2,
+    player_asset_pxtIb_09a_t_body3,  player_asset_pxtIb_09b_t_body1,  player_asset_pxtIb_09b_t_body2,
+    player_asset_pxtIb_09b_t_body3,  player_asset_pxtIb_09c_t_body1,  player_asset_pxtIb_09c_t_body2,
+    player_asset_pxtIb_09c_t_body3,  player_asset_pxtIb_09d_t_body1,  player_asset_pxtIb_09d_t_body2,
+    player_asset_pxtIb_09d_t_body3,  player_asset_pxtIb_09z_t_cap01a, player_asset_pxtIb_09z_t_cap01b,
+    player_asset_pxtIb_09z_t_cap02a, player_asset_pxtIb_09z_t_cap02b, player_asset_pxtIb_09z_t_cap03a,
+    player_asset_pxtIb_09z_t_cap03b, player_asset_pxtIb_09z_t_cap04a, player_asset_pxtIb_09z_t_cap04b,
+    player_asset_pxtIb_09z_t_cap05a, player_asset_pxtIb_09z_t_cap06a, player_asset_pxtIb_09z_t_cap06b,
+    player_asset_pxtIb_09z_t_cap07a, player_asset_pxtIb_09z_t_cap09a, player_asset_pxtIb_09z_t_cap10a,
+    player_asset_pxtIb_10a_t_body1,  player_asset_pxtIb_10a_t_body2,  player_asset_pxtIb_10a_t_body3,
+    player_asset_pxtIb_10b_t_body1,  player_asset_pxtIb_10b_t_body2,  player_asset_pxtIb_10b_t_body3,
+    player_asset_pxtIb_10c_t_body1,  player_asset_pxtIb_10c_t_body2,  player_asset_pxtIb_10c_t_body3,
+    player_asset_pxtIb_10d_t_body1,  player_asset_pxtIb_10d_t_body2,  player_asset_pxtIb_10d_t_body3,
+    player_asset_pxtIb_10z_t_cap01a, player_asset_pxtIb_10z_t_cap01b, player_asset_pxtIb_10z_t_cap02a,
+    player_asset_pxtIb_10z_t_cap02b, player_asset_pxtIb_10z_t_cap03a, player_asset_pxtIb_10z_t_cap03b,
+    player_asset_pxtIb_10z_t_cap04a, player_asset_pxtIb_10z_t_cap04b, player_asset_pxtIb_10z_t_cap05a,
+    player_asset_pxtIb_10z_t_cap06a, player_asset_pxtIb_10z_t_cap06b, player_asset_pxtIb_10z_t_cap07a,
+    player_asset_pxtIb_10z_t_cap09a, player_asset_pxtIb_10z_t_cap10a, player_asset_pxtIb_11a_t_body1,
+    player_asset_pxtIb_11a_t_body2,  player_asset_pxtIb_11a_t_body3,  player_asset_pxtIb_11b_t_body1,
+    player_asset_pxtIb_11b_t_body2,  player_asset_pxtIb_11b_t_body3,  player_asset_pxtIb_11c_t_body1,
+    player_asset_pxtIb_11c_t_body2,  player_asset_pxtIb_11c_t_body3,  player_asset_pxtIb_11d_t_body1,
+    player_asset_pxtIb_11d_t_body2,  player_asset_pxtIb_11d_t_body3,  player_asset_pxtIb_11z_t_cap01a,
+    player_asset_pxtIb_11z_t_cap01b, player_asset_pxtIb_11z_t_cap02a, player_asset_pxtIb_11z_t_cap02b,
+    player_asset_pxtIb_11z_t_cap03a, player_asset_pxtIb_11z_t_cap03b, player_asset_pxtIb_11z_t_cap04a,
+    player_asset_pxtIb_11z_t_cap04b, player_asset_pxtIb_11z_t_cap05a, player_asset_pxtIb_11z_t_cap06a,
+    player_asset_pxtIb_11z_t_cap06b, player_asset_pxtIb_11z_t_cap07a, player_asset_pxtIb_11z_t_cap09a,
+    player_asset_pxtIb_11z_t_cap10a, player_asset_pxtIb_12a_t_body1,  player_asset_pxtIb_12a_t_body2,
+    player_asset_pxtIb_12a_t_body3,  player_asset_pxtIb_12b_t_body1,  player_asset_pxtIb_12b_t_body2,
+    player_asset_pxtIb_12b_t_body3,  player_asset_pxtIb_12c_t_body1,  player_asset_pxtIb_12c_t_body2,
+    player_asset_pxtIb_12c_t_body3,  player_asset_pxtIb_12d_t_body1,  player_asset_pxtIb_12d_t_body2,
+    player_asset_pxtIb_12d_t_body3,  player_asset_pxtIb_12z_t_cap01a, player_asset_pxtIb_12z_t_cap01b,
+    player_asset_pxtIb_12z_t_cap02a, player_asset_pxtIb_12z_t_cap02b, player_asset_pxtIb_12z_t_cap03a,
+    player_asset_pxtIb_12z_t_cap03b, player_asset_pxtIb_12z_t_cap04a, player_asset_pxtIb_12z_t_cap04b,
+    player_asset_pxtIb_12z_t_cap05a, player_asset_pxtIb_12z_t_cap06a, player_asset_pxtIb_12z_t_cap06b,
+    player_asset_pxtIb_12z_t_cap07a, player_asset_pxtIb_12z_t_cap09a, player_asset_pxtIb_12z_t_cap10a,
+    player_asset_pxtIb_13a_t_body1,  player_asset_pxtIb_13a_t_body2,  player_asset_pxtIb_13a_t_body3,
+    player_asset_pxtIb_13b_t_body1,  player_asset_pxtIb_13b_t_body2,  player_asset_pxtIb_13b_t_body3,
+    player_asset_pxtIb_13c_t_body1,  player_asset_pxtIb_13c_t_body2,  player_asset_pxtIb_13c_t_body3,
+    player_asset_pxtIb_13d_t_body1,  player_asset_pxtIb_13d_t_body2,  player_asset_pxtIb_13d_t_body3,
+    player_asset_pxtIb_13z_t_cap01a, player_asset_pxtIb_13z_t_cap01b, player_asset_pxtIb_13z_t_cap02a,
+    player_asset_pxtIb_13z_t_cap02b, player_asset_pxtIb_13z_t_cap03a, player_asset_pxtIb_13z_t_cap03b,
+    player_asset_pxtIb_13z_t_cap04a, player_asset_pxtIb_13z_t_cap04b, player_asset_pxtIb_13z_t_cap05a,
+    player_asset_pxtIb_13z_t_cap06a, player_asset_pxtIb_13z_t_cap06b, player_asset_pxtIb_13z_t_cap07a,
+    player_asset_pxtIb_13z_t_cap09a, player_asset_pxtIb_13z_t_cap10a, player_asset_pxtIb_14a_t_body1,
+    player_asset_pxtIb_14a_t_body2,  player_asset_pxtIb_14a_t_body3,  player_asset_pxtIb_14b_t_body1,
+    player_asset_pxtIb_14b_t_body2,  player_asset_pxtIb_14b_t_body3,  player_asset_pxtIb_14c_t_body1,
+    player_asset_pxtIb_14c_t_body2,  player_asset_pxtIb_14c_t_body3,  player_asset_pxtIb_14d_t_body1,
+    player_asset_pxtIb_14d_t_body2,  player_asset_pxtIb_14d_t_body3,  player_asset_pxtIb_14z_t_cap01a,
+    player_asset_pxtIb_14z_t_cap01b, player_asset_pxtIb_14z_t_cap02a, player_asset_pxtIb_14z_t_cap02b,
+    player_asset_pxtIb_14z_t_cap03a, player_asset_pxtIb_14z_t_cap03b, player_asset_pxtIb_14z_t_cap04a,
+    player_asset_pxtIb_14z_t_cap04b, player_asset_pxtIb_14z_t_cap05a, player_asset_pxtIb_14z_t_cap06a,
+    player_asset_pxtIb_14z_t_cap06b, player_asset_pxtIb_14z_t_cap07a, player_asset_pxtIb_14z_t_cap09a,
+    player_asset_pxtIb_14z_t_cap10a, player_asset_pxtIb_15a_t_body1,  player_asset_pxtIb_15a_t_body2,
+    player_asset_pxtIb_15a_t_body3,  player_asset_pxtIb_15b_t_body1,  player_asset_pxtIb_15b_t_body2,
+    player_asset_pxtIb_15b_t_body3,  player_asset_pxtIb_15c_t_body1,  player_asset_pxtIb_15c_t_body2,
+    player_asset_pxtIb_15c_t_body3,  player_asset_pxtIb_15d_t_body1,  player_asset_pxtIb_15d_t_body2,
+    player_asset_pxtIb_15d_t_body3,  player_asset_pxtIb_15z_t_cap01a, player_asset_pxtIb_15z_t_cap01b,
+    player_asset_pxtIb_15z_t_cap02a, player_asset_pxtIb_15z_t_cap02b, player_asset_pxtIb_15z_t_cap03a,
+    player_asset_pxtIb_15z_t_cap03b, player_asset_pxtIb_15z_t_cap04a, player_asset_pxtIb_15z_t_cap04b,
+    player_asset_pxtIb_15z_t_cap05a, player_asset_pxtIb_15z_t_cap06a, player_asset_pxtIb_15z_t_cap06b,
+    player_asset_pxtIb_15z_t_cap07a, player_asset_pxtIb_15z_t_cap09a, player_asset_pxtIb_15z_t_cap10a,
+    player_asset_pxtIb_16a_t_body1,  player_asset_pxtIb_16a_t_body2,  player_asset_pxtIb_16a_t_body3,
+    player_asset_pxtIb_16b_t_body1,  player_asset_pxtIb_16b_t_body2,  player_asset_pxtIb_16b_t_body3,
+    player_asset_pxtIb_16c_t_body1,  player_asset_pxtIb_16c_t_body2,  player_asset_pxtIb_16c_t_body3,
+    player_asset_pxtIb_16d_t_body1,  player_asset_pxtIb_16d_t_body2,  player_asset_pxtIb_16d_t_body3,
+    player_asset_pxtIb_16z_t_cap01a, player_asset_pxtIb_16z_t_cap01b, player_asset_pxtIb_16z_t_cap02a,
+    player_asset_pxtIb_16z_t_cap02b, player_asset_pxtIb_16z_t_cap03a, player_asset_pxtIb_16z_t_cap03b,
+    player_asset_pxtIb_16z_t_cap04a, player_asset_pxtIb_16z_t_cap04b, player_asset_pxtIb_16z_t_cap05a,
+    player_asset_pxtIb_16z_t_cap06a, player_asset_pxtIb_16z_t_cap06b, player_asset_pxtIb_16z_t_cap07a,
+    player_asset_pxtIb_16z_t_cap09a, player_asset_pxtIb_16z_t_cap10a, player_asset_pxtIb_17a_t_body1,
+    player_asset_pxtIb_17a_t_body2,  player_asset_pxtIb_17a_t_body3,  player_asset_pxtIb_17b_t_body1,
+    player_asset_pxtIb_17b_t_body2,  player_asset_pxtIb_17b_t_body3,  player_asset_pxtIb_17c_t_body1,
+    player_asset_pxtIb_17c_t_body2,  player_asset_pxtIb_17c_t_body3,  player_asset_pxtIb_17d_t_body1,
+    player_asset_pxtIb_17d_t_body2,  player_asset_pxtIb_17d_t_body3,  player_asset_pxtIb_17z_t_cap01a,
+    player_asset_pxtIb_17z_t_cap01b, player_asset_pxtIb_17z_t_cap02a, player_asset_pxtIb_17z_t_cap02b,
+    player_asset_pxtIb_17z_t_cap03a, player_asset_pxtIb_17z_t_cap03b, player_asset_pxtIb_17z_t_cap04a,
+    player_asset_pxtIb_17z_t_cap04b, player_asset_pxtIb_17z_t_cap05a, player_asset_pxtIb_17z_t_cap06a,
+    player_asset_pxtIb_17z_t_cap06b, player_asset_pxtIb_17z_t_cap07a, player_asset_pxtIb_17z_t_cap09a,
+    player_asset_pxtIb_17z_t_cap10a, player_asset_pxtIb_18a_t_body1,  player_asset_pxtIb_18a_t_body2,
+    player_asset_pxtIb_18a_t_body3,  player_asset_pxtIb_18b_t_body1,  player_asset_pxtIb_18b_t_body2,
+    player_asset_pxtIb_18b_t_body3,  player_asset_pxtIb_18c_t_body1,  player_asset_pxtIb_18c_t_body2,
+    player_asset_pxtIb_18c_t_body3,  player_asset_pxtIb_18d_t_body1,  player_asset_pxtIb_18d_t_body2,
+    player_asset_pxtIb_18d_t_body3,  player_asset_pxtIb_18z_t_cap01a, player_asset_pxtIb_18z_t_cap01b,
+    player_asset_pxtIb_18z_t_cap02a, player_asset_pxtIb_18z_t_cap02b, player_asset_pxtIb_18z_t_cap03a,
+    player_asset_pxtIb_18z_t_cap03b, player_asset_pxtIb_18z_t_cap04a, player_asset_pxtIb_18z_t_cap04b,
+    player_asset_pxtIb_18z_t_cap05a, player_asset_pxtIb_18z_t_cap06a, player_asset_pxtIb_18z_t_cap06b,
+    player_asset_pxtIb_18z_t_cap07a, player_asset_pxtIb_18z_t_cap09a, player_asset_pxtIb_18z_t_cap10a,
+    player_asset_pxtIf_00a_t_mimi,   player_asset_pxtIf_00b_t_mimi,   player_asset_pxtIf_00c_t_mimi,
+    player_asset_pxtIf_00d_t_mimi,   player_asset_pxtIf_01a_t_kao,    player_asset_pxtIf_01b_t_kao,
+    player_asset_pxtIf_01c_t_kao,    player_asset_pxtIf_01d_t_kao,    player_asset_pxtIf_02a_t_kao,
+    player_asset_pxtIf_02b_t_kao,    player_asset_pxtIf_02c_t_kao,    player_asset_pxtIf_02d_t_kao,
+    player_asset_pxtIf_03a_t_kao,    player_asset_pxtIf_03b_t_kao,    player_asset_pxtIf_03c_t_kao,
+    player_asset_pxtIf_03d_t_kao,    player_asset_pxtIf_04a_t_kao,    player_asset_pxtIf_04b_t_kao,
+    player_asset_pxtIf_04c_t_kao,    player_asset_pxtIf_04d_t_kao,    player_asset_pxtIf_05a_t_kao,
+    player_asset_pxtIf_05b_t_kao,    player_asset_pxtIf_05c_t_kao,    player_asset_pxtIf_05d_t_kao,
+    player_asset_pxtIh_01z_t_hair,   player_asset_pxtIh_02z_t_hair,   player_asset_pxtIh_03z_t_hair,
+    player_asset_pxtIh_04z_t_hair,   player_asset_pxtIh_05z_t_hair1,  player_asset_pxtIh_05z_t_hair2,
+    player_asset_pxtIh_06z_t_hair,   player_asset_pxtIh_07z_t_hair1,  player_asset_pxtIh_07z_t_hair2,
+    player_asset_pxtIt_00a_t_te,     player_asset_pxtIt_00b_t_te,     player_asset_pxtIt_00c_t_te,
+    player_asset_pxtIt_00d_t_te,     player_asset_pxtZc_01a_t_core,   player_asset_pxtZc_01b_t_core,
+    player_asset_pxtZc_01c_t_core,   player_asset_pxtZc_01d_t_core,   player_asset_pxtZc_01e_t_core,
+    player_asset_pxtZc_01f_t_core,   player_asset_pxtZc_01g_t_core,   player_asset_pxtZc_01h_t_core,
+    player_asset_pxtZc_01i_t_core,   player_asset_pxtZc_01j_t_core,   player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_plj_archive_texture_names[386] = {
-    player_asset_pxtJb_01a_w_huku1, player_asset_pxtJb_01a_w_huku2, player_asset_pxtJb_01a_w_huku3, player_asset_pxtJb_01a_w_kao1,
-    player_asset_pxtJb_01a_w_kao2, player_asset_pxtJb_01b_w_huku1, player_asset_pxtJb_01b_w_huku2, player_asset_pxtJb_01b_w_huku3,
-    player_asset_pxtJb_01b_w_kao1, player_asset_pxtJb_01b_w_kao2, player_asset_pxtJb_01c_w_huku1, player_asset_pxtJb_01c_w_huku2,
-    player_asset_pxtJb_01c_w_huku3, player_asset_pxtJb_01c_w_kao1, player_asset_pxtJb_01c_w_kao2, player_asset_pxtJb_01d_w_huku1,
-    player_asset_pxtJb_01d_w_huku2, player_asset_pxtJb_01d_w_huku3, player_asset_pxtJb_01d_w_kao1, player_asset_pxtJb_01d_w_kao2,
-    player_asset_pxtJb_01e_w_huku1, player_asset_pxtJb_01e_w_huku2, player_asset_pxtJb_01e_w_huku3, player_asset_pxtJb_01e_w_kao1,
-    player_asset_pxtJb_01e_w_kao2, player_asset_pxtJb_01f_w_huku1, player_asset_pxtJb_01f_w_huku2, player_asset_pxtJb_01f_w_huku3,
-    player_asset_pxtJb_01f_w_kao1, player_asset_pxtJb_01f_w_kao2, player_asset_pxtJb_01g_w_huku1, player_asset_pxtJb_01g_w_huku2,
-    player_asset_pxtJb_01g_w_huku3, player_asset_pxtJb_01g_w_kao1, player_asset_pxtJb_01g_w_kao2, player_asset_pxtJb_01h_w_huku1,
-    player_asset_pxtJb_01h_w_huku2, player_asset_pxtJb_01h_w_huku3, player_asset_pxtJb_01h_w_kao1, player_asset_pxtJb_01h_w_kao2,
-    player_asset_pxtJb_01i_w_huku1, player_asset_pxtJb_01i_w_huku2, player_asset_pxtJb_01i_w_huku3, player_asset_pxtJb_01i_w_kao1,
-    player_asset_pxtJb_01i_w_kao2, player_asset_pxtJb_01j_w_huku1, player_asset_pxtJb_01j_w_huku2, player_asset_pxtJb_01j_w_huku3,
-    player_asset_pxtJb_01j_w_kao1, player_asset_pxtJb_01j_w_kao2, player_asset_pxtJb_01k_w_huku1, player_asset_pxtJb_01k_w_huku2,
-    player_asset_pxtJb_01k_w_huku3, player_asset_pxtJb_01k_w_kao1, player_asset_pxtJb_01k_w_kao2, player_asset_pxtJb_01l_w_huku1,
-    player_asset_pxtJb_01l_w_huku2, player_asset_pxtJb_01l_w_huku3, player_asset_pxtJb_01l_w_kao1, player_asset_pxtJb_01l_w_kao2,
-    player_asset_pxtJb_01m_w_huku1, player_asset_pxtJb_01m_w_huku2, player_asset_pxtJb_01m_w_huku3, player_asset_pxtJb_01m_w_kao1,
-    player_asset_pxtJb_01m_w_kao2, player_asset_pxtJb_01n_w_huku1, player_asset_pxtJb_01n_w_huku2, player_asset_pxtJb_01n_w_huku3,
-    player_asset_pxtJb_01n_w_kao1, player_asset_pxtJb_01n_w_kao2, player_asset_pxtJb_01o_w_huku1, player_asset_pxtJb_01o_w_huku2,
-    player_asset_pxtJb_01o_w_huku3, player_asset_pxtJb_01o_w_kao1, player_asset_pxtJb_01o_w_kao2, player_asset_pxtJb_01p_w_huku1,
-    player_asset_pxtJb_01p_w_huku2, player_asset_pxtJb_01p_w_huku3, player_asset_pxtJb_01p_w_kao1, player_asset_pxtJb_01p_w_kao2,
-    player_asset_pxtJb_01q_w_huku1, player_asset_pxtJb_01q_w_huku2, player_asset_pxtJb_01q_w_huku3, player_asset_pxtJb_01q_w_kao1,
-    player_asset_pxtJb_01q_w_kao2, player_asset_pxtJb_01r_w_huku1, player_asset_pxtJb_01r_w_huku2, player_asset_pxtJb_01r_w_huku3,
-    player_asset_pxtJb_01r_w_kao1, player_asset_pxtJb_01r_w_kao2, player_asset_pxtJb_01s_w_huku1, player_asset_pxtJb_01s_w_huku2,
-    player_asset_pxtJb_01s_w_huku3, player_asset_pxtJb_01s_w_kao1, player_asset_pxtJb_01s_w_kao2, player_asset_pxtJb_01t_w_huku1,
-    player_asset_pxtJb_01t_w_huku2, player_asset_pxtJb_01t_w_huku3, player_asset_pxtJb_01t_w_kao1, player_asset_pxtJb_01t_w_kao2,
-    player_asset_pxtJb_01u_w_huku1, player_asset_pxtJb_01u_w_huku2, player_asset_pxtJb_01u_w_huku3, player_asset_pxtJb_01u_w_kao1,
-    player_asset_pxtJb_01u_w_kao2, player_asset_pxtJb_01v_w_huku1, player_asset_pxtJb_01v_w_huku2, player_asset_pxtJb_01v_w_huku3,
-    player_asset_pxtJb_01v_w_kao1, player_asset_pxtJb_01v_w_kao2, player_asset_pxtJb_01w_w_huku1, player_asset_pxtJb_01w_w_huku2,
-    player_asset_pxtJb_01w_w_huku3, player_asset_pxtJb_01w_w_kao1, player_asset_pxtJb_01w_w_kao2, player_asset_pxtJb_01x_w_huku1,
-    player_asset_pxtJb_01x_w_huku2, player_asset_pxtJb_01x_w_huku3, player_asset_pxtJb_01x_w_kao1, player_asset_pxtJb_01x_w_kao2,
-    player_asset_pxtJb_01y_w_huku1, player_asset_pxtJb_01y_w_huku2, player_asset_pxtJb_01y_w_huku3, player_asset_pxtJb_01y_w_kao1,
-    player_asset_pxtJb_01y_w_kao2, player_asset_pxtJb_02a_w_kao1, player_asset_pxtJb_02a_w_kao2, player_asset_pxtJb_02b_w_kao1,
-    player_asset_pxtJb_02b_w_kao2, player_asset_pxtJb_02c_w_kao1, player_asset_pxtJb_02c_w_kao2, player_asset_pxtJb_02d_w_kao1,
-    player_asset_pxtJb_02d_w_kao2, player_asset_pxtJb_02e_w_kao1, player_asset_pxtJb_02e_w_kao2, player_asset_pxtJb_02f_w_kao1,
-    player_asset_pxtJb_02f_w_kao2, player_asset_pxtJb_02g_w_kao1, player_asset_pxtJb_02g_w_kao2, player_asset_pxtJb_02h_w_kao1,
-    player_asset_pxtJb_02h_w_kao2, player_asset_pxtJb_02i_w_kao1, player_asset_pxtJb_02i_w_kao2, player_asset_pxtJb_02j_w_kao1,
-    player_asset_pxtJb_02j_w_kao2, player_asset_pxtJb_02k_w_kao1, player_asset_pxtJb_02k_w_kao2, player_asset_pxtJb_02l_w_kao1,
-    player_asset_pxtJb_02l_w_kao2, player_asset_pxtJb_02m_w_kao1, player_asset_pxtJb_02m_w_kao2, player_asset_pxtJb_02n_w_kao1,
-    player_asset_pxtJb_02n_w_kao2, player_asset_pxtJb_02o_w_kao1, player_asset_pxtJb_02o_w_kao2, player_asset_pxtJb_02p_w_kao1,
-    player_asset_pxtJb_02p_w_kao2, player_asset_pxtJb_02q_w_kao1, player_asset_pxtJb_02q_w_kao2, player_asset_pxtJb_02r_w_kao1,
-    player_asset_pxtJb_02r_w_kao2, player_asset_pxtJb_02s_w_kao1, player_asset_pxtJb_02s_w_kao2, player_asset_pxtJb_02t_w_kao1,
-    player_asset_pxtJb_02t_w_kao2, player_asset_pxtJb_02u_w_kao1, player_asset_pxtJb_02u_w_kao2, player_asset_pxtJb_02v_w_kao1,
-    player_asset_pxtJb_02v_w_kao2, player_asset_pxtJb_02w_w_kao1, player_asset_pxtJb_02w_w_kao2, player_asset_pxtJb_02x_w_kao1,
-    player_asset_pxtJb_02x_w_kao2, player_asset_pxtJb_02y_w_kao1, player_asset_pxtJb_02y_w_kao2, player_asset_pxtJb_03a_w_kao1,
-    player_asset_pxtJb_03a_w_kao2, player_asset_pxtJb_03b_w_kao1, player_asset_pxtJb_03b_w_kao2, player_asset_pxtJb_03c_w_kao1,
-    player_asset_pxtJb_03c_w_kao2, player_asset_pxtJb_03d_w_kao1, player_asset_pxtJb_03d_w_kao2, player_asset_pxtJb_03e_w_kao1,
-    player_asset_pxtJb_03e_w_kao2, player_asset_pxtJb_03f_w_kao1, player_asset_pxtJb_03f_w_kao2, player_asset_pxtJb_03g_w_kao1,
-    player_asset_pxtJb_03g_w_kao2, player_asset_pxtJb_03h_w_kao1, player_asset_pxtJb_03h_w_kao2, player_asset_pxtJb_03i_w_kao1,
-    player_asset_pxtJb_03i_w_kao2, player_asset_pxtJb_03j_w_kao1, player_asset_pxtJb_03j_w_kao2, player_asset_pxtJb_03k_w_kao1,
-    player_asset_pxtJb_03k_w_kao2, player_asset_pxtJb_03l_w_kao1, player_asset_pxtJb_03l_w_kao2, player_asset_pxtJb_03m_w_kao1,
-    player_asset_pxtJb_03m_w_kao2, player_asset_pxtJb_03n_w_kao1, player_asset_pxtJb_03n_w_kao2, player_asset_pxtJb_03o_w_kao1,
-    player_asset_pxtJb_03o_w_kao2, player_asset_pxtJb_03p_w_kao1, player_asset_pxtJb_03p_w_kao2, player_asset_pxtJb_03q_w_kao1,
-    player_asset_pxtJb_03q_w_kao2, player_asset_pxtJb_03r_w_kao1, player_asset_pxtJb_03r_w_kao2, player_asset_pxtJb_03s_w_kao1,
-    player_asset_pxtJb_03s_w_kao2, player_asset_pxtJb_03t_w_kao1, player_asset_pxtJb_03t_w_kao2, player_asset_pxtJb_03u_w_kao1,
-    player_asset_pxtJb_03u_w_kao2, player_asset_pxtJb_03v_w_kao1, player_asset_pxtJb_03v_w_kao2, player_asset_pxtJb_03w_w_kao1,
-    player_asset_pxtJb_03w_w_kao2, player_asset_pxtJb_03x_w_kao1, player_asset_pxtJb_03x_w_kao2, player_asset_pxtJb_03y_w_kao1,
-    player_asset_pxtJb_03y_w_kao2, player_asset_pxtJb_04a_w_kao1, player_asset_pxtJb_04a_w_kao2, player_asset_pxtJb_04a_w_kao3,
-    player_asset_pxtJb_04b_w_kao1, player_asset_pxtJb_04b_w_kao2, player_asset_pxtJb_04b_w_kao3, player_asset_pxtJb_04c_w_kao1,
-    player_asset_pxtJb_04c_w_kao2, player_asset_pxtJb_04c_w_kao3, player_asset_pxtJb_04d_w_kao1, player_asset_pxtJb_04d_w_kao2,
-    player_asset_pxtJb_04d_w_kao3, player_asset_pxtJb_04e_w_kao1, player_asset_pxtJb_04e_w_kao2, player_asset_pxtJb_04e_w_kao3,
-    player_asset_pxtJb_04f_w_kao1, player_asset_pxtJb_04f_w_kao2, player_asset_pxtJb_04f_w_kao3, player_asset_pxtJb_04g_w_kao1,
-    player_asset_pxtJb_04g_w_kao2, player_asset_pxtJb_04g_w_kao3, player_asset_pxtJb_04h_w_kao1, player_asset_pxtJb_04h_w_kao2,
-    player_asset_pxtJb_04h_w_kao3, player_asset_pxtJb_04i_w_kao1, player_asset_pxtJb_04i_w_kao2, player_asset_pxtJb_04i_w_kao3,
-    player_asset_pxtJb_04j_w_kao1, player_asset_pxtJb_04j_w_kao2, player_asset_pxtJb_04j_w_kao3, player_asset_pxtJb_04k_w_kao1,
-    player_asset_pxtJb_04k_w_kao2, player_asset_pxtJb_04k_w_kao3, player_asset_pxtJb_04l_w_kao1, player_asset_pxtJb_04l_w_kao2,
-    player_asset_pxtJb_04l_w_kao3, player_asset_pxtJb_04m_w_kao1, player_asset_pxtJb_04m_w_kao2, player_asset_pxtJb_04m_w_kao3,
-    player_asset_pxtJb_04n_w_kao1, player_asset_pxtJb_04n_w_kao2, player_asset_pxtJb_04n_w_kao3, player_asset_pxtJb_04o_w_kao1,
-    player_asset_pxtJb_04o_w_kao2, player_asset_pxtJb_04o_w_kao3, player_asset_pxtJb_04p_w_kao1, player_asset_pxtJb_04p_w_kao2,
-    player_asset_pxtJb_04p_w_kao3, player_asset_pxtJb_04q_w_kao1, player_asset_pxtJb_04q_w_kao2, player_asset_pxtJb_04q_w_kao3,
-    player_asset_pxtJb_04r_w_kao1, player_asset_pxtJb_04r_w_kao2, player_asset_pxtJb_04r_w_kao3, player_asset_pxtJb_04s_w_kao1,
-    player_asset_pxtJb_04s_w_kao2, player_asset_pxtJb_04s_w_kao3, player_asset_pxtJb_04t_w_kao1, player_asset_pxtJb_04t_w_kao2,
-    player_asset_pxtJb_04t_w_kao3, player_asset_pxtJb_04u_w_kao1, player_asset_pxtJb_04u_w_kao2, player_asset_pxtJb_04u_w_kao3,
-    player_asset_pxtJb_04v_w_kao1, player_asset_pxtJb_04v_w_kao2, player_asset_pxtJb_04v_w_kao3, player_asset_pxtJb_04w_w_kao1,
-    player_asset_pxtJb_04w_w_kao2, player_asset_pxtJb_04w_w_kao3, player_asset_pxtJb_04x_w_kao1, player_asset_pxtJb_04x_w_kao2,
-    player_asset_pxtJb_04x_w_kao3, player_asset_pxtJb_04y_w_kao1, player_asset_pxtJb_04y_w_kao2, player_asset_pxtJb_04y_w_kao3,
-    player_asset_pxtJb_05a_w_kao1, player_asset_pxtJb_05a_w_kao2, player_asset_pxtJb_05a_w_kao3, player_asset_pxtJb_05b_w_kao1,
-    player_asset_pxtJb_05b_w_kao2, player_asset_pxtJb_05b_w_kao3, player_asset_pxtJb_05c_w_kao1, player_asset_pxtJb_05c_w_kao2,
-    player_asset_pxtJb_05c_w_kao3, player_asset_pxtJb_05d_w_kao1, player_asset_pxtJb_05d_w_kao2, player_asset_pxtJb_05d_w_kao3,
-    player_asset_pxtJb_05e_w_kao1, player_asset_pxtJb_05e_w_kao2, player_asset_pxtJb_05e_w_kao3, player_asset_pxtJb_05f_w_kao1,
-    player_asset_pxtJb_05f_w_kao2, player_asset_pxtJb_05f_w_kao3, player_asset_pxtJb_05g_w_kao1, player_asset_pxtJb_05g_w_kao2,
-    player_asset_pxtJb_05g_w_kao3, player_asset_pxtJb_05h_w_kao1, player_asset_pxtJb_05h_w_kao2, player_asset_pxtJb_05h_w_kao3,
-    player_asset_pxtJb_05i_w_kao1, player_asset_pxtJb_05i_w_kao2, player_asset_pxtJb_05i_w_kao3, player_asset_pxtJb_05j_w_kao1,
-    player_asset_pxtJb_05j_w_kao2, player_asset_pxtJb_05j_w_kao3, player_asset_pxtJb_05k_w_kao1, player_asset_pxtJb_05k_w_kao2,
-    player_asset_pxtJb_05k_w_kao3, player_asset_pxtJb_05l_w_kao1, player_asset_pxtJb_05l_w_kao2, player_asset_pxtJb_05l_w_kao3,
-    player_asset_pxtJb_05m_w_kao1, player_asset_pxtJb_05m_w_kao2, player_asset_pxtJb_05m_w_kao3, player_asset_pxtJb_05n_w_kao1,
-    player_asset_pxtJb_05n_w_kao2, player_asset_pxtJb_05n_w_kao3, player_asset_pxtJb_05o_w_kao1, player_asset_pxtJb_05o_w_kao2,
-    player_asset_pxtJb_05o_w_kao3, player_asset_pxtJb_05p_w_kao1, player_asset_pxtJb_05p_w_kao2, player_asset_pxtJb_05p_w_kao3,
-    player_asset_pxtJb_05q_w_kao1, player_asset_pxtJb_05q_w_kao2, player_asset_pxtJb_05q_w_kao3, player_asset_pxtJb_05r_w_kao1,
-    player_asset_pxtJb_05r_w_kao2, player_asset_pxtJb_05r_w_kao3, player_asset_pxtJb_05s_w_kao1, player_asset_pxtJb_05s_w_kao2,
-    player_asset_pxtJb_05s_w_kao3, player_asset_pxtJb_05t_w_kao1, player_asset_pxtJb_05t_w_kao2, player_asset_pxtJb_05t_w_kao3,
-    player_asset_pxtJb_05u_w_kao1, player_asset_pxtJb_05u_w_kao2, player_asset_pxtJb_05u_w_kao3, player_asset_pxtJb_05v_w_kao1,
-    player_asset_pxtJb_05v_w_kao2, player_asset_pxtJb_05v_w_kao3, player_asset_pxtJb_05w_w_kao1, player_asset_pxtJb_05w_w_kao2,
-    player_asset_pxtJb_05w_w_kao3, player_asset_pxtJb_05x_w_kao1, player_asset_pxtJb_05x_w_kao2, player_asset_pxtJb_05x_w_kao3,
-    player_asset_pxtJb_05y_w_kao1, player_asset_pxtJb_05y_w_kao2, player_asset_pxtJb_05y_w_kao3, player_asset_pxtZc_01a_t_core,
-    player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core,
-    player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
-    player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
+    player_asset_pxtJb_01a_w_huku1, player_asset_pxtJb_01a_w_huku2, player_asset_pxtJb_01a_w_huku3,
+    player_asset_pxtJb_01a_w_kao1,  player_asset_pxtJb_01a_w_kao2,  player_asset_pxtJb_01b_w_huku1,
+    player_asset_pxtJb_01b_w_huku2, player_asset_pxtJb_01b_w_huku3, player_asset_pxtJb_01b_w_kao1,
+    player_asset_pxtJb_01b_w_kao2,  player_asset_pxtJb_01c_w_huku1, player_asset_pxtJb_01c_w_huku2,
+    player_asset_pxtJb_01c_w_huku3, player_asset_pxtJb_01c_w_kao1,  player_asset_pxtJb_01c_w_kao2,
+    player_asset_pxtJb_01d_w_huku1, player_asset_pxtJb_01d_w_huku2, player_asset_pxtJb_01d_w_huku3,
+    player_asset_pxtJb_01d_w_kao1,  player_asset_pxtJb_01d_w_kao2,  player_asset_pxtJb_01e_w_huku1,
+    player_asset_pxtJb_01e_w_huku2, player_asset_pxtJb_01e_w_huku3, player_asset_pxtJb_01e_w_kao1,
+    player_asset_pxtJb_01e_w_kao2,  player_asset_pxtJb_01f_w_huku1, player_asset_pxtJb_01f_w_huku2,
+    player_asset_pxtJb_01f_w_huku3, player_asset_pxtJb_01f_w_kao1,  player_asset_pxtJb_01f_w_kao2,
+    player_asset_pxtJb_01g_w_huku1, player_asset_pxtJb_01g_w_huku2, player_asset_pxtJb_01g_w_huku3,
+    player_asset_pxtJb_01g_w_kao1,  player_asset_pxtJb_01g_w_kao2,  player_asset_pxtJb_01h_w_huku1,
+    player_asset_pxtJb_01h_w_huku2, player_asset_pxtJb_01h_w_huku3, player_asset_pxtJb_01h_w_kao1,
+    player_asset_pxtJb_01h_w_kao2,  player_asset_pxtJb_01i_w_huku1, player_asset_pxtJb_01i_w_huku2,
+    player_asset_pxtJb_01i_w_huku3, player_asset_pxtJb_01i_w_kao1,  player_asset_pxtJb_01i_w_kao2,
+    player_asset_pxtJb_01j_w_huku1, player_asset_pxtJb_01j_w_huku2, player_asset_pxtJb_01j_w_huku3,
+    player_asset_pxtJb_01j_w_kao1,  player_asset_pxtJb_01j_w_kao2,  player_asset_pxtJb_01k_w_huku1,
+    player_asset_pxtJb_01k_w_huku2, player_asset_pxtJb_01k_w_huku3, player_asset_pxtJb_01k_w_kao1,
+    player_asset_pxtJb_01k_w_kao2,  player_asset_pxtJb_01l_w_huku1, player_asset_pxtJb_01l_w_huku2,
+    player_asset_pxtJb_01l_w_huku3, player_asset_pxtJb_01l_w_kao1,  player_asset_pxtJb_01l_w_kao2,
+    player_asset_pxtJb_01m_w_huku1, player_asset_pxtJb_01m_w_huku2, player_asset_pxtJb_01m_w_huku3,
+    player_asset_pxtJb_01m_w_kao1,  player_asset_pxtJb_01m_w_kao2,  player_asset_pxtJb_01n_w_huku1,
+    player_asset_pxtJb_01n_w_huku2, player_asset_pxtJb_01n_w_huku3, player_asset_pxtJb_01n_w_kao1,
+    player_asset_pxtJb_01n_w_kao2,  player_asset_pxtJb_01o_w_huku1, player_asset_pxtJb_01o_w_huku2,
+    player_asset_pxtJb_01o_w_huku3, player_asset_pxtJb_01o_w_kao1,  player_asset_pxtJb_01o_w_kao2,
+    player_asset_pxtJb_01p_w_huku1, player_asset_pxtJb_01p_w_huku2, player_asset_pxtJb_01p_w_huku3,
+    player_asset_pxtJb_01p_w_kao1,  player_asset_pxtJb_01p_w_kao2,  player_asset_pxtJb_01q_w_huku1,
+    player_asset_pxtJb_01q_w_huku2, player_asset_pxtJb_01q_w_huku3, player_asset_pxtJb_01q_w_kao1,
+    player_asset_pxtJb_01q_w_kao2,  player_asset_pxtJb_01r_w_huku1, player_asset_pxtJb_01r_w_huku2,
+    player_asset_pxtJb_01r_w_huku3, player_asset_pxtJb_01r_w_kao1,  player_asset_pxtJb_01r_w_kao2,
+    player_asset_pxtJb_01s_w_huku1, player_asset_pxtJb_01s_w_huku2, player_asset_pxtJb_01s_w_huku3,
+    player_asset_pxtJb_01s_w_kao1,  player_asset_pxtJb_01s_w_kao2,  player_asset_pxtJb_01t_w_huku1,
+    player_asset_pxtJb_01t_w_huku2, player_asset_pxtJb_01t_w_huku3, player_asset_pxtJb_01t_w_kao1,
+    player_asset_pxtJb_01t_w_kao2,  player_asset_pxtJb_01u_w_huku1, player_asset_pxtJb_01u_w_huku2,
+    player_asset_pxtJb_01u_w_huku3, player_asset_pxtJb_01u_w_kao1,  player_asset_pxtJb_01u_w_kao2,
+    player_asset_pxtJb_01v_w_huku1, player_asset_pxtJb_01v_w_huku2, player_asset_pxtJb_01v_w_huku3,
+    player_asset_pxtJb_01v_w_kao1,  player_asset_pxtJb_01v_w_kao2,  player_asset_pxtJb_01w_w_huku1,
+    player_asset_pxtJb_01w_w_huku2, player_asset_pxtJb_01w_w_huku3, player_asset_pxtJb_01w_w_kao1,
+    player_asset_pxtJb_01w_w_kao2,  player_asset_pxtJb_01x_w_huku1, player_asset_pxtJb_01x_w_huku2,
+    player_asset_pxtJb_01x_w_huku3, player_asset_pxtJb_01x_w_kao1,  player_asset_pxtJb_01x_w_kao2,
+    player_asset_pxtJb_01y_w_huku1, player_asset_pxtJb_01y_w_huku2, player_asset_pxtJb_01y_w_huku3,
+    player_asset_pxtJb_01y_w_kao1,  player_asset_pxtJb_01y_w_kao2,  player_asset_pxtJb_02a_w_kao1,
+    player_asset_pxtJb_02a_w_kao2,  player_asset_pxtJb_02b_w_kao1,  player_asset_pxtJb_02b_w_kao2,
+    player_asset_pxtJb_02c_w_kao1,  player_asset_pxtJb_02c_w_kao2,  player_asset_pxtJb_02d_w_kao1,
+    player_asset_pxtJb_02d_w_kao2,  player_asset_pxtJb_02e_w_kao1,  player_asset_pxtJb_02e_w_kao2,
+    player_asset_pxtJb_02f_w_kao1,  player_asset_pxtJb_02f_w_kao2,  player_asset_pxtJb_02g_w_kao1,
+    player_asset_pxtJb_02g_w_kao2,  player_asset_pxtJb_02h_w_kao1,  player_asset_pxtJb_02h_w_kao2,
+    player_asset_pxtJb_02i_w_kao1,  player_asset_pxtJb_02i_w_kao2,  player_asset_pxtJb_02j_w_kao1,
+    player_asset_pxtJb_02j_w_kao2,  player_asset_pxtJb_02k_w_kao1,  player_asset_pxtJb_02k_w_kao2,
+    player_asset_pxtJb_02l_w_kao1,  player_asset_pxtJb_02l_w_kao2,  player_asset_pxtJb_02m_w_kao1,
+    player_asset_pxtJb_02m_w_kao2,  player_asset_pxtJb_02n_w_kao1,  player_asset_pxtJb_02n_w_kao2,
+    player_asset_pxtJb_02o_w_kao1,  player_asset_pxtJb_02o_w_kao2,  player_asset_pxtJb_02p_w_kao1,
+    player_asset_pxtJb_02p_w_kao2,  player_asset_pxtJb_02q_w_kao1,  player_asset_pxtJb_02q_w_kao2,
+    player_asset_pxtJb_02r_w_kao1,  player_asset_pxtJb_02r_w_kao2,  player_asset_pxtJb_02s_w_kao1,
+    player_asset_pxtJb_02s_w_kao2,  player_asset_pxtJb_02t_w_kao1,  player_asset_pxtJb_02t_w_kao2,
+    player_asset_pxtJb_02u_w_kao1,  player_asset_pxtJb_02u_w_kao2,  player_asset_pxtJb_02v_w_kao1,
+    player_asset_pxtJb_02v_w_kao2,  player_asset_pxtJb_02w_w_kao1,  player_asset_pxtJb_02w_w_kao2,
+    player_asset_pxtJb_02x_w_kao1,  player_asset_pxtJb_02x_w_kao2,  player_asset_pxtJb_02y_w_kao1,
+    player_asset_pxtJb_02y_w_kao2,  player_asset_pxtJb_03a_w_kao1,  player_asset_pxtJb_03a_w_kao2,
+    player_asset_pxtJb_03b_w_kao1,  player_asset_pxtJb_03b_w_kao2,  player_asset_pxtJb_03c_w_kao1,
+    player_asset_pxtJb_03c_w_kao2,  player_asset_pxtJb_03d_w_kao1,  player_asset_pxtJb_03d_w_kao2,
+    player_asset_pxtJb_03e_w_kao1,  player_asset_pxtJb_03e_w_kao2,  player_asset_pxtJb_03f_w_kao1,
+    player_asset_pxtJb_03f_w_kao2,  player_asset_pxtJb_03g_w_kao1,  player_asset_pxtJb_03g_w_kao2,
+    player_asset_pxtJb_03h_w_kao1,  player_asset_pxtJb_03h_w_kao2,  player_asset_pxtJb_03i_w_kao1,
+    player_asset_pxtJb_03i_w_kao2,  player_asset_pxtJb_03j_w_kao1,  player_asset_pxtJb_03j_w_kao2,
+    player_asset_pxtJb_03k_w_kao1,  player_asset_pxtJb_03k_w_kao2,  player_asset_pxtJb_03l_w_kao1,
+    player_asset_pxtJb_03l_w_kao2,  player_asset_pxtJb_03m_w_kao1,  player_asset_pxtJb_03m_w_kao2,
+    player_asset_pxtJb_03n_w_kao1,  player_asset_pxtJb_03n_w_kao2,  player_asset_pxtJb_03o_w_kao1,
+    player_asset_pxtJb_03o_w_kao2,  player_asset_pxtJb_03p_w_kao1,  player_asset_pxtJb_03p_w_kao2,
+    player_asset_pxtJb_03q_w_kao1,  player_asset_pxtJb_03q_w_kao2,  player_asset_pxtJb_03r_w_kao1,
+    player_asset_pxtJb_03r_w_kao2,  player_asset_pxtJb_03s_w_kao1,  player_asset_pxtJb_03s_w_kao2,
+    player_asset_pxtJb_03t_w_kao1,  player_asset_pxtJb_03t_w_kao2,  player_asset_pxtJb_03u_w_kao1,
+    player_asset_pxtJb_03u_w_kao2,  player_asset_pxtJb_03v_w_kao1,  player_asset_pxtJb_03v_w_kao2,
+    player_asset_pxtJb_03w_w_kao1,  player_asset_pxtJb_03w_w_kao2,  player_asset_pxtJb_03x_w_kao1,
+    player_asset_pxtJb_03x_w_kao2,  player_asset_pxtJb_03y_w_kao1,  player_asset_pxtJb_03y_w_kao2,
+    player_asset_pxtJb_04a_w_kao1,  player_asset_pxtJb_04a_w_kao2,  player_asset_pxtJb_04a_w_kao3,
+    player_asset_pxtJb_04b_w_kao1,  player_asset_pxtJb_04b_w_kao2,  player_asset_pxtJb_04b_w_kao3,
+    player_asset_pxtJb_04c_w_kao1,  player_asset_pxtJb_04c_w_kao2,  player_asset_pxtJb_04c_w_kao3,
+    player_asset_pxtJb_04d_w_kao1,  player_asset_pxtJb_04d_w_kao2,  player_asset_pxtJb_04d_w_kao3,
+    player_asset_pxtJb_04e_w_kao1,  player_asset_pxtJb_04e_w_kao2,  player_asset_pxtJb_04e_w_kao3,
+    player_asset_pxtJb_04f_w_kao1,  player_asset_pxtJb_04f_w_kao2,  player_asset_pxtJb_04f_w_kao3,
+    player_asset_pxtJb_04g_w_kao1,  player_asset_pxtJb_04g_w_kao2,  player_asset_pxtJb_04g_w_kao3,
+    player_asset_pxtJb_04h_w_kao1,  player_asset_pxtJb_04h_w_kao2,  player_asset_pxtJb_04h_w_kao3,
+    player_asset_pxtJb_04i_w_kao1,  player_asset_pxtJb_04i_w_kao2,  player_asset_pxtJb_04i_w_kao3,
+    player_asset_pxtJb_04j_w_kao1,  player_asset_pxtJb_04j_w_kao2,  player_asset_pxtJb_04j_w_kao3,
+    player_asset_pxtJb_04k_w_kao1,  player_asset_pxtJb_04k_w_kao2,  player_asset_pxtJb_04k_w_kao3,
+    player_asset_pxtJb_04l_w_kao1,  player_asset_pxtJb_04l_w_kao2,  player_asset_pxtJb_04l_w_kao3,
+    player_asset_pxtJb_04m_w_kao1,  player_asset_pxtJb_04m_w_kao2,  player_asset_pxtJb_04m_w_kao3,
+    player_asset_pxtJb_04n_w_kao1,  player_asset_pxtJb_04n_w_kao2,  player_asset_pxtJb_04n_w_kao3,
+    player_asset_pxtJb_04o_w_kao1,  player_asset_pxtJb_04o_w_kao2,  player_asset_pxtJb_04o_w_kao3,
+    player_asset_pxtJb_04p_w_kao1,  player_asset_pxtJb_04p_w_kao2,  player_asset_pxtJb_04p_w_kao3,
+    player_asset_pxtJb_04q_w_kao1,  player_asset_pxtJb_04q_w_kao2,  player_asset_pxtJb_04q_w_kao3,
+    player_asset_pxtJb_04r_w_kao1,  player_asset_pxtJb_04r_w_kao2,  player_asset_pxtJb_04r_w_kao3,
+    player_asset_pxtJb_04s_w_kao1,  player_asset_pxtJb_04s_w_kao2,  player_asset_pxtJb_04s_w_kao3,
+    player_asset_pxtJb_04t_w_kao1,  player_asset_pxtJb_04t_w_kao2,  player_asset_pxtJb_04t_w_kao3,
+    player_asset_pxtJb_04u_w_kao1,  player_asset_pxtJb_04u_w_kao2,  player_asset_pxtJb_04u_w_kao3,
+    player_asset_pxtJb_04v_w_kao1,  player_asset_pxtJb_04v_w_kao2,  player_asset_pxtJb_04v_w_kao3,
+    player_asset_pxtJb_04w_w_kao1,  player_asset_pxtJb_04w_w_kao2,  player_asset_pxtJb_04w_w_kao3,
+    player_asset_pxtJb_04x_w_kao1,  player_asset_pxtJb_04x_w_kao2,  player_asset_pxtJb_04x_w_kao3,
+    player_asset_pxtJb_04y_w_kao1,  player_asset_pxtJb_04y_w_kao2,  player_asset_pxtJb_04y_w_kao3,
+    player_asset_pxtJb_05a_w_kao1,  player_asset_pxtJb_05a_w_kao2,  player_asset_pxtJb_05a_w_kao3,
+    player_asset_pxtJb_05b_w_kao1,  player_asset_pxtJb_05b_w_kao2,  player_asset_pxtJb_05b_w_kao3,
+    player_asset_pxtJb_05c_w_kao1,  player_asset_pxtJb_05c_w_kao2,  player_asset_pxtJb_05c_w_kao3,
+    player_asset_pxtJb_05d_w_kao1,  player_asset_pxtJb_05d_w_kao2,  player_asset_pxtJb_05d_w_kao3,
+    player_asset_pxtJb_05e_w_kao1,  player_asset_pxtJb_05e_w_kao2,  player_asset_pxtJb_05e_w_kao3,
+    player_asset_pxtJb_05f_w_kao1,  player_asset_pxtJb_05f_w_kao2,  player_asset_pxtJb_05f_w_kao3,
+    player_asset_pxtJb_05g_w_kao1,  player_asset_pxtJb_05g_w_kao2,  player_asset_pxtJb_05g_w_kao3,
+    player_asset_pxtJb_05h_w_kao1,  player_asset_pxtJb_05h_w_kao2,  player_asset_pxtJb_05h_w_kao3,
+    player_asset_pxtJb_05i_w_kao1,  player_asset_pxtJb_05i_w_kao2,  player_asset_pxtJb_05i_w_kao3,
+    player_asset_pxtJb_05j_w_kao1,  player_asset_pxtJb_05j_w_kao2,  player_asset_pxtJb_05j_w_kao3,
+    player_asset_pxtJb_05k_w_kao1,  player_asset_pxtJb_05k_w_kao2,  player_asset_pxtJb_05k_w_kao3,
+    player_asset_pxtJb_05l_w_kao1,  player_asset_pxtJb_05l_w_kao2,  player_asset_pxtJb_05l_w_kao3,
+    player_asset_pxtJb_05m_w_kao1,  player_asset_pxtJb_05m_w_kao2,  player_asset_pxtJb_05m_w_kao3,
+    player_asset_pxtJb_05n_w_kao1,  player_asset_pxtJb_05n_w_kao2,  player_asset_pxtJb_05n_w_kao3,
+    player_asset_pxtJb_05o_w_kao1,  player_asset_pxtJb_05o_w_kao2,  player_asset_pxtJb_05o_w_kao3,
+    player_asset_pxtJb_05p_w_kao1,  player_asset_pxtJb_05p_w_kao2,  player_asset_pxtJb_05p_w_kao3,
+    player_asset_pxtJb_05q_w_kao1,  player_asset_pxtJb_05q_w_kao2,  player_asset_pxtJb_05q_w_kao3,
+    player_asset_pxtJb_05r_w_kao1,  player_asset_pxtJb_05r_w_kao2,  player_asset_pxtJb_05r_w_kao3,
+    player_asset_pxtJb_05s_w_kao1,  player_asset_pxtJb_05s_w_kao2,  player_asset_pxtJb_05s_w_kao3,
+    player_asset_pxtJb_05t_w_kao1,  player_asset_pxtJb_05t_w_kao2,  player_asset_pxtJb_05t_w_kao3,
+    player_asset_pxtJb_05u_w_kao1,  player_asset_pxtJb_05u_w_kao2,  player_asset_pxtJb_05u_w_kao3,
+    player_asset_pxtJb_05v_w_kao1,  player_asset_pxtJb_05v_w_kao2,  player_asset_pxtJb_05v_w_kao3,
+    player_asset_pxtJb_05w_w_kao1,  player_asset_pxtJb_05w_w_kao2,  player_asset_pxtJb_05w_w_kao3,
+    player_asset_pxtJb_05x_w_kao1,  player_asset_pxtJb_05x_w_kao2,  player_asset_pxtJb_05x_w_kao3,
+    player_asset_pxtJb_05y_w_kao1,  player_asset_pxtJb_05y_w_kao2,  player_asset_pxtJb_05y_w_kao3,
+    player_asset_pxtZc_01a_t_core,  player_asset_pxtZc_01b_t_core,  player_asset_pxtZc_01c_t_core,
+    player_asset_pxtZc_01d_t_core,  player_asset_pxtZc_01e_t_core,  player_asset_pxtZc_01f_t_core,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtZc_01h_t_core,  player_asset_pxtZc_01i_t_core,
+    player_asset_pxtZc_01j_t_core,  player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_plk_archive_texture_names[321] = {
-    player_asset_pxtKb_01a_t_te, player_asset_pxtKb_01b_t_te, player_asset_pxtKb_01c_t_te, player_asset_pxtKb_01d_t_te,
-    player_asset_pxtKb_01z_t_cap01, player_asset_pxtKb_01z_t_cap02, player_asset_pxtKb_01z_t_cap03a, player_asset_pxtKb_01z_t_cap04a,
-    player_asset_pxtKb_01z_t_cap05, player_asset_pxtKb_01z_t_cap06a, player_asset_pxtKb_01z_t_cap07a, player_asset_pxtKb_01z_t_cap07b,
-    player_asset_pxtKb_01z_t_fuku1, player_asset_pxtKb_01z_t_fuku2, player_asset_pxtKb_01z_t_fuku3, player_asset_pxtKb_01z_t_hair1,
-    player_asset_pxtKb_01z_t_hair2, player_asset_pxtKb_02a_t_te, player_asset_pxtKb_02b_t_te, player_asset_pxtKb_02c_t_te,
-    player_asset_pxtKb_02d_t_te, player_asset_pxtKb_02z_t_cap01, player_asset_pxtKb_02z_t_cap02, player_asset_pxtKb_02z_t_cap03a,
-    player_asset_pxtKb_02z_t_cap04a, player_asset_pxtKb_02z_t_cap05, player_asset_pxtKb_02z_t_cap06a, player_asset_pxtKb_02z_t_cap07a,
-    player_asset_pxtKb_02z_t_cap07b, player_asset_pxtKb_02z_t_fuku1, player_asset_pxtKb_02z_t_fuku2, player_asset_pxtKb_02z_t_fuku3,
-    player_asset_pxtKb_03a_t_te, player_asset_pxtKb_03b_t_te, player_asset_pxtKb_03c_t_te, player_asset_pxtKb_03d_t_te,
-    player_asset_pxtKb_03z_t_cap01, player_asset_pxtKb_03z_t_cap02, player_asset_pxtKb_03z_t_cap03a, player_asset_pxtKb_03z_t_cap04a,
-    player_asset_pxtKb_03z_t_cap05, player_asset_pxtKb_03z_t_cap06a, player_asset_pxtKb_03z_t_cap07a, player_asset_pxtKb_03z_t_cap07b,
-    player_asset_pxtKb_03z_t_fuku1, player_asset_pxtKb_03z_t_fuku2, player_asset_pxtKb_03z_t_fuku3, player_asset_pxtKb_04a_t_te,
-    player_asset_pxtKb_04b_t_te, player_asset_pxtKb_04c_t_te, player_asset_pxtKb_04d_t_te, player_asset_pxtKb_04z_t_cap01,
-    player_asset_pxtKb_04z_t_cap02, player_asset_pxtKb_04z_t_cap03a, player_asset_pxtKb_04z_t_cap04a, player_asset_pxtKb_04z_t_cap05,
-    player_asset_pxtKb_04z_t_cap06a, player_asset_pxtKb_04z_t_cap07a, player_asset_pxtKb_04z_t_cap07b, player_asset_pxtKb_04z_t_fuku1,
-    player_asset_pxtKb_04z_t_fuku2, player_asset_pxtKb_04z_t_fuku3, player_asset_pxtKb_05a_t_te, player_asset_pxtKb_05b_t_te,
-    player_asset_pxtKb_05c_t_te, player_asset_pxtKb_05d_t_te, player_asset_pxtKb_05z_t_cap01, player_asset_pxtKb_05z_t_cap02,
-    player_asset_pxtKb_05z_t_cap03a, player_asset_pxtKb_05z_t_cap04a, player_asset_pxtKb_05z_t_cap05, player_asset_pxtKb_05z_t_cap06a,
-    player_asset_pxtKb_05z_t_cap07a, player_asset_pxtKb_05z_t_cap07b, player_asset_pxtKb_05z_t_fuku1, player_asset_pxtKb_05z_t_fuku2,
-    player_asset_pxtKb_05z_t_fuku3, player_asset_pxtKb_06a_t_te, player_asset_pxtKb_06b_t_te, player_asset_pxtKb_06c_t_te,
-    player_asset_pxtKb_06d_t_te, player_asset_pxtKb_06z_t_cap01, player_asset_pxtKb_06z_t_cap02, player_asset_pxtKb_06z_t_cap03a,
-    player_asset_pxtKb_06z_t_cap04a, player_asset_pxtKb_06z_t_cap05, player_asset_pxtKb_06z_t_cap06a, player_asset_pxtKb_06z_t_cap07a,
-    player_asset_pxtKb_06z_t_cap07b, player_asset_pxtKb_06z_t_fuku1, player_asset_pxtKb_06z_t_fuku2, player_asset_pxtKb_06z_t_fuku3,
-    player_asset_pxtKb_07a_t_te, player_asset_pxtKb_07b_t_te, player_asset_pxtKb_07c_t_te, player_asset_pxtKb_07d_t_te,
-    player_asset_pxtKb_07z_t_cap01, player_asset_pxtKb_07z_t_cap02, player_asset_pxtKb_07z_t_cap03a, player_asset_pxtKb_07z_t_cap04a,
-    player_asset_pxtKb_07z_t_cap05, player_asset_pxtKb_07z_t_cap06a, player_asset_pxtKb_07z_t_cap07a, player_asset_pxtKb_07z_t_cap07b,
-    player_asset_pxtKb_07z_t_fuku1, player_asset_pxtKb_07z_t_fuku2, player_asset_pxtKb_07z_t_fuku3, player_asset_pxtKb_08a_t_te,
-    player_asset_pxtKb_08b_t_te, player_asset_pxtKb_08c_t_te, player_asset_pxtKb_08d_t_te, player_asset_pxtKb_08z_t_cap01,
-    player_asset_pxtKb_08z_t_cap02, player_asset_pxtKb_08z_t_cap03a, player_asset_pxtKb_08z_t_cap04a, player_asset_pxtKb_08z_t_cap05,
-    player_asset_pxtKb_08z_t_cap06a, player_asset_pxtKb_08z_t_cap07a, player_asset_pxtKb_08z_t_cap07b, player_asset_pxtKb_08z_t_fuku1,
-    player_asset_pxtKb_08z_t_fuku2, player_asset_pxtKb_08z_t_fuku3, player_asset_pxtKb_09a_t_te, player_asset_pxtKb_09b_t_te,
-    player_asset_pxtKb_09c_t_te, player_asset_pxtKb_09d_t_te, player_asset_pxtKb_09z_t_cap01, player_asset_pxtKb_09z_t_cap02,
-    player_asset_pxtKb_09z_t_cap03a, player_asset_pxtKb_09z_t_cap04a, player_asset_pxtKb_09z_t_cap05, player_asset_pxtKb_09z_t_cap06a,
-    player_asset_pxtKb_09z_t_cap07a, player_asset_pxtKb_09z_t_cap07b, player_asset_pxtKb_09z_t_fuku1, player_asset_pxtKb_09z_t_fuku2,
-    player_asset_pxtKb_09z_t_fuku3, player_asset_pxtKb_10a_t_te, player_asset_pxtKb_10b_t_te, player_asset_pxtKb_10c_t_te,
-    player_asset_pxtKb_10d_t_te, player_asset_pxtKb_10z_t_cap01, player_asset_pxtKb_10z_t_cap02, player_asset_pxtKb_10z_t_cap03a,
-    player_asset_pxtKb_10z_t_cap04a, player_asset_pxtKb_10z_t_cap05, player_asset_pxtKb_10z_t_cap06a, player_asset_pxtKb_10z_t_cap07a,
-    player_asset_pxtKb_10z_t_cap07b, player_asset_pxtKb_10z_t_fuku1, player_asset_pxtKb_10z_t_fuku2, player_asset_pxtKb_10z_t_fuku3,
-    player_asset_pxtKb_11a_t_te, player_asset_pxtKb_11b_t_te, player_asset_pxtKb_11c_t_te, player_asset_pxtKb_11d_t_te,
-    player_asset_pxtKb_11z_t_cap01, player_asset_pxtKb_11z_t_cap02, player_asset_pxtKb_11z_t_cap03a, player_asset_pxtKb_11z_t_cap04a,
-    player_asset_pxtKb_11z_t_cap05, player_asset_pxtKb_11z_t_cap06a, player_asset_pxtKb_11z_t_cap07a, player_asset_pxtKb_11z_t_cap07b,
-    player_asset_pxtKb_11z_t_fuku1, player_asset_pxtKb_11z_t_fuku2, player_asset_pxtKb_11z_t_fuku3, player_asset_pxtKb_12a_t_te,
-    player_asset_pxtKb_12b_t_te, player_asset_pxtKb_12c_t_te, player_asset_pxtKb_12d_t_te, player_asset_pxtKb_12z_t_cap01,
-    player_asset_pxtKb_12z_t_cap02, player_asset_pxtKb_12z_t_cap03a, player_asset_pxtKb_12z_t_cap04a, player_asset_pxtKb_12z_t_cap05,
-    player_asset_pxtKb_12z_t_cap06a, player_asset_pxtKb_12z_t_cap07a, player_asset_pxtKb_12z_t_cap07b, player_asset_pxtKb_12z_t_fuku1,
-    player_asset_pxtKb_12z_t_fuku2, player_asset_pxtKb_12z_t_fuku3, player_asset_pxtKb_13a_t_te, player_asset_pxtKb_13b_t_te,
-    player_asset_pxtKb_13c_t_te, player_asset_pxtKb_13d_t_te, player_asset_pxtKb_13z_t_cap01, player_asset_pxtKb_13z_t_cap02,
-    player_asset_pxtKb_13z_t_cap03a, player_asset_pxtKb_13z_t_cap04a, player_asset_pxtKb_13z_t_cap05, player_asset_pxtKb_13z_t_cap06a,
-    player_asset_pxtKb_13z_t_cap07a, player_asset_pxtKb_13z_t_cap07b, player_asset_pxtKb_13z_t_fuku1, player_asset_pxtKb_13z_t_fuku2,
-    player_asset_pxtKb_13z_t_fuku3, player_asset_pxtKb_14a_t_te, player_asset_pxtKb_14b_t_te, player_asset_pxtKb_14c_t_te,
-    player_asset_pxtKb_14d_t_te, player_asset_pxtKb_14z_t_cap01, player_asset_pxtKb_14z_t_cap02, player_asset_pxtKb_14z_t_cap03a,
-    player_asset_pxtKb_14z_t_cap04a, player_asset_pxtKb_14z_t_cap05, player_asset_pxtKb_14z_t_cap06a, player_asset_pxtKb_14z_t_cap07a,
-    player_asset_pxtKb_14z_t_cap07b, player_asset_pxtKb_14z_t_fuku1, player_asset_pxtKb_14z_t_fuku2, player_asset_pxtKb_14z_t_fuku3,
-    player_asset_pxtKb_15a_t_te, player_asset_pxtKb_15b_t_te, player_asset_pxtKb_15c_t_te, player_asset_pxtKb_15d_t_te,
-    player_asset_pxtKb_15z_t_cap01, player_asset_pxtKb_15z_t_cap02, player_asset_pxtKb_15z_t_cap03a, player_asset_pxtKb_15z_t_cap04a,
-    player_asset_pxtKb_15z_t_cap05, player_asset_pxtKb_15z_t_cap06a, player_asset_pxtKb_15z_t_cap07a, player_asset_pxtKb_15z_t_cap07b,
-    player_asset_pxtKb_15z_t_fuku1, player_asset_pxtKb_15z_t_fuku2, player_asset_pxtKb_15z_t_fuku3, player_asset_pxtKb_16a_t_te,
-    player_asset_pxtKb_16b_t_te, player_asset_pxtKb_16c_t_te, player_asset_pxtKb_16d_t_te, player_asset_pxtKb_16z_t_cap01,
-    player_asset_pxtKb_16z_t_cap02, player_asset_pxtKb_16z_t_cap03a, player_asset_pxtKb_16z_t_cap04a, player_asset_pxtKb_16z_t_cap05,
-    player_asset_pxtKb_16z_t_cap06a, player_asset_pxtKb_16z_t_cap07a, player_asset_pxtKb_16z_t_cap07b, player_asset_pxtKb_16z_t_fuku1,
-    player_asset_pxtKb_16z_t_fuku2, player_asset_pxtKb_16z_t_fuku3, player_asset_pxtKb_17a_t_te, player_asset_pxtKb_17b_t_te,
-    player_asset_pxtKb_17c_t_te, player_asset_pxtKb_17d_t_te, player_asset_pxtKb_17z_t_cap01, player_asset_pxtKb_17z_t_cap02,
-    player_asset_pxtKb_17z_t_cap03a, player_asset_pxtKb_17z_t_cap04a, player_asset_pxtKb_17z_t_cap05, player_asset_pxtKb_17z_t_cap06a,
-    player_asset_pxtKb_17z_t_cap07a, player_asset_pxtKb_17z_t_cap07b, player_asset_pxtKb_17z_t_fuku1, player_asset_pxtKb_17z_t_fuku2,
-    player_asset_pxtKb_17z_t_fuku3, player_asset_pxtKb_18a_t_te, player_asset_pxtKb_18b_t_te, player_asset_pxtKb_18c_t_te,
-    player_asset_pxtKb_18d_t_te, player_asset_pxtKb_18z_t_cap01, player_asset_pxtKb_18z_t_cap02, player_asset_pxtKb_18z_t_cap03a,
-    player_asset_pxtKb_18z_t_cap04a, player_asset_pxtKb_18z_t_cap05, player_asset_pxtKb_18z_t_cap06a, player_asset_pxtKb_18z_t_cap07a,
-    player_asset_pxtKb_18z_t_cap07b, player_asset_pxtKb_18z_t_fuku1, player_asset_pxtKb_18z_t_fuku2, player_asset_pxtKb_18z_t_fuku3,
-    player_asset_pxtKf_00a_t_mimi, player_asset_pxtKf_00b_t_mimi, player_asset_pxtKf_00c_t_mimi, player_asset_pxtKf_00d_t_mimi,
-    player_asset_pxtKf_01a_t_kao, player_asset_pxtKf_01b_t_kao, player_asset_pxtKf_01c_t_kao, player_asset_pxtKf_01d_t_kao,
-    player_asset_pxtKf_02a_t_kao, player_asset_pxtKf_02b_t_kao, player_asset_pxtKf_02c_t_kao, player_asset_pxtKf_02d_t_kao,
-    player_asset_pxtKf_03a_t_kao, player_asset_pxtKf_03b_t_kao, player_asset_pxtKf_03c_t_kao, player_asset_pxtKf_03d_t_kao,
-    player_asset_pxtKf_04a_t_kao, player_asset_pxtKf_04b_t_kao, player_asset_pxtKf_04c_t_kao, player_asset_pxtKf_04d_t_kao,
-    player_asset_pxtKf_05a_t_kao, player_asset_pxtKf_05b_t_kao, player_asset_pxtKf_05c_t_kao, player_asset_pxtKf_05d_t_kao,
-    player_asset_pxtKh_01z_t_hair1, player_asset_pxtKh_01z_t_hair2, player_asset_pxtKh_02z_t_cap02ks, player_asset_pxtKh_02z_t_cap02megane,
-    player_asset_pxtKh_02z_t_hair1, player_asset_pxtKh_03z_t_hair, player_asset_pxtKh_04z_t_hair1, player_asset_pxtKh_05z_t_hair1,
-    player_asset_pxtKh_05z_t_hair2, player_asset_pxtKh_06z_t_hair1, player_asset_pxtKh_07z_t_hair1, player_asset_pxtKh_08z_t_hair1,
-    player_asset_pxtKh_08z_t_megane, player_asset_pxtKh_10z_t_hair1, player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core,
-    player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core,
-    player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core, player_asset_pxtZc_01j_t_core,
-    player_asset_pxtZc_01z_t_core,
+    player_asset_pxtKb_01a_t_te,     player_asset_pxtKb_01b_t_te,      player_asset_pxtKb_01c_t_te,
+    player_asset_pxtKb_01d_t_te,     player_asset_pxtKb_01z_t_cap01,   player_asset_pxtKb_01z_t_cap02,
+    player_asset_pxtKb_01z_t_cap03a, player_asset_pxtKb_01z_t_cap04a,  player_asset_pxtKb_01z_t_cap05,
+    player_asset_pxtKb_01z_t_cap06a, player_asset_pxtKb_01z_t_cap07a,  player_asset_pxtKb_01z_t_cap07b,
+    player_asset_pxtKb_01z_t_fuku1,  player_asset_pxtKb_01z_t_fuku2,   player_asset_pxtKb_01z_t_fuku3,
+    player_asset_pxtKb_01z_t_hair1,  player_asset_pxtKb_01z_t_hair2,   player_asset_pxtKb_02a_t_te,
+    player_asset_pxtKb_02b_t_te,     player_asset_pxtKb_02c_t_te,      player_asset_pxtKb_02d_t_te,
+    player_asset_pxtKb_02z_t_cap01,  player_asset_pxtKb_02z_t_cap02,   player_asset_pxtKb_02z_t_cap03a,
+    player_asset_pxtKb_02z_t_cap04a, player_asset_pxtKb_02z_t_cap05,   player_asset_pxtKb_02z_t_cap06a,
+    player_asset_pxtKb_02z_t_cap07a, player_asset_pxtKb_02z_t_cap07b,  player_asset_pxtKb_02z_t_fuku1,
+    player_asset_pxtKb_02z_t_fuku2,  player_asset_pxtKb_02z_t_fuku3,   player_asset_pxtKb_03a_t_te,
+    player_asset_pxtKb_03b_t_te,     player_asset_pxtKb_03c_t_te,      player_asset_pxtKb_03d_t_te,
+    player_asset_pxtKb_03z_t_cap01,  player_asset_pxtKb_03z_t_cap02,   player_asset_pxtKb_03z_t_cap03a,
+    player_asset_pxtKb_03z_t_cap04a, player_asset_pxtKb_03z_t_cap05,   player_asset_pxtKb_03z_t_cap06a,
+    player_asset_pxtKb_03z_t_cap07a, player_asset_pxtKb_03z_t_cap07b,  player_asset_pxtKb_03z_t_fuku1,
+    player_asset_pxtKb_03z_t_fuku2,  player_asset_pxtKb_03z_t_fuku3,   player_asset_pxtKb_04a_t_te,
+    player_asset_pxtKb_04b_t_te,     player_asset_pxtKb_04c_t_te,      player_asset_pxtKb_04d_t_te,
+    player_asset_pxtKb_04z_t_cap01,  player_asset_pxtKb_04z_t_cap02,   player_asset_pxtKb_04z_t_cap03a,
+    player_asset_pxtKb_04z_t_cap04a, player_asset_pxtKb_04z_t_cap05,   player_asset_pxtKb_04z_t_cap06a,
+    player_asset_pxtKb_04z_t_cap07a, player_asset_pxtKb_04z_t_cap07b,  player_asset_pxtKb_04z_t_fuku1,
+    player_asset_pxtKb_04z_t_fuku2,  player_asset_pxtKb_04z_t_fuku3,   player_asset_pxtKb_05a_t_te,
+    player_asset_pxtKb_05b_t_te,     player_asset_pxtKb_05c_t_te,      player_asset_pxtKb_05d_t_te,
+    player_asset_pxtKb_05z_t_cap01,  player_asset_pxtKb_05z_t_cap02,   player_asset_pxtKb_05z_t_cap03a,
+    player_asset_pxtKb_05z_t_cap04a, player_asset_pxtKb_05z_t_cap05,   player_asset_pxtKb_05z_t_cap06a,
+    player_asset_pxtKb_05z_t_cap07a, player_asset_pxtKb_05z_t_cap07b,  player_asset_pxtKb_05z_t_fuku1,
+    player_asset_pxtKb_05z_t_fuku2,  player_asset_pxtKb_05z_t_fuku3,   player_asset_pxtKb_06a_t_te,
+    player_asset_pxtKb_06b_t_te,     player_asset_pxtKb_06c_t_te,      player_asset_pxtKb_06d_t_te,
+    player_asset_pxtKb_06z_t_cap01,  player_asset_pxtKb_06z_t_cap02,   player_asset_pxtKb_06z_t_cap03a,
+    player_asset_pxtKb_06z_t_cap04a, player_asset_pxtKb_06z_t_cap05,   player_asset_pxtKb_06z_t_cap06a,
+    player_asset_pxtKb_06z_t_cap07a, player_asset_pxtKb_06z_t_cap07b,  player_asset_pxtKb_06z_t_fuku1,
+    player_asset_pxtKb_06z_t_fuku2,  player_asset_pxtKb_06z_t_fuku3,   player_asset_pxtKb_07a_t_te,
+    player_asset_pxtKb_07b_t_te,     player_asset_pxtKb_07c_t_te,      player_asset_pxtKb_07d_t_te,
+    player_asset_pxtKb_07z_t_cap01,  player_asset_pxtKb_07z_t_cap02,   player_asset_pxtKb_07z_t_cap03a,
+    player_asset_pxtKb_07z_t_cap04a, player_asset_pxtKb_07z_t_cap05,   player_asset_pxtKb_07z_t_cap06a,
+    player_asset_pxtKb_07z_t_cap07a, player_asset_pxtKb_07z_t_cap07b,  player_asset_pxtKb_07z_t_fuku1,
+    player_asset_pxtKb_07z_t_fuku2,  player_asset_pxtKb_07z_t_fuku3,   player_asset_pxtKb_08a_t_te,
+    player_asset_pxtKb_08b_t_te,     player_asset_pxtKb_08c_t_te,      player_asset_pxtKb_08d_t_te,
+    player_asset_pxtKb_08z_t_cap01,  player_asset_pxtKb_08z_t_cap02,   player_asset_pxtKb_08z_t_cap03a,
+    player_asset_pxtKb_08z_t_cap04a, player_asset_pxtKb_08z_t_cap05,   player_asset_pxtKb_08z_t_cap06a,
+    player_asset_pxtKb_08z_t_cap07a, player_asset_pxtKb_08z_t_cap07b,  player_asset_pxtKb_08z_t_fuku1,
+    player_asset_pxtKb_08z_t_fuku2,  player_asset_pxtKb_08z_t_fuku3,   player_asset_pxtKb_09a_t_te,
+    player_asset_pxtKb_09b_t_te,     player_asset_pxtKb_09c_t_te,      player_asset_pxtKb_09d_t_te,
+    player_asset_pxtKb_09z_t_cap01,  player_asset_pxtKb_09z_t_cap02,   player_asset_pxtKb_09z_t_cap03a,
+    player_asset_pxtKb_09z_t_cap04a, player_asset_pxtKb_09z_t_cap05,   player_asset_pxtKb_09z_t_cap06a,
+    player_asset_pxtKb_09z_t_cap07a, player_asset_pxtKb_09z_t_cap07b,  player_asset_pxtKb_09z_t_fuku1,
+    player_asset_pxtKb_09z_t_fuku2,  player_asset_pxtKb_09z_t_fuku3,   player_asset_pxtKb_10a_t_te,
+    player_asset_pxtKb_10b_t_te,     player_asset_pxtKb_10c_t_te,      player_asset_pxtKb_10d_t_te,
+    player_asset_pxtKb_10z_t_cap01,  player_asset_pxtKb_10z_t_cap02,   player_asset_pxtKb_10z_t_cap03a,
+    player_asset_pxtKb_10z_t_cap04a, player_asset_pxtKb_10z_t_cap05,   player_asset_pxtKb_10z_t_cap06a,
+    player_asset_pxtKb_10z_t_cap07a, player_asset_pxtKb_10z_t_cap07b,  player_asset_pxtKb_10z_t_fuku1,
+    player_asset_pxtKb_10z_t_fuku2,  player_asset_pxtKb_10z_t_fuku3,   player_asset_pxtKb_11a_t_te,
+    player_asset_pxtKb_11b_t_te,     player_asset_pxtKb_11c_t_te,      player_asset_pxtKb_11d_t_te,
+    player_asset_pxtKb_11z_t_cap01,  player_asset_pxtKb_11z_t_cap02,   player_asset_pxtKb_11z_t_cap03a,
+    player_asset_pxtKb_11z_t_cap04a, player_asset_pxtKb_11z_t_cap05,   player_asset_pxtKb_11z_t_cap06a,
+    player_asset_pxtKb_11z_t_cap07a, player_asset_pxtKb_11z_t_cap07b,  player_asset_pxtKb_11z_t_fuku1,
+    player_asset_pxtKb_11z_t_fuku2,  player_asset_pxtKb_11z_t_fuku3,   player_asset_pxtKb_12a_t_te,
+    player_asset_pxtKb_12b_t_te,     player_asset_pxtKb_12c_t_te,      player_asset_pxtKb_12d_t_te,
+    player_asset_pxtKb_12z_t_cap01,  player_asset_pxtKb_12z_t_cap02,   player_asset_pxtKb_12z_t_cap03a,
+    player_asset_pxtKb_12z_t_cap04a, player_asset_pxtKb_12z_t_cap05,   player_asset_pxtKb_12z_t_cap06a,
+    player_asset_pxtKb_12z_t_cap07a, player_asset_pxtKb_12z_t_cap07b,  player_asset_pxtKb_12z_t_fuku1,
+    player_asset_pxtKb_12z_t_fuku2,  player_asset_pxtKb_12z_t_fuku3,   player_asset_pxtKb_13a_t_te,
+    player_asset_pxtKb_13b_t_te,     player_asset_pxtKb_13c_t_te,      player_asset_pxtKb_13d_t_te,
+    player_asset_pxtKb_13z_t_cap01,  player_asset_pxtKb_13z_t_cap02,   player_asset_pxtKb_13z_t_cap03a,
+    player_asset_pxtKb_13z_t_cap04a, player_asset_pxtKb_13z_t_cap05,   player_asset_pxtKb_13z_t_cap06a,
+    player_asset_pxtKb_13z_t_cap07a, player_asset_pxtKb_13z_t_cap07b,  player_asset_pxtKb_13z_t_fuku1,
+    player_asset_pxtKb_13z_t_fuku2,  player_asset_pxtKb_13z_t_fuku3,   player_asset_pxtKb_14a_t_te,
+    player_asset_pxtKb_14b_t_te,     player_asset_pxtKb_14c_t_te,      player_asset_pxtKb_14d_t_te,
+    player_asset_pxtKb_14z_t_cap01,  player_asset_pxtKb_14z_t_cap02,   player_asset_pxtKb_14z_t_cap03a,
+    player_asset_pxtKb_14z_t_cap04a, player_asset_pxtKb_14z_t_cap05,   player_asset_pxtKb_14z_t_cap06a,
+    player_asset_pxtKb_14z_t_cap07a, player_asset_pxtKb_14z_t_cap07b,  player_asset_pxtKb_14z_t_fuku1,
+    player_asset_pxtKb_14z_t_fuku2,  player_asset_pxtKb_14z_t_fuku3,   player_asset_pxtKb_15a_t_te,
+    player_asset_pxtKb_15b_t_te,     player_asset_pxtKb_15c_t_te,      player_asset_pxtKb_15d_t_te,
+    player_asset_pxtKb_15z_t_cap01,  player_asset_pxtKb_15z_t_cap02,   player_asset_pxtKb_15z_t_cap03a,
+    player_asset_pxtKb_15z_t_cap04a, player_asset_pxtKb_15z_t_cap05,   player_asset_pxtKb_15z_t_cap06a,
+    player_asset_pxtKb_15z_t_cap07a, player_asset_pxtKb_15z_t_cap07b,  player_asset_pxtKb_15z_t_fuku1,
+    player_asset_pxtKb_15z_t_fuku2,  player_asset_pxtKb_15z_t_fuku3,   player_asset_pxtKb_16a_t_te,
+    player_asset_pxtKb_16b_t_te,     player_asset_pxtKb_16c_t_te,      player_asset_pxtKb_16d_t_te,
+    player_asset_pxtKb_16z_t_cap01,  player_asset_pxtKb_16z_t_cap02,   player_asset_pxtKb_16z_t_cap03a,
+    player_asset_pxtKb_16z_t_cap04a, player_asset_pxtKb_16z_t_cap05,   player_asset_pxtKb_16z_t_cap06a,
+    player_asset_pxtKb_16z_t_cap07a, player_asset_pxtKb_16z_t_cap07b,  player_asset_pxtKb_16z_t_fuku1,
+    player_asset_pxtKb_16z_t_fuku2,  player_asset_pxtKb_16z_t_fuku3,   player_asset_pxtKb_17a_t_te,
+    player_asset_pxtKb_17b_t_te,     player_asset_pxtKb_17c_t_te,      player_asset_pxtKb_17d_t_te,
+    player_asset_pxtKb_17z_t_cap01,  player_asset_pxtKb_17z_t_cap02,   player_asset_pxtKb_17z_t_cap03a,
+    player_asset_pxtKb_17z_t_cap04a, player_asset_pxtKb_17z_t_cap05,   player_asset_pxtKb_17z_t_cap06a,
+    player_asset_pxtKb_17z_t_cap07a, player_asset_pxtKb_17z_t_cap07b,  player_asset_pxtKb_17z_t_fuku1,
+    player_asset_pxtKb_17z_t_fuku2,  player_asset_pxtKb_17z_t_fuku3,   player_asset_pxtKb_18a_t_te,
+    player_asset_pxtKb_18b_t_te,     player_asset_pxtKb_18c_t_te,      player_asset_pxtKb_18d_t_te,
+    player_asset_pxtKb_18z_t_cap01,  player_asset_pxtKb_18z_t_cap02,   player_asset_pxtKb_18z_t_cap03a,
+    player_asset_pxtKb_18z_t_cap04a, player_asset_pxtKb_18z_t_cap05,   player_asset_pxtKb_18z_t_cap06a,
+    player_asset_pxtKb_18z_t_cap07a, player_asset_pxtKb_18z_t_cap07b,  player_asset_pxtKb_18z_t_fuku1,
+    player_asset_pxtKb_18z_t_fuku2,  player_asset_pxtKb_18z_t_fuku3,   player_asset_pxtKf_00a_t_mimi,
+    player_asset_pxtKf_00b_t_mimi,   player_asset_pxtKf_00c_t_mimi,    player_asset_pxtKf_00d_t_mimi,
+    player_asset_pxtKf_01a_t_kao,    player_asset_pxtKf_01b_t_kao,     player_asset_pxtKf_01c_t_kao,
+    player_asset_pxtKf_01d_t_kao,    player_asset_pxtKf_02a_t_kao,     player_asset_pxtKf_02b_t_kao,
+    player_asset_pxtKf_02c_t_kao,    player_asset_pxtKf_02d_t_kao,     player_asset_pxtKf_03a_t_kao,
+    player_asset_pxtKf_03b_t_kao,    player_asset_pxtKf_03c_t_kao,     player_asset_pxtKf_03d_t_kao,
+    player_asset_pxtKf_04a_t_kao,    player_asset_pxtKf_04b_t_kao,     player_asset_pxtKf_04c_t_kao,
+    player_asset_pxtKf_04d_t_kao,    player_asset_pxtKf_05a_t_kao,     player_asset_pxtKf_05b_t_kao,
+    player_asset_pxtKf_05c_t_kao,    player_asset_pxtKf_05d_t_kao,     player_asset_pxtKh_01z_t_hair1,
+    player_asset_pxtKh_01z_t_hair2,  player_asset_pxtKh_02z_t_cap02ks, player_asset_pxtKh_02z_t_cap02megane,
+    player_asset_pxtKh_02z_t_hair1,  player_asset_pxtKh_03z_t_hair,    player_asset_pxtKh_04z_t_hair1,
+    player_asset_pxtKh_05z_t_hair1,  player_asset_pxtKh_05z_t_hair2,   player_asset_pxtKh_06z_t_hair1,
+    player_asset_pxtKh_07z_t_hair1,  player_asset_pxtKh_08z_t_hair1,   player_asset_pxtKh_08z_t_megane,
+    player_asset_pxtKh_10z_t_hair1,  player_asset_pxtZc_01a_t_core,    player_asset_pxtZc_01b_t_core,
+    player_asset_pxtZc_01c_t_core,   player_asset_pxtZc_01d_t_core,    player_asset_pxtZc_01e_t_core,
+    player_asset_pxtZc_01f_t_core,   player_asset_pxtZc_01g_t_core,    player_asset_pxtZc_01h_t_core,
+    player_asset_pxtZc_01i_t_core,   player_asset_pxtZc_01j_t_core,    player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_pll_archive_texture_names[333] = {
-    player_asset_pxtLb_01a_t_fuku1, player_asset_pxtLb_01a_t_fuku2, player_asset_pxtLb_01b_t_fuku1, player_asset_pxtLb_01b_t_fuku2,
-    player_asset_pxtLb_01c_t_fuku1, player_asset_pxtLb_01c_t_fuku2, player_asset_pxtLb_01d_t_fuku1, player_asset_pxtLb_01d_t_fuku2,
-    player_asset_pxtLb_01z_t_cap01, player_asset_pxtLb_01z_t_cap04a, player_asset_pxtLb_01z_t_cap06, player_asset_pxtLb_01z_t_cap08,
-    player_asset_pxtLb_01z_t_cap08megane, player_asset_pxtLb_01z_t_cap09, player_asset_pxtLb_01z_t_cap10, player_asset_pxtLb_01z_t_kosi,
-    player_asset_pxtLb_02a_t_fuku1, player_asset_pxtLb_02a_t_fuku2, player_asset_pxtLb_02b_t_fuku1, player_asset_pxtLb_02b_t_fuku2,
-    player_asset_pxtLb_02c_t_fuku1, player_asset_pxtLb_02c_t_fuku2, player_asset_pxtLb_02d_t_fuku1, player_asset_pxtLb_02d_t_fuku2,
-    player_asset_pxtLb_02z_t_cap01, player_asset_pxtLb_02z_t_cap04a, player_asset_pxtLb_02z_t_cap06, player_asset_pxtLb_02z_t_cap08,
-    player_asset_pxtLb_02z_t_cap08megane, player_asset_pxtLb_02z_t_cap09, player_asset_pxtLb_02z_t_cap10, player_asset_pxtLb_02z_t_kosi,
-    player_asset_pxtLb_03a_t_fuku1, player_asset_pxtLb_03a_t_fuku2, player_asset_pxtLb_03b_t_fuku1, player_asset_pxtLb_03b_t_fuku2,
-    player_asset_pxtLb_03c_t_fuku1, player_asset_pxtLb_03c_t_fuku2, player_asset_pxtLb_03d_t_fuku1, player_asset_pxtLb_03d_t_fuku2,
-    player_asset_pxtLb_03z_t_cap01, player_asset_pxtLb_03z_t_cap04a, player_asset_pxtLb_03z_t_cap06, player_asset_pxtLb_03z_t_cap08,
-    player_asset_pxtLb_03z_t_cap08megane, player_asset_pxtLb_03z_t_cap09, player_asset_pxtLb_03z_t_cap10, player_asset_pxtLb_03z_t_kosi,
-    player_asset_pxtLb_04a_t_fuku1, player_asset_pxtLb_04a_t_fuku2, player_asset_pxtLb_04b_t_fuku1, player_asset_pxtLb_04b_t_fuku2,
-    player_asset_pxtLb_04c_t_fuku1, player_asset_pxtLb_04c_t_fuku2, player_asset_pxtLb_04d_t_fuku1, player_asset_pxtLb_04d_t_fuku2,
-    player_asset_pxtLb_04z_t_cap01, player_asset_pxtLb_04z_t_cap04a, player_asset_pxtLb_04z_t_cap06, player_asset_pxtLb_04z_t_cap08,
-    player_asset_pxtLb_04z_t_cap08megane, player_asset_pxtLb_04z_t_cap09, player_asset_pxtLb_04z_t_cap10, player_asset_pxtLb_04z_t_kosi,
-    player_asset_pxtLb_05a_t_fuku1, player_asset_pxtLb_05a_t_fuku2, player_asset_pxtLb_05b_t_fuku1, player_asset_pxtLb_05b_t_fuku2,
-    player_asset_pxtLb_05c_t_fuku1, player_asset_pxtLb_05c_t_fuku2, player_asset_pxtLb_05d_t_fuku1, player_asset_pxtLb_05d_t_fuku2,
-    player_asset_pxtLb_05z_t_cap01, player_asset_pxtLb_05z_t_cap04a, player_asset_pxtLb_05z_t_cap06, player_asset_pxtLb_05z_t_cap08,
-    player_asset_pxtLb_05z_t_cap08megane, player_asset_pxtLb_05z_t_cap09, player_asset_pxtLb_05z_t_cap10, player_asset_pxtLb_05z_t_kosi,
-    player_asset_pxtLb_06a_t_fuku1, player_asset_pxtLb_06a_t_fuku2, player_asset_pxtLb_06b_t_fuku1, player_asset_pxtLb_06b_t_fuku2,
-    player_asset_pxtLb_06c_t_fuku1, player_asset_pxtLb_06c_t_fuku2, player_asset_pxtLb_06d_t_fuku1, player_asset_pxtLb_06d_t_fuku2,
-    player_asset_pxtLb_06z_t_cap01, player_asset_pxtLb_06z_t_cap04a, player_asset_pxtLb_06z_t_cap06, player_asset_pxtLb_06z_t_cap08,
-    player_asset_pxtLb_06z_t_cap08megane, player_asset_pxtLb_06z_t_cap09, player_asset_pxtLb_06z_t_cap10, player_asset_pxtLb_06z_t_kosi,
-    player_asset_pxtLb_07a_t_fuku1, player_asset_pxtLb_07a_t_fuku2, player_asset_pxtLb_07b_t_fuku1, player_asset_pxtLb_07b_t_fuku2,
-    player_asset_pxtLb_07c_t_fuku1, player_asset_pxtLb_07c_t_fuku2, player_asset_pxtLb_07d_t_fuku1, player_asset_pxtLb_07d_t_fuku2,
-    player_asset_pxtLb_07z_t_cap01, player_asset_pxtLb_07z_t_cap04a, player_asset_pxtLb_07z_t_cap06, player_asset_pxtLb_07z_t_cap08,
-    player_asset_pxtLb_07z_t_cap08megane, player_asset_pxtLb_07z_t_cap09, player_asset_pxtLb_07z_t_cap10, player_asset_pxtLb_07z_t_kosi,
-    player_asset_pxtLb_08a_t_fuku1, player_asset_pxtLb_08a_t_fuku2, player_asset_pxtLb_08b_t_fuku1, player_asset_pxtLb_08b_t_fuku2,
-    player_asset_pxtLb_08c_t_fuku1, player_asset_pxtLb_08c_t_fuku2, player_asset_pxtLb_08d_t_fuku1, player_asset_pxtLb_08d_t_fuku2,
-    player_asset_pxtLb_08z_t_cap01, player_asset_pxtLb_08z_t_cap04a, player_asset_pxtLb_08z_t_cap06, player_asset_pxtLb_08z_t_cap08,
-    player_asset_pxtLb_08z_t_cap08megane, player_asset_pxtLb_08z_t_cap09, player_asset_pxtLb_08z_t_cap10, player_asset_pxtLb_08z_t_kosi,
-    player_asset_pxtLb_09a_t_fuku1, player_asset_pxtLb_09a_t_fuku2, player_asset_pxtLb_09b_t_fuku1, player_asset_pxtLb_09b_t_fuku2,
-    player_asset_pxtLb_09c_t_fuku1, player_asset_pxtLb_09c_t_fuku2, player_asset_pxtLb_09d_t_fuku1, player_asset_pxtLb_09d_t_fuku2,
-    player_asset_pxtLb_09z_t_cap01, player_asset_pxtLb_09z_t_cap04a, player_asset_pxtLb_09z_t_cap06, player_asset_pxtLb_09z_t_cap08,
-    player_asset_pxtLb_09z_t_cap08megane, player_asset_pxtLb_09z_t_cap09, player_asset_pxtLb_09z_t_cap10, player_asset_pxtLb_09z_t_kosi,
-    player_asset_pxtLb_10a_t_fuku1, player_asset_pxtLb_10a_t_fuku2, player_asset_pxtLb_10b_t_fuku1, player_asset_pxtLb_10b_t_fuku2,
-    player_asset_pxtLb_10c_t_fuku1, player_asset_pxtLb_10c_t_fuku2, player_asset_pxtLb_10d_t_fuku1, player_asset_pxtLb_10d_t_fuku2,
-    player_asset_pxtLb_10z_t_cap01, player_asset_pxtLb_10z_t_cap04a, player_asset_pxtLb_10z_t_cap06, player_asset_pxtLb_10z_t_cap08,
-    player_asset_pxtLb_10z_t_cap08megane, player_asset_pxtLb_10z_t_cap09, player_asset_pxtLb_10z_t_cap10, player_asset_pxtLb_10z_t_kosi,
-    player_asset_pxtLb_11a_t_fuku1, player_asset_pxtLb_11a_t_fuku2, player_asset_pxtLb_11b_t_fuku1, player_asset_pxtLb_11b_t_fuku2,
-    player_asset_pxtLb_11c_t_fuku1, player_asset_pxtLb_11c_t_fuku2, player_asset_pxtLb_11d_t_fuku1, player_asset_pxtLb_11d_t_fuku2,
-    player_asset_pxtLb_11z_t_cap01, player_asset_pxtLb_11z_t_cap04a, player_asset_pxtLb_11z_t_cap06, player_asset_pxtLb_11z_t_cap08,
-    player_asset_pxtLb_11z_t_cap08megane, player_asset_pxtLb_11z_t_cap09, player_asset_pxtLb_11z_t_cap10, player_asset_pxtLb_11z_t_kosi,
-    player_asset_pxtLb_12a_t_fuku1, player_asset_pxtLb_12a_t_fuku2, player_asset_pxtLb_12b_t_fuku1, player_asset_pxtLb_12b_t_fuku2,
-    player_asset_pxtLb_12c_t_fuku1, player_asset_pxtLb_12c_t_fuku2, player_asset_pxtLb_12d_t_fuku1, player_asset_pxtLb_12d_t_fuku2,
-    player_asset_pxtLb_12z_t_cap01, player_asset_pxtLb_12z_t_cap04a, player_asset_pxtLb_12z_t_cap06, player_asset_pxtLb_12z_t_cap08,
-    player_asset_pxtLb_12z_t_cap08megane, player_asset_pxtLb_12z_t_cap09, player_asset_pxtLb_12z_t_cap10, player_asset_pxtLb_12z_t_kosi,
-    player_asset_pxtLb_13a_t_fuku1, player_asset_pxtLb_13a_t_fuku2, player_asset_pxtLb_13b_t_fuku1, player_asset_pxtLb_13b_t_fuku2,
-    player_asset_pxtLb_13c_t_fuku1, player_asset_pxtLb_13c_t_fuku2, player_asset_pxtLb_13d_t_fuku1, player_asset_pxtLb_13d_t_fuku2,
-    player_asset_pxtLb_13z_t_cap01, player_asset_pxtLb_13z_t_cap04a, player_asset_pxtLb_13z_t_cap06, player_asset_pxtLb_13z_t_cap08,
-    player_asset_pxtLb_13z_t_cap08megane, player_asset_pxtLb_13z_t_cap09, player_asset_pxtLb_13z_t_cap10, player_asset_pxtLb_13z_t_kosi,
-    player_asset_pxtLb_14a_t_fuku1, player_asset_pxtLb_14a_t_fuku2, player_asset_pxtLb_14b_t_fuku1, player_asset_pxtLb_14b_t_fuku2,
-    player_asset_pxtLb_14c_t_fuku1, player_asset_pxtLb_14c_t_fuku2, player_asset_pxtLb_14d_t_fuku1, player_asset_pxtLb_14d_t_fuku2,
-    player_asset_pxtLb_14z_t_cap01, player_asset_pxtLb_14z_t_cap04a, player_asset_pxtLb_14z_t_cap06, player_asset_pxtLb_14z_t_cap08,
-    player_asset_pxtLb_14z_t_cap08megane, player_asset_pxtLb_14z_t_cap09, player_asset_pxtLb_14z_t_cap10, player_asset_pxtLb_14z_t_kosi,
-    player_asset_pxtLb_15a_t_fuku1, player_asset_pxtLb_15a_t_fuku2, player_asset_pxtLb_15b_t_fuku1, player_asset_pxtLb_15b_t_fuku2,
-    player_asset_pxtLb_15c_t_fuku1, player_asset_pxtLb_15c_t_fuku2, player_asset_pxtLb_15d_t_fuku1, player_asset_pxtLb_15d_t_fuku2,
-    player_asset_pxtLb_15z_t_cap01, player_asset_pxtLb_15z_t_cap04a, player_asset_pxtLb_15z_t_cap06, player_asset_pxtLb_15z_t_cap08,
-    player_asset_pxtLb_15z_t_cap08megane, player_asset_pxtLb_15z_t_cap09, player_asset_pxtLb_15z_t_cap10, player_asset_pxtLb_15z_t_kosi,
-    player_asset_pxtLb_16a_t_fuku1, player_asset_pxtLb_16a_t_fuku2, player_asset_pxtLb_16b_t_fuku1, player_asset_pxtLb_16b_t_fuku2,
-    player_asset_pxtLb_16c_t_fuku1, player_asset_pxtLb_16c_t_fuku2, player_asset_pxtLb_16d_t_fuku1, player_asset_pxtLb_16d_t_fuku2,
-    player_asset_pxtLb_16z_t_cap01, player_asset_pxtLb_16z_t_cap04a, player_asset_pxtLb_16z_t_cap06, player_asset_pxtLb_16z_t_cap08,
-    player_asset_pxtLb_16z_t_cap08megane, player_asset_pxtLb_16z_t_cap09, player_asset_pxtLb_16z_t_cap10, player_asset_pxtLb_16z_t_kosi,
-    player_asset_pxtLb_17a_t_fuku1, player_asset_pxtLb_17a_t_fuku2, player_asset_pxtLb_17b_t_fuku1, player_asset_pxtLb_17b_t_fuku2,
-    player_asset_pxtLb_17c_t_fuku1, player_asset_pxtLb_17c_t_fuku2, player_asset_pxtLb_17d_t_fuku1, player_asset_pxtLb_17d_t_fuku2,
-    player_asset_pxtLb_17z_t_cap01, player_asset_pxtLb_17z_t_cap04a, player_asset_pxtLb_17z_t_cap06, player_asset_pxtLb_17z_t_cap08,
-    player_asset_pxtLb_17z_t_cap08megane, player_asset_pxtLb_17z_t_cap09, player_asset_pxtLb_17z_t_cap10, player_asset_pxtLb_17z_t_kosi,
-    player_asset_pxtLb_18a_t_fuku1, player_asset_pxtLb_18a_t_fuku2, player_asset_pxtLb_18b_t_fuku1, player_asset_pxtLb_18b_t_fuku2,
-    player_asset_pxtLb_18c_t_fuku1, player_asset_pxtLb_18c_t_fuku2, player_asset_pxtLb_18d_t_fuku1, player_asset_pxtLb_18d_t_fuku2,
-    player_asset_pxtLb_18z_t_cap01, player_asset_pxtLb_18z_t_cap04a, player_asset_pxtLb_18z_t_cap06, player_asset_pxtLb_18z_t_cap08,
-    player_asset_pxtLb_18z_t_cap08megane, player_asset_pxtLb_18z_t_cap09, player_asset_pxtLb_18z_t_cap10, player_asset_pxtLb_18z_t_kosi,
-    player_asset_pxtLf_01a_t_kao, player_asset_pxtLf_01b_t_kao, player_asset_pxtLf_01c_t_kao, player_asset_pxtLf_01d_t_kao,
-    player_asset_pxtLf_02a_t_kao, player_asset_pxtLf_02b_t_kao, player_asset_pxtLf_02c_t_kao, player_asset_pxtLf_02d_t_kao,
-    player_asset_pxtLf_03a_t_kao, player_asset_pxtLf_03b_t_kao, player_asset_pxtLf_03c_t_kao, player_asset_pxtLf_03d_t_kao,
-    player_asset_pxtLf_04a_t_kao, player_asset_pxtLf_04b_t_kao, player_asset_pxtLf_04c_t_kao, player_asset_pxtLf_04d_t_kao,
-    player_asset_pxtLf_05a_t_kao, player_asset_pxtLf_05b_t_kao, player_asset_pxtLf_05c_t_kao, player_asset_pxtLf_05d_t_kao,
-    player_asset_pxtLh_01z_hair1, player_asset_pxtLh_01z_hair2, player_asset_pxtLh_02z_t_hair1, player_asset_pxtLh_02z_t_hair2,
-    player_asset_pxtLh_03z_t_hair1, player_asset_pxtLh_03z_t_kazari, player_asset_pxtLh_04z_t_hair1, player_asset_pxtLh_05z_t_hair1,
-    player_asset_pxtLh_05z_t_hair2, player_asset_pxtLh_06z_t_hair1, player_asset_pxtLh_07z_t_hair1, player_asset_pxtLh_08z_t_hair1,
-    player_asset_pxtLh_09z_t_hair1, player_asset_pxtLh_10z_t_hair1, player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core,
-    player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core,
-    player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core, player_asset_pxtZc_01j_t_core,
-    player_asset_pxtZc_01z_t_core,
+    player_asset_pxtLb_01a_t_fuku1,       player_asset_pxtLb_01a_t_fuku2,       player_asset_pxtLb_01b_t_fuku1,
+    player_asset_pxtLb_01b_t_fuku2,       player_asset_pxtLb_01c_t_fuku1,       player_asset_pxtLb_01c_t_fuku2,
+    player_asset_pxtLb_01d_t_fuku1,       player_asset_pxtLb_01d_t_fuku2,       player_asset_pxtLb_01z_t_cap01,
+    player_asset_pxtLb_01z_t_cap04a,      player_asset_pxtLb_01z_t_cap06,       player_asset_pxtLb_01z_t_cap08,
+    player_asset_pxtLb_01z_t_cap08megane, player_asset_pxtLb_01z_t_cap09,       player_asset_pxtLb_01z_t_cap10,
+    player_asset_pxtLb_01z_t_kosi,        player_asset_pxtLb_02a_t_fuku1,       player_asset_pxtLb_02a_t_fuku2,
+    player_asset_pxtLb_02b_t_fuku1,       player_asset_pxtLb_02b_t_fuku2,       player_asset_pxtLb_02c_t_fuku1,
+    player_asset_pxtLb_02c_t_fuku2,       player_asset_pxtLb_02d_t_fuku1,       player_asset_pxtLb_02d_t_fuku2,
+    player_asset_pxtLb_02z_t_cap01,       player_asset_pxtLb_02z_t_cap04a,      player_asset_pxtLb_02z_t_cap06,
+    player_asset_pxtLb_02z_t_cap08,       player_asset_pxtLb_02z_t_cap08megane, player_asset_pxtLb_02z_t_cap09,
+    player_asset_pxtLb_02z_t_cap10,       player_asset_pxtLb_02z_t_kosi,        player_asset_pxtLb_03a_t_fuku1,
+    player_asset_pxtLb_03a_t_fuku2,       player_asset_pxtLb_03b_t_fuku1,       player_asset_pxtLb_03b_t_fuku2,
+    player_asset_pxtLb_03c_t_fuku1,       player_asset_pxtLb_03c_t_fuku2,       player_asset_pxtLb_03d_t_fuku1,
+    player_asset_pxtLb_03d_t_fuku2,       player_asset_pxtLb_03z_t_cap01,       player_asset_pxtLb_03z_t_cap04a,
+    player_asset_pxtLb_03z_t_cap06,       player_asset_pxtLb_03z_t_cap08,       player_asset_pxtLb_03z_t_cap08megane,
+    player_asset_pxtLb_03z_t_cap09,       player_asset_pxtLb_03z_t_cap10,       player_asset_pxtLb_03z_t_kosi,
+    player_asset_pxtLb_04a_t_fuku1,       player_asset_pxtLb_04a_t_fuku2,       player_asset_pxtLb_04b_t_fuku1,
+    player_asset_pxtLb_04b_t_fuku2,       player_asset_pxtLb_04c_t_fuku1,       player_asset_pxtLb_04c_t_fuku2,
+    player_asset_pxtLb_04d_t_fuku1,       player_asset_pxtLb_04d_t_fuku2,       player_asset_pxtLb_04z_t_cap01,
+    player_asset_pxtLb_04z_t_cap04a,      player_asset_pxtLb_04z_t_cap06,       player_asset_pxtLb_04z_t_cap08,
+    player_asset_pxtLb_04z_t_cap08megane, player_asset_pxtLb_04z_t_cap09,       player_asset_pxtLb_04z_t_cap10,
+    player_asset_pxtLb_04z_t_kosi,        player_asset_pxtLb_05a_t_fuku1,       player_asset_pxtLb_05a_t_fuku2,
+    player_asset_pxtLb_05b_t_fuku1,       player_asset_pxtLb_05b_t_fuku2,       player_asset_pxtLb_05c_t_fuku1,
+    player_asset_pxtLb_05c_t_fuku2,       player_asset_pxtLb_05d_t_fuku1,       player_asset_pxtLb_05d_t_fuku2,
+    player_asset_pxtLb_05z_t_cap01,       player_asset_pxtLb_05z_t_cap04a,      player_asset_pxtLb_05z_t_cap06,
+    player_asset_pxtLb_05z_t_cap08,       player_asset_pxtLb_05z_t_cap08megane, player_asset_pxtLb_05z_t_cap09,
+    player_asset_pxtLb_05z_t_cap10,       player_asset_pxtLb_05z_t_kosi,        player_asset_pxtLb_06a_t_fuku1,
+    player_asset_pxtLb_06a_t_fuku2,       player_asset_pxtLb_06b_t_fuku1,       player_asset_pxtLb_06b_t_fuku2,
+    player_asset_pxtLb_06c_t_fuku1,       player_asset_pxtLb_06c_t_fuku2,       player_asset_pxtLb_06d_t_fuku1,
+    player_asset_pxtLb_06d_t_fuku2,       player_asset_pxtLb_06z_t_cap01,       player_asset_pxtLb_06z_t_cap04a,
+    player_asset_pxtLb_06z_t_cap06,       player_asset_pxtLb_06z_t_cap08,       player_asset_pxtLb_06z_t_cap08megane,
+    player_asset_pxtLb_06z_t_cap09,       player_asset_pxtLb_06z_t_cap10,       player_asset_pxtLb_06z_t_kosi,
+    player_asset_pxtLb_07a_t_fuku1,       player_asset_pxtLb_07a_t_fuku2,       player_asset_pxtLb_07b_t_fuku1,
+    player_asset_pxtLb_07b_t_fuku2,       player_asset_pxtLb_07c_t_fuku1,       player_asset_pxtLb_07c_t_fuku2,
+    player_asset_pxtLb_07d_t_fuku1,       player_asset_pxtLb_07d_t_fuku2,       player_asset_pxtLb_07z_t_cap01,
+    player_asset_pxtLb_07z_t_cap04a,      player_asset_pxtLb_07z_t_cap06,       player_asset_pxtLb_07z_t_cap08,
+    player_asset_pxtLb_07z_t_cap08megane, player_asset_pxtLb_07z_t_cap09,       player_asset_pxtLb_07z_t_cap10,
+    player_asset_pxtLb_07z_t_kosi,        player_asset_pxtLb_08a_t_fuku1,       player_asset_pxtLb_08a_t_fuku2,
+    player_asset_pxtLb_08b_t_fuku1,       player_asset_pxtLb_08b_t_fuku2,       player_asset_pxtLb_08c_t_fuku1,
+    player_asset_pxtLb_08c_t_fuku2,       player_asset_pxtLb_08d_t_fuku1,       player_asset_pxtLb_08d_t_fuku2,
+    player_asset_pxtLb_08z_t_cap01,       player_asset_pxtLb_08z_t_cap04a,      player_asset_pxtLb_08z_t_cap06,
+    player_asset_pxtLb_08z_t_cap08,       player_asset_pxtLb_08z_t_cap08megane, player_asset_pxtLb_08z_t_cap09,
+    player_asset_pxtLb_08z_t_cap10,       player_asset_pxtLb_08z_t_kosi,        player_asset_pxtLb_09a_t_fuku1,
+    player_asset_pxtLb_09a_t_fuku2,       player_asset_pxtLb_09b_t_fuku1,       player_asset_pxtLb_09b_t_fuku2,
+    player_asset_pxtLb_09c_t_fuku1,       player_asset_pxtLb_09c_t_fuku2,       player_asset_pxtLb_09d_t_fuku1,
+    player_asset_pxtLb_09d_t_fuku2,       player_asset_pxtLb_09z_t_cap01,       player_asset_pxtLb_09z_t_cap04a,
+    player_asset_pxtLb_09z_t_cap06,       player_asset_pxtLb_09z_t_cap08,       player_asset_pxtLb_09z_t_cap08megane,
+    player_asset_pxtLb_09z_t_cap09,       player_asset_pxtLb_09z_t_cap10,       player_asset_pxtLb_09z_t_kosi,
+    player_asset_pxtLb_10a_t_fuku1,       player_asset_pxtLb_10a_t_fuku2,       player_asset_pxtLb_10b_t_fuku1,
+    player_asset_pxtLb_10b_t_fuku2,       player_asset_pxtLb_10c_t_fuku1,       player_asset_pxtLb_10c_t_fuku2,
+    player_asset_pxtLb_10d_t_fuku1,       player_asset_pxtLb_10d_t_fuku2,       player_asset_pxtLb_10z_t_cap01,
+    player_asset_pxtLb_10z_t_cap04a,      player_asset_pxtLb_10z_t_cap06,       player_asset_pxtLb_10z_t_cap08,
+    player_asset_pxtLb_10z_t_cap08megane, player_asset_pxtLb_10z_t_cap09,       player_asset_pxtLb_10z_t_cap10,
+    player_asset_pxtLb_10z_t_kosi,        player_asset_pxtLb_11a_t_fuku1,       player_asset_pxtLb_11a_t_fuku2,
+    player_asset_pxtLb_11b_t_fuku1,       player_asset_pxtLb_11b_t_fuku2,       player_asset_pxtLb_11c_t_fuku1,
+    player_asset_pxtLb_11c_t_fuku2,       player_asset_pxtLb_11d_t_fuku1,       player_asset_pxtLb_11d_t_fuku2,
+    player_asset_pxtLb_11z_t_cap01,       player_asset_pxtLb_11z_t_cap04a,      player_asset_pxtLb_11z_t_cap06,
+    player_asset_pxtLb_11z_t_cap08,       player_asset_pxtLb_11z_t_cap08megane, player_asset_pxtLb_11z_t_cap09,
+    player_asset_pxtLb_11z_t_cap10,       player_asset_pxtLb_11z_t_kosi,        player_asset_pxtLb_12a_t_fuku1,
+    player_asset_pxtLb_12a_t_fuku2,       player_asset_pxtLb_12b_t_fuku1,       player_asset_pxtLb_12b_t_fuku2,
+    player_asset_pxtLb_12c_t_fuku1,       player_asset_pxtLb_12c_t_fuku2,       player_asset_pxtLb_12d_t_fuku1,
+    player_asset_pxtLb_12d_t_fuku2,       player_asset_pxtLb_12z_t_cap01,       player_asset_pxtLb_12z_t_cap04a,
+    player_asset_pxtLb_12z_t_cap06,       player_asset_pxtLb_12z_t_cap08,       player_asset_pxtLb_12z_t_cap08megane,
+    player_asset_pxtLb_12z_t_cap09,       player_asset_pxtLb_12z_t_cap10,       player_asset_pxtLb_12z_t_kosi,
+    player_asset_pxtLb_13a_t_fuku1,       player_asset_pxtLb_13a_t_fuku2,       player_asset_pxtLb_13b_t_fuku1,
+    player_asset_pxtLb_13b_t_fuku2,       player_asset_pxtLb_13c_t_fuku1,       player_asset_pxtLb_13c_t_fuku2,
+    player_asset_pxtLb_13d_t_fuku1,       player_asset_pxtLb_13d_t_fuku2,       player_asset_pxtLb_13z_t_cap01,
+    player_asset_pxtLb_13z_t_cap04a,      player_asset_pxtLb_13z_t_cap06,       player_asset_pxtLb_13z_t_cap08,
+    player_asset_pxtLb_13z_t_cap08megane, player_asset_pxtLb_13z_t_cap09,       player_asset_pxtLb_13z_t_cap10,
+    player_asset_pxtLb_13z_t_kosi,        player_asset_pxtLb_14a_t_fuku1,       player_asset_pxtLb_14a_t_fuku2,
+    player_asset_pxtLb_14b_t_fuku1,       player_asset_pxtLb_14b_t_fuku2,       player_asset_pxtLb_14c_t_fuku1,
+    player_asset_pxtLb_14c_t_fuku2,       player_asset_pxtLb_14d_t_fuku1,       player_asset_pxtLb_14d_t_fuku2,
+    player_asset_pxtLb_14z_t_cap01,       player_asset_pxtLb_14z_t_cap04a,      player_asset_pxtLb_14z_t_cap06,
+    player_asset_pxtLb_14z_t_cap08,       player_asset_pxtLb_14z_t_cap08megane, player_asset_pxtLb_14z_t_cap09,
+    player_asset_pxtLb_14z_t_cap10,       player_asset_pxtLb_14z_t_kosi,        player_asset_pxtLb_15a_t_fuku1,
+    player_asset_pxtLb_15a_t_fuku2,       player_asset_pxtLb_15b_t_fuku1,       player_asset_pxtLb_15b_t_fuku2,
+    player_asset_pxtLb_15c_t_fuku1,       player_asset_pxtLb_15c_t_fuku2,       player_asset_pxtLb_15d_t_fuku1,
+    player_asset_pxtLb_15d_t_fuku2,       player_asset_pxtLb_15z_t_cap01,       player_asset_pxtLb_15z_t_cap04a,
+    player_asset_pxtLb_15z_t_cap06,       player_asset_pxtLb_15z_t_cap08,       player_asset_pxtLb_15z_t_cap08megane,
+    player_asset_pxtLb_15z_t_cap09,       player_asset_pxtLb_15z_t_cap10,       player_asset_pxtLb_15z_t_kosi,
+    player_asset_pxtLb_16a_t_fuku1,       player_asset_pxtLb_16a_t_fuku2,       player_asset_pxtLb_16b_t_fuku1,
+    player_asset_pxtLb_16b_t_fuku2,       player_asset_pxtLb_16c_t_fuku1,       player_asset_pxtLb_16c_t_fuku2,
+    player_asset_pxtLb_16d_t_fuku1,       player_asset_pxtLb_16d_t_fuku2,       player_asset_pxtLb_16z_t_cap01,
+    player_asset_pxtLb_16z_t_cap04a,      player_asset_pxtLb_16z_t_cap06,       player_asset_pxtLb_16z_t_cap08,
+    player_asset_pxtLb_16z_t_cap08megane, player_asset_pxtLb_16z_t_cap09,       player_asset_pxtLb_16z_t_cap10,
+    player_asset_pxtLb_16z_t_kosi,        player_asset_pxtLb_17a_t_fuku1,       player_asset_pxtLb_17a_t_fuku2,
+    player_asset_pxtLb_17b_t_fuku1,       player_asset_pxtLb_17b_t_fuku2,       player_asset_pxtLb_17c_t_fuku1,
+    player_asset_pxtLb_17c_t_fuku2,       player_asset_pxtLb_17d_t_fuku1,       player_asset_pxtLb_17d_t_fuku2,
+    player_asset_pxtLb_17z_t_cap01,       player_asset_pxtLb_17z_t_cap04a,      player_asset_pxtLb_17z_t_cap06,
+    player_asset_pxtLb_17z_t_cap08,       player_asset_pxtLb_17z_t_cap08megane, player_asset_pxtLb_17z_t_cap09,
+    player_asset_pxtLb_17z_t_cap10,       player_asset_pxtLb_17z_t_kosi,        player_asset_pxtLb_18a_t_fuku1,
+    player_asset_pxtLb_18a_t_fuku2,       player_asset_pxtLb_18b_t_fuku1,       player_asset_pxtLb_18b_t_fuku2,
+    player_asset_pxtLb_18c_t_fuku1,       player_asset_pxtLb_18c_t_fuku2,       player_asset_pxtLb_18d_t_fuku1,
+    player_asset_pxtLb_18d_t_fuku2,       player_asset_pxtLb_18z_t_cap01,       player_asset_pxtLb_18z_t_cap04a,
+    player_asset_pxtLb_18z_t_cap06,       player_asset_pxtLb_18z_t_cap08,       player_asset_pxtLb_18z_t_cap08megane,
+    player_asset_pxtLb_18z_t_cap09,       player_asset_pxtLb_18z_t_cap10,       player_asset_pxtLb_18z_t_kosi,
+    player_asset_pxtLf_01a_t_kao,         player_asset_pxtLf_01b_t_kao,         player_asset_pxtLf_01c_t_kao,
+    player_asset_pxtLf_01d_t_kao,         player_asset_pxtLf_02a_t_kao,         player_asset_pxtLf_02b_t_kao,
+    player_asset_pxtLf_02c_t_kao,         player_asset_pxtLf_02d_t_kao,         player_asset_pxtLf_03a_t_kao,
+    player_asset_pxtLf_03b_t_kao,         player_asset_pxtLf_03c_t_kao,         player_asset_pxtLf_03d_t_kao,
+    player_asset_pxtLf_04a_t_kao,         player_asset_pxtLf_04b_t_kao,         player_asset_pxtLf_04c_t_kao,
+    player_asset_pxtLf_04d_t_kao,         player_asset_pxtLf_05a_t_kao,         player_asset_pxtLf_05b_t_kao,
+    player_asset_pxtLf_05c_t_kao,         player_asset_pxtLf_05d_t_kao,         player_asset_pxtLh_01z_hair1,
+    player_asset_pxtLh_01z_hair2,         player_asset_pxtLh_02z_t_hair1,       player_asset_pxtLh_02z_t_hair2,
+    player_asset_pxtLh_03z_t_hair1,       player_asset_pxtLh_03z_t_kazari,      player_asset_pxtLh_04z_t_hair1,
+    player_asset_pxtLh_05z_t_hair1,       player_asset_pxtLh_05z_t_hair2,       player_asset_pxtLh_06z_t_hair1,
+    player_asset_pxtLh_07z_t_hair1,       player_asset_pxtLh_08z_t_hair1,       player_asset_pxtLh_09z_t_hair1,
+    player_asset_pxtLh_10z_t_hair1,       player_asset_pxtZc_01a_t_core,        player_asset_pxtZc_01b_t_core,
+    player_asset_pxtZc_01c_t_core,        player_asset_pxtZc_01d_t_core,        player_asset_pxtZc_01e_t_core,
+    player_asset_pxtZc_01f_t_core,        player_asset_pxtZc_01g_t_core,        player_asset_pxtZc_01h_t_core,
+    player_asset_pxtZc_01i_t_core,        player_asset_pxtZc_01j_t_core,        player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_pls_archive_texture_names[16] = {
-    player_asset_pxtSb_00z_t_body1, player_asset_pxtSb_00z_t_body2, player_asset_pxtSb_00z_t_body3, player_asset_pxtSf_00z_t_kao,
-    player_asset_pxtSh_00z_t_hair, player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core,
-    player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core,
-    player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core, player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
-};
-
-const char *player_plt_archive_texture_names[17] = {
-    player_asset_pxtTb_00z_t_body1, player_asset_pxtTb_00z_t_body2, player_asset_pxtTb_00z_t_body3, player_asset_pxtTf_00z_t_eye,
-    player_asset_pxtTf_00z_t_kao, player_asset_pxtTh_00z_t_hair, player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core,
-    player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core,
-    player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core, player_asset_pxtZc_01j_t_core,
+    player_asset_pxtSb_00z_t_body1, player_asset_pxtSb_00z_t_body2, player_asset_pxtSb_00z_t_body3,
+    player_asset_pxtSf_00z_t_kao,   player_asset_pxtSh_00z_t_hair,  player_asset_pxtZc_01a_t_core,
+    player_asset_pxtZc_01b_t_core,  player_asset_pxtZc_01c_t_core,  player_asset_pxtZc_01d_t_core,
+    player_asset_pxtZc_01e_t_core,  player_asset_pxtZc_01f_t_core,  player_asset_pxtZc_01g_t_core,
+    player_asset_pxtZc_01h_t_core,  player_asset_pxtZc_01i_t_core,  player_asset_pxtZc_01j_t_core,
     player_asset_pxtZc_01z_t_core,
 };
 
+const char *player_plt_archive_texture_names[17] = {
+    player_asset_pxtTb_00z_t_body1, player_asset_pxtTb_00z_t_body2, player_asset_pxtTb_00z_t_body3,
+    player_asset_pxtTf_00z_t_eye,   player_asset_pxtTf_00z_t_kao,   player_asset_pxtTh_00z_t_hair,
+    player_asset_pxtZc_01a_t_core,  player_asset_pxtZc_01b_t_core,  player_asset_pxtZc_01c_t_core,
+    player_asset_pxtZc_01d_t_core,  player_asset_pxtZc_01e_t_core,  player_asset_pxtZc_01f_t_core,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtZc_01h_t_core,  player_asset_pxtZc_01i_t_core,
+    player_asset_pxtZc_01j_t_core,  player_asset_pxtZc_01z_t_core,
+};
+
 const char *player_plu_archive_texture_names[14] = {
-    player_asset_pxtUb_00z_t_body, player_asset_pxtUh_00z_t_eyes, player_asset_pxtUh_00z_t_head, player_asset_pxtZc_01a_t_core,
-    player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core,
-    player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
+    player_asset_pxtUb_00z_t_body, player_asset_pxtUh_00z_t_eyes, player_asset_pxtUh_00z_t_head,
+    player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core,
+    player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core,
+    player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
     player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_plv_archive_texture_names[14] = {
-    player_asset_pxtVb_00z_t_body, player_asset_pxtVh_00z_t_eyes, player_asset_pxtVh_00z_t_head, player_asset_pxtZc_01a_t_core,
-    player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core,
-    player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
+    player_asset_pxtVb_00z_t_body, player_asset_pxtVh_00z_t_eyes, player_asset_pxtVh_00z_t_head,
+    player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core,
+    player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core,
+    player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
     player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_plw_archive_texture_names[14] = {
-    player_asset_pxtWb_00z_t_body, player_asset_pxtWh_00z_t_eyes, player_asset_pxtWh_00z_t_head, player_asset_pxtZc_01a_t_core,
-    player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core,
-    player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
+    player_asset_pxtWb_00z_t_body, player_asset_pxtWh_00z_t_eyes, player_asset_pxtWh_00z_t_head,
+    player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core,
+    player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core,
+    player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
     player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_plx_archive_texture_names[14] = {
-    player_asset_pxtXb_00z_t_body, player_asset_pxtXf_00z_t_kao, player_asset_pxtXh_00z_t_hair, player_asset_pxtZc_01a_t_core,
-    player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core,
-    player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
+    player_asset_pxtXb_00z_t_body, player_asset_pxtXf_00z_t_kao,  player_asset_pxtXh_00z_t_hair,
+    player_asset_pxtZc_01a_t_core, player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core,
+    player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core, player_asset_pxtZc_01f_t_core,
+    player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
     player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_ply_archive_texture_names[14] = {
-    player_asset_pxtYb_00z_t_fuku1, player_asset_pxtYb_00z_t_fuku2, player_asset_pxtYh_00z_t_head, player_asset_pxtZc_01a_t_core,
-    player_asset_pxtZc_01b_t_core, player_asset_pxtZc_01c_t_core, player_asset_pxtZc_01d_t_core, player_asset_pxtZc_01e_t_core,
-    player_asset_pxtZc_01f_t_core, player_asset_pxtZc_01g_t_core, player_asset_pxtZc_01h_t_core, player_asset_pxtZc_01i_t_core,
-    player_asset_pxtZc_01j_t_core, player_asset_pxtZc_01z_t_core,
+    player_asset_pxtYb_00z_t_fuku1, player_asset_pxtYb_00z_t_fuku2, player_asset_pxtYh_00z_t_head,
+    player_asset_pxtZc_01a_t_core,  player_asset_pxtZc_01b_t_core,  player_asset_pxtZc_01c_t_core,
+    player_asset_pxtZc_01d_t_core,  player_asset_pxtZc_01e_t_core,  player_asset_pxtZc_01f_t_core,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtZc_01h_t_core,  player_asset_pxtZc_01i_t_core,
+    player_asset_pxtZc_01j_t_core,  player_asset_pxtZc_01z_t_core,
 };
 
 const char *player_pla_body_textures_names[5] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtAb_01z_w_huku1, player_asset_pxtAb_01z_w_huku2, player_asset_pxtAb_01z_w_huku3,
-    player_asset_pxtAt_01z_w_te1,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtAb_01z_w_huku1, player_asset_pxtAb_01z_w_huku2,
+    player_asset_pxtAb_01z_w_huku3, player_asset_pxtAt_01z_w_te1,
 };
 
 CharacterTextureList player_pla_body_textures = { player_pla_body_textures_names, 5 };
 
 const char *player_pla_hair_00_textures_names[2] = {
-    player_asset_pxtAh_01z_w_kami1, player_asset_pxtAh_01z_w_kami2,
+    player_asset_pxtAh_01z_w_kami1,
+    player_asset_pxtAh_01z_w_kami2,
 };
 
 CharacterTextureList player_pla_hair_00_textures = { player_pla_hair_00_textures_names, 2 };
 
 const char *player_pla_hair_01_textures_names[2] = {
-    player_asset_pxtAh_02z_w_kami1, player_asset_pxtAh_02z_w_kami2,
+    player_asset_pxtAh_02z_w_kami1,
+    player_asset_pxtAh_02z_w_kami2,
 };
 
 CharacterTextureList player_pla_hair_01_textures = { player_pla_hair_01_textures_names, 2 };
@@ -5473,7 +5806,8 @@ CharacterTextureList player_pla_hair_02_textures = { player_pla_hair_02_textures
 CharacterTextureList player_pla_hair_03_textures = { player_pla_hair_03_textures_names, 1 };
 
 const char *player_pla_hair_04_textures_names[2] = {
-    player_asset_pxtAh_05z_w_kami1, player_asset_pxtAh_05z_w_kami2,
+    player_asset_pxtAh_05z_w_kami1,
+    player_asset_pxtAh_05z_w_kami2,
 };
 
 CharacterTextureList player_pla_hair_04_textures = { player_pla_hair_04_textures_names, 2 };
@@ -5485,7 +5819,8 @@ CharacterTextureList player_pla_hair_06_textures = { player_pla_hair_06_textures
 CharacterTextureList player_pla_hair_07_textures = { player_pla_hair_07_textures_names, 1 };
 
 const char *player_pla_hair_08_textures_names[2] = {
-    player_asset_pxtAh_09z_t_hair1, player_asset_pxtAh_09z_t_hair2,
+    player_asset_pxtAh_09z_t_hair1,
+    player_asset_pxtAh_09z_t_hair2,
 };
 
 CharacterTextureList player_pla_hair_08_textures = { player_pla_hair_08_textures_names, 2 };
@@ -5493,26 +5828,30 @@ CharacterTextureList player_pla_hair_08_textures = { player_pla_hair_08_textures
 CharacterTextureList player_pla_hair_09_textures = { player_pla_hair_09_textures_names, 1 };
 
 const char *player_pla_head_00_textures_names[2] = {
-    player_asset_pxtAf_01b_w_kao1, player_asset_pxtAf_01b_w_kao2,
+    player_asset_pxtAf_01b_w_kao1,
+    player_asset_pxtAf_01b_w_kao2,
 };
 
 CharacterTextureList player_pla_head_00_textures = { player_pla_head_00_textures_names, 2 };
 
 const char *player_plb_body_textures_names[8] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtBb_01z_t_body, player_asset_pxtBb_00z_t_body, player_asset_pxtBb_01d_t_body1,
-    player_asset_pxtBb_01d_t_body2, player_asset_pxtBb_01d_t_body3, player_asset_pxtBt_00d_t_te, player_asset_pxtBt_01z_t_tebukuro,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtBb_01z_t_body,     player_asset_pxtBb_00z_t_body,
+    player_asset_pxtBb_01d_t_body1, player_asset_pxtBb_01d_t_body2,    player_asset_pxtBb_01d_t_body3,
+    player_asset_pxtBt_00d_t_te,    player_asset_pxtBt_01z_t_tebukuro,
 };
 
 CharacterTextureList player_plb_body_textures = { player_plb_body_textures_names, 8 };
 
 const char *player_plb_hair_00_textures_names[2] = {
-    player_asset_pxtBh_01z_t_hair1, player_asset_pxtBh_01z_t_hair2,
+    player_asset_pxtBh_01z_t_hair1,
+    player_asset_pxtBh_01z_t_hair2,
 };
 
 CharacterTextureList player_plb_hair_00_textures = { player_plb_hair_00_textures_names, 2 };
 
 const char *player_plb_hair_01_textures_names[2] = {
-    player_asset_pxtBh_02z_t_hair1, player_asset_pxtBh_02z_t_hair2,
+    player_asset_pxtBh_02z_t_hair1,
+    player_asset_pxtBh_02z_t_hair2,
 };
 
 CharacterTextureList player_plb_hair_01_textures = { player_plb_hair_01_textures_names, 2 };
@@ -5520,13 +5859,15 @@ CharacterTextureList player_plb_hair_01_textures = { player_plb_hair_01_textures
 CharacterTextureList player_plb_hair_02_textures = { player_plb_hair_02_textures_names, 1 };
 
 const char *player_plb_hair_03_textures_names[2] = {
-    player_asset_pxtBh_04z_t_hair1, player_asset_pxtBh_04z_t_hair2,
+    player_asset_pxtBh_04z_t_hair1,
+    player_asset_pxtBh_04z_t_hair2,
 };
 
 CharacterTextureList player_plb_hair_03_textures = { player_plb_hair_03_textures_names, 2 };
 
 const char *player_plb_hair_04_textures_names[2] = {
-    player_asset_pxtBh_05z_t_hair1, player_asset_pxtBh_05z_t_hair2,
+    player_asset_pxtBh_05z_t_hair1,
+    player_asset_pxtBh_05z_t_hair2,
 };
 
 CharacterTextureList player_plb_hair_04_textures = { player_plb_hair_04_textures_names, 2 };
@@ -5534,50 +5875,57 @@ CharacterTextureList player_plb_hair_04_textures = { player_plb_hair_04_textures
 CharacterTextureList player_plb_hair_05_textures = { player_plb_hair_05_textures_names, 1 };
 
 const char *player_plb_hair_06_textures_names[2] = {
-    player_asset_pxtBh_07z_t_hair1, player_asset_pxtBh_07z_t_hair2,
+    player_asset_pxtBh_07z_t_hair1,
+    player_asset_pxtBh_07z_t_hair2,
 };
 
 CharacterTextureList player_plb_hair_06_textures = { player_plb_hair_06_textures_names, 2 };
 
 const char *player_plb_hair_07_textures_names[2] = {
-    player_asset_pxtBh_08z_t_hair1, player_asset_pxtBh_08z_t_hair2,
+    player_asset_pxtBh_08z_t_hair1,
+    player_asset_pxtBh_08z_t_hair2,
 };
 
 CharacterTextureList player_plb_hair_07_textures = { player_plb_hair_07_textures_names, 2 };
 
 const char *player_plb_hair_08_textures_names[2] = {
-    player_asset_pxtBh_09z_t_hair1, player_asset_pxtBh_09z_t_hair2,
+    player_asset_pxtBh_09z_t_hair1,
+    player_asset_pxtBh_09z_t_hair2,
 };
 
 CharacterTextureList player_plb_hair_08_textures = { player_plb_hair_08_textures_names, 2 };
 
 const char *player_plb_hair_09_textures_names[2] = {
-    player_asset_pxtBh_10z_t_hair1, player_asset_pxtBh_10z_t_hair2,
+    player_asset_pxtBh_10z_t_hair1,
+    player_asset_pxtBh_10z_t_hair2,
 };
 
 CharacterTextureList player_plb_hair_09_textures = { player_plb_hair_09_textures_names, 2 };
 
 const char *player_plb_head_00_textures_names[2] = {
-    player_asset_pxtBf_00d_t_mimi, player_asset_pxtBf_01d_t_kao,
+    player_asset_pxtBf_00d_t_mimi,
+    player_asset_pxtBf_01d_t_kao,
 };
 
 CharacterTextureList player_plb_head_00_textures = { player_plb_head_00_textures_names, 2 };
 
 const char *player_plc_body_textures_names[5] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtCb_01a_w_huku1, player_asset_pxtCb_01a_w_huku2, player_asset_pxtCb_01a_w_huku3,
-    player_asset_pxtCt_01a_w_te1,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtCb_01a_w_huku1, player_asset_pxtCb_01a_w_huku2,
+    player_asset_pxtCb_01a_w_huku3, player_asset_pxtCt_01a_w_te1,
 };
 
 CharacterTextureList player_plc_body_textures = { player_plc_body_textures_names, 5 };
 
 const char *player_plc_head_00_textures_names[2] = {
-    player_asset_pxtCb_01a_w_kao1, player_asset_pxtCb_01a_w_kao2,
+    player_asset_pxtCb_01a_w_kao1,
+    player_asset_pxtCb_01a_w_kao2,
 };
 
 CharacterTextureList player_plc_head_00_textures = { player_plc_head_00_textures_names, 2 };
 
 const char *player_plc_head_01_textures_names[2] = {
-    player_asset_pxtCb_02a_w_kao1, player_asset_pxtCb_02a_w_kao2,
+    player_asset_pxtCb_02a_w_kao1,
+    player_asset_pxtCb_02a_w_kao2,
 };
 
 CharacterTextureList player_plc_head_01_textures = { player_plc_head_01_textures_names, 2 };
@@ -5589,20 +5937,23 @@ CharacterTextureList player_plc_head_03_textures = { player_plc_head_03_textures
 CharacterTextureList player_plc_head_04_textures = { player_plc_head_04_textures_names, 1 };
 
 const char *player_pld_body_textures_names[5] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtDb_01z_w_huku1, player_asset_pxtDb_01z_w_huku2, player_asset_pxtDb_01z_w_huku3,
-    player_asset_pxtDt_01z_w_te1,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtDb_01z_w_huku1, player_asset_pxtDb_01z_w_huku2,
+    player_asset_pxtDb_01z_w_huku3, player_asset_pxtDt_01z_w_te1,
 };
 
 CharacterTextureList player_pld_body_textures = { player_pld_body_textures_names, 5 };
 
 const char *player_pld_hair_00_textures_names[3] = {
-    player_asset_pxtDh_01z_w_kami1, player_asset_pxtDh_01z_w_kami2, player_asset_pxtDb_01z_w_hg1,
+    player_asset_pxtDh_01z_w_kami1,
+    player_asset_pxtDh_01z_w_kami2,
+    player_asset_pxtDb_01z_w_hg1,
 };
 
 CharacterTextureList player_pld_hair_00_textures = { player_pld_hair_00_textures_names, 3 };
 
 const char *player_pld_hair_01_textures_names[2] = {
-    player_asset_pxtDb_01z_w_hg1, player_asset_pxtDh_02z_w_kami1,
+    player_asset_pxtDb_01z_w_hg1,
+    player_asset_pxtDh_02z_w_kami1,
 };
 
 CharacterTextureList player_pld_hair_01_textures = { player_pld_hair_01_textures_names, 2 };
@@ -5610,56 +5961,70 @@ CharacterTextureList player_pld_hair_01_textures = { player_pld_hair_01_textures
 CharacterTextureList player_pld_hair_02_textures = { player_pld_hair_02_textures_names, 1 };
 
 const char *player_pld_hair_03_textures_names[2] = {
-    player_asset_pxtDb_01z_w_hg1, player_asset_pxtDh_04z_w_kami1,
+    player_asset_pxtDb_01z_w_hg1,
+    player_asset_pxtDh_04z_w_kami1,
 };
 
 CharacterTextureList player_pld_hair_03_textures = { player_pld_hair_03_textures_names, 2 };
 
 const char *player_pld_hair_04_textures_names[2] = {
-    player_asset_pxtDh_05z_w_kami1, player_asset_pxtDb_01z_w_hg1,
+    player_asset_pxtDh_05z_w_kami1,
+    player_asset_pxtDb_01z_w_hg1,
 };
 
 CharacterTextureList player_pld_hair_04_textures = { player_pld_hair_04_textures_names, 2 };
 
 const char *player_pld_hair_05_textures_names[2] = {
-    player_asset_pxtDb_01z_w_hel1, player_asset_pxtDh_06z_w_glass,
+    player_asset_pxtDb_01z_w_hel1,
+    player_asset_pxtDh_06z_w_glass,
 };
 
 CharacterTextureList player_pld_hair_05_textures = { player_pld_hair_05_textures_names, 2 };
 
 const char *player_pld_hair_06_textures_names[3] = {
-    player_asset_pxtDh_07z_w_kami1, player_asset_pxtDh_07z_w_kami2, player_asset_pxtDb_01z_w_hgg1,
+    player_asset_pxtDh_07z_w_kami1,
+    player_asset_pxtDh_07z_w_kami2,
+    player_asset_pxtDb_01z_w_hgg1,
 };
 
 CharacterTextureList player_pld_hair_06_textures = { player_pld_hair_06_textures_names, 3 };
 
 const char *player_pld_hair_07_textures_names[3] = {
-    player_asset_pxtDb_01z_w_hg1, player_asset_pxtDh_08z_w_kami01, player_asset_pxtDh_08z_w_kami02,
+    player_asset_pxtDb_01z_w_hg1,
+    player_asset_pxtDh_08z_w_kami01,
+    player_asset_pxtDh_08z_w_kami02,
 };
 
 CharacterTextureList player_pld_hair_07_textures = { player_pld_hair_07_textures_names, 3 };
 
 const char *player_pld_hair_08_textures_names[4] = {
-    player_asset_pxtDb_01z_w_hel1, player_asset_pxtDb_01z_w_hgg1, player_asset_pxtDh_08z_w_kami01, player_asset_pxtDh_08z_w_kami02,
+    player_asset_pxtDb_01z_w_hel1,
+    player_asset_pxtDb_01z_w_hgg1,
+    player_asset_pxtDh_08z_w_kami01,
+    player_asset_pxtDh_08z_w_kami02,
 };
 
 CharacterTextureList player_pld_hair_08_textures = { player_pld_hair_08_textures_names, 4 };
 
 const char *player_pld_hair_09_textures_names[4] = {
-    player_asset_pxtDb_01z_w_hg1, player_asset_pxtDh_09z_w_kami3, player_asset_pxtDh_09z_w_kami1, player_asset_pxtDh_09z_w_kami2,
+    player_asset_pxtDb_01z_w_hg1,
+    player_asset_pxtDh_09z_w_kami3,
+    player_asset_pxtDh_09z_w_kami1,
+    player_asset_pxtDh_09z_w_kami2,
 };
 
 CharacterTextureList player_pld_hair_09_textures = { player_pld_hair_09_textures_names, 4 };
 
 const char *player_pld_head_00_textures_names[2] = {
-    player_asset_pxtDf_01b_w_kao1, player_asset_pxtDf_01b_w_mimi1,
+    player_asset_pxtDf_01b_w_kao1,
+    player_asset_pxtDf_01b_w_mimi1,
 };
 
 CharacterTextureList player_pld_head_00_textures = { player_pld_head_00_textures_names, 2 };
 
 const char *player_ple_body_textures_names[6] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtEb_01a_w_cam1, player_asset_pxtEb_01a_w_huku1, player_asset_pxtEb_01a_w_huku2,
-    player_asset_pxtEb_01a_w_huku3, player_asset_pxtEt_01a_w_te1,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtEb_01a_w_cam1,  player_asset_pxtEb_01a_w_huku1,
+    player_asset_pxtEb_01a_w_huku2, player_asset_pxtEb_01a_w_huku3, player_asset_pxtEt_01a_w_te1,
 };
 
 CharacterTextureList player_ple_body_textures = { player_ple_body_textures_names, 6 };
@@ -5667,7 +6032,8 @@ CharacterTextureList player_ple_body_textures = { player_ple_body_textures_names
 CharacterTextureList player_ple_head_00_textures = { player_ple_head_00_textures_names, 1 };
 
 const char *player_ple_head_01_textures_names[2] = {
-    player_asset_pxtEb_02a_w_kao1, player_asset_pxtEb_02a_w_kao2,
+    player_asset_pxtEb_02a_w_kao1,
+    player_asset_pxtEb_02a_w_kao2,
 };
 
 CharacterTextureList player_ple_head_01_textures = { player_ple_head_01_textures_names, 2 };
@@ -5675,7 +6041,8 @@ CharacterTextureList player_ple_head_01_textures = { player_ple_head_01_textures
 CharacterTextureList player_ple_head_02_textures = { player_ple_head_02_textures_names, 1 };
 
 const char *player_ple_head_03_textures_names[2] = {
-    player_asset_pxtEb_04d_w_kao1, player_asset_pxtEb_04d_w_kao2,
+    player_asset_pxtEb_04d_w_kao1,
+    player_asset_pxtEb_04d_w_kao2,
 };
 
 CharacterTextureList player_ple_head_03_textures = { player_ple_head_03_textures_names, 2 };
@@ -5683,105 +6050,133 @@ CharacterTextureList player_ple_head_03_textures = { player_ple_head_03_textures
 CharacterTextureList player_ple_head_04_textures = { player_ple_head_04_textures_names, 1 };
 
 const char *player_plf_body_textures_names[5] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtFt_01a_w_te1, player_asset_pxtFb_01a_w_huku1, player_asset_pxtFb_01a_w_huku2,
-    player_asset_pxtFb_01a_w_huku3,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtFt_01a_w_te1,   player_asset_pxtFb_01a_w_huku1,
+    player_asset_pxtFb_01a_w_huku2, player_asset_pxtFb_01a_w_huku3,
 };
 
 CharacterTextureList player_plf_body_textures = { player_plf_body_textures_names, 5 };
 
 const char *player_plf_head_00_textures_names[2] = {
-    player_asset_pxtFb_01a_w_kao1, player_asset_pxtFb_01a_w_kao2,
+    player_asset_pxtFb_01a_w_kao1,
+    player_asset_pxtFb_01a_w_kao2,
 };
 
 CharacterTextureList player_plf_head_00_textures = { player_plf_head_00_textures_names, 2 };
 
 const char *player_plf_head_01_textures_names[3] = {
-    player_asset_pxtFb_02a_w_kao1, player_asset_pxtFb_02a_w_kao2, player_asset_pxtFb_02a_w_kao3,
+    player_asset_pxtFb_02a_w_kao1,
+    player_asset_pxtFb_02a_w_kao2,
+    player_asset_pxtFb_02a_w_kao3,
 };
 
 CharacterTextureList player_plf_head_01_textures = { player_plf_head_01_textures_names, 3 };
 
 const char *player_plf_head_02_textures_names[2] = {
-    player_asset_pxtFb_03a_w_kao1, player_asset_pxtFb_03a_w_kao2,
+    player_asset_pxtFb_03a_w_kao1,
+    player_asset_pxtFb_03a_w_kao2,
 };
 
 CharacterTextureList player_plf_head_02_textures = { player_plf_head_02_textures_names, 2 };
 
 const char *player_plf_head_03_textures_names[2] = {
-    player_asset_pxtFb_04a_w_kami1, player_asset_pxtFb_04a_w_kao1,
+    player_asset_pxtFb_04a_w_kami1,
+    player_asset_pxtFb_04a_w_kao1,
 };
 
 CharacterTextureList player_plf_head_03_textures = { player_plf_head_03_textures_names, 2 };
 
 const char *player_plf_head_04_textures_names[2] = {
-    player_asset_pxtFb_05a_w_kami, player_asset_pxtFb_05a_w_kao1,
+    player_asset_pxtFb_05a_w_kami,
+    player_asset_pxtFb_05a_w_kao1,
 };
 
 CharacterTextureList player_plf_head_04_textures = { player_plf_head_04_textures_names, 2 };
 
 const char *player_plg_body_textures_names[5] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtGb_03z_t_body1, player_asset_pxtGb_03z_t_body3, player_asset_pxtGb_03z_t_body2,
-    player_asset_pxtGt_00a_t_te,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtGb_03z_t_body1, player_asset_pxtGb_03z_t_body3,
+    player_asset_pxtGb_03z_t_body2, player_asset_pxtGt_00a_t_te,
 };
 
 CharacterTextureList player_plg_body_textures = { player_plg_body_textures_names, 5 };
 
 const char *player_plg_hair_00_textures_names[3] = {
-    player_asset_pxtGb_01z_t_cap01a, player_asset_pxtGb_01z_t_cap01b, player_asset_pxtGh_01z_t_hair,
+    player_asset_pxtGb_01z_t_cap01a,
+    player_asset_pxtGb_01z_t_cap01b,
+    player_asset_pxtGh_01z_t_hair,
 };
 
 CharacterTextureList player_plg_hair_00_textures = { player_plg_hair_00_textures_names, 3 };
 
 const char *player_plg_hair_01_textures_names[3] = {
-    player_asset_pxtGb_01z_t_cap02a, player_asset_pxtGb_01z_t_cap02b, player_asset_pxtGh_02z_t_hair,
+    player_asset_pxtGb_01z_t_cap02a,
+    player_asset_pxtGb_01z_t_cap02b,
+    player_asset_pxtGh_02z_t_hair,
 };
 
 CharacterTextureList player_plg_hair_01_textures = { player_plg_hair_01_textures_names, 3 };
 
 const char *player_plg_hair_02_textures_names[3] = {
-    player_asset_pxtGb_01z_t_cap03a, player_asset_pxtGh_03z_t_hair1, player_asset_pxtGh_03z_t_hair2,
+    player_asset_pxtGb_01z_t_cap03a,
+    player_asset_pxtGh_03z_t_hair1,
+    player_asset_pxtGh_03z_t_hair2,
 };
 
 CharacterTextureList player_plg_hair_02_textures = { player_plg_hair_02_textures_names, 3 };
 
 const char *player_plg_hair_03_textures_names[3] = {
-    player_asset_pxtGh_04z_t_cap, player_asset_pxtGh_04z_t_hair1, player_asset_pxtGh_04z_t_hair2,
+    player_asset_pxtGh_04z_t_cap,
+    player_asset_pxtGh_04z_t_hair1,
+    player_asset_pxtGh_04z_t_hair2,
 };
 
 CharacterTextureList player_plg_hair_03_textures = { player_plg_hair_03_textures_names, 3 };
 
 const char *player_plg_hair_04_textures_names[4] = {
-    player_asset_pxtGb_01z_t_cap05a, player_asset_pxtGb_01z_t_cap05b, player_asset_pxtGh_02z_t_hair, player_asset_pxtGh_05z_t_hair1,
+    player_asset_pxtGb_01z_t_cap05a,
+    player_asset_pxtGb_01z_t_cap05b,
+    player_asset_pxtGh_02z_t_hair,
+    player_asset_pxtGh_05z_t_hair1,
 };
 
 CharacterTextureList player_plg_hair_04_textures = { player_plg_hair_04_textures_names, 4 };
 
 const char *player_plg_hair_05_textures_names[3] = {
-    player_asset_pxtGb_01z_t_cap06a, player_asset_pxtGh_06z_t_hair1, player_asset_pxtGh_06z_t_hair2,
+    player_asset_pxtGb_01z_t_cap06a,
+    player_asset_pxtGh_06z_t_hair1,
+    player_asset_pxtGh_06z_t_hair2,
 };
 
 CharacterTextureList player_plg_hair_05_textures = { player_plg_hair_05_textures_names, 3 };
 
 const char *player_plg_hair_06_textures_names[4] = {
-    player_asset_pxtGb_01z_t_cap07a, player_asset_pxtGb_01z_t_cap07b, player_asset_pxtGh_07z_t_hair1, player_asset_pxtGh_07z_t_hair2,
+    player_asset_pxtGb_01z_t_cap07a,
+    player_asset_pxtGb_01z_t_cap07b,
+    player_asset_pxtGh_07z_t_hair1,
+    player_asset_pxtGh_07z_t_hair2,
 };
 
 CharacterTextureList player_plg_hair_06_textures = { player_plg_hair_06_textures_names, 4 };
 
 const char *player_plg_hair_07_textures_names[3] = {
-    player_asset_pxtGb_01z_t_cap08b, player_asset_pxtGb_05z_t_cap02a, player_asset_pxtGh_08z_t_hair1,
+    player_asset_pxtGb_01z_t_cap08b,
+    player_asset_pxtGb_05z_t_cap02a,
+    player_asset_pxtGh_08z_t_hair1,
 };
 
 CharacterTextureList player_plg_hair_07_textures = { player_plg_hair_07_textures_names, 3 };
 
 const char *player_plg_hair_08_textures_names[4] = {
-    player_asset_pxtGb_01z_t_cap06a, player_asset_pxtGb_01z_t_cap09b, player_asset_pxtGh_02z_t_hair, player_asset_pxtGh_05z_t_hair1,
+    player_asset_pxtGb_01z_t_cap06a,
+    player_asset_pxtGb_01z_t_cap09b,
+    player_asset_pxtGh_02z_t_hair,
+    player_asset_pxtGh_05z_t_hair1,
 };
 
 CharacterTextureList player_plg_hair_08_textures = { player_plg_hair_08_textures_names, 4 };
 
 const char *player_plg_hair_09_textures_names[2] = {
-    player_asset_pxtGb_01z_t_cap10b, player_asset_pxtGh_10z_t_hair1,
+    player_asset_pxtGb_01z_t_cap10b,
+    player_asset_pxtGh_10z_t_hair1,
 };
 
 CharacterTextureList player_plg_hair_09_textures = { player_plg_hair_09_textures_names, 2 };
@@ -5789,44 +6184,53 @@ CharacterTextureList player_plg_hair_09_textures = { player_plg_hair_09_textures
 CharacterTextureList player_plg_head_00_textures = { player_plg_head_00_textures_names, 1 };
 
 const char *player_plh_body_textures_names[5] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtHb_01z_t_body2, player_asset_pxtHt_00b_t_te, player_asset_pxtHb_01b_t_body1,
-    player_asset_pxtHb_01z_t_body3,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtHb_01z_t_body2, player_asset_pxtHt_00b_t_te,
+    player_asset_pxtHb_01b_t_body1, player_asset_pxtHb_01z_t_body3,
 };
 
 CharacterTextureList player_plh_body_textures = { player_plh_body_textures_names, 5 };
 
 const char *player_plh_hair_00_textures_names[3] = {
-    player_asset_pxtHb_01z_t_cap01a, player_asset_pxtHb_01z_t_cap01b, player_asset_pxtHh_01z_t_hair,
+    player_asset_pxtHb_01z_t_cap01a,
+    player_asset_pxtHb_01z_t_cap01b,
+    player_asset_pxtHh_01z_t_hair,
 };
 
 CharacterTextureList player_plh_hair_00_textures = { player_plh_hair_00_textures_names, 3 };
 
 const char *player_plh_hair_01_textures_names[3] = {
-    player_asset_pxtHb_01z_t_cap02a, player_asset_pxtHb_01z_t_cap02b, player_asset_pxtHh_02z_t_hair,
+    player_asset_pxtHb_01z_t_cap02a,
+    player_asset_pxtHb_01z_t_cap02b,
+    player_asset_pxtHh_02z_t_hair,
 };
 
 CharacterTextureList player_plh_hair_01_textures = { player_plh_hair_01_textures_names, 3 };
 
 const char *player_plh_hair_02_textures_names[3] = {
-    player_asset_pxtHb_01z_t_cap03a, player_asset_pxtHb_01z_t_cap03b, player_asset_pxtHh_03z_t_hair,
+    player_asset_pxtHb_01z_t_cap03a,
+    player_asset_pxtHb_01z_t_cap03b,
+    player_asset_pxtHh_03z_t_hair,
 };
 
 CharacterTextureList player_plh_hair_02_textures = { player_plh_hair_02_textures_names, 3 };
 
 const char *player_plh_hair_03_textures_names[2] = {
-    player_asset_pxtHb_01z_t_cap04a, player_asset_pxtHh_04z_t_hair,
+    player_asset_pxtHb_01z_t_cap04a,
+    player_asset_pxtHh_04z_t_hair,
 };
 
 CharacterTextureList player_plh_hair_03_textures = { player_plh_hair_03_textures_names, 2 };
 
 const char *player_plh_hair_04_textures_names[2] = {
-    player_asset_pxtHb_01z_t_cap05a, player_asset_pxtHh_05z_t_hair,
+    player_asset_pxtHb_01z_t_cap05a,
+    player_asset_pxtHh_05z_t_hair,
 };
 
 CharacterTextureList player_plh_hair_04_textures = { player_plh_hair_04_textures_names, 2 };
 
 const char *player_plh_hair_05_textures_names[2] = {
-    player_asset_pxtHb_01z_t_cap06a, player_asset_pxtHh_06z_t_hair,
+    player_asset_pxtHb_01z_t_cap06a,
+    player_asset_pxtHh_06z_t_hair,
 };
 
 CharacterTextureList player_plh_hair_05_textures = { player_plh_hair_05_textures_names, 2 };
@@ -5834,273 +6238,350 @@ CharacterTextureList player_plh_hair_05_textures = { player_plh_hair_05_textures
 CharacterTextureList player_plh_hair_06_textures = { player_plh_hair_06_textures_names, 1 };
 
 const char *player_plh_hair_07_textures_names[3] = {
-    player_asset_pxtHb_01z_t_cap06a, player_asset_pxtHb_01z_t_cap08a, player_asset_pxtHh_08z_t_hair1,
+    player_asset_pxtHb_01z_t_cap06a,
+    player_asset_pxtHb_01z_t_cap08a,
+    player_asset_pxtHh_08z_t_hair1,
 };
 
 CharacterTextureList player_plh_hair_07_textures = { player_plh_hair_07_textures_names, 3 };
 
 const char *player_plh_hair_08_textures_names[3] = {
-    player_asset_pxtHb_01z_t_cap01b, player_asset_pxtHh_01z_t_hair, player_asset_pxtHh_09z_t_hair1,
+    player_asset_pxtHb_01z_t_cap01b,
+    player_asset_pxtHh_01z_t_hair,
+    player_asset_pxtHh_09z_t_hair1,
 };
 
 CharacterTextureList player_plh_hair_08_textures = { player_plh_hair_08_textures_names, 3 };
 
 const char *player_plh_hair_09_textures_names[3] = {
-    player_asset_pxtHb_01z_t_cap02a, player_asset_pxtHb_01z_t_cap10a, player_asset_pxtHh_10z_t_hair,
+    player_asset_pxtHb_01z_t_cap02a,
+    player_asset_pxtHb_01z_t_cap10a,
+    player_asset_pxtHh_10z_t_hair,
 };
 
 CharacterTextureList player_plh_hair_09_textures = { player_plh_hair_09_textures_names, 3 };
 
 const char *player_plh_head_00_textures_names[2] = {
-    player_asset_pxtHf_00b_t_mimi, player_asset_pxtHf_01b_t_kao,
+    player_asset_pxtHf_00b_t_mimi,
+    player_asset_pxtHf_01b_t_kao,
 };
 
 CharacterTextureList player_plh_head_00_textures = { player_plh_head_00_textures_names, 2 };
 
 const char *player_pli_body_textures_names[5] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtIb_01b_t_body2, player_asset_pxtIb_01b_t_body1, player_asset_pxtIb_01b_t_body3,
-    player_asset_pxtIt_00b_t_te,
+    player_asset_pxtZc_01g_t_core,  player_asset_pxtIb_01b_t_body2, player_asset_pxtIb_01b_t_body1,
+    player_asset_pxtIb_01b_t_body3, player_asset_pxtIt_00b_t_te,
 };
 
 CharacterTextureList player_pli_body_textures = { player_pli_body_textures_names, 5 };
 
 const char *player_pli_hair_00_textures_names[3] = {
-    player_asset_pxtIb_01z_t_cap01a, player_asset_pxtIb_01z_t_cap01b, player_asset_pxtIh_01z_t_hair,
+    player_asset_pxtIb_01z_t_cap01a,
+    player_asset_pxtIb_01z_t_cap01b,
+    player_asset_pxtIh_01z_t_hair,
 };
 
 CharacterTextureList player_pli_hair_00_textures = { player_pli_hair_00_textures_names, 3 };
 
 const char *player_pli_hair_01_textures_names[3] = {
-    player_asset_pxtIb_01z_t_cap02a, player_asset_pxtIb_01z_t_cap02b, player_asset_pxtIh_02z_t_hair,
+    player_asset_pxtIb_01z_t_cap02a,
+    player_asset_pxtIb_01z_t_cap02b,
+    player_asset_pxtIh_02z_t_hair,
 };
 
 CharacterTextureList player_pli_hair_01_textures = { player_pli_hair_01_textures_names, 3 };
 
 const char *player_pli_hair_02_textures_names[3] = {
-    player_asset_pxtIb_01z_t_cap03a, player_asset_pxtIb_01z_t_cap03b, player_asset_pxtIh_03z_t_hair,
+    player_asset_pxtIb_01z_t_cap03a,
+    player_asset_pxtIb_01z_t_cap03b,
+    player_asset_pxtIh_03z_t_hair,
 };
 
 CharacterTextureList player_pli_hair_02_textures = { player_pli_hair_02_textures_names, 3 };
 
 const char *player_pli_hair_03_textures_names[3] = {
-    player_asset_pxtIb_01z_t_cap04a, player_asset_pxtIb_01z_t_cap04b, player_asset_pxtIh_04z_t_hair,
+    player_asset_pxtIb_01z_t_cap04a,
+    player_asset_pxtIb_01z_t_cap04b,
+    player_asset_pxtIh_04z_t_hair,
 };
 
 CharacterTextureList player_pli_hair_03_textures = { player_pli_hair_03_textures_names, 3 };
 
 const char *player_pli_hair_04_textures_names[3] = {
-    player_asset_pxtIb_01z_t_cap05a, player_asset_pxtIh_05z_t_hair1, player_asset_pxtIh_05z_t_hair2,
+    player_asset_pxtIb_01z_t_cap05a,
+    player_asset_pxtIh_05z_t_hair1,
+    player_asset_pxtIh_05z_t_hair2,
 };
 
 CharacterTextureList player_pli_hair_04_textures = { player_pli_hair_04_textures_names, 3 };
 
 const char *player_pli_hair_05_textures_names[3] = {
-    player_asset_pxtIb_01z_t_cap06a, player_asset_pxtIb_01z_t_cap06b, player_asset_pxtIh_06z_t_hair,
+    player_asset_pxtIb_01z_t_cap06a,
+    player_asset_pxtIb_01z_t_cap06b,
+    player_asset_pxtIh_06z_t_hair,
 };
 
 CharacterTextureList player_pli_hair_05_textures = { player_pli_hair_05_textures_names, 3 };
 
 const char *player_pli_hair_06_textures_names[3] = {
-    player_asset_pxtIb_01z_t_cap07a, player_asset_pxtIh_07z_t_hair1, player_asset_pxtIh_07z_t_hair2,
+    player_asset_pxtIb_01z_t_cap07a,
+    player_asset_pxtIh_07z_t_hair1,
+    player_asset_pxtIh_07z_t_hair2,
 };
 
 CharacterTextureList player_pli_hair_06_textures = { player_pli_hair_06_textures_names, 3 };
 
 const char *player_pli_hair_07_textures_names[2] = {
-    player_asset_pxtIb_01z_t_cap01b, player_asset_pxtIh_02z_t_hair,
+    player_asset_pxtIb_01z_t_cap01b,
+    player_asset_pxtIh_02z_t_hair,
 };
 
 CharacterTextureList player_pli_hair_07_textures = { player_pli_hair_07_textures_names, 2 };
 
 const char *player_pli_hair_08_textures_names[4] = {
-    player_asset_pxtIb_01z_t_cap02b, player_asset_pxtIb_01z_t_cap09a, player_asset_pxtIh_03z_t_hair, player_asset_pxtIh_05z_t_hair1,
+    player_asset_pxtIb_01z_t_cap02b,
+    player_asset_pxtIb_01z_t_cap09a,
+    player_asset_pxtIh_03z_t_hair,
+    player_asset_pxtIh_05z_t_hair1,
 };
 
 CharacterTextureList player_pli_hair_08_textures = { player_pli_hair_08_textures_names, 4 };
 
 const char *player_pli_hair_09_textures_names[2] = {
-    player_asset_pxtIb_01z_t_cap10a, player_asset_pxtIh_05z_t_hair2,
+    player_asset_pxtIb_01z_t_cap10a,
+    player_asset_pxtIh_05z_t_hair2,
 };
 
 CharacterTextureList player_pli_hair_09_textures = { player_pli_hair_09_textures_names, 2 };
 
 const char *player_pli_head_00_textures_names[2] = {
-    player_asset_pxtIf_01b_t_kao, player_asset_pxtIf_00b_t_mimi,
+    player_asset_pxtIf_01b_t_kao,
+    player_asset_pxtIf_00b_t_mimi,
 };
 
 CharacterTextureList player_pli_head_00_textures = { player_pli_head_00_textures_names, 2 };
 
 const char *player_plj_body_textures_names[4] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtJb_01e_w_huku1, player_asset_pxtJb_01e_w_huku2, player_asset_pxtJb_01e_w_huku3,
+    player_asset_pxtZc_01g_t_core,
+    player_asset_pxtJb_01e_w_huku1,
+    player_asset_pxtJb_01e_w_huku2,
+    player_asset_pxtJb_01e_w_huku3,
 };
 
 CharacterTextureList player_plj_body_textures = { player_plj_body_textures_names, 4 };
 
 const char *player_plj_head_00_textures_names[2] = {
-    player_asset_pxtJb_01e_w_kao1, player_asset_pxtJb_01e_w_kao2,
+    player_asset_pxtJb_01e_w_kao1,
+    player_asset_pxtJb_01e_w_kao2,
 };
 
 CharacterTextureList player_plj_head_00_textures = { player_plj_head_00_textures_names, 2 };
 
 const char *player_plj_head_01_textures_names[2] = {
-    player_asset_pxtJb_02e_w_kao1, player_asset_pxtJb_02e_w_kao2,
+    player_asset_pxtJb_02e_w_kao1,
+    player_asset_pxtJb_02e_w_kao2,
 };
 
 CharacterTextureList player_plj_head_01_textures = { player_plj_head_01_textures_names, 2 };
 
 const char *player_plj_head_02_textures_names[2] = {
-    player_asset_pxtJb_03e_w_kao1, player_asset_pxtJb_03e_w_kao2,
+    player_asset_pxtJb_03e_w_kao1,
+    player_asset_pxtJb_03e_w_kao2,
 };
 
 CharacterTextureList player_plj_head_02_textures = { player_plj_head_02_textures_names, 2 };
 
 const char *player_plj_head_03_textures_names[3] = {
-    player_asset_pxtJb_04e_w_kao1, player_asset_pxtJb_04e_w_kao2, player_asset_pxtJb_04e_w_kao3,
+    player_asset_pxtJb_04e_w_kao1,
+    player_asset_pxtJb_04e_w_kao2,
+    player_asset_pxtJb_04e_w_kao3,
 };
 
 CharacterTextureList player_plj_head_03_textures = { player_plj_head_03_textures_names, 3 };
 
 const char *player_plj_head_04_textures_names[3] = {
-    player_asset_pxtJb_05e_w_kao1, player_asset_pxtJb_05e_w_kao2, player_asset_pxtJb_05e_w_kao3,
+    player_asset_pxtJb_05e_w_kao1,
+    player_asset_pxtJb_05e_w_kao2,
+    player_asset_pxtJb_05e_w_kao3,
 };
 
 CharacterTextureList player_plj_head_04_textures = { player_plj_head_04_textures_names, 3 };
 
 const char *player_plk_body_textures_names[5] = {
-    player_asset_pxtZc_01a_t_core, player_asset_pxtKb_02z_t_fuku1, player_asset_pxtKb_02z_t_fuku2, player_asset_pxtKb_02z_t_fuku3,
-    player_asset_pxtKb_02a_t_te,
+    player_asset_pxtZc_01a_t_core,  player_asset_pxtKb_02z_t_fuku1, player_asset_pxtKb_02z_t_fuku2,
+    player_asset_pxtKb_02z_t_fuku3, player_asset_pxtKb_02a_t_te,
 };
 
 CharacterTextureList player_plk_body_textures = { player_plk_body_textures_names, 5 };
 
 const char *player_plk_hair_00_textures_names[3] = {
-    player_asset_pxtKb_02z_t_cap01, player_asset_pxtKh_01z_t_hair1, player_asset_pxtKh_01z_t_hair2,
+    player_asset_pxtKb_02z_t_cap01,
+    player_asset_pxtKh_01z_t_hair1,
+    player_asset_pxtKh_01z_t_hair2,
 };
 
 CharacterTextureList player_plk_hair_00_textures = { player_plk_hair_00_textures_names, 3 };
 
 const char *player_plk_hair_01_textures_names[4] = {
-    player_asset_pxtKb_02z_t_cap02, player_asset_pxtKh_02z_t_cap02ks, player_asset_pxtKh_02z_t_cap02megane, player_asset_pxtKh_02z_t_hair1,
+    player_asset_pxtKb_02z_t_cap02,
+    player_asset_pxtKh_02z_t_cap02ks,
+    player_asset_pxtKh_02z_t_cap02megane,
+    player_asset_pxtKh_02z_t_hair1,
 };
 
 CharacterTextureList player_plk_hair_01_textures = { player_plk_hair_01_textures_names, 4 };
 
 const char *player_plk_hair_02_textures_names[2] = {
-    player_asset_pxtKb_02z_t_cap03a, player_asset_pxtKh_03z_t_hair,
+    player_asset_pxtKb_02z_t_cap03a,
+    player_asset_pxtKh_03z_t_hair,
 };
 
 CharacterTextureList player_plk_hair_02_textures = { player_plk_hair_02_textures_names, 2 };
 
 const char *player_plk_hair_03_textures_names[2] = {
-    player_asset_pxtKb_02z_t_cap04a, player_asset_pxtKh_04z_t_hair1,
+    player_asset_pxtKb_02z_t_cap04a,
+    player_asset_pxtKh_04z_t_hair1,
 };
 
 CharacterTextureList player_plk_hair_03_textures = { player_plk_hair_03_textures_names, 2 };
 
 const char *player_plk_hair_04_textures_names[3] = {
-    player_asset_pxtKb_02z_t_cap05, player_asset_pxtKh_05z_t_hair1, player_asset_pxtKh_05z_t_hair2,
+    player_asset_pxtKb_02z_t_cap05,
+    player_asset_pxtKh_05z_t_hair1,
+    player_asset_pxtKh_05z_t_hair2,
 };
 
 CharacterTextureList player_plk_hair_04_textures = { player_plk_hair_04_textures_names, 3 };
 
 const char *player_plk_hair_05_textures_names[3] = {
-    player_asset_pxtKb_02z_t_cap06a, player_asset_pxtKh_01z_t_hair2, player_asset_pxtKh_06z_t_hair1,
+    player_asset_pxtKb_02z_t_cap06a,
+    player_asset_pxtKh_01z_t_hair2,
+    player_asset_pxtKh_06z_t_hair1,
 };
 
 CharacterTextureList player_plk_hair_05_textures = { player_plk_hair_05_textures_names, 3 };
 
 const char *player_plk_hair_06_textures_names[3] = {
-    player_asset_pxtKb_02z_t_cap07a, player_asset_pxtKh_07z_t_hair1, player_asset_pxtKb_02z_t_cap07b,
+    player_asset_pxtKb_02z_t_cap07a,
+    player_asset_pxtKh_07z_t_hair1,
+    player_asset_pxtKb_02z_t_cap07b,
 };
 
 CharacterTextureList player_plk_hair_06_textures = { player_plk_hair_06_textures_names, 3 };
 
 const char *player_plk_hair_07_textures_names[4] = {
-    player_asset_pxtKh_01z_t_hair2, player_asset_pxtKb_02z_t_cap07b, player_asset_pxtKh_08z_t_hair1, player_asset_pxtKh_08z_t_megane,
+    player_asset_pxtKh_01z_t_hair2,
+    player_asset_pxtKb_02z_t_cap07b,
+    player_asset_pxtKh_08z_t_hair1,
+    player_asset_pxtKh_08z_t_megane,
 };
 
 CharacterTextureList player_plk_hair_07_textures = { player_plk_hair_07_textures_names, 4 };
 
 const char *player_plk_hair_08_textures_names[3] = {
-    player_asset_pxtKb_02z_t_cap07a, player_asset_pxtKh_01z_t_hair1, player_asset_pxtKh_01z_t_hair2,
+    player_asset_pxtKb_02z_t_cap07a,
+    player_asset_pxtKh_01z_t_hair1,
+    player_asset_pxtKh_01z_t_hair2,
 };
 
 CharacterTextureList player_plk_hair_08_textures = { player_plk_hair_08_textures_names, 3 };
 
 const char *player_plk_hair_09_textures_names[3] = {
-    player_asset_pxtKb_02z_t_cap03a, player_asset_pxtKh_08z_t_hair1, player_asset_pxtKh_10z_t_hair1,
+    player_asset_pxtKb_02z_t_cap03a,
+    player_asset_pxtKh_08z_t_hair1,
+    player_asset_pxtKh_10z_t_hair1,
 };
 
 CharacterTextureList player_plk_hair_09_textures = { player_plk_hair_09_textures_names, 3 };
 
 const char *player_plk_head_00_textures_names[2] = {
-    player_asset_pxtKf_01b_t_kao, player_asset_pxtKf_00b_t_mimi,
+    player_asset_pxtKf_01b_t_kao,
+    player_asset_pxtKf_00b_t_mimi,
 };
 
 CharacterTextureList player_plk_head_00_textures = { player_plk_head_00_textures_names, 2 };
 
 const char *player_pll_body_textures_names[4] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtLb_04z_t_kosi, player_asset_pxtLb_04a_t_fuku2, player_asset_pxtLb_04a_t_fuku1,
+    player_asset_pxtZc_01g_t_core,
+    player_asset_pxtLb_04z_t_kosi,
+    player_asset_pxtLb_04a_t_fuku2,
+    player_asset_pxtLb_04a_t_fuku1,
 };
 
 CharacterTextureList player_pll_body_textures = { player_pll_body_textures_names, 4 };
 
 const char *player_pll_hair_00_textures_names[3] = {
-    player_asset_pxtLh_01z_hair1, player_asset_pxtLh_01z_hair2, player_asset_pxtLb_04z_t_cap01,
+    player_asset_pxtLh_01z_hair1,
+    player_asset_pxtLh_01z_hair2,
+    player_asset_pxtLb_04z_t_cap01,
 };
 
 CharacterTextureList player_pll_hair_00_textures = { player_pll_hair_00_textures_names, 3 };
 
 const char *player_pll_hair_01_textures_names[3] = {
-    player_asset_pxtLh_02z_t_hair1, player_asset_pxtLh_02z_t_hair2, player_asset_pxtLb_04z_t_cap01,
+    player_asset_pxtLh_02z_t_hair1,
+    player_asset_pxtLh_02z_t_hair2,
+    player_asset_pxtLb_04z_t_cap01,
 };
 
 CharacterTextureList player_pll_hair_01_textures = { player_pll_hair_01_textures_names, 3 };
 
 const char *player_pll_hair_02_textures_names[2] = {
-    player_asset_pxtLh_03z_t_hair1, player_asset_pxtLh_03z_t_kazari,
+    player_asset_pxtLh_03z_t_hair1,
+    player_asset_pxtLh_03z_t_kazari,
 };
 
 CharacterTextureList player_pll_hair_02_textures = { player_pll_hair_02_textures_names, 2 };
 
 const char *player_pll_hair_03_textures_names[2] = {
-    player_asset_pxtLb_04z_t_cap04a, player_asset_pxtLh_04z_t_hair1,
+    player_asset_pxtLb_04z_t_cap04a,
+    player_asset_pxtLh_04z_t_hair1,
 };
 
 CharacterTextureList player_pll_hair_03_textures = { player_pll_hair_03_textures_names, 2 };
 
 const char *player_pll_hair_04_textures_names[3] = {
-    player_asset_pxtLb_04z_t_cap04a, player_asset_pxtLh_05z_t_hair1, player_asset_pxtLh_05z_t_hair2,
+    player_asset_pxtLb_04z_t_cap04a,
+    player_asset_pxtLh_05z_t_hair1,
+    player_asset_pxtLh_05z_t_hair2,
 };
 
 CharacterTextureList player_pll_hair_04_textures = { player_pll_hair_04_textures_names, 3 };
 
 const char *player_pll_hair_05_textures_names[2] = {
-    player_asset_pxtLb_04z_t_cap06, player_asset_pxtLh_06z_t_hair1,
+    player_asset_pxtLb_04z_t_cap06,
+    player_asset_pxtLh_06z_t_hair1,
 };
 
 CharacterTextureList player_pll_hair_05_textures = { player_pll_hair_05_textures_names, 2 };
 
 const char *player_pll_hair_06_textures_names[3] = {
-    player_asset_pxtLb_04z_t_cap06, player_asset_pxtLh_05z_t_hair2, player_asset_pxtLh_07z_t_hair1,
+    player_asset_pxtLb_04z_t_cap06,
+    player_asset_pxtLh_05z_t_hair2,
+    player_asset_pxtLh_07z_t_hair1,
 };
 
 CharacterTextureList player_pll_hair_06_textures = { player_pll_hair_06_textures_names, 3 };
 
 const char *player_pll_hair_07_textures_names[3] = {
-    player_asset_pxtLb_04z_t_cap08, player_asset_pxtLb_04z_t_cap08megane, player_asset_pxtLh_08z_t_hair1,
+    player_asset_pxtLb_04z_t_cap08,
+    player_asset_pxtLb_04z_t_cap08megane,
+    player_asset_pxtLh_08z_t_hair1,
 };
 
 CharacterTextureList player_pll_hair_07_textures = { player_pll_hair_07_textures_names, 3 };
 
 const char *player_pll_hair_08_textures_names[3] = {
-    player_asset_pxtLb_04z_t_cap09, player_asset_pxtLh_05z_t_hair2, player_asset_pxtLh_09z_t_hair1,
+    player_asset_pxtLb_04z_t_cap09,
+    player_asset_pxtLh_05z_t_hair2,
+    player_asset_pxtLh_09z_t_hair1,
 };
 
 CharacterTextureList player_pll_hair_08_textures = { player_pll_hair_08_textures_names, 3 };
 
 const char *player_pll_hair_09_textures_names[2] = {
-    player_asset_pxtLh_10z_t_hair1, player_asset_pxtLb_04z_t_cap10,
+    player_asset_pxtLh_10z_t_hair1,
+    player_asset_pxtLb_04z_t_cap10,
 };
 
 CharacterTextureList player_pll_hair_09_textures = { player_pll_hair_09_textures_names, 2 };
@@ -6108,13 +6589,19 @@ CharacterTextureList player_pll_hair_09_textures = { player_pll_hair_09_textures
 CharacterTextureList player_pll_head_00_textures = { player_pll_head_00_textures_names, 1 };
 
 const char *player_pls_body_textures_names[4] = {
-    player_asset_pxtZc_01a_t_core, player_asset_pxtSb_00z_t_body2, player_asset_pxtSb_00z_t_body3, player_asset_pxtSb_00z_t_body1,
+    player_asset_pxtZc_01a_t_core,
+    player_asset_pxtSb_00z_t_body2,
+    player_asset_pxtSb_00z_t_body3,
+    player_asset_pxtSb_00z_t_body1,
 };
 
 CharacterTextureList player_pls_body_textures = { player_pls_body_textures_names, 4 };
 
 const char *player_pls_hair_00_textures_names[4] = {
-    player_asset_pxtSb_00z_t_body1, player_asset_pxtSb_00z_t_body2, player_asset_pxtSb_00z_t_body3, player_asset_pxtSh_00z_t_hair,
+    player_asset_pxtSb_00z_t_body1,
+    player_asset_pxtSb_00z_t_body2,
+    player_asset_pxtSb_00z_t_body3,
+    player_asset_pxtSh_00z_t_hair,
 };
 
 CharacterTextureList player_pls_hair_00_textures = { player_pls_hair_00_textures_names, 4 };
@@ -6122,73 +6609,90 @@ CharacterTextureList player_pls_hair_00_textures = { player_pls_hair_00_textures
 CharacterTextureList player_pls_head_00_textures = { player_pls_head_00_textures_names, 1 };
 
 const char *player_plt_body_textures_names[4] = {
-    player_asset_pxtZc_01j_t_core, player_asset_pxtTb_00z_t_body2, player_asset_pxtTb_00z_t_body3, player_asset_pxtTb_00z_t_body1,
+    player_asset_pxtZc_01j_t_core,
+    player_asset_pxtTb_00z_t_body2,
+    player_asset_pxtTb_00z_t_body3,
+    player_asset_pxtTb_00z_t_body1,
 };
 
 CharacterTextureList player_plt_body_textures = { player_plt_body_textures_names, 4 };
 
 const char *player_plt_hair_00_textures_names[4] = {
-    player_asset_pxtTb_00z_t_body1, player_asset_pxtTb_00z_t_body2, player_asset_pxtTb_00z_t_body3, player_asset_pxtTh_00z_t_hair,
+    player_asset_pxtTb_00z_t_body1,
+    player_asset_pxtTb_00z_t_body2,
+    player_asset_pxtTb_00z_t_body3,
+    player_asset_pxtTh_00z_t_hair,
 };
 
 CharacterTextureList player_plt_hair_00_textures = { player_plt_hair_00_textures_names, 4 };
 
 const char *player_plt_head_00_textures_names[2] = {
-    player_asset_pxtTf_00z_t_eye, player_asset_pxtTf_00z_t_kao,
+    player_asset_pxtTf_00z_t_eye,
+    player_asset_pxtTf_00z_t_kao,
 };
 
 CharacterTextureList player_plt_head_00_textures = { player_plt_head_00_textures_names, 2 };
 
 const char *player_plu_body_textures_names[2] = {
-    player_asset_pxtZc_01j_t_core, player_asset_pxtUb_00z_t_body,
+    player_asset_pxtZc_01j_t_core,
+    player_asset_pxtUb_00z_t_body,
 };
 
 CharacterTextureList player_plu_body_textures = { player_plu_body_textures_names, 2 };
 
 const char *player_plu_head_00_textures_names[2] = {
-    player_asset_pxtUh_00z_t_eyes, player_asset_pxtUh_00z_t_head,
+    player_asset_pxtUh_00z_t_eyes,
+    player_asset_pxtUh_00z_t_head,
 };
 
 CharacterTextureList player_plu_head_00_textures = { player_plu_head_00_textures_names, 2 };
 
 const char *player_plv_body_textures_names[2] = {
-    player_asset_pxtZc_01j_t_core, player_asset_pxtVb_00z_t_body,
+    player_asset_pxtZc_01j_t_core,
+    player_asset_pxtVb_00z_t_body,
 };
 
 CharacterTextureList player_plv_body_textures = { player_plv_body_textures_names, 2 };
 
 const char *player_plv_head_00_textures_names[2] = {
-    player_asset_pxtVh_00z_t_eyes, player_asset_pxtVh_00z_t_head,
+    player_asset_pxtVh_00z_t_eyes,
+    player_asset_pxtVh_00z_t_head,
 };
 
 CharacterTextureList player_plv_head_00_textures = { player_plv_head_00_textures_names, 2 };
 
 const char *player_plw_body_textures_names[2] = {
-    player_asset_pxtZc_01j_t_core, player_asset_pxtWb_00z_t_body,
+    player_asset_pxtZc_01j_t_core,
+    player_asset_pxtWb_00z_t_body,
 };
 
 CharacterTextureList player_plw_body_textures = { player_plw_body_textures_names, 2 };
 
 const char *player_plw_head_00_textures_names[2] = {
-    player_asset_pxtWh_00z_t_eyes, player_asset_pxtWh_00z_t_head,
+    player_asset_pxtWh_00z_t_eyes,
+    player_asset_pxtWh_00z_t_head,
 };
 
 CharacterTextureList player_plw_head_00_textures = { player_plw_head_00_textures_names, 2 };
 
 const char *player_plx_body_textures_names[2] = {
-    player_asset_pxtZc_01j_t_core, player_asset_pxtXb_00z_t_body,
+    player_asset_pxtZc_01j_t_core,
+    player_asset_pxtXb_00z_t_body,
 };
 
 CharacterTextureList player_plx_body_textures = { player_plx_body_textures_names, 2 };
 
 const char *player_plx_head_00_textures_names[2] = {
-    player_asset_pxtXf_00z_t_kao, player_asset_pxtXh_00z_t_hair,
+    player_asset_pxtXf_00z_t_kao,
+    player_asset_pxtXh_00z_t_hair,
 };
 
 CharacterTextureList player_plx_head_00_textures = { player_plx_head_00_textures_names, 2 };
 
 const char *player_ply_body_textures_names[3] = {
-    player_asset_pxtZc_01g_t_core, player_asset_pxtYb_00z_t_fuku1, player_asset_pxtYb_00z_t_fuku2,
+    player_asset_pxtZc_01g_t_core,
+    player_asset_pxtYb_00z_t_fuku1,
+    player_asset_pxtYb_00z_t_fuku2,
 };
 
 CharacterTextureList player_ply_body_textures = { player_ply_body_textures_names, 3 };
@@ -6232,15 +6736,14 @@ const char *player_pla_hair_model_names[10] = {
 };
 
 const char *player_pla_cap_model_names[10] = {
-    0, 0, 0, 0,
-    0, 0, player_asset_plAcap06_nj, 0,
-    0, 0,
+    0, 0, 0, 0, 0, 0, player_asset_plAcap06_nj, 0, 0, 0,
 };
 
 CharacterTextureList *player_pla_hair_texture_lists[10] = {
-    &player_pla_hair_00_textures, &player_pla_hair_01_textures, &player_pla_hair_02_textures, &player_pla_hair_03_textures,
-    &player_pla_hair_04_textures, &player_pla_hair_05_textures, &player_pla_hair_06_textures, &player_pla_hair_07_textures,
-    &player_pla_hair_08_textures, &player_pla_hair_09_textures,
+    &player_pla_hair_00_textures, &player_pla_hair_01_textures, &player_pla_hair_02_textures,
+    &player_pla_hair_03_textures, &player_pla_hair_04_textures, &player_pla_hair_05_textures,
+    &player_pla_hair_06_textures, &player_pla_hair_07_textures, &player_pla_hair_08_textures,
+    &player_pla_hair_09_textures,
 };
 
 const char *player_plb_hair_model_names[10] = {
@@ -6250,19 +6753,20 @@ const char *player_plb_hair_model_names[10] = {
 };
 
 CharacterTextureList *player_plb_hair_texture_lists[10] = {
-    &player_plb_hair_00_textures, &player_plb_hair_01_textures, &player_plb_hair_02_textures, &player_plb_hair_03_textures,
-    &player_plb_hair_04_textures, &player_plb_hair_05_textures, &player_plb_hair_06_textures, &player_plb_hair_07_textures,
-    &player_plb_hair_08_textures, &player_plb_hair_09_textures,
+    &player_plb_hair_00_textures, &player_plb_hair_01_textures, &player_plb_hair_02_textures,
+    &player_plb_hair_03_textures, &player_plb_hair_04_textures, &player_plb_hair_05_textures,
+    &player_plb_hair_06_textures, &player_plb_hair_07_textures, &player_plb_hair_08_textures,
+    &player_plb_hair_09_textures,
 };
 
 const char *player_plc_head_model_names[5] = {
-    player_asset_plChed00_nj, player_asset_plChed01_nj, player_asset_plChed02_nj, player_asset_plChed03_nj,
-    player_asset_plChed04_nj,
+    player_asset_plChed00_nj, player_asset_plChed01_nj, player_asset_plChed02_nj,
+    player_asset_plChed03_nj, player_asset_plChed04_nj,
 };
 
 CharacterTextureList *player_plc_head_texture_lists[5] = {
-    &player_plc_head_00_textures, &player_plc_head_01_textures, &player_plc_head_02_textures, &player_plc_head_03_textures,
-    &player_plc_head_04_textures,
+    &player_plc_head_00_textures, &player_plc_head_01_textures, &player_plc_head_02_textures,
+    &player_plc_head_03_textures, &player_plc_head_04_textures,
 };
 
 const char *player_pld_hair_model_names[10] = {
@@ -6278,29 +6782,30 @@ const char *player_pld_cap_model_names[10] = {
 };
 
 CharacterTextureList *player_pld_hair_texture_lists[10] = {
-    &player_pld_hair_00_textures, &player_pld_hair_01_textures, &player_pld_hair_02_textures, &player_pld_hair_03_textures,
-    &player_pld_hair_04_textures, &player_pld_hair_05_textures, &player_pld_hair_06_textures, &player_pld_hair_07_textures,
-    &player_pld_hair_08_textures, &player_pld_hair_09_textures,
+    &player_pld_hair_00_textures, &player_pld_hair_01_textures, &player_pld_hair_02_textures,
+    &player_pld_hair_03_textures, &player_pld_hair_04_textures, &player_pld_hair_05_textures,
+    &player_pld_hair_06_textures, &player_pld_hair_07_textures, &player_pld_hair_08_textures,
+    &player_pld_hair_09_textures,
 };
 
 const char *player_ple_head_model_names[5] = {
-    player_asset_plEhed00_nj, player_asset_plEhed01_nj, player_asset_plEhed02_nj, player_asset_plEhed03_nj,
-    player_asset_plEhed04_nj,
+    player_asset_plEhed00_nj, player_asset_plEhed01_nj, player_asset_plEhed02_nj,
+    player_asset_plEhed03_nj, player_asset_plEhed04_nj,
 };
 
 CharacterTextureList *player_ple_head_texture_lists[5] = {
-    &player_ple_head_00_textures, &player_ple_head_01_textures, &player_ple_head_02_textures, &player_ple_head_03_textures,
-    &player_ple_head_04_textures,
+    &player_ple_head_00_textures, &player_ple_head_01_textures, &player_ple_head_02_textures,
+    &player_ple_head_03_textures, &player_ple_head_04_textures,
 };
 
 const char *player_plf_head_model_names[5] = {
-    player_asset_plFhed00_nj, player_asset_plFhed01_nj, player_asset_plFhed02_nj, player_asset_plFhed03_nj,
-    player_asset_plFhed04_nj,
+    player_asset_plFhed00_nj, player_asset_plFhed01_nj, player_asset_plFhed02_nj,
+    player_asset_plFhed03_nj, player_asset_plFhed04_nj,
 };
 
 CharacterTextureList *player_plf_head_texture_lists[5] = {
-    &player_plf_head_00_textures, &player_plf_head_01_textures, &player_plf_head_02_textures, &player_plf_head_03_textures,
-    &player_plf_head_04_textures,
+    &player_plf_head_00_textures, &player_plf_head_01_textures, &player_plf_head_02_textures,
+    &player_plf_head_03_textures, &player_plf_head_04_textures,
 };
 
 const char *player_plg_hair_model_names[10] = {
@@ -6316,9 +6821,10 @@ const char *player_plg_cap_model_names[10] = {
 };
 
 CharacterTextureList *player_plg_hair_texture_lists[10] = {
-    &player_plg_hair_00_textures, &player_plg_hair_01_textures, &player_plg_hair_02_textures, &player_plg_hair_03_textures,
-    &player_plg_hair_04_textures, &player_plg_hair_05_textures, &player_plg_hair_06_textures, &player_plg_hair_07_textures,
-    &player_plg_hair_08_textures, &player_plg_hair_09_textures,
+    &player_plg_hair_00_textures, &player_plg_hair_01_textures, &player_plg_hair_02_textures,
+    &player_plg_hair_03_textures, &player_plg_hair_04_textures, &player_plg_hair_05_textures,
+    &player_plg_hair_06_textures, &player_plg_hair_07_textures, &player_plg_hair_08_textures,
+    &player_plg_hair_09_textures,
 };
 
 const char *player_plh_hair_model_names[10] = {
@@ -6334,9 +6840,10 @@ const char *player_plh_cap_model_names[10] = {
 };
 
 CharacterTextureList *player_plh_hair_texture_lists[10] = {
-    &player_plh_hair_00_textures, &player_plh_hair_01_textures, &player_plh_hair_02_textures, &player_plh_hair_03_textures,
-    &player_plh_hair_04_textures, &player_plh_hair_05_textures, &player_plh_hair_06_textures, &player_plh_hair_07_textures,
-    &player_plh_hair_08_textures, &player_plh_hair_09_textures,
+    &player_plh_hair_00_textures, &player_plh_hair_01_textures, &player_plh_hair_02_textures,
+    &player_plh_hair_03_textures, &player_plh_hair_04_textures, &player_plh_hair_05_textures,
+    &player_plh_hair_06_textures, &player_plh_hair_07_textures, &player_plh_hair_08_textures,
+    &player_plh_hair_09_textures,
 };
 
 const char *player_pli_hair_model_names[10] = {
@@ -6352,19 +6859,20 @@ const char *player_pli_cap_model_names[10] = {
 };
 
 CharacterTextureList *player_pli_hair_texture_lists[10] = {
-    &player_pli_hair_00_textures, &player_pli_hair_01_textures, &player_pli_hair_02_textures, &player_pli_hair_03_textures,
-    &player_pli_hair_04_textures, &player_pli_hair_05_textures, &player_pli_hair_06_textures, &player_pli_hair_07_textures,
-    &player_pli_hair_08_textures, &player_pli_hair_09_textures,
+    &player_pli_hair_00_textures, &player_pli_hair_01_textures, &player_pli_hair_02_textures,
+    &player_pli_hair_03_textures, &player_pli_hair_04_textures, &player_pli_hair_05_textures,
+    &player_pli_hair_06_textures, &player_pli_hair_07_textures, &player_pli_hair_08_textures,
+    &player_pli_hair_09_textures,
 };
 
 const char *player_plj_head_model_names[5] = {
-    player_asset_plJhed00_nj, player_asset_plJhed01_nj, player_asset_plJhed02_nj, player_asset_plJhed03_nj,
-    player_asset_plJhed04_nj,
+    player_asset_plJhed00_nj, player_asset_plJhed01_nj, player_asset_plJhed02_nj,
+    player_asset_plJhed03_nj, player_asset_plJhed04_nj,
 };
 
 CharacterTextureList *player_plj_head_texture_lists[5] = {
-    &player_plj_head_00_textures, &player_plj_head_01_textures, &player_plj_head_02_textures, &player_plj_head_03_textures,
-    &player_plj_head_04_textures,
+    &player_plj_head_00_textures, &player_plj_head_01_textures, &player_plj_head_02_textures,
+    &player_plj_head_03_textures, &player_plj_head_04_textures,
 };
 
 const char *player_plk_hair_model_names[10] = {
@@ -6380,9 +6888,10 @@ const char *player_plk_cap_model_names[10] = {
 };
 
 CharacterTextureList *player_plk_hair_texture_lists[10] = {
-    &player_plk_hair_00_textures, &player_plk_hair_01_textures, &player_plk_hair_02_textures, &player_plk_hair_03_textures,
-    &player_plk_hair_04_textures, &player_plk_hair_05_textures, &player_plk_hair_06_textures, &player_plk_hair_07_textures,
-    &player_plk_hair_08_textures, &player_plk_hair_09_textures,
+    &player_plk_hair_00_textures, &player_plk_hair_01_textures, &player_plk_hair_02_textures,
+    &player_plk_hair_03_textures, &player_plk_hair_04_textures, &player_plk_hair_05_textures,
+    &player_plk_hair_06_textures, &player_plk_hair_07_textures, &player_plk_hair_08_textures,
+    &player_plk_hair_09_textures,
 };
 
 const char *player_pll_hair_model_names[10] = {
@@ -6398,9 +6907,10 @@ const char *player_pll_cap_model_names[10] = {
 };
 
 CharacterTextureList *player_pll_hair_texture_lists[10] = {
-    &player_pll_hair_00_textures, &player_pll_hair_01_textures, &player_pll_hair_02_textures, &player_pll_hair_03_textures,
-    &player_pll_hair_04_textures, &player_pll_hair_05_textures, &player_pll_hair_06_textures, &player_pll_hair_07_textures,
-    &player_pll_hair_08_textures, &player_pll_hair_09_textures,
+    &player_pll_hair_00_textures, &player_pll_hair_01_textures, &player_pll_hair_02_textures,
+    &player_pll_hair_03_textures, &player_pll_hair_04_textures, &player_pll_hair_05_textures,
+    &player_pll_hair_06_textures, &player_pll_hair_07_textures, &player_pll_hair_08_textures,
+    &player_pll_hair_09_textures,
 };
 
 // clang-format off

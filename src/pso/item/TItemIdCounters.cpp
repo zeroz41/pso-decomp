@@ -109,7 +109,7 @@ u32 advance_item_id_counter(u16 client) {
     return reinterpret_cast<u32 *>(item_sync_counter_table)[client]++;
 }
 
-void handle_6x62(void) {  }
+void handle_6x62(void) {}
 
 void add_item_condition(s16 floor, f32 x, f32 z, s16 room, TItemData *item) {
     FloorItem entry;
@@ -171,23 +171,22 @@ void handle_6x60_standard_drop_item_request(G_StandardDropItemRequest_PC_V3_BB_6
 void handle_box_drop_directive(G_SpecializableItemDropRequest_6xA2 *request);
 
 void handle_6xA2_specializable_item_drop_request(G_SpecializableItemDropRequest_6xA2 *request) {
-    const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended =
-        request->__base_G_StandardDropItemRequest_PC_V3_BB_6x60;
+    const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = request->__base_G_StandardDropItemRequest_PC_V3_BB_6x60;
     const G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
     s8 rt_index;
     request->bswap();
     rt_index = static_cast<s8>(drop.rt_index);
     if (rt_index == RT_INDEX_BOX) {
         if (drop.ignore_def != 0) {
-            drop_item_from_source(drop.entity_index, drop.floor, drop.room, extended.effective_area,
-                                         drop.pos.x, drop.pos.z);
+            drop_item_from_source(drop.entity_index, drop.floor, drop.room, extended.effective_area, drop.pos.x,
+                                  drop.pos.z);
             return;
         }
         handle_box_drop_directive(request);
         return;
     }
-    process_enemy_drop_request(rt_index, drop.entity_index, drop.floor, drop.room, extended.effective_area,
-                               drop.pos.x, drop.pos.z);
+    process_enemy_drop_request(rt_index, drop.entity_index, drop.floor, drop.room, extended.effective_area, drop.pos.x,
+                               drop.pos.z);
 }
 
 void process_enemy_drop_request(s32 rt_index, s16 source, int client, s16 room, int slot, f32 x, f32 z) {
@@ -270,8 +269,7 @@ void handle_6x5C_destroy_floor_item(G_DestroyFloorItem_6x5C *destroy) {
 }
 
 void handle_box_drop_directive(G_SpecializableItemDropRequest_6xA2 *request) {
-    const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended =
-        request->__base_G_StandardDropItemRequest_PC_V3_BB_6x60;
+    const G_StandardDropItemRequest_PC_V3_BB_6x60 &extended = request->__base_G_StandardDropItemRequest_PC_V3_BB_6x60;
     const G_StandardDropItemRequest_DC_6x60 &drop = extended.__base_G_StandardDropItemRequest_DC_6x60;
     ObjectSetData set;
     TItemData item;

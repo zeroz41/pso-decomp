@@ -11,6 +11,7 @@ public:
     virtual void render();
     virtual s32 is_selected();
     void draw_occupation();
+
 public:
     static TChCrTagOccupation *create(s32 index);
     static void create_all();

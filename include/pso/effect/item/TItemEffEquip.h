@@ -16,11 +16,12 @@ public:
     virtual Vec *get_center();
     virtual void run_task();
 
-    u16 client_id;  // the player it follows (get_player_by_client_id)
+    u16 client_id; // the player it follows (get_player_by_client_id)
     u8 pad_AE[0x2];
-    s32 node;       // the player's animation node
+    s32 node; // the player's animation node
     CollisionBody body;
 };
+
 LAYOUT_ASSERT(TItemEffEquipAnchor_size, sizeof(TItemEffEquipAnchor) == 0xE0);
 
 // The effect TItemWeapon::on_equip starts at a player's node: a particle effect
@@ -43,8 +44,9 @@ public:
 
     TItemEffEquipAnchor *anchor;
     TParticleCtrl *particle;
-    s32 next_particle_id;  // spawned by release_effect, -1 for none
+    s32 next_particle_id; // spawned by release_effect, -1 for none
 };
+
 LAYOUT_ASSERT(TItemEffEquip_size, sizeof(TItemEffEquip) == 0x28);
 LAYOUT_ASSERT(TItemEffEquip_attachment_offset, offsetof(TItemEffEquip, anchor) == 0x1c);
 LAYOUT_ASSERT(TItemEffEquip_effect_offset, offsetof(TItemEffEquip, particle) == 0x20);

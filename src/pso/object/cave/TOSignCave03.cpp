@@ -12,8 +12,8 @@
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixReflect.h>
 
-const char *bm_fs_obj_dokanban03_model_names[] = {"fs_obj_dokanban03.gj", NULL};
-const char *bm_fs_obj_dokanban03_motion_names[] = {NULL};
+const char *bm_fs_obj_dokanban03_model_names[] = { "fs_obj_dokanban03.gj", NULL };
+const char *bm_fs_obj_dokanban03_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_dokanban03_resource_descriptor = {
     "bm_fs_obj_dokanban03.bml", bm_fs_obj_dokanban03_model_names, bm_fs_obj_dokanban03_motion_names, 1, 0,
 };

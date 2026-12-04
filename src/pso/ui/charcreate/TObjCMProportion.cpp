@@ -25,23 +25,27 @@ s32 TChCrEffCtrlPl::get_clamped_player_index() {
     }
     return index;
 }
-int should_show_controller_plate() { return is_multi_chr_select_slot_chosen(); }
+
+int should_show_controller_plate() {
+    return is_multi_chr_select_slot_chosen();
+}
 
 __declspec(section ".rodata") CreationInputState default_creation_input_state = { 0 };
 
-static s32 cm_proportion_pad_button_masks[4] = {0x10, 0x20, 0x40, 0x80};
-static s32 creation_direction_priority_masks[4] = {0x10, 0x20, 0x40, 0x80};
+static s32 cm_proportion_pad_button_masks[4] = { 0x10, 0x20, 0x40, 0x80 };
+static s32 creation_direction_priority_masks[4] = { 0x10, 0x20, 0x40, 0x80 };
 CreationInputState creation_input_state;
 
 s32 creation_direction_repeated(s32 mask) {
-    return (u8) ((creation_input_state.repeated_buttons & mask) != 0);
+    return (u8)((creation_input_state.repeated_buttons & mask) != 0);
 }
 
 f32 TObjCMProportion::get_ratio() {
-    return (f32) get_creation_pad()->trigR / 255.0f;
+    return (f32)get_creation_pad()->trigR / 255.0f;
 }
+
 f32 TObjCMProportion::get_right_trigger_ratio() {
-    return (f32) get_creation_pad()->trigL / 255.0f;
+    return (f32)get_creation_pad()->trigL / 255.0f;
 }
 
 void get_creation_pad_stick(s32 *angle, f32 *magnitude) {
@@ -69,11 +73,13 @@ void get_creation_pad_stick(s32 *angle, f32 *magnitude) {
 }
 
 s32 creation_buttons_held(s32 mask) {
-    return (u8) ((creation_input_state.held_buttons & mask) != 0);
+    return (u8)((creation_input_state.held_buttons & mask) != 0);
 }
+
 s32 creation_buttons_pressed(s32 mask) {
-    return (u8) ((creation_input_state.pressed_buttons & mask) != 0);
+    return (u8)((creation_input_state.pressed_buttons & mask) != 0);
 }
+
 void update_creation_direction_repeat(void) {
     s32 held;
     s32 rest;
@@ -103,6 +109,7 @@ void update_creation_direction_repeat(void) {
     creation_input_state.repeated_buttons = creation_input_state.repeat_direction;
     creation_input_state.repeat_frames = 0;
 }
+
 void TObjCMProportion::poll_pad_buttons() {
     s32 old;
     s32 i;
@@ -139,7 +146,10 @@ __declspec(section ".sdata2") extern const f32 creation_stick_range = 115.2f;
 __declspec(section ".sdata2") extern const f32 creation_stick_dead_zone = 0.1f;
 __declspec(section ".sdata2") extern const f32 creation_stick_zero = 0.0f;
 
-void TChCrCharSelect::reset_proportions() { TObjCMProportion::poll_pad_buttons(); update_creation_direction_repeat(); }
+void TChCrCharSelect::reset_proportions() {
+    TObjCMProportion::poll_pad_buttons();
+    update_creation_direction_repeat();
+}
 
 void reset_creation_input_state() {
     copy_creation_input_state(&creation_input_state, &default_creation_input_state);

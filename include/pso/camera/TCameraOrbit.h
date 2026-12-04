@@ -22,6 +22,7 @@ public:
     ControllerInputContext *pad;
     f32 distance; // from player 0, 15 to 1000
 };
+
 LAYOUT_ASSERT(TCameraOrbit_size, sizeof(TCameraOrbit) == 0x74);
 
 #endif

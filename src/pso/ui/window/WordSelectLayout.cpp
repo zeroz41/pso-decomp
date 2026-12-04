@@ -21,7 +21,7 @@ extern const f32 word_row_strip_v = 199.0f;
 extern const f32 word_row_strip2_v = 219.0f;
 extern const f32 mode_texel_scale = 0.015625f;
 extern const f32 mode_row_texture_height = 18.0f;
-extern const s32 window_dd_tween_ticks = 6; // tween_ticks given to every word select window
+extern const s32 window_dd_tween_ticks = 6;     // tween_ticks given to every word select window
 extern const f32 window_dd_visible_rows = 6.0f; // rows of a word page (TWindowDD_WS_Word::create)
 extern const f32 window_dd_frame_margin = 4.0f; // inset of the text inside a word select frame
 extern const f32 window_dd_frame_margin_y = 0.0f;
@@ -81,15 +81,18 @@ extern const f32 word_cursor_depth = 50037.0f;
 extern const f32 mode_window_depth = 50040.0f;
 
 s32 TWindowDD_check_input_mask(void *input_context, s32 mask) {
-  return test_pressed_buttons_packed(&controller_input_state.controllers[0], mask) | test_controller_flag_4c_color(&controller_input_state.keyboard, mask);
+    return test_pressed_buttons_packed(&controller_input_state.controllers[0], mask) |
+           test_controller_flag_4c_color(&controller_input_state.keyboard, mask);
 }
 
 #pragma push
 #pragma opt_dead_assignments off
 
 s32 TWindowDD::apply_both_choices(void *unused, s32 buttons) {
-  return test_buttons_press_or_repeat(&controller_input_state.controllers[0], buttons, 6, 1) | test_buttons_press_or_repeat(&controller_input_state.keyboard, buttons, 6, 1);
+    return test_buttons_press_or_repeat(&controller_input_state.controllers[0], buttons, 6, 1) |
+           test_buttons_press_or_repeat(&controller_input_state.keyboard, buttons, 6, 1);
 }
+
 #pragma pop
 
 void fill_window_point_table(NJS_POINT2 *points, f32 x, f32 y, f32 width) {

@@ -15,8 +15,7 @@
 
 const char *TAdPlyChrSelPlateGC::name = "TAdPlyChrSelPlateGC";
 
-TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, const ChrSelPlateLayout *layout)
-    : TObject(parent) {
+TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, const ChrSelPlateLayout *layout) : TObject(parent) {
     SelectionPlateInit *state = reinterpret_cast<SelectionPlateInit *>(this);
     s32 i;
     // Keep the initial name store before the settings read in the retail instruction order.
@@ -82,6 +81,7 @@ void TAdPlyChrSelPlateGC::run_task() {
         }
     }
 }
+
 #pragma pop
 
 void TAdPlyChrSelPlateGC::push_plate_position(const CharacterSlotPosition *position) {
@@ -163,4 +163,5 @@ void draw_selection_plate(TAdPlyChrSelPlateGC *plate, NJS_POINT2 *pos, NJS_COLOR
     copy4(&fan.col[3], &color);
     draw_polygon_2d(&fan, 4, 7, FUSED_MUL_ADD(0.001f, (f32)depth, -30.0f));
 }
+
 #pragma pop

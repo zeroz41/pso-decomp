@@ -14,7 +14,7 @@ s32 (*mwPlyCalcWorkCprmSfd_hook)(MwsfdCrePrm *);
 MwsfdPly *(*mwPlyCreateSofdec_hook)(MwsfdCrePrm *);
 s32 (*mwPlyGetCurFrm_hook)(MwsfdPly *, MovieFrameInfo *);
 s32 (*mwPlyRelCurFrm_hook)(MwsfdPly *);
-void (*lbl_805D6B40)();  // calls the VIWaitForRetrace wrapper, no arguments
+void (*lbl_805D6B40)(); // calls the VIWaitForRetrace wrapper, no arguments
 void (*mwPlySetAudioCh_hook)();
 void (*mwPlySetAudioSw_hook)();
 void (*mwPlyIsNextFrmReady_hook)();
@@ -28,7 +28,7 @@ void (*mwPlyGetNumSkipDisp_hook)();
 void (*mwPlyGetNumSkipEmptyB_hook)();
 void (*mwPlyGetNumTotalDec_hook)();
 void (*mwPlyGetNumDecPool_hook)();
-void (*lbl_805D6B78)();  // returns a Bool from field +0x28 of a module-global work struct
+void (*lbl_805D6B78)(); // returns a Bool from field +0x28 of a module-global work struct
 void (*mwPlySetSyncMode_hook)();
 void (*mwPlySetFrmSync_hook)();
 void (*mwPlySetBpicSkip_hook)();
@@ -51,17 +51,17 @@ s32 (*mwPlyFxSetOutBufSize_hook)(MwsfdPly *, s32, s32);
 void (*mwPlyFxGetOutBufSize_hook)();
 void (*mwPlyFxSetCompoMode_hook)();
 void (*mwPlyFxGetCompoMode_hook)();
-void (*lbl_805D6BD4)();  // sets two ints and a switch on an SFX sub-handle; the next hook reads them back
-void (*lbl_805D6BD8)();  // reads back the two ints and switch the previous hook sets
+void (*lbl_805D6BD4)(); // sets two ints and a switch on an SFX sub-handle; the next hook reads them back
+void (*lbl_805D6BD8)(); // reads back the two ints and switch the previous hook sets
 void (*mwPlyFxCnvFrmZ16_hook)();
 void (*mwPlyFxCnvFrmZ32_hook)();
 void (*mwPlyFxSetZclip_hook)();
 void (*mwPlyFxGetZclip_hook)();
-void (*lbl_805D6BEC)();  // forwards its arguments to a leaf routine (rel s1+0x38F48)
+void (*lbl_805D6BEC)(); // forwards its arguments to a leaf routine (rel s1+0x38F48)
 void (*mwPlyCnvFrm_hook)();
-void (*lbl_805D6BF4)(u32, s32, s32, MovieFramePlanes *);  // fills a frame plane/size record from a frame
-void (*lbl_805D6BF8)();  // frame plane helper, then the leaf converter at rel s1+0x3899C
-void (*lbl_805D6BFC)();  // frame plane helper, then the leaf converter at rel s1+0x38708
+void (*lbl_805D6BF4)(u32, s32, s32, MovieFramePlanes *); // fills a frame plane/size record from a frame
+void (*lbl_805D6BF8)(); // frame plane helper, then the leaf converter at rel s1+0x3899C
+void (*lbl_805D6BFC)(); // frame plane helper, then the leaf converter at rel s1+0x38708
 void (*mwPlyGetAdxtHn_hook)();
 void (*mwPlyGetInputSj_hook)();
 void (*mwPlyGetSfdHn_hook)();

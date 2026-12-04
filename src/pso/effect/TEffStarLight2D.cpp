@@ -17,7 +17,7 @@ extern const char TEffStarLight2D_class_name[] = "TEffStarLight2D";
 const char *TEffStarLightChild::class_name = TEffStarLightChild_class_name;
 const char *TEffStarLight2D::class_name = TEffStarLight2D_class_name;
 
-__declspec(section ".rodata") NJS_ARGB star_light_2d_base_color = {0.5f, 1.0f, 1.0f, 1.0f};
+__declspec(section ".rodata") NJS_ARGB star_light_2d_base_color = { 0.5f, 1.0f, 1.0f, 1.0f };
 
 TEffStarLightChild::TEffStarLightChild(ColorLineVertex *from, ColorLineVertex *to, TObject *parent, f32 width,
                                        f32 speed)
@@ -90,7 +90,7 @@ void TEffStarLightChild::run_task() {
     }
 }
 
-void TEffStarLightChild::render() {  }
+void TEffStarLightChild::render() {}
 
 #pragma push
 #pragma opt_common_subs off
@@ -122,7 +122,9 @@ void StarLightParameters::copy_from(StarLightParameters *source) {
     alpha_step = source->alpha_step;
 }
 
-void TEffStarLight2D::set_parameters(StarLightParameters *source) { parameters.copy_from(source); }
+void TEffStarLight2D::set_parameters(StarLightParameters *source) {
+    parameters.copy_from(source);
+}
 
 void TEffStarLight2D::run_task() {
     ColorLineVertex screen;
@@ -162,8 +164,7 @@ void TEffStarLight2D::render() {
     for (child = (TEffStarLightChild *)m_down; child != NULL; child = (TEffStarLightChild *)child->m_next) {
         if (child != NULL && child->m_next != NULL) {
             next = (TEffStarLightChild *)child->m_next;
-            if (child->all_parents_unqueued_for_destruction() &&
-                next->all_parents_unqueued_for_destruction()) {
+            if (child->all_parents_unqueued_for_destruction() && next->all_parents_unqueued_for_destruction()) {
                 draw_segment(&child->edges[0], &child->edges[1], &next->edges[1], &next->edges[0], index);
                 index++;
             }
@@ -175,8 +176,8 @@ void TEffStarLight2D::render() {
 #pragma push
 #pragma opt_common_subs off
 
-void TEffStarLight2D::draw_segment(ColorLineVertex *a, ColorLineVertex *b,
-                                 ColorLineVertex *c, ColorLineVertex *d, s32 index) {
+void TEffStarLight2D::draw_segment(ColorLineVertex *a, ColorLineVertex *b, ColorLineVertex *c, ColorLineVertex *d,
+                                   s32 index) {
     ColorLineVertex vertices[4];
     ColorLineList polygon;
     u32 colors[4];
@@ -186,10 +187,8 @@ void TEffStarLight2D::draw_segment(ColorLineVertex *a, ColorLineVertex *b,
     f32 step = parameters.alpha_step;
     f32 start_alpha = __fmadds((f32)index, step, (f32)alpha);
     f32 end_alpha = __fmadds(index + 1, step, (f32)alpha);
-    f32 clamped_start = start_alpha < 0.0f ? 0.0f
-        : start_alpha < 255.0f ? start_alpha : 255.0f;
-    f32 clamped_end = end_alpha < 0.0f ? 0.0f
-        : end_alpha < 255.0f ? end_alpha : 255.0f;
+    f32 clamped_start = start_alpha < 0.0f ? 0.0f : start_alpha < 255.0f ? start_alpha : 255.0f;
+    f32 clamped_end = end_alpha < 0.0f ? 0.0f : end_alpha < 255.0f ? end_alpha : 255.0f;
     if (parameters.blend_mode == 0) {
         set_additive_blend();
     }
@@ -222,6 +221,7 @@ void TEffStarLight2D::draw_segment(ColorLineVertex *a, ColorLineVertex *b,
     polygon.colors[3] = end_color.packed;
     polygon.draw_strip_swap_color(4, 7, -15.0f);
 }
+
 #pragma pop
 
 void TEffStarLight2D::copy_position(const Vec *source) {

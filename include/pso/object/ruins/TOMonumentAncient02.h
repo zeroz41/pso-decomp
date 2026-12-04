@@ -14,13 +14,13 @@ struct TOMonumentAncient02 : public TObjMapObject {
     virtual ~TOMonumentAncient02();
     virtual void apply_saved_state(QuestObjectEntry *, s32);
     virtual void interact(u16 client);
-    s32 activated;  // 1 once its story flag is set: it shakes and its light pulses
-    s32 brightening;  // 1 while the light brightens
-    u32 story_flag;  // the story flag it waits for
-    u32 sound_id;  // the sound it loops once active
+    s32 activated;         // 1 once its story flag is set: it shakes and its light pulses
+    s32 brightening;       // 1 while the light brightens
+    u32 story_flag;        // the story flag it waits for
+    u32 sound_id;          // the sound it loops once active
     NJS_ARGB light_color;  // the light's constant material colour
-    TParticleCtrl *effect;  // its particle effect
-    s32 in_view;  // 1 while update_object_view_visibility sees it
+    TParticleCtrl *effect; // its particle effect
+    s32 in_view;           // 1 while update_object_view_visibility sees it
     virtual void run_task();
     virtual void render();
     static void *create(ObjectSetData *set_data);

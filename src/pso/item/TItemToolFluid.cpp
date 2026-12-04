@@ -21,7 +21,7 @@ void TItemToolFluid::apply_use_effect() {
     s16 stat_value;
 
     stat_value = 0;
-    switch ((s32) this->get_item_index()) {
+    switch ((s32)this->get_item_index()) {
     case 0:
         stat_value = calc_small_tp();
         break;
@@ -43,4 +43,6 @@ s16 TItemToolFluid::calc_large_tp() {
     return (game_difficulty_selection * 50) + get_pmt_amount();
 }
 
-s16 TItemToolFluid::get_max_tp() { return this->owner->get_tpmax(); }
+s16 TItemToolFluid::get_max_tp() {
+    return this->owner->get_tpmax();
+}

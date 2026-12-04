@@ -40,6 +40,7 @@ s32 get_weapon_special_star_count(u8 special);
 s32 get_item_star_count(s32 id);
 u8 get_weapon_class_motion_type(u8 group);
 u8 roll_weapon_special_for_stars(u8 stars);
+
 // A weapon's or armor's stat boost (ItemPmt::stat_boosts): the stat it
 // changes (1 ATP, 2 ATA, 3 EVP, 4 DFP, 5 MST, 6 HP, 7 LCK, 8 all of them,
 // 9-16 the same taken away) and by how much.
@@ -83,47 +84,47 @@ struct ItemPmtHeader {
 // A weapon's item parameter record (lookup_item_pmt_record).
 struct WeaponParams {
     ItemPmtHeader header;
-    u16 class_flags;               // the classes that can equip it (check_class_equip_permission)
+    u16 class_flags; // the classes that can equip it (check_class_equip_permission)
     u16 atp_min;
     u16 atp_max;
-    u16 atp_required;              // the ATP, MST and ATA a player needs to equip it
+    u16 atp_required; // the ATP, MST and ATA a player needs to equip it
     u16 mst_required;
     u16 ata_required;
-    u16 mst;                       // MST the equipped weapon adds
+    u16 mst; // MST the equipped weapon adds
     u8 max_grind;
-    u8 photon_color;               // signed; -1: no photon colour
-    u8 special;                    // the weapon's fixed special, 0 for none
-    u8 ata;                        // ATA the equipped weapon adds
-    u8 stat_boost;                 // get_item_stat_boost_record's index
-    u8 gun_point_joint;            // where shots start
-    u8 trail_joints[4];            // start and end joints of trails 0 and 1
-    u8 color_node;                 // model node drawn in the photon colour
-    u8 effect_nodes[3];            // model nodes apply_weapon_node_material draws with the effect render
+    u8 photon_color;    // signed; -1: no photon colour
+    u8 special;         // the weapon's fixed special, 0 for none
+    u8 ata;             // ATA the equipped weapon adds
+    u8 stat_boost;      // get_item_stat_boost_record's index
+    u8 gun_point_joint; // where shots start
+    u8 trail_joints[4]; // start and end joints of trails 0 and 1
+    u8 color_node;      // model node drawn in the photon colour
+    u8 effect_nodes[3]; // model nodes apply_weapon_node_material draws with the effect render
     u8 pad_24[0x26 - 0x24];
-    u8 technique_boost;            // get_shield_pmt_entry index of the technique boosts
-    u8 flags;                      // 1, 2, 4: effect flag 0x20, weapon flags 0x40000, 0x80000
+    u8 technique_boost; // get_shield_pmt_entry index of the technique boosts
+    u8 flags;           // 1, 2, 4: effect flag 0x20, weapon flags 0x40000, 0x80000
 };
 
 // An armor's ItemPMT record (lookup_item_pmt_record), the fields
 // TItemProArmor reads.
 struct ArmorPmtEntry {
     ItemPmtHeader header;
-    s16 dfp;        // scaled by the set bonus and the clock bonus
+    s16 dfp; // scaled by the set bonus and the clock bonus
     s16 evp;
     u8 block_particle;
     s8 block_effect;
-    u16 class_flags;    // the classes that can equip it (check_class_equip_permission)
-    u8 required_level;  // calc_price: (required_level + 1) * slots price
-    s8 efr;         // the resistances the armor adds
+    u16 class_flags;   // the classes that can equip it (check_class_equip_permission)
+    u8 required_level; // calc_price: (required_level + 1) * slots price
+    s8 efr;            // the resistances the armor adds
     s8 eth;
     s8 eic;
     s8 edk;
     s8 elt;
-    u8 dfp_range;   // the largest DFP bonus the item keeps
-    u8 evp_range;   // the largest EVP bonus the item keeps
-    u8 stat_boost;  // get_item_stat_boost_record's index
+    u8 dfp_range;  // the largest DFP bonus the item keeps
+    u8 evp_range;  // the largest EVP bonus the item keeps
+    u8 stat_boost; // get_item_stat_boost_record's index
     u8 pad_19;
-    u8 model_type;  // 1 refreshes the owner's stats, 2 is a TItemProArmorParticle
+    u8 model_type; // 1 refreshes the owner's stats, 2 is a TItemProArmorParticle
 };
 
 // A shield's ItemPMT record (lookup_item_pmt_record), the fields
@@ -131,20 +132,20 @@ struct ArmorPmtEntry {
 struct ShieldPmtEntry {
     ItemPmtHeader header;
     s16 dfp;
-    s16 evp;             // scaled by the set bonus and the clock bonus
+    s16 evp; // scaled by the set bonus and the clock bonus
     u8 pad_c;
-    s8 block_effect;     // index into TItemProShield::shield_table
+    s8 block_effect; // index into TItemProShield::shield_table
     u8 pad_e[0x3];
-    s8 efr;              // the resistances the shield adds
+    s8 efr; // the resistances the shield adds
     s8 eth;
     s8 eic;
     s8 edk;
     s8 elt;
-    u8 evp_range;        // the largest EVP bonus the item keeps
-    u8 dfp_range;        // the largest DFP bonus the item keeps
-    u8 stat_boost;       // get_item_stat_boost_record's index
-    u8 technique_boost;  // get_shield_pmt_entry's index
-    u8 model_type;       // 1 refreshes the owner's stats, 3 draws two models
+    u8 evp_range;       // the largest EVP bonus the item keeps
+    u8 dfp_range;       // the largest DFP bonus the item keeps
+    u8 stat_boost;      // get_item_stat_boost_record's index
+    u8 technique_boost; // get_shield_pmt_entry's index
+    u8 model_type;      // 1 refreshes the owner's stats, 3 draws two models
 };
 
 // The armors' and the shields' lists hold records of one size, and keep the
@@ -168,23 +169,23 @@ struct UnitPmtEntry {
 // A tool's ItemPMT entry (lookup_item_pmt_record).
 struct ItemToolPmt {
     s32 id;
-    s16 type;       // ground model - 4, 0 for the default one
+    s16 type; // ground model - 4, 0 for the default one
     s16 skin;
-    u16 amount;     // what using it gives (HP restored, grinds added, ...)
+    u16 amount; // what using it gives (HP restored, grinds added, ...)
     s16 technique;
     s32 cost;
-    u32 flags;      // bit 0: used up when used (ITEM_FLAG_CONSUMABLE)
+    u32 flags; // bit 0: used up when used (ITEM_FLAG_CONSUMABLE)
 };
 
 // A mag's ItemPMT record (get_pmt_record by item group).
 struct MagPmtRecord {
     ItemPmtHeader header;
     s16 feed_table;
-    u8 photon_blast;        // the blast its form adds
+    u8 photon_blast; // the blast its form adds
     u8 activation_rate;
-    u8 trigger_actions[4];  // TItemMag::trigger_actions
+    u8 trigger_actions[4]; // TItemMag::trigger_actions
     u8 trigger_modes[4];
-    u16 class_flags;        // the classes that can equip it (check_class_equip_permission)
+    u16 class_flags; // the classes that can equip it (check_class_equip_permission)
 };
 
 LAYOUT_ASSERT(WeaponParams_size, sizeof(WeaponParams) == 0x28);
@@ -316,27 +317,27 @@ struct ItemSoundRemapList {
 // units and mags are inferred from the item type order (weapon, armor,
 // unit, tool, mag) of the first five lists.
 struct ItemPmt {
-    ItemPmtWeaponList *weapons;         // per weapon group, 170 of them
-    ItemPmtArmorList *armors;           // armors, shields
+    ItemPmtWeaponList *weapons; // per weapon group, 170 of them
+    ItemPmtArmorList *armors;   // armors, shields
     ItemPmtUnitList *units;
-    ItemPmtToolList *tools;             // per tool group, 24 of them
+    ItemPmtToolList *tools; // per tool group, 24 of them
     ItemPmtMagList *mags;
-    u8 *weapon_motion_types;            // per weapon group
+    u8 *weapon_motion_types;              // per weapon group
     WeaponColorDescriptor *photon_colors; // 20 of them
     WeaponRangeTable *weapon_ranges;
-    f32 *weapon_price_coefficients;     // per weapon group
-    f32 *price_coefficients;            // armor, shield, unit, mag
-    s8 **mag_feed_tables;               // 8 tables of 8-byte results
-    u8 *star_counts;                    // from item id 0x94
+    f32 *weapon_price_coefficients; // per weapon group
+    f32 *price_coefficients;        // armor, shield, unit, mag
+    s8 **mag_feed_tables;           // 8 tables of 8-byte results
+    u8 *star_counts;                // from item id 0x94
     WeaponSpecialParam *weapon_specials;
-    WeaponSoundSet *weapon_sounds;      // per weapon group
+    WeaponSoundSet *weapon_sounds; // per weapon group
     ItemStatBoost *stat_boosts;
-    s32 *shield_sounds;                 // a sound and its pitch request per shield index
-    u8 (*technique_limits)[12];         // per technique, per character class
+    s32 *shield_sounds;         // a sound and its pitch request per shield index
+    u8 (*technique_limits)[12]; // per technique, per character class
     ItemCombinationList *combinations;
     ItemSoundRemapList *sound_remaps;
     TechniqueBoostParam (*technique_boosts)[3]; // per get_shield_pmt_entry index
-    ItemChoiceListTable *random_items;  // per random item index
+    ItemChoiceListTable *random_items;          // per random item index
     ItemPmtCodeList *unsealable_items;
     WeaponRangeRuleList *weapon_range_rules;
 };

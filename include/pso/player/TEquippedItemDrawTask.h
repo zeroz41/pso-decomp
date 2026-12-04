@@ -16,6 +16,7 @@ public:
     static void create_queue();
     static void destroy_queue();
 };
+
 LAYOUT_ASSERT(TEquippedItemDrawTask_size, sizeof(TEquippedItemDrawTask) == 0x1C);
 
 #endif

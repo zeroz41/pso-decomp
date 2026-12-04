@@ -27,10 +27,10 @@ struct TBoss7Joint : public TObjEneDD {
     virtual void update_body_colliders();
     virtual void enable_body_collision();
     CollisionBody collision_body;
-    s32 index;              // constructor argument: the joint's place along the body
-    u32 part_flags;         // bit 0: the shell is broken and hits reach the boss
-    Vec *source_position;   // constructor argument: run_task copies it into position
-    s32 shell_hp;           // init_params sets it from TBoss7Joint_get_shell_max_hp()
+    s32 index;            // constructor argument: the joint's place along the body
+    u32 part_flags;       // bit 0: the shell is broken and hits reach the boss
+    Vec *source_position; // constructor argument: run_task copies it into position
+    s32 shell_hp;         // init_params sets it from TBoss7Joint_get_shell_max_hp()
     void store_position();
     void run_task();
     s32 init_params();

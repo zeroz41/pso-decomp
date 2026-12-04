@@ -5,24 +5,19 @@
 
 // Technique power boost per class (19 techniques).
 static const f32 no_technique_boosts[TECHNIQUE_COUNT] = {
-    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 };
 static const f32 fomarl_technique_boosts[TECHNIQUE_COUNT] = {
-    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f,
-    1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f,
 };
 static const f32 fonewm_technique_boosts[TECHNIQUE_COUNT] = {
-    0.0f, 0.3f, 0.3f, 0.0f, 0.3f, 0.3f, 0.0f, 0.3f, 0.3f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 0.3f, 0.3f, 0.0f, 0.3f, 0.3f, 0.0f, 0.3f, 0.3f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 };
 static const f32 fonewearl_technique_boosts[TECHNIQUE_COUNT] = {
-    0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f,
+    0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f,
 };
 static const f32 fomar_technique_boosts[TECHNIQUE_COUNT] = {
-    0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.3f,
-    1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.0f, 0.3f, 0.0f, 0.3f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 };
 
 extern "C" {
@@ -31,14 +26,15 @@ s8 clamp_class_index(s8 cls);
 
 // Technique boost row per character class (12 classes).
 const f32 *class_technique_boost_table[12] = {
-    no_technique_boosts, no_technique_boosts, no_technique_boosts, no_technique_boosts, no_technique_boosts, no_technique_boosts,
-    fomarl_technique_boosts, fonewm_technique_boosts, fonewearl_technique_boosts, no_technique_boosts, fomar_technique_boosts, no_technique_boosts,
+    no_technique_boosts,        no_technique_boosts, no_technique_boosts,     no_technique_boosts,
+    no_technique_boosts,        no_technique_boosts, fomarl_technique_boosts, fonewm_technique_boosts,
+    fonewearl_technique_boosts, no_technique_boosts, fomar_technique_boosts,  no_technique_boosts,
 };
 
 void init_class_technique_caps(PlayerTechniqueState *techs, s8 cls) {
     s32 i;
     s32 n = PlayerTechniqueState::technique_count();
-    for (i = 0; i < n; ) {
+    for (i = 0; i < n;) {
         techs->levels[i] = get_class_technique_cap(cls, i);
         i++;
     }

@@ -12,6 +12,7 @@ public:
     s32 countdown;
     s32 gain_offset;
 };
+
 LAYOUT_ASSERT(TBattleMusicGainTask_size, sizeof(TBattleMusicGainTask) == 0x24);
 
 extern "C" TBattleMusicGainTask *battle_music_gain_task;

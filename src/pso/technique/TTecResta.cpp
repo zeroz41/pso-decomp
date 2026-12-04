@@ -9,7 +9,6 @@
 #include "pso/system/vector.h"
 #include "pso/technique/TTecReverser.h"
 
-
 #include "pso/technique/TTecAnti.h"
 #include "pso/technique/TTecLuker.h"
 #include "pso/ui/window/TWindowCtrl.h"
@@ -24,18 +23,16 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-
-
 const char *TTecResta::class_name = "TTecResta";
-
 
 extern "C" {
 RecoveryEffectRow resta_self_recovery_effect_table[3] = {
-    {0x14, 1, 0x2C, 0},
-    {0, 1, 0x2D, 1},
-    {0x14, 1, 0x2E, 0},
+    { 0x14, 1, 0x2C, 0 },
+    { 0, 1, 0x2D, 1 },
+    { 0x14, 1, 0x2E, 0 },
 };
 }
+
 void TTecReverser::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
     hit.kind = 8;
@@ -64,7 +61,9 @@ TTecResta::TTecResta(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluence
 
 #pragma push
 #pragma opt_common_subs off
-TTecResta::TTecResta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level) : TTecPlayerInfluence(owner, pos, level) {
+
+TTecResta::TTecResta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
+    : TTecPlayerInfluence(owner, pos, level) {
     TObjCollidable *t;
     m_name = class_name;
     use_targets = 1;
@@ -82,11 +81,10 @@ TTecResta::TTecResta(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s
         play_launch_sound();
     }
 }
+
 #pragma pop
 
-TTecResta::~TTecResta() {
-
-}
+TTecResta::~TTecResta() {}
 
 void TTecResta::run_task() {
     TObjCollidable *member;
@@ -118,10 +116,11 @@ void TTecResta::run_task() {
     queue_destruction();
 }
 
-void TTecResta::render() {  }
+void TTecResta::render() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TTecResta::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
     if (player->is_script_controlled()) {
@@ -151,6 +150,7 @@ void TTecResta::apply_to_player(TObjPlayer *player) {
         new TDelayedSoundEffect(&player->body_center, 20, 0x4002A80F, tl_07);
     }
 }
+
 #pragma pop
 
 void TTecResta::create(TObjBase *owner, Vec *pos, s32 level) {
@@ -163,6 +163,7 @@ void TTecResta::create(TObjBase *source, Vec *origin, TargetCursorList *targets,
 
 #pragma push
 #pragma opt_common_subs off
+
 TTecRestaEff::TTecRestaEff(Vec *pos, TObjBase *owner, TObject *parent) : TObject(parent) {
     Vec v;
     s32 i;
@@ -188,11 +189,10 @@ TTecRestaEff::TTecRestaEff(Vec *pos, TObjBase *owner, TObject *parent) : TObject
         }
     }
 }
+
 #pragma pop
 
-TTecRestaEff::~TTecRestaEff() {
-
-}
+TTecRestaEff::~TTecRestaEff() {}
 
 void TTecRestaEff::run_task() {
     if (m_timer++ > 180) {
@@ -220,4 +220,6 @@ f32 TTecResta::calc_heal_amount(s32 level) {
     return amount;
 }
 
-void TTecResta::init_cast() { spawn_support_tec_range_effect(); }
+void TTecResta::init_cast() {
+    spawn_support_tec_range_effect();
+}

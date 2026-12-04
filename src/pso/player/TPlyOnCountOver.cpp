@@ -76,18 +76,9 @@
 
 // The marker colours, indexed by TPlayerLobbyMarker::get_material_index().
 extern const NJS_ARGB player_lobby_marker_color_table[13] = {
-    { 1.0f, 1.0f, 1.0f, 1.0f },
-    { 1.0f, 1.0f, 0.0f, 0.0f },
-    { 1.0f, 0.0f, 0.0f, 1.0f },
-    { 1.0f, 0.0f, 1.0f, 0.0f },
-    { 1.0f, 1.0f, 1.0f, 0.0f },
-    { 1.0f, 1.0f, 0.0f, 1.0f },
-    { 1.0f, 0.0f, 1.0f, 1.0f },
-    { 1.0f, 1.0f, 0.5f, 0.0f },
-    { 1.0f, 1.0f, 0.5f, 0.8f },
-    { 1.0f, 1.0f, 1.0f, 1.0f },
-    { 1.0f, 1.0f, 1.0f, 1.0f },
-    { 1.0f, 1.0f, 1.0f, 1.0f },
+    { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 0.0f, 0.0f }, { 1.0f, 0.0f, 0.0f, 1.0f }, { 1.0f, 0.0f, 1.0f, 0.0f },
+    { 1.0f, 1.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 0.0f, 1.0f }, { 1.0f, 0.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 0.5f, 0.0f },
+    { 1.0f, 1.0f, 0.5f, 0.8f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f, 1.0f },
     { 1.0f, 0.0f, 0.0f, 0.0f },
 };
 
@@ -146,24 +137,42 @@ PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreS
     copy_subcommand_header(this, &source);
     return this;
 }
-s32 TObjPlayer::check_quest_control_flag() { return check_flag(0x8000); }
-void TObjPlayer::clear_quest_control_flag() { clear_state_flags(0x8000); }
-s32 TObjPlayer::check_flag_400000() { return check_flag(0x400000); }
 
-void TObjPlayer::set_visible_flag() { set_state_flags(0x200000); }
+s32 TObjPlayer::check_quest_control_flag() {
+    return check_flag(0x8000);
+}
+
+void TObjPlayer::clear_quest_control_flag() {
+    clear_state_flags(0x8000);
+}
+
+s32 TObjPlayer::check_flag_400000() {
+    return check_flag(0x400000);
+}
+
+void TObjPlayer::set_visible_flag() {
+    set_state_flags(0x200000);
+}
 
 TPlayerLobbyMarker::~TPlayerLobbyMarker() {}
+
 TPlayerReadyCallback::~TPlayerReadyCallback() {}
 
 TPlyOnCreated::~TPlyOnCreated() {}
 
 TPlyOnCountOver::~TPlyOnCountOver() {}
 
-int ContactSurfaceState::has_grass_ground_flag() { return word.test_flags_any(2); }
+int ContactSurfaceState::has_grass_ground_flag() {
+    return word.test_flags_any(2);
+}
 
-int ContactSurfaceState::has_sand_ground_flag() { return word.test_flags_any(8); }
+int ContactSurfaceState::has_sand_ground_flag() {
+    return word.test_flags_any(8);
+}
 
-int ContactSurfaceState::has_foot_stamp_flag() { return word.test_flags_any(16); }
+int ContactSurfaceState::has_foot_stamp_flag() {
+    return word.test_flags_any(16);
+}
 
 TPlayerLobbyMarker::TPlayerLobbyMarker(TObject *parent, u16 player_id, u8 material_index) : TObject(parent) {
     this->material_index = material_index;
@@ -172,29 +181,55 @@ TPlayerLobbyMarker::TPlayerLobbyMarker(TObject *parent, u16 player_id, u8 materi
     rotation = 0;
 }
 
-u16 PlayerScaleState::get_actor_id() { return actor_id; }
+u16 PlayerScaleState::get_actor_id() {
+    return actor_id;
+}
 
-void PlayerCameraOffset::set(f32 x, f32 y, f32 z) { this->x = x; this->y = y; this->z = z; }
+void PlayerCameraOffset::set(f32 x, f32 y, f32 z) {
+    this->x = x;
+    this->y = y;
+    this->z = z;
+}
 
-Vec *PlayerCameraOffset::get() { return this; }
+Vec *PlayerCameraOffset::get() {
+    return this;
+}
 
-void PlayerMoveSpeed::set_run_counter(s32 v) { run_counter = v; }
+void PlayerMoveSpeed::set_run_counter(s32 v) {
+    run_counter = v;
+}
 
-void PlayerMoveSpeed::set_unscaled_speed(f32 v) { unscaled_speed = v; }
+void PlayerMoveSpeed::set_unscaled_speed(f32 v) {
+    unscaled_speed = v;
+}
 
-void PlayerMoveSpeed::set_speed(f32 v) { speed = v; }
+void PlayerMoveSpeed::set_speed(f32 v) {
+    speed = v;
+}
 
-void TPlayerSoul::set_player_id(u16 value) { player_id = value; }
+void TPlayerSoul::set_player_id(u16 value) {
+    player_id = value;
+}
 
-void TPlayerSoul::set_particle(TParticleCtrl*value) { particle = value; }
+void TPlayerSoul::set_particle(TParticleCtrl *value) {
+    particle = value;
+}
 
-int BattleMusicState::is_quest_held() { return flags.test_flags_any(2); }
+int BattleMusicState::is_quest_held() {
+    return flags.test_flags_any(2);
+}
 
-int BattleMusicState::is_battle_music_requested() { return flags.test_flags_any(1); }
+int BattleMusicState::is_battle_music_requested() {
+    return flags.test_flags_any(1);
+}
 
-void BattleMusicState::clear_battle_music_request() { flags.clear(1); }
+void BattleMusicState::clear_battle_music_request() {
+    flags.clear(1);
+}
 
-void BattleMusicState::set_stop_timer(s32 v) { timer = v; }
+void BattleMusicState::set_stop_timer(s32 v) {
+    timer = v;
+}
 
 BOOL PlayerAppearFade::is_fading() {
     return state == FADING_IN;
@@ -215,9 +250,13 @@ s32 ContactSurfaceState::get_contact_surface_type() {
     return has_foot_stamp_flag() ? 4 : 0;
 }
 
-void *PlayerActionProvider::operator new(size_t size) { return obj_heap->heap_alloc(size); }
+void *PlayerActionProvider::operator new(size_t size) {
+    return obj_heap->heap_alloc(size);
+}
 
-void PlayerActionProvider::operator delete(void *p) { obj_heap->heap_free(p); }
+void PlayerActionProvider::operator delete(void *p) {
+    obj_heap->heap_free(p);
+}
 
 BOOL PlayerRef::resolve() {
     player = get_player_by_client_id(get_client_id());
@@ -235,12 +274,15 @@ TPlayerLobbyMarker *TPlayerLobbyMarker::create(u16 client, u8 material_index) {
     return new TPlayerLobbyMarker(player, client, material_index);
 }
 
-void TPlayerLobbyMarker::run_task() { rotation += 0x800; }
+void TPlayerLobbyMarker::run_task() {
+    rotation += 0x800;
+}
 
 void TPlayerLobbyMarker::render() {
     TObjPlayer *player;
     player = get_player_by_client_id(player_id);
-    if ((player != NULL) && player->all_parents_unqueued_for_destruction() && (get_material_index() != 0) && !player->is_body_collision_inactive()) {
+    if ((player != NULL) && player->all_parents_unqueued_for_destruction() && (get_material_index() != 0) &&
+        !player->is_body_collision_inactive()) {
         push_matrix();
         begin_effect_render();
         saved_model_render_flags = model_render_flags;
@@ -260,12 +302,13 @@ void TPlayerLobbyMarker::render() {
 }
 
 u8 TPlayerLobbyMarker::get_material_index() {
-    if (material_index >= 13) material_index = 0;
+    if (material_index >= 13)
+        material_index = 0;
     return material_index;
 }
 
 void PlayerScaleState::request_shrink() {
-    TObjPlayer* player = get_player_by_client_id(get_actor_id());
+    TObjPlayer *player = get_player_by_client_id(get_actor_id());
     if (!player || !player->obj_isState2_324()) {
         if (local_client_id == get_actor_id())
             update_camera();
@@ -282,20 +325,20 @@ void PlayerScaleState::shrink(f32 scalar) {
     this->scalar = scalar;
 }
 
-void handle_6x87_shrink_player(const PlayerShrinkPacket* input) {
+void handle_6x87_shrink_player(const PlayerShrinkPacket *input) {
     PlayerShrinkPacket packet;
     packet.initialize();
     packet.copy_from(*input);
     packet.byte_swap();
     if (validate_6x87_shrink_player(&packet)) {
-        TObjPlayer* player = get_player_by_client_id(packet.header.client_id);
+        TObjPlayer *player = get_player_by_client_id(packet.header.client_id);
         if (player && TObjPlayer::is_in_quest())
             player->scale_state.shrink(packet.scalar);
     }
 }
 
 void PlayerScaleState::request_size_restore() {
-    TObjPlayer* player = get_player_by_client_id(get_actor_id());
+    TObjPlayer *player = get_player_by_client_id(get_actor_id());
     if (!player || !player->obj_isState2_324()) {
         PlayerRestoreSizePacket packet;
         packet.initialize();
@@ -304,24 +347,26 @@ void PlayerScaleState::request_size_restore() {
     }
 }
 
-void PlayerScaleState::clear_shrink_flag() { flags.clear(1); }
+void PlayerScaleState::clear_shrink_flag() {
+    flags.clear(1);
+}
 
-void handle_6x88_restore_shrunken_player(const PlayerRestoreSizePacket* input) {
+void handle_6x88_restore_shrunken_player(const PlayerRestoreSizePacket *input) {
     PlayerRestoreSizePacket packet;
     packet.initialize();
     packet.copy_from(*input);
     bswap_g_client_id_header(&packet.header);
     if (validate_6x88_restore_shrunken_player(&packet.header)) {
-        TObjPlayer* player = get_player_by_client_id(packet.header.client_id);
+        TObjPlayer *player = get_player_by_client_id(packet.header.client_id);
         if (player && TObjPlayer::is_in_quest())
             player->scale_state.clear_shrink_flag();
     }
 }
 
 void PlayerScaleState::update_camera() {
-  camera.position.set(0.0f, 0.6f * (25.43f * get_scalar()), 45.42f * get_scalar());
-  camera.target.set(0.0f, 19.8f * get_scalar(), -5.0f);
-  request_follow_camera_offsets(camera.target.get(), camera.position.get(), CAMERA_ALL_VIEWS);
+    camera.position.set(0.0f, 0.6f * (25.43f * get_scalar()), 45.42f * get_scalar());
+    camera.target.set(0.0f, 19.8f * get_scalar(), -5.0f);
+    request_follow_camera_offsets(camera.target.get(), camera.position.get(), CAMERA_ALL_VIEWS);
 }
 
 void PlayerMoveSpeed::reset() {
@@ -346,9 +391,13 @@ f32 PlayerMoveSpeed::calc_speed(TObjPlayer *player, f32 speed) {
     return speed;
 }
 
-void PlayerMoveSpeed::update(TObjPlayer *player) { set_speed(calc_speed(player)); }
+void PlayerMoveSpeed::update(TObjPlayer *player) {
+    set_speed(calc_speed(player));
+}
 
-void PlayerMoveSpeed::update(TObjPlayer *player, f32 speed) { set_speed(calc_speed(player, speed)); }
+void PlayerMoveSpeed::update(TObjPlayer *player, f32 speed) {
+    set_speed(calc_speed(player, speed));
+}
 
 TItem *TObjPlayer::get_slot_value(TItem **slots, int slot) {
     if (slot < 0 || slot >= 13) {
@@ -357,27 +406,27 @@ TItem *TObjPlayer::get_slot_value(TItem **slots, int slot) {
     return slots[slot];
 }
 
-TPlayerParticleOwner::TPlayerParticleOwner(TObject* parent) : TObject(parent) {
+TPlayerParticleOwner::TPlayerParticleOwner(TObject *parent) : TObject(parent) {
     player_id = NO_ENTITY_ID;
     particle = 0;
 }
 
 TPlayerParticleOwner::~TPlayerParticleOwner() {
-    TParticleCtrl* value = get_particle();
+    TParticleCtrl *value = get_particle();
     if (value != 0) {
         value->queue_destruction();
     }
 }
 
-TParticleCtrl* TPlayerParticleOwner::get_particle() {
+TParticleCtrl *TPlayerParticleOwner::get_particle() {
     if (particle != 0 && !reinterpret_cast<TObject *>(particle)->check_value_equals(TParticleCtrl::class_name)) {
         particle = 0;
     }
     return particle;
 }
 
-TObjPlayer*TPlayerSoul::get_player() {
-    return (TObjPlayer*)get_player_by_client_id(player_id);
+TObjPlayer *TPlayerSoul::get_player() {
+    return (TObjPlayer *)get_player_by_client_id(player_id);
 }
 
 void TObjPlayer::revive_or_spawn_marker() {
@@ -388,11 +437,11 @@ void TObjPlayer::revive_or_spawn_marker() {
     new TPlayerSoul(tl_06, get_entity_id());
 }
 
-TPlayerSoul::TPlayerSoul(TObject* parent, u16 id) : TPlayerParticleOwner(parent) {
+TPlayerSoul::TPlayerSoul(TObject *parent, u16 id) : TPlayerParticleOwner(parent) {
     set_player_id(id);
-    TObjPlayer* player = get_player();
+    TObjPlayer *player = get_player();
     if (player != 0) {
-        TParticleCtrl* value = create_particle_emitter(&player->body_center, 175);
+        TParticleCtrl *value = create_particle_emitter(&player->body_center, 175);
         if (value != 0) {
             set_particle(value);
         } else {
@@ -426,7 +475,7 @@ void TObjPlayer::new_child_object(u16 player_id) {
     new TPlayerLevelFeedback(tl_07, player_id);
 }
 
-TPlayerLevelFeedback::TPlayerLevelFeedback(TObject* parent, u16 id) : TObject(parent) {
+TPlayerLevelFeedback::TPlayerLevelFeedback(TObject *parent, u16 id) : TObject(parent) {
     TObjPlayer *player;
     TParticleCtrl *effect;
     player_id = id;
@@ -434,7 +483,8 @@ TPlayerLevelFeedback::TPlayerLevelFeedback(TObject* parent, u16 id) : TObject(pa
     player = get_player_by_client_id(player_id);
     if (player != NULL) {
         effect = spawn_particle_effect_with_flags(&player->body_center, 35, 0x10);
-        if (effect != NULL) effect->set_owner_id(player_id);
+        if (effect != NULL)
+            effect->set_owner_id(player_id);
     }
 }
 
@@ -450,16 +500,17 @@ void TPlayerLevelFeedback::run_task() {
         player = get_player_by_client_id(player_id);
         if (player != NULL) {
             emitter = spawn_particle_effect_with_flags(&player->body_center, 32, 0x10);
-            if (emitter != NULL) emitter->set_owner_id(player_id);
+            if (emitter != NULL)
+                emitter->set_owner_id(player_id);
         }
         queue_destruction();
     }
 }
 
 void TPlayerReadyCallback::run_task() {
-    TObjPlayer* player = (TObjPlayer*)get_player_by_client_id(player_id);
+    TObjPlayer *player = (TObjPlayer *)get_player_by_client_id(player_id);
     if (player != NULL && player->model_load_flags == 0) {
-        void (*fn)(TObjPlayer*) = callback;
+        void (*fn)(TObjPlayer *) = callback;
         if (fn != NULL) {
             fn(player);
         }
@@ -546,9 +597,11 @@ void set_arrival_override_coords(u16 slot, s32 heading, f32 x, f32 y, f32 z) {
     entry->pos.y = y;
     entry->pos.z = z;
 }
+
 #pragma pop
 
-void PlayerRequirementStats::set(TObjPlayer *player, player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats) {
+void PlayerRequirementStats::set(TObjPlayer *player, player_stats *base_stats, AttackParams *attack_stats,
+                                 ActorParamBlock *resistance_stats) {
     s16 defense;
 
     atp = base_stats->stats.atp + attack_stats->get_atp_max();
@@ -565,7 +618,8 @@ void PlayerRequirementStats::set(TObjPlayer *player, player_stats *base_stats, A
     resist[4] = resistance_stats->values[5];
 }
 
-void PlayerLevelStats::set(TObjPlayer *player, player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats) {
+void PlayerLevelStats::set(TObjPlayer *player, player_stats *base_stats, AttackParams *attack_stats,
+                           ActorParamBlock *resistance_stats) {
     PlayerRequirementStats::set(player, base_stats, attack_stats, resistance_stats);
     hp_max = player->get_hpmax();
     tp_max = player->get_tpmax();
@@ -581,7 +635,6 @@ void PlayerLevelStats::calc_delta(PlayerLevelStats *after, PlayerLevelStats *del
     delta->hp_max = after->hp_max - hp_max;
     delta->tp_max = after->tp_max - tp_max;
 }
-
 
 void calc_marker_position(Vec *pos, TObjPlayer *player) {
     f32 proportions = player->get_stats()->proportions;
@@ -623,9 +676,16 @@ s32 BattleMusicState::tick_battle_music_timer() {
     return --timer < 0 ? 0 : 1;
 }
 
-void BattleMusicState::start_music() { flags.set(1); set_target_id(1); }
+void BattleMusicState::start_music() {
+    flags.set(1);
+    set_target_id(1);
+}
 
-void BattleMusicState::stop_music() { flags.clear(1); set_stop_timer(-1); set_target_id(0); }
+void BattleMusicState::stop_music() {
+    flags.clear(1);
+    set_stop_timer(-1);
+    set_target_id(0);
+}
 
 void RenderMaterialState::reset_fade_color() {
     fade_color.a = 1.0f;
@@ -647,7 +707,9 @@ void RenderMaterialState::restore() {
     set_constant_material(&color);
 }
 
-void RenderMaterialState::reset_opacity() { fade_color.a = 1.0f; }
+void RenderMaterialState::reset_opacity() {
+    fade_color.a = 1.0f;
+}
 
 void PlayerAppearFade::begin() {
     TObjPlayer *player;
@@ -673,7 +735,8 @@ void PlayerAppearFade::update() {
         default:
             break;
         case WAITING:
-            if (player->is_inactive() && !player->is_invisible() && player->check_flag_400000() && player->is_on_current_floor()) {
+            if (player->is_inactive() && !player->is_invisible() && player->check_flag_400000() &&
+                player->is_on_current_floor()) {
                 if (--delay < 0) {
                     if (TCameraCtrl::get_mode() != 0) {
                         player->render_material_state.fade_color.a = 1.0f;
@@ -683,7 +746,7 @@ void PlayerAppearFade::update() {
                     state = FADING_IN;
                     player->activate_body_collision();
                     if (!player->test_actor_flags(0x800)) {
-                        TObjPlayer::spawn_appearance_effect((int) client_id);
+                        TObjPlayer::spawn_appearance_effect((int)client_id);
                     }
                     player->render_material_state.fade_color.a = 0.0f;
                     player->refresh_equipment_slot();
@@ -705,9 +768,12 @@ void PlayerAppearFade::update() {
         }
     }
 }
+
 #pragma pop
 
-void PlayerDeathSink::update_offset() { offset = height * progress; }
+void PlayerDeathSink::update_offset() {
+    offset = height * progress;
+}
 
 #pragma push
 #pragma opt_common_subs off
@@ -723,6 +789,7 @@ void PlayerDeathSink::calc_height(TObjPlayer *player) {
         height = -4.0f;
     }
 }
+
 #pragma pop
 
 TForceOperate::TForceOperate(TObject *parent, u16 id) : TObject(parent) {

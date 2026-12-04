@@ -25,9 +25,13 @@ TItemWeaponDarkMeteor::TItemWeaponDarkMeteor(TObject *parent, u8 *item) : TItemW
 
 TItemWeaponDarkMeteor::~TItemWeaponDarkMeteor() {}
 
-void TItemWeaponDarkMeteor::update_attack() { ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(20), 0); }
+void TItemWeaponDarkMeteor::update_attack() {
+    ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(20), 0);
+}
 
-void TItemWeaponDarkMeteor::update_idle() { ::add_angle_clamped(&rotation_z, ANGLE_DEGREES(10), ANGLE_DEGREES(45)); }
+void TItemWeaponDarkMeteor::update_idle() {
+    ::add_angle_clamped(&rotation_z, ANGLE_DEGREES(10), ANGLE_DEGREES(45));
+}
 
 void TItemWeaponDarkMeteor::transform_model_node() {
     u32 player_list;

@@ -12,14 +12,13 @@ f32 boss6_eff_hyoui_scale;
 s8 boss6_eff_hyoui_scale_set;
 }
 
-const s32 boss6_eff_hyoui_effect_ids[2] = {550, 551};
+const s32 boss6_eff_hyoui_effect_ids[2] = { 550, 551 };
 
 TBoss6EffHyoui *TBoss6EffHyoui::create(u16 client, s32 effect, s32 duration) {
     return new TBoss6EffHyoui(tl_02, client, effect, duration);
 }
 
-TBoss6EffHyoui::TBoss6EffHyoui(TObject *parent, u16 client, s32 effect, s32 duration)
-    : TObject(parent) {
+TBoss6EffHyoui::TBoss6EffHyoui(TObject *parent, u16 client, s32 effect, s32 duration) : TObject(parent) {
     m_name = TBoss6EffHyoui::name;
     this->client = client;
     this->duration = duration;

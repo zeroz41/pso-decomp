@@ -30,8 +30,10 @@ s32 TChCrLoadGmNjReq::try_acquire_slot() {
 }
 
 void TChCrLoadGmNjReq::release_slot() {
-    if (chr_select_slot_state < 0 || chr_select_slot_state > 1) return;
-    if (slot_claimed == 0) return;
+    if (chr_select_slot_state < 0 || chr_select_slot_state > 1)
+        return;
+    if (slot_claimed == 0)
+        return;
     chr_select_slot_state--;
     slot_claimed = 0;
 }
@@ -86,7 +88,8 @@ void TChCrLoadGmNjReq::start_character_load_task() {
     if (tmp_buf_is_free() && (this->try_acquire_slot() != 0)) {
         request = static_cast<BmlResource *>(::operator new(sizeof(BmlResource)));
         if (request != NULL) {
-            request = init_bin_model_request(request, 6, model_ids, &model_ids[1], NULL, NULL, get_character_load_buffer(load_slot));
+            request = init_bin_model_request(request, 6, model_ids, &model_ids[1], NULL, NULL,
+                                             get_character_load_buffer(load_slot));
         }
         loaded_bml = request;
         if (request != NULL) {
@@ -110,7 +113,8 @@ void TChCrLoadGmNjReq::update_model_load() {
         }
         request = static_cast<BmlResource *>(::operator new(sizeof(BmlResource)));
         if (request != NULL) {
-            request = init_bin_model_request(request, 6, model_ids, &model_ids[1], NULL, NULL, get_character_load_buffer(load_slot));
+            request = init_bin_model_request(request, 6, model_ids, &model_ids[1], NULL, NULL,
+                                             get_character_load_buffer(load_slot));
         }
         loaded_bml = request;
         if (request != NULL) {

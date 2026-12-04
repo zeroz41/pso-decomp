@@ -33,57 +33,45 @@ TObject *bgm_col_ctrl_instance;
 u32 bgm_col_ctrl_current_theme_id;
 
 const BgmZoneRow pioneer2_ep1_bgm_zones[12] = {
-    {{-2.11f, 0.0f, -0.24f}, 72.0f, 4},
-    {{-165.09f, 0.0f, 100.0f}, 41.0f, 4},
-    {{184.49f, 0.0f, 144.57f}, 38.0f, 4},
-    {{206.61f, 0.0f, -104.79f}, 26.0f, 4},
-    {{184.93f, 0.0f, 209.99f}, 28.0f, 1},
-    {{285.81f, 0.0f, 234.67f}, 31.0f, 1},
-    {{236.71f, 0.0f, 309.0f}, 80.0f, 1},
-    {{-163.69f, 0.0f, 175.02f}, 33.0f, 0},
-    {{213.35f, 0.0f, -181.0f}, 26.0f, 2},
-    {{212.49f, 0.0f, -279.87f}, 25.0f, 2},
-    {{0.66f, 0.0f, -1728.83f}, 52.0f, 3},
-    {{0.0f, 0.0f, -2000.0f}, 81.0f, 3},
+    { { -2.11f, 0.0f, -0.24f }, 72.0f, 4 },   { { -165.09f, 0.0f, 100.0f }, 41.0f, 4 },
+    { { 184.49f, 0.0f, 144.57f }, 38.0f, 4 }, { { 206.61f, 0.0f, -104.79f }, 26.0f, 4 },
+    { { 184.93f, 0.0f, 209.99f }, 28.0f, 1 }, { { 285.81f, 0.0f, 234.67f }, 31.0f, 1 },
+    { { 236.71f, 0.0f, 309.0f }, 80.0f, 1 },  { { -163.69f, 0.0f, 175.02f }, 33.0f, 0 },
+    { { 213.35f, 0.0f, -181.0f }, 26.0f, 2 }, { { 212.49f, 0.0f, -279.87f }, 25.0f, 2 },
+    { { 0.66f, 0.0f, -1728.83f }, 52.0f, 3 }, { { 0.0f, 0.0f, -2000.0f }, 81.0f, 3 },
 };
 const BgmZoneRow pioneer2_ep2_bgm_zones[12] = {
-    {{160.7f, 0.0f, 40.87f}, 41.0f, 4},
-    {{32.6f, 0.0f, 62.73f}, 28.0f, 4},
-    {{-21.28f, 0.0f, -60.15f}, 27.0f, 4},
-    {{-19.82f, 0.0f, -159.58f}, 30.0f, 4},
-    {{42.22f, 0.0f, -151.92f}, 37.0f, 4},
-    {{27.0f, 0.0f, 257.4f}, 37.0f, 1},
-    {{27.0f, 0.0f, 125.99f}, 28.0f, 1},
-    {{-74.8f, 0.0f, -61.64f}, 26.0f, 0},
-    {{-75.8f, 0.0f, -160.94f}, 26.0f, 0},
-    {{-10000.0f, 0.0f, 36.28f}, 52.0f, 5},
-    {{-10000.0f, 30.0f, -187.68f}, 32.0f, 5},
-    {{12.82f, 0.0f, -204.0f}, 26.0f, 2},
+    { { 160.7f, 0.0f, 40.87f }, 41.0f, 4 },       { { 32.6f, 0.0f, 62.73f }, 28.0f, 4 },
+    { { -21.28f, 0.0f, -60.15f }, 27.0f, 4 },     { { -19.82f, 0.0f, -159.58f }, 30.0f, 4 },
+    { { 42.22f, 0.0f, -151.92f }, 37.0f, 4 },     { { 27.0f, 0.0f, 257.4f }, 37.0f, 1 },
+    { { 27.0f, 0.0f, 125.99f }, 28.0f, 1 },       { { -74.8f, 0.0f, -61.64f }, 26.0f, 0 },
+    { { -75.8f, 0.0f, -160.94f }, 26.0f, 0 },     { { -10000.0f, 0.0f, 36.28f }, 52.0f, 5 },
+    { { -10000.0f, 30.0f, -187.68f }, 32.0f, 5 }, { { 12.82f, 0.0f, -204.0f }, 26.0f, 2 },
 };
 
 const char *bgm_col_name = "TObjBgmCol";
 const char *bgm_col_ctrl_name = "TObjBgmColCtrl";
 
-int get_quest_bgm_issued_flag(void) {  return quest_bgm_ctrl_bgm_issued_flag; }
+int get_quest_bgm_issued_flag(void) {
+    return quest_bgm_ctrl_bgm_issued_flag;
+}
 
 s32 TObjBgmColCtrl::is_active() {
-    return (u8)((u8) (music_state != 0));
+    return (u8)((u8)(music_state != 0));
 }
 
 TObjBgmCol::TObjBgmCol(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     this->m_name = bgm_col_name;
     this->apply_object_set_data(set_data);
     this->outside = 1;
-    this->radius = (f32) this->scale.x;
-    this->category = (s32) (this->set_params[0] % 6);
+    this->radius = (f32)this->scale.x;
+    this->category = (s32)(this->set_params[0] % 6);
     if (this->category < 0) {
         this->category = 0;
     }
 }
 
-TObjBgmCol::~TObjBgmCol() {
-
-}
+TObjBgmCol::~TObjBgmCol() {}
 
 void TObjBgmCol::run_task() {
     if (get_quest_bgm_issued_flag() == 0) {
@@ -113,13 +101,13 @@ s32 TObjBgmCol::check() {
 
     radius = this->radius;
     if (is_within_distance(radius * radius)) {
-        if ((s32) this->outside != 0) {
+        if ((s32)this->outside != 0) {
             this->outside = 0;
             return 1;
         }
         return 0;
     }
-    if ((s32) this->outside != 0) {
+    if ((s32)this->outside != 0) {
         return 2;
     }
     this->outside = 1;
@@ -190,7 +178,9 @@ void TObjBgmColCtrl::run_task() {
 
     frames_left = this->start_delay;
     this->start_delay = (frames_left - 1);
-    if ((frames_left <= 0) && ((get_current_floor_area() == AREA_LOBBY) || (get_player_by_client_id(local_client_id) != NULL)) && (get_quest_bgm_issued_flag() == 0)) {
+    if ((frames_left <= 0) &&
+        ((get_current_floor_area() == AREA_LOBBY) || (get_player_by_client_id(local_client_id) != NULL)) &&
+        (get_quest_bgm_issued_flag() == 0)) {
         if (is_split_screen_active() == 1) {
             if (!TObjBgmColCtrl::is_active()) {
                 TObjBgmColCtrl::play_lobby_theme_music();
@@ -205,7 +195,8 @@ void TObjBgmColCtrl::run_task() {
                 if (!TObjBgmColCtrl::is_active()) {
                     TObjBgmColCtrl::play_lobby_theme_music();
                 }
-                if ((get_current_floor_area() == AREA_LOBBY) && ((s32) TLobby::event_theme_id != (s32) bgm_col_ctrl_current_theme_id)) {
+                if ((get_current_floor_area() == AREA_LOBBY) &&
+                    ((s32)TLobby::event_theme_id != (s32)bgm_col_ctrl_current_theme_id)) {
                     TObjBgmColCtrl::play_lobby_theme_music();
                 }
             }
@@ -213,10 +204,10 @@ void TObjBgmColCtrl::run_task() {
     }
 }
 
-void TObjBgmColCtrl::render() {  }
+void TObjBgmColCtrl::render() {}
 
 void TObjBgmColCtrl::play_lobby_theme_music() {
-    const char *names[2] = {"city.adx", "LOBBY.ADX"};
+    const char *names[2] = { "city.adx", "LOBBY.ADX" };
     const char *name;
     if (get_current_floor_area() == AREA_LOBBY) {
         name = names[1];

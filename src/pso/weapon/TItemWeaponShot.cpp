@@ -11,7 +11,8 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-const s32 basic_shot_angle_table[6] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25), 0};
+const s32 basic_shot_angle_table[6] = { 0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25),
+                                        0 };
 
 TItemWeaponShot::~TItemWeaponShot() {}
 
@@ -31,7 +32,7 @@ TItemWeaponShot::TItemWeaponShot(TObject *parent, u8 *item) : TItemWeapon(parent
     slide_offset = 0.0f;
     barrel_nodes[2] = -1;
     barrel_nodes[3] = -1;
-    barrel_angle = -1;  // the original stores 0x220 again here, not slide_node
+    barrel_angle = -1; // the original stores 0x220 again here, not slide_node
     switch (item[2]) {
     case 5:
         muzzle_joints[0] = 9;

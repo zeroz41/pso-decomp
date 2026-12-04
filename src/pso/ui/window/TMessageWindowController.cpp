@@ -35,8 +35,10 @@ TMessageWindowController::~TMessageWindowController() {
 
 TWindowMessagePage *TMessageWindowController::create_window(const NJS_POINT2 *position, const NJS_POINT2 *extent) {
     f32 scale;
-    if (get_active_view_count() > 2) scale = 0.75f;
-    else scale = 1.0f;
+    if (get_active_view_count() > 2)
+        scale = 0.75f;
+    else
+        scale = 1.0f;
     if (window == NULL) {
         window = (TWindowMessagePage *)TWindowMessagePage::set_text(position, extent, 1);
         window->set_position_xy(scale, scale);
@@ -45,10 +47,13 @@ TWindowMessagePage *TMessageWindowController::create_window(const NJS_POINT2 *po
     return NULL;
 }
 
-TWindowMessagePage *TMessageWindowController::create_message_window(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 flags) {
+TWindowMessagePage *TMessageWindowController::create_message_window(const NJS_POINT2 *position,
+                                                                    const NJS_POINT2 *extent, s32 flags) {
     f32 scale;
-    if (get_active_view_count() > 2) scale = 0.75f;
-    else scale = 1.0f;
+    if (get_active_view_count() > 2)
+        scale = 0.75f;
+    else
+        scale = 1.0f;
     if (window == NULL) {
         window = (TWindowMessagePage *)TWindowMessagePage::create(position, extent, 1, flags);
         window->set_position_xy(scale, scale);
@@ -100,7 +105,8 @@ void TMessageWindowController::send_message(s32 index, s32 flags) {
 
 s32 TMessageWindowController::is_ready() {
     TWindowMessagePage *current = window;
-    if (current != NULL) return current->is_ready();
+    if (current != NULL)
+        return current->is_ready();
     return 1;
 }
 
@@ -114,7 +120,8 @@ char *TMessageWindowController::parse_message_text(const char *source, char *des
             parse_tag_command();
             break;
         case '>':
-            for (;;) {}
+            for (;;) {
+            }
         case '=':
         default:
             append_byte(byte);
@@ -147,7 +154,10 @@ u8 TMessageWindowController::read_byte() {
     input = old + 1;
     return *old;
 }
-s32 TMessageWindowController::at_end() { return (u8)((s8)*input == 0); }
+
+s32 TMessageWindowController::at_end() {
+    return (u8)((s8)*input == 0);
+}
 
 void TMessageWindowController::parse_tag_command() {
     MessageTagCommand commands[5] = {

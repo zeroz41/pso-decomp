@@ -18,7 +18,7 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixTransforms.h>
 
-static const s32 gryphon_shockwave_particle_ids[3] = {520, 522, 523};
+static const s32 gryphon_shockwave_particle_ids[3] = { 520, 522, 523 };
 const char *TBoss5GryphonShockWave::class_name = "TBoss5GryphonShockWave";
 
 extern "C" {
@@ -33,7 +33,7 @@ void TBoss5GryphonShockWave::select_particle_table() {
     }
 }
 
-void TBoss5GryphonShockWave::release_particle_table() {  }
+void TBoss5GryphonShockWave::release_particle_table() {}
 
 TBoss5GryphonShockWave::TBoss5GryphonShockWave(TObject *parent, TBoss5Gryphon *owner, Vec *origin, Vec *target,
                                                Vec *velocity, u16 target_client_id)
@@ -79,7 +79,7 @@ void TBoss5GryphonShockWave::run_task() {
         TBoss8Dragon::eval_bezier_curve(this->path, 3, 0, &this->position, (f32)this->frame / (f32)this->duration);
         if (this->trail == NULL) {
             this->trail = spawn_continuous_particle_effect_with_flags(&this->position,
-                                                                       gryphon_shockwave_particle_ids_ptr[0], 0x40);
+                                                                      gryphon_shockwave_particle_ids_ptr[0], 0x40);
         }
         if (this->trail != NULL) {
             this->trail->set_position(&this->position);
@@ -107,4 +107,4 @@ void TBoss5GryphonShockWave::run_task() {
     }
 }
 
-void TBoss5GryphonShockWave::render() {  }
+void TBoss5GryphonShockWave::render() {}

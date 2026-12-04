@@ -11,9 +11,10 @@ s32 pointer_buffer_has_space(PointerBuffer *buffer) {
     return buffer->count < buffer->capacity;
 }
 
-int attack_target_history_contains(AreaAttackHistory *history, void* target) {
+int attack_target_history_contains(AreaAttackHistory *history, void *target) {
     for (s32 i = 0; i < history->count; ++i) {
-        if (history->entries[i] == target) return 1;
+        if (history->entries[i] == target)
+            return 1;
     }
     return 0;
 }

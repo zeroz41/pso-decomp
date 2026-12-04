@@ -38,7 +38,7 @@ struct TBoss6Type2Model {
 struct TBoss6Type2MotionTrack {
     NJS_MOTION *motion;
     f32 frame;
-    f32 speed;  // frames per update
+    f32 speed; // frames per update
     f32 blend;
     f32 blend_step;
     NJS_MOTION *prev_motion;
@@ -48,7 +48,7 @@ struct TBoss6Type2MotionTrack {
 
 // A head joint aim_toward_point turns: render adds aim_angle to the node's rest angle.
 struct TBoss6Type2Joint {
-    s32 *node_angle;  // Y angle of model node 0x28
+    s32 *node_angle; // Y angle of model node 0x28
     s32 rest_angle;
     s32 aim_angle;
 };
@@ -83,19 +83,19 @@ struct Boss6BodySpawnParams;
 struct TBoss6Type2Motion {
     s32 mode;
     s32 next;
-    s32 motion[1];  // BML motion of each track (motion_track_count tracks)
-    f32 speed;      // frames per update
+    s32 motion[1]; // BML motion of each track (motion_track_count tracks)
+    f32 speed;     // frames per update
 };
 
-struct TBoss6Type2 : public TObjEnemy
-{
+struct TBoss6Type2 : public TObjEnemy {
     void update_collision_bodies();
     TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params);
     virtual ~TBoss6Type2();
     virtual void run_task();
     virtual void render();
     virtual f32 receive_physical_attack(TObjChara *attacker, f32 scale);
-    virtual f32 receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision, s32 tech, s32 flags);
+    virtual f32 receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision,
+                                      s32 tech, s32 flags);
     virtual void apply_poison_status();
     virtual void apply_paralysis();
     virtual void apply_slow_status();
@@ -115,79 +115,79 @@ struct TBoss6Type2 : public TObjEnemy
     void damage_possessed_player();
     void aim_toward_point(const Vec *point);
     void render_body_effects();
-    s32 action_state;  // row of boss6_type2_battle_actions (set_action_state)
-    s32 action_history[32];  // set_action_state shifts the last 32 states in
+    s32 action_state;       // row of boss6_type2_battle_actions (set_action_state)
+    s32 action_history[32]; // set_action_state shifts the last 32 states in
     TBoss6PlotFalz *plot_falz;
-    BmlResource *archive;  // TBoss6PlotFalz::get_scene_archive
+    BmlResource *archive; // TBoss6PlotFalz::get_scene_archive
     TBoss6Type2Model body_models[2];
     TBoss6Mag *mags[2];
-    s32 berserk;  // CHG_TO_BSK sets it when its timer runs out, CHG_TO_CMN clears it
-    f32 state_progress;  // 1 - state_timer / state_duration
-    u32 berserk_wait_count;  // B_WAIT / B_BJ_WAIT entries since CHG_TO_BSK
-    s32 low_hp;  // set once hp_ratio drops below 1/3 (trigger_screen_pos)
-    u32 target_mode;   // OlgaFlowType2ActionMsg::target_mode
-    s32 variant;       // boss6_type2_variant_id_table; set_target_state's second value
-    u32 target_state;  // OlgaFlowType2ActionMsg::target_state
+    s32 berserk;            // CHG_TO_BSK sets it when its timer runs out, CHG_TO_CMN clears it
+    f32 state_progress;     // 1 - state_timer / state_duration
+    u32 berserk_wait_count; // B_WAIT / B_BJ_WAIT entries since CHG_TO_BSK
+    s32 low_hp;             // set once hp_ratio drops below 1/3 (trigger_screen_pos)
+    u32 target_mode;        // OlgaFlowType2ActionMsg::target_mode
+    s32 variant;            // boss6_type2_variant_id_table; set_target_state's second value
+    u32 target_state;       // OlgaFlowType2ActionMsg::target_state
     // init_segment_range copies param_block here and points param_block at it.
     ActorParamBlock params_copy;
-    s16 segment_max;  // the largest of the set entry's five segment values
-    s16 segment_min;  // the smallest
+    s16 segment_max; // the largest of the set entry's five segment values
+    s16 segment_min; // the smallest
     TBoss6Zanzo *trail_effect;
-    s32 state_duration;    // what state_timer was last set to
-    s32 state_timer;     // counts down to 0 in the state handlers
-    u16 possess_target;  // CHG_TO_BSK's flow soul and TBoss6EffHyoui go to it; grab_player's id
-    u16 target_client;   // pick_target_client; pick_walk_target walks to it
-    u16 first_action_client;   // mags[0]'s (OlgaFlowType2ActionMsg)
-    u16 second_action_client;  // mags[1]'s
-    s32 last_walk_def;  // 1 after a WALK_DEF* state, 0 after WALK_CMN*: the walks alternate
-    s32 iai_count;      // IAI_* entries since the last BKJUMP (should_back_jump at 3)
-    u32 action_flags;  // the action row's flags (update_parts_flags)
-    s8 random_factor;  // OlgaFlowType2ActionMsg::random_factor
+    s32 state_duration;       // what state_timer was last set to
+    s32 state_timer;          // counts down to 0 in the state handlers
+    u16 possess_target;       // CHG_TO_BSK's flow soul and TBoss6EffHyoui go to it; grab_player's id
+    u16 target_client;        // pick_target_client; pick_walk_target walks to it
+    u16 first_action_client;  // mags[0]'s (OlgaFlowType2ActionMsg)
+    u16 second_action_client; // mags[1]'s
+    s32 last_walk_def;        // 1 after a WALK_DEF* state, 0 after WALK_CMN*: the walks alternate
+    s32 iai_count;            // IAI_* entries since the last BKJUMP (should_back_jump at 3)
+    u32 action_flags;         // the action row's flags (update_parts_flags)
+    s8 random_factor;         // OlgaFlowType2ActionMsg::random_factor
     u8 pad_479[0x3];
-    u32 next_motion;   // OlgaFlowType2ActionMsg::next_motion
+    u32 next_motion; // OlgaFlowType2ActionMsg::next_motion
     Boss6Type2MoveTarget move_target;
-    s32 motion_index;  // row of TBoss6Type2__motion_table
-    s32 motion_mode;   // that row's mode
+    s32 motion_index; // row of TBoss6Type2__motion_table
+    s32 motion_mode;  // that row's mode
     TBoss6Type2MotionTrack motion_tracks[1];
-    s32 rock_damage;            // base damage of a rock pushed into a player, name inferred
-    s32 possessed_damage;       // what a hit on the boss does to the possessed player, name inferred
-    s32 dpb_damage_threshold;   // should_use_dpb: damage_total at which the DPB state is used
-    s32 berserk_damage;         // damage since latched_hp that sends the boss berserk
-    s32 release_damage;         // is_phase_complete: damage since latched_hp that ends berserk
-    s32 kamae_duration;         // KAMAE's state_timer
-    s32 iai_x2_percent;         // choose_random_motion's chance of the x2 IAI rows
-    s32 iai_x3_percent;         // and of the x3 rows
-    s32 bj_wait_duration;       // B_BJ_WAIT's state_timer
-    f32 base_walk_speed;        // set_screen_pos's walk and turn motion speeds
+    s32 rock_damage;          // base damage of a rock pushed into a player, name inferred
+    s32 possessed_damage;     // what a hit on the boss does to the possessed player, name inferred
+    s32 dpb_damage_threshold; // should_use_dpb: damage_total at which the DPB state is used
+    s32 berserk_damage;       // damage since latched_hp that sends the boss berserk
+    s32 release_damage;       // is_phase_complete: damage since latched_hp that ends berserk
+    s32 kamae_duration;       // KAMAE's state_timer
+    s32 iai_x2_percent;       // choose_random_motion's chance of the x2 IAI rows
+    s32 iai_x3_percent;       // and of the x3 rows
+    s32 bj_wait_duration;     // B_BJ_WAIT's state_timer
+    f32 base_walk_speed;      // set_screen_pos's walk and turn motion speeds
     f32 base_turn_speed;
     f32 low_hp_walk_speed;
     f32 low_hp_turn_speed;
-    f32 berserk_damage_scale;  // scales rock_damage while berserk
-    s32 info_stat_duration;     // INFO_STAT's state_timer
-    s32 latched_hp;    // copy_anim_state stores hp; calc_field4f0_delta returns the damage since
-    s32 damage_total;  // add_damage sums it (doubled in some states)
-    u32 prev_hp;       // last update's hp
-    f32 hit_flash;     // run_hit_reaction sets 1, it fades out over 15 updates
-    f32 hp_ratio;      // hp / referenceHp
-    s32 turn_done;     // turn_toward_target_position finished
-    s32 turn_sound_played;  // the full-speed turn sound plays once
-    Vec move_origin;   // where the move to boss6_arena_center starts
-    s32 switch_timer;  // attribute switch countdown (start_attribute_switch, update_countdown)
+    f32 berserk_damage_scale; // scales rock_damage while berserk
+    s32 info_stat_duration;   // INFO_STAT's state_timer
+    s32 latched_hp;           // copy_anim_state stores hp; calc_field4f0_delta returns the damage since
+    s32 damage_total;         // add_damage sums it (doubled in some states)
+    u32 prev_hp;              // last update's hp
+    f32 hit_flash;            // run_hit_reaction sets 1, it fades out over 15 updates
+    f32 hp_ratio;             // hp / referenceHp
+    s32 turn_done;            // turn_toward_target_position finished
+    s32 turn_sound_played;    // the full-speed turn sound plays once
+    Vec move_origin;          // where the move to boss6_arena_center starts
+    s32 switch_timer;         // attribute switch countdown (start_attribute_switch, update_countdown)
     s32 switch_pending;
     s32 lower_contact_index;
     Vec lower_contact_delta;
     Vec previous_lower_contact;
-    TBoss6Type2Joint aim_joints[2];  // one per body model
-    s32 foot_grounded[2];  // update_footstep_effects: set when a foot comes down (footstep sound), cleared when it lifts
-    u16 possessed_client;  // grab_player's player; NO_ENTITY_ID when none
+    TBoss6Type2Joint aim_joints[2]; // one per body model
+    s32 foot_grounded[2]; // update_footstep_effects: set when a foot comes down (footstep sound), cleared when it lifts
+    u16 possessed_client; // grab_player's player; NO_ENTITY_ID when none
     u8 pad_55E[0x2];
     // BML entries 0xB and 0xA (cache_fish_params); grab_player puts them on the grabbed player.
     NJS_TEXLIST *grab_texlists[2];
     NJS_OBJECT *grab_models[2];
-    CharacterAppearanceFields *grab_appearance;  // the possessed player's appearance, drawn by boss6type2_draw_models
+    CharacterAppearanceFields *grab_appearance; // the possessed player's appearance, drawn by boss6type2_draw_models
     Boss6PlayerLook saved_look;
-    Vec node_positions[19];       // body node positions, captured each draw
-    Vec prev_node_positions[19];  // last update's node_positions
+    Vec node_positions[19];      // body node positions, captured each draw
+    Vec prev_node_positions[19]; // last update's node_positions
     ModelNodePositionCapture *node_capture[1];
     Boss6ScrollStrips scroll_strips;
     TParticleCtrl *particle_emitters[14];
@@ -307,7 +307,7 @@ struct TBoss6Type2 : public TObjEnemy
     void apply_rock_hits_to_players();
     void get_phase_values(u16 *a, u16 *b, u16 *out);
     void send_state_action_packet();
-    void send_action_packet(s32 action);  // callers pass full words (choose_random_motion, next_motion)
+    void send_action_packet(s32 action); // callers pass full words (choose_random_motion, next_motion)
     void build_state_packet(OlgaFlowType2ActionMsg *message);
     void update_charge_timer();
     void init_attack_timers();
@@ -353,7 +353,7 @@ struct TBoss6Type2 : public TObjEnemy
     static const s32 player_hit_rock_indices[6];
     static const ParticleAttachment particle_attachment_table[14];
     static const s32 no_target_sound_ids[4];
-    static const char * name;
+    static const char *name;
     static const s32 initial_rotation[3];
     static const Vec initial_position;
 };
@@ -370,9 +370,12 @@ LAYOUT_ASSERT(TBoss6Type2_offset_scroll_strips, (offsetof(TBoss6Type2, scroll_st
 
 LAYOUT_ASSERT(TBoss6Type2_size, sizeof(TBoss6Type2) == 0x7B4);
 
-
 // One leg contact for update_leg_ground_effects: its node, the particle slot it drives and
 // the node height above which (up to 20 units) the slot's dust stays alive.
-struct Boss6Type2LegEffect { s32 node; s32 particle_slot; f32 ground_height; };
+struct Boss6Type2LegEffect {
+    s32 node;
+    s32 particle_slot;
+    f32 ground_height;
+};
 
 #endif

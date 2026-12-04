@@ -22,9 +22,10 @@ public:
     s32 lane;
     s32 model_type;
     s32 uv_scroll;
-    s32 light_blink;  // 0..39; the light texture swaps for the second half
+    s32 light_blink; // 0..39; the light texture swaps for the second half
     TParticleCtrl *light;
 };
+
 LAYOUT_ASSERT(TObjCityAirCar_Car_size, sizeof(TObjCityAirCar_Car) == 0xAC);
 
 #endif

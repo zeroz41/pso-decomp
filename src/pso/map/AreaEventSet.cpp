@@ -44,9 +44,13 @@ __declspec(section ".data") FloorEventCreateFunc floor_event_create_table[] = {
     spawn_destroy_event,
 };
 
-int get_destroy_event_id() {  return set_event_destroy_id; }
+int get_destroy_event_id() {
+    return set_event_destroy_id;
+}
 
-void create_area_event_set_heap() { area_event_set_heap = new THeap(0x8000, 0x20); }
+void create_area_event_set_heap() {
+    area_event_set_heap = new THeap(0x8000, 0x20);
+}
 
 void free_area_event_set_heap() {
     delete area_event_set_heap;
@@ -68,7 +72,9 @@ void load_area_event_sets() {
     close_gsl_archive();
 }
 
-void free_area_event_sets() { free_floor_event_sets(); }
+void free_area_event_sets() {
+    free_floor_event_sets();
+}
 
 s32 load_all_floor_event_sets() {
     FloorMapSelection selection;
@@ -91,10 +97,12 @@ s32 load_area_event_set(s32 floor, s32 area, s32 terrain, s32 entities) {
     if (map_set_areas[area].variants == 0 || map_set_areas[area].count - 1 < terrain) {
         return 0;
     }
-    if (map_set_areas[area].variants[terrain].entries == 0 || map_set_areas[area].variants[terrain].count - 1 < entities) {
+    if (map_set_areas[area].variants[terrain].entries == 0 ||
+        map_set_areas[area].variants[terrain].count - 1 < entities) {
         return 0;
     }
-    replace_file_extension(path, (char *)map_set_areas[area].variants[terrain].entries[entities].enemy_set_name, ".evt");
+    replace_file_extension(path, (char *)map_set_areas[area].variants[terrain].entries[entities].enemy_set_name,
+                           ".evt");
     n = get_resource_file_size(path);
     if (n > 0) {
         set = (FloorEventSet *)area_event_set_heap->heap_alloc(n);
@@ -270,7 +278,8 @@ s32 count_floor_event_sync_bytes() {
     s32 sum = 0;
     s32 i;
     for (i = 0; i < FLOOR_COUNT; i++) {
-        if (floor_event_sets[i] != NULL) sum += floor_event_sets[i]->count;
+        if (floor_event_sets[i] != NULL)
+            sum += floor_event_sets[i]->count;
     }
     return sum * 2;
 }
@@ -331,4 +340,6 @@ void spawn_destroy_event(SetDestroyEventRecord *event) {
     set_destroy_event_id(-1);
 }
 
-void set_destroy_event_id(int destroy_event) { set_event_destroy_id = destroy_event; }
+void set_destroy_event_id(int destroy_event) {
+    set_event_destroy_id = destroy_event;
+}

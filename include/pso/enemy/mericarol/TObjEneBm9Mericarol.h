@@ -16,18 +16,18 @@ class TObjPlayer;
 class TParticleCtrl;
 
 struct TObjEneBm9MericarolParams {
-    f32 attack_power;         // the swipe's DirectAttackPayload power
-    f32 technique_value;      // TTecKafun::create's value
-    f32 bomb_power;           // the bomb's DirectAttackPayload power
+    f32 attack_power;    // the swipe's DirectAttackPayload power
+    f32 technique_value; // TTecKafun::create's value
+    f32 bomb_power;      // the bomb's DirectAttackPayload power
     f32 bomb_speed;
-    f32 technique_radius;     // TTecKafun::create's radius
-    f32 laugh_chance;         // chance to laugh (state 8) instead of casting
+    f32 technique_radius; // TTecKafun::create's radius
+    f32 laugh_chance;     // chance to laugh (state 8) instead of casting
     s32 pad_18;
     s32 pad_1c;
-    s32 shot_delay;           // chase frames before the bomb shot
-    s32 technique_delay;      // wait frames before casting
-    s32 attack_recovery;      // frames after the swipe
-    s32 final_blast_percent;  // percent chance the bomb gets its final blast
+    s32 shot_delay;          // chase frames before the bomb shot
+    s32 technique_delay;     // wait frames before casting
+    s32 attack_recovery;     // frames after the swipe
+    s32 final_blast_percent; // percent chance the bomb gets its final blast
 };
 
 struct TObjEneBm9Mericarol : public TObjEneDD_ST {
@@ -84,30 +84,30 @@ struct TObjEneBm9Mericarol : public TObjEneDD_ST {
     // Empty here; the Re2 Flower twin's states call its clear/set_child_flags at the same points.
     void clear_child_flags();
     void set_child_flags();
-    TAttackTraceStrip *trails[2];          // fed the two sampled arm points each swipe frame
-    RenderFadeState camera_fades[4];   // one per split-screen camera
-    u32 flags;                         // 0x10 while it has a target, 0x400 for the rare colour
-    f32 draw_offset_y;                 // render's translate_matrix y
-    f32 rush_chance;                   // chance to rush (state 6) when hurt
+    TAttackTraceStrip *trails[2];    // fed the two sampled arm points each swipe frame
+    RenderFadeState camera_fades[4]; // one per split-screen camera
+    u32 flags;                       // 0x10 while it has a target, 0x400 for the rare colour
+    f32 draw_offset_y;               // render's translate_matrix y
+    f32 rush_chance;                 // chance to rush (state 6) when hurt
     f32 rush_speed;
-    f32 technique_chance;              // chance to cast (state 9) instead of swiping
+    f32 technique_chance; // chance to cast (state 9) instead of swiping
     s32 pad_44c;
-    s32 retarget_counter;              // tick_period_counter of the chase's target search
-    s32 hit_cooldown;                  // only zeroed here; the Re2 Flower twin's hit cooldown
-    s32 blink_level;                   // only zeroed here; the Re2 Flower twin's blink level
-    s32 phase;                         // 0..2: param table and texture set
-    Vec shot_origin;                   // node 0x43, where the bomb starts
+    s32 retarget_counter; // tick_period_counter of the chase's target search
+    s32 hit_cooldown;     // only zeroed here; the Re2 Flower twin's hit cooldown
+    s32 blink_level;      // only zeroed here; the Re2 Flower twin's blink level
+    s32 phase;            // 0..2: param table and texture set
+    Vec shot_origin;      // node 0x43, where the bomb starts
     TObjEnemyColorFade appear_fade;
     AreaAttackHistory *attack_history;
-    TObjCollidable *attack_body;       // the swipe's 50-radius hit body
-    s32 state_step;                    // step inside the current state
-    s32 state_timer;                   // frame counter of the current state
-    s32 rush_delay;                    // frames before the rush starts
+    TObjCollidable *attack_body; // the swipe's 50-radius hit body
+    s32 state_step;              // step inside the current state
+    s32 state_timer;             // frame counter of the current state
+    s32 rush_delay;              // frames before the rush starts
     s32 pad_49c;
-    s32 target_angle;                  // rotation_y turns toward it
-    f32 slide_speed;                   // the rush's slowing speed; the death sink depth
-    f32 rush_distance;                 // the rush stops at 200
-    TParticleCtrl *charge_effect;      // destroyed when the shot ends, as the Re2 Flower twin's
+    s32 target_angle;             // rotation_y turns toward it
+    f32 slide_speed;              // the rush's slowing speed; the death sink depth
+    f32 rush_distance;            // the rush stops at 200
+    TParticleCtrl *charge_effect; // destroyed when the shot ends, as the Re2 Flower twin's
 };
 
 extern TObjEneBm9MericarolParams *mericarol_phase_param_table[3];

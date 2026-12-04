@@ -9,7 +9,7 @@ class TQuestThread;
 struct TWindowMenu;
 
 struct THunterGuildSeqOffline : public TShopSequence {
-    static THunterGuildSeqOffline * active_instance;
+    static THunterGuildSeqOffline *active_instance;
     static s32 instance_table[4];
     THunterGuildSeqOffline(TObject *parent, TObjPlayer *player);
     virtual ~THunterGuildSeqOffline();
@@ -40,10 +40,10 @@ struct THunterGuildSeqOffline : public TShopSequence {
     void handle_cancel_choice();
     void open_quest_list();
     void handle_window_input();
-    TWindowMenu *choice_menu; // 0x2C: create_yes_no_window
-    TObject *counter_camera; // 0x30: set_service_counter_camera
-    TQuestThread *quest_thread;       // 0x34: TQuestThread::create_in_root
-    s32 exit_action;       // 0: close; 1-4: leave through a fade-out that sets enemy mode 0, 1, 3 or 5
+    TWindowMenu *choice_menu;   // 0x2C: create_yes_no_window
+    TObject *counter_camera;    // 0x30: set_service_counter_camera
+    TQuestThread *quest_thread; // 0x34: TQuestThread::create_in_root
+    s32 exit_action;            // 0: close; 1-4: leave through a fade-out that sets enemy mode 0, 1, 3 or 5
 };
 
 LAYOUT_ASSERT(THunterGuildSeqOffline_size, sizeof(THunterGuildSeqOffline) == 0x3C);
@@ -58,7 +58,6 @@ void set_quest_failure_callback(s32 quest_failure_callback);
 void set_quest_cancel_callback(s32 quest_cancel_callback);
 void set_quest_exit_callback(s32 quest_exit_callback);
 void set_quest_success_callback(s32 quest_success_callback);
-
 
 // Nonzero while a THunterGuildSeqOnline (client or server side) or a THunterGuildSeqOffline runs for the client.
 s32 get_online_client_instance(s32 client_id);

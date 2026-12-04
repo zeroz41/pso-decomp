@@ -17,14 +17,13 @@
 #include "pso/system/NinjaTypes.h"
 #include "AngleUnits.h"
 
-
-
 extern "C" {
 extern const f64 party_marker_angle_scale;
 }
 
 TWindowSimpleStatus *get_simple_status_window(s8 i) {
-    if (TWindowCtrl::instance == 0) return 0;
+    if (TWindowCtrl::instance == 0)
+        return 0;
     return TWindowCtrl::instance->simple_status[i];
 }
 
@@ -51,7 +50,7 @@ void TWindowEffectParty::run_task() {
     TWindowBase *window;
 
     slot = this->target_slot;
-    if (((s8) slot > 0) && (((window = get_simple_status_window(slot - 1)) == 0) || !window->is_open_and_unblocked())) {
+    if (((s8)slot > 0) && (((window = get_simple_status_window(slot - 1)) == 0) || !window->is_open_and_unblocked())) {
         queue_destruction();
         return;
     }
@@ -83,7 +82,7 @@ void TWindowEffectParty::run_task() {
     }
 }
 
-void TWindowEffectParty::render() {  }
+void TWindowEffectParty::render() {}
 
 const char *TWindowEffectParty::class_name = "TWindowEffectParty";
 
@@ -137,15 +136,15 @@ void TWindowEffectParty::set_slot_position(s32 slot, f32 *position) {
     TWindowBase *window;
 
     if (slot <= 0) {
-        copy_vec2(position, (void*)(get_window_layout_position(28)));
+        copy_vec2(position, (void *)(get_window_layout_position(28)));
         position[0] += 228.0f;
         position[1] += 32.0f;
         return;
     }
     window = get_simple_status_window(slot - 1);
     if (window != NULL) {
-        position[0] = (f32) (111.0f + window->target_position[0]);
-        position[1] = (f32) (19.0f + window->target_position[1]);
+        position[0] = (f32)(111.0f + window->target_position[0]);
+        position[1] = (f32)(19.0f + window->target_position[1]);
     }
 }
 
@@ -156,22 +155,21 @@ void TWindowEffectParty::calc_effect_position(Vec *out) {
 }
 
 s32 TWindowEffectParty::step_toward_target(f32 to_x, f32 to_y) {
-  f32 scr;
-  f32 y;
-  s32 angle;
-  y = to_y - pos_y;
-  scr = pos_x;
-  scr = to_x - scr;
-  if (__fmadds(scr, scr, y * y) < 25.0f)
-  {
-    pos_x = to_x;
-    pos_y = to_y;
-    return 1;
-  }
-  angle = (s32) (party_marker_angle_scale * atan2_float((f64) y, (f64) scr));
-  pos_x = (f32) __fmadds(5.0f, cos_table_lookup(angle), pos_x);
-  pos_y = (f32) __fmadds(5.0f, sin_table_lookup(angle), pos_y);
-  return 0;
+    f32 scr;
+    f32 y;
+    s32 angle;
+    y = to_y - pos_y;
+    scr = pos_x;
+    scr = to_x - scr;
+    if (__fmadds(scr, scr, y * y) < 25.0f) {
+        pos_x = to_x;
+        pos_y = to_y;
+        return 1;
+    }
+    angle = (s32)(party_marker_angle_scale * atan2_float((f64)y, (f64)scr));
+    pos_x = (f32)__fmadds(5.0f, cos_table_lookup(angle), pos_x);
+    pos_y = (f32)__fmadds(5.0f, sin_table_lookup(angle), pos_y);
+    return 0;
 }
 
 extern const f64 party_marker_angle_scale = RADIANS_TO_ANGLE;

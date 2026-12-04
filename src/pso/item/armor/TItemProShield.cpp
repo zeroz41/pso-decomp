@@ -137,7 +137,9 @@ void TItemProShield::on_equip() {
     }
 }
 
-void TItemProShield::on_unequip() { clear_technique_boosts(); }
+void TItemProShield::on_unequip() {
+    clear_technique_boosts();
+}
 
 void TItemProShield::write_item_data(TItemData *data) {
     data->set_dfp_bonus(dfp_bonus);
@@ -170,7 +172,9 @@ void TItemProShield::carry_over_stats(TItemData *data, TItem *item) {
 
 void TItemProShield::on_update_equipped() {}
 
-void TItemProShield::request_equipped_model() { request_item_model(); }
+void TItemProShield::request_equipped_model() {
+    request_item_model();
+}
 
 void TItemProShield::draw_at_joint(s32 joint) {
     if ((item_model != NULL) && (owner != NULL) && !test_actor_flags(0x08000000) && !is_hidden()) {
@@ -231,8 +235,7 @@ void TItemProShield::apply_shield_effect_flags() {
         shield_flags |= SHIELD_FLAG_EFFECT_RENDER;
         break;
     }
-    if ((index == 39) || ((index >= 51U) && (index <= 57U)) || ((index >= 83U) && (index <= 130U)) ||
-        (index == 82)) {
+    if ((index == 39) || ((index >= 51U) && (index <= 57U)) || ((index >= 83U) && (index <= 130U)) || (index == 82)) {
         set_attach_joint(34);
         shield_flags |= SHIELD_FLAG_EFFECT_RENDER;
     }
@@ -264,8 +267,7 @@ s32 TObjPlayer::count_nearby_players_with_shield(u16 idx, u8 *item) {
                 other = get_player_by_client_id(i);
                 if (other != NULL && key == other->get_floor() &&
                     horizontal_distance_squared(&me->position, &other->position) < 2500.0 &&
-                    (shield = other->get_equipped_shield()) != NULL &&
-                    item[2] == shield->get_item_index()) {
+                    (shield = other->get_equipped_shield()) != NULL && item[2] == shield->get_item_index()) {
                     count++;
                 }
             }

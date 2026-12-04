@@ -13,6 +13,7 @@ public:
     static const char *name;
     static CollisionBody collision_body_parts[2];
 };
+
 LAYOUT_ASSERT(TObjNpcBringer_size, sizeof(TObjNpcBringer) == 0x3B8);
 
 #endif

@@ -30,8 +30,8 @@ void select_actor_lighting(TObjBase *obj);
 // One area's light setup: lightentry.bin holds one per area (little-endian on disc);
 // init_map_lights makes it the scene light.
 struct LightEntry {
-    Vec direction;          // 0x00: the configured direction, normalised
-    Vec view_direction;     // 0x0C: direction rotated by matrix 0, what GX gets
+    Vec direction;      // 0x00: the configured direction, normalised
+    Vec view_direction; // 0x0C: direction rotated by matrix 0, what GX gets
     f32 pad_18;
     f32 intensity;          // 0x1C
     f32 ambient;            // 0x20: ambient intensity
@@ -39,12 +39,14 @@ struct LightEntry {
     NJS_ARGB ambient_color; // 0x34
     void bswap_data();
 };
+
 LAYOUT_ASSERT(LightEntry_size, sizeof(LightEntry) == 0x44);
 
 // The scene's light as the map's light entry sets it up (init_map_lights).
 struct TObjLightSceneLightState : public LightEntry {
     u8 pad_44[0xC];
 };
+
 extern TObjLightSceneLightState scene_light_state;
 // The light init_map_lights sets up without a map light entry.
 extern LightEntry default_scene_light_config;
@@ -58,6 +60,7 @@ struct ActorLight {
     u32 flags;      // 0x24: 1 = intensity and ambient published, 2 = direction and colour published
     u32 id;         // 0x28: entity id, NO_ENTITY_ID when free
 };
+
 LAYOUT_ASSERT(ActorLight_size, sizeof(ActorLight) == 0x2C);
 
 // register_actor_light appends one entry per actor in range (actor_light_count).

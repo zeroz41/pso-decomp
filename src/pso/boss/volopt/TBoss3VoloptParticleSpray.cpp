@@ -8,7 +8,8 @@
 #include <stdlib.h>
 #include "AngleUnits.h"
 
-TBoss3VoloptParticleSpray::TBoss3VoloptParticleSpray(Vec *pos, s32 effect_id, s32 lifetime, s32 *rotation, f32 rate, f32 spread)
+TBoss3VoloptParticleSpray::TBoss3VoloptParticleSpray(Vec *pos, s32 effect_id, s32 lifetime, s32 *rotation, f32 rate,
+                                                     f32 spread)
     : TObject(tl_07) {
     VecCopy(&this->pos, pos);
     this->effect_id = effect_id;

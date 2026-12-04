@@ -20,9 +20,10 @@ public:
     s32 counter;
     s32 limit;
     s32 state;
-    s32 team0;        // 1: orange team 0 ball, else blue team 1
-    s32 three_point;  // spawned by a three-point goal marker
+    s32 team0;       // 1: orange team 0 ball, else blue team 1
+    s32 three_point; // spawned by a three-point goal marker
 };
+
 LAYOUT_ASSERT(TGoGoBallRocket_size, sizeof(TGoGoBallRocket) == 0x58);
 
 #endif

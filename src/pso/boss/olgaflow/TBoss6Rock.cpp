@@ -38,22 +38,22 @@ const char *boss06_rock_dat_model_names[8] = {
     "b_iwa_p_ori.gj",      "b_iwa_p_p01.gj",      "b_iwa_p_p02.gj",       "b_iwa_p_p03.gj",
     "waste_koware_ori.gj", "waste_koware_p01.gj", "waste_koware1_p02.gj", NULL,
 };
-const char *boss06_rock_dat_motion_names[1] = {NULL};
+const char *boss06_rock_dat_motion_names[1] = { NULL };
 BmlResourceDescriptor boss6_rock_resource_descriptor = {
     "boss06_rock_dat.bml", boss06_rock_dat_model_names, boss06_rock_dat_motion_names, 7, 0,
 };
 const char *TBoss6Rock::class_name = "TBoss6Rock";
 
 const RockKindParams boss6_rock_kind_params[2] = {
-    {4, 10.0f, 35.0f, 7.2000003f, 19.2f},
-    {0, 20.0f, 35.0f, 14.400001f, 33.4f},
+    { 4, 10.0f, 35.0f, 7.2000003f, 19.2f },
+    { 0, 20.0f, 35.0f, 14.400001f, 33.4f },
 };
-const s32 boss6_rock_set_rotation[3] = {0, 0, 0};
+const s32 boss6_rock_set_rotation[3] = { 0, 0, 0 };
 
-BmlResource *boss6_rock_resource;        // model resource
-NJS_TEXLIST *boss6_rock_texture_list;   // texture list
+BmlResource *boss6_rock_resource;     // model resource
+NJS_TEXLIST *boss6_rock_texture_list; // texture list
 TBoss6Type2 *boss6_rock_owner;        // the owner; NULL makes every rock go away
-s32 boss6_rock_damage;                              // damage of a landing rock
+s32 boss6_rock_damage;                // damage of a landing rock
 TBoss6Rock *TBoss6Rock::instance_table[32];
 Vec TBoss6Rock::rock_point_table[32];
 
@@ -159,7 +159,7 @@ void TBoss6Rock::run_task() {
         NJS_OBJECT *model = get_bml_model(boss6_rock_resource, boss6_rock_kind_params[kind_index].model_id);
         u64 pos = (saddr)&position;
         marker->set_target(fall_state != 0, (Vec *)pos, &rotation.x, boss6_rock_texture_list, model,
-                         boss6_rock_kind_params[kind_index].radius);
+                           boss6_rock_kind_params[kind_index].radius);
     }
 }
 
@@ -288,10 +288,10 @@ void TBoss6Rock::push_out_players(s32 landed) {
 
 void TBoss6Rock::init_rock_points() {
     static RockRing rings[4] = {
-        {5.0f * boss6_arena_radius / 7.0f, 8},
-        {4.0f * boss6_arena_radius / 7.0f, 8},
-        {3.0f * boss6_arena_radius / 7.0f, 8},
-        {2.0f * boss6_arena_radius / 7.0f, 8},
+        { 5.0f * boss6_arena_radius / 7.0f, 8 },
+        { 4.0f * boss6_arena_radius / 7.0f, 8 },
+        { 3.0f * boss6_arena_radius / 7.0f, 8 },
+        { 2.0f * boss6_arena_radius / 7.0f, 8 },
     };
     s32 n = 0;
     for (s32 i = 0; i < ARRAY_COUNT(rings); i++) {
@@ -524,8 +524,7 @@ TBoss6RockMarker::TBoss6RockMarker(TObject *parent) : TObject(parent) {
     enabled = 0;
 }
 
-TBoss6RockMarker::~TBoss6RockMarker() {
-}
+TBoss6RockMarker::~TBoss6RockMarker() {}
 
 void TBoss6RockMarker::run_task() {
     if (!TBoss6Rock::is_active()) {
@@ -549,7 +548,8 @@ void TBoss6RockMarker::render() {
     }
 }
 
-void TBoss6RockMarker::set_target(s32 enabled, Vec *position, s32 *rotation, NJS_TEXLIST *texlist, NJS_OBJECT *model, f32 radius) {
+void TBoss6RockMarker::set_target(s32 enabled, Vec *position, s32 *rotation, NJS_TEXLIST *texlist, NJS_OBJECT *model,
+                                  f32 radius) {
     this->enabled = enabled;
     if (this->enabled != 0) {
         VecCopy(&this->position, position);

@@ -25,9 +25,10 @@ struct PlayerMoveSpeed {
 
     f32 speed;
     s32 run_counter;
-    f32 unscaled_speed;  // (name inferred) speed before the player's scale_state scalar
-    FlagWord flags;      // 4: move target reached or blocked; 8: slowed to 0.75
+    f32 unscaled_speed; // (name inferred) speed before the player's scale_state scalar
+    FlagWord flags;     // 4: move target reached or blocked; 8: slowed to 0.75
 };
+
 LAYOUT_ASSERT(PlayerMoveSpeed_size, sizeof(PlayerMoveSpeed) == 0x10);
 
 #endif

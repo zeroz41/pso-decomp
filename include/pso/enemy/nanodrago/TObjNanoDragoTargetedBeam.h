@@ -19,14 +19,15 @@ public:
     Vec velocity;
     u8 pad_D0[0x18];
     f32 distance;
-    s32 timer;            // the delay counted down, then the frames in flight
-    Vec *origin;          // the NanoDrago's beam origin the beam waits at
-    f32 homing;           // the steering pull toward the target, grown every frame
+    s32 timer;   // the delay counted down, then the frames in flight
+    Vec *origin; // the NanoDrago's beam origin the beam waits at
+    f32 homing;  // the steering pull toward the target, grown every frame
     TParticleCtrl *effect;
-    s32 state;            // 0 waiting at the origin, 1 in flight
+    s32 state; // 0 waiting at the origin, 1 in flight
     u16 target_id;
     u16 shooter_id;
 };
+
 LAYOUT_ASSERT(TObjNanoDragoTargetedBeam_size, sizeof(TObjNanoDragoTargetedBeam) == 0x104);
 LAYOUT_ASSERT(TObjNanoDragoTargetedBeam_timer, offsetof(TObjNanoDragoTargetedBeam, timer) == 0xEC);
 LAYOUT_ASSERT(TObjNanoDragoTargetedBeam_target_id, offsetof(TObjNanoDragoTargetedBeam, target_id) == 0x100);

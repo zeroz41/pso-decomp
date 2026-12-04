@@ -18,6 +18,7 @@ public:
     f32 strength;
     s32 pad_30;
 };
+
 LAYOUT_ASSERT(TObjEneDellBiter_Eff_Rush_size, sizeof(TObjEneDellBiter_Eff_Rush) == 0x34);
 
 #endif

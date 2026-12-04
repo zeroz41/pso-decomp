@@ -40,7 +40,7 @@ NJS_TEXNAME loading_texture_names[3] = {
     { "f256_nowloading_b", 0, 0 },
     { "f064_mahourot", 0, 0 },
 };
-__declspec(section ".data") NJS_TEXLIST loading_texture_list = {loading_texture_names, 3};
+__declspec(section ".data") NJS_TEXLIST loading_texture_list = { loading_texture_names, 3 };
 ProjectedVertex title_pulse_color_table[4] = {
     { 528.0f, 289.0f, 0.5f, 0xB4000000 },
     { 592.0f, 289.0f, 0.5f, 0xB4000000 },
@@ -80,9 +80,13 @@ NJS_SPRITE loading_compass_sprite = {
     { 496.0f, 416.0f, 0.0f }, 1.0f, 1.0f, 0, &loading_texture_list, loading_compass_texanim,
 };
 
-void load_info_icon(void) { info_icon_texture = LoadPvmFileTls("InfoIcon.gvm"); }
+void load_info_icon(void) {
+    info_icon_texture = LoadPvmFileTls("InfoIcon.gvm");
+}
 
-void free_info_icon_texture(void) { free_if_valid(info_icon_texture); }
+void free_info_icon_texture(void) {
+    free_if_valid(info_icon_texture);
+}
 
 void update_pulse_colors(s32 request) {
     f32 t;
@@ -192,6 +196,7 @@ void handle_flag2_request() {
 
 #pragma push
 #pragma fp_contract on
+
 void draw_loading_compass(void) {
     f32 alpha;
 
@@ -220,5 +225,6 @@ void draw_loading_compass(void) {
         restore_saved_depth_alpha_state();
     }
 }
+
 #pragma pop
 #pragma pop

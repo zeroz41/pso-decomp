@@ -20,13 +20,14 @@ public:
     virtual void run_task();
 
     Vec velocity;
-    Angle3 trail_rotation;  // the trail's angles: none, the heading, a quarter turn
-    s32 lifetime;           // frames left until it reaches the wall in its path
-    u16 owner_id;           // get_entity_id of the gunner that fired it
+    Angle3 trail_rotation; // the trail's angles: none, the heading, a quarter turn
+    s32 lifetime;          // frames left until it reaches the wall in its path
+    u16 owner_id;          // get_entity_id of the gunner that fired it
     u8 pad_ca[0x2];
-    s32 trail_particle_id;  // 0xDA for a death gunner, else 0xD5
+    s32 trail_particle_id; // 0xDA for a death gunner, else 0xD5
     TParticleCtrl *trail;
 };
+
 LAYOUT_ASSERT(TObjEneDarkGunnerShot_size, sizeof(TObjEneDarkGunnerShot) == 0xD4);
 
 #endif

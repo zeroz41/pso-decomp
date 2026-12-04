@@ -6,8 +6,7 @@
 struct GvmFileHeader;
 struct GvplPalette;
 
-struct TLanguage
-{
+struct TLanguage {
     static void free_alphabet_textures();
     static void free_text_resources();
     static void load_fonts(s32 language);

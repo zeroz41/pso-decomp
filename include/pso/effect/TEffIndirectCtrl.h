@@ -24,7 +24,7 @@ LAYOUT_ASSERT(TEffIndirect_size, sizeof(TEffIndirect) == 0x20);
 enum indirect_recipe_count { INDIRECT_RECIPE_COUNT = 64 };
 
 struct TEffIndirectRecipe {
-    u8 mode;  // 0 scroll, 1 wave, 2 wave that keeps the 0xFF texels
+    u8 mode; // 0 scroll, 1 wave, 2 wave that keeps the 0xFF texels
     s8 horizontal_amplitude;
     s8 vertical_amplitude;
     s8 variation;
@@ -66,7 +66,7 @@ public:
     static const char *class_name;
     static TEffIndirectSource *source_buffers[8];
 
-    u8 *pixels;  // texels of the texture below, rewritten every frame
+    u8 *pixels; // texels of the texture below, rewritten every frame
     TEffIndirectRecipe *recipe;
     u8 source_index;
     u8 kind;

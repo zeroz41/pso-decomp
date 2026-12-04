@@ -9,6 +9,7 @@ public:
     virtual ~TBoss4CheckEmpty();
     virtual void run_task();
     virtual void render();
+
 public:
     static void *create();
 

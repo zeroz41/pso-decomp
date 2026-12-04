@@ -25,9 +25,8 @@ struct StatusEffect {
     void bswap();
     s32 type;
     f32 amount;
-    s32 timer;  // frames left
+    s32 timer; // frames left
 };
-
 
 struct DirectAttackPayload {
     s32 kind; // attack kind, not a technique id: Shifta sends 9, Deband 10, Jellen 11, Zalure 12, Ryuker 14
@@ -91,7 +90,8 @@ public:
     // Thunder and ice resistance (element_resist 1 and 2), named as in the item help window.
     s16 get_eth();
     s16 get_eic();
-    s32 recalc_combat_stats(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats, f32 xscale, f32 yscale);
+    s32 recalc_combat_stats(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats,
+                            f32 xscale, f32 yscale);
     s32 set_motion_params(player_stats *base_stats);
     void show_miss_popup(Vec *pos);
     void show_miss_for_collider(s32 collider);
@@ -213,74 +213,77 @@ public:
     void set_model_id(s16 v);
     s16 get_special_kind();
     s16 get_special_power();
+
     // The union and its byte view are kept: dropping these two anonymous types
     // renumbers the compiler's local statics in every includer.
     union {
         u16 attack_credit_slots[4];
+
         struct {
             u8 pad_FC[0x8];
         } credit_slot_bytes;
     };
+
     Vec pad_104;
-    WeaponAttribute attack_attributes[3];  // the equipped weapon's special attributes
-    s16 special_kind;  // the special attack it hits with (set_model_id); Epsilon is immune to one kind
+    WeaponAttribute attack_attributes[3]; // the equipped weapon's special attributes
+    s16 special_kind;   // the special attack it hits with (set_model_id); Epsilon is immune to one kind
     s16 special_power;  // that attack's strength (set_model_param)
-    s16 kill_count;  // TObjPlayer::get_kill_count, capped at 999
-    s16 immunity_flags;  // test_immunity_flags
+    s16 kill_count;     // TObjPlayer::get_kill_count, capped at 999
+    s16 immunity_flags; // test_immunity_flags
     u8 pad_11E[0x2];
-    CsnGroundCandidates ground_candidates;  // ground_cache points here
+    CsnGroundCandidates ground_candidates; // ground_cache points here
     SubtractiveRng rng;
     Vec ground_normal;
     StatusEffect status_effects[5];
-    Vec move_origin;  // where the current move started (calc_velocity_toward_destination's from)
-    Vec move_destination;  // where the current move goes
+    Vec move_origin;      // where the current move started (calc_velocity_toward_destination's from)
+    Vec move_destination; // where the current move goes
     TObjChara *target;
-    s32 move_timer;  // frames spent on the current move; reset when a new destination is picked
-    player_stats *stat_block;  // the stat block get_stats returns
-    f32 frame_timer;  // frames counted up or down by the current behaviour
+    s32 move_timer;           // frames spent on the current move; reset when a new destination is picked
+    player_stats *stat_block; // the stat block get_stats returns
+    f32 frame_timer;          // frames counted up or down by the current behaviour
     s16 hpmax;
     s16 tpmax;
-    s16 hp_bonus;  // what items add to the HP maximum (add_actor_hp_bonus)
-    s16 tp_bonus;  // and to the TP maximum
+    s16 hp_bonus; // what items add to the HP maximum (add_actor_hp_bonus)
+    s16 tp_bonus; // and to the TP maximum
     // Combat stats filled by recalc_combat_stats: base_* are the stat block's
     // values plus the item bonuses, the others the current values after the
     // Shifta/Deband boosts and status effects.
-    s16 base_atp;  // stat block ATP
-    s16 base_atp_range;  // the attack params' ATP max - min
-    s16 base_evp;  // stat block EVP plus the item bonus
-    s16 base_dfp;  // the stat block's DFP plus the item bonus
-    s16 atp;  // base_atp with Shifta
-    s16 atp_range;  // base_atp_range with Shifta
+    s16 base_atp;       // stat block ATP
+    s16 base_atp_range; // the attack params' ATP max - min
+    s16 base_evp;       // stat block EVP plus the item bonus
+    s16 base_dfp;       // the stat block's DFP plus the item bonus
+    s16 atp;            // base_atp with Shifta
+    s16 atp_range;      // base_atp_range with Shifta
     s16 evp;
-    s16 dfp;  // base_dfp with Deband; the guard formulas subtract it from the attacker's ATP
-    s16 ata;  // stat block ATA plus the attack params' bonus
-    s16 lck;  // stat block LCK
-    u16 attacker_id;  // entity id of whoever last hit it; 6x89 sets a player's killer
-    u16 local_attacker_id;  // the last local player that hit it (record_attack_source, single screen); distribute_experience awards it
-    u16 owner_entity_id;  // entity id of the object that set it (TOMineTrap: the setting player); NO_ENTITY_ID none
+    s16 dfp;         // base_dfp with Deband; the guard formulas subtract it from the attacker's ATP
+    s16 ata;         // stat block ATA plus the attack params' bonus
+    s16 lck;         // stat block LCK
+    u16 attacker_id; // entity id of whoever last hit it; 6x89 sets a player's killer
+    u16 local_attacker_id; // the last local player that hit it (record_attack_source, single screen); distribute_experience awards it
+    u16 owner_entity_id; // entity id of the object that set it (TOMineTrap: the setting player); NO_ENTITY_ID none
     u8 pad_2DA[0x2];
     // Bit 1: hit by a ranged attack (calc_distance_accuracy_penalty); bit 2: a
     // Recon whose Recobox died. Cleared with the attack receipts.
     u32 hit_flags;
-    s32 unused;  // the constructor clears it; nothing in the game reads or writes it again
-    u32 target_attribute_mask;  // 1 native, 2 A.Beast, 4 machine (androids), 8 dark: what a weapon's attribute bonus targets
-    s16 element_attack[5];  // added to a physical hit, each scaled by the target's element_resist
-    s16 element_resist[5];  // percent of the attacker's element_attack taken away
-    Vec body_center;  // position raised to mid-body; effects spawn and distances are measured here
+    s32 unused;                // the constructor clears it; nothing in the game reads or writes it again
+    u32 target_attribute_mask; // 1 native, 2 A.Beast, 4 machine (androids), 8 dark: what a weapon's attribute bonus targets
+    s16 element_attack[5];     // added to a physical hit, each scaled by the target's element_resist
+    s16 element_resist[5];     // percent of the attacker's element_attack taken away
+    Vec body_center;           // position raised to mid-body; effects spawn and distances are measured here
     Vec velocity;
     // The pad driving it in place of its AI; TObjControl::run_task reads the
     // attack button and the stick (inferred).
     ControllerInputContext *controller_input;
     AttackParams *attack_params;
-    ActorParamBlock *param_block;  // get_actor_param_block
-    s32 mode_mask;  // 1 << mode, kept by set_action_state
-    s16 control_state;  // who drives it: 6 a script, 7 a fixed pose
+    ActorParamBlock *param_block; // get_actor_param_block
+    s32 mode_mask;                // 1 << mode, kept by set_action_state
+    s16 control_state;            // who drives it: 6 a script, 7 a fixed pose
     s16 mode;
     s16 phase;
-    s16 prev_mode;  // the mode before the last set_action_state
+    s16 prev_mode; // the mode before the last set_action_state
     s16 hp;
     s16 tp;
-    u32 low_game_flags;  // the enemy's status effect bits (actorFlags & 0x3F) the 6x9C packet last sent
+    u32 low_game_flags; // the enemy's status effect bits (actorFlags & 0x3F) the 6x9C packet last sent
 };
 
 LAYOUT_ASSERT(TObjCharaHpMaxOffset, offsetof(TObjChara, hpmax) == 0x2B8);

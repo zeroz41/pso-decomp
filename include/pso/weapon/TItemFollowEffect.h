@@ -16,8 +16,9 @@ public:
     s32 item_id;
     s32 joint;
     TParticleCtrl *particle;
-    u32 item_generation;  // get_item_system_generation() when built; a change ends it
+    u32 item_generation; // get_item_system_generation() when built; a change ends it
 };
+
 LAYOUT_ASSERT(TItemFollowEffect_size, sizeof(TItemFollowEffect) == 0x2C);
 
 void spawn_item_follow_effect(TObject *parent, TItemWeapon *weapon, s32 joint, s32 effect_id);

@@ -4,8 +4,16 @@
 #include "types.h"
 
 // One particle a technique spawns: its particle entry, spawn flags and scale.
-struct TechniqueEmitterSourceRow { u32 entry; u32 flags; f32 scale; };
+struct TechniqueEmitterSourceRow {
+    u32 entry;
+    u32 flags;
+    f32 scale;
+};
+
 // The particles a technique spawns at one level band.
-struct TechniqueEmitterSourceTable { const TechniqueEmitterSourceRow *rows; u32 count; };
+struct TechniqueEmitterSourceTable {
+    const TechniqueEmitterSourceRow *rows;
+    u32 count;
+};
 
 #endif

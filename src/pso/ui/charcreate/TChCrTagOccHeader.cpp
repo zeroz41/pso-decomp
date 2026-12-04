@@ -51,82 +51,66 @@ void TChCrTagOccHeader::run_task() {
     m_frame = m_frame + 1;
 }
 
-void TChCrTagOccHeader::render() { draw_header(); }
+void TChCrTagOccHeader::render() {
+    draw_header();
+}
 
 void TChCrTagOccHeader::draw_header() {
-  vec2f pos = {393.0f, 82.0f};
-  vec2f scale;
-  f32 intensity;
-  f32 alpha;
-  f32 depth;
-  s32 n;
-  s32 id;
-  intensity = (m_fade) * (m_highlight);
-  if (intensity <= 0.0f)
-  {
-    return;
-  }
-  if (is_selected())
-  {
-    depth = -2.4375f;
-  }
-  else
-  {
-    depth = -3.0625f;
-  }
-  alpha = intensity / 0.4f;
-  alpha = alpha * alpha;
-  if (alpha > 1.0f)
-  {
-    alpha = 1.0f;
-  }
-  scale.y = 1.0f;
-  scale.x = 1.0f;
-  if (intensity < 0.4f)
-  {
-    f32 t = (0.4f - intensity) / 0.4f;
-    f32 k = 0.15f * t;
-    scale.x = 1.0f + k;
-    scale.y = scale.x;
-  }
-  n = m_index;
-  if (n < 3)
-  {
-    id = n + 0x63;
-  }
-  else
-  {
-    id = ((n - 3) / 4) + 0x63;
-  }
-  draw_ui_sprite_shaded(id, &pos, &scale, depth, alpha, 1.0f);
-  if (!is_selected() || intensity <= 0.4f)
-  {
-    return;
-  }
-  intensity = (intensity - 0.4f) / 0.6f;
+    vec2f pos = { 393.0f, 82.0f };
+    vec2f scale;
+    f32 intensity;
+    f32 alpha;
+    f32 depth;
+    s32 n;
+    s32 id;
+    intensity = (m_fade) * (m_highlight);
+    if (intensity <= 0.0f) {
+        return;
+    }
+    if (is_selected()) {
+        depth = -2.4375f;
+    } else {
+        depth = -3.0625f;
+    }
+    alpha = intensity / 0.4f;
+    alpha = alpha * alpha;
+    if (alpha > 1.0f) {
+        alpha = 1.0f;
+    }
+    scale.y = 1.0f;
+    scale.x = 1.0f;
+    if (intensity < 0.4f) {
+        f32 t = (0.4f - intensity) / 0.4f;
+        f32 k = 0.15f * t;
+        scale.x = 1.0f + k;
+        scale.y = scale.x;
+    }
+    n = m_index;
+    if (n < 3) {
+        id = n + 0x63;
+    } else {
+        id = ((n - 3) / 4) + 0x63;
+    }
+    draw_ui_sprite_shaded(id, &pos, &scale, depth, alpha, 1.0f);
+    if (!is_selected() || intensity <= 0.4f) {
+        return;
+    }
+    intensity = (intensity - 0.4f) / 0.6f;
 
-  if ((m_index) < 3)
-  {
-    id = (m_index) + 0xad;
-  }
-  else
-  {
-    id = (m_index) + 0xad;
-  }
-  intensity = intensity;
-  if (is_selected())
-  {
-    f32 s = sin_table_lookup((m_frame) << 9);
-    intensity = __fmadds(0.25f, s, intensity);
-    if (intensity < 0.0f)
-    {
-      intensity = 0.0f;
+    if ((m_index) < 3) {
+        id = (m_index) + 0xad;
+    } else {
+        id = (m_index) + 0xad;
     }
-    else
-      if (intensity > 1.0f)
-    {
-      intensity = 1.0f;
+    intensity = intensity;
+    if (is_selected()) {
+        f32 s = sin_table_lookup((m_frame) << 9);
+        intensity = __fmadds(0.25f, s, intensity);
+        if (intensity < 0.0f) {
+            intensity = 0.0f;
+        } else if (intensity > 1.0f) {
+            intensity = 1.0f;
+        }
     }
-  }
-  draw_ui_sprite_shaded(id, &pos, &scale, -2.125f, intensity, 1.0f);
+    draw_ui_sprite_shaded(id, &pos, &scale, -2.125f, intensity, 1.0f);
 }

@@ -26,9 +26,9 @@ struct TObjDFDemo5 : public TObjBase {
     s32 angle;
     s32 timer;
     f32 frame;
-    ModelNodePositionCapture *node_list0;     // tracks emitter_positions
+    ModelNodePositionCapture *node_list0; // tracks emitter_positions
     Vec emitter_positions[2];
-    ModelNodePositionCapture *node_list1;     // tracks tail_position
+    ModelNodePositionCapture *node_list1; // tracks tail_position
     Vec tail_position;
     static const char *name;
 };

@@ -76,6 +76,7 @@ void TScreenFadeOut::run_task() {
         this->suspend_update();
     }
 }
+
 #pragma pop
 
 TScreenFadeIn::TScreenFadeIn(TObject *parent, void (*callback)(TObject *)) : TScreenFade(tl_fade) {
@@ -92,7 +93,7 @@ TScreenFadeIn::~TScreenFadeIn() {}
 #pragma opt_common_subs off
 
 void TScreenFadeIn::run_task() {
-    this->alpha = (f32) (this->alpha - 8.0f);
+    this->alpha = (f32)(this->alpha - 8.0f);
     if (this->alpha <= 0.0f) {
         this->alpha = 0.0f;
         if (callback != NULL) {
@@ -101,9 +102,11 @@ void TScreenFadeIn::run_task() {
         this->suspend_update();
     }
 }
+
 #pragma pop
 
-TDeathTintFade::TDeathTintFade(TObject *parent, void (*callback)(TDeathTintFade *fade), s32 viewport_index) : TScreenFade(parent) {
+TDeathTintFade::TDeathTintFade(TObject *parent, void (*callback)(TDeathTintFade *fade), s32 viewport_index)
+    : TScreenFade(parent) {
     this->callback = callback;
     alpha = 0.0f;
     color.g = 0;
@@ -129,9 +132,10 @@ void TDeathTintFade::run_task() {
     TWindowCtrlMain::set_fill_color(viewport_index, packed_color);
 }
 
-void TDeathTintFade::render() {  }
+void TDeathTintFade::render() {}
 
-TColorOverlayFade::TColorOverlayFade(TObject *parent, s32 pad_1C, s32 duration, u8 c3, u8 c0, u8 c1, u8 c2) : TObject(parent) {
+TColorOverlayFade::TColorOverlayFade(TObject *parent, s32 pad_1C, s32 duration, u8 c3, u8 c0, u8 c1, u8 c2)
+    : TObject(parent) {
     u32 c;
     this->pad_1C = pad_1C;
     frame = 0;
@@ -171,7 +175,12 @@ s32 TColorOverlayFade::lerp_color(f32 t) {
     b0 = start_color[2];
     r0 = start_color[0];
     a0 = start_color[3];
-    return (((((((s32) __fmadds(t, (f32) (target_color[0] - r0), (f32) r0) << 24)) | (((s32) __fmadds(t, (f32) (target_color[1] - g0), (f32) g0) << 16) & 0xFF0000 & ~0xFF000000)) & ~0xFF00) | (((s32) __fmadds(t, (f32) (target_color[2] - b0), (f32) b0) << 8) & 0xFF00)) & ~0xFF) | ((s32) __fmadds(t, (f32) (target_color[3] - a0), (f32) a0) & 0xFF);
+    return (((((((s32)__fmadds(t, (f32)(target_color[0] - r0), (f32)r0) << 24)) |
+               (((s32)__fmadds(t, (f32)(target_color[1] - g0), (f32)g0) << 16) & 0xFF0000 & ~0xFF000000)) &
+              ~0xFF00) |
+             (((s32)__fmadds(t, (f32)(target_color[2] - b0), (f32)b0) << 8) & 0xFF00)) &
+            ~0xFF) |
+           ((s32)__fmadds(t, (f32)(target_color[3] - a0), (f32)a0) & 0xFF);
 }
 
 TScreenFadeController::TScreenFadeController(TObject *parent) : TObject(parent) {
@@ -214,6 +223,7 @@ void TScreenFadeController::step_fade_opacity_decrease() {
         mode = 0;
     }
 }
+
 #pragma pop
 
 void init_fadeout_state(void (*callback)()) {
@@ -240,6 +250,7 @@ void TScreenFadeController::step_fade_opacity_increase() {
         mode = 0;
     }
 }
+
 #pragma pop
 
 #pragma push
@@ -255,6 +266,7 @@ void TScreenFadeController::tick_fade_counter() {
         mode = 0;
     }
 }
+
 #pragma pop
 
 void TScreenFadeController::run_task() {

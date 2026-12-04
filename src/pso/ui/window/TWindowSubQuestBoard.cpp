@@ -31,11 +31,17 @@ __declspec(section ".rodata") static const NJS_POINT2 option_value_window_size A
 
 const char *TWindowSubQuestBoard::class_name = "TWindowSubQuestBoard";
 
-int TWindowSubQuestBoardSelect::is_cancelled() { return this->state_flags & 0x2; }
+int TWindowSubQuestBoardSelect::is_cancelled() {
+    return this->state_flags & 0x2;
+}
 
-int TWindowSubQuestBoardSelect::is_open() { return this->state_flags & 0x1; }
+int TWindowSubQuestBoardSelect::is_open() {
+    return this->state_flags & 0x1;
+}
 
-u8 TWindowSubQuestBoardSelect::get_page_index() { return this->slot; }
+u8 TWindowSubQuestBoardSelect::get_page_index() {
+    return this->slot;
+}
 
 TWindowSubQuestBoard::TWindowSubQuestBoard(TObject *object, s32 client) : TObject(object) {
     this->m_name = class_name;
@@ -49,7 +55,10 @@ TWindowSubQuestBoard::TWindowSubQuestBoard(TObject *object, s32 client) : TObjec
 
 TWindowSubQuestBoard::~TWindowSubQuestBoard() {
     TWindowCtrl::clear_quest_board_open();
-    if (select_window != NULL) { select_window->close(); select_window = NULL; }
+    if (select_window != NULL) {
+        select_window->close();
+        select_window = NULL;
+    }
 }
 
 void TWindowSubQuestBoard::run_task() {
@@ -69,8 +78,8 @@ void TWindowSubQuestBoard::run_task() {
         }
         break;
     case 3:
-        this->quest_thread_board = TQuestThreadBoard::create_instance(
-            quest_board_handlers[(s8)select_window->get_page_index()].label);
+        this->quest_thread_board =
+            TQuestThreadBoard::create_instance(quest_board_handlers[(s8)select_window->get_page_index()].label);
         this->state = 4;
     case 4:
         if (!this->quest_thread_board->all_parents_unqueued_for_destruction()) {
@@ -83,7 +92,7 @@ void TWindowSubQuestBoard::run_task() {
     }
 }
 
-void TWindowSubQuestBoard::render() {  }
+void TWindowSubQuestBoard::render() {}
 
 void set_card_flags_direct(s32 client_id, s32 value) {
     set_card_window_flags(client_id, value, -2);
@@ -118,8 +127,14 @@ TWindowSubOption::TWindowSubOption(TWindowMainMenu *parent, s32 client) : TObjec
 }
 
 TWindowSubOption::~TWindowSubOption() {
-    if (value_window != 0) { value_window->close(); value_window = 0; }
-    if (menu != NULL) { menu->close(); menu = NULL; }
+    if (value_window != 0) {
+        value_window->close();
+        value_window = 0;
+    }
+    if (menu != NULL) {
+        menu->close();
+        menu = NULL;
+    }
 }
 
 void TWindowSubOption::run_task() {
@@ -157,12 +172,13 @@ void TWindowSubOption::run_task() {
     }
 }
 
-void TWindowSubOption::render() {  }
+void TWindowSubOption::render() {}
 
 TWindowMenu *TWindowSubOption::create_option_menu_window() {
     TWindowMenu *titled_window_menu;
 
-    titled_window_menu = create_titled_window_menu(get_window_layout_position(21), 6, TWindowSubStatusDisp::get_message_10(42), client_id);
+    titled_window_menu = create_titled_window_menu(get_window_layout_position(21), 6,
+                                                   TWindowSubStatusDisp::get_message_10(42), client_id);
     if (!is_split_screen()) {
         titled_window_menu->add_text_entry((TWindowSubStatusDisp::get_message_10(102)), 6, 0);
     }
@@ -210,7 +226,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(167), 1);
         flag = TWindowKeyBoardHard::test_card_flag_8(client_id);
         vibration = flag;
-        value = (s16) flag;
+        value = (s16)flag;
         break;
     case 3:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(105));
@@ -270,7 +286,7 @@ void TWindowSubOption::update_photon_selection() {
     selected_menu_value = menu->get_selected_value();
     value = value_window->update_selected_item();
     if ((selected_menu_value == 4) && ((s8)vibration != value)) {
-        (vibration) = (u8) value;
+        (vibration) = (u8)value;
         if ((s8)vibration == 0) {
             start_pad_rumble_client(0xC0, 15, (s16)client_id);
         }

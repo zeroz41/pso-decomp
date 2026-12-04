@@ -15,10 +15,10 @@ public:
     static void destroy_instance();
     virtual void run_task();
     virtual void render();
-    GC_Mtx *matrices;   // the boss's node matrices
-    Vec pivot;          // origin transformed by the first matrix; render draws around it
-
+    GC_Mtx *matrices; // the boss's node matrices
+    Vec pivot;        // origin transformed by the first matrix; render draws around it
 };
+
 LAYOUT_ASSERT(TBoss7BodyBreakUp_size, sizeof(TBoss7BodyBreakUp) == 0x3C);
 
 #endif

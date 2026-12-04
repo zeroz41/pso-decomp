@@ -26,9 +26,13 @@ u8 *quest_dat_buffer;
 
 #include "pso/player/TObjPlayer.h"
 
-u8 *TQuestListOnline::get_quest_list_flag() { return online_quest_dat_buffer; }
+u8 *TQuestListOnline::get_quest_list_flag() {
+    return online_quest_dat_buffer;
+}
 
-u8 *TQuestListVM::get_quest_dat() { return quest_data_output_cursor; }
+u8 *TQuestListVM::get_quest_dat() {
+    return quest_data_output_cursor;
+}
 
 void TLobby::init_id_tables() {
     s32 i;
@@ -76,7 +80,7 @@ void setup_quest_list() {
     next_enemy_set_actor_id = 0;
     map_object_id_counter = 0;
     map_set_enemy_id_counter = 0;
-    switch ((s32) evt2_random_enemies_mode) {
+    switch ((s32)evt2_random_enemies_mode) {
     case 1:
         open_session(get_offline_quest_filename_buffer_b());
         break;
@@ -93,8 +97,8 @@ void setup_quest_list() {
         refresh_quest_list(get_offline_quest_filename_buffer_b());
         break;
     }
-    advance_object_id_counter((u16) map_object_id_counter);
-    advance_enemy_id_counter((u16) map_set_enemy_id_counter);
+    advance_object_id_counter((u16)map_object_id_counter);
+    advance_enemy_id_counter((u16)map_set_enemy_id_counter);
     object_condition_count = map_set_object_id_counter;
     enemy_condition_count = next_enemy_set_actor_id;
     get_total_object_set_count();

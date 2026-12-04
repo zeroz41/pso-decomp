@@ -28,7 +28,7 @@ public:
     void apply_clamped_mode_param();
 
     TObjEnemyColorFade fade;
-    TAttackTraceStrip *attack_trails[2];  // fed the sampled attack-motion points by update_attack_trail
+    TAttackTraceStrip *attack_trails[2]; // fed the sampled attack-motion points by update_attack_trail
     RenderFadeState camera_fades[4];
 };
 

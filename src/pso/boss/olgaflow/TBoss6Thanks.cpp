@@ -33,34 +33,37 @@
 #include "pso/effect/item/TItemEffLandHit.h"
 #include "ArrayCount.h"
 
-LAYOUT_ASSERT(Thanks_state, offsetof(TBoss6Thanks,state)==0x1c);
-LAYOUT_ASSERT(Thanks_current_motion, offsetof(TBoss6Thanks,current_motion)==0x20);
-LAYOUT_ASSERT(Thanks_next_motion, offsetof(TBoss6Thanks,next_motion)==0x24);
-LAYOUT_ASSERT(Thanks_frame0, offsetof(TBoss6Thanks,frame0)==0x28);
-LAYOUT_ASSERT(Thanks_frame1, offsetof(TBoss6Thanks,frame1)==0x2c);
-LAYOUT_ASSERT(Thanks_opacity, offsetof(TBoss6Thanks,opacity)==0x30);
-LAYOUT_ASSERT(Thanks_model0, offsetof(TBoss6Thanks,model0)==0x38);
-LAYOUT_ASSERT(Thanks_model1, offsetof(TBoss6Thanks,model1)==0x3c);
-LAYOUT_ASSERT(Thanks_texture0, offsetof(TBoss6Thanks,texture0)==0x40);
-LAYOUT_ASSERT(Thanks_texture1, offsetof(TBoss6Thanks,texture1)==0x44);
-LAYOUT_ASSERT(Thanks_motions, offsetof(TBoss6Thanks,motions)==0x48);
-LAYOUT_ASSERT(Thanks_motion1, offsetof(TBoss6Thanks,motion1)==0x50);
-LAYOUT_ASSERT(Thanks_particle_emitters, offsetof(TBoss6Thanks,particle_emitters)==0x54);
+LAYOUT_ASSERT(Thanks_state, offsetof(TBoss6Thanks, state) == 0x1c);
+LAYOUT_ASSERT(Thanks_current_motion, offsetof(TBoss6Thanks, current_motion) == 0x20);
+LAYOUT_ASSERT(Thanks_next_motion, offsetof(TBoss6Thanks, next_motion) == 0x24);
+LAYOUT_ASSERT(Thanks_frame0, offsetof(TBoss6Thanks, frame0) == 0x28);
+LAYOUT_ASSERT(Thanks_frame1, offsetof(TBoss6Thanks, frame1) == 0x2c);
+LAYOUT_ASSERT(Thanks_opacity, offsetof(TBoss6Thanks, opacity) == 0x30);
+LAYOUT_ASSERT(Thanks_model0, offsetof(TBoss6Thanks, model0) == 0x38);
+LAYOUT_ASSERT(Thanks_model1, offsetof(TBoss6Thanks, model1) == 0x3c);
+LAYOUT_ASSERT(Thanks_texture0, offsetof(TBoss6Thanks, texture0) == 0x40);
+LAYOUT_ASSERT(Thanks_texture1, offsetof(TBoss6Thanks, texture1) == 0x44);
+LAYOUT_ASSERT(Thanks_motions, offsetof(TBoss6Thanks, motions) == 0x48);
+LAYOUT_ASSERT(Thanks_motion1, offsetof(TBoss6Thanks, motion1) == 0x50);
+LAYOUT_ASSERT(Thanks_particle_emitters, offsetof(TBoss6Thanks, particle_emitters) == 0x54);
 
 const char *TBoss6Thanks::class_name = "TBoss6Thanks";
 
 // Where the object sits: render translates both models there, is_player_near measures the
 // players' distance to it and the emitters spawn at it (boss6_thanks_position is an inferred name).
-__declspec(section ".rodata") static Vec boss6_thanks_position = {-10000.0f, 0.0f, -1.7f};
+__declspec(section ".rodata") static Vec boss6_thanks_position = { -10000.0f, 0.0f, -1.7f };
 
 // Item type, group and index that any_player_has_listed_equipment looks for in each slot.
 extern const u8 listed_equipment_table[10][3] = {
-    {0, 0x2D, 0}, {0, 0x34, 0}, {0, 0x39, 0}, {0, 0x3E, 0}, {0, 0x41, 0},
-    {0, 0x44, 0}, {0, 0x4C, 0}, {1, 2, 0x27}, {1, 2, 0x31}, {1, 2, 0x32},
+    { 0, 0x2D, 0 }, { 0, 0x34, 0 }, { 0, 0x39, 0 }, { 0, 0x3E, 0 }, { 0, 0x41, 0 },
+    { 0, 0x44, 0 }, { 0, 0x4C, 0 }, { 1, 2, 0x27 }, { 1, 2, 0x31 }, { 1, 2, 0x32 },
 };
 
 static const Boss6ThanksEmitter boss6_thanks_particle_emitter_table[4] = {
-    {141, 0, 50}, {178, 30, 110}, {510, 50, 90}, {450, 70, 120},
+    { 141, 0, 50 },
+    { 178, 30, 110 },
+    { 510, 50, 90 },
+    { 450, 70, 120 },
 };
 
 void TItemWeaponRubyBullet::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
@@ -89,8 +92,7 @@ s32 any_player_has_listed_equipment(void) {
                 s32 k;
                 for (k = 0; k < 13; k++) {
                     TItem *it = pl->get_equipped_item(k);
-                    if (it != NULL && e[0] == it->get_item_type() &&
-                        e[1] == it->get_item_group() &&
+                    if (it != NULL && e[0] == it->get_item_type() && e[1] == it->get_item_group() &&
                         e[2] == it->get_item_index()) {
                         return 1;
                     }
@@ -102,14 +104,17 @@ s32 any_player_has_listed_equipment(void) {
 }
 
 s32 TBoss6Thanks::try_dispatch_darkfalz_phase() {
-    if (((s32) game_difficulty_selection == 0) || ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_equipment()) {
+    if (((s32)game_difficulty_selection == 0) ||
+        ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_equipment()) {
         return 0;
     }
     TBoss6Thanks::dispatch_darkfalz_phase();
     return 1;
 }
 
-s32 is_boss6_ship_door_open(void) { return TBoss6Thanks::check_ship_door(); }
+s32 is_boss6_ship_door_open(void) {
+    return TBoss6Thanks::check_ship_door();
+}
 
 s32 TBoss6Thanks::is_ship_door_ready() {
     if (check_ship_door() && !was_thanks_shown()) {
@@ -149,54 +154,55 @@ TBoss6Thanks::~TBoss6Thanks() {
 }
 
 void TBoss6Thanks::run_task() {
-  f32 lim;
-  s32 *next_motion_ref;
-  switch (state)
-  {
+    f32 lim;
+    s32 *next_motion_ref;
+    switch (state) {
     case 0:
-      mark_done();
-      break;
+        mark_done();
+        break;
     case 1:
-      advance_thanks_state();
-      break;
+        advance_thanks_state();
+        break;
     case 2:
-      update_fade_out();
-      break;
-  }
-  frame0 += 0.6f;
-  lim = ((f32) motions[current_motion]->nbFrame) - 1.0f;
-  if (frame0 >= lim)
-  {
-    frame0 -= lim;
-    if ((*(next_motion_ref = &next_motion)) != current_motion)
-    {
-      current_motion = *next_motion_ref;
+        update_fade_out();
+        break;
     }
-  }
-  frame1 += 0.6f;
-  lim = ((f32) motion1->nbFrame) - 1.0f;
-  if (frame1 >= lim)
-  {
-    frame1 -= lim;
-  }
+    frame0 += 0.6f;
+    lim = ((f32)motions[current_motion]->nbFrame) - 1.0f;
+    if (frame0 >= lim) {
+        frame0 -= lim;
+        if ((*(next_motion_ref = &next_motion)) != current_motion) {
+            current_motion = *next_motion_ref;
+        }
+    }
+    frame1 += 0.6f;
+    lim = ((f32)motion1->nbFrame) - 1.0f;
+    if (frame1 >= lim) {
+        frame1 -= lim;
+    }
 }
 
-void TBoss6Thanks::mark_done() { if (is_player_near()) { this->next_motion = 1; this->state = 1; } }
+void TBoss6Thanks::mark_done() {
+    if (is_player_near()) {
+        this->next_motion = 1;
+        this->state = 1;
+    }
+}
 
 void TBoss6Thanks::advance_thanks_state() {
-    if ((s32) this->current_motion == 1) {
+    if ((s32)this->current_motion == 1) {
         this->next_motion = 0;
         this->state = 2;
     }
 }
 
 void TBoss6Thanks::update_fade_out() {
-    if ((s32) this->current_motion != 1) {
+    if ((s32)this->current_motion != 1) {
         if (this->fade_frame == 0) {
             play_sound_effect(0x40033231, 0, 0, 0);
         }
         update_particle_emitters();
-        this->opacity = (f32) (0.99f * (1.0f - ((f32) this->fade_frame / 120.0f)));
+        this->opacity = (f32)(0.99f * (1.0f - ((f32)this->fade_frame / 120.0f)));
         if (this->fade_frame == 120) {
             play_sound_effect(0x40033232, 0, 0, 0);
             queue_destruction();
@@ -237,8 +243,7 @@ int TBoss6Thanks::is_player_near() {
     r = 30.0f;
     for (i = 0; i < n; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (p != NULL && TBoss6PlotFalz::is_active(p) &&
-            xyz_distance(&p->position, &boss6_thanks_position) <= r) {
+        if (p != NULL && TBoss6PlotFalz::is_active(p) && xyz_distance(&p->position, &boss6_thanks_position) <= r) {
             return 1;
         }
     }
@@ -281,8 +286,14 @@ void TBoss6Thanks::update_particle_emitters() {
         }
     }
 }
-void TBoss6Thanks::dispatch_darkfalz_phase() { set_story_flag_or_send_quest_flag(0x98); }
-void TBoss6Thanks::mark_thanks_shown() { set_story_flag_or_send_quest_flag(0x9A); }
+
+void TBoss6Thanks::dispatch_darkfalz_phase() {
+    set_story_flag_or_send_quest_flag(0x98);
+}
+
+void TBoss6Thanks::mark_thanks_shown() {
+    set_story_flag_or_send_quest_flag(0x9A);
+}
 
 s32 TBoss6Thanks::check_ship_door() {
     return get_story_flag(0x98) != 0;

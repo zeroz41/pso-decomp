@@ -27,7 +27,7 @@ TWindowMessage *TAdYesNoBaseGC::create_message_window() {
 
 TWindowMenu *TAdYesNoBaseGC::create_menu_window() {
     TAdYesNoBaseGC *owner = this;
-    NJS_POINT2 pos = {85.0f, 384.0f};
+    NJS_POINT2 pos = { 85.0f, 384.0f };
     TWindowMenu *menu = init_shop_judgment_window(&pos);
     menu->update_layout_height(470.0f);
     menu->align_menu_entry_positions();
@@ -40,12 +40,11 @@ void TAdYesNoBaseGC::init_parts(void *position, void *size) {
     copy_vec2(&message_size, size);
 }
 
-
 void TAdYesNoBaseGC::run_dialog() {
     s32 selected_menu_value;
     s32 timer;
 
-    this->prev_state = (s32) this->state;
+    this->prev_state = (s32)this->state;
     switch (this->state) {
     case 0:
         this->message_window = create_message_window();
@@ -67,7 +66,8 @@ void TAdYesNoBaseGC::run_dialog() {
                 this->exit_state = 4;
                 break;
             }
-        } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) ||
+                   test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             this->state = 2;
             this->exit_state = 4;
         }
@@ -83,8 +83,8 @@ void TAdYesNoBaseGC::run_dialog() {
         }
         timer = this->state_frames + 1;
         this->state_frames = timer;
-        if ((f32) timer > 4.5f) {
-            this->state = (s32) this->exit_state;
+        if ((f32)timer > 4.5f) {
+            this->state = (s32)this->exit_state;
         }
         break;
     case 3:
@@ -94,10 +94,11 @@ void TAdYesNoBaseGC::run_dialog() {
         on_cancel();
         break;
     }
-    if ((s32) this->prev_state != (s32) this->state) {
+    if ((s32)this->prev_state != (s32)this->state) {
         this->state_frames = 0;
     }
 }
+
 TAdYesNoBaseGC::~TAdYesNoBaseGC() {
     if (message_window != 0) {
         message_window->queue_destruction();
@@ -108,7 +109,6 @@ TAdYesNoBaseGC::~TAdYesNoBaseGC() {
         menu_window = 0;
     }
 }
-
 
 TAdYesNoBaseGC::TAdYesNoBaseGC(TObject *parent) : TObject(parent) {
     void *o;

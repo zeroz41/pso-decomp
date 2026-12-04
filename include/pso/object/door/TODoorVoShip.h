@@ -12,11 +12,11 @@ struct BmlResource;
 // door stops blocking players.
 struct TODoorVoShip : public TObjMapObject {
     enum {
-        SEAL_LIGHT_1 = 0x2,  // out once story flag 0x2C is set
-        SEAL_LIGHT_2 = 0x4,  // out once story flag 0x2D is set
-        SEAL_LIGHT_3 = 0x8,  // out once story flag 0x2E is set
+        SEAL_LIGHT_1 = 0x2, // out once story flag 0x2C is set
+        SEAL_LIGHT_2 = 0x4, // out once story flag 0x2D is set
+        SEAL_LIGHT_3 = 0x8, // out once story flag 0x2E is set
         SEAL_LIGHTS = SEAL_LIGHT_1 | SEAL_LIGHT_2 | SEAL_LIGHT_3,
-        FADE_RISING = 0x10   // light_color.a is rising
+        FADE_RISING = 0x10 // light_color.a is rising
     };
 
     TODoorVoShip(TObject *parent, ObjectSetData *set_data);
@@ -28,11 +28,11 @@ struct TODoorVoShip : public TObjMapObject {
     static void load_shared_resource();
 
     u8 pad_c8[0x4];
-    u32 light_flags;           // SEAL_LIGHT_* still burning, FADE_RISING
-    NJS_MOTION *shape_motion;  // the door's shape motion (fe_obj_fuuin_doa.njs)
-    NJS_OBJECT *light_model;   // the signal model the seal lights hang on
+    u32 light_flags;          // SEAL_LIGHT_* still burning, FADE_RISING
+    NJS_MOTION *shape_motion; // the door's shape motion (fe_obj_fuuin_doa.njs)
+    NJS_OBJECT *light_model;  // the signal model the seal lights hang on
     NJS_TEXLIST *light_texlist;
-    NJS_ARGB light_color;      // the seal lights' constant material; a pulses -1..0
+    NJS_ARGB light_color; // the seal lights' constant material; a pulses -1..0
 
     static BmlResource *bml_resource;
 };

@@ -19,9 +19,11 @@ TItemToolUseEffect::~TItemToolUseEffect() {}
 
 void TItemToolUseEffect::apply_use_effect() {
     void (TItemToolUseEffect::*effects[9])() = {
-        &TItemToolUseEffect::no_effect, &TItemToolUseEffect::send_nearby_players, &TItemToolUseEffect::restore_tp,
-        &TItemToolUseEffect::restore_hp, &TItemToolUseEffect::inflict_poison, &TItemToolUseEffect::inflict_paralysis,
-        &TItemToolUseEffect::inflict_shock, &TItemToolUseEffect::inflict_slow, &TItemToolUseEffect::inflict_confusion,
+        &TItemToolUseEffect::no_effect,         &TItemToolUseEffect::send_nearby_players,
+        &TItemToolUseEffect::restore_tp,        &TItemToolUseEffect::restore_hp,
+        &TItemToolUseEffect::inflict_poison,    &TItemToolUseEffect::inflict_paralysis,
+        &TItemToolUseEffect::inflict_shock,     &TItemToolUseEffect::inflict_slow,
+        &TItemToolUseEffect::inflict_confusion,
     };
     u8 technique = get_technique();
     if (technique < ARRAY_COUNT(effects)) {

@@ -15,45 +15,19 @@ extern f32 TAdRayGC_ray_quad_table[4][8];
 NJS_TEXLIST *TAdRayGC::ray_texture_list;
 
 NJS_TEXNAME ray_texnames[40] = {
-    { "f128_ray_left01", 0, 0 },
-    { "f128_ray_left02", 0, 0 },
-    { "f128_ray_left03", 0, 0 },
-    { "f128_ray_left04", 0, 0 },
-    { "f128_ray_left05", 0, 0 },
-    { "f128_ray_left06", 0, 0 },
-    { "f128_ray_left07", 0, 0 },
-    { "f128_ray_left08", 0, 0 },
-    { "f128_ray_left09", 0, 0 },
-    { "f128_ray_left10", 0, 0 },
-    { "f128_ray_left11", 0, 0 },
-    { "f128_ray_left12", 0, 0 },
-    { "f128_ray_left13", 0, 0 },
-    { "f128_ray_left14", 0, 0 },
-    { "f128_ray_left15", 0, 0 },
-    { "f128_ray_left16", 0, 0 },
-    { "f128_ray_left17", 0, 0 },
-    { "f128_ray_left18", 0, 0 },
-    { "f128_ray_left19", 0, 0 },
-    { "f128_ray_left20", 0, 0 },
-    { "f128_ray_right01", 0, 0 },
-    { "f128_ray_right02", 0, 0 },
-    { "f128_ray_right03", 0, 0 },
-    { "f128_ray_right04", 0, 0 },
-    { "f128_ray_right05", 0, 0 },
-    { "f128_ray_right06", 0, 0 },
-    { "f128_ray_right07", 0, 0 },
-    { "f128_ray_right08", 0, 0 },
-    { "f128_ray_right09", 0, 0 },
-    { "f128_ray_right10", 0, 0 },
-    { "f128_ray_right11", 0, 0 },
-    { "f128_ray_right12", 0, 0 },
-    { "f128_ray_right13", 0, 0 },
-    { "f128_ray_right14", 0, 0 },
-    { "f128_ray_right15", 0, 0 },
-    { "f128_ray_right16", 0, 0 },
-    { "f128_ray_right17", 0, 0 },
-    { "f128_ray_right18", 0, 0 },
-    { "f128_ray_right19", 0, 0 },
+    { "f128_ray_left01", 0, 0 },  { "f128_ray_left02", 0, 0 },  { "f128_ray_left03", 0, 0 },
+    { "f128_ray_left04", 0, 0 },  { "f128_ray_left05", 0, 0 },  { "f128_ray_left06", 0, 0 },
+    { "f128_ray_left07", 0, 0 },  { "f128_ray_left08", 0, 0 },  { "f128_ray_left09", 0, 0 },
+    { "f128_ray_left10", 0, 0 },  { "f128_ray_left11", 0, 0 },  { "f128_ray_left12", 0, 0 },
+    { "f128_ray_left13", 0, 0 },  { "f128_ray_left14", 0, 0 },  { "f128_ray_left15", 0, 0 },
+    { "f128_ray_left16", 0, 0 },  { "f128_ray_left17", 0, 0 },  { "f128_ray_left18", 0, 0 },
+    { "f128_ray_left19", 0, 0 },  { "f128_ray_left20", 0, 0 },  { "f128_ray_right01", 0, 0 },
+    { "f128_ray_right02", 0, 0 }, { "f128_ray_right03", 0, 0 }, { "f128_ray_right04", 0, 0 },
+    { "f128_ray_right05", 0, 0 }, { "f128_ray_right06", 0, 0 }, { "f128_ray_right07", 0, 0 },
+    { "f128_ray_right08", 0, 0 }, { "f128_ray_right09", 0, 0 }, { "f128_ray_right10", 0, 0 },
+    { "f128_ray_right11", 0, 0 }, { "f128_ray_right12", 0, 0 }, { "f128_ray_right13", 0, 0 },
+    { "f128_ray_right14", 0, 0 }, { "f128_ray_right15", 0, 0 }, { "f128_ray_right16", 0, 0 },
+    { "f128_ray_right17", 0, 0 }, { "f128_ray_right18", 0, 0 }, { "f128_ray_right19", 0, 0 },
     { "f128_ray_right20", 0, 0 },
 };
 __declspec(section ".data") NJS_TEXLIST ray_texture_list = { ray_texnames, 40 };
@@ -67,7 +41,10 @@ f32 TAdRayGC_ray_quad_table[4][8] = {
 
 const char *TAdRayGC::name = "TAdRayGC";
 
-void register_texture_f128_ray(void) { TAdRayGC::ray_texture_list = &ray_texture_list; load_streamed_prs_texture("f128_ray", &ray_texture_list); }
+void register_texture_f128_ray(void) {
+    TAdRayGC::ray_texture_list = &ray_texture_list;
+    load_streamed_prs_texture("f128_ray", &ray_texture_list);
+}
 
 void TAdRayGC::destroy_instance() {
     if (TAdRayGC::ray_texture_list != NULL) {
@@ -85,7 +62,6 @@ TAdRayGC::TAdRayGC(TObject *parent) : TObject(parent) {
 TAdRayGC::~TAdRayGC() {}
 
 void TAdRayGC::run_task() {
-
     frames = frames + 1;
     switch (state) {
     case 0:
@@ -109,7 +85,6 @@ void TAdRayGC::run_task() {
 }
 
 void TAdRayGC::render() {
-
     if (TMainTask::get_render_pass() != 1) {
         set_color_blending_mode(0, 8);
         set_color_blending_mode(1, 10);

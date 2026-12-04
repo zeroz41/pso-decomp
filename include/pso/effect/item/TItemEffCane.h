@@ -8,7 +8,7 @@ struct TItem;
 
 class TItemEffCane : public TObject {
 public:
-    TItemEffCane(TObject* parent, TItem* item, s32 attachment_index, s32 effect_id);
+    TItemEffCane(TObject *parent, TItem *item, s32 attachment_index, s32 effect_id);
     virtual ~TItemEffCane();
     virtual void run_task();
 
@@ -17,7 +17,7 @@ public:
     static void spawn_pair(TObject *parent, TItem *item, s32 first_attachment, s32 second_attachment);
 
     s32 attachment_index;
-    void* effect;
+    void *effect;
     s32 item_id;
 
     static const char *class_name;

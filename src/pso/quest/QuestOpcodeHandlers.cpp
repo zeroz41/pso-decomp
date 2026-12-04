@@ -168,17 +168,14 @@
 #include "ArrayCount.h"
 
 const s32 quest_sound_effect_ids[29] = {
-    0x54100, 0x52D01, 0x52802, 0x53703, 0x53704, 0x53705,
-    0x53F06, 0x53507, 0x52608, 0x52A09, 0x5250A, 0x5230B,
-    0x5250C, 0x5280D, 0x5250E, 0x5640F, 0x53C10, 0x5B211,
-    0x52812, 0x52813, 0x52E14, 0x40052D15, 0x52F16, 0x52D17,
-    0x3D20C, 0x5051A, 0x5251B, 0x52B1C, 0x4005191D,
+    0x54100, 0x52D01,    0x52802, 0x53703, 0x53704, 0x53705, 0x53F06, 0x53507, 0x52608,    0x52A09,
+    0x5250A, 0x5230B,    0x5250C, 0x5280D, 0x5250E, 0x5640F, 0x53C10, 0x5B211, 0x52812,    0x52813,
+    0x52E14, 0x40052D15, 0x52F16, 0x52D17, 0x3D20C, 0x5051A, 0x5251B, 0x52B1C, 0x4005191D,
 };
 const char quest_bgm_clear_filename[] = "clear.adx";
 const char quest_bgm_miniclear_filename[] = "miniclear.adx";
-__declspec(section ".data") const char* qst_bgm_filename_table[2] = {
-    quest_bgm_clear_filename, quest_bgm_miniclear_filename
-};
+__declspec(section ".data")
+const char *qst_bgm_filename_table[2] = { quest_bgm_clear_filename, quest_bgm_miniclear_filename };
 
 __declspec(section ".rodata") NJS_POINT2 qb_message_window_size[1] = { { 394.0f, 80.0f } };
 
@@ -1029,9 +1026,8 @@ const StartOrUpdateGbaJoybootTable lobby_index_identity_table_a = { { 0, 1, 2, 3
 // The position qst_op_open_pack_select opens the equip kind window at
 const NJS_POINT2 pack_select_window_pos = { 308.0f, 184.0f };
 
-const InitialFloorTable lobby_index_identity_table_b = {
-    { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 }
-};
+const InitialFloorTable lobby_index_identity_table_b = { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+                                                           17 } };
 
 // The <tag> names the message parser replaces, and their handlers.
 const QuestCommandTable message_substitution_handlers = { {
@@ -1057,15 +1053,16 @@ int quest_active_flag;
 int evt2_random_enemies_mode;
 
 enum qst_npc_technique {
-    QST_NPC_TECHNIQUE_NONE                       = 0x00,
-    QST_NPC_TECHNIQUE_FOIE_GIFOIE                = 0x01,
-    QST_NPC_TECHNIQUE_BARTA_GIBARTA              = 0x02,
-    QST_NPC_TECHNIQUE_NONE_NO_BACKOFF            = 0x03,
-    QST_NPC_TECHNIQUE_NONE_NO_BACKOFF_ALT        = 0x0A,
-    QST_NPC_TECHNIQUE_FOIE_GIFOIE_NO_BACKOFF     = 0x0B,
-    QST_NPC_TECHNIQUE_BARTA_GIBARTA_NO_BACKOFF   = 0x0C,
-    QST_NPC_TECHNIQUE_ZONDE_RAZONDE_NO_BACKOFF   = 0x0D,
+    QST_NPC_TECHNIQUE_NONE = 0x00,
+    QST_NPC_TECHNIQUE_FOIE_GIFOIE = 0x01,
+    QST_NPC_TECHNIQUE_BARTA_GIBARTA = 0x02,
+    QST_NPC_TECHNIQUE_NONE_NO_BACKOFF = 0x03,
+    QST_NPC_TECHNIQUE_NONE_NO_BACKOFF_ALT = 0x0A,
+    QST_NPC_TECHNIQUE_FOIE_GIFOIE_NO_BACKOFF = 0x0B,
+    QST_NPC_TECHNIQUE_BARTA_GIBARTA_NO_BACKOFF = 0x0C,
+    QST_NPC_TECHNIQUE_ZONDE_RAZONDE_NO_BACKOFF = 0x0D,
 };
+
 extern char qst_cstring_buffer[];
 
 QuestValue qst_args[8];
@@ -1077,9 +1074,13 @@ char qst_cstring_buffer[1028];
 
 LAYOUT_ASSERT(QuestVmContext_size, sizeof(QuestVmContext) == 0x174);
 
-void TObjDoor::set_main_warp_id(int main_warp_id) { city_main_warp_destination_id = main_warp_id; }
+void TObjDoor::set_main_warp_id(int main_warp_id) {
+    city_main_warp_destination_id = main_warp_id;
+}
 
-void force_switch_doors_closed(void) { switch_doors_force_closed = 1; }
+void force_switch_doors_closed(void) {
+    switch_doors_force_closed = 1;
+}
 
 void enable_door_masterkey(void) {
     door_masterkey_on = 1;
@@ -1101,24 +1102,49 @@ void set_quest_exit_callback(s32 quest_exit_callback) {
     quest_result_callbacks[3] = quest_exit_callback;
 }
 
-void TRaderMapCore::set_mode(int mode) { TRaderMapCore::render_mode = mode; }
-int quest_op_F821_split_screen_stub(s32, s32, s32, TItemData *) { return 0; }
-int quest_op_F822_split_screen_stub(s32) { return -1; }
-int quest_op_F821_stub(s32, s32, s32, TItemData *) { return 0; }
+void TRaderMapCore::set_mode(int mode) {
+    TRaderMapCore::render_mode = mode;
+}
 
-int quest_op_F822_stub(s32) { return -1; }
+int quest_op_F821_split_screen_stub(s32, s32, s32, TItemData *) {
+    return 0;
+}
 
-void disable_quest_warp(void) { quest_warp_enabled = 0; }
+int quest_op_F822_split_screen_stub(s32) {
+    return -1;
+}
 
-void override_warp_dest_floor(void) { lobby_quest_progress_flag = 1; }
+int quest_op_F821_stub(s32, s32, s32, TItemData *) {
+    return 0;
+}
 
-void TLobby::set_area_total(int a0) { area_total = a0; }
+int quest_op_F822_stub(s32) {
+    return -1;
+}
 
-void TLobby::set_lobby_id(int a0) { current_lobby_id = a0; }
+void disable_quest_warp(void) {
+    quest_warp_enabled = 0;
+}
 
-void set_ult_map(void) { ult_map_flag = 1; }
+void override_warp_dest_floor(void) {
+    lobby_quest_progress_flag = 1;
+}
 
-void PlayerTechniqueState::disable_techniques() { flags.set(2); }
+void TLobby::set_area_total(int a0) {
+    area_total = a0;
+}
+
+void TLobby::set_lobby_id(int a0) {
+    current_lobby_id = a0;
+}
+
+void set_ult_map(void) {
+    ult_map_flag = 1;
+}
+
+void PlayerTechniqueState::disable_techniques() {
+    flags.set(2);
+}
 
 void BattleMovementParams::bswap() {
     s32 i;
@@ -1128,13 +1154,21 @@ void BattleMovementParams::bswap() {
     }
 }
 
-Vec *copy_position(Vec *dst, const Vec *src) { return VecCopy(dst, src); }
+Vec *copy_position(Vec *dst, const Vec *src) {
+    return VecCopy(dst, src);
+}
 
-void clear_lobby_count(void) { lobby_count_value = 0; }
+void clear_lobby_count(void) {
+    lobby_count_value = 0;
+}
 
-int TLobby::get_lobby_count() {  return lobby_count_value; }
+int TLobby::get_lobby_count() {
+    return lobby_count_value;
+}
 
-int TLobby::is_warning_aram_load_done() {  return warning_aram_load_done_flag; }
+int TLobby::is_warning_aram_load_done() {
+    return warning_aram_load_done_flag;
+}
 
 void G_SyncQuestRegister_6x77::init() {
     header.subcommand = 0x77;
@@ -1153,7 +1187,9 @@ void G_SyncQuestRegister_6x77::send() {
     send_subcommand((u8 *)this);
 }
 
-void set_screen_bw(void) { camera_capture_flags = (camera_capture_flags | 0x10); }
+void set_screen_bw(void) {
+    camera_capture_flags = (camera_capture_flags | 0x10);
+}
 
 void CurvePathPoint::bswap() {
     bswap_32((u32 *)&pos.x);
@@ -1166,27 +1202,70 @@ Vec *set_quest_col_warp_position(TObjQuestColApcINW *trigger, const Vec *positio
     return VecCopy(&trigger->warp_pos, position);
 }
 
-int get_gba_download_state(void) {  return gba_download_state; }
+int get_gba_download_state(void) {
+    return gba_download_state;
+}
 
-void gba_set_identifiers(int a0, int a1) { gba_identifier_value = a1; gba_identifier_slot_plus_1 = (a0 + 1); }
+void gba_set_identifiers(int a0, int a1) {
+    gba_identifier_value = a1;
+    gba_identifier_slot_plus_1 = (a0 + 1);
+}
 
-void TObjPlayer::set_kill_count(s16 count) { kill_count = count; }
+void TObjPlayer::set_kill_count(s16 count) {
+    kill_count = count;
+}
 
-void TObject::toggle_pause() { m_flags ^= PAUSE_UPDATE; }
-s32 get_npc_object_number(TObjNpcBase *npc) { return npc->object_number; }
-s32 get_field_d4(void* p) { return *(s32*)((char*)p + 0xd4); }
-void disable_player_warp(TObjPlayer *p) { p->disable_warp(); }
+void TObject::toggle_pause() {
+    m_flags ^= PAUSE_UPDATE;
+}
 
-void enable_player_warp(TObjPlayer *p) { p->enable_warp(); }
+s32 get_npc_object_number(TObjNpcBase *npc) {
+    return npc->object_number;
+}
 
-int is_player_idle(TObjPlayer *p) { return p->test_action_mask(2); }
-s32 TObjPlayer::is_walking() { return test_action_mask(4); }
-int TObjPlayer::is_running() { return test_action_mask(0x10); }
-int is_player_attacking(TObjPlayer *p) { return p->test_action_mask(0xE0); }
-int is_player_casting_technique(TObjPlayer *p) { return p->test_action_mask(0x100); }
-int is_player_using_photon_blast(TObjPlayer *p) { return p->test_action_mask(0x200); }
-int is_player_guarding(TObjPlayer *p) { return p->test_action_mask(0x400); }
-int TObjPlayer::is_hurt_or_knocked_down() { return test_action_mask(0x6000); }
+s32 get_field_d4(void *p) {
+    return *(s32 *)((char *)p + 0xd4);
+}
+
+void disable_player_warp(TObjPlayer *p) {
+    p->disable_warp();
+}
+
+void enable_player_warp(TObjPlayer *p) {
+    p->enable_warp();
+}
+
+int is_player_idle(TObjPlayer *p) {
+    return p->test_action_mask(2);
+}
+
+s32 TObjPlayer::is_walking() {
+    return test_action_mask(4);
+}
+
+int TObjPlayer::is_running() {
+    return test_action_mask(0x10);
+}
+
+int is_player_attacking(TObjPlayer *p) {
+    return p->test_action_mask(0xE0);
+}
+
+int is_player_casting_technique(TObjPlayer *p) {
+    return p->test_action_mask(0x100);
+}
+
+int is_player_using_photon_blast(TObjPlayer *p) {
+    return p->test_action_mask(0x200);
+}
+
+int is_player_guarding(TObjPlayer *p) {
+    return p->test_action_mask(0x400);
+}
+
+int TObjPlayer::is_hurt_or_knocked_down() {
+    return test_action_mask(0x6000);
+}
 
 s32 TObjPlayer::is_in_death_state() {
     return test_action_mask(0x8000);
@@ -1386,7 +1465,9 @@ quest_suspend_reason QuestVmContext::dispatch() {
     return reason;
 }
 
-unsigned char read_u8() { return qst_code[qst_pc++]; }
+unsigned char read_u8() {
+    return qst_code[qst_pc++];
+}
 
 u16 read_be_u16(void) {
     u16 value;
@@ -1413,11 +1494,13 @@ void append_string_to_buffer(char *dest) {
     expand_message_substitutions(qst_code + qst_pc, dest);
     qst_pc += string_length + 1;
 }
-u8 *qst_label_address(int label) {  return qst_code + qst_function_table[(u16)label]; }
 
-void qst_call_stack_push(s32 value)
-{
-  qst_call_stack[qst_call_stack_depth++] = value;
+u8 *qst_label_address(int label) {
+    return qst_code + qst_function_table[(u16)label];
+}
+
+void qst_call_stack_push(s32 value) {
+    qst_call_stack[qst_call_stack_depth++] = value;
 }
 
 s32 qst_call_stack_pop(void) {
@@ -1486,12 +1569,12 @@ void qst_getargs_u8_s32_u16(s32 op) {
 void qst_getargs_u16_u8_u8ptr(s32 op) {
     u8 buf[16];
     JumpOnHandler fn = (JumpOnHandler)qst_opcode_table[op].handler;
-    u16 label = ((s32 (*)(void))read_be_u16)();
-    u8 count = ((s32 (*)(void))read_u8)();
+    u16 label = ((s32(*)(void))read_be_u16)();
+    u8 count = ((s32(*)(void))read_u8)();
     s32 i;
 
     for (i = 0; i < count; i++) {
-        buf[i] = ((s32 (*)(void))read_u8)();
+        buf[i] = ((s32(*)(void))read_u8)();
     }
     fn(label, count, buf);
 }
@@ -1499,8 +1582,8 @@ void qst_getargs_u16_u8_u8ptr(s32 op) {
 void qst_getargs_s32_u8_s16ptr(s32 op) {
     u16 buf[16];
     SwitchJumpHandler fn = (SwitchJumpHandler)qst_opcode_table[op].handler;
-    s32 first = ((s32 (*)(void))read_u8)();
-    u8 count = ((s32 (*)(void))read_u8)();
+    s32 first = ((s32(*)(void))read_u8)();
+    u8 count = ((s32(*)(void))read_u8)();
     s32 i;
 
     for (i = 0; i < count; i++) {
@@ -1526,7 +1609,7 @@ void qst_getargs_u16_u8(s32 op) {
     fn(a, read_u8());
 }
 
-void qst_op_nop(void) {  }
+void qst_op_nop(void) {}
 
 void qst_op_ret(void) {
     u32 nested = qst_call_stack_depth > 0;
@@ -1538,9 +1621,13 @@ void qst_op_ret(void) {
     }
 }
 
-void qst_op_exit(void) { qst_suspend_reason = QST_SUSPEND_EXIT; }
+void qst_op_exit(void) {
+    qst_suspend_reason = QST_SUSPEND_EXIT;
+}
 
-void qst_op_sync(void) { qst_suspend_reason = QST_SUSPEND_SYNC; }
+void qst_op_sync(void) {
+    qst_suspend_reason = QST_SUSPEND_SYNC;
+}
 
 void qst_op_thread(u16 label) {
     TQuestThread::create_in_root(label);
@@ -1554,11 +1641,17 @@ void qst_op_let(s32 dst, s32 src) {
     qst_registers[(u8)dst].i = qst_registers[(u8)src].i;
 }
 
-void qst_op_leti(int a0, int a1) { qst_registers[(unsigned char)(a0)].i = a1; }
+void qst_op_leti(int a0, int a1) {
+    qst_registers[(unsigned char)(a0)].i = a1;
+}
 
-void qst_op_letb(int a0, int a1) { qst_registers[(unsigned char)(a0)].i = (a1 & 0xff); }
+void qst_op_letb(int a0, int a1) {
+    qst_registers[(unsigned char)(a0)].i = (a1 & 0xff);
+}
 
-void qst_op_letw(int a0, int a1) { qst_registers[(unsigned char)(a0)].i = (a1 & 0xffff); }
+void qst_op_letw(int a0, int a1) {
+    qst_registers[(unsigned char)(a0)].i = (a1 & 0xffff);
+}
 
 void qst_op_leta(s32 dst, s32 src) {
     qst_registers[(u8)dst].p = &qst_registers[(u8)src];
@@ -1598,7 +1691,7 @@ void qst_op_grev(s32 flag) {
 }
 
 void qst_op_glet(u16 flag, s32 reg) {
-    if ((s32) qst_registers[(u8)reg].i != 0) {
+    if ((s32)qst_registers[(u8)reg].i != 0) {
         set_story_flag_or_send_quest_flag(flag);
         return;
     }
@@ -1617,7 +1710,9 @@ void qst_op_add(s32 dst, s32 src) {
     qst_registers[(u8)dst].i += qst_registers[(u8)src].i;
 }
 
-void qst_op_addi(int a0, int a1) { qst_registers[(unsigned char)(a0)].i += a1; }
+void qst_op_addi(int a0, int a1) {
+    qst_registers[(unsigned char)(a0)].i += a1;
+}
 
 void qst_op_sub(s32 dst, s32 src) {
     qst_registers[(u8)dst].i -= qst_registers[(u8)src].i;
@@ -1636,7 +1731,7 @@ void qst_op_muli(s32 dst, s32 value) {
 }
 
 void qst_op_div(s32 dst, s32 src) {
-    qst_registers[(u8)dst].i /= (s32) qst_registers[(u8)src].i;
+    qst_registers[(u8)dst].i /= (s32)qst_registers[(u8)src].i;
 }
 
 void qst_op_divi(s32 dst, s32 value) {
@@ -1667,7 +1762,9 @@ void qst_op_xori(s32 dst, s32 value) {
     qst_registers[(u8)dst].i ^= value;
 }
 
-void qst_op_jmp(int a0) { qst_pc = qst_function_table[(u16)a0]; }
+void qst_op_jmp(int a0) {
+    qst_pc = qst_function_table[(u16)a0];
+}
 
 void qst_op_mod(s32 dst, s32 src) {
     qst_registers[(u8)dst].i %= qst_registers[(u8)src].i;
@@ -1685,7 +1782,7 @@ void qst_op_call(u16 label) {
 void qst_op_jmp_on(s32 label, u8 count, u8 *regs) {
     s32 i;
     for (i = 0; i < count; i++) {
-        if ((s32) qst_registers[(u8)*regs++].i == 0) {
+        if ((s32)qst_registers[(u8)*regs++].i == 0) {
             return;
         }
     }
@@ -1698,7 +1795,7 @@ void qst_op_jmp_off(s32 label, u8 count, u8 *regs) {
         u8 reg = *regs;
         count--;
         regs++;
-        all_off &= (u8) ((s32) qst_registers[(u8)reg].i == 0);
+        all_off &= (u8)((s32)qst_registers[(u8)reg].i == 0);
     }
     if (all_off != 0) {
         qst_pc = qst_function_table[(u16)label];
@@ -1706,121 +1803,121 @@ void qst_op_jmp_off(s32 label, u8 count, u8 *regs) {
 }
 
 void qst_op_jmp_eq(s32 reg1, s32 reg2, s32 label) {
-    if ((s32) qst_registers[(u8)reg1].i == (s32) qst_registers[(u8)reg2].i) {
+    if ((s32)qst_registers[(u8)reg1].i == (s32)qst_registers[(u8)reg2].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmpi_eq(s32 reg, s32 value, s32 label) {
-    if (value == (s32) qst_registers[(u8)reg].i) {
+    if (value == (s32)qst_registers[(u8)reg].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmp_ne(s32 reg1, s32 reg2, s32 label) {
-    if ((s32) qst_registers[(u8)reg1].i != (s32) qst_registers[(u8)reg2].i) {
+    if ((s32)qst_registers[(u8)reg1].i != (s32)qst_registers[(u8)reg2].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmpi_ne(s32 reg, s32 value, s32 label) {
-    if (value != (s32) qst_registers[(u8)reg].i) {
+    if (value != (s32)qst_registers[(u8)reg].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_ujmp_gt(s32 reg1, s32 reg2, s32 label) {
-    if ((u32) qst_registers[(u8)reg1].i > (u32) qst_registers[(u8)reg2].i) {
+    if ((u32)qst_registers[(u8)reg1].i > (u32)qst_registers[(u8)reg2].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_ujmpi_gt(s32 reg, u32 value, s32 label) {
-    if ((u32) qst_registers[(u8)reg].i > value) {
+    if ((u32)qst_registers[(u8)reg].i > value) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmp_gt(s32 reg1, s32 reg2, s32 label) {
-    if ((s32) qst_registers[(u8)reg1].i > (s32) qst_registers[(u8)reg2].i) {
+    if ((s32)qst_registers[(u8)reg1].i > (s32)qst_registers[(u8)reg2].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmpi_gt(s32 reg, s32 value, s32 label) {
-    if ((s32) qst_registers[(u8)reg].i > value) {
+    if ((s32)qst_registers[(u8)reg].i > value) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_ujmp_lt(s32 reg1, s32 reg2, s32 label) {
-    if ((u32) qst_registers[(u8)reg1].i < (u32) qst_registers[(u8)reg2].i) {
+    if ((u32)qst_registers[(u8)reg1].i < (u32)qst_registers[(u8)reg2].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_ujmpi_lt(s32 reg, u32 value, s32 label) {
-    if ((u32) qst_registers[(u8)reg].i < value) {
+    if ((u32)qst_registers[(u8)reg].i < value) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmp_lt(s32 reg1, s32 reg2, s32 label) {
-    if ((s32) qst_registers[(u8)reg1].i < (s32) qst_registers[(u8)reg2].i) {
+    if ((s32)qst_registers[(u8)reg1].i < (s32)qst_registers[(u8)reg2].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmpi_lt(s32 reg, s32 value, s32 label) {
-    if ((s32) qst_registers[(u8)reg].i < value) {
+    if ((s32)qst_registers[(u8)reg].i < value) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_ujmp_ge(s32 reg1, s32 reg2, s32 label) {
-    if ((u32) qst_registers[(u8)reg1].i >= (u32) qst_registers[(u8)reg2].i) {
+    if ((u32)qst_registers[(u8)reg1].i >= (u32)qst_registers[(u8)reg2].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_ujmpi_ge(s32 reg, u32 value, s32 label) {
-    if ((u32) qst_registers[(u8)reg].i >= value) {
+    if ((u32)qst_registers[(u8)reg].i >= value) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmp_ge(s32 reg1, s32 reg2, s32 label) {
-    if ((s32) qst_registers[(u8)reg1].i >= (s32) qst_registers[(u8)reg2].i) {
+    if ((s32)qst_registers[(u8)reg1].i >= (s32)qst_registers[(u8)reg2].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmpi_ge(s32 reg, s32 value, s32 label) {
-    if ((s32) qst_registers[(u8)reg].i >= value) {
+    if ((s32)qst_registers[(u8)reg].i >= value) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_ujmp_le(s32 reg1, s32 reg2, s32 label) {
-    if ((u32) qst_registers[(u8)reg1].i <= (u32) qst_registers[(u8)reg2].i) {
+    if ((u32)qst_registers[(u8)reg1].i <= (u32)qst_registers[(u8)reg2].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_ujmpi_le(s32 reg, u32 value, s32 label) {
-    if ((u32) qst_registers[(u8)reg].i <= value) {
+    if ((u32)qst_registers[(u8)reg].i <= value) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmp_le(s32 reg1, s32 reg2, s32 label) {
-    if ((s32) qst_registers[(u8)reg1].i <= (s32) qst_registers[(u8)reg2].i) {
+    if ((s32)qst_registers[(u8)reg1].i <= (s32)qst_registers[(u8)reg2].i) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
 
 void qst_op_jmpi_le(s32 reg, s32 value, s32 label) {
-    if ((s32) qst_registers[(u8)reg].i <= value) {
+    if ((s32)qst_registers[(u8)reg].i <= value) {
         qst_pc = qst_function_table[(u16)label];
     }
 }
@@ -1828,7 +1925,7 @@ void qst_op_jmpi_le(s32 reg, s32 value, s32 label) {
 void qst_op_switch_jmp(s32 reg, u8 count, u16 *labels) {
     s32 case_index;
     case_index = qst_registers[(u8)reg].i;
-    if ((case_index < (s32) count) && (case_index >= 0)) {
+    if ((case_index < (s32)count) && (case_index >= 0)) {
         qst_op_jmp(labels[case_index]);
     }
 }
@@ -1836,16 +1933,18 @@ void qst_op_switch_jmp(s32 reg, u8 count, u16 *labels) {
 void qst_op_switch_call(s32 reg, u8 count, u16 *labels) {
     s32 case_index;
     case_index = qst_registers[(u8)reg].i;
-    if ((case_index < (s32) count) && (case_index >= 0)) {
+    if ((case_index < (s32)count) && (case_index >= 0)) {
         qst_op_call(labels[case_index]);
     }
 }
 
 void qst_op_stack_push(s32 reg) {
-    qst_call_stack_push((int) (qst_registers[(u8)reg].i));
+    qst_call_stack_push((int)(qst_registers[(u8)reg].i));
 }
 
-void qst_op_stack_pop(int a0) { qst_registers[(unsigned char)(a0)].i = qst_call_stack_pop(); }
+void qst_op_stack_pop(int a0) {
+    qst_registers[(unsigned char)(a0)].i = qst_call_stack_pop();
+}
 
 void qst_op_stack_pushm(s32 regs, s32 count) {
     s32 i;
@@ -1933,9 +2032,15 @@ void qst_op_list(void) {
     delete list;
 }
 
-void qst_op_fadein(void) { TLobby::set_fade_params(NULL); qst_suspend_reason = QST_WAIT_FADE; }
+void qst_op_fadein(void) {
+    TLobby::set_fade_params(NULL);
+    qst_suspend_reason = QST_WAIT_FADE;
+}
 
-void qst_op_fadeout(void) { init_fadeout_state(NULL); qst_suspend_reason = QST_WAIT_FADE; }
+void qst_op_fadeout(void) {
+    init_fadeout_state(NULL);
+    qst_suspend_reason = QST_WAIT_FADE;
+}
 
 void qst_op_se(void) {
     play_sound_effect(quest_sound_effect_ids[qst_args[0].i], 0, 0, 0);
@@ -2063,28 +2168,28 @@ void qst_op_npc_param() {
     s.base_level = qst_registers[i++].i;
 
     switch (qst_registers[i++].i) {
-        case QST_NPC_TECHNIQUE_NONE:
-            flags = TECHNIQUE_FLAGS_NONE;
-            break;
-        case QST_NPC_TECHNIQUE_FOIE_GIFOIE:
-            flags = TECHNIQUE_FLAGS_FOIE_GIFOIE;
-            break;
-        case QST_NPC_TECHNIQUE_BARTA_GIBARTA:
-            flags = TECHNIQUE_FLAGS_BARTA_GIBARTA;
-            break;
-        case QST_NPC_TECHNIQUE_NONE_NO_BACKOFF:
-        case QST_NPC_TECHNIQUE_NONE_NO_BACKOFF_ALT:
-            flags = TECHNIQUE_FLAGS_NONE_NO_BACKOFF;
-            break;
-        case QST_NPC_TECHNIQUE_FOIE_GIFOIE_NO_BACKOFF:
-            flags = TECHNIQUE_FLAGS_FOIE_GIFOIE_NO_BACKOFF;
-            break;
-        case QST_NPC_TECHNIQUE_BARTA_GIBARTA_NO_BACKOFF:
-            flags = TECHNIQUE_FLAGS_BARTA_GIBARTA_NO_BACKOFF;
-            break;
-        case QST_NPC_TECHNIQUE_ZONDE_RAZONDE_NO_BACKOFF:
-            flags = TECHNIQUE_FLAGS_ZONDE_RAZONDE_NO_BACKOFF;
-            break;
+    case QST_NPC_TECHNIQUE_NONE:
+        flags = TECHNIQUE_FLAGS_NONE;
+        break;
+    case QST_NPC_TECHNIQUE_FOIE_GIFOIE:
+        flags = TECHNIQUE_FLAGS_FOIE_GIFOIE;
+        break;
+    case QST_NPC_TECHNIQUE_BARTA_GIBARTA:
+        flags = TECHNIQUE_FLAGS_BARTA_GIBARTA;
+        break;
+    case QST_NPC_TECHNIQUE_NONE_NO_BACKOFF:
+    case QST_NPC_TECHNIQUE_NONE_NO_BACKOFF_ALT:
+        flags = TECHNIQUE_FLAGS_NONE_NO_BACKOFF;
+        break;
+    case QST_NPC_TECHNIQUE_FOIE_GIFOIE_NO_BACKOFF:
+        flags = TECHNIQUE_FLAGS_FOIE_GIFOIE_NO_BACKOFF;
+        break;
+    case QST_NPC_TECHNIQUE_BARTA_GIBARTA_NO_BACKOFF:
+        flags = TECHNIQUE_FLAGS_BARTA_GIBARTA_NO_BACKOFF;
+        break;
+    case QST_NPC_TECHNIQUE_ZONDE_RAZONDE_NO_BACKOFF:
+        flags = TECHNIQUE_FLAGS_ZONDE_RAZONDE_NO_BACKOFF;
+        break;
     }
 
     s.technique_flags = flags;
@@ -2231,21 +2336,28 @@ void qst_op_npc_crp_id(u8 first) {
 }
 
 void qst_op_npc_stop(void) {
-    send_npc_stop_6x69((s32) (u16) qst_args[0].i);
+    send_npc_stop_6x69((s32)(u16)qst_args[0].i);
 }
 
 void qst_op_npc_play(void) {
-    send_npc_control_6x69((s32) (u16) qst_args[0].i);
+    send_npc_control_6x69((s32)(u16)qst_args[0].i);
 }
 
-void qst_op_cam_quake(void) { TCameraCtrl::set_shake_preset(2); }
+void qst_op_cam_quake(void) {
+    TCameraCtrl::set_shake_preset(2);
+}
 
-void qst_op_cam_zmin(void *p) { begin_conversation_camera(); }
-void qst_op_cam_zmout(void *p) { end_conversation_camera(); }
+void qst_op_cam_zmin(void *p) {
+    begin_conversation_camera();
+}
 
-void qst_op_nop_85(void) {  }
+void qst_op_cam_zmout(void *p) {
+    end_conversation_camera();
+}
 
-void qst_op_nop_86(void) {  }
+void qst_op_nop_85(void) {}
+
+void qst_op_nop_86(void) {}
 
 void qst_op_cam_pan(u8 reg) {
     s32 r = reg;
@@ -2259,28 +2371,41 @@ void qst_op_cam_pan(u8 reg) {
         TCameraPan::create(&pos, frames, hold_frames);
     }
 }
-void qst_op_cam_adj(void* p) { request_follow_camera_recenter(); }
 
-void qst_op_npc_kill(void) {
-    quest_remove_npc_player(((u16) qst_args[0].i));
+void qst_op_cam_adj(void *p) {
+    request_follow_camera_recenter();
 }
 
-void qst_op_npc_nont(void) { disable_partner_chatter(); }
-void qst_op_npc_talk(void) { enable_partner_chatter(); }
+void qst_op_npc_kill(void) {
+    quest_remove_npc_player(((u16)qst_args[0].i));
+}
+
+void qst_op_npc_nont(void) {
+    disable_partner_chatter();
+}
+
+void qst_op_npc_talk(void) {
+    enable_partner_chatter();
+}
 
 void qst_op_disable_movement1(void) {
-    play_effect((u16) qst_args[0].i);
+    play_effect((u16)qst_args[0].i);
 }
 
 void qst_op_enable_movement1(void) {
-    send_code_45_to_player((u16) qst_args[0].i);
+    send_code_45_to_player((u16)qst_args[0].i);
 }
 
-void qst_op_p_noncol() { clear_hashi_versus2_flag(); }
-void qst_op_p_col() { set_hashi_versus2_flag(); }
+void qst_op_p_noncol() {
+    clear_hashi_versus2_flag();
+}
+
+void qst_op_p_col() {
+    set_hashi_versus2_flag();
+}
 
 void qst_op_p_look(void) {
-    quest_player_look_at_partner((u16) qst_args[0].i);
+    quest_player_look_at_partner((u16)qst_args[0].i);
 }
 
 void qst_op_pl_walk(u8 regs) {
@@ -2371,10 +2496,10 @@ void qst_op_particle_effect_nc(u8 regs) {
 void qst_op_particle_id(u8 first) {
     Vec point;
     s32 i = first;
-    s16 effect = (s16) qst_registers[i++].i;
+    s16 effect = (s16)qst_registers[i++].i;
     s32 lifetime = qst_registers[i++].i;
-    u16 id = (u16) qst_registers[i++].i;
-    f32 height = (f32) qst_registers[i].i;
+    u16 id = (u16)qst_registers[i++].i;
+    f32 height = (f32)qst_registers[i].i;
     TObjCollidable *actor = find_entity_by_id(id);
     if (actor != NULL) {
         VecCopy(&point, &actor->position);
@@ -2386,10 +2511,12 @@ void qst_op_particle_id(u8 first) {
 void qst_op_has_ep3_save_file() {
     u8 reg = qst_args[0].i;
     s32 ok = 0;
-    if (TAdPlayerLoadGC::probe_card_slot(0) != 0 && TAdPlayerLoadGC::find_card_file(0, "PSO3_CHARACTER") == 0 && TAdPlayerLoadGC::get_load_result(0) == 0) {
+    if (TAdPlayerLoadGC::probe_card_slot(0) != 0 && TAdPlayerLoadGC::find_card_file(0, "PSO3_CHARACTER") == 0 &&
+        TAdPlayerLoadGC::get_load_result(0) == 0) {
         ok = 1;
     }
-    if (ok == 0 && TAdPlayerLoadGC::probe_card_slot(1) != 0 && TAdPlayerLoadGC::find_card_file(1, "PSO3_CHARACTER") == 0 && TAdPlayerLoadGC::get_load_result(1) == 0) {
+    if (ok == 0 && TAdPlayerLoadGC::probe_card_slot(1) != 0 &&
+        TAdPlayerLoadGC::find_card_file(1, "PSO3_CHARACTER") == 0 && TAdPlayerLoadGC::get_load_result(1) == 0) {
         ok = 1;
     }
     qst_registers[reg].i = ok;
@@ -2422,7 +2549,7 @@ void qst_op_player_effect_nc(u8 regs) {
 }
 
 void qst_op_p_look_at(void) {
-    quest_player_face_actor((u16) qst_args[0].i, (u16) qst_args[1].i);
+    quest_player_face_actor((u16)qst_args[0].i, (u16)qst_args[1].i);
 }
 
 void qst_op_p_move(u8 regs) {
@@ -2431,10 +2558,10 @@ void qst_op_p_move(u8 regs) {
     s32 yaw;
     u16 id;
 
-    pos.x = (f32) qst_registers[i++].i;
-    pos.y = (f32) qst_registers[i++].i;
-    pos.z = (f32) qst_registers[i++].i;
-    yaw = (s32) (DEGREES_TO_ANGLE * (f32) qst_registers[i++].i);
+    pos.x = (f32)qst_registers[i++].i;
+    pos.y = (f32)qst_registers[i++].i;
+    pos.z = (f32)qst_registers[i++].i;
+    yaw = (s32)(DEGREES_TO_ANGLE * (f32)qst_registers[i++].i);
     id = qst_registers[i++].i;
     send_stop_at_position(id, &pos, yaw);
 }
@@ -2470,6 +2597,7 @@ void qst_op_p_hpstat(void) {
     }
     qst_registers[reg].i = 0;
 }
+
 #pragma pop
 
 void qst_op_p_dead(void) {
@@ -2521,7 +2649,7 @@ void qst_op_p_setpos(void) {
 }
 
 void qst_op_create_pipe(void) {
-    create_quest_telepipe_for_client(((u16) qst_args[0].i));
+    create_quest_telepipe_for_client(((u16)qst_args[0].i));
 }
 
 void qst_op_pos_pipe(u8 regs) {
@@ -2560,7 +2688,9 @@ void qst_op_if_zone_clear(s32 dst, s32 regs) {
     qst_registers[(u8)dst].i = 0;
 }
 
-void qst_op_chk_ene_num(int a0) { qst_registers[(unsigned char)(a0)].i = count_quest_enemies_flag8(); }
+void qst_op_chk_ene_num(int a0) {
+    qst_registers[(unsigned char)(a0)].i = count_quest_enemies_flag8();
+}
 
 void qst_op_unhide_obj(s32 regs) {
     s32 v0 = qst_registers[(u8)regs++].i;
@@ -2676,17 +2806,35 @@ void qst_op_check_npc_straggle(u8 i) {
     }
 }
 
-void qst_op_npc_chkwarp() { send_quest_collision_warp(); }
+void qst_op_npc_chkwarp() {
+    send_quest_collision_warp();
+}
 
-void qst_op_pl_pkoff(void *p) { disable_pk_mode_for_all_players(); }
-void qst_op_pl_pkon(void *p) { enable_pk_mode_for_all_players(); }
+void qst_op_pl_pkoff(void *p) {
+    disable_pk_mode_for_all_players();
+}
 
-void qst_op_hud_hide(void) { TWindowCtrl::suppress_slot(local_client_id); TRaderMapCore::hide_radar(); }
+void qst_op_pl_pkon(void *p) {
+    enable_pk_mode_for_all_players();
+}
 
-void qst_op_hud_show(void) { TWindowCtrl::unsuppress_slot(local_client_id); TRaderMapCore::show_radar(); }
+void qst_op_hud_hide(void) {
+    TWindowCtrl::suppress_slot(local_client_id);
+    TRaderMapCore::hide_radar();
+}
 
-void qst_op_cine_enable(void) { TCineCtrl::begin_letterbox_show(NULL); }
-void qst_op_cine_disable(void) { TCineCtrl::begin_letterbox_hide(NULL); }
+void qst_op_hud_show(void) {
+    TWindowCtrl::unsuppress_slot(local_client_id);
+    TRaderMapCore::show_radar();
+}
+
+void qst_op_cine_enable(void) {
+    TCineCtrl::begin_letterbox_show(NULL);
+}
+
+void qst_op_cine_disable(void) {
+    TCineCtrl::begin_letterbox_hide(NULL);
+}
 
 void qst_op_nop_A0_debug(void) {
     char buf[512];
@@ -2698,7 +2846,8 @@ void qst_op_nop_A0_debug(void) {
     trim_whitespace(buf);
     fields->parse_csv_line(buf);
     if (fields->count != 2) {
-        while (1) {}
+        while (1) {
+        }
     }
     delete fields;
 }
@@ -2707,11 +2856,21 @@ void qst_op_npc_text() {
     set_partner_common_remark((qst_args[0].i), qst_args[1].str);
 }
 
-void qst_op_load_pvr() { TLobby::free_luker_object(); load_memcard_file(); TLobby::clear_quest_vm_flag(); }
+void qst_op_load_pvr() {
+    TLobby::free_luker_object();
+    load_memcard_file();
+    TLobby::clear_quest_vm_flag();
+}
 
-void qst_op_load_midi() { TLobby::free_luker_object(); load_midi_stub(); TLobby::clear_quest_vm_flag(); }
+void qst_op_load_midi() {
+    TLobby::free_luker_object();
+    load_midi_stub();
+    TLobby::clear_quest_vm_flag();
+}
 
-void qst_op_npc_text_clear_all() { clear_partner_dialogue_flags(); }
+void qst_op_npc_text_clear_all() {
+    clear_partner_dialogue_flags();
+}
 
 void qst_op_p_return_guild(void) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
@@ -2749,25 +2908,25 @@ void qst_op_npc_talk_kill(void) {
 }
 
 void qst_op_switch_on(void) {
-    set_current_floor_switch(((u16) qst_args[0].i));
+    set_current_floor_switch(((u16)qst_args[0].i));
 }
 
 void qst_op_switch_off(void) {
-    clear_current_floor_switch(((u16) qst_args[0].i));
+    clear_current_floor_switch(((u16)qst_args[0].i));
 }
 
 void qst_op_playbgm_epi(void) {
-    TQuestBgmCtrl::defer_bgm((int) (qst_args[0].i));
+    TQuestBgmCtrl::defer_bgm((int)(qst_args[0].i));
 }
 
 void qst_op_set_bgm() {
-    TQuestBgmCtrl::force_bgm((int) (qst_args[0].i));
+    TQuestBgmCtrl::force_bgm((int)(qst_args[0].i));
 }
 
 void qst_op_set_mainwarp(void) {
     s32 main_warp_id;
     main_warp_id = qst_args[0].i;
-    TObjCityMainWarp::set_active_bit((int) (qst_args[0].i));
+    TObjCityMainWarp::set_active_bit((int)(qst_args[0].i));
     TObjDoor::set_main_warp_id(main_warp_id);
 }
 
@@ -2775,7 +2934,9 @@ void qst_op_clear_mainwarp() {
     TObjCityMainWarp::clear_active_bit(qst_args[0].i);
 }
 
-void qst_op_clear_mainwarp_all() { clear_enabled_main_warps(); }
+void qst_op_clear_mainwarp_all() {
+    clear_enabled_main_warps();
+}
 
 void qst_op_pcam_param(u8 regs) {
     s32 i = regs;
@@ -2811,11 +2972,17 @@ void qst_op_set_qt_cancel(u16 label) {
     set_quest_cancel_callback(label);
 }
 
-void qst_op_clr_qt_failure(void) { set_quest_failure_callback(-1); }
+void qst_op_clr_qt_failure(void) {
+    set_quest_failure_callback(-1);
+}
 
-void qst_op_clr_qt_success(void) { set_quest_success_callback(-1); }
+void qst_op_clr_qt_success(void) {
+    set_quest_success_callback(-1);
+}
 
-void qst_op_clr_qt_cancel(void) { set_quest_cancel_callback(-1); }
+void qst_op_clr_qt_cancel(void) {
+    set_quest_cancel_callback(-1);
+}
 
 void qst_op_pl_add_meseta(void) {
     s32 amount;
@@ -2898,7 +3065,7 @@ void qst_op_item_delete(u32 src, u32 dst) {
     TObjPlayer *player;
     TItemList *slot;
     TItem *owner;
-    if ((u8)dst > 244) {  // dst..dst+11 must be registers
+    if ((u8)dst > 244) { // dst..dst+11 must be registers
         return;
     }
     player = get_player_by_client_id(local_client_id);
@@ -2937,7 +3104,7 @@ void qst_op_item_delete2(u32 src, u32 dst) {
     TObjPlayer *player;
     TItemList *slot;
     TItem *owner;
-    if ((u8)dst > 244) {  // dst..dst+11 must be registers
+    if ((u8)dst > 244) { // dst..dst+11 must be registers
         return;
     }
     player = get_player_by_client_id(local_client_id);
@@ -2990,16 +3157,16 @@ void qst_op_item_check(u32 first, u32 destination) {
         if (slot != 0) {
             owner = slot->get_owner_if_alive();
             if (owner != 0) {
-                qst_registers[(u8) destination].i = owner->get_item_id();
+                qst_registers[(u8)destination].i = owner->get_item_id();
                 return;
             }
-            qst_registers[(u8) destination].i = -1;
+            qst_registers[(u8)destination].i = -1;
             return;
         }
-        qst_registers[(u8) destination].i = -1;
+        qst_registers[(u8)destination].i = -1;
         return;
     }
-    qst_registers[(u8) destination].i = -1;
+    qst_registers[(u8)destination].i = -1;
 }
 
 void qst_op_find_inventory_item_ex(u8 regs, u8 dst) {
@@ -3039,19 +3206,31 @@ void qst_op_map_designate(u32 first) {
     set_quest_floor_designation(mode, floor, terrain, extra);
 }
 
-void qst_op_masterkey_on() { force_switch_doors_closed(); enable_door_masterkey(); }
+void qst_op_masterkey_on() {
+    force_switch_doors_closed();
+    enable_door_masterkey();
+}
 
-void qst_op_masterkey_off() { TLobby::reset_door_state(); TObjDoor::reset_instance(); }
+void qst_op_masterkey_off() {
+    TLobby::reset_door_state();
+    TObjDoor::reset_instance();
+}
 
-void qst_op_show_timer(void *p) { TWindowCtrl::create_alt_timer(); }
+void qst_op_show_timer(void *p) {
+    TWindowCtrl::create_alt_timer();
+}
 
-void qst_op_winend_time(void* p) { TWindowCtrl::close_timer_window(); }
+void qst_op_winend_time(void *p) {
+    TWindowCtrl::close_timer_window();
+}
 
 void qst_op_winset_time(s32 reg) {
     TWindowCtrl::set_timer_window_time(qst_registers[(u8)reg].i);
 }
 
-void qst_op_getmtime(int a0) { qst_registers[(unsigned char)(a0)].i = get_coarse_time(); }
+void qst_op_getmtime(int a0) {
+    qst_registers[(unsigned char)(a0)].i = get_coarse_time();
+}
 
 void qst_op_set_quest_board_handler(void) {
     s32 i = qst_args[0].i;
@@ -3097,13 +3276,19 @@ void qst_op_set_qt_exit(u16 label) {
     set_quest_exit_callback(label);
 }
 
-void qst_op_clr_qt_exit(void) { set_quest_exit_callback(-1); }
+void qst_op_clr_qt_exit(void) {
+    set_quest_exit_callback(-1);
+}
 
-void qst_op_nop_BC(void) {  }
+void qst_op_nop_BC(void) {}
 
-void qst_op_enable_mainmenu() { TWindowCtrl::enable_client_main_menu(local_client_id); }
+void qst_op_enable_mainmenu() {
+    TWindowCtrl::enable_client_main_menu(local_client_id);
+}
 
-void qst_op_disable_mainmenu(void) { TWindowCtrl::disable_client_main_menu(local_client_id); }
+void qst_op_disable_mainmenu(void) {
+    TWindowCtrl::disable_client_main_menu(local_client_id);
+}
 
 void qst_op_start_battlebgm() {
     TObjPlayer *player;
@@ -3203,7 +3388,9 @@ void qst_op_delete_bank_item(u8 regs, u8 dst) {
     }
 }
 
-void qst_op_pad_dragon(void* p) { TBoss1Dragon::requestActionRefresh(); }
+void qst_op_pad_dragon(void *p) {
+    TBoss1Dragon::requestActionRefresh();
+}
 
 void qst_op_start_setevt() {
     G_FloorEvent_6x67 pkt;
@@ -3217,9 +3404,13 @@ void qst_op_start_setevt() {
     pkt.send();
 }
 
-void qst_op_warp_on(void) { TLobby::set_cleanup_flag(); }
+void qst_op_warp_on(void) {
+    TLobby::set_cleanup_flag();
+}
 
-void qst_op_warp_off() { disable_quest_warp(); }
+void qst_op_warp_off() {
+    disable_quest_warp();
+}
 
 void qst_op_get_client_id(u8 reg) {
     qst_registers[reg].i = local_client_id;
@@ -3256,7 +3447,9 @@ void qst_op_get_difficulty_level_v2(s32 reg) {
     qst_registers[(u8)reg].i = difficulty;
 }
 
-void qst_op_get_number_of_players(int a0) { qst_registers[(unsigned char)(a0)].i = count_members(); }
+void qst_op_get_number_of_players(int a0) {
+    qst_registers[(unsigned char)(a0)].i = count_members();
+}
 
 void qst_op_get_coord_of_player(s32 a, s32 b) {
     TObjPlayer *player = get_player_by_client_id(qst_registers[(u8)b].i);
@@ -3270,9 +3463,13 @@ void qst_op_get_coord_of_player(s32 a, s32 b) {
     }
 }
 
-void qst_op_enable_map(void) { TRaderMapCore::set_mode(1); }
+void qst_op_enable_map(void) {
+    TRaderMapCore::set_mode(1);
+}
 
-void qst_op_disable_map(void) { TRaderMapCore::set_mode(0); }
+void qst_op_disable_map(void) {
+    TRaderMapCore::set_mode(0);
+}
 
 void qst_op_map_designate_ex(u32 first) {
     u32 i = first;
@@ -3312,83 +3509,83 @@ void qst_op_clear_ba_rules() {
 void qst_op_ba_set_tech_disk_mode() {
     s8 tech_disk_mode;
     if ((u32)qst_args[0].i <= 2U) {
-        tech_disk_mode = (s8) tech_disk_mode_values[(u32)qst_args[0].i];
+        tech_disk_mode = (s8)tech_disk_mode_values[(u32)qst_args[0].i];
     } else {
-        tech_disk_mode = (s8) tech_disk_mode_values[2];
+        tech_disk_mode = (s8)tech_disk_mode_values[2];
     }
     battle_rules.tech_disk_mode = tech_disk_mode;
 }
 
 void qst_op_ba_set_weapon_and_armor_mode() {
     if ((u32)qst_args[0].i <= 3U) {
-        battle_rules.weapon_and_armor_mode = (s8) lobby_menu_byte_1_map[(u32)qst_args[0].i];
+        battle_rules.weapon_and_armor_mode = (s8)lobby_menu_byte_1_map[(u32)qst_args[0].i];
         return;
     }
-    battle_rules.weapon_and_armor_mode = (s8) lobby_menu_byte_1_map[0];
+    battle_rules.weapon_and_armor_mode = (s8)lobby_menu_byte_1_map[0];
 }
 
 void qst_op_ba_set_forbid_mags() {
     if ((u32)qst_args[0].i <= 1U) {
-        battle_rules.mag_mode = (s8) mag_mode_values[(u32)qst_args[0].i];
+        battle_rules.mag_mode = (s8)mag_mode_values[(u32)qst_args[0].i];
         return;
     }
-    battle_rules.mag_mode = (s8) mag_mode_values[0];
+    battle_rules.mag_mode = (s8)mag_mode_values[0];
 }
 
 void qst_op_ba_set_tool_mode(void) {
     if ((u32)qst_args[0].i <= 2U) {
-        battle_rules.tool_mode = (s8) tool_mode_values[(u32)qst_args[0].i];
+        battle_rules.tool_mode = (s8)tool_mode_values[(u32)qst_args[0].i];
         return;
     }
-    battle_rules.tool_mode = (s8) tool_mode_values[0];
+    battle_rules.tool_mode = (s8)tool_mode_values[0];
 }
 
 void qst_op_ba_set_trap_mode(void) {
     if ((u32)qst_args[0].i <= 1U) {
-        battle_rules.trap_mode = (s8) trap_mode_values[(u32)qst_args[0].i];
+        battle_rules.trap_mode = (s8)trap_mode_values[(u32)qst_args[0].i];
         return;
     }
-    battle_rules.trap_mode = (s8) trap_mode_values[0];
+    battle_rules.trap_mode = (s8)trap_mode_values[0];
 }
 
 void qst_op_ba_set_unused_F817(void) {
     if ((u32)qst_args[0].i <= 1U) {
-        battle_rules.unused_F817 = (s8) unused_F817_values[(u32)qst_args[0].i];
+        battle_rules.unused_F817 = (s8)unused_F817_values[(u32)qst_args[0].i];
         return;
     }
-    battle_rules.unused_F817 = (s8) unused_F817_values[0];
+    battle_rules.unused_F817 = (s8)unused_F817_values[0];
 }
 
 void qst_op_ba_set_respawn(void) {
     if ((u32)qst_args[0].i <= 2U) {
-        battle_rules.respawn_mode = (s8) respawn_mode_values[(u32)qst_args[0].i];
+        battle_rules.respawn_mode = (s8)respawn_mode_values[(u32)qst_args[0].i];
         return;
     }
-    battle_rules.respawn_mode = (s8) respawn_mode_values[2];
+    battle_rules.respawn_mode = (s8)respawn_mode_values[2];
 }
 
 void qst_op_ba_set_replace_char() {
     if ((u32)qst_args[0].i <= 1U) {
-        battle_rules.replace_char = (s8) replace_char_values[(u32)qst_args[0].i];
+        battle_rules.replace_char = (s8)replace_char_values[(u32)qst_args[0].i];
         return;
     }
-    battle_rules.replace_char = (s8) replace_char_values[1];
+    battle_rules.replace_char = (s8)replace_char_values[1];
 }
 
 void qst_op_ba_dropwep() {
     if ((u32)qst_args[0].i <= 1U) {
-        battle_rules.drop_weapon = (s8) drop_weapon_values[(u32)qst_args[0].i];
+        battle_rules.drop_weapon = (s8)drop_weapon_values[(u32)qst_args[0].i];
         return;
     }
-    battle_rules.drop_weapon = (s8) drop_weapon_values[0];
+    battle_rules.drop_weapon = (s8)drop_weapon_values[0];
 }
 
 void qst_op_ba_teams() {
     if ((u32)qst_args[0].i <= 1U) {
-        battle_rules.is_teams = (s8) teams_values[(u32)qst_args[0].i];
+        battle_rules.is_teams = (s8)teams_values[(u32)qst_args[0].i];
         return;
     }
-    battle_rules.is_teams = (s8) teams_values[0];
+    battle_rules.is_teams = (s8)teams_values[0];
 }
 
 void qst_op_ba_start(void) {
@@ -3447,10 +3644,10 @@ void qst_op_nop_F821(u8 regs) {
 
 void qst_op_nop_F822(s32 reg) {
     if (is_split_screen() == 1) {
-        quest_op_F822_split_screen_stub((int) (qst_registers[(u8)reg].i));
+        quest_op_F822_split_screen_stub((int)(qst_registers[(u8)reg].i));
         return;
     }
-    quest_op_F822_stub((int) (qst_registers[(u8)reg].i));
+    quest_op_F822_stub((int)(qst_registers[(u8)reg].i));
 }
 
 void qst_op_set_cmode_char_template() {
@@ -3506,7 +3703,9 @@ void qst_op_control_dragon(s32 reg) {
     TBoss1Dragon::setControlOverride(qst_registers[(u8)reg].i);
 }
 
-void qst_op_release_dragon(void* p) { TBoss1Dragon::clearControlOverride(); }
+void qst_op_release_dragon(void *p) {
+    TBoss1Dragon::clearControlOverride();
+}
 
 void qst_op_go_floor(s32 a, s32 b) {
     TObjPlayer *player = get_player_by_client_id(qst_registers[(u8)a].i);
@@ -3619,7 +3818,9 @@ void qst_op_set_shrink_cam2(u8 regs) {
     }
 }
 
-void qst_op_enable_npc_visual(void *p) { enable_quest_npc_visual(); }
+void qst_op_enable_npc_visual(void *p) {
+    enable_quest_npc_visual();
+}
 
 void qst_op_prepare_npc_visual(s32 label) {
     u8 *record;
@@ -3631,10 +3832,10 @@ void qst_op_prepare_npc_visual(s32 label) {
 
 void qst_op_set_cmode_base_time(s32 reg) {
     if (is_split_screen() == 1) {
-        update_challenge_timer((int) (qst_registers[(u8)reg].i));
+        update_challenge_timer((int)(qst_registers[(u8)reg].i));
         return;
     }
-    set_challenge_base_time((int) (qst_registers[(u8)reg].i));
+    set_challenge_base_time((int)(qst_registers[(u8)reg].i));
 }
 
 void qst_op_ba_player_give_damage_score(s32 a) {
@@ -3710,7 +3911,7 @@ void qst_op_ba_set_trap_count(s32 reg) {
 
 void qst_op_ba_hide_target_reticle(void) {
     if ((u32)qst_args[0].i <= 1U) {
-        battle_rules.hide_target_reticle = (s8) (u32)qst_args[0].i;
+        battle_rules.hide_target_reticle = (s8)(u32)qst_args[0].i;
     }
 }
 
@@ -3751,30 +3952,38 @@ void qst_op_ba_set_time_limit(void) {
 }
 
 void qst_op_ba_death_lvl_up(void) {
-    battle_rules.death_level_up = (s8) qst_args[0].i;
+    battle_rules.death_level_up = (s8)qst_args[0].i;
 }
 
 void qst_op_ba_set_meseta_drop_mode(void) {
     if ((u32)qst_args[0].i <= 2U) {
-        battle_rules.meseta_mode = (s8) meseta_mode_values[(u32)qst_args[0].i];
+        battle_rules.meseta_mode = (s8)meseta_mode_values[(u32)qst_args[0].i];
     }
 }
 
 void qst_op_set_area_total() {
-    TLobby::set_area_total((int) (qst_args[0].i));
+    TLobby::set_area_total((int)(qst_args[0].i));
 }
 
 void qst_op_set_current_area_number(void) {
-    TLobby::set_lobby_id((int) (qst_args[0].i));
+    TLobby::set_lobby_id((int)(qst_args[0].i));
 }
 
-void qst_op_override_warp_dest_floor() { override_warp_dest_floor(); }
+void qst_op_override_warp_dest_floor() {
+    override_warp_dest_floor();
+}
 
-void qst_op_restore_warp_dest_floor(void) { TLobby::reset_quest_counter(); }
+void qst_op_restore_warp_dest_floor(void) {
+    TLobby::reset_quest_counter();
+}
 
-void qst_op_set_ult_map() { set_ult_map(); }
+void qst_op_set_ult_map() {
+    set_ult_map();
+}
 
-void qst_op_unset_ult_map(void) { clear_ult_map(); }
+void qst_op_unset_ult_map(void) {
+    clear_ult_map();
+}
 
 void qst_op_set_area_title() {
     const char *title;
@@ -3787,9 +3996,13 @@ void qst_op_set_area_title() {
     set_area_title(title);
 }
 
-int qst_op_ba_show_self_traps(void) { return TOMineTrap::set_instance(1); }
+int qst_op_ba_show_self_traps(void) {
+    return TOMineTrap::set_instance(1);
+}
 
-int qst_op_ba_hide_self_traps(void) { return TOMineTrap::set_instance(0); }
+int qst_op_ba_hide_self_traps(void) {
+    return TOMineTrap::set_instance(0);
+}
 
 void qst_op_equip_item(u8 i) {
     TItemData item;
@@ -3802,7 +4015,7 @@ void qst_op_equip_item(u8 i) {
 }
 
 void qst_op_unequip_item() {
-    handle_player_event((int) ((u16) qst_args[0].i), (int) (qst_args[1].i));
+    handle_player_event((int)((u16)qst_args[0].i), (int)(qst_args[1].i));
 }
 
 void qst_op_p_talk_guild_local(int _w0, int _w1) {
@@ -3813,17 +4026,17 @@ void qst_op_p_talk_guild_local(int _w0, int _w1) {
 }
 
 void qst_op_set_allow_item_flags(void) {
-    TItemMenuCtrl::open_menu((int) (qst_args[0].i));
+    TItemMenuCtrl::open_menu((int)(qst_args[0].i));
 }
 
 void qst_op_ba_enable_sonar() {
     if ((u32)qst_args[0].i <= 1U) {
-        battle_rules.enable_sonar = (s8) enable_sonar_values[(u32)qst_args[0].i];
+        battle_rules.enable_sonar = (s8)enable_sonar_values[(u32)qst_args[0].i];
     }
 }
 
 void qst_op_ba_sonar_count(void) {
-    battle_rules.sonar_count = (s8) qst_args[0].i;
+    battle_rules.sonar_count = (s8)qst_args[0].i;
 }
 
 void qst_op_clear_score_announce() {
@@ -3886,9 +4099,15 @@ void qst_op_set_cmode_rank_result(void) {
     set_challenge_rank_result(title, color);
 }
 
-void qst_op_award_item_name() { qst_item_name_entry = TObjItemNameEntry::create(tl_01); qst_suspend_reason = QST_WAIT_ITEM_NAME_ENTRY; }
+void qst_op_award_item_name() {
+    qst_item_name_entry = TObjItemNameEntry::create(tl_01);
+    qst_suspend_reason = QST_WAIT_ITEM_NAME_ENTRY;
+}
 
-void qst_op_award_item_select() { qst_item_name_select = TObjItemNameSelect::create(tl_01); qst_suspend_reason = QST_WAIT_ITEM_NAME_SELECT; }
+void qst_op_award_item_select() {
+    qst_item_name_select = TObjItemNameSelect::create(tl_01);
+    qst_suspend_reason = QST_WAIT_ITEM_NAME_SELECT;
+}
 
 void qst_op_award_item_give(u8 reg) {
     TItemData item;
@@ -4012,14 +4231,23 @@ void qst_op_item_create_cmode(u8 regs, u8 dst) {
 }
 
 void qst_op_ba_set_box_drop_area(s32 reg) {
-    TItemDropSub::create_instance((int) (qst_registers[(u8)reg].i));
+    TItemDropSub::create_instance((int)(qst_registers[(u8)reg].i));
 }
 
-void qst_op_award_item_ok(int a0) { qst_item_ok_window = TObjItemOKWindow::create(tl_01); qst_registers[(unsigned char)(a0)].i = 0; qst_result_register = a0; qst_suspend_reason = QST_WAIT_ITEM_OK; }
+void qst_op_award_item_ok(int a0) {
+    qst_item_ok_window = TObjItemOKWindow::create(tl_01);
+    qst_registers[(unsigned char)(a0)].i = 0;
+    qst_result_register = a0;
+    qst_suspend_reason = QST_WAIT_ITEM_OK;
+}
 
-int qst_op_ba_set_trapself() { return TOMineTrap::set_trap_count(1); }
+int qst_op_ba_set_trapself() {
+    return TOMineTrap::set_trap_count(1);
+}
 
-int qst_op_ba_clear_trapself(void) { return TOMineTrap::set_trap_count(0); }
+int qst_op_ba_clear_trapself(void) {
+    return TOMineTrap::set_trap_count(0);
+}
 
 void qst_op_dark_falz_is_dead(s32 reg) {
     if (is_boss_phase_reached()) {
@@ -4198,7 +4426,9 @@ void qst_op_get_pl_job(s32 reg) {
     TObjPlayer *player;
     player = get_player_by_client_id(qst_registers[(u8)reg].i);
     if (player != NULL) {
-        strncpy(quest_player_class_name_buffer, (const char *)(get_class_type_name((int) (player->appearance.classFlags))), sizeof(quest_player_class_name_buffer) - 1);
+        strncpy(quest_player_class_name_buffer,
+                (const char *)(get_class_type_name((int)(player->appearance.classFlags))),
+                sizeof(quest_player_class_name_buffer) - 1);
         quest_player_class_name_buffer[sizeof(quest_player_class_name_buffer) - 1] = 0;
         qst_registers[(u8)reg].i = 1;
         return;
@@ -4234,17 +4464,21 @@ void qst_op_call_image_data() {
     }
 }
 
-void qst_op_nop_F8EF(void) {  }
+void qst_op_nop_F8EF(void) {}
 
-void qst_op_turn_off_bgm_p2() { turn_off_bgm_p2(); }
+void qst_op_turn_off_bgm_p2() {
+    turn_off_bgm_p2();
+}
 
-void qst_op_turn_on_bgm_p2() { turn_on_bgm_p2(); }
+void qst_op_turn_on_bgm_p2() {
+    turn_on_bgm_p2();
+}
 
 void qst_op_set_eventflag32() {
     u32 i = (u32)qst_args[0].i;
     s32 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && i < 253) {  // room for the 4-byte access in event_flags[256]
+    if (w != NULL && i < 253) { // room for the 4-byte access in event_flags[256]
         move_data(&w->event_flags[i], &v, sizeof(v));
     }
 }
@@ -4259,9 +4493,13 @@ void qst_op_ba_get_score(u8 src, u8 dst) {
     qst_registers[dst].i = e.score;
 }
 
-void qst_op_enable_win_pfx(void) { battle_ctrl_default_value = 1; }
+void qst_op_enable_win_pfx(void) {
+    battle_ctrl_default_value = 1;
+}
 
-void qst_op_disable_win_pfx(void) { battle_ctrl_default_value = 0; }
+void qst_op_disable_win_pfx(void) {
+    battle_ctrl_default_value = 0;
+}
 
 void qst_op_get_player_state(s32 slot_reg, s32 dst) {
     TObjPlayer *player;
@@ -4355,7 +4593,7 @@ void qst_op_chl_set_timerecord(s32 reg) {
         challenge_set_time_record((qst_registers[(u8)reg].i));
         return;
     }
-    set_challenge_time_record((int) (qst_registers[(u8)reg].i));
+    set_challenge_time_record((int)(qst_registers[(u8)reg].i));
 }
 
 void qst_op_chl_get_timerecord(s32 reg) {
@@ -4494,7 +4732,7 @@ void qst_op_get_eventflag32(u8 a0, u8 a1) {
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
-        if (i >= 0 && i < 253) {  // room for the 4-byte access in event_flags[256]
+        if (i >= 0 && i < 253) { // room for the 4-byte access in event_flags[256]
             memcpy(&v, &w->event_flags[i], sizeof(v));
             qst_registers[a1].i = v;
         }
@@ -4510,17 +4748,16 @@ void qst_op_shift_right(s32 dst, s32 src) {
 }
 
 void qst_op_get_random(s32 regs, s32 dst) {
-  s32 min_value;
-  s32 value;
-  s32 span;
-  min_value = qst_registers[(u8)regs].i;
-  span = qst_registers[(u8)(regs + 1)].i;
-  value = (s32) (((f32) span) * ((1.0f / 32768.0f) * ((f32) rand())));
-  if (value < min_value)
-  {
-    value = min_value;
-  }
-  qst_registers[(u8)dst].i = value;
+    s32 min_value;
+    s32 value;
+    s32 span;
+    min_value = qst_registers[(u8)regs].i;
+    span = qst_registers[(u8)(regs + 1)].i;
+    value = (s32)(((f32)span) * ((1.0f / 32768.0f) * ((f32)rand())));
+    if (value < min_value) {
+        value = min_value;
+    }
+    qst_registers[(u8)dst].i = value;
 }
 
 void qst_op_reset_map(void) {
@@ -4630,7 +4867,7 @@ void qst_op_load_serial_number_to_flag_buf() {
 void qst_op_write_flag_buf_to_event_flags(u8 reg) {
     s32 idx = qst_registers[reg].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && idx >= 0 && idx < 253) {  // room for the 4-byte access in event_flags[256]
+    if (w != NULL && idx >= 0 && idx < 253) { // room for the 4-byte access in event_flags[256]
         move_data(&w->event_flags[idx], &qst_flag_buf, sizeof(qst_flag_buf));
     }
 }
@@ -4668,7 +4905,7 @@ void qst_op_set_symbol_chat_collision(u8 i) {
 }
 
 void qst_op_set_shrink_size(s32 player_variable, s32 size_variable) {
-    TObjPlayer* player = get_player_by_client_id(qst_registers[(u8)player_variable].i);
+    TObjPlayer *player = get_player_by_client_id(qst_registers[(u8)player_variable].i);
     if (player && !player->obj_isState2_324()) {
         s32 whole = qst_registers[(u8)size_variable++].i;
         s32 numerator = qst_registers[(u8)size_variable++].i;
@@ -4679,12 +4916,12 @@ void qst_op_set_shrink_size(s32 player_variable, s32 size_variable) {
 
 void qst_op_ba_death_tech_level_up(void) {
     if ((u32)qst_args[0].i <= 29U) {
-        battle_rules.death_tech_level_up = (s16) (u32)qst_args[0].i;
+        battle_rules.death_tech_level_up = (s16)(u32)qst_args[0].i;
     }
 }
 
 void qst_op_vol_opt_is_dead(s32 reg) {
-    if ((s32) volopt_death_active != 0) {
+    if ((s32)volopt_death_active != 0) {
         qst_registers[(u8)reg].i = 1;
         return;
     }
@@ -4723,11 +4960,14 @@ void qst_op_get_cmode_prize_rank(s32 reg) {
 
     record = get_character_save_record(0xFFFF);
     if (record != NULL) {
-        qst_registers[(u8)reg].i = decode_challenge_count(challenge_set_rank(&record->challenge, RECORD_SET_CURRENT)->rank);
+        qst_registers[(u8)reg].i =
+            decode_challenge_count(challenge_set_rank(&record->challenge, RECORD_SET_CURRENT)->rank);
     }
 }
 
-void qst_op_get_number_of_players2(int a0) { qst_registers[(unsigned char)(a0)].i = TLobby::get_game_mode(); }
+void qst_op_get_number_of_players2(int a0) {
+    qst_registers[(unsigned char)(a0)].i = TLobby::get_game_mode();
+}
 
 void qst_op_party_has_name(s32 reg) {
     if (strcmp(get_lobby_name(), "") == 0) {
@@ -4746,11 +4986,11 @@ void qst_op_someone_has_spoken(s32 reg) {
 }
 
 void qst_op_read1() {
-    qst_registers[(u8)qst_args[0].i].i = (s32) (s8) *(u8 *)((s8 *)(((u8 *)qst_args[1].p)) + 0);
+    qst_registers[(u8)qst_args[0].i].i = (s32)(s8) * (u8 *)((s8 *)(((u8 *)qst_args[1].p)) + 0);
 }
 
 void qst_op_read2(void) {
-    qst_registers[(u8)qst_args[0].i].i = (s32) *(s16 *)((s8 *)(((s16 *)qst_args[1].p)) + 0);
+    qst_registers[(u8)qst_args[0].i].i = (s32) * (s16 *)((s8 *)(((s16 *)qst_args[1].p)) + 0);
 }
 
 void qst_op_read4(void) {
@@ -4758,11 +4998,11 @@ void qst_op_read4(void) {
 }
 
 void qst_op_write1(void) {
-    *((s8 *)qst_args[0].p) = (s8) qst_args[1].i;
+    *((s8 *)qst_args[0].p) = (s8)qst_args[1].i;
 }
 
 void qst_op_write2(void) {
-    *((s16 *)qst_args[0].p) = (s16) qst_args[1].i;
+    *((s16 *)qst_args[0].p) = (s16)qst_args[1].i;
 }
 
 void qst_op_write4(void) {
@@ -4800,7 +5040,7 @@ void qst_op_chl_set_min_time_online(s32 reg) {
         challenge_set_min_clear_time((qst_registers[(u8)reg].i));
         return;
     }
-    set_challenge_min_clear_time((int) (qst_registers[(u8)reg].i));
+    set_challenge_min_clear_time((int)(qst_registers[(u8)reg].i));
 }
 
 void qst_op_disable_retry_menu() {
@@ -4832,7 +5072,9 @@ void qst_op_load_guild_card_file_creation_time_to_flag_buf() {
     qst_flag_buf = creation_time;
 }
 
-void qst_op_write_flag_buf_to_event_flags2(u8 reg) { qst_op_write_flag_buf_to_event_flags(reg); }
+void qst_op_write_flag_buf_to_event_flags2(u8 reg) {
+    qst_op_write_flag_buf_to_event_flags(reg);
+}
 
 void qst_op_set_episode(s32 episode) {
     switch (episode) {
@@ -4866,7 +5108,10 @@ void qst_op_get_dl_status(s32 reg) {
     qst_registers[(u8)reg].i = 1;
 }
 
-void qst_op_prepare_gba_rom_from_download() { ((TLobby *)0)->update_alloc_size(); gba_joyboot_set_send_buffer(gba_download_data_buffer, static_cast<s32>(gba_download_data_size)); }
+void qst_op_prepare_gba_rom_from_download() {
+    ((TLobby *)0)->update_alloc_size();
+    gba_joyboot_set_send_buffer(gba_download_data_buffer, static_cast<s32>(gba_download_data_size));
+}
 
 void qst_op_start_or_update_gba_joyboot(s32 idx) {
     s32 tbl[5];
@@ -4904,7 +5149,12 @@ void qst_op_qexit() {
         new TScreenFadeOut(tl_00, TLobby::reset_random_enemies_mode);
     }
 }
-void TLobby::reset_random_enemies_mode(TObject *) { TLobby::clear_counter(); evt2_random_enemies_mode = 0; set_keyboard_input_flag(); }
+
+void TLobby::reset_random_enemies_mode(TObject *) {
+    TLobby::clear_counter();
+    evt2_random_enemies_mode = 0;
+    set_keyboard_input_flag();
+}
 
 void qst_op_use_animation(s32 slot_reg, s32 anim_reg) {
     apply_to_battle_player_slot(qst_registers[(u8)slot_reg].i, qst_registers[(u8)anim_reg].i);
@@ -4991,9 +5241,13 @@ void qst_op_restore_tp(s32 reg) {
     apply_player_slot_status(qst_registers[(u8)reg].i, 0xB);
 }
 
-void qst_op_set_motion_blur() { set_camera_capture_overlay_alpha(0x8F); }
+void qst_op_set_motion_blur() {
+    set_camera_capture_overlay_alpha(0x8F);
+}
 
-void qst_op_set_screen_bw() { set_screen_bw(); }
+void qst_op_set_screen_bw() {
+    set_screen_bw();
+}
 
 void qst_op_close_chat_bubble(s32 reg) {
     TWindowCtrl::close_windows_by_flags(qst_registers[(u8)reg].i);
@@ -5032,7 +5286,9 @@ void qst_op_fleti_locked_camera(void) {
     set_locked_camera_override(&v, qst_args[0].i);
 }
 
-void qst_op_default_camera_pos2(void* p) { reset_camera_to_local_player(); }
+void qst_op_default_camera_pos2(void *p) {
+    reset_camera_to_local_player();
+}
 
 void qst_op_get_held_buttons(u8 src, u8 dst) {
     qst_registers[dst].i = controller_input_state.controllers[qst_registers[src].i].buttons;
@@ -5110,7 +5366,7 @@ void qst_op_npc_text_id(u8 a0, u8 a1, void *a2) {
     s32 x = qst_registers[a0].i;
     s32 v = qst_registers[a1].i;
     u16 y = x;
-    uaddr r = ((u32 (*)(void *, int))qst_label_address)(a2, x);
+    uaddr r = ((u32(*)(void *, int))qst_label_address)(a2, x);
     if (r != 0U) {
         set_partner_dialogue_override((const char *)r, v, y);
     }
@@ -5249,7 +5505,7 @@ void qst_op_dec2float(u8 reg, u8 src) {
 }
 
 void qst_op_float2dec(s32 dst, s32 src) {
-    qst_registers[(u8)dst].i = (s32) qst_registers[(u8)src].f;
+    qst_registers[(u8)dst].i = (s32)qst_registers[(u8)src].f;
 }
 
 void qst_op_fadd(u8 reg, u8 src) {
@@ -5331,24 +5587,24 @@ void qst_op_cos() {
 }
 
 void qst_op_tan() {
-  s32 arg;
-  u8 idx;
-  idx = qst_args[0].i & 0xFFu;
-  arg = qst_args[1].i;
-  IntFloat v;
-  v.f = sin_table_lookup(arg) / cos_table_lookup(arg);
-  qst_registers[idx].i = v.i;
+    s32 arg;
+    u8 idx;
+    idx = qst_args[0].i & 0xFFu;
+    arg = qst_args[1].i;
+    IntFloat v;
+    v.f = sin_table_lookup(arg) / cos_table_lookup(arg);
+    qst_registers[idx].i = v.i;
 }
 
 void qst_op_atan2_int(void) {
     u8 dest_reg;
-    dest_reg = (u8) qst_args[0].i;
-    qst_registers[dest_reg].i = (s32) (RADIANS_TO_ANGLE * atan2_float(qst_args[1].f, qst_args[2].f));
+    dest_reg = (u8)qst_args[0].i;
+    qst_registers[dest_reg].i = (s32)(RADIANS_TO_ANGLE * atan2_float(qst_args[1].f, qst_args[2].f));
 }
 
 void qst_op_get_total_deaths() {
     u8 dest_reg;
-    dest_reg = (u8) qst_args[1].i;
+    dest_reg = (u8)qst_args[1].i;
     TObjPlayer *player = get_player_by_client_id(qst_args[0].i);
     if (player != NULL) {
         qst_registers[dest_reg].i = player->get_total_deaths();
@@ -5385,19 +5641,19 @@ void qst_op_set_palettex_callback(void) {
 }
 
 void qst_op_activate_palettex() {
-    activate_palettex(((u16) qst_args[0].i));
+    activate_palettex(((u16)qst_args[0].i));
 }
 
 void qst_op_enable_palettex() {
-    enable_palettex(((u16) qst_args[0].i));
+    enable_palettex(((u16)qst_args[0].i));
 }
 
 void qst_op_restore_palettex(void) {
-    restore_palettex(((u16) qst_args[0].i));
+    restore_palettex(((u16)qst_args[0].i));
 }
 
 void qst_op_disable_palettex(void) {
-    disable_palettex(((u16) qst_args[0].i));
+    disable_palettex(((u16)qst_args[0].i));
 }
 
 void qst_op_get_palettex_activated(void) {
@@ -5424,11 +5680,17 @@ void qst_op_enable_movement2() {
     }
 }
 
-void qst_op_gba_create_dl_graph(void) { gba_download_create_graph(); }
+void qst_op_gba_create_dl_graph(void) {
+    gba_download_create_graph();
+}
 
-void qst_op_gba_destroy_dl_graph(void) { gba_download_destroy_graph(); }
+void qst_op_gba_destroy_dl_graph(void) {
+    gba_download_destroy_graph();
+}
 
-void qst_op_gba_update_dl_graph(void) { gba_download_update_graph(); }
+void qst_op_gba_update_dl_graph(void) {
+    gba_download_update_graph();
+}
 
 void qst_op_add_damage_to(void) {
     u16 client_id = qst_args[0].i;
@@ -5533,7 +5795,9 @@ void qst_op_get_time_played(s32 reg) {
     qst_registers[(u8)reg].i = -1;
 }
 
-void qst_op_get_guildcard_total(int a0) { qst_registers[(unsigned char)(a0)].i = TWindowSubComCard::count_active_cards(); }
+void qst_op_get_guildcard_total(int a0) {
+    qst_registers[(unsigned char)(a0)].i = TWindowSubComCard::count_active_cards();
+}
 
 void qst_op_get_slot_meseta(u8 i) {
     CharacterSaveRecord *w;
@@ -5555,7 +5819,7 @@ void qst_op_get_player_level(void) {
     u8 dest_reg;
     TObjPlayer *player;
     player = get_player_by_client_id(qst_args[0].i);
-    dest_reg = (u8) qst_args[1].i;
+    dest_reg = (u8)qst_args[1].i;
     if (player != NULL) {
         qst_registers[dest_reg].i = player->get_actor_level_index() + 1;
         return;
@@ -5568,16 +5832,15 @@ void qst_op_gba_write_identifiers(void) {
 }
 
 void qst_op_get_section_id() {
-  TObjPlayer *player;
-  u8 out_reg;
-  player = get_player_by_client_id((s32)((int) qst_args[0].i));
-  out_reg = (u8) qst_args[1].i;
-  if (player != 0U)
-  {
-    qst_registers[out_reg].i = (volatile unsigned long)player->get_section_id();
-    return;
-  }
-  qst_registers[out_reg].i = -1;
+    TObjPlayer *player;
+    u8 out_reg;
+    player = get_player_by_client_id((s32)((int)qst_args[0].i));
+    out_reg = (u8)qst_args[1].i;
+    if (player != 0U) {
+        qst_registers[out_reg].i = (volatile unsigned long)player->get_section_id();
+        return;
+    }
+    qst_registers[out_reg].i = -1;
 }
 
 void qst_op_get_player_hp_tp(void) {
@@ -5692,7 +5955,8 @@ void qst_op_prepare_gba_rom_from_disk(void) {
 }
 
 void qst_op_open_pack_select() {
-    qst_pack_select_window = (TWindowMenuIconLine *)create_equip_kind_window(get_window_layout_position(3), &pack_select_window_pos, local_client_id);
+    qst_pack_select_window = (TWindowMenuIconLine *)create_equip_kind_window(get_window_layout_position(3),
+                                                                             &pack_select_window_pos, local_client_id);
     qst_pack_select_window->refresh_judgment_item_list();
     qst_pack_select_help_window = new TWindowHelpItem(get_window_layout_position(2), local_client_id);
 }
@@ -5703,7 +5967,15 @@ void qst_op_prevent_item_select(s32 reg) {
     }
 }
 
-void qst_op_get_chosen_item_id(int a0) { qst_registers[(unsigned char)(a0)].i = -1; qst_result_register = a0; qst_suspend_reason = QST_WAIT_ITEM_CHOICE; TWindowCtrl::set_flag_bit2(); close_window_if_active(local_client_id); request_active_window_close(); TWindowCtrl::set_close_flag(); }
+void qst_op_get_chosen_item_id(int a0) {
+    qst_registers[(unsigned char)(a0)].i = -1;
+    qst_result_register = a0;
+    qst_suspend_reason = QST_WAIT_ITEM_CHOICE;
+    TWindowCtrl::set_flag_bit2();
+    close_window_if_active(local_client_id);
+    request_active_window_close();
+    TWindowCtrl::set_close_flag();
+}
 
 void qst_op_add_color_overlay() {
     s32 a = qst_args[0].i;
@@ -5837,23 +6109,26 @@ void qst_op_scroll_text() {
     qst_message_window = win;
 }
 
-void qst_op_va_start() { qst_arg_count = 0; qst_op_stack_pushm(1, 7); }
+void qst_op_va_start() {
+    qst_arg_count = 0;
+    qst_op_stack_pushm(1, 7);
+}
 
 void qst_op_va_end() {
     qst_op_stack_popm(1, 7);
 }
 
 void qst_op_va_call(s32 label) {
-  qst_arg_count = 0;
-  qst_registers[1].i = qst_args[0].i;
-  qst_registers[2].i = qst_args[1].i;
-  qst_registers[3].i = qst_args[2].i;
-  qst_registers[4].i = qst_args[3].i;
-  qst_registers[5].i = qst_args[4].i;
-  qst_registers[6].i = qst_args[5].i;
-  qst_registers[7].i = qst_args[6].i;
-  qst_call_stack_push(qst_pc);
-  qst_pc = qst_function_table[(u16)label];
+    qst_arg_count = 0;
+    qst_registers[1].i = qst_args[0].i;
+    qst_registers[2].i = qst_args[1].i;
+    qst_registers[3].i = qst_args[2].i;
+    qst_registers[4].i = qst_args[3].i;
+    qst_registers[5].i = qst_args[4].i;
+    qst_registers[6].i = qst_args[5].i;
+    qst_registers[7].i = qst_args[6].i;
+    qst_call_stack_push(qst_pc);
+    qst_pc = qst_function_table[(u16)label];
 }
 
 void qst_op_arg_pushr(u8 a0) {
@@ -5880,24 +6155,31 @@ void qst_op_arg_pusho(u16 a0) {
     qst_args[qst_arg_count++].p = &qst_function_table[a0];
 }
 
-void qst_op_arg_pushs(char *str) { int old = qst_arg_count; qst_arg_count = old + 1; qst_args[old].str = str; }
+void qst_op_arg_pushs(char *str) {
+    int old = qst_arg_count;
+    qst_arg_count = old + 1;
+    qst_args[old].str = str;
+}
 
 void qst_op_send_statistic() {
-    TLobby::protocol_instance->send_statistic(qst_statistic_id, qst_statistic_arg1, qst_statistic_arg2, (u32 *)qst_args);
+    TLobby::protocol_instance->send_statistic(qst_statistic_id, qst_statistic_arg1, qst_statistic_arg2,
+                                              (u32 *)qst_args);
 }
 
 void qst_op_prepare_statistic(void) {
-    qst_statistic_id = (s16) qst_args[0].i;
-    qst_statistic_arg1 = (s16) qst_args[1].i;
-    qst_statistic_arg2 = (s16) qst_args[2].i;
+    qst_statistic_id = (s16)qst_args[0].i;
+    qst_statistic_arg1 = (s16)qst_args[1].i;
+    qst_statistic_arg2 = (s16)qst_args[2].i;
 }
 
-void qst_op_enable_keyword_detect() { TOChatSensorCapture::create_instance(tl_01); }
+void qst_op_enable_keyword_detect() {
+    TOChatSensorCapture::create_instance(tl_01);
+}
 
 void qst_op_check_for_keyword(void) {
     u8 idx;
-    idx = (u8) qst_args[0].i;
-    if (TOChatSensorCapture::check_keyword((u16) qst_args[1].i, qst_args[2].str)) {
+    idx = (u8)qst_args[0].i;
+    if (TOChatSensorCapture::check_keyword((u16)qst_args[1].i, qst_args[2].str)) {
         qst_registers[idx].i = 1;
         return;
     }
@@ -5907,8 +6189,8 @@ void qst_op_check_for_keyword(void) {
 void qst_op_get_guildcard_num(void) {
     u8 dest_reg;
     TObjPlayer *player;
-    dest_reg = (u8) qst_args[1].i;
-    player = get_player_by_client_id((s32) (u16) qst_args[0].i);
+    dest_reg = (u8)qst_args[1].i;
+    player = get_player_by_client_id((s32)(u16)qst_args[0].i);
     if (player != NULL) {
         qst_registers[dest_reg].i = player->guild_card_tag.guildcard_number;
         return;
@@ -5919,18 +6201,20 @@ void qst_op_get_guildcard_num(void) {
 void qst_op_get_recent_symbol_chat() {
     SymbolChatPayload buf;
     u8 idx;
-    idx = (u8) qst_args[1].i;
-    send_slot_entity_or_local((u16) qst_args[0].i, &buf);
+    idx = (u8)qst_args[1].i;
+    send_slot_entity_or_local((u16)qst_args[0].i, &buf);
     memcpy(&qst_registers[idx].i, &buf, sizeof(buf));
 }
 
-void qst_op_create_symbol_chat_capture_buffer() { TSymbolChatCapture::create_singleton(tl_01); }
+void qst_op_create_symbol_chat_capture_buffer() {
+    TSymbolChatCapture::create_singleton(tl_01);
+}
 
 void qst_op_get_item_stackability() {
     u8 dest_reg;
     TItem *item;
-    dest_reg = (u8) qst_args[1].i;
-    item = find_item_by_id((int) (qst_args[0].i));
+    dest_reg = (u8)qst_args[1].i;
+    item = find_item_by_id((int)(qst_args[0].i));
     if (item != NULL) {
         if (item->is_stackable()) {
             qst_registers[dest_reg].i = 1;
@@ -5956,7 +6240,11 @@ void qst_op_olga_flow_is_dead(s32 reg) {
     }
     qst_registers[(u8)reg].i = 0;
 }
-void begin_message_substitution(u8 *source, char *result) { quest_script_read_ptr = (s8 *)source; quest_string_append_cursor = result; }
+
+void begin_message_substitution(u8 *source, char *result) {
+    quest_script_read_ptr = (s8 *)source;
+    quest_string_append_cursor = result;
+}
 
 void append_message_char(s8 c) {
     char *write_ptr;
@@ -5981,7 +6269,7 @@ s8 TLobby::read_byte_advance() {
 }
 
 s32 is_message_source_exhausted(void) {
-    return (u8) (*quest_script_read_ptr == 0);
+    return (u8)(*quest_script_read_ptr == 0);
 }
 
 void append_hero_name(void) {

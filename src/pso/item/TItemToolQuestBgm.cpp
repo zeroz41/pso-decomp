@@ -10,13 +10,7 @@
 #include "pso/item/TItem.h"
 
 static char *event_music_adx_table[] = {
-    "WEDDING.adx",
-    "Event.adx",
-    "hearts.adx",
-    "open.adx",
-    "Live.adx",
-    "DreamS_KIDS.adx",
-    "ED_PIANO.adx",
+    "WEDDING.adx", "Event.adx", "hearts.adx", "open.adx", "Live.adx", "DreamS_KIDS.adx", "ED_PIANO.adx",
 };
 
 static TItemQuestBgmTask *pending_destroy_object;

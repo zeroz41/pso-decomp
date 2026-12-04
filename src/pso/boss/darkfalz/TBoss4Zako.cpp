@@ -33,8 +33,6 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 
-
-
 CollisionBody TBoss4Zako_collision_body_parts[1] = {
     { { 0.0f, 7.5f, 0.0f }, 5.0f, 0.0f, 0, 0x807A, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
@@ -121,6 +119,7 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     }
     state = 0;
 }
+
 #pragma fp_contract reset
 
 TBoss4Zako::~TBoss4Zako() {
@@ -137,7 +136,6 @@ void TBoss4Zako::run_death_reaction() {
         set_state3();
     }
 }
-
 
 void TBoss4Zako::run_task() {
     void (TBoss4Zako::*fn)();
@@ -266,6 +264,7 @@ void TBoss4Zako::update_move_to_target_state() {
     velocity.z *= speed;
     vec3_add_to(&position, &velocity);
 }
+
 #pragma pop
 
 #pragma push
@@ -307,6 +306,7 @@ void TBoss4Zako::update_surround_player_state() {
         state = 1;
     }
 }
+
 #pragma pop
 
 void TBoss4Zako::update_sink_state() {
@@ -358,6 +358,7 @@ void TBoss4Zako::apply_contact_damage() {
     hit.power = atp;
     p->receive_direct_attack(this, hit, 0, -1, -1);
 }
+
 #pragma pop
 
 TBoss4Uro *TBoss4Uro::create(TBoss4ZakoSetData *set_data) {
@@ -386,6 +387,7 @@ TBoss4Uro::TBoss4Uro(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Zako(
     state = 4;
     collision->flags |= 1;
 }
+
 #pragma fp_contract reset
 
 TBoss4Uro::~TBoss4Uro() {}
@@ -397,7 +399,6 @@ void TBoss4Uro::run_death_reaction() {
         state = 3;
     }
 }
-
 
 // Keeps it at least 100 units from Dark Falz on the xz plane.
 void TBoss4Uro::clamp_min_player_distance() {
@@ -429,7 +430,6 @@ void TBoss4Uro::clamp_min_player_distance() {
     position.z = __fmadds(100.0f, d.z, target.z);
 }
 
-
 void TBoss4Uro::run_task() {
     if (state != 3 && owner->get_phase() != 6) {
         owner->count_minion_lost();
@@ -437,11 +437,7 @@ void TBoss4Uro::run_task() {
         return;
     }
     static void (TBoss4Uro::*state_handlers[5])() = {
-        0,
-        0,
-        &TBoss4Uro::vt4,
-        &TBoss4Uro::update_sink_state,
-        &TBoss4Uro::vt6,
+        0, 0, &TBoss4Uro::vt4, &TBoss4Uro::update_sink_state, &TBoss4Uro::vt6,
     };
     void (TBoss4Uro::*fn)() = state_handlers[state];
     if (fn) {
@@ -474,7 +470,10 @@ void TBoss4Uro::run_task() {
 
 // Where around its target player each TBoss4Bishi aims (entity_id & 3).
 TBoss4BishiSpawnOffset TBoss4Bishi_spawn_offsets[4] = {
-    { -4.0f, -4.0f }, { 4.0f, -4.0f }, { -4.0f, 4.0f }, { 4.0f, 4.0f },
+    { -4.0f, -4.0f },
+    { 4.0f, -4.0f },
+    { -4.0f, 4.0f },
+    { 4.0f, 4.0f },
 };
 
 void TBoss4Uro::vt4() {
@@ -483,7 +482,6 @@ void TBoss4Uro::vt4() {
     VecCopy(&prev_position, &position);
     vec3_add_to(&position, &velocity);
 }
-
 
 void TBoss4Uro::update_target_position() {
     s32 angle;
@@ -544,6 +542,7 @@ void TBoss4Uro::update_orbit_velocity() {
         velocity.z *= speed;
     }
 }
+
 #pragma pop
 
 void TBoss4Uro::update_sink_state() {
@@ -606,6 +605,7 @@ TBoss4Bishi::TBoss4Bishi(TObject *parent, TBoss4ZakoSetData *set_data) : TBoss4Z
     state = 0;
     collision->flags |= 1;
 }
+
 #pragma pop
 
 TBoss4Bishi::~TBoss4Bishi() {}
@@ -624,18 +624,13 @@ void TBoss4Bishi::enter_state_3() {
     }
 }
 
-
 void TBoss4Bishi::run_task() {
     if (state != 3 && owner->get_phase() != 8) {
         enter_state_3();
         return;
     }
     static void (TBoss4Bishi::*state_handlers[5])() = {
-        &TBoss4Bishi::update_rise_state,
-        0,
-        &TBoss4Bishi::vt1,
-        &TBoss4Bishi::update_sink_state,
-        0,
+        &TBoss4Bishi::update_rise_state, 0, &TBoss4Bishi::vt1, &TBoss4Bishi::update_sink_state, 0,
     };
     void (TBoss4Bishi::*fn)() = state_handlers[state];
     if (fn) {
@@ -700,9 +695,15 @@ void TBoss4Bishi::update_sink_state() {
 }
 
 void TBoss4Type3::clear_harmful_statuses() {}
+
 void TBoss4Type3::apply_shock_status() {}
+
 void TBoss4Type3::apply_movement_ailment(CollisionBody *) {}
+
 void TBoss4Type3::apply_confusion_status() {}
+
 void TBoss4Type3::apply_slow_status() {}
+
 void TBoss4Type3::apply_paralysis() {}
+
 void TBoss4Type3::apply_poison_status() {}

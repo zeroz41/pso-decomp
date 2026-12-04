@@ -21,6 +21,7 @@ public:
     f32 fade_in_ticks;
     f32 fade_out_ticks;
 };
+
 #include <stddef.h>
 LAYOUT_ASSERT(TEndingCSize, sizeof(TEndingC) == 0x9C);
 LAYOUT_ASSERT(TEndingC_phase_offset, offsetof(TEndingC, phase) == 0x1C);

@@ -19,10 +19,11 @@ public:
     virtual void run_task();
     s32 state;
     s32 flags;
-    s32 result;            // 1 file ready, 2 cancelled, 3 manage the Memory Card
-    u32 shown_message;     // the text group 0x24 entry on screen
+    s32 result;        // 1 file ready, 2 cancelled, 3 manage the Memory Card
+    u32 shown_message; // the text group 0x24 entry on screen
     TWindowMessageYesNo *message_window;
 };
+
 LAYOUT_ASSERT(TSnapshotFileSetup_size, sizeof(TSnapshotFileSetup) == 0x30);
 
 // The floor resource callbacks (load, unload) that clear the lobby information board.

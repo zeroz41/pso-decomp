@@ -14,6 +14,7 @@ public:
     virtual ~TItemShootRocketPunch();
     virtual void hook();
 };
+
 LAYOUT_ASSERT(TItemShootRocketPunch_size, sizeof(TItemShootRocketPunch) == 0x6C);
 
 #endif

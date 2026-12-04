@@ -49,6 +49,7 @@ TBoss5GryphonDemo::TBoss5GryphonDemo(TObject *parent, s32 *done_flag, f32 frame_
         break;
     }
 }
+
 TBoss5GryphonDemo::~TBoss5GryphonDemo() {}
 
 void TBoss5GryphonDemo::run_task() {
@@ -61,4 +62,4 @@ void TBoss5GryphonDemo::run_task() {
     }
 }
 
-void TBoss5GryphonDemo::render() {  }
+void TBoss5GryphonDemo::render() {}

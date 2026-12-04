@@ -125,7 +125,8 @@ void TObjChallengeRetry::handle_challenge_retry_confirm() {
     TObjPlayer *player;
     play_default_effect();
     player = get_player_by_client_id(local_client_id);
-    if ((player != NULL) && !player->is_controls_locked() && test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+    if ((player != NULL) && !player->is_controls_locked() &&
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
         send_45_and_close_windows();
         show_ctrl_and_play_effect();
         this->state = 2;
@@ -243,7 +244,8 @@ void TObjChallengeRetry::open_loss_menu() {
         this->menu->close();
         this->menu = NULL;
     }
-    this->menu = reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(58), 3));
+    this->menu =
+        reinterpret_cast<TWindowSubComCardList *>(create_window_menu_default(get_window_layout_position(58), 3));
     if (this->menu != NULL) {
         this->menu->add_text_entry(get_message_text(91), 5, 0);
         this->menu->add_text_entry(get_message_text(92), 5, 1);
@@ -266,9 +268,7 @@ void TObjChallengeRetry::open_message() {
         this->message->close();
         this->message = NULL;
     }
-    this->message = TWindowMessage::create(
-        get_window_layout_position(57),
-        challenge_retry_window_pos, 1);
+    this->message = TWindowMessage::create(get_window_layout_position(57), challenge_retry_window_pos, 1);
     if (this->message != NULL) {
         this->message->set_depth(70200.0f);
         this->message->append_line(get_message_text(94), 1);
@@ -281,7 +281,6 @@ void TObjChallengeRetry::close_message() {
         this->message = NULL;
     }
 }
-
 }
 
 s32 is_ready_to_draw() {

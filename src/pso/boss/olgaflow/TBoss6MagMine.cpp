@@ -40,14 +40,18 @@
 #include "AngleUnits.h"
 
 CollisionBody TBoss6MagMine::collision_body_parts[1] = {
-    {{0.0f, 0.0f, 0.0f}, 15.0f, 0.0f, 0, 0x803B, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x803B, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 const char *TBoss6MagMine::class_name = "TBoss6MagMine";
 
-TBoss6Type2 *TBoss6PlotFalz::get_type2() { return TBoss6PlotFalz::type2_instance; }
+TBoss6Type2 *TBoss6PlotFalz::get_type2() {
+    return TBoss6PlotFalz::type2_instance;
+}
 
-s32 TBoss6Type2::get_variant() { return variant; }
+s32 TBoss6Type2::get_variant() {
+    return variant;
+}
 
 void TBoss6MagMine::spawn_mag_mine_at(const Vec *origin, const Vec *destination) {
     Boss6MagMineSetData set_data;
@@ -100,14 +104,14 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     set_param(0);
     params = (f32 *)dispatch_shared_handler_a(45);
     attack_power = (s32)params[1];
-    if ((f32) attack_power <= 0.0f) {
+    if ((f32)attack_power <= 0.0f) {
         attack_power = 20;
     }
     status_chance = (s32)params[2];
-    if ((f32) status_chance < 0.0f || status_chance > 100) {
+    if ((f32)status_chance < 0.0f || status_chance > 100) {
         status_chance = 0;
     }
-    status_count = (u16) (entity_id + (s32) (10.0f * (position.x + position.z))) % 100;
+    status_count = (u16)(entity_id + (s32)(10.0f * (position.x + position.z))) % 100;
     hit_flash = 0.0f;
     motion_frame = 1.0f;
     state_timer = 0;
@@ -126,10 +130,14 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
         particle_emitter->set_flags(0x40);
     }
 }
+
 #pragma pop
 
 TBoss6MagMine::~TBoss6MagMine() {
-    if (particle_emitter != NULL) { TParticleCtrl::release(particle_emitter); particle_emitter = NULL; }
+    if (particle_emitter != NULL) {
+        TParticleCtrl::release(particle_emitter);
+        particle_emitter = NULL;
+    }
     free_collision_body_parts(this);
 }
 
@@ -210,6 +218,7 @@ void TBoss6MagMine::state_1() {
         state = 2;
     }
 }
+
 #pragma pop
 
 #pragma push
@@ -230,6 +239,7 @@ void TBoss6MagMine::state_2() {
         state = 3;
     }
 }
+
 #pragma pop
 
 void TBoss6MagMine::state_3() {
@@ -240,7 +250,10 @@ void TBoss6MagMine::state_3() {
     queue_destruction();
 }
 
-void TBoss6MagMine::state_4() { spawn_particle_effect_with_flags(&position, 252, 0x40); queue_destruction(); }
+void TBoss6MagMine::state_4() {
+    spawn_particle_effect_with_flags(&position, 252, 0x40);
+    queue_destruction();
+}
 
 s32 TBoss6MagMine::is_player_in_range() {
     Vec d;
@@ -286,7 +299,8 @@ void TBoss6MagMine::damage_player(TObjPlayer *player) {
     s32 status;
     TBoss6Type2 *type2;
     status = 0;
-    if ((status_count < status_chance) && (TBoss6PlotFalz::get_instance() != NULL) && ((type2 = TBoss6PlotFalz::get_type2()) != NULL)) {
+    if ((status_count < status_chance) && (TBoss6PlotFalz::get_instance() != NULL) &&
+        ((type2 = TBoss6PlotFalz::get_type2()) != NULL)) {
         variant = type2->get_variant();
         switch (variant) {
         case 2:
@@ -317,7 +331,13 @@ void TBoss6MagMine::damage_player(TObjPlayer *player) {
     }
 }
 
-void TBoss6MagMine::render() { push_matrix(); post_translate_matrix(&position.x); rotate_matrix_y(NULL, angle_y); update_linked_state(); pop_matrix(); }
+void TBoss6MagMine::render() {
+    push_matrix();
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(NULL, angle_y);
+    update_linked_state();
+    pop_matrix();
+}
 
 void TBoss6MagMine::update_linked_state() {
     NJS_TEXLIST *textures;

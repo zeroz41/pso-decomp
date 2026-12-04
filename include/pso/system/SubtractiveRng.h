@@ -8,8 +8,8 @@
 struct SubtractiveRng {
     SubtractiveRng();
     SubtractiveRng(u32 seed);
-    s32 pos;          // the table index of the last sample (1-55); 55 refills the table
-    s32 table[56];    // the lagged words in [1]-[55]; [0] is unused
+    s32 pos;       // the table index of the last sample (1-55); 55 refills the table
+    s32 table[56]; // the lagged words in [1]-[55]; [0] is unused
     s32 seed;
     // The next sample as a ratio in [0, 1).
     f32 next_ratio();
@@ -35,6 +35,7 @@ struct SubtractiveRng {
     // XORs the next samples into `len` bytes of words.
     void xor_buffer(void *data, s32 len);
 };
+
 LAYOUT_ASSERT(SubtractiveRng_size, sizeof(SubtractiveRng) == 0xE8);
 
 #endif

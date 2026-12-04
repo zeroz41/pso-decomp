@@ -21,6 +21,4 @@ struct TAdLicAgreementGC : public TAdAgreementBaseGC {
 
 LAYOUT_ASSERT(TAdLicAgreementGC_size, sizeof(TAdLicAgreementGC) == 0x3C);
 
-
-
 #endif

@@ -11,6 +11,7 @@ struct GslArchiveEntry {
     s32 decoded_size;
     u8 pad_2C[4];
 };
+
 LAYOUT_ASSERT(GslArchiveEntryExtent, sizeof(GslArchiveEntry) == 0x30);
 LAYOUT_ASSERT(GslArchiveOffsetOffset, offsetof(GslArchiveEntry, archive_offset) == 0x20);
 LAYOUT_ASSERT(GslArchiveFileSizeOffset, offsetof(GslArchiveEntry, file_size) == 0x24);

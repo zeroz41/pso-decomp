@@ -10,7 +10,7 @@ class TObjPlayer;
 
 // One level of a class's growth table: stat gains and the experience the level needs.
 struct PlayerLevelTableRow {
-    u8 growth[6];  // atp, mst, evp, hp, dfp, ata
+    u8 growth[6]; // atp, mst, evp, hp, dfp, ata
     u8 reserved[2];
     s32 experience;
 

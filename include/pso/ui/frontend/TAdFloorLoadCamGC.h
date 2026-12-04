@@ -10,9 +10,9 @@ struct TObjPlayer;
 struct TAdFloorLoadCamGC : public TObject {
     TAdFloorLoadCamGC(TObject *parent, s32 mode);
     virtual ~TAdFloorLoadCamGC();
-    s32 mode;           // 0: the up vector follows the camera, otherwise it is mirrored
+    s32 mode; // 0: the up vector follows the camera, otherwise it is mirrored
     s32 ticks;
-    s32 angle;          // 0x10000 per turn
+    s32 angle; // 0x10000 per turn
     Vec pos;
     Vec target;
     Vec up;

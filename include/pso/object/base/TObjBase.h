@@ -48,23 +48,23 @@ public:
     u16 entity_id;  // the object table id, NO_ENTITY_ID while unregistered
     s16 visibility; // update_object_view_visibility: 0 culled, 1 visible, 2 near
     s32 pad_20;
-    NJS_TEXLIST *texlist;  // its texture list, made current before it draws
+    NJS_TEXLIST *texlist; // its texture list, made current before it draws
     // Copied from the object's set entry when it is spawned; see
     // link_matching_objects.
     s16 room;
-    s16 set_group;  // the object's group, or an enemy's wave number
-    s16 set_index;  // index of its set entry, -1 for none
-    s16 alt_room;   // the room set_room keeps for the key and quest states
+    s16 set_group; // the object's group, or an enemy's wave number
+    s16 set_index; // index of its set entry, -1 for none
+    s16 alt_room;  // the room set_room keeps for the key and quest states
     u32 actorFlags;
     NJS_OBJECT *model;
     Vec position;
-    Vec prev_position;  // where it stood before this frame's move
-    Vec home_position;  // the set position it returns to
+    Vec prev_position; // where it stood before this frame's move
+    Vec home_position; // the set position it returns to
     Angle3 rotation;
-    Vec scale;        // the set entry's params 1-3, a scale for most objects
-    Vec center;         // the point the virtual center getter returns
-    void *set_entry;    // its row of the floor's object or enemy set
-    s32 set_params[3];  // the set entry's params 4-6
+    Vec scale;         // the set entry's params 1-3, a scale for most objects
+    Vec center;        // the point the virtual center getter returns
+    void *set_entry;   // its row of the floor's object or enemy set
+    s32 set_params[3]; // the set entry's params 4-6
 };
 
 u16 alloc_player_ids(s32 count);

@@ -17,6 +17,7 @@ public:
     static Vec get_demo_camera_position();
     f32 distance; // from the target, 20 to 400
 };
+
 LAYOUT_ASSERT(TCameraDebugView_size, sizeof(TCameraDebugView) == 0x70);
 
 #endif

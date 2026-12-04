@@ -44,6 +44,12 @@ void TItemWeaponHolyRay::transform_model_node() {
     }
 }
 
-void TItemWeaponHolyRay::update_attack() { ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), 0); ::add_angle_clamped(&rotation_z, ANGLE_DEGREES(10), 0); }
+void TItemWeaponHolyRay::update_attack() {
+    ::add_angle_clamped(&rotation_x, ANGLE_DEGREES(10), 0);
+    ::add_angle_clamped(&rotation_z, ANGLE_DEGREES(10), 0);
+}
 
-void TItemWeaponHolyRay::update_idle() { ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(5), -ANGLE_DEGREES(40)); ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(5), -ANGLE_DEGREES(50)); }
+void TItemWeaponHolyRay::update_idle() {
+    ::add_angle_clamped(&rotation_x, -ANGLE_DEGREES(5), -ANGLE_DEGREES(40));
+    ::add_angle_clamped(&rotation_z, -ANGLE_DEGREES(5), -ANGLE_DEGREES(50));
+}

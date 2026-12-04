@@ -20,8 +20,7 @@ TQuadSpriteCol::TQuadSpriteCol(TObject *parent, ParticleDefinition *sprite_defin
     m_name = quad_sprite_col_class_name;
 }
 
-TQuadSpriteCol::~TQuadSpriteCol() {
-}
+TQuadSpriteCol::~TQuadSpriteCol() {}
 
 void TQuadSpriteCol::render() {
     QuadSpriteRect q;
@@ -108,5 +107,4 @@ void TQuadSpriteCol::render() {
     set_default_alpha_blend();
 }
 
-void TQuadSprite::render() {
-}
+void TQuadSprite::render() {}

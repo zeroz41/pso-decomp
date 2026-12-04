@@ -32,8 +32,6 @@
 
 // The lobby signboard: a textured quad showing the picture load_memcard_file reads from memory card file PSO______099.
 
-
-
 const char *sin_board_class_name = "TObjSinBoard";
 
 void *sin_board_texture_buffer;
@@ -62,7 +60,7 @@ void TObjSinBoard::render() {
         Vec positions[4] = {
             -10.0f, -10.0f, 0.0f, 10.0f, -10.0f, 0.0f, 10.0f, 10.0f, 0.0f, -10.0f, 10.0f, 0.0f,
         };
-        u32 colors[4] = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF};
+        u32 colors[4] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF };
         NJS_POINT3COL fan;
         NJS_TEX uvs[4];
         uvs[0].u = 0;
@@ -106,7 +104,9 @@ void load_sin_board_image(const void *image, u32 size) {
     }
 }
 
-void clear_signboard_texture_buffer_pointer(void) { sin_board_texture_buffer = 0; }
+void clear_signboard_texture_buffer_pointer(void) {
+    sin_board_texture_buffer = 0;
+}
 
 void free_global_buffer() {
     if (sin_board_texture_buffer != 0) {

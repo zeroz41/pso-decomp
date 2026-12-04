@@ -16,8 +16,8 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-const char *bm_fs_obj_sensor_model_names[] = {"fs_obj_sensor.gj", NULL};
-const char *bm_fs_obj_sensor_motion_names[] = {NULL};
+const char *bm_fs_obj_sensor_model_names[] = { "fs_obj_sensor.gj", NULL };
+const char *bm_fs_obj_sensor_motion_names[] = { NULL };
 BmlResourceDescriptor sensor_general01_resource_descriptor = {
     "bm_fs_obj_sensor.bml", bm_fs_obj_sensor_model_names, bm_fs_obj_sensor_motion_names, 1, 0,
 };

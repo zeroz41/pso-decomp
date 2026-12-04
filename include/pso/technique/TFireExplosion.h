@@ -20,7 +20,7 @@ public:
     void spawn_rafoie_explosion_bursts();
     virtual void run_task();
     u8 pad_1C[4];
-    u16 band;   // row of rafoie_burst_table
+    u16 band; // row of rafoie_burst_table
     u16 level;
     TEffIndirect *indirect_effect;
     Vec position;
@@ -32,6 +32,7 @@ public:
     s32 anim_frame;
     s32 growing;
 };
+
 LAYOUT_ASSERT(TFireExplosion_size, sizeof(TFireExplosion) == 0x64);
 
 LAYOUT_ASSERT(FireExplosionPositionOffset, offsetof(TFireExplosion, position) == 0x28);

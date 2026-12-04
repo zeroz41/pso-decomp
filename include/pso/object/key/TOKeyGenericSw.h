@@ -19,7 +19,7 @@ public:
     static void free_shared_resources();
     static void load_resources();
 
-    u8 floor_area;  // get_current_floor_area() when it was made
+    u8 floor_area; // get_current_floor_area() when it was made
     // Set every frame by the on / off steps (no reader in this unit).
     s32 on_state;
     s32 on_state_copy;

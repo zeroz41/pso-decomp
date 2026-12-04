@@ -8,8 +8,8 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 
-const char *bm_fe_obj_aircon02_model_names[] = {"fe_obj_aircon02.gj", NULL};
-const char *bm_fe_obj_aircon02_motion_names[] = {NULL};
+const char *bm_fe_obj_aircon02_model_names[] = { "fe_obj_aircon02.gj", NULL };
+const char *bm_fe_obj_aircon02_motion_names[] = { NULL };
 BmlResourceDescriptor aircon_cave02_shared_resource_desc = {
     "bm_fe_obj_aircon02.bml", bm_fe_obj_aircon02_model_names, bm_fe_obj_aircon02_motion_names, 1, 0,
 };

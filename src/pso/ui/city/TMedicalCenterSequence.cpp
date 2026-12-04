@@ -21,9 +21,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "ArrayCount.h"
 
-
 extern const char *medical_center_mes_class_name;
-
 
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/system/ControllerInputState.h"
@@ -35,11 +33,11 @@ s32 TMedicalCenterMes::slot_flags[4];
 
 extern "C" {
 extern const char *medical_center_sequence_class_name;
-
 }
 
 const char *medical_center_sequence_class_name = "TMedicalCenterSequence";
 const char *medical_center_mes_class_name = "TMedicalCenterMes";
+
 void TMedicalCenterSequence::clear_window_slots() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(medical_center_slot_active_flags); i++) {
@@ -258,7 +256,7 @@ void TMedicalCenterMes::run_task() {
         }
         set_shop_slot_active(player->get_entity_id());
         TWindowCtrl::suppress_slot(player->get_entity_id());
-        NJS_POINT2 pos = {332.0f, 80.0f};
+        NJS_POINT2 pos = { 332.0f, 80.0f };
         s32 id = player->get_entity_id();
         create_message_window(get_window_layout_position(44), &pos, id);
         format_shop_message(0x25, 1);
@@ -288,6 +286,7 @@ void TMedicalCenterMes::run_task() {
         break;
     }
 }
+
 s32 TMedicalCenterMes::get_slot_flag(u16 client) {
     return TMedicalCenterMes::slot_flags[(u16)get_client_split_screen_slot(client)];
 }

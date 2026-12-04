@@ -18,6 +18,7 @@ public:
     s32 age;
     s32 sound;
 };
+
 LAYOUT_ASSERT(TTecSupportCharge_size, sizeof(TTecSupportCharge) == 0x34);
 
 #endif

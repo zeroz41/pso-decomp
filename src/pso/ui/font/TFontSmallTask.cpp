@@ -32,7 +32,7 @@
 #include "pso/object/base/EntityId.h"
 const char *font_small_task_class_name = "TFontSmallTask";
 
-static const Vec font_small_forward_vec = {0.0f, 0.0f, -1.0f};
+static const Vec font_small_forward_vec = { 0.0f, 0.0f, -1.0f };
 
 LeaderSelection leader_selection;
 
@@ -82,9 +82,14 @@ LeaderSelection::LeaderSelection() {
     level = 0;
     section_id = 0;
 }
-s32 LeaderSelection::get_section_id() { return section_id; }
 
-void LeaderSelection::set_section_id(s32 id) { section_id = id; }
+s32 LeaderSelection::get_section_id() {
+    return section_id;
+}
+
+void LeaderSelection::set_section_id(s32 id) {
+    section_id = id;
+}
 
 TFontSmallTask::TFontSmallTask(Vec *pos, u32 color, s32 life, s32 delay, const char *str, u16 view)
     : TObject(TWindowCtrlMain::get_instance()) {
@@ -126,7 +131,8 @@ void create_boss_health_font(Vec *pos, s32 color, s32 life, const char *label, s
     create_font_small_task(pos, color, life, 0, label, value, NO_ENTITY_ID);
 }
 
-TFontSmallTask *create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value) {
+TFontSmallTask *create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str,
+                                                     s32 value) {
     text_builder_reset();
     text_builder_append(str);
     if (value >= 0) {
@@ -266,7 +272,10 @@ f32 TFontSmallTask::calc_font_scale() {
     }
     return 1.0f / view_scale;
 }
-s32 get_player_status_color(TObjPlayer *player) { return player->appearance.nameColor; }
+
+s32 get_player_status_color(TObjPlayer *player) {
+    return player->appearance.nameColor;
+}
 
 void update_card_window_flags(s32 client_id, s32 card_status_bits) {
     set_card_window_flags(client_id, (s32)(card_status_bits << 13), (s32)0xFFFF1FFF);

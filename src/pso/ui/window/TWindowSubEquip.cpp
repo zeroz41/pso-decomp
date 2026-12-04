@@ -24,21 +24,19 @@
 #include "pso/item/TItem.h"
 #include "pso/player/TObjPlayer.h"
 
-
 const char *TWindowSubEquip::class_name = "TWindowSubEquip";
 
 // Sizes of the equipment list (ctor) and equipment kind (open_equip_kind_list) windows, passed next to
 // their layout positions. Names from the create_*_window argument they fill.
-static const NJS_POINT2 equip_list_window_size = {308.0f, 184.0f};
-static const NJS_POINT2 equip_kind_window_size = {308.0f, 124.0f};
-
-
+static const NJS_POINT2 equip_list_window_size = { 308.0f, 184.0f };
+static const NJS_POINT2 equip_kind_window_size = { 308.0f, 124.0f };
 
 TWindowSubEquip::TWindowSubEquip(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     m_name = TWindowSubEquip::class_name;
     this->parent = parent;
     this->client_id = client;
-    this->equip_list = create_equip_list_window(get_window_layout_position(0), &equip_list_window_size, this->client_id);
+    this->equip_list =
+        create_equip_list_window(get_window_layout_position(0), &equip_list_window_size, this->client_id);
     this->equip_list->set_depth(get_main_menu_layer_depth((u8 *)this->parent, 0));
     this->equip_list->set_flag70_bit10();
     this->window_help_item = new TWindowHelpItem(get_window_layout_position(2), this->client_id);
@@ -50,15 +48,24 @@ TWindowSubEquip::TWindowSubEquip(TWindowMainMenu *parent, s32 client) : TObject(
 }
 
 TWindowSubEquip::~TWindowSubEquip() {
-    if (equip_kind_list != NULL) { equip_kind_list->close(); this->equip_kind_list = 0; }
-    if (equip_list != NULL) { equip_list->close(); this->equip_list = 0; }
-    if (this->window_help_item != NULL) { this->window_help_item->close(); this->window_help_item = NULL; }
+    if (equip_kind_list != NULL) {
+        equip_kind_list->close();
+        this->equip_kind_list = 0;
+    }
+    if (equip_list != NULL) {
+        equip_list->close();
+        this->equip_list = 0;
+    }
+    if (this->window_help_item != NULL) {
+        this->window_help_item->close();
+        this->window_help_item = NULL;
+    }
 }
 
 void TWindowSubEquip::run_task() {
     s32 controller_index;
     controller_index = is_player_input_active(this->client_id);
-    switch ((s32) this->state) {
+    switch ((s32)this->state) {
     case 0:
     case 1:
         if (this->equip_kind_list != NULL) {
@@ -103,13 +110,15 @@ void TWindowSubEquip::run_task() {
         }
         break;
     case 5:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = 3U;
             return;
         }
         TObjPlayer *selected_player;
-        if (((selected_player = get_player_by_client_id(this->client_id)) != 0U) && TWindowSubItem::is_usable(selected_player)) {
+        if (((selected_player = get_player_by_client_id(this->client_id)) != 0U) &&
+            TWindowSubItem::is_usable(selected_player)) {
             apply_slot_selection();
             this->state = 1U;
         }
@@ -119,12 +128,12 @@ void TWindowSubEquip::run_task() {
     }
 }
 
-void TWindowSubEquip::render() {  }
+void TWindowSubEquip::render() {}
 
 TWindowMenuIconLine *TWindowSubEquip::open_equip_kind_list(u32 slot) {
     TWindowSubEquipKind *equip_kind_window;
-    equip_kind_window = create_equip_kind_window(
-        get_window_layout_position(1), &equip_kind_window_size, this->client_id);
+    equip_kind_window =
+        create_equip_kind_window(get_window_layout_position(1), &equip_kind_window_size, this->client_id);
     equip_kind_window->set_depth(get_main_menu_layer_depth((u8 *)this->parent, 1));
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
     equip_kind_window->set_flag70_bit10();
@@ -197,7 +206,7 @@ void TWindowSubEquip::update() {
         } else {
             item_id = item->get_item_id();
         }
-        if (item_id != (s32) this->shown_item_id) {
+        if (item_id != (s32)this->shown_item_id) {
             this->shown_item_id = item_id;
             this->window_help_item->show_item_by_id(item_id);
         }
@@ -208,7 +217,7 @@ void TWindowSubEquip::update_displayed_item() {
     s32 cursor_value;
 
     cursor_value = this->equip_kind_list->get_cursor_value();
-    if (cursor_value != (s32) this->shown_kind_item_id) {
+    if (cursor_value != (s32)this->shown_kind_item_id) {
         this->shown_kind_item_id = cursor_value;
         this->window_help_item->set_displayed_item_by_id(cursor_value);
     }

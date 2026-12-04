@@ -16,7 +16,7 @@ TJudgmentSequence *judgment_sequence_instance;
 
 const char *TJudgmentSequence::class_name = "TJudgmentSequence";
 
-void TShopWindowBase::send_message(s32 id, s32 flags) {  }
+void TShopWindowBase::send_message(s32 id, s32 flags) {}
 
 void TJudgmentSequence::init_slot_flags() {
     s32 i;
@@ -78,7 +78,10 @@ void TJudgmentSequence::update_state() {
     }
 }
 
-void TJudgmentSequence::restore_player_state() { TShopSequence::restore_player_state(); set_state(1); }
+void TJudgmentSequence::restore_player_state() {
+    TShopSequence::restore_player_state();
+    set_state(1);
+}
 
 void TJudgmentSequence::setup_counter_camera() {
     NJS_POINT2 pos;

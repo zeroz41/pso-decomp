@@ -34,7 +34,8 @@ TChCrLoadAfsTextureReq *TChCrLoadAfsTextureReq::create(TObject *parent, TChCrLoa
     return new TChCrLoadAfsTextureReq(parent, args);
 }
 
-TChCrLoadAfsTextureReq *create_ch_cr_load_afs_texture_req(TObject *parent, NJS_TEXLIST *textures, s32 *completion_flags, s32 display_index) {
+TChCrLoadAfsTextureReq *create_ch_cr_load_afs_texture_req(TObject *parent, NJS_TEXLIST *textures, s32 *completion_flags,
+                                                          s32 display_index) {
     return new TChCrLoadAfsTextureReq(parent, textures, completion_flags, display_index);
 }
 
@@ -47,7 +48,8 @@ TChCrLoadAfsTextureReq::TChCrLoadAfsTextureReq(TObject *parent, TChCrLoadAfsText
     init_texture_table();
 }
 
-TChCrLoadAfsTextureReq::TChCrLoadAfsTextureReq(TObject *parent, NJS_TEXLIST *textures, s32 *completion_flags, s32 display_index)
+TChCrLoadAfsTextureReq::TChCrLoadAfsTextureReq(TObject *parent, NJS_TEXLIST *textures, s32 *completion_flags,
+                                               s32 display_index)
     : TObject(parent) {
     m_name = name;
     this->textures = textures;
@@ -61,8 +63,10 @@ TChCrLoadAfsTextureReq::TChCrLoadAfsTextureReq(TObject *parent, NJS_TEXLIST *tex
 void TChCrLoadAfsTextureReq::init_texture_table() {
     s32 i;
     count = textures->nbTexture;
-    if (count <= 0 || count > ARRAY_COUNT(buffers)) return;
-    for (i = 0; i < ARRAY_COUNT(buffers); i++) buffers[i] = 0;
+    if (count <= 0 || count > ARRAY_COUNT(buffers))
+        return;
+    for (i = 0; i < ARRAY_COUNT(buffers); i++)
+        buffers[i] = 0;
     textures_loaded = 0;
     state = 0;
     index = 0;
@@ -152,7 +156,8 @@ void TChCrLoadAfsTextureReq::start_read() {
     s32 n;
     AdxfHandle *handle;
     void *buf;
-    handle = ADXF_OpenAfs(player_class_texture_archive_table[display_index].archiveId, find_player_texture_name_ordinal((u8 *)this));
+    handle = ADXF_OpenAfs(player_class_texture_archive_table[display_index].archiveId,
+                          find_player_texture_name_ordinal((u8 *)this));
     load_handle = handle;
     if (handle != 0) {
         stop_count = 0;

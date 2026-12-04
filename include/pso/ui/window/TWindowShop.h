@@ -13,8 +13,9 @@ public:
     virtual void render();
     virtual void run_task();
     void set_capacity(s32 capacity);
-    s32 capacity;  // drawn as the list's capacity when > 0 (the bank's 200 rows)
+    s32 capacity; // drawn as the list's capacity when > 0 (the bank's 200 rows)
 };
+
 LAYOUT_ASSERT(TWindowShop_size, sizeof(TWindowShop) == 0x8C);
 
 // Opens the shop item list (title text, row capacity) placed for the current camera layout.

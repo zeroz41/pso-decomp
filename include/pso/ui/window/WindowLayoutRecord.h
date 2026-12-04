@@ -100,6 +100,7 @@ struct PointLayoutRecord {
     s32 type;
     f32 pos[2];
 };
+
 #pragma pack(pop)
 
 // Window descriptor passed to the TWindowBase constructor and read by

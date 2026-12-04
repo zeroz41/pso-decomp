@@ -9,12 +9,15 @@
 #include "pso/map/Episode.h"
 #include "pso/map/FloorArea.h"
 
-struct PlayerProfessionStatFactors { f32 hp; f32 tp; };
+struct PlayerProfessionStatFactors {
+    f32 hp;
+    f32 tp;
+};
 
 // Record types of the class/motion tables; layouts from the original bytes and
 // the accessors' strides, field meanings unknown.
 struct PlayerAnimTableEntry {
-    s16 group;  // item the player holds in the ending picture (trade_item_by_group_kind)
+    s16 group; // item the player holds in the ending picture (trade_item_by_group_kind)
     s16 kind;
 };
 
@@ -22,13 +25,13 @@ struct PlayerCastMotionRecord {
     f32 pad_0;
     f32 pad_4;
     f32 pad_8;
-    f32 release_frame;  // the motion frame at which the cast is released (TObjPlayer cast phase 2 -> 3)
-    s32 hand_joint;  // the animation node the cast effect starts from (get_hand_joint_position)
+    f32 release_frame; // the motion frame at which the cast is released (TObjPlayer cast phase 2 -> 3)
+    s32 hand_joint;    // the animation node the cast effect starts from (get_hand_joint_position)
 };
 
 extern const PlayerProfessionStatFactors player_profession_stat_factors[3];
 extern const player_stats player_class_stat_caps[12];
-extern stats* player_class_base_stat_tables[12];
+extern stats *player_class_base_stat_tables[12];
 extern const ActorParamBlock class_defense_template_table[12];
 extern const AttackParams class_attack_template_table[12];
 extern const f32 attack_marker_table[19][3];

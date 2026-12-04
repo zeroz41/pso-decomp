@@ -23,7 +23,9 @@ void initialize_floor_transition(FloorTransition *transition, s32 floor, s32 map
     transition->state_flags = 0;
 }
 
-CsnGroup *get_map_collision_group(TObjMapCsn *object) { return &object->collision_group; }
+CsnGroup *get_map_collision_group(TObjMapCsn *object) {
+    return &object->collision_group;
+}
 
 void create_map_csn_ctrl() {
     map_csn_ctrl_instance = new TMapCsnCtrl(tl_05);

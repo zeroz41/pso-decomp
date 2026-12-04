@@ -32,7 +32,6 @@
 #include "pso/player/LocalClientId.h"
 #include "ArrayCount.h"
 
-
 // The tank archives of the lower (bm_obj_seabed_suiso) and the upper
 // (bm_obj_seabed_suiso_2) seabed: the same 50 models and 2 motions.
 const char *bm_obj_seabed_suiso_model_names[51] = {
@@ -179,34 +178,67 @@ SeabedSuisoBreakSet seabed_suiso_break_sets[3] = {
     {
         { 33, { 0.0f, 0.0f, 0.0f } },
         {
-            { 34, { 0.0f, 37.0f, 0.0f } }, { 42, { 0.0f, 37.0f, 0.0f } }, { 43, { 0.0f, 32.0f, 0.0f } },
-            { 44, { 0.0f, 32.0f, 0.0f } }, { 45, { 14.0f, 20.0f, 0.0f } }, { 46, { -14.0f, 20.0f, 0.0f } },
-            { 47, { 0.0f, 20.0f, -5.0f } }, { 48, { 0.0f, 20.0f, 5.0f } }, { 49, { 0.0f, 7.0f, 0.0f } },
-            { 35, { 0.0f, 5.0f, 0.0f } }, { 36, { 0.0f, 26.0f, 0.0f } }, { 37, { 0.0f, 3.0f, 0.0f } },
-            { 38, { 18.0f, 18.0f, 8.0f } }, { 39, { 18.0f, 18.0f, -8.0f } }, { 40, { -18.0f, 18.0f, -8.0f } },
-            { 41, { -18.0f, 18.0f, 8.0f } }, { -1, { 0.0f, 0.0f, 0.0f } },
+            { 34, { 0.0f, 37.0f, 0.0f } },
+            { 42, { 0.0f, 37.0f, 0.0f } },
+            { 43, { 0.0f, 32.0f, 0.0f } },
+            { 44, { 0.0f, 32.0f, 0.0f } },
+            { 45, { 14.0f, 20.0f, 0.0f } },
+            { 46, { -14.0f, 20.0f, 0.0f } },
+            { 47, { 0.0f, 20.0f, -5.0f } },
+            { 48, { 0.0f, 20.0f, 5.0f } },
+            { 49, { 0.0f, 7.0f, 0.0f } },
+            { 35, { 0.0f, 5.0f, 0.0f } },
+            { 36, { 0.0f, 26.0f, 0.0f } },
+            { 37, { 0.0f, 3.0f, 0.0f } },
+            { 38, { 18.0f, 18.0f, 8.0f } },
+            { 39, { 18.0f, 18.0f, -8.0f } },
+            { 40, { -18.0f, 18.0f, -8.0f } },
+            { 41, { -18.0f, 18.0f, 8.0f } },
+            { -1, { 0.0f, 0.0f, 0.0f } },
         },
     },
     {
         { 31, { 0.0f, 0.0f, 0.0f } },
         {
-            { 14, { -3.0f, 53.0f, 0.0f } }, { 23, { 2.0f, 53.0f, 3.0f } }, { 24, { 3.0f, 34.0f, 0.0f } },
-            { 25, { -3.0f, 34.0f, 0.0f } }, { 26, { 4.0f, 34.0f, 4.0f } }, { 27, { 4.0f, 20.0f, -4.0f } },
-            { 28, { -4.0f, 20.0f, -4.0f } }, { 29, { -4.0f, 20.0f, 4.0f } }, { 30, { 0.0f, 26.0f, 0.0f } },
-            { 15, { 0.0f, 27.0f, 0.0f } }, { 16, { 5.0f, 13.0f, 0.0f } }, { 17, { -5.0f, 13.0f, 0.0f } },
-            { 18, { 6.0f, 6.0f, 6.0f } }, { 19, { 6.0f, 6.0f, -6.0f } }, { 20, { -6.0f, 6.0f, -6.0f } },
-            { 21, { -6.0f, 6.0f, 6.0f } }, { 22, { 0.0f, 7.0f, 0.0f } },
+            { 14, { -3.0f, 53.0f, 0.0f } },
+            { 23, { 2.0f, 53.0f, 3.0f } },
+            { 24, { 3.0f, 34.0f, 0.0f } },
+            { 25, { -3.0f, 34.0f, 0.0f } },
+            { 26, { 4.0f, 34.0f, 4.0f } },
+            { 27, { 4.0f, 20.0f, -4.0f } },
+            { 28, { -4.0f, 20.0f, -4.0f } },
+            { 29, { -4.0f, 20.0f, 4.0f } },
+            { 30, { 0.0f, 26.0f, 0.0f } },
+            { 15, { 0.0f, 27.0f, 0.0f } },
+            { 16, { 5.0f, 13.0f, 0.0f } },
+            { 17, { -5.0f, 13.0f, 0.0f } },
+            { 18, { 6.0f, 6.0f, 6.0f } },
+            { 19, { 6.0f, 6.0f, -6.0f } },
+            { 20, { -6.0f, 6.0f, -6.0f } },
+            { 21, { -6.0f, 6.0f, 6.0f } },
+            { 22, { 0.0f, 7.0f, 0.0f } },
         },
     },
     {
         { 11, { 0.0f, 0.0f, 0.0f } },
         {
-            { 1, { -10.0f, 0.0f, 0.0f } }, { 3, { 10.0f, 10.0f, 0.0f } }, { 4, { 0.0f, 8.0f, 0.0f } },
-            { 5, { 0.0f, 5.0f, 3.0f } }, { 6, { -5.0f, 15.0f, 1.0f } }, { 7, { 5.0f, 15.0f, 1.0f } },
-            { 8, { -5.0f, 8.0f, 1.0f } }, { 9, { 5.0f, 8.0f, 1.0f } }, { 10, { 0.0f, 1.0f, -2.0f } },
-            { 2, { 0.0f, 1.0f, 2.0f } }, { -1, { 0.0f, 0.0f, 0.0f } }, { -1, { 0.0f, 0.0f, 0.0f } },
-            { -1, { 0.0f, 0.0f, 0.0f } }, { -1, { 0.0f, 0.0f, 0.0f } }, { -1, { 0.0f, 0.0f, 0.0f } },
-            { -1, { 0.0f, 0.0f, 0.0f } }, { -1, { 0.0f, 0.0f, 0.0f } },
+            { 1, { -10.0f, 0.0f, 0.0f } },
+            { 3, { 10.0f, 10.0f, 0.0f } },
+            { 4, { 0.0f, 8.0f, 0.0f } },
+            { 5, { 0.0f, 5.0f, 3.0f } },
+            { 6, { -5.0f, 15.0f, 1.0f } },
+            { 7, { 5.0f, 15.0f, 1.0f } },
+            { 8, { -5.0f, 8.0f, 1.0f } },
+            { 9, { 5.0f, 8.0f, 1.0f } },
+            { 10, { 0.0f, 1.0f, -2.0f } },
+            { 2, { 0.0f, 1.0f, 2.0f } },
+            { -1, { 0.0f, 0.0f, 0.0f } },
+            { -1, { 0.0f, 0.0f, 0.0f } },
+            { -1, { 0.0f, 0.0f, 0.0f } },
+            { -1, { 0.0f, 0.0f, 0.0f } },
+            { -1, { 0.0f, 0.0f, 0.0f } },
+            { -1, { 0.0f, 0.0f, 0.0f } },
+            { -1, { 0.0f, 0.0f, 0.0f } },
         },
     },
 };
@@ -216,7 +248,6 @@ CollisionBody seabed_suiso_brakable_collision_bodies[3] = {
     { { 0.0f, 0.0f, 0.0f }, 10.0f, 10.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
     { { 0.0f, 0.0f, 0.0f }, 5.0f, 12.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
-
 
 BmlResource *TObjSeabedSuisoBrakable::bml_resource;
 NJS_TEXLIST *TObjSeabedSuisoBrakable::texture_list;
@@ -240,7 +271,6 @@ NJS_MOTION *TObjSeabedSuisoBrakable::get_bml_motion_by_index(s32 index) {
     }
     return NULL;
 }
-
 
 TObjSeabedSuiso_CH::TObjSeabedSuiso_CH(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
     m_name = class_name;
@@ -284,7 +314,8 @@ void TObjSeabedSuiso_CH::init_kind_params() {
         switch_count = params >> 16;
         switch_count = (s32)switch_count < 0 ? 0 : (0xFF < (s32)switch_count ? 0xFF : (s32)switch_count);
         first_switch = params & 0xFFFF;
-        first_switch = first_switch < 0 ? 0 : (256 - (s32)switch_count < first_switch ? 256 - (s32)switch_count : first_switch);
+        first_switch =
+            first_switch < 0 ? 0 : (256 - (s32)switch_count < first_switch ? 256 - (s32)switch_count : first_switch);
     } else {
         switch_count = 0;
         first_switch = 0;
@@ -407,7 +438,6 @@ void TObjSeabedSuisoBrakable::notify_break(NJS_OBJECT *node) {
     end_effect_render();
 }
 
-
 TObjSeabedSuisoBrakable::TObjSeabedSuisoBrakable(ObjectSetData *set_data) {
     m_name = class_name;
     apply_object_set_data(set_data);
@@ -509,7 +539,6 @@ void TObjSeabedSuisoBrakable::pre_draw() {
         }
     }
 }
-
 
 TObjSuisoChip::TObjSuisoChip(TObjBase *owner, TObjChipParams *params) : TObjChip(tl_05, params) {
     m_name = class_name;

@@ -213,89 +213,27 @@ extern const char floor_map_name_aboss02[] = "map_aboss02";
 extern const char floor_map_name_aboss03[] = "map_aboss03";
 
 extern const s32 adventure_map_variation_count_table[AREA_COUNT][2] = {
-    { 1, 1 },
-    { 1, 3 },
-    { 1, 3 },
-    { 3, 1 },
-    { 3, 1 },
-    { 3, 1 },
-    { 3, 2 },
-    { 3, 2 },
-    { 3, 2 },
-    { 3, 2 },
-    { 3, 2 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 10, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 2, 1 },
-    { 2, 1 },
-    { 2, 1 },
-    { 2, 1 },
-    { 1, 3 },
-    { 1, 3 },
-    { 1, 3 },
-    { 2, 2 },
-    { 1, 3 },
-    { 2, 1 },
-    { 2, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
+    { 1, 1 }, { 1, 3 }, { 1, 3 }, { 3, 1 }, { 3, 1 }, { 3, 1 }, { 3, 2 },  { 3, 2 }, { 3, 2 },
+    { 3, 2 }, { 3, 2 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 10, 1 }, { 1, 1 }, { 1, 1 },
+    { 1, 1 }, { 2, 1 }, { 2, 1 }, { 2, 1 }, { 2, 1 }, { 1, 3 }, { 1, 3 },  { 1, 3 }, { 2, 2 },
+    { 1, 3 }, { 2, 1 }, { 2, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 },  { 1, 1 }, { 1, 1 },
 };
 extern const s32 online_floor_map_variation_dimension_table[AREA_COUNT][2] = {
-    { 1, 1 },
-    { 1, 5 },
-    { 1, 5 },
-    { 3, 2 },
-    { 3, 2 },
-    { 3, 2 },
-    { 3, 2 },
-    { 3, 2 },
-    { 3, 2 },
-    { 3, 2 },
-    { 3, 2 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 10, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 2, 1 },
-    { 2, 1 },
-    { 2, 1 },
-    { 2, 1 },
-    { 1, 3 },
-    { 1, 3 },
-    { 1, 3 },
-    { 2, 2 },
-    { 1, 3 },
-    { 2, 2 },
-    { 2, 2 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
-    { 1, 1 },
+    { 1, 1 }, { 1, 5 }, { 1, 5 }, { 3, 2 }, { 3, 2 }, { 3, 2 }, { 3, 2 },  { 3, 2 }, { 3, 2 },
+    { 3, 2 }, { 3, 2 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 10, 1 }, { 1, 1 }, { 1, 1 },
+    { 1, 1 }, { 2, 1 }, { 2, 1 }, { 2, 1 }, { 2, 1 }, { 1, 3 }, { 1, 3 },  { 1, 3 }, { 2, 2 },
+    { 1, 3 }, { 2, 2 }, { 2, 2 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 },  { 1, 1 }, { 1, 1 },
 };
-extern const FloorAreaIds episode1_floor_area_ids = { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 } };
-extern const FloorAreaIds episode2_floor_area_ids = { { 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 } };
+extern const FloorAreaIds episode1_floor_area_ids = { { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+                                                        17 } };
+extern const FloorAreaIds episode2_floor_area_ids = { { 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+                                                        34, 35 } };
 extern const BossWarpDestinationTable boss_warp_destination_table = { {
     { 0, 11, 11, 12, 12, 12, 13, 13, 14, 14, 14, 0, 0, 0, 0, 0, 0, 0 },
     { 0, 14, 14, 15, 15, 12, 12, 12, 12, 12, 13, 13, 0, 0, 0, 0, 0, 0 },
 } };
 extern const ChallengeBossWarpDestinationTable challenge_boss_warp_destination_table = { {
-    0, 11, 11, 12, 12, 12, 13, 13, 14, 14, 14, 0, 0, 0, 0, 0, 0, 0,
+    0, 11, 11, 12, 12, 12, 13, 13, 14, 14, 14, 0,  0, 0, 0, 0, 0, 0,
     0, 14, 14, 15, 15, 12, 12, 12, 12, 12, 13, 13, 0, 0, 0, 0, 0, 0,
 } };
 
@@ -357,44 +295,46 @@ void init_episode2_floor_map_registry(void) {
         floor_map_registry[i].area = ids.by_floor[i];
     }
 }
+
 #pragma pop
 
 void randomize_adventure_maps(void) {
-  FloorMapSelection *map;
-  s32 main_phase;
-  s32 i;
-  map = floor_map_registry;
-  select_episode(selected_episode);
-  main_phase = get_main_phase();
-  if (is_split_screen_active() == 1)
-  {
-    main_phase = MAIN_PHASE_ONLINE;
-  }
-  i = 0;
-  do
-  {
-    if (map->area >= 0)
-    {
-      switch (main_phase)
-      {
-        case MAIN_PHASE_OFFLINE_GAME:
-          map->terrain = (s32)((f32)adventure_map_variation_count_table[map->area][0] * ((1.0f / 32768.0f) * (f32)rand()));
-          map->entities = (s32)((f32)adventure_map_variation_count_table[map->area][1] * ((1.0f / 32768.0f) * (f32)rand()));
-          break;
-        case MAIN_PHASE_ONLINE:
-          map->terrain = (s32)((f32)online_floor_map_variation_dimension_table[map->area][0] * ((1.0f / 32768.0f) * (f32)rand()));
-          map->entities = (s32)((f32)online_floor_map_variation_dimension_table[map->area][1] * ((1.0f / 32768.0f) * (f32)rand()));
-          break;
-        default:
-          map->terrain = (s32)((f32)adventure_map_variation_count_table[map->area][0] * ((1.0f / 32768.0f) * (f32)rand()));
-          map->entities = (s32)((f32)adventure_map_variation_count_table[map->area][1] * ((1.0f / 32768.0f) * (f32)rand()));
-          break;
-      }
+    FloorMapSelection *map;
+    s32 main_phase;
+    s32 i;
+    map = floor_map_registry;
+    select_episode(selected_episode);
+    main_phase = get_main_phase();
+    if (is_split_screen_active() == 1) {
+        main_phase = MAIN_PHASE_ONLINE;
     }
-    i += 1;
-    ++map;
-  }
-  while (i < FLOOR_COUNT);
+    i = 0;
+    do {
+        if (map->area >= 0) {
+            switch (main_phase) {
+            case MAIN_PHASE_OFFLINE_GAME:
+                map->terrain =
+                    (s32)((f32)adventure_map_variation_count_table[map->area][0] * ((1.0f / 32768.0f) * (f32)rand()));
+                map->entities =
+                    (s32)((f32)adventure_map_variation_count_table[map->area][1] * ((1.0f / 32768.0f) * (f32)rand()));
+                break;
+            case MAIN_PHASE_ONLINE:
+                map->terrain = (s32)((f32)online_floor_map_variation_dimension_table[map->area][0] *
+                                     ((1.0f / 32768.0f) * (f32)rand()));
+                map->entities = (s32)((f32)online_floor_map_variation_dimension_table[map->area][1] *
+                                      ((1.0f / 32768.0f) * (f32)rand()));
+                break;
+            default:
+                map->terrain =
+                    (s32)((f32)adventure_map_variation_count_table[map->area][0] * ((1.0f / 32768.0f) * (f32)rand()));
+                map->entities =
+                    (s32)((f32)adventure_map_variation_count_table[map->area][1] * ((1.0f / 32768.0f) * (f32)rand()));
+                break;
+            }
+        }
+        i += 1;
+        ++map;
+    } while (i < FLOOR_COUNT);
 }
 
 void copy_table_entries(u32 *src, u32 size) {
@@ -433,6 +373,7 @@ s32 get_floor_map_selection(s32 floor, FloorMapSelection *selection) {
     selection->entities = floor_map_registry[floor].entities;
     return 1;
 }
+
 #pragma pop
 
 #pragma push
@@ -454,6 +395,7 @@ s32 get_floor_map_terrain(s32 floor) {
     }
     return floor_map_registry[floor].terrain;
 }
+
 #pragma pop
 
 void set_floor_map_variant(s32 floor, s32 terrain) {
@@ -482,5 +424,10 @@ s32 get_boss_warp_destination(void) {
     return a.by_episode[episode][floor];
 }
 
-void save_story_select() { saved_story_episode = selected_episode; }
-void restore_story_select() { selected_episode = saved_story_episode; }
+void save_story_select() {
+    saved_story_episode = selected_episode;
+}
+
+void restore_story_select() {
+    selected_episode = saved_story_episode;
+}

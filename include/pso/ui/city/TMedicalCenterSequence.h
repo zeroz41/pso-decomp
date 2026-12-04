@@ -23,9 +23,9 @@ struct TMedicalCenterSequence : public TShopSequence {
     void show_declined();
     void show_already_healthy();
     void handle_window_input();
-    TWindowBase *meseta_window;       // meseta window
-    TWindowMenu *yes_no_menu;       // yes or no
-    TObject *counter_camera; // 0x34: set_service_counter_camera
+    TWindowBase *meseta_window; // meseta window
+    TWindowMenu *yes_no_menu;   // yes or no
+    TObject *counter_camera;    // 0x34: set_service_counter_camera
     void show_fee_prompt();
 };
 
@@ -33,6 +33,5 @@ LAYOUT_ASSERT(TMedicalCenterSequence_size, sizeof(TMedicalCenterSequence) == 0x3
 
 // One flag per split-screen slot: set while that player uses the medical center counter.
 extern s32 medical_center_slot_active_flags[4];
-
 
 #endif

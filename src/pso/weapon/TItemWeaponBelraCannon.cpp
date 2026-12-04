@@ -33,7 +33,8 @@ TItemShoot *belra_cannon_create_shot(TItemWeapon *owner, const Vec *pos, const V
         NJS_OBJECT *model = owner->second_model;
         if (model != NULL) {
             u32 flags = model->evalflags;
-            if ((flags & (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) == (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) {
+            if ((flags & (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) ==
+                (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) {
                 model->evalflags = flags & ~NJD_EVAL_UNIT_ANG;
                 model->ang[0] = -ANGLE_DEGREES(90);
                 model->ang[2] = ANGLE_DEGREES(180);
@@ -55,7 +56,8 @@ TItemShoot *belra_cannon_create_extra_shot(TItemWeapon *player, const Vec *pos, 
         model = player->second_model;
         if (model != NULL) {
             flags = model->evalflags;
-            if ((flags & (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) == (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) {
+            if ((flags & (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) ==
+                (NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL)) {
                 model->evalflags = flags & ~NJD_EVAL_UNIT_ANG;
                 model->ang[0] = -ANGLE_DEGREES(90);
                 model->ang[2] = ANGLE_DEGREES(180);

@@ -40,9 +40,9 @@ struct SystemSaveData {
     s8 cue_stream_gain;
     s8 language;
     s32 clock_offset_frames;
-    s16 udp_option; // option menu "UDP Option": 0 auto, 1 on, 2 off
-    s16 surround_sound; // non-zero: sound output mode 2 over the OS stereo mode
-    u8 event_flags[256];   // quest opcodes get_eventflag / set_eventflag
+    s16 udp_option;      // option menu "UDP Option": 0 auto, 1 on, 2 off
+    s16 surround_sound;  // non-zero: sound output mode 2 over the OS stereo mode
+    u8 event_flags[256]; // quest opcodes get_eventflag / set_eventflag
     u8 serial_number[8];
     s32 serial_seed;
 };
@@ -57,13 +57,13 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     void clear_members();
     static s32 can_pay_fee();
     virtual void render();
-    s32 state_timer;                       // 0x1C  frames spent in the current state
-    s32 state;                             // 0x20  index into the run_task handler table
-    s32 prev_state;                        // 0x24
-    TAdChrSelASlotGC *slot_window;         // 0x28
-    TAdSelectCurGC *cursor;                // 0x2C
-    TAdChrSelPlayerGC *player;             // 0x30
-    TAdGuideTxtGC *guide;                  // 0x34
+    s32 state_timer;               // 0x1C  frames spent in the current state
+    s32 state;                     // 0x20  index into the run_task handler table
+    s32 prev_state;                // 0x24
+    TAdChrSelASlotGC *slot_window; // 0x28
+    TAdSelectCurGC *cursor;        // 0x2C
+    TAdChrSelPlayerGC *player;     // 0x30
+    TAdGuideTxtGC *guide;          // 0x34
     static void try_load_system_file();
     static s32 wait_for_card_load(s32 chan);
     static s32 check_slot_flags(s32 slot, u32 mask);
@@ -101,7 +101,7 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     static s32 check_flag(s32 flags);
     static void set_state(int a0);
     static void set_chr_select_state(int a0);
-    void*init_guild_card_tag();
+    void *init_guild_card_tag();
     s32 try_acquire_slot();
     void reset_creation_parts();
     static s32 map_button_code(s32 code);
@@ -122,16 +122,16 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     static int get_flag_count();
     static int get_selected_count();
     static int get_data();
-    TWindowMenu *chr_menu;                 // 0x38  play / meseta / delete / back menu of an occupied slot
-    TWindowBase *card_check_message;       // 0x3C  shown while the card is polled for the guild card file
-    TWindowBase *card_load_message;        // 0x40  shown while the guild card file is read
+    TWindowMenu *chr_menu;                        // 0x38  play / meseta / delete / back menu of an occupied slot
+    TWindowBase *card_check_message;              // 0x3C  shown while the card is polled for the guild card file
+    TWindowBase *card_load_message;               // 0x40  shown while the guild card file is read
     TWindowMessageYesNo *create_character_prompt; // 0x44  empty slot: create a character?
-    TWindowMessageYesNo *yes_no_prompt;    // 0x48  transferred character confirmation
-    TWindowMessageYesNo *meseta_prompt;    // 0x4C  menu entry 1, costs 10000 meseta
-    TWindowMessageYesNo *replace_prompt;   // 0x50  menu entry 3
-    TAdFadeGC *fade_task;                  // 0x54
-    s32 last_cursor_index;                 // 0x58
-    s32 menu_choice;                       // 0x5C  chr_menu entry that decides where the scene goes next
+    TWindowMessageYesNo *yes_no_prompt;           // 0x48  transferred character confirmation
+    TWindowMessageYesNo *meseta_prompt;           // 0x4C  menu entry 1, costs 10000 meseta
+    TWindowMessageYesNo *replace_prompt;          // 0x50  menu entry 3
+    TAdFadeGC *fade_task;                         // 0x54
+    s32 last_cursor_index;                        // 0x58
+    s32 menu_choice;                              // 0x5C  chr_menu entry that decides where the scene goes next
     static void reset_quest_id();
     static void set_quest_download_server(int quest_download_server);
     static TPlyCharData *get_char_index(unsigned int index);
@@ -193,7 +193,8 @@ struct TAdSinglePlyChrSelectGC : public TObject {
     static s32 check_slot_swap_allowed(CharacterFile *src_file, int src_slot, CharacterFile *dst_file, int dst_slot);
     static s32 check_system_load_result();
     static void clear_entry(int i);
-    static s32 compare_save_headers(CharacterSaveRecord *record_a, CharacterSaveRecord *record_b, CharacterFile *file_a, CharacterFile *file_b);
+    static s32 compare_save_headers(CharacterSaveRecord *record_a, CharacterSaveRecord *record_b, CharacterFile *file_a,
+                                    CharacterFile *file_b);
     static void decrypt_char_data(CharacterFile *file);
     static void free_char_data_slots(CharacterBufferTable *table);
     static TPlyCharData *get_entry(int i);
@@ -248,7 +249,8 @@ extern s32 chr_select_save_slot;
 
 class TAdTitleTexGC;
 struct NJS_POINT2;
-void set_title_tex_positions(TAdTitleTexGC *title, const NJS_POINT2 *first, const NJS_POINT2 *second, const NJS_POINT2 *third);
+void set_title_tex_positions(TAdTitleTexGC *title, const NJS_POINT2 *first, const NJS_POINT2 *second,
+                             const NJS_POINT2 *third);
 
 s32 get_guild_card_file_block_count(void);
 // Loads and decrypts the slot A character file: copies its serial into serial and its access key into desc;

@@ -43,6 +43,7 @@ TObjCollision::~TObjCollision() {
 void *TObjCollision::create(ObjectSetData *set_data) {
     return new TObjCollision(tl_06, set_data);
 }
-void TObjCollision::run_task() {  }
 
-void TObjCollision::render() {  }
+void TObjCollision::run_task() {}
+
+void TObjCollision::render() {}

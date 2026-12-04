@@ -4,18 +4,14 @@
 
 const char *TWindowMessageInfomation::class_name = "TWindowMessageInfomation";
 
-TWindowMessageInfomation::TWindowMessageInfomation(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 16U, client) {
+TWindowMessageInfomation::TWindowMessageInfomation(const NJS_POINT2 *position, s32 client)
+    : TWindowMessage(position, 16U, client) {
     this->m_name = TWindowMessageInfomation::class_name;
 }
 
-TWindowMessageInfomation::~TWindowMessageInfomation() {
-
-}
+TWindowMessageInfomation::~TWindowMessageInfomation() {}
 
 void TWindowMessageInfomation::render() {
     WindowDrawContext *context = get_draw_context();
-    draw_visible_window_entries(
-        this,
-        &entry_list,
-        context);
+    draw_visible_window_entries(this, &entry_list, context);
 }

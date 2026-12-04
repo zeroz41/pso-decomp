@@ -9,6 +9,7 @@ public:
     virtual ~TActorLightTable();
     virtual void run_task();
 };
+
 LAYOUT_ASSERT(TActorLightTable_size, sizeof(TActorLightTable) == 0x1C);
 
 #endif

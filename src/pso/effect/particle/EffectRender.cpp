@@ -16,6 +16,12 @@ void set_copy_clear_color_argb(u32 argb, s32, s32) {
     GXSetCopyClear(c, GX_MAX_Z24);
 }
 
-void end_effect_render() { enable_scene_fog(); apply_scene_fog(); }
+void end_effect_render() {
+    enable_scene_fog();
+    apply_scene_fog();
+}
 
-void begin_effect_render() { disable_scene_fog(); apply_scene_fog(); }
+void begin_effect_render() {
+    disable_scene_fog();
+    apply_scene_fog();
+}

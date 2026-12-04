@@ -39,12 +39,15 @@
 
 // The z rotation init_launch_angles gives a slicer, by remaining count + 3 * has_valid_handle.
 static const s32 launch_angle_table[18] = {
-    -ANGLE_DEGREES(30), ANGLE_DEGREES(90), ANGLE_DEGREES(165), ANGLE_DEGREES(45), -ANGLE_DEGREES(135), -ANGLE_DEGREES(30), ANGLE_DEGREES(15), ANGLE_DEGREES(90), -ANGLE_DEGREES(15),
-    -ANGLE_DEGREES(30), ANGLE_DEGREES(90), ANGLE_DEGREES(165), ANGLE_DEGREES(45), -ANGLE_DEGREES(135), -ANGLE_DEGREES(30), ANGLE_DEGREES(45), -ANGLE_DEGREES(135), -ANGLE_DEGREES(30),
+    -ANGLE_DEGREES(30), ANGLE_DEGREES(90),   ANGLE_DEGREES(165), ANGLE_DEGREES(45),   -ANGLE_DEGREES(135),
+    -ANGLE_DEGREES(30), ANGLE_DEGREES(15),   ANGLE_DEGREES(90),  -ANGLE_DEGREES(15),  -ANGLE_DEGREES(30),
+    ANGLE_DEGREES(90),  ANGLE_DEGREES(165),  ANGLE_DEGREES(45),  -ANGLE_DEGREES(135), -ANGLE_DEGREES(30),
+    ANGLE_DEGREES(45),  -ANGLE_DEGREES(135), -ANGLE_DEGREES(30),
 };
 
 const char *TTecSlicer::class_name = "TTecSlicer";
 const char *TSlicerHistory::class_name = "TSlicerHistory";
+
 SlicerTargetList::~SlicerTargetList() {}
 
 void TTecSlicer::destroy_if_set(TObject *object) {
@@ -52,9 +55,14 @@ void TTecSlicer::destroy_if_set(TObject *object) {
         object->queue_destruction();
     }
 }
-s16 TTecSlicer::get_remain_count() { return comboStage; }
 
-NJS_OBJECT *TTecSlicer::get_model() { return model; }
+s16 TTecSlicer::get_remain_count() {
+    return comboStage;
+}
+
+NJS_OBJECT *TTecSlicer::get_model() {
+    return model;
+}
 
 TSlicerHistory::~TSlicerHistory() {}
 
@@ -113,6 +121,7 @@ TTecSlicer::TTecSlicer(SlicerLaunchState *launch, TObjPlayer *player, Vec *posit
     targetId = NO_ENTITY_ID;
     targetPart = 0;
 }
+
 #pragma pop
 
 TTecSlicer::~TTecSlicer() {
@@ -155,11 +164,11 @@ void TTecSlicer::run_task() {
     currentWeapon = NULL;
     currentPlayer = NULL;
 }
+
 #pragma pop
 
 void TTecSlicer::render() {
-    if (!all_parents_unqueued_for_destruction() ||
-        update_object_view_visibility(400.0f, 20.0f) == 0 ||
+    if (!all_parents_unqueued_for_destruction() || update_object_view_visibility(400.0f, 20.0f) == 0 ||
         find_equipped_item(weaponHandle) == NULL) {
         return;
     }
@@ -262,7 +271,10 @@ void TTecSlicer::deliver_target_hit() {
     }
 }
 
-SlicerTargetList::SlicerTargetList() { count = 0; idx = 0; }
+SlicerTargetList::SlicerTargetList() {
+    count = 0;
+    idx = 0;
+}
 
 void SlicerTargetList::add_target(u16 id, s8 part) {
     if (count < ARRAY_COUNT(ids)) {
@@ -297,7 +309,8 @@ s32 SlicerTargetList::get_next_captured_target(Vec *out_pos, u16 *out_id, s8 *ou
     return 0;
 }
 
-TSlicerHistory::TSlicerHistory(TTecSlicer *slicer, NJS_TEXLIST *texlist, NJS_ARGB *color, u32 weapon_handle) : TObject(slicer) {
+TSlicerHistory::TSlicerHistory(TTecSlicer *slicer, NJS_TEXLIST *texlist, NJS_ARGB *color, u32 weapon_handle)
+    : TObject(slicer) {
     m_name = class_name;
     copy_xyz(&rotation_x, &slicer->rotation);
     VecCopy(&position, &slicer->position);

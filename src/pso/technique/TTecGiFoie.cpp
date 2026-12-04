@@ -36,19 +36,19 @@
 const char *TTecGiFoie::name = "TTecGiFoie";
 
 // emitter_rows_N: the N particle parts an entry of gifoie_emitter_bands spawns.
-static const TechniqueEmitterSourceRow emitter_rows_1[1] = {{34, 2, 0.0f}};
-static const TechniqueEmitterSourceRow emitter_rows_2[2] = {{34, 2, 0.0f}, {172, 1, 0.0f}};
-static const TechniqueEmitterSourceRow emitter_rows_3[3] = {{34, 2, 0.0f}, {172, 1, 0.0f}, {414, 0x1000, 1.0f}};
+static const TechniqueEmitterSourceRow emitter_rows_1[1] = { { 34, 2, 0.0f } };
+static const TechniqueEmitterSourceRow emitter_rows_2[2] = { { 34, 2, 0.0f }, { 172, 1, 0.0f } };
+static const TechniqueEmitterSourceRow emitter_rows_3[3] = { { 34, 2, 0.0f }, { 172, 1, 0.0f }, { 414, 0x1000, 1.0f } };
 
 static const TechniqueEmitterSourceTable gifoie_emitter_bands[6] = {
-    {emitter_rows_1, 1}, {emitter_rows_1, 1}, {emitter_rows_1, 1},
-    {emitter_rows_2, 2}, {emitter_rows_2, 2}, {emitter_rows_3, 3},
+    { emitter_rows_1, 1 }, { emitter_rows_1, 1 }, { emitter_rows_1, 1 },
+    { emitter_rows_2, 2 }, { emitter_rows_2, 2 }, { emitter_rows_3, 3 },
 };
 
 // orbit_counts: per band, how many orbits TTecGiFoie__ct spaces evenly (360 / count degrees) around the caster.
-static const u8 orbit_counts[6] = {1, 1, 1, 2, 2, 3};
+static const u8 orbit_counts[6] = { 1, 1, 1, 2, 2, 3 };
 
-void TTecGiFoie::render() {  }
+void TTecGiFoie::render() {}
 
 TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(source, origin, origin, level) {
     s32 i;
@@ -68,7 +68,7 @@ TTecGiFoie::TTecGiFoie(TObjBase *source, Vec *origin, s32 level) : TTecCircle(so
     }
     this->hitCursor = 0;
     for (k = 0; k < orbit_counts[this->band]; k++) {
-        Vec v = {0.0f, 0.0f, -10.0f};
+        Vec v = { 0.0f, 0.0f, -10.0f };
         Vec p;
         s32 angle;
         s32 step;
@@ -148,6 +148,7 @@ void TTecGiFoie::run_task() {
         }
     }
 }
+
 #pragma pop
 
 TTecGiFoie::~TTecGiFoie() {
@@ -184,7 +185,8 @@ void TTecGiFoie::create(TObjBase *source, Vec *origin, s32 level) {
     new TTecGiFoie(source, origin, level);
 }
 
-TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObject *parent, u8 single) : TObject(parent) {
+TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObject *parent, u8 single)
+    : TObject(parent) {
     this->planar = 0;
     this->center.x = pos->x;
     this->center.y = pos->y;
@@ -214,7 +216,8 @@ TTecGiFoieFlame::TTecGiFoieFlame(Vec *pos, s32 angle, s32 band, s32 level, TObje
             r.y = 0;
             r.z = ANGLE_DEGREES(90);
             p = &gifoie_emitter_bands[this->band].rows[i];
-            this->particles[i] = (TParticleCtrl *)spawn_particle_effect_with_rotation(&this->center, &r, p->entry, (p->flags & 0x1000) ? (u16)0x2000 : (u16)0);
+            this->particles[i] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
+                &this->center, &r, p->entry, (p->flags & 0x1000) ? (u16)0x2000 : (u16)0);
             if (this->band == 2) {
                 if (level >= 15 && level < 25) {
                     if (i <= 1 && this->particles[i] != NULL) {
@@ -243,7 +246,7 @@ TTecGiFoieFlame::~TTecGiFoieFlame() {
 }
 
 // Flame bob height per orbit slot, scaled by the sine of the bob phase.
-static const f32 flame_bob_heights[3] = {0.0f, 3.5f, 7.0f};
+static const f32 flame_bob_heights[3] = { 0.0f, 3.5f, 7.0f };
 
 void TTecGiFoieFlame::run_task() {
     Angle3 rot;
@@ -290,12 +293,13 @@ void TTecGiFoieFlame::run_task() {
     } else {
         radius += 0.55f;
         angle += (s32)(DEGREES_TO_ANGLE * (band + 9));
-        pos.y = __fmadds(flame_bob_heights[bob], sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(frames * 15))), center.y);
+        pos.y =
+            __fmadds(flame_bob_heights[bob], sin_table_lookup((s32)(DEGREES_TO_ANGLE * (f32)(frames * 15))), center.y);
         pos.x = __fmadds(radius, cos_table_lookup(angle), center.x);
         pos.z = __fmadds(radius, sin_table_lookup(angle), center.z);
     }
     if (single) {
-        Vec dir = {0.0f, 0.0f, 1.0f};
+        Vec dir = { 0.0f, 0.0f, 1.0f };
         push_matrix_from(identity_matrix);
         rotate_matrix_y(0, yaw);
         rotate_vector_by_matrix(0, &dir, &dir);
@@ -325,7 +329,8 @@ void TTecGiFoie::calc_params() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GIFOIE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIFOIE].base + tech_high_level_linear_power_table[TECHNIQUE_GIFOIE].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GIFOIE].base +
+                             tech_high_level_linear_power_table[TECHNIQUE_GIFOIE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
@@ -333,4 +338,3 @@ void TTecGiFoie::calc_params() {
         params.power = params.power * technique_scale_table[TECHNIQUE_GIFOIE].power;
     }
 }
-

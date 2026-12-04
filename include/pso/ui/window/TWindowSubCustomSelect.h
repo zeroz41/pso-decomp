@@ -28,7 +28,7 @@ struct TWindowSubCustomSelect : public TWindowAddition {
     u8 row_count;
     u8 state_flags;
     u32 cursor_frame;
-    const PaletteAction *action_table;  // three actions per row, ended by mode 8
+    const PaletteAction *action_table; // three actions per row, ended by mode 8
     WindowHeading *status_display;
     WindowScrollBar *scroll_bar;
     void handle_cancel();
@@ -39,7 +39,7 @@ struct TWindowSubCustomSelect : public TWindowAddition {
     void draw_palette_cells(WindowDrawContext *ctx);
     virtual void run_task();
     int is_active();
-    int is_cancelled();  // set by handle_cancel
+    int is_cancelled(); // set by handle_cancel
     const PaletteAction *get_selected_action();
 };
 
@@ -56,6 +56,5 @@ struct SubCustomSelectWindowLayout {
     SpritePartLayoutRecord rec_1;
     ValueLayoutRecord rec_2;
 };
-
 
 #endif

@@ -43,25 +43,23 @@ void get_player_motion_entry(s32 index, PlayerMotionAramEntry *entry) {
 }
 
 void alloc_player_motion_directory() {
-  s32 count;
-  s32 entries_size;
-  s32 size;
-  RlcHeader *directory;
-  s32 header_size;
-  if (player_motion_directory == NULL)
-  {
-    count = get_player_motion_max_entries();
-    entries_size = get_rlc_directory_entry_size();
-    entries_size = entries_size * count;
-    header_size = get_rlc_header_size();
-    size = header_size + entries_size;
-    directory = (RlcHeader *)::operator new[](size);
-    player_motion_directory = directory;
-    if (directory != NULL)
-    {
-      player_motion_directory_size = size;
+    s32 count;
+    s32 entries_size;
+    s32 size;
+    RlcHeader *directory;
+    s32 header_size;
+    if (player_motion_directory == NULL) {
+        count = get_player_motion_max_entries();
+        entries_size = get_rlc_directory_entry_size();
+        entries_size = entries_size * count;
+        header_size = get_rlc_header_size();
+        size = header_size + entries_size;
+        directory = (RlcHeader *)::operator new[](size);
+        player_motion_directory = directory;
+        if (directory != NULL) {
+            player_motion_directory_size = size;
+        }
     }
-  }
 }
 
 s32 copy_player_motion_directory() {
@@ -78,19 +76,42 @@ void free_player_motion_directory() {
         player_motion_directory = NULL;
     }
 }
-void PlayerMotionAramEntry::clear() { aram_addr = 0; size = 0; }
-s32 PlayerMotionAramEntry::get_size() { return size; }
 
-s32 PlayerMotionAramEntry::get_aram_addr() { return aram_addr; }
+void PlayerMotionAramEntry::clear() {
+    aram_addr = 0;
+    size = 0;
+}
+
+s32 PlayerMotionAramEntry::get_size() {
+    return size;
+}
+
+s32 PlayerMotionAramEntry::get_aram_addr() {
+    return aram_addr;
+}
 
 extern "C" {
-int PlayerActionProvider::get_motion_count() { return 0; }
-void PlayerActionProvider::mark_attack_motions() {}
-int PlayerActionProvider::get_motion_file(s32, s32, s32) { return 0; }
-const s32 *PlayerActionProvider::get_motion_files(s32, s32) { return NULL; }
-u8 *PlayerActionProvider::get_motion_buffer() { return NULL; }
+int PlayerActionProvider::get_motion_count() {
+    return 0;
+}
 
-u8 *PlayerActionProvider::get_cell_address(s32, s32) { return NULL; }
+void PlayerActionProvider::mark_attack_motions() {}
+
+int PlayerActionProvider::get_motion_file(s32, s32, s32) {
+    return 0;
+}
+
+const s32 *PlayerActionProvider::get_motion_files(s32, s32) {
+    return NULL;
+}
+
+u8 *PlayerActionProvider::get_motion_buffer() {
+    return NULL;
+}
+
+u8 *PlayerActionProvider::get_cell_address(s32, s32) {
+    return NULL;
+}
 
 PlayerActionProvider::PlayerActionProvider() {}
 
@@ -163,9 +184,19 @@ s32 get_player_action_motion_count() {
         return 0;
     }
 }
-void PlayerMotionKey::set_motion_type(s32 motion_type) { this->motion_type = motion_type; }
 
-void set_player_action_provider_selector(int selector) { player_action_provider_selector = selector; }
-int PlayerActionProvider::matches_motion_key(s32 body_type, s32 motion_type) { return key.matches(body_type, motion_type); }
+void PlayerMotionKey::set_motion_type(s32 motion_type) {
+    this->motion_type = motion_type;
+}
 
-void PlayerActionProvider::set_motion_type(s32 motion_type) { key.set_motion_type(motion_type); }
+void set_player_action_provider_selector(int selector) {
+    player_action_provider_selector = selector;
+}
+
+int PlayerActionProvider::matches_motion_key(s32 body_type, s32 motion_type) {
+    return key.matches(body_type, motion_type);
+}
+
+void PlayerActionProvider::set_motion_type(s32 motion_type) {
+    key.set_motion_type(motion_type);
+}

@@ -113,20 +113,29 @@ s32 TObjCMMainMenu::validate_character_name(s8 *name) {
 
 s32 get_current_char_flag() {
     s32 x = (s8)TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2.section_id;
-    return (u32) __cntlzw(-1 - x) >> 5;
+    return (u32)__cntlzw(-1 - x) >> 5;
 }
+
 void reset_current_char_appearance(void) {
     CharacterAppearanceFields *character_appearance_fields;
-    character_appearance_fields = (CharacterAppearanceFields *)&TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
-    copy_player_visual_record((disp_data_part2 *)character_appearance_fields, (disp_data_part2 *)get_class_appearance_preset(0));
+    character_appearance_fields =
+        (CharacterAppearanceFields *)&TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
+    copy_player_visual_record((disp_data_part2 *)character_appearance_fields,
+                              (disp_data_part2 *)get_class_appearance_preset(0));
     character_appearance_fields->section = -1;
 }
-int char_select_check_stub(void) { return 1; }
-int reset_char_appearance_callback(void) { reset_current_char_appearance(); return 1; }
 
+int char_select_check_stub(void) {
+    return 1;
+}
+
+int reset_char_appearance_callback(void) {
+    reset_current_char_appearance();
+    return 1;
+}
 
 // The character-creation motion archive: no models, 49 body motions.
-const char *charamakingmot_model_names[1] = {NULL};
+const char *charamakingmot_model_names[1] = { NULL };
 const char *charamakingmot_motion_names[50] = {
     "pxuS01_B02_F_body.njm", "pxuS01_B02_W_body.njm",
     "pxuS01_C01_F_body.njm", "pxuS01_C02_F_body.njm",
@@ -152,8 +161,7 @@ const char *charamakingmot_motion_names[50] = {
     "pxuZ00_C08_W_body.njm", "pxuZ00_C09_F_body.njm",
     "pxuZ00_C09_M_body.njm", "pxuZ00_C09_W_body.njm",
     "pxuZ00_C10_F_body.njm", "pxuZ00_C10_M_body.njm",
-    "pxuZ00_C10_W_body.njm",
-    NULL,
+    "pxuZ00_C10_W_body.njm", NULL,
 };
 BmlResourceDescriptor creation_menu_resource_descriptor = {
     "charamakingmot.bml", charamakingmot_model_names, charamakingmot_motion_names, 0, 49,
@@ -162,10 +170,8 @@ const char *TCharaMaking::name = "TCharaMaking";
 // Per-class value passed with each player_class_texture_archive_table entry
 // (19 entries, like the class tables).
 const s32 player_class_texture_archive_length[19] = {
-    137, 310, 286, 208, 311, 386, 337, 355, 516, 386, 321, 333,
-    16, 17, 14, 14, 14, 14, 14,
+    137, 310, 286, 208, 311, 386, 337, 355, 516, 386, 321, 333, 16, 17, 14, 14, 14, 14, 14,
 };
-
 
 u8 player_class_texture_buffer_00[ADXF_CALC_PTINFO_SIZE(137)];
 u8 player_class_texture_buffer_01[ADXF_CALC_PTINFO_SIZE(310)];
@@ -189,18 +195,20 @@ u8 player_class_texture_buffer_18[ADXF_CALC_PTINFO_SIZE(14)];
 u8 chara_making_load_buffer[ADXF_CALC_PTINFO_SIZE(378)];
 
 u8 *player_class_texture_buffer_table[19] = {
-    player_class_texture_buffer_00, player_class_texture_buffer_01, player_class_texture_buffer_02, player_class_texture_buffer_03, player_class_texture_buffer_04,
-    player_class_texture_buffer_05, player_class_texture_buffer_06, player_class_texture_buffer_07, player_class_texture_buffer_08, player_class_texture_buffer_09,
-    player_class_texture_buffer_10, player_class_texture_buffer_11, player_class_texture_buffer_12, player_class_texture_buffer_13, player_class_texture_buffer_14,
-    player_class_texture_buffer_15, player_class_texture_buffer_16, player_class_texture_buffer_17, player_class_texture_buffer_18,
+    player_class_texture_buffer_00, player_class_texture_buffer_01, player_class_texture_buffer_02,
+    player_class_texture_buffer_03, player_class_texture_buffer_04, player_class_texture_buffer_05,
+    player_class_texture_buffer_06, player_class_texture_buffer_07, player_class_texture_buffer_08,
+    player_class_texture_buffer_09, player_class_texture_buffer_10, player_class_texture_buffer_11,
+    player_class_texture_buffer_12, player_class_texture_buffer_13, player_class_texture_buffer_14,
+    player_class_texture_buffer_15, player_class_texture_buffer_16, player_class_texture_buffer_17,
+    player_class_texture_buffer_18,
 };
 s32 player_class_trait_table[12] = {
     0x25, 0x2A, 0x31, 0x45, 0x51, 0x52, 0x86, 0x89, 0x8A, 0x32, 0x85, 0x46,
 };
 CharacterHeightRange character_proportion_height_table[12] = {
-    {15.0f, 20.0f}, {14.0f, 18.0f}, {18.0f, 21.5f}, {16.0f, 20.0f},
-    {17.0f, 21.0f}, {14.5f, 19.0f}, {14.5f, 17.5f}, {16.5f, 20.0f},
-    {14.0f, 17.5f}, {13.0f, 18.0f}, {14.8f, 20.5f}, {14.2f, 18.3f},
+    { 15.0f, 20.0f }, { 14.0f, 18.0f }, { 18.0f, 21.5f }, { 16.0f, 20.0f }, { 17.0f, 21.0f }, { 14.5f, 19.0f },
+    { 14.5f, 17.5f }, { 16.5f, 20.0f }, { 14.0f, 17.5f }, { 13.0f, 18.0f }, { 14.8f, 20.5f }, { 14.2f, 18.3f },
 };
 
 CharacterAppearanceFields *creation_player_character;
@@ -221,11 +229,14 @@ s32 calc_section_id_from_name(s8 *name) {
         sum += name[i];
     }
     sum %= 10;
-    if (sum < 0 || sum >= 10) sum = 0;
+    if (sum < 0 || sum >= 10)
+        sum = 0;
     return sum;
 }
+
 #pragma push
 #pragma opt_common_subs off
+
 f32 calc_character_height(CharacterAppearanceFields *appearance) {
     f32 a;
     f32 b;
@@ -238,18 +249,20 @@ f32 calc_character_height(CharacterAppearanceFields *appearance) {
     }
     return __fmadds(v, a - b, b);
 }
+
 #pragma pop
 
 // Render flags OR'ed into model_render_flags for the hair pass. The original
 // loads them from .sdata2 (lwz) between the pool's 1.0 and 1/255, so they are
 // a const object, not a folded literal.
-static const s32 hair_render_flags[1] = {0x81C};
+static const s32 hair_render_flags[1] = { 0x81C };
 
 #pragma push
 #pragma opt_dead_assignments off
 #pragma opt_propagation off
 
-void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *character_appearance_fields, s32 specialColor) {
+void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *character_appearance_fields,
+                       s32 specialColor) {
     NJS_ARGB color;
     s32 flags_masked;
     s32 second;
@@ -271,9 +284,9 @@ void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *
         set_shadow_material_state();
     } else {
         color.a = alpha;
-        color.r = (1.0f / 255.0f) * (f32) character_appearance_fields->red;
-        color.g = (1.0f / 255.0f) * (f32) character_appearance_fields->green;
-        color.b = (1.0f / 255.0f) * (f32) character_appearance_fields->blue;
+        color.r = (1.0f / 255.0f) * (f32)character_appearance_fields->red;
+        color.g = (1.0f / 255.0f) * (f32)character_appearance_fields->green;
+        color.b = (1.0f / 255.0f) * (f32)character_appearance_fields->blue;
         set_constant_material((const NJS_ARGB *)((&color.a)));
     }
     draw_chunk_object(model);
@@ -281,6 +294,7 @@ void draw_colored_hair(f32 alpha, NJS_OBJECT *model, CharacterAppearanceFields *
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     model_render_flags = saved_model_render_flags;
 }
+
 #pragma pop
 
 void TCharaMaking::setup_from_data(NJS_OBJECT *model, CharacterAppearanceFields *appearance) {
@@ -320,8 +334,7 @@ void TObjPlayer::free_loaded_buffers() {
 void TObjPlayer::update_body_parts() {
     validate_player_visual_record(&appearance);
     base_stats.proportions = calc_character_height(&appearance);
-    bind_appearance_texture_lists(&head_textures, &attachment_textures, &body_textures,
-        &appearance);
+    bind_appearance_texture_lists(&head_textures, &attachment_textures, &body_textures, &appearance);
     TChCrLoadReq::create(this);
 }
 
@@ -427,43 +440,48 @@ s32 validate_player_visual_record(void *record) {
     return ok;
 }
 
-void TCharaMaking::clear_flag_bit0() { restore_alpha_ref(); model_render_flags = (model_render_flags & 0xfffffffe); }
-
-void TCharaMaking::enable_making() { model_render_flags = (model_render_flags | 0x1); set_alpha_ref_override((u8)0x1F); }
-void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextureLoadSet *head, CharacterTextureLoadSet *body, CharacterAppearanceFields *appearance) {
-  CharacterClassAppearance *definition;
-  CharacterTextureList **hairTextures;
-  CharacterTextureList **headTextures;
-  CharacterTextureList *source;
-  CharacterClassAppearance *class_entry;
-  CharacterTextureList *head_source;
-  class_entry = &class_appearance_table[character_display_index(appearance)];
-  hair->present = 0;
-  definition = class_entry;
-  hairTextures = definition->hairTextures;
-  if (hairTextures != 0)
-  {
-    source = hairTextures[appearance->hair];
-    if (source != 0)
-    {
-      hair->build_appearance_texture_names(appearance, definition, source);
-      hair->present = 1;
-    }
-  }
-  head->present = 0;
-  headTextures = definition->headTextures;
-  if (headTextures != 0)
-  {
-    head_source = headTextures[appearance->head];
-    if (head_source != 0)
-    {
-      head->build_appearance_texture_names(appearance, definition, head_source);
-      head->present = 1;
-    }
-  }
-  body->build_appearance_texture_names(appearance, definition, definition->bodyTextures);
-  body->present = 1;
+void TCharaMaking::clear_flag_bit0() {
+    restore_alpha_ref();
+    model_render_flags = (model_render_flags & 0xfffffffe);
 }
+
+void TCharaMaking::enable_making() {
+    model_render_flags = (model_render_flags | 0x1);
+    set_alpha_ref_override((u8)0x1F);
+}
+
+void bind_appearance_texture_lists(CharacterTextureLoadSet *hair, CharacterTextureLoadSet *head,
+                                   CharacterTextureLoadSet *body, CharacterAppearanceFields *appearance) {
+    CharacterClassAppearance *definition;
+    CharacterTextureList **hairTextures;
+    CharacterTextureList **headTextures;
+    CharacterTextureList *source;
+    CharacterClassAppearance *class_entry;
+    CharacterTextureList *head_source;
+    class_entry = &class_appearance_table[character_display_index(appearance)];
+    hair->present = 0;
+    definition = class_entry;
+    hairTextures = definition->hairTextures;
+    if (hairTextures != 0) {
+        source = hairTextures[appearance->hair];
+        if (source != 0) {
+            hair->build_appearance_texture_names(appearance, definition, source);
+            hair->present = 1;
+        }
+    }
+    head->present = 0;
+    headTextures = definition->headTextures;
+    if (headTextures != 0) {
+        head_source = headTextures[appearance->head];
+        if (head_source != 0) {
+            head->build_appearance_texture_names(appearance, definition, head_source);
+            head->present = 1;
+        }
+    }
+    body->build_appearance_texture_names(appearance, definition, definition->bodyTextures);
+    body->present = 1;
+}
+
 s32 reset_invalid_proportions(f32 *proportions) {
     if (proportions[0] < 0.0f || proportions[0] >= 1.0f || proportions[1] < 0.0f || proportions[1] >= 1.0f) {
         proportions[0] = 0.0f;
@@ -472,7 +490,6 @@ s32 reset_invalid_proportions(f32 *proportions) {
     }
     return 0;
 }
-
 
 s32 TCharaMaking::is_end() {
     if ((get_main_phase() == MAIN_PHASE_ONLINE) || is_quest_active()) {
@@ -487,9 +504,7 @@ s32 character_display_index(CharacterAppearanceFields *appearance) {
     if (!(appearance->flags & 0xA)) {
         return appearance->classId;
     }
-    if (((s8)appearance->version <= 0) ||
-        ((s8)(model = appearance->extraModel) < 0) ||
-        ((s8)model >= 7)) {
+    if (((s8)appearance->version <= 0) || ((s8)(model = appearance->extraModel) < 0) || ((s8)model >= 7)) {
         return appearance->classId;
     }
     if (TCharaMaking::is_end()) {
@@ -497,7 +512,10 @@ s32 character_display_index(CharacterAppearanceFields *appearance) {
     }
     return appearance->classId;
 }
-void CharacterTextureLoadSet::build_appearance_texture_names(CharacterAppearanceFields *appearance, CharacterClassAppearance *definition, CharacterTextureList *source) {
+
+void CharacterTextureLoadSet::build_appearance_texture_names(CharacterAppearanceFields *appearance,
+                                                             CharacterClassAppearance *definition,
+                                                             CharacterTextureList *source) {
     if (source->count <= 8) {
         int index;
         NJS_TEXNAME *slot;
@@ -515,28 +533,37 @@ void CharacterTextureLoadSet::build_appearance_texture_names(CharacterAppearance
             if (definition->counts[0] > 0) {
                 char *digit = &name[6];
                 if (*digit++ != '0' || *digit != '0') {
-                switch ((s8)name[4]) {
-                case 'b': case 't':
-                    { int costume = appearance->costume + 1;
-                    name[6] = costume / 10 + '0';
-                    *digit = costume % 10 + '0'; }
-                    break;
+                    switch ((s8)name[4]) {
+                    case 'b':
+                    case 't': {
+                        int costume = appearance->costume + 1;
+                        name[6] = costume / 10 + '0';
+                        *digit = costume % 10 + '0';
+                    } break;
+                    }
                 }
-            }
             }
             if (definition->counts[1] > 0 && name[8] != 'z') {
                 switch ((s8)name[4]) {
-                case 'b': case 'f': case 't': name[8] = appearance->skin + 'a'; break;
+                case 'b':
+                case 'f':
+                case 't':
+                    name[8] = appearance->skin + 'a';
+                    break;
                 }
             }
             if (definition->counts[2] > 0 && name[7] != '0') {
                 switch (name[4]) {
-                case 'f': name[7] = appearance->face + '1'; break;
+                case 'f':
+                    name[7] = appearance->face + '1';
+                    break;
                 }
             }
             if (name[4] == 'c') {
-                if (appearance->flags & 1 || (s8)appearance->section == -1) name[8] = 'z';
-                else name[8] = appearance->section + 'a';
+                if (appearance->flags & 1 || (s8)appearance->section == -1)
+                    name[8] = 'z';
+                else
+                    name[8] = appearance->section + 'a';
             }
             slot->filename = name;
             slot->texaddr = 0;
@@ -554,7 +581,9 @@ void request_chara_making_archives(void) {
         if (is_ready() != 0) {
             return;
         }
-        if (open_afs_file_wait_render(player_class_texture_archive_table[i].archiveId, player_class_texture_archive_table[i].archiveName, player_class_texture_buffer_table[i], player_class_texture_archive_length[i]) != 0) {
+        if (open_afs_file_wait_render(
+                player_class_texture_archive_table[i].archiveId, player_class_texture_archive_table[i].archiveName,
+                player_class_texture_buffer_table[i], player_class_texture_archive_length[i]) != 0) {
             if (is_ready() == 0) {
                 return;
             }
@@ -571,8 +600,7 @@ void request_chara_making_archives(void) {
     }
 }
 
-void chara_making_init_stub(void) {  }
-
+void chara_making_init_stub(void) {}
 
 void TCharaMaking::update_light_direction() {
     f32 cos_pitch;
@@ -588,7 +616,7 @@ s32 TCharaMaking::update_main_menu() {
     if (creation_main_menu_obj->is_state_3()) {
         destroy_character_creation_effects();
         dressing_room = 0;
-        if ((s32) creation_dressing_room_mode_flag == 1) {
+        if ((s32)creation_dressing_room_mode_flag == 1) {
             dressing_room = 1;
         }
         TSaveChCr::create(dressing_room);
@@ -605,8 +633,10 @@ s32 TCharaMaking::update_main_menu() {
 }
 
 void TCharaMaking::run_task() {
-    if (!is_char_select_active()) return;
-    if (update_main_menu()) return;
+    if (!is_char_select_active())
+        return;
+    if (update_main_menu())
+        return;
 }
 
 void *TCharaMaking::create(TObject *parent, void *appearance) {

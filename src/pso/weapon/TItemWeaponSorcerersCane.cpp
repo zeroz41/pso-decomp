@@ -9,33 +9,38 @@
 #include <ginja/MatrixStack.h>
 
 const CaneScaleTable cane_node1_scale_steps = {
-    {1.0f, 1.0f, 1.0f},
+    { 1.0f, 1.0f, 1.0f },
     {
-        {150000.5f, 150000.5f, 5000.5f},
-        {300000.0f, 300000.0f, 10000.0f},
-        {100000.0f, 100000.0f, 10000.0f},
-        {100000.0f, 100000.0f, 24062.5f},
-        {100000.0f, 100000.0f, 55000.004f},
-        {100000.0f, 100000.0f, 85937.5f},
-        {100000.0f, 100000.0f, 100000.0f},
+        { 150000.5f, 150000.5f, 5000.5f },
+        { 300000.0f, 300000.0f, 10000.0f },
+        { 100000.0f, 100000.0f, 10000.0f },
+        { 100000.0f, 100000.0f, 24062.5f },
+        { 100000.0f, 100000.0f, 55000.004f },
+        { 100000.0f, 100000.0f, 85937.5f },
+        { 100000.0f, 100000.0f, 100000.0f },
     },
 };
 const CaneScaleTable cane_node4_scale_steps = {
-    {1.0f, 1.0f, 1.0f},
+    { 1.0f, 1.0f, 1.0f },
     {
-        {150000.5f, 150000.5f, 5000.5f},
-        {300000.0f, 300000.0f, 10000.0f},
-        {100000.0f, 100000.0f, 10000.0f},
-        {100000.0f, 100000.0f, 24062.5f},
-        {100000.0f, 100000.0f, 55000.004f},
-        {100000.0f, 100000.0f, 85937.5f},
-        {100000.0f, 100000.0f, 100000.0f},
+        { 150000.5f, 150000.5f, 5000.5f },
+        { 300000.0f, 300000.0f, 10000.0f },
+        { 100000.0f, 100000.0f, 10000.0f },
+        { 100000.0f, 100000.0f, 24062.5f },
+        { 100000.0f, 100000.0f, 55000.004f },
+        { 100000.0f, 100000.0f, 85937.5f },
+        { 100000.0f, 100000.0f, 100000.0f },
     },
 };
-void TItemWeaponSorcerersCane::on_unequipped() { cached_tp = -1; }
+
+void TItemWeaponSorcerersCane::on_unequipped() {
+    cached_tp = -1;
+}
 
 // Sorcerer's Cane (inferred): both reset the cached owner TP.
-void TItemWeaponSorcerersCane::on_equipped() { cached_tp = -1; }
+void TItemWeaponSorcerersCane::on_equipped() {
+    cached_tp = -1;
+}
 
 TItem *TItemWeaponSorcerersCane::create(u8 *item) {
     if (item != NULL) {
@@ -50,9 +55,7 @@ TItemWeaponSorcerersCane::TItemWeaponSorcerersCane(TObject *parent, u8 *item) : 
     cached_tp = -1;
 }
 
-TItemWeaponSorcerersCane::~TItemWeaponSorcerersCane() {
-
-}
+TItemWeaponSorcerersCane::~TItemWeaponSorcerersCane() {}
 
 void TItemWeaponSorcerersCane::update_attack() {
     s16 scale_state;
@@ -100,7 +103,7 @@ void TItemWeaponSorcerersCane::update_weapon() {
         return;
     }
     if (tp_drop > 0) {
-        add_actor_tp(this->owner, 0.1f * (f32) tp_drop);
+        add_actor_tp(this->owner, 0.1f * (f32)tp_drop);
         this->cached_tp = this->owner->get_actor_tp();
     }
 }

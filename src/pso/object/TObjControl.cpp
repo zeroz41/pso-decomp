@@ -57,24 +57,32 @@
 
 s32 area_random_seed;
 
-#define FIND_LIST_TAIL(q) \
-    if (this->next == NULL && tail == NULL) { \
-        while (q->next != NULL) { \
-            q = q->next; \
-        } \
-        tail = q; \
+#define FIND_LIST_TAIL(q)                                                                                              \
+    if (this->next == NULL && tail == NULL) {                                                                          \
+        while (q->next != NULL) {                                                                                      \
+            q = q->next;                                                                                               \
+        }                                                                                                              \
+        tail = q;                                                                                                      \
     }
 
 const char *TObjEnemy_class_name = "TObjEnemy";
 const char *control_name = "TObjControl";
 
-void TObject::resume_update() { m_flags &= ~PAUSE_UPDATE; }
+void TObject::resume_update() {
+    m_flags &= ~PAUSE_UPDATE;
+}
 
-void TObjCollidable::set_shadow_flag() { this->m_flags |= 0x400; }
+void TObjCollidable::set_shadow_flag() {
+    this->m_flags |= 0x400;
+}
 
-void TObjCollidable::clear_shadow_flag() { this->m_flags &= 0xfffffbff; }
+void TObjCollidable::clear_shadow_flag() {
+    this->m_flags &= 0xfffffbff;
+}
 
-int TObjEnemy::unregister_object() { return unregister_object_by_id(); }
+int TObjEnemy::unregister_object() {
+    return unregister_object_by_id();
+}
 
 s32 TObjEnemy::apply_by_index(s16 index, const EnemyStateRecord *record) {
     if (index > ENEMY_STATE_RECORD_COUNT - 1) {
@@ -124,9 +132,10 @@ void clear_area_seed_if_offline() {
     }
 }
 
-void object_control_on_floor_free_stub(void) {  }
+void object_control_on_floor_free_stub(void) {}
 
-s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats) {
+s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *attack_stats,
+                                       ActorParamBlock *resistance_stats) {
     s16 atp;
     s16 atp_range;
     s16 evp;
@@ -138,15 +147,15 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     if (base_stats != NULL) {
         stat_block = base_stats;
         bound_stats_for_hp = stat_block;
-        this->hpmax = (s16) (bound_stats_for_hp->stats.hp + bound_stats_for_hp->level);
-        this->hp = (s16) this->hpmax;
+        this->hpmax = (s16)(bound_stats_for_hp->stats.hp + bound_stats_for_hp->level);
+        this->hp = (s16)this->hpmax;
         if (has_target_attribute(4U)) {
             this->tpmax = 0;
             this->tp = 0;
         } else {
             bound_stats_for_tp = stat_block;
-            this->tpmax = (s16) (bound_stats_for_tp->stats.mst + bound_stats_for_tp->level);
-            this->tp = (s16) this->tpmax;
+            this->tpmax = (s16)(bound_stats_for_tp->stats.mst + bound_stats_for_tp->level);
+            this->tp = (s16)this->tpmax;
         }
     } else if (stat_block == NULL) {
         return 0;
@@ -174,24 +183,26 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     dfp = stat_block->stats.dfp + param_block->value_1c;
     this->dfp = dfp;
     this->base_dfp = dfp;
-    this->ata = (s16) (stat_block->stats.ata + attack_params->get_ata());
-    this->lck = (s16) stat_block->stats.lck;
-    this->element_resist[0] = (s16) param_block->values[1];
-    this->element_resist[1] = (s16) param_block->values[3];
-    element_resist[2] = (s16) param_block->values[2];
-    this->element_resist[3] = (s16) param_block->values[5];
-    element_resist[4] = (s16) param_block->values[4];
+    this->ata = (s16)(stat_block->stats.ata + attack_params->get_ata());
+    this->lck = (s16)stat_block->stats.lck;
+    this->element_resist[0] = (s16)param_block->values[1];
+    this->element_resist[1] = (s16)param_block->values[3];
+    element_resist[2] = (s16)param_block->values[2];
+    this->element_resist[3] = (s16)param_block->values[5];
+    element_resist[4] = (s16)param_block->values[4];
     this->adjust_atp((s32)((f32)this->get_base_atp() * this->get_status_effect_amount(2)));
     this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * this->get_status_effect_amount(2)));
     this->adjust_dfp((s32)((f32)this->get_base_dfp() * this->get_status_effect_amount(3)));
     return 1;
 }
 
-TObjEnemy* TObjEnemy::groupRoot() {
-    TObjEnemy* current=this;
-    while(current->previous) current=current->previous;
-    TObjEnemy* group=current->group;
-    if(group) return group;
+TObjEnemy *TObjEnemy::groupRoot() {
+    TObjEnemy *current = this;
+    while (current->previous)
+        current = current->previous;
+    TObjEnemy *group = current->group;
+    if (group)
+        return group;
     return 0;
 }
 
@@ -200,10 +211,10 @@ s32 TObjEnemy::has_group() {
 }
 
 s32 TObjEneBeastBase::countChildren() {
-    TObjEnemy* child = children;
+    TObjEnemy *child = children;
     s32 count = 0;
     if (child) {
-        TObjEnemy* cur = child;
+        TObjEnemy *cur = child;
         while ((child = cur->next) != NULL) {
             cur = child;
             ++count;
@@ -254,7 +265,8 @@ void TObjEneBeastBase::link_into_group_chain() {
                         q = p->children;
                         if (q == NULL) {
                             head = p;
-                        } else FIND_LIST_TAIL(q);
+                        } else
+                            FIND_LIST_TAIL(q);
                     }
                     break;
                 case 1:
@@ -273,7 +285,8 @@ void TObjEneBeastBase::link_into_group_chain() {
                             r = q->children;
                             if (r == NULL) {
                                 head = q;
-                            } else FIND_LIST_TAIL(r);
+                            } else
+                                FIND_LIST_TAIL(r);
                         }
                     }
                     break;
@@ -281,7 +294,8 @@ void TObjEneBeastBase::link_into_group_chain() {
                     q = p->children;
                     if (q == NULL) {
                         head = p;
-                    } else FIND_LIST_TAIL(q);
+                    } else
+                        FIND_LIST_TAIL(q);
                     break;
                 default:
                     FIND_LIST_TAIL(p);
@@ -462,17 +476,16 @@ void TObjEnemy::update_prev_position() {
     VecCopy(&this->body_center, &this->position);
     stat_block = this->stat_block;
     if (stat_block != NULL) {
-        this->body_center.y = (f32) __fmadds(0.5f, stat_block->proportions, this->body_center.y);
+        this->body_center.y = (f32)__fmadds(0.5f, stat_block->proportions, this->body_center.y);
     }
 }
-
 
 void TObjEnemy::award_enemy_experience(u16 client) {
     s32 val;
     TObjPlayer *p;
 
-    if (client >= FIRST_ENEMY_ID || (p = get_player_by_client_id(client)) == NULL ||
-        p->test_actor_flags(0x800) || p->get_floor() != get_current_floor()) {
+    if (client >= FIRST_ENEMY_ID || (p = get_player_by_client_id(client)) == NULL || p->test_actor_flags(0x800) ||
+        p->get_floor() != get_current_floor()) {
         return;
     }
     val = this->stat_block->exp;
@@ -515,9 +528,14 @@ void TObjEnemy::distribute_experience() {
     }
 }
 
-void TObjEnemy::query_lobby_state() { send_6x60_standard_drop_item_request(this); }
+void TObjEnemy::query_lobby_state() {
+    send_6x60_standard_drop_item_request(this);
+}
 
-void TObjEnemy::refresh_lobby_state() { distribute_experience(); query_lobby_state(); }
+void TObjEnemy::refresh_lobby_state() {
+    distribute_experience();
+    query_lobby_state();
+}
 
 TObjChara *get_enemy_entity(u16 entity_id) {
     s32 low;
@@ -772,7 +790,8 @@ void TObjControl::run_task() {
         enemy->update_defense_stat_status();
         if (enemy->update_evp_status() == 0) {
             enemy->update_flag30_timer();
-            if ((enemy->update_action_hold_status() != 0) || (enemy->update_shock_clock() != 0) || (enemy->update_movement_status() != 0)) {
+            if ((enemy->update_action_hold_status() != 0) || (enemy->update_shock_clock() != 0) ||
+                (enemy->update_movement_status() != 0)) {
                 submit_cursor_candidate(enemy, -1);
                 minimap_render_dot(&enemy->position, RADAR_ENEMY_COLOR, 1, 0);
                 enemy->refresh_target();
@@ -826,15 +845,18 @@ void TObjControl::run_task() {
                 }
                 enemy->run_move_action();
                 break;
-
             }
         }
     }
 }
 
-s32 TObjEnemy::remap_sound_for_area(s32 sound_id) { return ::remap_area_sound_id(sound_id, this->rt_index); }
+s32 TObjEnemy::remap_sound_for_area(s32 sound_id) {
+    return ::remap_area_sound_id(sound_id, this->rt_index);
+}
 
-const char *TObjEnemy::get_name() { return (const char *)enemy_name_for_rt_index(this->rt_index); }
+const char *TObjEnemy::get_name() {
+    return (const char *)enemy_name_for_rt_index(this->rt_index);
+}
 
 void TObjEnemy::render_shadows() {
     if (!test_actor_flags(0x800)) {
@@ -848,6 +870,10 @@ void TObjEnemy::render_shadows() {
     }
 }
 
-void initialize_enemy_photon_effect(TObjEnemy *enemy) { enemy->register_by_id(); }
+void initialize_enemy_photon_effect(TObjEnemy *enemy) {
+    enemy->register_by_id();
+}
 
-void TObjEnemy::set_param(s32 v) { this->rt_index = v; }
+void TObjEnemy::set_param(s32 v) {
+    this->rt_index = v;
+}

@@ -48,28 +48,22 @@ static const char balclaw_body_class_name_text[] = "TObjEneBalClawBody";
 
 // The body's actions (TObjMotion::action_table, installed by the ctor).
 TObjMotionAction balclaw_body_actions[12] = {
-    {MOTION_MODE_LOOP, 0, 9, 0.8f, 0},
-    {MOTION_MODE_LOOP, 1, 9, 0.8f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 6, 0.5f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x8},
-    {MOTION_MODE_ONCE, 4, 8, 0.5f, 0x10},
-    {MOTION_MODE_LOOP, 5, 5, 0.8f, 0},
-    {MOTION_MODE_LOOP, 5, 5, 0.8f, 0x1},
-    {MOTION_MODE_CHAIN, 5, 0, 0.6f, 0x4},
-    {MOTION_MODE_CHAIN, 5, 2, 0.7f, 0x8},
-    {MOTION_MODE_ONCE, 5, 3, 0.6f, 0x10},
-    {MOTION_MODE_CHAIN, 5, 4, 0.5f, 0x1},
-    {MOTION_MODE_CHAIN, 5, 1, 0.6f, 0x1},
+    { MOTION_MODE_LOOP, 0, 9, 0.8f, 0 },    { MOTION_MODE_LOOP, 1, 9, 0.8f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 6, 0.5f, 0x4 }, { MOTION_MODE_CHAIN, 0, 7, 0.6f, 0x8 },
+    { MOTION_MODE_ONCE, 4, 8, 0.5f, 0x10 }, { MOTION_MODE_LOOP, 5, 5, 0.8f, 0 },
+    { MOTION_MODE_LOOP, 5, 5, 0.8f, 0x1 },  { MOTION_MODE_CHAIN, 5, 0, 0.6f, 0x4 },
+    { MOTION_MODE_CHAIN, 5, 2, 0.7f, 0x8 }, { MOTION_MODE_ONCE, 5, 3, 0.6f, 0x10 },
+    { MOTION_MODE_CHAIN, 5, 4, 0.5f, 0x1 }, { MOTION_MODE_CHAIN, 5, 1, 0.6f, 0x1 },
 };
 
 // Movement rows; TObjEnemy::movementParameters points at one.
 EnemyMoveParams balclaw_body_movement[2] = {
-    {150.0f, 0.5555555f, 0x400, {0x1E0000, 0, 1, 0}},
-    {150.0f, 0.5555555f, 0x400, {0x1E0000, 0, 1, 0}},
+    { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } },
+    { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } },
 };
 
 // The body's one collision sphere (init_collision_body_parts in the ctor).
-CollisionBody balclaw_body_collision = {{0.0f, 18.0f, 0.0f}, 5.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody balclaw_body_collision = { { 0.0f, 18.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f };
 
 player_stats *balclaw_body_base_params[2];
 AttackParams *balclaw_body_attack_params[2];
@@ -77,15 +71,18 @@ ActorParamBlock *balclaw_body_resistance_params[2];
 BalClawBehaviorParams *balclaw_body_behavior_params[2];
 const char *balclaw_body_class_name = balclaw_body_class_name_text;
 
-
 // int_params[0] is the hp percent at which the body turns on its target (update_damage).
 s32 TObjEneBalClawBody::get_int_parameter(s32 i) {
     return balclaw_body_behavior_params[variant]->int_params[i];
 }
 
-int TObjEneBalClawBody::is_form_1() { return (behavior_flags >> 24) & 0x1; }
+int TObjEneBalClawBody::is_form_1() {
+    return (behavior_flags >> 24) & 0x1;
+}
 
-void TObjEneBalClaw::set_attack_distance_flag() { this->behavior_flags |= 0x10000; }
+void TObjEneBalClaw::set_attack_distance_flag() {
+    this->behavior_flags |= 0x10000;
+}
 
 // Picks this part's model and texture list (index into the Bal Claw BML models).
 void TObjEneBalClaw::set_model(s32 i) {
@@ -124,7 +121,8 @@ TObjEneBalClawBody::TObjEneBalClawBody(TObject *parent, EnemyPlacement *set_data
         child_ids[i] = NO_ENTITY_ID;
     }
     this->set_form(1);
-    bind_enemy_combat_stats(balclaw_body_base_params[0], balclaw_body_attack_params[0], balclaw_body_resistance_params[0]);
+    bind_enemy_combat_stats(balclaw_body_base_params[0], balclaw_body_attack_params[0],
+                            balclaw_body_resistance_params[0]);
     effects[0] = NULL;
     effects[1] = NULL;
     effects[2] = NULL;
@@ -338,8 +336,7 @@ void TObjEneBalClawBody::update_attack_distance_state() {
     }
 }
 
-void TObjEneBalClawBody::run_demo_task() {
-}
+void TObjEneBalClawBody::run_demo_task() {}
 
 void TObjEneBalClawBody::update_chase() {
     s16 v;
@@ -365,7 +362,8 @@ void TObjEneBalClawBody::update_chase() {
         play_persistent_sound(0x4003B235, this, &this->position, 0, 0);
         this->velocity.y = 0.0f;
         {
-            update_enemy_wander_move(this, ((TObjChara *)this->target)->body_center, 1, this->movementParameters->move_speed);
+            update_enemy_wander_move(this, ((TObjChara *)this->target)->body_center, 1,
+                                     this->movementParameters->move_speed);
         }
         this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
         this->advance_animation();
@@ -523,13 +521,17 @@ void TObjEneBalClawBody::update_attack() {
                 }
             }
             this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
-            this->target_distance_sq = xz_distance_squared(&this->body_center, &((TObjChara *)this->target)->body_center);
-            if (this->target_distance_sq <= this->attack_params->get_attack_range() * this->attack_params->get_attack_range()) {
+            this->target_distance_sq =
+                xz_distance_squared(&this->body_center, &((TObjChara *)this->target)->body_center);
+            if (this->target_distance_sq <=
+                this->attack_params->get_attack_range() * this->attack_params->get_attack_range()) {
                 this->requested_action = 7;
                 this->state = 2;
-                this->effects[2] = (TParticleCtrl *)spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 299, 2);
+                this->effects[2] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
+                    &this->body_center, &this->attack_effect_angle, 299, 2);
                 this->effects[2]->enable();
-                this->effects[3] = (TParticleCtrl *)spawn_particle_effect_with_rotation(&this->body_center, &this->attack_effect_angle, 300, 2);
+                this->effects[3] = (TParticleCtrl *)spawn_particle_effect_with_rotation(
+                    &this->body_center, &this->attack_effect_angle, 300, 2);
                 this->effects[3]->enable();
             }
         }
@@ -572,7 +574,8 @@ void TObjEneBalClawBody::update_attack() {
             if (((TObjChara *)this->target)->select_melee_contact_body(this, 1.0f) != 0) {
                 ((TObjChara *)this->target)->receive_physical_attack(this, 1.0f);
                 ((TObjChara *)this->target)->apply_knockback_from_attacker(this, 3.0f);
-                if (!(((TObjChara *)this->target)->actorFlags & 0x800) && ((TObjChara *)(this->target))->get_actor_hp() > 0) {
+                if (!(((TObjChara *)this->target)->actorFlags & 0x800) &&
+                    ((TObjChara *)(this->target))->get_actor_hp() > 0) {
                     send_6x2F_change_player_hp(this->entity_id, this->targetId, 1);
                 }
             }
@@ -632,8 +635,10 @@ void TObjEneBalClawBody::update_combined_attack() {
                 }
             }
             this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
-            this->target_distance_sq = xz_distance_squared(&this->body_center, &((TObjChara *)this->target)->body_center);
-            if (this->target_distance_sq <= this->attack_params->get_attack_range() * this->attack_params->get_attack_range()) {
+            this->target_distance_sq =
+                xz_distance_squared(&this->body_center, &((TObjChara *)this->target)->body_center);
+            if (this->target_distance_sq <=
+                this->attack_params->get_attack_range() * this->attack_params->get_attack_range()) {
                 this->requested_action = 2;
                 this->state = 2;
                 play_sound_effect(0x4003B033, &this->position, 0, 0);
@@ -658,7 +663,7 @@ void TObjEneBalClawBody::update_combined_attack() {
             if (this->is_passing_frame(10.0f)) {
                 if (((TObjChara *)this->target)->select_melee_contact_body(this, 1.0f) != 0) {
                     if (this->random_ratio() <= 0.1f) {
-                        DirectAttackPayload q = {0xF, 0.0f};
+                        DirectAttackPayload q = { 0xF, 0.0f };
                         ((TObjChara *)this->target)->receive_direct_attack(this, q, 0, -1, -1);
                     }
                     ((TObjChara *)this->target)->receive_physical_attack(this, 1.0f);
@@ -743,6 +748,7 @@ void TObjEneBalClawBody::update_wait() {
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjEneBalClawBody::set_form(s32 form) {
     Vec a;
     Vec b;
@@ -812,6 +818,7 @@ void TObjEneBalClawBody::set_form(s32 form) {
     this->variant = form;
     this->form_timer = 0;
 }
+
 #pragma pop
 
 void TObjEneBalClawBody::render() {
@@ -1043,8 +1050,7 @@ s32 TObjEneBalClawBody::summon_claws() {
     this->child_count = 0;
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = (TObjEneBalClawClaw *)TObjPlayer::get_player_data(i);
-        if (p != NULL && p->get_rt_index() == 38 &&
-            this->room == p->room && p->check_active()) {
+        if (p != NULL && p->get_rt_index() == 38 && this->room == p->room && p->check_active()) {
             this->child_ids[this->child_count++] = p->get_entity_id();
             if (this->child_count >= 4) {
                 break;
@@ -1082,7 +1088,8 @@ void TObjEneBalClawBody::update_retreat() {
             this->pick_open_direction((f32 *)&d2, 60.0f, 30.0f);
         }
         VecCopy(&this->move_origin, &this->body_center);
-        calc_velocity_toward_destination(this, this->move_origin, this->move_destination, this->movementParameters->move_speed);
+        calc_velocity_toward_destination(this, this->move_origin, this->move_destination,
+                                         this->movementParameters->move_speed);
         this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
         Vec v = this->body_center;
         v.x += this->velocity.x;
@@ -1114,7 +1121,8 @@ void TObjEneBalClawBody::update_return_home() {
     case 1: {
         this->velocity.y = 0.0f;
         VecCopy(&this->move_origin, &this->body_center);
-        calc_velocity_toward_destination(this, this->move_origin, this->move_destination, this->movementParameters->move_speed);
+        calc_velocity_toward_destination(this, this->move_origin, this->move_destination,
+                                         this->movementParameters->move_speed);
         this->turn_toward_direction(this->movementParameters->turn_speed, &this->velocity);
         Vec v = this->body_center;
         v.x += this->velocity.x;
@@ -1146,15 +1154,14 @@ void TObjEneBalClawBody::run_idle_action() {
     update_if_active(0);
 }
 
-void TObjEneBalClawBody::load_params() {
-}
+void TObjEneBalClawBody::load_params() {}
 
 // Registers the combined body's model (bcbody) and action table with the NPC model registry.
 void TObjEneBalClawBody::load_resources() {
     NpcAnimationBinding params = { balclaw_bml_resource->motions, balclaw_body_actions, 0, 1, 12 };
-    TObjNpcEnemy::register_animated_chunk(0x13, balclaw_bml_resource->models[1].model, balclaw_bml_resource->models[1].texlist, &params,
-                            balclaw_body_collision.radius, 15.0f);
+    TObjNpcEnemy::register_animated_chunk(0x13, balclaw_bml_resource->models[1].model,
+                                          balclaw_bml_resource->models[1].texlist, &params,
+                                          balclaw_body_collision.radius, 15.0f);
 }
 
-void TObjEneBalClawBody::free_resources() {
-}
+void TObjEneBalClawBody::free_resources() {}

@@ -9,7 +9,9 @@
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <string.h>
 
-int TGameListRow::get_flag_4_bit() { return (this->flags >> 2) & 1; }
+int TGameListRow::get_flag_4_bit() {
+    return (this->flags >> 2) & 1;
+}
 
 TGameListRow::TGameListRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
     this->height = 18.0f;
@@ -33,47 +35,43 @@ TGameListRow::~TGameListRow() {
 void TGameListRow::update() {}
 
 void TGameListRow::render(WindowDrawContext *context) {
-  WindowDrawContext *win = context;
-  f32 scale;
-  f32 y;
-  ItemListPosition pos;
-  static const char *separator = "/";
-  if (get_flag_4_bit() == 0)
-  {
-    return;
-  }
-  y = win->inner_y + this->y;
-  if ((this->height + y) < win->clip_y0)
-  {
-    return;
-  }
-  if ((win->inner_y + this->y) > win->clip_y1)
-  {
-    return;
-  }
-  if (win->open_tick < 0)
-  {
-    return;
-  }
-  pos.x = win->inner_x + this->x;
-  pos.y = win->inner_y + this->y;
-  scale = -1.0f / (0.1495f + win->depth);
-  draw_item_list_icon(win, &pos, (u8)this->icon, -1, scale);
-  pos.x += 18.0f;
-  set_text_draw_params(win, 1, 1, scale, 100000.0f);
-  draw_window_text((f32 *)&pos, this->text, -1, 1, 100000.0f);
-  pos.x += 210.0f;
-  draw_window_text((f32 *)&pos, get_episode_name(this->episode), -1, 0, 100000.0f);
-  pos.x += 108.0f;
-  draw_window_text((f32 *)&pos, get_game_mode_name(this->mode), -1, 0, 100000.0f);
-  pos.x += 96.0f;
-  draw_window_text((f32 *)&pos, get_difficulty_name(this->difficulty), -1, 0, 100000.0f);
-  pos.x += 126.0f;
-  text_builder_reset();
-  text_builder_append_int(this->player_count);
-  text_builder_append(separator);
-  text_builder_append_int(this->max_players);
-  draw_window_text((f32 *)&pos, get_shared_text_buffer(), -1, 0, 100000.0f);
+    WindowDrawContext *win = context;
+    f32 scale;
+    f32 y;
+    ItemListPosition pos;
+    static const char *separator = "/";
+    if (get_flag_4_bit() == 0) {
+        return;
+    }
+    y = win->inner_y + this->y;
+    if ((this->height + y) < win->clip_y0) {
+        return;
+    }
+    if ((win->inner_y + this->y) > win->clip_y1) {
+        return;
+    }
+    if (win->open_tick < 0) {
+        return;
+    }
+    pos.x = win->inner_x + this->x;
+    pos.y = win->inner_y + this->y;
+    scale = -1.0f / (0.1495f + win->depth);
+    draw_item_list_icon(win, &pos, (u8)this->icon, -1, scale);
+    pos.x += 18.0f;
+    set_text_draw_params(win, 1, 1, scale, 100000.0f);
+    draw_window_text((f32 *)&pos, this->text, -1, 1, 100000.0f);
+    pos.x += 210.0f;
+    draw_window_text((f32 *)&pos, get_episode_name(this->episode), -1, 0, 100000.0f);
+    pos.x += 108.0f;
+    draw_window_text((f32 *)&pos, get_game_mode_name(this->mode), -1, 0, 100000.0f);
+    pos.x += 96.0f;
+    draw_window_text((f32 *)&pos, get_difficulty_name(this->difficulty), -1, 0, 100000.0f);
+    pos.x += 126.0f;
+    text_builder_reset();
+    text_builder_append_int(this->player_count);
+    text_builder_append(separator);
+    text_builder_append_int(this->max_players);
+    draw_window_text((f32 *)&pos, get_shared_text_buffer(), -1, 0, 100000.0f);
 }
 
 const char *TGameListRow::get_episode_name(s8 episode) {
@@ -94,7 +92,8 @@ const char *TGameListRow::get_difficulty_name(s8 difficulty) {
     return TWindowSubStatusDisp::get_message_10(difficulty + 275);
 }
 
-void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode, s8 episode, s32 index) {
+void TGameListRow::fill(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode,
+                        s8 episode, s32 index) {
     s32 len;
     if (locked != 0) {
         this->icon = 24;

@@ -24,7 +24,6 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "AngleUnits.h"
 
-
 const char *ez_rope_base_name = "TObjEZRopeBase";
 const char *TObjHMS_EZRope_Player::class_name = "TObjHMS_EZRope_Player";
 #pragma inline_depth(1)
@@ -32,12 +31,11 @@ const char *TObjHMS_EZRope_Player::class_name = "TObjHMS_EZRope_Player";
 #pragma dont_inline off
 
 // The colour the debug spheres of the colliders are drawn with.
-NJS_ARGB ezrope_chunk_material_color_table = {0.5f, 1.0f, 1.0f, 0.5f};
+NJS_ARGB ezrope_chunk_material_color_table = { 0.5f, 1.0f, 1.0f, 0.5f };
 // inferred: the zeroed end and collider each new rope starts from.
-TObjEZRopeEnd ezrope_default_end = {0, {0.0f, 0.0f, 0.0f}};
-TObjEZRopeCollider ezrope_default_collider = {0.0f, {0.0f, 0.0f, 0.0f}};
-Vec ez_bone_rot_player_chain_gravity = {0.0f, -0.75f, 0.0f};
-
+TObjEZRopeEnd ezrope_default_end = { 0, { 0.0f, 0.0f, 0.0f } };
+TObjEZRopeCollider ezrope_default_collider = { 0.0f, { 0.0f, 0.0f, 0.0f } };
+Vec ez_bone_rot_player_chain_gravity = { 0.0f, -0.75f, 0.0f };
 
 MtxP TObjMotion::get_joint_matrix(s32 joint) {
     return (MtxP)(this->joint_matrices[joint]);
@@ -53,11 +51,14 @@ TObjEZRopeBase::TObjEZRopeBase(TObject *parent) : TObject(parent) {
 }
 
 TObjEZRopeBase::~TObjEZRopeBase() {
-    if (points != nullptr) { safe_free(points); points = nullptr; }
+    if (points != nullptr) {
+        safe_free(points);
+        points = nullptr;
+    }
 }
 
 void TObjEZRopeBase::init_ropes(TObjEZRopeSegment *segment_list, TObjEZRopeEnd *end_list,
-                                  TObjEZRopeCollider *collider_list) {
+                                TObjEZRopeCollider *collider_list) {
     s32 total;
     TObjEZRopeSegment *s;
     TObjEZRopeEnd *p;
@@ -247,7 +248,8 @@ void TObjHMS_EZRope_Player::draw_rope() {
     }
 }
 
-TObjHMS_EZRope_Player *TObjHMS_EZRope_Player::create_hairmove(TObjPlayer *player, TObjHMSRopeSpec *rope_spec, TObjHMSColliderSpec *collider_spec) {
+TObjHMS_EZRope_Player *TObjHMS_EZRope_Player::create_hairmove(TObjPlayer *player, TObjHMSRopeSpec *rope_spec,
+                                                              TObjHMSColliderSpec *collider_spec) {
     return new TObjHMS_EZRope_Player(player, rope_spec, collider_spec);
 }
 

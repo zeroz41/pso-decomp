@@ -14,6 +14,7 @@ public:
     TItemData *get_data();
     void clear_equipped();
     void clear();
+
 public:
     char m_present[4];
     u32 m_flags;
@@ -32,6 +33,7 @@ public:
     void unequip_units();
     // Puts item in a freed slot at the end; 0 when all 30 slots are used.
     s32 append_item(TItemData *item);
+
 public:
     u8 m_num_items;
     u8 m_hp_materials_used;

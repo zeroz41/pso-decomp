@@ -30,7 +30,6 @@
 #include "pso/ui/MenuText.h"
 #include "fused.h"
 
-
 char serial_hex_buffer[64];
 char serial_decimal_buffer[64];
 char TAdEnterSerialAccessGC_serial_buffer[20];
@@ -52,7 +51,9 @@ __declspec(section ".data") NJS_POINT2 serial_entry_status_line_position = { 0.0
 __declspec(section ".data") char TAdEnterSerialAccessGC::raw_serial_buffer[12] = { 0 };
 __declspec(section ".data") char TAdEnterSerialAccessGC::access_key_input_buffer[16] = { 0 };
 
-void TAdSelectCurGC::request_navigation_unlock() { pending_command = 3; }
+void TAdSelectCurGC::request_navigation_unlock() {
+    pending_command = 3;
+}
 
 void TAdEnterSerialAccessGC::set_entered_value(u32 value, s32 field) {
     serial_access_entered_value_table[field] = value;
@@ -180,9 +181,13 @@ void TAdEnterSerialAccessGC::run_task() {
     }
 }
 
-void TAdEnterSerialAccessGC::update_serial_input() { update_text_input(0); }
+void TAdEnterSerialAccessGC::update_serial_input() {
+    update_text_input(0);
+}
 
-void TAdEnterSerialAccessGC::update_access_key_input() { update_text_input(1); }
+void TAdEnterSerialAccessGC::update_access_key_input() {
+    update_text_input(1);
+}
 
 void TAdEnterSerialAccessGC::update_text_input(s32 field) {
     char *text = keyboard_control->realloc_buffer();
@@ -306,8 +311,8 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
 }
 
 TWindowBase *TAdEnterSerialAccessGC::open_message_window(s32 text_index) {
-    TWindowMessage *window = create_message_window_for_size(
-        const_cast<NJS_POINT2 *>(&serial_message_window_position), const_cast<NJS_POINT2 *>(&serial_message_window_size));
+    TWindowMessage *window = create_message_window_for_size(const_cast<NJS_POINT2 *>(&serial_message_window_position),
+                                                            const_cast<NJS_POINT2 *>(&serial_message_window_size));
     window->append_line(get_localized_text_entry(23, text_index), 1);
     return window;
 }
@@ -336,10 +341,12 @@ char *TAdEnterSerialAccessGC::convert_serial_hex_to_decimal(const char *serial) 
 
 #pragma push
 #pragma opt_common_subs off
+
 void TAdEnterSerialAccessGC::set_raw_serial(const char *serial) {
     memset(raw_serial_buffer, 0, sizeof(raw_serial_buffer) - 1);
     strncpy(raw_serial_buffer, serial, sizeof(raw_serial_buffer) - 1);
 }
+
 #pragma pop
 
 void TAdEnterSerialAccessGC::set_access_key(const char *key) {
@@ -355,7 +362,7 @@ char *format_entered_serial(void) {
     memset(TAdEnterSerialAccessGC_serial_buffer, 0, sizeof(TAdEnterSerialAccessGC_serial_buffer));
     u32 lengths[3] = { 2, 4, 4 };
     TAdEnterSerialAccessGC::format_dashed_serial(TAdEnterSerialAccessGC_serial_buffer,
-        TAdEnterSerialAccessGC::raw_serial_buffer, 3, lengths);
+                                                 TAdEnterSerialAccessGC::raw_serial_buffer, 3, lengths);
     return TAdEnterSerialAccessGC_serial_buffer;
 }
 
@@ -368,14 +375,16 @@ s32 TAdEnterSerialAccessGC::parse_serial_value() {
 char *format_entered_access_key(void) {
     memset(access_key_dashed_buffer, 0, sizeof(access_key_dashed_buffer));
     u32 lengths[3] = { 4, 4, 4 };
-    TAdEnterSerialAccessGC::format_dashed_serial(access_key_dashed_buffer, TAdEnterSerialAccessGC::access_key_input_buffer, 3, lengths);
+    TAdEnterSerialAccessGC::format_dashed_serial(access_key_dashed_buffer,
+                                                 TAdEnterSerialAccessGC::access_key_input_buffer, 3, lengths);
     return access_key_dashed_buffer;
 }
 
 char *format_saved_serial(void) {
     memset(stored_serial_dashed_buffer, 0, sizeof(stored_serial_dashed_buffer));
     u32 lengths[3] = { 2, 4, 4 };
-    TAdEnterSerialAccessGC::format_dashed_serial(stored_serial_dashed_buffer,
+    TAdEnterSerialAccessGC::format_dashed_serial(
+        stored_serial_dashed_buffer,
         TAdEnterSerialAccessGC::convert_serial_hex_to_decimal(TAdSinglePlyChrSelectGC::get_instance()->serial_number),
         3, lengths);
     return stored_serial_dashed_buffer;
@@ -384,8 +393,8 @@ char *format_saved_serial(void) {
 char *TAdEnterSerialAccessGC::get_formatted_serial() {
     memset(enter_serial_formatted_buffer, 0, sizeof(enter_serial_formatted_buffer));
     u32 lengths[3] = { 4, 4, 4 };
-    format_dashed_serial(enter_serial_formatted_buffer, TAdSinglePlyChrSelectGC::get_instance()->access_key,
-        3, lengths);
+    format_dashed_serial(enter_serial_formatted_buffer, TAdSinglePlyChrSelectGC::get_instance()->access_key, 3,
+                         lengths);
     return enter_serial_formatted_buffer;
 }
 
@@ -406,6 +415,7 @@ const NJS_POINT2 serial_narrow_plate_position = { 234.0f, 230.0f };
 const NJS_POINT2 serial_plate_position_table[3] = { { 258.0f, 230.0f }, { 293.0f, 230.0f }, { 352.0f, 230.0f } };
 
 #pragma fp_contract on
+
 void TAdEnterSerialAccessGC::draw_serial_plates() {
     ChrSelPlateLayout wide;
     ChrSelPlateLayout narrow;
@@ -425,7 +435,8 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
         case 2:
             draw_selection_plate(&narrow_plate, const_cast<NJS_POINT2 *>(&serial_plate_position_table[0]), color, 0);
             for (i = 0; i < 2; i++) {
-                draw_selection_plate(&wide_plate, const_cast<NJS_POINT2 *>(&serial_plate_position_table[i + 1]), color, 0);
+                draw_selection_plate(&wide_plate, const_cast<NJS_POINT2 *>(&serial_plate_position_table[i + 1]), color,
+                                     0);
             }
             draw_serial_separators();
             break;
@@ -439,6 +450,7 @@ void TAdEnterSerialAccessGC::draw_serial_plates() {
         }
     }
 }
+
 #pragma fp_contract reset
 
 void TAdEnterSerialAccessGC::draw_serial_separators() {
@@ -485,7 +497,7 @@ void TAdEnterSerialAccessGC::draw_screen(void *window, void *context) {
     WindowDrawContext *draw_context = static_cast<WindowDrawContext *>(context);
     static_cast<TWindowBase *>(window)->draw_window_frame(draw_context);
     draw_menu_text_scaled(serial_entry_status_line_position.x, serial_entry_status_line_position.y, 0.8f,
-        get_localized_text_entry(23, 4), -1);
+                          get_localized_text_entry(23, 4), -1);
     draw_serial_plates();
     draw_serial_chars(draw_context);
 }

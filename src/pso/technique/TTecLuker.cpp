@@ -54,27 +54,15 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-
-
 // The collision body every telepipe field collider starts from: a 0.01 sphere.
-CollisionBody telepipe_field_collision_body_template = {
-    {0.0f, 0.0f, 0.0f}, 0.01f, 0.0f, 0, 0x8031F0B, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody telepipe_field_collision_body_template = { { 0.0f, 0.0f, 0.0f }, 0.01f, 0.0f, 0, 0x8031F0B,
+                                                         { 0.0f, 0.0f, 0.0f }, 0.0f };
 u8 TTecLuker::visit_counts[4] = { 0, 0, 0, 0 };
 void reset_telepipe_visit_counts(void);
 extern "C" {
 static const s32 telepipe_visual_template_table[12][3] = {
-    { 177, 178, 176 },
-    { 177, 178, 176 },
-    { 177, 178, 176 },
-    { 176, 177, 178 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
-    { 0, 0, 0 },
+    { 177, 178, 176 }, { 177, 178, 176 }, { 177, 178, 176 }, { 176, 177, 178 }, { 0, 0, 0 }, { 0, 0, 0 },
+    { 0, 0, 0 },       { 0, 0, 0 },       { 0, 0, 0 },       { 0, 0, 0 },       { 0, 0, 0 }, { 0, 0, 0 },
 };
 static const s32 telepipe_owner_tint_table[12] = {
     0x00FFB2B2, 0x0099FFB2, 0x00FFFFB2, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -94,14 +82,24 @@ static const Vec telepipe_town_position_table_b[4] = {
     { 330.0f, -30.0f, -215.0f },
     { 360.0f, -30.0f, -185.0f },
 };
-static const s32 telepipe_town_heading_table[4] = { ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90) };
-s32 PlacementSlot::is_placed() { return (u8)(state == 2); }
+static const s32 telepipe_town_heading_table[4] = { ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90),
+                                                    ANGLE_DEGREES(90) };
 
-s32 PlacementQueue::is_first_slot_placed() { return slots[0].is_placed(); }
+s32 PlacementSlot::is_placed() {
+    return (u8)(state == 2);
+}
 
-void TTelepipeMarker::hide() { visible = 0; }
+s32 PlacementQueue::is_first_slot_placed() {
+    return slots[0].is_placed();
+}
 
-void TTelepipeMarker::show() { visible = 1; }
+void TTelepipeMarker::hide() {
+    visible = 0;
+}
+
+void TTelepipeMarker::show() {
+    visible = 1;
+}
 
 G_SetTelepipeState_6x68::G_SetTelepipeState_6x68() {
     header.subcommand = 0x68;
@@ -112,7 +110,7 @@ void G_SetTelepipeState_6x68::bswap() {
     header.bswap();
     bswap_16(&state.owner_client_id);
     bswap_16((u16 *)&state.floor);
-    bswap_16((u16 *)&state.room_id);  // only the high half: the room id is swapped as 16 bits
+    bswap_16((u16 *)&state.room_id); // only the high half: the room id is swapped as 16 bits
     bswap_32((u32 *)&state.pos.x);
     bswap_32((u32 *)&state.pos.y);
     bswap_32((u32 *)&state.pos.z);
@@ -124,13 +122,21 @@ void G_SetTelepipeState_6x68::send() {
     send_subcommand(this);
 }
 
-s32 TTelepipeSelectField::get_interacted() { return interacted; }
+s32 TTelepipeSelectField::get_interacted() {
+    return interacted;
+}
 
-void TTelepipeSelectField::clear_interacted() { interacted = 0; }
+void TTelepipeSelectField::clear_interacted() {
+    interacted = 0;
+}
 
-s32 TelepipeState::get_floor() { return floor; }
+s32 TelepipeState::get_floor() {
+    return floor;
+}
 
-void CursorAction::set_telepipe() { kind = CURSOR_ACTION_TELEPIPE; }
+void CursorAction::set_telepipe() {
+    kind = CURSOR_ACTION_TELEPIPE;
+}
 
 void TTecLuker::reset_visit_counts_on_floor_load() {
     s32 i;
@@ -208,7 +214,10 @@ TTecLuker::~TTecLuker() {
 }
 
 void TTecLuker::run_task() {
-    struct { f32 x, y, z; } position;
+    struct {
+        f32 x, y, z;
+    } position;
+
     u16 owner_id;
     u16 entity_id;
     u16 visit_slot;
@@ -238,7 +247,8 @@ void TTecLuker::run_task() {
             }
             if (queue->is_first_slot_placed()) {
                 VecCopy(&pipe_pos, &source->position);
-                if (!telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller) && ((s8) TTecLuker::visit_counts[sourceId] >= 1)) {
+                if (!telepipe_record_differs(&((TObjPlayer *)source)->telepipe.state, floor, &pipe_pos, traveller) &&
+                    ((s8)TTecLuker::visit_counts[sourceId] >= 1)) {
                     queue_destruction();
                     return;
                 }
@@ -260,7 +270,8 @@ void TTecLuker::run_task() {
             queue_destruction();
             return;
         }
-        if ((get_player_by_client_id(traveller) != NULL) && (field->get_interacted() != 0) && (are_players_gathered_near(&pipe_pos, 0, 10.0f) != 0)) {
+        if ((get_player_by_client_id(traveller) != NULL) && (field->get_interacted() != 0) &&
+            (are_players_gathered_near(&pipe_pos, 0, 10.0f) != 0)) {
             offset_point_toward_camera(&pipe_pos, (Vec *)&position, 10.0f);
             spawn_particle_effect((const Vec *)&position, 179);
             player = get_player_by_client_id(traveller);
@@ -303,30 +314,30 @@ void TTecLuker::run_task() {
             }
         }
         {
-        s32 i;
-        TObjPlayer *p;
-        i = 0;
-        do {
-            p = get_player_by_client_id(i);
-            if (p != NULL) {
-                if (is_split_screen()) {
-                    p->telepipe.travel_owner.set_bits(owner_id);
-                    if (get_episode() == EPISODE_2) {
-                        send_6x21_inter_level_warp(p, 0);
-                    } else {
-                        send_6x21_inter_level_warp(p, 0);
-                    }
-                } else if (p->obj_isState3_324()) {
-                    p->telepipe.travel_owner.set_bits(owner_id);
-                    if (get_episode() == EPISODE_2) {
-                        send_6x21_inter_level_warp(p, 0);
-                    } else {
-                        send_6x21_inter_level_warp(p, 0);
+            s32 i;
+            TObjPlayer *p;
+            i = 0;
+            do {
+                p = get_player_by_client_id(i);
+                if (p != NULL) {
+                    if (is_split_screen()) {
+                        p->telepipe.travel_owner.set_bits(owner_id);
+                        if (get_episode() == EPISODE_2) {
+                            send_6x21_inter_level_warp(p, 0);
+                        } else {
+                            send_6x21_inter_level_warp(p, 0);
+                        }
+                    } else if (p->obj_isState3_324()) {
+                        p->telepipe.travel_owner.set_bits(owner_id);
+                        if (get_episode() == EPISODE_2) {
+                            send_6x21_inter_level_warp(p, 0);
+                        } else {
+                            send_6x21_inter_level_warp(p, 0);
+                        }
                     }
                 }
-            }
-            i += 1;
-        } while (i < 4);
+                i += 1;
+            } while (i < 4);
         }
         if (is_split_screen()) {
             TWindowCtrl::unsuppress_all_slots();
@@ -372,57 +383,51 @@ void TTecLuker::apply_to_target(TObjChara *target) {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
+
 TTelepipeEffect::TTelepipeEffect(Vec *at, u32 id, TObject *parent) : TObject(parent) {
-  Vec v;
-  Vec v2;
-  long long off;
-  CsnHit *hit;
-  const s32 *row;
-  s32 i;
-  const u8 *pt;
-  VecCopy(&pos, at);
-  hit = csnVecterUnder(&pos, 0x100);
-  VecCopy(&ground_pos, &pos);
-  if (hit != 0)
-  {
-    VecCopy(&ground_pos, &hit->contact->point);
-  }
-  row = telepipe_visual_template_table[id];
-  off = id * 4;
-  pt = (const u8 *) telepipe_owner_tint_table;
-  for (i = 0; i < ARRAY_COUNT(particles); i++)
-  {
-    switch (i)
-    {
-      case 2:
-        VecCopy(&v, &ground_pos);
-        v.y += 1.8f;
-        particles[i] = spawn_continuous_particle_effect_with_flags(&v, row[i], 0x40);
-        if ((particles[i] != 0) && (id != 3))
-      {
-        particles[i]->set_tint_color(*((s32 *) (pt + off)));
-      }
-        break;
-      default:
-        particles[i] = spawn_continuous_particle_effect_with_flags(&ground_pos, row[i], 0x40);
-        if ((particles[i] != 0) && (id != 3))
-      {
-        particles[i]->set_tint_color(*((s32 *) (pt + off)));
-      }
-        break;
+    Vec v;
+    Vec v2;
+    long long off;
+    CsnHit *hit;
+    const s32 *row;
+    s32 i;
+    const u8 *pt;
+    VecCopy(&pos, at);
+    hit = csnVecterUnder(&pos, 0x100);
+    VecCopy(&ground_pos, &pos);
+    if (hit != 0) {
+        VecCopy(&ground_pos, &hit->contact->point);
     }
-  }
-  VecCopy(&v2, &pos);
-  v2.y += 15.0f;
-  if (!is_split_screen())
-  {
-    marker = new TTelepipeMarker(&v2, 0x1F, 4, tl_particlemodel, 0, 0, 1.9f, 1.9f);
-  }
-  else
-  {
-    marker = 0;
-  }
+    row = telepipe_visual_template_table[id];
+    off = id * 4;
+    pt = (const u8 *)telepipe_owner_tint_table;
+    for (i = 0; i < ARRAY_COUNT(particles); i++) {
+        switch (i) {
+        case 2:
+            VecCopy(&v, &ground_pos);
+            v.y += 1.8f;
+            particles[i] = spawn_continuous_particle_effect_with_flags(&v, row[i], 0x40);
+            if ((particles[i] != 0) && (id != 3)) {
+                particles[i]->set_tint_color(*((s32 *)(pt + off)));
+            }
+            break;
+        default:
+            particles[i] = spawn_continuous_particle_effect_with_flags(&ground_pos, row[i], 0x40);
+            if ((particles[i] != 0) && (id != 3)) {
+                particles[i]->set_tint_color(*((s32 *)(pt + off)));
+            }
+            break;
+        }
+    }
+    VecCopy(&v2, &pos);
+    v2.y += 15.0f;
+    if (!is_split_screen()) {
+        marker = new TTelepipeMarker(&v2, 0x1F, 4, tl_particlemodel, 0, 0, 1.9f, 1.9f);
+    } else {
+        marker = 0;
+    }
 }
+
 #pragma pop
 
 TTelepipeEffect::~TTelepipeEffect() {
@@ -440,87 +445,68 @@ TTelepipeEffect::~TTelepipeEffect() {
 }
 
 void TTelepipeEffect::run_task() {
-  f32 dist_sq;
-  f32 nearest_sq;
-  s32 j;
-  s32 i;
-  s32 area;
-  TObjBase *player;
-  nearest_sq = 10000.0f;
-  j = get_current_floor_area();
-  area = j;
-  if ((area == AREA_PIONEER2_EP1) || (area == AREA_PIONEER2_EP2))
-  {
-    return;
-  }
-  if (is_split_screen())
-  {
-    for (j = 0; j < 4; j++)
-    {
-      player = get_player_by_client_id(j);
-      if (player != 0)
-      {
-        dist_sq = horizontal_distance_squared(&pos, &player->position);
-        if (dist_sq <= nearest_sq)
-        {
-          nearest_sq = dist_sq;
+    f32 dist_sq;
+    f32 nearest_sq;
+    s32 j;
+    s32 i;
+    s32 area;
+    TObjBase *player;
+    nearest_sq = 10000.0f;
+    j = get_current_floor_area();
+    area = j;
+    if ((area == AREA_PIONEER2_EP1) || (area == AREA_PIONEER2_EP2)) {
+        return;
+    }
+    if (is_split_screen()) {
+        for (j = 0; j < 4; j++) {
+            player = get_player_by_client_id(j);
+            if (player != 0) {
+                dist_sq = horizontal_distance_squared(&pos, &player->position);
+                if (dist_sq <= nearest_sq) {
+                    nearest_sq = dist_sq;
+                }
+            }
         }
-      }
-    }
-    if (nearest_sq >= 102400.0f)
-    {
-      for (i = 0; i < ARRAY_COUNT(particles); i++)
-      {
-        if (TObject::is_parents_unqueued(particles[i]))
-        {
-          particles[i]->enable();
-          if (marker != 0)
-          {
-            marker->hide();
-          }
+        if (nearest_sq >= 102400.0f) {
+            for (i = 0; i < ARRAY_COUNT(particles); i++) {
+                if (TObject::is_parents_unqueued(particles[i])) {
+                    particles[i]->enable();
+                    if (marker != 0) {
+                        marker->hide();
+                    }
+                }
+            }
+            return;
         }
-      }
-      return;
-    }
-    for (i = 0; i < ARRAY_COUNT(particles); i++)
-    {
-      if (TObject::is_parents_unqueued(particles[i]))
-      {
-        particles[i]->clear_active_flag();
-        if (marker != 0)
-        {
-          marker->show();
+        for (i = 0; i < ARRAY_COUNT(particles); i++) {
+            if (TObject::is_parents_unqueued(particles[i])) {
+                particles[i]->clear_active_flag();
+                if (marker != 0) {
+                    marker->show();
+                }
+            }
         }
-      }
+        return;
     }
-    return;
-  }
-  if (horizontal_distance_squared(&pos, &camera_ctrl_instance->pos) >= 102400.0f)
-  {
-    for (i = 0; i < ARRAY_COUNT(particles); i++)
-    {
-      if (TObject::is_parents_unqueued(particles[i]))
-      {
-        particles[i]->enable();
-        if (marker != 0)
-        {
-          marker->hide();
+    if (horizontal_distance_squared(&pos, &camera_ctrl_instance->pos) >= 102400.0f) {
+        for (i = 0; i < ARRAY_COUNT(particles); i++) {
+            if (TObject::is_parents_unqueued(particles[i])) {
+                particles[i]->enable();
+                if (marker != 0) {
+                    marker->hide();
+                }
+            }
         }
-      }
+        return;
     }
-    return;
-  }
-  for (i = 0; i < ARRAY_COUNT(particles); i++)
-  {
-    if (TObject::is_parents_unqueued(particles[i]))
-    {
-      particles[i]->clear_active_flag();
-      if (marker != 0)
-      {
-        marker->show();
-      }
+    for (i = 0; i < ARRAY_COUNT(particles); i++) {
+        if (TObject::is_parents_unqueued(particles[i])) {
+            particles[i]->clear_active_flag();
+            if (marker != 0) {
+                marker->show();
+            }
+        }
     }
-  }
 }
 
 void handle_6x68_set_telepipe_state(G_SetTelepipeState_6x68 *command) {
@@ -543,7 +529,8 @@ void handle_6x68_set_telepipe_state(G_SetTelepipeState_6x68 *command) {
     if (!telepipe_record_differs(rec, command->state.floor, &command->state.pos, command->state.owner_client_id)) {
         return;
     }
-    rec->write_telepipe_record(command->state.owner_client_id, command->state.floor, &command->state.pos, command->state.room_id);
+    rec->write_telepipe_record(command->state.owner_client_id, command->state.floor, &command->state.pos,
+                               command->state.room_id);
     if (!is_split_screen() && command->state.owner_client_id == local_client_id) {
         return;
     }
@@ -665,7 +652,7 @@ const Vec *consume_telepipe_arrival(u16 slot, s32 *heading) {
 
 void create_quest_telepipe_for_client(u16 client) {
     TObjPlayer *player;
-    player = get_player_by_client_id((s32)((u32) client));
+    player = get_player_by_client_id((s32)((u32)client));
     if (player != NULL) {
         TTecLuker::create(player, &player->position, &player->body_center, 0);
     }
@@ -722,4 +709,6 @@ void TTelepipeSelectField::run_task() {
     }
 }
 
-void TTelepipeSelectField::interact(u16) { interacted = 1; }
+void TTelepipeSelectField::interact(u16) {
+    interacted = 1;
+}

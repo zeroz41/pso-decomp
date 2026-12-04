@@ -16,16 +16,15 @@ TWindowSubEquipList::TWindowSubEquipList(u8 *parent, s32 client) : TWindowMenuIc
 
 TWindowSubEquipList::~TWindowSubEquipList() {}
 
-void TWindowSubEquipList::run_task() { TWindowMenuIconLine::run_task(); }
+void TWindowSubEquipList::run_task() {
+    TWindowMenuIconLine::run_task();
+}
 
 void TWindowSubEquipList::render() {
     WindowDrawContext *draw_context;
     draw_context = get_draw_context();
     draw_window_frame(draw_context);
-    draw_visible_window_entries(
-        this,
-        &entry_list,
-        draw_context);
+    draw_visible_window_entries(this, &entry_list, draw_context);
     draw_selected_list_entry(draw_context);
     if (this->status_display != NULL) {
         this->status_display->render(draw_context);

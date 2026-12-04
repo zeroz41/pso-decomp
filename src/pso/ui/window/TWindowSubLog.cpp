@@ -15,14 +15,28 @@
 
 const char *TWindowSubLog::class_name = "TWindowSubLog";
 
-const NJS_POINT2 message_log_window_position = {17.0f, 36.0f};
-const f32 message_log_window_extent[2] = {303.0f, 408.0f};
-void TWindowChat::set_flag1e_bit200() { flags |= 0x200; }
-void TWindowMainMenu::hide_for_subwindow() { update_trade_submenu(); }
-void TWindowMainMenu::set_log_active() { menu_flags |= 8; }
-void TWindowMainMenu::restore_after_subwindow() { show_child_window(); }
+const NJS_POINT2 message_log_window_position = { 17.0f, 36.0f };
+const f32 message_log_window_extent[2] = { 303.0f, 408.0f };
 
-void TWindowMainMenu::clear_log_active() { menu_flags &= ~8; }
+void TWindowChat::set_flag1e_bit200() {
+    flags |= 0x200;
+}
+
+void TWindowMainMenu::hide_for_subwindow() {
+    update_trade_submenu();
+}
+
+void TWindowMainMenu::set_log_active() {
+    menu_flags |= 8;
+}
+
+void TWindowMainMenu::restore_after_subwindow() {
+    show_child_window();
+}
+
+void TWindowMainMenu::clear_log_active() {
+    menu_flags &= ~8;
+}
 
 TWindowSubLog::TWindowSubLog(TObject *parent, s32 client) : TObject(parent) {
     m_name = TWindowSubLog::class_name;
@@ -37,8 +51,14 @@ TWindowSubLog::TWindowSubLog(TObject *parent, s32 client) : TObject(parent) {
 }
 
 TWindowSubLog::~TWindowSubLog() {
-    if (chat != NULL) { chat->queue_destruction(); this->chat = 0; }
-    if (log_window != NULL) { log_window->close(); this->log_window = NULL; }
+    if (chat != NULL) {
+        chat->queue_destruction();
+        this->chat = 0;
+    }
+    if (log_window != NULL) {
+        log_window->close();
+        this->log_window = NULL;
+    }
     if (parent_menu != NULL) {
         parent_menu->clear_log_active();
         parent_menu->restore_after_subwindow();
@@ -60,17 +80,21 @@ void TWindowSubLog::run_task() {
     }
     log_window->set_target_height(408.0f);
     context = &controller_input_state.controllers[0];
-    if (test_previous_buttons_packed(context, 0x10) || test_previous_buttons_color(&controller_input_state.keyboard, 0x10)) {
+    if (test_previous_buttons_packed(context, 0x10) ||
+        test_previous_buttons_color(&controller_input_state.keyboard, 0x10)) {
         log_window->add_pending_scroll(-6.0f);
     }
-    if (test_previous_buttons_packed(context, 0x20) || test_previous_buttons_color(&controller_input_state.keyboard, 0x20)) {
+    if (test_previous_buttons_packed(context, 0x20) ||
+        test_previous_buttons_color(&controller_input_state.keyboard, 0x20)) {
         log_window->advance_scroll(6.0f);
     }
-    if ((log_window->target_size[1] == log_window->frame_size[1]) && (test_pressed_buttons_packed(context, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
+    if ((log_window->target_size[1] == log_window->frame_size[1]) &&
+        (test_pressed_buttons_packed(context, 2) ||
+         test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
         play_sound_effect(0x52F16, 0, 0, 0);
         parent_menu->on_submenu_closed();
         parent_menu->clear_log_active();
     }
 }
 
-void TWindowSubLog::render() {  }
+void TWindowSubLog::render() {}

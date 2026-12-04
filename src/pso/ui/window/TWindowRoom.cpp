@@ -13,12 +13,16 @@
 #include "pso/ui/window/WindowLayout.h"
 
 RoomWindowLayout room_window_layout_entries = {
-    1, 1,
-    {3, {10.0f, 4.0f}, 0.7f, 0xFFFFFFFF, 0x40, NULL},
+    1,
+    1,
+    { 3, { 10.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
 };
 
 WindowDescriptor room_window_base_parameters = {
-    {160.0f, 27.0f}, 37000.0f, &room_window_layout_entries, 0x82B,
+    { 160.0f, 27.0f },
+    37000.0f,
+    &room_window_layout_entries,
+    0x82B,
 };
 
 const char *TWindowRoom::class_name = "TWindowRoom";
@@ -37,7 +41,11 @@ TWindowRoom::TWindowRoom(char *title)
 }
 
 TWindowRoom::~TWindowRoom() {}
-void TWindowRoom::run_task() { update_window(); update_window_entry_list(&entry_list); }
+
+void TWindowRoom::run_task() {
+    update_window();
+    update_window_entry_list(&entry_list);
+}
 
 void TWindowRoom::render() {
     WindowDrawContext *context = draw_default_entry();

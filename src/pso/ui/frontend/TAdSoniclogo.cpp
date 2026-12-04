@@ -18,9 +18,11 @@ int TAdSoniclogo::state;
 int TLogo::exit_requested_flag;
 const char *TAdSoniclogo::class_name = "TAdSoniclogo";
 
-void load_sonic_logo_texture() { sonic_logo_object = get_logo_texture_e_handle(); }
+void load_sonic_logo_texture() {
+    sonic_logo_object = get_logo_texture_e_handle();
+}
 
-void free_sonic_logo_texture() {  }
+void free_sonic_logo_texture() {}
 
 TAdSoniclogo::TAdSoniclogo(TObject *parent) : TObject(parent) {
     m_name = TAdSoniclogo::class_name;
@@ -30,6 +32,7 @@ TAdSoniclogo::TAdSoniclogo(TObject *parent) : TObject(parent) {
     init_logo_state(1);
     new TScreenFadeIn(tl_00, request_destroy);
 }
+
 TAdSoniclogo::~TAdSoniclogo() {}
 
 void TAdSoniclogo::run_task() {

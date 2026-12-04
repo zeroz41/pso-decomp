@@ -41,6 +41,7 @@ public:
     void update_wait_input();
     void handle_result_code();
     void update_input();
+
 public:
     static void update_entries(TItemData *item, s32 slot);
 };
@@ -51,6 +52,6 @@ LAYOUT_ASSERT(TChallenge4PResult_state_1c_offset, offsetof(TChallenge4PResult, s
 LAYOUT_ASSERT(TChallenge4PResult_slot_index_offset, offsetof(TChallenge4PResult, slot_index) == 0x24);
 LAYOUT_ASSERT(TChallenge4PResult_message_window_offset, offsetof(TChallenge4PResult, message_window) == 0x2c);
 
-LAYOUT_ASSERT(ChallengeRewardsOffset, offsetof(TChallenge4PResult,reward_items)==0x34);
-LAYOUT_ASSERT(ChallengeRewardFlagsOffset, offsetof(TChallenge4PResult,reward_available)==0x70);
+LAYOUT_ASSERT(ChallengeRewardsOffset, offsetof(TChallenge4PResult, reward_items) == 0x34);
+LAYOUT_ASSERT(ChallengeRewardFlagsOffset, offsetof(TChallenge4PResult, reward_available) == 0x70);
 #endif

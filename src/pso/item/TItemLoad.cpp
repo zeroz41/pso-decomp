@@ -22,9 +22,9 @@
 #include "ArrayCount.h"
 
 __declspec(section ".data") const char *item_model_names[15] = {
-    "gun_bullet.gj", "armor_scan.gj", "ixm_box01.gj", "ixm_box02.gj", "ixm_box03.gj", "ixm_box04.gj", "ixm_box05.gj",
-    "ixm_box06.gj", "ixm_box07_gift.gj", "ixm_box08_xmas.gj", "ixm_box09_egg.gj", "ixm_box10_pumpkin.gj",
-    "ixm_box11_flower.gj", "wxmR04_d_t_efect.gj", NULL
+    "gun_bullet.gj",    "armor_scan.gj",        "ixm_box01.gj",        "ixm_box02.gj",        "ixm_box03.gj",
+    "ixm_box04.gj",     "ixm_box05.gj",         "ixm_box06.gj",        "ixm_box07_gift.gj",   "ixm_box08_xmas.gj",
+    "ixm_box09_egg.gj", "ixm_box10_pumpkin.gj", "ixm_box11_flower.gj", "wxmR04_d_t_efect.gj", NULL
 };
 __declspec(section ".data") const char *item_motion_names[2] = { "armor_scan.njm", NULL };
 BmlResourceDescriptor item_bml_resource_descriptor = { "item.bml", item_model_names, item_motion_names, 14, 1 };
@@ -55,15 +55,25 @@ char item_blank_texture_name[32];
 
 TItemLoad::~TItemLoad() {}
 
-BOOL TItemModelLoadTask::is_done() { return state == 0; }
+BOOL TItemModelLoadTask::is_done() {
+    return state == 0;
+}
 
-ItemModelResource *TItemModelLoadTask::get_resource() { return &resource; }
+ItemModelResource *TItemModelLoadTask::get_resource() {
+    return &resource;
+}
 
-s32 TItemModelLoadTask::get_slot() { return slot; }
+s32 TItemModelLoadTask::get_slot() {
+    return slot;
+}
 
-s32 AfsPartition::get_size_sectors() { return size_sectors; }
+s32 AfsPartition::get_size_sectors() {
+    return size_sectors;
+}
 
-s32 AfsPartition::get_stat() { return ADXF_GetStat(handle); }
+s32 AfsPartition::get_stat() {
+    return ADXF_GetStat(handle);
+}
 
 void AfsFileLoader::on_loaded() {}
 
@@ -76,13 +86,21 @@ ItemModelResource::ItemModelResource() {
     motion = NULL;
 }
 
-s32 AfsFileLoader::is_loaded() { return flags.test_flags_any(2); }
+s32 AfsFileLoader::is_loaded() {
+    return flags.test_flags_any(2);
+}
 
-NJS_OBJECT *ItemModelChunkLoader::get_model(s32 i) { return models[i]; }
+NJS_OBJECT *ItemModelChunkLoader::get_model(s32 i) {
+    return models[i];
+}
 
-NJS_TEXLIST *ItemModelChunkLoader::get_texlist() { return texlist; }
+NJS_TEXLIST *ItemModelChunkLoader::get_texlist() {
+    return texlist;
+}
 
-NJS_MOTION *ItemModelChunkLoader::get_motion() { return motion; }
+NJS_MOTION *ItemModelChunkLoader::get_motion() {
+    return motion;
+}
 
 void TItemLoad::create() {
     new TItemLoad(tl_05);
@@ -152,7 +170,8 @@ void TItemLoad::release_resource_by_id(s32 id) {
     TItemModelLoadTask *task;
     for (i = 0; i != 2; i++) {
         if (roots[i] != NULL) {
-            for (task = (TItemModelLoadTask *)roots[i]->m_down; task != NULL; task = (TItemModelLoadTask *)task->m_next) {
+            for (task = (TItemModelLoadTask *)roots[i]->m_down; task != NULL;
+                 task = (TItemModelLoadTask *)task->m_next) {
                 if (id == task->get_slot()) {
                     delete task;
                     model_slot_in_use[id] = 0;
@@ -557,7 +576,8 @@ void TItemModelLoadTask::run_task() {
     switch (state) {
     case 1:
         if ((item_model_chunk_loader != NULL) && (item_texture_archive_loader != NULL)) {
-            item_model_chunk_loader->start_load_with_id(item_load_model_buffer + slot * ITEM_MODEL_SLOT_SIZE, model_index);
+            item_model_chunk_loader->start_load_with_id(item_load_model_buffer + slot * ITEM_MODEL_SLOT_SIZE,
+                                                        model_index);
             state = 2;
         }
         return;

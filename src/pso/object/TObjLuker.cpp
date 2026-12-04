@@ -43,7 +43,9 @@
 const char *luker_name = "TObjLuker";
 s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range);
 
-void FlagWord::set_bits(s32 value) { bits = value; }
+void FlagWord::set_bits(s32 value) {
+    bits = value;
+}
 
 void *TObjLuker::create(ObjectSetData *set_data) {
     return new TObjLuker((TObject *)tl_05, set_data);
@@ -164,69 +166,55 @@ void TObjLuker::run_task() {
     }
 }
 
-void TObjLuker::render() {  }
+void TObjLuker::render() {}
 
 void TObjLuker::transfer_to_town() {
-  TObjPlayer *self;
-  TObjPlayer *local;
-  s32 i;
-  TObjPlayer *p;
-  s32 flag;
-  self = get_player_by_client_id(owner_id);
-  local = get_player_by_client_id(local_client_id);
-  if ((((get_main_phase() == MAIN_PHASE_ONLINE) && (TLobby::connection_lost != 0)) || (self == 0)) || (local == 0))
-  {
-    return;
-  }
-  floor_transition_state.set_next_floor(self->telepipe.state.floor, get_floor_map_terrain(self->telepipe.state.floor));
-  mark_area_change_pending();
-  for (i = 0; i < 4; i++)
-  {
-    p = get_player_by_client_id(i);
-    if (p != 0)
-    {
-      flag = 0x830 * 0;
-      if (is_split_screen())
-      {
-        flag = 1;
-      }
-      else
-        if (p->obj_isState3_324())
-      {
-        flag = 1;
-      }
-      if (flag != 0)
-      {
-        p->telepipe.travel_owner.set_bits(owner_id);
-        send_6x21_inter_level_warp(p, floor_transition_state.get_next_floor());
-        p->set_room((s16) self->telepipe.state.room_id);
-      }
+    TObjPlayer *self;
+    TObjPlayer *local;
+    s32 i;
+    TObjPlayer *p;
+    s32 flag;
+    self = get_player_by_client_id(owner_id);
+    local = get_player_by_client_id(local_client_id);
+    if ((((get_main_phase() == MAIN_PHASE_ONLINE) && (TLobby::connection_lost != 0)) || (self == 0)) || (local == 0)) {
+        return;
     }
-  }
-  if (local != 0)
-  {
-    local->telepipe.travel_owner.set_bits(owner_id);
-    if (get_player_by_client_id(owner_id) != 0)
-    {
-      local->set_room((s16) self->telepipe.state.room_id);
+    floor_transition_state.set_next_floor(self->telepipe.state.floor,
+                                          get_floor_map_terrain(self->telepipe.state.floor));
+    mark_area_change_pending();
+    for (i = 0; i < 4; i++) {
+        p = get_player_by_client_id(i);
+        if (p != 0) {
+            flag = 0x830 * 0;
+            if (is_split_screen()) {
+                flag = 1;
+            } else if (p->obj_isState3_324()) {
+                flag = 1;
+            }
+            if (flag != 0) {
+                p->telepipe.travel_owner.set_bits(owner_id);
+                send_6x21_inter_level_warp(p, floor_transition_state.get_next_floor());
+                p->set_room((s16)self->telepipe.state.room_id);
+            }
+        }
     }
-    send_6x21_inter_level_warp(local, floor_transition_state.get_next_floor());
-  }
-  if (is_split_screen())
-  {
-    self = get_player_by_client_id(partner_id);
-    if (self != 0)
-    {
-      self->telepipe.state.init_fields(partner_id);
-      self->telepipe.state.send_telepipe_packet();
+    if (local != 0) {
+        local->telepipe.travel_owner.set_bits(owner_id);
+        if (get_player_by_client_id(owner_id) != 0) {
+            local->set_room((s16)self->telepipe.state.room_id);
+        }
+        send_6x21_inter_level_warp(local, floor_transition_state.get_next_floor());
     }
-  }
-  else
-    if (local_client_id == owner_id)
-  {
-    local->telepipe.state.init_fields(owner_id);
-    local->telepipe.state.send_telepipe_packet();
-  }
+    if (is_split_screen()) {
+        self = get_player_by_client_id(partner_id);
+        if (self != 0) {
+            self->telepipe.state.init_fields(partner_id);
+            self->telepipe.state.send_telepipe_packet();
+        }
+    } else if (local_client_id == owner_id) {
+        local->telepipe.state.init_fields(owner_id);
+        local->telepipe.state.send_telepipe_packet();
+    }
 }
 
 s32 TObjLuker::is_player_in_range(f32 range) {
@@ -308,7 +296,7 @@ s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range
                 flag = 1;
             }
         }
-            i++;
+        i++;
     } while (i < 4);
     if (confirming_view == NULL) {
         return ret;
@@ -350,7 +338,8 @@ void TObjLuker::open_destination_windows() {
             }
             if (windows[i] != 0) {
                 this->current_floor = target;
-                ((TWindowMenu *)(windows[i]))->add_text_entry(get_floor_destination_name(get_floor_area(target)), 2, 0, -1);
+                ((TWindowMenu *)(windows[i]))
+                    ->add_text_entry(get_floor_destination_name(get_floor_area(target)), 2, 0, -1);
                 ((TWindowMenu *)(windows[i]))->disable_input();
                 ((TWindowMenu *)(windows[i]))->calc_window_size();
                 (reinterpret_cast<TWindowMenu *>(windows[i]))->align_menu_entry_positions();

@@ -29,19 +29,18 @@
 #include "ArrayCount.h"
 
 const char TBoss6GravBall::class_name_string[] = "TBoss6GravBall";
-const s32 TBoss6GravBall::emitter_id_table[9] = {535, 536, 537, 538, 539, 534, 534, 534, 534};
+const s32 TBoss6GravBall::emitter_id_table[9] = { 535, 536, 537, 538, 539, 534, 534, 534, 534 };
 // The emitters the constructor creates.
-const s32 boss6_grav_ball_start_emitters[2] = {0, 1};
+const s32 boss6_grav_ball_start_emitters[2] = { 0, 1 };
 // drift_to_center snaps the ball here once it is within 2/3 of a unit.
-const Vec boss6_grav_ball_origin = {0.0f, 0.0f, 0.0f};
+const Vec boss6_grav_ball_origin = { 0.0f, 0.0f, 0.0f };
 const char *TBoss6GravBall::name = TBoss6GravBall::class_name_string;
 
 TBoss6GravBall *TBoss6Type1::create_grav_ball(const Vec *position) {
     return new TBoss6GravBall(this, position);
 }
 
-TBoss6GravBall::TBoss6GravBall(TBoss6Type1 *owner, const Vec *position)
-    : TObjCollidable(owner) {
+TBoss6GravBall::TBoss6GravBall(TBoss6Type1 *owner, const Vec *position) : TObjCollidable(owner) {
     s32 i;
     m_name = TBoss6GravBall::name;
     this->owner = owner;
@@ -71,7 +70,9 @@ void TBoss6GravBall::run_task() {
     }
     typedef void (TBoss6GravBall::*Handler)();
     static Handler handlers[3] = {
-        &TBoss6GravBall::update_state, &TBoss6GravBall::update_charge_effects, &TBoss6GravBall::update_lifetime,
+        &TBoss6GravBall::update_state,
+        &TBoss6GravBall::update_charge_effects,
+        &TBoss6GravBall::update_lifetime,
     };
     Handler action = handlers[state];
     if (action) {
@@ -148,15 +149,15 @@ void TBoss6GravBall::update_charge_effects() {
             destroy_part(3);
         }
     }
-    charge_age = (s32) (charge_age + 1);
-    age = (s32) (age + 1);
+    charge_age = (s32)(charge_age + 1);
+    age = (s32)(age + 1);
     switch (owner->get_gravity_attack_state()) {
     case 29:
     case 30:
     case 39:
         return;
     case 31:
-        if ((s32) burst_played == 0) {
+        if ((s32)burst_played == 0) {
             spawn_particle_effect((&ball_position), 540);
             spawn_particle_effect((&ball_position), 541);
             burst_played = 1;
@@ -332,7 +333,7 @@ void TBoss6GravBall::clear_player_grav_flags() {
     }
 }
 
-void TBoss6GravBall::render() {  }
+void TBoss6GravBall::render() {}
 
 void TBoss6GravBall::clear_emitters() {
     for (s32 i = 0; i < ARRAY_COUNT(emitters); i++) {
@@ -380,7 +381,10 @@ void TBoss6GravBall::update_emitter_positions() {
     for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         if (emitters[i] != NULL) {
             switch (i) {
-            case 5: case 6: case 7: case 8: {
+            case 5:
+            case 6:
+            case 7:
+            case 8: {
                 TObjPlayer *player = get_player_by_client_id((u16)(i - 5));
                 if (player != NULL) {
                     VecCopy(&position, &player->position);

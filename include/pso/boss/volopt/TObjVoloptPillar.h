@@ -32,5 +32,4 @@ extern const char *TObjVoloptPillar_name;
 extern const DirectAttackPayload volopt_pillar_attack;
 extern const Vec volopt_pillar_push;
 
-
 #endif

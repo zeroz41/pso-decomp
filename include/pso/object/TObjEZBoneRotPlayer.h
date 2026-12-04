@@ -14,12 +14,13 @@ public:
     virtual ~TObjEZBoneRotPlayer();
     void start_bone_rotation_sequence(s32);
     void calc_bone_offsets_recursive(NJS_OBJECT *bone, s32 angle, s32 amplitude);
+
 public:
     static TObjEZBoneRotPlayer *create(TObjPlayer *player, NJS_OBJECT *root, EZBoneRotDesc *desc);
     void advance_bone_rotation();
 
-    TObjPlayer *player;   // the player whose motion drives the swing
-    s32 last_rotation_y;  // its rotation_y last frame
+    TObjPlayer *player;  // the player whose motion drives the swing
+    s32 last_rotation_y; // its rotation_y last frame
 };
 
 LAYOUT_ASSERT(TObjEZBoneRotPlayer_size, sizeof(TObjEZBoneRotPlayer) == 0xA0);

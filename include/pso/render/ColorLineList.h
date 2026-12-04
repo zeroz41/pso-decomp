@@ -12,7 +12,7 @@ struct ColorLineVertex {
 struct ColorLineList {
     ColorLineVertex *verts;
     u32 *colors;
-    NJS_TEX *tex;  // optional texture coordinates, NULL for flat lines
+    NJS_TEX *tex; // optional texture coordinates, NULL for flat lines
     s32 count;
 
     void draw_strip_swap_color(s32 count, s32 flags, f32 scale);

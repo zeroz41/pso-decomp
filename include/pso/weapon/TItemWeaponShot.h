@@ -19,11 +19,11 @@ public:
     TItemWeaponShot(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
     virtual ~TItemWeaponShot();
-    s32 muzzle_joints[5];  // 0x1F8: get_joint_position joints of the shots (inferred name)
-    s32 barrel_nodes[4];   // 0x20C: rotated by +/-barrel_angle in transform_model_node (inferred name)
-    s32 slide_node;        // 0x21C: translated by slide_offset in transform_model_node (inferred name)
-    s32 barrel_angle;      // 0x220 (inferred name)
-    f32 slide_offset;      // 0x224 (inferred name)
+    s32 muzzle_joints[5]; // 0x1F8: get_joint_position joints of the shots (inferred name)
+    s32 barrel_nodes[4];  // 0x20C: rotated by +/-barrel_angle in transform_model_node (inferred name)
+    s32 slide_node;       // 0x21C: translated by slide_offset in transform_model_node (inferred name)
+    s32 barrel_angle;     // 0x220 (inferred name)
+    f32 slide_offset;     // 0x224 (inferred name)
     u8 pad_228[4];
 };
 

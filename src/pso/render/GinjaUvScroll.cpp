@@ -98,6 +98,7 @@ void draw_compass_sprite(const NJS_SPRITE *sprite, s32 idx, s32 color, s32 flags
     draw_rotated_quad(&info.x);
     end_screen_draw();
 }
+
 #pragma pop
 
 void advance_chunk_plist(s16 **plist) {

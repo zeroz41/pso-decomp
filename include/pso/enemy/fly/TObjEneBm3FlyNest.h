@@ -34,16 +34,16 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     void init_params();
     // dispatch_action's handlers, one per state; reason is TObjEneDD's 4 enter / 3 check /
     // 0 update / 5 leave.
-    void handle_appear(s32 reason);         // state 0
-    void state_initial_emit(s32 reason);    // state 1
-    void state_wait(s32 reason);            // state 2
-    void handle_event(s32 reason);          // state 3
-    void update_down_state(s32 reason);     // state 4
-    void update_state(s32 reason);          // state 5
-    void state_spawn(s32 reason);           // state 6
-    void handle_motion_event(s32 reason);   // state 7
-    void state_dying(s32 reason);           // state 8
-    void handle_state(s32 reason);          // state 9
+    void handle_appear(s32 reason);       // state 0
+    void state_initial_emit(s32 reason);  // state 1
+    void state_wait(s32 reason);          // state 2
+    void handle_event(s32 reason);        // state 3
+    void update_down_state(s32 reason);   // state 4
+    void update_state(s32 reason);        // state 5
+    void state_spawn(s32 reason);         // state 6
+    void handle_motion_event(s32 reason); // state 7
+    void state_dying(s32 reason);         // state 8
+    void handle_state(s32 reason);        // state 9
     s32 has_pending_spawns();
     Vec *get_spawn_point();
     s32 copy_target_state(s32 sound_id);
@@ -60,34 +60,36 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     static void load_resources();
     static void init_vertex_table();
 
-    s32 state;           // 0x38C "STATE : NORMAL/DEAD/FALLEN" (2/9/5) in render_with_state_debug
-    s32 start_num;       // 0x390 "START NUM"
-    s32 total_num;       // 0x394 "TOTAL NUM", capped by the set entry
+    s32 state;     // 0x38C "STATE : NORMAL/DEAD/FALLEN" (2/9/5) in render_with_state_debug
+    s32 start_num; // 0x390 "START NUM"
+    s32 total_num; // 0x394 "TOTAL NUM", capped by the set entry
     s32 pad_398[4];
-    s32 fallen;          // set once it has gone down (state 4/5): hits and death take the fallen motions
-    s32 drawn;           // render drew it this frame
-    s32 child_count;     // live children in child_ids
-    s32 spawned_count;   // children spawned so far (capped by total_num)
+    s32 fallen;        // set once it has gone down (state 4/5): hits and death take the fallen motions
+    s32 drawn;         // render drew it this frame
+    s32 child_count;   // live children in child_ids
+    s32 spawned_count; // children spawned so far (capped by total_num)
     u16 child_ids[6];
-    u16 next_child_id;   // entity id the next child gets
-    Vec attachment_points[2];  // model nodes 36 and 45 in view space; [1] is where children come out
-    Vec carry_origins[8];      // nodes sampled while it lands: where the CarryFly effects start
-    RenderFadeState fades[4];  // one per camera (render)
-    f32 height_offset;   // render draws the model this far above position
-    u32 replenish_state; // update_replenish's state
-    s32 pending_spawns;  // flies left to send out (spawn_child decrements it)
+    u16 next_child_id;        // entity id the next child gets
+    Vec attachment_points[2]; // model nodes 36 and 45 in view space; [1] is where children come out
+    Vec carry_origins[8];     // nodes sampled while it lands: where the CarryFly effects start
+    RenderFadeState fades[4]; // one per camera (render)
+    f32 height_offset;        // render draws the model this far above position
+    u32 replenish_state;      // update_replenish's state
+    s32 pending_spawns;       // flies left to send out (spawn_child decrements it)
     s32 replenish_timer;
     s32 replenish_count;    // flies per replenish (1, 2 once fallen)
     s32 replenish_interval; // frames between replenishes
-    s32 counter;         // state work variables
+    s32 counter;            // state work variables
+
     union {
-        s32 carry_release;  // appear: CarryFly index allowed to leave (their *arrived)
-        s32 emitted;        // initial emit: children sent out so far
-        s32 sound_timer;    // dying
+        s32 carry_release; // appear: CarryFly index allowed to leave (their *arrived)
+        s32 emitted;       // initial emit: children sent out so far
+        s32 sound_timer;   // dying
     };
+
     s32 step;
-    s32 descent_wave;    // appear: wobble of the drop
-    f32 sink_depth;      // dying: how far it has sunk into the ground
+    s32 descent_wave; // appear: wobble of the drop
+    f32 sink_depth;   // dying: how far it has sunk into the ground
 };
 
 LAYOUT_ASSERT(TObjEneBm3FlyNest_size, sizeof(TObjEneBm3FlyNest) == 0x4DC);

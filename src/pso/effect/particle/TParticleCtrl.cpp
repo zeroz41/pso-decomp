@@ -45,10 +45,11 @@ void TParticle::attach_model(NJS_OBJECT *model, NJS_TEXLIST *texlist, NJS_MOTION
     flags |= 0x200;
 }
 
-void TParticle::set_rotation(Angle3 *rotation) { copy_xyz(&rot_x, rotation); }
+void TParticle::set_rotation(Angle3 *rotation) {
+    copy_xyz(&rot_x, rotation);
+}
 
-TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime,
-                             s32 use_self)
+TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime, s32 use_self)
     : TObject(tl_07) {
     m_name = class_name;
     model = 0;
@@ -84,8 +85,8 @@ TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, 
     }
 }
 
-TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime,
-                             s32 use_self, u16 flags)
+TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime, s32 use_self,
+                             u16 flags)
     : TObject(tl_07) {
     m_name = class_name;
     model = 0;
@@ -121,8 +122,8 @@ TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, 
     }
 }
 
-TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, s32 oneshot, s32 delay,
-                             s32 lifetime, s32 use_self)
+TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime,
+                             s32 use_self)
     : TObject(tl_07) {
     m_name = class_name;
     model = 0;
@@ -158,8 +159,8 @@ TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, 
     }
 }
 
-TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, s32 oneshot, s32 delay,
-                             s32 lifetime, s32 use_self, u16 flags)
+TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime,
+                             s32 use_self, u16 flags)
     : TObject(tl_07) {
     m_name = class_name;
     model = 0;
@@ -197,9 +198,13 @@ TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, 
 
 TParticleCtrl::~TParticleCtrl() {}
 
-void TParticleCtrl::enable() { emit_flags |= 1; }
+void TParticleCtrl::enable() {
+    emit_flags |= 1;
+}
 
-void TParticleCtrl::clear_active_flag() { emit_flags &= ~1; }
+void TParticleCtrl::clear_active_flag() {
+    emit_flags &= ~1;
+}
 
 void TParticleCtrl::run_task() {
     s32 kind;
@@ -228,7 +233,8 @@ void TParticleCtrl::run_task() {
         emit_count = __fmadds(emitter_entry->emission_rate, emit_rate, emit_count);
     } else {
         emit_phase += (s32)(DEGREES_TO_ANGLE * emitter_entry->emission_frequency);
-        emit_count = __fmadds(emit_rate, emitter_entry->emission_rate * fabs_float(sin_table_lookup(emit_phase)), emit_count);
+        emit_count =
+            __fmadds(emit_rate, emitter_entry->emission_rate * fabs_float(sin_table_lookup(emit_phase)), emit_count);
     }
     if (camera_ctrl_instance != NULL && !(emit_flags & 0x40)) {
         if (is_split_screen()) {
@@ -257,8 +263,8 @@ void TParticleCtrl::run_task() {
         emit_count -= step;
         kind = emitter_entry->generator_kind;
         if (kind == 0) {
-            TParticle *q = create_ballistic_particle(
-                emitter_entry, &position, &direction, particle_parent, emit_flags, owner_id);
+            TParticle *q =
+                create_ballistic_particle(emitter_entry, &position, &direction, particle_parent, emit_flags, owner_id);
             if (q != NULL) {
                 q->set_draw_scale(scale_x, scale_y);
                 if (emit_flags & 0x100) {
@@ -280,8 +286,7 @@ void TParticleCtrl::run_task() {
             }
         } else if (emit_flags & 0x10) {
             if (kind == 1) {
-                p = create_orbit_particle(
-                    emitter_entry, &position, &direction, particle_parent, 0x10, owner_id);
+                p = create_orbit_particle(emitter_entry, &position, &direction, particle_parent, 0x10, owner_id);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
                     if (emit_flags & 0x100) {
@@ -302,8 +307,7 @@ void TParticleCtrl::run_task() {
                     }
                 }
             } else if (kind == 2) {
-                p = create_radial_particle(
-                    emitter_entry, &position, particle_parent, 0x10, owner_id);
+                p = create_radial_particle(emitter_entry, &position, particle_parent, 0x10, owner_id);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
                     if (emit_flags & 0x100) {
@@ -326,8 +330,7 @@ void TParticleCtrl::run_task() {
             }
         } else if (emit_flags & 0x80) {
             if (kind == 1) {
-                p = create_orbit_particle(
-                    emitter_entry, &position, &direction, particle_parent, 0x80, NO_ENTITY_ID);
+                p = create_orbit_particle(emitter_entry, &position, &direction, particle_parent, 0x80, NO_ENTITY_ID);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
                     if (emit_flags & 0x100) {
@@ -348,8 +351,7 @@ void TParticleCtrl::run_task() {
                     }
                 }
             } else if (kind == 2) {
-                p = create_radial_particle(
-                    emitter_entry, &position, particle_parent, 0x80, NO_ENTITY_ID);
+                p = create_radial_particle(emitter_entry, &position, particle_parent, 0x80, NO_ENTITY_ID);
                 if (p != NULL) {
                     p->set_draw_scale(scale_x, scale_y);
                     if (emit_flags & 0x100) {
@@ -422,7 +424,9 @@ void TParticleCtrl::set_owner_id(u16 id) {
     }
 }
 
-void TParticleCtrl::set_flags(u16 flags) { emit_flags |= flags; }
+void TParticleCtrl::set_flags(u16 flags) {
+    emit_flags |= flags;
+}
 
 void TParticleCtrl::set_direction(Angle3 *dir) {
     direction.x = dir->x;
@@ -579,7 +583,8 @@ TParticleCtrl *create_particle_controller_with_rotation(Vec *pos, Angle3 *dir, s
     return 0;
 }
 
-TParticleCtrl *create_timed_particle_emitter_with_angles(const Vec *pos, Angle3 *dir, s32 id, s32 delay, s32 duration, u16 flags) {
+TParticleCtrl *create_timed_particle_emitter_with_angles(const Vec *pos, Angle3 *dir, s32 id, s32 delay, s32 duration,
+                                                         u16 flags) {
     if (particle_pool_limit > id) {
         return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, delay, duration, 0, flags);
     }
@@ -612,7 +617,9 @@ TParticleCtrl *create_timed_particle_emitter_with_flags(const Vec *pos, s32 id, 
     return 0;
 }
 
-NJS_TEXLIST *TParticleCtrl::get_instance() { return texture_list; }
+NJS_TEXLIST *TParticleCtrl::get_instance() {
+    return texture_list;
+}
 
 NJS_OBJECT *TParticleCtrl::get_particle_model(s32 model) {
     if (model < 3) {

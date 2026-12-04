@@ -29,5 +29,4 @@ void *create_TObjCMHexTile(void *pos);
 
 void create_hex_tile_grid(void);
 
-
 #endif

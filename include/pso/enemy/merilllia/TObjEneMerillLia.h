@@ -12,9 +12,9 @@ struct MerillLiaBehaviorParams {
     f32 far_anim_speed;
     f32 near_move_speed;
     f32 near_anim_speed;
-    f32 kafun_value;       // TTecKafun::create's value for its pollen attack
+    f32 kafun_value; // TTecKafun::create's value for its pollen attack
     f32 retreat_speed;
-    s32 react_hp_percent;  // a hit at or below this share of its hp picks a reaction
+    s32 react_hp_percent; // a hit at or below this share of its hp picks a reaction
 };
 
 struct TObjEneMerillLia : public TObjEneBeastBase {
@@ -39,7 +39,7 @@ struct TObjEneMerillLia : public TObjEneBeastBase {
     virtual void run_attack_action();
     virtual void run_move_action();
     virtual void run_idle_action();
-    TObjEnemyColorFade fade;  // the fade-in of its first appearance (mode 13)
+    TObjEnemyColorFade fade; // the fade-in of its first appearance (mode 13)
     s32 get_clamped_level();
     void select_subtype();
     void start_burrow();
@@ -56,12 +56,12 @@ struct TObjEneMerillLia : public TObjEneBeastBase {
     void play_kafun_sound();
     void play_dig_sound();
     void spawn_ground_effect();
-    f32 retreat_chance;   // set param 0 - 0.2: odds a hit or a finished pollen attack starts a retreat
-    f32 kafun_chance;     // set param 2 - 0.2: odds a hit starts a pollen attack instead
-    f32 react_hp_ratio;   // react_hp_percent / 100
-    f32 notice_range;     // 100 + set param 4 (at least 15): search_target's reach
-    f32 retreat_speed;    // the retreat's backstep speed, far_move_speed while it is 0
-    s16 retreat_frames;   // 300 + set param 3: start_retreat's retreat_timer
+    f32 retreat_chance; // set param 0 - 0.2: odds a hit or a finished pollen attack starts a retreat
+    f32 kafun_chance;   // set param 2 - 0.2: odds a hit starts a pollen attack instead
+    f32 react_hp_ratio; // react_hp_percent / 100
+    f32 notice_range;   // 100 + set param 4 (at least 15): search_target's reach
+    f32 retreat_speed;  // the retreat's backstep speed, far_move_speed while it is 0
+    s16 retreat_frames; // 300 + set param 3: start_retreat's retreat_timer
     u8 pad_3DA[0x2];
 };
 

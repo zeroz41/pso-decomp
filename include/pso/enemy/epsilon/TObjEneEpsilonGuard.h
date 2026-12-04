@@ -16,23 +16,24 @@ class TObjEneEpsilonBody;
 // The guard's tuning values (epsilon_guard_movement_params, from the
 // shared handler table, entry 0x24).
 struct TObjEneEpsilonGuardParams {
-    f32 orbit_radius;        // around the body (set_orbit_destination)
-    f32 move_out_speed;      // state_move_out walks away from the body at this speed until orbit_radius + it
-    f32 orbit_speed;         // distance per frame along the orbit (state_orbit)
-    f32 attack_power;        // power of update_effect_attack's direct attack
+    f32 orbit_radius;   // around the body (set_orbit_destination)
+    f32 move_out_speed; // state_move_out walks away from the body at this speed until orbit_radius + it
+    f32 orbit_speed;    // distance per frame along the orbit (state_orbit)
+    f32 attack_power;   // power of update_effect_attack's direct attack
     u8 pad_10[0x8];
-    s32 attack_hold_frames;  // frames update_effect_attack holds the full-size effect
+    s32 attack_hold_frames; // frames update_effect_attack holds the full-size effect
 };
 
 struct TObjEneEpsilonGuard : public TObjEneEpsilon {
-    TObjEneEpsilonGuard(TObject *parent, TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos, s32 angle);
+    TObjEneEpsilonGuard(TObject *parent, TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos,
+                        s32 angle);
     virtual ~TObjEneEpsilonGuard();
     s32 test_flag_80();
     s32 is_following_body();
     void set_flag_2_and_clear_status();
     void state_fade_out(s32 msg);
     void state_move_out(s32 msg);
-    void calc_joint_position(Vec *out, s32 joint);  // world position of joint's origin
+    void calc_joint_position(Vec *out, s32 joint); // world position of joint's origin
     void update_guard_state();
     void update_effect_attack();
     void handle_event(s32);
@@ -49,12 +50,12 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     virtual void render();
     virtual void run_task();
     virtual void dispatch_action(u32 state, s32 msg);
-    s32 state_step;        // sub-step of the current state (orbit 0/1/2; 1 once the break is done)
-    s32 break_timer;       // frames counted in the break state
-    s32 orbit_angle;       // angle around the body handed to set_orbit_destination
-    s32 orbit_angle_step;  // added to orbit_angle each frame (state_orbit)
+    s32 state_step;            // sub-step of the current state (orbit 0/1/2; 1 once the break is done)
+    s32 break_timer;           // frames counted in the break state
+    s32 orbit_angle;           // angle around the body handed to set_orbit_destination
+    s32 orbit_angle_step;      // added to orbit_angle each frame (state_orbit)
     TParticleCtrl *emitter;    // queued for destruction with the guard
-    NJS_OBJECT *effect_model;        // BML model 3, drawn by render_guard_effect
+    NJS_OBJECT *effect_model;  // BML model 3, drawn by render_guard_effect
     NJS_MOTION *effect_motion; // BML motion 3
     s32 effect_step;           // sub-step of update_effect_attack (grow, hold, shrink)
     s32 effect_timer;          // frames the effect is held (update_effect_attack)
@@ -66,7 +67,8 @@ struct TObjEneEpsilonGuard : public TObjEneEpsilon {
     u16 body_id;               // entity id of the TObjEneEpsilonBody that spawned it
     u8 pad_472[0x4A];
     TObjEnemyColorFade fade;
-    static TObjEneEpsilonGuard *create(TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos, s32 angle);
+    static TObjEneEpsilonGuard *create(TObjEneEpsilonBody *body, s32 entity_id, s32 set_index, const Vec *pos,
+                                       s32 angle);
     void init_model_and_state();
     static TFontSmallTask *create_damage_font(const Vec *pos, s32 color, s32 life, s32 damage);
     s32 is_guard_active();

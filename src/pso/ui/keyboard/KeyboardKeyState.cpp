@@ -51,6 +51,7 @@ void KeyboardKeyState::reset_state() {
         reset_port_if_connected(i);
     }
 }
+
 #pragma pop
 
 void KeyboardKeyState::reset_port_if_connected(u8 chan) {
@@ -216,6 +217,7 @@ s32 KeyboardKeyState::is_shift_held() {
     }
     return 0;
 }
+
 #pragma push
 #pragma bool off
 
@@ -237,11 +239,13 @@ s32 KeyboardKeyState::is_control_held() {
     if (hardware_keyboard_state.get_key_state() == 0) {
         return 0;
     }
-    if ((hardware_keyboard_state.get_key_state() == 2) || (hardware_keyboard_state.get_key_state() == 4) || (hardware_keyboard_state.get_key_state() == 3)) {
+    if ((hardware_keyboard_state.get_key_state() == 2) || (hardware_keyboard_state.get_key_state() == 4) ||
+        (hardware_keyboard_state.get_key_state() == 3)) {
         return 0;
     }
     return is_key_pressed(0x5B) != 0;
 }
+
 #pragma pop
 
 s32 KeyboardKeyState::check_input_ready() {
@@ -308,13 +312,35 @@ s32 KeyboardKeyState::append_char(s8 port_index) {
     port = port_index;
     return 1;
 }
-void TWindowKeyBoardBase::set_flag62_bit8() { request_flags |= 0x8; }
-int TWindowKeyBoardBase::is_confirmed() { return state_flags & 0x1; }
-int TWindowKeyBoardBase::is_cancelled() { return (state_flags >> 5) & 0x1; }
-void TWindowKeyBoardBase::set_flag62_bit2() { request_flags |= 0x2; }
-int TWindowKeyBoardHard::is_key_held() { return (input_flags >> 8) & 0x1; }
-void TWindowKeyBoardHard::clear_flag60_bit200() { input_flags &= 0xfffffdff; }
-void TWindowKeyBoardHard::set_flag60_bit200() { input_flags |= 0x200; }
-void load_keyboard_resources(void) {  }
 
-void free_keyboard_resources(void) {  }
+void TWindowKeyBoardBase::set_flag62_bit8() {
+    request_flags |= 0x8;
+}
+
+int TWindowKeyBoardBase::is_confirmed() {
+    return state_flags & 0x1;
+}
+
+int TWindowKeyBoardBase::is_cancelled() {
+    return (state_flags >> 5) & 0x1;
+}
+
+void TWindowKeyBoardBase::set_flag62_bit2() {
+    request_flags |= 0x2;
+}
+
+int TWindowKeyBoardHard::is_key_held() {
+    return (input_flags >> 8) & 0x1;
+}
+
+void TWindowKeyBoardHard::clear_flag60_bit200() {
+    input_flags &= 0xfffffdff;
+}
+
+void TWindowKeyBoardHard::set_flag60_bit200() {
+    input_flags |= 0x200;
+}
+
+void load_keyboard_resources(void) {}
+
+void free_keyboard_resources(void) {}

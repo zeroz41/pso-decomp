@@ -41,18 +41,15 @@
 #include "pso/object/TDeadSpot.h"
 #include "pso/object/base/EntityId.h"
 
-
 TObjMotionAction balclaw_claw_actions[7] = {
-    {MOTION_MODE_LOOP, 0, 15, 1.0f, 0},
-    {MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 11, 0.7f, 0x8},
-    {MOTION_MODE_ONCE, 0, 12, 0.5f, 0x10},
-    {MOTION_MODE_LOOP, 0, 13, 0.7f, 0x1},
-    {MOTION_MODE_LOOP, 0, 14, 0.7f, 0x1},
+    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0 },    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x4 }, { MOTION_MODE_CHAIN, 0, 11, 0.7f, 0x8 },
+    { MOTION_MODE_ONCE, 0, 12, 0.5f, 0x10 }, { MOTION_MODE_LOOP, 0, 13, 0.7f, 0x1 },
+    { MOTION_MODE_LOOP, 0, 14, 0.7f, 0x1 },
 };
-EnemyMoveParams balclaw_claw_movement = {150.0f, 0.5555555f, 0x400, {0x1E0000, 0, 1, 0}};
-CollisionBody bal_claw_claw_collision_body_template = {{0.0f, 18.0f, 0.0f}, 5.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f};
+EnemyMoveParams balclaw_claw_movement = { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } };
+CollisionBody bal_claw_claw_collision_body_template = { { 0.0f, 18.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003,
+                                                        { 0.0f, 0.0f, 0.0f },  0.0f };
 
 player_stats *balclaw_claw_base_params[1];
 AttackParams *balclaw_claw_attack_params[1];
@@ -98,7 +95,8 @@ void TObjEneBalClawClaw::init() {
     init_collision_body_parts(this, &bal_claw_claw_collision_body_template, 1);
     this->variant = 0;
     this->movementParameters = &balclaw_claw_movement;
-    this->bind_enemy_combat_stats(balclaw_claw_base_params[0], balclaw_claw_attack_params[0], balclaw_claw_resistance_params[0]);
+    this->bind_enemy_combat_stats(balclaw_claw_base_params[0], balclaw_claw_attack_params[0],
+                                  balclaw_claw_resistance_params[0]);
     this->load_params();
     this->requested_action = 0;
     this->set_animation(this->requested_action);
@@ -130,7 +128,8 @@ void *TObjEneBalClawClaw::create(EnemyPlacement *set_data) {
     return new TObjEneBalClawClaw(control, set_data);
 }
 
-TObjEneBalClawClaw *TObjEneBalClawClaw::create_from_body(TObjEneBalClawBody *body, u16 id, s32 index, const Vec *pos, s32 rot_y, s32 hp) {
+TObjEneBalClawClaw *TObjEneBalClawClaw::create_from_body(TObjEneBalClawBody *body, u16 id, s32 index, const Vec *pos,
+                                                         s32 rot_y, s32 hp) {
     TObjControl *control = new TObjControl(tl_04);
     return new TObjEneBalClawClaw(control, body, id, index, pos, rot_y, hp);
 }
@@ -294,8 +293,7 @@ void TObjEneBalClawClaw::update_attack_distance_state() {
     }
 }
 
-void TObjEneBalClawClaw::run_demo_task() {
-}
+void TObjEneBalClawClaw::run_demo_task() {}
 
 void TObjEneBalClawClaw::update_chase() {
     switch (state) {
@@ -617,8 +615,7 @@ void TObjEneBalClawClaw::update_return_home() {
     case 1:
         velocity.y = 0.0f;
         VecCopy(&move_origin, &body_center);
-        calc_velocity_toward_destination(this, move_origin, move_destination,
-                                         movementParameters->move_speed);
+        calc_velocity_toward_destination(this, move_origin, move_destination, movementParameters->move_speed);
         turn_toward_direction(movementParameters->turn_speed, &velocity);
         move_with_wall_slide(this);
         advance_animation();
@@ -631,11 +628,9 @@ void TObjEneBalClawClaw::reset_active_state() {
     update_if_active(0);
 }
 
-void TObjEneBalClawClaw::run_idle_action() {
-}
+void TObjEneBalClawClaw::run_idle_action() {}
 
-void TObjEneBalClawClaw::load_params() {
-}
+void TObjEneBalClawClaw::load_params() {}
 
 void TObjEneBalClawClaw::attach() {
     set_actor_flags(0x04040000);
@@ -721,8 +716,7 @@ void TObjEneBalClawClaw::load_resources() {
     BmlModelEntry *models;
     models = balclaw_bml_resource->models;
     TObjNpcEnemy::register_animated_chunk(0x14, models[2].model, models[2].texlist, &binding,
-                            bal_claw_claw_collision_body_template.radius, 15.0f);
+                                          bal_claw_claw_collision_body_template.radius, 15.0f);
 }
 
-void TObjEneBalClawClaw::free_resources() {
-}
+void TObjEneBalClawClaw::free_resources() {}

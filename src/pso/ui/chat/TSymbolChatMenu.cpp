@@ -16,9 +16,9 @@
 
 TSymbolChatMenu::TSymbolChatMenu(TObject *parent) : TObject(parent) {
     // preset_list_pos: where the list of the 12 symbol chat presets opens.
-    static const NJS_POINT2 preset_list_pos = {30.0f, 314.0f};
-    static const NJS_POINT2 symbol_chat_menu_position = {250.0f, 314.0f};
-    static const NJS_POINT2 symbol_chat_menu_size = {168.0f, 120.0f};
+    static const NJS_POINT2 preset_list_pos = { 30.0f, 314.0f };
+    static const NJS_POINT2 symbol_chat_menu_position = { 250.0f, 314.0f };
+    static const NJS_POINT2 symbol_chat_menu_size = { 168.0f, 120.0f };
     s32 i;
     u8 *text;
     SymbolChatPreset *symbol_chat_preset;
@@ -41,12 +41,18 @@ TSymbolChatMenu::TSymbolChatMenu(TObject *parent) : TObject(parent) {
 }
 
 TSymbolChatMenu::~TSymbolChatMenu() {
-    if (chat_symbol != NULL) { chat_symbol->close(); chat_symbol = NULL; }
-    if (preset_list != NULL) { preset_list->close(); preset_list = NULL; }
+    if (chat_symbol != NULL) {
+        chat_symbol->close();
+        chat_symbol = NULL;
+    }
+    if (preset_list != NULL) {
+        preset_list->close();
+        preset_list = NULL;
+    }
 }
 
 void TSymbolChatMenu::run_task() {
     chat_symbol->set_from_key(preset_list->get_selected_value());
 }
 
-void TSymbolChatMenu::render() {  }
+void TSymbolChatMenu::render() {}

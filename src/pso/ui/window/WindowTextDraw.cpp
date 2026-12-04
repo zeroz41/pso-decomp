@@ -95,8 +95,8 @@ s32 draw_window_text(f32 *pos, const char *s, s32 color, s32 mode, f32 width) {
             ok = 0;
             continue;
         }
-        glyph = ((s32 (*)(s32))map_char_to_font_code)(code);
-        adv = ((s32 (*)(s32))get_font_char_advance)(glyph);
+        glyph = ((s32(*)(s32))map_char_to_font_code)(code);
+        adv = ((s32(*)(s32))get_font_char_advance)(glyph);
         if (x + (f32)(u8)adv > text_draw_right_limit_x) {
             x = pos[0];
             y += 20.0f;
@@ -186,5 +186,7 @@ s32 draw_small_font_string_clipped(f32 *pos, const char *s, u32 color, f32 width
 }
 
 extern "C" {
-void TWindowKeyBoardBase::set_input_mode(s32 mode) { m_input_mode = mode; }
+void TWindowKeyBoardBase::set_input_mode(s32 mode) {
+    m_input_mode = mode;
+}
 }

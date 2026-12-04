@@ -30,7 +30,9 @@
 
 const char *TWindowSubComCardList::class_name = "TWindowSubComCardList";
 
-TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position, GuildCardEntry *cards, s32 card_count, s32 empty_message) : TWindowMenu(7, 4, position) {
+TWindowSubComCardList::TWindowSubComCardList(const NJS_POINT2 *position, GuildCardEntry *cards, s32 card_count,
+                                             s32 empty_message)
+    : TWindowMenu(7, 4, position) {
     s32 n;
     m_name = class_name;
     n = round_away_from_zero((f32)TWindowSubComCard::count_leading_active(cards, card_count) / 7.0f);
@@ -85,10 +87,7 @@ void TWindowSubComCardList::render() {
 
     ctx = this->get_draw_context();
     draw_window_frame(ctx);
-    draw_visible_window_entries(
-        this,
-        &this->entry_list,
-        ctx);
+    draw_visible_window_entries(this, &this->entry_list, ctx);
     this->render_selected_entry(ctx);
     this->draw_card_list_selection(ctx);
     if (this->heading != 0) {
@@ -104,7 +103,8 @@ TWindowSubComCardList *TWindowSubComCard::create_all_cards_list(const NJS_POINT2
     return new TWindowSubComCardList(position);
 }
 
-TWindowSubComCardList *TWindowSubComCard::create_card_list(const NJS_POINT2 *position, GuildCardEntry *cards, s32 count, s32 empty_message) {
+TWindowSubComCardList *TWindowSubComCard::create_card_list(const NJS_POINT2 *position, GuildCardEntry *cards, s32 count,
+                                                           s32 empty_message) {
     set_window_menu_rows(7);
     return new TWindowSubComCardList(position, cards, count, empty_message);
 }
@@ -148,18 +148,15 @@ void TWindowSubComCardList::refresh_page() {
 }
 
 void TWindowSubComCardList::draw_card_list_selection(WindowDrawContext *window_key_board_soft) {
-  s16 page_row;
-  u16 *array_entry;
-  if (!(actor_frame_tick & 0x10))
-  {
-    page_row = (this->get_selected_index()) - (storage->get_type() * 7);
-    if ((page_row >= 0) && (page_row < 7))
-    {
-      array_entry = (u16 *) this->get_array_entry((s32) page_row);
-      if ((*array_entry) & 1)
-      {
-        draw_selection_bar(window_key_board_soft, (TWindowLayoutRect *)array_entry, 1);
-      }
+    s16 page_row;
+    u16 *array_entry;
+    if (!(actor_frame_tick & 0x10)) {
+        page_row = (this->get_selected_index()) - (storage->get_type() * 7);
+        if ((page_row >= 0) && (page_row < 7)) {
+            array_entry = (u16 *)this->get_array_entry((s32)page_row);
+            if ((*array_entry) & 1) {
+                draw_selection_bar(window_key_board_soft, (TWindowLayoutRect *)array_entry, 1);
+            }
+        }
     }
-  }
 }

@@ -56,21 +56,22 @@ struct TQuestListOnline : public TShopWindowBase {
     static void ensure_online_quests_loaded();
     static u8 *get_quest_list_flag();
 };
-LAYOUT_ASSERT(QuestListOnlineSize, (sizeof(TQuestListOnline)==0x70));
-LAYOUT_ASSERT(QuestListOnline_state, (offsetof(TQuestListOnline,state)==0x20));
-LAYOUT_ASSERT(QuestListOnline_player, (offsetof(TQuestListOnline,player)==0x24));
-LAYOUT_ASSERT(QuestListOnline_cancelled_callback, (offsetof(TQuestListOnline,cancelled_callback)==0x28));
-LAYOUT_ASSERT(QuestListOnline_callback2c, (offsetof(TQuestListOnline,callback2c)==0x2C));
-LAYOUT_ASSERT(QuestListOnline_downloaded_callback, (offsetof(TQuestListOnline,downloaded_callback)==0x30));
-LAYOUT_ASSERT(QuestListOnline_download_failed_callback, (offsetof(TQuestListOnline,download_failed_callback)==0x34));
-LAYOUT_ASSERT(QuestListOnline_list_window, (offsetof(TQuestListOnline,list_window)==0x38));
-LAYOUT_ASSERT(QuestListOnline_description_window, (offsetof(TQuestListOnline,description_window)==0x3C));
-LAYOUT_ASSERT(QuestListOnline_info_window, (offsetof(TQuestListOnline,info_window)==0x40));
-LAYOUT_ASSERT(QuestListOnline_confirm_window, (offsetof(TQuestListOnline,confirm_window)==0x44));
-LAYOUT_ASSERT(QuestListOnline_selected_index, (offsetof(TQuestListOnline,selected_index)==0x48));
-LAYOUT_ASSERT(QuestListOnline_selected_entry, (offsetof(TQuestListOnline,selected_entry)==0x4C));
-LAYOUT_ASSERT(QuestListOnline_selection_stage, (offsetof(TQuestListOnline,selection_stage)==0x68));
-LAYOUT_ASSERT(QuestListOnline_sequence, (offsetof(TQuestListOnline,sequence)==0x6C));
+
+LAYOUT_ASSERT(QuestListOnlineSize, (sizeof(TQuestListOnline) == 0x70));
+LAYOUT_ASSERT(QuestListOnline_state, (offsetof(TQuestListOnline, state) == 0x20));
+LAYOUT_ASSERT(QuestListOnline_player, (offsetof(TQuestListOnline, player) == 0x24));
+LAYOUT_ASSERT(QuestListOnline_cancelled_callback, (offsetof(TQuestListOnline, cancelled_callback) == 0x28));
+LAYOUT_ASSERT(QuestListOnline_callback2c, (offsetof(TQuestListOnline, callback2c) == 0x2C));
+LAYOUT_ASSERT(QuestListOnline_downloaded_callback, (offsetof(TQuestListOnline, downloaded_callback) == 0x30));
+LAYOUT_ASSERT(QuestListOnline_download_failed_callback, (offsetof(TQuestListOnline, download_failed_callback) == 0x34));
+LAYOUT_ASSERT(QuestListOnline_list_window, (offsetof(TQuestListOnline, list_window) == 0x38));
+LAYOUT_ASSERT(QuestListOnline_description_window, (offsetof(TQuestListOnline, description_window) == 0x3C));
+LAYOUT_ASSERT(QuestListOnline_info_window, (offsetof(TQuestListOnline, info_window) == 0x40));
+LAYOUT_ASSERT(QuestListOnline_confirm_window, (offsetof(TQuestListOnline, confirm_window) == 0x44));
+LAYOUT_ASSERT(QuestListOnline_selected_index, (offsetof(TQuestListOnline, selected_index) == 0x48));
+LAYOUT_ASSERT(QuestListOnline_selected_entry, (offsetof(TQuestListOnline, selected_entry) == 0x4C));
+LAYOUT_ASSERT(QuestListOnline_selection_stage, (offsetof(TQuestListOnline, selection_stage) == 0x68));
+LAYOUT_ASSERT(QuestListOnline_sequence, (offsetof(TQuestListOnline, sequence) == 0x6C));
 extern TQuestListOnline *quest_list_online_instance;
 // The downloaded quest list's .bin once decompressed, and its size.
 extern u8 *online_quest_bin_data;

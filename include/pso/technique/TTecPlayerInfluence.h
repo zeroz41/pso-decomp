@@ -26,14 +26,14 @@ struct TTecPlayerInfluence : public TEffect {
     TechniqueContactList *find_support_technique_contact_for_target(TObjBase *player);
     TechniqueContactList *gather_player_contacts(TObjCollidable *target, CollisionBody *body, void *player);
     TechniqueContactList *gather_contacts_for_self(TObjBase *player);
-    f32 lifetime;  // tick_lifetime destroys it once age passes this
-    TechniqueParams params;  // calc_technique_parameters for the cast's level
+    f32 lifetime;           // tick_lifetime destroys it once age passes this
+    TechniqueParams params; // calc_technique_parameters for the cast's level
     s32 pad_A0;
     s16 level;
-    s16 band;  // get_technique_level_tier(level)
-    u16 sourceId;  // the caster's entity id, looked up again every frame
+    s16 band;     // get_technique_level_tier(level)
+    u16 sourceId; // the caster's entity id, looked up again every frame
     u8 pad_AA[0x2];
-    s32 show_effects;  // 0 for a local player that has its effects off
+    s32 show_effects; // 0 for a local player that has its effects off
     CollisionBody collisionBody;
     TObjCollidable *target;
     virtual void render();
@@ -42,6 +42,8 @@ struct TTecPlayerInfluence : public TEffect {
 
 LAYOUT_ASSERT(TTecPlayerInfluence_size, sizeof(TTecPlayerInfluence) == 0xE0);
 
-struct SupportEffectParticles { TParticleCtrl *w[3]; };
+struct SupportEffectParticles {
+    TParticleCtrl *w[3];
+};
 
 #endif

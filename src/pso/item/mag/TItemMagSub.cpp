@@ -33,13 +33,13 @@ extern const char item_mag_motion_path[20] = "itemmagmotion.dat";
 extern const char item_mag_edit_path[20] = "ItemMagEdit.prs";
 // MagStats::photon_blasts holds slot 0 in bits 0-2, slot 1 in bits 3-5 and
 // slot 2's rank in bits 6-7; photon_blast_flags has one bit per slot.
-extern const u8 photon_blast_masks[3] = {0x07, 0x38, 0xC0};
-extern const u8 photon_blast_slots[3] = {1, 2, 4};
+extern const u8 photon_blast_masks[3] = { 0x07, 0x38, 0xC0 };
+extern const u8 photon_blast_slots[3] = { 1, 2, 4 };
 f32 mag_sub_transition_frames = 10.0f;
 f32 item_mag_follow_scale = 0.6f;
 const char *TItemMagSub_name = "TItemMagSub";
-static const Vec mag_sub_special_pose_offset = {0.0f, 0.0f, 5.0f};
-static const Vec mag_sub_local_origin = {0.0f, 0.0f, 0.0f};
+static const Vec mag_sub_special_pose_offset = { 0.0f, 0.0f, 5.0f };
+static const Vec mag_sub_local_origin = { 0.0f, 0.0f, 0.0f };
 const char *TItemMagGrowEff_name = "TItemMagGrowEff";
 // The sub being drawn, and the index of the model node its draw callback
 // is at.
@@ -53,27 +53,48 @@ void mag_accumulate_drift(f32 *out, s32 *phase, f32 *amplitude, s32 *velocity, s
 // Inline in the original: the one kept copy follows its first caller,
 // ~TItemMagSub, and the class vtable comes out with it.
 
-u32 TItemMag::is_inactive() { return state & MAG_INACTIVE; }
+u32 TItemMag::is_inactive() {
+    return state & MAG_INACTIVE;
+}
 
-int MagNodeOscillationState::node_index() { return flags & 7; }
+int MagNodeOscillationState::node_index() {
+    return flags & 7;
+}
 
-int MagNodeOscillationState::uses_x() { return ((u8)flags >> 5) & 1; }
+int MagNodeOscillationState::uses_x() {
+    return ((u8)flags >> 5) & 1;
+}
 
-s32 MagNodeOscillationState::get_angle() { return DEGREES_TO_ANGLE * (f32)value; }
+s32 MagNodeOscillationState::get_angle() {
+    return DEGREES_TO_ANGLE * (f32)value;
+}
 
-int MagNodeOscillationState::uses_y() { return ((u8)flags >> 6) & 1; }
+int MagNodeOscillationState::uses_y() {
+    return ((u8)flags >> 6) & 1;
+}
 
-int MagNodeOscillationState::uses_z() { return ((u8)flags >> 7) & 1; }
+int MagNodeOscillationState::uses_z() {
+    return ((u8)flags >> 7) & 1;
+}
 
-void TItemMagSub::set_growth_flag() { set_flags(0x40); }
+void TItemMagSub::set_growth_flag() {
+    set_flags(0x40);
+}
 
-void TItemMagSub::clear_flags(u32 mask) { flags &= ~mask; }
+void TItemMagSub::clear_flags(u32 mask) {
+    flags &= ~mask;
+}
 
-void TItemMagSub::clear_growth_flag() { clear_flags(0x40); }
+void TItemMagSub::clear_growth_flag() {
+    clear_flags(0x40);
+}
 
-void TObject::disallow_rendering_shadows() { m_flags = (u16)(m_flags | 0x100); }
+void TObject::disallow_rendering_shadows() {
+    m_flags = (u16)(m_flags | 0x100);
+}
 
 #pragma fp_contract on
+
 TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(mag) {
     s32 i;
     m_name = TItemMagSub_name;
@@ -97,6 +118,7 @@ TItemMagSub::TItemMagSub(TObjPlayer *player, TItemMag *mag) : TItemHeapObject(ma
     disallow_rendering();
     disallow_rendering_shadows();
 }
+
 #pragma fp_contract reset
 
 void TItemMagSub::reset() {
@@ -151,6 +173,7 @@ void TItemMagSub::run_task() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TItemMagSub::update_follow() {
     Vec target;
     s32 i;
@@ -191,6 +214,7 @@ void TItemMagSub::update_follow() {
         oscillations[i].update();
     }
 }
+
 #pragma pop
 
 void TItemMagSub::update_transition() {
@@ -332,8 +356,7 @@ void TItemMagSub::apply_placement_matrix() {
     follow = motion;
     if (follow != NULL) {
         rotate_matrix_zyx(NULL, follow->base_rotation[0] + rotation_delta[0],
-                          follow->base_rotation[1] + rotation_delta[1],
-                          follow->base_rotation[2] + rotation_delta[2]);
+                          follow->base_rotation[1] + rotation_delta[1], follow->base_rotation[2] + rotation_delta[2]);
     }
     scale_matrix(NULL, owner_height_scale, owner_height_scale, owner_height_scale);
 }
@@ -356,11 +379,13 @@ void mag_accumulate_drift(f32 *out, s32 *phase, f32 *amplitude, s32 *velocity, s
 }
 
 #pragma fp_contract on
+
 void lerp_follow_anchor(Vec *target, Vec *anchor, f32 *t) {
     FUSED_ADD_TO(anchor->x, *t, (target->x - anchor->x));
     FUSED_ADD_TO(anchor->y, *t, (target->y - anchor->y));
     FUSED_ADD_TO(anchor->z, *t, (target->z - anchor->z));
 }
+
 #pragma fp_contract reset
 
 void accumulate_mag_axis_oscillation(f32 *out, s32 *phase, MagAxisOscillationParameters *axis) {

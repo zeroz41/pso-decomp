@@ -8,7 +8,7 @@ class TQuestBgmCtrl : public TObject {
 public:
     static void force_bgm(int index);
     static void defer_bgm(int index);
-    TQuestBgmCtrl(TObject* parent);
+    TQuestBgmCtrl(TObject *parent);
     virtual ~TQuestBgmCtrl();
     virtual void run_task();
 };

@@ -10,7 +10,7 @@ struct CsnFace {
     u16 vertex[3]; // indices into CsnModel::vertices
     u16 flags;     // surface attribute bits tested against the query mask
     Vec normal;
-    Vec center;    // centre and radius of the bounding circle
+    Vec center; // centre and radius of the bounding circle
     f32 radius;
 };
 

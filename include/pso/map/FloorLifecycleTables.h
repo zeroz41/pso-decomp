@@ -4,10 +4,11 @@
 #include "pso/map/FloorArea.h"
 
 typedef void (*FloorLifecycleCallback)();
+
 struct FloorLifecycleEntry {
     FloorLifecycleCallback initialize;
     FloorLifecycleCallback cleanup;
 };
 
-extern FloorLifecycleEntry* floor_lifecycle_callback_tables[AREA_COUNT];
+extern FloorLifecycleEntry *floor_lifecycle_callback_tables[AREA_COUNT];
 #endif

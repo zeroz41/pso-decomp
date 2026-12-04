@@ -16,7 +16,7 @@ struct TTecZarua : public TTecCircle {
     static void create_instance(TObjBase *source, Vec *pos, Vec *target, s32 level);
     static void create_instance(TObjBase *caster, Vec *pos, TargetCursorList *targets, s32 level);
     virtual void render();
-    s32 has_targets;  // set by the target-list constructor: run_task hits targets, not the area
+    s32 has_targets; // set by the target-list constructor: run_task hits targets, not the area
     TargetCursorList targets;
 };
 

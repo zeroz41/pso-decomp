@@ -24,6 +24,7 @@ public:
     u16 owner_id;             // entity id of the target the effect follows
     Vec position;             // the target's position at spawn
 };
+
 LAYOUT_ASSERT(TTecGrantsEffect_size, sizeof(TTecGrantsEffect) == 0x3C);
 
 #endif

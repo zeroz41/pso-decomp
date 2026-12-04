@@ -84,182 +84,131 @@ extern TLoadCtrlProgram *music_programs[];
 // The four .acx streams start_bgm_stream starts by index.
 // MusyX allocation hooks; init_adx_audio_system hands a copy to sndSetHooks (name inferred from that use).
 extern const SND_HOOKS snd_hooks = { musyx_malloc_hook, musyx_free_hook };
-const char *bgm_stream_files[] = {"bass.acx", "map1.acx", "map2.acx", "quest.acx", NULL};
+const char *bgm_stream_files[] = { "bass.acx", "map1.acx", "map2.acx", "quest.acx", NULL };
 
 // Area music: each program names its .afs archive and two passage lists (modes[0]/[1]).
 static UpdateMusicSequencerPassage forest_mode0_passages[6] = {
-    {0, 24, 4, 25, 1},
-    {4, 4, 4, 26, 2},
-    {8, 8, 4, 27, 3},
-    {12, 12, 4, 28, 4},
-    {16, 16, 4, 29, 5},
-    {20, 20, 4, 30, 0},
+    { 0, 24, 4, 25, 1 },  { 4, 4, 4, 26, 2 },   { 8, 8, 4, 27, 3 },
+    { 12, 12, 4, 28, 4 }, { 16, 16, 4, 29, 5 }, { 20, 20, 4, 30, 0 },
 };
 static UpdateMusicSequencerPassage forest_mode1_passages[6] = {
-    {31, 55, 4, 56, 1},
-    {35, 35, 4, 57, 2},
-    {39, 39, 4, 58, 3},
-    {43, 43, 4, 59, 4},
-    {47, 47, 4, 60, 5},
-    {51, 51, 4, 61, 0},
+    { 31, 55, 4, 56, 1 }, { 35, 35, 4, 57, 2 }, { 39, 39, 4, 58, 3 },
+    { 43, 43, 4, 59, 4 }, { 47, 47, 4, 60, 5 }, { 51, 51, 4, 61, 0 },
 };
-static TLoadCtrlProgram forest_music = {"slbgm_forest.afs", 6, 146, 242, {forest_mode0_passages, forest_mode1_passages}};
+static TLoadCtrlProgram forest_music = {
+    "slbgm_forest.afs", 6, 146, 242, { forest_mode0_passages, forest_mode1_passages }
+};
 
 static UpdateMusicSequencerPassage ancient_mode0_passages[6] = {
-    {0, 0, 4, 24, 1},
-    {4, 23, 4, 25, 2},
-    {8, 8, 2, 26, 3},
-    {10, 10, 4, 27, 4},
-    {14, 14, 5, 28, 5},
-    {19, 19, 4, 29, 1},
+    { 0, 0, 4, 24, 1 },   { 4, 23, 4, 25, 2 },  { 8, 8, 2, 26, 3 },
+    { 10, 10, 4, 27, 4 }, { 14, 14, 5, 28, 5 }, { 19, 19, 4, 29, 1 },
 };
 static UpdateMusicSequencerPassage ancient_mode1_passages[6] = {
-    {30, 49, 4, 50, 2},
-    {30, 49, 4, 50, 2},
-    {34, 34, 2, 51, 3},
-    {36, 36, 4, 52, 4},
-    {40, 40, 5, 53, 5},
-    {45, 45, 4, 54, 1},
+    { 30, 49, 4, 50, 2 }, { 30, 49, 4, 50, 2 }, { 34, 34, 2, 51, 3 },
+    { 36, 36, 4, 52, 4 }, { 40, 40, 5, 53, 5 }, { 45, 45, 4, 54, 1 },
 };
-static TLoadCtrlProgram ancient_music = {"slbgm_ancient.afs", 6, 184, 298, {ancient_mode0_passages, ancient_mode1_passages}};
+static TLoadCtrlProgram ancient_music = {
+    "slbgm_ancient.afs", 6, 184, 298, { ancient_mode0_passages, ancient_mode1_passages }
+};
 
 static UpdateMusicSequencerPassage dark_mode0_passages[2] = {
-    {0, 0, 2, -1, 1},
-    {2, 12, 10, -1, 1},
+    { 0, 0, 2, -1, 1 },
+    { 2, 12, 10, -1, 1 },
 };
 static UpdateMusicSequencerPassage dark_mode1_passages[2] = {
-    {13, 21, 8, -1, 0},
-    {13, 21, 8, -1, 0},
+    { 13, 21, 8, -1, 0 },
+    { 13, 21, 8, -1, 0 },
 };
-static TLoadCtrlProgram dark_music = {"slbgm_dark.afs", 2, 321, 268, {dark_mode0_passages, dark_mode1_passages}};
+static TLoadCtrlProgram dark_music = { "slbgm_dark.afs", 2, 321, 268, { dark_mode0_passages, dark_mode1_passages } };
 
 static UpdateMusicSequencerPassage cave_mode0_passages[6] = {
-    {0, 24, 4, 25, 1},
-    {4, 4, 4, 26, 2},
-    {8, 8, 4, 27, 3},
-    {12, 12, 4, 28, 4},
-    {16, 16, 4, 29, 5},
-    {20, 20, 4, 30, 0},
+    { 0, 24, 4, 25, 1 },  { 4, 4, 4, 26, 2 },   { 8, 8, 4, 27, 3 },
+    { 12, 12, 4, 28, 4 }, { 16, 16, 4, 29, 5 }, { 20, 20, 4, 30, 0 },
 };
 static UpdateMusicSequencerPassage cave_mode1_passages[6] = {
-    {31, 55, 4, 56, 1},
-    {35, 35, 4, 57, 2},
-    {39, 39, 4, 58, 3},
-    {43, 43, 4, 59, 4},
-    {47, 47, 4, 60, 5},
-    {51, 51, 4, 61, 0},
+    { 31, 55, 4, 56, 1 }, { 35, 35, 4, 57, 2 }, { 39, 39, 4, 58, 3 },
+    { 43, 43, 4, 59, 4 }, { 47, 47, 4, 60, 5 }, { 51, 51, 4, 61, 0 },
 };
-static TLoadCtrlProgram cave_music = {"slbgm_cave.afs", 6, 157, 260, {cave_mode0_passages, cave_mode1_passages}};
+static TLoadCtrlProgram cave_music = { "slbgm_cave.afs", 6, 157, 260, { cave_mode0_passages, cave_mode1_passages } };
 
 static UpdateMusicSequencerPassage machine_mode0_passages[5] = {
-    {0, 20, 4, 21, 1},
-    {4, 4, 4, 22, 2},
-    {8, 8, 4, 23, 3},
-    {12, 12, 4, 24, 4},
-    {16, 16, 4, 25, 0},
+    { 0, 20, 4, 21, 1 }, { 4, 4, 4, 22, 2 }, { 8, 8, 4, 23, 3 }, { 12, 12, 4, 24, 4 }, { 16, 16, 4, 25, 0 },
 };
 static UpdateMusicSequencerPassage machine_mode1_passages[5] = {
-    {26, 46, 4, 47, 1},
-    {30, 30, 4, 48, 2},
-    {34, 34, 4, 49, 3},
-    {38, 38, 4, 50, 4},
-    {42, 42, 4, 51, 0},
+    { 26, 46, 4, 47, 1 }, { 30, 30, 4, 48, 2 }, { 34, 34, 4, 49, 3 }, { 38, 38, 4, 50, 4 }, { 42, 42, 4, 51, 0 },
 };
-static TLoadCtrlProgram machine_music = {"slbgm_machine.afs", 5, 121, 206, {machine_mode0_passages, machine_mode1_passages}};
+static TLoadCtrlProgram machine_music = {
+    "slbgm_machine.afs", 5, 121, 206, { machine_mode0_passages, machine_mode1_passages }
+};
 
 static UpdateMusicSequencerPassage jungle_mode0_passages[7] = {
-    {7, 35, 4, 0, 1},
-    {11, 11, 4, 1, 2},
-    {15, 15, 4, 2, 3},
-    {19, 19, 4, 3, 4},
-    {23, 23, 4, 4, 5},
-    {27, 27, 4, 5, 6},
-    {31, 31, 4, 6, 0},
+    { 7, 35, 4, 0, 1 },  { 11, 11, 4, 1, 2 }, { 15, 15, 4, 2, 3 }, { 19, 19, 4, 3, 4 },
+    { 23, 23, 4, 4, 5 }, { 27, 27, 4, 5, 6 }, { 31, 31, 4, 6, 0 },
 };
 static UpdateMusicSequencerPassage jungle_mode1_passages[7] = {
-    {36, 64, 4, 65, 1},
-    {40, 40, 4, 66, 2},
-    {44, 44, 4, 67, 3},
-    {48, 48, 4, 68, 4},
-    {52, 52, 4, 69, 5},
-    {56, 56, 4, 70, 6},
-    {60, 60, 4, 71, 0},
+    { 36, 64, 4, 65, 1 }, { 40, 40, 4, 66, 2 }, { 44, 44, 4, 67, 3 }, { 48, 48, 4, 68, 4 },
+    { 52, 52, 4, 69, 5 }, { 56, 56, 4, 70, 6 }, { 60, 60, 4, 71, 0 },
 };
-static TLoadCtrlProgram jungle_music = {"slbgm_jungle.afs", 7, 156, 206, {jungle_mode0_passages, jungle_mode1_passages}};
+static TLoadCtrlProgram jungle_music = {
+    "slbgm_jungle.afs", 7, 156, 206, { jungle_mode0_passages, jungle_mode1_passages }
+};
 
 static UpdateMusicSequencerPassage seabed_mode0_passages[6] = {
-    {0, 0, 4, 27, 1},
-    {4, 26, 4, 28, 2},
-    {8, 8, 4, 29, 3},
-    {12, 12, 4, 30, 4},
-    {16, 16, 4, 31, 5},
-    {20, 20, 6, 32, 1},
+    { 0, 0, 4, 27, 1 },   { 4, 26, 4, 28, 2 },  { 8, 8, 4, 29, 3 },
+    { 12, 12, 4, 30, 4 }, { 16, 16, 4, 31, 5 }, { 20, 20, 6, 32, 1 },
 };
 static UpdateMusicSequencerPassage seabed_mode1_passages[6] = {
-    {33, 33, 4, 60, 1},
-    {37, 59, 4, 61, 2},
-    {41, 41, 4, 62, 3},
-    {45, 45, 4, 63, 4},
-    {49, 49, 4, 64, 5},
-    {53, 53, 6, 65, 1},
+    { 33, 33, 4, 60, 1 }, { 37, 59, 4, 61, 2 }, { 41, 41, 4, 62, 3 },
+    { 45, 45, 4, 63, 4 }, { 49, 49, 4, 64, 5 }, { 53, 53, 6, 65, 1 },
 };
-static TLoadCtrlProgram seabed_music = {"slbgm_seabed.afs", 6, 171, 206, {seabed_mode0_passages, seabed_mode1_passages}};
+static TLoadCtrlProgram seabed_music = {
+    "slbgm_seabed.afs", 6, 171, 206, { seabed_mode0_passages, seabed_mode1_passages }
+};
 
 static UpdateMusicSequencerPassage space_mode0_passages[8] = {
-    {0, 0, 4, 29, 1},
-    {4, 28, 4, 30, 2},
-    {8, 8, 2, 31, 3},
-    {10, 10, 4, 32, 4},
-    {14, 14, 2, 33, 5},
-    {16, 16, 4, 34, 6},
-    {20, 20, 4, 35, 7},
-    {24, 24, 4, 36, 1},
+    { 0, 0, 4, 29, 1 },   { 4, 28, 4, 30, 2 },  { 8, 8, 2, 31, 3 },   { 10, 10, 4, 32, 4 },
+    { 14, 14, 2, 33, 5 }, { 16, 16, 4, 34, 6 }, { 20, 20, 4, 35, 7 }, { 24, 24, 4, 36, 1 },
 };
 static UpdateMusicSequencerPassage space_mode1_passages[8] = {
-    {41, 65, 4, 66, 1},
-    {41, 65, 4, 66, 2},
-    {45, 45, 2, 67, 3},
-    {47, 47, 4, 68, 4},
-    {51, 51, 2, 69, 5},
-    {53, 53, 4, 70, 6},
-    {57, 57, 4, 71, 7},
-    {61, 61, 4, 72, 1},
+    { 41, 65, 4, 66, 1 }, { 41, 65, 4, 66, 2 }, { 45, 45, 2, 67, 3 }, { 47, 47, 4, 68, 4 },
+    { 51, 51, 2, 69, 5 }, { 53, 53, 4, 70, 6 }, { 57, 57, 4, 71, 7 }, { 61, 61, 4, 72, 1 },
 };
-static TLoadCtrlProgram space_music = {"slbgm_space.afs", 8, 192, 206, {space_mode0_passages, space_mode1_passages}};
+static TLoadCtrlProgram space_music = {
+    "slbgm_space.afs", 8, 192, 206, { space_mode0_passages, space_mode1_passages }
+};
 
 static UpdateMusicSequencerPassage ruin_mode0_passages[7] = {
-    {0, 22, 2, 23, 1},
-    {2, 2, 4, 24, 2},
-    {6, 6, 2, 25, 3},
-    {8, 8, 4, 26, 4},
-    {12, 12, 2, 27, 5},
-    {14, 14, 4, 28, 6},
-    {18, 18, 4, 29, 0},
+    { 0, 22, 2, 23, 1 },  { 2, 2, 4, 24, 2 },   { 6, 6, 2, 25, 3 },   { 8, 8, 4, 26, 4 },
+    { 12, 12, 2, 27, 5 }, { 14, 14, 4, 28, 6 }, { 18, 18, 4, 29, 0 },
 };
 static UpdateMusicSequencerPassage ruin_mode1_passages[7] = {
-    {30, 52, 2, 53, 1},
-    {32, 32, 4, 54, 2},
-    {36, 36, 2, 55, 3},
-    {38, 38, 4, 56, 4},
-    {42, 42, 2, 57, 5},
-    {44, 44, 4, 58, 6},
-    {48, 48, 4, 59, 0},
+    { 30, 52, 2, 53, 1 }, { 32, 32, 4, 54, 2 }, { 36, 36, 2, 55, 3 }, { 38, 38, 4, 56, 4 },
+    { 42, 42, 2, 57, 5 }, { 44, 44, 4, 58, 6 }, { 48, 48, 4, 59, 0 },
 };
-static TLoadCtrlProgram ruin_music = {"slbgm_ruin.afs", 7, 171, 206, {ruin_mode0_passages, ruin_mode1_passages}};
+static TLoadCtrlProgram ruin_music = { "slbgm_ruin.afs", 7, 171, 206, { ruin_mode0_passages, ruin_mode1_passages } };
 
 // The area music programs init_music_sequencer selects by index.
 TLoadCtrlProgram *music_programs[] = {
-    &forest_music, &cave_music, &machine_music, &ancient_music, &dark_music,
-    &jungle_music, &seabed_music, &ruin_music, &space_music,
+    &forest_music, &cave_music,   &machine_music, &ancient_music, &dark_music,
+    &jungle_music, &seabed_music, &ruin_music,    &space_music,
 };
-void adxt_error_callback_stub(s32, const char *) {  }
-void post_retrace_callback(u32 retrace_count) { run_sound_retrace(); }
+
+void adxt_error_callback_stub(s32, const char *) {}
+
+void post_retrace_callback(u32 retrace_count) {
+    run_sound_retrace();
+}
+
 void pre_retrace_callback(u32 retrace_count) {}
 
-void *musyx_malloc_hook(u32 size) { return xmalloc(size); }
+void *musyx_malloc_hook(u32 size) {
+    return xmalloc(size);
+}
 
 // musyx_free_hook and musyx_malloc_hook are the MusyX free/malloc hooks (snd_hooks, sndSetHooks).
-void musyx_free_hook(void *p) { xfree(p); }
+void musyx_free_hook(void *p) {
+    xfree(p);
+}
 
 #pragma push
 // snd_hooks is addressed by its own symbol here, not off a pooled .rodata base.
@@ -311,6 +260,7 @@ void init_adx_audio_system(void) {
     music_slot_entries[0][0] = 0;
     bgm_stream_active = 0;
 }
+
 #pragma pop
 
 void shutdown_buffers() {
@@ -417,7 +367,10 @@ void start_music_crossfade(s32 frames) {
     music_fade_step = music_fade_full_scale / (f32)frames;
 }
 
-void TLoadCtrl::step() { stop_audio_streams(); stop_cue_stream(); }
+void TLoadCtrl::step() {
+    stop_audio_streams();
+    stop_cue_stream();
+}
 
 void turn_off_bgm_p2(void) {
     adxt_pause(adxt_players[music_fade_slot_index], 1);
@@ -477,7 +430,8 @@ void update_music_sequencer(void) {
         music_sequencer_fade_state = 1;
         music_sequencer_timer = 600;
     }
-    if (music_slot_progress[music_fade_slot_index] < music_cue_threshold && get_stream_queued_count(adxt_players[0]) != 1) {
+    if (music_slot_progress[music_fade_slot_index] < music_cue_threshold &&
+        get_stream_queued_count(adxt_players[0]) != 1) {
         return;
     }
     passage = &music_program->modes[music_active_mode_index][music_sequencer_passage_index];
@@ -572,8 +526,7 @@ void start_bgm_stream(s32 index) {
         void *buf;
         TLoadCtrl::step();
         /* the original marks the stream busy while evaluating the call's arguments */
-        read_disc_file_sectors(bgm_stream_files[index],
-                               (bgm_stream_active = 1, buf = bgm_stream_buffers[0]));
+        read_disc_file_sectors(bgm_stream_files[index], (bgm_stream_active = 1, buf = bgm_stream_buffers[0]));
         ADXT_StartMemIdx(adxt_players[1], (u8 *)buf, 0);
         adxt_set_output_vol(adxt_players[1], get_music_base_gain());
         adxt_pause(adxt_players[1], 0);
@@ -610,9 +563,14 @@ void set_cue_stream_gain(s32 gain) {
         adxt_set_output_vol(adxt_players[2], value);
     }
 }
-void send_neg30() { set_and_notify(-30); }
 
-void set_and_notify_default() { set_and_notify(0); }
+void send_neg30() {
+    set_and_notify(-30);
+}
+
+void set_and_notify_default() {
+    set_and_notify(0);
+}
 
 u8 *get_current_slot_entry() {
     if (music_state == 1) {

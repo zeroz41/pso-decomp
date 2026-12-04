@@ -34,21 +34,25 @@ __declspec(section ".rodata") extern const char challenge_result_slower_time_for
 __declspec(section ".rodata") extern const char challenge_result_faster_time_format[];
 __declspec(section ".rodata") extern const char challenge_result_value_format[];
 __declspec(section ".rodata") extern const char challenge_result_changed_value_format[];
-__declspec(section ".data") f32 challenge_result_window_extent[2] = {270.0f, 256.0f};
+__declspec(section ".data") f32 challenge_result_window_extent[2] = { 270.0f, 256.0f };
 __declspec(section ".sdata2") extern const char challenge_result_rank_none[] = "";
 __declspec(section ".sdata2") extern const char challenge_result_rank_b[] = "B";
 __declspec(section ".sdata2") extern const char challenge_result_rank_a[] = "A";
 __declspec(section ".sdata2") extern const char challenge_result_rank_s[] = "S";
-__declspec(section ".data") const char* challenge_result_rank_labels[4] = {
-    challenge_result_rank_none, challenge_result_rank_b,
-    challenge_result_rank_a, challenge_result_rank_s
-};
+__declspec(section ".data")
+const char *challenge_result_rank_labels[4] = { challenge_result_rank_none, challenge_result_rank_b,
+                                                challenge_result_rank_a, challenge_result_rank_s };
 __declspec(section ".sdata2") extern const char challenge_result_newline[] = "\n";
 
-void TWindowMenu::disable_input() { menu_flags |= 0x40; }
+void TWindowMenu::disable_input() {
+    menu_flags |= 0x40;
+}
 }
 const char *TObjResultWin::class_name = TObjResultWin_class_name;
-int get_current_lobby_id(void) {  return current_lobby_id; }
+
+int get_current_lobby_id(void) {
+    return current_lobby_id;
+}
 
 void TObjResultWin::build_result_text() {
     char tmp[40];
@@ -96,10 +100,12 @@ void TObjResultWin::build_result_text() {
     strncat(m_text, challenge_result_newline, 2);
     if (resolve_challenge_record_set(-1) == 0) {
         n = get_message_text(87);
-        if (m_result.previous.award_name[0] == 0 || strncmp(m_result.previous.award_name, m_result.current.award_name, sizeof(m_result.previous.award_name)) == 0) {
+        if (m_result.previous.award_name[0] == 0 || strncmp(m_result.previous.award_name, m_result.current.award_name,
+                                                            sizeof(m_result.previous.award_name)) == 0) {
             sprintf(tmp, challenge_result_value_format, n, m_result.current.award_name);
         } else {
-            sprintf(tmp, challenge_result_changed_value_format, n, m_result.previous.award_name, m_result.current.award_name);
+            sprintf(tmp, challenge_result_changed_value_format, n, m_result.previous.award_name,
+                    m_result.current.award_name);
         }
         strncat(m_text, tmp, 48);
         strncat(m_text, challenge_result_newline, 2);
@@ -109,11 +115,13 @@ void TObjResultWin::build_result_text() {
         if (m_result.previous.rank == 0 || m_result.previous.rank == m_result.current.rank) {
             sprintf(tmp, challenge_result_value_format, n, challenge_result_rank_labels[m_result.current.rank]);
         } else {
-            sprintf(tmp, challenge_result_changed_value_format, n, challenge_result_rank_labels[m_result.previous.rank], challenge_result_rank_labels[m_result.current.rank]);
+            sprintf(tmp, challenge_result_changed_value_format, n, challenge_result_rank_labels[m_result.previous.rank],
+                    challenge_result_rank_labels[m_result.current.rank]);
         }
         strncat(m_text, tmp, 48);
     }
 }
+
 void TObjResultWin::run_task() {
     s32 countdown;
     if (m_window == NULL) {
@@ -126,8 +134,8 @@ void TObjResultWin::run_task() {
         if (countdown < 0) {
             m_countdown = 0;
         }
-        if ((s32) m_close_requested != 0) {
-            if ((s32) m_countdown == 0) {
+        if ((s32)m_close_requested != 0) {
+            if ((s32)m_countdown == 0) {
                 m_window->close();
                 queue_destruction();
             }
@@ -136,8 +144,10 @@ void TObjResultWin::run_task() {
         }
     }
 }
+
 void TObjResultWin::create_window() {
-    m_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(65)), (const f32 *)challenge_result_window_extent, 1);
+    m_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(65)),
+                                      (const f32 *)challenge_result_window_extent, 1);
     if (m_window != NULL) {
         if (TCameraCtrl::get_camera_id() == 4) {
             m_window->set_position_xy(0.75f, 0.75f);
@@ -146,8 +156,10 @@ void TObjResultWin::create_window() {
         m_window->set_depth(36999.0f);
     }
 }
+
 TObjResultWin::~TObjResultWin() {}
-TObjResultWin::TObjResultWin(TObject* parent, const ChallengeResultRecord* result) : TObject(parent) {
+
+TObjResultWin::TObjResultWin(TObject *parent, const ChallengeResultRecord *result) : TObject(parent) {
     m_name = class_name;
     m_window = 0;
     copy_challenge_result_record(&m_result, result);
@@ -155,16 +167,18 @@ TObjResultWin::TObjResultWin(TObject* parent, const ChallengeResultRecord* resul
     m_close_requested = 0;
     build_result_text();
 }
-ChallengeResultRecord* copy_challenge_result_record(ChallengeResultRecord* destination, const ChallengeResultRecord* source) {
-    ResultCopyRecord* d = (ResultCopyRecord*)destination;
-    const ResultCopyRecord* s = (const ResultCopyRecord*)source;
+
+ChallengeResultRecord *copy_challenge_result_record(ChallengeResultRecord *destination,
+                                                    const ChallengeResultRecord *source) {
+    ResultCopyRecord *d = (ResultCopyRecord *)destination;
+    const ResultCopyRecord *s = (const ResultCopyRecord *)source;
     d->summary = s->summary;
     d->previous = s->previous;
     d->current = s->current;
     return destination;
 }
 
-TObjResultWin* TObjResultWin::create(const ChallengeResultRecord* result) {
+TObjResultWin *TObjResultWin::create(const ChallengeResultRecord *result) {
     return new TObjResultWin(tl_07, result);
 }
 

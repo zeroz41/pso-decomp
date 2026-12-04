@@ -26,7 +26,6 @@ struct TWindowSubLog : public TObject {
 
 LAYOUT_ASSERT(TWindowSubLog_size, sizeof(TWindowSubLog) == 0x80);
 
-
 // --- C functions defined in TWindowSubLog.cpp ---
 // --- end of C functions
 

@@ -14,6 +14,7 @@ struct TChCrLoadAfsTextureReqArgs {
     s32 *completion_flags;
     s32 display_index;
 };
+
 LAYOUT_ASSERT(TChCrLoadAfsTextureReqArgs_size, sizeof(TChCrLoadAfsTextureReqArgs) == 0x10);
 
 struct TChCrLoadAfsTextureReq : public TObject {
@@ -50,6 +51,7 @@ struct TChCrLoadAfsTextureReq : public TObject {
 };
 
 LAYOUT_ASSERT(TChCrLoadAfsTextureReq_size, sizeof(TChCrLoadAfsTextureReq) == 0x194);
-TChCrLoadAfsTextureReq *create_ch_cr_load_afs_texture_req(TObject *parent, NJS_TEXLIST *textures, s32 *completion_flags, s32 display_index);
+TChCrLoadAfsTextureReq *create_ch_cr_load_afs_texture_req(TObject *parent, NJS_TEXLIST *textures, s32 *completion_flags,
+                                                          s32 display_index);
 
 #endif

@@ -43,20 +43,16 @@ extern const PhotonLaserParams photon_pilla_laser_packet = {
 };
 
 TObjMotionAction photon_pilla_action_table[2] = {
-    {MOTION_MODE_ONCE, 0, 3, 1.0f, 0},
-    {MOTION_MODE_LOOP, 0, 0xA, 1.0f, 0},
+    { MOTION_MODE_ONCE, 0, 3, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 0xA, 1.0f, 0 },
 };
 CollisionBody photon_pilla_collision_body = {
     { 0.0f, 0.0f, 0.0f }, 120.0f, 30.0f, 0, 0x8007, { 0.0f, 0.0f, 0.0f }, 0.0f
 };
 // Where spawn_laser places each of the six lasers around the summon, 300 up.
 Vec photon_pilla_laser_offset_table[6] = {
-    { 0.0f, 300.0f, 50.0f },
-    { 25.0f, 300.0f, 25.0f },
-    { 25.0f, 300.0f, -25.0f },
-    { 0.0f, 300.0f, -50.0f },
-    { -25.0f, 300.0f, -25.0f },
-    { 25.0f, 300.0f, 25.0f },
+    { 0.0f, 300.0f, 50.0f },  { 25.0f, 300.0f, 25.0f },   { 25.0f, 300.0f, -25.0f },
+    { 0.0f, 300.0f, -50.0f }, { -25.0f, 300.0f, -25.0f }, { 25.0f, 300.0f, 25.0f },
 };
 
 void create_pilla_photon_blast_model(void) {

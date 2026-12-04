@@ -8,16 +8,15 @@ const char *TItemReverseTechCtrl_name = "TItemReverseTechCtrl";
 extern ReverseTechCode reverse_tech_codes[3];
 
 s8 uraending_code_letters[12] = {
-    'u' - 'a', 'r' - 'a', 'a' - 'a', 'e' - 'a', 'n' - 'a', 'd' - 'a',
-    'i' - 'a', 'n' - 'a', 'g' - 'a',
+    'u' - 'a', 'r' - 'a', 'a' - 'a', 'e' - 'a', 'n' - 'a', 'd' - 'a', 'i' - 'a', 'n' - 'a', 'g' - 'a',
 };
 s8 gyakukaiten_code_letters[12] = {
     'g' - 'a', 'y' - 'a', 'a' - 'a', 'k' - 'a', 'u' - 'a', 'k' - 'a',
     'a' - 'a', 'i' - 'a', 't' - 'a', 'e' - 'a', 'n' - 'a',
 };
 s8 kousokukaiten_code_letters[16] = {
-    'k' - 'a', 'o' - 'a', 'u' - 'a', 's' - 'a', 'o' - 'a', 'k' - 'a',
-    'u' - 'a', 'k' - 'a', 'a' - 'a', 'i' - 'a', 't' - 'a', 'e' - 'a', 'n' - 'a',
+    'k' - 'a', 'o' - 'a', 'u' - 'a', 's' - 'a', 'o' - 'a', 'k' - 'a', 'u' - 'a',
+    'k' - 'a', 'a' - 'a', 'i' - 'a', 't' - 'a', 'e' - 'a', 'n' - 'a',
 };
 ReverseTechCode reverse_tech_codes[3] = {
     { uraending_code_letters, 9, activate_uraending_code },

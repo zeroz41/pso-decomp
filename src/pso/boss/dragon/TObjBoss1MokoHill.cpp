@@ -71,11 +71,11 @@ s16 dragon_trail_grid_u[11];
 s16 dragon_trail_grid_v[11];
 
 f32 rand_signed_unit(void) {
-    return 2.0f * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f);
+    return 2.0f * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f);
 }
 
 f32 random_range(f32 lo, f32 hi) {
-    return __fmadds(hi - lo, (1.0f / 32768.0f) * (f32) rand(), lo);
+    return __fmadds(hi - lo, (1.0f / 32768.0f) * (f32)rand(), lo);
 }
 
 f32 apply_velocity_scale(Vec *vector, f32 radius, f32 height) {
@@ -92,7 +92,7 @@ f32 apply_velocity_scale(Vec *vector, f32 radius, f32 height) {
         vector->y = 1.0f;
         vector->z = scale;
     } else {
-        angle = (s32) (32768.0f * (distance / radius));
+        angle = (s32)(32768.0f * (distance / radius));
         scale = height * (1.0f + cos_table_lookup(angle));
         s = sin_table_lookup(angle);
         vector->x *= s;
@@ -333,7 +333,8 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
         vtx += 2;
         for (strip_index = 0; strip_index < strip_count; strip_index++) {
             n = *poly++;
-            if (n < 0) n = -n;
+            if (n < 0)
+                n = -n;
             total += n;
         }
         dragon_trail_uvs = new TrailUV[total];
@@ -341,7 +342,8 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
         uv_strip = start;
         for (uv_strip_index = 0; uv_strip_index < strip_count; uv_strip_index++) {
             n = *uv_strip++;
-            if (n < 0) n = -n;
+            if (n < 0)
+                n = -n;
             for (j = 0; j < n; j++) {
                 // Six floats (position and normal) per vertex.
                 source = vtx + (u32)(*uv_strip * 6);
@@ -356,7 +358,8 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
     dragon_trail_raised_count = 0;
     vstart = vtx;
     for (count_index = 0; count_index < vertex_count; count_index++, vtx += 6) {
-        if (vtx[1] > 15.0f) dragon_trail_raised_count++;
+        if (vtx[1] > 15.0f)
+            dragon_trail_raised_count++;
     }
     dragon_trail_raised_vertices = new TrailRaisedVertex[dragon_trail_raised_count];
     e = dragon_trail_raised_vertices;
@@ -432,9 +435,7 @@ TObjBoss1MokoHill_SoloM::TObjBoss1MokoHill_SoloM(TObject *parent, Vec *position,
     no_hold = 0;
 }
 
-TObjBoss1MokoHill_SoloM::~TObjBoss1MokoHill_SoloM() {
-
-}
+TObjBoss1MokoHill_SoloM::~TObjBoss1MokoHill_SoloM() {}
 
 void TObjBoss1MokoHill_SoloM::stop() {
     active = 0;
@@ -444,9 +445,14 @@ void TObjBoss1MokoHill_SoloM::stop() {
     no_hold = 0;
 }
 
-void TObjBoss1MokoHill_SoloM::start() { active = 1; }
+void TObjBoss1MokoHill_SoloM::start() {
+    active = 1;
+}
 
-void TObjBoss1MokoHill_SoloM::start_without_hold() { start(); no_hold = 1; }
+void TObjBoss1MokoHill_SoloM::start_without_hold() {
+    start();
+    no_hold = 1;
+}
 
 s32 TObjBoss1MokoHill_SoloM::is_dragon_trail_damaging() {
     return height >= -10.0f;
@@ -540,8 +546,8 @@ void TObjBoss1MokoHill_SoloM::run_task() {
         }
     }
 }
-#pragma fp_contract reset
 
+#pragma fp_contract reset
 
 void TObjBoss1MokoHill_SoloM::render() {
     TrailRaisedVertex *p;
@@ -576,6 +582,7 @@ void TObjBoss1MokoHill_SoloM::render() {
 }
 
 #pragma fp_contract on
+
 TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) : TObject(parent) {
     m_name = TObjBoss1MokoHill_Solo::name;
     VecCopy(&position, get_source_position());
@@ -591,11 +598,10 @@ TObjBoss1MokoHill_Solo::TObjBoss1MokoHill_Solo(TObject *parent, s32 hold_time) :
     }
     this->hold_time = hold_time;
 }
+
 #pragma fp_contract reset
 
-TObjBoss1MokoHill_Solo::~TObjBoss1MokoHill_Solo() {
-
-}
+TObjBoss1MokoHill_Solo::~TObjBoss1MokoHill_Solo() {}
 
 Vec *TObjBoss1MokoHill_Solo::get_source_position() {
     return dragon_trail_position_source;

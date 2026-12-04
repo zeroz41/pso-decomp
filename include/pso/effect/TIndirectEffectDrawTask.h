@@ -19,8 +19,8 @@ struct IndirectDrawRecord {
     NJS_TEXLIST *texlist;
     NJS_OBJECT *model;
     u16 scene;
-    u8 effect_kind;  // indirect effect kind
-    u8 reserved;     // never set by the queueing code; copied with the record
+    u8 effect_kind; // indirect effect kind
+    u8 reserved;    // never set by the queueing code; copied with the record
 
     IndirectDrawRecord &operator=(IndirectDrawRecord &other);
 };
@@ -44,9 +44,10 @@ public:
     static void clear_instance_on_floor_free();
     static void clear_instance_on_floor_load();
 
-    IndirectDrawRecord *entries;  // 16 records, allocated by the constructor
+    IndirectDrawRecord *entries; // 16 records, allocated by the constructor
     s32 entry_count;
 };
+
 LAYOUT_ASSERT(TIndirectEffectDrawTask_size, sizeof(TIndirectEffectDrawTask) == 0x24);
 
 // The battle-control texts TPlayerBattleCtrl's constructor picks by language.

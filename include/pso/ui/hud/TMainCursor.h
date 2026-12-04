@@ -31,7 +31,7 @@ public:
 class CursorTarget {
 public:
     ActionPaletteTag palette_tag;
-    u16 entity_id;  // NO_ENTITY_ID when there is no target
+    u16 entity_id; // NO_ENTITY_ID when there is no target
     s16 target_id;
 
     CursorTarget();
@@ -93,7 +93,8 @@ struct TMainCursor : public TObject {
     void set_target_id(u8 target_id);
     void set_entity_id(u16 id);
     s32 is_unpickable_item_target();
-    static s32 try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner, LockOnNearestTarget *best);
+    static s32 try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner,
+                                        LockOnNearestTarget *best);
 };
 
 LAYOUT_ASSERT(TMainCursor_size, sizeof(TMainCursor) == 0x68);
@@ -129,6 +130,15 @@ void clear_marker_color(MarkerColor *marker);
 int get_empty_action_entry(void);
 NJS_OBJECT *get_target_cursor_model(void);
 
-struct TechniqueCursorParams { u8 pad0[8]; f32 reach; f32 apex_offset; u8 pad10[0x18 - 0x10]; s32 horizontal_angle; s32 vertical_angle; u8 pad20[2]; s8 cursor_type; };
+struct TechniqueCursorParams {
+    u8 pad0[8];
+    f32 reach;
+    f32 apex_offset;
+    u8 pad10[0x18 - 0x10];
+    s32 horizontal_angle;
+    s32 vertical_angle;
+    u8 pad20[2];
+    s8 cursor_type;
+};
 
 #endif

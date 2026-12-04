@@ -39,12 +39,12 @@ extern const PhotonConcentrateParams photon_golla_concentrate_packet = {
 };
 
 TObjMotionAction photon_blast_golla_params[2] = {
-    {MOTION_MODE_ONCE, 0, 4, 1.0f, 0},
-    {MOTION_MODE_LOOP, 0, 0xB, 1.0f, 0},
+    { MOTION_MODE_ONCE, 0, 4, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 0xB, 1.0f, 0 },
 };
 
 CollisionBody golla_collision_bodies[1] = {
-    {{0.0f, -30.0f, 0.0f}, 500.0f, 500.0f, 0, 0x18007, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, -30.0f, 0.0f }, 500.0f, 500.0f, 0, 0x18007, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 void create_golla_photon_blast_model(void) {
@@ -90,8 +90,14 @@ TPhotonGolla::TPhotonGolla(PhotonSummonParams *params) : TPhotonBlastSummon() {
     enter_scene();
     frame = 0;
     switch (get_current_floor_area()) {
-    case AREA_DRAGON: case AREA_DE_ROL_LE: case AREA_VOL_OPT: case AREA_DARK_FALZ:
-    case AREA_GAL_GRYPHON: case AREA_OLGA_FLOW: case AREA_BARBA_RAY: case AREA_GOL_DRAGON:
+    case AREA_DRAGON:
+    case AREA_DE_ROL_LE:
+    case AREA_VOL_OPT:
+    case AREA_DARK_FALZ:
+    case AREA_GAL_GRYPHON:
+    case AREA_OLGA_FLOW:
+    case AREA_BARBA_RAY:
+    case AREA_GOL_DRAGON:
         new TPhotonRainbow(this, &position, 1);
         break;
     default:
@@ -247,8 +253,7 @@ void TPhotonGolla::collect_hit_targets() {
                     pop_matrices(1);
                     vec3_dot(&direction, &left);
                     vec3_dot(&direction, &right);
-                    if (!(vec3_dot(&direction, &left) > 0.65f) ||
-                        !(vec3_dot(&direction, &right) > 0.65f)) {
+                    if (!(vec3_dot(&direction, &left) > 0.65f) || !(vec3_dot(&direction, &right) > 0.65f)) {
                         target = NULL;
                     }
                 } else {
@@ -265,6 +270,7 @@ void TPhotonGolla::collect_hit_targets() {
 
 #pragma push
 #pragma fp_contract on
+
 void TPhotonGolla::spawn_concentrate() {
     Vec target_pos;
     Vec local;
@@ -309,6 +315,7 @@ void TPhotonGolla::spawn_concentrate() {
     params.angle = angle;
     beam = new TPhotonConcentrate(&params, this, owner_id);
 }
+
 #pragma pop
 
 void TPhotonGolla::reset_material_color(u8 count) {

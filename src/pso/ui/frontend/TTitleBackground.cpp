@@ -17,15 +17,20 @@
 
 int lobby_global_flags;
 
-static const f32 ring_offsets[3][2] = {{-137.0f, -79.0f}, {137.0f, -79.0f}, {0.0f, 156.0f}};
-static const f32 ring_center[2] = {320.0f, 220.0f};
+static const f32 ring_offsets[3][2] = { { -137.0f, -79.0f }, { 137.0f, -79.0f }, { 0.0f, 156.0f } };
+static const f32 ring_center[2] = { 320.0f, 220.0f };
+
 void load_title_background_resources() {}
+
 void free_title_background_resources() {}
 
 void set_global_flags(s32 global_flags) {
     lobby_global_flags |= global_flags;
 }
-void clear_lobby_global_flags(void) { lobby_global_flags = 0; }
+
+void clear_lobby_global_flags(void) {
+    lobby_global_flags = 0;
+}
 
 void free_lobby_global_flags() {}
 
@@ -34,8 +39,7 @@ TTitleBackground::TTitleBackground(TTitleScene *scene) : TObject((TObject *)scen
     this->scene = scene;
 }
 
-TTitleBackground::~TTitleBackground() {
-}
+TTitleBackground::~TTitleBackground() {}
 
 void TTitleBackground::run_task() {
     frame++;
@@ -96,8 +100,10 @@ void TTitleBackground::draw_title_rings(f32 depth, s32 frame) {
     q.uw = 0.203125f;
     q.vh = 0.203125f;
     for (i = 0; i < ARRAY_COUNT(ring_offsets); i++) {
-        pos[0] = __fmadds(ring_offsets[i][1], sin_table_lookup(angle), __fnmsubs(ring_offsets[i][0], cos_table_lookup(angle), ring_center[0]));
-        pos[1] = __fmadds(ring_offsets[i][1], cos_table_lookup(angle), __fmadds(ring_offsets[i][0], sin_table_lookup(angle), ring_center[1]));
+        pos[0] = __fmadds(ring_offsets[i][1], sin_table_lookup(angle),
+                          __fnmsubs(ring_offsets[i][0], cos_table_lookup(angle), ring_center[0]));
+        pos[1] = __fmadds(ring_offsets[i][1], cos_table_lookup(angle),
+                          __fmadds(ring_offsets[i][0], sin_table_lookup(angle), ring_center[1]));
         q.z = -1.0f / (2.0f + depth);
         rotate_title_background_quad((u8 *)&q, (u8 *)pos, -angle * 2, 104.0f);
         draw_rotated_quad((f32 *)&q);
@@ -123,6 +129,7 @@ void TTitleBackground::rotate_title_background_quad(u8 *quad, u8 *center, s32 an
 
 #pragma push
 #pragma fp_contract on
+
 void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
     TitlePulseQuad q;
     f32 t;
@@ -149,4 +156,5 @@ void TTitleBackground::draw_title_background_pulse(f32 depth, s32 frame) {
         set_default_alpha_blend();
     }
 }
+
 #pragma pop

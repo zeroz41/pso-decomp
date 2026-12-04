@@ -10,15 +10,15 @@
 // shows one by building a TItemReverseTechBG from it.
 struct TItemReverseTechPicture {
     TItemReverseTechPicture();
-    s32 hold_time;  // frames at full alpha
-    s32 fade_time;  // frames of each fade, in and out
+    s32 hold_time; // frames at full alpha
+    s32 fade_time; // frames of each fade, in and out
     NJS_TEXLIST *texlist;
     s32 texture;
     f32 x;
     f32 y;
     f32 width;
     f32 height;
-    f32 u1;  // texture extent, 1.0 unless set
+    f32 u1; // texture extent, 1.0 unless set
     f32 v1;
     f32 depth;
 };
@@ -36,13 +36,14 @@ public:
     u32 alpha_step;
     NJS_TEXLIST *texlist;
     s32 texture;
-    u32 color;  // alpha << 24 | white
+    u32 color; // alpha << 24 | white
     QuadSpriteRect quad;
     f32 depth;
     s32 timer;
-    s32 state;  // 0 fade in, 1 hold, 2 fade out, 3 done
+    s32 state; // 0 fade in, 1 hold, 2 fade out, 3 done
     static const char *name;
 };
+
 LAYOUT_ASSERT(TItemReverseTechBGSize, sizeof(TItemReverseTechBG) == 0x64);
 
 #endif

@@ -6,7 +6,6 @@
 #include "pso/render/RenderFadeState.h"
 #include "pso/enemy/TObjEnemyColorFade.h"
 
-
 struct BmlResource;
 struct TObjEneRecon;
 
@@ -57,23 +56,23 @@ struct TObjEneRecobox : public TObjEneDD_ST {
     f32 get_recon_offset_max();
 
     TObjEnemyColorFade fade;
-    s32 mount_type;               // debug TYPE: 0 NORMAL, 1 BOTTOM (rotated 180 degrees), 2 SIDE (90 degrees)
-    s32 floor_flags;              // flags of the floor under the box (update_floor_probe); 0x4000 = reflective
-    Vec floor_point;              // that floor point: the reflection plane of render_trap_model_if_visible
+    s32 mount_type;  // debug TYPE: 0 NORMAL, 1 BOTTOM (rotated 180 degrees), 2 SIDE (90 degrees)
+    s32 floor_flags; // flags of the floor under the box (update_floor_probe); 0x4000 = reflective
+    Vec floor_point; // that floor point: the reflection plane of render_trap_model_if_visible
     u8 pad_3F0[0x4];
-    s32 recon_total;              // Recons it may spawn in all (30, capped by its set-data id range)
-    s32 recon_max;                // live Recons at once (debug "RECON MAX(Min:0 Max:6)")
+    s32 recon_total; // Recons it may spawn in all (30, capped by its set-data id range)
+    s32 recon_max;   // live Recons at once (debug "RECON MAX(Min:0 Max:6)")
     s32 pad_3FC[4];
-    u32 status_flags;             // bit 0 set while idle (state_idle), cleared on activation
-    s32 live_recons;              // Recons alive now (against recon_max)
-    s32 spawned_recons;           // Recons spawned so far (against recon_total)
-    u16 live_recon_ids[6];        // entity ids of the live Recons
-    u16 recon_id_slots[30];       // entity ids handed out by alloc_child_id, NO_ENTITY_ID free
+    u32 status_flags;       // bit 0 set while idle (state_idle), cleared on activation
+    s32 live_recons;        // Recons alive now (against recon_max)
+    s32 spawned_recons;     // Recons spawned so far (against recon_total)
+    u16 live_recon_ids[6];  // entity ids of the live Recons
+    u16 recon_id_slots[30]; // entity ids handed out by alloc_child_id, NO_ENTITY_ID free
     RenderFadeState fades[4];
-    f32 recon_offset_max;         // debug "RECON OFFSET MAX(+45.f)": added to each Recon's orbit height
-    f32 recon_rotate_rad;         // debug "RECON ROTATE RAD(+50.f)": added to each Recon's orbit radius, >= -30
-    s32 spawn_timer;              // frames since the last spawn (update_child_spawn)
-    s32 spawn_interval;           // frames between spawns (30)
+    f32 recon_offset_max; // debug "RECON OFFSET MAX(+45.f)": added to each Recon's orbit height
+    f32 recon_rotate_rad; // debug "RECON ROTATE RAD(+50.f)": added to each Recon's orbit radius, >= -30
+    s32 spawn_timer;      // frames since the last spawn (update_child_spawn)
+    s32 spawn_interval;   // frames between spawns (30)
     s32 pad_4E0[4];
     f32 pad_4f0;
 };

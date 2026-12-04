@@ -17,6 +17,7 @@ public:
     virtual ~TObjBoss8Piller();
     virtual void run_task();
     virtual void render();
+
 public:
     static void free_held_object();
     static void load_resource_descriptor();
@@ -24,9 +25,9 @@ public:
     Vec position;
     f32 frame;
     NJS_MOTION *motion;
-    u16 dragon_id;  // entity id; run_task passes that entity's pillar attack to TBoss8Dragon::apply_pillar_attack
+    u16 dragon_id; // entity id; run_task passes that entity's pillar attack to TBoss8Dragon::apply_pillar_attack
     static const char *class_name;
-    static BmlResource * shared_resource;
+    static BmlResource *shared_resource;
 };
 
 #endif

@@ -28,33 +28,28 @@ extern "C" {
 extern f32 slime_one_target_depth;
 extern u8 slime_one_target_depth_initialized;
 
-SlimeShapeMotion slime_one_motion_state_table[2] = {
-    {11, 12, 0.7f}, {6, 7, 0.8f}
-};
-SlimePairedMotion slime_one_paired_motions_target0[2] = {
-    {4, 5, 0, 1, 0.6f}, {4, 0, 0, 4, 0.6f}
-};
-SlimePairedMotion slime_one_paired_motions_target1[2] = {
-    {5, 5, 2, 1, 0.6f}, {5, 0, 2, 4, 0.6f}
-};
-__declspec(section ".data") SlimePairedMotion *slime_one_paired_motion_table[2] = {slime_one_paired_motions_target0, slime_one_paired_motions_target1};
-__declspec(section ".data") s32 slime_one_attack_target_id_table[2] = {4, 5};
+SlimeShapeMotion slime_one_motion_state_table[2] = { { 11, 12, 0.7f }, { 6, 7, 0.8f } };
+SlimePairedMotion slime_one_paired_motions_target0[2] = { { 4, 5, 0, 1, 0.6f }, { 4, 0, 0, 4, 0.6f } };
+SlimePairedMotion slime_one_paired_motions_target1[2] = { { 5, 5, 2, 1, 0.6f }, { 5, 0, 2, 4, 0.6f } };
+__declspec(section ".data") SlimePairedMotion *slime_one_paired_motion_table[2] = { slime_one_paired_motions_target0,
+                                                                                    slime_one_paired_motions_target1 };
+__declspec(section ".data") s32 slime_one_attack_target_id_table[2] = { 4, 5 };
 }
-__declspec(section ".data") s32 slime_one_part_texture_index_table[2] = {0, 2};
+__declspec(section ".data") s32 slime_one_part_texture_index_table[2] = { 0, 2 };
 extern "C" {
 f32 slime_one_target_depth;
 u8 slime_one_target_depth_initialized;
 f32 slime_one_animation_end_frame;
 s8 slime_one_animation_end_initialized;
 }
-void TObjEneRe4Bit::run_demo_task() {  }
 
-void TObjEneRe4Bit::render_demo() {  }
+void TObjEneRe4Bit::run_demo_task() {}
+
+void TObjEneRe4Bit::render_demo() {}
 
 extern "C" {
 
-SlimeAnimationState::SlimeAnimationState(TObjEneSlimeOne *owner)
-    : owner(owner), state(-1) {}
+SlimeAnimationState::SlimeAnimationState(TObjEneSlimeOne *owner) : owner(owner), state(-1) {}
 
 SlimeAnimationState::~SlimeAnimationState() {}
 
@@ -99,7 +94,6 @@ void SlimeAnimationState::set_state(s32 next_state) {
     frame = 0.0f;
 }
 
-
 s32 SlimeAnimationState::is_finished() {
     s32 state;
 
@@ -110,7 +104,7 @@ s32 SlimeAnimationState::is_finished() {
     if (state < 7) {
         return 0;
     }
-    if ((s8) slime_one_target_depth_initialized == 0) {
+    if ((s8)slime_one_target_depth_initialized == 0) {
         f32 tmp = frame_count;
         slime_one_target_depth_initialized = 1;
         slime_one_target_depth = tmp - 1.0f;
@@ -155,7 +149,8 @@ void SlimeAnimationState::draw(s32 deferred) {
         return;
     }
     if (state < 7) {
-        set_texture_list(get_bml_texlist(TObjEneSlimeOne::get_instance(), slime_one_part_texture_index_table[owner->get_attack_target()]));
+        set_texture_list(get_bml_texlist(TObjEneSlimeOne::get_instance(),
+                                         slime_one_part_texture_index_table[owner->get_attack_target()]));
         if (deferred != 0) {
             model_render_flags |= 0x400000;
             set_chunk_render_flags(1);
@@ -219,35 +214,45 @@ void SlimeAnimationState::draw(s32 deferred) {
     clear_motion_packed_rotation();
 }
 
-s16 TObjPlayer::get_attack_stage() { return attack_state.get_validated_attack_stage(); }
+s16 TObjPlayer::get_attack_stage() {
+    return attack_state.get_validated_attack_stage();
+}
 
-void TObjEneSlimeOne::clear_parent_slime() { parent_slime = NULL; }
+void TObjEneSlimeOne::clear_parent_slime() {
+    parent_slime = NULL;
+}
 
 int TObjEneSlimeOne::find_nearest_enemy_with_flag(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags = (s32) (this->actorFlags | 0x02000000);
+    this->actorFlags = (s32)(this->actorFlags | 0x02000000);
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags = (s32) (this->actorFlags & 0xFDFFFFFF);
+    this->actorFlags = (s32)(this->actorFlags & 0xFDFFFFFF);
     return static_cast<u16>(target_id);
 }
 
-int TObjEneSlimeOne::is_timer_active() { return (this->actorFlags >> 4) & 0x1; }
+int TObjEneSlimeOne::is_timer_active() {
+    return (this->actorFlags >> 4) & 0x1;
+}
 
 int TObjEneSlimeWaterBomb::find_nearest_enemy_masked(f32 range) {
     s32 target_id;
-    this->actorFlags = (s32) (this->actorFlags | 0x02000000);
+    this->actorFlags = (s32)(this->actorFlags | 0x02000000);
     target_id = find_nearest_hittable_enemy(this, NULL, range);
-    this->actorFlags = (s32) (this->actorFlags & 0xFDFFFFFF);
+    this->actorFlags = (s32)(this->actorFlags & 0xFDFFFFFF);
     return static_cast<u16>(target_id);
 }
 
-BmlResource *TObjEneSlimeOne::get_instance() { return slime_bml_resource; }
+BmlResource *TObjEneSlimeOne::get_instance() {
+    return slime_bml_resource;
+}
 
 s32 TObjEneSlimeOne::is_in_water_bomb_states() {
     return state == 11 || state == 12 || state == 13;
 }
 
-s32 TObjEneSlimeOne::get_attack_target() { return variant; }
+s32 TObjEneSlimeOne::get_attack_target() {
+    return variant;
+}
 }
 
 int TObjEneSlimeTailAttack::find_nearest_enemy_with_flag(f32 range) {

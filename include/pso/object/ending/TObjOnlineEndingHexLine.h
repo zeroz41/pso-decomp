@@ -25,6 +25,7 @@ public:
     virtual ~TObjOnlineEndingHexLine();
     virtual void render();
     virtual void run_task();
+
 public:
     EndingHexPoint points[32];
     f32 progress;

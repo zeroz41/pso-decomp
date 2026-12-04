@@ -9,7 +9,7 @@
 class TWindowLayoutNumber : public TWindowLayoutRect {
 public:
     f32 depth;
-    s32 color;  // ARGB the digits are drawn in (the record's colour word)
+    s32 color; // ARGB the digits are drawn in (the record's colour word)
     s32 value;
 
     TWindowLayoutNumber(ValueLayoutRecord *rec, s32 client);

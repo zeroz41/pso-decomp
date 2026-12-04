@@ -12,8 +12,8 @@ public:
     TOVS2(ObjectSetData *set_data, s32 index);
     virtual ~TOVS2();
     virtual void render();
-    TObjMapCsn *map_collision;  // the map-collision object TObjMapCsn::create made for it
-    s32 visible;  // the last update_object_view_visibility result
+    TObjMapCsn *map_collision; // the map-collision object TObjMapCsn::create made for it
+    s32 visible;               // the last update_object_view_visibility result
 };
 
 LAYOUT_ASSERT(TOVS2Size, sizeof(TOVS2) == 0xD0);

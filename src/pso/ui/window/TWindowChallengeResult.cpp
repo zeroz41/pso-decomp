@@ -12,28 +12,33 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "ArrayCount.h"
 
-
 const char *TWindowChallengeResult::class_name = "TWindowChallengeResult";
 
 extern const char challenge_time_limit_text[];
 
 ChallengeResultLayout challenge_result_window_layout = {
-    6, 1,
+    6,
+    1,
     {
-        {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-        {3, {233.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-        {3, {0.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-        {3, {233.0f, 20.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
-        {3, {0.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, NULL},
+        { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 233.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 0.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 233.0f, 20.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
+        { 3, { 0.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, NULL },
     },
-    {4, {233.0f, 40.0f}, 0.5f, 0xFFFFFFFF, 0, 0},
+    { 4, { 233.0f, 40.0f }, 0.5f, 0xFFFFFFFF, 0, 0 },
 };
 
 WindowDescriptor challenge_result_window_descriptor = {
-    {466.0f, 88.0f}, 50100.0f, &challenge_result_window_layout, 0x23,
+    { 466.0f, 88.0f },
+    50100.0f,
+    &challenge_result_window_layout,
+    0x23,
 };
 const char *challenge_result_labels[3] = {
-    "Team Name : ", "Clear Time : ", "Death : ",
+    "Team Name : ",
+    "Clear Time : ",
+    "Death : ",
 };
 
 // The capped clear time.

@@ -23,23 +23,25 @@
 
 // foie_emitter_rows_N: the particle parts entry N of
 // TTecFoie::emitter_bands spawns; the scale of part 20 grows with the band.
-static const TechniqueEmitterSourceRow foie_emitter_rows_0[1] = {{20, 2, 1.0f}};
-static const TechniqueEmitterSourceRow foie_emitter_rows_1[1] = {{20, 2, 1.2f}};
-static const TechniqueEmitterSourceRow foie_emitter_rows_2[1] = {{20, 2, 1.4f}};
-static const TechniqueEmitterSourceRow foie_emitter_rows_3[2] = {{20, 2, 1.6f}, {172, 1, 1.0f}};
-static const TechniqueEmitterSourceRow foie_emitter_rows_4[2] = {{20, 2, 1.8f}, {172, 1, 1.0f}};
+static const TechniqueEmitterSourceRow foie_emitter_rows_0[1] = { { 20, 2, 1.0f } };
+static const TechniqueEmitterSourceRow foie_emitter_rows_1[1] = { { 20, 2, 1.2f } };
+static const TechniqueEmitterSourceRow foie_emitter_rows_2[1] = { { 20, 2, 1.4f } };
+static const TechniqueEmitterSourceRow foie_emitter_rows_3[2] = { { 20, 2, 1.6f }, { 172, 1, 1.0f } };
+static const TechniqueEmitterSourceRow foie_emitter_rows_4[2] = { { 20, 2, 1.8f }, { 172, 1, 1.0f } };
 static const TechniqueEmitterSourceRow foie_emitter_rows_5[4] = {
-    {414, 0x1000, 1.0f}, {20, 2, 2.2f}, {172, 1, 1.0f}, {412, 2, 1.0f},
+    { 414, 0x1000, 1.0f },
+    { 20, 2, 2.2f },
+    { 172, 1, 1.0f },
+    { 412, 2, 1.0f },
 };
 const TechniqueEmitterSourceTable TTecFoie::emitter_bands[6] = {
-    {foie_emitter_rows_0, 1}, {foie_emitter_rows_1, 1}, {foie_emitter_rows_2, 1},
-    {foie_emitter_rows_3, 2}, {foie_emitter_rows_4, 2}, {foie_emitter_rows_5, 4},
+    { foie_emitter_rows_0, 1 }, { foie_emitter_rows_1, 1 }, { foie_emitter_rows_2, 1 },
+    { foie_emitter_rows_3, 2 }, { foie_emitter_rows_4, 2 }, { foie_emitter_rows_5, 4 },
 };
 const char *TTecFoie::name = "TTecFoie";
 
 // The facing form (create): flies along the y angle `angle`.
-TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level)
-    : TTecShot(source, pos, angle, level) {
+TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level) : TTecShot(source, pos, angle, level) {
     m_name = TTecFoie::name;
     if (this->source != NULL) {
         sourceId = this->source->get_entity_id();
@@ -50,8 +52,7 @@ TTecFoie::TTecFoie(TObjBase *source, Vec *pos, s32 angle, s32 level)
 }
 
 // The aimed form (create_ex): flies from `pos` towards `target`.
-TTecFoie::TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level)
-    : TTecShot(source, pos, target, level) {
+TTecFoie::TTecFoie(TObjBase *source, Vec *pos, Vec *target, s32 level) : TTecShot(source, pos, target, level) {
     if (this->source != NULL) {
         sourceId = this->source->get_entity_id();
     }
@@ -77,7 +78,7 @@ void TTecFoie::run_task() {
     dispatch_technique_contact(1);
 }
 
-void TTecFoie::render() {  }
+void TTecFoie::render() {}
 
 TTecFoie::~TTecFoie() {
     for (u32 i = 0; i < TTecFoie::emitter_bands[band].count; ++i) {
@@ -112,7 +113,8 @@ void TTecFoie::init_projectile_params() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_FOIE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_FOIE].base + tech_high_level_linear_power_table[TECHNIQUE_FOIE].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_FOIE].base +
+                             tech_high_level_linear_power_table[TECHNIQUE_FOIE].per_level * level);
     } else {
         params.power = params.power + (f32)(params.power_per_level * level);
         if (is_technique_ready()) {
@@ -124,44 +126,39 @@ void TTecFoie::init_projectile_params() {
 }
 
 void TTecFoie::create_particle_emitters() {
-  Angle3 fwd;
-  Angle3 rev;
-  u32 i;
-  s32 f;
-  fwd.x = angles[0];
-  fwd.y = 0;
-  fwd.z = angles[2];
-  spawn_directional_particle(&position, &fwd, 24);
-  emitters = new void *[TTecFoie::emitter_bands[band].count];
-  for (i = 0; i < TTecFoie::emitter_bands[band].count; i++)
-  {
-    const TechniqueEmitterSourceRow *b = &TTecFoie::emitter_bands[band].rows[i];
-    f = (b->flags & 0x1000) ? (0x2000) : (0);
-    if (TTecFoie::emitter_bands[band].rows[i].flags & 1)
-    {
-      rev.x = angles[0] + ANGLE_DEGREES(180);
-      rev.y = 0;
-      rev.z = angles[2];
-      emitters[i] = spawn_particle_effect_with_rotation(&position, &rev, TTecFoie::emitter_bands[band].rows[i].entry, f);
+    Angle3 fwd;
+    Angle3 rev;
+    u32 i;
+    s32 f;
+    fwd.x = angles[0];
+    fwd.y = 0;
+    fwd.z = angles[2];
+    spawn_directional_particle(&position, &fwd, 24);
+    emitters = new void *[TTecFoie::emitter_bands[band].count];
+    for (i = 0; i < TTecFoie::emitter_bands[band].count; i++) {
+        const TechniqueEmitterSourceRow *b = &TTecFoie::emitter_bands[band].rows[i];
+        f = (b->flags & 0x1000) ? (0x2000) : (0);
+        if (TTecFoie::emitter_bands[band].rows[i].flags & 1) {
+            rev.x = angles[0] + ANGLE_DEGREES(180);
+            rev.y = 0;
+            rev.z = angles[2];
+            emitters[i] =
+                spawn_particle_effect_with_rotation(&position, &rev, TTecFoie::emitter_bands[band].rows[i].entry, f);
+        } else if (TTecFoie::emitter_bands[band].rows[i].flags & 2) {
+            emitters[i] =
+                spawn_particle_effect_with_rotation(&position, &fwd, TTecFoie::emitter_bands[band].rows[i].entry, f);
+        } else {
+            emitters[i] = spawn_continuous_particle_effect_with_flags(&position, b->entry, f);
+        }
+        if (emitters[i] != 0) {
+            if (TTecFoie::emitter_bands[band].rows[i].flags & 0x20) {
+                attach_particle_model(static_cast<TParticleCtrl *>(emitters[i]), TParticleCtrl::get_particle_model(0),
+                                      technique_texture_list, 0, 1, 1.0f);
+            }
+            ((TParticleCtrl *)(emitters[i]))
+                ->set_scale(TTecFoie::emitter_bands[band].rows[i].scale, TTecFoie::emitter_bands[band].rows[i].scale);
+        }
     }
-    else
-      if (TTecFoie::emitter_bands[band].rows[i].flags & 2)
-    {
-      emitters[i] = spawn_particle_effect_with_rotation(&position, &fwd, TTecFoie::emitter_bands[band].rows[i].entry, f);
-    }
-    else
-    {
-      emitters[i] = spawn_continuous_particle_effect_with_flags(&position, b->entry, f);
-    }
-    if (emitters[i] != 0)
-    {
-      if (TTecFoie::emitter_bands[band].rows[i].flags & 0x20)
-      {
-        attach_particle_model(static_cast<TParticleCtrl *>(emitters[i]), TParticleCtrl::get_particle_model(0), technique_texture_list, 0, 1, 1.0f);
-      }
-      ((TParticleCtrl *)(emitters[i]))->set_scale(TTecFoie::emitter_bands[band].rows[i].scale, TTecFoie::emitter_bands[band].rows[i].scale);
-    }
-  }
 }
 
 void TTecFoie::play_foie_cast_sound() {

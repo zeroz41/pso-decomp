@@ -29,7 +29,6 @@ const char *dd_name = "TObjEneDD";
 const char *TObjEneDD_ST::name = "TObjEneDD_ST";
 #include "pso/map/CsnQuery.h"
 
-
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/enemy/epsilon/TObjEneEpsilon.h"
 #include "pso/npc/TargetPlayerLookup.h"
@@ -42,52 +41,35 @@ extern const f32 view_detail_near_depth = 155.0f;
 
 #include "pso/ui/keyboard/SystemBootInit.h"
 
-
 #include "pso/ui/TLevelSelect.h"
-
 
 #include "pso/render/BlobShadow.h"
 #include <ginja/MatrixStack.h>
 
-
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/model_render_state.h"
 
-
-
-
 #include "pso/object/base/TAttackCollider.h"
-
 
 #include <stddef.h>
 extern "C" {
 TAttackCollider *obj_ene_dd_instance;
 }
 
-
-
-
 #include <ginja/ChunkModelDraw.h>
 
 #include <ginja/MatrixVector.h>
 
-
 #include <ginja/DebugFont.h>
-
 
 #include <dolphin/mtx.h>
 
-
 TargetCandidate enemy_target_candidate_table[4];
-
 
 #include "pso/enemy/fly/TObjEneBm3Fly.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 
-
 #include "pso/player/PlayerCommands.h"
-
-
 
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
@@ -101,7 +83,6 @@ TargetCandidate enemy_target_candidate_table[4];
 #include "ArrayCount.h"
 #include "fused.h"
 
-
 s32 tick_period_counter(TObjEnemy *enemy, s32 *counter, s32 limit) {
     s32 count;
     count = *counter;
@@ -113,8 +94,9 @@ s32 tick_period_counter(TObjEnemy *enemy, s32 *counter, s32 limit) {
     return 0;
 }
 
-
-int TObjEneDD::get_enemy_count() {  return registered_enemy_count; }
+int TObjEneDD::get_enemy_count() {
+    return registered_enemy_count;
+}
 
 void TObjEneDD::create_instance() {
     obj_ene_dd_instance = new TAttackCollider(NULL, NULL);
@@ -202,7 +184,9 @@ void TObjEneDD::save_mode() {
     previous_mode = this->mode;
 }
 
-void TObjEneDD::set_next_mode(s32 v) { next_mode = v; }
+void TObjEneDD::set_next_mode(s32 v) {
+    next_mode = v;
+}
 
 BmlResource *load_enemy_bml_resource(BmlResourceDescriptor *descriptor) {
     return new BmlResource(1, descriptor, 0, 0, NULL);
@@ -210,6 +194,7 @@ BmlResource *load_enemy_bml_resource(BmlResourceDescriptor *descriptor) {
 
 #pragma push
 #pragma scheduling off
+
 void BmlResourceDescriptor::copy_from(const BmlResourceDescriptor &other) {
     archive_filename = other.archive_filename;
     model_filenames = other.model_filenames;
@@ -217,6 +202,7 @@ void BmlResourceDescriptor::copy_from(const BmlResourceDescriptor &other) {
     model_count = other.model_count;
     motion_count = other.motion_count;
 }
+
 #pragma pop
 
 BmlResource *load_enemy_bml_resource_named(BmlResourceDescriptor *descriptor, const char *archive_filename) {
@@ -259,25 +245,28 @@ s32 pack_debug_text_position(s32 x, s32 y) {
     return ((x + 19) << 16) | (y + 26);
 }
 
-int TObjEneDD::get_target_info() { return is_stored_target(this); }
+int TObjEneDD::get_target_info() {
+    return is_stored_target(this);
+}
 
 void TObjEneDD::init_common_from(TObjBase *source) {
     reset_state_fields();
     room = source->room;
     set_group = source->set_group;
-    rng.set_seed((int) (this->entity_id + area_random_seed));
+    rng.set_seed((int)(this->entity_id + area_random_seed));
 }
 
+void TObjEnemy::submit_default_cursor_candidate() {
+    submit_cursor_candidate(this, -1);
+}
 
-void TObjEnemy::submit_default_cursor_candidate() { submit_cursor_candidate(this, -1); }
+void TObjEneDD::enemy_death_stub() {}
 
-void TObjEneDD::enemy_death_stub() {  }
+void TObjEneDD::debug_effect_hook_scaled(s32 id, f32 scale) {}
 
-void TObjEneDD::debug_effect_hook_scaled(s32 id, f32 scale) {  }
+void TObjEneDD::debug_effect_hook(int id) {}
 
-void TObjEneDD::debug_effect_hook(int id) {  }
-
-void TObjEneDD::noop() {  }
+void TObjEneDD::noop() {}
 
 void TObjEneDD::clear_attack_receipts() {
     s32 i;
@@ -289,9 +278,14 @@ void TObjEneDD::clear_attack_receipts() {
     }
 }
 
-int TObjEneBm3Fly::was_hit_by_ranged() { return (this->hit_flags >> 1) & 0x1; }
+int TObjEneBm3Fly::was_hit_by_ranged() {
+    return (this->hit_flags >> 1) & 0x1;
+}
 
-void TObjEnemy::refresh_and_send_entity_flags() { refresh_lobby_state(); send_entity_set_flags(); }
+void TObjEnemy::refresh_and_send_entity_flags() {
+    refresh_lobby_state();
+    send_entity_set_flags();
+}
 
 u16 TObjEneDD::enemy_nearest_visible_player_sq(f32 range) {
     f32 d;
@@ -315,7 +309,6 @@ u16 TObjEneDD::enemy_nearest_visible_player_sq(f32 range) {
     }
     return result;
 }
-
 
 u16 TObjEneDD::enemy_find_nearest_player_in_range(f32 range) {
     return this->enemy_nearest_visible_player_sq(range * range);
@@ -462,8 +455,8 @@ void TObjEneDD::calc_shot_position(Vec *shot, f32 dx, f32 dz, f32 dist) {
     VecCopy(shot, &position);
 }
 
-
 #pragma fp_contract on
+
 void TObjEneDD::calc_wall_slide_destination(Vec *out, f32 dx, f32 dz, f32 dist) {
     CsnHit *n;
     Vec v;
@@ -494,6 +487,7 @@ void TObjEneDD::calc_wall_slide_destination(Vec *out, f32 dx, f32 dz, f32 dist) 
     }
     VecCopy(out, &this->position);
 }
+
 #pragma fp_contract reset
 
 void TObjEneDD::calc_wall_clamped_destination(Vec *out, f32 dx, f32 dz, f32 dist) {
@@ -618,10 +612,13 @@ int TObjEneDD::has_move_failures(s32 limit) {
     return failed;
 }
 
+void TObjEneDD_ST::set_active() {
+    active_flags = 1;
+}
 
-void TObjEneDD_ST::set_active() { active_flags = 1; }
-
-void TObjEneDD::clear_active_flags() { active_flags = 0; }
+void TObjEneDD::clear_active_flags() {
+    active_flags = 0;
+}
 
 void TObjEneDD::init_model(CollisionBody *bodies, s32 count) {
     init_collision_body_parts(this, bodies, count);
@@ -674,8 +671,7 @@ void TObjEneDD::transform_part_positions() {
     pop_matrix();
 }
 
-
-void TObjEneDD::update_body_colliders() {  }
+void TObjEneDD::update_body_colliders() {}
 
 void TObjEneDD::check_collisions() {
     this->update_body_colliders();
@@ -711,7 +707,6 @@ void update_collider_contact_by_height(CollisionBody *body, f32 height) {
     set_collider_contact_low(body);
 }
 
-
 s32 is_player_entity_id(u16 id) {
     return (u32)(id - FIRST_ENEMY_ID) >> 31U;
 }
@@ -742,7 +737,9 @@ s32 TObjChara::is_target_unobstructed(const Vec *from) {
     return 0;
 }
 
-s32 TObjEneDD::is_target_unobstructed_from(TObjChara *target) { return target->is_target_unobstructed(&this->body_center); }
+s32 TObjEneDD::is_target_unobstructed_from(TObjChara *target) {
+    return target->is_target_unobstructed(&this->body_center);
+}
 
 s32 TObjBase::is_alive() {
     int alive;
@@ -754,30 +751,38 @@ s32 TObjBase::is_alive() {
     return (u8)alive;
 }
 
-int is_target_ranger(TObjChara *target) { return (static_cast<TObjPlayer *>(target)->appearance.classFlags & CLASS_FLAG_RANGER) != 0; }
+int is_target_ranger(TObjChara *target) {
+    return (static_cast<TObjPlayer *>(target)->appearance.classFlags & CLASS_FLAG_RANGER) != 0;
+}
 
-int is_target_android(TObjChara *target) { return (static_cast<TObjPlayer *>(target)->appearance.classFlags & CLASS_FLAG_ANDROID) != 0; }
+int is_target_android(TObjChara *target) {
+    return (static_cast<TObjPlayer *>(target)->appearance.classFlags & CLASS_FLAG_ANDROID) != 0;
+}
 
-void TObjEneDD::setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *params, AreaAttackHistory *attack_history) {
+void TObjEneDD::setup_instance(TObjBase *owner, Vec *pos, DragonAttackParams *params,
+                               AreaAttackHistory *attack_history) {
     obj_ene_dd_instance->set_owner(owner);
     obj_ene_dd_instance->set_position_from(pos);
     obj_ene_dd_instance->bodies->radius = params->radius;
     obj_ene_dd_instance->bodies->flags = 0x9D03;
     if (params->radius > 100.0f) {
-        obj_ene_dd_instance->area_attack_deliver_direct(&params->contact, &params->attack, attack_history, params->radius);
+        obj_ene_dd_instance->area_attack_deliver_direct(&params->contact, &params->attack, attack_history,
+                                                        params->radius);
         return;
     }
     obj_ene_dd_instance->call_vt13_with_default(&params->contact, &params->attack, attack_history);
 }
 
-void TObjEneDD::setup(TObjBase *owner, Vec *pos, DragonAttackParams *params) { TObjEneDD::setup_instance(owner, pos, params, NULL); }
+void TObjEneDD::setup(TObjBase *owner, Vec *pos, DragonAttackParams *params) {
+    TObjEneDD::setup_instance(owner, pos, params, NULL);
+}
 
 void setup_attack_at_owner(TObjBase *owner, DragonAttackParams *params) {
     TObjEneDD::setup_instance(owner, &owner->position, params, NULL);
 }
 
 void TObjEneDD::emit_enemy_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params,
-                                   AreaAttackHistory *attack_history) {
+                                  AreaAttackHistory *attack_history) {
     obj_ene_dd_instance->set_owner(owner);
     obj_ene_dd_instance->set_position_from(pos);
     obj_ene_dd_instance->bodies->radius = params->radius;
@@ -801,32 +806,40 @@ void TObjEneDD::emit_effect_at_position(const DragonAttackParams *params) {
 }
 
 void TObjEneDD::inflict_confusion(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = {0x12, 1.0f};
+    DirectAttackPayload attack = { 0x12, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
 void TObjEneDD::inflict_poison(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = {0xF, 1.0f};
+    DirectAttackPayload attack = { 0xF, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
 void TObjEneDD::inflict_paralysis(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = {0x10, 1.0f};
+    DirectAttackPayload attack = { 0x10, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
 void TObjEneDD::inflict_slow(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = {0x11, 1.0f};
+    DirectAttackPayload attack = { 0x11, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
-void TObjEneDD::add_native_attribute() { add_target_attributes(1); }
+void TObjEneDD::add_native_attribute() {
+    add_target_attributes(1);
+}
 
-void TObjEneDD::add_altered_beast_attribute() { add_target_attributes(2); }
+void TObjEneDD::add_altered_beast_attribute() {
+    add_target_attributes(2);
+}
 
-void TObjEneDD::add_machine_attribute() { add_target_attributes(4); }
+void TObjEneDD::add_machine_attribute() {
+    add_target_attributes(4);
+}
 
-void TObjEneDD::add_dark_attribute() { add_target_attributes(8); }
+void TObjEneDD::add_dark_attribute() {
+    add_target_attributes(8);
+}
 
 void TObjEneDD::set_invulnerable() {
     s32 i;
@@ -861,13 +874,13 @@ void TObjEneDD::disable_body_collision() {
 void TObjEneDD::set_intangible() {
     this->set_invulnerable();
     this->disable_body_collision();
-    this->actorFlags = (s32) (this->actorFlags | 0x04040000);
+    this->actorFlags = (s32)(this->actorFlags | 0x04040000);
 }
 
 void TObjEneDD::clear_intangible() {
     this->clear_invulnerable();
     this->enable_body_collision();
-    this->actorFlags = (s32) (this->actorFlags & 0xFBFBFFFF);
+    this->actorFlags = (s32)(this->actorFlags & 0xFBFBFFFF);
 }
 
 void TObjEneDD::set_colliders_contact_high() {
@@ -897,23 +910,28 @@ f32 TObjEneDD::rand_range(f32 low, f32 high) {
 }
 
 s32 TObjEneDD::get_random_scaled() {
-    return (s32) (65535.0f * random_ratio());
+    return (s32)(65535.0f * random_ratio());
 }
 
 void TObjEneDD::initialize_enemy_state(s32 parameter) {
     set_param(parameter);
 }
 
-void forward_split_screen_view_matrix() { TCameraCtrl::apply_split_screen_view_matrix(); }
+void forward_split_screen_view_matrix() {
+    TCameraCtrl::apply_split_screen_view_matrix();
+}
 
-void forward_transform_to_view(const Vec *in, Vec *out) { TCameraCtrl::transform_to_view(in, out); }
+void forward_transform_to_view(const Vec *in, Vec *out) {
+    TCameraCtrl::transform_to_view(in, out);
+}
 
 void TObjEneDD::reset_hp(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats) {
     bind_enemy_combat_stats(base_stats, attack_stats, resistance_stats);
     referenceHp = hp;
 }
 
-void TObjEneDD::reload_stats_keep_hp_tp(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats) {
+void TObjEneDD::reload_stats_keep_hp_tp(player_stats *base_stats, AttackParams *attack_stats,
+                                        ActorParamBlock *resistance_stats) {
     s16 a = this->hpmax;
     s16 c = this->hp;
     s16 b = this->tpmax;
@@ -925,9 +943,13 @@ void TObjEneDD::reload_stats_keep_hp_tp(player_stats *base_stats, AttackParams *
     this->tp = d;
 }
 
-void TObjEneDD::update_secondary_light() { select_actor_lighting(this); }
+void TObjEneDD::update_secondary_light() {
+    select_actor_lighting(this);
+}
 
-void TObjEneDD::update_primary_light() { restore_scene_lighting(); }
+void TObjEneDD::update_primary_light() {
+    restore_scene_lighting();
+}
 
 void TObjEneDD::draw_oriented_shadow(const Vec *position, const Vec *normal, s32 angle, const Vec *scale) {
     s32 rot[3];
@@ -950,7 +972,9 @@ void TObjEneDD::draw_ground_shadow(const Vec *scale, s32 forceDraw) {
     TObjEnemy::draw_ground_shadow(scale, forceDraw);
 }
 
-void TObjEneDD::enable_model_depth_write() { model_render_flags = (model_render_flags & 0xfffffbff); }
+void TObjEneDD::enable_model_depth_write() {
+    model_render_flags = (model_render_flags & 0xfffffbff);
+}
 
 void TObjEneDD::render_minimap_dot() {
     if (!(this->actorFlags & 0x40800)) {
@@ -963,30 +987,41 @@ s32 is_online() {
 }
 
 s32 is_offline_game() {
-    return (u8) (get_main_phase() == MAIN_PHASE_OFFLINE_GAME);
+    return (u8)(get_main_phase() == MAIN_PHASE_OFFLINE_GAME);
 }
 
-int TObjEneDD::is_local_floor_leader() { return is_local_client_floor_leader(); }
+int TObjEneDD::is_local_floor_leader() {
+    return is_local_client_floor_leader();
+}
 
-int TObjEneDD::query_teammate_state() { return is_any_teammate_in_state(); }
+int TObjEneDD::query_teammate_state() {
+    return is_any_teammate_in_state();
+}
 
 void project_sound_origin_from_camera(const Vec *source, Vec *out, f32 distance) {
     f32 scale;
     VecCopy(out, source);
     subtract_vector(out, &camera_ctrl_instance->pos);
-    { f32 s = normalize_vector_safe(out); scale = s * distance; }
+    {
+        f32 s = normalize_vector_safe(out);
+        scale = s * distance;
+    }
     out->x *= scale;
     out->y *= scale;
     out->z *= scale;
     vec3_add_to(out, &camera_ctrl_instance->pos);
 }
 
-void TObjEneDD::get_target_state_b() { TObjPlayer::freeze_all_players(); }
+void TObjEneDD::get_target_state_b() {
+    TObjPlayer::freeze_all_players();
+}
 
-void TObjEneDD::release_cutscene_players() { release_players_from_cutscene(); }
+void TObjEneDD::release_cutscene_players() {
+    release_players_from_cutscene();
+}
 
 s32 TObjEneDD::check_v2_mode() {
-    if (((s32) enable_v2_features != 0) && ((s32) game_difficulty_selection == 3)) {
+    if (((s32)enable_v2_features != 0) && ((s32)game_difficulty_selection == 3)) {
         return 1;
     }
     return 0;
@@ -1011,8 +1046,10 @@ s32 TObjEneDD::clamp_frame_index(s32 frame) {
 
 void lappy_render_scale_stub(f32) {}
 
-void TObjEneDD::init_lights() { current_scene_light->debug_scene_light_hook(); init_light_stub(lbl_805D555C); }
-
+void TObjEneDD::init_lights() {
+    current_scene_light->debug_scene_light_hook();
+    init_light_stub(lbl_805D555C);
+}
 
 TObjEneDD_ST::TObjEneDD_ST(TObject *parent) : TObjEneDD(parent) {
     m_name = TObjEneDD_ST::name;
@@ -1024,14 +1061,12 @@ TObjEneDD_ST::TObjEneDD_ST(TObject *parent) : TObjEneDD(parent) {
 
 TObjEneDD_ST::~TObjEneDD_ST() {}
 
-
 void TObjEneDD_ST::update_velocity() {
     destination_direction.x = destination.x - position.x;
     destination_direction.y = 0.0f;
     destination_direction.z = destination.z - position.z;
     destination_distance = normalize_vector_xz(&destination_direction);
 }
-
 
 void TObjEneDD_ST::init_float_params() {
     destination.x = 0.0f;
@@ -1042,7 +1077,6 @@ void TObjEneDD_ST::init_float_params() {
     destination_direction.z = 0.0f;
     destination_distance = 0.0f;
 }
-
 
 void TObjEneDD_ST::enemy_set_target_id(u16 id) {
     this->target_id = id;
@@ -1079,7 +1113,9 @@ void TObjEneDD_ST::enemy_init_acquire_period(s32 period) {
     acquire_period = period;
 }
 
-s32 TObjEneDD_ST::acquire_target(f32 distance) { return select_nearest_target(distance); }
+s32 TObjEneDD_ST::acquire_target(f32 distance) {
+    return select_nearest_target(distance);
+}
 
 s32 TObjEneDD_ST::enemy_bind_or_clear_target(u16 id) {
     if (id != NO_ENTITY_ID) {
@@ -1105,7 +1141,6 @@ s32 TObjEneDD_ST::select_and_apply_target(f32 range) {
     }
     return enemy_bind_or_clear_target(target);
 }
-
 
 s32 TObjEneDD_ST::select_nearest_target(f32 distance) {
     u16 target = enemy_find_nearest_player_in_range(distance);
@@ -1136,7 +1171,9 @@ void TObjEneDD_ST::enemy_copy_target_destination() {
     }
 }
 
-void TObjEneDD_ST::set_target_destination(const Vec *position) { VecCopy(&this->destination, position); }
+void TObjEneDD_ST::set_target_destination(const Vec *position) {
+    VecCopy(&this->destination, position);
+}
 
 void TObjEneDD_ST::enemy_init_validate_period(s32 period) {
     validate_period = period;
@@ -1164,7 +1201,9 @@ s32 TObjEneDD_ST::validate_target() {
 }
 
 void TObjEneDD_ST::turn_toward_target_direction(s32 max_step) {
-    this->rotation.y = (s16) approach_angle_limited(this->rotation.y, (s32) (RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), max_step);
+    this->rotation.y = (s16)approach_angle_limited(
+        this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)),
+        max_step);
 }
 
 void TObjEneDD_ST::turn_and_calc_shot_destination(Vec *shot_pos, s32 iscale, f32 scale) {
@@ -1172,7 +1211,8 @@ void TObjEneDD_ST::turn_and_calc_shot_destination(Vec *shot_pos, s32 iscale, f32
 
     dist = scale;
     turn_toward_target_direction(iscale);
-    this->calc_shot_position(shot_pos, (f32)(sin_table_lookup(this->rotation.y)), (f32)(cos_table_lookup(this->rotation.y)), dist);
+    this->calc_shot_position(shot_pos, (f32)(sin_table_lookup(this->rotation.y)),
+                             (f32)(cos_table_lookup(this->rotation.y)), dist);
 }
 
 void TObjEneDD_ST::turn_and_calc_slide_destination(Vec *out, s32 max_step, f32 distance) {
@@ -1190,7 +1230,8 @@ void TObjEneDD_ST::turn_and_calc_clamped_destination(Vec *out, s32 max_step, f32
 
     dist = distance;
     turn_toward_target_direction(max_step);
-    calc_wall_clamped_destination(out, (f32)(sin_table_lookup(this->rotation.y)), (f32)((f32)cos_table_lookup(this->rotation.y)), (dist));
+    calc_wall_clamped_destination(out, (f32)(sin_table_lookup(this->rotation.y)),
+                                  (f32)((f32)cos_table_lookup(this->rotation.y)), (dist));
 }
 
 CsnHit *TObjEneDD_ST::enemy_turn_and_move_shot_step(s32 iscale, f32 scale) {
@@ -1204,7 +1245,6 @@ CsnHit *TObjEneDD_ST::enemy_turn_and_move_on_ground(s32 max_step, f32 currentSpe
     this->turn_and_calc_slide_destination(&dest, max_step, currentSpeed);
     return this->try_move_actor_xz_on_ground(&dest);
 }
-
 
 CsnHit *TObjEneDD_ST::enemy_turn_and_move_xz_slide(s32 max_step, f32 distance) {
     Vec dest;
@@ -1248,4 +1288,3 @@ s32 TObjEneDD_ST::enemy_has_live_target() {
     }
     return current_target->is_alive();
 }
-

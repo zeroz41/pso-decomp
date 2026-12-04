@@ -20,7 +20,9 @@ TItemWeaponStingTip::TItemWeaponStingTip(TObject *parent, u8 *item) : TItemWeapo
     rotation_z = 0;
 }
 
-void TItemWeaponStingTip::update_weapon() { advance_angle_wrap(&rotation_z, ANGLE_DEGREES(18)); }
+void TItemWeaponStingTip::update_weapon() {
+    advance_angle_wrap(&rotation_z, ANGLE_DEGREES(18));
+}
 
 void TItemWeaponStingTip::transform_model_node() {
     switch (get_model_node_counter()) {

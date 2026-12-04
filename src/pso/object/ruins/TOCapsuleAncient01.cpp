@@ -17,12 +17,11 @@
 
 const char *bm_fe_obj_o_capsule01_model_names[2] = { "fe_obj_o_capsule01.gj", NULL };
 const char *bm_fe_obj_o_capsule01_motion_names[1] = { NULL };
-BmlResourceDescriptor bm_fe_obj_o_capsule01_resource_descriptor = {
-    "bm_fe_obj_o_capsule01.bml", bm_fe_obj_o_capsule01_model_names, bm_fe_obj_o_capsule01_motion_names, 1, 0
-};
-CollisionBody capsule_ancient01_collision_body = {
-    { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x30003, { 0.0f, 0.0f, 0.0f }, 0.0f
-};
+BmlResourceDescriptor bm_fe_obj_o_capsule01_resource_descriptor = { "bm_fe_obj_o_capsule01.bml",
+                                                                    bm_fe_obj_o_capsule01_model_names,
+                                                                    bm_fe_obj_o_capsule01_motion_names, 1, 0 };
+CollisionBody capsule_ancient01_collision_body = { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x30003,
+                                                   { 0.0f, 0.0f, 0.0f }, 0.0f };
 const char *TOCapsuleAncient01::class_name = "TOCapsuleAncient01";
 BmlResource *TOCapsuleAncient01::model_resource;
 

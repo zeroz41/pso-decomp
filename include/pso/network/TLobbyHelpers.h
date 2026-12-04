@@ -30,14 +30,19 @@
 // Helpers of the lobby code: packet byte swaps, record copies and small accessors, defined here and compiled only
 // by TLobby.cpp, which includes this before its last two functions.
 
-inline void render_idle_timeout(void) {  }
+inline void render_idle_timeout(void) {}
+
 inline void GameStateSyncScratch::bswap() {
     bswap_16(&total_size);
     bswap_16(&floor_flags_size);
     bswap_16(&sync_records_size);
     bswap_16(&switch_table_size);
 }
-s32 TLobby::open_hard_keyboard(s32 client_id) { return test_card_flag(client_id, 0x40000); }
+
+s32 TLobby::open_hard_keyboard(s32 client_id) {
+    return test_card_flag(client_id, 0x40000);
+}
+
 void TLobby::bswap_player_data(PlayerSyncRecord *record) {
     s32 i;
     bswap_16(&record->client_id);
@@ -68,6 +73,7 @@ void TLobby::bswap_player_data(PlayerSyncRecord *record) {
     record->stats.bswap();
     record->inventory.bswap();
 }
+
 inline void InventoryItemList::bswap() {
     s32 i;
     bswap_32((u32 *)&count);
@@ -75,7 +81,10 @@ inline void InventoryItemList::bswap() {
         items[i].bswap();
     }
 }
-void TLobby::set_player_count(int a0) { lobby_player_count = a0; }
+
+void TLobby::set_player_count(int a0) {
+    lobby_player_count = a0;
+}
 
 #pragma push
 
@@ -88,24 +97,34 @@ inline void bswap_and_send_extended_subcommand(void *p, u32 client_id) {
     ((long_game_command_union *)p)->send_to_client(client_id);
 }
 
-void bswap_extended_subcommand_header(extended_game_command_header *header) { TLobby::bswap_header_fields(header); }
-inline void TLobby::bswap_header_fields(extended_game_command_header *header) { header->bswap(); }
+void bswap_extended_subcommand_header(extended_game_command_header *header) {
+    TLobby::bswap_header_fields(header);
+}
+
+inline void TLobby::bswap_header_fields(extended_game_command_header *header) {
+    header->bswap();
+}
+
 inline void TLobby::bswap_and_handle_packet(void *packet, int client_id) {
     bswap_client_id_header((G_ClientIDHeader *)packet);
     ((game_command *)packet)->send_to_client(client_id);
 }
+
 inline void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet) {
     packet->header.subcommand = 0x6F;
     packet->header.size = sizeof(G_SetQuestFlags_V2_V3_6x6F) / 4;
 }
+
 inline void TLobby::send_packet_60(void *packet) {
     bswap_client_id_header((G_ClientIDHeader *)packet);
     send_subcommand(packet);
 }
+
 inline void init_6x72_resume_packet(G_ResumeGame_6x72 *packet) {
     packet->header.subcommand = 0x72;
     packet->header.size = sizeof(G_ResumeGame_6x72) / 4;
 }
+
 inline TPlyJoinLobbyEntry &TPlyJoinLobbyEntry::operator=(TPlyJoinLobbyEntry &src) {
     __memcpy(&tag, &src.tag, sizeof(tag));
     ip_addr = src.ip_addr;
@@ -139,9 +158,16 @@ void TPlyInventoryItem::bswap() {
     m_data.bswap();
 }
 
-inline void PlayerGuildCardTag::bswap() { bswap_16(&tag2); bswap_32(&guildcard_number); }
+inline void PlayerGuildCardTag::bswap() {
+    bswap_16(&tag2);
+    bswap_32(&guildcard_number);
+}
 
-inline void StatusEffect::bswap() { bswap_32((u32 *)&type); bswap_32((u32 *)&amount); bswap_32((u32 *)&timer); }
+inline void StatusEffect::bswap() {
+    bswap_32((u32 *)&type);
+    bswap_32((u32 *)&amount);
+    bswap_32((u32 *)&timer);
+}
 
 void disp_data_part2::bswap() {
     s32 i;
@@ -182,6 +208,7 @@ inline void EnemyStateRecord::bswap() {
     bswap_16(&drop_id);
     bswap_16(reinterpret_cast<u16 *>(&damage));
 }
+
 u8 *copy_join_lobby_entry(u8 *to, u8 *from) {
     TPlyJoinLobbyEntry *dst = (TPlyJoinLobbyEntry *)to;
     TPlyJoinLobbyEntry *src = (TPlyJoinLobbyEntry *)from;
@@ -213,6 +240,7 @@ inline TPlyDispConfig *TPlyDispConfig::copy_full(TPlyDispConfig *src) {
     m_secondary_palette.copy(&src->m_secondary_palette);
     return this;
 }
+
 inline TPlyDispConfigSmth *TPlyDispConfigSmth::copy(TPlyDispConfigSmth *src) {
     bank = src->bank;
     copy_guild_card_tag_triplet(&m_tags[0], &src->m_tags[0]);
@@ -225,11 +253,13 @@ inline TPlyDispConfigSmth *TPlyDispConfigSmth::copy(TPlyDispConfigSmth *src) {
     copy_guild_card_tag_triplet(&m_tags1[3], &src->m_tags1[3]);
     return this;
 }
+
 inline void copy_guild_card_tag_triplet(gc_tag *dst, gc_tag *src) {
     dst->tag0 = src->tag0;
     dst->tag1 = src->tag1;
     dst->tag2 = src->tag2;
 }
+
 void __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *to, void *from) {
     TPlyGuildCardTag *dst = (TPlyGuildCardTag *)to;
     TPlyGuildCardTag *src = (TPlyGuildCardTag *)from;
@@ -238,8 +268,14 @@ void __ct__16TPlyGuildCardTagFRC16TPlyGuildCardTag(void *to, void *from) {
     dst->m_tag2 = src->m_tag2;
     dst->m_guildcard_number = src->m_guildcard_number;
 }
-inline void set_item_drop_server_seed(u32 seed) { item_drop_server_seed = seed; }
-inline void set_area_random_seed(int a0) { area_random_seed = a0; }
+
+inline void set_item_drop_server_seed(u32 seed) {
+    item_drop_server_seed = seed;
+}
+
+inline void set_area_random_seed(int a0) {
+    area_random_seed = a0;
+}
 
 void set_quest_list_online_state(s32 state) {
     if (quest_list_online_instance != NULL) {
@@ -247,20 +283,45 @@ void set_quest_list_online_state(s32 state) {
     }
 }
 
-void TWindowMenu::set_ready_flag() { menu_flags |= 0x1; }
+void TWindowMenu::set_ready_flag() {
+    menu_flags |= 0x1;
+}
 
-int TWindowMenuIconLine::is_decided() { return (this->state_flags >> 1) & 0x1; }
-int TWindowMenuIconLine::is_cancelled() { return (this->state_flags >> 2) & 0x1; }
-inline int TWindowMakeTeam::test_flag_1d_bit1() { return (flags >> 1) & 1; }
-inline s32 TWindowMakeTeam::get_kind() { return kind; }
-u8 TWindowMakeTeam::get_mode() { return mode; }
-inline u8 TWindowMakeTeam::read_mode() { return mode; }
-inline int TWindowMakeTeam::test_flag_1d_bit0() { return flags & 1; }
+int TWindowMenuIconLine::is_decided() {
+    return (this->state_flags >> 1) & 0x1;
+}
+
+int TWindowMenuIconLine::is_cancelled() {
+    return (this->state_flags >> 2) & 0x1;
+}
+
+inline int TWindowMakeTeam::test_flag_1d_bit1() {
+    return (flags >> 1) & 1;
+}
+
+inline s32 TWindowMakeTeam::get_kind() {
+    return kind;
+}
+
+u8 TWindowMakeTeam::get_mode() {
+    return mode;
+}
+
+inline u8 TWindowMakeTeam::read_mode() {
+    return mode;
+}
+
+inline int TWindowMakeTeam::test_flag_1d_bit0() {
+    return flags & 1;
+}
+
 u8 *get_access_key_input_buffer(void) {
     return (u8 *)TAdEnterSerialAccessGC::access_key_input_buffer;
 }
 
-inline char *TLobby::init_serial_access() { return TAdEnterSerialAccessGC::hex_to_decimal_string((const char *)get_raw_serial_input_buffer()); }
+inline char *TLobby::init_serial_access() {
+    return TAdEnterSerialAccessGC::hex_to_decimal_string((const char *)get_raw_serial_input_buffer());
+}
 
 u8 *get_raw_serial_input_buffer(void) {
     return (u8 *)TAdEnterSerialAccessGC::raw_serial_buffer;
@@ -278,6 +339,8 @@ u8 *get_password_input_buffer(void) {
     return ((u8 *)&TAdEnterPasswordGC::input_buffer);
 }
 
-inline void *TProtocol::operator new(size_t size) { return obj_heap->heap_alloc(size); }
+inline void *TProtocol::operator new(size_t size) {
+    return obj_heap->heap_alloc(size);
+}
 
 #endif

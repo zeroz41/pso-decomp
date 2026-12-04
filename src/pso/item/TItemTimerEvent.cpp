@@ -28,17 +28,18 @@
 const char TItemTimerEvent::class_name_string[] = "TItemTimerEvent";
 const char *TItemTimerEvent::class_name = TItemTimerEvent::class_name_string;
 
-
-void TObjPlayer::set_state_flags(u32 v) { state_flags |= v; }
+void TObjPlayer::set_state_flags(u32 v) {
+    state_flags |= v;
+}
 
 void TObjPlayer::set_flag_10000() {
     set_state_flags(0x10000);
 }
 
-TItemLockCountCtrl * item_timer_event_instance;
+TItemLockCountCtrl *item_timer_event_instance;
 
 void TObjPlayer::clear_state_flags(s32 mask) {
-  state_flags = state_flags & ~mask;
+    state_flags = state_flags & ~mask;
 }
 
 void clear_timer_flag_unless_android(TObjPlayer *player) {
@@ -48,7 +49,8 @@ void clear_timer_flag_unless_android(TObjPlayer *player) {
 }
 
 void TItemLockCountCtrl::create_instance() {
-    item_timer_event_instance = new TItemLockCountCtrl(0, 12, TItemTimerEvent::notify_if_active, TItemTimerEvent::check_battle_ctrl);
+    item_timer_event_instance =
+        new TItemLockCountCtrl(0, 12, TItemTimerEvent::notify_if_active, TItemTimerEvent::check_battle_ctrl);
 }
 
 void TItemTimerEvent::clear_active() {
@@ -119,7 +121,7 @@ void TItemTimerEvent::run_task() {
         queue_destruction();
         return;
     }
-    if ((s32) this->elapsed == (s32) this->interval) {
+    if ((s32)this->elapsed == (s32)this->interval) {
         this->apply_effect();
         this->elapsed = 0;
         return;
@@ -138,7 +140,8 @@ void TItemTimerEventHpDrain::advance_timer() {
 }
 
 void TItemTimerEventHpDrain::apply_effect() {
-        if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->obj_isState3_324() && !this->player->test_actor_flags(0x800)) {
+    if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->obj_isState3_324() &&
+        !this->player->test_actor_flags(0x800)) {
         subtract_actor_hp(this->player, 1);
     }
 }
@@ -150,7 +153,8 @@ void TItemTimerEventTpDrain::advance_timer() {
 }
 
 void TItemTimerEventTpDrain::apply_effect() {
-        if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->obj_isState3_324() && !this->player->test_actor_flags(0x800)) {
+    if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->obj_isState3_324() &&
+        !this->player->test_actor_flags(0x800)) {
         this->player->subtract_actor_tp(1);
     }
 }
@@ -174,10 +178,10 @@ void TItemTimerEventPbCharge::apply_effect() {
 }
 
 void TItemTimerEventFreezeCurse::apply_effect() {
-
     if (!this->player->obj_isState2_324()) {
         if (!this->player->is_actor_dead()) {
-                        if ((is_item_area_enabled(this->player->get_area()) == 1) && (((1.0f / 32768.0f) * (f32) rand()) < this->chance)) {
+            if ((is_item_area_enabled(this->player->get_area()) == 1) &&
+                (((1.0f / 32768.0f) * (f32)rand()) < this->chance)) {
                 this->player->apply_movement_ailment(0);
                 this->player->sync_enemy_state(0);
             }
@@ -189,7 +193,7 @@ void TItemTimerEventArmorParticle::apply_effect() {
     TParticleCtrl *particle;
 
     if (!this->player->is_body_collision_inactive() && !this->player->is_flag_20000_set()) {
-                if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->test_actor_flags(0x800)) {
+        if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->test_actor_flags(0x800)) {
             particle = spawn_particle_effect_with_flags(&this->player->body_center, this->particle_id, 0x10);
             if (particle != 0) {
                 particle->set_owner_id(this->player->get_entity_id());
@@ -224,4 +228,3 @@ void TItemTimerEventParalysisCurse::apply_effect() {
         player->receive_direct_attack(player, attack, NULL, -1, -1);
     }
 }
-

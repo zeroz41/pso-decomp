@@ -49,30 +49,39 @@
 #include "pso/ui/window/TextBuilder.h"
 #include "fused.h"
 
-
 const char *TWindowSubMag::class_name = "TWindowSubMag";
 
 // Window positions (x, y): mag slot list, the two equip-kind lists, message window.
-extern const f32 mag_texture_window_extent[2] = {144.0f, 68.0f};
-extern const NJS_POINT2 mag_equip_kind_window_size = {206.0f, 184.0f};
-extern const NJS_POINT2 mag_feed_equip_kind_window_size = {308.0f, 124.0f};
-extern const f32 mag_message_window_size[2] = {214.0f, 184.0f};
+extern const f32 mag_texture_window_extent[2] = { 144.0f, 68.0f };
+extern const NJS_POINT2 mag_equip_kind_window_size = { 206.0f, 184.0f };
+extern const NJS_POINT2 mag_feed_equip_kind_window_size = { 308.0f, 124.0f };
+extern const f32 mag_message_window_size[2] = { 214.0f, 184.0f };
 
 extern "C" const char mag_empty_line[] = "";
 
-TItemData *TWindowHelpItem::get_mag_state() { return active_item; }
+TItemData *TWindowHelpItem::get_mag_state() {
+    return active_item;
+}
 
-void TWindowHelpItem::enable_help_toggle() { help_flags &= ~8; }
+void TWindowHelpItem::enable_help_toggle() {
+    help_flags &= ~8;
+}
 
-void TWindowHelpItem::disable_help_toggle() { help_flags |= 8; }
+void TWindowHelpItem::disable_help_toggle() {
+    help_flags |= 8;
+}
 
 bool is_mag_full(TItemMag *mag) {
     return (mag->feeds_while_full < 2.0f) == 0;
 }
 
-int TWindowSubMagPhoton::is_cancelled() { return result_flags & 2; }
+int TWindowSubMagPhoton::is_cancelled() {
+    return result_flags & 2;
+}
 
-int TWindowSubMagPhoton::get_active_flag() { return this->result_flags & 0x1; }
+int TWindowSubMagPhoton::get_active_flag() {
+    return this->result_flags & 0x1;
+}
 
 s32 TWindowSubMagPhoton::get_selected_blast() {
     return photon_blasts[static_cast<s8>(selected_blast_index)];
@@ -150,7 +159,8 @@ void TWindowSubMag::run_task() {
             help->set_depth(get_main_menu_layer_depth((u8 *)parent, 5));
         }
         if (slotwin == NULL) {
-            slotwin = create_load_item_texture_window(get_window_layout_position(12), mag_texture_window_extent, client_id);
+            slotwin =
+                create_load_item_texture_window(get_window_layout_position(12), mag_texture_window_extent, client_id);
         }
         help->unlock_page_flip();
         list->refresh_mag_item_list(2);
@@ -313,7 +323,7 @@ void TWindowSubMag::run_task() {
     }
 }
 
-void TWindowSubMag::render() {  }
+void TWindowSubMag::render() {}
 
 TWindowSubEquipKind *TWindowSubMag::setup_list() {
     TWindowSubEquipKind *equip_kind_window;
@@ -332,13 +342,15 @@ TWindowSubEquipKind *TWindowSubMag::create_list() {
     TWindowSubEquipKind *equip_kind_window;
 
     const NJS_POINT2 *window_layout_position = get_window_layout_position(13);
-    equip_kind_window = create_equip_kind_window(window_layout_position, &mag_feed_equip_kind_window_size, this->client_id);
+    equip_kind_window =
+        create_equip_kind_window(window_layout_position, &mag_feed_equip_kind_window_size, this->client_id);
     equip_kind_window->ensure_status_display(TWindowSubStatusDisp::get_message_10(36));
     equip_kind_window->set_depth(get_main_menu_layer_depth((u8 *)parent, 2));
     equip_kind_window->set_flag70_bit10();
     equip_kind_window->refresh_usable_item_list();
     return equip_kind_window;
 }
+
 extern "C" {
 
 // dead-stripped: only its literals survive. 2.0f is pooled after create_action_menu's
@@ -356,9 +368,10 @@ void *TWindowSubMag::create_action_menu(s32 id) {
     TItemMag *item;
     stats.init();
     item = static_cast<TItemMag *>(find_item_by_id(id));
-    window = create_titled_window_menu(get_window_layout_position(8), 2, TWindowSubStatusDisp::get_message_10(29), client_id);
+    window = create_titled_window_menu(get_window_layout_position(8), 2, TWindowSubStatusDisp::get_message_10(29),
+                                       client_id);
     window->set_depth(get_main_menu_layer_depth((u8 *)parent, 1));
-    if (((s32 (*)(TItemMag *))is_mag_full)(item) != 0) {
+    if (((s32(*)(TItemMag *))is_mag_full)(item) != 0) {
         add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(101)), 6, 1);
     } else {
         window->add_text_entry((TWindowSubStatusDisp::get_message_10(101)), 6, 1);
@@ -388,6 +401,7 @@ TWindowMessage *TWindowSubMag::create() {
 }
 
 #pragma fp_contract on
+
 TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     MagStats stats;
     NJS_POINT2 pos;
@@ -412,7 +426,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     } else {
         scale = 1.0f;
     }
-    copy_vec2((&pos), (void*)(get_window_layout_position(14)));
+    copy_vec2((&pos), (void *)(get_window_layout_position(14)));
     FUSED_SUB_FROM(pos.x, FUSED_MUL_ADD(0.5f, n, 4.0f), scale);
     size.x = 8.0f + n;
     size.y = 40.0f;
@@ -422,6 +436,7 @@ TWindowMessage *TWindowSubMag::create_learned_blast_toast() {
     win->set_position_xy(scale, scale);
     return win;
 }
+
 #pragma fp_contract reset
 
 void TWindowSubMag::set_mag_mode(s32 mag_mode) {
@@ -453,7 +468,7 @@ void TWindowSubMag::update_displayed_item() {
     s32 cursor_value;
 
     cursor_value = this->list->get_cursor_value();
-    if (cursor_value != (s32) this->displayed_item) {
+    if (cursor_value != (s32)this->displayed_item) {
         this->displayed_item = cursor_value;
         help->set_displayed_item_by_id(cursor_value);
     }
@@ -464,8 +479,8 @@ void TWindowSubMag::update_mag_help() {
 
     toggle_help_window_on_button(this->message, this->client_id);
     selected_blast = photon->get_selected_blast();
-    if (selected_blast != (s8) this->help_blast) {
-        this->help_blast = (u8) selected_blast;
+    if (selected_blast != (s8)this->help_blast) {
+        this->help_blast = (u8)selected_blast;
         if (selected_blast == -1) {
             this->message->append_line(mag_empty_line, 0x80);
             return;

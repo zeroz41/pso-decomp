@@ -15,8 +15,9 @@ public:
     virtual ~TNpcPartnerSpawner();
     virtual void run_task();
 
-    u32 partner_count;  // partners the constructor created
+    u32 partner_count; // partners the constructor created
 };
+
 LAYOUT_ASSERT(TNpcPartnerSpawner_size, sizeof(TNpcPartnerSpawner) == 0x20);
 
 // The common partner remarks, one per remark kind; an empty text means none is set.

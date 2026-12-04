@@ -25,13 +25,13 @@ static const u32 text_entry_small_line_height = 0x41500000;
 static const u32 text_entry_advance = 0x41900000;
 static const u32 text_entry_line_height = 0x41A00000;
 static const u32 text_entry_half = 0x3F000000;
-#define TEXT_ENTRY_ZERO (*(const f32 *)&text_entry_zero)
-#define TEXT_ENTRY_NO_WRAP_WIDTH (*(const f32 *)&text_entry_no_wrap_width)
-#define TEXT_ENTRY_SMALL_ADVANCE (*(const f32 *)&text_entry_small_advance)
+#define TEXT_ENTRY_ZERO              (*(const f32 *)&text_entry_zero)
+#define TEXT_ENTRY_NO_WRAP_WIDTH     (*(const f32 *)&text_entry_no_wrap_width)
+#define TEXT_ENTRY_SMALL_ADVANCE     (*(const f32 *)&text_entry_small_advance)
 #define TEXT_ENTRY_SMALL_LINE_HEIGHT (*(const f32 *)&text_entry_small_line_height)
-#define TEXT_ENTRY_ADVANCE (*(const f32 *)&text_entry_advance)
-#define TEXT_ENTRY_LINE_HEIGHT (*(const f32 *)&text_entry_line_height)
-#define TEXT_ENTRY_HALF (*(const f32 *)&text_entry_half)
+#define TEXT_ENTRY_ADVANCE           (*(const f32 *)&text_entry_advance)
+#define TEXT_ENTRY_LINE_HEIGHT       (*(const f32 *)&text_entry_line_height)
+#define TEXT_ENTRY_HALF              (*(const f32 *)&text_entry_half)
 
 WindowTextEntry::WindowTextEntry(TextLayoutRecord *rec, s32 client) : TWindowLayoutRect(client) {
     x = rec->pos[0];
@@ -72,6 +72,7 @@ void WindowTextEntry::update() {
         }
     }
 }
+
 #pragma pop
 
 void WindowTextEntry::render(WindowDrawContext *context) {
@@ -83,36 +84,38 @@ void WindowTextEntry::render(WindowDrawContext *context) {
     f32 clip;
     s32 fully_shown;
     if (text != NULL && *text != 0) {
-    pt.x = context->inner_x + x;
-    pt.y = context->inner_y + y;
-    scale = -1.0f / __fmadds(0.299f, depth, context->depth);
-    if (flags & 0x40) {
-        clip = TEXT_ENTRY_NO_WRAP_WIDTH;
-    } else {
-        clip = context->clip_x1;
-    }
-    a = y / 21.0f;
-    t = a + x / context->inner_w;
-    t *= 7.5f;
-    len = 17.0f * ((f32)context->open_tick - t);
-    if (len > reveal_pos) {
-        len = reveal_pos;
-    }
-    set_text_draw_params(context, (!(flags & 0x100)), (flags & 0x80), scale, clip);
-    if (flags & 4) {
-        fully_shown = draw_small_font_string_clipped((f32 *)&pt, text, color, len);
-    } else {
-        fully_shown = draw_window_text((f32 *)&pt, text, color, ((flags >> 9) & 1), len);
-    }
-    if (fully_shown != 0) {
-        flags |= 0x10;
-    } else {
-        flags &= ~0x10;
-    }
+        pt.x = context->inner_x + x;
+        pt.y = context->inner_y + y;
+        scale = -1.0f / __fmadds(0.299f, depth, context->depth);
+        if (flags & 0x40) {
+            clip = TEXT_ENTRY_NO_WRAP_WIDTH;
+        } else {
+            clip = context->clip_x1;
+        }
+        a = y / 21.0f;
+        t = a + x / context->inner_w;
+        t *= 7.5f;
+        len = 17.0f * ((f32)context->open_tick - t);
+        if (len > reveal_pos) {
+            len = reveal_pos;
+        }
+        set_text_draw_params(context, (!(flags & 0x100)), (flags & 0x80), scale, clip);
+        if (flags & 4) {
+            fully_shown = draw_small_font_string_clipped((f32 *)&pt, text, color, len);
+        } else {
+            fully_shown = draw_window_text((f32 *)&pt, text, color, ((flags >> 9) & 1), len);
+        }
+        if (fully_shown != 0) {
+            flags |= 0x10;
+        } else {
+            flags &= ~0x10;
+        }
     }
 }
 
-void TWindowDuelResult::set_default_status(WindowTextEntry *entry, const char *text) { set_text_entry_string(entry, text, 0); }
+void TWindowDuelResult::set_default_status(WindowTextEntry *entry, const char *text) {
+    set_text_entry_string(entry, text, 0);
+}
 
 #pragma push
 #pragma opt_common_subs off
@@ -142,6 +145,7 @@ void set_text_entry_string(WindowTextEntry *entry, const char *str, s32 flags) {
     entry->flags = entry->flags & ~0x2D1;
     entry->flags = entry->flags | (flags & 0x2C1);
 }
+
 #pragma pop
 
 extern "C" {
@@ -211,7 +215,7 @@ void WindowTextEntry::measure_text(f32 max_width) {
             if (small) {
                 w = get_small_font_glyph_width(get_small_font_glyph_id((u8)c));
             } else {
-                w = get_font_char_advance(((u16 (*)(s32))map_char_to_font_code)(c));
+                w = get_font_char_advance(((u16(*)(s32))map_char_to_font_code)(c));
             }
             if (x + (f32)w > limit) {
                 if (x > maxx) {

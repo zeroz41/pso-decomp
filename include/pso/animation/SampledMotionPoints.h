@@ -20,7 +20,8 @@ struct SampledMotionPoints {
     Vec *lookup(f32 frame);
     void sample(NJS_OBJECT *model, NJS_MOTION *motion, const s32 *node_indices, const Vec *offsets);
     void sample_two_nodes(NJS_OBJECT *model, NJS_MOTION *motion, s32 first_node, s32 second_node);
-    void sample_node_offsets(NJS_OBJECT *model, NJS_MOTION *motion, s32 node_index, const Vec *first_offset, const Vec *second_offset);
+    void sample_node_offsets(NJS_OBJECT *model, NJS_MOTION *motion, s32 node_index, const Vec *first_offset,
+                             const Vec *second_offset);
 };
 
 LAYOUT_ASSERT(SampledMotionPoints_size, sizeof(SampledMotionPoints) == 0x18);

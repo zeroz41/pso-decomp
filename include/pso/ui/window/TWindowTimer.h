@@ -12,7 +12,7 @@ struct TWindowTimer : public TWindowBase {
     void ease_window_timer_position();
     virtual void render();
     virtual void run_task();
-    u32 flags;  // bit 0: counter display (init_timer_window_layout) vs play time (_alt)
+    u32 flags; // bit 0: counter display (init_timer_window_layout) vs play time (_alt)
     void update_chat_parts();
     void draw(s32 minutes, s32 seconds);
     void set_time(u32 secs);
@@ -31,6 +31,5 @@ struct TimerWindowLayout {
     u32 rows;
     TextLayoutRecord rec_0;
 };
-
 
 #endif

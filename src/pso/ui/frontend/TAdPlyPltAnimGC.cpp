@@ -108,6 +108,7 @@ void TAdPlyPltAnimGC::set_anim_state(s32 new_state) {
 
 #pragma push
 #pragma fp_contract on
+
 void TAdPlyPltAnimGC::render() {
     if (state != 0 && TMainTask::get_render_pass() != 1) {
         set_additive_blend();
@@ -119,4 +120,5 @@ void TAdPlyPltAnimGC::render() {
         set_default_alpha_blend();
     }
 }
+
 #pragma pop

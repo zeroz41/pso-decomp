@@ -12,6 +12,7 @@ extern const char *TBoss7LaserLight_name;
 class TBoss7LaserLight : public TObject {
 public:
     enum State { OFF, FADE_IN, ON, FADE_OUT };
+
     enum Request { REQUEST_NONE, REQUEST_ON, REQUEST_OFF };
 
     Vec *m_position;
@@ -29,6 +30,7 @@ public:
     void turn_off();
     void turn_on();
 };
+
 LAYOUT_ASSERT(TBoss7LaserLight_size, sizeof(TBoss7LaserLight) == 0x44);
 
 #endif

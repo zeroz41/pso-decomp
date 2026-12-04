@@ -23,9 +23,13 @@
 s32 multi_chr_select_state;
 const char *TAdMultiChgGameModeGC::class_name = "TAdMultiChgGameModeGC";
 
-static const MultiChgGameModeTextLayouts multi_chg_game_mode_text_layout = { { { -1, 223.0f, 169.0f }, { -1, 193.0f, 221.0f }, { -1, 163.0f, 273.0f } } };
+static const MultiChgGameModeTextLayouts multi_chg_game_mode_text_layout = {
+    { { -1, 223.0f, 169.0f }, { -1, 193.0f, 221.0f }, { -1, 163.0f, 273.0f } }
+};
 static const NJS_POINT2 multi_chg_game_mode_cursor_size = { 302.0f, 28.0f };
-static const MultiChgGameModePositions multi_chg_game_mode_position_table = { { { 200.0f, 170.0f }, { 170.0f, 222.0f }, { 140.0f, 274.0f } } };
+static const MultiChgGameModePositions multi_chg_game_mode_position_table = {
+    { { 200.0f, 170.0f }, { 170.0f, 222.0f }, { 140.0f, 274.0f } }
+};
 
 TAdMultiChgGameModeGC::TAdMultiChgGameModeGC(TObject *parent) : TObject(parent) {
     m_name = TAdMultiChgGameModeGC::class_name;
@@ -57,6 +61,7 @@ TAdMultiChgGameModeGC::TAdMultiChgGameModeGC(TObject *parent) : TObject(parent) 
     guide_text = new TAdGuideTxtGC(this);
     create_draw_line_ctrl(this, 15, 0.0f);
 }
+
 TAdMultiChgGameModeGC::~TAdMultiChgGameModeGC() {}
 
 void TAdMultiChgGameModeGC::run_task() {
@@ -90,17 +95,20 @@ void TAdMultiChgGameModeGC::run_task() {
     prev_selection = selection;
 }
 
-s32 TAdMultiChgGameModeGC::check_players_ready(void * _w0) {
+s32 TAdMultiChgGameModeGC::check_players_ready(void *_w0) {
     u32 slot;
 
     for (slot = 0U; slot < 4U; slot++) {
-        if (is_multiplayer_character_slot_selected(slot) && (TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(slot) > 3)) {
+        if (is_multiplayer_character_slot_selected(slot) &&
+            (TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(slot) > 3)) {
             return 1;
         }
     }
     return 0;
 }
-void TAdMultiChgGameModeGC::render() {  }
-void TAdMultiChgGameModeGC::load_scene_resources() {  }
 
-void TAdMultiChgGameModeGC::free_scene_resources() {  }
+void TAdMultiChgGameModeGC::render() {}
+
+void TAdMultiChgGameModeGC::load_scene_resources() {}
+
+void TAdMultiChgGameModeGC::free_scene_resources() {}

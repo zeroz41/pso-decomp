@@ -17,8 +17,8 @@
 
 const char *TItemEffectWeapon::class_name = "TItemEffectWeapon";
 
-    TItemEffectWeapon::TrailVertex* item_weapon_trail_vertex_buffer;
-    s32* weapon_trail_slot_bitmap;
+TItemEffectWeapon::TrailVertex *item_weapon_trail_vertex_buffer;
+s32 *weapon_trail_slot_bitmap;
 
 void TItemEffectWeapon::initialize_static_effects() {
     item_weapon_trail_vertex_buffer = new TrailVertex[16 * 32];
@@ -35,8 +35,8 @@ void TItemEffectWeapon::free_static_effects() {
     item_weapon_trail_vertex_buffer = NULL;
 }
 
-TItemEffectWeapon::TrailVertex* TItemEffectWeapon::allocate_trail_buffer() {
-    s32* allocated = weapon_trail_slot_bitmap;
+TItemEffectWeapon::TrailVertex *TItemEffectWeapon::allocate_trail_buffer() {
+    s32 *allocated = weapon_trail_slot_bitmap;
     for (s32 i = 0; i < 16; i++) {
         if (allocated[i] == 0) {
             allocated[i] = 1;
@@ -46,9 +46,9 @@ TItemEffectWeapon::TrailVertex* TItemEffectWeapon::allocate_trail_buffer() {
     return NULL;
 }
 
-void TItemEffectWeapon::release_trail_buffer(void* buffer) {
+void TItemEffectWeapon::release_trail_buffer(void *buffer) {
     if (buffer != NULL) {
-        s32 vertex_offset = ((u8*)buffer - (u8*)item_weapon_trail_vertex_buffer) / 16;
+        s32 vertex_offset = ((u8 *)buffer - (u8 *)item_weapon_trail_vertex_buffer) / 16;
         weapon_trail_slot_bitmap[(u32)vertex_offset >> 5] = 0;
     }
 }
@@ -88,14 +88,14 @@ void TItemEffectWeapon::render_trail() {
     }
 }
 
-void TItemEffectWeapon::push_trail_entry(const f32* first, const f32* second) {
+void TItemEffectWeapon::push_trail_entry(const f32 *first, const f32 *second) {
     if (vertices != NULL && first != NULL && second != NULL) {
         if (vertex_count == 32) {
             vertex_count -= 2;
         }
         s32 count = vertex_count;
         if (count != 0) {
-            TrailVertex* buffer = vertices;
+            TrailVertex *buffer = vertices;
             memcpy(buffer + 2, buffer, count * sizeof(TrailVertex));
         }
         vertices[0].x = second[0];
@@ -157,18 +157,18 @@ void TItemEffectWeapon::push_trail_interpolated(const f32 *first, const f32 *sec
 
 void TItemEffectWeapon::run_task() {
     s32 offset;
-    TrailVertex* segment;
+    TrailVertex *segment;
     s32 i;
     i = 0;
     offset = 0;
     while (i != vertex_count / 2) {
-        segment = (TrailVertex*)((u8*)vertices + offset);
+        segment = (TrailVertex *)((u8 *)vertices + offset);
         decrement_timer(&segment[0].color, 0x3F);
         if ((segment[0].color & 0xFF000000) == 0) {
             vertex_count = i << 1;
             return;
         }
-        segment = (TrailVertex*)((u8*)vertices + offset);
+        segment = (TrailVertex *)((u8 *)vertices + offset);
         decrement_timer(&segment[1].color, 0x3F);
         i++;
         offset += 2 * sizeof(TrailVertex);

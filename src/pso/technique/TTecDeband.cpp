@@ -36,7 +36,8 @@ TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, s32 level) : TTecPlayerInfluen
 #pragma push
 #pragma opt_common_subs off
 
-TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level) : TTecPlayerInfluence(owner, pos, level) {
+TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list, s32 level)
+    : TTecPlayerInfluence(owner, pos, level) {
     TObjCollidable *t;
     m_name = class_name;
     use_targets = 1;
@@ -54,6 +55,7 @@ TTecDeband::TTecDeband(TObjBase *owner, Vec *pos, TargetCursorList *target_list,
         play_state_sound();
     }
 }
+
 #pragma pop
 
 void TTecDeband::run_task() {
@@ -91,10 +93,9 @@ void TTecDeband::run_task() {
     queue_destruction();
 }
 
-TTecDeband::~TTecDeband() {
+TTecDeband::~TTecDeband() {}
 
-}
-void TTecDeband::render() {  }
+void TTecDeband::render() {}
 
 void TTecDeband::create(TObjBase *owner, Vec *pos, s32 level) {
     new TTecDeband(owner, pos, level);
@@ -120,7 +121,9 @@ void TTecDeband::update_effect_params() {
     TechniqueParams *res;
     res = calc_technique_parameters(TECHNIQUE_DEBAND, this->level, NO_ENTITY_ID);
     params.copy(res);
-    this->params.power = (f32) (this->params.power_per_level * this->level);
+    this->params.power = (f32)(this->params.power_per_level * this->level);
 }
 
-void TTecDeband::init_params() { spawn_support_tec_range_effect(); }
+void TTecDeband::init_params() {
+    spawn_support_tec_range_effect();
+}

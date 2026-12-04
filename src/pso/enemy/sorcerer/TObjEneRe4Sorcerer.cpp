@@ -106,45 +106,35 @@
 #include "ArrayCount.h"
 extern "C" {
 
-Vec re4_sorcerer_zero_vector;  // zeroed by the resource loader, never read
+Vec re4_sorcerer_zero_vector; // zeroed by the resource loader, never read
 
-EnemyMoveParams re4_sorcerer_init_params = {225.0f, 0.0f, 0x600};
+EnemyMoveParams re4_sorcerer_init_params = { 225.0f, 0.0f, 0x600 };
 
 CollisionBody re4_sorcerer_collision_body_part_table[1] = {
-    {{0.0f, 0.0f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 0.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
-const char *bm_ene_re4_sorcerer_model_names[3] = {
-    "re4_b_sorcer_body.nj",
-    "re4_b_bit.nj",
-    NULL
-};
+const char *bm_ene_re4_sorcerer_model_names[3] = { "re4_b_sorcer_body.nj", "re4_b_bit.nj", NULL };
 
 const char *bm_ene_re4_sorcerer_motion_names[9] = {
-    "attack2_re4_b_body.njm",
-    "attack3_re4_b_body.njm",
-    "attack1_re4_b_body.njm",
-    "cure_re4_b_body.njm",
-    "damage_re4_b_body.njm",
-    "die_re4_b_body.njm",
-    "enter_re4_b_body.njm",
-    "wait_re4_b_body.njm",
-    NULL
+    "attack2_re4_b_body.njm", "attack3_re4_b_body.njm", "attack1_re4_b_body.njm",
+    "cure_re4_b_body.njm",    "damage_re4_b_body.njm",  "die_re4_b_body.njm",
+    "enter_re4_b_body.njm",   "wait_re4_b_body.njm",    NULL
 };
 
-BmlResourceDescriptor bm_ene_re4_sorcerer_resource_descriptor = {
-    "bm_ene_re4_sorcerer.bml", bm_ene_re4_sorcerer_model_names, bm_ene_re4_sorcerer_motion_names, 2, 8
-};
+BmlResourceDescriptor bm_ene_re4_sorcerer_resource_descriptor = { "bm_ene_re4_sorcerer.bml",
+                                                                  bm_ene_re4_sorcerer_model_names,
+                                                                  bm_ene_re4_sorcerer_motion_names, 2, 8 };
 
 TObjMotionAction re4_sorcerer_action_params[8] = {
-    {MOTION_MODE_LOOP, 0, 7, 0.6f, 0},
-    {MOTION_MODE_CHAIN, 2, 2, 0.6f, 0},
-    {MOTION_MODE_LOOP, 0, 0, 0.6f, ACTION_NO_BLEND_IN},
-    {MOTION_MODE_ONCE, 0, 1, 0.7f, 0},
-    {MOTION_MODE_ONCE, 0, 3, 0.5f, 0},
-    {MOTION_MODE_ONCE, 0, 4, 0.6f, 0},
-    {MOTION_MODE_ONCE, 0, 5, 0.5f, 0},
-    {MOTION_MODE_CHAIN, 0, 6, 0.6f, ACTION_NO_BLEND_IN},
+    { MOTION_MODE_LOOP, 0, 7, 0.6f, 0 },
+    { MOTION_MODE_CHAIN, 2, 2, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 0, 0.6f, ACTION_NO_BLEND_IN },
+    { MOTION_MODE_ONCE, 0, 1, 0.7f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 },
+    { MOTION_MODE_ONCE, 0, 5, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 0, 6, 0.6f, ACTION_NO_BLEND_IN },
 };
 
 // inferred: re4_sorcerer_name, from the string it holds (the ctor stores it as the object's m_name).
@@ -182,7 +172,8 @@ void TObjEneRe4Sorcerer::load_resources() {
     re4_sorcerer_zero_vector.y = 0.0f;
     re4_sorcerer_zero_vector.z = 0.0f;
     if (TObjEneDD::check_v2_mode()) {
-        sorcerer_bml_resource = (BmlResource *)load_enemy_bml_resource_named(&bm_ene_re4_sorcerer_resource_descriptor, "bm_ene_re4_sorcerer_a.bml");
+        sorcerer_bml_resource = (BmlResource *)load_enemy_bml_resource_named(&bm_ene_re4_sorcerer_resource_descriptor,
+                                                                             "bm_ene_re4_sorcerer_a.bml");
     } else {
         sorcerer_bml_resource = (BmlResource *)load_enemy_bml_resource(&bm_ene_re4_sorcerer_resource_descriptor);
     }
@@ -198,7 +189,9 @@ void TObjEneRe4Sorcerer::load_resources() {
     re4_sorcerer_uv_scroll_buffer = new StripBufferPair(sorcerer_bml_resource->models->model, 2);
     NpcAnimationBinding p = re4_sorcerer_spawn_descriptor;
     p.motions = sorcerer_bml_resource->motions;
-    TObjNpcEnemy::register_animated_chunk((s16)0x2A, sorcerer_bml_resource->models->model, sorcerer_bml_resource->models->texlist, &p, re4_sorcerer_collision_body_part_table[0].radius, 15.0f);
+    TObjNpcEnemy::register_animated_chunk((s16)0x2A, sorcerer_bml_resource->models->model,
+                                          sorcerer_bml_resource->models->texlist, &p,
+                                          re4_sorcerer_collision_body_part_table[0].radius, 15.0f);
 }
 
 void *TObjEneRe4Sorcerer::create(EnemyPlacement *set_data) {
@@ -328,7 +321,7 @@ void TObjEneRe4Sorcerer::run_task() {
     render_minimap_dot();
 }
 
-void TObjEneRe4Sorcerer::refresh_target() {  }
+void TObjEneRe4Sorcerer::refresh_target() {}
 
 void TObjEneRe4Sorcerer::run_death_reaction() {
     if (mode != 9) {
@@ -346,7 +339,7 @@ void TObjEneRe4Sorcerer::run_hit_reaction() {
     }
 }
 
-void TObjEneRe4Sorcerer::run_miss_reaction() {  }
+void TObjEneRe4Sorcerer::run_miss_reaction() {}
 
 void TObjEneRe4Sorcerer::update_collision_center() {
     body_center.x = position.x;
@@ -359,7 +352,7 @@ void TObjEneRe4Sorcerer::update_body_colliders() {
     bodies->offset.y = 22.0f;
 }
 
-void TObjEneRe4Sorcerer::apply_parameters() {  }
+void TObjEneRe4Sorcerer::apply_parameters() {}
 
 CsnHit *TObjEneRe4Sorcerer::move_xz_on_ground(const Vec *dest) {
     CsnHit *ground = TObjEneDD::move_xz_on_ground(dest);
@@ -418,33 +411,38 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
         }
     }
     {
-    TObjChara *q; u16 tA; u16 tB; s32 j; s32 m; f32 e;
-    tA = NO_ENTITY_ID;
-    tB = tA;
-    m = TLobby::get_game_mode();
-    for (j = 0; j < m; j++) {
-        q = (TObjChara *)TObjPlayer::get_player_data(j);
-        if (((TObjBase *)q)->is_alive()) {
-            e = horizontal_distance_squared(&this->body_center, &q->body_center);
-            if (is_target_ranger(q)) {
-                if (e < ranger_range_sq && is_target_unobstructed_from(q) != 0) {
-                    ranger_range_sq = e;
-                    tA = q->get_entity_id();
+        TObjChara *q;
+        u16 tA;
+        u16 tB;
+        s32 j;
+        s32 m;
+        f32 e;
+        tA = NO_ENTITY_ID;
+        tB = tA;
+        m = TLobby::get_game_mode();
+        for (j = 0; j < m; j++) {
+            q = (TObjChara *)TObjPlayer::get_player_data(j);
+            if (((TObjBase *)q)->is_alive()) {
+                e = horizontal_distance_squared(&this->body_center, &q->body_center);
+                if (is_target_ranger(q)) {
+                    if (e < ranger_range_sq && is_target_unobstructed_from(q) != 0) {
+                        ranger_range_sq = e;
+                        tA = q->get_entity_id();
+                    }
+                } else if (e < range_sq && is_target_unobstructed_from(q) != 0) {
+                    range_sq = e;
+                    tB = q->get_entity_id();
                 }
-            } else if (e < range_sq && is_target_unobstructed_from(q) != 0) {
-                range_sq = e;
-                tB = q->get_entity_id();
             }
         }
-    }
-    if (tA != NO_ENTITY_ID) {
-        enemy_set_target_id(tA);
-        return 1;
-    }
-    if (tB != NO_ENTITY_ID) {
-        enemy_set_target_id(tB);
-        return 1;
-    }
+        if (tA != NO_ENTITY_ID) {
+            enemy_set_target_id(tA);
+            return 1;
+        }
+        if (tB != NO_ENTITY_ID) {
+            enemy_set_target_id(tB);
+            return 1;
+        }
     }
     ((TObjEneDD_ST *)(this))->enemy_clear_target();
     return 0;
@@ -609,7 +607,8 @@ void TObjEneRe4Sorcerer::calc_orb_positions() {
 void TObjEneRe4Sorcerer::turn_to_target() {
     enemy_copy_target_destination();
     update_velocity();
-    rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0xA00);
+    rotation.y = approach_angle_limited(
+        rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)), 0xA00);
 }
 
 s32 TObjEneRe4Sorcerer::cast_technique() {
@@ -636,7 +635,8 @@ s32 TObjEneRe4Sorcerer::cast_technique() {
                 TTecRaFoie::create_ex(this, src, &targets, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[6]));
             }
         } else if (TObjEneDD::check_v2_mode()) {
-            TTecMegid::create(this, src, &current_target->position, TObjEneDD::clamp_frame_index(sorcerer_behavior_params[7]));
+            TTecMegid::create(this, src, &current_target->position,
+                              TObjEneDD::clamp_frame_index(sorcerer_behavior_params[7]));
         } else {
             VecCopy(&v, &current_target->position);
             subtract_vector(&v, src);
@@ -743,7 +743,8 @@ void TObjEneRe4Sorcerer::update_hidden_state(s32 reason) {
         if (this->try_attack(160000.0f, 62500.0f) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
-            this->warp_angle = (s32)(RADIANS_TO_ANGLE * atan2_float(-this->destination_direction.x, -this->destination_direction.z));
+            this->warp_angle =
+                (s32)(RADIANS_TO_ANGLE * atan2_float(-this->destination_direction.x, -this->destination_direction.z));
             warp_around_target(50.0f);
             this->transition_enemy_state(2);
         }
@@ -953,7 +954,8 @@ void TObjEneRe4Sorcerer::update_attack_state(s32 reason) {
                         this->behavior_flags |= 8;
                         this->set_photon_state();
                     }
-                    this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+                    this->rotation.y = (s32)(RADIANS_TO_ANGLE *
+                                             atan2_float(this->destination_direction.x, this->destination_direction.z));
                 }
             } else if (this->state_timer >= 240) {
                 this->state_step = 5;
@@ -1143,7 +1145,8 @@ void TObjEneRe4Sorcerer::update_cure_state(s32 reason) {
                             this->behavior_flags |= 8;
                             this->apply_mylla_effect();
                         }
-                        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x, this->destination_direction.z));
+                        this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->destination_direction.x,
+                                                                                this->destination_direction.z));
                     } else {
                         this->state_step = 1;
                         this->requested_action = 1;
@@ -1379,7 +1382,6 @@ void TObjEneRe4Sorcerer::render() {
         end_effect_render();
     }
 }
-
 
 void TObjEneRe4Sorcerer::run_demo_task() {
     if (get_target_info() != 0) {

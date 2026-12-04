@@ -28,7 +28,9 @@ extern "C" {
 void *__ct__21HelpItemRarityStarRowFP17PointLayoutRecordl(void *p, PointLayoutRecord *rec, s32 client);
 }
 
-struct StarUV { f32 u; f32 v; };
-
+struct StarUV {
+    f32 u;
+    f32 v;
+};
 
 #endif

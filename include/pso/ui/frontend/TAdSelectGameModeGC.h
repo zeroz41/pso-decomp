@@ -16,22 +16,27 @@ public:
     TAdSelectGameModeGC(TObject *parent);
     virtual ~TAdSelectGameModeGC();
     virtual void run_task();
+
 public:
     static int get_mode_data();
     static void enable_camera();
     virtual void render();
-    static void call_enable_camera(void* p);
+    static void call_enable_camera(void *p);
 
-    TAdSelectCurGC *cursor;  // 0x1C: the game mode list's cursor
-    TAdGuideTxtGC *guide;    // 0x20: the guide text; line 1 follows the cursor
+    TAdSelectCurGC *cursor; // 0x1C: the game mode list's cursor
+    TAdGuideTxtGC *guide;   // 0x20: the guide text; line 1 follows the cursor
 };
 
 LAYOUT_ASSERT(TAdSelectGameModeGC_size, sizeof(TAdSelectGameModeGC) == 0x24);
 
 int on_local_player_created(void *p);
 
-struct SelectGameModeButtonRects { NJS_POINT2 x[2]; };
+struct SelectGameModeButtonRects {
+    NJS_POINT2 x[2];
+};
 
-struct SelectGameModeTextLayouts { TAdSelectTxtLayout t[2]; };
+struct SelectGameModeTextLayouts {
+    TAdSelectTxtLayout t[2];
+};
 
 #endif

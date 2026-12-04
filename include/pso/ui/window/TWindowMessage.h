@@ -46,7 +46,6 @@ struct TWindowMessage : public TWindowAddition {
     void update_line_timers();
 };
 
-
 LAYOUT_ASSERT(TWindowMessage_size, sizeof(TWindowMessage) == 0x90);
 TWindowMessage *create_message_window_for_size(NJS_POINT2 *pos, NJS_POINT2 *size);
 

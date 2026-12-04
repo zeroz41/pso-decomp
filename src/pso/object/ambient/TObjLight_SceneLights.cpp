@@ -193,7 +193,6 @@ void TObjLight::find_light_params(Vec *dir, NJS_ARGB *color, u32 id) {
     VecCopy(dir, &scene_light_state.view_direction);
 }
 
-
 void select_actor_lighting(TObjBase *obj) {
     s32 i;
 
@@ -201,56 +200,71 @@ void select_actor_lighting(TObjBase *obj) {
         if (light_table[i].id == obj->get_entity_id()) {
             if ((light_table[i].flags & 1) && (light_table[i].flags & 2)) {
                 set_light_ambient_color(light_table[i].ambient, light_table[i].ambient, light_table[i].ambient);
-                init_distant_light(0, light_table[i].direction.x, light_table[i].direction.y, light_table[i].direction.z);
-                GXInitLightDir(gx_light_objects, light_table[i].direction.x, light_table[i].direction.y, light_table[i].direction.z);
+                init_distant_light(0, light_table[i].direction.x, light_table[i].direction.y,
+                                   light_table[i].direction.z);
+                GXInitLightDir(gx_light_objects, light_table[i].direction.x, light_table[i].direction.y,
+                               light_table[i].direction.z);
                 set_gx_light_color(0, light_table[i].color.r, light_table[i].color.g, light_table[i].color.b);
                 load_gx_light_slot(0);
                 return;
             }
             if (light_table[i].flags & 1) {
-                set_light_ambient_color(scene_light_state.ambient, scene_light_state.ambient, scene_light_state.ambient);
+                set_light_ambient_color(scene_light_state.ambient, scene_light_state.ambient,
+                                        scene_light_state.ambient);
                 load_gx_light_slot(0);
                 return;
             }
             if (get_current_floor_area() == AREA_LOBBY) {
-                init_distant_light(0, light_table[i].direction.x, light_table[i].direction.y, light_table[i].direction.z);
-                GXInitLightDir(gx_light_objects, light_table[i].direction.x, light_table[i].direction.y, light_table[i].direction.z);
+                init_distant_light(0, light_table[i].direction.x, light_table[i].direction.y,
+                                   light_table[i].direction.z);
+                GXInitLightDir(gx_light_objects, light_table[i].direction.x, light_table[i].direction.y,
+                               light_table[i].direction.z);
                 set_gx_light_color(0, light_table[i].color.r, light_table[i].color.g, light_table[i].color.b);
                 load_gx_light_slot(0);
                 return;
             }
             init_distant_light(0, light_table[i].direction.x, light_table[i].direction.y, light_table[i].direction.z);
-            GXInitLightDir(gx_light_objects, light_table[i].direction.x, light_table[i].direction.y, light_table[i].direction.z);
+            GXInitLightDir(gx_light_objects, light_table[i].direction.x, light_table[i].direction.y,
+                           light_table[i].direction.z);
             set_gx_light_color(0, light_table[i].color.r, light_table[i].color.g, light_table[i].color.b);
             return;
         }
     }
     for (i = 0; i < actor_light_count; i++) {
         if (actor_light_table[i].id == obj->get_entity_id()) {
-            init_distant_light(0, actor_light_table[i].direction.x, actor_light_table[i].direction.y, actor_light_table[i].direction.z);
-            GXInitLightDir(gx_light_objects, actor_light_table[i].direction.x, actor_light_table[i].direction.y, actor_light_table[i].direction.z);
+            init_distant_light(0, actor_light_table[i].direction.x, actor_light_table[i].direction.y,
+                               actor_light_table[i].direction.z);
+            GXInitLightDir(gx_light_objects, actor_light_table[i].direction.x, actor_light_table[i].direction.y,
+                           actor_light_table[i].direction.z);
             set_light_ambient_color(scene_light_state.ambient, scene_light_state.ambient, scene_light_state.ambient);
-            set_gx_light_color(0, actor_light_table[i].color.r, actor_light_table[i].color.g, actor_light_table[i].color.b);
+            set_gx_light_color(0, actor_light_table[i].color.r, actor_light_table[i].color.g,
+                               actor_light_table[i].color.b);
             load_gx_light_slot(0);
             return;
         }
     }
     set_light_ambient_color(scene_light_state.ambient, scene_light_state.ambient, scene_light_state.ambient);
-    init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
-    GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
+    init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                       scene_light_state.view_direction.z);
+    GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                   scene_light_state.view_direction.z);
     set_gx_light_color(0, scene_light_state.color.r, scene_light_state.color.g, scene_light_state.color.b);
     load_gx_light_slot(0);
 }
 
 void restore_scene_lighting(void) {
     if (get_current_floor_area() == AREA_LOBBY) {
-        init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
-        GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
+        init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                           scene_light_state.view_direction.z);
+        GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                       scene_light_state.view_direction.z);
         set_gx_light_color(0, scene_light_state.color.r, scene_light_state.color.g, scene_light_state.color.b);
         load_gx_light_slot(0);
     } else {
-        init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
-        GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
+        init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                           scene_light_state.view_direction.z);
+        GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                       scene_light_state.view_direction.z);
         set_gx_light_color(0, scene_light_state.color.r, scene_light_state.color.g, scene_light_state.color.b);
         load_gx_light_slot(0);
     }
@@ -267,8 +281,10 @@ void set_light(const Vec *dir, const NJS_ARGB *color, f32 ambient) {
 
 void TObjLight::apply_distant_light() {
     set_light_ambient_color(scene_light_state.ambient, scene_light_state.ambient, scene_light_state.ambient);
-    init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
-    GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
+    init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                       scene_light_state.view_direction.z);
+    GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                   scene_light_state.view_direction.z);
     set_gx_light_color(0, scene_light_state.color.r, scene_light_state.color.g, scene_light_state.color.b);
     load_gx_light_slot(0);
 }
@@ -418,14 +434,15 @@ TSceneDirectionalLight::TSceneDirectionalLight(TObject *parent) : TSceneLight(pa
 void TSceneDirectionalLight::update_stub() {}
 
 void TSceneDirectionalLight::submit_scene_light_direction() {
-    init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
-    GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
+    init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                       scene_light_state.view_direction.z);
+    GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                   scene_light_state.view_direction.z);
 }
 
 void TSceneDirectionalLight::set_scene_light_diffuse() {
     set_gx_light_color(0, scene_light_state.color.r, scene_light_state.color.g, scene_light_state.color.b);
 }
-
 
 void TSceneDirectionalLight::render() {
     Vec v;
@@ -454,8 +471,10 @@ void init_light_stub(void *light) {}
 void TObjLight::debug_scene_light_hook() {}
 
 void TObjLight::init_directional_light() {
-    init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
-    GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y, scene_light_state.view_direction.z);
+    init_distant_light(0, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                       scene_light_state.view_direction.z);
+    GXInitLightDir(gx_light_objects, scene_light_state.view_direction.x, scene_light_state.view_direction.y,
+                   scene_light_state.view_direction.z);
 }
 
 void TObjLight::apply_scene_light_stub(TObjLightSceneLightState *state) {}
@@ -475,9 +494,9 @@ TSceneAmbientLight::TSceneAmbientLight(TObject *parent) : TSceneLight(parent) {
 void TSceneAmbientLight::init_stub() {}
 
 void TSceneAmbientLight::submit_scene_ambient_color() {
-    set_light_ambient_color(scene_light_state.ambient_color.r, scene_light_state.ambient_color.g, scene_light_state.ambient_color.b);
+    set_light_ambient_color(scene_light_state.ambient_color.r, scene_light_state.ambient_color.g,
+                            scene_light_state.ambient_color.b);
 }
-
 
 void TSceneAmbientLight::update_stub() {}
 
@@ -509,7 +528,7 @@ void PointLight::unregister_and_free() {
     ::operator delete(this);
 }
 
-void TSceneAmbientLight::render() {  }
+void TSceneAmbientLight::render() {}
 
 PointLight::PointLight(s32 index) {
     light_id = light_type_id_table[index];
@@ -524,30 +543,40 @@ PointLight::PointLight(s32 index) {
     apply_color();
 }
 
-void PointLight::set_position(Vec *position) { this->position.x = position->x; this->position.y = position->y; this->position.z = position->z; }
+void PointLight::set_position(Vec *position) {
+    this->position.x = position->x;
+    this->position.y = position->y;
+    this->position.z = position->z;
+}
 
 void PointLight::apply_position() {}
 
 void PointLight::apply_range() {}
 
-void copy_light_range(f32 *dst, f32 *src) { dst[0] = src[0]; dst[1] = src[1]; }
+void copy_light_range(f32 *dst, f32 *src) {
+    dst[0] = src[0];
+    dst[1] = src[1];
+}
 
-void PointLight::set_range(f32 *range) { copy_light_range(this->range, range); }
+void PointLight::set_range(f32 *range) {
+    copy_light_range(this->range, range);
+}
 
 void PointLight::enable() {}
 
 void PointLight::disable() {}
 
-void PointLight::set_color(f32 *argb) { color[0] = argb[1]; color[1] = argb[2]; color[2] = argb[3]; }
+void PointLight::set_color(f32 *argb) {
+    color[0] = argb[1];
+    color[1] = argb[2];
+    color[2] = argb[3];
+}
 
 void PointLight::apply_color() {}
 
 LightEntry default_scene_light_config = {
-    { 0.0f, -0.5f, 0.5f },
-    { 0.0f, 0.0f, 1.0f },
-    0.3f, 0.96f, 0.3f,
-    { 0.0f, 0.7f, 0.8f, 0.8f },
-    { 0.0f, 1.0f, 1.0f, 1.0f },
+    { 0.0f, -0.5f, 0.5f },      { 0.0f, 0.0f, 1.0f },       0.3f, 0.96f, 0.3f,
+    { 0.0f, 0.7f, 0.8f, 0.8f }, { 0.0f, 1.0f, 1.0f, 1.0f },
 };
 
 TSceneDirectionalLight *directional_light_instance;

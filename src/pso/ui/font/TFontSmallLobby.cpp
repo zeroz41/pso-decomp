@@ -26,9 +26,7 @@ TFontPlayerStatusHelp::TFontPlayerStatusHelp(u32 id) : TFontSmallHelp(id, -1, -1
     card_status_bits = 5;
 }
 
-TFontPlayerStatusHelp::~TFontPlayerStatusHelp() {
-
-}
+TFontPlayerStatusHelp::~TFontPlayerStatusHelp() {}
 
 void TFontPlayerStatusHelp::run_task() {
     s32 status_bits;
@@ -123,4 +121,6 @@ void advance_card_status(s32 local_client_id) {
     update_card_window_flags(local_client_id, card_status_bits);
 }
 
-TObject *TWindowCtrlMain::get_instance() { return instance; }
+TObject *TWindowCtrlMain::get_instance() {
+    return instance;
+}

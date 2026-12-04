@@ -78,13 +78,18 @@ s32 gigue_missile_power;
 s32 gigue_shot_power;
 
 const char *me1_gi_gue_model_filename_table[4] = {
-    "gi_gue_all.nj", "gi_gue_missile.nj", "gi_gue_barrier.nj", NULL,
+    "gi_gue_all.nj",
+    "gi_gue_missile.nj",
+    "gi_gue_barrier.nj",
+    NULL,
 };
 
 const char *me1_gi_gue_motion_filename_table[10] = {
-    "damage_gi_gue_all.njm", "fire_gi_gue_all.njm", "missile_gi_gue_all.njm", "move_gi_gue_all.njm",
-    "wait_gi_gue_all.njm", "rot_gi_gue_missile.njm", "exp_exp_barrier.njm", "on_on_barrier.njm",
-    "redu_redu_barrier.njm", NULL,
+    "damage_gi_gue_all.njm",  "fire_gi_gue_all.njm",
+    "missile_gi_gue_all.njm", "move_gi_gue_all.njm",
+    "wait_gi_gue_all.njm",    "rot_gi_gue_missile.njm",
+    "exp_exp_barrier.njm",    "on_on_barrier.njm",
+    "redu_redu_barrier.njm",  NULL,
 };
 
 BmlResourceDescriptor gigue_bml_descriptor = {
@@ -92,13 +97,18 @@ BmlResourceDescriptor gigue_bml_descriptor = {
 };
 
 const char *gigue_low_model_names[4] = {
-    "lo_gi_gue_all.nj", "gi_gue_missile.nj", "gi_gue_barrier.nj", NULL,
+    "lo_gi_gue_all.nj",
+    "gi_gue_missile.nj",
+    "gi_gue_barrier.nj",
+    NULL,
 };
 
 const char *gi_gue_njm_name_table[10] = {
-    "damage_gi_gue_all.njm", "fire_gi_gue_all.njm", "missile_gi_gue_all.njm", "move_gi_gue_all.njm",
-    "wait_gi_gue_all.njm", "rot_gi_gue_missile.njm", "exp_exp_barrier.njm", "on_on_barrier.njm",
-    "redu_redu_barrier.njm", NULL,
+    "damage_gi_gue_all.njm",  "fire_gi_gue_all.njm",
+    "missile_gi_gue_all.njm", "move_gi_gue_all.njm",
+    "wait_gi_gue_all.njm",    "rot_gi_gue_missile.njm",
+    "exp_exp_barrier.njm",    "on_on_barrier.njm",
+    "redu_redu_barrier.njm",  NULL,
 };
 
 BmlResourceDescriptor gigue_low_bml_descriptor = {
@@ -106,24 +116,23 @@ BmlResourceDescriptor gigue_low_bml_descriptor = {
 };
 
 TObjMotionAction gigue_enemy_param_table[9] = {
-    {MOTION_MODE_CHAIN, 0, 4, 0.7f, 0},
-    {MOTION_MODE_LOOP, 1, 3, 0.7f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 2, 0.6f, 0x4},
-    {MOTION_MODE_CHAIN, 7, 1, 0.6f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x8},
-    {MOTION_MODE_CHAIN, 7, 0, 0.5f, 0x8},
-    {MOTION_MODE_CHAIN, 7, 3, 0.7f, 0x1},
-    {MOTION_MODE_LOOP, 7, 3, 0.7f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 3, 0.7f, 0x1},
+    { MOTION_MODE_CHAIN, 0, 4, 0.7f, 0 },   { MOTION_MODE_LOOP, 1, 3, 0.7f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 2, 0.6f, 0x4 }, { MOTION_MODE_CHAIN, 7, 1, 0.6f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x8 }, { MOTION_MODE_CHAIN, 7, 0, 0.5f, 0x8 },
+    { MOTION_MODE_CHAIN, 7, 3, 0.7f, 0x1 }, { MOTION_MODE_LOOP, 7, 3, 0.7f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 3, 0.7f, 0x1 },
 };
 
 EnemyMoveParams gigue_move_params = {
-    150.0f, 0.46296296f, 0x300, {0x1E0000, 0, 1, 0},
+    150.0f,
+    0.46296296f,
+    0x300,
+    { 0x1E0000, 0, 1, 0 },
 };
 
 CollisionBody gigue_collision_bodies[2] = {
-    {{0.0f, 15.0f, 0.0f}, 15.0f, 0.0f, 0, 0x8001, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 15.0f, 0.0f}, 12.0f, 0.0f, 0, 0xA000002, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 15.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8001, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 12.0f, 0.0f, 0, 0xA000002, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 const char *me1_gi_gue_name = "TObjEneMe1GiGue";
@@ -133,7 +142,7 @@ void TObjEneMe1GiGue::load_params_from_table(s32 i) {
     texlist = gigue_resource->models[i].texlist;
 }
 
-void TObjEneMe1GiGue::update_attack() {  }
+void TObjEneMe1GiGue::update_attack() {}
 
 f32 TObjEneMe1GiGue::get_gigue_float_parameter(s32 i) {
     return me1_gi_gue_param_table->floats[i];
@@ -143,14 +152,13 @@ s32 TObjEneMe1GiGue::get_gigue_int_parameter(s32 i) {
     return me1_gi_gue_param_table->ints[i];
 }
 
+void TObjEneMe1GiGue::run_miss_reaction() {}
 
-void TObjEneMe1GiGue::run_miss_reaction() {  }
+void TObjEneMe1GiGue::run_move_action() {}
 
-void TObjEneMe1GiGue::run_move_action() {  }
+void TObjEneMe1GiGue::run_attack_action() {}
 
-void TObjEneMe1GiGue::run_attack_action() {  }
-
-void TObjEneMe1GiGue::run_idle_action() {  }
+void TObjEneMe1GiGue::run_idle_action() {}
 
 TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TObjEnemyCustom(parent) {
     m_name = me1_gi_gue_name;
@@ -218,7 +226,6 @@ TObjEneMe1GiGue::~TObjEneMe1GiGue() {
 }
 
 void TObjEneMe1GiGue::load_resources() {
-
     if (is_split_screen()) {
         gigue_resource = new BmlResource(1, &gigue_low_bml_descriptor, 0, 0, NULL);
     } else {
@@ -232,8 +239,9 @@ void TObjEneMe1GiGue::load_resources() {
     TObjEneMe1GiGueMissile::init_global();
     TObjEneMe1GiGueBarrier::init_global();
     {
-    NpcAnimationBinding binding = { gigue_resource->motions, gigue_enemy_param_table, 0, 1, 9 };
-    TObjNpcEnemy::register_animated_chunk(0x41, gigue_resource->models->model, gigue_resource->models->texlist, &binding, gigue_collision_bodies[0].radius, 15.0f);
+        NpcAnimationBinding binding = { gigue_resource->motions, gigue_enemy_param_table, 0, 1, 9 };
+        TObjNpcEnemy::register_animated_chunk(0x41, gigue_resource->models->model, gigue_resource->models->texlist,
+                                              &binding, gigue_collision_bodies[0].radius, 15.0f);
     }
 }
 
@@ -347,6 +355,7 @@ void TObjEneMe1GiGue::dispatch_state() {
 }
 
 #pragma fp_contract on
+
 void TObjEneMe1GiGue::render() {
     s32 vis;
     s32 ok;
@@ -421,9 +430,10 @@ void TObjEneMe1GiGue::render() {
     cameraFade.clear_flag_and_notify();
     model_render_flags = saved_model_render_flags;
 }
+
 #pragma fp_contract reset
 
-void TObjEneMe1GiGue::run_demo_task() {  }
+void TObjEneMe1GiGue::run_demo_task() {}
 
 void TObjEneMe1GiGue::update_idle_state() {
     if (behavior_flags & 0x40000) {
@@ -505,7 +515,8 @@ void TObjEneMe1GiGue::update_circling_state() {
             Vec d = ((TObjBase *)target)->position;
             subtract_vector(&d, &position);
             if (d.x * d.x + d.z * d.z <= attackRange * attackRange &&
-                angle_difference_abs(-(s32)(RADIANS_TO_ANGLE * atan2_float(d.z, d.x)) + ANGLE_DEGREES(90), rotation.y) < attackAngle / 2) {
+                angle_difference_abs(-(s32)(RADIANS_TO_ANGLE * atan2_float(d.z, d.x)) + ANGLE_DEGREES(90), rotation.y) <
+                    attackAngle / 2) {
                 s32 next;
                 approachCount++;
                 if (approachCount > 2) {
@@ -591,10 +602,11 @@ void TObjEneMe1GiGue::update_missile_state() {
             if (frame >= 20.0f) {
                 capture_shot_origins();
                 if ((particle = spawn_particle_effect(&missileOrigin, 515)) != NULL) {
-                    Angle3 dir = {ANGLE_DEGREES(90), 0, 0};
+                    Angle3 dir = { ANGLE_DEGREES(90), 0, 0 };
                     particle->set_direction(&dir);
                 }
-                TObjEneMe1GiGueMissile::create(this, &missileOrigin, &target->body_center, gigue_missile_speed, (f32)gigue_missile_power);
+                TObjEneMe1GiGueMissile::create(this, &missileOrigin, &target->body_center, gigue_missile_speed,
+                                               (f32)gigue_missile_power);
                 play_sound_effect(remap_sound_id(0x3A31E), &position, 0, 0);
                 state = 3;
             }
@@ -860,7 +872,8 @@ void TObjEneMe1GiGue::update_rush_attack() {
             this->state = 4;
             this->velocity.x = this->velocity.z = 0.0f;
         } else {
-            if (xz_distance_squared(&this->position, &this->moveDestination) <= (10.0f + this->moveSpeed) * (10.0f + this->moveSpeed)) {
+            if (xz_distance_squared(&this->position, &this->moveDestination) <=
+                (10.0f + this->moveSpeed) * (10.0f + this->moveSpeed)) {
                 this->state = 4;
                 this->velocity.x = this->velocity.z = 0.0f;
             }
@@ -987,8 +1000,7 @@ void TObjEneMe1GiGue::break_apart() {
     Vec pos;
     VecCopy(&pos, &position);
     pos.y += 40.0f + flightHeight;
-    create_breakup_mdl(gigue_breakup_model, NULL,
-                       texlist, &pos, rotation.y);
+    create_breakup_mdl(gigue_breakup_model, NULL, texlist, &pos, rotation.y);
     refresh_lobby_state();
     send_entity_set_flags();
     spawn_particle_effect(&pos, 517);
@@ -1017,8 +1029,7 @@ void TObjEneMe1GiGue::spawn_targeted_shot(s32 index) {
         angles.y = rotation.y + ((index & 1) ? -ANGLE_DEGREES(45) : ANGLE_DEGREES(45));
         angles.z = 0;
         new TObjEneMe1GiGueHomingShot(&shotOrigin, targetIds[index], &angles, index * 3,
-                          random_ratio() <= get_gigue_float_parameter(5),
-                          entity_id);
+                                      random_ratio() <= get_gigue_float_parameter(5), entity_id);
     }
 }
 
@@ -1070,11 +1081,12 @@ void TObjEneMe1GiGue::apply_hit_shake(TObjChara *player) {
 
 s32 TObjEneMe1GiGue::remap_sound_id(s32 id) {
     s32 area = get_current_floor_area();
-    if (id == 0x3A344) return area == AREA_TOWER ? 0x40039E14 : id;
-    if (id == 0x3A345) return area == AREA_TOWER ? 0x40039415 : id;
+    if (id == 0x3A344)
+        return area == AREA_TOWER ? 0x40039E14 : id;
+    if (id == 0x3A345)
+        return area == AREA_TOWER ? 0x40039415 : id;
     return remap_sound_for_area(id);
 }
-
 
 void TObjEneMe1GiGue::update_landing_state() {
     f32 height;
@@ -1151,7 +1163,6 @@ void TObjEneMe1GiGue::init() {
     }
 }
 
-
 void TObjEneMe1GiGue::add_target_in_cone(TObjChara *target) {
     int angle;
     if (this->targetCount < 12 && target != NULL && target != this && !(target->actorFlags & 0x06000800)) {
@@ -1206,6 +1217,7 @@ void TObjEneMe1GiGue::load_params() {
 }
 
 #pragma pool_data off
+
 void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
     f32 best;
     s32 ang;
@@ -1217,7 +1229,7 @@ void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
     best = 0.0f;
     best_ang = ang;
     push_matrix_from(&identity_matrix);
-    Vec v = {200.0f, 0.0f, 0.0f};
+    Vec v = { 200.0f, 0.0f, 0.0f };
     rotate_matrix_y(0, ang);
     for (i = 0; i < 3; i++) {
         matrix_mult_vec(0, &v, &moveDestination);
@@ -1237,13 +1249,14 @@ void TObjEneMe1GiGue::find_open_direction(Vec *dir) {
     }
     pop_matrix();
     push_matrix_from(&identity_matrix);
-    Vec w = {0.0f, 0.0f, 0.0f};
+    Vec w = { 0.0f, 0.0f, 0.0f };
     w.x = best;
     rotate_matrix_y(0, best_ang);
     matrix_mult_vec(0, &w, &moveDestination);
     vec3_add_to(&moveDestination, &body_center);
     pop_matrix();
 }
+
 #pragma pool_data reset
 
 s32 TObjEneMe1GiGue::update_action_hold_status() {
@@ -1276,36 +1289,49 @@ s32 TObjEneMe1GiGue::check_vector_bit(Vec *pos) {
     return (u32)__cntlzw(hit->hit_mask & 4) >> 5;
 }
 
-BmlResource *TObjEneMe1GiGue::get_resource() { return gigue_resource; }
-
+BmlResource *TObjEneMe1GiGue::get_resource() {
+    return gigue_resource;
+}
 
 Vec *TObjEneMe1GiGue::update_and_get_pos() {
     capture_shot_origins();
     return &rootPosition;
 }
 
-s32 TObjEneMe1GiGue::get_rotation_y() { return rotation.y; }
+s32 TObjEneMe1GiGue::get_rotation_y() {
+    return rotation.y;
+}
 
-s32 TObjEneMe1GiGue::get_barrier_duration() { return barrierDuration; }
+s32 TObjEneMe1GiGue::get_barrier_duration() {
+    return barrierDuration;
+}
 
 s32 TObjEneMe1GiGue::is_active_state() {
     s32 r = 0;
     s16 v = mode;
-    if (v == 9) goto yes;
-    if (v == 10) goto yes;
-    if (v == 11) goto yes;
-    if (v == 4) goto yes;
-    if (v != 5) goto done;
+    if (v == 9)
+        goto yes;
+    if (v == 10)
+        goto yes;
+    if (v == 11)
+        goto yes;
+    if (v == 4)
+        goto yes;
+    if (v != 5)
+        goto done;
 yes:
     r = 1;
 done:
     return (u8)r;
 }
 
-void TObjEneMe1GiGue::set_barrier_active() { behavior_flags |= 0x80000; }
+void TObjEneMe1GiGue::set_barrier_active() {
+    behavior_flags |= 0x80000;
+}
 
-void TObjEneMe1GiGue::clear_barrier_active() { behavior_flags &= ~0x80000; }
-
+void TObjEneMe1GiGue::clear_barrier_active() {
+    behavior_flags &= ~0x80000;
+}
 
 f32 TObjEneMe1GiGue::receive_physical_attack(TObjChara *attacker, f32 power) {
     f32 damage = 0.0f;
@@ -1318,7 +1344,8 @@ f32 TObjEneMe1GiGue::receive_physical_attack(TObjChara *attacker, f32 power) {
     return damage;
 }
 
-f32 TObjEneMe1GiGue::receive_direct_attack(TObjBase *attacker, DirectAttackPayload hit, CollisionBody *source, s32, s32) {
+f32 TObjEneMe1GiGue::receive_direct_attack(TObjBase *attacker, DirectAttackPayload hit, CollisionBody *source, s32,
+                                           s32) {
     f32 damage = 0.0f;
     if (behavior_flags & 0x80000) {
         show_miss_popup(&body_center);

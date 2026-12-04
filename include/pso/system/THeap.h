@@ -26,18 +26,17 @@ public:
     heap_node *heap_nodes;
     size_t pad_04;
     size_t align;
-    size_t pad_0C;  // pad_0C, pad_10: zeroed by the constructor, never read
+    size_t pad_0C; // pad_0C, pad_10: zeroed by the constructor, never read
     size_t pad_10;
 
 public:
     THeap(size_t size, int align);
     ~THeap();
     void *operator new(size_t size);
-    void  operator delete(void *ptr);
+    void operator delete(void *ptr);
     void *heap_alloc(size_t size);
     void *heap_zalloc(size_t size);
-    void  heap_free(void *ptr);
+    void heap_free(void *ptr);
 };
-
 
 #endif

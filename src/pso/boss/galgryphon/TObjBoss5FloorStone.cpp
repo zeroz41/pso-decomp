@@ -24,11 +24,11 @@ TObjBoss5FloorStone::TObjBoss5FloorStone(TObject *parent) : TObject(parent) {
 
 TObjBoss5FloorStone::~TObjBoss5FloorStone() {}
 
-void TObjBoss5FloorStone::run_task() {  }
+void TObjBoss5FloorStone::run_task() {}
 
 void TObjBoss5FloorStone::render() {
     if (!is_any_teammate_in_state()) {
-    draw_shadowed_object(boss5_common_texture_list, boss5_common_bml_resource->models[5].model);
+        draw_shadowed_object(boss5_common_texture_list, boss5_common_bml_resource->models[5].model);
     }
 }
 

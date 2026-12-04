@@ -16,7 +16,7 @@ struct TWindowCtrlMain : public TObject {
     static void reset_windows();
     static void disable_display();
     static void enable_display();
-    static TObject * window_task_root;
+    static TObject *window_task_root;
     static s32 display_flags;
     static TObject *instance;
     static TWindowCtrlScreen *screen_controller;
@@ -41,7 +41,6 @@ struct TWindowCtrlMain : public TObject {
     static void update_fade_alphas();
     static void set_fill_color(s32 viewport_index, s32 color);
     static void free_shared_draw_context();
-
 };
 
 LAYOUT_ASSERT(TWindowCtrlMain_size, sizeof(TWindowCtrlMain) == 0x1C);

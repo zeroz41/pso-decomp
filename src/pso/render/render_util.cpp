@@ -19,11 +19,13 @@
 struct TevChannelTable {
     GXTevColorChan chan[4];
 };
+
 struct TevSwapSelTable {
     GXTevSwapSel sel[4];
 };
-static const TevChannelTable tev_channel_table = {GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA};
-static const TevSwapSelTable tev_swap_sel_table = {GX_TEV_SWAP1, GX_TEV_SWAP2, GX_TEV_SWAP3, GX_TEV_SWAP0};
+
+static const TevChannelTable tev_channel_table = { GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA };
+static const TevSwapSelTable tev_swap_sel_table = { GX_TEV_SWAP1, GX_TEV_SWAP2, GX_TEV_SWAP3, GX_TEV_SWAP0 };
 
 s32 calc_triangle_normal(const Vec *tri, Vec *out) {
     Vec a;
@@ -87,12 +89,12 @@ void set_tev_swap_channels(u8 r, u8 g, u8 b, u8 a) {
 
 #include "pso/render/RenderUtilHelpers.h"
 
-NJS_ARGB chunk_material_color_half_alpha_f32 = {0.5f, 0.0f, 0.0f, 0.0f};
-NJS_ARGB debug_color_purple_half_alpha = {0.5f, 0.5f, 0.0f, 0.5f};
-NJS_ARGB debug_color_green_half_alpha = {0.5f, 0.0f, 1.0f, 0.0f};
-NJS_ARGB debug_color_blue_alpha30 = {0.3f, 0.0f, 0.0f, 1.0f};
-NJS_ARGB debug_color_blue = {1.0f, 0.0f, 0.0f, 1.0f};
-NJS_ARGB trap_ancient_light_color = {0.2f, 1.0f, 1.0f, 1.0f};
+NJS_ARGB chunk_material_color_half_alpha_f32 = { 0.5f, 0.0f, 0.0f, 0.0f };
+NJS_ARGB debug_color_purple_half_alpha = { 0.5f, 0.5f, 0.0f, 0.5f };
+NJS_ARGB debug_color_green_half_alpha = { 0.5f, 0.0f, 1.0f, 0.0f };
+NJS_ARGB debug_color_blue_alpha30 = { 0.3f, 0.0f, 0.0f, 1.0f };
+NJS_ARGB debug_color_blue = { 1.0f, 0.0f, 0.0f, 1.0f };
+NJS_ARGB trap_ancient_light_color = { 0.2f, 1.0f, 1.0f, 1.0f };
 
 u32 saved_model_render_flags;
 u32 saved_chunk_polygon_flags_and_mask;
@@ -101,9 +103,17 @@ u32 color_draw_saved_render_flags;
 u32 color_draw_saved_and_mask;
 u32 color_draw_saved_or_mask;
 
-void set_cull_none() { GXSetCullMode(GX_CULL_NONE); }
-void set_cull_front() { GXSetCullMode(GX_CULL_FRONT); }
-void set_cull_back() { GXSetCullMode(GX_CULL_BACK); }
+void set_cull_none() {
+    GXSetCullMode(GX_CULL_NONE);
+}
+
+void set_cull_front() {
+    GXSetCullMode(GX_CULL_FRONT);
+}
+
+void set_cull_back() {
+    GXSetCullMode(GX_CULL_BACK);
+}
 
 void set_shadow_material_state() {
     NJS_ARGB color;
@@ -268,11 +278,15 @@ u32 calc_pulse_flash_color(u8 r, u8 g, u8 b, s32 frame, s32 period, s32 start, s
 
 ZeroedGlobalObject::~ZeroedGlobalObject() {}
 
-ZeroedGlobalObject::ZeroedGlobalObject() { first_word = 0; }
+ZeroedGlobalObject::ZeroedGlobalObject() {
+    first_word = 0;
+}
 
 // Debug-draw entry points; their bodies are compiled out of the release game.
 void debug_draw_line(const Vec *from, const Vec *to, u32 from_color, u32 to_color) {}
+
 void debug_draw_marker(const Vec *pos, f32 size) {}
+
 void debug_draw_box(const Vec *pos, const s32 *rotation, const Vec *size, const NJS_ARGB *color) {}
 
 extern "C" void debug_draw_uniform_scaled(const Vec *pos, const NJS_ARGB *color, f32 size) {
@@ -284,6 +298,7 @@ extern "C" void debug_draw_uniform_scaled(const Vec *pos, const NJS_ARGB *color,
 }
 
 void debug_draw_scaled(const Vec *pos, Vec *scale, const NJS_ARGB *color) {}
+
 void debug_draw_sphere(const Vec *pos, const NJS_ARGB *color, f32 radius) {}
 
 f32 horizontal_distance_squared(const Vec *a, const Vec *b) {
@@ -322,6 +337,7 @@ s32 f32_bits(f32 value) {
         f32 f;
         s32 i;
     } u;
+
     u.f = value;
     return u.i;
 }
@@ -331,19 +347,32 @@ f32 bits_to_f32(s32 bits) {
         f32 f;
         s32 i;
     } u;
+
     u.i = bits;
     return u.f;
 }
 
-void set_inverse_alpha_blend() { set_color_blending_mode(0, 5); set_color_blending_mode(1, 6); }
+void set_inverse_alpha_blend() {
+    set_color_blending_mode(0, 5);
+    set_color_blending_mode(1, 6);
+}
 
-void set_inverse_color_blend() { set_color_blending_mode(0, 5); set_color_blending_mode(1, 7); }
+void set_inverse_color_blend() {
+    set_color_blending_mode(0, 5);
+    set_color_blending_mode(1, 7);
+}
 
 // Ninja's default blending: source alpha over inverse source alpha.
-void set_default_alpha_blend() { set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); }
+void set_default_alpha_blend() {
+    set_color_blending_mode(0, 8);
+    set_color_blending_mode(1, 6);
+}
 
 // Source alpha added onto the destination.
-void set_additive_blend() { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); }
+void set_additive_blend() {
+    set_color_blending_mode(0, 8);
+    set_color_blending_mode(1, 10);
+}
 
 s32 angle_difference_abs(s32 a, s32 b) {
     s16 d = (u16)b - (u16)a;
@@ -468,7 +497,7 @@ f32 vec_distance_squared(Vec *a, Vec *b) {
 
 // The original pools +1e-5f before -1e-5f although it loads -1e-5f first, which no source
 // order reproduces here; the two constants are read by address and defined at the end of this file.
-extern "C" const f32 near_zero_epsilon; // 1e-5f
+extern "C" const f32 near_zero_epsilon;     // 1e-5f
 extern "C" const f32 near_zero_neg_epsilon; // -1e-5f
 
 s32 is_near_zero(f32 value) {
@@ -480,8 +509,7 @@ s32 is_near_zero(f32 value) {
 
 s32 vec_has_nonfinite(Vec *v) {
     bool result = false;
-    if (is_float_nonfinite(v->x) || is_float_nonfinite(v->y) ||
-        is_float_nonfinite(v->z)) {
+    if (is_float_nonfinite(v->x) || is_float_nonfinite(v->y) || is_float_nonfinite(v->z)) {
         result = true;
     }
     return result;

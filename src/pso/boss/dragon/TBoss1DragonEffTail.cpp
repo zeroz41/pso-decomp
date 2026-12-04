@@ -47,10 +47,20 @@ TBoss1DragonEffTail::~TBoss1DragonEffTail() {
     delete attack_history;
     attack_history = NULL;
 }
-void TBoss1DragonEffTail::clear_attack_history() { fill_value_array(attack_history); }
-void TBoss1DragonEffTail::disable() { this->sweep_side = 0; clear_attack_history(); }
 
-void TBoss1DragonEffTail::enable() { this->sweep_side = 1; clear_attack_history(); }
+void TBoss1DragonEffTail::clear_attack_history() {
+    fill_value_array(attack_history);
+}
+
+void TBoss1DragonEffTail::disable() {
+    this->sweep_side = 0;
+    clear_attack_history();
+}
+
+void TBoss1DragonEffTail::enable() {
+    this->sweep_side = 1;
+    clear_attack_history();
+}
 
 void TBoss1DragonEffTail::apply_hit_if_active(TObjChara *target, const f32 *) {
     target->receive_physical_attack((TObjChara *)this->owner, 1.0f);
@@ -103,5 +113,6 @@ void TBoss1DragonEffTail::run_task() {
     }
     this->dragon->reload_difficulty_stats();
 }
-void TBoss1DragonEffTail::render() {  }
+
+void TBoss1DragonEffTail::render() {}
 }

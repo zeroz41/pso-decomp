@@ -107,6 +107,7 @@ void TObjBoss2DustCtrl::run_task() {
     }
     pop_matrix();
 }
+
 #pragma pop
 
 s32 TObjBoss2DustCtrl::next_strip_slot() {
@@ -143,10 +144,24 @@ void TObjBoss2Dust::run_task() {
     }
 }
 
-void TObjBoss2Dust::render() { boss2_dust_draw_at(&position, strip_slot); }
+void TObjBoss2Dust::render() {
+    boss2_dust_draw_at(&position, strip_slot);
+}
 
-void init_boss2_tunnel(void) { load_boss2_common_resource(); TObjBoss2Tunnel::clear_target_flags(); TObjBoss2DustCtrl::init_strips(); }
+void init_boss2_tunnel(void) {
+    load_boss2_common_resource();
+    TObjBoss2Tunnel::clear_target_flags();
+    TObjBoss2DustCtrl::init_strips();
+}
 
-void create_boss2_tunnel(void) { TObjBoss2Tunnel::create(); TObjBoss2Tunnel::create_parent_object(); TObjBoss2DustCtrl::create(); }
+void create_boss2_tunnel(void) {
+    TObjBoss2Tunnel::create();
+    TObjBoss2Tunnel::create_parent_object();
+    TObjBoss2DustCtrl::create();
+}
 
-void free_boss2_tunnel(void) { TObjBoss2DustCtrl::free_strips(); TObjBoss2Tunnel::free_state(); free_boss2_common_resource(); }
+void free_boss2_tunnel(void) {
+    TObjBoss2DustCtrl::free_strips();
+    TObjBoss2Tunnel::free_state();
+    free_boss2_common_resource();
+}

@@ -23,11 +23,10 @@ TAdGuideTxtGC::TAdGuideTxtGC(TObject *parent) : TObject(parent) {
     }
     create_draw_line_ctrl(this, 9, 0.0f);
 }
+
 #pragma pop
 
-TAdGuideTxtGC::~TAdGuideTxtGC() {
-
-}
+TAdGuideTxtGC::~TAdGuideTxtGC() {}
 
 #pragma push
 #pragma fp_contract on
@@ -45,6 +44,7 @@ void TAdGuideTxtGC::run_task() {
         position[i].y = FUSED_MUL_ADD(20.0f, (f32)i, 370.0f);
     }
 }
+
 #pragma pop
 
 void TAdGuideTxtGC::set_line(s32 index, const char *line) {

@@ -48,40 +48,51 @@
 #include "ArrayCount.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
-const char *bm_boss7_crawfish_motion_names[7] = {
-    "begin_begin_body.njm", "damage_damage_body.njm", "ride_ride_body.njm", "walk_walk_body.njm",
-    "dive_dive_body.njm", "wait_wait_body.njm", NULL
-};
-BmlResourceDescriptor bm_boss7_crawfish_resource_descriptor = {
-    "bm_boss7_crawfish.bml", bm_boss7_crawfish_model_names, bm_boss7_crawfish_motion_names, 2, 6
-};
+const char *bm_boss7_crawfish_motion_names[7] = { "begin_begin_body.njm",
+                                                  "damage_damage_body.njm",
+                                                  "ride_ride_body.njm",
+                                                  "walk_walk_body.njm",
+                                                  "dive_dive_body.njm",
+                                                  "wait_wait_body.njm",
+                                                  NULL };
+BmlResourceDescriptor bm_boss7_crawfish_resource_descriptor = { "bm_boss7_crawfish.bml", bm_boss7_crawfish_model_names,
+                                                                bm_boss7_crawfish_motion_names, 2, 6 };
 // The action table the ctor installs (name inferred).
 TObjMotionAction crawfish_action_table[6] = {
-    { MOTION_MODE_CHAIN, 3, 0, 0.6f, 0 },
-    { MOTION_MODE_ONCE, 0, 1, 0.6f, 0 },
-    { MOTION_MODE_CHAIN, 5, 2, 0.7f, 0 },
-    { MOTION_MODE_LOOP, 0, 3, 0.6f, 0 },
-    { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 },
-    { MOTION_MODE_LOOP, 0, 5, 1.9f, 0 },
+    { MOTION_MODE_CHAIN, 3, 0, 0.6f, 0 }, { MOTION_MODE_ONCE, 0, 1, 0.6f, 0 }, { MOTION_MODE_CHAIN, 5, 2, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 3, 0.6f, 0 },  { MOTION_MODE_ONCE, 0, 4, 0.6f, 0 }, { MOTION_MODE_LOOP, 0, 5, 1.9f, 0 },
 };
 const char *TBoss7Crawfish::class_name = "TBoss7Crawfish";
-const CollisionBody crawfish_collision_body_desc = {{0.0f, 0.0f, 0.0f}, 10.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f};
+const CollisionBody crawfish_collision_body_desc = { { 0.0f, 0.0f, 0.0f }, 10.0f, 0.0f, 0, 0x8003,
+                                                     { 0.0f, 0.0f, 0.0f }, 0.0f };
 // is_visible measures the crawfish's distance from here (the arena centre is inferred).
-const Vec boss7_arena_center = {0.0f, 0.0f, 0.0f};
+const Vec boss7_arena_center = { 0.0f, 0.0f, 0.0f };
 
 // Defined without a shared declaration in their owners' headers.
 
 BmlResource *TBoss7Crawfish::shared_resource;
-void TBoss7Crawfish::set_anim_timer(s16 v) { this->requested_action = v; }
-f32 TBoss7Crawfish::get_health() { return this->play_speed; }
-void TBoss7Crawfish::clear_harmful_statuses() {  }
-void TBoss7Crawfish::apply_shock_status() {  }
-void TBoss7Crawfish::apply_movement_ailment(CollisionBody *) {  }
-void TBoss7Crawfish::apply_confusion_status() {  }
-void TBoss7Crawfish::apply_slow_status() {  }
-void TBoss7Crawfish::apply_paralysis() {  }
 
-void TBoss7Crawfish::apply_poison_status() {  }
+void TBoss7Crawfish::set_anim_timer(s16 v) {
+    this->requested_action = v;
+}
+
+f32 TBoss7Crawfish::get_health() {
+    return this->play_speed;
+}
+
+void TBoss7Crawfish::clear_harmful_statuses() {}
+
+void TBoss7Crawfish::apply_shock_status() {}
+
+void TBoss7Crawfish::apply_movement_ailment(CollisionBody *) {}
+
+void TBoss7Crawfish::apply_confusion_status() {}
+
+void TBoss7Crawfish::apply_slow_status() {}
+
+void TBoss7Crawfish::apply_paralysis() {}
+
+void TBoss7Crawfish::apply_poison_status() {}
 
 void TBoss7Crawfish::load_static_resource() {
     TBoss7Crawfish::shared_resource = new BmlResource(5, &bm_boss7_crawfish_resource_descriptor, 0, 0, NULL);
@@ -293,7 +304,9 @@ void TBoss7Crawfish::update() {
     }
 }
 
-void TBoss7Crawfish::advance_to_band_check() { change_state(5); }
+void TBoss7Crawfish::advance_to_band_check() {
+    change_state(5);
+}
 
 void TBoss7Crawfish::check_band_and_destroy() {
     if (is_passing_frame(14.0f)) {
@@ -343,7 +356,7 @@ void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
             }
         } else if (!target->obj_isState2_324()) {
             if (game_difficulty_selection == 3) {
-                if (((1.0f / 32768.0f) * (f32) rand()) <= 0.5f) {
+                if (((1.0f / 32768.0f) * (f32)rand()) <= 0.5f) {
                     attack.kind = 16;
                 } else {
                     attack.kind = 16;
@@ -423,5 +436,5 @@ void TBoss7Crawfish::register_attack_hits() {
 }
 
 s32 TBoss7Crawfish::is_within_x_limit() {
-    return (u32) __cntlzw((u32) (75.0f < position.x)) >> 5;
+    return (u32)__cntlzw((u32)(75.0f < position.x)) >> 5;
 }

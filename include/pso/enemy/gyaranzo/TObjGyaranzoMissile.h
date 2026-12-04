@@ -12,7 +12,7 @@ struct GyaranzoMissileLaunch {
     Vec *position;
     s32 rotation_x;
     s32 rotation_y;
-    f32 wobble_speed;   // scaled by 0.5-1.0 at random
+    f32 wobble_speed; // scaled by 0.5-1.0 at random
     f32 wobble_height;
     f32 pad_14;
 };

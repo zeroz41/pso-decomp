@@ -16,8 +16,10 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/chat/ChatShortcuts.h"
 
+char *get_chat_shortcut_text(s32 *text) {
+    return (char *)text;
+}
 
-char *get_chat_shortcut_text(s32 *text) { return (char *)text; }
 void submit_chat_text(char *text) {
     TObjBase *player;
     player = (TObjBase *)get_player_by_client_id(local_client_id);
@@ -34,7 +36,6 @@ void submit_chat_text(char *text) {
 }
 
 void chat_dispatch_accepted_result(ChatShortcut *submission) {
-
     switch (submission->kind.value) {
     case 1:
         submit_chat_text(submission->body.text);
@@ -48,6 +49,7 @@ void chat_dispatch_accepted_result(ChatShortcut *submission) {
         return;
     }
 }
+
 s32 chat_accept_submission(ChatShortcut *submission) {
     if (!TWindowCtrl::is_submit_cooldown_clear()) {
         return 0;
@@ -57,7 +59,9 @@ s32 chat_accept_submission(ChatShortcut *submission) {
     return 1;
 }
 
-void send_chat_shortcut(s32 index) { chat_accept_submission(get_chat_shortcut(index)); }
+void send_chat_shortcut(s32 index) {
+    chat_accept_submission(get_chat_shortcut(index));
+}
 
 #pragma inline_depth(1)
 #pragma auto_inline on
@@ -67,7 +71,10 @@ void clear_chat_shortcut(s32 i) {
     void **p = ((void **)get_chat_shortcut(i));
     *p = 0;
 }
-ChatShortcut *store_chat_shortcut(s32 index, const ChatShortcut *src) { return &(*get_chat_shortcut(index) = *src); }
+
+ChatShortcut *store_chat_shortcut(s32 index, const ChatShortcut *src) {
+    return &(*get_chat_shortcut(index) = *src);
+}
 
 ChatShortcut &ChatShortcut::operator=(const ChatShortcut &src) {
     kind = src.kind;
@@ -86,6 +93,7 @@ s32 is_chat_shortcut_set(s32 index) {
     }
     return 0;
 }
+
 ChatShortcut *get_chat_shortcut(s32 index) {
     u8 *p = (u8 *)((ChatShortcut *)get_character_save_record(0xFFFF) + index);
     return (ChatShortcut *)(p + offsetof(CharacterSaveRecord, chat_shortcuts));

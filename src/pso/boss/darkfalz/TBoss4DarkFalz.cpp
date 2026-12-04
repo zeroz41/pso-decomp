@@ -203,9 +203,13 @@ s32 boss4_type2_rafoie_level;
 s32 boss4_type2_rabarta_level;
 TBoss4DarkFalz *dark_falz_controller_instance;
 
-BmlResource *TBoss4DarkFalz::get_dat_resource() { return darkfalz_dat_resource; }
+BmlResource *TBoss4DarkFalz::get_dat_resource() {
+    return darkfalz_dat_resource;
+}
 
-s32 TBoss4DarkFalz::get_phase() { return state_index; }
+s32 TBoss4DarkFalz::get_phase() {
+    return state_index;
+}
 
 void *TBoss4DarkFalz::create(EnemyPlacement *set_data) {
     return new TBoss4DarkFalz(new TObjControl(tl_04), set_data);
@@ -235,8 +239,7 @@ void handle_6x19_dark_falz_actions(G_DarkFalzActions_6x19 *cmd) {
     if (boss == NULL) {
         return;
     }
-    if (cmd->state != -1 && cmd->state >= 0 && cmd->state < 16 &&
-        cmd->state != boss->get_phase()) {
+    if (cmd->state != -1 && cmd->state >= 0 && cmd->state < 16 && cmd->state != boss->get_phase()) {
         boss->change_state(cmd->state);
     }
     arg = cmd->form_action;
@@ -349,7 +352,7 @@ TBoss4DarkFalz::~TBoss4DarkFalz() {
     dark_falz_controller_instance = 0;
 }
 
-void TBoss4DarkFalz::run_death_reaction() {  }
+void TBoss4DarkFalz::run_death_reaction() {}
 
 void TBoss4DarkFalz::run_task() {
     if ((state_index != 0) && check_demo_mode()) {
@@ -365,10 +368,11 @@ void TBoss4DarkFalz::run_task() {
     }
 }
 
-void TBoss4DarkFalz::render() {  }
+void TBoss4DarkFalz::render() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss4DarkFalz::update_roar_sound_timer() {
     s32 state;
     s32 timer;
@@ -380,18 +384,19 @@ void TBoss4DarkFalz::update_roar_sound_timer() {
         timer = this->roar_timer - 1;
         this->roar_timer = timer;
         if (timer < 0) {
-            if (((1.0f / 32768.0f) * (f32) rand()) < 0.5f) {
+            if (((1.0f / 32768.0f) * (f32)rand()) < 0.5f) {
                 play_sound_effect(0x3A300, 0, 0, 0);
             } else {
                 play_sound_effect(0x3A801, 0, 0, 0);
             }
             {
-                f32 r = (1.0f / 32768.0f) * (f32) rand();
-                this->roar_timer = (s32) __fmadds(300.0f, r, 300.0f);
+                f32 r = (1.0f / 32768.0f) * (f32)rand();
+                this->roar_timer = (s32)__fmadds(300.0f, r, 300.0f);
             }
         }
     }
 }
+
 #pragma pop
 
 void TBoss4DarkFalz::freeze_all_players() {
@@ -550,25 +555,26 @@ void TBoss4DarkFalz::spawn_defeat_effects() {
 void copy_set_entry(void *arg0p, void *arg1p) {
 #define o ((struct SetEntryCopy *)arg0p)
 #define s ((struct SetEntryCopy *)arg1p)
-  struct SetEntryCopy *dest_first;
-  struct SetEntryCopy *dest_second;
-  struct SetEntryWords5 *dc = &o->params;
-  struct SetEntryWords5 *sc = &s->params;
-  o->set_index = s->set_index;
-  dest_second = (dest_first = o);
-  dest_second->kind = s->kind;
-  o->pad_04 = s->pad_04;
-  dest_first->entity_id = s->entity_id;
-  o->room = s->room;
-  o->wave = s->wave;
-  dest_first->pad_0C = s->pad_0C;
-  o->pad_0E = s->pad_0E;
-  dest_first->position = s->position;
-  o->rotation = s->rotation;
-  *dc = *sc;
-  dest_first->param_3C = s->param_3C;
-  o->param_3E = s->param_3E;
+    struct SetEntryCopy *dest_first;
+    struct SetEntryCopy *dest_second;
+    struct SetEntryWords5 *dc = &o->params;
+    struct SetEntryWords5 *sc = &s->params;
+    o->set_index = s->set_index;
+    dest_second = (dest_first = o);
+    dest_second->kind = s->kind;
+    o->pad_04 = s->pad_04;
+    dest_first->entity_id = s->entity_id;
+    o->room = s->room;
+    o->wave = s->wave;
+    dest_first->pad_0C = s->pad_0C;
+    o->pad_0E = s->pad_0E;
+    dest_first->position = s->position;
+    o->rotation = s->rotation;
+    *dc = *sc;
+    dest_first->param_3C = s->param_3C;
+    o->param_3E = s->param_3E;
 }
+
 #undef o
 #undef s
 #pragma pop
@@ -616,7 +622,7 @@ s32 TBoss4DarkFalz::is_timer_expired() {
     if ((losses_per_player < 1) || (losses_per_player > 19)) {
         losses_per_player = 2;
     }
-    if (this->minions_lost >= (s32) (losses_per_player * this->active_player_count)) {
+    if (this->minions_lost >= (s32)(losses_per_player * this->active_player_count)) {
         return 1;
     }
     return 0;
@@ -686,7 +692,10 @@ void TBoss4DarkFalz::run_state_update() {
         (this->*action)();
     }
 }
-s32 TBoss4DarkFalz::force_action_stub() { return 0; }
+
+s32 TBoss4DarkFalz::force_action_stub() {
+    return 0;
+}
 
 int TBoss4DarkFalz::is_online_or_split_screen() {
     u8 result;
@@ -712,7 +721,9 @@ s32 TBoss4DarkFalz::count_active_players() {
     return count;
 }
 
-void TBoss4DarkFalz::reset_child_ids() { this->next_child_index = 1; }
+void TBoss4DarkFalz::reset_child_ids() {
+    this->next_child_index = 1;
+}
 
 s32 TBoss4DarkFalz::alloc_child_ids(s16 *set_index_out, u16 *entity_id_out) {
     s32 n = next_child_index;
@@ -809,10 +820,13 @@ void TBoss4DarkFalz::push_players_out_of_zone(s32 zone) {
     landing = &dark_falz_push_zone_table[zone].landing;
     for (i = registered_player_count + registered_enemy_count; i < entity_table_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player == NULL) continue;
+        if (player == NULL)
+            continue;
         body = player->bodies;
-        if (body == NULL || !(body->flags & 0x20000)) continue;
-        if (xyz_distance(&entered->center, &player->position) <= radius) continue;
+        if (body == NULL || !(body->flags & 0x20000))
+            continue;
+        if (xyz_distance(&entered->center, &player->position) <= radius)
+            continue;
         for (j = 0; j < ARRAY_COUNT(dark_falz_push_zone_table); j++) {
             other = &dark_falz_push_zone_table[j];
             other_radius = dark_falz_push_zone_table[j].radius;

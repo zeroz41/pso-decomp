@@ -15,8 +15,8 @@
 
 // Check-window position for slots A and B.
 static const NJS_POINT2 mc_check_window_positions[2] = {
-    {85.0f, 183.0f},
-    {371.0f, 183.0f},
+    { 85.0f, 183.0f },
+    { 371.0f, 183.0f },
 };
 
 const char *TAdMcCheckGC::name = "TAdMcCheckGC";
@@ -63,7 +63,6 @@ TAdMcCheckGC::~TAdMcCheckGC() {
 }
 
 void TAdMcCheckGC::run_task() {
-
     if (TAdPlayerLoadGC::probe_card_slot(this->card_slot) == 0) {
         this->check_step = 0;
         if (this->warning_windows[0] != NULL) {
@@ -90,8 +89,9 @@ void TAdMcCheckGC::run_task() {
         }
         break;
     case 1:
-        if ((TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) && ((u32) (TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) == 0xFF83U)) {
-            if (((s32) this->step_frames > 10) && (this->warning_windows[0] == NULL)) {
+        if ((TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) &&
+            ((u32)(TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) == 0xFF83U)) {
+            if (((s32)this->step_frames > 10) && (this->warning_windows[0] == NULL)) {
                 this->warning_windows[0] = create(this->card_slot + 2);
             }
         } else {
@@ -103,8 +103,9 @@ void TAdMcCheckGC::run_task() {
         }
         break;
     case 2:
-        if ((TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) && ((u32) (TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) == 0xFF21U)) {
-            if (((s32) this->step_frames > 10) && (this->warning_windows[1] == NULL)) {
+        if ((TAdPlayerLoadGC::probe_and_check_card(this->card_slot) == 0) &&
+            ((u32)(TAdPlayerLoadGC::get_load_result(this->card_slot) + 0x10000) == 0xFF21U)) {
+            if (((s32)this->step_frames > 10) && (this->warning_windows[1] == NULL)) {
                 this->warning_windows[1] = create(this->card_slot + 4);
             }
         } else {
@@ -117,7 +118,7 @@ void TAdMcCheckGC::run_task() {
         break;
     case 3:
         if (TAdPlayerLoadGC::probe_and_check_card(this->card_slot) != 0) {
-            if ((s32) this->card_slot == 1) {
+            if ((s32)this->card_slot == 1) {
                 this->check_step = 5;
             } else {
                 this->check_step = 4;
@@ -126,7 +127,7 @@ void TAdMcCheckGC::run_task() {
                 this->warning_windows[2]->queue_destruction();
                 this->warning_windows[2] = NULL;
             }
-        } else if (((s32) this->step_frames > 10) && (this->warning_windows[2] == NULL)) {
+        } else if (((s32)this->step_frames > 10) && (this->warning_windows[2] == NULL)) {
             this->warning_windows[2] = create(this->card_slot + 6);
         }
         break;
@@ -137,19 +138,19 @@ void TAdMcCheckGC::run_task() {
                 this->warning_windows[3]->queue_destruction();
                 this->warning_windows[3] = NULL;
             }
-        } else if (((s32) this->step_frames > 10) && (this->warning_windows[3] == NULL)) {
+        } else if (((s32)this->step_frames > 10) && (this->warning_windows[3] == NULL)) {
             this->warning_windows[3] = create(this->card_slot + 8);
         }
         break;
     case 5:
         break;
     }
-    if ((s32) this->previous_step != (s32) this->check_step) {
+    if ((s32)this->previous_step != (s32)this->check_step) {
         this->step_frames = 0;
     } else {
         this->step_frames = (this->step_frames + 1);
     }
-    this->previous_step = (s32) this->check_step;
+    this->previous_step = (s32)this->check_step;
 }
 
 TObject *TAdMcCheckGC::create(s32 message) {
@@ -162,7 +163,8 @@ TObject *TAdMcCheckGC::create(s32 message) {
     menu->calc_layout_height(190.0f);
     return menu;
 }
-void TAdMcCheckGC::render() {  }
+
+void TAdMcCheckGC::render() {}
 
 void clear_draw_record(IndirectDrawRecord *record) {
     record->texlist = NULL;

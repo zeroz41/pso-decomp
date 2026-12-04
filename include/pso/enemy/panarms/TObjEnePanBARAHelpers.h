@@ -14,7 +14,9 @@
 // Small queries and helpers of the Pan Arms halves, defined here and compiled only by TObjEnePanBARA.cpp, which
 // includes this after TObjEnePanarms::create_bara.
 
-void ModelNodePositionCapture::clear() { set_chunk_model_node_callback(0); }
+void ModelNodePositionCapture::clear() {
+    set_chunk_model_node_callback(0);
+}
 
 s32 TObjEnePanBARA::is_chasing_or_attacking() {
     return state == 9 || state == 11;
@@ -22,9 +24,9 @@ s32 TObjEnePanBARA::is_chasing_or_attacking() {
 
 int TObjEnePanBARA::find_nearest_enemy_with_flag_alt_target(Vec *direction, f32 range) {
     s32 target_id;
-    this->actorFlags = (s32) (this->actorFlags | 0x02000000);
+    this->actorFlags = (s32)(this->actorFlags | 0x02000000);
     target_id = find_nearest_hittable_enemy(this, direction, range);
-    this->actorFlags = (s32) (this->actorFlags & 0xFDFFFFFF);
+    this->actorFlags = (s32)(this->actorFlags & 0xFDFFFFFF);
     return static_cast<u16>(target_id);
 }
 

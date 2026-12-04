@@ -10,7 +10,7 @@ struct TObjFogCollisionPoison : public TObjFogCollisionSwitch {
     virtual void draw_debug_text();
     virtual void init_params();
     virtual void run_task();
-    s32 poison_damage;  // damage per hit: the floor of scale.y times the difficulty factor
+    s32 poison_damage; // damage per hit: the floor of scale.y times the difficulty factor
     static void create();
     static void *create(ObjectSetData *set_data);
     static void clear_state_array();
@@ -31,12 +31,13 @@ public:
     TObjFogCollisionPoison_Ticker(TObject *parent, u16 client);
     virtual ~TObjFogCollisionPoison_Ticker();
     virtual void run_task();
-    s32 damage_interval;  // ticks between poison damage (150 first, then 30)
-    s32 damage_timer;     // ticks since the last damage
-    s32 contact_ticks;    // consecutive ticks inside the fog
+    s32 damage_interval; // ticks between poison damage (150 first, then 30)
+    s32 damage_timer;    // ticks since the last damage
+    s32 contact_ticks;   // consecutive ticks inside the fog
     u16 client;
     u8 pad_2A[0x2];
 };
+
 LAYOUT_ASSERT(TObjFogCollisionPoison_Ticker_size, sizeof(TObjFogCollisionPoison_Ticker) == 0x2C);
 void fog_reset_stub(void);
 void record_fog_collision_hit(s32 client, s32 param_no, s32 link_on);

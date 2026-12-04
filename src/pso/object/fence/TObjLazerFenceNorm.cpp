@@ -30,8 +30,9 @@ struct NJS_MOTION;
 
 extern "C" {
 __declspec(section ".data") const char *fe_obj_lazer2_4m_model_names[9] = {
-    "fe_obj_lazer2_4m.gj", "fe_obj_lazer2_4m_moto.gj", "fe_obj_lazer2_6m.gj", "fe_obj_lazer2_6m_moto.gj",
-    "fe_obj_lazer4_4m.gj", "fe_obj_lazer4_4m_moto.gj", "fe_obj_lazer4_6m.gj", "fe_obj_lazer4_6m_moto.gj", NULL,
+    "fe_obj_lazer2_4m.gj",      "fe_obj_lazer2_4m_moto.gj", "fe_obj_lazer2_6m.gj",
+    "fe_obj_lazer2_6m_moto.gj", "fe_obj_lazer4_4m.gj",      "fe_obj_lazer4_4m_moto.gj",
+    "fe_obj_lazer4_6m.gj",      "fe_obj_lazer4_6m_moto.gj", NULL,
 };
 __declspec(section ".data") const char *fe_obj_lazer2_4m_motion_names[5] = {
     "fe_obj_lazer2_4m.njm", "fe_obj_lazer2_6m.njm", "fe_obj_lazer4_4m.njm", "fe_obj_lazer4_6m.njm", NULL,
@@ -40,8 +41,9 @@ BmlResourceDescriptor lazer_fence_norm_episode1_resource_descriptor = {
     "fe_obj_lazer2_4m.bml", fe_obj_lazer2_4m_model_names, fe_obj_lazer2_4m_motion_names, 8, 4,
 };
 __declspec(section ".data") const char *fe_obj_lazer2_2_model_names[9] = {
-    "fe_obj_lazer2_4m.gj", "fe_obj_lazer2_4m_moto.gj", "fe_obj_lazer2_6m.gj", "fe_obj_lazer2_6m_moto.gj",
-    "fe_obj_lazer4_4m.gj", "fe_obj_lazer4_4m_moto.gj", "fe_obj_lazer4_6m.gj", "fe_obj_lazer4_6m_moto.gj", NULL,
+    "fe_obj_lazer2_4m.gj",      "fe_obj_lazer2_4m_moto.gj", "fe_obj_lazer2_6m.gj",
+    "fe_obj_lazer2_6m_moto.gj", "fe_obj_lazer4_4m.gj",      "fe_obj_lazer4_4m_moto.gj",
+    "fe_obj_lazer4_6m.gj",      "fe_obj_lazer4_6m_moto.gj", NULL,
 };
 __declspec(section ".data") const char *fe_obj_lazer2_2_motion_names[5] = {
     "fe_obj_lazer2_4m.njm", "fe_obj_lazer2_6m.njm", "fe_obj_lazer4_4m.njm", "fe_obj_lazer4_6m.njm", NULL,
@@ -51,7 +53,7 @@ BmlResourceDescriptor lazer_fence_norm_episode2_resource_descriptor = {
     "fe_obj_lazer2_2.bml", fe_obj_lazer2_2_model_names, fe_obj_lazer2_2_motion_names, 8, 4,
 };
 
-const u16 lazer_fence_texture_slots[] = {0, 1, 2, 3};
+const u16 lazer_fence_texture_slots[] = { 0, 1, 2, 3 };
 
 const char *obj_lazer_fence_norm_class_name = "TObjLazerFenceNorm";
 const char *lazer_fence_extra_class_name = "TObjLazerFenceExtra";
@@ -59,14 +61,14 @@ const char *lazer_fence_extra_class_name = "TObjLazerFenceExtra";
 // Two sets (set data's size flag), each a box across the fence and a post at each end.
 CollisionBody laser_fence_collision_body_parts[2][3] = {
     {
-        {{0.0f, 0.0f, 0.0f}, 28.0f, 4.0f, 1, 0x20010003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{0.0f, 0.0f, 20.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{0.0f, 0.0f, -20.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
+        { { 0.0f, 0.0f, 0.0f }, 28.0f, 4.0f, 1, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { 0.0f, 0.0f, 20.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { 0.0f, 0.0f, -20.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
     },
     {
-        {{0.0f, 0.0f, 0.0f}, 35.0f, 4.0f, 1, 0x20010003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{0.0f, 0.0f, 30.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
-        {{0.0f, 0.0f, -30.0f}, 3.0f, 3.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
+        { { 0.0f, 0.0f, 0.0f }, 35.0f, 4.0f, 1, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { 0.0f, 0.0f, 30.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+        { { 0.0f, 0.0f, -30.0f }, 3.0f, 3.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
     },
 };
 
@@ -75,15 +77,7 @@ BmlResource *lazer_fence_norm_bml_resource;
 
 extern "C" {
 
-
-static const f32 lazer_fence_norm_zero[1] = {0.0f};
-
-
-
-
-
-
-
+static const f32 lazer_fence_norm_zero[1] = { 0.0f };
 }
 
 void load_lazer_fence_norm_resources(void) {
@@ -122,7 +116,6 @@ void TObjLazerFenceNorm::free_resources() {
     }
 }
 
-
 void *TObjLazerFenceNorm::create(ObjectSetData *set_data) {
     return new TObjLazerFenceNorm(tl_05, set_data);
 }
@@ -153,7 +146,6 @@ TObjLazerFenceNorm::~TObjLazerFenceNorm() {
 }
 
 void TObjLazerFenceNorm::run_task() {
-
     switch (this->state) {
     case 0:
         update_closed();
@@ -165,7 +157,7 @@ void TObjLazerFenceNorm::run_task() {
 }
 
 void TObjLazerFenceNorm::reset_by_door() {
-    if (!is_current_floor_switch_set((u16) this->switch_id)) {
+    if (!is_current_floor_switch_set((u16)this->switch_id)) {
         set_indexed_flags(0, 1);
         this->state = 0;
     }
@@ -183,7 +175,6 @@ void TObjLazerFenceNorm::update_closed() {
 }
 
 void TObjLazerFenceNorm::render() {
-
     if (update_object_view_visibility(300.0f, 40.0f) != 0) {
         switch (this->state) {
         case 0:
@@ -248,7 +239,6 @@ void TObjLazerFenceNorm::select_models() {
         }
     }
 }
-
 
 void *TObjLazerFenceExtra::create(ObjectSetData *set_data) {
     return new TObjLazerFenceExtra(tl_05, set_data);

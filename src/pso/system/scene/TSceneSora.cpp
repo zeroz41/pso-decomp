@@ -37,13 +37,14 @@ s32 TSceneSora::has_sky_motion;
 
 void prepare_adventure_maps(void) {
     randomize_adventure_maps();
-    if ((s32) pending_adventure_map_floor != -1) {
-        initialize_floor_transition(&floor_transition_state, pending_adventure_map_floor, get_floor_map_terrain(pending_adventure_map_floor));
+    if ((s32)pending_adventure_map_floor != -1) {
+        initialize_floor_transition(&floor_transition_state, pending_adventure_map_floor,
+                                    get_floor_map_terrain(pending_adventure_map_floor));
         pending_adventure_map_floor = -1;
     }
 }
 
-void release_adventure_maps(void) {  }
+void release_adventure_maps(void) {}
 
 void TSceneSora::load_sky_resources() {
     char name2[32];
@@ -146,7 +147,7 @@ void TSceneSora::run_task() {
 }
 
 void TSceneSora::render() {
-    if ((s32) TSceneSora::sky_active_flag != 0) {
+    if ((s32)TSceneSora::sky_active_flag != 0) {
         begin_effect_render();
         set_texture_list(get_bml_texlist(sky_bml_resource, 0));
         push_matrix();

@@ -22,7 +22,7 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/psoLoadTexture.h"
 
-void * player_render_texture_buffer;
+void *player_render_texture_buffer;
 
 extern const char re2_flower_eff_curse3_class_name_string[28] = "TObjEneRe2Flower_EffCurse3";
 const char *TObjEneRe2Flower_EffCurse3::class_name = re2_flower_eff_curse3_class_name_string;

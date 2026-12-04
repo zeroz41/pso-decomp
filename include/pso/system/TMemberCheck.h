@@ -9,7 +9,7 @@ class TWindowCheckBox;
 class TMemberCheck : public TObject {
 public:
     static s32 previous_member_count;
-    TMemberCheck(TObject* parent);
+    TMemberCheck(TObject *parent);
     virtual ~TMemberCheck();
     void update_member_proximity();
     void open_member_name_window();

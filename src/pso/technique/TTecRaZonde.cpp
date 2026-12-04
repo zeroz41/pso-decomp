@@ -36,12 +36,12 @@
 #include "pso/object/base/EntityId.h"
 
 // Per band: the particle emitters spawn_effects places along the bolt points.
-extern const TechniqueEmitter razonde_emitters_low[1] = {{147}};
-extern const TechniqueEmitter razonde_emitters_mid[2] = {{170}, {173}};
-extern const TechniqueEmitter razonde_emitters_high[2] = {{171}, {174}};
+extern const TechniqueEmitter razonde_emitters_low[1] = { { 147 } };
+extern const TechniqueEmitter razonde_emitters_mid[2] = { { 170 }, { 173 } };
+extern const TechniqueEmitter razonde_emitters_high[2] = { { 171 }, { 174 } };
 extern const TechniqueEmitterSet razonde_band_emitter_table[6] = {
-    {razonde_emitters_low, 1}, {razonde_emitters_low, 1}, {razonde_emitters_low, 1},
-    {razonde_emitters_mid, 2}, {razonde_emitters_mid, 2}, {razonde_emitters_high, 2},
+    { razonde_emitters_low, 1 }, { razonde_emitters_low, 1 }, { razonde_emitters_low, 1 },
+    { razonde_emitters_mid, 2 }, { razonde_emitters_mid, 2 }, { razonde_emitters_high, 2 },
 };
 const char *TTecRaZonde_class_name = "TTecRaZonde";
 
@@ -156,6 +156,7 @@ TTecRaZonde::TTecRaZonde(TObjBase *source, Vec *origin, s32 level) : TTecCircle(
         sourceId = this->source->get_entity_id();
     }
 }
+
 #pragma pop
 
 void TTecRaZonde::run_task() {
@@ -172,9 +173,11 @@ void TTecRaZonde::run_task() {
     for (i = 0; i < razonde_band_emitter_table[this->band].count; i++) {
         if (this->sourceId < CLIENT_SLOT_COUNT) {
             if (i == 1) {
-                create_timed_particle_emitter(&((TObjChara *)this->source)->body_center, razonde_band_emitter_table[this->band].emitters[i].entry, 0, 60);
+                create_timed_particle_emitter(&((TObjChara *)this->source)->body_center,
+                                              razonde_band_emitter_table[this->band].emitters[i].entry, 0, 60);
             } else {
-                spawn_particle_effect(&((TObjChara *)this->source)->body_center, razonde_band_emitter_table[this->band].emitters[i].entry);
+                spawn_particle_effect(&((TObjChara *)this->source)->body_center,
+                                      razonde_band_emitter_table[this->band].emitters[i].entry);
             }
         }
     }
@@ -182,7 +185,7 @@ void TTecRaZonde::run_task() {
     queue_destruction();
 }
 
-void TTecRaZonde::render() {  }
+void TTecRaZonde::render() {}
 
 TTecRaZonde::~TTecRaZonde() {
     u32 i;
@@ -210,14 +213,14 @@ void TTecRaZonde::calc_damage() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_RAZONDE, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].base + tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].base +
+                             tech_high_level_linear_power_table[TECHNIQUE_RAZONDE].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);
     if (is_technique_ready()) {
         params.power = params.power * technique_scale_table[TECHNIQUE_RAZONDE].power;
     }
-
 }
 
 void TTecRaZonde::spawn_effects(Vec *) {

@@ -22,7 +22,7 @@
 const char *door_ancient06_class_name = "TODoorAncient06";
 
 static CollisionBody door_ancient06_collision_body[1] = {
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x10003},
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
 };
 
 BmlResource *TODoorAncient06::bml_resource;
@@ -49,7 +49,8 @@ TODoorAncient06::~TODoorAncient06() {
 }
 
 void TODoorAncient06::load_resources() {
-    BmlResource *resource = new BmlResource(1, (BmlResourceDescriptor *)&door_ancient_567_resource_descriptor, 0, 0, NULL);
+    BmlResource *resource =
+        new BmlResource(1, (BmlResourceDescriptor *)&door_ancient_567_resource_descriptor, 0, 0, NULL);
     bml_resource = resource;
     texture_lists = new NJS_TEXLIST *[2];
     texture_lists[0] = LoadPvmFileTls("fs_obj_door07_m_02_r.gvm");

@@ -3,17 +3,29 @@
 #include "types.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
 
-struct CharacterTextureList { const char **entries; s32 count; };
-struct CharacterTextureArchive {
-    s32 archiveId; s32 count; const char *archiveName; const char **textureNames;
+struct CharacterTextureList {
+    const char **entries;
+    s32 count;
 };
+
+struct CharacterTextureArchive {
+    s32 archiveId;
+    s32 count;
+    const char *archiveName;
+    const char **textureNames;
+};
+
 struct CharacterClassAppearance {
     s16 counts[8];
-    const char **hairModels; const char **capModels; const char **headModels;
+    const char **hairModels;
+    const char **capModels;
+    const char **headModels;
     const char *bodyModel;
-    CharacterTextureList **hairTextures; CharacterTextureList **headTextures;
+    CharacterTextureList **hairTextures;
+    CharacterTextureList **headTextures;
     CharacterTextureList *bodyTextures;
 };
+
 LAYOUT_ASSERT(CharacterTextureList_size, sizeof(CharacterTextureList) == 8);
 LAYOUT_ASSERT(CharacterTextureArchive_size, sizeof(CharacterTextureArchive) == 16);
 LAYOUT_ASSERT(CharacterClassAppearance_size, sizeof(CharacterClassAppearance) == 44);

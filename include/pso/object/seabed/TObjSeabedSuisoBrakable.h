@@ -22,7 +22,7 @@ struct TObjSeabedSuisoBrakable : public TORockCaveBrakable {
     virtual void spawn_break_effect();
     virtual void run_demo_task();
     void init_model();
-    s32 kind;  // abs(set_params[1]) clamped to 2: the model and chip set
+    s32 kind; // abs(set_params[1]) clamped to 2: the model and chip set
 
     static void *create_instance(ObjectSetData *set_data);
     static void free_static_resources();
@@ -38,7 +38,7 @@ struct TObjSeabedSuisoBrakable : public TORockCaveBrakable {
     static const char *class_name;
     static BmlResource *bml_resource;
     static NJS_TEXLIST *texture_list;
-    static s32 texture_entries[5];       // the scrolled textures, by name
+    static s32 texture_entries[5]; // the scrolled textures, by name
     static NJS_OBJECT *model12_nodes[3];
     static NJS_OBJECT *model13_nodes[3];
     static s32 last_uv_scroll_tick;

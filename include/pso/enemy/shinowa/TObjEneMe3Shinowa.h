@@ -13,7 +13,7 @@ struct TObjEneMe3ShinowaParams {
     f32 walk_speed;          // state_chase_target's move speed
     f32 weakened_walk_speed; // the same while behavior_flags 0x10 is set (halve_evp)
     f32 dist;
-    f32 sword_motion_speed; // motion slot 6 (shinowa_sword_motion) speed, at least 0.1
+    f32 sword_motion_speed;  // motion slot 6 (shinowa_sword_motion) speed, at least 0.1
     f32 damage_motion_speed; // motion slot 3 (shinowa_damage_motion) speed
     u8 pad_14[0x4];
     s32 support_tech_level; // Resta, Shifta and Deband
@@ -30,7 +30,7 @@ struct TObjEneMe3Shinowa : public TObjEneDD_ST {
     virtual void dispatch_action(u32 state, s32 reason);
     virtual void update_body_colliders();
     virtual void check_collisions();
-    virtual void apply_sword_hits();  // inferred: hits at frames 9 and 19 of the sword motion; empty on mirages
+    virtual void apply_sword_hits(); // inferred: hits at frames 9 and 19 of the sword motion; empty on mirages
     virtual s32 can_hit_same_target();
     virtual void select_next_attack_state();
     virtual void update_player_state_default();
@@ -62,10 +62,10 @@ struct TObjEneMe3Shinowa : public TObjEneDD_ST {
     f32 body_y;
     f32 body_offset_y;
     u32 material_color;
-    s32 mirage_index;  // formation slot 0..4; the real one picks one, the mirages take the rest
-    s32 attack_count;  // attacks since the mirages left; the second spawns them again
+    s32 mirage_index; // formation slot 0..4; the real one picks one, the mirages take the rest
+    s32 attack_count; // attacks since the mirages left; the second spawns them again
     s16 normal_evp;
-    TAttackTraceStrip *attack_traces[2];  // fed from the two motion sample tables in apply_effect_pair
+    TAttackTraceStrip *attack_traces[2]; // fed from the two motion sample tables in apply_effect_pair
     TObjEnemyColorFade fade;
     s32 state_step;
     s32 state_timer;
@@ -74,8 +74,8 @@ struct TObjEneMe3Shinowa : public TObjEneDD_ST {
     // Per-state scratch value: the last node height (state_drop_appear), the facing cosine towards the
     // target (state_chase_target, check_in_range) and the lunge speed (state_sword_attack).
     f32 state_value;
-    Vec start_position;  // position on entering state_scatter
-    TParticleCtrl *particle_emitters[2];  // particles 0x115 / 0x116 of state_scatter
+    Vec start_position;                  // position on entering state_scatter
+    TParticleCtrl *particle_emitters[2]; // particles 0x115 / 0x116 of state_scatter
     void copy_position_vector();
     void demo_stub();
     s32 check_in_range(f32);

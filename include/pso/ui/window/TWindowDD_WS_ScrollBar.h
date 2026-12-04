@@ -13,11 +13,12 @@ public:
     virtual void render();
     void set_range(s32 count, s32 visible);
     void set_first_index(s32 index);
-    f32 inverse_count;  // thumb length = track * inverse_count * visible_count; offset = track * inverse_count * first_index
-    f32 count;  // entries in the list; no thumb travel while count <= visible_count
+    f32 inverse_count; // thumb length = track * inverse_count * visible_count; offset = track * inverse_count * first_index
+    f32 count;         // entries in the list; no thumb travel while count <= visible_count
     f32 visible_count;
-    f32 first_index;  // index of the first visible entry
+    f32 first_index; // index of the first visible entry
 };
+
 LAYOUT_ASSERT(TWindowDD_WS_ScrollBar_size, sizeof(TWindowDD_WS_ScrollBar) == 0x70);
 
 LAYOUT_ASSERT(TWindowDD_WS_ScrollBar_inverse_count, offsetof(TWindowDD_WS_ScrollBar, inverse_count) == 0x60);

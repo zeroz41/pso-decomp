@@ -30,12 +30,11 @@ struct TWindowDDStateEntry {
 
 extern TWindowDDStateEntry word_select_state_table[21];
 
-struct TWindowDD : public TObject
-{
+struct TWindowDD : public TObject {
     static const char *class_name;
-    static void * ws_data_fr;
-    static TWindowDDValueList * ws_data_table;
-    static TWindowDDValueList * ws_data_base;
+    static void *ws_data_fr;
+    static TWindowDDValueList *ws_data_table;
+    static TWindowDDValueList *ws_data_base;
     static char *work_buffer;
     static s32 window_mode;
     // Twelve name strings of 0x18 bytes in window_dd_buffer_b, one per client id.
@@ -45,9 +44,9 @@ struct TWindowDD : public TObject
     TWindowDD(TObject *parent, WordSelectMessage *output);
     virtual ~TWindowDD();
     virtual void run_task();
-    s16 menu_index;                     // Its address is the input context of the button tests.
+    s16 menu_index; // Its address is the input context of the button tests.
     u8 pad_1e[0x2];
-    s32 depth;                          // levels opened so far; each has a word window
+    s32 depth; // levels opened so far; each has a word window
     TWindowDD_WS_Word *word_windows[8];
     s32 level_states[8];                // the state a level was in when the next level was opened
     TWindowDD_WS_String *labels[6];     // SELECT, NEXT, the entry text, the message text and two cursor labels
@@ -56,19 +55,19 @@ struct TWindowDD : public TObject
     TWindowInputNumber *number_window;  // the TWindowInputNumber of a numeric entry
     s32 list_ids[3];                    // element lists of pages depth .. depth + 2
     s32 result_flags;
-    s32 token_pushed;                   // 1 once a word of the message has been taken from the list
+    s32 token_pushed; // 1 once a word of the message has been taken from the list
     s32 last_selected_id;
     s32 enemies_active;
     s32 selection_confirmed;
-    s32 dialog_state;                   // 0 choosing, 1 the confirm rows (mode_window) are active, 2 idle
-    s32 pending_transition;             // 0 none, 1 open the next level, 2 close this one
-    s32 state;                          // run_state's switch
+    s32 dialog_state;       // 0 choosing, 1 the confirm rows (mode_window) are active, 2 idle
+    s32 pending_transition; // 0 none, 1 open the next level, 2 close this one
+    s32 state;              // run_state's switch
     s32 next_state;
     s32 dialog_locked;
     s32 extra_window_count;
-    WordSelectMessage *output;          // the caller's message, written when the player accepts
-    WordSelectMessage message;          // the message being composed
-    WordSelectMessage final_message;    // copied to output when the player accepts
+    WordSelectMessage *output;       // the caller's message, written when the player accepts
+    WordSelectMessage message;       // the message being composed
+    WordSelectMessage final_message; // copied to output when the player accepts
     s16 selected_word;
     u8 pad_fe[0x2];
     s32 pad_100;
@@ -99,10 +98,12 @@ struct TWindowDD : public TObject
     static s16 read_resolved_value(s32 entry_id, s32 value_index);
     static void append_word_select_entry_words(WordSelectMessage *entry, char *buf, s32 *pos);
     static void append_word_select_word(WordSelectMessage *entry, s16 id, char *buf, s32 *pos);
-    static void append_word_select_word_with_number(WordSelectMessage *entry, s16 id, const char *word, char *buf, s32 *pos);
+    static void append_word_select_word_with_number(WordSelectMessage *entry, s16 id, const char *word, char *buf,
+                                                    s32 *pos);
     static void append_word_select_token(s16 id, char *buf, s32 *pos);
     static void convert_type3_message(WordSelectMessage *src, WordSelectMessage *dst);
-    static void append_word_inside_phrase(WordSelectMessage *src, s16 id, const char *verb, const char *phrase, char *buf, s32 *pos);
+    static void append_word_inside_phrase(WordSelectMessage *src, s16 id, const char *verb, const char *phrase,
+                                          char *buf, s32 *pos);
     static s32 classify_id(s16 id);
     static s32 get_player_battle_flag_state(u16 client);
     static s32 is_non_topic_word(s16 id);
@@ -197,6 +198,7 @@ void ws_data_load(void);
 
 extern char *window_dd_buffer_a;
 extern char *window_dd_buffer_b;
+
 // Header of a word select data file (ws_data_<language>.bin, loaded by ws_data_load).
 // The Japanese file has only the first four tables; the US file stores the
 // form index before the form lists, the European files after them. The

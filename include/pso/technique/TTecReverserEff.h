@@ -19,6 +19,7 @@ public:
     s32 m_timer;
     Vec m_pos;
 };
+
 LAYOUT_ASSERT(TTecReverserEff_size, sizeof(TTecReverserEff) == 0x38);
 
 #endif

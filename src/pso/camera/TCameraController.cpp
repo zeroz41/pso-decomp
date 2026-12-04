@@ -22,29 +22,29 @@
 #include <ginja/MatrixReflect.h>
 #include "AngleUnits.h"
 
-static const Vec camera_forward_axis = {0.0f, 0.0f, -1.0f};
-static const Vec actor_forward_axis = {0.0f, 0.0f, -1.0f};
+static const Vec camera_forward_axis = { 0.0f, 0.0f, -1.0f };
+static const Vec actor_forward_axis = { 0.0f, 0.0f, -1.0f };
 
 static FollowCameraInitPose follow_camera_init_poses[4][3] = {
     {
-        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
-        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
-        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        { { 28.0f, 100.0f, 176.0f }, { 13.0f, 102.0f, 132.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
+        { { -191.0f, 102.0f, 115.0f }, { -165.0f, 94.0f, 97.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
+        { { 331.0f, -19.0f, -45.0f }, { 322.0f, -15.0f, -62.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
     },
     {
-        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
-        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
-        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        { { 28.0f, 100.0f, 176.0f }, { 13.0f, 102.0f, 132.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
+        { { -191.0f, 102.0f, 115.0f }, { -165.0f, 94.0f, 97.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
+        { { 331.0f, -19.0f, -45.0f }, { 322.0f, -15.0f, -62.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
     },
     {
-        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
-        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
-        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        { { 28.0f, 100.0f, 176.0f }, { 13.0f, 102.0f, 132.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
+        { { -191.0f, 102.0f, 115.0f }, { -165.0f, 94.0f, 97.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
+        { { 331.0f, -19.0f, -45.0f }, { 322.0f, -15.0f, -62.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
     },
     {
-        {{28.0f, 100.0f, 176.0f}, {13.0f, 102.0f, 132.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
-        {{-191.0f, 102.0f, 115.0f}, {-165.0f, 94.0f, 97.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
-        {{331.0f, -19.0f, -45.0f}, {322.0f, -15.0f, -62.0f}, ANGLE_DEGREES(75), -2.0f, -10000.0f},
+        { { 28.0f, 100.0f, 176.0f }, { 13.0f, 102.0f, 132.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
+        { { -191.0f, 102.0f, 115.0f }, { -165.0f, 94.0f, 97.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
+        { { 331.0f, -19.0f, -45.0f }, { 322.0f, -15.0f, -62.0f }, ANGLE_DEGREES(75), -2.0f, -10000.0f },
     },
 };
 
@@ -55,7 +55,9 @@ FollowCameraInitPose *follow_camera_init_pose_table[4] = {
     follow_camera_init_poses[3],
 };
 
-Vec *TObjPlayer::get_prev_position_ptr() { return &this->prev_position; }
+Vec *TObjPlayer::get_prev_position_ptr() {
+    return &this->prev_position;
+}
 
 void TCameraController::run_task() {}
 
@@ -81,9 +83,7 @@ TCameraController::TCameraController() : TObject(0) {
     this->actor_id = NO_ENTITY_ID;
 }
 
-TCameraController::~TCameraController() {
-
-}
+TCameraController::~TCameraController() {}
 
 // Copies the controller's pose into the view; with view flag 4 or 8 the view snaps to it.
 void apply_camera_controller_pose(TCameraController *controller) {
@@ -146,11 +146,14 @@ void TCameraController::post_update_view() {
     ninja_camera.py = camera_ctrl_instance->pos.y;
     ninja_camera.pz = camera_ctrl_instance->pos.z;
     if (TCameraCtrl::view_state.flags & 0x200) {
-        GXSetScissorBoxOffset((s32)-(TCameraCtrl::view_params.screen.projection.center_x - 320.0f), (s32)-(TCameraCtrl::view_params.screen.projection.center_y - 240.0f));
-        set_screen_center(TCameraCtrl::view_params.screen.projection.center_x, TCameraCtrl::view_params.screen.projection.center_y);
+        GXSetScissorBoxOffset((s32) - (TCameraCtrl::view_params.screen.projection.center_x - 320.0f),
+                              (s32) - (TCameraCtrl::view_params.screen.projection.center_y - 240.0f));
+        set_screen_center(TCameraCtrl::view_params.screen.projection.center_x,
+                          TCameraCtrl::view_params.screen.projection.center_y);
         set_viewport_scissor(2, &TCameraCtrl::view_params.scissor);
     }
 }
+
 void on_view_state_reset() {}
 
 void on_camera_reset() {}

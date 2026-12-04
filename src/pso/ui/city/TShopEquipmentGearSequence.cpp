@@ -22,7 +22,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "ArrayCount.h"
 
-
 s32 shop_gear_pending_message;
 s32 shop_gear_pending_state;
 
@@ -118,7 +117,6 @@ void TShopEquipmentGearSequence::open_greeting() {
     counter_camera = set_service_counter_camera(this, 4);
 }
 
-
 void TShopEquipmentGearSequence::update_buy_sell_choice() {
     s32 id;
     s32 r;
@@ -200,4 +198,3 @@ void TShopEquipmentGearSequence::open_gear_shop(TShopWindowBase *sequence) {
         shop_gear_pending_state = 2;
     }
 }
-

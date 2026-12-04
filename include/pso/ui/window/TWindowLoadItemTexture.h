@@ -21,8 +21,8 @@ struct TWindowLoadItemTexture : public TWindowBase {
     static TWindowLoadItemTexture *create(const NJS_POINT2 *position, s32 client);
     void set_mag_slot_state(TItemData *item);
 
-    u8 load_state;   // 1 while the icon texture is loading (render binds it once ready), else 2
-    u8 frame_flags;  // bit 0: draw the window frame
+    u8 load_state;  // 1 while the icon texture is loading (render binds it once ready), else 2
+    u8 frame_flags; // bit 0: draw the window frame
     u8 _pad62[0x2];
     f32 draw_scale[2];
     TItemTexLoad *texture_loader;
@@ -45,6 +45,5 @@ struct LoadItemTextureWindowLayout {
     u32 rows;
     SpritePartLayoutRecord rec_0;
 };
-
 
 #endif

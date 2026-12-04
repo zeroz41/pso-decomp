@@ -18,17 +18,17 @@ struct TShopEquipmentListWindow : public TShopWindowBase {
     virtual void update_state();
     virtual void display_message(const char *text, s32 flags);
     virtual void display_shop_message(s32 id, s32 flags);
-    TShopWindowBase *sequence;  // the shop sequence that opened it; messages go to it
-    TWindowMenu *confirm_menu;          // buy / cancel, then the equip yes / no
-    TWindowMenuIconLine *item_list;     // the shop's stock
-    TWindowHelpItem *help_window;       // describes the item under the cursor
+    TShopWindowBase *sequence;      // the shop sequence that opened it; messages go to it
+    TWindowMenu *confirm_menu;      // buy / cancel, then the equip yes / no
+    TWindowMenuIconLine *item_list; // the shop's stock
+    TWindowHelpItem *help_window;   // describes the item under the cursor
     TWindowBase *unused_window;
-    TWindowCost *cost_window;           // the price of the item under the cursor
+    TWindowCost *cost_window; // the price of the item under the cursor
     u32 unused_40;
     s32 item_count;
-    s32 last_cursor;                    // the cursor the help and cost windows show
-    s32 can_equip;                      // check_purchase_eligibility: the player can equip it
-    TItemData stock[16];                // data2.price is each item's price
+    s32 last_cursor;     // the cursor the help and cost windows show
+    s32 can_equip;       // check_purchase_eligibility: the player can equip it
+    TItemData stock[16]; // data2.price is each item's price
     void (*on_close)(TShopWindowBase *sequence);
     void update_list(TItemData *item);
     void handle_equip_offer();

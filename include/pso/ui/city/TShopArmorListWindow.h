@@ -19,19 +19,19 @@ struct TShopArmorListWindow : public TShopWindowBase {
     virtual void update_state();
     virtual void display_message(const char *text, s32 flags);
     virtual void display_shop_message(s32 id, s32 flags);
-    TShopWindowBase *sequence;  // the shop sequence that opened it; messages go to it
-    TWindowShop *item_list;     // the counter's stock
-    TWindowMenu *choice_menu;   // create_window_menu / create_yes_no_window
+    TShopWindowBase *sequence; // the shop sequence that opened it; messages go to it
+    TWindowShop *item_list;    // the counter's stock
+    TWindowMenu *choice_menu;  // create_window_menu / create_yes_no_window
     TWindowHelpItem *help_window;
-    TWindowBase *extra_window;  // never opened here; the destructor closes it
-    TWindowCost *cost_window;   // price of the selected item
+    TWindowBase *extra_window; // never opened here; the destructor closes it
+    TWindowCost *cost_window;  // price of the selected item
     u32 unused_40;
-    s32 item_count;           // rows of stock in use
-    s32 last_cursor;          // the row the help window shows
-    TItemData stock[16];      // the counter's items; data2 holds the price
+    s32 item_count;      // rows of stock in use
+    s32 last_cursor;     // the row the help window shows
+    TItemData stock[16]; // the counter's items; data2 holds the price
     u8 pad_18C[0x64];
-    s32 can_equip;            // check_purchase_eligibility clears it for a unit
-    void (*on_close)(TShopWindowBase *sequence);  // called with sequence when the player leaves
+    s32 can_equip;                               // check_purchase_eligibility clears it for a unit
+    void (*on_close)(TShopWindowBase *sequence); // called with sequence when the player leaves
     void update_selection(TItemData *item);
     void handle_equip_offer();
     void handle_buy_confirm();

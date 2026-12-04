@@ -47,19 +47,19 @@ s32 boss3_volopt_core_active_flag;
 static s32 core_turn_angle_limit;
 
 static TObjMotionAction core_motions[5] = {
-    { MOTION_MODE_LOOP, 0, 14, 0.7f, 0 },
-    { MOTION_MODE_LOOP, 0, 14, 0.7f, 0x1 },
-    { MOTION_MODE_CHAIN, 0, 14, 0.7f, 0x4 },
-    { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8 },
+    { MOTION_MODE_LOOP, 0, 14, 0.7f, 0 },    { MOTION_MODE_LOOP, 0, 14, 0.7f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 14, 0.7f, 0x4 }, { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8 },
     { MOTION_MODE_LOOP, 0, 2, 0.8f, 0x10 },
 };
 static EnemyMoveParams core_movement = {
-    150.0f, 0.55555552f, 0x400, { 0x1E0000, 0, 1, 0 },
+    150.0f,
+    0.55555552f,
+    0x400,
+    { 0x1E0000, 0, 1, 0 },
 };
 static CollisionBody core_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 0.001f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
-
 
 void TObjEnemyCustom::set_state(s32 action) {
     s16 current = mode;

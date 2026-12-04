@@ -7,7 +7,7 @@
 // raises, flags OR'd into get_technique_caster_flags and an amount added by
 // calc_technique_boost.
 struct TechniqueBoost {
-    s16 technique;  // -1: no boost
+    s16 technique; // -1: no boost
     u16 flags;
     f32 amount;
 

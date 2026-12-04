@@ -10,6 +10,7 @@ public:
     virtual ~TItemTimerEventTpDrain();
     virtual void advance_timer();
 };
+
 LAYOUT_ASSERT(TItemTimerEventTpDrain_size, sizeof(TItemTimerEventTpDrain) == 0x2C);
 
 #endif

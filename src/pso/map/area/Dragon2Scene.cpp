@@ -27,7 +27,15 @@ s32 load_dragon2_scene(void) {
     return 1;
 }
 
-void update_field_state() { refresh_render_state(); stop_audio_streams(); stop_cue_stream(); free_static_resource_callbacks(); unload_current_floor_resources(); update_current_floor(); TLobby::clear_session_buffers(); }
+void update_field_state() {
+    refresh_render_state();
+    stop_audio_streams();
+    stop_cue_stream();
+    free_static_resource_callbacks();
+    unload_current_floor_resources();
+    update_current_floor();
+    TLobby::clear_session_buffers();
+}
 
 s32 init_particle_model() {
     load_floor_sound_bank(get_current_floor_area());
@@ -43,4 +51,11 @@ s32 init_particle_model() {
     return 1;
 }
 
-void refresh_lobby_state() { refresh_render_state(); stop_audio_streams(); stop_cue_stream(); unload_current_floor_resources(); update_current_floor(); TLobby::clear_session_buffers(); }
+void refresh_lobby_state() {
+    refresh_render_state();
+    stop_audio_streams();
+    stop_cue_stream();
+    unload_current_floor_resources();
+    update_current_floor();
+    TLobby::clear_session_buffers();
+}

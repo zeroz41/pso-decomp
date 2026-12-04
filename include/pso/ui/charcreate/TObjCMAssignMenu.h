@@ -12,10 +12,12 @@ public:
     void draw_assign_sprites();
     virtual void render();
     virtual void run_task();
+
 public:
     void draw_assign_icons();
     void render_assign_slots();
     void calc_grid_layout();
+
 public:
     static TObjCMAssignMenu *create(TObject *parent, s32 kind);
 
@@ -36,6 +38,7 @@ public:
     s32 cursor;
     f32 scroll;
 };
+
 LAYOUT_ASSERT(TObjCMAssignMenu_size, sizeof(TObjCMAssignMenu) == 0x5C);
 
 #endif

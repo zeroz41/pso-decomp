@@ -12,20 +12,19 @@
 #include "pso/system/task/TObject.h"
 
 NJS_TEXNAME chr_select_ad_pic_2_texnames[8] = {
-    {(char *)"f256_adpic01", 0, 0},
-    {(char *)"f256_adpic02", 0, 0},
-    {(char *)"f256_adpic03", 0, 0},
-    {(char *)"f256_adpic04", 0, 0},
-    {(char *)"f128_adpic05", 0, 0},
-    {(char *)"f128_adpic06", 0, 0},
-    {(char *)"f128_adpic07", 0, 0},
-    {(char *)"f128_adpic08", 0, 0},
+    { (char *)"f256_adpic01", 0, 0 }, { (char *)"f256_adpic02", 0, 0 }, { (char *)"f256_adpic03", 0, 0 },
+    { (char *)"f256_adpic04", 0, 0 }, { (char *)"f128_adpic05", 0, 0 }, { (char *)"f128_adpic06", 0, 0 },
+    { (char *)"f128_adpic07", 0, 0 }, { (char *)"f128_adpic08", 0, 0 },
 };
-__declspec(section ".data") NJS_TEXLIST chr_select_ad_pic_2_texture_descriptor = {chr_select_ad_pic_2_texnames, 8};
+__declspec(section ".data") NJS_TEXLIST chr_select_ad_pic_2_texture_descriptor = { chr_select_ad_pic_2_texnames, 8 };
 const char *TAdBackGC::class_name = "TAdBackGC";
 
 NJS_TEXLIST *chr_select_ad_pic_texture;
-void register_texture_f256_ad_pic_2(void) { chr_select_ad_pic_texture = &chr_select_ad_pic_2_texture_descriptor; load_streamed_prs_texture("f256_ad_pic_2", &chr_select_ad_pic_2_texture_descriptor); }
+
+void register_texture_f256_ad_pic_2(void) {
+    chr_select_ad_pic_texture = &chr_select_ad_pic_2_texture_descriptor;
+    load_streamed_prs_texture("f256_ad_pic_2", &chr_select_ad_pic_2_texture_descriptor);
+}
 
 void free_global() {
     if (chr_select_ad_pic_texture != NULL) {
@@ -42,7 +41,7 @@ TAdBackGC::TAdBackGC(TObject *parent) : TObject(parent) {
 
 TAdBackGC::~TAdBackGC() {}
 
-void TAdBackGC::run_task() {  }
+void TAdBackGC::run_task() {}
 
 void TAdBackGC::render() {
     if (render_direct == 0) {
@@ -51,7 +50,7 @@ void TAdBackGC::render() {
             goto draw;
         }
     } else if (TMainTask::get_render_pass() != 1) {
-draw:
+    draw:
         draw_backdrop();
         set_color_blending_mode(0, 8);
         set_color_blending_mode(1, 10);

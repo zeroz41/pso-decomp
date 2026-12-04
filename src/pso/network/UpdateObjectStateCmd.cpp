@@ -21,4 +21,6 @@ void G_UpdateObjectState_6x0B::bswap() {
     bswap_32(&object_index);
 }
 
-void bswap_object_state(G_UpdateObjectState_6x0B *packet) { packet->bswap(); }
+void bswap_object_state(G_UpdateObjectState_6x0B *packet) {
+    packet->bswap();
+}

@@ -10,7 +10,7 @@ struct TObjTradeCollision : public TObjCollidable {
     s32 is_player_outside_trade_radius(u32 client);
     virtual void run_task();
     virtual void render();
-    f32 trade_radius;  // the scale along x: how close a player has to be
+    f32 trade_radius; // the scale along x: how close a player has to be
     static void *create(ObjectSetData *set_data);
 };
 

@@ -6,7 +6,6 @@
 #include "pso/ui/window/TWindowBase.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 
-
 struct TWindowSoundBalance : public TWindowBase {
     TWindowSoundBalance(const NJS_POINT2 *position);
     virtual ~TWindowSoundBalance();
@@ -18,7 +17,7 @@ struct TWindowSoundBalance : public TWindowBase {
     s32 get_music_gain();
     s32 get_sound_effect_gain();
     virtual void render();
-    u8 result_flags;  // 0x1 done, 0x2 cancelled (TWindowOptionCtrl polls them)
+    u8 result_flags; // 0x1 done, 0x2 cancelled (TWindowOptionCtrl polls them)
     s8 selection;
     s16 music_gain;
     s16 sound_effect_gain;
@@ -34,7 +33,6 @@ struct TWindowSoundBalance : public TWindowBase {
 };
 
 LAYOUT_ASSERT(TWindowSoundBalance_size, sizeof(TWindowSoundBalance) == 0x68);
-
 
 // GaugeLayoutRecord, the type 1 record (0x24 bytes) behind entries 2 and 3, which
 // set_music_gain (entry 2) and set_sound_effect_gain (entry 3) drive as gauges (TWindowStatusGauge::target).
@@ -59,6 +57,5 @@ struct SoundBalanceWindowLayout {
     GaugeLayoutRecord rec_2;
     GaugeLayoutRecord rec_3;
 };
-
 
 #endif

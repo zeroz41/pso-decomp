@@ -33,31 +33,31 @@ NJS_OBJECT *re4_bit_model;
 NJS_TEXLIST *re4_bit_texture_list;
 const char *re4_bit_name = re4_bit_class_name_string;
 
-EnemyMoveParams re4_bit_init_params = {225.0f, 0.0f, 0x600};
-CollisionBody re4_bit_model_node_desc = {{0.0f, 0.0f, 0.0f}, 2.0f, 0.0f, 0, 0x8003};
+EnemyMoveParams re4_bit_init_params = { 225.0f, 0.0f, 0x600 };
+CollisionBody re4_bit_model_node_desc = { { 0.0f, 0.0f, 0.0f }, 2.0f, 0.0f, 0, 0x8003 };
 
 __declspec(section ".data") player_stats *TObjEneRe4Bit_boss_handles[2];
 __declspec(section ".data") AttackParams *TObjEneRe4Bit_attack_handles[2];
 __declspec(section ".data") ActorParamBlock *TObjEneRe4Bit_resistance_handles[2];
 __declspec(section ".data") void *TObjEneRe4Bit_behavior_params[2];
 
-void TObjEneRe4Bit::apply_defense_stat_status(StatStatusReceipt *) {  }
+void TObjEneRe4Bit::apply_defense_stat_status(StatStatusReceipt *) {}
 
-void TObjEneRe4Bit::apply_attack_stat_status(StatStatusReceipt *) {  }
+void TObjEneRe4Bit::apply_attack_stat_status(StatStatusReceipt *) {}
 
-void TObjEneRe4Bit::clear_harmful_statuses() {  }
+void TObjEneRe4Bit::clear_harmful_statuses() {}
 
-void TObjEneRe4Bit::apply_shock_status() {  }
+void TObjEneRe4Bit::apply_shock_status() {}
 
-void TObjEneRe4Bit::apply_movement_ailment(CollisionBody *) {  }
+void TObjEneRe4Bit::apply_movement_ailment(CollisionBody *) {}
 
-void TObjEneRe4Bit::apply_confusion_status() {  }
+void TObjEneRe4Bit::apply_confusion_status() {}
 
-void TObjEneRe4Bit::apply_slow_status() {  }
+void TObjEneRe4Bit::apply_slow_status() {}
 
-void TObjEneRe4Bit::apply_paralysis() {  }
+void TObjEneRe4Bit::apply_paralysis() {}
 
-void TObjEneRe4Bit::apply_poison_status() {  }
+void TObjEneRe4Bit::apply_poison_status() {}
 
 void TObjEneRe4Bit::load_resources() {
     s32 i;
@@ -71,7 +71,7 @@ void TObjEneRe4Bit::load_resources() {
     }
 }
 
-void TObjEneRe4Bit::free_resources() {  }
+void TObjEneRe4Bit::free_resources() {}
 
 TObjEneRe4Bit *TObjEneRe4Bit::create(TObjEneRe4Sorcerer *owner, Vec *anchor, s32 enabled, u16 id, s32 set_index) {
     return new TObjEneRe4Bit(tl_04, owner, anchor, enabled, id, set_index);
@@ -85,7 +85,8 @@ void TObjEneRe4Sorcerer::create_enabled(Vec *anchor, u16 id, s32 set_index) {
     TObjEneRe4Bit::create(this, anchor, 1, id, set_index);
 }
 
-TObjEneRe4Bit::TObjEneRe4Bit(TObject *parent, TObjEneRe4Sorcerer *owner, Vec *anchor, s32 enabled, u16 id, s32 set_index)
+TObjEneRe4Bit::TObjEneRe4Bit(TObject *parent, TObjEneRe4Sorcerer *owner, Vec *anchor, s32 enabled, u16 id,
+                             s32 set_index)
     : TObjEneDD_ST(parent) {
     m_name = re4_bit_name;
     init_common_from(owner);
@@ -152,7 +153,7 @@ void TObjEneRe4Bit::run_task() {
     submit_default_cursor_candidate();
 }
 
-void TObjEneRe4Bit::refresh_target() {  }
+void TObjEneRe4Bit::refresh_target() {}
 
 void TObjEneRe4Bit::run_death_reaction() {
     s16 m = mode;
@@ -176,9 +177,11 @@ void TObjEneRe4Bit::run_hit_reaction() {
     }
 }
 
-void TObjEneRe4Bit::run_miss_reaction() {  }
+void TObjEneRe4Bit::run_miss_reaction() {}
 
-void TObjEneRe4Bit::copy_pos() { VecCopy(&center, &body_center); }
+void TObjEneRe4Bit::copy_pos() {
+    VecCopy(&center, &body_center);
+}
 
 void TObjEneRe4Bit::update_body_colliders() {
     bodies->offset.y = body_center.y - position.y;
@@ -194,7 +197,6 @@ void TObjEneRe4Bit::update_position_flag() {
     }
     behavior_flags |= 0x800;
 }
-
 
 void TObjEneRe4Bit::update_homing_velocity() {
     Vec dir;
@@ -222,11 +224,17 @@ s32 TObjEneRe4Bit::can_cast() {
     return result;
 }
 
-s32 TObjEneRe4Bit::get_state() { return cast_state; }
+s32 TObjEneRe4Bit::get_state() {
+    return cast_state;
+}
 
-Vec *TObjEneRe4Bit::get_spell_data() { return &body_center; }
+Vec *TObjEneRe4Bit::get_spell_data() {
+    return &body_center;
+}
 
-void TObjEneRe4Bit::reset_texture() { texture_index = 3; }
+void TObjEneRe4Bit::reset_texture() {
+    texture_index = 3;
+}
 
 void TObjEneRe4Bit::set_state_flag_and_mode(s32 kind) {
     behavior_flags |= 0x1;
@@ -243,9 +251,13 @@ void TObjEneRe4Bit::set_state_flag_and_mode(s32 kind) {
     }
 }
 
-void TObjEneRe4Bit::set_attack_flag() { behavior_flags |= 0x2; }
+void TObjEneRe4Bit::set_attack_flag() {
+    behavior_flags |= 0x2;
+}
 
-void TObjEneRe4Bit::hide() { behavior_flags &= ~0x100; }
+void TObjEneRe4Bit::hide() {
+    behavior_flags &= ~0x100;
+}
 
 void TObjEneRe4Bit::vanish_with_sorcerer() {
     behavior_flags |= 0x10;
@@ -283,7 +295,9 @@ void TObjEneRe4Bit::call_vt_90_91() {
     enable_body_collision();
 }
 
-void TObjEneRe4Bit::set_flag3cc_bit2000() { behavior_flags |= 0x2000; }
+void TObjEneRe4Bit::set_flag3cc_bit2000() {
+    behavior_flags |= 0x2000;
+}
 
 void TObjEneRe4Bit::reset_transform() {
     VecCopy(&body_center, anchor);
@@ -414,6 +428,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
         break;
     }
 }
+
 #pragma pop
 
 #pragma push
@@ -444,6 +459,7 @@ void TObjEneRe4Bit::update_lower_state(s32 reason) {
         break;
     }
 }
+
 #pragma pop
 
 void TObjEneRe4Bit::update_damage_state(s32 reason) {
@@ -469,7 +485,6 @@ void TObjEneRe4Bit::update_damage_state(s32 reason) {
         return;
     }
 }
-
 
 void TObjEneRe4Bit::update_death_state(s32 reason) {
     u32 flags;

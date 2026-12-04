@@ -64,20 +64,15 @@
 #undef PSO_SDK_COMPACT_MATH
 #include "ArrayCount.h"
 
-
 #ifdef __MWERKS__
 extern void *lock_on_list_clear_vtable[6];
 #endif
 
-
 extern const char *lockon_list_clear_task_name;
-
 
 extern "C" {
 extern const char *lock_on_start_task_name;
 }
-
-
 
 #ifdef __MWERKS__
 extern "C" void render__7TObjectFv();
@@ -85,9 +80,12 @@ extern "C" void render_shadows__7TObjectFv();
 extern "C" void run_task__14TLOC_ListClearFv();
 #endif
 const char *bm_ply_lock_on_cursor_model_names[4] = {
-    "obj_f_maincarsol.nj", "obj_f_zakocarsol.nj", "obj_f_blackcarsol.nj", NULL,
+    "obj_f_maincarsol.nj",
+    "obj_f_zakocarsol.nj",
+    "obj_f_blackcarsol.nj",
+    NULL,
 };
-const char *bm_ply_lock_on_cursor_motion_names[1] = {NULL};
+const char *bm_ply_lock_on_cursor_motion_names[1] = { NULL };
 BmlResourceDescriptor target_cursor_resource_descriptor = {
     "bm_ply_lock_on_cursor.bml", bm_ply_lock_on_cursor_model_names, bm_ply_lock_on_cursor_motion_names, 3, 0,
 };
@@ -100,36 +98,32 @@ u8 cursor_action_priority_table[20] = {
     3, 8, 11, 5, 10, 13, 4, 9, 12, 7, 21, 22, 19, 20, 0, 16, 17, 14, 6, 0,
 };
 NJS_ARGB target_cursor_color_table[6] = {
-    {1.0f, 0.0f, 0.78f, 0.0f},
-    {1.0f, 0.0f, 0.78f, 0.0f},
-    {1.0f, 0.7f, 0.7f, 0.7f},
-    {1.0f, 1.0f, 0.0f, 0.0f},
-    {1.0f, 0.0f, 0.39f, 0.0f},
-    {1.0f, 0.0f, 0.0f, 0.0f},
+    { 1.0f, 0.0f, 0.78f, 0.0f }, { 1.0f, 0.0f, 0.78f, 0.0f }, { 1.0f, 0.7f, 0.7f, 0.7f },
+    { 1.0f, 1.0f, 0.0f, 0.0f },  { 1.0f, 0.0f, 0.39f, 0.0f }, { 1.0f, 0.0f, 0.0f, 0.0f },
 };
 // CodeWarrior: TLOC_ListClear's table, which the original keeps ahead of the jump tables (see TLOC_ListClear.h).
 #ifdef __MWERKS__
 void *lock_on_list_clear_vtable[6] = {
-    (void *)0x0, (void *)0x0, (void *)&__dt__14TLOC_ListClearFv, (void *)&run_task__14TLOC_ListClearFv,
-    (void *)&render__7TObjectFv, (void *)&render_shadows__7TObjectFv,
+    (void *)0x0,
+    (void *)0x0,
+    (void *)&__dt__14TLOC_ListClearFv,
+    (void *)&run_task__14TLOC_ListClearFv,
+    (void *)&render__7TObjectFv,
+    (void *)&render_shadows__7TObjectFv,
 };
 #endif
 
-
 struct TLockOnCursor;
 
-
 extern "C" {
-#define APPLY_TECH_RANGE(t)                                          \
-    cur->cone_apex_offset = (t)->apex_offset;                                           \
-    cur->lock_range = (t)->reach + cur->cone_apex_offset;                                \
-    cur->horizontal_cone_angle = (t)->horizontal_angle;                                          \
-    cur->horizontal_cone_cos = cos_table_lookup(cur->horizontal_cone_angle);              \
-    cur->vertical_cone_angle = (t)->vertical_angle;                                          \
+#define APPLY_TECH_RANGE(t)                                                                                            \
+    cur->cone_apex_offset = (t)->apex_offset;                                                                          \
+    cur->lock_range = (t)->reach + cur->cone_apex_offset;                                                              \
+    cur->horizontal_cone_angle = (t)->horizontal_angle;                                                                \
+    cur->horizontal_cone_cos = cos_table_lookup(cur->horizontal_cone_angle);                                           \
+    cur->vertical_cone_angle = (t)->vertical_angle;                                                                    \
     cur->vertical_cone_cos = cos_table_lookup(cur->vertical_cone_angle);
-
 }
-
 
 BmlResource *lock_on_cursor_bml_resource;
 NJS_OBJECT *lock_on_cursor_model;
@@ -137,7 +131,6 @@ NJS_OBJECT *TLockOnCursor::target_cursor_model;
 
 NJS_OBJECT *main_cursor_model;
 void reset_target_part_entry(LockOnTargetPart *);
-
 
 // TMainCursor and TLockOnCursor are one translation unit: their vtables and the lock-on tasks' sit
 // together in .data in reverse key-function order. Deferred code generation is switched on and off
@@ -310,9 +303,7 @@ void TLockOnCursor::render() {
         if (c->get_selected_entry() != 0) {
             n = c->target_records.get_count();
             for (p = c->target_records.get_record(0), j = 0; j < n; j++, p++) {
-                if (!p->is_primary() &&
-                    !p->is_excluded() &&
-                    p->get_entity_id() != NO_ENTITY_ID) {
+                if (!p->is_primary() && !p->is_excluded() && p->get_entity_id() != NO_ENTITY_ID) {
                     o = find_entity_by_id(p->id);
                     if (o != NULL) {
                         body = &o->bodies[p->flag];
@@ -325,6 +316,7 @@ void TLockOnCursor::render() {
         }
     }
 }
+
 #pragma pop
 
 void TLockOnCursor::renderSecondaryCursor(CollisionBody *body, s16 type, s32 action) {
@@ -434,7 +426,9 @@ void TLockOnCursor::publish_target_list(s32 slot) {
                 set_cursor_palette_slot(&list->palette_tag, sub->get_active());
                 list->set_target_id(item->flag);
                 if (!selection.is_cursor_on_target() && !cur->is_excluded()) {
-                    TMainCursor *cursor = new TMainCursor((TObject *)tl_loc_end, item->id, item->flag, (s32)get_cursor_palette_mode(sub), (s32)sub->get_active(), get_target_id(), part->radius);
+                    TMainCursor *cursor =
+                        new TMainCursor((TObject *)tl_loc_end, item->id, item->flag, (s32)get_cursor_palette_mode(sub),
+                                        (s32)sub->get_active(), get_target_id(), part->radius);
                     if (cursor != NULL) {
                         cursor->refresh_target_marker();
                     }
@@ -669,7 +663,8 @@ s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
         }
         break;
     case 4:
-        if (TObjPlayer::is_effect_channel_active(player, index) && is_current_area_item_enabled() && player->test_action_mask(0x43001E) && (sub == 0xA || sub == 9)) {
+        if (TObjPlayer::is_effect_channel_active(player, index) && is_current_area_item_enabled() &&
+            player->test_action_mask(0x43001E) && (sub == 0xA || sub == 9)) {
             return 15;
         }
         break;
@@ -682,7 +677,7 @@ s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
 }
 
 void TLockOnCursor::set_cursor_pos(u16 part, s32 index) {
-    u32 eq = (u32) __cntlzw((u32) ((u16) selection.target.get_entity_id() - part)) >> 5;
+    u32 eq = (u32)__cntlzw((u32)((u16)selection.target.get_entity_id() - part)) >> 5;
     set_target_part(&target_part, part, index, eq + 1);
 }
 
@@ -734,7 +729,8 @@ void TLockOnCursor::bind_action_channels() {
     slot = 0;
     for (i = 0; i < count; i++) {
         if (entry->get_priority() != 0) {
-            setup_action_channel(player, slot, get_action_palette_mode(player, entry->get_index()), player->get_action_palette_entry(entry->get_index()));
+            setup_action_channel(player, slot, get_action_palette_mode(player, entry->get_index()),
+                                 player->get_action_palette_entry(entry->get_index()));
             slot++;
         }
         entry++;
@@ -748,7 +744,8 @@ LockOnActionSlot *TLockOnCursor::find_by_pos(s16 mode, s16 kind) {
     i = 0;
     slot = action_slots;
     do {
-        if ((mode == (s32) get_cursor_palette_mode(slot)) && (kind == (s32) slot->get_active()) && (slot->get_selected_entry() != 0)) {
+        if ((mode == (s32)get_cursor_palette_mode(slot)) && (kind == (s32)slot->get_active()) &&
+            (slot->get_selected_entry() != 0)) {
             return slot;
         }
         i += 1;
@@ -828,7 +825,8 @@ void LockOnActionSlot::reset_target_list() {
     } while (i < 10);
 }
 
-s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner, LockOnNearestTarget *best) {
+s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidable *candidate, TObjPlayer *owner,
+                                          LockOnNearestTarget *best) {
     f32 dist;
     s32 slot;
     s32 found;
@@ -846,7 +844,8 @@ s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidabl
         return 0;
     }
     if (!is_technique_ready()) {
-        if (owner->get_room() != (stat = candidate->get_room()) && (candidate->actorFlags & 0x60000000) == 0x20000000 && stat != -1) {
+        if (owner->get_room() != (stat = candidate->get_room()) && (candidate->actorFlags & 0x60000000) == 0x20000000 &&
+            stat != -1) {
             return 0;
         }
     }
@@ -893,12 +892,12 @@ s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidabl
             is_target_obstructed(entry, &c->center, &owner->bodies->center) != NULL) {
             continue;
         }
-        if (target_in_xz_cone(&entry->origin, &c->center, &owner->position, yaw,
-                              entry->horizontal_cone_cos, entry->cone_apex_offset) == 0) {
+        if (target_in_xz_cone(&entry->origin, &c->center, &owner->position, yaw, entry->horizontal_cone_cos,
+                              entry->cone_apex_offset) == 0) {
             continue;
         }
         if (!target_in_vertical_cone(&entry->origin, &c->center, yaw, entry->vertical_cone_cos,
-                                      entry->cone_apex_offset)) {
+                                     entry->cone_apex_offset)) {
             continue;
         }
         if (entry->max_candidate_dist < dist) {
@@ -924,11 +923,9 @@ s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidabl
     return found;
 }
 
-
 CsnHit *is_target_obstructed(LockOnActionSlot *unused, const Vec *to, const Vec *from) {
     return csnVector(from, to, 0x28A0);
 }
-
 
 s32 target_in_xz_cone(Vec *p, Vec *q, Vec *r, s32 yaw, f32 range, f32 dist) {
     Vec a;
@@ -1015,11 +1012,12 @@ s32 is_active_channel_matching(LockOnActionSlot *slot, u8 type, u8 enabled) {
     return 0;
 }
 
+int check_type_and_enabled(const ActionPaletteTag *tag, u8 type, u8 enabled) {
+    return matches_type_and_enabled(tag, type, enabled);
+}
 
-int check_type_and_enabled(const ActionPaletteTag *tag, u8 type, u8 enabled) { return matches_type_and_enabled(tag, type, enabled); }
-
-TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, s32 action_palette, s32 active,
-                         u16 client_id, f32 size)
+TMainCursor::TMainCursor(TObject *parent, u16 entity_id, s32 target_id, s32 action_palette, s32 active, u16 client_id,
+                         f32 size)
     : TObject(parent) {
     m_name = main_cursor_class_name;
     set_entity_id(entity_id);
@@ -1040,7 +1038,8 @@ void TMainCursor::refresh_target_marker() {
         queue_destruction();
         return;
     }
-    color_index = TMainCursor::check_visible(&player->action_palettes.m_primary_palette, player, get_palette_mode(), (u8) this->get_palette_slot());
+    color_index = TMainCursor::check_visible(&player->action_palettes.m_primary_palette, player, get_palette_mode(),
+                                             (u8)this->get_palette_slot());
     if (color_index == -1) {
         queue_destruction();
         return;
@@ -1073,7 +1072,7 @@ void TMainCursor::update_position() {
 }
 
 void TMainCursor::run_task() {
-    if ((s32) this->phase != 2) {
+    if ((s32)this->phase != 2) {
         validate_target();
         if (is_target_invalid()) {
             this->phase = 2;
@@ -1081,9 +1080,9 @@ void TMainCursor::run_task() {
     }
     switch (this->phase) {
     case 0:
-        height = (f32) (height - 1.0f);
+        height = (f32)(height - 1.0f);
         if (!(height > min_height)) {
-            height = (f32) rest_height;
+            height = (f32)rest_height;
             this->phase = 1;
             if (!is_flag_8_set()) {
                 if (is_unpickable_target()) {
@@ -1162,8 +1161,9 @@ void TMainCursor::validate_target() {
         return;
     }
     if (get_target_palette_mode(&target.palette_tag) != 1) {
-        if (TMainCursor::check_visible(&t->action_palettes.m_primary_palette, t, get_target_palette_mode(&target.palette_tag),
-                                            get_target_palette_slot(&target.palette_tag)) == -1) {
+        if (TMainCursor::check_visible(&t->action_palettes.m_primary_palette, t,
+                                       get_target_palette_mode(&target.palette_tag),
+                                       get_target_palette_slot(&target.palette_tag)) == -1) {
             t->lock_on_cursor->selection.target.set_entity_id(NO_ENTITY_ID);
             this->mark_target_invalid();
             return;
@@ -1186,7 +1186,8 @@ void TMainCursor::validate_target() {
         }
         return;
     case 3:
-        if (TObjPlayer::is_invalid_slot(t->technique_state.get_cast_technique_level(get_target_palette_slot(&target.palette_tag)))) {
+        if (TObjPlayer::is_invalid_slot(
+                t->technique_state.get_cast_technique_level(get_target_palette_slot(&target.palette_tag)))) {
             this->mark_target_invalid();
             return;
         }
@@ -1202,9 +1203,12 @@ void TMainCursor::validate_target() {
             this->mark_target_invalid();
             return;
         }
-        if (t->tp - (calc_technique_parameters(get_target_palette_slot(&target.palette_tag),
-                                                      t->technique_state.get_cast_technique_level(get_target_palette_slot(&target.palette_tag)),
-                                                      t->get_entity_id()))->tp_cost < 0) {
+        if (t->tp - (calc_technique_parameters(
+                         get_target_palette_slot(&target.palette_tag),
+                         t->technique_state.get_cast_technique_level(get_target_palette_slot(&target.palette_tag)),
+                         t->get_entity_id()))
+                        ->tp_cost <
+            0) {
             this->mark_target_invalid();
             return;
         }
@@ -1212,7 +1216,8 @@ void TMainCursor::validate_target() {
     case 4:
         return;
     case 5:
-        if ((s8)t->photon_blast_gauge.get_blast_level(get_target_palette_slot(&target.palette_tag)) != (s8)get_empty_action_entry()) {
+        if ((s8)t->photon_blast_gauge.get_blast_level(get_target_palette_slot(&target.palette_tag)) !=
+            (s8)get_empty_action_entry()) {
             this->mark_target_invalid();
             return;
         }
@@ -1229,6 +1234,7 @@ void TMainCursor::validate_target() {
         return;
     }
 }
+
 #pragma pop
 
 s32 TMainCursor::is_unpickable_item_target() {
@@ -1236,12 +1242,12 @@ s32 TMainCursor::is_unpickable_item_target() {
     TObjPlayer *player;
 
     entity = find_entity_by_id(target.get_entity_id());
-    if ((entity != NULL) && ((u32) (entity->test_actor_flags(0x80000000) + 0x80000000) == 0U) && ((player = get_owner_player()) != NULL) && (player->can_pickup_item_by_id((TItem *)entity) == 0)) {
+    if ((entity != NULL) && ((u32)(entity->test_actor_flags(0x80000000) + 0x80000000) == 0U) &&
+        ((player = get_owner_player()) != NULL) && (player->can_pickup_item_by_id((TItem *)entity) == 0)) {
         return 1;
     }
     return 0;
 }
-
 
 void render_marker(TMainCursor *main_cursor) {
     Vec offset;
@@ -1275,7 +1281,6 @@ void render_marker(TMainCursor *main_cursor) {
     end_effect_render();
 }
 
-
 void TMainCursor::update_chair() {
     save_model_draw_state(&marker);
     begin_constant_color_draw_self(&marker.color);
@@ -1292,16 +1297,18 @@ void TMainCursor::update_photon_chair() {
     }
 }
 
-
 s32 canSetMenuCursorAction(LockOnPaletteOverride *cursor, TObjPlayer *player, u8 kind, u8 parameter) {
     if (is_channel_active(cursor)) {
         return 0;
     }
-    switch ((s32) kind) {
+    switch ((s32)kind) {
     case 4:
         switch (parameter) {
-        case 9: case 10: return 1;
-        default: return 0;
+        case 9:
+        case 10:
+            return 1;
+        default:
+            return 0;
         }
     case 3:
         return player->can_start_technique(parameter);
@@ -1309,7 +1316,6 @@ s32 canSetMenuCursorAction(LockOnPaletteOverride *cursor, TObjPlayer *player, u8
         return 0;
     }
 }
-
 
 void LockOnActionSlot::reset_state() {
     origin.z = cursor_float_zero;
@@ -1358,9 +1364,13 @@ s32 ActionPriorityList::sort_actions_by_priority() {
     return 1;
 }
 
-TObjPlayer *CursorOwner::get_player() { return get_player_by_client_id(client_id); }
+TObjPlayer *CursorOwner::get_player() {
+    return get_player_by_client_id(client_id);
+}
 
-TLOC_Start::TLOC_Start(TObject *parent, u16 id) : LockOnTask(parent, id) { m_name = lock_on_start_task_name; }
+TLOC_Start::TLOC_Start(TObject *parent, u16 id) : LockOnTask(parent, id) {
+    m_name = lock_on_start_task_name;
+}
 
 TLOC_Start::~TLOC_Start() {
     if ((m_target.resolve() != 0) && (m_target.get_player()->lock_on_cursor != NULL)) {
@@ -1397,7 +1407,9 @@ void TLOC_Start::run_task() {
     }
 }
 
-TLOC_End::TLOC_End(TObject *parent, u16 id) : LockOnTask(parent, id) { m_name = lock_on_end_task_name; }
+TLOC_End::TLOC_End(TObject *parent, u16 id) : LockOnTask(parent, id) {
+    m_name = lock_on_end_task_name;
+}
 
 TLOC_End::~TLOC_End() {
     if ((m_target.resolve() != 0) && (m_target.get_player()->lock_on_cursor != NULL)) {
@@ -1407,25 +1419,33 @@ TLOC_End::~TLOC_End() {
 
 #pragma defer_codegen off
 
-
-void set_action_channel_inactive(gc_tag *tag) { tag->tag2 |= 1; }
-
+void set_action_channel_inactive(gc_tag *tag) {
+    tag->tag2 |= 1;
+}
 
 s32 is_channel_active(const gc_tag *tag) {
-    return (u8)((u8) ((*(const s16 *)((const s8 *)tag + 2) & 1) ^ 1));
+    return (u8)((u8)((*(const s16 *)((const s8 *)tag + 2) & 1) ^ 1));
 }
 
 s32 TMainCursor::check_visible(TPlyDispConfigSmth *palette, TObjPlayer *player, s16 type, s32 enabled) {
     return palette->find_action_slot_for_target(player, type, enabled);
 }
 
-u8 get_action_palette_tag_slot(const ActionPaletteTag *tag) { return tag->tag1; }
+u8 get_action_palette_tag_slot(const ActionPaletteTag *tag) {
+    return tag->tag1;
+}
 
-u8 get_action_palette_tag_mode(const ActionPaletteTag *tag) { return tag->tag0; }
+u8 get_action_palette_tag_mode(const ActionPaletteTag *tag) {
+    return tag->tag0;
+}
 
-void set_action_palette_tag_slot(ActionPaletteTag *tag, u8 slot) { tag->tag1 = slot; }
+void set_action_palette_tag_slot(ActionPaletteTag *tag, u8 slot) {
+    tag->tag1 = slot;
+}
 
-void set_action_palette_tag_mode(ActionPaletteTag *tag, u8 mode) { tag->tag0 = mode; }
+void set_action_palette_tag_mode(ActionPaletteTag *tag, u8 mode) {
+    tag->tag0 = mode;
+}
 
 int matches_type_and_enabled(const ActionPaletteTag *tag, u8 type, u8 enabled) {
     s32 matched;
@@ -1436,28 +1456,38 @@ int matches_type_and_enabled(const ActionPaletteTag *tag, u8 type, u8 enabled) {
     return (u8)matched;
 }
 
+void set_action_channel_active(gc_tag *tag) {
+    tag->tag2 &= ~1;
+}
 
-void set_action_channel_active(gc_tag *tag) { tag->tag2 &= ~1; }
-
-
-TObjPlayer *PlayerRef::get_player() { return player; }
+TObjPlayer *PlayerRef::get_player() {
+    return player;
+}
 
 PlayerRef::~PlayerRef() {}
 
-void PlayerRef::set_client_id(u16 id) { client_id = id; }
+void PlayerRef::set_client_id(u16 id) {
+    client_id = id;
+}
 
 PlayerRef::PlayerRef() {
     client_id = reserved = NO_ENTITY_ID;
     player = 0;
 }
 
-u16 PlayerRef::get_client_id() { return client_id; }
+u16 PlayerRef::get_client_id() {
+    return client_id;
+}
 
 LockOnTask::~LockOnTask() {}
 
-void TLockOnCursor::set_list_clear_task(TObject *task) { tasks.set_list_clear_task(task); }
+void TLockOnCursor::set_list_clear_task(TObject *task) {
+    tasks.set_list_clear_task(task);
+}
 
-void LockOnTasks::set_list_clear_task(TObject *task) { list_clear_task = task; }
+void LockOnTasks::set_list_clear_task(TObject *task) {
+    list_clear_task = task;
+}
 
 LockOnTask::LockOnTask(TObject *parent, u16 id) : TObject(parent) {
     disallow_rendering();
@@ -1469,21 +1499,37 @@ void LockOnNearestTarget::publish() {
     set_published_target_dist(get_candidate_target_dist());
 }
 
-void LockOnNearestTarget::set_published_target_dist(f32 dist) { published_target_dist = dist; }
+void LockOnNearestTarget::set_published_target_dist(f32 dist) {
+    published_target_dist = dist;
+}
 
-f32 LockOnNearestTarget::get_candidate_target_dist() { return candidate_target_dist; }
+f32 LockOnNearestTarget::get_candidate_target_dist() {
+    return candidate_target_dist;
+}
 
-void LockOnNearestTarget::set_published_target_id(u16 id) { published_target_id = id; }
+void LockOnNearestTarget::set_published_target_id(u16 id) {
+    published_target_id = id;
+}
 
-u16 LockOnNearestTarget::get_candidate_target_id() { return candidate_target_id; }
+u16 LockOnNearestTarget::get_candidate_target_id() {
+    return candidate_target_id;
+}
 
-void TLockOnCursor::set_end_task(TObject *task) { tasks.set_end_task(task); }
+void TLockOnCursor::set_end_task(TObject *task) {
+    tasks.set_end_task(task);
+}
 
-void LockOnTasks::set_end_task(TObject *task) { end_task = task; }
+void LockOnTasks::set_end_task(TObject *task) {
+    end_task = task;
+}
 
-void CursorTarget::set_entity_id(u16 id) { entity_id = id; }
+void CursorTarget::set_entity_id(u16 id) {
+    entity_id = id;
+}
 
-void LockOnSelection::update_cursor_pos() { cursor_target.copy_from(&target); }
+void LockOnSelection::update_cursor_pos() {
+    cursor_target.copy_from(&target);
+}
 
 CursorTarget *CursorTarget::copy_from(CursorTarget *src) {
     palette_tag = src->palette_tag;
@@ -1500,41 +1546,66 @@ void LockOnNearestTarget::reset() {
     candidate_target_dist = lock_on_max_target_dist;
 }
 
-void TLockOnCursor::set_start_task(TObject *task) { tasks.set_start_task(task); }
+void TLockOnCursor::set_start_task(TObject *task) {
+    tasks.set_start_task(task);
+}
 
-void LockOnTasks::set_start_task(TObject *task) { start_task = task; }
+void LockOnTasks::set_start_task(TObject *task) {
+    start_task = task;
+}
 
+s16 ActionPriorityEntry::get_priority() {
+    return priority;
+}
 
-s16 ActionPriorityEntry::get_priority() { return priority; }
+s32 ActionListBase::get_count() {
+    return count;
+}
 
-s32 ActionListBase::get_count() { return count; }
+ActionPriorityEntry *ActionListBase::get_entries() {
+    return entries;
+}
 
+ActionPriorityEntry::ActionPriorityEntry() {
+    index = 0;
+    priority = 0;
+}
 
-ActionPriorityEntry *ActionListBase::get_entries() { return entries; }
+void LockOnTargetRecordList::clear() {
+    count = 0;
+}
 
-ActionPriorityEntry::ActionPriorityEntry() { index = 0; priority = 0; }
+void LockOnActionSlot::set_max_targets(s32 v) {
+    max_targets = v;
+}
 
-void LockOnTargetRecordList::clear() { count = 0; }
+NJS_OBJECT *TMainCursor::get_cursor_model() {
+    return main_cursor_model;
+}
 
-void LockOnActionSlot::set_max_targets(s32 v) { max_targets = v; }
+NJS_OBJECT *get_lock_on_cursor_model(void) {
+    return lock_on_cursor_model;
+}
 
-NJS_OBJECT *TMainCursor::get_cursor_model() { return main_cursor_model; }
+TObjPlayer *TMainCursor::get_owner_player() {
+    return owner.get_player();
+}
 
+u16 CursorTarget::get_entity_id() {
+    return entity_id;
+}
 
-NJS_OBJECT *get_lock_on_cursor_model(void) { return lock_on_cursor_model; }
+void TMainCursor::hide() {
+    state_flags.set(2);
+}
 
+u8 get_target_palette_slot(ActionPaletteTag *p) {
+    return get_action_palette_tag_slot(p);
+}
 
-TObjPlayer *TMainCursor::get_owner_player() { return owner.get_player(); }
-
-u16 CursorTarget::get_entity_id() { return entity_id; }
-
-
-void TMainCursor::hide() { state_flags.set(2); }
-
-u8 get_target_palette_slot(ActionPaletteTag *p) { return get_action_palette_tag_slot(p); }
-
-u8 get_target_palette_mode(ActionPaletteTag *p) { return get_action_palette_tag_mode(p); }
-
+u8 get_target_palette_mode(ActionPaletteTag *p) {
+    return get_action_palette_tag_mode(p);
+}
 
 int CursorTarget::is_same_target(CursorTarget *other) {
     u8 result = 0;
@@ -1549,62 +1620,104 @@ int CursorTarget::is_same_target(CursorTarget *other) {
 }
 
 int CursorTarget::matches_id(u16 id) {
-    return (u8) (id == get_entity_id());
+    return (u8)(id == get_entity_id());
 }
 
-CursorTarget *LockOnSelection::get_target() { return &target; }
+CursorTarget *LockOnSelection::get_target() {
+    return &target;
+}
 
-void TMainCursor::mark_target_invalid() { state_flags.set(1); }
+void TMainCursor::mark_target_invalid() {
+    state_flags.set(1);
+}
 
-u16 TMainCursor::get_client_id() { return owner.get_client_id(); }
+u16 TMainCursor::get_client_id() {
+    return owner.get_client_id();
+}
 
-u16 CursorOwner::get_client_id() { return client_id; }
+u16 CursorOwner::get_client_id() {
+    return client_id;
+}
 
-int TMainCursor::is_hidden() { return state_flags.test_flags_any(2); }
+int TMainCursor::is_hidden() {
+    return state_flags.test_flags_any(2);
+}
 
-int TMainCursor::is_flag_8_set() { return state_flags.test_flags_any(8); }
+int TMainCursor::is_flag_8_set() {
+    return state_flags.test_flags_any(8);
+}
 
-int TMainCursor::is_unpickable_target() { return state_flags.test_flags_any(4); }
+int TMainCursor::is_unpickable_target() {
+    return state_flags.test_flags_any(4);
+}
 
-int TMainCursor::is_target_invalid() { return state_flags.test_flags_any(1); }
+int TMainCursor::is_target_invalid() {
+    return state_flags.test_flags_any(1);
+}
 
-u8 TMainCursor::is_position_moved() { return (u8)(target.get_target_id()); }
+u8 TMainCursor::is_position_moved() {
+    return (u8)(target.get_target_id());
+}
 
+s16 CursorTarget::get_target_id() {
+    return target_id;
+}
 
-s16 CursorTarget::get_target_id() { return target_id; }
+void TMainCursor::set_unpickable_target() {
+    state_flags.set(4);
+}
 
+u8 TMainCursor::get_palette_slot() {
+    return get_target_palette_slot(&target.palette_tag);
+}
 
-void TMainCursor::set_unpickable_target() { state_flags.set(4); }
-
-u8 TMainCursor::get_palette_slot() { return get_target_palette_slot(&target.palette_tag); }
-
-u8 TMainCursor::get_palette_mode() { return get_target_palette_mode(&target.palette_tag); }
+u8 TMainCursor::get_palette_mode() {
+    return get_target_palette_mode(&target.palette_tag);
+}
 
 CursorOwner::~CursorOwner() {}
 
 CursorTarget::~CursorTarget() {}
 
-void TMainCursor::set_client_id(u16 id) { owner.set_client_id(id); }
+void TMainCursor::set_client_id(u16 id) {
+    owner.set_client_id(id);
+}
 
-void CursorOwner::set_client_id(u16 id) { client_id = id; }
+void CursorOwner::set_client_id(u16 id) {
+    client_id = id;
+}
 
-void TMainCursor::set_palette_slot(u8 slot) { set_cursor_palette_slot(&target.palette_tag, slot); }
+void TMainCursor::set_palette_slot(u8 slot) {
+    set_cursor_palette_slot(&target.palette_tag, slot);
+}
 
-void set_cursor_palette_slot(ActionPaletteTag *tag, u8 slot) { set_action_palette_tag_slot(tag, slot); }
+void set_cursor_palette_slot(ActionPaletteTag *tag, u8 slot) {
+    set_action_palette_tag_slot(tag, slot);
+}
 
-void set_cursor_action_palette_mode(TMainCursor *cursor, u8 mode) { set_cursor_palette_mode(&cursor->target.palette_tag, mode); }
+void set_cursor_action_palette_mode(TMainCursor *cursor, u8 mode) {
+    set_cursor_palette_mode(&cursor->target.palette_tag, mode);
+}
 
-void set_cursor_palette_mode(ActionPaletteTag *tag, u8 mode) { set_action_palette_tag_mode(tag, mode); }
+void set_cursor_palette_mode(ActionPaletteTag *tag, u8 mode) {
+    set_action_palette_tag_mode(tag, mode);
+}
 
-void TMainCursor::set_size(f32 v) { this->size = v; }
+void TMainCursor::set_size(f32 v) {
+    this->size = v;
+}
 
 void TMainCursor::set_target_id(u8 target_id) {
     target.set_target_id(target_id);
 }
 
-void CursorTarget::set_target_id(s16 id) { target_id = id; }
+void CursorTarget::set_target_id(s16 id) {
+    target_id = id;
+}
 
-void TMainCursor::set_entity_id(u16 id) { target.set_entity_id(id); }
+void TMainCursor::set_entity_id(u16 id) {
+    target.set_entity_id(id);
+}
 
 CursorTarget::CursorTarget() {
     reset_target();
@@ -1620,15 +1733,25 @@ CursorOwner::CursorOwner() {
     client_id = NO_ENTITY_ID;
 }
 
-s32 LockOnActionSlot::get_body_exclude_mask() { return body_exclude_mask; }
+s32 LockOnActionSlot::get_body_exclude_mask() {
+    return body_exclude_mask;
+}
 
-s32 LockOnActionSlot::get_body_include_mask() { return body_include_mask; }
+s32 LockOnActionSlot::get_body_include_mask() {
+    return body_include_mask;
+}
 
-s32 LockOnActionSlot::get_actor_exclude_mask() { return actor_exclude_mask; }
+s32 LockOnActionSlot::get_actor_exclude_mask() {
+    return actor_exclude_mask;
+}
 
-s32 LockOnActionSlot::get_actor_include_mask() { return actor_include_mask; }
+s32 LockOnActionSlot::get_actor_include_mask() {
+    return actor_include_mask;
+}
 
-void LockOnActionSlot::store_sorted_record(TargetCursorRecord *src, TargetCursorRecord *dst) { dst->copy_from(src); }
+void LockOnActionSlot::store_sorted_record(TargetCursorRecord *src, TargetCursorRecord *dst) {
+    dst->copy_from(src);
+}
 
 void TargetCursorRecord::copy_from(TargetCursorRecord *src) {
     id = src->id;
@@ -1640,23 +1763,41 @@ void TLockOnCursor::init_slot(s32 i) {
     deactivate_action_channel(&action_slots[i]);
 }
 
-void deactivate_action_channel(LockOnActionSlot *slot) { set_action_channel_inactive(&slot->palette_tag); }
+void deactivate_action_channel(LockOnActionSlot *slot) {
+    set_action_channel_inactive(&slot->palette_tag);
+}
 
-int LockOnActionSlot::get_selected_entry() { return is_channel_active(&palette_tag); }
+int LockOnActionSlot::get_selected_entry() {
+    return is_channel_active(&palette_tag);
+}
 
-u8 LockOnActionSlot::get_active() { return get_action_palette_tag_slot(&palette_tag); }
+u8 LockOnActionSlot::get_active() {
+    return get_action_palette_tag_slot(&palette_tag);
+}
 
-u8 get_cursor_palette_mode(LockOnActionSlot *slot) { return get_action_palette_tag_mode(&slot->palette_tag); }
+u8 get_cursor_palette_mode(LockOnActionSlot *slot) {
+    return get_action_palette_tag_mode(&slot->palette_tag);
+}
 
-s16 ActionPriorityEntry::get_index() { return index; }
+s16 ActionPriorityEntry::get_index() {
+    return index;
+}
 
-void ActionPriorityEntry::set_index(s16 v) { index = v; }
+void ActionPriorityEntry::set_index(s16 v) {
+    index = v;
+}
 
-void ActionPriorityEntry::set_priority(s16 v) { priority = v; }
+void ActionPriorityEntry::set_priority(s16 v) {
+    priority = v;
+}
 
-u16 TLockOnCursor::get_target_id() { return target_id; }
+u16 TLockOnCursor::get_target_id() {
+    return target_id;
+}
 
-int TLockOnCursor::is_cursor_clear() { return (flags.test_flags_any(1)) == 0; }
+int TLockOnCursor::is_cursor_clear() {
+    return (flags.test_flags_any(1)) == 0;
+}
 
 void set_target_part(LockOnTargetPart *target, u16 part, s32 index, s32 flag) {
     target->actor_id = part;
@@ -1664,65 +1805,117 @@ void set_target_part(LockOnTargetPart *target, u16 part, s32 index, s32 flag) {
     target->unk_4 = flag;
 }
 
-void LockOnActionSlot::set_actor_include_mask(s32 v) { actor_include_mask = v; }
+void LockOnActionSlot::set_actor_include_mask(s32 v) {
+    actor_include_mask = v;
+}
 
-void LockOnActionSlot::set_body_include_mask(s32 v) { body_include_mask = v; }
+void LockOnActionSlot::set_body_include_mask(s32 v) {
+    body_include_mask = v;
+}
 
-void LockOnActionSlot::set_body_exclude_mask(s32 v) { body_exclude_mask = v; }
+void LockOnActionSlot::set_body_exclude_mask(s32 v) {
+    body_exclude_mask = v;
+}
 
-void LockOnActionSlot::set_actor_exclude_mask(s32 v) { actor_exclude_mask = v; }
+void LockOnActionSlot::set_actor_exclude_mask(s32 v) {
+    actor_exclude_mask = v;
+}
 
-void activate_action_channel(LockOnActionSlot *slot) { set_action_channel_active(&slot->palette_tag); }
+void activate_action_channel(LockOnActionSlot *slot) {
+    set_action_channel_active(&slot->palette_tag);
+}
 
-void set_cursor_slot(LockOnActionSlot *slot, u8 v) { set_action_palette_tag_slot(&slot->palette_tag, v); }
+void set_cursor_slot(LockOnActionSlot *slot, u8 v) {
+    set_action_palette_tag_slot(&slot->palette_tag, v);
+}
 
-void set_cursor_mode(LockOnActionSlot *slot, u8 v) { set_action_palette_tag_mode(&slot->palette_tag, v); }
+void set_cursor_mode(LockOnActionSlot *slot, u8 v) {
+    set_action_palette_tag_mode(&slot->palette_tag, v);
+}
 
-void LockOnTargetRecordList::set_count(s32 count) { this->count = count; }
+void LockOnTargetRecordList::set_count(s32 count) {
+    this->count = count;
+}
 
-int LockOnTargetRecord::is_excluded() { return flags.test_flags_any(2); }
+int LockOnTargetRecord::is_excluded() {
+    return flags.test_flags_any(2);
+}
 
-int LockOnSelection::is_cursor_on_target() { return target.is_same_target(&cursor_target); }
+int LockOnSelection::is_cursor_on_target() {
+    return target.is_same_target(&cursor_target);
+}
 
-void LockOnTargetRecord::set_primary() { flags.set(1); }
+void LockOnTargetRecord::set_primary() {
+    flags.set(1);
+}
 
-void LockOnTargetRecord::clear_primary() { flags.clear(1); }
+void LockOnTargetRecord::clear_primary() {
+    flags.clear(1);
+}
 
-void LockOnTargetRecord::set_excluded() { flags.set(2); }
+void LockOnTargetRecord::set_excluded() {
+    flags.set(2);
+}
 
-int TLockOnCursor::is_inactive() { return (this->flags.test_flags_any(2)) == 0; }
+int TLockOnCursor::is_inactive() {
+    return (this->flags.test_flags_any(2)) == 0;
+}
 
-void LockOnTargetRecord::clear_excluded() { flags.clear(2); }
+void LockOnTargetRecord::clear_excluded() {
+    flags.clear(2);
+}
 
-s32 LockOnActionSlot::get_max_targets() { return max_targets; }
+s32 LockOnActionSlot::get_max_targets() {
+    return max_targets;
+}
 
+NJS_OBJECT *get_target_cursor_model(void) {
+    return TLockOnCursor::target_cursor_model;
+}
 
-NJS_OBJECT *get_target_cursor_model(void) { return TLockOnCursor::target_cursor_model; }
+int LockOnTargetRecord::is_primary() {
+    return flags.test_flags_any(1);
+}
 
-
-int LockOnTargetRecord::is_primary() { return flags.test_flags_any(1); }
-
-s32 LockOnTargetRecordList::get_count() { return count; }
+s32 LockOnTargetRecordList::get_count() {
+    return count;
+}
 
 LockOnActionSlot *TLockOnCursor::get_action_slot(s32 i) {
     return &action_slots[i];
 }
 
-void LockOnPaletteOverride::clear_active() { active = 0; }
+void LockOnPaletteOverride::clear_active() {
+    active = 0;
+}
 
-void LockOnPaletteOverride::set_active() { active = 1; }
+void LockOnPaletteOverride::set_active() {
+    active = 1;
+}
 
-TObject *TLockOnCursor::get_list_clear_task() { return tasks.get_list_clear_task(); }
+TObject *TLockOnCursor::get_list_clear_task() {
+    return tasks.get_list_clear_task();
+}
 
-TObject *LockOnTasks::get_list_clear_task() { return list_clear_task; }
+TObject *LockOnTasks::get_list_clear_task() {
+    return list_clear_task;
+}
 
-TObject *TLockOnCursor::get_end_task() { return tasks.get_end_task(); }
+TObject *TLockOnCursor::get_end_task() {
+    return tasks.get_end_task();
+}
 
-TObject *LockOnTasks::get_end_task() { return end_task; }
+TObject *LockOnTasks::get_end_task() {
+    return end_task;
+}
 
-TObject *TLockOnCursor::get_start_task() { return tasks.get_start_task(); }
+TObject *TLockOnCursor::get_start_task() {
+    return tasks.get_start_task();
+}
 
-TObject *LockOnTasks::get_start_task() { return start_task; }
+TObject *LockOnTasks::get_start_task() {
+    return start_task;
+}
 
 void reset_target_part_entry(LockOnTargetPart *entry) {
     entry->actor_id = NO_ENTITY_ID;
@@ -1755,60 +1948,103 @@ LockOnSelection::~LockOnSelection() {}
 
 MarkerColor::~MarkerColor() {}
 
-void MarkerColor::set_color(NJS_ARGB *src) { copy_argb(&color, src); }
+void MarkerColor::set_color(NJS_ARGB *src) {
+    copy_argb(&color, src);
+}
 
-void MarkerColor::set_alpha(f32 alpha) { color.a = alpha; }
+void MarkerColor::set_alpha(f32 alpha) {
+    color.a = alpha;
+}
 
-f32 MarkerColor::get_alpha() { return color.a; }
+f32 MarkerColor::get_alpha() {
+    return color.a;
+}
 
-void TargetCursorList::set_count(s32 count) { this->count = count; }
+void TargetCursorList::set_count(s32 count) {
+    this->count = count;
+}
 
-s32 TargetCursorList::get_count() { return count; }
+s32 TargetCursorList::get_count() {
+    return count;
+}
 
-TargetCursorRecord *TargetCursorList::get_record(int index) { return &records[index]; }
+TargetCursorRecord *TargetCursorList::get_record(int index) {
+    return &records[index];
+}
 
-f32 TargetCursorRecord::get_value() { return value; }
+f32 TargetCursorRecord::get_value() {
+    return value;
+}
 
-void TargetCursorList::increment_count() { count += 1; }
+void TargetCursorList::increment_count() {
+    count += 1;
+}
 
-void TargetCursorRecord::set_value(f32 value) { this->value = value; }
+void TargetCursorRecord::set_value(f32 value) {
+    this->value = value;
+}
 
-void TargetCursorRecord::set_flag(s16 flag) { this->flag = flag; }
+void TargetCursorRecord::set_flag(s16 flag) {
+    this->flag = flag;
+}
 
-void TargetCursorRecord::set_id(u16 id) { this->id = id; }
+void TargetCursorRecord::set_id(u16 id) {
+    this->id = id;
+}
 
-ActionListBase::ActionListBase() { count = 0; entries = NULL; }
+ActionListBase::ActionListBase() {
+    count = 0;
+    entries = NULL;
+}
 
+void ActionListBase::set_count(s32 v) {
+    count = v;
+}
 
-void ActionListBase::set_count(s32 v) { count = v; }
-
-void ActionListBase::set_entries(ActionPriorityEntry *v) { entries = v; }
-
+void ActionListBase::set_entries(ActionPriorityEntry *v) {
+    entries = v;
+}
 
 ActionPriorityList::ActionPriorityList() {
     set_count(4);
     set_entries(slots);
 }
 
-LockOnTasks::LockOnTasks() { start_task = NULL; end_task = NULL; list_clear_task = NULL; }
+LockOnTasks::LockOnTasks() {
+    start_task = NULL;
+    end_task = NULL;
+    list_clear_task = NULL;
+}
 
 LockOnTargetRecord::LockOnTargetRecord() {}
 
-LockOnTargetRecordList::LockOnTargetRecordList() { clear(); }
+LockOnTargetRecordList::LockOnTargetRecordList() {
+    clear();
+}
 
-LockOnActionSlot::LockOnActionSlot() { reset_state(); }
+LockOnActionSlot::LockOnActionSlot() {
+    reset_state();
+}
 
-LockOnSelection::LockOnSelection() { reset_state(); }
+LockOnSelection::LockOnSelection() {
+    reset_state();
+}
 
-LockOnTargetPart::LockOnTargetPart() { reset_target_part_entry(this); }
+LockOnTargetPart::LockOnTargetPart() {
+    reset_target_part_entry(this);
+}
 
-LockOnNearestTarget::LockOnNearestTarget() { reset(); }
+LockOnNearestTarget::LockOnNearestTarget() {
+    reset();
+}
 
 LockOnPaletteOverride::LockOnPaletteOverride() {
     active = 0;
 }
 
-void TLockOnCursor::set_target_id(u16 target_id) { this->target_id = target_id; }
+void TLockOnCursor::set_target_id(u16 target_id) {
+    this->target_id = target_id;
+}
 
 LockOnPaletteOverride::~LockOnPaletteOverride() {}
 
@@ -1818,7 +2054,6 @@ MarkerColor::MarkerColor() {
     clear_marker_color(this);
 }
 
-
 void clear_marker_color(MarkerColor *marker) {
     marker->color.b = cursor_float_zero;
     marker->color.g = cursor_float_zero;
@@ -1826,11 +2061,14 @@ void clear_marker_color(MarkerColor *marker) {
     marker->color.a = cursor_float_zero;
 }
 
-int get_empty_action_entry(void) { return -1; }
+int get_empty_action_entry(void) {
+    return -1;
+}
 
 u8 PhotonBlastGauge::get_blast_level(s16 blast) {
     return blast_levels[blast];
 }
 
-
-int TCameraCtrl::get_mode() {  return fixed_npc_camera_active; }
+int TCameraCtrl::get_mode() {
+    return fixed_npc_camera_active;
+}

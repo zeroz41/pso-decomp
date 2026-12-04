@@ -23,9 +23,11 @@
 
 extern "C" {
 const char *gryphon_lightning_eff_name = "TBoss5GryphonLightningEff";
-NJS_TEXLIST *inazuma_texture_list;  // f512_inazuma.gvm: two bolt textures
+NJS_TEXLIST *inazuma_texture_list; // f512_inazuma.gvm: two bolt textures
 
-void TBoss5GryphonLightningEff::set_two_sided() { this->two_sided = 1; }
+void TBoss5GryphonLightningEff::set_two_sided() {
+    this->two_sided = 1;
+}
 
 s32 TBoss5GryphonLightningEff::calc_segment_uvs(void *vertices) {
     LightningStripSegment *p = (LightningStripSegment *)vertices;
@@ -81,6 +83,7 @@ void TBoss5GryphonLightningEff::render() {
     model_render_flags = saved_model_render_flags;
     restore_saved_depth_alpha_state();
 }
+
 void TBoss5GryphonLightningEff::run_task() {
     TTecZondeEff::run_task();
     if ((1.0f / 32768.0f) * (f32)rand() > 0.95f) {
@@ -89,13 +92,14 @@ void TBoss5GryphonLightningEff::run_task() {
     }
     this->frame++;
 }
+
 TBoss5GryphonLightningEff::~TBoss5GryphonLightningEff() {}
 }
 
 extern const f32 gryphon_lightning_points_per_unit;
 
-TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathPoint *segments,
-                                                     int segment_count, f32 from, f32 to, f32 scale)
+TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathPoint *segments, int segment_count,
+                                                     f32 from, f32 to, f32 scale)
     : TTecZondeEff(parent, 0x30000000, 4, scale) {
     Vec v;
     f32 denom;
@@ -118,7 +122,8 @@ TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathP
     denom = (this->point_count - 1);
     to -= from;
     for (i = 0; i < this->point_count; i++) {
-        TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->base_points[i], __fmadds(to, (f32)i / denom, from));
+        TBoss8Dragon::eval_bezier_curve(segments, segment_count, 0, &this->base_points[i],
+                                        __fmadds(to, (f32)i / denom, from));
     }
     this->length = 0.0f;
     for (i = 0; (f32)i < denom; i++) {
@@ -135,7 +140,6 @@ TBoss5GryphonLightningEff::TBoss5GryphonLightningEff(TObject *parent, CurvePathP
 // one bolt point per 16 units of length
 __declspec(section ".sdata2") extern const f32 gryphon_lightning_points_per_unit = 0.0625f;
 
-
 void TBoss5GryphonLightningEff::release_texture() {
     if (inazuma_texture_list != NULL) {
         release_texture_list(inazuma_texture_list);
@@ -143,6 +147,7 @@ void TBoss5GryphonLightningEff::release_texture() {
         inazuma_texture_list = NULL;
     }
 }
+
 void TBoss5GryphonLightningEff::load_texture() {
     inazuma_texture_list = LoadPvmFileTls("f512_inazuma.gvm");
 }

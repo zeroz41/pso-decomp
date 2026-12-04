@@ -45,7 +45,7 @@ struct TWindowSubItem;
 
 const char *TWindowMainMenu::class_name = "TWindowMainMenu";
 
-extern const f32 main_menu_help_message_size[2] = {206.0f, 140.0f};
+extern const f32 main_menu_help_message_size[2] = { 206.0f, 140.0f };
 #include "pso/player/PlayerCommands.h"
 
 #include "pso/ui/window/TWindowMainMenu1P.h"
@@ -59,10 +59,13 @@ extern const f32 main_menu_help_message_size[2] = {206.0f, 140.0f};
 #include "pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.h"
 #include "ArrayCount.h"
 
-int test_keyboard_card_flag4(s32 client_id) { return test_card_flag(client_id, 4); }
-void TWindowMainMenu::on_submenu_closed() {  }
+int test_keyboard_card_flag4(s32 client_id) {
+    return test_card_flag(client_id, 4);
+}
 
-void TWindowMainMenu::on_menu_opened() {  }
+void TWindowMainMenu::on_submenu_closed() {}
+
+void TWindowMainMenu::on_menu_opened() {}
 
 TWindowMainMenu::TWindowMainMenu(TObject *parent, s32 client) : TObject(parent) {
     s32 i;
@@ -96,9 +99,10 @@ TWindowMainMenu::~TWindowMainMenu() {
     destroy_submenu();
     close();
 }
-void TWindowMainMenu::run_task() {  }
 
-void TWindowMainMenu::render() {  }
+void TWindowMainMenu::run_task() {}
+
+void TWindowMainMenu::render() {}
 
 void TWindowMainMenu::handle_menu_selection() {
     s32 id;
@@ -223,7 +227,7 @@ void TWindowMainMenu::show_child_window() {
 }
 
 void TWindowMainMenu::create_submenu(u32 id) {
-    menu_flags = (s32) (menu_flags | 4);
+    menu_flags = (s32)(menu_flags | 4);
     destroy_submenu();
     reset_depth_base();
     switch (id) {
@@ -304,7 +308,12 @@ void TWindowMainMenu1P::create_char_select_slot() {
     this->submenu = new TAdMultiPlyChrSelectTransitionGC(this, client_index);
 }
 
-void TWindowMainMenu::destroy_submenu() { if (submenu != NULL) { submenu->queue_destruction(); submenu = NULL; } }
+void TWindowMainMenu::destroy_submenu() {
+    if (submenu != NULL) {
+        submenu->queue_destruction();
+        submenu = NULL;
+    }
+}
 
 void TWindowMainMenu::update_description_text(s32 id) {
     if ((s32)description_item_id != id) {
@@ -319,7 +328,12 @@ void TWindowMainMenu::update_description_text(s32 id) {
     }
 }
 
-void TWindowMainMenu::close_child_window() { if (help_window != NULL) { this->help_window->close(); help_window = NULL; } }
+void TWindowMainMenu::close_child_window() {
+    if (help_window != NULL) {
+        this->help_window->close();
+        help_window = NULL;
+    }
+}
 
 void TWindowMainMenu::toggle_help_window() {
     toggle_help_window_on_button(help_window, this->client_index);
@@ -436,7 +450,7 @@ void TWindowMainMenu::open(TWindowMainMenuEntry *entries) {
 void TWindowMainMenu::close_and_clear_flags() {
     TObjPlayer *player;
 
-    menu_flags = (s32) (menu_flags & ~5);
+    menu_flags = (s32)(menu_flags & ~5);
     close_child_window();
     destroy_submenu();
     close();
@@ -446,7 +460,7 @@ void TWindowMainMenu::close_and_clear_flags() {
 }
 
 s32 TWindowMainMenu::close_active_submenu() {
-    menu_flags = (s32) (menu_flags & 0xFFFFFFFB);
+    menu_flags = (s32)(menu_flags & 0xFFFFFFFB);
     destroy_submenu();
     if (active_entries == NULL) {
         this->close_main_menu();
@@ -467,7 +481,7 @@ void TWindowMainMenu::try_open_battle_menu(s16 key) {
     id = key;
     player = get_player_by_client_id(this->client_index);
     if ((player != 0) && !(menu_flags & 1) && (filter_menu_entry(&id, &enabled) != 0) && (enabled != 0)) {
-        menu_flags = (s32) (menu_flags | 1);
+        menu_flags = (s32)(menu_flags | 1);
         active_entries = 0;
         open_menu_with_entry(id);
         this->create_submenu(id);
@@ -481,11 +495,14 @@ void TWindowMainMenu::replace_submenu(s16 id) {
     create_submenu(id);
 }
 
-void TWindowMainMenu::reset_depth_base() { depth_base = 50300.0f; }
+void TWindowMainMenu::reset_depth_base() {
+    depth_base = 50300.0f;
+}
 
 f32 get_main_menu_layer_depth(u8 *parent, u32 layer) {
-    return ((TWindowMainMenu *)parent)->depth_base - (f32) layer;
+    return ((TWindowMainMenu *)parent)->depth_base - (f32)layer;
 }
+
 void equip_window_stub(void *, s32) {}
 
 void call_if_split_screen(TWindowBase *window, s32 client_id) {

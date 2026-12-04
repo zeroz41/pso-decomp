@@ -4,7 +4,6 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 
-
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlResourceDescriptor.h"
@@ -112,66 +111,63 @@ AttackParams *dark_gunner_attack_params_by_variant[1];
 ActorParamBlock *dark_gunner_resistance_params_by_variant[1];
 
 const char *bm_ene_darkgunner_model_names[5] = {
-    "re5_b_cly_cy_line.nj", "re5_b_gunner_body.nj", "re5_b_rcly_cy_line.nj", "shockwave.nj",
-    NULL,
+    "re5_b_cly_cy_line.nj", "re5_b_gunner_body.nj", "re5_b_rcly_cy_line.nj", "shockwave.nj", NULL,
 };
 
 const char *bm_ene_darkgunner_motion_names[15] = {
-    "attack_re5_b_body.njm", "await_re5_b_body.njm", "damage2_re5_b_body.njm", "damage_re5_b_body.njm",
-    "die_re5_b_body.njm", "drop_re5_b_body.njm", "duckdame_re5_b_body.njm", "duckdie_re5_b_body.njm",
-    "duckroop_re5_b_body.njm", "duckwake_re5_b_body.njm", "duck_re5_b_body.njm", "move_re5_b_body.njm",
-    "pullback_re5_b_body.njm", "wait_re5_b_body.njm", NULL,
+    "attack_re5_b_body.njm",   "await_re5_b_body.njm",   "damage2_re5_b_body.njm",
+    "damage_re5_b_body.njm",   "die_re5_b_body.njm",     "drop_re5_b_body.njm",
+    "duckdame_re5_b_body.njm", "duckdie_re5_b_body.njm", "duckroop_re5_b_body.njm",
+    "duckwake_re5_b_body.njm", "duck_re5_b_body.njm",    "move_re5_b_body.njm",
+    "pullback_re5_b_body.njm", "wait_re5_b_body.njm",    NULL,
 };
 
 BmlResourceDescriptor bm_ene_darkgunner_resource_descriptor = {
-    "bm_ene_darkgunner.bml",
-    bm_ene_darkgunner_model_names, bm_ene_darkgunner_motion_names, 4, 14,
+    "bm_ene_darkgunner.bml", bm_ene_darkgunner_model_names, bm_ene_darkgunner_motion_names, 4, 14,
 };
 
 // By action: 0 wait, 1 move, 2 drop, 3 attack, 4 await, 5 damage, 6 damage2, 7 die,
 // 8 duck, 9 duckdame, 10 duckdie, 11 duckroop, 12 duckwake, 13 pullback.
 TObjMotionAction dark_gunner_action_table[14] = {
-    {MOTION_MODE_LOOP, 0, 13, 1.0f, 0},
-    {MOTION_MODE_CHAIN, 0, 11, 0.8f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 5, 0.6f, 0x1},
-    {MOTION_MODE_CHAIN, 4, 0, 0.8f, 0x4},
-    {MOTION_MODE_LOOP, 4, 1, 1.0f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 3, 0.7f, 0x8},
-    {MOTION_MODE_CHAIN, 0, 2, 0.7f, 0x8},
-    {MOTION_MODE_ONCE, 7, 4, 0.7f, 0x10},
-    {MOTION_MODE_CHAIN, 11, 10, 0.7f, 0},
-    {MOTION_MODE_CHAIN, 12, 6, 0.6f, 0x8},
-    {MOTION_MODE_ONCE, 10, 7, 0.5f, 0x10},
-    {MOTION_MODE_LOOP, 11, 8, 0.7f, 0},
-    {MOTION_MODE_CHAIN, 0, 9, 0.6f, 0},
-    {MOTION_MODE_CHAIN, 0, 12, 0.7f, 0x4},
+    { MOTION_MODE_LOOP, 0, 13, 1.0f, 0 },    { MOTION_MODE_CHAIN, 0, 11, 0.8f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 5, 0.6f, 0x1 },  { MOTION_MODE_CHAIN, 4, 0, 0.8f, 0x4 },
+    { MOTION_MODE_LOOP, 4, 1, 1.0f, 0x4 },   { MOTION_MODE_CHAIN, 0, 3, 0.7f, 0x8 },
+    { MOTION_MODE_CHAIN, 0, 2, 0.7f, 0x8 },  { MOTION_MODE_ONCE, 7, 4, 0.7f, 0x10 },
+    { MOTION_MODE_CHAIN, 11, 10, 0.7f, 0 },  { MOTION_MODE_CHAIN, 12, 6, 0.6f, 0x8 },
+    { MOTION_MODE_ONCE, 10, 7, 0.5f, 0x10 }, { MOTION_MODE_LOOP, 11, 8, 0.7f, 0 },
+    { MOTION_MODE_CHAIN, 0, 9, 0.6f, 0 },    { MOTION_MODE_CHAIN, 0, 12, 0.7f, 0x4 },
 };
 
 const char *dark_gunner_class_name = "TObjEneDarkGunner";
 
 const NpcAnimationBinding dark_gunner_attack_binding_desc = { NULL, dark_gunner_action_table, 0, 1, 14 };
 
-const NJS_ARGB dark_gunner_pulse_color = {0.0f, 0.0f, 0.0f, 0.0f};
+const NJS_ARGB dark_gunner_pulse_color = { 0.0f, 0.0f, 0.0f, 0.0f };
 
-const Vec dark_gunner_shadow_scale = {1.5f, 1.5f, 1.5f};
+const Vec dark_gunner_shadow_scale = { 1.5f, 1.5f, 1.5f };
 
-const HamonOffsets hamon_effect_offset_table = {{{-7.0f, -7.0f}, {-7.0f, 7.0f}, {7.0f, -7.0f}, {7.0f, 7.0f}}};
+const HamonOffsets hamon_effect_offset_table = {
+    { { -7.0f, -7.0f }, { -7.0f, 7.0f }, { 7.0f, -7.0f }, { 7.0f, 7.0f } }
+};
 
-const Vec dark_gunner_shadow_origin = {0.0f, 0.0f, 0.0f};
+const Vec dark_gunner_shadow_origin = { 0.0f, 0.0f, 0.0f };
 
 EnemyMoveParams dark_gunner_movement_params[2] = {
-    {80.0f, 0.27777776f, 0x400, {0x1E0000, 0, 1, 0}},
-    {80.0f, 0.27777776f, 0x400, {0x1E0000, 0, 1, 0}},
+    { 80.0f, 0.27777776f, 0x400, { 0x1E0000, 0, 1, 0 } },
+    { 80.0f, 0.27777776f, 0x400, { 0x1E0000, 0, 1, 0 } },
 };
 
 CollisionBody dark_gunner_collision_bodies[1] = {
-    {{0.0f, 3.5f, 0.0f}, 10.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 3.5f, 0.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
-__declspec(section ".data") NJS_ARGB dark_gunner_constant_material = {0.0f, 0.0f, 0.0f, 0.0f};
+__declspec(section ".data") NJS_ARGB dark_gunner_constant_material = { 0.0f, 0.0f, 0.0f, 0.0f };
 
 Vec dark_gunner_child_local_offsets[4] = {
-    {0.0f, 10.0f, 2.0f}, {0.0f, 10.0f, -2.0f}, {2.0f, 10.0f, 0.0f}, {-2.0f, 10.0f, 0.0f},
+    { 0.0f, 10.0f, 2.0f },
+    { 0.0f, 10.0f, -2.0f },
+    { 2.0f, 10.0f, 0.0f },
+    { -2.0f, 10.0f, 0.0f },
 };
 
 TObjEneDarkGunnerBehaviorParams *dark_gunner_behavior_params;
@@ -184,13 +180,11 @@ extern NJS_TEXLIST *dark_gunner_rcly_line_texlist;
 
 extern NJS_OBJECT *dark_gunner_shadow_chunk_object;
 
-
 extern s32 dark_gunner_polygon_update_tick;
 
 extern s16 *dark_gunner_body_child_polygons;
 
 extern s16 *dark_gunner_cly_line_polygons;
-
 }
 
 #pragma push
@@ -240,16 +234,22 @@ s16 *dark_gunner_body_child_polygons;
 
 s16 *dark_gunner_cly_line_polygons;
 
-void TeneFakeTecThunderEff::set_cancel_flag() { active = 1; }
+void TeneFakeTecThunderEff::set_cancel_flag() {
+    active = 1;
+}
 
-void TeneFakeTecThunderEff::clear_counter() { active = 0; }
+void TeneFakeTecThunderEff::clear_counter() {
+    active = 0;
+}
 
 void TObjEneDarkGunner::load_model_and_texlist(s32 index) {
     this->model = get_bml_model(TObjEneDarkGunner::bml_resource, index);
     this->texlist = get_bml_texlist(TObjEneDarkGunner::bml_resource, index);
 }
 
-int TObjEneDarkGunner::is_death_gunner() { return (behavior_flags >> 26) & 0x1; }
+int TObjEneDarkGunner::is_death_gunner() {
+    return (behavior_flags >> 26) & 0x1;
+}
 
 s32 TObjEneDarkGunner::get_int_parameter(s32 index) {
     return dark_gunner_behavior_params->int_params[index];
@@ -259,12 +259,11 @@ f32 TObjEneDarkGunner::get_float_parameter(s32 index) {
     return dark_gunner_behavior_params->float_params[index];
 }
 
-void TObjEneDarkGunner::run_move_action() {  }
+void TObjEneDarkGunner::run_move_action() {}
 
-void TObjEneDarkGunner::run_idle_action() {  }
+void TObjEneDarkGunner::run_idle_action() {}
 
-void TObjEneDarkGunner::refresh_target() {  }
-
+void TObjEneDarkGunner::refresh_target() {}
 
 TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) : TObjEnemyCustom(parent) {
     s32 i;
@@ -291,7 +290,8 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     set_requested_action(requested_action);
     init_collision_body_parts(this, dark_gunner_collision_bodies, 1);
     movementParameters = dark_gunner_movement_params;
-    bind_enemy_combat_stats(dark_gunner_base_params_by_variant[variant], dark_gunner_attack_params_by_variant[variant], dark_gunner_resistance_params_by_variant[variant]);
+    bind_enemy_combat_stats(dark_gunner_base_params_by_variant[variant], dark_gunner_attack_params_by_variant[variant],
+                            dark_gunner_resistance_params_by_variant[variant]);
     load_params();
     hp = hpmax;
     tp = tpmax;
@@ -314,7 +314,8 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     {
         NpcAnimationBinding atk = dark_gunner_attack_binding_desc;
         atk.motions = TObjEneDarkGunner::bml_resource->motions;
-        TObjNpcEnemy::register_animated_chunk(0x19, TObjEneDarkGunner::bml_resource->models[1].model, TObjEneDarkGunner::bml_resource->models[1].texlist, &atk, 10.0f, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0x19, TObjEneDarkGunner::bml_resource->models[1].model,
+                                              TObjEneDarkGunner::bml_resource->models[1].texlist, &atk, 10.0f, 0.0f);
     }
 }
 }
@@ -342,7 +343,8 @@ void load_darkgunner_effect_resources() {
     dark_gunner_shadow_chunk_object = get_bml_model(TObjEneDarkGunner::bml_resource, 0);
     dark_gunner_cly_line_texlist = get_bml_texlist(TObjEneDarkGunner::bml_resource, 0);
     dark_gunner_rcly_line_texlist = get_bml_texlist(TObjEneDarkGunner::bml_resource, 2);
-    dark_gunner_body_child_polygons = get_bml_model(TObjEneDarkGunner::bml_resource, 1)->child->chunk_model->polygon_list;
+    dark_gunner_body_child_polygons =
+        get_bml_model(TObjEneDarkGunner::bml_resource, 1)->child->chunk_model->polygon_list;
     dark_gunner_cly_line_polygons = get_bml_model(TObjEneDarkGunner::bml_resource, 0)->chunk_model->polygon_list;
     init_fake_tec_texlist();
     TEneEffHamon::init_fish_effects();
@@ -639,7 +641,8 @@ void TObjEneDarkGunner::update_attack() {
         if (frame >= 5.0f) {
             hover_speed = 1.6088889f;
         }
-        if (requested_action != 4) break;
+        if (requested_action != 4)
+            break;
         behavior_flags |= 0x200000;
         attack_timer = get_int_parameter(0);
         state = 2;
@@ -653,7 +656,8 @@ void TObjEneDarkGunner::update_attack() {
         break;
     case 2:
         hover_speed = 1.6088889f;
-        if (--attack_timer > 0) break;
+        if (--attack_timer > 0)
+            break;
         attack_timer = 4;
         behavior_flags &= ~0x200000;
         {
@@ -675,24 +679,28 @@ void TObjEneDarkGunner::update_attack() {
         break;
     case 3:
         hover_speed = 1.6088889f;
-        if (--attack_timer > 0) break;
+        if (--attack_timer > 0)
+            break;
         attack_count++;
         attack_timer = 15;
         state = 4;
         find_target_in_range(200.0f);
-        if (targetId == NO_ENTITY_ID) break;
+        if (targetId == NO_ENTITY_ID)
+            break;
         new TObjEneDarkGunnerShot(this, &shadow_pos, &target->body_center);
         play_sound_effect(0x40039E2B, &position, 0, 0);
         break;
     case 4:
         hover_speed = 1.6088889f;
-        if (--attack_timer > 0) break;
+        if (--attack_timer > 0)
+            break;
         state = 5;
         requested_action = 13;
         hover_speed = 0.0f;
         break;
     case 5:
-        if (requested_action != 0) break;
+        if (requested_action != 0)
+            break;
         if (attack_count < 2) {
             state = 1;
             requested_action = 3;
@@ -768,15 +776,15 @@ void TObjEneDarkGunner::update_damage() {
         velocity.z *= 0.95;
         advance_animation();
         {
-        Vec v = body_center;
-        v.x = v.x + velocity.x;
-        v.z = v.z + velocity.z;
-        if (check_path_obstructed(this, &v) == 0) {
-            move_with_wall_slide(this);
-        } else {
-            velocity.z = 0.0f;
-            velocity.x = 0.0f;
-        }
+            Vec v = body_center;
+            v.x = v.x + velocity.x;
+            v.z = v.z + velocity.z;
+            if (check_path_obstructed(this, &v) == 0) {
+                move_with_wall_slide(this);
+            } else {
+                velocity.z = 0.0f;
+                velocity.x = 0.0f;
+            }
         }
         apply_actor_gravity(this, NULL, 0.0f);
         update_collisions();
@@ -904,7 +912,7 @@ void TObjEneDarkGunner::render() {
     }
 }
 
-void TObjEneDarkGunner::run_demo_task() {  }
+void TObjEneDarkGunner::run_demo_task() {}
 
 void TObjEneDarkGunner::render_shadow() {
     if (!test_actor_flags(0x800)) {
@@ -940,7 +948,9 @@ void TObjEneDarkGunner::spawn_hamon_effects(s32 type, s32 variant, f32 scale) {
 
 #pragma pop
 extern "C" {
-int TObjEneDarkGunner::is_on_ground() { return (actorFlags >> 23) & 0x1; }
+int TObjEneDarkGunner::is_on_ground() {
+    return (actorFlags >> 23) & 0x1;
+}
 
 void TObjEneDarkGunner::run_miss_reaction() {
     this->clear_actor_flags((s32)(0x100U));
@@ -1053,8 +1063,8 @@ void TObjEneDarkGunner::update_hide_sequence() {
         }
         update_collisions();
         left = hide_timer - 1;
-        hide_timer = (s16) left;
-        if ((s16) left <= 0) {
+        hide_timer = (s16)left;
+        if ((s16)left <= 0) {
             start_move();
         }
         break;
@@ -1171,7 +1181,7 @@ s32 TObjEneDarkGunner::update_movement_status() {
     return 0;
 }
 
-void TObjEneDarkGunner::clear_state7_flag() {  }
+void TObjEneDarkGunner::clear_state7_flag() {}
 
 void TObjEneDarkGunner::become_death_gunner() {
     behavior_flags |= 0x04000000;

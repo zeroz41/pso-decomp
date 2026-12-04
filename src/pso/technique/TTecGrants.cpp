@@ -60,7 +60,9 @@ static const GrantsEffectEntry grants_effect_entries_3[3] = { { 0x1C0, 0, 0 }, {
 static const GrantsEmitterPart grants_emitter_parts_4[3] = { { 0xB4, 0 }, { 0xB5, 0 }, { 0xB6, 0 } };
 static const GrantsEffectEntry grants_effect_entries_4[3] = { { 0x1C0, 0, 0 }, { 0x1D4, 0, 0 }, { 0x1A4, 0, 0 } };
 static const GrantsEmitterPart grants_emitter_parts_5[3] = { { 0xB4, 0 }, { 0xB5, 0 }, { 0xB6, 0 } };
-static const GrantsEffectEntry grants_effect_entries_5[4] = { { 0x1C2, 0, 0 }, { 0x1D4, 0, 0 }, { 0x1C9, 0, 0 }, { 0x1DA, 0, 0 } };
+static const GrantsEffectEntry grants_effect_entries_5[4] = {
+    { 0x1C2, 0, 0 }, { 0x1D4, 0, 0 }, { 0x1C9, 0, 0 }, { 0x1DA, 0, 0 }
+};
 
 const GrantsEmitterSet grants_effect_emitter_table[6] = {
     { grants_emitter_parts_0, 3 }, { grants_emitter_parts_1, 3 }, { grants_emitter_parts_2, 3 },
@@ -74,7 +76,8 @@ const GrantsEffectSet technique_effect_entry_table[6] = {
 
 const char *tec_grants_class_name = "TTecGrants";
 
-TTecGrants::TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *target_list, s32 level) : TTecCircle(owner, origin, level) {
+TTecGrants::TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *target_list, s32 level)
+    : TTecCircle(owner, origin, level) {
     m_name = tec_grants_class_name;
     init_parameters();
     copy_technique_target_list(&targets, target_list);
@@ -84,9 +87,7 @@ TTecGrants::TTecGrants(TObjBase *owner, Vec *origin, TargetCursorList *target_li
     }
 }
 
-TTecGrants::~TTecGrants() {
-
-}
+TTecGrants::~TTecGrants() {}
 
 void TTecGrants::run_task() {
     TObjCollidable *entity;
@@ -123,7 +124,7 @@ void TTecGrants::apply_to_target(TObjChara *target) {
     target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_GRANTS, -1);
 }
 
-void TTecGrants::render() {  }
+void TTecGrants::render() {}
 
 TTecGrantsEffect::TTecGrantsEffect(TObjBase *src, s32 level, TObject *parent) : TObject(parent) {
     u32 i;
@@ -139,7 +140,8 @@ TTecGrantsEffect::TTecGrantsEffect(TObjBase *src, s32 level, TObject *parent) : 
     tier = get_technique_level_tier(this->level);
     emitters = new TParticleCtrl *[grants_effect_emitter_table[tier].count];
     for (i = 0; i < grants_effect_emitter_table[tier].count; i++) {
-        emitters[i] = spawn_continuous_particle_effect_with_flags(&position, grants_effect_emitter_table[tier].parts[i].id, 0x10);
+        emitters[i] =
+            spawn_continuous_particle_effect_with_flags(&position, grants_effect_emitter_table[tier].parts[i].id, 0x10);
         if (emitters[i] != NULL) {
             emitters[i]->set_owner_id(owner_id);
         }
@@ -204,7 +206,10 @@ void TTecGrantsEffect::run_task() {
                 if (e->flags & 0x20) {
                     r = spawn_particle_effect(&obj->position, e->effect);
                     if (r != NULL) {
-                        attach_particle_model(r, get_bml_model(technique_effect_bml, technique_effect_entry_table[tier].ents[i].flags >> 16), technique_texture_list, NULL, 1, 1.0f);
+                        attach_particle_model(
+                            r,
+                            get_bml_model(technique_effect_bml, technique_effect_entry_table[tier].ents[i].flags >> 16),
+                            technique_texture_list, NULL, 1, 1.0f);
                     }
                 } else {
                     spawn_particle_effect(&obj->position, e->effect);
@@ -253,9 +258,7 @@ TTecGrantsFlash::TTecGrantsFlash(s32 owner_id, TObject *parent, Vec *pos, f32 st
     frame = 0;
 }
 
-TTecGrantsFlash::~TTecGrantsFlash() {
-
-}
+TTecGrantsFlash::~TTecGrantsFlash() {}
 
 void TTecGrantsFlash::run_task() {
     TObjCollidable *entity;
@@ -307,7 +310,8 @@ void TTecGrants::init_parameters() {
     TechniqueParams *scaled = calc_technique_parameters(TECHNIQUE_GRANTS, level, NO_ENTITY_ID);
     params.copy(scaled);
     if (level >= 15 && !is_technique_ready()) {
-        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GRANTS].base + tech_high_level_linear_power_table[TECHNIQUE_GRANTS].per_level * level);
+        params.power = (f32)(tech_high_level_linear_power_table[TECHNIQUE_GRANTS].base +
+                             tech_high_level_linear_power_table[TECHNIQUE_GRANTS].per_level * level);
         return;
     }
     params.power = params.power + (f32)(params.power_per_level * level);

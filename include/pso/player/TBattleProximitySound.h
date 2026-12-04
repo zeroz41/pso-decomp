@@ -22,6 +22,7 @@ public:
     s32 timer;
     TObjPlayer *owner;
 };
+
 LAYOUT_ASSERT(TBattleProximitySound_size, sizeof(TBattleProximitySound) == 0x28);
 
 // The active character's battle results (CharacterSaveRecord::online_battle): battles won in each place and

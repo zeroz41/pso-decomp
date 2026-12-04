@@ -19,8 +19,7 @@ struct G_GolDragonBossActions_6xA8;
 class TBoss8DragonColli;
 
 // The gold dragon (Episode 2's Gol Dragon) boss.
-class TBoss8Dragon : public TObjEneDD_ST
-{
+class TBoss8Dragon : public TObjEneDD_ST {
 public:
     TBoss8Dragon(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss8Dragon();
@@ -28,7 +27,8 @@ public:
     virtual void render();
     virtual void render_shadows();
     // Slot 23: kinds 0xB and 0xC do it no damage; the rest go to TObjChara's.
-    virtual f32 receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision, s32 tech, s32 flags);
+    virtual f32 receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision,
+                                      s32 tech, s32 flags);
     virtual void refresh_target();
     // Slots 44-50: the status ailments TObjChara applies; the dragon ignores them.
     virtual void apply_poison_status();
@@ -51,7 +51,7 @@ public:
 
     void get_render_position(Vec *pos);
     s32 hasActiveRenderFade();
-    s32 is_any_fade_visible();  // one of renderFadeStates still has visible opacity
+    s32 is_any_fade_visible(); // one of renderFadeStates still has visible opacity
     // As TBoss1Dragon::is_sphere_visible: the sphere lies in the cone from the camera towards its target.
     s32 is_sphere_visible(Vec *center, f32 radius);
     // One of four model nodes stands between the camera and its target (name inferred: draw_with_fade fades
@@ -72,34 +72,34 @@ public:
     void init_air_turn(s32 targetAngle);
     s32 advance_air_turn();
     s32 choose_burrow_ring_destination(f32 *out);
-    s32 select_air_fire_target(Vec *out);  // as TBoss1Dragon::select_air_fire_target
-    s32 check_attack_ready();  // as TBoss1Dragon::check_attack_ready: controlled 150 frames and button 0x400 pressed
+    s32 select_air_fire_target(Vec *out); // as TBoss1Dragon::select_air_fire_target
+    s32 check_attack_ready(); // as TBoss1Dragon::check_attack_ready: controlled 150 frames and button 0x400 pressed
     // As TBoss1Dragon::apply_trail_attack, which the fall, flight and burrow runs call right after moving; empty here.
     void apply_trail_attack();
-    s32 check_phase_advance();  // as TBoss1Dragon::check_phase_advance; the Gol Dragon's always returns 0
+    s32 check_phase_advance(); // as TBoss1Dragon::check_phase_advance; the Gol Dragon's always returns 0
     s32 is_secondary_sequence();
     // As TBoss1Dragon::prepare_flight_destination: away from the arena centre when the health is low, else to it.
     void prepare_flight_destination(Vec *dest);
 
-    u32 flags;  // as TBoss1Dragon::flags: 0x40 makes run_task remove the dragon, 0x100 tested the same way
-    TObject sub_tasks;  // the dragon's collider task hangs under it; run_task runs its tasks
-    s32 lobby_state;  // as TBoss1Dragon::lobby_state: 0 runs the action sequence, 1 only animates, 2 re-sends reason 2
+    u32 flags;         // as TBoss1Dragon::flags: 0x40 makes run_task remove the dragon, 0x100 tested the same way
+    TObject sub_tasks; // the dragon's collider task hangs under it; run_task runs its tasks
+    s32 lobby_state;   // as TBoss1Dragon::lobby_state: 0 runs the action sequence, 1 only animates, 2 re-sends reason 2
     s32 phase;
-    s32 effect_mode;  // set_mode_params: 0-2 picks attack_kind and particle_ids (TBoss1Dragon picks them by isV2Mode)
-    Vec breath_node_points[3];  // as TBoss1Dragon::breath_node_points
-    Vec breath_origin;  // the TBoss8DragonEffBreath and the fire bullets start here
-    Vec breath_direction;  // breath_node_points[1] - [0], the breath's direction
+    s32 effect_mode; // set_mode_params: 0-2 picks attack_kind and particle_ids (TBoss1Dragon picks them by isV2Mode)
+    Vec breath_node_points[3]; // as TBoss1Dragon::breath_node_points
+    Vec breath_origin;         // the TBoss8DragonEffBreath and the fire bullets start here
+    Vec breath_direction;      // breath_node_points[1] - [0], the breath's direction
     Vec breath_effect_position;
-    Vec node_positions[34];    // the model's node positions; update_body_colliders reads seven
-    Vec target_vector;  // as TBoss1Dragon::target_vector: calc_target_vector's normalized xz direction
-    f32 target_distance;  // its length before normalizing
-    f32 height;  // as TBoss1Dragon::height
-    Vec last_flight_direction;  // as TBoss1Dragon::last_flight_direction: destination_direction when the flight state is left
-    AccelerationCurve curve0;  // fed to init_acceleration_curve / sample_acceleration_curve
+    Vec node_positions[34]; // the model's node positions; update_body_colliders reads seven
+    Vec target_vector;      // as TBoss1Dragon::target_vector: calc_target_vector's normalized xz direction
+    f32 target_distance;    // its length before normalizing
+    f32 height;             // as TBoss1Dragon::height
+    Vec last_flight_direction; // as TBoss1Dragon::last_flight_direction: destination_direction when the flight state is left
+    AccelerationCurve curve0; // fed to init_acceleration_curve / sample_acceleration_curve
     AccelerationCurve curve1;
-    Vec sound_origin;  // project_sound_origin_from_camera's result; the dragon's sounds play from it
+    Vec sound_origin;      // project_sound_origin_from_camera's result; the dragon's sounds play from it
     Vec last_body_center;  // body_center, copied at the end of each run_task
-    u32 camera_eye_raised;  // as TBoss1Dragon::camera_eye_raised
+    u32 camera_eye_raised; // as TBoss1Dragon::camera_eye_raised
     s32 airTurnVelocity;
     s32 airTurnDirection;
     s32 airTurnStartAngle;
@@ -109,50 +109,50 @@ public:
     f32 airTurnFinalVelocity;
     f32 airTurnMidpointAngle;
     f32 airTurnTime;
-    s32 sequenceCursor;  // as TBoss1Dragon: sent in the 6xA8 packet, below 50 = first sequence
+    s32 sequenceCursor; // as TBoss1Dragon: sent in the 6xA8 packet, below 50 = first sequence
     s16 hpThreshold;
-    s16 finalHpThreshold;  // hp is clamped to it, as in TBoss1Dragon
-    TBoss8DragonEffTail *tail;  // the TBoss8DragonEffTail the constructor creates
+    s16 finalHpThreshold;      // hp is clamped to it, as in TBoss1Dragon
+    TBoss8DragonEffTail *tail; // the TBoss8DragonEffTail the constructor creates
     AreaAttackHistory *attack_history;
-    TBoss8DragonColli *collider;  // the constructor hangs it under sub_tasks
+    TBoss8DragonColli *collider; // the constructor hangs it under sub_tasks
     f32 destinationX;
     f32 destinationZ;
     f32 savedX;
     f32 savedZ;
-    s32 sector_count;  // how many of sector_radii choose_burrow_ring_destination has filled
+    s32 sector_count; // how many of sector_radii choose_burrow_ring_destination has filled
 
-    u32 crater_count;  // as TBoss1Dragon::crater_count; the Gol Dragon only clears it
-    f32 sector_radii[12];  // one random radius per 30-degree sector, picked by choose_burrow_ring_destination
-    s32 burrow_run_count;  // 0 on the first update_burrow_inward_run, +1 on each after it; calc_step_value speeds up with it
-    s32 lobby_state_locked;  // as TBoss1Dragon::lobby_state_locked: while set, run_task stops refreshing lobby_state
-    ControllerInputContext *controller_input;  // points into controller_input_state.controllers
+    u32 crater_count;     // as TBoss1Dragon::crater_count; the Gol Dragon only clears it
+    f32 sector_radii[12]; // one random radius per 30-degree sector, picked by choose_burrow_ring_destination
+    s32 burrow_run_count; // 0 on the first update_burrow_inward_run, +1 on each after it; calc_step_value speeds up with it
+    s32 lobby_state_locked; // as TBoss1Dragon::lobby_state_locked: while set, run_task stops refreshing lobby_state
+    ControllerInputContext *controller_input; // points into controller_input_state.controllers
     RenderFadeState renderFadeStates[4];
-    s32 player_controlled;  // 1 while a player steers the dragon (select_freeze_target, boss8_dragon_player_control)
+    s32 player_controlled; // 1 while a player steers the dragon (select_freeze_target, boss8_dragon_player_control)
     u16 target_client_id;  // as TBoss1Dragon::target_client_id: the steering player, frozen at the dragon
     u8 _pad752[0x2];
-    s32 controlTimer;  // as TBoss1Dragon::controlTimer: frames of player control
-    u32 facingAngle;  // as TBoss1Dragon::facingAngle: the angle state_circle_flight circles on
-    s32 attack_kind;  // as TBoss1Dragon::attack_kind: the breath and fire bullets' attack kind (set_mode_params)
-    const s32 *particle_ids;  // TBoss1Dragon reads the same ids through effectResource->particle_ids
-    SubtractiveRng randomState;  // as TBoss1Dragon::randomState
-    s32 stateStep;  // step and frame counter of the current action, as in TBoss1Dragon
+    s32 controlTimer;        // as TBoss1Dragon::controlTimer: frames of player control
+    u32 facingAngle;         // as TBoss1Dragon::facingAngle: the angle state_circle_flight circles on
+    s32 attack_kind;         // as TBoss1Dragon::attack_kind: the breath and fire bullets' attack kind (set_mode_params)
+    const s32 *particle_ids; // TBoss1Dragon reads the same ids through effectResource->particle_ids
+    SubtractiveRng randomState; // as TBoss1Dragon::randomState
+    s32 stateStep;              // step and frame counter of the current action, as in TBoss1Dragon
     s32 impactAge;
     s32 action_frames;
-    s32 demo_flag;  // 1 while the opening TBoss8DragonDemo runs (update_appearance_state); the demo ends when it reads 0
+    s32 demo_flag; // 1 while the opening TBoss8DragonDemo runs (update_appearance_state); the demo ends when it reads 0
     s32 action_angle;
-    s32 action_spin;  // as TBoss1Dragon::action_spin: a heading to turn to, the dive's roll speed
+    s32 action_spin; // as TBoss1Dragon::action_spin: a heading to turn to, the dive's roll speed
     f32 fallVelocity;
     f32 rootHeight;
-    f32 action_speed;  // as TBoss1Dragon::action_speed: the dive's fall acceleration, the spiral's radius
-    f32 vertical_speed;  // as TBoss1Dragon::vertical_speed
-    f32 root_height_speed;  // as TBoss1Dragon::root_height_speed
-    Vec action_point;  // the current action's point or step, as TBoss1Dragon::action_point
+    f32 action_speed;      // as TBoss1Dragon::action_speed: the dive's fall acceleration, the spiral's radius
+    f32 vertical_speed;    // as TBoss1Dragon::vertical_speed
+    f32 root_height_speed; // as TBoss1Dragon::root_height_speed
+    Vec action_point;      // the current action's point or step, as TBoss1Dragon::action_point
     f32 pad_884;
     f32 pad_888;
     f32 pad_88c;
-    s32 ground_impact_done;  // as TBoss1Dragon::ground_impact_done: the dive has hit the ground
-    TParticleCtrl *breath_particles[3];  // as TBoss1Dragon::breath_particles
-    s32 lobby_state_changed;  // as TBoss1Dragon::lobby_state_changed: lobby_state became 0
+    s32 ground_impact_done;             // as TBoss1Dragon::ground_impact_done: the dive has hit the ground
+    TParticleCtrl *breath_particles[3]; // as TBoss1Dragon::breath_particles
+    s32 lobby_state_changed;            // as TBoss1Dragon::lobby_state_changed: lobby_state became 0
     static void sync_target_pos(void *p);
     static s32 restore_target_pos(void *p);
     static s32 set_destination_to_position(void *p);
@@ -163,8 +163,12 @@ public:
     u16 find_player_on_floor();
     void spawn_ground_effect();
     void setup_instance(Vec *pos, DragonAttackParams *params, AreaAttackHistory *history);
-    void apply_pillar_attack(Vec *pos, f32 radius);  // pillar area attack at pos (boss8_dragon_pillar_attack_params); TObjBoss8Piller::run_task
-    void apply_fireball_impact_damage(Vec *pos, u32 kind);  // fireball impact attack at pos (boss8_dragon_fireball_impact_params); TBoss8DragonEffBullet::run_task
+    void apply_pillar_attack(
+        Vec *pos,
+        f32 radius); // pillar area attack at pos (boss8_dragon_pillar_attack_params); TObjBoss8Piller::run_task
+    void apply_fireball_impact_damage(
+        Vec *pos,
+        u32 kind); // fireball impact attack at pos (boss8_dragon_fireball_impact_params); TBoss8DragonEffBullet::run_task
     void setup_breath_instance(Vec *pos, u32 kind, AreaAttackHistory *history);
     void emit_effect(const Vec *pos, const DragonAttackParams *params, AreaAttackHistory *history);
     void get_state_flags(const DragonAttackParams *params);
@@ -173,7 +177,7 @@ public:
     void apply_foot_step_attack(int side);
     void apply_foot_attack_pair_1();
     void apply_foot_attack_pair_0();
-    void start_rumble();  // as TBoss1Dragon::start_rumble: pad rumble at the dragon
+    void start_rumble(); // as TBoss1Dragon::start_rumble: pad rumble at the dragon
     void play_effect_sound(s32 sound_id);
     void spawn_trap(s32 id);
     void spawn_effect_if_in_band();
@@ -212,7 +216,7 @@ public:
     void restart_primary_sequence();
     s32 is_near_target();
     void calc_forward_point(f32 *x, f32 *z);
-    void update_position_history();  // as TBoss1Dragon::update_position_history
+    void update_position_history(); // as TBoss1Dragon::update_position_history
     void set_state_22();
     // Nonzero once the dragon has left mode 30 (update_appearance_state).
     s32 has_appeared();
@@ -327,6 +331,7 @@ struct Boss8DragonParams {
     f32 values[6];
     s32 ints[6];
 };
+
 // Nonzero while a debug controller steers the dragon (TBoss8Dragon::select_freeze_target).
 extern s32 boss8_dragon_player_control;
 

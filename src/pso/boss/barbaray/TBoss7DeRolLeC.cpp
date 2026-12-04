@@ -94,8 +94,6 @@ extern TObjMotionAction de_rol_le_c_action_table[17];
 
 #include "pso/boss/barbaray/TBoss7Crawfish.h"
 
-
-
 #include "pso/system/task/TObject.h"
 
 #include "pso/system/vector.h"
@@ -108,9 +106,7 @@ extern TObjMotionAction de_rol_le_c_action_table[17];
 
 #include <ginja/AngleLookup.h>
 
-
 #include <ginja/MatrixStack.h>
-
 
 #include "pso/object/base/TObjChara.h"
 
@@ -121,13 +117,11 @@ extern TObjMotionAction de_rol_le_c_action_table[17];
 
 #include "pso/boss/goldragon/AreaAttackHistory.h"
 
-
 #include "pso/enemy/AttackTargetHistory.h"
 
 #include "pso/render/TNodeMatrixRecorder.h"
 
 #include "pso/system/BmlResource.h"
-
 
 #include "pso/system/task/TMainTask.h"
 #include "pso/boss/barbaray/TBoss7JointBreakUp.h"
@@ -144,151 +138,118 @@ extern TObjMotionAction de_rol_le_c_action_table[17];
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
 
-extern const s32 boss7_derolle_c_body_point_node_ids[21] = {24, 26, 28, 29, 30, 31, 34, 69, 74, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, -1};
+extern const s32 boss7_derolle_c_body_point_node_ids[21] = { 24, 26, 28, 29,  30,  31,  34,  69,  74,  95, 96,
+                                                             97, 98, 99, 100, 101, 102, 103, 104, 105, -1 };
 
-extern const Vec boss7_derolle_c_position_points[10] = {
-    {-175.0f, 7.0f, 25.0f},
-    {0.0f, 7.0f, 500.0f},
-    {175.0f, 7.0f, 25.0f},
-    {0.0f, 7.0f, -250.0f},
-    {0.0f, 7.0f, 25.0f},
-    {-205.0f, -100.0f, 25.0f},
-    {0.0f, -100.0f, 530.0f},
-    {205.0f, -100.0f, 25.0f},
-    {0.0f, -100.0f, -280.0f},
-    {0.0f, -100.0f, 25.0f}
-};
+extern const Vec boss7_derolle_c_position_points[10] = { { -175.0f, 7.0f, 25.0f },   { 0.0f, 7.0f, 500.0f },
+                                                         { 175.0f, 7.0f, 25.0f },    { 0.0f, 7.0f, -250.0f },
+                                                         { 0.0f, 7.0f, 25.0f },      { -205.0f, -100.0f, 25.0f },
+                                                         { 0.0f, -100.0f, 530.0f },  { 205.0f, -100.0f, 25.0f },
+                                                         { 0.0f, -100.0f, -280.0f }, { 0.0f, -100.0f, 25.0f } };
 
-extern const DragonAttackParams boss7_derolle_c_hit_effect_params = {0, 0.0f, 8.0f, {5.0f, 1}};
+extern const DragonAttackParams boss7_derolle_c_hit_effect_params = { 0, 0.0f, 8.0f, { 5.0f, 1 } };
 
-extern const DragonAttackParams boss7_laser_particle_params = {0, 120.0f, 16.0f, {20.0f, 1}};
+extern const DragonAttackParams boss7_laser_particle_params = { 0, 120.0f, 16.0f, { 20.0f, 1 } };
 
 extern const Boss7ActionStep boss7_derolle_c_actions_normal[68] = {
-    {1, 0}, {3, 0}, {8, 0}, {15, 0}, {3, 0}, {40, 0}, {60, 0}, {50, 0},
-    {68, 0}, {57, 0}, {61, 0}, {41, 0}, {17, 0}, {63, 10}, {21, 0}, {17, 0},
-    {63, 7}, {21, 0}, {40, 0}, {59, 0}, {54, 0}, {68, 0}, {55, 0}, {41, 0},
-    {16, 0}, {18, 0}, {63, 10}, {22, 0}, {18, 0}, {63, 7}, {22, 0}, {58, 0},
-    {10, 0}, {40, 0}, {47, 0}, {61, 0}, {41, 0}, {61, 0}, {23, 0}, {24, 0},
-    {24, 0}, {25, 0}, {13, 0}, {40, 0}, {60, 0}, {50, 0}, {68, 0}, {55, 0},
-    {59, 0}, {58, 0}, {41, 0}, {16, 0}, {18, 0}, {63, 10}, {22, 0}, {10, 0},
-    {15, 0}, {17, 0}, {63, 10}, {21, 0}, {59, 0}, {5, 0}, {23, 0}, {24, 0},
-    {24, 0}, {25, 0}, {13, 0}, {69, 0},
+    { 1, 0 },  { 3, 0 },  { 8, 0 },  { 15, 0 },  { 3, 0 },  { 40, 0 }, { 60, 0 },  { 50, 0 }, { 68, 0 },  { 57, 0 },
+    { 61, 0 }, { 41, 0 }, { 17, 0 }, { 63, 10 }, { 21, 0 }, { 17, 0 }, { 63, 7 },  { 21, 0 }, { 40, 0 },  { 59, 0 },
+    { 54, 0 }, { 68, 0 }, { 55, 0 }, { 41, 0 },  { 16, 0 }, { 18, 0 }, { 63, 10 }, { 22, 0 }, { 18, 0 },  { 63, 7 },
+    { 22, 0 }, { 58, 0 }, { 10, 0 }, { 40, 0 },  { 47, 0 }, { 61, 0 }, { 41, 0 },  { 61, 0 }, { 23, 0 },  { 24, 0 },
+    { 24, 0 }, { 25, 0 }, { 13, 0 }, { 40, 0 },  { 60, 0 }, { 50, 0 }, { 68, 0 },  { 55, 0 }, { 59, 0 },  { 58, 0 },
+    { 41, 0 }, { 16, 0 }, { 18, 0 }, { 63, 10 }, { 22, 0 }, { 10, 0 }, { 15, 0 },  { 17, 0 }, { 63, 10 }, { 21, 0 },
+    { 59, 0 }, { 5, 0 },  { 23, 0 }, { 24, 0 },  { 24, 0 }, { 25, 0 }, { 13, 0 },  { 69, 0 },
 };
 
 extern const Boss7ActionStep boss7_derolle_c_actions_hard[87] = {
-    {1, 0}, {3, 0}, {6, 0}, {16, 0}, {40, 0}, {58, 1}, {56, 0}, {68, 0},
-    {57, 0}, {59, 2}, {41, 0}, {15, 0}, {17, 0}, {63, 3}, {21, 0}, {17, 0},
-    {63, 3}, {21, 0}, {59, 3}, {17, 0}, {63, 1}, {21, 0}, {40, 0}, {59, 3},
-    {54, 0}, {59, 1}, {68, 0}, {55, 0}, {58, 1}, {41, 0}, {16, 0}, {18, 0},
-    {63, 3}, {22, 0}, {18, 0}, {63, 3}, {22, 0}, {58, 3}, {18, 0}, {63, 1},
-    {22, 0}, {10, 0}, {40, 0}, {47, 0}, {61, 2}, {41, 0}, {61, 3}, {23, 0},
-    {24, 0}, {24, 0}, {25, 0}, {13, 0}, {40, 0}, {60, 1}, {50, 0}, {68, 0},
-    {55, 0}, {60, 2}, {61, 2}, {41, 0}, {16, 0}, {18, 0}, {63, 2}, {22, 0},
-    {58, 4}, {18, 0}, {63, 2}, {22, 0}, {10, 0}, {15, 0}, {17, 0}, {63, 2},
-    {21, 0}, {59, 4}, {17, 0}, {63, 2}, {21, 0}, {59, 3}, {5, 0}, {61, 3},
-    {23, 0}, {24, 0}, {24, 0}, {25, 0}, {61, 3}, {13, 0}, {69, 0},
+    { 1, 0 },  { 3, 0 },  { 6, 0 },  { 16, 0 }, { 40, 0 }, { 58, 1 }, { 56, 0 }, { 68, 0 }, { 57, 0 }, { 59, 2 },
+    { 41, 0 }, { 15, 0 }, { 17, 0 }, { 63, 3 }, { 21, 0 }, { 17, 0 }, { 63, 3 }, { 21, 0 }, { 59, 3 }, { 17, 0 },
+    { 63, 1 }, { 21, 0 }, { 40, 0 }, { 59, 3 }, { 54, 0 }, { 59, 1 }, { 68, 0 }, { 55, 0 }, { 58, 1 }, { 41, 0 },
+    { 16, 0 }, { 18, 0 }, { 63, 3 }, { 22, 0 }, { 18, 0 }, { 63, 3 }, { 22, 0 }, { 58, 3 }, { 18, 0 }, { 63, 1 },
+    { 22, 0 }, { 10, 0 }, { 40, 0 }, { 47, 0 }, { 61, 2 }, { 41, 0 }, { 61, 3 }, { 23, 0 }, { 24, 0 }, { 24, 0 },
+    { 25, 0 }, { 13, 0 }, { 40, 0 }, { 60, 1 }, { 50, 0 }, { 68, 0 }, { 55, 0 }, { 60, 2 }, { 61, 2 }, { 41, 0 },
+    { 16, 0 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 58, 4 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 10, 0 }, { 15, 0 },
+    { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 4 }, { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 3 }, { 5, 0 },  { 61, 3 },
+    { 23, 0 }, { 24, 0 }, { 24, 0 }, { 25, 0 }, { 61, 3 }, { 13, 0 }, { 69, 0 },
 };
 
 extern const Boss7ActionStep boss7_derolle_c_actions_very_hard[88] = {
-    {1, 0}, {3, 0}, {8, 0}, {15, 0}, {40, 0}, {59, 3}, {54, 0}, {59, 5},
-    {68, 0}, {55, 0}, {58, 3}, {41, 0}, {16, 0}, {18, 0}, {63, 3}, {22, 0},
-    {58, 4}, {18, 0}, {63, 3}, {22, 0}, {59, 3}, {40, 0}, {58, 5}, {54, 0},
-    {59, 1}, {68, 0}, {57, 0}, {59, 5}, {41, 0}, {15, 0}, {17, 0}, {63, 3},
-    {21, 0}, {59, 4}, {17, 0}, {63, 3}, {21, 0}, {58, 5}, {17, 0}, {63, 3},
-    {21, 0}, {59, 3}, {4, 0}, {40, 0}, {43, 0}, {61, 2}, {41, 0}, {60, 7},
-    {23, 0}, {24, 0}, {24, 0}, {25, 0}, {13, 0}, {40, 0}, {60, 1}, {50, 0},
-    {68, 0}, {55, 0}, {60, 2}, {61, 2}, {41, 0}, {16, 0}, {18, 0}, {63, 2},
-    {22, 0}, {58, 4}, {18, 0}, {63, 2}, {22, 0}, {10, 0}, {15, 0}, {17, 0},
-    {63, 2}, {21, 0}, {59, 4}, {17, 0}, {63, 2}, {21, 0}, {59, 2}, {5, 0},
-    {61, 5}, {23, 0}, {24, 0}, {24, 0}, {25, 0}, {61, 4}, {13, 0}, {69, 0},
+    { 1, 0 },  { 3, 0 },  { 8, 0 },  { 15, 0 }, { 40, 0 }, { 59, 3 }, { 54, 0 }, { 59, 5 }, { 68, 0 }, { 55, 0 },
+    { 58, 3 }, { 41, 0 }, { 16, 0 }, { 18, 0 }, { 63, 3 }, { 22, 0 }, { 58, 4 }, { 18, 0 }, { 63, 3 }, { 22, 0 },
+    { 59, 3 }, { 40, 0 }, { 58, 5 }, { 54, 0 }, { 59, 1 }, { 68, 0 }, { 57, 0 }, { 59, 5 }, { 41, 0 }, { 15, 0 },
+    { 17, 0 }, { 63, 3 }, { 21, 0 }, { 59, 4 }, { 17, 0 }, { 63, 3 }, { 21, 0 }, { 58, 5 }, { 17, 0 }, { 63, 3 },
+    { 21, 0 }, { 59, 3 }, { 4, 0 },  { 40, 0 }, { 43, 0 }, { 61, 2 }, { 41, 0 }, { 60, 7 }, { 23, 0 }, { 24, 0 },
+    { 24, 0 }, { 25, 0 }, { 13, 0 }, { 40, 0 }, { 60, 1 }, { 50, 0 }, { 68, 0 }, { 55, 0 }, { 60, 2 }, { 61, 2 },
+    { 41, 0 }, { 16, 0 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 58, 4 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 10, 0 },
+    { 15, 0 }, { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 4 }, { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 2 }, { 5, 0 },
+    { 61, 5 }, { 23, 0 }, { 24, 0 }, { 24, 0 }, { 25, 0 }, { 61, 4 }, { 13, 0 }, { 69, 0 },
 };
 
 extern const Boss7ActionStep boss7_derolle_c_actions_ultimate[97] = {
-    {1, 0}, {3, 0}, {6, 0}, {16, 0}, {40, 0}, {58, 3}, {56, 0}, {58, 5},
-    {68, 0}, {59, 5}, {57, 0}, {59, 3}, {41, 0}, {59, 4}, {17, 0}, {63, 2},
-    {21, 0}, {59, 5}, {17, 0}, {63, 2}, {21, 0}, {58, 3}, {17, 0}, {63, 0},
-    {21, 0}, {40, 0}, {59, 2}, {54, 0}, {59, 8}, {68, 0}, {55, 0}, {58, 8},
-    {41, 0}, {16, 0}, {18, 0}, {63, 2}, {22, 0}, {58, 4}, {18, 0}, {63, 2},
-    {22, 0}, {58, 5}, {18, 0}, {63, 0}, {22, 0}, {40, 0}, {43, 0}, {61, 4},
-    {41, 0}, {61, 9}, {23, 0}, {24, 0}, {24, 0}, {24, 0}, {25, 0}, {13, 0},
-    {40, 0}, {60, 1}, {50, 0}, {60, 8}, {68, 0}, {55, 0}, {41, 0}, {16, 0},
-    {18, 0}, {63, 2}, {22, 0}, {58, 4}, {18, 0}, {63, 2}, {22, 0}, {58, 4},
-    {10, 0}, {15, 0}, {17, 0}, {63, 2}, {21, 0}, {59, 4}, {17, 0}, {63, 2},
-    {21, 0}, {59, 2}, {5, 0}, {61, 4}, {62, 0}, {61, 8}, {62, 0}, {61, 9},
-    {62, 0}, {23, 0}, {24, 0}, {24, 0}, {24, 0}, {25, 0}, {61, 4}, {13, 0},
-    {69, 0},
+    { 1, 0 },  { 3, 0 },  { 6, 0 },  { 16, 0 }, { 40, 0 }, { 58, 3 }, { 56, 0 }, { 58, 5 }, { 68, 0 }, { 59, 5 },
+    { 57, 0 }, { 59, 3 }, { 41, 0 }, { 59, 4 }, { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 5 }, { 17, 0 }, { 63, 2 },
+    { 21, 0 }, { 58, 3 }, { 17, 0 }, { 63, 0 }, { 21, 0 }, { 40, 0 }, { 59, 2 }, { 54, 0 }, { 59, 8 }, { 68, 0 },
+    { 55, 0 }, { 58, 8 }, { 41, 0 }, { 16, 0 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 58, 4 }, { 18, 0 }, { 63, 2 },
+    { 22, 0 }, { 58, 5 }, { 18, 0 }, { 63, 0 }, { 22, 0 }, { 40, 0 }, { 43, 0 }, { 61, 4 }, { 41, 0 }, { 61, 9 },
+    { 23, 0 }, { 24, 0 }, { 24, 0 }, { 24, 0 }, { 25, 0 }, { 13, 0 }, { 40, 0 }, { 60, 1 }, { 50, 0 }, { 60, 8 },
+    { 68, 0 }, { 55, 0 }, { 41, 0 }, { 16, 0 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 58, 4 }, { 18, 0 }, { 63, 2 },
+    { 22, 0 }, { 58, 4 }, { 10, 0 }, { 15, 0 }, { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 4 }, { 17, 0 }, { 63, 2 },
+    { 21, 0 }, { 59, 2 }, { 5, 0 },  { 61, 4 }, { 62, 0 }, { 61, 8 }, { 62, 0 }, { 61, 9 }, { 62, 0 }, { 23, 0 },
+    { 24, 0 }, { 24, 0 }, { 24, 0 }, { 25, 0 }, { 61, 4 }, { 13, 0 }, { 69, 0 },
 };
 
 extern const s32 boss7_derolle_c_crawfish_patterns[10][9] = {
-    1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1,
-    0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1,
-    0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-    1, 1, 1, 0, 2, 0, 1, 1, 1, 1, 1, 0, 2, 0, 2,
-    0, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 2, 1, 2, 1,
-    1, 2, 1, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+    1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1,
+    0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 2, 0, 1, 1, 1, 1, 1, 0, 2, 0, 2,
+    0, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 2, 1, 2, 1, 1, 2, 1, 1, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2,
 };
 
-extern const s32 boss7_derolle_c_joint_node_ids[10] = {98, 99, 100, 101, 102, 103, 25, 25, 25, 25};
+extern const s32 boss7_derolle_c_joint_node_ids[10] = { 98, 99, 100, 101, 102, 103, 25, 25, 25, 25 };
 
-extern const s32 boss7_derolle_c_shell_node_ids[10] = {25, 28, 28, 28, 28, 25, 28, 28, 28, 28};
+extern const s32 boss7_derolle_c_shell_node_ids[10] = { 25, 28, 28, 28, 28, 25, 28, 28, 28, 28 };
 
 extern const Vec boss7_derolle_c_crawfish_positions_pos_x[9] = {
-    {72.0f, 12.0f, 60.0f},
-    {65.0f, 12.0f, 45.0f},
-    {72.0f, 12.0f, 30.0f},
-    {65.0f, 12.0f, 15.0f},
-    {72.0f, 12.0f, 0.0f},
-    {65.0f, 12.0f, -15.0f},
-    {72.0f, 12.0f, -30.0f},
-    {65.0f, 12.0f, -45.0f},
-    {72.0f, 12.0f, -60.0f},
+    { 72.0f, 12.0f, 60.0f },  { 65.0f, 12.0f, 45.0f },  { 72.0f, 12.0f, 30.0f },
+    { 65.0f, 12.0f, 15.0f },  { 72.0f, 12.0f, 0.0f },   { 65.0f, 12.0f, -15.0f },
+    { 72.0f, 12.0f, -30.0f }, { 65.0f, 12.0f, -45.0f }, { 72.0f, 12.0f, -60.0f },
 };
 
 extern const Vec boss7_derolle_c_crawfish_positions_neg_x[9] = {
-    {-72.0f, 12.0f, 60.0f},
-    {-65.0f, 12.0f, 45.0f},
-    {-72.0f, 12.0f, 30.0f},
-    {-65.0f, 12.0f, 15.0f},
-    {-72.0f, 12.0f, 0.0f},
-    {-65.0f, 12.0f, -15.0f},
-    {-72.0f, 12.0f, -30.0f},
-    {-65.0f, 12.0f, -45.0f},
-    {-72.0f, 12.0f, -60.0f},
+    { -72.0f, 12.0f, 60.0f },  { -65.0f, 12.0f, 45.0f },  { -72.0f, 12.0f, 30.0f },
+    { -65.0f, 12.0f, 15.0f },  { -72.0f, 12.0f, 0.0f },   { -65.0f, 12.0f, -15.0f },
+    { -72.0f, 12.0f, -30.0f }, { -65.0f, 12.0f, -45.0f }, { -72.0f, 12.0f, -60.0f },
 };
 
 extern const Vec boss7_derolle_c_crawfish_positions_pos_z[9] = {
-    {50.0f, 12.0f, 75.0f},
-    {37.5f, 12.0f, 65.0f},
-    {25.0f, 12.0f, 75.0f},
-    {12.5f, 12.0f, 65.0f},
-    {0.0f, 12.0f, 75.0f},
-    {-12.5f, 12.0f, 65.0f},
-    {-25.0f, 12.0f, 75.0f},
-    {-37.5f, 12.0f, 65.0f},
-    {-50.0f, 12.0f, 75.0f},
+    { 50.0f, 12.0f, 75.0f },  { 37.5f, 12.0f, 65.0f },  { 25.0f, 12.0f, 75.0f },
+    { 12.5f, 12.0f, 65.0f },  { 0.0f, 12.0f, 75.0f },   { -12.5f, 12.0f, 65.0f },
+    { -25.0f, 12.0f, 75.0f }, { -37.5f, 12.0f, 65.0f }, { -50.0f, 12.0f, 75.0f },
 };
 
 extern const Vec boss7_derolle_c_crawfish_positions_neg_z[9] = {
-    {50.0f, 12.0f, -95.0f},
-    {37.5f, 12.0f, -85.0f},
-    {25.0f, 12.0f, -95.0f},
-    {12.5f, 12.0f, -85.0f},
-    {0.0f, 12.0f, -95.0f},
-    {-12.5f, 12.0f, -85.0f},
-    {-25.0f, 12.0f, -95.0f},
-    {-37.5f, 12.0f, -85.0f},
-    {-50.0f, 12.0f, -95.0f},
+    { 50.0f, 12.0f, -95.0f },  { 37.5f, 12.0f, -85.0f },  { 25.0f, 12.0f, -95.0f },
+    { 12.5f, 12.0f, -85.0f },  { 0.0f, 12.0f, -95.0f },   { -12.5f, 12.0f, -85.0f },
+    { -25.0f, 12.0f, -95.0f }, { -37.5f, 12.0f, -85.0f }, { -50.0f, 12.0f, -95.0f },
 };
 
-extern const s32 boss7_derolle_c_crawfish_angles_pos_x[9] = {ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270)};
+extern const s32 boss7_derolle_c_crawfish_angles_pos_x[9] = {
+    ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270),
+    ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270), ANGLE_DEGREES(270)
+};
 
-extern const s32 boss7_derolle_c_crawfish_angles_neg_x[9] = {ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90)};
+extern const s32 boss7_derolle_c_crawfish_angles_neg_x[9] = { ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90),
+                                                              ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90),
+                                                              ANGLE_DEGREES(90), ANGLE_DEGREES(90), ANGLE_DEGREES(90) };
 
-extern const s32 boss7_derolle_c_crawfish_angles_pos_z[9] = {ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180)};
+extern const s32 boss7_derolle_c_crawfish_angles_pos_z[9] = {
+    ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180),
+    ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180), ANGLE_DEGREES(180)
+};
 
-extern const s32 boss7_derolle_c_crawfish_angles_neg_z[9] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+extern const s32 boss7_derolle_c_crawfish_angles_neg_z[9] = { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 };
 
-extern const CollisionBody boss7_derolle_c_collision_body = {{0.0f, 0.0f, 0.0f}, 25.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f};
+extern const CollisionBody boss7_derolle_c_collision_body = { { 0.0f, 0.0f, 0.0f }, 25.0f, 0.0f, 0, 0x8003,
+                                                              { 0.0f, 0.0f, 0.0f }, 0.0f };
 
 extern const char boss7_de_rol_le_c_model_name_boss2_b_derorure_body_nj[] = "boss2_b_derorure_body.nj";
 
@@ -350,41 +311,50 @@ const char TBoss7DeRolLeC::class_name_string[] = "TBoss7DeRolLeC";
 
 const char *TBoss7DeRolLeC::class_name = TBoss7DeRolLeC::class_name_string;
 
-extern const Vec boss7_derolle_c_joint_start_position = {10000.0f, 10000.0f, 10000.0f};
+extern const Vec boss7_derolle_c_joint_start_position = { 10000.0f, 10000.0f, 10000.0f };
 
 // Where handle_intro_camera_state spawns effect 527 at frames 85 (far) and 98 (near).
-extern const Vec boss7_derolle_c_intro_effect_far_point = {0.0f, 0.0f, -600.0f};
+extern const Vec boss7_derolle_c_intro_effect_far_point = { 0.0f, 0.0f, -600.0f };
 
-extern const Vec boss7_derolle_c_intro_effect_near_point = {0.0f, 0.0f, -275.0f};
+extern const Vec boss7_derolle_c_intro_effect_near_point = { 0.0f, 0.0f, -275.0f };
 
-extern const Vec boss7_derolle_c_death_effect_point = {0.0f, 0.0f, -520.0f};
+extern const Vec boss7_derolle_c_death_effect_point = { 0.0f, 0.0f, -520.0f };
 
+extern const Angle3 boss7_derolle_c_zero_angles = { 0, 0, 0 };
 
-extern const Angle3 boss7_derolle_c_zero_angles = {0, 0, 0};
+Vec boss7_derolle_c_model_scale = { 2.5f, 2.5f, 2.5f };
 
-
-Vec boss7_derolle_c_model_scale = {2.5f, 2.5f, 2.5f};
-
-Vec boss7_derolle_c_part_transform_template[4] = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, 4.0f}, {0.0f, 0.0f, 13.0f}};
+Vec boss7_derolle_c_part_transform_template[4] = {
+    { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 4.0f }, { 0.0f, 0.0f, 13.0f }
+};
 
 // Action sequences per difficulty, then the crawfish spawn positions and
 // y angles per spawn pattern variant.
-const Boss7ActionStep *boss7_derolle_c_difficulty_actions[4] = {boss7_derolle_c_actions_normal, boss7_derolle_c_actions_hard, boss7_derolle_c_actions_very_hard, boss7_derolle_c_actions_ultimate};
+const Boss7ActionStep *boss7_derolle_c_difficulty_actions[4] = { boss7_derolle_c_actions_normal,
+                                                                 boss7_derolle_c_actions_hard,
+                                                                 boss7_derolle_c_actions_very_hard,
+                                                                 boss7_derolle_c_actions_ultimate };
 
-const Vec *boss7_derolle_c_crawfish_position_sets[4] = {boss7_derolle_c_crawfish_positions_pos_x, boss7_derolle_c_crawfish_positions_neg_x, boss7_derolle_c_crawfish_positions_pos_z, boss7_derolle_c_crawfish_positions_neg_z};
+const Vec *boss7_derolle_c_crawfish_position_sets[4] = { boss7_derolle_c_crawfish_positions_pos_x,
+                                                         boss7_derolle_c_crawfish_positions_neg_x,
+                                                         boss7_derolle_c_crawfish_positions_pos_z,
+                                                         boss7_derolle_c_crawfish_positions_neg_z };
 
-const s32 *boss7_derolle_c_crawfish_angle_sets[4] = {boss7_derolle_c_crawfish_angles_pos_x, boss7_derolle_c_crawfish_angles_neg_x, boss7_derolle_c_crawfish_angles_pos_z, boss7_derolle_c_crawfish_angles_neg_z};
+const s32 *boss7_derolle_c_crawfish_angle_sets[4] = { boss7_derolle_c_crawfish_angles_pos_x,
+                                                      boss7_derolle_c_crawfish_angles_neg_x,
+                                                      boss7_derolle_c_crawfish_angles_pos_z,
+                                                      boss7_derolle_c_crawfish_angles_neg_z };
 
 Boss7LoadCallback boss7_derolle_c_load_callbacks[6] = {
-    {TBoss7Tentacle::load_static_resource, TBoss7Tentacle::destroy_instance},
-    {TBoss7JointBreakUp::load_static_resource, TBoss7JointBreakUp::destroy_instance},
-    {TBoss7BodyBreakUp::load_static_resource, TBoss7BodyBreakUp::destroy_instance},
-    {TBoss7Crawfish::load_static_resource, TBoss7Crawfish::destroy_instance},
-    {TBoss7TentacleNeedle::load_static_resource, TBoss7TentacleNeedle::destroy_instance},
-    {load_static_resource, TBoss7LaserImpact::destroy_instance},
+    { TBoss7Tentacle::load_static_resource, TBoss7Tentacle::destroy_instance },
+    { TBoss7JointBreakUp::load_static_resource, TBoss7JointBreakUp::destroy_instance },
+    { TBoss7BodyBreakUp::load_static_resource, TBoss7BodyBreakUp::destroy_instance },
+    { TBoss7Crawfish::load_static_resource, TBoss7Crawfish::destroy_instance },
+    { TBoss7TentacleNeedle::load_static_resource, TBoss7TentacleNeedle::destroy_instance },
+    { load_static_resource, TBoss7LaserImpact::destroy_instance },
 };
 
-EnemyMoveParams boss7_derolle_c_movement = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};
+EnemyMoveParams boss7_derolle_c_movement = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 
 const char *bm_boss7_de_rol_le_c_model_names[7] = {
     boss7_de_rol_le_c_model_name_boss2_b_derorure_body_nj,
@@ -426,32 +396,33 @@ BmlResourceDescriptor bm_boss7_de_rol_le_c_resource_descriptor = {
 };
 
 TObjMotionAction de_rol_le_c_action_table[17] = {
-    {MOTION_MODE_ONCE, 0, 8, 0.7f, ACTION_NO_BLEND_IN | ACTION_NO_BLEND_OUT},
-    {MOTION_MODE_LOOP, 0, 11, 0.6f, 0},
-    {MOTION_MODE_LOOP, 0, 9, 1.0f, 0},
-    {MOTION_MODE_ONCE, 0, 0, 0.4f, 0},
-    {MOTION_MODE_CHAIN, 1, 10, 0.3f, 0},
-    {MOTION_MODE_CHAIN, 1, 14, 0.5f, 0},
-    {MOTION_MODE_CHAIN, 1, 12, 0.5f, 0},
-    {MOTION_MODE_CHAIN, 9, 15, 0.28f, 0},
-    {MOTION_MODE_CHAIN, 10, 13, 0.28f, 0},
-    {MOTION_MODE_LOOP, 0, 6, 2.0f, 0},
-    {MOTION_MODE_LOOP, 0, 5, 2.0f, 0},
-    {MOTION_MODE_ONCE, 0, 16, 0.6f, 0},
-    {MOTION_MODE_CHAIN, 15, 2, 0.4f, 0},
-    {MOTION_MODE_ONCE, 0, 3, 0.3f, 0},
-    {MOTION_MODE_CHAIN, 1, 4, 0.4f, 0},
-    {MOTION_MODE_LOOP, 0, 1, 0.5f, 0},
-    {MOTION_MODE_ONCE, 0, 7, 0.7f, 0},
+    { MOTION_MODE_ONCE, 0, 8, 0.7f, ACTION_NO_BLEND_IN | ACTION_NO_BLEND_OUT },
+    { MOTION_MODE_LOOP, 0, 11, 0.6f, 0 },
+    { MOTION_MODE_LOOP, 0, 9, 1.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 0, 0.4f, 0 },
+    { MOTION_MODE_CHAIN, 1, 10, 0.3f, 0 },
+    { MOTION_MODE_CHAIN, 1, 14, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 1, 12, 0.5f, 0 },
+    { MOTION_MODE_CHAIN, 9, 15, 0.28f, 0 },
+    { MOTION_MODE_CHAIN, 10, 13, 0.28f, 0 },
+    { MOTION_MODE_LOOP, 0, 6, 2.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 5, 2.0f, 0 },
+    { MOTION_MODE_ONCE, 0, 16, 0.6f, 0 },
+    { MOTION_MODE_CHAIN, 15, 2, 0.4f, 0 },
+    { MOTION_MODE_ONCE, 0, 3, 0.3f, 0 },
+    { MOTION_MODE_CHAIN, 1, 4, 0.4f, 0 },
+    { MOTION_MODE_LOOP, 0, 1, 0.5f, 0 },
+    { MOTION_MODE_ONCE, 0, 7, 0.7f, 0 },
 };
 
-s32 particle_pos_index_table[3] = {0, 5, 9};
+s32 particle_pos_index_table[3] = { 0, 5, 9 };
 
-f32 boss7_derolle_c_particle_limits[3] = {32.0f, 30.0f, 30.0f};
+f32 boss7_derolle_c_particle_limits[3] = { 32.0f, 30.0f, 30.0f };
 
 extern "C" {
 
 #pragma push
+
 static inline void add_crawfish_slot_base(CrawfishSlotOffset &offset) {
     offset.value += 11;
     offset.value = (s16)offset.value;
@@ -479,21 +450,23 @@ NJS_OBJECT *boss7_derolle_c_hideable_node;
 NJS_OBJECT *boss7_derolle_c_hideable_node_child;
 Vec *boss7_derolle_c_emitter_points;
 
-void TBoss7DeRolLeC::clear_harmful_statuses() {  }
+void TBoss7DeRolLeC::clear_harmful_statuses() {}
 
-void TBoss7DeRolLeC::apply_shock_status() {  }
+void TBoss7DeRolLeC::apply_shock_status() {}
 
-void TBoss7DeRolLeC::apply_movement_ailment(CollisionBody *) {  }
+void TBoss7DeRolLeC::apply_movement_ailment(CollisionBody *) {}
 
-void TBoss7DeRolLeC::apply_confusion_status() {  }
+void TBoss7DeRolLeC::apply_confusion_status() {}
 
-void TBoss7DeRolLeC::apply_slow_status() {  }
+void TBoss7DeRolLeC::apply_slow_status() {}
 
-void TBoss7DeRolLeC::apply_paralysis() {  }
+void TBoss7DeRolLeC::apply_paralysis() {}
 
-void TBoss7DeRolLeC::apply_poison_status() {  }
+void TBoss7DeRolLeC::apply_poison_status() {}
 
-TBoss7DeRolLeC *TBoss7DeRolLeC::get_instance() { return boss7_joint_state; }
+TBoss7DeRolLeC *TBoss7DeRolLeC::get_instance() {
+    return boss7_joint_state;
+}
 
 void TBoss7DeRolLeC::load_resources() {
     s32 i;
@@ -835,7 +808,7 @@ void TBoss7DeRolLeC::run_task() {
     }
 }
 
-void boss7_run_task_stub(void) {  }
+void boss7_run_task_stub(void) {}
 
 void TBoss7DeRolLeC::update_or_dispatch() {
     if (is_ready()) {
@@ -844,12 +817,14 @@ void TBoss7DeRolLeC::update_or_dispatch() {
     }
     dispatch_action(this->mode, 9);
 }
+
 #pragma push
 #pragma inline_depth(1)
 #pragma auto_inline off
-void TBoss7DeRolLeC::refresh_target() {  }
 
-void TBoss7DeRolLeC::run_death_reaction() {  }
+void TBoss7DeRolLeC::refresh_target() {}
+
+void TBoss7DeRolLeC::run_death_reaction() {}
 
 void TBoss7DeRolLeC::run_hit_reaction() {
     s32 damage;
@@ -870,12 +845,13 @@ void TBoss7DeRolLeC::run_hit_reaction() {
     clear_attack_receipts();
 }
 
-void TBoss7DeRolLeC::run_miss_reaction() {  }
+void TBoss7DeRolLeC::run_miss_reaction() {}
 
 void TBoss7DeRolLeC::sync_position_vectors() {
     VecCopy(&body_center, &position);
     VecCopy(&center, &body_center);
 }
+
 void TBoss7DeRolLeC::update_body_colliders() {
     Vec v;
     f32 f;
@@ -1015,8 +991,10 @@ s32 TBoss7DeRolLeC::is_all_parts_done() {
     }
     return 0;
 }
+
 #pragma push
 #pragma opt_common_subs off
+
 u32 TBoss7DeRolLeC::update_anim_state() {
     u8 done;
     motion_z.advance();
@@ -1045,10 +1023,12 @@ u32 TBoss7DeRolLeC::update_anim_state() {
     }
     return done;
 }
+
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+
 u32 TBoss7DeRolLeC::update_phase_settling() {
     u8 done;
     motion_x.advance();
@@ -1083,7 +1063,9 @@ u32 TBoss7DeRolLeC::update_phase_settling() {
     }
     return done;
 }
+
 #pragma pop
+
 u32 TBoss7DeRolLeC::update_tail_anim_state() {
     u8 done;
     motion_z.advance();
@@ -1112,8 +1094,10 @@ u32 TBoss7DeRolLeC::update_tail_anim_state() {
     }
     return done;
 }
+
 #pragma push
 #pragma opt_common_subs off
+
 u32 TBoss7DeRolLeC::update_phase_rising() {
     f32 speed;
     u8 done;
@@ -1153,6 +1137,7 @@ u32 TBoss7DeRolLeC::update_phase_rising() {
 }
 
 #pragma pop
+
 void TBoss7DeRolLeC::spawn_photon_pad(s32 joint, s32 shot_level) {
     s32 angle;
     Vec dir;
@@ -1173,6 +1158,7 @@ void TBoss7DeRolLeC::calc_offset_position() {
     laser_light_pos.y = __fmadds(30.0f, part_points[1].y, laser_light_pos.y);
     laser_light_pos.z = __fmadds(30.0f, part_points[1].z, laser_light_pos.z);
 }
+
 void TBoss7DeRolLeC::turn_on_laser_light() {
     if (laser_light != NULL) {
         laser_light->turn_on();
@@ -1186,6 +1172,7 @@ void TBoss7DeRolLeC::turn_off_laser_light() {
     }
     state_flags &= ~0x10;
 }
+
 void TBoss7DeRolLeC::pick_random_target() {
     s32 n;
     TObjPlayer *p;
@@ -1376,6 +1363,7 @@ void TBoss7DeRolLeC::advance_action_sequence() {
     } while (retry != 0);
     set_state_and_send(mode);
 }
+
 void TBoss7DeRolLeC::update_particle_ctrls() {
     Vec v;
     Angle3 p;
@@ -1443,6 +1431,7 @@ void TBoss7DeRolLeC::update_particle_ctrls() {
         }
     }
 }
+
 void TBoss7DeRolLeC::release_splash_particles(TParticleCtrl *ctrl) {
     TObjBoss7RaftSplash::release_splash_children(ctrl);
 }
@@ -1450,6 +1439,7 @@ void TBoss7DeRolLeC::release_splash_particles(TParticleCtrl *ctrl) {
 void TBoss7DeRolLeC::spawn_splash_particle(Vec *pos) {
     TObjBoss7RaftSplash::create_particle(pos, 513);
 }
+
 void TBoss7DeRolLeC::spawn_offset_particle(const Vec *pos, f32 lift, f32 back) {
     Vec v;
     VecCopy(&v, pos);
@@ -1458,6 +1448,7 @@ void TBoss7DeRolLeC::spawn_offset_particle(const Vec *pos, f32 lift, f32 back) {
     v.z = __fnmsubs(ninja_camera.vz, back, v.z);
     spawn_particle_effect_with_flags(&v, 295, 0x40);
 }
+
 void TBoss7DeRolLeC::update_projectile_spawns() {
     Vec *mid;
 
@@ -1487,7 +1478,9 @@ void TBoss7DeRolLeC::update_projectile_spawns() {
 
 void TBoss7DeRolLeC::position_travel_stub() {}
 
-void TBoss7DeRolLeC::play_sound_at(s32 id, Vec *pos) { play_sound_effect(id, pos, 0, 0); }
+void TBoss7DeRolLeC::play_sound_at(s32 id, Vec *pos) {
+    play_sound_effect(id, pos, 0, 0);
+}
 
 void TBoss7DeRolLeC::play_persistent_sound_at(s32 id, Vec *pos) {
     play_persistent_sound(id, this, pos, 0, 0);
@@ -1688,13 +1681,20 @@ void TBoss7DeRolLeC::handle_opening_state(u32 event) {
     case 0:
         advance_animation();
         return;
-    case 1: return;
-    case 3: return;
-    case 5: return;
-    case 6: return;
-    case 7: return;
-    case 8: return;
-    case 9: return;
+    case 1:
+        return;
+    case 3:
+        return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
     }
 }
 
@@ -1772,8 +1772,10 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
         break;
     }
 }
+
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
     u32 b;
     switch (event) {
@@ -1876,7 +1878,9 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
         return;
     }
 }
+
 #pragma pop
+
 // Moves the body from point position_slot of boss7_derolle_c_position_points to point next_position_slot (states 3, 5,
 // 6, 8, 9, 0xB, 0xC, 0xE, 0x28, 0x29 of dispatch_action): one TBoss2MotionProfile profile
 // per axis, state_floats[2]/state_floats[5]/state_floats[3] the x/y/z direction signs, state_floats[0]/state_floats[4]/state_floats[1]
@@ -1947,12 +1951,17 @@ void TBoss7DeRolLeC::handle_position_travel_state(u32 event, s32 mode, s32 next_
                 z_accel = 0.4f;
             }
         }
-        motion_x.init_params(speed, fabs_float(boss7_derolle_c_position_points[next_position_slot].x - position.x), accel);
-        motion_y.init_params(speed, fabs_float(boss7_derolle_c_position_points[next_position_slot].y - position.y), accel);
+        motion_x.init_params(speed, fabs_float(boss7_derolle_c_position_points[next_position_slot].x - position.x),
+                             accel);
+        motion_y.init_params(speed, fabs_float(boss7_derolle_c_position_points[next_position_slot].y - position.y),
+                             accel);
         if (state_floats[3] > 0.0f) {
-            motion_z.init_params(z_speed, fabs_float(boss7_derolle_c_position_points[next_position_slot].z - position.z), z_accel);
+            motion_z.init_params(
+                z_speed, fabs_float(boss7_derolle_c_position_points[next_position_slot].z - position.z), z_accel);
         } else {
-            motion_z.set_move_params(z_speed, fabs_float(boss7_derolle_c_position_points[next_position_slot].z - position.z), z_accel, 0.05f);
+            motion_z.set_move_params(z_speed,
+                                     fabs_float(boss7_derolle_c_position_points[next_position_slot].z - position.z),
+                                     z_accel, 0.05f);
         }
         if (0.0f != state_floats[3]) {
             travel_step_zx = 0;
@@ -2082,7 +2091,9 @@ void TBoss7DeRolLeC::handle_position_travel_state(u32 event, s32 mode, s32 next_
         break;
     }
 }
+
 #pragma fp_contract on
+
 void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 next_index) {
     switch (event) {
     case 4:
@@ -2283,10 +2294,12 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
         break;
     }
 }
+
 #pragma fp_contract reset
 #pragma push
 #pragma opt_common_subs off
 #pragma fp_contract on
+
 void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
     switch (event) {
     case 4:
@@ -2449,7 +2462,9 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
         break;
     }
 }
+
 #pragma fp_contract reset
+
 void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
     TParticleCtrl *p_;
     switch (event) {
@@ -2620,7 +2635,10 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         case 3: {
             f32 t = frame - 6.0f;
             position.x = __fmadds(state_floats[2], t, state_floats[1]);
-            { f32 h_ = 0.5f * state_floats[4]; position.z = __fmadds(t, __fmadds(h_, t, -7.0f), state_floats[6]); }
+            {
+                f32 h_ = 0.5f * state_floats[4];
+                position.z = __fmadds(t, __fmadds(h_, t, -7.0f), state_floats[6]);
+            }
             if (is_passing_frame(8.5f)) {
                 play_sound_at(0x39906, &sound_origins[0]);
             }
@@ -2629,7 +2647,10 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         case 4: {
             f32 t = frame - 13.0f;
             position.x = __fmadds(state_floats[2], t, state_floats[1]);
-            { f32 h_ = 0.5f * state_floats[4]; position.z = __fmadds(t, h_ * t, state_floats[6]); }
+            {
+                f32 h_ = 0.5f * state_floats[4];
+                position.z = __fmadds(t, h_ * t, state_floats[6]);
+            }
             body_offset.y = 28.0f * t;
             if (body_offset.y > 4.0f) {
                 body_offset.y = 4.0f;
@@ -2642,7 +2663,10 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
             f32 d;
             position.x = __fmadds(state_floats[2], t, state_floats[1]);
             t2 = frame - 13.0f;
-            { f32 h_ = 0.5f * state_floats[4]; d = t2 * (h_ * t2); }
+            {
+                f32 h_ = 0.5f * state_floats[4];
+                d = t2 * (h_ * t2);
+            }
             position.z = state_floats[6] + d;
             rotation.z = state_floats[7] * t;
             break;
@@ -2660,7 +2684,9 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         break;
     }
 }
+
 #pragma pop
+
 void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index) {
     s32 ang;
     Vec v;
@@ -2757,8 +2783,10 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
         break;
     }
 }
+
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
     switch (event) {
     case 4:
@@ -2837,11 +2865,17 @@ void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
     case 5:
         state_flags &= ~4;
         break;
-    case 1: case 3: case 6: case 7: case 8:
+    case 1:
+    case 3:
+    case 6:
+    case 7:
+    case 8:
         break;
     }
 }
+
 #pragma pop
+
 void TBoss7DeRolLeC::handle_photon_pad_spawn_state(u32 event, s32 position_index) {
     s32 joint;
     switch (event) {
@@ -2896,6 +2930,7 @@ void TBoss7DeRolLeC::handle_photon_pad_spawn_state(u32 event, s32 position_index
         break;
     }
 }
+
 void TBoss7DeRolLeC::handle_ceiling_attack_state(u32 event) {
     Vec v;
     f32 f;
@@ -2940,6 +2975,7 @@ void TBoss7DeRolLeC::handle_ceiling_attack_state(u32 event) {
         break;
     }
 }
+
 void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
     Vec from;
     CsnHit *hit;
@@ -3150,12 +3186,18 @@ void TBoss7DeRolLeC::handle_deep_sink_state(u32 event) {
     case 0:
         body_offset.y -= 2.0f;
         return;
-    case 1: return;
-    case 2: return;
-    case 3: return;
-    case 5: return;
-    case 6: return;
-    case 7: return;
+    case 1:
+        return;
+    case 2:
+        return;
+    case 3:
+        return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
     }
 }
 
@@ -3262,14 +3304,22 @@ void TBoss7DeRolLeC::handle_despawn_state(u32 event) {
     case 0:
         queue_destruction();
         return;
-    case 1: return;
-    case 2: return;
-    case 3: return;
-    case 5: return;
-    case 6: return;
-    case 7: return;
-    case 8: return;
-    case 9: return;
+    case 1:
+        return;
+    case 2:
+        return;
+    case 3:
+        return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
     }
 }
 
@@ -3297,14 +3347,22 @@ void TBoss7DeRolLeC::handle_crawfish_spawn_state(u32 event, s32 variant) {
         }
         advance_action_sequence();
         return;
-    case 1: return;
-    case 2: return;
-    case 3: return;
-    case 5: return;
-    case 6: return;
-    case 7: return;
-    case 8: return;
-    case 9: return;
+    case 1:
+        return;
+    case 2:
+        return;
+    case 3:
+        return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
     }
 }
 
@@ -3323,13 +3381,20 @@ void TBoss7DeRolLeC::handle_crawfish_drain_state(u32 event) {
     case 5:
         play_mode = state_step;
         return;
-    case 1: return;
-    case 2: return;
-    case 3: return;
-    case 6: return;
-    case 7: return;
-    case 8: return;
-    case 9: return;
+    case 1:
+        return;
+    case 2:
+        return;
+    case 3:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
     }
 }
 
@@ -3344,16 +3409,25 @@ void TBoss7DeRolLeC::handle_wait_state(u32 event) {
             advance_action_sequence();
         }
         return;
-    case 1: return;
-    case 2: return;
-    case 3: return;
-    case 5: return;
-    case 6: return;
-    case 7: return;
-    case 8: return;
-    case 9: return;
+    case 1:
+        return;
+    case 2:
+        return;
+    case 3:
+        return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
     }
 }
+
 void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index) {
     Vec v;
     f32 scale;
@@ -3399,7 +3473,8 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
         switch (state_step) {
         case 0:
             state_ints[0]++;
-            if (state_ints[0] > boss7_derolle_c_difficulty_actions[game_difficulty_selection][action_index].param * 30) {
+            if (state_ints[0] >
+                boss7_derolle_c_difficulty_actions[game_difficulty_selection][action_index].param * 30) {
                 state_step = 1;
                 state_ints[0] = 0;
                 state_ints[1] = 0;
@@ -3460,6 +3535,7 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
         return;
     }
 }
+
 void TBoss7DeRolLeC::handle_retract_tentacles_state(u32 event) {
     switch (event) {
     case 0:
@@ -3467,15 +3543,24 @@ void TBoss7DeRolLeC::handle_retract_tentacles_state(u32 event) {
         retract_all_tentacles();
         advance_action_sequence();
         return;
-    case 1: return;
-    case 2: return;
-    case 3: return;
-    case 4: return;
-    case 5: return;
-    case 6: return;
-    case 7: return;
-    case 8: return;
-    case 9: return;
+    case 1:
+        return;
+    case 2:
+        return;
+    case 3:
+        return;
+    case 4:
+        return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
     }
 }
 
@@ -3486,15 +3571,24 @@ void TBoss7DeRolLeC::handle_extend_tentacles_state(u32 event) {
         extend_all_tentacles();
         advance_action_sequence();
         return;
-    case 1: return;
-    case 2: return;
-    case 3: return;
-    case 4: return;
-    case 5: return;
-    case 6: return;
-    case 7: return;
-    case 8: return;
-    case 9: return;
+    case 1:
+        return;
+    case 2:
+        return;
+    case 3:
+        return;
+    case 4:
+        return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
     }
 }
 
@@ -3542,6 +3636,7 @@ void TBoss7DeRolLeC::handle_tentacle_needle_barrage_state(u32 event) {
         break;
     }
 }
+
 #pragma pop
 
 void TBoss7DeRolLeC::record_node_transforms(NJS_OBJECT *) {
@@ -3574,7 +3669,8 @@ void TBoss7DeRolLeC::record_node_transforms(NJS_OBJECT *) {
         pop_matrix();
         subtract_vector(boss7_derolle_c_part_points + 1, boss7_derolle_c_part_points);
     }
-    if ((boss7_derolle_c_draw_state_flags & 0x80) && (boss7_derolle_c_node_index >= 77) && (boss7_derolle_c_node_index <= 88)) {
+    if ((boss7_derolle_c_draw_state_flags & 0x80) && (boss7_derolle_c_node_index >= 77) &&
+        (boss7_derolle_c_node_index <= 88)) {
         push_matrix();
         get_current_matrix(boss7_derolle_c_node_matrix_cursor);
         pop_matrix();
@@ -3640,13 +3736,22 @@ void TBoss7DeRolLeC::render() {
     }
 }
 
-void TBoss7DeRolLeC::set_archive_textures() { set_texture_list(get_bml_texlist(boss7_derolle_c_bml_resource, 0)); }
+void TBoss7DeRolLeC::set_archive_textures() {
+    set_texture_list(get_bml_texlist(boss7_derolle_c_bml_resource, 0));
+}
 
-NJS_TEXLIST *TBoss7DeRolLeC::get_archive_textures() { return get_bml_texlist(boss7_derolle_c_bml_resource, 0); }
+NJS_TEXLIST *TBoss7DeRolLeC::get_archive_textures() {
+    return get_bml_texlist(boss7_derolle_c_bml_resource, 0);
+}
 
-NJS_OBJECT *TBoss7DeRolLeC::get_archive_model(s32 index) { return get_bml_model(boss7_derolle_c_bml_resource, index); }
+NJS_OBJECT *TBoss7DeRolLeC::get_archive_model(s32 index) {
+    return get_bml_model(boss7_derolle_c_bml_resource, index);
+}
 
-NJS_MOTION *get_boss7_motion(s32 kind) { return get_bml_motion(boss7_derolle_c_bml_resource, kind); }
+NJS_MOTION *get_boss7_motion(s32 kind) {
+    return get_bml_motion(boss7_derolle_c_bml_resource, kind);
+}
+
 void TBoss7DeRolLeC::restore_joint_polygons() {
     NJS_OBJECT *model;
     s32 i;
@@ -3683,10 +3788,12 @@ void TBoss7DeRolLeC::save_joint_polygons() {
         shell_polygons[i] = find_model_node(model, boss7_derolle_c_shell_node_ids[i])->chunk_model->polygon_list;
     }
 }
+
 #pragma push
 #pragma inline_depth(4)
 #pragma opt_propagation off
 #pragma opt_lifetimes off
+
 void TBoss7DeRolLeC::spawn_crawfish_child(s16 slot, const Vec *position, Angle3 *angle, s32 flags) {
     EnemyPlacement set;
     u16 id;
@@ -3726,7 +3833,9 @@ void TBoss7DeRolLeC::spawn_crawfish_child(s16 slot, const Vec *position, Angle3 
         new TBoss7Crawfish((TObject *)crawfish_parent, &set);
     }
 }
+
 #pragma pop
+
 s16 TBoss7DeRolLeC::find_free_crawfish_slot() {
     u8 used[36];
     u16 base;
@@ -3748,7 +3857,9 @@ s16 TBoss7DeRolLeC::find_free_crawfish_slot() {
 // Spawns the crawfish of step `index` of the boss's current spawn pattern when
 // the difficulty's table asks for one (2 = the other kind, flag bit 0 clear).
 void TBoss7DeRolLeC::try_spawn_pattern_crawfish(s32 variant, s32 index) {
-    s32 kind = boss7_derolle_c_crawfish_patterns[boss7_derolle_c_difficulty_actions[game_difficulty_selection][action_index].param][index];
+    s32 kind =
+        boss7_derolle_c_crawfish_patterns[boss7_derolle_c_difficulty_actions[game_difficulty_selection][action_index]
+                                              .param][index];
     if (kind != 0) {
         const Vec *positions = boss7_derolle_c_crawfish_position_sets[variant];
         const s32 *angles = boss7_derolle_c_crawfish_angle_sets[variant];
@@ -3787,7 +3898,11 @@ void TBoss7DeRolLeC::render_shadows() {
         this->TObjEnemy::render_shadows();
     }
 }
-void TBoss7DeRolLeC::mark_hit_received() { state_flags |= 0x800; }
+
+void TBoss7DeRolLeC::mark_hit_received() {
+    state_flags |= 0x800;
+}
+
 void TBoss7DeRolLeC::calc_joint_positions() {
     Vec v;
     Vec *out;

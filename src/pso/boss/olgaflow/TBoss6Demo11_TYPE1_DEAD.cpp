@@ -20,10 +20,9 @@
 
 // One node of the list ModelNodePositionCapture::create reads (node -1 ends it).
 
-
 const char TBoss6Demo11_TYPE1_DEAD::class_name_string[] = "TBoss6Demo11_TYPE1_DEAD";
-static s32 death_motion_indices[2] = {4, 5};          // motion ids
-static Vec death_origin = {0.0f, 0.0f, 70.0f}; // start position
+static s32 death_motion_indices[2] = { 4, 5 };   // motion ids
+static Vec death_origin = { 0.0f, 0.0f, 70.0f }; // start position
 const char *TBoss6Demo11_TYPE1_DEAD::name = TBoss6Demo11_TYPE1_DEAD::class_name_string;
 
 TBoss6Demo11_TYPE1_DEAD *TBoss6Demo11_TYPE1_DEAD::create(TBoss6PlotFalz *plot, const Vec *target) {
@@ -32,21 +31,19 @@ TBoss6Demo11_TYPE1_DEAD *TBoss6Demo11_TYPE1_DEAD::create(TBoss6PlotFalz *plot, c
 
 inline const ModelNodePositionEntry *dead_effect_nodes() {
     static const ModelNodePositionEntry boss6_demo11_dead_effect_nodes[] = {
-        {0, {0.0f, 0.0f, 0.0f}},
-        {4, {0.0f, 0.0f, 0.0f}},
-        {6, {0.0f, 0.0f, 0.0f}},
-        {25, {0.0f, 0.0f, 0.0f}},
-        {49, {0.0f, 0.0f, 0.0f}},
-        {-1, {0.0f, 0.0f, 0.0f}},
+        { 0, { 0.0f, 0.0f, 0.0f } },  { 4, { 0.0f, 0.0f, 0.0f } },  { 6, { 0.0f, 0.0f, 0.0f } },
+        { 25, { 0.0f, 0.0f, 0.0f } }, { 49, { 0.0f, 0.0f, 0.0f } }, { -1, { 0.0f, 0.0f, 0.0f } },
     };
     return boss6_demo11_dead_effect_nodes;
 }
+
 inline const Angle3 *dead_camera_angles() {
-    static const Angle3 boss6_demo11_dead_camera_angles = {0, 0, 0};
+    static const Angle3 boss6_demo11_dead_camera_angles = { 0, 0, 0 };
     return &boss6_demo11_dead_camera_angles;
 }
+
 inline const CameraPlayback *dead_camera_playback() {
-    static const CameraPlayback boss6_demo11_dead_camera_playback = {1, 0, 0, 0.0f, 0.7f};
+    static const CameraPlayback boss6_demo11_dead_camera_playback = { 1, 0, 0, 0.0f, 0.7f };
     return &boss6_demo11_dead_camera_playback;
 }
 
@@ -89,10 +86,10 @@ static const f32 TBoss6Demo11_TYPE1_DEAD_progress_limit = 179.0f;
 
 void TBoss6Demo11_TYPE1_DEAD::run_task() {
     static const FishSpawnEntry fish_spawn_entry_table[4] = {
-        {7, 42, 4},
-        {71, 128, 3},
-        {107, 137, 1},
-        {142, 185, 2},
+        { 7, 42, 4 },
+        { 71, 128, 3 },
+        { 107, 137, 1 },
+        { 142, 185, 2 },
     };
     s32 found;
     s32 i;
@@ -178,7 +175,9 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
     }
 }
 
-void TBoss6Demo11_TYPE1_DEAD::render() { render_fade_model(); }
+void TBoss6Demo11_TYPE1_DEAD::render() {
+    render_fade_model();
+}
 
 void TBoss6Demo11_TYPE1_DEAD::render_fade_model() {
     f32 fade;

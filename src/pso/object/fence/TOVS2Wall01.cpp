@@ -49,12 +49,25 @@
 
 const char *bm_o_vs2_motion_names[1] = { NULL };
 
-const char *bm_o_vs2_model_names[17] = {
-    "fe_obj_o_vs2gareki01.gj", "fe_obj_o_vs2gareki02.gj", "fe_obj_o_vs2gareki03.gj", "fe_obj_o_vs2gareki04.gj", "fe_obj_o_vs2gareki05.gj", "fe_obj_o_vs2gareki06.gj",
-    "kakusi_hahen27.gj", "kakusi_hahen01.gj", "kakusi_hahen02.gj", "kakusi_hahen03.gj", "kakusi_hahen04.gj", "kakusi_hahen05.gj",
-    "kakusi_hahen06.gj", "kakusi_hahen07.gj", "kakusi_hahen08.gj", "kakusi_hahen09.gj", NULL
-};
-BmlResourceDescriptor bm_o_vs2_resource_descriptor = { "bm_o_vs2.bml", bm_o_vs2_model_names, bm_o_vs2_motion_names, 16, 0 };
+const char *bm_o_vs2_model_names[17] = { "fe_obj_o_vs2gareki01.gj",
+                                         "fe_obj_o_vs2gareki02.gj",
+                                         "fe_obj_o_vs2gareki03.gj",
+                                         "fe_obj_o_vs2gareki04.gj",
+                                         "fe_obj_o_vs2gareki05.gj",
+                                         "fe_obj_o_vs2gareki06.gj",
+                                         "kakusi_hahen27.gj",
+                                         "kakusi_hahen01.gj",
+                                         "kakusi_hahen02.gj",
+                                         "kakusi_hahen03.gj",
+                                         "kakusi_hahen04.gj",
+                                         "kakusi_hahen05.gj",
+                                         "kakusi_hahen06.gj",
+                                         "kakusi_hahen07.gj",
+                                         "kakusi_hahen08.gj",
+                                         "kakusi_hahen09.gj",
+                                         NULL };
+BmlResourceDescriptor bm_o_vs2_resource_descriptor = { "bm_o_vs2.bml", bm_o_vs2_model_names, bm_o_vs2_motion_names, 16,
+                                                       0 };
 
 const char *vs2_class_name = "TOVS2";
 const char *vs2_wreck01_class_name = "TOVS2Wreck01";
@@ -66,19 +79,19 @@ const char *vs2_wreck06_class_name = "TOVS2Wreck06";
 const char *vs2_wall01_class_name = "TOVS2Wall01";
 
 extern const TObjChipParams vs2_wall_debris_desc = {
-    0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f },
-    { 0x400, 0x100, 0x400 }, 1, 20, 0.0f, 0.6f, 0, 0, 0x14,
+    0.25f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 7.5f, 5.0f }, { 0x400, 0x100, 0x400 }, 1, 20, 0.0f, 0.6f,
+    0,     0,     0x14,
 };
 
 // One body per wreck model (TOVS2::TOVS2 takes entry `index`), the last one the wall's.
 CollisionBody ovs2wall01_collision_parts[7] = {
-    {{0.0f, 0.0f, 0.0f}, 20.0f, 30.0f, 0, 0x20010003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 0.0f, 0.0f}, 15.0f, 15.0f, 0, 0x20010003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 0.0f, 0.0f}, 12.0f, 12.0f, 0, 0x20010003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 0.0f, 0.0f}, 12.0f, 12.0f, 0, 0x20010003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 0.0f, 0.0f}, 12.0f, 27.0f, 1, 0x20010003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 0.0f, 0.0f}, 10.0f, 10.0f, 0, 0x20010003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x38003, {0.0f, 0.0f, 0.0f}, 0.0f}
+    { { 0.0f, 0.0f, 0.0f }, 20.0f, 30.0f, 0, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 15.0f, 15.0f, 0, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 12.0f, 12.0f, 0, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 12.0f, 12.0f, 0, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 12.0f, 27.0f, 1, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 0.0f, 0.0f }, 10.0f, 10.0f, 0, 0x20010003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x38003, { 0.0f, 0.0f, 0.0f }, 0.0f }
 };
 
 BmlResource *vs2_wall01_bml_resource;
@@ -105,16 +118,43 @@ void WallHitPacket::byteswap() {
     bswap_16(&remaining_hits);
 }
 
-s32 TOVS2Wall01::remaining_hits() { return (s32)hits_left; }
-void TOVS2Wall01::set_remaining_hits(s32 count) { hits_left = count; }
-void TOVS2Wall01::apply_knockback_from_attacker(TObjBase *, f32) {  }
-f32 TOVS2Wall01::receive_weapon_special_attack(TObjChara *attacker, CollisionBody *) { return take_hit(attacker); }
-f32 TOVS2Wall01::receive_direct_attack(TObjBase *attacker, DirectAttackPayload, CollisionBody *, s32, s32) { return take_hit(attacker); }
-f32 TOVS2Wall01::receive_physical_attack(TObjChara *attacker, f32) { return take_hit(attacker); }
-int TOVS2Wall01::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }
-s32 TOVS2Wall01::select_melee_contact_body(TObjChara *, f32) { return 1; }
-s32 TOVS2Wall01::roll_physical_accuracy(TObjChara *, s32, f32) { return 1; }
-s32 TOVS2Wall01::try_start_action(TObjChara *, s32, f32) { return 1; }
+s32 TOVS2Wall01::remaining_hits() {
+    return (s32)hits_left;
+}
+
+void TOVS2Wall01::set_remaining_hits(s32 count) {
+    hits_left = count;
+}
+
+void TOVS2Wall01::apply_knockback_from_attacker(TObjBase *, f32) {}
+
+f32 TOVS2Wall01::receive_weapon_special_attack(TObjChara *attacker, CollisionBody *) {
+    return take_hit(attacker);
+}
+
+f32 TOVS2Wall01::receive_direct_attack(TObjBase *attacker, DirectAttackPayload, CollisionBody *, s32, s32) {
+    return take_hit(attacker);
+}
+
+f32 TOVS2Wall01::receive_physical_attack(TObjChara *attacker, f32) {
+    return take_hit(attacker);
+}
+
+int TOVS2Wall01::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+    return 1;
+}
+
+s32 TOVS2Wall01::select_melee_contact_body(TObjChara *, f32) {
+    return 1;
+}
+
+s32 TOVS2Wall01::roll_physical_accuracy(TObjChara *, s32, f32) {
+    return 1;
+}
+
+s32 TOVS2Wall01::try_start_action(TObjChara *, s32, f32) {
+    return 1;
+}
 
 TOVS2::TOVS2(ObjectSetData *set_data, s32 index) : TObjMapObject((TObject *)tl_05) {
     m_name = vs2_class_name;
@@ -138,11 +178,11 @@ TOVS2::~TOVS2() {
 }
 
 void TOVS2Wall01::load_resources() {
-  BmlResource *resource;
-  resource = new BmlResource(1, &bm_o_vs2_resource_descriptor, 0, 0, NULL);
-  vs2_wall01_bml_resource = resource;
-  TObjNpcEnemy::register_ginja(0x3A, get_bml_model(vs2_wall01_bml_resource, 5),
-                        get_bml_texlist(resource, 5), 10.0f, 0.0f);
+    BmlResource *resource;
+    resource = new BmlResource(1, &bm_o_vs2_resource_descriptor, 0, 0, NULL);
+    vs2_wall01_bml_resource = resource;
+    TObjNpcEnemy::register_ginja(0x3A, get_bml_model(vs2_wall01_bml_resource, 5), get_bml_texlist(resource, 5), 10.0f,
+                                 0.0f);
 }
 
 void TOVS2Wall01::release_model() {
@@ -154,7 +194,7 @@ void TOVS2Wall01::release_model() {
 
 void TOVS2::render() {
     this->visible = this->update_object_view_visibility(this->view_range, this->model_radius);
-    if ((s32) this->visible == 1) {
+    if ((s32)this->visible == 1) {
         push_matrix();
         post_translate_matrix(&this->position.x);
         rotate_matrix_y(0, this->rotation.y);
@@ -223,6 +263,7 @@ TOVS2Wreck06::~TOVS2Wreck06() {}
 void *TOVS2Wreck06::create(ObjectSetData *set_data) {
     return new TOVS2Wreck06(set_data);
 }
+
 #pragma push
 #pragma opt_common_subs off
 
@@ -245,6 +286,7 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) 
     fade.activate_and_dispatch();
     in_view = 1;
 }
+
 #pragma pop
 
 TOVS2Wall01::~TOVS2Wall01() {
@@ -260,7 +302,7 @@ void TOVS2Wall01::render() {
     s32 fading;
     fade.update();
     this->in_view = this->update_object_view_visibility(view_range, model_radius);
-    if ((s32) this->in_view == 1) {
+    if ((s32)this->in_view == 1) {
         if (is_split_screen_active() == 1) {
             fading = 0;
         } else {
@@ -303,8 +345,15 @@ void TOVS2Wall01::run_task() {
         return;
     }
 }
-void TOVS2Wall01::interact_player_neg1() { submit_cursor_candidate(this, -1); }
-void TOVS2Wall01::release() { set_flag8(); queue_destruction(); }
+
+void TOVS2Wall01::interact_player_neg1() {
+    submit_cursor_candidate(this, -1);
+}
+
+void TOVS2Wall01::release() {
+    set_flag8();
+    queue_destruction();
+}
 
 f32 TOVS2Wall01::take_hit(TObjBase *attacker) {
     TObjPlayer *player = NULL;
@@ -457,5 +506,5 @@ void handle_6x86_hit_destructible_object(game_command_header *command) {
 
 extern "C" {
 
-void vs2_wall_run_task_stub(void *) {  }
+void vs2_wall_run_task_stub(void *) {}
 }

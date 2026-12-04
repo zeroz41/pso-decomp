@@ -23,10 +23,10 @@
 #include "AngleUnits.h"
 
 const char *TObjDFDemo5::name = "TObjDFDemo5";
-ModelNodePositionEntry df_demo5_emitter_node_entries[3] = {{56}, {57}, {-1}};
-ModelNodePositionEntry df_demo5_tail_node_entries[2] = {{0}, {-1}};
+ModelNodePositionEntry df_demo5_emitter_node_entries[3] = { { 56 }, { 57 }, { -1 } };
+ModelNodePositionEntry df_demo5_tail_node_entries[2] = { { 0 }, { -1 } };
 // The motions of the three body models.
-s32 df_demo5_part_motion_ids[3] = {36, 84, 85};
+s32 df_demo5_part_motion_ids[3] = { 36, 84, 85 };
 
 TObjDFDemo5 *TObjDFDemo5::create(TObject *parent, const Vec *position, s32 angle) {
     return new TObjDFDemo5(parent, position, angle);
@@ -55,8 +55,8 @@ TObjDFDemo5::TObjDFDemo5(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     }
     activate_camera_mode(5);
     {
-        CameraPlayback playback = {0, 4, 0, 0.0f, 0.5f};
-        Angle3 angles = {0, this->angle, 0};
+        CameraPlayback playback = { 0, 4, 0, 0.0f, 0.5f };
+        Angle3 angles = { 0, this->angle, 0 };
         set_scripted_camera_origin(&this->pos, &this->pos, &angles);
         playback.play(ANGLE_DEGREES(92));
     }

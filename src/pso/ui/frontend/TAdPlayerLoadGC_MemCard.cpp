@@ -29,14 +29,14 @@
 #pragma auto_inline off
 #pragma dont_inline off
 
-
 u32 card_slot_state_flags;
 s32 lbl_805D5E34;
 void *banner_file_buf;
 s32 memcard_file_size;
 s32 card_result_code;
-    int card_wait_state;
-const CardBannerFileNames memory_card_banner_filenames = {{"vms_sys.tp", "vms_icon1.tp", "vms_icon2.tp", "vms_down.tp", "vms_capt.tp", "vms_net.tp"}};
+int card_wait_state;
+const CardBannerFileNames memory_card_banner_filenames = { { "vms_sys.tp", "vms_icon1.tp", "vms_icon2.tp",
+                                                             "vms_down.tp", "vms_capt.tp", "vms_net.tp" } };
 extern u8 *memcard_work_areas[];
 extern CARDFileInfo memcard_file_info;
 extern CARDStat memcard_file_status;
@@ -95,7 +95,9 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
     s32 check_result;
     s32 check_status;
     s32 error;
-    if ((card_slot_state_flags & (0x400 << channel)) && ((result_code = CARDGetResultCode(channel), ((result_code == CARD_RESULT_IOERROR) != 0)) || (result_code == CARD_RESULT_WRONGDEVICE))) {
+    if ((card_slot_state_flags & (0x400 << channel)) &&
+        ((result_code = CARDGetResultCode(channel), ((result_code == CARD_RESULT_IOERROR) != 0)) ||
+         (result_code == CARD_RESULT_WRONGDEVICE))) {
         error = -0x7F;
         if (result_code == CARD_RESULT_WRONGDEVICE) {
             error = -0x7D;
@@ -113,7 +115,7 @@ s32 TAdPlayerLoadGC::probe_and_check_card(s32 channel) {
     if (sectorSize == 0x2000) {
         if (!(card_slot_state_flags & (4 << channel))) {
             mount_memcard(channel);
-            if ((u32) TAdPlayerLoadGC::get_load_result(channel) == -0x7FU) {
+            if ((u32)TAdPlayerLoadGC::get_load_result(channel) == -0x7FU) {
                 card_result_code = -0x7F;
                 return 0;
             }
@@ -292,7 +294,7 @@ void free_banner_buffers(void) {
 
 void TAdPlayerLoadGC::load_banner_files() {
     CardBannerFileNames names = memory_card_banner_filenames;
-    const char* path = "pso_bana_f.tp";
+    const char *path = "pso_bana_f.tp";
     s32 i;
     for (i = 0; i < ARRAY_COUNT(banner_buffers); i++) {
         banner_buffers[i] = NULL;
@@ -320,7 +322,6 @@ void TAdPlayerLoadGC::load_banner_files() {
 
 void release_card_banner_and_icon(CardSaveDescriptor *) {}
 
-
 void set_card_banner_and_icon(CardSaveDescriptor *file, s32 index) {
     if (index < ARRAY_COUNT(banner_buffers)) {
         file->banner = banner_file_buf;
@@ -328,10 +329,14 @@ void set_card_banner_and_icon(CardSaveDescriptor *file, s32 index) {
     }
 }
 
-int get_card_wait_state(void) {  return card_wait_state; }
-s32 card_blocks_for_size(s32, s32, u32 size) {
-    return (s32) (((size >> 13U) + 3) << 13) / 8192;
+int get_card_wait_state(void) {
+    return card_wait_state;
 }
+
+s32 card_blocks_for_size(s32, s32, u32 size) {
+    return (s32)(((size >> 13U) + 3) << 13) / 8192;
+}
+
 s32 TAdPlayerLoadGC::get_load_result(s32) {
     return card_result_code;
 }
@@ -625,12 +630,14 @@ s32 TAdPlayerLoadGC::probe_card_slot(s32 chan) {
     }
     return 1;
 }
+
 s32 TAdPlayerLoadGC::check_memcard_status(s32 chan) {
     if (chan >= 2) {
         card_result_code = -0xFF;
         return -0xFF;
     }
-    if ((TAdPlayerLoadGC::probe_card_slot(chan) == 0) || (poll_memcard_result(chan) != 0) || (TAdPlayerLoadGC::probe_and_check_card(chan) == 0)) {
+    if ((TAdPlayerLoadGC::probe_card_slot(chan) == 0) || (poll_memcard_result(chan) != 0) ||
+        (TAdPlayerLoadGC::probe_and_check_card(chan) == 0)) {
         card_result_code = -0xFF;
         return -0xFF;
     }
@@ -918,14 +925,11 @@ CARDFileInfo memcard_file_info;
 CARDStat memcard_file_status;
 u8 *memcard_work_areas[2];
 
-
-extern const MonthStartDays date_month_start_days[] = {
-    {{0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334}}
-};
+extern const MonthStartDays date_month_start_days[] = { { { 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334 } } };
 
 // Breaks a count of seconds since 2000-01-01 into a DateStamp.
 void fill_date_from_seconds(u32 secs, DateStamp *out) {
-    u32 days[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
+    u32 days[12] = { 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334 };
     u32 leaps;
     u32 years;
     u32 yday;
@@ -987,7 +991,7 @@ u8 calc_day_in_cycle(DateStamp *date) {
         cycle_seconds = cycle_seconds % 0x26EE7FU;
         cycle_seconds = 0x26EE7FU - cycle_seconds;
     }
-    return (u8) (cycle_seconds / 86400U);
+    return (u8)(cycle_seconds / 86400U);
 }
 
 u8 calc_day_of_week(u16 year, u8 month, u8 day) {
@@ -1000,6 +1004,7 @@ u8 calc_day_of_week(u16 year, u8 month, u8 day) {
 
 #pragma push
 #pragma opt_propagation off
+
 void DateToSeconds(DateStamp *ds, int *out) {
     s32 tbl[12];
     *(MonthStartDays *)tbl = *date_month_start_days;
@@ -1013,9 +1018,10 @@ void DateToSeconds(DateStamp *ds, int *out) {
     d += ds->day - 1;
     *out = ds->second + ((ds->minute + ((ds->hour + d * 24) * 60))) * 60;
 }
+
 #pragma pop
 
-int getDateStamp(DateStamp* out) {
+int getDateStamp(DateStamp *out) {
     OSCalendarTime cal;
     OSTicksToCalendarTime(OSGetTime(), &cal);
     out->year = cal.year;
@@ -1029,9 +1035,22 @@ int getDateStamp(DateStamp* out) {
     return 1;
 }
 
-void lobby_frame_stub(void) {  }
-void reset_system(void) { VISetBlack(1); VIFlush(); VIWaitForRetrace(); OSResetSystem(1, 0, 0); }
-void system_reset(void) { VISetBlack(1); VIFlush(); VIWaitForRetrace(); OSResetSystem(1, 0, 1); }
+void lobby_frame_stub(void) {}
+
+void reset_system(void) {
+    VISetBlack(1);
+    VIFlush();
+    VIWaitForRetrace();
+    OSResetSystem(1, 0, 0);
+}
+
+void system_reset(void) {
+    VISetBlack(1);
+    VIFlush();
+    VIWaitForRetrace();
+    OSResetSystem(1, 0, 1);
+}
+
 void draw_ginja_motion_link(NJS_OBJECT *model, NJS_MOTION_LINK *link, f32 frame) {
     bind_motion_blend_channels(link, frame);
     ModelDrawContext *g = model_draw_context;

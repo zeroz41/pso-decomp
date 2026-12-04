@@ -47,7 +47,6 @@ struct TItemData {
     void serialize_mag(const MagStats *mag);
     void deserialize_mag(MagStats *mag);
 
-
     union {
         u8 data_u8[12];
         s8 data_s8[12];
@@ -56,7 +55,9 @@ struct TItemData {
         s16 data_s16[6];
         u32 data_u32[3];
     } data1;
+
     u32 id;
+
     union {
         u8 data_u8[4];
         u16 data_u16[2];
@@ -64,6 +65,7 @@ struct TItemData {
         s32 price;  // a shop stock item's price
         s32 meseta; // a meseta item's amount
     } data2;
+
     // A letter's index in the alphabet (1 for 'a' or 'A'), 0 for anything else,
     // and back to its capital.
     s8 char_to_letter_index(s8 c);
@@ -103,8 +105,8 @@ struct TItemData {
     // equipped; each item kind's part takes the same arguments.
     void apply_equip_effects(TObjPlayer *owner, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
                              EquipHpTpBonus *hp_tp);
-    void apply_custom_shield_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
-                                   EquipHpTpBonus *hp_tp);
+    void apply_custom_shield_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
+                                   EquipStatBonus *stats, EquipHpTpBonus *hp_tp);
     void apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
                        EquipHpTpBonus *hp_tp);
     void apply_unit_stat_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
@@ -123,8 +125,8 @@ struct TItemData {
     static s32 is_item_usable(TObjPlayer *player, TItemData *item);
     void set_present_color(s8 color);
     s32 get_type_nibble();
-    void add_weapon_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params, EquipStatBonus *stats,
-                                 EquipHpTpBonus *hp_tp);
+    void add_weapon_stat_bonuses(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
+                                 EquipStatBonus *stats, EquipHpTpBonus *hp_tp);
     void set_wrapped();
     void set_packed_value(u16 kill_count);
     void unpack_from_item(ObjectSetData *set);
@@ -153,7 +155,8 @@ LAYOUT_ASSERT(ItemDataIDOffset, offsetof(TItemData, id) == 0xC);
 LAYOUT_ASSERT(ItemDataExtensionOffset, offsetof(TItemData, data2) == 0x10);
 
 // get_item_icon_index copies the table whole.
-struct ItemIconIndexTable { s32 w[19]; };
-
+struct ItemIconIndexTable {
+    s32 w[19];
+};
 
 #endif

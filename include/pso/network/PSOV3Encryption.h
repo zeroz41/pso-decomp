@@ -12,24 +12,25 @@
 
 class PSOEncryption {
 public:
-	PSOEncryption();
-	virtual void update_stream() = 0;
-	virtual ~PSOEncryption();
-	virtual void init(u32 seed) = 0;
-	virtual u32 next() = 0;
+    PSOEncryption();
+    virtual void update_stream() = 0;
+    virtual ~PSOEncryption();
+    virtual void init(u32 seed) = 0;
+    virtual u32 next() = 0;
 };
 
 class PSOV3Encryption : public PSOEncryption {
 public:
-	PSOV3Encryption();
-	virtual void update_stream();
-	virtual ~PSOV3Encryption();
-	virtual void init(u32 seed);
-	virtual u32 next();
+    PSOV3Encryption();
+    virtual void update_stream();
+    virtual ~PSOV3Encryption();
+    virtual void init(u32 seed);
+    virtual u32 next();
+
 public:
-	u32 m_buffer[522];
-	u32 *m_buffer_start;
-	u32 *m_buffer_end;
+    u32 m_buffer[522];
+    u32 *m_buffer_start;
+    u32 *m_buffer_end;
 };
 
 #endif

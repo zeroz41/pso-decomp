@@ -11,7 +11,7 @@ struct TAdMcCheckGC;
 struct TAdMcSelectCursorGC : public TObject {
     static NJS_TEXLIST *texture_entry;
     static const char *class_name;
-    static TAdMcSelectCursorGC * instance;
+    static TAdMcSelectCursorGC *instance;
     TAdMcSelectCursorGC(TObject *parent);
     virtual ~TAdMcSelectCursorGC();
     s32 selection_locked;
@@ -34,7 +34,7 @@ struct TAdMcSelectCursorGC : public TObject {
     static void init_resource();
     static TAdMcCheckGC *get_cursor_type(int slot);
     void unlock_selection(); // clears selection_locked; defined in TAdMcSelectGC.cpp
-    void lock_selection(); // sets selection_locked to 1; defined in TAdMcSelectGC.cpp
+    void lock_selection();   // sets selection_locked to 1; defined in TAdMcSelectGC.cpp
     // returns selected_slot, the selected slot; defined in TAdMcSelectMcGC.cpp, its only caller
     s32 get_selected_slot();
 };
@@ -43,6 +43,5 @@ LAYOUT_ASSERT(TAdMcSelectCursorGC_quads_offset, offsetof(TAdMcSelectCursorGC, qu
 LAYOUT_ASSERT(TAdMcSelectCursorGC_cursor_alpha_offset, offsetof(TAdMcSelectCursorGC, cursor_alpha) == 0x128);
 LAYOUT_ASSERT(TAdMcSelectCursorGC_mode_offset, offsetof(TAdMcSelectCursorGC, render_direct) == 0x13C);
 LAYOUT_ASSERT(TAdMcSelectCursorGC_size, sizeof(TAdMcSelectCursorGC) == 0x140);
-
 
 #endif

@@ -27,7 +27,8 @@ class TObjHMS_EZRope_Player : public TObjEZRopeBase {
 public:
     static const char *class_name;
     TObjHMS_EZRope_Player(TObjMotion *parent, TObjHMSRopeSpec *ropes, TObjHMSColliderSpec *colliders);
-    static TObjHMS_EZRope_Player *create_hairmove(TObjPlayer *player, TObjHMSRopeSpec *rope_spec, TObjHMSColliderSpec *collider_spec);
+    static TObjHMS_EZRope_Player *create_hairmove(TObjPlayer *player, TObjHMSRopeSpec *rope_spec,
+                                                  TObjHMSColliderSpec *collider_spec);
     virtual ~TObjHMS_EZRope_Player();
     virtual void run_task();
     virtual void render();
@@ -39,6 +40,7 @@ public:
     TObjEZRopeEnd *end_buffer;
     TObjEZRopeCollider *collider_buffer;
 };
+
 LAYOUT_ASSERT(TObjHMS_EZRope_Player_size, sizeof(TObjHMS_EZRope_Player) == 0x48);
 
 void copy_ezrope_collider(TObjEZRopeCollider *dst, TObjEZRopeCollider *src);

@@ -39,26 +39,42 @@
 // The class name opens .rodata, then the menu window positions in this order, ahead of the
 // strings of the functions.
 const char *TWindowOptionCtrl::class_name = "TWindowOptionCtrl";
-const vec2f select_menu_window_size = {470.0f, 124.0f};
-const vec2f sound_mode_menu_window_size = {470.0f, 80.0f};
-const vec2f option_menu_window_size = {470.0f, 80.0f};
-const vec2f serial_info_window_size = {470.0f, 80.0f};
+const vec2f select_menu_window_size = { 470.0f, 124.0f };
+const vec2f sound_mode_menu_window_size = { 470.0f, 80.0f };
+const vec2f option_menu_window_size = { 470.0f, 80.0f };
+const vec2f serial_info_window_size = { 470.0f, 80.0f };
 
-int TWindowSoundBalance::is_cancelled() { return result_flags & 0x2; }
+int TWindowSoundBalance::is_cancelled() {
+    return result_flags & 0x2;
+}
 
-s32 TWindowSoundBalance::get_music_gain() { return music_gain; }
+s32 TWindowSoundBalance::get_music_gain() {
+    return music_gain;
+}
 
-s32 TWindowSoundBalance::get_sound_effect_gain() { return sound_effect_gain; }
+s32 TWindowSoundBalance::get_sound_effect_gain() {
+    return sound_effect_gain;
+}
 
-int TWindowSoundBalance::is_active() { return this->result_flags & 0x1; }
+int TWindowSoundBalance::is_active() {
+    return this->result_flags & 0x1;
+}
 
-int TWindowSnapShot::is_done() { return result_flags & 0x1; }
+int TWindowSnapShot::is_done() {
+    return result_flags & 0x1;
+}
 
-void TWindowMenu::clear_cancelled() { menu_flags &= ~4; }
+void TWindowMenu::clear_cancelled() {
+    menu_flags &= ~4;
+}
 
-void TWindowMenu::set_flag70_bit100() { this->menu_flags |= 0x100; }
+void TWindowMenu::set_flag70_bit100() {
+    this->menu_flags |= 0x100;
+}
 
-void TWindowMenu::set_silent_cancel() { menu_flags |= 0x400; }
+void TWindowMenu::set_silent_cancel() {
+    menu_flags |= 0x400;
+}
 
 const char *TWindowOptionCtrl::get_saved_password() {
     return TAdSinglePlyChrSelectGC::get_instance()->password;
@@ -353,7 +369,8 @@ void TWindowOptionCtrl::run_task() {
         break;
     case 25:
         if (serial_info_window == NULL) {
-            serial_info_window = TWindowOptionCtrl::create_serial_info_window(TWindowOptionCtrl::get_option_entry(207), 1);
+            serial_info_window =
+                TWindowOptionCtrl::create_serial_info_window(TWindowOptionCtrl::get_option_entry(207), 1);
         }
         main_menu->open();
         state = 26;
@@ -370,7 +387,7 @@ void TWindowOptionCtrl::run_task() {
     }
 }
 
-void TWindowOptionCtrl::render() {  }
+void TWindowOptionCtrl::render() {}
 
 TWindowMenu *TWindowOptionCtrl::create_menu() {
     TWindowMenu *menu;
@@ -391,13 +408,14 @@ TWindowMenu *TWindowOptionCtrl::create_menu() {
 
 TWindowCheckBox *TWindowOptionCtrl::create_select_menu_window() {
     TWindowCheckBox *check_box_window;
-    check_box_window = create_check_box_window_for_local_client((const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(207), &select_menu_window_size);
+    check_box_window = create_check_box_window_for_local_client(
+        (const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(207), &select_menu_window_size);
     check_box_window->add_menu_item(get_localized_text_entry(15, 8), 0);
     check_box_window->add_menu_item(get_localized_text_entry(15, 9), 1);
     check_box_window->add_menu_item(get_localized_text_entry(15, 10), 2);
     check_box_window->add_menu_item(get_localized_text_entry(15, 11), 3);
     check_box_window->add_menu_item(get_localized_text_entry(15, 12), 4);
-    check_box_window->set_selected_index((s16)((s16) current_language));
+    check_box_window->set_selected_index((s16)((s16)current_language));
     return check_box_window;
 }
 
@@ -469,20 +487,22 @@ TWindowMenu *TWindowOptionCtrl::create_sub_menu_window() {
 TWindowCheckBox *TWindowOptionCtrl::create_udp_option_menu() {
     TWindowCheckBox *check_box_window;
 
-    check_box_window = create_check_box_window_for_local_client((const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(208), &option_menu_window_size);
+    check_box_window = create_check_box_window_for_local_client(
+        (const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(208), &option_menu_window_size);
     check_box_window->add_menu_item(get_localized_text_entry(15, 16), 0);
     check_box_window->add_menu_item(get_localized_text_entry(15, 17), 1);
     check_box_window->add_menu_item(get_localized_text_entry(15, 18), 2);
-    check_box_window->set_selected_index((s16) TWindowOptionCtrl::get_udp_option());
+    check_box_window->set_selected_index((s16)TWindowOptionCtrl::get_udp_option());
     return check_box_window;
 }
 
 TWindowMessageYesNo *TWindowOptionCtrl::open_yes_no_window(s32 message_id, s32 index) {
-  TWindowMessageYesNo *window;
-  window = TWindowMessageYesNo::create(this, 6, NULL, NULL);
-  window->open_yes_no_prompt_with_text(get_localized_text_entry(15, message_id), get_window_layout_position(index), 470.0f);
-  window->set_menu_selected_index(1);
-  return window;
+    TWindowMessageYesNo *window;
+    window = TWindowMessageYesNo::create(this, 6, NULL, NULL);
+    window->open_yes_no_prompt_with_text(get_localized_text_entry(15, message_id), get_window_layout_position(index),
+                                         470.0f);
+    window->set_menu_selected_index(1);
+    return window;
 }
 
 TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *pos, s32 kind) {
@@ -490,14 +510,20 @@ TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *p
     w = TWindowMessage::create(pos, (const f32 *)(&serial_info_window_size), 3);
     switch (kind) {
     case 0:
-        w->add_label_value_line(get_localized_text_entry(15, 22), TWindowOptionCtrl::text_or_default(format_entered_serial()), 0);
-        w->add_label_value_line(get_localized_text_entry(15, 23), TWindowOptionCtrl::text_or_default(format_entered_access_key()), 0);
-        w->add_label_value_line(get_localized_text_entry(15, 24), TWindowOptionCtrl::text_or_default((const char *)get_password_input_buffer()), 0);
+        w->add_label_value_line(get_localized_text_entry(15, 22),
+                                TWindowOptionCtrl::text_or_default(format_entered_serial()), 0);
+        w->add_label_value_line(get_localized_text_entry(15, 23),
+                                TWindowOptionCtrl::text_or_default(format_entered_access_key()), 0);
+        w->add_label_value_line(get_localized_text_entry(15, 24),
+                                TWindowOptionCtrl::text_or_default((const char *)get_password_input_buffer()), 0);
         break;
     case 1:
-        w->add_label_value_line(get_localized_text_entry(15, 22), TWindowOptionCtrl::text_or_default(format_saved_serial()), 0);
-        w->add_label_value_line(get_localized_text_entry(15, 23), TWindowOptionCtrl::text_or_default(TAdEnterSerialAccessGC::get_formatted_serial()), 0);
-        w->add_label_value_line(get_localized_text_entry(15, 24), TWindowOptionCtrl::text_or_default(TWindowOptionCtrl::get_saved_password()), 0);
+        w->add_label_value_line(get_localized_text_entry(15, 22),
+                                TWindowOptionCtrl::text_or_default(format_saved_serial()), 0);
+        w->add_label_value_line(get_localized_text_entry(15, 23),
+                                TWindowOptionCtrl::text_or_default(TAdEnterSerialAccessGC::get_formatted_serial()), 0);
+        w->add_label_value_line(get_localized_text_entry(15, 24),
+                                TWindowOptionCtrl::text_or_default(TWindowOptionCtrl::get_saved_password()), 0);
         break;
     }
     w->complete_reveal();
@@ -505,14 +531,14 @@ TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *p
 }
 
 const char *TWindowOptionCtrl::text_or_default(const char *text) {
-    if ((text == NULL) || ((s8) *text == 0)) {
+    if ((text == NULL) || ((s8)*text == 0)) {
         return get_localized_text_entry(15, 25);
     }
     return text;
 }
 
 s32 TWindowOptionCtrl::handle_input(s32 language) {
-    if (TLanguage::set_language((s8) language) != 0) {
+    if (TLanguage::set_language((s8)language) != 0) {
         unload_lobby_scene_resources();
         load_lobby_scene_resources();
         if (option_menu != NULL) {
@@ -535,7 +561,7 @@ void TWindowOptionCtrl::apply_and_close(s32 bgm_index) {
     stop_audio_streams();
     close_option_window();
     play_area_music(get_bgm_filename(bgm_index));
-    this->flags = (u8) (this->flags | 2);
+    this->flags = (u8)(this->flags | 2);
 }
 
 void TWindowOptionCtrl::init_selection_indices() {

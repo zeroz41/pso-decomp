@@ -16,8 +16,14 @@
 #pragma dont_inline off
 TRecvChoiceSearchOptions *choice_search_options;
 ChoiceSearchResultList *choice_search_results;
-int quest_hack_check_b_stub(void) { return 0; }
-int quest_hack_check_a_stub(void) { return 0; }
+
+int quest_hack_check_b_stub(void) {
+    return 0;
+}
+
+int quest_hack_check_a_stub(void) {
+    return 0;
+}
 
 void copy_choice_search_selections(ChoiceSearchSelection *selections, TPlyChoiceSearchConfig *config) {
     s32 i;
@@ -47,7 +53,6 @@ u32 find_table_entry_id(TRecvChoiceSearchOptions *t, u16 a, u32 b) {
     }
     return 0;
 }
-
 }
 
 void set_value_by_key(ChoiceSearchSelection *arr, u16 key, s32 val) {
@@ -75,15 +80,18 @@ s32 find_choice_search_value(ChoiceSearchSelection *selections, u16 parent_choic
 ChoiceSearchResultList *TWindowSubComCard::get_choice_search_results() {
     return choice_search_results;
 }
+
 void TWindowSubComCard::release() {
     if (choice_search_results != NULL) {
         delete choice_search_results;
         choice_search_results = NULL;
     }
 }
+
 TRecvChoiceSearchOptions *TWindowSubComCard::get_choice_search_options() {
     return choice_search_options;
 }
+
 void rebuild_choice_search_selections(ChoiceSearchSelections *selections, TRecvChoiceSearchOptions *chr_select) {
     s32 i;
     s32 n;
@@ -102,7 +110,7 @@ void rebuild_choice_search_selections(ChoiceSearchSelections *selections, TRecvC
         if (e->choice.parent_choice_id == 0) {
             id = dst->parent_choice_id = e->choice.choice_id;
             k = find_choice_search_value(tmp.entries, id);
-            dst->choice_id = (u16) find_table_entry_id(chr_select, id, k);
+            dst->choice_id = (u16)find_table_entry_id(chr_select, id, k);
             dst++;
         }
         i++;
@@ -114,6 +122,7 @@ ChoiceSearchSelections *copy_choice_search_block(ChoiceSearchSelections *dest, c
     *dest = *src;
     return dest;
 }
+
 void clear_choice_search_selections(ChoiceSearchSelection *arr) {
     s32 i;
     for (i = 0; i < 5; i++) {

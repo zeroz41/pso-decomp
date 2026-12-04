@@ -14,8 +14,8 @@ struct TORockJungleL01 : public TORockCave {
     virtual void pre_draw();
     virtual void run_task();
     RenderFadeState fade;
-    s32 fade_active;         // fade.isFading() of the last pre_draw, 0 in split screen
-    TObjMapCsn *map_csn;     // the rock's map collision
+    s32 fade_active;     // fade.isFading() of the last pre_draw, 0 in split screen
+    TObjMapCsn *map_csn; // the rock's map collision
     static void *create(ObjectSetData *set_data);
 };
 

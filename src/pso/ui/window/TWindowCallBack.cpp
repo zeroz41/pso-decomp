@@ -13,7 +13,10 @@
 #include "pso/system/vector.h"
 
 WindowDescriptor window_callback_base_params = {
-    {0.0f, 0.0f}, 50045.0f, NULL, 0x23,
+    { 0.0f, 0.0f },
+    50045.0f,
+    NULL,
+    0x23,
 };
 
 const char *TWindowCallBack::class_name = "TWindowCallBack";
@@ -28,7 +31,10 @@ TWindowCallBack::TWindowCallBack(u8 *position, u8 *scale, WindowCallback callbac
 
 TWindowCallBack::~TWindowCallBack() {}
 
-void TWindowCallBack::run_task() { update_window(); update_fade(); }
+void TWindowCallBack::run_task() {
+    update_window();
+    update_fade();
+}
 
 void TWindowCallBack::render() {
     WindowDrawContext *context = draw_default_entry();
@@ -36,21 +42,43 @@ void TWindowCallBack::render() {
         callback(this, context);
     }
 }
-void TWindowCallBack::set_callback(WindowCallback callback_function) { callback = callback_function; }
+
+void TWindowCallBack::set_callback(WindowCallback callback_function) {
+    callback = callback_function;
+}
 
 void OlgaFlowPlotActionMsg::initialize() {
     header.subcommand = 0xA3;
     header.size = 5;
 }
-void OlgaFlowPlotActionMsg::send() { swap_entity_id(); send_subcommand(this); }
-void OlgaFlowPlotActionMsg::swap_entity_id() { header.bswap(); }
+
+void OlgaFlowPlotActionMsg::send() {
+    swap_entity_id();
+    send_subcommand(this);
+}
+
+void OlgaFlowPlotActionMsg::swap_entity_id() {
+    header.bswap();
+}
 
 void OlgaFlowType2ActionMsg::initialize() {
     header.subcommand = 0xA5;
     header.size = 5;
 }
-void OlgaFlowType2ActionMsg::swap_entity_id() { header.bswap(); }
-void OlgaFlowType2ActionMsg::send() { swap_entity_id(); send_subcommand(this); }
-s32 TBoss6Type1::get_gravity_attack_state() { return action_state; }
 
-s32 TBoss6Type2::get_state() { return this->action_state; }
+void OlgaFlowType2ActionMsg::swap_entity_id() {
+    header.bswap();
+}
+
+void OlgaFlowType2ActionMsg::send() {
+    swap_entity_id();
+    send_subcommand(this);
+}
+
+s32 TBoss6Type1::get_gravity_attack_state() {
+    return action_state;
+}
+
+s32 TBoss6Type2::get_state() {
+    return this->action_state;
+}

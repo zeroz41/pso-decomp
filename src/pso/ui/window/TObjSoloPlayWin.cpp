@@ -16,23 +16,28 @@
 
 extern const char TObjSoloPlayWin_class_name[] = "TObjSoloPlayWin";
 const char *TObjSoloPlayWin::class_name = TObjSoloPlayWin_class_name;
-__declspec(section ".data") float solo_play_result_window_extent[2] = {240.0f, 180.0f};
+__declspec(section ".data") float solo_play_result_window_extent[2] = { 240.0f, 180.0f };
 
-TObjSoloPlayWin* TObjSoloPlayWin::create(TObject* parent) {
+TObjSoloPlayWin *TObjSoloPlayWin::create(TObject *parent) {
     return new TObjSoloPlayWin(parent);
 }
 
-TObjSoloPlayWin::TObjSoloPlayWin(TObject* parent) : TObject(parent) {
+TObjSoloPlayWin::TObjSoloPlayWin(TObject *parent) : TObject(parent) {
     m_name = class_name;
     m_result_window = 0;
     m_state = 0;
 }
+
 TObjSoloPlayWin::~TObjSoloPlayWin() {}
 
 void TObjSoloPlayWin::run_task() {
     switch (m_state) {
-    case 0: start_win_timer(); return;
-    case 1: update_close_timer(); return;
+    case 0:
+        start_win_timer();
+        return;
+    case 1:
+        update_close_timer();
+        return;
     }
 }
 
@@ -58,7 +63,8 @@ void TObjSoloPlayWin::update_close_timer() {
 }
 
 void TObjSoloPlayWin::open_result_window() {
-    m_result_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(62)), (const f32 *)solo_play_result_window_extent, 1);
+    m_result_window = TWindowMessage::create((const NJS_POINT2 *)(get_window_layout_position(62)),
+                                             (const f32 *)solo_play_result_window_extent, 1);
     if (m_result_window != 0) {
         m_result_window->set_depth(70200.0f);
         m_result_window->append_line((get_message_text(95)), (int)2);
@@ -67,8 +73,8 @@ void TObjSoloPlayWin::open_result_window() {
 
 s32 TObjSoloPlayWin::can_start_win_timer() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if (has_window_task_root() == 1 && area_allows_win_timer() &&
-        player != NULL && !player->test_actor_flags(0x02000000)) {
+    if (has_window_task_root() == 1 && area_allows_win_timer() && player != NULL &&
+        !player->test_actor_flags(0x02000000)) {
         return 1;
     }
     return 0;
@@ -76,8 +82,16 @@ s32 TObjSoloPlayWin::can_start_win_timer() {
 
 s32 TObjSoloPlayWin::area_allows_win_timer() {
     switch (get_current_floor_area()) {
-    case AREA_PIONEER2_EP1: case AREA_DRAGON: case AREA_DE_ROL_LE: case AREA_VOL_OPT: case AREA_DARK_FALZ: case AREA_PIONEER2_EP2:
-    case AREA_GAL_GRYPHON: case AREA_OLGA_FLOW: case AREA_BARBA_RAY: case AREA_GOL_DRAGON:
+    case AREA_PIONEER2_EP1:
+    case AREA_DRAGON:
+    case AREA_DE_ROL_LE:
+    case AREA_VOL_OPT:
+    case AREA_DARK_FALZ:
+    case AREA_PIONEER2_EP2:
+    case AREA_GAL_GRYPHON:
+    case AREA_OLGA_FLOW:
+    case AREA_BARBA_RAY:
+    case AREA_GOL_DRAGON:
         return 0;
     }
     return 1;

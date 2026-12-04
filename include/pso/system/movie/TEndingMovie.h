@@ -16,6 +16,7 @@ public:
     // MAIN_PHASE_TITLE and requests MAIN_PHASE_CHAR_SELECT when ending_movie_active_flag is clear.
     static void finish_movie(TMovie *movie);
 };
+
 LAYOUT_ASSERT(TEndingMovie_size, sizeof(TEndingMovie) == 0x1C);
 
 #endif

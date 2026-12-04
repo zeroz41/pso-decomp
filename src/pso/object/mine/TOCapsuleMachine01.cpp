@@ -15,13 +15,13 @@
 
 // The game's frame counter (main's .sbss; no module header owns it yet).
 
-const char *bm_fs_obj_cap_moto_model_names[] = {"fs_obj_cap_moto.gj", NULL};
-const char *bm_fs_obj_cap_moto_motion_names[] = {NULL};
+const char *bm_fs_obj_cap_moto_model_names[] = { "fs_obj_cap_moto.gj", NULL };
+const char *bm_fs_obj_cap_moto_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_cap_moto_resource_descriptor = {
     "bm_fs_obj_cap_moto.bml", bm_fs_obj_cap_moto_model_names, bm_fs_obj_cap_moto_motion_names, 1, 0,
 };
 CollisionBody capsule_machine01_collision_body[] = {
-    {{0.0f, 32.5f, 0.0f}, 22.0f, 13.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 32.5f, 0.0f }, 22.0f, 13.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 const char *TOCapsuleMachine01_class_name = "TOCapsuleMachine01";
 BmlResource *capsule_machine01_model_resource;

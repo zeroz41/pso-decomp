@@ -53,8 +53,8 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     void refresh_target();
     void roaming_state(int event);
     void choose_roaming_destination();
-    TObjEneBm5WolfNode pack_node;      // linked into bm5_wolf_pack_member_list
-    TObjEneBm5WolfNode instance_node;  // linked into bm5_wolf_instance_list
+    TObjEneBm5WolfNode pack_node;     // linked into bm5_wolf_pack_member_list
+    TObjEneBm5WolfNode instance_node; // linked into bm5_wolf_instance_list
     s32 is_leader;
     s32 group_id;
     u16 leader_id;
@@ -65,24 +65,24 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     f32 desired_speed;
     f32 current_speed;
     u32 status_flags;
-    f32 jump_height;  // lunge hop above position (body centre, render translation)
+    f32 jump_height; // lunge hop above position (body centre, render translation)
     TObjCollidable *attack_collider;
     s32 reaction_delay;
-    u16 reaction_attacker_id;  // attacker of a fallen pack member (schedule_pack_reaction)
+    u16 reaction_attacker_id; // attacker of a fallen pack member (schedule_pack_reaction)
     u8 pad_41a[0x2];
     s32 substate;
     s32 state_timer;
     s32 random_phase;
     // Shared with TObjEneBm5GibonU at the same place; the states reuse these as scratch.
-    s32 circle_shift_timer;  // circling: frames the radius keeps shifting after a hit
-    s32 target_heading;      // heading the turning states approach (circling: +1/-1 side)
-    s32 base_heading;        // heading saved at the start of returning/flanking
+    s32 circle_shift_timer; // circling: frames the radius keeps shifting after a hit
+    s32 target_heading;     // heading the turning states approach (circling: +1/-1 side)
+    s32 base_heading;       // heading saved at the start of returning/flanking
     f32 stopping_distance;
-    f32 circle_radius;       // circling: radius the circle settles to; appear/lunge: jump arc base
-    f32 sink_depth;          // dying: how far the body has sunk
+    f32 circle_radius; // circling: radius the circle settles to; appear/lunge: jump arc base
+    f32 sink_depth;    // dying: how far the body has sunk
     f32 pad_440;
-    Vec work_point;          // appear: landing point; circling: target position; flanking: aim
-    Vec work_vector;         // returning: start point; circling/flanking: side direction
+    Vec work_point;  // appear: landing point; circling: target position; flanking: aim
+    Vec work_vector; // returning: start point; circling/flanking: side direction
     f32 pad_45c;
     f32 pad_460;
     f32 pad_464;
@@ -116,9 +116,16 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     void anchor_state(s32 event);
     void remove_from_instance_list();
     void add_to_instance_list();
-    s32 get_group_id() { return this->group_id; }
+
+    s32 get_group_id() {
+        return this->group_id;
+    }
+
     // &spawn_position: the pack leader's, copied into each member's group_anchor.
-    Vec *get_spawn_position() { return &spawn_position; }
+    Vec *get_spawn_position() {
+        return &spawn_position;
+    }
+
     static TObjEneBm5Wolf *find_pack_leader(s32 id);
     void advance_pose_turn(s32 target);
     void approach_target(f32 step);

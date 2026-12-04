@@ -23,12 +23,11 @@
 const char *TWindowSubEquipKind::class_name = "TWindowSubEquipKind";
 
 // Message ids of the four status-display tab labels, indexed by the selected tab (f88).
-extern const s32 status_disp_tab_label_message_ids[4] = {0xE2, 0xE0, 0xE1, 0xF5};
+extern const s32 status_disp_tab_label_message_ids[4] = { 0xE2, 0xE0, 0xE1, 0xF5 };
 
 extern "C" {
 
-static const u8 equip_kind_tab_label_colors[4] = {1, 2, 2, 1};
-
+static const u8 equip_kind_tab_label_colors[4] = { 1, 2, 2, 1 };
 }
 
 TWindowSubEquipKind::TWindowSubEquipKind(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 31, client) {
@@ -346,7 +345,8 @@ void mark_unequippable_items(TWindowSubEquipKind *window) {
         for (i = 0; i < window->entry_capacity; i++) {
             e = static_cast<ItemListRow *>(window->get_array_entry(i));
             if (e != NULL && e->is_flag_4_set() && !e->is_flag80_set()) {
-                if ((t = find_item_by_id(e->get_item())) != NULL && t->check_equip_requirements((TObjPlayer *)item, (s16 *)equip_buf) == 0) {
+                if ((t = find_item_by_id(e->get_item())) != NULL &&
+                    t->check_equip_requirements((TObjPlayer *)item, (s16 *)equip_buf) == 0) {
                     e->flags |= 0x80;
                 }
             }

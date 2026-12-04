@@ -19,6 +19,7 @@ public:
     TTitleScene *scene;
     s32 frame;
 };
+
 LAYOUT_ASSERT(TTitleBackground_size, sizeof(TTitleBackground) == 0x24);
 
 // Hooks of lobby_load_callback_table: the lobby flags entry (cleared on load, nothing to release)

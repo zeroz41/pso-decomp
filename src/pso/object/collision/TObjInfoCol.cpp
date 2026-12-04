@@ -16,17 +16,14 @@
 
 extern "C" {
 const char *info_col_class_name = "TObjInfoCol";
-
 }
 
-TObjInfoCol::~TObjInfoCol() {
-
-}
+TObjInfoCol::~TObjInfoCol() {}
 
 TObjInfoCol::TObjInfoCol(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
     this->m_name = info_col_class_name;
     apply_object_set_data(set_data);
-    this->interaction_radius = (f32) this->scale.x;
+    this->interaction_radius = (f32)this->scale.x;
 }
 
 void TObjInfoCol::run_task() {
@@ -34,18 +31,15 @@ void TObjInfoCol::run_task() {
     TObjPlayer *player;
     if (is_target_in_range(radius * radius) == 1 &&
         test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) &&
-        ((player = get_player_by_client_id(local_client_id)) == NULL ||
-         !player->is_controls_locked()) &&
-        (player == NULL || player->is_inactive()) &&
-        TLobby::is_idle()) {
+        ((player = get_player_by_client_id(local_client_id)) == NULL || !player->is_controls_locked()) &&
+        (player == NULL || player->is_inactive()) && TLobby::is_idle()) {
         TLobby::open_lobby_warp_menu();
     }
 }
 
 s32 TObjInfoCol::is_target_in_range(f32 radius_squared) {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if (player != 0 &&
-        xyz_distance_squared(&player->position, &position) < radius_squared) {
+    if (player != 0 && xyz_distance_squared(&player->position, &position) < radius_squared) {
         return 1;
     }
     return 0;

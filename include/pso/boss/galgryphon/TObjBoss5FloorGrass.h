@@ -9,6 +9,7 @@ public:
     virtual ~TObjBoss5FloorGrass();
     virtual void run_task();
     virtual void render();
+
 public:
     static void *create();
     static const char *name;

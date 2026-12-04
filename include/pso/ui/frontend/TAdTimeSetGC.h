@@ -93,26 +93,26 @@ public:
     static void free_scene_resources();
     static void load_scene_resources();
 
-    s32 state_index;                 // 0x1C: index into the state table
-    s32 system_file_loaded;                      // 0x20: set once the system file was loaded (state 2)
-    s32 system_file_check;                      // 0x24: system file check: -1 not done, 0 passed, 1 failed
-    s32 character_file_check;                      // 0x28: character file check, same values
-    s32 guild_card_file_check;                      // 0x2C: Guild Card file check, same values
-    s32 state7_message_closed;                      // 0x30: set when the message of state 7 was closed
-    s32 state12_message_closed;                      // 0x34: set when the message of state 12 was closed
-    s32 state13_message_closed;                      // 0x38: set when the message of state 13 was closed
-    s32 state15_load_ended;                      // 0x3C: set when state 15 saw the load end
-    s32 busy_count;                  // 0x40: consecutive poll_load_status() calls that found the card busy
-    s32 load_status;                 // 0x44: poll_load_status() result bits; 0 when every check passed
-    TAdBackGC *back;                 // 0x48
-    TAdBackTxtGC *back_text;         // 0x4C
-    TWindowMessage *message_window;  // 0x50
-    TWindowMenu *menu_window;        // 0x54
-    T_ATS_DrawCalendar *calendar;    // 0x58
-    s32 skip_apply_options;                  // 0x5C: 1 when a menu asked to leave without applying the saved options
-    s32 timer;                       // 0x60: set to 7 when a window closes, counted down by run_task
-    s32 message_frames;                      // 0x64: frames a message stays up; the state handlers set it to 30
-    char text[1024];                 // 0x68: message text built by the state handlers
+    s32 state_index;                // 0x1C: index into the state table
+    s32 system_file_loaded;         // 0x20: set once the system file was loaded (state 2)
+    s32 system_file_check;          // 0x24: system file check: -1 not done, 0 passed, 1 failed
+    s32 character_file_check;       // 0x28: character file check, same values
+    s32 guild_card_file_check;      // 0x2C: Guild Card file check, same values
+    s32 state7_message_closed;      // 0x30: set when the message of state 7 was closed
+    s32 state12_message_closed;     // 0x34: set when the message of state 12 was closed
+    s32 state13_message_closed;     // 0x38: set when the message of state 13 was closed
+    s32 state15_load_ended;         // 0x3C: set when state 15 saw the load end
+    s32 busy_count;                 // 0x40: consecutive poll_load_status() calls that found the card busy
+    s32 load_status;                // 0x44: poll_load_status() result bits; 0 when every check passed
+    TAdBackGC *back;                // 0x48
+    TAdBackTxtGC *back_text;        // 0x4C
+    TWindowMessage *message_window; // 0x50
+    TWindowMenu *menu_window;       // 0x54
+    T_ATS_DrawCalendar *calendar;   // 0x58
+    s32 skip_apply_options;         // 0x5C: 1 when a menu asked to leave without applying the saved options
+    s32 timer;                      // 0x60: set to 7 when a window closes, counted down by run_task
+    s32 message_frames;             // 0x64: frames a message stays up; the state handlers set it to 30
+    char text[1024];                // 0x68: message text built by the state handlers
 };
 
 LAYOUT_ASSERT(TAdTimeSetGC_size, sizeof(TAdTimeSetGC) == 0x468);

@@ -35,28 +35,20 @@ u32 TObjBoss2Tunnel::global_flags;
 NJS_OBJECT *boss2_tunnel_slide_node_b;
 NJS_OBJECT *boss2_tunnel_slide_node_a;
 
-static const Vec boss2_tunnel_raft_splash_offsets[2] = {{3.0f, 0.0f, -5.0f}, {-3.0f, 0.0f, -5.0f}};
+static const Vec boss2_tunnel_raft_splash_offsets[2] = { { 3.0f, 0.0f, -5.0f }, { -3.0f, 0.0f, -5.0f } };
 const char *TObjBoss2Tunnel::name = "TObjBoss2Tunnel";
 
 s32 boss2_tunnel_model_index_table[6] = {
-    0x14, 0xe, 0xf, 0x10,
-    0x11, 0x13,
+    0x14, 0xe, 0xf, 0x10, 0x11, 0x13,
 };
 s32 boss2_tunnel_model_order_table[12] = {
-    0xc, 0x6, 0x7, 0x8,
-    0x9, 0xb, 0x5, 0x0,
-    0x1, 0x2, 0x3, 0x4,
+    0xc, 0x6, 0x7, 0x8, 0x9, 0xb, 0x5, 0x0, 0x1, 0x2, 0x3, 0x4,
 };
 Boss2TunnelColor boss2_tunnel_color_table[7] = {
-    {1.0f, 1.0f, 0.6f, 0.4f},
-    {1.0f, 1.0f, 0.8f, 0.5f},
-    {1.0f, 0.8f, 0.6f, 0.3f},
-    {1.0f, 0.6f, 1.0f, 0.4f},
-    {1.0f, 1.0f, 0.8f, 0.4f},
-    {1.0f, 1.0f, 0.6f, 0.4f},
-    {1.0f, 1.0f, 0.6f, 0.4f},
+    { 1.0f, 1.0f, 0.6f, 0.4f }, { 1.0f, 1.0f, 0.8f, 0.5f }, { 1.0f, 0.8f, 0.6f, 0.3f }, { 1.0f, 0.6f, 1.0f, 0.4f },
+    { 1.0f, 1.0f, 0.8f, 0.4f }, { 1.0f, 1.0f, 0.6f, 0.4f }, { 1.0f, 1.0f, 0.6f, 0.4f },
 };
-Boss2TunnelColor boss2_tunnel_color = {1.0f, 0.8f, 0.8f, 0.8f};
+Boss2TunnelColor boss2_tunnel_color = { 1.0f, 0.8f, 0.8f, 0.8f };
 // Frames each fog step of the flicker lasts; -1 ends the flicker.
 s32 boss2_tunnel_fog_flicker_frames[15] = {
     1, 10, 1, 5, 1, 2, 2, 20, 2, 20, 4, 5, 4, 2, -1,
@@ -65,23 +57,20 @@ static s32 boss2_tunnel_queue_table[6] = {
     2, 2, 3, 1, 2, 4,
 };
 static s32 boss2_tunnel_ring_queue_table[31] = {
-    1, 3, 3, 1, 2, 2, 4, 3,
-    3, 1, 1, 2, 3, 3, 1, 4,
-    3, 2, 2, 2, 1, 4, 3, 3,
-    1, 3, 1, 2, 1, 2, 4,
+    1, 3, 3, 1, 2, 2, 4, 3, 3, 1, 1, 2, 3, 3, 1, 4, 3, 2, 2, 2, 1, 4, 3, 3, 1, 3, 1, 2, 1, 2, 4,
 };
 static s32 boss2_tunnel_shift_queue_table[10] = {
     6, 5, 5, 0, 5, 5, 5, 5, 5, 0,
 };
 static Vec boss2_tunnel_raft_splash_positions[2] = {
-    {78.0f, boss2_tunnel_splash_y, 83.0f},
-    {-78.0f, boss2_tunnel_splash_y, 83.0f},
+    { 78.0f, boss2_tunnel_splash_y, 83.0f },
+    { -78.0f, boss2_tunnel_splash_y, 83.0f },
 };
 static Vec boss2_tunnel_particle_pos_table[4] = {
-    {26.0f, -19.0f, 62.0f},
-    {-26.0f, -19.0f, 62.0f},
-    {26.0f, -19.0f, 0.0f},
-    {-26.0f, -19.0f, 0.0f},
+    { 26.0f, -19.0f, 62.0f },
+    { -26.0f, -19.0f, 62.0f },
+    { 26.0f, -19.0f, 0.0f },
+    { -26.0f, -19.0f, 0.0f },
 };
 
 TObjBoss2TunnelSlide::TObjBoss2TunnelSlide(TObject *parent) : TObject(parent) {
@@ -196,7 +185,8 @@ TObjBoss2Tunnel::TObjBoss2Tunnel(TObject *parent) : TObject(parent) {
     inner_roll_angle = 0;
     bob_height = 0.0f;
     for (i = 0; i < 2; i++) {
-        raft_splashes[i] = new TObjBoss2RaftSplash(this, &boss2_tunnel_raft_splash_positions[i], &boss2_tunnel_raft_splash_offsets[i], &scroll_speed);
+        raft_splashes[i] = new TObjBoss2RaftSplash(this, &boss2_tunnel_raft_splash_positions[i],
+                                                   &boss2_tunnel_raft_splash_offsets[i], &scroll_speed);
     }
     for (j = 0; j < ARRAY_COUNT(particles); j++) {
         particles[j] = 0;
@@ -289,7 +279,8 @@ void TObjBoss2Tunnel::update_particles() {
     for (i = 0; i < ARRAY_COUNT(boss2_tunnel_particle_pos_table); i++) {
         particle = particles[i];
         if (particle == 0) {
-            TParticleCtrl *created = (TParticleCtrl *)create_particle_controller(&boss2_tunnel_particle_pos_table[i], 369, 1);
+            TParticleCtrl *created =
+                (TParticleCtrl *)create_particle_controller(&boss2_tunnel_particle_pos_table[i], 369, 1);
             if (created != 0) {
                 created->enable();
                 particles[i] = created;
@@ -438,7 +429,10 @@ void TObjBoss2Tunnel::run_task() {
         } else {
             f32 lim;
             brake_pos = __fmadds((f32)brake_frame, __fnmsubs(0.01f, (f32)brake_frame, brake_speed), brake_end);
-            { f32 one = 1.0f; brake_frame = (s32)((f32)brake_frame + one); }
+            {
+                f32 one = 1.0f;
+                brake_frame = (s32)((f32)brake_frame + one);
+            }
             lim = brake_speed / 0.02f;
             if ((f32)brake_frame >= lim) {
                 brake_frame = (s32)lim;
@@ -538,7 +532,8 @@ void TObjBoss2Tunnel::run_task() {
             f32 t;
             t = (d - 200.0f) / 200.0f;
             u = 1.0f - t;
-            set_scene_light_color(__fmadds(a->r, u, b->r * t), __fmadds(a->g, u, b->g * t), __fmadds(a->b, u, b->b * t));
+            set_scene_light_color(__fmadds(a->r, u, b->r * t), __fmadds(a->g, u, b->g * t),
+                                  __fmadds(a->b, u, b->b * t));
         } else {
             set_scene_light_color(b->r, b->g, b->b);
         }
@@ -546,97 +541,97 @@ void TObjBoss2Tunnel::run_task() {
         set_scene_light_color(boss2_tunnel_color.r, boss2_tunnel_color.g, boss2_tunnel_color.b);
     }
 }
-#pragma fp_contract reset
 
+#pragma fp_contract reset
 
 void TObjBoss2Tunnel::render() {
     GinjaTextureState *saved;
     s32 i;
-    Vec v = {0.0f, 0.0f, 0.0f};
+    Vec v = { 0.0f, 0.0f, 0.0f };
     if (!is_any_teammate_in_state() && TMainTask::get_render_pass() == 0) {
-    push_matrix();
-    {
-        NJS_TEXNAME *entries = boss2_common_texture_list->textures;
-        saved = entries->texture;
-        entries->texture = entries[current_texture_index()].texture;
-    }
-    set_texture_list(boss2_common_texture_list);
-    if (state == 0 || state == 1) {
         push_matrix();
-        translate_matrix(0, 0.0f, 0.0f, -start_offset);
-        draw_ginja_object(boss2_common_resource->models[13].model);
-        pop_matrix();
-    }
-    if (state == 3) {
-        v.z = -segment_pos;
-        if (segment_queue[0] == 6) {
-            v.z -= 400.0f;
-        } else {
-            v.z -= 300.0f;
+        {
+            NJS_TEXNAME *entries = boss2_common_texture_list->textures;
+            saved = entries->texture;
+            entries->texture = entries[current_texture_index()].texture;
         }
-        if (segment_queue[1] == 6) {
-            v.z -= 800.0f;
-        } else {
-            v.z -= 600.0f;
+        set_texture_list(boss2_common_texture_list);
+        if (state == 0 || state == 1) {
+            push_matrix();
+            translate_matrix(0, 0.0f, 0.0f, -start_offset);
+            draw_ginja_object(boss2_common_resource->models[13].model);
+            pop_matrix();
         }
-        if (segment_queue[2] == 6) {
-            v.z -= 400.0f;
-        } else {
-            v.z -= 300.0f;
-        }
-    } else {
-        v.z = -(1200.0f + segment_pos);
-    }
-    post_translate_matrix(&v.x);
-    v.z = 600.0f;
-    for (i = 0; i < ARRAY_COUNT(segment_queue); i++) {
-        s32 t = segment_queue[i];
-        if (t == 6) {
-            if (i != 0) {
-                translate_matrix(0, 0.0f, 0.0f, 100.0f);
+        if (state == 3) {
+            v.z = -segment_pos;
+            if (segment_queue[0] == 6) {
+                v.z -= 400.0f;
+            } else {
+                v.z -= 300.0f;
             }
-            translate_matrix(0, 0.0f, 0.0f, -300.0f);
-            push_matrix();
-            translate_matrix(0, 0.0f, bob_height, 0.0f);
-            rotate_matrix_z(0, roll_angle);
-            translate_matrix(0, sway_offset, 0.0f, 0.0f);
-            draw_ginja_object(boss2_common_resource->models[18].model);
-            draw_ginja_object(boss2_common_resource->models[21].model);
-            pop_matrix();
-            push_matrix();
-            rotate_matrix_z(0, inner_roll_angle);
-            translate_matrix(0, sway_offset, 0.0f, 0.0f);
-            draw_ginja_object(boss2_common_resource->models[10].model);
-            pop_matrix();
-            translate_matrix(0, 0.0f, 0.0f, 400.0f);
-            push_matrix();
-            translate_matrix(0, 0.0f, bob_height, 0.0f);
-            rotate_matrix_z(0, roll_angle);
-            translate_matrix(0, sway_offset, 0.0f, 0.0f);
-            draw_ginja_object(boss2_common_resource->models[19].model);
-            pop_matrix();
-            push_matrix();
-            rotate_matrix_z(0, inner_roll_angle);
-            translate_matrix(0, sway_offset, 0.0f, 0.0f);
-            draw_ginja_object(boss2_common_resource->models[11].model);
-            pop_matrix();
-            post_translate_matrix(&v.x);
+            if (segment_queue[1] == 6) {
+                v.z -= 800.0f;
+            } else {
+                v.z -= 600.0f;
+            }
+            if (segment_queue[2] == 6) {
+                v.z -= 400.0f;
+            } else {
+                v.z -= 300.0f;
+            }
         } else {
-            push_matrix();
-            translate_matrix(0, 0.0f, bob_height, 0.0f);
-            rotate_matrix_z(0, roll_angle);
-            translate_matrix(0, sway_offset, 0.0f, 0.0f);
-            draw_ginja_object(boss2_common_resource->models[boss2_tunnel_model_index_table[t]].model);
-            pop_matrix();
-            push_matrix();
-            rotate_matrix_z(0, inner_roll_angle);
-            translate_matrix(0, sway_offset, 0.0f, 0.0f);
-            draw_ginja_object(boss2_common_resource->models[boss2_tunnel_model_order_table[t]].model);
-            pop_matrix();
-            post_translate_matrix(&v.x);
+            v.z = -(1200.0f + segment_pos);
         }
-    }
-    boss2_common_texture_list->textures->texture = saved;
-    pop_matrix();
+        post_translate_matrix(&v.x);
+        v.z = 600.0f;
+        for (i = 0; i < ARRAY_COUNT(segment_queue); i++) {
+            s32 t = segment_queue[i];
+            if (t == 6) {
+                if (i != 0) {
+                    translate_matrix(0, 0.0f, 0.0f, 100.0f);
+                }
+                translate_matrix(0, 0.0f, 0.0f, -300.0f);
+                push_matrix();
+                translate_matrix(0, 0.0f, bob_height, 0.0f);
+                rotate_matrix_z(0, roll_angle);
+                translate_matrix(0, sway_offset, 0.0f, 0.0f);
+                draw_ginja_object(boss2_common_resource->models[18].model);
+                draw_ginja_object(boss2_common_resource->models[21].model);
+                pop_matrix();
+                push_matrix();
+                rotate_matrix_z(0, inner_roll_angle);
+                translate_matrix(0, sway_offset, 0.0f, 0.0f);
+                draw_ginja_object(boss2_common_resource->models[10].model);
+                pop_matrix();
+                translate_matrix(0, 0.0f, 0.0f, 400.0f);
+                push_matrix();
+                translate_matrix(0, 0.0f, bob_height, 0.0f);
+                rotate_matrix_z(0, roll_angle);
+                translate_matrix(0, sway_offset, 0.0f, 0.0f);
+                draw_ginja_object(boss2_common_resource->models[19].model);
+                pop_matrix();
+                push_matrix();
+                rotate_matrix_z(0, inner_roll_angle);
+                translate_matrix(0, sway_offset, 0.0f, 0.0f);
+                draw_ginja_object(boss2_common_resource->models[11].model);
+                pop_matrix();
+                post_translate_matrix(&v.x);
+            } else {
+                push_matrix();
+                translate_matrix(0, 0.0f, bob_height, 0.0f);
+                rotate_matrix_z(0, roll_angle);
+                translate_matrix(0, sway_offset, 0.0f, 0.0f);
+                draw_ginja_object(boss2_common_resource->models[boss2_tunnel_model_index_table[t]].model);
+                pop_matrix();
+                push_matrix();
+                rotate_matrix_z(0, inner_roll_angle);
+                translate_matrix(0, sway_offset, 0.0f, 0.0f);
+                draw_ginja_object(boss2_common_resource->models[boss2_tunnel_model_order_table[t]].model);
+                pop_matrix();
+                post_translate_matrix(&v.x);
+            }
+        }
+        boss2_common_texture_list->textures->texture = saved;
+        pop_matrix();
     }
 }

@@ -13,7 +13,6 @@ s32 fill_guild_card_from_short_mail(GuildCardEntry *card, s32 id);
 s32 has_inactive_card(GuildCardSlot *cards, s32 count);
 void copy_card_to_matching_slot(GuildCardSlotBase *card, GuildCardSlot *slots, s32 count);
 
-
 void remove_first_received_card(void);
 GuildCardEntry *get_received_guild_card_tags(void);
 void clear_received_guild_cards(void);

@@ -52,7 +52,10 @@ void TObjHMS_EZRope_Player::run_task() {
     update_ropes(&ez_bone_rot_player_chain_gravity);
 }
 
-void TObjHMS_EZRope_Player::render() { draw_rope(); }
+void TObjHMS_EZRope_Player::render() {
+    draw_rope();
+}
+
 TObjEZBoneRotPlayer::~TObjEZBoneRotPlayer() {}
 
 TObjEZBoneRotBase::TObjEZBoneRotBase(TObject *parent, NJS_OBJECT *root, EZBoneRotDesc *desc) : TObject(parent) {
@@ -109,7 +112,7 @@ void TObjEZBoneRotPlayer::start_bone_rotation_sequence(s32 angle) {
     bone_index = 0;
     key = desc->keys;
     saved_cursor = saved_angles;
-    calc_bone_offsets_recursive(root, angle, (s32)((f32) desc->amplitude * scale));
+    calc_bone_offsets_recursive(root, angle, (s32)((f32)desc->amplitude * scale));
 }
 
 void TObjEZBoneRotPlayer::calc_bone_offsets_recursive(NJS_OBJECT *bone, s32 angle, s32 amplitude) {
@@ -121,10 +124,10 @@ void TObjEZBoneRotPlayer::calc_bone_offsets_recursive(NJS_OBJECT *bone, s32 angl
             return;
         }
         if (k == bone_index) {
-            t = (f32) amplitude * sin_table_lookup(angle);
-            bone->ang[0] = (*saved_cursor)[0] + (s32) (key->axis[0] * t);
-            bone->ang[1] = (*saved_cursor)[1] + (s32) (key->axis[1] * t);
-            bone->ang[2] = (*saved_cursor)[2] + (s32) (key->axis[2] * t);
+            t = (f32)amplitude * sin_table_lookup(angle);
+            bone->ang[0] = (*saved_cursor)[0] + (s32)(key->axis[0] * t);
+            bone->ang[1] = (*saved_cursor)[1] + (s32)(key->axis[1] * t);
+            bone->ang[2] = (*saved_cursor)[2] + (s32)(key->axis[2] * t);
             saved_cursor++;
             key++;
             if (key->bone < 0) {
@@ -133,7 +136,8 @@ void TObjEZBoneRotPlayer::calc_bone_offsets_recursive(NJS_OBJECT *bone, s32 angl
         }
         bone_index = bone_index + 1;
         if (bone->child != NULL) {
-            calc_bone_offsets_recursive(bone->child, angle + desc->child_phase_offset, (s32) (desc->child_amplitude_scale * (f32) amplitude));
+            calc_bone_offsets_recursive(bone->child, angle + desc->child_phase_offset,
+                                        (s32)(desc->child_amplitude_scale * (f32)amplitude));
         }
         bone = bone->sibling;
     } while (bone != NULL);
@@ -150,7 +154,8 @@ TObjEZBoneRotPlayer *TObjEZBoneRotPlayer::create(TObjPlayer *player, NJS_OBJECT 
     return new TObjEZBoneRotPlayer(player, root, desc);
 }
 
-TObjEZBoneRotPlayer::TObjEZBoneRotPlayer(TObjPlayer *parent, NJS_OBJECT *root, EZBoneRotDesc *desc) : TObjEZBoneRotBase(parent, root, desc) {
+TObjEZBoneRotPlayer::TObjEZBoneRotPlayer(TObjPlayer *parent, NJS_OBJECT *root, EZBoneRotDesc *desc)
+    : TObjEZBoneRotBase(parent, root, desc) {
     m_name = ez_bone_rot_player_name;
     player = parent;
     last_rotation_y = player->rotation.y;

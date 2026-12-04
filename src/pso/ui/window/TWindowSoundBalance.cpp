@@ -24,14 +24,18 @@
 #include "fused.h"
 
 SoundBalanceWindowLayout window_sound_balance_layout_entries = {
-    4, 1,
-    {3, {0.0f, 0.0f}, 0.5f, 0xFFFFFFFF, 0, "BGM"},
-    {3, {0.0f, 18.0f}, 0.5f, 0xFFFFFFFF, 0, "SE"},
-    {1, {288.0f, 4.0f}, 0.5f, 0xFFFF0000, 8, 100.0f, 250.0f, 250.0f},
-    {1, {288.0f, 22.0f}, 0.5f, 0xFF0000FF, 8, 100.0f, 100.0f, 100.0f},
+    4,
+    1,
+    { 3, { 0.0f, 0.0f }, 0.5f, 0xFFFFFFFF, 0, "BGM" },
+    { 3, { 0.0f, 18.0f }, 0.5f, 0xFFFFFFFF, 0, "SE" },
+    { 1, { 288.0f, 4.0f }, 0.5f, 0xFFFF0000, 8, 100.0f, 250.0f, 250.0f },
+    { 1, { 288.0f, 22.0f }, 0.5f, 0xFF0000FF, 8, 100.0f, 100.0f, 100.0f },
 };
 WindowDescriptor window_sound_balance_settings = {
-    {470.0f, 60.0f}, 50100.0f, &window_sound_balance_layout_entries, 3,
+    { 470.0f, 60.0f },
+    50100.0f,
+    &window_sound_balance_layout_entries,
+    3,
 };
 
 const char *TWindowSoundBalance::class_name = "TWindowSoundBalance";
@@ -76,10 +80,12 @@ void TWindowSoundBalance::run_task() {
         handle_lr_input();
         handle_gain_input();
         input = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(input, 4) || test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(input, 4) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
             play_open_sound();
         }
-        if (test_pressed_buttons_packed(input, 2) || test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(input, 2) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
             handle_cancel();
         }
     }
@@ -94,31 +100,32 @@ void TWindowSoundBalance::run_task() {
 void TWindowSoundBalance::render() {
     WindowDrawContext *entry = draw_default_entry();
     draw_window_frame(entry);
-    draw_visible_window_entries(
-        this,
-        &entry_list,
-        entry);
+    draw_visible_window_entries(this, &entry_list, entry);
     entry->inner_x += 174.0f;
     entry->inner_w -= 348.0f;
     apply_balance(entry);
 }
+
 #pragma pop
 
 void TWindowSoundBalance::handle_lr_input() {
     ControllerInputContext *input;
     input = &controller_input_state.controllers[0];
-    if (test_buttons_press_or_repeat_color(input, 0x30, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x30, 6, 1)) {
+    if (test_buttons_press_or_repeat_color(input, 0x30, 6, 1) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x30, 6, 1)) {
         play_sound_effect(0x54100, NULL, 0, 0);
-        if (test_buttons_press_or_repeat_color(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+        if (test_buttons_press_or_repeat_color(input, 0x10, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
             this->selection = (this->selection - 1);
         }
-        if (test_buttons_press_or_repeat_color(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+        if (test_buttons_press_or_repeat_color(input, 0x20, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
             this->selection = (this->selection + 1);
         }
-        if ((s8) this->selection < 0) {
+        if ((s8)this->selection < 0) {
             this->selection = 0U;
         }
-        if ((s8) this->selection > 1) {
+        if ((s8)this->selection > 1) {
             this->selection = 1U;
         }
     }
@@ -147,8 +154,10 @@ void TWindowSoundBalance::handle_gain_input() {
             test_previous_buttons_color(&controller_input_state.keyboard, 0x40)) {
             gain -= step;
         }
-        if (gain > 0) gain = 0;
-        if (gain < -range) gain = -range;
+        if (gain > 0)
+            gain = 0;
+        if (gain < -range)
+            gain = -range;
         if (selection != 0) {
             set_sound_effect_gain(gain);
         } else {
@@ -159,13 +168,13 @@ void TWindowSoundBalance::handle_gain_input() {
 
 void TWindowSoundBalance::play_open_sound() {
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8) (this->result_flags | 1);
+    this->result_flags = (u8)(this->result_flags | 1);
 }
 
 void TWindowSoundBalance::handle_cancel() {
     if (!is_active()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8) (this->result_flags | 2);
+        this->result_flags = (u8)(this->result_flags | 2);
     }
 }
 

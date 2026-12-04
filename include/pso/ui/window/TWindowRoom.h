@@ -30,5 +30,4 @@ struct RoomWindowLayout {
     TextLayoutRecord rec_0;
 };
 
-
 #endif

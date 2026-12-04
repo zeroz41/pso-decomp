@@ -9,7 +9,7 @@ struct TAdDialingGC : public TObject {
     static void set_dial_result(s32 status);
     static TAdDialingGC *get_instance();
     static const char *name;
-    static TAdDialingGC * instance;
+    static TAdDialingGC *instance;
     TAdDialingGC(TObject *parent);
     virtual ~TAdDialingGC();
     void spawn_title_screen();
@@ -50,8 +50,6 @@ struct TAdDialingGC : public TObject {
 };
 
 LAYOUT_ASSERT(TAdDialingGC_size, sizeof(TAdDialingGC) == 0xA8);
-
-
 
 void draw_dialing_rectangle(const NJS_POINT2 *origin, const NJS_POINT2 *size);
 void dialing_render_stub(TAdDialingGC *screen);

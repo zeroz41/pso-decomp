@@ -6,11 +6,12 @@ struct ChallengeTechniqueLevel {
     s32 technique;
     s32 level;
 };
+
 struct ChallengeStageStart {
     s32 level;
     s32 item_count;
-    TPlyInventoryItem* items;
-    ChallengeTechniqueLevel* techniques;
+    TPlyInventoryItem *items;
+    ChallengeTechniqueLevel *techniques;
 };
 
 extern "C" {

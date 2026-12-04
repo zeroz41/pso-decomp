@@ -40,14 +40,17 @@ const char *TPhotonMylla::class_name = "TPhotonMylla";
 static const PhotonSummonParams photon_mylla_packet_template = { { 0.0f, 0.0f, 0.0f }, 0, 0, 0, { 0 }, 4, 1.0f };
 
 TObjMotionAction photon_mylla_action_table[2] = {
-    {MOTION_MODE_ONCE, 0, 6, 1.0f, 0},
-    {MOTION_MODE_LOOP, 0, 0xD, 1.0f, 0},
+    { MOTION_MODE_ONCE, 0, 6, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 0xD, 1.0f, 0 },
 };
 
 void *mylla_photon_blast_buffer_pair;
 
-void create_mylla_photon_blast_model(void) {  }
-void destroy_mylla_photon_blast_model(void) { mylla_photon_blast_buffer_pair = NULL; }
+void create_mylla_photon_blast_model(void) {}
+
+void destroy_mylla_photon_blast_model(void) {
+    mylla_photon_blast_buffer_pair = NULL;
+}
 
 TPhotonMylla::TPhotonMylla(PhotonSummonParams *params) {
     Vec pos;
@@ -229,6 +232,7 @@ void TPhotonMylla::render() {
         end_effect_render();
     }
 }
+
 #pragma pop
 
 void TPhotonMylla::reset_material_color(u8 count) {

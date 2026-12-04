@@ -12,8 +12,8 @@ enum SwitchItemFilter {
     SWITCH_ITEM_SHIELD = 3,
     SWITCH_ITEM_UNIT = 4,
     SWITCH_ITEM_MAG = 5,
-    SWITCH_ITEM_TOOL = 6,   // counts the stack sizes
-    SWITCH_ITEM_MESETA = 7  // counts the amounts
+    SWITCH_ITEM_TOOL = 6,  // counts the stack sizes
+    SWITCH_ITEM_MESETA = 7 // counts the amounts
 };
 
 // A floor switch held on while enough items of one kind lie on the ground
@@ -31,10 +31,10 @@ public:
     static void load_assets();
     static void free_assets();
 
-    f32 range_sq;        // scale.x squared
-    s32 items_present;   // the count reached required_count
-    s32 item_filter;     // SwitchItemFilter
-    s32 required_count;  // set_params[2] + 1
+    f32 range_sq;       // scale.x squared
+    s32 items_present;  // the count reached required_count
+    s32 item_filter;    // SwitchItemFilter
+    s32 required_count; // set_params[2] + 1
 };
 
 LAYOUT_ASSERT(TOSwitchItem_size, sizeof(TOSwitchItem) == 0xF8);

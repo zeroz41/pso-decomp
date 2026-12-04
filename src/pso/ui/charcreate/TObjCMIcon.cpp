@@ -14,20 +14,17 @@ CreationIconState creation_icon_states[7];
 f32 TObjCMIcon::horizontal_scroll_offset;
 #pragma common reset
 
- extern const char TObjCMIcon_class_name_string[11] = "TObjCMIcon"; __declspec(section ".rodata") CreationIconState creation_initial_icon_state = { 0x1 };
+extern const char TObjCMIcon_class_name_string[11] = "TObjCMIcon";
+__declspec(section ".rodata") CreationIconState creation_initial_icon_state = { 0x1 };
 
 const char *cm_icon_name_ptr = TObjCMIcon_class_name_string;
 
 CreationIconGroup TObjCMIcon::icon_group_table[7] = {
-    {2, {0x38, 0xA8, 0, 0}},
-    {2, {0x38, 0xA9, 0, 0}},
-    {2, {0x38, 0xAA, 0, 0}},
-    {3, {0x38, 0x37, 0xAA, 0}},
-    {2, {0x37, 0xA7, 0, 0}},
-    {2, {0x37, 0xAB, 0, 0}},
-    {2, {0x37, 0xAC, 0, 0}},
+    { 2, { 0x38, 0xA8, 0, 0 } },    { 2, { 0x38, 0xA9, 0, 0 } }, { 2, { 0x38, 0xAA, 0, 0 } },
+    { 3, { 0x38, 0x37, 0xAA, 0 } }, { 2, { 0x37, 0xA7, 0, 0 } }, { 2, { 0x37, 0xAB, 0, 0 } },
+    { 2, { 0x37, 0xAC, 0, 0 } },
 };
-__declspec(section ".data") vec2f cm_icon_screen_position = {604.0f, 443.0f};
+__declspec(section ".data") vec2f cm_icon_screen_position = { 604.0f, 443.0f };
 
 TObjCMIcon::TObjCMIcon(TObject *parent) : TObject(parent) {
     m_name = cm_icon_name_ptr;
@@ -38,6 +35,7 @@ TObjCMIcon::~TObjCMIcon() {}
 TObjCMIcon *TObjCMIcon::create(TObject *object) {
     return new TObjCMIcon(object);
 }
+
 #pragma push
 #pragma fp_contract on
 
@@ -63,26 +61,27 @@ void TObjCMIcon::run_task() {
     g = icon_group_table;
     p = creation_icon_states;
     {
-    s32 k;
-    for (k = 0; k < ARRAY_COUNT(creation_icon_states); k++, p++, g++) {
-        if (p->hidden == 1) {
-            v = p->x - 1.0f;
-            p->x = v;
-            if (v < 0.0f) {
-                p->x = 0.0f;
+        s32 k;
+        for (k = 0; k < ARRAY_COUNT(creation_icon_states); k++, p++, g++) {
+            if (p->hidden == 1) {
+                v = p->x - 1.0f;
+                p->x = v;
+                if (v < 0.0f) {
+                    p->x = 0.0f;
+                }
+            } else {
+                s32 j;
+                FUSED_ADD_TO(p->x, 0.05f, x - p->x);
+                for (j = 0; j < g->count; j++) {
+                    x += (f32)(TObjCMMainMenu::get_creation_sprite_id(get_sprite_id(g->sprite_ids[j])) + 4);
+                }
+                x += 8.0f;
             }
-        } else {
-            s32 j;
-            FUSED_ADD_TO(p->x, 0.05f, x - p->x);
-            for (j = 0; j < g->count; j++) {
-                x += (f32)(TObjCMMainMenu::get_creation_sprite_id(get_sprite_id(g->sprite_ids[j])) + 4);
-            }
-            x += 8.0f;
         }
-    }
     }
     FUSED_ADD_TO(horizontal_scroll_offset, 0.15f, x - horizontal_scroll_offset);
 }
+
 #pragma pop
 
 void TObjCMIcon::render() {

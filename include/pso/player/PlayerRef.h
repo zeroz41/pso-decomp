@@ -21,6 +21,7 @@ public:
     u16 reserved;
     TObjPlayer *player;
 };
+
 LAYOUT_ASSERT(PlayerRef_size, sizeof(PlayerRef) == 0x8);
 
 #endif

@@ -42,8 +42,7 @@ void TWindowStatusCategoryMenu::run_task() {
     status_disp->set_requested_page(category_menu->get_selected_value());
 }
 
-void TWindowStatusCategoryMenu::render() {
-}
+void TWindowStatusCategoryMenu::render() {}
 
 // The category menu: "status" pages 266-268, titled by message 29 on the full-screen layouts.
 TWindowMenu *TWindowStatusCategoryMenu::create_status_category_menu() {
@@ -51,7 +50,8 @@ TWindowMenu *TWindowStatusCategoryMenu::create_status_category_menu() {
     if (TCameraCtrl::get_camera_id() > 2) {
         menu = create_window_menu(get_window_layout_position(24), 3, client_id);
     } else {
-        menu = create_titled_window_menu(get_window_layout_position(24), 3, TWindowSubStatusDisp::get_message_10(29), client_id);
+        menu = create_titled_window_menu(get_window_layout_position(24), 3, TWindowSubStatusDisp::get_message_10(29),
+                                         client_id);
     }
     menu->add_text_entry((TWindowSubStatusDisp::get_message_10(266)), 0x36, 0);
     menu->add_text_entry((TWindowSubStatusDisp::get_message_10(267)), 0x36, 1);

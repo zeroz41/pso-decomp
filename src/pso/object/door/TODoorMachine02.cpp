@@ -24,14 +24,14 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/system/GameModeQueries.h"
 
-const char *fs_obj_ki_doa2_model_names[] = {"fs_obj_ki_doa.gj", NULL};
-const char *fs_obj_ki_doa2_motion_names[] = {"fs_obj_ki_doa.njm", NULL};
+const char *fs_obj_ki_doa2_model_names[] = { "fs_obj_ki_doa.gj", NULL };
+const char *fs_obj_ki_doa2_motion_names[] = { "fs_obj_ki_doa.njm", NULL };
 BmlResourceDescriptor door_machine02_resource_descriptor = {
     "bm_fs_obj_ki_doa2.bml", fs_obj_ki_doa2_model_names, fs_obj_ki_doa2_motion_names, 1, 1,
 };
 // The version-2 model set.
-const char *fs_obj_ki_doa2_a_model_names[] = {"fs_obj_ki_doa.gj", NULL};
-const char *fs_obj_ki_doa2_a_motion_names[] = {"fs_obj_ki_doa.njm", NULL};
+const char *fs_obj_ki_doa2_a_model_names[] = { "fs_obj_ki_doa.gj", NULL };
+const char *fs_obj_ki_doa2_a_motion_names[] = { "fs_obj_ki_doa.njm", NULL };
 BmlResourceDescriptor door_machine02_a_resource_descriptor = {
     "bm_fs_obj_ki_doa2_a.bml", fs_obj_ki_doa2_a_model_names, fs_obj_ki_doa2_a_motion_names, 1, 1,
 };
@@ -39,7 +39,7 @@ BmlResourceDescriptor door_machine02_a_resource_descriptor = {
 const char *door_machine02_class_name = "TODoorMachine02";
 
 static CollisionBody door_machine02_collision_body[1] = {
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x10003},
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
 };
 
 BmlResource *TODoorMachine02::bml_resource;

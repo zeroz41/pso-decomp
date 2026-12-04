@@ -19,7 +19,7 @@ public:
     TItemWeaponSRedsBlade(TObject *parent, u8 *item);
     static TItem *create(u8 *item);
     virtual ~TItemWeaponSRedsBlade();
-    s32 rotation_x;  // rotate_matrix_x angle of the model hook
+    s32 rotation_x; // rotate_matrix_x angle of the model hook
 };
 
 #endif

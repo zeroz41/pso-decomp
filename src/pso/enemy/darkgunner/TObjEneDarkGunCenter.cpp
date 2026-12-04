@@ -41,9 +41,9 @@ TObjEneDarkGunCenter::TObjEneDarkGunCenter(TObject *parent, EnemyPlacement *set_
 
 TObjEneDarkGunCenter::~TObjEneDarkGunCenter() {}
 
-void TObjEneDarkGunCenter::load_resources() {  }
+void TObjEneDarkGunCenter::load_resources() {}
 
-void TObjEneDarkGunCenter::free_resources() {  }
+void TObjEneDarkGunCenter::free_resources() {}
 
 void *TObjEneDarkGunCenter::create(EnemyPlacement *set_data) {
     TObjControl *control = new TObjControl(tl_04);
@@ -67,8 +67,9 @@ void TObjEneDarkGunCenter::run_task() {
             id = find_nearest_visible_player(this, NULL, 1000.0f);
             if (id != NO_ENTITY_ID) {
                 target = get_player_by_client_id(id);
-                ang = (s32)(RADIANS_TO_ANGLE * atan2_float(target->position.z - position.z,
-                                                            target->position.x - position.x)) + ANGLE_DEGREES(90);
+                ang = (s32)(RADIANS_TO_ANGLE *
+                            atan2_float(target->position.z - position.z, target->position.x - position.x)) +
+                      ANGLE_DEGREES(90);
                 for (i = 0; i < gunner_count; i++) {
                     gunner = (TObjEneDarkGunner *)get_enemy_entity(gunner_ids[i]);
                     if (gunner != NULL) {
@@ -143,9 +144,10 @@ void TObjEneDarkGunCenter::run_task() {
         }
     }
 }
-void TObjEneDarkGunCenter::render() {  }
 
-void TObjEneDarkGunCenter::run_demo_task() {  }
+void TObjEneDarkGunCenter::render() {}
+
+void TObjEneDarkGunCenter::run_demo_task() {}
 
 void TObjEneDarkGunCenter::gather_gunners() {
     s32 k;

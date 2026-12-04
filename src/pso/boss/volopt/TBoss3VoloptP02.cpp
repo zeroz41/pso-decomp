@@ -63,46 +63,49 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-
-
-
-
 const char *TBoss3VoloptP02_name = "TBoss3VoloptP02";
 
-static s32 chain_node_ids_a[5] = {5, 8, 11, 14, 17};
-static s32 chain_node_ids_b[5] = {21, 24, 27, 30, 33};
-static s16 chain_node_ids[10] = {4, 7, 10, 13, 16, 20, 23, 26, 29, 32};
-static s16 volley_node_ids[4] = {0x2E, 0x2F, 0x30, 0x31};
+static s32 chain_node_ids_a[5] = { 5, 8, 11, 14, 17 };
+static s32 chain_node_ids_b[5] = { 21, 24, 27, 30, 33 };
+static s16 chain_node_ids[10] = { 4, 7, 10, 13, 16, 20, 23, 26, 29, 32 };
+static s16 volley_node_ids[4] = { 0x2E, 0x2F, 0x30, 0x31 };
 static TObjMotionAction action_entries[9] = {
-    {MOTION_MODE_LOOP, 0, 16, 0.7f, 0},
-    {MOTION_MODE_LOOP, 0, 16, 0.7f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 4, 0.6f, 0x8},
-    {MOTION_MODE_ONCE, 4, 5, 0.5f, 0x10},
-    {MOTION_MODE_CHAIN, 0, 11, 0.7f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 9, 0.8f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 1, 0.7f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 13, 0.6f, 0x1},
+    { MOTION_MODE_LOOP, 0, 16, 0.7f, 0 },    { MOTION_MODE_LOOP, 0, 16, 0.7f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 10, 0.8f, 0x4 }, { MOTION_MODE_CHAIN, 0, 4, 0.6f, 0x8 },
+    { MOTION_MODE_ONCE, 4, 5, 0.5f, 0x10 },  { MOTION_MODE_CHAIN, 0, 11, 0.7f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 9, 0.8f, 0x4 },  { MOTION_MODE_CHAIN, 0, 1, 0.7f, 0x4 },
+    { MOTION_MODE_CHAIN, 0, 13, 0.6f, 0x1 },
 };
-static EnemyMoveParams movement_params = {150.0f, 0.5555555f, 0x400, {0x1E0000, 0, 1, 0}};
+static EnemyMoveParams movement_params = { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } };
 static CollisionBody collision_bodies[5] = {
-    {{0.0f, 23.0f, 29.0f}, 10.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{36.0f, 26.0f, 0.0f}, 15.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{-36.0f, 26.0f, 0.0f}, 15.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 25.0f, -35.0f}, 18.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
-    {{0.0f, 26.0f, 0.0f}, 24.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 23.0f, 29.0f }, 10.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 36.0f, 26.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { -36.0f, 26.0f, 0.0f }, 15.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 25.0f, -35.0f }, 18.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
+    { { 0.0f, 26.0f, 0.0f }, 24.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
-static f32 pulse_color_start[3] = {0.0f, 178.0f, 255.0f};
-static f32 pulse_color_end[3] = {255.0f, 0.0f, 0.0f};
-static s32 pulse_speeds[2] = {0x300, 0x2000};
-static BreakUpParamRow death_breakup_params = {20, 0.06f, 3.0f, 0.9f, 0.2f, 0.55f, 0.8f};
-static BreakUpParamRow part_breakup_params = {20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f};
-static s16 part_breakup_node_ids[5] = {2, 0x12, 0x32, 0x22, 0x29};
+static f32 pulse_color_start[3] = { 0.0f, 178.0f, 255.0f };
+static f32 pulse_color_end[3] = { 255.0f, 0.0f, 0.0f };
+static s32 pulse_speeds[2] = { 0x300, 0x2000 };
+static BreakUpParamRow death_breakup_params = { 20, 0.06f, 3.0f, 0.9f, 0.2f, 0.55f, 0.8f };
+static BreakUpParamRow part_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
+static s16 part_breakup_node_ids[5] = { 2, 0x12, 0x32, 0x22, 0x29 };
 
-static inline f32 max_f32(f32 a, f32 b) { return (a > b) ? a : b; }
-static inline f32 min_f32(f32 a, f32 b) { return (a < b) ? a : b; }
-static inline s32 max_s32(s32 a, s32 b) { return (a > b) ? a : b; }
-static inline s32 min_s32(s32 a, s32 b) { return (a < b) ? a : b; }
+static inline f32 max_f32(f32 a, f32 b) {
+    return (a > b) ? a : b;
+}
+
+static inline f32 min_f32(f32 a, f32 b) {
+    return (a < b) ? a : b;
+}
+
+static inline s32 max_s32(s32 a, s32 b) {
+    return (a > b) ? a : b;
+}
+
+static inline s32 min_s32(s32 a, s32 b) {
+    return (a < b) ? a : b;
+}
 
 static u8 lbl_804FF008[40];
 static s16 wave_delays[3];
@@ -362,19 +365,42 @@ void TBoss3VoloptP02::run_task() {
 
 void TBoss3VoloptP02::run_state() {
     switch (mode) {
-    case 0: update_idle(); return;
-    case 1: dispatch_state(); return;
-    case 2: update_attack(); return;
-    case 4: update_state(); return;
-    case 5: update_death_sequence(); return;
-    case 9: update_front_attack(); return;
-    case 10: update_back_attack(); return;
-    case 11: update_pillar_heal_state(); return;
-    case 7: update_fade_state(); return;
-    case 12: update_ring_attack(); return;
-    case 3: return;
-    case 6: return;
-    case 8: return;
+    case 0:
+        update_idle();
+        return;
+    case 1:
+        dispatch_state();
+        return;
+    case 2:
+        update_attack();
+        return;
+    case 4:
+        update_state();
+        return;
+    case 5:
+        update_death_sequence();
+        return;
+    case 9:
+        update_front_attack();
+        return;
+    case 10:
+        update_back_attack();
+        return;
+    case 11:
+        update_pillar_heal_state();
+        return;
+    case 7:
+        update_fade_state();
+        return;
+    case 12:
+        update_ring_attack();
+        return;
+    case 3:
+        return;
+    case 6:
+        return;
+    case 8:
+        return;
     }
 }
 
@@ -492,6 +518,7 @@ void TBoss3VoloptP02::update_idle() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss3VoloptP02::update_attack() {
     Vec pos;
     Vec out;
@@ -562,7 +589,7 @@ void TBoss3VoloptP02::update_attack() {
         get_anim_node_position(60, &line_origin);
         push_matrix_from(identity_matrix);
         {
-            Vec v = {38.0f, 31.0f, 0.0f};
+            Vec v = { 38.0f, 31.0f, 0.0f };
             rotate_matrix_y(0, rotation.y);
             matrix_mult_vec(0, &v, &out);
         }
@@ -641,6 +668,7 @@ void TBoss3VoloptP02::update_attack() {
         break;
     }
 }
+
 #pragma pop
 
 void TBoss3VoloptP02::update_front_attack() {
@@ -682,7 +710,7 @@ void TBoss3VoloptP02::update_front_attack() {
         }
         break;
     case 2: {
-        Vec v = {0.0f, 30.0f, 35.0f};
+        Vec v = { 0.0f, 30.0f, 35.0f };
         push_matrix_from(identity_matrix);
         post_translate_matrix(&position.x);
         rotate_matrix_y(0, rotation.y);
@@ -743,7 +771,7 @@ void TBoss3VoloptP02::update_front_attack() {
         }
         pulse_speed = (s32)__fmadds(inverse, (f32)pulse_speeds[0], blend * (f32)pulse_speeds[1]);
         if (--timer <= 0) {
-            Vec v = {0.0f, 30.0f, 35.0f};
+            Vec v = { 0.0f, 30.0f, 35.0f };
             push_matrix_from(identity_matrix);
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, rotation.y);
@@ -813,6 +841,7 @@ void TBoss3VoloptP02::check_and_notify() {
 
 #pragma push
 #pragma opt_loop_invariants off
+
 void TBoss3VoloptP02::update_back_attack() {
     s32 n;
     s32 i;
@@ -830,7 +859,8 @@ void TBoss3VoloptP02::update_back_attack() {
         if (target != NULL) {
             Vec v = *&target->position;
             subtract_vector(&v, &position);
-            rotation.y = approach_angle_limited(rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) + ANGLE_DEGREES(180), 1382);
+            rotation.y = approach_angle_limited(
+                rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) + ANGLE_DEGREES(180), 1382);
         }
         if (--timer <= 0) {
             this->requested_action = 7;
@@ -925,7 +955,7 @@ void TBoss3VoloptP02::update_pillar_heal_state() {
         if (this->frame >= 38.0f) {
             Vec out;
             push_matrix_from(identity_matrix);
-            Vec v = {-38.0f, 31.0f, 0.0f};
+            Vec v = { -38.0f, 31.0f, 0.0f };
             rotate_matrix_y(0, rotation.y);
             matrix_mult_vec(0, &v, &out);
             vec3_add_to(&out, &position);
@@ -1068,8 +1098,7 @@ void TBoss3VoloptP02::update_death_sequence() {
         spawn_ambient_particles();
         position.y = 0.5319149f * this->frame;
         if (this->frame >= 47.0f) {
-            create_breakup_mdl(breakup_model, &death_breakup_params,
-                               texlist, &body_center, rotation.y);
+            create_breakup_mdl(breakup_model, &death_breakup_params, texlist, &body_center, rotation.y);
             trigger_dell_biter_events(&body_center);
             refresh_lobby_state();
             volopt_death_active = 1;
@@ -1098,6 +1127,7 @@ void TBoss3VoloptP02::update_death_sequence() {
 }
 
 #pragma fp_contract on
+
 void TBoss3VoloptP02::spawn_ambient_particles() {
     Vec pos;
     f32 radius;
@@ -1112,6 +1142,7 @@ void TBoss3VoloptP02::spawn_ambient_particles() {
     }
     play_persistent_sound(0x4003AD21, this, &position, 0, 0);
 }
+
 #pragma fp_contract reset
 
 void TBoss3Volopt::create_cage(u16 target_id) {
@@ -1138,6 +1169,7 @@ void TBoss3VoloptP02::reset_visual_state() {
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
+
 void TBoss3VoloptP02::spawn_breakup_models() {
     Vec pos;
     u32 flags = behavior_flags;
@@ -1145,20 +1177,20 @@ void TBoss3VoloptP02::spawn_breakup_models() {
         behavior_flags = flags | 0x10000;
         render_anim_model_at_pos();
         get_anim_node_position(2, &pos);
-        create_breakup_mdl(breakup_models[0], &part_breakup_params,
-                           texlist, &pos, rotation.y);
+        create_breakup_mdl(breakup_models[0], &part_breakup_params, texlist, &pos, rotation.y);
         get_anim_node_position(18, &pos);
-        create_breakup_mdl(breakup_models[1], &part_breakup_params,
-                           texlist, &pos, rotation.y);
+        create_breakup_mdl(breakup_models[1], &part_breakup_params, texlist, &pos, rotation.y);
         hide_model_nodes(breakup_flags_a);
     }
 }
+
 #pragma pop
 
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
+
 void TBoss3VoloptP02::break_off_part_b() {
     Vec pos;
     u32 flags = behavior_flags;
@@ -1167,18 +1199,19 @@ void TBoss3VoloptP02::break_off_part_b() {
         bodies[1].flags &= ~0x10000001;
         render_anim_model_at_pos();
         get_anim_node_position(50, &pos);
-        create_breakup_mdl(breakup_models[2], &part_breakup_params,
-                           texlist, &pos, rotation.y);
+        create_breakup_mdl(breakup_models[2], &part_breakup_params, texlist, &pos, rotation.y);
         hide_model_nodes(breakup_flags_b);
         play_sound_effect(0x4003A80F, &position, 0, 1);
     }
 }
+
 #pragma pop
 
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
+
 void TBoss3VoloptP02::break_off_part_c() {
     Vec pos;
     u32 flags = behavior_flags;
@@ -1187,12 +1220,12 @@ void TBoss3VoloptP02::break_off_part_c() {
         bodies[2].flags &= ~0x10000001;
         render_anim_model_at_pos();
         get_anim_node_position(34, &pos);
-        create_breakup_mdl(breakup_models[3], &part_breakup_params,
-                           texlist, &pos, rotation.y);
+        create_breakup_mdl(breakup_models[3], &part_breakup_params, texlist, &pos, rotation.y);
         hide_model_nodes(breakup_flags_c);
         play_sound_effect(0x4003A80F, &position, 0, 1);
     }
 }
+
 #pragma pop
 
 void TBoss3VoloptP02::trigger_breakup() {
@@ -1203,8 +1236,7 @@ void TBoss3VoloptP02::trigger_breakup() {
         bodies[3].flags &= ~0x10000001;
         render_anim_model_at_pos();
         get_anim_node_position(41, &pos);
-        create_breakup_mdl(breakup_models[4], &part_breakup_params,
-                           texlist, &body_center, rotation.y);
+        create_breakup_mdl(breakup_models[4], &part_breakup_params, texlist, &body_center, rotation.y);
         hide_model_nodes(breakup_flags_d);
         play_sound_effect(0x4003A80F, &position, 0, 1);
     }
@@ -1255,7 +1287,8 @@ s16 TBoss3VoloptP02::collect_targets_in_front() {
         {
             Vec v = player->body_center;
             subtract_vector(&v, &body_center);
-            if (angle_difference_abs(rotation.y + ANGLE_DEGREES(180), (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) > ANGLE_DEGREES(40)) {
+            if (angle_difference_abs(rotation.y + ANGLE_DEGREES(180), (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) >
+                ANGLE_DEGREES(40)) {
                 continue;
             }
         }
@@ -1287,7 +1320,8 @@ u16 TBoss3VoloptP02::find_facing_player() {
         {
             Vec v = player->body_center;
             subtract_vector(&v, &body_center);
-            d = ABS(angle_difference_abs(rotation.y + ANGLE_DEGREES(180), (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))));
+            d = ABS(
+                angle_difference_abs(rotation.y + ANGLE_DEGREES(180), (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))));
             if (d <= best) {
                 best = d;
                 id = player->get_entity_id();
@@ -1420,7 +1454,8 @@ void TBoss3VoloptP02::collect_targets_in_arc() {
         {
             Vec v = player->body_center;
             subtract_vector(&v, &body_center);
-            if (angle_difference_abs(rotation.y + ANGLE_DEGREES(90), (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) > limit) {
+            if (angle_difference_abs(rotation.y + ANGLE_DEGREES(90), (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) >
+                limit) {
                 continue;
             }
         }
@@ -1456,7 +1491,8 @@ f32 TBoss3VoloptP02::receive_physical_attack(TObjChara *source, f32 damage) {
     return TObjChara::receive_physical_attack(source, damage);
 }
 
-f32 TBoss3VoloptP02::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32, s32) {
+f32 TBoss3VoloptP02::receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32,
+                                           s32) {
     u32 mask = 0x800000;
     s32 i;
     for (i = 0; i < 4; i++) {
@@ -1478,7 +1514,10 @@ void TBoss3VoloptP02::send_random_params() {
     for (i = 0; i < 3; i++) {
         base = TBoss3VoloptP02::get_float_param(4);
         range = TBoss3VoloptP02::get_float_param(5);
-        { f32 r = (1.0f / 32768.0f) * (f32)rand(); msg.delays[i] = (s16)__fmadds(r, range, base); }
+        {
+            f32 r = (1.0f / 32768.0f) * (f32)rand();
+            msg.delays[i] = (s16)__fmadds(r, range, base);
+        }
     }
     msg.send();
 }
@@ -1500,6 +1539,7 @@ void TBoss3VoloptP02::start_ring_attack(f32 extra_radius) {
 }
 
 #pragma fp_contract on
+
 void TBoss3VoloptP02::update_ring_attack() {
     Vec pos;
     Vec out;
@@ -1538,7 +1578,7 @@ void TBoss3VoloptP02::update_ring_attack() {
     case 2: {
         play_persistent_sound(0x4003C616, this, &position, 0, 0);
         push_matrix_from(identity_matrix);
-        Vec v = {38.0f, 31.0f, 0.0f};
+        Vec v = { 38.0f, 31.0f, 0.0f };
         rotate_matrix_y(0, rotation.y);
         matrix_mult_vec(0, &v, &out);
         vec3_add_to(&out, &position);
@@ -1571,7 +1611,7 @@ void TBoss3VoloptP02::update_ring_attack() {
             ring_radius = FUSED_MUL_ADD(25.0f, sin_table_lookup(ring_phase), 75.0f);
         }
         push_matrix_from(identity_matrix);
-        Vec v = {0.0f, 0.0f, 0.0f};
+        Vec v = { 0.0f, 0.0f, 0.0f };
         v.z = ring_radius;
         rotate_matrix_y(0, ring_angle);
         for (i = 0; i < ARRAY_COUNT(ring_positions); i++) {
@@ -1648,6 +1688,7 @@ void TBoss3VoloptP02::update_ring_attack() {
         break;
     }
 }
+
 #pragma fp_contract reset
 
 void TBoss3VoloptP02::spawn_sub_objects() {

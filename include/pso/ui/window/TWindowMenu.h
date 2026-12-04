@@ -64,8 +64,8 @@ struct TWindowMenu : public TWindowAddition {
     s16 marked_row;
     f32 layout_height;
     TWindowMenuRow *rows;
-    WindowScrollBar *scroll_bar;  // the list scroll bar, made on demand by ensure_scroll_bar
-    WindowHeading *heading;  // type-1 heading made by create_titled_window_menu
+    WindowScrollBar *scroll_bar; // the list scroll bar, made on demand by ensure_scroll_bar
+    WindowHeading *heading;      // type-1 heading made by create_titled_window_menu
     void set_active_flag();
     void confirm_selection();
     void select_next_item();

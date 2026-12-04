@@ -89,9 +89,7 @@ TTecJelin::TTecJelin(TObjBase *source, Vec *pos, TargetCursorList *list, s32 lev
     }
 }
 
-TTecJelin::~TTecJelin() {
-
-}
+TTecJelin::~TTecJelin() {}
 
 void TTecJelin::run_task() {
     s32 i;
@@ -113,7 +111,8 @@ void TTecJelin::run_task() {
     }
     queue_destruction();
 }
-void TTecJelin::render() {  }
+
+void TTecJelin::render() {}
 
 void TTecJelin::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
     new TTecJelin(source, pos, target, level);

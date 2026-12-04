@@ -14,6 +14,7 @@ public:
     // Counts 0..3 each frame; packets whose slot matches it are flushed (inferred name).
     u32 frame_slot;
 };
+
 LAYOUT_ASSERT(TGameProtocol_size, sizeof(TGameProtocol) == 0x20);
 
 // The TObject whose children are the game packets TGameProtocol::run_task flushes.

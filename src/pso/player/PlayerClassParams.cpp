@@ -21,14 +21,12 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/object/base/TObjMotion.h"
 
-
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/system/MallocLoadFilePrc.h"
-
 
 extern "C" {
 s8 clamp_class_index(s8 cls);
@@ -45,7 +43,6 @@ extern const TPlyInventoryItem *class_starting_inventory_table[12];
 // Defined after their users, which keeps these 8-byte tables out of .sdata.
 extern const Vec *hospital_position_table_by_episode[];
 extern const Vec *guild_return_position_table_by_episode[];
-
 
 s32 TObjPlayer::get_getup_protection_ticks() {
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
@@ -116,7 +113,7 @@ const TObjMotionAction *TObjPlayer::get_table_entry_by_clamped_index() {
 
 s32 TObjPlayer::get_footstep_floor_index() {
     s32 area;
-    const s32 (*table)[5];
+    const s32(*table)[5];
     area = get_current_floor_area();
     table = player_footstep_floor_table[classify_action_state()];
     if (area == AREA_DARK_FALZ && TBoss4DarkFalz::get_instance_count() == 0) {
@@ -150,16 +147,17 @@ f32 TObjPlayer::get_attack_recovery_count() {
 
 #pragma push
 #pragma scheduling off
+
 f32 TObjPlayer::select_normal_attack_marker() {
-  s16 strike_count;
-  s16 falz_phase;
-  s16 stage_strikes;
-  s32 class_flags;
-  class_flags = get_class_flags();
-  stage_strikes = attack_state.get_hit_count();
-  strike_count = stage_strikes;
-  falz_phase = this->get_falz_phase();
-  return lookup_attack_marker((s32) get_handle_value(), falz_phase, strike_count, class_flags);
+    s16 strike_count;
+    s16 falz_phase;
+    s16 stage_strikes;
+    s32 class_flags;
+    class_flags = get_class_flags();
+    stage_strikes = attack_state.get_hit_count();
+    strike_count = stage_strikes;
+    falz_phase = this->get_falz_phase();
+    return lookup_attack_marker((s32)get_handle_value(), falz_phase, strike_count, class_flags);
 }
 
 #pragma pop
@@ -182,89 +180,53 @@ f32 lookup_attack_marker(s32 handle, s16 falz_phase, s16 strike_count, s32 class
 
 // .data
 PhotonBlastMotionTiming photon_blast_motion_timing_0[19] = {
-    { 20.0f, 22.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 30.0f, 32.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 16.0f, 18.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 31.0f, 33.0f, 46.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 30.0f, 32.0f, 46.0f },
+    { 20.0f, 22.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f },
+    { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f },
+    { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 30.0f, 32.0f, 42.0f },
+    { 28.0f, 30.0f, 42.0f }, { 16.0f, 18.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 31.0f, 33.0f, 46.0f },
+    { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 30.0f, 32.0f, 46.0f },
 };
 PhotonBlastMotionTiming photon_blast_motion_timing_1[19] = {
-    { 24.0f, 26.0f, 40.0f },
-    { 24.0f, 26.0f, 46.0f },
-    { 16.0f, 18.0f, 44.0f },
-    { 28.0f, 30.0f, 45.0f },
-    { 30.0f, 32.0f, 44.0f },
-    { 24.0f, 26.0f, 46.0f },
-    { 30.0f, 32.0f, 43.0f },
-    { 28.0f, 30.0f, 46.0f },
-    { 28.0f, 30.0f, 44.0f },
-    { 20.0f, 22.0f, 44.0f },
-    { 24.0f, 26.0f, 45.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 22.0f, 24.0f, 44.0f },
-    { 24.0f, 26.0f, 40.0f },
-    { 22.0f, 24.0f, 44.0f },
-    { 28.0f, 30.0f, 45.0f },
-    { 24.0f, 26.0f, 46.0f },
-    { 26.0f, 28.0f, 44.0f },
-    { 28.0f, 30.0f, 42.0f },
+    { 24.0f, 26.0f, 40.0f }, { 24.0f, 26.0f, 46.0f }, { 16.0f, 18.0f, 44.0f }, { 28.0f, 30.0f, 45.0f },
+    { 30.0f, 32.0f, 44.0f }, { 24.0f, 26.0f, 46.0f }, { 30.0f, 32.0f, 43.0f }, { 28.0f, 30.0f, 46.0f },
+    { 28.0f, 30.0f, 44.0f }, { 20.0f, 22.0f, 44.0f }, { 24.0f, 26.0f, 45.0f }, { 28.0f, 30.0f, 42.0f },
+    { 22.0f, 24.0f, 44.0f }, { 24.0f, 26.0f, 40.0f }, { 22.0f, 24.0f, 44.0f }, { 28.0f, 30.0f, 45.0f },
+    { 24.0f, 26.0f, 46.0f }, { 26.0f, 28.0f, 44.0f }, { 28.0f, 30.0f, 42.0f },
 };
 PhotonBlastMotionTiming photon_blast_motion_timing_2[19] = {
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 22.0f, 24.0f, 39.0f },
-    { 28.0f, 30.0f, 42.0f },
-    { 22.0f, 24.0f, 39.0f },
-    { 24.0f, 26.0f, 42.0f },
-    { 26.0f, 28.0f, 42.0f },
-    { 26.0f, 28.0f, 42.0f },
-    { 28.0f, 30.0f, 42.0f },
+    { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f },
+    { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f },
+    { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f }, { 28.0f, 30.0f, 42.0f },
+    { 22.0f, 24.0f, 39.0f }, { 28.0f, 30.0f, 42.0f }, { 22.0f, 24.0f, 39.0f }, { 24.0f, 26.0f, 42.0f },
+    { 26.0f, 28.0f, 42.0f }, { 26.0f, 28.0f, 42.0f }, { 28.0f, 30.0f, 42.0f },
 };
 PhotonBlastMotionTiming *photon_blast_motion_timing_tables[6] = {
     photon_blast_motion_timing_0, photon_blast_motion_timing_1, photon_blast_motion_timing_2,
     photon_blast_motion_timing_0, photon_blast_motion_timing_1, photon_blast_motion_timing_1,
 };
 const s32 (*player_footstep_floor_table[3])[5] = {
-    footstep_floor_table_default, footstep_floor_table_cast, footstep_floor_table_racast,
+    footstep_floor_table_default,
+    footstep_floor_table_cast,
+    footstep_floor_table_racast,
 };
 const TObjMotionAction *player_clamped_index_table_pointers[3] = {
-    player_clamped_motion_actions_0, player_clamped_motion_actions_1, player_clamped_motion_actions_2,
+    player_clamped_motion_actions_0,
+    player_clamped_motion_actions_1,
+    player_clamped_motion_actions_2,
 };
 const PlayerAnimTableEntry *player_anim_table_pointers[3] = {
-    player_anim_table_0, player_anim_table_1, player_anim_table_2,
+    player_anim_table_0,
+    player_anim_table_1,
+    player_anim_table_2,
 };
 const PlayerCastMotionRecord *player_cast_motion_record_table[6] = {
     player_cast_motion_records_0, player_cast_motion_records_1, player_cast_motion_records_2,
     player_cast_motion_records_3, player_cast_motion_records_1, player_cast_motion_records_1,
 };
 const TPlyInventoryItem *class_starting_inventory_table[12] = {
-    humar_starting_inventory, hunewearl_starting_inventory, hucast_starting_inventory, ramar_starting_inventory,
-    racast_starting_inventory, racaseal_starting_inventory, fomarl_starting_inventory, fonewm_starting_inventory,
-    fonewearl_starting_inventory, hucaseal_starting_inventory, fomar_starting_inventory, ramarl_starting_inventory,
+    humar_starting_inventory,     hunewearl_starting_inventory, hucast_starting_inventory, ramar_starting_inventory,
+    racast_starting_inventory,    racaseal_starting_inventory,  fomarl_starting_inventory, fonewm_starting_inventory,
+    fonewearl_starting_inventory, hucaseal_starting_inventory,  fomar_starting_inventory,  ramarl_starting_inventory,
 };
 
 s32 get_class_max_exp(TObjPlayer *player) {
@@ -276,17 +238,21 @@ s32 TObjPlayer::get_current_state_field(s8 cls, s32 lvl) {
 }
 
 s32 TObjPlayer::get_class_state_field(s32 lvl) {
-    return TObjPlayer::get_current_state_field(get_class_index(), lvl); }
+    return TObjPlayer::get_current_state_field(get_class_index(), lvl);
+}
 
 PlayerLevelTableRow *get_ply_level_table_row(s8 cls, s32 level) {
     PlayerLevelTableRow **table = *ply_level_table;
     return &table[clamp_class_index(cls)][TObjPlayer::clamp_index_to_max(level)];
 }
 
-void free_ply_level_tbl() { TLobby::free_nodes_with_id(ply_level_table); }
+void free_ply_level_tbl() {
+    TLobby::free_nodes_with_id(ply_level_table);
+}
 
-void load_ply_level_tbl(void) { ply_level_table = (PlayerLevelTableRow ***)load_encrypted_archive_data("PlyLevelTbl.cpt"); }
-
+void load_ply_level_tbl(void) {
+    ply_level_table = (PlayerLevelTableRow ***)load_encrypted_archive_data("PlyLevelTbl.cpt");
+}
 
 AttackParams *get_class_attack_template(TObjPlayer *player) {
     return &((AttackParams *)class_attack_template_table)[static_cast<s8>(player->get_class_index())];
@@ -305,7 +271,7 @@ const player_stats *get_class_stat_caps(s8 cls) {
 }
 
 player_stats *TObjPlayer::get_class_stat_entry() {
-    return (player_stats*)&player_class_stat_caps[(s8)get_class_index()];
+    return (player_stats *)&player_class_stat_caps[(s8)get_class_index()];
 }
 
 f32 TObjPlayer::get_tp_class_factor() {
@@ -319,35 +285,59 @@ f32 TObjPlayer::get_class_hp_factor() {
     return player_profession_stat_factors[get_clamped_index()].hp;
 }
 
-int TObjPlayer::get_floor_surface_type() { return contact_surface.get_contact_surface_type(); }
-s32 TObjPlayer::get_falz_phase() { return attack_state.get_begun_stage(); }
+int TObjPlayer::get_floor_surface_type() {
+    return contact_surface.get_contact_surface_type();
+}
 
-int TBoss4DarkFalz::get_instance_count() {  return dark_falz_form_index; }
+s32 TObjPlayer::get_falz_phase() {
+    return attack_state.get_begun_stage();
+}
 
-s32 PlayerAttackController::get_begun_stage() { return begun_stage; }
+int TBoss4DarkFalz::get_instance_count() {
+    return dark_falz_form_index;
+}
+
+s32 PlayerAttackController::get_begun_stage() {
+    return begun_stage;
+}
 
 const Vec *hospital_position_table_by_episode[EPISODE_COUNT] = {
-    hospital_positions_ep1, hospital_positions_ep2,
+    hospital_positions_ep1,
+    hospital_positions_ep2,
 };
 const Vec *guild_return_position_table_by_episode[EPISODE_COUNT] = {
-    guild_return_positions_ep1, guild_return_positions_ep2,
+    guild_return_positions_ep1,
+    guild_return_positions_ep2,
 };
 
 // Highest technique level per class (12 classes x 19 techniques, 0xFF = not learnable), read by
 // get_class_technique_cap.
-static const u8 humar_technique_caps[20] = { 14, 14, 14, 14, 14, 14, 14, 14, 14, 0xFF, 0xFF, 14, 14, 0xFF, 14, 14, 4, 0xFF, 0xFF, 0 };
-static const u8 hunewearl_technique_caps[20] = { 19, 19, 19, 19, 19, 19, 19, 19, 19, 0xFF, 19, 19, 19, 19, 19, 19, 6, 0xFF, 0xFF, 0 };
-static const u8 hucast_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
-static const u8 ramar_technique_caps[20] = { 14, 14, 14, 14, 14, 14, 14, 14, 14, 0xFF, 14, 0xFF, 0xFF, 14, 14, 14, 4, 0xFF, 0xFF, 0 };
-static const u8 racast_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
-static const u8 racaseal_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
-static const u8 fomarl_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 6, 29, 29, 0 };
-static const u8 fonewm_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 6, 29, 29, 0 };
-static const u8 fonewearl_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 6, 29, 29, 0 };
-static const u8 hucaseal_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
-static const u8 fomar_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 6, 29, 29, 0 };
-static const u8 ramarl_technique_caps[20] = { 19, 19, 19, 19, 19, 19, 19, 19, 19, 0xFF, 19, 19, 19, 19, 19, 19, 6, 0xFF, 0xFF, 0 };
+static const u8 humar_technique_caps[20] = { 14,   14, 14, 14,   14, 14, 14, 14,   14,   0xFF,
+                                             0xFF, 14, 14, 0xFF, 14, 14, 4,  0xFF, 0xFF, 0 };
+static const u8 hunewearl_technique_caps[20] = { 19, 19, 19, 19, 19, 19, 19, 19,   19,   0xFF,
+                                                 19, 19, 19, 19, 19, 19, 6,  0xFF, 0xFF, 0 };
+static const u8 hucast_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                                              0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
+static const u8 ramar_technique_caps[20] = { 14, 14,   14,   14, 14, 14, 14, 14,   14,   0xFF,
+                                             14, 0xFF, 0xFF, 14, 14, 14, 4,  0xFF, 0xFF, 0 };
+static const u8 racast_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                                              0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
+static const u8 racaseal_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                                                0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
+static const u8 fomarl_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+                                              29, 29, 29, 29, 29, 29, 6,  29, 29, 0 };
+static const u8 fonewm_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+                                              29, 29, 29, 29, 29, 29, 6,  29, 29, 0 };
+static const u8 fonewearl_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+                                                 29, 29, 29, 29, 29, 29, 6,  29, 29, 0 };
+static const u8 hucaseal_technique_caps[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+                                                0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 };
+static const u8 fomar_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29, 29,
+                                             29, 29, 29, 29, 29, 29, 6,  29, 29, 0 };
+static const u8 ramarl_technique_caps[20] = { 19, 19, 19, 19, 19, 19, 19, 19,   19,   0xFF,
+                                              19, 19, 19, 19, 19, 19, 6,  0xFF, 0xFF, 0 };
 const u8 *class_technique_cap_table[12] = {
-    humar_technique_caps, hunewearl_technique_caps, hucast_technique_caps, ramar_technique_caps, racast_technique_caps, racaseal_technique_caps,
-    fomarl_technique_caps, fonewm_technique_caps, fonewearl_technique_caps, hucaseal_technique_caps, fomar_technique_caps, ramarl_technique_caps,
+    humar_technique_caps,     hunewearl_technique_caps, hucast_technique_caps, ramar_technique_caps,
+    racast_technique_caps,    racaseal_technique_caps,  fomarl_technique_caps, fonewm_technique_caps,
+    fonewearl_technique_caps, hucaseal_technique_caps,  fomar_technique_caps,  ramarl_technique_caps,
 };

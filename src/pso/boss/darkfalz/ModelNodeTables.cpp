@@ -59,5 +59,5 @@ void ModelNodeTables::scroll_strips() {
 }
 
 s32 TBoss4DarkFalz::has_instance() {
-    return (u8)((u8) (dark_falz_controller_instance != 0));
+    return (u8)((u8)(dark_falz_controller_instance != 0));
 }

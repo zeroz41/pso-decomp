@@ -15,8 +15,7 @@ struct CollisionBody;
 
 struct TBoss4DarkFalz;
 
-struct TBoss4Type1 : public TObjEnemy
-{
+struct TBoss4Type1 : public TObjEnemy {
     TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data);
     virtual ~TBoss4Type1();
     virtual void run_task();
@@ -83,38 +82,38 @@ struct TBoss4Type1 : public TObjEnemy
 
     // Field names inferred from their uses in TBoss4Type1.cpp; the twin TBoss4Type2 corroborates
     // owner/archive/collision_body_parts, grid_*, hit, half_hp, hit_flash, hp_ratio and anim*.
-    s32 state;                    // row of the boss4_type1_states state table (set_state)
+    s32 state; // row of the boss4_type1_states state table (set_state)
     ModelNodeTables model_nodes;
-    TBoss4DarkFalz *owner;        // params[0], the Dark Falz that spawns it; run_task waits on it
+    TBoss4DarkFalz *owner; // params[0], the Dark Falz that spawns it; run_task waits on it
     BmlResource *archive;
     CollisionBody *collision_body_parts; // init_collision_body_parts(boss4_type1_collision_body_desc, 3)
-    s32 state_timer;              // frames left in the current state
-    f32 move_ratio;               // calc_wave_offset of the move progress, 0 at prev_slot
-    s32 slot;                     // one of the four stand positions (boss4_type2_motion_vec_table)
+    s32 state_timer;                     // frames left in the current state
+    f32 move_ratio;                      // calc_wave_offset of the move progress, 0 at prev_slot
+    s32 slot;                            // one of the four stand positions (boss4_type2_motion_vec_table)
     s32 prev_slot;
-    s32 turn;                     // 0..2: quarter turn left, none, right (calc_slot_angle)
+    s32 turn; // 0..2: quarter turn left, none, right (calc_slot_angle)
     s32 prev_turn;
-    s32 grid_x;                   // set_map_position: grid cell x
-    s32 grid_z;                   // set_map_position: grid cell z
-    Vec grid_target;              // calc_target_position; Ra Barta / Ra Foie aim here
-    s32 uro_limit;                // shared boss param 0x39 +0x18, clamped to 1..6
-    s32 uro_count;                // Uros spawned in the current HAKILOOP
-    s32 move_frames;              // boss param move_seconds (1..60, else 25) times 30
-    s32 collider_count;           // boss4_type1_xz_offset_table rows pushing players out
-    s32 hit;                      // set by run_hit_reaction, cleared once drawn
-    s32 half_hp;                  // half the starting hp
+    s32 grid_x;         // set_map_position: grid cell x
+    s32 grid_z;         // set_map_position: grid cell z
+    Vec grid_target;    // calc_target_position; Ra Barta / Ra Foie aim here
+    s32 uro_limit;      // shared boss param 0x39 +0x18, clamped to 1..6
+    s32 uro_count;      // Uros spawned in the current HAKILOOP
+    s32 move_frames;    // boss param move_seconds (1..60, else 25) times 30
+    s32 collider_count; // boss4_type1_xz_offset_table rows pushing players out
+    s32 hit;            // set by run_hit_reaction, cleared once drawn
+    s32 half_hp;        // half the starting hp
     f32 hit_flash;
-    f32 hp_ratio;                 // run_task: hp / referenceHp
-    s32 anim;                     // row of boss4_type1_motion_states
+    f32 hp_ratio; // run_task: hp / referenceHp
+    s32 anim;     // row of boss4_type1_motion_states
     f32 anim_frame;
     f32 anim_speed;
     s32 anim_mode;
     s32 anim_looped;
-    TParticleCtrl *parts[13];     // particle effects, released by the dt
+    TParticleCtrl *parts[13]; // particle effects, released by the dt
     ModelNodePositionCapture *node_captures[3];
-    Vec node_positions[3][2];     // node_captures' captured node positions
+    Vec node_positions[3][2]; // node_captures' captured node positions
     ModelNodePositionCapture *core_capture;
-    Vec core_positions[2];        // core_capture's captured node positions
+    Vec core_positions[2]; // core_capture's captured node positions
     static const char *name;
 };
 
@@ -131,7 +130,10 @@ extern s32 boss4_type1_model_ids[];
 
 // One row of boss4_type1_motion_states: the playback kind (update_boss4_phase_timer: 0 loop,
 // 1 hold, 2 chain to next), the row it chains to and the motion of each of the six body parts.
-struct TBoss4Type1Motion { s32 kind, next, motions[6]; };
+struct TBoss4Type1Motion {
+    s32 kind, next, motions[6];
+};
+
 // One state of the first-form controller.
 struct TBoss4Type1State {
     const char *name;
@@ -140,7 +142,10 @@ struct TBoss4Type1State {
     void (TBoss4Type1::*update_idle)();
     void (TBoss4Type1::*update)();
 };
-struct TBoss4Type1XZ { f32 x, z; };
+
+struct TBoss4Type1XZ {
+    f32 x, z;
+};
 
 class TObject;
 

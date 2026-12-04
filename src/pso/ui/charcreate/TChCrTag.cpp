@@ -66,7 +66,11 @@ void TChCrTag::run_task() {
         break;
     }
 }
-#pragma pop
-void TChCrTag::render() {  }
 
-s32 TChCrTag::is_selected() { return 0; }
+#pragma pop
+
+void TChCrTag::render() {}
+
+s32 TChCrTag::is_selected() {
+    return 0;
+}

@@ -14,14 +14,14 @@ struct TObjButterflyLobby : public TObjBase {
     // 0 hidden while a lobby event runs, 2 growing back, 3 shown, 1 shrinking away.
     s32 appear_state;
     f32 appear_scale;
-    Vec hover_origin;  // its start position; y is the height it bobs around
+    Vec hover_origin; // its start position; y is the height it bobs around
     Vec velocity;
     f32 animation_frame;
     f32 animation_speed;
-    f32 lift;  // vertical push toward the bobbing height
+    f32 lift; // vertical push toward the bobbing height
     s16 state_timer;
     s16 bob_phase;
-    u8 flight_state;  // 0 hovering, 1 drifting, 2 turning
+    u8 flight_state; // 0 hovering, 1 drifting, 2 turning
     u8 rising;
     u8 turn_dir;
     NJS_OBJECT *lobby_model;

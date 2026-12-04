@@ -211,5 +211,6 @@ void TShopItemTecSequence::select_and_advance(TShopWindowBase *window) {
     }
 }
 
-int get_shop_tool_stock_count(int slot) { return shop_tool_stock_counts[slot]; }
-
+int get_shop_tool_stock_count(int slot) {
+    return shop_tool_stock_counts[slot];
+}

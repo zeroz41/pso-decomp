@@ -32,8 +32,10 @@
 
 __declspec(section ".data") const char *fs_obj_ex_doa01_model_names[2] = { "fs_obj_ex_doa01.gj", NULL };
 __declspec(section ".data") const char *fs_obj_ex_doa01_motion_names[2] = { "fs_obj_ex_doa01.njm", NULL };
-BmlResourceDescriptor doa_ex01_resource_descriptor = { "fs_obj_ex_doa01.bml", fs_obj_ex_doa01_model_names, fs_obj_ex_doa01_motion_names, 1, 1 };
-CollisionBody doa_ex01_collision_body_parts = {{0.0f, 20.0f, -5.0f}, 10.0f, 20.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
+BmlResourceDescriptor doa_ex01_resource_descriptor = { "fs_obj_ex_doa01.bml", fs_obj_ex_doa01_model_names,
+                                                       fs_obj_ex_doa01_motion_names, 1, 1 };
+CollisionBody doa_ex01_collision_body_parts = { { 0.0f, 20.0f, -5.0f }, 10.0f, 20.0f, 1, 0x10003,
+                                                { 0.0f, 0.0f, 0.0f },   0.0f };
 const char *doa_ex01_name = "TObjDoaEx01";
 
 BmlResource *doa_ex01_resource_bundle;
@@ -104,7 +106,8 @@ void TObjDoaEx01::draw_model() {
         rotate_matrix_y(0, (this->rotation.y));
         animation_frame = this->animation_frame;
         if (animation_frame > 0.0f) {
-            draw_ginja_model_with_motion(get_bml_model(doa_ex01_resource_bundle, 0), get_bml_motion(doa_ex01_resource_bundle, 0), animation_frame);
+            draw_ginja_model_with_motion(get_bml_model(doa_ex01_resource_bundle, 0),
+                                         get_bml_motion(doa_ex01_resource_bundle, 0), animation_frame);
         } else {
             this->draw_object_tree(model);
         }
@@ -244,11 +247,12 @@ void TObjDoaEx01::update_open() {
 #pragma opt_propagation off
 
 void TObjDoaEx01::update_closing() {
-    this->animation_frame = (f32) (this->animation_frame - this->animation_step);
+    this->animation_frame = (f32)(this->animation_frame - this->animation_step);
     if (this->animation_frame < 0.0f) {
         this->animation_frame = 0.0f;
         this->object_state = 0;
         clear_player_status_flag(0, 8);
     }
 }
+
 #pragma pop

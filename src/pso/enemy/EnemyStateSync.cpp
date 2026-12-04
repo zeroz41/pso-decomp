@@ -153,7 +153,10 @@ void unload_floor_resources(s32 area) {
     s32 i;
     if (p != 0) {
         n = 0;
-        while (p->unload != 0) { p++; n++; }
+        while (p->unload != 0) {
+            p++;
+            n++;
+        }
         for (i = 0; i < n; i++) {
             void (*fn)() = p[-1].unload;
             p--;
@@ -169,7 +172,10 @@ f32 get_challenge_exp_multiplier(void) {
 f32 get_challenge4p_exp_multiplier(void) {
     return challenge4p_mode_state.exp_multiplier;
 }
-int get_attack_credit_slot_count(TObjEnemy *) { return 4; }
+
+int get_attack_credit_slot_count(TObjEnemy *) {
+    return 4;
+}
 
 void init_6x0A_enemy_state_packet(G_UpdateEnemyState_6x0A *packet) {
     packet->header.subcommand = 0x0A;
@@ -202,6 +208,7 @@ void G_SetEnemyLowGameFlagsUltimate_6x9C::bswap() {
     ((G_ClientIDHeader *)&header)->bswap();
     bswap_32((u32 *)&status_effect_flags);
 }
+
 extern "C" {
 
 FloorResourceCallbacks floor_resource_callbacks_selector_00[43] = {
@@ -600,7 +607,7 @@ FloorResourceCallbacks floor_resource_callbacks_selector_30[4] = {
     { 0, 0 },
 };
 
-FloorResourceCallbacks* floor_resource_callback_tables[AREA_COUNT] = {
+FloorResourceCallbacks *floor_resource_callback_tables[AREA_COUNT] = {
     floor_resource_callbacks_selector_00,
     floor_resource_callbacks_selector_01,
     floor_resource_callbacks_selector_02,

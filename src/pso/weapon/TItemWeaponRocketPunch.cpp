@@ -38,9 +38,7 @@ void rocket_punch_return_timer(TObject *weapon) {
     }
 }
 
-TItemShootRocketPunch::~TItemShootRocketPunch() {
-
-}
+TItemShootRocketPunch::~TItemShootRocketPunch() {}
 
 TItem *TItemWeaponRocketPunch::create(u8 *item) {
     if (item != NULL) {
@@ -65,9 +63,7 @@ TItemWeaponRocketPunch::TItemWeaponRocketPunch(TObject *parent, u8 *item) : TIte
     punch_flags.reset();
 }
 
-TItemWeaponRocketPunch::~TItemWeaponRocketPunch() {
-
-}
+TItemWeaponRocketPunch::~TItemWeaponRocketPunch() {}
 
 void TItemWeaponRocketPunch::draw_held_model() {
     NJS_OBJECT *saved_model = item_model;
@@ -103,7 +99,8 @@ void TItemWeaponRocketPunch::emit_marker_effects() {
     PlayerAttackController *attack_state;
     s32 burst_count;
     TObjPlayer *player = owner;
-    if (player == NULL) return;
+    if (player == NULL)
+        return;
     attack_state = &player->attack_state;
     if (attack_state->get_burst_count() == 0) {
         burst_count = 0;
@@ -144,7 +141,7 @@ TItemShootRocketPunch::TItemShootRocketPunch(TItemWeaponRocketPunch *owner, cons
     set_render_model(owner->get_shot_model(), (NJS_TEXLIST *)owner->get_texlist());
 }
 
-void TItemShootRocketPunch::hook() {  }
+void TItemShootRocketPunch::hook() {}
 
 void TItemShootRocketPunch::render() {
     if (TItemShootModel::is_owner_alive() && (this->model != NULL) && (this->texture_list != NULL)) {

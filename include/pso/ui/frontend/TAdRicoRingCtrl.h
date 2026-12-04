@@ -6,6 +6,7 @@
 
 class TAdRicoRing;
 struct BmlResourceDescriptor;
+
 struct TAdRicoRingCtrl : public TObject {
     static BmlResourceDescriptor resource_descriptor;
     static const char *class_name;
@@ -23,6 +24,7 @@ struct TAdRicoRingCtrl : public TObject {
     f32 fade;
     f32 fade_step;
 };
+
 LAYOUT_ASSERT(TAdRicoRingCtrl_size, sizeof(TAdRicoRingCtrl) == 0x2C);
 LAYOUT_ASSERT(TAdRicoRingCtrl_rings_offset, offsetof(TAdRicoRingCtrl, rings) == 0x1C);
 LAYOUT_ASSERT(TAdRicoRingCtrl_fade_offset, offsetof(TAdRicoRingCtrl, fade) == 0x24);

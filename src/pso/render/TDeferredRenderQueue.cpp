@@ -8,11 +8,17 @@
 
 TDeferredRenderQueue *TDeferredRenderQueue::instance;
 
-s32 TDeferredRenderQueue::is_rendering() { return rendering; }
+s32 TDeferredRenderQueue::is_rendering() {
+    return rendering;
+}
 
-void clear_deferred_render_queue_on_floor_load(void) { TDeferredRenderQueue::instance = NULL; }
+void clear_deferred_render_queue_on_floor_load(void) {
+    TDeferredRenderQueue::instance = NULL;
+}
 
-void clear_deferred_render_queue_on_floor_free(void) { TDeferredRenderQueue::instance = NULL; }
+void clear_deferred_render_queue_on_floor_free(void) {
+    TDeferredRenderQueue::instance = NULL;
+}
 
 TDeferredRenderQueue::TDeferredRenderQueue(TObject *parent) : TObject(parent) {
     s32 i;

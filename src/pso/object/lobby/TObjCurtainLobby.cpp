@@ -15,7 +15,9 @@
 
 __declspec(section ".sdata") const char *bm_obj_lobby_curtain_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_obj_lobby_curtain_model_names[2] = { "lobby_kouhaku_hashira.gj", NULL };
-BmlResourceDescriptor bm_obj_lobby_curtain_resource_descriptor = { "bm_obj_lobby_curtain.bml", bm_obj_lobby_curtain_model_names, bm_obj_lobby_curtain_motion_names, 1, 0 };
+BmlResourceDescriptor bm_obj_lobby_curtain_resource_descriptor = { "bm_obj_lobby_curtain.bml",
+                                                                   bm_obj_lobby_curtain_model_names,
+                                                                   bm_obj_lobby_curtain_motion_names, 1, 0 };
 const char *obj_curtain_lobby_class_name = "TObjCurtainLobby";
 BmlResource *TObjCurtainLobby::model_resource;
 NJS_TEXLIST *TObjCurtainLobby::lobby_texlist;

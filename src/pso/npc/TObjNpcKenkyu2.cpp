@@ -43,7 +43,8 @@ void *TObjNpcKenkyu2::create(EnemyPlacement *set_data) {
 }
 
 __declspec(section ".data") const char *bm_npc_kenkyu2_model_names[2] = { "kenkyu2_body.nj", NULL };
-BmlResourceDescriptor TObjNpcKenkyu2::resource_descriptor = { "bm_npc_kenkyu2.bml", bm_npc_kenkyu2_model_names, bm_npc_kenkyu2_motion_names, 1, 0 };
+BmlResourceDescriptor TObjNpcKenkyu2::resource_descriptor = { "bm_npc_kenkyu2.bml", bm_npc_kenkyu2_model_names,
+                                                              bm_npc_kenkyu2_motion_names, 1, 0 };
 __declspec(section ".sdata") const char *bm_npc_kenkyu2_motion_names[1] = { NULL };
 
 const char *TObjNpcKenkyu2::name = "TObjNpcKenkyu2";

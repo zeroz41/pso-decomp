@@ -26,7 +26,7 @@ public:
     static void free_statics();
     static void load_assets();
 
-    NJS_ARGB glow_color;  // the constant material while up
+    NJS_ARGB glow_color; // the constant material while up
     s32 glow_rising;
 };
 

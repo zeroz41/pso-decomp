@@ -10,15 +10,14 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/vector.h"
 
-
 // The level table, hit-check arguments and class strings occupy consecutive .rodata.
 extern const Boss7PhotonLevel boss7_photon_bullet_level_table[3] = {
-    {3, 1, 0x3000, 3.5f},
-    {5, 1, 0x2000, 5.0f},
-    {5, 1, 0x4000, 5.0f},
+    { 3, 1, 0x3000, 3.5f },
+    { 5, 1, 0x2000, 5.0f },
+    { 5, 1, 0x4000, 5.0f },
 };
-extern const DirectAttackPayload boss7_photon_bullet_attack[1] = {{0, 3.0f}};
-extern const AreaAttackContact boss7_photon_bullet_hit_args = {3.0f, 1};
+extern const DirectAttackPayload boss7_photon_bullet_attack[1] = { { 0, 3.0f } };
+extern const AreaAttackContact boss7_photon_bullet_hit_args = { 3.0f, 1 };
 const char *TBoss7PhotonPad::name = "TBoss7PhotonPad";
 const char *TBoss7PhotonBullet::name = "TBoss7PhotonBullet";
 
@@ -43,7 +42,9 @@ void TBoss7PhotonPad::run_task() {
             new TBoss7PhotonBullet(m_up, boss, origin, &pos, 1.5f * boss7_photon_bullet_level_table[level].speed);
         }
         timer = boss7_photon_bullet_level_table[level].interval;
-        rotate_xz_pair_by_angle(&pos.x, &pos.z, (s32)(boss7_photon_bullet_level_table[level].spread / boss7_photon_bullet_level_table[level].shots));
+        rotate_xz_pair_by_angle(
+            &pos.x, &pos.z,
+            (s32)(boss7_photon_bullet_level_table[level].spread / boss7_photon_bullet_level_table[level].shots));
         shots--;
         if (shots == 0) {
             queue_destruction();
@@ -51,7 +52,7 @@ void TBoss7PhotonPad::run_task() {
     }
 }
 
-void TBoss7PhotonPad::render() {  }
+void TBoss7PhotonPad::render() {}
 
 TBoss7PhotonBullet::TBoss7PhotonBullet(TObject *parent, TObjBase *owner, const Vec *origin, const Vec *aim, f32 scale)
     : TAttackCollider(parent, owner) {

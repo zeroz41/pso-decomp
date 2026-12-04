@@ -55,8 +55,6 @@
 #include "pso/system/ByteBlocks.h"
 #include "pso/map/Episode.h"
 
-
-
 extern const char area_dialogue_file_city_off_j[] = "map_city_off_j.bin";
 extern const char area_dialogue_file_city_on_j[] = "map_city_on_j.bin";
 extern const char area_dialogue_file_forest_j[] = "map_forest_j.bin";
@@ -322,18 +320,16 @@ extern const char *obj_item_ok_window_class_name;
 extern const char obj_item_ok_window_text_format[];
 
 ItemNameEntry item_name_table_a[] = {
-    {0x165, 0x70}, {0x166, 0x71}, {0x167, 0x72}, {0x168, 0x73}, {0x169, 0x74},
-    {0x16A, 0x75}, {0x16B, 0x76}, {0x16C, 0x77}, {0x16D, 0x78}, {0x16E, 0x79},
-    {0x16F, 0x7A}, {0x170, 0x7B}, {0x171, 0x7C}, {0x172, 0x7D}, {-1, -1},
+    { 0x165, 0x70 }, { 0x166, 0x71 }, { 0x167, 0x72 }, { 0x168, 0x73 }, { 0x169, 0x74 },
+    { 0x16A, 0x75 }, { 0x16B, 0x76 }, { 0x16C, 0x77 }, { 0x16D, 0x78 }, { 0x16E, 0x79 },
+    { 0x16F, 0x7A }, { 0x170, 0x7B }, { 0x171, 0x7C }, { 0x172, 0x7D }, { -1, -1 },
 };
 
 ItemNameEntry item_name_table_b[] = {
-    {0x173, 0x7E}, {0x174, 0x7F}, {0x175, 0x80}, {0x176, 0x81}, {0x177, 0x82},
-    {0x178, 0x83}, {0x179, 0x84}, {0x17A, 0x85}, {0x17B, 0x86}, {0x17C, 0x87},
-    {0x17D, 0x88}, {0x1C7, 0xA5}, {0x1C8, 0xA6}, {0x1C9, 0xA7}, {0x1CA, 0xA8},
-    {0x1CB, 0xA9}, {-1, -1},
+    { 0x173, 0x7E }, { 0x174, 0x7F }, { 0x175, 0x80 }, { 0x176, 0x81 }, { 0x177, 0x82 }, { 0x178, 0x83 },
+    { 0x179, 0x84 }, { 0x17A, 0x85 }, { 0x17B, 0x86 }, { 0x17C, 0x87 }, { 0x17D, 0x88 }, { 0x1C7, 0xA5 },
+    { 0x1C8, 0xA6 }, { 0x1C9, 0xA7 }, { 0x1CA, 0xA8 }, { 0x1CB, 0xA9 }, { -1, -1 },
 };
-
 
 TQuestManager *quest_mission_manager;
 TQuestManager *quest_area_manager;
@@ -344,15 +340,25 @@ QuestBoardHandler quest_board_handlers[6];
 s32 quest_thread_floor_handler_ids[FLOOR_COUNT];
 char entered_item_name[16];
 
-char *get_offline_quest_filename() { return offline_quest_filename_buffer_a; }
+char *get_offline_quest_filename() {
+    return offline_quest_filename_buffer_a;
+}
 
-u8 *TQuestListOnline::get_quest_data() { return online_quest_bin_data; }
+u8 *TQuestListOnline::get_quest_data() {
+    return online_quest_bin_data;
+}
 
-int TQuestListOnline::get_quest_size() { return quest_bin_decompressed_size; }
+int TQuestListOnline::get_quest_size() {
+    return quest_bin_decompressed_size;
+}
 
-u32 TQuestListVM::get_quest_size() { return decompression_capacity; }
+u32 TQuestListVM::get_quest_size() {
+    return decompression_capacity;
+}
 
-void TWindowKeyBoardBase::clear_flag60_bit1() { state_flags &= 0xfffe; }
+void TWindowKeyBoardBase::clear_flag60_bit1() {
+    state_flags &= 0xfffe;
+}
 
 void TKeyBoardControl::clear_keyboard_flag60_bit1() {
     TWindowKeyBoardBase *composer = m_base;
@@ -361,11 +367,17 @@ void TKeyBoardControl::clear_keyboard_flag60_bit1() {
     }
 }
 
-void TQuestThread::queue_destruction(TObject *obj) { obj->queue_destruction(); }
+void TQuestThread::queue_destruction(TObject *obj) {
+    obj->queue_destruction();
+}
 
-void TObjItemNameSelect::set_selection_index(int index) { item_name_selection_index = index; }
+void TObjItemNameSelect::set_selection_index(int index) {
+    item_name_selection_index = index;
+}
 
-void TWindowMenu::set_status_flag_80() { menu_flags |= 0x80; }
+void TWindowMenu::set_status_flag_80() {
+    menu_flags |= 0x80;
+}
 
 TQuestManager::TQuestManager(TObject *parent, const char *filename) : TObject(parent) {
     s32 size;
@@ -460,17 +472,64 @@ void load_area_dialogue_script() {
     s32 bank;
 
     switch (get_current_floor_area()) {
-    case AREA_PIONEER2_EP1: if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) { bank = 0; } else { bank = 1; } break;
-    case AREA_FOREST1: case AREA_FOREST2: bank = 2; break;
-    case AREA_CAVE1: case AREA_CAVE2: case AREA_CAVE3: bank = 3; break;
-    case AREA_MINE1: case AREA_MINE2: case AREA_VOL_OPT: bank = 4; break;
-    case AREA_RUINS1: case AREA_RUINS2: case AREA_RUINS3: bank = 5; break;
-    case AREA_PIONEER2_EP2: if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) { bank = 6; } else { bank = 7; } break;
-    case AREA_VR_TEMPLE_ALPHA: case AREA_VR_TEMPLE_BETA: case AREA_BARBA_RAY: bank = 8; break;
-    case AREA_VR_SPACESHIP_ALPHA: case AREA_VR_SPACESHIP_BETA: case AREA_GOL_DRAGON: bank = 9; break;
-    case AREA_CENTRAL_CONTROL_AREA: case AREA_JUNGLE_NORTH: case AREA_JUNGLE_EAST: case AREA_MOUNTAIN: case AREA_SEASIDE: case AREA_GAL_GRYPHON: bank = 10; break;
-    case AREA_SEABED_UPPER: case AREA_SEABED_LOWER: case AREA_OLGA_FLOW: bank = 11; break;
-    default: return;
+    case AREA_PIONEER2_EP1:
+        if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
+            bank = 0;
+        } else {
+            bank = 1;
+        }
+        break;
+    case AREA_FOREST1:
+    case AREA_FOREST2:
+        bank = 2;
+        break;
+    case AREA_CAVE1:
+    case AREA_CAVE2:
+    case AREA_CAVE3:
+        bank = 3;
+        break;
+    case AREA_MINE1:
+    case AREA_MINE2:
+    case AREA_VOL_OPT:
+        bank = 4;
+        break;
+    case AREA_RUINS1:
+    case AREA_RUINS2:
+    case AREA_RUINS3:
+        bank = 5;
+        break;
+    case AREA_PIONEER2_EP2:
+        if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
+            bank = 6;
+        } else {
+            bank = 7;
+        }
+        break;
+    case AREA_VR_TEMPLE_ALPHA:
+    case AREA_VR_TEMPLE_BETA:
+    case AREA_BARBA_RAY:
+        bank = 8;
+        break;
+    case AREA_VR_SPACESHIP_ALPHA:
+    case AREA_VR_SPACESHIP_BETA:
+    case AREA_GOL_DRAGON:
+        bank = 9;
+        break;
+    case AREA_CENTRAL_CONTROL_AREA:
+    case AREA_JUNGLE_NORTH:
+    case AREA_JUNGLE_EAST:
+    case AREA_MOUNTAIN:
+    case AREA_SEASIDE:
+    case AREA_GAL_GRYPHON:
+        bank = 10;
+        break;
+    case AREA_SEABED_UPPER:
+    case AREA_SEABED_LOWER:
+    case AREA_OLGA_FLOW:
+        bank = 11;
+        break;
+    default:
+        return;
     }
     if (enable_v2_features == 1 && game_difficulty_selection == 3) {
         new TQuestManager(tl_04, area_dialogue_ultimate_script_files[current_language][bank], 1);
@@ -518,7 +577,6 @@ const char *obj_item_name_select_class_name = "TObjItemNameSelect";
 const char *obj_item_ok_window_class_name = "TObjItemOKWindow";
 __declspec(section ".rodata") extern const char obj_item_ok_window_text_format[] = "%s %s";
 
-
 const char *TQuestThread::get_quest_name() {
     if (quest_mission_manager != NULL) {
         return quest_mission_manager->script->name;
@@ -554,7 +612,9 @@ void TQuestThread::clear_all_floor_handlers() {
     }
 }
 
-void clear_quest_floor_handlers(void) { TQuestThread::clear_all_floor_handlers(); }
+void clear_quest_floor_handlers(void) {
+    TQuestThread::clear_all_floor_handlers();
+}
 
 void TQuestThread::set_floor_handler(s32 floor, s32 label) {
     if (floor < 0 || floor > FLOOR_COUNT - 1) {
@@ -697,8 +757,7 @@ void TQuestThread::run_task() {
             ctx.registers[ctx.result_register].i = item;
             ctx.pack_select_help_window->set_displayed_item_by_id(item);
         }
-        if (ctx.pack_select_window->is_decided() ||
-            ctx.pack_select_window->is_cancelled()) {
+        if (ctx.pack_select_window->is_decided() || ctx.pack_select_window->is_cancelled()) {
             if (ctx.pack_select_window->is_cancelled()) {
                 ctx.registers[ctx.result_register].i = -1;
             }
@@ -936,8 +995,14 @@ TObjItemNameEntry::TObjItemNameEntry(TObject *parent) : TObject(parent) {
 }
 
 TObjItemNameEntry::~TObjItemNameEntry() {
-    if (prompt_menu != nullptr) { prompt_menu->close(); prompt_menu = nullptr; }
-    if (keyboard != nullptr) { keyboard->queue_destruction(); keyboard = nullptr; }
+    if (prompt_menu != nullptr) {
+        prompt_menu->close();
+        prompt_menu = nullptr;
+    }
+    if (keyboard != nullptr) {
+        keyboard->queue_destruction();
+        keyboard = nullptr;
+    }
 }
 
 TObjItemNameEntry *TObjItemNameEntry::create(TObject *parent) {
@@ -993,8 +1058,14 @@ TObjItemNameSelect::TObjItemNameSelect(TObject *parent) : TObject(parent) {
 }
 
 TObjItemNameSelect::~TObjItemNameSelect() {
-    if (message_window != nullptr) { ((TWindowBase *)message_window)->close(); message_window = nullptr; }
-    if (selection_menu != nullptr) { selection_menu->close(); selection_menu = nullptr; }
+    if (message_window != nullptr) {
+        ((TWindowBase *)message_window)->close();
+        message_window = nullptr;
+    }
+    if (selection_menu != nullptr) {
+        selection_menu->close();
+        selection_menu = nullptr;
+    }
 }
 
 s32 TObjItemNameSelect::get_result() {
@@ -1057,9 +1128,18 @@ TObjItemOKWindow::TObjItemOKWindow(TObject *parent) : TObject(parent) {
 }
 
 TObjItemOKWindow::~TObjItemOKWindow() {
-    if (message_window != nullptr) { ((TWindowBase *)message_window)->close(); message_window = nullptr; }
-    if (name_menu != nullptr) { name_menu->close(); name_menu = nullptr; }
-    if (confirm_menu != nullptr) { confirm_menu->close(); confirm_menu = nullptr; }
+    if (message_window != nullptr) {
+        ((TWindowBase *)message_window)->close();
+        message_window = nullptr;
+    }
+    if (name_menu != nullptr) {
+        name_menu->close();
+        name_menu = nullptr;
+    }
+    if (confirm_menu != nullptr) {
+        confirm_menu->close();
+        confirm_menu = nullptr;
+    }
 }
 
 s32 TObjItemOKWindow::is_done() {

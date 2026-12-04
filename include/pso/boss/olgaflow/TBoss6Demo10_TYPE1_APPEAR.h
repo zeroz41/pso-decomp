@@ -28,6 +28,7 @@ public:
     ModelNodePositionCapture *capture;
     TParticleCtrl *emitter;
 };
+
 LAYOUT_ASSERT(TBoss6Demo10_TYPE1_APPEAR_size, sizeof(TBoss6Demo10_TYPE1_APPEAR) == 0x68);
 
 LAYOUT_ASSERT(TBoss6Demo10_capture_offset, offsetof(TBoss6Demo10_TYPE1_APPEAR, capture) == 0x60);

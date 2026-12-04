@@ -32,7 +32,7 @@ struct TWindowInputNumber : public TWindowBase {
     s32 minimum;
     s32 maximum;
     s32 value;
-    WindowHeading *heading;  // the title window made by create()
+    WindowHeading *heading; // the title window made by create()
     f32 scaleX;
     f32 scaleY;
 
@@ -68,8 +68,12 @@ struct InputNumberWindowLayout {
     ValueLayoutRecord rec_0;
 };
 
-struct ArrowUV { f32 u, v; };
+struct ArrowUV {
+    f32 u, v;
+};
 
-struct ArrowUVs { ArrowUV uv[2]; };
+struct ArrowUVs {
+    ArrowUV uv[2];
+};
 
 #endif

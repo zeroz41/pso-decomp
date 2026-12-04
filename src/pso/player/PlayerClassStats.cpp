@@ -35,60 +35,32 @@ extern const stats player_class_base_stats_09 = { 35, 0, 35, 22, 18, 35, 10 };
 extern const stats player_class_base_stats_10 = { 13, 53, 35, 20, 10, 15, 10 };
 extern const stats player_class_base_stats_11 = { 18, 20, 36, 16, 13, 40, 10 };
 
-stats* player_class_base_stat_tables[12] = {
-    (stats*)&player_class_base_stats_00,
-    (stats*)&player_class_base_stats_01,
-    (stats*)&player_class_base_stats_02,
-    (stats*)&player_class_base_stats_03,
-    (stats*)&player_class_base_stats_04,
-    (stats*)&player_class_base_stats_05,
-    (stats*)&player_class_base_stats_06,
-    (stats*)&player_class_base_stats_07,
-    (stats*)&player_class_base_stats_08,
-    (stats*)&player_class_base_stats_09,
-    (stats*)&player_class_base_stats_10,
-    (stats*)&player_class_base_stats_11,
+stats *player_class_base_stat_tables[12] = {
+    (stats *)&player_class_base_stats_00, (stats *)&player_class_base_stats_01, (stats *)&player_class_base_stats_02,
+    (stats *)&player_class_base_stats_03, (stats *)&player_class_base_stats_04, (stats *)&player_class_base_stats_05,
+    (stats *)&player_class_base_stats_06, (stats *)&player_class_base_stats_07, (stats *)&player_class_base_stats_08,
+    (stats *)&player_class_base_stats_09, (stats *)&player_class_base_stats_10, (stats *)&player_class_base_stats_11,
 };
 
-LAYOUT_ASSERT(StatsSize, sizeof(stats)==14);
-LAYOUT_ASSERT(PlayerStatsSize, sizeof(player_stats)==36);
-LAYOUT_ASSERT(ProfessionFactorsSize, sizeof(PlayerProfessionStatFactors)==8);
+LAYOUT_ASSERT(StatsSize, sizeof(stats) == 14);
+LAYOUT_ASSERT(PlayerStatsSize, sizeof(player_stats) == 36);
+LAYOUT_ASSERT(ProfessionFactorsSize, sizeof(PlayerProfessionStatFactors) == 8);
 
 extern const ActorParamBlock class_defense_template_table[12] = { 0 };
 extern const AttackParams class_attack_template_table[12] = {
-    { 5, 10, 650, 0, 30.0f, ANGLE_DEGREES(45), 10.0f },
-    { 5, 10, 610, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
-    { 5, 10, 610, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
-    { 1, 5, 760, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
-    { 1, 5, 710, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
-    { 1, 5, 730, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
-    { 1, 3, 620, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
-    { 1, 3, 600, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
-    { 1, 3, 600, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
-    { 5, 10, 680, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
-    { 1, 3, 620, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
-    { 1, 5, 680, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 5, 10, 650, 0, 30.0f, ANGLE_DEGREES(45), 10.0f }, { 5, 10, 610, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 5, 10, 610, 0, 20.0f, ANGLE_DEGREES(45), 10.0f }, { 1, 5, 760, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 5, 710, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },  { 1, 5, 730, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 620, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },  { 1, 3, 600, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 600, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },  { 5, 10, 680, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
+    { 1, 3, 620, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },  { 1, 5, 680, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
 };
 extern const f32 attack_marker_table[19][3] = {
-    { 17.0f, 19.0f, 19.0f },
-    { 13.0f, 19.0f, 14.0f },
-    { 13.0f, 17.0f, 22.0f },
-    { 0.0f, 0.0f, 0.0f },
-    { 16.0f, 18.0f, 17.0f },
-    { 19.0f, 13.0f, 27.0f },
-    { 3.0f, 3.0f, 3.0f },
-    { 3.0f, 3.0f, 3.0f },
-    { 2.0f, 2.0f, 2.0f },
-    { 4.0f, 4.0f, 4.0f },
-    { 13.0f, 19.0f, 14.0f },
-    { 16.0f, 17.0f, 25.0f },
-    { 8.0f, 15.0f, 20.0f },
-    { 21.0f, 9.0f, 30.0f },
-    { 0.0f, 0.0f, 0.0f },
-    { 0.0f, 0.0f, 0.0f },
-    { 13.0f, 19.0f, 14.0f },
-    { 4.0f, 4.0f, 4.0f },
-    { 17.0f, 19.0f, 27.0f },
+    { 17.0f, 19.0f, 19.0f }, { 13.0f, 19.0f, 14.0f }, { 13.0f, 17.0f, 22.0f }, { 0.0f, 0.0f, 0.0f },
+    { 16.0f, 18.0f, 17.0f }, { 19.0f, 13.0f, 27.0f }, { 3.0f, 3.0f, 3.0f },    { 3.0f, 3.0f, 3.0f },
+    { 2.0f, 2.0f, 2.0f },    { 4.0f, 4.0f, 4.0f },    { 13.0f, 19.0f, 14.0f }, { 16.0f, 17.0f, 25.0f },
+    { 8.0f, 15.0f, 20.0f },  { 21.0f, 9.0f, 30.0f },  { 0.0f, 0.0f, 0.0f },    { 0.0f, 0.0f, 0.0f },
+    { 13.0f, 19.0f, 14.0f }, { 4.0f, 4.0f, 4.0f },    { 17.0f, 19.0f, 27.0f },
 };
 extern const f32 attack_marker_table_dagger[3][3] = {
     { 12.0f, 12.0f, 20.0f },
@@ -112,10 +84,9 @@ extern const f32 twin_sword_female_marker_table[3][3] = {
     { 0.0f, 0.0f, 0.0f },
 };
 extern const u8 attack_recovery_count_table[20][3] = {
-    { 2, 1, 1 }, { 9, 7, 1 }, { 15, 9, 1 }, { 12, 8, 1 }, { 15, 9, 1 },
-    { 12, 13, 1 }, { 6, 7, 3 }, { 7, 6, 4 }, { 31, 29, 27 }, { 18, 15, 10 },
-    { 9, 7, 1 }, { 8, 6, 1 }, { 9, 7, 1 }, { 4, 4, 1 }, { 10, 9, 1 },
-    { 12, 8, 1 }, { 9, 7, 1 }, { 18, 15, 10 }, { 8, 6, 1 }, { 0, 0, 0 },
+    { 2, 1, 1 },  { 9, 7, 1 },    { 15, 9, 1 },   { 12, 8, 1 },   { 15, 9, 1 }, { 12, 13, 1 }, { 6, 7, 3 },
+    { 7, 6, 4 },  { 31, 29, 27 }, { 18, 15, 10 }, { 9, 7, 1 },    { 8, 6, 1 },  { 9, 7, 1 },   { 4, 4, 1 },
+    { 10, 9, 1 }, { 12, 8, 1 },   { 9, 7, 1 },    { 18, 15, 10 }, { 8, 6, 1 },  { 0, 0, 0 },
 };
 extern const s32 footstep_floor_table_default[AREA_COUNT][5] = {
     { 0x40003804, 0x3c07, 0x40003a01, 0x40004e1f, 0x40003804 },
@@ -232,141 +203,75 @@ extern const s32 footstep_floor_table_racast[AREA_COUNT][5] = {
     { 0x40003b08, 0x3c07, 0x40004419, 0x40004e1f, 0x40003b08 },
 };
 extern const TObjMotionAction player_clamped_motion_actions_0[12] = {
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 1, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 2, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 3, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 4, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 5, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 6, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 7, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 1, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 2, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 3, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 4, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 5, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 6, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 7, 0.0001f, ACTION_INTERPOLATE },
 };
 extern const TObjMotionAction player_clamped_motion_actions_1[12] = {
-    { MOTION_MODE_LOOP, 0, 8, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 9, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 10, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 11, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 12, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 13, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 14, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 15, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 8, 0.0001f, ACTION_INTERPOLATE },  { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 9, 0.0001f, ACTION_INTERPOLATE },  { MOTION_MODE_LOOP, 0, 10, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },  { MOTION_MODE_LOOP, 0, 11, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 12, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 13, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },  { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 14, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 15, 0.0001f, ACTION_INTERPOLATE },
 };
 extern const TObjMotionAction player_clamped_motion_actions_2[12] = {
-    { MOTION_MODE_LOOP, 0, 16, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 17, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 18, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 19, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 20, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 21, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 22, 0.0001f, ACTION_INTERPOLATE },
-    { MOTION_MODE_LOOP, 0, 23, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 16, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 17, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 18, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },  { MOTION_MODE_LOOP, 0, 19, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 20, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 21, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },  { MOTION_MODE_LOOP, 0, 0, 0.0001f, ACTION_INTERPOLATE },
+    { MOTION_MODE_LOOP, 0, 22, 0.0001f, ACTION_INTERPOLATE }, { MOTION_MODE_LOOP, 0, 23, 0.0001f, ACTION_INTERPOLATE },
 };
 extern const PlayerAnimTableEntry player_anim_table_0[12] = {
-    { 1, 0 }, { 14, 0 }, { 1, 0 }, { 3, 0 }, { 14, 0 }, { 3, 1 },
-    { 1, 2 }, { 1, 2 }, { 14, 0 }, { 14, 0 }, { 2, 3 }, { 2, 4 },
+    { 1, 0 }, { 14, 0 }, { 1, 0 },  { 3, 0 },  { 14, 0 }, { 3, 1 },
+    { 1, 2 }, { 1, 2 },  { 14, 0 }, { 14, 0 }, { 2, 3 },  { 2, 4 },
 };
 extern const PlayerAnimTableEntry player_anim_table_1[12] = {
-    { 6, 0 }, { 20, 0 }, { 6, 0 }, { 7, 0 }, { 20, 0 }, { 7, 1 },
-    { 6, 2 }, { 6, 2 }, { 20, 0 }, { 20, 0 }, { 8, 3 }, { 8, 4 },
+    { 6, 0 }, { 20, 0 }, { 6, 0 },  { 7, 0 },  { 20, 0 }, { 7, 1 },
+    { 6, 2 }, { 6, 2 },  { 20, 0 }, { 20, 0 }, { 8, 3 },  { 8, 4 },
 };
 extern const PlayerAnimTableEntry player_anim_table_2[12] = {
     { 12, 0 }, { 12, 0 }, { 12, 0 }, { 10, 0 }, { 17, 0 }, { 10, 1 },
     { 12, 2 }, { 12, 2 }, { 17, 0 }, { 17, 0 }, { 11, 3 }, { 11, 4 },
 };
 extern const PlayerCastMotionRecord player_cast_motion_records_0[19] = {
-    { 18.0f, 30.0f, 32.0f, 8.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 8 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 8.0f, 48 },  { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 8 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 48 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 48 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
     { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
 };
 extern const PlayerCastMotionRecord player_cast_motion_records_1[19] = {
-    { 18.0f, 30.0f, 32.0f, 17.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 33.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 17.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
+    { 18.0f, 33.0f, 32.0f, 13.0f, 48 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
     { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
 };
 extern const PlayerCastMotionRecord player_cast_motion_records_2[19] = {
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 24 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 33.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 48 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 24 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
+    { 18.0f, 33.0f, 32.0f, 13.0f, 48 }, { 18.0f, 30.0f, 32.0f, 13.0f, 48 }, { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
     { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
 };
 extern const PlayerCastMotionRecord player_cast_motion_records_3[19] = {
-    { 18.0f, 30.0f, 32.0f, 8.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
-    { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 8.0f, 48 },  { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 48 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 48 }, { 18.0f, 30.0f, 32.0f, 13.0f, 48 }, { 18.0f, 30.0f, 32.0f, 13.0f, 48 },
+    { 18.0f, 30.0f, 32.0f, 13.0f, 48 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 }, { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
     { 18.0f, 30.0f, 32.0f, 13.0f, 35 },
 };
 extern const TPlyInventoryItem humar_starting_inventory[5] = {
@@ -466,7 +371,7 @@ extern const Vec hospital_positions_ep2[4] = {
     { 23.0f, 0.0f, -197.0f },
 };
 extern const s32 hospital_yaw_by_episode[EPISODE_COUNT] = {
-    ANGLE_DEGREES(180), 0xB000,  // 0xB000 = 247.5 degrees
+    ANGLE_DEGREES(180), 0xB000, // 0xB000 = 247.5 degrees
 };
 extern const Vec guild_return_positions_ep1[4] = {
     { 190.0f, 0.0f, 330.0f },
@@ -481,36 +386,61 @@ extern const Vec guild_return_positions_ep2[4] = {
     { 10.0f, 0.0f, 218.0f },
 };
 extern const s32 guild_return_yaw_by_episode[EPISODE_COUNT] = {
-    0xE400, ANGLE_DEGREES(270),  // 0xE400 = 320.625 degrees
+    0xE400, ANGLE_DEGREES(270), // 0xE400 = 320.625 degrees
 };
 extern const Vec offline_city_arrival_positions[EPISODE_COUNT] = {
     { 0.0f, 0.0f, -2015.0f },
     { -9998.0f, 30.0f, -198.0f },
 };
 extern const s32 offline_city_arrival_yaws[EPISODE_COUNT] = {
-    ANGLE_DEGREES(180), ANGLE_DEGREES(180),
+    ANGLE_DEGREES(180),
+    ANGLE_DEGREES(180),
 };
 extern const s32 hurt_protection_ticks_offline[4] = {
-    60, 60, 60, 60,
+    60,
+    60,
+    60,
+    60,
 };
 extern const s32 hurt_protection_ticks_offline_flagged[4] = {
-    120, 150, 180, 210,
+    120,
+    150,
+    180,
+    210,
 };
 extern const s32 hurt_protection_ticks_online[4] = {
-    60, 60, 30, 1,
+    60,
+    60,
+    30,
+    1,
 };
 extern const s32 hurt_protection_ticks_online_flagged[4] = {
-    120, 150, 180, 210,
+    120,
+    150,
+    180,
+    210,
 };
 extern const s32 getup_protection_ticks_offline[4] = {
-    60, 60, 60, 60,
+    60,
+    60,
+    60,
+    60,
 };
 extern const s32 getup_protection_ticks_offline_flagged[4] = {
-    120, 150, 180, 210,
+    120,
+    150,
+    180,
+    210,
 };
 extern const s32 getup_protection_ticks_online[4] = {
-    60, 60, 60, 30,
+    60,
+    60,
+    60,
+    30,
 };
 extern const s32 getup_protection_ticks_online_flagged[4] = {
-    120, 150, 180, 210,
+    120,
+    150,
+    180,
+    210,
 };

@@ -43,15 +43,18 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
 
-
 static __declspec(section ".rodata") const char fe_obj_hako01_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01.gj";
-static __declspec(section ".rodata") const char fe_obj_hako01_hahen1_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01_hahen1.gj";
-static __declspec(section ".rodata") const char fe_obj_hako01_hahen2_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01_hahen2.gj";
+static __declspec(section ".rodata") const char fe_obj_hako01_hahen1_gj[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_hako01_hahen1.gj";
+static __declspec(section ".rodata") const char fe_obj_hako01_hahen2_gj[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_hako01_hahen2.gj";
 static __declspec(section ".rodata") const char fe_obj_hako01_light_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01_light.gj";
 static __declspec(section ".rodata") const char bm_obj_hako01_bml[] ATTRIBUTE_ALIGN(4) = "bm_obj_hako01.bml";
 static __declspec(section ".rodata") const char fe_obj_hako02_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako02.gj";
-static __declspec(section ".rodata") const char fe_obj_hako02_hahen1_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako02_hahen1.gj";
-static __declspec(section ".rodata") const char fe_obj_hako02_hahen2_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako02_hahen2.gj";
+static __declspec(section ".rodata") const char fe_obj_hako02_hahen1_gj[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_hako02_hahen1.gj";
+static __declspec(section ".rodata") const char fe_obj_hako02_hahen2_gj[] ATTRIBUTE_ALIGN(4) =
+    "fe_obj_hako02_hahen2.gj";
 static __declspec(section ".rodata") const char fe_obj_hako02_light_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako02_light.gj";
 static __declspec(section ".rodata") const char fe_obj_hako02_bml[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako02.bml";
 
@@ -82,31 +85,35 @@ NJS_TEXLIST *jungle_container_textures;
 BmlResource *jungle_container_ex_archive;
 
 extern const TObjChipParams container_jung_debris_desc = {
-    0.5f, 0.03f, 0.3f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 6.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 4, 50, 0.0f, 0.8f, 0, 0, 0x16,
+    0.5f, 0.03f, 0.3f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 6.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 4, 50, 0.0f, 0.8f,
+    0,    0,     0x16,
 };
 extern const TObjChipParams container_jung_spawn_params = {
-    0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 6.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 4, 50, 0.0f, 0.7f, 0, 0, 0x16,
+    0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 6.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 4, 50, 0.0f, 0.7f,
+    0,    0,     0x16,
 };
 
 const char *container_jung_ex_name = "TObjContainerJungEx";
 
 extern const TObjChipParams container_jung_ex_spawn_params_a = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 5.0f, 5.0f, 5.0f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 0.6f,
+    0,    0,     0x16,
 };
 extern const TObjChipParams container_jung_ex_spawn_params_b = {
-    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f, 0, 0, 0x16,
+    0.5f, 0.07f, 0.26f, { 0.0f, 0.0f, 0.0f }, { 4.0f, 4.5f, 4.0f }, { 0x200, 0x100, 0x200 }, 6, 50, 0.0f, 0.5f,
+    0,    0,     0x16,
 };
 
 const char *container_jung_enemy_name = "TObjContainerJungEnemy";
 
 extern const TObjChipParams container_jung_enemy_spawn_params_a = {
-    0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 50, 0.0f, 1.0f, 0, 0, 0x16,
+    0.5f, 0.03f, 0.2f, { 0.0f, 0.0f, 0.0f }, { 3.0f, 5.0f, 3.0f }, { 0x800, 0x100, 0x800 }, 7, 50, 0.0f, 1.0f,
+    0,    0,     0x16,
 };
 extern const TObjChipParams container_jung_enemy_spawn_params_b = {
-    0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 1.0f, 0, 0, 0x16,
+    0.5f, 0.03f, 0.19f, { 0.0f, 0.0f, 0.0f }, { 3.5f, 5.0f, 3.5f }, { 0x400, 0x100, 0x400 }, 5, 50, 0.0f, 1.0f,
+    0,    0,     0x16,
 };
-
-
 
 void TObjContainerJungEx::load_resource_instance() {
     BmlResource *bundle = new BmlResource(5, &fe_obj_hako02_resource_descriptor, 0, 0, NULL);
@@ -151,10 +158,9 @@ TObjContainerJung::~TObjContainerJung() {
 }
 
 void TObjContainerJung::update_state() {
-
     switch (this->mode) {
     case 0:
-        if ((s32) this->in_view != 0) {
+        if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -203,6 +209,7 @@ void TObjContainerJung::apply_saved_state(QuestObjectEntry *state, s32 live) {
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjContainerJung::spawn_break_effects() const {
     if (mode != 1) {
         TObjChipParams a = container_jung_debris_desc;
@@ -238,6 +245,7 @@ void TObjContainerJung::spawn_break_effects() const {
         play_container_break_sound(this);
     }
 }
+
 #pragma pop
 
 void TObjContainerJung::load_resources() {
@@ -267,7 +275,8 @@ NJS_TEXLIST *TObjContainerJung::get_textures(s32) {
     return jungle_container_textures;
 }
 
-TObjContainerJungEx::TObjContainerJungEx(TObject *parent, ObjectSetData *set_data) : TObjContainerBase(parent, set_data) {
+TObjContainerJungEx::TObjContainerJungEx(TObject *parent, ObjectSetData *set_data)
+    : TObjContainerBase(parent, set_data) {
     m_name = container_jung_ex_name;
     mode = 0;
     actorFlags |= 0x60000000;
@@ -284,10 +293,9 @@ TObjContainerJungEx::~TObjContainerJungEx() {
 }
 
 void TObjContainerJungEx::update_state() {
-
     switch (this->mode) {
     case 0:
-        if ((s32) this->in_view != 0) {
+        if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -296,7 +304,6 @@ void TObjContainerJungEx::update_state() {
 }
 
 void TObjContainerJungEx::draw_model() {
-
     switch (this->mode) {
     case 0:
         set_texture_list(TObjContainerJungEx::get_textures(0));
@@ -332,6 +339,7 @@ void TObjContainerJungEx::apply_saved_state(QuestObjectEntry *state, s32 live) {
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjContainerJungEx::spawn_break_effects() const {
     TObjChipParams a = container_jung_ex_spawn_params_a;
     f32 pz;
@@ -365,13 +373,15 @@ void TObjContainerJungEx::spawn_break_effects() const {
     new TObjChip(tl_05, &b);
     play_container_break_sound(this);
 }
+
 #pragma pop
 
 void *TObjContainerJungEx::create(ObjectSetData *set_data) {
     return new TObjContainerJungEx(tl_05, set_data);
 }
 
-TObjContainerJungEnemy::TObjContainerJungEnemy(TObject *parent, ObjectSetData *set_data) : TObjContainerBase(parent, set_data) {
+TObjContainerJungEnemy::TObjContainerJungEnemy(TObject *parent, ObjectSetData *set_data)
+    : TObjContainerBase(parent, set_data) {
     m_name = container_jung_enemy_name;
     load_models();
     mode = 0;
@@ -423,10 +433,9 @@ void TObjContainerJungEnemy::load_models() {
 }
 
 void TObjContainerJungEnemy::update_state() {
-
     switch (this->mode) {
     case 0:
-        if ((s32) this->in_view != 0) {
+        if ((s32)this->in_view != 0) {
             submit_cursor_candidate(this, -1);
         }
     case 1:
@@ -435,7 +444,6 @@ void TObjContainerJungEnemy::update_state() {
 }
 
 void TObjContainerJungEnemy::draw_model() {
-
     switch (this->mode) {
     case 0:
         set_texture_list(this->texlist);
@@ -480,6 +488,7 @@ f32 TObjContainerJungEnemy::receive_physical_attack(TObjChara *, f32) {
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjContainerJungEnemy::spawn_break_effects() const {
     if (mode != 1) {
         TObjChipParams a = container_jung_enemy_spawn_params_a;
@@ -515,6 +524,7 @@ void TObjContainerJungEnemy::spawn_break_effects() const {
         play_container_break_sound(this);
     }
 }
+
 #pragma pop
 
 void TObjContainerJungEnemy::apply_saved_state(QuestObjectEntry *state, s32 live) {

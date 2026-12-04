@@ -14,7 +14,8 @@
 
 extern const char *bm_npc_hosa2_motion_names[1];
 __declspec(section ".data") const char *bm_npc_hosa2_model_names[2] = { "hosa_hone2_body.nj", NULL };
-BmlResourceDescriptor npc_hosa2_resource_descriptor = { "bm_npc_hosa2.bml", bm_npc_hosa2_model_names, bm_npc_hosa2_motion_names, 1, 0 };
+BmlResourceDescriptor npc_hosa2_resource_descriptor = { "bm_npc_hosa2.bml", bm_npc_hosa2_model_names,
+                                                        bm_npc_hosa2_motion_names, 1, 0 };
 
 const char *bm_npc_hosa2_motion_names[1] = { NULL };
 const char *TObjNpcHosa2::name = "TObjNpcHosa2";

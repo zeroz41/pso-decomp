@@ -26,15 +26,15 @@ TAdExNetConfirmGC::TAdExNetConfirmGC(TObject *parent) : TAdWarningBaseGC(parent)
     }
 }
 
-TAdExNetConfirmGC::~TAdExNetConfirmGC() {
-
-}
+TAdExNetConfirmGC::~TAdExNetConfirmGC() {}
 
 void TAdExNetConfirmGC::run_task() {
     update_state();
 }
 
-void TAdExNetConfirmGC::on_close() { TAdMultiChgGameModeGC::open_time_set_scene(); }
+void TAdExNetConfirmGC::on_close() {
+    TAdMultiChgGameModeGC::open_time_set_scene();
+}
 
 const char *TAdExNetConfirmGC::get_message_text() {
     if (is_confirmed() != 0) {

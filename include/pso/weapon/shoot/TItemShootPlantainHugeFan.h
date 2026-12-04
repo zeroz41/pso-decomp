@@ -11,6 +11,7 @@ public:
     TItemShootPlantainHugeFan(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life);
     virtual void hook();
 };
+
 LAYOUT_ASSERT(TItemShootPlantainHugeFan_size, sizeof(TItemShootPlantainHugeFan) == 0x6C);
 
 #endif

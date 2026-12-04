@@ -13,6 +13,7 @@ public:
     virtual ~TBoss2Fin();
     virtual void run_task();
     virtual void render();
+
 public:
     void init_link_points();
     // Fill and release the fins' rope table from the boss's models (the boss's resource callbacks).

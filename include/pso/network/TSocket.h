@@ -34,6 +34,7 @@ public:
     u32 m_send_window;
     u32 m_recv_window;
     void (*m_callback)(TSocket *socket);
+
 public:
     TSocket(TObject *parent);
     virtual ~TSocket();

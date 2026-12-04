@@ -56,9 +56,12 @@ void TWindowMenuIconLine::add_status_line(u8 category_icon, TItem *item, s32 slo
 
 u8 TWindowMenuIconLine::get_class_weapon_icon_index(TObjPlayer *player) {
     CharacterAppearanceFields *appearance = &player->appearance;
-    if (appearance == NULL) return 51;
-    if (appearance->classFlags & 0x20) return 0;
-    if (appearance->classFlags & 0x40) return 1;
+    if (appearance == NULL)
+        return 51;
+    if (appearance->classFlags & 0x20)
+        return 0;
+    if (appearance->classFlags & 0x40)
+        return 1;
     return 2;
 }
 

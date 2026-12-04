@@ -11,7 +11,7 @@ struct TTecAnti : public TTecPlayerInfluence {
     virtual ~TTecAnti();
     void play_anti_cast_sound();
     void spawn_anti_range_effect();
-    void setup_params();  // empty; the constructor calls it after loading params
+    void setup_params(); // empty; the constructor calls it after loading params
     virtual void apply_to_player(TObjPlayer *player);
     virtual void run_task();
     TargetCursorList targets;
@@ -26,6 +26,11 @@ LAYOUT_ASSERT(TTecAnti_size, sizeof(TTecAnti) == 0x140);
 
 // A particle emitter of the Anti effect: it starts after `delay` frames, `count` times; bit 0 of flags puts it at the
 // ground position instead of the body position.
-struct AntiEmitterRow { s32 delay; s32 count; s32 id; s32 flags; };
+struct AntiEmitterRow {
+    s32 delay;
+    s32 count;
+    s32 id;
+    s32 flags;
+};
 
 #endif

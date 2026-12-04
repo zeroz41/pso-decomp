@@ -25,9 +25,10 @@
 #include "pso/npc/TargetPlayerLookup.h"
 #include "AngleUnits.h"
 
-extern const Vec nano_drago_beam_forward = {0.0f, 0.0f, 0.0f};
+extern const Vec nano_drago_beam_forward = { 0.0f, 0.0f, 0.0f };
 
-TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay, u16 shooter_id)
+TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id, Angle3 *rotation, s32 delay,
+                                                     u16 shooter_id)
     : TObjCollidable(tl_04) {
     Vec *target_pos;
     this->target_id = target_id;
@@ -46,8 +47,10 @@ TObjNanoDragoTargetedBeam::TObjNanoDragoTargetedBeam(Vec *origin, u16 target_id,
         timer = delay;
         target_pos = &static_cast<TObjChara *>(find_entity_by_id(target_id))->body_center;
         angle.x = 0;
-        angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) + ANGLE_DEGREES(90);
-        angle.z = ANGLE_DEGREES(90) - (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
+        angle.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->x - origin->x, target_pos->z - origin->z)) +
+                  ANGLE_DEGREES(90);
+        angle.z = ANGLE_DEGREES(90) -
+                  (s32)(RADIANS_TO_ANGLE * atan2_float(target_pos->y - origin->y, vec_xz_distance(target_pos, origin)));
         effect = spawn_particle_effect_with_rotation(origin, &angle, 244, 2);
     }
     homing = nano_drago_beam_homing;
@@ -118,7 +121,7 @@ void TObjNanoDragoTargetedBeam::run_task() {
             return;
         }
         if (xyz_distance_squared(&beam_pos, &target->body_center) <= nano_drago_beam_speed * nano_drago_beam_speed) {
-            DirectAttackPayload payload = {0, 0.0f};
+            DirectAttackPayload payload = { 0, 0.0f };
             payload.power = nano_drago_beam_power;
             target->receive_direct_attack(shooter, payload, 0, -1, -1);
             TObjEneNanoDrago *nano_drago = static_cast<TObjEneNanoDrago *>(shooter);

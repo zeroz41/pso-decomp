@@ -64,13 +64,20 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 const char *boss_warp_model_names[4] = {
-    "fs_obj_warp_dai.gj", "fs_obj_warp_dai_beam.gj", "fs_obj_warp_dai_beam02.gj", NULL,
+    "fs_obj_warp_dai.gj",
+    "fs_obj_warp_dai_beam.gj",
+    "fs_obj_warp_dai_beam02.gj",
+    NULL,
 };
 const char *boss_warp_motion_names[3] = { "fs_obj_warp_dai_beam.njm", "fs_obj_warp_dai_beam02.njm", NULL };
-BmlResourceDescriptor bm_obj_warpboss_resource_descriptor = { "bm_obj_warpboss.bml", boss_warp_model_names, boss_warp_motion_names, 3, 2 };
+BmlResourceDescriptor bm_obj_warpboss_resource_descriptor = { "bm_obj_warpboss.bml", boss_warp_model_names,
+                                                              boss_warp_motion_names, 3, 2 };
 
 const char *ancient_boss_warp_model_names[4] = {
-    "fe_obj_df_warp_gawa.gj", "de_obj_df_warp_beam.gj", "de_obj_df_warp_sbeam.gj", NULL,
+    "fe_obj_df_warp_gawa.gj",
+    "de_obj_df_warp_beam.gj",
+    "de_obj_df_warp_sbeam.gj",
+    NULL,
 };
 const char *ancient_boss_warp_motion_names[3] = { "de_obj_df_warp_beam.njm", "de_obj_df_warp_sbeam.njm", NULL };
 BmlResourceDescriptor bm_obj_warpboss_ancient_resource_descriptor = {
@@ -99,21 +106,35 @@ NJS_TEXLIST *boss_warp_effect_textures;
 
 const char debug_next_stage_label[] = "<- NEXT STAGE No.";
 const char debug_key_id_format[] = "<- KEY ID : %d";
-
 }
-NJS_OBJECT *get_boss_warp_base_model(void) { return boss_warp_base_model; }
 
-NJS_OBJECT *get_boss_warp_confirmation_model(void) { return boss_warp_confirmation_model; }
+NJS_OBJECT *get_boss_warp_base_model(void) {
+    return boss_warp_base_model;
+}
 
-NJS_OBJECT *get_boss_warp_model(void) { return warp_boss_model; }
+NJS_OBJECT *get_boss_warp_confirmation_model(void) {
+    return boss_warp_confirmation_model;
+}
 
-NJS_MOTION *get_boss_warp_motion(void) { return warp_boss_motion; }
+NJS_OBJECT *get_boss_warp_model(void) {
+    return warp_boss_model;
+}
 
-NJS_MOTION *get_boss_warp_bml_motion(void) { return warp_boss_bml_motion; }
+NJS_MOTION *get_boss_warp_motion(void) {
+    return warp_boss_motion;
+}
 
-NJS_TEXLIST *get_boss_warp_base_textures(void) { return boss_warp_base_textures; }
+NJS_MOTION *get_boss_warp_bml_motion(void) {
+    return warp_boss_bml_motion;
+}
 
-NJS_TEXLIST *get_boss_warp_effect_textures(void) { return boss_warp_effect_textures; }
+NJS_TEXLIST *get_boss_warp_base_textures(void) {
+    return boss_warp_base_textures;
+}
+
+NJS_TEXLIST *get_boss_warp_effect_textures(void) {
+    return boss_warp_effect_textures;
+}
 
 void load_boss_warp_resources() {
     s32 area;
@@ -272,7 +293,6 @@ void TObjWarpBoss::debug_print_area_num() {
 }
 
 void TObjWarpBoss::update() {
-
     update_warp_boss_visibility();
     switch (state) {
     case 0:
@@ -295,70 +315,61 @@ void TObjWarpBoss::update() {
 
 void TObjWarpBoss::update_warp_dialogs() {
     void *player;
-  s32 i;
-  s32 j;
-  u32 color;
-  f32 pos[2];
-  void *p;
-  switch (state)
-  {
+    s32 i;
+    s32 j;
+    u32 color;
+    f32 pos[2];
+    void *p;
+    switch (state) {
     case 0:
-      if ((TObjWarpBossMulti::is_lobby_active() == 0) && (yes_no_window == 0))
-    {
-      yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
-      if (yes_no_window != 0)
-      {
-        yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(65), get_window_layout_position(54), 368.0f);
-        yes_no_window->set_menu_selected_index(1);
-        yes_no_window->set_choice_menu_flag70_bit10();
-        TWindowCtrl::begin_client_keyboard_hold(local_client_id);
-        request_active_window_close();
-        TWindowCtrl::suppress_slot(local_client_id);
-      }
-    }
-      break;
+        if ((TObjWarpBossMulti::is_lobby_active() == 0) && (yes_no_window == 0)) {
+            yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
+            if (yes_no_window != 0) {
+                yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(65),
+                                                            get_window_layout_position(54), 368.0f);
+                yes_no_window->set_menu_selected_index(1);
+                yes_no_window->set_choice_menu_flag70_bit10();
+                TWindowCtrl::begin_client_keyboard_hold(local_client_id);
+                request_active_window_close();
+                TWindowCtrl::suppress_slot(local_client_id);
+            }
+        }
+        break;
     case 1:
-      if (yes_no_window == 0)
-    {
-      i = 54;
-      yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
-      if (yes_no_window != 0)
-      {
-        initialize_option_dialog(yes_no_window, TWindowSubStatusDisp::get_message_10(66), get_window_layout_position(i), 368.0f);
-      }
+        if (yes_no_window == 0) {
+            i = 54;
+            yes_no_window = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
+            if (yes_no_window != 0) {
+                initialize_option_dialog(yes_no_window, TWindowSubStatusDisp::get_message_10(66),
+                                         get_window_layout_position(i), 368.0f);
+            }
+        }
+        break;
     }
-      break;
-  }
-  if (player_list_window == 0)
-  {
-    pos[0] = 229.0f;
-    pos[1] = 104.0f;
-    player_list_window = create_check_box_window_for_local_client(get_window_layout_position(52), pos);
-    if (player_list_window != 0)
-    {
-      player_list_window->disable_input();
-      player_list_window->set_close_flag();
-      for (i = 0; i < player_count; i++)
-      {
-        player_list_window->dispatch_without_flags(player_names[i], i);
-      }
+    if (player_list_window == 0) {
+        pos[0] = 229.0f;
+        pos[1] = 104.0f;
+        player_list_window = create_check_box_window_for_local_client(get_window_layout_position(52), pos);
+        if (player_list_window != 0) {
+            player_list_window->disable_input();
+            player_list_window->set_close_flag();
+            for (i = 0; i < player_count; i++) {
+                player_list_window->dispatch_without_flags(player_names[i], i);
+            }
+        }
+        request_active_window_close();
     }
-    request_active_window_close();
-  }
-  if (player_list_window != 0)
-  {
-    for (j = 0; j < player_count; j++)
-    {
+    if (player_list_window != 0) {
+        for (j = 0; j < player_count; j++) {
             player_list_window->advance_matching_entries(player_in_range[j] != 0, j);
-      color = 0xF0F0F0FF;
-      TObjPlayer *player;
-      if (state == 1 && (player = get_player_by_client_id(j)) != NULL && player->check_player_flag1())
-      {
-        color = 0xFFFF00FF;
-      }
-      player_list_window->set_item_color(color, j);
+            color = 0xF0F0F0FF;
+            TObjPlayer *player;
+            if (state == 1 && (player = get_player_by_client_id(j)) != NULL && player->check_player_flag1()) {
+                color = 0xFFFF00FF;
+            }
+            player_list_window->set_item_color(color, j);
+        }
     }
-  }
 }
 
 void TObjWarpBoss::update_warp_occupants() {
@@ -462,7 +473,8 @@ void TObjWarpBoss::update_warp_confirmation() {
         if (is_warp_cancelled() != 0) {
             state_step = 3;
         }
-        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE && is_local_client_floor_leader() && are_all_players_in_range()) {
+        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
+            is_local_client_floor_leader() && are_all_players_in_range()) {
             send_cmd_6A(2);
             state_step = 5;
         }
@@ -479,7 +491,8 @@ void TObjWarpBoss::update_warp_confirmation() {
             state_step = 1;
             break;
         }
-        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE && is_local_client_floor_leader() && are_all_players_in_range()) {
+        if (TWindowSubTradeMain::get_warp_state() != 0 && get_main_phase() == MAIN_PHASE_ONLINE &&
+            is_local_client_floor_leader() && are_all_players_in_range()) {
             send_cmd_6A(2);
             state_step = 5;
         }
@@ -566,7 +579,6 @@ void TObjWarpBoss::update_state() {
 }
 
 void TObjWarpBoss::warp_boss_handle_window() {
-
     switch (state_step) {
     case 0:
         state_step = 1;
@@ -684,7 +696,6 @@ void TObjWarpBoss::close_windows() {
     TWindowCtrl::unsuppress_slot(local_client_id);
 }
 
-
 TObjPlayer *find_local_boss_warp_player(TObjAreaWarp *warp, f32 range) {
     s32 current_floor;
     s32 temp_r3b;
@@ -692,7 +703,8 @@ TObjPlayer *find_local_boss_warp_player(TObjAreaWarp *warp, f32 range) {
     if (player != 0) {
         current_floor = get_current_floor();
         temp_r3b = player->get_floor();
-        if ((temp_r3b == current_floor) && (xz_distance_squared(&warp->position, &player->position) < (range * range))) {
+        if ((temp_r3b == current_floor) &&
+            (xz_distance_squared(&warp->position, &player->position) < (range * range))) {
             return player;
         }
     }
@@ -705,7 +717,8 @@ s32 TObjWarpBoss::are_all_players_in_range() {
     for (i = 0; i < 4; i++) {
         TObjPlayer *p = get_player_by_client_id(i);
         if (p != 0) {
-            if (p->get_floor() != get_current_floor() || xz_distance_squared(&p->position, &position) > warp_range * warp_range) {
+            if (p->get_floor() != get_current_floor() ||
+                xz_distance_squared(&p->position, &position) > warp_range * warp_range) {
                 ok = 0;
             }
         }
@@ -725,7 +738,8 @@ s32 TObjWarpBoss::is_warp_cancelled() {
     if (TObjWarpBossMulti::is_lobby_active() == 0) {
         return 0;
     }
-    if ((controller_input_state.controllers[0].stick_magnitude > 0.25f) || (find_local_boss_warp_player(this, warp_range) == NULL)) {
+    if ((controller_input_state.controllers[0].stick_magnitude > 0.25f) ||
+        (find_local_boss_warp_player(this, warp_range) == NULL)) {
         return 1;
     }
     return 0;
@@ -843,7 +857,7 @@ void TObjWarpBossMulti::run_task() {
 }
 
 void TObjWarpBossMulti::render() {
-    if ((s32) dest_floor == 14) {
+    if ((s32)dest_floor == 14) {
         if (xz_distance_squared(&camera_ctrl_instance->pos, &position) > 160000.0f) {
             return;
         }

@@ -8,9 +8,9 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 
 extern "C" {
-extern const DragonBulletParticles dragon_bullet_particles_mode1 = {0x224, 0x226, 0x229};
-extern const DragonBulletParticles dragon_bullet_particles_mode2 = {0x21A, 0x218, 0x229};
-extern const DragonBulletParticles dragon_bullet_particles_mode3 = {0x20A, 0x206, 0x209};
+extern const DragonBulletParticles dragon_bullet_particles_mode1 = { 0x224, 0x226, 0x229 };
+extern const DragonBulletParticles dragon_bullet_particles_mode2 = { 0x21A, 0x218, 0x229 };
+extern const DragonBulletParticles dragon_bullet_particles_mode3 = { 0x20A, 0x206, 0x209 };
 }
 const char TBoss8DragonEffBullet::class_name_string[] = "TBoss8DragonEffBullet";
 const char *TBoss8DragonEffBullet::name = TBoss8DragonEffBullet::class_name_string;
@@ -18,9 +18,9 @@ const char *TBoss8DragonEffBullet::name = TBoss8DragonEffBullet::class_name_stri
 #pragma push
 #pragma pool_data off
 
-TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source,
-                                           const Vec *target, s32 bullet_mode,
-                                           u16 entity_id) : TObject(parent) {
+TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source, const Vec *target, s32 bullet_mode,
+                                             u16 entity_id)
+    : TObject(parent) {
     m_name = TBoss8DragonEffBullet::name;
     VecCopy(&position, source);
     VecCopy(&direction, target);
@@ -59,7 +59,6 @@ TBoss8DragonEffBullet::~TBoss8DragonEffBullet() {
         trail = NULL;
     }
 }
-
 
 void TBoss8DragonEffBullet::run_task() {
     switch (state) {

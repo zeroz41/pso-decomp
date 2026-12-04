@@ -78,44 +78,46 @@ TBreakUpMdlData *boss3_volopt_instance;
 s32 recon_intro_stage;
 Vec *recon_model_matrix_ptr;
 
-
-EnemyMoveParams recon_ai_parameters = {225.0f, 0.9259259f, 0x600, {0, 0, 0, 0}};
+EnemyMoveParams recon_ai_parameters = { 225.0f, 0.9259259f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody recon_collision_body_template = {
-    {0.0f, 0.0f, 0.0f}, 5.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f
+    { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f
 };
 TObjMotionAction recon_animation_entries[6] = {
-    { MOTION_MODE_LOOP, 0, 8, 0.7f, 0 },
-    { MOTION_MODE_LOOP, 1, 9, 0.7f, 0 },
-    { MOTION_MODE_ONCE, 2, 4, 0.8f, 0 },
-    { MOTION_MODE_ONCE, 3, 5, 0.7f, 0 },
-    { MOTION_MODE_ONCE, 4, 6, 0.6f, 0 },
-    { MOTION_MODE_LOOP, 5, 7, 0.7f, 0 },
+    { MOTION_MODE_LOOP, 0, 8, 0.7f, 0 }, { MOTION_MODE_LOOP, 1, 9, 0.7f, 0 }, { MOTION_MODE_ONCE, 2, 4, 0.8f, 0 },
+    { MOTION_MODE_ONCE, 3, 5, 0.7f, 0 }, { MOTION_MODE_ONCE, 4, 6, 0.6f, 0 }, { MOTION_MODE_LOOP, 5, 7, 0.7f, 0 },
 };
 }
-f32 TObjEneRecobox::get_recon_offset_max() { return recon_offset_max; }
-f32 TObjEneRecobox::get_recon_rotate_rad() { return recon_rotate_rad; }
+
+f32 TObjEneRecobox::get_recon_offset_max() {
+    return recon_offset_max;
+}
+
+f32 TObjEneRecobox::get_recon_rotate_rad() {
+    return recon_rotate_rad;
+}
 
 extern "C" {
 
 void TObjEneRecon::load_resources() {
-  recon_recobox_static_instance = TObjEneRecobox::get_bml_resource();
-  boss3_volopt_instance = new TBreakUpMdlData(recon_recobox_static_instance->models->model);
-  recon_intro_stage = 0;
-  recon_model_matrix_ptr = 0;
-  recon_base_params = register_boss(66);
-  recon_attack_params = dispatch_shared_handler_b(66);
-  recon_resistance_params = register_object(66);
-  recon_behavior_params = (ReconParams *)dispatch_shared_handler_a(66);
-  TObjEneReconBomb::load_resources();
-  NpcAnimationBinding binding = recon_anim_binding;
-  binding.motions = recon_recobox_static_instance->motions;
-  TObjNpcEnemy::register_animated_chunk(0xC, recon_recobox_static_instance->models[0].model, recon_recobox_static_instance->models[0].texlist, &binding, recon_collision_body_template.radius, 15.0f);
+    recon_recobox_static_instance = TObjEneRecobox::get_bml_resource();
+    boss3_volopt_instance = new TBreakUpMdlData(recon_recobox_static_instance->models->model);
+    recon_intro_stage = 0;
+    recon_model_matrix_ptr = 0;
+    recon_base_params = register_boss(66);
+    recon_attack_params = dispatch_shared_handler_b(66);
+    recon_resistance_params = register_object(66);
+    recon_behavior_params = (ReconParams *)dispatch_shared_handler_a(66);
+    TObjEneReconBomb::load_resources();
+    NpcAnimationBinding binding = recon_anim_binding;
+    binding.motions = recon_recobox_static_instance->motions;
+    TObjNpcEnemy::register_animated_chunk(0xC, recon_recobox_static_instance->models[0].model,
+                                          recon_recobox_static_instance->models[0].texlist, &binding,
+                                          recon_collision_body_template.radius, 15.0f);
 }
 
 TObjEneRecon *TObjEneRecon::create(TObjEneRecobox *owner, u16 id, s32 index, Vec *pos, Vec *dir) {
     return new TObjEneRecon(tl_04, owner, id, index, pos, dir);
 }
-
 }
 
 void TObjEneRecon::release_static_instance() {
@@ -126,7 +128,8 @@ void TObjEneRecon::release_static_instance() {
     }
 }
 
-TObjEneRecon::TObjEneRecon(TObject *parent, TObjEneRecobox *owner, u16 id, s32 index, Vec *pos, Vec *dir) : TObjEneDD_ST(parent) {
+TObjEneRecon::TObjEneRecon(TObject *parent, TObjEneRecobox *owner, u16 id, s32 index, Vec *pos, Vec *dir)
+    : TObjEneDD_ST(parent) {
     m_name = TObjEneRecon_name_ref;
     owner_id = owner->get_entity_id();
     init_common_from(owner);
@@ -145,6 +148,7 @@ extern "C" {
 
 #pragma push
 #pragma fp_contract on
+
 void TObjEneRecon::init_state() {
     init_position_vectors();
     model = recon_recobox_static_instance->models->model;
@@ -154,7 +158,7 @@ void TObjEneRecon::init_state() {
     set_motion_list(recon_recobox_static_instance->motions);
     this->requested_action = 0;
     set_animation((this->requested_action));
-    set_requested_action((int) (this->requested_action));
+    set_requested_action((int)(this->requested_action));
     reset_hp(recon_base_params, recon_attack_params, recon_resistance_params);
     add_machine_attribute();
     movementParameters = &recon_ai_parameters;
@@ -171,9 +175,9 @@ void TObjEneRecon::init_state() {
     velocity.z = 0.0f;
     pad_458 = 0.0f;
     pad_45C = 0;
-    offset_max = (f32) FUSED_MUL_ADD(2.0f, calc_elapsed_scaled(), 45.0f);
-    strike_height = (f32) __fmadds(2.0f, calc_elapsed_scaled(), 15.0f);
-    rotate_rad = (f32) __fmadds(5.0f, calc_elapsed_scaled(), 50.0f);
+    offset_max = (f32)FUSED_MUL_ADD(2.0f, calc_elapsed_scaled(), 45.0f);
+    strike_height = (f32)__fmadds(2.0f, calc_elapsed_scaled(), 15.0f);
+    rotate_rad = (f32)__fmadds(5.0f, calc_elapsed_scaled(), 50.0f);
     attacking = 0;
     emitter = NULL;
     emitter_side = 0;
@@ -205,8 +209,8 @@ void TObjEneRecon::init_state() {
     this->mode = 0;
     this->dispatch_action(this->mode, 4);
 }
-#pragma pop
 
+#pragma pop
 }
 
 TObjEneRecon::~TObjEneRecon() {
@@ -318,15 +322,21 @@ void TObjEneRecon::dispatch_action(u32 state, s32 reason) {
 
 extern "C" {
 
-void TObjEneRecon::refresh_target() {  }
+void TObjEneRecon::refresh_target() {}
 
 void TObjEneRecon::run_death_reaction() {
     if (mode != 7 && mode != 8) {
         transition_enemy_state(7);
     }
 }
-void TObjEneRecon::run_hit_reaction() { if (this->mode != 6) { transition_enemy_state(6); } }
-void TObjEneRecon::run_miss_reaction() {  }
+
+void TObjEneRecon::run_hit_reaction() {
+    if (this->mode != 6) {
+        transition_enemy_state(6);
+    }
+}
+
+void TObjEneRecon::run_miss_reaction() {}
 
 void TObjEneRecon::sync_height() {
     enemy_copy_target_destination();
@@ -369,13 +379,11 @@ void TObjEneRecon::update_collide_flag() {
     recon_flags &= ~2;
 }
 
-
 void TObjEneRecon::update_position_from_offsets() {
     body_center.x = position.x;
     body_center.z = position.z;
     VecCopy(&center, &body_center);
 }
-
 }
 
 #pragma push
@@ -391,6 +399,7 @@ void TObjEneRecon::clamp_min_height() {
     }
     body_center.y = hover_height;
 }
+
 #pragma pop
 
 void TObjEneRecon::check_collisions() {
@@ -442,7 +451,8 @@ f32 TObjEneRecon::approach_value(f32 current, f32 target) {
 
 s32 TObjEneRecon::is_in_strike_range() {
     f32 facing;
-    if ((destination_distance < (5.0f + recon_attack_params->get_attack_range())) && (fabs_float((f32) (hover_height - destination.y)) < 1.0f)) {
+    if ((destination_distance < (5.0f + recon_attack_params->get_attack_range())) &&
+        (fabs_float((f32)(hover_height - destination.y)) < 1.0f)) {
         facing = vec3_dot(&velocity, &destination_direction);
         if (facing >= cos_table_lookup(attack_params->get_attack_angle())) {
             return 1;
@@ -510,7 +520,6 @@ void TObjEneRecon::retarget() {
     transition_enemy_state(4);
     attacking = 0;
 }
-
 
 u16 TObjEneRecon::get_attack_target_id() {
     if (attacking != 0) {
@@ -733,7 +742,8 @@ void TObjEneRecon::state_attack(s32 reason) {
             if (hit_window == 1) {
                 for (i = 0; i < entity_table_count; i++) {
                     p = TObjPlayer::get_player_data(i);
-                    if (TObjCollidable::is_valid_and_active(p) && p != NULL && p->get_entity_id() < FIRST_ENEMY_ID && !p->is_actor_dead()) {
+                    if (TObjCollidable::is_valid_and_active(p) && p != NULL && p->get_entity_id() < FIRST_ENEMY_ID &&
+                        !p->is_actor_dead()) {
                         d = horizontal_distance_squared(&p->body_center, &root_node_position);
                         if (d <= attack_params->get_damage_radius() * attack_params->get_damage_radius()) {
                             DirectAttackPayload attack;
@@ -799,8 +809,8 @@ void TObjEneRecon::state_bomb_attack(s32 reason) {
         case 0:
             enemy_copy_target_destination();
             update_velocity();
-            rotation.y = approach_angle_limited(rotation.y,
-                (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)),
+            rotation.y = approach_angle_limited(
+                rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(destination_direction.x, destination_direction.z)),
                 0x400);
             (state_timer)++;
             if (state_timer > 15) {
@@ -914,7 +924,6 @@ void TObjEneRecon::state_orbit(s32 reason) {
     }
 }
 
-
 void TObjEneRecon::state_fade_out(s32 reason) {
     TObjEneRecobox *box;
 
@@ -955,7 +964,6 @@ void TObjEneRecon::state_fade_out(s32 reason) {
         break;
     }
 }
-
 
 #pragma push
 #pragma opt_common_subs off
@@ -1005,6 +1013,7 @@ void TObjEneRecon::state_damage(s32 reason) {
         break;
     }
 }
+
 #pragma pop
 
 void TObjEneRecon::state_death(s32 reason) {
@@ -1069,14 +1078,12 @@ void TObjEneRecon::state_death(s32 reason) {
             spawn_particle_effect_with_flags(&position, 69, 0x40);
             spawn_particle_effect_with_flags(&position, 70, 0x40);
             play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A80D), &position, 0, 0);
-            create_breakup_mdl(boss3_volopt_instance, &recon_breakup_params,
-                               texlist, &body_center, rotation.y);
+            create_breakup_mdl(boss3_volopt_instance, &recon_breakup_params, texlist, &body_center, rotation.y);
             break;
         }
         break;
     }
 }
-
 
 void TObjEneRecon::handle_message(s32 message) {
     TObjEneRecobox *box;
@@ -1110,17 +1117,16 @@ f32 TObjEneRecon::get_bomb_speed() {
 }
 
 s32 TObjEneRecon::calc_scaled_value() {
-    return (s32) (30.0f * (f32) recon_behavior_params->bomb_seconds);
+    return (s32)(30.0f * (f32)recon_behavior_params->bomb_seconds);
 }
 
 s32 TObjEneRecon::is_dead() {
     return mode == 8 || mode == 7;
 }
-
 }
 
 s32 TObjEneRecon::is_anim_5() {
-    return (u8) (mode == 5);
+    return (u8)(mode == 5);
 }
 
 void TObjEneRecon::update_ground_probe() {
@@ -1142,12 +1148,12 @@ void TObjEneRecon::update_ground_probe() {
     }
 }
 
-void TObjEneRecon::run_demo_task() {  }
+void TObjEneRecon::run_demo_task() {}
 
 extern "C" {
 
 void TObjEneRecon::advance_intro_stage(NJS_OBJECT *) {
-    switch ((s32) recon_intro_stage) {
+    switch ((s32)recon_intro_stage) {
     case 0:
         push_matrix();
         forward_split_screen_view_matrix();
@@ -1160,6 +1166,7 @@ void TObjEneRecon::advance_intro_stage(NJS_OBJECT *) {
     }
     recon_intro_stage += 1;
 }
+
 #pragma push
 #pragma opt_common_subs off
 
@@ -1184,7 +1191,7 @@ void TObjEneRecon::render() {
                 saved_model_render_flags = model_render_flags;
                 saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
                 saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-                if (((s16) mode == 5) && fade.has_visible_opacity()) {
+                if (((s16)mode == 5) && fade.has_visible_opacity()) {
                     fade.set_flags_and_apply_damage_color();
                     if (defer_render() != 0) {
                         draw_now = 0;
@@ -1198,8 +1205,8 @@ void TObjEneRecon::render() {
                     update_secondary_light();
                     set_texture_list(texlist);
                     push_matrix();
-                    translate_matrix(0, (f32) (position.x), (f32) (hover_height), (f32) (position.z));
-                    rotate_matrix_y(0, (int) (rotation.y));
+                    translate_matrix(0, (f32)(position.x), (f32)(hover_height), (f32)(position.z));
+                    rotate_matrix_y(0, (int)(rotation.y));
                     TObjEneDD::enable_model_depth_write();
                     recon_intro_stage = 0;
                     recon_model_matrix_ptr = &root_node_position;
@@ -1220,7 +1227,7 @@ void TObjEneRecon::render() {
                     pop_matrix();
                     update_primary_light();
                 }
-                if (((s16) mode == 5) && fade.has_visible_opacity()) {
+                if (((s16)mode == 5) && fade.has_visible_opacity()) {
                     fade.clear_flag_and_notify();
                 }
                 model_render_flags = saved_model_render_flags;
@@ -1230,16 +1237,16 @@ void TObjEneRecon::render() {
         }
     }
 }
-#pragma pop
 
+#pragma pop
 
 s32 TObjEneRecon::render_model_if_visible() {
     if ((s32)main_task.get_task_flags() & 0x20) {
         if (push_reflection_matrix(&floor_point) != 0) {
             set_texture_list(this->texlist);
             push_matrix();
-            translate_matrix(0, (f32) (position.x), (f32) (hover_height), (f32) (position.z));
-            rotate_matrix_y(0, (int) (this->rotation.y));
+            translate_matrix(0, (f32)(position.x), (f32)(hover_height), (f32)(position.z));
+            rotate_matrix_y(0, (int)(this->rotation.y));
             this->draw();
             pop_matrix();
             restore_render_scissor(1);
@@ -1265,19 +1272,18 @@ void TObjEneRecon::render_demo() {
 }
 
 void TObjEneRecon::render_shadows() {
-  NJS_OBJECT *bml_model;
-  if (recon_recobox_static_instance != NULL)
-  {
-    NJS_TEXLIST *bml_texlist;
-    bml_model = get_bml_model(recon_recobox_static_instance, 2);
-    bml_texlist = get_bml_texlist(recon_recobox_static_instance, 2);
-    push_matrix();
-    translate_matrix(0, position.x, position.y, position.z);
-    rotate_matrix_zyx(0, this->rotation.x, this->rotation.y, this->rotation.z);
-    scale_matrix(0, 1.5f, 1.5f, 1.5f);
-    set_texture_list(bml_texlist);
-    draw_chunk_object(bml_model);
-    pop_matrix();
-  }
+    NJS_OBJECT *bml_model;
+    if (recon_recobox_static_instance != NULL) {
+        NJS_TEXLIST *bml_texlist;
+        bml_model = get_bml_model(recon_recobox_static_instance, 2);
+        bml_texlist = get_bml_texlist(recon_recobox_static_instance, 2);
+        push_matrix();
+        translate_matrix(0, position.x, position.y, position.z);
+        rotate_matrix_zyx(0, this->rotation.x, this->rotation.y, this->rotation.z);
+        scale_matrix(0, 1.5f, 1.5f, 1.5f);
+        set_texture_list(bml_texlist);
+        draw_chunk_object(bml_model);
+        pop_matrix();
+    }
 }
 }

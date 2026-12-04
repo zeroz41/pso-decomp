@@ -16,6 +16,7 @@ public:
     virtual void render();
     virtual ~TScreenFade();
     f32 alpha;
+
     union {
         s32 packed_color; // color as one word
         NJS_COLOR fade_color;

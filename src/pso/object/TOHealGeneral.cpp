@@ -30,22 +30,23 @@
 
 const char *bm_fe_obj_kaifuku_moto_model_names[2] = { "fe_obj_kaifuku_moto.nj", NULL };
 const char *bm_fe_obj_kaifuku_moto_motion_names[1] = { NULL };
-BmlResourceDescriptor bm_fe_obj_kaifuku_moto_resource_descriptor = {
-    "bm_fe_obj_kaifuku_moto.bml", bm_fe_obj_kaifuku_moto_model_names, bm_fe_obj_kaifuku_moto_motion_names, 1, 0
-};
+BmlResourceDescriptor bm_fe_obj_kaifuku_moto_resource_descriptor = { "bm_fe_obj_kaifuku_moto.bml",
+                                                                     bm_fe_obj_kaifuku_moto_model_names,
+                                                                     bm_fe_obj_kaifuku_moto_motion_names, 1, 0 };
 // The Episode II ring.
 const char *fe_obj_kaifuku_moto_2_model_names[2] = { "fe_obj_kaifuku_moto.gj", NULL };
 const char *fe_obj_kaifuku_moto_2_motion_names[1] = { NULL };
-BmlResourceDescriptor fe_obj_kaifuku_moto_2_resource_descriptor = {
-    "fe_obj_kaifuku_moto_2.bml", fe_obj_kaifuku_moto_2_model_names, fe_obj_kaifuku_moto_2_motion_names, 1, 0
-};
-CollisionBody heal_general_collision_body_part = {
-    { 0.0f, 20.0f, 0.0f }, 10.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f
-};
+BmlResourceDescriptor fe_obj_kaifuku_moto_2_resource_descriptor = { "fe_obj_kaifuku_moto_2.bml",
+                                                                    fe_obj_kaifuku_moto_2_model_names,
+                                                                    fe_obj_kaifuku_moto_2_motion_names, 1, 0 };
+CollisionBody heal_general_collision_body_part = { { 0.0f, 20.0f, 0.0f }, 10.0f, 0.0f, 0, 0x10003,
+                                                   { 0.0f, 0.0f, 0.0f },  0.0f };
 const char *TOHealGeneral::class_name = "TOHealGeneral";
 BmlResource *TOHealGeneral::model_resource;
 
-Vec *TOHealGeneral::get_center() { return &effect_pos[1]; }
+Vec *TOHealGeneral::get_center() {
+    return &effect_pos[1];
+}
 
 TOHealGeneral::TOHealGeneral(ObjectSetData *set_data) : TObjMapObject(tl_05) {
     s32 i;
@@ -193,8 +194,7 @@ void TOHealGeneral::find_heal_target() {
             continue;
         }
         heal_target = id;
-        if (player->get_actor_hp() < player->get_hpmax() ||
-            player->get_actor_tp() < player->get_tpmax() ||
+        if (player->get_actor_hp() < player->get_hpmax() || player->get_actor_tp() < player->get_tpmax() ||
             (u32)player->get_recovery_need_flags() != 0 ||
             (player->is_alive_and_ready() && !player->are_traps_full())) {
             TParticleCtrl *effect;
@@ -219,6 +219,7 @@ void TOHealGeneral::find_heal_target() {
         }
     }
 }
+
 #pragma pop
 
 void TOHealGeneral::apply_heal_to_target() {
@@ -270,6 +271,7 @@ void TOHealGeneral::update_closing() {
         }
     }
 }
+
 #pragma pop
 
 void TOHealGeneral::update_demo() {}

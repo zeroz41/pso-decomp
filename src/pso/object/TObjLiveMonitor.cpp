@@ -48,7 +48,7 @@ const char *bm_obj_boss8_monitor_model_names[4] = {
     "fe_obj_monitor_dai_4bunkatu.gj",
     NULL,
 };
-const char *bm_obj_boss8_monitor_motion_names[1] = {NULL};
+const char *bm_obj_boss8_monitor_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_obj_boss8_monitor_resource_descriptor = {
     "bm_obj_boss8_monitor.bml", bm_obj_boss8_monitor_model_names, bm_obj_boss8_monitor_motion_names, 3, 0,
 };
@@ -67,7 +67,9 @@ void reset_live_camera_ctrl_globals(void) {
 
 void release_live_camera_ctrl_globals(void) {}
 
-s32 TObjLiveCameraCtrl::is_enabled() { return enabled; }
+s32 TObjLiveCameraCtrl::is_enabled() {
+    return enabled;
+}
 
 TObjLiveCameraCtrl *TObjLiveCameraCtrl::get_instance(s32 slot) {
     if (slot < 0) {
@@ -115,7 +117,8 @@ TObjLiveCameraCtrl::TObjLiveCameraCtrl(TObject *parent) : TObject(parent) {
 
 TObjLiveCameraCtrl::~TObjLiveCameraCtrl() {
     instances[slot] = NULL;
-    if (view != NULL) view->queue_destruction();
+    if (view != NULL)
+        view->queue_destruction();
 }
 
 void TObjLiveCameraCtrl::run_task() {
@@ -142,7 +145,6 @@ void TObjLiveCameraCtrl::update_toggle_state() {
         enabled = 1;
     }
 }
-
 
 void TObjLiveCameraCtrl::update_live_camera() {
     TBoss8Dragon *boss;
@@ -195,7 +197,6 @@ void TObjLiveCameraCtrl::update_live_camera() {
         break;
     }
 }
-
 
 void TObjLiveCameraCtrl::choose_next_camera_shot() {
     f32 r;
@@ -270,9 +271,13 @@ void TObjLiveCameraCtrl::turn_orbit_toward(int angle) {
     orbit_angle += step;
 }
 
-u16 TObjLiveCameraCtrl::get_player_target() { return local_client_id; }
+u16 TObjLiveCameraCtrl::get_player_target() {
+    return local_client_id;
+}
 
-u16 TObjLiveCameraCtrl::get_boss_target() { return get_boss8_dragon_part_entity_id(0); }
+u16 TObjLiveCameraCtrl::get_boss_target() {
+    return get_boss8_dragon_part_entity_id(0);
+}
 
 void TObjLiveCameraCtrl::load_view_texture() {
     if (view != NULL) {
@@ -280,9 +285,9 @@ void TObjLiveCameraCtrl::load_view_texture() {
     }
 }
 
-void TObjLiveMonitor::load_resources() {  }
+void TObjLiveMonitor::load_resources() {}
 
-void TObjLiveMonitor::free_resources() {  }
+void TObjLiveMonitor::free_resources() {}
 
 void *TObjLiveCamera::create(ObjectSetData *set_data) {
     return new TObjLiveCamera(tl_05, set_data);
@@ -295,15 +300,17 @@ TObjLiveCamera::TObjLiveCamera(TObject *parent, ObjectSetData *set_data) : TObjB
 
 TObjLiveCamera::~TObjLiveCamera() {}
 
-void TObjLiveCamera::run_task() {  }
+void TObjLiveCamera::run_task() {}
 
-void TObjLiveCamera::render() {  }
+void TObjLiveCamera::render() {}
 
 void TObjLiveCamera::load_static_resource() {
     live_monitor_shared_resource = new BmlResource(5, &bm_obj_boss8_monitor_resource_descriptor, 0, 0, NULL);
 }
 
-void TObjLiveCamera::free_static_resource() { delete live_monitor_shared_resource; }
+void TObjLiveCamera::free_static_resource() {
+    delete live_monitor_shared_resource;
+}
 
 void *TObjLiveMonitor::create(TObject *parent) {
     return new TObjLiveMonitor(parent);
@@ -319,7 +326,9 @@ TObjLiveMonitor::TObjLiveMonitor(TObject *parent) : TObject(parent) {
 
 TObjLiveMonitor::~TObjLiveMonitor() {}
 
-void TObjLiveMonitor::run_task() { choose_next_screen(); }
+void TObjLiveMonitor::run_task() {
+    choose_next_screen();
+}
 
 void TObjLiveMonitor::render() {
     TObjLiveCameraCtrl *camera = TObjLiveCameraCtrl::get_instance(0);
@@ -336,6 +345,7 @@ void TObjLiveMonitor::render() {
 }
 
 #pragma fp_contract on
+
 void TObjLiveMonitor::choose_next_screen() {
     f32 r;
     if (this->screen_timer >= 0) {
@@ -350,6 +360,7 @@ void TObjLiveMonitor::choose_next_screen() {
         }
     }
 }
+
 #pragma fp_contract reset
 
 int TObjLiveMonitor::render_live_monitor_screen() {
@@ -399,7 +410,7 @@ int TObjLiveMonitor::render_live_monitor_screen() {
 s32 TObjLiveMonitorSmall::spawn_all(TObject *parent) {
     NJS_OBJECT *node;
 
-    if ((s8) live_monitor_small_fish_spawned_flag == 0) {
+    if ((s8)live_monitor_small_fish_spawned_flag == 0) {
         live_monitor_small_spawned_flag = 1;
         live_monitor_small_fish_spawned_flag = 1;
     }
@@ -420,6 +431,10 @@ TObjLiveMonitorSmall::TObjLiveMonitorSmall(TObject *parent, NJS_OBJECT *model) :
 
 TObjLiveMonitorSmall::~TObjLiveMonitorSmall() {}
 
-void TObjLiveMonitorSmall::run_task() { choose_next_screen(); }
+void TObjLiveMonitorSmall::run_task() {
+    choose_next_screen();
+}
 
-void TObjLiveMonitorSmall::render() { this->render_live_monitor_screen(); }
+void TObjLiveMonitorSmall::render() {
+    this->render_live_monitor_screen();
+}

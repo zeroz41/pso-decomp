@@ -19,6 +19,7 @@ public:
     TObjBase *m_owner;
     s32 m_timer;
 };
+
 LAYOUT_ASSERT(TTecRestaEff_size, sizeof(TTecRestaEff) == 0x30);
 
 #endif

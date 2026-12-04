@@ -26,7 +26,7 @@ int shop_weapon_stock_level;
 s32 shop_weapon_stock_target_counts[4];
 s32 shop_weapon_stock_counts[4];
 s32 shop_weapon_stock_generated_flags[4];
-TItemData *shop_weapon_stock_buffers[4];  // each stock table's generated items, 16 of 0x14 bytes
+TItemData *shop_weapon_stock_buffers[4]; // each stock table's generated items, 16 of 0x14 bytes
 
 #pragma push
 #pragma optimization_level 1
@@ -64,6 +64,7 @@ void load_weapon_random_tables(void) {
     }
     shop_weapon_stock_level = 0;
 }
+
 #pragma pop
 
 #pragma push
@@ -82,6 +83,7 @@ void free_weapon_random_tables(void) {
         lobby_weapon_random_tables_ptr = NULL;
     }
 }
+
 #pragma pop
 
 #pragma push
@@ -95,6 +97,7 @@ void mark_shop_weapon_sold_out(s32 index, s32 slot) {
         }
     }
 }
+
 #pragma pop
 
 void clear_shop_weapon_flags(void) {
@@ -108,6 +111,7 @@ void get_shop_weapon_stock_item(TItemData *dst, s32 idx, s32 tbl) {
     ItemDataBytes *arr = (ItemDataBytes *)shop_weapon_stock_buffers[tbl];
     *(ItemDataBytes *)dst = arr[idx];
 }
+
 #pragma pop
 
 #pragma push
@@ -115,88 +119,75 @@ void get_shop_weapon_stock_item(TItemData *dst, s32 idx, s32 tbl) {
 #pragma dont_inline on
 
 void generate_shop_weapon_stock(s32 tbl) {
-  long long row_offset;
-  TItemData item;
-  ShopPool pool;
-  TItemData *stock;
-  s32 n;
-  ShopStockEntry *e;
-  s32 i;
-  u8 c;
-  s32 id;
-  ShopStockTier *t;
-  ShopStockEntry *ents;
-  if ((lobby_weapon_random_tables_ptr != NULL) && (shop_weapon_stock_generated_flags[tbl] == 0))
-  {
-    shop_weapon_stock_generated_flags[tbl] = 1;
-    shop_weapon_stock_target_counts[tbl] = 0;
-    shop_weapon_stock_counts[tbl] = 0;
-    stock = shop_weapon_stock_buffers[tbl];
-    shop_weapon_stock_target_counts[tbl] = level_to_reward(shop_weapon_stock_level);
-    pool.clear();
-    id = get_level_tier(shop_weapon_stock_level);
-    t = &lobby_weapon_random_tables_ptr->stock_tiers[id];
-    i = 0;
-    n = t->count;
-    ents = t->ents;
-    row_offset = n * shop_section_id;
-    e = ents + row_offset;
-    while ((i++) < n)
-    {
-      for (c = e->count; c != 0; c--)
-      {
-        pool.push(e->id);
-      }
-      e++;
-    }
-    pool.shuffle_n_times(4);
-    while (shop_weapon_stock_counts[tbl] < shop_weapon_stock_target_counts[tbl])
-    {
-      id = pool.pop();
-      if (id == (-1))
-      {
-        continue;
-      }
-      item.init();
-      if (id == 0x39)
-      {
-        if (shop_section_id_weapon_table_a[shop_section_id].group != (-1))
-        {
-          item.data1.data_u8[0] = 0;
-          item.data1.data_u8[1] = shop_section_id_weapon_table_a[shop_section_id].group;
-          item.data1.data_u8[2] = shop_section_id_weapon_table_a[shop_section_id].subtype;
+    long long row_offset;
+    TItemData item;
+    ShopPool pool;
+    TItemData *stock;
+    s32 n;
+    ShopStockEntry *e;
+    s32 i;
+    u8 c;
+    s32 id;
+    ShopStockTier *t;
+    ShopStockEntry *ents;
+    if ((lobby_weapon_random_tables_ptr != NULL) && (shop_weapon_stock_generated_flags[tbl] == 0)) {
+        shop_weapon_stock_generated_flags[tbl] = 1;
+        shop_weapon_stock_target_counts[tbl] = 0;
+        shop_weapon_stock_counts[tbl] = 0;
+        stock = shop_weapon_stock_buffers[tbl];
+        shop_weapon_stock_target_counts[tbl] = level_to_reward(shop_weapon_stock_level);
+        pool.clear();
+        id = get_level_tier(shop_weapon_stock_level);
+        t = &lobby_weapon_random_tables_ptr->stock_tiers[id];
+        i = 0;
+        n = t->count;
+        ents = t->ents;
+        row_offset = n * shop_section_id;
+        e = ents + row_offset;
+        while ((i++) < n) {
+            for (c = e->count; c != 0; c--) {
+                pool.push(e->id);
+            }
+            e++;
         }
-      }
-      else
-        if (id == 0x3A)
-      {
-        if (shop_section_id_weapon_table_b[shop_section_id].group != (-1))
-        {
-          item.data1.data_u8[0] = 0;
-          item.data1.data_u8[1] = shop_section_id_weapon_table_b[shop_section_id].group;
-          item.data1.data_u8[2] = shop_section_id_weapon_table_b[shop_section_id].subtype;
+        pool.shuffle_n_times(4);
+        while (shop_weapon_stock_counts[tbl] < shop_weapon_stock_target_counts[tbl]) {
+            id = pool.pop();
+            if (id == (-1)) {
+                continue;
+            }
+            item.init();
+            if (id == 0x39) {
+                if (shop_section_id_weapon_table_a[shop_section_id].group != (-1)) {
+                    item.data1.data_u8[0] = 0;
+                    item.data1.data_u8[1] = shop_section_id_weapon_table_a[shop_section_id].group;
+                    item.data1.data_u8[2] = shop_section_id_weapon_table_a[shop_section_id].subtype;
+                }
+            } else if (id == 0x3A) {
+                if (shop_section_id_weapon_table_b[shop_section_id].group != (-1)) {
+                    item.data1.data_u8[0] = 0;
+                    item.data1.data_u8[1] = shop_section_id_weapon_table_b[shop_section_id].group;
+                    item.data1.data_u8[2] = shop_section_id_weapon_table_b[shop_section_id].subtype;
+                }
+            } else {
+                item.data1.data_u8[0] = 0;
+                item.data1.data_u8[1] = shop_weapon_group_subtype_table[id].group;
+                item.data1.data_u8[2] = shop_weapon_group_subtype_table[id].subtype;
+            }
+            roll_shop_weapon_grind(&item);
+            roll_shop_weapon_special(&item);
+            roll_shop_weapon_first_bonus(&item);
+            roll_shop_weapon_second_bonus(&item);
+            item.data1.data_u8[10] = 0;
+            item.data1.data_u8[11] = 0;
+            if (is_duplicate_shop_weapon(&item, tbl) == 1) {
+                stock[shop_weapon_stock_counts[tbl]++].copy_from(&item);
+            }
         }
-      }
-      else
-      {
-        item.data1.data_u8[0] = 0;
-        item.data1.data_u8[1] = shop_weapon_group_subtype_table[id].group;
-        item.data1.data_u8[2] = shop_weapon_group_subtype_table[id].subtype;
-      }
-      roll_shop_weapon_grind(&item);
-      roll_shop_weapon_special(&item);
-      roll_shop_weapon_first_bonus(&item);
-      roll_shop_weapon_second_bonus(&item);
-      item.data1.data_u8[10] = 0;
-      item.data1.data_u8[11] = 0;
-      if (is_duplicate_shop_weapon(&item, tbl) == 1)
-      {
-        stock[shop_weapon_stock_counts[tbl]++].copy_from(&item);
-      }
+        sort_shop_items(stock, shop_weapon_stock_counts[tbl], 2);
     }
-    sort_shop_items(stock, shop_weapon_stock_counts[tbl], 2);
-  }
 }
+
 #pragma pop
 
 void generate_shop_weapon_stock_at_level(s32 shop, s32 level) {
@@ -217,7 +208,8 @@ void roll_shop_weapon_grind(TItemData *item) {
     hi = lobby_weapon_random_tables_ptr->favored_grind_ranges;
     b = classify_level_bracket_narrow(shop_weapon_stock_level);
     if (b != -1) {
-        if (section_id_favored_grind_table[shop_section_id] != -1 && item->data1.data_u8[1] == section_id_favored_grind_table[shop_section_id]) {
+        if (section_id_favored_grind_table[shop_section_id] != -1 &&
+            item->data1.data_u8[1] == section_id_favored_grind_table[shop_section_id]) {
             v = (hi[b].max + 1) * ((1.0f / 32768.0f) * (f32)rand());
             if (v < hi[b].min) {
                 v = hi[b].min;
@@ -235,6 +227,7 @@ void roll_shop_weapon_grind(TItemData *item) {
         item->data1.data_u8[3] = m;
     }
 }
+
 #pragma pop
 
 #pragma push
@@ -273,6 +266,7 @@ void roll_shop_weapon_special(TItemData *item) {
         break;
     }
 }
+
 #pragma pop
 
 #pragma push
@@ -328,6 +322,7 @@ void roll_shop_weapon_first_bonus(TItemData *item) {
         break;
     }
 }
+
 #pragma pop
 
 #pragma push
@@ -383,6 +378,7 @@ void roll_shop_weapon_second_bonus(TItemData *item) {
         break;
     }
 }
+
 #pragma pop
 
 #pragma push
@@ -407,6 +403,7 @@ s32 is_duplicate_shop_weapon(TItemData *item, s32 tbl) {
     }
     return (n <= 1) ? 1 : 0;
 }
+
 #pragma pop
 
 s32 level_to_reward(s32 shop_weapon_stock_level) {
@@ -429,7 +426,7 @@ s32 level_to_reward(s32 shop_weapon_stock_level) {
 }
 
 s32 get_level_tier(s32 level) {
-    if ((s32) shop_difficulty_tier != 3) {
+    if ((s32)shop_difficulty_tier != 3) {
         if ((level >= 1) && (level <= 10)) {
             return 0;
         }

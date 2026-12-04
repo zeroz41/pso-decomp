@@ -60,8 +60,8 @@ public:
     s32 f294;
     s32 load_state;
     s32 next_group_state;
-    s32 output_mode;              // 0, 1 or 2: what set_output_mode gave sndOutputMode
-    f32 surround_scale;           // weight of the surround term of a voice's spatial mix
+    s32 output_mode;    // 0, 1 or 2: what set_output_mode gave sndOutputMode
+    f32 surround_scale; // weight of the surround term of a voice's spatial mix
     s32 f2A8;
     s32 rng_seed;
     s32 route_pos;
@@ -80,7 +80,8 @@ public:
 };
 
 LAYOUT_ASSERT(SoundControlState_reverb_level_offset, offsetof(SoundControlState, reverb_level) == 0x27C);
-LAYOUT_ASSERT(SoundControlState_voice_volume_adjustment_offset, offsetof(SoundControlState, voice_volume_adjustment) == 0x280);
+LAYOUT_ASSERT(SoundControlState_voice_volume_adjustment_offset,
+              offsetof(SoundControlState, voice_volume_adjustment) == 0x280);
 
 LAYOUT_ASSERT(SoundControlState_ms_offset, offsetof(SoundControlState, ms) == 0x308);
 
@@ -107,12 +108,9 @@ u16 update_crc16_ccitt(u16 crc, u8 c);
 s32 set_voice_pitch_slide(struct SoundRequestVoice *voice, s32 target, s32 duration);
 s32 tick_sound_voice(struct SoundRequestVoice *v);
 
-
-
 typedef struct ResolveSoundEffectBankRange {
     s32 start;
     s32 end;
 } ResolveSoundEffectBankRange;
-
 
 #endif

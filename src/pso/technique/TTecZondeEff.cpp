@@ -55,7 +55,8 @@ TTecZondeEff::TTecZondeEff(TObject *parent, Vec *from, Vec *dir, f32 length) : T
     active = 0;
 }
 
-TTecZondeEff::TTecZondeEff(TObject *parent, Vec *from, Vec *dir, s32 decay, s32 start, f32 length, f32 scale) : TObject(parent) {
+TTecZondeEff::TTecZondeEff(TObject *parent, Vec *from, Vec *dir, s32 decay, s32 start, f32 length, f32 scale)
+    : TObject(parent) {
     m_name = TTecZondeEff_class_name;
     this->scale = scale;
     this->decay = decay;
@@ -140,7 +141,8 @@ void TTecZondeEff::render() {
     model_render_flags = id | 0x10;
     begin_effect_render();
     set_depth_buffer_settings_1();
-    if (project_lightning_points(screen_points, strip_widths, strip_heights) != 0 && build_lightning_strip(verts, screen_points, strip_widths, strip_heights) != 0) {
+    if (project_lightning_points(screen_points, strip_widths, strip_heights) != 0 &&
+        build_lightning_strip(verts, screen_points, strip_widths, strip_heights) != 0) {
         set_additive_blend();
         draw_window_vertices((WindowVertex *)verts, point_count * 2, (u32)TTecZondeEff::beam_texture_id, 1);
         set_default_alpha_blend();
@@ -209,7 +211,6 @@ s32 TTecZondeEff::calc_dominant_axis() {
 }
 
 void TTecZondeEff::calc_lightning_scatter_direction(s32 axis, Vec *out) {
-
     switch (axis) {
     case 0: {
         f32 a, inv, q, p, b;
@@ -253,82 +254,98 @@ void TTecZondeEff::calc_lightning_scatter_direction(s32 axis, Vec *out) {
     }
 }
 
-
 s32 TTecZondeEff::project_lightning_points(Vec *out, f32 *strip_widths, f32 *strip_heights) {
-  f32 sy0;
-  f32 sx0;
-  f32 cx;
-  f32 cy;
-  s32 i;
-  sy0 = screen_projection.distance;
-  sx0 = screen_projection.distance * (480.0f / (480.0f * screen_projection.width));
-  cx = screen_projection.center_x;
-  cy = screen_projection.center_y;
-  for (i = 0; i < point_count; i++)
-  {
-    Vec v;
-    f32 w;
-    f32 sx;
-    f32 sy;
-    matrix_mult_vec(0, &points[i], &v);
-    if (v.z >= 1.0f)
-    {
-      scale = scale;
-      v.z = 1.0f;
+    f32 sy0;
+    f32 sx0;
+    f32 cx;
+    f32 cy;
+    s32 i;
+    sy0 = screen_projection.distance;
+    sx0 = screen_projection.distance * (480.0f / (480.0f * screen_projection.width));
+    cx = screen_projection.center_x;
+    cy = screen_projection.center_y;
+    for (i = 0; i < point_count; i++) {
+        Vec v;
+        f32 w;
+        f32 sx;
+        f32 sy;
+        matrix_mult_vec(0, &points[i], &v);
+        if (v.z >= 1.0f) {
+            scale = scale;
+            v.z = 1.0f;
+        }
+        w = 1.0f / (-v.z);
+        v.y = -v.y;
+        sx = sx0 * w;
+        sy = sy0 * w;
+        out[i].x = __fmadds(v.x, sx, cx);
+        out[i].y = __fmadds(v.y, sy, cy);
+        out[i].z = w;
+        strip_widths[i] = sx * scale;
+        strip_heights[i] = 1.8f * sy;
     }
-    w = 1.0f / (-v.z);
-    v.y = -v.y;
-    sx = sx0 * w;
-    sy = sy0 * w;
-    out[i].x = __fmadds(v.x, sx, cx);
-    out[i].y = __fmadds(v.y, sy, cy);
-    out[i].z = w;
-    strip_widths[i] = sx * scale;
-    strip_heights[i] = 1.8f * sy;
-  }
-  return 1;
+    return 1;
 }
 
 s32 TTecZondeEff::build_lightning_strip(ParticleStripVertex *out, Vec *pts, f32 *widths, f32 *heights) {
-  f32 px;
-  f32 py;
-  f32 pz;
-  f32 nx;
-  f32 ny;
-  f32 dx;
-  f32 dy;
-  f32 v;
-  f32 inv;
-  f32 ox;
-  f32 oy;
-  f32 scale;
-  u32 color;
-  ParticleStripVertex *o;
-  Vec *p;
-  s32 i;
-  v = 0.0f;
-  scale = 1.0f;
-  px = pts->x;
-  py = pts->y;
-  pz = pts->z;
-  color = 0xFFFFFF | power;
-  p = pts + 1;
-  o = out;
-  for (i = 0; i < (point_count - 1); i++)
-  {
-    ny = p->y;
-    nx = p->x;
-    dy = ny - py;
-    dx = nx - px;
-    if (__fmadds(dx, dx, dy * dy) == 0.0f)
-    {
-      return 0;
+    f32 px;
+    f32 py;
+    f32 pz;
+    f32 nx;
+    f32 ny;
+    f32 dx;
+    f32 dy;
+    f32 v;
+    f32 inv;
+    f32 ox;
+    f32 oy;
+    f32 scale;
+    u32 color;
+    ParticleStripVertex *o;
+    Vec *p;
+    s32 i;
+    v = 0.0f;
+    scale = 1.0f;
+    px = pts->x;
+    py = pts->y;
+    pz = pts->z;
+    color = 0xFFFFFF | power;
+    p = pts + 1;
+    o = out;
+    for (i = 0; i < (point_count - 1); i++) {
+        ny = p->y;
+        nx = p->x;
+        dy = ny - py;
+        dx = nx - px;
+        if (__fmadds(dx, dx, dy * dy) == 0.0f) {
+            return 0;
+        }
+        inv = 1.0f / newton_sqrtf(__fmadds(dx, dx, dy * dy));
+        dx *= inv;
+        dy *= inv;
+        ox = scale * (dy * widths[i]);
+        oy = scale * ((-dx) * heights[i]);
+        o[0].x = px + ox;
+        o[0].y = py + oy;
+        o[0].z = pz;
+        o[0].u = 0.0f;
+        o[0].v = v;
+        o[0].color = color;
+        o[1].x = px - ox;
+        o[1].y = py - oy;
+        o[1].z = pz;
+        o[1].u = 1.0f;
+        o[1].v = v;
+        v += 1.0f;
+        o[1].color = color;
+        o += 2;
+        px = nx;
+        py = ny;
+        pz = p->z;
+        p++;
     }
-    inv = 1.0f / newton_sqrtf(__fmadds(dx, dx, dy * dy));
-    dx *= inv;
-    dy *= inv;
-    ox = scale * (dy * widths[i]);
-    oy = scale * ((-dx) * heights[i]);
+    ox = scale * (dy * widths[point_count - 1]);
+    oy = scale * ((-dx) * heights[point_count - 1]);
     o[0].x = px + ox;
     o[0].y = py + oy;
     o[0].z = pz;
@@ -340,27 +357,6 @@ s32 TTecZondeEff::build_lightning_strip(ParticleStripVertex *out, Vec *pts, f32 
     o[1].z = pz;
     o[1].u = 1.0f;
     o[1].v = v;
-    v += 1.0f;
     o[1].color = color;
-    o += 2;
-    px = nx;
-    py = ny;
-    pz = p->z;
-    p++;
-  }
-  ox = scale * (dy * widths[point_count - 1]);
-  oy = scale * ((-dx) * heights[point_count - 1]);
-  o[0].x = px + ox;
-  o[0].y = py + oy;
-  o[0].z = pz;
-  o[0].u = 0.0f;
-  o[0].v = v;
-  o[0].color = color;
-  o[1].x = px - ox;
-  o[1].y = py - oy;
-  o[1].z = pz;
-  o[1].u = 1.0f;
-  o[1].v = v;
-  o[1].color = color;
-  return 1;
+    return 1;
 }

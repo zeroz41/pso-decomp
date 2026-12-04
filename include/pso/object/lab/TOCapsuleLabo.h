@@ -20,9 +20,9 @@ struct TOCapsuleLabo : public TOQuestTalkBase {
 
     static const char *class_name;
     static BmlResource *model_resource;
-    static NJS_OBJECT *light_node;  // hidden while the capsule is inactive
+    static NJS_OBJECT *light_node; // hidden while the capsule is inactive
 
-    s32 spin_angle;  // the lid's y rotation
+    s32 spin_angle; // the lid's y rotation
 };
 
 LAYOUT_ASSERT(TOCapsuleLabo_size, sizeof(TOCapsuleLabo) == 0xE8);

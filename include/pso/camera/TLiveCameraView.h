@@ -29,6 +29,7 @@ public:
     Vec target;
     f32 pad_38;
 };
+
 LAYOUT_ASSERT(TLiveCameraView_eye, offsetof(TLiveCameraView, eye) == 0x20);
 LAYOUT_ASSERT(TLiveCameraView_size, sizeof(TLiveCameraView) == 0x3C);
 

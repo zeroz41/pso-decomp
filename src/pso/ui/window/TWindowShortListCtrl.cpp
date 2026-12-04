@@ -56,18 +56,22 @@ void TWindowCtrl::set_flag_active() {
 const char *TWindowShortListCtrl::class_name = "TWindowShortListCtrl";
 
 // Screen position of the list windows (from create_equip_kind_window / set_scroll_target use).
-static const NJS_POINT2 short_list_window_pos = {308.0f, 124.0f};
+static const NJS_POINT2 short_list_window_pos = { 308.0f, 124.0f };
 
 // First run_task state of each page (from enter_page_first_state and run_task's case labels).
-static const u8 page_first_state[4] = {0, 3, 6, 9};
+static const u8 page_first_state[4] = { 0, 3, 6, 9 };
 
-s16 TWindowMenu::get_selected_index() { return marked_row; }
+s16 TWindowMenu::get_selected_index() {
+    return marked_row;
+}
 
 void TWindowMenu::update_cursor_pos() {
     marked_row = get_cursor_pos();
 }
 
-s16 TWindowMenu::get_cursor_pos() { return selected_row; }
+s16 TWindowMenu::get_cursor_pos() {
+    return selected_row;
+}
 
 void TWindowShortListCtrl::set_card_window_flags(s32 client_id, s32 page) {
     ::set_card_window_flags(client_id, (s32)(page << 16), (s32)0xFFFCFFFF);
@@ -424,7 +428,7 @@ void TWindowShortListCtrl::swap_card_entries(s32 index_a, s32 index_b) {
 
 void init_default_short_list_order(s16 *dst) {
     s32 i;
-    s16 order[19] = {0, 6, 3, 1, 7, 4, 2, 8, 5, 9, 0x12, 0xF, 0x10, 0x11, 0xD, 0xA, 0xB, 0xC, 0xE};
+    s16 order[19] = { 0, 6, 3, 1, 7, 4, 2, 8, 5, 9, 0x12, 0xF, 0x10, 0x11, 0xD, 0xA, 0xB, 0xC, 0xE };
     for (i = 0; i < ARRAY_COUNT(order); i++) {
         dst[i] = order[i];
     }

@@ -13,13 +13,14 @@ public:
     virtual ~TTecGrantsFlash();
     virtual void render();
     virtual void run_task();
-    u16 owner_id;     // find_entity_by_id'd each frame; NO_ENTITY_ID = no owner, use pos
-    Vec position;     // the owner's position, copied each frame
-    Vec scale;        // approaches 1.2 at scale_rate
-    NJS_ARGB color;   // fades to zero; the flash ends once alpha reaches 0
-    s32 frame;        // ring-wave texture frame, cycles 0..6
+    u16 owner_id;   // find_entity_by_id'd each frame; NO_ENTITY_ID = no owner, use pos
+    Vec position;   // the owner's position, copied each frame
+    Vec scale;      // approaches 1.2 at scale_rate
+    NJS_ARGB color; // fades to zero; the flash ends once alpha reaches 0
+    s32 frame;      // ring-wave texture frame, cycles 0..6
     f32 scale_rate;
 };
+
 LAYOUT_ASSERT(TTecGrantsFlash_size, sizeof(TTecGrantsFlash) == 0x50);
 
 #endif

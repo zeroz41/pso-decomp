@@ -18,7 +18,7 @@ public:
 
     void *particles[10];
     s32 particle_count;
-    Vec particle_step;  // the shot's step divided among the particles
+    Vec particle_step; // the shot's step divided among the particles
 };
 
 #endif

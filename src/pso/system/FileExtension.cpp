@@ -69,4 +69,5 @@ s32 replace_file_extension(char *dest, char *filename, const char *suffix) {
     strncpy(dest, buf, sizeof(buf));
     return 0;
 }
+
 void file_debug_printf(const char *format, ...) {}

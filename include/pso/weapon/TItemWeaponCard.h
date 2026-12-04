@@ -25,11 +25,11 @@ public:
     // effect on the first step of a combo.
     virtual void spawn_throw_effect(Vec *pos);
 
-    u32 fan_flags;      // bit 0 while the attack stage is 2: draw the two extra cards
-    s32 effect_id;      // TItemEffCane::create's effect: 445, 341 or 447
-    f32 effect_scale;   // the shot's scale (WeaponEffectDescriptor::scale)
-    TItemAttackColHitWall wall_effect;   // called where the shot hits a wall (WeaponEffectDescriptor::wall_effect)
-    TItemAttackColHitObject hit_effect;  // called on the target the shot hits (WeaponEffectDescriptor::hit_effect)
+    u32 fan_flags;                      // bit 0 while the attack stage is 2: draw the two extra cards
+    s32 effect_id;                      // TItemEffCane::create's effect: 445, 341 or 447
+    f32 effect_scale;                   // the shot's scale (WeaponEffectDescriptor::scale)
+    TItemAttackColHitWall wall_effect;  // called where the shot hits a wall (WeaponEffectDescriptor::wall_effect)
+    TItemAttackColHitObject hit_effect; // called on the target the shot hits (WeaponEffectDescriptor::hit_effect)
 };
 
 // Weapon 0x8C00 and every card group without its own class.
@@ -71,9 +71,9 @@ public:
     void update_orbit_points();
 
     Vec orbit_points[5];
-    s16 orbit_timer;    // frames since the last copy was added
-    s16 orbit_count;    // copies circling, up to 5 (activate_effect)
-    f32 orbit_radius;   // the owner's body radius plus 5
+    s16 orbit_timer;  // frames since the last copy was added
+    s16 orbit_count;  // copies circling, up to 5 (activate_effect)
+    f32 orbit_radius; // the owner's body radius plus 5
     s32 orbit_angle;
 };
 

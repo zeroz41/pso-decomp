@@ -64,7 +64,9 @@ void TLobbyEventTheme::run_task() {
     update_theme(current);
 }
 
-NJS_TEXLIST *get_lobby_main_texlist() { return lobby_main_texture_gvm; }
+NJS_TEXLIST *get_lobby_main_texlist() {
+    return lobby_main_texture_gvm;
+}
 
 s32 TLobbyEventTheme::started() {
     if (instance != NULL) {
@@ -86,7 +88,17 @@ s32 is_lobby_event_active(void) {
 
 s32 TLobby::get_filtered_event_theme() {
     switch (event_theme_id) {
-    case 1: case 3: case 4: case 5: case 7: case 8: case 9: case 10: case 11: case 12: case 13:
+    case 1:
+    case 3:
+    case 4:
+    case 5:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
         return event_theme_id;
     }
     return 0;

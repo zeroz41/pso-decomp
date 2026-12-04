@@ -36,26 +36,21 @@ struct BmlResource;
 struct NJS_TEXLIST;
 
 const char *fe_obj_doa_kanban_model_names[6] = {
-    "fe_obj_doa_kanban.gj", "fs_obj_doa_shingo_omote.gj", "fs_obj_doa_shingo_ura.gj", "taiki_fe_obj_doa_laz_oya.gj",
-    "taiki_fe_obj_doa_oya.gj", NULL,
+    "fe_obj_doa_kanban.gj",        "fs_obj_doa_shingo_omote.gj", "fs_obj_doa_shingo_ura.gj",
+    "taiki_fe_obj_doa_laz_oya.gj", "taiki_fe_obj_doa_oya.gj",    NULL,
 };
-const char *fe_obj_doa_kanban_motion_names[3] = {"fe_obj_doa_oya.njm", "taiki_fe_obj_doa_laz_oya.njm", NULL};
+const char *fe_obj_doa_kanban_motion_names[3] = { "fe_obj_doa_oya.njm", "taiki_fe_obj_doa_laz_oya.njm", NULL };
 BmlResourceDescriptor door_resource_descriptor = {
     "fe_obj_doa_kanban.bml", fe_obj_doa_kanban_model_names, fe_obj_doa_kanban_motion_names, 5, 2,
 };
-CollisionBody TObjDoor::collision_desc = {{0.0f, 0.0f, 0.0f}, 10.0f, 40.0f, 1, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody TObjDoor::collision_desc = { { 0.0f, 0.0f, 0.0f }, 10.0f, 40.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f };
 /* label colour (a, r, g, b) per door id */
 NJS_ARGB TObjDoor::label_color_table[10] = {
-    { 1.0f, 0.8235294f, 0.09803922f, 0.09803922f },
-    { 1.0f, 0.09803922f, 0.09803922f, 0.8235294f },
-    { 1.0f, 0.8235294f, 0.8235294f, 0.09803922f },
-    { 1.0f, 0.09803922f, 0.8235294f, 0.8235294f },
-    { 1.0f, 0.8235294f, 0.09803922f, 0.8235294f },
-    { 1.0f, 0.8235294f, 0.5019608f, 0.09803922f },
-    { 1.0f, 0.09803922f, 0.5019608f, 0.8235294f },
-    { 1.0f, 0.7058824f, 0.9019608f, 0.09803922f },
-    { 1.0f, 0.8235294f, 0.09803922f, 0.39215687f },
-    { 1.0f, 1.0f, 1.0f, 1.0f },
+    { 1.0f, 0.8235294f, 0.09803922f, 0.09803922f }, { 1.0f, 0.09803922f, 0.09803922f, 0.8235294f },
+    { 1.0f, 0.8235294f, 0.8235294f, 0.09803922f },  { 1.0f, 0.09803922f, 0.8235294f, 0.8235294f },
+    { 1.0f, 0.8235294f, 0.09803922f, 0.8235294f },  { 1.0f, 0.8235294f, 0.5019608f, 0.09803922f },
+    { 1.0f, 0.09803922f, 0.5019608f, 0.8235294f },  { 1.0f, 0.7058824f, 0.9019608f, 0.09803922f },
+    { 1.0f, 0.8235294f, 0.09803922f, 0.39215687f }, { 1.0f, 1.0f, 1.0f, 1.0f },
 };
 const char *TObjDoor::name = "TObjDoor";
 
@@ -127,8 +122,8 @@ TObjDoor::~TObjDoor() {
 
 void TObjDoor::run_task() {
     static void (TObjDoor::*update_fns[6])() = {
-        &TObjDoor::update_locked_pulse, &TObjDoor::update_anim, &TObjDoor::draw_closed_glow,
-        &TObjDoor::update_closing, &TObjDoor::update_opening_glow, &TObjDoor::update_open,
+        &TObjDoor::update_locked_pulse, &TObjDoor::update_anim,         &TObjDoor::draw_closed_glow,
+        &TObjDoor::update_closing,      &TObjDoor::update_opening_glow, &TObjDoor::update_open,
     };
     s32 saved = this->state;
     if (door_masterkey_on != 0) {
@@ -149,58 +144,78 @@ void TObjDoor::run_task() {
 }
 
 void TObjDoor::update_state() {
-    Vec target,position;
-    switch(this->state) {
+    Vec target, position;
+    switch (this->state) {
     case 0:
-        if(is_current_floor_switch_set((u16)this->switchId)==1) {
-            if(door_masterkey_on==0)this->accentFrame=0.0f;
-            if(this->cameraMode==0)this->state=2;
-            else this->state=1;
+        if (is_current_floor_switch_set((u16)this->switchId) == 1) {
+            if (door_masterkey_on == 0)
+                this->accentFrame = 0.0f;
+            if (this->cameraMode == 0)
+                this->state = 2;
+            else
+                this->state = 1;
         }
-        set_indexed_flags(0, 1);return;
+        set_indexed_flags(0, 1);
+        return;
     case 1:
-        if(this->cameraMode==1 && activate_camera_mode(9)!=0) {
+        if (this->cameraMode == 1 && activate_camera_mode(9) != 0) {
             VecCopy(&target, &this->position);
             VecCopy(&position, (const Vec *)((f32 *)&this->scale));
-            set_active_camera_pose(&position, &target);this->cameraMode=2;
+            set_active_camera_pose(&position, &target);
+            this->cameraMode = 2;
         }
-        if(this->cameraMode==2) {
-            s32 ticks=this->cameraTicks-1;this->cameraTicks=ticks;
-            if(ticks==0) {restore_player_cameras();this->state=2;return;}
+        if (this->cameraMode == 2) {
+            s32 ticks = this->cameraTicks - 1;
+            this->cameraTicks = ticks;
+            if (ticks == 0) {
+                restore_player_cameras();
+                this->state = 2;
+                return;
+            }
         }
-        if(this->cameraTicks>60) {
-            this->accentFrame+=2.0f;
-            if(this->accentFrame>(motion_table[1]->nbFrame-1))this->accentFrame=0.0f;
+        if (this->cameraTicks > 60) {
+            this->accentFrame += 2.0f;
+            if (this->accentFrame > (motion_table[1]->nbFrame - 1))
+                this->accentFrame = 0.0f;
         }
         return;
     case 2:
         set_indexed_flags(0, 1);
-        if(check_player_door_proximity(this, 0, 70.0f)) {
-            this->frame=0.0f;this->state=4;clear_player_status_flag(0, 1);
+        if (check_player_door_proximity(this, 0, 70.0f)) {
+            this->frame = 0.0f;
+            this->state = 4;
+            clear_player_status_flag(0, 1);
         }
         break;
     case 4:
         play_persistent_sound(0x49e08, this, &this->position, 0, 0);
-        this->frame+=1.8f;
-        if(this->frame>(motion_table[0]->nbFrame-1)) {
-            this->frame=(motion_table[0]->nbFrame-1);this->state=5;
+        this->frame += 1.8f;
+        if (this->frame > (motion_table[0]->nbFrame - 1)) {
+            this->frame = (motion_table[0]->nbFrame - 1);
+            this->state = 5;
         }
         break;
     case 3:
         play_persistent_sound(0x49e08, this, &this->position, 0, 0);
-        this->frame-=1.8f;
-        if(this->frame<0.0f) {this->frame=0.0f;this->state=2;}
+        this->frame -= 1.8f;
+        if (this->frame < 0.0f) {
+            this->frame = 0.0f;
+            this->state = 2;
+        }
         break;
     case 5:
         clear_player_status_flag(0, 1);
-        if(check_player_door_proximity(this, 1, 100.0f)) {this->state=3;set_indexed_flags(0, 1);}
+        if (check_player_door_proximity(this, 1, 100.0f)) {
+            this->state = 3;
+            set_indexed_flags(0, 1);
+        }
         break;
     }
 }
 
 void TObjDoor::render() {
     static void (TObjDoor::*draw_fns[6])() = {
-        &TObjDoor::draw_locked, &TObjDoor::update_timer, &TObjDoor::draw_closed,
+        &TObjDoor::draw_locked,  &TObjDoor::update_timer, &TObjDoor::draw_closed,
         &TObjDoor::draw_closing, &TObjDoor::draw_opening, &TObjDoor::draw_model,
     };
     s32 saved = this->state;
@@ -237,35 +252,42 @@ s32 TObjDoor::is_visible(f32 far_dist, f32 near_dist) {
 
 void TObjDoor::update_locked_pulse() {
     this->accentFrame += 2.0f;
-    if (this->accentFrame > motion_table[1]->nbFrame - 1) this->accentFrame = 0.0f;
+    if (this->accentFrame > motion_table[1]->nbFrame - 1)
+        this->accentFrame = 0.0f;
     this->phase += 768;
     this->glow = __fmadds(0.2f, sin_table_lookup(this->phase), 0.4f);
 }
 
 #pragma fp_contract on
+
 void TObjDoor::update_anim() {
     this->phase += 768;
     this->glow = FUSED_MUL_ADD(0.2f, sin_table_lookup(this->phase), 0.4f);
 }
+
 #pragma fp_contract reset
 
 void TObjDoor::draw_closed_glow() {
     this->frame += 1.5f;
-    if (this->frame > motion_table[0]->nbFrame - 1) this->frame = 0.0f;
+    if (this->frame > motion_table[0]->nbFrame - 1)
+        this->frame = 0.0f;
     this->glow += 0.05f;
-    if (this->glow > 0.5f) this->glow = 0.5f;
+    if (this->glow > 0.5f)
+        this->glow = 0.5f;
 }
 
 void TObjDoor::update_closing() {}
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjDoor::update_opening_glow() {
     this->glow -= 0.05f;
     if (this->glow < 0.0f) {
         this->glow = 0.0f;
     }
 }
+
 #pragma pop
 
 void TObjDoor::update_open() {}
@@ -390,4 +412,3 @@ void TObjDoor::draw_model() {
     end_effect_render();
     pop_matrix();
 }
-

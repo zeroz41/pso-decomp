@@ -26,8 +26,8 @@
 #include "pso/network/client_id.h"
 #include "pso/npc/TargetPlayerLookup.h"
 
-
-TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, Angle3 *angles, s32 delay, s32 double_hit, u16 src_id)
+TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, Angle3 *angles, s32 delay,
+                                                     s32 double_hit, u16 src_id)
     : TObjCollidable(tl_04) {
     Vec *target;
     this->target_id = target_id;
@@ -37,7 +37,7 @@ TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, 
     pad_e8 = 0.0f;
     push_matrix_from(identity_matrix);
     {
-        Vec v = {0.0f, 0.0f, gigue_shot_speed};
+        Vec v = { 0.0f, 0.0f, gigue_shot_speed };
         rotate_matrix_y(NULL, angles->y);
         rotate_matrix_x(NULL, angles->x);
         matrix_mult_vec(NULL, &v, &vel);
@@ -46,12 +46,13 @@ TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, 
     timer = delay;
     target = (Vec *)&((TObjChara *)find_entity_by_id(target_id))->body_center.x;
     {
-    Angle3 ang;
-    ang.x = 0;
-    ang.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target->x - start->x, target->z - start->z)) + ANGLE_DEGREES(90);
-    ang.z = ANGLE_DEGREES(90) - (s32)(RADIANS_TO_ANGLE * atan2_float(target->y - start->y, vec_xz_distance(target, start)));
-    ptcl0 = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &ang, 513, 2);
-    ptcl1 = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &ang, 514, 2);
+        Angle3 ang;
+        ang.x = 0;
+        ang.y = (s32)(RADIANS_TO_ANGLE * atan2_float(target->x - start->x, target->z - start->z)) + ANGLE_DEGREES(90);
+        ang.z = ANGLE_DEGREES(90) -
+                (s32)(RADIANS_TO_ANGLE * atan2_float(target->y - start->y, vec_xz_distance(target, start)));
+        ptcl0 = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &ang, 513, 2);
+        ptcl1 = (TParticleCtrl *)spawn_particle_effect_with_rotation(start, &ang, 514, 2);
     }
     speed = gigue_shot_homing;
     if (xz_distance_squared(target, start) < 22500.0f) {
@@ -130,7 +131,7 @@ void TObjEneMe1GiGueHomingShot::run_task() {
         }
         if (tgt != NULL && !(tgt->actorFlags & 0x04000A00) &&
             xyz_distance_squared(&pos, &tgt->body_center) <= gigue_shot_speed * gigue_shot_speed) {
-            DirectAttackPayload hit = {1, (f32)gigue_shot_power};
+            DirectAttackPayload hit = { 1, (f32)gigue_shot_power };
             tgt->receive_direct_attack(src, hit, 0, -1, -1);
             if (double_hit == 1) {
                 hit.kind = 18;
@@ -145,4 +146,3 @@ void TObjEneMe1GiGueHomingShot::run_task() {
         break;
     }
 }
-

@@ -18,13 +18,17 @@
 #include "pso/ui/font/MenuFontGlyphs.h"
 
 QuantityWindowLayout quantity_window_layout_entries = {
-    2, 1,
-    {3, {8.0f, 4.0f}, 0.7f, 0xFFFFFFFF, 0x40, NULL},
-    {4, {8.0f, 4.0f}, 0.7f, 0xFFFFFFFF, 0, 0},
+    2,
+    1,
+    { 3, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
+    { 4, { 8.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0, 0 },
 };
 
 WindowDescriptor quantity_window_layout = {
-    {160.0f, 27.0f}, 50100.0f, &quantity_window_layout_entries, 0x82B,
+    { 160.0f, 27.0f },
+    50100.0f,
+    &quantity_window_layout_entries,
+    0x82B,
 };
 
 const char *TWindowQuantity::class_name = "TWindowQuantity";
@@ -33,7 +37,8 @@ TWindowQuantity *create_window_quantity(s32 client) {
     return new TWindowQuantity(client);
 }
 
-TWindowQuantity::TWindowQuantity(s32 client) : TWindowBase((u8 *)&quantity_window_layout, (s16)client, (u8 *)(get_window_layout_position(42))) {
+TWindowQuantity::TWindowQuantity(s32 client)
+    : TWindowBase((u8 *)&quantity_window_layout, (s16)client, (u8 *)(get_window_layout_position(42))) {
     TWindowLayoutRect *e1;
     WindowTextEntry *e0;
     const char *id;

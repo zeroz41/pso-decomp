@@ -18,7 +18,6 @@ public:
     void set_alpha(f32 alpha);
 };
 
-
 LAYOUT_ASSERT(MarkerColor_size, sizeof(MarkerColor) == 0x14);
 
 #endif

@@ -27,6 +27,7 @@ public:
     TWindowMessage *window;
     TCheckMemoryCard *card;
 };
+
 LAYOUT_ASSERT(TAdDialingSelectGC_size, sizeof(TAdDialingSelectGC) == 0x30);
 
 typedef struct DialingWindowPos {

@@ -36,35 +36,36 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/player/LocalClientId.h"
 
-const char *fe_obj_tanmatu02_model_names[3] = {"fe_obj_tanmatu02.gj", "fs_obj_tanmatu01.gj", NULL};
-const char *fe_obj_tanmatu02_motion_names[1] = {NULL};
+const char *fe_obj_tanmatu02_model_names[3] = { "fe_obj_tanmatu02.gj", "fs_obj_tanmatu01.gj", NULL };
+const char *fe_obj_tanmatu02_motion_names[1] = { NULL };
 BmlResourceDescriptor fe_obj_tanmatu02_resource_descriptor = {
     "fe_obj_tanmatu02.bml", fe_obj_tanmatu02_model_names, fe_obj_tanmatu02_motion_names, 2, 0,
 };
 const char *bm_obj_gba_model_names[5] = {
     "gba_white_body.gj", "gba_white_disp.gj", "gba_white_footsw.gj", "gba_white_scan.gj", NULL,
 };
-const char *bm_obj_gba_motion_names[1] = {NULL};
+const char *bm_obj_gba_motion_names[1] = { NULL };
 BmlResourceDescriptor bm_obj_gba_resource_descriptor = {
     "bm_obj_gba.bml", bm_obj_gba_model_names, bm_obj_gba_motion_names, 4, 0,
 };
-const char *fs_obj_tanmatu02_model_names[3] = {"fe_obj_tanmatu02.gj", "fs_obj_tanmatu01.gj", NULL};
-const char *fs_obj_tanmatu02_motion_names[1] = {NULL};
+const char *fs_obj_tanmatu02_model_names[3] = { "fe_obj_tanmatu02.gj", "fs_obj_tanmatu01.gj", NULL };
+const char *fs_obj_tanmatu02_motion_names[1] = { NULL };
 BmlResourceDescriptor fs_obj_tanmatu02_resource_descriptor = {
     "fs_obj_tanmatu02.bml", fs_obj_tanmatu02_model_names, fs_obj_tanmatu02_motion_names, 2, 0,
 };
 const char *computer_class_name = "TObjComputer";
 const char *gb_advance_class_name = "TObjGbAdvance";
-const s16 TObjComputer::screen_model_indices[2] = {1, 0};
+const s16 TObjComputer::screen_model_indices[2] = { 1, 0 };
 
 BmlResource *computer_model_archive;
 NJS_TEXLIST *computer_texture_gvm_handle;
 u16 computer_uv_scroll_phase;
 BmlResource *TObjGbAdvance::resource;
 
-CollisionBody obj_computer_collision_body_parts = {{0.0f, 7.0f, 0.0f}, 7.0f, 7.0f, 1, 0x30003, {0.0f, 0.0f, 0.0f}, 0.0f};
-CollisionBody gb_advance_collision_body_parts = {{0.0f, 20.0f, -10.0f}, 5.0f, 5.0f, 1, 0x30003, {0.0f, 0.0f, 0.0f}, 0.0f};
-
+CollisionBody obj_computer_collision_body_parts = { { 0.0f, 7.0f, 0.0f }, 7.0f, 7.0f, 1, 0x30003,
+                                                    { 0.0f, 0.0f, 0.0f }, 0.0f };
+CollisionBody gb_advance_collision_body_parts = { { 0.0f, 20.0f, -10.0f }, 5.0f, 5.0f, 1, 0x30003,
+                                                  { 0.0f, 0.0f, 0.0f },    0.0f };
 
 TObjComputer::TObjComputer(TObject *parent, ObjectSetData *placement) : TObjMesBase(parent, placement) {
     m_name = computer_class_name;
@@ -96,8 +97,15 @@ TObjComputer::~TObjComputer() {
 void load_computer_resources(void) {
     BmlResource *p;
     switch (get_current_floor_area()) {
-    case AREA_CENTRAL_CONTROL_AREA: case AREA_JUNGLE_NORTH: case AREA_JUNGLE_EAST: case AREA_MOUNTAIN: case AREA_SEASIDE: case AREA_SEABED_UPPER: case AREA_SEABED_LOWER:
-    case AREA_SEASIDE_NIGHT: case AREA_TOWER:
+    case AREA_CENTRAL_CONTROL_AREA:
+    case AREA_JUNGLE_NORTH:
+    case AREA_JUNGLE_EAST:
+    case AREA_MOUNTAIN:
+    case AREA_SEASIDE:
+    case AREA_SEABED_UPPER:
+    case AREA_SEABED_LOWER:
+    case AREA_SEASIDE_NIGHT:
+    case AREA_TOWER:
         p = new BmlResource(5, &fs_obj_tanmatu02_resource_descriptor, 0, 0, NULL);
         computer_model_archive = p;
         computer_texture_gvm_handle = LoadPvmFileTls("fs_obj_tanmatu02.gvm");
@@ -130,7 +138,7 @@ void *create_stage_computer(ObjectSetData *placement) {
 
 void TObjComputer::update_idle() {
     TObjMesBase::update_idle();
-    if ((s32) this->messageLabel != 0) {
+    if ((s32)this->messageLabel != 0) {
         submit_cursor_candidate(this, -1);
     }
     this->uv_scroll_time += 0.2f;
@@ -159,7 +167,8 @@ void TObjComputer::draw_model() {
         u32 tick = actor_frame_tick;
         if (tick != last_scroll_tick && uv_scroll_time >= 1.0f) {
             last_scroll_tick = tick;
-            scroll_ginja_mesh_uvs(screen_model->child->ginja_model, 0, (s32)uv_scroll_time, computer_uv_scroll_phase, 1);
+            scroll_ginja_mesh_uvs(screen_model->child->ginja_model, 0, (s32)uv_scroll_time, computer_uv_scroll_phase,
+                                  1);
             PPCSync();
             f32 time = uv_scroll_time;
             uv_scroll_time = time - (f32)(s32)time;
@@ -194,6 +203,7 @@ TObjGbAdvance::TObjGbAdvance(TObject *parent, ObjectSetData *placement) : TObjMe
     register_object_by_id();
     cursor_action.set_use();
 }
+
 #undef mes_base
 
 TObjGbAdvance::~TObjGbAdvance() {
@@ -203,7 +213,7 @@ TObjGbAdvance::~TObjGbAdvance() {
 
 void TObjGbAdvance::update_idle() {
     TObjMesBase::update_idle();
-    if ((s32) this->messageLabel != 0) {
+    if ((s32)this->messageLabel != 0) {
         submit_cursor_candidate(this, -1);
     }
 }

@@ -9,6 +9,7 @@ public:
     virtual void apply_effect();
     virtual ~TItemTimerEventPbCharge();
 };
+
 LAYOUT_ASSERT(TItemTimerEventPbCharge_size, sizeof(TItemTimerEventPbCharge) == 0x2C);
 
 #endif

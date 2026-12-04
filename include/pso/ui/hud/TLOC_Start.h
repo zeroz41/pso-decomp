@@ -9,6 +9,7 @@ public:
     virtual ~TLOC_Start();
     virtual void run_task();
 };
+
 LAYOUT_ASSERT(TLOC_Start_size, sizeof(TLOC_Start) == 0x24);
 
 #endif

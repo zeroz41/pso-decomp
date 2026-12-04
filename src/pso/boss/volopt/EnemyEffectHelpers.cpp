@@ -22,7 +22,8 @@
 
 const char *bm_ene_common_all_model_names[2] = { "ene_common_all.nj", NULL };
 const char *bm_ene_common_all_motion_names[1] = { NULL };
-BmlResourceDescriptor corpse_mark_resource_descriptor = { "bm_ene_common_all.bml", bm_ene_common_all_model_names, bm_ene_common_all_motion_names, 1, 0 };
+BmlResourceDescriptor corpse_mark_resource_descriptor = { "bm_ene_common_all.bml", bm_ene_common_all_model_names,
+                                                          bm_ene_common_all_motion_names, 1, 0 };
 BmlResource *TDeadSpot::corpse_mark_resource;
 s32 player_particle_effect_enabled;
 
@@ -115,7 +116,11 @@ void spawn_ground_effect(const Vec *pos, s32 duration) {
     create_timed_particle_emitter(&ground, 229, 0, duration);
 }
 
-void trigger_dell_biter_events(const Vec *pos) { spawn_particle_effect(pos, 251); spawn_particle_effect(pos, 252); spawn_particle_effect(pos, 227); }
+void trigger_dell_biter_events(const Vec *pos) {
+    spawn_particle_effect(pos, 251);
+    spawn_particle_effect(pos, 252);
+    spawn_particle_effect(pos, 227);
+}
 
 void create_particle_emitter_pair(Vec *position) {
     create_timed_particle_emitter(position, 232, 10, 1);
@@ -123,7 +128,8 @@ void create_particle_emitter_pair(Vec *position) {
 }
 
 void create_dead_spot(Vec *pos, s32 particle, s32 duration, f32 radius) {
-    new TDeadSpotGroundEmitter((TObject *)tl_05, pos, create_timed_particle_emitter(pos, particle, 0, duration), radius);
+    new TDeadSpotGroundEmitter((TObject *)tl_05, pos, create_timed_particle_emitter(pos, particle, 0, duration),
+                               radius);
 }
 
 void create_dead_spot_e4(Vec *pos, s32 duration, f32 radius) {
@@ -265,24 +271,28 @@ void play_area_variant_sound(Vec *position) {
         play_sound_effect(0x4003AD3F, position, 0, 0);
         return;
     default:
-        play_sound_effect((int) (::remap_area_sound_id(0x4003AD06, 0x1E)), position, 0, 0);
+        play_sound_effect((int)(::remap_area_sound_id(0x4003AD06, 0x1E)), position, 0, 0);
         return;
     }
 }
 
 void create_breakup_mdl(TBreakUpMdlData *model, const BreakUpParamRow *params, NJS_TEXLIST *texlist,
                         const Vec *position, s32 rotation_y) {
-    new TBreakUpMdl(tl_05, model, const_cast<BreakUpParamRow *>(params), texlist,
-                    const_cast<Vec *>(position), rotation_y);
+    new TBreakUpMdl(tl_05, model, const_cast<BreakUpParamRow *>(params), texlist, const_cast<Vec *>(position),
+                    rotation_y);
 }
 
 TAttackTraceStrip *TAttackTraceStrip::create(u32 color_a, u32 color_b) {
     return new TAttackTraceStrip(tl_05, color_a, color_b);
 }
 
-void enable_player_particle_effect(void) { player_particle_effect_enabled = 1; }
+void enable_player_particle_effect(void) {
+    player_particle_effect_enabled = 1;
+}
 
-void disable_player_particle_effect(void) { player_particle_effect_enabled = 0; }
+void disable_player_particle_effect(void) {
+    player_particle_effect_enabled = 0;
+}
 
 void toggle_particle_effect() {
     if (player_particle_effect_enabled != 0) {

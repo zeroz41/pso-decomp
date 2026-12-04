@@ -3,13 +3,15 @@
 #include "pso/system/task/TObject.h"
 class TParticleCtrl;
 struct TObjPlayer;
+
 class TPlayerParticleOwner : public TObject {
 public:
-    TPlayerParticleOwner(TObject* parent);
+    TPlayerParticleOwner(TObject *parent);
     virtual ~TPlayerParticleOwner();
-    TParticleCtrl* get_particle();
+    TParticleCtrl *get_particle();
     u16 player_id;
-    TParticleCtrl* particle;
+    TParticleCtrl *particle;
 };
+
 LAYOUT_ASSERT(TPlayerParticleOwner_size, sizeof(TPlayerParticleOwner) == 0x24);
 #endif

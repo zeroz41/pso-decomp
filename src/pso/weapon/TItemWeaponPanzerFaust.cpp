@@ -41,7 +41,9 @@ TItemWeaponPanzerFaust::TItemWeaponPanzerFaust(TObject *parent, u8 *item) : TIte
 
 TItemWeaponPanzerFaust::~TItemWeaponPanzerFaust() {}
 
-void TItemWeaponPanzerFaust::on_equipped() { reload_timer = 0; }
+void TItemWeaponPanzerFaust::on_equipped() {
+    reload_timer = 0;
+}
 
 void TItemWeaponPanzerFaust::update_weapon() {
     if (reload_timer > 0) {
@@ -49,7 +51,9 @@ void TItemWeaponPanzerFaust::update_weapon() {
     }
 }
 
-void TItemWeaponPanzerFaust::emit_marker_effects() { reload_timer = 60; }
+void TItemWeaponPanzerFaust::emit_marker_effects() {
+    reload_timer = 60;
+}
 
 void TItemWeaponPanzerFaust::transform_model_node() {
     NJS_OBJECT *child;

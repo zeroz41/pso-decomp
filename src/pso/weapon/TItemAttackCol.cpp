@@ -43,7 +43,7 @@ extern "C" void apply_extra_node_transform(TItemAttackCol *col, NJS_OBJECT *node
 const char *TItemAttackCol::name = "TItemAttackCol";
 
 // The particle's direction before the collider's heading is added.
-static Angle3 particle_direction = {ANGLE_DEGREES(90), 0, ANGLE_DEGREES(90)};
+static Angle3 particle_direction = { ANGLE_DEGREES(90), 0, ANGLE_DEGREES(90) };
 
 TItemAttackColBase::TItemAttackColBase(TObject *parent, AttackColParams *params) : TObject(parent) {
     TObjPlayer *player;
@@ -130,13 +130,12 @@ s32 TItemAttackColBase::try_add_hit_target(const ActorBodyHit *hit) {
         return 0;
     }
     ok = 1;
-    if (!is_technique_ready() && hit->target->test_actor_flags(0x60000000) == 0x20000000
-        && this->room != hit->target->get_room()) {
+    if (!is_technique_ready() && hit->target->test_actor_flags(0x60000000) == 0x20000000 &&
+        this->room != hit->target->get_room()) {
         ok = 0;
     }
-    if (hit->target->test_actor_flags(0x04000000)
-        || ((flags = hit->target->bodies[hit->body].flags) & 0x02000000)
-        || (flags & 0x1000) || (flags & 0x80)) {
+    if (hit->target->test_actor_flags(0x04000000) || ((flags = hit->target->bodies[hit->body].flags) & 0x02000000) ||
+        (flags & 0x1000) || (flags & 0x80)) {
         ok = 0;
     }
     if (ok != 0) {
@@ -156,7 +155,9 @@ s32 TItemAttackColBase::try_add_hit_target(const ActorBodyHit *hit) {
     return 0;
 }
 
-void TItemAttackColBase::on_hit(ActorBodyHit *hit) { resolve_attack_col_hit(hit); }
+void TItemAttackColBase::on_hit(ActorBodyHit *hit) {
+    resolve_attack_col_hit(hit);
+}
 
 s32 TItemAttackColBase::has_game_join_id() {
     return find_equipped_item(item_id) != 0;
@@ -175,7 +176,8 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
     player = get_player_by_client_id(this->client_id);
     item = find_item_by_id((this->item_id));
     target_body = &hit->target->bodies[hit->body];
-    if ((player != NULL) && (item != 0U) && (target->calc_distance_accuracy_penalty(player, target_body, NULL, this->accuracy) != 0)) {
+    if ((player != NULL) && (item != 0U) &&
+        (target->calc_distance_accuracy_penalty(player, target_body, NULL, this->accuracy) != 0)) {
         kind = this->attack_kind;
         dealt = 0.0f;
         switch (kind) {
@@ -190,7 +192,7 @@ s32 TItemAttackColBase::resolve_attack_col_hit(ActorBodyHit *hit) {
             target->receive_weapon_special_attack(player, target_body);
             break;
         }
-        damage = (s32) dealt;
+        damage = (s32)dealt;
         player->gain_photon_blast_charge(TObjPlayer::calc_photon_blast_charge(player, damage));
         player->apply_camera_shake(target, damage);
         sound.clear();
@@ -250,7 +252,8 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
     if (params->flags & 1) {
         VecCopy(&velocity, &params->direction);
         normalize_vector(&velocity);
-        rotation[0] = -(s32)(RADIANS_TO_ANGLE * atan2_float(velocity.y, newton_sqrtf(velocity.x * velocity.x + velocity.z * velocity.z)));
+        rotation[0] = -(s32)(RADIANS_TO_ANGLE *
+                             atan2_float(velocity.y, newton_sqrtf(velocity.x * velocity.x + velocity.z * velocity.z)));
         rotation[1] = (s32)(RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z));
         rotation[2] = 0;
     } else {
@@ -283,7 +286,7 @@ TItemAttackCol::TItemAttackCol(TObject *parent, WeaponEffectDescriptor *params) 
         const StarLightParameters star = {
             params->star_width,
             7.0f,
-            {{0, 255.0f * params->color.r, 255.0f * params->color.g, 255.0f * params->color.b}},
+            { { 0, 255.0f * params->color.r, 255.0f * params->color.g, 255.0f * params->color.b } },
             0,
             20.0f,
         };
@@ -456,7 +459,10 @@ void TItemAttackCol::shift_collision_bounds() {
     extra_rotation[2] -= ANGLE_DEGREES(18);
 }
 
-void TItemAttackCol::add_to_active_list(NJS_OBJECT *node) { apply_extra_node_transform(attack_collider_render_owner, node); attack_collider_active_count = (attack_collider_active_count + 1); }
+void TItemAttackCol::add_to_active_list(NJS_OBJECT *node) {
+    apply_extra_node_transform(attack_collider_render_owner, node);
+    attack_collider_active_count = (attack_collider_active_count + 1);
+}
 
 // Called for each node of the model before add_to_active_list counts it:
 // with flag 8 the second node drawn gets the collider's extra rotation and scale.

@@ -89,9 +89,7 @@ TTecZarua::TTecZarua(TObjBase *source, Vec *pos, TargetCursorList *list, s32 lev
     }
 }
 
-TTecZarua::~TTecZarua() {
-
-}
+TTecZarua::~TTecZarua() {}
 
 void TTecZarua::run_task() {
     s32 i;
@@ -113,7 +111,8 @@ void TTecZarua::run_task() {
     }
     queue_destruction();
 }
-void TTecZarua::render() {  }
+
+void TTecZarua::render() {}
 
 void TTecZarua::create_instance(TObjBase *source, Vec *pos, Vec *target, s32 level) {
     new TTecZarua(source, pos, target, level);

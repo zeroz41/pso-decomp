@@ -24,7 +24,10 @@ TItemWeaponHildebluesCane::TItemWeaponHildebluesCane(TObject *parent, u8 *item) 
 
 TItemWeaponHildebluesCane::~TItemWeaponHildebluesCane() {}
 
-void TItemWeaponHildebluesCane::on_equipped() { roll_technique(); roll_technique(); }
+void TItemWeaponHildebluesCane::on_equipped() {
+    roll_technique();
+    roll_technique();
+}
 
 void TItemWeaponHildebluesCane::update_weapon() {
     s32 open_state;
@@ -65,11 +68,16 @@ void TItemWeaponHildebluesCane::update_idle() {
     if (this->open_state == 3) {
         this->open_state = 1;
     }
-    if ((this->open_state == 0) && (((1.0f / 32768.0f) * (f32) rand()) < 0.1f)) {
+    if ((this->open_state == 0) && (((1.0f / 32768.0f) * (f32)rand()) < 0.1f)) {
         this->open_state = 2;
     }
 }
-void TItemWeaponHildebluesCane::transform_model_node() { if (get_model_node_counter() == 1) { rotate_matrix_x(0, this->open_angle); } }
+
+void TItemWeaponHildebluesCane::transform_model_node() {
+    if (get_model_node_counter() == 1) {
+        rotate_matrix_x(0, this->open_angle);
+    }
+}
 
 void TItemWeaponHildebluesCane::emit_marker_effects() {
     Vec muzzle;

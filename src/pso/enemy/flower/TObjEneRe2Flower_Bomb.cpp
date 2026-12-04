@@ -143,7 +143,8 @@ void TObjEneRe2Flower_Bomb::render() {
 
 // The bomb's first function: its 30.0 opens this file's literal pool, although the Flower
 // file's pool already holds 30.0.
-s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack, AreaAttackHistory *history, f32 range) {
+s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *contact, DirectAttackPayload *attack,
+                                                      AreaAttackHistory *history, f32 range) {
     s32 result;
     s32 flags;
     TObjChara *p;
@@ -169,8 +170,7 @@ s32 TObjEneRe2Flower_Bomb::area_attack_deliver_direct(const AreaAttackContact *c
             if (p == 0) {
                 break;
             }
-            if (obj_is_hit_receivable(p) && p != this->owner &&
-                is_target_eligible(p->actorFlags) &&
+            if (obj_is_hit_receivable(p) && p != this->owner && is_target_eligible(p->actorFlags) &&
                 !(fabs_float(start_position.y - p->body_center.y) > 30.0f)) {
                 ok = 1;
                 if (history != 0 && attack_target_history_add(history, p) == 0) {

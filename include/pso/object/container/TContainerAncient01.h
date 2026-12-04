@@ -19,18 +19,18 @@ struct TContainerAncient01 : public TObjChara {
     virtual f32 receive_physical_attack(TObjChara *, f32);
     void open_container();
     void update_spawning();
-    void update_blast();  // the open blast (sounds, effects, attack_nearby_players) until active_limit
+    void update_blast(); // the open blast (sounds, effects, attack_nearby_players) until active_limit
     virtual void apply_saved_state(QuestObjectEntry *, s32);
     virtual s32 try_start_action(TObjChara *, s32, f32);
     virtual void apply_knockback_from_attacker(TObjBase *, f32);
     virtual f32 receive_weapon_special_attack(TObjChara *, CollisionBody *);
     u8 pad_334[0x4];
-    f32 wait_limit;      // frames it waits for a player before it opens anyway (300 + scale.x - 1)
-    f32 active_limit;    // frames the open blast runs (210 + scale.y - 1)
+    f32 wait_limit;   // frames it waits for a player before it opens anyway (300 + scale.x - 1)
+    f32 active_limit; // frames the open blast runs (210 + scale.y - 1)
     f32 range;
     Vec lower_effect_position;
     Vec upper_effect_position;
-    s32 opened;          // 1 once it has opened
+    s32 opened; // 1 once it has opened
     Vec open_scale;
     void spawn_effect(const Vec *position, s32 effect_id);
     void reset_state();

@@ -30,9 +30,9 @@ struct TOTrapSeabed01 : public TOTrap {
     static void trigger_by_id(NJS_OBJECT *node);
     s32 pad_344;
     s32 strike_timer; // name inferred: 30 frames per set param 1; update_holding strikes when it runs out
-    s32 projected; // name inferred: set param 2 != 0; draws with the particle TEV and the projection texture
+    s32 projected;    // name inferred: set param 2 != 0; draws with the particle TEV and the projection texture
     DirectAttackPayload payload; // name inferred: sent to every player in reach by vfunc_67
-    s32 sound_handle; // name inferred: play_sound_effect's result, stopped by apply_saved_state
+    s32 sound_handle;            // name inferred: play_sound_effect's result, stopped by apply_saved_state
 };
 
 LAYOUT_ASSERT(TOTrapSeabed01_size, sizeof(TOTrapSeabed01) == 0x35C);

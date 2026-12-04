@@ -7,7 +7,6 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/item/TItem.h"
 
-
 TItem *TItemToolMaterial::create(u8 *item) {
     if (item != NULL) {
         return new TItemToolMaterial(tl_05, item);

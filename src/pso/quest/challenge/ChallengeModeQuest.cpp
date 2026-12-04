@@ -112,7 +112,8 @@ void set_challenge_stage(s32 stage) {
 }
 
 void set_challenge_rank_result(const char *title, s32 color) {
-    encode_obfuscated_string(challenge_mode_state.rank_result_title, title, sizeof(challenge_mode_state.rank_result_title));
+    encode_obfuscated_string(challenge_mode_state.rank_result_title, title,
+                             sizeof(challenge_mode_state.rank_result_title));
     challenge_mode_state.rank_result_color = color | 0xFF000000;
 }
 
@@ -135,7 +136,8 @@ char *decode_active_challenge_title() {
     CharacterSaveRecord *record;
 
     record = get_character_save_record(0xFFFF);
-    decode_obfuscated_string(active_challenge_title, record->challenge.rank_title, sizeof(record->challenge.rank_title));
+    decode_obfuscated_string(active_challenge_title, record->challenge.rank_title,
+                             sizeof(record->challenge.rank_title));
     return active_challenge_title;
 }
 
@@ -145,7 +147,8 @@ s32 set_challenge_rank_threshold(s32 rank, s32 time, u32 award_flags) {
     ChallengeRankThreshold *p;
     ChallengeRankThreshold *end;
 
-    if (rank < 0 || rank >= ARRAY_COUNT(challenge_mode_state.rank_thresholds) || time < challenge_set_min_time(RECORD_SET_CURRENT)) {
+    if (rank < 0 || rank >= ARRAY_COUNT(challenge_mode_state.rank_thresholds) ||
+        time < challenge_set_min_time(RECORD_SET_CURRENT)) {
         return 0;
     }
     if (rank == 0) {
@@ -174,8 +177,7 @@ s32 set_challenge_rank_threshold(s32 rank, s32 time, u32 award_flags) {
 s32 check_challenge_rank_time(s32 clear_time) {
     s32 rank;
 
-    if (!is_challenge_mode() || (challenge_mode_state.stage == -1) ||
-        (get_character_save_record(0xFFFF) == NULL)) {
+    if (!is_challenge_mode() || (challenge_mode_state.stage == -1) || (get_character_save_record(0xFFFF) == NULL)) {
         challenge_mode_state.result_rank = -4;
         return -4;
     }

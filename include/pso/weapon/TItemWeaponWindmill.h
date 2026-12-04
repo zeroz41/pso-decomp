@@ -20,11 +20,11 @@ public:
     static TItem *create(u8 *item);
     void for_each_target_in_range(f32);
 
-    s32 rotation;           // 0x1F8: spin angle (rotate_matrix_x)
-    s32 spin_speed;         // 0x1FC: angle step per frame (18 to 72 degrees)
-    s32 attack_frames;      // 0x200: frames spent attacking
-    s32 charge_ready;       // 0x204: 0 for 30 frames after a charged release
-    Vec gun_point; // 0x208: get_gun_point, where shots start
+    s32 rotation;      // 0x1F8: spin angle (rotate_matrix_x)
+    s32 spin_speed;    // 0x1FC: angle step per frame (18 to 72 degrees)
+    s32 attack_frames; // 0x200: frames spent attacking
+    s32 charge_ready;  // 0x204: 0 for 30 frames after a charged release
+    Vec gun_point;     // 0x208: get_gun_point, where shots start
 };
 
 // The TItemWeaponWindmill shot callback: a TItemShootWindmill from owner.

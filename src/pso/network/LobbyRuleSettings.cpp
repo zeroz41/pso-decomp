@@ -265,7 +265,7 @@ u8 LobbyRuleSettings::get_death_tech_level_up() {
     if (level >= 30) {
         return default_setting_18(this);
     }
-    return (u8) level;
+    return (u8)level;
 }
 
 void LobbyRuleSettings::set_time_limit(s32 value) {

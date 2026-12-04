@@ -46,7 +46,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-
 BmlResource *trap_ancient01_bml_resource;
 
 const char *bm_o_trap_ancient01_model_names[] = {
@@ -56,13 +55,13 @@ const char *bm_o_trap_ancient01_model_names[] = {
     "fs_obj_o_turigane.gj",
     NULL,
 };
-const char *bm_o_trap_ancient01_motion_names[] = {NULL};
+const char *bm_o_trap_ancient01_motion_names[] = { NULL };
 BmlResourceDescriptor bm_o_trap_ancient01_resource_descriptor = {
     "bm_o_trap_ancient01.bml", bm_o_trap_ancient01_model_names, bm_o_trap_ancient01_motion_names, 4, 0,
 };
 // name inferred: the one body the ctor hands to init_collision_body_parts
 static CollisionBody trap_ancient01_collision_body[1] = {
-    {{0.0f, 20.0f, 0.0f}, 14.0f, 0.0f, 0, 0x08011F04, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 20.0f, 0.0f }, 14.0f, 0.0f, 0, 0x08011F04, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 const char *trap_ancient01_class_name = "TOTrapAncient01";
 
@@ -71,6 +70,7 @@ f32 TObjCollidable::get_body_radius(s32 body) {
 }
 
 #pragma fp_contract on
+
 TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOTrap(parent) {
     s32 i;
     m_name = trap_ancient01_class_name;
@@ -117,6 +117,7 @@ TOTrapAncient01::TOTrapAncient01(TObject *parent, ObjectSetData *set_data) : TOT
         fades[i].activate_and_dispatch();
     }
 }
+
 #pragma fp_contract reset
 
 TOTrapAncient01::~TOTrapAncient01() {
@@ -127,8 +128,8 @@ TOTrapAncient01::~TOTrapAncient01() {
 void TOTrapAncient01::load_resources() {
     BmlResource *resource = new BmlResource(1, &bm_o_trap_ancient01_resource_descriptor, 0, 0, NULL);
     trap_ancient01_bml_resource = resource;
-    TObjNpcEnemy::register_ginja(0x39, get_bml_model(trap_ancient01_bml_resource, 3),
-                           get_bml_texlist(resource, 3), 20.0f, 0.0f);
+    TObjNpcEnemy::register_ginja(0x39, get_bml_model(trap_ancient01_bml_resource, 3), get_bml_texlist(resource, 3),
+                                 20.0f, 0.0f);
 }
 
 void TOTrapAncient01::release_static_resource() {
@@ -144,6 +145,7 @@ void *TOTrapAncient01::create(ObjectSetData *set_data) {
 
 #pragma push
 #pragma opt_lifetimes off
+
 void TOTrapAncient01::render() {
     RenderFadeState *fade;
     NJS_OBJECT *n;
@@ -195,6 +197,7 @@ void TOTrapAncient01::render() {
         }
     }
 }
+
 #pragma pop
 
 void TOTrapAncient01::update_springing() {
@@ -334,7 +337,7 @@ void TOTrapAncient01::update_holding() {
     }
 }
 
-void TOTrapAncient01::update_effects() {  }
+void TOTrapAncient01::update_effects() {}
 
 f32 TOTrapAncient01::receive_physical_attack(TObjChara *attacker, f32 scale) {
     release_trapped_player();
@@ -343,19 +346,49 @@ f32 TOTrapAncient01::receive_physical_attack(TObjChara *attacker, f32 scale) {
 
 void TOTrapAncient01::play_sounds() {
     const TObjChipParams chip0 = {
-        0.5f, 0.03f, 0.15f, {position.x, position.y, position.z}, {3.0f, 5.0f, 3.0f},
-        {0x800, 0x100, 0x800}, 4, 30, position.y, 1.0f,
-        get_bml_model(trap_ancient01_bml_resource, 0), get_bml_texlist(trap_ancient01_bml_resource, 0), 0x16,
+        0.5f,
+        0.03f,
+        0.15f,
+        { position.x, position.y, position.z },
+        { 3.0f, 5.0f, 3.0f },
+        { 0x800, 0x100, 0x800 },
+        4,
+        30,
+        position.y,
+        1.0f,
+        get_bml_model(trap_ancient01_bml_resource, 0),
+        get_bml_texlist(trap_ancient01_bml_resource, 0),
+        0x16,
     };
     const TObjChipParams chip1 = {
-        0.5f, 0.03f, 0.15f, {position.x, position.y, position.z}, {3.0f, 5.0f, 3.0f},
-        {0x800, 0x100, 0x800}, 4, 30, position.y, 1.0f,
-        get_bml_model(trap_ancient01_bml_resource, 1), get_bml_texlist(trap_ancient01_bml_resource, 1), 0x16,
+        0.5f,
+        0.03f,
+        0.15f,
+        { position.x, position.y, position.z },
+        { 3.0f, 5.0f, 3.0f },
+        { 0x800, 0x100, 0x800 },
+        4,
+        30,
+        position.y,
+        1.0f,
+        get_bml_model(trap_ancient01_bml_resource, 1),
+        get_bml_texlist(trap_ancient01_bml_resource, 1),
+        0x16,
     };
     const TObjChipParams chip2 = {
-        0.5f, 0.03f, 0.15f, {position.x, position.y, position.z}, {3.0f, 5.0f, 3.0f},
-        {0x800, 0x100, 0x800}, 4, 30, position.y, 1.0f,
-        get_bml_model(trap_ancient01_bml_resource, 2), get_bml_texlist(trap_ancient01_bml_resource, 2), 0x16,
+        0.5f,
+        0.03f,
+        0.15f,
+        { position.x, position.y, position.z },
+        { 3.0f, 5.0f, 3.0f },
+        { 0x800, 0x100, 0x800 },
+        4,
+        30,
+        position.y,
+        1.0f,
+        get_bml_model(trap_ancient01_bml_resource, 2),
+        get_bml_texlist(trap_ancient01_bml_resource, 2),
+        0x16,
     };
     new TObjChip(tl_06, &chip0);
     new TObjChip(tl_06, &chip1);
@@ -423,6 +456,6 @@ void TOTrapAncient01::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
 }
 
-void TOTrapAncient01::run_demo() {  }
+void TOTrapAncient01::run_demo() {}
 
-void TOTrapAncient01::draw_debug_home_marker() {  }
+void TOTrapAncient01::draw_debug_home_marker() {}

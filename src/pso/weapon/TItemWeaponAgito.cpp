@@ -25,9 +25,7 @@ TItemWeaponAgito::TItemWeaponAgito(TObject *parent, u8 *item) : TItemWeapon(pare
     }
 }
 
-TItemWeaponAgito::~TItemWeaponAgito() {
-
-}
+TItemWeaponAgito::~TItemWeaponAgito() {}
 
 void TItemWeaponAgito::emit_marker_effects() {
     if (get_item_index() == 0) {

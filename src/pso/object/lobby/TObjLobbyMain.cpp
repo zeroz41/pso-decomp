@@ -23,8 +23,6 @@
 #include <dolphin/base/PPCArch.h>
 #include "pso/player/LocalClientId.h"
 
-
-
 // One model per lobby theme; the themes with a motion have it in the motion
 // list at the index lobby_main_model_motions gives.
 __declspec(section ".data") const char *bm_obj_lobby_main_model_names[19] = {
@@ -49,14 +47,11 @@ __declspec(section ".data") const char *bm_obj_lobby_main_model_names[19] = {
     NULL,
 };
 __declspec(section ".data") const char *bm_obj_lobby_main_motion_names[6] = {
-    "lobby_fuusya_waku.njm",
-    "lobby_nijipipe_waku.njm",
-    "lobby_planet_waku.njm",
-    "lobby_kabocya_l.njm",
-    "lobby_obj_vday_main.njm",
-    NULL,
+    "lobby_fuusya_waku.njm", "lobby_nijipipe_waku.njm", "lobby_planet_waku.njm",
+    "lobby_kabocya_l.njm",   "lobby_obj_vday_main.njm", NULL,
 };
-BmlResourceDescriptor bm_obj_lobby_main_resource_descriptor = { "bm_obj_lobby_main.bml", bm_obj_lobby_main_model_names, bm_obj_lobby_main_motion_names, 18, 5 };
+BmlResourceDescriptor bm_obj_lobby_main_resource_descriptor = { "bm_obj_lobby_main.bml", bm_obj_lobby_main_model_names,
+                                                                bm_obj_lobby_main_motion_names, 18, 5 };
 CollisionBody lobby_main_collision_body = { { 0.0f, 0.0f, 0.0f }, 32.0f, 0.0f, 0, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f };
 // The motion each model plays (5: none).
 extern const s32 lobby_main_model_motions[18] = { 5, 5, 5, 5, 5, 5, 5, 0, 1, 2, 5, 5, 5, 5, 5, 3, 4, 4 };
@@ -108,10 +103,10 @@ TObjLobbyMain::~TObjLobbyMain() {
 void TObjLobbyMain::load_resources() {
     model_resource = new BmlResource(5, &bm_obj_lobby_main_resource_descriptor, 0, 0, NULL);
     lobby_texlist = get_lobby_main_texlist();
-    computer_screen_model = static_cast<GinjaModel *>(get_bml_model(model_resource, 6)
-        ->child->sibling->sibling->sibling->sibling->sibling->sibling->model);
-    computer_screen_model_b = static_cast<GinjaModel *>(get_bml_model(model_resource, 2)
-        ->child->sibling->sibling->sibling->model);
+    computer_screen_model = static_cast<GinjaModel *>(
+        get_bml_model(model_resource, 6)->child->sibling->sibling->sibling->sibling->sibling->sibling->model);
+    computer_screen_model_b =
+        static_cast<GinjaModel *>(get_bml_model(model_resource, 2)->child->sibling->sibling->sibling->model);
     computer_last_frame_tick = 0;
 }
 
@@ -208,7 +203,8 @@ void TObjLobbyMain::render() {
         index = model_index;
         motion = lobby_main_model_motions[index];
         if (motion != 5) {
-            draw_ginja_model_with_motion(get_bml_model(model_resource, model_index), get_bml_motion(model_resource, motion), (f32)animation_frame);
+            draw_ginja_model_with_motion(get_bml_model(model_resource, model_index),
+                                         get_bml_motion(model_resource, motion), (f32)animation_frame);
         } else {
             draw_ginja_object(get_bml_model(model_resource, index));
         }

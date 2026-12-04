@@ -19,7 +19,7 @@ public:
     u8 pad_158[0x24];
     u16 owner_id;
     u8 pad_17E[2];
-    NJS_ARGB material_color;  // run_task fades its alpha out at the end
+    NJS_ARGB material_color; // run_task fades its alpha out at the end
     s16 last_action;
     u8 pad_192[2];
     s32 is_first;

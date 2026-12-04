@@ -7,7 +7,7 @@ struct SubtractiveRng;
 
 struct EventShuffleTable {
     SubtractiveRng *rngState;
-    s32* entries;
+    s32 *entries;
     s32 cursor;
     s32 count;
     s32 capacity;

@@ -21,6 +21,7 @@ public:
     Vec look_goal;
     Vec look_at;
 };
+
 LAYOUT_ASSERT(TCameraPan_size, sizeof(TCameraPan) == 0x40);
 
 #endif

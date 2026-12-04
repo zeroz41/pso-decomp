@@ -10,7 +10,9 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/window/WindowLayout.h"
 
-f32 TWindowBase::get_scale() { return sort_depth; }
+f32 TWindowBase::get_scale() {
+    return sort_depth;
+}
 
 void TWindowBase::resort_window_order() {
     TObject *n;
@@ -20,50 +22,50 @@ void TWindowBase::resort_window_order() {
 
     this->draw_depth = -1.3f;
     if (has_window_task_root() && m_prev != this) {
-    g = m_up;
-    if (g->m_down == this) {
-        g->m_down = m_next;
-        m_prev->m_next = NULL;
-        if (m_next != NULL) {
-            m_next->m_prev = m_prev;
-        }
-    } else {
-        m_prev->m_next = m_next;
-        if (m_next != NULL) {
-            m_next->m_prev = m_prev;
+        g = m_up;
+        if (g->m_down == this) {
+            g->m_down = m_next;
+            m_prev->m_next = NULL;
+            if (m_next != NULL) {
+                m_next->m_prev = m_prev;
+            }
         } else {
-            g->m_down->m_prev = m_prev;
+            m_prev->m_next = m_next;
+            if (m_next != NULL) {
+                m_next->m_prev = m_prev;
+            } else {
+                g->m_down->m_prev = m_prev;
+            }
         }
-    }
-    scale = this->get_scale();
-    window_depth_order_cursor += -0.3f;
-    for (n = g->m_down; n != NULL; n = n->m_next) {
-        TWindowBase *window = (TWindowBase *)n;
-        last = n;
-        if (!(scale < window->get_scale())) {
-            break;
+        scale = this->get_scale();
+        window_depth_order_cursor += -0.3f;
+        for (n = g->m_down; n != NULL; n = n->m_next) {
+            TWindowBase *window = (TWindowBase *)n;
+            last = n;
+            if (!(scale < window->get_scale())) {
+                break;
+            }
+            window->draw_depth += -0.3f;
         }
-        window->draw_depth += -0.3f;
-    }
-    if (n == NULL) {
-        g->m_down->m_prev = this;
-        last->m_next = this;
-        m_next = NULL;
-        m_prev = last;
-        return;
-    }
-    if (n == g->m_down) {
-        g->m_down = this;
-    }
-    m_prev = n->m_prev;
-    m_next = n;
-    if (n->m_prev->m_next != NULL) {
-        n->m_prev->m_next = this;
-    }
-    n->m_prev = this;
-    for (; n != NULL; n = n->m_next) {
-        this->draw_depth += -0.3f;
-    }
+        if (n == NULL) {
+            g->m_down->m_prev = this;
+            last->m_next = this;
+            m_next = NULL;
+            m_prev = last;
+            return;
+        }
+        if (n == g->m_down) {
+            g->m_down = this;
+        }
+        m_prev = n->m_prev;
+        m_next = n;
+        if (n->m_prev->m_next != NULL) {
+            n->m_prev->m_next = this;
+        }
+        n->m_prev = this;
+        for (; n != NULL; n = n->m_next) {
+            this->draw_depth += -0.3f;
+        }
     }
 }
 
@@ -86,11 +88,14 @@ void TWindowBase::bring_to_front() {
 
 const NJS_POINT2 *get_window_layout_position(s32 idx) {
     if (is_split_screen()) {
-        return (TCameraCtrl::get_camera_id() == 2) ? &window_layout_position_table_camera2[idx] : &window_layout_position_table[idx];
+        return (TCameraCtrl::get_camera_id() == 2) ? &window_layout_position_table_camera2[idx]
+                                                   : &window_layout_position_table[idx];
     }
     return &window_layout_rect_table[idx];
 }
 
 extern "C" {
-const NJS_POINT2 *TWindowOptionCtrl::get_option_entry(int a0) { return &window_layout_rect_table[a0]; }
+const NJS_POINT2 *TWindowOptionCtrl::get_option_entry(int a0) {
+    return &window_layout_rect_table[a0];
+}
 }

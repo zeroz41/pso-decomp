@@ -55,9 +55,9 @@ NJS_MOTION *warp_jung_beam_motion;
 NJS_TEXLIST *warp_jung_textures;
 s32 warp_jung_last_scroll_tick; // actor_frame_tick of the last UV scroll (inferred)
 GinjaModel *warp_jung_beam_uv_model;
-s32 warp_jung_beam_entry_index; // texture entry "ts064_beam_aka"
-s32 warp_jung_beam_blue_tex_entry;               // texture entry "ts064_beam_ao"
-s32 warp_jung_nakalight_tex_entry;               // texture entry "ts032_warp_nakalight"
+s32 warp_jung_beam_entry_index;    // texture entry "ts064_beam_aka"
+s32 warp_jung_beam_blue_tex_entry; // texture entry "ts064_beam_ao"
+s32 warp_jung_nakalight_tex_entry; // texture entry "ts032_warp_nakalight"
 GinjaModel *warp_jung_beam_models[6];
 
 void TObjWarpJungMain::debug_print_area_num() {}
@@ -130,10 +130,13 @@ void TObjWarpJung::render_warp(s32 model_index) {
 }
 
 void TObjWarpJung::render_warp_effect(s32 model_index, s32 frame) {
-    draw_ginja_model_with_motion(get_bml_model(warp_jung_beam_bml_resource, model_index), warp_jung_beam_motion, (f32)frame);
+    draw_ginja_model_with_motion(get_bml_model(warp_jung_beam_bml_resource, model_index), warp_jung_beam_motion,
+                                 (f32)frame);
 }
 
-void TObjWarpJung::set_global_render_param() { set_texture_list(warp_jung_textures); }
+void TObjWarpJung::set_global_render_param() {
+    set_texture_list(warp_jung_textures);
+}
 
 f32 TObjWarpJung::get_static_field4_as_float() {
     return (f32)warp_jung_beam_motion->nbFrame;
@@ -165,7 +168,9 @@ void TObjWarpJung::run_task() {
     handle_area_selection();
 }
 
-void TObjWarpJung::confirm_area_transfer(TObjPlayer *player) { TObjAreaWarp::confirm_area_transfer(player); }
+void TObjWarpJung::confirm_area_transfer(TObjPlayer *player) {
+    TObjAreaWarp::confirm_area_transfer(player);
+}
 
 void TObjWarpJung::render() {
     if (update_object_view_visibility(550.0f, 40.0f) != 0) {
@@ -239,9 +244,14 @@ void TObjWarpJungMain::open_confirm_window(s32 client_id) {
     }
 }
 
-void TObjWarpJungMain::close_menu() { TObjWarpBase::close_menu(); TWindowCtrl::clear_flag(); }
+void TObjWarpJungMain::close_menu() {
+    TObjWarpBase::close_menu();
+    TWindowCtrl::clear_flag();
+}
 
-void TObjWarpJungMain::confirm_area_transfer(TObjPlayer *player) { TObjAreaWarp::confirm_area_transfer(player); }
+void TObjWarpJungMain::confirm_area_transfer(TObjPlayer *player) {
+    TObjAreaWarp::confirm_area_transfer(player);
+}
 
 // Returns 1 once the destination menu is decided, with dest_floor set to the chosen area.
 s32 TObjWarpJungMain::is_choice_confirmed_by(s32) {
@@ -253,8 +263,6 @@ s32 TObjWarpJungMain::is_choice_confirmed_by(s32) {
 }
 
 // The texture entry names load_warp_beam_resources looks up.
-
-
 
 void TObjWarpJungMain::render() {
     s32 i;

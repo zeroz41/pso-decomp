@@ -13,19 +13,19 @@ class TWindowMenuIconLine;
 struct TWindowHelpItem;
 
 enum quest_suspend_reason {
-    QST_RUNNING                = 0,
-    QST_SUSPEND_SYNC           = 1,  // yield until next frame
-    QST_SUSPEND_RETURN         = 2,  // ret at call depth 0; the thread ends
-    QST_SUSPEND_EXIT           = 3,  // the owning quest thread is destroyed
-    QST_WAIT_MESSAGE           = 4,  // message window, A to advance
-    QST_WAIT_MESSAGE_QB        = 5,  // secondary message window
-    QST_SUSPEND_6              = 6,  // never set
-    QST_WAIT_LIST              = 7,  // choice window, selection to a register
-    QST_WAIT_FADE              = 8,
-    QST_WAIT_ITEM_NAME_ENTRY   = 9,
-    QST_WAIT_ITEM_NAME_SELECT  = 10,
-    QST_WAIT_ITEM_OK           = 11,
-    QST_WAIT_ITEM_CHOICE       = 12, // item id to a register, -1 on cancel
+    QST_RUNNING = 0,
+    QST_SUSPEND_SYNC = 1,    // yield until next frame
+    QST_SUSPEND_RETURN = 2,  // ret at call depth 0; the thread ends
+    QST_SUSPEND_EXIT = 3,    // the owning quest thread is destroyed
+    QST_WAIT_MESSAGE = 4,    // message window, A to advance
+    QST_WAIT_MESSAGE_QB = 5, // secondary message window
+    QST_SUSPEND_6 = 6,       // never set
+    QST_WAIT_LIST = 7,       // choice window, selection to a register
+    QST_WAIT_FADE = 8,
+    QST_WAIT_ITEM_NAME_ENTRY = 9,
+    QST_WAIT_ITEM_NAME_SELECT = 10,
+    QST_WAIT_ITEM_OK = 11,
+    QST_WAIT_ITEM_CHOICE = 12, // item id to a register, -1 on cancel
 };
 
 // One quest VM cell: opcodes read it as an integer, a float, an address or the address of a string.

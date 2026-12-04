@@ -40,15 +40,15 @@ public:
     CsnHit *enemy_turn_and_move_xz_slide(s32 max_step, f32 distance);
     CsnHit *enemy_turn_and_move_xz_clamped(s32 max_step, f32 distance);
 
-    u16 target_id;                // NO_ENTITY_ID: no target
+    u16 target_id; // NO_ENTITY_ID: no target
     u8 pad_38E[0x2];
-    TObjChara *current_target;    // the entity target_id names
-    Vec destination;              // set_target_destination's point
-    Vec destination_direction;    // towards destination, normalized in xz
-    f32 destination_distance;     // xz distance to destination
-    s32 acquire_counter;          // update_linked_position re-picks a target every acquire_period frames
+    TObjChara *current_target; // the entity target_id names
+    Vec destination;           // set_target_destination's point
+    Vec destination_direction; // towards destination, normalized in xz
+    f32 destination_distance;  // xz distance to destination
+    s32 acquire_counter;       // update_linked_position re-picks a target every acquire_period frames
     s32 acquire_period;
-    s32 validate_counter;         // the held target is re-checked every validate_period frames
+    s32 validate_counter; // the held target is re-checked every validate_period frames
     s32 validate_period;
     static const char *name;
 };

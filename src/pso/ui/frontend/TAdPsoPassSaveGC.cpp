@@ -14,9 +14,7 @@ TAdPsoPassSaveGC::TAdPsoPassSaveGC(TObject *parent) : TAdYesNoBaseGC(parent) {
     new TAdTitleGC(this, 18);
 }
 
-TAdPsoPassSaveGC::~TAdPsoPassSaveGC() {
-
-}
+TAdPsoPassSaveGC::~TAdPsoPassSaveGC() {}
 
 void TAdPsoPassSaveGC::run_task() {
     run_dialog();

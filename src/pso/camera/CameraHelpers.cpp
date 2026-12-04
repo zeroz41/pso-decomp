@@ -93,7 +93,7 @@ void TCameraScripted::post_update_view() {
     at.x = camera_ctrl_instance->tgt.x;
     at.y = camera_ctrl_instance->tgt.y;
     at.z = camera_ctrl_instance->tgt.z;
-    Vec up = {0.0f, 1.0f, 0.0f};
+    Vec up = { 0.0f, 1.0f, 0.0f };
     set_camera_look_at(&camera_ctrl_instance->pos, &at, &up);
     ninja_camera.px = camera_ctrl_instance->pos.x;
     ninja_camera.py = camera_ctrl_instance->pos.y;

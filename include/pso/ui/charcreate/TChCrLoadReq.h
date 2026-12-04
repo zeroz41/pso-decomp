@@ -40,10 +40,11 @@ public:
     void load_preview_models();
     void start_preview_loads();
     s32 are_preview_load_flags_clear();
+
 public:
     u8 pad_1C[0x38 - 0x1C];
     CharacterPreviewLoadArgs inputs;
-    NJS_OBJECT **head_model_slot;  // the slot of part_models that receives the head model
+    NJS_OBJECT **head_model_slot; // the slot of part_models that receives the head model
     CharacterClassAppearance *class_appearance;
     s32 state;
     s32 timer;
@@ -53,13 +54,15 @@ public:
     void close_and_destroy();
     void try_advance_state();
     void update_load_progress();
+
 public:
     void reset_request();
     static void *create(TObjPlayer *parent);
-    s32 sample_indices[3];  // the proportion samples the preview blends
-    TChCrLoadAfs *sample_loads[6];  // 0-2 head samples, 3-5 body samples
+    s32 sample_indices[3];         // the proportion samples the preview blends
+    TChCrLoadAfs *sample_loads[6]; // 0-2 head samples, 3-5 body samples
     s32 holds_load_slot;
 };
+
 TChCrLoadReq *create_ch_cr_load_req(TObject *parent, const CharacterPreviewLoadArgs *args);
 s32 is_node_tree_valid(NJS_OBJECT *object);
 s32 is_load_slot_free();
@@ -69,7 +72,7 @@ extern s32 chr_select_preview_stride_table[19];
 extern s32 chr_select_preview_base_offset_table[19];
 
 LAYOUT_ASSERT(TChCrLoadReq_inputs_offset, offsetof(TChCrLoadReq, inputs) == 0x38);
-LAYOUT_ASSERT(TChCrLoadReq_state_offset, (offsetof(TChCrLoadReq,state)==0x60));
-LAYOUT_ASSERT(TChCrLoadReq_timer_offset, (offsetof(TChCrLoadReq,timer)==0x64));
+LAYOUT_ASSERT(TChCrLoadReq_state_offset, (offsetof(TChCrLoadReq, state) == 0x60));
+LAYOUT_ASSERT(TChCrLoadReq_timer_offset, (offsetof(TChCrLoadReq, timer) == 0x64));
 LAYOUT_ASSERT(TChCrLoadReq_size, sizeof(TChCrLoadReq) == 0x90);
 #endif

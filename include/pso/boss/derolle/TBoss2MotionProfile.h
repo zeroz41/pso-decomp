@@ -16,17 +16,17 @@ struct TBoss2MotionProfile {
     void init_float_block();
     void set_move_params(f32 max_speed, f32 distance, f32 accel, f32 decel);
     void init_params(f32 max_speed, f32 distance, f32 accel);
-    void plan_profile();  // caps max_speed so it fits distance, sets brake_point
-    s32 advance();        // one frame's step; returns the state
+    void plan_profile(); // caps max_speed so it fits distance, sets brake_point
+    s32 advance();       // one frame's step; returns the state
 
-    s32 state;          // 0 speeding up, 1 cruising, 2 slowing down, 3 arrived
+    s32 state; // 0 speeding up, 1 cruising, 2 slowing down, 3 arrived
     f32 accel;
     f32 decel;
     f32 max_speed;
     f32 speed;
     f32 distance;
     f32 travelled;
-    f32 brake_point;    // `travelled` at which it starts slowing down
+    f32 brake_point; // `travelled` at which it starts slowing down
 };
 
 LAYOUT_ASSERT(TBoss2MotionProfile_size, sizeof(TBoss2MotionProfile) == 0x20);

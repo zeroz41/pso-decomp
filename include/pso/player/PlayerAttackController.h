@@ -85,6 +85,7 @@ struct PlayerAttackController {
     CapturedTargetList *capture_lockon_targets(TObjPlayer *player);
     CapturedTarget *get_first_target();
 };
+
 LAYOUT_ASSERT(AttackControllerEvpScale, offsetof(PlayerAttackController, evp_scale) == 0x08);
 LAYOUT_ASSERT(AttackControllerFlags, offsetof(PlayerAttackController, flags) == 0x0C);
 LAYOUT_ASSERT(AttackControllerStage, offsetof(PlayerAttackController, pending_stage) == 0x10);

@@ -45,6 +45,7 @@ s32 TObjTradeCollision::is_player_outside_trade_radius(u32 client) {
     }
     return 1;
 }
+
 #pragma pop
 
 TAdFadeGC::TAdFadeGC(TObject *parent, s32 mode) : TObject(parent) {
@@ -84,31 +85,35 @@ void TAdFadeGC::run_task() {
             wipe_width = (wipe_width > 640.0f) ? 640.0f : wipe_width;
             return;
         case 1: {
-            opacity = (f32) (opacity + opacity_step);
+            opacity = (f32)(opacity + opacity_step);
             if (opacity > 1.0f) {
                 opacity = 1.0f;
                 queue_destruction();
                 return;
             }
-            fade_color = (s32) (((s32) (255.0f * (opacity)) << 24) | 0xFF0000 | 0xFFFF);
+            fade_color = (s32)(((s32)(255.0f * (opacity)) << 24) | 0xFF0000 | 0xFFFF);
             return;
         }
         case 2: {
-            opacity = (f32) (opacity + opacity_step);
+            opacity = (f32)(opacity + opacity_step);
             new_opacity = opacity;
             if (new_opacity < 0.0f) {
                 opacity = 0.0f;
                 queue_destruction();
                 return;
             }
-            fade_color = (s32) ((s32) (255.0f * new_opacity) << 24);
+            fade_color = (s32)((s32)(255.0f * new_opacity) << 24);
             break;
         }
         }
     }
 }
 
-void TAdFadeGC::render() { if (all_parents_unqueued_for_destruction()) { draw_fade(); } }
+void TAdFadeGC::render() {
+    if (all_parents_unqueued_for_destruction()) {
+        draw_fade();
+    }
+}
 
 void TAdFadeGC::draw_fade() {
     ColorLineVertex pos[4];
@@ -129,7 +134,7 @@ void TAdFadeGC::draw_fade() {
         set_color_blending_mode(1, 4);
         for (i = 0; i < 120; i++) {
             d.verts[0].x = 0.0f;
-            y = 8.0f * (f32) i;
+            y = 8.0f * (f32)i;
             d.verts[0].y = y;
             d.colors[0] = 0x0FFFFFFF;
             d.verts[1].x = wipe_width;

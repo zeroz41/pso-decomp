@@ -30,6 +30,7 @@ public:
     u16 help_kind;
     u16 help_id;
 };
+
 LAYOUT_ASSERT(TCustomizeMenuCtrl_size, sizeof(TCustomizeMenuCtrl) == 0x38);
 
 #endif

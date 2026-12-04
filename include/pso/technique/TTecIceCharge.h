@@ -20,6 +20,7 @@ public:
     s32 m_age;          // frames since created
     s32 m_sound_handle; // play_sound_effect's result, stopped by the dtor
 };
+
 LAYOUT_ASSERT(TTecIceCharge_size, sizeof(TTecIceCharge) == 0x34);
 
 #endif

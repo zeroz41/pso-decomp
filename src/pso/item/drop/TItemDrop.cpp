@@ -35,7 +35,6 @@
 #include "pso/item/armor/TItemProUnit.h"
 #include "ArrayCount.h"
 
-
 void *TItemDrop::relocatable_load_buffer;
 void *TItemDrop::second_relocatable_load_buffer;
 ItemDropTable *TItemDrop::common_probability_table;
@@ -48,17 +47,17 @@ s32 TItemDrop::section_id;
 s32 item_drop_cached_offset = -1;
 const char *item_drop_class_name = "TItemDrop";
 
-
 extern const f32 item_drop_u16_scale;
 extern const f32 item_drop_u32_scale;
 extern const f32 item_drop_one;
 extern const u8 item_unidentified_flag;
 extern const f32 item_drop_rand_reciprocal;
 
-void unload_item_drop_globals() {  }
+void unload_item_drop_globals() {}
 
-
-void init_item_drop_globals() { item_desync_detected = 0; }
+void init_item_drop_globals() {
+    item_desync_detected = 0;
+}
 
 void TItemDrop::clear_item_if_player_picked_up(TItemData *item) {
     if (is_unsealable_item((u8 *)item) == 1) {
@@ -82,7 +81,7 @@ s32 TItemDrop::get_drop_table_mode_flags() {
 }
 
 void TItemDrop::format_drop_table_filename(char *out, const char *prefix) {
-    DifficultyLetters names = {{"n", "h", "v", "u"}};
+    DifficultyLetters names = { { "n", "h", "v", "u" } };
     char *challenge;
     s32 section;
     if (drop_table_mode_flags & 1) {
@@ -92,7 +91,8 @@ void TItemDrop::format_drop_table_filename(char *out, const char *prefix) {
         challenge = "";
         section = section_id;
     }
-    sprintf(out, "%s%s%s%s%1d.rel", prefix, challenge, (drop_table_mode_flags & 2) ? "l" : "", names.n[game_difficulty_selection], section);
+    sprintf(out, "%s%s%s%s%1d.rel", prefix, challenge, (drop_table_mode_flags & 2) ? "l" : "",
+            names.n[game_difficulty_selection], section);
 }
 
 s32 TItemDrop::calc_drop_offset(s32 section) {
@@ -182,11 +182,11 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
 }
 
 s32 TItemDrop::is_enabled() {
-    return (u8) (get_game_play_mode() != 1);
+    return (u8)(get_game_play_mode() != 1);
 }
 
 s32 TItemDrop::is_not_special() {
-    return (u8) (get_game_play_mode() != 1);
+    return (u8)(get_game_play_mode() != 1);
 }
 
 s32 TItemDrop::can_drop() {
@@ -325,7 +325,7 @@ void TItemDrop::alloc_unit_star_tables() {
     TItemDrop::count_unit_star_buckets();
 }
 
-void TItemDrop::unload_drop_tables() {  }
+void TItemDrop::unload_drop_tables() {}
 
 void TItemDrop::load_drop_tables() {
     char path[72];
@@ -523,8 +523,8 @@ void TItemDrop::calc_drop_rarity(s32 area, TItemData *item) {
     u8 bonus;
 
     roll_armor_bonuses(item);
-    bonus = (u8) select_weighted_byte(common_probability_table->armor_level_weights, 0, 5, 1);
-    item->data1.data_u8[2] = (u8) (area + bonus + common_probability_table->armor_level_bias);
+    bonus = (u8)select_weighted_byte(common_probability_table->armor_level_weights, 0, 5, 1);
+    item->data1.data_u8[2] = (u8)(area + bonus + common_probability_table->armor_level_bias);
     level = item->data1.data_u8[2];
     if (level < 3U) {
         item->data1.data_u8[2] = 0U;
@@ -592,12 +592,12 @@ void TItemDrop::set_flag(TItemData *item) {
 
     if ((TItemDrop::is_enabled() == 1) && (item->data1.data_u8[0] == 0)) {
         if (item->is_rare_item()) {
-            item->data1.data_u8[4] = (u8) (item->data1.data_u8[4] | item_unidentified_flag);
+            item->data1.data_u8[4] = (u8)(item->data1.data_u8[4] | item_unidentified_flag);
             return;
         }
         special = item->data1.data_u8[4];
         if (special != 0) {
-            item->data1.data_u8[4] = (u8) (special | item_unidentified_flag);
+            item->data1.data_u8[4] = (u8)(special | item_unidentified_flag);
         }
     }
 }
@@ -623,8 +623,10 @@ void TItemDrop::roll_rare_weapon_attributes(TItemData *item, s32 area) {
     s32 i;
     if (item->data1.data_u8[0] == 0) {
         for (i = 0; i != 3; i++) {
-            item->data1.data_u8_pair[3 + i][0] = select_weighted_byte(common_probability_table->attribute_kind_weights, area, 6, 10);
-            item->data1.data_u8_pair[3 + i][1] = (s8)select_weighted_column_u16(common_probability_table->attribute_value_weights, 5, 23, 6) * 5 - 10;
+            item->data1.data_u8_pair[3 + i][0] =
+                select_weighted_byte(common_probability_table->attribute_kind_weights, area, 6, 10);
+            item->data1.data_u8_pair[3 + i][1] =
+                (s8)select_weighted_column_u16(common_probability_table->attribute_value_weights, 5, 23, 6) * 5 - 10;
             if (item->data1.data_u8_pair[3 + i][0] == 5) {
                 item->data1.data_u8_pair[3 + i][1] = (s8)item->data1.data_u8_pair[3 + i][1] / 5;
                 item->data1.data_u8_pair[3 + i][1] = item->data1.data_u8_pair[3 + i][1] * 5;
@@ -642,8 +644,12 @@ void TItemDrop::build_weapon_type_weights(TItemData *item, s32 area) {
         for (i = 0; i != 3; i++) {
             row[0] = common_probability_table->attribute_rows[i * 10 + area];
             if (row[0] != -1) {
-                item->data1.data_u8_pair[3 + i][0] = select_weighted_byte(common_probability_table->attribute_kind_weights, area, 6, 10);
-                item->data1.data_u8_pair[3 + i][1] = (s8)select_weighted_column_u16(common_probability_table->attribute_value_weights, row[0], 23, 6) * 5 - 10;
+                item->data1.data_u8_pair[3 + i][0] =
+                    select_weighted_byte(common_probability_table->attribute_kind_weights, area, 6, 10);
+                item->data1.data_u8_pair[3 + i][1] =
+                    (s8)select_weighted_column_u16(common_probability_table->attribute_value_weights, row[0], 23, 6) *
+                        5 -
+                    10;
             }
             if (item->data1.data_u8_pair[3 + i][0] == 5) {
                 item->data1.data_u8_pair[3 + i][1] = (s8)item->data1.data_u8_pair[3 + i][1] / 5;
@@ -656,54 +662,49 @@ void TItemDrop::build_weapon_type_weights(TItemData *item, s32 area) {
 
 void TItemDrop::calc_drop_item(TItemData *item, s32 grind_column) {
     if (item->data1.data_u8[0] == 0) {
-        item->data1.data_u8[3] = select_weighted_byte(common_probability_table->grind_weights, clamp_s32(grind_column, 0, 3), 9, 4);
+        item->data1.data_u8[3] =
+            select_weighted_byte(common_probability_table->grind_weights, clamp_s32(grind_column, 0, 3), 9, 4);
     }
 }
 
 void TItemDrop::select_weapon_drop(s32 area, TItemData *item) {
-  u8 w[13];
-  s32 i;
-  s32 v;
-  u32 k;
-  s8 off;
-  u8 div;
-  item->init();
-  item->data1.data_u8[0] = 0;
-  w[0] = 0;
-  memcpy(&w[1], common_probability_table->weapon_kind_weights, 12);
-  for (i = 1; i < ARRAY_COUNT(w); i++)
-  {
-    if ((area + common_probability_table->weapon_tier_bases[i - 1]) < 0)
-    {
-      w[i] = 0;
-    }
-  }
-  item->data1.data_u8[1] = select_weighted_byte(w, 0, 13, 1);
-  k = item->data1.data_u8[1];
-  if (k == 0)
-  {
+    u8 w[13];
+    s32 i;
+    s32 v;
+    u32 k;
+    s8 off;
+    u8 div;
     item->init();
-    return;
-  }
-  {
-    ItemDropTable *t = common_probability_table;
-    div = t->weapon_tier_lengths[k - 1];
-    off = t->weapon_tier_bases[k - 1];
-  }
-  if (off < 0)
-  {
-    v = area - (-off);
-    item->data1.data_u8[2] = v / div;
-    calc_drop_item(item, v % div);
-  }
-  else
-  {
-    item->data1.data_u8[2] = off + (area / ((s8) div));
-    calc_drop_item(item, area % div);
-  }
-  build_weapon_type_weights(item, area);
-  roll_weapon_special(item, area);
-  set_flag(item);
+    item->data1.data_u8[0] = 0;
+    w[0] = 0;
+    memcpy(&w[1], common_probability_table->weapon_kind_weights, 12);
+    for (i = 1; i < ARRAY_COUNT(w); i++) {
+        if ((area + common_probability_table->weapon_tier_bases[i - 1]) < 0) {
+            w[i] = 0;
+        }
+    }
+    item->data1.data_u8[1] = select_weighted_byte(w, 0, 13, 1);
+    k = item->data1.data_u8[1];
+    if (k == 0) {
+        item->init();
+        return;
+    }
+    {
+        ItemDropTable *t = common_probability_table;
+        div = t->weapon_tier_lengths[k - 1];
+        off = t->weapon_tier_bases[k - 1];
+    }
+    if (off < 0) {
+        v = area - (-off);
+        item->data1.data_u8[2] = v / div;
+        calc_drop_item(item, v % div);
+    } else {
+        item->data1.data_u8[2] = off + (area / ((s8)div));
+        calc_drop_item(item, area % div);
+    }
+    build_weapon_type_weights(item, area);
+    roll_weapon_special(item, area);
+    set_flag(item);
 }
 
 void TItemDrop::generate_tool_drop(s32 area, TItemData *item) {
@@ -717,8 +718,10 @@ void TItemDrop::generate_tool_drop(s32 area, TItemData *item) {
     }
     find_tool_pmt_base_id(tool, item->data1.data_u8);
     if (item->data1.data_u8[1] == 2) {
-        item->data1.data_u8[4] = select_weighted_byte(common_probability_table->technique_weights, area, TECHNIQUE_COUNT, 10);
-        item->data1.data_u8[2] = roll_technique_level(common_probability_table->technique_levels, item->data1.data_u8[4], area, 10);
+        item->data1.data_u8[4] =
+            select_weighted_byte(common_probability_table->technique_weights, area, TECHNIQUE_COUNT, 10);
+        item->data1.data_u8[2] =
+            roll_technique_level(common_probability_table->technique_levels, item->data1.data_u8[4], area, 10);
         init_rare_item_data(item);
     }
     handle_type3(item);
@@ -737,11 +740,11 @@ s32 TItemDrop::try_generate_rare_item(ItemDropRareEntry *entry, TItemData *item)
             if (exponent < 0) {
                 exponent = 0;
             }
-            if (roll < (u32) ((2 << exponent) * ((chance & 7) + 7))) {
+            if (roll < (u32)((2 << exponent) * ((chance & 7) + 7))) {
                 item->data1.data_u8[0] = entry->type[0];
                 item->data1.data_u8[1] = entry->type[1];
                 item->data1.data_u8[2] = entry->type[2];
-                switch ((s32) (item->data1.data_u8[0])) {
+                switch ((s32)(item->data1.data_u8[0])) {
                 case 0:
                     attribute_area = roll_channel_below(10, 7);
                     roll_rare_weapon_attributes(item, attribute_area);
@@ -893,19 +896,23 @@ TItemDrop *TItemDrop::create_drop(TObject *parent) {
     char_data = TAdSinglePlyChrSelectGC::get_char_index(0U);
     if (char_data != NULL) {
         section = char_data->m_disp_part2.section_id;
-        if (((s8) section >= 0) && ((s8) section < 10)) {
+        if (((s8)section >= 0) && ((s8)section < 10)) {
             return new TItemDrop(parent, (s8)section);
         }
     }
     return NULL;
 }
 
-s8 TItemDrop::get_max_tech_level() { return (s8)((LobbyRuleSettings *)this)->get_max_tech_level(); }
+s8 TItemDrop::get_max_tech_level() {
+    return (s8)((LobbyRuleSettings *)this)->get_max_tech_level();
+}
 
-u8 default_rule_value_stub(void *) { return 0; }
+u8 default_rule_value_stub(void *) {
+    return 0;
+}
 
 s32 item_drop_rng_below(SubtractiveRng *rng, u32 count) {
-    return (u32)((f32) (((f32) count * (f32) rng->next()) / item_drop_u32_scale));
+    return (u32)((f32)(((f32)count * (f32)rng->next()) / item_drop_u32_scale));
 }
 
 __declspec(section ".sdata2") extern const f32 item_drop_u16_scale = 65536.0f;

@@ -1,8 +1,15 @@
 #ifndef PSO_UI_FRONTEND_TADGUIDEBUTTONGC_H
 #define PSO_UI_FRONTEND_TADGUIDEBUTTONGC_H
 #include "pso/system/task/TObject.h"
-struct GuideButtonPoint { f32 x, y; };
-struct GuideButtonQuad { f32 x0, y0, x1, y1, u0, v0, u1, v1; };
+
+struct GuideButtonPoint {
+    f32 x, y;
+};
+
+struct GuideButtonQuad {
+    f32 x0, y0, x1, y1, u0, v0, u1, v1;
+};
+
 struct GuideButtonSpec {
     GuideButtonSpec();
 
@@ -14,6 +21,7 @@ struct GuideButtonSpec {
     s32 duration;
     const char *label;
 };
+
 class TAdGuideButtonGC : public TObject {
 public:
     GuideButtonQuad quads[8];
@@ -37,8 +45,9 @@ public:
     void setup_button(GuideButtonSpec *spec);
     void update_trail_quads();
 };
-LAYOUT_ASSERT(TAdGuideButtonGC_size_check, sizeof(TAdGuideButtonGC)==0x1A8);
-LAYOUT_ASSERT(GuideButtonSpec_size_check, sizeof(GuideButtonSpec)==0x24);
+
+LAYOUT_ASSERT(TAdGuideButtonGC_size_check, sizeof(TAdGuideButtonGC) == 0x1A8);
+LAYOUT_ASSERT(GuideButtonSpec_size_check, sizeof(GuideButtonSpec) == 0x24);
 
 extern TAdGuideButtonGC *guide_button_instance;
 

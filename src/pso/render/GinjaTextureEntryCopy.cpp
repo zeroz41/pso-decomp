@@ -12,4 +12,5 @@ void copy_ginja_texture_entry(NJS_TEXNAME *destination, const NJS_TEXNAME *sourc
     destination->attr = source->attr;
     destination->texaddr = source->texaddr;
 }
+
 #pragma pop

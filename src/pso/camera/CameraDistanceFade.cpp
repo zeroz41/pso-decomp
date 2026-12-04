@@ -42,10 +42,12 @@ void CameraDistanceFade::step_fade() {
     f32 a = color.a;
     if (fade_out == 0) {
         a += 0.04f;
-        if (a > 0.0f) a = 0.0f;
+        if (a > 0.0f)
+            a = 0.0f;
     } else {
         a -= 0.04f;
-        if (a < -1.0f) a = -1.0f;
+        if (a < -1.0f)
+            a = -1.0f;
     }
     color.a = a;
 }

@@ -16,13 +16,13 @@ struct TObjAreaWarpQuest : public TObjAreaWarp {
     virtual void confirm_area_transfer(TObjPlayer *player);
     void render();
     void run_task();
-    s32 player_set_id;  // inferred from "<- PLAYER SET ID : %d"
-    f32 beam_frame;                // frame of beam_motion
+    s32 player_set_id; // inferred from "<- PLAYER SET ID : %d"
+    f32 beam_frame;    // frame of beam_motion
     u32 beam_rotation;
-    NJS_OBJECT *warp_model;                // forest warp model 0, fs_obj_warp.gj
-    NJS_OBJECT *beam_model;                // model 1, fs_obj_warp_beam.gj
-    NJS_MOTION *beam_motion;  // motion 0, fs_obj_warp_beam.njm
-    NJS_TEXLIST *textures;                  // get_forest_warp_textures(), fs_obj_warp.gvm
+    NJS_OBJECT *warp_model;  // forest warp model 0, fs_obj_warp.gj
+    NJS_OBJECT *beam_model;  // model 1, fs_obj_warp_beam.gj
+    NJS_MOTION *beam_motion; // motion 0, fs_obj_warp_beam.njm
+    NJS_TEXLIST *textures;   // get_forest_warp_textures(), fs_obj_warp.gvm
     static void *create(ObjectSetData *set_data);
 };
 

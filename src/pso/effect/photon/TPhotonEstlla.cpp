@@ -47,8 +47,8 @@ extern const PhotonLineParams photon_estlla_line_packet_init = {
 StripBufferPair *estlla_photon_blast_model;
 
 TObjMotionAction photon_estlla_param_table[2] = {
-    {MOTION_MODE_ONCE, 0, 5, 1.0f, 0},
-    {MOTION_MODE_LOOP, 0, 0xC, 1.0f, 0},
+    { MOTION_MODE_ONCE, 0, 5, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 0xC, 1.0f, 0 },
 };
 
 void create_estlla_photon_blast_model(void) {
@@ -87,8 +87,14 @@ TPhotonEstlla::TPhotonEstlla(PhotonSummonParams *params) : TPhotonBlastSummon() 
     enter_scene();
     timer = 0;
     switch (get_current_floor_area()) {
-    case AREA_DRAGON: case AREA_DE_ROL_LE: case AREA_VOL_OPT: case AREA_DARK_FALZ:
-    case AREA_GAL_GRYPHON: case AREA_OLGA_FLOW: case AREA_BARBA_RAY: case AREA_GOL_DRAGON:
+    case AREA_DRAGON:
+    case AREA_DE_ROL_LE:
+    case AREA_VOL_OPT:
+    case AREA_DARK_FALZ:
+    case AREA_GAL_GRYPHON:
+    case AREA_OLGA_FLOW:
+    case AREA_BARBA_RAY:
+    case AREA_GOL_DRAGON:
         new TPhotonRainbow(this, &position, 1);
         break;
     default:

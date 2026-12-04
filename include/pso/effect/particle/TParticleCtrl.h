@@ -17,15 +17,16 @@ class TParticle;
 // Spawns child particles from an entry of particleentry.dat at a position.
 class TParticleCtrl : public TObject {
 public:
-    TParticleCtrl(const Vec *position, Angle3 *direction, ParticleParam *entry, s32 oneshot, s32 delay,
-                  s32 lifetime, s32 use_self, u16 flags);
-    TParticleCtrl(const Vec *position, Angle3 *direction, ParticleParam *entry, s32 oneshot, s32 delay,
-                  s32 lifetime, s32 use_self);
+    TParticleCtrl(const Vec *position, Angle3 *direction, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime,
+                  s32 use_self, u16 flags);
+    TParticleCtrl(const Vec *position, Angle3 *direction, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime,
+                  s32 use_self);
     TParticleCtrl(const Vec *position, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime, s32 use_self,
                   u16 flags);
     TParticleCtrl(const Vec *position, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime, s32 use_self);
     virtual ~TParticleCtrl();
     virtual void run_task();
+
 public:
     static const char *class_name;
     // The regular technique models (bm_tec_regurar.bml) and the particle textures.
@@ -65,21 +66,21 @@ public:
     // distance, 0x100 tints the children, 0x200 (0x400) attaches the model (looped), 0x800/0x4000 parent them
     // under tl_clipout, 0x2000 marks them active.
     u16 emit_flags;
-    u16 owner_id;                 // 0x2E, NO_ENTITY_ID for none
-    s32 oneshot;                  // 0x30, 1: destroyed after its first run
-    s32 delay;                    // 0x34, frames before the first run
-    s32 lifetime;                 // 0x38, frames; 0 runs until released
-    s32 age;                      // 0x3C
-    f32 scale_x;                  // 0x40
-    f32 scale_y;                  // 0x44
-    NJS_COLOR tint;               // 0x48, used when emit_flags & 0x100
-    NJS_OBJECT *model;            // 0x4C, given to the children (emit_flags & 0x200)
-    NJS_TEXLIST *texlist;    // 0x50
-    NJS_MOTION *motion;           // 0x54
-    TObject *particle_parent;     // 0x58, task the children are created under
-    f32 motion_frame;             // 0x5C
-    Vec position;                 // 0x60
-    Angle3 direction;     // 0x6C
+    u16 owner_id;             // 0x2E, NO_ENTITY_ID for none
+    s32 oneshot;              // 0x30, 1: destroyed after its first run
+    s32 delay;                // 0x34, frames before the first run
+    s32 lifetime;             // 0x38, frames; 0 runs until released
+    s32 age;                  // 0x3C
+    f32 scale_x;              // 0x40
+    f32 scale_y;              // 0x44
+    NJS_COLOR tint;           // 0x48, used when emit_flags & 0x100
+    NJS_OBJECT *model;        // 0x4C, given to the children (emit_flags & 0x200)
+    NJS_TEXLIST *texlist;     // 0x50
+    NJS_MOTION *motion;       // 0x54
+    TObject *particle_parent; // 0x58, task the children are created under
+    f32 motion_frame;         // 0x5C
+    Vec position;             // 0x60
+    Angle3 direction;         // 0x6C
 };
 
 // Effect draws run with the scene fog off: begin switches it off, end back on.
@@ -116,7 +117,8 @@ void load_particle_entry_resources(void);
 // declared in ParticleFactory.h.
 TParticleCtrl *create_timed_particle_emitter_with_flags(const Vec *pos, s32 id, s32 delay, s32 duration, u16 flags);
 TParticleCtrl *create_timed_particle_emitter(const Vec *pos, s32 id, s32 delay, s32 duration);
-TParticleCtrl *create_timed_particle_emitter_with_angles(const Vec *pos, Angle3 *dir, s32 id, s32 delay, s32 duration, u16 flags);
+TParticleCtrl *create_timed_particle_emitter_with_angles(const Vec *pos, Angle3 *dir, s32 id, s32 delay, s32 duration,
+                                                         u16 flags);
 TParticleCtrl *create_particle_controller_with_rotation(Vec *pos, Angle3 *dir, s32 id, s32 delay, s32 duration);
 TParticleCtrl *create_oneshot_particle_emitter(const Vec *pos, Angle3 *dir, s32 id, u16 flags);
 TParticleCtrl *spawn_directional_particle(const Vec *pos, Angle3 *dir, s32 id);

@@ -7,6 +7,7 @@
 #include <stddef.h>
 
 typedef void (TBoss6PlotFalz::*TBoss6PlotFalzAction)();
+
 struct TBoss6PlotFalzScriptState {
     const char *name;
     TBoss6PlotFalzAction enter;
@@ -14,6 +15,7 @@ struct TBoss6PlotFalzScriptState {
     TBoss6PlotFalzAction tick;
     TBoss6PlotFalzAction update;
 };
+
 LAYOUT_ASSERT(TBoss6PlotFalzAction_size, sizeof(TBoss6PlotFalzAction) == 12);
 LAYOUT_ASSERT(TBoss6PlotFalzScriptState_size, sizeof(TBoss6PlotFalzScriptState) == 0x34);
 LAYOUT_ASSERT(TBoss6PlotFalzScriptState_name_offset, offsetof(TBoss6PlotFalzScriptState, name) == 0);

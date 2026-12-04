@@ -18,10 +18,10 @@ struct TBoss6RockChase : public TObjCollidable {
     TBoss6RockChase(TObject *parent, const Vec *position, s32 size_kind);
     virtual ~TBoss6RockChase();
     TObject *owner;
-    s32 size_kind;   // index into boss6_rock_chase_model_radius_table
-    s32 delay;       // frames before it starts to fall
+    s32 size_kind; // index into boss6_rock_chase_model_radius_table
+    s32 delay;     // frames before it starts to fall
     f32 fall_speed;
-    s32 spin_speed;  // added to rotation_y every frame
+    s32 spin_speed; // added to rotation_y every frame
     NJS_OBJECT *model;
     NJS_TEXLIST *textures;
     void damage_players_in_range();

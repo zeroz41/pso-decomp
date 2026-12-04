@@ -86,7 +86,7 @@ TWindowMessageLog::TWindowMessageLog(const NJS_POINT2 *position, s32 client) : T
     extent.y = 0.0f;
     extent.x = bar_width;
     scroll_bar = new WindowScrollBar(&extent);
-    this->window_flags = (s32) (this->window_flags | 0x80);
+    this->window_flags = (s32)(this->window_flags | 0x80);
     this->pending_scroll = 0.0f;
     this->load_chat_history();
 }
@@ -114,10 +114,7 @@ void TWindowMessageLog::render() {
     WindowDrawContext *draw_context;
     draw_context = get_draw_context();
     draw_window_frame(draw_context);
-    draw_visible_window_entries(
-        this,
-        &entry_list,
-        draw_context);
+    draw_visible_window_entries(this, &entry_list, draw_context);
     draw_window_scrollbar(scroll_bar, draw_context, scroll_offset);
 }
 
@@ -128,7 +125,7 @@ TWindowMessageLog *create_message_log_window(const NJS_POINT2 *position, const f
 
 void post_chat_log_message(u16 id, const char *text) {
     char *str;
-    if ((s32) id == (s32) local_client_id) {
+    if ((s32)id == (s32)local_client_id) {
         cache_last_chat_line(text);
     }
     str = TWindowMessageLog::get_active_photon_object(id);
@@ -260,9 +257,13 @@ void TWindowMessageLog::append_line(const char *shared_text_buffer) {
 }
 
 // Same body as advance_scroll; called with the opposite direction.
-void TWindowMessageLog::add_pending_scroll(f32 v) { pending_scroll += v; }
+void TWindowMessageLog::add_pending_scroll(f32 v) {
+    pending_scroll += v;
+}
 
-void TWindowMessageLog::advance_scroll(f32 v) { pending_scroll += v; }
+void TWindowMessageLog::advance_scroll(f32 v) {
+    pending_scroll += v;
+}
 
 // Scrolls back to the newest line.
 void TWindowMessageLog::reset_scroll() {
@@ -271,14 +272,13 @@ void TWindowMessageLog::reset_scroll() {
     pending_scroll = 0.0f;
 }
 
-
 void TWindowMessageLog::update_scroll_animation() {
     f32 pending;
 
     pending = this->pending_scroll;
     if (0.0f != pending) {
-        this->target_scroll_y = (f32) (this->target_scroll_y + pending);
-        this->scroll_offset[1] = (f32) (this->scroll_offset[1] + this->pending_scroll);
+        this->target_scroll_y = (f32)(this->target_scroll_y + pending);
+        this->scroll_offset[1] = (f32)(this->scroll_offset[1] + this->pending_scroll);
         this->pending_scroll *= 0.0f;
         clamp_scroll_offset();
     }
@@ -292,8 +292,8 @@ void TWindowMessageLog::update_fade_offset() {
     update_fade();
     height_change = this->frame_size[1] - old_height;
     if (0.0f != height_change) {
-        this->target_scroll_y = (f32) (this->target_scroll_y - height_change);
-        this->scroll_offset[1] = (f32) (this->scroll_offset[1] - height_change);
+        this->target_scroll_y = (f32)(this->target_scroll_y - height_change);
+        this->scroll_offset[1] = (f32)(this->scroll_offset[1] - height_change);
         clamp_scroll_offset();
     }
 }
@@ -322,7 +322,7 @@ void TWindowMessageLog::clamp_scroll_offset() {
     range.x = 0.0f;
     range.y = this->frame_size[1] - 20.0f;
     if (scroll_bar->clamp_offset(scroll_offset, &range) != 0) {
-        this->target_scroll_y = (f32) this->scroll_offset[1];
+        this->target_scroll_y = (f32)this->scroll_offset[1];
     }
 }
 
@@ -343,7 +343,6 @@ char *TWindowMessageLog::get_active_photon_object(u16 id) {
     }
     return name;
 }
-
 }
 
 void TWindowMessageLog::load_chat_history() {

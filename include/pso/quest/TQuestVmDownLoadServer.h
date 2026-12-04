@@ -10,26 +10,27 @@ class TRecvDownload;
 class TRecvDownloadHead;
 
 class TWindowBase;
+
 class TQuestVmDownLoadServer : public TObject, public TMessageWindowController {
 public:
     // Field names are inferred from their uses in TQuestVmDownLoadServer.cpp.
     s32 pad_22c;
-    s32 total_blocks;          // sum of the files' memory card block counts, checked against the free blocks
-    s32 card_mask;             // bit per channel that probe_card_slot reports present
+    s32 total_blocks; // sum of the files' memory card block counts, checked against the free blocks
+    s32 card_mask;    // bit per channel that probe_card_slot reports present
     s32 prev_card_mask;
     u8 _pad23C[0x20];
-    s32 memcard_slot;          // the card picked to save to (poll_memcard_result, get_memcard_free_files)
-    void *save_image;          // alloc(blocks << 13) image built by build_save_file_image
-    s32 slot_file_blocks;      // blocks of quest_download_file_slot
-    s32 state_file_blocks;     // blocks of quest_download_file_state
-    s32 info_file_blocks;      // blocks of quest_download_file_info
-    char slot_file_name[13];   // written with slot_file_blocks
-    char state_file_name[13];  // written with state_file_blocks
-    TWindowBase *icon_menu;    // TWindowMenuIconLine (clear_decided)
-    TWindowBase *status_window; // init_shop_judgment_window
+    s32 memcard_slot;                   // the card picked to save to (poll_memcard_result, get_memcard_free_files)
+    void *save_image;                   // alloc(blocks << 13) image built by build_save_file_image
+    s32 slot_file_blocks;               // blocks of quest_download_file_slot
+    s32 state_file_blocks;              // blocks of quest_download_file_state
+    s32 info_file_blocks;               // blocks of quest_download_file_info
+    char slot_file_name[13];            // written with slot_file_blocks
+    char state_file_name[13];           // written with state_file_blocks
+    TWindowBase *icon_menu;             // TWindowMenuIconLine (clear_decided)
+    TWindowBase *status_window;         // init_shop_judgment_window
     TWindowMessagePage *message_window; // create_window's window, closed by close_message
-    s32 file_count;            // files to save, checked against get_memcard_free_files
-    TObject *mc_select;        // TAdMcSelectGC::create
+    s32 file_count;                     // files to save, checked against get_memcard_free_files
+    TObject *mc_select;                 // TAdMcSelectGC::create
     s32 state;
     s32 status_message_index; // picks the status message update_mc_select shows (0-5)
 
@@ -43,6 +44,7 @@ public:
     void handle_download_done_input();
     void check_dismiss_to_close_input();
     virtual void run_task();
+
 public:
     static void reset_download_state();
     static void free_download_buffers();
@@ -75,11 +77,14 @@ public:
     static s32 get_serial_access();
     static s32 poll_serial_access();
     static void reset_download();
+
 public:
     static void encrypt_download_data(u32 *data, s32 size);
     static void unshuffle_and_decrypt(u8 *data, s32 size);
+
 public:
 };
+
 LAYOUT_ASSERT(TQuestVmDownLoadServer_size_check, sizeof(TQuestVmDownLoadServer) == 0x2A8);
 
 extern TQuestVmDownLoadServer *quest_vm_download_server_instance;
@@ -104,13 +109,15 @@ struct QuestDownloadRecord {
     u8 *data;
 
     // The file as the 32-bit words the download cipher runs over.
-    u32 *words() const { return (u32 *)data; }
+    u32 *words() const {
+        return (u32 *)data;
+    }
 };
 
-extern QuestDownloadRecord quest_download_file_state; // .dat
-extern QuestDownloadRecord quest_download_file_slot;                    // .bin
-extern QuestDownloadRecord quest_download_file_info;                    // .pvr
-extern QuestDownloadRecord quest_download_file_header;                  // .gba
+extern QuestDownloadRecord quest_download_file_state;  // .dat
+extern QuestDownloadRecord quest_download_file_slot;   // .bin
+extern QuestDownloadRecord quest_download_file_info;   // .pvr
+extern QuestDownloadRecord quest_download_file_header; // .gba
 
 QuestDownloadRecord *get_quest_download_file_header(void);
 
@@ -124,12 +131,20 @@ extern s32 quest_download_in_progress;
 extern "C" const char memcard_default_banner[];
 extern "C" const char memcard_default_icon[];
 
-struct StatusWindowPos { f32 a; f32 b; };
+struct StatusWindowPos {
+    f32 a;
+    f32 b;
+};
 
-struct DownloadWindowPos { f32 a, b; };
+struct DownloadWindowPos {
+    f32 a, b;
+};
 
 // TMCFormatSequence: its class name and window position sit in TQuestVmDownLoadServer.cpp's
 // .sdata/.rodata, so it belongs to that unit (the first code in its .text, defined last in the source).
-struct FormatWindowPos { f32 a; f32 b; };
+struct FormatWindowPos {
+    f32 a;
+    f32 b;
+};
 
 #endif

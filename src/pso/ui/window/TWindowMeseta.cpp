@@ -18,12 +18,16 @@
 const char *TWindowMeseta::class_name = "TWindowMeseta";
 
 MesetaWindowLayout window_meseta_layout_entries = {
-    2, 1,
-    {3, {10.0f, 4.0f}, 0.7f, 0xFFFFFFFF, 0x40, NULL},
-    {5, {152.0f, 4.0f}, 0.7f, 0xFFFFFFFF, 8, 0},
+    2,
+    1,
+    { 3, { 10.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 0x40, NULL },
+    { 5, { 152.0f, 4.0f }, 0.7f, 0xFFFFFFFF, 8, 0 },
 };
 WindowDescriptor TWindowMeseta::window_descriptor = {
-    {226.0f, 27.0f}, 50100.0f, &window_meseta_layout_entries, 0x82B,
+    { 226.0f, 27.0f },
+    50100.0f,
+    &window_meseta_layout_entries,
+    0x82B,
 };
 
 TWindowMeseta::TWindowMeseta(const NJS_POINT2 *position, s32 client, const char *str)
@@ -55,7 +59,7 @@ void TWindowMeseta::run_task() {
     s32 meseta_value;
 
     meseta_value = this->get_meseta_value();
-    if (meseta_value != (s32) this->meseta) {
+    if (meseta_value != (s32)this->meseta) {
         this->meseta = meseta_value;
         static_cast<TWindowLayoutCountingNumber *>(this->get_array_entry(1))->set_animated_target(this->meseta, 9.0f);
     }

@@ -14,7 +14,6 @@
 
 extern "C" {
 const char *evt_collision_class_name = "TObjEvtCollision";
-
 }
 
 TObjEvtCollision::TObjEvtCollision(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
@@ -26,9 +25,7 @@ TObjEvtCollision::TObjEvtCollision(TObject *parent, ObjectSetData *set_data) : T
     disallow_rendering();
 }
 
-TObjEvtCollision::~TObjEvtCollision() {
-
-}
+TObjEvtCollision::~TObjEvtCollision() {}
 
 extern "C" {
 
@@ -48,7 +45,7 @@ void TObjEvtCollision::run_task() {
     }
 }
 
-void TObjEvtCollision::render() {  }
+void TObjEvtCollision::render() {}
 
 void *TObjEvtCollision::create(ObjectSetData *set_data) {
     return new TObjEvtCollision(tl_05, set_data);

@@ -22,6 +22,7 @@ public:
     Vec points[2];
     TObjEneMe1Canadin_LineColor colors[2];
 };
+
 LAYOUT_ASSERT(TObjEneMe1Canadin_EffLineFade_size, sizeof(TObjEneMe1Canadin_EffLineFade) == 0x3C);
 
 #endif

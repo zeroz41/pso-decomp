@@ -27,5 +27,4 @@ struct ChallengeResultLayout {
     ValueLayoutRecord deaths;
 };
 
-
 #endif

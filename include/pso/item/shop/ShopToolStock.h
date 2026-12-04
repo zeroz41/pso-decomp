@@ -52,9 +52,9 @@ struct ShopTechniqueLevelTable {
 
 // ToolRandom.rel, loaded by load_tool_random_rel: what the tool shop stocks at each level bracket.
 struct ShopToolRandomTables {
-    ShopToolCommonTable *common;                // by classify_tool_shop_level_bracket
+    ShopToolCommonTable *common; // by classify_tool_shop_level_bracket
     ShopToolPoolTable *pools;
-    ShopTechniqueLevelTable *technique_levels;  // by get_tool_pool_table_row
+    ShopTechniqueLevelTable *technique_levels; // by get_tool_pool_table_row
 };
 
 void load_tool_random_rel(void);

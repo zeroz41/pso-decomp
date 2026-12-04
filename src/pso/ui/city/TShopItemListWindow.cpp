@@ -44,19 +44,18 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/item_create.h"
 
-
-
 // These offsets retain the original addressing for the two indexed price loads.
 static const size_t shop_items_offset = offsetof(TShopItemListWindow, shop_items);
 static const size_t shop_price_offset = shop_items_offset + offsetof(TItemData, data2);
 
 // Favoured grind type per section ID (-1: none), indexed by the player's section ID in
 // roll_shop_weapon_grind and is_section_favored_weapon.
-s32 section_id_favored_grind_table[10] = {9, 7, 2, 4, 8, 10, -1, 3, -1, 5};
+s32 section_id_favored_grind_table[10] = { 9, 7, 2, 4, 8, 10, -1, 3, -1, 5 };
 
 const char *shop_item_list_window_class_name = "TShopItemListWindow";
 
-TShopItemListWindow::TShopItemListWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player) : TShopWindowBase(parent) {
+TShopItemListWindow::TShopItemListWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player)
+    : TShopWindowBase(parent) {
     s32 count;
     this->m_name = shop_item_list_window_class_name;
     this->player = player;
@@ -78,12 +77,30 @@ TShopItemListWindow::TShopItemListWindow(TObject *parent, TShopWindowBase *seque
 }
 
 TShopItemListWindow::~TShopItemListWindow() {
-    if (item_list != NULL) { item_list->close(); item_list = NULL; }
-    if (confirm_menu != NULL) { confirm_menu->close(); confirm_menu = NULL; }
-    if (quantity_input != NULL) { quantity_input->close(); quantity_input = NULL; }
-    if (help_window != NULL) { help_window->close(); help_window = NULL; }
-    if (status_window != NULL) { status_window->close(); status_window = NULL; }
-    if (cost_window != NULL) { cost_window->close(); cost_window = NULL; }
+    if (item_list != NULL) {
+        item_list->close();
+        item_list = NULL;
+    }
+    if (confirm_menu != NULL) {
+        confirm_menu->close();
+        confirm_menu = NULL;
+    }
+    if (quantity_input != NULL) {
+        quantity_input->close();
+        quantity_input = NULL;
+    }
+    if (help_window != NULL) {
+        help_window->close();
+        help_window = NULL;
+    }
+    if (status_window != NULL) {
+        status_window->close();
+        status_window = NULL;
+    }
+    if (cost_window != NULL) {
+        cost_window->close();
+        cost_window = NULL;
+    }
 }
 
 void TShopItemListWindow::update_state() {
@@ -120,6 +137,7 @@ void TShopItemListWindow::update_state() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TShopItemListWindow::build_item_list() {
     TItemData tmp;
     s32 i;
@@ -174,6 +192,7 @@ void TShopItemListWindow::build_item_list() {
         }
     }
 }
+
 #pragma pop
 
 s32 TShopItemListWindow::check_purchase_eligibility() {
@@ -206,7 +225,8 @@ void TShopItemListWindow::handle_tool_list_select() {
             n = player->inventory_objects->count_items_by_id(&shop_items[i]);
             status_window->set_quantity(n);
         }
-        if (cost_window != NULL && i != last_cursor && (entry = (u8 *)this + i * sizeof(TItemData), *(s32 *)(entry + shop_price_offset) > 0)) {
+        if (cost_window != NULL && i != last_cursor &&
+            (entry = (u8 *)this + i * sizeof(TItemData), *(s32 *)(entry + shop_price_offset) > 0)) {
             cost_window->set_cost(*(s32 *)(entry + shop_price_offset));
         }
         last_cursor = i;
@@ -265,7 +285,8 @@ void TShopItemListWindow::prepare_tool_purchase() {
             count = room;
         }
         if (count > 1) {
-            quantity_input = new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
+            quantity_input =
+                new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
             if (quantity_input != NULL && get_active_view_count() > 2) {
                 quantity_input->set_scale(0.75f, 0.75f);
             }

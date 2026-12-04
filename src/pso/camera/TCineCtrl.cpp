@@ -67,6 +67,7 @@ void TCineCtrl::update_letterbox_show() {
         state = STATE_IDLE;
     }
 }
+
 #pragma pop
 
 void TCineCtrl::begin_letterbox_hide(Callback on_done) {
@@ -100,6 +101,7 @@ void TCineCtrl::update_letterbox_hide() {
         state = STATE_IDLE;
     }
 }
+
 #pragma pop
 
 // Draws the top and bottom bars, bar_height lines each, over the full screen.

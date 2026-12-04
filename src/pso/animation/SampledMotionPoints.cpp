@@ -84,7 +84,8 @@ void SampledMotionPoints::sample_two_nodes(NJS_OBJECT *model, NJS_MOTION *motion
     sample(model, motion, trail_node_indices, NULL);
 }
 
-void SampledMotionPoints::sample_node_offsets(NJS_OBJECT *model, NJS_MOTION *motion, s32 node_index, const Vec *first_offset, const Vec *second_offset) {
+void SampledMotionPoints::sample_node_offsets(NJS_OBJECT *model, NJS_MOTION *motion, s32 node_index,
+                                              const Vec *first_offset, const Vec *second_offset) {
     trail_node_indices[0] = node_index;
     trail_node_indices[1] = node_index;
     VecCopy(&TObjEneMe3ShinowaMirage_motion_trail_points[0], first_offset);

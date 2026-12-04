@@ -26,7 +26,7 @@ TSwitch::TSwitch(TObject *parent) : TObject(parent) {
 }
 
 void set_current_floor_switch(s32 id) {
-    set_floor_switch_flag((u32)((u32)id), (s16)((s16)((int) (get_current_floor()))));
+    set_floor_switch_flag((u32)((u32)id), (s16)((s16)((int)(get_current_floor()))));
 }
 
 void set_floor_switch_flag(u32 id, s16 floor) {
@@ -51,7 +51,7 @@ void set_floor_switch_flag(u32 id, s16 floor) {
 }
 
 void clear_current_floor_switch(s32 id) {
-    clear_floor_switch_flag((u32)((u32)id), (s16)((s16)((int) (get_current_floor()))));
+    clear_floor_switch_flag((u32)((u32)id), (s16)((s16)((int)(get_current_floor()))));
 }
 
 void clear_floor_switch_flag(u32 id, s16 floor) {
@@ -76,11 +76,11 @@ void clear_floor_switch_flag(u32 id, s16 floor) {
 }
 
 u8 is_current_floor_switch_set(u32 id) {
-    return is_floor_switch_set(id, (s16)((s16)((int) (get_current_floor()))));
+    return is_floor_switch_set(id, (s16)((s16)((int)(get_current_floor()))));
 }
 
 u8 is_floor_switch_set(u32 id, s16 floor) {
-    return (u8) (get_floor_switch_flag(id, floor) != 0);
+    return (u8)(get_floor_switch_flag(id, floor) != 0);
 }
 
 s32 get_floor_switch_flag(u32 id, s16 floor) {
@@ -103,7 +103,7 @@ s32 get_floor_switch_flag(u32 id, s16 floor) {
     return row[idx - 1] & 1;
 }
 
-u32 copy_switch_table(void* destination) {
+u32 copy_switch_table(void *destination) {
     memcpy(destination, TSwitch::floor_switch_table, sizeof(TSwitch::floor_switch_table));
     return sizeof(TSwitch::floor_switch_table);
 }
@@ -111,6 +111,7 @@ u32 copy_switch_table(void* destination) {
 void restore_switch_table(const void *src, s32 size) {
     memcpy(TSwitch::floor_switch_table, src, size);
 }
-void TSwitch::run_task() {  }
 
-void TSwitch::render() {  }
+void TSwitch::run_task() {}
+
+void TSwitch::render() {}

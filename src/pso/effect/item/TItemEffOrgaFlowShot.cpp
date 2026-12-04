@@ -34,7 +34,8 @@ void TItemEffOrgaFlowShot::create(TObject *parent, OrgaFlowShotParams *params) {
     new TItemEffOrgaFlowShot(parent, params);
 }
 
-TItemEffOrgaFlowShot::TItemEffOrgaFlowShot(TObject *parent, OrgaFlowShotParams *params) : TItemAttackColBase(parent, params) {
+TItemEffOrgaFlowShot::TItemEffOrgaFlowShot(TObject *parent, OrgaFlowShotParams *params)
+    : TItemAttackColBase(parent, params) {
     m_name = class_name;
     hits_objects = 0;
     body.shape = 1;
@@ -149,15 +150,28 @@ void TItemEffOrgaFlowShot::update_segments() {
         src += 2;
     }
 }
-void build_6xAD_olga_flow_subordinate_boss_actions(void* p) { *(u8*)((char*)p + 0x0) = 173; *(u8*)((char*)p + 0x1) = 17; }
 
-void read_be16_field2_forward(void* p) { ((G_ClientIDHeader *)p)->bswap(); }
+void build_6xAD_olga_flow_subordinate_boss_actions(void *p) {
+    *(u8 *)((char *)p + 0x0) = 173;
+    *(u8 *)((char *)p + 0x1) = 17;
+}
 
-void TItemEffOrgaFlowShot::bswap_6xAD_subordinate_action() { read_be16_field2_forward(this); send_subcommand((u8 *)this); }
+void read_be16_field2_forward(void *p) {
+    ((G_ClientIDHeader *)p)->bswap();
+}
 
-void enable_olga_flow_subordinate_actions(void) { olga_flow_subordinate_actions_enabled = 1; }
+void TItemEffOrgaFlowShot::bswap_6xAD_subordinate_action() {
+    read_be16_field2_forward(this);
+    send_subcommand((u8 *)this);
+}
 
-void disable_olga_flow_subordinate_actions(void) { olga_flow_subordinate_actions_enabled = 0; }
+void enable_olga_flow_subordinate_actions(void) {
+    olga_flow_subordinate_actions_enabled = 1;
+}
+
+void disable_olga_flow_subordinate_actions(void) {
+    olga_flow_subordinate_actions_enabled = 0;
+}
 
 void handle_6xAD_olga_flow_subordinate_boss_actions(G_OlgaFlowSubordinateBossActions_6xAD *command) {
     Vec v[3];

@@ -57,10 +57,10 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     TObjEneBm5GibonUNode instance_node;
     TObjEnemyColorFade appear_fade;
     RenderFadeState camera_fades[4];
-    s32 is_leader;   // render_debug "L/M:LEADER" / "MEMBER"
+    s32 is_leader;      // render_debug "L/M:LEADER" / "MEMBER"
     s32 technique_type; // state_cast_technique switch, case 1 casts GiBarta
-    s32 group_id;    // render_debug "GROUP:%2d"
-    s32 appear_mode; // render_debug 1 = "SPOT APPEAR", else "JUMP APPEAR"
+    s32 group_id;       // render_debug "GROUP:%2d"
+    s32 appear_mode;    // render_debug 1 = "SPOT APPEAR", else "JUMP APPEAR"
     u16 leader_id;
     u8 _pad476[0x2];
     s32 turn_offset;
@@ -68,10 +68,10 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     Vec group_anchor;
     f32 desired_speed;
     f32 current_speed;
-    f32 run_distance;      // distance run since the last RUN_FOIE roll (every 50 units)
-    f32 backjump_chance;   // 0.4 + parameters[2] ("BACKJUMP(+0.4f)"), picks state 19 over the lunge
-    f32 run_foie_chance;   // 0.3 + parameters[3] ("RUN_FOIE(+0.3f)"), foie while running
-    f32 back_foie_chance;  // 0.3 + parameters[4] ("BACK_FOIE(+0.3f)"), foie after a back jump
+    f32 run_distance;     // distance run since the last RUN_FOIE roll (every 50 units)
+    f32 backjump_chance;  // 0.4 + parameters[2] ("BACKJUMP(+0.4f)"), picks state 19 over the lunge
+    f32 run_foie_chance;  // 0.3 + parameters[3] ("RUN_FOIE(+0.3f)"), foie while running
+    f32 back_foie_chance; // 0.3 + parameters[4] ("BACK_FOIE(+0.3f)"), foie after a back jump
     s32 status_flags;
     TargetCursorList targets;
     TObjCollidable *attack_collider;
@@ -82,15 +82,15 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     s32 state_timer;
     s32 random_phase;
     // Shared with TObjEneBm5Wolf at the same place; the states reuse these as scratch.
-    s32 circle_shift_timer;  // circling: frames the radius keeps shifting after a hit
-    s32 target_heading;      // heading the turning states approach (circling: +1/-1 side)
-    s32 base_heading;        // heading saved at the start of returning/flanking
-    f32 stopping_distance;   // roaming stop distance; circling radius, appear and death slide speed
-    f32 circle_radius;       // circling: radius the circle settles to
-    f32 sink_depth;          // dying: how far the body has sunk
+    s32 circle_shift_timer; // circling: frames the radius keeps shifting after a hit
+    s32 target_heading;     // heading the turning states approach (circling: +1/-1 side)
+    s32 base_heading;       // heading saved at the start of returning/flanking
+    f32 stopping_distance;  // roaming stop distance; circling radius, appear and death slide speed
+    f32 circle_radius;      // circling: radius the circle settles to
+    f32 sink_depth;         // dying: how far the body has sunk
     f32 pad_53c;
-    Vec work_point;          // appear: landing point; circling: target position; flanking: aim
-    Vec work_vector;         // returning: start point; circling/flanking: side direction
+    Vec work_point;  // appear: landing point; circling: target position; flanking: aim
+    Vec work_vector; // returning: start point; circling/flanking: side direction
     f32 pad_558;
     f32 pad_55c;
     f32 pad_560;
@@ -152,8 +152,14 @@ struct TObjEneBm5GibonU : public TObjEneDD_ST {
     void spawn_recoil_dust(Vec *dir);
     f32 calc_xz_direction_to(Vec *target, Vec *dir);
     void calc_rotated_vector(s32 angle, Vec *out, s32 *rotation);
-    s32 get_group_id() { return this->group_id; }
-    Vec *get_spawn_position() { return &this->spawn_position; }
+
+    s32 get_group_id() {
+        return this->group_id;
+    }
+
+    Vec *get_spawn_position() {
+        return &this->spawn_position;
+    }
 };
 
 // Stat ids of the normal and the leader variant (GibonData); load_resources registers them with TLobby.

@@ -46,7 +46,6 @@
 
 // TBoss3Volopt.cpp defines these; its header does not declare them yet.
 
-
 static const char *TBoss3VoloptP01_class_name = "TBoss3VoloptP01";
 static const Vec volopt_p01_node_origin = { 0.0f, 0.0f, 0.0f };
 static const DirectAttackPayload volopt_p01_zonde_attack = { 3, 0.0f };
@@ -61,16 +60,15 @@ static NJS_OBJECT *volopt_p01_chunk_list;
 static u8 *volopt_p01_breakup_color_ptr;
 
 static TObjMotionAction volopt_p01_action_table[6] = {
-    { MOTION_MODE_LOOP, 0, 15, 0.7f, 0 },
-    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1 },
-    { MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x4 },
-    { MOTION_MODE_CHAIN, 0, 3, 1.4f, 0x8 },
-    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x10 },
-    { MOTION_MODE_CHAIN, 2, 12, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 15, 0.7f, 0 },    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 0, 0.5f, 0x4 },  { MOTION_MODE_CHAIN, 0, 3, 1.4f, 0x8 },
+    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x10 }, { MOTION_MODE_CHAIN, 2, 12, 1.0f, 0 },
 };
-static EnemyMoveParams volopt_p01_movement = {150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 }};
-static CollisionBody volopt_p01_collision_parts = { {0.0f, 18.0f, 0.0f}, 8.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f };
+static EnemyMoveParams volopt_p01_movement = { 150.0f, 0.5555555f, 0x400, { 0x1E0000, 0, 1, 0 } };
+static CollisionBody volopt_p01_collision_parts = { { 0.0f, 18.0f, 0.0f }, 8.0f, 0.0f, 0, 0x8003,
+                                                    { 0.0f, 0.0f, 0.0f },  0.0f };
 static BreakUpParamRow volopt_p01_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
+
 void TObjVoloptShutter::open() {
     state = 2;
     substate = 0;
@@ -140,7 +138,8 @@ void TBoss3VoloptP01::init_params() {
     init_collision_body_parts(this, &volopt_p01_collision_parts, 1);
     variant = 0;
     movementParameters = &volopt_p01_movement;
-    recalc_combat_stats(volopt_p01_boss_stat_handle_a, volopt_p01_shared_handler_b, volopt_p01_object_handle, 1.0f, 1.0f);
+    recalc_combat_stats(volopt_p01_boss_stat_handle_a, volopt_p01_shared_handler_b, volopt_p01_object_handle, 1.0f,
+                        1.0f);
     this->requested_action = 0;
     set_animation(this->requested_action);
     set_requested_action(this->requested_action);
@@ -225,11 +224,21 @@ void TBoss3VoloptP01::run_task() {
 
 void TBoss3VoloptP01::dispatch_state() {
     switch (mode) {
-    case 0: update_idle(); return;
-    case 2: update_attack(); return;
-    case 4: update_state(); return;
-    case 9: run_state_machine(); return;
-    case 5: update_breakup(); break;
+    case 0:
+        update_idle();
+        return;
+    case 2:
+        update_attack();
+        return;
+    case 4:
+        update_state();
+        return;
+    case 9:
+        run_state_machine();
+        return;
+    case 5:
+        update_breakup();
+        break;
     }
 }
 
@@ -353,8 +362,8 @@ void TBoss3VoloptP01::update_breakup() {
         advance_animation();
         timer--;
         if (timer < 0) {
-            create_breakup_mdl(TBoss3VoloptP01::breakup_model, &volopt_p01_breakup_params,
-                               texlist, &body_center, rotation.y);
+            create_breakup_mdl(TBoss3VoloptP01::breakup_model, &volopt_p01_breakup_params, texlist, &body_center,
+                               rotation.y);
             trigger_dell_biter_events(&body_center);
             behavior_flags |= 0x40000;
             play_sound_effect(0x4003AD07, &position, 0, 0);
@@ -644,6 +653,7 @@ s32 TBoss3VoloptP01::update_rise() {
 
 #pragma push
 #pragma opt_common_subs off
+
 s32 TBoss3VoloptP01::update_sink() {
     y_offset -= 2.9333334f;
     if (y_offset <= -40.0f) {
@@ -654,6 +664,7 @@ s32 TBoss3VoloptP01::update_sink() {
     }
     return 0;
 }
+
 #pragma pop
 
 void TBoss3VoloptP01::enter_state_machine() {

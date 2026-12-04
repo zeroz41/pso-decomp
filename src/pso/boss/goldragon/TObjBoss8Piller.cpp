@@ -42,7 +42,6 @@ void TObjBoss8Piller::free_held_object() {
         TObjBoss8Piller::shared_resource = NULL;
     }
 }
-
 }
 
 TObjBoss8Piller::TObjBoss8Piller(TObject *parent, Vec *pos, f32, u16 dragon_id) : TObject(parent) {

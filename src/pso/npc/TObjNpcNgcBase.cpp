@@ -10,46 +10,71 @@
 // Per-NPC body BML descriptors: one model (<name>.nj), no motions.
 static const char *npc_delta_w_body_motion_names[1] = { NULL };
 static const char *npc_delta_w_body_model_names[2] = { "n_delta_w_body.nj", NULL };
-static BmlResourceDescriptor npc_delta_w_body_resource_descriptor = { "bm_n_delta_w_body.bml", npc_delta_w_body_model_names, npc_delta_w_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_delta_w_body_resource_descriptor = { "bm_n_delta_w_body.bml",
+                                                                      npc_delta_w_body_model_names,
+                                                                      npc_delta_w_body_motion_names, 1, 0 };
 static const char *npc_elly_t_body_motion_names[1] = { NULL };
 static const char *npc_elly_t_body_model_names[2] = { "n_elly_t_body.nj", NULL };
-static BmlResourceDescriptor npc_elly_t_body_resource_descriptor = { "bm_n_elly_t_body.bml", npc_elly_t_body_model_names, npc_elly_t_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_elly_t_body_resource_descriptor = { "bm_n_elly_t_body.bml",
+                                                                     npc_elly_t_body_model_names,
+                                                                     npc_elly_t_body_motion_names, 1, 0 };
 static const char *npc_karen_t_body_motion_names[1] = { NULL };
 static const char *npc_karen_t_body_model_names[2] = { "n_karen_t_body.nj", NULL };
-static BmlResourceDescriptor npc_karen_t_body_resource_descriptor = { "bm_n_karen_t_body.bml", npc_karen_t_body_model_names, npc_karen_t_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_karen_t_body_resource_descriptor = { "bm_n_karen_t_body.bml",
+                                                                      npc_karen_t_body_model_names,
+                                                                      npc_karen_t_body_motion_names, 1, 0 };
 static const char *npc_leo_w_body_motion_names[1] = { NULL };
 static const char *npc_leo_w_body_model_names[2] = { "n_leo_w_body.nj", NULL };
-static BmlResourceDescriptor npc_leo_w_body_resource_descriptor = { "bm_n_leo_w_body.bml", npc_leo_w_body_model_names, npc_leo_w_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_leo_w_body_resource_descriptor = { "bm_n_leo_w_body.bml", npc_leo_w_body_model_names,
+                                                                    npc_leo_w_body_motion_names, 1, 0 };
 static const char *npc_michel_t_body_motion_names[1] = { NULL };
 static const char *npc_michel_t_body_model_names[2] = { "n_michel_t_body.nj", NULL };
-static BmlResourceDescriptor npc_michel_t_body_resource_descriptor = { "bm_n_michel_t_body.bml", npc_michel_t_body_model_names, npc_michel_t_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_michel_t_body_resource_descriptor = { "bm_n_michel_t_body.bml",
+                                                                       npc_michel_t_body_model_names,
+                                                                       npc_michel_t_body_motion_names, 1, 0 };
 static const char *npc_nol_t_body_motion_names[1] = { NULL };
 static const char *npc_nol_t_body_model_names[2] = { "n_nol_t_body.nj", NULL };
-static BmlResourceDescriptor npc_nol_t_body_resource_descriptor = { "bm_n_nol_t_body.bml", npc_nol_t_body_model_names, npc_nol_t_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_nol_t_body_resource_descriptor = { "bm_n_nol_t_body.bml", npc_nol_t_body_model_names,
+                                                                    npc_nol_t_body_motion_names, 1, 0 };
 static const char *npc_paganini_t_body_motion_names[1] = { NULL };
 static const char *npc_paganini_t_body_model_names[2] = { "n_paganini_t_body.nj", NULL };
-static BmlResourceDescriptor npc_paganini_t_body_resource_descriptor = { "bm_n_paganini_t_body.bml", npc_paganini_t_body_model_names, npc_paganini_t_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_paganini_t_body_resource_descriptor = { "bm_n_paganini_t_body.bml",
+                                                                         npc_paganini_t_body_model_names,
+                                                                         npc_paganini_t_body_motion_names, 1, 0 };
 static const char *npc_gunsinei_body_motion_names[1] = { NULL };
 static const char *npc_gunsinei_body_model_names[2] = { "gunsinei_body.nj", NULL };
-static BmlResourceDescriptor npc_gunsinei_body_resource_descriptor = { "bm_gunsinei_body.bml", npc_gunsinei_body_model_names, npc_gunsinei_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_gunsinei_body_resource_descriptor = { "bm_gunsinei_body.bml",
+                                                                       npc_gunsinei_body_model_names,
+                                                                       npc_gunsinei_body_motion_names, 1, 0 };
 static const char *npc_kenkyuw2_body_motion_names[1] = { NULL };
 static const char *npc_kenkyuw2_body_model_names[2] = { "kenkyuw2_body.nj", NULL };
-static BmlResourceDescriptor npc_kenkyuw2_body_resource_descriptor = { "bm_kenkyuw2_body.bml", npc_kenkyuw2_body_model_names, npc_kenkyuw2_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_kenkyuw2_body_resource_descriptor = { "bm_kenkyuw2_body.bml",
+                                                                       npc_kenkyuw2_body_model_names,
+                                                                       npc_kenkyuw2_body_motion_names, 1, 0 };
 static const char *npc_ncchild_body_motion_names[1] = { NULL };
 static const char *npc_ncchild_body_model_names[2] = { "ncchild_body.nj", NULL };
-static BmlResourceDescriptor npc_ncchild_body_resource_descriptor = { "bm_ncchild_body.bml", npc_ncchild_body_model_names, npc_ncchild_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_ncchild_body_resource_descriptor = { "bm_ncchild_body.bml",
+                                                                      npc_ncchild_body_model_names,
+                                                                      npc_ncchild_body_motion_names, 1, 0 };
 static const char *npc_ncman_body_motion_names[1] = { NULL };
 static const char *npc_ncman_body_model_names[2] = { "ncman_body.nj", NULL };
-static BmlResourceDescriptor npc_ncman_body_resource_descriptor = { "bm_ncman_body.bml", npc_ncman_body_model_names, npc_ncman_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_ncman_body_resource_descriptor = { "bm_ncman_body.bml", npc_ncman_body_model_names,
+                                                                    npc_ncman_body_motion_names, 1, 0 };
 static const char *npc_nctrunk_body_motion_names[1] = { NULL };
 static const char *npc_nctrunk_body_model_names[2] = { "nctrunk_body.nj", NULL };
-static BmlResourceDescriptor npc_nctrunk_body_resource_descriptor = { "bm_nctrunk_body.bml", npc_nctrunk_body_model_names, npc_nctrunk_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_nctrunk_body_resource_descriptor = { "bm_nctrunk_body.bml",
+                                                                      npc_nctrunk_body_model_names,
+                                                                      npc_nctrunk_body_motion_names, 1, 0 };
 static const char *npc_nctrunk2_body_motion_names[1] = { NULL };
 static const char *npc_nctrunk2_body_model_names[2] = { "nctrunk2_body.nj", NULL };
-static BmlResourceDescriptor npc_nctrunk2_body_resource_descriptor = { "bm_nctrunk2_body.bml", npc_nctrunk2_body_model_names, npc_nctrunk2_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_nctrunk2_body_resource_descriptor = { "bm_nctrunk2_body.bml",
+                                                                       npc_nctrunk2_body_model_names,
+                                                                       npc_nctrunk2_body_motion_names, 1, 0 };
 static const char *npc_ncwoman_body_motion_names[1] = { NULL };
 static const char *npc_ncwoman_body_model_names[2] = { "ncwoman_body.nj", NULL };
-static BmlResourceDescriptor npc_ncwoman_body_resource_descriptor = { "bm_ncwoman_body.bml", npc_ncwoman_body_model_names, npc_ncwoman_body_motion_names, 1, 0 };
+static BmlResourceDescriptor npc_ncwoman_body_resource_descriptor = { "bm_ncwoman_body.bml",
+                                                                      npc_ncwoman_body_model_names,
+                                                                      npc_ncwoman_body_motion_names, 1, 0 };
 
 // {resource slot, descriptor} lists, terminated by slot -1 (load_resources picks one per area).
 static NpcBodyResourceSlot npc_pioneer2_ep_resource_descriptor_list[] = {

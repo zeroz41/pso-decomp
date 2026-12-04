@@ -14,8 +14,8 @@ struct TOCakeshopCave01 : public TObjMapObject {
     static void release_static_resource();
     static void load_shared_resource();
     u8 pad_c8[4];
-    f32 blink_fade[8];  // counts up while a light is lit, 0 to -1 while it is off
-    u8 blink_state[8];  // 0 lit, 1 fading out, 2 fading back in
+    f32 blink_fade[8]; // counts up while a light is lit, 0 to -1 while it is off
+    u8 blink_state[8]; // 0 lit, 1 fading out, 2 fading back in
 };
 
 LAYOUT_ASSERT(TOCakeshopCave01_size, sizeof(TOCakeshopCave01) == 0xF4);

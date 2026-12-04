@@ -25,8 +25,8 @@
 #include <ginja/MatrixStack.h>
 #include "fused.h"
 
-const char *bm_fs_obj_kurage_model_names[] = {"fs_obj_kurage.nj", NULL};
-const char *bm_fs_obj_kurage_motion_names[] = {"fs_obj_kurage.njm", "fs_obj_kurage.njs", NULL};
+const char *bm_fs_obj_kurage_model_names[] = { "fs_obj_kurage.nj", NULL };
+const char *bm_fs_obj_kurage_motion_names[] = { "fs_obj_kurage.njm", "fs_obj_kurage.njs", NULL };
 BmlResourceDescriptor bm_fs_obj_kurage_resource_descriptor = {
     "bm_fs_obj_kurage.bml", bm_fs_obj_kurage_model_names, bm_fs_obj_kurage_motion_names, 1, 2,
 };
@@ -82,8 +82,7 @@ void TOKurage::render() {
             }
             break;
         default:
-            if (!is_any_player_within_radius_xz(scale.z * scale.z) &&
-                color.a < 0.0f) {
+            if (!is_any_player_within_radius_xz(scale.z * scale.z) && color.a < 0.0f) {
                 color.a = 1.0f;
             }
             saved_model_render_flags = model_render_flags;
@@ -99,6 +98,7 @@ void TOKurage::render() {
 }
 
 #pragma fp_contract on
+
 void TOKurage::run_task() {
     f32 y;
     VecCopy(&prev_position, &position);
@@ -287,6 +287,7 @@ void TOKurage::run_task() {
     update_tilt();
     bob_phase += (s32)FUSED_MUL_ADD(40.0f, ((1.0f / 32768.0f) * (f32)rand()), 160.0f);
 }
+
 #pragma fp_contract reset
 
 void TOKurage::init() {

@@ -8,12 +8,12 @@ public:
     virtual ~TParticleBallistic();
     virtual void run_task();
     TParticleBallistic(ParticleParam *entry, Vec *position, Angle3 *direction, TObject *parent, u16 particle_flags,
-                  u16 target);
+                       u16 target);
     TParticleBallistic(ParticleParam *entry, Vec *position, TObject *parent);
     void retire_ballistic_particle_if_done();
     void draw_sprite_quad(s32);
     virtual void render();
-    Vec velocity;              // 0xC4, step after rotation
+    Vec velocity; // 0xC4, step after rotation
 };
 
 #endif

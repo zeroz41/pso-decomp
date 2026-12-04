@@ -22,6 +22,7 @@ public:
     // from its own.
     EnemyPlacement set_entry;
 };
+
 LAYOUT_ASSERT(TBoss8DragonLeaderPart_size, sizeof(TBoss8DragonLeaderPart) == 0x5C);
 
 class TObject;

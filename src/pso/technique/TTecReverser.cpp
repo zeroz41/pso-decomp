@@ -22,13 +22,11 @@
 #include "pso/technique/TechniqueId.h"
 #include "ArrayCount.h"
 
-
-
 const char *TTecReverser_class_name = "TTecReverser";
 RevivalEmitter revival_particle_table[3] = {
-    {0, 0x1E, 0x35, 0},
-    {0x23, 1, 0x36, 0},
-    {0x2D, 1, 0x37, 0},
+    { 0, 0x1E, 0x35, 0 },
+    { 0x23, 1, 0x36, 0 },
+    { 0x2D, 1, 0x37, 0 },
 };
 
 void TTecShot::debug_print_tech_params() {
@@ -47,7 +45,7 @@ void TTecShot::dispatch_all_technique_contacts() {
         queue_destruction();
         return;
     }
-    if ((u16) source->get_entity_id() < 4U) {
+    if ((u16)source->get_entity_id() < 4U) {
         if (((TObjPlayer *)source)->pk_state.is_enabled()) {
             list = query_technique_player_contacts(source);
         } else {
@@ -63,7 +61,7 @@ void TTecShot::dispatch_all_technique_contacts() {
     }
     for (i = 0; i < list->count; i++) {
         if (TObjCollidable::is_valid_and_active(list->actors[i])) {
-            TObjChara *p = (TObjChara *) list->actors[i];
+            TObjChara *p = (TObjChara *)list->actors[i];
             if (p != NULL) {
                 contact = list->bodies[i];
                 this->apply_to_target(p);
@@ -78,7 +76,7 @@ void TTecShot::dispatch_technique_contact(s32) {
         queue_destruction();
         return;
     }
-    if ((u16) source->get_entity_id() < 4U) {
+    if ((u16)source->get_entity_id() < 4U) {
         if (((TObjPlayer *)source)->pk_state.is_enabled()) {
             list = query_technique_player_contacts(source);
         } else {
@@ -93,7 +91,7 @@ void TTecShot::dispatch_technique_contact(s32) {
         return;
     }
     if (TObjCollidable::is_valid_and_active(list->actors[0])) {
-        TObjChara *p = (TObjChara *) list->actors[0];
+        TObjChara *p = (TObjChara *)list->actors[0];
         if (p != NULL) {
             contact = list->bodies[0];
             this->apply_to_target(p);
@@ -101,7 +99,8 @@ void TTecShot::dispatch_technique_contact(s32) {
     }
 }
 
-TTecReverser::TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level) : TTecCircle(owner, origin, level) {
+TTecReverser::TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targets, s32 level)
+    : TTecCircle(owner, origin, level) {
     this->m_name = TTecReverser_class_name;
     this->params.copy(&technique_param_table[TECHNIQUE_REVERSER]);
     this->apply_params(&this->params, level);
@@ -112,9 +111,7 @@ TTecReverser::TTecReverser(TObjBase *owner, Vec *origin, TargetCursorList *targe
     }
 }
 
-TTecReverser::~TTecReverser() {
-
-}
+TTecReverser::~TTecReverser() {}
 
 void TTecReverser::create(TObjBase *source, Vec *origin, TargetCursorList *targets, s32 level) {
     new TTecReverser(source, origin, targets, level);
@@ -138,7 +135,7 @@ void TTecReverser::run_task() {
     queue_destruction();
 }
 
-void TTecReverser::render() {  }
+void TTecReverser::render() {}
 
 TTecReverserEff::TTecReverserEff(TObjChara *chara, TObject *parent) : TObject(parent) {
     s32 i;
@@ -149,9 +146,11 @@ TTecReverserEff::TTecReverserEff(TObjChara *chara, TObject *parent) : TObject(pa
             Vec v;
             VecCopy(&v, &m_pos);
             v.y += 20.0f;
-            m_emitters[i] = create_timed_particle_emitter(&v, revival_particle_table[i].id, revival_particle_table[i].delay, revival_particle_table[i].count);
+            m_emitters[i] = create_timed_particle_emitter(
+                &v, revival_particle_table[i].id, revival_particle_table[i].delay, revival_particle_table[i].count);
         } else {
-            m_emitters[i] = create_timed_particle_emitter(&m_pos, revival_particle_table[i].id, revival_particle_table[i].delay, revival_particle_table[i].count);
+            m_emitters[i] = create_timed_particle_emitter(
+                &m_pos, revival_particle_table[i].id, revival_particle_table[i].delay, revival_particle_table[i].count);
         }
     }
 }
@@ -166,6 +165,4 @@ void TTecReverserEff::run_task() {
     }
 }
 
-TTecReverserEff::~TTecReverserEff() {
-
-}
+TTecReverserEff::~TTecReverserEff() {}

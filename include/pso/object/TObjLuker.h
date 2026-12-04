@@ -7,17 +7,17 @@
 struct TObjLuker : public TObjBase {
     TObjLuker(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjLuker();
-    TObject *windows[4];  // one per player, indexed by entity id
-    s32 current_floor;     // the floor named in the destination windows
-    TObject *effect;       // the telepipe effect, made when the warp is active
-    u16 owner_id;          // client id of the player who opened it
-    u16 partner_id;        // client id of the player who confirmed (split screen)
-    s16 hold_frames;       // frames spent in state 1
-    u16 warp_active;       // 1 while the owner's telepipe is open
-    s16 state;             // 0 waiting for confirmation, 1 confirmed, 2 warping
+    TObject *windows[4]; // one per player, indexed by entity id
+    s32 current_floor;   // the floor named in the destination windows
+    TObject *effect;     // the telepipe effect, made when the warp is active
+    u16 owner_id;        // client id of the player who opened it
+    u16 partner_id;      // client id of the player who confirmed (split screen)
+    s16 hold_frames;     // frames spent in state 1
+    u16 warp_active;     // 1 while the owner's telepipe is open
+    s16 state;           // 0 waiting for confirmation, 1 confirmed, 2 warping
     u8 _padB2[0x2];
-    s32 effect_pending;    // 1 when the effect is to be made again
-    s32 slots_locked;      // 1 while TWindowCtrl's slots are locked for the confirmation
+    s32 effect_pending; // 1 when the effect is to be made again
+    s32 slots_locked;   // 1 while TWindowCtrl's slots are locked for the confirmation
     void show_part(u16 part_index);
     void hide_part(u16 part_index);
     void update_floor_name_windows();

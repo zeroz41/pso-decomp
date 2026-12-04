@@ -11,6 +11,7 @@ public:
     TObjBagWarnWin4P(TObject *parent);
     virtual ~TObjBagWarnWin4P();
     virtual void run_task();
+
 public:
     s32 check_can_open();
     static const char *class_name;

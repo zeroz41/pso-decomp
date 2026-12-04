@@ -13,6 +13,7 @@ public:
     virtual void run_task();
     u8 pad_1C[0x8];
 };
+
 LAYOUT_ASSERT(TOpeningMovie_size, sizeof(TOpeningMovie) == 0x24);
 
 #endif

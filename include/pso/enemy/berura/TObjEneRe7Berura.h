@@ -20,29 +20,29 @@ struct TObjEneRe7BeruraPart {
     GC_Mtx *node_matrices;
     s32 first_node;
     s32 last_node;
-    s32 action;            // the punch's action (lattack / rattack)
-    f32 emit_end_frame;    // hand emitters follow the hands before this frame
-    f32 launch_frame;      // the punch leaves at this frame of the action
+    s32 action;         // the punch's action (lattack / rattack)
+    f32 emit_end_frame; // hand emitters follow the hands before this frame
+    f32 launch_frame;   // the punch leaves at this frame of the action
     NJS_OBJECT *first_object;
     NJS_OBJECT *last_object;
-    NJS_OBJECT object;     // stands in for first_object while the arm is drawn alone
-    Vec launch_offset;     // hand position at launch_frame, from the body
+    NJS_OBJECT object; // stands in for first_object while the arm is drawn alone
+    Vec launch_offset; // hand position at launch_frame, from the body
 };
 
 LAYOUT_ASSERT(TObjEneRe7BeruraPart_size, sizeof(TObjEneRe7BeruraPart) == 0x64);
 
 // TObjEneRe7Berura::status_flags.
 enum {
-    BERURA_HIDDEN = 0x1,      // render draws nothing
-    BERURA_BODY_FADE = 0x2,   // render draws through body_fade
-    BERURA_NO_FLINCH = 0x4    // hits only clear the attack receipts
+    BERURA_HIDDEN = 0x1,    // render draws nothing
+    BERURA_BODY_FADE = 0x2, // render draws through body_fade
+    BERURA_NO_FLINCH = 0x4  // hits only clear the attack receipts
 };
 
 // TObjEneRe7Berura::arm_flags.
 enum {
-    BERURA_ARM_DETACHED = 0x1,  // hidden on the body
-    BERURA_ARM_FLYING = 0x2,    // the punch has not come back
-    BERURA_ARM_REGROWING = 0x4  // drawn through arm_fade
+    BERURA_ARM_DETACHED = 0x1, // hidden on the body
+    BERURA_ARM_FLYING = 0x2,   // the punch has not come back
+    BERURA_ARM_REGROWING = 0x4 // drawn through arm_fade
 };
 
 struct TObjEneRe7Berura : public TObjEneDD_ST {
@@ -98,30 +98,30 @@ struct TObjEneRe7Berura : public TObjEneDD_ST {
     static void demo_frame_callback(NJS_OBJECT *);
     TObjEneRe7BeruraPunch *spawn_punch();
 
-    u32 status_flags;            // BERURA_*
-    u32 node2_color;             // material colour of model node 2 (alpha rises while emerging)
-    u32 node1_color;             // material colour of model node 1 (flashes while dizzy)
+    u32 status_flags; // BERURA_*
+    u32 node2_color;  // material colour of model node 2 (alpha rises while emerging)
+    u32 node1_color;  // material colour of model node 1 (flashes while dizzy)
     s32 texture_scroll_speed;
-    s32 texture_scroll;          // render scrolls the body strips by it
-    s32 dizzy_level;             // +1 after every dizzy spell; scales turn_limit and the next spell
+    s32 texture_scroll; // render scrolls the body strips by it
+    s32 dizzy_level;    // +1 after every dizzy spell; scales turn_limit and the next spell
     MaterialShadeFade body_fade;
-    s32 current_arm;             // the arm the next punch throws (0 / 1)
+    s32 current_arm; // the arm the next punch throws (0 / 1)
     TObjEneRe7BeruraPunch *punch;
-    MaterialShadeFade arm_fade;      // fades the thrown arm back in
-    u32 arm_flags[2];            // BERURA_ARM_*
-    Vec hand_positions[2];       // the hand emitters follow these
+    MaterialShadeFade arm_fade; // fades the thrown arm back in
+    u32 arm_flags[2];           // BERURA_ARM_*
+    Vec hand_positions[2];      // the hand emitters follow these
     TParticleCtrl *hand_emitters[2];
     TAttackTraceStrip *attack_trails[2];
     RenderFadeState camera_fades[4];
-    s32 turn_limit;              // turning this far in total makes it dizzy (state 7)
+    s32 turn_limit; // turning this far in total makes it dizzy (state 7)
     s32 turn_total;
-    s32 step;                    // state work variables
+    s32 step; // state work variables
     s32 counter;
     s32 target_angle;
-    s32 mode_turn_limit;         // get_turn_limit() as mode 6 starts, never read
+    s32 mode_turn_limit; // get_turn_limit() as mode 6 starts, never read
     f32 accum;
     f32 emit_end_frame;
-    Vec walk_dir;                // sin, 0, cos of rotation_y when the walk starts
+    Vec walk_dir; // sin, 0, cos of rotation_y when the walk starts
 };
 
 LAYOUT_ASSERT(TObjEneRe7Berura_size, sizeof(TObjEneRe7Berura) == 0x4E4);

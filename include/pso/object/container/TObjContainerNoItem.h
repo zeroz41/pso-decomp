@@ -19,5 +19,4 @@ struct TObjContainerNoItem : public TObjContainerBase {
 
 LAYOUT_ASSERT(TObjContainerNoItem_size, sizeof(TObjContainerNoItem) == 0x368);
 
-
 #endif

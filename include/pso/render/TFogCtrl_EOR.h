@@ -9,6 +9,7 @@ public:
     virtual ~TFogCtrl_EOR();
     virtual void run_task();
 };
+
 LAYOUT_ASSERT(TFogCtrl_EOR_size, sizeof(TFogCtrl_EOR) == 0x1C);
 
 #endif

@@ -27,8 +27,8 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 
 void TAdDialingSelectGC::run_task() {
-    Vec pos = {0.0f, 0.0f, 0.0f};
-    Vec target = {0.0f, 0.0f, -100.0f};
+    Vec pos = { 0.0f, 0.0f, 0.0f };
+    Vec target = { 0.0f, 0.0f, -100.0f };
     activate_camera_mode(9);
     set_active_camera_pose(&pos, &target);
     switch (this->state) {
@@ -77,8 +77,8 @@ void TAdDialingSelectGC::run_task() {
         if (get_card_load_sequence_state() == 0) {
             this->state = 8;
         } else {
-            DialingWindowPos a = {80.0f, 176.0f};
-            DialingWindowPos b = {479.0f, 207.0f};
+            DialingWindowPos a = { 80.0f, 176.0f };
+            DialingWindowPos b = { 479.0f, 207.0f };
             this->window = create_message_window_for_size((NJS_POINT2 *)&a, (NJS_POINT2 *)&b);
             ((TWindowMessage *)(this->window))->append_line(get_message_text(12), 1);
             this->state = 7;
@@ -135,8 +135,13 @@ TAdDialingSelectGC::TAdDialingSelectGC() : TObject(tl_00) {
     this->card = NULL;
 }
 
-s32 TWindowOptionCtrl::get_dial_selection() { return dial_selection; }
-int TWindowOptionCtrl::is_finished() { return flags & 0x1; }
+s32 TWindowOptionCtrl::get_dial_selection() {
+    return dial_selection;
+}
+
+int TWindowOptionCtrl::is_finished() {
+    return flags & 0x1;
+}
 
 // Bits 16-17 of the client's character save record word at +0x10.
 s32 TWindowShortListCtrl::get_card_window_flags(s32 client_id) {
@@ -157,10 +162,10 @@ s32 get_card_status_bits(s32 client_id) {
 }
 
 // Card window scale for each of the four card window flag values.
-const f32 card_window_scale_table[4] = {34.0f, 51.0f, 68.0f, 0.0f};
+const f32 card_window_scale_table[4] = { 34.0f, 51.0f, 68.0f, 0.0f };
 
 // Idle time allowed for each idle timeout setting.
-const s32 short_list_ctrl_interval_table[6] = {900, 1800, 2700, 3600, 0, 0};
+const s32 short_list_ctrl_interval_table[6] = { 900, 1800, 2700, 3600, 0, 0 };
 
 s32 get_idle_timeout_limit(u32 client_id) {
     return short_list_ctrl_interval_table[get_idle_timeout_setting(client_id)];

@@ -14,7 +14,6 @@
 #include "pso/network/TUdpSocket.h"
 #include "pso/network/TLobby.h"
 
-
 // The socket class names: TTcpSocket's and TUdpSocket's constructors store them in m_name. Both strings open this
 // file's .rodata and both pointers sit in its .sdata; the TCP socket table and the status names are in its .data
 // too, ahead of the UDP vtable.
@@ -24,13 +23,12 @@ OBJECT_NAME(TUdpSocket)
 extern "C" {
 UdpSocketEventRecord *copy_udp_socket_event_record(UdpSocketEventRecord *dst, UdpSocketEventRecord *src);
 }
-TTcpSocket *tcp_socket_table[16] = {0};
-TUdpSocket *udp_socket_slots[16] = {0};
+TTcpSocket *tcp_socket_table[16] = { 0 };
+TUdpSocket *udp_socket_slots[16] = { 0 };
 const char *sock_status_names[17] = {
-    "SUCCESS", "API_PENDING", "API_PORTFULL", "API_DUPSOCK", "API_INVALIDHANDLE",
-    "API_SENDPENDING", "API_CONNRESET", "API_UNREACHABLE", "API_RECVFIN",
-    "API_RECVPENDING", "API_PORTCLOSED", "API_TIMEOUT", "API_NOBUF", "API_BADOPT",
-    "API_dummy1", "API_dummy2", "API_GENERAL",
+    "SUCCESS",       "API_PENDING",     "API_PORTFULL", "API_DUPSOCK",     "API_INVALIDHANDLE", "API_SENDPENDING",
+    "API_CONNRESET", "API_UNREACHABLE", "API_RECVFIN",  "API_RECVPENDING", "API_PORTCLOSED",    "API_TIMEOUT",
+    "API_NOBUF",     "API_BADOPT",      "API_dummy1",   "API_dummy2",      "API_GENERAL",
 };
 
 TUdpSocket::~TUdpSocket() {
@@ -151,6 +149,5 @@ UdpSocketEventRecord *copy_udp_socket_event_record(UdpSocketEventRecord *dst, Ud
     dst->e = src->e;
     return dst;
 }
-
 }
 #pragma pop

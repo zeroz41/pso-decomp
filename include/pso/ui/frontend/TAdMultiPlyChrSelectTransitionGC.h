@@ -29,6 +29,7 @@ public:
     TWindowBase *statusWindow;
     TWindowBase *callback;
 };
+
 LAYOUT_ASSERT(TAdMultiPlyChrSelectTransitionGC_size, sizeof(TAdMultiPlyChrSelectTransitionGC) == 0x50);
 
 #endif

@@ -41,24 +41,23 @@ public:
     void state_4();
     static TBoss6MagMine *create(Boss6MagMineSetData *set_data);
     static void spawn_mag_mine_at(const Vec *origin, const Vec *destination);
-    BmlResource *archive;             // TBoss6PlotFalz::get_scene_archive(): texlist, model and motion
-    Vec flight_velocity;              // level, towards destination at 4.166667 a frame; falls by 0.25
-    Vec destination;                  // the set data's destination
-    s32 state;                        // 4 once killed
+    BmlResource *archive; // TBoss6PlotFalz::get_scene_archive(): texlist, model and motion
+    Vec flight_velocity;  // level, towards destination at 4.166667 a frame; falls by 0.25
+    Vec destination;      // the set data's destination
+    s32 state;            // 4 once killed
     s32 state_timer;
-    f32 motion_frame;                 // draw_model_motion's frame
-    s32 attack_power;                 // the param table's +4 (20 when not positive), varied 10% per hit
-    s32 status_chance;                // the param table's +8, 0..100
-    s32 status_count;                 // compared below status_chance before a status hit
-    f32 hit_flash;                    // 1.0 on a hit, passed to the draw tint
-    s32 angle_y;                      // render's rotate_matrix_y angle
-    TParticleCtrl *particle_emitter;  // create_particle_emitter(&position, 326)
+    f32 motion_frame;                // draw_model_motion's frame
+    s32 attack_power;                // the param table's +4 (20 when not positive), varied 10% per hit
+    s32 status_chance;               // the param table's +8, 0..100
+    s32 status_count;                // compared below status_chance before a status hit
+    f32 hit_flash;                   // 1.0 on a hit, passed to the draw tint
+    s32 angle_y;                     // render's rotate_matrix_y angle
+    TParticleCtrl *particle_emitter; // create_particle_emitter(&position, 326)
     static const char *class_name;
     static CollisionBody collision_body_parts[1];
 };
 
 LAYOUT_ASSERT(Boss6MagMineSetData_size, sizeof(Boss6MagMineSetData) == 0x58);
 LAYOUT_ASSERT(TBoss6MagMine_size, sizeof(TBoss6MagMine) == 0x3B4);
-
 
 #endif

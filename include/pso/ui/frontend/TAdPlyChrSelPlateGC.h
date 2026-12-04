@@ -15,16 +15,17 @@ public:
     virtual ~TAdPlyChrSelPlateGC();
     virtual void run_task();
     virtual void render();
+
 public:
     s32 is_slot_value_ready(s32 i);
     void reset_selection_slots();
     void push_plate_position(const CharacterSlotPosition *position);
 
-    NJS_POINT2 plate_pos[32];  // 0x1C: top-left corner of each plate (inferred)
+    NJS_POINT2 plate_pos[32]; // 0x1C: top-left corner of each plate (inferred)
     NJS_POINT2 target_pos[32];
-    NJS_POINT2 plate_size;     // 0x21C: width, height added to the far corners (inferred)
-    u32 plate_count;           // 0x224
-    s32 plate_shown[32];       // 0x228: non-zero when the plate is drawn (inferred)
+    NJS_POINT2 plate_size; // 0x21C: width, height added to the far corners (inferred)
+    u32 plate_count;       // 0x224
+    s32 plate_shown[32];   // 0x228: non-zero when the plate is drawn (inferred)
     f32 plate_progress[32];
     NJS_COLOR plate_color[32]; // 0x328
     NJS_COLOR active_color;

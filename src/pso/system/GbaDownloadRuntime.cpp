@@ -28,7 +28,7 @@ u8 gba_joyboot_status;
 unsigned char gba_identifier_value;
 u16 gba_identifier_slot_plus_1;
 // The game code the GBA program header carries at 0xAC (gba_calc_joyboot_checksum copies it in).
-const u8 joyboot_game_code[4] = {'G', 'P', 'O', 'E'};
+const u8 joyboot_game_code[4] = { 'G', 'P', 'O', 'E' };
 
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 GbaJoybootState gba_joyboot_states[1];
@@ -41,7 +41,10 @@ void reset_joyboot_state(GbaJoybootState *state) {
     state->device_present = 0;
 }
 
-void gba_clear_identifiers(void) { gba_identifier_value = 0; gba_identifier_slot_plus_1 = 0; }
+void gba_clear_identifiers(void) {
+    gba_identifier_value = 0;
+    gba_identifier_slot_plus_1 = 0;
+}
 
 #pragma push
 #pragma optimization_level 1
@@ -54,6 +57,7 @@ void gba_joyboot_set_send_buffer(u8 *buffer, s32 length) {
     reset_joyboot_state(gba_joyboot_states);
     gba_download_state = 0;
 }
+
 #pragma pop
 
 void update_gba_joyboot_transfer(void) {
@@ -112,7 +116,8 @@ void probe_gba_device(void) {
 }
 
 s32 gba_start_joyboot() {
-    if (GBAJoyBootAsync(3, 0, 4, gba_joyboot_send_buffer, gba_joyboot_send_length, &gba_joyboot_status, gba_joyboot_transfer_callback) == 0) {
+    if (GBAJoyBootAsync(3, 0, 4, gba_joyboot_send_buffer, gba_joyboot_send_length, &gba_joyboot_status,
+                        gba_joyboot_transfer_callback) == 0) {
         gba_download_state = 3;
         return 1;
     }
@@ -157,7 +162,7 @@ void stamp_joyboot_image(s32 unused, s32 stamp_enabled) {
             memmove(&stamp[1], &secs, sizeof(secs));
             memmove(obj + 0x2C0, stamp, 8);
         }
-        memset(obj + 0xCC, (u8) current_language, 1);
+        memset(obj + 0xCC, (u8)current_language, 1);
     }
 }
 
@@ -176,7 +181,9 @@ u8 gba_download_update_graph() {
     return 0U;
 }
 
-void gba_init(void) { GBAInit(); }
+void gba_init(void) {
+    GBAInit();
+}
 
 void TLobby::update_alloc_size() {
     u32 data_size;
@@ -225,7 +232,7 @@ void gba_joyboot_transfer_callback(s32 channel, s32 status) {
         gba_download_state = 1;
         break;
     }
-    GbaJoybootState* q = gba_joyboot_states;
+    GbaJoybootState *q = gba_joyboot_states;
     q->timeout_counter = q->timeout_counter + 1;
     if ((f32)q->timeout_counter >= 120.0f) {
         gba_joyboot_states[0].timeout_counter = 120;

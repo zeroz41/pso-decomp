@@ -8,7 +8,7 @@
 
 // One variant's row of the parameter table TLobby hands load_shared_resources.
 struct StelthBehaviorParams {
-    f32 walk_speed;          // state_chase_target's move speed (walk motion)
+    f32 walk_speed; // state_chase_target's move speed (walk motion)
     u8 pad_04[0x4];
     f32 sword_lunge_speed;   // state_sword moves this far a frame over frames 0..5
     f32 sword_motion_speed;  // animation descriptor 7 (sword) speed
@@ -24,7 +24,8 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
     TObjEneMe3Stelth(TObject *parent);
     virtual ~TObjEneMe3Stelth();
     virtual s32 acquire_target(f32);
-    virtual f32 receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32 technique, s32 flags);
+    virtual f32 receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider,
+                                      s32 technique, s32 flags);
     virtual void dispatch_action(u32 state, s32 reason);
     virtual void update_body_colliders();
     virtual void set_intangible();
@@ -62,7 +63,7 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
     void run_task();
     // TObjEneDD fields its header does not declare yet (TObjEneBm5Wolf declares the same ones).
     s32 stealthed;
-    s32 fade_in_start;     // parameters[0] 0 or 2: state 0 leads to fade_in (wait motion), else to ambush (t_wait)
+    s32 fade_in_start; // parameters[0] 0 or 2: state 0 leads to fade_in (wait motion), else to ambush (t_wait)
     s32 variant_index;
     s32 behavior_flags;
     f32 body_y;
@@ -72,17 +73,17 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
     f32 stealth_off_chance;
     f32 warp_chance;
     s32 material_color;
-    s32 attack_count;      // attacks since the last wait or backstep; at 2 select_next_attack_state backsteps
-    s32 texture_variant;   // the set data variant; 1 and up use the alternate texture list
-    s16 saved_evp;         // evp at construction
+    s32 attack_count;    // attacks since the last wait or backstep; at 2 select_next_attack_state backsteps
+    s32 texture_variant; // the set data variant; 1 and up use the alternate texture list
+    s16 saved_evp;       // evp at construction
     u8 pad_3f6[0x2];
-    Vec hand_position;     // the target player's hand joint when its weapon is knocked off; the particle spot
+    Vec hand_position; // the target player's hand joint when its weapon is knocked off; the particle spot
     TObjEnemyColorFade fade;
     s32 projection_scroll; // render adds 0x222 a frame; stelth_projection_texture_handle
     s32 state_step;
     s32 state_timer;
-    s32 backstep_angle;    // state_backstep faces this (towards the target) while it backs away
-    f32 move_speed;        // the current state's move (or fall) speed
+    s32 backstep_angle; // state_backstep faces this (towards the target) while it backs away
+    f32 move_speed;     // the current state's move (or fall) speed
     // Per-state scratch values; only [0] is used: the facing cosine towards the target
     // (state_chase, state_chase_target, then is_in_sword_range), the last node height
     // (state_appear) and the lunge speed (state_sword).
@@ -127,6 +128,5 @@ struct TObjEneMe3Stelth : public TObjEneDD_ST {
 
 LAYOUT_ASSERT(TObjEneMe3StelthFadeOffset, offsetof(TObjEneMe3Stelth, fade) == 0x404);
 LAYOUT_ASSERT(TObjEneMe3Stelth_size, sizeof(TObjEneMe3Stelth) == 0x44C);
-
 
 #endif

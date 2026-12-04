@@ -3,8 +3,8 @@
 #include "pso/object/base/TObjMotion.h"
 
 const TObjMotionAction TObjNpcFomarl::action_table[2] = {
-    {MOTION_MODE_LOOP, -1, 0, 0.9f, 1},
-    {MOTION_MODE_LOOP, -1, 3, 1.4f, ACTION_INTERPOLATE | 2},
+    { MOTION_MODE_LOOP, -1, 0, 0.9f, 1 },
+    { MOTION_MODE_LOOP, -1, 3, 1.4f, ACTION_INTERPOLATE | 2 },
 };
 u32 TObjNpcFomarl::shared_resource;
 
@@ -15,7 +15,9 @@ TObjNpcFomarl::TObjNpcFomarl(TObject *parent) : TObjNpcBase(parent) {
 
 TObjNpcFomarl::~TObjNpcFomarl() {}
 
-void TObjNpcFomarl::load_resources() { shared_resource = town_npc_shared_resource; }
+void TObjNpcFomarl::load_resources() {
+    shared_resource = town_npc_shared_resource;
+}
 
 void TObjNpcFomarl::free_resources() {
     if (shared_resource != 0U) {

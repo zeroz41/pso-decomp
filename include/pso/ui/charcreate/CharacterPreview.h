@@ -32,7 +32,7 @@ public:
     CharacterTextureLoadSet head_textures;
     CharacterTextureLoadSet other_textures;
     CharacterTextureLoadSet body_textures;
-    NJS_OBJECT *part_models[3];  // hair, head, attachment (TChCrLoadReq fills them)
+    NJS_OBJECT *part_models[3]; // hair, head, attachment (TChCrLoadReq fills them)
     NJS_OBJECT *body_model;
     s32 completion_flags;
 };

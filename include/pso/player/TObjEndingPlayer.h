@@ -12,7 +12,7 @@ class TPlyCharData;
 // player from (inferred role: the ending sequence's player snapshot).
 // The weapon and mag copy_equipped_weapon_and_mag copies out of the inventory.
 struct EquippedWeaponAndMag {
-    TPlyInventoryItem items[2];  // TObjEndingPlayer::assign_lobby_slot_if_flagged
+    TPlyInventoryItem items[2]; // TObjEndingPlayer::assign_lobby_slot_if_flagged
 
     EquippedWeaponAndMag();
 };
@@ -20,7 +20,7 @@ struct EquippedWeaponAndMag {
 // Where the ending player's motion starts.
 struct EndingMotionStart {
     s16 pad_0;
-    f32 frame;  // the motion frame the player starts at
+    f32 frame; // the motion frame the player starts at
 
     EndingMotionStart();
 };
@@ -28,12 +28,13 @@ struct EndingMotionStart {
 struct EndingPlayerRecord {
     disp_data_part2 visual;
     EquippedWeaponAndMag equipment;
-    player_stats stats;              // copied from the TPlyCharData
-    ArrivalOverride pose;            // position and angle
+    player_stats stats;   // copied from the TPlyCharData
+    ArrivalOverride pose; // position and angle
     EndingMotionStart motion;
 
     EndingPlayerRecord();
 };
+
 LAYOUT_ASSERT(EndingPlayerRecord_size, sizeof(EndingPlayerRecord) == 0xC8);
 
 class TObjEndingPlayer : public TObjPlayer {
@@ -48,6 +49,7 @@ public:
     void set_animation_from_data(s32 picture);
     void assign_lobby_slot_if_flagged(TPlyInventoryItem *item);
 };
+
 LAYOUT_ASSERT(TObjEndingPlayer_size, sizeof(TObjEndingPlayer) == 0xDB8);
 
 // The ending scene's load and release hooks for the players' motion data.

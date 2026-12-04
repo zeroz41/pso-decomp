@@ -10,6 +10,7 @@ struct GuildCardSlot;
 struct PageIndicator;
 
 struct WindowDrawContext;
+
 struct TWindowSubComCardList : public TWindowMenu {
     TWindowSubComCardList(const NJS_POINT2 *position);
     TWindowSubComCardList(const NJS_POINT2 *position, GuildCardEntry *cards, s32 card_count, s32 empty_message);

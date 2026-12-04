@@ -20,17 +20,17 @@ struct BmlResource;
 
 // Block 0x20 of the gryphon's parameters (boss5_gryphon_behavior_params[2]).
 struct Boss5GryphonAttackParams {
-    f32 snarl_power;          // apply_snarl_hit, times its scale
-    f32 shockwave_power;      // apply_shockwave_hit
-    f32 tornado_power;        // apply_tornado_hit
-    f32 lightning_power;      // apply_lightning_hit
-    f32 landing_radius;       // emit_landing_impact
+    f32 snarl_power;     // apply_snarl_hit, times its scale
+    f32 shockwave_power; // apply_shockwave_hit
+    f32 tornado_power;   // apply_tornado_hit
+    f32 lightning_power; // apply_lightning_hit
+    f32 landing_radius;  // emit_landing_impact
     f32 pad_14;
-    s32 body5_defense;     // update_body_colliders gives it to bodies[5].defense
-    s32 body1_4_defense;   // bodies[1..4].defense
-    s32 body0_defense;     // bodies[0].defense
-    s32 body6_9_defense;   // bodies[6..9].defense
-    s32 action_level;         // indexes the action probability tables; unlocks scripts and lightning
+    s32 body5_defense;   // update_body_colliders gives it to bodies[5].defense
+    s32 body1_4_defense; // bodies[1..4].defense
+    s32 body0_defense;   // bodies[0].defense
+    s32 body6_9_defense; // bodies[6..9].defense
+    s32 action_level;    // indexes the action probability tables; unlocks scripts and lightning
     s32 pad_2C;
 };
 

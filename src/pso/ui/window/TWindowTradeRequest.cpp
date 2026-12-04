@@ -29,7 +29,7 @@ TWindowTradeRequest::TWindowTradeRequest(TObject *parent) : TObject(parent) {
     text_builder_append(TWindowSubStatusDisp::get_message_10(217));
     dialog = TWindowMessageYesNo::create(this, local_client_id, NULL, NULL);
     const NJS_POINT2 *position = get_window_layout_position(178);
-    dialog->open_yes_no_prompt_with_text(get_shared_text_buffer(),position, 260.0f);
+    dialog->open_yes_no_prompt_with_text(get_shared_text_buffer(), position, 260.0f);
     dialog->set_choice_menu_flag70_bit10();
     TObjPlayer *local = get_player_by_client_id(local_client_id);
     if (local != NULL) {
@@ -87,4 +87,5 @@ void TWindowTradeRequest::run_task() {
         break;
     }
 }
-void TWindowTradeRequest::render() {  }
+
+void TWindowTradeRequest::render() {}

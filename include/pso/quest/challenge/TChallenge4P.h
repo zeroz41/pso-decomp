@@ -53,8 +53,9 @@ void enable_split_screen_challenge_mode(void);
 s32 is_challenge_mode_active(void);
 void setup_split_screen(void);
 
-struct RebuildPlayersForStageHdr { u32 w[2]; };
-
+struct RebuildPlayersForStageHdr {
+    u32 w[2];
+};
 
 s32 calc_min_challenge_progress();
 s32 check_ready_status();

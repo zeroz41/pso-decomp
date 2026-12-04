@@ -26,7 +26,8 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/EntityId.h"
 
-CollisionBody attackable_col_collision_parts = {{0.0f, 0.0f, 0.0f}, 5.0f, 0.0f, 0, 0x38003, {0.0f, 0.0f, 0.0f}, 0.0f};
+CollisionBody attackable_col_collision_parts = { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x38003,
+                                                 { 0.0f, 0.0f, 0.0f }, 0.0f };
 const char *attackable_col_name = "TOAttackableCol";
 
 G_UpdateAttackableColState_6x91 *init_6x91_subcommand(G_UpdateAttackableColState_6x91 *msg) {
@@ -37,7 +38,11 @@ G_UpdateAttackableColState_6x91 *init_6x91_subcommand(G_UpdateAttackableColState
     msg->header.size = 5;
     return msg;
 }
-void G_UpdateAttackableColState_6x91::send() { bswap(); send_subcommand(this); }
+
+void G_UpdateAttackableColState_6x91::send() {
+    bswap();
+    send_subcommand(this);
+}
 
 void G_UpdateAttackableColState_6x91::bswap() {
     G_UpdateObjectState_6x0B::bswap();
@@ -45,26 +50,45 @@ void G_UpdateAttackableColState_6x91::bswap() {
     bswap_16(&remaining_hits);
     bswap_16(&switch_flag_num);
 }
-s32 TOAttackableCol::get_hits_left() { return hits_left; }
+
+s32 TOAttackableCol::get_hits_left() {
+    return hits_left;
+}
 
 // Inferred: set_hits_left / get_hits_left.
-void TOAttackableCol::set_hits_left(s32 v) { hits_left = v; }
+void TOAttackableCol::set_hits_left(s32 v) {
+    hits_left = v;
+}
 
-void TOAttackableCol::apply_knockback_from_attacker(TObjBase *, f32) {  }
+void TOAttackableCol::apply_knockback_from_attacker(TObjBase *, f32) {}
 
-f32 TOAttackableCol::receive_weapon_special_attack(TObjChara *player, CollisionBody *) { return this->apply_hit(player); }
+f32 TOAttackableCol::receive_weapon_special_attack(TObjChara *player, CollisionBody *) {
+    return this->apply_hit(player);
+}
 
-f32 TOAttackableCol::receive_direct_attack(TObjBase *player, DirectAttackPayload, CollisionBody *, s32, s32) { return this->apply_hit(static_cast<TObjChara *>(player)); }
+f32 TOAttackableCol::receive_direct_attack(TObjBase *player, DirectAttackPayload, CollisionBody *, s32, s32) {
+    return this->apply_hit(static_cast<TObjChara *>(player));
+}
 
-f32 TOAttackableCol::receive_physical_attack(TObjChara *player, f32) { return this->apply_hit(player); }
+f32 TOAttackableCol::receive_physical_attack(TObjChara *player, f32) {
+    return this->apply_hit(player);
+}
 
-int TOAttackableCol::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) { return 1; }
+int TOAttackableCol::calc_distance_accuracy_penalty(TObjChara *, CollisionBody *, const Vec *, float) {
+    return 1;
+}
 
-s32 TOAttackableCol::select_melee_contact_body(TObjChara *, f32) { return 1; }
+s32 TOAttackableCol::select_melee_contact_body(TObjChara *, f32) {
+    return 1;
+}
 
-s32 TOAttackableCol::roll_physical_accuracy(TObjChara *, s32, f32) { return 1; }
+s32 TOAttackableCol::roll_physical_accuracy(TObjChara *, s32, f32) {
+    return 1;
+}
 
-s32 TOAttackableCol::try_start_action(TObjChara *, s32, f32) { return 1; }
+s32 TOAttackableCol::try_start_action(TObjChara *, s32, f32) {
+    return 1;
+}
 
 TOAttackableCol::TOAttackableCol(ObjectSetData *set_data) : TObjChara(tl_05) {
     m_name = attackable_col_name;
@@ -93,7 +117,7 @@ void *TOAttackableCol::create(ObjectSetData *set_data) {
     return o;
 }
 
-void TOAttackableCol::render() {  }
+void TOAttackableCol::render() {}
 
 void TOAttackableCol::run_task() {
     if (check_demo_mode() == 1) {
@@ -117,72 +141,68 @@ void TOAttackableCol::check_door_trigger() {
     s32 done_switch;
 
     required = this->required_switch;
-    if (((required < 0) || (required >= 256) || (is_current_floor_switch_set((u16) required) == 1)) && ((submit_cursor_candidate(this, -1), (((s32) this->hits_left > 0) == 0)) || (((s32) this->label == 0) && (done_switch = this->done_switch, ((done_switch < 0) == 0)) && (done_switch < 256) && (is_current_floor_switch_set((u16) done_switch) == 1)))) {
+    if (((required < 0) || (required >= 256) || (is_current_floor_switch_set((u16)required) == 1)) &&
+        ((submit_cursor_candidate(this, -1), (((s32)this->hits_left > 0) == 0)) ||
+         (((s32)this->label == 0) && (done_switch = this->done_switch, ((done_switch < 0) == 0)) &&
+          (done_switch < 256) && (is_current_floor_switch_set((u16)done_switch) == 1)))) {
         this->hits_left = 0;
         send_state_change((u16)(1));
     }
 }
 
-void TOAttackableCol::release() { set_flag8(); queue_destruction(); }
-
-f32 TOAttackableCol::apply_hit(TObjChara *player) {
-  s32 id;
-  s32 kind;
-  s32 is_local_player;
-  u32 unused1;
-  u32 unused2;
-  TObject *thread_a;
-  TObject *thread_b;
-  is_local_player = 0;
-  if (player != NULL && player->get_entity_id() < 4U && player->is_locally_controlled())
-  {
-    is_local_player = 1;
-  }
-  if (is_local_player != 0)
-  {
-    id = this->required_switch;
-    if (((id >= 0) && (id < 256)) && !is_current_floor_switch_set(((u16) id)))
-    {
-      return 0.0f;
-    }
-    this->hits_left = (s32) ((this->hits_left) - 1);
-    if (((s32)this->hits_left) <= 0)
-    {
-      this->hits_left = 0;
-      send_state_change((u16)(1));
-      if ((this->label) > 0)
-      {
-        kind = script_kind;
-        if ((((kind >= 0x64) && (kind < 0x3E8)) && ((quest_mission_manager) != 0U)) && quest_mission_manager->all_parents_unqueued_for_destruction())
-        {
-          thread_a = new TQuestThread(quest_mission_manager, this->label);
-          if (thread_a != 0U)
-          {
-            thread_a->set_parent(tl_00);
-          }
-        }
-        else
-          if (((quest_area_manager) != 0U) && quest_area_manager->all_parents_unqueued_for_destruction())
-        {
-          thread_b = new TQuestThread(quest_area_manager, this->label);
-          if (thread_b != 0U)
-          {
-            thread_b->set_parent(tl_00);
-          }
-        }
-      }
-    }
-    else
-    {
-      send_state_change((u16)(0));
-    }
-  }
-  spawn_particle_effect(&this->position, 464);
-  spawn_particle_effect(&this->position, 1);
-  return 0.0f;
+void TOAttackableCol::release() {
+    set_flag8();
+    queue_destruction();
 }
 
-void TOAttackableCol::handle_6x91_update_state() { clear_player_status_flag(0, 1); }
+f32 TOAttackableCol::apply_hit(TObjChara *player) {
+    s32 id;
+    s32 kind;
+    s32 is_local_player;
+    u32 unused1;
+    u32 unused2;
+    TObject *thread_a;
+    TObject *thread_b;
+    is_local_player = 0;
+    if (player != NULL && player->get_entity_id() < 4U && player->is_locally_controlled()) {
+        is_local_player = 1;
+    }
+    if (is_local_player != 0) {
+        id = this->required_switch;
+        if (((id >= 0) && (id < 256)) && !is_current_floor_switch_set(((u16)id))) {
+            return 0.0f;
+        }
+        this->hits_left = (s32)((this->hits_left) - 1);
+        if (((s32)this->hits_left) <= 0) {
+            this->hits_left = 0;
+            send_state_change((u16)(1));
+            if ((this->label) > 0) {
+                kind = script_kind;
+                if ((((kind >= 0x64) && (kind < 0x3E8)) && ((quest_mission_manager) != 0U)) &&
+                    quest_mission_manager->all_parents_unqueued_for_destruction()) {
+                    thread_a = new TQuestThread(quest_mission_manager, this->label);
+                    if (thread_a != 0U) {
+                        thread_a->set_parent(tl_00);
+                    }
+                } else if (((quest_area_manager) != 0U) && quest_area_manager->all_parents_unqueued_for_destruction()) {
+                    thread_b = new TQuestThread(quest_area_manager, this->label);
+                    if (thread_b != 0U) {
+                        thread_b->set_parent(tl_00);
+                    }
+                }
+            }
+        } else {
+            send_state_change((u16)(0));
+        }
+    }
+    spawn_particle_effect(&this->position, 464);
+    spawn_particle_effect(&this->position, 1);
+    return 0.0f;
+}
+
+void TOAttackableCol::handle_6x91_update_state() {
+    clear_player_status_flag(0, 1);
+}
 
 void TOAttackableCol::apply_saved_state(QuestObjectEntry *state, s32 live) {
     QuestObjectEntry saved;
@@ -230,7 +250,6 @@ void TOAttackableCol::send_state_change(u16 state) {
         msg.send();
     }
 }
-
 }
 
 void handle_6x91_update_attackable_col_state(G_UpdateAttackableColState_6x91 *command) {
@@ -290,15 +309,15 @@ void TOAttackableCol::init_params() {
     } else if (hits > 256) {
         this->hits_left = 256;
     }
-    this->script_kind = (s32) this->set_params[1];
-    if ((s32) this->script_kind < 0) {
+    this->script_kind = (s32)this->set_params[1];
+    if ((s32)this->script_kind < 0) {
         this->script_kind = 0;
     }
-    this->label = (s32) this->set_params[2];
-    if ((s32) this->label < 0) {
+    this->label = (s32)this->set_params[2];
+    if ((s32)this->label < 0) {
         this->label = 0;
     }
-    this->required_switch = (s32) this->scale.x;
+    this->required_switch = (s32)this->scale.x;
     switch_value = this->required_switch;
     if ((switch_value < 0) || (switch_value >= 256)) {
         this->required_switch = -1;
@@ -308,8 +327,8 @@ void TOAttackableCol::init_params() {
     } else {
         clear_player_status_flag(0, 0x08000000);
     }
-    if ((s32) this->label == 0) {
-        this->done_switch = (s32) this->scale.z;
+    if ((s32)this->label == 0) {
+        this->done_switch = (s32)this->scale.z;
         done_value = this->done_switch;
         if ((done_value < 0) || (done_value >= 256)) {
             this->done_switch = -1;
@@ -320,4 +339,4 @@ void TOAttackableCol::init_params() {
 }
 
 // Inferred: run_demo_task (run_task calls it in demo mode).
-void TOAttackableCol::run_task_stub() {  }
+void TOAttackableCol::run_task_stub() {}

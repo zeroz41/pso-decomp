@@ -20,12 +20,11 @@
 
 // The particle ids run_task spawns (installed by select_particle_table). Defined first: the table opens the
 // unit's .rodata, before the class name.
-static const s32 gryphon_tornado_particle_ids[3] = {515, 516, 517};
+static const s32 gryphon_tornado_particle_ids[3] = { 515, 516, 517 };
 const char *TBoss5GryphonTornado::class_name = "TBoss5GryphonTornado";
 extern "C" {
 
 const s32 *gryphon_tornado_particle_id_table;
-
 }
 
 void TBoss5GryphonTornado::select_particle_table() {
@@ -36,7 +35,7 @@ void TBoss5GryphonTornado::select_particle_table() {
     }
 }
 
-void TBoss5GryphonTornado::release_particle_table() {  }
+void TBoss5GryphonTornado::release_particle_table() {}
 
 TBoss5GryphonTornado *TBoss5GryphonTornado::spawn(TObject *parent, TBoss5Gryphon *gryphon, const Vec *pos_src,
                                                   u16 target_client_id) {
@@ -59,7 +58,9 @@ TBoss5GryphonTornado *TBoss5GryphonTornado::spawn(TObject *parent, TBoss5Gryphon
     return tornado;
 }
 
-TBoss5GryphonTornado::TBoss5GryphonTornado(TObject *parent, TBoss5Gryphon *gryphon, const Vec *pos, u16 target_client_id) : TObject(parent) {
+TBoss5GryphonTornado::TBoss5GryphonTornado(TObject *parent, TBoss5Gryphon *gryphon, const Vec *pos,
+                                           u16 target_client_id)
+    : TObject(parent) {
     m_name = TBoss5GryphonTornado::class_name;
     VecCopy(&this->position, pos);
     this->target_client_id = target_client_id;
@@ -75,13 +76,21 @@ TBoss5GryphonTornado::TBoss5GryphonTornado(TObject *parent, TBoss5Gryphon *gryph
 }
 
 TBoss5GryphonTornado::~TBoss5GryphonTornado() {
-    if (this->particles[2] != NULL) { this->particles[2]->queue_destruction(); this->particles[2] = NULL; }
-    if (this->particles[1] != NULL) { this->particles[1]->queue_destruction(); this->particles[1] = NULL; }
-    if (this->particles[0] != NULL) { this->particles[0]->queue_destruction(); this->particles[0] = NULL; }
+    if (this->particles[2] != NULL) {
+        this->particles[2]->queue_destruction();
+        this->particles[2] = NULL;
+    }
+    if (this->particles[1] != NULL) {
+        this->particles[1]->queue_destruction();
+        this->particles[1] = NULL;
+    }
+    if (this->particles[0] != NULL) {
+        this->particles[0]->queue_destruction();
+        this->particles[0] = NULL;
+    }
 }
 
 extern "C" {
-
 
 void TBoss5GryphonTornado::run_task() {
     Vec v;
@@ -108,16 +117,21 @@ void TBoss5GryphonTornado::run_task() {
             this->position.y = h;
         }
         if (this->particles[0] == NULL) {
-            this->particles[0] = spawn_continuous_particle_effect_with_flags(&this->position, gryphon_tornado_particle_id_table[0], 0x40);
+            this->particles[0] = spawn_continuous_particle_effect_with_flags(
+                &this->position, gryphon_tornado_particle_id_table[0], 0x40);
         }
         if (this->particles[1] == NULL) {
-            this->particles[1] = spawn_continuous_particle_effect_with_flags(&this->position, gryphon_tornado_particle_id_table[1], 0x40);
+            this->particles[1] = spawn_continuous_particle_effect_with_flags(
+                &this->position, gryphon_tornado_particle_id_table[1], 0x40);
             if (this->particles[1] != NULL) {
-                attach_particle_model(this->particles[1], get_bml_model(boss5_gryphon_bml_resource, 0), boss5_gryphon_texture_list, get_bml_motion(boss5_gryphon_bml_resource, 0), 0, 1.0f);
+                attach_particle_model(this->particles[1], get_bml_model(boss5_gryphon_bml_resource, 0),
+                                      boss5_gryphon_texture_list, get_bml_motion(boss5_gryphon_bml_resource, 0), 0,
+                                      1.0f);
             }
         }
         if (this->particles[2] == NULL) {
-            this->particles[2] = spawn_continuous_particle_effect_with_flags(&this->position, gryphon_tornado_particle_id_table[2], 0x40);
+            this->particles[2] = spawn_continuous_particle_effect_with_flags(
+                &this->position, gryphon_tornado_particle_id_table[2], 0x40);
         }
         if (this->particles[0] != NULL) {
             this->particles[0]->set_position(&this->position);
@@ -163,7 +177,7 @@ void TBoss5GryphonTornado::run_task() {
     }
 }
 
-void TBoss5GryphonTornado::render() {  }
+void TBoss5GryphonTornado::render() {}
 }
 
 void TBoss5GryphonTornado::get_target_direction(Vec *dir) {

@@ -74,7 +74,9 @@ void G_SetSwitchFlagFromTimer_6x93::send() {
     send_subcommand(this);
 }
 
-void load_chat_sensor(void) { chat_sensor_table = (ChatSensorTable *)load_encrypted_archive_data("ChatSensor.prs"); }
+void load_chat_sensor(void) {
+    chat_sensor_table = (ChatSensorTable *)load_encrypted_archive_data("ChatSensor.prs");
+}
 
 void TOChatSensor::destroy_global() {
     if (chat_sensor_table != NULL) {
@@ -120,12 +122,10 @@ TOChatSensor::TOChatSensor(TObject *parent, ObjectSetData *set_data) : TObjBase(
     }
 }
 
-TOChatSensor::~TOChatSensor() {
-
-}
+TOChatSensor::~TOChatSensor() {}
 
 void TOChatSensor::run_task() {
-    if ((u32) this->kind == 0U) {
+    if ((u32)this->kind == 0U) {
         switch (this->state) {
         case 0:
             check_player_proximity();
@@ -161,25 +161,25 @@ void TOChatSensor::init_params() {
     f32 x;
     s32 index;
 
-    this->kind = (u32) this->rotation.x;
-    if ((u32) this->kind >= 2U) {
+    this->kind = (u32)this->rotation.x;
+    if ((u32)this->kind >= 2U) {
         this->kind = 0U;
     }
-    this->match_mode = (u32) this->rotation.y;
-    if ((u32) this->match_mode >= 2U) {
+    this->match_mode = (u32)this->rotation.y;
+    if ((u32)this->match_mode >= 2U) {
         this->kind = 0U;
     }
     x = this->scale.x;
-    this->range_squared = (f32) (x * x);
-    if ((u32) this->kind == 0U) {
-        this->script_label = (s32) this->set_params[0];
+    this->range_squared = (f32)(x * x);
+    if ((u32)this->kind == 0U) {
+        this->script_label = (s32)this->set_params[0];
     } else {
-        this->switch_id = (u16) this->set_params[0];
-        if ((u16) this->switch_id > 256U) {
+        this->switch_id = (u16)this->set_params[0];
+        if ((u16)this->switch_id > 256U) {
             this->switch_id = 0xFFFF;
         }
     }
-    this->text_index = (s32) this->set_params[1];
+    this->text_index = (s32)this->set_params[1];
     index = this->text_index;
     // Index n shows texts[n - 1] and is kept below count, so the table's last
     // text is never shown.
@@ -197,7 +197,7 @@ void TOChatSensor::handle_chat_message(char *message) {
         mode = match_mode;
         r = -1;
         if (mode == 0) {
-            r = find_chat_keyword(message, (char (*)[32])trigger_text, current_language);
+            r = find_chat_keyword(message, (char(*)[32])trigger_text, current_language);
         } else if (mode == 1) {
             r = 0;
         }
@@ -256,9 +256,9 @@ TOChatSensorFolder::~TOChatSensorFolder() {
     chat_sensor_folder_instance = 0;
 }
 
-void chat_sensor_on_floor_load(void) {  }
+void chat_sensor_on_floor_load(void) {}
 
-void chat_sensor_on_floor_free(void) {  }
+void chat_sensor_on_floor_free(void) {}
 
 void TOChatSensorCapture::create_instance(TObject *parent) {
     if (chat_sensor_capture_instance == NULL) {
@@ -284,7 +284,8 @@ TOChatSensorCapture::TOChatSensorCapture(TObject *parent) : TObject(parent) {
 #pragma pop
 
 TOChatSensorCapture::~TOChatSensorCapture() {
-    for (int i = 0; i != ARRAY_COUNT(messages); i++) delete[] messages[i];
+    for (int i = 0; i != ARRAY_COUNT(messages); i++)
+        delete[] messages[i];
     chat_sensor_capture_instance = 0;
 }
 
@@ -293,7 +294,8 @@ void TOChatSensorCapture::run_task() {
     do {
         if (lifetime[i] != 0) {
             lifetime[i] = lifetime[i] - 1;
-            if (lifetime[i] == 0) memset(messages[i], 0, 4);
+            if (lifetime[i] == 0)
+                memset(messages[i], 0, 4);
         }
         i += 1;
     } while (i != ARRAY_COUNT(messages));
@@ -314,14 +316,16 @@ s32 TOChatSensorCapture::check_keyword(u16 client, const char *keyword) {
         strncpy(buffer, keyword, sizeof(buffer));
         for (i = 0; i < ARRAY_COUNT(buffer); i++) {
             c = buffer[i];
-            if (c == 0) break;
+            if (c == 0)
+                break;
             if (c == '\n' || c == '\v') {
                 buffer[i] = 0;
                 break;
             }
         }
-        if (find_chat_keyword(chat_sensor_capture_instance->messages[client],
-                              (char (*)[32])buffer, current_language) > -1) return 1;
+        if (find_chat_keyword(chat_sensor_capture_instance->messages[client], (char(*)[32])buffer, current_language) >
+            -1)
+            return 1;
     }
     return 0;
 }

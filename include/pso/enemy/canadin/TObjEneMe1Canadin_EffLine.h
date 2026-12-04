@@ -19,6 +19,7 @@ public:
     u32 start_color;
     u32 end_color;
 };
+
 LAYOUT_ASSERT(TObjEneMe1Canadin_EffLine_size, sizeof(TObjEneMe1Canadin_EffLine) == 0x48);
 
 #endif

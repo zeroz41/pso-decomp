@@ -21,4 +21,4 @@ NJS_TEXNAME technique_ringwave_texnames[9] = {
 };
 // clang-format on
 
-NJS_TEXLIST technique_ringwave_texture_list = {technique_ringwave_texnames, 9};
+NJS_TEXLIST technique_ringwave_texture_list = { technique_ringwave_texnames, 9 };

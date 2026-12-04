@@ -17,7 +17,9 @@ extern "C" {
 NJS_TEXLIST *ending_pic_wall_texture_list;
 }
 
-NJS_TEXLIST *get_ending_ab_wall_texture_list(void) { return ending_ab_wall_texture_list; }
+NJS_TEXLIST *get_ending_ab_wall_texture_list(void) {
+    return ending_ab_wall_texture_list;
+}
 
 TEndingPic::TEndingPic(TObject *parent) : TObject(parent) {
     m_name = name;
@@ -29,14 +31,20 @@ TEndingPic::TEndingPic(TObject *parent) : TObject(parent) {
     ending_pic_wall_texture_list = get_ending_ab_wall_texture_list();
     init_positions();
     switch (get_video_standard()) {
-    case 0: timing_rate = 30; break;
-    case 1: timing_rate = 25; break;
+    case 0:
+        timing_rate = 30;
+        break;
+    case 1:
+        timing_rate = 25;
+        break;
     }
 }
 
 TEndingPic::~TEndingPic() {}
 
-void TEndingPic::run_task() { advance_animation_state(); }
+void TEndingPic::run_task() {
+    advance_animation_state();
+}
 
 void TEndingPic::render() {
     if (TEndingPic::animation_state != 0) {

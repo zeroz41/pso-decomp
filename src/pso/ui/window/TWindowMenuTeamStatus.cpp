@@ -12,9 +12,12 @@
 const char *TWindowMenuTeamStatus::class_name = "TWindowMenuTeamStatus";
 
 // The window descriptor the constructor hands to the base constructor, with its layout words.
-s32 team_status_window_layout_entries[3] = {1, 0x40, 0xC};
+s32 team_status_window_layout_entries[3] = { 1, 0x40, 0xC };
 WindowDescriptor team_status_window_layout = {
-    {605.0f, 184.0f}, 50050.0f, team_status_window_layout_entries, 3,
+    { 605.0f, 184.0f },
+    50050.0f,
+    team_status_window_layout_entries,
+    3,
 };
 
 TWindowMenuTeamStatus::TWindowMenuTeamStatus(const char *arg)
@@ -46,9 +49,11 @@ void TWindowMenuTeamStatus::init(u32 count, s32 id) {
     }
 }
 
-void TWindowMenuTeamStatus::add_entry(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty, s8 mode, s8 episode, s32 index) {
+void TWindowMenuTeamStatus::add_entry(s32 locked, const char *name, s8 player_count, s8 max_players, s8 difficulty,
+                                      s8 mode, s8 episode, s32 index) {
     if (entry_count < entry_capacity) {
-        static_cast<TGameListRow *>(get_array_entry(entry_count))->fill(locked, name, player_count, max_players, difficulty, mode, episode, index);
+        static_cast<TGameListRow *>(get_array_entry(entry_count))
+            ->fill(locked, name, player_count, max_players, difficulty, mode, episode, index);
         entry_count++;
     }
 }

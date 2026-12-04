@@ -11,9 +11,9 @@
 
 const char *bm_fd_obj_n_saku_6x2_model_names[2] = { "fd_obj_n_saku_6x2.gj", NULL };
 const char *bm_fd_obj_n_saku_6x2_motion_names[2] = { "fd_obj_n_saku_6x2.njm", NULL };
-BmlResourceDescriptor bm_fd_obj_n_saku_6x2_resource_descriptor = {
-    "bm_fd_obj_n_saku_6x2.bml", bm_fd_obj_n_saku_6x2_model_names, bm_fd_obj_n_saku_6x2_motion_names, 1, 1
-};
+BmlResourceDescriptor bm_fd_obj_n_saku_6x2_resource_descriptor = { "bm_fd_obj_n_saku_6x2.bml",
+                                                                   bm_fd_obj_n_saku_6x2_model_names,
+                                                                   bm_fd_obj_n_saku_6x2_motion_names, 1, 1 };
 // The fence's 60-wide box and the two posts at its ends.
 CollisionBody fence_ancient02_collision_bodies[3] = {
     { { 0.0f, 0.0f, 0.0f }, 5.0f, 35.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },

@@ -26,24 +26,26 @@
 
 const char *TBoss6Demo15_TYPE2_WAIT::class_name = "TBoss6Demo15_TYPE2_WAIT";
 
-static const Vec wait_demo_parts_origin = {-10000.0f, 0.0f, 0.0f};
+static const Vec wait_demo_parts_origin = { -10000.0f, 0.0f, 0.0f };
 static const WaitDemoCsnEntry wait_demo_csn_entries[10] = {
-    {{-10010.0f, 0.0f, -30.0f}, {145.0f, 100.0f, 80.0f}, 0},
-    {{-10040.0f, 0.0f, 50.0f}, {110.0f, 75.0f, 100.0f}, 0},
-    {{-10095.0f, 0.0f, -35.0f}, {80.0f, 15.0f, 15.0f}, 0xD800},
-    {{-10000.0f, 0.0f, -125.0f}, {30.0f, 10.0f, 150.0f}, 0xEE00},
-    {{-9958.0f, 0.0f, -95.0f}, {15.0f, 10.0f, 50.0f}, 0},
-    {{-9930.0f, 0.0f, -37.0f}, {38.0f, 40.0f, 100.0f}, 0xEE00},
-    {{-9982.0f, 0.0f, 125.0f}, {17.0f, 10.0f, 75.0f}, 0xFA00},
-    {{-9958.0f, 0.0f, 140.0f}, {45.0f, 10.0f, 5.0f}, 0x1000},
-    {{-10005.0f, 0.0f, 137.0f}, {45.0f, 10.0f, 5.0f}, 0xDC00},
-    {{-10112.0f, 0.0f, 125.0f}, {20.0f, 10.0f, 120.0f}, 0xF2C0},
+    { { -10010.0f, 0.0f, -30.0f }, { 145.0f, 100.0f, 80.0f }, 0 },
+    { { -10040.0f, 0.0f, 50.0f }, { 110.0f, 75.0f, 100.0f }, 0 },
+    { { -10095.0f, 0.0f, -35.0f }, { 80.0f, 15.0f, 15.0f }, 0xD800 },
+    { { -10000.0f, 0.0f, -125.0f }, { 30.0f, 10.0f, 150.0f }, 0xEE00 },
+    { { -9958.0f, 0.0f, -95.0f }, { 15.0f, 10.0f, 50.0f }, 0 },
+    { { -9930.0f, 0.0f, -37.0f }, { 38.0f, 40.0f, 100.0f }, 0xEE00 },
+    { { -9982.0f, 0.0f, 125.0f }, { 17.0f, 10.0f, 75.0f }, 0xFA00 },
+    { { -9958.0f, 0.0f, 140.0f }, { 45.0f, 10.0f, 5.0f }, 0x1000 },
+    { { -10005.0f, 0.0f, 137.0f }, { 45.0f, 10.0f, 5.0f }, 0xDC00 },
+    { { -10112.0f, 0.0f, 125.0f }, { 20.0f, 10.0f, 120.0f }, 0xF2C0 },
 };
-static const Vec wait_demo_orbit_center = {-10000.0f, 0.0f, 0.0f};
+static const Vec wait_demo_orbit_center = { -10000.0f, 0.0f, 0.0f };
 
-__declspec(section ".data") s32 wait_demo_part_motion_ids[2] = {31, 33};
+__declspec(section ".data") s32 wait_demo_part_motion_ids[2] = { 31, 33 };
 
-TBoss6Demo15_TYPE2_WAIT *TBoss6Demo15_TYPE2_WAIT::alloc(TBoss6PlotFalz *plot) { return new TBoss6Demo15_TYPE2_WAIT(plot); }
+TBoss6Demo15_TYPE2_WAIT *TBoss6Demo15_TYPE2_WAIT::alloc(TBoss6PlotFalz *plot) {
+    return new TBoss6Demo15_TYPE2_WAIT(plot);
+}
 
 #pragma push
 #pragma opt_common_subs off
@@ -75,6 +77,7 @@ TBoss6Demo15_TYPE2_WAIT::TBoss6Demo15_TYPE2_WAIT(TBoss6PlotFalz *plot) : TObject
     }
     player_near = 0;
 }
+
 #pragma pop
 
 TBoss6Demo15_TYPE2_WAIT::~TBoss6Demo15_TYPE2_WAIT() {
@@ -101,7 +104,9 @@ void TBoss6Demo15_TYPE2_WAIT::run_task() {
     }
 }
 
-void TBoss6Demo15_TYPE2_WAIT::render() { draw_parts(); }
+void TBoss6Demo15_TYPE2_WAIT::render() {
+    draw_parts();
+}
 
 void TBoss6Demo15_TYPE2_WAIT::create_csn_objects() {
     ObjectSetData set;
@@ -165,6 +170,7 @@ void TBoss6Demo15_TYPE2_WAIT::advance_offset() {
 }
 
 #pragma fp_contract on
+
 void TBoss6Demo15_TYPE2_WAIT::update_orbit_position() {
     f32 radius = FUSED_MUL_ADD(40.0f, sin_table_lookup(radius_phase), 230.0f);
     f32 s = sin_table_lookup(orbit_angle);
@@ -174,9 +180,12 @@ void TBoss6Demo15_TYPE2_WAIT::update_orbit_position() {
     position.z = __fmadds(c, radius, position.z);
     position.y += 20.0f;
 }
+
 #pragma fp_contract reset
 
-s32 TBoss6Demo15_TYPE2_WAIT::get_plot_state() { return player_near; }
+s32 TBoss6Demo15_TYPE2_WAIT::get_plot_state() {
+    return player_near;
+}
 
 void TBoss6Demo15_TYPE2_WAIT::draw_parts() {
     s32 i;

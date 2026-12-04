@@ -16,11 +16,11 @@ struct TBoss1DragonEffTail : public TAttackCollider {
     virtual void apply_hit_if_active(TObjChara *target, const f32 *recoil);
     virtual void run_task();
     virtual void area_attack_apply_recoil(TObjChara *target, f32 recoil);
-    TBoss1Dragon *dragon;  // its owner: run_task follows it and refreshes its tail hit points
-    Vec *nodes;            // the owner's node positions the 17 bodies are placed on
+    TBoss1Dragon *dragon; // its owner: run_task follows it and refreshes its tail hit points
+    Vec *nodes;           // the owner's node positions the 17 bodies are placed on
     AreaAttackHistory *attack_history;
-    s32 sweep_side;        // 1 after enable, 0 after disable: picks the sign of sweep_vector
-    Vec sweep_vector;      // 5 units across rotation_y; area_attack_apply_recoil pushes the target by it
+    s32 sweep_side;   // 1 after enable, 0 after disable: picks the sign of sweep_vector
+    Vec sweep_vector; // 5 units across rotation_y; area_attack_apply_recoil pushes the target by it
     virtual void render();
     void enable();
     void disable();

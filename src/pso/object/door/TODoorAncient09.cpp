@@ -27,8 +27,8 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 
-const char *fs_obj_o_door05l_model_names[] = {"fs_obj_o_door05l.gj", NULL};
-const char *fs_obj_o_door05l_motion_names[] = {"fs_obj_o_door05l.njm", NULL};
+const char *fs_obj_o_door05l_model_names[] = { "fs_obj_o_door05l.gj", NULL };
+const char *fs_obj_o_door05l_motion_names[] = { "fs_obj_o_door05l.njm", NULL };
 BmlResourceDescriptor door_ancient09_resource_descriptor = {
     "fs_obj_o_door05l.bml", fs_obj_o_door05l_model_names, fs_obj_o_door05l_motion_names, 1, 1,
 };
@@ -36,7 +36,7 @@ BmlResourceDescriptor door_ancient09_resource_descriptor = {
 const char *door_ancient09_class_name = "TODoorAncient09";
 
 static CollisionBody door_ancient09_collision_body[1] = {
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x10003},
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
 };
 
 BmlResource *TODoorAncient09::bml_resource;

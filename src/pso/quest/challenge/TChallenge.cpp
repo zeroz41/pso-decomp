@@ -67,7 +67,9 @@ s32 get_challenge_record_window_mode() {
     return challenge_mode_state.record_window_mode;
 }
 
-s32 run_challenge_frame() { return 1; }
+s32 run_challenge_frame() {
+    return 1;
+}
 
 ChallengeStageStart *get_challenge_stage_start(s32 class_type, s32 stage) {
     switch (class_type) {
@@ -91,7 +93,6 @@ s32 current_challenge_stage() {
     return stage;
 }
 
-
 s32 challenge_set_max_time(s32 slot) {
     return challenge_set_stage_count(slot) * 0x8C9F;
 }
@@ -99,7 +100,6 @@ s32 challenge_set_max_time(s32 slot) {
 s32 challenge_set_min_time(s32 slot) {
     return challenge_set_stage_count(slot) * 300;
 }
-
 
 s32 challenge_set_stage_count(s32 slot) {
     slot = resolve_challenge_record_set(slot);
@@ -159,7 +159,6 @@ s32 is_challenge_retry_menu_disabled() {
 
 #pragma optimize_for_size reset
 
-
 s32 challenge_min_clear_time() {
     s32 time;
 
@@ -217,7 +216,9 @@ s32 challenge_rank_for_total(s32 total) {
     }
     record = &get_character_save_record(0xFFFF)->challenge;
     rank = challenge_set_rank(record, RECORD_SET_CURRENT);
-    for (i = ARRAY_COUNT(challenge_mode_state.rank_thresholds) - 1, threshold = &challenge_mode_state.rank_thresholds[ARRAY_COUNT(challenge_mode_state.rank_thresholds) - 1]; i >= 0; i--, threshold--) {
+    for (i = ARRAY_COUNT(challenge_mode_state.rank_thresholds) - 1,
+        threshold = &challenge_mode_state.rank_thresholds[ARRAY_COUNT(challenge_mode_state.rank_thresholds) - 1];
+         i >= 0; i--, threshold--) {
         if (threshold->time != 0 && threshold->time >= total) {
             if (threshold->time < min_total || threshold->time > max_total) {
                 return -4;
@@ -260,7 +261,8 @@ void apply_challenge_rank_title() {
             }
         }
     }
-    strncpy(record->challenge.rank_title, challenge_mode_state.rank_result_title, sizeof(record->challenge.rank_title) - 1);
+    strncpy(record->challenge.rank_title, challenge_mode_state.rank_result_title,
+            sizeof(record->challenge.rank_title) - 1);
     record->challenge.rank_title[sizeof(record->challenge.rank_title) - 1] = 0;
     record->challenge.title_color = argb_to_rgb555(challenge_mode_state.rank_result_color);
 }
@@ -547,7 +549,8 @@ void TChallenge::update_card_save_info() {
     stamp <<= 8;
     stamp |= date.minute;
     record->challenge.tombstone.date = stamp;
-    strncpy(record->challenge.tombstone.display_name, get_lobby_name(), sizeof(record->challenge.tombstone.display_name) - 1);
+    strncpy(record->challenge.tombstone.display_name, get_lobby_name(),
+            sizeof(record->challenge.tombstone.display_name) - 1);
     record->challenge.tombstone.display_name[sizeof(record->challenge.tombstone.display_name) - 1] = 0;
     unit_name = record->challenge.tombstone.unit_name;
     record->challenge.tombstone.unit_name[0] = 0;
@@ -587,16 +590,14 @@ void spawn_challenge_tombstones() {
         rec = &challenge_mode_state.client_records[i];
         if (rec->present != 0 && get_player_by_client_id(i) != NULL) {
             info = &rec->records.tombstone;
-            if (info->deaths > 0 && info->phase == resolve_challenge_record_set(-1)
-                && info->layout == challenge_mode_state.stage && static_cast<s8>(info->floor) == challenge_mode_state.current_floor) {
+            if (info->deaths > 0 && info->phase == resolve_challenge_record_set(-1) &&
+                info->layout == challenge_mode_state.stage &&
+                static_cast<s8>(info->floor) == challenge_mode_state.current_floor) {
                 TObjTombstone::create(tl_07, i, info);
             }
         }
     }
 }
-
-
-
 
 LAYOUT_ASSERT(TChallenge_state_offset, offsetof(TChallenge, state) == 0x1C);
 LAYOUT_ASSERT(TChallenge_frame_offset, offsetof(TChallenge, frame_count) == 0x20);
@@ -612,9 +613,6 @@ ChallengeModeState challenge_settings_defaults = {
     -1, 1.0f, -1, 0, 0x39383814, -10, -1, 0, 0, -1,
 };
 ChallengeModeState challenge_mode_state = challenge_settings_defaults;
-
-
-
 
 #pragma defer_codegen on
 
@@ -681,12 +679,28 @@ void TChallenge::run_task() {
 }
 
 void *challenge_mode_label_table[22] = {
-    (void *)0x6368616c, (void *)0x6c656e67, (void *)0x65000000, (void *)0x53004300,
-    (void *)0x51000000, (void *)&challenge_label_N, (void *)&challenge_label_C, (void *)&challenge_label_0,
-    (void *)&challenge_label_1, (void *)&challenge_label_2, (void *)&challenge_label_3, (void *)&challenge_label_4,
-    (void *)&challenge_label_5, (void *)&challenge_label_6, (void *)&challenge_label_7, (void *)&challenge_label_8,
-    (void *)&challenge_label_E, (void *)0x0, (void *)0x0, (void *)0x0,
-    (void *)0x0, (void *)0x0,
+    (void *)0x6368616c,
+    (void *)0x6c656e67,
+    (void *)0x65000000,
+    (void *)0x53004300,
+    (void *)0x51000000,
+    (void *)&challenge_label_N,
+    (void *)&challenge_label_C,
+    (void *)&challenge_label_0,
+    (void *)&challenge_label_1,
+    (void *)&challenge_label_2,
+    (void *)&challenge_label_3,
+    (void *)&challenge_label_4,
+    (void *)&challenge_label_5,
+    (void *)&challenge_label_6,
+    (void *)&challenge_label_7,
+    (void *)&challenge_label_8,
+    (void *)&challenge_label_E,
+    (void *)0x0,
+    (void *)0x0,
+    (void *)0x0,
+    (void *)0x0,
+    (void *)0x0,
 };
 
 void TChallenge::initialize_windows() {
@@ -728,7 +742,7 @@ void TChallenge::update_active() {
     }
 }
 
-void TChallenge::render() {  }
+void TChallenge::render() {}
 
 s32 TChallenge::destroy_on_phase_change() {
     switch (get_main_phase()) {
@@ -892,6 +906,6 @@ void TChallenge::create_time_window() {
     create_ch_time_win(tl_07);
     ((TLobby *)tl_07)->create_new_floor_windows();
     if (challenge_mode_state.solo_play_notice_shown == 0) {
-        TObjSoloPlayWin::create((TObject*)tl_07);
+        TObjSoloPlayWin::create((TObject *)tl_07);
     }
 }

@@ -51,7 +51,7 @@ struct TWindowMainMenu : public TObject {
     s32 close_active_submenu();
     void reset_depth_base();
     TWindowMenuMainMenu *menu_window;
-    TObject *submenu;  // the window create_submenu opened
+    TObject *submenu; // the window create_submenu opened
     TWindowMessage *help_window;
     MainMenuSlotState slots[4];
     u32 description_item_id;
@@ -59,7 +59,7 @@ struct TWindowMainMenu : public TObject {
     s16 submenu_depth;
     s16 selected_slot;
     s32 client_index;
-    f32 depth_base;  // submenu windows sit below it (reset_depth_base, get_main_menu_layer_depth)
+    f32 depth_base; // submenu windows sit below it (reset_depth_base, get_main_menu_layer_depth)
     TWindowMainMenuEntry *active_entries;
     void update_trade_submenu();
     void show_child_window();

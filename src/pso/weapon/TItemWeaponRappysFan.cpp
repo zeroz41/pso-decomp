@@ -31,11 +31,9 @@
 #include "pso/object/base/TObjBase.h"
 #include <ginja/MatrixOps.h>
 
-
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
 #include "AngleUnits.h"
-
 
 // Rappy's fan (TItemWeaponRappysFan) and the TItemWeaponRikasClaw weapon: its own TU, since its
 // 2.0f literal is followed by a 4-byte pad before the next pool.
@@ -111,9 +109,19 @@ TItemWeaponRikasClaw::TItemWeaponRikasClaw(TObject *parent, u8 *item) : TItemWea
 
 TItemWeaponRikasClaw::~TItemWeaponRikasClaw() {}
 
-void TItemWeaponRikasClaw::update_attack() { add_angle_clamped(&spin_angle, -ANGLE_DEGREES(25), 0); }
-void TItemWeaponRikasClaw::update_idle() { add_angle_clamped(&spin_angle, ANGLE_DEGREES(10), ANGLE_DEGREES(75)); }
-void TItemWeaponRikasClaw::draw_held_model() { draw_weapon_at_joint(49); update_trail_slot(0); update_trail_slot(1); }
+void TItemWeaponRikasClaw::update_attack() {
+    add_angle_clamped(&spin_angle, -ANGLE_DEGREES(25), 0);
+}
+
+void TItemWeaponRikasClaw::update_idle() {
+    add_angle_clamped(&spin_angle, ANGLE_DEGREES(10), ANGLE_DEGREES(75));
+}
+
+void TItemWeaponRikasClaw::draw_held_model() {
+    draw_weapon_at_joint(49);
+    update_trail_slot(0);
+    update_trail_slot(1);
+}
 
 void TItemWeaponRikasClaw::transform_model_node() {
     switch (get_model_node_counter()) {

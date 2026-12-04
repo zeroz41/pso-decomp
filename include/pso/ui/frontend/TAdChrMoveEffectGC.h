@@ -21,7 +21,7 @@ struct ChrMoveEffectEntry : public ChrMoveEffectParams {
     RgbaBytes current_color;
     u8 alpha;
     u8 pad_2D[3];
-    u32 flags;          // bit 0: moving
+    u32 flags; // bit 0: moving
     s32 frame;
 };
 

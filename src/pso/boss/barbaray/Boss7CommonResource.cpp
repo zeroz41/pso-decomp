@@ -40,13 +40,10 @@ const char *bm_obj_boss7_common_motion_names[] = {
     NULL,
 };
 
-BmlResourceDescriptor boss7_common_resource_descriptor = {
-    "bm_obj_boss7_common.bml",
-    bm_obj_boss7_common_model_names,
-    bm_obj_boss7_common_motion_names,
-    ARRAY_COUNT(bm_obj_boss7_common_model_names) - 1,
-    ARRAY_COUNT(bm_obj_boss7_common_motion_names) - 1
-};
+BmlResourceDescriptor boss7_common_resource_descriptor = { "bm_obj_boss7_common.bml", bm_obj_boss7_common_model_names,
+                                                           bm_obj_boss7_common_motion_names,
+                                                           ARRAY_COUNT(bm_obj_boss7_common_model_names) - 1,
+                                                           ARRAY_COUNT(bm_obj_boss7_common_motion_names) - 1 };
 
 u32 boss7_dermt_slot_table[7];
 BmlResource *boss7_common_bml_resource;

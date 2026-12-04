@@ -75,7 +75,8 @@ TObjParticle::TObjParticle(TObject *parent, ObjectSetData *set_data) : TObjBase(
             continuous_flags = (continuous_flags | 0x2000) & 0xFFFF;
         }
         if (set_params[0] == 1 || set_params[1] == 1) {
-            emitter = (TParticleCtrl *)spawn_particle_effect_with_rotation(&position, &rotation, entry, continuous_flags);
+            emitter =
+                (TParticleCtrl *)spawn_particle_effect_with_rotation(&position, &rotation, entry, continuous_flags);
         } else {
             emitter = (TParticleCtrl *)spawn_continuous_particle_with_direction(&position, &rotation, entry);
         }

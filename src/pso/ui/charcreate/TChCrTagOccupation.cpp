@@ -32,16 +32,21 @@ TChCrTagOccupation::TChCrTagOccupation(TObject *parent, s32 index) : TChCrTag(pa
     m_slide_start = FUSED_MUL_ADD(0.053333331f, (f32)m_index, 0.8f);
     m_slide_end = 1.0f;
 }
+
 #pragma pop
 
 TChCrTagOccupation::~TChCrTagOccupation() {}
 
 s32 TChCrTagOccupation::is_selected() {
-    if (TChCrCharSelect::get_selected_char() == m_index) return 1;
+    if (TChCrCharSelect::get_selected_char() == m_index)
+        return 1;
     return 0;
 }
 
-void TChCrTagOccupation::render() { draw_occupation(); }
+void TChCrTagOccupation::render() {
+    draw_occupation();
+}
+
 #pragma push
 #pragma fp_contract on
 
@@ -50,8 +55,8 @@ void TChCrTagOccupation::draw_occupation() {
     f32 s;
     f32 depth;
     s32 id = m_index + 0x39;
-    vec2f pos = {33.0f, 100.0f};
-    vec2f scale = {1.0f, 1.0f};
+    vec2f pos = { 33.0f, 100.0f };
+    vec2f scale = { 1.0f, 1.0f };
     if (m_fade > m_slide_start) {
         t = (m_fade - m_slide_start) / (m_slide_end - m_slide_start);
     } else {
@@ -74,4 +79,5 @@ void TChCrTagOccupation::draw_occupation() {
     pos.y = __fmadds(108.0f, (f32)m_index, pos.y);
     draw_ui_sprite_shaded(id, &pos, &scale, depth, 1.0f, FUSED_MUL_ADD(0.75f, s * s, 0.25f));
 }
+
 #pragma pop

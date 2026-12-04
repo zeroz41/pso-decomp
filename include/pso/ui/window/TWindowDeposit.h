@@ -28,6 +28,4 @@ struct DepositWindowLayout {
     ValueLayoutRecord rec_1;
 };
 
-
-
 #endif

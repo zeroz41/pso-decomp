@@ -7,33 +7,35 @@
 
 // One fogentry.dat record.
 struct FogEntry {
-    u32 flags;           // 2: waves move the distances, 4: the slot's scroll advances
+    u32 flags; // 2: waves move the distances, 4: the slot's scroll advances
     u32 color;
     f32 end;
     f32 start;
-    f32 rate;            // blend step per frame when a transition moves to this entry
+    f32 rate; // blend step per frame when a transition moves to this entry
     u32 pad_14;
-    f32 waves[8];        // [0] wave speed, [2] end amplitude, [4] start amplitude, [6] width
-    u8 wave_phases[8];   // degrees added to the [2], [4] and [6] waves
+    f32 waves[8];      // [0] wave speed, [2] end amplitude, [4] start amplitude, [6] width
+    u8 wave_phases[8]; // degrees added to the [2], [4] and [6] waves
 };
+
 LAYOUT_ASSERT(FogEntry_size, sizeof(FogEntry) == 0x40);
 
 struct FogSlot {
     FogEntry params;
-    s32 entry;           // index into fogentry.dat
-    f32 scroll;          // 0..128, advanced by waves[0] while flags & 4
+    s32 entry;  // index into fogentry.dat
+    f32 scroll; // 0..128, advanced by waves[0] while flags & 4
     s32 pad_48[3];
 };
+
 LAYOUT_ASSERT(FogSlot_size, sizeof(FogSlot) == 0x54);
 
 struct TFogCtrl : public TObject {
     TFogCtrl(TObject *parent, s32 index);
     virtual ~TFogCtrl();
     virtual void run_task();
-    u32 dirty;           // 1: color/end/start/width changed since the last apply_fog_entry
-    s32 mode;            // 0 idle, 1 swap slots, 2 start a blend, 3 blending
+    u32 dirty; // 1: color/end/start/width changed since the last apply_fog_entry
+    s32 mode;  // 0 idle, 1 swap slots, 2 start a blend, 3 blending
     FogSlot slot_storage[4];
-    FogSlot *slots[4];   // [3] holds the mix while blending
+    FogSlot *slots[4]; // [3] holds the mix while blending
     s32 selected;
     u32 color;
     f32 end;
@@ -49,9 +51,9 @@ struct TFogCtrl : public TObject {
     s32 blend_selected;
     f32 blend_amount;
     f32 blend_rate;
-    s32 locked;          // while set, select_fog and restore_fog refuse
-    s32 index;           // the view this controller belongs to
-    static TFogCtrl *fog_instance_table[4];  // one per view, NULL when none
+    s32 locked;                             // while set, select_fog and restore_fog refuse
+    s32 index;                              // the view this controller belongs to
+    static TFogCtrl *fog_instance_table[4]; // one per view, NULL when none
     static s32 select_fog_for_viewport(s32 view, s32 entry, s32 flags);
     static s32 restore_fog_for_player(s32 owner_client_id, s32 player);
     static FogEntry *get_entry(int a0);
@@ -78,8 +80,8 @@ struct TFogCtrl : public TObject {
     void swap_slots(s32 i, s32 j);
     void apply_fog_entry();
     s32 get_current_entry();
-    void on_entries_loaded();          // empty
-    void on_entries_released();        // empty
+    void on_entries_loaded();   // empty
+    void on_entries_released(); // empty
     // The session resource unload callback paired with update_fog_entries.
     static void release_fog_entries();
 };

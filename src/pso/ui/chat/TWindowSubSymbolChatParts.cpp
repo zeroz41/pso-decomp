@@ -31,15 +31,19 @@
 const char *TWindowSubSymbolChatParts::class_name = "TWindowSubSymbolChatParts";
 
 SymbolChatPartsWindowLayout symbol_chat_parts_layout_entries = {
-    3, 1,
+    3,
+    1,
     {
-        {6, {89.0f, 14.0f}, {50.0f, 40.0f}, 178.0f, 168.0f, 0.4f, -1, &hud_texlist, 0xA, 4},
-        {6, {14.0f, 14.0f}, {32.0f, 32.0f}, 0.0f, 192.0f, 0.5f, -1, &hud_texlist, 0xA, 4},
-        {6, {94.0f, 14.0f}, {32.0f, 32.0f}, 128.0f, 208.0f, 0.6f, -1, &hud_texlist, 0xA, 4},
+        { 6, { 89.0f, 14.0f }, { 50.0f, 40.0f }, 178.0f, 168.0f, 0.4f, -1, &hud_texlist, 0xA, 4 },
+        { 6, { 14.0f, 14.0f }, { 32.0f, 32.0f }, 0.0f, 192.0f, 0.5f, -1, &hud_texlist, 0xA, 4 },
+        { 6, { 94.0f, 14.0f }, { 32.0f, 32.0f }, 128.0f, 208.0f, 0.6f, -1, &hud_texlist, 0xA, 4 },
     },
 };
 WindowDescriptor symbol_chat_parts_window_layout = {
-    {178.0f, 188.0f}, 50050.0f, &symbol_chat_parts_layout_entries, 0xC3,
+    { 178.0f, 188.0f },
+    50050.0f,
+    &symbol_chat_parts_layout_entries,
+    0xC3,
 };
 
 TWindowSubSymbolChatParts::TWindowSubSymbolChatParts(const NJS_POINT2 *position, s32 *flip_u_flag, s32 *flip_v_flag)
@@ -75,13 +79,15 @@ void TWindowSubSymbolChatParts::run_task() {
     if (!is_confirmed()) {
         update_cursor_input();
         pad = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(pad, 4) || test_controller_flag_4c_color(&(&controller_input_state)->keyboard, 4)) {
+        if (test_pressed_buttons_packed(pad, 4) ||
+            test_controller_flag_4c_color(&(&controller_input_state)->keyboard, 4)) {
             handle_add();
         }
         if (test_pressed_buttons_packed(pad, 0x400)) {
             add_part();
         }
-        if (test_pressed_buttons_packed(pad, 2) || test_controller_flag_4c_color(&(&controller_input_state)->keyboard, 2)) {
+        if (test_pressed_buttons_packed(pad, 2) ||
+            test_controller_flag_4c_color(&(&controller_input_state)->keyboard, 2)) {
             handle_cancel();
         }
     }
@@ -169,7 +175,8 @@ void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
         } else {
             x = 9.0f + off;
             for (j = 0; j < 4; j++, i++) {
-                if (i >= item_count) break;
+                if (i >= item_count)
+                    break;
                 e0->x = __fmadds(40.0f, (f32)j, 10.0f);
                 e0->y = x;
                 e1->x = 16.0f + e0->x;
@@ -180,6 +187,7 @@ void TWindowSubSymbolChatParts::draw_part_icons(WindowDrawContext *ctx) {
         }
     }
 }
+
 #pragma pop
 
 #pragma push
@@ -227,6 +235,7 @@ void TWindowSubSymbolChatParts::draw_part_choices(WindowDrawContext *ctx) {
         }
     }
 }
+
 #pragma pop
 
 void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
@@ -280,7 +289,8 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
         if ((u8)v != 0xFF) {
             e1->x = __fmadds(40.0f, (f32)col, 10.0f);
             e1->y = __fmadds(40.0f, (f32)row, 9.0f);
-            TWindowSubSymbolChatPartsSet::setup_part_sprites(e1, e2, e0, (u8)v, (v >> 8) & 7, (v >> 11) & 1, (v >> 12) & 1, i);
+            TWindowSubSymbolChatPartsSet::setup_part_sprites(e1, e2, e0, (u8)v, (v >> 8) & 7, (v >> 11) & 1,
+                                                             (v >> 12) & 1, i);
             draw_visible_window_entries(this, &entry_list, ctx);
             if (++col >= 4) {
                 col = 0;
@@ -292,8 +302,8 @@ void TWindowSubSymbolChatParts::draw_preset_parts(WindowDrawContext *ctx) {
 
 void TWindowSubSymbolChatParts::draw_selected_cursor(WindowDrawContext *ctx) {
     NJS_POINT2 corner;
-    corner.x = __fmadds(40.0f, (f32) (s8) this->cursor_col, 10.0f) - 3.0f;
-    corner.y = __fmadds(40.0f, (f32) (s8) this->cursor_row, 9.0f) - 3.0f;
+    corner.x = __fmadds(40.0f, (f32)(s8)this->cursor_col, 10.0f) - 3.0f;
+    corner.y = __fmadds(40.0f, (f32)(s8)this->cursor_row, 9.0f) - 3.0f;
     draw_selection_corners(ctx, &corner.x, 38.0f, 0.1f);
 }
 
@@ -305,36 +315,41 @@ void TWindowSubSymbolChatParts::update_cursor_input() {
     s8 rows;
     ControllerInputContext *input;
     input = &controller_input_state.controllers[0];
-    if (test_buttons_press_or_repeat(input, 0xF0, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
+    if (test_buttons_press_or_repeat(input, 0xF0, 6, 1) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if (test_buttons_press_or_repeat(input, 0x80, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
-            cursor_col = (u8) (cursor_col + 1);
+        if (test_buttons_press_or_repeat(input, 0x80, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
+            cursor_col = (u8)(cursor_col + 1);
         }
-        if (test_buttons_press_or_repeat(input, 0x40, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
-            cursor_col = (u8) (cursor_col - 1);
+        if (test_buttons_press_or_repeat(input, 0x40, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
+            cursor_col = (u8)(cursor_col - 1);
         }
         col = cursor_col;
-        if ((s8) col < 0) {
+        if ((s8)col < 0) {
             cursor_col = (col + 4);
         }
         col_now = cursor_col;
-        if ((s8) col_now >= 4) {
+        if ((s8)col_now >= 4) {
             cursor_col = (col_now - 4);
         }
-        if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
-            cursor_row = (u8) (cursor_row - 1);
+        if (test_buttons_press_or_repeat(input, 0x10, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            cursor_row = (u8)(cursor_row - 1);
         }
-        if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
-            cursor_row = (u8) (cursor_row + 1);
+        if (test_buttons_press_or_repeat(input, 0x20, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            cursor_row = (u8)(cursor_row + 1);
         }
         row = cursor_row;
-        if ((s8) row < 0) {
-            cursor_row = (u8) (row + row_count);
+        if ((s8)row < 0) {
+            cursor_row = (u8)(row + row_count);
         }
         row_now = cursor_row;
         rows = row_count;
-        if ((s8) row_now >= rows) {
-            cursor_row = (u8) (row_now - rows);
+        if ((s8)row_now >= rows) {
+            cursor_row = (u8)(row_now - rows);
         }
     }
 }
@@ -350,12 +365,12 @@ void TWindowSubSymbolChatParts::scroll_to_cursor_row() {
 }
 
 void TWindowSubSymbolChatParts::handle_add() {
-    if (this->calc_symbol_index() >= (s16) this->item_count) {
+    if (this->calc_symbol_index() >= (s16)this->item_count) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }
     play_sound_effect(0x52D01, 0, 0, 0);
-    this->result_flags = (u8) (this->result_flags | 1);
+    this->result_flags = (u8)(this->result_flags | 1);
     this->heading->set_state(2);
 }
 
@@ -363,20 +378,21 @@ void TWindowSubSymbolChatParts::add_part() {
     s32 symbol_index;
 
     symbol_index = this->calc_symbol_index();
-    if (((s8) this->view_mode != 0) || (symbol_index >= (s16) this->item_count) || (TWindowSubSymbolChat::count_instance_empty_slots() < 2)) {
+    if (((s8)this->view_mode != 0) || (symbol_index >= (s16)this->item_count) ||
+        (TWindowSubSymbolChat::count_instance_empty_slots() < 2)) {
         play_sound_effect(0x53F06, 0, 0, 0);
         return;
     }
     play_sound_effect(0x52D01, 0, 0, 0);
     *help = 1;
-    this->result_flags = (u8) (this->result_flags | 1);
+    this->result_flags = (u8)(this->result_flags | 1);
     this->heading->set_state(2);
 }
 
 void TWindowSubSymbolChatParts::handle_cancel() {
     if (!this->is_confirmed()) {
         play_sound_effect(0x52F16, 0, 0, 0);
-        this->result_flags = (u8) (this->result_flags | 2);
+        this->result_flags = (u8)(this->result_flags | 2);
     }
 }
 
@@ -396,7 +412,7 @@ void TWindowSubSymbolChatParts::select_index_and_scroll(s32 symbol_index) {
 }
 
 s32 TWindowSubSymbolChatParts::calc_symbol_index() {
-    return (s8) this->cursor_col + ((s8) this->cursor_row * 4);
+    return (s8)this->cursor_col + ((s8)this->cursor_row * 4);
 }
 
 void select_symbol_chat_slot(TWindowSubSymbolChatParts *parts) {
@@ -424,11 +440,13 @@ void select_symbol_chat_slot(TWindowSubSymbolChatParts *parts) {
 
 #pragma push
 #pragma fp_contract on
+
 void TWindowSubSymbolChatParts::update_row_count() {
     NJS_POINT2 extent;
-    row_count = (s8) round_away_from_zero((f32) item_count / 4.0f);
+    row_count = (s8)round_away_from_zero((f32)item_count / 4.0f);
     extent.x = 170.0f;
-    extent.y = FUSED_MUL_ADD(40.0f, (f32) row_count, 18.0f);
+    extent.y = FUSED_MUL_ADD(40.0f, (f32)row_count, 18.0f);
     scrollbar->set_extent(&extent);
 }
+
 #pragma pop

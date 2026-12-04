@@ -16,8 +16,8 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 
-const char *fs_obj_o_vs2door01l_model_names[] = {"fs_obj_o_vs2door01l.gj", NULL};
-const char *fs_obj_o_vs2door01l_motion_names[] = {NULL};
+const char *fs_obj_o_vs2door01l_model_names[] = { "fs_obj_o_vs2door01l.gj", NULL };
+const char *fs_obj_o_vs2door01l_motion_names[] = { NULL };
 BmlResourceDescriptor door_vs2door01_resource_descriptor = {
     "fs_obj_o_vs2door01l.bml", fs_obj_o_vs2door01l_model_names, fs_obj_o_vs2door01l_motion_names, 1, 0,
 };
@@ -25,7 +25,7 @@ BmlResourceDescriptor door_vs2door01_resource_descriptor = {
 const char *door_vs2door01_class_name = "TODoorVS2Door01";
 
 static CollisionBody door_vs2door01_collision_body[1] = {
-    {{0.0f, 20.0f, 0.0f}, 10.0f, 20.0f, 1, 0x10003},
+    { { 0.0f, 20.0f, 0.0f }, 10.0f, 20.0f, 1, 0x10003 },
 };
 
 BmlResource *TODoorVS2Door01::bml_resource;

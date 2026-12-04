@@ -68,10 +68,12 @@ void TDuelEffectString::render() {
     end_screen_draw();
     set_default_alpha_blend();
 }
+
 #pragma pop
 
 #pragma push
 #pragma fp_contract on
+
 void TDuelEffectString::calc_scale_and_alpha(f32 *scale, f32 *alpha, s32 time) {
     if (time < 10) {
         *scale = FUSED_SUB_MUL(2.5f, 1.5f, ((f32)time / 10.0f));
@@ -84,6 +86,7 @@ void TDuelEffectString::calc_scale_and_alpha(f32 *scale, f32 *alpha, s32 time) {
     }
     *alpha = 1.0f - ((time - 5) / 25.0f);
 }
+
 #pragma pop
 
 void TDuelEffectString::render_start_banner(f32 scale) {

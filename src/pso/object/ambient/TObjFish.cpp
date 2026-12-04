@@ -75,8 +75,14 @@ extern const char fish_motion_name_sakana06_obj1_njm[] = "sakana06_obj1.njm";
 extern const char bm_sakana_obj_seabed2_bml_filename[] = "bm_sakana_obj_seabed2.bml";
 
 // Per area stage and fish kind: animation frame step, then the motion's frame count.
-extern const f32 fish_frame_step_table[5][3] = { { 1.0f, 1.0f, 1.0f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.0f, 0.0f, 0.0f } };
-extern const f32 fish_frame_count_table[5][3] = { { 30.0f, 30.0f, 30.0f }, { 5.0f, 20.0f, 30.0f }, { 5.0f, 5.0f, 5.0f }, { 30.0f, 30.0f, 30.0f }, { 30.0f, 30.0f, 30.0f } };
+extern const f32 fish_frame_step_table[5][3] = {
+    { 1.0f, 1.0f, 1.0f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.4f, 0.4f, 0.4f }, { 0.0f, 0.0f, 0.0f }
+};
+extern const f32 fish_frame_count_table[5][3] = { { 30.0f, 30.0f, 30.0f },
+                                                  { 5.0f, 20.0f, 30.0f },
+                                                  { 5.0f, 5.0f, 5.0f },
+                                                  { 30.0f, 30.0f, 30.0f },
+                                                  { 30.0f, 30.0f, 30.0f } };
 extern const char fish_class_name_string[] = "TObjFish";
 
 const char *fish_class_name = fish_class_name_string;
@@ -102,7 +108,6 @@ TObjFishAreaResource fish_resource_name_table[5] = {
       { bm_sakana_obj_seabed2_bml_filename, fish_resource_name_table[4].models, fish_resource_name_table[4].motions, 3, 3 } },
 };
 // clang-format on
-
 
 void TObjFish::load_area_resource() {
     // Use one base for every descriptor, as in the original loader.
@@ -209,9 +214,9 @@ s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {
     }
     p = fish;
     for (i = 0; i < (s32)fish_count; i++) {
-        p->pos.x = 2.0f * (extent->x * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
-        p->pos.y = 2.0f * (extent->y * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
-        p->pos.z = 2.0f * (extent->z * __fmsubs(1.0f / 32768.0f, (f32) rand(), 0.5f));
+        p->pos.x = 2.0f * (extent->x * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+        p->pos.y = 2.0f * (extent->y * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
+        p->pos.z = 2.0f * (extent->z * __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f));
         p->velocity.x = 0.0f;
         p->velocity.y = 0.0f;
         p->velocity.z = 0.0f;
@@ -222,9 +227,9 @@ s32 TObjFish::init_fish_school(Vec *extent, s32 anim0_count, s32 anim1_count) {
         } else {
             p->anim = 2;
         }
-        p->timer = 200.0f * ((1.0f / 32768.0f) * (f32) rand());
+        p->timer = 200.0f * ((1.0f / 32768.0f) * (f32)rand());
         p->yaw = 0;
-        p->frame = (1.0f / 32768.0f) * (f32) rand();
+        p->frame = (1.0f / 32768.0f) * (f32)rand();
         p->angle = 0;
         p->target_angle = 0;
         p->mode = 0;
@@ -347,7 +352,9 @@ void TObjFish::run_task() {
         turn *= 0.12f;
         f->angle += (s32)turn;
         if ((k & 3) == 0) {
-            turn = (s16)((s16)((s32)(RADIANS_TO_ANGLE * atan2_float(f->target.x - f->pos.x, f->target.z - f->pos.z)) - rotation.y) - f->yaw);
+            turn = (s16)((s16)((s32)(RADIANS_TO_ANGLE * atan2_float(f->target.x - f->pos.x, f->target.z - f->pos.z)) -
+                               rotation.y) -
+                         f->yaw);
             turn *= 0.8f;
             f->yaw += (s32)turn;
         }
@@ -372,11 +379,13 @@ void TObjFish::run_task() {
 void TObjFish::render() {
     TObjFishEntry *f;
     s32 n;
-    struct { f32 x, y, z; } d;
 
-    if (TMainTask::get_render_pass() != 1 &&
-        update_object_view_visibility(400.0f, 200.0f) != 0 &&
-        fish != NULL && update_state() != 0) {
+    struct {
+        f32 x, y, z;
+    } d;
+
+    if (TMainTask::get_render_pass() != 1 && update_object_view_visibility(400.0f, 200.0f) != 0 && fish != NULL &&
+        update_state() != 0) {
         f = fish;
         n = (s32)fish_count;
         push_matrix();
@@ -400,14 +409,18 @@ void TObjFish::render() {
             }
             r = 0.2f * a;
             {
-                struct { f32 x, y, z; } e, t;
+                struct {
+                    f32 x, y, z;
+                } e, t;
+
                 e.x = d.x - f->pos.x;
                 e.y = d.y - f->pos.y;
                 e.z = d.z - f->pos.z;
                 t.x = f->target.x - f->pos.x;
                 t.y = f->target.y - f->pos.y;
                 t.z = f->target.z - f->pos.z;
-                if (f->seen == 0 || __fmadds(e.z, e.z, __fmadds(e.x, e.x, e.y * e.y)) < __fmadds(t.z, t.z, __fmadds(t.x, t.x, t.y * t.y))) {
+                if (f->seen == 0 || __fmadds(e.z, e.z, __fmadds(e.x, e.x, e.y * e.y)) <
+                                        __fmadds(t.z, t.z, __fmadds(t.x, t.x, t.y * t.y))) {
                     f->seen = 1;
                     f->target.x = d.x;
                     f->target.y = d.y;
@@ -438,15 +451,18 @@ void TObjFish::render() {
                 switch (f->anim) {
                 case 1:
                     set_texture_list(get_bml_texlist(fish_area_bml_resource, 1));
-                    draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 1), get_bml_motion(fish_area_bml_resource, 1), f->frame);
+                    draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 1),
+                                                 get_bml_motion(fish_area_bml_resource, 1), f->frame);
                     break;
                 case 2:
                     set_texture_list(get_bml_texlist(fish_area_bml_resource, 2));
-                    draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 2), get_bml_motion(fish_area_bml_resource, 2), f->frame);
+                    draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 2),
+                                                 get_bml_motion(fish_area_bml_resource, 2), f->frame);
                     break;
                 default:
                     set_texture_list(get_bml_texlist(fish_area_bml_resource, 0));
-                    draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 0), get_bml_motion(fish_area_bml_resource, 0), f->frame);
+                    draw_ginja_model_with_motion(get_bml_model(fish_area_bml_resource, 0),
+                                                 get_bml_motion(fish_area_bml_resource, 0), f->frame);
                     break;
                 }
                 clear_motion_packed_rotation();
@@ -480,8 +496,8 @@ s32 TObjFish::update_state() {
                 school_state = 0;
             }
         }
-Lend:
-        return (u8) (school_state == 3);
+    Lend:
+        return (u8)(school_state == 3);
     }
     return 1U;
 }

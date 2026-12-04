@@ -31,6 +31,7 @@ static const s32 joint_breakup_nodes[6] = { 1, 6, 12, 18, 24, 29 };
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+
 // Returns 1 on the frame the piece falls past the deck into the sea.
 s32 BarbaRayBreakupPiece::update() {
     f32 vy;
@@ -83,6 +84,7 @@ s32 BarbaRayBreakupPiece::update() {
     }
     return sank;
 }
+
 #pragma pop
 
 void TBoss7JointBreakUp::scale_node_positions() {
@@ -126,11 +128,9 @@ void TBoss7BreakUp::alloc_breakup_model(NJS_OBJECT *root) {
     pieces = new BarbaRayBreakupPiece[count];
 }
 
-void TBoss7JointBreakUp::load_static_resource() {
-}
+void TBoss7JointBreakUp::load_static_resource() {}
 
-void TBoss7BodyBreakUp::destroy_instance() {
-}
+void TBoss7BodyBreakUp::destroy_instance() {}
 
 TBoss7JointBreakUp::TBoss7JointBreakUp(TObject *parent, Vec *position, s32 index) : TBoss7BreakUp(parent) {
     s32 node;
@@ -164,8 +164,7 @@ TBoss7JointBreakUp::TBoss7JointBreakUp(TObject *parent, Vec *position, s32 index
     }
 }
 
-TBoss7JointBreakUp::~TBoss7JointBreakUp() {
-}
+TBoss7JointBreakUp::~TBoss7JointBreakUp() {}
 
 void TBoss7JointBreakUp::run_task() {
     s32 i;
@@ -219,11 +218,9 @@ void TBoss7JointBreakUp::render() {
     current_scene_light->debug_scene_light_hook();
 }
 
-void TBoss7BodyBreakUp::load_static_resource() {
-}
+void TBoss7BodyBreakUp::load_static_resource() {}
 
-void TBoss7JointBreakUp::destroy_instance() {
-}
+void TBoss7JointBreakUp::destroy_instance() {}
 
 TBoss7BodyBreakUp::TBoss7BodyBreakUp(TObject *parent, GC_Mtx *matrices) : TBoss7BreakUp(parent) {
     BarbaRayBreakupPiece *piece;
@@ -233,7 +230,7 @@ TBoss7BodyBreakUp::TBoss7BodyBreakUp(TObject *parent, GC_Mtx *matrices) : TBoss7
     piece = pieces;
     push_matrix();
     set_matrix_identity(NULL);
-    concat_matrix(NULL, reinterpret_cast<const f32 (*)[4]>(this->matrices));
+    concat_matrix(NULL, reinterpret_cast<const f32(*)[4]>(this->matrices));
     pivot.z = pivot.y = pivot.x = boss7_breakup_zero;
     matrix_mult_vec(NULL, &pivot, &pivot);
     for (i = 0; i < count; i++) {
@@ -251,8 +248,7 @@ TBoss7BodyBreakUp::TBoss7BodyBreakUp(TObject *parent, GC_Mtx *matrices) : TBoss7
     pop_matrix();
 }
 
-TBoss7BodyBreakUp::~TBoss7BodyBreakUp() {
-}
+TBoss7BodyBreakUp::~TBoss7BodyBreakUp() {}
 
 void TBoss7BodyBreakUp::run_task() {
     s32 i;
@@ -284,7 +280,7 @@ void TBoss7BodyBreakUp::render() {
         rotate_matrix_z(NULL, piece->angles[2]);
         rotate_matrix_x(NULL, piece->angles[0]);
         translate_matrix(0, -pivot.x, -pivot.y, -pivot.z);
-        concat_matrix(NULL, reinterpret_cast<const f32 (*)[4]>(matrices));
+        concat_matrix(NULL, reinterpret_cast<const f32(*)[4]>(matrices));
         switch (piece->state) {
         case 0:
         case 1:
@@ -310,7 +306,9 @@ void TBoss7BodyBreakUp::render() {
     current_scene_light->debug_scene_light_hook();
 }
 
-NJS_TEXLIST *get_multiplay_texture_list() { return multiplay_texture_f512_handle; }
+NJS_TEXLIST *get_multiplay_texture_list() {
+    return multiplay_texture_f512_handle;
+}
 
 f32 boss7_breakup_sea_level_y = boss7_sea_level_y;
 

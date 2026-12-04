@@ -8,7 +8,6 @@
 #include "pso/object/ambient/TObjEnvSoundEx.h"
 #include "pso/object/ambient/TObjEnvSoundGlobal.h"
 
-
 #include "pso/object/base/TObjMotion.h"
 #include "pso/map/FloorArea.h"
 #include "pso/object/base/TObjCharaHelpers.h"
@@ -17,43 +16,53 @@
 
 // Per-area {sound cue, mode} rows, indexed by the object's set parameter.
 const EnvSoundRow env_sound_table_pioneer2[] = {
-    {0x4004B200, 1}, {0x4004C101, 1}, {0x4004CB02, 1},
+    { 0x4004B200, 1 },
+    { 0x4004C101, 1 },
+    { 0x4004CB02, 1 },
 };
 const EnvSoundRow env_sound_table_forest[] = {
-    {0x4A801, 2}, {0x4B202, 2}, {0x4BC00, 2}, {0x43704, 2},
-    {0x4BC05, 2}, {0x4AD06, 2},
+    { 0x4A801, 2 }, { 0x4B202, 2 }, { 0x4BC00, 2 }, { 0x43704, 2 }, { 0x4BC05, 2 }, { 0x4AD06, 2 },
 };
 const EnvSoundRow env_sound_table_cave[] = {
-    {0x46400, 2}, {0x42A01, 2}, {0x42F02, 2}, {0x43C03, 2},
-    {0x43C04, 2}, {0x42D05, 2},
+    { 0x46400, 2 }, { 0x42A01, 2 }, { 0x42F02, 2 }, { 0x43C03, 2 }, { 0x43C04, 2 }, { 0x42D05, 2 },
 };
 const EnvSoundRow env_sound_table_mine[] = {
-    {0x4004B715, 2}, {0x4004BC16, 2},
+    { 0x4004B715, 2 },
+    { 0x4004BC16, 2 },
 };
 const EnvSoundRow env_sound_table_ruins[] = {
-    {0x4004B200, 2}, {0x4004CB01, 2}, {0x4004BC02, 2}, {0x4004BC03, 2},
-    {0x4004C604, 2}, {0x4004AA05, 2}, {0x4004C606, 2},
+    { 0x4004B200, 2 }, { 0x4004CB01, 2 }, { 0x4004BC02, 2 }, { 0x4004BC03, 2 },
+    { 0x4004C604, 2 }, { 0x4004AA05, 2 }, { 0x4004C606, 2 },
 };
 const EnvSoundRow env_sound_table_spaceship[] = {
-    {0x4004B40C, 2}, {0x4004B40D, 2}, {0x4004C10E, 2}, {0x4004C10F, 2},
+    { 0x4004B40C, 2 },
+    { 0x4004B40D, 2 },
+    { 0x4004C10E, 2 },
+    { 0x4004C10F, 2 },
 };
 const EnvSoundRow env_sound_table_palace[] = {
-    {0x4CB0C, 2}, {0x4BC0D, 2}, {0x4BC0E, 2},
+    { 0x4CB0C, 2 },
+    { 0x4BC0D, 2 },
+    { 0x4BC0E, 2 },
 };
 const EnvSoundRow env_sound_table_vr_temple[] = {
-    {0x4CB0C, 2}, {0x4BC0D, 2}, {0x4BC0E, 2},
+    { 0x4CB0C, 2 },
+    { 0x4BC0D, 2 },
+    { 0x4BC0E, 2 },
 };
 const EnvSoundRow env_sound_table_vr_spaceship[] = {
-    {0x4004B40C, 2}, {0x4004B40D, 2}, {0x4C10E, 2}, {0x4C10F, 2},
+    { 0x4004B40C, 2 },
+    { 0x4004B40D, 2 },
+    { 0x4C10E, 2 },
+    { 0x4C10F, 2 },
 };
 const EnvSoundRow env_sound_table_episode2_field[] = {
-    {0x4CB05, 2}, {0x4D506, 2}, {0x4BC07, 2}, {0x4C60A, 2},
-    {0x4CB0B, 2}, {0x4CB0C, 2}, {0x4CB0D, 2}, {0x4BC0E, 2},
+    { 0x4CB05, 2 }, { 0x4D506, 2 }, { 0x4BC07, 2 }, { 0x4C60A, 2 },
+    { 0x4CB0B, 2 }, { 0x4CB0C, 2 }, { 0x4CB0D, 2 }, { 0x4BC0E, 2 },
 };
 const EnvSoundRow env_sound_table_seabed[] = {
-    {0x4004BC00, 2}, {0x4004BC01, 2}, {0x4004C603, 2}, {0x4004D504, 2},
-    {0x4004B205, 2}, {0x4004B206, 2}, {0x4004AD07, 2}, {0x4004B208, 2},
-    {0x4004AD09, 2}, {0x4004B20A, 2}, {0x4004B20B, 2},
+    { 0x4004BC00, 2 }, { 0x4004BC01, 2 }, { 0x4004C603, 2 }, { 0x4004D504, 2 }, { 0x4004B205, 2 }, { 0x4004B206, 2 },
+    { 0x4004AD07, 2 }, { 0x4004B208, 2 }, { 0x4004AD09, 2 }, { 0x4004B20A, 2 }, { 0x4004B20B, 2 },
 };
 
 const char *env_sound_class_name = "TObjEnvSound";
@@ -61,17 +70,43 @@ const char *env_sound_ex_class_name = "TObjEnvSoundEx";
 const char *env_sound_global_class_name = "TObjEnvSoundGlobal";
 
 const EnvSoundRow *environment_sound_tables_by_area[AREA_COUNT] = {
-    env_sound_table_pioneer2, env_sound_table_forest, env_sound_table_forest, env_sound_table_cave,
-    env_sound_table_cave, env_sound_table_cave, env_sound_table_mine, env_sound_table_mine,
-    env_sound_table_ruins, env_sound_table_ruins, env_sound_table_ruins, NULL,
-    NULL, NULL, NULL, NULL,
-    env_sound_table_spaceship, env_sound_table_palace, env_sound_table_pioneer2, env_sound_table_vr_temple,
-    env_sound_table_vr_temple, env_sound_table_vr_spaceship, env_sound_table_vr_spaceship, env_sound_table_episode2_field,
-    env_sound_table_episode2_field, env_sound_table_episode2_field, env_sound_table_episode2_field, env_sound_table_episode2_field,
-    env_sound_table_seabed, env_sound_table_seabed, NULL, env_sound_table_seabed,
-    NULL, NULL, env_sound_table_episode2_field, env_sound_table_episode2_field,
+    env_sound_table_pioneer2,
+    env_sound_table_forest,
+    env_sound_table_forest,
+    env_sound_table_cave,
+    env_sound_table_cave,
+    env_sound_table_cave,
+    env_sound_table_mine,
+    env_sound_table_mine,
+    env_sound_table_ruins,
+    env_sound_table_ruins,
+    env_sound_table_ruins,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    env_sound_table_spaceship,
+    env_sound_table_palace,
+    env_sound_table_pioneer2,
+    env_sound_table_vr_temple,
+    env_sound_table_vr_temple,
+    env_sound_table_vr_spaceship,
+    env_sound_table_vr_spaceship,
+    env_sound_table_episode2_field,
+    env_sound_table_episode2_field,
+    env_sound_table_episode2_field,
+    env_sound_table_episode2_field,
+    env_sound_table_episode2_field,
+    env_sound_table_seabed,
+    env_sound_table_seabed,
+    NULL,
+    env_sound_table_seabed,
+    NULL,
+    NULL,
+    env_sound_table_episode2_field,
+    env_sound_table_episode2_field,
 };
-
 
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/render/NinjaUtil.h"
@@ -79,10 +114,6 @@ const EnvSoundRow *environment_sound_tables_by_area[AREA_COUNT] = {
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/map/FloorWaveEvents.h"
-
-
-
-
 
 void handle_6x67_trigger_set_event(game_command_header *command) {
     G_FloorEvent_6x67 *pkt = reinterpret_cast<G_FloorEvent_6x67 *>(command);
@@ -119,14 +150,12 @@ TObjEnvSound::TObjEnvSound(TObject *parent, ObjectSetData *set_data) : TObjBase(
     disallow_rendering();
 }
 
-TObjEnvSound::~TObjEnvSound() {
-
-}
+TObjEnvSound::~TObjEnvSound() {}
 
 void TObjEnvSound::run_task() {
     f32 range;
     range = this->radius;
-    if (is_within_camera_distance_sq((f32) (range * range)) && is_sound_enabled(this->sound.cue)) {
+    if (is_within_camera_distance_sq((f32)(range * range)) && is_sound_enabled(this->sound.cue)) {
         switch (this->sound.mode) {
         case 0:
             break;
@@ -140,7 +169,7 @@ void TObjEnvSound::run_task() {
     }
 }
 
-void TObjEnvSound::render() {  }
+void TObjEnvSound::render() {}
 
 void *TObjEnvSound::create(ObjectSetData *set_data) {
     if (is_split_screen_active() == 1) {
@@ -172,9 +201,7 @@ TObjEnvSoundEx::TObjEnvSoundEx(TObject *parent, ObjectSetData *set_data) : TObjB
     disallow_rendering();
 }
 
-TObjEnvSoundEx::~TObjEnvSoundEx() {
-
-}
+TObjEnvSoundEx::~TObjEnvSoundEx() {}
 
 void TObjEnvSoundEx::run_task() {
     if (xz_distance_squared(&camera_ctrl_instance->pos, &position) < range * range) {
@@ -212,7 +239,7 @@ void TObjEnvSoundEx::run_task() {
     }
 }
 
-void TObjEnvSoundEx::render() {  }
+void TObjEnvSoundEx::render() {}
 
 s32 TObjEnvSoundEx::init_sound_params() {
     s32 ok;
@@ -254,9 +281,7 @@ TObjEnvSoundGlobal::TObjEnvSoundGlobal(TObject *parent, ObjectSetData *set_data)
     setup_sound();
 }
 
-TObjEnvSoundGlobal::~TObjEnvSoundGlobal() {
-
-}
+TObjEnvSoundGlobal::~TObjEnvSoundGlobal() {}
 
 void TObjEnvSoundGlobal::run_task() {
     switch (sound.mode) {
@@ -271,7 +296,7 @@ void TObjEnvSoundGlobal::run_task() {
     }
 }
 
-void TObjEnvSoundGlobal::render() {  }
+void TObjEnvSoundGlobal::render() {}
 
 void TObjEnvSoundGlobal::copy_env_sound_row(EnvSoundRow *dst, EnvSoundRow *src) {
     dst->cue = src->cue;
@@ -280,6 +305,7 @@ void TObjEnvSoundGlobal::copy_env_sound_row(EnvSoundRow *dst, EnvSoundRow *src) 
 
 #pragma push
 #pragma opt_common_subs off
+
 s32 TObjEnvSoundGlobal::setup_sound() {
     s32 result;
     const EnvSoundRow *table;
@@ -292,7 +318,7 @@ s32 TObjEnvSoundGlobal::setup_sound() {
         this->sound.cue = -1;
         this->sound.mode = -1;
     }
-    attenuation = (f32) set_params[1];
+    attenuation = (f32)set_params[1];
     if (attenuation < (-127.0f)) {
         attenuation = -127.0f;
     }
@@ -301,4 +327,5 @@ s32 TObjEnvSoundGlobal::setup_sound() {
     }
     return result;
 }
+
 #pragma pop

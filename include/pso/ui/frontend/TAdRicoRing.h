@@ -7,6 +7,7 @@
 struct NJS_OBJECT;
 struct NJS_TEXLIST;
 struct BmlResource;
+
 class TAdRicoRing : public TObject {
 public:
     static BmlResource *resource_bundle;
@@ -32,6 +33,7 @@ public:
     Vec position;
     s32 angles[3];
 };
+
 LAYOUT_ASSERT(TAdRicoRing_size, sizeof(TAdRicoRing) == 0x70);
 LAYOUT_ASSERT(TAdRicoRing_flags_offset, offsetof(TAdRicoRing, flags) == 0x2C);
 LAYOUT_ASSERT(TAdRicoRing_model_offset, offsetof(TAdRicoRing, model) == 0x4C);

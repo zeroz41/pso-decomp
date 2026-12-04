@@ -18,8 +18,8 @@ struct ContactSurfaceFlags {
 // check_surface_exit starts the timer (150 frames) when the player leaves water or sand, and emit_footstep_effect
 // keeps leaving foot stamps while it runs.
 struct ContactSurfaceState : ContactSurfaceFlags {
-    s32 timer;       // -1 when stopped
-    s32 prev_flags;  // the flags of the previous frame, stored by save_prev_flags
+    s32 timer;      // -1 when stopped
+    s32 prev_flags; // the flags of the previous frame, stored by save_prev_flags
 
     ContactSurfaceState();
     ~ContactSurfaceState();

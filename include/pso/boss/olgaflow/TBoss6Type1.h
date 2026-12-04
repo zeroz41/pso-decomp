@@ -14,12 +14,13 @@ class TBoss6PlotFalz;
 struct NJS_MOTION;
 class TParticleCtrl;
 typedef Vec Boss6EffectPoint;
+
 // One of the two part-motion players at 0x444 (render blends prev_motion/prev_frame into
 // motion/frame by blend; the TBoss6Type2MotionTrack twin).
 struct Boss6PartMotion {
     NJS_MOTION *motion;
     f32 frame;
-    f32 speed;  // frames per update
+    f32 speed; // frames per update
     f32 blend;
     f32 blend_step;
     NJS_MOTION *prev_motion;
@@ -28,6 +29,7 @@ struct Boss6PartMotion {
 };
 struct TBoss6GravBall;
 struct TBoss6Kakusan;
+
 struct Boss6Type1MotionState {
     s32 motion_set;
     s32 motion_mode;
@@ -52,16 +54,22 @@ struct Boss6BodySpawnParams;
 
 // A row of TBoss6Type1__motion_set_table: how the main part motion ends and the two motions.
 struct Boss6Type1MotionSet {
-    s32 mode;      // TBoss6Type1::motion_mode
-    s32 next_set;  // the set mode 2 goes on to
-    s32 ids[2];    // BML motion indices of the two part motions
+    s32 mode;     // TBoss6Type1::motion_mode
+    s32 next_set; // the set mode 2 goes on to
+    s32 ids[2];   // BML motion indices of the two part motions
 };
 
 // A row of TBoss6Type1__effect_slot_table: the emitter's effect and the node it follows (-1: position).
-struct Boss6EffectSlotDesc { s32 effect_id; s32 node; };
+struct Boss6EffectSlotDesc {
+    s32 effect_id;
+    s32 node;
+};
 
 // A row of TBoss6Type1__part_position_sources: kind 1 reads node_points, 0 arm_node_positions, at idx.
-struct Boss6PartPositionSource { s32 kind; s32 idx; };
+struct Boss6PartPositionSource {
+    s32 kind;
+    s32 idx;
+};
 
 struct TBoss6Type1 : public TObjEnemy {
     TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params);
@@ -83,57 +91,57 @@ struct TBoss6Type1 : public TObjEnemy {
     void run_task();
     void update_effect_points();
     void update_trail_points();
-    u32 action_state;  // row of boss6_type1_action_table (set_action_state)
-    s32 action_history[32];  // set_action_state shifts the last 32 states in
-    TBoss6PlotFalz *plot_falz;  // the spawn parameters' first word
+    u32 action_state;          // row of boss6_type1_action_table (set_action_state)
+    s32 action_history[32];    // set_action_state shifts the last 32 states in
+    TBoss6PlotFalz *plot_falz; // the spawn parameters' first word
     BmlResource *bml_resource; // BML archive handle passed to get_bml_motion / get_bml_model, name inferred
     TBoss6Zanzo *trail_point_receiver;
     TBoss6Zanzo *effect_point_receiver;
-    u32 frame_counter;  // run_task adds one every update
-    s32 action_duration;  // what action_timer runs to (interpolate_pos_to_target's total)
+    u32 frame_counter;   // run_task adds one every update
+    s32 action_duration; // what action_timer runs to (interpolate_pos_to_target's total)
     s32 action_timer;
-    s32 target_mode;   // OlgaFlowActionMsg::target_mode
-    s32 active_parts;  // the action row's param: 1 turns the first two bodies on, 2 the other five
-    s8 random_factor;  // OlgaFlowActionMsg::random_factor
+    s32 target_mode;  // OlgaFlowActionMsg::target_mode
+    s32 active_parts; // the action row's param: 1 turns the first two bodies on, 2 the other five
+    s8 random_factor; // OlgaFlowActionMsg::random_factor
     u8 pad_41D[0x3];
-    Boss6Point target_position;  // OlgaFlowActionMsg's decoded target
-    Boss6Point pad_42C;  // set to boss6_type1_origin by the constructor
-    s32 is_upside_down;   // 1: the body is pitched 180 degrees (OlgaFlowActionMsg::is_upside_down)
+    Boss6Point target_position; // OlgaFlowActionMsg's decoded target
+    Boss6Point pad_42C;         // set to boss6_type1_origin by the constructor
+    s32 is_upside_down;         // 1: the body is pitched 180 degrees (OlgaFlowActionMsg::is_upside_down)
     Boss6Type1MotionState motion_state;
-    s32 beam_damage;   // base damage of update_beam_attack's hit
-    s32 sweep_damage;  // base damage of the swept-arm hit test
-    s32 laser_damage;  // base damage of check_laser_hits (FLLSR_MV)
-    s32 center_damage;  // base damage of damage_players_in_range
-    s32 scream_threshold;   // is_scream_threshold_reached: damage since the latch that sends SCREAM (target_mode 0)
-    s32 chal_ud_threshold;  // is_chal_ud_threshold_reached: damage since the latch that sends CHAL_UD (send_chal_ud)
-    s32 damage_step;        // check_damage_step_threshold's step (times damage_step_scale)
-    s32 delta_threshold;  // is_delta_threshold_reached compares get_hp_drop_since_latch() with it
-    s32 laser_charge_time;  // FLLSR_MV: frames before the laser fires (act_fllsr_mv adds it to the duration)
+    s32 beam_damage;       // base damage of update_beam_attack's hit
+    s32 sweep_damage;      // base damage of the swept-arm hit test
+    s32 laser_damage;      // base damage of check_laser_hits (FLLSR_MV)
+    s32 center_damage;     // base damage of damage_players_in_range
+    s32 scream_threshold;  // is_scream_threshold_reached: damage since the latch that sends SCREAM (target_mode 0)
+    s32 chal_ud_threshold; // is_chal_ud_threshold_reached: damage since the latch that sends CHAL_UD (send_chal_ud)
+    s32 damage_step;       // check_damage_step_threshold's step (times damage_step_scale)
+    s32 delta_threshold;   // is_delta_threshold_reached compares get_hp_drop_since_latch() with it
+    s32 laser_charge_time; // FLLSR_MV: frames before the laser fires (act_fllsr_mv adds it to the duration)
     s32 laser_fire_time;
-    s32 float_time;  // RND_FLOAT duration (init_attack_timers)
-    s32 low_hp_float_time;  // RND_FLOAT duration once low_hp_flag is set
-    s32 low_hp_flag;  // set_flag_on_threshold sets it once hp_ratio drops below a third
-    s32 latched_hp;  // latch_hp stores hp; get_hp_drop_since_latch returns the damage since
-    f32 damage_step_scale;  // check_damage_step_threshold: damage since the latch vs this * damage_step, then * 1.5
+    s32 float_time;        // RND_FLOAT duration (init_attack_timers)
+    s32 low_hp_float_time; // RND_FLOAT duration once low_hp_flag is set
+    s32 low_hp_flag;       // set_flag_on_threshold sets it once hp_ratio drops below a third
+    s32 latched_hp;        // latch_hp stores hp; get_hp_drop_since_latch returns the damage since
+    f32 damage_step_scale; // check_damage_step_threshold: damage since the latch vs this * damage_step, then * 1.5
     // set_action_state counts these actions (boss6_type1_action_table's names).
-    s32 chal_ud_count;       // CHAL_UD
-    s32 center_trip_count;   // GOTO_CENTOP and GOTO_CENBTM
-    s32 centop_count;        // GOTO_CENTOP
-    s32 cenbtm_count;        // GOTO_CENBTM
+    s32 chal_ud_count;     // CHAL_UD
+    s32 center_trip_count; // GOTO_CENTOP and GOTO_CENBTM
+    s32 centop_count;      // GOTO_CENTOP
+    s32 cenbtm_count;      // GOTO_CENBTM
     Vec prev_effect_point; // effect_points[1] of the previous frame, name inferred
-    f32 hit_flash;  // run_hit_reaction sets 1, run_task fades it out over 15 updates
-    f32 hp_ratio;   // hp / referenceHp, run_task
-    f32 laser_scale;  // grows to 1 while the FLLSR_MV laser fires; scales the beam drawn at node_points[7]
-    s32 timer_limit;    // is_timer_expired: 0 or less never runs
-    s32 timer_elapsed;  // counts up to timer_limit
-    f32 sway_offset;    // update_sway eases it toward its target
+    f32 hit_flash;         // run_hit_reaction sets 1, run_task fades it out over 15 updates
+    f32 hp_ratio;          // hp / referenceHp, run_task
+    f32 laser_scale;       // grows to 1 while the FLLSR_MV laser fires; scales the beam drawn at node_points[7]
+    s32 timer_limit;       // is_timer_expired: 0 or less never runs
+    s32 timer_elapsed;     // counts up to timer_limit
+    f32 sway_offset;       // update_sway eases it toward its target
     s32 sway_phase;
     s32 sway_speed;
     s32 sway_delay;
-    TParticleCtrl *effect_slots[4];  // TBoss6Type1__effect_slot_table's emitters
-    s32 laser_frames;  // count_laser_frame adds one per update while the laser is drawn, name inferred
+    TParticleCtrl *effect_slots[4]; // TBoss6Type1__effect_slot_table's emitters
+    s32 laser_frames;               // count_laser_frame adds one per update while the laser is drawn, name inferred
     TParticleCtrl *slot_particles[24];
-    Vec last_beam_point;  // update_beam_attack measures from it every other update, name inferred
+    Vec last_beam_point; // update_beam_attack measures from it every other update, name inferred
     // The capture lists end after 11 body positions and 7 arm positions.
     Vec node_points[11];
     Vec arm_node_positions[7];
@@ -281,10 +289,10 @@ struct TBoss6Type1 : public TObjEnemy {
     void fire_kakusan_shots();
     // Spreads the mines on rings around node 0 in a shuffled order (inferred: the mine attack).
     void spawn_mines();
-    s32 is_raised() const;  // position.y > 100
-    s32 is_near_center();   // XZ distance from the centre < 230
-    s32 is_high();          // position.y > 140
-    s32 is_low();           // position.y < 40
+    s32 is_raised() const; // position.y > 100
+    s32 is_near_center();  // XZ distance from the centre < 230
+    s32 is_high();         // position.y > 140
+    s32 is_low();          // position.y < 40
     // Counts timer_elapsed up while a timer_limit is set (is_timer_expired reads it).
     void tick_timer();
     void fire_at_all_players(f32 dy);
@@ -323,30 +331,33 @@ struct TBoss6Type1 : public TObjEnemy {
 // update and idle while the Plot Falz is idle.
 struct TBoss6Type1Action {
     const char *name;
-    s32 anim;   // the motion set (set_motion_set)
-    s32 param;  // TBoss6Type1::active_parts
+    s32 anim;  // the motion set (set_motion_set)
+    s32 param; // TBoss6Type1::active_parts
     void (TBoss6Type1::*act)();
     void (TBoss6Type1::*idle)();
     void (TBoss6Type1::*update)();
 };
+
 extern TBoss6Type1Action boss6_type1_action_table[41];
 
 // Scene archive ids of the two Olga Flow body part models.
 extern s32 boss6_type1_part_model_ids[];
 
-
 // Defined in TBoss6Type1.cpp's .rodata; init_effect_slot_1 reads it too.
 extern const Vec boss6_type1_base_position;
 
-LAYOUT_ASSERT(Boss6EffectPoint_size, (sizeof(Boss6EffectPoint)==0xC));
-LAYOUT_ASSERT(TBoss6Type1_receiver_offset, (offsetof(TBoss6Type1,effect_point_receiver)==0x404));
-LAYOUT_ASSERT(TBoss6Type1_points_offset, (offsetof(TBoss6Type1,arm_node_positions) + 5 * sizeof(Vec) == 0x638));
-LAYOUT_ASSERT(TBoss6Type1_trail_receiver_offset, (offsetof(TBoss6Type1,trail_point_receiver)==0x400));
-LAYOUT_ASSERT(TBoss6Type1_map_csn_offset, (offsetof(TBoss6Type1,map_csn)==0x680));
+LAYOUT_ASSERT(Boss6EffectPoint_size, (sizeof(Boss6EffectPoint) == 0xC));
+LAYOUT_ASSERT(TBoss6Type1_receiver_offset, (offsetof(TBoss6Type1, effect_point_receiver) == 0x404));
+LAYOUT_ASSERT(TBoss6Type1_points_offset, (offsetof(TBoss6Type1, arm_node_positions) + 5 * sizeof(Vec) == 0x638));
+LAYOUT_ASSERT(TBoss6Type1_trail_receiver_offset, (offsetof(TBoss6Type1, trail_point_receiver) == 0x400));
+LAYOUT_ASSERT(TBoss6Type1_map_csn_offset, (offsetof(TBoss6Type1, map_csn) == 0x680));
 LAYOUT_ASSERT(TBoss6Type1_target_position_offset, offsetof(TBoss6Type1, target_position) == 0x420);
 LAYOUT_ASSERT(TBoss6Type1_node_points_offset, offsetof(TBoss6Type1, node_points) == 0x578);
 LAYOUT_ASSERT(TBoss6Type1_arm_node_positions_offset, offsetof(TBoss6Type1, arm_node_positions) == 0x5FC);
+
 // The two motions and frames draw_model_blend_motion blends.
-struct ByteBlock_C_boss6_1 { u8 bytes[12]; };
+struct ByteBlock_C_boss6_1 {
+    u8 bytes[12];
+};
 
 #endif

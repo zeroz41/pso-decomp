@@ -20,7 +20,7 @@ public:
     // TItemWeaponSRankBlade's text.
     virtual void start_attack_effect();
 
-    s32 kind;  // get_item_index()
+    s32 kind; // get_item_index()
 };
 
 #endif

@@ -15,5 +15,4 @@ struct TPlyPtclObjectRightHand : public TPlyFollowParticleCtrl {
 
 LAYOUT_ASSERT(TPlyPtclObjectRightHand_size, sizeof(TPlyPtclObjectRightHand) == 0xB0);
 
-
 #endif

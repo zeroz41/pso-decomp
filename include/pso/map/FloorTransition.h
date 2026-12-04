@@ -10,6 +10,7 @@ struct NJS_SPRITE;
 void draw_screen_sprite(NJS_SPRITE *sprite, s32 frame_index, s32 flags, f32 depth);
 // Returns the area initializer's result.
 s32 load_area_scene_and_init(FloorTransition *transition);
+
 // --- end of free functions
 
 struct TLobbyScreenQuad {

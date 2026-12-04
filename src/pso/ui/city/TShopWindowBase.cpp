@@ -22,9 +22,7 @@ TShopWindowBase::TShopWindowBase(TObject *parent) : TObject(parent) {
     player = NULL;
 }
 
-TShopWindowBase::~TShopWindowBase() {
-
-}
+TShopWindowBase::~TShopWindowBase() {}
 
 void TShopWindowBase::run_task() {
     if (TLobby::connection_lost == 0) {
@@ -70,4 +68,4 @@ f32 TShopWindowBase::get_scale() {
     return 1.0f;
 }
 
-void TShopWindowBase::update_state() {  }
+void TShopWindowBase::update_state() {}

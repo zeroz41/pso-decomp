@@ -66,10 +66,9 @@ struct TBoss3VoloptP01 : public TObjEnemyCustom {
     s32 pulse_angle;
     TObjVoloptShutter *shutter;
     TargetCursorList targets;
-    static BmlResource * resource_bundle;
-    static TBreakUpMdlData * breakup_model;
+    static BmlResource *resource_bundle;
+    static TBreakUpMdlData *breakup_model;
 };
-
 
 LAYOUT_ASSERT(TBoss3VoloptP01_size, sizeof(TBoss3VoloptP01) == 0x418);
 

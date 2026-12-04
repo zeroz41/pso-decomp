@@ -25,8 +25,11 @@ TItemMoney::TItemMoney(TObject *parent, TItemData *data) : TItem(parent, (u8 *)d
         amount = max;
     }
 }
+
 #pragma pop
 
 TItemMoney::~TItemMoney() {}
 
-void TItemMoney::write_item_data(TItemData *data) { data->data2.data_u32 = amount; }
+void TItemMoney::write_item_data(TItemData *data) {
+    data->data2.data_u32 = amount;
+}

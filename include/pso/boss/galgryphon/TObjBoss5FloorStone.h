@@ -14,6 +14,7 @@ public:
     virtual ~TObjBoss5FloorStone();
     virtual void run_task();
     virtual void render();
+
 public:
     static void *create();
     void trigger_switches_in_range(const Vec *pos, const DragonAttackParams *params);

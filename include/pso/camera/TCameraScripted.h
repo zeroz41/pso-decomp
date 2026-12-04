@@ -80,6 +80,7 @@ public:
     CameraBankFile *bank_file;
     CameraPlayback playback;
 };
+
 LAYOUT_ASSERT(TCameraScripted_size, sizeof(TCameraScripted) == 0xA4);
 LAYOUT_ASSERT(TCameraScripted_position_origin, offsetof(TCameraScripted, position_origin) == 0x6C);
 LAYOUT_ASSERT(TCameraScripted_playback, offsetof(TCameraScripted, playback) == 0x98);

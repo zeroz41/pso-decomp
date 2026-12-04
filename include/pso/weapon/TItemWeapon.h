@@ -14,7 +14,10 @@ class TItemEffectWeapon;
 class TObjChara;
 struct TObjPlayer;
 
-struct WeaponMotionRecord { u32 unknown; u32 frame_count; };
+struct WeaponMotionRecord {
+    u32 unknown;
+    u32 frame_count;
+};
 
 struct TItemWeapon;
 
@@ -128,54 +131,54 @@ struct TItemWeapon : public TItemEquipBase {
     void sample_dual_muzzles(Vec *primary, Vec *secondary);
 
     TItemEffectWeapon *trails[4];
-    s8 trail_start_joints[4];      // set_weapon_trail_joints
+    s8 trail_start_joints[4]; // set_weapon_trail_joints
     s8 trail_end_joints[4];
-    u8 attributes[6];              // the item's three attribute pairs
+    u8 attributes[6]; // the item's three attribute pairs
     u8 pad_1aa[0x1AC - 0x1AA];
-    Vec held_position;             // the owner's joint 0x30, where get_center puts it
+    Vec held_position; // the owner's joint 0x30, where get_center puts it
     u32 weapon_flags;
     s32 technique_roll;
     s32 previous_technique_roll;
     s32 technique_roll_range;
-    f32 photon_phase;              // 0..1, advance_weapon_photon_phase
-    s16 color_node;                // WeaponParams::color_node, -1 without a photon colour
-    s16 gun_point_joint;           // get_gun_point
+    f32 photon_phase;    // 0..1, advance_weapon_photon_phase
+    s16 color_node;      // WeaponParams::color_node, -1 without a photon colour
+    s16 gun_point_joint; // get_gun_point
     u8 pad_1d0[0x1D1 - 0x1D0];
     u8 grind;
     u8 special_selector;
-    u8 motion_type;                // get_motion_type
+    u8 motion_type; // get_motion_type
     s32 stage;
     f32 motion_frame;
-    WeaponParams *parameters;      // the weapon's item parameter record
+    WeaponParams *parameters; // the weapon's item parameter record
     // The technique boosts it gives (register_technique_boosts).
     const TechniqueBoostParam *technique_boosts;
-    f32 shot_speed;                // distance a shot covers per frame
-    s16 photon_color_id;           // get_photon_color_record, -1 for none
+    f32 shot_speed;      // distance a shot covers per frame
+    s16 photon_color_id; // get_photon_color_record, -1 for none
     u8 pad_1ea[0x1EC - 0x1EA];
-    WeaponImpactCallback impact_callback;  // when a shot hits a wall (spawn_land_hit_effect)
-    WeaponShotCallback shot_callback;   // draws the shot (create_gun_shot)
-    WeaponHitCallback hit_callback;     // deliver_hit, on the target hit
+    WeaponImpactCallback impact_callback; // when a shot hits a wall (spawn_land_hit_effect)
+    WeaponShotCallback shot_callback;     // draws the shot (create_gun_shot)
+    WeaponHitCallback hit_callback;       // deliver_hit, on the target hit
 };
 
-LAYOUT_ASSERT(WeaponTrailsOffset, offsetof(TItemWeapon,trails)==0x18C);
-LAYOUT_ASSERT(WeaponTechniqueRollOffset, offsetof(TItemWeapon,technique_roll)==0x1BC);
-LAYOUT_ASSERT(WeaponPreviousTechniqueRollOffset, offsetof(TItemWeapon,previous_technique_roll)==0x1C0);
-LAYOUT_ASSERT(WeaponTechniqueRollRangeOffset, offsetof(TItemWeapon,technique_roll_range)==0x1C4);
-LAYOUT_ASSERT(WeaponSpecialSelectorOffset, offsetof(TItemWeapon,special_selector)==0x1D2);
-LAYOUT_ASSERT(WeaponAttributesOffset, offsetof(TItemWeapon,attributes)==0x1A4);
-LAYOUT_ASSERT(WeaponGrindOffset, offsetof(TItemWeapon,grind)==0x1D1);
-LAYOUT_ASSERT(WeaponStageOffset, offsetof(TItemWeapon,stage)==0x1D4);
-LAYOUT_ASSERT(WeaponFrameOffset, offsetof(TItemWeapon,motion_frame)==0x1D8);
-LAYOUT_ASSERT(WeaponTechniqueBoostsOffset, offsetof(TItemWeapon,technique_boosts)==0x1E0);
-LAYOUT_ASSERT(WeaponPhotonPhaseOffset, offsetof(TItemWeapon,photon_phase)==0x1C8);
-LAYOUT_ASSERT(WeaponPhotonColorOffset, offsetof(TItemWeapon,photon_color_id)==0x1E8);
-LAYOUT_ASSERT(WeaponParamsSpecialOffset, offsetof(WeaponParams,special)==0x18);
-LAYOUT_ASSERT(WeaponFlagsOffset, offsetof(TItemWeapon,weapon_flags)==0x1B8);
-LAYOUT_ASSERT(WeaponShotSpeedOffset, offsetof(TItemWeapon,shot_speed)==0x1E4);
-LAYOUT_ASSERT(WeaponShotCallbackOffset, offsetof(TItemWeapon,shot_callback)==0x1F0);
-LAYOUT_ASSERT(WeaponGunPointOffset, offsetof(TItemWeapon,gun_point_joint)==0x1CE);
-LAYOUT_ASSERT(WeaponHitCallbackOffset, offsetof(TItemWeapon,hit_callback)==0x1F4);
-LAYOUT_ASSERT(WeaponBaseSize, sizeof(TItemWeapon)==0x1F8);
+LAYOUT_ASSERT(WeaponTrailsOffset, offsetof(TItemWeapon, trails) == 0x18C);
+LAYOUT_ASSERT(WeaponTechniqueRollOffset, offsetof(TItemWeapon, technique_roll) == 0x1BC);
+LAYOUT_ASSERT(WeaponPreviousTechniqueRollOffset, offsetof(TItemWeapon, previous_technique_roll) == 0x1C0);
+LAYOUT_ASSERT(WeaponTechniqueRollRangeOffset, offsetof(TItemWeapon, technique_roll_range) == 0x1C4);
+LAYOUT_ASSERT(WeaponSpecialSelectorOffset, offsetof(TItemWeapon, special_selector) == 0x1D2);
+LAYOUT_ASSERT(WeaponAttributesOffset, offsetof(TItemWeapon, attributes) == 0x1A4);
+LAYOUT_ASSERT(WeaponGrindOffset, offsetof(TItemWeapon, grind) == 0x1D1);
+LAYOUT_ASSERT(WeaponStageOffset, offsetof(TItemWeapon, stage) == 0x1D4);
+LAYOUT_ASSERT(WeaponFrameOffset, offsetof(TItemWeapon, motion_frame) == 0x1D8);
+LAYOUT_ASSERT(WeaponTechniqueBoostsOffset, offsetof(TItemWeapon, technique_boosts) == 0x1E0);
+LAYOUT_ASSERT(WeaponPhotonPhaseOffset, offsetof(TItemWeapon, photon_phase) == 0x1C8);
+LAYOUT_ASSERT(WeaponPhotonColorOffset, offsetof(TItemWeapon, photon_color_id) == 0x1E8);
+LAYOUT_ASSERT(WeaponParamsSpecialOffset, offsetof(WeaponParams, special) == 0x18);
+LAYOUT_ASSERT(WeaponFlagsOffset, offsetof(TItemWeapon, weapon_flags) == 0x1B8);
+LAYOUT_ASSERT(WeaponShotSpeedOffset, offsetof(TItemWeapon, shot_speed) == 0x1E4);
+LAYOUT_ASSERT(WeaponShotCallbackOffset, offsetof(TItemWeapon, shot_callback) == 0x1F0);
+LAYOUT_ASSERT(WeaponGunPointOffset, offsetof(TItemWeapon, gun_point_joint) == 0x1CE);
+LAYOUT_ASSERT(WeaponHitCallbackOffset, offsetof(TItemWeapon, hit_callback) == 0x1F4);
+LAYOUT_ASSERT(WeaponBaseSize, sizeof(TItemWeapon) == 0x1F8);
 // CodeWarrior: get_weapon_color with its result buffer, for the callers that pass its temporary to copy_argb.
 #ifdef __MWERKS__
 extern "C" void get_weapon_color__11TItemWeaponFv(NJS_ARGB *color, TItemWeapon *weapon);
@@ -192,7 +195,10 @@ void reset_model_node_counter(void);
 int get_model_node_counter(void);
 
 // An S-rank weapon's model id for each of its motion types.
-struct SRankModelIds { u8 models[15]; };
+struct SRankModelIds {
+    u8 models[15];
+};
+
 extern const SRankModelIds srank_weapon_model_ids;
 // The direction and colour of the light a weapon casts.
 extern Vec weapon_light_direction;

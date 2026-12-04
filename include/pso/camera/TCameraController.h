@@ -35,8 +35,8 @@ public:
     virtual void run_task();
     u16 get_actor_id();
 
-    TObjPlayer *actor;  // set_target; looked up again by actor_id
-    u16 actor_id;       // get_entity_id(actor)
+    TObjPlayer *actor; // set_target; looked up again by actor_id
+    u16 actor_id;      // get_entity_id(actor)
     s32 state;
     s32 pad_28;
     s32 pitch;
@@ -45,10 +45,10 @@ public:
     s32 flags; // FLAG_*
     Vec position;
     Vec target;
-    s32 fov;  // copied to TCameraCtrl::fov
-    f32 eye_rate;  // copied to TCameraCtrl::eye_rate
-    f32 at_rate;   // copied to TCameraCtrl::at_rate
-    Vec obstruction_point;  // predict_obstruction: where the line to the actor is blocked
+    s32 fov;               // copied to TCameraCtrl::fov
+    f32 eye_rate;          // copied to TCameraCtrl::eye_rate
+    f32 at_rate;           // copied to TCameraCtrl::at_rate
+    Vec obstruction_point; // predict_obstruction: where the line to the actor is blocked
 };
 
 LAYOUT_ASSERT(TCameraController_size, sizeof(TCameraController) == 0x6C);
@@ -58,8 +58,8 @@ LAYOUT_ASSERT(TCameraController_size, sizeof(TCameraController) == 0x6C);
 struct FollowCameraInitPose {
     Vec pos;
     Vec target;
-    s32 fov;        // ANGLE_DEGREES(75) by default
-    f32 near_clip;  // set_clip_planes clamps both to [-65535, -1]
+    s32 fov;       // ANGLE_DEGREES(75) by default
+    f32 near_clip; // set_clip_planes clamps both to [-65535, -1]
     f32 far_clip;
 };
 

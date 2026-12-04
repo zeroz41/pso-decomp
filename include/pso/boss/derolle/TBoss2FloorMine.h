@@ -11,6 +11,7 @@ public:
     virtual void state_armed(s32 reason);
     virtual void update_body_colliders();
 };
+
 LAYOUT_ASSERT(TBoss2FloorMine_size, sizeof(TBoss2FloorMine) == 0x3F0);
 
 #endif

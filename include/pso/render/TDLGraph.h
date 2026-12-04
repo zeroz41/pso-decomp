@@ -36,15 +36,15 @@ struct TDLGraph : public TObject {
     static const char *class_name;
     static TDLGraph *graph_object;
 
-    f32 m_progress;     // 0.0 to 1.0
-    u32 m_flags;        // bit 0 draws the time left, bit 1 the percentage
-    s32 m_frame;        // frames rendered
-    s32 m_eta_state;    // -1 until the first estimate of 10 s or more, 1 while shown, 0 never
-    s32 m_eta;          // frames left, counted down while drawn
-    s32 m_eta_frame;    // m_frame when m_eta was last set
-    u32 m_fill_color;   // bar fill, pulsing
-    u32 m_empty_color;  // rest of the bar, pulsing
-    s32 m_pulse;        // colour pulse phase
+    f32 m_progress;    // 0.0 to 1.0
+    u32 m_flags;       // bit 0 draws the time left, bit 1 the percentage
+    s32 m_frame;       // frames rendered
+    s32 m_eta_state;   // -1 until the first estimate of 10 s or more, 1 while shown, 0 never
+    s32 m_eta;         // frames left, counted down while drawn
+    s32 m_eta_frame;   // m_frame when m_eta was last set
+    u32 m_fill_color;  // bar fill, pulsing
+    u32 m_empty_color; // rest of the bar, pulsing
+    s32 m_pulse;       // colour pulse phase
     s32 m_sample_count;
     TDLGraphSample m_samples[4]; // newest first
 };

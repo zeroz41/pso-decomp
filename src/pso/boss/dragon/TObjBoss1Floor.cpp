@@ -58,7 +58,7 @@ void TObjBoss1MokoHill_Solo::render() {
 void TObjBoss1Floor::load_resources() {}
 
 void TObjBoss1Floor::create_instance() {
-    void* obj = new TObjBoss1Floor((TObject *)tl_02);
+    void *obj = new TObjBoss1Floor((TObject *)tl_02);
 }
 
 void TObjBoss1Floor::free_resources() {}
@@ -129,7 +129,23 @@ void TObjBoss1Floor::render() {
         model_render_flags = saved_model_render_flags;
     }
 }
-void init_bosses() { load_dragon_ground_assets(); TObjBoss1Floor::load_resources(); clear_boss1_crater_instances(); TObjBoss1Rock::load_resources(); TObjBoss1MokoHill_SoloM::load_resources(); }
-void create_boss1_floor() { TObjBoss1Floor::create_instance(); }
 
-void update_boss1_objects() { TObjBoss1MokoHill_SoloM::free_resources(); TObjBoss1Rock::free_resources(); TObjBoss1Crater::free_resources(); TObjBoss1Floor::free_resources(); free_dragon_ground_assets(); }
+void init_bosses() {
+    load_dragon_ground_assets();
+    TObjBoss1Floor::load_resources();
+    clear_boss1_crater_instances();
+    TObjBoss1Rock::load_resources();
+    TObjBoss1MokoHill_SoloM::load_resources();
+}
+
+void create_boss1_floor() {
+    TObjBoss1Floor::create_instance();
+}
+
+void update_boss1_objects() {
+    TObjBoss1MokoHill_SoloM::free_resources();
+    TObjBoss1Rock::free_resources();
+    TObjBoss1Crater::free_resources();
+    TObjBoss1Floor::free_resources();
+    free_dragon_ground_assets();
+}

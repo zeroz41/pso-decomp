@@ -17,17 +17,17 @@ struct TBoss5GryphonShockWave : public TObject {
     virtual ~TBoss5GryphonShockWave();
     virtual void render();
     virtual void run_task();
-    static void release_particle_table();  // TBoss5Gryphon::cleanup's counterpart, empty
+    static void release_particle_table(); // TBoss5Gryphon::cleanup's counterpart, empty
     static void select_particle_table();  // load_boss5_gryphon_resources picks the particle ids
 
-    s32 state;  // 0 start, 1 travelling, 2 burst, 3 done
+    s32 state; // 0 start, 1 travelling, 2 burst, 3 done
     s32 frame;
-    s32 duration;  // frames to reach the target, at least 30
-    u16 target_client_id;  // handed on to the tornado
-    Vec position;  // on path at frame / duration
+    s32 duration;         // frames to reach the target, at least 30
+    u16 target_client_id; // handed on to the tornado
+    Vec position;         // on path at frame / duration
     TBoss5Gryphon *owner;
     TParticleCtrl *trail;
-    CurvePathPoint path[3];  // origin, origin + velocity, target at floor height
+    CurvePathPoint path[3]; // origin, origin + velocity, target at floor height
 };
 
 LAYOUT_ASSERT(TBoss5GryphonShockWave_size, sizeof(TBoss5GryphonShockWave) == 0x70);

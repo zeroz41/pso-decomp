@@ -20,5 +20,4 @@ struct TObjContainerEnemy : public TObjContainerBase {
 
 LAYOUT_ASSERT(TObjContainerEnemy_size, sizeof(TObjContainerEnemy) == 0x368);
 
-
 #endif

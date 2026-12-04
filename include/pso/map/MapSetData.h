@@ -15,7 +15,7 @@ struct ChallengeRandomEvent;
 // chunk list ends at a chunk of type 0.
 struct QuestChunkHeader {
     s32 type;
-    s32 size;  // whole chunk, header included
+    s32 size; // whole chunk, header included
     s32 id;
     s32 data_size;
     void bswap();
@@ -81,19 +81,36 @@ struct AppendRecord {
 };
 
 // slot_index indexes lobby_random_slot_id_table, record_key is the lookup_item_data_record key.
-struct PickWeightedEntryEntry { u8 slot_index; u8 record_key; u8 weight; u8 pad; };
+struct PickWeightedEntryEntry {
+    u8 slot_index;
+    u8 record_key;
+    u8 weight;
+    u8 pad;
+};
 
-struct TLobbyHdr2 { s32 table; s32 data; s32 count; };
+struct TLobbyHdr2 {
+    s32 table;
+    s32 data;
+    s32 count;
+};
 
-struct EventShuffleTableIndexEntry { s16 id; s16 count; s32 offset; };
+struct EventShuffleTableIndexEntry {
+    s16 id;
+    s16 count;
+    s32 offset;
+};
 
 // Gives each EnemySetRecord row of a set-file buffer its actor id and set index, reserving the ids of
 // its child enemies as well.
 void reserve_enemy_set_actor_ids(u8 *source, s32 count, s32 floor);
 
-struct LoadEnemySetFileName { char s[32]; };
+struct LoadEnemySetFileName {
+    char s[32];
+};
 
-struct LoadObjectSetFileName { char s[32]; };
+struct LoadObjectSetFileName {
+    char s[32];
+};
 
 s32 load_enemy_set_file(s32 idx, const char *filename);
 void load_map_set_data(s32 idx, const char *filename);

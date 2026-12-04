@@ -78,16 +78,15 @@ NJS_OBJECT *gyaranzo_resource_ptrs[13];
 
 EnemyTargetCandidate TObjGyaranzoMissile_target_slots[4];
 
-
 const char *bm_ene_gyaranzo_model_names[8] = {
     "me4_y_hahen01.nj", "me4_y_hahen02.nj", "me4_y_hahen03.nj", "me4_y_me4.nj",
-    "me4_y_me4p.nj", "me4_y_mine.nj", "me4_y_missile.nj", NULL,
+    "me4_y_me4p.nj",    "me4_y_mine.nj",    "me4_y_missile.nj", NULL,
 };
 
 const char *bm_ene_gyaranzo_motion_names[9] = {
-    "attack_me4_y_me4.njm", "damage01_me4_y_me4.njm", "damage02_me4_y_me4.njm", "deth_me4_y_me4.njm",
-    "wait_me4_y_me4.njm", "walk01_me4_y_me4.njm", "walk02_me4_y_me4.njm", "walk03_me4_y_me4.njm",
-    NULL,
+    "attack_me4_y_me4.njm", "damage01_me4_y_me4.njm", "damage02_me4_y_me4.njm",
+    "deth_me4_y_me4.njm",   "wait_me4_y_me4.njm",     "walk01_me4_y_me4.njm",
+    "walk02_me4_y_me4.njm", "walk03_me4_y_me4.njm",   NULL,
 };
 
 BmlResourceDescriptor bm_ene_gyaranzo_resource_descriptor = {
@@ -97,28 +96,26 @@ BmlResourceDescriptor bm_ene_gyaranzo_resource_descriptor = {
 const char *gyaranzo_class_name = "TObjEneGyaranzo";
 
 TObjMotionAction gyaranzo_action_table[8] = {
-    {MOTION_MODE_CHAIN, 0, 4, 0.7f, 0},
-    {MOTION_MODE_CHAIN, 5, 5, 0.7f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 0, 1.0f, 0x4},
-    {MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8},
-    {MOTION_MODE_ONCE, 4, 3, 1.0f, 0x10},
-    {MOTION_MODE_LOOP, 5, 6, 0.7f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 7, 0.8f, 0x1},
-    {MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x8},
+    { MOTION_MODE_CHAIN, 0, 4, 0.7f, 0 },   { MOTION_MODE_CHAIN, 5, 5, 0.7f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 0, 1.0f, 0x4 }, { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0x8 },
+    { MOTION_MODE_ONCE, 4, 3, 1.0f, 0x10 }, { MOTION_MODE_LOOP, 5, 6, 0.7f, 0x1 },
+    { MOTION_MODE_CHAIN, 0, 7, 0.8f, 0x1 }, { MOTION_MODE_CHAIN, 0, 1, 1.0f, 0x8 },
 };
 
 EnemyMoveParams gyaranzo_move_params = {
-    150.0f, 0.5555555f, 0x400, {0x1E0000, 0, 1, 0},
+    150.0f,
+    0.5555555f,
+    0x400,
+    { 0x1E0000, 0, 1, 0 },
 };
 
 CollisionBody gyaranzo_collision_bodies[1] = {
-    {{0.0f, 18.0f, 0.0f}, 18.0f, 0.0f, 0, 0x8003, {0.0f, 0.0f, 0.0f}, 0.0f},
+    { { 0.0f, 18.0f, 0.0f }, 18.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
 // Node indices of the me4 model: the first 13 are the parts that break off.
 s16 gyaranzo_resource_index_table[22] = {
-    6, 7, 10, 11, 12, 15, 14, 9, 8, 37, 33,
-    54, 44, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+    6, 7, 10, 11, 12, 15, 14, 9, 8, 37, 33, 54, 44, 16, 17, 18, 19, 20, 21, 22, 23, 24,
 };
 
 // The order in which the parts break off (break_off_parts, hide_broken_parts).
@@ -204,26 +201,31 @@ TObjEneGyaranzo::~TObjEneGyaranzo() {
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjEneGyaranzo::load_resources() {
     s32 i;
 
     if (TObjEneDD::check_v2_mode()) {
-        gyaranzo_bml_resource = load_enemy_bml_resource_named(&bm_ene_gyaranzo_resource_descriptor, "bm_ene_gyaranzo_a.bml");
+        gyaranzo_bml_resource =
+            load_enemy_bml_resource_named(&bm_ene_gyaranzo_resource_descriptor, "bm_ene_gyaranzo_a.bml");
     } else {
         gyaranzo_bml_resource = new BmlResource(5, &bm_ene_gyaranzo_resource_descriptor, 0, 0, NULL);
     }
     for (i = 0; i < ARRAY_COUNT(gyaranzo_model_resources); i++) {
-        gyaranzo_model_resources[i] = find_model_node(gyaranzo_bml_resource->models[3].model, gyaranzo_resource_index_table[i]);
+        gyaranzo_model_resources[i] =
+            find_model_node(gyaranzo_bml_resource->models[3].model, gyaranzo_resource_index_table[i]);
     }
     for (i = 0; i < ARRAY_COUNT(gyaranzo_resource_ptrs); i++) {
-        gyaranzo_resource_ptrs[i] = find_model_node(gyaranzo_bml_resource->models[4].model, gyaranzo_resource_index_table[i]);
+        gyaranzo_resource_ptrs[i] =
+            find_model_node(gyaranzo_bml_resource->models[4].model, gyaranzo_resource_index_table[i]);
     }
     for (i = 0; i < ARRAY_COUNT(gyaranzo_resource_ptrs); i++) {
         gyaranzo_resource_ptrs[i]->sibling = NULL;
     }
     gyaranzo_broken_node25 = find_model_node(gyaranzo_bml_resource->models[3].model, 25);
     gyaranzo_broken_node13 = find_model_node(gyaranzo_bml_resource->models[3].model, 13);
-    gyaranzo_breakup_model_obj = new TBreakUpMdlData(gyaranzo_bml_resource->models[3].model, get_bml_motion(gyaranzo_bml_resource, 3), 54.0f);
+    gyaranzo_breakup_model_obj =
+        new TBreakUpMdlData(gyaranzo_bml_resource->models[3].model, get_bml_motion(gyaranzo_bml_resource, 3), 54.0f);
     gyaranzo_boss_stats_handle = register_boss(29);
     gyaranzo_boss_stats_ptr_b = dispatch_shared_handler_b(29);
     gyaranzo_object_handle = register_object(29);
@@ -231,10 +233,13 @@ void TObjEneGyaranzo::load_resources() {
     {
         NpcAnimationBinding pos = { NULL, gyaranzo_action_table, 0, 1, 8 };
         pos.motions = gyaranzo_bml_resource->motions;
-        TObjNpcEnemy::register_animated_chunk(0x20, gyaranzo_bml_resource->models[3].model, gyaranzo_bml_resource->models[3].texlist, &pos, 18.0f, 0.0f);
-        TObjNpcEnemy::register_animated_chunk(0x21, gyaranzo_bml_resource->models[4].model, gyaranzo_bml_resource->models[3].texlist, &pos, 18.0f, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0x20, gyaranzo_bml_resource->models[3].model,
+                                              gyaranzo_bml_resource->models[3].texlist, &pos, 18.0f, 0.0f);
+        TObjNpcEnemy::register_animated_chunk(0x21, gyaranzo_bml_resource->models[4].model,
+                                              gyaranzo_bml_resource->models[3].texlist, &pos, 18.0f, 0.0f);
     }
 }
+
 #pragma pop
 
 void TObjEneGyaranzo::free_static_instances() {
@@ -347,8 +352,7 @@ void TObjEneGyaranzo::update_target_selection() {
                     }
                     break;
                 }
-            } else if (is_actor_cadence_frame(30) &&
-                       xz_distance_squared(&position, &home_position) > 100.0f) {
+            } else if (is_actor_cadence_frame(30) && xz_distance_squared(&position, &home_position) > 100.0f) {
                 update_if_active(8);
             }
         }
@@ -368,6 +372,7 @@ void TObjEneGyaranzo::update_target_selection() {
 }
 
 #pragma push
+
 void TObjEneGyaranzo::render() {
     s32 detail;
     RenderFadeState *fade;
@@ -420,16 +425,17 @@ void TObjEneGyaranzo::render() {
             restore_scene_lighting();
             end_effect_render();
             if (!(actorFlags & 0x800) && (draw_shadow != 0)) {
-                Vec shadow_scale = {3.0f, 3.0f, 3.0f};
+                Vec shadow_scale = { 3.0f, 3.0f, 3.0f };
                 TObjEnemy::draw_ground_shadow(&shadow_scale, 0);
             }
             fade->clear_flag_and_notify();
         }
     }
 }
+
 #pragma pop
 
-void TObjEneGyaranzo::run_demo_task() {  }
+void TObjEneGyaranzo::run_demo_task() {}
 
 void TObjEneGyaranzo::update_chase_target() {
     Vec node;
@@ -575,8 +581,8 @@ void TObjEneGyaranzo::update_death_breakup() {
         advance_animation();
         timer--;
         if (timer < 0) {
-            create_breakup_mdl(gyaranzo_breakup_model_obj, &gyaranzo_death_breakup_params,
-                               texlist, &body_center, rotation.y);
+            create_breakup_mdl(gyaranzo_breakup_model_obj, &gyaranzo_death_breakup_params, texlist, &body_center,
+                               rotation.y);
             send_entity_set_flags();
             trigger_dell_biter_events(&body_center);
             play_sound_effect(remap_sound_for_area(0x4003AD10), &position, 0, 0);
@@ -661,7 +667,7 @@ void TObjEneGyaranzo::spawn_missile() {
     s32 spin;
     render_anim_model_at_pos();
     this->get_anim_node_position(24, &launch_position);
-    spin = (s32) (DEGREES_TO_ANGLE * __fmsubs(240.0f, random_ratio(), 120.0f));
+    spin = (s32)(DEGREES_TO_ANGLE * __fmsubs(240.0f, random_ratio(), 120.0f));
     new TObjEneGyaranzoMine(this, &launch_position, rotation.y, spin);
     spawn_particle_effect(&launch_position, 243);
     play_sound_effect(this->remap_sound_for_area(0x4003B20D), &position, 0, 0);
@@ -669,29 +675,61 @@ void TObjEneGyaranzo::spawn_missile() {
 
 // pool_data off: each chip's initializer template is reached with its own lis/addi.
 #pragma pool_data off
+
 void TObjEneGyaranzo::spawn_hit_fragments() {
     Vec pos = position;
     pos.y += 25.0f;
     const TObjChipParams first = {
-        0.5f, 0.04f, 0.28f, {pos.x, pos.y, pos.z}, {6.0f, 7.0f, 6.0f},
-        {0x400, 0x100, 0x400}, 5, 50, position.y, 1.0f,
-        gyaranzo_bml_resource->models[0].model, gyaranzo_bml_resource->models[0].texlist, 2,
+        0.5f,
+        0.04f,
+        0.28f,
+        { pos.x, pos.y, pos.z },
+        { 6.0f, 7.0f, 6.0f },
+        { 0x400, 0x100, 0x400 },
+        5,
+        50,
+        position.y,
+        1.0f,
+        gyaranzo_bml_resource->models[0].model,
+        gyaranzo_bml_resource->models[0].texlist,
+        2,
     };
     const TObjChipParams second = {
-        0.5f, 0.04f, 0.2f, {pos.x, pos.y, pos.z}, {5.5f, 6.5f, 5.5f},
-        {0x400, 0x100, 0x400}, 4, 50, position.y, 1.0f,
-        gyaranzo_bml_resource->models[1].model, gyaranzo_bml_resource->models[1].texlist, 2,
+        0.5f,
+        0.04f,
+        0.2f,
+        { pos.x, pos.y, pos.z },
+        { 5.5f, 6.5f, 5.5f },
+        { 0x400, 0x100, 0x400 },
+        4,
+        50,
+        position.y,
+        1.0f,
+        gyaranzo_bml_resource->models[1].model,
+        gyaranzo_bml_resource->models[1].texlist,
+        2,
     };
     const TObjChipParams third = {
-        0.5f, 0.04f, 0.22f, {pos.x, pos.y, pos.z}, {5.5f, 7.0f, 5.5f},
-        {0x400, 0x100, 0x400}, 5, 50, position.y, 1.0f,
-        gyaranzo_bml_resource->models[2].model, gyaranzo_bml_resource->models[2].texlist, 2,
+        0.5f,
+        0.04f,
+        0.22f,
+        { pos.x, pos.y, pos.z },
+        { 5.5f, 7.0f, 5.5f },
+        { 0x400, 0x100, 0x400 },
+        5,
+        50,
+        position.y,
+        1.0f,
+        gyaranzo_bml_resource->models[2].model,
+        gyaranzo_bml_resource->models[2].texlist,
+        2,
     };
 
     new TObjChip(tl_05, &first);
     new TObjChip(tl_05, &second);
     new TObjChip(tl_05, &third);
 }
+
 #pragma pool_data reset
 
 void TObjEneGyaranzo::break_off_parts() {
@@ -720,8 +758,19 @@ void TObjEneGyaranzo::break_off_parts() {
             get_anim_node_position(gyaranzo_resource_index_table[part], &node);
             {
                 TObjChipParams p = {
-                    0.5f, 0.03f, 0.15f, {0.0f, 0.0f, 0.0f}, {3.5f, 5.0f, 3.5f},
-                    {0x400, 0x100, 0x400}, 3, 50, 0.0f, 1.0f, 0, 0, 2,
+                    0.5f,
+                    0.03f,
+                    0.15f,
+                    { 0.0f, 0.0f, 0.0f },
+                    { 3.5f, 5.0f, 3.5f },
+                    { 0x400, 0x100, 0x400 },
+                    3,
+                    50,
+                    0.0f,
+                    1.0f,
+                    0,
+                    0,
+                    2,
                 };
                 p.pos.x = node.x;
                 p.pos.y = node.y;
@@ -736,6 +785,7 @@ void TObjEneGyaranzo::break_off_parts() {
 }
 
 #pragma pool_data off
+
 void TObjEneGyaranzo::spawn_missile_volley() {
     Vec pos;
     s32 i;
@@ -790,14 +840,17 @@ void TObjEneGyaranzo::spawn_missile_volley() {
     }
     play_sound_effect(remap_sound_for_area(0x4003AD0A), &position, 0, 0);
 }
+
 #pragma pool_data reset
 
 #pragma push
 #pragma scheduling off
+
 void EnemyTargetCandidate::copy_from(const EnemyTargetCandidate *source) {
     id = source->id;
     distance_squared = source->distance_squared;
 }
+
 #pragma pop
 
 void TObjEneGyaranzo::select_targets() {
@@ -821,21 +874,28 @@ void TObjEneGyaranzo::select_targets() {
     }
     for (i = 0; i < count; i++) {
         p = TObjPlayer::get_player_data(i);
-        if (!TObjCollidable::is_valid_and_active(p)) continue;
-        if (p == this) continue;
-        if (p->actorFlags & 0x2000800) continue;
+        if (!TObjCollidable::is_valid_and_active(p))
+            continue;
+        if (p == this)
+            continue;
+        if (p->actorFlags & 0x2000800)
+            continue;
         VecCopy(&d, &p->body_center);
         subtract_vector(&d, &body_center);
         dist = d.x * d.x + d.z * d.z;
-        if (!(dist < 90000.0f)) continue;
-        if (check_path_obstructed(this, &p->body_center) == 1) continue;
+        if (!(dist < 90000.0f))
+            continue;
+        if (check_path_obstructed(this, &p->body_center) == 1)
+            continue;
         TObjGyaranzoMissile_target_slots[n].distance_squared = dist;
         TObjGyaranzoMissile_target_slots[n].id = p->get_entity_id();
-        if (n > 0 && TObjGyaranzoMissile_target_slots[n].distance_squared > TObjGyaranzoMissile_target_slots[best].distance_squared) {
+        if (n > 0 && TObjGyaranzoMissile_target_slots[n].distance_squared >
+                         TObjGyaranzoMissile_target_slots[best].distance_squared) {
             best = n;
         }
         n++;
-        if (n >= ARRAY_COUNT(TObjGyaranzoMissile_target_slots)) break;
+        if (n >= ARRAY_COUNT(TObjGyaranzoMissile_target_slots))
+            break;
     }
     {
         EnemyTargetCandidate def = { NO_ENTITY_ID, 0.0f };
@@ -860,7 +920,8 @@ void TObjEneGyaranzo::select_targets() {
     target_count = n;
     for (i = 0; i < ARRAY_COUNT(TObjGyaranzoMissile_target_slots) - 1; i++) {
         for (j = i + 1; j < ARRAY_COUNT(TObjGyaranzoMissile_target_slots); j++) {
-            if (TObjGyaranzoMissile_target_slots[i].distance_squared > TObjGyaranzoMissile_target_slots[j].distance_squared) {
+            if (TObjGyaranzoMissile_target_slots[i].distance_squared >
+                TObjGyaranzoMissile_target_slots[j].distance_squared) {
                 EnemyTargetCandidate tmp;
                 tmp.copy_from(&TObjGyaranzoMissile_target_slots[i]);
                 TObjGyaranzoMissile_target_slots[i].copy_from(&TObjGyaranzoMissile_target_slots[j]);

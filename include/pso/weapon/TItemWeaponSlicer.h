@@ -18,8 +18,8 @@ public:
     static TItem *create(u8 *item);
     virtual ~TItemWeaponSlicer();
 
-    s32 rotation;       // 0x1F8: blade angle (rotate_matrix_x/z)
-    Vec scale; // 0x1FC: blade scale (variant 5) or offset (variant 7)
+    s32 rotation; // 0x1F8: blade angle (rotate_matrix_x/z)
+    Vec scale;    // 0x1FC: blade scale (variant 5) or offset (variant 7)
 };
 
 void enlarge_flight_cutter_slicer(TObjBase *object);

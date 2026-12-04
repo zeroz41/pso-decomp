@@ -26,7 +26,6 @@
 #include <ginja/AngleLookup.h>
 #include "pso/system/task/TObject.h"
 
-
 #include "pso/object/base/ActorCollision.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/system/task/TMainTask.h"
@@ -38,13 +37,14 @@ static const char *bm_fs_obj_zombie_con_motion_names[1] = { NULL };
 static BmlResourceDescriptor bm_fs_obj_zombie_con_resource_descriptor = {
     "bm_fs_obj_zombie_con.bml", bm_fs_obj_zombie_con_model_names, bm_fs_obj_zombie_con_motion_names, 1, 0,
 };
-static CollisionBody ctrl_dubchik_collision_body = { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8005, { 0.0f, 0.0f, 0.0f }, 0.0f };
+static CollisionBody ctrl_dubchik_collision_body = { { 0.0f, 0.0f, 0.0f }, 5.0f, 0.0f, 0, 0x8005,
+                                                     { 0.0f, 0.0f, 0.0f }, 0.0f };
 static const char *ctrl_dubchik_name = "TOCtrlDubchik";
 
 // The switch's loaded BML resource (load_shared_resource loads it).
 BmlResource *ctrl_dubchik_shared_resource;
 
-void TOCtrlDubchik::apply_knockback_from_attacker(TObjBase *, f32) {  }
+void TOCtrlDubchik::apply_knockback_from_attacker(TObjBase *, f32) {}
 
 s32 TOCtrlDubchik::roll_physical_accuracy(TObjChara *attacker, s32 collider, f32 accuracy) {
     if (mode != 0) {
@@ -60,7 +60,8 @@ s32 TOCtrlDubchik::try_start_action(TObjChara *attacker, s32 collider, f32 accur
     return 0;
 }
 
-f32 TOCtrlDubchik::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *hit, s32, s32) {
+f32 TOCtrlDubchik::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *hit, s32,
+                                         s32) {
     if (mode != 0) {
         return TObjChara::receive_direct_attack(attacker, payload, hit, -1, -1);
     }
@@ -224,8 +225,7 @@ void TOCtrlDubchik::update_waiting() {
     apply_actor_gravity(this, (s32 *)&shadow_pos, hover_height);
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = (TObjEnemy *)TObjPlayer::get_player_data(i);
-        if (p != NULL && p != this && p->test_actor_flags(0x800) &&
-            p->check_value_equals(dubchik_class_name) &&
+        if (p != NULL && p != this && p->test_actor_flags(0x800) && p->check_value_equals(dubchik_class_name) &&
             p->variant == 0 && room == p->room) {
             mode = 1;
         }
@@ -257,7 +257,6 @@ void TOCtrlDubchik::update_effect_grow() {
 }
 
 void TOCtrlDubchik::update_spin() {
-
     bob_phase += 2184.0f;
     hover_height = 20.0f + sin_table_lookup(bob_phase);
     apply_actor_gravity(this, (s32 *)&shadow_pos, hover_height);
@@ -306,8 +305,7 @@ void TOCtrlDubchik::kill_room_dubchiks() {
     }
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = (TObjEnemy *)TObjPlayer::get_player_data(i);
-        if (p != NULL && p != this && p->check_value_equals(dubchik_class_name) &&
-            p->variant == 0 && room == p->room) {
+        if (p != NULL && p != this && p->check_value_equals(dubchik_class_name) && p->variant == 0 && room == p->room) {
             ((TObjEneDubchik *)p)->start_dying();
         }
     }
@@ -329,7 +327,7 @@ f32 TOCtrlDubchik::receive_weapon_special_attack(TObjChara *attacker, CollisionB
     return 0.0f;
 }
 
-void TOCtrlDubchik::run_demo_task() {  }
+void TOCtrlDubchik::run_demo_task() {}
 
 // Clears the two part offsets the constructor zeroes and render reads. Dead-stripped from the game:
 // only its 0.0 literal remains.

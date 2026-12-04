@@ -41,6 +41,7 @@ public:
     u32 recipients[4];
     u16 holds[4];
 };
+
 LAYOUT_ASSERT(PhotonBlastSequenceSize, sizeof(TPhotonBlastSequence) == 0x98);
 LAYOUT_ASSERT(PhotonBlastSequenceOwnerOffset, offsetof(TPhotonBlastSequence, owner) == 0x38);
 LAYOUT_ASSERT(PhotonBlastSequenceOwnerClientOffset, offsetof(TPhotonBlastSequence, owner_client_id) == 0x3C);

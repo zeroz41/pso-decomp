@@ -32,7 +32,10 @@
 static const ChrSelPlateLayout chr_sel_b_slot_plate_layout = { 180.0f, 38.0f, { 0xBC, 0x98, 0x36, 0x00 }, 0 };
 // Plate positions of the four entries
 static const CharacterSlotPosition chr_sel_b_slot_positions[4] = {
-    { 434.0f, 182.0f }, { 434.0f, 225.0f }, { 434.0f, 268.0f }, { 434.0f, 311.0f },
+    { 434.0f, 182.0f },
+    { 434.0f, 225.0f },
+    { 434.0f, 268.0f },
+    { 434.0f, 311.0f },
 };
 static const CharacterSlotPosition chr_sel_b_slot_entry_position = { 429.0f, 156.0f };
 static const CharacterSlotPosition chr_sel_b_slot_position = { 441.0f, 117.0f };
@@ -46,9 +49,13 @@ s32 get_battle_ctrl_default() {
     return are_split_screen_battle_players_tied() ? 0 : battle_ctrl_default_value;
 }
 
-TAdChrSelASlotGC *TAdChrSelBSlotGC::get_global_slot_data() { return chr_sel_a_slot_instance; }
+TAdChrSelASlotGC *TAdChrSelBSlotGC::get_global_slot_data() {
+    return chr_sel_a_slot_instance;
+}
 
-int TAdChrSelBSlotGC::get_global_state() {  return global_state; }
+int TAdChrSelBSlotGC::get_global_state() {
+    return global_state;
+}
 
 TAdChrSelBSlotGC *TAdChrSelBSlotGC::create(TObject *parent) {
     return new TAdChrSelBSlotGC(parent);
@@ -517,7 +524,6 @@ void TAdChrSelBSlotGC::show_not_formatted_message() {
 }
 
 void TAdChrSelBSlotGC::update_card_select() {
-
     if (format_prompt != NULL) {
         format_prompt->close();
         format_prompt = NULL;
@@ -556,7 +562,7 @@ void TAdChrSelBSlotGC::update_slot_state() {
         format_confirm->close();
         format_confirm = NULL;
     }
-    if ((u32) (poll_memcard_result(1) + 0x10000) != 0xFFFFU) {
+    if ((u32)(poll_memcard_result(1) + 0x10000) != 0xFFFFU) {
         if ((TAdPlayerLoadGC::check_card_result_code(1) != 0) && (poll_memcard_result(1) == 0)) {
             formatted_message = get_global_slot_data()->create_formatted_window(1);
             state = 10;
@@ -783,7 +789,8 @@ void TAdChrSelBSlotGC::populate_slot_entries() {
         state = 20;
     }
 }
-void TAdChrSelBSlotGC::run_state_20() {  }
+
+void TAdChrSelBSlotGC::run_state_20() {}
 
 void TAdChrSelBSlotGC::enter_state17() {
     TAdSinglePlyChrSelectGC::encrypt_and_save();
@@ -799,14 +806,15 @@ void TAdChrSelBSlotGC::set_state_confirm() {
 
 void TAdChrSelBSlotGC::update_load_state() {
     if (get_card_load_sequence_state() == 0) {
-        if ((u32) (TAdPlayerLoadGC::get_load_result(1) + 0x10000) == 0xFF83U) {
+        if ((u32)(TAdPlayerLoadGC::get_load_result(1) + 0x10000) == 0xFF83U) {
             state = 24;
             return;
         }
         state = 25;
     }
 }
-void TAdChrSelBSlotGC::run_state_24() {  }
+
+void TAdChrSelBSlotGC::run_state_24() {}
 
 void TAdChrSelBSlotGC::reset_slot_state() {
     if (get_global_state() <= 13) {
@@ -833,12 +841,13 @@ void TAdChrSelBSlotGC::set_load_state() {
     }
 }
 
-void TAdChrSelBSlotGC::run_state_29() {  }
+void TAdChrSelBSlotGC::run_state_29() {}
 
 PlayerSlotLabel *TAdChrSelBSlotGC::build_slot_entry(s32 index, s32 slot, const CharacterSlotPosition *pos) {
     CardSlotSummary *e = get_secondary_slot_summary(slot);
     chr_select_b_slot_entry.slot = index;
-    chr_select_b_slot_entry.name = e != NULL ? e->name : reinterpret_cast<const char *>(get_localized_text_entry(22, 28));
+    chr_select_b_slot_entry.name =
+        e != NULL ? e->name : reinterpret_cast<const char *>(get_localized_text_entry(22, 28));
     chr_select_b_slot_entry.level = e != NULL ? e->level + 1 : 0;
     copy_vec2(&chr_select_b_slot_entry.position, (void *)pos);
     return &chr_select_b_slot_entry;
@@ -853,6 +862,7 @@ s32 TAdChrSelBSlotGC::is_character_transferred(u32 i) {
 }
 
 void TAdChrSelBSlotGC::render() {
-    if (TMainTask::get_render_pass() == 1) { return;
+    if (TMainTask::get_render_pass() == 1) {
+        return;
     }
 }

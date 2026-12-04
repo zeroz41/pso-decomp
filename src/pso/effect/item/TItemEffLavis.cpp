@@ -3,18 +3,18 @@
 const char *TItemEffLavis::class_name = "TItemEffLavis";
 
 TItemShoot *create_lavis_shot(TItemWeapon *owner, const Vec *start, const Vec *endpoint, f32 life) {
-    TItemEffLavis* result = 0;
+    TItemEffLavis *result = 0;
     if (0.0f != life && owner != 0) {
         result = new TItemEffLavis(owner, start, endpoint, life);
     }
     return result;
 }
 
-TItemEffLavis::TItemEffLavis(TItemWeapon *owner, const Vec* start,
-                           const Vec* endpoint, f32 life)
+TItemEffLavis::TItemEffLavis(TItemWeapon *owner, const Vec *start, const Vec *endpoint, f32 life)
     : TItemShootModel(owner, start, endpoint, life) {
     m_name = class_name;
 }
+
 TItemEffLavis::~TItemEffLavis() {}
 
 void TItemEffLavis::hook() {}
