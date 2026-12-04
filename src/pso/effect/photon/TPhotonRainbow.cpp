@@ -14,6 +14,37 @@
 #include <ginja/ChunkModelDraw.h>
 #include "AngleUnits.h"
 
+const char *photon_rainbow_class_name = "TPhotonRainbow";
+
+void load_photon_rainbow_resources(void) {
+}
+
+void release_photon_rainbow_resources(void) {
+}
+
+TPhotonRainbow::TPhotonRainbow(TObject *parent, const Vec *pos, s32 boss_area) : TObjBase(parent) {
+    m_name = photon_rainbow_class_name;
+    if (this->boss_area == 1) {
+        ring_texlist[0] = photon_blast_shared_resource->models[6].texlist;
+        ring_texlist[1] = photon_blast_shared_resource->models[8].texlist;
+        ring_model[0] = photon_blast_shared_resource->models[6].model;
+        ring_model[1] = photon_blast_shared_resource->models[8].model;
+    } else {
+        ring_texlist[0] = photon_blast_shared_resource->models[5].texlist;
+        ring_texlist[1] = photon_blast_shared_resource->models[7].texlist;
+        ring_model[0] = photon_blast_shared_resource->models[5].model;
+        ring_model[1] = photon_blast_shared_resource->models[7].model;
+    }
+    VecCopy(&position, pos);
+}
+
+TPhotonRainbow::~TPhotonRainbow() {
+}
+
+void TPhotonRainbow::run_task() {
+    rotation.y = rotation.y + ANGLE_DEGREES(1);
+}
+
 void TPhotonRainbow::render() {
     if (camera_ctrl_instance != NULL) {
         position.x = camera_ctrl_instance->pos.x;
@@ -35,37 +66,4 @@ void TPhotonRainbow::render() {
     draw_chunk_object(ring_model[1]);
     pop_matrix();
     end_effect_render();
-}
-
-void TPhotonRainbow::run_task() {
-    rotation.y = rotation.y + ANGLE_DEGREES(1);
-}
-
-TPhotonRainbow::~TPhotonRainbow() {
-}
-
-#pragma readonly_strings on
-
-const char *photon_rainbow_class_name = "TPhotonRainbow";
-
-TPhotonRainbow::TPhotonRainbow(TObject *parent, const Vec *pos, s32 boss_area) : TObjBase(parent) {
-    m_name = photon_rainbow_class_name;
-    if (this->boss_area == 1) {
-        ring_texlist[0] = photon_blast_shared_resource->models[6].texlist;
-        ring_texlist[1] = photon_blast_shared_resource->models[8].texlist;
-        ring_model[0] = photon_blast_shared_resource->models[6].model;
-        ring_model[1] = photon_blast_shared_resource->models[8].model;
-    } else {
-        ring_texlist[0] = photon_blast_shared_resource->models[5].texlist;
-        ring_texlist[1] = photon_blast_shared_resource->models[7].texlist;
-        ring_model[0] = photon_blast_shared_resource->models[5].model;
-        ring_model[1] = photon_blast_shared_resource->models[7].model;
-    }
-    VecCopy(&position, pos);
-}
-
-void release_photon_rainbow_resources(void) {
-}
-
-void load_photon_rainbow_resources(void) {
 }

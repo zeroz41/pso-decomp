@@ -13,13 +13,31 @@
 // The spread of the five shots (launch_shot angles).
 s32 s_rank_shot_marker_offsets[5] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25)};
 
-// Spins the barrels by barrel_angle (the name s_rank_shot_turn_barrels was inferred).
-void TItemWeaponSRankShot::transform_model_node() {
-    if (get_model_node_counter() == 1) {
-        rotate_matrix_z(NULL, barrel_angle);
+TItemWeaponSRankShot::~TItemWeaponSRankShot() {}
+
+TItem *TItemWeaponSRankShot::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSRankShot(tl_05, item);
     }
-    if (get_model_node_counter() == 4) {
-        rotate_matrix_z(NULL, -barrel_angle);
+    return NULL;
+}
+
+TItemWeaponSRankShot::TItemWeaponSRankShot(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+    barrel_angle = ANGLE_DEGREES(45);
+    set_weapon_flags(2);
+    shot_callback = create_gun_shot;
+    shot_speed = 15.0f;
+}
+
+void TItemWeaponSRankShot::update_attack() {
+    if (barrel_angle > 0) {
+        ::add_angle_clamped(&barrel_angle, -ANGLE_DEGREES(45), 0);
+    }
+}
+
+void TItemWeaponSRankShot::update_idle() {
+    if (barrel_angle < ANGLE_DEGREES(45)) {
+        ::add_angle_clamped(&barrel_angle, ANGLE_DEGREES(4), ANGLE_DEGREES(45));
     }
 }
 
@@ -39,30 +57,12 @@ void TItemWeaponSRankShot::emit_marker_effects() {
     launch_shot(&pos, 4, s_rank_shot_marker_offsets[4], 1);
 }
 
-void TItemWeaponSRankShot::update_idle() {
-    if (barrel_angle < ANGLE_DEGREES(45)) {
-        ::add_angle_clamped(&barrel_angle, ANGLE_DEGREES(4), ANGLE_DEGREES(45));
+// Spins the barrels by barrel_angle (the name s_rank_shot_turn_barrels was inferred).
+void TItemWeaponSRankShot::transform_model_node() {
+    if (get_model_node_counter() == 1) {
+        rotate_matrix_z(NULL, barrel_angle);
+    }
+    if (get_model_node_counter() == 4) {
+        rotate_matrix_z(NULL, -barrel_angle);
     }
 }
-
-void TItemWeaponSRankShot::update_attack() {
-    if (barrel_angle > 0) {
-        ::add_angle_clamped(&barrel_angle, -ANGLE_DEGREES(45), 0);
-    }
-}
-
-TItemWeaponSRankShot::TItemWeaponSRankShot(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    barrel_angle = ANGLE_DEGREES(45);
-    set_weapon_flags(2);
-    shot_callback = create_gun_shot;
-    shot_speed = 15.0f;
-}
-
-TItem *TItemWeaponSRankShot::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSRankShot(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemWeaponSRankShot::~TItemWeaponSRankShot() {}

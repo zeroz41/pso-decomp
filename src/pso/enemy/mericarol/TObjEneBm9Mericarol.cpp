@@ -61,9 +61,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-#pragma defer_codegen on
-
-
 
 // inferred: the per-phase colour the constructor gives its two TAttackTraceStrip effects.
 static const u32 mericarol_phase_effect_colors[3] = { 0xFFFD42E3, 0xFF39374B, 0xFFDEFB46 };
@@ -149,9 +146,7 @@ s32 mericarol_node_counter;
 u32 lbl_805D6870;
 u32 lbl_805D6874;
 u32 lbl_805D6878;
-#pragma push
-#pragma opt_common_subs off
-#pragma pop
+
 void TObjEneBm9Mericarol::load_resources() {
     s32 i;
 

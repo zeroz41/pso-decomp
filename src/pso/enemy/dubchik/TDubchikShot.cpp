@@ -17,10 +17,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
-// Written last-to-first: the TU was compiled with deferred codegen, which emits the
-// functions in reverse definition order.
-#pragma defer_codegen on
-
 TDubchikShot::TDubchikShot(Vec *start, s32 angle, TObjBase *source, s32 power) : TObject(tl_06) {
     VecCopy(&pos, start);
     VecCopy(&prev_pos, start);

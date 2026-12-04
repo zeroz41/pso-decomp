@@ -10,8 +10,62 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/MatrixStack.h>
 
-TCameraController *TCameraOrbit::create() {
-    return new TCameraOrbit();
+void TCameraController::set_target_pos(Vec *pos) {
+    target.x = pos->x;
+    target.y = pos->y;
+    target.z = pos->z;
+}
+
+TCameraOrbit::TCameraOrbit() {
+    flags = 0;
+    pad = &controller_input_state.controllers[0];
+    reset_state();
+}
+
+TCameraOrbit::~TCameraOrbit() {}
+
+void TCameraOrbit::run_task() {
+    follow_player0();
+    update_orbit_camera();
+}
+
+void TCameraOrbit::reset_state() {
+    distance = 25.0f;
+    pitch = 0;
+    roll = 0;
+    follow_player0();
+    reset_behind_player();
+}
+
+void TCameraOrbit::follow_player0() {
+    Vec focus;
+    TObjPlayer *player;
+    player = get_player_by_client_id(0);
+    if (player != NULL) {
+        focus.x = player->position.x;
+        focus.y = 10.0f + player->position.y;
+        focus.z = player->position.z;
+        set_target_pos(&focus);
+    }
+}
+
+void TCameraOrbit::reset_behind_player() {
+    Vec offset;
+    TObjPlayer *player;
+    player = get_player_by_client_id(0);
+    if (player != NULL) {
+        yaw = player->rotation.y;
+        offset.x = 0.0f;
+        offset.y = 0.0f;
+        offset.z = distance;
+        push_matrix_from(&identity_matrix);
+        rotate_matrix_y(0, yaw);
+        matrix_mult_vec(0, &offset, &offset);
+        pop_matrix();
+        position.x = target.x + offset.x;
+        position.y = target.y + offset.y;
+        position.z = target.z + offset.z;
+    }
 }
 
 void TCameraOrbit::update_orbit_camera() {
@@ -43,60 +97,6 @@ void TCameraOrbit::update_orbit_camera() {
     position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
 
-void TCameraOrbit::reset_behind_player() {
-    Vec offset;
-    TObjPlayer *player;
-    player = get_player_by_client_id(0);
-    if (player != NULL) {
-        yaw = player->rotation.y;
-        offset.x = 0.0f;
-        offset.y = 0.0f;
-        offset.z = distance;
-        push_matrix_from(&identity_matrix);
-        rotate_matrix_y(0, yaw);
-        matrix_mult_vec(0, &offset, &offset);
-        pop_matrix();
-        position.x = target.x + offset.x;
-        position.y = target.y + offset.y;
-        position.z = target.z + offset.z;
-    }
-}
-
-void TCameraOrbit::follow_player0() {
-    Vec focus;
-    TObjPlayer *player;
-    player = get_player_by_client_id(0);
-    if (player != NULL) {
-        focus.x = player->position.x;
-        focus.y = 10.0f + player->position.y;
-        focus.z = player->position.z;
-        set_target_pos(&focus);
-    }
-}
-
-void TCameraOrbit::reset_state() {
-    distance = 25.0f;
-    pitch = 0;
-    roll = 0;
-    follow_player0();
-    reset_behind_player();
-}
-
-void TCameraOrbit::run_task() {
-    follow_player0();
-    update_orbit_camera();
-}
-
-TCameraOrbit::~TCameraOrbit() {}
-
-TCameraOrbit::TCameraOrbit() {
-    flags = 0;
-    pad = &controller_input_state.controllers[0];
-    reset_state();
-}
-
-void TCameraController::set_target_pos(Vec *pos) {
-    target.x = pos->x;
-    target.y = pos->y;
-    target.z = pos->z;
+TCameraController *TCameraOrbit::create() {
+    return new TCameraOrbit();
 }

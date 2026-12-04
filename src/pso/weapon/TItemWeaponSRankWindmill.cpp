@@ -9,10 +9,45 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-// Turns the blade by blade_angle (the name s_rank_windmill_turn_blade was inferred).
-void TItemWeaponSRankWindmill::transform_model_node() {
-    if (get_model_node_counter() == 3) {
-        rotate_matrix_x(NULL, blade_angle);
+TItem *TItemWeaponSRankWindmill::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSRankWindmill(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponSRankWindmill::TItemWeaponSRankWindmill(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+    set_weapon_flags(0x23);
+    blade_angle = 0;
+    blade_speed = ANGLE_DEGREES(18);
+    attack_frames = 0;
+    blend_off = 1;
+}
+
+TItemWeaponSRankWindmill::~TItemWeaponSRankWindmill() {}
+
+void TItemWeaponSRankWindmill::update_weapon() {
+    advance_angle_wrap(&blade_angle, blade_speed);
+}
+
+void TItemWeaponSRankWindmill::update_attack() {
+    s32 speed;
+
+    attack_frames++;
+    if (!(attack_frames & 3)) {
+        speed = blade_speed;
+        if (speed < ANGLE_DEGREES(72)) {
+            blade_speed = speed + ANGLE_DEGREES(1);
+        }
+    }
+}
+
+void TItemWeaponSRankWindmill::update_idle() {
+    s32 speed;
+
+    speed = blade_speed;
+    if (speed > ANGLE_DEGREES(18)) {
+        blade_speed = speed - ANGLE_DEGREES(1);
     }
 }
 
@@ -32,44 +67,9 @@ void TItemWeaponSRankWindmill::draw_held_model() {
     }
 }
 
-void TItemWeaponSRankWindmill::update_idle() {
-    s32 speed;
-
-    speed = blade_speed;
-    if (speed > ANGLE_DEGREES(18)) {
-        blade_speed = speed - ANGLE_DEGREES(1);
+// Turns the blade by blade_angle (the name s_rank_windmill_turn_blade was inferred).
+void TItemWeaponSRankWindmill::transform_model_node() {
+    if (get_model_node_counter() == 3) {
+        rotate_matrix_x(NULL, blade_angle);
     }
-}
-
-void TItemWeaponSRankWindmill::update_attack() {
-    s32 speed;
-
-    attack_frames++;
-    if (!(attack_frames & 3)) {
-        speed = blade_speed;
-        if (speed < ANGLE_DEGREES(72)) {
-            blade_speed = speed + ANGLE_DEGREES(1);
-        }
-    }
-}
-
-void TItemWeaponSRankWindmill::update_weapon() {
-    advance_angle_wrap(&blade_angle, blade_speed);
-}
-
-TItemWeaponSRankWindmill::~TItemWeaponSRankWindmill() {}
-
-TItemWeaponSRankWindmill::TItemWeaponSRankWindmill(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(0x23);
-    blade_angle = 0;
-    blade_speed = ANGLE_DEGREES(18);
-    attack_frames = 0;
-    blend_off = 1;
-}
-
-TItem *TItemWeaponSRankWindmill::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSRankWindmill(tl_05, item);
-    }
-    return NULL;
 }

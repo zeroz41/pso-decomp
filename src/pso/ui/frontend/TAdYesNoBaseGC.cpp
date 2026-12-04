@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/system/vector.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -15,7 +16,6 @@
 
 #include "pso/system/NinjaTypes.h"
 
-#pragma readonly_strings on
 const char *TAdYesNoBaseGC::class_name = "TAdYesNoBaseGC";
 
 TWindowMessage *TAdYesNoBaseGC::create_message_window() {

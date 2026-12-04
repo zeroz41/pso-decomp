@@ -38,6 +38,7 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "fused.h"
 
+// The CharacterPreview/TAdPlyStatusGC accessors come first in .text, ahead of the deferred rest of the file.
 #pragma push
 #pragma defer_codegen off
 

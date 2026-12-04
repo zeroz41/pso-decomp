@@ -21,13 +21,9 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
-
-#pragma defer_codegen on
-
 const char *area_music_filename_table[6] = {
     "SHOP.adx", "GUILD.adx", "MEDICAL.adx", "soutoku.adx", "city.adx", "labo.adx",
 };
-
 
 s32 bgm_zone_category;
 // Cleared each frame before the zones run; a zone the local player is inside sets it.
@@ -35,7 +31,6 @@ s32 bgm_zone_claimed;
 // The root the BGM collision zones hang under (created next to the controller).
 TObject *bgm_col_ctrl_instance;
 u32 bgm_col_ctrl_current_theme_id;
-
 
 const BgmZoneRow pioneer2_ep1_bgm_zones[12] = {
     {{-2.11f, 0.0f, -0.24f}, 72.0f, 4},
@@ -65,7 +60,6 @@ const BgmZoneRow pioneer2_ep2_bgm_zones[12] = {
     {{-10000.0f, 30.0f, -187.68f}, 32.0f, 5},
     {{12.82f, 0.0f, -204.0f}, 26.0f, 2},
 };
-
 
 const char *bgm_col_name = "TObjBgmCol";
 const char *bgm_col_ctrl_name = "TObjBgmColCtrl";
@@ -220,7 +214,6 @@ void TObjBgmColCtrl::run_task() {
 }
 
 void TObjBgmColCtrl::render() {  }
-
 
 void TObjBgmColCtrl::play_lobby_theme_music() {
     const char *names[2] = {"city.adx", "LOBBY.ADX"};

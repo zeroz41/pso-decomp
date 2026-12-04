@@ -16,9 +16,69 @@
 s32 scripted_camera_saved_fov;
 s32 scripted_camera_fov;
 
-TCameraController *TCameraScripted::create() {
-    return new TCameraScripted();
+void load_camera_banks() {
+    u32 j;
+    CameraBankList *list;
+    u32 count;
+    u32 k;
+    s32 i;
+    s32 size;
+    for (i = 0; i < ARRAY_COUNT(camera_banks); i++) {
+        camera_banks[i].buffer = NULL;
+    }
+    list = &camera_path_bank_table[get_current_floor_area()];
+    if (list->files == NULL) {
+        return;
+    }
+    count = list->count;
+    if (count >= ARRAY_COUNT(camera_banks)) {
+        return;
+    }
+    for (j = 0; j < count; j++) {
+        size = get_resource_file_size(list->files[j].filename);
+        if (size <= -1) {
+            return;
+        }
+        camera_banks[j].buffer = xmalloc(size);
+    }
+    for (k = 0; k < count; k++) {
+        camera_banks[k].directory = (CameraMotionDirectory *)load_relocatable_file(list->files[k].filename, camera_banks[k].buffer);
+    }
 }
+
+void free_camera_banks() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(camera_banks); i++) {
+        if (camera_banks[i].buffer != NULL) {
+            xfree(camera_banks[i].buffer);
+            camera_banks[i].buffer = NULL;
+        }
+    }
+}
+
+TCameraScripted::TCameraScripted() {
+    flags = 0;
+    scripted_camera_fov = 0;
+    scripted_camera_saved_fov = 0;
+    playback.index = 0;
+    playback.bank = 0;
+    playback.flags = 0;
+    playback.frame = 0.0f;
+    playback.frame_step = 0.0f;
+    position_origin.x = 0.0f;
+    position_origin.y = 0.0f;
+    position_origin.z = 0.0f;
+    target_origin.x = 0.0f;
+    target_origin.y = 0.0f;
+    target_origin.z = 0.0f;
+    angles.x = 0;
+    angles.y = 0;
+    angles.z = 0;
+    motion = NULL;
+    bank_file = NULL;
+}
+
+TCameraScripted::~TCameraScripted() {}
 
 void TCameraScripted::run_task() {
     CameraMotionSample sample;
@@ -89,68 +149,8 @@ void TCameraScripted::run_task() {
     }
 }
 
-TCameraScripted::~TCameraScripted() {}
-
-TCameraScripted::TCameraScripted() {
-    flags = 0;
-    scripted_camera_fov = 0;
-    scripted_camera_saved_fov = 0;
-    playback.index = 0;
-    playback.bank = 0;
-    playback.flags = 0;
-    playback.frame = 0.0f;
-    playback.frame_step = 0.0f;
-    position_origin.x = 0.0f;
-    position_origin.y = 0.0f;
-    position_origin.z = 0.0f;
-    target_origin.x = 0.0f;
-    target_origin.y = 0.0f;
-    target_origin.z = 0.0f;
-    angles.x = 0;
-    angles.y = 0;
-    angles.z = 0;
-    motion = NULL;
-    bank_file = NULL;
-}
-
-void free_camera_banks() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(camera_banks); i++) {
-        if (camera_banks[i].buffer != NULL) {
-            xfree(camera_banks[i].buffer);
-            camera_banks[i].buffer = NULL;
-        }
-    }
-}
-
-void load_camera_banks() {
-    u32 j;
-    CameraBankList *list;
-    u32 count;
-    u32 k;
-    s32 i;
-    s32 size;
-    for (i = 0; i < ARRAY_COUNT(camera_banks); i++) {
-        camera_banks[i].buffer = NULL;
-    }
-    list = &camera_path_bank_table[get_current_floor_area()];
-    if (list->files == NULL) {
-        return;
-    }
-    count = list->count;
-    if (count >= ARRAY_COUNT(camera_banks)) {
-        return;
-    }
-    for (j = 0; j < count; j++) {
-        size = get_resource_file_size(list->files[j].filename);
-        if (size <= -1) {
-            return;
-        }
-        camera_banks[j].buffer = xmalloc(size);
-    }
-    for (k = 0; k < count; k++) {
-        camera_banks[k].directory = (CameraMotionDirectory *)load_relocatable_file(list->files[k].filename, camera_banks[k].buffer);
-    }
+TCameraController *TCameraScripted::create() {
+    return new TCameraScripted();
 }
 
 CameraBank camera_banks[8];

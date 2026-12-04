@@ -23,10 +23,6 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
-// Built with deferred code generation (-inline deferred): functions come out in reverse
-// order (draw_body_parts first in .text).
-
 // Dark Falz's afterimage (zanzo) models.
 
 const char *TObjDFDemo4::name = "TObjDFDemo4";

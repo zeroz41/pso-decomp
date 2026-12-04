@@ -23,28 +23,6 @@ WindowDescriptor room_window_base_parameters = {
 
 const char *TWindowRoom::class_name = "TWindowRoom";
 
-
-void *TWindowRoom::get_title_entry() {
-    return (void *)this->get_array_entry(0);
-}
-
-void TWindowRoom::set_entry_display_value(const char *str) {
-    set_text_entry_string((WindowTextEntry *)(get_array_entry(0)), str, 0x60);
-}
-
-void TWindowRoom::draw_tab(WindowDrawContext *context) {
-    draw_window_tab(context, &context->inner_x, tabParameter, 3);
-}
-
-void TWindowRoom::render() {
-    WindowDrawContext *context = draw_default_entry();
-    draw_tab(context);
-    draw_visible_window_entries(this, &entry_list, context);
-}
-void TWindowRoom::run_task() { update_window(); update_window_entry_list(&entry_list); }
-
-TWindowRoom::~TWindowRoom() {}
-
 TWindowRoom::TWindowRoom(char *title)
     : TWindowBase((u8 *)&room_window_base_parameters, 4, (u8 *)get_window_layout_position(175)) {
     WindowTextEntry *entry;
@@ -56,4 +34,25 @@ TWindowRoom::TWindowRoom(char *title)
     target_position[0] -= target_size[0];
     this->save_position();
     tabParameter = calc_title_overflow_width(frame_size[0] - 16.0f);
+}
+
+TWindowRoom::~TWindowRoom() {}
+void TWindowRoom::run_task() { update_window(); update_window_entry_list(&entry_list); }
+
+void TWindowRoom::render() {
+    WindowDrawContext *context = draw_default_entry();
+    draw_tab(context);
+    draw_visible_window_entries(this, &entry_list, context);
+}
+
+void TWindowRoom::draw_tab(WindowDrawContext *context) {
+    draw_window_tab(context, &context->inner_x, tabParameter, 3);
+}
+
+void TWindowRoom::set_entry_display_value(const char *str) {
+    set_text_entry_string((WindowTextEntry *)(get_array_entry(0)), str, 0x60);
+}
+
+void *TWindowRoom::get_title_entry() {
+    return (void *)this->get_array_entry(0);
 }

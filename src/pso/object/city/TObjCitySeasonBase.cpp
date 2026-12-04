@@ -43,8 +43,6 @@
 #include "pso/boss/derolle/RandomAngle.h"
 
 const CollisionBody city_season_collision_template = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x10003, {0.0f, 0.0f, 0.0f}, 0.0f};
-#pragma push
-#pragma readonly_strings on
 const char *TObjCity_Season_EasterEgg::class_name = "TObjCity_Season_EasterEgg";
 const char *TObjCity_Season_ValentineHeart::class_name = "TObjCity_Season_ValentineHeart";
 const char *TObjCity_Season_XmasTree::class_name = "TObjCity_Season_XmasTree";
@@ -57,7 +55,6 @@ const char *TObjCity_Season_FireWorkCtrl::class_name = "TObjCity_Season_FireWork
 const char *TObjCity_Season_FireWork::class_name = "TObjCity_Season_FireWork";
 // The firework area's debug box colour.
 const NJS_ARGB firework_area_box_color = {0.8f, 0.2f, 1.0f, 0.9f};
-#pragma pop
 
 TObjCitySeasonBase::TObjCitySeasonBase(TObject *parent, ObjectSetData *set_data, s32 kind, f32 radius) : TObjCollidable(parent) {
     apply_object_set_data(set_data);

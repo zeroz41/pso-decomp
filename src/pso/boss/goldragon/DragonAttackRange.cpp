@@ -8,15 +8,15 @@
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 
 TObjBoss5Ctrl *boss5_ctrl_instance;
-s32 is_within_xz_distance(const Vec *pos, const NJS_OBJECT *node, f32 range_squared) {
-    f32 dx = pos->x - node->pos[0];
-    f32 dz = pos->z - node->pos[2];
-    return __fmadds(dx, dx, dz * dz) < range_squared;
-}
 
-f32 calc_sq_offset(const DragonAttackParams *params, f32 padding) {
-    f32 range = params->radius + padding;
-    return range * range;
+void boss5_attack_pillars_in_range(const Vec *pos, const DragonAttackParams *params) {
+    TObjBoss5PillarCtrl *pillar_controller;
+    if (boss5_ctrl_instance != NULL) {
+        pillar_controller = boss5_ctrl_instance->pillar_controller;
+        if (pillar_controller != NULL) {
+            trigger_pillars_in_range(pillar_controller, pos, params);
+        }
+    }
 }
 
 void boss5_attack_floor_in_range(const Vec *pos, const DragonAttackParams *params) {
@@ -34,12 +34,13 @@ void boss5_attack_floor_in_range(const Vec *pos, const DragonAttackParams *param
     }
 }
 
-void boss5_attack_pillars_in_range(const Vec *pos, const DragonAttackParams *params) {
-    TObjBoss5PillarCtrl *pillar_controller;
-    if (boss5_ctrl_instance != NULL) {
-        pillar_controller = boss5_ctrl_instance->pillar_controller;
-        if (pillar_controller != NULL) {
-            trigger_pillars_in_range(pillar_controller, pos, params);
-        }
-    }
+f32 calc_sq_offset(const DragonAttackParams *params, f32 padding) {
+    f32 range = params->radius + padding;
+    return range * range;
+}
+
+s32 is_within_xz_distance(const Vec *pos, const NJS_OBJECT *node, f32 range_squared) {
+    f32 dx = pos->x - node->pos[0];
+    f32 dz = pos->z - node->pos[2];
+    return __fmadds(dx, dx, dz * dz) < range_squared;
 }

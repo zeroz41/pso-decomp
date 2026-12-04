@@ -1,4 +1,3 @@
-#pragma defer_codegen on
 #include "pso/boss/derolle/TObjBoss2Dust.h"
 #include "pso/boss/derolle/Boss2CommonResource.h"
 #include "pso/system/vector.h"
@@ -27,11 +26,8 @@ TrailStripVertex boss2_dust_output_table[60];
 s32 boss2_dust_random_angles[10];
 s32 TObjBoss2DustCtrl_dust_counter;
 
-#pragma push
-#pragma readonly_strings on
 const char *TObjBoss2DustCtrl::name = "TObjBoss2DustCtrl";
 const char *TObjBoss2Dust::name = "TObjBoss2Dust";
-#pragma pop
 
 void TObjBoss2DustCtrl::init_strips() {
     s32 i;
@@ -80,6 +76,7 @@ TObjBoss2DustCtrl::~TObjBoss2DustCtrl() {}
 
 #pragma push
 #pragma opt_propagation off
+
 void TObjBoss2DustCtrl::run_task() {
     s32 *ang;
     TrailStripVertex *out;

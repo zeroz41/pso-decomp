@@ -55,10 +55,7 @@ SymbolChatSpriteLayout symbol_chat_layout_sprite_records = {
     },
 };
 
-#pragma push
-#pragma readonly_strings on
 const char *TWindowChatSymbol::class_name = "TWindowChatSymbol";
-#pragma pop
 
 extern const NJS_POINT2 symbol_chat_face_uv_table[4];
 extern const NJS_POINT2 symbol_chat_parts_set_part_uv_table[4];
@@ -106,56 +103,115 @@ const int chat_help_color_table[8] = {
     0xFF676767, 0xFF79281E, 0xFF805117, 0xFF6FB002, 0xFF3CB03C, 0xFF3E56AF, 0xFF6A407B, 0xFF3C3C3C,
 };
 
+WindowDescriptor window_chat_symbol_settings = {
+    {203.0f, 78.0f}, 50100.0f, &symbol_chat_layout_sprite_records, 0xB,
+};
 
-int TWindowSubSymbolChatHelp::get_chat_help_color(int index) { return chat_help_color_table[index]; }
-
-int TWindowSubSymbolChatPartsSet::get_parts_color(int index) { return symbol_chat_parts_color_table[index]; }
-
-void TWindowSubSymbolChatPartsSet::set_pos(WindowSpritePart *sprite, s16 x, s16 y) {
-    sprite->x = (f32)(32.0f + (f32)x);
-    sprite->y = (f32)y;
+TWindowChatSymbol::TWindowChatSymbol(const NJS_POINT2 *position, const NJS_POINT2 *size) : TWindowBase((u8 *)&window_chat_symbol_settings, (s16)4, (u8 *)position) {
+    this->m_name = class_name;
+    set_size((f32 *)size);
+    this->selected_preset = 0;
+    this->always_visible = 0;
 }
 
-void TWindowSubSymbolChatPartsSet::set_part_sprite(WindowSpritePart *sprite, s16 id, s32 flip_u, s32 flip_v) {
-    const NJS_POINT2 *e;
-    const NJS_POINT2 *size;
-    if (id == -1) {
-        sprite->hide();
+TWindowChatSymbol::~TWindowChatSymbol() {}
+
+void TWindowChatSymbol::run_task() {
+    update_window();
+    update_fade();
+    update_window_entry_list(&entry_list);
+}
+
+void TWindowChatSymbol::render() {
+    WindowDrawContext *c_arg;
+
+    c_arg = draw_default_entry();
+    if (c_arg->open_tick < 0) {
+        c_arg->scale[0] = (f32) this->open_tick / 7.5f;
+        c_arg->scale[1] = c_arg->scale[0];
+    }
+    draw_quest_message_frame(c_arg);
+    c_arg->inner_x = __fmadds(0.5f, frame_size[0] - 136.0f, c_arg->inner_x);
+    c_arg->inner_y = __fmadds(0.5f, this->frame_size[1] - 90.0f, c_arg->inner_y);
+    draw_visible_window_entries(this, &this->entry_list, c_arg);
+}
+
+void TWindowChatSymbol::set_from_key(s32 index) {
+    SymbolChatPreset *preset = get_symbol_chat_preset(index);
+    set_selection(preset);
+}
+
+void TWindowChatSymbol::set_selection(SymbolChatPreset *preset) {
+    if (selected_preset != preset) {
+        selected_preset = preset;
+        update_visibility();
+    }
+}
+
+void TWindowChatSymbol::update_visibility() {
+    if (((s32) this->always_visible == 0) && (selected_preset == NULL || !is_symbol_chat_preset_in_use(selected_preset))) {
+        this->disallow_rendering();
         return;
     }
-    sprite->show();
-    if (id < 0x30) {
-        size = &symbol_chat_part_size_table[0];
-    } else if (id < 0x3C) {
-        size = &symbol_chat_part_size_table[1];
-    } else {
-        size = &symbol_chat_part_size_table[2];
+    this->allow_rendering();
+    set_symbol_chat_parts(&this->entry_list, selected_preset->get_data_ptr());
+}
+
+void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, s32 player) {
+    init_window_layout_entries(entries, &symbol_chat_layout_sprite_records, player);
+}
+
+extern "C" void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur);
+
+void set_symbol_chat_parts(WindowLayoutEntries *entries, void *data) {
+    SymbolChatPayload *payload = static_cast<SymbolChatPayload *>(data);
+    s32 i;
+    s32 j;
+
+    apply_face_appearance_sprite(entries, (u8)payload->appearance);
+    for (i = 0; i < ARRAY_COUNT(payload->facial_parts); i += 1) {
+        apply_facial_part_sprites(entries, payload->facial_parts[i], i);
     }
-    sprite->x = __fnmsubs(0.5f, size->x, sprite->x);
-    sprite->y = __fnmsubs(0.5f, size->y, sprite->y);
-    sprite->w = size->x;
-    sprite->h = size->y;
-    e = &symbol_chat_part_uv_table[id];
+    j = 0;
+    do {
+        apply_part_to_window(entries, &payload->parts[j], j);
+        j += 1;
+    } while (j < ARRAY_COUNT(payload->parts));
+}
+
+void get_symbol_chat_frame_size(WindowLayoutEntries *entries, f32 *size) {
+    size[0] = 136.0f;
+    size[1] = 90.0f;
+}
+
+void apply_face_appearance_sprite(WindowLayoutEntries *entries, u8 appearance) {
+    set_symbol_chat_face_sprite(static_cast<WindowSpritePart *>(entries->items[0]), appearance);
+}
+
+int set_symbol_chat_face_sprite(WindowSpritePart *sprite, u8 b) {
+    const NJS_POINT2 *e;
+    e = &symbol_chat_face_uv_table[b & 3];
     sprite->set_sprite_uv_from_pixels((f32)e->x, (f32)e->y);
-    if (flip_u != 0) {
-        sprite->swap_sprite_u_edges();
-    }
-    if (flip_v != 0) {
-        sprite->swap_sprite_v_edges();
-    }
+    return sprite->color = TWindowSubSymbolChatPartsSet::get_parts_color((b >> 2) & 7);
+}
+extern "C" {
+
+void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur) {
+    WindowSpritePart **p = (WindowSpritePart **)entries->items + cur;
+    TWindowSubSymbolChatPartsSet::setup_part_sprites(p[5], p[9], p[1], (u16)((u8)packed), (s32)((packed >> 8) & 7), (s32)((packed >> 11) & 1), (s32)((packed >> 12) & 1), cur);
+}
 }
 
-WindowSpritePart *TWindowSubSymbolChatPartsSet::get_entry_offset_d(s32 sel) {
-    return (WindowSpritePart *)this->get_array_entry(sel + 13);
+WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(TWindowBase *window, int sel) {
+    return (WindowSpritePart *)window->get_array_entry(sel + 5);
 }
 
-void apply_part_to_window(WindowLayoutEntries *entries, SymbolChatPart *part, s32 index) {
-    WindowSpritePart *w;
-    u8 f;
-    w = static_cast<WindowSpritePart *>(entries->items[index + 13]);
-    TWindowSubSymbolChatPartsSet::set_pos(w, part->x, part->y);
-    f = part->flags;
-    TWindowSubSymbolChatPartsSet::set_part_sprite(w, part->id, (s32)(f & 1), (s32)((f >> 1) & 1));
+WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(s32 index) {
+    return (WindowSpritePart *)get_array_entry(index + 9);
+}
+
+WindowSpritePart *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
+    return (WindowSpritePart *)window->get_array_entry(sel + 1);
 }
 
 void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *help, WindowSpritePart *alternate, WindowSpritePart *shortcut_icon, u16 code, s32 color, s32 flip_u, s32 flip_v, s32 uv_index) {
@@ -198,112 +254,53 @@ void TWindowSubSymbolChatPartsSet::setup_part_sprites(WindowSpritePart *help, Wi
     }
 }
 
-WindowSpritePart *get_shortcut_icon_entry(TWindowBase *window, s32 sel) {
-    return (WindowSpritePart *)window->get_array_entry(sel + 1);
+void apply_part_to_window(WindowLayoutEntries *entries, SymbolChatPart *part, s32 index) {
+    WindowSpritePart *w;
+    u8 f;
+    w = static_cast<WindowSpritePart *>(entries->items[index + 13]);
+    TWindowSubSymbolChatPartsSet::set_pos(w, part->x, part->y);
+    f = part->flags;
+    TWindowSubSymbolChatPartsSet::set_part_sprite(w, part->id, (s32)(f & 1), (s32)((f >> 1) & 1));
 }
 
-WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(s32 index) {
-    return (WindowSpritePart *)get_array_entry(index + 9);
+WindowSpritePart *TWindowSubSymbolChatPartsSet::get_entry_offset_d(s32 sel) {
+    return (WindowSpritePart *)this->get_array_entry(sel + 13);
 }
 
-WindowSpritePart *TWindowSubSymbolChatPartsSet::get_parts_entry(TWindowBase *window, int sel) {
-    return (WindowSpritePart *)window->get_array_entry(sel + 5);
-}
-extern "C" {
-
-void apply_facial_part_sprites(WindowLayoutEntries *entries, s32 packed, s32 cur) {
-    WindowSpritePart **p = (WindowSpritePart **)entries->items + cur;
-    TWindowSubSymbolChatPartsSet::setup_part_sprites(p[5], p[9], p[1], (u16)((u8)packed), (s32)((packed >> 8) & 7), (s32)((packed >> 11) & 1), (s32)((packed >> 12) & 1), cur);
-}
-}
-
-int set_symbol_chat_face_sprite(WindowSpritePart *sprite, u8 b) {
+void TWindowSubSymbolChatPartsSet::set_part_sprite(WindowSpritePart *sprite, s16 id, s32 flip_u, s32 flip_v) {
     const NJS_POINT2 *e;
-    e = &symbol_chat_face_uv_table[b & 3];
-    sprite->set_sprite_uv_from_pixels((f32)e->x, (f32)e->y);
-    return sprite->color = TWindowSubSymbolChatPartsSet::get_parts_color((b >> 2) & 7);
-}
-
-void apply_face_appearance_sprite(WindowLayoutEntries *entries, u8 appearance) {
-    set_symbol_chat_face_sprite(static_cast<WindowSpritePart *>(entries->items[0]), appearance);
-}
-
-void get_symbol_chat_frame_size(WindowLayoutEntries *entries, f32 *size) {
-    size[0] = 136.0f;
-    size[1] = 90.0f;
-}
-
-void set_symbol_chat_parts(WindowLayoutEntries *entries, void *data) {
-    SymbolChatPayload *payload = static_cast<SymbolChatPayload *>(data);
-    s32 i;
-    s32 j;
-
-    apply_face_appearance_sprite(entries, (u8)payload->appearance);
-    for (i = 0; i < ARRAY_COUNT(payload->facial_parts); i += 1) {
-        apply_facial_part_sprites(entries, payload->facial_parts[i], i);
-    }
-    j = 0;
-    do {
-        apply_part_to_window(entries, &payload->parts[j], j);
-        j += 1;
-    } while (j < ARRAY_COUNT(payload->parts));
-}
-
-void init_symbol_chat_layout_entries(WindowLayoutEntries *entries, s32 player) {
-    init_window_layout_entries(entries, &symbol_chat_layout_sprite_records, player);
-}
-
-void TWindowChatSymbol::update_visibility() {
-    if (((s32) this->always_visible == 0) && (selected_preset == NULL || !is_symbol_chat_preset_in_use(selected_preset))) {
-        this->disallow_rendering();
+    const NJS_POINT2 *size;
+    if (id == -1) {
+        sprite->hide();
         return;
     }
-    this->allow_rendering();
-    set_symbol_chat_parts(&this->entry_list, selected_preset->get_data_ptr());
-}
-
-void TWindowChatSymbol::set_selection(SymbolChatPreset *preset) {
-    if (selected_preset != preset) {
-        selected_preset = preset;
-        update_visibility();
+    sprite->show();
+    if (id < 0x30) {
+        size = &symbol_chat_part_size_table[0];
+    } else if (id < 0x3C) {
+        size = &symbol_chat_part_size_table[1];
+    } else {
+        size = &symbol_chat_part_size_table[2];
+    }
+    sprite->x = __fnmsubs(0.5f, size->x, sprite->x);
+    sprite->y = __fnmsubs(0.5f, size->y, sprite->y);
+    sprite->w = size->x;
+    sprite->h = size->y;
+    e = &symbol_chat_part_uv_table[id];
+    sprite->set_sprite_uv_from_pixels((f32)e->x, (f32)e->y);
+    if (flip_u != 0) {
+        sprite->swap_sprite_u_edges();
+    }
+    if (flip_v != 0) {
+        sprite->swap_sprite_v_edges();
     }
 }
 
-void TWindowChatSymbol::set_from_key(s32 index) {
-    SymbolChatPreset *preset = get_symbol_chat_preset(index);
-    set_selection(preset);
+void TWindowSubSymbolChatPartsSet::set_pos(WindowSpritePart *sprite, s16 x, s16 y) {
+    sprite->x = (f32)(32.0f + (f32)x);
+    sprite->y = (f32)y;
 }
 
-void TWindowChatSymbol::render() {
-    WindowDrawContext *c_arg;
+int TWindowSubSymbolChatPartsSet::get_parts_color(int index) { return symbol_chat_parts_color_table[index]; }
 
-    c_arg = draw_default_entry();
-    if (c_arg->open_tick < 0) {
-        c_arg->scale[0] = (f32) this->open_tick / 7.5f;
-        c_arg->scale[1] = c_arg->scale[0];
-    }
-    draw_quest_message_frame(c_arg);
-    c_arg->inner_x = __fmadds(0.5f, frame_size[0] - 136.0f, c_arg->inner_x);
-    c_arg->inner_y = __fmadds(0.5f, this->frame_size[1] - 90.0f, c_arg->inner_y);
-    draw_visible_window_entries(this, &this->entry_list, c_arg);
-}
-
-void TWindowChatSymbol::run_task() {
-    update_window();
-    update_fade();
-    update_window_entry_list(&entry_list);
-}
-
-
-TWindowChatSymbol::~TWindowChatSymbol() {}
-
-WindowDescriptor window_chat_symbol_settings = {
-    {203.0f, 78.0f}, 50100.0f, &symbol_chat_layout_sprite_records, 0xB,
-};
-
-TWindowChatSymbol::TWindowChatSymbol(const NJS_POINT2 *position, const NJS_POINT2 *size) : TWindowBase((u8 *)&window_chat_symbol_settings, (s16)4, (u8 *)position) {
-    this->m_name = class_name;
-    set_size((f32 *)size);
-    this->selected_preset = 0;
-    this->always_visible = 0;
-}
+int TWindowSubSymbolChatHelp::get_chat_help_color(int index) { return chat_help_color_table[index]; }

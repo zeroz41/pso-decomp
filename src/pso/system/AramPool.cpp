@@ -12,102 +12,45 @@ volatile s32 aram_dma_pending;
 
 void aram_sync_dma_done(uaddr request);
 
-s32 aram_dma_blocking(s32 owner, s32 aram, void *dest, s32 length) {
-    ARQRequest request;
-    s32 len;
-    len = (length + 0x1F) & ~0x1F;
-    aram_dma_pending = 1;
-    DCInvalidateRange(dest, len);
-    ARQPostRequest(&request, owner, 1, 1, aram, (uaddr)dest, len, aram_sync_dma_done);
-    for (;;) {
-        if (aram_dma_pending == 0) break;
-    }
-    DCInvalidateRange(dest, len);
-    return 1;
+void AramBlock::clear() {
+    prev = 0;
+    next = 0;
+    size = 0;
+    addr = 0;
 }
 
-s32 aram_read_sync(s32 owner, s32 aram, void *dest, s32 length) {
-    ARQRequest request;
-    s32 len;
-    len = (length + 0x1F) & ~0x1F;
-    aram_dma_pending = 1;
-    DCInvalidateRange(dest, len);
-    ARQPostRequest(&request, owner, 1, 1, aram, (uaddr)dest, len, aram_sync_dma_done);
-    for (;;) {
-        if (aram_dma_pending == 0) break;
-        run_frame();
-    }
-    DCInvalidateRange(dest, len);
-    return 1;
+void aram_sync_dma_done(uaddr request) {
+    aram_dma_pending = 0;
 }
 
-s32 aram_transfer_sync(s32 owner, void *source, s32 aram, s32 length) {
-    ARQRequest request;
-    s32 len;
-    if (aram == 0 && source == 0) {
-        return 0;
-    }
-    len = (length + 0x1F) & ~0x1F;
-    aram_dma_pending = 1;
-    DCFlushRange(source, len);
-    ARQPostRequest(&request, owner, 0, 1, (uaddr)source, aram, len, aram_sync_dma_done);
-    for (;;) {
-        if (aram_dma_pending == 0) break;
-        run_frame();
-    }
-    return 1;
-}
+AramPool::AramPool(s32 aram_addr, s32 size, s32 max_blocks) {
+    s32 rounded;
+    AramBlock *head;
+    AramBlock *first;
 
-void AramPool::transfer(void *src, void *dst, u32 size, u32 from_aram) {
-    if (from_aram == 0) {
-        aram_transfer_sync(0, src, ((AramBlock *)dst)->addr, size);
-        return;
-    }
-    aram_read_sync(0, ((AramBlock *)src)->addr, dst, size);
-}
-
-void AramPool::merge_free_blocks() {
-    AramBlock *cur;
-    AramBlock *n;
-    cur = m_free_list->next;
-    while ((n = cur->next) != 0) {
-        if (n->addr == cur->addr + cur->size) {
-            cur->next = n->next;
-            cur->size = cur->size + n->size;
-            if (n->next != 0) {
-                n->next->prev = cur;
-            }
-            n->clear();
-        } else {
-            cur = n;
-        }
+    m_blocks = (AramBlock *)xcalloc(max_blocks, sizeof(AramBlock));
+    if (m_blocks != NULL) {
+        m_block_count = max_blocks;
+        rounded = (size + 0x1F) & ~0x1F;
+        m_size = rounded;
+        head = m_blocks;
+        m_free_list = head;
+        first = head + 1;
+        m_free_list->next = first;
+        m_free_list->prev = 0;
+        m_free_list->addr = 0;
+        m_free_list->size = 0;
+        first->next = 0;
+        first->prev = m_blocks;
+        first->addr = aram_addr;
+        first->size = rounded;
     }
 }
 
-AramBlock *AramPool::find_unused_block() {
-    u32 i;
-    if (m_blocks != 0) {
-        for (i = 1; i < m_block_count; i++) {
-            if (m_blocks[i].size == 0) {
-                return &m_blocks[i];
-            }
-        }
-    }
-    return 0;
-}
-
-void AramPool::free(AramBlock *block) {
-    AramBlock *prev;
-    AramBlock *cur;
-    for (prev = m_free_list; (cur = prev->next) != 0; prev = cur) {
-        if (block->addr < cur->addr) {
-            prev->next = block;
-            block->next = cur;
-            block->prev = prev;
-            cur->prev = block;
-            merge_free_blocks();
-            return;
-        }
+AramPool::~AramPool() {
+    if (m_blocks != NULL) {
+        xfree(m_blocks);
+        m_blocks = NULL;
     }
 }
 
@@ -144,44 +87,101 @@ AramBlock *AramPool::alloc(u32 size) {
     return 0;
 }
 
-AramPool::~AramPool() {
-    if (m_blocks != NULL) {
-        xfree(m_blocks);
-        m_blocks = NULL;
+void AramPool::free(AramBlock *block) {
+    AramBlock *prev;
+    AramBlock *cur;
+    for (prev = m_free_list; (cur = prev->next) != 0; prev = cur) {
+        if (block->addr < cur->addr) {
+            prev->next = block;
+            block->next = cur;
+            block->prev = prev;
+            cur->prev = block;
+            merge_free_blocks();
+            return;
+        }
     }
 }
 
-AramPool::AramPool(s32 aram_addr, s32 size, s32 max_blocks) {
-    s32 rounded;
-    AramBlock *head;
-    AramBlock *first;
+AramBlock *AramPool::find_unused_block() {
+    u32 i;
+    if (m_blocks != 0) {
+        for (i = 1; i < m_block_count; i++) {
+            if (m_blocks[i].size == 0) {
+                return &m_blocks[i];
+            }
+        }
+    }
+    return 0;
+}
 
-    m_blocks = (AramBlock *)xcalloc(max_blocks, sizeof(AramBlock));
-    if (m_blocks != NULL) {
-        m_block_count = max_blocks;
-        rounded = (size + 0x1F) & ~0x1F;
-        m_size = rounded;
-        head = m_blocks;
-        m_free_list = head;
-        first = head + 1;
-        m_free_list->next = first;
-        m_free_list->prev = 0;
-        m_free_list->addr = 0;
-        m_free_list->size = 0;
-        first->next = 0;
-        first->prev = m_blocks;
-        first->addr = aram_addr;
-        first->size = rounded;
+void AramPool::merge_free_blocks() {
+    AramBlock *cur;
+    AramBlock *n;
+    cur = m_free_list->next;
+    while ((n = cur->next) != 0) {
+        if (n->addr == cur->addr + cur->size) {
+            cur->next = n->next;
+            cur->size = cur->size + n->size;
+            if (n->next != 0) {
+                n->next->prev = cur;
+            }
+            n->clear();
+        } else {
+            cur = n;
+        }
     }
 }
 
-void aram_sync_dma_done(uaddr request) {
-    aram_dma_pending = 0;
+void AramPool::transfer(void *src, void *dst, u32 size, u32 from_aram) {
+    if (from_aram == 0) {
+        aram_transfer_sync(0, src, ((AramBlock *)dst)->addr, size);
+        return;
+    }
+    aram_read_sync(0, ((AramBlock *)src)->addr, dst, size);
 }
 
-void AramBlock::clear() {
-    prev = 0;
-    next = 0;
-    size = 0;
-    addr = 0;
+s32 aram_transfer_sync(s32 owner, void *source, s32 aram, s32 length) {
+    ARQRequest request;
+    s32 len;
+    if (aram == 0 && source == 0) {
+        return 0;
+    }
+    len = (length + 0x1F) & ~0x1F;
+    aram_dma_pending = 1;
+    DCFlushRange(source, len);
+    ARQPostRequest(&request, owner, 0, 1, (uaddr)source, aram, len, aram_sync_dma_done);
+    for (;;) {
+        if (aram_dma_pending == 0) break;
+        run_frame();
+    }
+    return 1;
+}
+
+s32 aram_read_sync(s32 owner, s32 aram, void *dest, s32 length) {
+    ARQRequest request;
+    s32 len;
+    len = (length + 0x1F) & ~0x1F;
+    aram_dma_pending = 1;
+    DCInvalidateRange(dest, len);
+    ARQPostRequest(&request, owner, 1, 1, aram, (uaddr)dest, len, aram_sync_dma_done);
+    for (;;) {
+        if (aram_dma_pending == 0) break;
+        run_frame();
+    }
+    DCInvalidateRange(dest, len);
+    return 1;
+}
+
+s32 aram_dma_blocking(s32 owner, s32 aram, void *dest, s32 length) {
+    ARQRequest request;
+    s32 len;
+    len = (length + 0x1F) & ~0x1F;
+    aram_dma_pending = 1;
+    DCInvalidateRange(dest, len);
+    ARQPostRequest(&request, owner, 1, 1, aram, (uaddr)dest, len, aram_sync_dma_done);
+    for (;;) {
+        if (aram_dma_pending == 0) break;
+    }
+    DCInvalidateRange(dest, len);
+    return 1;
 }

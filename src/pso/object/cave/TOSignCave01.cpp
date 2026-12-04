@@ -12,6 +12,9 @@
 #include "pso/system/NinjaTypes.h"
 #include <ginja/MatrixReflect.h>
 
+#pragma dont_inline off
+#pragma inline_depth(1)
+
 const char *bm_fs_obj_dokanban01_model_names[] = {"fs_obj_dokanban01.gj", NULL};
 const char *bm_fs_obj_dokanban01_motion_names[] = {NULL};
 BmlResourceDescriptor bm_fs_obj_dokanban01_resource_descriptor = {
@@ -20,16 +23,20 @@ BmlResourceDescriptor bm_fs_obj_dokanban01_resource_descriptor = {
 const char *sign_cave01_class_name = "TOSignCave01";
 BmlResource *sign_cave01_bml_resource;
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-void TOSignCave01::render() {
-    render_cave_sign(this);
+TOSignCave01::TOSignCave01(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = sign_cave01_class_name;
+    apply_object_set_data(set_data);
+    model = sign_cave01_bml_resource->models[0].model;
+    texlist = sign_cave01_bml_resource->models[0].texlist;
+    view_range = 500.0f;
+    model_radius = 100.0f;
 }
-#pragma pop
 
-void *TOSignCave01::create(ObjectSetData *set_data) {
-    return new TOSignCave01(tl_05, set_data);
+TOSignCave01::~TOSignCave01() {}
+
+void TOSignCave01::load_shared_resource() {
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_dokanban01_resource_descriptor, 0, 0, NULL);
+    sign_cave01_bml_resource = resource;
 }
 
 void TOSignCave01::release_static_resource() {
@@ -39,18 +46,11 @@ void TOSignCave01::release_static_resource() {
     }
 }
 
-void TOSignCave01::load_shared_resource() {
-    BmlResource *resource = new BmlResource(1, &bm_fs_obj_dokanban01_resource_descriptor, 0, 0, NULL);
-    sign_cave01_bml_resource = resource;
+void *TOSignCave01::create(ObjectSetData *set_data) {
+    return new TOSignCave01(tl_05, set_data);
 }
 
-TOSignCave01::~TOSignCave01() {}
 
-TOSignCave01::TOSignCave01(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = sign_cave01_class_name;
-    apply_object_set_data(set_data);
-    model = sign_cave01_bml_resource->models[0].model;
-    texlist = sign_cave01_bml_resource->models[0].texlist;
-    view_range = 500.0f;
-    model_radius = 100.0f;
+void TOSignCave01::render() {
+    render_cave_sign(this);
 }

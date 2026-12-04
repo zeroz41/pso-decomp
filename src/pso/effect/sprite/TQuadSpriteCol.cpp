@@ -13,9 +13,14 @@
 #include <ginja/ScreenQuadDraw.h>
 #include <ginja/DebugFont.h>
 
-#pragma readonly_strings on
+const char *quad_sprite_col_class_name = "TQuadSpriteCol";
 
-void TQuadSprite::render() {
+TQuadSpriteCol::TQuadSpriteCol(TObject *parent, ParticleDefinition *sprite_definition)
+    : TQuadSprite(parent, sprite_definition) {
+    m_name = quad_sprite_col_class_name;
+}
+
+TQuadSpriteCol::~TQuadSpriteCol() {
 }
 
 void TQuadSpriteCol::render() {
@@ -103,12 +108,5 @@ void TQuadSpriteCol::render() {
     set_default_alpha_blend();
 }
 
-TQuadSpriteCol::~TQuadSpriteCol() {
-}
-
-const char *quad_sprite_col_class_name = "TQuadSpriteCol";
-
-TQuadSpriteCol::TQuadSpriteCol(TObject *parent, ParticleDefinition *sprite_definition)
-    : TQuadSprite(parent, sprite_definition) {
-    m_name = quad_sprite_col_class_name;
+void TQuadSprite::render() {
 }

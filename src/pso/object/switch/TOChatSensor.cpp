@@ -1,6 +1,3 @@
-#pragma defer_codegen on
-#pragma readonly_strings on
-
 #include "pso/quest/TQuestManager.h"
 #include "pso/object/switch/TOChatSensorCapture.h"
 
@@ -26,7 +23,6 @@ const char *chat_sensor_capture_class_name = "TOChatSensorCapture";
 
 #include "pso/system/NinjaTypes.h"
 
-
 #include "pso/system/task/TObject.h"
 
 #include "pso/player/TObjPlayer.h"
@@ -45,7 +41,6 @@ const char *chat_sensor_capture_class_name = "TOChatSensorCapture";
 
 #include "pso/network/TGameProtocol.h"
 
-
 #include "pso/system/byteswap.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/MallocLoadFilePrc.h"
@@ -54,12 +49,14 @@ const char *chat_sensor_capture_class_name = "TOChatSensorCapture";
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/chat/ChatKeyword.h"
 
-
 TOChatSensorFolder *chat_sensor_folder_instance;
 
 ChatSensorTable *chat_sensor_table;
 
 TOChatSensorCapture *chat_sensor_capture_instance;
+
+// Bytes allocated for each captured chat message.
+enum chat_sensor_message_size { CHAT_SENSOR_MESSAGE_SIZE = 256 };
 
 void G_SetSwitchFlagFromTimer_6x93::init() {
     header.subcommand = 0x93;
@@ -269,11 +266,9 @@ void TOChatSensorCapture::create_instance(TObject *parent) {
     }
 }
 
-// Bytes allocated for each captured chat message.
-enum chat_sensor_message_size { CHAT_SENSOR_MESSAGE_SIZE = 256 };
-
 #pragma push
 #pragma opt_common_subs off
+
 TOChatSensorCapture::TOChatSensorCapture(TObject *parent) : TObject(parent) {
     m_name = chat_sensor_capture_class_name;
     s32 i = 0;
@@ -287,6 +282,7 @@ TOChatSensorCapture::TOChatSensorCapture(TObject *parent) : TObject(parent) {
 }
 
 #pragma pop
+
 TOChatSensorCapture::~TOChatSensorCapture() {
     for (int i = 0; i != ARRAY_COUNT(messages); i++) delete[] messages[i];
     chat_sensor_capture_instance = 0;

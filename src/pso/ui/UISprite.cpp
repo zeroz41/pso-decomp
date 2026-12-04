@@ -338,26 +338,6 @@ const NJS_POINT3 creation_ruler_line_vertices[32] = {
     { 7.5f, 24.0f, 0.0f },
 };
 
-
-void draw_creation_ruler_lines(f32 fade) {
-    NJS_POINT3COL d;
-    u32 colors[32];
-    u32 c;
-    s32 i;
-    c = ((u32)(24.0f * fade) << 24) | 0xFF0000 | 0xFFA0;
-    for (i = 0; i < ARRAY_COUNT(colors); i++) {
-        colors[i] = c;
-    }
-    d.p = const_cast<NJS_POINT3 *>(creation_ruler_line_vertices);
-    d.col = colors;
-    d.tex = NULL;
-    d.num = 32;
-    draw_line_list(&d, 16, 5);
-    c = (u32)(64.0f * fade) | 0x40400000 | 0x4000;
-    creation_ruler_line_colors[0] = creation_ruler_line_colors[1] = c;
-    draw_tri_fan_3d(&creation_ruler_line_desc, 4, 7);
-}
-
 NJS_POINT3 creation_ruler_line_verts[4] = {
     { -7.5f, 0.0f, -0.1f },
     { 7.5f, 0.0f, -0.1f },
@@ -369,28 +349,77 @@ u32 creation_ruler_line_colors[4] = { 0x40404000, 0x40404000, 0xFFFFFF00, 0xFFFF
 
 NJS_POINT3COL creation_ruler_line_desc = { creation_ruler_line_verts, creation_ruler_line_colors, NULL, 4 };
 
-s32 TObjCMMainMenu::get_creation_sprite_id(s32 sprite_id) {
-    NJS_TEXANIM *cells;
-    resolve_creation_sprite_table(&cells, &sprite_id);
-    return cells[sprite_id].sx;
-}
-
 f32 ui_sprite_scale = 1.0f;
 
+TObjCMIcon *cmicon_instance;
+s32 creation_sprite_table_index;
 
-void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth,
-                                 f32 alpha, f32, f32, f32) {
-    NJS_TEXANIM *cells;
-    s32 id;
-    vec2f pos;
-    NJS_TEXANIM *cell;
-    copy_vec2(&pos, (void *)position);
-    id = sprite_id;
-    resolve_creation_sprite_table(&cells, &id);
-    cell = &cells[id];
-    pos.x += (f32)cell->cx;
-    pos.y += (f32)cell->cy;
-    draw_ui_sprite_scaled(sprite_id, &pos, scale, depth, alpha);
+void load_creation_sprites(void) {
+    creation_sprite_table_index = 0;
+    ui_sprite_scale = 1.0f;
+    if (current_language != LANGUAGE_JAPANESE) {
+        creation_sprite_table_index = 1;
+    }
+    TObjCMIcon::init_icon_table();
+    cmicon_instance = TObjCMIcon::create(tl_06);
+    psoLoadTexturePvmFile(ccconsole_pvm_file_name_table[creation_sprite_table_index],
+                                  &creation_sprite_table);
+}
+
+void free_creation_sprites(void) {
+    if (cmicon_instance != NULL) {
+        cmicon_instance->queue_destruction();
+    }
+    cmicon_instance = NULL;
+    release_texture_list(&creation_sprite_table);
+}
+
+void resolve_creation_sprite_table(NJS_TEXANIM **table, s32 *id) {
+    if (*id < 143) {
+        *table = creation_sprite_cells_common;
+        return;
+    }
+    *id -= 143;
+    if (creation_sprite_table_index == 0) {
+        *table = creation_sprite_cells_japanese;
+        return;
+    }
+    *table = creation_sprite_cells_other_language;
+}
+
+void TChCrEffWall::draw_default_sprite(s32 sprite_id, const vec2f *position, f32 depth) {
+    draw_ui_sprite(sprite_id, position, depth, 1.0f);
+}
+
+void draw_ui_sprite_opaque(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth) {
+    draw_ui_sprite_scaled(sprite_id, position, scale, depth, 1.0f);
+}
+
+void draw_ui_sprite(s32 sprite_id, const vec2f *position, f32 depth, f32 alpha) {
+    vec2f scale;
+    if (!(alpha <= 0.0f)) {
+        scale.y = 1.0f;
+        scale.x = 1.0f;
+        draw_ui_sprite_scaled(sprite_id, position, &scale, depth, alpha);
+    }
+}
+
+void draw_ui_sprite_scaled(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha) {
+    if (!(alpha <= 0.0f)) {
+        draw_ui_sprite_shaded(sprite_id, position, scale, depth, alpha, 1.0f);
+    }
+}
+
+void draw_ui_sprite_shaded(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha,
+                           f32 brightness) {
+    UISpriteTint tint;
+    if (!(alpha <= 0.0f)) {
+        tint.alpha = alpha;
+        tint.channels[2] = brightness;
+        tint.channels[1] = brightness;
+        tint.channels[0] = brightness;
+        draw_ui_sprite_tinted(sprite_id, (vec2f *)position, (vec2f *)scale, &tint, depth);
+    }
 }
 
 // The pointers are not const: CW keeps each load after the previous store only for non-const
@@ -412,76 +441,42 @@ void draw_ui_sprite_tinted(s32 sprite_id, vec2f *position, vec2f *scale, UISprit
     }
 }
 
-void draw_ui_sprite_shaded(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha,
-                           f32 brightness) {
-    UISpriteTint tint;
-    if (!(alpha <= 0.0f)) {
-        tint.alpha = alpha;
-        tint.channels[2] = brightness;
-        tint.channels[1] = brightness;
-        tint.channels[0] = brightness;
-        draw_ui_sprite_tinted(sprite_id, (vec2f *)position, (vec2f *)scale, &tint, depth);
+void draw_creation_sprite_offset(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth,
+                                 f32 alpha, f32, f32, f32) {
+    NJS_TEXANIM *cells;
+    s32 id;
+    vec2f pos;
+    NJS_TEXANIM *cell;
+    copy_vec2(&pos, (void *)position);
+    id = sprite_id;
+    resolve_creation_sprite_table(&cells, &id);
+    cell = &cells[id];
+    pos.x += (f32)cell->cx;
+    pos.y += (f32)cell->cy;
+    draw_ui_sprite_scaled(sprite_id, &pos, scale, depth, alpha);
+}
+
+s32 TObjCMMainMenu::get_creation_sprite_id(s32 sprite_id) {
+    NJS_TEXANIM *cells;
+    resolve_creation_sprite_table(&cells, &sprite_id);
+    return cells[sprite_id].sx;
+}
+
+void draw_creation_ruler_lines(f32 fade) {
+    NJS_POINT3COL d;
+    u32 colors[32];
+    u32 c;
+    s32 i;
+    c = ((u32)(24.0f * fade) << 24) | 0xFF0000 | 0xFFA0;
+    for (i = 0; i < ARRAY_COUNT(colors); i++) {
+        colors[i] = c;
     }
+    d.p = const_cast<NJS_POINT3 *>(creation_ruler_line_vertices);
+    d.col = colors;
+    d.tex = NULL;
+    d.num = 32;
+    draw_line_list(&d, 16, 5);
+    c = (u32)(64.0f * fade) | 0x40400000 | 0x4000;
+    creation_ruler_line_colors[0] = creation_ruler_line_colors[1] = c;
+    draw_tri_fan_3d(&creation_ruler_line_desc, 4, 7);
 }
-
-void draw_ui_sprite_scaled(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth, f32 alpha) {
-    if (!(alpha <= 0.0f)) {
-        draw_ui_sprite_shaded(sprite_id, position, scale, depth, alpha, 1.0f);
-    }
-}
-
-void draw_ui_sprite(s32 sprite_id, const vec2f *position, f32 depth, f32 alpha) {
-    vec2f scale;
-    if (!(alpha <= 0.0f)) {
-        scale.y = 1.0f;
-        scale.x = 1.0f;
-        draw_ui_sprite_scaled(sprite_id, position, &scale, depth, alpha);
-    }
-}
-
-
-void draw_ui_sprite_opaque(s32 sprite_id, const vec2f *position, const vec2f *scale, f32 depth) {
-    draw_ui_sprite_scaled(sprite_id, position, scale, depth, 1.0f);
-}
-
-void TChCrEffWall::draw_default_sprite(s32 sprite_id, const vec2f *position, f32 depth) {
-    draw_ui_sprite(sprite_id, position, depth, 1.0f);
-}
-
-
-TObjCMIcon *cmicon_instance;
-s32 creation_sprite_table_index;
-
-void resolve_creation_sprite_table(NJS_TEXANIM **table, s32 *id) {
-    if (*id < 143) {
-        *table = creation_sprite_cells_common;
-        return;
-    }
-    *id -= 143;
-    if (creation_sprite_table_index == 0) {
-        *table = creation_sprite_cells_japanese;
-        return;
-    }
-    *table = creation_sprite_cells_other_language;
-}
-
-void free_creation_sprites(void) {
-    if (cmicon_instance != NULL) {
-        cmicon_instance->queue_destruction();
-    }
-    cmicon_instance = NULL;
-    release_texture_list(&creation_sprite_table);
-}
-
-void load_creation_sprites(void) {
-    creation_sprite_table_index = 0;
-    ui_sprite_scale = 1.0f;
-    if (current_language != LANGUAGE_JAPANESE) {
-        creation_sprite_table_index = 1;
-    }
-    TObjCMIcon::init_icon_table();
-    cmicon_instance = TObjCMIcon::create(tl_06);
-    psoLoadTexturePvmFile(ccconsole_pvm_file_name_table[creation_sprite_table_index],
-                                  &creation_sprite_table);
-}
-

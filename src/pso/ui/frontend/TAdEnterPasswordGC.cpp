@@ -23,10 +23,8 @@
 #include <string.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
 
-
 static const f32 enter_password_item_rect_table[2][2] = {{155.0f, 231.0f}, {155.0f, 251.0f}};
 const char *TAdEnterPasswordGC::class_name = "TAdEnterPasswordGC";
-
 
 typedef void (TAdEnterPasswordGC::*StateHandler)();
 
@@ -34,34 +32,55 @@ typedef void (TAdEnterPasswordGC::*StateHandler)();
 TAdEnterPasswordGCInputBuffer TAdEnterPasswordGC::input_buffer = { 0 };
 #pragma explicit_zero_data off
 
-void TAdEnterPasswordGC::render() {
-    if (TMainTask::get_render_pass() == 1) { return;
+TAdEnterPasswordGC::TAdEnterPasswordGC(TObject *parent) : TAdEnterBaseGC(parent) {
+    m_name = TAdEnterPasswordGC::class_name;
+    reset(2);
+    password_entry_dispatch_state = 0;
+    len = 0;
+    if (TAdSinglePlyChrSelectGC::get_instance()->password[0] != 0) {
+        set_password(TAdSinglePlyChrSelectGC::get_instance()->password);
+        request_main_phase(MAIN_PHASE_ONLINE);
+        queue_destruction();
+        return;
+    }
+    create_parts();
+    new TAdTitleGC(this, 12);
+}
+
+TAdEnterPasswordGC::~TAdEnterPasswordGC() {}
+
+void TAdEnterPasswordGC::set_password(const char *password) {
+    memset(&TAdEnterPasswordGC::input_buffer.value, 0, 9);
+    strncpy((char *)&TAdEnterPasswordGC::input_buffer.value, password, 9);
+}
+
+void TAdEnterPasswordGC::run_task() {
+    get_title_position(password_screen_status_line_position);
+    prev_state = password_entry_dispatch_state;
+    static StateHandler tbl[5] = {
+        (StateHandler)&TAdEnterPasswordGC::open_keyboard_window,
+        (StateHandler)&TAdEnterPasswordGC::update_password_input,
+        (StateHandler)&TAdEnterPasswordGC::request_transition,
+        (StateHandler)&TAdEnterPasswordGC::open_sn_ak_pass_confirm,
+        (StateHandler)&TAdEnterPasswordGC::close_window_and_destroy,
+    };
+    (this->*tbl[password_entry_dispatch_state])();
+    if (prev_state != password_entry_dispatch_state) {
+        close_delay_ticks = 0;
     }
 }
 
-void TAdEnterPasswordGC::close_window_and_destroy(void *arg) {
-    s32 tick;
-    if (prompt_window != NULL) {
-        prompt_window->close();
-        prompt_window = NULL;
+void TAdEnterPasswordGC::open_keyboard_window(void *arg) {
+    prompt_window = show_message_window(this, 2);
+    callback_window = create_default_callback();
+    if (select_cursor != NULL) {
+        select_cursor->reset_entries();
+        select_cursor->append_entry(enter_password_item_rect_table[0]);
+        select_cursor->lock_navigation();
     }
-    if (callback_window != NULL) {
-        callback_window->close();
-        callback_window = NULL;
-    }
-    if (password_entry_keyboard_control != NULL) {
-        password_entry_keyboard_control->queue_destruction();
-        password_entry_keyboard_control = NULL;
-    }
-    tick = close_delay_ticks + 1;
-    close_delay_ticks = tick;
-    if ((f32)tick > 5.5f) {
-        password_entry_dispatch_state = pending_dispatch_state;
-    }
+    password_entry_keyboard_control = TAdEnterSerialAccessGC::create_keyboard_control(this, 2);
+    password_entry_dispatch_state = 1;
 }
-
-void TAdEnterPasswordGC::open_sn_ak_pass_confirm(void *arg) { TAdMultiChgGameModeGC::open_sn_ak_pass_confirm_scene(); }
-void TAdEnterPasswordGC::request_transition(void *arg) { TAdMultiChgGameModeGC::open_lic_agreement_scene(); }
 
 void TAdEnterPasswordGC::update_password_input(void *arg) {
   char *buf = password_entry_keyboard_control->realloc_buffer();
@@ -142,53 +161,32 @@ void TAdEnterPasswordGC::update_password_input(void *arg) {
   len = strlen(buf);
   delete[] buf;
 }
+void TAdEnterPasswordGC::request_transition(void *arg) { TAdMultiChgGameModeGC::open_lic_agreement_scene(); }
 
-void TAdEnterPasswordGC::open_keyboard_window(void *arg) {
-    prompt_window = show_message_window(this, 2);
-    callback_window = create_default_callback();
-    if (select_cursor != NULL) {
-        select_cursor->reset_entries();
-        select_cursor->append_entry(enter_password_item_rect_table[0]);
-        select_cursor->lock_navigation();
+void TAdEnterPasswordGC::open_sn_ak_pass_confirm(void *arg) { TAdMultiChgGameModeGC::open_sn_ak_pass_confirm_scene(); }
+
+void TAdEnterPasswordGC::close_window_and_destroy(void *arg) {
+    s32 tick;
+    if (prompt_window != NULL) {
+        prompt_window->close();
+        prompt_window = NULL;
     }
-    password_entry_keyboard_control = TAdEnterSerialAccessGC::create_keyboard_control(this, 2);
-    password_entry_dispatch_state = 1;
-}
-
-void TAdEnterPasswordGC::run_task() {
-    get_title_position(password_screen_status_line_position);
-    prev_state = password_entry_dispatch_state;
-    static StateHandler tbl[5] = {
-        (StateHandler)&TAdEnterPasswordGC::open_keyboard_window,
-        (StateHandler)&TAdEnterPasswordGC::update_password_input,
-        (StateHandler)&TAdEnterPasswordGC::request_transition,
-        (StateHandler)&TAdEnterPasswordGC::open_sn_ak_pass_confirm,
-        (StateHandler)&TAdEnterPasswordGC::close_window_and_destroy,
-    };
-    (this->*tbl[password_entry_dispatch_state])();
-    if (prev_state != password_entry_dispatch_state) {
-        close_delay_ticks = 0;
+    if (callback_window != NULL) {
+        callback_window->close();
+        callback_window = NULL;
+    }
+    if (password_entry_keyboard_control != NULL) {
+        password_entry_keyboard_control->queue_destruction();
+        password_entry_keyboard_control = NULL;
+    }
+    tick = close_delay_ticks + 1;
+    close_delay_ticks = tick;
+    if ((f32)tick > 5.5f) {
+        password_entry_dispatch_state = pending_dispatch_state;
     }
 }
 
-void TAdEnterPasswordGC::set_password(const char *password) {
-    memset(&TAdEnterPasswordGC::input_buffer.value, 0, 9);
-    strncpy((char *)&TAdEnterPasswordGC::input_buffer.value, password, 9);
-}
-
-TAdEnterPasswordGC::~TAdEnterPasswordGC() {}
-
-TAdEnterPasswordGC::TAdEnterPasswordGC(TObject *parent) : TAdEnterBaseGC(parent) {
-    m_name = TAdEnterPasswordGC::class_name;
-    reset(2);
-    password_entry_dispatch_state = 0;
-    len = 0;
-    if (TAdSinglePlyChrSelectGC::get_instance()->password[0] != 0) {
-        set_password(TAdSinglePlyChrSelectGC::get_instance()->password);
-        request_main_phase(MAIN_PHASE_ONLINE);
-        queue_destruction();
-        return;
+void TAdEnterPasswordGC::render() {
+    if (TMainTask::get_render_pass() == 1) { return;
     }
-    create_parts();
-    new TAdTitleGC(this, 12);
 }

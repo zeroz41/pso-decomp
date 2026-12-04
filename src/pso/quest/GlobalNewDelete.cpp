@@ -12,29 +12,9 @@
 // One TU: its .sdata holds enable_v2_features, its .data the TUnk_8048DF58 vtable.
 int enable_v2_features = 1;
 
-player_stats *TObjChara::get_stats() { return stat_block; }
+void *alloc(u32 size) { return xmalloc(size); }
 
-u8 *TQuestListVM::get_quest_bin() { return decrypted_quest_buffer; }
-
-void TQuestListVM::reset() { decrypted_quest_buffer = NULL; }
-
-TQuestVmDownLoadServer *get_quest_vm_download_server(void) {
-    return quest_vm_download_server_instance;
-}
-
-void debug_print(const char *text) {
-
-}
-
-void debug_printf(const char *format, ...) {}
-
-void init_quest_vm_stub(void) {}
-
-void operator delete(void *p) throw() {
-    xfree(p);
-}
-
-void *operator new(size_t size) { return xmalloc(size); }
+u8 *alloc_zeroed_array(s32 count, s32 size) { return (u8 *)xcalloc(count, size); }
 
 void safe_free(void *allocation) {
     if (allocation != NULL) {
@@ -42,9 +22,29 @@ void safe_free(void *allocation) {
     }
 }
 
-u8 *alloc_zeroed_array(s32 count, s32 size) { return (u8 *)xcalloc(count, size); }
+void *operator new(size_t size) { return xmalloc(size); }
 
-void *alloc(u32 size) { return xmalloc(size); }
+void operator delete(void *p) throw() {
+    xfree(p);
+}
+
+void init_quest_vm_stub(void) {}
+
+void debug_printf(const char *format, ...) {}
+
+void debug_print(const char *text) {
+
+}
+
+TQuestVmDownLoadServer *get_quest_vm_download_server(void) {
+    return quest_vm_download_server_instance;
+}
+
+void TQuestListVM::reset() { decrypted_quest_buffer = NULL; }
+
+u8 *TQuestListVM::get_quest_bin() { return decrypted_quest_buffer; }
+
+player_stats *TObjChara::get_stats() { return stat_block; }
 
 // The unit's global TUnk_8048DF58: __sinit constructs it and registers its destructor.
 TUnk_8048DF58 lbl_805005A4;

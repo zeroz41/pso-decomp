@@ -17,10 +17,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
-
-
-#pragma defer_codegen on
-#pragma readonly_strings on
 static const char *TBoss3VoloptCtrl_name = "TBoss3VoloptCtrl";
 
 TBoss3VoloptCtrl::TBoss3VoloptCtrl() : TObject(tl_02) {

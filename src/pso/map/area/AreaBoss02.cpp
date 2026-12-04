@@ -11,19 +11,10 @@
 #include "pso/boss/derolle/TObjBoss2Dust.h"
 #include "pso/map/FloorWaveEvents.h"
 
-#pragma readonly_strings on
-
 // Load and release hooks run by run_load_callback_table / call_funcs_reverse.
 void (*boss2_tunnel_callbacks[2])(void) = {init_boss2_tunnel, free_boss2_tunnel};
 
-void cleanup_boss2_area(void) {
-    refresh_render_state();
-    stop_audio_streams();
-    call_funcs_reverse(boss2_tunnel_callbacks, sizeof(boss2_tunnel_callbacks));
-    unload_current_floor_resources();
-    update_current_floor();
-    TLobby::clear_session_buffers();
-}
+void debug_area_hook(s32 _w0) {}
 
 s32 init_boss2_area(void) {
     load_floor_sound_bank(get_current_floor_area());
@@ -39,4 +30,11 @@ s32 init_boss2_area(void) {
     return 1;
 }
 
-void debug_area_hook(s32 _w0) {}
+void cleanup_boss2_area(void) {
+    refresh_render_state();
+    stop_audio_streams();
+    call_funcs_reverse(boss2_tunnel_callbacks, sizeof(boss2_tunnel_callbacks));
+    unload_current_floor_resources();
+    update_current_floor();
+    TLobby::clear_session_buffers();
+}

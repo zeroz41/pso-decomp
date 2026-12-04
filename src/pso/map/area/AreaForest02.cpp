@@ -11,16 +11,6 @@
 #include "pso/object/ambient/TObjRainCtrl.h"
 #include "pso/map/FloorWaveEvents.h"
 
-#pragma readonly_strings on
-
-void cleanup_forest2_area(void) {
-    refresh_render_state();
-    stop_audio_streams();
-    unload_current_floor_resources();
-    update_current_floor();
-    TLobby::clear_session_buffers();
-}
-
 s32 init_forest2_area(void) {
     load_floor_sound_bank(get_current_floor_area());
     if (TLobby::check_disconnect_conditions() != 0) {
@@ -36,4 +26,12 @@ s32 init_forest2_area(void) {
         init_music_sequencer(0);
     }
     return 1;
+}
+
+void cleanup_forest2_area(void) {
+    refresh_render_state();
+    stop_audio_streams();
+    unload_current_floor_resources();
+    update_current_floor();
+    TLobby::clear_session_buffers();
 }

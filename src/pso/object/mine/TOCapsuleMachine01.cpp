@@ -29,14 +29,44 @@ s32 lbl_805D58C4;
 s32 capsule_machine01_last_update_frame_tick;
 GinjaModel *capsule_machine_ginja_mesh_handle;
 
-// Scrolls the capsule's light mesh once per frame, however many capsules
-// stand on the floor.
-void TOCapsuleMachine01::run_task() {
-    if (capsule_machine01_last_update_frame_tick != actor_frame_tick) {
-        capsule_machine01_last_update_frame_tick = actor_frame_tick;
-        scroll_ginja_mesh_uvs(capsule_machine_ginja_mesh_handle, 0, 5, 4, 1);
-        PPCSync();
+TOCapsuleMachine01::TOCapsuleMachine01(ObjectSetData *set_data) : TObjMapObject(tl_05) {
+    m_name = TOCapsuleMachine01_class_name;
+    apply_object_set_data(set_data);
+    model = capsule_machine01_model_resource->models[0].model;
+    texlist = capsule_machine01_model_resource->models[0].texlist;
+    view_range = 500.0f;
+    model_radius = 50.0f;
+    actorFlags |= 0x40000000;
+    init_collision_body_parts(this, capsule_machine01_collision_body, 1);
+    refresh_collision_body_centers();
+    register_object_by_id();
+}
+
+TOCapsuleMachine01::~TOCapsuleMachine01() {
+    free_collision_body_parts(this);
+    unregister_object_by_id();
+}
+
+void TOCapsuleMachine01::alloc_and_load_resource() {
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_cap_moto_resource_descriptor, 0, 0, NULL);
+    NJS_OBJECT *root;
+    capsule_machine01_model_resource = resource;
+    root = (NJS_OBJECT *)resource->models[0].model;
+    capsule_machine_ginja_mesh_handle = root->child->sibling->child->sibling->ginja_model;
+    capsule_machine01_last_update_frame_tick = 0;
+}
+
+void TOCapsuleMachine01::reset_static_state() {
+    capsule_machine01_last_update_frame_tick = 0;
+    lbl_805D58C4 = 0;
+    if (capsule_machine01_model_resource != NULL) {
+        delete capsule_machine01_model_resource;
+        capsule_machine01_model_resource = NULL;
     }
+}
+
+void *TOCapsuleMachine01::create(ObjectSetData *set_data) {
+    return new TOCapsuleMachine01(set_data);
 }
 
 void TOCapsuleMachine01::render() {
@@ -50,42 +80,12 @@ void TOCapsuleMachine01::render() {
     }
 }
 
-void *TOCapsuleMachine01::create(ObjectSetData *set_data) {
-    return new TOCapsuleMachine01(set_data);
-}
-
-void TOCapsuleMachine01::reset_static_state() {
-    capsule_machine01_last_update_frame_tick = 0;
-    lbl_805D58C4 = 0;
-    if (capsule_machine01_model_resource != NULL) {
-        delete capsule_machine01_model_resource;
-        capsule_machine01_model_resource = NULL;
+// Scrolls the capsule's light mesh once per frame, however many capsules
+// stand on the floor.
+void TOCapsuleMachine01::run_task() {
+    if (capsule_machine01_last_update_frame_tick != actor_frame_tick) {
+        capsule_machine01_last_update_frame_tick = actor_frame_tick;
+        scroll_ginja_mesh_uvs(capsule_machine_ginja_mesh_handle, 0, 5, 4, 1);
+        PPCSync();
     }
-}
-
-void TOCapsuleMachine01::alloc_and_load_resource() {
-    BmlResource *resource = new BmlResource(1, &bm_fs_obj_cap_moto_resource_descriptor, 0, 0, NULL);
-    NJS_OBJECT *root;
-    capsule_machine01_model_resource = resource;
-    root = (NJS_OBJECT *)resource->models[0].model;
-    capsule_machine_ginja_mesh_handle = root->child->sibling->child->sibling->ginja_model;
-    capsule_machine01_last_update_frame_tick = 0;
-}
-
-TOCapsuleMachine01::~TOCapsuleMachine01() {
-    free_collision_body_parts(this);
-    unregister_object_by_id();
-}
-
-TOCapsuleMachine01::TOCapsuleMachine01(ObjectSetData *set_data) : TObjMapObject(tl_05) {
-    m_name = TOCapsuleMachine01_class_name;
-    apply_object_set_data(set_data);
-    model = capsule_machine01_model_resource->models[0].model;
-    texlist = capsule_machine01_model_resource->models[0].texlist;
-    view_range = 500.0f;
-    model_radius = 50.0f;
-    actorFlags |= 0x40000000;
-    init_collision_body_parts(this, capsule_machine01_collision_body, 1);
-    refresh_collision_body_centers();
-    register_object_by_id();
 }

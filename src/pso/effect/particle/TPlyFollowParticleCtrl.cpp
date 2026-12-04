@@ -1,7 +1,3 @@
-// Built with -inline off,deferred (GAME_EXCEPTIONS in configure.py), which emits functions
-// in reverse source order: bodies here run from the highest address down.
-
-#pragma readonly_strings on
 #include "pso/effect/particle/ParticleFactory.h"
 #include "types.h"
 #include "pso/system/memory.h"
@@ -97,9 +93,6 @@ Vec *TPlyPtclObjectRightHand::get_center() {
 }
 
 TParticleCtrl *emit_player_particle(void *owner, const Vec *position, s32 id) { return spawn_particle_effect(position, id); }
-
-// The emitters below take target_id as an int while find_entity_by_id and set_owner_id
-// take u16, and the int is passed on unconverted, so both are called through int prototypes.
 
 TParticleCtrl *PlayerHandParticles::emit_effect_on_entity(u16 target_id, s32 id) {
     TObjCollidable *target = find_entity_by_id(target_id);

@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-#pragma readonly_strings on
 #include "pso/system/memory.h"
 #include "types.h"
 #include <stdlib.h>
@@ -189,6 +187,7 @@ void TBGLightningCtrl::run_task() {
 
 void TBGLightningCtrl::render() {}
 
+#pragma push
 #pragma fp_contract on
 void TBGLightningCtrl::spawn_lightning_at_angle(s32 angle) {
     Vec pos;
@@ -198,6 +197,6 @@ void TBGLightningCtrl::spawn_lightning_at_angle(s32 angle) {
     pos.z = scale.x * cos_table_lookup(angle);
     TBGLightning::create(this, &pos, scale.z * FUSED_MUL_ADD(0.3f, ((1.0f / 32768.0f) * (f32)rand()), 1.0f));
 }
-#pragma fp_contract reset
+#pragma pop
 
 void bind_lightning_texture(void) { set_texture_list(bg_lightning_texture_handle); }

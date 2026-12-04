@@ -21,78 +21,40 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/object/base/EntityId.h"
 
+void CursorAction::set_talk() { kind = CURSOR_ACTION_TALK; }
 
-void TOQuestTalkBase::update_demo() {}
-
-void TOQuestTalkBase::apply_saved_state(QuestObjectEntry *state, s32) {
-    object_state = state->flags;
+TOQuestTalkBase::TOQuestTalkBase(TObject *parent) : TObjMapObject(parent) {
+    switch_id = -1;
+    activation = 0;
+    object_state = 0;
+    active = 0;
+    script_id = 0;
+    quest_label = 0;
+    cursor_action.set_talk();
+    quest_thread = NULL;
+    visible = 1;
 }
 
-void TOQuestTalkBase::interact(u16 client) {
-    TObjPlayer *player;
-    if (quest_label > 0) {
-        if (client == local_client_id) {
-            player = get_player_by_client_id(client);
-            if (player == NULL || (s32)object_state != 1) {
-                return;
+TOQuestTalkBase::~TOQuestTalkBase() {}
+
+void TOQuestTalkBase::render() {
+    visible = update_object_view_visibility(view_range, model_radius);
+    if (visible == 1) {
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, rotation.y);
+        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texlist));
+        if (active == 1) {
+            if (motion != NULL) {
+                draw_model_motion(model, motion, animation_frame);
+            } else {
+                draw_chunk_object(model);
             }
-            object_state = 2;
-            interactor = client;
-            send_impose_hold(player, -1);
         } else {
-            interactor = NO_ENTITY_ID;
+            draw_chunk_model(model->model);
         }
+        pop_matrix();
     }
-}
-
-s32 TOQuestTalkBase::update_active_state() {
-    switch (activation) {
-    case 1:
-        if (is_any_player_within_radius_xz(4900.0f)) {
-            active = 1;
-        } else {
-            active = 0;
-        }
-        break;
-    case 2:
-        if (is_current_floor_switch_set((u16)switch_id) == 1) {
-            active = 1;
-        } else {
-            active = 0;
-        }
-        break;
-    }
-    return active;
-}
-
-void TOQuestTalkBase::set_quest_label(s32 label) {
-    if (label < 0) {
-        label = 0;
-    }
-    quest_label = label;
-}
-
-void TOQuestTalkBase::set_script_id(s32 id) {
-    if (id < 0) {
-        id = 0;
-    }
-    script_id = id;
-}
-
-// Set entry params: 4 the switch (-1 a nearby player, above 0xFF never), 5 the
-// script id, 6 the quest label.
-s32 TOQuestTalkBase::read_set_params() {
-    switch_id = set_params[0];
-    if (switch_id > 0xFF) {
-        activation = 0;
-    } else if (switch_id < 0) {
-        activation = 1;
-    } else {
-        activation = 2;
-    }
-    set_script_id(set_params[1]);
-    set_quest_label(set_params[2]);
-    return switch_id;
 }
 
 void TOQuestTalkBase::run_task() {
@@ -157,38 +119,75 @@ void TOQuestTalkBase::run_task() {
     animate();
 }
 
-void TOQuestTalkBase::render() {
-    visible = update_object_view_visibility(view_range, model_radius);
-    if (visible == 1) {
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(NULL, rotation.y);
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texlist));
-        if (active == 1) {
-            if (motion != NULL) {
-                draw_model_motion(model, motion, animation_frame);
-            } else {
-                draw_chunk_object(model);
-            }
+// Set entry params: 4 the switch (-1 a nearby player, above 0xFF never), 5 the
+// script id, 6 the quest label.
+s32 TOQuestTalkBase::read_set_params() {
+    switch_id = set_params[0];
+    if (switch_id > 0xFF) {
+        activation = 0;
+    } else if (switch_id < 0) {
+        activation = 1;
+    } else {
+        activation = 2;
+    }
+    set_script_id(set_params[1]);
+    set_quest_label(set_params[2]);
+    return switch_id;
+}
+
+void TOQuestTalkBase::set_script_id(s32 id) {
+    if (id < 0) {
+        id = 0;
+    }
+    script_id = id;
+}
+
+void TOQuestTalkBase::set_quest_label(s32 label) {
+    if (label < 0) {
+        label = 0;
+    }
+    quest_label = label;
+}
+
+s32 TOQuestTalkBase::update_active_state() {
+    switch (activation) {
+    case 1:
+        if (is_any_player_within_radius_xz(4900.0f)) {
+            active = 1;
         } else {
-            draw_chunk_model(model->model);
+            active = 0;
         }
-        pop_matrix();
+        break;
+    case 2:
+        if (is_current_floor_switch_set((u16)switch_id) == 1) {
+            active = 1;
+        } else {
+            active = 0;
+        }
+        break;
+    }
+    return active;
+}
+
+void TOQuestTalkBase::interact(u16 client) {
+    TObjPlayer *player;
+    if (quest_label > 0) {
+        if (client == local_client_id) {
+            player = get_player_by_client_id(client);
+            if (player == NULL || (s32)object_state != 1) {
+                return;
+            }
+            object_state = 2;
+            interactor = client;
+            send_impose_hold(player, -1);
+        } else {
+            interactor = NO_ENTITY_ID;
+        }
     }
 }
 
-TOQuestTalkBase::~TOQuestTalkBase() {}
-
-TOQuestTalkBase::TOQuestTalkBase(TObject *parent) : TObjMapObject(parent) {
-    switch_id = -1;
-    activation = 0;
-    object_state = 0;
-    active = 0;
-    script_id = 0;
-    quest_label = 0;
-    cursor_action.set_talk();
-    quest_thread = NULL;
-    visible = 1;
+void TOQuestTalkBase::apply_saved_state(QuestObjectEntry *state, s32) {
+    object_state = state->flags;
 }
 
-void CursorAction::set_talk() { kind = CURSOR_ACTION_TALK; }
+void TOQuestTalkBase::update_demo() {}

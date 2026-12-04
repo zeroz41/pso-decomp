@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "types.h"
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/enemy/TObjEnemy.h"

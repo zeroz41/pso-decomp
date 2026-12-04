@@ -10,6 +10,19 @@
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
 
+TItem *TItemWeaponRainbowBaton::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponRainbowBaton(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponRainbowBaton::TItemWeaponRainbowBaton(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(2);
+}
+
+TItemWeaponRainbowBaton::~TItemWeaponRainbowBaton() {}
+
 void TItemWeaponRainbowBaton::emit_marker_effects() {
     NJS_ARGB color;
     SlicerLaunchState launch;
@@ -32,17 +45,4 @@ void TItemWeaponRainbowBaton::emit_marker_effects() {
     get_joint_position(2, &launch.first_joint);
     get_joint_position(1, &launch.second_joint);
     TTecSlicer::create(&launch);
-}
-
-TItemWeaponRainbowBaton::~TItemWeaponRainbowBaton() {}
-
-TItemWeaponRainbowBaton::TItemWeaponRainbowBaton(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
-}
-
-TItem *TItemWeaponRainbowBaton::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponRainbowBaton(tl_05, item);
-    }
-    return NULL;
 }

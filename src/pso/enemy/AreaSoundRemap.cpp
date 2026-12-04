@@ -168,36 +168,6 @@ AreaSoundRemapEntry area_sound_remap_table_b[] = {
     { -1, 0 },
 };
 
-s32 remap_area_sound_id(s32 sound_id) {
-    s32 masked;
-    s32 result;
-    s32 area;
-    area = get_current_floor_area();
-    if (get_episode() != EPISODE_1) {
-        if (area != AREA_VR_TEMPLE_ALPHA && area != AREA_VR_TEMPLE_BETA && area != AREA_VR_SPACESHIP_ALPHA && area != AREA_VR_SPACESHIP_BETA && area != AREA_SEASIDE_NIGHT && area != AREA_TOWER) {
-            return sound_id;
-        }
-    } else if (area != AREA_BATTLE1 && area != AREA_BATTLE2) {
-        return sound_id;
-    }
-    masked = sound_id & 0x8FFFFF00;
-    if (get_episode() != EPISODE_1) {
-        if (area == AREA_VR_TEMPLE_ALPHA || area == AREA_VR_TEMPLE_BETA) {
-            result = 0x3AB42;
-        } else if (area == AREA_VR_SPACESHIP_ALPHA || area == AREA_VR_SPACESHIP_BETA) {
-            result = 0x4003AB3D;
-        } else if (area == AREA_SEASIDE_NIGHT) {
-            result = 0x4003B22A;
-        } else if (area == AREA_TOWER) {
-            result = 0x4003A359;
-        }
-    } else {
-        result = 0x30043;
-        result |= masked;
-    }
-    return result;
-}
-
 s32 remap_area_sound_id(s32 sound_id, s32 control) {
     s32 area;
     s32 base;
@@ -235,4 +205,34 @@ s32 remap_area_sound_id(s32 sound_id, s32 control) {
         s32 r = base + (sound_id - start);
         return r | (sound_id & 0x8FFFFF00);
     }
+}
+
+s32 remap_area_sound_id(s32 sound_id) {
+    s32 masked;
+    s32 result;
+    s32 area;
+    area = get_current_floor_area();
+    if (get_episode() != EPISODE_1) {
+        if (area != AREA_VR_TEMPLE_ALPHA && area != AREA_VR_TEMPLE_BETA && area != AREA_VR_SPACESHIP_ALPHA && area != AREA_VR_SPACESHIP_BETA && area != AREA_SEASIDE_NIGHT && area != AREA_TOWER) {
+            return sound_id;
+        }
+    } else if (area != AREA_BATTLE1 && area != AREA_BATTLE2) {
+        return sound_id;
+    }
+    masked = sound_id & 0x8FFFFF00;
+    if (get_episode() != EPISODE_1) {
+        if (area == AREA_VR_TEMPLE_ALPHA || area == AREA_VR_TEMPLE_BETA) {
+            result = 0x3AB42;
+        } else if (area == AREA_VR_SPACESHIP_ALPHA || area == AREA_VR_SPACESHIP_BETA) {
+            result = 0x4003AB3D;
+        } else if (area == AREA_SEASIDE_NIGHT) {
+            result = 0x4003B22A;
+        } else if (area == AREA_TOWER) {
+            result = 0x4003A359;
+        }
+    } else {
+        result = 0x30043;
+        result |= masked;
+    }
+    return result;
 }

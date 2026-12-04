@@ -151,18 +151,6 @@ extern const f32 container_item_view_range;
 extern const f32 container_item_model_radius;
 extern const f32 container_item_fade_distance;
 
-// ---- TObjComputer
-
-
-// Built with -inline off,deferred: the compiler emits the functions (and the
-// vtables) last-to-first, so the definitions below run backwards from the
-// original code order.
-// ---- TObjContainerAbeEnemy
-// ---- TObjContainerBase
-// ---- TObjContainerNoItem
-// ---- TObjContainerEnemy
-// ---- TObjContainerItem
-// ---- TLazerFenceSw
 
 void CameraDistanceFade::set_fade_distance(f32 distance) { fade_distance = distance; }
 

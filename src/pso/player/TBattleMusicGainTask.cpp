@@ -12,18 +12,17 @@
 
 TBattleMusicGainTask *duel_result_window;
 
-void show_duel_result_window(s32 gain, s32 duration) {
-    if (duel_result_window != NULL) {
-        duel_result_window->countdown = duration;
-        duel_result_window->gain_offset = gain;
-        set_and_notify(gain);
-        return;
+BattleRanking *get_battle_rankings(void) {
+    if (is_split_screen_active() == 1) {
+        return get_split_screen_battle_rankings();
     }
-    duel_result_window = new TBattleMusicGainTask(tl_00, gain, duration);
+    return duel_result_table;
 }
 
-TBattleMusicGainTask::~TBattleMusicGainTask() {
-    duel_result_window = NULL;
+TBattleMusicGainTask::TBattleMusicGainTask(TObject *parent, s32 gain, s32 duration) : TObject(parent) {
+    countdown = duration;
+    gain_offset = gain;
+    set_and_notify(gain);
 }
 
 void TBattleMusicGainTask::run_task() {
@@ -37,16 +36,16 @@ void TBattleMusicGainTask::run_task() {
     }
 }
 
-TBattleMusicGainTask::TBattleMusicGainTask(TObject *parent, s32 gain, s32 duration) : TObject(parent) {
-    countdown = duration;
-    gain_offset = gain;
-    set_and_notify(gain);
+TBattleMusicGainTask::~TBattleMusicGainTask() {
+    duel_result_window = NULL;
 }
 
-
-BattleRanking *get_battle_rankings(void) {
-    if (is_split_screen_active() == 1) {
-        return get_split_screen_battle_rankings();
+void show_duel_result_window(s32 gain, s32 duration) {
+    if (duel_result_window != NULL) {
+        duel_result_window->countdown = duration;
+        duel_result_window->gain_offset = gain;
+        set_and_notify(gain);
+        return;
     }
-    return duel_result_table;
+    duel_result_window = new TBattleMusicGainTask(tl_00, gain, duration);
 }

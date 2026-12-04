@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include <ginja/GvmTextureArchive.h>
 #include <cri/adx/Adxf.h>
@@ -213,7 +214,6 @@ void set_entry_params(AdxfHandle **handle, s32 index, s32 sector_count, void *bu
     lobby_checked_read_buffers[index] = buffer;
 }
 
-#pragma push
 
 void set_read_params(AdxfHandle **handle_ref, int sector_count, void *destination) { pending_file_read_handle_ref = handle_ref; pending_file_read_sector_count = sector_count; pending_file_read_destination = destination; }
 
@@ -257,10 +257,6 @@ void load_font_texture() {
 }
 void set_lobby_state_byte_flag(void) { lobby_state_byte_flag = 1; }
 
-#pragma pop
-
-#pragma push
-
 
 void reset_state_byte() {
     if (lobby_wait_ready_flag == 0) {
@@ -268,9 +264,7 @@ void reset_state_byte() {
     }
 }
 
-#pragma pop
 
-#pragma push
 void wait_ready_loop() {
     lobby_wait_ready_flag = 0;
     for (;;) {
@@ -406,7 +400,6 @@ s32 run_disk_error_check() {
     return 1;
 }
 
-#pragma pop
 
 #undef pending_file_read_flush_requested
 

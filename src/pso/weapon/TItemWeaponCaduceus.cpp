@@ -7,6 +7,19 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
+TItemWeaponCaduceus::~TItemWeaponCaduceus() {}
+
+TItem *TItemWeaponCaduceus::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponCaduceus(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponCaduceus::TItemWeaponCaduceus(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x22);
+}
+
 void TItemWeaponCaduceus::emit_marker_effects() {
     Vec origin;
     TObjPlayer *owner;
@@ -20,16 +33,3 @@ void TItemWeaponCaduceus::emit_marker_effects() {
     }
     ((TItemWeapon *)this)->update_active_game_effect();
 }
-
-TItemWeaponCaduceus::TItemWeaponCaduceus(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
-}
-
-TItem *TItemWeaponCaduceus::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponCaduceus(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemWeaponCaduceus::~TItemWeaponCaduceus() {}

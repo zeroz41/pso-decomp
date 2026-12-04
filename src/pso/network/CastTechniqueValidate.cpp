@@ -1,5 +1,6 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/subcommand_validation.h"
+
 s32 validate_6x47_cast_technique(G_CastTechnique_6x47 *packet) {
     s32 i;
     if (!validate_subcommand_client(&packet->header)) {

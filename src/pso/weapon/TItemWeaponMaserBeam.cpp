@@ -8,6 +8,18 @@
 #include "pso/player/CapturedTargetList.h"
 #include "pso/player/TargetCursorList.h"
 
+TItem *TItemWeaponMaserBeam::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponMaserBeam(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponMaserBeam::TItemWeaponMaserBeam(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(2);
+}
+
+TItemWeaponMaserBeam::~TItemWeaponMaserBeam() {}
 
 void TItemWeaponMaserBeam::emit_marker_effects() {
     CapturedTarget *item;
@@ -41,17 +53,4 @@ void TItemWeaponMaserBeam::emit_marker_effects() {
             }
         }
     }
-}
-
-TItemWeaponMaserBeam::~TItemWeaponMaserBeam() {}
-
-TItemWeaponMaserBeam::TItemWeaponMaserBeam(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
-}
-
-TItem *TItemWeaponMaserBeam::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponMaserBeam(tl_05, item);
-    }
-    return NULL;
 }

@@ -14,38 +14,14 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/ambient/TObjLight.h"
 #include "pso/object/ambient/TObjLight_SceneLights.h"
-
-void update_lights() { current_scene_light->init_directional_light(); current_scene_light->debug_scene_light_hook(); }
-
-void begin_alt_model_draw() {  }
-
-void clear_alt_model_flag() {
-    model_render_flags &= 0xFFFFF7FF;
-    set_chunk_material_override_pair(NJD_FST_MASK, 0);
-}
-void set_alt_model_flag() {
-    model_render_flags |= 0x800;
-    set_chunk_material_override_pair(~NJD_FST_IS, 0);
-}
 NJS_OBJECT alt_model_object;
 NJS_CNK_MODEL alt_model;
 AltChunkStrips alt_model_strips;
 
-NJS_OBJECT *prepend_alt_model(NJS_OBJECT *next, s32 diffuse) {
-    alt_model_strips.diffuse = diffuse;
-    alt_model_object.sibling = next;
-    return &alt_model_object;
+s32 split_screen_active() {
+    return is_split_screen() ? 1 : 0;
 }
-void TObjEneDD_ST::draw_with_alt_model(s32 diffuse) {
-    NJS_OBJECT *saved_model = model;
-    set_alt_model_flag();
-    begin_alt_model_draw();
-    model = prepend_alt_model(saved_model, diffuse);
-    draw();
-    update_lights();
-    clear_alt_model_flag();
-    model = saved_model;
-}
+
 void init_alt_model() {
     s16 *strips = (s16 *)&alt_model_strips;
     NJS_OBJECT *object = &alt_model_object;
@@ -76,6 +52,33 @@ void init_alt_model() {
     object->sibling = NULL;
 }
 
-s32 split_screen_active() {
-    return is_split_screen() ? 1 : 0;
+void TObjEneDD_ST::draw_with_alt_model(s32 diffuse) {
+    NJS_OBJECT *saved_model = model;
+    set_alt_model_flag();
+    begin_alt_model_draw();
+    model = prepend_alt_model(saved_model, diffuse);
+    draw();
+    update_lights();
+    clear_alt_model_flag();
+    model = saved_model;
 }
+
+NJS_OBJECT *prepend_alt_model(NJS_OBJECT *next, s32 diffuse) {
+    alt_model_strips.diffuse = diffuse;
+    alt_model_object.sibling = next;
+    return &alt_model_object;
+}
+
+void set_alt_model_flag() {
+    model_render_flags |= 0x800;
+    set_chunk_material_override_pair(~NJD_FST_IS, 0);
+}
+
+void clear_alt_model_flag() {
+    model_render_flags &= 0xFFFFF7FF;
+    set_chunk_material_override_pair(NJD_FST_MASK, 0);
+}
+
+void begin_alt_model_draw() {  }
+
+void update_lights() { current_scene_light->init_directional_light(); current_scene_light->debug_scene_light_hook(); }

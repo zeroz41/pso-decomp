@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "types.h"
 #include <string.h>
 #include "pso/audio/MusicUnlockFlags.h"
@@ -6,9 +5,6 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/save/CharacterFile.h"
 #include "ArrayCount.h"
-
-
-
 
 // Song titles shown in the options jukebox, one per music flag.
 const char *option_name_table[49] = {
@@ -140,46 +136,48 @@ const MusicFlagLink music_flag_link_table[] = {
 
 const s32 music_sequencer_flag_ids[9] = {11, 14, 17, 21, 22, 42, 45, 36, 39};
 
+const char *get_option_table_entry(s32 idx) {
+    if (idx < 0) {
+        return 0;
+    }
+    if (idx >= ARRAY_COUNT(option_name_table)) {
+        return 0;
+    }
+    return option_name_table[idx];
+}
 
-u32 *get_flag_word_mask(s32 flag, u32 *mask) {
-    s32 word;
+char *get_bgm_filename(s32 index) {
+    if (index < 0) {
+        return NULL;
+    }
+    if (index >= ARRAY_COUNT(bgm_adx_filename_table)) {
+        return NULL;
+    }
+    return bgm_adx_filename_table[index];
+}
+
+s32 is_music_flag_unlocked_stub(s32 idx) {
+    if (!check_flag_index_set(idx)) {
+        return 1;
+    }
+    return 1;
+}
+
+s32 check_flag_index_set(s32 flag) {
+    s32 mask;
+    s32 *flag_word_mask;
+
     if (flag < 0) {
         return 0;
     }
     if (flag >= 49) {
         return 0;
     }
-    word = flag / 32;
-    if (word >= 2) {
+    flag_word_mask = (s32 *)get_flag_word_mask(flag, (u32 *)&mask);
+    if (flag_word_mask == NULL) {
         return 0;
     }
-    *mask = 1 << (flag & 0x1F);
-    return &TAdSinglePlyChrSelectGC::get_instance()->music_flags[word];
-}
-
-void unlock_sequencer_flag(s32 program) {
-    s32 flag;
-    if ((program >= 0) && (program < ARRAY_COUNT(music_sequencer_flag_ids))) {
-        flag = music_sequencer_flag_ids[program];
-        if (check_flag_index_set(flag) != 1) {
-            unlock_music_flag(flag);
-        }
-    }
-}
-
-
-void update_all_zones(const char *filename) {
-    s32 i;
-
-    i = 0;
-    do {
-        if (check_flag_index_set(i) != 1) {
-            if (strcmp(get_bgm_filename(i), filename) == 0) {
-                unlock_music_flag(i);
-            }
-        }
-        i += 1;
-    } while (i < 49);
+    return (*flag_word_mask & mask) != 0;
 }
 
 void unlock_music_flag(s32 flag) {
@@ -200,48 +198,42 @@ void unlock_music_flag(s32 flag) {
     }
 }
 
-s32 check_flag_index_set(s32 flag) {
-    s32 mask;
-    s32 *flag_word_mask;
+void update_all_zones(const char *filename) {
+    s32 i;
 
+    i = 0;
+    do {
+        if (check_flag_index_set(i) != 1) {
+            if (strcmp(get_bgm_filename(i), filename) == 0) {
+                unlock_music_flag(i);
+            }
+        }
+        i += 1;
+    } while (i < 49);
+}
+
+void unlock_sequencer_flag(s32 program) {
+    s32 flag;
+    if ((program >= 0) && (program < ARRAY_COUNT(music_sequencer_flag_ids))) {
+        flag = music_sequencer_flag_ids[program];
+        if (check_flag_index_set(flag) != 1) {
+            unlock_music_flag(flag);
+        }
+    }
+}
+
+u32 *get_flag_word_mask(s32 flag, u32 *mask) {
+    s32 word;
     if (flag < 0) {
         return 0;
     }
     if (flag >= 49) {
         return 0;
     }
-    flag_word_mask = (s32 *)get_flag_word_mask(flag, (u32 *)&mask);
-    if (flag_word_mask == NULL) {
+    word = flag / 32;
+    if (word >= 2) {
         return 0;
     }
-    return (*flag_word_mask & mask) != 0;
-}
-
-
-s32 is_music_flag_unlocked_stub(s32 idx) {
-    if (!check_flag_index_set(idx)) {
-        return 1;
-    }
-    return 1;
-}
-
-char *get_bgm_filename(s32 index) {
-    if (index < 0) {
-        return NULL;
-    }
-    if (index >= ARRAY_COUNT(bgm_adx_filename_table)) {
-        return NULL;
-    }
-    return bgm_adx_filename_table[index];
-}
-
-
-const char *get_option_table_entry(s32 idx) {
-    if (idx < 0) {
-        return 0;
-    }
-    if (idx >= ARRAY_COUNT(option_name_table)) {
-        return 0;
-    }
-    return option_name_table[idx];
+    *mask = 1 << (flag & 0x1F);
+    return &TAdSinglePlyChrSelectGC::get_instance()->music_flags[word];
 }

@@ -22,12 +22,50 @@
 #include "pso/render/ChunkMaterialColor.h"
 #include "pso/enemy/darkgunner/TObjEneDarkGunner.h"
 
-
-#pragma readonly_strings on
-
 const char *TEneEffHamon::class_name = "TEneEffHamon";
 NJS_OBJECT *TEneEffHamon::fish_model;
 NJS_TEXLIST *TEneEffHamon::fish_texlist;
+
+TEneEffHamon::TEneEffHamon(const Vec *position, s32 duration, s32 delay, f32 size) : TObject(tl_06) {
+    m_name = class_name;
+    rotation_x = rotation_y = rotation_z = 0;
+    scale = 1.0f;
+    VecCopy(&this->position, position);
+    this->size = size;
+    color.a = 0.9f;
+    color.r = 1.0f;
+    color.g = 1.0f;
+    color.b = 1.0f;
+    this->delay = delay;
+    if (duration <= 0) {
+        duration = 1;
+    }
+    scale_rate = (f32) (1.0f / (f32) duration);
+    alpha_rate = (f32) (-0.9f / (f32) duration);
+}
+
+TEneEffHamon::~TEneEffHamon() {}
+
+void TEneEffHamon::init_fish_effects() {
+    fish_model = get_bml_model(TObjEneDarkGunner::bml_resource, 3);
+    fish_texlist = get_bml_texlist(TObjEneDarkGunner::bml_resource, 3);
+}
+
+void TEneEffHamon::free_fish_effects() {  }
+
+void TEneEffHamon::run_task() {
+    s32 frames;
+    frames = delay;
+    if (frames > 0) {
+        delay = (frames - 1);
+        return;
+    }
+    scale = (f32) (scale + scale_rate);
+    color.a = (f32) (color.a + alpha_rate);
+    if (color.a <= 0.0f) {
+        queue_destruction();
+    }
+}
 
 void TEneEffHamon::render() {
     f32 s;
@@ -53,45 +91,4 @@ void TEneEffHamon::render() {
     chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
     copy_argb(&model_material_color, &saved_model_draw_color);
     model_render_flags = saved_model_render_flags;
-}
-
-void TEneEffHamon::run_task() {
-    s32 frames;
-    frames = delay;
-    if (frames > 0) {
-        delay = (frames - 1);
-        return;
-    }
-    scale = (f32) (scale + scale_rate);
-    color.a = (f32) (color.a + alpha_rate);
-    if (color.a <= 0.0f) {
-        queue_destruction();
-    }
-}
-
-void TEneEffHamon::free_fish_effects() {  }
-
-void TEneEffHamon::init_fish_effects() {
-    fish_model = get_bml_model(TObjEneDarkGunner::bml_resource, 3);
-    fish_texlist = get_bml_texlist(TObjEneDarkGunner::bml_resource, 3);
-}
-
-TEneEffHamon::~TEneEffHamon() {}
-
-TEneEffHamon::TEneEffHamon(const Vec *position, s32 duration, s32 delay, f32 size) : TObject(tl_06) {
-    m_name = class_name;
-    rotation_x = rotation_y = rotation_z = 0;
-    scale = 1.0f;
-    VecCopy(&this->position, position);
-    this->size = size;
-    color.a = 0.9f;
-    color.r = 1.0f;
-    color.g = 1.0f;
-    color.b = 1.0f;
-    this->delay = delay;
-    if (duration <= 0) {
-        duration = 1;
-    }
-    scale_rate = (f32) (1.0f / (f32) duration);
-    alpha_rate = (f32) (-0.9f / (f32) duration);
 }

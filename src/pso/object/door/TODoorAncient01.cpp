@@ -18,10 +18,6 @@
 
 struct NJS_TEXLIST;
 
-// This unit is compiled with deferred code generation like
-// TOBarrierEnergy01's, which emits the functions in reverse: the file is
-// written from the last function back to the first.
-
 __declspec(section ".data") const char *bm_fe_obj_o_door01l_model_names[2] = {
     "fe_obj_o_door01l.gj",
     NULL,

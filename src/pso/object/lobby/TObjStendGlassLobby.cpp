@@ -13,8 +13,6 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 
-#pragma readonly_strings on
-
 const char *bm_obj_lobby_stendglass_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_obj_lobby_stendglass_model_names[2] = { "lobby_win_s_waku1.gj", NULL };
 BmlResourceDescriptor bm_obj_lobby_stendglass_resource_descriptor = { "bm_obj_lobby_stendglass.bml", bm_obj_lobby_stendglass_model_names, bm_obj_lobby_stendglass_motion_names, 1, 0 };
@@ -22,22 +20,44 @@ const char *obj_stendglass_lobby_class_name = "TObjStendGlassLobby";
 BmlResource *TObjStendGlassLobby::static_model_resource;
 NJS_TEXLIST *TObjStendGlassLobby::lobby_texlist;
 
-void TObjStendGlassLobby::demo_step() {}
+TObjStendGlassLobby::TObjStendGlassLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = obj_stendglass_lobby_class_name;
+    apply_object_set_data(set_data);
+    update_state();
+    fade_scale = 1.0f;
+    model = static_model_resource->models->model;
+    texlist = lobby_texlist;
+}
 
-void TObjStendGlassLobby::render() {
-    if (fade_state != 0 && texlist != NULL) {
-        begin_effect_render();
-        set_texture_list(texlist);
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(NULL, rotation.y);
-        if (fade_state != 3) {
-            scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
-        }
-        draw_ginja_object(model);
-        pop_matrix();
-        end_effect_render();
+TObjStendGlassLobby::~TObjStendGlassLobby() {}
+
+void TObjStendGlassLobby::load_resources() {
+    static_model_resource = new BmlResource(5, &bm_obj_lobby_stendglass_resource_descriptor, 0, 0, NULL);
+    lobby_texlist = get_lobby_main_texlist();
+}
+
+void TObjStendGlassLobby::free_resources() {
+    if (static_model_resource != NULL) {
+        delete (BmlResource *)static_model_resource;
+        static_model_resource = NULL;
     }
+}
+
+void *TObjStendGlassLobby::create(ObjectSetData *set_data) {
+    return new TObjStendGlassLobby(tl_05, set_data);
+}
+
+void TObjStendGlassLobby::update_state() {
+    if ((s32)set_params[0] < 1) {
+        event_theme = 0;
+    } else {
+        event_theme = 1;
+    }
+    if (event_theme == TLobby::get_filtered_event_theme()) {
+        fade_state = 3;
+        return;
+    }
+    fade_state = 0;
 }
 
 void TObjStendGlassLobby::run_task() {
@@ -73,42 +93,20 @@ void TObjStendGlassLobby::run_task() {
     }
 }
 
-void TObjStendGlassLobby::update_state() {
-    if ((s32)set_params[0] < 1) {
-        event_theme = 0;
-    } else {
-        event_theme = 1;
-    }
-    if (event_theme == TLobby::get_filtered_event_theme()) {
-        fade_state = 3;
-        return;
-    }
-    fade_state = 0;
-}
-
-void *TObjStendGlassLobby::create(ObjectSetData *set_data) {
-    return new TObjStendGlassLobby(tl_05, set_data);
-}
-
-void TObjStendGlassLobby::free_resources() {
-    if (static_model_resource != NULL) {
-        delete (BmlResource *)static_model_resource;
-        static_model_resource = NULL;
+void TObjStendGlassLobby::render() {
+    if (fade_state != 0 && texlist != NULL) {
+        begin_effect_render();
+        set_texture_list(texlist);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, rotation.y);
+        if (fade_state != 3) {
+            scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
+        }
+        draw_ginja_object(model);
+        pop_matrix();
+        end_effect_render();
     }
 }
 
-void TObjStendGlassLobby::load_resources() {
-    static_model_resource = new BmlResource(5, &bm_obj_lobby_stendglass_resource_descriptor, 0, 0, NULL);
-    lobby_texlist = get_lobby_main_texlist();
-}
-
-TObjStendGlassLobby::~TObjStendGlassLobby() {}
-
-TObjStendGlassLobby::TObjStendGlassLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = obj_stendglass_lobby_class_name;
-    apply_object_set_data(set_data);
-    update_state();
-    fade_scale = 1.0f;
-    model = static_model_resource->models->model;
-    texlist = lobby_texlist;
-}
+void TObjStendGlassLobby::demo_step() {}

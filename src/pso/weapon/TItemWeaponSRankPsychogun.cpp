@@ -7,20 +7,12 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWeaponSRankPsychogun::emit_marker_effects() {
-    debug_weapon_attack_hook();
-    if (launch_shot(&shot_origins[0], 0, 0, 1) != 0) {
-        launch_shot(&shot_origins[1], 0, 0, 0);
-        return;
+TItem *TItemWeaponSRankPsychogun::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSRankPsychogun(tl_05, item);
     }
-    launch_shot(&shot_origins[1], 0, 0, 1);
+    return NULL;
 }
-
-void TItemWeaponSRankPsychogun::draw_held_model() {
-    sample_dual_muzzles(&shot_origins[0], &shot_origins[1]);
-}
-
-TItemWeaponSRankPsychogun::~TItemWeaponSRankPsychogun() {}
 
 TItemWeaponSRankPsychogun::TItemWeaponSRankPsychogun(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
     set_weapon_flags(0x223);
@@ -28,9 +20,17 @@ TItemWeaponSRankPsychogun::TItemWeaponSRankPsychogun(TObject *parent, u8 *item) 
     impact_callback = spawn_weapon_impact_effect;
 }
 
-TItem *TItemWeaponSRankPsychogun::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSRankPsychogun(tl_05, item);
+TItemWeaponSRankPsychogun::~TItemWeaponSRankPsychogun() {}
+
+void TItemWeaponSRankPsychogun::draw_held_model() {
+    sample_dual_muzzles(&shot_origins[0], &shot_origins[1]);
+}
+
+void TItemWeaponSRankPsychogun::emit_marker_effects() {
+    debug_weapon_attack_hook();
+    if (launch_shot(&shot_origins[0], 0, 0, 1) != 0) {
+        launch_shot(&shot_origins[1], 0, 0, 0);
+        return;
     }
-    return NULL;
+    launch_shot(&shot_origins[1], 0, 0, 1);
 }

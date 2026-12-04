@@ -23,8 +23,6 @@
 #include <ginja/MatrixOps.h>
 #include "AngleUnits.h"
 
-// Built with -inline off,deferred: functions are written last to first.
-
 void TItemWeaponInfernoBazooka::emit_marker_effects() { recoil_state = 1; }
 
 TItemWeaponInfernoBazooka::~TItemWeaponInfernoBazooka() {}

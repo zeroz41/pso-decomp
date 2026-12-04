@@ -12,7 +12,25 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/player/PhotonBlastResults.h"
 
-#pragma readonly_strings on
+const char *TObjBoss5FloorStone::name = "TObjBoss5FloorStone";
+
+void *TObjBoss5FloorStone::create() {
+    return new TObjBoss5FloorStone(tl_02);
+}
+
+TObjBoss5FloorStone::TObjBoss5FloorStone(TObject *parent) : TObject(parent) {
+    m_name = TObjBoss5FloorStone::name;
+}
+
+TObjBoss5FloorStone::~TObjBoss5FloorStone() {}
+
+void TObjBoss5FloorStone::run_task() {  }
+
+void TObjBoss5FloorStone::render() {
+    if (!is_any_teammate_in_state()) {
+    draw_shadowed_object(boss5_common_texture_list, boss5_common_bml_resource->models[5].model);
+    }
+}
 
 // Shows the switch hit effects of every visible floor stone node within the attack's range of pos
 // and hides those nodes.
@@ -35,24 +53,4 @@ void TObjBoss5FloorStone::trigger_switches_in_range(const Vec *pos, const Dragon
             node->evalflags |= NJD_EVAL_HIDE;
         }
     }
-}
-
-const char *TObjBoss5FloorStone::name = "TObjBoss5FloorStone";
-
-void TObjBoss5FloorStone::render() {
-    if (!is_any_teammate_in_state()) {
-    draw_shadowed_object(boss5_common_texture_list, boss5_common_bml_resource->models[5].model);
-    }
-}
-
-void TObjBoss5FloorStone::run_task() {  }
-
-TObjBoss5FloorStone::~TObjBoss5FloorStone() {}
-
-TObjBoss5FloorStone::TObjBoss5FloorStone(TObject *parent) : TObject(parent) {
-    m_name = TObjBoss5FloorStone::name;
-}
-
-void *TObjBoss5FloorStone::create() {
-    return new TObjBoss5FloorStone(tl_02);
 }

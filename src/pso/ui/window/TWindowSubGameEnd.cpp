@@ -20,23 +20,42 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/ui/window/WindowLayout.h"
 
-#pragma readonly_strings on
-
-
 const char *TWindowSubGameEnd::class_name = "TWindowSubGameEnd";
 int window_sub_game_end_active_flag;
 
-void init_char_select(TObject *) {
-    if (is_split_screen()) {
-        TAdSinglePlyChrSelectGC::setup_player_battle_ctrls();
-        request_main_phase(MAIN_PHASE_MULTI_SAVE);
-        return;
+void clear_game_end_window_on_floor_load(void) { window_sub_game_end_active_flag = 0; }
+
+void clear_game_end_window_on_floor_free(void) { window_sub_game_end_active_flag = 0; }
+
+TWindowSubGameEnd::TWindowSubGameEnd(TWindowMainMenu *parent, s32 client) : TObject(parent) {
+    f32 width;
+    const char *text;
+    m_name = class_name;
+    parent_menu = parent;
+    this->client = client;
+    if (get_main_phase() == MAIN_PHASE_ONLINE) {
+        text = TWindowSubStatusDisp::get_message_10(59);
+        width = 469.0f;
+    } else if (is_split_screen()) {
+        text = TWindowSubStatusDisp::get_message_10(60);
+        width = 312.0f;
+    } else {
+        text = TWindowSubStatusDisp::get_message_10(58);
+        width = 469.0f;
     }
-    TAdSinglePlyChrSelectGC::init();
-    set_queued_main_phase(MAIN_PHASE_TIME_SET);
-    request_main_phase(MAIN_PHASE_CHAR_SELECT);
+    yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);
+    yes_no_window->open_yes_no_prompt_with_text(text, get_window_layout_position(23), width);
+    yes_no_window->set_menu_selected_index(1);
+    yes_no_window->set_choice_menu_flag70_bit10();
+    state = 0;
 }
-void TWindowSubGameEnd::render() {  }
+
+TWindowSubGameEnd::~TWindowSubGameEnd() {
+    if (yes_no_window != NULL) {
+        yes_no_window->close();
+        yes_no_window = NULL;
+    }
+}
 
 void TWindowSubGameEnd::run_task() {
     s32 slot;
@@ -67,37 +86,15 @@ void TWindowSubGameEnd::run_task() {
         break;
     }
 }
+void TWindowSubGameEnd::render() {  }
 
-TWindowSubGameEnd::~TWindowSubGameEnd() {
-    if (yes_no_window != NULL) {
-        yes_no_window->close();
-        yes_no_window = NULL;
+void init_char_select(TObject *) {
+    if (is_split_screen()) {
+        TAdSinglePlyChrSelectGC::setup_player_battle_ctrls();
+        request_main_phase(MAIN_PHASE_MULTI_SAVE);
+        return;
     }
+    TAdSinglePlyChrSelectGC::init();
+    set_queued_main_phase(MAIN_PHASE_TIME_SET);
+    request_main_phase(MAIN_PHASE_CHAR_SELECT);
 }
-
-TWindowSubGameEnd::TWindowSubGameEnd(TWindowMainMenu *parent, s32 client) : TObject(parent) {
-    f32 width;
-    const char *text;
-    m_name = class_name;
-    parent_menu = parent;
-    this->client = client;
-    if (get_main_phase() == MAIN_PHASE_ONLINE) {
-        text = TWindowSubStatusDisp::get_message_10(59);
-        width = 469.0f;
-    } else if (is_split_screen()) {
-        text = TWindowSubStatusDisp::get_message_10(60);
-        width = 312.0f;
-    } else {
-        text = TWindowSubStatusDisp::get_message_10(58);
-        width = 469.0f;
-    }
-    yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);
-    yes_no_window->open_yes_no_prompt_with_text(text, get_window_layout_position(23), width);
-    yes_no_window->set_menu_selected_index(1);
-    yes_no_window->set_choice_menu_flag70_bit10();
-    state = 0;
-}
-
-void clear_game_end_window_on_floor_free(void) { window_sub_game_end_active_flag = 0; }
-
-void clear_game_end_window_on_floor_load(void) { window_sub_game_end_active_flag = 0; }

@@ -22,112 +22,15 @@
 
 TLoadCtrl *TLoadCtrl::instance;
 
-void TLoadCtrl::set_poll_input(s32 poll_input) {
-    if (instance != NULL) {
-        instance->m_poll_input = poll_input;
-    }
-}
-
 s32 TLoadCtrl::loading_mode;
 
 TAdFadeGC *load_ctrl_fade_task;
-
-BOOL TLoadCtrl::is_loading() {
-    return instance ? TRUE : FALSE;
-}
-
-void TLoadCtrl::render() {  }
 
 const char *TLoadCtrl::class_name = "TLoadCtrl";
 // The TNowLoading constructor copies it to TNowLoading::m_position.
 const Vec now_loading_pos = {0.0f, 0.0f, -100.0f};
 
-void TLoadCtrl::run_task() {
-    if (instance != NULL) {
-        if (load_ctrl_fade_task != NULL && !load_ctrl_fade_task->all_parents_unqueued_for_destruction()) {
-            load_ctrl_fade_task = NULL;
-        }
-        if (++m_frame_count == 2) {
-            switch (loading_mode) {
-            case 0:
-                new TNowLoading(this, (Vec *)&now_loading_pos);
-                break;
-            case 1:
-                new TAdLoadQuestGC(this);
-                break;
-            case 2:
-                break;
-            case 3:
-                new TAdFloorLoadGC(this, 0);
-                break;
-            case 4:
-                new TAdFloorLoadGC(this, 1);
-                break;
-            }
-        }
-        if (m_poll_input != 0) {
-            update_controller_input();
-            update_keyboard_input_frame();
-        }
-        update_sound_request_slots();
-        Vec position = {0.0f, 0.0f, 0.0f};
-        Vec target = {0.0f, 0.0f, -1.0f};
-        activate_camera_mode(9);
-        set_active_camera_pose(&position, &target);
-    }
-}
-
-TLoadCtrl::~TLoadCtrl() {
-    if (load_ctrl_fade_task != NULL) {
-        load_ctrl_fade_task->queue_destruction();
-        load_ctrl_fade_task = NULL;
-    }
-    if (instance != NULL) {
-        instance = NULL;
-    }
-}
-
-TLoadCtrl::TLoadCtrl(TObject *parent) : TObject(parent) {
-    m_poll_input = 1;
-    load_ctrl_fade_task = NULL;
-    m_frame_count = 0;
-    m_name = class_name;
-    if ((u32)loading_mode == 0 || (u32)loading_mode == 1) {
-        load_ctrl_fade_task = new TAdFadeGC(tl_fade, 2);
-    }
-}
-
-void TLoadCtrl::cleanup_scene() {
-    TLoadCtrl *load_ctrl = instance;
-    if (load_ctrl != NULL) {
-        load_ctrl->queue_destruction();
-        instance = NULL;
-    }
-    switch (loading_mode) {
-    case 0:
-        release_bgm_resource();
-        TNowLoading::cleanup();
-        break;
-    case 1:
-        release_bgm_resource();
-        TAdLoadQuestGC::cleanup();
-        break;
-    case 3:
-    case 4:
-        release_bgm_resource();
-        TAdFloorLoadGC::cleanup();
-        break;
-    }
-    TCameraCtrl::reset_default_view();
-    TCameraCtrl::reset();
-    if (camera_ctrl_instance != NULL) {
-        delete camera_ctrl_instance;
-        camera_ctrl_instance = NULL;
-    }
-    TCameraCtrl::reset_view_state();
-    TCameraCtrl::init_default_view();
-    TCameraCtrl::create();
-}
+void TLoadCtrl::poll_default() { start_loading(0); }
 
 void TLoadCtrl::start_loading(u32 mode) {
     TCameraCtrl::reset_view_state();
@@ -175,4 +78,101 @@ void TLoadCtrl::start_loading(u32 mode) {
     instance = new TLoadCtrl(tl_su);
 }
 
-void TLoadCtrl::poll_default() { start_loading(0); }
+void TLoadCtrl::cleanup_scene() {
+    TLoadCtrl *load_ctrl = instance;
+    if (load_ctrl != NULL) {
+        load_ctrl->queue_destruction();
+        instance = NULL;
+    }
+    switch (loading_mode) {
+    case 0:
+        release_bgm_resource();
+        TNowLoading::cleanup();
+        break;
+    case 1:
+        release_bgm_resource();
+        TAdLoadQuestGC::cleanup();
+        break;
+    case 3:
+    case 4:
+        release_bgm_resource();
+        TAdFloorLoadGC::cleanup();
+        break;
+    }
+    TCameraCtrl::reset_default_view();
+    TCameraCtrl::reset();
+    if (camera_ctrl_instance != NULL) {
+        delete camera_ctrl_instance;
+        camera_ctrl_instance = NULL;
+    }
+    TCameraCtrl::reset_view_state();
+    TCameraCtrl::init_default_view();
+    TCameraCtrl::create();
+}
+
+TLoadCtrl::TLoadCtrl(TObject *parent) : TObject(parent) {
+    m_poll_input = 1;
+    load_ctrl_fade_task = NULL;
+    m_frame_count = 0;
+    m_name = class_name;
+    if ((u32)loading_mode == 0 || (u32)loading_mode == 1) {
+        load_ctrl_fade_task = new TAdFadeGC(tl_fade, 2);
+    }
+}
+
+TLoadCtrl::~TLoadCtrl() {
+    if (load_ctrl_fade_task != NULL) {
+        load_ctrl_fade_task->queue_destruction();
+        load_ctrl_fade_task = NULL;
+    }
+    if (instance != NULL) {
+        instance = NULL;
+    }
+}
+
+void TLoadCtrl::run_task() {
+    if (instance != NULL) {
+        if (load_ctrl_fade_task != NULL && !load_ctrl_fade_task->all_parents_unqueued_for_destruction()) {
+            load_ctrl_fade_task = NULL;
+        }
+        if (++m_frame_count == 2) {
+            switch (loading_mode) {
+            case 0:
+                new TNowLoading(this, (Vec *)&now_loading_pos);
+                break;
+            case 1:
+                new TAdLoadQuestGC(this);
+                break;
+            case 2:
+                break;
+            case 3:
+                new TAdFloorLoadGC(this, 0);
+                break;
+            case 4:
+                new TAdFloorLoadGC(this, 1);
+                break;
+            }
+        }
+        if (m_poll_input != 0) {
+            update_controller_input();
+            update_keyboard_input_frame();
+        }
+        update_sound_request_slots();
+        Vec position = {0.0f, 0.0f, 0.0f};
+        Vec target = {0.0f, 0.0f, -1.0f};
+        activate_camera_mode(9);
+        set_active_camera_pose(&position, &target);
+    }
+}
+
+void TLoadCtrl::render() {  }
+
+BOOL TLoadCtrl::is_loading() {
+    return instance ? TRUE : FALSE;
+}
+
+void TLoadCtrl::set_poll_input(s32 poll_input) {
+    if (instance != NULL) {
+        instance->m_poll_input = poll_input;
+    }
+}

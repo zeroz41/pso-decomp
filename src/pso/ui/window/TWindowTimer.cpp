@@ -20,8 +20,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "fused.h"
 
-#pragma readonly_strings on
-
 TimerWindowLayout window_timer_layout_entries = {
     1, 1,
     {3, {0.0f, 4.0f}, 0.7f, 0xFFFFFFFF, 0x40, NULL},
@@ -33,57 +31,45 @@ WindowDescriptor window_timer_layout = {
 
 const char *TWindowTimer::class_name = "TWindowTimer";
 
-#pragma fp_contract on
-void TWindowTimer::init_timer_window_layout() {
-    f32 width;
-    WindowTextEntry *entry;
-    this->flags |= 1;
-    width = (f32)calc_text_width("000:000");
-    entry = (WindowTextEntry *)this->get_array_entry(0);
-    entry->x = FUSED_SUB_MUL(48.0f, 0.5f, width);
-}
-#pragma fp_contract reset
-
-void TWindowTimer::init_timer_window_layout_alt() {
-    f32 width;
-    WindowTextEntry *entry;
-    this->flags &= ~1;
-    width = (f32)calc_text_width("0'00\"00");
-    entry = (WindowTextEntry *)this->get_array_entry(0);
-    entry->x = __fnmsubs(0.5f, width, 48.0f);
+TWindowTimer::TWindowTimer() : TWindowBase((u8 *)&window_timer_layout, 4, (u8 *)(get_zero_vec2())) {
+    m_name = TWindowTimer::class_name;
+    flags = 0;
+    update_chat_parts();
+    save_position();
 }
 
-#pragma fp_contract on
-void TWindowTimer::ease_window_timer_position() {
-    FUSED_ADD_TO(frame_position[0], 0.21f, target_position[0] - frame_position[0]);
-    FUSED_ADD_TO(frame_position[1], 0.21f, target_position[1] - frame_position[1]);
-}
-#pragma fp_contract reset
+TWindowTimer::~TWindowTimer() {}
 
-void TWindowTimer::update_chat_parts() {
-    const NJS_POINT2 *window_layout_position;
-
-    if (this->flags & 1) {
-        window_layout_position = get_window_layout_position(169);
-    } else if (TWindowSubShortMail::is_active() || is_com_card_active() || is_guild_card_receive_active()) {
-        window_layout_position = get_window_layout_position(168);
-    } else {
-        window_layout_position = get_window_layout_position(34);
+void TWindowTimer::run_task() {
+    if (flags & 1) {
+        draw(get_gogo_ball_score(0), get_gogo_ball_score(1));
     }
-    copy_vec2(target_position, (void *)window_layout_position);
+    update_window();
+    update_chat_parts();
+    ease_window_timer_position();
+    update_window_entry_list(&entry_list);
 }
 
-void TWindowTimer::draw(s32 minutes, s32 seconds) {
-    WindowTextEntry *array_entry;
+void TWindowTimer::render() {
+    WindowDrawContext *context = draw_default_entry();
+    draw_tab(context);
+    draw_visible_window_entries(this, &entry_list, context);
+}
 
-    array_entry = (WindowTextEntry *)get_array_entry(0);
-    text_builder_reset();
-    text_builder_append("\tC8");
-    append_padded_number(minutes, 3);
-    text_builder_append("\tC7:\tC3");
-    append_padded_number(seconds, 3);
-    set_text_entry_string(array_entry, (get_shared_text_buffer()), 0x20);
-    array_entry->reveal_all();
+TWindowTimer *TWindowTimer::create_alt() {
+    TWindowTimer *window_timer = new TWindowTimer();
+    window_timer->init_timer_window_layout_alt();
+    return window_timer;
+}
+
+TWindowTimer *TWindowTimer::create() {
+    TWindowTimer *window_timer = new TWindowTimer();
+    window_timer->init_timer_window_layout();
+    return window_timer;
+}
+
+void TWindowTimer::draw_tab(WindowDrawContext *context) {
+    draw_window_tab(context, &context->inner_x, -64.0f, 3);
 }
 
 void TWindowTimer::set_time(u32 secs) {
@@ -109,42 +95,57 @@ void TWindowTimer::set_time(u32 secs) {
     entry->reveal_all();
 }
 
-void TWindowTimer::draw_tab(WindowDrawContext *context) {
-    draw_window_tab(context, &context->inner_x, -64.0f, 3);
+void TWindowTimer::draw(s32 minutes, s32 seconds) {
+    WindowTextEntry *array_entry;
+
+    array_entry = (WindowTextEntry *)get_array_entry(0);
+    text_builder_reset();
+    text_builder_append("\tC8");
+    append_padded_number(minutes, 3);
+    text_builder_append("\tC7:\tC3");
+    append_padded_number(seconds, 3);
+    set_text_entry_string(array_entry, (get_shared_text_buffer()), 0x20);
+    array_entry->reveal_all();
 }
 
-TWindowTimer *TWindowTimer::create() {
-    TWindowTimer *window_timer = new TWindowTimer();
-    window_timer->init_timer_window_layout();
-    return window_timer;
-}
+void TWindowTimer::update_chat_parts() {
+    const NJS_POINT2 *window_layout_position;
 
-TWindowTimer *TWindowTimer::create_alt() {
-    TWindowTimer *window_timer = new TWindowTimer();
-    window_timer->init_timer_window_layout_alt();
-    return window_timer;
-}
-
-void TWindowTimer::render() {
-    WindowDrawContext *context = draw_default_entry();
-    draw_tab(context);
-    draw_visible_window_entries(this, &entry_list, context);
-}
-
-void TWindowTimer::run_task() {
-    if (flags & 1) {
-        draw(get_gogo_ball_score(0), get_gogo_ball_score(1));
+    if (this->flags & 1) {
+        window_layout_position = get_window_layout_position(169);
+    } else if (TWindowSubShortMail::is_active() || is_com_card_active() || is_guild_card_receive_active()) {
+        window_layout_position = get_window_layout_position(168);
+    } else {
+        window_layout_position = get_window_layout_position(34);
     }
-    update_window();
-    update_chat_parts();
-    ease_window_timer_position();
-    update_window_entry_list(&entry_list);
+    copy_vec2(target_position, (void *)window_layout_position);
 }
 
-TWindowTimer::~TWindowTimer() {}
-TWindowTimer::TWindowTimer() : TWindowBase((u8 *)&window_timer_layout, 4, (u8 *)(get_zero_vec2())) {
-    m_name = TWindowTimer::class_name;
-    flags = 0;
-    update_chat_parts();
-    save_position();
+#pragma push
+#pragma fp_contract on
+void TWindowTimer::ease_window_timer_position() {
+    FUSED_ADD_TO(frame_position[0], 0.21f, target_position[0] - frame_position[0]);
+    FUSED_ADD_TO(frame_position[1], 0.21f, target_position[1] - frame_position[1]);
 }
+#pragma pop
+
+void TWindowTimer::init_timer_window_layout_alt() {
+    f32 width;
+    WindowTextEntry *entry;
+    this->flags &= ~1;
+    width = (f32)calc_text_width("0'00\"00");
+    entry = (WindowTextEntry *)this->get_array_entry(0);
+    entry->x = __fnmsubs(0.5f, width, 48.0f);
+}
+
+#pragma push
+#pragma fp_contract on
+void TWindowTimer::init_timer_window_layout() {
+    f32 width;
+    WindowTextEntry *entry;
+    this->flags |= 1;
+    width = (f32)calc_text_width("000:000");
+    entry = (WindowTextEntry *)this->get_array_entry(0);
+    entry->x = FUSED_SUB_MUL(48.0f, 0.5f, width);
+}
+#pragma pop

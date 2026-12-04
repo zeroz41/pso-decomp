@@ -16,60 +16,6 @@
 #include <ginja/MatrixTransforms.h>
 #include "pso/object/base/TObjBase.h"
 
-#pragma readonly_strings on
-
-void TObjEneHoldEffect::run_task() {
-    TObjPlayer *player = get_player_by_client_id(target_id);
-    if (player != NULL && player->all_parents_unqueued_for_destruction() &&
-        !player->test_actor_flags(0x800) && particle != NULL &&
-        particle->all_parents_unqueued_for_destruction()) {
-        if (effect == 527 && !is_split_screen()) {
-            Vec to_camera;
-            Vec pos;
-            VecCopy(&to_camera, &position);
-            subtract_vector(&to_camera, &camera_ctrl_instance->pos);
-            normalize_vector(&to_camera);
-            pos.x = __fnmsubs(5.0f, to_camera.x, position.x);
-            pos.y = position.y;
-            pos.z = __fnmsubs(5.0f, to_camera.z, position.z);
-            particle->set_position(&pos);
-        } else {
-            particle->set_position(&position);
-        }
-    }
-    if (frames_left-- < 0) {
-        queue_destruction();
-    }
-}
-
-void TObjEneHoldEffect::render() {
-    TObjPlayer *player = get_player_by_client_id(target_id);
-    if (player != NULL && player->all_parents_unqueued_for_destruction() &&
-        !player->test_actor_flags(0x800) && particle != NULL &&
-        particle->all_parents_unqueued_for_destruction()) {
-        Vec to_camera;
-        Vec pos;
-        VecCopy(&to_camera, &position);
-        subtract_vector(&to_camera, &camera_ctrl_instance->pos);
-        normalize_vector(&to_camera);
-        pos.x = __fnmsubs(5.0f, to_camera.x, position.x);
-        pos.y = position.y;
-        pos.z = __fnmsubs(5.0f, to_camera.z, position.z);
-        particle->set_position(&pos);
-    }
-}
-
-TObjEneHoldEffect::~TObjEneHoldEffect() {
-    if (particle != NULL) {
-        TParticleCtrl::release(particle);
-        particle = NULL;
-    }
-}
-
-void TObjEneHoldEffect::create(TObjBase *target, s32 type, s32 frames) {
-    new TObjEneHoldEffect(target, type, frames);
-}
-
 const char *TObjEneHoldEffect::class_name = "TObjEneHoldEffect";
 
 TObjEneHoldEffect::TObjEneHoldEffect(TObjBase *target, s32 type, s32 frames) : TObjBase(tl_07) {
@@ -95,6 +41,58 @@ TObjEneHoldEffect::TObjEneHoldEffect(TObjBase *target, s32 type, s32 frames) : T
         }
         particle = create_particle_emitter(&position, effect);
     } else {
+        queue_destruction();
+    }
+}
+
+void TObjEneHoldEffect::create(TObjBase *target, s32 type, s32 frames) {
+    new TObjEneHoldEffect(target, type, frames);
+}
+
+TObjEneHoldEffect::~TObjEneHoldEffect() {
+    if (particle != NULL) {
+        TParticleCtrl::release(particle);
+        particle = NULL;
+    }
+}
+
+void TObjEneHoldEffect::render() {
+    TObjPlayer *player = get_player_by_client_id(target_id);
+    if (player != NULL && player->all_parents_unqueued_for_destruction() &&
+        !player->test_actor_flags(0x800) && particle != NULL &&
+        particle->all_parents_unqueued_for_destruction()) {
+        Vec to_camera;
+        Vec pos;
+        VecCopy(&to_camera, &position);
+        subtract_vector(&to_camera, &camera_ctrl_instance->pos);
+        normalize_vector(&to_camera);
+        pos.x = __fnmsubs(5.0f, to_camera.x, position.x);
+        pos.y = position.y;
+        pos.z = __fnmsubs(5.0f, to_camera.z, position.z);
+        particle->set_position(&pos);
+    }
+}
+
+void TObjEneHoldEffect::run_task() {
+    TObjPlayer *player = get_player_by_client_id(target_id);
+    if (player != NULL && player->all_parents_unqueued_for_destruction() &&
+        !player->test_actor_flags(0x800) && particle != NULL &&
+        particle->all_parents_unqueued_for_destruction()) {
+        if (effect == 527 && !is_split_screen()) {
+            Vec to_camera;
+            Vec pos;
+            VecCopy(&to_camera, &position);
+            subtract_vector(&to_camera, &camera_ctrl_instance->pos);
+            normalize_vector(&to_camera);
+            pos.x = __fnmsubs(5.0f, to_camera.x, position.x);
+            pos.y = position.y;
+            pos.z = __fnmsubs(5.0f, to_camera.z, position.z);
+            particle->set_position(&pos);
+        } else {
+            particle->set_position(&position);
+        }
+    }
+    if (frames_left-- < 0) {
         queue_destruction();
     }
 }

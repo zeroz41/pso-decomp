@@ -32,8 +32,6 @@
 extern const NJS_ARGB armor_glow_color = { 1.0f, 0.5f, 1.0f, 1.0f };
 const char *TItemEffArmor::class_name = "TItemEffArmor";
 
-#pragma defer_codegen on
-
 void TObjPlayer::spawn_appearance_effect(u16 client) {
     TObjPlayer *player = get_player_by_client_id(client);
     if (player != NULL) {
@@ -136,5 +134,3 @@ void TItemEffArmorPulse::run_task() {
     }
     timer++;
 }
-
-#pragma defer_codegen off

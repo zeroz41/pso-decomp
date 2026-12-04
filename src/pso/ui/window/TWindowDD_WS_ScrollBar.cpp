@@ -13,8 +13,8 @@
 #include "pso/ui/window/TWindowDD_WordSelect.h"
 #include "fused.h"
 
-#pragma readonly_strings on
-
+#pragma dont_inline off
+#pragma inline_depth(4)
 
 // Screen positions and scales of the word-select quad sets (word_select_quad_points), set up by
 // load_word_select_data. Names from that use.
@@ -48,14 +48,41 @@ f32 scroll_thumb_v1 = 86.0f * scroll_texel_scale;
 __declspec(section ".data") NJS_POINT2 scroll_bar_position = {scroll_bar_x, scroll_bar_y};
 WindowDescriptor scroll_bar_descriptor = {{scroll_bar_width, scroll_bar_height}, scroll_bar_depth, 0, 3};
 
-#pragma push
-#pragma dont_inline off
-#pragma inline_depth(4)
 // Edges of a span around its centre.
 // span_start/span_end: the original computes the bar's x edges through
 // an inline helper, whose return value schedules differently from a plain `c - t`.
 static inline f32 span_start(f32 center, f32 half_extent) { return center - half_extent; }
 static inline f32 span_end(f32 center, f32 half_extent) { return center + half_extent; }
+
+TWindowDD_WS_ScrollBar *TWindowDD_WS_ScrollBar::create() { return new TWindowDD_WS_ScrollBar; }
+
+TWindowDD_WS_ScrollBar::TWindowDD_WS_ScrollBar()
+    : TWindowBase((u8 *)&scroll_bar_descriptor, 4, (u8 *)&scroll_bar_position) {
+    m_name = TWindowDD_WS_ScrollBar::class_name;
+    count = 6.0f;
+    visible_count = 6.0f;
+    first_index = 0.0f;
+    open_tick = 0x01000000;
+}
+
+TWindowDD_WS_ScrollBar::~TWindowDD_WS_ScrollBar() {}
+
+void TWindowDD_WS_ScrollBar::set_range(s32 total, s32 visible) {
+    count = total;
+    visible_count = visible;
+    inverse_count = 1.0f / count;
+}
+
+void TWindowDD_WS_ScrollBar::set_first_index(s32 index) {
+    first_index = index;
+}
+
+void TWindowDD_WS_ScrollBar::run_task() {
+    update_window();
+    update_fade();
+}
+
+#pragma push
 #pragma fp_contract on
 void TWindowDD_WS_ScrollBar::render() {
     WindowDrawContext *rect = draw_default_entry();
@@ -176,37 +203,4 @@ void TWindowDD_WS_ScrollBar::render() {
     draw_textured_quad_at_depth(quad, z);
     end_screen_draw();
 }
-#pragma fp_contract reset
 #pragma pop
-
-// Defer the remaining functions to preserve the original vtable and constructor layout.
-#pragma defer_codegen on
-
-
-TWindowDD_WS_ScrollBar *TWindowDD_WS_ScrollBar::create() { return new TWindowDD_WS_ScrollBar; }
-
-TWindowDD_WS_ScrollBar::TWindowDD_WS_ScrollBar()
-    : TWindowBase((u8 *)&scroll_bar_descriptor, 4, (u8 *)&scroll_bar_position) {
-    m_name = TWindowDD_WS_ScrollBar::class_name;
-    count = 6.0f;
-    visible_count = 6.0f;
-    first_index = 0.0f;
-    open_tick = 0x01000000;
-}
-
-TWindowDD_WS_ScrollBar::~TWindowDD_WS_ScrollBar() {}
-
-void TWindowDD_WS_ScrollBar::set_range(s32 total, s32 visible) {
-    count = total;
-    visible_count = visible;
-    inverse_count = 1.0f / count;
-}
-
-void TWindowDD_WS_ScrollBar::set_first_index(s32 index) {
-    first_index = index;
-}
-
-void TWindowDD_WS_ScrollBar::run_task() {
-    update_window();
-    update_fade();
-}

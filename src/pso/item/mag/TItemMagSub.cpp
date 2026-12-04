@@ -53,9 +53,6 @@ void mag_accumulate_drift(f32 *out, s32 *phase, f32 *amplitude, s32 *velocity, s
 // Inline in the original: the one kept copy follows its first caller,
 // ~TItemMagSub, and the class vtable comes out with it.
 
-// The functions below run from the last one in the object back to the
-// first (deferred code generation, see configure.py).
-
 u32 TItemMag::is_inactive() { return state & MAG_INACTIVE; }
 
 int MagNodeOscillationState::node_index() { return flags & 7; }

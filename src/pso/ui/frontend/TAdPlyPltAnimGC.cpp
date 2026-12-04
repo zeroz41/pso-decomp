@@ -25,39 +25,44 @@ static const PlyPltAnimVec2 plate_size[1] = { { 180.0f, 38.0f } };
 const char *TAdPlyPltAnimGC::class_name = "TAdPlyPltAnimGC";
 NJS_TEXLIST *player_prate_texture_list_ptr;
 
-#pragma fp_contract on
-void TAdPlyPltAnimGC::render() {
-    if (state != 0 && TMainTask::get_render_pass() != 1) {
-        set_additive_blend();
-        begin_screen_draw(1);
-        set_texture_list(player_prate_texture_list_ptr);
-        set_draw_texture_and_color(0, (alpha << 24) | 0xFF0000 | 0xFFFF);
-        draw_textured_quad_at_depth(&quad.x0, FUSED_MUL_ADD(0.001f, (f32)index, 0.99f));
-        end_screen_draw();
-        set_default_alpha_blend();
+void register_player_prate() {
+    player_prate_texture_list_ptr = &player_prate_texture_list;
+    load_streamed_prs_texture("f256_player_prate", &player_prate_texture_list);
+}
+
+void free_player_prate() {
+    if (player_prate_texture_list_ptr != NULL) {
+        release_texture_list(player_prate_texture_list_ptr);
+        player_prate_texture_list_ptr = NULL;
     }
 }
-#pragma fp_contract reset
 
-void TAdPlyPltAnimGC::set_anim_state(s32 new_state) {
-    if (new_state == 0) {
-        frame = -1;
+TAdPlyPltAnimGC *TAdPlyPltAnimGC::get_or_create(TObject *parent, s32 index) {
+    if (TAdPlyPltAnimGC::instances[index] == NULL) {
+        TAdPlyPltAnimGC::instances[index] = new TAdPlyPltAnimGC(parent, index);
     }
-    state = new_state;
+    return TAdPlyPltAnimGC::instances[index];
 }
 
-void TAdPlyPltAnimGC::reset_to_idle() {
-    set_anim_state(0);
+TAdPlyPltAnimGC::TAdPlyPltAnimGC(TObject *parent, s32 plate) : TObject(parent) {
+    m_name = TAdPlyPltAnimGC::class_name;
+    frame = -1;
+    state = 0;
+    quad.u0 = 0.0f;
+    quad.v0 = (f32)plate * plate_size[0].y / 256.0f;
+    quad.u1 = plate_size[0].x / 256.0f;
+    quad.v1 = __fmadds((f32)plate, plate_size[0].y, plate_size[0].y) / 256.0f;
+    alpha = 0xFF;
+    index = plate;
 }
 
-void TAdPlyPltAnimGC::start_anim_rect(PlyPltAnimVec2 *pos) {
-    target.x0 = pos->x;
-    target.y0 = pos->y;
-    target.x1 = pos->x + plate_size[0].x;
-    target.y1 = pos->y + plate_size[0].y;
-    center_x = __fmadds(0.5f, target.x1 - target.x0, target.x0);
-    center_y = __fmadds(0.5f, target.y1 - target.y0, target.y0);
-    set_anim_state(1);
+TAdPlyPltAnimGC::~TAdPlyPltAnimGC() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(TAdPlyPltAnimGC::instances); i++) {
+        if (TAdPlyPltAnimGC::instances[i] != NULL) {
+            TAdPlyPltAnimGC::instances[i] = NULL;
+        }
+    }
 }
 
 void TAdPlyPltAnimGC::run_task() {
@@ -80,42 +85,38 @@ void TAdPlyPltAnimGC::run_task() {
     }
 }
 
-TAdPlyPltAnimGC::~TAdPlyPltAnimGC() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(TAdPlyPltAnimGC::instances); i++) {
-        if (TAdPlyPltAnimGC::instances[i] != NULL) {
-            TAdPlyPltAnimGC::instances[i] = NULL;
-        }
+void TAdPlyPltAnimGC::start_anim_rect(PlyPltAnimVec2 *pos) {
+    target.x0 = pos->x;
+    target.y0 = pos->y;
+    target.x1 = pos->x + plate_size[0].x;
+    target.y1 = pos->y + plate_size[0].y;
+    center_x = __fmadds(0.5f, target.x1 - target.x0, target.x0);
+    center_y = __fmadds(0.5f, target.y1 - target.y0, target.y0);
+    set_anim_state(1);
+}
+
+void TAdPlyPltAnimGC::reset_to_idle() {
+    set_anim_state(0);
+}
+
+void TAdPlyPltAnimGC::set_anim_state(s32 new_state) {
+    if (new_state == 0) {
+        frame = -1;
+    }
+    state = new_state;
+}
+
+#pragma push
+#pragma fp_contract on
+void TAdPlyPltAnimGC::render() {
+    if (state != 0 && TMainTask::get_render_pass() != 1) {
+        set_additive_blend();
+        begin_screen_draw(1);
+        set_texture_list(player_prate_texture_list_ptr);
+        set_draw_texture_and_color(0, (alpha << 24) | 0xFF0000 | 0xFFFF);
+        draw_textured_quad_at_depth(&quad.x0, FUSED_MUL_ADD(0.001f, (f32)index, 0.99f));
+        end_screen_draw();
+        set_default_alpha_blend();
     }
 }
-
-TAdPlyPltAnimGC::TAdPlyPltAnimGC(TObject *parent, s32 plate) : TObject(parent) {
-    m_name = TAdPlyPltAnimGC::class_name;
-    frame = -1;
-    state = 0;
-    quad.u0 = 0.0f;
-    quad.v0 = (f32)plate * plate_size[0].y / 256.0f;
-    quad.u1 = plate_size[0].x / 256.0f;
-    quad.v1 = __fmadds((f32)plate, plate_size[0].y, plate_size[0].y) / 256.0f;
-    alpha = 0xFF;
-    index = plate;
-}
-
-TAdPlyPltAnimGC *TAdPlyPltAnimGC::get_or_create(TObject *parent, s32 index) {
-    if (TAdPlyPltAnimGC::instances[index] == NULL) {
-        TAdPlyPltAnimGC::instances[index] = new TAdPlyPltAnimGC(parent, index);
-    }
-    return TAdPlyPltAnimGC::instances[index];
-}
-
-void free_player_prate() {
-    if (player_prate_texture_list_ptr != NULL) {
-        release_texture_list(player_prate_texture_list_ptr);
-        player_prate_texture_list_ptr = NULL;
-    }
-}
-
-void register_player_prate() {
-    player_prate_texture_list_ptr = &player_prate_texture_list;
-    load_streamed_prs_texture("f256_player_prate", &player_prate_texture_list);
-}
+#pragma pop

@@ -34,37 +34,10 @@ CollisionBody tobjtank_collision_body_parts = {{0.0f, 0.0f, 0.0f}, 20.0f, 10.0f,
 BmlResource *tank_bml_resource;
 NJS_TEXLIST *tank_texture_list;
 
-void TObjTank::render() {
-    NJS_TEXLIST *textures;
-    if ((this->update_object_view_visibility(400.0f, 20.0f) != 0) && (textures = tank_texture_list)) {
-        set_texture_list(textures);
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(0, this->rotation.y);
-        draw_ginja_object(get_bml_model(tank_bml_resource, 0));
-        pop_matrix();
-    }
-}
-
-void TObjTank::run_task() {  }
-TObjTank::~TObjTank() {
-    this->unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-
-TObjTank::TObjTank(TObject *parent, ObjectSetData *placement) : TObjCollidable(parent) {
-    m_name = tank_class_name;
-    VecCopy(&position, &placement->position);
-    copy_xyz(&rotation, placement->rotation);
-    VecCopy(&scale, &placement->scale);
-    init_collision_body_parts(this, &tobjtank_collision_body_parts, 1);
-    actorFlags |= 0x40000000;
-    register_object_by_id();
-}
-
-void *TObjTank::create(ObjectSetData *set_data) {
-    return new TObjTank(tl_05, set_data);
+void TObjTank::load_globals() {
+    BmlResource *storage = new BmlResource(5, &fs_obj_tank_resource_descriptor, 0, 0, NULL);
+    tank_bml_resource = storage;
+    tank_texture_list = LoadPvmFileTls("fs_obj_tank.GVM");
 }
 
 void TObjTank::free_globals() {
@@ -78,9 +51,36 @@ void TObjTank::free_globals() {
         tank_bml_resource = NULL;
     }
 }
-void TObjTank::load_globals() {
-    BmlResource *storage = new BmlResource(5, &fs_obj_tank_resource_descriptor, 0, 0, NULL);
-    tank_bml_resource = storage;
-    tank_texture_list = LoadPvmFileTls("fs_obj_tank.GVM");
+
+void *TObjTank::create(ObjectSetData *set_data) {
+    return new TObjTank(tl_05, set_data);
 }
 
+TObjTank::TObjTank(TObject *parent, ObjectSetData *placement) : TObjCollidable(parent) {
+    m_name = tank_class_name;
+    VecCopy(&position, &placement->position);
+    copy_xyz(&rotation, placement->rotation);
+    VecCopy(&scale, &placement->scale);
+    init_collision_body_parts(this, &tobjtank_collision_body_parts, 1);
+    actorFlags |= 0x40000000;
+    register_object_by_id();
+}
+
+TObjTank::~TObjTank() {
+    this->unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TObjTank::run_task() {  }
+
+void TObjTank::render() {
+    NJS_TEXLIST *textures;
+    if ((this->update_object_view_visibility(400.0f, 20.0f) != 0) && (textures = tank_texture_list)) {
+        set_texture_list(textures);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(0, this->rotation.y);
+        draw_ginja_object(get_bml_model(tank_bml_resource, 0));
+        pop_matrix();
+    }
+}

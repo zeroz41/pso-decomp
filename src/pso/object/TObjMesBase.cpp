@@ -14,10 +14,11 @@
 #include <ginja/DebugFont.h>
 #include "pso/system/task/TMainTask.h"
 
-
 const char *mes_base_class_name = "TObjMesBase";
 
-void TObjMesBase::debug_draw_label() {
+TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjCollidable(parent) {
+    m_name = mes_base_class_name;
+    apply_object_set_data(placement);
     messageLabel = set_params[0];
     messageBank = set_params[2];
     if (messageBank < 0) {
@@ -26,11 +27,33 @@ void TObjMesBase::debug_draw_label() {
     if (messageBank > 1) {
         messageBank = 1;
     }
-    const char *names[2] = {"QUEST", "RICO"};
-    set_debug_text_color(0xFF00FF);
-    debug_printf_at(0x130020, "<- LABEL : %d", messageLabel);
-    debug_printf_at(0x130022, "<- %s", names[messageBank]);
-    set_debug_text_color(0xF0F0F0FF);
+    messageChild = NULL;
+    messagePhase = 0;
+}
+
+TObjMesBase::~TObjMesBase() {
+
+}
+
+void TObjMesBase::run_task() {
+
+    switch (this->messagePhase) {
+    case 0:
+        this->update_idle();
+        return;
+    case 1:
+        this->clear_ref_if_destroyed();
+        return;
+    }
+}
+void TObjMesBase::update_idle() {  }
+
+void TObjMesBase::clear_ref_if_destroyed() {
+    TQuestThread *p = this->messageChild;
+    if ((p != 0) && !p->all_parents_unqueued_for_destruction()) {
+        this->messageChild = NULL;
+        this->messagePhase = 0;
+    }
 }
 
 void TObjMesBase::interact(u16) {
@@ -53,36 +76,8 @@ void TObjMesBase::interact(u16) {
         }
     }
 }
-void TObjMesBase::clear_ref_if_destroyed() {
-    TQuestThread *p = this->messageChild;
-    if ((p != 0) && !p->all_parents_unqueued_for_destruction()) {
-        this->messageChild = NULL;
-        this->messagePhase = 0;
-    }
-}
-void TObjMesBase::update_idle() {  }
 
-void TObjMesBase::run_task() {
-
-    switch (this->messagePhase) {
-    case 0:
-        this->update_idle();
-        return;
-    case 1:
-        this->clear_ref_if_destroyed();
-        return;
-    }
-}
-
-
-TObjMesBase::~TObjMesBase() {
-
-}
-
-
-TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjCollidable(parent) {
-    m_name = mes_base_class_name;
-    apply_object_set_data(placement);
+void TObjMesBase::debug_draw_label() {
     messageLabel = set_params[0];
     messageBank = set_params[2];
     if (messageBank < 0) {
@@ -91,9 +86,10 @@ TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjCollid
     if (messageBank > 1) {
         messageBank = 1;
     }
-    messageChild = NULL;
-    messagePhase = 0;
+    const char *names[2] = {"QUEST", "RICO"};
+    set_debug_text_color(0xFF00FF);
+    debug_printf_at(0x130020, "<- LABEL : %d", messageLabel);
+    debug_printf_at(0x130022, "<- %s", names[messageBank]);
+    set_debug_text_color(0xF0F0F0FF);
 }
 #undef mes_base
-
-

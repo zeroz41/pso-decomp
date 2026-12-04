@@ -5,6 +5,19 @@
 #include "pso/technique/TTecFoie.h"
 #include "pso/system/task/TMainTask.h"
 
+TItem *TItemWeaponElysion::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponElysion(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponElysion::TItemWeaponElysion(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x22);
+}
+
+TItemWeaponElysion::~TItemWeaponElysion() {}
+
 void TItemWeaponElysion::emit_marker_effects() {
     Vec pos;
     TObjPlayer *player;
@@ -17,17 +30,4 @@ void TItemWeaponElysion::emit_marker_effects() {
     } else {
         update_active_game_effect();
     }
-}
-
-TItemWeaponElysion::~TItemWeaponElysion() {}
-
-TItemWeaponElysion::TItemWeaponElysion(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
-}
-
-TItem *TItemWeaponElysion::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponElysion(tl_05, item);
-    }
-    return NULL;
 }

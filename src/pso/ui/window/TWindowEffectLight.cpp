@@ -20,13 +20,9 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "fused.h"
 
-#pragma readonly_strings on
-
 const char *TWindowEffectLight::class_name = "TWindowEffectLight";
 
 
-/* Built with deferred code generation: functions are emitted in reverse source order, and the vtable precedes render's switch table in .data. */
-#pragma defer_codegen on
 void *TWindowEffectLight::create(void *position, s16 effect_kind, u32 player_id) {
     return new TWindowEffectLight(position, effect_kind, player_id);
 }
@@ -41,7 +37,6 @@ TWindowEffectLight::TWindowEffectLight(void *position, s16 kind, u32 id) : TObje
 }
 
 TWindowEffectLight::~TWindowEffectLight() {}
-
 
 void TWindowEffectLight::run_task() {
     if (++this->age >= 8) {
@@ -160,9 +155,10 @@ u32 TWindowEffectLight::calc_alpha() {
     return (u32)(4278190080.0f * __fmadds(-1.0f * (f32)frame, 1.0f / 8.0f, 1.0f));
 }
 
+#pragma push
 #pragma fp_contract on
 f32 TWindowEffectLight::calc_scale() {
     s16 frame = this->age;
     return FUSED_DIV_ADD(0.5f * (f32)frame, 8.0f, 1.0f);
 }
-#pragma fp_contract reset
+#pragma pop

@@ -1,4 +1,3 @@
-#pragma defer_codegen on
 #include <ginja/MatrixStack.h>
 #include "types.h"
 #include "pso/ui/frontend/TAdChrSelPlayerGC.h"
@@ -28,6 +27,20 @@ extern const char chr_sel_player_class_name_string[] = "TAdChrSelPlayerGC";
 BmlResource *multi_ply_chr_select_resource_bundle;
 
 const char *chr_sel_player_class_name = chr_sel_player_class_name_string;
+
+TAdChrSelPlayerGC *multi_chr_select_player_slot_table[4] = { NULL };
+
+TObjMotionAction chr_sel_player_actions[9] = {
+    { MOTION_MODE_LOOP, 0, 33, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 1, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 31, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 32, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 30, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 47, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 48, 1.0f, 0 },
+    { MOTION_MODE_LOOP, 0, 46, 1.0f, 0 },
+};
 
 void load_multi_ply_chr_select_resources(void) {
     multi_ply_chr_select_resource_bundle = new BmlResource(1, &creation_menu_resource_descriptor, 0, 0, NULL);
@@ -64,10 +77,6 @@ void TAdChrSelPlayerGC::init_selection_model(s32 window_offset_index) {
     TAdPlyStatusGC::get_instance(this, window_offset_index);
     place_model_for_mode(layout_mode);
 }
-
-
-
-TAdChrSelPlayerGC *multi_chr_select_player_slot_table[4] = { NULL };
 
 #pragma push
 #pragma pool_data off
@@ -369,15 +378,3 @@ void TAdChrSelPlayerGC::set_cursor_index_1() { set_cursor_index(1); }
 void TAdChrSelPlayerGC::set_cursor_index_2() { set_cursor_index(2); }
 
 void reset_animation_ticks(TAdChrSelPlayerGC *player) { player->animation_ticks = 0; }
-
-TObjMotionAction chr_sel_player_actions[9] = {
-    { MOTION_MODE_LOOP, 0, 33, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 1, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 0, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 31, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 32, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 30, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 47, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 48, 1.0f, 0 },
-    { MOTION_MODE_LOOP, 0, 46, 1.0f, 0 },
-};

@@ -7,10 +7,19 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-void TItemWeaponProphetsOfMotav::on_equipped() {
-    roll_technique();
-    roll_technique();
+TItem *TItemWeaponProphetsOfMotav::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponProphetsOfMotav(tl_05, item);
+    }
+    return NULL;
 }
+
+TItemWeaponProphetsOfMotav::TItemWeaponProphetsOfMotav(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x22);
+    set_technique_roll_range(2);
+}
+
+TItemWeaponProphetsOfMotav::~TItemWeaponProphetsOfMotav() {}
 
 void TItemWeaponProphetsOfMotav::emit_marker_effects() {
     if (get_attack_stage() == 0) {
@@ -28,16 +37,7 @@ void TItemWeaponProphetsOfMotav::emit_marker_effects() {
     update_active_game_effect();
 }
 
-TItemWeaponProphetsOfMotav::~TItemWeaponProphetsOfMotav() {}
-
-TItemWeaponProphetsOfMotav::TItemWeaponProphetsOfMotav(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
-    set_technique_roll_range(2);
-}
-
-TItem *TItemWeaponProphetsOfMotav::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponProphetsOfMotav(tl_05, item);
-    }
-    return NULL;
+void TItemWeaponProphetsOfMotav::on_equipped() {
+    roll_technique();
+    roll_technique();
 }

@@ -12,9 +12,22 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/TObjRoomId.h"
 
+const char *TObjItemLight::class_name = "TObjItemLight";
 
-#pragma readonly_strings on
+TObjItemLight::TObjItemLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    m_name = TObjItemLight::class_name;
+    apply_object_set_data(set_data);
+    m_particle = 0;
+    m_radius = (f32) scale.x;
+    if (m_radius < 0.0f) {
+        m_radius = 30.0f;
+    }
+    m_particle = spawn_particle_effect_with_rotation(&position, &rotation, 458, 0x40);
+}
 
+TObjItemLight::~TObjItemLight() {
+    if (m_particle != 0) { TParticleCtrl::release(m_particle); m_particle = 0; }
+}
 
 void TObjItemLight::run_task() {
     s32 i;
@@ -37,22 +50,3 @@ void TObjItemLight::run_task() {
         }
     }
 }
-
-TObjItemLight::~TObjItemLight() {
-    if (m_particle != 0) { TParticleCtrl::release(m_particle); m_particle = 0; }
-}
-
-
-const char *TObjItemLight::class_name = "TObjItemLight";
-
-TObjItemLight::TObjItemLight(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    m_name = TObjItemLight::class_name;
-    apply_object_set_data(set_data);
-    m_particle = 0;
-    m_radius = (f32) scale.x;
-    if (m_radius < 0.0f) {
-        m_radius = 30.0f;
-    }
-    m_particle = spawn_particle_effect_with_rotation(&position, &rotation, 458, 0x40);
-}
-

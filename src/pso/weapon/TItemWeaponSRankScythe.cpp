@@ -8,10 +8,18 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
+TItemWeaponSRankScythe::~TItemWeaponSRankScythe() {}
 
-void TItemWeaponSRankScythe::update_idle() { rotation = 0; }
-void TItemWeaponSRankScythe::transform_model_node() { if (get_model_node_counter() == 0) { rotate_matrix_z(NULL, rotation); } }
+TItem *TItemWeaponSRankScythe::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSRankScythe(tl_05, item);
+    }
+    return NULL;
+}
 
+TItemWeaponSRankScythe::TItemWeaponSRankScythe(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+    rotation = 0;
+}
 
 void TItemWeaponSRankScythe::update_attack() {
     s32 flag;
@@ -58,17 +66,6 @@ void TItemWeaponSRankScythe::update_attack() {
         }
     }
 }
+void TItemWeaponSRankScythe::transform_model_node() { if (get_model_node_counter() == 0) { rotate_matrix_z(NULL, rotation); } }
 
-
-TItemWeaponSRankScythe::TItemWeaponSRankScythe(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    rotation = 0;
-}
-
-TItem *TItemWeaponSRankScythe::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSRankScythe(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemWeaponSRankScythe::~TItemWeaponSRankScythe() {}
+void TItemWeaponSRankScythe::update_idle() { rotation = 0; }

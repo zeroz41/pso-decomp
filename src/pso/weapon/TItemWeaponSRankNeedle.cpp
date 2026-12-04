@@ -8,9 +8,24 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-
 // The spread of the five needles (launch_shot angles).
 const s32 needle_spread_angles[6] = {0, ANGLE_DEGREES(12), -ANGLE_DEGREES(12), ANGLE_DEGREES(25), -ANGLE_DEGREES(25), 0};
+
+TItemWeaponSRankNeedle::~TItemWeaponSRankNeedle() {}
+
+TItem *TItemWeaponSRankNeedle::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSRankNeedle(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponSRankNeedle::TItemWeaponSRankNeedle(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+    set_weapon_flags(2);
+    hit_callback = (WeaponHitCallback)spawn_target_needle;
+    impact_callback = spawn_needle_wall_impact;
+    shot_callback = TItemShootModel::create_shoot_model;
+}
 
 void TItemWeaponSRankNeedle::emit_marker_effects() {
     Vec pos;
@@ -26,19 +41,3 @@ void TItemWeaponSRankNeedle::emit_marker_effects() {
     get_joint_position(1, &pos);
     launch_shot(&pos, 4, needle_spread_angles[4], 1);
 }
-
-TItemWeaponSRankNeedle::TItemWeaponSRankNeedle(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(2);
-    hit_callback = (WeaponHitCallback)spawn_target_needle;
-    impact_callback = spawn_needle_wall_impact;
-    shot_callback = TItemShootModel::create_shoot_model;
-}
-
-TItem *TItemWeaponSRankNeedle::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSRankNeedle(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemWeaponSRankNeedle::~TItemWeaponSRankNeedle() {}

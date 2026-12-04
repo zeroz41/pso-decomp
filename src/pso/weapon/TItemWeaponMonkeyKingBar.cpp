@@ -6,12 +6,22 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItem.h"
 
-void TItemWeaponMonkeyKingBar::update_idle() {
-    if (0.08f < scale.z) {
-        scale.z -= 0.3f;
-        if (scale.z < 0.08f) {
-            scale.z = 0.08f;
-        }
+TItem *TItemWeaponMonkeyKingBar::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponMonkeyKingBar(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponMonkeyKingBar::TItemWeaponMonkeyKingBar(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    scale.x = scale.y = scale.z = 1.0f;
+}
+
+TItemWeaponMonkeyKingBar::~TItemWeaponMonkeyKingBar() {}
+
+void TItemWeaponMonkeyKingBar::transform_model_node() {
+    if (get_model_node_counter() == 0) {
+        scale_current_matrix(&scale.x);
     }
 }
 
@@ -24,21 +34,11 @@ void TItemWeaponMonkeyKingBar::update_attack() {
     }
 }
 
-void TItemWeaponMonkeyKingBar::transform_model_node() {
-    if (get_model_node_counter() == 0) {
-        scale_current_matrix(&scale.x);
+void TItemWeaponMonkeyKingBar::update_idle() {
+    if (0.08f < scale.z) {
+        scale.z -= 0.3f;
+        if (scale.z < 0.08f) {
+            scale.z = 0.08f;
+        }
     }
-}
-
-TItemWeaponMonkeyKingBar::~TItemWeaponMonkeyKingBar() {}
-
-TItemWeaponMonkeyKingBar::TItemWeaponMonkeyKingBar(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    scale.x = scale.y = scale.z = 1.0f;
-}
-
-TItem *TItemWeaponMonkeyKingBar::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponMonkeyKingBar(tl_05, item);
-    }
-    return NULL;
 }

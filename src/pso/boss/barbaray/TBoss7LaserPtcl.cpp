@@ -22,9 +22,6 @@
 #include <ginja/MatrixStack.h>
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
-
-
 LAYOUT_ASSERT(Laser_state_offset, offsetof(TBoss7LaserPtcl, state) == 0x1C);
 LAYOUT_ASSERT(Laser_position_offset, offsetof(TBoss7LaserPtcl, position) == 0x20);
 LAYOUT_ASSERT(Laser_direction_offset, offsetof(TBoss7LaserPtcl, direction) == 0x2C);
@@ -37,8 +34,6 @@ LAYOUT_ASSERT(LaserHit_body_offset, offsetof(TBoss7LaserImpact, hit_body) == 0x3
 // Defined without a shared declaration in their owners' headers.
 
 const char *TBoss7LaserPtcl::class_name = "TBoss7LaserPtcl";
-
-#pragma defer_codegen on
 
 TBoss7LaserImpact::~TBoss7LaserImpact() {
 
@@ -80,6 +75,7 @@ TBoss7LaserPtcl::~TBoss7LaserPtcl() {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(4)
+
 void TBoss7LaserPtcl::run_task() {
     Vec step;
     Vec point;
@@ -144,6 +140,7 @@ void TBoss7LaserPtcl::calc_position(u8 *origin, u8 *direction) {
 
 void TBoss7LaserPtcl::init_laser() {
     destroy_particles();
+
     subtract_vector(&direction, &position);
     normalize_vector_xz(&direction);
     direction.y = 0.0f;
@@ -171,6 +168,7 @@ void TBoss7LaserPtcl::calc_world_position(Vec *out) {
         dst->z = position.z + displacement.z;
     }
 }
+
 
 // Where the ray from the laser's origin along its displacement crosses y = 10.
 void calc_laser_ray_hit_point(TBoss7LaserPtcl *laser, Vec *out) {

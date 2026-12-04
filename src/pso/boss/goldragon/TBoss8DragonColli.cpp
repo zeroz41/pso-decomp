@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "pso/system/task/TObject.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/vector.h"
@@ -15,8 +14,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/ActorCollision.h"
 #include "ArrayCount.h"
-
-#pragma defer_codegen on
 
 const char *TBoss8DragonColli_C::name = "TBoss8DragonColli_C";
 const char *TBoss8DragonColli::name = "TBoss8DragonColli";

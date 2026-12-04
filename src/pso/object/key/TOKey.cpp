@@ -1,7 +1,4 @@
 // TOKey: the switch keys and their 6x05 switch command.
-//
-// Deferred code generation (configure.py): the functions come out in reverse
-// order, so this file is written from its last function back.
 #include "types.h"
 #include "pso/render/render_util.h"
 #include "pso/object/key/TOKey.h"

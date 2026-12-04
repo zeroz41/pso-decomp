@@ -16,7 +16,6 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/vector.h"
 
-
 #include <stddef.h>
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/enemy/panarms/TObjEnePanarms.h"
@@ -35,129 +34,20 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjBase.h"
 
-
 const char *TPhotonMylla::class_name = "TPhotonMylla";
 
 // Mylla brings Youlla along; the count byte is not the chain's.
 static const PhotonSummonParams photon_mylla_packet_template = { { 0.0f, 0.0f, 0.0f }, 0, 0, 0, { 0 }, 4, 1.0f };
 
-void TPhotonMylla::reset_material_color(u8 count) {
-    material_color.a = 0.0f;
-    material_color.r = 0.0f;
-    material_color.g = 0.0f;
-    material_color.b = 0.0f;
-}
-
-#pragma push
-#pragma opt_common_subs off
-void TPhotonMylla::render() {
-    if (visible != 0) {
-        begin_effect_render();
-        set_texture_list(texlist);
-        push_matrix();
-        translate_matrix(0, position.x, position.y, position.z);
-        rotate_matrix_y(0, rotation.y);
-        saved_model_render_flags = model_render_flags;
-        copy_argb(&saved_model_draw_color, &model_material_color);
-        saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-        saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        model_render_flags |= 0x200820;
-        set_motion_packed_rotation();
-        set_material_alpha_compare_reference(0);
-        set_chunk_material_override_pair(-1, NJD_FST_UA);
-        set_constant_material(&material_color);
-        set_photon_blast_joint_callback();
-        draw();
-        clear_motion_packed_rotation();
-        set_material_alpha_compare_reference(0xBF);
-        chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-        chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-        copy_argb(&model_material_color, &saved_model_draw_color);
-        model_render_flags = saved_model_render_flags;
-        clear_photon_blast_joint_callback();
-        pop_matrix();
-        end_effect_render();
-    }
-}
-
-void TPhotonMylla::run_task() {
-    Vec square_pos;
-    Vec first_flash_pos;
-    Vec second_flash_pos;
-    Vec strike_pos;
-    f32 alpha;
-    TObjCollidable *owner_object;
-    if ((frame == 50) && (visible == 0)) {
-        visible = 1;
-        owner_object = find_entity_by_id(owner_id);
-        if (owner_object != NULL) {
-            VecCopy(&square_pos, &owner_object->position);
-        }
-        square_pos.y += 30.0f;
-        new TPhotonMagicSquare(this, 5, &square_pos, 170, 0.5f);
-    }
-    if ((100.0f == (f32)frame) && (requested_action == 1)) {
-        begin_photon_summon_camera(3);
-        frame = 0;
-        set_requested_action(0);
-        spawn_photon_blast_attachment_effects(5);
-    }
-    last_action = requested_action;
-    update_state();
-    advance_animation();
-    update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
-    uv_scroll = (u8)uv_scroll;
-    frame = frame + 1;
-    if (118.0f == (f32)frame) {
-        owner_object = find_entity_by_id(owner_id);
-        if (owner_object != NULL) {
-            VecCopy(&first_flash_pos, &owner_object->position);
-        }
-        first_flash_pos.y += 45.0f;
-        spawn_particle_effect(&first_flash_pos, 372);
-        spawn_particle_effect(&first_flash_pos, 373);
-    }
-    if (120.0f == (f32)frame) {
-        owner_object = find_entity_by_id(owner_id);
-        if (owner_object != NULL) {
-            VecCopy(&second_flash_pos, &owner_object->position);
-        }
-        second_flash_pos.y += 45.0f;
-        spawn_particle_effect(&second_flash_pos, 361);
-    }
-    if (122.0f == (f32)frame) {
-        owner_object = find_entity_by_id(owner_id);
-        if (owner_object != NULL) {
-            VecCopy(&strike_pos, &owner_object->position);
-        }
-        strike_pos.y += 45.0f;
-        spawn_particle_effect(&strike_pos, 361);
-        if (owner_object != NULL) {
-            queue_photon_blast_hit(owner_object->get_entity_id(), 5, 0, power);
-        }
-    }
-    if ((f32)frame > 116.0f) {
-        alpha = material_color.a;
-        if (alpha > -1.0f) {
-            material_color.a = alpha - 0.15f;
-        }
-    }
-    if (visible != 0) {
-        play_persistent_sound(0x4002462F, this, NULL, 0, 0);
-    }
-}
-#pragma pop
-
-TPhotonMylla::~TPhotonMylla() {
-    update_if_active();
-    free_photon();
-}
-
 TObjMotionAction photon_mylla_action_table[2] = {
     {MOTION_MODE_ONCE, 0, 6, 1.0f, 0},
     {MOTION_MODE_LOOP, 0, 0xD, 1.0f, 0},
 };
+
+void *mylla_photon_blast_buffer_pair;
+
+void create_mylla_photon_blast_model(void) {  }
+void destroy_mylla_photon_blast_model(void) { mylla_photon_blast_buffer_pair = NULL; }
 
 TPhotonMylla::TPhotonMylla(PhotonSummonParams *params) {
     Vec pos;
@@ -234,7 +124,116 @@ TPhotonMylla::TPhotonMylla(PhotonSummonParams *params) {
     }
 }
 
-void *mylla_photon_blast_buffer_pair;
-void destroy_mylla_photon_blast_model(void) { mylla_photon_blast_buffer_pair = NULL; }
+TPhotonMylla::~TPhotonMylla() {
+    update_if_active();
+    free_photon();
+}
 
-void create_mylla_photon_blast_model(void) {  }
+#pragma push
+#pragma opt_common_subs off
+
+void TPhotonMylla::run_task() {
+    Vec square_pos;
+    Vec first_flash_pos;
+    Vec second_flash_pos;
+    Vec strike_pos;
+    f32 alpha;
+    TObjCollidable *owner_object;
+    if ((frame == 50) && (visible == 0)) {
+        visible = 1;
+        owner_object = find_entity_by_id(owner_id);
+        if (owner_object != NULL) {
+            VecCopy(&square_pos, &owner_object->position);
+        }
+        square_pos.y += 30.0f;
+        new TPhotonMagicSquare(this, 5, &square_pos, 170, 0.5f);
+    }
+    if ((100.0f == (f32)frame) && (requested_action == 1)) {
+        begin_photon_summon_camera(3);
+        frame = 0;
+        set_requested_action(0);
+        spawn_photon_blast_attachment_effects(5);
+    }
+    last_action = requested_action;
+    update_state();
+    advance_animation();
+    update_photon_blast_attachments();
+    uv_scroll = uv_scroll + 15;
+    uv_scroll = (u8)uv_scroll;
+    frame = frame + 1;
+    if (118.0f == (f32)frame) {
+        owner_object = find_entity_by_id(owner_id);
+        if (owner_object != NULL) {
+            VecCopy(&first_flash_pos, &owner_object->position);
+        }
+        first_flash_pos.y += 45.0f;
+        spawn_particle_effect(&first_flash_pos, 372);
+        spawn_particle_effect(&first_flash_pos, 373);
+    }
+    if (120.0f == (f32)frame) {
+        owner_object = find_entity_by_id(owner_id);
+        if (owner_object != NULL) {
+            VecCopy(&second_flash_pos, &owner_object->position);
+        }
+        second_flash_pos.y += 45.0f;
+        spawn_particle_effect(&second_flash_pos, 361);
+    }
+    if (122.0f == (f32)frame) {
+        owner_object = find_entity_by_id(owner_id);
+        if (owner_object != NULL) {
+            VecCopy(&strike_pos, &owner_object->position);
+        }
+        strike_pos.y += 45.0f;
+        spawn_particle_effect(&strike_pos, 361);
+        if (owner_object != NULL) {
+            queue_photon_blast_hit(owner_object->get_entity_id(), 5, 0, power);
+        }
+    }
+    if ((f32)frame > 116.0f) {
+        alpha = material_color.a;
+        if (alpha > -1.0f) {
+            material_color.a = alpha - 0.15f;
+        }
+    }
+    if (visible != 0) {
+        play_persistent_sound(0x4002462F, this, NULL, 0, 0);
+    }
+}
+
+void TPhotonMylla::render() {
+    if (visible != 0) {
+        begin_effect_render();
+        set_texture_list(texlist);
+        push_matrix();
+        translate_matrix(0, position.x, position.y, position.z);
+        rotate_matrix_y(0, rotation.y);
+        saved_model_render_flags = model_render_flags;
+        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+        saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+        model_render_flags |= 0x200820;
+        set_motion_packed_rotation();
+        set_material_alpha_compare_reference(0);
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
+        set_constant_material(&material_color);
+        set_photon_blast_joint_callback();
+        draw();
+        clear_motion_packed_rotation();
+        set_material_alpha_compare_reference(0xBF);
+        chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+        chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_render_flags = saved_model_render_flags;
+        clear_photon_blast_joint_callback();
+        pop_matrix();
+        end_effect_render();
+    }
+}
+#pragma pop
+
+void TPhotonMylla::reset_material_color(u8 count) {
+    material_color.a = 0.0f;
+    material_color.r = 0.0f;
+    material_color.g = 0.0f;
+    material_color.b = 0.0f;
+}

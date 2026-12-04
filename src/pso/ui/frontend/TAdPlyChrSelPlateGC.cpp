@@ -15,88 +15,33 @@
 
 const char *TAdPlyChrSelPlateGC::name = "TAdPlyChrSelPlateGC";
 
-#pragma fp_contract on
-void draw_selection_plate(TAdPlyChrSelPlateGC *plate, NJS_POINT2 *pos, NJS_COLOR color, u32 depth) {
-    NJS_POINT2COL fan;
-    NJS_POINT2 *xyp;
-    NJS_COLOR col[4];
-    NJS_POINT2 xy[4];
-    f32 y;
-    f32 x;
-
-    x = pos->x;
-    y = pos->y;
-    fan.col = col;
-    xyp = xy;
-    if ((!&color && !&color) && !&color) {
-    }
-    fan.p = xyp;
-    fan.tex = NULL;
-    fan.num = 4;
-    fan.p[0].x = x;
-    fan.p[0].y = y;
-    copy4(&fan.col[0], &color);
-    fan.p[1].x = fan.p[0].x;
-    fan.p[1].y = fan.p[0].y + plate->plate_size.y;
-    copy4(&fan.col[1], &color);
-    fan.p[2].x = fan.p[0].x + plate->plate_size.x;
-    fan.p[2].y = fan.p[0].y + plate->plate_size.y;
-    copy4(&fan.col[2], &color);
-    fan.p[3].x = fan.p[0].x + plate->plate_size.x;
-    fan.p[3].y = fan.p[0].y;
-    copy4(&fan.col[3], &color);
-    draw_polygon_2d(&fan, 4, 7, FUSED_MUL_ADD(0.001f, (f32)depth, -30.0f));
-}
-#pragma fp_contract reset
-
-void TAdPlyChrSelPlateGC::render() {
-    u32 i;
-
-    if (TMainTask::get_render_pass() != 1) {
-        set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 10);
-        for (i = 0; i < plate_count; i++) {
-            if (plate_shown[i] != 0) {
-                u8 *pos = (u8 *)this;
-                pos += i * sizeof(NJS_POINT2);
-                pos += offsetof(TAdPlyChrSelPlateGC, plate_pos);
-                draw_selection_plate(this, (NJS_POINT2 *)pos, plate_color[i], i);
-            }
-        }
-        set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 6);
-    }
-}
-
-s32 TAdPlyChrSelPlateGC::is_slot_value_ready(s32 i) {
-    return plate_progress[i] >= 127.5f ? 1 : 0;
-}
-
-void TAdPlyChrSelPlateGC::reset_selection_slots() {
+TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, const ChrSelPlateLayout *layout)
+    : TObject(parent) {
+    SelectionPlateInit *state = reinterpret_cast<SelectionPlateInit *>(this);
     s32 i;
-    animation_frame = -1;
-    plate_count = 0;
-    for (i = 0; i < ARRAY_COUNT(plate_shown); i++) {
-        plate_shown[i] = 0;
-        plate_progress[i] = 0.0f;
-        plate_color[i].argb.a = 0;
-        plate_color[i].argb.r = 0;
-        plate_color[i].argb.g = 0;
-        plate_color[i].argb.b = 0;
+    // Keep the initial name store before the settings read in the retail instruction order.
+    reinterpret_cast<volatile SelectionPlateInit *>(this)->name = TAdPlyChrSelPlateGC::name;
+    state->settings = reinterpret_cast<const volatile ChrSelPlateLayout *>(layout)->settings;
+    state->frame = -1;
+    state->count = 0;
+    for (i = 0; i < ARRAY_COUNT(state->shown); ++i) {
+        state->shown[i] = 0;
+        state->progress[i] = 0.0f;
+        state->color[i][0] = 0;
+        state->color[i][1] = 0;
+        state->color[i][2] = 0;
+        state->color[i][3] = 0;
     }
+    copy_vec2(&plate_size, const_cast<ChrSelPlateLayout *>(layout));
+    copy4(&active_color, layout->color);
 }
 
-void TAdPlyChrSelPlateGC::push_plate_position(const CharacterSlotPosition *position) {
-    if ((s32)plate_count < ARRAY_COUNT(target_pos)) {
-        copy_vec2(&target_pos[plate_count], const_cast<CharacterSlotPosition *>(position));
-        copy_vec2(&plate_pos[plate_count], target_pos);
-        plate_count = plate_count + 1;
-    }
-}
+TAdPlyChrSelPlateGC::~TAdPlyChrSelPlateGC() {}
 
 #pragma push
-#pragma opt_propagation off
 #pragma fp_contract on
+#pragma opt_propagation off
+
 void TAdPlyChrSelPlateGC::run_task() {
     s32 half;
     s32 m;
@@ -137,29 +82,85 @@ void TAdPlyChrSelPlateGC::run_task() {
         }
     }
 }
-#pragma fp_contract reset
 #pragma pop
 
-TAdPlyChrSelPlateGC::~TAdPlyChrSelPlateGC() {}
-
-
-TAdPlyChrSelPlateGC::TAdPlyChrSelPlateGC(TObject *parent, const ChrSelPlateLayout *layout)
-    : TObject(parent) {
-    SelectionPlateInit *state = reinterpret_cast<SelectionPlateInit *>(this);
-    s32 i;
-    // Keep the initial name store before the settings read in the retail instruction order.
-    reinterpret_cast<volatile SelectionPlateInit *>(this)->name = TAdPlyChrSelPlateGC::name;
-    state->settings = reinterpret_cast<const volatile ChrSelPlateLayout *>(layout)->settings;
-    state->frame = -1;
-    state->count = 0;
-    for (i = 0; i < ARRAY_COUNT(state->shown); ++i) {
-        state->shown[i] = 0;
-        state->progress[i] = 0.0f;
-        state->color[i][0] = 0;
-        state->color[i][1] = 0;
-        state->color[i][2] = 0;
-        state->color[i][3] = 0;
+void TAdPlyChrSelPlateGC::push_plate_position(const CharacterSlotPosition *position) {
+    if ((s32)plate_count < ARRAY_COUNT(target_pos)) {
+        copy_vec2(&target_pos[plate_count], const_cast<CharacterSlotPosition *>(position));
+        copy_vec2(&plate_pos[plate_count], target_pos);
+        plate_count = plate_count + 1;
     }
-    copy_vec2(&plate_size, const_cast<ChrSelPlateLayout *>(layout));
-    copy4(&active_color, layout->color);
 }
+
+void TAdPlyChrSelPlateGC::reset_selection_slots() {
+    s32 i;
+    animation_frame = -1;
+    plate_count = 0;
+    for (i = 0; i < ARRAY_COUNT(plate_shown); i++) {
+        plate_shown[i] = 0;
+        plate_progress[i] = 0.0f;
+        plate_color[i].argb.a = 0;
+        plate_color[i].argb.r = 0;
+        plate_color[i].argb.g = 0;
+        plate_color[i].argb.b = 0;
+    }
+}
+
+s32 TAdPlyChrSelPlateGC::is_slot_value_ready(s32 i) {
+    return plate_progress[i] >= 127.5f ? 1 : 0;
+}
+
+void TAdPlyChrSelPlateGC::render() {
+    u32 i;
+
+    if (TMainTask::get_render_pass() != 1) {
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 10);
+        for (i = 0; i < plate_count; i++) {
+            if (plate_shown[i] != 0) {
+                u8 *pos = (u8 *)this;
+                pos += i * sizeof(NJS_POINT2);
+                pos += offsetof(TAdPlyChrSelPlateGC, plate_pos);
+                draw_selection_plate(this, (NJS_POINT2 *)pos, plate_color[i], i);
+            }
+        }
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 6);
+    }
+}
+
+#pragma push
+#pragma fp_contract on
+
+void draw_selection_plate(TAdPlyChrSelPlateGC *plate, NJS_POINT2 *pos, NJS_COLOR color, u32 depth) {
+    NJS_POINT2COL fan;
+    NJS_POINT2 *xyp;
+    NJS_COLOR col[4];
+    NJS_POINT2 xy[4];
+    f32 y;
+    f32 x;
+
+    x = pos->x;
+    y = pos->y;
+    fan.col = col;
+    xyp = xy;
+    if ((!&color && !&color) && !&color) {
+    }
+    fan.p = xyp;
+    fan.tex = NULL;
+    fan.num = 4;
+    fan.p[0].x = x;
+    fan.p[0].y = y;
+    copy4(&fan.col[0], &color);
+    fan.p[1].x = fan.p[0].x;
+    fan.p[1].y = fan.p[0].y + plate->plate_size.y;
+    copy4(&fan.col[1], &color);
+    fan.p[2].x = fan.p[0].x + plate->plate_size.x;
+    fan.p[2].y = fan.p[0].y + plate->plate_size.y;
+    copy4(&fan.col[2], &color);
+    fan.p[3].x = fan.p[0].x + plate->plate_size.x;
+    fan.p[3].y = fan.p[0].y;
+    copy4(&fan.col[3], &color);
+    draw_polygon_2d(&fan, 4, 7, FUSED_MUL_ADD(0.001f, (f32)depth, -30.0f));
+}
+#pragma pop

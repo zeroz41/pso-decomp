@@ -15,8 +15,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
-// Built with -inline off,deferred (configure.py): CodeWarrior emits deferred functions
-// last to first, so they are defined here from the highest address down.
 #include "pso/ui/window/TWindowReturnCity.h"
 #include "pso/object/TActorLight.h"
 #include "pso/player/LocalClientId.h"
@@ -799,26 +797,10 @@ void TObjPlayer::place_on_area_entry() {
 }
 
 
-#pragma readonly_strings on
-
-
-
-
-
-
-
-
-
-
-
 extern "C" {
 bool is_trap_stock_empty(TObjPlayer *player, s32 kind);
 s8 clamp_class_index(s8 cls);
-}
-extern "C" {
 void calc_move_velocity(const Vec *direction, Vec *out, f32 speed);
-}
-extern "C" {
 void send_6x28_feed_mag(TObjChara *chara, s32 mag_id, s32 fed_item_id);
 }
 
@@ -852,8 +834,6 @@ extern const f32 player_feedback_light_blue;
 extern const f32 player_feedback_light_step;
 
 extern const f32 player_rand_pick_limit;
-
-// Called ahead of its definition: the functions run from the highest address down.
 
 void TObjPlayer::update_position(PlayerSyncRecord *record) {
     set_position_from(&record->position);

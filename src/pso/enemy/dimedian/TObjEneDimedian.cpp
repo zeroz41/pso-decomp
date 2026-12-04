@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlResource.h"
@@ -323,12 +324,8 @@ extern "C" const char dimedian_bml_filename[24] = "bm_ene_df3_dimedian.bml";
 extern "C" const char dimedian_class_name[16] = "TObjEneDimedian";
 
 
-
-
 extern "C" {
 extern const char dimedian_a_bml_filename[26];
-}
-extern "C" {
 const char *dimedian_model_name_table[4] = {
     dimedian_sl_body_model_filename, dimedian_ssl_body_model_filename, dimedian_s_body_model_filename, NULL,
 };

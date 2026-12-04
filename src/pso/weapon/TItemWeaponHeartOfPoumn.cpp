@@ -6,6 +6,20 @@
 #include "pso/weapon/TItemWeaponMonkeyKingBar.h"
 #include "pso/system/task/TMainTask.h"
 
+TItem *TItemWeaponHeartOfPoumn::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponHeartOfPoumn(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponHeartOfPoumn::TItemWeaponHeartOfPoumn(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_trail_joints(this, 2, 1, 2);
+    set_weapon_trail_joints(this, 3, 3, 4);
+    set_weapon_flags(0x201);
+}
+
+TItemWeaponHeartOfPoumn::~TItemWeaponHeartOfPoumn() {}
 
 void TItemWeaponHeartOfPoumn::draw_held_model() {
     NJS_OBJECT *saved_model;
@@ -18,19 +32,4 @@ void TItemWeaponHeartOfPoumn::draw_held_model() {
     item_model = saved_model;
     update_trail_slot(2);
     update_trail_slot(3);
-}
-
-TItemWeaponHeartOfPoumn::~TItemWeaponHeartOfPoumn() {}
-
-TItemWeaponHeartOfPoumn::TItemWeaponHeartOfPoumn(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_trail_joints(this, 2, 1, 2);
-    set_weapon_trail_joints(this, 3, 3, 4);
-    set_weapon_flags(0x201);
-}
-
-TItem *TItemWeaponHeartOfPoumn::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponHeartOfPoumn(tl_05, item);
-    }
-    return NULL;
 }

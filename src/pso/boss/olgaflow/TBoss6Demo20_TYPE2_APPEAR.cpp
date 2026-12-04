@@ -23,7 +23,6 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
-
 extern const Vec boss6_type2_appear_origin;
 extern Vec boss6_type2_appear_offset_particle_origin;
 
@@ -48,120 +47,74 @@ const Vec boss6_type2_appear_camera_position = {-10000.0f, 0.0f, 0.0f};
 const Angle3 boss6_type2_appear_camera_angles = {0, 0, 0};
 const CameraPlayback boss6_type2_appear_camera_script = {1, 3, 0, 0.0f, 0.7f};
 
-void TBoss6Demo20_TYPE2_APPEAR::draw_model_12() {
-    push_matrix();
-    set_motion_packed_rotation();
-    post_translate_matrix(&boss6_type2_appear_origin.x);
-    set_texture_list(model12.texture);
-    draw_model_motion(model12.model, model12.motion, frame);
-    clear_motion_packed_rotation();
-    pop_matrix();
+
+__declspec(section ".data") extern s32 boss6_type2_appear_motion_indices[];
+__declspec(section ".sdata") extern AppearanceClassTag boss6_type2_appear_name_tag;
 }
 
-void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_1_pair() {
-    f32 fade;
-    union { f64 d; u32 w[2]; } cvt;
-    s32 t;
-    t = timer;
-    if (t < 385) {
-        fade = 0.0f;
-    } else if (t >= 400) {
-        fade = 1.0f;
-    } else {
-        fade = (t - 385) / (-15.0f);
-    }
-    if (0.0f != fade) {
-        if (fade < 1.0f) {
-            TBoss6PlotFalz::set_fade_material_color(fade);
-        }
-        set_texture_list(model1.texture);
-        set_motion_packed_rotation();
-        push_matrix();
-        post_translate_matrix(&effect_positions[4].x);
-        draw_model_motion(model1.model, model1.motion, secondary_frame);
-        pop_matrix();
-        push_matrix();
-        post_translate_matrix(&effect_positions[5].x);
-        draw_model_motion(model1.model, model1.motion, secondary_frame);
-        pop_matrix();
-        clear_motion_packed_rotation();
-        if (fade < 1.0f) {
-            TBoss6PlotFalz::restore_fade_material_color();
-        }
-    }
+TBoss6Demo20_TYPE2_APPEAR *TBoss6Demo20_TYPE2_APPEAR::create(TBoss6PlotFalz *plot) {
+    return new TBoss6Demo20_TYPE2_APPEAR(plot);
 }
 
-void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_4() {
-    f32 fade;
-    s32 t;
-    union { f64 d; u32 w[2]; } cvt;
+#pragma push
+#pragma opt_lifetimes off
+#pragma pool_data off
+#pragma opt_loop_invariants off
+#pragma opt_common_subs off
+#pragma opt_propagation off
 
-    t = timer;
-    if (t < 114) {
-        fade = 0.0f;
-    } else if (t >= 142) {
-        fade = 1.0f;
-    } else {
-        fade = (t - 114) / 28.0f;
-    }
-    if ((0.0f != fade) && (capture != NULL)) {
-        if (fade < 1.0f) {
-            TBoss6PlotFalz::set_fade_material_color(fade);
+TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TObject(plot) {
+    s32 v;
+    BmlResource *archive;
+    s32 i;
+    m_name = boss6_type2_appear_name_tag.value;
+    this->plot = plot;
+    archive = TBoss6PlotFalz::get_scene_archive();
+    for (i = 0; i < 2; i++) {
+        {
+            s32 t = boss6_type1_part_model_ids[i];
+            v = t;
+            opening_parts[i].model = get_bml_model(archive, t);
         }
-        push_matrix();
-        set_motion_packed_rotation();
-        post_translate_matrix(&boss6_type2_appear_origin.x);
-        set_texture_list(model4.texture);
-        capture->install();
-        draw_model_motion(model4.model, model4.motion, frame);
-        capture->clear();
-        clear_motion_packed_rotation();
-        pop_matrix();
-        if (fade < 1.0f) {
-            TBoss6PlotFalz::restore_fade_material_color();
-        }
+        opening_parts[i].texture = get_bml_texlist(archive, v);
+        opening_parts[i].motion = get_bml_motion(archive, boss6_type2_appear_motion_indices[i]);
     }
+    model4.model = get_bml_model(archive, 4);
+    model4.texture = get_bml_texlist(archive, 4);
+    model4.motion = get_bml_motion(archive, 32);
+    model1.model = get_bml_model(archive, 1);
+    model1.texture = get_bml_texlist(archive, 1);
+    model1.motion = get_bml_motion(archive, 54);
+    model12.model = get_bml_model(archive, 12);
+    model12.texture = get_bml_texlist(archive, 12);
+    model12.motion = get_bml_motion(archive, 34);
+    capture = ModelNodePositionCapture::create(boss6_type2_appear_model_node_descriptors, effect_positions);
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
+        emitters[i] = 0;
+    }
+    activate_camera_mode(5);
+    set_scripted_camera_origin(&boss6_type2_appear_camera_position, &boss6_type2_appear_camera_position, &boss6_type2_appear_camera_angles);
+    boss6_type2_appear_camera_script.play(ANGLE_DEGREES(92));
+    frame = 0.0f;
+    secondary_frame = 0.0f;
+    timer = 0;
 }
+#pragma pop
 
-void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_pair() {
-    f32 fade;
-    s32 t;
-    t = timer;
-    if (t < 114) {
-        fade = 1.0f;
-    } else if (t >= 142) {
-        fade = 0.0f;
-    } else {
-        fade = (f32) (142 - t) / 28.0f;
-    }
-    if (0.0f != fade) {
-        if (fade < 1.0f) {
-            TBoss6PlotFalz::set_fade_material_color(fade);
-        }
-        push_matrix();
-        set_motion_packed_rotation();
-        post_translate_matrix(&boss6_type2_appear_origin.x);
-        s32 i = 0;
-        do {
-            set_texture_list(opening_parts[i].texture);
-            draw_model_motion(opening_parts[i].model, opening_parts[i].motion, frame);
-            i++;
-        } while (i < 2);
-        clear_motion_packed_rotation();
-        pop_matrix();
-        if (fade < 1.0f) {
-            TBoss6PlotFalz::restore_fade_material_color();
+TBoss6Demo20_TYPE2_APPEAR::~TBoss6Demo20_TYPE2_APPEAR() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
+        if (emitters[i] != 0) {
+            TParticleCtrl::release(emitters[i]);
+            emitters[i] = 0;
         }
     }
-}
-
-}
-
-void TBoss6Demo20_TYPE2_APPEAR::render() {
-    draw_model_12();
-    draw_fading_model_4();
-    draw_fading_model_pair();
-    draw_fading_model_1_pair();
+    restore_player_cameras();
+    TBoss6PlotFalz::refresh_players_equipment();
+    if (capture != 0) {
+        ModelNodePositionCapture::destroy(capture);
+        capture = 0;
+    }
 }
 
 void TBoss6Demo20_TYPE2_APPEAR::run_task() {
@@ -237,74 +190,121 @@ void TBoss6Demo20_TYPE2_APPEAR::run_task() {
     }
 }
 
-TBoss6Demo20_TYPE2_APPEAR::~TBoss6Demo20_TYPE2_APPEAR() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
-        if (emitters[i] != 0) {
-            TParticleCtrl::release(emitters[i]);
-            emitters[i] = 0;
-        }
-    }
-    restore_player_cameras();
-    TBoss6PlotFalz::refresh_players_equipment();
-    if (capture != 0) {
-        ModelNodePositionCapture::destroy(capture);
-        capture = 0;
-    }
+void TBoss6Demo20_TYPE2_APPEAR::render() {
+    draw_model_12();
+    draw_fading_model_4();
+    draw_fading_model_pair();
+    draw_fading_model_1_pair();
 }
-
 
 extern "C" {
-__declspec(section ".data") extern s32 boss6_type2_appear_motion_indices[];
-__declspec(section ".sdata") extern AppearanceClassTag boss6_type2_appear_name_tag;
-}
 
-#pragma push
-#pragma opt_lifetimes off
-#pragma pool_data off
-#pragma opt_loop_invariants off
-#pragma opt_common_subs off
-#pragma opt_propagation off
-TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TObject(plot) {
-    s32 v;
-    BmlResource *archive;
-    s32 i;
-    m_name = boss6_type2_appear_name_tag.value;
-    this->plot = plot;
-    archive = TBoss6PlotFalz::get_scene_archive();
-    for (i = 0; i < 2; i++) {
-        {
-            s32 t = boss6_type1_part_model_ids[i];
-            v = t;
-            opening_parts[i].model = get_bml_model(archive, t);
+void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_pair() {
+    f32 fade;
+    s32 t;
+    t = timer;
+    if (t < 114) {
+        fade = 1.0f;
+    } else if (t >= 142) {
+        fade = 0.0f;
+    } else {
+        fade = (f32) (142 - t) / 28.0f;
+    }
+    if (0.0f != fade) {
+        if (fade < 1.0f) {
+            TBoss6PlotFalz::set_fade_material_color(fade);
         }
-        opening_parts[i].texture = get_bml_texlist(archive, v);
-        opening_parts[i].motion = get_bml_motion(archive, boss6_type2_appear_motion_indices[i]);
+        push_matrix();
+        set_motion_packed_rotation();
+        post_translate_matrix(&boss6_type2_appear_origin.x);
+        s32 i = 0;
+        do {
+            set_texture_list(opening_parts[i].texture);
+            draw_model_motion(opening_parts[i].model, opening_parts[i].motion, frame);
+            i++;
+        } while (i < 2);
+        clear_motion_packed_rotation();
+        pop_matrix();
+        if (fade < 1.0f) {
+            TBoss6PlotFalz::restore_fade_material_color();
+        }
     }
-    model4.model = get_bml_model(archive, 4);
-    model4.texture = get_bml_texlist(archive, 4);
-    model4.motion = get_bml_motion(archive, 32);
-    model1.model = get_bml_model(archive, 1);
-    model1.texture = get_bml_texlist(archive, 1);
-    model1.motion = get_bml_motion(archive, 54);
-    model12.model = get_bml_model(archive, 12);
-    model12.texture = get_bml_texlist(archive, 12);
-    model12.motion = get_bml_motion(archive, 34);
-    capture = ModelNodePositionCapture::create(boss6_type2_appear_model_node_descriptors, effect_positions);
-    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
-        emitters[i] = 0;
-    }
-    activate_camera_mode(5);
-    set_scripted_camera_origin(&boss6_type2_appear_camera_position, &boss6_type2_appear_camera_position, &boss6_type2_appear_camera_angles);
-    boss6_type2_appear_camera_script.play(ANGLE_DEGREES(92));
-    frame = 0.0f;
-    secondary_frame = 0.0f;
-    timer = 0;
 }
-#pragma pop
 
-TBoss6Demo20_TYPE2_APPEAR *TBoss6Demo20_TYPE2_APPEAR::create(TBoss6PlotFalz *plot) {
-    return new TBoss6Demo20_TYPE2_APPEAR(plot);
+void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_4() {
+    f32 fade;
+    s32 t;
+    union { f64 d; u32 w[2]; } cvt;
+
+    t = timer;
+    if (t < 114) {
+        fade = 0.0f;
+    } else if (t >= 142) {
+        fade = 1.0f;
+    } else {
+        fade = (t - 114) / 28.0f;
+    }
+    if ((0.0f != fade) && (capture != NULL)) {
+        if (fade < 1.0f) {
+            TBoss6PlotFalz::set_fade_material_color(fade);
+        }
+        push_matrix();
+        set_motion_packed_rotation();
+        post_translate_matrix(&boss6_type2_appear_origin.x);
+        set_texture_list(model4.texture);
+        capture->install();
+        draw_model_motion(model4.model, model4.motion, frame);
+        capture->clear();
+        clear_motion_packed_rotation();
+        pop_matrix();
+        if (fade < 1.0f) {
+            TBoss6PlotFalz::restore_fade_material_color();
+        }
+    }
+}
+
+void TBoss6Demo20_TYPE2_APPEAR::draw_fading_model_1_pair() {
+    f32 fade;
+    union { f64 d; u32 w[2]; } cvt;
+    s32 t;
+    t = timer;
+    if (t < 385) {
+        fade = 0.0f;
+    } else if (t >= 400) {
+        fade = 1.0f;
+    } else {
+        fade = (t - 385) / (-15.0f);
+    }
+    if (0.0f != fade) {
+        if (fade < 1.0f) {
+            TBoss6PlotFalz::set_fade_material_color(fade);
+        }
+        set_texture_list(model1.texture);
+        set_motion_packed_rotation();
+        push_matrix();
+        post_translate_matrix(&effect_positions[4].x);
+        draw_model_motion(model1.model, model1.motion, secondary_frame);
+        pop_matrix();
+        push_matrix();
+        post_translate_matrix(&effect_positions[5].x);
+        draw_model_motion(model1.model, model1.motion, secondary_frame);
+        pop_matrix();
+        clear_motion_packed_rotation();
+        if (fade < 1.0f) {
+            TBoss6PlotFalz::restore_fade_material_color();
+        }
+    }
+}
+
+void TBoss6Demo20_TYPE2_APPEAR::draw_model_12() {
+    push_matrix();
+    set_motion_packed_rotation();
+    post_translate_matrix(&boss6_type2_appear_origin.x);
+    set_texture_list(model12.texture);
+    draw_model_motion(model12.model, model12.motion, frame);
+    clear_motion_packed_rotation();
+    pop_matrix();
+}
 }
 
 // The particle origin, 50 above the appearance origin.

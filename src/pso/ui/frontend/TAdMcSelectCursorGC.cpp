@@ -26,35 +26,55 @@ const char *TAdMcSelectCursorGC::class_name = "TAdMcSelectCursorGC";
 
 NJS_TEXLIST *TAdMcSelectCursorGC::texture_entry;
 
-void TAdMcSelectCursorGC::render_cursor() {
-    begin_screen_draw(1);
-    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(TAdMcSelectCursorGC::texture_entry));
-    set_draw_texture_and_color(0, ((this->cursor_alpha << 24) | 0xFF0000 | 0xFFFF));
-    draw_textured_quad_at_depth(&quads[0].x0, 0.9f);
-    end_screen_draw();
-}
-
-void TAdMcSelectCursorGC::render() {
-    if ((s32) this->render_direct == 1) {
-        if (TMainTask::get_render_pass() == 1) {
-            return;
-        }
-    } else {
-        if ((s32)this->defer_render() != 0) {
-            return;
-        }
-        set_depth_buffer_settings_2();
-    }
-    set_additive_blend();
-    render_cursor();
-    set_default_alpha_blend();
-    if ((s32) this->render_direct == 0) {
-        restore_saved_depth_alpha_state();
-    }
-}
-
 TAdMcSelectCursorGC *TAdMcSelectCursorGC::instance;
 
+TAdMcCheckGC *TAdMcSelectCursorGC::get_cursor_type(int slot) { return memcard_cursor_instance_table[slot]; }
+
+s32 TAdMcCheckGC::get_check_step() { return check_step; }
+
+void TAdMcSelectCursorGC::init_resource() { TAdMcSelectCursorGC::texture_entry = &mc_select_cursor_texture_list; load_streamed_prs_texture("f256_memorycard_select", &mc_select_cursor_texture_list); }
+
+void TAdMcSelectCursorGC::release_cursor_entry() {
+    if (TAdMcSelectCursorGC::texture_entry != NULL) {
+        NJS_TEXNAME *entry = TAdMcSelectCursorGC::texture_entry->textures;
+        if (entry->texture != NULL) {
+            release_texture_list(TAdMcSelectCursorGC::texture_entry);
+        }
+    }
+}
+
+TAdMcSelectCursorGC *TAdMcSelectCursorGC::get_instance(TObject *parent) {
+    if (TAdMcSelectCursorGC::instance == NULL) {
+        TAdMcSelectCursorGC::instance = new TAdMcSelectCursorGC(parent);
+    }
+    return TAdMcSelectCursorGC::instance;
+}
+
+TAdMcSelectCursorGC::TAdMcSelectCursorGC(TObject *parent) : TObject(parent) {
+    m_name = TAdMcSelectCursorGC::class_name;
+    m_138 = 0;
+    m_12c = 0;
+    m_134 = 0;
+    cursor_alpha = 0;
+    render_direct = 1;
+    selection_locked = 0;
+    selected_slot = 0;
+    previous_slot = selected_slot;
+    for (s32 i = 0; i < ARRAY_COUNT(quads); i++) {
+        quads[i].u0 = 0.0f;
+        quads[i].v0 = 0.0f;
+        quads[i].u1 = 1.0f;
+        quads[i].v1 = 1.0f;
+    }
+}
+
+TAdMcSelectCursorGC::~TAdMcSelectCursorGC() {
+    if (TAdMcSelectCursorGC::instance != NULL) {
+        TAdMcSelectCursorGC::instance = NULL;
+    }
+}
+
+#pragma push
 #pragma fp_contract on
 void TAdMcSelectCursorGC::run_task() {
     TAdMcCheckGC *t2;
@@ -104,52 +124,31 @@ void TAdMcSelectCursorGC::run_task() {
     }
     previous_slot = selected_slot;
 }
-#pragma fp_contract reset
+#pragma pop
 
-TAdMcSelectCursorGC::~TAdMcSelectCursorGC() {
-    if (TAdMcSelectCursorGC::instance != NULL) {
-        TAdMcSelectCursorGC::instance = NULL;
-    }
-}
-
-TAdMcSelectCursorGC::TAdMcSelectCursorGC(TObject *parent) : TObject(parent) {
-    m_name = TAdMcSelectCursorGC::class_name;
-    m_138 = 0;
-    m_12c = 0;
-    m_134 = 0;
-    cursor_alpha = 0;
-    render_direct = 1;
-    selection_locked = 0;
-    selected_slot = 0;
-    previous_slot = selected_slot;
-    for (s32 i = 0; i < ARRAY_COUNT(quads); i++) {
-        quads[i].u0 = 0.0f;
-        quads[i].v0 = 0.0f;
-        quads[i].u1 = 1.0f;
-        quads[i].v1 = 1.0f;
-    }
-}
-
-
-TAdMcSelectCursorGC *TAdMcSelectCursorGC::get_instance(TObject *parent) {
-    if (TAdMcSelectCursorGC::instance == NULL) {
-        TAdMcSelectCursorGC::instance = new TAdMcSelectCursorGC(parent);
-    }
-    return TAdMcSelectCursorGC::instance;
-}
-
-void TAdMcSelectCursorGC::release_cursor_entry() {
-    if (TAdMcSelectCursorGC::texture_entry != NULL) {
-        NJS_TEXNAME *entry = TAdMcSelectCursorGC::texture_entry->textures;
-        if (entry->texture != NULL) {
-            release_texture_list(TAdMcSelectCursorGC::texture_entry);
+void TAdMcSelectCursorGC::render() {
+    if ((s32) this->render_direct == 1) {
+        if (TMainTask::get_render_pass() == 1) {
+            return;
         }
+    } else {
+        if ((s32)this->defer_render() != 0) {
+            return;
+        }
+        set_depth_buffer_settings_2();
+    }
+    set_additive_blend();
+    render_cursor();
+    set_default_alpha_blend();
+    if ((s32) this->render_direct == 0) {
+        restore_saved_depth_alpha_state();
     }
 }
 
-void TAdMcSelectCursorGC::init_resource() { TAdMcSelectCursorGC::texture_entry = &mc_select_cursor_texture_list; load_streamed_prs_texture("f256_memorycard_select", &mc_select_cursor_texture_list); }
-
-s32 TAdMcCheckGC::get_check_step() { return check_step; }
-
-TAdMcCheckGC *TAdMcSelectCursorGC::get_cursor_type(int slot) { return memcard_cursor_instance_table[slot]; }
-
+void TAdMcSelectCursorGC::render_cursor() {
+    begin_screen_draw(1);
+    set_texture_list(reinterpret_cast<NJS_TEXLIST *>(TAdMcSelectCursorGC::texture_entry));
+    set_draw_texture_and_color(0, ((this->cursor_alpha << 24) | 0xFF0000 | 0xFFFF));
+    draw_textured_quad_at_depth(&quads[0].x0, 0.9f);
+    end_screen_draw();
+}

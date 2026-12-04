@@ -8,6 +8,25 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjMotion.h"
 
+const char *TObjEneBm9Mericarol_EffCurse3::class_name = "TObjEneBm9Mericarol_EffCurse3";
+
+TObjEneBm9Mericarol_EffCurse3::TObjEneBm9Mericarol_EffCurse3(TObject *parent, TObjBase *victim) : TObject(parent) {
+    m_name = TObjEneBm9Mericarol_EffCurse3::class_name;
+    age = 0;
+    target = victim;
+    if (target->is_alive()) {
+        effect = spawn_continuous_particle_effect_with_flags(&target->position, 525, 0x40);
+    }
+}
+
+TObjEneBm9Mericarol_EffCurse3::~TObjEneBm9Mericarol_EffCurse3() {
+    if (effect != NULL) {
+        effect->queue_destruction();
+        effect = NULL;
+    }
+}
+
+
 void TObjEneBm9Mericarol_EffCurse3::run_task() {
     Vec a;
     Vec b;
@@ -26,23 +45,5 @@ void TObjEneBm9Mericarol_EffCurse3::run_task() {
         a.y = __fmadds(20.0f, b.y, a.y);
         a.z = __fmadds(20.0f, b.z, a.z);
         effect->set_position(&a);
-    }
-}
-
-TObjEneBm9Mericarol_EffCurse3::~TObjEneBm9Mericarol_EffCurse3() {
-    if (effect != NULL) {
-        effect->queue_destruction();
-        effect = NULL;
-    }
-}
-
-const char *TObjEneBm9Mericarol_EffCurse3::class_name = "TObjEneBm9Mericarol_EffCurse3";
-
-TObjEneBm9Mericarol_EffCurse3::TObjEneBm9Mericarol_EffCurse3(TObject *parent, TObjBase *victim) : TObject(parent) {
-    m_name = TObjEneBm9Mericarol_EffCurse3::class_name;
-    age = 0;
-    target = victim;
-    if (target->is_alive()) {
-        effect = spawn_continuous_particle_effect_with_flags(&target->position, 525, 0x40);
     }
 }

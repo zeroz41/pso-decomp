@@ -27,8 +27,6 @@
 #include "pso/system/NinjaTypes.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
-
 __declspec(section ".data") const char *bm_fe_obj_komo_model_names[2] = { "fe_obj_komo.gj", NULL };
 const char *bm_fe_obj_komo_motion_names[1] = { NULL };
 BmlResourceDescriptor komorebi_resource_descriptor = { "bm_fe_obj_komo.bml", bm_fe_obj_komo_model_names, bm_fe_obj_komo_motion_names, 1, 0 };
@@ -36,58 +34,6 @@ BmlResourceDescriptor komorebi_resource_descriptor = { "bm_fe_obj_komo.bml", bm_
 const char *TKomorebi::class_name = "TKomorebi";
 BmlResource *komorebi_bml_resource;
 s32 komorebi_last_uv_update_frame;
-
-void TKomorebi::render() {
-    f32 horizontal_scale;
-
-    if (update_object_view_visibility(400.0f, 20.0f) != 0 &&
-        !(xz_distance_squared(&position, &camera_ctrl_instance->pos) < 1600.0f)) {
-        begin_effect_render();
-        if (actor_frame_tick != komorebi_last_uv_update_frame) {
-            scroll_ginja_mesh_uvs(model->ginja_model, 0, (s32)scale.x, 0, 1);
-            komorebi_last_uv_update_frame = actor_frame_tick;
-        }
-        push_matrix();
-        set_texture_list(texlist);
-        post_translate_matrix(&position.x);
-        rotate_matrix_yxz(0, rotation.x, rotation.y, rotation.z);
-        horizontal_scale = scale.z;
-        scale_matrix(0, horizontal_scale, scale.y, horizontal_scale);
-        draw_ginja_object(model);
-        pop_matrix();
-        end_effect_render();
-    }
-}
-
-void TKomorebi::run_task() {}
-
-TKomorebi::~TKomorebi() {}
-
-TKomorebi::TKomorebi(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    m_name = class_name;
-    VecCopy(&position, &set_data->position);
-    copy_xyz(&rotation, set_data->rotation);
-    VecCopy(&scale, &set_data->scale);
-    model = get_bml_model(komorebi_bml_resource, 0);
-    texlist = get_bml_texlist(komorebi_bml_resource, 0);
-}
-
-void *TKomorebi::create(ObjectSetData *set_data) {
-    return new TKomorebi(tl_05, set_data);
-}
-
-void TKomorebi::free_static() {
-    if (komorebi_bml_resource != NULL) {
-        delete komorebi_bml_resource;
-        komorebi_bml_resource = NULL;
-    }
-    komorebi_last_uv_update_frame = 0;
-}
-
-void TKomorebi::load_resources() {
-    komorebi_bml_resource = new BmlResource(1, &komorebi_resource_descriptor, 0, 0, NULL);
-    komorebi_last_uv_update_frame = 0;
-}
 
 void TObjLazerFenceExtra::init_models() {
     s32 count;
@@ -114,5 +60,57 @@ void TObjLazerFenceExtra::init_models() {
             beam_part_models[count++] = node->ginja_model;
             node = node->sibling;
         }
+    }
+}
+
+void TKomorebi::load_resources() {
+    komorebi_bml_resource = new BmlResource(1, &komorebi_resource_descriptor, 0, 0, NULL);
+    komorebi_last_uv_update_frame = 0;
+}
+
+void TKomorebi::free_static() {
+    if (komorebi_bml_resource != NULL) {
+        delete komorebi_bml_resource;
+        komorebi_bml_resource = NULL;
+    }
+    komorebi_last_uv_update_frame = 0;
+}
+
+void *TKomorebi::create(ObjectSetData *set_data) {
+    return new TKomorebi(tl_05, set_data);
+}
+
+TKomorebi::TKomorebi(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    m_name = class_name;
+    VecCopy(&position, &set_data->position);
+    copy_xyz(&rotation, set_data->rotation);
+    VecCopy(&scale, &set_data->scale);
+    model = get_bml_model(komorebi_bml_resource, 0);
+    texlist = get_bml_texlist(komorebi_bml_resource, 0);
+}
+
+TKomorebi::~TKomorebi() {}
+
+void TKomorebi::run_task() {}
+
+void TKomorebi::render() {
+    f32 horizontal_scale;
+
+    if (update_object_view_visibility(400.0f, 20.0f) != 0 &&
+        !(xz_distance_squared(&position, &camera_ctrl_instance->pos) < 1600.0f)) {
+        begin_effect_render();
+        if (actor_frame_tick != komorebi_last_uv_update_frame) {
+            scroll_ginja_mesh_uvs(model->ginja_model, 0, (s32)scale.x, 0, 1);
+            komorebi_last_uv_update_frame = actor_frame_tick;
+        }
+        push_matrix();
+        set_texture_list(texlist);
+        post_translate_matrix(&position.x);
+        rotate_matrix_yxz(0, rotation.x, rotation.y, rotation.z);
+        horizontal_scale = scale.z;
+        scale_matrix(0, horizontal_scale, scale.y, horizontal_scale);
+        draw_ginja_object(model);
+        pop_matrix();
+        end_effect_render();
     }
 }

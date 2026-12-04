@@ -45,7 +45,6 @@
 #include "pso/item/item_create.h"
 
 
-#pragma readonly_strings on
 
 // These offsets retain the original addressing for the two indexed price loads.
 static const size_t shop_items_offset = offsetof(TShopItemListWindow, shop_items);

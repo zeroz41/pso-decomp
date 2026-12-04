@@ -7,6 +7,17 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/TLevelSelect.h"
 
+TItem *TItemToolMate::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemToolMate(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemToolMate::TItemToolMate(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+
+TItemToolMate::~TItemToolMate() {}
+
 // Monomate and dimate heal their PMT amount plus half of it per difficulty
 // level; the trimate fills HP.
 void TItemToolMate::apply_use_effect() {
@@ -23,15 +34,4 @@ void TItemToolMate::apply_use_effect() {
   {
     add_actor_hp((TObjChara *)this->owner, ((TObjChara *)(this->owner))->get_hpmax());
   }
-}
-
-TItemToolMate::~TItemToolMate() {}
-
-TItemToolMate::TItemToolMate(TObject *parent, u8 *item) : TItemObject(parent, item) {}
-
-TItem *TItemToolMate::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemToolMate(tl_05, item);
-    }
-    return NULL;
 }

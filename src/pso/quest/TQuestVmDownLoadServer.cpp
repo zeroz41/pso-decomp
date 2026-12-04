@@ -33,7 +33,6 @@
 // window_size, "TMCFormatSequence", window_size, "%s%02d". The positions interleave with the class names,
 // so they are function statics (emitted while parsing, like the class-name strings) rather than aggregate
 // literals (emitted with the code, after them). The short strings "." "" "dat" "bin" "pvr" "gba" go to .sdata2.
-#pragma readonly_strings on
 #pragma dont_reuse_strings off
 
 

@@ -12,9 +12,20 @@ BmlResourceDescriptor bm_n_etw_i_body_resource_descriptor = { "bm_n_etw_i_body.b
 const char *TObjNpcFemaleTall::name = "TObjNpcFemaleTall";
 BmlResource *TObjNpcFemaleTall::instance;
 
-void *TObjNpcFemaleTall::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcFemaleTall(control, set_data);
+TObjNpcFemaleTall::TObjNpcFemaleTall(TObject *parent, EnemyPlacement *set_data) : TObjNpcFemale(parent) {
+    this->m_name = name;
+    this->apply_set_data(set_data);
+    init_position_vectors();
+    this->model = instance->models->model;
+    this->texlist = instance->models->texlist;
+    this->setup_common();
+}
+
+TObjNpcFemaleTall::~TObjNpcFemaleTall() {}
+
+void TObjNpcFemaleTall::load_resource_instance() {
+    BmlResource *resource = new BmlResource(1, &bm_n_etw_i_body_resource_descriptor, 0, 0, NULL);
+    instance = resource;
 }
 
 void TObjNpcFemaleTall::destroy_instance() {
@@ -24,18 +35,7 @@ void TObjNpcFemaleTall::destroy_instance() {
     }
 }
 
-void TObjNpcFemaleTall::load_resource_instance() {
-    BmlResource *resource = new BmlResource(1, &bm_n_etw_i_body_resource_descriptor, 0, 0, NULL);
-    instance = resource;
-}
-
-TObjNpcFemaleTall::~TObjNpcFemaleTall() {}
-
-TObjNpcFemaleTall::TObjNpcFemaleTall(TObject *parent, EnemyPlacement *set_data) : TObjNpcFemale(parent) {
-    this->m_name = name;
-    this->apply_set_data(set_data);
-    init_position_vectors();
-    this->model = instance->models->model;
-    this->texlist = instance->models->texlist;
-    this->setup_common();
+void *TObjNpcFemaleTall::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcFemaleTall(control, set_data);
 }

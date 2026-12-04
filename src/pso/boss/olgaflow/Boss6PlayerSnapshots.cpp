@@ -8,28 +8,12 @@
 #include "pso/object/base/TObjBase.h"
 #include "ArrayCount.h"
 
-
 Boss6PlayerSnapshot boss6_type2_player_snapshot_table[4] = { 0 };
 
-void restore_boss6_player_snapshot(TObjPlayer *player) {
-    u16 client_id;
-    Boss6PlayerSnapshot *snapshot;
-
-    client_id = player->get_entity_id();
-    if (client_id < 4U) {
-        snapshot = &boss6_type2_player_snapshot_table[client_id];
-        if (snapshot->active != 0) {
-            snapshot->active = 0;
-            if (TBoss6PlotFalz::is_in_olga_flow_area(player)) {
-                copy_texlist(&player->body_textures.list, &snapshot->look.body_textures);
-                copy_texlist(&player->head_textures.list, &snapshot->look.head_textures);
-                copy_texlist(&player->attachment_textures.list, &snapshot->look.attachment_textures);
-                player->model = (NJS_OBJECT *)snapshot->look.model;
-                player->head_model = snapshot->look.head_model;
-                player->hair_model = snapshot->look.hair_model;
-                player->attachment_model = snapshot->look.attachment_model;
-            }
-        }
+void clear_boss6_player_snapshots(void) {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(boss6_type2_player_snapshot_table); i++) {
+        boss6_type2_player_snapshot_table[i].active = 0;
     }
 }
 
@@ -54,9 +38,24 @@ void capture_boss6_player_snapshots() {
     }
 }
 
-void clear_boss6_player_snapshots(void) {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(boss6_type2_player_snapshot_table); i++) {
-        boss6_type2_player_snapshot_table[i].active = 0;
+void restore_boss6_player_snapshot(TObjPlayer *player) {
+    u16 client_id;
+    Boss6PlayerSnapshot *snapshot;
+
+    client_id = player->get_entity_id();
+    if (client_id < 4U) {
+        snapshot = &boss6_type2_player_snapshot_table[client_id];
+        if (snapshot->active != 0) {
+            snapshot->active = 0;
+            if (TBoss6PlotFalz::is_in_olga_flow_area(player)) {
+                copy_texlist(&player->body_textures.list, &snapshot->look.body_textures);
+                copy_texlist(&player->head_textures.list, &snapshot->look.head_textures);
+                copy_texlist(&player->attachment_textures.list, &snapshot->look.attachment_textures);
+                player->model = (NJS_OBJECT *)snapshot->look.model;
+                player->head_model = snapshot->look.head_model;
+                player->hair_model = snapshot->look.hair_model;
+                player->attachment_model = snapshot->look.attachment_model;
+            }
+        }
     }
 }

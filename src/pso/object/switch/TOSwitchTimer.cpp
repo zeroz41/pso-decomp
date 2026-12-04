@@ -13,105 +13,27 @@
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/network/protocol/SubcommandHandlers.h"
 #include "ArrayCount.h"
-#pragma readonly_strings on
-
-void handle_6x93_set_switch_flag_from_timer(G_SetSwitchFlagFromTimer_6x93 *command) {
-    command->bswap();
-    if (command->should_set == 1) {
-        set_floor_switch_flag(command->switch_flag_num, command->switch_flag_floor);
-    } else if (command->switch_flag_floor != get_current_floor()) {
-        clear_floor_switch_flag(command->switch_flag_num, command->switch_flag_floor);
-    }
-}
-
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-void TOSwitchTimer::send_switch_states() {
-    G_SetSwitchFlagFromTimer_6x93 clear_packet;
-    G_SetSwitchFlagFromTimer_6x93 set_packet;
-    u16 *switch_id;
-    s32 i;
-    if ((u32) this->mode == 0U) {
-        if ((u16) this->trigger_switch < 256U) {
-            clear_packet.init();
-            clear_packet.switch_flag_floor = this->floor;
-            clear_packet.switch_flag_num = this->trigger_switch;
-            clear_packet.should_set = 0;
-            clear_packet.send();
-            clear_floor_switch_flag((this->trigger_switch), (this->floor));
-        }
-    } else {
-        switch_id = target_switches;
-        i = 0;
-        do {
-            if ((u16) *switch_id < 256U) {
-                set_packet.init();
-                set_packet.switch_flag_floor = this->floor;
-                set_packet.switch_flag_num = *switch_id;
-                set_packet.should_set = 1;
-                set_packet.send();
-            }
-            i += 1;
-            switch_id++;
-        } while (i != ARRAY_COUNT(target_switches));
-    }
-}
-#pragma pop
-
-
-
-void TOSwitchTimer::init_from_set_data() {
-    s32 i;
-    u16 *ids;
-
-    this->state = 0;
-    this->timer = 0;
-    this->mode = (u32)this->rotation.x;
-    if (this->mode >= 2) {
-        this->mode = 1;
-    }
-    this->tick_sound = this->rotation.y;
-    if ((s32)this->tick_sound > 1) {
-        this->tick_sound = 0;
-    }
-    this->duration = this->rotation.z;
-    if ((s32)this->duration < 0) {
-        this->duration = 0;
-    }
-    this->steady_after = (s32)this->duration * 3 / 4;
-    this->trigger_switch = this->set_params[0];
-    if (this->trigger_switch < 256) {
-        this->trigger_state = is_current_floor_switch_set(this->trigger_switch);
-    } else {
-        this->trigger_switch = 0xFFFF;
-        this->trigger_state = 0;
-    }
-    ids = target_switches;
-    for (i = 0; i < ARRAY_COUNT(set_params); i++) {
-        *ids = (u32)set_params[i] >> 16;
-        if (*ids >= 256) {
-            *ids = 0xFFFF;
-        }
-        ids++;
-    }
-    this->floor = get_current_floor();
-}
 
 const char *switch_timer_name = "TOSwitchTimer";
 
+TOSwitchTimer::TOSwitchTimer(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    m_name = switch_timer_name;
+    apply_object_set_data(set_data);
+    init_from_set_data();
+}
 
-
-
-void TOSwitchTimer::render() {
-    if (check_demo_mode() == 1) {
-        NJS_ARGB color;
-        color.a = 0.3f;
-        color.r = 0.6f;
-        color.g = 0.3f;
-        color.b = 0.0f;
-        debug_draw_sphere(&position, &color, 10.0f);
+TOSwitchTimer::~TOSwitchTimer() {
+    if ((u32) this->mode == 0U) {
+        clear_floor_switch_flag(this->trigger_switch, (s16) this->floor);
     }
+}
+void TOSwitchTimer::load_resources() {  }
+
+void TOSwitchTimer::free_resources() {  }
+
+void *TOSwitchTimer::create(ObjectSetData *set_data) {
+    void *o = new TOSwitchTimer(tl_05, set_data);
+    return o;
 }
 
 void TOSwitchTimer::run_task() {
@@ -152,21 +74,95 @@ void TOSwitchTimer::run_task() {
     }
 }
 
-
-void *TOSwitchTimer::create(ObjectSetData *set_data) {
-    void *o = new TOSwitchTimer(tl_05, set_data);
-    return o;
-}
-
-void TOSwitchTimer::free_resources() {  }
-void TOSwitchTimer::load_resources() {  }
-TOSwitchTimer::~TOSwitchTimer() {
-    if ((u32) this->mode == 0U) {
-        clear_floor_switch_flag(this->trigger_switch, (s16) this->floor);
+void TOSwitchTimer::render() {
+    if (check_demo_mode() == 1) {
+        NJS_ARGB color;
+        color.a = 0.3f;
+        color.r = 0.6f;
+        color.g = 0.3f;
+        color.b = 0.0f;
+        debug_draw_sphere(&position, &color, 10.0f);
     }
 }
-TOSwitchTimer::TOSwitchTimer(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    m_name = switch_timer_name;
-    apply_object_set_data(set_data);
-    init_from_set_data();
+
+void TOSwitchTimer::init_from_set_data() {
+    s32 i;
+    u16 *ids;
+
+    this->state = 0;
+    this->timer = 0;
+    this->mode = (u32)this->rotation.x;
+    if (this->mode >= 2) {
+        this->mode = 1;
+    }
+    this->tick_sound = this->rotation.y;
+    if ((s32)this->tick_sound > 1) {
+        this->tick_sound = 0;
+    }
+    this->duration = this->rotation.z;
+    if ((s32)this->duration < 0) {
+        this->duration = 0;
+    }
+    this->steady_after = (s32)this->duration * 3 / 4;
+    this->trigger_switch = this->set_params[0];
+    if (this->trigger_switch < 256) {
+        this->trigger_state = is_current_floor_switch_set(this->trigger_switch);
+    } else {
+        this->trigger_switch = 0xFFFF;
+        this->trigger_state = 0;
+    }
+    ids = target_switches;
+    for (i = 0; i < ARRAY_COUNT(set_params); i++) {
+        *ids = (u32)set_params[i] >> 16;
+        if (*ids >= 256) {
+            *ids = 0xFFFF;
+        }
+        ids++;
+    }
+    this->floor = get_current_floor();
+}
+
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+
+void TOSwitchTimer::send_switch_states() {
+    G_SetSwitchFlagFromTimer_6x93 clear_packet;
+    G_SetSwitchFlagFromTimer_6x93 set_packet;
+    u16 *switch_id;
+    s32 i;
+    if ((u32) this->mode == 0U) {
+        if ((u16) this->trigger_switch < 256U) {
+            clear_packet.init();
+            clear_packet.switch_flag_floor = this->floor;
+            clear_packet.switch_flag_num = this->trigger_switch;
+            clear_packet.should_set = 0;
+            clear_packet.send();
+            clear_floor_switch_flag((this->trigger_switch), (this->floor));
+        }
+    } else {
+        switch_id = target_switches;
+        i = 0;
+        do {
+            if ((u16) *switch_id < 256U) {
+                set_packet.init();
+                set_packet.switch_flag_floor = this->floor;
+                set_packet.switch_flag_num = *switch_id;
+                set_packet.should_set = 1;
+                set_packet.send();
+            }
+            i += 1;
+            switch_id++;
+        } while (i != ARRAY_COUNT(target_switches));
+    }
+}
+#pragma pop
+
+void handle_6x93_set_switch_flag_from_timer(G_SetSwitchFlagFromTimer_6x93 *command) {
+    command->bswap();
+    if (command->should_set == 1) {
+        set_floor_switch_flag(command->switch_flag_num, command->switch_flag_floor);
+    } else if (command->switch_flag_floor != get_current_floor()) {
+        clear_floor_switch_flag(command->switch_flag_num, command->switch_flag_floor);
+    }
 }

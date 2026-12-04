@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/task/TObject.h"
 
@@ -20,8 +18,6 @@
 #include <stddef.h>
 
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
-
-#pragma readonly_strings on
 
 // Stored in the object name field by the constructors.
 const char *TBoss1DragonColli_C::name = "TBoss1DragonColli_C";
@@ -50,12 +46,14 @@ CollisionBody TBoss1DragonColli_sphere_chain_desc = {
 
 #pragma push
 #pragma scheduling off
+
 // Copies one collision body.
 void copy_collision_body(CollisionBody *dst, const CollisionBody *src) {
     *dst = *src;
 }
 
 #pragma pop
+
 TBoss1DragonColli_C::TBoss1DragonColli_C(TObject *parent, s32 count, Vec *pos, f32 scale) : TObjCollidable(parent) {
     CollisionBody *e;
     s32 i;

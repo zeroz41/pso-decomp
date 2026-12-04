@@ -4,19 +4,11 @@
 #include "pso/effect/item/TItemEffLandHit.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWeaponHandgun::update_weapon() {
-    if (get_item_index() == 6) {
-        refresh_owner_stats();
-    }
-}
+TItemWeaponHandgun::~TItemWeaponHandgun() {}
 
-TItemWeaponSuppressedGun::TItemWeaponSuppressedGun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    impact_callback = spawn_weapon_impact_effect;
-}
-
-TItem *TItemWeaponSuppressedGun::create(u8 *item) {
+TItem *TItemWeaponHandgun::create(u8 *item) {
     if (item != NULL) {
-        return new TItemWeaponSuppressedGun(tl_05, item);
+        return new TItemWeaponHandgun(tl_05, item);
     }
     return NULL;
 }
@@ -28,11 +20,19 @@ TItemWeaponHandgun::TItemWeaponHandgun(TObject *parent, u8 *item) : TItemWeapon(
     }
 }
 
-TItem *TItemWeaponHandgun::create(u8 *item) {
+TItem *TItemWeaponSuppressedGun::create(u8 *item) {
     if (item != NULL) {
-        return new TItemWeaponHandgun(tl_05, item);
+        return new TItemWeaponSuppressedGun(tl_05, item);
     }
     return NULL;
 }
 
-TItemWeaponHandgun::~TItemWeaponHandgun() {}
+TItemWeaponSuppressedGun::TItemWeaponSuppressedGun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    impact_callback = spawn_weapon_impact_effect;
+}
+
+void TItemWeaponHandgun::update_weapon() {
+    if (get_item_index() == 6) {
+        refresh_owner_stats();
+    }
+}

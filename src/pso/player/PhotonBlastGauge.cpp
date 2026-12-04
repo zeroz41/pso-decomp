@@ -20,225 +20,101 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-s32 PhotonBlastGauge::get_target_count() {
-    if ((target_count < 0) || (target_count > 10)) {
-        set_section_index(0);
+// amount weighted by the slot's per-target-kind factor: the bonus weight for
+// enemies flagged 0x10000000 (test_actor_flags), the normal weight otherwise.
+f32 damage_weight(DamageStatSlot *slot, TObject *target, s32 amount) {
+    f32 v;
+    f32 k = (f32)amount;
+
+    v = slot->normal_weight;
+    if (static_cast<TObjCollidable *>(target)->test_actor_flags(0x10000000)) {
+        v = slot->bonus_weight;
     }
-    return target_count;
+    return k * v;
 }
 
-s16 PhotonBlastGauge::get_valid_index() {
-    s16 index;
-
-    index = blast;
-    if (!is_valid_index(index)) {
-        index = 0;
-    }
-    return index;
+s32 accumulate_damage_stats(DamageStatSlot *slot, TObject *target, s32 amount) {
+  f32 value;
+  f32 weighted;
+  value = (f32) amount;
+  slot->accumulated = slot->accumulated + value;
+  value = damage_weight(slot, target, amount);
+  weighted = value;
+  slot->total = slot->total + weighted;
+  return (s32) weighted;
 }
 
-void PhotonBlastGauge::set_section_index(s16 count) {
-    s16 clamped;
-
-    clamped = count;
-    if ((clamped < 0) || (clamped > 10)) {
-        clamped = 0;
-    }
-    target_count = clamped;
-}
-
-void handle_6x3B_clear_temporary_photon_blast_state_flags(G_ClearTemporaryPhotonBlastStateFlags_6x3B *src) {
-    G_ClearTemporaryPhotonBlastStateFlags_6x3B pkt;
-    TObjPlayer *player;
-    pkt.init();
-    pkt = *src;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x3B_clear_temporary_photon_blast_state_flags(&pkt.header)) {
-        player = get_player_by_client_id(pkt.header.client_id);
-        if (player != NULL) {
-            player->photon_blast_gauge.clear_photon_blast_state();
-            if (player->is_locally_controlled()) {
-                TObjPlayer::update_photon_blast_state();
-            }
-        }
-    }
-}
-
-void PhotonBlastGauge::reinit_photon_blast_gauge() {
-    G_ClearTemporaryPhotonBlastStateFlags_6x3B pkt;
-    clear_photon_blast_state();
-    donation.reset_fields();
-    pkt.init();
-    pkt.header.client_id = client_id;
-    pkt.send();
-}
-
-void handle_6x3A_clear_photon_blast_ready_flag(G_ClearPhotonBlastReadyFlag_6x3A *src) {
-    G_ClearPhotonBlastReadyFlag_6x3A pkt;
-    TObjPlayer *player;
-    pkt.init();
-    pkt = *src;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x3A_clear_photon_blast_ready_flag(&pkt.header)) {
-        player = get_player_by_client_id(pkt.header.client_id);
-        if (player != NULL) {
-            player->photon_blast_gauge.clear_ready_flag();
-        }
-    }
-}
-
-void PhotonBlastGauge::send_6x3A_clear_photon_blast_ready_flag() {
-    G_ClearPhotonBlastReadyFlag_6x3A pkt;
-    TObjChara *chara = (TObjChara *)get_player_by_client_id(client_id);
-    if (chara == NULL || !chara->obj_isState2_324()) {
-        pkt.init();
-        pkt.header.client_id = client_id;
-        pkt.send();
-    }
-}
-
-void handle_6x39_set_photon_blast_ready_flag(G_SetPhotonBlastReadyFlag_6x39 *src) {
-    G_SetPhotonBlastReadyFlag_6x39 pkt;
-    s32 player_floor;
-    TObjPlayer *player;
-    s32 v;
-    pkt.init();
-    pkt = *src;
-    bswap_g_client_id_header(&pkt.header);
-    if (validate_6x39_set_photon_blast_ready_flag(&pkt.header)) {
-        player = get_player_by_client_id(pkt.header.client_id);
-        if ((player != NULL) && is_current_area_item_enabled()) {
-            player_floor = player->get_floor();
-            v = get_current_floor();
-            if (v == player_floor) {
-                player->photon_blast_gauge.set_ready_flag();
-                player->photon_blast_gauge.send_photon_blast_ready();
-            }
-        }
-    }
-}
-
-void PhotonBlastGauge::send_6x39_photon_blast_ready() {
-    G_SetPhotonBlastReadyFlag_6x39 pk;
-    pk.init();
-    pk.header.client_id = client_id;
-    pk.send();
-}
-
-s32 PhotonBlastGauge::is_ready() {
-    if ((donation.get_count() < 3) && (charge > 10.0f) && (donation.get_state() < 0)) {
-        return 1;
-    }
-    return 0;
-}
-
-void PhotonBlastGauge::reset_targets() {
-    donation.set_target_index(0);
-    donation.set_target_count(0);
-    clear_donated();
-}
-
-void handle_6x38_donate_to_photon_blast(G_DonateToPhotonBlast_6x38 *src) {
-    G_DonateToPhotonBlast_6x38 cmd;
-    TObjPlayer *player;
-    cmd.init_subcommand_6x38();
-    cmd.copy_packet_header_6x38(src);
-    cmd.bswap_fields();
-    if (validate_6x38_donate_to_photon_blast(&cmd)) {
-        player = get_player_by_client_id(cmd.header.client_id);
-        if ((player != NULL) && is_current_area_item_enabled()) {
-            if (get_current_floor() == player->get_floor()) {
-                TObjPlayer::create_photon_blast_party_effects(cmd.header.client_id);
-            }
-        }
-    }
-}
-
-void PhotonBlastGauge::donate_to_photon_blast(TObjChara *donor, u16 target_id) {
-    G_DonateToPhotonBlast_6x38 pkt;
-
-    set_donated();
-    subtract_photon_blast_charge(10.0f);
-    donation.set_target_index(8);
-    donation.add_count(1);
-    TWindowCtrl::create_party_effect(donor->get_entity_id(), target_id);
-    if ((donor == NULL) || !donor->obj_isState2_324()) {
-        pkt.init_subcommand_6x38();
-        pkt.header.client_id = donor->get_entity_id();
-        pkt.target_client_id = target_id;
-        pkt.send_state();
-    }
-}
-
-
-s32 PhotonBlastGauge::subtract_photon_blast_charge(f32 amount) {
-    f32 charge = this->charge;
-    if (charge < 100.0f) {
-        this->charge = charge - amount;
-        if (this->charge < 0.0f) {
-            this->charge = 0.0f;
-            return 0;
-        }
-    } else {
-        this->charge = charge - amount;
-        charge = this->charge;
-        if (charge < 100.0f) {
-            send_6x3A_clear_photon_blast_ready_flag();
-        } else if (charge < 400.0f) {
-            clear_charge_capped();
-        }
-    }
-    return 1;
-}
-
-void add_photon_blast_chain_charge(PhotonBlastGauge *gauge, f32 amount) {
-    f32 charge = gauge->charge;
-    if (charge < 100.0f) {
-        gauge->charge = charge + amount;
-        if (gauge->charge >= 100.0f) {
-            gauge->send_6x39_photon_blast_ready();
-        }
-    } else if (charge < 400.0f) {
-        gauge->charge = charge + amount;
-        if (gauge->charge >= 400.0f) {
-            gauge->charge = 400.0f;
-            gauge->set_ready_flag();
-            gauge->set_charge_capped();
-        }
-    }
-}
-
-void PhotonBlastGauge::add_photon_blast_charge(f32 amount) {
-    f32 current;
-    current = charge;
-    if (current < 100.0f) {
-        charge = current + amount;
-        if (charge >= 100.0f) {
-            charge = 100.0f;
-            send_6x39_photon_blast_ready();
-        }
-    }
-}
-
-void PhotonBlastGauge::send_photon_blast_ready() {
-    TObjPlayer *tmp_player;
-    if ((tmp_player = get_player_by_client_id(get_type())) != 0U) {
-        tmp_player->play_photon_blast_feedback();
-    }
-}
-
-void PhotonBlastGauge::update_if_ready() { if (is_photon_blast_charge_full()) { set_ready_flag(); } }
-void PhotonBlastGauge::reset_photon_blast_gauge() {
+PlayerSubObjectSlots::PlayerSubObjectSlots() {
     s32 i;
-    reset_blast();
-    set_section_index(0);
-    for (i = 0; i < ARRAY_COUNT(targets); i++) {
-        targets[i].reset();
+    for (i = 0; i < ARRAY_COUNT(pad_0); i++) {
+        pad_0[i] = 0;
     }
-    clear_charge();
-    clear_photon_blast_state();
-    donation.reset_fields();
+    pad_10 = 0;
+    score = 0;
 }
+G_SetPhotonBlastReadyFlag_6x39 &G_SetPhotonBlastReadyFlag_6x39::operator=(const G_SetPhotonBlastReadyFlag_6x39 &src) { copy_subcommand_header(this, &src); return *this; }
+
+void G_DonateToPhotonBlast_6x38::send_state() { bswap_fields(); send_subcommand(this); }
+
+void G_DonateToPhotonBlast_6x38::init_subcommand_6x38() {
+    target_client_id = NO_ENTITY_ID;
+    unused = 0;
+    header.subcommand = 0x38;
+    header.size = 2;
+}
+
+void *G_DonateToPhotonBlast_6x38::copy_packet_header_6x38(G_DonateToPhotonBlast_6x38 *src) {
+    copy_subcommand_header(this, src);
+    target_client_id = src->target_client_id;
+    unused = src->unused;
+    return this;
+}
+void G_DonateToPhotonBlast_6x38::bswap_fields() { header.bswap(); bswap_16(&target_client_id); bswap_16((u16 *)&unused); }
+void G_SetPhotonBlastReadyFlag_6x39::send() { bswap_g_client_id_header(&header); send_subcommand(this); }
+void G_SetPhotonBlastReadyFlag_6x39::init() { header.subcommand = 0x39; header.size = 1; }
+void G_ClearPhotonBlastReadyFlag_6x3A::send() { bswap_g_client_id_header(&header); send_subcommand(this); }
+void G_ClearPhotonBlastReadyFlag_6x3A::init() { header.subcommand = 0x3A; header.size = 1; }
+void G_ClearTemporaryPhotonBlastStateFlags_6x3B::send() { bswap_g_client_id_header(&header); send_subcommand(this); }
+void G_ClearTemporaryPhotonBlastStateFlags_6x3B::init() { header.subcommand = 0x3B; header.size = 1; }
+G_ClearTemporaryPhotonBlastStateFlags_6x3B &G_ClearTemporaryPhotonBlastStateFlags_6x3B::operator=(const G_ClearTemporaryPhotonBlastStateFlags_6x3B &src) { copy_subcommand_header(this, &src); return *this; }
+void *PhotonBlastDonation::init_reset_fields() { reset_fields(); return this; }
+
+void PhotonBlastGauge::reset_blast() { blast = 6; }
+
+s32 PhotonBlastGauge::is_photon_blast_charge_full() {
+    return charge >= 100.0f;
+}
+u16 PhotonBlastGauge::get_type() { return client_id; }
+void PhotonBlastGauge::set_charge_capped() { flags.set(0x10); }
+void PhotonBlastGauge::clear_charge_capped() { flags.clear(0x10); }
+void PhotonBlastGauge::set_donated() { flags.set(0x20); }
+void PhotonBlastDonation::add_count(int n) { count = count + n; }
+void PhotonBlastDonation::set_target_index(s32 v) { state = v; }
+void PhotonBlastDonation::set_target_count(s32 v) { count = v; }
+void PhotonBlastGauge::clear_donated() { flags.clear(0x20); }
+s32 PhotonBlastDonation::get_count() { return count; }
+
+s32 PhotonBlastDonation::get_state() { return state; }
+void PhotonBlastGauge::set_ready_flag() { flags.set(2); }
+G_ClearPhotonBlastReadyFlag_6x3A &G_ClearPhotonBlastReadyFlag_6x3A::operator=(const G_ClearPhotonBlastReadyFlag_6x3A &src) { copy_subcommand_header(this, &src); return *this; }
+void PhotonBlastGauge::clear_ready_flag() { flags.clear(2); }
+
+void PhotonBlastDonation::reset_fields() { state = 0; count = 0; }
+
+int PhotonBlastGauge::is_valid_index(s16 index) {
+    u8 valid;
+    valid = 0;
+    if (((index >= 0) && (index < 6)) || (index == -1)) {
+        valid = 1;
+    }
+    return valid;
+}
+
+PhotonBlastGauge::PhotonBlastGauge() {
+    donation.init_reset_fields();
+    reset_state();
+}
+
 void PhotonBlastGauge::reset_state() {
     s32 i;
     s32 k;
@@ -262,100 +138,222 @@ void PhotonBlastGauge::reset_state() {
     donation.reset_fields();
 }
 
-
-
-
-PhotonBlastGauge::PhotonBlastGauge() {
-    donation.init_reset_fields();
-    reset_state();
-}
-
-int PhotonBlastGauge::is_valid_index(s16 index) {
-    u8 valid;
-    valid = 0;
-    if (((index >= 0) && (index < 6)) || (index == -1)) {
-        valid = 1;
-    }
-    return valid;
-}
-
-void PhotonBlastDonation::reset_fields() { state = 0; count = 0; }
-void PhotonBlastGauge::clear_ready_flag() { flags.clear(2); }
-G_ClearPhotonBlastReadyFlag_6x3A &G_ClearPhotonBlastReadyFlag_6x3A::operator=(const G_ClearPhotonBlastReadyFlag_6x3A &src) { copy_subcommand_header(this, &src); return *this; }
-void PhotonBlastGauge::set_ready_flag() { flags.set(2); }
-
-s32 PhotonBlastDonation::get_state() { return state; }
-s32 PhotonBlastDonation::get_count() { return count; }
-void PhotonBlastGauge::clear_donated() { flags.clear(0x20); }
-void PhotonBlastDonation::set_target_count(s32 v) { count = v; }
-void PhotonBlastDonation::set_target_index(s32 v) { state = v; }
-void PhotonBlastDonation::add_count(int n) { count = count + n; }
-void PhotonBlastGauge::set_donated() { flags.set(0x20); }
-void PhotonBlastGauge::clear_charge_capped() { flags.clear(0x10); }
-void PhotonBlastGauge::set_charge_capped() { flags.set(0x10); }
-u16 PhotonBlastGauge::get_type() { return client_id; }
-
-s32 PhotonBlastGauge::is_photon_blast_charge_full() {
-    return charge >= 100.0f;
-}
-
-void PhotonBlastGauge::reset_blast() { blast = 6; }
-void *PhotonBlastDonation::init_reset_fields() { reset_fields(); return this; }
-G_ClearTemporaryPhotonBlastStateFlags_6x3B &G_ClearTemporaryPhotonBlastStateFlags_6x3B::operator=(const G_ClearTemporaryPhotonBlastStateFlags_6x3B &src) { copy_subcommand_header(this, &src); return *this; }
-void G_ClearTemporaryPhotonBlastStateFlags_6x3B::init() { header.subcommand = 0x3B; header.size = 1; }
-void G_ClearTemporaryPhotonBlastStateFlags_6x3B::send() { bswap_g_client_id_header(&header); send_subcommand(this); }
-void G_ClearPhotonBlastReadyFlag_6x3A::init() { header.subcommand = 0x3A; header.size = 1; }
-void G_ClearPhotonBlastReadyFlag_6x3A::send() { bswap_g_client_id_header(&header); send_subcommand(this); }
-void G_SetPhotonBlastReadyFlag_6x39::init() { header.subcommand = 0x39; header.size = 1; }
-void G_SetPhotonBlastReadyFlag_6x39::send() { bswap_g_client_id_header(&header); send_subcommand(this); }
-void G_DonateToPhotonBlast_6x38::bswap_fields() { header.bswap(); bswap_16(&target_client_id); bswap_16((u16 *)&unused); }
-
-void *G_DonateToPhotonBlast_6x38::copy_packet_header_6x38(G_DonateToPhotonBlast_6x38 *src) {
-    copy_subcommand_header(this, src);
-    target_client_id = src->target_client_id;
-    unused = src->unused;
-    return this;
-}
-
-void G_DonateToPhotonBlast_6x38::init_subcommand_6x38() {
-    target_client_id = NO_ENTITY_ID;
-    unused = 0;
-    header.subcommand = 0x38;
-    header.size = 2;
-}
-
-void G_DonateToPhotonBlast_6x38::send_state() { bswap_fields(); send_subcommand(this); }
-G_SetPhotonBlastReadyFlag_6x39 &G_SetPhotonBlastReadyFlag_6x39::operator=(const G_SetPhotonBlastReadyFlag_6x39 &src) { copy_subcommand_header(this, &src); return *this; }
-
-PlayerSubObjectSlots::PlayerSubObjectSlots() {
+void PhotonBlastGauge::reset_photon_blast_gauge() {
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(pad_0); i++) {
-        pad_0[i] = 0;
+    reset_blast();
+    set_section_index(0);
+    for (i = 0; i < ARRAY_COUNT(targets); i++) {
+        targets[i].reset();
     }
-    pad_10 = 0;
-    score = 0;
+    clear_charge();
+    clear_photon_blast_state();
+    donation.reset_fields();
 }
 
-s32 accumulate_damage_stats(DamageStatSlot *slot, TObject *target, s32 amount) {
-  f32 value;
-  f32 weighted;
-  value = (f32) amount;
-  slot->accumulated = slot->accumulated + value;
-  value = damage_weight(slot, target, amount);
-  weighted = value;
-  slot->total = slot->total + weighted;
-  return (s32) weighted;
+void PhotonBlastGauge::update_if_ready() { if (is_photon_blast_charge_full()) { set_ready_flag(); } }
+
+void PhotonBlastGauge::send_photon_blast_ready() {
+    TObjPlayer *tmp_player;
+    if ((tmp_player = get_player_by_client_id(get_type())) != 0U) {
+        tmp_player->play_photon_blast_feedback();
+    }
 }
 
-// amount weighted by the slot's per-target-kind factor: the bonus weight for
-// enemies flagged 0x10000000 (test_actor_flags), the normal weight otherwise.
-f32 damage_weight(DamageStatSlot *slot, TObject *target, s32 amount) {
-    f32 v;
-    f32 k = (f32)amount;
-
-    v = slot->normal_weight;
-    if (static_cast<TObjCollidable *>(target)->test_actor_flags(0x10000000)) {
-        v = slot->bonus_weight;
+void PhotonBlastGauge::add_photon_blast_charge(f32 amount) {
+    f32 current;
+    current = charge;
+    if (current < 100.0f) {
+        charge = current + amount;
+        if (charge >= 100.0f) {
+            charge = 100.0f;
+            send_6x39_photon_blast_ready();
+        }
     }
-    return k * v;
+}
+
+void add_photon_blast_chain_charge(PhotonBlastGauge *gauge, f32 amount) {
+    f32 charge = gauge->charge;
+    if (charge < 100.0f) {
+        gauge->charge = charge + amount;
+        if (gauge->charge >= 100.0f) {
+            gauge->send_6x39_photon_blast_ready();
+        }
+    } else if (charge < 400.0f) {
+        gauge->charge = charge + amount;
+        if (gauge->charge >= 400.0f) {
+            gauge->charge = 400.0f;
+            gauge->set_ready_flag();
+            gauge->set_charge_capped();
+        }
+    }
+}
+
+s32 PhotonBlastGauge::subtract_photon_blast_charge(f32 amount) {
+    f32 charge = this->charge;
+    if (charge < 100.0f) {
+        this->charge = charge - amount;
+        if (this->charge < 0.0f) {
+            this->charge = 0.0f;
+            return 0;
+        }
+    } else {
+        this->charge = charge - amount;
+        charge = this->charge;
+        if (charge < 100.0f) {
+            send_6x3A_clear_photon_blast_ready_flag();
+        } else if (charge < 400.0f) {
+            clear_charge_capped();
+        }
+    }
+    return 1;
+}
+
+void PhotonBlastGauge::donate_to_photon_blast(TObjChara *donor, u16 target_id) {
+    G_DonateToPhotonBlast_6x38 pkt;
+
+    set_donated();
+    subtract_photon_blast_charge(10.0f);
+    donation.set_target_index(8);
+    donation.add_count(1);
+    TWindowCtrl::create_party_effect(donor->get_entity_id(), target_id);
+    if ((donor == NULL) || !donor->obj_isState2_324()) {
+        pkt.init_subcommand_6x38();
+        pkt.header.client_id = donor->get_entity_id();
+        pkt.target_client_id = target_id;
+        pkt.send_state();
+    }
+}
+
+void handle_6x38_donate_to_photon_blast(G_DonateToPhotonBlast_6x38 *src) {
+    G_DonateToPhotonBlast_6x38 cmd;
+    TObjPlayer *player;
+    cmd.init_subcommand_6x38();
+    cmd.copy_packet_header_6x38(src);
+    cmd.bswap_fields();
+    if (validate_6x38_donate_to_photon_blast(&cmd)) {
+        player = get_player_by_client_id(cmd.header.client_id);
+        if ((player != NULL) && is_current_area_item_enabled()) {
+            if (get_current_floor() == player->get_floor()) {
+                TObjPlayer::create_photon_blast_party_effects(cmd.header.client_id);
+            }
+        }
+    }
+}
+
+void PhotonBlastGauge::reset_targets() {
+    donation.set_target_index(0);
+    donation.set_target_count(0);
+    clear_donated();
+}
+
+s32 PhotonBlastGauge::is_ready() {
+    if ((donation.get_count() < 3) && (charge > 10.0f) && (donation.get_state() < 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+void PhotonBlastGauge::send_6x39_photon_blast_ready() {
+    G_SetPhotonBlastReadyFlag_6x39 pk;
+    pk.init();
+    pk.header.client_id = client_id;
+    pk.send();
+}
+
+void handle_6x39_set_photon_blast_ready_flag(G_SetPhotonBlastReadyFlag_6x39 *src) {
+    G_SetPhotonBlastReadyFlag_6x39 pkt;
+    s32 player_floor;
+    TObjPlayer *player;
+    s32 v;
+    pkt.init();
+    pkt = *src;
+    bswap_g_client_id_header(&pkt.header);
+    if (validate_6x39_set_photon_blast_ready_flag(&pkt.header)) {
+        player = get_player_by_client_id(pkt.header.client_id);
+        if ((player != NULL) && is_current_area_item_enabled()) {
+            player_floor = player->get_floor();
+            v = get_current_floor();
+            if (v == player_floor) {
+                player->photon_blast_gauge.set_ready_flag();
+                player->photon_blast_gauge.send_photon_blast_ready();
+            }
+        }
+    }
+}
+
+void PhotonBlastGauge::send_6x3A_clear_photon_blast_ready_flag() {
+    G_ClearPhotonBlastReadyFlag_6x3A pkt;
+    TObjChara *chara = (TObjChara *)get_player_by_client_id(client_id);
+    if (chara == NULL || !chara->obj_isState2_324()) {
+        pkt.init();
+        pkt.header.client_id = client_id;
+        pkt.send();
+    }
+}
+
+void handle_6x3A_clear_photon_blast_ready_flag(G_ClearPhotonBlastReadyFlag_6x3A *src) {
+    G_ClearPhotonBlastReadyFlag_6x3A pkt;
+    TObjPlayer *player;
+    pkt.init();
+    pkt = *src;
+    bswap_g_client_id_header(&pkt.header);
+    if (validate_6x3A_clear_photon_blast_ready_flag(&pkt.header)) {
+        player = get_player_by_client_id(pkt.header.client_id);
+        if (player != NULL) {
+            player->photon_blast_gauge.clear_ready_flag();
+        }
+    }
+}
+
+void PhotonBlastGauge::reinit_photon_blast_gauge() {
+    G_ClearTemporaryPhotonBlastStateFlags_6x3B pkt;
+    clear_photon_blast_state();
+    donation.reset_fields();
+    pkt.init();
+    pkt.header.client_id = client_id;
+    pkt.send();
+}
+
+void handle_6x3B_clear_temporary_photon_blast_state_flags(G_ClearTemporaryPhotonBlastStateFlags_6x3B *src) {
+    G_ClearTemporaryPhotonBlastStateFlags_6x3B pkt;
+    TObjPlayer *player;
+    pkt.init();
+    pkt = *src;
+    bswap_g_client_id_header(&pkt.header);
+    if (validate_6x3B_clear_temporary_photon_blast_state_flags(&pkt.header)) {
+        player = get_player_by_client_id(pkt.header.client_id);
+        if (player != NULL) {
+            player->photon_blast_gauge.clear_photon_blast_state();
+            if (player->is_locally_controlled()) {
+                TObjPlayer::update_photon_blast_state();
+            }
+        }
+    }
+}
+
+void PhotonBlastGauge::set_section_index(s16 count) {
+    s16 clamped;
+
+    clamped = count;
+    if ((clamped < 0) || (clamped > 10)) {
+        clamped = 0;
+    }
+    target_count = clamped;
+}
+
+s16 PhotonBlastGauge::get_valid_index() {
+    s16 index;
+
+    index = blast;
+    if (!is_valid_index(index)) {
+        index = 0;
+    }
+    return index;
+}
+
+s32 PhotonBlastGauge::get_target_count() {
+    if ((target_count < 0) || (target_count > 10)) {
+        set_section_index(0);
+    }
+    return target_count;
 }

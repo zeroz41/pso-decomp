@@ -1,5 +1,4 @@
 #include "pso/system/ResourceFile.h"
-#pragma readonly_strings on
 
 #include "types.h"
 #include <string.h>
@@ -33,8 +32,6 @@ TEffIndirectCtrl *indirect_effect_ctrl_table[6];
 TEffIndirectRecipe *indirect_recipe_buffer;
 u8 indirect_effect_ctrl_count;
 u16 *indirect_effect_tile_buffer;
-
-// Built -inline off,deferred: functions come out in reverse source order.
 
 TEffIndirectRecipe *get_indirect_recipe(s32 index) {
     if (index >= INDIRECT_RECIPE_COUNT) return 0;

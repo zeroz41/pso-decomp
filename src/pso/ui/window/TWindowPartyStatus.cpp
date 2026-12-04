@@ -16,13 +16,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/client_id.h"
 
-
-#pragma readonly_strings on
-
-
 const char *TWindowPartyStatus::class_name = "TWindowPartyStatus";
-
-
 
 PartyStatusWindowLayout party_status_layout_entries = {
     5, 1,
@@ -37,7 +31,44 @@ WindowDescriptor party_status_window_params = {
     {114.0f, 46.0f}, 70100.0f, &party_status_layout_entries, 0xB28,
 };
 
-void TWindowPartyStatus::draw() { update_hp_entry(); update_status_entry(); }
+#pragma push
+#pragma opt_propagation off
+
+TWindowPartyStatus *create_party_status_window(s32 slot_offset) {
+    s32 n = slot_offset + 1;
+    s32 g = local_client_id;
+    u32 slot = (u32)(g + n) & 3;
+    return new TWindowPartyStatus(slot, (u8 *)&party_status_window_params);
+}
+#pragma pop
+
+TWindowPartyStatus::TWindowPartyStatus(s32 slot, u8 *descriptor)
+    : TWindowSimpleStatus(get_window_layout_position(171), local_client_id, descriptor) {
+    m_name = TWindowPartyStatus::class_name;
+    client_index = (s16)slot;
+}
+
+TWindowPartyStatus::~TWindowPartyStatus() {
+
+}
+
+void TWindowPartyStatus::run_task() {
+    update_lockon_window(this);
+    draw();
+    update_status_help_item(this);
+    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(172)));
+    update_window();
+    update_fade();
+    update_window_entry_list(&entry_list);
+    apply_random_shake();
+}
+
+void TWindowPartyStatus::render() {
+    WindowDrawContext *ctx;
+    ctx = draw_default_entry();
+    draw_background(ctx);
+    draw_visible_window_entries(this, &this->entry_list, ctx);
+}
 
 void TWindowPartyStatus::draw_background(WindowDrawContext *context) {
     TexturedQuad quad;
@@ -64,40 +95,4 @@ void TWindowPartyStatus::draw_background(WindowDrawContext *context) {
     }
 }
 
-void TWindowPartyStatus::render() {
-    WindowDrawContext *ctx;
-    ctx = draw_default_entry();
-    draw_background(ctx);
-    draw_visible_window_entries(this, &this->entry_list, ctx);
-}
-
-void TWindowPartyStatus::run_task() {
-    update_lockon_window(this);
-    draw();
-    update_status_help_item(this);
-    update_status_icons(const_cast<NJS_POINT2 *>(get_window_layout_position(172)));
-    update_window();
-    update_fade();
-    update_window_entry_list(&entry_list);
-    apply_random_shake();
-}
-TWindowPartyStatus::~TWindowPartyStatus() {
-
-}
-
-TWindowPartyStatus::TWindowPartyStatus(s32 slot, u8 *descriptor)
-    : TWindowSimpleStatus(get_window_layout_position(171), local_client_id, descriptor) {
-    m_name = TWindowPartyStatus::class_name;
-    client_index = (s16)slot;
-}
-
-
-#pragma push
-#pragma opt_propagation off
-TWindowPartyStatus *create_party_status_window(s32 slot_offset) {
-    s32 n = slot_offset + 1;
-    s32 g = local_client_id;
-    u32 slot = (u32)(g + n) & 3;
-    return new TWindowPartyStatus(slot, (u8 *)&party_status_window_params);
-}
-#pragma pop
+void TWindowPartyStatus::draw() { update_hp_entry(); update_status_entry(); }

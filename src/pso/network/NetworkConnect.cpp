@@ -62,542 +62,53 @@ char modem_login_password[32];
 char account_login_password_copy[32];
 u8 lbl_8050CE54[276];
 
-void init_keyboard_buffer() {
-    network_lease_time = 0;
-    network_config_open = 0;
-    network_info_work = NULL;
-    network_info_work = xmalloc(get_network_config_buffer_size(0));
-    load_network_info();
+char *get_ppp_password_buffer(void) {
+    return ppp_password_buffer;
 }
 
-s32 poll_connect() {
-    s32 tries;
+void clear_network_lease_time(void) { network_lease_time = 0; }
 
-    tries = 0;
-    for (;;) {
-        if (tries > 300) {
-            return 0;
-        }
-        tries += 1;
-        send_and_handle();
-        if (static_cast<s8>(poll_reset_request()) != 0) {
-            return 1;
-        }
-        if (query_link_status() == 1) {
-            return 2;
-        }
+void set_network_lease_time(s32 seconds) { network_lease_time = seconds; }
+
+void init_account_entries() {
+    memset(&lobby_account_entries[0], 0, sizeof(AccountEntry));
+    memset(&lobby_account_entries[1], 0, sizeof(AccountEntry));
+    memset(&lobby_account_entries[2], 0, sizeof(AccountEntry));
+    lobby_account_entries[0].valid = 0;
+    lobby_account_entries[1].valid = 0;
+    lobby_account_entries[2].valid = 0;
+    lbl_805D5714 = 0;
+    net_session_mode = 0;
+    connect_pending_flags = 0;
+    if (has_broadband_adapter() != 0) {
+        net_session_mode = 1;
     }
+    load_network_configs();
+    memset(modem_login_password, 0, sizeof(modem_login_password));
+    strncpy(modem_login_password, lobby_account_entries[2].login_password, sizeof(modem_login_password) - 1);
+    memset(account_login_password_copy, 0, sizeof(account_login_password_copy));
+    strncpy(account_login_password_copy, lobby_account_entries[0].login_password, sizeof(account_login_password_copy) - 1);
 }
 
+void network_shutdown_stub(void) {  }
 
-void remove_default_route() {
-    if (connect_pending_flags & 2) {
-        route4_del(0, 0, lobby_default_gateway);
-        connect_pending_flags &= 0xFFFFFFFD;
-    }
-}
-
-void set_default_gateway(s32 gateway) {
-    lobby_default_gateway = gateway;
-    connect_pending_flags |= 2;
-    route4_add(0, 0, gateway);
-}
-
-
-s32 connect_pppoe(s32 *out_value) {
-    NetConnectCfg cfg;
-    NetLinkStatus status;
-    s16 state;
-    s16 reason;
-    NetWaitParam stop;
-    NetWaitParam stop2;
-    s16 id;
-    s32 cancel;
+s32 connect_with_any_phone_number(s32 id) {
+    s32 count;
     s32 result;
-
-    id = ppp_init();
-    connect_pending_flags |= 4;
-    lobby_net_session_id = id;
-    if (id == -1) {
-        return 9;
-    }
-    cfg.flags = 5;
-    cfg.wait = 0;
-    cfg.user = network_config.ppp_user;
-    cfg.password = network_config.ppp_password;
-    cfg.callback = 0;
-    cfg.ip_mode = 4;
-    cfg.transport_settings[0] = 6;
-    cfg.transport_settings[1] = 0;
-    cfg.transport_settings[2] = 0;
-    cfg.transport_settings[3] = 3;
-    cfg.transport_settings[4] = 1;
-    cfg.modem.timeout = 90;
-    cfg.modem.pad_6 = 0;
-    cfg.modem.pad_8 = 20;
-    cfg.phone_number = 0;
-    cfg.modem.type = 0;
-    cfg.modem.has_arg = 0;
-    cfg.modem.arg = 0;
-    cfg.auth_mode = 4;
-    cfg.mtu = 1500;
-    cfg.start_tick = 0x12345678;
-    cfg.no_acfc = 0;
-    cfg.no_pfc = 0;
-    cfg.vj_disabled = 1;
-    cfg.addr_local = 0;
-    cfg.addr_peer = 0;
-    cfg.dns_local_primary = 0;
-    cfg.dns_local_secondary = 0;
-    cfg.dns_peer_primary = 0;
-    cfg.dns_peer_secondary = 0;
-    ppp_get_opt(1, 10);
-    ppp_start(&cfg);
-    state = -1;
-    do {
-        cancel = 0;
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
-            keyboard_read_key_checked(0x4C) != 0) {
-            cancel = 1;
-            result = 16;
-        }
-        if (static_cast<s8>(poll_reset_request()) != 0) {
-            cancel = 1;
-            result = 17;
-        }
-        if (cancel != 0) {
-            stop.wait = 1;
-            ppp_stop(&stop);
-            lobby_net_session_id = -1;
-            return result;
-        }
-        get_link_state(&state, &reason);
-        if (state == 5 || state == 8 || state == 4) {
-            break;
-        }
-        send_and_handle();
-    } while (state != 4);
-    if (state == 4) {
-        ppp_stat(&status);
-        lobby_local_ip_addr = status.addr_local;
-        *out_value = 0;
-        lobby_dns_server_addr = status.dns_local_primary;
-        lobby_dns_server_addr2 = status.dns_local_secondary;
-        lobby_gateway_addr = status.addr_local;
-        return 0;
-    }
-    stop2.wait = 1;
-    ppp_stop(&stop2);
-    switch (reason) {
-    case 3:
-        return 5;
-    case 2:
-        return 7;
-    case 6:
-        return 8;
-    case 0:
-    case 1:
-    case 7:
-    default:
-        return 4;
-    }
-}
-
-
-s32 apply_static_network_config(s32 *netmask) {
-    lobby_local_ip_addr = network_config.local_ip;
-    *netmask = network_config.netmask;
-    lobby_gateway_addr = network_config.gateway;
-    lobby_dns_server_addr = network_config.dns_server1;
-    lobby_dns_server_addr2 = network_config.dns_server2;
-    return 0;
-}
-
-s32 apply_dhcp_network_config(s32 *netmask) {
-    s32 broadcast;
-
-    if (DHCP_init((s16)lobby_net_session_id) != 0) {
-        return 12;
-    }
-    connect_pending_flags |= 0x10;
-    lobby_connect_active_flag = 1;
-    char *name = network_config.dhcp_hostname;
-    if (*name != 0 && DHCP_hostname(name) < 0) {
-        return 12;
-    }
-    lobby_local_ip_addr = 0;
-    lbl_805D56E8 = 0;
-    if (dhcp_discover_and_request((s16)lobby_net_session_id, 0, 0, dhcp_work_buffer, &lobby_local_ip_addr, netmask, &broadcast, 3) != 0) {
-        return 12;
-    }
-    if (DHCP_get_gateway(dhcp_work_buffer, &lobby_gateway_addr) != 0) {
-        return 12;
-    }
-    if (dhcp_get_lease_times(&lobby_dhcp_lease_time, &lobby_dhcp_renew_time, &lobby_dhcp_rebind_time) != 0) {
-        return 12;
-    }
-    set_network_lease_time(lobby_dhcp_lease_time);
-    return DHCP_get_dns(dhcp_work_buffer, lobby_dns_domain, &lobby_dns_server_addr, &lobby_dns_server_addr2) != 0 ? 0xC : 0;
-}
-
-s32 should_try_next_phone_number(u32 result) {
-    switch (result) {
-    case 0:
-    case 1:
-    case 2:
-    case 5:
-    case 6:
-    case 8:
-    case 11:
-    case 16:
-    case 17:
-        return 0;
-    default:
-        return 1;
-    }
-}
-
-int get_phone_number_count(void) { return 3; }
-
-void get_local_ip_address(s32 *out_addr) {
-    *out_addr = lobby_if_config[1];
-}
-
-int get_post_save_lobby_action(void) { return 0; }
-
-s32 query_task_active() {
-    if (lobby_connect_active_flag != 0) {
-        return get_task_count();
-    }
-    return 0;
-}
-
-int has_modem_adapter(void) { return has_network_adapter(1); }
-int get_link_status_value() { return has_network_adapter(4); }
-
-int get_link_status() {
-    NetLinkStatus link;
-    if (net_session_mode == 0) {
-        if (ppp_stat(&link) < 0) {
-            return 0;
-        }
-        switch (link.state) {
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-            return 0;
-        }
-        if (actor_frame_tick % 900 == 0 && (s16)has_modem_adapter() == 0) {
-            return 0;
-        }
-    } else {
-        if (actor_frame_tick % 900 == 0 && (s16)get_link_status_value() == 0) {
-            return 0;
-        }
-        if ((connect_pending_flags & 1) && query_link_status() == 0) {
-            return 0;
-        }
-    }
-    return 1;
-}
-void cleanup() {
-    if (net_session_mode != 0) {
-        disconnect_lan();
-    } else {
-        disconnect_network();
-    }
-    if (connect_pending_flags & 8) {
-        avetcp_term();
-        connect_pending_flags &= 0xFFFFFFF7;
-    }
-    if (avetcp_work_area != NULL) {
-        xfree(avetcp_work_area);
-        avetcp_work_area = NULL;
-    }
-}
-s32 init_network_and_connect() {
-    NetTransportParams params;
-    s32 size;
-    NetSetDefaultThreadPriority(16);
-    size = AT_GetInitParam(&params);
-    params.tcp_socket_count = 1;
-    params.tcp_buffer_size = 0x1000;
-    params.thread_stack_size = 0x3000;
-    AT_SetInitParam(&params);
-    avetcp_work_area = (u8 *)xmalloc(size);
-    if (avetcp_work_area != NULL) {
-        AT_SetWorkArea(avetcp_work_area, size);
-    }
-    avetcp_init();
-    connect_pending_flags |= 8;
-    lobby_connect_active_flag = 0;
-    dns_initialized = 0;
-    if (net_session_mode != 0) {
-        return run_connect_sequence();
-    }
-    return connect_with_any_phone_number(ppp_init());
-}
-void disconnect_lan(void) { flush_pending_flags(); }
-void flush_pending_flags() {
-    NetLinkStatus status;
-    NetWaitParam stop;
-
-    connect_pending_flags &= 0xFFFFFFFE;
-    teardown_dns();
-    if (is_dhcp_selected()) {
-        if (connect_pending_flags & 0x10) {
-            DHCP_release((s16) lobby_net_session_id, lobby_local_ip_addr, 3);
-            connect_pending_flags &= 0xFFFFFFEF;
-            dhcp_stop();
-        }
-    } else if (is_pppoe_selected()) {
-        if (lobby_net_session_id != -1) {
-            if_down(((s16) lobby_net_session_id), 0);
-            stop.wait = 0;
-            ppp_stop(&stop);
-            do {
-                ppp_stat(&status);
-                send_and_handle();
-            } while (status.state != 0);
-        }
-        if (connect_pending_flags & 4) {
-            ppp_term();
-            connect_pending_flags &= 0xFFFFFFFB;
-        }
-    }
-    lobby_net_session_id = -1;
-    if (connect_pending_flags & 0x20) {
-        loopback_shutdown();
-        connect_pending_flags &= 0xFFFFFFDF;
-    }
-    if (connect_pending_flags & 0x40) {
-        dix_term();
-        connect_pending_flags &= 0xFFFFFFBF;
-    }
-    if (connect_pending_flags & 0x80) {
-        arp_term();
-        connect_pending_flags &= 0xFFFFFF7F;
-    }
-}
-
-s32 run_connect_sequence() {
-    s32 netmask;
-    s32 id;
-    s32 r;
-    s16 ok;
-    connect_pending_flags &= ~1;
-    clear_network_lease_time();
-    if (network_config.valid != 0) {
-        arp_start();
-        connect_pending_flags |= 0x80;
-        id = dix_init();
-        connect_pending_flags |= 0x40;
-        r = poll_connect();
-        if (r == 0) {
-            return 15;
-        }
-        if (r == 1) {
-            return 17;
-        }
-        connect_pending_flags |= 1;
-        AT_SetEtherNegoMode(4);
-        ok = init_loopback();
-        connect_pending_flags |= 0x20;
-        lobby_connect_active_flag = 0;
-        if (ok != 0) {
-            return 14;
-        }
-        if (is_dhcp_selected()) {
-            lobby_net_session_id = id;
-            r = apply_dhcp_network_config(&netmask);
-        } else if (is_pppoe_selected()) {
-            r = connect_pppoe(&netmask);
-        } else {
-            lobby_net_session_id = id;
-            r = apply_static_network_config(&netmask);
-        }
-        if (r == 0) {
-            lobby_if_config[0] = 4;
-            lobby_if_config[1] = lobby_local_ip_addr;
-            lobby_if_config[2] = netmask;
-            lobby_if_config[3] = 0;
-            if (if_config((s16)lobby_net_session_id, lobby_if_config) == 0) {
-                set_default_gateway(lobby_gateway_addr);
-            } else {
-                return 13;
+    char name[129];
+    result = 4;
+    count = get_phone_number_count();
+    for (phone_number_index = 0; phone_number_index < count; phone_number_index++) {
+        memset(name, 0, sizeof(name));
+        strncpy(name, get_modem_phone_number(phone_number_index), sizeof(name));
+        if (name[0] != 0) {
+            result = connect_modem(phone_number_index, id);
+            if (!should_try_next_phone_number(result)) {
+                return result;
             }
-            return set_dns_servers();
         }
-        return r;
     }
-    return 14;
-}
-
-char *get_dialing_phone_number() { return get_modem_phone_number(phone_number_index); }
-
-char *get_modem_phone_number(s32 idx) {
-    return lobby_account_entries[2].phone[idx].number;
-}
-
-void set_ppp_password(const char *src) {
-    char *password;
-    has_broadband_adapter();
-    is_pppoe_selected();
-    password = network_config.ppp_password;
-    memset(password, 0, sizeof(network_config.ppp_password));
-    strncpy(password, src, sizeof(network_config.ppp_password) - 1);
-}
-
-
-char *get_ppp_password(void) {
-    has_broadband_adapter();
-    is_pppoe_selected();
-    return network_config.ppp_password;
-}
-
-char *get_modem_login_password(void) {
-    return (char *)&modem_login_password;
-}
-
-char *get_account_login_password(s32 idx) {
-    return lobby_account_entries[idx].login_password;
-}
-
-AccountEntry *get_account_entry(int idx) { return &lobby_account_entries[idx]; }
-void load_network_configs() {
-    AccountConfigRecord w;
-    LanConfigRecord info;
-
-    if (is_network_info_loaded() == 1) {
-        lobby_network_info_loaded[1] = 1;
-    } else {
-        lobby_network_info_loaded[1] = 0;
-    }
-    if (init_work(1, &w) == 0) {
-        strncpy(lobby_account_entries[0].login_user, w.login_user, sizeof(lobby_account_entries[0].login_user) - 1);
-        strncpy(lobby_account_entries[0].login_password, w.login_password, sizeof(lobby_account_entries[0].login_password) - 1);
-        strncpy(lobby_account_entries[0].phone[0].number, w.phone[0], sizeof(lobby_account_entries[0].phone[0].number) - 1);
-        strncpy(lobby_account_entries[0].phone[1].number, w.phone[1], sizeof(lobby_account_entries[0].phone[1].number) - 1);
-        strncpy(lobby_account_entries[0].phone[2].number, w.phone[2], sizeof(lobby_account_entries[0].phone[2].number) - 1);
-        strncpy(lobby_account_entries[0].mail_address, w.mail_address, sizeof(lobby_account_entries[0].mail_address) - 1);
-        strncpy(lobby_account_entries[0].mail_server, w.mail_server, sizeof(lobby_account_entries[0].mail_server) - 1);
-        strncpy(lobby_account_entries[0].pop_server, w.pop_server, sizeof(lobby_account_entries[0].pop_server) - 1);
-        copy_ip_address(&lobby_account_entries[0].dns1, &w.dns1);
-        copy_ip_address(&lobby_account_entries[0].dns2, &w.dns2);
-        lobby_account_entries[0].valid = 1;
-    } else {
-        lobby_account_entries[0].valid = 0;
-    }
-    if (init_work(2, &w) == 0) {
-        strncpy(lobby_account_entries[1].login_user, w.login_user, sizeof(lobby_account_entries[1].login_user) - 1);
-        strncpy(lobby_account_entries[1].login_password, w.login_password, sizeof(lobby_account_entries[1].login_password) - 1);
-        strncpy(lobby_account_entries[1].phone[0].number, w.phone[0], sizeof(lobby_account_entries[1].phone[0].number) - 1);
-        strncpy(lobby_account_entries[1].phone[1].number, w.phone[1], sizeof(lobby_account_entries[1].phone[1].number) - 1);
-        strncpy(lobby_account_entries[1].phone[2].number, w.phone[2], sizeof(lobby_account_entries[1].phone[2].number) - 1);
-        strncpy(lobby_account_entries[1].mail_address, w.mail_address, sizeof(lobby_account_entries[1].mail_address) - 1);
-        strncpy(lobby_account_entries[1].mail_server, w.mail_server, sizeof(lobby_account_entries[1].mail_server) - 1);
-        strncpy(lobby_account_entries[1].pop_server, w.pop_server, sizeof(lobby_account_entries[1].pop_server) - 1);
-        copy_ip_address(&lobby_account_entries[1].dns1, &w.dns1);
-        copy_ip_address(&lobby_account_entries[1].dns2, &w.dns2);
-        lobby_account_entries[1].valid = 1;
-    } else {
-        lobby_account_entries[1].valid = 0;
-    }
-    if (init_work(0, &w) == 0) {
-        strncpy(lobby_account_entries[2].login_user, w.login_user, sizeof(lobby_account_entries[2].login_user) - 1);
-        strncpy(lobby_account_entries[2].login_password, w.login_password, sizeof(lobby_account_entries[2].login_password) - 1);
-        strncpy(lobby_account_entries[2].phone[0].number, w.phone[0], sizeof(lobby_account_entries[2].phone[0].number) - 1);
-        strncpy(lobby_account_entries[2].phone[1].number, w.phone[1], sizeof(lobby_account_entries[2].phone[1].number) - 1);
-        strncpy(lobby_account_entries[2].phone[2].number, w.phone[2], sizeof(lobby_account_entries[2].phone[2].number) - 1);
-        strncpy(lobby_account_entries[2].mail_address, w.mail_address, sizeof(lobby_account_entries[2].mail_address) - 1);
-        strncpy(lobby_account_entries[2].mail_server, w.mail_server, sizeof(lobby_account_entries[2].mail_server) - 1);
-        strncpy(lobby_account_entries[2].pop_server, w.pop_server, sizeof(lobby_account_entries[2].pop_server) - 1);
-        copy_ip_address(&lobby_account_entries[2].dns1, &w.dns1);
-        copy_ip_address(&lobby_account_entries[2].dns2, &w.dns2);
-        lobby_account_entries[2].valid = 1;
-    } else {
-        lobby_account_entries[2].valid = 0;
-    }
-    network_config.valid = 0;
-    if (net_session_mode == 1 && init_struct(&info) == 0) {
-        network_config.connection_type = info.connection_type;
-        network_config.local_ip = info.ip_addr;
-        network_config.netmask = info.netmask;
-        network_config.fC = info.fB0;
-        network_config.dns_server1 = info.dns1;
-        network_config.dns_server2 = info.dns2;
-        network_config.gateway = info.gateway;
-        strncpy(network_config.ppp_user, info.ppp_user, sizeof(network_config.ppp_user) - 1);
-        strncpy(network_config.ppp_password, info.ppp_password, sizeof(network_config.ppp_password) - 1);
-        strncpy(network_config.dhcp_hostname, info.dhcp_hostname, sizeof(network_config.dhcp_hostname) - 1);
-        strncpy(network_config.domain, info.domain, sizeof(network_config.domain) - 1);
-        network_config.proxy_port = info.proxy_port;
-        network_config.valid = 1;
-    }
-}
-void copy_ip_address(u32 *dst, const u32 *src) { *dst = *src; }
-void teardown_dns() {
-    if (dns_initialized != 0) {
-        dns_clear_server();
-        dns_term();
-        dns_initialized = 0;
-    }
-}
-
-
-s32 set_dns_servers() {
-    NetworkAddress req;
-    s16 r1;
-    s16 r2;
-    if (dns_init() == 0) {
-        dns_initialized = 1;
-        req.family = 4;
-        req.ipv4 = lobby_dns_server_addr;
-        if (lobby_account_entries[2].dns1 != 0) {
-            req.ipv4 = lobby_account_entries[2].dns1;
-        }
-        r1 = dns_set_server(&req);
-        req.ipv4 = lobby_dns_server_addr2;
-        if (lobby_account_entries[2].dns2 != 0) {
-            req.ipv4 = lobby_account_entries[2].dns2;
-        }
-        r2 = dns_set_server(&req);
-        OSReport(" pri_dns on ==> %d\n", r1);
-        OSReport(" sec_dns on ==> %d\n", r2);
-        if (r1 == 0 || r2 == 0) {
-            return 0;
-        }
-        return 11;
-    }
-    return 11;
-}
-
-s32 disconnect_network(void) {
-    NetWaitParam stop;
-
-    if (lobby_net_session_id != -1) {
-        if_down((s16) lobby_net_session_id, 0);
-        stop.wait = 1;
-        ppp_stop(&stop);
-    }
-    remove_default_route();
-    if (connect_pending_flags & 4) {
-        ppp_term();
-        connect_pending_flags &= 0xFFFFFFFB;
-    }
-    teardown_dns();
-    lobby_net_session_id = -1;
-    return 0;
-}
-
-void get_link_state(s16 *state, s16 *reason) {
-    NetLinkStatus status;
-    if (ppp_stat(&status) < 0) {
-        status.state = 0;
-    }
-    *state = status.state;
-    *reason = status.error;
+    return result;
 }
 
 /* Modem dial-up connection to phone number idx of the modem account (AT+MS=V34 init command,
@@ -808,50 +319,540 @@ s32 connect_modem(s32 idx, s16 id) {
     }
 }
 
+void get_link_state(s16 *state, s16 *reason) {
+    NetLinkStatus status;
+    if (ppp_stat(&status) < 0) {
+        status.state = 0;
+    }
+    *state = status.state;
+    *reason = status.error;
+}
 
-s32 connect_with_any_phone_number(s32 id) {
-    s32 count;
-    s32 result;
-    char name[129];
-    result = 4;
-    count = get_phone_number_count();
-    for (phone_number_index = 0; phone_number_index < count; phone_number_index++) {
-        memset(name, 0, sizeof(name));
-        strncpy(name, get_modem_phone_number(phone_number_index), sizeof(name));
-        if (name[0] != 0) {
-            result = connect_modem(phone_number_index, id);
-            if (!should_try_next_phone_number(result)) {
-                return result;
+s32 disconnect_network(void) {
+    NetWaitParam stop;
+
+    if (lobby_net_session_id != -1) {
+        if_down((s16) lobby_net_session_id, 0);
+        stop.wait = 1;
+        ppp_stop(&stop);
+    }
+    remove_default_route();
+    if (connect_pending_flags & 4) {
+        ppp_term();
+        connect_pending_flags &= 0xFFFFFFFB;
+    }
+    teardown_dns();
+    lobby_net_session_id = -1;
+    return 0;
+}
+
+s32 set_dns_servers() {
+    NetworkAddress req;
+    s16 r1;
+    s16 r2;
+    if (dns_init() == 0) {
+        dns_initialized = 1;
+        req.family = 4;
+        req.ipv4 = lobby_dns_server_addr;
+        if (lobby_account_entries[2].dns1 != 0) {
+            req.ipv4 = lobby_account_entries[2].dns1;
+        }
+        r1 = dns_set_server(&req);
+        req.ipv4 = lobby_dns_server_addr2;
+        if (lobby_account_entries[2].dns2 != 0) {
+            req.ipv4 = lobby_account_entries[2].dns2;
+        }
+        r2 = dns_set_server(&req);
+        OSReport(" pri_dns on ==> %d\n", r1);
+        OSReport(" sec_dns on ==> %d\n", r2);
+        if (r1 == 0 || r2 == 0) {
+            return 0;
+        }
+        return 11;
+    }
+    return 11;
+}
+
+void teardown_dns() {
+    if (dns_initialized != 0) {
+        dns_clear_server();
+        dns_term();
+        dns_initialized = 0;
+    }
+}
+void copy_ip_address(u32 *dst, const u32 *src) { *dst = *src; }
+
+void load_network_configs() {
+    AccountConfigRecord w;
+    LanConfigRecord info;
+
+    if (is_network_info_loaded() == 1) {
+        lobby_network_info_loaded[1] = 1;
+    } else {
+        lobby_network_info_loaded[1] = 0;
+    }
+    if (init_work(1, &w) == 0) {
+        strncpy(lobby_account_entries[0].login_user, w.login_user, sizeof(lobby_account_entries[0].login_user) - 1);
+        strncpy(lobby_account_entries[0].login_password, w.login_password, sizeof(lobby_account_entries[0].login_password) - 1);
+        strncpy(lobby_account_entries[0].phone[0].number, w.phone[0], sizeof(lobby_account_entries[0].phone[0].number) - 1);
+        strncpy(lobby_account_entries[0].phone[1].number, w.phone[1], sizeof(lobby_account_entries[0].phone[1].number) - 1);
+        strncpy(lobby_account_entries[0].phone[2].number, w.phone[2], sizeof(lobby_account_entries[0].phone[2].number) - 1);
+        strncpy(lobby_account_entries[0].mail_address, w.mail_address, sizeof(lobby_account_entries[0].mail_address) - 1);
+        strncpy(lobby_account_entries[0].mail_server, w.mail_server, sizeof(lobby_account_entries[0].mail_server) - 1);
+        strncpy(lobby_account_entries[0].pop_server, w.pop_server, sizeof(lobby_account_entries[0].pop_server) - 1);
+        copy_ip_address(&lobby_account_entries[0].dns1, &w.dns1);
+        copy_ip_address(&lobby_account_entries[0].dns2, &w.dns2);
+        lobby_account_entries[0].valid = 1;
+    } else {
+        lobby_account_entries[0].valid = 0;
+    }
+    if (init_work(2, &w) == 0) {
+        strncpy(lobby_account_entries[1].login_user, w.login_user, sizeof(lobby_account_entries[1].login_user) - 1);
+        strncpy(lobby_account_entries[1].login_password, w.login_password, sizeof(lobby_account_entries[1].login_password) - 1);
+        strncpy(lobby_account_entries[1].phone[0].number, w.phone[0], sizeof(lobby_account_entries[1].phone[0].number) - 1);
+        strncpy(lobby_account_entries[1].phone[1].number, w.phone[1], sizeof(lobby_account_entries[1].phone[1].number) - 1);
+        strncpy(lobby_account_entries[1].phone[2].number, w.phone[2], sizeof(lobby_account_entries[1].phone[2].number) - 1);
+        strncpy(lobby_account_entries[1].mail_address, w.mail_address, sizeof(lobby_account_entries[1].mail_address) - 1);
+        strncpy(lobby_account_entries[1].mail_server, w.mail_server, sizeof(lobby_account_entries[1].mail_server) - 1);
+        strncpy(lobby_account_entries[1].pop_server, w.pop_server, sizeof(lobby_account_entries[1].pop_server) - 1);
+        copy_ip_address(&lobby_account_entries[1].dns1, &w.dns1);
+        copy_ip_address(&lobby_account_entries[1].dns2, &w.dns2);
+        lobby_account_entries[1].valid = 1;
+    } else {
+        lobby_account_entries[1].valid = 0;
+    }
+    if (init_work(0, &w) == 0) {
+        strncpy(lobby_account_entries[2].login_user, w.login_user, sizeof(lobby_account_entries[2].login_user) - 1);
+        strncpy(lobby_account_entries[2].login_password, w.login_password, sizeof(lobby_account_entries[2].login_password) - 1);
+        strncpy(lobby_account_entries[2].phone[0].number, w.phone[0], sizeof(lobby_account_entries[2].phone[0].number) - 1);
+        strncpy(lobby_account_entries[2].phone[1].number, w.phone[1], sizeof(lobby_account_entries[2].phone[1].number) - 1);
+        strncpy(lobby_account_entries[2].phone[2].number, w.phone[2], sizeof(lobby_account_entries[2].phone[2].number) - 1);
+        strncpy(lobby_account_entries[2].mail_address, w.mail_address, sizeof(lobby_account_entries[2].mail_address) - 1);
+        strncpy(lobby_account_entries[2].mail_server, w.mail_server, sizeof(lobby_account_entries[2].mail_server) - 1);
+        strncpy(lobby_account_entries[2].pop_server, w.pop_server, sizeof(lobby_account_entries[2].pop_server) - 1);
+        copy_ip_address(&lobby_account_entries[2].dns1, &w.dns1);
+        copy_ip_address(&lobby_account_entries[2].dns2, &w.dns2);
+        lobby_account_entries[2].valid = 1;
+    } else {
+        lobby_account_entries[2].valid = 0;
+    }
+    network_config.valid = 0;
+    if (net_session_mode == 1 && init_struct(&info) == 0) {
+        network_config.connection_type = info.connection_type;
+        network_config.local_ip = info.ip_addr;
+        network_config.netmask = info.netmask;
+        network_config.fC = info.fB0;
+        network_config.dns_server1 = info.dns1;
+        network_config.dns_server2 = info.dns2;
+        network_config.gateway = info.gateway;
+        strncpy(network_config.ppp_user, info.ppp_user, sizeof(network_config.ppp_user) - 1);
+        strncpy(network_config.ppp_password, info.ppp_password, sizeof(network_config.ppp_password) - 1);
+        strncpy(network_config.dhcp_hostname, info.dhcp_hostname, sizeof(network_config.dhcp_hostname) - 1);
+        strncpy(network_config.domain, info.domain, sizeof(network_config.domain) - 1);
+        network_config.proxy_port = info.proxy_port;
+        network_config.valid = 1;
+    }
+}
+
+AccountEntry *get_account_entry(int idx) { return &lobby_account_entries[idx]; }
+
+char *get_account_login_password(s32 idx) {
+    return lobby_account_entries[idx].login_password;
+}
+
+char *get_modem_login_password(void) {
+    return (char *)&modem_login_password;
+}
+
+char *get_ppp_password(void) {
+    has_broadband_adapter();
+    is_pppoe_selected();
+    return network_config.ppp_password;
+}
+
+void set_ppp_password(const char *src) {
+    char *password;
+    has_broadband_adapter();
+    is_pppoe_selected();
+    password = network_config.ppp_password;
+    memset(password, 0, sizeof(network_config.ppp_password));
+    strncpy(password, src, sizeof(network_config.ppp_password) - 1);
+}
+
+char *get_modem_phone_number(s32 idx) {
+    return lobby_account_entries[2].phone[idx].number;
+}
+
+char *get_dialing_phone_number() { return get_modem_phone_number(phone_number_index); }
+
+s32 run_connect_sequence() {
+    s32 netmask;
+    s32 id;
+    s32 r;
+    s16 ok;
+    connect_pending_flags &= ~1;
+    clear_network_lease_time();
+    if (network_config.valid != 0) {
+        arp_start();
+        connect_pending_flags |= 0x80;
+        id = dix_init();
+        connect_pending_flags |= 0x40;
+        r = poll_connect();
+        if (r == 0) {
+            return 15;
+        }
+        if (r == 1) {
+            return 17;
+        }
+        connect_pending_flags |= 1;
+        AT_SetEtherNegoMode(4);
+        ok = init_loopback();
+        connect_pending_flags |= 0x20;
+        lobby_connect_active_flag = 0;
+        if (ok != 0) {
+            return 14;
+        }
+        if (is_dhcp_selected()) {
+            lobby_net_session_id = id;
+            r = apply_dhcp_network_config(&netmask);
+        } else if (is_pppoe_selected()) {
+            r = connect_pppoe(&netmask);
+        } else {
+            lobby_net_session_id = id;
+            r = apply_static_network_config(&netmask);
+        }
+        if (r == 0) {
+            lobby_if_config[0] = 4;
+            lobby_if_config[1] = lobby_local_ip_addr;
+            lobby_if_config[2] = netmask;
+            lobby_if_config[3] = 0;
+            if (if_config((s16)lobby_net_session_id, lobby_if_config) == 0) {
+                set_default_gateway(lobby_gateway_addr);
+            } else {
+                return 13;
             }
+            return set_dns_servers();
+        }
+        return r;
+    }
+    return 14;
+}
+
+void flush_pending_flags() {
+    NetLinkStatus status;
+    NetWaitParam stop;
+
+    connect_pending_flags &= 0xFFFFFFFE;
+    teardown_dns();
+    if (is_dhcp_selected()) {
+        if (connect_pending_flags & 0x10) {
+            DHCP_release((s16) lobby_net_session_id, lobby_local_ip_addr, 3);
+            connect_pending_flags &= 0xFFFFFFEF;
+            dhcp_stop();
+        }
+    } else if (is_pppoe_selected()) {
+        if (lobby_net_session_id != -1) {
+            if_down(((s16) lobby_net_session_id), 0);
+            stop.wait = 0;
+            ppp_stop(&stop);
+            do {
+                ppp_stat(&status);
+                send_and_handle();
+            } while (status.state != 0);
+        }
+        if (connect_pending_flags & 4) {
+            ppp_term();
+            connect_pending_flags &= 0xFFFFFFFB;
         }
     }
-    return result;
-}
-
-void network_shutdown_stub(void) {  }
-void init_account_entries() {
-    memset(&lobby_account_entries[0], 0, sizeof(AccountEntry));
-    memset(&lobby_account_entries[1], 0, sizeof(AccountEntry));
-    memset(&lobby_account_entries[2], 0, sizeof(AccountEntry));
-    lobby_account_entries[0].valid = 0;
-    lobby_account_entries[1].valid = 0;
-    lobby_account_entries[2].valid = 0;
-    lbl_805D5714 = 0;
-    net_session_mode = 0;
-    connect_pending_flags = 0;
-    if (has_broadband_adapter() != 0) {
-        net_session_mode = 1;
+    lobby_net_session_id = -1;
+    if (connect_pending_flags & 0x20) {
+        loopback_shutdown();
+        connect_pending_flags &= 0xFFFFFFDF;
     }
-    load_network_configs();
-    memset(modem_login_password, 0, sizeof(modem_login_password));
-    strncpy(modem_login_password, lobby_account_entries[2].login_password, sizeof(modem_login_password) - 1);
-    memset(account_login_password_copy, 0, sizeof(account_login_password_copy));
-    strncpy(account_login_password_copy, lobby_account_entries[0].login_password, sizeof(account_login_password_copy) - 1);
+    if (connect_pending_flags & 0x40) {
+        dix_term();
+        connect_pending_flags &= 0xFFFFFFBF;
+    }
+    if (connect_pending_flags & 0x80) {
+        arp_term();
+        connect_pending_flags &= 0xFFFFFF7F;
+    }
+}
+void disconnect_lan(void) { flush_pending_flags(); }
+
+s32 init_network_and_connect() {
+    NetTransportParams params;
+    s32 size;
+    NetSetDefaultThreadPriority(16);
+    size = AT_GetInitParam(&params);
+    params.tcp_socket_count = 1;
+    params.tcp_buffer_size = 0x1000;
+    params.thread_stack_size = 0x3000;
+    AT_SetInitParam(&params);
+    avetcp_work_area = (u8 *)xmalloc(size);
+    if (avetcp_work_area != NULL) {
+        AT_SetWorkArea(avetcp_work_area, size);
+    }
+    avetcp_init();
+    connect_pending_flags |= 8;
+    lobby_connect_active_flag = 0;
+    dns_initialized = 0;
+    if (net_session_mode != 0) {
+        return run_connect_sequence();
+    }
+    return connect_with_any_phone_number(ppp_init());
 }
 
-void set_network_lease_time(s32 seconds) { network_lease_time = seconds; }
+void cleanup() {
+    if (net_session_mode != 0) {
+        disconnect_lan();
+    } else {
+        disconnect_network();
+    }
+    if (connect_pending_flags & 8) {
+        avetcp_term();
+        connect_pending_flags &= 0xFFFFFFF7;
+    }
+    if (avetcp_work_area != NULL) {
+        xfree(avetcp_work_area);
+        avetcp_work_area = NULL;
+    }
+}
 
-void clear_network_lease_time(void) { network_lease_time = 0; }
-char *get_ppp_password_buffer(void) {
-    return ppp_password_buffer;
+int get_link_status() {
+    NetLinkStatus link;
+    if (net_session_mode == 0) {
+        if (ppp_stat(&link) < 0) {
+            return 0;
+        }
+        switch (link.state) {
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            return 0;
+        }
+        if (actor_frame_tick % 900 == 0 && (s16)has_modem_adapter() == 0) {
+            return 0;
+        }
+    } else {
+        if (actor_frame_tick % 900 == 0 && (s16)get_link_status_value() == 0) {
+            return 0;
+        }
+        if ((connect_pending_flags & 1) && query_link_status() == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+int get_link_status_value() { return has_network_adapter(4); }
+
+int has_modem_adapter(void) { return has_network_adapter(1); }
+
+s32 query_task_active() {
+    if (lobby_connect_active_flag != 0) {
+        return get_task_count();
+    }
+    return 0;
+}
+
+int get_post_save_lobby_action(void) { return 0; }
+
+void get_local_ip_address(s32 *out_addr) {
+    *out_addr = lobby_if_config[1];
+}
+
+int get_phone_number_count(void) { return 3; }
+
+s32 should_try_next_phone_number(u32 result) {
+    switch (result) {
+    case 0:
+    case 1:
+    case 2:
+    case 5:
+    case 6:
+    case 8:
+    case 11:
+    case 16:
+    case 17:
+        return 0;
+    default:
+        return 1;
+    }
+}
+
+s32 apply_dhcp_network_config(s32 *netmask) {
+    s32 broadcast;
+
+    if (DHCP_init((s16)lobby_net_session_id) != 0) {
+        return 12;
+    }
+    connect_pending_flags |= 0x10;
+    lobby_connect_active_flag = 1;
+    char *name = network_config.dhcp_hostname;
+    if (*name != 0 && DHCP_hostname(name) < 0) {
+        return 12;
+    }
+    lobby_local_ip_addr = 0;
+    lbl_805D56E8 = 0;
+    if (dhcp_discover_and_request((s16)lobby_net_session_id, 0, 0, dhcp_work_buffer, &lobby_local_ip_addr, netmask, &broadcast, 3) != 0) {
+        return 12;
+    }
+    if (DHCP_get_gateway(dhcp_work_buffer, &lobby_gateway_addr) != 0) {
+        return 12;
+    }
+    if (dhcp_get_lease_times(&lobby_dhcp_lease_time, &lobby_dhcp_renew_time, &lobby_dhcp_rebind_time) != 0) {
+        return 12;
+    }
+    set_network_lease_time(lobby_dhcp_lease_time);
+    return DHCP_get_dns(dhcp_work_buffer, lobby_dns_domain, &lobby_dns_server_addr, &lobby_dns_server_addr2) != 0 ? 0xC : 0;
+}
+
+s32 apply_static_network_config(s32 *netmask) {
+    lobby_local_ip_addr = network_config.local_ip;
+    *netmask = network_config.netmask;
+    lobby_gateway_addr = network_config.gateway;
+    lobby_dns_server_addr = network_config.dns_server1;
+    lobby_dns_server_addr2 = network_config.dns_server2;
+    return 0;
+}
+
+s32 connect_pppoe(s32 *out_value) {
+    NetConnectCfg cfg;
+    NetLinkStatus status;
+    s16 state;
+    s16 reason;
+    NetWaitParam stop;
+    NetWaitParam stop2;
+    s16 id;
+    s32 cancel;
+    s32 result;
+
+    id = ppp_init();
+    connect_pending_flags |= 4;
+    lobby_net_session_id = id;
+    if (id == -1) {
+        return 9;
+    }
+    cfg.flags = 5;
+    cfg.wait = 0;
+    cfg.user = network_config.ppp_user;
+    cfg.password = network_config.ppp_password;
+    cfg.callback = 0;
+    cfg.ip_mode = 4;
+    cfg.transport_settings[0] = 6;
+    cfg.transport_settings[1] = 0;
+    cfg.transport_settings[2] = 0;
+    cfg.transport_settings[3] = 3;
+    cfg.transport_settings[4] = 1;
+    cfg.modem.timeout = 90;
+    cfg.modem.pad_6 = 0;
+    cfg.modem.pad_8 = 20;
+    cfg.phone_number = 0;
+    cfg.modem.type = 0;
+    cfg.modem.has_arg = 0;
+    cfg.modem.arg = 0;
+    cfg.auth_mode = 4;
+    cfg.mtu = 1500;
+    cfg.start_tick = 0x12345678;
+    cfg.no_acfc = 0;
+    cfg.no_pfc = 0;
+    cfg.vj_disabled = 1;
+    cfg.addr_local = 0;
+    cfg.addr_peer = 0;
+    cfg.dns_local_primary = 0;
+    cfg.dns_local_secondary = 0;
+    cfg.dns_peer_primary = 0;
+    cfg.dns_peer_secondary = 0;
+    ppp_get_opt(1, 10);
+    ppp_start(&cfg);
+    state = -1;
+    do {
+        cancel = 0;
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
+            keyboard_read_key_checked(0x4C) != 0) {
+            cancel = 1;
+            result = 16;
+        }
+        if (static_cast<s8>(poll_reset_request()) != 0) {
+            cancel = 1;
+            result = 17;
+        }
+        if (cancel != 0) {
+            stop.wait = 1;
+            ppp_stop(&stop);
+            lobby_net_session_id = -1;
+            return result;
+        }
+        get_link_state(&state, &reason);
+        if (state == 5 || state == 8 || state == 4) {
+            break;
+        }
+        send_and_handle();
+    } while (state != 4);
+    if (state == 4) {
+        ppp_stat(&status);
+        lobby_local_ip_addr = status.addr_local;
+        *out_value = 0;
+        lobby_dns_server_addr = status.dns_local_primary;
+        lobby_dns_server_addr2 = status.dns_local_secondary;
+        lobby_gateway_addr = status.addr_local;
+        return 0;
+    }
+    stop2.wait = 1;
+    ppp_stop(&stop2);
+    switch (reason) {
+    case 3:
+        return 5;
+    case 2:
+        return 7;
+    case 6:
+        return 8;
+    case 0:
+    case 1:
+    case 7:
+    default:
+        return 4;
+    }
+}
+
+void set_default_gateway(s32 gateway) {
+    lobby_default_gateway = gateway;
+    connect_pending_flags |= 2;
+    route4_add(0, 0, gateway);
+}
+
+void remove_default_route() {
+    if (connect_pending_flags & 2) {
+        route4_del(0, 0, lobby_default_gateway);
+        connect_pending_flags &= 0xFFFFFFFD;
+    }
+}
+
+s32 poll_connect() {
+    s32 tries;
+
+    tries = 0;
+    for (;;) {
+        if (tries > 300) {
+            return 0;
+        }
+        tries += 1;
+        send_and_handle();
+        if (static_cast<s8>(poll_reset_request()) != 0) {
+            return 1;
+        }
+        if (query_link_status() == 1) {
+            return 2;
+        }
+    }
+}
+
+void init_keyboard_buffer() {
+    network_lease_time = 0;
+    network_config_open = 0;
+    network_info_work = NULL;
+    network_info_work = xmalloc(get_network_config_buffer_size(0));
+    load_network_info();
 }

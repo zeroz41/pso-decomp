@@ -24,7 +24,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 
 const char *TTecResta::class_name = "TTecResta";

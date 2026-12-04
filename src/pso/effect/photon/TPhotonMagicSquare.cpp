@@ -17,37 +17,94 @@
 #include "pso/system/vector.h"
 #include <ginja/MatrixReflect.h>
 
-#pragma readonly_strings on
-
 const char *photon_magic_square_class_name = "TPhotonMagicSquare";
 
-void TPhotonMagicSquare::render() {
-    begin_effect_render();
-    push_matrix();
-    post_translate_matrix(&pos.x);
-    rotate_matrix_y(0, rotation.y);
-    set_texture_list(texlist);
-    scale_current_matrix(&scale.x);
-    NJS_ARGB saved = color;
-    if ((age % flash_period) == 0) {
-        color.r = 0.5f;
-        color.g = 0.5f;
-        color.b = 0.5f;
+NJS_ARGB TPhotonMagicSquare::color_palette[6] = {
+    { 0.0f, 1.0f, 0.15f, 0.5f },
+    { 0.0f, 0.0f, 0.65f, 1.0f },
+    { 0.0f, 0.85f, 0.4f, 1.0f },
+    { 0.0f, 0.85f, 0.4f, 1.0f },
+    { 0.0f, 0.0f, 1.0f, 0.4f },
+    { 0.0f, 0.0f, 1.0f, 0.75f },
+};
+
+int TObjPlayer::is_technique_charging() { return check_flag(0x80); }
+
+void create_magic_square_photon_blast_model(void) {}
+
+// The magic square's slot in photon_blast_load_callback_table: it has no model to load.
+void destroy_magic_square_photon_blast_model(void) {}
+
+// The circle under the player who starts a photon blast (start_photon_blast).
+TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, u16 owner_id) : TObjBase(parent) {
+    TObjCollidable *owner;
+    m_name = photon_magic_square_class_name;
+    model = photon_blast_shared_resource->models[2].model;
+    motion = photon_blast_shared_resource->motions[2].motion;
+    frame = 0.0f;
+    last_frame = (f32)motion->nbFrame - 1.0f;
+    frame_step = 0.1f;
+    texlist = photon_blast_shared_resource->models[2].texlist;
+    scale.x = 0.0f;
+    scale.y = 0.0f;
+    scale.z = 0.0f;
+    copy_argb(&color, &color_palette[palette_index]);
+    owner = find_entity_by_id(owner_id);
+    if (owner != NULL) {
+        VecCopy(&pos, &owner->position);
     }
-    saved_model_render_flags = model_render_flags;
-    model_render_flags |= 0x10;
-    if (color.a > 1.0f) {
-        color.a = 1.0f;
-    }
-    set_constant_material(&color);
-    set_motion_packed_rotation();
-    draw_model_motion(model, motion, frame);
-    clear_motion_packed_rotation();
-    set_constant_material(&chunk_material_color_half_alpha_f32);
-    model_render_flags = saved_model_render_flags;
-    copy_argb(&color, &saved);
-    pop_matrix();
-    end_effect_render();
+    pos.y += 2.0f;
+    age = 0;
+    state = 0;
+    duration = 55;
+    fade_rate = 0.1f;
+    flash_period = 2;
+    play_sound_effect(0x4002AD2E, 0, 0, 0);
+}
+
+TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, const Vec *pos, s32 duration)
+    : TObjBase(parent) {
+    m_name = photon_magic_square_class_name;
+    model = photon_blast_shared_resource->models[2].model;
+    motion = photon_blast_shared_resource->motions[2].motion;
+    frame = 0.0f;
+    last_frame = (f32)motion->nbFrame - 1.0f;
+    frame_step = 0.1f;
+    texlist = photon_blast_shared_resource->models[2].texlist;
+    scale.x = 0.0f;
+    scale.y = 0.0f;
+    scale.z = 0.0f;
+    copy_argb(&color, &color_palette[palette_index]);
+    VecCopy(&this->pos, pos);
+    age = 0;
+    state = 0;
+    this->duration = duration;
+    fade_rate = 0.04f;
+    flash_period = 0xFFFFFF;
+}
+
+TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, const Vec *pos, s32 duration, f32 fade_rate)
+    : TObjBase(parent) {
+    m_name = photon_magic_square_class_name;
+    model = photon_blast_shared_resource->models[2].model;
+    motion = photon_blast_shared_resource->motions[2].motion;
+    frame = 0.0f;
+    last_frame = (f32)motion->nbFrame - 1.0f;
+    frame_step = 0.1f;
+    texlist = photon_blast_shared_resource->models[2].texlist;
+    scale.x = 0.0f;
+    scale.y = 0.0f;
+    scale.z = 0.0f;
+    copy_argb(&color, &color_palette[palette_index]);
+    VecCopy(&this->pos, pos);
+    age = 0;
+    state = 0;
+    this->duration = duration;
+    this->fade_rate = fade_rate;
+    flash_period = 0xFFFFFF;
+}
+
+TPhotonMagicSquare::~TPhotonMagicSquare() {
 }
 
 void TPhotonMagicSquare::run_task() {
@@ -86,90 +143,31 @@ void TPhotonMagicSquare::run_task() {
     }
 }
 
-NJS_ARGB TPhotonMagicSquare::color_palette[6] = {
-    { 0.0f, 1.0f, 0.15f, 0.5f },
-    { 0.0f, 0.0f, 0.65f, 1.0f },
-    { 0.0f, 0.85f, 0.4f, 1.0f },
-    { 0.0f, 0.85f, 0.4f, 1.0f },
-    { 0.0f, 0.0f, 1.0f, 0.4f },
-    { 0.0f, 0.0f, 1.0f, 0.75f },
-};
-
-TPhotonMagicSquare::~TPhotonMagicSquare() {
-}
-
-TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, const Vec *pos, s32 duration, f32 fade_rate)
-    : TObjBase(parent) {
-    m_name = photon_magic_square_class_name;
-    model = photon_blast_shared_resource->models[2].model;
-    motion = photon_blast_shared_resource->motions[2].motion;
-    frame = 0.0f;
-    last_frame = (f32)motion->nbFrame - 1.0f;
-    frame_step = 0.1f;
-    texlist = photon_blast_shared_resource->models[2].texlist;
-    scale.x = 0.0f;
-    scale.y = 0.0f;
-    scale.z = 0.0f;
-    copy_argb(&color, &color_palette[palette_index]);
-    VecCopy(&this->pos, pos);
-    age = 0;
-    state = 0;
-    this->duration = duration;
-    this->fade_rate = fade_rate;
-    flash_period = 0xFFFFFF;
-}
-
-TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, const Vec *pos, s32 duration)
-    : TObjBase(parent) {
-    m_name = photon_magic_square_class_name;
-    model = photon_blast_shared_resource->models[2].model;
-    motion = photon_blast_shared_resource->motions[2].motion;
-    frame = 0.0f;
-    last_frame = (f32)motion->nbFrame - 1.0f;
-    frame_step = 0.1f;
-    texlist = photon_blast_shared_resource->models[2].texlist;
-    scale.x = 0.0f;
-    scale.y = 0.0f;
-    scale.z = 0.0f;
-    copy_argb(&color, &color_palette[palette_index]);
-    VecCopy(&this->pos, pos);
-    age = 0;
-    state = 0;
-    this->duration = duration;
-    fade_rate = 0.04f;
-    flash_period = 0xFFFFFF;
-}
-
-// The circle under the player who starts a photon blast (start_photon_blast).
-TPhotonMagicSquare::TPhotonMagicSquare(TObject *parent, s32 palette_index, u16 owner_id) : TObjBase(parent) {
-    TObjCollidable *owner;
-    m_name = photon_magic_square_class_name;
-    model = photon_blast_shared_resource->models[2].model;
-    motion = photon_blast_shared_resource->motions[2].motion;
-    frame = 0.0f;
-    last_frame = (f32)motion->nbFrame - 1.0f;
-    frame_step = 0.1f;
-    texlist = photon_blast_shared_resource->models[2].texlist;
-    scale.x = 0.0f;
-    scale.y = 0.0f;
-    scale.z = 0.0f;
-    copy_argb(&color, &color_palette[palette_index]);
-    owner = find_entity_by_id(owner_id);
-    if (owner != NULL) {
-        VecCopy(&pos, &owner->position);
+void TPhotonMagicSquare::render() {
+    begin_effect_render();
+    push_matrix();
+    post_translate_matrix(&pos.x);
+    rotate_matrix_y(0, rotation.y);
+    set_texture_list(texlist);
+    scale_current_matrix(&scale.x);
+    NJS_ARGB saved = color;
+    if ((age % flash_period) == 0) {
+        color.r = 0.5f;
+        color.g = 0.5f;
+        color.b = 0.5f;
     }
-    pos.y += 2.0f;
-    age = 0;
-    state = 0;
-    duration = 55;
-    fade_rate = 0.1f;
-    flash_period = 2;
-    play_sound_effect(0x4002AD2E, 0, 0, 0);
+    saved_model_render_flags = model_render_flags;
+    model_render_flags |= 0x10;
+    if (color.a > 1.0f) {
+        color.a = 1.0f;
+    }
+    set_constant_material(&color);
+    set_motion_packed_rotation();
+    draw_model_motion(model, motion, frame);
+    clear_motion_packed_rotation();
+    set_constant_material(&chunk_material_color_half_alpha_f32);
+    model_render_flags = saved_model_render_flags;
+    copy_argb(&color, &saved);
+    pop_matrix();
+    end_effect_render();
 }
-
-// The magic square's slot in photon_blast_load_callback_table: it has no model to load.
-void destroy_magic_square_photon_blast_model(void) {}
-
-void create_magic_square_photon_blast_model(void) {}
-
-int TObjPlayer::is_technique_charging() { return check_flag(0x80); }

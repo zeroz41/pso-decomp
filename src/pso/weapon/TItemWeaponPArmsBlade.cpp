@@ -6,12 +6,22 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 #include <stdlib.h>
+s16 TItemWeaponPArmsBlade::get_photon_color_id() { return this->photon_color_id; }
 
+void TItemWeaponPArmsBlade::set_photon_color_id(s16 v) { this->photon_color_id = v; }
 
-s32 TItemWeaponPArmsBlade::is_rand_below_threshold() {
-    return (u32)__cntlzw((((1.0f / 32768.0f) * (f32) rand()) < 0.3f)) >> 5;
+TItemWeaponPArmsBlade::~TItemWeaponPArmsBlade() {}
+
+TItem *TItemWeaponPArmsBlade::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponPArmsBlade(tl_05, item);
+    }
+    return NULL;
 }
 
+TItemWeaponPArmsBlade::TItemWeaponPArmsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x201);
+}
 
 void TItemWeaponPArmsBlade::draw_held_model() {
     s32 saved;
@@ -41,19 +51,6 @@ void TItemWeaponPArmsBlade::draw_held_model() {
     set_photon_color_id(saved);
 }
 
-
-TItemWeaponPArmsBlade::TItemWeaponPArmsBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x201);
+s32 TItemWeaponPArmsBlade::is_rand_below_threshold() {
+    return (u32)__cntlzw((((1.0f / 32768.0f) * (f32) rand()) < 0.3f)) >> 5;
 }
-
-TItem *TItemWeaponPArmsBlade::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponPArmsBlade(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemWeaponPArmsBlade::~TItemWeaponPArmsBlade() {}
-
-void TItemWeaponPArmsBlade::set_photon_color_id(s16 v) { this->photon_color_id = v; }
-s16 TItemWeaponPArmsBlade::get_photon_color_id() { return this->photon_color_id; }

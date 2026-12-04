@@ -81,127 +81,18 @@ static NpcBodyResourceSlot npc_seabed_resource_descriptor_list[] = {
 
 BmlResource *TObjNpcNgcBase::body_resources[14];
 
-void *TObjNpcNgcBase::create_kenkyuw2(EnemyPlacement *set_data) {
-    if (body_resources[13] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[13]);
-    }
-    return NULL;
+const char *TObjNpcNgcBase::class_name = "TObjNpcNgcBase";
+
+TObjNpcNgcBase::TObjNpcNgcBase(TObject *parent, EnemyPlacement *set_data, BmlResource *resource) : TObjNpcMale(parent) {
+    m_name = class_name;
+    apply_set_data(set_data);
+    init_position_vectors();
+    model = get_bml_model(resource, 0);
+    texlist = get_bml_texlist(resource, 0);
+    setup_common();
 }
 
-void *TObjNpcNgcBase::create_nctrunk2(EnemyPlacement *set_data) {
-    if (body_resources[12] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[12]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_nctrunk(EnemyPlacement *set_data) {
-    if (body_resources[11] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[11]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_gunsinei(EnemyPlacement *set_data) {
-    if (body_resources[10] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[10]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_ncman(EnemyPlacement *set_data) {
-    if (body_resources[9] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[9]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_ncwoman(EnemyPlacement *set_data) {
-    if (body_resources[8] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[8]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_ncchild(EnemyPlacement *set_data) {
-    if (body_resources[7] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[7]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_elly_t(EnemyPlacement *set_data) {
-    if (body_resources[6] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[6]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_nol_t(EnemyPlacement *set_data) {
-    if (body_resources[5] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[5]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_delta_w(EnemyPlacement *set_data) {
-    if (body_resources[4] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[4]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_paganini_t(EnemyPlacement *set_data) {
-    if (body_resources[3] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[3]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_leo_w(EnemyPlacement *set_data) {
-    if (body_resources[2] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[2]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_karen_t(EnemyPlacement *set_data) {
-    if (body_resources[1] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[1]);
-    }
-    return NULL;
-}
-
-void *TObjNpcNgcBase::create_michel_t(EnemyPlacement *set_data) {
-    if (body_resources[0] != NULL) {
-        TObjControl *control = new TObjControl(tl_04);
-        return new TObjNpcNgcBase(control, set_data, body_resources[0]);
-    }
-    return NULL;
-}
-
-void TObjNpcNgcBase::free_shared_resources() {
-    s32 i;
-    for (i = ARRAY_COUNT(body_resources) - 1; i >= 0; i--) {
-        if (body_resources[i] != NULL) {
-            delete body_resources[i];
-            body_resources[i] = NULL;
-        }
-    }
-}
+TObjNpcNgcBase::~TObjNpcNgcBase() {}
 
 void TObjNpcNgcBase::load_resources() {
     NpcBodyResourceSlot *entry;
@@ -237,15 +128,124 @@ void TObjNpcNgcBase::load_resources() {
     }
 }
 
-TObjNpcNgcBase::~TObjNpcNgcBase() {}
+void TObjNpcNgcBase::free_shared_resources() {
+    s32 i;
+    for (i = ARRAY_COUNT(body_resources) - 1; i >= 0; i--) {
+        if (body_resources[i] != NULL) {
+            delete body_resources[i];
+            body_resources[i] = NULL;
+        }
+    }
+}
 
-const char *TObjNpcNgcBase::class_name = "TObjNpcNgcBase";
+void *TObjNpcNgcBase::create_michel_t(EnemyPlacement *set_data) {
+    if (body_resources[0] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[0]);
+    }
+    return NULL;
+}
 
-TObjNpcNgcBase::TObjNpcNgcBase(TObject *parent, EnemyPlacement *set_data, BmlResource *resource) : TObjNpcMale(parent) {
-    m_name = class_name;
-    apply_set_data(set_data);
-    init_position_vectors();
-    model = get_bml_model(resource, 0);
-    texlist = get_bml_texlist(resource, 0);
-    setup_common();
+void *TObjNpcNgcBase::create_karen_t(EnemyPlacement *set_data) {
+    if (body_resources[1] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[1]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_leo_w(EnemyPlacement *set_data) {
+    if (body_resources[2] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[2]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_paganini_t(EnemyPlacement *set_data) {
+    if (body_resources[3] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[3]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_delta_w(EnemyPlacement *set_data) {
+    if (body_resources[4] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[4]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_nol_t(EnemyPlacement *set_data) {
+    if (body_resources[5] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[5]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_elly_t(EnemyPlacement *set_data) {
+    if (body_resources[6] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[6]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_ncchild(EnemyPlacement *set_data) {
+    if (body_resources[7] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[7]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_ncwoman(EnemyPlacement *set_data) {
+    if (body_resources[8] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[8]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_ncman(EnemyPlacement *set_data) {
+    if (body_resources[9] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[9]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_gunsinei(EnemyPlacement *set_data) {
+    if (body_resources[10] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[10]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_nctrunk(EnemyPlacement *set_data) {
+    if (body_resources[11] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[11]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_nctrunk2(EnemyPlacement *set_data) {
+    if (body_resources[12] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[12]);
+    }
+    return NULL;
+}
+
+void *TObjNpcNgcBase::create_kenkyuw2(EnemyPlacement *set_data) {
+    if (body_resources[13] != NULL) {
+        TObjControl *control = new TObjControl(tl_04);
+        return new TObjNpcNgcBase(control, set_data, body_resources[13]);
+    }
+    return NULL;
 }

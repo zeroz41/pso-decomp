@@ -31,7 +31,6 @@
 #include <ginja/ProjectedStripDraw.h>
 #include <ginja/MatrixStack.h>
 
-
 #include "pso/system/task/TObject.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
@@ -62,10 +61,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-
-#pragma defer_codegen on
 extern "C" {
-
 
 BmlResource * me1_gee_resource_bundle;
 NJS_OBJECT *gee_model_node7;
@@ -126,10 +122,6 @@ static AttackParams *gee_shared_handler_b_table[3];
 static ActorParamBlock *gee_object_handle_table[3];
 static TObjEneMe1GeeParams *gee_shared_handler_a_table[3];
 static Vec gee_camera_ctrl_vec;
-
-
-
-
 
 void TObjEneMe1Gee::load_resources() {
     s32 i;
@@ -216,6 +208,7 @@ TObjEneMe1Gee::TObjEneMe1Gee(TObject *parent, TObjEneMe1Gee *leader, Vec *pos, u
 }
 #pragma push
 #pragma opt_loop_invariants off
+
 void TObjEneMe1Gee::init_state() {
     s32 i;
     this->init_position_vectors();
@@ -281,6 +274,7 @@ void TObjEneMe1Gee::init_state() {
     this->leader_id = NO_ENTITY_ID;
 }
 #pragma pop
+
 TObjEneMe1Gee::~TObjEneMe1Gee() {
     if (particle_emitter != NULL) {
         particle_emitter->queue_destruction();
@@ -342,6 +336,7 @@ void TObjEneMe1Gee::update_body_colliders() {
 }
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneMe1Gee::apply_parameters() {
     if ((s32) floor_to_float(this->parameters[0]) == 0) {
         this->set_in_fighter();
@@ -363,6 +358,7 @@ void TObjEneMe1Gee::apply_parameters() {
     }
 }
 #pragma pop
+
 void TObjEneMe1Gee::select_model() {
     this->model = me1_gee_resource_bundle->models->model;
     this->texlist = me1_gee_resource_bundle->models->texlist;
@@ -378,6 +374,7 @@ void TObjEneMe1Gee::calc_position(Vec *out) {
 CsnHit *TObjEneMe1Gee::move_xz_on_ground(const Vec *dest) {
     CsnHit *ground = TObjEneDD::move_xz_on_ground(dest);
     if (ground == NULL) {
+
         this->status_flags &= 0xFEFFFFFF;
     } else {
         this->status_flags |= 0x01000000;
@@ -621,6 +618,7 @@ void TObjEneMe1Gee::set_core_color(const NJS_ARGB *color) {
 }
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneMe1Gee::update_packed_color() {
     u8 g = (u32)(255.0f * this->core_color.g);
     u8 b = (u32)(0.8f * (255.0f * this->core_color.b));
@@ -629,6 +627,7 @@ void TObjEneMe1Gee::update_packed_color() {
     this->core_color_packed = (b << 24) | (g << 16) | (r << 8) | a;
 }
 #pragma pop
+
 void TObjEneMe1Gee::apply_model_color() {
     if (gee_node4_diffuse != NULL) {
         *gee_node4_diffuse = this->core_color_packed;
@@ -1070,6 +1069,7 @@ void TObjEneMe1Gee::state_formation(s32 msg) {
 #pragma push
 #pragma opt_common_subs off
 #pragma pool_data off
+
 void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
     Vec *dir = &this->work_point;
     switch (mode) {
@@ -1208,6 +1208,7 @@ void TObjEneMe1Gee::state_ranged_attack(s32 mode) {
         break;
     }
 }
+
 void TObjEneMe1Gee::state_melee_attack(s32 mode) {
     f32 dist;
 
@@ -1378,6 +1379,7 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
     }
 }
 #pragma pop
+
 void TObjEneMe1Gee::state_orbit(s32 mode) {
     Vec *dir = &this->work_point;
     switch (mode) {
@@ -1469,6 +1471,7 @@ void TObjEneMe1Gee::state_orbit(s32 mode) {
         break;
     }
 }
+
 void TObjEneMe1Gee::state_regroup(s32 mode) {
     switch (mode) {
     case 4:
@@ -1576,6 +1579,7 @@ void TObjEneMe1Gee::hurt_state(s32 mode) {
 }
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneMe1Gee::state_vanish(s32 mode) {
     switch (mode) {
     case 4:
@@ -1603,6 +1607,7 @@ void TObjEneMe1Gee::state_vanish(s32 mode) {
     }
 }
 #pragma pop
+
 void TObjEneMe1Gee::state_return_home(s32 mode) {
 
     switch (mode) {
@@ -1811,6 +1816,7 @@ void TObjEneMe1Gee::run_demo_task() { if (this->get_target_info() != 0) { this->
 #pragma push
 // pool_data off: render_demo reaches each debug string with its own lis/addi.
 #pragma pool_data off
+
 void TObjEneMe1Gee::render_demo() {
     if (this->get_target_info() != 0) {
         if ((s32) this->kind == 0) {

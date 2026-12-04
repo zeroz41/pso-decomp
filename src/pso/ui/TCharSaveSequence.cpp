@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/system/memory.h"
 #include "pso/system/AsyncFileRead.h"
@@ -417,8 +418,6 @@ void TCharSaveSequence::init_warps() {
 
 #pragma pop
 
-#pragma push
-
 
 typedef void (TCharSaveSequence::*Handler)();
 
@@ -491,4 +490,3 @@ void seed_character_select_serial_rng(s32 seed) {
     chr_select_serial_seeds[0] = seed;
 }
 
-#pragma pop

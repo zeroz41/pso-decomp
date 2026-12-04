@@ -14,54 +14,34 @@
 #include "pso/network/TLobby.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
 
-#pragma readonly_strings on
-
-
 const char *TBoss5GryphonLightningWing::name = "TBoss5GryphonLightningWing";
-
 
 #pragma opt_lifetimes off
 
-
-void TBoss5GryphonLightningWing::apply_lightning_effect() {
-    Vec pos;
-    TBoss5Gryphon *owner;
-
-    owner = TBoss5Gryphon::get_instance();
-    if (owner != NULL) {
-        this->get_end_position(&pos);
-        TBoss5Gryphon::apply_lightning_hit(owner, &pos, 10.0f);
-    }
+TBoss5GryphonLightningWing *TBoss5GryphonLightningWing::spawn_corner(TObject *parent, Vec *start, Vec *target,
+                                                                     s32 grow_frames, s32 hold_frames) {
+    Vec corner;
+    corner.x = target->x;
+    corner.y = start->y;
+    corner.z = target->z;
+    return spawn(parent, start, &corner, target, grow_frames, hold_frames);
 }
 
-void TBoss5GryphonLightningWing::render() {  }
-
-#pragma push
-#pragma opt_common_subs off
-void TBoss5GryphonLightningWing::run_task() {
-    Vec pos;
-    this->life_progress = (f32)this->age / (f32)this->life_frames;
-    if (this->life_progress > 1.0f) {
-        this->life_progress = 1.0f;
+TBoss5GryphonLightningWing *TBoss5GryphonLightningWing::spawn(TObject *parent, Vec *start, Vec *mid, Vec *target,
+                                                              s32 grow_frames, s32 hold_frames) {
+    Vec end;
+    CsnHit *hit;
+    VecCopy(&end, target);
+    hit = csnVecterUnder(&end, 0x16EF);
+    if (hit == NULL) {
+        end.y = gryphon_max_floor_height;
+    } else if (hit->contact->point.y > gryphon_max_floor_height) {
+        end.y = gryphon_max_floor_height;
+    } else {
+        end.y = hit->contact->point.y;
     }
-    this->grow_progress = (f32)this->age / (f32)this->grow_frames;
-    if (this->grow_progress > 1.0f) {
-        this->grow_progress = 1.0f;
-    }
-    this->update_endpoints();
-    this->apply_lightning_effect();
-    if (this->age == this->grow_frames) {
-        this->get_end_position(&pos);
-        play_sound_effect(0x40032516, &pos, 0, 0);
-    }
-    this->spawn_gryphon_lightning();
-    if (this->age >= this->life_frames) {
-        this->queue_destruction();
-    }
+    return new TBoss5GryphonLightningWing(parent, start, mid, &end, grow_frames, hold_frames);
 }
-#pragma pop
-
-TBoss5GryphonLightningWing::~TBoss5GryphonLightningWing() {}
 
 TBoss5GryphonLightningWing::TBoss5GryphonLightningWing(TObject *parent, Vec *start, Vec *mid, Vec *end,
                                                        s32 grow_frames, s32 hold_frames)
@@ -89,27 +69,43 @@ TBoss5GryphonLightningWing::TBoss5GryphonLightningWing(TObject *parent, Vec *sta
 #endif
 }
 
-TBoss5GryphonLightningWing *TBoss5GryphonLightningWing::spawn(TObject *parent, Vec *start, Vec *mid, Vec *target,
-                                                              s32 grow_frames, s32 hold_frames) {
-    Vec end;
-    CsnHit *hit;
-    VecCopy(&end, target);
-    hit = csnVecterUnder(&end, 0x16EF);
-    if (hit == NULL) {
-        end.y = gryphon_max_floor_height;
-    } else if (hit->contact->point.y > gryphon_max_floor_height) {
-        end.y = gryphon_max_floor_height;
-    } else {
-        end.y = hit->contact->point.y;
-    }
-    return new TBoss5GryphonLightningWing(parent, start, mid, &end, grow_frames, hold_frames);
-}
+TBoss5GryphonLightningWing::~TBoss5GryphonLightningWing() {}
 
-TBoss5GryphonLightningWing *TBoss5GryphonLightningWing::spawn_corner(TObject *parent, Vec *start, Vec *target,
-                                                                     s32 grow_frames, s32 hold_frames) {
-    Vec corner;
-    corner.x = target->x;
-    corner.y = start->y;
-    corner.z = target->z;
-    return spawn(parent, start, &corner, target, grow_frames, hold_frames);
+#pragma push
+#pragma opt_common_subs off
+
+void TBoss5GryphonLightningWing::run_task() {
+    Vec pos;
+    this->life_progress = (f32)this->age / (f32)this->life_frames;
+    if (this->life_progress > 1.0f) {
+        this->life_progress = 1.0f;
+    }
+    this->grow_progress = (f32)this->age / (f32)this->grow_frames;
+    if (this->grow_progress > 1.0f) {
+        this->grow_progress = 1.0f;
+    }
+    this->update_endpoints();
+    this->apply_lightning_effect();
+    if (this->age == this->grow_frames) {
+        this->get_end_position(&pos);
+        play_sound_effect(0x40032516, &pos, 0, 0);
+    }
+    this->spawn_gryphon_lightning();
+    if (this->age >= this->life_frames) {
+        this->queue_destruction();
+    }
+}
+#pragma pop
+
+void TBoss5GryphonLightningWing::render() {  }
+
+void TBoss5GryphonLightningWing::apply_lightning_effect() {
+    Vec pos;
+    TBoss5Gryphon *owner;
+
+    owner = TBoss5Gryphon::get_instance();
+    if (owner != NULL) {
+        this->get_end_position(&pos);
+        TBoss5Gryphon::apply_lightning_hit(owner, &pos, 10.0f);
+    }
 }

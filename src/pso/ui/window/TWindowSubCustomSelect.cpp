@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/ui/window/WindowScrollBar.h"
 #include "pso/ui/window/TWindowSubCustomEquip.h"
@@ -23,7 +24,6 @@
 #include "pso/ui/window/HeadingEntry.h"
 #include "fused.h"
 
-#pragma readonly_strings on
 
 
 SubCustomSelectWindowLayout window_sub_custom_select_layout_entries = {

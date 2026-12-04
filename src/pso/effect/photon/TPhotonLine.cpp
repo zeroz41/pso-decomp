@@ -22,9 +22,29 @@ CollisionBody photon_line_collision_body_part[1] = {
     { { 0.0f, 0.0f, 0.0f }, 30.0f, 30.0f, 1, 0x8007, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
 
-void TPhotonLine::render() {
-    begin_effect_render();
-    end_effect_render();
+TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id) : TObjChara(parent) {
+    s32 i;
+
+    m_name = class_name;
+    VecCopy(&home_position, VecCopy(&position, &params->pos));
+    VecCopy(&vel, &params->dir);
+    vel.x *= params->speed;
+    vel.y *= params->speed;
+    vel.z *= params->speed;
+    power = params->power;
+    owner = find_entity_by_id(owner_id);
+    init_collision_body_parts(this, photon_line_collision_body_part, 1);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    for (i = 0; i < ARRAY_COUNT(hit_ids); i++) {
+        hit_ids[i] = NO_ENTITY_ID;
+    }
+    hit_count = 0;
+}
+
+TPhotonLine::~TPhotonLine() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
 }
 
 void TPhotonLine::run_task() {
@@ -69,27 +89,7 @@ void TPhotonLine::run_task() {
     position.z += vel.z;
 }
 
-TPhotonLine::~TPhotonLine() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-TPhotonLine::TPhotonLine(PhotonLineParams *params, TObject *parent, u16 owner_id) : TObjChara(parent) {
-    s32 i;
-
-    m_name = class_name;
-    VecCopy(&home_position, VecCopy(&position, &params->pos));
-    VecCopy(&vel, &params->dir);
-    vel.x *= params->speed;
-    vel.y *= params->speed;
-    vel.z *= params->speed;
-    power = params->power;
-    owner = find_entity_by_id(owner_id);
-    init_collision_body_parts(this, photon_line_collision_body_part, 1);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    for (i = 0; i < ARRAY_COUNT(hit_ids); i++) {
-        hit_ids[i] = NO_ENTITY_ID;
-    }
-    hit_count = 0;
+void TPhotonLine::render() {
+    begin_effect_render();
+    end_effect_render();
 }

@@ -110,8 +110,6 @@
 
 extern "C" {
 void reload_lobby_floor_stub(void);
-}
-extern "C" {
 void online_lobby_frame_stub(void);
 }
 
@@ -185,453 +183,40 @@ s16 lobby_floor_reload_pending;
 int new_game_setup_flags;
 s32 online_lobby_scene_handle;
 s32 online_lobby_frame_counter;
-void TLobby::set_flag_and_update() { new_game_setup_flags = (new_game_setup_flags | 0x1); set_floor_transition_ready(&floor_transition_state); }
 
-void init_chr_select() { clear_controller_reset_request(); TLobby::send_logout(); TAdSinglePlyChrSelectGC::init(); set_queued_main_phase(MAIN_PHASE_TIME_SET); request_main_phase(MAIN_PHASE_CHAR_SELECT); }
-void reset_to_chr_select() { reset_controller_input_state(); TLobby::send_logout(); TLobby::free_objects(); clear_keyboard_input_flag(); TLobby::clear_counter(); TAdSinglePlyChrSelectGC::init(); set_queued_main_phase(MAIN_PHASE_TIME_SET); request_main_phase(MAIN_PHASE_CHAR_SELECT); }
-void online_lobby_frame_stub(void) {  }
+void TAdDialingSelectGC::render() {}
 
-void start_udp_test_game() {
-    lobby_udp_test_game_entries[0].bswap_udp_test_header();
-    lobby_udp_test_game_entries[1].bswap_udp_test_header();
-    TPlyJoinGame msg;
-    memset(&msg, 0, sizeof(msg));
-    msg.client_id = local_client_id;
-    msg.leader_id = designated_client_id;
-    msg.disable_udp = 0;
-    msg.lobby_data[0].tag.m_tag2 = 1;
-    msg.lobby_data[0].tag.m_guildcard_number = 0x013158B7;
-    msg.lobby_data[0].ip_addr = lobby_udp_test_game_entries[0].ip_addr;
-    msg.lobby_data[0].client_id = 0;
-    strcpy(msg.lobby_data[0].name, "UDPTEST-1");
-    msg.lobby_data[1].tag.m_tag2 = 1;
-    msg.lobby_data[1].tag.m_guildcard_number = 0x013158B8;
-    msg.lobby_data[1].ip_addr = lobby_udp_test_game_entries[1].ip_addr;
-    msg.lobby_data[1].client_id = 1;
-    strcpy(msg.lobby_data[1].name, "UDPTEST-2");
-    TLobby::handle_game_join(msg);
-    game_protocol_instance->delete_children();
-    TLobby::open_udp_socket_for_player(1 - local_client_id);
-}
-
-TPlyJoinGame::TPlyJoinGame() {}
-
-void UdpTestGameEntry::bswap_udp_test_header() {
-    u8 *bytes = (u8 *)&address;
-    ip_addr = bytes[0] + (bytes[1] << 8) + (bytes[2] << 16) + (bytes[3] << 24);
-    bswap_32(&ip_addr);
-}
-
-int online_lobby_check_stub(void) { return 0; }
-void reload_lobby_floor_stub(void) {  }
-
-void reload_lobby_floor_scene(void) {
-    TObject holder(NULL);
-    TLobby::clear_counters();
-    TLobby::reset_state_flags();
-    TObjPlayer::send_local_player_invisible();
-    stop_audio_streams();
-    process_pending_resources();
-    reset_controller_input_state();
-    TLobby::send_game_character();
-    render_tick();
-    render_tick();
-    leader_selection.find_leader_section_id(designated_client_id);
-    TLobby::free_objects();
-    main_task.delete_layer_children();
-    main_task.resume_layers();
-    promote_area_floor(&floor_transition_state);
-    TLobby::reset_counter();
-    reset_reload_story_select();
-    free_area_event_sets();
-    clear_floor_population();
-    TKeyBoardControl::update();
-    create_map_csn_ctrl();
-    create_quad_sprites();
-    TLoadCtrl::start_loading(2);
-    load_floor_object_set(15);
-    initialize_floor_transition(&floor_transition_state, 15, TLobby::lobby_number);
-    floor_transition_state.set_next_floor_index(0);
-    set_current_floor_area(15);
-    TScene::set_scene(TLobby::lobby_number);
-    load_area_scene_and_init(&floor_transition_state);
-    load_battle_param_entry();
-    TLoadCtrl::cleanup_scene();
-    main_task.begin_frame();
-    main_task.run_task();
-    main_task.render_screen_overlay();
-    load_quest_story_flags(0);
-    reload_lobby_floor_stub();
-    TLobby::process_deferred_player_setup();
-    TLobby::install_game_join_handlers();
-    TObjPlayer::send_local_player_visible();
-    TLobby::send_room_change(TLobby::lobby_number);
-    init_jungle_key_slots();
-    lobby_floor_reload_pending = 0;
-}
-
-void send_and_handle() { blocking_vsync(); }
-
-void blocking_vsync() {
-    TLoadCtrl::set_poll_input(0);
-    begin_gx_frame();
-    if ((s32) blocking_vsync_render_only != 0) {
-        main_task.begin_frame();
-        main_task.run_tl_camera_tasks();
-        main_task.render();
-        main_task.render_screen_overlay();
-        ::debug_print("BlockingVsync");
-        render_tick();
-    } else {
-        update_controller_input();
-        update_keyboard_input_frame();
-        main_task.begin_frame();
-        main_task.run_task();
-        main_task.render();
-        main_task.render_screen_overlay();
-        process_async_file_reads();
-        update_sound_request_slots();
-        TAdSinglePlyChrSelectGC::run_save_load_sequence();
-        noop();
-    }
-    TLoadCtrl::set_poll_input(1);
-    render_tick();
-}
-
-void reload_floor_scene() {
-    s32 i;
-    TObjPlayer *p;
-    s32 j;
-    TLobby::reset_state_flags();
-    TObjPlayer::send_local_player_invisible();
-    stop_audio_streams();
-    update_lobby_subsystems();
-    TObject holder(NULL);
-    process_pending_resources();
-    reset_controller_input_state();
-    render_tick();
-    render_tick();
-    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
-        p = get_player_by_client_id(i);
-        if (p != NULL) {
-            p->set_parent(&holder);
-        }
-    }
-    main_task.delete_layer_children();
-    TKeyBoardControl::update();
-    create_map_csn_ctrl();
-    create_quad_sprites();
-    TLoadCtrl::poll_default();
-    load_floor_scene();
-    init_area_lights();
-    depart_floor_population();
-    clear_floor_population();
-    load_floor_object_set(15);
-    arrive_floor_population();
-    TLobby::create_tasks();
-    TLoadCtrl::cleanup_scene();
-    main_task.begin_frame();
-    main_task.run_task();
-    main_task.render_screen_overlay();
-    for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
-        p = get_player_by_client_id(j);
-        if (p != NULL) {
-            p->set_parent(tl_03);
-            p->reset_motion_fields();
-        }
-    }
-    TLobby::process_deferred_player_setup();
-    TObjPlayer::send_local_player_visible();
-    TObjBgmColCtrl::create_controller();
-}
-
-void TLobby::free_objects() {
-    TRaderMapCore::free_map_data();
-    clear_switch_table();
-    TTecLuker::apply_all_players();
-    reset_floor_items();
-    delete_npc_players();
-    if (quest_mission_manager != NULL) {
-        quest_mission_manager->queue_destruction();
-    }
-    clear_enabled_main_warps();
-    THunterGuildSeqOffline::reset_quest_result_callbacks();
-    TLobby::clear_counter();
-    TLobby::reset_door_state();
-    TObjDoor::reset_instance();
-    TLobby::set_cleanup_flag();
-    TLobby::reset_quest_counter();
-    clear_ult_map();
-}
-
-void start_quest_mission(void) {
-    s32 i;
-    s32 j;
-    TQuestThread *q;
-    TObjPlayer *p;
-    TObject holder(NULL);
-    TLobby::reset_state_flags();
-    TObjPlayer::send_local_player_invisible();
-    stop_audio_streams();
-    update_lobby_subsystems();
-    process_pending_resources();
-    reset_controller_input_state();
-    render_tick();
-    render_tick();
-    leader_selection.find_leader_section_id(designated_client_id);
-    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
-        p = get_player_by_client_id(i);
-        if (p != NULL) {
-            p->set_parent(&holder);
-        }
-    }
-    main_task.delete_layer_children();
-    promote_area_floor(&floor_transition_state);
-    save_story_select();
-    select_episode(EPISODE_1);
-    TKeyBoardControl::update();
-    TLobby::free_objects();
-    free_area_event_sets();
-    clear_floor_population();
-    TQuestThread::clear_all_floor_handlers();
-    create_map_csn_ctrl();
-    create_quad_sprites();
-    TLoadCtrl::start_loading(1);
-    TQuestThread::create_by_mode();
-    clear_quest_floor_designations();
-    if (quest_mission_manager != NULL) {
-        q = new TQuestThread(quest_mission_manager, 0);
-        q->run_task();
-    }
-    setup_quest_list();
-    set_enemy_mode_flag();
-    TQuestListOnline::ensure_online_quests_loaded();
-    load_area_scene_and_init(&floor_transition_state);
-    unlock_main_warp_destination(get_current_floor());
-    TLoadCtrl::cleanup_scene();
-    main_task.begin_frame();
-    main_task.run_task();
-    main_task.render_screen_overlay();
-    for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
-        p = get_player_by_client_id(j);
-        if (p != NULL) {
-            p->set_parent(tl_03);
-            p->reset_motion_fields();
-        }
-    }
-    TLobby::process_deferred_player_setup();
-    TObjPlayer::send_local_player_visible();
-    TQuestThread::create_for_floor();
-}
-
-void change_floor_reload_area(void) {
-    s32 i;
-    s32 j;
-    s32 r;
-    void *q;
-    TObjPlayer *p;
-    TObject holder(NULL);
-    TLobby::reset_state_flags();
-    TObjPlayer::send_local_player_invisible();
-    stop_audio_streams();
-    process_pending_resources();
-    reset_controller_input_state();
-    render_tick();
-    render_tick();
-    leader_selection.find_leader_section_id(designated_client_id);
-    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
-        p = get_player_by_client_id(i);
-        if (p != NULL) {
-            p->set_parent(&holder);
-        }
-    }
-    main_task.delete_layer_children();
-    promote_area_floor(&floor_transition_state);
-    floor_transition_state.clear_ready_flag_unless_locked();
-    TKeyBoardControl::update();
-    create_map_csn_ctrl();
-    create_quad_sprites();
-    TLoadCtrl::start_loading(2);
-    if (new_game_setup_flags & 1) {
-        new_game_setup_flags &= ~1;
-        reset_enemy_and_object_ids();
-        select_game_player_actions();
-        copy_game_variations(game_variations[0], 128);
-        apply_phase_keyboard_mode();
-        run_load_callback_table(lobby_area_reload_callbacks, sizeof(lobby_area_reload_callbacks));
-        reset_item_id_counters();
-        reset_floor_items();
-    }
-    r = load_area_scene_and_init(&floor_transition_state);
-    unlock_main_warp_destination(get_current_floor());
-    TLoadCtrl::cleanup_scene();
-    main_task.begin_frame();
-    main_task.run_task();
-    main_task.render_screen_overlay();
-    for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
-        p = get_player_by_client_id(j);
-        if (p != NULL) {
-            p->set_parent(tl_03);
-            p->reset_motion_fields();
-        }
-    }
-    if (r != 0) {
-        reload_lobby_floor_stub();
-    }
-    TObjPlayer::send_local_player_visible();
-    TLobby::process_deferred_player_setup();
-    TQuestThread::create_for_floor();
-    if (r != 0) {
-        TAdSinglePlyChrSelectGC::load_character_from_card(0);
-    }
-    if (quest_area_manager != NULL) {
-        new TQuestThread(quest_area_manager, 0);
-    }
-    if (is_area_transfer_pending()) {
-        reset_keyboard_state();
-        TLobby::clear_callback_and_reset_keyboard();
-    }
-    TLobby::clear_callback_and_reset_keyboard();
-}
-
-void cleanup_online_lobby_scene(void) {
-    s32 i;
-    stop_audio_streams();
-    update_lobby_subsystems();
-    TLobby::send_logout();
-    TLobby::free_objects();
-    main_task.delete_layer_children();
-    main_task.resume_layers();
-    (tl_su)->delete_children();
-    PPCSync();
-    i = 0;
-    do {
-        render_tick();
-        i += 1;
-    } while (i < 30);
-    cleanup();
-    if (online_lobby_scene_handle == 0) {
-        run_area_scene_cleanup(&floor_transition_state);
-    }
-    free_single_player_chr_select();
-    release_lobby_player_actions();
-    call_funcs_reverse(lobby_area_reload_callbacks, sizeof(lobby_area_reload_callbacks));
-    call_funcs_reverse(online_lobby_scene_callback_table, sizeof(online_lobby_scene_callback_table));
-    local_client_id = 0;
-    lobby_state_flags = 0;
-    clear_resource_load_tasks();
-    TKeyBoardControl::update();
-    render_tick();
-}
-
-void run_lobby_frame() {
-    s32 frame_count;
-    begin_gx_frame();
-    update_controller_input();
-    update_keyboard_input_frame();
-    main_task.begin_frame();
-    main_task.run_task();
-    main_task.render_shadows();
-    main_task.render();
-    main_task.render_screen_overlay();
-    process_async_file_reads();
-    update_sound_request_slots();
-    TAdSinglePlyChrSelectGC::run_save_load_sequence();
-    noop();
-    take_snapshot();
-    if ((TLobby::connection_lost == 0) && (poll_memcard_result((int) ((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
-        if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
-            online_lobby_frame_counter = 0;
-        } else {
-            frame_count = online_lobby_frame_counter + 1;
-            online_lobby_frame_counter = frame_count;
-            if (frame_count > 12) {
-                TLobby::disconnect_protocol();
-            }
-        }
-    }
-    update_periodic_tick();
-    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32) TLobby::idle_timeout_active == 1)) {
-        reset_to_chr_select();
-    }
-    if (is_ready() != 0) {
-        TLobby::send_logout();
-        request_main_phase(MAIN_PHASE_RESET);
-    }
-    if (get_key_state() != 0) {
-        change_floor_reload_area();
-        clear_keyboard_key_state();
-    }
-    if (is_keyboard_active()) {
-        reload_floor_scene();
-        deactivate_keyboard();
-    }
-    if (get_input() != 0) {
-        reload_lobby_floor_scene();
-        clear_keyboard_input_flag();
-    }
-    render_tick();
-}
-
-void run_main_frame() {
-    s32 frame_count;
-    begin_gx_frame();
-    update_controller_input();
-    update_keyboard_input_frame();
-    main_task.begin_frame();
-    main_task.run_task();
-    main_task.render_shadows();
-    main_task.render();
-    main_task.render_screen_overlay();
-    process_async_file_reads();
-    update_sound_request_slots();
-    TAdSinglePlyChrSelectGC::run_save_load_sequence();
-    noop();
-    take_snapshot();
-    run_challenge_frame();
-    if ((TLobby::connection_lost == 0) && (poll_memcard_result((int) ((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
-        if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
-            online_lobby_frame_counter = 0;
-        } else {
-            frame_count = online_lobby_frame_counter + 1;
-            online_lobby_frame_counter = frame_count;
-            if (frame_count > 12) {
-                TLobby::disconnect_protocol();
-            }
-        }
-    }
-    update_periodic_tick();
-    if (get_input() != 0) {
-        start_quest_mission();
-        clear_keyboard_input_flag();
-    }
-    if (get_key_state() != 0) {
-        change_floor_reload_area();
-        clear_keyboard_key_state();
-    }
-    if (is_keyboard_active()) {
-        reload_floor_scene();
-        deactivate_keyboard();
-    }
-    if (lobby_floor_reload_pending == 1) {
-        reload_lobby_floor_scene();
-    }
-    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32) TLobby::idle_timeout_active == 1)) {
-        init_chr_select();
-    }
-    if (is_ready() != 0) {
-        TLobby::send_logout();
-        request_main_phase(MAIN_PHASE_RESET);
-    }
-    render_tick();
-}
-
-void update_camera_state() {
-    if (is_quest_active()) {
-        run_lobby_frame();
+void TAdDialingSelectGC::update_dial_image() {
+    switch (this->selection) {
+    case 0:
+        select_dial_image(1, 0);
+        return;
+    case 1:
+        select_dial_image(0, 0);
+        return;
+    case 2:
+        select_dial_image(1, 1);
+        return;
+    case 3:
+        select_dial_image(0, 1);
+    case 4:
         return;
     }
-    run_main_frame();
+}
+
+TAdDialingGC *TAdDialingGC::get_instance(void) {
+    return TAdDialingGC::instance;
+}
+
+void select_game_player_actions(void) { player_action_provider_selector = 1; }
+void TLobby::reset_counter() { challenge_task_created = 0; }
+void FloorTransition::set_next_floor_index(s32 floor) { next_floor = floor; }
+void set_floor_transition_ready(FloorTransition *transition) { transition->state_flags |= 1; }
+
+void update_periodic_tick() {
+    if ((lobby_state_flags & 1) && ((actor_frame_tick % 900) == 0) && (TLobby::protocol_instance != NULL)) {
+        TLobby::protocol_instance->send_keepalive();
+    }
 }
 
 void run_online_lobby_scene(void) {
@@ -722,37 +307,454 @@ void run_online_lobby_scene(void) {
     render_tick();
 }
 
-void update_periodic_tick() {
-    if ((lobby_state_flags & 1) && ((actor_frame_tick % 900) == 0) && (TLobby::protocol_instance != NULL)) {
-        TLobby::protocol_instance->send_keepalive();
-    }
-}
-void set_floor_transition_ready(FloorTransition *transition) { transition->state_flags |= 1; }
-void FloorTransition::set_next_floor_index(s32 floor) { next_floor = floor; }
-void TLobby::reset_counter() { challenge_task_created = 0; }
+void run_lobby_frame();
 
-void select_game_player_actions(void) { player_action_provider_selector = 1; }
+void run_main_frame();
 
-TAdDialingGC *TAdDialingGC::get_instance(void) {
-    return TAdDialingGC::instance;
-}
-
-void TAdDialingSelectGC::update_dial_image() {
-    switch (this->selection) {
-    case 0:
-        select_dial_image(1, 0);
-        return;
-    case 1:
-        select_dial_image(0, 0);
-        return;
-    case 2:
-        select_dial_image(1, 1);
-        return;
-    case 3:
-        select_dial_image(0, 1);
-    case 4:
+void update_camera_state() {
+    if (is_quest_active()) {
+        run_lobby_frame();
         return;
     }
+    run_main_frame();
 }
 
-void TAdDialingSelectGC::render() {}
+void run_main_frame() {
+    s32 frame_count;
+    begin_gx_frame();
+    update_controller_input();
+    update_keyboard_input_frame();
+    main_task.begin_frame();
+    main_task.run_task();
+    main_task.render_shadows();
+    main_task.render();
+    main_task.render_screen_overlay();
+    process_async_file_reads();
+    update_sound_request_slots();
+    TAdSinglePlyChrSelectGC::run_save_load_sequence();
+    noop();
+    take_snapshot();
+    run_challenge_frame();
+    if ((TLobby::connection_lost == 0) && (poll_memcard_result((int) ((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
+        if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
+            online_lobby_frame_counter = 0;
+        } else {
+            frame_count = online_lobby_frame_counter + 1;
+            online_lobby_frame_counter = frame_count;
+            if (frame_count > 12) {
+                TLobby::disconnect_protocol();
+            }
+        }
+    }
+    update_periodic_tick();
+    if (get_input() != 0) {
+        start_quest_mission();
+        clear_keyboard_input_flag();
+    }
+    if (get_key_state() != 0) {
+        change_floor_reload_area();
+        clear_keyboard_key_state();
+    }
+    if (is_keyboard_active()) {
+        reload_floor_scene();
+        deactivate_keyboard();
+    }
+    if (lobby_floor_reload_pending == 1) {
+        reload_lobby_floor_scene();
+    }
+    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32) TLobby::idle_timeout_active == 1)) {
+        init_chr_select();
+    }
+    if (is_ready() != 0) {
+        TLobby::send_logout();
+        request_main_phase(MAIN_PHASE_RESET);
+    }
+    render_tick();
+}
+
+void run_lobby_frame() {
+    s32 frame_count;
+    begin_gx_frame();
+    update_controller_input();
+    update_keyboard_input_frame();
+    main_task.begin_frame();
+    main_task.run_task();
+    main_task.render_shadows();
+    main_task.render();
+    main_task.render_screen_overlay();
+    process_async_file_reads();
+    update_sound_request_slots();
+    TAdSinglePlyChrSelectGC::run_save_load_sequence();
+    noop();
+    take_snapshot();
+    if ((TLobby::connection_lost == 0) && (poll_memcard_result((int) ((s8)TAdSinglePlyChrSelectGC::get_chr_select_state())) != -1)) {
+        if (TAdPlayerLoadGC::probe_card_slot((s8)TAdSinglePlyChrSelectGC::get_chr_select_state()) != 0) {
+            online_lobby_frame_counter = 0;
+        } else {
+            frame_count = online_lobby_frame_counter + 1;
+            online_lobby_frame_counter = frame_count;
+            if (frame_count > 12) {
+                TLobby::disconnect_protocol();
+            }
+        }
+    }
+    update_periodic_tick();
+    if ((static_cast<s8>(poll_reset_request()) != 0) || ((s32) TLobby::idle_timeout_active == 1)) {
+        reset_to_chr_select();
+    }
+    if (is_ready() != 0) {
+        TLobby::send_logout();
+        request_main_phase(MAIN_PHASE_RESET);
+    }
+    if (get_key_state() != 0) {
+        change_floor_reload_area();
+        clear_keyboard_key_state();
+    }
+    if (is_keyboard_active()) {
+        reload_floor_scene();
+        deactivate_keyboard();
+    }
+    if (get_input() != 0) {
+        reload_lobby_floor_scene();
+        clear_keyboard_input_flag();
+    }
+    render_tick();
+}
+
+void cleanup_online_lobby_scene(void) {
+    s32 i;
+    stop_audio_streams();
+    update_lobby_subsystems();
+    TLobby::send_logout();
+    TLobby::free_objects();
+    main_task.delete_layer_children();
+    main_task.resume_layers();
+    (tl_su)->delete_children();
+    PPCSync();
+    i = 0;
+    do {
+        render_tick();
+        i += 1;
+    } while (i < 30);
+    cleanup();
+    if (online_lobby_scene_handle == 0) {
+        run_area_scene_cleanup(&floor_transition_state);
+    }
+    free_single_player_chr_select();
+    release_lobby_player_actions();
+    call_funcs_reverse(lobby_area_reload_callbacks, sizeof(lobby_area_reload_callbacks));
+    call_funcs_reverse(online_lobby_scene_callback_table, sizeof(online_lobby_scene_callback_table));
+    local_client_id = 0;
+    lobby_state_flags = 0;
+    clear_resource_load_tasks();
+    TKeyBoardControl::update();
+    render_tick();
+}
+
+void change_floor_reload_area(void) {
+    s32 i;
+    s32 j;
+    s32 r;
+    void *q;
+    TObjPlayer *p;
+    TObject holder(NULL);
+    TLobby::reset_state_flags();
+    TObjPlayer::send_local_player_invisible();
+    stop_audio_streams();
+    process_pending_resources();
+    reset_controller_input_state();
+    render_tick();
+    render_tick();
+    leader_selection.find_leader_section_id(designated_client_id);
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
+        p = get_player_by_client_id(i);
+        if (p != NULL) {
+            p->set_parent(&holder);
+        }
+    }
+    main_task.delete_layer_children();
+    promote_area_floor(&floor_transition_state);
+    floor_transition_state.clear_ready_flag_unless_locked();
+    TKeyBoardControl::update();
+    create_map_csn_ctrl();
+    create_quad_sprites();
+    TLoadCtrl::start_loading(2);
+    if (new_game_setup_flags & 1) {
+        new_game_setup_flags &= ~1;
+        reset_enemy_and_object_ids();
+        select_game_player_actions();
+        copy_game_variations(game_variations[0], 128);
+        apply_phase_keyboard_mode();
+        run_load_callback_table(lobby_area_reload_callbacks, sizeof(lobby_area_reload_callbacks));
+        reset_item_id_counters();
+        reset_floor_items();
+    }
+    r = load_area_scene_and_init(&floor_transition_state);
+    unlock_main_warp_destination(get_current_floor());
+    TLoadCtrl::cleanup_scene();
+    main_task.begin_frame();
+    main_task.run_task();
+    main_task.render_screen_overlay();
+    for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
+        p = get_player_by_client_id(j);
+        if (p != NULL) {
+            p->set_parent(tl_03);
+            p->reset_motion_fields();
+        }
+    }
+    if (r != 0) {
+        reload_lobby_floor_stub();
+    }
+    TObjPlayer::send_local_player_visible();
+    TLobby::process_deferred_player_setup();
+    TQuestThread::create_for_floor();
+    if (r != 0) {
+        TAdSinglePlyChrSelectGC::load_character_from_card(0);
+    }
+    if (quest_area_manager != NULL) {
+        new TQuestThread(quest_area_manager, 0);
+    }
+    if (is_area_transfer_pending()) {
+        reset_keyboard_state();
+        TLobby::clear_callback_and_reset_keyboard();
+    }
+    TLobby::clear_callback_and_reset_keyboard();
+}
+
+void start_quest_mission(void) {
+    s32 i;
+    s32 j;
+    TQuestThread *q;
+    TObjPlayer *p;
+    TObject holder(NULL);
+    TLobby::reset_state_flags();
+    TObjPlayer::send_local_player_invisible();
+    stop_audio_streams();
+    update_lobby_subsystems();
+    process_pending_resources();
+    reset_controller_input_state();
+    render_tick();
+    render_tick();
+    leader_selection.find_leader_section_id(designated_client_id);
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
+        p = get_player_by_client_id(i);
+        if (p != NULL) {
+            p->set_parent(&holder);
+        }
+    }
+    main_task.delete_layer_children();
+    promote_area_floor(&floor_transition_state);
+    save_story_select();
+    select_episode(EPISODE_1);
+    TKeyBoardControl::update();
+    TLobby::free_objects();
+    free_area_event_sets();
+    clear_floor_population();
+    TQuestThread::clear_all_floor_handlers();
+    create_map_csn_ctrl();
+    create_quad_sprites();
+    TLoadCtrl::start_loading(1);
+    TQuestThread::create_by_mode();
+    clear_quest_floor_designations();
+    if (quest_mission_manager != NULL) {
+        q = new TQuestThread(quest_mission_manager, 0);
+        q->run_task();
+    }
+    setup_quest_list();
+    set_enemy_mode_flag();
+    TQuestListOnline::ensure_online_quests_loaded();
+    load_area_scene_and_init(&floor_transition_state);
+    unlock_main_warp_destination(get_current_floor());
+    TLoadCtrl::cleanup_scene();
+    main_task.begin_frame();
+    main_task.run_task();
+    main_task.render_screen_overlay();
+    for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
+        p = get_player_by_client_id(j);
+        if (p != NULL) {
+            p->set_parent(tl_03);
+            p->reset_motion_fields();
+        }
+    }
+    TLobby::process_deferred_player_setup();
+    TObjPlayer::send_local_player_visible();
+    TQuestThread::create_for_floor();
+}
+
+void TLobby::free_objects() {
+    TRaderMapCore::free_map_data();
+    clear_switch_table();
+    TTecLuker::apply_all_players();
+    reset_floor_items();
+    delete_npc_players();
+    if (quest_mission_manager != NULL) {
+        quest_mission_manager->queue_destruction();
+    }
+    clear_enabled_main_warps();
+    THunterGuildSeqOffline::reset_quest_result_callbacks();
+    TLobby::clear_counter();
+    TLobby::reset_door_state();
+    TObjDoor::reset_instance();
+    TLobby::set_cleanup_flag();
+    TLobby::reset_quest_counter();
+    clear_ult_map();
+}
+
+void reload_floor_scene() {
+    s32 i;
+    TObjPlayer *p;
+    s32 j;
+    TLobby::reset_state_flags();
+    TObjPlayer::send_local_player_invisible();
+    stop_audio_streams();
+    update_lobby_subsystems();
+    TObject holder(NULL);
+    process_pending_resources();
+    reset_controller_input_state();
+    render_tick();
+    render_tick();
+    for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
+        p = get_player_by_client_id(i);
+        if (p != NULL) {
+            p->set_parent(&holder);
+        }
+    }
+    main_task.delete_layer_children();
+    TKeyBoardControl::update();
+    create_map_csn_ctrl();
+    create_quad_sprites();
+    TLoadCtrl::poll_default();
+    load_floor_scene();
+    init_area_lights();
+    depart_floor_population();
+    clear_floor_population();
+    load_floor_object_set(15);
+    arrive_floor_population();
+    TLobby::create_tasks();
+    TLoadCtrl::cleanup_scene();
+    main_task.begin_frame();
+    main_task.run_task();
+    main_task.render_screen_overlay();
+    for (j = 0; j < CLIENT_SLOT_COUNT; j++) {
+        p = get_player_by_client_id(j);
+        if (p != NULL) {
+            p->set_parent(tl_03);
+            p->reset_motion_fields();
+        }
+    }
+    TLobby::process_deferred_player_setup();
+    TObjPlayer::send_local_player_visible();
+    TObjBgmColCtrl::create_controller();
+}
+
+void blocking_vsync() {
+    TLoadCtrl::set_poll_input(0);
+    begin_gx_frame();
+    if ((s32) blocking_vsync_render_only != 0) {
+        main_task.begin_frame();
+        main_task.run_tl_camera_tasks();
+        main_task.render();
+        main_task.render_screen_overlay();
+        ::debug_print("BlockingVsync");
+        render_tick();
+    } else {
+        update_controller_input();
+        update_keyboard_input_frame();
+        main_task.begin_frame();
+        main_task.run_task();
+        main_task.render();
+        main_task.render_screen_overlay();
+        process_async_file_reads();
+        update_sound_request_slots();
+        TAdSinglePlyChrSelectGC::run_save_load_sequence();
+        noop();
+    }
+    TLoadCtrl::set_poll_input(1);
+    render_tick();
+}
+
+void send_and_handle() { blocking_vsync(); }
+
+void reload_lobby_floor_scene(void) {
+    TObject holder(NULL);
+    TLobby::clear_counters();
+    TLobby::reset_state_flags();
+    TObjPlayer::send_local_player_invisible();
+    stop_audio_streams();
+    process_pending_resources();
+    reset_controller_input_state();
+    TLobby::send_game_character();
+    render_tick();
+    render_tick();
+    leader_selection.find_leader_section_id(designated_client_id);
+    TLobby::free_objects();
+    main_task.delete_layer_children();
+    main_task.resume_layers();
+    promote_area_floor(&floor_transition_state);
+    TLobby::reset_counter();
+    reset_reload_story_select();
+    free_area_event_sets();
+    clear_floor_population();
+    TKeyBoardControl::update();
+    create_map_csn_ctrl();
+    create_quad_sprites();
+    TLoadCtrl::start_loading(2);
+    load_floor_object_set(15);
+    initialize_floor_transition(&floor_transition_state, 15, TLobby::lobby_number);
+    floor_transition_state.set_next_floor_index(0);
+    set_current_floor_area(15);
+    TScene::set_scene(TLobby::lobby_number);
+    load_area_scene_and_init(&floor_transition_state);
+    load_battle_param_entry();
+    TLoadCtrl::cleanup_scene();
+    main_task.begin_frame();
+    main_task.run_task();
+    main_task.render_screen_overlay();
+    load_quest_story_flags(0);
+    reload_lobby_floor_stub();
+    TLobby::process_deferred_player_setup();
+    TLobby::install_game_join_handlers();
+    TObjPlayer::send_local_player_visible();
+    TLobby::send_room_change(TLobby::lobby_number);
+    init_jungle_key_slots();
+    lobby_floor_reload_pending = 0;
+}
+void reload_lobby_floor_stub(void) {  }
+
+int online_lobby_check_stub(void) { return 0; }
+
+void UdpTestGameEntry::bswap_udp_test_header() {
+    u8 *bytes = (u8 *)&address;
+    ip_addr = bytes[0] + (bytes[1] << 8) + (bytes[2] << 16) + (bytes[3] << 24);
+    bswap_32(&ip_addr);
+}
+
+TPlyJoinGame::TPlyJoinGame() {}
+
+void start_udp_test_game() {
+    lobby_udp_test_game_entries[0].bswap_udp_test_header();
+    lobby_udp_test_game_entries[1].bswap_udp_test_header();
+    TPlyJoinGame msg;
+    memset(&msg, 0, sizeof(msg));
+    msg.client_id = local_client_id;
+    msg.leader_id = designated_client_id;
+    msg.disable_udp = 0;
+    msg.lobby_data[0].tag.m_tag2 = 1;
+    msg.lobby_data[0].tag.m_guildcard_number = 0x013158B7;
+    msg.lobby_data[0].ip_addr = lobby_udp_test_game_entries[0].ip_addr;
+    msg.lobby_data[0].client_id = 0;
+    strcpy(msg.lobby_data[0].name, "UDPTEST-1");
+    msg.lobby_data[1].tag.m_tag2 = 1;
+    msg.lobby_data[1].tag.m_guildcard_number = 0x013158B8;
+    msg.lobby_data[1].ip_addr = lobby_udp_test_game_entries[1].ip_addr;
+    msg.lobby_data[1].client_id = 1;
+    strcpy(msg.lobby_data[1].name, "UDPTEST-2");
+    TLobby::handle_game_join(msg);
+    game_protocol_instance->delete_children();
+    TLobby::open_udp_socket_for_player(1 - local_client_id);
+}
+void online_lobby_frame_stub(void) {  }
+void reset_to_chr_select() { reset_controller_input_state(); TLobby::send_logout(); TLobby::free_objects(); clear_keyboard_input_flag(); TLobby::clear_counter(); TAdSinglePlyChrSelectGC::init(); set_queued_main_phase(MAIN_PHASE_TIME_SET); request_main_phase(MAIN_PHASE_CHAR_SELECT); }
+
+void init_chr_select() { clear_controller_reset_request(); TLobby::send_logout(); TAdSinglePlyChrSelectGC::init(); set_queued_main_phase(MAIN_PHASE_TIME_SET); request_main_phase(MAIN_PHASE_CHAR_SELECT); }
+void TLobby::set_flag_and_update() { new_game_setup_flags = (new_game_setup_flags | 0x1); set_floor_transition_ready(&floor_transition_state); }

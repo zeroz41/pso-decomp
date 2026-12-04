@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include "types.h"
 #include <stdio.h>
@@ -13,7 +14,6 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
-#pragma readonly_strings on
 
 const char *bm_tec_regurar_motion_names[1] = {0};
 const char *bm_tec_regurar_model_names[4] = {"eff_f_foie.gj", "eff_sinowahamon.gj", "jungle_hamon.gj", 0};

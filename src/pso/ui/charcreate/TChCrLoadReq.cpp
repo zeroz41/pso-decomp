@@ -18,14 +18,7 @@
 #include "FourCC.h"
 #include "ArrayCount.h"
 
-// Built with -inline off,deferred: .text comes out last function first, so the functions are
-// written in reverse address order; the data (the node range statics, the load slot count, run_task's
-// table, then the preview tables) stays in source order.
-
-#pragma push
-#pragma readonly_strings on
 const char *TChCrLoadReq::name = "TChCrLoadReq";
-#pragma pop
 
 // A node tree is valid when no node, child, sibling or model pointer lies in the low 2 MB.
 s32 is_node_tree_valid(NJS_OBJECT *object) {

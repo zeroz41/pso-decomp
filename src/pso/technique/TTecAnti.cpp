@@ -23,7 +23,6 @@
 #include "pso/technique/TechniqueId.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 
 const char *TTecAnti::class_name = "TTecAnti";

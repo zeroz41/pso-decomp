@@ -10,39 +10,19 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/window/WindowLayout.h"
 
-extern "C" {
-void TWindowMessageQuest::set_frame_mode(s32 mode) {
-    frame_mode = mode;
-}
-}
-
-int dispatch_message_window_text(TWindowMessageQuest *window, const char *text, s32 flags) {
-    switch (window->frame_mode) {
-    case 0:
-        return window->append_line_colored(text, flags, 0xFF000000);
-    case 1:
-    case 2:
-        return window->append_line(text, flags);
-    default:
-        return 0;
-    }
-}
-
-TWindowMessageQuest *create_quest_message_window_at(const NJS_POINT2 *position, const NJS_POINT2 *extent) {
-    set_message_window_size(extent, 1);
-    return new TWindowMessageQuest(position);
-}
-
-#pragma readonly_strings on
-
 const char *TWindowMessageQuest::class_name = "TWindowMessageQuest";
 
 static const DefaultQuestMessageExtent default_quest_message_extent = {{384.0f, 80.0f}, 0.0f};
 
-
-TWindowMessageQuest *create_quest_message_window() {
-    return create_quest_message_window_at(reinterpret_cast<const NJS_POINT2 *>(get_window_layout_position(173)), &default_quest_message_extent.size);
+TWindowMessageQuest::TWindowMessageQuest(const NJS_POINT2 *position) : TWindowMessage(position, 1, local_client_id) {
+    this->m_name = TWindowMessageQuest::class_name;
+    frame_mode = 0;
 }
+
+TWindowMessageQuest::~TWindowMessageQuest() {
+
+}
+
 void TWindowMessageQuest::render() {
     WindowDrawContext *c;
     c = get_draw_context();
@@ -63,13 +43,30 @@ void TWindowMessageQuest::render() {
     draw_visible_window_entries(this, &entry_list, c);
 }
 
-
-TWindowMessageQuest::~TWindowMessageQuest() {
-
+TWindowMessageQuest *create_quest_message_window() {
+    return create_quest_message_window_at(reinterpret_cast<const NJS_POINT2 *>(get_window_layout_position(173)), &default_quest_message_extent.size);
 }
 
+TWindowMessageQuest *create_quest_message_window_at(const NJS_POINT2 *position, const NJS_POINT2 *extent) {
+    set_message_window_size(extent, 1);
+    return new TWindowMessageQuest(position);
+}
 
-TWindowMessageQuest::TWindowMessageQuest(const NJS_POINT2 *position) : TWindowMessage(position, 1, local_client_id) {
-    this->m_name = TWindowMessageQuest::class_name;
-    frame_mode = 0;
+int dispatch_message_window_text(TWindowMessageQuest *window, const char *text, s32 flags) {
+    switch (window->frame_mode) {
+    case 0:
+        return window->append_line_colored(text, flags, 0xFF000000);
+    case 1:
+    case 2:
+        return window->append_line(text, flags);
+    default:
+        return 0;
+    }
+}
+
+extern "C" {
+
+void TWindowMessageQuest::set_frame_mode(s32 mode) {
+    frame_mode = mode;
+}
 }

@@ -34,7 +34,6 @@
 #include "pso/item/shop/ShopSinglePurchase.h"
 #include "pso/system/GameModeQueries.h"
 
-#pragma readonly_strings on
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -44,8 +43,6 @@ const char *shop_armor_list_window_class_name = "TShopArmorListWindow";
 // This unit sees the local client id as const: its load is scheduled across the item copies.
 extern const s32 local_client_id;
 }
-
-// Written last-to-first: the unit is built with deferred code generation (see configure.py).
 
 TShopArmorListWindow::TShopArmorListWindow(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player) : TShopWindowBase(parent) {
     s32 count;

@@ -10,10 +10,50 @@
 #include <stdlib.h>
 #include "pso/camera/TCameraCtrl.h"
 
-#pragma readonly_strings on
-
 const char *TObjBoss7RaftSplash::name = "TObjBoss7RaftSplash";
 
+void TObjBoss7RaftSplash::release_splash_children(TParticleCtrl *particle) {
+    TObjBoss7Tunnel::release_children(particle, -5.0f);
+}
+
+void TObjBoss7RaftSplash::create_particle_effect(const Vec *position, s32 particle_index, f32 speed) {
+    TParticleCtrl *particle;
+
+    particle = new TParticleCtrl(position, TParticleCtrl::get_particle_by_index(particle_index), 1, 0, 0, 1, 0x40);
+    if (particle != NULL) {
+        particle->run_task();
+        TObjBoss7Tunnel::release_children(particle, speed);
+    }
+}
+
+// The particle helpers share this TU's .sdata2 pool: -5.0f is used by
+// TObjBoss7RaftSplash::create_particle and TObjBoss7RaftSplash::release_splash_children, and the .text runs on without a pool of its own.
+
+void TObjBoss7RaftSplash::spawn_splash(const Vec *position, s32 particle_index, const Vec *offset) {
+    TParticleCtrl *particle;
+
+    particle = new TParticleCtrl(position, TParticleCtrl::get_particle_by_index(particle_index), 1, 0, 0, 1, 0x40);
+    if (particle != NULL) {
+        particle->run_task();
+        TObjBoss7Tunnel::detach_children(particle, offset);
+    }
+}
+
+void TObjBoss7RaftSplash::create_particle(const Vec *position, s32 particle_index) {
+    create_particle_effect(position, particle_index, -5.0f);
+}
+
+TObjBoss7RaftSplash::TObjBoss7RaftSplash(TObject *parent, const Vec *position, const Vec *offset, f32 *speed)
+    : TObject(parent) {
+    m_name = TObjBoss7RaftSplash::name;
+    interval = boss7_tunnel_max_scroll_speed * (3.0f + rand_signed_unit());
+    elapsed = interval * ((1.0f / 32768.0f) * (f32)rand());
+    VecCopy(&this->position, position);
+    VecCopy(&splash_offset, offset);
+    step = speed;
+}
+
+TObjBoss7RaftSplash::~TObjBoss7RaftSplash() {}
 
 void TObjBoss7RaftSplash::run_task() {
     Vec splash_position;
@@ -28,46 +68,4 @@ void TObjBoss7RaftSplash::run_task() {
             spawn_splash(&splash_position, 512, &splash_offset);
         }
     }
-}
-
-TObjBoss7RaftSplash::~TObjBoss7RaftSplash() {}
-TObjBoss7RaftSplash::TObjBoss7RaftSplash(TObject *parent, const Vec *position, const Vec *offset, f32 *speed)
-    : TObject(parent) {
-    m_name = TObjBoss7RaftSplash::name;
-    interval = boss7_tunnel_max_scroll_speed * (3.0f + rand_signed_unit());
-    elapsed = interval * ((1.0f / 32768.0f) * (f32)rand());
-    VecCopy(&this->position, position);
-    VecCopy(&splash_offset, offset);
-    step = speed;
-}
-
-void TObjBoss7RaftSplash::create_particle(const Vec *position, s32 particle_index) {
-    create_particle_effect(position, particle_index, -5.0f);
-}
-
-// The particle helpers below share this TU's .sdata2 pool: -5.0f is used by
-// TObjBoss7RaftSplash::create_particle and TObjBoss7RaftSplash::release_splash_children, and the .text runs on without a pool of its own.
-
-void TObjBoss7RaftSplash::spawn_splash(const Vec *position, s32 particle_index, const Vec *offset) {
-    TParticleCtrl *particle;
-
-    particle = new TParticleCtrl(position, TParticleCtrl::get_particle_by_index(particle_index), 1, 0, 0, 1, 0x40);
-    if (particle != NULL) {
-        particle->run_task();
-        TObjBoss7Tunnel::detach_children(particle, offset);
-    }
-}
-
-void TObjBoss7RaftSplash::create_particle_effect(const Vec *position, s32 particle_index, f32 speed) {
-    TParticleCtrl *particle;
-
-    particle = new TParticleCtrl(position, TParticleCtrl::get_particle_by_index(particle_index), 1, 0, 0, 1, 0x40);
-    if (particle != NULL) {
-        particle->run_task();
-        TObjBoss7Tunnel::release_children(particle, speed);
-    }
-}
-
-void TObjBoss7RaftSplash::release_splash_children(TParticleCtrl *particle) {
-    TObjBoss7Tunnel::release_children(particle, -5.0f);
 }

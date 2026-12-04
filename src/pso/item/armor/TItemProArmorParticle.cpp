@@ -1,5 +1,3 @@
-#pragma readonly_strings on
-
 #include "types.h"
 #include "pso/item/armor/TItemProArmorParticle.h"
 #include "pso/effect/item/TItemEffArmorParticle.h"
@@ -26,9 +24,6 @@ const char *item_pro_armor_particle_class_name = "TItemProArmorParticle";
 static const s32 armor_particle_ids[12] = {
     224, 50, 283, 381, 446, 34, 107, 176, 225, 262, 402, 444,
 };
-
-// The functions below run from the last one in the object back to the first
-// (deferred code generation, see configure.py).
 
 TItemProArmorParticle::~TItemProArmorParticle() {}
 

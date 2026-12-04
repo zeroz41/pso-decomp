@@ -10,32 +10,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/window/WindowLayout.h"
 
-extern "C" {
-const NJS_POINT2 *TWindowOptionCtrl::get_option_entry(int a0) { return &window_layout_rect_table[a0]; }
-}
-const NJS_POINT2 *get_window_layout_position(s32 idx) {
-    if (is_split_screen()) {
-        return (TCameraCtrl::get_camera_id() == 2) ? &window_layout_position_table_camera2[idx] : &window_layout_position_table[idx];
-    }
-    return &window_layout_rect_table[idx];
-}
-
-void TWindowBase::bring_to_front() {
-    TWindowBase *n;
-    f32 lim;
-    f32 t;
-    if (has_window_task_root()) {
-        this->get_scale();
-        window_depth_order_cursor -= -0.3f;
-        lim = this->draw_depth;
-        for (n = static_cast<TWindowBase *>(m_up->m_down); n != NULL; n = static_cast<TWindowBase *>(n->m_next)) {
-            t = n->draw_depth;
-            if (lim > t) {
-                n->draw_depth = t - (-0.3f);
-            }
-        }
-    }
-}
+f32 TWindowBase::get_scale() { return sort_depth; }
 
 void TWindowBase::resort_window_order() {
     TObject *n;
@@ -92,4 +67,30 @@ void TWindowBase::resort_window_order() {
     }
 }
 
-f32 TWindowBase::get_scale() { return sort_depth; }
+void TWindowBase::bring_to_front() {
+    TWindowBase *n;
+    f32 lim;
+    f32 t;
+    if (has_window_task_root()) {
+        this->get_scale();
+        window_depth_order_cursor -= -0.3f;
+        lim = this->draw_depth;
+        for (n = static_cast<TWindowBase *>(m_up->m_down); n != NULL; n = static_cast<TWindowBase *>(n->m_next)) {
+            t = n->draw_depth;
+            if (lim > t) {
+                n->draw_depth = t - (-0.3f);
+            }
+        }
+    }
+}
+
+const NJS_POINT2 *get_window_layout_position(s32 idx) {
+    if (is_split_screen()) {
+        return (TCameraCtrl::get_camera_id() == 2) ? &window_layout_position_table_camera2[idx] : &window_layout_position_table[idx];
+    }
+    return &window_layout_rect_table[idx];
+}
+
+extern "C" {
+const NJS_POINT2 *TWindowOptionCtrl::get_option_entry(int a0) { return &window_layout_rect_table[a0]; }
+}

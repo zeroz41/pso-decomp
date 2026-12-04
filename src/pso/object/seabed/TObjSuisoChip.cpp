@@ -2,9 +2,6 @@
 // The seabed tanks: the set object TObjSeabedSuiso_CH, the breakable tank
 // TObjSeabedSuisoBrakable and its debris chip TObjSuisoChip. The tank
 // resources they share are loaded by TObjSeabedSuisoBrakable.cpp.
-//
-// Built -inline off,deferred: the functions come out last to first, so the
-// file is written from the end of the unit's .text back.
 #include "types.h"
 #include "pso/object/seabed/TObjSuisoChip.h"
 #include "pso/object/seabed/TObjSeabedSuisoBrakable.h"
@@ -36,8 +33,6 @@
 #include "ArrayCount.h"
 
 
-#pragma push
-#pragma readonly_strings on
 // The tank archives of the lower (bm_obj_seabed_suiso) and the upper
 // (bm_obj_seabed_suiso_2) seabed: the same 50 models and 2 motions.
 const char *bm_obj_seabed_suiso_model_names[51] = {
@@ -165,7 +160,6 @@ const SeabedSuisoTextureNames seabed_suiso_texture_names = {
 const char *TObjSeabedSuiso_CH::class_name = "TObjSeabedSuiso_CH";
 const char *TObjSeabedSuisoBrakable::class_name = "TObjSeabedSuisoBrakable";
 const char *TObjSuisoChip::class_name = "TObjSuisoChip";
-#pragma pop
 
 SeabedSuisoKind seabed_suiso_kind_params[4] = {
     { 32, 1, 0.1f, 514, 300.0f, 60.0f },

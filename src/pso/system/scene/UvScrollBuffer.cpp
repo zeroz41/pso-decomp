@@ -6,10 +6,32 @@
 #include <ginja/GinjaModel.h>
 #include "pso/system/scene/UvScrollBuffer.h"
 
-void UvScrollBuffer::offset_position(s32 du, s32 dv) {
-    this->u = (s16) (this->u + du);
-    this->v = (s16) (this->v + dv);
-    apply_uv_offset(this->u, this->v);
+UvScrollBuffer::UvScrollBuffer(NJS_OBJECT *root, s32 texture_id) {
+    this->totals.count = 0;
+    this->totals.sum = 0;
+    visit_model_tree_recursive(&this->totals, root, texture_id);
+    this->entries = NULL;
+    this->source_uvs = NULL;
+    if (this->totals.count > 0) {
+        this->entries = new UvScrollEntry[this->totals.count];
+        this->source_uvs = new s16[this->totals.sum * 2];
+        scroll_uv_entry_write_cursor = this->entries;
+        scroll_uv_coordinate_write_cursor = this->source_uvs;
+        visit_matching_models(this, root, texture_id);
+    }
+    this->u = 0;
+    this->v = 0;
+}
+
+UvScrollBuffer::~UvScrollBuffer() {
+    if (this->source_uvs != NULL) {
+        delete[] this->source_uvs;
+        this->source_uvs = NULL;
+    }
+    if (this->entries != NULL) {
+        delete[] this->entries;
+        this->entries = NULL;
+    }
 }
 
 void UvScrollBuffer::apply_uv_offset(s16 du, s16 dv) {
@@ -31,30 +53,8 @@ void UvScrollBuffer::apply_uv_offset(s16 du, s16 dv) {
     }
 }
 
-UvScrollBuffer::~UvScrollBuffer() {
-    if (this->source_uvs != NULL) {
-        delete[] this->source_uvs;
-        this->source_uvs = NULL;
-    }
-    if (this->entries != NULL) {
-        delete[] this->entries;
-        this->entries = NULL;
-    }
-}
-
-UvScrollBuffer::UvScrollBuffer(NJS_OBJECT *root, s32 texture_id) {
-    this->totals.count = 0;
-    this->totals.sum = 0;
-    visit_model_tree_recursive(&this->totals, root, texture_id);
-    this->entries = NULL;
-    this->source_uvs = NULL;
-    if (this->totals.count > 0) {
-        this->entries = new UvScrollEntry[this->totals.count];
-        this->source_uvs = new s16[this->totals.sum * 2];
-        scroll_uv_entry_write_cursor = this->entries;
-        scroll_uv_coordinate_write_cursor = this->source_uvs;
-        visit_matching_models(this, root, texture_id);
-    }
-    this->u = 0;
-    this->v = 0;
+void UvScrollBuffer::offset_position(s32 du, s32 dv) {
+    this->u = (s16) (this->u + du);
+    this->v = (s16) (this->v + dv);
+    apply_uv_offset(this->u, this->v);
 }

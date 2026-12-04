@@ -46,7 +46,6 @@ enum MonitorScreen {
     MONITOR_SCREEN_BROKEN = 24
 };
 
-#pragma readonly_strings on
 
 static const char *TBoss3VoloptMonitor_name = "TBoss3VoloptMonitor";
 

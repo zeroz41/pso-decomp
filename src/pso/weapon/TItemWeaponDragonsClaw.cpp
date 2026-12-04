@@ -6,7 +6,24 @@
 #include "pso/weapon/TItemWeapon.h"
 #include "pso/system/task/TMainTask.h"
 
+TItem *TItemWeaponDragonsClaw::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponDragonsClaw(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_trail_joints(this, 2, 6, 5);
+    set_weapon_flags(0x23);
+    set_technique_roll_range(13);
+}
+
+TItemWeaponDragonsClaw::~TItemWeaponDragonsClaw() {}
+
 extern "C" {
+void TItemWeaponDragonsClaw::on_equipped() { this->roll_technique(); this->roll_technique(); }
+void TItemWeaponDragonsClaw::draw_held_model() { draw_weapon_at_joint(49); update_trail_slot(0); update_trail_slot(1); update_trail_slot(2); }
 
 void TItemWeaponDragonsClaw::emit_marker_effects() {
     Vec origin;
@@ -22,22 +39,5 @@ void TItemWeaponDragonsClaw::emit_marker_effects() {
         ((TItemWeapon *)this)->update_active_game_effect();
     }
 }
-void TItemWeaponDragonsClaw::draw_held_model() { draw_weapon_at_joint(49); update_trail_slot(0); update_trail_slot(1); update_trail_slot(2); }
-void TItemWeaponDragonsClaw::on_equipped() { this->roll_technique(); this->roll_technique(); }
 
-}
-
-TItemWeaponDragonsClaw::~TItemWeaponDragonsClaw() {}
-
-TItemWeaponDragonsClaw::TItemWeaponDragonsClaw(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_trail_joints(this, 2, 6, 5);
-    set_weapon_flags(0x23);
-    set_technique_roll_range(13);
-}
-
-TItem *TItemWeaponDragonsClaw::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponDragonsClaw(tl_05, item);
-    }
-    return NULL;
 }

@@ -12,21 +12,19 @@
 #include "pso/render/render_util.h"
 #include "pso/system/vector.h"
 #include <ginja/ScreenQuadDraw.h>
-#pragma readonly_strings on
 
 extern const StarUV item_rarity_star_uv_table[4] = {
     { 0.0f, 239.0f }, { 17.0f, 239.0f }, { 34.0f, 239.0f }, { 51.0f, 239.0f },
 };
 
-f32 HelpItemRarityStarRow::get_item_star_row_width() {
-    s32 slots;
-
-    slots = stars;
-    if (slots < 10) {
-        slots = 10;
-    }
-    return 17.0f * (f32)slots;
+HelpItemRarityStarRow::HelpItemRarityStarRow(PointLayoutRecord *rec, s32 client) : TWindowLayoutEntry(client) {
+    copy_vec2(pos, rec->pos);
+    stars = 0;
 }
+
+HelpItemRarityStarRow::~HelpItemRarityStarRow() {}
+
+void HelpItemRarityStarRow::update() {}
 
 void HelpItemRarityStarRow::render(WindowDrawContext *context) {
     TexturedQuad q;
@@ -92,11 +90,12 @@ void HelpItemRarityStarRow::render(WindowDrawContext *context) {
     set_default_alpha_blend();
 }
 
-void HelpItemRarityStarRow::update() {}
+f32 HelpItemRarityStarRow::get_item_star_row_width() {
+    s32 slots;
 
-HelpItemRarityStarRow::~HelpItemRarityStarRow() {}
-
-HelpItemRarityStarRow::HelpItemRarityStarRow(PointLayoutRecord *rec, s32 client) : TWindowLayoutEntry(client) {
-    copy_vec2(pos, rec->pos);
-    stars = 0;
+    slots = stars;
+    if (slots < 10) {
+        slots = 10;
+    }
+    return 17.0f * (f32)slots;
 }

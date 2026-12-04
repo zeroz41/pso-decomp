@@ -12,142 +12,9 @@
 #include "pso/effect/sprite/TQuadSpriteSclColRot.h"
 #include "ArrayCount.h"
 #include "fused.h"
-
-s32 has_texture_scroll_entry(const GinjaDrawRecord *record, u16 id) {
-    s32 found = 0;
-    if (record != NULL) {
-        const GinjaParameter *e = record->parameters;
-        u32 i;
-        for (i = 0; i < record->parameter_count; i++) {
-            if (e->kind == 8 && id == (e->value & 0x1FFF)) {
-                found = 1;
-            }
-            e++;
-        }
-    }
-    return found;
-}
-
-void set_ginja_texture_wrap_repeat(GinjaDrawRecord *record) {
-    if (record != NULL) {
-        GinjaParameter *e = record->parameters;
-        u32 i;
-        for (i = 0; i < record->parameter_count; i++, e++) {
-            if (e->kind == 8) {
-                e->value &= ~0xC0000;
-                e->value |= 0x40000;
-                e->value &= ~0x30000;
-                e->value |= 0x10000;
-            }
-        }
-    }
-}
-
-void scroll_ginja_mesh_uvs(GinjaModel *model, s32 du, s32 dv, u16 cmd, s32 rewrite) {
-    s32 found = 0;
-    GinjaVertexArray *a;
-    if (model->primary != 0 && has_texture_scroll_entry(model->primary, cmd) == 1) {
-        found = 1;
-        if (rewrite != 0) {
-            set_ginja_texture_wrap_repeat(model->primary);
-        }
-    }
-    if (model->secondary != 0 && has_texture_scroll_entry(model->secondary, cmd) == 1) {
-        found = 1;
-        if (rewrite != 0) {
-            set_ginja_texture_wrap_repeat(model->secondary);
-        }
-    }
-    if (found != 0) {
-        for (a = model->vertices; a != 0 && a->attribute != 0xFF; a++) {
-            if (a->attribute == 5 || a->attribute == 6) {
-                u16 n = a->count;
-                NJS_TEX *uv = static_cast<NJS_TEX *>(a->data);
-                s32 i;
-                for (i = 0; i < n; i++) {
-                    uv->u = static_cast<s16>(static_cast<u32>(uv->u) + static_cast<u32>(du));
-                    uv->v = static_cast<s16>(static_cast<u32>(uv->v) + static_cast<u32>(dv));
-                    uv++;
-                }
-                DCFlushRangeNoSync(a->data, a->count * 4);
-            }
-        }
-    }
-}
-
-void scroll_chunk_plist_uvs(s16 *p, s16 du, s16 dv, u16 texture_id) {
-    s16 dy;
-    s16 dx;
-    s32 t;
-    u16 n;
-    s16 c;
-    dx = du % 256;
-    dy = dv % 256;
-    while ((t = (u8)*p) != 0xFF) {
-        if (t == 8 && (p[1] & 0x1FFF) == texture_id) {
-            *p &= ~0x3000;
-            advance_chunk_plist(&p);
-            p += 2;
-            n = *p & 0x1FFF;
-            p++;
-            while (n != 0) {
-                c = *p;
-                if (c < 0) {
-                    c = -c;
-                }
-                p++;
-                while (c != 0) {
-                    c--;
-                    *++p += dx;
-                    *++p += dy;
-                    p++;
-                }
-                n--;
-            }
-        } else {
-            advance_chunk_plist(&p);
-        }
-    }
-}
-
-void advance_chunk_plist(s16 **plist) {
-    s16 *p = *plist;
-    s32 type = *p & 0xFF;
-    if (type == 0xFF) {
-        *plist = p + 1;
-        return;
-    }
-    if ((s16)type == 0) {
-        *plist = p + 1;
-        return;
-    }
-    if ((s16)type == 1) {
-        *plist = p + 1;
-        return;
-    }
-    if ((s16)type == 2) {
-        *plist = p + 1;
-        return;
-    }
-    if ((s16)type == 3) {
-        *plist = p + 1;
-        return;
-    }
-    if ((s16)type == 5) {
-        *plist = p + 1;
-        return;
-    }
-    if ((s16)type == 4) {
-        *plist = p + 1;
-        return;
-    }
-    if ((s16)type == 8) {
-        *plist = p + 2;
-        return;
-    }
-    *plist = p + (p[1] + 2);
-}
+#pragma push
 #pragma fp_contract on
+
 void draw_compass_sprite(const NJS_SPRITE *sprite, s32 idx, s32 color, s32 flags, f32 depth) {
     CompassSpriteVertex v[4];
     RotatedQuadSpriteRect info;
@@ -231,4 +98,139 @@ void draw_compass_sprite(const NJS_SPRITE *sprite, s32 idx, s32 color, s32 flags
     draw_rotated_quad(&info.x);
     end_screen_draw();
 }
-#pragma fp_contract reset
+#pragma pop
+
+void advance_chunk_plist(s16 **plist) {
+    s16 *p = *plist;
+    s32 type = *p & 0xFF;
+    if (type == 0xFF) {
+        *plist = p + 1;
+        return;
+    }
+    if ((s16)type == 0) {
+        *plist = p + 1;
+        return;
+    }
+    if ((s16)type == 1) {
+        *plist = p + 1;
+        return;
+    }
+    if ((s16)type == 2) {
+        *plist = p + 1;
+        return;
+    }
+    if ((s16)type == 3) {
+        *plist = p + 1;
+        return;
+    }
+    if ((s16)type == 5) {
+        *plist = p + 1;
+        return;
+    }
+    if ((s16)type == 4) {
+        *plist = p + 1;
+        return;
+    }
+    if ((s16)type == 8) {
+        *plist = p + 2;
+        return;
+    }
+    *plist = p + (p[1] + 2);
+}
+
+void scroll_chunk_plist_uvs(s16 *p, s16 du, s16 dv, u16 texture_id) {
+    s16 dy;
+    s16 dx;
+    s32 t;
+    u16 n;
+    s16 c;
+    dx = du % 256;
+    dy = dv % 256;
+    while ((t = (u8)*p) != 0xFF) {
+        if (t == 8 && (p[1] & 0x1FFF) == texture_id) {
+            *p &= ~0x3000;
+            advance_chunk_plist(&p);
+            p += 2;
+            n = *p & 0x1FFF;
+            p++;
+            while (n != 0) {
+                c = *p;
+                if (c < 0) {
+                    c = -c;
+                }
+                p++;
+                while (c != 0) {
+                    c--;
+                    *++p += dx;
+                    *++p += dy;
+                    p++;
+                }
+                n--;
+            }
+        } else {
+            advance_chunk_plist(&p);
+        }
+    }
+}
+
+void scroll_ginja_mesh_uvs(GinjaModel *model, s32 du, s32 dv, u16 cmd, s32 rewrite) {
+    s32 found = 0;
+    GinjaVertexArray *a;
+    if (model->primary != 0 && has_texture_scroll_entry(model->primary, cmd) == 1) {
+        found = 1;
+        if (rewrite != 0) {
+            set_ginja_texture_wrap_repeat(model->primary);
+        }
+    }
+    if (model->secondary != 0 && has_texture_scroll_entry(model->secondary, cmd) == 1) {
+        found = 1;
+        if (rewrite != 0) {
+            set_ginja_texture_wrap_repeat(model->secondary);
+        }
+    }
+    if (found != 0) {
+        for (a = model->vertices; a != 0 && a->attribute != 0xFF; a++) {
+            if (a->attribute == 5 || a->attribute == 6) {
+                u16 n = a->count;
+                NJS_TEX *uv = static_cast<NJS_TEX *>(a->data);
+                s32 i;
+                for (i = 0; i < n; i++) {
+                    uv->u = static_cast<s16>(static_cast<u32>(uv->u) + static_cast<u32>(du));
+                    uv->v = static_cast<s16>(static_cast<u32>(uv->v) + static_cast<u32>(dv));
+                    uv++;
+                }
+                DCFlushRangeNoSync(a->data, a->count * 4);
+            }
+        }
+    }
+}
+
+void set_ginja_texture_wrap_repeat(GinjaDrawRecord *record) {
+    if (record != NULL) {
+        GinjaParameter *e = record->parameters;
+        u32 i;
+        for (i = 0; i < record->parameter_count; i++, e++) {
+            if (e->kind == 8) {
+                e->value &= ~0xC0000;
+                e->value |= 0x40000;
+                e->value &= ~0x30000;
+                e->value |= 0x10000;
+            }
+        }
+    }
+}
+
+s32 has_texture_scroll_entry(const GinjaDrawRecord *record, u16 id) {
+    s32 found = 0;
+    if (record != NULL) {
+        const GinjaParameter *e = record->parameters;
+        u32 i;
+        for (i = 0; i < record->parameter_count; i++) {
+            if (e->kind == 8 && id == (e->value & 0x1FFF)) {
+                found = 1;
+            }
+            e++;
+        }
+    }
+    return found;
+}

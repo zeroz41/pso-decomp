@@ -34,18 +34,134 @@ const char *font_small_task_class_name = "TFontSmallTask";
 
 static const Vec font_small_forward_vec = {0.0f, 0.0f, -1.0f};
 
-void update_card_window_flags(s32 client_id, s32 card_status_bits) {
-    set_card_window_flags(client_id, (s32)(card_status_bits << 13), (s32)0xFFFF1FFF);
-}
-s32 get_player_status_color(TObjPlayer *player) { return player->appearance.nameColor; }
+LeaderSelection leader_selection;
 
-f32 TFontSmallTask::calc_font_scale() {
-    f32 view_scale;
-    view_scale = TCameraCtrl::get_view_scale();
-    if (view_scale >= 1.0) {
-        return 1.4f;
+s32 run_load_callback_table(void *table, u32 size) {
+    s32 n = size / sizeof(LoadFrameEntry);
+    while (n > 0) {
+        if (is_area_transfer_pending()) {
+            return 0;
+        }
+        LoadFrameEntry *entry = static_cast<LoadFrameEntry *>(table);
+        if (entry->fn != NULL) {
+            entry->fn();
+        }
+        table = entry + 1;
+        n--;
     }
-    return 1.0f / view_scale;
+    return 1;
+}
+
+void call_funcs_reverse(void *table, unsigned int size) {
+    s32 n = size / sizeof(LobbyFrameEntry);
+    LobbyFrameEntry *p = (LobbyFrameEntry *)table + n;
+    while (n > 0) {
+        p--;
+        if (p->fn != NULL) {
+            p->fn();
+        }
+        n--;
+    }
+}
+
+void LeaderSelection::find_leader_section_id(s32 client_id) {
+    s32 count;
+    s32 i;
+    TObjPlayer *player;
+    count = TLobby::get_game_mode();
+    for (i = 0; i < count; i++) {
+        player = TObjPlayer::get_player_data(i);
+        if (player != NULL && client_id == player->get_entity_id()) {
+            level = player->get_actor_level_index();
+            section_id = player->get_section_id();
+        }
+    }
+}
+
+LeaderSelection::LeaderSelection() {
+    level = 0;
+    section_id = 0;
+}
+s32 LeaderSelection::get_section_id() { return section_id; }
+
+void LeaderSelection::set_section_id(s32 id) { section_id = id; }
+
+TFontSmallTask::TFontSmallTask(Vec *pos, u32 color, s32 life, s32 delay, const char *str, u16 view)
+    : TObject(TWindowCtrlMain::get_instance()) {
+    m_name = font_small_task_class_name;
+    VecCopy(&position, pos);
+    offset_x = 0.0f;
+    offset_y = 0.0f;
+    rgb = color & 0xFFFFFF;
+    age = 0;
+    lifetime = life;
+    this->delay = delay;
+    active = 0;
+    this->view = view;
+    if (this->view >= 4) {
+        this->view = NO_ENTITY_ID;
+    }
+    disallow_rendering();
+    strncpy(text, str, sizeof(text) - 1);
+    text[sizeof(text) - 1] = 0;
+    text_width = calc_small_font_text_width(text);
+    offset_x = __fnmsubs(0.5f * text_width, calc_font_scale(), offset_x);
+}
+
+TFontSmallTask::~TFontSmallTask() {}
+
+TFontSmallTask *TOCtrlDubchik::create_font(Vec *pos, s32 color, s32 life, const char *text) {
+    text_builder_reset();
+    text_builder_append(text);
+    return new TFontSmallTask(pos, color, life, 0, get_shared_text_buffer(), NO_ENTITY_ID);
+}
+
+TFontSmallTask *TObjEneEpsilonGuard::create_damage_font(const Vec *pos, s32 color, s32 life, s32 damage) {
+    text_builder_reset();
+    text_builder_append_int(damage);
+    return new TFontSmallTask((Vec *)pos, color, life, 0, get_shared_text_buffer(), NO_ENTITY_ID);
+}
+
+void create_boss_health_font(Vec *pos, s32 color, s32 life, const char *label, s32 value) {
+    create_font_small_task(pos, color, life, 0, label, value, NO_ENTITY_ID);
+}
+
+TFontSmallTask *create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value) {
+    text_builder_reset();
+    text_builder_append(str);
+    if (value >= 0) {
+        text_builder_append("+");
+    }
+    text_builder_append_int(value);
+    return new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), NO_ENTITY_ID);
+}
+
+TFontSmallTask *create_font_small_task(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value, u16 view) {
+    text_builder_reset();
+    text_builder_append(str);
+    if (value >= 0) {
+        text_builder_append("+");
+    }
+    text_builder_append_int(value);
+    return new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), view);
+}
+
+void TFontSmallTask::run_task() {
+    switch (active) {
+    case 0:
+        if (--delay < 0) {
+            active = 1;
+            allow_rendering();
+        }
+        break;
+    default:
+        offset_y += -1.4f;
+        if (++age >= lifetime) {
+            disallow_rendering();
+            queue_destruction();
+        }
+        break;
+    }
 }
 
 void TFontSmallTask::render() {
@@ -142,131 +258,16 @@ void TFontSmallTask::render() {
     end_screen_draw();
 }
 
-void TFontSmallTask::run_task() {
-    switch (active) {
-    case 0:
-        if (--delay < 0) {
-            active = 1;
-            allow_rendering();
-        }
-        break;
-    default:
-        offset_y += -1.4f;
-        if (++age >= lifetime) {
-            disallow_rendering();
-            queue_destruction();
-        }
-        break;
+f32 TFontSmallTask::calc_font_scale() {
+    f32 view_scale;
+    view_scale = TCameraCtrl::get_view_scale();
+    if (view_scale >= 1.0) {
+        return 1.4f;
     }
+    return 1.0f / view_scale;
 }
+s32 get_player_status_color(TObjPlayer *player) { return player->appearance.nameColor; }
 
-TFontSmallTask *create_font_small_task(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value, u16 view) {
-    text_builder_reset();
-    text_builder_append(str);
-    if (value >= 0) {
-        text_builder_append("+");
-    }
-    text_builder_append_int(value);
-    return new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), view);
-}
-
-TFontSmallTask *create_font_small_task_default_color(Vec *pos, s32 color, s32 life, s32 delay, const char *str, s32 value) {
-    text_builder_reset();
-    text_builder_append(str);
-    if (value >= 0) {
-        text_builder_append("+");
-    }
-    text_builder_append_int(value);
-    return new TFontSmallTask(pos, color, life, delay, get_shared_text_buffer(), NO_ENTITY_ID);
-}
-
-void create_boss_health_font(Vec *pos, s32 color, s32 life, const char *label, s32 value) {
-    create_font_small_task(pos, color, life, 0, label, value, NO_ENTITY_ID);
-}
-
-TFontSmallTask *TObjEneEpsilonGuard::create_damage_font(const Vec *pos, s32 color, s32 life, s32 damage) {
-    text_builder_reset();
-    text_builder_append_int(damage);
-    return new TFontSmallTask((Vec *)pos, color, life, 0, get_shared_text_buffer(), NO_ENTITY_ID);
-}
-
-TFontSmallTask *TOCtrlDubchik::create_font(Vec *pos, s32 color, s32 life, const char *text) {
-    text_builder_reset();
-    text_builder_append(text);
-    return new TFontSmallTask(pos, color, life, 0, get_shared_text_buffer(), NO_ENTITY_ID);
-}
-
-TFontSmallTask::~TFontSmallTask() {}
-
-LeaderSelection leader_selection;
-
-TFontSmallTask::TFontSmallTask(Vec *pos, u32 color, s32 life, s32 delay, const char *str, u16 view)
-    : TObject(TWindowCtrlMain::get_instance()) {
-    m_name = font_small_task_class_name;
-    VecCopy(&position, pos);
-    offset_x = 0.0f;
-    offset_y = 0.0f;
-    rgb = color & 0xFFFFFF;
-    age = 0;
-    lifetime = life;
-    this->delay = delay;
-    active = 0;
-    this->view = view;
-    if (this->view >= 4) {
-        this->view = NO_ENTITY_ID;
-    }
-    disallow_rendering();
-    strncpy(text, str, sizeof(text) - 1);
-    text[sizeof(text) - 1] = 0;
-    text_width = calc_small_font_text_width(text);
-    offset_x = __fnmsubs(0.5f * text_width, calc_font_scale(), offset_x);
-}
-
-void LeaderSelection::set_section_id(s32 id) { section_id = id; }
-s32 LeaderSelection::get_section_id() { return section_id; }
-LeaderSelection::LeaderSelection() {
-    level = 0;
-    section_id = 0;
-}
-
-void LeaderSelection::find_leader_section_id(s32 client_id) {
-    s32 count;
-    s32 i;
-    TObjPlayer *player;
-    count = TLobby::get_game_mode();
-    for (i = 0; i < count; i++) {
-        player = TObjPlayer::get_player_data(i);
-        if (player != NULL && client_id == player->get_entity_id()) {
-            level = player->get_actor_level_index();
-            section_id = player->get_section_id();
-        }
-    }
-}
-
-void call_funcs_reverse(void *table, unsigned int size) {
-    s32 n = size / sizeof(LobbyFrameEntry);
-    LobbyFrameEntry *p = (LobbyFrameEntry *)table + n;
-    while (n > 0) {
-        p--;
-        if (p->fn != NULL) {
-            p->fn();
-        }
-        n--;
-    }
-}
-
-s32 run_load_callback_table(void *table, u32 size) {
-    s32 n = size / sizeof(LoadFrameEntry);
-    while (n > 0) {
-        if (is_area_transfer_pending()) {
-            return 0;
-        }
-        LoadFrameEntry *entry = static_cast<LoadFrameEntry *>(table);
-        if (entry->fn != NULL) {
-            entry->fn();
-        }
-        table = entry + 1;
-        n--;
-    }
-    return 1;
+void update_card_window_flags(s32 client_id, s32 card_status_bits) {
+    set_card_window_flags(client_id, (s32)(card_status_bits << 13), (s32)0xFFFF1FFF);
 }

@@ -14,55 +14,21 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 
-void TObjMapObject::update_anim_phase() {
-    f32 frame;
-    f32 end;
-    animation_frame = animation_frame + animation_step;
-    end = animation_end_frame;
-    frame = animation_frame;
-    if (end < frame) {
-        animation_frame = frame - end;
-    }
+void TObjMapObject::run_task_stub() {
 }
 
-s32 TObjMapObject::is_in_view_depth(f32 min_radius) {
-    Vec view;
-    if (bodies != NULL) {
-        f32 radius = get_collision_body_radius(0);
-        if (radius < min_radius) {
-            radius = min_radius;
-        }
-        matrix_mult_vec(NULL, &position, &view);
-        if (view.z > -radius) {
-            return 0;
-        }
-    }
-    return 1;
+TObjMapObject::TObjMapObject(TObject *parent) : TObjCollidable(parent) {
+    object_state = 0;
+    animation_frame = 0.0f;
+    animation_end_frame = 0.0f;
+    animation_step = 1.0f;
+    motion = NULL;
+    actorFlags |= 0x40000000;
+    view_range = 800.0f;
+    model_radius = 30.0f;
 }
 
-s32 TObjMapObject::is_any_player_within_radius_xz(f32 radius_sq) {
-    u16 slot;
-    TObjPlayer *player;
-    for (slot = 0; (s32)slot < registered_player_count; slot++) {
-        player = TObjPlayer::get_player_data(slot);
-        if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID) {
-            if (player->get_floor() == get_current_floor() &&
-                horizontal_distance_squared(&position, &player->position) < radius_sq) {
-                return 1;
-            }
-        }
-    }
-    return 0;
-}
-
-void TObjMapObject::run_task() {
-    if (check_demo_mode() == 1) {
-        run_task_stub();
-        return;
-    }
-    if (motion != NULL) {
-        update_anim_phase();
-    }
+TObjMapObject::~TObjMapObject() {
 }
 
 void TObjMapObject::render() {
@@ -88,19 +54,53 @@ void TObjMapObject::render() {
     }
 }
 
-TObjMapObject::~TObjMapObject() {
+void TObjMapObject::run_task() {
+    if (check_demo_mode() == 1) {
+        run_task_stub();
+        return;
+    }
+    if (motion != NULL) {
+        update_anim_phase();
+    }
 }
 
-TObjMapObject::TObjMapObject(TObject *parent) : TObjCollidable(parent) {
-    object_state = 0;
-    animation_frame = 0.0f;
-    animation_end_frame = 0.0f;
-    animation_step = 1.0f;
-    motion = NULL;
-    actorFlags |= 0x40000000;
-    view_range = 800.0f;
-    model_radius = 30.0f;
+s32 TObjMapObject::is_any_player_within_radius_xz(f32 radius_sq) {
+    u16 slot;
+    TObjPlayer *player;
+    for (slot = 0; (s32)slot < registered_player_count; slot++) {
+        player = TObjPlayer::get_player_data(slot);
+        if (player != NULL && player->get_entity_id() < FIRST_ENEMY_ID) {
+            if (player->get_floor() == get_current_floor() &&
+                horizontal_distance_squared(&position, &player->position) < radius_sq) {
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
-void TObjMapObject::run_task_stub() {
+s32 TObjMapObject::is_in_view_depth(f32 min_radius) {
+    Vec view;
+    if (bodies != NULL) {
+        f32 radius = get_collision_body_radius(0);
+        if (radius < min_radius) {
+            radius = min_radius;
+        }
+        matrix_mult_vec(NULL, &position, &view);
+        if (view.z > -radius) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+void TObjMapObject::update_anim_phase() {
+    f32 frame;
+    f32 end;
+    animation_frame = animation_frame + animation_step;
+    end = animation_end_frame;
+    frame = animation_frame;
+    if (end < frame) {
+        animation_frame = frame - end;
+    }
 }

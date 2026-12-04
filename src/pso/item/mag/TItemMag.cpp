@@ -60,9 +60,6 @@ static const u8 rare_forms[18] = {
     0x3C, 0x3D, 0x3E, 0x41, 0x3F, 0x41, 0x40, 0x41, 0x40,
 };
 
-// The functions below run from the last one in the object back to the
-// first (deferred code generation, see configure.py).
-
 s32 MagNodeOscillationState::is_disabled() {
     return (flags & 0xE0) - 0xE0 == 0;
 }

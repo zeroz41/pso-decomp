@@ -22,14 +22,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "ArrayCount.h"
 
-void TOSymbolchatColli::open_balloon_chat(s32 state, u16 player) {
-    if (state < ARRAY_COUNT(balloon_chats)) {
-        u8 *chat = balloon_chats[state];
-        if (chat != 0) {
-            TWindowCtrl::open_balloon(get_entity_id(), chat, 10, player);
-        }
-    }
-}
 
 CollisionBody symbolchatcolli_collision_body_parts[1] = {
     { { 0.0f, 80.0f, 0.0f }, 1.0f, 1.0f, 0, 0x10002, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -39,16 +31,77 @@ const char *symbolchat_colli_name = "TOSymbolchatColli";
 u8 *symbolchat_colli_param_table[4];
 SymbolChatPreset *symbol_chat_colli_entries;
 
-s32 TOSymbolchatColli::get_state() {
-    if (is_current_floor_switch_set(switch_ids[2]) == 1) {
-        return 3;
+TOSymbolchatColli::TOSymbolchatColli(TObject *parent, ObjectSetData *set_data) : TObjChara(parent) {
+    s32 i;
+    m_name = symbolchat_colli_name;
+    apply_object_set_data(set_data);
+    init_collision_body_parts(this, symbolchatcolli_collision_body_parts, 1);
+    this->register_object_by_id();
+    this->init_collision_params();
+    for (i = 0; i < ARRAY_COUNT(player_inside); i++) {
+        player_inside[i] = 0;
     }
-    if (is_current_floor_switch_set(switch_ids[1]) == 1) {
-        return 2;
-    }
-    return (u32) __cntlzw(1 - is_current_floor_switch_set(switch_ids[0])) >> 5;
 }
 
+TOSymbolchatColli::~TOSymbolchatColli() {
+    this->unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TOSymbolchatColli::load_symbol_chat_data() {
+    void *h;
+    s32 i;
+    symbol_chat_colli_entries = new SymbolChatPreset[24];
+    h = load_disc_file(symbolchatcolli_prs);
+    if (h != NULL) {
+        prs_decompress_buffer(h, symbol_chat_colli_entries);
+    }
+    safe_free(h);
+    for (i = 0; i < 24; i++) {
+        symbol_chat_colli_entries[i].bswap_entry();
+    }
+    for (i = 0; i < 3; i++) {
+        symbolchat_colli_param_table[i] = 0;
+    }
+}
+
+void TOSymbolchatColli::free_rock() { delete[] symbol_chat_colli_entries; symbol_chat_colli_entries = NULL; }
+
+void *TOSymbolchatColli::create(ObjectSetData *set_data) {
+    return new TOSymbolchatColli(tl_05, set_data);
+}
+
+void TOSymbolchatColli::run_task() {
+    u16 i;
+    TObjCollidable *player;
+    for (i = 0; i != ARRAY_COUNT(player_inside); i++) {
+        player = find_entity_by_id(i);
+        if (player != NULL && ((TObjChara *)player)->is_locally_controlled()) {
+            if (horizontal_distance_squared(&player->position, &position) < radius_sq) {
+                if (player_inside[i] == 0) {
+                    player_inside[i] = 1;
+                    s32 state = get_state();
+                    open_balloon_chat(state, i);
+                }
+            } else {
+                if (player_inside[i] != 0) {
+                    player_inside[i] = 0;
+                }
+            }
+        }
+    }
+}
+
+void TOSymbolchatColli::render() {
+    if (check_demo_mode() == 1) {
+        NJS_ARGB color;
+        color.a = 0.3f;
+        color.r = 0.0f;
+        color.g = 0.3f;
+        color.b = 0.3f;
+        debug_draw_sphere(&position, &color, newton_sqrtf(radius_sq));
+    }
+}
 
 void TOSymbolchatColli::init_collision_params() {
   s32 i;
@@ -94,73 +147,21 @@ void TOSymbolchatColli::init_collision_params() {
   }
 }
 
-void TOSymbolchatColli::render() {
-    if (check_demo_mode() == 1) {
-        NJS_ARGB color;
-        color.a = 0.3f;
-        color.r = 0.0f;
-        color.g = 0.3f;
-        color.b = 0.3f;
-        debug_draw_sphere(&position, &color, newton_sqrtf(radius_sq));
+s32 TOSymbolchatColli::get_state() {
+    if (is_current_floor_switch_set(switch_ids[2]) == 1) {
+        return 3;
     }
+    if (is_current_floor_switch_set(switch_ids[1]) == 1) {
+        return 2;
+    }
+    return (u32) __cntlzw(1 - is_current_floor_switch_set(switch_ids[0])) >> 5;
 }
 
-void TOSymbolchatColli::run_task() {
-    u16 i;
-    TObjCollidable *player;
-    for (i = 0; i != ARRAY_COUNT(player_inside); i++) {
-        player = find_entity_by_id(i);
-        if (player != NULL && ((TObjChara *)player)->is_locally_controlled()) {
-            if (horizontal_distance_squared(&player->position, &position) < radius_sq) {
-                if (player_inside[i] == 0) {
-                    player_inside[i] = 1;
-                    s32 state = get_state();
-                    open_balloon_chat(state, i);
-                }
-            } else {
-                if (player_inside[i] != 0) {
-                    player_inside[i] = 0;
-                }
-            }
+void TOSymbolchatColli::open_balloon_chat(s32 state, u16 player) {
+    if (state < ARRAY_COUNT(balloon_chats)) {
+        u8 *chat = balloon_chats[state];
+        if (chat != 0) {
+            TWindowCtrl::open_balloon(get_entity_id(), chat, 10, player);
         }
-    }
-}
-
-void *TOSymbolchatColli::create(ObjectSetData *set_data) {
-    return new TOSymbolchatColli(tl_05, set_data);
-}
-
-void TOSymbolchatColli::free_rock() { delete[] symbol_chat_colli_entries; symbol_chat_colli_entries = NULL; }
-
-void TOSymbolchatColli::load_symbol_chat_data() {
-    void *h;
-    s32 i;
-    symbol_chat_colli_entries = new SymbolChatPreset[24];
-    h = load_disc_file(symbolchatcolli_prs);
-    if (h != NULL) {
-        prs_decompress_buffer(h, symbol_chat_colli_entries);
-    }
-    safe_free(h);
-    for (i = 0; i < 24; i++) {
-        symbol_chat_colli_entries[i].bswap_entry();
-    }
-    for (i = 0; i < 3; i++) {
-        symbolchat_colli_param_table[i] = 0;
-    }
-}
-
-TOSymbolchatColli::~TOSymbolchatColli() {
-    this->unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-TOSymbolchatColli::TOSymbolchatColli(TObject *parent, ObjectSetData *set_data) : TObjChara(parent) {
-    s32 i;
-    m_name = symbolchat_colli_name;
-    apply_object_set_data(set_data);
-    init_collision_body_parts(this, symbolchatcolli_collision_body_parts, 1);
-    this->register_object_by_id();
-    this->init_collision_params();
-    for (i = 0; i < ARRAY_COUNT(player_inside); i++) {
-        player_inside[i] = 0;
     }
 }

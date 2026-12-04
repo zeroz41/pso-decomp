@@ -25,39 +25,100 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/HeadingEntry.h"
 
-#pragma readonly_strings on
-
-
-
-void TWindowSubAreaMapDisp::update_visibility() {
-    if (this->manual_scroll != 0) {
-        if (this->is_closed()) {
-            this->manual_scroll = 0;
-            TWindowCtrl::clear_active_flag();
-            TRaderMapCore::clear();
-        }
-    } else if (!(this->window_flags & 2) && !this->is_closed()) {
-        this->manual_scroll = 1;
-        TRaderMapCore::open_free_map_view();
-        TRaderMapCore::show_radar();
-        TWindowCtrl::set_flag_bit0();
-        {
-            f32 c = 0.0f;
-            this->pan_x_speed = c;
-            this->pan_y_speed = c;
-            this->zoom_speed = c;
-        }
-    }
-}
-
-
 WindowDescriptor TWindowSubAreaMapDisp::window_parameters = {
     {610.0f, 188.0f}, 50150.0f, NULL, 3,
 };
 
 const char *TWindowSubAreaMapDisp::class_name = "TWindowSubAreaMapDisp";
 
+int get_window_count_ratio_value(void) { return TWindowArea::count_ratio_value; }
 
+void TRaderMapCore::clear() { TRaderMapCore::view_mode = 0; }
+
+void TWindowCtrl::clear_active_flag() {
+    if (instance != NULL) {
+        instance->flags &= ~1;
+    }
+}
+
+void TWindowCtrl::set_flag_bit0() {
+    if (instance != NULL) {
+        instance->flags |= 1;
+    }
+}
+
+TWindowSubAreaMapDisp::TWindowSubAreaMapDisp() : TWindowBase((u8 *)&TWindowSubAreaMapDisp::window_parameters, (s16)((s16) local_client_id), (u8 *)(get_window_layout_position(89))) {
+    s32 title_len;
+    WindowHeading *display;
+    u8 *str;
+
+    this->m_name = TWindowSubAreaMapDisp::class_name;
+    if (get_game_play_mode() == 1) {
+        text_builder_reset();
+        text_builder_append((const char *)(get_message_text(103)));
+        append_text_space();
+        append_padded_number((get_window_count_ratio_value()), (2U));
+        str = (u8 *)get_shared_text_buffer();
+    } else {
+        str = (u8 *)(get_floor_destination_name(get_current_floor_area()));
+    }
+    title_len = (s32)measure_string_len((const char *)str);
+    title = new char[title_len + 1];
+    strncpy(title, (const char *)str, (u32)title_len + 1);
+    display = new WindowHeading(title, client_index);
+    heading = display;
+    this->manual_scroll = 0;
+}
+
+TWindowSubAreaMapDisp::~TWindowSubAreaMapDisp() {
+    if (title != NULL) {
+        delete[] title;
+        title = NULL;
+    }
+    if (this->manual_scroll != 0) {
+        TWindowCtrl::clear_active_flag();
+        TRaderMapCore::clear();
+    }
+    delete heading;
+}
+
+void TWindowSubAreaMapDisp::run_task() {
+    update_window();
+    this->update_visibility();
+    this->update_manual_scroll();
+    if ((f32)this->open_tick >= 7.5f) {
+        heading->update();
+    }
+}
+
+void TWindowSubAreaMapDisp::render() {
+    WindowDrawContext *context = draw_default_entry();
+    draw_window_frame(context);
+    heading->render(context);
+    if (this->manual_scroll != 0) {
+        draw_zoom_button_hints(context);
+        draw_pan_arrows(context);
+    }
+}
+
+void TWindowSubAreaMapDisp::draw_zoom_button_hints(WindowDrawContext *context) {
+    NJS_POINT2 pos;
+    s32 color;
+    f32 scale;
+
+    scale = -1.0f / (0.1794f + context->depth);
+    if (context->open_tick < 6) {
+        color = ((s32)(0.16666667f * (f32)(context->open_tick * 0xFF)) << 24) | 0xFFFFFF;
+    } else {
+        color = -1;
+    }
+    set_text_draw_params(context, 0, 0, scale, 100000.0f);
+    pos.x = 487.0f + context->clip_x0;
+    pos.y = 41.0f + context->clip_y0;
+    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(283)), color, 0, 1000000.0f);
+    pos.y = 97.0f + context->clip_y0;
+    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(284)), color, 0, 1000000.0f);
+}
 
 void TWindowSubAreaMapDisp::draw_pan_arrows(WindowDrawContext *context) {
     TexturedQuad r;
@@ -112,89 +173,23 @@ void TWindowSubAreaMapDisp::draw_pan_arrows(WindowDrawContext *context) {
     end_screen_draw();
 }
 
-void TWindowSubAreaMapDisp::draw_zoom_button_hints(WindowDrawContext *context) {
-    NJS_POINT2 pos;
-    s32 color;
-    f32 scale;
-
-    scale = -1.0f / (0.1794f + context->depth);
-    if (context->open_tick < 6) {
-        color = ((s32)(0.16666667f * (f32)(context->open_tick * 0xFF)) << 24) | 0xFFFFFF;
-    } else {
-        color = -1;
-    }
-    set_text_draw_params(context, 0, 0, scale, 100000.0f);
-    pos.x = 487.0f + context->clip_x0;
-    pos.y = 41.0f + context->clip_y0;
-    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(283)), color, 0, 1000000.0f);
-    pos.y = 97.0f + context->clip_y0;
-    draw_window_text((f32 *)&pos, (const char *)(TWindowSubStatusDisp::get_message_10(284)), color, 0, 1000000.0f);
-}
-
-void TWindowSubAreaMapDisp::render() {
-    WindowDrawContext *context = draw_default_entry();
-    draw_window_frame(context);
-    heading->render(context);
+void TWindowSubAreaMapDisp::update_visibility() {
     if (this->manual_scroll != 0) {
-        draw_zoom_button_hints(context);
-        draw_pan_arrows(context);
+        if (this->is_closed()) {
+            this->manual_scroll = 0;
+            TWindowCtrl::clear_active_flag();
+            TRaderMapCore::clear();
+        }
+    } else if (!(this->window_flags & 2) && !this->is_closed()) {
+        this->manual_scroll = 1;
+        TRaderMapCore::open_free_map_view();
+        TRaderMapCore::show_radar();
+        TWindowCtrl::set_flag_bit0();
+        {
+            f32 c = 0.0f;
+            this->pan_x_speed = c;
+            this->pan_y_speed = c;
+            this->zoom_speed = c;
+        }
     }
 }
-
-void TWindowSubAreaMapDisp::run_task() {
-    update_window();
-    this->update_visibility();
-    this->update_manual_scroll();
-    if ((f32)this->open_tick >= 7.5f) {
-        heading->update();
-    }
-}
-TWindowSubAreaMapDisp::~TWindowSubAreaMapDisp() {
-    if (title != NULL) {
-        delete[] title;
-        title = NULL;
-    }
-    if (this->manual_scroll != 0) {
-        TWindowCtrl::clear_active_flag();
-        TRaderMapCore::clear();
-    }
-    delete heading;
-}
-TWindowSubAreaMapDisp::TWindowSubAreaMapDisp() : TWindowBase((u8 *)&TWindowSubAreaMapDisp::window_parameters, (s16)((s16) local_client_id), (u8 *)(get_window_layout_position(89))) {
-    s32 title_len;
-    WindowHeading *display;
-    u8 *str;
-
-    this->m_name = TWindowSubAreaMapDisp::class_name;
-    if (get_game_play_mode() == 1) {
-        text_builder_reset();
-        text_builder_append((const char *)(get_message_text(103)));
-        append_text_space();
-        append_padded_number((get_window_count_ratio_value()), (2U));
-        str = (u8 *)get_shared_text_buffer();
-    } else {
-        str = (u8 *)(get_floor_destination_name(get_current_floor_area()));
-    }
-    title_len = (s32)measure_string_len((const char *)str);
-    title = new char[title_len + 1];
-    strncpy(title, (const char *)str, (u32)title_len + 1);
-    display = new WindowHeading(title, client_index);
-    heading = display;
-    this->manual_scroll = 0;
-}
-
-void TWindowCtrl::set_flag_bit0() {
-    if (instance != NULL) {
-        instance->flags |= 1;
-    }
-}
-
-void TWindowCtrl::clear_active_flag() {
-    if (instance != NULL) {
-        instance->flags &= ~1;
-    }
-}
-
-void TRaderMapCore::clear() { TRaderMapCore::view_mode = 0; }
-
-int get_window_count_ratio_value(void) { return TWindowArea::count_ratio_value; }

@@ -10,7 +10,6 @@
 #include "pso/object/base/TObjChara.h"
 #include "pso/boss/volopt/TBoss3VoloptHiraisin.h"
 
-#pragma readonly_strings on
 
 #include "pso/npc/TObjNpcMaleBase.h"
 #include "pso/system/task/TObject.h"

@@ -1,12 +1,8 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/object/base/EntityId.h"
-#pragma readonly_strings on
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
-
-// Built with -inline deferred (GAME_EXCEPTIONS in configure.py), which emits functions
-// in reverse source order: bodies here run from the highest address down.
 
 #include "types.h"
 #include "pso/camera/CameraPlayback.h"

@@ -28,28 +28,27 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
-#pragma readonly_strings on
-
-
-void TAdTrialAgreementGC::render() {
-    check_main_task_state();
-}
-
-void TAdTrialAgreementGC::on_decline() { request_main_phase(MAIN_PHASE_RESET); }
-void TAdTrialAgreementGC::on_agree() { TAdMultiChgGameModeGC::open_time_set_scene(); }
-void TAdTrialAgreementGC::on_closing() { if (scroll_window != NULL) { scroll_window->close_window(); scroll_window = NULL; } }
-void TAdTrialAgreementGC::wait_for_load() {
-    for (;;) {
-        if ((TAdPlayerLoadGC::probe_card_slot(0) == 0) || (poll_memcard_result(0) == 0)) {
-            break;
-        }
-        render_tick();
-    }
-}
-
 
 const char *TAdTrialAgreementGC::name = "TAdTrialAgreementGC";
 
+TAdTrialAgreementGC::TAdTrialAgreementGC(TObject *parent) : TAdAgreementBaseGC(parent) {
+    m_name = TAdTrialAgreementGC::name;
+    scroll_window = NULL;
+    if (check_card_file() != 0) {
+        on_agree();
+        queue_destruction();
+        return;
+    }
+    scroll_window = new TAdScrollWinGC(this, 1, 0);
+}
+
+TAdTrialAgreementGC::~TAdTrialAgreementGC() {
+
+}
+
+void TAdTrialAgreementGC::run_task() {
+    update_state();
+}
 
 s32 TAdTrialAgreementGC::check_card_file() {
     s32 card_file;
@@ -72,21 +71,19 @@ s32 TAdTrialAgreementGC::check_card_file() {
     return 0;
 }
 
-void TAdTrialAgreementGC::run_task() {
-    update_state();
-}
-
-TAdTrialAgreementGC::~TAdTrialAgreementGC() {
-
-}
-
-TAdTrialAgreementGC::TAdTrialAgreementGC(TObject *parent) : TAdAgreementBaseGC(parent) {
-    m_name = TAdTrialAgreementGC::name;
-    scroll_window = NULL;
-    if (check_card_file() != 0) {
-        on_agree();
-        queue_destruction();
-        return;
+void TAdTrialAgreementGC::wait_for_load() {
+    for (;;) {
+        if ((TAdPlayerLoadGC::probe_card_slot(0) == 0) || (poll_memcard_result(0) == 0)) {
+            break;
+        }
+        render_tick();
     }
-    scroll_window = new TAdScrollWinGC(this, 1, 0);
+}
+void TAdTrialAgreementGC::on_closing() { if (scroll_window != NULL) { scroll_window->close_window(); scroll_window = NULL; } }
+void TAdTrialAgreementGC::on_agree() { TAdMultiChgGameModeGC::open_time_set_scene(); }
+
+void TAdTrialAgreementGC::on_decline() { request_main_phase(MAIN_PHASE_RESET); }
+
+void TAdTrialAgreementGC::render() {
+    check_main_task_state();
 }

@@ -62,69 +62,39 @@ void (*ending_scene_callbacks[26])(void) = {
     TAdRicoRingCtrl::load_static_resource, TAdRicoRingCtrl::release_static_resource,
 };
 
-void release_ending_scene(void) {
-    stop_audio_streams();
-    main_task.delete_layer_children();
-    call_funcs_reverse(ending_scene_callbacks, sizeof(ending_scene_callbacks));
-    render_tick();
-}
-void run_game_frame(void) {
-    begin_gx_frame();
-    update_controller_input();
-    update_keyboard_input_frame();
-    main_task.begin_frame();
-    main_task.run_task();
-    main_task.render();
-    main_task.render_screen_overlay();
-    process_async_file_reads();
-    update_sound_request_slots();
-    noop();
-    if (static_cast<s8>(poll_reset_request()) != 0) {
-        switch_to_fallback_main_phase();
-    }
-    if (is_ready() != 0) {
-        request_main_phase(MAIN_PHASE_RESET);
-    }
-    render_tick();
-}
-
-void TEnding::start_secret_ending_scene() {
-    secret_ending_active = 1;
-    TEnding::start_ending_scene();
-}
-
-void TEnding::start_ending_scene() {
-    set_screen_size(1.0f, 0.85f);
-    set_copy_clear_color_argb(0, 0, 0);
-    reset_controller_input_state();
-    init_map_lights(&default_scene_light_config);
-    new TCameraCtrl(tl_camera);
-    Vec a = {0.0f, 0.0f, 0.0f};
-    Vec b = {0.0f, 0.0f, -100.0f};
-    TCameraCtrl::select_active_controller(9);
-    set_active_camera_pose(&a, &b);
-    clear_resource_load_tasks();
-    run_load_callback_table(ending_scene_callbacks, sizeof(ending_scene_callbacks));
-    set_fallback_main_phase(MAIN_PHASE_TITLE);
-    set_queued_main_phase(MAIN_PHASE_TITLE);
-    play_area_music("ending.adx");
-    create_quad_sprites();
-    new TEnding;
-    render_tick();
-}
-
-// The empty load/unload pair in ending_scene_callbacks
-void ending_scene_nop_release() {}
-void ending_scene_nop_load() {}
-
-void TEnding::render() {}
-
-int get_ending_c_start_seconds(void) { return 140; }
-
 u32 ending_frame_counter;
 s32 secret_ending_active;
 
 const char *TEnding::class_name = TEnding::class_name_string;
+
+void reset_ending_stub() {}
+
+TEnding::TEnding() : TObject(tl_window) {
+    m_name = TEnding::class_name;
+    reset_ending_stub();
+    cleanup_game_objects();
+    set_current_floor_area(1);
+    switch (get_video_standard()) {
+    case 0: timing_rate = 30; break;
+    case 1: timing_rate = 25; break;
+    }
+    new TEndingPic(tl_01);
+    new TEndingAB(this);
+    new TEndingC(this);
+    ending_frame_counter = 0;
+    phase = 0;
+    elapsed_ticks = 0;
+    TAdRicoRingCtrl *ring = new TAdRicoRingCtrl(this);
+    ring_controller = ring;
+    if (ring_controller != NULL)
+        ring_controller->start_fade_all(2.0f * (f32)timing_rate);
+    new TAdEndText(this);
+}
+
+TEnding::~TEnding() {
+    secret_ending_active = 0;
+    stop_audio_streams();
+}
 
 void TEnding::run_task() {
     switch (phase) {
@@ -158,31 +128,62 @@ void TEnding::run_task() {
     }
 }
 
-TEnding::~TEnding() {
-    secret_ending_active = 0;
-    stop_audio_streams();
+int get_ending_c_start_seconds(void) { return 140; }
+
+void TEnding::render() {}
+void ending_scene_nop_load() {}
+
+// The empty load/unload pair in ending_scene_callbacks
+void ending_scene_nop_release() {}
+
+void TEnding::start_ending_scene() {
+    set_screen_size(1.0f, 0.85f);
+    set_copy_clear_color_argb(0, 0, 0);
+    reset_controller_input_state();
+    init_map_lights(&default_scene_light_config);
+    new TCameraCtrl(tl_camera);
+    Vec a = {0.0f, 0.0f, 0.0f};
+    Vec b = {0.0f, 0.0f, -100.0f};
+    TCameraCtrl::select_active_controller(9);
+    set_active_camera_pose(&a, &b);
+    clear_resource_load_tasks();
+    run_load_callback_table(ending_scene_callbacks, sizeof(ending_scene_callbacks));
+    set_fallback_main_phase(MAIN_PHASE_TITLE);
+    set_queued_main_phase(MAIN_PHASE_TITLE);
+    play_area_music("ending.adx");
+    create_quad_sprites();
+    new TEnding;
+    render_tick();
 }
 
-TEnding::TEnding() : TObject(tl_window) {
-    m_name = TEnding::class_name;
-    reset_ending_stub();
-    cleanup_game_objects();
-    set_current_floor_area(1);
-    switch (get_video_standard()) {
-    case 0: timing_rate = 30; break;
-    case 1: timing_rate = 25; break;
+void TEnding::start_secret_ending_scene() {
+    secret_ending_active = 1;
+    TEnding::start_ending_scene();
+}
+
+void run_game_frame(void) {
+    begin_gx_frame();
+    update_controller_input();
+    update_keyboard_input_frame();
+    main_task.begin_frame();
+    main_task.run_task();
+    main_task.render();
+    main_task.render_screen_overlay();
+    process_async_file_reads();
+    update_sound_request_slots();
+    noop();
+    if (static_cast<s8>(poll_reset_request()) != 0) {
+        switch_to_fallback_main_phase();
     }
-    new TEndingPic(tl_01);
-    new TEndingAB(this);
-    new TEndingC(this);
-    ending_frame_counter = 0;
-    phase = 0;
-    elapsed_ticks = 0;
-    TAdRicoRingCtrl *ring = new TAdRicoRingCtrl(this);
-    ring_controller = ring;
-    if (ring_controller != NULL)
-        ring_controller->start_fade_all(2.0f * (f32)timing_rate);
-    new TAdEndText(this);
+    if (is_ready() != 0) {
+        request_main_phase(MAIN_PHASE_RESET);
+    }
+    render_tick();
 }
 
-void reset_ending_stub() {}
+void release_ending_scene(void) {
+    stop_audio_streams();
+    main_task.delete_layer_children();
+    call_funcs_reverse(ending_scene_callbacks, sizeof(ending_scene_callbacks));
+    render_tick();
+}

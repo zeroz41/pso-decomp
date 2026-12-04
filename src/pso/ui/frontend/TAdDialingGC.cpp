@@ -40,7 +40,6 @@ void TAdDialingGC::create() {
 
 TAdDialingGC *TAdDialingGC::instance;
 
-#pragma readonly_strings on
 const char *TAdDialingGC::name = "TAdDialingGC";
 
 TAdDialingGC::TAdDialingGC(TObject *parent) : TObject(parent) {

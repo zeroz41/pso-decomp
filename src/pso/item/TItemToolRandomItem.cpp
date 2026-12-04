@@ -8,8 +8,18 @@
 #include "pso/item/item_pmt.h"
 #include <stdlib.h>
 
+TItem *TItemToolRandomItem::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemToolRandomItem(tl_05, item);
+    }
+    return NULL;
+}
 
+TItemToolRandomItem::TItemToolRandomItem(TObject *parent, u8 *item) : TItemObject(parent, item) {
+    clear_item_flags(ITEM_FLAG_CONSUMABLE);
+}
 
+TItemToolRandomItem::~TItemToolRandomItem() {}
 
 void TItemToolRandomItem::apply_use_effect() {
     ItemChoiceList *list;
@@ -32,17 +42,4 @@ void TItemToolRandomItem::apply_use_effect() {
         }
     }
     consume_item_by_id(this->get_item_id());
-}
-
-TItemToolRandomItem::~TItemToolRandomItem() {}
-
-TItemToolRandomItem::TItemToolRandomItem(TObject *parent, u8 *item) : TItemObject(parent, item) {
-    clear_item_flags(ITEM_FLAG_CONSUMABLE);
-}
-
-TItem *TItemToolRandomItem::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemToolRandomItem(tl_05, item);
-    }
-    return NULL;
 }

@@ -15,17 +15,8 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/TCharSaveSequence.h"
 #include "pso/system/MallocLoadFilePrc.h"
-
-void exit_char_create_scene(void) {
-    s32 *task;
-    stop_audio_streams();
-    task = (s32 *)&main_task;
-    task = (s32 *)&main_task;
-    main_task.delete_layer_children();
-    free_all_resources();
-    render_tick();
-}
 extern "C" {
+
 void run_main_frame(void) {
     s32 *task;
     begin_gx_frame();
@@ -56,4 +47,14 @@ void run_main_frame(void) {
     }
     render_tick();
 }
+}
+
+void exit_char_create_scene(void) {
+    s32 *task;
+    stop_audio_streams();
+    task = (s32 *)&main_task;
+    task = (s32 *)&main_task;
+    main_task.delete_layer_children();
+    free_all_resources();
+    render_tick();
 }

@@ -5,6 +5,16 @@
 #include "pso/item/TItem.h"
 #include "pso/system/task/TMainTask.h"
 
+TItem *TItemWeaponDelsabersBuster::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponDelsabersBuster(tl_05, item);
+    }
+    return NULL;
+}
+TItemWeaponDelsabersBuster::TItemWeaponDelsabersBuster(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+
+TItemWeaponDelsabersBuster::~TItemWeaponDelsabersBuster() {}
+
 void TItemWeaponDelsabersBuster::update_weapon() {
     NJS_OBJECT *model;
 
@@ -13,14 +23,4 @@ void TItemWeaponDelsabersBuster::update_weapon() {
     if (model != NULL) {
         scroll_item_model_uvs(model->child, 2, 0, 1);
     }
-}
-
-TItemWeaponDelsabersBuster::~TItemWeaponDelsabersBuster() {}
-TItemWeaponDelsabersBuster::TItemWeaponDelsabersBuster(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
-
-TItem *TItemWeaponDelsabersBuster::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponDelsabersBuster(tl_05, item);
-    }
-    return NULL;
 }

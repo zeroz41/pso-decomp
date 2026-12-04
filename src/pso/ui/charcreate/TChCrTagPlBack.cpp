@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"
@@ -7,10 +8,7 @@
 #include "pso/math/TMath.h"
 #include "pso/system/vector.h"
 
-#pragma push
-#pragma readonly_strings on
 const char *TChCrTagPlBack::name = "TChCrTagPlBack";
-#pragma pop
 
 extern const vec2f tag_back_top_left;
 extern const vec2f tag_back_top_right;

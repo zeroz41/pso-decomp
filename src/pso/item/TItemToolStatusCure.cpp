@@ -4,6 +4,17 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/item/TItem.h"
 
+TItem *TItemToolStatusCure::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemToolStatusCure(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemToolStatusCure::TItemToolStatusCure(TObject *parent, u8 *item) : TItemObject(parent, item) {}
+
+TItemToolStatusCure::~TItemToolStatusCure() {}
+
 void TItemToolStatusCure::apply_use_effect() {
     switch ((s32) (this->get_item_index())) {
     case 0:
@@ -13,15 +24,4 @@ void TItemToolStatusCure::apply_use_effect() {
         owner->cure_paralysis();
         return;
     }
-}
-
-TItemToolStatusCure::~TItemToolStatusCure() {}
-
-TItemToolStatusCure::TItemToolStatusCure(TObject *parent, u8 *item) : TItemObject(parent, item) {}
-
-TItem *TItemToolStatusCure::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemToolStatusCure(tl_05, item);
-    }
-    return NULL;
 }

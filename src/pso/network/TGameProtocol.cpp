@@ -76,7 +76,6 @@ TGameProtocol *TGameProtocol::instance;
 const char *TGameProtocol::class_name = "TGameProtocol";
 s32 dispatching_own_subcommand;
 
-
 struct game_command_header;
 u32 lbl_804C5238[10] = { 0 };
 
@@ -256,28 +255,145 @@ PsoCommandHandler pso_command_dispatch_table[] = {
     {0x00, 0x0000, NULL},
 };
 
-void handle_6x9E_player_camera_shutter_sound(void) {
-
+void G_LegacyActivateSwitchByToken_6x04::bswap() {
+    ((G_ClientIDHeader *)&header)->bswap();
+    bswap_16(&switch_token);
+    bswap_16(&unused);
 }
 
-void handle_6x04_legacy_activate_switch_by_token(G_LegacyActivateSwitchByToken_6x04 *packet) {
-    packet->bswap();
-    activate_door_key(packet->header.param, packet->switch_token);
+void broadcast_subcommand(void *cmd) {
+    TObject *client;
+
+    if ((s32) TLobby::join_state_flag == 1) {
+        send_subcommand(cmd);
+        return;
+    }
+    if (game_protocol_instance != NULL) {
+        client = game_protocol_instance->m_down;
+        while (client != NULL) {
+            append_command_to_batch_buffer((TPacket *)client, (u8 *)cmd);
+            client = client->m_next;
+        }
+    }
+    dispatching_own_subcommand = 1;
+    dispatch_6x_subcommand((G_ParameterHeader *)cmd);
+    dispatching_own_subcommand = 0;
 }
 
-void handle_6x03(void) {  }
-void handle_6x02(void) {  }
+void send_subcommand(void *cmd) {
+    game_command *packet = (game_command *)cmd;
+    s32 size = packet->header.size * 4;
+    if (TLobby::protocol_instance != NULL) {
+        TLobby::protocol_instance->send_pso_data(*packet, size);
+    }
+    dispatching_own_subcommand = 1;
+    dispatch_6x_subcommand((G_ParameterHeader *)packet);
+    dispatching_own_subcommand = 0;
+}
 
-void dispatch_6x_subcommand(G_ParameterHeader *command) {
+void game_command::send() {
+    int size = header.size * 4;
+    if (TLobby::protocol_instance != NULL) {
+        TLobby::protocol_instance->send_pso_data(*this, size);
+    }
+}
+
+void game_command::send_to_client(u32 client_id) {
+    s32 size;
+    size = header.size * 4;
+    if ((u32) local_client_id == client_id) {
+        dispatching_own_subcommand = 1;
+        dispatch_6x_subcommand((G_ParameterHeader *)this);
+        dispatching_own_subcommand = 0;
+        return;
+    }
+    if (TLobby::protocol_instance != NULL) {
+        TLobby::protocol_instance->send_pso_data2(client_id, *this, size);
+    }
+}
+
+void send_subcommand_to_leader(void *cmd) {
+    s32 size;
+    game_command *packet = (game_command *)cmd;
+
+    size = packet->header.size * 4;
+    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
+        dispatching_own_subcommand = 1;
+        dispatch_6x_subcommand((G_ParameterHeader *)packet);
+        dispatching_own_subcommand = 0;
+        return;
+    }
+    if (TLobby::protocol_instance != NULL) {
+        TLobby::protocol_instance->send_pso_data2(designated_client_id, *packet, size);
+    }
+}
+
+void long_game_command_union::send_to_client(u32 client_id) {
+    u32 size;
+
+    size = ext_game_cmd.header.size;
+    bswap_32(&size);
+    if ((u32) local_client_id == client_id) {
+        dispatching_own_subcommand = 1;
+        dispatch_6x_subcommand((G_ParameterHeader *)this);
+        dispatching_own_subcommand = 0;
+        return;
+    }
+    if (TLobby::protocol_instance != NULL) {
+        TLobby::protocol_instance->send_pso_data_long2(client_id, game_cmd, size);
+    }
+}
+
+TGameProtocol::TGameProtocol(TObject *parent) : TObject(parent) {
+    m_name = class_name;
+    instance = this;
+    frame_slot = 0;
+    game_protocol_instance = new TObject(this);
+}
+
+TGameProtocol::~TGameProtocol() {
+    game_protocol_instance = 0;
+}
+
+void dispatch_pso_data_commands(TPacket *packet);
+
+void TGameProtocol::run_task() {
+    TPacket *n;
+    for (n = (TPacket *)game_protocol_instance->m_down; n != 0; n = (TPacket *)n->m_next) {
+        debug_printf("Packet %s %x", n->m_name, n);
+        if (n->m_buffer_cleared == 0) {
+            dispatch_pso_data_commands(n);
+            n->recv();
+        }
+        if (n->m_id == frame_slot) {
+            flush_packet_send_buffer(n);
+            n->clear_send_buffer();
+        }
+    }
+    frame_slot = (frame_slot + 1) & 3;
+}
+
+// The commands a packet received: m_buffer_offset walks m_packet_buffer up to m_size.
+void dispatch_pso_data_commands(TPacket *packet) {
+    char msg[128];
+    extended_game_command_header *command;
     s32 i;
-    char buf[128];
-    s32 key = command->subcommand;
-    for (i = 0; pso_command_dispatch_table[i].command != 0; i++) {
-        if (key == pso_command_dispatch_table[i].command && (pso_command_dispatch_table[i].area_mask & subcommand_area_masks[get_current_floor_area()])) {
-            sprintf(buf, "RcvPsoData2 %d %d", command->subcommand, command->size);
-            debug_print(buf);
-            pso_command_dispatch_table[i].handle((game_command_header *)command);
-            return;
+    while (packet->m_buffer_offset < packet->m_size) {
+        command = (extended_game_command_header *)&packet->m_packet_buffer[packet->m_buffer_offset];
+        for (i = 0; pso_command_dispatch_table[i].command != 0; i++) {
+            if ((u8)command->header.command == pso_command_dispatch_table[i].command) {
+                sprintf(msg, "RcvPsoData %d %d", (u8)command->header.command, command->header.size);
+                debug_print(msg);
+                if (pso_command_dispatch_table[i].area_mask & subcommand_area_masks[get_current_floor_area()]) {
+                    pso_command_dispatch_table[i].handle(&command->header);
+                }
+                break;
+            }
+        }
+        if (command->header.size != 0) {
+            packet->m_buffer_offset += command->header.size * 4;
+        } else {
+            packet->m_buffer_offset += command->size;
         }
     }
 }
@@ -320,143 +436,28 @@ void TPsoDataBuf::recv_pso_data_buf(size_t size) {
     }
 }
 
-// The commands a packet received: m_buffer_offset walks m_packet_buffer up to m_size.
-void dispatch_pso_data_commands(TPacket *packet) {
-    char msg[128];
-    extended_game_command_header *command;
+void dispatch_6x_subcommand(G_ParameterHeader *command) {
     s32 i;
-    while (packet->m_buffer_offset < packet->m_size) {
-        command = (extended_game_command_header *)&packet->m_packet_buffer[packet->m_buffer_offset];
-        for (i = 0; pso_command_dispatch_table[i].command != 0; i++) {
-            if ((u8)command->header.command == pso_command_dispatch_table[i].command) {
-                sprintf(msg, "RcvPsoData %d %d", (u8)command->header.command, command->header.size);
-                debug_print(msg);
-                if (pso_command_dispatch_table[i].area_mask & subcommand_area_masks[get_current_floor_area()]) {
-                    pso_command_dispatch_table[i].handle(&command->header);
-                }
-                break;
-            }
-        }
-        if (command->header.size != 0) {
-            packet->m_buffer_offset += command->header.size * 4;
-        } else {
-            packet->m_buffer_offset += command->size;
+    char buf[128];
+    s32 key = command->subcommand;
+    for (i = 0; pso_command_dispatch_table[i].command != 0; i++) {
+        if (key == pso_command_dispatch_table[i].command && (pso_command_dispatch_table[i].area_mask & subcommand_area_masks[get_current_floor_area()])) {
+            sprintf(buf, "RcvPsoData2 %d %d", command->subcommand, command->size);
+            debug_print(buf);
+            pso_command_dispatch_table[i].handle((game_command_header *)command);
+            return;
         }
     }
 }
+void handle_6x02(void) {  }
 
-void TGameProtocol::run_task() {
-    TPacket *n;
-    for (n = (TPacket *)game_protocol_instance->m_down; n != 0; n = (TPacket *)n->m_next) {
-        debug_printf("Packet %s %x", n->m_name, n);
-        if (n->m_buffer_cleared == 0) {
-            dispatch_pso_data_commands(n);
-            n->recv();
-        }
-        if (n->m_id == frame_slot) {
-            flush_packet_send_buffer(n);
-            n->clear_send_buffer();
-        }
-    }
-    frame_slot = (frame_slot + 1) & 3;
+void handle_6x03(void) {  }
+
+void handle_6x04_legacy_activate_switch_by_token(G_LegacyActivateSwitchByToken_6x04 *packet) {
+    packet->bswap();
+    activate_door_key(packet->header.param, packet->switch_token);
 }
 
-TGameProtocol::~TGameProtocol() {
-    game_protocol_instance = 0;
-}
+void handle_6x9E_player_camera_shutter_sound(void) {
 
-TGameProtocol::TGameProtocol(TObject *parent) : TObject(parent) {
-    m_name = class_name;
-    instance = this;
-    frame_slot = 0;
-    game_protocol_instance = new TObject(this);
-}
-
-void long_game_command_union::send_to_client(u32 client_id) {
-    u32 size;
-
-    size = ext_game_cmd.header.size;
-    bswap_32(&size);
-    if ((u32) local_client_id == client_id) {
-        dispatching_own_subcommand = 1;
-        dispatch_6x_subcommand((G_ParameterHeader *)this);
-        dispatching_own_subcommand = 0;
-        return;
-    }
-    if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data_long2(client_id, game_cmd, size);
-    }
-}
-
-void send_subcommand_to_leader(void *cmd) {
-    s32 size;
-    game_command *packet = (game_command *)cmd;
-
-    size = packet->header.size * 4;
-    if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-        dispatching_own_subcommand = 1;
-        dispatch_6x_subcommand((G_ParameterHeader *)packet);
-        dispatching_own_subcommand = 0;
-        return;
-    }
-    if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data2(designated_client_id, *packet, size);
-    }
-}
-
-void game_command::send_to_client(u32 client_id) {
-    s32 size;
-    size = header.size * 4;
-    if ((u32) local_client_id == client_id) {
-        dispatching_own_subcommand = 1;
-        dispatch_6x_subcommand((G_ParameterHeader *)this);
-        dispatching_own_subcommand = 0;
-        return;
-    }
-    if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data2(client_id, *this, size);
-    }
-}
-
-void game_command::send() {
-    int size = header.size * 4;
-    if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data(*this, size);
-    }
-}
-
-void send_subcommand(void *cmd) {
-    game_command *packet = (game_command *)cmd;
-    s32 size = packet->header.size * 4;
-    if (TLobby::protocol_instance != NULL) {
-        TLobby::protocol_instance->send_pso_data(*packet, size);
-    }
-    dispatching_own_subcommand = 1;
-    dispatch_6x_subcommand((G_ParameterHeader *)packet);
-    dispatching_own_subcommand = 0;
-}
-
-void broadcast_subcommand(void *cmd) {
-    TObject *client;
-
-    if ((s32) TLobby::join_state_flag == 1) {
-        send_subcommand(cmd);
-        return;
-    }
-    if (game_protocol_instance != NULL) {
-        client = game_protocol_instance->m_down;
-        while (client != NULL) {
-            append_command_to_batch_buffer((TPacket *)client, (u8 *)cmd);
-            client = client->m_next;
-        }
-    }
-    dispatching_own_subcommand = 1;
-    dispatch_6x_subcommand((G_ParameterHeader *)cmd);
-    dispatching_own_subcommand = 0;
-}
-
-void G_LegacyActivateSwitchByToken_6x04::bswap() {
-    ((G_ClientIDHeader *)&header)->bswap();
-    bswap_16(&switch_token);
-    bswap_16(&unused);
 }

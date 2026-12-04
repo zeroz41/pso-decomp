@@ -12,8 +12,39 @@
 #include "pso/system/NinjaTypes.h"
 
 const char *now_loading_class_name = "TNowLoading";
+void TNowLoading::setup() {  }
 
-void TNowLoading::render() {  }
+void TNowLoading::cleanup() {  }
+
+TNowLoading::TNowLoading(TObject *parent, Vec *pos) : TObject(parent) {
+    Vec dir;
+    s32 out[3];
+    this->m_name = now_loading_class_name;
+    VecCopy(&this->m_position, pos);
+    out[0] = 0;
+    out[1] = 0;
+    out[2] = 0;
+    dir.x = -ninja_camera.vx;
+    dir.y = -ninja_camera.vy;
+    dir.z = -ninja_camera.vz;
+    direction_to_rotation_xz((u8 *)&dir, &out[0], &out[2]);
+    this->m_position.x = __fmadds(65.0f, ninja_camera.vx, ninja_camera.px);
+    this->m_position.y = __fmadds(65.0f, ninja_camera.vy, ninja_camera.py);
+    this->m_position.z = __fmadds(65.0f, ninja_camera.vz, ninja_camera.pz);
+    this->m_particles[0] = NULL;
+    this->m_particles[1] = NULL;
+    this->m_particles[2] = NULL;
+    this->m_particles[3] = NULL;
+    new TAdLoadNetworkGC(this, &this->m_position);
+    new TLoadingCur(this, &this->m_position);
+}
+
+TNowLoading::~TNowLoading() {
+    if (this->m_particles[0] != NULL) { this->m_particles[0]->queue_destruction(); this->m_particles[0] = NULL; }
+    if (this->m_particles[1] != NULL) { this->m_particles[1]->queue_destruction(); this->m_particles[1] = NULL; }
+    if (this->m_particles[2] != NULL) { this->m_particles[2]->queue_destruction(); this->m_particles[2] = NULL; }
+    if (this->m_particles[3] != NULL) { this->m_particles[3]->queue_destruction(); this->m_particles[3] = NULL; }
+}
 
 void TNowLoading::run_task() {
     Vec marker_position;
@@ -52,36 +83,4 @@ void TNowLoading::run_task() {
     }
 }
 
-TNowLoading::~TNowLoading() {
-    if (this->m_particles[0] != NULL) { this->m_particles[0]->queue_destruction(); this->m_particles[0] = NULL; }
-    if (this->m_particles[1] != NULL) { this->m_particles[1]->queue_destruction(); this->m_particles[1] = NULL; }
-    if (this->m_particles[2] != NULL) { this->m_particles[2]->queue_destruction(); this->m_particles[2] = NULL; }
-    if (this->m_particles[3] != NULL) { this->m_particles[3]->queue_destruction(); this->m_particles[3] = NULL; }
-}
-
-
-TNowLoading::TNowLoading(TObject *parent, Vec *pos) : TObject(parent) {
-    Vec dir;
-    s32 out[3];
-    this->m_name = now_loading_class_name;
-    VecCopy(&this->m_position, pos);
-    out[0] = 0;
-    out[1] = 0;
-    out[2] = 0;
-    dir.x = -ninja_camera.vx;
-    dir.y = -ninja_camera.vy;
-    dir.z = -ninja_camera.vz;
-    direction_to_rotation_xz((u8 *)&dir, &out[0], &out[2]);
-    this->m_position.x = __fmadds(65.0f, ninja_camera.vx, ninja_camera.px);
-    this->m_position.y = __fmadds(65.0f, ninja_camera.vy, ninja_camera.py);
-    this->m_position.z = __fmadds(65.0f, ninja_camera.vz, ninja_camera.pz);
-    this->m_particles[0] = NULL;
-    this->m_particles[1] = NULL;
-    this->m_particles[2] = NULL;
-    this->m_particles[3] = NULL;
-    new TAdLoadNetworkGC(this, &this->m_position);
-    new TLoadingCur(this, &this->m_position);
-}
-
-void TNowLoading::cleanup() {  }
-void TNowLoading::setup() {  }
+void TNowLoading::render() {  }

@@ -15,12 +15,28 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/switch/TSwitch.h"
 
+TOSwitchAttack::TOSwitchAttack(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    m_name = switch_attack_name;
+    apply_object_set_data(set_data);
+    init_params();
+    trigger_state = 0;
+    effect_timer = 0;
+}
 
-void TOSwitchAttack::render() {  }
+TOSwitchAttack::~TOSwitchAttack() {
 
+}
+void TOSwitchAttack::load_resources() {  }
+
+void TOSwitchAttack::free_resources() {  }
+
+void *TOSwitchAttack::create(ObjectSetData *set_data) {
+    return new TOSwitchAttack(tl_05, set_data);
+}
 
 #pragma push
 #pragma opt_lifetimes off
+
 void TOSwitchAttack::run_task() {
     u8 busy;
     s32 ok;
@@ -119,21 +135,4 @@ void TOSwitchAttack::run_task() {
 }
 #pragma pop
 
-void *TOSwitchAttack::create(ObjectSetData *set_data) {
-    return new TOSwitchAttack(tl_05, set_data);
-}
-
-void TOSwitchAttack::free_resources() {  }
-void TOSwitchAttack::load_resources() {  }
-
-TOSwitchAttack::~TOSwitchAttack() {
-
-}
-
-TOSwitchAttack::TOSwitchAttack(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    m_name = switch_attack_name;
-    apply_object_set_data(set_data);
-    init_params();
-    trigger_state = 0;
-    effect_timer = 0;
-}
+void TOSwitchAttack::render() {  }

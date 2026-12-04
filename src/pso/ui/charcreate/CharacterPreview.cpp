@@ -5,6 +5,23 @@
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/player/TPlyCharData.h"
 
+int CharacterPreview::is_unloaded() { return completion_flags == 0; }
+
+CharacterPreview::CharacterPreview(TObject *parent, void *visual, s32 load_slot) {
+    CharacterPreviewLoadArgs args;
+    copy_player_visual_record((disp_data_part2 *)&appearance, (disp_data_part2 *)visual);
+    completion_flags = 0xFF;
+    bind_appearance_texture_lists(&head_textures, &other_textures, &body_textures, &appearance);
+    args.appearance = &appearance;
+    args.completion_flags = &completion_flags;
+    args.load_slot = load_slot;
+    args.body_model = &body_model;
+    args.part_models = part_models;
+    args.body_textures = &body_textures.list;
+    args.other_textures = &other_textures.list;
+    args.head_textures = &head_textures.list;
+    request = create_ch_cr_load_req(parent, &args);
+}
 
 CharacterPreview::~CharacterPreview() {
     if (request != NULL && !is_unloaded()) {
@@ -30,21 +47,3 @@ CharacterPreview::~CharacterPreview() {
         body_textures.present = 0;
     }
 }
-
-CharacterPreview::CharacterPreview(TObject *parent, void *visual, s32 load_slot) {
-    CharacterPreviewLoadArgs args;
-    copy_player_visual_record((disp_data_part2 *)&appearance, (disp_data_part2 *)visual);
-    completion_flags = 0xFF;
-    bind_appearance_texture_lists(&head_textures, &other_textures, &body_textures, &appearance);
-    args.appearance = &appearance;
-    args.completion_flags = &completion_flags;
-    args.load_slot = load_slot;
-    args.body_model = &body_model;
-    args.part_models = part_models;
-    args.body_textures = &body_textures.list;
-    args.other_textures = &other_textures.list;
-    args.head_textures = &head_textures.list;
-    request = create_ch_cr_load_req(parent, &args);
-}
-
-int CharacterPreview::is_unloaded() { return completion_flags == 0; }

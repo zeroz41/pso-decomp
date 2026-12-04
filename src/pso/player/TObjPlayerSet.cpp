@@ -4,24 +4,11 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma push
-#pragma readonly_strings on
 const char *TObjPlayerSet::class_name = "TObjPlayerSet";
-#pragma pop
-
-void TObjPlayerSet::render() {  }
-void TObjPlayerSet::run_task() {  }
-
-void *TObjPlayerSet::create(ObjectSetData *set_data) {
-    return new TObjPlayerSet(tl_06, set_data);
-}
-
-TObjPlayerSet::~TObjPlayerSet() {
-
-}
 
 #pragma push
 #pragma opt_common_subs off
+
 TObjPlayerSet::TObjPlayerSet(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = class_name;
     apply_object_set_data(set_data);
@@ -34,3 +21,14 @@ TObjPlayerSet::TObjPlayerSet(TObject *parent, ObjectSetData *set_data) : TObjBas
     disallow_rendering();
 }
 #pragma pop
+
+TObjPlayerSet::~TObjPlayerSet() {
+
+}
+
+void *TObjPlayerSet::create(ObjectSetData *set_data) {
+    return new TObjPlayerSet(tl_06, set_data);
+}
+void TObjPlayerSet::run_task() {  }
+
+void TObjPlayerSet::render() {  }

@@ -11,31 +11,6 @@
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 #include "pso/network/TLobby.h"
 
-s32 TBoss4DarkFalz::has_instance() {
-    return (u8)((u8) (dark_falz_controller_instance != 0));
-}
-void ModelNodeTables::scroll_strips() {
-    s32 i;
-    scroll_u += 8;
-    for (i = 0; i < count; i++) {
-        if (items[i] != 0) {
-            items[i]->scroll_uvs(scroll_u, scroll_v);
-        }
-    }
-}
-
-void ModelNodeTables::destroy() {
-    s32 i;
-    for (i = 0; i < count; i++) {
-        if (items[i] != 0) {
-            delete items[i];
-            items[i] = 0;
-        }
-    }
-    delete[] items;
-    items = 0;
-}
-
 void ModelNodeTables::init(const ModelNodeSpec *specs, s32 spec_count) {
     BmlResource *h;
     s32 i;
@@ -59,4 +34,30 @@ void ModelNodeTables::init(const ModelNodeSpec *specs, s32 spec_count) {
         t = find_model_node(get_bml_model(h, r->model), r->node);
         items[i] = new StripBufferPair(t, r->texture_filter);
     }
+}
+
+void ModelNodeTables::destroy() {
+    s32 i;
+    for (i = 0; i < count; i++) {
+        if (items[i] != 0) {
+            delete items[i];
+            items[i] = 0;
+        }
+    }
+    delete[] items;
+    items = 0;
+}
+
+void ModelNodeTables::scroll_strips() {
+    s32 i;
+    scroll_u += 8;
+    for (i = 0; i < count; i++) {
+        if (items[i] != 0) {
+            items[i]->scroll_uvs(scroll_u, scroll_v);
+        }
+    }
+}
+
+s32 TBoss4DarkFalz::has_instance() {
+    return (u8)((u8) (dark_falz_controller_instance != 0));
 }

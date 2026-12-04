@@ -1,5 +1,4 @@
 #include "pso/ui/window/WindowVertexBufferAbi.h"
-#pragma defer_codegen on
 
 #include "pso/ui/window/TWindowWordSelectMode.h"
 #include "types.h"

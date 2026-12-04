@@ -81,7 +81,6 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "AngleUnits.h"
 
-
 // The mode the scene machine shows (create_mode_scene picks the scene object by it) and the one
 // before it (sync_mode_state).
 s32 multi_chg_game_mode_state = 29;
@@ -137,183 +136,130 @@ FloorResourceCallbacks lobby_scene_release_callback_table[7] = {
     {load_chr_sel_slot_texture, free_chr_sel_slot_texture},
     {update_menu_cursor_selection, free_global_object},
 };
+void TAdMultiChgGameModeGC::sync_mode_state() { chg_game_mode_state_synced = multi_chg_game_mode_state; }
+void TAdMultiChgGameModeGC::init_title_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_title_scene(); render_tick(); }
+void TAdMultiChgGameModeGC::init_story_select_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_story_select_scene(); render_tick(); }
+void TAdMultiChgGameModeGC::init_time_set_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_time_set_scene(); render_tick(); }
+void TAdMultiChgGameModeGC::init_multi_save_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_multi_save_scene(); render_tick(); }
+void TAdMultiChgGameModeGC::init_enter_password_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_enter_password_scene(); render_tick(); }
+void TAdMultiChgGameModeGC::init_trial_agreement_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_trial_agreement_scene(); render_tick(); }
 
-s32 TAdMultiChgGameModeGC::is_input_phase_active() {
-    s32 r = 0;
-    switch (get_main_phase()) {
-    case MAIN_PHASE_RESET:
-    case MAIN_PHASE_LOGO:
-    case MAIN_PHASE_OPENING_MOVIE:
-    case MAIN_PHASE_EPISODE2_ENDING:
-    case MAIN_PHASE_ENTER_PASSWORD:
-    case MAIN_PHASE_EPISODE1_SECRET_ENDING:
+void TAdMultiChgGameModeGC::open_ep3_exist_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 28;
+    game_mode_scene_change_state = 1;
+}
+void TAdMultiChgGameModeGC::init_level_select_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_level_select_scene(); render_tick(); }
+
+void TAdMultiChgGameModeGC::init_dialing_select_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_dialing_select_scene(); render_tick(); }
+
+void run_game_mode_select_frame(void) {
+    switch (game_mode_scene_change_state) {
+    case 0:
         break;
-    case MAIN_PHASE_TITLE:
-    case MAIN_PHASE_DIALING_SELECT:
-    case MAIN_PHASE_STORY_SELECT:
-    case MAIN_PHASE_MULTI_SAVE:
-    case MAIN_PHASE_TIME_SET:
-    case MAIN_PHASE_TRIAL_AGREEMENT:
-    case MAIN_PHASE_LEVEL_SELECT:
-        switch (multi_chg_game_mode_state) {
-        case 7:
-        case 14:
-        case 24:
-            r = 1;
-            break;
-        default:
-            r = 0;
-            break;
+    case 1:
+        if (game_mode_scene_instance != NULL) {
+            game_mode_scene_instance->queue_destruction();
+            game_mode_scene_instance = NULL;
         }
+        game_mode_scene_change_state = 2;
         break;
-    case MAIN_PHASE_CHAR_CREATE:
-        r = 1;
+    case 2:
+        game_mode_scene_change_state = 0;
+        TAdMultiChgGameModeGC::create_mode_scene();
         break;
     }
-    return r;
-}
-
-void TAdMultiChgGameModeGC::set_default_camera() {
-    Vec a = {0.0f, 0.0f, 0.0f};
-    Vec b = {0.0f, 0.0f, -100.0f};
-    activate_camera_mode(9);
-    set_active_camera_pose(&a, &b);
-}
-
-void TAdMultiChgGameModeGC::open_dialing_select_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 3;
-    game_mode_scene_change_state = 1;
-}
-void TAdMultiChgGameModeGC::open_level_select_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 1;
-    game_mode_scene_change_state = 1;
-}
-void TAdMultiChgGameModeGC::apply_bgm_col_ctrl(const char *name) {
-    if (strcmp((const char *)get_current_slot_entry(), name) != 0) {
-        play_area_music((char *)name);
+    begin_gx_frame();
+    update_controller_input();
+    update_keyboard_input_frame();
+    main_task.begin_frame();
+    main_task.run_task();
+    main_task.render();
+    main_task.render_screen_overlay();
+    process_async_file_reads();
+    update_sound_request_slots();
+    TAdSinglePlyChrSelectGC::run_save_load_sequence();
+    noop();
+    if (get_card_load_sequence_state() == 0) {
+        if (static_cast<s8>(poll_reset_request()) != 0) {
+            switch_to_fallback_main_phase();
+        }
+        if (is_ready() != 0) {
+            request_main_phase(MAIN_PHASE_RESET);
+        }
     }
-}
-void TAdMultiChgGameModeGC::open_pso_pass_save_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 26;
-    game_mode_scene_change_state = 1;
-}
-void TAdMultiChgGameModeGC::open_enter_ppp_pass_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 25;
-    game_mode_scene_change_state = 1;
-}
-void TAdMultiChgGameModeGC::set_mode_18() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 24;
-    game_mode_scene_change_state = 1;
-}
-void TAdMultiChgGameModeGC::open_trial_agreement_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 23;
-    game_mode_scene_change_state = 1;
-}
-void TAdMultiChgGameModeGC::open_ex_net_confirm_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 21;
-    game_mode_scene_change_state = 1;
-}
-void TAdMultiChgGameModeGC::open_sn_ak_pass_confirm_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 20;
-    game_mode_scene_change_state = 1;
-}
-void TAdMultiChgGameModeGC::open_lic_agreement_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 17;
-    game_mode_scene_change_state = 1;
+    render_tick();
 }
 
-void TAdMultiChgGameModeGC::open_enter_password_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 16;
-    game_mode_scene_change_state = 1;
+void init_game_mode_select_scene(void) {
+    s32 i;
+    f32 c;
+    void *p;
+    set_screen_size(1.0f, 1.0f);
+    set_copy_clear_color_argb(0, 0, 0);
+    for (i = 0; i < 128; i++) {
+    }
+    reset_controller_input_state();
+    clear_resource_load_tasks();
+    reset_keyboard_state();
+    apply_phase_keyboard_mode();
+    run_load_callback_table(game_mode_select_scene_callbacks, sizeof(game_mode_select_scene_callbacks));
+    if (is_area_transfer_pending()) {
+        invoke_callback();
+        TLobby::clear_callback_and_reset_keyboard();
+        reset_keyboard_state();
+        return;
+    }
+    run_load_callback_table(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
+    if (is_area_transfer_pending()) {
+        invoke_callback();
+        TLobby::clear_callback_and_reset_keyboard();
+        reset_keyboard_state();
+        return;
+    }
+    TLobby::clear_callback_and_reset_keyboard();
+    TParticleCtrl::init_heap(0x100000);
+    init_menu_scene_lights(&default_scene_light_config, 4);
+    scene_light_state.direction.y = -1.0f * sin_table_lookup(ANGLE_DEGREES(30));
+    c = cos_table_lookup(ANGLE_DEGREES(30));
+    scene_light_state.direction.x = c * sin_table_lookup(0x9000);
+    scene_light_state.direction.z = c * cos_table_lookup(0x9000);
+    new TCameraCtrl(tl_camera);
+    {
+        Vec eye = game_mode_scene_camera_eye;
+        Vec at = game_mode_scene_camera_target;
+        TCameraCtrl::select_active_controller(9);
+        set_active_camera_pose(&eye, &at);
+    }
+    create_quad_sprites();
+    p = (void *)new TWindowCtrlMain();
+    game_mode_scene_instance = 0;
+    load_floor_sound_bank(0);
 }
 
-void TAdMultiChgGameModeGC::open_enter_serial_access_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 15;
-    game_mode_scene_change_state = 1;
+void release_scene_resources() {
+    refresh_render_state();
+    stop_audio_streams();
+    if (game_mode_scene_instance != NULL) {
+        game_mode_scene_instance->queue_destruction();
+        game_mode_scene_instance = NULL;
+    }
+    main_task.delete_layer_children();
+    call_funcs_reverse(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
+    call_funcs_reverse(game_mode_select_scene_callbacks, sizeof(game_mode_select_scene_callbacks));
+    TParticleCtrl::free_heap();
+    clear_resource_load_tasks();
+    render_tick();
 }
 
-void TAdMultiChgGameModeGC::set_mode_state_0e() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 14;
-    game_mode_scene_change_state = 1;
+void load_lobby_scene_resources(void) {
+    run_load_callback_table(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
 }
 
-void TAdMultiChgGameModeGC::set_mode_state_0d() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 13;
-    game_mode_scene_change_state = 1;
+void unload_lobby_scene_resources(void) {
+    call_funcs_reverse(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
 }
 
-void TAdMultiChgGameModeGC::open_multi_sel_game_mode_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 12;
-    game_mode_scene_change_state = 1;
-}
-
-void TAdMultiChgGameModeGC::open_multi_chg_game_mode_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 11;
-    game_mode_scene_change_state = 1;
-}
-
-void TAdMultiChgGameModeGC::open_multi_confirm_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 10;
-    game_mode_scene_change_state = 1;
-}
-
-void TAdMultiChgGameModeGC::open_multi_save_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 9;
-    game_mode_scene_change_state = 1;
-}
-
-void TAdMultiChgGameModeGC::open_time_set_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 8;
-    game_mode_scene_change_state = 1;
-}
-
-void TAdMultiChgGameModeGC::open_multi_ply_chr_select_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 7;
-    game_mode_scene_change_state = 1;
-}
-
-void TAdMultiChgGameModeGC::open_single_ply_chr_select_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 6;
-    game_mode_scene_change_state = 1;
-}
-
-void TAdMultiChgGameModeGC::open_select_game_mode_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 5;
-    game_mode_scene_change_state = 1;
-}
-
-void TAdMultiChgGameModeGC::open_story_select_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 4;
-    game_mode_scene_change_state = 1;
-}
-
-void TAdMultiChgGameModeGC::open_title_scene() {
-    TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 0;
-    game_mode_scene_change_state = 1;
-}
 void TAdMultiChgGameModeGC::create_mode_scene() {
     TObject *p;
     switch (multi_chg_game_mode_state) {
@@ -422,125 +368,188 @@ void TAdMultiChgGameModeGC::create_mode_scene() {
     }
 }
 
-
-void unload_lobby_scene_resources(void) {
-    call_funcs_reverse(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
-}
-void load_lobby_scene_resources(void) {
-    run_load_callback_table(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
-}
-
-void release_scene_resources() {
-    refresh_render_state();
-    stop_audio_streams();
-    if (game_mode_scene_instance != NULL) {
-        game_mode_scene_instance->queue_destruction();
-        game_mode_scene_instance = NULL;
-    }
-    main_task.delete_layer_children();
-    call_funcs_reverse(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
-    call_funcs_reverse(game_mode_select_scene_callbacks, sizeof(game_mode_select_scene_callbacks));
-    TParticleCtrl::free_heap();
-    clear_resource_load_tasks();
-    render_tick();
-}
-void init_game_mode_select_scene(void) {
-    s32 i;
-    f32 c;
-    void *p;
-    set_screen_size(1.0f, 1.0f);
-    set_copy_clear_color_argb(0, 0, 0);
-    for (i = 0; i < 128; i++) {
-    }
-    reset_controller_input_state();
-    clear_resource_load_tasks();
-    reset_keyboard_state();
-    apply_phase_keyboard_mode();
-    run_load_callback_table(game_mode_select_scene_callbacks, sizeof(game_mode_select_scene_callbacks));
-    if (is_area_transfer_pending()) {
-        invoke_callback();
-        TLobby::clear_callback_and_reset_keyboard();
-        reset_keyboard_state();
-        return;
-    }
-    run_load_callback_table(lobby_scene_release_callback_table, sizeof(lobby_scene_release_callback_table));
-    if (is_area_transfer_pending()) {
-        invoke_callback();
-        TLobby::clear_callback_and_reset_keyboard();
-        reset_keyboard_state();
-        return;
-    }
-    TLobby::clear_callback_and_reset_keyboard();
-    TParticleCtrl::init_heap(0x100000);
-    init_menu_scene_lights(&default_scene_light_config, 4);
-    scene_light_state.direction.y = -1.0f * sin_table_lookup(ANGLE_DEGREES(30));
-    c = cos_table_lookup(ANGLE_DEGREES(30));
-    scene_light_state.direction.x = c * sin_table_lookup(0x9000);
-    scene_light_state.direction.z = c * cos_table_lookup(0x9000);
-    new TCameraCtrl(tl_camera);
-    {
-        Vec eye = game_mode_scene_camera_eye;
-        Vec at = game_mode_scene_camera_target;
-        TCameraCtrl::select_active_controller(9);
-        set_active_camera_pose(&eye, &at);
-    }
-    create_quad_sprites();
-    p = (void *)new TWindowCtrlMain();
-    game_mode_scene_instance = 0;
-    load_floor_sound_bank(0);
-}
-
-void run_game_mode_select_frame(void) {
-    switch (game_mode_scene_change_state) {
-    case 0:
-        break;
-    case 1:
-        if (game_mode_scene_instance != NULL) {
-            game_mode_scene_instance->queue_destruction();
-            game_mode_scene_instance = NULL;
-        }
-        game_mode_scene_change_state = 2;
-        break;
-    case 2:
-        game_mode_scene_change_state = 0;
-        TAdMultiChgGameModeGC::create_mode_scene();
-        break;
-    }
-    begin_gx_frame();
-    update_controller_input();
-    update_keyboard_input_frame();
-    main_task.begin_frame();
-    main_task.run_task();
-    main_task.render();
-    main_task.render_screen_overlay();
-    process_async_file_reads();
-    update_sound_request_slots();
-    TAdSinglePlyChrSelectGC::run_save_load_sequence();
-    noop();
-    if (get_card_load_sequence_state() == 0) {
-        if (static_cast<s8>(poll_reset_request()) != 0) {
-            switch_to_fallback_main_phase();
-        }
-        if (is_ready() != 0) {
-            request_main_phase(MAIN_PHASE_RESET);
-        }
-    }
-    render_tick();
-}
-
-void TAdMultiChgGameModeGC::init_dialing_select_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_dialing_select_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_level_select_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_level_select_scene(); render_tick(); }
-
-
-void TAdMultiChgGameModeGC::open_ep3_exist_scene() {
+void TAdMultiChgGameModeGC::open_title_scene() {
     TAdMultiChgGameModeGC::sync_mode_state();
-    multi_chg_game_mode_state = 28;
+    multi_chg_game_mode_state = 0;
     game_mode_scene_change_state = 1;
 }
-void TAdMultiChgGameModeGC::init_trial_agreement_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_trial_agreement_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_enter_password_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_enter_password_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_multi_save_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_multi_save_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_time_set_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_time_set_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_story_select_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_story_select_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::init_title_phase() { init_game_mode_select_scene(); TAdMultiChgGameModeGC::open_title_scene(); render_tick(); }
-void TAdMultiChgGameModeGC::sync_mode_state() { chg_game_mode_state_synced = multi_chg_game_mode_state; }
+
+void TAdMultiChgGameModeGC::open_story_select_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 4;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_select_game_mode_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 5;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_single_ply_chr_select_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 6;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_multi_ply_chr_select_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 7;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_time_set_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 8;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_multi_save_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 9;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_multi_confirm_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 10;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_multi_chg_game_mode_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 11;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_multi_sel_game_mode_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 12;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::set_mode_state_0d() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 13;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::set_mode_state_0e() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 14;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_enter_serial_access_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 15;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_enter_password_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 16;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_lic_agreement_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 17;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_sn_ak_pass_confirm_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 20;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_ex_net_confirm_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 21;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_trial_agreement_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 23;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::set_mode_18() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 24;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_enter_ppp_pass_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 25;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_pso_pass_save_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 26;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::apply_bgm_col_ctrl(const char *name) {
+    if (strcmp((const char *)get_current_slot_entry(), name) != 0) {
+        play_area_music((char *)name);
+    }
+}
+
+void TAdMultiChgGameModeGC::open_level_select_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 1;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::open_dialing_select_scene() {
+    TAdMultiChgGameModeGC::sync_mode_state();
+    multi_chg_game_mode_state = 3;
+    game_mode_scene_change_state = 1;
+}
+
+void TAdMultiChgGameModeGC::set_default_camera() {
+    Vec a = {0.0f, 0.0f, 0.0f};
+    Vec b = {0.0f, 0.0f, -100.0f};
+    activate_camera_mode(9);
+    set_active_camera_pose(&a, &b);
+}
+
+s32 TAdMultiChgGameModeGC::is_input_phase_active() {
+    s32 r = 0;
+    switch (get_main_phase()) {
+    case MAIN_PHASE_RESET:
+    case MAIN_PHASE_LOGO:
+    case MAIN_PHASE_OPENING_MOVIE:
+    case MAIN_PHASE_EPISODE2_ENDING:
+    case MAIN_PHASE_ENTER_PASSWORD:
+    case MAIN_PHASE_EPISODE1_SECRET_ENDING:
+        break;
+    case MAIN_PHASE_TITLE:
+    case MAIN_PHASE_DIALING_SELECT:
+    case MAIN_PHASE_STORY_SELECT:
+    case MAIN_PHASE_MULTI_SAVE:
+    case MAIN_PHASE_TIME_SET:
+    case MAIN_PHASE_TRIAL_AGREEMENT:
+    case MAIN_PHASE_LEVEL_SELECT:
+        switch (multi_chg_game_mode_state) {
+        case 7:
+        case 14:
+        case 24:
+            r = 1;
+            break;
+        default:
+            r = 0;
+            break;
+        }
+        break;
+    case MAIN_PHASE_CHAR_CREATE:
+        r = 1;
+        break;
+    }
+    return r;
+}

@@ -14,20 +14,12 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-#pragma readonly_strings on
-
-
 extern "C" {
 const char *rader_col_name = "TObjRaderCol";
 const char *rader_hide_col_name = "TObjRaderHideCol";
 const char *rader_icon_name = "TObjRaderIcon";
 
 }
-
-
-// Deferred TU: code is generated last-defined-first, so the functions are written in
-// reverse address order (vtables and .text then come out in the original order).
-#pragma defer_codegen on
 
 TObjRaderCol::~TObjRaderCol() {
 
@@ -81,7 +73,6 @@ void TObjRaderCol::check_local_player_in_range() {
         }
     }
 }
-
 
 void TObjRaderCol::check_any_player_in_range() {
     s32 found;
@@ -141,7 +132,6 @@ void TObjRaderHideCol::run_task() {
 }
 
 void TObjRaderHideCol::render() {  }
-
 
 TObjRaderIcon::TObjRaderIcon(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = rader_icon_name;
@@ -212,7 +202,6 @@ void TObjRaderIcon::run_task() {
 }
 
 void TObjRaderIcon::render() {  }
-
 
 void *TObjRaderIcon::create(ObjectSetData *set_data) {
     return new TObjRaderIcon(tl_05, set_data);

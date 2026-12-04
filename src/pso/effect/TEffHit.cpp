@@ -2,8 +2,19 @@
 #include "pso/effect/TEffHit.h"
 #include "pso/system/vector.h"
 #include "pso/system/task/TObject.h"
-#pragma readonly_strings on
 const char *TEffHit::class_name = "TEffHit";
+
+void TEffHit::create(const Vec *position) {
+    new TEffHit(position);
+}
+
+TEffHit::TEffHit(const Vec* initial_position) : TEffect() {
+    m_name = class_name;
+    VecCopy(&position, initial_position);
+    state = 0;
+}
+
+TEffHit::~TEffHit() {}
 
 void TEffHit::run_task() {
     Vec shifted_position;
@@ -33,16 +44,4 @@ void TEffHit::run_task() {
         }
         return;
     }
-}
-
-TEffHit::~TEffHit() {}
-
-TEffHit::TEffHit(const Vec* initial_position) : TEffect() {
-    m_name = class_name;
-    VecCopy(&position, initial_position);
-    state = 0;
-}
-
-void TEffHit::create(const Vec *position) {
-    new TEffHit(position);
 }

@@ -8,13 +8,14 @@ const TObjMotionAction TObjNpcFemale::action_table[2] = {
 };
 u32 TObjNpcFemale::shared_resource;
 
-void TObjNpcFemale::request_action(s32 action) {
-    if (action != 1) {
-        this->requested_action = 0;
-        return;
-    }
-    this->requested_action = 1;
+TObjNpcFemale::TObjNpcFemale(TObject *parent) : TObjNpcBase(parent) {
+    init_motion((TObjMotionAction *)action_table, *npc_town_motion_data, 0);
+    set_motion_interpolation_flag();
 }
+
+TObjNpcFemale::~TObjNpcFemale() {}
+
+void TObjNpcFemale::load_resources() { shared_resource = town_npc_shared_resource; }
 
 void TObjNpcFemale::free_resources() {
     if (shared_resource != 0U) {
@@ -22,11 +23,10 @@ void TObjNpcFemale::free_resources() {
     }
 }
 
-void TObjNpcFemale::load_resources() { shared_resource = town_npc_shared_resource; }
-
-TObjNpcFemale::~TObjNpcFemale() {}
-
-TObjNpcFemale::TObjNpcFemale(TObject *parent) : TObjNpcBase(parent) {
-    init_motion((TObjMotionAction *)action_table, *npc_town_motion_data, 0);
-    set_motion_interpolation_flag();
+void TObjNpcFemale::request_action(s32 action) {
+    if (action != 1) {
+        this->requested_action = 0;
+        return;
+    }
+    this->requested_action = 1;
 }

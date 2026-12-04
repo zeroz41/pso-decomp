@@ -21,34 +21,46 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/npc/NpcPartnerControl.h"
 
-#pragma push
-#pragma readonly_strings on
 const char *TWindowReturnCity::class_name = "TWindowReturnCity";
-#pragma pop
 
 int TWindowReturnCity::client_scan_index;
-void return_to_city_after_defeat(TObject *) {
-    if ((TLobby::connection_lost != 1) && ((s32) TWindowReturnCity::client_scan_index < 4)) {
-        TObjPlayer *player = get_player_by_client_id(TWindowReturnCity::client_scan_index);
-        if (player != NULL) {
-            player->prepare_hospital_return();
-        }
-        floor_transition_state.set_next_floor(0, (int) (get_floor_map_terrain(0)));
-        mark_area_change_pending();
-        send_inter_level_warp_all(floor_transition_state.get_next_floor());
-        TWindowReturnCity::client_scan_index = 4;
+
+void TWindowCtrl::set_return_city_open() {
+    if (TWindowCtrl::instance != NULL) {
+        TWindowCtrl::instance->flags |= 0x20;
     }
 }
 
-s32 TWindowReturnCity::query_battle_state() {
-    TObjPlayer *player = get_player_by_client_id(client);
-    if (player == NULL) {
-        return 0;
+void TWindowCtrl::clear_return_city_open() {
+    if (TWindowCtrl::instance != NULL) {
+        TWindowCtrl::instance->flags &= ~0x20;
     }
-    return player->is_actor_dead();
 }
 
-void TWindowReturnCity::render() {  }
+void reset_return_city_scan_on_floor_load(void) { TWindowReturnCity::client_scan_index = 4; }
+
+void return_city_on_floor_free(void) {  }
+
+TWindowReturnCity::TWindowReturnCity(TObject *parent, s32 client) : TObject(parent) {
+    m_name = class_name;
+    this->client = client;
+    yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);
+    yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(67), get_window_layout_position(35), 206.0f);
+    yes_no_window->set_menu_selected_index(1);
+    TWindowCtrl::hide_client_lock_on_window(this->client);
+    TWindowCtrl::set_close_flag();
+    TWindowCtrl::set_return_city_open();
+    state = 0;
+}
+
+TWindowReturnCity::~TWindowReturnCity() {
+    if (yes_no_window != NULL) {
+        yes_no_window->close();
+        yes_no_window = NULL;
+    }
+}
+
+void return_to_city_after_defeat(TObject *);
 
 void TWindowReturnCity::run_task() {
     s32 selected_value;
@@ -95,38 +107,25 @@ void TWindowReturnCity::run_task() {
     }
 }
 
-TWindowReturnCity::~TWindowReturnCity() {
-    if (yes_no_window != NULL) {
-        yes_no_window->close();
-        yes_no_window = NULL;
+void TWindowReturnCity::render() {  }
+
+s32 TWindowReturnCity::query_battle_state() {
+    TObjPlayer *player = get_player_by_client_id(client);
+    if (player == NULL) {
+        return 0;
     }
+    return player->is_actor_dead();
 }
 
-TWindowReturnCity::TWindowReturnCity(TObject *parent, s32 client) : TObject(parent) {
-    m_name = class_name;
-    this->client = client;
-    yes_no_window = TWindowMessageYesNo::create(this, this->client, 0, 0);
-    yes_no_window->open_yes_no_prompt_with_text(TWindowSubStatusDisp::get_message_10(67), get_window_layout_position(35), 206.0f);
-    yes_no_window->set_menu_selected_index(1);
-    TWindowCtrl::hide_client_lock_on_window(this->client);
-    TWindowCtrl::set_close_flag();
-    TWindowCtrl::set_return_city_open();
-    state = 0;
-}
-
-void return_city_on_floor_free(void) {  }
-
-void reset_return_city_scan_on_floor_load(void) { TWindowReturnCity::client_scan_index = 4; }
-
-
-void TWindowCtrl::clear_return_city_open() {
-    if (TWindowCtrl::instance != NULL) {
-        TWindowCtrl::instance->flags &= ~0x20;
-    }
-}
-
-void TWindowCtrl::set_return_city_open() {
-    if (TWindowCtrl::instance != NULL) {
-        TWindowCtrl::instance->flags |= 0x20;
+void return_to_city_after_defeat(TObject *) {
+    if ((TLobby::connection_lost != 1) && ((s32) TWindowReturnCity::client_scan_index < 4)) {
+        TObjPlayer *player = get_player_by_client_id(TWindowReturnCity::client_scan_index);
+        if (player != NULL) {
+            player->prepare_hospital_return();
+        }
+        floor_transition_state.set_next_floor(0, (int) (get_floor_map_terrain(0)));
+        mark_area_change_pending();
+        send_inter_level_warp_all(floor_transition_state.get_next_floor());
+        TWindowReturnCity::client_scan_index = 4;
     }
 }

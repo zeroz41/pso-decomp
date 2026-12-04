@@ -2,9 +2,6 @@
 #include "pso/system/BmlResourceLoader.h"
 #include "pso/system/BmlAccessors.h"
 #include "AngleUnits.h"
-// Compiled -inline off,deferred: the functions are written from the last
-// (load_resources) back to the first, so CodeWarrior
-// emits them in address order and the TBoss6RockMarker vtable before TBoss6Rock's.
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "types.h"
 #include <stdlib.h>

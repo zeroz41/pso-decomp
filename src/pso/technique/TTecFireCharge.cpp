@@ -11,6 +11,17 @@
 // The particles the fire technique charge spawns every 10 frames.
 u32 fire_technique_charge_effect_ids[3] = {60, 61, 62};
 
+TTecFireCharge::TTecFireCharge(TObjPlayer *actor, TObject *parent) : TObject(parent) {
+    m_actor = actor;
+    VecCopy(&m_position, &m_actor->body_center);
+    m_age = 0;
+    m_sound_handle = play_sound_effect(0x4002B21C, &m_position, 0, 0);
+}
+
+TTecFireCharge::~TTecFireCharge() {
+    stop_sound_request(m_sound_handle);
+}
+
 void TTecFireCharge::run_task() {
     ++m_age;
     if (m_age % 10 == 0) {
@@ -18,15 +29,4 @@ void TTecFireCharge::run_task() {
     }
     if (!m_actor->is_technique_charging()) queue_destruction();
     else if (m_age >= 180) queue_destruction();
-}
-
-TTecFireCharge::~TTecFireCharge() {
-    stop_sound_request(m_sound_handle);
-}
-
-TTecFireCharge::TTecFireCharge(TObjPlayer *actor, TObject *parent) : TObject(parent) {
-    m_actor = actor;
-    VecCopy(&m_position, &m_actor->body_center);
-    m_age = 0;
-    m_sound_handle = play_sound_effect(0x4002B21C, &m_position, 0, 0);
 }

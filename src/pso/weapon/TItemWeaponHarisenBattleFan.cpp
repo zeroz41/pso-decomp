@@ -4,13 +4,18 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 
-void TItemWeaponHarisenBattleFan::transform_model_node() {
-    if (get_model_node_counter() == 1) {
-        scale_current_matrix(&scale.x);
+TItem *TItemWeaponHarisenBattleFan::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponHarisenBattleFan(tl_05, item);
     }
+    return NULL;
 }
 
-void TItemWeaponHarisenBattleFan::emit_marker_effects() { scale.y = 0.1f; }
+TItemWeaponHarisenBattleFan::TItemWeaponHarisenBattleFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    scale.x = scale.y = scale.z = 1.0f;
+}
+
+TItemWeaponHarisenBattleFan::~TItemWeaponHarisenBattleFan() {}
 
 void TItemWeaponHarisenBattleFan::update_weapon() {
     if (scale.y < 1.0f) {
@@ -21,15 +26,10 @@ void TItemWeaponHarisenBattleFan::update_weapon() {
     }
 }
 
-TItemWeaponHarisenBattleFan::~TItemWeaponHarisenBattleFan() {}
+void TItemWeaponHarisenBattleFan::emit_marker_effects() { scale.y = 0.1f; }
 
-TItemWeaponHarisenBattleFan::TItemWeaponHarisenBattleFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    scale.x = scale.y = scale.z = 1.0f;
-}
-
-TItem *TItemWeaponHarisenBattleFan::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponHarisenBattleFan(tl_05, item);
+void TItemWeaponHarisenBattleFan::transform_model_node() {
+    if (get_model_node_counter() == 1) {
+        scale_current_matrix(&scale.x);
     }
-    return NULL;
 }

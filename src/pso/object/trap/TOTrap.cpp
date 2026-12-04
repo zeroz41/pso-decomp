@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "types.h"

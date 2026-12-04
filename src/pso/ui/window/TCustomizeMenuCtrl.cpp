@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "types.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/window/TWindowMainMenu.h"
@@ -29,7 +27,6 @@
 #include "pso/ui/window/TWindowActionPalette.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
-
 
 extern "C" {
 extern const f32 customize_help_window_size[2] = {190.0f, 168.0f};

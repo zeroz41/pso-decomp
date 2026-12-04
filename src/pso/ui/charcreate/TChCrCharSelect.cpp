@@ -19,7 +19,6 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
 
-
 const char *TChCrCharSelect::name = "TChCrCharSelect";
 s32 TChCrCharSelect::selected_char_index = -1;
 s32 TChCrCharSelect::selected_slot_index = -1;
@@ -31,61 +30,53 @@ const s32 char_select_icon_ids_mode1[2] = {0, 4};
 const int char_select_class_id_table[12] = {0, 1, 2, 9, 3, 11, 4, 5, 10, 6, 7, 8};
 const s32 char_select_icon_ids_mode0[1] = {4};
 
-int get_char_select_class_id(int index) { return char_select_class_id_table[index]; }
-
-void TChCrCharSelect::wrap_slot_index_to_range() {
-    s32 min = char_select_class_group_range_table[TChCrCharSelect::selected_char_index].min;
-    s32 max = char_select_class_group_range_table[TChCrCharSelect::selected_char_index].max;
-    if (TChCrCharSelect::selected_slot_index < min) {
-        TChCrCharSelect::selected_slot_index = max;
-    } else if (TChCrCharSelect::selected_slot_index > max) {
-        TChCrCharSelect::selected_slot_index = min;
-    }
-}
-void TChCrCharSelect::clamp_slot_index_to_range() {
-    s32 min = char_select_class_group_range_table[TChCrCharSelect::selected_char_index].min;
-    s32 max = char_select_class_group_range_table[TChCrCharSelect::selected_char_index].max;
-    if (TChCrCharSelect::selected_slot_index < min || TChCrCharSelect::selected_slot_index > max) {
-        TChCrCharSelect::selected_slot_index = min;
-    }
+void TChCrCharSelect::init_and_create(TObject *parent) {
+    TChCrCharSelect::selected_char_index = -1;
+    TChCrCharSelect::selected_slot_index = -1;
+    create(parent);
 }
 
-
-
-void TChCrCharSelect::tick_and_apply_selection() {
-    s32 delay;
-    CharacterAppearanceFields *character_appearance_fields;
-
-    delay = apply_delay - 1;
-    apply_delay = delay;
-    if (delay <= 0) {
-        character_appearance_fields = (CharacterAppearanceFields *)&TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
-        copy_player_visual_record((disp_data_part2 *)character_appearance_fields, (disp_data_part2 *)get_class_appearance_preset(get_char_select_class_id(TChCrCharSelect::selected_slot_index)));
-        character_appearance_fields->section = -1;
-        character_appearance_fields->name[0] = 0;
-        TCharaMaking::create(tl_03, character_appearance_fields);
-        queue_destruction();
-    }
+TChCrCharSelect *TChCrCharSelect::create(TObject *parent) {
+    return new TChCrCharSelect(parent);
 }
 
-void TChCrCharSelect::handle_menu_input() {
-    if (creation_direction_repeated(0x20)) {
-        TChCrCharSelect::selected_slot_index += 1;
-        play_sound_effect(0x54100, 0, 0, 0);
-    } else if (creation_direction_repeated(0x10)) {
-        TChCrCharSelect::selected_slot_index -= 1;
-        play_sound_effect(0x54100, 0, 0, 0);
-    }
-    wrap_slot_index_to_range();
-    if (creation_buttons_pressed(2) || creation_direction_repeated(0x40)) {
-        play_sound_effect(0x53704, 0, 0, 0);
+TChCrCharSelect::TChCrCharSelect(TObject *parent) : TObject(parent) {
+    m_name = TChCrCharSelect::name;
+    TChCrEffTag::set_eff_tag(0);
+    reset_creation_input_state();
+    if (TChCrCharSelect::selected_char_index == -1 || TChCrCharSelect::selected_slot_index == -1) {
+        TChCrCharSelect::selected_char_index = 0;
+        TChCrCharSelect::selected_slot_index = 0;
         TChCrCharSelect::input_mode = 0;
-        return;
+    } else {
+        TChCrCharSelect::input_mode = 1;
     }
-    if (creation_buttons_pressed(4)) {
-        play_sound_effect(0x52D01, 0, 0, 0);
-        apply_delay = 10;
-        TChCrCharSelect::input_mode = 2;
+    TObjCMIcon::set_screen_position(&char_select_icon_position);
+    init_widgets();
+}
+
+TChCrCharSelect::~TChCrCharSelect() {}
+
+void TChCrCharSelect::init_widgets() { TChCrTagOccupation::create_all(); TChCrTagName::create_all(); create_all_ch_cr_tag_headers(); TChCrTagPlBack::create_default(); TChCrTagPlGraphic::create_matching_tags(); TChCrTagInformation::create_default(); }
+
+void TChCrCharSelect::run_task() {
+    reset_proportions();
+    static void (TChCrCharSelect::*tbl[3])() = {
+        &TChCrCharSelect::handle_cursor_input, &TChCrCharSelect::handle_menu_input,
+        &TChCrCharSelect::tick_and_apply_selection,
+    };
+    (this->*tbl[TChCrCharSelect::input_mode])();
+    switch (TChCrCharSelect::input_mode) {
+    case 0:
+        TObjCMIcon::show_only_creation_icons(1, char_select_icon_ids_mode0);
+        return;
+    case 1:
+        TObjCMIcon::show_only_creation_icons(2, char_select_icon_ids_mode1);
+        return;
+    case 2:
+    default:
+        TObjCMIcon::reset_icon_flags();
+        return;
     }
 }
 
@@ -115,52 +106,59 @@ void TChCrCharSelect::handle_cursor_input() {
     }
 }
 
-void TChCrCharSelect::run_task() {
-    reset_proportions();
-    static void (TChCrCharSelect::*tbl[3])() = {
-        &TChCrCharSelect::handle_cursor_input, &TChCrCharSelect::handle_menu_input,
-        &TChCrCharSelect::tick_and_apply_selection,
-    };
-    (this->*tbl[TChCrCharSelect::input_mode])();
-    switch (TChCrCharSelect::input_mode) {
-    case 0:
-        TObjCMIcon::show_only_creation_icons(1, char_select_icon_ids_mode0);
-        return;
-    case 1:
-        TObjCMIcon::show_only_creation_icons(2, char_select_icon_ids_mode1);
-        return;
-    case 2:
-    default:
-        TObjCMIcon::reset_icon_flags();
-        return;
+void TChCrCharSelect::handle_menu_input() {
+    if (creation_direction_repeated(0x20)) {
+        TChCrCharSelect::selected_slot_index += 1;
+        play_sound_effect(0x54100, 0, 0, 0);
+    } else if (creation_direction_repeated(0x10)) {
+        TChCrCharSelect::selected_slot_index -= 1;
+        play_sound_effect(0x54100, 0, 0, 0);
     }
-}
-
-void TChCrCharSelect::init_widgets() { TChCrTagOccupation::create_all(); TChCrTagName::create_all(); create_all_ch_cr_tag_headers(); TChCrTagPlBack::create_default(); TChCrTagPlGraphic::create_matching_tags(); TChCrTagInformation::create_default(); }
-
-TChCrCharSelect::~TChCrCharSelect() {}
-
-TChCrCharSelect::TChCrCharSelect(TObject *parent) : TObject(parent) {
-    m_name = TChCrCharSelect::name;
-    TChCrEffTag::set_eff_tag(0);
-    reset_creation_input_state();
-    if (TChCrCharSelect::selected_char_index == -1 || TChCrCharSelect::selected_slot_index == -1) {
-        TChCrCharSelect::selected_char_index = 0;
-        TChCrCharSelect::selected_slot_index = 0;
+    wrap_slot_index_to_range();
+    if (creation_buttons_pressed(2) || creation_direction_repeated(0x40)) {
+        play_sound_effect(0x53704, 0, 0, 0);
         TChCrCharSelect::input_mode = 0;
-    } else {
-        TChCrCharSelect::input_mode = 1;
+        return;
     }
-    TObjCMIcon::set_screen_position(&char_select_icon_position);
-    init_widgets();
+    if (creation_buttons_pressed(4)) {
+        play_sound_effect(0x52D01, 0, 0, 0);
+        apply_delay = 10;
+        TChCrCharSelect::input_mode = 2;
+    }
 }
 
-TChCrCharSelect *TChCrCharSelect::create(TObject *parent) {
-    return new TChCrCharSelect(parent);
+void TChCrCharSelect::tick_and_apply_selection() {
+    s32 delay;
+    CharacterAppearanceFields *character_appearance_fields;
+
+    delay = apply_delay - 1;
+    apply_delay = delay;
+    if (delay <= 0) {
+        character_appearance_fields = (CharacterAppearanceFields *)&TAdSinglePlyChrSelectGC::get_char_index(0xFFFF)->m_disp_part2;
+        copy_player_visual_record((disp_data_part2 *)character_appearance_fields, (disp_data_part2 *)get_class_appearance_preset(get_char_select_class_id(TChCrCharSelect::selected_slot_index)));
+        character_appearance_fields->section = -1;
+        character_appearance_fields->name[0] = 0;
+        TCharaMaking::create(tl_03, character_appearance_fields);
+        queue_destruction();
+    }
 }
 
-void TChCrCharSelect::init_and_create(TObject *parent) {
-    TChCrCharSelect::selected_char_index = -1;
-    TChCrCharSelect::selected_slot_index = -1;
-    create(parent);
+void TChCrCharSelect::clamp_slot_index_to_range() {
+    s32 min = char_select_class_group_range_table[TChCrCharSelect::selected_char_index].min;
+    s32 max = char_select_class_group_range_table[TChCrCharSelect::selected_char_index].max;
+    if (TChCrCharSelect::selected_slot_index < min || TChCrCharSelect::selected_slot_index > max) {
+        TChCrCharSelect::selected_slot_index = min;
+    }
 }
+
+void TChCrCharSelect::wrap_slot_index_to_range() {
+    s32 min = char_select_class_group_range_table[TChCrCharSelect::selected_char_index].min;
+    s32 max = char_select_class_group_range_table[TChCrCharSelect::selected_char_index].max;
+    if (TChCrCharSelect::selected_slot_index < min) {
+        TChCrCharSelect::selected_slot_index = max;
+    } else if (TChCrCharSelect::selected_slot_index > max) {
+        TChCrCharSelect::selected_slot_index = min;
+    }
+}
+
+int get_char_select_class_id(int index) { return char_select_class_id_table[index]; }

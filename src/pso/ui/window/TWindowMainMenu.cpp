@@ -1,4 +1,4 @@
-#pragma defer_codegen on
+
 
 #include "pso/ui/window/TWindowSubTrade.h"
 #include "pso/network/TradeSession.h"
@@ -48,10 +48,6 @@ const char *TWindowMainMenu::class_name = "TWindowMainMenu";
 extern const f32 main_menu_help_message_size[2] = {206.0f, 140.0f};
 #include "pso/player/PlayerCommands.h"
 
-
-
-
-
 #include "pso/ui/window/TWindowMainMenu1P.h"
 #include "pso/player/ClassTypeName.h"
 #include "pso/player/PlayerSlots.h"
@@ -62,7 +58,6 @@ extern const f32 main_menu_help_message_size[2] = {206.0f, 140.0f};
 #include "pso/ui/window/TWindowSubInformationBoard.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.h"
 #include "ArrayCount.h"
-
 
 int test_keyboard_card_flag4(s32 client_id) { return test_card_flag(client_id, 4); }
 void TWindowMainMenu::on_submenu_closed() {  }

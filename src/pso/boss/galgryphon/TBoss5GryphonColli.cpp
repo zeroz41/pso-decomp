@@ -18,7 +18,6 @@
 #include <ginja/MatrixReflect.h>
 
 
-#pragma readonly_strings on
 
 CollisionBody TBoss5GryphonColli_sphere_chain_desc = {
     {0.0f, 0.0f, 0.0f}, 1.0f, 0.0f, 0, 0x8003,
@@ -26,8 +25,6 @@ CollisionBody TBoss5GryphonColli_sphere_chain_desc = {
 
 const char *TBoss5GryphonColli_C::name = "TBoss5GryphonColli_C";
 const char *TBoss5GryphonColli::name = "TBoss5GryphonColli";
-
-// Written last to first: the unit is generated deferred (see configure.py).
 
 TBoss5GryphonColli_C::TBoss5GryphonColli_C(TObject *parent, s32 count, const Vec *pos, f32 len) : TObjCollidable(parent) {
     f32 zero;

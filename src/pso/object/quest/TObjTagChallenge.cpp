@@ -4,6 +4,20 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 
+#include "types.h"
+
+const char *tag_challenge_class_name = "TObjTagChallenge";
+
+void *create_obj_tag_challenge(TObject *tag_challenge) {
+    return new TObjTagChallenge(tag_challenge);
+}
+
+TObjTagChallenge::TObjTagChallenge(TObject *parent) : TObject(parent) {
+    m_name = tag_challenge_class_name;
+}
+
+TObjTagChallenge::~TObjTagChallenge() {}
+
 void TObjTagChallenge::run_task() {
     if (has_window_task_root()) {
         TWindowCtrl::close_active_window();
@@ -11,21 +25,4 @@ void TObjTagChallenge::run_task() {
         TWindowCtrl::open_challenge_area_window();
         queue_destruction();
     }
-}
-
-TObjTagChallenge::~TObjTagChallenge() {}
-
-#include "types.h"
-
-#pragma readonly_strings on
-
-
-const char *tag_challenge_class_name = "TObjTagChallenge";
-
-TObjTagChallenge::TObjTagChallenge(TObject *parent) : TObject(parent) {
-    m_name = tag_challenge_class_name;
-}
-
-void *create_obj_tag_challenge(TObject *tag_challenge) {
-    return new TObjTagChallenge(tag_challenge);
 }

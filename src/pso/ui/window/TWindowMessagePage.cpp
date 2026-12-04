@@ -12,47 +12,18 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/network/client_id.h"
 
-
-#pragma readonly_strings on
-
-
 const char *TWindowMessagePage::class_name = "TWindowMessagePage";
 
-
-s32 TWindowMessagePage::is_ready() {
-    if (this->page_text != NULL) {
-        return 0;
-    }
-    return is_message_window_ready() ? 1 : 0;
+TWindowMessagePage::TWindowMessagePage(const NJS_POINT2 *position, s32 rows, s32 client) : TWindowMessage(position, rows, client) {
+    this->m_name = TWindowMessagePage::class_name;
+    this->line_mode = 0;
+    this->client_index = (s16) client;
+    this->page_text = NULL;
 }
 
-void TWindowMessagePage::update_message() {
-    if (this->page_text != NULL) {
-        text_builder_reset();
-        this->page_text = copy_message_page_text(this->page_text);
-        append_line(get_shared_text_buffer(), this->line_mode);
-    }
-}
+TWindowMessagePage::~TWindowMessagePage() {
 
-void TWindowMessagePage::set_message(const char *msg, s32 flags) {
-    while (page_text != NULL) {
-        update_message();
-    }
-    line_mode = flags | 2;
-    page_text = (const s8 *)msg;
-    update_message();
 }
-
-u8 *TWindowMessagePage::create(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows, s32 client) {
-    set_message_window_size(extent, (u32)rows);
-    return (u8 *)new TWindowMessagePage(position, rows, client);
-}
-
-u8 *TWindowMessagePage::set_text(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows) {
-    return TWindowMessagePage::create(position, extent, rows, local_client_id);
-}
-
-void TWindowMessagePage::render() { { (void)(this->TWindowMessage::render()); return; } }
 
 void TWindowMessagePage::run_task() {
     TWindowMessage::run_task();
@@ -65,13 +36,37 @@ void TWindowMessagePage::run_task() {
     }
 }
 
-TWindowMessagePage::~TWindowMessagePage() {
+void TWindowMessagePage::render() { { (void)(this->TWindowMessage::render()); return; } }
 
+u8 *TWindowMessagePage::set_text(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows) {
+    return TWindowMessagePage::create(position, extent, rows, local_client_id);
 }
 
-TWindowMessagePage::TWindowMessagePage(const NJS_POINT2 *position, s32 rows, s32 client) : TWindowMessage(position, rows, client) {
-    this->m_name = TWindowMessagePage::class_name;
-    this->line_mode = 0;
-    this->client_index = (s16) client;
-    this->page_text = NULL;
+u8 *TWindowMessagePage::create(const NJS_POINT2 *position, const NJS_POINT2 *extent, s32 rows, s32 client) {
+    set_message_window_size(extent, (u32)rows);
+    return (u8 *)new TWindowMessagePage(position, rows, client);
+}
+
+void TWindowMessagePage::set_message(const char *msg, s32 flags) {
+    while (page_text != NULL) {
+        update_message();
+    }
+    line_mode = flags | 2;
+    page_text = (const s8 *)msg;
+    update_message();
+}
+
+void TWindowMessagePage::update_message() {
+    if (this->page_text != NULL) {
+        text_builder_reset();
+        this->page_text = copy_message_page_text(this->page_text);
+        append_line(get_shared_text_buffer(), this->line_mode);
+    }
+}
+
+s32 TWindowMessagePage::is_ready() {
+    if (this->page_text != NULL) {
+        return 0;
+    }
+    return is_message_window_ready() ? 1 : 0;
 }

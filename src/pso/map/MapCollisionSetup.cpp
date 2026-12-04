@@ -6,15 +6,8 @@
 #include "pso/map/TObjMapCsn.h"
 #include "pso/system/task/TMainTask.h"
 
-
 TMapCsnCtrl *map_csn_ctrl_instance;
 s32 pending_adventure_map_floor = -1;
-
-void create_map_csn_ctrl() {
-    map_csn_ctrl_instance = new TMapCsnCtrl(tl_05);
-}
-
-CsnGroup *get_map_collision_group(TObjMapCsn *object) { return &object->collision_group; }
 
 void initialize_floor_transition(FloorTransition *transition, s32 floor, s32 map) {
     s32 next_floor;
@@ -28,4 +21,10 @@ void initialize_floor_transition(FloorTransition *transition, s32 floor, s32 map
     transition->previous_floor = -1;
     transition->f1C = 0;
     transition->state_flags = 0;
+}
+
+CsnGroup *get_map_collision_group(TObjMapCsn *object) { return &object->collision_group; }
+
+void create_map_csn_ctrl() {
+    map_csn_ctrl_instance = new TMapCsnCtrl(tl_05);
 }

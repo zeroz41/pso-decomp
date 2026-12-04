@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/item/item_create.h"
 #include "pso/network/TradeItemEntry.h"

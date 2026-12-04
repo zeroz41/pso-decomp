@@ -8,7 +8,6 @@
 #include <ginja/ChunkMaterialState.h>
 #include <ginja/MatrixStack.h>
 
-
 #include "pso/network/TLobby.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/boss/goldragon/TBoss8Dragon.h"
@@ -35,32 +34,53 @@
 
 const char *TObjBoss1Floor::name = "TObjBoss1Floor";
 
-void update_boss1_objects() { TObjBoss1MokoHill_SoloM::free_resources(); TObjBoss1Rock::free_resources(); TObjBoss1Crater::free_resources(); TObjBoss1Floor::free_resources(); free_dragon_ground_assets(); }
-void create_boss1_floor() { TObjBoss1Floor::create_instance(); }
-void init_bosses() { load_dragon_ground_assets(); TObjBoss1Floor::load_resources(); clear_boss1_crater_instances(); TObjBoss1Rock::load_resources(); TObjBoss1MokoHill_SoloM::load_resources(); }
-
-
-void TObjBoss1Floor::render() {
-    u32 saved_flags;
-    NJS_OBJECT *floor;
-
-    if (!is_any_teammate_in_state() && (TObjEneDD::check_v2_mode() || (TMainTask::get_render_pass() != 1))) {
-        saved_flags = model_render_flags;
-        saved_model_render_flags = saved_flags;
-        model_render_flags = saved_flags | 0x400;
-        end_effect_render();
-        push_matrix();
-        model_render_flags = 1;
-        set_draw_list_mask(3);
-        bind_shadow_map_texture();
-        set_texture_list(dragon_common_texture_list);
-        floor = dragon_ground_resource->models[5].model;
-        render_projected_shadow_receiver(floor->pos, floor->ang);
-        draw_ginja_model(floor->model);
-        TScene::apply_single_screen_state();
-        restore_draw_list_mask();
-        pop_matrix();
+void TObjBoss1MokoHill_Solo::render() {
+    set_texture_list(dragon_common_texture_list);
+    update_dragon_trail_uvs(&position);
+    push_matrix();
+    translate_matrix(0, position.x, height, position.z);
+    if (v2_mode != 0) {
+        saved_model_render_flags = model_render_flags;
+        saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+        saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+        model_render_flags |= 0x800;
+        set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_IL);
+        draw_chunk_object(dragon_ground_resource->models[3].model);
+        chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+        chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
         model_render_flags = saved_model_render_flags;
+    } else {
+        draw_chunk_object(dragon_ground_resource->models[3].model);
+    }
+    pop_matrix();
+}
+
+void TObjBoss1Floor::load_resources() {}
+
+void TObjBoss1Floor::create_instance() {
+    void* obj = new TObjBoss1Floor((TObject *)tl_02);
+}
+
+void TObjBoss1Floor::free_resources() {}
+
+TObjBoss1Floor::TObjBoss1Floor(TObject *parent) : TObject(parent) {
+    s32 i;
+    m_name = TObjBoss1Floor::name;
+    this->position.x = 0.0f;
+    this->position.y = 0.0f;
+    this->position.z = 0.0f;
+    for (i = 0; i < ARRAY_COUNT(this->player_emitters); i++) {
+        this->player_emitters[i] = NULL;
+    }
+}
+
+TObjBoss1Floor::~TObjBoss1Floor() {
+    s32 i;
+    for (i = 0; i * 16 != 0; i++) {
+        if (this->player_emitters[i] != NULL) {
+            this->player_emitters[i]->queue_destruction();
+            this->player_emitters[i] = NULL;
+        }
     }
 }
 
@@ -86,53 +106,30 @@ void TObjBoss1Floor::run_task() {
     }
 }
 
-TObjBoss1Floor::~TObjBoss1Floor() {
-    s32 i;
-    for (i = 0; i * 16 != 0; i++) {
-        if (this->player_emitters[i] != NULL) {
-            this->player_emitters[i]->queue_destruction();
-            this->player_emitters[i] = NULL;
-        }
-    }
-}
-TObjBoss1Floor::TObjBoss1Floor(TObject *parent) : TObject(parent) {
-    s32 i;
-    m_name = TObjBoss1Floor::name;
-    this->position.x = 0.0f;
-    this->position.y = 0.0f;
-    this->position.z = 0.0f;
-    for (i = 0; i < ARRAY_COUNT(this->player_emitters); i++) {
-        this->player_emitters[i] = NULL;
-    }
-}
+void TObjBoss1Floor::render() {
+    u32 saved_flags;
+    NJS_OBJECT *floor;
 
-void TObjBoss1Floor::free_resources() {}
-
-
-void TObjBoss1Floor::create_instance() {
-    void* obj = new TObjBoss1Floor((TObject *)tl_02);
-}
-
-void TObjBoss1Floor::load_resources() {}
-
-
-void TObjBoss1MokoHill_Solo::render() {
-    set_texture_list(dragon_common_texture_list);
-    update_dragon_trail_uvs(&position);
-    push_matrix();
-    translate_matrix(0, position.x, height, position.z);
-    if (v2_mode != 0) {
-        saved_model_render_flags = model_render_flags;
-        saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-        saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        model_render_flags |= 0x800;
-        set_chunk_material_override_pair(NJD_FST_MASK, NJD_FST_IL);
-        draw_chunk_object(dragon_ground_resource->models[3].model);
-        chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-        chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+    if (!is_any_teammate_in_state() && (TObjEneDD::check_v2_mode() || (TMainTask::get_render_pass() != 1))) {
+        saved_flags = model_render_flags;
+        saved_model_render_flags = saved_flags;
+        model_render_flags = saved_flags | 0x400;
+        end_effect_render();
+        push_matrix();
+        model_render_flags = 1;
+        set_draw_list_mask(3);
+        bind_shadow_map_texture();
+        set_texture_list(dragon_common_texture_list);
+        floor = dragon_ground_resource->models[5].model;
+        render_projected_shadow_receiver(floor->pos, floor->ang);
+        draw_ginja_model(floor->model);
+        TScene::apply_single_screen_state();
+        restore_draw_list_mask();
+        pop_matrix();
         model_render_flags = saved_model_render_flags;
-    } else {
-        draw_chunk_object(dragon_ground_resource->models[3].model);
     }
-    pop_matrix();
 }
+void init_bosses() { load_dragon_ground_assets(); TObjBoss1Floor::load_resources(); clear_boss1_crater_instances(); TObjBoss1Rock::load_resources(); TObjBoss1MokoHill_SoloM::load_resources(); }
+void create_boss1_floor() { TObjBoss1Floor::create_instance(); }
+
+void update_boss1_objects() { TObjBoss1MokoHill_SoloM::free_resources(); TObjBoss1Rock::free_resources(); TObjBoss1Crater::free_resources(); TObjBoss1Floor::free_resources(); free_dragon_ground_assets(); }

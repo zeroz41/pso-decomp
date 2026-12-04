@@ -10,8 +10,7 @@
 #include "pso/object/base/TObjMotion.h"
 
 // State queries of Pan Arms and its halves and TObjMotion::init, defined here and compiled only by
-// TObjEnePanarms.cpp, which includes this after TObjEnePanarms::create. The unit is built -inline off,deferred,
-// which emits functions last to first, so they are written here in reverse address order.
+// TObjEnePanarms.cpp, which includes this after TObjEnePanarms::create.
 
 int TObjEnePanarms::get_state_flag() { return (this->actorFlags >> 4) & 0x1; }
 

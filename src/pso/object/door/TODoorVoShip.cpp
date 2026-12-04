@@ -32,36 +32,61 @@ static CollisionBody door_vo_ship_collision_body[1] = {
 
 BmlResource *TODoorVoShip::bml_resource;
 
-void TODoorVoShip::run_task() {
-    if (light_flags & SEAL_LIGHTS) {
-        update_anim_phase();
-        if (light_flags & FADE_RISING) {
-            light_color.a += 0.05f;
-            if (0.0f <= light_color.a) {
-                light_color.a = 0.0f;
-                light_flags &= ~FADE_RISING;
-            }
-        } else {
-            light_color.a -= 0.05f;
-            if (light_color.a <= -1.0f) {
-                light_color.a = -1.0f;
-                light_flags |= FADE_RISING;
-            }
-        }
-        if (get_story_flag(0x2C) != 0) {
-            light_flags &= ~SEAL_LIGHT_1;
-        }
-        if (get_story_flag(0x2D) != 0) {
-            light_flags &= ~SEAL_LIGHT_2;
-        }
-        if (get_story_flag(0x2E) != 0) {
-            light_flags &= ~SEAL_LIGHT_3;
-        }
-        if (get_story_flag(0x2F) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
-            light_flags &= ~SEAL_LIGHTS;
-            clear_player_status_flag(0, 1);
-        }
+TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = door_vo_ship_class_name;
+    apply_object_set_data(set_data);
+    model = get_bml_model(bml_resource, 1);
+    texlist = get_bml_texlist(bml_resource, 1);
+    motion = get_bml_motion(bml_resource, 0);
+    animation_end_frame = (f32)motion->nbFrame - 1.0f;
+    animation_step = 1.0f;
+    shape_motion = get_bml_motion(bml_resource, 1);
+    light_model = get_bml_model(bml_resource, 0);
+    light_texlist = get_bml_texlist(bml_resource, 0);
+    init_collision_body_parts(this, door_vo_ship_collision_body, 1);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    view_range = 400.0f;
+    model_radius = 200.0f;
+    light_flags = SEAL_LIGHTS;
+    light_color.b = 0.0f;
+    light_color.g = 0.0f;
+    light_color.r = 0.0f;
+    light_color.a = 0.0f;
+    if (get_story_flag(0x2C) != 0) {
+        light_flags &= ~SEAL_LIGHT_1;
     }
+    if (get_story_flag(0x2D) != 0) {
+        light_flags &= ~SEAL_LIGHT_2;
+    }
+    if (get_story_flag(0x2E) != 0) {
+        light_flags &= ~SEAL_LIGHT_3;
+    }
+    if (get_story_flag(0x2F) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
+        light_flags &= ~SEAL_LIGHTS;
+        clear_player_status_flag(0, 1);
+    }
+}
+
+TODoorVoShip::~TODoorVoShip() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TODoorVoShip::load_shared_resource() {
+    BmlResource *resource = new BmlResource(1, &door_vo_ship_resource_descriptor, 0, 0, NULL);
+    bml_resource = resource;
+}
+
+void TODoorVoShip::free_static_data() {
+    if (bml_resource != NULL) {
+        delete (BmlResource *)bml_resource;
+        bml_resource = NULL;
+    }
+}
+
+void *TODoorVoShip::create(ObjectSetData *set_data) {
+    return new TODoorVoShip(tl_05, set_data);
 }
 
 void TODoorVoShip::render() {
@@ -110,59 +135,34 @@ void TODoorVoShip::render() {
     }
 }
 
-void *TODoorVoShip::create(ObjectSetData *set_data) {
-    return new TODoorVoShip(tl_05, set_data);
-}
-
-void TODoorVoShip::free_static_data() {
-    if (bml_resource != NULL) {
-        delete (BmlResource *)bml_resource;
-        bml_resource = NULL;
-    }
-}
-
-void TODoorVoShip::load_shared_resource() {
-    BmlResource *resource = new BmlResource(1, &door_vo_ship_resource_descriptor, 0, 0, NULL);
-    bml_resource = resource;
-}
-
-TODoorVoShip::~TODoorVoShip() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-TODoorVoShip::TODoorVoShip(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = door_vo_ship_class_name;
-    apply_object_set_data(set_data);
-    model = get_bml_model(bml_resource, 1);
-    texlist = get_bml_texlist(bml_resource, 1);
-    motion = get_bml_motion(bml_resource, 0);
-    animation_end_frame = (f32)motion->nbFrame - 1.0f;
-    animation_step = 1.0f;
-    shape_motion = get_bml_motion(bml_resource, 1);
-    light_model = get_bml_model(bml_resource, 0);
-    light_texlist = get_bml_texlist(bml_resource, 0);
-    init_collision_body_parts(this, door_vo_ship_collision_body, 1);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    view_range = 400.0f;
-    model_radius = 200.0f;
-    light_flags = SEAL_LIGHTS;
-    light_color.b = 0.0f;
-    light_color.g = 0.0f;
-    light_color.r = 0.0f;
-    light_color.a = 0.0f;
-    if (get_story_flag(0x2C) != 0) {
-        light_flags &= ~SEAL_LIGHT_1;
-    }
-    if (get_story_flag(0x2D) != 0) {
-        light_flags &= ~SEAL_LIGHT_2;
-    }
-    if (get_story_flag(0x2E) != 0) {
-        light_flags &= ~SEAL_LIGHT_3;
-    }
-    if (get_story_flag(0x2F) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
-        light_flags &= ~SEAL_LIGHTS;
-        clear_player_status_flag(0, 1);
+void TODoorVoShip::run_task() {
+    if (light_flags & SEAL_LIGHTS) {
+        update_anim_phase();
+        if (light_flags & FADE_RISING) {
+            light_color.a += 0.05f;
+            if (0.0f <= light_color.a) {
+                light_color.a = 0.0f;
+                light_flags &= ~FADE_RISING;
+            }
+        } else {
+            light_color.a -= 0.05f;
+            if (light_color.a <= -1.0f) {
+                light_color.a = -1.0f;
+                light_flags |= FADE_RISING;
+            }
+        }
+        if (get_story_flag(0x2C) != 0) {
+            light_flags &= ~SEAL_LIGHT_1;
+        }
+        if (get_story_flag(0x2D) != 0) {
+            light_flags &= ~SEAL_LIGHT_2;
+        }
+        if (get_story_flag(0x2E) != 0) {
+            light_flags &= ~SEAL_LIGHT_3;
+        }
+        if (get_story_flag(0x2F) != 0 || get_main_phase() == MAIN_PHASE_ONLINE) {
+            light_flags &= ~SEAL_LIGHTS;
+            clear_player_status_flag(0, 1);
+        }
     }
 }

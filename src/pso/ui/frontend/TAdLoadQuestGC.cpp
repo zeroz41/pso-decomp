@@ -12,17 +12,35 @@
 #include "pso/system/task/TObject.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
+const char *TAdLoadQuestGC::class_name = "TAdLoadQuestGC";
 
-TWindowCost *create_cost_window(s32 client) {
-    if (TCameraCtrl::get_camera_id() <= 2) {
-        return NULL;
-    }
-    return new TWindowCost(get_window_layout_position(89), client, TWindowSubStatusDisp::get_message_10(265));
+TAdLoadQuestPrtTxtGC *TAdLoadQuestGC::get_text(int slot) {
+    return quest_load_prt_txt_by_slot[slot];
 }
 
-void TAdLoadQuestGC::render() {}
-void TAdLoadQuestGC::run_task() {}
+TAdLoadQuestLineGC *TAdLoadQuestGC::get_line(int slot) {
+    return ad_load_quest_line_instances[slot];
+}
+
+TAdLoadQuestCellGC *TAdLoadQuestGC::get_cell(int slot) {
+    return ad_load_quest_cell_table[slot];
+}
+void TAdLoadQuestGC::setup() {}
+
+void TAdLoadQuestGC::cleanup() {}
+
+TAdLoadQuestGC::TAdLoadQuestGC(TObject *parent) : TObject(parent) {
+    m_name = TAdLoadQuestGC::class_name;
+    get_or_create_cell(0);
+    get_or_create_prt_txt(0);
+    get_or_create_cell(1);
+    get_or_create_cell(2);
+    get_or_create_line(0);
+    get_or_create_line(1);
+    get_or_create_prt_txt(1);
+    get_or_create_prt_txt(2);
+    quest_display = new TAdLdQuestPrtGC(this);
+}
 
 TAdLoadQuestGC::~TAdLoadQuestGC() {
     TObject *arrows[3];
@@ -45,33 +63,13 @@ TAdLoadQuestGC::~TAdLoadQuestGC() {
         if (cells[i] != NULL) cells[i]->queue_destruction();
     }
 }
+void TAdLoadQuestGC::run_task() {}
 
-const char *TAdLoadQuestGC::class_name = "TAdLoadQuestGC";
+void TAdLoadQuestGC::render() {}
 
-TAdLoadQuestGC::TAdLoadQuestGC(TObject *parent) : TObject(parent) {
-    m_name = TAdLoadQuestGC::class_name;
-    get_or_create_cell(0);
-    get_or_create_prt_txt(0);
-    get_or_create_cell(1);
-    get_or_create_cell(2);
-    get_or_create_line(0);
-    get_or_create_line(1);
-    get_or_create_prt_txt(1);
-    get_or_create_prt_txt(2);
-    quest_display = new TAdLdQuestPrtGC(this);
-}
-
-void TAdLoadQuestGC::cleanup() {}
-void TAdLoadQuestGC::setup() {}
-
-TAdLoadQuestCellGC *TAdLoadQuestGC::get_cell(int slot) {
-    return ad_load_quest_cell_table[slot];
-}
-
-TAdLoadQuestLineGC *TAdLoadQuestGC::get_line(int slot) {
-    return ad_load_quest_line_instances[slot];
-}
-
-TAdLoadQuestPrtTxtGC *TAdLoadQuestGC::get_text(int slot) {
-    return quest_load_prt_txt_by_slot[slot];
+TWindowCost *create_cost_window(s32 client) {
+    if (TCameraCtrl::get_camera_id() <= 2) {
+        return NULL;
+    }
+    return new TWindowCost(get_window_layout_position(89), client, TWindowSubStatusDisp::get_message_10(265));
 }

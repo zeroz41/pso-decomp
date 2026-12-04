@@ -12,29 +12,20 @@
 #include "pso/weapon/SlicerLaunchState.h"
 #include "AngleUnits.h"
 
-void TItemWeaponFlightFan::transform_model_node() {
-    switch (get_model_node_counter()) {
-    case 1:
-        rotate_matrix_x(NULL, rotation_x);
-        return;
-    case 2:
-        scale_current_matrix(&scale.x);
-        return;
-    case 3:
-        rotate_matrix_x(NULL, -rotation_x);
-        return;
+TItem *TItemWeaponFlightFan::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponFlightFan(tl_05, item);
     }
+    return NULL;
 }
 
-void TItemWeaponFlightFan::update_idle() {
+TItemWeaponFlightFan::TItemWeaponFlightFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(2);
     rotation_x = 0;
     scale.x = scale.y = scale.z = 1.0f;
 }
 
-void TItemWeaponFlightFan::update_attack() {
-    rotation_x = ANGLE_DEGREES(60);
-    scale.x = scale.y = scale.z = 10.0f;
-}
+TItemWeaponFlightFan::~TItemWeaponFlightFan() {}
 
 void TItemWeaponFlightFan::emit_marker_effects() {
     SlicerLaunchState tec;
@@ -57,17 +48,26 @@ void TItemWeaponFlightFan::emit_marker_effects() {
     TTecSlicer::create(&tec);
 }
 
-TItemWeaponFlightFan::~TItemWeaponFlightFan() {}
+void TItemWeaponFlightFan::update_attack() {
+    rotation_x = ANGLE_DEGREES(60);
+    scale.x = scale.y = scale.z = 10.0f;
+}
 
-TItemWeaponFlightFan::TItemWeaponFlightFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
+void TItemWeaponFlightFan::update_idle() {
     rotation_x = 0;
     scale.x = scale.y = scale.z = 1.0f;
 }
 
-TItem *TItemWeaponFlightFan::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponFlightFan(tl_05, item);
+void TItemWeaponFlightFan::transform_model_node() {
+    switch (get_model_node_counter()) {
+    case 1:
+        rotate_matrix_x(NULL, rotation_x);
+        return;
+    case 2:
+        scale_current_matrix(&scale.x);
+        return;
+    case 3:
+        rotate_matrix_x(NULL, -rotation_x);
+        return;
     }
-    return NULL;
 }

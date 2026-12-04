@@ -15,8 +15,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 
-#pragma readonly_strings on
-
 const char *me1_gi_gue_barrier_name = "TObjEneMe1GiGueBarrier";
 BmlResource *me1_gi_gue_barrier_barrier_resource_object;
 TObjMotionAction me1_gi_gue_barrier_animation_definitions[3] = {
@@ -25,26 +23,39 @@ TObjMotionAction me1_gi_gue_barrier_animation_definitions[3] = {
     { MOTION_MODE_ONCE, 0, 8, 1.0f, 0x1 },
 };
 
-void TObjEneMe1GiGueBarrier::render() {
-    if (me1_gi_gue_barrier_barrier_resource_object == NULL) {
-        queue_destruction();
-        return;
-    }
-    if (get_current_floor_area() == AREA_TOWER) {
-        if (classify_actor_view_detail(600.0f, 600.0f, 20.0f) == 0) {
-            return;
-        }
-    } else if (classify_actor_view_detail(150.0f, 400.0f, 20.0f) == 0) {
-        return;
-    }
-    if (defer_render() == 0) {
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(NULL, rotation.y);
-        set_texture_list(texlist);
-        end_effect_render();
-        draw();
-        pop_matrix();
+void TObjEneMe1GiGueBarrier::init_global() {
+    me1_gi_gue_barrier_barrier_resource_object = TObjEneMe1GiGue::get_resource();
+}
+
+TObjEneMe1GiGueBarrier *TObjEneMe1GiGueBarrier::create(TObject *parent, TObjEneMe1GiGue *owner) {
+    return new TObjEneMe1GiGueBarrier(parent, owner);
+}
+
+void TObjEneMe1GiGueBarrier::free_global() {}
+
+TObjEneMe1GiGueBarrier::TObjEneMe1GiGueBarrier(TObject *parent, TObjEneMe1GiGue *owner_obj) : TObjMotion(parent) {
+    BmlModelEntry *models;
+    m_name = me1_gi_gue_barrier_name;
+    owner = owner_obj;
+    owner_id = owner->get_entity_id();
+    VecCopy(&position, owner->update_and_get_pos());
+    rotation.y = owner->get_rotation_y();
+    timer = owner->get_barrier_duration();
+    owner->set_barrier_active();
+    phase = 0;
+    model = me1_gi_gue_barrier_barrier_resource_object->models[2].model;
+    models = me1_gi_gue_barrier_barrier_resource_object->models;
+    texlist = models[2].texlist;
+    set_action_table(me1_gi_gue_barrier_animation_definitions);
+    set_motion_list(me1_gi_gue_barrier_barrier_resource_object->motions);
+    requested_action = 0;
+    set_animation(requested_action);
+    set_requested_action(requested_action);
+}
+
+TObjEneMe1GiGueBarrier::~TObjEneMe1GiGueBarrier() {
+    if (owner != NULL) {
+        owner->clear_barrier_active();
     }
 }
 
@@ -85,38 +96,25 @@ void TObjEneMe1GiGueBarrier::run_task() {
     }
 }
 
-TObjEneMe1GiGueBarrier::~TObjEneMe1GiGueBarrier() {
-    if (owner != NULL) {
-        owner->clear_barrier_active();
+void TObjEneMe1GiGueBarrier::render() {
+    if (me1_gi_gue_barrier_barrier_resource_object == NULL) {
+        queue_destruction();
+        return;
     }
-}
-
-TObjEneMe1GiGueBarrier::TObjEneMe1GiGueBarrier(TObject *parent, TObjEneMe1GiGue *owner_obj) : TObjMotion(parent) {
-    BmlModelEntry *models;
-    m_name = me1_gi_gue_barrier_name;
-    owner = owner_obj;
-    owner_id = owner->get_entity_id();
-    VecCopy(&position, owner->update_and_get_pos());
-    rotation.y = owner->get_rotation_y();
-    timer = owner->get_barrier_duration();
-    owner->set_barrier_active();
-    phase = 0;
-    model = me1_gi_gue_barrier_barrier_resource_object->models[2].model;
-    models = me1_gi_gue_barrier_barrier_resource_object->models;
-    texlist = models[2].texlist;
-    set_action_table(me1_gi_gue_barrier_animation_definitions);
-    set_motion_list(me1_gi_gue_barrier_barrier_resource_object->motions);
-    requested_action = 0;
-    set_animation(requested_action);
-    set_requested_action(requested_action);
-}
-
-void TObjEneMe1GiGueBarrier::free_global() {}
-
-TObjEneMe1GiGueBarrier *TObjEneMe1GiGueBarrier::create(TObject *parent, TObjEneMe1GiGue *owner) {
-    return new TObjEneMe1GiGueBarrier(parent, owner);
-}
-
-void TObjEneMe1GiGueBarrier::init_global() {
-    me1_gi_gue_barrier_barrier_resource_object = TObjEneMe1GiGue::get_resource();
+    if (get_current_floor_area() == AREA_TOWER) {
+        if (classify_actor_view_detail(600.0f, 600.0f, 20.0f) == 0) {
+            return;
+        }
+    } else if (classify_actor_view_detail(150.0f, 400.0f, 20.0f) == 0) {
+        return;
+    }
+    if (defer_render() == 0) {
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, rotation.y);
+        set_texture_list(texlist);
+        end_effect_render();
+        draw();
+        pop_matrix();
+    }
 }

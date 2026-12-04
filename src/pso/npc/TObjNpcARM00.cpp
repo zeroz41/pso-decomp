@@ -18,16 +18,29 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/GinjaTexture.h"
 
-#pragma readonly_strings on
-
-void *TObjNpcARM00::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcARM00(control, set_data);
-}
-
 const char *TObjNpcARM00::name = "TObjNpcARM00";
 NJS_OBJECT **TObjNpcARM00::model_resource;
 NJS_TEXLIST *TObjNpcARM00::texture_list;
+
+void TObjNpcARM00::play_voice() {
+    play_sound_effect(0x40003B08, &position, 0, 0);
+}
+
+TObjNpcARM00::TObjNpcARM00(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
+    this->m_name = name;
+    this->apply_set_data(set_data);
+    init_position_vectors();
+    this->model = (NJS_OBJECT *)*model_resource;
+    this->texlist = texture_list;
+    this->setup_common();
+}
+
+TObjNpcARM00::~TObjNpcARM00() {}
+
+void TObjNpcARM00::load_resources() {
+    model_resource = static_cast<NJS_OBJECT **>(create_named_object("npc_e00_data.rel"));
+    texture_list = LoadPvmFileTls("n_e00_w_body.gvm");
+}
 
 void TObjNpcARM00::free_resources() {
     if (texture_list != NULL) {
@@ -41,23 +54,7 @@ void TObjNpcARM00::free_resources() {
     }
 }
 
-void TObjNpcARM00::load_resources() {
-    model_resource = static_cast<NJS_OBJECT **>(create_named_object("npc_e00_data.rel"));
-    texture_list = LoadPvmFileTls("n_e00_w_body.gvm");
+void *TObjNpcARM00::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcARM00(control, set_data);
 }
-
-TObjNpcARM00::~TObjNpcARM00() {}
-
-TObjNpcARM00::TObjNpcARM00(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
-    this->m_name = name;
-    this->apply_set_data(set_data);
-    init_position_vectors();
-    this->model = (NJS_OBJECT *)*model_resource;
-    this->texlist = texture_list;
-    this->setup_common();
-}
-
-void TObjNpcARM00::play_voice() {
-    play_sound_effect(0x40003B08, &position, 0, 0);
-}
-

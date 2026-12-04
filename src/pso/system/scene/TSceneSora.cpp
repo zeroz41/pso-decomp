@@ -29,81 +29,21 @@
 #include "pso/system/FileExtension.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 
-
-#pragma readonly_strings on
-
 s32 TSceneSora::sky_active_flag = 1;
 const char *TSceneSora::name = "TSceneSora";
 TSceneSora *TSceneSora::instance;
 BmlResource *TSceneSora::sky_bml_resource;
 s32 TSceneSora::has_sky_motion;
 
-
-void TSceneSora::render() {
-    if ((s32) TSceneSora::sky_active_flag != 0) {
-        begin_effect_render();
-        set_texture_list(get_bml_texlist(sky_bml_resource, 0));
-        push_matrix();
-        rotate_matrix_y(0, this->rotation.y);
-        if (sky_motion != NULL) {
-            draw_ginja_model_with_motion(sky_model, sky_motion, motion_frame);
-        } else {
-            draw_ginja_object(sky_model);
-        }
-        pop_matrix();
-        end_effect_render();
+void prepare_adventure_maps(void) {
+    randomize_adventure_maps();
+    if ((s32) pending_adventure_map_floor != -1) {
+        initialize_floor_transition(&floor_transition_state, pending_adventure_map_floor, get_floor_map_terrain(pending_adventure_map_floor));
+        pending_adventure_map_floor = -1;
     }
 }
 
-void TSceneSora::run_task() {
-    if (sky_motion != NULL) {
-        motion_frame += motion_step;
-        if (motion_frame > (sky_motion->nbFrame - 1)) {
-            motion_frame = 0.0f;
-        }
-    } else {
-        switch (get_current_floor_area()) {
-        case AREA_FOREST1:
-        case AREA_FOREST2:
-            rotation.y++;
-            break;
-        }
-    }
-}
-
-TSceneSora::~TSceneSora() {
-    TSceneSora::instance = 0;
-}
-TSceneSora::TSceneSora(TObject *parent) : TObjBase(parent) {
-    m_name = name;
-    sky_model = reinterpret_cast<NJS_OBJECT *>(get_bml_model(sky_bml_resource, 0));
-    if (has_sky_motion != 0) {
-        sky_motion = get_bml_motion(sky_bml_resource, 0);
-    } else {
-        sky_motion = NULL;
-    }
-    sky_textures = reinterpret_cast<NJS_TEXLIST *>(get_bml_texlist(sky_bml_resource, 0));
-    motion_step = 0.1f;
-    motion_frame = 0.0f;
-}
-
-
-void TSceneSora::create_instance() {
-    if (sky_bml_resource != NULL) {
-        TSceneSora::instance = new TSceneSora(tl_05);
-        return;
-    }
-    TSceneSora::instance = 0;
-}
-
-void TSceneSora::release_sky_scene() {
-    sky_active_flag = 1;
-    if (sky_bml_resource != NULL) {
-        delete sky_bml_resource;
-        sky_bml_resource = NULL;
-    }
-    instance = 0;
-}
+void release_adventure_maps(void) {  }
 
 void TSceneSora::load_sky_resources() {
     char name2[32];
@@ -155,12 +95,68 @@ void TSceneSora::load_sky_resources() {
     }
 }
 
-void release_adventure_maps(void) {  }
+void TSceneSora::release_sky_scene() {
+    sky_active_flag = 1;
+    if (sky_bml_resource != NULL) {
+        delete sky_bml_resource;
+        sky_bml_resource = NULL;
+    }
+    instance = 0;
+}
 
-void prepare_adventure_maps(void) {
-    randomize_adventure_maps();
-    if ((s32) pending_adventure_map_floor != -1) {
-        initialize_floor_transition(&floor_transition_state, pending_adventure_map_floor, get_floor_map_terrain(pending_adventure_map_floor));
-        pending_adventure_map_floor = -1;
+void TSceneSora::create_instance() {
+    if (sky_bml_resource != NULL) {
+        TSceneSora::instance = new TSceneSora(tl_05);
+        return;
+    }
+    TSceneSora::instance = 0;
+}
+
+TSceneSora::TSceneSora(TObject *parent) : TObjBase(parent) {
+    m_name = name;
+    sky_model = reinterpret_cast<NJS_OBJECT *>(get_bml_model(sky_bml_resource, 0));
+    if (has_sky_motion != 0) {
+        sky_motion = get_bml_motion(sky_bml_resource, 0);
+    } else {
+        sky_motion = NULL;
+    }
+    sky_textures = reinterpret_cast<NJS_TEXLIST *>(get_bml_texlist(sky_bml_resource, 0));
+    motion_step = 0.1f;
+    motion_frame = 0.0f;
+}
+
+TSceneSora::~TSceneSora() {
+    TSceneSora::instance = 0;
+}
+
+void TSceneSora::run_task() {
+    if (sky_motion != NULL) {
+        motion_frame += motion_step;
+        if (motion_frame > (sky_motion->nbFrame - 1)) {
+            motion_frame = 0.0f;
+        }
+    } else {
+        switch (get_current_floor_area()) {
+        case AREA_FOREST1:
+        case AREA_FOREST2:
+            rotation.y++;
+            break;
+        }
+    }
+}
+
+void TSceneSora::render() {
+    if ((s32) TSceneSora::sky_active_flag != 0) {
+        begin_effect_render();
+        set_texture_list(get_bml_texlist(sky_bml_resource, 0));
+        push_matrix();
+        rotate_matrix_y(0, this->rotation.y);
+        if (sky_motion != NULL) {
+            draw_ginja_model_with_motion(sky_model, sky_motion, motion_frame);
+        } else {
+            draw_ginja_object(sky_model);
+        }
+        pop_matrix();
+        end_effect_render();
     }
 }

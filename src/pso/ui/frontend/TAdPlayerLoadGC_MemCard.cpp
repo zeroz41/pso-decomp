@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #define PSO_SDK_COMPACT_MATH
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/system/data/pso_date.h"
@@ -16,7 +17,6 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 #include <ginja/GinjaMaterial.h>
 #include <ginja/ModelDrawCallback.h>
 #include <ginja/GinjaView.h>

@@ -6,6 +6,20 @@
 #include "pso/effect/item/TItemEffLavis.h"
 #include "pso/system/task/TMainTask.h"
 
+TItem *TItemWeaponLavisBlade::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponLavisBlade(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponLavisBlade::TItemWeaponLavisBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x100622);
+    shot_callback = create_lavis_shot;
+    shot_speed = 10.0f;
+}
+
+TItemWeaponLavisBlade::~TItemWeaponLavisBlade() {}
 
 void TItemWeaponLavisBlade::emit_marker_effects() {
     if (is_mode_two_and_ready()) {
@@ -14,21 +28,4 @@ void TItemWeaponLavisBlade::emit_marker_effects() {
         return;
     }
     update_active_game_effect();
-}
-
-
-TItemWeaponLavisBlade::~TItemWeaponLavisBlade() {}
-
-TItemWeaponLavisBlade::TItemWeaponLavisBlade(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x100622);
-    shot_callback = create_lavis_shot;
-    shot_speed = 10.0f;
-}
-
-
-TItem *TItemWeaponLavisBlade::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponLavisBlade(tl_05, item);
-    }
-    return NULL;
 }

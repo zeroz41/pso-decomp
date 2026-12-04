@@ -37,7 +37,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 __declspec(section ".data") const char *onlineending_dat_model_names[2] = {
     "ending_blue_oya.nj", NULL,
@@ -146,8 +145,6 @@ f32 online_ending_scene_z_offset;
 BmlResource *online_ending_resource;
 s8 online_ending_scene_translation_initialized;
 s8 online_ending_quad_vertices_initialized;
-
-// Built with -inline off,deferred: functions are emitted last to first, so they are written in reverse.
 
 void load_online_ending_resource() {
     if (online_ending_resource == NULL) {

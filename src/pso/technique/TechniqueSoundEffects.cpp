@@ -4,9 +4,6 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/audio/SoundRequests.h"
 
-// defer_codegen emits these in reverse source order: the last function in the file comes first in .text.
-#pragma defer_codegen on
-
 TDelayedSoundEffect::TDelayedSoundEffect(Vec *pos, s16 delay, s32 sound_id, TObject *parent) : TObject(parent) {
     m_delay = delay;
     m_timer = 0;

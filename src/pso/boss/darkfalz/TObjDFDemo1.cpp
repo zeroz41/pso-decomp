@@ -21,11 +21,6 @@
 #include "pso/system/vector.h"
 #include <ginja/MatrixReflect.h>
 
-#pragma readonly_strings on
-// Built with deferred code generation: functions come out in reverse order
-// (draw_zanzo_parts first in .text).
-#pragma defer_codegen on
-
 // TBoss4Type1's body models and TBoss4Zanzo's model table.
 #include "pso/render/model_render_state.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
@@ -48,6 +43,7 @@ s32 df_demo1_body_motion_ids[6] = {80, 78, 27, 27, 27, 26};
 s32 df_demo1_zanzo_motion_ids[2] = {29, 28};
 CameraPlayback df_demo1_camera_playback = {0, 2, 0, 0.0f, 0.5f};
 DFDemo1NodeColor df_demo1_node_colors[3] = {{0, 2, 5}, {1, 6, 5}, {1, 105, 3}};
+
 TObjDFDemo1 *TObjDFDemo1::create(TObject *parent, const Vec *pos, s32 angle) {
     return new TObjDFDemo1(parent, pos, angle);
 }
@@ -103,6 +99,7 @@ TObjDFDemo1::~TObjDFDemo1() {
     }
     restore_player_cameras();
 }
+
 
 void TObjDFDemo1::run_task() {
     DFDemo1Emitter *e;

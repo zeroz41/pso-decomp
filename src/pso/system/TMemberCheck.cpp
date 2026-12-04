@@ -18,40 +18,87 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
-#pragma readonly_strings on
 
 __declspec(section ".data") f32 member_name_window_pos[2] = {219.0f, 100.0f};
 
-s32 get_online_client_instance(s32 client_id) { return hunter_guild_online_client_instance_table[client_id]; }
+extern "C" {
+const char *member_check_name_ptr = "TMemberCheck";
+extern const char *member_check_name_ptr;
+}
+s32 TMemberCheck::previous_member_count;
 
-s32 get_online_server_instance(s32 client_id) { return hunter_guild_online_server_instance_table[client_id]; }
-
-THunterGuildSeqOffline *THunterGuildSeqOffline::create(TObjPlayer *player) {
-    return new THunterGuildSeqOffline(tl_05, player);
+TMemberCheck::TMemberCheck(TObject* parent) : TObject(parent) {
+    m_name = member_check_name_ptr;
+    member_window = 0;
+    memset(names, 0, sizeof(names));
+    TMemberCheck::previous_member_count = count_members();
+    open_member_name_window();
 }
 
-s32 get_offline_instance(s32 client_id) { return THunterGuildSeqOffline::instance_table[client_id]; }
+TMemberCheck::~TMemberCheck() {
+    if (member_window != 0) {
+        ((TWindowBase *)member_window)->close();
+        member_window = 0;
+    }
+}
 
-s32 is_near_designated_player(void) {
-    TObjPlayer *player;
+void TMemberCheck::run_task() {
+    s32 n = count_members();
+    if (TMemberCheck::previous_member_count != n) {
+        TMemberCheck::previous_member_count = n;
+        open_member_name_window();
+    }
+    update_member_proximity();
+}
+
+void TMemberCheck::open_member_name_window() {
+    s32 i;
+    if (member_window != 0) {
+        ((TWindowBase *)member_window)->close();
+        member_window = 0;
+    }
+    member_window = create_check_box_window_for_local_client((const NJS_POINT2 *)get_window_layout_position(189), member_name_window_pos);
+    if (member_window != 0) {
+        member_window->disable_input();
+        member_window->set_close_flag();
+        for (i = 0; i < ARRAY_COUNT(names); i++) {
+            TObjPlayer *p = get_player_by_client_id(i);
+            if (p != 0) {
+                strcpy(names[i], p->appearance.name);
+                member_window->dispatch_without_flags(names[i], i);
+            } else {
+                names[i][0] = 0;
+                member_window->dispatch_without_flags(names[i], i);
+            }
+        }
+    }
+}
+
+void TMemberCheck::update_member_proximity() {
     TObjPlayer *designated_player;
-    s32 area;
-    if ((s32) designated_client_id == (s32) local_client_id) {
-        return 0;
+    TObjPlayer *player;
+    s32 i;
+    if (this->member_window != 0U) {
+        designated_player = get_player_by_client_id(designated_client_id);
+        i = 0;
+        do {
+            if (i != (s32) designated_client_id) {
+                player = get_player_by_client_id(i);
+                if (player != 0) {
+                    if (xz_distance_squared(&designated_player->position, &player->position) <= 625.0f) {
+                        this->member_window->advance_matching_entries(1, i);
+                    } else {
+                        this->member_window->advance_matching_entries(0, i);
+                    }
+                } else {
+                    this->member_window->advance_matching_entries(0, i);
+                }
+            } else {
+                this->member_window->advance_matching_entries(1, i);
+            }
+            i += 1;
+        } while (i < 4);
     }
-    player = get_player_by_client_id(local_client_id);
-    if (player == NULL) {
-        return 0;
-    }
-    area = player->get_area();
-    if ((area != AREA_PIONEER2_EP2) && ((area >= AREA_PIONEER2_EP2) || (area != AREA_PIONEER2_EP1))) {
-        return 0;
-    }
-    designated_player = get_player_by_client_id(designated_client_id);
-    if (designated_player == NULL) {
-        return 0;
-    }
-    return (u32)__cntlzw((u32)((xz_distance_squared(&player->position, &designated_player->position) > 625.0f))) >> 5;
 }
 
 s32 check_party_gathered() {
@@ -93,81 +140,34 @@ s32 check_party_gathered() {
     return result;
 }
 
-void TMemberCheck::update_member_proximity() {
-    TObjPlayer *designated_player;
+s32 is_near_designated_player(void) {
     TObjPlayer *player;
-    s32 i;
-    if (this->member_window != 0U) {
-        designated_player = get_player_by_client_id(designated_client_id);
-        i = 0;
-        do {
-            if (i != (s32) designated_client_id) {
-                player = get_player_by_client_id(i);
-                if (player != 0) {
-                    if (xz_distance_squared(&designated_player->position, &player->position) <= 625.0f) {
-                        this->member_window->advance_matching_entries(1, i);
-                    } else {
-                        this->member_window->advance_matching_entries(0, i);
-                    }
-                } else {
-                    this->member_window->advance_matching_entries(0, i);
-                }
-            } else {
-                this->member_window->advance_matching_entries(1, i);
-            }
-            i += 1;
-        } while (i < 4);
+    TObjPlayer *designated_player;
+    s32 area;
+    if ((s32) designated_client_id == (s32) local_client_id) {
+        return 0;
     }
-}
-void TMemberCheck::open_member_name_window() {
-    s32 i;
-    if (member_window != 0) {
-        ((TWindowBase *)member_window)->close();
-        member_window = 0;
+    player = get_player_by_client_id(local_client_id);
+    if (player == NULL) {
+        return 0;
     }
-    member_window = create_check_box_window_for_local_client((const NJS_POINT2 *)get_window_layout_position(189), member_name_window_pos);
-    if (member_window != 0) {
-        member_window->disable_input();
-        member_window->set_close_flag();
-        for (i = 0; i < ARRAY_COUNT(names); i++) {
-            TObjPlayer *p = get_player_by_client_id(i);
-            if (p != 0) {
-                strcpy(names[i], p->appearance.name);
-                member_window->dispatch_without_flags(names[i], i);
-            } else {
-                names[i][0] = 0;
-                member_window->dispatch_without_flags(names[i], i);
-            }
-        }
+    area = player->get_area();
+    if ((area != AREA_PIONEER2_EP2) && ((area >= AREA_PIONEER2_EP2) || (area != AREA_PIONEER2_EP1))) {
+        return 0;
     }
+    designated_player = get_player_by_client_id(designated_client_id);
+    if (designated_player == NULL) {
+        return 0;
+    }
+    return (u32)__cntlzw((u32)((xz_distance_squared(&player->position, &designated_player->position) > 625.0f))) >> 5;
 }
 
+s32 get_offline_instance(s32 client_id) { return THunterGuildSeqOffline::instance_table[client_id]; }
 
-extern "C" {
-const char *member_check_name_ptr = "TMemberCheck";
-extern const char *member_check_name_ptr;
-}
-s32 TMemberCheck::previous_member_count;
-
-void TMemberCheck::run_task() {
-    s32 n = count_members();
-    if (TMemberCheck::previous_member_count != n) {
-        TMemberCheck::previous_member_count = n;
-        open_member_name_window();
-    }
-    update_member_proximity();
+THunterGuildSeqOffline *THunterGuildSeqOffline::create(TObjPlayer *player) {
+    return new THunterGuildSeqOffline(tl_05, player);
 }
 
-TMemberCheck::~TMemberCheck() {
-    if (member_window != 0) {
-        ((TWindowBase *)member_window)->close();
-        member_window = 0;
-    }
-}
-TMemberCheck::TMemberCheck(TObject* parent) : TObject(parent) {
-    m_name = member_check_name_ptr;
-    member_window = 0;
-    memset(names, 0, sizeof(names));
-    TMemberCheck::previous_member_count = count_members();
-    open_member_name_window();
-}
+s32 get_online_server_instance(s32 client_id) { return hunter_guild_online_server_instance_table[client_id]; }
+
+s32 get_online_client_instance(s32 client_id) { return hunter_guild_online_client_instance_table[client_id]; }

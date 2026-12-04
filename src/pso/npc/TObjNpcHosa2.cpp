@@ -12,13 +12,6 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
-#pragma readonly_strings on
-
-void *TObjNpcHosa2::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcHosa2(control, set_data);
-}
-
 extern const char *bm_npc_hosa2_motion_names[1];
 __declspec(section ".data") const char *bm_npc_hosa2_model_names[2] = { "hosa_hone2_body.nj", NULL };
 BmlResourceDescriptor npc_hosa2_resource_descriptor = { "bm_npc_hosa2.bml", bm_npc_hosa2_model_names, bm_npc_hosa2_motion_names, 1, 0 };
@@ -26,19 +19,6 @@ BmlResourceDescriptor npc_hosa2_resource_descriptor = { "bm_npc_hosa2.bml", bm_n
 const char *bm_npc_hosa2_motion_names[1] = { NULL };
 const char *TObjNpcHosa2::name = "TObjNpcHosa2";
 BmlResource *TObjNpcHosa2::shared_model_resource;
-
-void TObjNpcHosa2::close_dialog_window() {
-    if (shared_model_resource != NULL) {
-        delete shared_model_resource;
-        shared_model_resource = NULL;
-    }
-}
-
-void TObjNpcHosa2::load_shared_resource() {
-    shared_model_resource = new BmlResource(1, &npc_hosa2_resource_descriptor, 0, 0, NULL);
-}
-
-TObjNpcHosa2::~TObjNpcHosa2() {}
 
 TObjNpcHosa2::TObjNpcHosa2(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
     this->m_name = name;
@@ -49,3 +29,20 @@ TObjNpcHosa2::TObjNpcHosa2(TObject *parent, EnemyPlacement *set_data) : TObjNpcM
     this->setup_common();
 }
 
+TObjNpcHosa2::~TObjNpcHosa2() {}
+
+void TObjNpcHosa2::load_shared_resource() {
+    shared_model_resource = new BmlResource(1, &npc_hosa2_resource_descriptor, 0, 0, NULL);
+}
+
+void TObjNpcHosa2::close_dialog_window() {
+    if (shared_model_resource != NULL) {
+        delete shared_model_resource;
+        shared_model_resource = NULL;
+    }
+}
+
+void *TObjNpcHosa2::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcHosa2(control, set_data);
+}

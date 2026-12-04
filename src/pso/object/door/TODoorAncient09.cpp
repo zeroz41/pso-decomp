@@ -27,9 +27,6 @@
 #include "pso/system/SoundEffect.h"
 #include <ginja/MatrixReflect.h>
 
-// Written from the last function back: the unit is compiled with deferred
-// code generation (its vtable precedes its switch tables).
-
 const char *fs_obj_o_door05l_model_names[] = {"fs_obj_o_door05l.gj", NULL};
 const char *fs_obj_o_door05l_motion_names[] = {"fs_obj_o_door05l.njm", NULL};
 BmlResourceDescriptor door_ancient09_resource_descriptor = {

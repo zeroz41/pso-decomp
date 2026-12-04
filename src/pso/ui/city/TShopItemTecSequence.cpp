@@ -36,7 +36,6 @@ s32 shop_tec_pending_state;
 TShopItemTecSequence *item_tec_sequence_instance;
 }
 
-#pragma readonly_strings on
 const char *shop_item_tec_sequence_class_name = "TShopItemTecSequence";
 
 void set_judgment_target_flag(TShopJudgmentItemWindow *window, TItemData *item) {

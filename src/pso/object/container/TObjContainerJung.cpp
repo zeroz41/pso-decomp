@@ -43,7 +43,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/quest/QuestFloorDesignation.h"
 
-#pragma readonly_strings on
 
 static __declspec(section ".rodata") const char fe_obj_hako01_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01.gj";
 static __declspec(section ".rodata") const char fe_obj_hako01_hahen1_gj[] ATTRIBUTE_ALIGN(4) = "fe_obj_hako01_hahen1.gj";
@@ -108,10 +107,6 @@ extern const TObjChipParams container_jung_enemy_spawn_params_b = {
 };
 
 
-
-// This TU was compiled -inline deferred: the functions below are written
-// last-to-first, so the compiler emits them (and the three vtables) in
-// address order.
 
 void TObjContainerJungEx::load_resource_instance() {
     BmlResource *bundle = new BmlResource(5, &fe_obj_hako02_resource_descriptor, 0, 0, NULL);

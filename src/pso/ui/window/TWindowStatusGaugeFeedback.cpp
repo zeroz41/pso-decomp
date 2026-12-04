@@ -16,104 +16,49 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/SoundEffect.h"
 
-
 #define CLAMP_CHANNEL(v, lo, hi) ((v) < (lo) ? (lo) : ((v) < (hi) ? (v) : (hi)))
 
-
-u32 TWindowStatusGaugeFeedback::update_text_color_transition() {
-    s32 done = 1;
-    if (fade_current.r < fade_target.r) {
-        f32 v = fade_current.r + fade_step.r;
-        fade_current.r = CLAMP_CHANNEL(v, 0.0f, fade_target.r);
-        if (fade_current.r < fade_target.r) {
-            done = 0;
-        }
-    } else {
-        f32 v = fade_current.r + fade_step.r;
-        fade_current.r = CLAMP_CHANNEL(v, fade_target.r, 255.0f);
-        if (fade_current.r > fade_target.r) {
-            done = 0;
-        }
-    }
-    if (fade_current.g < fade_target.g) {
-        f32 v = fade_current.g + fade_step.g;
-        fade_current.g = CLAMP_CHANNEL(v, 0.0f, fade_target.g);
-        if (fade_current.g < fade_target.g) {
-            done = 0;
-        }
-    } else {
-        f32 v = fade_current.g + fade_step.g;
-        fade_current.g = CLAMP_CHANNEL(v, fade_target.g, 255.0f);
-        if (fade_current.g > fade_target.g) {
-            done = 0;
-        }
-    }
-    if (fade_current.b < fade_target.b) {
-        f32 v = fade_current.b + fade_step.b;
-        fade_current.b = CLAMP_CHANNEL(v, 0.0f, fade_target.b);
-        if (fade_current.b < fade_target.b) {
-            done = 0;
-        }
-    } else {
-        f32 v = fade_current.b + fade_step.b;
-        fade_current.b = CLAMP_CHANNEL(v, fade_target.b, 255.0f);
-        if (fade_current.b > fade_target.b) {
-            done = 0;
-        }
-    }
-    if (done) {
-        flags &= ~0x40;
-        return goal_color;
-    }
-    {
-        u32 argb = 0xFF00;
-        argb |= (u8)fade_current.r;
-        argb <<= 8;
-        argb |= (u8)fade_current.g;
-        argb <<= 8;
-        argb |= (u8)fade_current.b;
-        return argb;
-    }
-}
-
-void TWindowStatusGaugeFeedback::start_text_color_transition(u32 rgb, f32 time) {
-    ColorBytes c;
-    if (goal_color != rgb) {
-        goal_color = rgb;
-        c.channels.r = rgb >> 16;
-        c.channels.g = rgb >> 8;
-        c.channels.b = rgb;
-        fade_target.r = c.channels.r;
-        fade_target.g = c.channels.g;
-        fade_target.b = c.channels.b;
-        // The fade starts from the gauge colour's top three bytes: alpha, red and green.
-        copy4(&c.word, &color);
-        time = 1.0f / time;
-        fade_current.r = c.word.argb.a;
-        fade_current.g = c.word.argb.r;
-        fade_current.b = c.word.argb.g;
-        fade_step.r = time * (fade_target.r - fade_current.r);
-        fade_step.g = time * (fade_target.g - fade_current.g);
-        fade_step.b = time * (fade_target.b - fade_current.b);
-        flags |= 0x40;
-    }
-}
-
-#pragma push
-#pragma scheduling off
-void copy4(void *destination, const void *source) {
-    u8 *dst = static_cast<u8 *>(destination);
-    const u8 *src = static_cast<const u8 *>(source);
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-}
-#pragma pop
-
-void TWindowStatusGaugeFeedback::calc_bar_width() {
-    TWindowStatusGauge::calc_bar_width();
+TWindowStatusGaugeFeedback::TWindowStatusGaugeFeedback(LayoutEntryCopyRecord *source, s32 client)
+    : TWindowStatusGauge(&source->gauge, client) {
     shown = (s16)target;
+    rising_color = source->color_rising;
+    falling_color = source->color_falling;
+    goal_color = color;
+    timer = 0;
+}
+
+TWindowStatusGaugeFeedback::~TWindowStatusGaugeFeedback() {}
+
+void TWindowStatusGaugeFeedback::update() {
+    if (flags & 0x40) {
+        color = update_text_color_transition();
+    }
+    if ((f32)shown != target) {
+        f32 max = maximum;
+        f32 cur = (f32)shown;
+        f32 bar_width;
+        if (max <= 0.0f || cur <= 0.0f) {
+            bar_width = 0.0f;
+        } else {
+            bar_width = (cur * length) / max;
+        }
+        width = bar_width;
+        if ((flags & 0x20) && width > length) {
+            width = length;
+        }
+        shown = (s16)target;
+        timer = 36;
+    }
+    flags &= ~4;
+    if (timer) {
+        --timer;
+        if (!timer && (flags & 0x10)) {
+            s32 slot = play_sound_effect(0x22825, 0, 0, 0);
+            set_sound_pitch_request(slot, -0x100, 0);
+        }
+    } else {
+        TWindowStatusGauge::update();
+    }
 }
 
 void TWindowStatusGaugeFeedback::render(WindowDrawContext *context) {
@@ -175,46 +120,99 @@ void TWindowStatusGaugeFeedback::render(WindowDrawContext *context) {
     }
 }
 
-void TWindowStatusGaugeFeedback::update() {
-    if (flags & 0x40) {
-        color = update_text_color_transition();
+void TWindowStatusGaugeFeedback::calc_bar_width() {
+    TWindowStatusGauge::calc_bar_width();
+    shown = (s16)target;
+}
+
+#pragma push
+#pragma scheduling off
+
+void copy4(void *destination, const void *source) {
+    u8 *dst = static_cast<u8 *>(destination);
+    const u8 *src = static_cast<const u8 *>(source);
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+}
+#pragma pop
+
+void TWindowStatusGaugeFeedback::start_text_color_transition(u32 rgb, f32 time) {
+    ColorBytes c;
+    if (goal_color != rgb) {
+        goal_color = rgb;
+        c.channels.r = rgb >> 16;
+        c.channels.g = rgb >> 8;
+        c.channels.b = rgb;
+        fade_target.r = c.channels.r;
+        fade_target.g = c.channels.g;
+        fade_target.b = c.channels.b;
+        // The fade starts from the gauge colour's top three bytes: alpha, red and green.
+        copy4(&c.word, &color);
+        time = 1.0f / time;
+        fade_current.r = c.word.argb.a;
+        fade_current.g = c.word.argb.r;
+        fade_current.b = c.word.argb.g;
+        fade_step.r = time * (fade_target.r - fade_current.r);
+        fade_step.g = time * (fade_target.g - fade_current.g);
+        fade_step.b = time * (fade_target.b - fade_current.b);
+        flags |= 0x40;
     }
-    if ((f32)shown != target) {
-        f32 max = maximum;
-        f32 cur = (f32)shown;
-        f32 bar_width;
-        if (max <= 0.0f || cur <= 0.0f) {
-            bar_width = 0.0f;
-        } else {
-            bar_width = (cur * length) / max;
-        }
-        width = bar_width;
-        if ((flags & 0x20) && width > length) {
-            width = length;
-        }
-        shown = (s16)target;
-        timer = 36;
-    }
-    flags &= ~4;
-    if (timer) {
-        --timer;
-        if (!timer && (flags & 0x10)) {
-            s32 slot = play_sound_effect(0x22825, 0, 0, 0);
-            set_sound_pitch_request(slot, -0x100, 0);
+}
+
+u32 TWindowStatusGaugeFeedback::update_text_color_transition() {
+    s32 done = 1;
+    if (fade_current.r < fade_target.r) {
+        f32 v = fade_current.r + fade_step.r;
+        fade_current.r = CLAMP_CHANNEL(v, 0.0f, fade_target.r);
+        if (fade_current.r < fade_target.r) {
+            done = 0;
         }
     } else {
-        TWindowStatusGauge::update();
+        f32 v = fade_current.r + fade_step.r;
+        fade_current.r = CLAMP_CHANNEL(v, fade_target.r, 255.0f);
+        if (fade_current.r > fade_target.r) {
+            done = 0;
+        }
+    }
+    if (fade_current.g < fade_target.g) {
+        f32 v = fade_current.g + fade_step.g;
+        fade_current.g = CLAMP_CHANNEL(v, 0.0f, fade_target.g);
+        if (fade_current.g < fade_target.g) {
+            done = 0;
+        }
+    } else {
+        f32 v = fade_current.g + fade_step.g;
+        fade_current.g = CLAMP_CHANNEL(v, fade_target.g, 255.0f);
+        if (fade_current.g > fade_target.g) {
+            done = 0;
+        }
+    }
+    if (fade_current.b < fade_target.b) {
+        f32 v = fade_current.b + fade_step.b;
+        fade_current.b = CLAMP_CHANNEL(v, 0.0f, fade_target.b);
+        if (fade_current.b < fade_target.b) {
+            done = 0;
+        }
+    } else {
+        f32 v = fade_current.b + fade_step.b;
+        fade_current.b = CLAMP_CHANNEL(v, fade_target.b, 255.0f);
+        if (fade_current.b > fade_target.b) {
+            done = 0;
+        }
+    }
+    if (done) {
+        flags &= ~0x40;
+        return goal_color;
+    }
+    {
+        u32 argb = 0xFF00;
+        argb |= (u8)fade_current.r;
+        argb <<= 8;
+        argb |= (u8)fade_current.g;
+        argb <<= 8;
+        argb |= (u8)fade_current.b;
+        return argb;
     }
 }
-
-TWindowStatusGaugeFeedback::~TWindowStatusGaugeFeedback() {}
-
-TWindowStatusGaugeFeedback::TWindowStatusGaugeFeedback(LayoutEntryCopyRecord *source, s32 client)
-    : TWindowStatusGauge(&source->gauge, client) {
-    shown = (s16)target;
-    rising_color = source->color_rising;
-    falling_color = source->color_falling;
-    goal_color = color;
-    timer = 0;
-}
-

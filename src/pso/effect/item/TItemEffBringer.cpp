@@ -20,21 +20,15 @@
 
 const char *TItemEffBringer::class_name = "TItemEffBringer";
 
-void TItemEffBringer::hook() {
-    Vec work = m_pos;
-    for (int i = 0; i != particle_count; i++) {
-        spawn_particle_effect(&work, 156);
-        subtract_vector(&work, &particle_step);
+TItemShoot *TItemEffBringer::create(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
+    if ((0.0f != life) && (owner != NULL)) {
+        return new TItemEffBringer(owner, pos, dir, life);
     }
-}
-
-TItemEffBringer::~TItemEffBringer() {
-    for (int i = 0; i != particle_count; i++) {
-        TParticleCtrl::release(particles[i]);
-    }
+    return NULL;
 }
 
 #pragma fp_contract on
+
 TItemEffBringer::TItemEffBringer(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life)
     : TItemShoot(owner, pos, dir, life) {
     Vec to_shot;
@@ -68,9 +62,16 @@ TItemEffBringer::TItemEffBringer(TItemWeapon *owner, const Vec *pos, const Vec *
 }
 #pragma fp_contract reset
 
-TItemShoot *TItemEffBringer::create(TItemWeapon *owner, const Vec *pos, const Vec *dir, f32 life) {
-    if ((0.0f != life) && (owner != NULL)) {
-        return new TItemEffBringer(owner, pos, dir, life);
+TItemEffBringer::~TItemEffBringer() {
+    for (int i = 0; i != particle_count; i++) {
+        TParticleCtrl::release(particles[i]);
     }
-    return NULL;
+}
+
+void TItemEffBringer::hook() {
+    Vec work = m_pos;
+    for (int i = 0; i != particle_count; i++) {
+        spawn_particle_effect(&work, 156);
+        subtract_vector(&work, &particle_step);
+    }
 }

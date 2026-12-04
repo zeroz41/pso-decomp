@@ -26,9 +26,94 @@ extern "C" {
 __declspec(section ".data") f32 challenge_window_extent[2] = {240.0f, 200.0f};
 char challenge_progress_text_buffer[256];
 const char *challenge_grade_letter_table[4] = {"", "B", "A", "S"};
-int TWindowMenu::is_decided() { return (this->menu_flags >> 1) & 0x1; }
+
+
+void TChallenge::clear_challenge_record_window() {
+    challenge_mode_state.record_window_mode = 0;
+    challenge_mode_state.record_window = NULL;
+}
+
+void TChallenge::show_challenge_record_window(s32 mode) {
+    if (!has_window_task_root()) {
+        clear_challenge_record_window();
+        return;
+    }
+    if (challenge_mode_state.record_window != NULL) {
+        if (mode == 0) {
+            challenge_mode_state.record_window->close();
+        } else {
+            challenge_mode_state.record_window->queue_destruction();
+        }
+        clear_challenge_record_window();
+    }
+    switch (mode) {
+    case 0:
+        return;
+    case 1:
+        open_challenge_progress_window(0);
+        break;
+    case 2:
+        open_challenge_progress_window(1);
+        break;
+    default:
+        open_challenge_window(this, mode);
+        break;
+    }
+}
+
+void TChallenge::open_challenge_progress_window(s32 slot) {
+    char tmp[32];
+    s32 n;
+    ChallengeClientRecords *rec;
+    s32 i;
+    TWindowMessage *window;
+    window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
+    challenge_mode_state.record_window = window;
+    if (window == NULL) {
+        return;
+    }
+    window->set_depth(37000.0f);
+    if (TCameraCtrl::get_camera_id() >= 2) {
+        challenge_mode_state.record_window->set_position_xy(0.75f, 0.75f);
+    }
+    sprintf(challenge_progress_text_buffer, "< %s >\n", get_message_text(79));
+    rec = challenge_mode_state.client_records;
+    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++, rec++) {
+        if (rec->present != 0) {
+            strcat(challenge_progress_text_buffer, get_player_by_client_id(i)->appearance.name);
+            strcat(challenge_progress_text_buffer, "\n    ");
+            n = count_cleared_stages(&rec->records, slot);
+            if (n >= challenge_set_stage_count(slot)) {
+                strcat(challenge_progress_text_buffer, get_message_text(82));
+            } else if (n == 0) {
+                strcat(challenge_progress_text_buffer, get_message_text(81));
+            } else {
+                sprintf(tmp, "%s%02d", get_message_text(80), n);
+                strcat(challenge_progress_text_buffer, tmp);
+            }
+            strcat(challenge_progress_text_buffer, "\n");
+        }
+    }
+    challenge_mode_state.record_window->append_line(challenge_progress_text_buffer, 0);
+}
 
 }
+
+void open_challenge_window(TChallenge *challenge, s32 challenge_id) {
+    TWindowMessage *window;
+    window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
+    challenge_mode_state.record_window = window;
+    if (window == NULL) {
+        return;
+    }
+    window->set_depth(37000.0f);
+    if (TCameraCtrl::get_camera_id() >= 2) {
+        challenge_mode_state.record_window->set_position_xy(0.75f, 0.75f);
+    }
+    format_challenge_stage_times(challenge, challenge_id);
+    challenge_mode_state.record_window->append_line(challenge_progress_text_buffer, 0);
+}
+
 void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
     char buf2[24];
     char buf1[16];
@@ -88,89 +173,7 @@ void format_challenge_stage_times(TChallenge *challenge, s32 challenge_id) {
         }
     }
 }
-void open_challenge_window(TChallenge *challenge, s32 challenge_id) {
-    TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
-    challenge_mode_state.record_window = window;
-    if (window == NULL) {
-        return;
-    }
-    window->set_depth(37000.0f);
-    if (TCameraCtrl::get_camera_id() >= 2) {
-        challenge_mode_state.record_window->set_position_xy(0.75f, 0.75f);
-    }
-    format_challenge_stage_times(challenge, challenge_id);
-    challenge_mode_state.record_window->append_line(challenge_progress_text_buffer, 0);
-}
+
 extern "C" {
-
-void TChallenge::open_challenge_progress_window(s32 slot) {
-    char tmp[32];
-    s32 n;
-    ChallengeClientRecords *rec;
-    s32 i;
-    TWindowMessage *window;
-    window = TWindowMessage::create(get_window_layout_position(59), challenge_window_extent, 1);
-    challenge_mode_state.record_window = window;
-    if (window == NULL) {
-        return;
-    }
-    window->set_depth(37000.0f);
-    if (TCameraCtrl::get_camera_id() >= 2) {
-        challenge_mode_state.record_window->set_position_xy(0.75f, 0.75f);
-    }
-    sprintf(challenge_progress_text_buffer, "< %s >\n", get_message_text(79));
-    rec = challenge_mode_state.client_records;
-    for (i = 0; i < ARRAY_COUNT(challenge_mode_state.client_records); i++, rec++) {
-        if (rec->present != 0) {
-            strcat(challenge_progress_text_buffer, get_player_by_client_id(i)->appearance.name);
-            strcat(challenge_progress_text_buffer, "\n    ");
-            n = count_cleared_stages(&rec->records, slot);
-            if (n >= challenge_set_stage_count(slot)) {
-                strcat(challenge_progress_text_buffer, get_message_text(82));
-            } else if (n == 0) {
-                strcat(challenge_progress_text_buffer, get_message_text(81));
-            } else {
-                sprintf(tmp, "%s%02d", get_message_text(80), n);
-                strcat(challenge_progress_text_buffer, tmp);
-            }
-            strcat(challenge_progress_text_buffer, "\n");
-        }
-    }
-    challenge_mode_state.record_window->append_line(challenge_progress_text_buffer, 0);
-}
-
-void TChallenge::show_challenge_record_window(s32 mode) {
-    if (!has_window_task_root()) {
-        clear_challenge_record_window();
-        return;
-    }
-    if (challenge_mode_state.record_window != NULL) {
-        if (mode == 0) {
-            challenge_mode_state.record_window->close();
-        } else {
-            challenge_mode_state.record_window->queue_destruction();
-        }
-        clear_challenge_record_window();
-    }
-    switch (mode) {
-    case 0:
-        return;
-    case 1:
-        open_challenge_progress_window(0);
-        break;
-    case 2:
-        open_challenge_progress_window(1);
-        break;
-    default:
-        open_challenge_window(this, mode);
-        break;
-    }
-}
-
-void TChallenge::clear_challenge_record_window() {
-    challenge_mode_state.record_window_mode = 0;
-    challenge_mode_state.record_window = NULL;
-}
-
+int TWindowMenu::is_decided() { return (this->menu_flags >> 1) & 0x1; }
 }

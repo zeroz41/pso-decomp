@@ -1,6 +1,3 @@
-#pragma defer_codegen on
-#pragma readonly_strings on
-
 #include "pso/system/vector.h"
 #include "pso/boss/dragon/TObjBoss1MokoHill.h"
 
@@ -20,7 +17,6 @@
 
 #include <ginja/MatrixStack.h>
 
-
 #include "types.h"
 
 #include "pso/render/MaterialColorFade.h"
@@ -34,7 +30,6 @@
 #include <stddef.h>
 
 #include "pso/boss/goldragon/TBoss8Dragon.h"
-
 
 #include "pso/system/BmlResource.h"
 
@@ -57,7 +52,6 @@
 #include "pso/boss/dragon/ObjBoss1CommonResource.h"
 #include "ArrayCount.h"
 #include "fused.h"
-
 
 ChunkStripGrid *dragon_trail_grid;
 ChunkStripGrid *dragon_trail_strip;
@@ -87,6 +81,7 @@ f32 random_range(f32 lo, f32 hi) {
 f32 apply_velocity_scale(Vec *vector, f32 radius, f32 height) {
     f32 distance;
     f32 scale;
+
     f32 s;
     s32 angle;
 
@@ -206,6 +201,7 @@ s16 *ChunkStripGrid::get_strips() {
 
 #pragma push
 #pragma opt_propagation off
+
 // Builds the dragon arena's run-time meshes: an 11 x 11 grid and a 5 x 5 grid shaped by
 // apply_default_velocity_scale, an 11-wide single strip, the trail model's uv table and the list of
 // its raised vertices (role inferred from the body; free_resources releases all of them).
@@ -377,6 +373,7 @@ void TObjBoss1MokoHill_SoloM::load_resources() {
 }
 
 #pragma pop
+
 void TObjBoss1MokoHill_SoloM::free_resources() {
     delete[] dragon_trail_raised_vertices;
     dragon_trail_raised_vertices = NULL;
@@ -456,6 +453,7 @@ s32 TObjBoss1MokoHill_SoloM::is_dragon_trail_damaging() {
 }
 
 #pragma fp_contract on
+
 void TObjBoss1MokoHill_SoloM::run_task() {
     Vec pos;
     Vec vel;
@@ -543,6 +541,7 @@ void TObjBoss1MokoHill_SoloM::run_task() {
     }
 }
 #pragma fp_contract reset
+
 
 void TObjBoss1MokoHill_SoloM::render() {
     TrailRaisedVertex *p;

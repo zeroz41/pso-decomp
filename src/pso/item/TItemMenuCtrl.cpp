@@ -11,24 +11,56 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/effect/TEffStarLight2D.h"
 
-#pragma readonly_strings on
-
 TItemMenuCtrl *TItemMenuCtrl::instance;
-
-TItemMenuCtrl::~TItemMenuCtrl() {
-    TItemMenuCtrl::instance = 0;
-}
-
 
 const char *TItemMenuCtrl_name = "TItemMenuCtrl";
 
-TItemMenuCtrl::TItemMenuCtrl(TObject *parent) : TObject(parent) {
-    TItemMenuCtrl::instance = this;
-    m_name = TItemMenuCtrl_name;
+s32 decrement_timer(u32 *packed, s32 step) {
+    return TObjBoss2Tunnel::decrement_packed_timer(packed, step);
 }
 
+void advance_angle_wrap(s32 *angle, s32 blade_speed) {
+    s32 wrapped;
+    *angle += blade_speed;
+    wrapped = *angle;
+    if (wrapped >= 0x10000) {
+        *angle = wrapped + 0xFFFF0000;
+    }
+}
+
+void add_angle_clamped(s32 *value, s32 step, s32 limit) {
+    *value += step;
+    if (step > 0) {
+        if (*value > limit) {
+            *value = limit;
+        }
+    } else if (*value < limit) {
+        *value = limit;
+    }
+}
+
+void approach_value(f32 *value, f32 step, f32 target) {
+    *value += step;
+    if (step > 0.0f) {
+        if (*value > target) {
+            *value = target;
+        }
+    } else if (*value < target) {
+        *value = target;
+    }
+}
+
+TEffStarLight2D *spawn_star_light_2d(const Vec *position, const StarLightParameters *parameters, TObject *parent) {
+    if (!is_split_screen()) {
+        return new TEffStarLight2D(const_cast<Vec *>(position), const_cast<StarLightParameters *>(parameters), parent);
+    }
+    return NULL;
+}
 
 extern "C" {
+
+void TItemMenuCtrl::set_menu_flags(u32 mask) { menu_flags.set(mask); }
+
 
 void TItemMenuCtrl::open_menu(u32 menu) {
     if (TItemMenuCtrl::instance == NULL) {
@@ -45,49 +77,11 @@ void TItemMenuCtrl::open_menu(u32 menu) {
 
 }
 
-extern "C" {
-
-void TItemMenuCtrl::set_menu_flags(u32 mask) { menu_flags.set(mask); }
+TItemMenuCtrl::TItemMenuCtrl(TObject *parent) : TObject(parent) {
+    TItemMenuCtrl::instance = this;
+    m_name = TItemMenuCtrl_name;
 }
 
-TEffStarLight2D *spawn_star_light_2d(const Vec *position, const StarLightParameters *parameters, TObject *parent) {
-    if (!is_split_screen()) {
-        return new TEffStarLight2D(const_cast<Vec *>(position), const_cast<StarLightParameters *>(parameters), parent);
-    }
-    return NULL;
-}
-
-void approach_value(f32 *value, f32 step, f32 target) {
-    *value += step;
-    if (step > 0.0f) {
-        if (*value > target) {
-            *value = target;
-        }
-    } else if (*value < target) {
-        *value = target;
-    }
-}
-
-void add_angle_clamped(s32 *value, s32 step, s32 limit) {
-    *value += step;
-    if (step > 0) {
-        if (*value > limit) {
-            *value = limit;
-        }
-    } else if (*value < limit) {
-        *value = limit;
-    }
-}
-
-void advance_angle_wrap(s32 *angle, s32 blade_speed) {
-    s32 wrapped;
-    *angle += blade_speed;
-    wrapped = *angle;
-    if (wrapped >= 0x10000) {
-        *angle = wrapped + 0xFFFF0000;
-    }
-}
-
-s32 decrement_timer(u32 *packed, s32 step) {
-    return TObjBoss2Tunnel::decrement_packed_timer(packed, step);
+TItemMenuCtrl::~TItemMenuCtrl() {
+    TItemMenuCtrl::instance = 0;
 }

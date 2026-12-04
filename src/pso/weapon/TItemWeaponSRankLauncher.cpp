@@ -11,10 +11,35 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffLandHit.h"
 
-void TItemWeaponSRankLauncher::transform_model_node() {
-    if (get_model_node_counter() == 1) {
-        translate_matrix(0, 0.0f, muzzle_offset, 0.0f);
+TItemWeaponSRankLauncher::~TItemWeaponSRankLauncher() {}
+
+TItem *TItemWeaponSRankLauncher::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSRankLauncher(tl_05, item);
     }
+    return NULL;
+}
+
+TItemWeaponSRankLauncher::TItemWeaponSRankLauncher(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+    set_weapon_flags(2);
+    muzzle_offset = 0.0f;
+}
+
+void TItemWeaponSRankLauncher::update_attack() {
+    ::approach_value(&muzzle_offset, -1.0f, 0.0f);
+}
+
+void TItemWeaponSRankLauncher::update_idle() {
+    ::approach_value(&muzzle_offset, 0.5f, 4.0f);
+}
+
+void TItemWeaponSRankLauncher::emit_marker_effects() {
+    Vec position;
+
+    get_gun_point(&position);
+    spawn_particle_effect(&position, 9);
+    spawn_light_task();
+    fire_shot_at_target(&position, 0, 0);
 }
 
 void TItemWeaponSRankLauncher::init_weapon_effect_descriptor(WeaponEffectDescriptor *desc) {
@@ -33,34 +58,8 @@ void TItemWeaponSRankLauncher::init_weapon_effect_descriptor(WeaponEffectDescrip
     desc->wall_effect = spawn_wall_hit_particles;
 }
 
-void TItemWeaponSRankLauncher::emit_marker_effects() {
-    Vec position;
-
-    get_gun_point(&position);
-    spawn_particle_effect(&position, 9);
-    spawn_light_task();
-    fire_shot_at_target(&position, 0, 0);
-}
-
-void TItemWeaponSRankLauncher::update_idle() {
-    ::approach_value(&muzzle_offset, 0.5f, 4.0f);
-}
-
-void TItemWeaponSRankLauncher::update_attack() {
-    ::approach_value(&muzzle_offset, -1.0f, 0.0f);
-}
-
-
-TItemWeaponSRankLauncher::TItemWeaponSRankLauncher(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(2);
-    muzzle_offset = 0.0f;
-}
-TItem *TItemWeaponSRankLauncher::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSRankLauncher(tl_05, item);
+void TItemWeaponSRankLauncher::transform_model_node() {
+    if (get_model_node_counter() == 1) {
+        translate_matrix(0, 0.0f, muzzle_offset, 0.0f);
     }
-    return NULL;
 }
-
-
-TItemWeaponSRankLauncher::~TItemWeaponSRankLauncher() {}

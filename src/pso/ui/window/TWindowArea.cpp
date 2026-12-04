@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/WindowTextEntry.h"
+#include "fused.h"
 #include "pso/ui/window/TWindowArea.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/ui/window/TextBuilder.h"
@@ -17,10 +18,6 @@
 #include "pso/system/vector.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/WindowTextEntry.h"
-#include "fused.h"
-
-// The functions are generated last to first.
-#pragma defer_codegen on
 
 s32 TWindowArea::count_ratio_value;
 const char *TWindowArea::class_name = "TWindowArea";
@@ -47,6 +44,7 @@ TWindowArea *create_window_area() {
     return object;
 }
 
+#pragma push
 #pragma fp_contract on
 TWindowArea *create_area_window(const char *text) {
     TWindowArea *object;
@@ -58,7 +56,7 @@ TWindowArea *create_area_window(const char *text) {
     title_entry->x = FUSED_SUB_MUL(80.0f, 0.5f, (f32) calc_text_width((char *)text));
     return object;
 }
-#pragma fp_contract reset
+#pragma pop
 
 void update_area_count_text(TWindowArea *area) {
     s32 count = get_current_lobby_id();

@@ -23,8 +23,6 @@ extern "C" {
 extern const f64 party_marker_angle_scale;
 }
 
-// Built with deferred code generation (the vtable precedes the switch table
-// in .data), so the functions are written from the last one back.
 TWindowSimpleStatus *get_simple_status_window(s8 i) {
     if (TWindowCtrl::instance == 0) return 0;
     return TWindowCtrl::instance->simple_status[i];
@@ -87,7 +85,6 @@ void TWindowEffectParty::run_task() {
 
 void TWindowEffectParty::render() {  }
 
-#pragma readonly_strings on
 const char *TWindowEffectParty::class_name = "TWindowEffectParty";
 
 void *TWindowEffectParty::create(TObject *owner, u16 from, u16 to, u32 kind) {

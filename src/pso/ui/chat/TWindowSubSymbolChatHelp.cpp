@@ -13,8 +13,6 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "fused.h"
 
-
-
 const char *TWindowSubSymbolChatHelp::class_name = "TWindowSubSymbolChatHelp";
 const HelpIconUv symbol_chat_help_icon_uv_table[6] = {
     {216.0f, 54.0f}, {216.0f, 70.0f}, {216.0f, 86.0f},
@@ -29,91 +27,61 @@ WindowDescriptor symbol_chat_help_window_layout = {
     {242.0f, 116.0f}, 50050.0f, NULL, 3,
 };
 
+TWindowSubSymbolChatHelp::TWindowSubSymbolChatHelp(s8 *selection, s32 *mode)
+    : TWindowBase((u8 *)&symbol_chat_help_window_layout, 4, reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(get_window_layout_position(126)))) {
+    m_name = class_name;
+    feature_flags = 0;
+    color_selection = selection;
+    mirror_mode = mode;
+    flip_u = NULL;
+    flip_v = NULL;
+}
 
-#pragma fp_contract on
-void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
-    TexturedQuad q;
-    f32 scale;
-    s32 i;
-    s32 t;
-    scale = -1.0f / (0.1794f + context->depth);
-    q.u0 = 0.9375f;
-    q.v0 = 0.15234375f;
-    q.u1 = 0.9921875f;
-    q.v1 = 0.20703125f;
-    for (i = 0; i < 8; i++) {
-        if (feature_flags & 2) {
-            t = TWindowSubSymbolChatPartsSet::get_parts_color(i);
-        } else {
-            t = get_chat_help_color(i);
+TWindowSubSymbolChatHelp::~TWindowSubSymbolChatHelp() {}
+
+void TWindowSubSymbolChatHelp::run_task() { handle_page_input(); handle_toggle_input(); update_window(); }
+
+void TWindowSubSymbolChatHelp::render() {
+    WindowDrawContext *entry;
+    entry = draw_default_entry();
+    draw_window_frame(entry);
+    draw_help_entries(entry);
+}
+
+void TWindowSubSymbolChatHelp::handle_page_input() {
+    if ((feature_flags & 2) && test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x200)) {
+        ++*color_selection;
+        s8 *selection = color_selection;
+        if (*selection >= 8) {
+            *selection -= 8;
         }
-        set_constant_material_color(t);
-        q.x0 = FUSED_ADD_MUL(112.0f + context->inner_x, 12.0f, (f32)i);
-        q.y0 = 50.0f + context->inner_y;
-        q.x1 = 14.0f + q.x0;
-        q.y1 = 14.0f + q.y0;
-        context->transform_quad(&q);
-        draw_textured_quad_at_depth((f32 *)&q, scale);
     }
-    if (feature_flags & 2) {
-        set_constant_material_color(-1);
-    } else {
-        set_constant_material_color(0xFF808080);
-    }
-    q.x0 = __fmadds(12.0f, (f32)*color_selection, 112.0f + context->inner_x);
-    q.y0 = 50.0f + context->inner_y;
-    q.x1 = 14.0f + q.x0;
-    q.y1 = 14.0f + q.y0;
-    q.u0 = 0.87109375f;
-    q.v0 = 0.15234375f;
-    q.u1 = 0.92578125f;
-    q.v1 = 0.20703125f;
-    context->transform_quad(&q);
-    draw_textured_quad_at_depth((f32 *)&q, scale);
-}
-#pragma fp_contract reset
-
-void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 row, s32 color) {
-    TexturedQuad q;
-    const HelpEntryUv *uv;
-    f32 scale;
-    s32 idx;
-    idx = row;
-    if (row == 2 && *mirror_mode == 1) {
-        idx = 6;
-    }
-    uv = &symbol_chat_help_entry_uv_table[idx];
-    scale = -1.0f / (0.1794f + context->depth);
-    set_constant_material_color(color);
-    q.x0 = 16.0f + context->inner_x;
-    q.y0 = __fmadds(16.0f, (f32)row, context->inner_y);
-    q.x1 = 231.0f + q.x0;
-    q.y1 = 16.0f + q.y0;
-    q.u0 = uv->u / 256.0f;
-    q.v0 = uv->v / 256.0f;
-    q.u1 = (231.0f + uv->u) / 256.0f;
-    q.v1 = (16.0f + uv->v) / 256.0f;
-    context->transform_quad(&q);
-    draw_textured_quad_at_depth((f32 *)&q, scale);
 }
 
-void TWindowSubSymbolChatHelp::draw_help_icon(WindowDrawContext *context, s32 row, s32 color) {
-    TexturedQuad q;
-    const HelpIconUv *uv;
-    f32 scale;
-    uv = &symbol_chat_help_icon_uv_table[row];
-    scale = -1.0f / (0.1794f + context->depth);
-    set_constant_material_color(color);
-    q.x0 = context->inner_x;
-    q.y0 = __fmadds(16.0f, (f32)row, context->inner_y);
-    q.x1 = 16.0f + q.x0;
-    q.y1 = 16.0f + q.y0;
-    q.u0 = uv->u / 256.0f;
-    q.v0 = uv->v / 256.0f;
-    q.u1 = (16.0f + uv->u) / 256.0f;
-    q.v1 = (16.0f + uv->v) / 256.0f;
-    context->transform_quad(&q);
-    draw_textured_quad_at_depth((f32 *)&q, scale);
+void TWindowSubSymbolChatHelp::handle_toggle_input() {
+    s32 *first_flag;
+    s32 *second_flag;
+    ControllerInputContext *context;
+
+    if (this->feature_flags & 4) {
+        context = &controller_input_state.controllers[0];
+        if (test_pressed_buttons_packed(context, 0x10000)) {
+            first_flag = flip_u;
+            if ((s32) *first_flag != 0) {
+                *first_flag = 0;
+            } else {
+                *first_flag = 1;
+            }
+        }
+        if (test_pressed_buttons_packed(context, 0x20000)) {
+            second_flag = flip_v;
+            if ((s32) *second_flag != 0) {
+                *second_flag = 0;
+                return;
+            }
+            *second_flag = 1;
+        }
+    }
 }
 
 void TWindowSubSymbolChatHelp::draw_help_entries(WindowDrawContext *context) {
@@ -168,59 +136,89 @@ void TWindowSubSymbolChatHelp::draw_help_entries(WindowDrawContext *context) {
     }
 }
 
-void TWindowSubSymbolChatHelp::handle_toggle_input() {
-    s32 *first_flag;
-    s32 *second_flag;
-    ControllerInputContext *context;
+void TWindowSubSymbolChatHelp::draw_help_icon(WindowDrawContext *context, s32 row, s32 color) {
+    TexturedQuad q;
+    const HelpIconUv *uv;
+    f32 scale;
+    uv = &symbol_chat_help_icon_uv_table[row];
+    scale = -1.0f / (0.1794f + context->depth);
+    set_constant_material_color(color);
+    q.x0 = context->inner_x;
+    q.y0 = __fmadds(16.0f, (f32)row, context->inner_y);
+    q.x1 = 16.0f + q.x0;
+    q.y1 = 16.0f + q.y0;
+    q.u0 = uv->u / 256.0f;
+    q.v0 = uv->v / 256.0f;
+    q.u1 = (16.0f + uv->u) / 256.0f;
+    q.v1 = (16.0f + uv->v) / 256.0f;
+    context->transform_quad(&q);
+    draw_textured_quad_at_depth((f32 *)&q, scale);
+}
 
-    if (this->feature_flags & 4) {
-        context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, 0x10000)) {
-            first_flag = flip_u;
-            if ((s32) *first_flag != 0) {
-                *first_flag = 0;
-            } else {
-                *first_flag = 1;
-            }
-        }
-        if (test_pressed_buttons_packed(context, 0x20000)) {
-            second_flag = flip_v;
-            if ((s32) *second_flag != 0) {
-                *second_flag = 0;
-                return;
-            }
-            *second_flag = 1;
-        }
+void TWindowSubSymbolChatHelp::draw_help_entry(WindowDrawContext *context, s32 row, s32 color) {
+    TexturedQuad q;
+    const HelpEntryUv *uv;
+    f32 scale;
+    s32 idx;
+    idx = row;
+    if (row == 2 && *mirror_mode == 1) {
+        idx = 6;
     }
+    uv = &symbol_chat_help_entry_uv_table[idx];
+    scale = -1.0f / (0.1794f + context->depth);
+    set_constant_material_color(color);
+    q.x0 = 16.0f + context->inner_x;
+    q.y0 = __fmadds(16.0f, (f32)row, context->inner_y);
+    q.x1 = 231.0f + q.x0;
+    q.y1 = 16.0f + q.y0;
+    q.u0 = uv->u / 256.0f;
+    q.v0 = uv->v / 256.0f;
+    q.u1 = (231.0f + uv->u) / 256.0f;
+    q.v1 = (16.0f + uv->v) / 256.0f;
+    context->transform_quad(&q);
+    draw_textured_quad_at_depth((f32 *)&q, scale);
 }
 
-void TWindowSubSymbolChatHelp::handle_page_input() {
-    if ((feature_flags & 2) && test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x200)) {
-        ++*color_selection;
-        s8 *selection = color_selection;
-        if (*selection >= 8) {
-            *selection -= 8;
+#pragma push
+#pragma fp_contract on
+void TWindowSubSymbolChatHelp::draw_color_palette(WindowDrawContext *context) {
+    TexturedQuad q;
+    f32 scale;
+    s32 i;
+    s32 t;
+    scale = -1.0f / (0.1794f + context->depth);
+    q.u0 = 0.9375f;
+    q.v0 = 0.15234375f;
+    q.u1 = 0.9921875f;
+    q.v1 = 0.20703125f;
+    for (i = 0; i < 8; i++) {
+        if (feature_flags & 2) {
+            t = TWindowSubSymbolChatPartsSet::get_parts_color(i);
+        } else {
+            t = get_chat_help_color(i);
         }
+        set_constant_material_color(t);
+        q.x0 = FUSED_ADD_MUL(112.0f + context->inner_x, 12.0f, (f32)i);
+        q.y0 = 50.0f + context->inner_y;
+        q.x1 = 14.0f + q.x0;
+        q.y1 = 14.0f + q.y0;
+        context->transform_quad(&q);
+        draw_textured_quad_at_depth((f32 *)&q, scale);
     }
+    if (feature_flags & 2) {
+        set_constant_material_color(-1);
+    } else {
+        set_constant_material_color(0xFF808080);
+    }
+    q.x0 = __fmadds(12.0f, (f32)*color_selection, 112.0f + context->inner_x);
+    q.y0 = 50.0f + context->inner_y;
+    q.x1 = 14.0f + q.x0;
+    q.y1 = 14.0f + q.y0;
+    q.u0 = 0.87109375f;
+    q.v0 = 0.15234375f;
+    q.u1 = 0.92578125f;
+    q.v1 = 0.20703125f;
+    context->transform_quad(&q);
+    draw_textured_quad_at_depth((f32 *)&q, scale);
 }
-
-void TWindowSubSymbolChatHelp::render() {
-    WindowDrawContext *entry;
-    entry = draw_default_entry();
-    draw_window_frame(entry);
-    draw_help_entries(entry);
-}
-
-void TWindowSubSymbolChatHelp::run_task() { handle_page_input(); handle_toggle_input(); update_window(); }
-
-TWindowSubSymbolChatHelp::~TWindowSubSymbolChatHelp() {}
-TWindowSubSymbolChatHelp::TWindowSubSymbolChatHelp(s8 *selection, s32 *mode)
-    : TWindowBase((u8 *)&symbol_chat_help_window_layout, 4, reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(get_window_layout_position(126)))) {
-    m_name = class_name;
-    feature_flags = 0;
-    color_selection = selection;
-    mirror_mode = mode;
-    flip_u = NULL;
-    flip_v = NULL;
-}
-
+#pragma pop

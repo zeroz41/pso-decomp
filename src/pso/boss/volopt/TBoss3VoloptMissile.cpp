@@ -31,50 +31,42 @@
 #include "pso/player/PlayerSlots.h"
 #include "AngleUnits.h"
 
-
 static CollisionBody volopt_missile_collision_body[1] = {
     {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x8101},
 };
 
 static s32 volopt_missile_expire_tick;
 
-void TBoss3VoloptMissile::explode_and_destroy() {
-    DirectAttackPayload attack = {0, 0.0f};
-    s32 i;
-    TObjChara *target;
-    attack.power = TBoss3VoloptP02::get_int_param(0);
-    if (TBoss3Volopt::is_v2_mode() && (1.0f / 32768.0f) * (f32)rand() < 0.16666667f) {
-        attack.kind = 17;
-    }
-    play_sound_effect(0x4003AD15, &position, 0, 0);
-    play_sound_effect(0x4001C112, &position, 0, 0);
-    bodies->radius = 15.0f;
-    clear_battle_param_slots();
-    this->check_object_collisions();
-    if (bodies->flags & 0x80000) {
-        for (i = 0; i < 16; i++) {
-            target = TObjPlayer::get_battle_param(i);
-            if (target == NULL) {
-                break;
-            }
-            if (obj_is_hit_receivable(target)) {
-                target->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
-            }
-        }
-    }
-    spawn_particle_effect(&position, 251);
-    queue_destruction();
+TBoss3VoloptMissile::TBoss3VoloptMissile(TObject *parent, Vec *pos, s32 angle, s32 target) : TObjCollidable(parent) {
+    init_collision_body_parts(this, volopt_missile_collision_body, 1);
+    bodies->radius = 5.0f;
+    VecCopy(&position, pos);
+    target_id = target;
+    rotation.x = 0;
+    rotation.y = angle;
+    velocity.x = 0.0f;
+    velocity.y = 0.0f;
+    velocity.z = TBoss3VoloptP02::get_float_param(0);
+    push_matrix_from(identity_matrix);
+    rotate_matrix_y(0, rotation.y);
+    rotate_matrix_x(0, rotation.x);
+    matrix_mult_vec(0, &velocity, &velocity);
+    pop_matrix();
+    model = boss3_volopt_resources->models[22].model;
+    textures = boss3_volopt_resources->models[22].texlist;
+    age = 0;
+    trail_rotation.z = 0;
+    trail_rotation.y = 0;
+    trail_rotation.x = 0;
+    trail = spawn_particle_effect_with_rotation(&position, &trail_rotation, 274, 2);
+    volopt_missile_expire_tick = (s32)TBoss3VoloptP02::get_float_param(3) + 240;
 }
 
-void TBoss3VoloptMissile::render() {
-    set_texture_list(textures);
-    push_matrix();
-    post_translate_matrix(&position.x);
-    rotate_matrix_x(0, rotation.x);
-    rotate_matrix_y(0, rotation.y);
-    model_render_flags &= ~0x400;
-    draw_chunk_object(model);
-    pop_matrix();
+TBoss3VoloptMissile::~TBoss3VoloptMissile() {
+    free_collision_body_parts(this);
+    if (trail != NULL) {
+        ((TObject *)trail)->queue_destruction();
+    }
 }
 
 void TBoss3VoloptMissile::run_task() {
@@ -125,34 +117,41 @@ void TBoss3VoloptMissile::run_task() {
     play_persistent_sound(0x4003C114, this, &position, 0, 0);
 }
 
-TBoss3VoloptMissile::~TBoss3VoloptMissile() {
-    free_collision_body_parts(this);
-    if (trail != NULL) {
-        ((TObject *)trail)->queue_destruction();
-    }
+void TBoss3VoloptMissile::render() {
+    set_texture_list(textures);
+    push_matrix();
+    post_translate_matrix(&position.x);
+    rotate_matrix_x(0, rotation.x);
+    rotate_matrix_y(0, rotation.y);
+    model_render_flags &= ~0x400;
+    draw_chunk_object(model);
+    pop_matrix();
 }
 
-TBoss3VoloptMissile::TBoss3VoloptMissile(TObject *parent, Vec *pos, s32 angle, s32 target) : TObjCollidable(parent) {
-    init_collision_body_parts(this, volopt_missile_collision_body, 1);
-    bodies->radius = 5.0f;
-    VecCopy(&position, pos);
-    target_id = target;
-    rotation.x = 0;
-    rotation.y = angle;
-    velocity.x = 0.0f;
-    velocity.y = 0.0f;
-    velocity.z = TBoss3VoloptP02::get_float_param(0);
-    push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, rotation.y);
-    rotate_matrix_x(0, rotation.x);
-    matrix_mult_vec(0, &velocity, &velocity);
-    pop_matrix();
-    model = boss3_volopt_resources->models[22].model;
-    textures = boss3_volopt_resources->models[22].texlist;
-    age = 0;
-    trail_rotation.z = 0;
-    trail_rotation.y = 0;
-    trail_rotation.x = 0;
-    trail = spawn_particle_effect_with_rotation(&position, &trail_rotation, 274, 2);
-    volopt_missile_expire_tick = (s32)TBoss3VoloptP02::get_float_param(3) + 240;
+void TBoss3VoloptMissile::explode_and_destroy() {
+    DirectAttackPayload attack = {0, 0.0f};
+    s32 i;
+    TObjChara *target;
+    attack.power = TBoss3VoloptP02::get_int_param(0);
+    if (TBoss3Volopt::is_v2_mode() && (1.0f / 32768.0f) * (f32)rand() < 0.16666667f) {
+        attack.kind = 17;
+    }
+    play_sound_effect(0x4003AD15, &position, 0, 0);
+    play_sound_effect(0x4001C112, &position, 0, 0);
+    bodies->radius = 15.0f;
+    clear_battle_param_slots();
+    this->check_object_collisions();
+    if (bodies->flags & 0x80000) {
+        for (i = 0; i < 16; i++) {
+            target = TObjPlayer::get_battle_param(i);
+            if (target == NULL) {
+                break;
+            }
+            if (obj_is_hit_receivable(target)) {
+                target->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
+            }
+        }
+    }
+    spawn_particle_effect(&position, 251);
+    queue_destruction();
 }

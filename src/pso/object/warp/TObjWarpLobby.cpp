@@ -28,8 +28,6 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
-
 // The lobby names of the warp's menu, one per lobby.
 const char *warp_lobby_directory_label_table[15] = {
     "LOBBY-01", "LOBBY-02", "LOBBY-03", "LOBBY-04", "LOBBY-05",
@@ -44,99 +42,22 @@ BmlResourceDescriptor warp_lobby_resource_descriptor = {
 const char *TObjWarpLobby::class_name = "TObjWarpLobby";
 BmlResource *lobby_warp_bml_resource;
 
-
-void TObjWarpLobby::debug_print_area_num() {
-    s32 base;
-    TObjAreaWarp::debug_print_area_num();
-    if ((s32) this->set_params[1] < 0) {
-        this->set_params[1] = 0;
-    }
-    if ((s32) this->set_params[1] > 1) {
-        this->set_params[1] = 1;
-    }
-    switch (this->set_params[1]) {
-    case 0:
-        show_beam = 1;
-        break;
-    case 1:
-        show_beam = 0;
-        break;
-    default:
-        show_beam = 1;
-        break;
-    }
-    set_debug_text_color(0xFF00FF);
-    debug_printf_at(0x130021, "<- BEAM DISP ON/OFF");
-    set_debug_text_color(0xF0F0F0FF);
-}
-
-
 extern "C" {
 
 NJS_TEXLIST *lobby_warp_textures;
 
-void TObjWarpLobby::open_lobby_menu() {
-    NJS_POINT2 position;
-    s32 i;
-    position.x = 450.0f;
-    position.y = 100.0f;
-    this->menu_window = create_window_menu_default(&position, 15);
-    for (i = 0; i < ARRAY_COUNT(warp_lobby_directory_label_table); i++) {
-        this->menu_window->add_text_entry(warp_lobby_directory_label_table[i], 6, i);
-    }
-    this->menu_window->calc_window_size();
-    this->menu_window->align_menu_entry_positions();
-    this->menu_window->set_flag70_bit10();
-    request_active_window_close();
 }
 
-void TObjWarpLobby::render() {
-    if ((show_beam != 0) && (this->update_object_view_visibility(400.0f, 20.0f) != 0)) {
-        set_texture_list(lobby_warp_textures);
-        push_matrix();
-        post_translate_matrix(&this->position.x);
-        rotate_matrix_y(0, this->rotation.y);
-        begin_effect_render();
-        draw_ginja_model_with_motion((NJS_OBJECT *)lobby_warp_bml_resource->models[0].model, lobby_warp_bml_resource->motions[0].motion, this->beam_frame);
-        end_effect_render();
-        pop_matrix();
-    }
+void TObjWarpLobby::load_resources() {
+    BmlResource *resource = new BmlResource(1, &warp_lobby_resource_descriptor, 0, 0, NULL);
+    lobby_warp_bml_resource = resource;
+    lobby_warp_textures = lobby_warp_bml_resource->models[0].texlist;
 }
 
-
-
+void TObjWarpLobby::release_static() {
+    delete lobby_warp_bml_resource;
+    lobby_warp_bml_resource = NULL;
 }
-
-void TObjWarpLobby::run_task() {
-    s32 selected_menu_value;
-    beam_frame += 4.0f;
-    if ((f32) (beam_motion->nbFrame - 1) < beam_frame) {
-        beam_frame = 0.0f;
-    }
-    beam_phase += 336.0f;
-    if ((find_warp_player_in_range(this, (u16)local_client_id, warp_range) != NULL) && is_warp_enabled()) {
-        if ((menu_window == NULL) && TLobby::is_idle()) {
-            open_lobby_menu();
-        }
-        if ((menu_window != NULL) && menu_window->is_decided()) {
-            selected_menu_value = menu_window->get_selected_value();
-            if (menu_window != NULL) {
-                menu_window->queue_destruction();
-                menu_window = NULL;
-                TWindowCtrl::clear_flag();
-            }
-            TLobby::send_room_change(selected_menu_value);
-        }
-    } else if (menu_window != NULL) {
-        menu_window->close();
-        menu_window = NULL;
-        TWindowCtrl::clear_flag();
-    }
-}
-
-TObjWarpLobby::~TObjWarpLobby() {
-}
-
 
 TObjWarpLobby::TObjWarpLobby(TObject *parent, ObjectSetData *set_data) : TObjAreaWarp(parent, set_data) {
 
@@ -167,14 +88,88 @@ TObjWarpLobby::TObjWarpLobby(TObject *parent, ObjectSetData *set_data) : TObjAre
     }
 }
 
-
-void TObjWarpLobby::release_static() {
-    delete lobby_warp_bml_resource;
-    lobby_warp_bml_resource = NULL;
+TObjWarpLobby::~TObjWarpLobby() {
 }
 
-void TObjWarpLobby::load_resources() {
-    BmlResource *resource = new BmlResource(1, &warp_lobby_resource_descriptor, 0, 0, NULL);
-    lobby_warp_bml_resource = resource;
-    lobby_warp_textures = lobby_warp_bml_resource->models[0].texlist;
+void TObjWarpLobby::run_task() {
+    s32 selected_menu_value;
+    beam_frame += 4.0f;
+    if ((f32) (beam_motion->nbFrame - 1) < beam_frame) {
+        beam_frame = 0.0f;
+    }
+    beam_phase += 336.0f;
+    if ((find_warp_player_in_range(this, (u16)local_client_id, warp_range) != NULL) && is_warp_enabled()) {
+        if ((menu_window == NULL) && TLobby::is_idle()) {
+            open_lobby_menu();
+        }
+        if ((menu_window != NULL) && menu_window->is_decided()) {
+            selected_menu_value = menu_window->get_selected_value();
+            if (menu_window != NULL) {
+                menu_window->queue_destruction();
+                menu_window = NULL;
+                TWindowCtrl::clear_flag();
+            }
+            TLobby::send_room_change(selected_menu_value);
+        }
+    } else if (menu_window != NULL) {
+        menu_window->close();
+        menu_window = NULL;
+        TWindowCtrl::clear_flag();
+    }
+}
+
+extern "C" {
+
+void TObjWarpLobby::render() {
+    if ((show_beam != 0) && (this->update_object_view_visibility(400.0f, 20.0f) != 0)) {
+        set_texture_list(lobby_warp_textures);
+        push_matrix();
+        post_translate_matrix(&this->position.x);
+        rotate_matrix_y(0, this->rotation.y);
+        begin_effect_render();
+        draw_ginja_model_with_motion((NJS_OBJECT *)lobby_warp_bml_resource->models[0].model, lobby_warp_bml_resource->motions[0].motion, this->beam_frame);
+        end_effect_render();
+        pop_matrix();
+    }
+}
+
+void TObjWarpLobby::open_lobby_menu() {
+    NJS_POINT2 position;
+    s32 i;
+    position.x = 450.0f;
+    position.y = 100.0f;
+    this->menu_window = create_window_menu_default(&position, 15);
+    for (i = 0; i < ARRAY_COUNT(warp_lobby_directory_label_table); i++) {
+        this->menu_window->add_text_entry(warp_lobby_directory_label_table[i], 6, i);
+    }
+    this->menu_window->calc_window_size();
+    this->menu_window->align_menu_entry_positions();
+    this->menu_window->set_flag70_bit10();
+    request_active_window_close();
+}
+}
+
+void TObjWarpLobby::debug_print_area_num() {
+    s32 base;
+    TObjAreaWarp::debug_print_area_num();
+    if ((s32) this->set_params[1] < 0) {
+        this->set_params[1] = 0;
+    }
+    if ((s32) this->set_params[1] > 1) {
+        this->set_params[1] = 1;
+    }
+    switch (this->set_params[1]) {
+    case 0:
+        show_beam = 1;
+        break;
+    case 1:
+        show_beam = 0;
+        break;
+    default:
+        show_beam = 1;
+        break;
+    }
+    set_debug_text_color(0xFF00FF);
+    debug_printf_at(0x130021, "<- BEAM DISP ON/OFF");
+    set_debug_text_color(0xF0F0F0FF);
 }

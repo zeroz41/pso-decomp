@@ -16,19 +16,19 @@ static NJS_POINT3COL volopt_line = {
     volopt_line_points, &volopt_line_colors[0].color, NULL, 4,
 };
 
+TBoss3VoloptLine::TBoss3VoloptLine(Vec *from, Vec *to) : TObject(tl_05) {
+    this->from = from;
+    this->to = to;
+}
+
+TBoss3VoloptLine::~TBoss3VoloptLine() {}
+
+void TBoss3VoloptLine::run_task() {}
+
 void TBoss3VoloptLine::render() {
     VecCopy(&volopt_line_points[0], from);
     VecCopy(&volopt_line_points[1], to);
     set_additive_blend();
     draw_line_list(&volopt_line, 1, 5);
     set_default_alpha_blend();
-}
-
-void TBoss3VoloptLine::run_task() {}
-
-TBoss3VoloptLine::~TBoss3VoloptLine() {}
-
-TBoss3VoloptLine::TBoss3VoloptLine(Vec *from, Vec *to) : TObject(tl_05) {
-    this->from = from;
-    this->to = to;
 }

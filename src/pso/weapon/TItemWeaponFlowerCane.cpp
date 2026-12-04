@@ -9,19 +9,19 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffCane.h"
 
-void TItemWeaponFlowerCane::emit_marker_effects() {
-    if (get_attack_stage() == 0) {
-        TItemEffCane::spawn(tl_05, this, 1);
-    }
-}
-
-TItemWeaponFlowerCane::~TItemWeaponFlowerCane() {}
-
-TItemWeaponFlowerCane::TItemWeaponFlowerCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
-
 TItem *TItemWeaponFlowerCane::create(u8 *item) {
     if (item != NULL) {
         return new TItemWeaponFlowerCane(tl_05, item);
     }
     return NULL;
+}
+
+TItemWeaponFlowerCane::TItemWeaponFlowerCane(TObject *parent, u8 *item) : TItemWeapon(parent, item) {}
+
+TItemWeaponFlowerCane::~TItemWeaponFlowerCane() {}
+
+void TItemWeaponFlowerCane::emit_marker_effects() {
+    if (get_attack_stage() == 0) {
+        TItemEffCane::spawn(tl_05, this, 1);
+    }
 }

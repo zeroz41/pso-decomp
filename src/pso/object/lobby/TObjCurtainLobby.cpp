@@ -13,8 +13,6 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 
-#pragma readonly_strings on
-
 __declspec(section ".sdata") const char *bm_obj_lobby_curtain_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_obj_lobby_curtain_model_names[2] = { "lobby_kouhaku_hashira.gj", NULL };
 BmlResourceDescriptor bm_obj_lobby_curtain_resource_descriptor = { "bm_obj_lobby_curtain.bml", bm_obj_lobby_curtain_model_names, bm_obj_lobby_curtain_motion_names, 1, 0 };
@@ -22,33 +20,35 @@ const char *obj_curtain_lobby_class_name = "TObjCurtainLobby";
 BmlResource *TObjCurtainLobby::model_resource;
 NJS_TEXLIST *TObjCurtainLobby::lobby_texlist;
 
-s32 TObjCurtainLobby::get_lobby_theme_clamped() {
-    s32 theme = TLobby::get_filtered_event_theme();
-    switch (theme) {
-    case 12:
-    case 13:
-        theme = 12;
-        break;
+TObjCurtainLobby::TObjCurtainLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = obj_curtain_lobby_class_name;
+    apply_object_set_data(set_data);
+    if (get_lobby_theme_clamped() == 12) {
+        state = 3;
+    } else {
+        state = 0;
     }
-    return theme;
+    scale = 1.0f;
+    model = model_resource->models->model;
+    texlist = lobby_texlist;
 }
 
-void TObjCurtainLobby::demo_step() {}
+TObjCurtainLobby::~TObjCurtainLobby() {}
 
-void TObjCurtainLobby::render() {
-    if (state != 0 && texlist != NULL) {
-        begin_effect_render();
-        set_texture_list(texlist);
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(NULL, rotation.y);
-        if (state != 3) {
-            scale_matrix(NULL, scale, 1.0f, scale);
-        }
-        draw_ginja_object(model);
-        pop_matrix();
-        end_effect_render();
+void TObjCurtainLobby::load_resources() {
+    model_resource = new BmlResource(5, &bm_obj_lobby_curtain_resource_descriptor, 0, 0, NULL);
+    lobby_texlist = get_lobby_main_texlist();
+}
+
+void TObjCurtainLobby::free_resources() {
+    if (model_resource != NULL) {
+        delete (BmlResource *)model_resource;
+        model_resource = NULL;
     }
+}
+
+void *TObjCurtainLobby::create(ObjectSetData *set_data) {
+    return new TObjCurtainLobby(tl_05, set_data);
 }
 
 void TObjCurtainLobby::run_task() {
@@ -84,33 +84,31 @@ void TObjCurtainLobby::run_task() {
     }
 }
 
-void *TObjCurtainLobby::create(ObjectSetData *set_data) {
-    return new TObjCurtainLobby(tl_05, set_data);
-}
-
-void TObjCurtainLobby::free_resources() {
-    if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
-        model_resource = NULL;
+void TObjCurtainLobby::render() {
+    if (state != 0 && texlist != NULL) {
+        begin_effect_render();
+        set_texture_list(texlist);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, rotation.y);
+        if (state != 3) {
+            scale_matrix(NULL, scale, 1.0f, scale);
+        }
+        draw_ginja_object(model);
+        pop_matrix();
+        end_effect_render();
     }
 }
 
-void TObjCurtainLobby::load_resources() {
-    model_resource = new BmlResource(5, &bm_obj_lobby_curtain_resource_descriptor, 0, 0, NULL);
-    lobby_texlist = get_lobby_main_texlist();
-}
+void TObjCurtainLobby::demo_step() {}
 
-TObjCurtainLobby::~TObjCurtainLobby() {}
-
-TObjCurtainLobby::TObjCurtainLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = obj_curtain_lobby_class_name;
-    apply_object_set_data(set_data);
-    if (get_lobby_theme_clamped() == 12) {
-        state = 3;
-    } else {
-        state = 0;
+s32 TObjCurtainLobby::get_lobby_theme_clamped() {
+    s32 theme = TLobby::get_filtered_event_theme();
+    switch (theme) {
+    case 12:
+    case 13:
+        theme = 12;
+        break;
     }
-    scale = 1.0f;
-    model = model_resource->models->model;
-    texlist = lobby_texlist;
+    return theme;
 }

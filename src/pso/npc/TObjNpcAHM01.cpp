@@ -18,16 +18,29 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/render/GinjaTexture.h"
 
-#pragma readonly_strings on
-
-void *TObjNpcAHM01::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcAHM01(control, set_data);
-}
-
 const char *TObjNpcAHM01::name = "TObjNpcAHM01";
 NJS_OBJECT **TObjNpcAHM01::shared_object;
 NJS_TEXLIST *TObjNpcAHM01::texture_handle;
+
+void TObjNpcAHM01::play_voice() {
+    play_sound_effect(0x40004C15, &position, 0, 0);
+}
+
+TObjNpcAHM01::TObjNpcAHM01(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
+    this->m_name = name;
+    this->apply_set_data(set_data);
+    init_position_vectors();
+    this->model = (NJS_OBJECT *)*shared_object;
+    this->texlist = texture_handle;
+    this->setup_common();
+}
+
+TObjNpcAHM01::~TObjNpcAHM01() {}
+
+void TObjNpcAHM01::load_resources() {
+    shared_object = static_cast<NJS_OBJECT **>(create_named_object("npc_c01_data.rel"));
+    texture_handle = LoadPvmFileTls("n_c01_e_body.gvm");
+}
 
 void TObjNpcAHM01::free_resources() {
     if (texture_handle != NULL) {
@@ -41,23 +54,7 @@ void TObjNpcAHM01::free_resources() {
     }
 }
 
-void TObjNpcAHM01::load_resources() {
-    shared_object = static_cast<NJS_OBJECT **>(create_named_object("npc_c01_data.rel"));
-    texture_handle = LoadPvmFileTls("n_c01_e_body.gvm");
+void *TObjNpcAHM01::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcAHM01(control, set_data);
 }
-
-TObjNpcAHM01::~TObjNpcAHM01() {}
-
-TObjNpcAHM01::TObjNpcAHM01(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
-    this->m_name = name;
-    this->apply_set_data(set_data);
-    init_position_vectors();
-    this->model = (NJS_OBJECT *)*shared_object;
-    this->texlist = texture_handle;
-    this->setup_common();
-}
-
-void TObjNpcAHM01::play_voice() {
-    play_sound_effect(0x40004C15, &position, 0, 0);
-}
-

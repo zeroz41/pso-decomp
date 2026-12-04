@@ -10,14 +10,13 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixVector.h>
 
-void TCameraController::apply_camera_params(s32) {  }
-void TCameraController::reset_state() {  }
-void TCameraController::reset_to_actor_offset(TObjPlayer *, Vec *) {  }
-void TCameraController::reset_to_actor(TObjPlayer *) {  }
-void TCameraController::init_pose() {  }
+TCameraVolOpt::TCameraVolOpt() : TCameraController() {
+    this->flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE;
+    this->set_target(get_player_by_client_id(0));
+}
 
-TCameraController *TCameraVolOpt::create() {
-    return new TCameraVolOpt();
+TCameraVolOpt::~TCameraVolOpt() {
+
 }
 
 void TCameraVolOpt::run_task() {
@@ -41,11 +40,12 @@ void TCameraVolOpt::run_task() {
     }
 }
 
-TCameraVolOpt::~TCameraVolOpt() {
-
+TCameraController *TCameraVolOpt::create() {
+    return new TCameraVolOpt();
 }
+void TCameraController::init_pose() {  }
+void TCameraController::reset_to_actor(TObjPlayer *) {  }
+void TCameraController::reset_to_actor_offset(TObjPlayer *, Vec *) {  }
+void TCameraController::reset_state() {  }
 
-TCameraVolOpt::TCameraVolOpt() : TCameraController() {
-    this->flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE;
-    this->set_target(get_player_by_client_id(0));
-}
+void TCameraController::apply_camera_params(s32) {  }

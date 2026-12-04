@@ -25,7 +25,6 @@ struct TWindowShortCut;
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/window/WindowLayout.h"
 
-#pragma readonly_strings on
 
 
 

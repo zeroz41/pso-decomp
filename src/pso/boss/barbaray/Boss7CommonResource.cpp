@@ -9,8 +9,6 @@
 
 #include "ArrayCount.h"
 
-
-#pragma readonly_strings on
 const char *bm_obj_boss7_common_model_names[] = {
     "boss07_001_obj001.gj",
     "boss07_001_obj002.gj",
@@ -55,6 +53,15 @@ BmlResource *boss7_common_bml_resource;
 NJS_TEXLIST *boss7_common_texture_list;
 __declspec(section ".sdata2") const f32 boss7_tunnel_max_scroll_speed = 9.259259f;
 
+void load_boss7_common_resources(void) {
+    BmlResource *resource = new BmlResource(5, &boss7_common_resource_descriptor, 0, 0, NULL);
+    boss7_common_bml_resource = resource;
+    boss7_common_texture_list = resource->models[0].texlist;
+
+    psoLoadTexturePvmFile("obj_boss7_common.gvm", boss7_common_texture_list);
+    TParticleCtrl::init_heap(0x50000);
+}
+
 void free_boss7_common_resources(void) {
     s32 i;
     TParticleCtrl::free_heap();
@@ -67,13 +74,4 @@ void free_boss7_common_resources(void) {
     }
     delete boss7_common_bml_resource;
     boss7_common_bml_resource = 0;
-}
-
-void load_boss7_common_resources(void) {
-    BmlResource *resource = new BmlResource(5, &boss7_common_resource_descriptor, 0, 0, NULL);
-    boss7_common_bml_resource = resource;
-    boss7_common_texture_list = resource->models[0].texlist;
-
-    psoLoadTexturePvmFile("obj_boss7_common.gvm", boss7_common_texture_list);
-    TParticleCtrl::init_heap(0x50000);
 }

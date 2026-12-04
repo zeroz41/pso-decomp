@@ -109,7 +109,7 @@ const char *mine_trap_disp_name = "TOMineTrapDisp";
 BmlResource *mine_model_archive; // bm_o_mine.bml, loaded by TOMine::load_static_resource
 int mine_trap_count;
 
-// ---- functions, last address first (deferred codegen emits them in reverse)
+// ---- functions
 void G_TriggerTrap_6x80::init() {
     header.subcommand = 0x80;
     header.size = 2;

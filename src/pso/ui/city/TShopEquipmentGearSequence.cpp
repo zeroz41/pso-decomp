@@ -30,12 +30,9 @@ extern "C" {
 extern const char *shop_equipment_gear_sequence_class_name;
 }
 
-#pragma readonly_strings on
 s32 TShopEquipmentGearSequence::window_slot_table[4];
 TShopEquipmentGearSequence *shop_gear_sequence_instance;
 const char *shop_equipment_gear_sequence_class_name = "TShopEquipmentGearSequence";
-
-// Written last-to-first: the unit is built with deferred code generation (see configure.py).
 
 void TShopEquipmentGearSequence::clear_window_slot_table() {
     s32 i;

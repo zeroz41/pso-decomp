@@ -35,24 +35,9 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
 
-
     extern int lobby_game_mode_state;
-int TAdSinglePlyChrSelectGC::get_data() {  return lobby_game_mode_state; }
-
-s8 lobby_server_choice_stub(void) { return 0; }
-
-
-s32 TTitleScene::start_offline_seq() {
-    if (!(transition_flags & 2)) {
-        new TScreenFadeOut(tl_fade, queue_destruction_and_cleanup);
-        transition_flags |= 2;
-    }
-    return transition_flags & 4;
-}
-
 
 struct TCameraCtrl;
-
 
 NJS_TEXNAME title_texture_entries[21] = {
     {(char *)"f256_ad", 0, 0},
@@ -79,7 +64,6 @@ NJS_TEXNAME title_texture_entries[21] = {
 };
 
 __declspec(section ".data") NJS_TEXLIST title_texture_list = {title_texture_entries, 21};
-
 
 LobbyLoadCallback lobby_load_callback_table[4] = {
     {load_title_menu_resources, free_title_menu_resources},
@@ -205,7 +189,6 @@ const TitleTextureFilenameTable title_texture_filename_table = {
     {"Title", "Title_eng", "Title_eng", "Title_eng", "Title_eng"},
 };
 
-
 TTitleScene *title_scene_instance;
 int lobby_game_mode_state;
 NJS_TEXLIST *lobby_title_texture_list;
@@ -213,110 +196,25 @@ NJS_TEXLIST *lobby_title_texture_list;
 // Read as const here: Language.h's non-const declaration changes the load scheduling.
 extern const s32 current_language;
 
-void queue_destruction_and_cleanup(TObject *fade) {
-    fade->queue_destruction();
-    if (title_scene_instance != NULL) {
-        hide_title_layers_and_release(title_scene_instance);
-    }
-}
+void clear_multi_chr_select_slot_chosen() { multi_chr_select_slot_chosen = 0; }
 
-void destroy_download_server(TObject *fade) {
-    fade->queue_destruction();
-    if (title_scene_instance != NULL) {
-        title_scene_instance->set_flag_and_clear_download();
-    }
-}
-
-void hide_title_layers_and_release(TTitleScene *scene) {
-    scene->transition_flags |= 4;
-    if (scene->title_layer != NULL) {
-        scene->title_layer->disallow_rendering();
-    }
-    if (scene->transition_controller != NULL) {
-        scene->transition_controller->disallow_rendering();
-    }
-    if (scene->overlay_layer != NULL) {
-        scene->overlay_layer->disallow_rendering();
-    }
-    for (s32 i = 0; i != ARRAY_COUNT(scene->transition_children); i++) {
-        if (scene->transition_children[i] != NULL) {
-            scene->transition_children[i]->queue_destruction();
-            scene->transition_children[i] = NULL;
-        }
-    }
-}
-
-void TTitleScene::set_flag_and_clear_download() {
-    transition_flags |= 1;
-    if (transition_controller != NULL) {
-        // This shared out-of-line helper clears the common TObject update flag.
-        transition_controller->clear_update_suspension();
-    }
-}
-
-
-void title_choice_stub(TTitleScene *scene) {}
-void TTitleScene::open_keyboard() { lobby_game_mode_state = 3; request_main_phase(MAIN_PHASE_MODEM_CHECK); }
-void TTitleScene::request_change_game_mode() { lobby_game_mode_state = 2; TAdMultiChgGameModeGC::open_dialing_select_scene(); }
-void TTitleScene::enter_game_mode_change() { lobby_game_mode_state = 1; TAdMultiChgGameModeGC::open_select_game_mode_scene(); }
-void TTitleScene::enter_chg_game_mode() { lobby_game_mode_state = 0; TAdMultiChgGameModeGC::open_ex_net_confirm_scene(); }
-void TTitleScene::dispatch_title_choice() {
-    if (transition_controller->is_title_choice_confirmed()) {
-        set_fallback_main_phase(MAIN_PHASE_TITLE);
-        if (start_offline_seq() != 0) {
-            title_choice_stub(this);
-            TitleStateHandler handler = state_handler_pmf_table[get_transition_cursor(this)];
-            (this->*handler)();
-        }
-    }
-}
-void TTitleScene::render() {  }
-
-void TTitleScene::run_task() {
-    TAdMultiChgGameModeGC::set_default_camera();
-    if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
-        for (s32 i = 0; i != ARRAY_COUNT(transition_children); i++) {
-            if (transition_children[i] != NULL) {
-                transition_children[i]->queue_destruction();
-                transition_children[i] = NULL;
-            }
-        }
-        TAdMultiChgGameModeGC::open_time_set_scene();
-        return;
-    }
-    if (attract_tick < attract_timeout) {
-        if (hardware_keyboard_state.has_any_key_pressed() || any_pad_input_active()) {
-            attract_tick = 0;
-        }
-        dispatch_title_choice();
-    }
-    if (attract_timeout == attract_tick) {
-        transition_controller->suspend_update();
-        start_music_crossfade(30);
-    }
-    if (attract_timeout < attract_tick && start_offline_seq() != 0) {
-        set_fallback_main_phase(MAIN_PHASE_TITLE);
-        set_opening_movie_purpose(0);
-        request_main_phase(MAIN_PHASE_OPENING_MOVIE);
-    }
-    attract_tick++;
-}
-
-void TTitleScene::close_auxiliary_window() {
-    if (auxiliary_window != NULL) {
-        auxiliary_window->queue_destruction();
-        auxiliary_window = NULL;
-    }
-}
-
-TTitleScene::~TTitleScene() {
+void initialize_lobby_title_scene(void) {
     title_scene_instance = NULL;
-    if (overlay_layer != NULL) {
-        overlay_layer->queue_destruction();
+    update_menu_cursor();
+    TitleTextureFilenameTable names = title_texture_filename_table;
+    lobby_title_texture_list = &title_texture_list;
+    load_streamed_prs_texture(names.archive[current_language], &title_texture_list);
+    run_load_callback_table(lobby_load_callback_table, sizeof(lobby_load_callback_table));
+    TLobby::reset_counter();
+    set_current_floor_area(0);
+}
+
+void destroy_global_object() {
+    call_funcs_reverse(lobby_load_callback_table, sizeof(lobby_load_callback_table));
+    if (lobby_title_texture_list != NULL) {
+        release_texture_list(lobby_title_texture_list);
+        lobby_title_texture_list = NULL;
     }
-    close_auxiliary_window();
-    end_view_override();
-    stop_audio_streams();
 }
 
 TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
@@ -367,23 +265,119 @@ TTitleScene::TTitleScene(TObject *parent) : TObject(parent) {
     TItemReverseTechCtrl::create(this);
 }
 
-void destroy_global_object() {
-    call_funcs_reverse(lobby_load_callback_table, sizeof(lobby_load_callback_table));
-    if (lobby_title_texture_list != NULL) {
-        release_texture_list(lobby_title_texture_list);
-        lobby_title_texture_list = NULL;
+TTitleScene::~TTitleScene() {
+    title_scene_instance = NULL;
+    if (overlay_layer != NULL) {
+        overlay_layer->queue_destruction();
+    }
+    close_auxiliary_window();
+    end_view_override();
+    stop_audio_streams();
+}
+
+void TTitleScene::close_auxiliary_window() {
+    if (auxiliary_window != NULL) {
+        auxiliary_window->queue_destruction();
+        auxiliary_window = NULL;
     }
 }
 
-void initialize_lobby_title_scene(void) {
-    title_scene_instance = NULL;
-    update_menu_cursor();
-    TitleTextureFilenameTable names = title_texture_filename_table;
-    lobby_title_texture_list = &title_texture_list;
-    load_streamed_prs_texture(names.archive[current_language], &title_texture_list);
-    run_load_callback_table(lobby_load_callback_table, sizeof(lobby_load_callback_table));
-    TLobby::reset_counter();
-    set_current_floor_area(0);
+void TTitleScene::run_task() {
+    TAdMultiChgGameModeGC::set_default_camera();
+    if (TAdPlayerLoadGC::probe_card_slot(0) == 0) {
+        for (s32 i = 0; i != ARRAY_COUNT(transition_children); i++) {
+            if (transition_children[i] != NULL) {
+                transition_children[i]->queue_destruction();
+                transition_children[i] = NULL;
+            }
+        }
+        TAdMultiChgGameModeGC::open_time_set_scene();
+        return;
+    }
+    if (attract_tick < attract_timeout) {
+        if (hardware_keyboard_state.has_any_key_pressed() || any_pad_input_active()) {
+            attract_tick = 0;
+        }
+        dispatch_title_choice();
+    }
+    if (attract_timeout == attract_tick) {
+        transition_controller->suspend_update();
+        start_music_crossfade(30);
+    }
+    if (attract_timeout < attract_tick && start_offline_seq() != 0) {
+        set_fallback_main_phase(MAIN_PHASE_TITLE);
+        set_opening_movie_purpose(0);
+        request_main_phase(MAIN_PHASE_OPENING_MOVIE);
+    }
+    attract_tick++;
+}
+void TTitleScene::render() {  }
+
+void TTitleScene::dispatch_title_choice() {
+    if (transition_controller->is_title_choice_confirmed()) {
+        set_fallback_main_phase(MAIN_PHASE_TITLE);
+        if (start_offline_seq() != 0) {
+            title_choice_stub(this);
+            TitleStateHandler handler = state_handler_pmf_table[get_transition_cursor(this)];
+            (this->*handler)();
+        }
+    }
+}
+void TTitleScene::enter_chg_game_mode() { lobby_game_mode_state = 0; TAdMultiChgGameModeGC::open_ex_net_confirm_scene(); }
+void TTitleScene::enter_game_mode_change() { lobby_game_mode_state = 1; TAdMultiChgGameModeGC::open_select_game_mode_scene(); }
+void TTitleScene::request_change_game_mode() { lobby_game_mode_state = 2; TAdMultiChgGameModeGC::open_dialing_select_scene(); }
+void TTitleScene::open_keyboard() { lobby_game_mode_state = 3; request_main_phase(MAIN_PHASE_MODEM_CHECK); }
+
+void title_choice_stub(TTitleScene *scene) {}
+
+void TTitleScene::set_flag_and_clear_download() {
+    transition_flags |= 1;
+    if (transition_controller != NULL) {
+        // This shared out-of-line helper clears the common TObject update flag.
+        transition_controller->clear_update_suspension();
+    }
 }
 
-void clear_multi_chr_select_slot_chosen() { multi_chr_select_slot_chosen = 0; }
+void hide_title_layers_and_release(TTitleScene *scene) {
+    scene->transition_flags |= 4;
+    if (scene->title_layer != NULL) {
+        scene->title_layer->disallow_rendering();
+    }
+    if (scene->transition_controller != NULL) {
+        scene->transition_controller->disallow_rendering();
+    }
+    if (scene->overlay_layer != NULL) {
+        scene->overlay_layer->disallow_rendering();
+    }
+    for (s32 i = 0; i != ARRAY_COUNT(scene->transition_children); i++) {
+        if (scene->transition_children[i] != NULL) {
+            scene->transition_children[i]->queue_destruction();
+            scene->transition_children[i] = NULL;
+        }
+    }
+}
+
+void destroy_download_server(TObject *fade) {
+    fade->queue_destruction();
+    if (title_scene_instance != NULL) {
+        title_scene_instance->set_flag_and_clear_download();
+    }
+}
+
+void queue_destruction_and_cleanup(TObject *fade) {
+    fade->queue_destruction();
+    if (title_scene_instance != NULL) {
+        hide_title_layers_and_release(title_scene_instance);
+    }
+}
+
+s32 TTitleScene::start_offline_seq() {
+    if (!(transition_flags & 2)) {
+        new TScreenFadeOut(tl_fade, queue_destruction_and_cleanup);
+        transition_flags |= 2;
+    }
+    return transition_flags & 4;
+}
+
+s8 lobby_server_choice_stub(void) { return 0; }
+int TAdSinglePlyChrSelectGC::get_data() {  return lobby_game_mode_state; }

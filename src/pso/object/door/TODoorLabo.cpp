@@ -38,7 +38,7 @@
 struct BmlResource;
 struct NJS_TEXLIST;
 
-#pragma defer_codegen on
+
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
@@ -76,7 +76,6 @@ NJS_TEXLIST *door_labo_normal_green_texture_list;
 NJS_TEXLIST *door_labo_normal_red_texture_list;
 
 const char *door_four_light_base_class_name = "TODoorFourLightBase";
-
 
 TODoorFourLightBase::TODoorFourLightBase(TObject *parent, ObjectSetData *set_data) : TODoorBase(parent) {
     s32 i;
@@ -356,7 +355,6 @@ TODoorFourLightSeabed::TODoorFourLightSeabed(TObject *parent, ObjectSetData *set
     clamp_light_index();
 }
 
-
 TODoorFourLightSeabed::~TODoorFourLightSeabed() {
     unregister_object_by_id();
     free_collision_body_parts(this);
@@ -426,7 +424,6 @@ TODoorFourLightSeabedU::TODoorFourLightSeabedU(TObject *parent, ObjectSetData *s
     clamp_light_index();
 }
 
-
 TODoorFourLightSeabedU::~TODoorFourLightSeabedU() {
     unregister_object_by_id();
     free_collision_body_parts(this);
@@ -449,7 +446,6 @@ void load_labo_door_resources(void) {
 
 const char *odoor_labo_class_name = "TODoorLabo";
 const FourLightNodeTable door_labo_link_table = {{1, -1, -1, -1, 4, -1, -1, -1}};
-
 
 void free_labo_door_resources(void) {
     if (labo_door_red_textures != NULL) {
@@ -576,4 +572,3 @@ NJS_TEXLIST *TODoorLaboNormal::get_lit_textures() {
 }
 
 void TODoorLaboNormal::load_model() { model = get_bml_model(door_labo_model_archive, 0); }
-

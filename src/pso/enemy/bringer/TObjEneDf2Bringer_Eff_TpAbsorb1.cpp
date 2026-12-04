@@ -25,9 +25,6 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-// Written last-to-first: the unit is built with -inline off,deferred, which emits the functions
-// (and pools their constants) in reverse order.
-
 const char *bringer_rush_effect_name = "TObjEneDf2Bringer_Eff_Rush";
 const char *bringer_tp_absorb_effect_name = "TObjEneDf2Bringer_Eff_TpAbsorb1";
 extern const AreaAttackContact bringer_tp_absorb_hit_params = {3.0f, 3};

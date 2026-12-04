@@ -29,22 +29,37 @@ Vec map_csn_box_face_normals[8] = {
 // Collision flags by the set data's collision kind (1..5).
 s32 map_csn_collision_flag_table[5] = {0, 0x8000, 0x8900, 0x800, 0x2000};
 
-void TObjMapCsn::render() {}
-
-
-void TObjMapCsn::update_state() {
-    s32 kind = set_params[0];
-    if (kind == 0) {
-        if (set_params[1] == 0) {
-            set_params[1] = 1;
-        }
-    } else {
-        if ((u32)kind > 5) {
-            set_params[0] = 1;
-        }
-        set_params[1] = map_csn_collision_flag_table[set_params[0]];
+TObjMapCsn::TObjMapCsn(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
+    f32 half_width;
+    f32 half_depth;
+    m_name = class_name;
+    apply_object_set_data(set_data);
+    actorFlags |= 0x40000000;
+    update_state();
+    build_box_triangles();
+    collision_model.vertex_count = 8;
+    collision_model.vertices = collision_vertices;
+    collision_model.face_count = 8;
+    collision_model.faces = collision_faces;
+    collision_group.model = &collision_model;
+    VecCopy(&collision_group.center, &position);
+    half_width = 0.5f * scale.x;
+    half_depth = 0.5f * scale.z;
+    collision_group.radius = half_width * half_width + half_depth * half_depth;
+    collision_group.flags = set_params[1];
+    if (TObjMapCsn::get_collision_controller() != NULL) {
+        TObjMapCsn::get_collision_controller()->add_object(this);
     }
-    set_params[1] |= 0x40000000;
+}
+
+TObjMapCsn::~TObjMapCsn() {
+    if (TObjMapCsn::get_collision_controller() != NULL) {
+        TObjMapCsn::get_collision_controller()->remove_object(this);
+    }
+}
+
+TObjMapCsn *TObjMapCsn::create(ObjectSetData *set_data) {
+    return new TObjMapCsn(get_collision_controller(), set_data);
 }
 
 s32 TObjMapCsn::build_box_triangles() {
@@ -120,34 +135,19 @@ s32 TObjMapCsn::build_box_triangles() {
     return pop_matrix();
 }
 
-TObjMapCsn *TObjMapCsn::create(ObjectSetData *set_data) {
-    return new TObjMapCsn(get_collision_controller(), set_data);
+void TObjMapCsn::update_state() {
+    s32 kind = set_params[0];
+    if (kind == 0) {
+        if (set_params[1] == 0) {
+            set_params[1] = 1;
+        }
+    } else {
+        if ((u32)kind > 5) {
+            set_params[0] = 1;
+        }
+        set_params[1] = map_csn_collision_flag_table[set_params[0]];
+    }
+    set_params[1] |= 0x40000000;
 }
 
-TObjMapCsn::~TObjMapCsn() {
-    if (TObjMapCsn::get_collision_controller() != NULL) {
-        TObjMapCsn::get_collision_controller()->remove_object(this);
-    }
-}
-TObjMapCsn::TObjMapCsn(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
-    f32 half_width;
-    f32 half_depth;
-    m_name = class_name;
-    apply_object_set_data(set_data);
-    actorFlags |= 0x40000000;
-    update_state();
-    build_box_triangles();
-    collision_model.vertex_count = 8;
-    collision_model.vertices = collision_vertices;
-    collision_model.face_count = 8;
-    collision_model.faces = collision_faces;
-    collision_group.model = &collision_model;
-    VecCopy(&collision_group.center, &position);
-    half_width = 0.5f * scale.x;
-    half_depth = 0.5f * scale.z;
-    collision_group.radius = half_width * half_width + half_depth * half_depth;
-    collision_group.flags = set_params[1];
-    if (TObjMapCsn::get_collision_controller() != NULL) {
-        TObjMapCsn::get_collision_controller()->add_object(this);
-    }
-}
+void TObjMapCsn::render() {}

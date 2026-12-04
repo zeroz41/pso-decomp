@@ -1,4 +1,4 @@
-#pragma defer_codegen on
+
 
 #include "pso/system/task/TObject.h"
 #include "types.h"
@@ -10,6 +10,7 @@
 #include "pso/boss/derolle/RandomAngle.h"
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "pso/effect/particle/TParticleCtrl.h"
+
 
 TDeadSpotEmitter::TDeadSpotEmitter(TObject *parent, Vec *position, TParticleCtrl *emitter, f32 radius) : TObject(parent) {
     VecCopy(&this->position, position);
@@ -52,6 +53,7 @@ TDeadSpotGroundEmitter::TDeadSpotGroundEmitter(TObject *parent, Vec *position, T
 TDeadSpotGroundEmitter::~TDeadSpotGroundEmitter() {}
 #pragma push
 #pragma opt_common_subs off
+
 void TDeadSpotGroundEmitter::place_emitter() {
     Vec stack;
     f32 x;

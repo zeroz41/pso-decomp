@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #define TPROTOCOL_CPP
 #include "types.h"
 #include <stddef.h>

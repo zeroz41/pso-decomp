@@ -2,64 +2,31 @@
 #include "pso/player/PlayerTrapCounts.h"
 #include "ArrayCount.h"
 
-s32 PlayerSonarStock::consume(s32 amount) {
-    count -= amount;
-    if (count < 0) {
-        count = 0;
+PlayerTrapCounts::PlayerTrapCounts() {
+    clear();
+}
+
+void PlayerTrapCounts::set_count(s8 count, s32 kind) {
+    if (count < 0 || count > 20) {
+        count = 20;
+    }
+    counts[kind] = count;
+}
+
+s8 PlayerTrapCounts::get_count(s32 kind) {
+    if (counts[kind] < 0 || counts[kind] > 20) {
+        counts[kind] = 0;
+    }
+    return counts[kind];
+}
+
+s32 PlayerTrapCounts::consume(s32 amount, s32 kind) {
+    counts[kind] = (u8)counts[kind] - amount;
+    if (counts[kind] < 0) {
+        counts[kind] = 0;
         return 0;
     }
     return 1;
-}
-
-s32 PlayerSonarStock::get_count() {
-    s32 value = count;
-    if (value < 0 || value > 99) {
-        return 0;
-    }
-    return value;
-}
-
-void PlayerSonarStock::set_count(s32 value) {
-    if (value < 0 || value > 99) {
-        value = 0;
-    }
-    count = value;
-}
-
-bool PlayerTrapCounts::is_empty(s32 kind) {
-    return counts[kind] <= 0;
-}
-
-void PlayerTrapCounts::clear() {
-    s8 *count = counts;
-    s32 i;
-
-    for (i = 4; i != 0; i -= 1) {
-        *count = 0;
-        count += 1;
-    }
-}
-
-s32 PlayerTrapCounts::is_full(s32 level, s8 char_class) {
-    s32 kind;
-    s8 max;
-    for (kind = 0; kind < ARRAY_COUNT(counts); kind++) {
-        if (kind != 2) {
-            max = calc_trap_capacity(level, char_class, kind);
-            if (kind < ARRAY_COUNT(counts) && counts[kind] < max) {
-                return 0;
-            }
-        }
-    }
-    return 1;
-}
-
-void PlayerTrapCounts::refill(s32 level, s8 char_class) {
-    s32 kind;
-    for (kind = 0; kind < ARRAY_COUNT(counts); kind++) {
-        s8 capacity = calc_trap_capacity(level, char_class, kind);
-        set_count(capacity, kind);
-    }
 }
 
 s8 calc_trap_capacity(s32 level, s8 char_class, s32 kind) {
@@ -136,29 +103,62 @@ s8 calc_trap_capacity(s32 level, s8 char_class, s32 kind) {
     return capacity;
 }
 
-s32 PlayerTrapCounts::consume(s32 amount, s32 kind) {
-    counts[kind] = (u8)counts[kind] - amount;
-    if (counts[kind] < 0) {
-        counts[kind] = 0;
-        return 0;
+void PlayerTrapCounts::refill(s32 level, s8 char_class) {
+    s32 kind;
+    for (kind = 0; kind < ARRAY_COUNT(counts); kind++) {
+        s8 capacity = calc_trap_capacity(level, char_class, kind);
+        set_count(capacity, kind);
+    }
+}
+
+s32 PlayerTrapCounts::is_full(s32 level, s8 char_class) {
+    s32 kind;
+    s8 max;
+    for (kind = 0; kind < ARRAY_COUNT(counts); kind++) {
+        if (kind != 2) {
+            max = calc_trap_capacity(level, char_class, kind);
+            if (kind < ARRAY_COUNT(counts) && counts[kind] < max) {
+                return 0;
+            }
+        }
     }
     return 1;
 }
 
-s8 PlayerTrapCounts::get_count(s32 kind) {
-    if (counts[kind] < 0 || counts[kind] > 20) {
-        counts[kind] = 0;
+void PlayerTrapCounts::clear() {
+    s8 *count = counts;
+    s32 i;
+
+    for (i = 4; i != 0; i -= 1) {
+        *count = 0;
+        count += 1;
     }
-    return counts[kind];
 }
 
-void PlayerTrapCounts::set_count(s8 count, s32 kind) {
-    if (count < 0 || count > 20) {
-        count = 20;
-    }
-    counts[kind] = count;
+bool PlayerTrapCounts::is_empty(s32 kind) {
+    return counts[kind] <= 0;
 }
 
-PlayerTrapCounts::PlayerTrapCounts() {
-    clear();
+void PlayerSonarStock::set_count(s32 value) {
+    if (value < 0 || value > 99) {
+        value = 0;
+    }
+    count = value;
+}
+
+s32 PlayerSonarStock::get_count() {
+    s32 value = count;
+    if (value < 0 || value > 99) {
+        return 0;
+    }
+    return value;
+}
+
+s32 PlayerSonarStock::consume(s32 amount) {
+    count -= amount;
+    if (count < 0) {
+        count = 0;
+        return 0;
+    }
+    return 1;
 }

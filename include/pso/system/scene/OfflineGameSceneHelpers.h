@@ -12,17 +12,17 @@
 #include "pso/object/warp/ForestWarpResources.h"
 
 // Quest, door and camera state accessors, defined here and compiled only by OfflineGameScene.cpp, which includes this
-// before its last function.
+// before reset_quest_state.
 
-void TLobby::reset_quest_counter() { lobby_quest_progress_flag = 0; }
-
-void TLobby::set_cleanup_flag() { quest_warp_enabled = 1; }
+void TLobby::reset_door_state() { switch_doors_force_closed = 0; }
 
 void TObjDoor::reset_instance() {
     door_masterkey_on = 0;
 }
 
-void TLobby::reset_door_state() { switch_doors_force_closed = 0; }
+void TLobby::set_cleanup_flag() { quest_warp_enabled = 1; }
+
+void TLobby::reset_quest_counter() { lobby_quest_progress_flag = 0; }
 
 inline void TCameraCtrl::reset_mode() { camera_mode = 0; }
 

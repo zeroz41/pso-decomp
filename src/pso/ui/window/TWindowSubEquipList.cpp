@@ -7,19 +7,16 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/window/HeadingEntry.h"
 
-
-#pragma readonly_strings on
-
-
 const char *TWindowSubEquipList::class_name = "TWindowSubEquipList";
 
-
-
-TWindowSubEquipList *create_equip_list_window(const NJS_POINT2 *parent, const NJS_POINT2 *position, s32 client) {
-    set_menu_icon_line_params(position, 8);
-    return new TWindowSubEquipList((u8 *)parent, client);
+TWindowSubEquipList::TWindowSubEquipList(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 8, client) {
+    m_name = TWindowSubEquipList::class_name;
+    ensure_status_display(TWindowSubStatusDisp::get_message_10(37));
 }
 
+TWindowSubEquipList::~TWindowSubEquipList() {}
+
+void TWindowSubEquipList::run_task() { TWindowMenuIconLine::run_task(); }
 
 void TWindowSubEquipList::render() {
     WindowDrawContext *draw_context;
@@ -35,11 +32,7 @@ void TWindowSubEquipList::render() {
     }
 }
 
-void TWindowSubEquipList::run_task() { TWindowMenuIconLine::run_task(); }
-
-TWindowSubEquipList::~TWindowSubEquipList() {}
-
-TWindowSubEquipList::TWindowSubEquipList(u8 *parent, s32 client) : TWindowMenuIconLine(parent, 8, client) {
-    m_name = TWindowSubEquipList::class_name;
-    ensure_status_display(TWindowSubStatusDisp::get_message_10(37));
+TWindowSubEquipList *create_equip_list_window(const NJS_POINT2 *parent, const NJS_POINT2 *position, s32 client) {
+    set_menu_icon_line_params(position, 8);
+    return new TWindowSubEquipList((u8 *)parent, client);
 }

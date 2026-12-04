@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "pso/player/TPlyDispData.h"
 #include "pso/item/item_create.h"
 #include "pso/ui/window/WindowMenuFactory.h"

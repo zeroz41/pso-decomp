@@ -92,8 +92,7 @@ TObjMotionAction panbara_par_motion_params[10] = {
     { MOTION_MODE_ONCE, 0, 7, 0.6f, 0 },
 };
 
-// The TU's .rodata, in this order (the functions that read each table come in the same order in this last-to-first
-// source); every table is indexed by the half (half_index) unless noted.
+// The TU's .rodata, in this order; every table is indexed by the half (half_index) unless noted.
 extern const char pan_bara_class_name[] = "TObjEnePanBARA";
 const char *pan_bara_name = pan_bara_class_name;
 

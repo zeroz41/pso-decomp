@@ -12,6 +12,19 @@
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
 
+TItemWeaponSRankSlicer::~TItemWeaponSRankSlicer() {}
+
+TItem *create_s_rank_slicer_weapon(u8 *owner) {
+    if (owner != NULL) {
+        return new TItemWeaponSRankSlicer(tl_05, owner);
+    }
+    return NULL;
+}
+
+TItemWeaponSRankSlicer::TItemWeaponSRankSlicer(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
+    set_weapon_flags(2);
+}
+
 void TItemWeaponSRankSlicer::emit_marker_effects() {
     SlicerLaunchState tec;
     debug_weapon_attack_hook();
@@ -32,16 +45,3 @@ void TItemWeaponSRankSlicer::emit_marker_effects() {
     get_joint_position(2, &tec.second_joint);
     TTecSlicer::create(&tec);
 }
-
-TItemWeaponSRankSlicer::TItemWeaponSRankSlicer(TObject *parent, u8 *item) : TItemWeaponSRank(parent, item) {
-    set_weapon_flags(2);
-}
-
-TItem *create_s_rank_slicer_weapon(u8 *owner) {
-    if (owner != NULL) {
-        return new TItemWeaponSRankSlicer(tl_05, owner);
-    }
-    return NULL;
-}
-
-TItemWeaponSRankSlicer::~TItemWeaponSRankSlicer() {}

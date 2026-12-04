@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/BmlAccessors.h"
@@ -19,7 +20,6 @@
 #include "pso/technique/TFireExplosion.h"
 #include "pso/technique/TTecCircle.h"
 #include "pso/technique/TechniqueId.h"
-#pragma readonly_strings on
 
 #include <stddef.h>
 

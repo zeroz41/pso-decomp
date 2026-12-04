@@ -16,8 +16,6 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/ModelDrawContext.h>
 
-#pragma readonly_strings on
-
 __declspec(section ".data") const char *bm_obj_lobby_bell_model_names[3] = { "lobby_obj_bell_D8_yane.gj", "lobby_obj_bell_VN_null1.gj", NULL };
 __declspec(section ".data") const char *bm_obj_lobby_bell_motion_names[2] = { "lobby_obj_bell_VN_null1.njm", NULL };
 BmlResourceDescriptor bm_obj_lobby_bell_resource_descriptor = { "bm_obj_lobby_bell.bml", bm_obj_lobby_bell_model_names, bm_obj_lobby_bell_motion_names, 2, 1 };
@@ -25,23 +23,34 @@ const char *obj_wedding_lobby_class_name = "TObjWeddingLobby";
 BmlResource *TObjWeddingLobby::resource_bundle;
 NJS_TEXLIST *TObjWeddingLobby::lobby_texlist;
 
-void TObjWeddingLobby::demo_step() {}
-
-void TObjWeddingLobby::render() {
-    if (fade_state != 0 && lobby_texlist != 0) {
-        begin_effect_render();
-        set_texture_list(lobby_texlist);
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(NULL, rotation.y);
-        if (fade_state != 3) {
-            scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
-        }
-        draw_ginja_object(get_bml_model(resource_bundle, 0));
-        draw_ginja_model_with_motion(get_bml_model(resource_bundle, 1), get_bml_motion(resource_bundle, 0), (f32)animation_frame);
-        pop_matrix();
-        end_effect_render();
+TObjWeddingLobby::TObjWeddingLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = obj_wedding_lobby_class_name;
+    apply_object_set_data(set_data);
+    if (TLobby::get_filtered_event_theme() == 10) {
+        fade_state = 3;
+    } else {
+        fade_state = 0;
     }
+    fade_scale = 1.0f;
+    animation_frame = 0.0f;
+}
+
+TObjWeddingLobby::~TObjWeddingLobby() {}
+
+void TObjWeddingLobby::load_resources() {
+    resource_bundle = new BmlResource(5, &bm_obj_lobby_bell_resource_descriptor, 0, 0, NULL);
+    lobby_texlist = get_lobby_main_texlist();
+}
+
+void TObjWeddingLobby::free_resources() {
+    if (resource_bundle != NULL) {
+        delete (BmlResource *)resource_bundle;
+        resource_bundle = NULL;
+    }
+}
+
+void *TObjWeddingLobby::create(ObjectSetData *set_data) {
+    return new TObjWeddingLobby(tl_05, set_data);
 }
 
 void TObjWeddingLobby::run_task() {
@@ -83,32 +92,21 @@ void TObjWeddingLobby::run_task() {
     }
 }
 
-void *TObjWeddingLobby::create(ObjectSetData *set_data) {
-    return new TObjWeddingLobby(tl_05, set_data);
-}
-
-void TObjWeddingLobby::free_resources() {
-    if (resource_bundle != NULL) {
-        delete (BmlResource *)resource_bundle;
-        resource_bundle = NULL;
+void TObjWeddingLobby::render() {
+    if (fade_state != 0 && lobby_texlist != 0) {
+        begin_effect_render();
+        set_texture_list(lobby_texlist);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, rotation.y);
+        if (fade_state != 3) {
+            scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
+        }
+        draw_ginja_object(get_bml_model(resource_bundle, 0));
+        draw_ginja_model_with_motion(get_bml_model(resource_bundle, 1), get_bml_motion(resource_bundle, 0), (f32)animation_frame);
+        pop_matrix();
+        end_effect_render();
     }
 }
 
-void TObjWeddingLobby::load_resources() {
-    resource_bundle = new BmlResource(5, &bm_obj_lobby_bell_resource_descriptor, 0, 0, NULL);
-    lobby_texlist = get_lobby_main_texlist();
-}
-
-TObjWeddingLobby::~TObjWeddingLobby() {}
-
-TObjWeddingLobby::TObjWeddingLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = obj_wedding_lobby_class_name;
-    apply_object_set_data(set_data);
-    if (TLobby::get_filtered_event_theme() == 10) {
-        fade_state = 3;
-    } else {
-        fade_state = 0;
-    }
-    fade_scale = 1.0f;
-    animation_frame = 0.0f;
-}
+void TObjWeddingLobby::demo_step() {}

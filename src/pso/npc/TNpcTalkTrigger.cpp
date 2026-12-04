@@ -20,10 +20,7 @@
 CollisionBody npc_player_collision_body_part = {{0.0f, 5.0f, 0.0f}, 7.0f, 50.0f, 0, 0x30003, {0.0f, 0.0f, 0.0f}, 0.0f};
 
 int npc_proximity_target_id = -1;
-
-#pragma defer_codegen on
 int hashi_versus2_flag;
-
 
 // The quest opcodes p_noncol and p_col.
 void clear_hashi_versus2_flag(void) { hashi_versus2_flag = 0; }
@@ -33,7 +30,6 @@ void set_hashi_versus2_flag(void) { hashi_versus2_flag = 1; }
 void set_player_quest_control_flag(TObjPlayer *player) {
     player->set_state_flags(0x8000);
 }
-
 
 void reset_npc_proximity_target_on_floor_load(void) { npc_proximity_target_id = -1; }
 
@@ -95,7 +91,6 @@ void TNpcTalkTrigger::run_task() {
 void TNpcTalkTrigger::render() {  }
 
 void set_npc_proximity_target_id(int id) { npc_proximity_target_id = id; }
-
 
 TNpcPlayerSpawner::TNpcPlayerSpawner(const Vec *position, s32 heading, s32 slot, s32 record, s32 mode, TObject *parent)
     : TObject(parent) {

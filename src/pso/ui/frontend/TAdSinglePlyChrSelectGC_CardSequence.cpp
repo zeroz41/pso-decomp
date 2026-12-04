@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 #include "pso/item/item_create.h"
 #define PSO_SDK_COMPACT_MATH

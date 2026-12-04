@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/player/PhotonBlastRequests.h"
 #include "pso/player/PlayerState.h"
@@ -832,11 +833,6 @@ int PlayerActionProvider::is_male() { return 0; }
 int PlayerActionProvider::load_motions(s32) { return 0; }
 s32 PlayerActionProvider::get_motion_type() { return key.get_motion_type(); }
 s32 PlayerActionProvider::get_body_type() { return key.get_body_type(); }
-
-// Data-only unit split off the shared player model buffers.
-// Plain uninitialized globals (-sdata 8) land in .sbss; the referencing unit
-// keeps these extern.
-
 
 int PlayerActionProvider::load_motion_set(s32, s32, s32) { return 0; }
 int PlayerActionProvider::get_death_action() { return -1; }

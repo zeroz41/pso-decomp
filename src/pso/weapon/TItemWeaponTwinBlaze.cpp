@@ -19,27 +19,23 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
+TItem *TItemWeaponTwinBlaze::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponTwinBlaze(tl_05, item);
+    }
+    return NULL;
+}
 
-void TItemWeaponTwinBlaze::emit_marker_effects() {
-    Vec pos;
-    if (is_mode_two_and_ready()) {
-        if ((owner->attack_state.get_hit_count() == 0) && (get_joint_position(0, &pos) != 0)) {
-            TTecGiFoie::create(owner, &pos, get_tp());
-            roll_technique();
-        }
-    } else {
-        update_active_game_effect();
-    }
-}
-void TItemWeaponTwinBlaze::on_unequipped() { floor_area = -1; }
-void TItemWeaponTwinBlaze::on_equipped() {
+TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x22);
+    set_technique_roll_range(10);
     floor_area = -1;
-    if (effect_objects != NULL) {
-        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
-    }
-    this->roll_technique();
-    this->roll_technique();
 }
+
+TItemWeaponTwinBlaze::~TItemWeaponTwinBlaze() {
+
+}
+
 void TItemWeaponTwinBlaze::update_weapon() {
     s32 area;
     area = get_current_floor_area();
@@ -52,19 +48,24 @@ void TItemWeaponTwinBlaze::update_weapon() {
     }
 }
 
-TItemWeaponTwinBlaze::~TItemWeaponTwinBlaze() {
-
-}
-
-TItemWeaponTwinBlaze::TItemWeaponTwinBlaze(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x22);
-    set_technique_roll_range(10);
+void TItemWeaponTwinBlaze::on_equipped() {
     floor_area = -1;
-}
-
-TItem *TItemWeaponTwinBlaze::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponTwinBlaze(tl_05, item);
+    if (effect_objects != NULL) {
+        new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
     }
-    return NULL;
+    this->roll_technique();
+    this->roll_technique();
+}
+void TItemWeaponTwinBlaze::on_unequipped() { floor_area = -1; }
+
+void TItemWeaponTwinBlaze::emit_marker_effects() {
+    Vec pos;
+    if (is_mode_two_and_ready()) {
+        if ((owner->attack_state.get_hit_count() == 0) && (get_joint_position(0, &pos) != 0)) {
+            TTecGiFoie::create(owner, &pos, get_tp());
+            roll_technique();
+        }
+    } else {
+        update_active_game_effect();
+    }
 }

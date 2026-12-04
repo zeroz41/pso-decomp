@@ -1,7 +1,6 @@
 #include "pso/system/SoundEffect.h"
 // One TU: TObjFogCollision, TObjFogCollisionSwitch, TObjFogCollisionPoison and the per-client
-// TObjFogCollision_Manager. Built with -inline deferred, so functions are written in reverse
-// address order (code is emitted last function first).
+// TObjFogCollision_Manager.
 #include "types.h"
 #include "pso/object/base/TObjChara.h"
 #include "pso/math/FloatRounding.h"
@@ -45,7 +44,6 @@ const char *fog_collision_switch_name = "TObjFogCollisionSwitch";
 const char *fog_collision_poison_name = "TObjFogCollisionPoison";
 
 
-// Function definitions in reverse address order (-inline deferred emits them reversed).
 void *TObjFogCollision::create(ObjectSetData *set) {
     void *o = new TObjFogCollision(tl_05, set);
     return o;

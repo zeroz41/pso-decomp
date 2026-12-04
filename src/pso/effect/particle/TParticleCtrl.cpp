@@ -22,224 +22,184 @@ ParticleParam *particle_area_entry_table;
 BmlResource *TParticleCtrl::regular_bml_resource;
 NJS_TEXLIST *TParticleCtrl::texture_list;
 
-NJS_OBJECT *TParticleCtrl::get_particle_model(s32 model) {
-    if (model < 3) {
-        return get_bml_model(regular_bml_resource, model);
-    }
-    return 0;
+const char *TParticleCtrl::class_name = "TParticleCtrl";
+
+void TParticle::set_draw_scale(f32 x, f32 y) {
+    scale_x = x;
+    scale_y = y;
 }
 
-NJS_TEXLIST *TParticleCtrl::get_instance() { return texture_list; }
-
-TParticleCtrl *create_timed_particle_emitter_with_flags(const Vec *pos, s32 id, s32 delay, s32 duration, u16 flags) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, &particle_global_entry_table[id], 0, delay, duration, 0, flags);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 0, delay, duration, 0, flags);
-    }
-    return 0;
+void TParticle::set_tint_color(NJS_ARGB *rgba) {
+    flags |= 0x100;
+    copy_argb(&tint, rgba);
 }
 
-TParticleCtrl *create_timed_particle_emitter(const Vec *pos, s32 id, s32 delay, s32 duration) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, &particle_global_entry_table[id], 0, delay, duration, 0);
+void TParticle::attach_model(NJS_OBJECT *model, NJS_TEXLIST *texlist, NJS_MOTION *motion, s32 loop, f32 speed) {
+    this->model = model;
+    this->texlist = texlist;
+    this->motion = motion;
+    motion_speed = speed;
+    if (loop != 0) {
+        flags |= 0x400;
     }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 0, delay, duration, 0);
-    }
-    return 0;
+    flags |= 0x200;
 }
 
-TParticleCtrl *create_timed_particle_emitter_with_angles(const Vec *pos, Angle3 *dir, s32 id, s32 delay, s32 duration, u16 flags) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, delay, duration, 0, flags);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0, delay, duration, 0, flags);
-    }
-    return 0;
-}
+void TParticle::set_rotation(Angle3 *rotation) { copy_xyz(&rot_x, rotation); }
 
-TParticleCtrl *create_particle_controller_with_rotation(Vec *pos, Angle3 *dir, s32 id, s32 delay, s32 duration) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, delay, duration, 0);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0, delay, duration, 0);
-    }
-    return 0;
-}
-
-void TParticleCtrl::release(void *emitter) {
-    if (emitter != NULL) {
-        ((TParticleCtrl *)emitter)->queue_destruction();
-    }
-}
-TParticleCtrl *create_oneshot_particle_emitter(const Vec *pos, Angle3 *dir, s32 id, u16 flags) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 1, 0, 0, 0, flags);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 1, 0, 0, 0, flags);
-    }
-    return 0;
-}
-
-TParticleCtrl *spawn_directional_particle(const Vec *pos, Angle3 *dir, s32 id) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 1, 0, 0, 0);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 1, 0, 0, 0);
-    }
-    return 0;
-}
-
-TParticleCtrl *create_particle_controller(const Vec *pos, s32 id, s32 use_self) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, &particle_global_entry_table[id], 0, 0, 0, use_self);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 0, 0, 0, use_self);
-    }
-    return NULL;
-}
-
-TParticleCtrl *create_particle_controller_with_angles(const Vec *pos, Angle3 *dir, s32 id, s32 use_self, u16 flags) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, 0, 0, use_self, flags);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0, 0, 0, use_self, flags);
-    }
-    return NULL;
-}
-
-TParticleCtrl *create_particle_controller_with_angles(Vec *pos, Angle3 *dir, s32 id, s32 use_self) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, 0, 0, use_self);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0, 0, 0, use_self);
-    }
-    return NULL;
-}
-
-TParticleCtrl *spawn_particle_effect_with_rotation(const Vec *pos, Angle3 *dir, s32 id, u16 flags) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, 0, 0, 0, flags);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0, 0, 0, 0, flags);
-    }
-    return 0;
-}
-
-TParticleCtrl *spawn_continuous_particle_with_direction(const Vec *pos, Angle3 *dir, s32 id) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0x0, 0, 0, 0);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0x0, 0, 0, 0);
-    }
-    return 0;
-}
-
-TParticleCtrl *spawn_particle_effect_with_flags(const Vec *pos, s32 id, u16 flags) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, &particle_global_entry_table[id], 1, 0, 0, 0, flags);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 1, 0, 0, 0, flags);
-    }
-    return 0;
-}
-
-TParticleCtrl *spawn_particle_effect(const Vec *pos, s32 id) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, &particle_global_entry_table[id], 1, 0, 0, 0);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 1, 0, 0, 0);
-    }
-    return 0;
-}
-
-TParticleCtrl *spawn_continuous_particle_effect_with_flags(const Vec *pos, s32 id, u16 flags) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, &particle_global_entry_table[id], 0, 0, 0, 0, flags);
-    } else if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 0, 0, 0, 0, flags);
-    } else {
-        return 0;
-    }
-}
-
-TParticleCtrl *create_particle_emitter(const Vec *pos, s32 id) {
-    if (particle_pool_limit > id) {
-        return new TParticleCtrl(pos, &particle_global_entry_table[id], 0, 0, 0, 0);
-    }
-    if (particle_pool_limit + 0x40 > id) {
-        s32 idx = id - 0x200;
-        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 0, 0, 0, 0);
-    }
-    return 0;
-}
-
-void TParticleCtrl::set_param_ptr(s32 index) {
+TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime,
+                             s32 use_self)
+    : TObject(tl_07) {
+    m_name = class_name;
+    model = 0;
+    texlist = 0;
+    motion = 0;
+    tint.color = 0;
+    scale_x = 1.0f;
+    scale_y = 1.0f;
     emit_count = 0.0f;
     emit_phase = 0;
     emit_rate = 1.0f;
-    if (index >= 512) {
-        emitter_entry = &particle_area_entry_table[index - 512];
-        return;
+    emitter_entry = entry;
+    VecCopy(&position, pos);
+    emit_flags = 0;
+    owner_id = NO_ENTITY_ID;
+    direction.x = 0;
+    direction.y = 0;
+    direction.z = 0;
+    this->oneshot = oneshot;
+    this->delay = delay;
+    this->lifetime = lifetime;
+    age = 0;
+    if (use_self != 0) {
+        particle_parent = this;
+    } else if (emit_flags & 0x800) {
+        if (emit_flags & 0x4000) {
+            particle_parent = tl_clipout;
+        } else {
+            particle_parent = tl_07;
+        }
+    } else {
+        particle_parent = tl_07;
     }
-    emitter_entry = &particle_global_entry_table[index];
 }
 
-void TParticleCtrl::set_direction(Angle3 *dir) {
+TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime,
+                             s32 use_self, u16 flags)
+    : TObject(tl_07) {
+    m_name = class_name;
+    model = 0;
+    texlist = 0;
+    motion = 0;
+    tint.color = 0;
+    scale_x = 1.0f;
+    scale_y = 1.0f;
+    emit_count = 0.0f;
+    emit_phase = 0;
+    emit_rate = 1.0f;
+    emitter_entry = entry;
+    VecCopy(&position, pos);
+    emit_flags = flags;
+    owner_id = NO_ENTITY_ID;
+    direction.x = 0;
+    direction.y = 0;
+    direction.z = 0;
+    this->oneshot = oneshot;
+    this->delay = delay;
+    this->lifetime = lifetime;
+    age = 0;
+    if (use_self != 0) {
+        particle_parent = this;
+    } else if (emit_flags & 0x800) {
+        if (emit_flags & 0x4000) {
+            particle_parent = tl_clipout;
+        } else {
+            particle_parent = tl_07;
+        }
+    } else {
+        particle_parent = tl_07;
+    }
+}
+
+TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, s32 oneshot, s32 delay,
+                             s32 lifetime, s32 use_self)
+    : TObject(tl_07) {
+    m_name = class_name;
+    model = 0;
+    texlist = 0;
+    motion = 0;
+    tint.color = 0;
+    scale_x = 1.0f;
+    scale_y = 1.0f;
+    emit_count = 0.0f;
+    emit_phase = 0;
+    emit_rate = 1.0f;
+    emitter_entry = entry;
+    VecCopy(&position, pos);
+    emit_flags = 0;
+    owner_id = NO_ENTITY_ID;
     direction.x = dir->x;
-    direction.y = dir->y;
     direction.z = dir->z;
-}
-
-void TParticleCtrl::set_flags(u16 flags) { emit_flags |= flags; }
-
-void TParticleCtrl::set_owner_id(u16 id) {
-    if (id != NO_ENTITY_ID) {
-        owner_id = id;
+    direction.y = dir->y;
+    this->oneshot = oneshot;
+    this->delay = delay;
+    this->lifetime = lifetime;
+    age = 0;
+    if (use_self != 0) {
+        particle_parent = this;
+    } else if (emit_flags & 0x800) {
+        if (emit_flags & 0x4000) {
+            particle_parent = tl_clipout;
+        } else {
+            particle_parent = tl_07;
+        }
+    } else {
+        particle_parent = tl_07;
     }
 }
 
-void TParticleCtrl::set_tint_color(s32 color) {
-    emit_flags |= 0x100;
-    tint.color = color;
+TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, s32 oneshot, s32 delay,
+                             s32 lifetime, s32 use_self, u16 flags)
+    : TObject(tl_07) {
+    m_name = class_name;
+    model = 0;
+    texlist = 0;
+    motion = 0;
+    tint.color = 0;
+    scale_x = 1.0f;
+    scale_y = 1.0f;
+    emit_count = 0.0f;
+    emit_phase = 0;
+    emit_rate = 1.0f;
+    emitter_entry = entry;
+    VecCopy(&position, pos);
+    emit_flags = flags;
+    owner_id = NO_ENTITY_ID;
+    direction.x = dir->x;
+    direction.z = dir->z;
+    direction.y = dir->y;
+    this->oneshot = oneshot;
+    this->delay = delay;
+    this->lifetime = lifetime;
+    age = 0;
+    if (use_self != 0) {
+        particle_parent = this;
+    } else if (emit_flags & 0x800) {
+        if (emit_flags & 0x4000) {
+            particle_parent = tl_clipout;
+        } else {
+            particle_parent = tl_07;
+        }
+    } else {
+        particle_parent = tl_07;
+    }
 }
 
-void TParticleCtrl::set_position(Vec *pos) {
-    position.x = pos->x;
-    position.y = pos->y;
-    position.z = pos->z;
-}
+TParticleCtrl::~TParticleCtrl() {}
 
-#pragma readonly_strings on
+void TParticleCtrl::enable() { emit_flags |= 1; }
 
-const char *TParticleCtrl::class_name = "TParticleCtrl";
+void TParticleCtrl::clear_active_flag() { emit_flags &= ~1; }
 
 void TParticleCtrl::run_task() {
     s32 kind;
@@ -445,179 +405,218 @@ void TParticleCtrl::run_task() {
     }
 }
 
-void TParticleCtrl::clear_active_flag() { emit_flags &= ~1; }
+void TParticleCtrl::set_position(Vec *pos) {
+    position.x = pos->x;
+    position.y = pos->y;
+    position.z = pos->z;
+}
 
-void TParticleCtrl::enable() { emit_flags |= 1; }
+void TParticleCtrl::set_tint_color(s32 color) {
+    emit_flags |= 0x100;
+    tint.color = color;
+}
 
-TParticleCtrl::~TParticleCtrl() {}
+void TParticleCtrl::set_owner_id(u16 id) {
+    if (id != NO_ENTITY_ID) {
+        owner_id = id;
+    }
+}
 
-TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, s32 oneshot, s32 delay,
-                             s32 lifetime, s32 use_self, u16 flags)
-    : TObject(tl_07) {
-    m_name = class_name;
-    model = 0;
-    texlist = 0;
-    motion = 0;
-    tint.color = 0;
-    scale_x = 1.0f;
-    scale_y = 1.0f;
-    emit_count = 0.0f;
-    emit_phase = 0;
-    emit_rate = 1.0f;
-    emitter_entry = entry;
-    VecCopy(&position, pos);
-    emit_flags = flags;
-    owner_id = NO_ENTITY_ID;
+void TParticleCtrl::set_flags(u16 flags) { emit_flags |= flags; }
+
+void TParticleCtrl::set_direction(Angle3 *dir) {
     direction.x = dir->x;
-    direction.z = dir->z;
     direction.y = dir->y;
-    this->oneshot = oneshot;
-    this->delay = delay;
-    this->lifetime = lifetime;
-    age = 0;
-    if (use_self != 0) {
-        particle_parent = this;
-    } else if (emit_flags & 0x800) {
-        if (emit_flags & 0x4000) {
-            particle_parent = tl_clipout;
-        } else {
-            particle_parent = tl_07;
-        }
-    } else {
-        particle_parent = tl_07;
-    }
-}
-
-TParticleCtrl::TParticleCtrl(const Vec *pos, Angle3 *dir, ParticleParam *entry, s32 oneshot, s32 delay,
-                             s32 lifetime, s32 use_self)
-    : TObject(tl_07) {
-    m_name = class_name;
-    model = 0;
-    texlist = 0;
-    motion = 0;
-    tint.color = 0;
-    scale_x = 1.0f;
-    scale_y = 1.0f;
-    emit_count = 0.0f;
-    emit_phase = 0;
-    emit_rate = 1.0f;
-    emitter_entry = entry;
-    VecCopy(&position, pos);
-    emit_flags = 0;
-    owner_id = NO_ENTITY_ID;
-    direction.x = dir->x;
     direction.z = dir->z;
-    direction.y = dir->y;
-    this->oneshot = oneshot;
-    this->delay = delay;
-    this->lifetime = lifetime;
-    age = 0;
-    if (use_self != 0) {
-        particle_parent = this;
-    } else if (emit_flags & 0x800) {
-        if (emit_flags & 0x4000) {
-            particle_parent = tl_clipout;
-        } else {
-            particle_parent = tl_07;
-        }
-    } else {
-        particle_parent = tl_07;
-    }
 }
 
-TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime,
-                             s32 use_self, u16 flags)
-    : TObject(tl_07) {
-    m_name = class_name;
-    model = 0;
-    texlist = 0;
-    motion = 0;
-    tint.color = 0;
-    scale_x = 1.0f;
-    scale_y = 1.0f;
+void TParticleCtrl::set_param_ptr(s32 index) {
     emit_count = 0.0f;
     emit_phase = 0;
     emit_rate = 1.0f;
-    emitter_entry = entry;
-    VecCopy(&position, pos);
-    emit_flags = flags;
-    owner_id = NO_ENTITY_ID;
-    direction.x = 0;
-    direction.y = 0;
-    direction.z = 0;
-    this->oneshot = oneshot;
-    this->delay = delay;
-    this->lifetime = lifetime;
-    age = 0;
-    if (use_self != 0) {
-        particle_parent = this;
-    } else if (emit_flags & 0x800) {
-        if (emit_flags & 0x4000) {
-            particle_parent = tl_clipout;
-        } else {
-            particle_parent = tl_07;
-        }
+    if (index >= 512) {
+        emitter_entry = &particle_area_entry_table[index - 512];
+        return;
+    }
+    emitter_entry = &particle_global_entry_table[index];
+}
+
+TParticleCtrl *create_particle_emitter(const Vec *pos, s32 id) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, &particle_global_entry_table[id], 0, 0, 0, 0);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 0, 0, 0, 0);
+    }
+    return 0;
+}
+
+TParticleCtrl *spawn_continuous_particle_effect_with_flags(const Vec *pos, s32 id, u16 flags) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, &particle_global_entry_table[id], 0, 0, 0, 0, flags);
+    } else if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 0, 0, 0, 0, flags);
     } else {
-        particle_parent = tl_07;
+        return 0;
     }
 }
 
-TParticleCtrl::TParticleCtrl(const Vec *pos, ParticleParam *entry, s32 oneshot, s32 delay, s32 lifetime,
-                             s32 use_self)
-    : TObject(tl_07) {
-    m_name = class_name;
-    model = 0;
-    texlist = 0;
-    motion = 0;
-    tint.color = 0;
-    scale_x = 1.0f;
-    scale_y = 1.0f;
-    emit_count = 0.0f;
-    emit_phase = 0;
-    emit_rate = 1.0f;
-    emitter_entry = entry;
-    VecCopy(&position, pos);
-    emit_flags = 0;
-    owner_id = NO_ENTITY_ID;
-    direction.x = 0;
-    direction.y = 0;
-    direction.z = 0;
-    this->oneshot = oneshot;
-    this->delay = delay;
-    this->lifetime = lifetime;
-    age = 0;
-    if (use_self != 0) {
-        particle_parent = this;
-    } else if (emit_flags & 0x800) {
-        if (emit_flags & 0x4000) {
-            particle_parent = tl_clipout;
-        } else {
-            particle_parent = tl_07;
-        }
-    } else {
-        particle_parent = tl_07;
+TParticleCtrl *spawn_particle_effect(const Vec *pos, s32 id) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, &particle_global_entry_table[id], 1, 0, 0, 0);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 1, 0, 0, 0);
+    }
+    return 0;
+}
+
+TParticleCtrl *spawn_particle_effect_with_flags(const Vec *pos, s32 id, u16 flags) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, &particle_global_entry_table[id], 1, 0, 0, 0, flags);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 1, 0, 0, 0, flags);
+    }
+    return 0;
+}
+
+TParticleCtrl *spawn_continuous_particle_with_direction(const Vec *pos, Angle3 *dir, s32 id) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0x0, 0, 0, 0);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0x0, 0, 0, 0);
+    }
+    return 0;
+}
+
+TParticleCtrl *spawn_particle_effect_with_rotation(const Vec *pos, Angle3 *dir, s32 id, u16 flags) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, 0, 0, 0, flags);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0, 0, 0, 0, flags);
+    }
+    return 0;
+}
+
+TParticleCtrl *create_particle_controller_with_angles(Vec *pos, Angle3 *dir, s32 id, s32 use_self) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, 0, 0, use_self);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0, 0, 0, use_self);
+    }
+    return NULL;
+}
+
+TParticleCtrl *create_particle_controller_with_angles(const Vec *pos, Angle3 *dir, s32 id, s32 use_self, u16 flags) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, 0, 0, use_self, flags);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0, 0, 0, use_self, flags);
+    }
+    return NULL;
+}
+
+TParticleCtrl *create_particle_controller(const Vec *pos, s32 id, s32 use_self) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, &particle_global_entry_table[id], 0, 0, 0, use_self);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 0, 0, 0, use_self);
+    }
+    return NULL;
+}
+
+TParticleCtrl *spawn_directional_particle(const Vec *pos, Angle3 *dir, s32 id) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 1, 0, 0, 0);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 1, 0, 0, 0);
+    }
+    return 0;
+}
+
+TParticleCtrl *create_oneshot_particle_emitter(const Vec *pos, Angle3 *dir, s32 id, u16 flags) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 1, 0, 0, 0, flags);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 1, 0, 0, 0, flags);
+    }
+    return 0;
+}
+
+void TParticleCtrl::release(void *emitter) {
+    if (emitter != NULL) {
+        ((TParticleCtrl *)emitter)->queue_destruction();
     }
 }
 
-void TParticle::set_rotation(Angle3 *rotation) { copy_xyz(&rot_x, rotation); }
-
-void TParticle::attach_model(NJS_OBJECT *model, NJS_TEXLIST *texlist, NJS_MOTION *motion, s32 loop, f32 speed) {
-    this->model = model;
-    this->texlist = texlist;
-    this->motion = motion;
-    motion_speed = speed;
-    if (loop != 0) {
-        flags |= 0x400;
+TParticleCtrl *create_particle_controller_with_rotation(Vec *pos, Angle3 *dir, s32 id, s32 delay, s32 duration) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, delay, duration, 0);
     }
-    flags |= 0x200;
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0, delay, duration, 0);
+    }
+    return 0;
 }
 
-void TParticle::set_tint_color(NJS_ARGB *rgba) {
-    flags |= 0x100;
-    copy_argb(&tint, rgba);
+TParticleCtrl *create_timed_particle_emitter_with_angles(const Vec *pos, Angle3 *dir, s32 id, s32 delay, s32 duration, u16 flags) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, dir, &particle_global_entry_table[id], 0, delay, duration, 0, flags);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, dir, &particle_area_entry_table[idx], 0, delay, duration, 0, flags);
+    }
+    return 0;
 }
 
-void TParticle::set_draw_scale(f32 x, f32 y) {
-    scale_x = x;
-    scale_y = y;
+TParticleCtrl *create_timed_particle_emitter(const Vec *pos, s32 id, s32 delay, s32 duration) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, &particle_global_entry_table[id], 0, delay, duration, 0);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 0, delay, duration, 0);
+    }
+    return 0;
+}
+
+TParticleCtrl *create_timed_particle_emitter_with_flags(const Vec *pos, s32 id, s32 delay, s32 duration, u16 flags) {
+    if (particle_pool_limit > id) {
+        return new TParticleCtrl(pos, &particle_global_entry_table[id], 0, delay, duration, 0, flags);
+    }
+    if (particle_pool_limit + 0x40 > id) {
+        s32 idx = id - 0x200;
+        return new TParticleCtrl(pos, &particle_area_entry_table[idx], 0, delay, duration, 0, flags);
+    }
+    return 0;
+}
+
+NJS_TEXLIST *TParticleCtrl::get_instance() { return texture_list; }
+
+NJS_OBJECT *TParticleCtrl::get_particle_model(s32 model) {
+    if (model < 3) {
+        return get_bml_model(regular_bml_resource, model);
+    }
+    return 0;
 }

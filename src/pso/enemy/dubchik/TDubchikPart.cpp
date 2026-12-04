@@ -24,10 +24,6 @@
 // The model node of each of the three parts in the dubchik's model.
 static const s32 part_model_nodes[3] = {20, 43, 23};
 
-// Written last-to-first: the TU was compiled with deferred codegen, which emits the
-// functions (and the vtables, by key function) in reverse definition order.
-#pragma defer_codegen on
-
 TDubchikPart::TDubchikPart(s32 index, TObjEneDubchik *parent, NJS_TEXLIST *texlist, Vec *offset) : TObjCollidable(tl_06) {
     Vec v;
     Vec out;
@@ -68,6 +64,7 @@ TDubchikPart::~TDubchikPart() {
         thunder_effect = NULL;
     }
 }
+
 
 void TDubchikPart::run_task() {
     f32 t;

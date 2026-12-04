@@ -2,7 +2,6 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/object/base/EntityId.h"
-#pragma defer_codegen on
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
@@ -27,7 +26,6 @@
 #include "pso/object/base/TObjMotion.h"
 
 #include "pso/ui/keyboard/SystemBootInit.h"
-
 
 #include "pso/system/ControllerInputState.h"
 
@@ -57,9 +55,7 @@
 #include "pso/map/TSetManager.h"
 #include "ArrayCount.h"
 
-
 s32 area_random_seed;
-
 
 #define FIND_LIST_TAIL(q) \
     if (this->next == NULL && tail == NULL) { \
@@ -69,12 +65,8 @@ s32 area_random_seed;
         tail = q; \
     }
 
-
-#pragma push
-#pragma readonly_strings on
 const char *TObjEnemy_class_name = "TObjEnemy";
 const char *control_name = "TObjControl";
-#pragma pop
 
 void TObject::resume_update() { m_flags &= ~PAUSE_UPDATE; }
 
@@ -309,6 +301,7 @@ void TObjEneBeastBase::link_into_group_chain() {
 }
 
 #undef FIND_LIST_TAIL
+
 void TObjEneBeastBase::unlink_enemy_group_relations() {
     TObjEnemy *head_next_children;
     TObjEnemy *children;
@@ -472,6 +465,7 @@ void TObjEnemy::update_prev_position() {
         this->body_center.y = (f32) __fmadds(0.5f, stat_block->proportions, this->body_center.y);
     }
 }
+
 
 void TObjEnemy::award_enemy_experience(u16 client) {
     s32 val;

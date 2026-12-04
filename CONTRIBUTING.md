@@ -29,7 +29,14 @@ it: `orig/` and `build/` are ignored.
 2. Write the function as a member of its class, using the class's header in `include/` and the declarations of what
    it calls. If the class has no header yet, add one: fields, the virtual functions in slot order, the methods.
 3. Open the repository in objdiff, select the unit and compare. objdiff rebuilds the unit when you save.
-4. Keep the bodies in a unit in address order.
+4. Keep the bodies in the order the unit's flags need. A unit built with deferred code generation (`deferred` in its
+   `-inline` flags: the game code apart from TLobby.cpp, and some library units) generates its functions at the end
+   of the file, last defined first, so its source lists them from the highest address down; any other unit lists them
+   in address order. A game file that starts with `#pragma defer_codegen off` was compiled in source order (its code
+   or data order shows it): keep its bodies in address order and keep the pragma. Functions between a later
+   `#pragma defer_codegen on` and the next `off` are again written from the highest address down, and an `off`
+   between `#pragma push` and `#pragma pop` covers only the functions up to the `pop`. Run `configure.py` again after
+   changing a file's leading pragma, so objdiff lists the unit's functions in the right order.
 
 ## Checking a change
 
@@ -173,7 +180,8 @@ shows the counts before and after a pull request and lists the switches it adds 
 ## Rules
 
 - Nothing that matches or links today may stop matching or linking: `tools/check_pr.py` must pass.
-- One source file per unit, functions in address order, class declarations in `include/`.
+- One source file per unit, functions in the order step 4 of "Recovering a function" gives (game units from the
+  highest address down), class declarations in `include/`.
 - No assembly, anywhere. A function Nintendo or Metrowerks wrote in assembly keeps its C signature with the body
   `#include "orig_asm/<unit>/<function>.inc"`, and `tools/orig_asm.py` generates that body from the disc during the
   build. Never write assembly by hand; a function that can only be matched that way stays unmatched.

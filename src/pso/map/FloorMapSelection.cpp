@@ -13,9 +13,6 @@
 
 FloorMapSelection floor_map_registry[FLOOR_COUNT];
 
-
-
-
 // File names of the floor maps: the first three are the sky model extensions
 // TSceneSora::load_sky_resources passes to replace_file_extension, the rest
 // are the per-floor map name lists (pointed to by the tables in FloorWaveEvents.cpp).
@@ -306,93 +303,61 @@ int selected_episode;
 s32 pending_story_episode = EPISODE_NONE;
 // EPISODE_NONE until save_story_select saves one.
 int saved_story_episode = EPISODE_NONE;
-void restore_story_select() { selected_episode = saved_story_episode; }
 
-void save_story_select() { saved_story_episode = selected_episode; }
-
-s32 get_boss_warp_destination(void) {
-    BossWarpDestinationTable a = boss_warp_destination_table;
-    ChallengeBossWarpDestinationTable b = challenge_boss_warp_destination_table;
-    if (get_game_play_mode() == 1) {
-        return b.by_area[get_current_floor_area()];
-    }
-    s32 episode = get_episode();
-    s32 floor = get_current_floor();
-    return a.by_episode[episode][floor];
-}
-
-// The floor accessors from here on check only the upper bound: a negative floor indexes before floor_map_registry.
-s32 get_floor_area(s32 floor) {
-    FloorMapSelection buf;
-
-    if (get_floor_map_selection(floor, &buf) == 1) {
-        return buf.area;
-    }
-    return -1;
-}
-
-void set_floor_map_variant(s32 floor, s32 terrain) {
-    if (floor <= FLOOR_COUNT - 1) {
-        floor_map_registry[floor].terrain = terrain;
+void select_episode(s32 episode) {
+    selected_episode = episode;
+    switch (episode) {
+    case EPISODE_1:
+        init_episode1_floor_map_registry();
+        return;
+    case EPISODE_2:
+        init_episode2_floor_map_registry();
+        return;
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
-
-s32 get_floor_map_terrain(s32 floor) {
-    if (floor > FLOOR_COUNT - 1) {
-        return 0;
+s32 request_story_episode(s32 episode) {
+    if (pending_story_episode == EPISODE_NONE) {
+        pending_story_episode = episode;
+        return 1;
     }
-    return floor_map_registry[floor].terrain;
+    return 0;
 }
 
-s32 set_floor_map_selection(s32 floor, s32 area, s32 terrain, s32 entities) {
-    if (floor > FLOOR_COUNT - 1) {
-        return 0;
+void apply_pending_story_episode() {
+    if (pending_story_episode != EPISODE_NONE) {
+        select_episode(pending_story_episode);
+        pending_story_episode = EPISODE_NONE;
     }
-    floor_map_registry[floor].area = area;
-    floor_map_registry[floor].terrain = terrain;
-    floor_map_registry[floor].entities = entities;
-    return 1;
 }
-#pragma pop
 
-#pragma push
-#pragma opt_common_subs off
-
-s32 get_floor_map_selection(s32 floor, FloorMapSelection *selection) {
-    if (floor > FLOOR_COUNT - 1) {
-        return 0;
-    }
-    selection->area = floor_map_registry[floor].area;
-    selection->terrain = floor_map_registry[floor].terrain;
-    selection->entities = floor_map_registry[floor].entities;
-    return 1;
-}
-#pragma pop
-
-void copy_table_entries(u32 *src, u32 size) {
-    s32 n = size / (2 * sizeof(u32));
+void init_episode1_floor_map_registry(void) {
+    struct FloorAreaIds ids = episode1_floor_area_ids;
     s32 i;
-    if (n <= FLOOR_COUNT) {
-        switch (selected_episode) {
-        case EPISODE_2:
-            for (i = 0; i < n; i++, src += 2) {
-                floor_map_registry[i].terrain = src[0];
-                floor_map_registry[i].entities = src[1];
-            }
-            break;
-        case EPISODE_1:
-        default:
-            for (i = 0; i < n; i++, src += 2) {
-                floor_map_registry[i].terrain = src[0];
-                floor_map_registry[i].entities = src[1];
-            }
-            break;
-        }
+    memset(floor_map_registry, 0, sizeof(floor_map_registry));
+    for (i = 0; i < FLOOR_COUNT; i++) {
+        floor_map_registry[i].area = -1;
+    }
+    for (i = 0; i < FLOOR_COUNT; i++) {
+        floor_map_registry[i].area = ids.by_floor[i];
     }
 }
+
+#pragma push
+#pragma opt_common_subs off
+
+void init_episode2_floor_map_registry(void) {
+    struct FloorAreaIds ids = episode2_floor_area_ids;
+    s32 i;
+    memset(floor_map_registry, 0, sizeof(floor_map_registry));
+    for (i = 0; i < FLOOR_COUNT; i++) {
+        floor_map_registry[i].area = -1;
+    }
+    for (i = 0; i < FLOOR_COUNT; i++) {
+        floor_map_registry[i].area = ids.by_floor[i];
+    }
+}
+#pragma pop
 
 void randomize_adventure_maps(void) {
   FloorMapSelection *map;
@@ -432,56 +397,90 @@ void randomize_adventure_maps(void) {
   while (i < FLOOR_COUNT);
 }
 
+void copy_table_entries(u32 *src, u32 size) {
+    s32 n = size / (2 * sizeof(u32));
+    s32 i;
+    if (n <= FLOOR_COUNT) {
+        switch (selected_episode) {
+        case EPISODE_2:
+            for (i = 0; i < n; i++, src += 2) {
+                floor_map_registry[i].terrain = src[0];
+                floor_map_registry[i].entities = src[1];
+            }
+            break;
+        case EPISODE_1:
+        default:
+            for (i = 0; i < n; i++, src += 2) {
+                floor_map_registry[i].terrain = src[0];
+                floor_map_registry[i].entities = src[1];
+            }
+            break;
+        }
+    }
+}
+
+// The floor accessors from here to get_floor_area check only the upper bound: a negative floor indexes before
+// floor_map_registry.
 #pragma push
 #pragma opt_common_subs off
-void init_episode2_floor_map_registry(void) {
-    struct FloorAreaIds ids = episode2_floor_area_ids;
-    s32 i;
-    memset(floor_map_registry, 0, sizeof(floor_map_registry));
-    for (i = 0; i < FLOOR_COUNT; i++) {
-        floor_map_registry[i].area = -1;
+
+s32 get_floor_map_selection(s32 floor, FloorMapSelection *selection) {
+    if (floor > FLOOR_COUNT - 1) {
+        return 0;
     }
-    for (i = 0; i < FLOOR_COUNT; i++) {
-        floor_map_registry[i].area = ids.by_floor[i];
-    }
+    selection->area = floor_map_registry[floor].area;
+    selection->terrain = floor_map_registry[floor].terrain;
+    selection->entities = floor_map_registry[floor].entities;
+    return 1;
 }
 #pragma pop
 
-void init_episode1_floor_map_registry(void) {
-    struct FloorAreaIds ids = episode1_floor_area_ids;
-    s32 i;
-    memset(floor_map_registry, 0, sizeof(floor_map_registry));
-    for (i = 0; i < FLOOR_COUNT; i++) {
-        floor_map_registry[i].area = -1;
+#pragma push
+#pragma opt_common_subs off
+
+s32 set_floor_map_selection(s32 floor, s32 area, s32 terrain, s32 entities) {
+    if (floor > FLOOR_COUNT - 1) {
+        return 0;
     }
-    for (i = 0; i < FLOOR_COUNT; i++) {
-        floor_map_registry[i].area = ids.by_floor[i];
+    floor_map_registry[floor].area = area;
+    floor_map_registry[floor].terrain = terrain;
+    floor_map_registry[floor].entities = entities;
+    return 1;
+}
+
+s32 get_floor_map_terrain(s32 floor) {
+    if (floor > FLOOR_COUNT - 1) {
+        return 0;
+    }
+    return floor_map_registry[floor].terrain;
+}
+#pragma pop
+
+void set_floor_map_variant(s32 floor, s32 terrain) {
+    if (floor <= FLOOR_COUNT - 1) {
+        floor_map_registry[floor].terrain = terrain;
     }
 }
 
-void apply_pending_story_episode() {
-    if (pending_story_episode != EPISODE_NONE) {
-        select_episode(pending_story_episode);
-        pending_story_episode = EPISODE_NONE;
+s32 get_floor_area(s32 floor) {
+    FloorMapSelection buf;
+
+    if (get_floor_map_selection(floor, &buf) == 1) {
+        return buf.area;
     }
+    return -1;
 }
 
-s32 request_story_episode(s32 episode) {
-    if (pending_story_episode == EPISODE_NONE) {
-        pending_story_episode = episode;
-        return 1;
+s32 get_boss_warp_destination(void) {
+    BossWarpDestinationTable a = boss_warp_destination_table;
+    ChallengeBossWarpDestinationTable b = challenge_boss_warp_destination_table;
+    if (get_game_play_mode() == 1) {
+        return b.by_area[get_current_floor_area()];
     }
-    return 0;
+    s32 episode = get_episode();
+    s32 floor = get_current_floor();
+    return a.by_episode[episode][floor];
 }
 
-void select_episode(s32 episode) {
-    selected_episode = episode;
-    switch (episode) {
-    case EPISODE_1:
-        init_episode1_floor_map_registry();
-        return;
-    case EPISODE_2:
-        init_episode2_floor_map_registry();
-        return;
-    }
-}
+void save_story_select() { saved_story_episode = selected_episode; }
+void restore_story_select() { selected_episode = saved_story_episode; }

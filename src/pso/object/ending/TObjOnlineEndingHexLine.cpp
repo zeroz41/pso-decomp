@@ -38,8 +38,6 @@ EndingHexPoint online_ending_hex_direction_table[18] = {
     { 0, 0 }, { 0, 0 }, { 0, 0 },
 };
 
-// Built with -inline off,deferred: functions are emitted last to first, so they are written in reverse.
-
 void reset_hex_line_params(void) {
     TObjOnlineEndingHexMove::copy_move_params(&TObjOnlineEndingHexLine::hex_line_params,
         TObjOnlineEndingHexMove::copy_move_params(&online_ending_hex_line_param, &online_ending_hex_line_defaults));

@@ -12,6 +12,16 @@
 #include <ginja/AngleLookup.h>
 #include <ginja/MatrixStack.h>
 
+const char *quad_sprite_scl_col_rot_class_name = "TQuadSpriteSclColRot";
+
+TQuadSpriteSclColRot::TQuadSpriteSclColRot(TObject *parent, ParticleDefinition *sprite_definition)
+    : TQuadSprite(parent, sprite_definition) {
+    m_name = quad_sprite_scl_col_rot_class_name;
+}
+
+TQuadSpriteSclColRot::~TQuadSpriteSclColRot() {
+}
+
 void TQuadSpriteSclColRot::render() {
     RotatedQuadSpriteRect q;
     Vec out;
@@ -119,14 +129,4 @@ void TQuadSpriteSclColRot::render() {
     end_effect_render();
     quad_sprite_reset_entries();
     set_default_alpha_blend();
-}
-
-TQuadSpriteSclColRot::~TQuadSpriteSclColRot() {
-}
-
-const char *quad_sprite_scl_col_rot_class_name = "TQuadSpriteSclColRot";
-
-TQuadSpriteSclColRot::TQuadSpriteSclColRot(TObject *parent, ParticleDefinition *sprite_definition)
-    : TQuadSprite(parent, sprite_definition) {
-    m_name = quad_sprite_scl_col_rot_class_name;
 }

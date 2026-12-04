@@ -58,8 +58,6 @@ BmlResourceDescriptor tombstone_resource_descriptor = {
 };
 extern "C" {
 const char *tombstone_class_name = "TObjTombstone";
-}
-extern "C" {
 TObjTombstoneDropRates tombstone_base_matrix = { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f } };
 // Six template items: data 03 00 00/01/02 and 03 01 00/01/02 (inferred:
 // Monomate, Dimate, Trimate, Monofluid, Difluid, Trifluid), id 0xFFFFFFFF.
@@ -79,8 +77,6 @@ s32 tombstone_first_run_flag;
 Vec tombstone_position_table[4];
 }
 
-// The unit is compiled -inline off,deferred, which emits functions last-defined
-// first: they are written here from the last back to the first.
 s32 TCameraCtrl::get_viewport_x() { return TCameraCtrl::viewport_x; }
 
 s32 TCameraCtrl::get_viewport_y() { return TCameraCtrl::viewport_y; }

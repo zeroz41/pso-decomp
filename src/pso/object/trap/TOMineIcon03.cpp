@@ -14,26 +14,10 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 
-
 const char *mine_icon03_name = "TOMineIcon03";
 
-void TOMineIcon03::vfunc_84() {  }
-
-void TOMineIcon03::spawn_blast_particle() {
-    spawn_particle_effect(&body_center, 141);
-    spawn_particle_effect(&body_center, 141);
-}
-
-void *TOMineIcon03::create(ObjectSetData *set_data) {
-    return new TOMineIcon03(tl_05, set_data);
-}
-
-TOMineIcon03::~TOMineIcon03() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
 #pragma fp_contract on
+
 TOMineIcon03::TOMineIcon03(TObject *parent, ObjectSetData *set_data) : TOMine(parent) {
     m_name = mine_icon03_name;
     apply_object_set_data(set_data);
@@ -70,3 +54,19 @@ TOMineIcon03::TOMineIcon03(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     register_object_by_id();
 }
 #pragma fp_contract reset
+
+TOMineIcon03::~TOMineIcon03() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void *TOMineIcon03::create(ObjectSetData *set_data) {
+    return new TOMineIcon03(tl_05, set_data);
+}
+
+void TOMineIcon03::spawn_blast_particle() {
+    spawn_particle_effect(&body_center, 141);
+    spawn_particle_effect(&body_center, 141);
+}
+
+void TOMineIcon03::vfunc_84() {  }

@@ -9,25 +9,21 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/NinjaTypes.h"
 
-#pragma readonly_strings on
-
-
 const char *TObjBoss5PillarCtrl::name = "TObjBoss5PillarCtrl";
 
-
-void TObjBoss5PillarCtrl::render() {  }
-void TObjBoss5PillarCtrl::run_task() {  }
-TObjBoss5PillarCtrl::~TObjBoss5PillarCtrl() {
-    s32 i;
-    for (i = this->count - 1; i >= 0; i--) {
-        if (this->pillars[i] != NULL) {
-            this->pillars[i]->queue_destruction();
-            this->pillars[i] = NULL;
-        }
+void TObjBoss5Pillar::play_sound_once() {
+    if (this->state == 0) {
+        play_sound_effect(0x4003A819, 0, 0, 0);
+        this->state = 1;
     }
-    delete[] this->pillars;
 }
+void TObjBoss5PillarCtrl::forward_pillar_2B710() { pillar_forward_stub(); }
 
+void TObjBoss5PillarCtrl::update_pillar() { pillar_update_stub(); }
+
+TObjBoss5PillarCtrl *TObjBoss5PillarCtrl::create(TObject *parent) {
+    return new TObjBoss5PillarCtrl(parent);
+}
 
 TObjBoss5PillarCtrl::TObjBoss5PillarCtrl(TObject *parent) : TObject(parent) {
     NJS_OBJECT *node;
@@ -51,16 +47,16 @@ TObjBoss5PillarCtrl::TObjBoss5PillarCtrl(TObject *parent) : TObject(parent) {
     }
 }
 
-TObjBoss5PillarCtrl *TObjBoss5PillarCtrl::create(TObject *parent) {
-    return new TObjBoss5PillarCtrl(parent);
-}
-
-void TObjBoss5PillarCtrl::update_pillar() { pillar_update_stub(); }
-void TObjBoss5PillarCtrl::forward_pillar_2B710() { pillar_forward_stub(); }
-void TObjBoss5Pillar::play_sound_once() {
-    if (this->state == 0) {
-        play_sound_effect(0x4003A819, 0, 0, 0);
-        this->state = 1;
+TObjBoss5PillarCtrl::~TObjBoss5PillarCtrl() {
+    s32 i;
+    for (i = this->count - 1; i >= 0; i--) {
+        if (this->pillars[i] != NULL) {
+            this->pillars[i]->queue_destruction();
+            this->pillars[i] = NULL;
+        }
     }
+    delete[] this->pillars;
 }
+void TObjBoss5PillarCtrl::run_task() {  }
 
+void TObjBoss5PillarCtrl::render() {  }

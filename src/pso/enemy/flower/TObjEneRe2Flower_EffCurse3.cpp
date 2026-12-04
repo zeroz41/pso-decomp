@@ -22,11 +22,50 @@
 #include "pso/render/GinjaTexture.h"
 #include "pso/render/psoLoadTexture.h"
 
-
 void * player_render_texture_buffer;
 
 extern const char re2_flower_eff_curse3_class_name_string[28] = "TObjEneRe2Flower_EffCurse3";
 const char *TObjEneRe2Flower_EffCurse3::class_name = re2_flower_eff_curse3_class_name_string;
+
+GinjaTextureInput player_render_target;
+NJS_TEXNAME player_render_texture_name;
+__declspec(section ".data") NJS_TEXLIST player_render_texlist;
+
+void create_render_texture() {
+    set_render_rect(&player_render_target, player_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);
+    set_texture_name(&player_render_texture_name, &player_render_target, 0x18696, 0x40800000);
+    player_render_texlist.textures = &player_render_texture_name;
+    player_render_texlist.nbTexture = 1;
+    psoLoadTexture(&player_render_texlist);
+}
+
+void free_curse_resources(void) {
+    NJS_TEXLIST *texlist = &player_render_texlist;
+    if (texlist != NULL) {
+        release_texture_list(texlist);
+    }
+    if (player_render_texture_buffer != 0) {
+        ::operator delete[](player_render_texture_buffer);
+        player_render_texture_buffer = 0;
+    }
+}
+
+TObjEneRe2Flower_EffCurse3::TObjEneRe2Flower_EffCurse3(TObject *parent, TObjBase *target) : TObject(parent) {
+    m_name = TObjEneRe2Flower_EffCurse3::class_name;
+    timer = 0;
+    this->target = target;
+    if (this->target->is_alive()) {
+        effect = spawn_continuous_particle_effect_with_flags(&this->target->position, 222, 0x40);
+    }
+}
+
+TObjEneRe2Flower_EffCurse3::~TObjEneRe2Flower_EffCurse3() {
+    if (effect != NULL) {
+        effect->queue_destruction();
+        effect = NULL;
+    }
+}
+
 void TObjEneRe2Flower_EffCurse3::run_task() {
     Vec a;
     Vec b;
@@ -46,43 +85,4 @@ void TObjEneRe2Flower_EffCurse3::run_task() {
         a.z = __fmadds(20.0f, b.z, a.z);
         effect->set_position(&a);
     }
-}
-
-TObjEneRe2Flower_EffCurse3::~TObjEneRe2Flower_EffCurse3() {
-    if (effect != NULL) {
-        effect->queue_destruction();
-        effect = NULL;
-    }
-}
-
-TObjEneRe2Flower_EffCurse3::TObjEneRe2Flower_EffCurse3(TObject *parent, TObjBase *target) : TObject(parent) {
-    m_name = TObjEneRe2Flower_EffCurse3::class_name;
-    timer = 0;
-    this->target = target;
-    if (this->target->is_alive()) {
-        effect = spawn_continuous_particle_effect_with_flags(&this->target->position, 222, 0x40);
-    }
-}
-
-GinjaTextureInput player_render_target;
-NJS_TEXNAME player_render_texture_name;
-__declspec(section ".data") NJS_TEXLIST player_render_texlist;
-
-void free_curse_resources(void) {
-    NJS_TEXLIST *texlist = &player_render_texlist;
-    if (texlist != NULL) {
-        release_texture_list(texlist);
-    }
-    if (player_render_texture_buffer != 0) {
-        ::operator delete[](player_render_texture_buffer);
-        player_render_texture_buffer = 0;
-    }
-}
-
-void create_render_texture() {
-    set_render_rect(&player_render_target, player_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);
-    set_texture_name(&player_render_texture_name, &player_render_target, 0x18696, 0x40800000);
-    player_render_texlist.textures = &player_render_texture_name;
-    player_render_texlist.nbTexture = 1;
-    psoLoadTexture(&player_render_texlist);
 }

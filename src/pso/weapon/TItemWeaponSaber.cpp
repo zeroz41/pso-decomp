@@ -4,13 +4,12 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
-void TItemWeaponSaber::update_weapon() {
-    if (get_item_index() == 5) {
-        refresh_owner_stats();
+TItem *TItemWeaponSaber::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSaber(tl_05, item);
     }
+    return NULL;
 }
-
-TItemWeaponSaber::~TItemWeaponSaber() {}
 
 TItemWeaponSaber::TItemWeaponSaber(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     if (item[2] >= 5U) {
@@ -18,9 +17,10 @@ TItemWeaponSaber::TItemWeaponSaber(TObject *parent, u8 *item) : TItemWeapon(pare
     }
 }
 
-TItem *TItemWeaponSaber::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSaber(tl_05, item);
+TItemWeaponSaber::~TItemWeaponSaber() {}
+
+void TItemWeaponSaber::update_weapon() {
+    if (get_item_index() == 5) {
+        refresh_owner_stats();
     }
-    return NULL;
 }

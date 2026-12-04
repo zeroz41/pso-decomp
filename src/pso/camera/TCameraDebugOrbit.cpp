@@ -3,9 +3,12 @@
 #include <ginja/AngleLookup.h>
 #include "pso/system/ControllerInputState.h"
 
-TCameraController *TCameraDebugOrbit::create() {
-    return new TCameraDebugOrbit();
+TCameraDebugOrbit::TCameraDebugOrbit() {
+    distance = 10.0f;
+    flags = 0;
 }
+
+TCameraDebugOrbit::~TCameraDebugOrbit() {}
 
 void TCameraDebugOrbit::run_task() {
     ControllerInputContext *pad = &controller_input_state.controllers[1];
@@ -32,9 +35,6 @@ void TCameraDebugOrbit::run_task() {
     position.z = __fmadds(radius, cos_table_lookup(yaw), target.z);
 }
 
-TCameraDebugOrbit::~TCameraDebugOrbit() {}
-
-TCameraDebugOrbit::TCameraDebugOrbit() {
-    distance = 10.0f;
-    flags = 0;
+TCameraController *TCameraDebugOrbit::create() {
+    return new TCameraDebugOrbit();
 }

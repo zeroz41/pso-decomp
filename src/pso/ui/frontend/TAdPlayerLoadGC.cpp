@@ -1,5 +1,3 @@
-// Built with -inline off,deferred: the functions are generated in reverse source order, so
-// they are defined here from the last one in .text to the first.
 #include "pso/system/save/CardSaveFile.h"
 #include "pso/system/save/CardFileInfo.h"
 #include "pso/system/task/TObject.h"

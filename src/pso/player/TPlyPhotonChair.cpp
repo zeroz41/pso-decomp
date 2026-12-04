@@ -25,7 +25,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/ChaoNpcSpawn.h"
 
-
 extern const char *bm_ply_photon_chair_model_names[3];
 extern const char *bm_ply_photon_chair_motion_names[3];
 extern BmlResourceDescriptor photon_chair_resource_descriptor;
@@ -47,7 +46,118 @@ const NJS_ARGB section_id_color_table[10] = {
     { 1.0f, 1.0f, 1.0f, 1.0f },
 };
 
+void TPlyPhotonChair::free_instance() {
+    if (chao_npc_instance_handle != NULL) {
+        delete chao_npc_instance_handle;
+        chao_npc_instance_handle = NULL;
+    }
+}
+
+void TDrawableModel::reset() { model = NULL; }
+
+TDrawableModel::TDrawableModel() {
+    reset();
+}
+
+void TMotionModel::reset() {
+    motion = NULL;
+    frame = 0.0f;
+    frame_count = 0.0f;
+    speed = 0.0f;
+    state = 0;
+}
+
+TMotionModel::TMotionModel() {
+    reset();
+}
+void TDrawableModel::set_model(NJS_OBJECT *model) { this->model = model; }
+
+void TMotionModel::set_motion(NJS_MOTION *motion) { this->motion = motion; }
+
+void TMotionModel::set_frame_count_from_motion() {
+    if (motion != NULL) {
+        frame_count = motion->nbFrame;
+    }
+}
+void TMotionModel::play_to_end() { state = 2; }
+void TMotionModel::set_speed(f32 speed) { this->speed = speed; }
+void MarkerColor::get_color(NJS_ARGB *out) { copy_argb(out, &color); }
+void TPlyPhotonChair::set_owner_id(s32 owner_id) { this->owner_id = owner_id; }
+u16 TPlyPhotonChair::get_owner_id() { return owner_id; }
+
+int TPlyPhotonChair::is_owner_seated() { return owner_dismounted == 0; }
+
+TPlyPhotonChair::TPlyPhotonChair(s32 owner_id, TObject *parent) : TObjBase(parent) {
+    TObjPlayer *player;
+    m_name = class_name;
+    set_owner_id(owner_id);
+    pad_92 = 0;
+    owner_dismounted = 0;
+    player = get_player_by_client_id((u16)owner_id);
+    if (player == NULL) {
+        queue_destruction();
+        return;
+    }
+    marker.set_color(const_cast<NJS_ARGB *>(&section_id_color_table[(s32)player->get_section_id()]));
+    texlist = get_bml_texlist(shared_model_resource, 1);
+    lobby_seat.set_model(get_bml_model(shared_model_resource, 1));
+    lobby_seat.set_motion(reinterpret_cast<NJS_MOTION *>(get_bml_motion(shared_model_resource, 1)));
+    lobby_seat.set_frame_count_from_motion();
+    lobby_seat.set_speed(1.0f);
+    lobby_seat.play_to_end();
+    meka_seat.set_model(get_bml_model(shared_model_resource, 0));
+    meka_seat.set_motion(reinterpret_cast<NJS_MOTION *>(get_bml_motion(shared_model_resource, 0)));
+    meka_seat.set_frame_count_from_motion();
+    meka_seat.set_speed(1.0f);
+    meka_seat.play_to_end();
+}
+TPlyPhotonChair::~TPlyPhotonChair() {}
+
 extern "C" {
+
+s32 TPlyPhotonChair::load_resources() {
+    BmlResource *resource = new BmlResource(5, &photon_chair_resource_descriptor, 0, 0, NULL);
+    shared_model_resource = resource;
+    if (resource == NULL) {
+        return 0;
+    }
+    return 1;
+}
+
+void TPlyPhotonChair::free_static_model() {
+    if (shared_model_resource != NULL) {
+        delete shared_model_resource;
+        shared_model_resource = NULL;
+    }
+}
+
+void TPlyPhotonChair::run_task() {
+    TObjPlayer *player;
+    if ((player = get_player_by_client_id(get_owner_id())) == NULL) {
+        queue_destruction();
+        return;
+    }
+    if (owner_dismounted == 0 && !player->is_mounted()) {
+        owner_dismounted = 1;
+        lobby_seat.play_to_end();
+        lobby_seat.set_speed(2.0f);
+        meka_seat.play_to_end();
+        meka_seat.set_speed(2.0f);
+    }
+    switch ((s32)owner_dismounted) {
+    case 0:
+        lobby_seat.play_forward();
+        meka_seat.play_forward();
+        return;
+    case 1:
+        lobby_seat.play_backward();
+        meka_seat.play_backward();
+        if (lobby_seat.get_frame() <= 0.0f) {
+            queue_destruction();
+        }
+        return;
+    }
+}
 
 void TPlyPhotonChair::render() {
     Vec node_pos;
@@ -87,119 +197,6 @@ void TPlyPhotonChair::render() {
     }
 }
 
-void TPlyPhotonChair::run_task() {
-    TObjPlayer *player;
-    if ((player = get_player_by_client_id(get_owner_id())) == NULL) {
-        queue_destruction();
-        return;
-    }
-    if (owner_dismounted == 0 && !player->is_mounted()) {
-        owner_dismounted = 1;
-        lobby_seat.play_to_end();
-        lobby_seat.set_speed(2.0f);
-        meka_seat.play_to_end();
-        meka_seat.set_speed(2.0f);
-    }
-    switch ((s32)owner_dismounted) {
-    case 0:
-        lobby_seat.play_forward();
-        meka_seat.play_forward();
-        return;
-    case 1:
-        lobby_seat.play_backward();
-        meka_seat.play_backward();
-        if (lobby_seat.get_frame() <= 0.0f) {
-            queue_destruction();
-        }
-        return;
-    }
 }
-
-void TPlyPhotonChair::free_static_model() {
-    if (shared_model_resource != NULL) {
-        delete shared_model_resource;
-        shared_model_resource = NULL;
-    }
-}
-
-s32 TPlyPhotonChair::load_resources() {
-    BmlResource *resource = new BmlResource(5, &photon_chair_resource_descriptor, 0, 0, NULL);
-    shared_model_resource = resource;
-    if (resource == NULL) {
-        return 0;
-    }
-    return 1;
-}
-
-}
-TPlyPhotonChair::~TPlyPhotonChair() {}
-
-TPlyPhotonChair::TPlyPhotonChair(s32 owner_id, TObject *parent) : TObjBase(parent) {
-    TObjPlayer *player;
-    m_name = class_name;
-    set_owner_id(owner_id);
-    pad_92 = 0;
-    owner_dismounted = 0;
-    player = get_player_by_client_id((u16)owner_id);
-    if (player == NULL) {
-        queue_destruction();
-        return;
-    }
-    marker.set_color(const_cast<NJS_ARGB *>(&section_id_color_table[(s32)player->get_section_id()]));
-    texlist = get_bml_texlist(shared_model_resource, 1);
-    lobby_seat.set_model(get_bml_model(shared_model_resource, 1));
-    lobby_seat.set_motion(reinterpret_cast<NJS_MOTION *>(get_bml_motion(shared_model_resource, 1)));
-    lobby_seat.set_frame_count_from_motion();
-    lobby_seat.set_speed(1.0f);
-    lobby_seat.play_to_end();
-    meka_seat.set_model(get_bml_model(shared_model_resource, 0));
-    meka_seat.set_motion(reinterpret_cast<NJS_MOTION *>(get_bml_motion(shared_model_resource, 0)));
-    meka_seat.set_frame_count_from_motion();
-    meka_seat.set_speed(1.0f);
-    meka_seat.play_to_end();
-}
-
-int TPlyPhotonChair::is_owner_seated() { return owner_dismounted == 0; }
-u16 TPlyPhotonChair::get_owner_id() { return owner_id; }
-void TPlyPhotonChair::set_owner_id(s32 owner_id) { this->owner_id = owner_id; }
-void MarkerColor::get_color(NJS_ARGB *out) { copy_argb(out, &color); }
-void TMotionModel::set_speed(f32 speed) { this->speed = speed; }
-void TMotionModel::play_to_end() { state = 2; }
-
-void TMotionModel::set_frame_count_from_motion() {
-    if (motion != NULL) {
-        frame_count = motion->nbFrame;
-    }
-}
-
-void TMotionModel::set_motion(NJS_MOTION *motion) { this->motion = motion; }
-void TDrawableModel::set_model(NJS_OBJECT *model) { this->model = model; }
-
-TMotionModel::TMotionModel() {
-    reset();
-}
-
-void TMotionModel::reset() {
-    motion = NULL;
-    frame = 0.0f;
-    frame_count = 0.0f;
-    speed = 0.0f;
-    state = 0;
-}
-
-TDrawableModel::TDrawableModel() {
-    reset();
-}
-
-void TDrawableModel::reset() { model = NULL; }
-
-
-void TPlyPhotonChair::free_instance() {
-    if (chao_npc_instance_handle != NULL) {
-        delete chao_npc_instance_handle;
-        chao_npc_instance_handle = NULL;
-    }
-}
-
 
 BmlResource *TPlyPhotonChair::shared_model_resource;

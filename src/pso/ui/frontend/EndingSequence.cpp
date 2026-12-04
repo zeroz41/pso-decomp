@@ -26,8 +26,6 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "AngleUnits.h"
 
-// Built with -inline off,deferred: functions are written last to first.
-
 s32 ending_sequence_active;
 s32 ending_movie_active_flag;
 

@@ -12,9 +12,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/object/lobby/TLobbyEventTheme.h"
 
-#pragma readonly_strings on
-
-
 // Defined (returning u8) in the lobby-event module; the original callers test
 // the full register.
 
@@ -24,20 +21,34 @@ BmlResourceDescriptor bm_obj_lobby_rainbow_resource_descriptor = { "bm_obj_lobby
 const char *obj_rainbow_lobby_class_name = "TObjRainbowLobby";
 BmlResource *TObjRainbowLobby::shared_model_resource;
 
-void TObjRainbowLobby::render() {
-    if (state != 0) {
-        begin_effect_render();
-        set_texture_list(texlist);
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_y(NULL, rotation.y);
-        if (state != 3) {
-            scale_matrix(NULL, scale, 1.0f, scale);
-        }
-        draw_ginja_object(model);
-        pop_matrix();
-        end_effect_render();
+TObjRainbowLobby::TObjRainbowLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = obj_rainbow_lobby_class_name;
+    apply_object_set_data(set_data);
+    if (is_lobby_event_active()) {
+        state = 0;
+    } else {
+        state = 3;
     }
+    scale = 1.0f;
+    model = shared_model_resource->models->model;
+    texlist = shared_model_resource->models->texlist;
+}
+
+TObjRainbowLobby::~TObjRainbowLobby() {}
+
+void TObjRainbowLobby::load_resources() {
+    shared_model_resource = new BmlResource(1, &bm_obj_lobby_rainbow_resource_descriptor, 0, 0, NULL);
+}
+
+void TObjRainbowLobby::free_resources() {
+    if (shared_model_resource != NULL) {
+        delete (BmlResource *)shared_model_resource;
+        shared_model_resource = NULL;
+    }
+}
+
+void *TObjRainbowLobby::create(ObjectSetData *set_data) {
+    return new TObjRainbowLobby(tl_05, set_data);
 }
 
 void TObjRainbowLobby::run_task() {
@@ -70,32 +81,18 @@ void TObjRainbowLobby::run_task() {
     }
 }
 
-void *TObjRainbowLobby::create(ObjectSetData *set_data) {
-    return new TObjRainbowLobby(tl_05, set_data);
-}
-
-void TObjRainbowLobby::free_resources() {
-    if (shared_model_resource != NULL) {
-        delete (BmlResource *)shared_model_resource;
-        shared_model_resource = NULL;
+void TObjRainbowLobby::render() {
+    if (state != 0) {
+        begin_effect_render();
+        set_texture_list(texlist);
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_y(NULL, rotation.y);
+        if (state != 3) {
+            scale_matrix(NULL, scale, 1.0f, scale);
+        }
+        draw_ginja_object(model);
+        pop_matrix();
+        end_effect_render();
     }
-}
-
-void TObjRainbowLobby::load_resources() {
-    shared_model_resource = new BmlResource(1, &bm_obj_lobby_rainbow_resource_descriptor, 0, 0, NULL);
-}
-
-TObjRainbowLobby::~TObjRainbowLobby() {}
-
-TObjRainbowLobby::TObjRainbowLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = obj_rainbow_lobby_class_name;
-    apply_object_set_data(set_data);
-    if (is_lobby_event_active()) {
-        state = 0;
-    } else {
-        state = 3;
-    }
-    scale = 1.0f;
-    model = shared_model_resource->models->model;
-    texlist = shared_model_resource->models->texlist;
 }

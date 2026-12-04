@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "types.h"
 #include "pso/boss/olgaflow/TBoss6Type1Actions.h"
 #include "pso/system/vector.h"
@@ -60,400 +59,239 @@ static const Vec cenbtm_down_pos = {0.0f, -180.0f, 0.0f};
 static Vec tkof_centop_low_pos = {0.0f, 114.0f, 0.0f};
 static Vec tkof_centop_high_pos = {0.0f, 264.0f, 0.0f};
 
-void TBoss6Type1::idle_waitnext() {
-    if (actorFlags & 0x800) {
-        send_flow_action_if_idle(this, 40);
-        return;
-    }
-    send_flow_action_if_idle(this, 1);
-}
-
-void TBoss6Type1::update_attack_countdown() {
-    s32 motion_frame;
-    s32 attack_frame;
-
-    interpolate_pos_to_target(action_timer, action_duration);
-    ease_toward_target(action_timer, action_duration);
-    motion_frame = action_duration - 2;
-    attack_frame = motion_frame - 10;
-    if (action_timer == motion_frame) {
-        set_motion_set(6);
-    } else if (action_timer == attack_frame) {
-        is_upside_down = 1;
-    }
-    if (--action_timer < 0) {
-        latch_hp();
-        target_mode = 0;
-        set_action_state(1);
-    }
-}
-
-void TBoss6Type1::init_charge_attack() {
-    action_duration = 60;
-    action_timer = 60;
-    play_sound_effect(0x4003A811, &position, 0, 1);
-    release_effect_slot(0);
-    release_effect_slot(1);
-}
-
-void TBoss6Type1::update_countdown_state() {
-    if ((s32)action_timer == (s32)((f32)action_duration - 30.0f)) {
-        release_effect_slot(3);
-    }
-    if (--action_timer < 0) {
-        set_action_state(39);
-    }
-}
-
-void TBoss6Type1::update_if_ready() {
-    if (((s32)action_timer == 0) || (is_timer_expired() != 0)) {
-        send_ret_rnd();
-    }
-}
-
-void TBoss6Type1::act_put_mine() {
-    action_duration = 555;
-    action_timer = 555;
-    spawn_mines();
-    release_effect_slot(0);
-    release_effect_slot(1);
-    spawn_effect_slot(3);
-}
-
-void TBoss6Type1::update_countdown() {
-    interpolate_pos_to_target(action_timer, action_duration);
-    if (--action_timer < 0) {
-        set_action_state(39);
-    }
-}
-
-void TBoss6Type1::update_state() {
-    if ((s32)action_timer == 0) {
-        if (is_normal_difficulty()) {
-            send_ret_rnd();
-            return;
-        }
-        if (has_enough_free_child_ids()) {
-            send_flow_action_if_idle(this, 37);
-            return;
-        }
-        send_ret_rnd();
-    }
-}
-
-void TBoss6Type1::reset_effects() {
-    action_duration = 30;
-    action_timer = 30;
-    VecCopy(&target_position.v, &cenbtm_pos);
-    release_effect_slot(0);
-    release_effect_slot(1);
-}
-
-void TBoss6Type1::update_cenbtm_d() {
-    interpolate_pos_to_target(action_timer, action_duration);
-    if (--action_timer < 0) {
-        set_action_state(20 - (random_factor & 1));
-    }
-}
-
-void TBoss6Type1::act_cenbtm_d() {
-    action_duration = 30;
-    action_timer = 30;
-    VecCopy(&target_position.v, &cenbtm_down_pos);
-    release_effect_slot(0);
-    release_effect_slot(1);
-}
-
-void TBoss6Type1::update_attack_timer() {
-    s32 motion_frame;
-    s32 attack_frame;
-
-    interpolate_pos_to_target(action_timer, action_duration);
-    ease_toward_target(action_timer, action_duration);
-    motion_frame = action_duration - 2;
-    attack_frame = motion_frame - 10;
-    if (action_timer == motion_frame) {
-        set_motion_set(6);
-    } else if (action_timer == attack_frame) {
-        is_upside_down = 0;
-    }
-    if (--action_timer < 0) {
-        set_action_state(35);
-    }
-}
-
-void TBoss6Type1::init_work() {
-    action_duration = 60;
-    action_timer = 60;
-    VecCopy(&target_position.v, &cenbtm_pos);
-    play_sound_effect(0x39403, &node_points[1], 0, 1);
-    play_sound_effect(0x4003A811, &position, 0, 1);
-    release_effect_slot(0);
-    spawn_effect_slot(1);
-}
-
-void TBoss6Type1::tick_attack_sequence() {
-    interpolate_pos_to_target(action_timer, action_duration);
-    if (action_timer == 35) {
-        set_motion_set(6);
-    } else if (action_timer == 25) {
-        is_upside_down = 1;
-    }
-    if (--action_timer < 0) {
-        latch_hp();
-        target_mode = 0;
-        set_action_state(1);
-    }
-}
-
-void TBoss6Type1::init_charge() {
-    action_duration = 60;
-    action_timer = 60;
-    play_sound_effect(0x4003A811, &position, 0, 1);
-    release_effect_slot(0);
-    spawn_effect_slot(1);
-}
-
-void TBoss6Type1::update_tkof_centop() {
-    if (action_timer == 74) {
-        VecCopy(&target_position.v, &tkof_centop_low_pos);
-    } else if (action_timer == 59) {
-        VecCopy(&target_position.v, &tkof_centop_high_pos);
-    }
-    if (action_timer <= 74) {
-        if (action_timer > 59) {
-            interpolate_pos_to_target(action_timer - 59, 15);
-        } else {
-            interpolate_pos_to_target(action_timer, action_duration);
-        }
-    }
-    if (--action_timer < 0) {
-        set_action_state(39);
-    }
-}
-
-void TBoss6Type1::update_if_idle() {
-    if (action_timer == 0) {
-        send_ret_rnd();
-    }
-}
-
-void TBoss6Type1::enter_release_state() {
+void TBoss6Type1::init_effect_slot_1() {
+    VecCopy(&target_position.v, &boss6_type1_base_position);
     action_duration = 90;
     action_timer = 90;
-    release_map_csn();
-    play_sound_effect(0x4003B515, &position, 0, 0);
+    spawn_effect_slot(1);
+}
+
+void TBoss6Type1::update_appear() {
+    if ((s32)action_timer < 30) {
+        update_appear_position(action_timer, 30);
+    }
+    if (--action_timer < 0) {
+        set_action_state(1);
+    }
+}
+
+void TBoss6Type1::init_attack_timers() {
+    if ((s32)target_mode == 0) {
+        action_duration = 90;
+        action_timer = 90;
+    } else if ((s32)low_hp_flag != 0) {
+        action_timer = action_duration = low_hp_float_time;
+    } else {
+        action_timer = action_duration = float_time;
+    }
     spawn_effect_slot(0);
     release_effect_slot(1);
-    plot_falz->activate_warp();
-    plot_falz->reset_state();
-    if (count_matches(31, 4) == 0) {
+}
+
+void TBoss6Type1::choose_next_action() {
+    if ((s32)action_timer == 0) {
+        if ((s32)target_mode == 0) {
+            if (is_scream_threshold_reached()) {
+                send_flow_action_if_idle(this, 23);
+                return;
+            }
+            if (count_matches(2, 16) == 0) {
+                do_attack();
+                return;
+            }
+            if (((count_matches(3, 10) + count_matches(5, 10)) == 0) || (((1.0f / 32768.0f) * (f32)rand()) < 0.4f)) {
+                choose_attack();
+                return;
+            }
+            do_attack();
+            return;
+        }
+        if (is_chal_ud_threshold_reached()) {
+            send_chal_ud();
+            return;
+        }
+        choose_attack();
+    }
+}
+
+void TBoss6Type1::tick_countdown() {
+    if (--action_timer < 0) {
+        set_action_state(39);
+    }
+}
+
+void TBoss6Type1::start_attack() {
+    if ((s32)target_mode == 0) {
+        action_duration = 30;
+        action_timer = 30;
+    } else {
+        action_duration = 30;
+        action_timer = 30;
+    }
+    play_sound_effect(0x40039706, &position, 0, 0);
+    release_effect_slot(0);
+    spawn_effect_slot(1);
+    if (count_matches(25, 4) > 0) {
+        latch_hp();
         play_sound_effect(0x68A24, &position, 0, 1);
     }
 }
 
-void TBoss6Type1::update_bomb_centop() {
-    if (--action_timer < 0) {
-        set_action_state(32);
-    }
-}
-
-void TBoss6Type1::init_move_attack() {
-    action_duration = 30;
-    action_timer = 30;
-    damage_players_in_range();
-    play_sound_effect(0x40039C19, &position, 0, 0);
-}
-
-void TBoss6Type1::update_hit_timer() {
-    play_persistent_sound(0x40032614, this, NULL, 0, 0);
-    if ((s32)action_timer == 60) {
-        play_sound_effect(0x39403, &position, 0, 1);
-    }
-    if (action_timer > 0) {
-        action_timer--;
-        return;
-    }
-    action_timer = 0;
-}
-
-void TBoss6Type1::update_attack_state() {
-    if ((s32)action_timer == 0) {
-        if (is_delta_threshold_reached()) {
-            send_flow_action_if_idle(this, 32);
-            return;
-        }
-        send_flow_action_if_idle(this, 31);
-    }
-}
-
-void TBoss6Type1::advance_plot_to_state2() {
-    action_duration = 300;
-    action_timer = 300;
-    plot_falz->free_child();
-    plot_falz->set_state_2();
-    spawn_map_csn();
-    play_sound_effect(0x40039C13, &position, 0, 0);
-    release_effect_slot(0);
-    release_effect_slot(1);
-    latch_hp();
-}
-
-void TBoss6Type1::update_down_centop() {
-    f32 height;
-
-    interpolate_pos_to_target(action_timer, action_duration);
-    if ((s32)action_timer == (s32)((f32)action_duration - 10.0f)) {
-        is_upside_down = 0;
-    }
-    height = position.y;
-    if ((height <= 230.0f) && (height > 228.0f)) {
-        set_motion_set(1);
-    } else if (action_timer == 70) {
-        set_motion_set(7);
-    } else if (action_timer == 15) {
-        VecCopy(&target_position.v, &down_centop_land_pos);
-    }
-    play_persistent_sound(0x4003B012, this, &position, 0, 0);
-    if (--action_timer < 0) {
-        set_action_state(30);
-    }
-}
-
-void TBoss6Type1::init_params() {
-    spawn_grav_ball();
-    action_duration = 300;
-    action_timer = 300;
-    VecCopy(&target_position.v, &down_centop_pos);
-    spawn_effect_slot(0);
-    release_effect_slot(1);
-}
-
-void TBoss6Type1::update_phase() {
-    interpolate_pos_to_target(action_timer, action_duration);
-    if ((--action_timer < 0) && !is_normal_difficulty()) {
-        set_action_state(29);
-    }
-}
-
-void TBoss6Type1::trigger_falz_phase() {
-    if (((s32)action_timer == 0) && is_normal_difficulty()) {
-        send_ret_rnd();
-    }
-}
-
-void TBoss6Type1::act_centop_u() {
-    action_duration = 30;
-    action_timer = 30;
-    VecCopy(&target_position.v, &centop_pos);
-    spawn_effect_slot(0);
-    release_effect_slot(1);
-}
-
-void TBoss6Type1::tick_flee_countdown() {
+void TBoss6Type1::update_attack_countdown_reset() {
     interpolate_pos_to_target(action_timer, action_duration);
     if (--action_timer < 0) {
-        set_action_state(15 - (random_factor & 1));
-    }
-}
-
-void TBoss6Type1::act_centop_d() {
-    action_duration = 30;
-    action_timer = 30;
-    VecCopy(&target_position.v, &centop_down_pos);
-    spawn_effect_slot(0);
-    release_effect_slot(1);
-}
-
-void TBoss6Type1::update_timer_transition() {
-    interpolate_pos_to_target(action_timer, action_duration);
-    if (--action_timer < 0) {
-        set_action_state(27);
-    }
-}
-
-void TBoss6Type1::init_state() {
-    action_duration = 60;
-    action_timer = 60;
-    VecCopy(&target_position.v, &centop_pos);
-    play_sound_effect(0x39403, &node_points[1], 0, 1);
-    play_sound_effect(0x4003A811, &position, 0, 1);
-    release_effect_slot(0);
-    spawn_effect_slot(1);
-}
-
-void TBoss6Type1::tick_trap_countdown() {
-    play_persistent_sound(0x40038F0F, this, &position, 0, 0);
-    if (--action_timer < 0) {
-        set_action_state(39);
-    }
-}
-
-void TBoss6Type1::idle_chal_float() {
-    if ((((f32)action_timer / (f32)action_duration) < 0.5f) && (check_damage_step_threshold() != 0)) {
-        do_attack();
-        return;
-    }
-    if ((s32)action_timer == 0) {
-        if (is_raised()) {
-            send_flow_action_if_idle(this, 26);
-            return;
-        }
-        send_flow_action_if_idle(this, 34);
-    }
-}
-
-void TBoss6Type1::init_hp_and_state() {
-    action_duration = 300;
-    action_timer = 300;
-    spawn_effect_slot(0);
-    release_effect_slot(1);
-}
-
-void TBoss6Type1::update_charge() {
-    interpolate_pos_to_target(action_timer, action_duration);
-    play_persistent_sound(0x40038F0F, this, &position, 0, 0);
-    if (--action_timer < 0) {
-        set_action_state(39);
-    }
-}
-
-void TBoss6Type1::start_action_if_idle() {
-    if (action_timer == 0) {
-        send_flow_action_if_idle(this, 25);
-    }
-}
-
-void TBoss6Type1::set_phase_90() {
-    action_duration = 90;
-    action_timer = 90;
-    latch_hp();
-    spawn_effect_slot(0);
-    release_effect_slot(1);
-}
-
-void TBoss6Type1::update_timer() {
-    s32 move_start;
-
-    move_start = action_duration - 15;
-    if (action_timer >= move_start) {
-        interpolate_pos_to_target(action_timer - move_start, 15);
-    }
-    set_flag_on_threshold();
-    if (--action_timer < 0) {
-        latch_hp();
-        target_mode = 1;
         set_action_state(1);
     }
 }
 
-void TBoss6Type1::act_scream() {
-    action_duration = 123;
-    action_timer = 123;
-    clamp_to_arena_radius(&target_position.v);
-    play_sound_effect(0x38702, 0, 0, 0);
+void TBoss6Type1::init_state_90() {
+    action_duration = 90;
+    action_timer = 90;
     spawn_effect_slot(0);
     release_effect_slot(1);
+}
+
+void TBoss6Type1::update_kakusan() {
+    if ((s32)action_timer == 62) {
+        fire_kakusan_shots();
+    }
+    if (--action_timer < 0) {
+        set_action_state(1);
+    }
+}
+
+void TBoss6Type1::init_hp_state() {
+    action_duration = 90;
+    action_timer = 90;
+    release_effect_slot(0);
+    spawn_effect_slot(1);
+}
+
+void TBoss6Type1::update_action_timer() {
+    interpolate_pos_to_target(action_timer, action_duration);
+    switch (action_timer) {
+    case 72:
+    case 62:
+    case 82:
+        fire_kakusan_shots();
+        break;
+    }
+    if (--action_timer < 0) {
+        set_action_state(1);
+    }
+}
+
+void TBoss6Type1::set_phase_timer_3E() {
+    action_duration = 62;
+    if ((s32)action_state == 5) {
+        action_duration = action_duration + 30;
+    }
+    action_timer = action_duration;
+    action_duration = 62;
+    action_timer = 62;
+    play_sound_effect(0x4003BF07, &node_points[9], 0, 0);
+    spawn_effect_slot(0);
+    release_effect_slot(1);
+}
+
+void TBoss6Type1::update_timer_state() {
+    s32 state;
+
+    update_beam_attack();
+    if (--action_timer < 0) {
+        state = action_state;
+        if (state == 5) {
+            set_action_state(1);
+            return;
+        }
+        set_action_state(state - 1);
+    }
+}
+
+void TBoss6Type1::init_attack_timer() {
+    action_duration = 62;
+    if ((s32)action_state == 8) {
+        action_duration = action_duration + 30;
+    }
+    action_timer = action_duration;
+    pick_sword_move_target(&target_position.v);
+    play_sound_effect(0x4003BF07, &node_points[9], 0, 0);
+    release_effect_slot(0);
+    spawn_effect_slot(1);
+}
+
+void TBoss6Type1::update_sword_mv() {
+    s32 state;
+
+    update_beam_attack();
+    interpolate_pos_to_target(action_timer, action_duration);
+    if (--action_timer < 0) {
+        state = action_state;
+        if (state == 8) {
+            set_action_state(1);
+            return;
+        }
+        set_action_state(state - 1);
+    }
+}
+
+void TBoss6Type1::init_action_timer() {
+    s32 state;
+
+    action_duration = 62;
+    state = action_state;
+    if ((state == 11) || (state == 16)) {
+        action_duration = action_duration + 30;
+    }
+    action_timer = action_duration;
+    calc_grid_cell_position(&target_position.v);
+    play_sound_effect(0x40039C21, &node_points[9], 0, 0);
+    release_effect_slot(0);
+    release_effect_slot(1);
+}
+
+void TBoss6Type1::update_sword_ud() {
+    s32 state;
+
+    spawn_sword_shots();
+    interpolate_pos_to_target(action_timer, action_duration);
+    if (--action_timer < 0) {
+        state = action_state;
+        switch (state) {
+        case 11:
+            set_action_state(28);
+            return;
+        case 16:
+            set_action_state(36);
+            return;
+        default:
+            set_action_state(state - 1);
+            break;
+        }
+    }
+}
+
+void TBoss6Type1::init_dice_state() {
+    action_duration = 62;
+    action_timer = 62;
+    release_effect_slot(0);
+    spawn_effect_slot(1);
+}
+
+void TBoss6Type1::update_attack_timer2() {
+    check_sweep_hits();
+    interpolate_pos_to_target(action_timer, action_duration);
+    if (--action_timer < 0) {
+        set_action_state(1);
+    }
+}
+
+void TBoss6Type1::act_fllsr_mv() {
+    action_timer = action_duration = laser_charge_time + laser_fire_time + 30;
+    play_sound_effect(0x4003A608, &node_points[7], 0, 0);
+    release_effect_slot(0);
+    spawn_effect_slot(1);
+    spawn_effect_slot(2);
 }
 
 void TBoss6Type1::update_fllsr_mv() {
@@ -494,237 +332,398 @@ void TBoss6Type1::update_fllsr_mv() {
     }
 }
 
-void TBoss6Type1::act_fllsr_mv() {
-    action_timer = action_duration = laser_charge_time + laser_fire_time + 30;
-    play_sound_effect(0x4003A608, &node_points[7], 0, 0);
-    release_effect_slot(0);
-    spawn_effect_slot(1);
-    spawn_effect_slot(2);
-}
-
-void TBoss6Type1::update_attack_timer2() {
-    check_sweep_hits();
-    interpolate_pos_to_target(action_timer, action_duration);
-    if (--action_timer < 0) {
-        set_action_state(1);
-    }
-}
-
-void TBoss6Type1::init_dice_state() {
-    action_duration = 62;
-    action_timer = 62;
-    release_effect_slot(0);
-    spawn_effect_slot(1);
-}
-
-void TBoss6Type1::update_sword_ud() {
-    s32 state;
-
-    spawn_sword_shots();
-    interpolate_pos_to_target(action_timer, action_duration);
-    if (--action_timer < 0) {
-        state = action_state;
-        switch (state) {
-        case 11:
-            set_action_state(28);
-            return;
-        case 16:
-            set_action_state(36);
-            return;
-        default:
-            set_action_state(state - 1);
-            break;
-        }
-    }
-}
-
-void TBoss6Type1::init_action_timer() {
-    s32 state;
-
-    action_duration = 62;
-    state = action_state;
-    if ((state == 11) || (state == 16)) {
-        action_duration = action_duration + 30;
-    }
-    action_timer = action_duration;
-    calc_grid_cell_position(&target_position.v);
-    play_sound_effect(0x40039C21, &node_points[9], 0, 0);
-    release_effect_slot(0);
-    release_effect_slot(1);
-}
-
-void TBoss6Type1::update_sword_mv() {
-    s32 state;
-
-    update_beam_attack();
-    interpolate_pos_to_target(action_timer, action_duration);
-    if (--action_timer < 0) {
-        state = action_state;
-        if (state == 8) {
-            set_action_state(1);
-            return;
-        }
-        set_action_state(state - 1);
-    }
-}
-
-void TBoss6Type1::init_attack_timer() {
-    action_duration = 62;
-    if ((s32)action_state == 8) {
-        action_duration = action_duration + 30;
-    }
-    action_timer = action_duration;
-    pick_sword_move_target(&target_position.v);
-    play_sound_effect(0x4003BF07, &node_points[9], 0, 0);
-    release_effect_slot(0);
-    spawn_effect_slot(1);
-}
-
-void TBoss6Type1::update_timer_state() {
-    s32 state;
-
-    update_beam_attack();
-    if (--action_timer < 0) {
-        state = action_state;
-        if (state == 5) {
-            set_action_state(1);
-            return;
-        }
-        set_action_state(state - 1);
-    }
-}
-
-void TBoss6Type1::set_phase_timer_3E() {
-    action_duration = 62;
-    if ((s32)action_state == 5) {
-        action_duration = action_duration + 30;
-    }
-    action_timer = action_duration;
-    action_duration = 62;
-    action_timer = 62;
-    play_sound_effect(0x4003BF07, &node_points[9], 0, 0);
+void TBoss6Type1::act_scream() {
+    action_duration = 123;
+    action_timer = 123;
+    clamp_to_arena_radius(&target_position.v);
+    play_sound_effect(0x38702, 0, 0, 0);
     spawn_effect_slot(0);
     release_effect_slot(1);
 }
 
-void TBoss6Type1::update_action_timer() {
-    interpolate_pos_to_target(action_timer, action_duration);
-    switch (action_timer) {
-    case 72:
-    case 62:
-    case 82:
-        fire_kakusan_shots();
-        break;
+void TBoss6Type1::update_timer() {
+    s32 move_start;
+
+    move_start = action_duration - 15;
+    if (action_timer >= move_start) {
+        interpolate_pos_to_target(action_timer - move_start, 15);
     }
+    set_flag_on_threshold();
     if (--action_timer < 0) {
-        set_action_state(1);
-    }
-}
-
-void TBoss6Type1::init_hp_state() {
-    action_duration = 90;
-    action_timer = 90;
-    release_effect_slot(0);
-    spawn_effect_slot(1);
-}
-
-void TBoss6Type1::update_kakusan() {
-    if ((s32)action_timer == 62) {
-        fire_kakusan_shots();
-    }
-    if (--action_timer < 0) {
-        set_action_state(1);
-    }
-}
-
-void TBoss6Type1::init_state_90() {
-    action_duration = 90;
-    action_timer = 90;
-    spawn_effect_slot(0);
-    release_effect_slot(1);
-}
-
-void TBoss6Type1::update_attack_countdown_reset() {
-    interpolate_pos_to_target(action_timer, action_duration);
-    if (--action_timer < 0) {
-        set_action_state(1);
-    }
-}
-
-void TBoss6Type1::start_attack() {
-    if ((s32)target_mode == 0) {
-        action_duration = 30;
-        action_timer = 30;
-    } else {
-        action_duration = 30;
-        action_timer = 30;
-    }
-    play_sound_effect(0x40039706, &position, 0, 0);
-    release_effect_slot(0);
-    spawn_effect_slot(1);
-    if (count_matches(25, 4) > 0) {
         latch_hp();
-        play_sound_effect(0x68A24, &position, 0, 1);
+        target_mode = 1;
+        set_action_state(1);
     }
 }
 
-void TBoss6Type1::tick_countdown() {
+void TBoss6Type1::set_phase_90() {
+    action_duration = 90;
+    action_timer = 90;
+    latch_hp();
+    spawn_effect_slot(0);
+    release_effect_slot(1);
+}
+
+void TBoss6Type1::start_action_if_idle() {
+    if (action_timer == 0) {
+        send_flow_action_if_idle(this, 25);
+    }
+}
+
+void TBoss6Type1::update_charge() {
+    interpolate_pos_to_target(action_timer, action_duration);
+    play_persistent_sound(0x40038F0F, this, &position, 0, 0);
     if (--action_timer < 0) {
         set_action_state(39);
     }
 }
 
-void TBoss6Type1::choose_next_action() {
-    if ((s32)action_timer == 0) {
-        if ((s32)target_mode == 0) {
-            if (is_scream_threshold_reached()) {
-                send_flow_action_if_idle(this, 23);
-                return;
-            }
-            if (count_matches(2, 16) == 0) {
-                do_attack();
-                return;
-            }
-            if (((count_matches(3, 10) + count_matches(5, 10)) == 0) || (((1.0f / 32768.0f) * (f32)rand()) < 0.4f)) {
-                choose_attack();
-                return;
-            }
-            do_attack();
-            return;
-        }
-        if (is_chal_ud_threshold_reached()) {
-            send_chal_ud();
-            return;
-        }
-        choose_attack();
-    }
-}
-
-void TBoss6Type1::init_attack_timers() {
-    if ((s32)target_mode == 0) {
-        action_duration = 90;
-        action_timer = 90;
-    } else if ((s32)low_hp_flag != 0) {
-        action_timer = action_duration = low_hp_float_time;
-    } else {
-        action_timer = action_duration = float_time;
-    }
+void TBoss6Type1::init_hp_and_state() {
+    action_duration = 300;
+    action_timer = 300;
     spawn_effect_slot(0);
     release_effect_slot(1);
 }
 
-void TBoss6Type1::update_appear() {
-    if ((s32)action_timer < 30) {
-        update_appear_position(action_timer, 30);
+void TBoss6Type1::idle_chal_float() {
+    if ((((f32)action_timer / (f32)action_duration) < 0.5f) && (check_damage_step_threshold() != 0)) {
+        do_attack();
+        return;
+    }
+    if ((s32)action_timer == 0) {
+        if (is_raised()) {
+            send_flow_action_if_idle(this, 26);
+            return;
+        }
+        send_flow_action_if_idle(this, 34);
+    }
+}
+
+void TBoss6Type1::tick_trap_countdown() {
+    play_persistent_sound(0x40038F0F, this, &position, 0, 0);
+    if (--action_timer < 0) {
+        set_action_state(39);
+    }
+}
+
+void TBoss6Type1::init_state() {
+    action_duration = 60;
+    action_timer = 60;
+    VecCopy(&target_position.v, &centop_pos);
+    play_sound_effect(0x39403, &node_points[1], 0, 1);
+    play_sound_effect(0x4003A811, &position, 0, 1);
+    release_effect_slot(0);
+    spawn_effect_slot(1);
+}
+
+void TBoss6Type1::update_timer_transition() {
+    interpolate_pos_to_target(action_timer, action_duration);
+    if (--action_timer < 0) {
+        set_action_state(27);
+    }
+}
+
+void TBoss6Type1::act_centop_d() {
+    action_duration = 30;
+    action_timer = 30;
+    VecCopy(&target_position.v, &centop_down_pos);
+    spawn_effect_slot(0);
+    release_effect_slot(1);
+}
+
+void TBoss6Type1::tick_flee_countdown() {
+    interpolate_pos_to_target(action_timer, action_duration);
+    if (--action_timer < 0) {
+        set_action_state(15 - (random_factor & 1));
+    }
+}
+
+void TBoss6Type1::act_centop_u() {
+    action_duration = 30;
+    action_timer = 30;
+    VecCopy(&target_position.v, &centop_pos);
+    spawn_effect_slot(0);
+    release_effect_slot(1);
+}
+
+void TBoss6Type1::trigger_falz_phase() {
+    if (((s32)action_timer == 0) && is_normal_difficulty()) {
+        send_ret_rnd();
+    }
+}
+
+void TBoss6Type1::update_phase() {
+    interpolate_pos_to_target(action_timer, action_duration);
+    if ((--action_timer < 0) && !is_normal_difficulty()) {
+        set_action_state(29);
+    }
+}
+
+void TBoss6Type1::init_params() {
+    spawn_grav_ball();
+    action_duration = 300;
+    action_timer = 300;
+    VecCopy(&target_position.v, &down_centop_pos);
+    spawn_effect_slot(0);
+    release_effect_slot(1);
+}
+
+void TBoss6Type1::update_down_centop() {
+    f32 height;
+
+    interpolate_pos_to_target(action_timer, action_duration);
+    if ((s32)action_timer == (s32)((f32)action_duration - 10.0f)) {
+        is_upside_down = 0;
+    }
+    height = position.y;
+    if ((height <= 230.0f) && (height > 228.0f)) {
+        set_motion_set(1);
+    } else if (action_timer == 70) {
+        set_motion_set(7);
+    } else if (action_timer == 15) {
+        VecCopy(&target_position.v, &down_centop_land_pos);
+    }
+    play_persistent_sound(0x4003B012, this, &position, 0, 0);
+    if (--action_timer < 0) {
+        set_action_state(30);
+    }
+}
+
+void TBoss6Type1::advance_plot_to_state2() {
+    action_duration = 300;
+    action_timer = 300;
+    plot_falz->free_child();
+    plot_falz->set_state_2();
+    spawn_map_csn();
+    play_sound_effect(0x40039C13, &position, 0, 0);
+    release_effect_slot(0);
+    release_effect_slot(1);
+    latch_hp();
+}
+
+void TBoss6Type1::update_attack_state() {
+    if ((s32)action_timer == 0) {
+        if (is_delta_threshold_reached()) {
+            send_flow_action_if_idle(this, 32);
+            return;
+        }
+        send_flow_action_if_idle(this, 31);
+    }
+}
+
+void TBoss6Type1::update_hit_timer() {
+    play_persistent_sound(0x40032614, this, NULL, 0, 0);
+    if ((s32)action_timer == 60) {
+        play_sound_effect(0x39403, &position, 0, 1);
+    }
+    if (action_timer > 0) {
+        action_timer--;
+        return;
+    }
+    action_timer = 0;
+}
+
+void TBoss6Type1::init_move_attack() {
+    action_duration = 30;
+    action_timer = 30;
+    damage_players_in_range();
+    play_sound_effect(0x40039C19, &position, 0, 0);
+}
+
+void TBoss6Type1::update_bomb_centop() {
+    if (--action_timer < 0) {
+        set_action_state(32);
+    }
+}
+
+void TBoss6Type1::enter_release_state() {
+    action_duration = 90;
+    action_timer = 90;
+    release_map_csn();
+    play_sound_effect(0x4003B515, &position, 0, 0);
+    spawn_effect_slot(0);
+    release_effect_slot(1);
+    plot_falz->activate_warp();
+    plot_falz->reset_state();
+    if (count_matches(31, 4) == 0) {
+        play_sound_effect(0x68A24, &position, 0, 1);
+    }
+}
+
+void TBoss6Type1::update_if_idle() {
+    if (action_timer == 0) {
+        send_ret_rnd();
+    }
+}
+
+void TBoss6Type1::update_tkof_centop() {
+    if (action_timer == 74) {
+        VecCopy(&target_position.v, &tkof_centop_low_pos);
+    } else if (action_timer == 59) {
+        VecCopy(&target_position.v, &tkof_centop_high_pos);
+    }
+    if (action_timer <= 74) {
+        if (action_timer > 59) {
+            interpolate_pos_to_target(action_timer - 59, 15);
+        } else {
+            interpolate_pos_to_target(action_timer, action_duration);
+        }
     }
     if (--action_timer < 0) {
+        set_action_state(39);
+    }
+}
+
+void TBoss6Type1::init_charge() {
+    action_duration = 60;
+    action_timer = 60;
+    play_sound_effect(0x4003A811, &position, 0, 1);
+    release_effect_slot(0);
+    spawn_effect_slot(1);
+}
+
+void TBoss6Type1::tick_attack_sequence() {
+    interpolate_pos_to_target(action_timer, action_duration);
+    if (action_timer == 35) {
+        set_motion_set(6);
+    } else if (action_timer == 25) {
+        is_upside_down = 1;
+    }
+    if (--action_timer < 0) {
+        latch_hp();
+        target_mode = 0;
         set_action_state(1);
     }
 }
 
-void TBoss6Type1::init_effect_slot_1() {
-    VecCopy(&target_position.v, &boss6_type1_base_position);
-    action_duration = 90;
-    action_timer = 90;
+void TBoss6Type1::init_work() {
+    action_duration = 60;
+    action_timer = 60;
+    VecCopy(&target_position.v, &cenbtm_pos);
+    play_sound_effect(0x39403, &node_points[1], 0, 1);
+    play_sound_effect(0x4003A811, &position, 0, 1);
+    release_effect_slot(0);
     spawn_effect_slot(1);
+}
+
+void TBoss6Type1::update_attack_timer() {
+    s32 motion_frame;
+    s32 attack_frame;
+
+    interpolate_pos_to_target(action_timer, action_duration);
+    ease_toward_target(action_timer, action_duration);
+    motion_frame = action_duration - 2;
+    attack_frame = motion_frame - 10;
+    if (action_timer == motion_frame) {
+        set_motion_set(6);
+    } else if (action_timer == attack_frame) {
+        is_upside_down = 0;
+    }
+    if (--action_timer < 0) {
+        set_action_state(35);
+    }
+}
+
+void TBoss6Type1::act_cenbtm_d() {
+    action_duration = 30;
+    action_timer = 30;
+    VecCopy(&target_position.v, &cenbtm_down_pos);
+    release_effect_slot(0);
+    release_effect_slot(1);
+}
+
+void TBoss6Type1::update_cenbtm_d() {
+    interpolate_pos_to_target(action_timer, action_duration);
+    if (--action_timer < 0) {
+        set_action_state(20 - (random_factor & 1));
+    }
+}
+
+void TBoss6Type1::reset_effects() {
+    action_duration = 30;
+    action_timer = 30;
+    VecCopy(&target_position.v, &cenbtm_pos);
+    release_effect_slot(0);
+    release_effect_slot(1);
+}
+
+void TBoss6Type1::update_state() {
+    if ((s32)action_timer == 0) {
+        if (is_normal_difficulty()) {
+            send_ret_rnd();
+            return;
+        }
+        if (has_enough_free_child_ids()) {
+            send_flow_action_if_idle(this, 37);
+            return;
+        }
+        send_ret_rnd();
+    }
+}
+
+void TBoss6Type1::update_countdown() {
+    interpolate_pos_to_target(action_timer, action_duration);
+    if (--action_timer < 0) {
+        set_action_state(39);
+    }
+}
+
+void TBoss6Type1::act_put_mine() {
+    action_duration = 555;
+    action_timer = 555;
+    spawn_mines();
+    release_effect_slot(0);
+    release_effect_slot(1);
+    spawn_effect_slot(3);
+}
+
+void TBoss6Type1::update_if_ready() {
+    if (((s32)action_timer == 0) || (is_timer_expired() != 0)) {
+        send_ret_rnd();
+    }
+}
+
+void TBoss6Type1::update_countdown_state() {
+    if ((s32)action_timer == (s32)((f32)action_duration - 30.0f)) {
+        release_effect_slot(3);
+    }
+    if (--action_timer < 0) {
+        set_action_state(39);
+    }
+}
+
+void TBoss6Type1::init_charge_attack() {
+    action_duration = 60;
+    action_timer = 60;
+    play_sound_effect(0x4003A811, &position, 0, 1);
+    release_effect_slot(0);
+    release_effect_slot(1);
+}
+
+void TBoss6Type1::update_attack_countdown() {
+    s32 motion_frame;
+    s32 attack_frame;
+
+    interpolate_pos_to_target(action_timer, action_duration);
+    ease_toward_target(action_timer, action_duration);
+    motion_frame = action_duration - 2;
+    attack_frame = motion_frame - 10;
+    if (action_timer == motion_frame) {
+        set_motion_set(6);
+    } else if (action_timer == attack_frame) {
+        is_upside_down = 1;
+    }
+    if (--action_timer < 0) {
+        latch_hp();
+        target_mode = 0;
+        set_action_state(1);
+    }
+}
+
+void TBoss6Type1::idle_waitnext() {
+    if (actorFlags & 0x800) {
+        send_flow_action_if_idle(this, 40);
+        return;
+    }
+    send_flow_action_if_idle(this, 1);
 }

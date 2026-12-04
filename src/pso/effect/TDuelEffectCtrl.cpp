@@ -19,17 +19,33 @@ extern const f32 duel_end_banner_pos[2] = { 320.0f, 221.0f };
 
 Vec duel_start_countdown_effect_pos = { 320.0f, 221.0f, 0.5f };
 
-void TDuelEffectCtrl::update_duel_end_effect() {
-    switch (m_frameCount) {
-    case 0:
-        new TDuelEffectString(m_effect, (f32 *)duel_end_banner_pos, 1);
-        play_duel_result_stream("end.adx", 150);
-        break;
-    case 30:
-        queue_destruction();
-        break;
+TDuelEffectCtrl::TDuelEffectCtrl(TObject* parent, u8 state) : TObject(parent) {
+    m_name = class_name;
+    m_state = state;
+    m_frameCount = 0;
+    m_effect = new TObject(tl_clipout);
+}
+
+TDuelEffectCtrl::~TDuelEffectCtrl() {
+    if (m_effect != NULL) {
+        m_effect->queue_destruction();
+        m_effect = NULL;
     }
 }
+
+void TDuelEffectCtrl::run_task() {
+    switch (m_state) {
+    case 0:
+        update_duel_start_countdown();
+        break;
+    case 1:
+        update_duel_end_effect();
+        break;
+    }
+    ++m_frameCount;
+}
+
+void TDuelEffectCtrl::render() {}
 
 void TDuelEffectCtrl::update_duel_start_countdown() {
     switch (m_frameCount) {
@@ -66,31 +82,14 @@ void TDuelEffectCtrl::update_duel_start_countdown() {
     }
 }
 
-
-void TDuelEffectCtrl::render() {}
-
-void TDuelEffectCtrl::run_task() {
-    switch (m_state) {
+void TDuelEffectCtrl::update_duel_end_effect() {
+    switch (m_frameCount) {
     case 0:
-        update_duel_start_countdown();
+        new TDuelEffectString(m_effect, (f32 *)duel_end_banner_pos, 1);
+        play_duel_result_stream("end.adx", 150);
         break;
-    case 1:
-        update_duel_end_effect();
+    case 30:
+        queue_destruction();
         break;
     }
-    ++m_frameCount;
-}
-
-TDuelEffectCtrl::~TDuelEffectCtrl() {
-    if (m_effect != NULL) {
-        m_effect->queue_destruction();
-        m_effect = NULL;
-    }
-}
-
-TDuelEffectCtrl::TDuelEffectCtrl(TObject* parent, u8 state) : TObject(parent) {
-    m_name = class_name;
-    m_state = state;
-    m_frameCount = 0;
-    m_effect = new TObject(tl_clipout);
 }

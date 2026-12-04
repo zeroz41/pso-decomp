@@ -83,7 +83,6 @@ BmlResource *grass_resource_bundle;
 SampledMotionPoints *grass_left_attack_points;   // sampled from the lattack motion
 SampledMotionPoints *grass_right_attack_points;  // sampled from the rattack motion
 
-#pragma readonly_strings on
 
 extern const char *bm_ene_grass_model_names[2];
 extern const char *bm_ene_grass_motion_names[9];

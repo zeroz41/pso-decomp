@@ -32,14 +32,10 @@
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/object/base/TObjBase.h"
 
-
-
-
 #include <ginja/MatrixStack.h>
 #include "pso/object/base/ActorCollision.h"
 
 #include "pso/animation/SampledMotionPoints.h"
-
 
 #include "pso/math/FloatRounding.h"
 #include <ginja/ChunkModelNodeCallback.h>
@@ -47,7 +43,6 @@
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/effect/TAttackTrace.h"
 #include "pso/system/vector.h"
-
 
 #include "pso/enemy/TObjEneDf2BringerRing.h"
 
@@ -108,9 +103,6 @@ TObjMotionAction bringer_motion_actions[11] = {
     { MOTION_MODE_ONCE, 0, 3, 0.6f, 0 },
 };
 
-
-
-
 #include <stddef.h>
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
@@ -143,11 +135,6 @@ TObjMotionAction bringer_motion_actions[11] = {
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/audio/SoundRequests.h"
 
-#pragma defer_codegen on
-s32 TItem::get_item_id() { return (s32)this->item_id; }
-
-
-
 player_stats *bringer_boss_stats_handle;
 AttackParams *bringer_boss_stats_ptr_b;
 ActorParamBlock *bringer_object_handle;
@@ -161,20 +148,8 @@ StripBufferPair *df2_bringer_uv_scroll_buffer;
 
 Vec bringer_camera_ctrl_target_vec;
 
-
-
-
-
-
-
-
 const char *df2_bringer_name = "TObjEneDf2Bringer";
-
-
-
-
-
-
+s32 TItem::get_item_id() { return (s32)this->item_id; }
 
 
 void TObjEneDf2Bringer::load_resources() {
@@ -257,6 +232,7 @@ void TObjEneDf2Bringer::load_resources() {
   }
 }
 
+
 void *TObjEneDf2Bringer::create(EnemyPlacement *set_data) {
     void *o = new TObjEneDf2Bringer(tl_04, set_data);
     return o;
@@ -285,13 +261,13 @@ void TObjEneDf2Bringer::set_entry_value_clamped(s32 index, f32 speed) {
   }
   bringer_motion_actions[index].speed = speed;
 }
+
 TObjEneDf2Bringer::TObjEneDf2Bringer(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
     m_name = df2_bringer_name;
     invoke_initialization_hook(set_data);
     apply_parameters();
     this->init_enemy();
 }
-
 
 void TObjEneDf2Bringer::init_enemy() {
     s32 i;
@@ -358,7 +334,6 @@ TObjEneDf2Bringer::~TObjEneDf2Bringer() {
     this->collider = NULL;
     free_collision_body_parts(this);
 }
-
 
 void TObjEneDf2Bringer::run_task() {
     s32 hits;
@@ -786,6 +761,7 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
     }
 }
 
+
 // The approach: walks toward the target, charges when it is farther than rush_distance and
 // slashes once it is within attack_distance and facing it.
 void TObjEneDf2Bringer::update_walk_state(s32 reason) {
@@ -947,6 +923,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
         break;
     }
 }
+
 
 // The slash: sweeps the trail between the sampled blade points and hits through
 // update_attack_child, then waits slash_recover_frames.
@@ -1209,6 +1186,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
         break;
     }
 }
+
 void TObjEneDf2Bringer::update_damage_state(s32 reason) {
     Vec v;
     f32 speed;

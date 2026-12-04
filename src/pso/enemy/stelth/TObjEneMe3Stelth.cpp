@@ -84,7 +84,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 
-#pragma readonly_strings on
 
 // Class names the two constructors store in m_name (.sdata).
 const char *me3_stelth_class_name = stelth_class_name;
@@ -107,15 +106,6 @@ __declspec(section ".data") StelthBehaviorParams *me3_stelth_behavior_params_by_
 __declspec(section ".data") NJS_TEXLIST me3_stelth_alternate_texture_list;
 f32 me3_stelth_body_node_position[3];
 u32 *me3_stelth_material_color_pointers[4];
-
-
-
-
-}
-
-extern "C" {
-
-
 
 
 EnemyMoveParams me3_stelth_shared_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
@@ -159,9 +149,6 @@ TObjMotionAction me3_stelth_animation_descriptors[13] = {
     {MOTION_MODE_ONCE, 0, 3, 0.7f, 0},
     {MOTION_MODE_ONCE, 0, 8, 1.0f, 0},
 };
-
-
-
 
 
 void TObjEneMe3Stelth::draw_model() {

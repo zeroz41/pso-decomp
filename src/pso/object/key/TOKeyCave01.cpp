@@ -51,118 +51,72 @@ BmlResource *key_cave01_resource_bundle;
 NJS_TEXLIST **key_cave01_texture_lists;
 s32 key_cave_render_state;
 
-void TOKeyCave01::debug_draw_key_extra() {}
-
-// Pressed while a player stands on it (in once mode, latched once on).
-s32 TOKeyCave01::is_confirm_pressed() {
-    s32 pressed = 0;
-    s32 in_range;
-
-    switch (mode) {
-    case KEY_MODE_ONCE:
-        if (is_split_screen() == 1) {
-            in_range = is_any_player_in_range();
+TOKeyCave01::TOKeyCave01(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {
+    m_name = key_cave01_class_name;
+    apply_object_set_data(set_data);
+    init_switch_id();
+    texlist = key_cave01_texture_lists[0];
+    model = key_cave01_resource_bundle->models[0].model;
+    view_range = 400.0f;
+    model_radius = 20.0f;
+    activate_range = 10.0f;
+    if (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen_active() == 1) {
+        if (mode != KEY_MODE_NONE && set_params[1] < 0) {
+            mode = KEY_MODE_TOGGLE;
         } else {
-            in_range = is_local_player_in_range();
-        }
-        if (is_on == 1 || in_range == 1) {
-            pressed = 1;
-        }
-        break;
-    case KEY_MODE_TOGGLE:
-        pressed = is_any_player_in_range();
-        break;
-    }
-    return pressed;
-}
-
-void TOKeyCave01::send_switch_changed(s32 flags) {
-    G_SwitchStateChanged_6x05 cmd;
-    cmd.init();
-    cmd.header.client_id = entity_id;
-    cmd.client_id = local_client_id;
-    cmd.switch_id = switch_id;
-    cmd.floor = get_current_floor();
-    cmd.flags = flags;
-    cmd.send();
-}
-
-void TOKeyCave01::trigger_deactivate_sound() {
-    s32 sound;
-    if (enable_v2_features == 1 && (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
-        sound = key_cave01_switch_sounds[get_current_floor_area()];
-        if (sound >= 0) {
-            play_sound_effect(sound, &position, 0, 0);
-        }
-    } else {
-        sound = key_cave01_switch_sounds[get_current_floor_area()];
-        if (sound >= 0) {
-            play_sound_effect(sound, &position, 0, 0);
+            mode = KEY_MODE_ONCE;
         }
     }
+    glow_color.a = 1.0f;
+    glow_color.r = 1.0f;
+    glow_color.g = 1.0f;
+    glow_color.b = 1.0f;
+    glow_rising = 0;
+    scale.z = 0.0f;
+    scale.y = 0.0f;
+    scale.x = 0.0f;
+    lid_angle = 0;
 }
 
-void TOKeyCave01::trigger_activate_sound() {
-    s32 sound;
-    if (enable_v2_features == 1 && (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
-        sound = key_cave01_switch_sounds[get_current_floor_area()];
-        if (sound >= 0) {
-            play_sound_effect(sound, &position, 0, 0);
+TOKeyCave01::~TOKeyCave01() {}
+
+void TOKeyCave01::load_resources() {
+    s32 area = get_current_floor_area();
+    BmlResource *resource;
+
+    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER || area == AREA_SEABED_LOWER) {
+        resource = new BmlResource(1, &fs_obj_key_jungle_resource_descriptor, 0, 0, NULL);
+        key_cave01_resource_bundle = resource;
+        key_cave01_texture_lists = new NJS_TEXLIST *[2];
+        key_cave01_texture_lists[0] = LoadPvmFileTls("fs_obj_key_jungle_red.gvm");
+        key_cave01_texture_lists[1] = key_cave01_resource_bundle->models[0].texlist;
+        key_cave_render_state = 1;
+        return;
+    }
+    resource = new BmlResource(1, &bm_fs_obj_do_doa_panel_resource_descriptor, 0, 0, NULL);
+    key_cave01_resource_bundle = resource;
+    key_cave01_texture_lists = new NJS_TEXLIST *[2];
+    key_cave01_texture_lists[0] = LoadPvmFileTls("fs_obj_do_doa_panelr.gvm");
+    key_cave01_texture_lists[1] = key_cave01_resource_bundle->models[0].texlist;
+    key_cave_render_state = 0;
+}
+
+void TOKeyCave01::free_objects() {
+    if (key_cave01_texture_lists != NULL) {
+        free_if_valid(key_cave01_texture_lists[0]);
+        if (key_cave01_texture_lists != NULL) {
+            delete[] key_cave01_texture_lists;
+            key_cave01_texture_lists = NULL;
         }
-    } else {
-        sound = key_cave01_switch_sounds[get_current_floor_area()];
-        if (sound >= 0) {
-            play_sound_effect(sound, &position, 0, 0);
-        }
+    }
+    if (key_cave01_resource_bundle != NULL) {
+        delete key_cave01_resource_bundle;
+        key_cave01_resource_bundle = NULL;
     }
 }
 
-void TOKeyCave01::update_switch_off() {
-    if (glow_rising == 1) {
-        glow_color.r += 0.1f;
-        if (1.0f <= glow_color.r) {
-            glow_rising = 0;
-        }
-    } else {
-        glow_color.r = glow_color.r - 0.1f;
-        if (glow_color.r <= 0.0f) {
-            glow_rising = 1;
-        }
-    }
-    if (scale.y < 0.0f) {
-        scale.y = scale.y - -0.023333333f;
-    }
-    if (lid_angle > 0) {
-        lid_angle = lid_angle - 0x333;
-    }
-}
-
-void TOKeyCave01::update_switch_on() {
-    if (-0.7f < scale.y) {
-        scale.y += -0.023333333f;
-    }
-    if (lid_angle < ANGLE_DEGREES(45)) {
-        lid_angle = lid_angle + 0x333;
-    }
-}
-
-void TOKeyCave01::run_task() {
-    update_lock_state();
-    if (is_on != 1) {
-        update_switch_off();
-        if (is_confirm_pressed() == 1) {
-            send_switch_changed(1);
-            trigger_activate_sound();
-            is_on = 1;
-        }
-    } else {
-        update_switch_on();
-        if (is_confirm_pressed() != 1) {
-            send_switch_changed(0);
-            trigger_deactivate_sound();
-            is_on = 0;
-        }
-    }
+void *TOKeyCave01::create(ObjectSetData *set_data) {
+    return new TOKeyCave01(tl_05, set_data);
 }
 
 void TOKeyCave01::render() {
@@ -211,70 +165,116 @@ void TOKeyCave01::render() {
     }
 }
 
-void *TOKeyCave01::create(ObjectSetData *set_data) {
-    return new TOKeyCave01(tl_05, set_data);
-}
-
-void TOKeyCave01::free_objects() {
-    if (key_cave01_texture_lists != NULL) {
-        free_if_valid(key_cave01_texture_lists[0]);
-        if (key_cave01_texture_lists != NULL) {
-            delete[] key_cave01_texture_lists;
-            key_cave01_texture_lists = NULL;
+void TOKeyCave01::run_task() {
+    update_lock_state();
+    if (is_on != 1) {
+        update_switch_off();
+        if (is_confirm_pressed() == 1) {
+            send_switch_changed(1);
+            trigger_activate_sound();
+            is_on = 1;
+        }
+    } else {
+        update_switch_on();
+        if (is_confirm_pressed() != 1) {
+            send_switch_changed(0);
+            trigger_deactivate_sound();
+            is_on = 0;
         }
     }
-    if (key_cave01_resource_bundle != NULL) {
-        delete key_cave01_resource_bundle;
-        key_cave01_resource_bundle = NULL;
+}
+
+void TOKeyCave01::update_switch_on() {
+    if (-0.7f < scale.y) {
+        scale.y += -0.023333333f;
+    }
+    if (lid_angle < ANGLE_DEGREES(45)) {
+        lid_angle = lid_angle + 0x333;
     }
 }
 
-void TOKeyCave01::load_resources() {
-    s32 area = get_current_floor_area();
-    BmlResource *resource;
-
-    if (TContainerAncient01::is_global_state_in_table() == 1 || area == AREA_SEABED_UPPER || area == AREA_SEABED_LOWER) {
-        resource = new BmlResource(1, &fs_obj_key_jungle_resource_descriptor, 0, 0, NULL);
-        key_cave01_resource_bundle = resource;
-        key_cave01_texture_lists = new NJS_TEXLIST *[2];
-        key_cave01_texture_lists[0] = LoadPvmFileTls("fs_obj_key_jungle_red.gvm");
-        key_cave01_texture_lists[1] = key_cave01_resource_bundle->models[0].texlist;
-        key_cave_render_state = 1;
-        return;
+void TOKeyCave01::update_switch_off() {
+    if (glow_rising == 1) {
+        glow_color.r += 0.1f;
+        if (1.0f <= glow_color.r) {
+            glow_rising = 0;
+        }
+    } else {
+        glow_color.r = glow_color.r - 0.1f;
+        if (glow_color.r <= 0.0f) {
+            glow_rising = 1;
+        }
     }
-    resource = new BmlResource(1, &bm_fs_obj_do_doa_panel_resource_descriptor, 0, 0, NULL);
-    key_cave01_resource_bundle = resource;
-    key_cave01_texture_lists = new NJS_TEXLIST *[2];
-    key_cave01_texture_lists[0] = LoadPvmFileTls("fs_obj_do_doa_panelr.gvm");
-    key_cave01_texture_lists[1] = key_cave01_resource_bundle->models[0].texlist;
-    key_cave_render_state = 0;
+    if (scale.y < 0.0f) {
+        scale.y = scale.y - -0.023333333f;
+    }
+    if (lid_angle > 0) {
+        lid_angle = lid_angle - 0x333;
+    }
 }
 
-TOKeyCave01::~TOKeyCave01() {}
+void TOKeyCave01::trigger_activate_sound() {
+    s32 sound;
+    if (enable_v2_features == 1 && (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
+        sound = key_cave01_switch_sounds[get_current_floor_area()];
+        if (sound >= 0) {
+            play_sound_effect(sound, &position, 0, 0);
+        }
+    } else {
+        sound = key_cave01_switch_sounds[get_current_floor_area()];
+        if (sound >= 0) {
+            play_sound_effect(sound, &position, 0, 0);
+        }
+    }
+}
 
-TOKeyCave01::TOKeyCave01(TObject *parent, ObjectSetData *set_data) : TOKey(parent) {
-    m_name = key_cave01_class_name;
-    apply_object_set_data(set_data);
-    init_switch_id();
-    texlist = key_cave01_texture_lists[0];
-    model = key_cave01_resource_bundle->models[0].model;
-    view_range = 400.0f;
-    model_radius = 20.0f;
-    activate_range = 10.0f;
-    if (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen_active() == 1) {
-        if (mode != KEY_MODE_NONE && set_params[1] < 0) {
-            mode = KEY_MODE_TOGGLE;
+void TOKeyCave01::trigger_deactivate_sound() {
+    s32 sound;
+    if (enable_v2_features == 1 && (get_current_floor_area() == AREA_BATTLE1 || get_current_floor_area() == AREA_BATTLE2)) {
+        sound = key_cave01_switch_sounds[get_current_floor_area()];
+        if (sound >= 0) {
+            play_sound_effect(sound, &position, 0, 0);
+        }
+    } else {
+        sound = key_cave01_switch_sounds[get_current_floor_area()];
+        if (sound >= 0) {
+            play_sound_effect(sound, &position, 0, 0);
+        }
+    }
+}
+
+void TOKeyCave01::send_switch_changed(s32 flags) {
+    G_SwitchStateChanged_6x05 cmd;
+    cmd.init();
+    cmd.header.client_id = entity_id;
+    cmd.client_id = local_client_id;
+    cmd.switch_id = switch_id;
+    cmd.floor = get_current_floor();
+    cmd.flags = flags;
+    cmd.send();
+}
+
+// Pressed while a player stands on it (in once mode, latched once on).
+s32 TOKeyCave01::is_confirm_pressed() {
+    s32 pressed = 0;
+    s32 in_range;
+
+    switch (mode) {
+    case KEY_MODE_ONCE:
+        if (is_split_screen() == 1) {
+            in_range = is_any_player_in_range();
         } else {
-            mode = KEY_MODE_ONCE;
+            in_range = is_local_player_in_range();
         }
+        if (is_on == 1 || in_range == 1) {
+            pressed = 1;
+        }
+        break;
+    case KEY_MODE_TOGGLE:
+        pressed = is_any_player_in_range();
+        break;
     }
-    glow_color.a = 1.0f;
-    glow_color.r = 1.0f;
-    glow_color.g = 1.0f;
-    glow_color.b = 1.0f;
-    glow_rising = 0;
-    scale.z = 0.0f;
-    scale.y = 0.0f;
-    scale.x = 0.0f;
-    lid_angle = 0;
+    return pressed;
 }
+
+void TOKeyCave01::debug_draw_key_extra() {}

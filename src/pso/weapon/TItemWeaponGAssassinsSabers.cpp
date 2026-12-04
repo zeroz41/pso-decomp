@@ -7,14 +7,25 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-void TItemWeaponGAssassinsSabers::transform_model_node() {
-    switch (get_model_node_counter()) {
-    case 1:
-        rotate_matrix_x(NULL, pass1_angle);
-        return;
-    case 2:
-        rotate_matrix_x(NULL, pass2_angle);
-        return;
+TItem *TItemWeaponGAssassinsSabers::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponGAssassinsSabers(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponGAssassinsSabers::TItemWeaponGAssassinsSabers(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x600);
+    pass1_angle = 0;
+    pass2_angle = 0;
+}
+
+TItemWeaponGAssassinsSabers::~TItemWeaponGAssassinsSabers() {}
+
+void TItemWeaponGAssassinsSabers::update_attack() {
+    ::add_angle_clamped(&pass2_angle, -ANGLE_DEGREES(15), 0);
+    if (pass2_angle == 0) {
+        ::add_angle_clamped(&pass1_angle, -ANGLE_DEGREES(15), 0);
     }
 }
 
@@ -25,24 +36,13 @@ void TItemWeaponGAssassinsSabers::update_idle() {
     }
 }
 
-void TItemWeaponGAssassinsSabers::update_attack() {
-    ::add_angle_clamped(&pass2_angle, -ANGLE_DEGREES(15), 0);
-    if (pass2_angle == 0) {
-        ::add_angle_clamped(&pass1_angle, -ANGLE_DEGREES(15), 0);
+void TItemWeaponGAssassinsSabers::transform_model_node() {
+    switch (get_model_node_counter()) {
+    case 1:
+        rotate_matrix_x(NULL, pass1_angle);
+        return;
+    case 2:
+        rotate_matrix_x(NULL, pass2_angle);
+        return;
     }
-}
-
-TItemWeaponGAssassinsSabers::~TItemWeaponGAssassinsSabers() {}
-
-TItemWeaponGAssassinsSabers::TItemWeaponGAssassinsSabers(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x600);
-    pass1_angle = 0;
-    pass2_angle = 0;
-}
-
-TItem *TItemWeaponGAssassinsSabers::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponGAssassinsSabers(tl_05, item);
-    }
-    return NULL;
 }

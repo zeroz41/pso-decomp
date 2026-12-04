@@ -25,8 +25,39 @@ CollisionBody hanger_machine01_collision_body_parts[] = {
 const char *hanger_machine01_class_name = "TOHangerMachine01";
 BmlResource *hanger_machine01_bml_resource;
 
-void TOHangerMachine01::run_task() {
-    fan_angle += ANGLE_DEGREES(12);
+TOHangerMachine01::TOHangerMachine01(ObjectSetData *set_data) : TObjMapObject(tl_05) {
+    m_name = hanger_machine01_class_name;
+    apply_object_set_data(set_data);
+    model = hanger_machine01_bml_resource->models[0].model;
+    texlist = hanger_machine01_bml_resource->models[0].texlist;
+    view_range = 500.0f;
+    model_radius = 50.0f;
+    actorFlags |= 0x40000000;
+    init_collision_body_parts(this, hanger_machine01_collision_body_parts, 1);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    fan_angle = 0;
+}
+
+TOHangerMachine01::~TOHangerMachine01() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TOHangerMachine01::load_shared_resource() {
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_hanger_moto_resource_descriptor, 0, 0, NULL);
+    hanger_machine01_bml_resource = resource;
+}
+
+void TOHangerMachine01::free_static_model() {
+    if (hanger_machine01_bml_resource != NULL) {
+        delete hanger_machine01_bml_resource;
+        hanger_machine01_bml_resource = NULL;
+    }
+}
+
+void *TOHangerMachine01::create(ObjectSetData *set_data) {
+    return new TOHangerMachine01(set_data);
 }
 
 // The hangar body, its two optional arms (scale.y and scale.x switch them
@@ -84,37 +115,6 @@ void TOHangerMachine01::render() {
     }
 }
 
-void *TOHangerMachine01::create(ObjectSetData *set_data) {
-    return new TOHangerMachine01(set_data);
-}
-
-void TOHangerMachine01::free_static_model() {
-    if (hanger_machine01_bml_resource != NULL) {
-        delete hanger_machine01_bml_resource;
-        hanger_machine01_bml_resource = NULL;
-    }
-}
-
-void TOHangerMachine01::load_shared_resource() {
-    BmlResource *resource = new BmlResource(1, &bm_fs_obj_hanger_moto_resource_descriptor, 0, 0, NULL);
-    hanger_machine01_bml_resource = resource;
-}
-
-TOHangerMachine01::~TOHangerMachine01() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
-}
-
-TOHangerMachine01::TOHangerMachine01(ObjectSetData *set_data) : TObjMapObject(tl_05) {
-    m_name = hanger_machine01_class_name;
-    apply_object_set_data(set_data);
-    model = hanger_machine01_bml_resource->models[0].model;
-    texlist = hanger_machine01_bml_resource->models[0].texlist;
-    view_range = 500.0f;
-    model_radius = 50.0f;
-    actorFlags |= 0x40000000;
-    init_collision_body_parts(this, hanger_machine01_collision_body_parts, 1);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    fan_angle = 0;
+void TOHangerMachine01::run_task() {
+    fan_angle += ANGLE_DEGREES(12);
 }

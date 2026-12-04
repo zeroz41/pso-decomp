@@ -4,11 +4,24 @@
 #include "pso/system/vector.h"
 #include <ginja/MatrixOps.h>
 
-
 const char TBoss1DragonEffBreath::class_name_string[] = "TBoss1DragonEffBreath";
 const char *TBoss1DragonEffBreath::name = TBoss1DragonEffBreath::class_name_string;
 
-void TBoss1DragonEffBreath::render() {}
+TBoss1DragonEffBreath::TBoss1DragonEffBreath(TObject *parent, Vec *initial_position,
+                                             Vec *direction) : TObject(parent) {
+    m_name = TBoss1DragonEffBreath::name;
+    VecCopy(&position, initial_position);
+    VecCopy(&velocity, direction);
+    velocity.x *= 5.0f;
+    velocity.y *= 5.0f;
+    velocity.z *= 5.0f;
+    attack_history = new AreaAttackHistory(4);
+}
+
+TBoss1DragonEffBreath::~TBoss1DragonEffBreath() {
+    delete attack_history;
+    attack_history = NULL;
+}
 
 void TBoss1DragonEffBreath::run_task() {
     vec3_add_to(&position, &velocity);
@@ -22,18 +35,4 @@ void TBoss1DragonEffBreath::run_task() {
     }
 }
 
-TBoss1DragonEffBreath::~TBoss1DragonEffBreath() {
-    delete attack_history;
-    attack_history = NULL;
-}
-
-TBoss1DragonEffBreath::TBoss1DragonEffBreath(TObject *parent, Vec *initial_position,
-                                             Vec *direction) : TObject(parent) {
-    m_name = TBoss1DragonEffBreath::name;
-    VecCopy(&position, initial_position);
-    VecCopy(&velocity, direction);
-    velocity.x *= 5.0f;
-    velocity.y *= 5.0f;
-    velocity.z *= 5.0f;
-    attack_history = new AreaAttackHistory(4);
-}
+void TBoss1DragonEffBreath::render() {}

@@ -16,7 +16,6 @@
 #include "pso/ui/TCharSaveSequence.h"
 
 #pragma push
-#pragma readonly_strings on
 #pragma const_strings off
 // The logo textures: eight ADX, eight SEGA and eight Sonic Team frames.
 NJS_TEXNAME texture_logo_e_texnames[24] = {
@@ -53,19 +52,34 @@ NJS_TEXLIST *logo_texture_e_handle;
 int TAdSEGAlogo::state;
 int sega_logo_done_flag;
 
-void TAdSEGAlogo::destroy_and_mark_done(TObject *fade) {
+void TLogo::request_exit(TObject *fade) {
     fade->queue_destruction();
-    sega_logo_done_flag = 1;
+    TLogo::exit_requested_flag = 1;
 }
 
-void TAdSEGAlogo::request_destroy(TObject *fade) {
-    fade->queue_destruction();
-    TAdSEGAlogo::state = 1;
+void register_texture_logo_e(void) {
+    logo_texture_e_handle = &texture_logo_e_descriptor;
+    load_streamed_prs_texture("logo_e", &texture_logo_e_descriptor);
 }
 
-void TAdSEGAlogo::render() {
-    render_logo_with_default(logo_texture_e_handle, 8, -1, -150.0f);
+void free_held_object() {
+    if (logo_texture_e_handle != NULL) {
+        release_texture_list(logo_texture_e_handle);
+        logo_texture_e_handle = NULL;
+    }
 }
+
+TAdSEGAlogo::TAdSEGAlogo(TObject *parent) : TObject(parent) {
+    m_name = TAdSEGAlogo::class_name;
+    m_wait_frames = 0;
+    TAdSEGAlogo::state = 0;
+    sega_logo_done_flag = 0;
+    init_logo_state(0);
+    new TScreenFadeIn(tl_00, request_destroy);
+}
+
+TAdSEGAlogo::~TAdSEGAlogo() {}
+
 void TAdSEGAlogo::run_task() {
     switch (TAdSEGAlogo::state) {
     case 0:
@@ -81,31 +95,16 @@ void TAdSEGAlogo::run_task() {
     }
 }
 
-TAdSEGAlogo::~TAdSEGAlogo() {}
-
-TAdSEGAlogo::TAdSEGAlogo(TObject *parent) : TObject(parent) {
-    m_name = TAdSEGAlogo::class_name;
-    m_wait_frames = 0;
-    TAdSEGAlogo::state = 0;
-    sega_logo_done_flag = 0;
-    init_logo_state(0);
-    new TScreenFadeIn(tl_00, request_destroy);
+void TAdSEGAlogo::render() {
+    render_logo_with_default(logo_texture_e_handle, 8, -1, -150.0f);
 }
 
-void free_held_object() {
-    if (logo_texture_e_handle != NULL) {
-        release_texture_list(logo_texture_e_handle);
-        logo_texture_e_handle = NULL;
-    }
-}
-
-#pragma readonly_strings on
-void register_texture_logo_e(void) {
-    logo_texture_e_handle = &texture_logo_e_descriptor;
-    load_streamed_prs_texture("logo_e", &texture_logo_e_descriptor);
-}
-
-void TLogo::request_exit(TObject *fade) {
+void TAdSEGAlogo::request_destroy(TObject *fade) {
     fade->queue_destruction();
-    TLogo::exit_requested_flag = 1;
+    TAdSEGAlogo::state = 1;
+}
+
+void TAdSEGAlogo::destroy_and_mark_done(TObject *fade) {
+    fade->queue_destruction();
+    sega_logo_done_flag = 1;
 }

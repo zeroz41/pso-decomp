@@ -16,8 +16,6 @@
 #include "pso/system/memory.h"
 #include "pso/render/psoLoadTexture.h"
 
-#pragma readonly_strings on
-
 char texture_prs_disc_filename_buffer[128];
 char texture_prs_stream_filename_buffer[128];
 // The texture entries and the 28-byte name slots bind_gvm_texture_list loads a PVM through (512 of each,
@@ -25,29 +23,48 @@ char texture_prs_stream_filename_buffer[128];
 NJS_TEXNAME *temporary_texture_entries;
 s32 temporary_texture_names;
 
-s32 set_texlist(NJS_TEXLIST *texlist) {
+void init_buffers(void) {
+    NJS_TEXNAME *entries = static_cast<NJS_TEXNAME *>(xmalloc(TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME)));
+    temporary_texture_entries = entries;
+    memset(entries, 0, TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME));
+    temporary_texture_names = (saddr)xmalloc(TEMPORARY_TEXTURE_COUNT * 28);
+}
+
+s32 load_texture_if_valid(NJS_TEXLIST *texlist) {
     if (texlist == NULL) {
         return 0;
     }
-    set_texture_list(texlist);
+    load_texture_list(texlist);
     return 1;
 }
 
-
-s32 load_streamed_prs_texture(const char *name, NJS_TEXLIST *texlist) {
-    void *h;
-    void *buf;
-    sprintf(texture_prs_stream_filename_buffer, "%s.prs", name);
-    h = load_disc_file(texture_prs_stream_filename_buffer);
-    if (h == NULL) {
-        safe_free(h);
+s32 free_texture_if_valid(NJS_TEXLIST *texlist) {
+    if (texlist == NULL) {
         return 0;
     }
-    buf = alloc(0x100000);
-    prs_decompress_buffer(h, buf);
-    load_gvm_texture_archive(buf, texlist);
-    safe_free(buf);
-    safe_free(h);
+    release_texture_list(texlist);
+    return 1;
+}
+
+s32 bind_gvm_texture_list(const char *name, NJS_TEXLIST *texlist) {
+    NJS_TEXLIST temporary_texture_list;
+    NJS_TEXNAME *d;
+    s32 i;
+    s32 n;
+    if (name == NULL || texlist == NULL) {
+        return 0;
+    }
+    memset(temporary_texture_entries, 0, TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME));
+    bind_texture_name_table(&temporary_texture_list, temporary_texture_entries, temporary_texture_names, TEMPORARY_TEXTURE_COUNT);
+    if (psoLoadTexturePvmFile(name, &temporary_texture_list) == -1) {
+        return 0;
+    }
+    n = texlist->nbTexture;
+    d = texlist->textures;
+    for (i = 0; i < n; i++) {
+        d[i].texture = temporary_texture_entries[i].texture;
+        d[i].attr = temporary_texture_entries[i].attr;
+    }
     return 1;
 }
 
@@ -74,48 +91,27 @@ s32 load_disc_prs_texture(const char *name, NJS_TEXLIST *texlist) {
     return 0;
 }
 
-s32 bind_gvm_texture_list(const char *name, NJS_TEXLIST *texlist) {
-    NJS_TEXLIST temporary_texture_list;
-    NJS_TEXNAME *d;
-    s32 i;
-    s32 n;
-    if (name == NULL || texlist == NULL) {
+s32 load_streamed_prs_texture(const char *name, NJS_TEXLIST *texlist) {
+    void *h;
+    void *buf;
+    sprintf(texture_prs_stream_filename_buffer, "%s.prs", name);
+    h = load_disc_file(texture_prs_stream_filename_buffer);
+    if (h == NULL) {
+        safe_free(h);
         return 0;
     }
-    memset(temporary_texture_entries, 0, TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME));
-    bind_texture_name_table(&temporary_texture_list, temporary_texture_entries, temporary_texture_names, TEMPORARY_TEXTURE_COUNT);
-    if (psoLoadTexturePvmFile(name, &temporary_texture_list) == -1) {
-        return 0;
-    }
-    n = texlist->nbTexture;
-    d = texlist->textures;
-    for (i = 0; i < n; i++) {
-        d[i].texture = temporary_texture_entries[i].texture;
-        d[i].attr = temporary_texture_entries[i].attr;
-    }
+    buf = alloc(0x100000);
+    prs_decompress_buffer(h, buf);
+    load_gvm_texture_archive(buf, texlist);
+    safe_free(buf);
+    safe_free(h);
     return 1;
 }
 
-s32 free_texture_if_valid(NJS_TEXLIST *texlist) {
+s32 set_texlist(NJS_TEXLIST *texlist) {
     if (texlist == NULL) {
         return 0;
     }
-    release_texture_list(texlist);
+    set_texture_list(texlist);
     return 1;
 }
-
-s32 load_texture_if_valid(NJS_TEXLIST *texlist) {
-    if (texlist == NULL) {
-        return 0;
-    }
-    load_texture_list(texlist);
-    return 1;
-}
-
-void init_buffers(void) {
-    NJS_TEXNAME *entries = static_cast<NJS_TEXNAME *>(xmalloc(TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME)));
-    temporary_texture_entries = entries;
-    memset(entries, 0, TEMPORARY_TEXTURE_COUNT * sizeof(NJS_TEXNAME));
-    temporary_texture_names = (saddr)xmalloc(TEMPORARY_TEXTURE_COUNT * 28);
-}
-

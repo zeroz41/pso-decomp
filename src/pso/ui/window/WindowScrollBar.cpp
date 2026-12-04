@@ -12,19 +12,15 @@
 // Its .sdata2 pool (0.0f of WindowScrollBar::clamp_offset, then draw_window_scrollbar's floats) starts at the
 // 8-aligned start and is padded up to TWindowSetLevelUp's " +", which starts the next TU's pool.
 
+WindowScrollBar::WindowScrollBar(const NJS_POINT2 *extent) {
+    set_extent(extent);
+    frame = 0;
+}
 
-s32 WindowScrollBar::clamp_offset(f32 *offset, const NJS_POINT2 *visible) const {
-    f32 room;
-    if (extent.y < visible->y || offset[1] < 0.0f) {
-        offset[1] = 0.0f;
-        return 1;
-    }
-    room = extent.y - visible->y;
-    if (offset[1] > room) {
-        offset[1] = room;
-        return 1;
-    }
-    return 0;
+WindowScrollBar::~WindowScrollBar() {}
+
+void WindowScrollBar::increment_counter() {
+    frame++;
 }
 
 void draw_window_scrollbar(const WindowScrollBar *scroll, WindowDrawContext *context, const f32 *offset) {
@@ -82,13 +78,16 @@ void draw_window_scrollbar(const WindowScrollBar *scroll, WindowDrawContext *con
     end_screen_draw();
 }
 
-void WindowScrollBar::increment_counter() {
-    frame++;
-}
-
-WindowScrollBar::~WindowScrollBar() {}
-
-WindowScrollBar::WindowScrollBar(const NJS_POINT2 *extent) {
-    set_extent(extent);
-    frame = 0;
+s32 WindowScrollBar::clamp_offset(f32 *offset, const NJS_POINT2 *visible) const {
+    f32 room;
+    if (extent.y < visible->y || offset[1] < 0.0f) {
+        offset[1] = 0.0f;
+        return 1;
+    }
+    room = extent.y - visible->y;
+    if (offset[1] > room) {
+        offset[1] = room;
+        return 1;
+    }
+    return 0;
 }

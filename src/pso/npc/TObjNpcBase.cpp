@@ -1,4 +1,4 @@
-#pragma readonly_strings on
+#pragma defer_codegen off
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/quest/TQuestManager.h"
 #include <ginja/MatrixStack.h>

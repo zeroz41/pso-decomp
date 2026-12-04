@@ -15,9 +15,23 @@
 #include "pso/camera/TObjLiveCamera.h"
 #include "pso/map/area/AreaScene.h"
 
-void create_boss8_piller_ctrl(const Vec *position, u16 id, f32 ignored) {
-    new TObjBoss8PillerCtrl(tl_05, ignored, position, id);
+// Load and release hooks in pairs, run forwards by run_load_callback_table and backwards by call_funcs_reverse.
+void (*static_resource_callback_table[10])(void) = {
+    TBoss8DragonEffTail::load_statics, TBoss8DragonEffTail::free_statics,
+    reset_live_camera_ctrl_globals, release_live_camera_ctrl_globals,
+    TObjLiveCamera::load_static_resource, TObjLiveCamera::free_static_resource,
+    TObjBoss8Piller::load_resource_descriptor, TObjBoss8Piller::free_held_object,
+    TObjBoss8DemoRoom::load_resource, TObjBoss8DemoRoom::free_static_instance,
+};
+
+void load_static_resource_callbacks(void) {
+    run_load_callback_table(static_resource_callback_table, sizeof(static_resource_callback_table));
 }
+
+void free_static_resource_callbacks(void) {
+    call_funcs_reverse(static_resource_callback_table, (unsigned int)(sizeof(static_resource_callback_table)));
+}
+
 void create_boss8_demo_objects(void) {
     if (!is_split_screen()) {
         new TObjLiveCameraCtrl(tl_05);
@@ -29,18 +43,6 @@ void create_boss8_demo_objects(void) {
     }
 }
 
-// Load and release hooks in pairs, run forwards by run_load_callback_table and backwards by call_funcs_reverse.
-void (*static_resource_callback_table[10])(void) = {
-    TBoss8DragonEffTail::load_statics, TBoss8DragonEffTail::free_statics,
-    reset_live_camera_ctrl_globals, release_live_camera_ctrl_globals,
-    TObjLiveCamera::load_static_resource, TObjLiveCamera::free_static_resource,
-    TObjBoss8Piller::load_resource_descriptor, TObjBoss8Piller::free_held_object,
-    TObjBoss8DemoRoom::load_resource, TObjBoss8DemoRoom::free_static_instance,
-};
-
-void free_static_resource_callbacks(void) {
-    call_funcs_reverse(static_resource_callback_table, (unsigned int)(sizeof(static_resource_callback_table)));
-}
-void load_static_resource_callbacks(void) {
-    run_load_callback_table(static_resource_callback_table, sizeof(static_resource_callback_table));
+void create_boss8_piller_ctrl(const Vec *position, u16 id, f32 ignored) {
+    new TObjBoss8PillerCtrl(tl_05, ignored, position, id);
 }

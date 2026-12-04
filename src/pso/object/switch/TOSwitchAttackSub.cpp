@@ -19,34 +19,40 @@
 const char *switch_attack_name = "TOSwitchAttack";
 const char *switch_attack_sub_name = "TOSwitchAttackSub";
 
-void TOSwitchAttackSub::run_task() {
-    f32 playerDistance;
-    TObjPlayer *player;
-    if (is_current_floor_switch_set(stopSwitchId) == 1) {
-        queue_destruction();
-        return;
-    }
-    if (!is_current_floor_switch_set(requiredSwitchId)) {
-        queue_destruction();
-        return;
-    }
-    if (particle != 0 && (player = get_player_by_client_id(local_client_id)) != 0 && camera_ctrl_instance != NULL) {
-        playerDistance = horizontal_distance_squared(&player->position, &camera_ctrl_instance->pos);
-        if (2.0f * horizontal_distance_squared(&position, &camera_ctrl_instance->pos) < playerDistance) {
-            particle->enable();
-            return;
-        }
-        particle->clear_active_flag();
-    }
-}
-
-TOSwitchAttackSub::~TOSwitchAttackSub() {
-    if (particle != nullptr) ((TObject *)particle)->queue_destruction();
-}
-
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
+
+void TOSwitchAttack::init_params() {
+    f32 x;
+
+    this->effect_type = (u8) this->rotation.x;
+    x = this->scale.x;
+    this->range_sq = (f32) (x * x);
+    this->damage = (f32) (this->scale.y * (2.0f * (game_difficulty_selection + 1)));
+    this->size = (f32) this->scale.z;
+    if ((u8) this->effect_type >= 21U) {
+        this->effect_type = 0U;
+    }
+    this->fired = 0;
+    this->trigger_switch = (u16) this->set_params[0];
+    if ((u16) this->trigger_switch >= 256U) {
+        this->trigger_switch = 0xFFFFU;
+    }
+    this->stop_switch = (u16) this->set_params[1];
+    if ((u16) this->stop_switch >= 256U) {
+        this->stop_switch = 0xFFFFU;
+    }
+    this->repeatable = (u16) this->set_params[2];
+    if ((u16) this->repeatable > 1U) {
+        this->repeatable = 1U;
+    }
+}
+
+void TOSwitchAttack::create_sub(s32 stop_switch, s32 required_switch, s32 type, f32 scale) {
+    new TOSwitchAttackSub(this, stop_switch, required_switch, (u32)type, scale);
+}
+
 TOSwitchAttackSub::TOSwitchAttackSub(TObject *parent, s32 stop_switch, s32 required_switch, u32 type, f32 scale) : TObject(parent) {
     Angle3 rotation;
     m_name = switch_attack_sub_name;
@@ -75,34 +81,27 @@ TOSwitchAttackSub::TOSwitchAttackSub(TObject *parent, s32 stop_switch, s32 requi
     }
 }
 
-
-void TOSwitchAttack::create_sub(s32 stop_switch, s32 required_switch, s32 type, f32 scale) {
-    new TOSwitchAttackSub(this, stop_switch, required_switch, (u32)type, scale);
+TOSwitchAttackSub::~TOSwitchAttackSub() {
+    if (particle != nullptr) ((TObject *)particle)->queue_destruction();
 }
 
-
-void TOSwitchAttack::init_params() {
-    f32 x;
-
-    this->effect_type = (u8) this->rotation.x;
-    x = this->scale.x;
-    this->range_sq = (f32) (x * x);
-    this->damage = (f32) (this->scale.y * (2.0f * (game_difficulty_selection + 1)));
-    this->size = (f32) this->scale.z;
-    if ((u8) this->effect_type >= 21U) {
-        this->effect_type = 0U;
+void TOSwitchAttackSub::run_task() {
+    f32 playerDistance;
+    TObjPlayer *player;
+    if (is_current_floor_switch_set(stopSwitchId) == 1) {
+        queue_destruction();
+        return;
     }
-    this->fired = 0;
-    this->trigger_switch = (u16) this->set_params[0];
-    if ((u16) this->trigger_switch >= 256U) {
-        this->trigger_switch = 0xFFFFU;
+    if (!is_current_floor_switch_set(requiredSwitchId)) {
+        queue_destruction();
+        return;
     }
-    this->stop_switch = (u16) this->set_params[1];
-    if ((u16) this->stop_switch >= 256U) {
-        this->stop_switch = 0xFFFFU;
-    }
-    this->repeatable = (u16) this->set_params[2];
-    if ((u16) this->repeatable > 1U) {
-        this->repeatable = 1U;
+    if (particle != 0 && (player = get_player_by_client_id(local_client_id)) != 0 && camera_ctrl_instance != NULL) {
+        playerDistance = horizontal_distance_squared(&player->position, &camera_ctrl_instance->pos);
+        if (2.0f * horizontal_distance_squared(&position, &camera_ctrl_instance->pos) < playerDistance) {
+            particle->enable();
+            return;
+        }
+        particle->clear_active_flag();
     }
 }

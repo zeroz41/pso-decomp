@@ -1,5 +1,5 @@
 // Emit the native Word Select methods in their original order.
-#pragma defer_codegen on
+
 
 #include <ginja/GinjaMaterialState.h>
 #include "pso/ui/window/WindowLayoutEntries.h"
@@ -18,15 +18,10 @@
 
 const char *TWindowDD_WS_Word::class_name = "TWindowDD_WS_Word";
 
-
-
-
-
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayoutRecord.h"
 #include "fused.h"
-
 
 TWindowDD_WS_WordLayout word_select_page_layout = {
     1, 1,
@@ -36,9 +31,6 @@ __declspec(section ".data") f32 word_page_position[2] = {word_page_x, word_page_
 WindowDescriptor word_select_page_descriptor = {
     {word_page_width, word_page_height}, word_page_depth, &word_select_page_layout, 3,
 };
-
-
-
 
 TWindowDD_WS_Word *TWindowDD_WS_Word::create(s32 element_list, s32 rows) {
     word_select_page_layout.rows = rows;
@@ -188,6 +180,7 @@ void TWindowDD_WS_Word::init_and_mark_text_refresh() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TWindowDD_WS_Word::run_task() {
     s32 count;
     s32 first_visible;

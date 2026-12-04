@@ -1,9 +1,6 @@
 #include "pso/system/BmlAccessors.h"
 // The bridges: TObjHashiBase and its three set objects TObjHashi,
 // TObjHashiVersus1 and TObjHashiVersus2, and the packet 6x78 slot timers.
-//
-// Built -inline off,deferred: the functions come out last to first, so the
-// file is written from the end of the unit's .text back.
 #include "types.h"
 #include "pso/object/TObjHashi.h"
 #include "pso/object/TObjHashiVersus1.h"

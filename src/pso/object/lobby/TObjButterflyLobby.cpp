@@ -35,68 +35,44 @@ const char *butterfly_lobby_name = "TObjButterflyLobby";
 
 BmlResource *lobby_butterfly_bml_resource;
 
-void TObjButterflyLobby::draw_butterfly() {
-    f32 size;
-
-    push_matrix();
-    post_translate_matrix(&position.x);
-    rotate_matrix_y(0, rotation.y);
-    rotate_matrix_x(0, -ANGLE_DEGREES(45));
-    if ((s32) appear_state != 3) {
-        size = appear_scale;
-        scale_matrix(0, size, size, size);
-    }
-    draw_ginja_model_with_motion(lobby_model, get_bml_motion(lobby_butterfly_bml_resource, 0), animation_frame);
-    pop_matrix();
+void load_lobby_butterfly_bml_resource(void) {
+    lobby_butterfly_bml_resource = new BmlResource(1, &bm_butterfly_lobby_resource_descriptor, 0, 0, NULL);
 }
 
-void TObjButterflyLobby::init_params() {
-    VecCopy(&this->hover_origin, &this->position);
-    this->velocity.x = 0.0f;
-    this->velocity.y = 0.0f;
-    this->velocity.z = 0.0f;
-    animation_frame = (0.5f * ((1.0f / 32768.0f) * (f32) rand()));
-    this->lift = 0.0f;
-    this->flight_state = 0;
-    this->rising = 0;
-    this->state_timer = 30;
-    this->bob_phase = 0;
+void TObjButterflyLobby::destroy_instance() {
+    if (lobby_butterfly_bml_resource != NULL) {
+        delete lobby_butterfly_bml_resource;
+        lobby_butterfly_bml_resource = NULL;
+    }
 }
 
-void TObjButterflyLobby::render() {
-    if ((this->update_object_view_visibility(400.0f, 20.0f) != 0) && ((s32) this->appear_state != 0)) {
-        set_texture_list(this->model_textures);
-        draw_butterfly();
-    }
+void *TObjButterflyLobby::create(ObjectSetData *set_data) {
+    return new TObjButterflyLobby(tl_05, set_data);
 }
-void TObjButterflyLobby::update_fade() {
-    switch (appear_state) {
-    case 0:
-        if (TLobbyEventTheme::ended() != 0) {
-            appear_state = 2;
-        }
-        break;
-    case 2:
-        appear_scale += 0.1f;
-        if (appear_scale >= 1.0f) {
-            appear_scale = 1.0f;
-            appear_state = 3;
-        }
-        break;
-    case 1:
-        appear_scale -= 0.1f;
-        if (appear_scale <= 0.0f) {
-            appear_scale = 0.0f;
-            appear_state = 0;
-        }
-        break;
-    case 3:
-    default:
-        if (TLobbyEventTheme::started() != 0) {
-            appear_state = 1;
-        }
-        break;
+
+TObjButterflyLobby::TObjButterflyLobby(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    m_name = butterfly_lobby_name;
+    VecCopy(&position, &set_data->position);
+    copy_xyz(&rotation, set_data->rotation);
+    VecCopy(&scale, &set_data->scale);
+    if (is_lobby_event_active()) {
+        appear_state = 0;
+    } else {
+        appear_state = 3;
     }
+    appear_scale = 1.0f;
+    if (set_data->set_params[0] < 1) {
+        lobby_model = get_bml_model(lobby_butterfly_bml_resource, 0);
+        model_textures = get_bml_texlist(lobby_butterfly_bml_resource, 0);
+    } else {
+        lobby_model = get_bml_model(lobby_butterfly_bml_resource, 1);
+        model_textures = get_bml_texlist(lobby_butterfly_bml_resource, 1);
+    }
+    init_params();
+}
+
+TObjButterflyLobby::~TObjButterflyLobby() {
+
 }
 
 #define FRND() ((1.0f / 32768.0f) * (f32)rand())
@@ -255,42 +231,67 @@ void TObjButterflyLobby::run_task() {
 }
 #pragma fp_contract reset
 
-TObjButterflyLobby::~TObjButterflyLobby() {
-
-}
-TObjButterflyLobby::TObjButterflyLobby(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    m_name = butterfly_lobby_name;
-    VecCopy(&position, &set_data->position);
-    copy_xyz(&rotation, set_data->rotation);
-    VecCopy(&scale, &set_data->scale);
-    if (is_lobby_event_active()) {
-        appear_state = 0;
-    } else {
-        appear_state = 3;
-    }
-    appear_scale = 1.0f;
-    if (set_data->set_params[0] < 1) {
-        lobby_model = get_bml_model(lobby_butterfly_bml_resource, 0);
-        model_textures = get_bml_texlist(lobby_butterfly_bml_resource, 0);
-    } else {
-        lobby_model = get_bml_model(lobby_butterfly_bml_resource, 1);
-        model_textures = get_bml_texlist(lobby_butterfly_bml_resource, 1);
-    }
-    init_params();
-}
-
-
-void *TObjButterflyLobby::create(ObjectSetData *set_data) {
-    return new TObjButterflyLobby(tl_05, set_data);
-}
-
-void TObjButterflyLobby::destroy_instance() {
-    if (lobby_butterfly_bml_resource != NULL) {
-        delete lobby_butterfly_bml_resource;
-        lobby_butterfly_bml_resource = NULL;
+void TObjButterflyLobby::update_fade() {
+    switch (appear_state) {
+    case 0:
+        if (TLobbyEventTheme::ended() != 0) {
+            appear_state = 2;
+        }
+        break;
+    case 2:
+        appear_scale += 0.1f;
+        if (appear_scale >= 1.0f) {
+            appear_scale = 1.0f;
+            appear_state = 3;
+        }
+        break;
+    case 1:
+        appear_scale -= 0.1f;
+        if (appear_scale <= 0.0f) {
+            appear_scale = 0.0f;
+            appear_state = 0;
+        }
+        break;
+    case 3:
+    default:
+        if (TLobbyEventTheme::started() != 0) {
+            appear_state = 1;
+        }
+        break;
     }
 }
 
-void load_lobby_butterfly_bml_resource(void) {
-    lobby_butterfly_bml_resource = new BmlResource(1, &bm_butterfly_lobby_resource_descriptor, 0, 0, NULL);
+void TObjButterflyLobby::render() {
+    if ((this->update_object_view_visibility(400.0f, 20.0f) != 0) && ((s32) this->appear_state != 0)) {
+        set_texture_list(this->model_textures);
+        draw_butterfly();
+    }
+}
+
+void TObjButterflyLobby::init_params() {
+    VecCopy(&this->hover_origin, &this->position);
+    this->velocity.x = 0.0f;
+    this->velocity.y = 0.0f;
+    this->velocity.z = 0.0f;
+    animation_frame = (0.5f * ((1.0f / 32768.0f) * (f32) rand()));
+    this->lift = 0.0f;
+    this->flight_state = 0;
+    this->rising = 0;
+    this->state_timer = 30;
+    this->bob_phase = 0;
+}
+
+void TObjButterflyLobby::draw_butterfly() {
+    f32 size;
+
+    push_matrix();
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(0, rotation.y);
+    rotate_matrix_x(0, -ANGLE_DEGREES(45));
+    if ((s32) appear_state != 3) {
+        size = appear_scale;
+        scale_matrix(0, size, size, size);
+    }
+    draw_ginja_model_with_motion(lobby_model, get_bml_motion(lobby_butterfly_bml_resource, 0), animation_frame);
+    pop_matrix();
 }

@@ -24,24 +24,27 @@
 #pragma auto_inline off
 #pragma dont_inline off
 
-void TObjEneMorfosGroundShot::hit_target_in_range(TObjChara *target, TObjCollidable *owner) {
-    Vec v = pos;
-    subtract_vector(&v, &vel);
-    if (target != 0 && target != owner && !(target->actorFlags & 0x04000A00)) {
-        if (!(xz_distance_squared(&v, &target->body_center) > (1.5f * morfos_projectile_speed) * (1.5f * morfos_projectile_speed))) {
-            DirectAttackPayload hit = {0, morfos_param_table_speed_copy};
-            target->receive_direct_attack(owner, hit, 0, -1, -1);
-        }
-    }
+TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner) : TObjCollidable(tl_06) {
+    Angle3 a;
+    VecCopy(&pos, start);
+    distance = 0.0f;
+    owner_id = owner->get_entity_id();
+    a.x = 0;
+    a.y = angle - ANGLE_DEGREES(90);
+    a.z = ANGLE_DEGREES(90);
+    vel.x = morfos_projectile_speed * sin_table_lookup(angle);
+    vel.y = 0.0f;
+    vel.z = morfos_projectile_speed * cos_table_lookup(angle);
+    effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(const_cast<Vec *>(start), &a, 531, 2);
+    VecCopy(&ground_pos, &pos);
+    snap_to_ground(&ground_pos);
+    ground_timer = 0;
 }
 
-s32 TObjEneMorfosGroundShot::snap_to_ground(Vec *position) {
-    CsnHit *hit = csnVecterUnder(position, 0x16EF);
-    if (hit == NULL) {
-        return 0;
+TObjEneMorfosGroundShot::~TObjEneMorfosGroundShot() {
+    if (effect != NULL) {
+        effect->queue_destruction();
     }
-    VecCopy(position, &hit->contact->point);
-    return 1;
 }
 
 void TObjEneMorfosGroundShot::run_task() {
@@ -81,25 +84,22 @@ void TObjEneMorfosGroundShot::run_task() {
     }
 }
 
-TObjEneMorfosGroundShot::~TObjEneMorfosGroundShot() {
-    if (effect != NULL) {
-        effect->queue_destruction();
+s32 TObjEneMorfosGroundShot::snap_to_ground(Vec *position) {
+    CsnHit *hit = csnVecterUnder(position, 0x16EF);
+    if (hit == NULL) {
+        return 0;
     }
+    VecCopy(position, &hit->contact->point);
+    return 1;
 }
 
-TObjEneMorfosGroundShot::TObjEneMorfosGroundShot(const Vec *start, s32 angle, TObjChara *owner) : TObjCollidable(tl_06) {
-    Angle3 a;
-    VecCopy(&pos, start);
-    distance = 0.0f;
-    owner_id = owner->get_entity_id();
-    a.x = 0;
-    a.y = angle - ANGLE_DEGREES(90);
-    a.z = ANGLE_DEGREES(90);
-    vel.x = morfos_projectile_speed * sin_table_lookup(angle);
-    vel.y = 0.0f;
-    vel.z = morfos_projectile_speed * cos_table_lookup(angle);
-    effect = (TParticleCtrl *)spawn_particle_effect_with_rotation(const_cast<Vec *>(start), &a, 531, 2);
-    VecCopy(&ground_pos, &pos);
-    snap_to_ground(&ground_pos);
-    ground_timer = 0;
+void TObjEneMorfosGroundShot::hit_target_in_range(TObjChara *target, TObjCollidable *owner) {
+    Vec v = pos;
+    subtract_vector(&v, &vel);
+    if (target != 0 && target != owner && !(target->actorFlags & 0x04000A00)) {
+        if (!(xz_distance_squared(&v, &target->body_center) > (1.5f * morfos_projectile_speed) * (1.5f * morfos_projectile_speed))) {
+            DirectAttackPayload hit = {0, morfos_param_table_speed_copy};
+            target->receive_direct_attack(owner, hit, 0, -1, -1);
+        }
+    }
 }

@@ -24,12 +24,9 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel.h"
 #include "AngleUnits.h"
 
-#pragma push
-#pragma readonly_strings on
 
 const char *ez_rope_base_name = "TObjEZRopeBase";
 const char *TObjHMS_EZRope_Player::class_name = "TObjHMS_EZRope_Player";
-#pragma pop
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
@@ -41,9 +38,6 @@ TObjEZRopeEnd ezrope_default_end = {0, {0.0f, 0.0f, 0.0f}};
 TObjEZRopeCollider ezrope_default_collider = {0.0f, {0.0f, 0.0f, 0.0f}};
 Vec ez_bone_rot_player_chain_gravity = {0.0f, -0.75f, 0.0f};
 
-
-
-// Built with -inline off,deferred: functions are emitted last to first, so they are written in reverse.
 
 MtxP TObjMotion::get_joint_matrix(s32 joint) {
     return (MtxP)(this->joint_matrices[joint]);

@@ -66,8 +66,6 @@ player_stats *ill_gill_boss_registration_id;
 ActorParamBlock *ill_gill_resistance_params;
 IllGillAttackBehavior * illGillAttackBehavior;
 s32 illGillModelNodeIndex;
-}
-extern "C" {
 extern const char *TObjEneIllGill_model_file_list[2];
 extern const char *TObjEneIllGill_motion_name_table[11];
 Vec illGillWeaponEffectPosition;
@@ -113,7 +111,6 @@ const Vec ill_gill_target_zero_vec = {0.0f, 0.0f, 0.0f};
 const char *ill_gill_kage_class_name = "TObjIllGillKage";
 }
 
-#pragma defer_codegen on
 void TObjEneIllGill::load_shared_resources() {
     BmlResource *resource;
     Vec *q;
@@ -307,6 +304,7 @@ void TObjEneIllGill::render() {
 
 #pragma push
 #pragma opt_loop_invariants off
+
 void TObjEneIllGill::refresh_target() {
     u16 best;
     s32 i;
@@ -369,6 +367,7 @@ void TObjEneIllGill::refresh_target() {
 }
 
 #pragma pop
+
 s32 TObjEneIllGill::update_action_hold_status() {
     if (TObjChara::update_action_hold_status() != 0) {
         switch (mode) {
@@ -1158,6 +1157,7 @@ void TObjEneIllGill::update_shadow_attack() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneIllGill::update_charge_attack() {
     if (this->targetId < FIRST_ENEMY_ID) {
         TObjPlayer *p = get_player_by_client_id(this->targetId);
@@ -1372,6 +1372,7 @@ void TObjEneIllGill::update_charge_attack() {
 }
 
 #pragma pop
+
 TObjIllGillKage::TObjIllGillKage(TObject *parent, TObjBase *target) : TObjBase(parent) {
     m_name = ill_gill_kage_class_name;
     if (target != NULL) {

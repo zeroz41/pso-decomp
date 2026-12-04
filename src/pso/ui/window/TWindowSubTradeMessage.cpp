@@ -11,24 +11,22 @@ __declspec(section ".rodata") extern const char trade_message_class_name[23] = "
 __declspec(section ".rodata") extern const f32 trade_message_window_dimensions[2] = {282.0f,120.0f};
 __declspec(section ".sdata") const char* trade_message_names[2] = {trade_message_class_name,0};
 
-void TWindowSubTradeMessage::finish() {
-    parentWindow->on_submenu_closed();
-    state=2;
+TWindowSubTradeMessage::TWindowSubTradeMessage(TWindowMainMenu *parent, s32 index) : TObject(parent) {
+    m_name=trade_message_names[0];
+    parentWindow=parent;
+    playerIndex=index;
+    messageWindow=0;
+    set_trade_message_controller(this);
+    state=0;
 }
 
-void TWindowSubTradeMessage::show_message(const char* text) {
-    if (messageWindow == 0) messageWindow=create_message_window(text);
-    state=1;
+TWindowSubTradeMessage::~TWindowSubTradeMessage() {
+    clear_trade_message_controller_if_owner(this);
+    if (messageWindow != 0) {
+        messageWindow->close();
+        messageWindow=0;
+    }
 }
-
-TWindowMessage* TWindowSubTradeMessage::create_message_window(const char* text) {
-    TWindowMessage* window;
-    window=TWindowMessage::create(get_window_layout_position(91),trade_message_window_dimensions,1,playerIndex);
-    window->append_line(text, 0x82);
-    return window;
-}
-
-void TWindowSubTradeMessage::render() {}
 
 void TWindowSubTradeMessage::run_task() {
     s32 idx=is_player_input_active(playerIndex);
@@ -48,19 +46,21 @@ void TWindowSubTradeMessage::run_task() {
     }
 }
 
-TWindowSubTradeMessage::~TWindowSubTradeMessage() {
-    clear_trade_message_controller_if_owner(this);
-    if (messageWindow != 0) {
-        messageWindow->close();
-        messageWindow=0;
-    }
+void TWindowSubTradeMessage::render() {}
+
+TWindowMessage* TWindowSubTradeMessage::create_message_window(const char* text) {
+    TWindowMessage* window;
+    window=TWindowMessage::create(get_window_layout_position(91),trade_message_window_dimensions,1,playerIndex);
+    window->append_line(text, 0x82);
+    return window;
 }
 
-TWindowSubTradeMessage::TWindowSubTradeMessage(TWindowMainMenu *parent, s32 index) : TObject(parent) {
-    m_name=trade_message_names[0];
-    parentWindow=parent;
-    playerIndex=index;
-    messageWindow=0;
-    set_trade_message_controller(this);
-    state=0;
+void TWindowSubTradeMessage::show_message(const char* text) {
+    if (messageWindow == 0) messageWindow=create_message_window(text);
+    state=1;
+}
+
+void TWindowSubTradeMessage::finish() {
+    parentWindow->on_submenu_closed();
+    state=2;
 }

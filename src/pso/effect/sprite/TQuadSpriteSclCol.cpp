@@ -12,6 +12,16 @@
 #include <ginja/ScreenQuadDraw.h>
 #include <ginja/MatrixStack.h>
 
+const char *quad_sprite_scl_col_class_name = "TQuadSpriteSclCol";
+
+TQuadSpriteSclCol::TQuadSpriteSclCol(TObject *parent, ParticleDefinition *sprite_definition)
+    : TQuadSprite(parent, sprite_definition) {
+    m_name = quad_sprite_scl_col_class_name;
+}
+
+TQuadSpriteSclCol::~TQuadSpriteSclCol() {
+}
+
 void TQuadSpriteSclCol::render() {
     QuadSpriteRect q;
     Vec out;
@@ -100,14 +110,4 @@ void TQuadSpriteSclCol::render() {
     end_effect_render();
     quad_sprite_reset_entries();
     set_default_alpha_blend();
-}
-
-TQuadSpriteSclCol::~TQuadSpriteSclCol() {
-}
-
-const char *quad_sprite_scl_col_class_name = "TQuadSpriteSclCol";
-
-TQuadSpriteSclCol::TQuadSpriteSclCol(TObject *parent, ParticleDefinition *sprite_definition)
-    : TQuadSprite(parent, sprite_definition) {
-    m_name = quad_sprite_scl_col_class_name;
 }

@@ -35,11 +35,6 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/object/base/EntityId.h"
 
-
-#pragma readonly_strings on
-#pragma defer_codegen on
-
-
 const char *TWindowLockOn::class_name = "TWindowLockOn";
 
 LockOnPlayerLayout lock_on_window_params = {
@@ -70,7 +65,6 @@ LockOnEnemyLayout lock_on_window_layout_entries = {
 WindowDescriptor lock_on_window_descriptor = {
     {0.0f, 0.0f}, 50000.0f, NULL, 0x23,
 };
-
 
 TWindowLockOn::TWindowLockOn(s32 player, u16 id) : TWindowBase((u8 *)&lock_on_window_descriptor, player, (u8 *)get_window_layout_position(30)) {
     this->m_name = TWindowLockOn::class_name;
@@ -225,6 +219,7 @@ void TWindowLockOn::update_for_item(TItem *item) {
 
 #pragma push
 #pragma opt_propagation off
+
 void TWindowLockOn::update_for_enemy(TObjChara *enemy) {
     static const char *type_names[5] = {"Native", "A.Beast", "Machine", "Dark", "\tCG???"};
     static u32 type_colors[5] = {0xFFA5FFAA, 0xFFF5FF99, 0xFFFF958B, 0xFFE1A9FF, 0xFFFFFFFF};

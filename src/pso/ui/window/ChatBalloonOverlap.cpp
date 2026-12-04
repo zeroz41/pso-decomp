@@ -5,12 +5,9 @@
 #include "pso/ui/window/TWindowFukidasi.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
+void TWindowFukidasi::clear_overlapped() { window_flags &= ~0x400; }
 
-
-TWindowFukidasi *TWindowFukidasi::draw_resolved_window(const f32 *position, const f32 *size, s32 viewport) {
-    TObject *root = get_viewport_window_root(viewport);
-    return find_overlapping_balloon(position, size, (TWindowFukidasi *)root->m_down);
-}
+void TWindowFukidasi::mark_overlapped() { window_flags |= 0x400; }
 
 void resolve_chat_balloon_overlaps(void) {
     s32 i;
@@ -48,5 +45,7 @@ void resolve_chat_balloon_overlaps(void) {
     }
 }
 
-void TWindowFukidasi::mark_overlapped() { window_flags |= 0x400; }
-void TWindowFukidasi::clear_overlapped() { window_flags &= ~0x400; }
+TWindowFukidasi *TWindowFukidasi::draw_resolved_window(const f32 *position, const f32 *size, s32 viewport) {
+    TObject *root = get_viewport_window_root(viewport);
+    return find_overlapping_balloon(position, size, (TWindowFukidasi *)root->m_down);
+}

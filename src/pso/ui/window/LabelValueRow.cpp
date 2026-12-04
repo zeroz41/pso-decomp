@@ -10,53 +10,27 @@
 #include "pso/system/NinjaTypes.h"
 #include <string.h>
 #include "fused.h"
-#pragma readonly_strings on
 
-void LabelValueRow::set_string(const char *string) {
-    s32 len;
+int LabelValueRow::is_flag_4_set() {
+    return flags & 4;
+}
 
-    delete[] value;
+LabelValueRow::LabelValueRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
+    height = 18.0f;
+    color = -1;
+    label = NULL;
     value = NULL;
-    if (string != NULL) {
-        x = 0.0f;
-        len = measure_string_len(string);
-        value = new char[len + 1];
-        strncpy(value, string, (u32)len + 1);
-    }
+    id = 0;
 }
 
-void LabelValueRow::set_text(const char *label_text, const char *string, s32 id) {
-    s32 len;
-
+LabelValueRow::~LabelValueRow() {
+    delete[] value;
     delete[] label;
-    label = NULL;
-    if (label_text != NULL) {
-        len = measure_string_len(label_text);
-        label = new char[len + 1];
-        strncpy(label, label_text, (u32)len + 1);
-    }
-    this->id = id;
-    x = 0.0f;
-    flags |= 5;
-    set_string(string);
 }
 
-#pragma fp_contract on
-void LabelValueRow::set_text(const char *label_text, s32 id) {
-    s32 len;
-
-    delete[] label;
-    label = NULL;
-    if (label_text != 0U) {
-        len = measure_string_len(label_text);
-        label = new char[len + 1];
-        strncpy(label, label_text, (u32)len + 1);
-    }
-    this->id = id;
-    flags |= 0x15;
-    x = FUSED_SUB_MUL(208.5f, 0.5f, (f32)calc_text_width((char *)label_text));
+void LabelValueRow::update() {
+    if (is_flag_4_set()) return;
 }
-#pragma fp_contract reset
 
 void LabelValueRow::render(WindowDrawContext *context) {
     NJS_POINT2 pos;
@@ -74,23 +48,49 @@ void LabelValueRow::render(WindowDrawContext *context) {
     }
 }
 
-void LabelValueRow::update() {
-    if (is_flag_4_set()) return;
-}
+#pragma push
+#pragma fp_contract on
+void LabelValueRow::set_text(const char *label_text, s32 id) {
+    s32 len;
 
-LabelValueRow::~LabelValueRow() {
-    delete[] value;
     delete[] label;
-}
-
-LabelValueRow::LabelValueRow(u8 *rec, s32 client) : TWindowLayoutRect(client) {
-    height = 18.0f;
-    color = -1;
     label = NULL;
-    value = NULL;
-    id = 0;
+    if (label_text != 0U) {
+        len = measure_string_len(label_text);
+        label = new char[len + 1];
+        strncpy(label, label_text, (u32)len + 1);
+    }
+    this->id = id;
+    flags |= 0x15;
+    x = FUSED_SUB_MUL(208.5f, 0.5f, (f32)calc_text_width((char *)label_text));
+}
+#pragma pop
+
+void LabelValueRow::set_text(const char *label_text, const char *string, s32 id) {
+    s32 len;
+
+    delete[] label;
+    label = NULL;
+    if (label_text != NULL) {
+        len = measure_string_len(label_text);
+        label = new char[len + 1];
+        strncpy(label, label_text, (u32)len + 1);
+    }
+    this->id = id;
+    x = 0.0f;
+    flags |= 5;
+    set_string(string);
 }
 
-int LabelValueRow::is_flag_4_set() {
-    return flags & 4;
+void LabelValueRow::set_string(const char *string) {
+    s32 len;
+
+    delete[] value;
+    value = NULL;
+    if (string != NULL) {
+        x = 0.0f;
+        len = measure_string_len(string);
+        value = new char[len + 1];
+        strncpy(value, string, (u32)len + 1);
+    }
 }

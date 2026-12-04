@@ -11,21 +11,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/ObjectSetData.h"
 
-#pragma readonly_strings on
-
 const char *TObjCollision::class_name = "TObjCollision";
-
-void TObjCollision::render() {  }
-void TObjCollision::run_task() {  }
-
-
-void *TObjCollision::create(ObjectSetData *set_data) {
-    return new TObjCollision(tl_06, set_data);
-}
-TObjCollision::~TObjCollision() {
-    free_collision_body_parts(this);
-    this->unregister_object_by_id();
-}
 
 TObjCollision::TObjCollision(TObject *parent, ObjectSetData *set_data) : TObjCollidable(parent) {
     m_name = class_name;
@@ -48,3 +34,15 @@ TObjCollision::TObjCollision(TObject *parent, ObjectSetData *set_data) : TObjCol
     init_collision_body_parts(this, &body, 1);
     register_object_by_id();
 }
+
+TObjCollision::~TObjCollision() {
+    free_collision_body_parts(this);
+    this->unregister_object_by_id();
+}
+
+void *TObjCollision::create(ObjectSetData *set_data) {
+    return new TObjCollision(tl_06, set_data);
+}
+void TObjCollision::run_task() {  }
+
+void TObjCollision::render() {  }

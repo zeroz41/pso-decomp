@@ -35,14 +35,6 @@ const f32 *class_technique_boost_table[12] = {
     fomarl_technique_boosts, fonewm_technique_boosts, fonewearl_technique_boosts, no_technique_boosts, fomar_technique_boosts, no_technique_boosts,
 };
 
-f32 get_class_technique_boost(s8 cls, s16 technique) {
-    return class_technique_boost_table[clamp_class_index(cls)][technique];
-}
-
-u8 get_class_technique_cap(s8 cls, s16 technique) {
-    return class_technique_cap_table[clamp_class_index(cls)][technique];
-}
-
 void init_class_technique_caps(PlayerTechniqueState *techs, s8 cls) {
     s32 i;
     s32 n = PlayerTechniqueState::technique_count();
@@ -50,4 +42,12 @@ void init_class_technique_caps(PlayerTechniqueState *techs, s8 cls) {
         techs->levels[i] = get_class_technique_cap(cls, i);
         i++;
     }
+}
+
+u8 get_class_technique_cap(s8 cls, s16 technique) {
+    return class_technique_cap_table[clamp_class_index(cls)][technique];
+}
+
+f32 get_class_technique_boost(s8 cls, s16 technique) {
+    return class_technique_boost_table[clamp_class_index(cls)][technique];
 }

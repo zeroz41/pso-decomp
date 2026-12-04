@@ -114,7 +114,6 @@
 #include "pso/network/TLobbyHelperDecls.h"
 
 
-#pragma readonly_strings on
 
 typedef char LobbyPlayerName[16];
 

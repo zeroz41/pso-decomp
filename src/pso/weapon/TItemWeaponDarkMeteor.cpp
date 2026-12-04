@@ -10,10 +10,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-// Written last-to-first: the TU was compiled with deferred codegen (its vtable comes before
-// transform_model_node's jump table in .data), which emits functions in reverse order of definition.
-#pragma defer_codegen on
-
 TItem *create_dark_meteor_weapon(u8 *item) {
     if (item != NULL) {
         return new TItemWeaponDarkMeteor(tl_05, item);

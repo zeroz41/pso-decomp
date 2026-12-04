@@ -500,236 +500,316 @@ u16 sound_bank_group_ids[38] = {
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/os/OSTime.h>
 #undef PSO_SDK_COMPACT_MATH
-#pragma readonly_strings on
-#pragma push
-
 #include "types.h"
 #include "pso/render/ScreenSpriteDraw.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "ArrayCount.h"
-
 
 SoundRequestVoice sound_request_voices[40];
 u8 sound_bin_data[600];     // contents of SOUND.BIN (read by init_sound_aux_effects)
 void *musyx_sdir_buffers[39];    // MusyX sdir buffers per sound bank (inferred)
 u16 calculate_crc16_ccitt(const u8* bytes, s32 count);
 
-void SoundControlState::set_stream_mix(AdxtPlayer *tracks, s32 vol, s32 pan, s32 span, s32 fxvol) {
-    if (span < 0) {
-        span = 0;
-    }
-    if (span > 127) {
-        span = 127;
-    }
-    if (vol < 0) {
-        vol = 0;
-    }
-    if (vol > 127) {
-        vol = 127;
-    }
-    if (pan < 0) {
-        pan = 0;
-    }
-    if (pan > 127) {
-        pan = 127;
-    }
-    if (fxvol < 0) {
-        fxvol = 0;
-    }
-    if (fxvol > 127) {
-        fxvol = 127;
-    }
-    if (output_mode != 2) {
-        span = 0;
-    }
-    if (adxt_get_stat(tracks) == 3) {
-        sndStreamMixParameter(adx_ui_bridge_get_stream_id(tracks, 0), (u8) vol, (u8) pan, (u8) span, (u8) fxvol);
-    }
-}
-
-
-s32 SoundControlState::advance_rng() {
-    rng_seed = rng_seed * 0x10DCD + 1;
-    return rng_seed;
-}
-
-void set_sound_voice_position(s32 slot, const Vec *position) {
-    if (slot < 0 || slot >= 32) {
-        return;
-    }
-    sound_request_voices[slot].position = position;
-}
-
-void set_sound_slot_special_scale(s32 slot, f32 scale) {
-    if (slot < 0 || slot >= 32) return;
-    sound_request_voices[slot].clamp_reverb(scale);
-}
-
-f32 SoundControlState::get_surround_scale() { return surround_scale; }
-s32 SoundControlState::get_voice_volume_adjustment() { return voice_volume_adjustment; }
-void SoundControlState::set_voice_volume_adjustment(s32 adjustment) { voice_volume_adjustment = adjustment; }
-
-void SoundControlState::set_output_mode(s32 mode) {
-    switch (mode) {
-    case 0:
-        sndOutputMode(0);
-        this->output_mode = mode;
-        return;
-    case 1:
-        sndOutputMode(1);
-        this->output_mode = mode;
-        return;
-    case 2:
-        sndOutputMode(2);
-        this->output_mode = mode;
-        return;
-    }
-}
-
-
-void SoundControlState::set_reverb_level(f32 level) {
-    f32 clamped;
-
-    clamped = level;
-    if (clamped < 0.0f) {
-        clamped = 0.0f;
-    }
-    if (clamped > 1.0f) {
-        clamped = 1.0f;
-    }
-    reverb_level = clamped;
-}
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-s32 get_sound_voice_state(s32 voice) {
-  if ((voice >= 0) && (voice < ARRAY_COUNT(sound_request_voices)))
-  {
-    return sound_request_voices[voice].state;
-  }
-  return -9;
-}
-void fade_out_sound_slot(s32 slot, s32 step) {
-    if (slot < 0 || slot >= 32) return;
-    start_voice_fade(&sound_request_voices[slot], step);
-}
-
-void set_sound_slot_pitch(s32 slot, s32 pitch, s32 duration) {
-    if (slot < 0 || slot >= 32) {
-        return;
-    }
-    set_voice_pitch_slide(&sound_request_voices[slot], (s32)((u32)pitch << 13) / 3072, duration);
-}
-#pragma push
-#pragma opt_common_subs on
-#pragma opt_propagation on
-#pragma opt_dead_assignments on
-s32 alloc_looping_sound_slot(u32 id, const void *actor, const Vec *position, s32 base, s32 flags) {
+u16 update_crc16_ccitt(u16 crc, u8 c) {
     s32 i;
-    for (i = 0; i < 32; i++) {
-        if ((sound_request_voices[i].state == -1 || sound_request_voices[i].state == 1) &&
-            sound_request_voices[i].kind == 0 && (s32)(id >> 16) == sound_request_voices[i].bank &&
-            (s32)(id & 0xFFFF) == sound_request_voices[i].index && reinterpret_cast<saddr>(actor) == reinterpret_cast<saddr>(sound_request_voices[i].actor) &&
-            (sound_request_voices[i].flags & 1)) {
-            sound_request_voice_set_refresh(&sound_request_voices[i]);
-            sound_request_voices[i].position = position;
-            sound_request_voices[i].base = base;
-            return i;
+    u32 r = crc;
+    r ^= c << 8;
+    for (i = 0; i < 8; i++) {
+        r <<= 1;
+        if (r & 0x10000) {
+            r ^= 0x1021;
         }
     }
-    for (i = 0; i < 32; i++) {
-        if (sound_request_voices[i].state == 0) {
-            goto found;
-        }
-    }
-    return -6;
-found:
-    sound_request_voices[i].init_sound_voice(0, id >> 16, id & 0xFFFF, flags | 1);
-    sound_request_voices[i].base = base;
-    sound_request_voices[i].extra = 0;
-    sound_request_voices[i].spatial = 0;
-    sound_request_voices[i].position = position;
-    sound_request_voices[i].actor = actor;
-    sound_request_voices[i].refresh = 5;
-    return i;
+    return r;
 }
 
-s32 alloc_one_shot_sound_slot(u32 id, const Vec *position, s32 base, s32 flags) {
+u16 calculate_crc16_ccitt(const u8* bytes, s32 count) {
+    u16 crc = 0;
+    while (count-- > 0) {
+        crc = update_crc16_ccitt(crc, *bytes);
+        ++bytes;
+    }
+    return crc;
+}
+
+SoundControlState::SoundControlState() {
+    stack[0] = 0;
+    depth = 0;
+    f294 = 0;
+    f290 = 0;
+    age = 0;
+    group_state = -1;
+    load_state = 0;
+    route_pos = -1;
+    route = NULL;
+    f2A8 = 0;
+    surround_scale = 4.0f;
+    rng_seed = 123456;
+}
+
+SoundControlState::~SoundControlState() {
+    f294 = 0;
+    f290 = 0;
+    group_state = -1;
+}
+
+
+s32 SoundControlState::validate_and_set_selection(s32 bank) {
+    if ((bank < 0) || (bank >= 22)) {
+        return 4;
+    }
+    if ((bank != 0) && (group_state == -1)) {
+        return 8;
+    }
+    if (group_state > 0) {
+        pop_sound_groups(0);
+    }
+    sndVolume(0x7F, 0, 0xFF);
+    if (load_state != 1) {
+        return 9;
+    }
+    route_pos = -1;
+    route = sound_bank_load_routes[bank];
+    next_group_state = bank;
+    return 0;
+}
+
+s32 SoundControlState::pop_sound_groups(s32 pop_all) {
+    s32 idx;
+    s32 n;
+    fade_voice_channels(0);
+    reset_sound_group_fade();
+    if (group_state == -1) {
+        return 8;
+    }
+    if (pop_all == 0) {
+        while ((n = depth) > 0) {
+            idx = stack[n];
+            if (idx < 4) {
+                break;
+            }
+            sndPopGroup();
+            if (ents[idx].file_data[3] != NULL) {
+                xfree(ents[idx].file_data[3]);
+                ents[idx].file_data[3] = NULL;
+            }
+            if (ents[idx].file_data[2] != NULL) {
+                xfree(ents[idx].file_data[2]);
+                ents[idx].file_data[2] = NULL;
+            }
+            if (ents[idx].file_data[1] != NULL) {
+                xfree(ents[idx].file_data[1]);
+                ents[idx].file_data[1] = NULL;
+            }
+            if (ents[idx].file_data[0] != NULL) {
+                xfree(ents[idx].file_data[0]);
+                ents[idx].file_data[0] = NULL;
+            }
+            depth--;
+        }
+        group_state = 0;
+    } else {
+        while ((n = depth) > 0) {
+            idx = stack[n];
+            sndPopGroup();
+            if (ents[idx].file_data[3] != NULL) {
+                xfree(ents[idx].file_data[3]);
+                ents[idx].file_data[3] = NULL;
+            }
+            if (ents[idx].file_data[2] != NULL) {
+                xfree(ents[idx].file_data[2]);
+                ents[idx].file_data[2] = NULL;
+            }
+            if (ents[idx].file_data[1] != NULL) {
+                xfree(ents[idx].file_data[1]);
+                ents[idx].file_data[1] = NULL;
+            }
+            if (ents[idx].file_data[0] != NULL) {
+                xfree(ents[idx].file_data[0]);
+                ents[idx].file_data[0] = NULL;
+            }
+            depth--;
+        }
+        group_state = -1;
+    }
+    return 0;
+}
+
+s32 SoundControlState::init_sound_aux_effects() {
     s32 i;
-    for (i = 0; i < 32; i++) {
-        if ((sound_request_voices[i].state == -1 || sound_request_voices[i].state == 1) &&
-            sound_request_voices[i].kind == 0 && (s32)(id >> 16) == sound_request_voices[i].bank &&
-            (s32)(id & 0xFFFF) == sound_request_voices[i].index && sound_request_voices[i].age <= 2) {
-            if (sound_request_voices[i].base < base) {
-                sound_request_voices[i].base = base;
-            }
-            return i;
-        }
-    }
-    for (i = 0; i < 32; i++) {
-        if (sound_request_voices[i].state == 0) {
-            goto found;
-        }
-    }
-    return -6;
-found:
-    sound_request_voices[i].init_sound_voice(0, id >> 16, id & 0xFFFF, flags);
-    sound_request_voices[i].base = base;
-    sound_request_voices[i].extra = 0;
-    sound_request_voices[i].spatial = 0;
-    sound_request_voices[i].position = position;
-    sound_request_voices[i].actor = 0;
-    return i;
-}
-#pragma pop
+    s32 result;
+    u32 size;
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
-s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 index) {
-    u8 *t = (u8 *)&sound_bank_file_sizes;
-    s32 result = -1;
-    ResolveSoundEffectBankRange *r = NULL;
-    switch (kind) {
-    case 0:
-        switch (bank) {
-        case 0:
-        case 1:
-        case 2:
-        case 5:
-            { s32 off = bank * 4; u8 *a = t + 0x728; r = *(ResolveSoundEffectBankRange **)(a + off); }
-            break;
-        case 3:
-            if (owner->group_state >= 0 && owner->group_state < 22) {
-                { s32 off = owner->group_state * 4; u8 *a = t + 0x744; r = *(ResolveSoundEffectBankRange **)(a + off); }
-            }
-            break;
-        case 4:
-            if (owner->group_state >= 0 && owner->group_state < 22) {
-                { s32 off = owner->group_state * 4; u8 *a = t + 0x79C; r = *(ResolveSoundEffectBankRange **)(a + off); }
-            }
-            break;
-        case 6:
-            if (owner->group_state >= 0 && owner->group_state < 22) {
-                { s32 off = owner->group_state * 4; u8 *a = t + 0x7F4; r = *(ResolveSoundEffectBankRange **)(a + off); }
-            }
-            break;
+    for (i = 0; i < ARRAY_COUNT(sound_request_voices); i++) {
+        sound_request_voices[i].set_owner(this);
+    }
+    tick = OSGetTick();
+    elapsed = 0;
+    voice_volume_adjustment = 0;
+    route_pos = -1;
+    route = NULL;
+    group_state = -1;
+    stack[0] = 0;
+    depth = 0;
+    set_output_mode(1);
+    memset(sound_bin_data, 0, sizeof(sound_bin_data));
+    result = open_afs_file_wait_render(0, "SOUND.BIN", sound_bin_data, 160);
+    if (result != 0) {
+        return 1;
+    }
+    reverb_level = 0.0f;
+    reverb.disabled = 0;
+    reverb.parameterTime = 2.0f;
+    reverb.parameterPreDelay = 0.1f;
+    reverb.parameterDamping = 0.6f;
+    reverb.parameterColoration = 0.9f;
+    reverb.parameterCrossTalk = 0.0f;
+    reverb.parameterMix = 1.0f;
+    chorus.baseDelay = 15;
+    chorus.variation = 0;
+    chorus.period = 500;
+    sndAuxCallbackPrepareReverbHI(&reverb);
+    sndAuxCallbackPrepareChorus(&chorus);
+    sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &reverb, 0xFF, 0, sndAuxCallbackChorus, &chorus, 0xFF,
+                                 0);
+    memset(musyx_sdir_buffers, 0, 38 * sizeof(void *));
+    for (i = 0; i < ARRAY_COUNT(sound_bank_file_indices); i++) {
+        size = (sound_bank_file_sizes[sound_bank_file_indices[i][2]] + 0x7FF) & ~0x7FF;
+        musyx_sdir_buffers[i] = xmalloc(size);
+        if (musyx_sdir_buffers[i] == NULL) {
+            return 3;
         }
-        break;
+        memset(musyx_sdir_buffers[i], 0, size);
+        AdxfHandle *handle = ADXF_OpenAfs(0, sound_bank_file_indices[i][2]);
+        if (handle != NULL) {
+            ADXF_ReadNw(handle, (s32)size / 0x800, musyx_sdir_buffers[i]);
+            set_read_params(&handle, (s32)size / 0x800, musyx_sdir_buffers[i]);
+            do {
+                draw_loading_compass();
+                run_disk_error_check();
+                render_tick();
+            } while (ADXF_GetStat(handle) != 3);
+            reset_read_state();
+            ADXF_Close(handle);
+        } else {
+            return 2;
+        }
     }
-    if (r != NULL && index >= 0 && index <= r->end - r->start) {
-        result = index + r->start;
-    }
+    load_state = 1;
     return result;
 }
-#pragma pop
 
-#pragma pop
-
-s32 SoundControlState::is_ready() {
-    return (u8) (load_state == 1);
+s32 SoundControlState::reset_sound_state() {
+    pop_sound_groups(1);
+    load_state = 4;
+    return 0;
 }
+
+s32 SoundControlState::update_sound_frame() {
+    s32 t;
+    s32 i;
+    s32 j;
+    s32 n;
+    t = OSGetTick();
+    elapsed = t - tick;
+    tick = t;
+    ms = OSTicksToMilliseconds(elapsed);
+    update_sound_bank_load();
+    advance_rng();
+    for (i = 0; i < ARRAY_COUNT(sound_request_voices); i++) {
+        tick_sound_voice(&sound_request_voices[i]);
+    }
+    n = 0;
+    for (i = 0; i < ARRAY_COUNT(sound_request_voices); i++) {
+        if (sound_request_voices[i].state != 3 && sound_request_voices[i].index == 6 && sound_request_voices[i].index == 25) {
+            n++;
+        }
+    }
+    for (i = 0; i < ARRAY_COUNT(sound_request_voices); i++) {
+        if (sound_request_voices[i].state != 3 && !(sound_request_voices[i].index == 6 && sound_request_voices[i].index == 25)) {
+            for (j = 0; j < n; j++) {
+            }
+        }
+    }
+    age++;
+    return 0;
+}
+
+int SoundControlState::sound_retrace_stub() { return 0; }
+
+s32 SoundControlState::start_sound_bank_load(int id) {
+    s32 i;
+    s32 ret;
+    if (ents[id].file_data[3] != 0) {
+        xfree(ents[id].file_data[3]);
+        ents[id].file_data[3] = 0;
+    }
+    if (ents[id].file_data[2] != 0) {
+        xfree(ents[id].file_data[2]);
+        ents[id].file_data[2] = 0;
+    }
+    if (ents[id].file_data[1] != 0) {
+        xfree(ents[id].file_data[1]);
+        ents[id].file_data[1] = 0;
+    }
+    if (ents[id].file_data[0] != 0) {
+        xfree(ents[id].file_data[0]);
+        ents[id].file_data[0] = 0;
+    }
+    for (i = 0; i < ARRAY_COUNT(bank_file_sizes); i++) {
+        bank_file_sizes[i] = sound_bank_file_sizes[sound_bank_file_indices[id][i]];
+        bank_file_sizes[i] = (bank_file_sizes[i] + 0x7FF) & ~0x7FF;
+        ents[id].file_data[i] = xmalloc(bank_file_sizes[i]);
+        if (ents[id].file_data[i] == 0) {
+            ret = 3;
+            goto fail;
+        }
+        ents[id].file_index[i] = sound_bank_file_indices[id][i];
+        bank_file_handles[i] = ADXF_OpenAfs(0, sound_bank_file_indices[id][i]);
+        if (bank_file_handles[i] == NULL) {
+            ret = 2;
+            goto fail;
+        }
+    }
+    for (i = 0; i < ARRAY_COUNT(bank_file_handles); i++) {
+        ADXF_ReadNw(bank_file_handles[i], (s32)(bank_file_sizes[i] / 0x800), ents[id].file_data[i]);
+        set_entry_params(&bank_file_handles[i], i, bank_file_sizes[i] / 0x800, ents[id].file_data[i]);
+    }
+    return 0;
+fail:
+    if (ents[id].file_data[3] != 0) {
+        xfree(ents[id].file_data[3]);
+        ents[id].file_data[3] = 0;
+    }
+    if (ents[id].file_data[2] != 0) {
+        xfree(ents[id].file_data[2]);
+        ents[id].file_data[2] = 0;
+    }
+    if (ents[id].file_data[1] != 0) {
+        xfree(ents[id].file_data[1]);
+        ents[id].file_data[1] = 0;
+    }
+    if (ents[id].file_data[0] != 0) {
+        xfree(ents[id].file_data[0]);
+        ents[id].file_data[0] = 0;
+    }
+    return ret;
+}
+
+void fade_voice_channels(s32 step) {
+    s32 i;
+    for (i = 0; i < 32; i++) {
+        start_voice_fade(&sound_request_voices[i], step);
+    }
+}
+
+void reset_sound_group_fade() {
+    s32 i;
+    for (i = 0; i < 32; i++) {
+        sound_request_voices[i].extra = -256;
+    }
+}
+
 void SoundControlState::update_sound_bank_load() {
     s32 i;
     s32 j;
@@ -812,299 +892,222 @@ void SoundControlState::update_sound_bank_load() {
     }
 }
 
-void reset_sound_group_fade() {
-    s32 i;
-    for (i = 0; i < 32; i++) {
-        sound_request_voices[i].extra = -256;
-    }
-}
-void fade_voice_channels(s32 step) {
-    s32 i;
-    for (i = 0; i < 32; i++) {
-        start_voice_fade(&sound_request_voices[i], step);
-    }
-}
-s32 SoundControlState::start_sound_bank_load(int id) {
-    s32 i;
-    s32 ret;
-    if (ents[id].file_data[3] != 0) {
-        xfree(ents[id].file_data[3]);
-        ents[id].file_data[3] = 0;
-    }
-    if (ents[id].file_data[2] != 0) {
-        xfree(ents[id].file_data[2]);
-        ents[id].file_data[2] = 0;
-    }
-    if (ents[id].file_data[1] != 0) {
-        xfree(ents[id].file_data[1]);
-        ents[id].file_data[1] = 0;
-    }
-    if (ents[id].file_data[0] != 0) {
-        xfree(ents[id].file_data[0]);
-        ents[id].file_data[0] = 0;
-    }
-    for (i = 0; i < ARRAY_COUNT(bank_file_sizes); i++) {
-        bank_file_sizes[i] = sound_bank_file_sizes[sound_bank_file_indices[id][i]];
-        bank_file_sizes[i] = (bank_file_sizes[i] + 0x7FF) & ~0x7FF;
-        ents[id].file_data[i] = xmalloc(bank_file_sizes[i]);
-        if (ents[id].file_data[i] == 0) {
-            ret = 3;
-            goto fail;
-        }
-        ents[id].file_index[i] = sound_bank_file_indices[id][i];
-        bank_file_handles[i] = ADXF_OpenAfs(0, sound_bank_file_indices[id][i]);
-        if (bank_file_handles[i] == NULL) {
-            ret = 2;
-            goto fail;
-        }
-    }
-    for (i = 0; i < ARRAY_COUNT(bank_file_handles); i++) {
-        ADXF_ReadNw(bank_file_handles[i], (s32)(bank_file_sizes[i] / 0x800), ents[id].file_data[i]);
-        set_entry_params(&bank_file_handles[i], i, bank_file_sizes[i] / 0x800, ents[id].file_data[i]);
-    }
-    return 0;
-fail:
-    if (ents[id].file_data[3] != 0) {
-        xfree(ents[id].file_data[3]);
-        ents[id].file_data[3] = 0;
-    }
-    if (ents[id].file_data[2] != 0) {
-        xfree(ents[id].file_data[2]);
-        ents[id].file_data[2] = 0;
-    }
-    if (ents[id].file_data[1] != 0) {
-        xfree(ents[id].file_data[1]);
-        ents[id].file_data[1] = 0;
-    }
-    if (ents[id].file_data[0] != 0) {
-        xfree(ents[id].file_data[0]);
-        ents[id].file_data[0] = 0;
-    }
-    return ret;
+s32 SoundControlState::is_ready() {
+    return (u8) (load_state == 1);
 }
 
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_dead_assignments off
 
-int SoundControlState::sound_retrace_stub() { return 0; }
-s32 SoundControlState::update_sound_frame() {
-    s32 t;
-    s32 i;
-    s32 j;
-    s32 n;
-    t = OSGetTick();
-    elapsed = t - tick;
-    tick = t;
-    ms = OSTicksToMilliseconds(elapsed);
-    update_sound_bank_load();
-    advance_rng();
-    for (i = 0; i < ARRAY_COUNT(sound_request_voices); i++) {
-        tick_sound_voice(&sound_request_voices[i]);
-    }
-    n = 0;
-    for (i = 0; i < ARRAY_COUNT(sound_request_voices); i++) {
-        if (sound_request_voices[i].state != 3 && sound_request_voices[i].index == 6 && sound_request_voices[i].index == 25) {
-            n++;
-        }
-    }
-    for (i = 0; i < ARRAY_COUNT(sound_request_voices); i++) {
-        if (sound_request_voices[i].state != 3 && !(sound_request_voices[i].index == 6 && sound_request_voices[i].index == 25)) {
-            for (j = 0; j < n; j++) {
+s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 index) {
+    u8 *t = (u8 *)&sound_bank_file_sizes;
+    s32 result = -1;
+    ResolveSoundEffectBankRange *r = NULL;
+    switch (kind) {
+    case 0:
+        switch (bank) {
+        case 0:
+        case 1:
+        case 2:
+        case 5:
+            { s32 off = bank * 4; u8 *a = t + 0x728; r = *(ResolveSoundEffectBankRange **)(a + off); }
+            break;
+        case 3:
+            if (owner->group_state >= 0 && owner->group_state < 22) {
+                { s32 off = owner->group_state * 4; u8 *a = t + 0x744; r = *(ResolveSoundEffectBankRange **)(a + off); }
             }
+            break;
+        case 4:
+            if (owner->group_state >= 0 && owner->group_state < 22) {
+                { s32 off = owner->group_state * 4; u8 *a = t + 0x79C; r = *(ResolveSoundEffectBankRange **)(a + off); }
+            }
+            break;
+        case 6:
+            if (owner->group_state >= 0 && owner->group_state < 22) {
+                { s32 off = owner->group_state * 4; u8 *a = t + 0x7F4; r = *(ResolveSoundEffectBankRange **)(a + off); }
+            }
+            break;
         }
+        break;
     }
-    age++;
-    return 0;
-}
-
-s32 SoundControlState::reset_sound_state() {
-    pop_sound_groups(1);
-    load_state = 4;
-    return 0;
-}
-
-s32 SoundControlState::init_sound_aux_effects() {
-    s32 i;
-    s32 result;
-    u32 size;
-
-    for (i = 0; i < ARRAY_COUNT(sound_request_voices); i++) {
-        sound_request_voices[i].set_owner(this);
+    if (r != NULL && index >= 0 && index <= r->end - r->start) {
+        result = index + r->start;
     }
-    tick = OSGetTick();
-    elapsed = 0;
-    voice_volume_adjustment = 0;
-    route_pos = -1;
-    route = NULL;
-    group_state = -1;
-    stack[0] = 0;
-    depth = 0;
-    set_output_mode(1);
-    memset(sound_bin_data, 0, sizeof(sound_bin_data));
-    result = open_afs_file_wait_render(0, "SOUND.BIN", sound_bin_data, 160);
-    if (result != 0) {
-        return 1;
-    }
-    reverb_level = 0.0f;
-    reverb.disabled = 0;
-    reverb.parameterTime = 2.0f;
-    reverb.parameterPreDelay = 0.1f;
-    reverb.parameterDamping = 0.6f;
-    reverb.parameterColoration = 0.9f;
-    reverb.parameterCrossTalk = 0.0f;
-    reverb.parameterMix = 1.0f;
-    chorus.baseDelay = 15;
-    chorus.variation = 0;
-    chorus.period = 500;
-    sndAuxCallbackPrepareReverbHI(&reverb);
-    sndAuxCallbackPrepareChorus(&chorus);
-    sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &reverb, 0xFF, 0, sndAuxCallbackChorus, &chorus, 0xFF,
-                                 0);
-    memset(musyx_sdir_buffers, 0, 38 * sizeof(void *));
-    for (i = 0; i < ARRAY_COUNT(sound_bank_file_indices); i++) {
-        size = (sound_bank_file_sizes[sound_bank_file_indices[i][2]] + 0x7FF) & ~0x7FF;
-        musyx_sdir_buffers[i] = xmalloc(size);
-        if (musyx_sdir_buffers[i] == NULL) {
-            return 3;
-        }
-        memset(musyx_sdir_buffers[i], 0, size);
-        AdxfHandle *handle = ADXF_OpenAfs(0, sound_bank_file_indices[i][2]);
-        if (handle != NULL) {
-            ADXF_ReadNw(handle, (s32)size / 0x800, musyx_sdir_buffers[i]);
-            set_read_params(&handle, (s32)size / 0x800, musyx_sdir_buffers[i]);
-            do {
-                draw_loading_compass();
-                run_disk_error_check();
-                render_tick();
-            } while (ADXF_GetStat(handle) != 3);
-            reset_read_state();
-            ADXF_Close(handle);
-        } else {
-            return 2;
-        }
-    }
-    load_state = 1;
     return result;
 }
+#pragma pop
+#pragma push
+#pragma opt_common_subs on
+#pragma opt_propagation on
+#pragma opt_dead_assignments on
 
-s32 SoundControlState::pop_sound_groups(s32 pop_all) {
-    s32 idx;
-    s32 n;
-    fade_voice_channels(0);
-    reset_sound_group_fade();
-    if (group_state == -1) {
-        return 8;
-    }
-    if (pop_all == 0) {
-        while ((n = depth) > 0) {
-            idx = stack[n];
-            if (idx < 4) {
-                break;
-            }
-            sndPopGroup();
-            if (ents[idx].file_data[3] != NULL) {
-                xfree(ents[idx].file_data[3]);
-                ents[idx].file_data[3] = NULL;
-            }
-            if (ents[idx].file_data[2] != NULL) {
-                xfree(ents[idx].file_data[2]);
-                ents[idx].file_data[2] = NULL;
-            }
-            if (ents[idx].file_data[1] != NULL) {
-                xfree(ents[idx].file_data[1]);
-                ents[idx].file_data[1] = NULL;
-            }
-            if (ents[idx].file_data[0] != NULL) {
-                xfree(ents[idx].file_data[0]);
-                ents[idx].file_data[0] = NULL;
-            }
-            depth--;
-        }
-        group_state = 0;
-    } else {
-        while ((n = depth) > 0) {
-            idx = stack[n];
-            sndPopGroup();
-            if (ents[idx].file_data[3] != NULL) {
-                xfree(ents[idx].file_data[3]);
-                ents[idx].file_data[3] = NULL;
-            }
-            if (ents[idx].file_data[2] != NULL) {
-                xfree(ents[idx].file_data[2]);
-                ents[idx].file_data[2] = NULL;
-            }
-            if (ents[idx].file_data[1] != NULL) {
-                xfree(ents[idx].file_data[1]);
-                ents[idx].file_data[1] = NULL;
-            }
-            if (ents[idx].file_data[0] != NULL) {
-                xfree(ents[idx].file_data[0]);
-                ents[idx].file_data[0] = NULL;
-            }
-            depth--;
-        }
-        group_state = -1;
-    }
-    return 0;
-}
-
-s32 SoundControlState::validate_and_set_selection(s32 bank) {
-    if ((bank < 0) || (bank >= 22)) {
-        return 4;
-    }
-    if ((bank != 0) && (group_state == -1)) {
-        return 8;
-    }
-    if (group_state > 0) {
-        pop_sound_groups(0);
-    }
-    sndVolume(0x7F, 0, 0xFF);
-    if (load_state != 1) {
-        return 9;
-    }
-    route_pos = -1;
-    route = sound_bank_load_routes[bank];
-    next_group_state = bank;
-    return 0;
-}
-
-SoundControlState::~SoundControlState() {
-    f294 = 0;
-    f290 = 0;
-    group_state = -1;
-}
-
-SoundControlState::SoundControlState() {
-    stack[0] = 0;
-    depth = 0;
-    f294 = 0;
-    f290 = 0;
-    age = 0;
-    group_state = -1;
-    load_state = 0;
-    route_pos = -1;
-    route = NULL;
-    f2A8 = 0;
-    surround_scale = 4.0f;
-    rng_seed = 123456;
-}
-
-u16 calculate_crc16_ccitt(const u8* bytes, s32 count) {
-    u16 crc = 0;
-    while (count-- > 0) {
-        crc = update_crc16_ccitt(crc, *bytes);
-        ++bytes;
-    }
-    return crc;
-}
-
-u16 update_crc16_ccitt(u16 crc, u8 c) {
+s32 alloc_one_shot_sound_slot(u32 id, const Vec *position, s32 base, s32 flags) {
     s32 i;
-    u32 r = crc;
-    r ^= c << 8;
-    for (i = 0; i < 8; i++) {
-        r <<= 1;
-        if (r & 0x10000) {
-            r ^= 0x1021;
+    for (i = 0; i < 32; i++) {
+        if ((sound_request_voices[i].state == -1 || sound_request_voices[i].state == 1) &&
+            sound_request_voices[i].kind == 0 && (s32)(id >> 16) == sound_request_voices[i].bank &&
+            (s32)(id & 0xFFFF) == sound_request_voices[i].index && sound_request_voices[i].age <= 2) {
+            if (sound_request_voices[i].base < base) {
+                sound_request_voices[i].base = base;
+            }
+            return i;
         }
     }
-    return r;
+    for (i = 0; i < 32; i++) {
+        if (sound_request_voices[i].state == 0) {
+            goto found;
+        }
+    }
+    return -6;
+found:
+    sound_request_voices[i].init_sound_voice(0, id >> 16, id & 0xFFFF, flags);
+    sound_request_voices[i].base = base;
+    sound_request_voices[i].extra = 0;
+    sound_request_voices[i].spatial = 0;
+    sound_request_voices[i].position = position;
+    sound_request_voices[i].actor = 0;
+    return i;
+}
+
+s32 alloc_looping_sound_slot(u32 id, const void *actor, const Vec *position, s32 base, s32 flags) {
+    s32 i;
+    for (i = 0; i < 32; i++) {
+        if ((sound_request_voices[i].state == -1 || sound_request_voices[i].state == 1) &&
+            sound_request_voices[i].kind == 0 && (s32)(id >> 16) == sound_request_voices[i].bank &&
+            (s32)(id & 0xFFFF) == sound_request_voices[i].index && reinterpret_cast<saddr>(actor) == reinterpret_cast<saddr>(sound_request_voices[i].actor) &&
+            (sound_request_voices[i].flags & 1)) {
+            sound_request_voice_set_refresh(&sound_request_voices[i]);
+            sound_request_voices[i].position = position;
+            sound_request_voices[i].base = base;
+            return i;
+        }
+    }
+    for (i = 0; i < 32; i++) {
+        if (sound_request_voices[i].state == 0) {
+            goto found;
+        }
+    }
+    return -6;
+found:
+    sound_request_voices[i].init_sound_voice(0, id >> 16, id & 0xFFFF, flags | 1);
+    sound_request_voices[i].base = base;
+    sound_request_voices[i].extra = 0;
+    sound_request_voices[i].spatial = 0;
+    sound_request_voices[i].position = position;
+    sound_request_voices[i].actor = actor;
+    sound_request_voices[i].refresh = 5;
+    return i;
+}
+#pragma pop
+
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_dead_assignments off
+
+void set_sound_slot_pitch(s32 slot, s32 pitch, s32 duration) {
+    if (slot < 0 || slot >= 32) {
+        return;
+    }
+    set_voice_pitch_slide(&sound_request_voices[slot], (s32)((u32)pitch << 13) / 3072, duration);
+}
+
+void fade_out_sound_slot(s32 slot, s32 step) {
+    if (slot < 0 || slot >= 32) return;
+    start_voice_fade(&sound_request_voices[slot], step);
+}
+
+s32 get_sound_voice_state(s32 voice) {
+  if ((voice >= 0) && (voice < ARRAY_COUNT(sound_request_voices)))
+  {
+    return sound_request_voices[voice].state;
+  }
+  return -9;
+}
+#pragma pop
+
+void SoundControlState::set_reverb_level(f32 level) {
+    f32 clamped;
+
+    clamped = level;
+    if (clamped < 0.0f) {
+        clamped = 0.0f;
+    }
+    if (clamped > 1.0f) {
+        clamped = 1.0f;
+    }
+    reverb_level = clamped;
+}
+
+void SoundControlState::set_output_mode(s32 mode) {
+    switch (mode) {
+    case 0:
+        sndOutputMode(0);
+        this->output_mode = mode;
+        return;
+    case 1:
+        sndOutputMode(1);
+        this->output_mode = mode;
+        return;
+    case 2:
+        sndOutputMode(2);
+        this->output_mode = mode;
+        return;
+    }
+}
+void SoundControlState::set_voice_volume_adjustment(s32 adjustment) { voice_volume_adjustment = adjustment; }
+s32 SoundControlState::get_voice_volume_adjustment() { return voice_volume_adjustment; }
+
+f32 SoundControlState::get_surround_scale() { return surround_scale; }
+
+void set_sound_slot_special_scale(s32 slot, f32 scale) {
+    if (slot < 0 || slot >= 32) return;
+    sound_request_voices[slot].clamp_reverb(scale);
+}
+
+void set_sound_voice_position(s32 slot, const Vec *position) {
+    if (slot < 0 || slot >= 32) {
+        return;
+    }
+    sound_request_voices[slot].position = position;
+}
+
+s32 SoundControlState::advance_rng() {
+    rng_seed = rng_seed * 0x10DCD + 1;
+    return rng_seed;
+}
+
+void SoundControlState::set_stream_mix(AdxtPlayer *tracks, s32 vol, s32 pan, s32 span, s32 fxvol) {
+    if (span < 0) {
+        span = 0;
+    }
+    if (span > 127) {
+        span = 127;
+    }
+    if (vol < 0) {
+        vol = 0;
+    }
+    if (vol > 127) {
+        vol = 127;
+    }
+    if (pan < 0) {
+        pan = 0;
+    }
+    if (pan > 127) {
+        pan = 127;
+    }
+    if (fxvol < 0) {
+        fxvol = 0;
+    }
+    if (fxvol > 127) {
+        fxvol = 127;
+    }
+    if (output_mode != 2) {
+        span = 0;
+    }
+    if (adxt_get_stat(tracks) == 3) {
+        sndStreamMixParameter(adx_ui_bridge_get_stream_id(tracks, 0), (u8) vol, (u8) pan, (u8) span, (u8) fxvol);
+    }
 }

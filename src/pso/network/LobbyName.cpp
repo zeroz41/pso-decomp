@@ -6,10 +6,11 @@
 
 char lobby_name[24] = { 0 };
 
-void receive_lobby_name(char *name) {
-    clear_lobby_name();
-    strncpy(lobby_name, name, 16);
-    lobby_name[16] = 0;
+void clear_lobby_name() {
+    s32 i;
+    for (i = 0; i < 20; i++) {
+        lobby_name[i] = 0;
+    }
 }
 
 s32 start_lobby_name_request() {
@@ -22,9 +23,8 @@ s32 start_lobby_name_request() {
     return 1;
 }
 
-void clear_lobby_name() {
-    s32 i;
-    for (i = 0; i < 20; i++) {
-        lobby_name[i] = 0;
-    }
+void receive_lobby_name(char *name) {
+    clear_lobby_name();
+    strncpy(lobby_name, name, 16);
+    lobby_name[16] = 0;
 }

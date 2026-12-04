@@ -5,8 +5,43 @@
 #include "pso/map/MapCollisionSetup.h"
 #include "ArrayCount.h"
 
-void TMapCsnCtrl::remove_object(TObjMapCsn *object) {
-    remove_group(get_map_collision_group(object));
+// TObjMapCsn's name lives in this TU, as TMapCsnCtrl's lives in
+// TObjMapCsn.cpp.
+const char *TObjMapCsn::class_name = "TObjMapCsn";
+
+TMapCsnCtrl::TMapCsnCtrl(TObject *parent) : TObject(parent) {
+    m_name = TMapCsnCtrl::class_name;
+    clear_groups();
+}
+
+TMapCsnCtrl::~TMapCsnCtrl() {}
+
+void TMapCsnCtrl::clear_groups() {
+    groups[0] = NULL;
+}
+
+void TMapCsnCtrl::set_groups(CsnGroup *source) {
+    CsnGroup **slot = groups;
+    while (source->model != NULL) {
+        *slot++ = source++;
+    }
+    *slot = NULL;
+}
+
+void TMapCsnCtrl::add_group(CsnGroup *group) {
+    s32 i;
+    CsnGroup **slot = groups;
+    for (i = 0; i < ARRAY_COUNT(groups); i++, slot++) {
+        if (*slot == NULL) {
+            slot[0] = group;
+            slot[1] = NULL;
+            return;
+        }
+    }
+}
+
+void TMapCsnCtrl::add_object(TObjMapCsn *object) {
+    add_group(get_map_collision_group(object));
 }
 
 void TMapCsnCtrl::remove_group(CsnGroup *group) {
@@ -30,41 +65,6 @@ void TMapCsnCtrl::remove_group(CsnGroup *group) {
     }
 }
 
-void TMapCsnCtrl::add_object(TObjMapCsn *object) {
-    add_group(get_map_collision_group(object));
-}
-
-void TMapCsnCtrl::add_group(CsnGroup *group) {
-    s32 i;
-    CsnGroup **slot = groups;
-    for (i = 0; i < ARRAY_COUNT(groups); i++, slot++) {
-        if (*slot == NULL) {
-            slot[0] = group;
-            slot[1] = NULL;
-            return;
-        }
-    }
-}
-
-void TMapCsnCtrl::set_groups(CsnGroup *source) {
-    CsnGroup **slot = groups;
-    while (source->model != NULL) {
-        *slot++ = source++;
-    }
-    *slot = NULL;
-}
-
-// TObjMapCsn's name lives in this TU, as TMapCsnCtrl's lives in
-// TObjMapCsn.cpp.
-const char *TObjMapCsn::class_name = "TObjMapCsn";
-
-void TMapCsnCtrl::clear_groups() {
-    groups[0] = NULL;
-}
-
-TMapCsnCtrl::~TMapCsnCtrl() {}
-
-TMapCsnCtrl::TMapCsnCtrl(TObject *parent) : TObject(parent) {
-    m_name = TMapCsnCtrl::class_name;
-    clear_groups();
+void TMapCsnCtrl::remove_object(TObjMapCsn *object) {
+    remove_group(get_map_collision_group(object));
 }

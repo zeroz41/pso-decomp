@@ -28,50 +28,6 @@
 #include "pso/ui/window/HelpItemStatCompareRow.h"
 #include "pso/ui/window/HelpItemRarityStarRow.h"
 
-
-void draw_visible_window_entries(const void *, const WindowLayoutEntries *entries, WindowDrawContext *context) {
-    void *const *part;
-    u32 remaining;
-    for (remaining = entries->count, part = entries->items; remaining != 0; remaining--, part++) {
-        TWindowLayoutEntry *entry = static_cast<TWindowLayoutEntry *>(*part);
-        if (!(entry->flags & 2)) {
-            entry->render(context);
-        }
-    }
-}
-
-void TWindowBase::update_window_entry_list(const WindowLayoutEntries *entries) {
-    void *const *part;
-    u32 remaining;
-    if (!(window_flags & 0x2000) && (f32)open_tick < 7.5f) {
-        return;
-    }
-    remaining = entries->count;
-    part = entries->items;
-    while (remaining-- != 0) {
-        static_cast<TWindowLayoutEntry *>(*part)->update();
-        part++;
-    }
-}
-
-void WindowLayoutEntries::destroy_all_items() {
-    uaddr address;
-    u32 remaining;
-    remaining = count;
-    if (remaining != 0) {
-        address = reinterpret_cast<uaddr>(items);
-        address += (remaining - 1) * sizeof(*items);
-        // Use a target address so the final decrement forms no out-of-bounds pointer.
-        while (remaining-- != 0) {
-            delete static_cast<TWindowLayoutEntry *>(*reinterpret_cast<void **>(address));
-            address -= sizeof(*items);
-        }
-        delete[] items;
-        count = 0;
-        items = NULL;
-    }
-}
-
 void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout, s32 client) {
     const WindowLayoutEntriesDesc *desc = static_cast<const WindowLayoutEntriesDesc *>(layout);
     u32 cols;
@@ -244,6 +200,49 @@ void init_window_layout_entries(WindowLayoutEntries *entries, const void *layout
                 break;
             }
             out++;
+        }
+    }
+}
+
+void WindowLayoutEntries::destroy_all_items() {
+    uaddr address;
+    u32 remaining;
+    remaining = count;
+    if (remaining != 0) {
+        address = reinterpret_cast<uaddr>(items);
+        address += (remaining - 1) * sizeof(*items);
+        // Use a target address so the final decrement forms no out-of-bounds pointer.
+        while (remaining-- != 0) {
+            delete static_cast<TWindowLayoutEntry *>(*reinterpret_cast<void **>(address));
+            address -= sizeof(*items);
+        }
+        delete[] items;
+        count = 0;
+        items = NULL;
+    }
+}
+
+void TWindowBase::update_window_entry_list(const WindowLayoutEntries *entries) {
+    void *const *part;
+    u32 remaining;
+    if (!(window_flags & 0x2000) && (f32)open_tick < 7.5f) {
+        return;
+    }
+    remaining = entries->count;
+    part = entries->items;
+    while (remaining-- != 0) {
+        static_cast<TWindowLayoutEntry *>(*part)->update();
+        part++;
+    }
+}
+
+void draw_visible_window_entries(const void *, const WindowLayoutEntries *entries, WindowDrawContext *context) {
+    void *const *part;
+    u32 remaining;
+    for (remaining = entries->count, part = entries->items; remaining != 0; remaining--, part++) {
+        TWindowLayoutEntry *entry = static_cast<TWindowLayoutEntry *>(*part);
+        if (!(entry->flags & 2)) {
+            entry->render(context);
         }
     }
 }

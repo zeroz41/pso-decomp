@@ -3,16 +3,11 @@
 #include "pso/render/TTextureWave.h"
 #include "pso/system/scene/TSceneMaterial.h"
 
-TEF_PvrWave::~TEF_PvrWave() {
-    NJS_TEXLIST *list;
-    list = get_scene_material_root()->texlist;
-    list->textures[texture_index].texture = saved_entry.texture;
-    list->textures[texture_index].attr = saved_entry.attr;
-    list->textures[texture_index].filename = saved_entry.filename;
-    delete wave;
-}
-
 const char *TEF_PvrWave::class_name = "TEF_PvrWave";
+
+SceneMaterialRoot *get_scene_material_root() {
+    return scene_material_root;
+}
 
 TEF_PvrWave::TEF_PvrWave(TObject *parent, u8 *image, u8 *displacement_map, s32 index) : TObject(parent) {
     NJS_TEXLIST *list;
@@ -29,6 +24,11 @@ TEF_PvrWave::TEF_PvrWave(TObject *parent, u8 *image, u8 *displacement_map, s32 i
     list->textures[index].filename = texture_list.textures->filename;
 }
 
-SceneMaterialRoot *get_scene_material_root() {
-    return scene_material_root;
+TEF_PvrWave::~TEF_PvrWave() {
+    NJS_TEXLIST *list;
+    list = get_scene_material_root()->texlist;
+    list->textures[texture_index].texture = saved_entry.texture;
+    list->textures[texture_index].attr = saved_entry.attr;
+    list->textures[texture_index].filename = saved_entry.filename;
+    delete wave;
 }

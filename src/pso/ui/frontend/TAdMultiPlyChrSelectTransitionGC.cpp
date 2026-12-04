@@ -11,38 +11,42 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 
-
 TAdMultiPlyChrSelectTransitionGC *multi_chr_select_transition_instance;
 
-extern "C" void update_transition_anim_if_active(void *, void *) {
-    if (multi_chr_select_transition_instance != NULL) {
-        multi_chr_select_transition_instance->update_transition_anim();
-    }
+extern "C" void update_transition_anim_if_active(void *, void *);
+
+TAdMultiPlyChrSelectTransitionGC::TAdMultiPlyChrSelectTransitionGC(TObject *parent, s32 client) : TObject(parent) {
+    this->parent = parent;
+    this->position0X = 650.0f;
+    this->position0Y = 425.0f;
+    this->target0X = 616.0f + calc_phase_offset();
+    this->target0Y = 425.0f;
+    this->position1X = 650.0f;
+    this->position1Y = 425.0f;
+    this->target1X = 650.0f;
+    this->target1Y = 425.0f;
+    this->client = client;
+    this->timer = 0;
+    multi_chr_select_transition_instance = this;
+    this->statusWindow = new TWindowSubStatusDisp(this->client);
+    this->callback = create_callback_at_zero_vec2(update_transition_anim_if_active);
 }
 
-void TAdMultiPlyChrSelectTransitionGC::update_transition_anim() {
-    f32 fade1;
-    f32 fade0;
-    s32 timer;
-    s32 elapsed;
-
-    timer = this->timer;
-    if (timer <= 150) {
-        fade0 = 1.0f;
-        fade1 = (15.0f - (f32) timer) / 15.0f;
-    } else {
-        elapsed = timer - 150;
-        fade1 = 1.0f;
-        fade0 = (15.0f - (f32) elapsed) / 15.0f;
+TAdMultiPlyChrSelectTransitionGC::~TAdMultiPlyChrSelectTransitionGC() {
+    if (this->callback != NULL) {
+        this->callback->close();
+        this->callback = NULL;
     }
-    draw_play_time_clock(this->position0X, this->position0Y, -1.5f, fade0);
-    draw_lobby_location_text(this->position1X, this->position1Y, -1.5f, fade1);
+    if (this->statusWindow != NULL) {
+        this->statusWindow->close();
+        this->statusWindow = NULL;
+    }
+    multi_chr_select_transition_instance = NULL;
 }
-
-void TAdMultiPlyChrSelectTransitionGC::render() {  }
 
 #pragma push
 #pragma opt_common_subs off
+
 void TAdMultiPlyChrSelectTransitionGC::run_task() {
     this->position0X = __fmadds(0.1f, this->target0X - this->position0X, this->position0X);
     this->position0Y = __fmadds(0.1f, this->target0Y - this->position0Y, this->position0Y);
@@ -69,31 +73,29 @@ void TAdMultiPlyChrSelectTransitionGC::run_task() {
 }
 #pragma pop
 
-TAdMultiPlyChrSelectTransitionGC::~TAdMultiPlyChrSelectTransitionGC() {
-    if (this->callback != NULL) {
-        this->callback->close();
-        this->callback = NULL;
+void TAdMultiPlyChrSelectTransitionGC::render() {  }
+
+void TAdMultiPlyChrSelectTransitionGC::update_transition_anim() {
+    f32 fade1;
+    f32 fade0;
+    s32 timer;
+    s32 elapsed;
+
+    timer = this->timer;
+    if (timer <= 150) {
+        fade0 = 1.0f;
+        fade1 = (15.0f - (f32) timer) / 15.0f;
+    } else {
+        elapsed = timer - 150;
+        fade1 = 1.0f;
+        fade0 = (15.0f - (f32) elapsed) / 15.0f;
     }
-    if (this->statusWindow != NULL) {
-        this->statusWindow->close();
-        this->statusWindow = NULL;
-    }
-    multi_chr_select_transition_instance = NULL;
+    draw_play_time_clock(this->position0X, this->position0Y, -1.5f, fade0);
+    draw_lobby_location_text(this->position1X, this->position1Y, -1.5f, fade1);
 }
 
-TAdMultiPlyChrSelectTransitionGC::TAdMultiPlyChrSelectTransitionGC(TObject *parent, s32 client) : TObject(parent) {
-    this->parent = parent;
-    this->position0X = 650.0f;
-    this->position0Y = 425.0f;
-    this->target0X = 616.0f + calc_phase_offset();
-    this->target0Y = 425.0f;
-    this->position1X = 650.0f;
-    this->position1Y = 425.0f;
-    this->target1X = 650.0f;
-    this->target1Y = 425.0f;
-    this->client = client;
-    this->timer = 0;
-    multi_chr_select_transition_instance = this;
-    this->statusWindow = new TWindowSubStatusDisp(this->client);
-    this->callback = create_callback_at_zero_vec2(update_transition_anim_if_active);
+extern "C" void update_transition_anim_if_active(void *, void *) {
+    if (multi_chr_select_transition_instance != NULL) {
+        multi_chr_select_transition_instance->update_transition_anim();
+    }
 }

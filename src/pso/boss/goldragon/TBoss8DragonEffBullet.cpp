@@ -15,7 +15,51 @@ extern const DragonBulletParticles dragon_bullet_particles_mode3 = {0x20A, 0x206
 const char TBoss8DragonEffBullet::class_name_string[] = "TBoss8DragonEffBullet";
 const char *TBoss8DragonEffBullet::name = TBoss8DragonEffBullet::class_name_string;
 
-void TBoss8DragonEffBullet::render() {}
+#pragma push
+#pragma pool_data off
+
+TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source,
+                                           const Vec *target, s32 bullet_mode,
+                                           u16 entity_id) : TObject(parent) {
+    m_name = TBoss8DragonEffBullet::name;
+    VecCopy(&position, source);
+    VecCopy(&direction, target);
+    subtract_vector(&direction, &position);
+    target_distance = normalize_vector_safe(&direction);
+    traveled_distance = 0.0f;
+    lifetime = 0;
+    state = 0;
+    mode = bullet_mode;
+    owner_id = entity_id;
+    trail = NULL;
+    secondary_emitter = NULL;
+    play_sound_effect(0x4003B20B, &position, 0, 0);
+    switch (mode) {
+    case 1:
+        particles = &dragon_bullet_particles_mode1;
+        break;
+    case 2:
+        particles = &dragon_bullet_particles_mode2;
+        break;
+    case 3:
+        particles = &dragon_bullet_particles_mode3;
+        break;
+    }
+}
+
+#pragma pop
+
+TBoss8DragonEffBullet::~TBoss8DragonEffBullet() {
+    if (secondary_emitter != NULL) {
+        secondary_emitter->queue_destruction();
+        secondary_emitter = NULL;
+    }
+    if (trail != NULL) {
+        trail->queue_destruction();
+        trail = NULL;
+    }
+}
+
 
 void TBoss8DragonEffBullet::run_task() {
     switch (state) {
@@ -76,46 +120,4 @@ void TBoss8DragonEffBullet::run_task() {
     }
 }
 
-TBoss8DragonEffBullet::~TBoss8DragonEffBullet() {
-    if (secondary_emitter != NULL) {
-        secondary_emitter->queue_destruction();
-        secondary_emitter = NULL;
-    }
-    if (trail != NULL) {
-        trail->queue_destruction();
-        trail = NULL;
-    }
-}
-
-#pragma push
-#pragma pool_data off
-TBoss8DragonEffBullet::TBoss8DragonEffBullet(TObject *parent, const Vec *source,
-                                           const Vec *target, s32 bullet_mode,
-                                           u16 entity_id) : TObject(parent) {
-    m_name = TBoss8DragonEffBullet::name;
-    VecCopy(&position, source);
-    VecCopy(&direction, target);
-    subtract_vector(&direction, &position);
-    target_distance = normalize_vector_safe(&direction);
-    traveled_distance = 0.0f;
-    lifetime = 0;
-    state = 0;
-    mode = bullet_mode;
-    owner_id = entity_id;
-    trail = NULL;
-    secondary_emitter = NULL;
-    play_sound_effect(0x4003B20B, &position, 0, 0);
-    switch (mode) {
-    case 1:
-        particles = &dragon_bullet_particles_mode1;
-        break;
-    case 2:
-        particles = &dragon_bullet_particles_mode2;
-        break;
-    case 3:
-        particles = &dragon_bullet_particles_mode3;
-        break;
-    }
-}
-
-#pragma pop
+void TBoss8DragonEffBullet::render() {}

@@ -35,7 +35,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
 
-
 s32 challenge4p_item_select_text_ids[8] = { 0x120, 0x13D, 0x159, 0x11D, 0x12A, 0x147, 0x11F, 0x14E };
 Challenge4PItemCode challenge4p_item_select_item_table[8] = {
     { 0, 0x2B, 0 }, { 0, 0x48, 0 }, { 0, 0x64, 0 }, { 0, 0x28, 0 },
@@ -47,7 +46,7 @@ TChallenge4PResult *challenge4p_result_slot_entries[4];
 void resume_challenge_result_processing(TChallenge4PResult *result);
 const char *challenge_4p_result_class_name = "TChallenge4PResult";
 
-#pragma defer_codegen on
+
 
 TChallenge4PResult::TChallenge4PResult(TObject *parent, u16 slot, s32 resultCode) : TObject(parent) {
     m_name = challenge_4p_result_class_name;
@@ -91,7 +90,6 @@ void TChallenge4PResult::run_task() {
     }
 }
 
-
 void TChallenge4PResult::update_input() {
     s32 wait_frames;
     TWindowMessagePage *window;
@@ -117,6 +115,7 @@ void TChallenge4PResult::update_input() {
         }
     }
 }
+
 void TChallenge4PResult::handle_result_code() {
     switch (challenge_check_rank_time((this->result_code), (this->slot_index))) {
     case 2:
@@ -146,6 +145,7 @@ void TChallenge4PResult::handle_result_code() {
         return;
     }
 }
+
 void TChallenge4PResult::update_wait_input() {
     TObjPlayer *player;
     player = get_player_by_client_id(this->slot_index);
@@ -158,6 +158,7 @@ void TChallenge4PResult::update_wait_input() {
     }
 }
 void TChallenge4PResult::queue_destruction() { TObject::queue_destruction(); }
+
 void TChallenge4PResult::wait_for_reward_message() {
     s32 wait_frames;
     wait_frames = this->wait_frames - 1;
@@ -182,13 +183,13 @@ void TChallenge4PResult::handle_third_reward() {
     state_1c = 4;
 }
 
-
 void TChallenge4PResult::handle_second_reward() {
     show_message(get_localized_text_entry(43, 2));
     challenge_create_reward_item(&reward_items[1], slot_index);
     this->wait_frames = 90;
     this->state_1c = 5;
 }
+
 void TChallenge4PResult::handle_first_reward() {
     show_message(get_localized_text_entry(43, 1));
     challenge_create_reward_item(&reward_items[0], slot_index);
@@ -196,16 +197,19 @@ void TChallenge4PResult::handle_first_reward() {
     this->state_1c = 5;
 }
 void TChallenge4PResult::finish_result() { this->state_1c = 3; }
+
 void TChallenge4PResult::init() {
     show_message(get_localized_text_entry(43, 3));
     this->wait_frames = 90;
     this->state_1c = 5;
 }
+
 void TChallenge4PResult::init_result_state() {
     show_message(get_localized_text_entry(43, 4));
     this->wait_frames = 90;
     this->state_1c = 5;
 }
+
 void TChallenge4PResult::init_timer() {
     show_message(get_localized_text_entry(43, 5));
     this->wait_frames = 90;
@@ -225,18 +229,20 @@ void TChallenge4PResult::show_message(const char *text_handle) {
     }
 }
 
-
 void TChallenge4PResult::close_window() { if (this->message_window != 0) { this->message_window->close(); this->message_window = 0; } }
+
 void TChallenge4PResult::set_entry_item(TItemData *item, s32 slot) {
     reward_items[slot].copy_from(item);
     reward_available[slot] = 1;
 }
+
 void TChallenge4PResult::clear_slot_entries() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(challenge4p_result_slot_entries); i++) {
         challenge4p_result_slot_entries[i] = NULL;
     }
 }
+
 void TChallenge4PResult::create(u16 client, s32 result_code) {
     if (get_player_by_client_id(client) != NULL) {
         new TChallenge4PResult(tl_01, client, result_code);
@@ -280,7 +286,6 @@ s32 update_challenge_result_player_locks() {
     }
     return active;
 }
-
 
 void TChallenge4PResult::update_entries(TItemData *item, s32 slot) {
     s32 i = 0;

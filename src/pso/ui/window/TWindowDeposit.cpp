@@ -16,10 +16,6 @@
 #include "pso/ui/window/TWindowLayoutRect.h"
 #include "pso/ui/window/WindowLayout.h"
 
-void TWindowDeposit::set_meseta(s32 meseta) {
-    *(s32 *)((s8 *)get_array_entry(1) + 0x20) = meseta;
-}
-
 DepositWindowLayout window_deposit_layout_entries = {
     2, 1,
     {3, {8.0f, 4.0f}, 0.7f, 0xFFFFFFFF, 0x40, NULL},
@@ -30,25 +26,8 @@ WindowDescriptor window_deposit_layout = {
     {160.0f, 27.0f}, 50100.0f, &window_deposit_layout_entries, 0x82B,
 };
 
-#pragma push
-#pragma readonly_strings on
 const char *TWindowDeposit::class_name = "TWindowDeposit";
-#pragma pop
 
-
-void TWindowDeposit::render_status(WindowDrawContext *context) {
-    draw_window_tab(context, &context->inner_x, this->width, 3);
-}
-
-void TWindowDeposit::render() {
-    WindowDrawContext *context = setup_window_draw_context(scale);
-    render_status(context);
-    draw_visible_window_entries(this, &entry_list, context);
-}
-
-void TWindowDeposit::run_task() { update_window(); update_window_entry_list(&entry_list); }
-
-TWindowDeposit::~TWindowDeposit() {}
 TWindowDeposit::TWindowDeposit(s16 client)
     : TWindowBase((u8 *)&window_deposit_layout, client, (u8 *)get_window_layout_position(41)) {
     WindowTextEntry *label;
@@ -75,3 +54,20 @@ TWindowDeposit::TWindowDeposit(s16 client)
     }
 }
 
+TWindowDeposit::~TWindowDeposit() {}
+
+void TWindowDeposit::run_task() { update_window(); update_window_entry_list(&entry_list); }
+
+void TWindowDeposit::render() {
+    WindowDrawContext *context = setup_window_draw_context(scale);
+    render_status(context);
+    draw_visible_window_entries(this, &entry_list, context);
+}
+
+void TWindowDeposit::render_status(WindowDrawContext *context) {
+    draw_window_tab(context, &context->inner_x, this->width, 3);
+}
+
+void TWindowDeposit::set_meseta(s32 meseta) {
+    *(s32 *)((s8 *)get_array_entry(1) + 0x20) = meseta;
+}

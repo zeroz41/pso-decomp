@@ -22,13 +22,36 @@ BmlResourceDescriptor bm_fs_obj_yukakaiten01_resource_descriptor = {
 const char *revlight_cave01_class_name = "TORevlightCave01";
 BmlResource *revlight_cave01_bml_resource;
 
-void TORevlightCave01::update_demo() {}
+TORevlightCave01::TORevlightCave01(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
+    m_name = revlight_cave01_class_name;
+    apply_object_set_data(set_data);
+    model = revlight_cave01_bml_resource->models[0].model;
+    texlist = revlight_cave01_bml_resource->models[0].texlist;
+    motion = revlight_cave01_bml_resource->motions[0].motion;
+    animation_step = 0.8f;
+    animation_end_frame = (f32)motion->nbFrame - 1.0f;
+    view_range = 500.0f;
+    model_radius = model->chunk_model->r;
+    spin_angle = 0;
+    spin_speed = (s32)(DEGREES_TO_ANGLE * scale.x);
+}
 
-void TORevlightCave01::run_task() {
-    if (check_demo_mode() == 1) {
-        update_demo();
+TORevlightCave01::~TORevlightCave01() {}
+
+void TORevlightCave01::load_shared_resource() {
+    BmlResource *resource = new BmlResource(1, &bm_fs_obj_yukakaiten01_resource_descriptor, 0, 0, NULL);
+    revlight_cave01_bml_resource = resource;
+}
+
+void TORevlightCave01::release_static_instance() {
+    if (revlight_cave01_bml_resource != NULL) {
+        delete revlight_cave01_bml_resource;
+        revlight_cave01_bml_resource = NULL;
     }
-    spin_angle += spin_speed;
+}
+
+void *TORevlightCave01::create(ObjectSetData *set_data) {
+    return new TORevlightCave01(tl_05, set_data);
 }
 
 void TORevlightCave01::render() {
@@ -49,34 +72,11 @@ void TORevlightCave01::render() {
     }
 }
 
-void *TORevlightCave01::create(ObjectSetData *set_data) {
-    return new TORevlightCave01(tl_05, set_data);
-}
-
-void TORevlightCave01::release_static_instance() {
-    if (revlight_cave01_bml_resource != NULL) {
-        delete revlight_cave01_bml_resource;
-        revlight_cave01_bml_resource = NULL;
+void TORevlightCave01::run_task() {
+    if (check_demo_mode() == 1) {
+        update_demo();
     }
+    spin_angle += spin_speed;
 }
 
-void TORevlightCave01::load_shared_resource() {
-    BmlResource *resource = new BmlResource(1, &bm_fs_obj_yukakaiten01_resource_descriptor, 0, 0, NULL);
-    revlight_cave01_bml_resource = resource;
-}
-
-TORevlightCave01::~TORevlightCave01() {}
-
-TORevlightCave01::TORevlightCave01(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
-    m_name = revlight_cave01_class_name;
-    apply_object_set_data(set_data);
-    model = revlight_cave01_bml_resource->models[0].model;
-    texlist = revlight_cave01_bml_resource->models[0].texlist;
-    motion = revlight_cave01_bml_resource->motions[0].motion;
-    animation_step = 0.8f;
-    animation_end_frame = (f32)motion->nbFrame - 1.0f;
-    view_range = 500.0f;
-    model_radius = model->chunk_model->r;
-    spin_angle = 0;
-    spin_speed = (s32)(DEGREES_TO_ANGLE * scale.x);
-}
+void TORevlightCave01::update_demo() {}

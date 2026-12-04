@@ -35,49 +35,38 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 
-
 CollisionBody gyaranzo_missile_collision_body_b = {{0.0f, 0.0f, 0.0f}, 0.0f, 0.0f, 0, 0x8001, {0.0f, 0.0f, 0.0f}, 0.0f};
 
 const char *gyaranzo_missile_class_name = "TObjGyaranzoMissile";
 static const DirectAttackPayload gyaranzo_missile_explosion_attack[] = {{0, 0.0f}};
 
-void TObjGyaranzoMissile::explode() {
-    TObjCollidable *owner;
-    s32 i;
-    TObjChara *target;
-    owner = find_entity_by_id(owner_id);
-    bodies->radius = 6.0f;
-    clear_battle_param_slots();
-    check_object_collisions();
-    check_enemy_body_collisions(this);
-    if (bodies->flags & 0x180000) {
-        for (i = 0; i < 16; i++) {
-            target = TObjPlayer::get_battle_param(i);
-            if (target == NULL) {
-                break;
-            }
-            if (TObjCollidable::is_valid_and_active(target)) {
-                DirectAttackPayload hit = gyaranzo_missile_explosion_attack[0];
-                hit.power = get_gyaranzo_missile_int_parameter(2);
-                target->receive_direct_attack(owner, hit, NULL, -1, -1);
-            }
-        }
-    }
-    spawn_particle_effect(&position, 251);
-    play_sound_effect(remap_area_sound_id(0x4003A80C, 0x19), &position, 0, 0);
-    queue_destruction();
+
+TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissileLaunch *launch, u16 target) : TObjCollidable(tl_04) {
+    m_name = gyaranzo_missile_class_name;
+    init_collision_body_parts(this, &gyaranzo_missile_collision_body_b, 1);
+    bodies->radius = 4.0f;
+    VecCopy(&position, launch->position);
+    target_id = target;
+    rotation.x = launch->rotation_x;
+    rotation.y = launch->rotation_y;
+    wobble_phase = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+    wobble_speed = (s32)(launch->wobble_speed * (0.5f * __fmadds(1.0f / 32768.0f, (f32)rand(), 1.0f)));
+    wobble_height = launch->wobble_height;
+    room = owner->room;
+    owner_id = owner->get_entity_id();
+    velocity.x = 0.0f;
+    velocity.y = 0.0f;
+    velocity.z = gyaranzo_missile_speed_scale;
+    push_matrix_from(identity_matrix);
+    rotate_matrix_y(0, rotation.y);
+    rotate_matrix_x(0, rotation.x);
+    matrix_mult_vec(NULL, &velocity, &velocity);
+    pop_matrix();
+    timer = 0;
 }
 
-void TObjGyaranzoMissile::render() {
-    set_texture_list(get_bml_texlist(gyaranzo_bml_resource, 6));
-    push_matrix();
-    post_translate_matrix(&position.x);
-    rotate_matrix_x(0, rotation.x);
-    rotate_matrix_y(0, rotation.y);
-    translate_matrix(0, 0.0f, wobble_height * sin_table_lookup(wobble_phase), 0.0f);
-    model_render_flags &= ~0x400;
-    draw_chunk_object(get_bml_model(gyaranzo_bml_resource, 6));
-    pop_matrix();
+TObjGyaranzoMissile::~TObjGyaranzoMissile() {
+    free_collision_body_parts(this);
 }
 
 void TObjGyaranzoMissile::run_task() {
@@ -126,30 +115,41 @@ void TObjGyaranzoMissile::run_task() {
     }
 }
 
-TObjGyaranzoMissile::~TObjGyaranzoMissile() {
-    free_collision_body_parts(this);
+void TObjGyaranzoMissile::render() {
+    set_texture_list(get_bml_texlist(gyaranzo_bml_resource, 6));
+    push_matrix();
+    post_translate_matrix(&position.x);
+    rotate_matrix_x(0, rotation.x);
+    rotate_matrix_y(0, rotation.y);
+    translate_matrix(0, 0.0f, wobble_height * sin_table_lookup(wobble_phase), 0.0f);
+    model_render_flags &= ~0x400;
+    draw_chunk_object(get_bml_model(gyaranzo_bml_resource, 6));
+    pop_matrix();
 }
 
-TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissileLaunch *launch, u16 target) : TObjCollidable(tl_04) {
-    m_name = gyaranzo_missile_class_name;
-    init_collision_body_parts(this, &gyaranzo_missile_collision_body_b, 1);
-    bodies->radius = 4.0f;
-    VecCopy(&position, launch->position);
-    target_id = target;
-    rotation.x = launch->rotation_x;
-    rotation.y = launch->rotation_y;
-    wobble_phase = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-    wobble_speed = (s32)(launch->wobble_speed * (0.5f * __fmadds(1.0f / 32768.0f, (f32)rand(), 1.0f)));
-    wobble_height = launch->wobble_height;
-    room = owner->room;
-    owner_id = owner->get_entity_id();
-    velocity.x = 0.0f;
-    velocity.y = 0.0f;
-    velocity.z = gyaranzo_missile_speed_scale;
-    push_matrix_from(identity_matrix);
-    rotate_matrix_y(0, rotation.y);
-    rotate_matrix_x(0, rotation.x);
-    matrix_mult_vec(NULL, &velocity, &velocity);
-    pop_matrix();
-    timer = 0;
+void TObjGyaranzoMissile::explode() {
+    TObjCollidable *owner;
+    s32 i;
+    TObjChara *target;
+    owner = find_entity_by_id(owner_id);
+    bodies->radius = 6.0f;
+    clear_battle_param_slots();
+    check_object_collisions();
+    check_enemy_body_collisions(this);
+    if (bodies->flags & 0x180000) {
+        for (i = 0; i < 16; i++) {
+            target = TObjPlayer::get_battle_param(i);
+            if (target == NULL) {
+                break;
+            }
+            if (TObjCollidable::is_valid_and_active(target)) {
+                DirectAttackPayload hit = gyaranzo_missile_explosion_attack[0];
+                hit.power = get_gyaranzo_missile_int_parameter(2);
+                target->receive_direct_attack(owner, hit, NULL, -1, -1);
+            }
+        }
+    }
+    spawn_particle_effect(&position, 251);
+    play_sound_effect(remap_area_sound_id(0x4003A80C, 0x19), &position, 0, 0);
+    queue_destruction();
 }

@@ -18,7 +18,6 @@
 #include "pso/system/FileExtension.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 static const char gstream_class_name[] = "TGStream";
 const char city_gsl_path[] = "gsl_city.gsl";
 const char forest01_gsl_path[] = "gsl_forest01.gsl";
@@ -94,148 +93,122 @@ const char *ep2_multi_area_gsl_filename_table[13] = {
     jungle01_multi_gsl_path, jungle02_multi_gsl_path, jungle03_multi_gsl_path, jungle04_multi_gsl_path, jungle05_multi_gsl_path, seabed01_multi_gsl_path, seabed02_multi_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, empty_gsl_path, jungle06_gsl_path, jungle07_gsl_path
 };
 
-s32 TGStream::get_resource_file_size(const char *filename) {
-    GslArchiveEntry *e = find_gsl_entry(filename, 0);
-    if (e != NULL) {
-        return e->file_size;
-    }
-    return get_disc_file_size(filename);
+void reset_gstream_globals(void) {
+    gstream_tmp_buffer = NULL;
+    gsl_adxf_handle = 0;
+    gsl_archive_filename[0] = 0;
+    gsl_archive_write_mode = 0;
+    gsl_archive_write_started = 0;
+    gsl_entry_count = 0;
 }
 
-void load_area_gsl(void) {
-    s32 current_floor_area_type = get_current_floor_area();
-    if (current_floor_area_type < ARRAY_COUNT(ultimate_area_gsl_filename_table)) {
-        if (TObjEneDD::check_v2_mode()) {
-            open_gsl_archive((char *)ultimate_area_gsl_filename_table[current_floor_area_type]);
-        } else {
-            open_gsl_archive((char *)area_gsl_filename_table[current_floor_area_type]);
-        }
+void free_chr_select_stub(void) {  }
+
+TGStream::TGStream(const char *file, s32 direct_read_mode) {
+    s32 size;
+
+    adxf_handle = 0;
+    archive_entry = NULL;
+    TGStream::reset();
+    archive_entry = find_gsl_entry(file, 1);
+    if (archive_entry != NULL) {
+        adxf_handle = gsl_adxf_handle;
+        ADXF_Seek(adxf_handle, archive_entry->archive_offset, 0);
+        gstream_file_size = archive_entry->file_size;
+        strncpy(name, archive_entry->name, sizeof(name));
     } else {
-        if (is_split_screen()) {
-            open_gsl_archive((char *)ep2_multi_area_gsl_filename_table[current_floor_area_type - 23]);
+        size = get_disc_file_size(file);
+        gstream_file_size = size;
+        if (size > 0) {
+            adxf_handle = ADXF_Open(file, 0);
+            strncpy(name, file, sizeof(name));
         } else {
-            open_gsl_archive((char *)ep2_area_gsl_filename_table[current_floor_area_type - 23]);
+            gstream_file_size = 0;
+            name[0] = 0;
         }
     }
+    this->direct_read_mode = direct_read_mode;
+    if (this->direct_read_mode == 0) {
+        while (!tmp_buf_is_free()) {
+            pump_frames();
+        }
+        gstream_tmp_buffer = tmp_buf_use_req(gstream_class_name);
+    }
 }
 
-u8 *TGStream::load_file(const char *name) {
-    TGStream stream(name, 1);
-    s32 size;
-    s32 sectors;
-    u8 *buf;
-
-    size = stream.get_file_size();
-    if (size <= 0) {
-        return 0;
+TGStream::~TGStream() {
+    if (archive_entry == NULL) {
+        ADXF_Close(adxf_handle);
     }
-    sectors = (size + 0x7FF) / 0x800;
-    buf = (u8 *)alloc(sectors << 11);
-    if (buf == 0) {
-        return 0;
+    if (direct_read_mode == 0) {
+        tmp_buf_release(gstream_class_name);
     }
-    stream.read_sectors_sync(sectors, buf);
-    return buf;
 }
 
-s32 TGStream::read_whole_file(const char *name, u8 *dst) {
-    TGStream stream(name, 1);
-    s32 size;
+s32 refill_gstream_buffer(AdxfHandle *handle) {
+    s32 remaining;
+    s32 chunk_size;
+    if (handle == NULL) {
+        return 0;
+    }
+    if (get_gstream_buffered_bytes() == 0) {
+        remaining = gstream_file_size - gstream_read_offset;
+        if (remaining < (chunk_size = 0x40000)) {
+            chunk_size = remaining;
+        }
+        if (chunk_size > 0) {
+            gstream_buffer_valid_size = chunk_size;
+            gstream_buffer_read_offset = 0;
+            read_data_sync(handle, (chunk_size + 0x7FF) / 0x800, gstream_tmp_buffer);
+        }
+    }
+    return get_gstream_buffered_bytes();
+}
+
+s32 get_gstream_buffered_bytes(void) {
+  unsigned long unread;
+  unread = gstream_buffer_read_offset;
+  unread = gstream_buffer_valid_size - unread;
+  return (gstream_buffer_valid_size - gstream_buffer_read_offset) & (((s32) ((-unread) & (~unread))) >> 31);
+}
+
+s32 TGStream::read_data(void *dst, s32 size) {
+    s32 total;
     s32 n;
-    s32 rem;
-    size = stream.get_file_size();
-    if (size <= 0) {
-        return -1;
-    }
-    n = size / 0x800;
-    if (n > 0) {
-        stream.read_sectors_sync(n, dst);
-    }
-    rem = size % 0x800;
-    if (rem > 0) {
-        stream.read_sectors_sync(1, gstream_sector_buffer);
-        move_data(((dst + n * 0x800)), ((const void *)gstream_sector_buffer), rem);
-    }
-    return size;
-}
-
-s32 TGStream::gsSctLoadFile(const char *name, u8 *dst) {
-    TGStream stream(name, 1);
-    s32 size;
-    s32 sectors;
-    u8 *buf;
-    size = stream.get_file_size();
-    if (size <= 0) {
-        return -1;
-    }
-    sectors = (size + 0x7FF) / 0x800;
-    if (stream.archive_entry != NULL && stream.archive_entry->decoded_size != 0) {
-        buf = (u8 *)alloc(((stream.archive_entry->decoded_size + 0x7FF) / 0x800) << 11);
-        if (buf == 0) {
-            file_debug_printf("TGStream::gsSctLoadFile Malloc Failed.");
+    total = 0;
+    while (size > 0) {
+        if (refill_gstream_buffer(adxf_handle) <= 0) {
+            break;
         }
-        stream.read_sectors_sync(sectors, buf);
-        prs_decompress_buffer(buf, dst);
-        safe_free(buf);
-        return stream.archive_entry->decoded_size;
+        if (size < get_gstream_buffered_bytes()) {
+            n = size;
+        } else {
+            n = get_gstream_buffered_bytes();
+        }
+        move_data(dst, gstream_tmp_buffer + gstream_buffer_read_offset, n);
+        dst = (u8 *)dst + n;
+        size -= n;
+        total += n;
+        gstream_buffer_read_offset += n;
     }
-    stream.read_sectors_sync(sectors, dst);
-    return size;
+    return total;
 }
 
-void TGStream::read_sectors_sync(s32 sector_count, void *destination) {
-    ADXF_ReadNw(adxf_handle, sector_count, destination);
-    set_read_params(&adxf_handle, (int)sector_count, destination);
+void TGStream::align_read_offset(s32 alignment) {
+    gstream_buffer_read_offset = alignment * ((gstream_buffer_read_offset + alignment - 1) / alignment);
+}
+
+void read_data_sync(AdxfHandle *handle, s32 sector_count, void *destination) {
+    ADXF_ReadNw(handle, sector_count, destination);
+    set_read_params(&handle, (int)sector_count, destination);
     for (;;) {
-        if (ADXF_GetStat(adxf_handle) == 3) {
+        if (ADXF_GetStat(handle) == 3) {
             break;
         }
         run_frame();
     }
     reset_read_state();
     gstream_read_offset += sector_count << 11;
-}
-
-void TGStream::reset() { gstream_read_offset = 0; reset_gstream_buffer(); }
-
-void reset_gstream_buffer(void) {
-    gstream_buffer_valid_size = 0;
-    gstream_buffer_read_offset = 0x40000;
-}
-
-void async_file_read_stub(void) {  }
-
-s32 TGStream::get_file_size() { return gstream_file_size; }
-GslArchiveEntry *find_gsl_entry(const char *name, s32 unused) {
-    GslArchiveEntry *e;
-    s32 i;
-    if (gsl_adxf_handle == 0) {
-        return 0;
-    }
-    e = gsl_archive_entries;
-    for (i = 0; i < gsl_entry_count; i++, e++) {
-        if (strcmp(e->name, name) == 0) {
-            return e;
-        }
-    }
-    return 0;
-}
-
-void close_gsl_archive(void) {
-    char buf[32];
-    s32 n;
-    if (gsl_archive_write_mode == 0) {
-        ADXF_Close(gsl_adxf_handle);
-        gsl_adxf_handle = 0;
-    } else {
-        n = strlen(gsl_archive_path_buffer_ptr);
-        if (n > 0) {
-            change_file_extension(buf, gsl_archive_filename, "txt");
-            on_gsl_archive_close(buf, gsl_archive_entries, n);
-        }
-        gsl_archive_write_started = 0;
-        gsl_archive_write_mode = 0;
-    }
 }
 
 void open_gsl_archive(char *name) {
@@ -271,11 +244,54 @@ void open_gsl_archive(char *name) {
     }
 }
 
-void read_data_sync(AdxfHandle *handle, s32 sector_count, void *destination) {
-    ADXF_ReadNw(handle, sector_count, destination);
-    set_read_params(&handle, (int)sector_count, destination);
+void close_gsl_archive(void) {
+    char buf[32];
+    s32 n;
+    if (gsl_archive_write_mode == 0) {
+        ADXF_Close(gsl_adxf_handle);
+        gsl_adxf_handle = 0;
+    } else {
+        n = strlen(gsl_archive_path_buffer_ptr);
+        if (n > 0) {
+            change_file_extension(buf, gsl_archive_filename, "txt");
+            on_gsl_archive_close(buf, gsl_archive_entries, n);
+        }
+        gsl_archive_write_started = 0;
+        gsl_archive_write_mode = 0;
+    }
+}
+
+GslArchiveEntry *find_gsl_entry(const char *name, s32 unused) {
+    GslArchiveEntry *e;
+    s32 i;
+    if (gsl_adxf_handle == 0) {
+        return 0;
+    }
+    e = gsl_archive_entries;
+    for (i = 0; i < gsl_entry_count; i++, e++) {
+        if (strcmp(e->name, name) == 0) {
+            return e;
+        }
+    }
+    return 0;
+}
+
+s32 TGStream::get_file_size() { return gstream_file_size; }
+
+void async_file_read_stub(void) {  }
+
+void reset_gstream_buffer(void) {
+    gstream_buffer_valid_size = 0;
+    gstream_buffer_read_offset = 0x40000;
+}
+
+void TGStream::reset() { gstream_read_offset = 0; reset_gstream_buffer(); }
+
+void TGStream::read_sectors_sync(s32 sector_count, void *destination) {
+    ADXF_ReadNw(adxf_handle, sector_count, destination);
+    set_read_params(&adxf_handle, (int)sector_count, destination);
     for (;;) {
-        if (ADXF_GetStat(handle) == 3) {
+        if (ADXF_GetStat(adxf_handle) == 3) {
             break;
         }
         run_frame();
@@ -284,109 +300,93 @@ void read_data_sync(AdxfHandle *handle, s32 sector_count, void *destination) {
     gstream_read_offset += sector_count << 11;
 }
 
-void TGStream::align_read_offset(s32 alignment) {
-    gstream_buffer_read_offset = alignment * ((gstream_buffer_read_offset + alignment - 1) / alignment);
-}
-
-s32 TGStream::read_data(void *dst, s32 size) {
-    s32 total;
-    s32 n;
-    total = 0;
-    while (size > 0) {
-        if (refill_gstream_buffer(adxf_handle) <= 0) {
-            break;
-        }
-        if (size < get_gstream_buffered_bytes()) {
-            n = size;
-        } else {
-            n = get_gstream_buffered_bytes();
-        }
-        move_data(dst, gstream_tmp_buffer + gstream_buffer_read_offset, n);
-        dst = (u8 *)dst + n;
-        size -= n;
-        total += n;
-        gstream_buffer_read_offset += n;
+s32 TGStream::gsSctLoadFile(const char *name, u8 *dst) {
+    TGStream stream(name, 1);
+    s32 size;
+    s32 sectors;
+    u8 *buf;
+    size = stream.get_file_size();
+    if (size <= 0) {
+        return -1;
     }
-    return total;
+    sectors = (size + 0x7FF) / 0x800;
+    if (stream.archive_entry != NULL && stream.archive_entry->decoded_size != 0) {
+        buf = (u8 *)alloc(((stream.archive_entry->decoded_size + 0x7FF) / 0x800) << 11);
+        if (buf == 0) {
+            file_debug_printf("TGStream::gsSctLoadFile Malloc Failed.");
+        }
+        stream.read_sectors_sync(sectors, buf);
+        prs_decompress_buffer(buf, dst);
+        safe_free(buf);
+        return stream.archive_entry->decoded_size;
+    }
+    stream.read_sectors_sync(sectors, dst);
+    return size;
 }
 
-s32 get_gstream_buffered_bytes(void) {
-  unsigned long unread;
-  unread = gstream_buffer_read_offset;
-  unread = gstream_buffer_valid_size - unread;
-  return (gstream_buffer_valid_size - gstream_buffer_read_offset) & (((s32) ((-unread) & (~unread))) >> 31);
+s32 TGStream::read_whole_file(const char *name, u8 *dst) {
+    TGStream stream(name, 1);
+    s32 size;
+    s32 n;
+    s32 rem;
+    size = stream.get_file_size();
+    if (size <= 0) {
+        return -1;
+    }
+    n = size / 0x800;
+    if (n > 0) {
+        stream.read_sectors_sync(n, dst);
+    }
+    rem = size % 0x800;
+    if (rem > 0) {
+        stream.read_sectors_sync(1, gstream_sector_buffer);
+        move_data(((dst + n * 0x800)), ((const void *)gstream_sector_buffer), rem);
+    }
+    return size;
 }
 
-s32 refill_gstream_buffer(AdxfHandle *handle) {
-    s32 remaining;
-    s32 chunk_size;
-    if (handle == NULL) {
+u8 *TGStream::load_file(const char *name) {
+    TGStream stream(name, 1);
+    s32 size;
+    s32 sectors;
+    u8 *buf;
+
+    size = stream.get_file_size();
+    if (size <= 0) {
         return 0;
     }
-    if (get_gstream_buffered_bytes() == 0) {
-        remaining = gstream_file_size - gstream_read_offset;
-        if (remaining < (chunk_size = 0x40000)) {
-            chunk_size = remaining;
-        }
-        if (chunk_size > 0) {
-            gstream_buffer_valid_size = chunk_size;
-            gstream_buffer_read_offset = 0;
-            read_data_sync(handle, (chunk_size + 0x7FF) / 0x800, gstream_tmp_buffer);
-        }
+    sectors = (size + 0x7FF) / 0x800;
+    buf = (u8 *)alloc(sectors << 11);
+    if (buf == 0) {
+        return 0;
     }
-    return get_gstream_buffered_bytes();
+    stream.read_sectors_sync(sectors, buf);
+    return buf;
 }
 
-TGStream::~TGStream() {
-    if (archive_entry == NULL) {
-        ADXF_Close(adxf_handle);
-    }
-    if (direct_read_mode == 0) {
-        tmp_buf_release(gstream_class_name);
-    }
-}
-
-TGStream::TGStream(const char *file, s32 direct_read_mode) {
-    s32 size;
-
-    adxf_handle = 0;
-    archive_entry = NULL;
-    TGStream::reset();
-    archive_entry = find_gsl_entry(file, 1);
-    if (archive_entry != NULL) {
-        adxf_handle = gsl_adxf_handle;
-        ADXF_Seek(adxf_handle, archive_entry->archive_offset, 0);
-        gstream_file_size = archive_entry->file_size;
-        strncpy(name, archive_entry->name, sizeof(name));
-    } else {
-        size = get_disc_file_size(file);
-        gstream_file_size = size;
-        if (size > 0) {
-            adxf_handle = ADXF_Open(file, 0);
-            strncpy(name, file, sizeof(name));
+void load_area_gsl(void) {
+    s32 current_floor_area_type = get_current_floor_area();
+    if (current_floor_area_type < ARRAY_COUNT(ultimate_area_gsl_filename_table)) {
+        if (TObjEneDD::check_v2_mode()) {
+            open_gsl_archive((char *)ultimate_area_gsl_filename_table[current_floor_area_type]);
         } else {
-            gstream_file_size = 0;
-            name[0] = 0;
+            open_gsl_archive((char *)area_gsl_filename_table[current_floor_area_type]);
         }
-    }
-    this->direct_read_mode = direct_read_mode;
-    if (this->direct_read_mode == 0) {
-        while (!tmp_buf_is_free()) {
-            pump_frames();
+    } else {
+        if (is_split_screen()) {
+            open_gsl_archive((char *)ep2_multi_area_gsl_filename_table[current_floor_area_type - 23]);
+        } else {
+            open_gsl_archive((char *)ep2_area_gsl_filename_table[current_floor_area_type - 23]);
         }
-        gstream_tmp_buffer = tmp_buf_use_req(gstream_class_name);
     }
 }
 
-void free_chr_select_stub(void) {  }
-
-void reset_gstream_globals(void) {
-    gstream_tmp_buffer = NULL;
-    gsl_adxf_handle = 0;
-    gsl_archive_filename[0] = 0;
-    gsl_archive_write_mode = 0;
-    gsl_archive_write_started = 0;
-    gsl_entry_count = 0;
+s32 TGStream::get_resource_file_size(const char *filename) {
+    GslArchiveEntry *e = find_gsl_entry(filename, 0);
+    if (e != NULL) {
+        return e->file_size;
+    }
+    return get_disc_file_size(filename);
 }
 GslArchiveEntry gsl_archive_entries[256];
 char gsl_archive_filename[32];

@@ -11,19 +11,22 @@
 #include "ArrayCount.h"
 #include "AngleUnits.h"
 
-#pragma readonly_strings on
-
-
 extern "C" {
-void TBoss8DragonDemo::render() {  }
 
-void TBoss8DragonDemo::run_task() {
-    if ((get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) || *this->flag == 0) {
-        restore_player_cameras();
-        queue_destruction();
+void TBoss8DragonColli::enable_blocking_bodies(Vec *pos, s32 angle) {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(objects); i++) {
+        objects[i]->enable_at(pos, angle);
     }
 }
-TBoss8DragonDemo::~TBoss8DragonDemo() {}
+
+void TBoss8DragonColli::disable_blocking_bodies() {
+    s32 i;
+    for (i = 0; i < ARRAY_COUNT(objects); i++) {
+        objects[i]->disable();
+    }
+}
+
 TBoss8DragonDemo::TBoss8DragonDemo(TObject *parent, s32 *flag, f32 frame_step) : TObject(parent) {
     CameraPlayback playback;
     m_name = TBoss8DragonDemo::name;
@@ -38,20 +41,15 @@ TBoss8DragonDemo::TBoss8DragonDemo(TObject *parent, s32 *flag, f32 frame_step) :
     activate_camera_mode(5);
     playback.play(ANGLE_DEGREES(72));
 }
-void TBoss8DragonColli::disable_blocking_bodies() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(objects); i++) {
-        objects[i]->disable();
-    }
-}
+TBoss8DragonDemo::~TBoss8DragonDemo() {}
 
-void TBoss8DragonColli::enable_blocking_bodies(Vec *pos, s32 angle) {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(objects); i++) {
-        objects[i]->enable_at(pos, angle);
+void TBoss8DragonDemo::run_task() {
+    if ((get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) || *this->flag == 0) {
+        restore_player_cameras();
+        queue_destruction();
     }
 }
+void TBoss8DragonDemo::render() {  }
 }
 
 const char *TBoss8DragonDemo::name = "TBoss8DragonDemo";
-

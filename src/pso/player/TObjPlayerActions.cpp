@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/player/PlayerClassStats.h"
 #include "pso/player/WeaponSpecialEffects.h"
 #include "pso/player/PhotonBlastRequests.h"
@@ -84,7 +85,6 @@
 #include "pso/object/base/EntityId.h"
 
 
-#pragma readonly_strings on
 
 extern "C" {
 void update_player_action_palette(TObjPlayer *player, u8 slot);

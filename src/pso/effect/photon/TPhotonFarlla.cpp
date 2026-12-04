@@ -9,7 +9,6 @@
 #include "pso/render/StripBufferPair.h"
 #include <ginja/MatrixStack.h>
 
-
 #include "pso/player/TObjPlayer.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/TextureState.h>
@@ -27,11 +26,6 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/TObjBase.h"
-
-
-// The original emits code in reverse definition order.
-#pragma defer_codegen on
-
 
 const char *TPhotonFarlla::class_name = "TPhotonFarlla";
 StripBufferPair *farlla_photon_blast_model_buffers;

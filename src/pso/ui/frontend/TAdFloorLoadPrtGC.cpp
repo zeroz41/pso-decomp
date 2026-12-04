@@ -6,11 +6,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 #pragma pool_data off
-
-void TAdFloorLoadPrtGC::render() {  }
-void TAdFloorLoadPrtGC::run_task() {  }
 
 const Vec floor_load_particle_positions[12] = {
     { 0.0f, 0.0f, 100.0f },
@@ -44,20 +40,6 @@ const Vec origin_particle_position[1] = { { 0.0f, 0.0f, 0.0f } };
 const Angle3 origin_particle_angles[1] = { { 0, 0, ANGLE_DEGREES(90) } };
 const char *TAdFloorLoadPrtGC::class_name = "TAdFloorLoadPrtGC";
 
-TAdFloorLoadPrtGC::~TAdFloorLoadPrtGC() {
-    s32 i;
-    if (origin_particle) {
-        origin_particle->queue_destruction();
-        origin_particle = NULL;
-    }
-    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
-        if (emitters[i].particle) {
-            emitters[i].particle->queue_destruction();
-            emitters[i].particle = NULL;
-        }
-    }
-}
-
 TAdFloorLoadPrtGC::TAdFloorLoadPrtGC(TObject *parent) : TObject(parent) {
     s32 i;
     m_name = TAdFloorLoadPrtGC::class_name;
@@ -71,3 +53,20 @@ TAdFloorLoadPrtGC::TAdFloorLoadPrtGC(TObject *parent) : TObject(parent) {
     }
     origin_particle = (TObject *)create_particle_controller_with_angles(origin_particle_position, const_cast<Angle3 *>(origin_particle_angles), 47, 1, 0x40);
 }
+
+TAdFloorLoadPrtGC::~TAdFloorLoadPrtGC() {
+    s32 i;
+    if (origin_particle) {
+        origin_particle->queue_destruction();
+        origin_particle = NULL;
+    }
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
+        if (emitters[i].particle) {
+            emitters[i].particle->queue_destruction();
+            emitters[i].particle = NULL;
+        }
+    }
+}
+void TAdFloorLoadPrtGC::run_task() {  }
+
+void TAdFloorLoadPrtGC::render() {  }

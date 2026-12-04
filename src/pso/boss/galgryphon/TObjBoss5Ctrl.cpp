@@ -11,26 +11,39 @@
 #include "pso/system/task/TMainTask.h"
 #include "fused.h"
 
-#pragma readonly_strings on
-
-
 const char *TObjBoss5Ctrl::class_name = "TObjBoss5Ctrl";
 
-void TObjBoss5Ctrl::play_pillar_sound() {
-    TObjBoss5Ctrl *controller = boss5_ctrl_instance;
-    if (controller != NULL && controller->pillar_demo != NULL) {
-        controller->pillar_demo->play_sound_once();
-    }
+TObjBoss5Ctrl *TObjBoss5Ctrl::create() {
+    TObjBoss5Ctrl *controller = new TObjBoss5Ctrl(tl_01);
+    boss5_ctrl_instance = controller;
+    return controller;
 }
 
-#pragma fp_contract on
-void TObjBoss5Ctrl::run_task() {
-    if (sound_countdown-- <= 0) {
-        play_sound_effect(0x40033215, NULL, 0, 0);
-        sound_countdown = (s16)FUSED_MUL_ADD(60.0f, (1.0f / 32768.0f) * (f32)rand(), 90.0f);
+TObjBoss5Ctrl::TObjBoss5Ctrl(TObject *parent) : TObject(parent) {
+    m_name = TObjBoss5Ctrl::class_name;
+    floor_grass = NULL;
+    floor_stone = NULL;
+    pillar_controller = NULL;
+    pillar_demo = NULL;
+    sound_countdown = (s16)__fmadds(60.0f, (1.0f / 32768.0f) * (f32)rand(), 90.0f);
+    if (!is_room_enemy_set_cleared(get_current_floor(), 1)) {
+        if (!is_split_screen()) {
+            if (floor_grass == NULL) {
+
+                floor_grass = (TObject *)TObjBoss5FloorGrass::create();
+            }
+            if (floor_stone == NULL) {
+                floor_stone = (TObjBoss5FloorStone *)TObjBoss5FloorStone::create();
+            }
+            if (pillar_controller == NULL) {
+                pillar_controller = TObjBoss5PillarCtrl::create(this);
+            }
+        }
+        if (pillar_demo == NULL) {
+            pillar_demo = TObjBoss5PillarDemo::create();
+        }
     }
 }
-#pragma fp_contract reset
 
 TObjBoss5Ctrl::~TObjBoss5Ctrl() {
     if (pillar_demo != NULL) {
@@ -52,34 +65,18 @@ TObjBoss5Ctrl::~TObjBoss5Ctrl() {
     boss5_ctrl_instance = NULL;
 }
 
-TObjBoss5Ctrl::TObjBoss5Ctrl(TObject *parent) : TObject(parent) {
-    m_name = TObjBoss5Ctrl::class_name;
-    floor_grass = NULL;
-    floor_stone = NULL;
-    pillar_controller = NULL;
-    pillar_demo = NULL;
-    sound_countdown = (s16)__fmadds(60.0f, (1.0f / 32768.0f) * (f32)rand(), 90.0f);
-    if (!is_room_enemy_set_cleared(get_current_floor(), 1)) {
-        if (!is_split_screen()) {
-            if (floor_grass == NULL) {
-                floor_grass = (TObject *)TObjBoss5FloorGrass::create();
-            }
-            if (floor_stone == NULL) {
-                floor_stone = (TObjBoss5FloorStone *)TObjBoss5FloorStone::create();
-            }
-            if (pillar_controller == NULL) {
-                pillar_controller = TObjBoss5PillarCtrl::create(this);
-            }
-        }
-        if (pillar_demo == NULL) {
-            pillar_demo = TObjBoss5PillarDemo::create();
-        }
+#pragma fp_contract on
+void TObjBoss5Ctrl::run_task() {
+    if (sound_countdown-- <= 0) {
+        play_sound_effect(0x40033215, NULL, 0, 0);
+        sound_countdown = (s16)FUSED_MUL_ADD(60.0f, (1.0f / 32768.0f) * (f32)rand(), 90.0f);
     }
 }
+#pragma fp_contract reset
 
-
-TObjBoss5Ctrl *TObjBoss5Ctrl::create() {
-    TObjBoss5Ctrl *controller = new TObjBoss5Ctrl(tl_01);
-    boss5_ctrl_instance = controller;
-    return controller;
+void TObjBoss5Ctrl::play_pillar_sound() {
+    TObjBoss5Ctrl *controller = boss5_ctrl_instance;
+    if (controller != NULL && controller->pillar_demo != NULL) {
+        controller->pillar_demo->play_sound_once();
+    }
 }

@@ -12,6 +12,14 @@ GinjaTextureInput mericarol_render_target;
 NJS_TEXNAME mericarol_render_texture_name;
 __declspec(section ".data") NJS_TEXLIST mericarol_render_texlist[1];
 
+void create_mericarol_render_texture(void) {
+    set_render_rect(&mericarol_render_target, mericarol_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);
+    set_texture_name(&mericarol_render_texture_name, &mericarol_render_target, 0x18696, 0x40800000);
+    mericarol_render_texlist[0].textures = &mericarol_render_texture_name;
+    mericarol_render_texlist[0].nbTexture = 1;
+    psoLoadTexture(mericarol_render_texlist);
+}
+
 void release_mericarol_render_texture(void) {
     NJS_TEXLIST *texlist = mericarol_render_texlist;
     if (texlist != NULL) {
@@ -21,12 +29,4 @@ void release_mericarol_render_texture(void) {
         ::operator delete[](mericarol_render_texture_buffer);
         mericarol_render_texture_buffer = NULL;
     }
-}
-
-void create_mericarol_render_texture(void) {
-    set_render_rect(&mericarol_render_target, mericarol_render_texture_buffer = ::operator new[](2048), 0x902, 32, 32);
-    set_texture_name(&mericarol_render_texture_name, &mericarol_render_target, 0x18696, 0x40800000);
-    mericarol_render_texlist[0].textures = &mericarol_render_texture_name;
-    mericarol_render_texlist[0].nbTexture = 1;
-    psoLoadTexture(mericarol_render_texlist);
 }

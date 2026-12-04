@@ -6,19 +6,20 @@
 const char TItemTimer::class_name_string[] = "TItemTimer";
 const char *TItemTimer::class_name = TItemTimer::class_name_string;
 
-void TItemTimer::run_task() {
-    frames_left--;
-    if (!on_expire.target->all_parents_unqueued_for_destruction()) {
-        queue_destruction();
-    } else if (frames_left == 0) {
-        on_expire.invoke();
-        queue_destruction();
-    }
+#include "types.h"
+
+void TItemTimerCallback::reset() { target = NULL; callback = NULL; }
+
+void TItemTimerCallback::set(TObject *new_target, ItemTimerCallback new_callback) {
+    target = new_target;
+    callback = new_callback;
 }
 
-TItemTimer::~TItemTimer() {}
-
-#include "types.h"
+void TItemTimerCallback::invoke() {
+    if (callback != NULL) {
+        callback(target);
+    }
+}
 
 TItemTimer::TItemTimer(TObject *parent, ItemTimerCallback expire, s32 frames) : TObject(parent) {
     on_expire.reset();
@@ -31,15 +32,14 @@ TItemTimer::TItemTimer(TObject *parent, ItemTimerCallback expire, s32 frames) : 
     disallow_rendering();
 }
 
-void TItemTimerCallback::invoke() {
-    if (callback != NULL) {
-        callback(target);
+TItemTimer::~TItemTimer() {}
+
+void TItemTimer::run_task() {
+    frames_left--;
+    if (!on_expire.target->all_parents_unqueued_for_destruction()) {
+        queue_destruction();
+    } else if (frames_left == 0) {
+        on_expire.invoke();
+        queue_destruction();
     }
 }
-
-void TItemTimerCallback::set(TObject *new_target, ItemTimerCallback new_callback) {
-    target = new_target;
-    callback = new_callback;
-}
-
-void TItemTimerCallback::reset() { target = NULL; callback = NULL; }

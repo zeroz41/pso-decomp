@@ -20,7 +20,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
 
-
 s32 multi_chr_select_state;
 const char *TAdMultiChgGameModeGC::class_name = "TAdMultiChgGameModeGC";
 
@@ -28,50 +27,6 @@ static const MultiChgGameModeTextLayouts multi_chg_game_mode_text_layout = { { {
 static const NJS_POINT2 multi_chg_game_mode_cursor_size = { 302.0f, 28.0f };
 static const MultiChgGameModePositions multi_chg_game_mode_position_table = { { { 200.0f, 170.0f }, { 170.0f, 222.0f }, { 140.0f, 274.0f } } };
 
-void TAdMultiChgGameModeGC::free_scene_resources() {  }
-void TAdMultiChgGameModeGC::load_scene_resources() {  }
-void TAdMultiChgGameModeGC::render() {  }
-s32 TAdMultiChgGameModeGC::check_players_ready(void * _w0) {
-    u32 slot;
-
-    for (slot = 0U; slot < 4U; slot++) {
-        if (is_multiplayer_character_slot_selected(slot) && (TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(slot) > 3)) {
-            return 1;
-        }
-    }
-    return 0;
-}
-void TAdMultiChgGameModeGC::run_task() {
-    set_default_camera();
-    selection = select_cursor->selection_index();
-    if (prev_selection != selection) {
-        guide_text->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(33, selection)));
-    }
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
-        open_time_set_scene();
-    } else if (select_cursor->confirmation_result() == 1) {
-        switch (select_cursor->selection_index()) {
-        case 0:
-            set_mode_state_0d();
-            break;
-        case 1:
-            TAdMultiPlyChrSelectGC::reset_slot_selections();
-            multi_chr_select_state = 1;
-            set_mode_18();
-            break;
-        case 2:
-            if (check_players_ready(this)) {
-                set_mode_state_0e();
-            } else {
-                open_time_set_scene();
-            }
-            break;
-        }
-    }
-    prev_selection = selection;
-}
-TAdMultiChgGameModeGC::~TAdMultiChgGameModeGC() {}
 TAdMultiChgGameModeGC::TAdMultiChgGameModeGC(TObject *parent) : TObject(parent) {
     m_name = TAdMultiChgGameModeGC::class_name;
     pad_1C = 0;
@@ -102,3 +57,50 @@ TAdMultiChgGameModeGC::TAdMultiChgGameModeGC(TObject *parent) : TObject(parent) 
     guide_text = new TAdGuideTxtGC(this);
     create_draw_line_ctrl(this, 15, 0.0f);
 }
+TAdMultiChgGameModeGC::~TAdMultiChgGameModeGC() {}
+
+void TAdMultiChgGameModeGC::run_task() {
+    set_default_camera();
+    selection = select_cursor->selection_index();
+    if (prev_selection != selection) {
+        guide_text->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(33, selection)));
+    }
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
+        test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        open_time_set_scene();
+    } else if (select_cursor->confirmation_result() == 1) {
+        switch (select_cursor->selection_index()) {
+        case 0:
+            set_mode_state_0d();
+            break;
+        case 1:
+            TAdMultiPlyChrSelectGC::reset_slot_selections();
+            multi_chr_select_state = 1;
+            set_mode_18();
+            break;
+        case 2:
+            if (check_players_ready(this)) {
+                set_mode_state_0e();
+            } else {
+                open_time_set_scene();
+            }
+            break;
+        }
+    }
+    prev_selection = selection;
+}
+
+s32 TAdMultiChgGameModeGC::check_players_ready(void * _w0) {
+    u32 slot;
+
+    for (slot = 0U; slot < 4U; slot++) {
+        if (is_multiplayer_character_slot_selected(slot) && (TAdMultiPlyChrSelectGC::get_multiplayer_character_slot(slot) > 3)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+void TAdMultiChgGameModeGC::render() {  }
+void TAdMultiChgGameModeGC::load_scene_resources() {  }
+
+void TAdMultiChgGameModeGC::free_scene_resources() {  }

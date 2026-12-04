@@ -8,7 +8,6 @@
 #include "pso/object/base/TObjMotion.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
-
 const TObjMotionAction male_motion_type0_actions[16] = {
     {MOTION_MODE_LOOP, -1, 0, 1.4f, ACTION_INTERPOLATE | 0x2},
     {MOTION_MODE_ONCE, -1, 1, 1.4f, ACTION_INTERPOLATE | 0x8},
@@ -2611,74 +2610,57 @@ const s32 ** player_motion_clip_roots_b[6] = {
     hucaseal_motion_file_tables, ramarl_motion_file_tables,
 };
 u8 *game_action_motion_buffer;
+int PlayerActionProvider::vfunc_74() { return -1; }
+int PlayerActionProvider::vfunc_73() { return -1; }
+int PlayerActionProvider::is_female() { return 0; }
+int PlayerActionProvider::is_female(s32) { return 0; }
+int PlayerActionProvider::is_male(s32) { return 0; }
+int GamePlayerActionProvider::get_motion_count() { return 16; }
+int GamePlayerActionProvider::get_run_action() { return 15; }
+int GamePlayerActionProvider::get_photon_blast_action() { return 14; }
+int GamePlayerActionProvider::get_interact_action() { return 13; }
+int GamePlayerActionProvider::get_death_action() { return 12; }
+int GamePlayerActionProvider::get_hurt_action() { return 11; }
+int GamePlayerActionProvider::get_stand_up_action() { return 10; }
+int GamePlayerActionProvider::get_knockdown_action() { return 9; }
+int GamePlayerActionProvider::get_idle_action() { return 8; }
+int GamePlayerActionProvider::get_walk_action() { return 7; }
+int GamePlayerActionProvider::get_use_item_action() { return 6; }
+int GamePlayerActionProvider::get_lock_on_idle_action() { return 5; }
+int GamePlayerActionProvider::get_attack3_action() { return 4; }
+int GamePlayerActionProvider::get_attack2_action() { return 3; }
+int GamePlayerActionProvider::get_attack1_action() { return 2; }
+int GamePlayerActionProvider::get_technique_action() { return 1; }
 
-int PlayerMotionKey::matches(s32 body_type, s32 motion_type) {
-    bool match = false;
-    if (body_type == this->body_type && motion_type == this->motion_type) {
-        match = true;
+int GamePlayerActionProvider::get_slow_walk_action() { return 0; }
+u8 *GamePlayerActionProvider::get_motion_buffer() { return game_action_motion_buffer; }
+BmlMotionEntry *GamePlayerActionProvider::get_current_motion_list() { return motions; }
+BmlMotionEntry *GamePlayerActionProvider::get_motion_list(s32) { return motions; }
+GamePlayerActionProvider::GamePlayerActionProvider() {}
+
+GamePlayerActionProvider::~GamePlayerActionProvider() {}
+void init_game_player_actions() { set_player_action_provider_selector(1); alloc_game_action_motion_buffer(); }
+void release_game_player_actions() { free_game_action_motion_buffer(); set_player_action_provider_selector(0); }
+
+void alloc_game_action_motion_buffer() {
+    game_action_motion_buffer = new u8[0x100000];
+}
+
+void free_game_action_motion_buffer() {
+    if (game_action_motion_buffer != NULL) {
+        delete[] game_action_motion_buffer;
+        game_action_motion_buffer = NULL;
     }
-    return match;
 }
 
-int is_valid_motion_type(u32 motion_type) {
-    return motion_type < 19 ? true : false;
-}
-
-int is_valid_body_type(u32 body_type) {
-    return body_type < 6 ? true : false;
-}
-
-s32 PlayerMotionKey::get_motion_type() {
-    if (is_valid_motion_type(motion_type)) {
-        return motion_type;
+int GamePlayerActionProvider::load_motions(s32 set) {
+    s32 body_type = get_body_type();
+    s32 motion_type = get_motion_type();
+    s32 loaded = load_action_motion_pairs(set, body_type, motion_type);
+    if (loaded != 0) {
+        mark_attack_motions();
     }
-    return 0;
-}
-
-s32 PlayerMotionKey::get_body_type() {
-    if (is_valid_body_type(body_type)) {
-        return body_type;
-    }
-    return 0;
-}
-
-PlayerMotionKey::PlayerMotionKey() {
-    body_type = 0;
-    motion_type = 0;
-}
-
-u8 *GamePlayerActionProvider::get_cell_address(s32 set, s32 slot) {
-    return game_action_motion_buffer + (slot + set * get_motion_count()) * PLAYER_MOTION_CELL_SIZE;
-}
-
-void GamePlayerActionProvider::mark_attack_motions() {
-    reinterpret_cast<NJS_MOTION *>(motions[get_attack1_action()].motion)->inp_fn |= 0x80;
-    reinterpret_cast<NJS_MOTION *>(motions[get_attack2_action()].motion)->inp_fn |= 0x80;
-    reinterpret_cast<NJS_MOTION *>(motions[get_attack3_action()].motion)->inp_fn |= 0x80;
-}
-
-int GamePlayerActionProvider::get_motion_file(s32 body_type, s32 motion_type, s32 slot) {
-    return player_motion_clip_roots_b[body_type][motion_type][slot];
-}
-
-const s32 *GamePlayerActionProvider::get_motion_files(s32 body_type, s32 motion_type) {
-    if (!is_valid_body_type(body_type)) {
-        return NULL;
-    }
-    if (is_valid_motion_type(motion_type)) {
-        return player_motion_clip_roots_b[body_type][motion_type];
-    }
-    return NULL;
-}
-
-const TObjMotionAction *GamePlayerActionProvider::get_motion_actions(s32 body_type, s32 motion_type) {
-    if (!is_valid_body_type(body_type)) {
-        return NULL;
-    }
-    if (is_valid_motion_type(motion_type)) {
-        return player_motion_category_table[body_type][motion_type];
-    }
-    return NULL;
+    return loaded;
 }
 
 int GamePlayerActionProvider::load_motion_set(s32 set, s32 body_type, s32 motion_type) {
@@ -2695,53 +2677,71 @@ int GamePlayerActionProvider::load_motion_set(s32 set, s32 body_type, s32 motion
     return loaded;
 }
 
-int GamePlayerActionProvider::load_motions(s32 set) {
-    s32 body_type = get_body_type();
-    s32 motion_type = get_motion_type();
-    s32 loaded = load_action_motion_pairs(set, body_type, motion_type);
-    if (loaded != 0) {
-        mark_attack_motions();
+const TObjMotionAction *GamePlayerActionProvider::get_motion_actions(s32 body_type, s32 motion_type) {
+    if (!is_valid_body_type(body_type)) {
+        return NULL;
     }
-    return loaded;
-}
-
-void free_game_action_motion_buffer() {
-    if (game_action_motion_buffer != NULL) {
-        delete[] game_action_motion_buffer;
-        game_action_motion_buffer = NULL;
+    if (is_valid_motion_type(motion_type)) {
+        return player_motion_category_table[body_type][motion_type];
     }
+    return NULL;
 }
-void alloc_game_action_motion_buffer() {
-    game_action_motion_buffer = new u8[0x100000];
+
+const s32 *GamePlayerActionProvider::get_motion_files(s32 body_type, s32 motion_type) {
+    if (!is_valid_body_type(body_type)) {
+        return NULL;
+    }
+    if (is_valid_motion_type(motion_type)) {
+        return player_motion_clip_roots_b[body_type][motion_type];
+    }
+    return NULL;
 }
-void release_game_player_actions() { free_game_action_motion_buffer(); set_player_action_provider_selector(0); }
-void init_game_player_actions() { set_player_action_provider_selector(1); alloc_game_action_motion_buffer(); }
 
-GamePlayerActionProvider::~GamePlayerActionProvider() {}
-GamePlayerActionProvider::GamePlayerActionProvider() {}
-BmlMotionEntry *GamePlayerActionProvider::get_motion_list(s32) { return motions; }
-BmlMotionEntry *GamePlayerActionProvider::get_current_motion_list() { return motions; }
-u8 *GamePlayerActionProvider::get_motion_buffer() { return game_action_motion_buffer; }
+int GamePlayerActionProvider::get_motion_file(s32 body_type, s32 motion_type, s32 slot) {
+    return player_motion_clip_roots_b[body_type][motion_type][slot];
+}
 
-int GamePlayerActionProvider::get_slow_walk_action() { return 0; }
-int GamePlayerActionProvider::get_technique_action() { return 1; }
-int GamePlayerActionProvider::get_attack1_action() { return 2; }
-int GamePlayerActionProvider::get_attack2_action() { return 3; }
-int GamePlayerActionProvider::get_attack3_action() { return 4; }
-int GamePlayerActionProvider::get_lock_on_idle_action() { return 5; }
-int GamePlayerActionProvider::get_use_item_action() { return 6; }
-int GamePlayerActionProvider::get_walk_action() { return 7; }
-int GamePlayerActionProvider::get_idle_action() { return 8; }
-int GamePlayerActionProvider::get_knockdown_action() { return 9; }
-int GamePlayerActionProvider::get_stand_up_action() { return 10; }
-int GamePlayerActionProvider::get_hurt_action() { return 11; }
-int GamePlayerActionProvider::get_death_action() { return 12; }
-int GamePlayerActionProvider::get_interact_action() { return 13; }
-int GamePlayerActionProvider::get_photon_blast_action() { return 14; }
-int GamePlayerActionProvider::get_run_action() { return 15; }
-int GamePlayerActionProvider::get_motion_count() { return 16; }
-int PlayerActionProvider::is_male(s32) { return 0; }
-int PlayerActionProvider::is_female(s32) { return 0; }
-int PlayerActionProvider::is_female() { return 0; }
-int PlayerActionProvider::vfunc_73() { return -1; }
-int PlayerActionProvider::vfunc_74() { return -1; }
+void GamePlayerActionProvider::mark_attack_motions() {
+    reinterpret_cast<NJS_MOTION *>(motions[get_attack1_action()].motion)->inp_fn |= 0x80;
+    reinterpret_cast<NJS_MOTION *>(motions[get_attack2_action()].motion)->inp_fn |= 0x80;
+    reinterpret_cast<NJS_MOTION *>(motions[get_attack3_action()].motion)->inp_fn |= 0x80;
+}
+
+u8 *GamePlayerActionProvider::get_cell_address(s32 set, s32 slot) {
+    return game_action_motion_buffer + (slot + set * get_motion_count()) * PLAYER_MOTION_CELL_SIZE;
+}
+
+PlayerMotionKey::PlayerMotionKey() {
+    body_type = 0;
+    motion_type = 0;
+}
+
+s32 PlayerMotionKey::get_body_type() {
+    if (is_valid_body_type(body_type)) {
+        return body_type;
+    }
+    return 0;
+}
+
+s32 PlayerMotionKey::get_motion_type() {
+    if (is_valid_motion_type(motion_type)) {
+        return motion_type;
+    }
+    return 0;
+}
+
+int is_valid_body_type(u32 body_type) {
+    return body_type < 6 ? true : false;
+}
+
+int is_valid_motion_type(u32 motion_type) {
+    return motion_type < 19 ? true : false;
+}
+
+int PlayerMotionKey::matches(s32 body_type, s32 motion_type) {
+    bool match = false;
+    if (body_type == this->body_type && motion_type == this->motion_type) {
+        match = true;
+    }
+    return match;
+}

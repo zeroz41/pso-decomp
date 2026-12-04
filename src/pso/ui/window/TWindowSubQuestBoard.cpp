@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "types.h"
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/TWindowMenuIconLine.h"
@@ -27,8 +25,6 @@
 #include "pso/ui/frontend/TAdDialingSelectGC.h"
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/window/DeferredPackets.h"
-
-#pragma readonly_strings on
 
 // The {width, height} of the option value window create_option_value_window opens.
 __declspec(section ".rodata") static const NJS_POINT2 option_value_window_size ATTRIBUTE_ALIGN(8) = { 302.0f, 148.0f };

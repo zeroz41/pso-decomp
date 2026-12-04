@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/ui/charcreate/TChCrTag.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/task/TObject.h"

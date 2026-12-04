@@ -21,10 +21,6 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjCharaHelpers.h"
 
-// This unit is compiled with deferred code generation (its vtable comes ahead
-// of play_ambient_loop_sound's switch table), which emits the functions in
-// reverse: the file is written from the last function back to the first.
-
 const char *bm_fs_obj_lazerguard_model_names[3] = {
     "fe_obj_laz_guard_moto.gj",
     "fs_obj_laz_guard.gj",

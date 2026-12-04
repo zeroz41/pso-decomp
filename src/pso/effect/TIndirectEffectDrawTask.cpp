@@ -26,11 +26,6 @@
 #include <dolphin/mtx.h>
 #include "AngleUnits.h"
 
-// Defined at the end of the file, where the original places it after the unit's other functions.
-static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx);
-
-#pragma readonly_strings on
-
 // The battle-control texts TPlayerBattleCtrl's constructor picks by language (shift-JIS
 // first); TPlayerBattleCtrl4P keeps the same table for its four-player window.
 const char *player_battle_ctrl_text_japanese[7] = {
@@ -56,17 +51,90 @@ const char *player_battle_ctrl_text_english[7] = {
 #pragma auto_inline off
 #pragma dont_inline off
 
+static TIndirectEffectDrawTask *indirect_draw_task;
 
-void TIndirectEffectDrawTask::bind_capture_texture() {
-    set_texture_list(get_shared_capture_texture_list());
-    load_list_texture(0, 0, 0, 2);
+// The SDK's GXSetTexCoordGen out of line: no normalisation, identity post-transform.
+static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx) {
+    GXSetTexCoordGen2(dst_coord, func, src_param, mtx, GX_FALSE, GX_PTIDENTITY);
 }
 
-void TIndirectEffectDrawTask::reset_projection_tex_matrix() {
-    set_ginja_post_tev_stage_count(0);
-    set_ginja_post_texgen_count(0);
-    set_global_effect_state(0);
-    model_render_flags &= ~0x80000;
+void TIndirectEffectDrawTask::clear_instance_on_floor_load() { indirect_draw_task = 0; }
+
+void TIndirectEffectDrawTask::clear_instance_on_floor_free() { indirect_draw_task = 0; }
+
+void TIndirectEffectDrawTask::queue_record(IndirectDrawRecord *record) {
+    if (indirect_draw_task != NULL && indirect_draw_task->entry_count < 16) {
+        indirect_draw_task->store_record(record);
+        indirect_draw_task->entry_count = indirect_draw_task->entry_count + 1;
+    }
+}
+
+TIndirectEffectDrawTask::TIndirectEffectDrawTask(TObject *parent) : TObject(parent) {
+    s32 i;
+    entry_count = 0;
+    entries = (IndirectDrawRecord *)::operator new[](16 * sizeof(IndirectDrawRecord));
+    if (entries != NULL) {
+        for (i = 0; i < 16; i++) {
+            clear_draw_record(&entries[i]);
+        }
+    }
+    indirect_draw_task = this;
+}
+
+TIndirectEffectDrawTask::~TIndirectEffectDrawTask() {
+    if (this->entries != NULL) {
+        ::operator delete[](this->entries);
+    }
+    indirect_draw_task = 0;
+}
+
+void TIndirectEffectDrawTask::run_task() {
+    s32 i;
+    if (this->entries == 0) {
+        this->queue_destruction();
+        return;
+    }
+    for (i = 0; i < this->entry_count; i++) {
+        clear_draw_record(&this->entries[i]);
+    }
+    this->entry_count = 0;
+}
+
+void TIndirectEffectDrawTask::render() {
+    s32 i;
+    for (i = 0; i < this->entry_count; i++) {
+        request_indirect_effect(this->entries[i].effect_kind);
+        set_material_alpha_compare_reference(this->entries[i].scene);
+        set_depth_buffer_settings_1();
+        set_draw_list_mask(3);
+        push_matrix();
+        post_translate_matrix(&this->entries[i].placement.position.x);
+        rotate_matrix_by_node_angles(&this->entries[i].placement.angles.x, 1);
+        play_indirect_effect_recipe(this->entries[i].effect_kind, 1, 1);
+        bind_capture_texture();
+        setup_projection_tex_matrix();
+        set_texture_list(this->entries[i].texlist);
+        draw_ginja_object(this->entries[i].model);
+        pop_matrix();
+        reset_indirect_tev(1);
+        reset_projection_tex_matrix();
+    }
+}
+
+IndirectDrawRecord &IndirectDrawRecord::operator=(IndirectDrawRecord &other) {
+    placement = other.placement;
+    texlist = other.texlist;
+    model = other.model;
+    scene = other.scene;
+    effect_kind = other.effect_kind;
+    reserved = other.reserved;
+    return *this;
+}
+
+void TIndirectEffectDrawTask::store_record(IndirectDrawRecord *record) {
+    if (entry_count < 16) {
+        entries[entry_count] = *record;
+    }
 }
 
 void TIndirectEffectDrawTask::setup_projection_tex_matrix() {
@@ -97,89 +165,14 @@ void TIndirectEffectDrawTask::setup_projection_tex_matrix() {
     }
 }
 
-void TIndirectEffectDrawTask::store_record(IndirectDrawRecord *record) {
-    if (entry_count < 16) {
-        entries[entry_count] = *record;
-    }
-}
-IndirectDrawRecord &IndirectDrawRecord::operator=(IndirectDrawRecord &other) {
-    placement = other.placement;
-    texlist = other.texlist;
-    model = other.model;
-    scene = other.scene;
-    effect_kind = other.effect_kind;
-    reserved = other.reserved;
-    return *this;
+void TIndirectEffectDrawTask::reset_projection_tex_matrix() {
+    set_ginja_post_tev_stage_count(0);
+    set_ginja_post_texgen_count(0);
+    set_global_effect_state(0);
+    model_render_flags &= ~0x80000;
 }
 
-void TIndirectEffectDrawTask::render() {
-    s32 i;
-    for (i = 0; i < this->entry_count; i++) {
-        request_indirect_effect(this->entries[i].effect_kind);
-        set_material_alpha_compare_reference(this->entries[i].scene);
-        set_depth_buffer_settings_1();
-        set_draw_list_mask(3);
-        push_matrix();
-        post_translate_matrix(&this->entries[i].placement.position.x);
-        rotate_matrix_by_node_angles(&this->entries[i].placement.angles.x, 1);
-        play_indirect_effect_recipe(this->entries[i].effect_kind, 1, 1);
-        bind_capture_texture();
-        setup_projection_tex_matrix();
-        set_texture_list(this->entries[i].texlist);
-        draw_ginja_object(this->entries[i].model);
-        pop_matrix();
-        reset_indirect_tev(1);
-        reset_projection_tex_matrix();
-    }
-}
-
-void TIndirectEffectDrawTask::run_task() {
-    s32 i;
-    if (this->entries == 0) {
-        this->queue_destruction();
-        return;
-    }
-    for (i = 0; i < this->entry_count; i++) {
-        clear_draw_record(&this->entries[i]);
-    }
-    this->entry_count = 0;
-}
-
-
-static TIndirectEffectDrawTask *indirect_draw_task;
-
-TIndirectEffectDrawTask::~TIndirectEffectDrawTask() {
-    if (this->entries != NULL) {
-        ::operator delete[](this->entries);
-    }
-    indirect_draw_task = 0;
-}
-
-
-TIndirectEffectDrawTask::TIndirectEffectDrawTask(TObject *parent) : TObject(parent) {
-    s32 i;
-    entry_count = 0;
-    entries = (IndirectDrawRecord *)::operator new[](16 * sizeof(IndirectDrawRecord));
-    if (entries != NULL) {
-        for (i = 0; i < 16; i++) {
-            clear_draw_record(&entries[i]);
-        }
-    }
-    indirect_draw_task = this;
-}
-
-void TIndirectEffectDrawTask::queue_record(IndirectDrawRecord *record) {
-    if (indirect_draw_task != NULL && indirect_draw_task->entry_count < 16) {
-        indirect_draw_task->store_record(record);
-        indirect_draw_task->entry_count = indirect_draw_task->entry_count + 1;
-    }
-}
-
-void TIndirectEffectDrawTask::clear_instance_on_floor_free() { indirect_draw_task = 0; }
-
-void TIndirectEffectDrawTask::clear_instance_on_floor_load() { indirect_draw_task = 0; }
-
-// The SDK's GXSetTexCoordGen out of line: no normalisation, identity post-transform.
-static void set_tex_coord_gen(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx) {
-    GXSetTexCoordGen2(dst_coord, func, src_param, mtx, GX_FALSE, GX_PTIDENTITY);
+void TIndirectEffectDrawTask::bind_capture_texture() {
+    set_texture_list(get_shared_capture_texture_list());
+    load_list_texture(0, 0, 0, 2);
 }

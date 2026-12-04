@@ -1,4 +1,4 @@
-#pragma defer_codegen on
+
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/CollisionActorLookup.h"
@@ -78,7 +78,6 @@
 
 #include "pso/enemy/berura/TObjEneRe7Berura.h"
 
-
 #include "pso/technique/TTecGiBarta.h"
 #include "pso/technique/TTecGiZonde.h"
 
@@ -107,17 +106,7 @@
 #include "ArrayCount.h"
 extern "C" {
 
-
-
-
-
 Vec re4_sorcerer_zero_vector;  // zeroed by the resource loader, never read
-
-
-
-
-
-
 
 EnemyMoveParams re4_sorcerer_init_params = {225.0f, 0.0f, 0x600};
 
@@ -238,6 +227,7 @@ TObjEneRe4Sorcerer::TObjEneRe4Sorcerer(TObject *parent, EnemyPlacement *set_data
 #pragma push
 #pragma opt_loop_invariants off
 extern "C" {
+
 void TObjEneRe4Sorcerer::init_enemy() {
     s32 i;
     u16 id;
@@ -294,6 +284,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
 
 #pragma pop
 extern "C" {
+
 TObjEneRe4Sorcerer::~TObjEneRe4Sorcerer() {
     s32 i;
     TObjCollidable *p;
@@ -394,6 +385,7 @@ CsnHit *TObjEneRe4Sorcerer::update_ground_contact() {
 #pragma push
 #pragma opt_loop_invariants off
 extern "C" {
+
 s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) {
     f32 d;
     f32 best;
@@ -461,6 +453,7 @@ s32 TObjEneRe4Sorcerer::select_attack_target(f32 ranger_range_sq, f32 range_sq) 
 
 #pragma pop
 extern "C" {
+
 s32 TObjEneRe4Sorcerer::try_attack(f32 ranger_range_sq, f32 range_sq) {
     if (tick_period_counter(this, &acquire_counter, 30) != 0) {
         return select_attack_target(ranger_range_sq, range_sq);
@@ -766,6 +759,7 @@ void TObjEneRe4Sorcerer::update_hidden_state(s32 reason) {
 #pragma push
 #pragma opt_common_subs off
 extern "C" {
+
 void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
     s32 i;
     TObjEneRe4Bit *bit;
@@ -829,6 +823,7 @@ void TObjEneRe4Sorcerer::update_enter_state(s32 reason) {
 
 #pragma pop
 extern "C" {
+
 void TObjEneRe4Sorcerer::update_fade_out_state(s32 reason) {
     f32 scale;
     s32 i;
@@ -1274,6 +1269,7 @@ void TObjEneRe4Sorcerer::handle_death_state(s32 mode) {
 #pragma push
 #pragma opt_propagation off
 extern "C" {
+
 void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
     s32 t;
     switch (re4_sorcerer_render_node_index) {
@@ -1302,6 +1298,7 @@ void TObjEneRe4Sorcerer::step_effect_sequence(NJS_OBJECT *) {
 
 #pragma pop
 extern "C" {
+
 void TObjEneRe4Sorcerer::render() {
     s32 camera;
     RenderFadeState *camera_fade;
@@ -1382,9 +1379,8 @@ void TObjEneRe4Sorcerer::render() {
         end_effect_render();
     }
 }
-}
 
-extern "C" {
+
 void TObjEneRe4Sorcerer::run_demo_task() {
     if (get_target_info() != 0) {
         apply_parameters();

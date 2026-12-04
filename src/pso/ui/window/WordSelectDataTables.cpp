@@ -4,27 +4,6 @@
 
 #pragma pool_data off
 
-extern "C" void push_recent_id(s16 id) {
-    s32 i;
-    if (id != ws_recent_state.ids[0]) {
-        for (i = ARRAY_COUNT(ws_recent_state.ids) - 1; i > 0; i--) {
-            ws_recent_state.ids[i] = ws_recent_state.ids[i - 1];
-        }
-        ws_recent_state.ids[0] = id;
-    }
-}
-void clear_window_dd_nodes(void) {
-    if (ws_recent_state.data_base == NULL || ws_recent_state.data_table == NULL) {
-        return;
-    }
-    ws_recent_state.data_base->count = ws_recent_state.entry_count;
-    ws_recent_state.data_table->count = ws_recent_state.entry_count;
-    ws_recent_state.data_base = NULL;
-    ws_recent_state.data_table = NULL;
-    ws_recent_state.data_base_values = 0;
-    ws_recent_state.data_table_values = 0;
-}
-
 // Indexed [category][column] by get_word_select_type_state.
 static const s32 word_select_type_state_table[6][2] = {
     { 2, 5 }, { 3, 7 }, { 4, 12 }, { 6, 2 }, { 1, 3 }, { 1, 1 },
@@ -34,36 +13,6 @@ static const s32 category2_ids[] = { 12 };
 static const s32 category3_ids[] = { 13 };
 static const s32 category4_ids[] = { 2, 15, 24, 47 };
 
-void init_ws_data_tables() {
-    TWindowDDValueList *a = TWindowDD::ws_data_base;
-    TWindowDDValueList *b;
-    s32 i;
-    s32 x;
-    s32 y;
-    if (a == NULL || (b = TWindowDD::ws_data_table) == NULL) {
-        return;
-    }
-    for (i = 0; i < ARRAY_COUNT(ws_recent_state.ids); i++) {
-        ws_recent_state.ids[i] = -1;
-    }
-    ws_recent_state.data_base = a;
-    ws_recent_state.data_table = b;
-    ws_recent_state.data_base_values = a->values;
-    ws_recent_state.data_table_values = b->values;
-    if (ws_recent_state.data_base_values == 0 || ws_recent_state.data_table_values == 0) {
-        return;
-    }
-    x = a->count;
-    y = b->count;
-    if (x < 1 || y < 1 || x != y) {
-        return;
-    }
-    ws_recent_state.entry_count = x;
-}
-
-s32 get_word_select_type_state(s32 state, s32 item) {
-    return word_select_type_state_table[lookup_item_category(item)][state];
-}
 s32 lookup_item_category(s32 item) {
     static ItemCategoryIds categories[4] = {
         { category0_ids, category0_id_count, 0 },
@@ -94,6 +43,59 @@ s32 lookup_item_category(s32 item) {
         r = 1;
     }
     return r;
+}
+
+s32 get_word_select_type_state(s32 state, s32 item) {
+    return word_select_type_state_table[lookup_item_category(item)][state];
+}
+
+void init_ws_data_tables() {
+    TWindowDDValueList *a = TWindowDD::ws_data_base;
+    TWindowDDValueList *b;
+    s32 i;
+    s32 x;
+    s32 y;
+    if (a == NULL || (b = TWindowDD::ws_data_table) == NULL) {
+        return;
+    }
+    for (i = 0; i < ARRAY_COUNT(ws_recent_state.ids); i++) {
+        ws_recent_state.ids[i] = -1;
+    }
+    ws_recent_state.data_base = a;
+    ws_recent_state.data_table = b;
+    ws_recent_state.data_base_values = a->values;
+    ws_recent_state.data_table_values = b->values;
+    if (ws_recent_state.data_base_values == 0 || ws_recent_state.data_table_values == 0) {
+        return;
+    }
+    x = a->count;
+    y = b->count;
+    if (x < 1 || y < 1 || x != y) {
+        return;
+    }
+    ws_recent_state.entry_count = x;
+}
+
+void clear_window_dd_nodes(void) {
+    if (ws_recent_state.data_base == NULL || ws_recent_state.data_table == NULL) {
+        return;
+    }
+    ws_recent_state.data_base->count = ws_recent_state.entry_count;
+    ws_recent_state.data_table->count = ws_recent_state.entry_count;
+    ws_recent_state.data_base = NULL;
+    ws_recent_state.data_table = NULL;
+    ws_recent_state.data_base_values = 0;
+    ws_recent_state.data_table_values = 0;
+}
+
+extern "C" void push_recent_id(s16 id) {
+    s32 i;
+    if (id != ws_recent_state.ids[0]) {
+        for (i = ARRAY_COUNT(ws_recent_state.ids) - 1; i > 0; i--) {
+            ws_recent_state.ids[i] = ws_recent_state.ids[i - 1];
+        }
+        ws_recent_state.ids[0] = id;
+    }
 }
 
 // Defined after lookup_item_category: its local static table comes first in .data.

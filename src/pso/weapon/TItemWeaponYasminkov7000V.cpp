@@ -13,9 +13,34 @@
 #include "pso/weapon/TItemWeaponInfernoBazooka.h"
 #include "AngleUnits.h"
 
-
 // Yasminkov 7000V (inferred)
-void TItemWeaponYasminkov7000V::transform_model_node() { if (get_model_node_counter() == 1) { post_translate_matrix(&this->model_offset.x); } }
+TItem *TItemWeaponYasminkov7000V::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponYasminkov7000V(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponYasminkov7000V::TItemWeaponYasminkov7000V(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    shot_callback = NULL;
+    impact_callback = spawn_weapon_impact_effect;
+    shot_speed = 20.0f;
+    state = 0;
+    model_offset.z = 0.0f;
+    model_offset.y = 0.0f;
+    model_offset.x = 0.0f;
+}
+
+TItemWeaponYasminkov7000V::~TItemWeaponYasminkov7000V() {
+
+}
+
+void TItemWeaponYasminkov7000V::emit_marker_effects() {
+    Vec muzzle;
+    this->state = 2;
+    get_gun_point(&muzzle);
+    spawn_particle_effect(&muzzle, 9);
+}
 
 #pragma push
 #pragma opt_common_subs off
@@ -56,30 +81,4 @@ void TItemWeaponYasminkov7000V::update_weapon() {
 }
 #pragma pop
 
-void TItemWeaponYasminkov7000V::emit_marker_effects() {
-    Vec muzzle;
-    this->state = 2;
-    get_gun_point(&muzzle);
-    spawn_particle_effect(&muzzle, 9);
-}
-
-TItemWeaponYasminkov7000V::~TItemWeaponYasminkov7000V() {
-
-}
-
-TItemWeaponYasminkov7000V::TItemWeaponYasminkov7000V(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    shot_callback = NULL;
-    impact_callback = spawn_weapon_impact_effect;
-    shot_speed = 20.0f;
-    state = 0;
-    model_offset.z = 0.0f;
-    model_offset.y = 0.0f;
-    model_offset.x = 0.0f;
-}
-
-TItem *TItemWeaponYasminkov7000V::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponYasminkov7000V(tl_05, item);
-    }
-    return NULL;
-}
+void TItemWeaponYasminkov7000V::transform_model_node() { if (get_model_node_counter() == 1) { post_translate_matrix(&this->model_offset.x); } }

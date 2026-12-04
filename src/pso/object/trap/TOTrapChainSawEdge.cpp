@@ -1,6 +1,6 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
-#pragma defer_codegen on
+
 
 #include "pso/object/trap/TOTrapAncient02R.h"
 #include "pso/system/BmlResource.h"
@@ -39,7 +39,6 @@
 
 #include <ginja/MatrixStack.h>
 
-
 #include "pso/object/base/TObjMapObject.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
@@ -60,9 +59,6 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
-
-#pragma readonly_strings on
-
 
 // The model's light nodes (3-6) the key saw draws with the effect blend.
 NJS_OBJECT *chain_saw_sekigai2m_light_nodes[5];
@@ -256,6 +252,7 @@ void TOTrapChainSaw::run_task() {
 }
 #pragma push
 #pragma opt_propagation off
+
 void TOTrapChainSaw::update_state() {
     static void (TOTrapChainSaw::*tbl[2])() = { &TOTrapChainSaw::update_extension, &TOTrapChainSaw::update_sweep };
     (this->*tbl[behavior])();
@@ -267,6 +264,7 @@ void TOTrapChainSaw::update_state() {
     }
 }
 #pragma pop
+
 void TOTrapChainSaw::update_sweep() {
     if (switch_on == 0) {
         if (yaw_offset == 0) {
@@ -398,6 +396,7 @@ f32 TOTrapChainSaw::scale_by_level(f32 level) {
 #pragma auto_inline off
 #pragma dont_inline off
 #pragma inline_depth(1)
+
 s32 TOTrapChainSaw::get_area_sound(s32 index) {
     s32 sounds[3][3] = {
         { 0x4D01F, 0x4C122, 0x4BC21 },
@@ -434,6 +433,7 @@ TOTrapChainSawDamage::TOTrapChainSawDamage(TObject *parent, ObjectSetData *set_d
         edges[1] = new TOTrapChainSawEdge(this, &edge_set);
     }
 }
+
 TOTrapChainSawDamage::~TOTrapChainSawDamage() {
     unregister_object_by_id();
     free_collision_body_parts(this);
@@ -461,6 +461,7 @@ void TOTrapChainSawDamage::select_model() {
     animation_end_frame = 0.0f;
     animation_step = 1.0f;
 }
+
 void TOTrapChainSawDamage::hit_player(TObjPlayer *player) {
     DirectAttackPayload attack;
     attack.kind = 0;
@@ -468,6 +469,7 @@ void TOTrapChainSawDamage::hit_player(TObjPlayer *player) {
     player->receive_direct_attack(this, attack, NULL, -1, -1);
     player->set_actor_flags(0x400);
 }
+
 void TOTrapChainSawDamage::update_state() {
     TOTrapChainSaw::update_state();
     if (switch_on == 1) {
@@ -477,6 +479,7 @@ void TOTrapChainSawDamage::update_state() {
     set_indexed_flags(1, 0x100);
 }
 #pragma pop
+
 void TOTrapChainSawDamage::draw_model() {
     set_texture_list(texlist);
     push_matrix();
@@ -498,6 +501,7 @@ void TOTrapChainSawDamage::draw_debug_labels() {
 }
 
 void TOTrapChainSawDamage::start_run() { tick = 0; }
+
 void TOTrapChainSawDamage::update_run() {
     TOTrapChainSawEdge *edge;
     tick = tick + 1;
@@ -509,6 +513,7 @@ void TOTrapChainSawDamage::update_run() {
     }
     play_persistent_sound(get_area_sound(0), this, &position, 0, 0);
 }
+
 void TOTrapChainSawDamage::reach_far_end() {
     if (edges[0] != NULL) {
         edges[0]->set_target_offset(yaw_offset);
@@ -528,6 +533,7 @@ TOTrapChainSawKey::TOTrapChainSawKey(TObject *parent, ObjectSetData *set_data) :
     refresh_collision_body_centers();
     register_object_by_id();
 }
+
 TOTrapChainSawKey::~TOTrapChainSawKey() {
     unregister_object_by_id();
     free_collision_body_parts(this);
@@ -631,7 +637,6 @@ void TOTrapChainSawKey::draw_node_callback(NJS_OBJECT *object) {
     }
     end_effect_render();
 }
-
 
 const char *TOTrapChainSawEdge_class_name = "TOTrapChainSawEdge";
 

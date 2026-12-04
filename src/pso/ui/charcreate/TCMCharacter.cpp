@@ -34,8 +34,6 @@
 #include "pso/ui/charcreate/CreationMotion.h"
 #include "ArrayCount.h"
 
-
-
 s32 char_select_active_flag;
 int char_creation_figure_draw_flag;
 u32 creation_figure_rotation_y;
@@ -60,8 +58,6 @@ __declspec(section ".data") u32 creation_models_ready;
 #pragma common reset
 s32 creation_resource_ready_state;
 
-#pragma push
-#pragma readonly_strings on
 // empty motion name lists of the character-making BmlResourceDescriptors (inferred)
 const char *pla_motion_files[1] = {NULL};
 const char *plb_motion_files[1] = {NULL};
@@ -221,13 +217,13 @@ TObjMotionAction character_making_action_table[9] = {
 const char *TCMCharacter::name = "TCMCharacter";
 // empty model part copied into every slot by init_entry_tables (inferred)
 __declspec(section ".rodata") CreationModelPart empty_creation_model_part = {0, 0};
-#pragma pop
 __declspec(section ".data") CreationModelNodeState creation_empty_model_node = {0,0};
 void load_creation_shape_rel(TCMCharacter *character);
 s32 scan_creation_resources(void *context);
 
 extern s32 creation_region_sample_index_table[24]; extern CreationShapePoint creation_shape_corners[9];
-#pragma defer_codegen on
+
+
 TCMCharacter::TCMCharacter(TObject *parent) : TObjMotion(parent) {
     CreationTextureCacheEntry *p;
     BmlResource *res;
@@ -268,6 +264,7 @@ TCMCharacter::TCMCharacter(TObject *parent) : TObjMotion(parent) {
     reset_character_creation_figure_rotation();
     creation_resource_ready_state = 0;
 }
+
 TCMCharacter::~TCMCharacter() {
     CreationTextureCacheEntry *p;
     CreationTextureCacheEntry *end;
@@ -300,6 +297,7 @@ void copy_creation_model_part(CreationModelPart *dst, CreationModelPart *src) {
     dst->present = src->present;
     dst->model = src->model;
 }
+
 void TCMCharacter::init_entry_tables() {
     for (s32 i = 0; i < ARRAY_COUNT(creation_hair_model_parts); i++) {
         copy_creation_model_part(&creation_hair_model_parts[i], &empty_creation_model_part);
@@ -309,6 +307,7 @@ void TCMCharacter::init_entry_tables() {
         copy_creation_model_part(&creation_head_model_parts[i], &empty_creation_model_part);
     }
 }
+
 void TCMCharacter::load_model_parts() {
     CharacterAppearanceFields *appearance = creation_player_character;
     CharacterClassAppearance *entry = &class_appearance_table[character_display_index(creation_player_character)];
@@ -357,20 +356,24 @@ void TCMCharacter::reset_model_parts() {
     }
     creation_models_ready = 0;
 }
+
 s32 is_char_select_active() {
     return (u8)((u8) (char_select_active_flag == 1));
 }
 int get_char_creation_figure_draw_flag(void) { return char_creation_figure_draw_flag; }
+
 extern "C" void copy_creation_model_node(CreationModelNodeState *dst, CreationModelNodeState *src) {
     dst->node = src->node;
     dst->flags = src->flags;
 }
+
 void reset_creation_shape_set(CreationModelNodeState *node) {
     copy_creation_model_node(node, &creation_empty_model_node);
 }
 #pragma push
 #pragma opt_common_subs on
 #pragma scheduling on
+
 void reset_creation_head_shapes() {
   CreationModelNodeState *p = creation_head_shape_destination.nodes;
   s32 i = 0;
@@ -402,6 +405,7 @@ void reset_creation_head_shapes() {
 #pragma push
 #pragma opt_common_subs on
 #pragma scheduling on
+
 void reset_creation_body_shapes() {
   CreationModelNodeState *p = creation_body_shape_destination.nodes;
   s32 i = 0;
@@ -437,6 +441,7 @@ void bind_body_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *mo
         make_node_flag_table((NJS_OBJECT *)char_creation_data_block[0][i], (NodeFlagEntry *)&creation_body_shape_samples[i]);
     }
 }
+
 void bind_head_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *model) {
     reset_creation_head_shapes();
     make_node_flag_table(model, (NodeFlagEntry *)&creation_head_shape_destination);
@@ -445,6 +450,7 @@ void bind_head_shape_nodes(CharacterAppearanceFields *appearance, NJS_OBJECT *mo
         make_node_flag_table((NJS_OBJECT *)char_creation_data_block[head][i], (NodeFlagEntry *)&creation_head_shape_samples[i]);
     }
 }
+
 void bind_character_preview_models(const CharacterPreviewModels *models) {
     s32 i;
     reset_creation_head_shapes();
@@ -457,6 +463,7 @@ void bind_character_preview_models(const CharacterPreviewModels *models) {
         make_node_flag_table(models->body_samples[i], (NodeFlagEntry *)&creation_body_shape_samples[t]);
     }
 }
+
 void load_creation_shape_rel(TCMCharacter *character) {
     s32 rc;
     character->shape_rel = alloc(0x44000);
@@ -470,6 +477,7 @@ void load_creation_shape_rel(TCMCharacter *character) {
         }
     }
 }
+
 void TCMCharacter::free_shape_rel() {
     safe_free(shape_rel);
     shape_rel = NULL;
@@ -481,7 +489,6 @@ void TCMCharacter::run_task() {
     };
     (this->*modes[char_select_active_flag])();
 }
-
 
 // The three shape samples (corners in creation_shape_corners) of each proportion region.
 s32 creation_region_sample_index_table[24] = {
@@ -499,7 +506,6 @@ CreationShapePoint creation_shape_corners[9] = {
     {0.0f, 0.0f}, {1.0f / 3.0f, 0.0f}, {2.0f / 3.0f, 0.0f}, {1.0f / 3.0f, 0.5f}, {0.0f, 1.0f},
     {1.0f / 3.0f, 1.0f}, {2.0f / 3.0f, 1.0f}, {1.0f, 1.0f}, {1.0f, 0.0f},
 };
-
 
 void TCMCharacter::apply_character_appearance() {
     CharacterAppearanceFields *app;
@@ -562,11 +568,13 @@ void request_creation_motion(s32 motion) {
 }
 
 void TCMCharacter::draw_player_model() { set_motion_interpolation_flag(); draw_saving_joints_checked(); }
+
 void TCMCharacter::render() {
     if (char_select_active_flag != 0) {
         draw_creation_figure();
     }
 }
+
 void TCMCharacter::draw_creation_figure() {
     NJS_OBJECT *v;
     begin_effect_render();
@@ -607,6 +615,7 @@ void TCMCharacter::draw_creation_figure() {
         end_effect_render();
     }
 }
+
 s32 scan_creation_resources(void *context) {
     CreationTextureCacheEntry *p;
     CreationTextureCacheEntry *end;
@@ -640,6 +649,7 @@ s32 scan_creation_resources(void *context) {
     creation_resource_ready_state = 2;
     return 1;
 }
+
 s32 find_shape_triangle_region(const f32 *point) {
     f32 u;
     f32 v0;
@@ -670,6 +680,7 @@ s32 find_shape_triangle_region(const f32 *point) {
     }
     return 5;
 }
+
 void map_shape_region_samples(s32 region, s32 *samples) {
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -730,6 +741,7 @@ void calc_shape_region_coefficients(f32 *point) {
     creation_shape_blend.weights[1] = v;
     creation_shape_blend.weights[0] = 1.0f - (v + u);
 }
+
 s32 clear_creation_shape_eval_masks(f32 *dst, const f32 *a, const f32 *b, const f32 *c) {
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -932,6 +944,7 @@ s32 count_remaining_slots() {
     }
     return n;
 }
+
 s32 has_matching_entry(CharacterAppearanceFields *character) {
     CreationTextureCacheEntry *p;
     CreationTextureCacheEntry *end;
@@ -941,6 +954,7 @@ s32 has_matching_entry(CharacterAppearanceFields *character) {
     }
     return 0;
 }
+
 CreationTextureCacheEntry *find_free_slot() {
     CreationTextureCacheEntry *p;
     for (p = creation_texture_cache; p < creation_texture_cache + CREATION_TEXTURE_CACHE_CAPACITY; p++) {
@@ -948,6 +962,7 @@ CreationTextureCacheEntry *find_free_slot() {
     }
     return 0;
 }
+
 void CreationTextureCacheEntry::request_textures(CharacterAppearanceFields *appearance) {
     CreationTextureLoadSlot *slot;
     s32 index;
@@ -966,6 +981,7 @@ void CreationTextureCacheEntry::request_textures(CharacterAppearanceFields *appe
     in_use = 1;
     copy_slot_data(appearance);
 }
+
 s32 evict_char_entries(s32 limit) {
     s32 n;
     s32 k;
@@ -986,6 +1002,7 @@ s32 evict_char_entries(s32 limit) {
     }
     return n;
 }
+
 void CreationTextureCacheEntry::release_texture_lists() {
     if (hair_textures.textures.present != 0 && hair_textures.complete != 0) {
         release_texture_list(&hair_textures.textures.list);
@@ -997,7 +1014,6 @@ void CreationTextureCacheEntry::release_texture_lists() {
         release_texture_list(&body_textures.textures.list);
     }
 }
-
 
 s32 select_unused_appearance_part(CharacterAppearanceFields *appearance, s32 part) {
     CharacterAppearanceFields c = *appearance;

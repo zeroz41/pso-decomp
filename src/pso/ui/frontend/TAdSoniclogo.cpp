@@ -13,22 +13,25 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/TCharSaveSequence.h"
 
-#pragma readonly_strings on
-
 NJS_TEXLIST *sonic_logo_object;
 int TAdSoniclogo::state;
 int TLogo::exit_requested_flag;
 const char *TAdSoniclogo::class_name = "TAdSoniclogo";
 
-void TAdSoniclogo::request_destroy(TObject *fade) {
-    fade->queue_destruction();
-    TAdSoniclogo::state = 1;
-}
+void load_sonic_logo_texture() { sonic_logo_object = get_logo_texture_e_handle(); }
 
+void free_sonic_logo_texture() {  }
 
-void TAdSoniclogo::render() {
-    render_logo_with_default(sonic_logo_object, 16, -1, -150.0f);
+TAdSoniclogo::TAdSoniclogo(TObject *parent) : TObject(parent) {
+    m_name = TAdSoniclogo::class_name;
+    m_wait_frames = 0;
+    TAdSoniclogo::state = 0;
+    TLogo::exit_requested_flag = 0;
+    init_logo_state(1);
+    new TScreenFadeIn(tl_00, request_destroy);
 }
+TAdSoniclogo::~TAdSoniclogo() {}
+
 void TAdSoniclogo::run_task() {
     switch (TAdSoniclogo::state) {
     case 0:
@@ -43,19 +46,12 @@ void TAdSoniclogo::run_task() {
         break;
     }
 }
-TAdSoniclogo::~TAdSoniclogo() {}
 
-TAdSoniclogo::TAdSoniclogo(TObject *parent) : TObject(parent) {
-    m_name = TAdSoniclogo::class_name;
-    m_wait_frames = 0;
-    TAdSoniclogo::state = 0;
-    TLogo::exit_requested_flag = 0;
-    init_logo_state(1);
-    new TScreenFadeIn(tl_00, request_destroy);
+void TAdSoniclogo::render() {
+    render_logo_with_default(sonic_logo_object, 16, -1, -150.0f);
 }
 
-
-void free_sonic_logo_texture() {  }
-
-void load_sonic_logo_texture() { sonic_logo_object = get_logo_texture_e_handle(); }
-
+void TAdSoniclogo::request_destroy(TObject *fade) {
+    fade->queue_destruction();
+    TAdSoniclogo::state = 1;
+}

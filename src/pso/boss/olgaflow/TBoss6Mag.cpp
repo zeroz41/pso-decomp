@@ -49,12 +49,9 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "ArrayCount.h"
 #include "fused.h"
-
-#pragma defer_codegen on
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
-#pragma readonly_strings on
 
 const char *boss6_mag_name = "TBoss6Mag";
 const TBoss6MagEmitter TBoss6Mag::effect_emitter_id_table[4] = { {555, -1}, {556, -1}, {537, -1}, {542, 0} };
@@ -355,6 +352,7 @@ void TBoss6Mag::update_motion_playback() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss6Mag::change_motion(s32 motion) {
     s32 row;
     NJS_MOTION *bml_motion;
@@ -418,6 +416,7 @@ void TBoss6Mag::sync_hp_apply_damage() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss6Mag::decay_glow_and_calc_hp_ratio() {
     hit_flash += -0.06666667f;
     if (hit_flash < 0.0f) {
@@ -505,6 +504,7 @@ s32 TBoss6Mag::snap_to_shoulder() {
     return 1;
 }
 
+
 s32 TBoss6Mag::fly_toward_target() {
     Vec tgt;
     Vec d;
@@ -586,6 +586,7 @@ s32 TBoss6Mag::fly_toward_target() {
 }
 
 #pragma fp_contract on
+
 void TBoss6Mag::turn_toward_target() {
     Vec v;
     s32 yaw;
@@ -648,6 +649,7 @@ void TBoss6Mag::revive() {
 }
 
 #pragma fp_contract on
+
 void TBoss6Mag::send_mine_targets() {
     Vec pts[3];
     Vec *p;
@@ -744,6 +746,7 @@ s32 TBoss6Mag::is_action_ready() {
     }
     return 0;
 }
+
 
 s32 TBoss6Mag::is_target_in_front_range() {
     TObjPlayer *player = NULL;
@@ -1018,6 +1021,7 @@ void TBoss6Mag::destroy_part_object(s32 index) {
 
 s32 TBoss6Mag::is_phase_active() {
     switch (action) {
+
     case 4:
     case 5:
         return 0;

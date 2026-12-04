@@ -35,104 +35,26 @@ const char *TPhotonLeilla::class_name = "TPhotonLeilla";
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/CollisionActorLookup.h"
 
-void release_photon_laser_resources(void) {}
-void load_photon_laser_resources(void) {}
-
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/model_render_state.h"
 
-
 StripBufferPair *leilla_photon_buffer_pair;
-
-void TPhotonLeilla::reset_material_color(u8 count) {
-    material_color.a = 0.0f;
-    material_color.r = 0.0f;
-    material_color.g = 0.0f;
-    material_color.b = 0.0f;
-}
-
-void TPhotonLeilla::render() {
-    if (visible != 0) {
-        leilla_photon_buffer_pair->scroll_uvs(uv_scroll, 0);
-        begin_effect_render();
-        set_texture_list(texlist);
-        push_matrix();
-        translate_matrix(0, position.x, position.y, position.z);
-        rotate_matrix_y(0, rotation.y);
-        saved_model_render_flags = model_render_flags;
-        copy_argb(&saved_model_draw_color, &model_material_color);
-        saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-        saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        model_render_flags |= 0x200820;
-        set_motion_packed_rotation();
-        set_chunk_material_override_pair(-1, NJD_FST_UA);
-        set_constant_material(&material_color);
-        set_photon_blast_joint_callback();
-        draw();
-        clear_motion_packed_rotation();
-        clear_photon_blast_joint_callback();
-        chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-        chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-        copy_argb(&model_material_color, &saved_model_draw_color);
-        model_render_flags = saved_model_render_flags;
-        pop_matrix();
-        end_effect_render();
-    }
-}
-
-void TPhotonLeilla::run_task() {
-    Vec square_pos;
-    f32 alpha;
-    TObjCollidable *owner_object;
-    frame = frame + 1;
-    if ((frame == 50) && (visible == 0)) {
-        visible = 1;
-        frame = 0;
-        owner_object = find_entity_by_id(owner_id);
-        if (owner_object != NULL) {
-            VecCopy(&square_pos, &owner_object->position);
-        }
-        square_pos.y += 30.0f;
-        new TPhotonMagicSquare(this, 4, &square_pos, 120);
-    }
-    if ((50.0f == (f32)frame) && (requested_action == 1)) {
-        begin_photon_summon_camera(2);
-        frame = 0;
-        set_requested_action(0);
-        spawn_photon_blast_attachment_effects(4);
-    }
-    last_action = requested_action;
-    update_state();
-    advance_animation();
-    update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
-    uv_scroll = (u8)uv_scroll;
-    if (130.0f == (f32)frame) {
-        owner_object = find_entity_by_id(owner_id);
-        if (owner_object != NULL) {
-            queue_photon_blast_hit(owner_object->get_entity_id(), 4, 0, power);
-        }
-    }
-    if ((f32)frame > 109.0f) {
-        alpha = material_color.a;
-        if (alpha > -1.0f) {
-            material_color.a = alpha - 0.15;
-        }
-    }
-    if (visible != 0) {
-        play_persistent_sound(0x4002462F, this, NULL, 0, 0);
-    }
-}
-
-TPhotonLeilla::~TPhotonLeilla() {
-    update_if_active();
-    free_photon();
-}
 
 TObjMotionAction photon_blast_leilla_params[2] = {
     {MOTION_MODE_ONCE, 0, 1, 1.0f, 0},
     {MOTION_MODE_LOOP, 0, 9, 1.0f, 0},
 };
+
+void create_leilla_photon_blast_model(void) {
+    leilla_photon_buffer_pair = new StripBufferPair(photon_blast_shared_resource->models[0].model->child, 0);
+}
+
+void destroy_leilla_photon_blast_model(void) {
+    if (leilla_photon_buffer_pair != NULL) {
+        delete leilla_photon_buffer_pair;
+    }
+    leilla_photon_buffer_pair = NULL;
+}
 
 TPhotonLeilla::TPhotonLeilla(PhotonSummonParams *params) {
     Vec pos;
@@ -195,13 +117,90 @@ TPhotonLeilla::TPhotonLeilla(PhotonSummonParams *params) {
     }
 }
 
-void destroy_leilla_photon_blast_model(void) {
-    if (leilla_photon_buffer_pair != NULL) {
-        delete leilla_photon_buffer_pair;
-    }
-    leilla_photon_buffer_pair = NULL;
+TPhotonLeilla::~TPhotonLeilla() {
+    update_if_active();
+    free_photon();
 }
 
-void create_leilla_photon_blast_model(void) {
-    leilla_photon_buffer_pair = new StripBufferPair(photon_blast_shared_resource->models[0].model->child, 0);
+void TPhotonLeilla::run_task() {
+    Vec square_pos;
+    f32 alpha;
+    TObjCollidable *owner_object;
+    frame = frame + 1;
+    if ((frame == 50) && (visible == 0)) {
+        visible = 1;
+        frame = 0;
+        owner_object = find_entity_by_id(owner_id);
+        if (owner_object != NULL) {
+            VecCopy(&square_pos, &owner_object->position);
+        }
+        square_pos.y += 30.0f;
+        new TPhotonMagicSquare(this, 4, &square_pos, 120);
+    }
+    if ((50.0f == (f32)frame) && (requested_action == 1)) {
+        begin_photon_summon_camera(2);
+        frame = 0;
+        set_requested_action(0);
+        spawn_photon_blast_attachment_effects(4);
+    }
+    last_action = requested_action;
+    update_state();
+    advance_animation();
+    update_photon_blast_attachments();
+    uv_scroll = uv_scroll + 15;
+    uv_scroll = (u8)uv_scroll;
+    if (130.0f == (f32)frame) {
+        owner_object = find_entity_by_id(owner_id);
+        if (owner_object != NULL) {
+            queue_photon_blast_hit(owner_object->get_entity_id(), 4, 0, power);
+        }
+    }
+    if ((f32)frame > 109.0f) {
+        alpha = material_color.a;
+        if (alpha > -1.0f) {
+            material_color.a = alpha - 0.15;
+        }
+    }
+    if (visible != 0) {
+        play_persistent_sound(0x4002462F, this, NULL, 0, 0);
+    }
 }
+
+void TPhotonLeilla::render() {
+    if (visible != 0) {
+        leilla_photon_buffer_pair->scroll_uvs(uv_scroll, 0);
+        begin_effect_render();
+        set_texture_list(texlist);
+        push_matrix();
+        translate_matrix(0, position.x, position.y, position.z);
+        rotate_matrix_y(0, rotation.y);
+        saved_model_render_flags = model_render_flags;
+        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+        saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+        model_render_flags |= 0x200820;
+        set_motion_packed_rotation();
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
+        set_constant_material(&material_color);
+        set_photon_blast_joint_callback();
+        draw();
+        clear_motion_packed_rotation();
+        clear_photon_blast_joint_callback();
+        chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+        chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_render_flags = saved_model_render_flags;
+        pop_matrix();
+        end_effect_render();
+    }
+}
+
+void TPhotonLeilla::reset_material_color(u8 count) {
+    material_color.a = 0.0f;
+    material_color.r = 0.0f;
+    material_color.g = 0.0f;
+    material_color.b = 0.0f;
+}
+void load_photon_laser_resources(void) {}
+
+void release_photon_laser_resources(void) {}

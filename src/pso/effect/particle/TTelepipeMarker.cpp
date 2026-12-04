@@ -24,7 +24,6 @@
 #include <ginja/MatrixOps.h>
 #include <ginja/MatrixStack.h>
 #include "pso/camera/TCameraCtrl.h"
-#pragma defer_codegen on
 
 TEffIndirectSampler::TEffIndirectSampler(s32 kind, s32 sampler, TObject *parent) : TObject(parent) {
     this->kind = kind;

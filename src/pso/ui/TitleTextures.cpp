@@ -9,7 +9,6 @@
 #include "pso/ui/TTitleMenu.h"
 #include <ginja/ScreenQuadDraw.h>
 
-
 #include "pso/network/TLobby.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -18,6 +17,33 @@
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/ui/frontend/TitleSceneTables.h"
 #include "pso/ui/window/WindowDrawContext.h"
+
+int get_transition_cursor(TTitleScene *scene) {
+    return scene->transition_controller->get_cursor();
+}
+
+void bind_title_texture_list(void) {
+    set_texlist(&title_texture_list);
+}
+
+NJS_SPRITE *get_record(int index) { return &lobby_record_table[index]; }
+
+NJS_TEXLIST *get_title_texture_list(void) {
+    return &title_texture_list;
+}
+void load_title_texture_resources() {}
+
+void free_title_texture_resources() {}
+
+TTitleLogo::TTitleLogo(TObject *parent) : TObject(parent) {
+    owner = parent;
+}
+
+TTitleLogo::~TTitleLogo() {
+
+}
+
+void TTitleLogo::run_task() {  }
 
 void TTitleLogo::render() {
   TexturedQuad quad;
@@ -42,29 +68,4 @@ void TTitleLogo::render() {
   end_screen_draw();
   TCameraCtrl::restore_saved_view();
   end_effect_render();
-}
-
-void TTitleLogo::run_task() {  }
-TTitleLogo::~TTitleLogo() {
-
-}
-TTitleLogo::TTitleLogo(TObject *parent) : TObject(parent) {
-    owner = parent;
-}
-
-void free_title_texture_resources() {}
-void load_title_texture_resources() {}
-
-NJS_TEXLIST *get_title_texture_list(void) {
-    return &title_texture_list;
-}
-
-NJS_SPRITE *get_record(int index) { return &lobby_record_table[index]; }
-
-void bind_title_texture_list(void) {
-    set_texlist(&title_texture_list);
-}
-
-int get_transition_cursor(TTitleScene *scene) {
-    return scene->transition_controller->get_cursor();
 }

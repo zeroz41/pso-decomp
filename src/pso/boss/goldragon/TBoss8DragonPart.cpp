@@ -9,6 +9,14 @@
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/network/client_id.h"
 
+TBoss8DragonPart::TBoss8DragonPart(TObject *parent, EnemyPlacement *set_data, s32 hp) : TBoss8Dragon(parent, set_data) {
+    this->flags |= 0x40;
+    this->finalHpThreshold = -1;
+    this->hp = hp;
+    this->hpmax = hp;
+}
+
+TBoss8DragonPart::~TBoss8DragonPart() {}
 
 void TBoss8DragonPart::run_task() {
     s16 mode;
@@ -87,13 +95,4 @@ void TBoss8DragonPart::run_task() {
         this->sub_tasks.run_tasks();
     }
     project_sound_origin_from_camera(&this->position, &this->sound_origin, 0.4f);
-}
-
-TBoss8DragonPart::~TBoss8DragonPart() {}
-
-TBoss8DragonPart::TBoss8DragonPart(TObject *parent, EnemyPlacement *set_data, s32 hp) : TBoss8Dragon(parent, set_data) {
-    this->flags |= 0x40;
-    this->finalHpThreshold = -1;
-    this->hp = hp;
-    this->hpmax = hp;
 }

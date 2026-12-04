@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/memory.h"
 #include "pso/map/Episode.h"
 #include "pso/render/psoLoadTexture.h"

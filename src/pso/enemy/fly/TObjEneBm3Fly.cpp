@@ -45,8 +45,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
-#pragma defer_codegen on
-
 extern "C" {
 player_stats *bm3_fly_boss_stat_handle;
 AttackParams * bm3_fly_attack_params;
@@ -115,6 +113,7 @@ TObjEneBm3Fly::TObjEneBm3Fly(TObject *parent, TObjEneBm3FlyNest *nest, s32 entit
     init_child_params();
     set_entry = NULL;
 }
+
 void TObjEneBm3Fly::init_child_params() {
     init_position_vectors();
     this->model = bm3_fly_nest_resources->models[0].model;
@@ -170,6 +169,7 @@ void TObjEneBm3Fly::init_child_params() {
     this->mode = 0;
     this->dispatch_action(this->mode, 4);
 }
+
 TObjEneBm3Fly::~TObjEneBm3Fly() {
     if (particle_effect != NULL) {
         particle_effect->queue_destruction();
@@ -178,6 +178,7 @@ TObjEneBm3Fly::~TObjEneBm3Fly() {
     free_collision_body_parts(this);
 }
 }
+
 void TObjEneBm3Fly::run_task() {
     f32 dz;
     f32 dx;
@@ -333,6 +334,7 @@ void TObjEneBm3Fly::store_position() {
 }
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneBm3Fly::clamp_flight_height() {
     if ((this->flightY - this->position.y) < 1.2f) {
         this->flightY = 1.2f + this->position.y;
@@ -416,6 +418,7 @@ void TObjEneBm3Fly::pick_hover_point() {
 u16 TObjEneBm3Fly::get_active_id() {
     if (this->attacking != 0) {
         return this->target_id;
+
     }
     return NO_ENTITY_ID;
 }
@@ -438,6 +441,7 @@ s32 TObjEneBm3Fly::acquire_target(f32 range) {
 }
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneBm3Fly::update_launch_state(s32 msg) {
     Vec *p = &this->waypoint;
     switch (msg) {
@@ -508,6 +512,7 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
         break;
     }
 }
+
 void TObjEneBm3Fly::update_orbit_state(s32 msg) {
     Vec d;
     f32 radius;
@@ -567,6 +572,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
     }
 }
 #pragma pop
+
 void TObjEneBm3Fly::update_chase_state(s32 msg) {
     Vec *pos;
     Vec *off;
@@ -683,6 +689,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         break;
     }
 }
+
 void TObjEneBm3Fly::execute_action(s32 msg) {
     TObjChara *target;
 
@@ -864,6 +871,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
         break;
     }
 }
+
 void TObjEneBm3Fly::update_return_state(s32 msg) {
     EnemyMoveParams *params;
     switch (msg) {
@@ -904,6 +912,7 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
 }
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneBm3Fly::update_recoil_state(s32 msg) {
     s32 t;
     f32 v;
@@ -949,6 +958,7 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
     }
 }
 #pragma pop
+
 void TObjEneBm3Fly::action(s32 msg) {
     TObjEneBm3FlyNest *nest;
 

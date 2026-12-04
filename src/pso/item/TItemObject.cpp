@@ -23,7 +23,6 @@
 #include "pso/player/PlayerSlots.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 extern "C" {
 const char *TItemObject_name = "TItemObject";

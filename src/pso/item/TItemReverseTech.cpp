@@ -41,9 +41,6 @@
 #include "pso/ui/TCharSaveSequence.h"
 #include "ArrayCount.h"
 
-
-
-
 NJS_TEXLIST *TItemReverseTech::texture_list;
 NJS_TEXNAME *TItemReverseTech::texnames;
 char *TItemReverseTech::name_buffer;
@@ -52,13 +49,7 @@ TItemReverseTechPart1 *TItemReverseTechPart1::instance;
 static const f32 picture_origin[1] = {0.0f};
 static const f32 screen_height[1] = {480.0f};
 
-
-
-
-
-
 const char *TItemReverseTech::name = "TItemReverseTech";
-
 
 TItemReverseTechSceneHook TItemReverseTech::cleanup_callback_table[7] = {
     {TCameraCtrl::reset_view_state, TCameraCtrl::reset},
@@ -70,7 +61,6 @@ TItemReverseTechSceneHook TItemReverseTech::cleanup_callback_table[7] = {
     {TItemReverseTech::load_textures, TItemReverseTech::free},
 };
 
-#pragma defer_codegen on
 
 
 void activate_uraending_code(void) {  }
@@ -150,6 +140,7 @@ void TItemReverseTech::run_frame() {
 
 #pragma push
 #pragma opt_propagation off
+
 void TItemReverseTech::load_textures() {
     const char *name = "ItemRTT.prs";
     NJS_TEXNAME *e;
@@ -203,7 +194,6 @@ TItemReverseTech::TItemReverseTech(TObject *parent) : TObject(parent) {
     play_area_music("ending.adx");
 }
 
-
 TItemReverseTech::~TItemReverseTech() {
     stop_audio_streams();
     request_queued_main_phase();
@@ -230,7 +220,6 @@ void TItemReverseTech::run_task() {
 
 const char *TItemReverseTechPart1::name = "TItemReverseTechPart1";
 
-
 TItemReverseTechPart1::TItemReverseTechPart1(TObject *parent, NJS_TEXLIST *texlist) : TObject(parent) {
     m_name = TItemReverseTechPart1::name;
     state = 0;
@@ -243,9 +232,7 @@ TItemReverseTechPart1::TItemReverseTechPart1(TObject *parent, NJS_TEXLIST *texli
     new TScreenFadeIn(tl_00, TItemReverseTechPart2::destroy_and_flag);
 }
 
-
 TItemReverseTechPart1::~TItemReverseTechPart1() {}
-
 
 void TItemReverseTechPart1::run_task() {
     switch (state) {
@@ -291,7 +278,6 @@ void TItemReverseTechPart1::run_task() {
     }
 }
 
-
 void TItemReverseTechPart2::destroy_and_flag(TObject *fade) {
     fade->queue_destruction();
     if (TItemReverseTechPart1::instance != NULL) {
@@ -300,7 +286,6 @@ void TItemReverseTechPart2::destroy_and_flag(TObject *fade) {
 }
 
 const char *TItemReverseTechPart2::name = "TItemReverseTechPart2";
-
 
 TItemReverseTechPart2::TItemReverseTechPart2(TObject *parent, NJS_TEXLIST *texlist) : TObject(parent) {
     m_name = TItemReverseTechPart2::name;
@@ -378,7 +363,6 @@ TItemReverseTechPart2::TItemReverseTechPart2(TObject *parent, NJS_TEXLIST *texli
 
 TItemReverseTechPart2::~TItemReverseTechPart2() {}
 
-
 void TItemReverseTechPart2::run_task() {
     if (frame % 360 == 0) {
         new TItemReverseTechBG(this, &picture_2);
@@ -411,7 +395,6 @@ void TItemReverseTechPart2::run_task() {
 void TItemReverseTechPart2::render() {  }
 
 const char *TItemReverseTechBG::name = "TItemReverseTechBG";
-
 
 TItemReverseTechBG::TItemReverseTechBG(TObject *parent, TItemReverseTechPicture *picture) : TObject(parent) {
     m_name = TItemReverseTechBG::name;

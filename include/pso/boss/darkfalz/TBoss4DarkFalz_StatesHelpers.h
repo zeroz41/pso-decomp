@@ -11,16 +11,12 @@
 #include "pso/boss/darkfalz/TBoss4Type3.h"
 #include "pso/boss/darkfalz/TObjDFUsoTower.h"
 
-// Accessors of Dark Falz and its forms, defined here and compiled only by TBoss4DarkFalz_States.cpp, which
-// includes this before its last function.
+// Accessors of Dark Falz and its forms, defined here and compiled only by TBoss4DarkFalz_States.cpp.
 
-void TBoss4Type3::get_defeat_params(u16 *a, u16 *b, u16 *out) {
-    s32 i;
-    *a = local_attacker_id;
-    *b = attacker_id;
-    for (i = 0; i < 4; i++) {
-        out[i] = get_attack_credit_slot(i);
-    }
+void TObjDFUsoTower::set_fade_state(s32 state) { fade_state = state; }
+
+s32 TBoss4DarkFalz::get_live_minion_count() {
+    return minions_spawned - minions_lost;
 }
 
 void TBoss4Type2::get_demo2_params(u16 *a, u16 *b, u16 *out) {
@@ -32,10 +28,13 @@ void TBoss4Type2::get_demo2_params(u16 *a, u16 *b, u16 *out) {
     }
 }
 
-s32 TBoss4DarkFalz::get_live_minion_count() {
-    return minions_spawned - minions_lost;
+void TBoss4Type3::get_defeat_params(u16 *a, u16 *b, u16 *out) {
+    s32 i;
+    *a = local_attacker_id;
+    *b = attacker_id;
+    for (i = 0; i < 4; i++) {
+        out[i] = get_attack_credit_slot(i);
+    }
 }
-
-void TObjDFUsoTower::set_fade_state(s32 state) { fade_state = state; }
 
 #endif

@@ -12,26 +12,11 @@ f32 boss6_eff_hyoui_scale;
 s8 boss6_eff_hyoui_scale_set;
 }
 
-void TBoss6EffHyoui::run_task() {
-    if (emitter != NULL) {
-        TObjPlayer *player = get_player_by_client_id(client);
-        if (player != NULL && TBoss6PlotFalz::is_active(player)) {
-            emitter->set_position(&player->position);
-        }
-    }
-    age++;
-    if (age > duration) {
-        queue_destruction();
-    }
-}
-
-TBoss6EffHyoui::~TBoss6EffHyoui() {
-    if (emitter != NULL) {
-        TParticleCtrl::release(emitter);
-    }
-}
-
 const s32 boss6_eff_hyoui_effect_ids[2] = {550, 551};
+
+TBoss6EffHyoui *TBoss6EffHyoui::create(u16 client, s32 effect, s32 duration) {
+    return new TBoss6EffHyoui(tl_02, client, effect, duration);
+}
 
 TBoss6EffHyoui::TBoss6EffHyoui(TObject *parent, u16 client, s32 effect, s32 duration)
     : TObject(parent) {
@@ -53,6 +38,21 @@ TBoss6EffHyoui::TBoss6EffHyoui(TObject *parent, u16 client, s32 effect, s32 dura
     age = 0;
 }
 
-TBoss6EffHyoui *TBoss6EffHyoui::create(u16 client, s32 effect, s32 duration) {
-    return new TBoss6EffHyoui(tl_02, client, effect, duration);
+TBoss6EffHyoui::~TBoss6EffHyoui() {
+    if (emitter != NULL) {
+        TParticleCtrl::release(emitter);
+    }
+}
+
+void TBoss6EffHyoui::run_task() {
+    if (emitter != NULL) {
+        TObjPlayer *player = get_player_by_client_id(client);
+        if (player != NULL && TBoss6PlotFalz::is_active(player)) {
+            emitter->set_position(&player->position);
+        }
+    }
+    age++;
+    if (age > duration) {
+        queue_destruction();
+    }
 }

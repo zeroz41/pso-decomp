@@ -7,18 +7,32 @@
 #include "pso/enemy/AttackTargetHistory.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
+s32 pointer_buffer_has_space(PointerBuffer *buffer) {
+    return buffer->count < buffer->capacity;
+}
 
-s32 attack_target_history_add(AreaAttackHistory *history, TObjChara *target) {
-    if (pointer_buffer_has_space(history) && !attack_target_history_contains(history, target)) {
-        push_attack_target_entry(history, target);
-        return 1;
+int attack_target_history_contains(AreaAttackHistory *history, void* target) {
+    for (s32 i = 0; i < history->count; ++i) {
+        if (history->entries[i] == target) return 1;
     }
     return 0;
 }
 
-AreaAttackHistory::~AreaAttackHistory() {}
+s32 push_attack_target_entry(PointerBuffer *buffer, void *entry) {
+    s32 count = buffer->count;
+    if (count < buffer->capacity) {
+        buffer->entries[count] = entry;
+        return buffer->count++;
+    }
+    return -1;
+}
 
-AreaAttackHistory::AreaAttackHistory(s32 capacity) : PointerBuffer(capacity, NULL) {}
+PointerBuffer::~PointerBuffer() {
+    if (entries != NULL) {
+        delete[] entries;
+        entries = NULL;
+    }
+}
 
 PointerBuffer::PointerBuffer(s32 capacity, void *empty) {
     if (capacity > 0) {
@@ -32,29 +46,14 @@ PointerBuffer::PointerBuffer(s32 capacity, void *empty) {
     fill_value_array(this);
 }
 
-PointerBuffer::~PointerBuffer() {
-    if (entries != NULL) {
-        delete[] entries;
-        entries = NULL;
-    }
-}
+AreaAttackHistory::AreaAttackHistory(s32 capacity) : PointerBuffer(capacity, NULL) {}
 
-s32 push_attack_target_entry(PointerBuffer *buffer, void *entry) {
-    s32 count = buffer->count;
-    if (count < buffer->capacity) {
-        buffer->entries[count] = entry;
-        return buffer->count++;
-    }
-    return -1;
-}
+AreaAttackHistory::~AreaAttackHistory() {}
 
-int attack_target_history_contains(AreaAttackHistory *history, void* target) {
-    for (s32 i = 0; i < history->count; ++i) {
-        if (history->entries[i] == target) return 1;
+s32 attack_target_history_add(AreaAttackHistory *history, TObjChara *target) {
+    if (pointer_buffer_has_space(history) && !attack_target_history_contains(history, target)) {
+        push_attack_target_entry(history, target);
+        return 1;
     }
     return 0;
-}
-
-s32 pointer_buffer_has_space(PointerBuffer *buffer) {
-    return buffer->count < buffer->capacity;
 }

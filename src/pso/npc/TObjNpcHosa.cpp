@@ -14,13 +14,6 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma readonly_strings on
-
-void *TObjNpcHosa::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcHosa(control, set_data);
-}
-
 extern const char *bm_npc_hosa_motion_names[1];
 __declspec(section ".data") const char *bm_npc_hosa_model_names[2] = { "hosa_hone_body.nj", NULL };
 BmlResourceDescriptor npc_hosa_resource_descriptor = { "bm_npc_hosa.bml", bm_npc_hosa_model_names, bm_npc_hosa_motion_names, 1, 0 };
@@ -28,19 +21,6 @@ BmlResourceDescriptor npc_hosa_resource_descriptor = { "bm_npc_hosa.bml", bm_npc
 const char *bm_npc_hosa_motion_names[1] = { NULL };
 const char *TObjNpcHosa::name = "TObjNpcHosa";
 BmlResource *TObjNpcHosa::static_model_resource;
-
-void TObjNpcHosa::destroy_static_instance() {
-    if (static_model_resource != NULL) {
-        delete static_model_resource;
-        static_model_resource = NULL;
-    }
-}
-
-void TObjNpcHosa::load_static_resource() {
-    static_model_resource = new BmlResource(1, &npc_hosa_resource_descriptor, 0, 0, NULL);
-}
-
-TObjNpcHosa::~TObjNpcHosa() {}
 
 TObjNpcHosa::TObjNpcHosa(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
     this->m_name = name;
@@ -51,3 +31,20 @@ TObjNpcHosa::TObjNpcHosa(TObject *parent, EnemyPlacement *set_data) : TObjNpcMal
     this->setup_common();
 }
 
+TObjNpcHosa::~TObjNpcHosa() {}
+
+void TObjNpcHosa::load_static_resource() {
+    static_model_resource = new BmlResource(1, &npc_hosa_resource_descriptor, 0, 0, NULL);
+}
+
+void TObjNpcHosa::destroy_static_instance() {
+    if (static_model_resource != NULL) {
+        delete static_model_resource;
+        static_model_resource = NULL;
+    }
+}
+
+void *TObjNpcHosa::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcHosa(control, set_data);
+}

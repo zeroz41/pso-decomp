@@ -27,25 +27,35 @@ const char *TOCapsuleLabo::class_name = "TOCapsuleLabo";
 BmlResource *TOCapsuleLabo::model_resource;
 NJS_OBJECT *TOCapsuleLabo::light_node;
 
-void *TOCapsuleLabo::create(ObjectSetData *set_data) {
-    return new TOCapsuleLabo(tl_05, set_data);
-}
-
-void TOCapsuleLabo::unload_resources() {
-    if (model_resource != NULL) {
-        delete (BmlResource *)model_resource;
-        model_resource = NULL;
+// Episode II's online mode and split screen do without the capsule.
+TOCapsuleLabo::TOCapsuleLabo(TObject *parent, ObjectSetData *set_data) : TOQuestTalkBase(parent) {
+    m_name = class_name;
+    apply_object_set_data(set_data);
+    model = get_bml_model(model_resource, 0);
+    texlist = get_bml_texlist(model_resource, 0);
+    init_collision_body_parts(this, &capsule_labo_collision_body, 1);
+    set_indexed_flags(0, 0x1288);
+    refresh_collision_body_centers();
+    register_object_by_id();
+    read_set_params();
+    view_range = 500.0f;
+    model_radius = 50.0f;
+    spin_angle = 0;
+    if (enable_v2_features == 1 && get_game_play_mode() == 1) {
+        queue_destruction();
+    }
+    if (is_split_screen() == 1) {
+        queue_destruction();
     }
 }
 
-void TOCapsuleLabo::load_resources() {
-    NJS_OBJECT *root;
-    BmlResource *resource = new BmlResource(1, &bm_obj_labo_infocapsule_resource_descriptor, 0, 0, NULL);
-    model_resource = resource;
-    root = get_bml_model(resource, 0);
-    if (root != NULL) {
-        light_node = find_object_node(root, 3);
-    }
+TOCapsuleLabo::~TOCapsuleLabo() {
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TOCapsuleLabo::animate() {
+    spin_angle = spin_angle + ANGLE_DEGREES(3);
 }
 
 // The body, its first child the lid (turned by spin_angle) and the lid's
@@ -85,33 +95,23 @@ void TOCapsuleLabo::render() {
     }
 }
 
-void TOCapsuleLabo::animate() {
-    spin_angle = spin_angle + ANGLE_DEGREES(3);
+void TOCapsuleLabo::load_resources() {
+    NJS_OBJECT *root;
+    BmlResource *resource = new BmlResource(1, &bm_obj_labo_infocapsule_resource_descriptor, 0, 0, NULL);
+    model_resource = resource;
+    root = get_bml_model(resource, 0);
+    if (root != NULL) {
+        light_node = find_object_node(root, 3);
+    }
 }
 
-TOCapsuleLabo::~TOCapsuleLabo() {
-    unregister_object_by_id();
-    free_collision_body_parts(this);
+void TOCapsuleLabo::unload_resources() {
+    if (model_resource != NULL) {
+        delete (BmlResource *)model_resource;
+        model_resource = NULL;
+    }
 }
 
-// Episode II's online mode and split screen do without the capsule.
-TOCapsuleLabo::TOCapsuleLabo(TObject *parent, ObjectSetData *set_data) : TOQuestTalkBase(parent) {
-    m_name = class_name;
-    apply_object_set_data(set_data);
-    model = get_bml_model(model_resource, 0);
-    texlist = get_bml_texlist(model_resource, 0);
-    init_collision_body_parts(this, &capsule_labo_collision_body, 1);
-    set_indexed_flags(0, 0x1288);
-    refresh_collision_body_centers();
-    register_object_by_id();
-    read_set_params();
-    view_range = 500.0f;
-    model_radius = 50.0f;
-    spin_angle = 0;
-    if (enable_v2_features == 1 && get_game_play_mode() == 1) {
-        queue_destruction();
-    }
-    if (is_split_screen() == 1) {
-        queue_destruction();
-    }
+void *TOCapsuleLabo::create(ObjectSetData *set_data) {
+    return new TOCapsuleLabo(tl_05, set_data);
 }

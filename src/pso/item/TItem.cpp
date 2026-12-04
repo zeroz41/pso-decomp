@@ -11,7 +11,6 @@
 // packets (6x59/5A/5D/5E/61) and the item system's set-up. The data is
 // emitted before the vtable; the static initializer is followed by this
 // file's copies of header inlines.
-#pragma readonly_strings on
 
 #include "types.h"
 #include <dolphin/mtx.h>

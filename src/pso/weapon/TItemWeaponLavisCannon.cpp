@@ -9,20 +9,13 @@
 #include "pso/system/task/TMainTask.h"
 #include "AngleUnits.h"
 
-void TItemWeaponLavisCannon::emit_marker_effects() {
-    if (is_mode_two_and_ready()) {
-        ((TItemWeapon *)this)->drain_owner_hp_fraction(0.05f);
-        ((TItemWeapon *)this)->launch_rare_weapon_special(0, 1, 1.0f);
-        return;
-    }
-    ((TItemWeapon *)this)->update_active_game_effect();
-}
+TItemWeaponLavisCannon::~TItemWeaponLavisCannon() {}
 
-void TItemWeaponLavisCannon::transform_model_node() {
-    if (get_model_node_counter() == 2) {
-        rotate_matrix_z(NULL, rotation_z);
-        advance_angle_wrap(&rotation_z, ANGLE_DEGREES(36));
+TItem *TItemWeaponLavisCannon::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponLavisCannon(tl_05, item);
     }
+    return NULL;
 }
 
 TItemWeaponLavisCannon::TItemWeaponLavisCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
@@ -32,12 +25,18 @@ TItemWeaponLavisCannon::TItemWeaponLavisCannon(TObject *parent, u8 *item) : TIte
     rotation_z = 0;
 }
 
-
-TItem *TItemWeaponLavisCannon::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponLavisCannon(tl_05, item);
+void TItemWeaponLavisCannon::transform_model_node() {
+    if (get_model_node_counter() == 2) {
+        rotate_matrix_z(NULL, rotation_z);
+        advance_angle_wrap(&rotation_z, ANGLE_DEGREES(36));
     }
-    return NULL;
 }
 
-TItemWeaponLavisCannon::~TItemWeaponLavisCannon() {}
+void TItemWeaponLavisCannon::emit_marker_effects() {
+    if (is_mode_two_and_ready()) {
+        ((TItemWeapon *)this)->drain_owner_hp_fraction(0.05f);
+        ((TItemWeapon *)this)->launch_rare_weapon_special(0, 1, 1.0f);
+        return;
+    }
+    ((TItemWeapon *)this)->update_active_game_effect();
+}

@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/ModelNodePositionCapture.h"
 #include <ginja/ChunkModelNodeCallback.h>
 #include "pso/camera/TCameraCtrl.h"

@@ -14,9 +14,10 @@ class TFireExplosion : public TObject {
 public:
     TFireExplosion(Vec *pos, s16 band, s16 level, TObject *parent, f32 radius);
     TFireExplosion(f32 radius, const Vec *pos, s16 band, TObject *parent);
+    // Declared first: it is the key function, which puts the vtable in .data as in the original.
+    virtual void render();
     virtual ~TFireExplosion();
     void spawn_rafoie_explosion_bursts();
-    virtual void render();
     virtual void run_task();
     u8 pad_1C[4];
     u16 band;   // row of rafoie_burst_table

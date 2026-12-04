@@ -30,33 +30,50 @@ const char *TEffClitical::class_name = "TEffClitical";
 NJS_TEXNAME clitical_texture_names[1];
 NJS_TEXLIST clitical_texture_list = { clitical_texture_names, 1 };
 
+// Moves `from` towards `to` by `rate` of the distance between them, unless it is already within `rate`.
+void approach_position_if_far(Vec *from, Vec *to, f32 rate) {
+    Vec delta;
+    f32 distance;
+    delta.x = from->x - to->x;
+    delta.y = from->y - to->y;
+    delta.z = from->z - to->z;
+    distance = vector_length(&delta);
+    if (distance > rate) {
+        approach_vector_fixed_distance(from, to, from, distance * rate);
+    }
+}
+
+void init_texture_copy_rect(TextureFrameSlot *slot, NJS_TEXLIST *texlist, NJS_TEXLIST *frames, s32 slot_index,
+                            s32 frame) {
+    slot->frames = frames;
+    slot->texlist = texlist;
+    slot->frame = frame;
+    slot->slot = slot_index;
+}
+
+void TEffClitical::create(Vec *pos) {
+    new TEffClitical(pos);
+}
+
+TEffClitical::TEffClitical(Vec *pos) : TEffect() {
+    m_name = class_name;
+    VecCopy(&position, pos);
+    frame = 0;
+    color.a = 1.0f;
+    color.r = 1.0f;
+    color.g = 1.0f;
+    color.b = 1.0f;
+    scale.x = 1.0f;
+    scale.y = 1.0f;
+    scale.z = 1.0f;
+    phase = 0;
+}
+
+TEffClitical::~TEffClitical() {}
+
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-
-void TEffClitical::render() {
-    TextureFrameSlot slot;
-    u32 flags;
-    set_depth_buffer_settings_1();
-    init_texture_copy_rect(&slot, &clitical_texture_list, &technique_ringwave_texture_list, 0, frame + 1);
-    flags = model_render_flags;
-    saved_model_render_flags = flags;
-    model_render_flags = flags | 0x10;
-    begin_effect_render();
-    set_constant_material(&color);
-    copy_anim_frame_to_slot(&slot);
-    push_matrix();
-    set_texture_list(&clitical_texture_list);
-    post_translate_matrix(&position.x);
-    rotate_matrix_y(0, camera_ctrl_instance->yaw);
-    scale_matrix(0, scale.x, scale.y, scale.z);
-    draw_chunk_object(*effect_rel);
-    pop_matrix();
-    copy_slot_to_anim_frame(&slot);
-    model_render_flags = saved_model_render_flags;
-    end_effect_render();
-    restore_saved_depth_alpha_state();
-}
 
 void TEffClitical::run_task() {
     NJS_ARGB target_color = { 0.0f, 1.0f, 1.0f, 1.0f };
@@ -101,45 +118,28 @@ void TEffClitical::run_task() {
         frame = 0;
     }
 }
+
+void TEffClitical::render() {
+    TextureFrameSlot slot;
+    u32 flags;
+    set_depth_buffer_settings_1();
+    init_texture_copy_rect(&slot, &clitical_texture_list, &technique_ringwave_texture_list, 0, frame + 1);
+    flags = model_render_flags;
+    saved_model_render_flags = flags;
+    model_render_flags = flags | 0x10;
+    begin_effect_render();
+    set_constant_material(&color);
+    copy_anim_frame_to_slot(&slot);
+    push_matrix();
+    set_texture_list(&clitical_texture_list);
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(0, camera_ctrl_instance->yaw);
+    scale_matrix(0, scale.x, scale.y, scale.z);
+    draw_chunk_object(*effect_rel);
+    pop_matrix();
+    copy_slot_to_anim_frame(&slot);
+    model_render_flags = saved_model_render_flags;
+    end_effect_render();
+    restore_saved_depth_alpha_state();
+}
 #pragma pop
-
-TEffClitical::~TEffClitical() {}
-
-TEffClitical::TEffClitical(Vec *pos) : TEffect() {
-    m_name = class_name;
-    VecCopy(&position, pos);
-    frame = 0;
-    color.a = 1.0f;
-    color.r = 1.0f;
-    color.g = 1.0f;
-    color.b = 1.0f;
-    scale.x = 1.0f;
-    scale.y = 1.0f;
-    scale.z = 1.0f;
-    phase = 0;
-}
-
-void TEffClitical::create(Vec *pos) {
-    new TEffClitical(pos);
-}
-
-void init_texture_copy_rect(TextureFrameSlot *slot, NJS_TEXLIST *texlist, NJS_TEXLIST *frames, s32 slot_index,
-                            s32 frame) {
-    slot->frames = frames;
-    slot->texlist = texlist;
-    slot->frame = frame;
-    slot->slot = slot_index;
-}
-
-// Moves `from` towards `to` by `rate` of the distance between them, unless it is already within `rate`.
-void approach_position_if_far(Vec *from, Vec *to, f32 rate) {
-    Vec delta;
-    f32 distance;
-    delta.x = from->x - to->x;
-    delta.y = from->y - to->y;
-    delta.z = from->z - to->z;
-    distance = vector_length(&delta);
-    if (distance > rate) {
-        approach_vector_fixed_distance(from, to, from, distance * rate);
-    }
-}

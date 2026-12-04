@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/map/Episode.h"
 #include "pso/player/PlayerRequirementStats.h"

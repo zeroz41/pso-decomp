@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/system/SoundEffect.h"
 #include "pso/map/FloorResourceCallbacks.h"
 #include "pso/object/TObjChallenge4PRetry.h"

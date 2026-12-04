@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/npc/TObjNpcKenkyu.h"
 #include "pso/map/Episode.h"
 #include "pso/ui/window/WindowMenuFactory.h"

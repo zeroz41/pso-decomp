@@ -5,16 +5,36 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/boss/darkfalz/TBoss4Fade.h"
 #include "pso/system/task/TMainTask.h"
-void TBoss4Fade::set_fade(s32 color, f32 alpha) {
-    frames[write_index].active = 1;
-    frames[write_index].color = color;
-    frames[write_index].alpha = alpha;
-}
 
 // The 640x480 screen corners the fade quad is drawn over.
 f32 TBoss4Fade::fullscreen_vertices[4][2] = {
     {0.0f, 0.0f}, {640.0f, 0.0f}, {640.0f, 480.0f}, {0.0f, 480.0f},
 };
+
+const char *TBoss4Fade::name = "TBoss4Fade";
+
+// The fade runs under the window controller, or under tl_clipout when there is none.
+TBoss4Fade *create_boss4_fade() {
+    TObject *parent = TWindowCtrlMain::get_instance();
+    if (parent == NULL) {
+        parent = tl_clipout;
+    }
+    return new TBoss4Fade(parent);
+}
+
+TBoss4Fade::TBoss4Fade(TObject *parent) : TObject(parent) {
+    m_name = TBoss4Fade::name;
+    frames[0].active = 0;
+    frames[1].active = 0;
+    write_index = 0;
+}
+
+TBoss4Fade::~TBoss4Fade() {}
+
+void TBoss4Fade::run_task() {
+    write_index ^= 1;
+    frames[write_index].active = 0;
+}
 
 void TBoss4Fade::render() {
   u32 c;
@@ -39,30 +59,8 @@ void TBoss4Fade::render() {
   }
 }
 
-void TBoss4Fade::run_task() {
-    write_index ^= 1;
-    frames[write_index].active = 0;
-}
-
-TBoss4Fade::~TBoss4Fade() {}
-
-
-#pragma readonly_strings on
-
-const char *TBoss4Fade::name = "TBoss4Fade";
-
-TBoss4Fade::TBoss4Fade(TObject *parent) : TObject(parent) {
-    m_name = TBoss4Fade::name;
-    frames[0].active = 0;
-    frames[1].active = 0;
-    write_index = 0;
-}
-
-// The fade runs under the window controller, or under tl_clipout when there is none.
-TBoss4Fade *create_boss4_fade() {
-    TObject *parent = TWindowCtrlMain::get_instance();
-    if (parent == NULL) {
-        parent = tl_clipout;
-    }
-    return new TBoss4Fade(parent);
+void TBoss4Fade::set_fade(s32 color, f32 alpha) {
+    frames[write_index].active = 1;
+    frames[write_index].color = color;
+    frames[write_index].alpha = alpha;
 }

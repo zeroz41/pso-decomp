@@ -36,7 +36,6 @@
 #include "pso/object/base/CollisionBodySet.h"
 #include "pso/system/BmlResourceDescriptor.h"
 
-
 #include "pso/system/task/TObject.h"
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/system/task/TMainTask.h"
@@ -73,293 +72,26 @@ const Vec boss7_arena_center = {0.0f, 0.0f, 0.0f};
 // Defined without a shared declaration in their owners' headers.
 
 BmlResource *TBoss7Crawfish::shared_resource;
+void TBoss7Crawfish::set_anim_timer(s16 v) { this->requested_action = v; }
+f32 TBoss7Crawfish::get_health() { return this->play_speed; }
+void TBoss7Crawfish::clear_harmful_statuses() {  }
+void TBoss7Crawfish::apply_shock_status() {  }
+void TBoss7Crawfish::apply_movement_ailment(CollisionBody *) {  }
+void TBoss7Crawfish::apply_confusion_status() {  }
+void TBoss7Crawfish::apply_slow_status() {  }
+void TBoss7Crawfish::apply_paralysis() {  }
 
-s32 TBoss7Crawfish::is_within_x_limit() {
-    return (u32) __cntlzw((u32) (75.0f < position.x)) >> 5;
+void TBoss7Crawfish::apply_poison_status() {  }
+
+void TBoss7Crawfish::load_static_resource() {
+    TBoss7Crawfish::shared_resource = new BmlResource(5, &bm_boss7_crawfish_resource_descriptor, 0, 0, NULL);
 }
 
-void TBoss7Crawfish::register_attack_hits() {
-    CollisionBodySet set;
-    s32 i;
-    ActorBodyHit *entry;
-    s32 j;
-    reset_global_table();
-    set.colliders = &collision_body;
-    set.count = 1;
-    VecCopy(&set.position, &position);
-    set.facing = rotation.y;
-    collect_player_body_contacts(&set);
-    for (i = 0; i != TObjOnlineEnding::get_instance(); i++) {
-        if ((u32)hit_count < ARRAY_COUNT(hits)) {
-            entry = TObjOnlineEnding::get_attack_entry(i);
-            for (j = 0; j != hit_count; j++) {
-                if (hits[j].target == entry->target && hits[j].body == entry->body) {
-                    break;
-                }
-            }
-            if (j == hit_count && obj_is_hit_receivable(entry->target)) {
-                hits[hit_count].target = entry->target;
-                hits[hit_count].body = entry->body;
-                hit_count++;
-                apply_hit_to_target(entry);
-            }
-        }
+void TBoss7Crawfish::destroy_instance() {
+    if (TBoss7Crawfish::shared_resource != NULL) {
+        delete TBoss7Crawfish::shared_resource;
+        TBoss7Crawfish::shared_resource = NULL;
     }
-    reset_global_table();
-}
-
-void TBoss7Crawfish::play_persistent_sound_at_position(s32 sound_id) {
-    play_persistent_sound(sound_id, this, &position, 0, 0);
-}
-
-void TBoss7Crawfish::spawn_effect(s32 sound_id) {
-    play_sound_effect(sound_id, &position, 0, 0);
-}
-
-s32 TBoss7Crawfish::is_visible() {
-    if ((s32)main_task.get_task_flags() & 0x20) {
-        if (3600.0f < horizontal_distance_squared(&boss7_arena_center, &position)) {
-            return 0;
-        }
-    } else if (update_object_view_visibility(400.0f, 20.0f) == 0) {
-        return 0;
-    }
-    return 1;
-}
-
-void TBoss7Crawfish::free_child() {
-    if (effect != NULL) {
-        effect->queue_destruction();
-        effect = NULL;
-    }
-}
-
-void TBoss7Crawfish::spawn_ground_effects() {
-    Vec ground;
-    ground.x = position.x;
-    ground.y = 0.0f;
-    ground.z = position.z;
-    spawn_particle_effect(&ground, 525);
-    spawn_particle_effect(&ground, 526);
-}
-
-void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
-    DirectAttackPayload attack;
-    TObjChara *target;
-
-    if (hit != NULL) {
-        target = (TObjChara *)hit->target;
-        if (is_small_variant()) {
-            if (target->select_melee_contact_body(this, 1.0f) != 0) {
-                target->receive_physical_attack(this, 1.0f);
-            }
-        } else if (!target->obj_isState2_324()) {
-            if (game_difficulty_selection == 3) {
-                if (((1.0f / 32768.0f) * (f32) rand()) <= 0.5f) {
-                    attack.kind = 16;
-                } else {
-                    attack.kind = 16;
-                }
-            } else {
-                attack.kind = 18;
-            }
-            attack.power = 100.0f;
-            target->receive_direct_attack(this, attack, &hit->target->bodies[hit->body], -1, -1);
-        }
-    }
-}
-
-s32 TBoss7Crawfish::is_small_variant() {
-    return 0.0f == parameters[0];
-}
-
-void TBoss7Crawfish::render() {
-    if (is_visible() != 0) {
-        set_texlist(texlist);
-        set_motion_packed_rotation();
-        push_matrix();
-        post_translate_matrix(&position.x);
-        rotate_matrix_yxz(0, rotation.x, rotation.y, rotation.z);
-        scale_current_matrix(&scale.x);
-        draw();
-        pop_matrix();
-        clear_motion_packed_rotation();
-    }
-}
-
-void TBoss7Crawfish::clear_object_state_exchange() {
-    EnemyStateRecord record;
-    if (exchange_object_state(&record, 1) != 0) {
-        record.flags = 0;
-        record.damage = 0;
-        exchange_object_state(&record, 0);
-    }
-}
-
-void TBoss7Crawfish::check_band_and_destroy() {
-    if (is_passing_frame(14.0f)) {
-        spawn_ground_effects();
-    }
-    if (0.0f == get_health()) {
-        queue_destruction();
-    }
-}
-
-void TBoss7Crawfish::advance_to_band_check() { change_state(5); }
-
-void TBoss7Crawfish::update() {
-    if (is_passing_frame(8.0f)) {
-        spawn_ground_effects();
-        spawn_effect(0x39E0D);
-    }
-    register_attack_hits();
-    if (0.0f == get_health()) {
-        queue_destruction();
-    }
-}
-
-void TBoss7Crawfish::update_motion_and_release() {
-    play_speed = 0.1f * (1.0f + params->speed);
-    register_attack_hits();
-    if (effect != NULL) {
-        effect->set_position(&position);
-    }
-    if (try_move_by_delta(&velocity) == 0) {
-        free_child();
-        change_state(3);
-        return;
-    }
-    play_persistent_sound_at_position(0x3A80C);
-}
-
-void TBoss7Crawfish::aim_at_nearest_player() {
-    u16 player = find_nearest_visible_player(this, &velocity, 400.0f);
-    f32 speed = 1.0f + params->speed;
-    if (player != NO_ENTITY_ID) {
-        normalize_vector(&velocity);
-        velocity.x *= speed;
-        velocity.y *= speed;
-        velocity.z *= speed;
-    } else {
-        velocity.x = speed * sin_table_lookup(rotation.y);
-        velocity.y = 0.0f;
-        velocity.z = speed * cos_table_lookup(rotation.y);
-    }
-    rotation.y = RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z);
-    change_state(2);
-}
-
-void TBoss7Crawfish::update_attack_state() {
-    if (--attack_timer < 0) {
-        change_state(1);
-    }
-    if ((get_requested_action() == 2) && is_passing_frame(9.0f)) {
-        CollisionBody *body = bodies;
-        if (body->flags & 0x02000000) {
-            body->flags &= ~0x02000000;
-        }
-        if (is_small_variant()) {
-            spawn_effect(0x3A80A);
-        } else {
-            spawn_effect(0x3A80B);
-        }
-    }
-    if (bodies->flags & 0x02000000) {
-        register_attack_hits();
-    }
-}
-
-// Moves by delta when the new position is free and still inside the arena (names inferred); returns 1 if moved.
-s32 TBoss7Crawfish::try_move_by_delta(const Vec *delta) {
-    Vec next;
-    s32 moved;
-
-    next.x = position.x + delta->x;
-    next.y = position.y + delta->y;
-    next.z = position.z + delta->z;
-    if (update_actor_ground_y_at(&next) != 0) {
-        if (is_within_x_limit()) {
-            moved = 1;
-            position.x = next.x;
-            position.z = next.z;
-        } else {
-            moved = 0;
-        }
-    } else {
-        moved = 0;
-    }
-    update_prev_position();
-    return moved;
-}
-
-void TBoss7Crawfish::change_state(s32 state) {
-    s32 i;
-    mode = state;
-    bodies->flags |= 0x02000000;
-    switch (mode) {
-    case 0:
-        attack_timer = params->wait_time - 10;
-        break;
-    case 1:
-        break;
-    case 2:
-        set_anim_timer(0);
-        for (i = 0; i < ARRAY_COUNT(hits); i++) {
-            hits[i].target = NULL;
-            hits[i].body = 0;
-        }
-        hit_count = 0;
-        free_child();
-        effect = create_particle_emitter(&position, 523);
-        break;
-    case 3:
-        set_anim_timer(4);
-        break;
-    case 4:
-        spawn_effect(0x3990E);
-        set_anim_timer(1);
-        break;
-    case 5:
-        break;
-    }
-}
-
-void TBoss7Crawfish::run_task() {
-    if ((mode != 5) && test_actor_flags(0x800)) {
-        change_state(4);
-    }
-    switch (mode) {
-    case 0:
-        update_attack_state();
-        break;
-    case 1:
-        aim_at_nearest_player();
-        break;
-    case 2:
-        update_motion_and_release();
-        break;
-    case 3:
-        update();
-        break;
-    case 4:
-        advance_to_band_check();
-        break;
-    case 5:
-        check_band_and_destroy();
-        break;
-    }
-    refresh_collision_body_centers();
-    if (!(bodies->flags & 0x02000000)) {
-        submit_cursor_candidate(this, -1);
-    }
-    add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
-    advance_animation();
-}
-
-TBoss7Crawfish::~TBoss7Crawfish() {
-    unregister_object_by_id();
-    clear_collision_bodies();
-    free_child();
 }
 
 TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy(parent) {
@@ -406,23 +138,290 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     effect = NULL;
 }
 
-void TBoss7Crawfish::destroy_instance() {
-    if (TBoss7Crawfish::shared_resource != NULL) {
-        delete TBoss7Crawfish::shared_resource;
-        TBoss7Crawfish::shared_resource = NULL;
+TBoss7Crawfish::~TBoss7Crawfish() {
+    unregister_object_by_id();
+    clear_collision_bodies();
+    free_child();
+}
+
+void TBoss7Crawfish::run_task() {
+    if ((mode != 5) && test_actor_flags(0x800)) {
+        change_state(4);
+    }
+    switch (mode) {
+    case 0:
+        update_attack_state();
+        break;
+    case 1:
+        aim_at_nearest_player();
+        break;
+    case 2:
+        update_motion_and_release();
+        break;
+    case 3:
+        update();
+        break;
+    case 4:
+        advance_to_band_check();
+        break;
+    case 5:
+        check_band_and_destroy();
+        break;
+    }
+    refresh_collision_body_centers();
+    if (!(bodies->flags & 0x02000000)) {
+        submit_cursor_candidate(this, -1);
+    }
+    add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 2.0f);
+    advance_animation();
+}
+
+void TBoss7Crawfish::change_state(s32 state) {
+    s32 i;
+    mode = state;
+    bodies->flags |= 0x02000000;
+    switch (mode) {
+    case 0:
+        attack_timer = params->wait_time - 10;
+        break;
+    case 1:
+        break;
+    case 2:
+        set_anim_timer(0);
+        for (i = 0; i < ARRAY_COUNT(hits); i++) {
+            hits[i].target = NULL;
+            hits[i].body = 0;
+        }
+        hit_count = 0;
+        free_child();
+        effect = create_particle_emitter(&position, 523);
+        break;
+    case 3:
+        set_anim_timer(4);
+        break;
+    case 4:
+        spawn_effect(0x3990E);
+        set_anim_timer(1);
+        break;
+    case 5:
+        break;
     }
 }
 
-void TBoss7Crawfish::load_static_resource() {
-    TBoss7Crawfish::shared_resource = new BmlResource(5, &bm_boss7_crawfish_resource_descriptor, 0, 0, NULL);
+// Moves by delta when the new position is free and still inside the arena (names inferred); returns 1 if moved.
+s32 TBoss7Crawfish::try_move_by_delta(const Vec *delta) {
+    Vec next;
+    s32 moved;
+
+    next.x = position.x + delta->x;
+    next.y = position.y + delta->y;
+    next.z = position.z + delta->z;
+    if (update_actor_ground_y_at(&next) != 0) {
+        if (is_within_x_limit()) {
+            moved = 1;
+            position.x = next.x;
+            position.z = next.z;
+        } else {
+            moved = 0;
+        }
+    } else {
+        moved = 0;
+    }
+    update_prev_position();
+    return moved;
 }
 
-void TBoss7Crawfish::apply_poison_status() {  }
-void TBoss7Crawfish::apply_paralysis() {  }
-void TBoss7Crawfish::apply_slow_status() {  }
-void TBoss7Crawfish::apply_confusion_status() {  }
-void TBoss7Crawfish::apply_movement_ailment(CollisionBody *) {  }
-void TBoss7Crawfish::apply_shock_status() {  }
-void TBoss7Crawfish::clear_harmful_statuses() {  }
-f32 TBoss7Crawfish::get_health() { return this->play_speed; }
-void TBoss7Crawfish::set_anim_timer(s16 v) { this->requested_action = v; }
+void TBoss7Crawfish::update_attack_state() {
+    if (--attack_timer < 0) {
+        change_state(1);
+    }
+    if ((get_requested_action() == 2) && is_passing_frame(9.0f)) {
+        CollisionBody *body = bodies;
+        if (body->flags & 0x02000000) {
+            body->flags &= ~0x02000000;
+        }
+        if (is_small_variant()) {
+            spawn_effect(0x3A80A);
+        } else {
+            spawn_effect(0x3A80B);
+        }
+    }
+    if (bodies->flags & 0x02000000) {
+        register_attack_hits();
+    }
+}
+
+void TBoss7Crawfish::aim_at_nearest_player() {
+    u16 player = find_nearest_visible_player(this, &velocity, 400.0f);
+    f32 speed = 1.0f + params->speed;
+    if (player != NO_ENTITY_ID) {
+        normalize_vector(&velocity);
+        velocity.x *= speed;
+        velocity.y *= speed;
+        velocity.z *= speed;
+    } else {
+        velocity.x = speed * sin_table_lookup(rotation.y);
+        velocity.y = 0.0f;
+        velocity.z = speed * cos_table_lookup(rotation.y);
+    }
+    rotation.y = RADIANS_TO_ANGLE * atan2_float(velocity.x, velocity.z);
+    change_state(2);
+}
+
+void TBoss7Crawfish::update_motion_and_release() {
+    play_speed = 0.1f * (1.0f + params->speed);
+    register_attack_hits();
+    if (effect != NULL) {
+        effect->set_position(&position);
+    }
+    if (try_move_by_delta(&velocity) == 0) {
+        free_child();
+        change_state(3);
+        return;
+    }
+    play_persistent_sound_at_position(0x3A80C);
+}
+
+void TBoss7Crawfish::update() {
+    if (is_passing_frame(8.0f)) {
+        spawn_ground_effects();
+        spawn_effect(0x39E0D);
+    }
+    register_attack_hits();
+    if (0.0f == get_health()) {
+        queue_destruction();
+    }
+}
+
+void TBoss7Crawfish::advance_to_band_check() { change_state(5); }
+
+void TBoss7Crawfish::check_band_and_destroy() {
+    if (is_passing_frame(14.0f)) {
+        spawn_ground_effects();
+    }
+    if (0.0f == get_health()) {
+        queue_destruction();
+    }
+}
+
+void TBoss7Crawfish::clear_object_state_exchange() {
+    EnemyStateRecord record;
+    if (exchange_object_state(&record, 1) != 0) {
+        record.flags = 0;
+        record.damage = 0;
+        exchange_object_state(&record, 0);
+    }
+}
+
+void TBoss7Crawfish::render() {
+    if (is_visible() != 0) {
+        set_texlist(texlist);
+        set_motion_packed_rotation();
+        push_matrix();
+        post_translate_matrix(&position.x);
+        rotate_matrix_yxz(0, rotation.x, rotation.y, rotation.z);
+        scale_current_matrix(&scale.x);
+        draw();
+        pop_matrix();
+        clear_motion_packed_rotation();
+    }
+}
+
+s32 TBoss7Crawfish::is_small_variant() {
+    return 0.0f == parameters[0];
+}
+
+void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
+    DirectAttackPayload attack;
+    TObjChara *target;
+
+    if (hit != NULL) {
+        target = (TObjChara *)hit->target;
+        if (is_small_variant()) {
+            if (target->select_melee_contact_body(this, 1.0f) != 0) {
+                target->receive_physical_attack(this, 1.0f);
+            }
+        } else if (!target->obj_isState2_324()) {
+            if (game_difficulty_selection == 3) {
+                if (((1.0f / 32768.0f) * (f32) rand()) <= 0.5f) {
+                    attack.kind = 16;
+                } else {
+                    attack.kind = 16;
+                }
+            } else {
+                attack.kind = 18;
+            }
+            attack.power = 100.0f;
+            target->receive_direct_attack(this, attack, &hit->target->bodies[hit->body], -1, -1);
+        }
+    }
+}
+
+void TBoss7Crawfish::spawn_ground_effects() {
+    Vec ground;
+    ground.x = position.x;
+    ground.y = 0.0f;
+    ground.z = position.z;
+    spawn_particle_effect(&ground, 525);
+    spawn_particle_effect(&ground, 526);
+}
+
+void TBoss7Crawfish::free_child() {
+    if (effect != NULL) {
+        effect->queue_destruction();
+        effect = NULL;
+    }
+}
+
+s32 TBoss7Crawfish::is_visible() {
+    if ((s32)main_task.get_task_flags() & 0x20) {
+        if (3600.0f < horizontal_distance_squared(&boss7_arena_center, &position)) {
+            return 0;
+        }
+    } else if (update_object_view_visibility(400.0f, 20.0f) == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+void TBoss7Crawfish::spawn_effect(s32 sound_id) {
+    play_sound_effect(sound_id, &position, 0, 0);
+}
+
+void TBoss7Crawfish::play_persistent_sound_at_position(s32 sound_id) {
+    play_persistent_sound(sound_id, this, &position, 0, 0);
+}
+
+void TBoss7Crawfish::register_attack_hits() {
+    CollisionBodySet set;
+    s32 i;
+    ActorBodyHit *entry;
+    s32 j;
+    reset_global_table();
+    set.colliders = &collision_body;
+    set.count = 1;
+    VecCopy(&set.position, &position);
+    set.facing = rotation.y;
+    collect_player_body_contacts(&set);
+    for (i = 0; i != TObjOnlineEnding::get_instance(); i++) {
+        if ((u32)hit_count < ARRAY_COUNT(hits)) {
+            entry = TObjOnlineEnding::get_attack_entry(i);
+            for (j = 0; j != hit_count; j++) {
+                if (hits[j].target == entry->target && hits[j].body == entry->body) {
+                    break;
+                }
+            }
+            if (j == hit_count && obj_is_hit_receivable(entry->target)) {
+                hits[hit_count].target = entry->target;
+                hits[hit_count].body = entry->body;
+                hit_count++;
+                apply_hit_to_target(entry);
+            }
+        }
+    }
+    reset_global_table();
+}
+
+s32 TBoss7Crawfish::is_within_x_limit() {
+    return (u32) __cntlzw((u32) (75.0f < position.x)) >> 5;
+}

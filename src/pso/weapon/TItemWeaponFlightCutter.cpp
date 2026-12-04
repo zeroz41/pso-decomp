@@ -12,6 +12,27 @@
 #define SLICER_LAUNCH_STATE_OUT_OF_LINE
 #include "pso/weapon/SlicerLaunchState.h"
 
+void enlarge_flight_cutter_slicer(TObjBase *object) {
+    if (object != NULL) {
+        TObjBase *slicer = object;
+        slicer->scale.x = 1.6f;
+        slicer->scale.y = 1.6f;
+        slicer->scale.z = 1.6f;
+    }
+}
+
+TItem *TItemWeaponFlightCutter::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponFlightCutter(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponFlightCutter::TItemWeaponFlightCutter(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(2);
+}
+
+TItemWeaponFlightCutter::~TItemWeaponFlightCutter() {}
 
 void TItemWeaponFlightCutter::emit_marker_effects() {
     SlicerLaunchState tec;
@@ -32,26 +53,4 @@ void TItemWeaponFlightCutter::emit_marker_effects() {
     get_joint_position(3, &tec.first_joint);
     get_joint_position(2, &tec.second_joint);
     TItemAttacker::spawn_item_timer(TTecSlicer::create(&tec), (ItemTimerCallback)enlarge_flight_cutter_slicer, 3);
-}
-
-TItemWeaponFlightCutter::~TItemWeaponFlightCutter() {}
-
-TItemWeaponFlightCutter::TItemWeaponFlightCutter(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(2);
-}
-
-TItem *TItemWeaponFlightCutter::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponFlightCutter(tl_05, item);
-    }
-    return NULL;
-}
-
-void enlarge_flight_cutter_slicer(TObjBase *object) {
-    if (object != NULL) {
-        TObjBase *slicer = object;
-        slicer->scale.x = 1.6f;
-        slicer->scale.y = 1.6f;
-        slicer->scale.z = 1.6f;
-    }
 }

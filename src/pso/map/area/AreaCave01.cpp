@@ -14,16 +14,6 @@
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/map/FloorWaveEvents.h"
 
-#pragma readonly_strings on
-
-void cleanup_cave1_area(void) {
-    refresh_render_state();
-    stop_audio_streams();
-    update_current_floor();
-    unload_current_floor_resources();
-    TLobby::clear_session_buffers();
-}
-
 s32 init_cave1_area(void) {
     load_floor_sound_bank(get_current_floor_area());
     if (TLobby::check_disconnect_conditions() != 0) {
@@ -41,4 +31,12 @@ s32 init_cave1_area(void) {
         set_story_flag_or_send_quest_flag(0x1E);
     }
     return 1;
+}
+
+void cleanup_cave1_area(void) {
+    refresh_render_state();
+    stop_audio_streams();
+    update_current_floor();
+    unload_current_floor_resources();
+    TLobby::clear_session_buffers();
 }

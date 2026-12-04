@@ -34,4 +34,3 @@ TWindowMainMenuEntry main_menu_4p_entries[] = {
 TWindowMainMenuEntry main_menu_4p_android_entries[] = {
     {0x02, 0, main_menu_4p_item2_submenu}, {0x00}, {0x19}, {0x06}, {0x07}, {0x1F},
 };
-

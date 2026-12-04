@@ -11,9 +11,64 @@
 const char *TChCrTagInformationStr::class_name = "TChCrTagInformationStr";
 s32 char_creation_tag_info_selected_index = -1;
 
-TChCrTagInformationStr *TChCrTagInformationStr::create(TObject *parent, s32 index) {
-    return new TChCrTagInformationStr(parent, index);
+TChCrTagInformationStr::TChCrTagInformationStr(TObject *parent, s32 tag_index) : TObject(parent) {
+    m_name = class_name;
+    this->tag_index = tag_index;
+    if (this->tag_index <= 2) {
+        text_group = 17;
+        first_text_entry = this->tag_index * 7;
+    } else {
+        text_group = 18;
+        first_text_entry = (this->tag_index - 3) * 7;
+    }
+    frame = 0;
+    delay = 5;
+    alpha = 0.0f;
+    state = 0;
 }
+
+TChCrTagInformationStr::~TChCrTagInformationStr() {}
+
+#pragma push
+#pragma opt_common_subs off
+
+void TChCrTagInformationStr::run_task() {
+    s32 remaining;
+    frame = frame + 1;
+    if (state != 2 && tag_index != char_creation_tag_info_selected_index) {
+        state = 2;
+    }
+    switch (state) {
+    case 0:
+        remaining = delay - 1;
+        delay = remaining;
+        if (remaining <= 0) {
+            delay = 0;
+            state = 1;
+            break;
+        }
+        break;
+    case 1:
+        alpha += 0.026666667f;
+        if (alpha > 1.0f) {
+            alpha = 1.0f;
+            break;
+        }
+        break;
+    case 2:
+        if (char_creation_tag_info_selected_index == -1) {
+            alpha += -0.13333334f;
+        } else {
+            alpha += -0.033333335f;
+        }
+        if (alpha <= 0.0f) {
+            alpha = 0.0f;
+            queue_destruction();
+        }
+        break;
+    }
+}
+#pragma pop
 
 // Seven lines of text; while fading in, each line also gets rings of faint copies that close in on it.
 void TChCrTagInformationStr::render() {
@@ -56,62 +111,6 @@ void TChCrTagInformationStr::render() {
     }
 }
 
-
-#pragma push
-#pragma opt_common_subs off
-void TChCrTagInformationStr::run_task() {
-    s32 remaining;
-    frame = frame + 1;
-    if (state != 2 && tag_index != char_creation_tag_info_selected_index) {
-        state = 2;
-    }
-    switch (state) {
-    case 0:
-        remaining = delay - 1;
-        delay = remaining;
-        if (remaining <= 0) {
-            delay = 0;
-            state = 1;
-            break;
-        }
-        break;
-    case 1:
-        alpha += 0.026666667f;
-        if (alpha > 1.0f) {
-            alpha = 1.0f;
-            break;
-        }
-        break;
-    case 2:
-        if (char_creation_tag_info_selected_index == -1) {
-            alpha += -0.13333334f;
-        } else {
-            alpha += -0.033333335f;
-        }
-        if (alpha <= 0.0f) {
-            alpha = 0.0f;
-            queue_destruction();
-        }
-        break;
-    }
-}
-#pragma pop
-
-TChCrTagInformationStr::~TChCrTagInformationStr() {}
-
-
-TChCrTagInformationStr::TChCrTagInformationStr(TObject *parent, s32 tag_index) : TObject(parent) {
-    m_name = class_name;
-    this->tag_index = tag_index;
-    if (this->tag_index <= 2) {
-        text_group = 17;
-        first_text_entry = this->tag_index * 7;
-    } else {
-        text_group = 18;
-        first_text_entry = (this->tag_index - 3) * 7;
-    }
-    frame = 0;
-    delay = 5;
-    alpha = 0.0f;
-    state = 0;
+TChCrTagInformationStr *TChCrTagInformationStr::create(TObject *parent, s32 index) {
+    return new TChCrTagInformationStr(parent, index);
 }

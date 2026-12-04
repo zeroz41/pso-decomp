@@ -9,6 +9,72 @@
 #include "pso/render/CameraCapture.h"
 #include "pso/system/RelModule.h"
 
+GXRenderModeObj *movie_framebuffer_video_mode = &GXNtsc480Int;
+
+void *movie_current_frame_buffer;
+void *movie_frame_buffer_a;
+void *movie_frame_buffer_b;
+u32 movie_frame_buffer_bytes;
+s32 movie_first_frame_unblank;
+u32 movie_flip_counter;
+u32 movie_pending_frame_addr;
+s32 movie_pending_frame_width;
+s32 movie_pending_frame_height;
+
+void flush_framebuffer(MovieState *movie, MwsfdPly *ply, MovieFrameInfo *frame) {
+    mwPlyFxSetOutBufSize_hook(ply, 640, 480);
+    mwPlyFxCnvFrmARGB8888_hook(ply, frame, get_capture_texture_pixels());
+    DCFlushRangeNoSync(get_capture_texture_pixels(), GXGetTexBufferSize(640, 480, 6, 0, 0));
+}
+
+void calc_frame_buffer_size(void *fb_a, void *fb_b) {
+    movie_frame_buffer_a = fb_a;
+    movie_frame_buffer_b = fb_b;
+    movie_frame_buffer_bytes = ((movie_framebuffer_video_mode->fbWidth + 0xF) & 0xFFF0) * movie_framebuffer_video_mode->xfbHeight * 2;
+}
+
+void wait_for_movie_retrace() {
+    VIWaitForRetrace();
+}
+
+void flush_and_reset() {
+    flush_cache();
+    wait_for_movie_retrace();
+}
+
+void set_pending_movie_frame(u32 frame_addr, s32 width, s32 height) {
+    movie_pending_frame_addr = frame_addr;
+    movie_pending_frame_width = width;
+    movie_pending_frame_height = height;
+}
+
+void flip_frame_buffer() {
+    MovieFramePlanes planes;
+    if (movie_pending_frame_addr != 0U) {
+        if (movie_flip_counter & 1) {
+            movie_current_frame_buffer = movie_frame_buffer_b;
+        } else {
+            movie_current_frame_buffer = movie_frame_buffer_a;
+        }
+        if (movie_first_frame_unblank == 1) {
+            VISetBlack(0);
+            movie_first_frame_unblank = 0;
+        }
+        lbl_805D6BF4(movie_pending_frame_addr, movie_pending_frame_width, movie_pending_frame_height, &planes);
+        pack_movie_frame(&planes);
+        VISetNextFrameBuffer(movie_current_frame_buffer);
+        movie_pending_frame_addr = 0U;
+    }
+}
+
+void flush_cache() {
+    if (VIGetNextField() == 0U) {
+        DCStoreRangeNoSync(movie_current_frame_buffer, movie_frame_buffer_bytes);
+        VIFlush();
+        movie_flip_counter += 1;
+    }
+}
+
 // Packs a planar 4:2:0 frame into the YUYV external frame buffer, centred,
 // two lines per pass, one cache touch per four words.
 void pack_movie_frame(MovieFramePlanes *frame) {
@@ -161,72 +227,4 @@ void pack_movie_frame(MovieFramePlanes *frame) {
         cb += c_pad;
         cr += c_pad;
     }
-}
-
-
-
-GXRenderModeObj *movie_framebuffer_video_mode = &GXNtsc480Int;
-
-void *movie_current_frame_buffer;
-void *movie_frame_buffer_a;
-void *movie_frame_buffer_b;
-u32 movie_frame_buffer_bytes;
-s32 movie_first_frame_unblank;
-u32 movie_flip_counter;
-u32 movie_pending_frame_addr;
-s32 movie_pending_frame_width;
-s32 movie_pending_frame_height;
-
-void flush_cache() {
-    if (VIGetNextField() == 0U) {
-        DCStoreRangeNoSync(movie_current_frame_buffer, movie_frame_buffer_bytes);
-        VIFlush();
-        movie_flip_counter += 1;
-    }
-}
-
-void flip_frame_buffer() {
-    MovieFramePlanes planes;
-    if (movie_pending_frame_addr != 0U) {
-        if (movie_flip_counter & 1) {
-            movie_current_frame_buffer = movie_frame_buffer_b;
-        } else {
-            movie_current_frame_buffer = movie_frame_buffer_a;
-        }
-        if (movie_first_frame_unblank == 1) {
-            VISetBlack(0);
-            movie_first_frame_unblank = 0;
-        }
-        lbl_805D6BF4(movie_pending_frame_addr, movie_pending_frame_width, movie_pending_frame_height, &planes);
-        pack_movie_frame(&planes);
-        VISetNextFrameBuffer(movie_current_frame_buffer);
-        movie_pending_frame_addr = 0U;
-    }
-}
-
-void set_pending_movie_frame(u32 frame_addr, s32 width, s32 height) {
-    movie_pending_frame_addr = frame_addr;
-    movie_pending_frame_width = width;
-    movie_pending_frame_height = height;
-}
-
-void flush_and_reset() {
-    flush_cache();
-    wait_for_movie_retrace();
-}
-
-void wait_for_movie_retrace() {
-    VIWaitForRetrace();
-}
-
-void calc_frame_buffer_size(void *fb_a, void *fb_b) {
-    movie_frame_buffer_a = fb_a;
-    movie_frame_buffer_b = fb_b;
-    movie_frame_buffer_bytes = ((movie_framebuffer_video_mode->fbWidth + 0xF) & 0xFFF0) * movie_framebuffer_video_mode->xfbHeight * 2;
-}
-
-void flush_framebuffer(MovieState *movie, MwsfdPly *ply, MovieFrameInfo *frame) {
-    mwPlyFxSetOutBufSize_hook(ply, 640, 480);
-    mwPlyFxCnvFrmARGB8888_hook(ply, frame, get_capture_texture_pixels());
-    DCFlushRangeNoSync(get_capture_texture_pixels(), GXGetTexBufferSize(640, 480, 6, 0, 0));
 }

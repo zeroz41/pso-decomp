@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/ui/window/TObjResultWin.h"
 #include "pso/ui/window/TWindowMessage.h"
@@ -19,7 +20,6 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "ArrayCount.h"
-#pragma defer_codegen off
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off

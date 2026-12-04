@@ -8,18 +8,19 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/window/TWindowSubComCard.h"
 #include "pso/network/TProtocol.h"
+void reset_info_board() { (info_board_state_flags) = 0; (information_board_response_buffer) = 0; }
 
+void set_info_board_text(char *text) {
+    char *board_text;
+    board_text = get_character_save_record(0xFFFFU)->info_board_text;
+    mask_profanity_words(text, get_shared_text_buffer());
+    strncpy(board_text, get_shared_text_buffer(), 171);
+    board_text[171] = 0;
+    info_board_state_flags |= 1;
+}
 
-
-
-void request_info_board(TRecvInfoBoard *buffer) {
-    if (information_board_response_buffer == NULL) {
-        information_board_response_buffer = buffer;
-        info_board_state_flags &= 0xFFFFFFFD;
-        if (TLobby::protocol_instance != NULL) {
-            TLobby::protocol_instance->send_info_board_request();
-        }
-    }
+char *TLobby::get_info_board_text() {
+    return get_character_save_record(0xFFFF)->info_board_text;
 }
 
 void flush_pending_send() {
@@ -31,15 +32,12 @@ void flush_pending_send() {
     }
 }
 
-char *TLobby::get_info_board_text() {
-    return get_character_save_record(0xFFFF)->info_board_text;
+void request_info_board(TRecvInfoBoard *buffer) {
+    if (information_board_response_buffer == NULL) {
+        information_board_response_buffer = buffer;
+        info_board_state_flags &= 0xFFFFFFFD;
+        if (TLobby::protocol_instance != NULL) {
+            TLobby::protocol_instance->send_info_board_request();
+        }
+    }
 }
-void set_info_board_text(char *text) {
-    char *board_text;
-    board_text = get_character_save_record(0xFFFFU)->info_board_text;
-    mask_profanity_words(text, get_shared_text_buffer());
-    strncpy(board_text, get_shared_text_buffer(), 171);
-    board_text[171] = 0;
-    info_board_state_flags |= 1;
-}
-void reset_info_board() { (info_board_state_flags) = 0; (information_board_response_buffer) = 0; }

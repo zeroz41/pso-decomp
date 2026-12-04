@@ -12,6 +12,16 @@
 #include <ginja/ScreenQuadDraw.h>
 #include <ginja/DebugFont.h>
 
+const char *quad_sprite_normal_class_name = "TQuadSpriteNormal";
+
+TQuadSpriteNormal::TQuadSpriteNormal(TObject *parent, ParticleDefinition *sprite_definition)
+    : TQuadSprite(parent, sprite_definition) {
+    m_name = quad_sprite_normal_class_name;
+}
+
+TQuadSpriteNormal::~TQuadSpriteNormal() {
+}
+
 void TQuadSpriteNormal::render() {
     QuadSpriteRect q;
     Vec out;
@@ -97,14 +107,4 @@ void TQuadSpriteNormal::render() {
     end_effect_render();
     quad_sprite_reset_entries();
     set_default_alpha_blend();
-}
-
-TQuadSpriteNormal::~TQuadSpriteNormal() {
-}
-
-const char *quad_sprite_normal_class_name = "TQuadSpriteNormal";
-
-TQuadSpriteNormal::TQuadSpriteNormal(TObject *parent, ParticleDefinition *sprite_definition)
-    : TQuadSprite(parent, sprite_definition) {
-    m_name = quad_sprite_normal_class_name;
 }

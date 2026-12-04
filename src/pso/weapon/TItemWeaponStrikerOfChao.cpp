@@ -13,6 +13,43 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "AngleUnits.h"
 
+TItem *TItemWeaponStrikerOfChao::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponStrikerOfChao(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponStrikerOfChao::TItemWeaponStrikerOfChao(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(1);
+    swing_angle = 0;
+    swing_rising = 1;
+}
+
+TItemWeaponStrikerOfChao::~TItemWeaponStrikerOfChao() {}
+
+void TItemWeaponStrikerOfChao::update_weapon() {
+    if (swing_rising != 0) {
+        swing_angle += ANGLE_DEGREES(5);
+        if (swing_angle >= ANGLE_DEGREES(30)) {
+            swing_angle = ANGLE_DEGREES(30);
+            swing_rising = 0;
+        }
+    } else {
+        swing_angle -= ANGLE_DEGREES(5);
+        if (swing_angle <= 0) {
+            swing_angle = ANGLE_DEGREES(30);
+            swing_rising = 1;
+        }
+    }
+}
+
+void TItemWeaponStrikerOfChao::emit_marker_effects() {
+    if (get_attack_stage() == 0) {
+        TItemEffCane::spawn(tl_05, this, 4);
+    }
+}
+
 void TItemWeaponStrikerOfChao::draw_held_model() {
     Vec pos;
 
@@ -52,42 +89,3 @@ void TItemWeaponStrikerOfChao::draw_held_model() {
         TEquippedWeaponDrawTask::restore_model_render_state();
     }
 }
-
-void TItemWeaponStrikerOfChao::emit_marker_effects() {
-    if (get_attack_stage() == 0) {
-        TItemEffCane::spawn(tl_05, this, 4);
-    }
-}
-
-void TItemWeaponStrikerOfChao::update_weapon() {
-    if (swing_rising != 0) {
-        swing_angle += ANGLE_DEGREES(5);
-        if (swing_angle >= ANGLE_DEGREES(30)) {
-            swing_angle = ANGLE_DEGREES(30);
-            swing_rising = 0;
-        }
-    } else {
-        swing_angle -= ANGLE_DEGREES(5);
-        if (swing_angle <= 0) {
-            swing_angle = ANGLE_DEGREES(30);
-            swing_rising = 1;
-        }
-    }
-}
-
-TItemWeaponStrikerOfChao::~TItemWeaponStrikerOfChao() {}
-
-TItemWeaponStrikerOfChao::TItemWeaponStrikerOfChao(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(1);
-    swing_angle = 0;
-    swing_rising = 1;
-}
-
-
-TItem *TItemWeaponStrikerOfChao::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponStrikerOfChao(tl_05, item);
-    }
-    return NULL;
-}
-

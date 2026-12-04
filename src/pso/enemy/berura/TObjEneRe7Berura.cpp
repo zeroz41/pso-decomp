@@ -58,8 +58,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-
-#pragma defer_codegen on
 extern "C" {
 player_stats *re7_berura_stat_handle_table[1];
 ActorParamBlock *re7_berura_shared_object_handles[1];
@@ -84,11 +82,7 @@ SampledMotionPoints * belra_trail_buffer;
 extern TObjMotionAction re7_berura_animation_definitions[];
 }
 
-
-
-
 extern AttackParams *re7_berura_attack_stat_handles[];
-
 
 extern const NpcAnimationBinding ene_re7_berura_attack_def;
 // The lobby table ids load_static_resources registers: base stats
@@ -97,7 +91,6 @@ extern const NpcAnimationBinding ene_re7_berura_attack_def;
 const s32 berura_base_stat_ids[1] = {14};
 const s32 berura_resist_stat_ids[1] = {14};
 const s32 berura_lobby_param_ids[1] = {14};
-
 
 EnemyMoveParams berura_init_params = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};
 
@@ -403,6 +396,7 @@ void TObjEneRe7Berura::update_body_colliders() {
 }
 
 void TObjEneRe7Berura::apply_parameters() {  }
+
 s32 TObjEneRe7Berura::acquire_target_in_view() {
     Vec v;
     s32 n;
@@ -441,6 +435,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
     }
     return 0;
 }
+
 s32 TObjEneRe7Berura::is_arm_ready() {
     return !(arm_flags[current_arm] & 2);
 }
@@ -1151,6 +1146,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
 }
 #pragma push
 #pragma opt_propagation off
+
 void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
     s32 t;
     s32 v;
@@ -1206,6 +1202,7 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
 }
 
 #pragma pop
+
 void TObjEneRe7Berura::state_patrol(s32 reason) {
     switch (reason) {
     case 4:

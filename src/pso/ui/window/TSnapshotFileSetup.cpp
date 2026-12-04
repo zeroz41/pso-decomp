@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include "pso/system/SoundEffect.h"
 #include "pso/system/save/CardFileInfo.h"
 #include "types.h"

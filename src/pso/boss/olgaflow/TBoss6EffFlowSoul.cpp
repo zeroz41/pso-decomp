@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 #include "pso/boss/olgaflow/TBoss6EffFlowSoul.h"
 #include "pso/system/vector.h"
 
@@ -19,6 +18,30 @@
 #include "pso/object/base/EntityId.h"
 
 const char *TBoss6EffFlowSoul::name = "TBoss6EffFlowSoul";
+
+TBoss6EffFlowSoul *TBoss6Type2::create_flow_soul(TObject *parent, Vec *pos, s32 player, s32 duration) {
+    return new TBoss6EffFlowSoul(parent, pos, player, duration);
+}
+
+TBoss6EffFlowSoul *TBoss6Type2::spawn_flow_soul(TObject *parent, Vec *pos, s32 duration) {
+    return new TBoss6EffFlowSoul(parent, pos, 0xFFFF, duration);
+}
+
+TBoss6EffFlowSoul::TBoss6EffFlowSoul(TObject *parent, Vec *pos, s32 player, s32 duration) : TObject(parent) {
+    m_name = TBoss6EffFlowSoul::name;
+    owner = static_cast<TBoss6Type2 *>(parent);
+    VecCopy(&position, pos);
+    this->player = player;
+    this->duration = duration;
+    if ((emitter = create_particle_emitter(&position, 549)) != NULL) {
+        emitter->set_flags(0x40);
+    }
+    age = 0;
+}
+
+TBoss6EffFlowSoul::~TBoss6EffFlowSoul() {
+    if (emitter != nullptr) TParticleCtrl::release(emitter);
+}
 
 void TBoss6EffFlowSoul::run_task() {
     Vec target;
@@ -61,28 +84,4 @@ void TBoss6EffFlowSoul::run_task() {
     if (age > duration) {
         queue_destruction();
     }
-}
-
-TBoss6EffFlowSoul::~TBoss6EffFlowSoul() {
-    if (emitter != nullptr) TParticleCtrl::release(emitter);
-}
-
-TBoss6EffFlowSoul::TBoss6EffFlowSoul(TObject *parent, Vec *pos, s32 player, s32 duration) : TObject(parent) {
-    m_name = TBoss6EffFlowSoul::name;
-    owner = static_cast<TBoss6Type2 *>(parent);
-    VecCopy(&position, pos);
-    this->player = player;
-    this->duration = duration;
-    if ((emitter = create_particle_emitter(&position, 549)) != NULL) {
-        emitter->set_flags(0x40);
-    }
-    age = 0;
-}
-
-TBoss6EffFlowSoul *TBoss6Type2::spawn_flow_soul(TObject *parent, Vec *pos, s32 duration) {
-    return new TBoss6EffFlowSoul(parent, pos, 0xFFFF, duration);
-}
-
-TBoss6EffFlowSoul *TBoss6Type2::create_flow_soul(TObject *parent, Vec *pos, s32 player, s32 duration) {
-    return new TBoss6EffFlowSoul(parent, pos, player, duration);
 }

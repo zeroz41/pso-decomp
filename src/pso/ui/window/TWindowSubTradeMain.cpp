@@ -48,9 +48,6 @@ static const NJS_POINT2 trade_list_window_pos = {326.0f, 104.0f};
 
 
 
-// Built with deferred code generation (the vtable precedes run_task's jump
-// table in .data), so the functions are written from the last one back.
-
 // Child-window flag helpers; their only callers are TWindowSubTradeMain's
 // set_child_windows_enabled and run_task, and they follow its dtor/ctor here.
 void TWindowMenuIconLine::clear_flag4() { state_flags &= ~4; }

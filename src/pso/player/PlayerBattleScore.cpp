@@ -3,13 +3,13 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/memory.h"
 
-void PlayerBattleScore::reset() {
+PlayerBattleScore::PlayerBattleScore() {
+    ctrl = NULL;
     TObjPlayer::reset_particle_ctrl(this);
-    kills.reset();
-    deaths.reset();
-    damage_taken.reset();
-    damage_given.reset();
-    meseta.reset();
+}
+
+PlayerBattleScore::~PlayerBattleScore() {
+    destroy_particle();
 }
 
 void TObjPlayer::reset_particle_ctrl(ParticleCtrlHandle *handle) {
@@ -17,11 +17,11 @@ void TObjPlayer::reset_particle_ctrl(ParticleCtrlHandle *handle) {
     handle->destroy_particle();
 }
 
-PlayerBattleScore::~PlayerBattleScore() {
-    destroy_particle();
-}
-
-PlayerBattleScore::PlayerBattleScore() {
-    ctrl = NULL;
+void PlayerBattleScore::reset() {
     TObjPlayer::reset_particle_ctrl(this);
+    kills.reset();
+    deaths.reset();
+    damage_taken.reset();
+    damage_given.reset();
+    meseta.reset();
 }

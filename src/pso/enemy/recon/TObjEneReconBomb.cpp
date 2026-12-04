@@ -31,65 +31,50 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
-
-#pragma readonly_strings on
-
 extern "C" {
 BmlResource *recon_bomb_bml_resource;
 
-// 1 once the nearest visible player within 25 stands (xz) within 1 + its first body's radius of the bomb.
-s32 TObjEneReconBomb::has_player_nearby() {
-    s32 near = 0;
-    TObjPlayer *player;
-    VecCopy(&body_center, &position);
-    u16 id = find_nearest_visible_player(this, NULL, 25.0f);
-    if (id != NO_ENTITY_ID) {
-        player = get_player_by_client_id(id);
-        if (player != 0) {
-            if (!(horizontal_distance_squared(&body_center, &player->body_center) > (1.0f + player->bodies->radius) * (1.0f + player->bodies->radius))) {
-                near = 1;
-            }
-        }
-    }
-    return near;
 }
 
-void TObjEneReconBomb::render() {
-    struct { f32 x, y, z; } sc;
-    s32 rot_a;
-    s32 rot_b;
-    f32 height;
-    NJS_OBJECT *bml_model;
-    NJS_TEXLIST *texlist;
-    if (recon_bomb_bml_resource == NULL) {
-        queue_destruction();
-        return;
-    }
-    bml_model = get_bml_model(recon_bomb_bml_resource, 2);
-    texlist = get_bml_texlist(recon_bomb_bml_resource, 2);
-    push_matrix();
-    translate_matrix(0, position.x, 2.0f + position.y, position.z);
-    rotate_matrix_zyx(0, rotation.x, rotation.y, rotation.z);
-    set_texture_list(texlist);
-    draw_chunk_object(bml_model);
-    pop_matrix();
-    push_matrix();
-    translate_matrix(0, position.x, 0.1f + ground_y, position.z);
-    direction_to_rotation_xz((u8 *)&ground_normal, &rot_a, &rot_b);
-    rotate_matrix_z(0, rot_b);
-    rotate_matrix_x(0, rot_a + ANGLE_DEGREES(90));
-    height = position.y - ground_y;
-    if (height > 40.0f) {
-        height = 40.0f;
-    } else if (height < 0.0f) {
-        height = 0.0f;
-    }
-    sc.x = sc.y = __fmadds(0.65f, 1.0f - (height / 40.0f), 0.1f);
-    sc.z = 1.0f;
-    scale_current_matrix(&sc.x);
-    draw_blob_shadow(0);
-    pop_matrix();
+extern const char *recon_bomb_name;
+
+const char *recon_bomb_name = "TObjEneReconBomb";
+
+void TObjEneReconBomb::load_resources() { recon_bomb_bml_resource = TObjEneRecobox::get_bml_resource(); }
+
+TObjEneReconBomb *TObjEneReconBomb::create(TObject *parent, TObjEneRecon *recon, const Vec *pos) {
+    return new TObjEneReconBomb(parent, recon, pos);
 }
+
+void TObjEneReconBomb::release_resources() {  }
+
+TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const Vec *pos) : TObjChara(parent) {
+    f32 s;
+    f32 c;
+
+    m_name = recon_bomb_name;
+    owner = recon;
+    owner_id = owner->get_entity_id();
+    blast_radius = owner->get_bomb_radius();
+    blast_power = owner->get_bomb_power();
+    launch_speed = owner->get_bomb_speed();
+    lifetime = owner->calc_scaled_value();
+    rotation.y = ((TObjBase *)m_up)->rotation.y;
+    VecCopy(&position, pos);
+    s = sin_table_lookup(rotation.y);
+    c = cos_table_lookup(rotation.y);
+    velocity.x = launch_speed * s;
+    velocity.y = 0.0f;
+    velocity.z = launch_speed * c;
+    age = 0;
+    state = 0;
+}
+
+TObjEneReconBomb::~TObjEneReconBomb() {
+
+}
+
+extern "C" {
 
 void TObjEneReconBomb::run_task() {
     Vec pos;
@@ -157,43 +142,58 @@ void TObjEneReconBomb::run_task() {
     }
 }
 
+
+void TObjEneReconBomb::render() {
+    struct { f32 x, y, z; } sc;
+    s32 rot_a;
+    s32 rot_b;
+    f32 height;
+    NJS_OBJECT *bml_model;
+    NJS_TEXLIST *texlist;
+    if (recon_bomb_bml_resource == NULL) {
+        queue_destruction();
+        return;
+    }
+    bml_model = get_bml_model(recon_bomb_bml_resource, 2);
+    texlist = get_bml_texlist(recon_bomb_bml_resource, 2);
+    push_matrix();
+    translate_matrix(0, position.x, 2.0f + position.y, position.z);
+    rotate_matrix_zyx(0, rotation.x, rotation.y, rotation.z);
+    set_texture_list(texlist);
+    draw_chunk_object(bml_model);
+    pop_matrix();
+    push_matrix();
+    translate_matrix(0, position.x, 0.1f + ground_y, position.z);
+    direction_to_rotation_xz((u8 *)&ground_normal, &rot_a, &rot_b);
+    rotate_matrix_z(0, rot_b);
+    rotate_matrix_x(0, rot_a + ANGLE_DEGREES(90));
+    height = position.y - ground_y;
+    if (height > 40.0f) {
+        height = 40.0f;
+    } else if (height < 0.0f) {
+        height = 0.0f;
+    }
+    sc.x = sc.y = __fmadds(0.65f, 1.0f - (height / 40.0f), 0.1f);
+    sc.z = 1.0f;
+    scale_current_matrix(&sc.x);
+    draw_blob_shadow(0);
+    pop_matrix();
 }
-TObjEneReconBomb::~TObjEneReconBomb() {
 
+// 1 once the nearest visible player within 25 stands (xz) within 1 + its first body's radius of the bomb.
+s32 TObjEneReconBomb::has_player_nearby() {
+    s32 near = 0;
+    TObjPlayer *player;
+    VecCopy(&body_center, &position);
+    u16 id = find_nearest_visible_player(this, NULL, 25.0f);
+    if (id != NO_ENTITY_ID) {
+        player = get_player_by_client_id(id);
+        if (player != 0) {
+            if (!(horizontal_distance_squared(&body_center, &player->body_center) > (1.0f + player->bodies->radius) * (1.0f + player->bodies->radius))) {
+                near = 1;
+            }
+        }
+    }
+    return near;
 }
-
-
-extern const char *recon_bomb_name;
-
-TObjEneReconBomb::TObjEneReconBomb(TObject *parent, TObjEneRecon *recon, const Vec *pos) : TObjChara(parent) {
-    f32 s;
-    f32 c;
-
-    m_name = recon_bomb_name;
-    owner = recon;
-    owner_id = owner->get_entity_id();
-    blast_radius = owner->get_bomb_radius();
-    blast_power = owner->get_bomb_power();
-    launch_speed = owner->get_bomb_speed();
-    lifetime = owner->calc_scaled_value();
-    rotation.y = ((TObjBase *)m_up)->rotation.y;
-    VecCopy(&position, pos);
-    s = sin_table_lookup(rotation.y);
-    c = cos_table_lookup(rotation.y);
-    velocity.x = launch_speed * s;
-    velocity.y = 0.0f;
-    velocity.z = launch_speed * c;
-    age = 0;
-    state = 0;
 }
-
-const char *recon_bomb_name = "TObjEneReconBomb";
-
-
-void TObjEneReconBomb::release_resources() {  }
-
-TObjEneReconBomb *TObjEneReconBomb::create(TObject *parent, TObjEneRecon *recon, const Vec *pos) {
-    return new TObjEneReconBomb(parent, recon, pos);
-}
-
-void TObjEneReconBomb::load_resources() { recon_bomb_bml_resource = TObjEneRecobox::get_bml_resource(); }

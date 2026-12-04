@@ -13,18 +13,38 @@
 
 NJS_TEXLIST *particle_texture_lists[2] = { &shared_effect_texture_list, 0 };
 
-
 extern f32 particle_sprite_atlas_uv_rects[16][4];
 extern f32 particle_full_texture_uv[1][4];
 
-void reset_emitter_table() {
+void init_particle_sprite_atlas(void) {
+    f32 (*p)[4];
+    s32 y;
+    s32 x;
     s32 i;
-    for (i = 0; i < ARRAY_COUNT(particle_definitions); i++) {
-        particle_definitions[i].texlist = NULL;
-        particle_sprites[i] = 0;
+    f32 left;
+    f32 u;
+    f32 top;
+    f32 v;
+
+    p = particle_sprite_atlas_uv_rects;
+    v = 0.0f;
+    for (y = 0; y < 4; y++) {
+        top = v;
+        u = 0.0f;
+        v += 0.25f;
+        for (x = 0; x < 4; x++) {
+            left = u;
+            u += 0.25f;
+            (*p)[0] = left;
+            (*p)[1] = top;
+            (*p)[2] = u;
+            (*p)[3] = v;
+            p++;
+        }
     }
     for (i = 0; i < ARRAY_COUNT(particle_definitions); i++) {
-        particle_definitions[i].texlist = NULL;
+        particle_definitions[i].texlist = particle_texture_lists[particle_definitions[i].texlist_index];
+        particle_sprites[i] = 0;
     }
 }
 
@@ -60,35 +80,14 @@ void create_quad_sprites() {
     } while (index < 108);
 }
 
-void init_particle_sprite_atlas(void) {
-    f32 (*p)[4];
-    s32 y;
-    s32 x;
+void reset_emitter_table() {
     s32 i;
-    f32 left;
-    f32 u;
-    f32 top;
-    f32 v;
-
-    p = particle_sprite_atlas_uv_rects;
-    v = 0.0f;
-    for (y = 0; y < 4; y++) {
-        top = v;
-        u = 0.0f;
-        v += 0.25f;
-        for (x = 0; x < 4; x++) {
-            left = u;
-            u += 0.25f;
-            (*p)[0] = left;
-            (*p)[1] = top;
-            (*p)[2] = u;
-            (*p)[3] = v;
-            p++;
-        }
+    for (i = 0; i < ARRAY_COUNT(particle_definitions); i++) {
+        particle_definitions[i].texlist = NULL;
+        particle_sprites[i] = 0;
     }
     for (i = 0; i < ARRAY_COUNT(particle_definitions); i++) {
-        particle_definitions[i].texlist = particle_texture_lists[particle_definitions[i].texlist_index];
-        particle_sprites[i] = 0;
+        particle_definitions[i].texlist = NULL;
     }
 }
 

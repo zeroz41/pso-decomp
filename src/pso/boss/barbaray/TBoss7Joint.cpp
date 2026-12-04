@@ -20,84 +20,73 @@
 #include "pso/system/byteswap.h"
 #include "pso/enemy/BattleParamTables.h"
 
-
-void G_BarbaRayBossActions_6xAA::bswap() {
-    header.bswap();
-    bswap_16((u16 *)&what);
-    bswap_16((u16 *)&action_index);
-    bswap_32(&target_client_id);
-}
-
-void G_BarbaRayBossActions_6xA9::bswap() {
-    header.bswap();
-    bswap_16((u16 *)&what);
-    bswap_16((u16 *)&action_index);
-}
-
-void G_BarbaRayBossActions_6xA9::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_BarbaRayBossActions_6xA9::init() {
-    header.subcommand = 0xA9;
-    header.size = sizeof(*this) / 4;
-}
-
-void G_BarbaRayBossActions_6xAA::send() {
-    bswap();
-    send_subcommand(this);
-}
-
-void G_BarbaRayBossActions_6xAA::init() {
-    header.subcommand = 0xAA;
-    header.size = sizeof(*this) / 4;
-}
-
-
-
-
-
-int TBoss7Joint::is_part_active() { return part_flags & 0x1; }
-
-void TBoss7Joint::init_boss_stats() {
-    part_flags = part_flags | 1;
-    reload_stats_keep_hp_tp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
-    hp = 20000;
-    hpmax = 20000;
-    new TBoss7JointBreakUp(this, &position, index);
-    play_sound_effect(0x3A312, &position, 0, 0);
-}
-
-void TBoss7Joint::enable_body_collision() {
-    if (bodies->flags & 6) {
-        TObjEneDD::enable_body_collision();
-        return;
-    }
-    TObjEneDD::disable_body_collision();
-}
-
-void TBoss7Joint::update_body_colliders() {
-    f32 y = position.y;
-    if (y < (boss7_sea_level_y - 50.0f)) {
-        bodies->flags &= ~7;
-    } else if (y >= 30.0f) {
-        bodies->flags |= 5;
-        bodies->flags &= ~2;
-    } else {
-        bodies->flags |= 3;
-        bodies->flags &= ~4;
-    }
-    transform_part_positions();
-}
-
 // The joint's one collision body (init_params copies it), then its class name.
 extern const CollisionBody boss7_joint_collision_body_desc = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003 };
 const char *TBoss7Joint::name = "TBoss7Joint";
 
-void TBoss7Joint::store_position() {
-    VecCopy(&body_center, &position);
-    VecCopy(&center, &body_center);
+EnemyMoveParams boss7_joint_params = {225.0f, 0.0f, 0x600};
+
+#pragma push
+#pragma opt_common_subs off
+void TBoss7Joint::clear_harmful_statuses() {  }
+void TBoss7Joint::apply_shock_status() {  }
+void TBoss7Joint::apply_movement_ailment(CollisionBody *) {  }
+void TBoss7Joint::apply_confusion_status() {  }
+void TBoss7Joint::apply_slow_status() {  }
+void TBoss7Joint::apply_paralysis() {  }
+void TBoss7Joint::apply_poison_status() {  }
+
+void TBoss7Joint::run_miss_reaction() {  }
+
+void TBoss7Joint::run_death_reaction() { this->actorFlags &= 0xfffff7ff; }
+void TBoss7Joint::refresh_target() {  }
+
+void TBoss7Joint::dispatch_action(u32, s32) {  }
+
+TBoss7Joint::TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, s32 index) : TObjEneDD(parent) {
+    m_name = TBoss7Joint::name;
+    init_common_from(static_cast<TObjBase *>(parent));
+    entity_id = id;
+    this->set_index = set_index;
+    source_position = position;
+    this->index = index;
+    initialize_enemy_state(73);
+    init_params();
+}
+
+s32 TBoss7Joint::init_params() {
+    init_position_vectors();
+    copy_collision_body(&collision_body, &boss7_joint_collision_body_desc);
+    set_collision_body(&collision_body);
+    transform_part_positions();
+    reset_hp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
+    hp = 20000;
+    hpmax = 20000;
+    add_altered_beast_attribute();
+    movementParameters = &boss7_joint_params;
+    referenceHp = hpmax;
+    wall_reach = 3.0f;
+    clear_intangible();
+    part_flags = 0;
+    return shell_hp = TBoss7Joint_get_shell_max_hp();
+}
+#pragma pop
+
+TBoss7Joint::~TBoss7Joint() {
+    clear_collision_bodies();
+}
+
+void TBoss7Joint::run_task() {
+    if (!check_demo_mode()) {
+        VecCopy(&position, source_position);
+        update_status_effects();
+        store_position();
+        update_body_colliders();
+        if (bodies->flags & 1) {
+            submit_default_cursor_candidate();
+            add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 1.2f);
+        }
+    }
 }
 
 void TBoss7Joint::run_hit_reaction() {
@@ -117,64 +106,73 @@ void TBoss7Joint::run_hit_reaction() {
     clear_attack_receipts();
 }
 
-void TBoss7Joint::run_task() {
-    if (!check_demo_mode()) {
-        VecCopy(&position, source_position);
-        update_status_effects();
-        store_position();
-        update_body_colliders();
-        if (bodies->flags & 1) {
-            submit_default_cursor_candidate();
-            add_radar_scaled_marker(&position, RADAR_ENEMY_COLOR, 1, 1, 1.2f);
-        }
+void TBoss7Joint::store_position() {
+    VecCopy(&body_center, &position);
+    VecCopy(&center, &body_center);
+}
+
+void TBoss7Joint::update_body_colliders() {
+    f32 y = position.y;
+    if (y < (boss7_sea_level_y - 50.0f)) {
+        bodies->flags &= ~7;
+    } else if (y >= 30.0f) {
+        bodies->flags |= 5;
+        bodies->flags &= ~2;
+    } else {
+        bodies->flags |= 3;
+        bodies->flags &= ~4;
     }
-}
-
-TBoss7Joint::~TBoss7Joint() {
-    clear_collision_bodies();
-}
-
-EnemyMoveParams boss7_joint_params = {225.0f, 0.0f, 0x600};
-
-#pragma opt_common_subs off
-s32 TBoss7Joint::init_params() {
-    init_position_vectors();
-    copy_collision_body(&collision_body, &boss7_joint_collision_body_desc);
-    set_collision_body(&collision_body);
     transform_part_positions();
-    reset_hp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
+}
+
+void TBoss7Joint::enable_body_collision() {
+    if (bodies->flags & 6) {
+        TObjEneDD::enable_body_collision();
+        return;
+    }
+    TObjEneDD::disable_body_collision();
+}
+
+void TBoss7Joint::init_boss_stats() {
+    part_flags = part_flags | 1;
+    reload_stats_keep_hp_tp(register_boss(16), dispatch_shared_handler_b(15), register_object(16));
     hp = 20000;
     hpmax = 20000;
-    add_altered_beast_attribute();
-    movementParameters = &boss7_joint_params;
-    referenceHp = hpmax;
-    wall_reach = 3.0f;
-    clear_intangible();
-    part_flags = 0;
-    return shell_hp = TBoss7Joint_get_shell_max_hp();
+    new TBoss7JointBreakUp(this, &position, index);
+    play_sound_effect(0x3A312, &position, 0, 0);
 }
 
-TBoss7Joint::TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, s32 index) : TObjEneDD(parent) {
-    m_name = TBoss7Joint::name;
-    init_common_from(static_cast<TObjBase *>(parent));
-    entity_id = id;
-    this->set_index = set_index;
-    source_position = position;
-    this->index = index;
-    initialize_enemy_state(73);
-    init_params();
+int TBoss7Joint::is_part_active() { return part_flags & 0x1; }
+
+void G_BarbaRayBossActions_6xAA::init() {
+    header.subcommand = 0xAA;
+    header.size = sizeof(*this) / 4;
 }
 
-void TBoss7Joint::dispatch_action(u32, s32) {  }
-void TBoss7Joint::refresh_target() {  }
+void G_BarbaRayBossActions_6xAA::send() {
+    bswap();
+    send_subcommand(this);
+}
 
-void TBoss7Joint::run_death_reaction() { this->actorFlags &= 0xfffff7ff; }
+void G_BarbaRayBossActions_6xA9::init() {
+    header.subcommand = 0xA9;
+    header.size = sizeof(*this) / 4;
+}
 
-void TBoss7Joint::run_miss_reaction() {  }
-void TBoss7Joint::apply_poison_status() {  }
-void TBoss7Joint::apply_paralysis() {  }
-void TBoss7Joint::apply_slow_status() {  }
-void TBoss7Joint::apply_confusion_status() {  }
-void TBoss7Joint::apply_movement_ailment(CollisionBody *) {  }
-void TBoss7Joint::apply_shock_status() {  }
-void TBoss7Joint::clear_harmful_statuses() {  }
+void G_BarbaRayBossActions_6xA9::send() {
+    bswap();
+    send_subcommand(this);
+}
+
+void G_BarbaRayBossActions_6xA9::bswap() {
+    header.bswap();
+    bswap_16((u16 *)&what);
+    bswap_16((u16 *)&action_index);
+}
+
+void G_BarbaRayBossActions_6xAA::bswap() {
+    header.bswap();
+    bswap_16((u16 *)&what);
+    bswap_16((u16 *)&action_index);
+    bswap_32(&target_client_id);
+}

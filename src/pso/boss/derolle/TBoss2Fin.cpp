@@ -23,6 +23,69 @@ const char *TBoss2Fin::name = "TBoss2Fin";
 // The pull run_task() hands to the rope update every frame.
 extern const Vec boss2_fin_gravity = { 0.0f, 0.0f, -2.0f };
 
+// The fins' two ropes (six points each), then the end marker.
+TObjEZRopeSegment TBoss2Fin::effect_table[3];
+
+f32 acosf(f32 x) {
+    return acos(x);
+}
+
+void TBoss2Fin::init_effect_table() {
+    TObjEZRopeSegment *seg = TBoss2Fin::effect_table;
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        seg->count = 6;
+        seg->step.x = 0.0f;
+        seg->step.y = 0.0f;
+        seg->step.z = -5.0f;
+        seg->body_model = boss2_derolle_resource->models[1].model;
+        seg->tip_model = boss2_derolle_resource->models[0].model;
+        seg++;
+    }
+    seg->count = -1;
+}
+
+void TBoss2Fin::release_effect_table() {}
+
+TBoss2Fin::TBoss2Fin(TObject *parent, Vec *first_anchor, Vec *second_anchor) : TObjEZRopeBase(parent) {
+    s32 i;
+    TObjEZRopeCollider *collider;
+    m_name = TBoss2Fin::name;
+    anchor_a = first_anchor;
+    anchor_b = second_anchor;
+    collider = rope_colliders;
+    for (i = 0; i < 2; i++, collider++) {
+        collider->radius = 10.0f;
+        collider->center.x = 0.0f;
+        collider->center.y = 0.0f;
+        collider->center.z = 0.0f;
+    }
+    collider->radius = -1.0f;
+    init_link_points();
+    init_ropes(TBoss2Fin::effect_table, rope_ends, rope_colliders);
+}
+
+TBoss2Fin::~TBoss2Fin() {}
+
+void TBoss2Fin::init_link_points() {
+    rope_ends[0].twist = 0;
+    VecCopy(&rope_ends[0].pos, anchor_a);
+    VecCopy(&rope_colliders[0].center, anchor_a);
+    rope_colliders[0].center.y -= 7.07f;
+    rope_colliders[0].center.z += 7.07f;
+    rope_ends[1].twist = 0;
+    VecCopy(&rope_ends[1].pos, anchor_b);
+    VecCopy(&rope_colliders[1].center, anchor_b);
+    rope_colliders[1].center.y -= 7.07f;
+    rope_colliders[1].center.z += 7.07f;
+}
+
+void TBoss2Fin::run_task() {
+    init_link_points();
+    Vec gravity = boss2_fin_gravity;
+    update_ropes(&gravity);
+}
+
 void TBoss2Fin::render() {
     TObjEZRopeSegment *seg;
     TObjEZRopeEnd *end;
@@ -69,67 +132,4 @@ void TBoss2Fin::render() {
         }
     }
     current_scene_light->debug_scene_light_hook();
-}
-
-void TBoss2Fin::run_task() {
-    init_link_points();
-    Vec gravity = boss2_fin_gravity;
-    update_ropes(&gravity);
-}
-
-void TBoss2Fin::init_link_points() {
-    rope_ends[0].twist = 0;
-    VecCopy(&rope_ends[0].pos, anchor_a);
-    VecCopy(&rope_colliders[0].center, anchor_a);
-    rope_colliders[0].center.y -= 7.07f;
-    rope_colliders[0].center.z += 7.07f;
-    rope_ends[1].twist = 0;
-    VecCopy(&rope_ends[1].pos, anchor_b);
-    VecCopy(&rope_colliders[1].center, anchor_b);
-    rope_colliders[1].center.y -= 7.07f;
-    rope_colliders[1].center.z += 7.07f;
-}
-
-TBoss2Fin::~TBoss2Fin() {}
-
-// The fins' two ropes (six points each), then the end marker.
-TObjEZRopeSegment TBoss2Fin::effect_table[3];
-
-TBoss2Fin::TBoss2Fin(TObject *parent, Vec *first_anchor, Vec *second_anchor) : TObjEZRopeBase(parent) {
-    s32 i;
-    TObjEZRopeCollider *collider;
-    m_name = TBoss2Fin::name;
-    anchor_a = first_anchor;
-    anchor_b = second_anchor;
-    collider = rope_colliders;
-    for (i = 0; i < 2; i++, collider++) {
-        collider->radius = 10.0f;
-        collider->center.x = 0.0f;
-        collider->center.y = 0.0f;
-        collider->center.z = 0.0f;
-    }
-    collider->radius = -1.0f;
-    init_link_points();
-    init_ropes(TBoss2Fin::effect_table, rope_ends, rope_colliders);
-}
-
-void TBoss2Fin::release_effect_table() {}
-
-void TBoss2Fin::init_effect_table() {
-    TObjEZRopeSegment *seg = TBoss2Fin::effect_table;
-    s32 i;
-    for (i = 0; i < 2; i++) {
-        seg->count = 6;
-        seg->step.x = 0.0f;
-        seg->step.y = 0.0f;
-        seg->step.z = -5.0f;
-        seg->body_model = boss2_derolle_resource->models[1].model;
-        seg->tip_model = boss2_derolle_resource->models[0].model;
-        seg++;
-    }
-    seg->count = -1;
-}
-
-f32 acosf(f32 x) {
-    return acos(x);
 }

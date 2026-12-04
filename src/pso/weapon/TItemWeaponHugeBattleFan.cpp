@@ -6,20 +6,18 @@
 #include <ginja/MatrixStack.h>
 #include "pso/system/task/TMainTask.h"
 
-
-void belra_cannon_return_timer(TItemWeaponBelraCannon *weapon) {
-    if (weapon != NULL) {
-        weapon->shot_ready = 1;
+TItem *TItemWeaponHugeBattleFan::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponHugeBattleFan(tl_05, item);
     }
+    return NULL;
 }
 
-void TItemWeaponHugeBattleFan::transform_model_node() {
-    if (get_model_node_counter() == 1) {
-        scale_current_matrix(&scale.x);
-    }
+TItemWeaponHugeBattleFan::TItemWeaponHugeBattleFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    scale.x = scale.y = scale.z = 1.0f;
 }
 
-void TItemWeaponHugeBattleFan::emit_marker_effects() { scale.y = 0.1f; }
+TItemWeaponHugeBattleFan::~TItemWeaponHugeBattleFan() {}
 
 void TItemWeaponHugeBattleFan::update_weapon() {
     f32 y;
@@ -33,15 +31,16 @@ void TItemWeaponHugeBattleFan::update_weapon() {
     }
 }
 
-TItemWeaponHugeBattleFan::~TItemWeaponHugeBattleFan() {}
+void TItemWeaponHugeBattleFan::emit_marker_effects() { scale.y = 0.1f; }
 
-TItemWeaponHugeBattleFan::TItemWeaponHugeBattleFan(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    scale.x = scale.y = scale.z = 1.0f;
+void TItemWeaponHugeBattleFan::transform_model_node() {
+    if (get_model_node_counter() == 1) {
+        scale_current_matrix(&scale.x);
+    }
 }
 
-TItem *TItemWeaponHugeBattleFan::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponHugeBattleFan(tl_05, item);
+void belra_cannon_return_timer(TItemWeaponBelraCannon *weapon) {
+    if (weapon != NULL) {
+        weapon->shot_ready = 1;
     }
-    return NULL;
 }

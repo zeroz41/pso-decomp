@@ -21,7 +21,6 @@
 
 const char *mine_icon04_name = "TOMineIcon04";
 
-// -inline deferred: functions are written last-to-first.
 #pragma fp_contract on
 TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(parent) {
     m_name = mine_icon04_name;

@@ -44,12 +44,81 @@ s32 gogo_ball_team_scores[2];
 GoGoBallConfig gogo_ball_configuration;
 GoGoBallSyncState gogo_ball_sync_state;
 
-s32 is_signboard_texture_buffer_missing(void) {
-    if (sin_board_texture_buffer == 0) {
-        return 1;
-    }
-    return 0;
+void *TObjSinBoard::create(ObjectSetData *set_data) {
+    return new TObjSinBoard(tl_05, set_data);
 }
+
+TObjSinBoard::TObjSinBoard(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    m_name = sin_board_class_name;
+    apply_object_set_data(set_data);
+}
+
+TObjSinBoard::~TObjSinBoard() {}
+
+void TObjSinBoard::run_task() {}
+
+void TObjSinBoard::render() {
+    if (TMainTask::get_render_pass() != 1 && sin_board_texture_buffer != 0) {
+        Vec positions[4] = {
+            -10.0f, -10.0f, 0.0f, 10.0f, -10.0f, 0.0f, 10.0f, 10.0f, 0.0f, -10.0f, 10.0f, 0.0f,
+        };
+        u32 colors[4] = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF};
+        NJS_POINT3COL fan;
+        NJS_TEX uvs[4];
+        uvs[0].u = 0;
+        uvs[0].v = 0;
+        uvs[1].u = 0;
+        uvs[1].v = 0xFF;
+        uvs[2].u = 0xFF;
+        uvs[2].v = 0xFF;
+        uvs[3].u = 0xFF;
+        uvs[3].v = 0;
+        fan.p = positions;
+        fan.col = colors;
+        fan.tex = uvs;
+        fan.num = 4;
+        set_default_alpha_blend();
+        set_texture_list(&signboard_texture_list);
+        set_texture_num(0);
+        begin_effect_render();
+        push_matrix();
+        translate_matrix(0, position.x, position.y, position.z);
+        rotate_matrix_z(0, rotation.z);
+        rotate_matrix_x(0, rotation.x);
+        rotate_matrix_y(0, rotation.y);
+        scale_matrix(0, scale.x, scale.y, scale.z);
+        draw_tri_fan_3d(&fan, 4, 0xE);
+        pop_matrix();
+        end_effect_render();
+    }
+}
+
+void load_sin_board_image(const void *image, u32 size) {
+    void *buffer = alloc(size);
+    sin_board_texture_buffer = buffer;
+    if (buffer != NULL) {
+        move_data(buffer, image, size);
+        signboard_texture_list.textures = &sin_board_texture_name;
+        signboard_texture_list.nbTexture = 1;
+        set_render_rect(&sin_board_texture_surface, sin_board_texture_buffer, 0, 0, 0);
+        set_texture_name(&sin_board_texture_name, &sin_board_texture_surface, 0, 0x40000000);
+        load_texture_if_valid(&signboard_texture_list);
+    }
+}
+
+void clear_signboard_texture_buffer_pointer(void) { sin_board_texture_buffer = 0; }
+
+void free_global_buffer() {
+    if (sin_board_texture_buffer != 0) {
+        safe_free(sin_board_texture_buffer);
+        sin_board_texture_buffer = 0;
+        if (signboard_texture_list.textures->texture != NULL) {
+            release_texture_list(&signboard_texture_list);
+        }
+    }
+}
+
+void load_midi_stub(void) {}
 
 void load_memcard_file(void) {
     CardFileInfo stat;
@@ -96,80 +165,11 @@ void load_memcard_file(void) {
     safe_free(buf);
 }
 
-void load_midi_stub(void) {}
-
-void free_global_buffer() {
-    if (sin_board_texture_buffer != 0) {
-        safe_free(sin_board_texture_buffer);
-        sin_board_texture_buffer = 0;
-        if (signboard_texture_list.textures->texture != NULL) {
-            release_texture_list(&signboard_texture_list);
-        }
+s32 is_signboard_texture_buffer_missing(void) {
+    if (sin_board_texture_buffer == 0) {
+        return 1;
     }
+    return 0;
 }
-
-void clear_signboard_texture_buffer_pointer(void) { sin_board_texture_buffer = 0; }
-
-void load_sin_board_image(const void *image, u32 size) {
-    void *buffer = alloc(size);
-    sin_board_texture_buffer = buffer;
-    if (buffer != NULL) {
-        move_data(buffer, image, size);
-        signboard_texture_list.textures = &sin_board_texture_name;
-        signboard_texture_list.nbTexture = 1;
-        set_render_rect(&sin_board_texture_surface, sin_board_texture_buffer, 0, 0, 0);
-        set_texture_name(&sin_board_texture_name, &sin_board_texture_surface, 0, 0x40000000);
-        load_texture_if_valid(&signboard_texture_list);
-    }
-}
-
-void TObjSinBoard::render() {
-    if (TMainTask::get_render_pass() != 1 && sin_board_texture_buffer != 0) {
-        Vec positions[4] = {
-            -10.0f, -10.0f, 0.0f, 10.0f, -10.0f, 0.0f, 10.0f, 10.0f, 0.0f, -10.0f, 10.0f, 0.0f,
-        };
-        u32 colors[4] = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF};
-        NJS_POINT3COL fan;
-        NJS_TEX uvs[4];
-        uvs[0].u = 0;
-        uvs[0].v = 0;
-        uvs[1].u = 0;
-        uvs[1].v = 0xFF;
-        uvs[2].u = 0xFF;
-        uvs[2].v = 0xFF;
-        uvs[3].u = 0xFF;
-        uvs[3].v = 0;
-        fan.p = positions;
-        fan.col = colors;
-        fan.tex = uvs;
-        fan.num = 4;
-        set_default_alpha_blend();
-        set_texture_list(&signboard_texture_list);
-        set_texture_num(0);
-        begin_effect_render();
-        push_matrix();
-        translate_matrix(0, position.x, position.y, position.z);
-        rotate_matrix_z(0, rotation.z);
-        rotate_matrix_x(0, rotation.x);
-        rotate_matrix_y(0, rotation.y);
-        scale_matrix(0, scale.x, scale.y, scale.z);
-        draw_tri_fan_3d(&fan, 4, 0xE);
-        pop_matrix();
-        end_effect_render();
-    }
-}
-
-void TObjSinBoard::run_task() {}
 
 const char *memcard_file_099_name = "PSO______099";
-
-TObjSinBoard::~TObjSinBoard() {}
-
-TObjSinBoard::TObjSinBoard(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    m_name = sin_board_class_name;
-    apply_object_set_data(set_data);
-}
-
-void *TObjSinBoard::create(ObjectSetData *set_data) {
-    return new TObjSinBoard(tl_05, set_data);
-}

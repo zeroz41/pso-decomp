@@ -1,5 +1,3 @@
-#pragma readonly_strings on
-
 #include "types.h"
 #include "pso/item/armor/TItemProArmor.h"
 #include "pso/item/armor/TItemProArmorParticle.h"
@@ -22,9 +20,7 @@
 
 const char *item_pro_armor_class_name = "TItemProArmor";
 
-// The functions below run from the last one in the object back to the first
-// (deferred code generation, see configure.py). The four timer event
-// constructors at the end are this object's copies of the ones on_equip
+// The four timer event constructors, last in this unit's code, are this object's copies of the ones on_equip
 // calls (TItemProShield and TItemProUnit call two of them too).
 
 TItemTimerEventHpRegen::TItemTimerEventHpRegen(TItemHeapObject *parent, u16 client, s32 period) : TItemTimerEvent(parent, client, period) {}

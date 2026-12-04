@@ -22,9 +22,6 @@
 #include "pso/render/NinjaUtil.h"
 #include "ArrayCount.h"
 
-
-#pragma readonly_strings on
-
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
@@ -101,40 +98,97 @@ CollisionBody labo_design_entry_table[6] = {
     { { 0.0f, 20.0f, 0.0f }, 5.0f, 20.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
     { { 0.0f, 20.0f, 0.0f }, 10.0f, 40.0f, 1, 0x10003, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
-
-void *TObjLaboDesignBase::create_state5(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 5);
-}
 const char *TObjLaboDesignBase::class_name = "TObjLaboDesignBase";
-void *TObjLaboDesignBase::create_state4(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 4);
-}
 
-void *TObjLaboDesignBase::create_state3(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 3);
-}
+typedef void (TObjLaboDesignBase::*RenderAction)();
 
-void *TObjLaboDesignBase::create_state2(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 2);
-}
-
-void *TObjLaboDesignBase::create_state1(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 1);
-}
-
-void *TObjLaboDesignBase::create(ObjectSetData *set_data) {
-    return new TObjLaboDesignBase(tl_05, set_data, 0);
-}
-
-s32 TObjLaboDesignBase::update_object_view_visibility(f32 near_dist, f32 far_dist) {
-    if (TMainTask::get_render_pass() == 1) {
-        return visibility;
+void load_labo_design_object_table(void) {
+    s32 i;
+    LaboDesignObjectEntry *e;
+    BmlResource *resource;
+    for (i = 0; i < ARRAY_COUNT(labo_design_object_table); i++) {
+        labo_design_object_table[i] = NULL;
     }
-    if (xz_distance_squared(&this->position, &camera_ctrl_instance->pos) < (far_dist * far_dist)) {
-        visibility = 1;
-        return visibility;
+    e = labo_design_object_descriptors;
+    if (e != NULL) {
+        while (e->id != -1) {
+            resource = new BmlResource(5, e->descriptor, 0, 0, NULL);
+            labo_design_object_table[e->id] = resource;
+            e++;
+        }
     }
-    return TObjBase::update_object_view_visibility(near_dist, far_dist);
+}
+
+void free_object_table(void) {
+    s32 i;
+    for (i = ARRAY_COUNT(labo_design_object_table) - 1; i >= 0; i--) {
+        if (labo_design_object_table[i] != 0) {
+            delete labo_design_object_table[i];
+            labo_design_object_table[i] = NULL;
+        }
+    }
+}
+
+BmlResource *get_labo_design_object(int design) { return labo_design_object_table[design]; }
+
+CollisionBody *get_labo_design_entry(int design) { return &labo_design_entry_table[design]; }
+
+TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data, s32 state) : TObjCollidable(parent) {
+    s32 design;
+    m_name = class_name;
+    apply_object_set_data(set_data);
+    this->state = state;
+    model_resource = get_labo_design_object(this->state);
+    init_collision_body_parts(this, get_labo_design_entry(this->state), 1);
+    register_object_by_id();
+    view_depth = 400.0f;
+    view_radius = 50.0f;
+    map_csn = NULL;
+    design = this->state;
+    if ((design == 3) || (design == 4)) {
+        ObjectSetData wall_set = *set_data;
+        wall_set.scale.x = 40.0f;
+        wall_set.scale.y = 20.0f;
+        wall_set.scale.z = 10.0f;
+        map_csn = TObjMapCsn::create(&wall_set);
+    }
+}
+
+TObjLaboDesignBase::~TObjLaboDesignBase() {
+    if (map_csn != NULL) {
+        map_csn->queue_destruction();
+        map_csn = 0;
+    }
+    unregister_object_by_id();
+    free_collision_body_parts(this);
+}
+
+void TObjLaboDesignBase::run_task() {}
+
+void TObjLaboDesignBase::render() {
+    static RenderAction tbl[8] = {
+        &TObjLaboDesignBase::render_model,
+        &TObjLaboDesignBase::render_model,
+        &TObjLaboDesignBase::render_model,
+        &TObjLaboDesignBase::render_model,
+        &TObjLaboDesignBase::render_model,
+        &TObjLaboDesignBase::render_model,
+        &TObjLaboDesignBase::render_model,
+        &TObjLaboDesignBase::render_model,
+    };
+    if (update_object_view_visibility(view_depth, view_radius) == 1) {
+        (this->*(tbl[state]))();
+    }
+}
+
+void TObjLaboDesignBase::render_model() {
+    set_texture_list(get_bml_texlist(model_resource, 0));
+    push_matrix();
+    post_translate_matrix(&position.x);
+    rotate_matrix_y(0, rotation.y);
+    draw_node_tree(get_bml_model(model_resource, 0));
+    pop_matrix();
+    end_effect_render();
 }
 
 void TObjLaboDesignBase::draw_node_tree(NJS_OBJECT *node) {
@@ -171,97 +225,39 @@ void TObjLaboDesignBase::draw_node_tree(NJS_OBJECT *node) {
     } while (node != NULL);
 }
 
-void TObjLaboDesignBase::render_model() {
-    set_texture_list(get_bml_texlist(model_resource, 0));
-    push_matrix();
-    post_translate_matrix(&position.x);
-    rotate_matrix_y(0, rotation.y);
-    draw_node_tree(get_bml_model(model_resource, 0));
-    pop_matrix();
-    end_effect_render();
+s32 TObjLaboDesignBase::update_object_view_visibility(f32 near_dist, f32 far_dist) {
+    if (TMainTask::get_render_pass() == 1) {
+        return visibility;
+    }
+    if (xz_distance_squared(&this->position, &camera_ctrl_instance->pos) < (far_dist * far_dist)) {
+        visibility = 1;
+        return visibility;
+    }
+    return TObjBase::update_object_view_visibility(near_dist, far_dist);
 }
 
-typedef void (TObjLaboDesignBase::*RenderAction)();
-
-void TObjLaboDesignBase::render() {
-    static RenderAction tbl[8] = {
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-        &TObjLaboDesignBase::render_model,
-    };
-    if (update_object_view_visibility(view_depth, view_radius) == 1) {
-        (this->*(tbl[state]))();
-    }
+void *TObjLaboDesignBase::create(ObjectSetData *set_data) {
+    return new TObjLaboDesignBase(tl_05, set_data, 0);
 }
 
-void TObjLaboDesignBase::run_task() {}
-
-TObjLaboDesignBase::~TObjLaboDesignBase() {
-    if (map_csn != NULL) {
-        map_csn->queue_destruction();
-        map_csn = 0;
-    }
-    unregister_object_by_id();
-    free_collision_body_parts(this);
+void *TObjLaboDesignBase::create_state1(ObjectSetData *set_data) {
+    return new TObjLaboDesignBase(tl_05, set_data, 1);
 }
 
-TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data, s32 state) : TObjCollidable(parent) {
-    s32 design;
-    m_name = class_name;
-    apply_object_set_data(set_data);
-    this->state = state;
-    model_resource = get_labo_design_object(this->state);
-    init_collision_body_parts(this, get_labo_design_entry(this->state), 1);
-    register_object_by_id();
-    view_depth = 400.0f;
-    view_radius = 50.0f;
-    map_csn = NULL;
-    design = this->state;
-    if ((design == 3) || (design == 4)) {
-        ObjectSetData wall_set = *set_data;
-        wall_set.scale.x = 40.0f;
-        wall_set.scale.y = 20.0f;
-        wall_set.scale.z = 10.0f;
-        map_csn = TObjMapCsn::create(&wall_set);
-    }
+void *TObjLaboDesignBase::create_state2(ObjectSetData *set_data) {
+    return new TObjLaboDesignBase(tl_05, set_data, 2);
 }
 
-CollisionBody *get_labo_design_entry(int design) { return &labo_design_entry_table[design]; }
-
-
-BmlResource *get_labo_design_object(int design) { return labo_design_object_table[design]; }
-
-void free_object_table(void) {
-    s32 i;
-    for (i = ARRAY_COUNT(labo_design_object_table) - 1; i >= 0; i--) {
-        if (labo_design_object_table[i] != 0) {
-            delete labo_design_object_table[i];
-            labo_design_object_table[i] = NULL;
-        }
-    }
+void *TObjLaboDesignBase::create_state3(ObjectSetData *set_data) {
+    return new TObjLaboDesignBase(tl_05, set_data, 3);
 }
 
-void load_labo_design_object_table(void) {
-    s32 i;
-    LaboDesignObjectEntry *e;
-    BmlResource *resource;
-    for (i = 0; i < ARRAY_COUNT(labo_design_object_table); i++) {
-        labo_design_object_table[i] = NULL;
-    }
-    e = labo_design_object_descriptors;
-    if (e != NULL) {
-        while (e->id != -1) {
-            resource = new BmlResource(5, e->descriptor, 0, 0, NULL);
-            labo_design_object_table[e->id] = resource;
-            e++;
-        }
-    }
+void *TObjLaboDesignBase::create_state4(ObjectSetData *set_data) {
+    return new TObjLaboDesignBase(tl_05, set_data, 4);
 }
 
+void *TObjLaboDesignBase::create_state5(ObjectSetData *set_data) {
+    return new TObjLaboDesignBase(tl_05, set_data, 5);
+}
 
 BmlResource *labo_design_object_table[6];

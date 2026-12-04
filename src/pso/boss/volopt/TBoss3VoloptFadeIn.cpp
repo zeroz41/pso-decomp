@@ -1,8 +1,6 @@
 #include "pso/boss/volopt/TBoss3VoloptFadeIn.h"
 #include "pso/system/task/TMainTask.h"
 
-// Deferred code generation emits the functions in reverse order.
-
 s32 volopt_fade_out_done;
 s32 volopt_fade_in_done;
 

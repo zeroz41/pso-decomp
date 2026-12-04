@@ -11,29 +11,13 @@
 #include "pso/system/vector.h"
 #include "pso/object/base/EntityId.h"
 
-TBoss7LaserImpact::TBoss7LaserImpact(TObject *parent, const Vec *origin) : TObject(parent) {
-    hit_body.offset.x = 0.0f;
-    hit_body.offset.y = 0.0f;
-    hit_body.offset.z = 0.0f;
-    hit_body.radius = 0.0f;
-    hit_body.half_width = 0.0f;
-    hit_body.shape = 0;
-    hit_body.flags = 0x11F07;
-    hit_body.center.x = 0.0f;
-    hit_body.center.y = 0.0f;
-    hit_body.center.z = 0.0f;
-    hit_body.defense = 0.0f;
-    hit_set.colliders = &hit_body;
-    hit_set.count = 1;
-    VecCopy(&hit_set.position, origin);
-    spawn_particle_effect(&hit_set.position, 529);
-    create_timed_particle_emitter(&hit_set.position, 531, 0, 30);
+void PhotonChairSeat::reset() {
+    animation = get_no_action();
+    owner_id = NO_ENTITY_ID;
+    delay_6xB0 = delay_6xAF = pad_4 = 0;
 }
 
-void TBoss7LaserImpact::destroy_instance() {  }
-void load_static_resource() {  }
-void PhotonChairSeat::update() {}
-
+PhotonChairSeat::~PhotonChairSeat() {}
 
 int PhotonChairSeat::create_chair() {
     TPlyPhotonChair *chair;
@@ -51,11 +35,26 @@ int PhotonChairSeat::create_chair() {
     }
     return 1;
 }
+void PhotonChairSeat::update() {}
+void load_static_resource() {  }
 
-PhotonChairSeat::~PhotonChairSeat() {}
+void TBoss7LaserImpact::destroy_instance() {  }
 
-void PhotonChairSeat::reset() {
-    animation = get_no_action();
-    owner_id = NO_ENTITY_ID;
-    delay_6xB0 = delay_6xAF = pad_4 = 0;
+TBoss7LaserImpact::TBoss7LaserImpact(TObject *parent, const Vec *origin) : TObject(parent) {
+    hit_body.offset.x = 0.0f;
+    hit_body.offset.y = 0.0f;
+    hit_body.offset.z = 0.0f;
+    hit_body.radius = 0.0f;
+    hit_body.half_width = 0.0f;
+    hit_body.shape = 0;
+    hit_body.flags = 0x11F07;
+    hit_body.center.x = 0.0f;
+    hit_body.center.y = 0.0f;
+    hit_body.center.z = 0.0f;
+    hit_body.defense = 0.0f;
+    hit_set.colliders = &hit_body;
+    hit_set.count = 1;
+    VecCopy(&hit_set.position, origin);
+    spawn_particle_effect(&hit_set.position, 529);
+    create_timed_particle_emitter(&hit_set.position, 531, 0, 30);
 }

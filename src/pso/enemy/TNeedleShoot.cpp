@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "types.h"
 #include "pso/system/vector.h"
 
@@ -20,7 +21,6 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-#pragma readonly_strings on
 
 const char *TNeedleShoot::class_name = "TNeedleShoot";
 

@@ -36,8 +36,6 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 
-#pragma defer_codegen on
-
 BmlResource *live_monitor_shared_resource;
 s32 TObjLiveCameraCtrl::next_slot;
 TObjLiveCameraCtrl *TObjLiveCameraCtrl::instances[1];
@@ -61,7 +59,6 @@ const char *live_monitor_small_name = "TObjLiveMonitorSmall";
 }
 // The id each camera slot passes to its TLiveCameraView.
 const s32 live_camera_view_ids[2] = { 0xF44E8, 0xF44E9 };
-
 
 void reset_live_camera_ctrl_globals(void) {
     TObjLiveCameraCtrl::next_slot = 0;
@@ -120,6 +117,7 @@ TObjLiveCameraCtrl::~TObjLiveCameraCtrl() {
     instances[slot] = NULL;
     if (view != NULL) view->queue_destruction();
 }
+
 void TObjLiveCameraCtrl::run_task() {
     update_toggle_state();
     update_live_camera();
@@ -128,7 +126,6 @@ void TObjLiveCameraCtrl::run_task() {
         view->set_view(&eye, &target);
     }
 }
-
 
 void TObjLiveCameraCtrl::update_toggle_state() {
     if (slot >= get_boss8_live_monitor_count()) {
@@ -145,6 +142,7 @@ void TObjLiveCameraCtrl::update_toggle_state() {
         enabled = 1;
     }
 }
+
 
 void TObjLiveCameraCtrl::update_live_camera() {
     TBoss8Dragon *boss;
@@ -197,6 +195,7 @@ void TObjLiveCameraCtrl::update_live_camera() {
         break;
     }
 }
+
 
 void TObjLiveCameraCtrl::choose_next_camera_shot() {
     f32 r;
@@ -319,7 +318,6 @@ TObjLiveMonitor::TObjLiveMonitor(TObject *parent) : TObject(parent) {
 }
 
 TObjLiveMonitor::~TObjLiveMonitor() {}
-
 
 void TObjLiveMonitor::run_task() { choose_next_screen(); }
 

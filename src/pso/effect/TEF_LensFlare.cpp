@@ -42,26 +42,22 @@ LensFlareElement lens_flare_reflected_element_descriptors[10] = {
     {2, 0.0f, 4.0f, 2.0f, 0.4f, -10.9f},
 };
 
-int TEF_LensFlare::is_player_out_of_range(f32 range_sq) {
-    TObjPlayer *player = get_player_by_client_id(local_client_id);
-    if (player == NULL) {
-        return 0;
-    }
-    return (u32) __cntlzw(horizontal_distance_squared(&player->position, &position) < range_sq) >> 5;
+void TEF_PvrWave::run_task() {
+    wave->update_texture_wave_image();
 }
-void *TEF_LensFlare::create(ObjectSetData *set_data) {
-    if (is_split_screen()) {
-        return NULL;
-    }
-    return new TEF_LensFlare(tl_05, set_data);
-}
+void TEF_PvrWave::render() {  }
 
-TEF_LensFlare::~TEF_LensFlare() {
+void TEF_LensFlare::run_task() {  }
 
+TEF_LensFlare::TEF_LensFlare(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    m_name = class_name;
+    apply_object_set_data(set_data);
+    elements = lens_flare_reflected_element_descriptors;
 }
 
 #pragma push
 #pragma opt_propagation off
+
 void TEF_LensFlare::render() {
     Vec *sprite_pos;
     if (TMainTask::get_render_pass() != 0 && camera_ctrl_instance != NULL) {
@@ -253,17 +249,21 @@ void TEF_LensFlare::render() {
 }
 #pragma pop
 
+TEF_LensFlare::~TEF_LensFlare() {
 
-TEF_LensFlare::TEF_LensFlare(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    m_name = class_name;
-    apply_object_set_data(set_data);
-    elements = lens_flare_reflected_element_descriptors;
 }
 
-void TEF_LensFlare::run_task() {  }
-void TEF_PvrWave::render() {  }
-
-void TEF_PvrWave::run_task() {
-    wave->update_texture_wave_image();
+void *TEF_LensFlare::create(ObjectSetData *set_data) {
+    if (is_split_screen()) {
+        return NULL;
+    }
+    return new TEF_LensFlare(tl_05, set_data);
 }
 
+int TEF_LensFlare::is_player_out_of_range(f32 range_sq) {
+    TObjPlayer *player = get_player_by_client_id(local_client_id);
+    if (player == NULL) {
+        return 0;
+    }
+    return (u32) __cntlzw(horizontal_distance_squared(&player->position, &position) < range_sq) >> 5;
+}

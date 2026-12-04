@@ -23,11 +23,6 @@
 #include <dolphin/base/PPCArch.h>
 #include "pso/player/LocalClientId.h"
 
-// Written from its last function back: the unit is built -inline off,deferred
-// (configure.py), which emits the functions in reverse and puts the vtable
-// ahead of the switch tables as in the original.
-
-#pragma readonly_strings on
 
 
 // One model per lobby theme; the themes with a motion have it in the motion

@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #define GUILDCARDRECORD_CPP
 #include "pso/network/protocol/packet_classes.h"
 #include "pso/ui/window/TWindowSubComCard.h"

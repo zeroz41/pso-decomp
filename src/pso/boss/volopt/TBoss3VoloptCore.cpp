@@ -37,7 +37,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 
-#pragma readonly_strings on
 static const char *TBoss3VoloptCore_name = "TBoss3VoloptCore";
 static player_stats *core_combat_stats_a;
 static AttackParams *core_combat_stats_b;

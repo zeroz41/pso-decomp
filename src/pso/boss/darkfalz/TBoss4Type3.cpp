@@ -29,7 +29,6 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include <ginja/TextureState.h>
 
-
 #include "pso/system/task/TObject.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include <ginja/MatrixStack.h>
@@ -96,8 +95,6 @@ typedef TBoss4Type3Handler Type3Handler;
 #include <ginja/DebugFont.h>
 #include "pso/enemy/BattleParamTables.h"
 #include "fused.h"
-
-#pragma defer_codegen on
 
 TBoss4Type3State boss4_type3_states[17] = {
     { boss4_type3_state_name_appear, 0x0, &TBoss4Type3::enter_appear, &TBoss4Type3::advance_appear, &TBoss4Type3::update_appear },
@@ -324,6 +321,7 @@ void TBoss4Type3::run_death_reaction() {
     }
 }
 
+
 void TBoss4Type3::run_task() {
     Vec v[2];
     Type3Handler fn;
@@ -438,6 +436,7 @@ void TBoss4Type3::draw() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss4Type3::update_phase_timer() {
     f32 frame;
     anim_looped = 0;
@@ -482,6 +481,7 @@ void TBoss4Type3::set_anim_state(s32 index) {
 
 #pragma push
 #pragma opt_propagation off
+
 void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
     f32 c;
     s32 i;
@@ -523,7 +523,6 @@ void TBoss4Type3::draw_model_set(const s32 *tbl, f32 weight) {
     }
 }
 #pragma pop
-
 
 void ModelFadeEntry::copy_pair(ModelFadeEntry *from) {
     p = from->p;
@@ -613,6 +612,7 @@ void TBoss4Type3::release_state_effects() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TBoss4Type3::update_scale_sound() {
     f32 prev;
     s32 s;
@@ -701,6 +701,7 @@ void TBoss4Type3::apply_packed_state(u32 packed) {
     }
     set_action_from_table(action);
 }
+
 
 void TBoss4Type3::interp_position_between_nodes() {
     Vec pts[2];
@@ -911,6 +912,7 @@ void TBoss4Type3::update_target_effect_timer() {
 
 #pragma push
 #pragma pool_data off
+
 void TBoss4Type3::request_follow_camera_default_offsets() {
     if (camera_mode == 1) {
         Vec target = {0.0f, 3.0f, 32.0f};
@@ -1232,6 +1234,7 @@ void TBoss4Type3::advance_dark_magic() {
 #pragma push
 #pragma opt_loop_invariants off
 #pragma fp_contract on
+
 void TBoss4Type3::update_dark_magic() {
     TObjPlayer *player;
     Vec *target;

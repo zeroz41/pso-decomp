@@ -22,6 +22,55 @@
 #include "pso/player/PlayerAttackController.h"
 #include "AngleUnits.h"
 
+s16 PlayerAttackController::get_hit_count() { return hit_count; }
+
+TItem *TItemWeaponDoubleCannon::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponDoubleCannon(tl_05, item);
+    }
+    return NULL;
+}
+
+TItemWeaponDoubleCannon::TItemWeaponDoubleCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    set_weapon_flags(0x100022);
+    shot_speed = 10.0f;
+    rotation_z = 0;
+}
+
+TItemWeaponDoubleCannon::~TItemWeaponDoubleCannon() {
+
+}
+
+void TItemWeaponDoubleCannon::update_weapon() {
+    rotation_z += ANGLE_DEGREES(15);
+}
+
+void TItemWeaponDoubleCannon::transform_model_node() {
+    s32 player_list;
+
+    player_list = get_model_node_counter();
+    switch (player_list) {
+    case 1:
+        TItem::begin_effect_render();
+        rotate_matrix_z(NULL, rotation_z);
+        return;
+    case 4:
+        TItem::begin_effect_render();
+        rotate_matrix_z(NULL, -rotation_z);
+        return;
+    }
+}
+
+void TItemWeaponDoubleCannon::emit_marker_effects() {
+    if (is_mode_two_and_ready()) {
+        if (owner->attack_state.get_hit_count() == 0) {
+            drain_owner_hp_fraction(0.05f);
+            fire_special_shots();
+        }
+    } else {
+        update_active_game_effect();
+    }
+}
 
 void TItemWeaponDoubleCannon::fire_special_shots() {
     CapturedTargetList *ext;
@@ -102,54 +151,3 @@ void TItemWeaponDoubleCannon::fire_special_shots() {
         }
     }
 }
-void TItemWeaponDoubleCannon::emit_marker_effects() {
-    if (is_mode_two_and_ready()) {
-        if (owner->attack_state.get_hit_count() == 0) {
-            drain_owner_hp_fraction(0.05f);
-            fire_special_shots();
-        }
-    } else {
-        update_active_game_effect();
-    }
-}
-
-void TItemWeaponDoubleCannon::transform_model_node() {
-    s32 player_list;
-
-    player_list = get_model_node_counter();
-    switch (player_list) {
-    case 1:
-        TItem::begin_effect_render();
-        rotate_matrix_z(NULL, rotation_z);
-        return;
-    case 4:
-        TItem::begin_effect_render();
-        rotate_matrix_z(NULL, -rotation_z);
-        return;
-    }
-}
-
-void TItemWeaponDoubleCannon::update_weapon() {
-    rotation_z += ANGLE_DEGREES(15);
-}
-
-TItemWeaponDoubleCannon::~TItemWeaponDoubleCannon() {
-
-}
-
-TItemWeaponDoubleCannon::TItemWeaponDoubleCannon(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    set_weapon_flags(0x100022);
-    shot_speed = 10.0f;
-    rotation_z = 0;
-}
-
-TItem *TItemWeaponDoubleCannon::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponDoubleCannon(tl_05, item);
-    }
-    return NULL;
-}
-
-
-s16 PlayerAttackController::get_hit_count() { return hit_count; }
-

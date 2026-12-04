@@ -278,19 +278,6 @@ u8 soft_keyboard_key_class[7 * 16] = {
     2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 4, 5, 6, 7,
 };
 
-s32 contains_profanity(char *text) {
-    char name[17];
-    char masked[17];
-
-    memset(name, 0, sizeof(name));
-    memset(masked, 0, sizeof(masked));
-
-    strncpy(name, text, sizeof(name) - 1);
-    mask_profanity_words(name, masked);
-
-    return strncmp(name, masked, sizeof(name) - 1);
-}
-
 void mask_profanity_words(char *src, char *dst) {
     char buf[264];
     const char *mask = profanity_word_mask;
@@ -346,4 +333,17 @@ void mask_profanity_words(char *src, char *dst) {
             }
         } while (pos != -1);
     }
+}
+
+s32 contains_profanity(char *text) {
+    char name[17];
+    char masked[17];
+
+    memset(name, 0, sizeof(name));
+    memset(masked, 0, sizeof(masked));
+
+    strncpy(name, text, sizeof(name) - 1);
+    mask_profanity_words(name, masked);
+
+    return strncmp(name, masked, sizeof(name) - 1);
 }

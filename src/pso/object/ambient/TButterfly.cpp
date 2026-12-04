@@ -26,40 +26,39 @@ BmlResourceDescriptor bm_o_abe_butterfly_resource_descriptor = {
 };
 const char *butterfly_name = "TButterfly";
 
-
 BmlResource *butterfly_bml_resource;
 
-void TButterfly::draw_model() {
-    push_matrix();
-    post_translate_matrix(&this->position.x);
-    rotate_matrix_y(0, this->rotation.y);
-    rotate_matrix_x(0, -ANGLE_DEGREES(45));
-    draw_ginja_model_with_motion(get_bml_model(butterfly_bml_resource, 0), get_bml_motion(butterfly_bml_resource, 0), this->motion_frame);
-    pop_matrix();
+void TButterfly::load_resources() {
+    BmlResource *loaded = (BmlResource *)new BmlResource(1, &bm_o_abe_butterfly_resource_descriptor, 0, 0, NULL);
+    butterfly_bml_resource = loaded;
 }
 
-void TButterfly::init_motion() {
-    VecCopy(&this->home_position, &this->position);
-    this->velocity.x = 0.0f;
-    this->velocity.y = 0.0f;
-    this->velocity.z = 0.0f;
-    this->motion_frame = (f32) (0.5f * ((1.0f / 32768.0f) * (f32) rand()));
-    this->lift = 0.0f;
-    this->state = 0;
-    this->alt_mode = 0;
-    this->timer = 30;
-    this->angle = 0;
-}
-
-void TButterfly::render() {
-    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
-        set_texture_list(get_bml_texlist(butterfly_bml_resource, 0));
-        draw_model();
+void TButterfly::destroy_instance() {
+    if (butterfly_bml_resource != NULL) {
+        delete butterfly_bml_resource;
+        butterfly_bml_resource = NULL;
     }
 }
 
+void *TButterfly::create(ObjectSetData *set_data) {
+    void *o = new TButterfly(tl_05, set_data);
+    return o;
+}
+
+TButterfly::TButterfly(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
+    this->m_name = butterfly_name;
+    VecCopy(&this->position, &set_data->position);
+    copy_xyz(&this->rotation, set_data->rotation);
+    VecCopy(&this->scale, &set_data->scale);
+    this->init_motion();
+}
+
+TButterfly::~TButterfly() {
+
+}
 
 #pragma fp_contract on
+
 void TButterfly::run_task() {
     f32 target;
     f32 lift;
@@ -195,33 +194,31 @@ void TButterfly::run_task() {
 }
 #pragma fp_contract reset
 
-TButterfly::~TButterfly() {
-
-}
-TButterfly::TButterfly(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
-    this->m_name = butterfly_name;
-    VecCopy(&this->position, &set_data->position);
-    copy_xyz(&this->rotation, set_data->rotation);
-    VecCopy(&this->scale, &set_data->scale);
-    this->init_motion();
-}
-
-
-void *TButterfly::create(ObjectSetData *set_data) {
-    void *o = new TButterfly(tl_05, set_data);
-    return o;
-}
-
-
-void TButterfly::destroy_instance() {
-    if (butterfly_bml_resource != NULL) {
-        delete butterfly_bml_resource;
-        butterfly_bml_resource = NULL;
+void TButterfly::render() {
+    if (this->update_object_view_visibility(400.0f, 20.0f) != 0) {
+        set_texture_list(get_bml_texlist(butterfly_bml_resource, 0));
+        draw_model();
     }
 }
 
+void TButterfly::init_motion() {
+    VecCopy(&this->home_position, &this->position);
+    this->velocity.x = 0.0f;
+    this->velocity.y = 0.0f;
+    this->velocity.z = 0.0f;
+    this->motion_frame = (f32) (0.5f * ((1.0f / 32768.0f) * (f32) rand()));
+    this->lift = 0.0f;
+    this->state = 0;
+    this->alt_mode = 0;
+    this->timer = 30;
+    this->angle = 0;
+}
 
-void TButterfly::load_resources() {
-    BmlResource *loaded = (BmlResource *)new BmlResource(1, &bm_o_abe_butterfly_resource_descriptor, 0, 0, NULL);
-    butterfly_bml_resource = loaded;
+void TButterfly::draw_model() {
+    push_matrix();
+    post_translate_matrix(&this->position.x);
+    rotate_matrix_y(0, this->rotation.y);
+    rotate_matrix_x(0, -ANGLE_DEGREES(45));
+    draw_ginja_model_with_motion(get_bml_model(butterfly_bml_resource, 0), get_bml_motion(butterfly_bml_resource, 0), this->motion_frame);
+    pop_matrix();
 }

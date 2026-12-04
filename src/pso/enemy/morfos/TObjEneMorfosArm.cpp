@@ -16,8 +16,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 
-#pragma readonly_strings on
-
 extern "C" {
 const char *morfos_arm_name = "TObjEneMorfosArm";
 TObjMotionAction morfos_arm_motion_params[1] = {
@@ -27,37 +25,15 @@ extern const char *morfos_arm_name;
 BmlResource *morfos_arm_parent_morfos_instance;
 }
 
-void TObjEneMorfosArm::render() {
-    if (morfos_arm_parent_morfos_instance == NULL) {
-        queue_destruction();
-        return;
-    }
-    push_matrix();
-    post_translate_matrix(&this->position.x);
-    rotate_matrix_y(0, this->rotation.y);
-    set_texture_list(this->texlist);
-    toggle_particle_effect();
-    draw();
-    end_effect_render();
-    pop_matrix();
+void TObjEneMorfosArm::init_global() {
+    morfos_arm_parent_morfos_instance = TObjEneMorfos::get_instance();
 }
 
-void TObjEneMorfosArm::run_task() {
-    advance_animation();
-    if (morfos == NULL) {
-        queue_destruction();
-        return;
-    }
-    VecCopy(&position, morfos->get_arm_point());
-    rotation.y = morfos->get_rotation_y();
-    if (motion_flags & MOTION_HELD) {
-        queue_destruction();
-    }
+TObjEneMorfosArm *TObjEneMorfosArm::create(TObject *parent, TObjEneMorfos *owner) {
+    return new TObjEneMorfosArm(parent, owner);
 }
 
-TObjEneMorfosArm::~TObjEneMorfosArm() {
-
-}
+void TObjEneMorfosArm::free_global() {  }
 
 TObjEneMorfosArm::TObjEneMorfosArm(TObject *parent, TObjEneMorfos *owner) : TObjMotion(parent) {
     BmlModelEntry *resource;
@@ -76,15 +52,34 @@ TObjEneMorfosArm::TObjEneMorfosArm(TObject *parent, TObjEneMorfos *owner) : TObj
     set_requested_action(requested_action);
 }
 
+TObjEneMorfosArm::~TObjEneMorfosArm() {
 
-void TObjEneMorfosArm::free_global() {  }
-
-
-TObjEneMorfosArm *TObjEneMorfosArm::create(TObject *parent, TObjEneMorfos *owner) {
-    return new TObjEneMorfosArm(parent, owner);
 }
 
-void TObjEneMorfosArm::init_global() {
-    morfos_arm_parent_morfos_instance = TObjEneMorfos::get_instance();
+void TObjEneMorfosArm::run_task() {
+    advance_animation();
+    if (morfos == NULL) {
+        queue_destruction();
+        return;
+    }
+    VecCopy(&position, morfos->get_arm_point());
+    rotation.y = morfos->get_rotation_y();
+    if (motion_flags & MOTION_HELD) {
+        queue_destruction();
+    }
 }
 
+void TObjEneMorfosArm::render() {
+    if (morfos_arm_parent_morfos_instance == NULL) {
+        queue_destruction();
+        return;
+    }
+    push_matrix();
+    post_translate_matrix(&this->position.x);
+    rotate_matrix_y(0, this->rotation.y);
+    set_texture_list(this->texlist);
+    toggle_particle_effect();
+    draw();
+    end_effect_render();
+    pop_matrix();
+}

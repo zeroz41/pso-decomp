@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/render/StripBufferPair.h"
 #include "pso/player/TObjPlayerActions.h"
@@ -81,7 +82,6 @@ extern BmlResourceDescriptor boss6_plot_falz_resource_descriptor;
 #include "fused.h"
 
 
-
 s32 TBoss6PlotFalz::is_phase_reached() {
     TBoss6PlotFalz *p = TBoss6PlotFalz::instance;
     if (!p) {
@@ -126,8 +126,6 @@ s32 TBoss6PlotFalz::is_online_or_split_screen() {
 int TBoss6PlotFalz::is_ready() { return 0; }
 
 
-
-#pragma readonly_strings on
 const char *boss06_plotfalz_dat_model_names[15] = {
     "bossgc_laser.nj",
     "bossgc_pf_mag.nj",
@@ -329,9 +327,6 @@ s32 TBoss6PlotFalz::is_active(TObjPlayer *player) {
     return 0;
 }
 
-}
-
-extern "C" {
 
 s32 TBoss6PlotFalz::is_in_olga_flow_area(TObjPlayer *player) {
     if (player == NULL || player->get_area() != AREA_OLGA_FLOW) {
@@ -377,9 +372,6 @@ void TBoss6PlotFalz::set_state(s32 state) {
     }
 }
 
-}
-
-extern "C" {
 
 void TBoss6PlotFalz::set_visible_flag() {
     if (is_local_client_floor_leader()) {
@@ -678,8 +670,6 @@ void TBoss6PlotFalz::set_fade_material_color(f32 f) {
 }
 
 
-
-
 void TBoss6PlotFalz::update_camera_target() {
     if (TBoss6PlotFalz::fade_amount > 0.0f) {
         chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
@@ -886,9 +876,6 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
 }
 
 
-
-
-
 BmlResource *boss6_scene_archive;
 
 void TBoss6PlotFalz::render() {  }
@@ -923,7 +910,6 @@ void handle_6xA3_olga_flow_boss_actions(game_command_header *command) {
         }
     }
 }
-
 
 
 void TBoss6PlotFalz::send_6xA3_action(s8 phase) {

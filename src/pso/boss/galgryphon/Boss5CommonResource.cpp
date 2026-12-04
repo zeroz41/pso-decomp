@@ -19,6 +19,7 @@ BmlResourceDescriptor bm_obj_boss5_common_resource_descriptor = {
 };
 BmlResource *boss5_common_bml_resource;
 NJS_TEXLIST *boss5_common_texture_list;
+
 void load_boss5_common_assets(void) {
     switch (get_boss_asset_variant()) {
     case 0:

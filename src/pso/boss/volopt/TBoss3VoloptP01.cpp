@@ -47,7 +47,6 @@
 // TBoss3Volopt.cpp defines these; its header does not declare them yet.
 
 
-#pragma readonly_strings on
 static const char *TBoss3VoloptP01_class_name = "TBoss3VoloptP01";
 static const Vec volopt_p01_node_origin = { 0.0f, 0.0f, 0.0f };
 static const DirectAttackPayload volopt_p01_zonde_attack = { 3, 0.0f };

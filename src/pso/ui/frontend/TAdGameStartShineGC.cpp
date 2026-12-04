@@ -13,32 +13,35 @@
 #include "pso/system/vector.h"
 #include "fused.h"
 
-#pragma readonly_strings on
-
 NJS_TEXLIST *multiplay_texlist;
-
-void TAdGameStartShineGC::render_status_box() {
-    begin_screen_draw(1);
-    set_texture_list(multiplay_texlist);
-    set_draw_texture_and_color(0, ((m_alpha << 24) | 0xFF0000 | 0xFFFF));
-    draw_textured_quad_at_depth(&m_quad.x0, 0.899f);
-    end_screen_draw();
-}
 
 // Shine quad origin and extent the constructor lays the quad out from.
 static const vec2f game_start_shine_origin = {94.0f, 196.0f};
 static const vec2f game_start_shine_extent = {512.0f, 128.0f};
 const char *TAdGameStartShineGC_class_name = "TAdGameStartShineGC";
 
-void TAdGameStartShineGC::render() {
-    if ((TMainTask::get_render_pass() != 1) && ((s32) m_visible != 0)) {
-        set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 10);
-        render_status_box();
-        set_color_blending_mode(0, 8);
-        set_color_blending_mode(1, 6);
-    }
+TAdGameStartShineGC::TAdGameStartShineGC(TObject *parent) : TObject(parent) {
+    m_name = TAdGameStartShineGC_class_name;
+    m_scale_x = 1.0f;
+    m_scale_y = 1.0f;
+    copy_vec2(&m_origin, (void *)&game_start_shine_origin);
+    m_rest_x0 = m_origin.x;
+    m_rest_y0 = m_origin.y;
+    m_rest_x1 = m_origin.x + game_start_shine_extent.x;
+    m_rest_y1 = m_origin.y + game_start_shine_extent.y;
+    m_quad.u0 = 0.0f;
+    m_quad.v0 = 0.0f;
+    m_quad.u1 = 1.0f;
+    m_quad.v1 = 0.25f;
+    m_center_x = __fmadds(0.5f, m_rest_x1 - m_rest_x0, m_rest_x0);
+    m_center_y = __fmadds(0.5f, m_rest_y1 - m_rest_y0, m_rest_y0);
+    m_alpha = 0xFF;
+    m_frame = -1;
+    m_visible = 0;
+    multiplay_texlist = get_multiplay_texture_list();
 }
+TAdGameStartShineGC::~TAdGameStartShineGC() {}
+#pragma push
 #pragma fp_contract on
 void TAdGameStartShineGC::run_task() {
     f32 center;
@@ -66,26 +69,22 @@ void TAdGameStartShineGC::run_task() {
         m_quad.y1 = (f32) __fmadds(m_scale_y, m_rest_y1 - center, center);
     }
 }
-#pragma fp_contract reset
+#pragma pop
 
-TAdGameStartShineGC::~TAdGameStartShineGC() {}
-TAdGameStartShineGC::TAdGameStartShineGC(TObject *parent) : TObject(parent) {
-    m_name = TAdGameStartShineGC_class_name;
-    m_scale_x = 1.0f;
-    m_scale_y = 1.0f;
-    copy_vec2(&m_origin, (void *)&game_start_shine_origin);
-    m_rest_x0 = m_origin.x;
-    m_rest_y0 = m_origin.y;
-    m_rest_x1 = m_origin.x + game_start_shine_extent.x;
-    m_rest_y1 = m_origin.y + game_start_shine_extent.y;
-    m_quad.u0 = 0.0f;
-    m_quad.v0 = 0.0f;
-    m_quad.u1 = 1.0f;
-    m_quad.v1 = 0.25f;
-    m_center_x = __fmadds(0.5f, m_rest_x1 - m_rest_x0, m_rest_x0);
-    m_center_y = __fmadds(0.5f, m_rest_y1 - m_rest_y0, m_rest_y0);
-    m_alpha = 0xFF;
-    m_frame = -1;
-    m_visible = 0;
-    multiplay_texlist = get_multiplay_texture_list();
+void TAdGameStartShineGC::render() {
+    if ((TMainTask::get_render_pass() != 1) && ((s32) m_visible != 0)) {
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 10);
+        render_status_box();
+        set_color_blending_mode(0, 8);
+        set_color_blending_mode(1, 6);
+    }
+}
+
+void TAdGameStartShineGC::render_status_box() {
+    begin_screen_draw(1);
+    set_texture_list(multiplay_texlist);
+    set_draw_texture_and_color(0, ((m_alpha << 24) | 0xFF0000 | 0xFFFF));
+    draw_textured_quad_at_depth(&m_quad.x0, 0.899f);
+    end_screen_draw();
 }

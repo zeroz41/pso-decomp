@@ -21,7 +21,49 @@ const char *TWindowSubShortCutList::class_name = "TWindowSubShortCutList";
 // Size argument of the shortcut list window.
 static const NJS_POINT2 short_cut_list_icon_line_size = {405.0f, 188.0f};
 
+// index: the shortcut slot; its page (index / 4) picks the list page, its column the cursor.
+TWindowSubShortCutList::TWindowSubShortCutList(u8 *parent, s32 index)
+    : TWindowMenuIconLine(parent, 4, local_client_id) {
+    s32 row;
+    s32 col;
+    m_name = TWindowSubShortCutList::class_name;
+    row = index / 4;
+    col = index % 4;
+    ensure_status_display(TWindowSubStatusDisp::get_message_10(45));
+    storage = new PageIndicator((s8)row, 5, local_client_id);
+    set_flag70_bit10();
+    refresh_entries();
+    set_cursor_index(col);
+}
 
+TWindowSubShortCutList::~TWindowSubShortCutList() {
+    delete_if_allocated(storage, 1);
+}
+
+void TWindowSubShortCutList::run_task() {
+    TWindowMenuIconLine::run_task();
+    if (!is_decided() && (this->storage->handle_flip_input() != 0)) {
+        refresh_entries();
+    }
+}
+
+void TWindowSubShortCutList::render() {
+    WindowDrawContext *context = get_draw_context();
+    draw_window_frame(context);
+    draw_visible_window_entries(this, &entry_list, context);
+    draw_selected_list_entry(context);
+    if (status_display != NULL) {
+        status_display->render(context);
+    }
+    if (storage != NULL) {
+        storage->draw(context);
+    }
+}
+
+TWindowSubShortCutList *TWindowSubShortCutList::create(const NJS_POINT2 *position, s32 index) {
+    set_menu_icon_line_params(&short_cut_list_icon_line_size, 4);
+    return new TWindowSubShortCutList(reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(position)), index);
+}
 
 void TWindowSubShortCutList::refresh_entries() {
     s32 *chat_shortcut;
@@ -58,47 +100,4 @@ void TWindowSubShortCutList::refresh_entries() {
         index += 1;
     } while (i < 4);
     clamp_selection_to_valid_entry();
-}
-
-TWindowSubShortCutList *TWindowSubShortCutList::create(const NJS_POINT2 *position, s32 index) {
-    set_menu_icon_line_params(&short_cut_list_icon_line_size, 4);
-    return new TWindowSubShortCutList(reinterpret_cast<u8 *>(const_cast<NJS_POINT2 *>(position)), index);
-}
-
-void TWindowSubShortCutList::render() {
-    WindowDrawContext *context = get_draw_context();
-    draw_window_frame(context);
-    draw_visible_window_entries(this, &entry_list, context);
-    draw_selected_list_entry(context);
-    if (status_display != NULL) {
-        status_display->render(context);
-    }
-    if (storage != NULL) {
-        storage->draw(context);
-    }
-}
-
-void TWindowSubShortCutList::run_task() {
-    TWindowMenuIconLine::run_task();
-    if (!is_decided() && (this->storage->handle_flip_input() != 0)) {
-        refresh_entries();
-    }
-}
-
-TWindowSubShortCutList::~TWindowSubShortCutList() {
-    delete_if_allocated(storage, 1);
-}
-// index: the shortcut slot; its page (index / 4) picks the list page, its column the cursor.
-TWindowSubShortCutList::TWindowSubShortCutList(u8 *parent, s32 index)
-    : TWindowMenuIconLine(parent, 4, local_client_id) {
-    s32 row;
-    s32 col;
-    m_name = TWindowSubShortCutList::class_name;
-    row = index / 4;
-    col = index % 4;
-    ensure_status_display(TWindowSubStatusDisp::get_message_10(45));
-    storage = new PageIndicator((s8)row, 5, local_client_id);
-    set_flag70_bit10();
-    refresh_entries();
-    set_cursor_index(col);
 }

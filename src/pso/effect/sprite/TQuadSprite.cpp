@@ -3,12 +3,21 @@
 #include "pso/effect/sprite/TQuadSprite.h"
 #include "pso/boss/darkfalz/TOBoss4Rock.h"
 
-void TQuadSprite::append_node_to_tail(QuadSpriteNode *node) {
-    s32 i = node->uv_index;
-    node->next = NULL;
-    tails[i]->next = node;
-    tails[i] = node;
-    queued = 1;
+TQuadSprite::TQuadSprite(TObject *parent, ParticleDefinition *sprite_definition) : TObject(parent) {
+    s32 count;
+
+    definition = sprite_definition;
+    count = definition->uv_count;
+    lists = new QuadSpriteNode[count];
+    tails = new QuadSpriteNode *[count];
+    quad_sprite_reset_entries();
+}
+
+TQuadSprite::~TQuadSprite() {
+    delete[] tails;
+    tails = NULL;
+    delete[] lists;
+    lists = NULL;
 }
 
 void TQuadSprite::quad_sprite_reset_entries() {
@@ -20,19 +29,10 @@ void TQuadSprite::quad_sprite_reset_entries() {
     queued = 0;
 }
 
-TQuadSprite::~TQuadSprite() {
-    delete[] tails;
-    tails = NULL;
-    delete[] lists;
-    lists = NULL;
-}
-
-TQuadSprite::TQuadSprite(TObject *parent, ParticleDefinition *sprite_definition) : TObject(parent) {
-    s32 count;
-
-    definition = sprite_definition;
-    count = definition->uv_count;
-    lists = new QuadSpriteNode[count];
-    tails = new QuadSpriteNode *[count];
-    quad_sprite_reset_entries();
+void TQuadSprite::append_node_to_tail(QuadSpriteNode *node) {
+    s32 i = node->uv_index;
+    node->next = NULL;
+    tails[i]->next = node;
+    tails[i] = node;
+    queued = 1;
 }

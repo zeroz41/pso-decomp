@@ -22,9 +22,6 @@
 
 const char *TTecPlayerInfluence::class_name = "TTecPlayerInfluence";
 
-// Built with -inline off,deferred: the functions are written from the last one
-// in the object back to the first.
-
 void TTecPlayerInfluence::apply_to_player(TObjPlayer *) {  }
 
 TTecPlayerInfluence::TTecPlayerInfluence(TObjBase *owner, Vec *pos, s32 level) : TEffect() {

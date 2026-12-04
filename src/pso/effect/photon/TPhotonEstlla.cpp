@@ -36,17 +36,9 @@
 #include "pso/player/PhotonBlastResults.h"
 #include <ginja/MatrixOps.h>
 
-void TPhotonEstlla::reset_color(u8 summon_count) {
-    color.a = 0.0f;
-    color.r = 0.0f;
-    color.g = 0.0f;
-    color.b = 0.0f;
-}
-
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
-
 
 const char *TPhotonEstlla::class_name = "TPhotonEstlla";
 extern const PhotonLineParams photon_estlla_line_packet_init = {
@@ -54,107 +46,21 @@ extern const PhotonLineParams photon_estlla_line_packet_init = {
 };
 StripBufferPair *estlla_photon_blast_model;
 
-void TPhotonEstlla::spawn_line() {
-    TObjCollidable *owner;
-    Vec forward;
-    Vec direction;
-    owner = find_entity_by_id(owner_id);
-    forward.x = 0.0f;
-    forward.y = 0.0f;
-    forward.z = 1.0f;
-    push_matrix_from(identity_matrix);
-    if (owner) {
-        rotate_matrix_y(0, owner->rotation.y);
-    }
-    rotate_vector_by_matrix(0, &forward, &direction);
-    pop_matrices(1);
-    {
-        PhotonLineParams packet = photon_estlla_line_packet_init;
-        packet.pos = position;
-        packet.dir = direction;
-        packet.power = power;
-        new TPhotonLine(&packet, this, owner_id);
-    }
-}
-
-void TPhotonEstlla::render() {
-    if (started != 0) {
-        estlla_photon_blast_model->scroll_uvs(uv_scroll, 0);
-        begin_effect_render();
-        set_texture_list(texlist);
-        push_matrix();
-        translate_matrix(0, position.x, position.y, position.z);
-        rotate_matrix_y(0, rotation.y);
-        set_photon_blast_joint_callback();
-        saved_model_render_flags = model_render_flags;
-        copy_argb(&saved_model_draw_color, &model_material_color);
-        saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
-        saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
-        model_render_flags |= 0x200820;
-        set_motion_packed_rotation();
-        set_chunk_material_override_pair(-1, NJD_FST_UA);
-        set_constant_material(&color);
-        draw();
-        clear_motion_packed_rotation();
-        chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
-        chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
-        copy_argb(&model_material_color, &saved_model_draw_color);
-        model_render_flags = saved_model_render_flags;
-        clear_photon_blast_joint_callback();
-        pop_matrix();
-        end_effect_render();
-    }
-}
-
-void TPhotonEstlla::run_task() {
-    Vec at;
-    TObjCollidable *owner;
-
-    timer++;
-    if (timer == 50 && started == 0) {
-        started = 1;
-        owner = find_entity_by_id(owner_id);
-        if (owner != NULL) {
-            at.x = owner->position.x;
-            at.y = 30.0f + owner->position.y;
-            at.z = owner->position.z;
-        }
-        new TPhotonMagicSquare(this, 1, &at, 120);
-    }
-    if (timer == 100 && requested_action == 1) {
-        begin_photon_summon_camera(0);
-        timer = 0;
-        set_requested_action(0);
-        spawn_photon_blast_attachment_effects(1);
-    }
-    last_action = requested_action;
-    update_state();
-    advance_animation();
-    update_photon_blast_attachments();
-    uv_scroll = uv_scroll + 15;
-    uv_scroll = (u8)uv_scroll;
-    if (90.0f == timer) {
-        spawn_line();
-    }
-    if (timer > 105.0f) {
-        if (color.a > -1.0f) {
-            color.a = color.a - 0.15f;
-        }
-    }
-    if (started != 0) {
-        play_persistent_sound(0x4002462F, this, NULL, 0, 0);
-    }
-}
-
-TPhotonEstlla::~TPhotonEstlla() {
-    update_if_active();
-    free_photon();
-}
-
 TObjMotionAction photon_estlla_param_table[2] = {
     {MOTION_MODE_ONCE, 0, 5, 1.0f, 0},
     {MOTION_MODE_LOOP, 0, 0xC, 1.0f, 0},
 };
+
+void create_estlla_photon_blast_model(void) {
+    estlla_photon_blast_model = new StripBufferPair(photon_blast_shared_resource->models[9].model->child, 0);
+}
+
+void destroy_estlla_photon_blast_model(void) {
+    if (estlla_photon_blast_model != NULL) {
+        delete estlla_photon_blast_model;
+    }
+    estlla_photon_blast_model = NULL;
+}
 
 TPhotonEstlla::TPhotonEstlla(PhotonSummonParams *params) : TPhotonBlastSummon() {
     TObjCollidable *owner;
@@ -216,13 +122,106 @@ TPhotonEstlla::TPhotonEstlla(PhotonSummonParams *params) : TPhotonBlastSummon() 
     }
 }
 
-void destroy_estlla_photon_blast_model(void) {
-    if (estlla_photon_blast_model != NULL) {
-        delete estlla_photon_blast_model;
-    }
-    estlla_photon_blast_model = NULL;
+TPhotonEstlla::~TPhotonEstlla() {
+    update_if_active();
+    free_photon();
 }
 
-void create_estlla_photon_blast_model(void) {
-    estlla_photon_blast_model = new StripBufferPair(photon_blast_shared_resource->models[9].model->child, 0);
+void TPhotonEstlla::run_task() {
+    Vec at;
+    TObjCollidable *owner;
+
+    timer++;
+    if (timer == 50 && started == 0) {
+        started = 1;
+        owner = find_entity_by_id(owner_id);
+        if (owner != NULL) {
+            at.x = owner->position.x;
+            at.y = 30.0f + owner->position.y;
+            at.z = owner->position.z;
+        }
+        new TPhotonMagicSquare(this, 1, &at, 120);
+    }
+    if (timer == 100 && requested_action == 1) {
+        begin_photon_summon_camera(0);
+        timer = 0;
+        set_requested_action(0);
+        spawn_photon_blast_attachment_effects(1);
+    }
+    last_action = requested_action;
+    update_state();
+    advance_animation();
+    update_photon_blast_attachments();
+    uv_scroll = uv_scroll + 15;
+    uv_scroll = (u8)uv_scroll;
+    if (90.0f == timer) {
+        spawn_line();
+    }
+    if (timer > 105.0f) {
+        if (color.a > -1.0f) {
+            color.a = color.a - 0.15f;
+        }
+    }
+    if (started != 0) {
+        play_persistent_sound(0x4002462F, this, NULL, 0, 0);
+    }
+}
+
+void TPhotonEstlla::render() {
+    if (started != 0) {
+        estlla_photon_blast_model->scroll_uvs(uv_scroll, 0);
+        begin_effect_render();
+        set_texture_list(texlist);
+        push_matrix();
+        translate_matrix(0, position.x, position.y, position.z);
+        rotate_matrix_y(0, rotation.y);
+        set_photon_blast_joint_callback();
+        saved_model_render_flags = model_render_flags;
+        copy_argb(&saved_model_draw_color, &model_material_color);
+        saved_chunk_polygon_flags_and_mask = chunk_polygon_flags_and_mask;
+        saved_chunk_polygon_flags_or_mask = chunk_polygon_flags_or_mask;
+        model_render_flags |= 0x200820;
+        set_motion_packed_rotation();
+        set_chunk_material_override_pair(-1, NJD_FST_UA);
+        set_constant_material(&color);
+        draw();
+        clear_motion_packed_rotation();
+        chunk_polygon_flags_and_mask = saved_chunk_polygon_flags_and_mask;
+        chunk_polygon_flags_or_mask = saved_chunk_polygon_flags_or_mask;
+        copy_argb(&model_material_color, &saved_model_draw_color);
+        model_render_flags = saved_model_render_flags;
+        clear_photon_blast_joint_callback();
+        pop_matrix();
+        end_effect_render();
+    }
+}
+
+void TPhotonEstlla::spawn_line() {
+    TObjCollidable *owner;
+    Vec forward;
+    Vec direction;
+    owner = find_entity_by_id(owner_id);
+    forward.x = 0.0f;
+    forward.y = 0.0f;
+    forward.z = 1.0f;
+    push_matrix_from(identity_matrix);
+    if (owner) {
+        rotate_matrix_y(0, owner->rotation.y);
+    }
+    rotate_vector_by_matrix(0, &forward, &direction);
+    pop_matrices(1);
+    {
+        PhotonLineParams packet = photon_estlla_line_packet_init;
+        packet.pos = position;
+        packet.dir = direction;
+        packet.power = power;
+        new TPhotonLine(&packet, this, owner_id);
+    }
+}
+
+void TPhotonEstlla::reset_color(u8 summon_count) {
+    color.a = 0.0f;
+    color.r = 0.0f;
+    color.g = 0.0f;
+    color.b = 0.0f;
 }

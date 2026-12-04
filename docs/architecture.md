@@ -43,14 +43,19 @@ evidence keep a placeholder such as `fn_8001A2B4`.
 
 The game was linked from object files, and each one is a unit here: a contiguous range of `.text` together with
 the data it owns, defined in [`config/GPOE8P/psov3/splits.txt`](../config/GPOE8P/psov3/splits.txt) and compiled
-from one source file of the same name. Functions inside a unit stay in address order, because the linker keeps
-the order of the object file.
+from one source file of the same name. The linker keeps the order of the object file, whose functions are in
+address order. The game code is built with deferred code generation (`-inline off,deferred`), which generates a
+file's functions at its end, last defined first, so a game unit's source lists them from the highest address down.
+The game files the original compiled in source order start with `#pragma defer_codegen off` (TLobby.cpp is
+built `-inline off` instead) and list their functions in address order, as most library units do; a few files
+switch deferral off or on for a stretch (see step 4 of "Recovering a function" in CONTRIBUTING.md).
 
 A unit is linked when every function and data section in it matches; the build then takes its bytes from the
-compiled object instead of the original. [`linked_units.txt`](../config/GPOE8P/psov3/linked_units.txt) lists
-those units. [`configure.py`](../configure.py) declares the compilers: the game code is built with one
-(`GAME_COMPILER`, CodeWarrior GC/2.6), each prebuilt library with its own (the SDK, runtime, MetroTRK and the
-middleware in `MIDDLEWARE`), and the few files built differently are listed with their evidence (`GAME_EXCEPTIONS`).
+compiled object instead of the original. [`linked_units.txt`](../config/GPOE8P/psov3/linked_units.txt) lists those
+units. [`configure.py`](../configure.py) declares the compilers: the game code is built with one (`GAME_COMPILER`,
+CodeWarrior GC/2.6), each prebuilt library with its own (the SDK, runtime, MetroTRK and the middleware in
+`MIDDLEWARE`), and the few files built with other compilers or flags are listed with their evidence
+(`GAME_EXCEPTIONS`).
 
 Unit boundaries come from evidence in the executable: compiler and flag changes, literal pools, static initializers,
 alignment. Many are still provisional and move as units are folded together or split apart.

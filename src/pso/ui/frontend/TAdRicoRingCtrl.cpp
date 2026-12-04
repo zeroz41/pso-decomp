@@ -51,7 +51,6 @@ NJS_COLOR rico_ring_fade_colors[4];
 const char *TAdRicoRing::class_name = "TAdRicoRing";
 const char *TAdRicoRingCtrl::class_name = "TAdRicoRingCtrl";
 
-// Definitions use deferred emission order, including the two native vtables.
 void TAdRicoRing::set_target_scale(f32 value) {
     target_scale = value;
 }

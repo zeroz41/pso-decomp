@@ -170,7 +170,6 @@ CollisionBody nano_drago_bodies[2] = {
 
 const char *nano_drago_name = "TObjEneNanoDrago";
 
-// Deferred code generation emits these methods in address order.
 void TObjEneNanoDrago::run_miss_reaction() {  }
 void TObjEneNanoDrago::run_move_action() {  }
 void TObjEneNanoDrago::run_attack_action() {  }

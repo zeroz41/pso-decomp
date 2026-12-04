@@ -11,13 +11,45 @@
 #include "pso/effect/item/TItemEffCane.h"
 #include "AngleUnits.h"
 
-void TItemWeaponSoulEater::update_idle() {
-    rotation_z = 0;
+TItemWeaponSoulEater::~TItemWeaponSoulEater() {}
+
+TItem *TItemWeaponSoulEater::create(u8 *item) {
+    if (item != NULL) {
+        return new TItemWeaponSoulEater(tl_05, item);
+    }
+    return NULL;
 }
 
-void TItemWeaponSoulEater::transform_model_node() {
-    if (get_model_node_counter() == 0) {
-        rotate_matrix_z(NULL, rotation_z);
+TItemWeaponSoulEater::TItemWeaponSoulEater(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    rotation_z = 0;
+    if (get_item_index() == 1) {
+        set_weapon_flags(0x22);
+    }
+}
+
+void TItemWeaponSoulEater::emit_marker_effects() {
+    Vec pos;
+
+    if (get_item_index() == 1) {
+        TItemEffCane::create(tl_05, this, 2, 257);
+        if (is_mode_two_and_ready()) {
+            if (get_joint_position(2, &pos) != 0) {
+                TTecMegid::create_ex(owner, &pos, owner->rotation.y, 0);
+                ((TItemWeapon *)this)->drain_owner_hp_fraction(0.07f);
+            }
+        } else {
+            ((TItemWeapon *)this)->update_active_game_effect();
+        }
+    }
+}
+
+void TItemWeaponSoulEater::on_equipped() {
+    if (effect_objects != NULL) {
+        if (get_item_index() == 0) {
+            new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 150);
+        } else {
+            new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
+        }
     }
 }
 
@@ -68,44 +100,12 @@ void TItemWeaponSoulEater::update_attack() {
     }
 }
 
-void TItemWeaponSoulEater::on_equipped() {
-    if (effect_objects != NULL) {
-        if (get_item_index() == 0) {
-            new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 150);
-        } else {
-            new TItemTimerEventHpDrain(effect_objects, get_owner_client(), 90);
-        }
+void TItemWeaponSoulEater::transform_model_node() {
+    if (get_model_node_counter() == 0) {
+        rotate_matrix_z(NULL, rotation_z);
     }
 }
 
-void TItemWeaponSoulEater::emit_marker_effects() {
-    Vec pos;
-
-    if (get_item_index() == 1) {
-        TItemEffCane::create(tl_05, this, 2, 257);
-        if (is_mode_two_and_ready()) {
-            if (get_joint_position(2, &pos) != 0) {
-                TTecMegid::create_ex(owner, &pos, owner->rotation.y, 0);
-                ((TItemWeapon *)this)->drain_owner_hp_fraction(0.07f);
-            }
-        } else {
-            ((TItemWeapon *)this)->update_active_game_effect();
-        }
-    }
-}
-
-TItemWeaponSoulEater::TItemWeaponSoulEater(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+void TItemWeaponSoulEater::update_idle() {
     rotation_z = 0;
-    if (get_item_index() == 1) {
-        set_weapon_flags(0x22);
-    }
 }
-
-TItem *TItemWeaponSoulEater::create(u8 *item) {
-    if (item != NULL) {
-        return new TItemWeaponSoulEater(tl_05, item);
-    }
-    return NULL;
-}
-
-TItemWeaponSoulEater::~TItemWeaponSoulEater() {}

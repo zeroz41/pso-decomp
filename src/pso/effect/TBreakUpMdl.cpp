@@ -1,5 +1,3 @@
-#pragma defer_codegen on
-
 #include <ginja/MotionContext.h>
 #include <ginja/MatrixOps.h>
 #include "pso/system/vector.h"
@@ -43,7 +41,6 @@ void BreakUpParamRow::copy(BreakUpParamRow *src) {
     rise_base = src->rise_base;
     rise_scale = src->rise_scale;
 }
-
 
 TBreakUpMdlData::TBreakUpMdlData(NJS_OBJECT *model) {
     alloc_breakup_piece_records(model);
@@ -204,6 +201,7 @@ void TBreakUpMdl::run_task() {
     }
     speed = speed * params.damping;
 }
+
 void TBreakUpMdl::render() {
     BreakUpPiece *piece;
     s32 i;

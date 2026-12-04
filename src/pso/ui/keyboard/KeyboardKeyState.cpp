@@ -19,210 +19,68 @@
 
 KeyboardKeyState hardware_keyboard_state;
 
-void free_keyboard_resources(void) {  }
-void load_keyboard_resources(void) {  }
-void TWindowKeyBoardHard::set_flag60_bit200() { input_flags |= 0x200; }
-void TWindowKeyBoardHard::clear_flag60_bit200() { input_flags &= 0xfffffdff; }
-int TWindowKeyBoardHard::is_key_held() { return (input_flags >> 8) & 0x1; }
-void TWindowKeyBoardBase::set_flag62_bit2() { request_flags |= 0x2; }
-int TWindowKeyBoardBase::is_cancelled() { return (state_flags >> 5) & 0x1; }
-int TWindowKeyBoardBase::is_confirmed() { return state_flags & 0x1; }
-void TWindowKeyBoardBase::set_flag62_bit8() { request_flags |= 0x8; }
-
-s32 KeyboardKeyState::append_char(s8 port_index) {
-    s32 err;
-    u8 *p;
-    if (raw_count >= 124) {
-        return 1;
-    }
-    err = poll_keyboard_port(port_index, (u8 *)(s32 *)&raw[raw_count]);
-    if (err == -1) {
-        return 0;
-    }
-    if (err == 0) {
-        p = raw;
-        while (*p != 0) {
-            p++;
-            raw_count++;
-        }
-    }
-    mode = get_keyboard_port_layout(port_index);
-    port = port_index;
-    return 1;
-}
-
-void KeyboardKeyState::append_next_char() {
-    s32 i = 0;
-    reports = reports + 1;
-    do {
-        if ((s32)append_char(i) != 0) {
-            return;
-        }
-        i++;
-    } while (i < 4);
-    port = 4;
-}
-
-void KeyboardKeyState::append_next_char_global() {
-    hardware_keyboard_state.append_next_char();
-}
-
-void KeyboardKeyState::disable_disconnected_ports() {
-    s32 unused_buf;
-    s32 status;
-    s32 chan;
-    chan = 0;
-    do {
-        status = poll_keyboard_port(chan, (u8 *)&unused_buf);
-        if ((status == -1) || (status == -0x80)) {
-            reset_keyboard_port(chan, NULL);
-        }
-        chan += 1;
-    } while (chan < 4);
-}
-s32 KeyboardKeyState::check_input_ready() {
-    if (is_shift_held()) {
-        return 0;
-    }
-    if (is_alt_held()) {
-        return 0;
-    }
-    if (is_control_held()) {
-        return 0;
-    }
-    return 1;
-}
-#pragma push
-#pragma bool off
-s32 KeyboardKeyState::is_control_held() {
-    if (is_key_pressed(0x56)) {
-        return 1;
-    }
-    if (hardware_keyboard_state.get_key_state() == 0) {
-        return 0;
-    }
-    if ((hardware_keyboard_state.get_key_state() == 2) || (hardware_keyboard_state.get_key_state() == 4) || (hardware_keyboard_state.get_key_state() == 3)) {
-        return 0;
-    }
-    return is_key_pressed(0x5B) != 0;
-}
-
-s32 KeyboardKeyState::is_menu_key_held() {
-    if ((hardware_keyboard_state.get_key_state() == 0) || (hardware_keyboard_state.get_key_state() == 1)) {
-        return 0;
-    }
-    return is_key_pressed(0x5B) != 0;
-}
-
-s32 KeyboardKeyState::is_alt_held() {
-    return is_key_pressed(0x57) != 0;
-}
-#pragma pop
-s32 KeyboardKeyState::is_shift_held() {
-    if (is_key_pressed(0x54) || is_key_pressed(0x55)) {
-        return 1;
-    }
-    return 0;
-}
-
-s32 KeyboardKeyState::has_any_key_pressed() {
-    s32 i;
-    for (i = 0; i < ARRAY_COUNT(pressed); i++) {
-        if (pressed[i] != 0) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-u8 KeyboardKeyState::get_pending_key(u8 index) {
-    if (index >= pending_count) {
-        return 0;
-    }
-    return pending[index];
-}
-
-u8 KeyboardKeyState::get_pending_count() {
-    return pending_count;
-}
-
-s32 KeyboardKeyState::is_key_pressed(u8 key) {
-    return (pressed[key / 32] & (1 << (key % 32))) != 0 ? 1 : 0;
-}
-
-u8 KeyboardKeyState::get_key_state() {
-    return mode;
-}
-
-void KeyboardKeyState::push_key_to_buffer(u8 key) {
-    u8 count;
-    if ((hardware_keyboard_state.get_key_state() != 0 && key == 0x5B) || (u8)(key - 0x54) <= 2 || key == 0x57) {
-        return;
-    }
-    count = pending_count;
-    if (count < ARRAY_COUNT(pending)) {
-        pending_count = count + 1;
-        pending[count] = key;
-    }
-}
-
-void KeyboardKeyState::reset_inactive_keys() {
-    s32 i;
-    KeyboardKeyRepeat *p;
-    i = 0;
-    p = repeat;
-    do {
-        if (!is_key_pressed(p->key)) {
-            p->key = 0;
-            p->timer = 35;
-        }
-        i += 1;
-        p += 1;
-    } while (i < ARRAY_COUNT(repeat));
-}
-
-void KeyboardKeyState::tick_key_repeat_timer(u8 key) {
-    KeyboardKeyRepeat *p;
-    KeyboardKeyRepeat *q;
-    s32 i;
-    p = repeat;
-    for (i = 0; i < ARRAY_COUNT(repeat); i++, p++) {
-        if (p->key == key) {
-            p->timer--;
-            if (p->timer <= 0) {
-                push_key_to_buffer(key);
-                p->timer += 6;
-            }
-            return;
-        }
-    }
-    q = repeat;
-    for (i = 0; i < ARRAY_COUNT(repeat); i++, q++) {
-        if (q->key == 0) {
-            q->key = key;
-            q->timer = 35;
-        }
-    }
-}
-
 // One bit per key code 0x00-0x7F: the codes that enter the key buffer (name inferred).
 static u32 valid_key_mask[4] = { 0xFFFF00C0, 0xFFFFFFFF, 0xFF0FFFFF, 0xC0000003 };
 
-void KeyboardKeyState::process_raw_key(KeyboardKeyState *kb, u8 key, u32 *pressed) {
-    if (key != 0) {
-        s32 code = key & 0x7F;
-        s32 word = code / 32;
-        u32 bit = 1 << (code % 32);
-        s32 valid = bit & valid_key_mask[word];
-        if (!(key & 0x80)) {
-            if (valid != 0) {
-                if (!(bit & (kb->pressed[word] | pressed[(u32)word]))) {
-                    kb->push_key_to_buffer(key);
-                }
-                kb->tick_key_repeat_timer(key);
-            }
-            pressed[word] |= bit;
-        }
+void KeyboardKeyState::reset_global_keys_b() {
+    hardware_keyboard_state.clear_key_state();
+    hardware_keyboard_state.reset_keys();
+}
+
+void KeyboardKeyState::reset_global_keys_a() {
+    hardware_keyboard_state.clear_key_state();
+    hardware_keyboard_state.reset_keys();
+}
+
+void KeyboardKeyState::reset_input() {
+    init_pad_states();
+    reset_state();
+    set_si_polling_callback(KeyboardKeyState::append_next_char_global);
+}
+
+#pragma push
+#pragma opt_loop_invariants off
+
+void KeyboardKeyState::reset_state() {
+    s32 i;
+    port = 4;
+    mode = 1;
+    clear_key_state();
+    reset_keys();
+    for (i = 0; i < 4; i++) {
+        reset_port_if_connected(i);
+    }
+}
+#pragma pop
+
+void KeyboardKeyState::reset_port_if_connected(u8 chan) {
+    s32 key_buf;
+    if (poll_keyboard_port(chan, (u8 *)&key_buf) == 0) {
+        reset_keyboard_port(chan, NULL);
+    }
+}
+
+void KeyboardKeyState::clear_key_state() {
+    s32 i;
+    pending_count = 0;
+    for (i = 0; i < ARRAY_COUNT(pending); i++) {
+        pending[i] = 0;
+    }
+    for (i = 0; i < ARRAY_COUNT(repeat); i++) {
+        repeat[i].key = 0;
+        repeat[i].timer = 35;
+    }
+    for (i = 0; i < ARRAY_COUNT(pressed); i++) {
+        pressed[i] = 0;
+    }
+}
+
+void KeyboardKeyState::reset_keys() {
+    s32 i;
+    reports = 0;
+    raw_count = 0;
+    for (i = 0; i < ARRAY_COUNT(raw); i++) {
+        raw[i] = 0;
     }
 }
 
@@ -254,61 +112,209 @@ void KeyboardKeyState::process_key_reports() {
     reset_inactive_keys();
 }
 
-void KeyboardKeyState::reset_keys() {
-    s32 i;
-    reports = 0;
-    raw_count = 0;
-    for (i = 0; i < ARRAY_COUNT(raw); i++) {
-        raw[i] = 0;
+void KeyboardKeyState::process_raw_key(KeyboardKeyState *kb, u8 key, u32 *pressed) {
+    if (key != 0) {
+        s32 code = key & 0x7F;
+        s32 word = code / 32;
+        u32 bit = 1 << (code % 32);
+        s32 valid = bit & valid_key_mask[word];
+        if (!(key & 0x80)) {
+            if (valid != 0) {
+                if (!(bit & (kb->pressed[word] | pressed[(u32)word]))) {
+                    kb->push_key_to_buffer(key);
+                }
+                kb->tick_key_repeat_timer(key);
+            }
+            pressed[word] |= bit;
+        }
     }
 }
 
-void KeyboardKeyState::clear_key_state() {
+void KeyboardKeyState::tick_key_repeat_timer(u8 key) {
+    KeyboardKeyRepeat *p;
+    KeyboardKeyRepeat *q;
     s32 i;
-    pending_count = 0;
-    for (i = 0; i < ARRAY_COUNT(pending); i++) {
-        pending[i] = 0;
+    p = repeat;
+    for (i = 0; i < ARRAY_COUNT(repeat); i++, p++) {
+        if (p->key == key) {
+            p->timer--;
+            if (p->timer <= 0) {
+                push_key_to_buffer(key);
+                p->timer += 6;
+            }
+            return;
+        }
     }
-    for (i = 0; i < ARRAY_COUNT(repeat); i++) {
-        repeat[i].key = 0;
-        repeat[i].timer = 35;
+    q = repeat;
+    for (i = 0; i < ARRAY_COUNT(repeat); i++, q++) {
+        if (q->key == 0) {
+            q->key = key;
+            q->timer = 35;
+        }
     }
+}
+
+void KeyboardKeyState::reset_inactive_keys() {
+    s32 i;
+    KeyboardKeyRepeat *p;
+    i = 0;
+    p = repeat;
+    do {
+        if (!is_key_pressed(p->key)) {
+            p->key = 0;
+            p->timer = 35;
+        }
+        i += 1;
+        p += 1;
+    } while (i < ARRAY_COUNT(repeat));
+}
+
+void KeyboardKeyState::push_key_to_buffer(u8 key) {
+    u8 count;
+    if ((hardware_keyboard_state.get_key_state() != 0 && key == 0x5B) || (u8)(key - 0x54) <= 2 || key == 0x57) {
+        return;
+    }
+    count = pending_count;
+    if (count < ARRAY_COUNT(pending)) {
+        pending_count = count + 1;
+        pending[count] = key;
+    }
+}
+
+u8 KeyboardKeyState::get_key_state() {
+    return mode;
+}
+
+s32 KeyboardKeyState::is_key_pressed(u8 key) {
+    return (pressed[key / 32] & (1 << (key % 32))) != 0 ? 1 : 0;
+}
+
+u8 KeyboardKeyState::get_pending_count() {
+    return pending_count;
+}
+
+u8 KeyboardKeyState::get_pending_key(u8 index) {
+    if (index >= pending_count) {
+        return 0;
+    }
+    return pending[index];
+}
+
+s32 KeyboardKeyState::has_any_key_pressed() {
+    s32 i;
     for (i = 0; i < ARRAY_COUNT(pressed); i++) {
-        pressed[i] = 0;
+        if (pressed[i] != 0) {
+            return 1;
+        }
     }
+    return 0;
 }
 
-void KeyboardKeyState::reset_port_if_connected(u8 chan) {
-    s32 key_buf;
-    if (poll_keyboard_port(chan, (u8 *)&key_buf) == 0) {
-        reset_keyboard_port(chan, NULL);
+s32 KeyboardKeyState::is_shift_held() {
+    if (is_key_pressed(0x54) || is_key_pressed(0x55)) {
+        return 1;
     }
+    return 0;
 }
-
 #pragma push
-#pragma opt_loop_invariants off
-void KeyboardKeyState::reset_state() {
-    s32 i;
-    port = 4;
-    mode = 1;
-    clear_key_state();
-    reset_keys();
-    for (i = 0; i < 4; i++) {
-        reset_port_if_connected(i);
+#pragma bool off
+
+s32 KeyboardKeyState::is_alt_held() {
+    return is_key_pressed(0x57) != 0;
+}
+
+s32 KeyboardKeyState::is_menu_key_held() {
+    if ((hardware_keyboard_state.get_key_state() == 0) || (hardware_keyboard_state.get_key_state() == 1)) {
+        return 0;
     }
+    return is_key_pressed(0x5B) != 0;
+}
+
+s32 KeyboardKeyState::is_control_held() {
+    if (is_key_pressed(0x56)) {
+        return 1;
+    }
+    if (hardware_keyboard_state.get_key_state() == 0) {
+        return 0;
+    }
+    if ((hardware_keyboard_state.get_key_state() == 2) || (hardware_keyboard_state.get_key_state() == 4) || (hardware_keyboard_state.get_key_state() == 3)) {
+        return 0;
+    }
+    return is_key_pressed(0x5B) != 0;
 }
 #pragma pop
 
-void KeyboardKeyState::reset_input() {
-    init_pad_states();
-    reset_state();
-    set_si_polling_callback(KeyboardKeyState::append_next_char_global);
+s32 KeyboardKeyState::check_input_ready() {
+    if (is_shift_held()) {
+        return 0;
+    }
+    if (is_alt_held()) {
+        return 0;
+    }
+    if (is_control_held()) {
+        return 0;
+    }
+    return 1;
 }
-void KeyboardKeyState::reset_global_keys_a() {
-    hardware_keyboard_state.clear_key_state();
-    hardware_keyboard_state.reset_keys();
+
+void KeyboardKeyState::disable_disconnected_ports() {
+    s32 unused_buf;
+    s32 status;
+    s32 chan;
+    chan = 0;
+    do {
+        status = poll_keyboard_port(chan, (u8 *)&unused_buf);
+        if ((status == -1) || (status == -0x80)) {
+            reset_keyboard_port(chan, NULL);
+        }
+        chan += 1;
+    } while (chan < 4);
 }
-void KeyboardKeyState::reset_global_keys_b() {
-    hardware_keyboard_state.clear_key_state();
-    hardware_keyboard_state.reset_keys();
+
+void KeyboardKeyState::append_next_char_global() {
+    hardware_keyboard_state.append_next_char();
 }
+
+void KeyboardKeyState::append_next_char() {
+    s32 i = 0;
+    reports = reports + 1;
+    do {
+        if ((s32)append_char(i) != 0) {
+            return;
+        }
+        i++;
+    } while (i < 4);
+    port = 4;
+}
+
+s32 KeyboardKeyState::append_char(s8 port_index) {
+    s32 err;
+    u8 *p;
+    if (raw_count >= 124) {
+        return 1;
+    }
+    err = poll_keyboard_port(port_index, (u8 *)(s32 *)&raw[raw_count]);
+    if (err == -1) {
+        return 0;
+    }
+    if (err == 0) {
+        p = raw;
+        while (*p != 0) {
+            p++;
+            raw_count++;
+        }
+    }
+    mode = get_keyboard_port_layout(port_index);
+    port = port_index;
+    return 1;
+}
+void TWindowKeyBoardBase::set_flag62_bit8() { request_flags |= 0x8; }
+int TWindowKeyBoardBase::is_confirmed() { return state_flags & 0x1; }
+int TWindowKeyBoardBase::is_cancelled() { return (state_flags >> 5) & 0x1; }
+void TWindowKeyBoardBase::set_flag62_bit2() { request_flags |= 0x2; }
+int TWindowKeyBoardHard::is_key_held() { return (input_flags >> 8) & 0x1; }
+void TWindowKeyBoardHard::clear_flag60_bit200() { input_flags &= 0xfffffdff; }
+void TWindowKeyBoardHard::set_flag60_bit200() { input_flags |= 0x200; }
+void load_keyboard_resources(void) {  }
+
+void free_keyboard_resources(void) {  }

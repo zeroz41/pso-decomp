@@ -24,92 +24,8 @@
 #pragma auto_inline off
 #pragma dont_inline off
 
-void TAdSelectCurGC::draw_quads() {
-    u32 i;
-    for (i = 0; i < entry_count; i++) {
-        begin_screen_draw(1);
-        set_texture_list(menu_selection_cursor_texture_list);
-        set_draw_texture_and_color(0, (static_cast<u32>(entry_alpha[i]) << 24) | 0xFFFFFF);
-        draw_textured_quad_at_depth(&quads[i].x0, draw_depth);
-        draw_textured_quad_at_depth(&quads[i + ARRAY_COUNT(entry_positions)].x0, draw_depth);
-        draw_textured_quad_at_depth(&quads[i + 2 * ARRAY_COUNT(entry_positions)].x0, draw_depth);
-        end_screen_draw();
-    }
-}
-
-void TAdSelectCurGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); draw_quads(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
-
-void TAdSelectCurGC::update_texture_rectangles(s32 frame) {
-    s32 i;
-    for (i = 0; i < static_cast<s32>(entry_count); i++) {
-        switch (confirmation_result()) {
-        case 0:
-            quads[i].u0 = 0.0625f;
-            quads[i].v0 = 0.875f;
-            quads[i].u1 = 0.125f;
-            quads[i].v1 = 0.9453125f;
-            (quads + ARRAY_COUNT(entry_positions))[i].u0 = 0.0f;
-            (quads + ARRAY_COUNT(entry_positions))[i].v0 = 0.875f;
-            (quads + ARRAY_COUNT(entry_positions))[i].u1 = 0.0625f;
-            (quads + ARRAY_COUNT(entry_positions))[i].v1 = 0.9453125f;
-            (quads + 2 * ARRAY_COUNT(entry_positions))[i].u0 = 0.125f;
-            (quads + 2 * ARRAY_COUNT(entry_positions))[i].v0 = 0.875f;
-            (quads + 2 * ARRAY_COUNT(entry_positions))[i].u1 = 0.1875f;
-            (quads + 2 * ARRAY_COUNT(entry_positions))[i].v1 = 0.9453125f;
-            break;
-        case 1:
-            quads[i].u0 = 0.25390625f;
-            quads[i].v0 = 0.875f;
-            quads[i].u1 = 0.31640625f;
-            quads[i].v1 = 0.9453125f;
-            (quads + ARRAY_COUNT(entry_positions))[i].u0 = 0.19140625f;
-            (quads + ARRAY_COUNT(entry_positions))[i].v0 = 0.875f;
-            (quads + ARRAY_COUNT(entry_positions))[i].u1 = 0.25390625f;
-            (quads + ARRAY_COUNT(entry_positions))[i].v1 = 0.9453125f;
-            (quads + 2 * ARRAY_COUNT(entry_positions))[i].u0 = 0.31640625f;
-            (quads + 2 * ARRAY_COUNT(entry_positions))[i].v0 = 0.875f;
-            (quads + 2 * ARRAY_COUNT(entry_positions))[i].u1 = 0.37890625f;
-            (quads + 2 * ARRAY_COUNT(entry_positions))[i].v1 = 0.9453125f;
-            break;
-        }
-    }
-}
-
-void TAdSelectCurGC::reset_entries() {
-    s32 i;
-    selected_index = 0;
-    entry_count = 0;
-    confirmation = 0;
-    frame = -1;
-    pending_command = 0;
-    for (i = 0; i < ARRAY_COUNT(entry_alpha); i++) {
-        entry_alpha[i] = 0;
-    }
-}
-
 static const f32 cursor_end_cap_width = 16.0f;
 static const f32 cursor_end_caps_width = 32.0f;
-
-void TAdSelectCurGC::append_entry(const void *position) {
-    if (entry_count < ARRAY_COUNT(entry_positions)) {
-        copy_vec2(&entry_positions[entry_count], const_cast<void *>(position));
-        quads[entry_count].x0 = cursor_end_cap_width + entry_positions[entry_count].x;
-        quads[entry_count].y0 = entry_positions[entry_count].y;
-        quads[entry_count].x1 = quads[entry_count].x0 + (cursor_size.x - cursor_end_caps_width);
-        quads[entry_count].y1 = quads[entry_count].y0 + cursor_size.y;
-        (quads + ARRAY_COUNT(entry_positions))[entry_count].x0 = entry_positions[entry_count].x;
-        (quads + ARRAY_COUNT(entry_positions))[entry_count].y0 = entry_positions[entry_count].y;
-        (quads + ARRAY_COUNT(entry_positions))[entry_count].x1 = cursor_end_cap_width + (quads + ARRAY_COUNT(entry_positions))[entry_count].x0;
-        (quads + ARRAY_COUNT(entry_positions))[entry_count].y1 = (quads + ARRAY_COUNT(entry_positions))[entry_count].y0 + cursor_size.y;
-        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x0 = entry_positions[entry_count].x + (cursor_size.x - cursor_end_cap_width);
-        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y0 = entry_positions[entry_count].y;
-        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x1 = cursor_end_cap_width + (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x0;
-        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y1 = (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y0 + cursor_size.y;
-        entry_count++;
-    }
-}
-
-
 
 /* The two one-texture lists load_select_cursor_texture picks from by language
    (f256_ad for Japanese, f256_ad_eng otherwise) and keeps in menu_selection_cursor_texture_list */
@@ -122,6 +38,49 @@ NJS_TEXLIST *menu_selection_cursor_texture_list;
 
 // Read once: the language cannot change while the texture loads.
 extern const s32 current_language;
+
+void TAdSelectCurGC::set_draw_depth(f32 depth) { draw_depth = depth; }
+
+void load_select_cursor_texture() {
+    update_menu_cursor();
+    const char *names[5] = {"f256_ad", "f256_ad_eng", "f256_ad_eng", "f256_ad_eng", "f256_ad_eng"};
+    NJS_TEXLIST *lists[5] = {
+        &select_cursor_texture_list, &select_cursor_eng_texture_list, &select_cursor_eng_texture_list,
+        &select_cursor_eng_texture_list, &select_cursor_eng_texture_list,
+    };
+    NJS_TEXLIST *list = lists[current_language];
+    menu_selection_cursor_texture_list = list;
+    load_streamed_prs_texture(names[current_language], list);
+}
+
+void free_select_cursor_texture() {
+    if (menu_selection_cursor_texture_list != NULL) {
+        release_texture_list(menu_selection_cursor_texture_list);
+        menu_selection_cursor_texture_list = NULL;
+    }
+}
+
+TAdSelectCurGC::TAdSelectCurGC(TObject *parent, const NJS_POINT2 *position, const NJS_POINT2 *size)
+    : TObject(parent) {
+    s32 i;
+    m_name = TAdSelectCurGC::name;
+    copy_vec2(&entry_positions[0], const_cast<NJS_POINT2 *>(position));
+    copy_vec2(&cursor_size, const_cast<NJS_POINT2 *>(size));
+    selected_index = 0;
+    entry_count = 0;
+    confirmation = 0;
+    frame = -1;
+    navigation_locked = 0;
+    wait_directions_released = 0;
+    confirmation_disabled = 0;
+    pending_command = 0;
+    set_draw_depth(0.5555556f);
+    for (i = 0; i < ARRAY_COUNT(entry_alpha); i++) {
+        entry_alpha[i] = 0;
+    }
+}
+
+TAdSelectCurGC::~TAdSelectCurGC() {}
 
 void TAdSelectCurGC::run_task() {
     s32 ok;
@@ -192,44 +151,84 @@ void TAdSelectCurGC::run_task() {
     }
 }
 
-TAdSelectCurGC::~TAdSelectCurGC() {}
-TAdSelectCurGC::TAdSelectCurGC(TObject *parent, const NJS_POINT2 *position, const NJS_POINT2 *size)
-    : TObject(parent) {
+void TAdSelectCurGC::append_entry(const void *position) {
+    if (entry_count < ARRAY_COUNT(entry_positions)) {
+        copy_vec2(&entry_positions[entry_count], const_cast<void *>(position));
+        quads[entry_count].x0 = cursor_end_cap_width + entry_positions[entry_count].x;
+        quads[entry_count].y0 = entry_positions[entry_count].y;
+        quads[entry_count].x1 = quads[entry_count].x0 + (cursor_size.x - cursor_end_caps_width);
+        quads[entry_count].y1 = quads[entry_count].y0 + cursor_size.y;
+        (quads + ARRAY_COUNT(entry_positions))[entry_count].x0 = entry_positions[entry_count].x;
+        (quads + ARRAY_COUNT(entry_positions))[entry_count].y0 = entry_positions[entry_count].y;
+        (quads + ARRAY_COUNT(entry_positions))[entry_count].x1 = cursor_end_cap_width + (quads + ARRAY_COUNT(entry_positions))[entry_count].x0;
+        (quads + ARRAY_COUNT(entry_positions))[entry_count].y1 = (quads + ARRAY_COUNT(entry_positions))[entry_count].y0 + cursor_size.y;
+        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x0 = entry_positions[entry_count].x + (cursor_size.x - cursor_end_cap_width);
+        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y0 = entry_positions[entry_count].y;
+        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x1 = cursor_end_cap_width + (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].x0;
+        (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y1 = (quads + 2 * ARRAY_COUNT(entry_positions))[entry_count].y0 + cursor_size.y;
+        entry_count++;
+    }
+}
+
+void TAdSelectCurGC::reset_entries() {
     s32 i;
-    m_name = TAdSelectCurGC::name;
-    copy_vec2(&entry_positions[0], const_cast<NJS_POINT2 *>(position));
-    copy_vec2(&cursor_size, const_cast<NJS_POINT2 *>(size));
     selected_index = 0;
     entry_count = 0;
     confirmation = 0;
     frame = -1;
-    navigation_locked = 0;
-    wait_directions_released = 0;
-    confirmation_disabled = 0;
     pending_command = 0;
-    set_draw_depth(0.5555556f);
     for (i = 0; i < ARRAY_COUNT(entry_alpha); i++) {
         entry_alpha[i] = 0;
     }
 }
 
-void free_select_cursor_texture() {
-    if (menu_selection_cursor_texture_list != NULL) {
-        release_texture_list(menu_selection_cursor_texture_list);
-        menu_selection_cursor_texture_list = NULL;
+void TAdSelectCurGC::update_texture_rectangles(s32 frame) {
+    s32 i;
+    for (i = 0; i < static_cast<s32>(entry_count); i++) {
+        switch (confirmation_result()) {
+        case 0:
+            quads[i].u0 = 0.0625f;
+            quads[i].v0 = 0.875f;
+            quads[i].u1 = 0.125f;
+            quads[i].v1 = 0.9453125f;
+            (quads + ARRAY_COUNT(entry_positions))[i].u0 = 0.0f;
+            (quads + ARRAY_COUNT(entry_positions))[i].v0 = 0.875f;
+            (quads + ARRAY_COUNT(entry_positions))[i].u1 = 0.0625f;
+            (quads + ARRAY_COUNT(entry_positions))[i].v1 = 0.9453125f;
+            (quads + 2 * ARRAY_COUNT(entry_positions))[i].u0 = 0.125f;
+            (quads + 2 * ARRAY_COUNT(entry_positions))[i].v0 = 0.875f;
+            (quads + 2 * ARRAY_COUNT(entry_positions))[i].u1 = 0.1875f;
+            (quads + 2 * ARRAY_COUNT(entry_positions))[i].v1 = 0.9453125f;
+            break;
+        case 1:
+            quads[i].u0 = 0.25390625f;
+            quads[i].v0 = 0.875f;
+            quads[i].u1 = 0.31640625f;
+            quads[i].v1 = 0.9453125f;
+            (quads + ARRAY_COUNT(entry_positions))[i].u0 = 0.19140625f;
+            (quads + ARRAY_COUNT(entry_positions))[i].v0 = 0.875f;
+            (quads + ARRAY_COUNT(entry_positions))[i].u1 = 0.25390625f;
+            (quads + ARRAY_COUNT(entry_positions))[i].v1 = 0.9453125f;
+            (quads + 2 * ARRAY_COUNT(entry_positions))[i].u0 = 0.31640625f;
+            (quads + 2 * ARRAY_COUNT(entry_positions))[i].v0 = 0.875f;
+            (quads + 2 * ARRAY_COUNT(entry_positions))[i].u1 = 0.37890625f;
+            (quads + 2 * ARRAY_COUNT(entry_positions))[i].v1 = 0.9453125f;
+            break;
+        }
     }
 }
 
-void load_select_cursor_texture() {
-    update_menu_cursor();
-    const char *names[5] = {"f256_ad", "f256_ad_eng", "f256_ad_eng", "f256_ad_eng", "f256_ad_eng"};
-    NJS_TEXLIST *lists[5] = {
-        &select_cursor_texture_list, &select_cursor_eng_texture_list, &select_cursor_eng_texture_list,
-        &select_cursor_eng_texture_list, &select_cursor_eng_texture_list,
-    };
-    NJS_TEXLIST *list = lists[current_language];
-    menu_selection_cursor_texture_list = list;
-    load_streamed_prs_texture(names[current_language], list);
-}
+void TAdSelectCurGC::render() { if (TMainTask::get_render_pass() != 1) { set_color_blending_mode(0, 8); set_color_blending_mode(1, 10); draw_quads(); set_color_blending_mode(0, 8); set_color_blending_mode(1, 6); } }
 
-void TAdSelectCurGC::set_draw_depth(f32 depth) { draw_depth = depth; }
+void TAdSelectCurGC::draw_quads() {
+    u32 i;
+    for (i = 0; i < entry_count; i++) {
+        begin_screen_draw(1);
+        set_texture_list(menu_selection_cursor_texture_list);
+        set_draw_texture_and_color(0, (static_cast<u32>(entry_alpha[i]) << 24) | 0xFFFFFF);
+        draw_textured_quad_at_depth(&quads[i].x0, draw_depth);
+        draw_textured_quad_at_depth(&quads[i + ARRAY_COUNT(entry_positions)].x0, draw_depth);
+        draw_textured_quad_at_depth(&quads[i + 2 * ARRAY_COUNT(entry_positions)].x0, draw_depth);
+        end_screen_draw();
+    }
+}

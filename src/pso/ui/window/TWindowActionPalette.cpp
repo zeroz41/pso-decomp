@@ -32,10 +32,6 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-// Built with deferred code generation: data come first, functions come out
-// in reverse source order (so they are written last to first).
-#pragma defer_codegen on
-
 LAYOUT_ASSERT(palette_children_offset, offsetof(TWindowActionPalette, entry_list) == 0x24);
 LAYOUT_ASSERT(palette_x_offset, offsetof(TWindowActionPalette, frame_position[0]) == 0x40);
 LAYOUT_ASSERT(palette_resources_offset, offsetof(TWindowActionPalette, resources) == 0x60);
@@ -43,16 +39,7 @@ LAYOUT_ASSERT(palette_state_offset, offsetof(TWindowActionPalette, state) == 0x6
 LAYOUT_ASSERT(palette_scale_offset, offsetof(TWindowActionPalette, scale) == 0x70);
 LAYOUT_ASSERT(palette_size, sizeof(TWindowActionPalette) == 0x78);
 
-#pragma push
-#pragma readonly_strings on
 const char *TWindowActionPalette::class_name = "TWindowActionPalette";
-#pragma pop
-
-
-// update_palette_item_count_label is the first caller of these two: their copies close the TU.
-void TWindowLayoutEntry::hide() { flags |= 2; }
-void TWindowLayoutEntry::show() { flags &= ~2; }
-
 
 const PaletteItemKind action_palette_item_kinds[13] = {
     {0, 0}, {0, 1}, {0, 2}, {1, 0}, {1, 1}, {1, 2}, {6, 0},
@@ -108,6 +95,10 @@ ActionPaletteWindowLayout action_palette_layout_entries = {
 WindowDescriptor twindow_action_palette_layout = {
     {150.0f, 107.0f}, 50000.0f, &action_palette_layout_entries, 0xB28,
 };
+
+// update_palette_item_count_label is the first caller of these two: their copies close the TU.
+void TWindowLayoutEntry::hide() { flags |= 2; }
+void TWindowLayoutEntry::show() { flags &= ~2; }
 
 TWindowActionPalette::TWindowActionPalette(s32 slot) : TWindowBase((u8 *)&twindow_action_palette_layout, (s16)slot, (u8 *)(get_window_layout_position(31))) {
     u32 i;
@@ -205,6 +196,7 @@ void TWindowActionPalette::render() {
     draw_frame(context);
 }
 
+#pragma push
 #pragma fp_contract on
 void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
     TexturedQuad corner;
@@ -265,7 +257,7 @@ void TWindowActionPalette::draw_frame(WindowDrawContext *ctx) {
         end_window_sweep_draw(2);
     }
 }
-#pragma fp_contract reset
+#pragma pop
 
 void TWindowActionPalette::update_slot_sprites(int idx, u16 mode, u16 slot) {
     TObjPlayer *player;
@@ -410,6 +402,7 @@ void draw_action_palette_icon(WindowSpritePart *icon, u16 group, u16 index) {
     icon->v1 = icon->v1 / 256.0f;
 }
 
+#pragma push
 #pragma fp_contract on
 void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePart *icon, u16 group, u16 index, s32 client_id) {
     s32 v;
@@ -439,7 +432,7 @@ void update_palette_item_count_label(TWindowLayoutNumber *label, WindowSpritePar
     label->x = FUSED_ADD_MUL(icon->x - -25.0f, 0.5f, label->width);
     label->y = icon->y - -28.0f;
 }
-#pragma fp_contract reset
+#pragma pop
 
 s32 get_palette_consumable_count(u16 slot, s32 client_id) {
     TObjPlayer *player = get_player_by_client_id(client_id);

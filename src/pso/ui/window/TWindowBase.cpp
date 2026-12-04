@@ -1,3 +1,4 @@
+#pragma defer_codegen off
 #include "pso/render/GinjaTexture.h"
 #include <ginja/FloatRound.h>
 #include <ginja/GinjaTextureHeader.h>

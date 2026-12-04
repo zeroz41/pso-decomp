@@ -50,9 +50,6 @@ u32 TBoss7Tentacle::needle_offsets[14];
 NJS_MOTION *boss7_tentacle_needle_motions[4];
 NJS_OBJECT *boss7_tentacle_needle_model;
 
-// Written last-to-first: built with -inline off,deferred, which emits functions in reverse source order
-// (the Needle vtable precedes the Tentacle one although every Needle virtual comes first).
-
 void TBoss7Tentacle::load_static_resource() {
     NJS_OBJECT *src;
     NJS_OBJECT *dst;

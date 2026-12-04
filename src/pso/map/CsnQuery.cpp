@@ -32,49 +32,533 @@ CsnGroup *csn_query_groups[256];
 __declspec(section ".data") CsnHit csn_hit_storage;
 WallRayResult csn_query_map_object;
 
-void csn_debug_hook_under_query(void) {  }
-void csn_debug_hook_contact_color(CsnContact *contact, NJS_ARGB *color) {  }
-void csn_debug_hook_hit_record(CsnHit *hit) {  }
-void csn_debug_hook_group_list(CsnGroup *const *groups) {  }
-// name is the calling query's own name, such as "csnLookAt()".
-void csn_debug_hook_query_name(const char *name) {  }
-void csn_debug_hook_query_begin(void) {  }
-void csn_debug_hook_origin_vector(const Vec *) {  }
-void csn_debug_hook_segment(const Vec *, const Vec *) {  }
 
-s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const Vec *d, f32 radius, f32 hsq, f32 inv) {
-    f32 x;
-    f32 z;
-    f32 cx;
-    f32 cz;
-    f32 ddx;
-    f32 ddz;
-    f32 proj;
-    f32 dx;
-    f32 dz;
-    f32 dist;
-    cz = c->z;
-    cx = c->x;
-    x = cx - o->x;
-    z = cz - o->z;
-    ddz = d->z;
-    ddx = d->x;
-    proj = __fmadds(ddx, x, ddz * z);
-    if (proj > 0.0f) {
-        if (proj >= hsq) {
-            dx = e->x - cx;
-            dz = e->z - cz;
-            dist = __fmadds(dx, dx, dz * dz);
-        } else {
-            f32 t = proj * inv;
-            dz = __fnmsubs(t, ddz, z);
-            dx = __fnmsubs(t, ddx, x);
-            dist = __fmadds(dx, dx, dz * dz);
+void alloc_wall_query_buffer(void) { wall_query_scene_buffer = new WallPolygon[512]; }
+
+void free_wall_query_buffer(void) {
+    if (wall_query_scene_buffer != NULL) {
+        delete[] wall_query_scene_buffer;
+        wall_query_scene_buffer = NULL;
+    }
+}
+
+#include "pso/map/CsnQueryHelpers.h"
+
+CsnHit *csnVector(const Vec *from, const Vec *to, u32 mask) {
+    CsnHit *hit;
+    csn_debug_hook_query_begin();
+    hit = &csn_hit_storage;
+    Vec *from_vec = (Vec *)from;
+    Vec *to_vec = (Vec *)to;
+    if (query_collision_segment_groups(from_vec, to_vec, mask) == NULL) {
+        hit = NULL;
+    } else if (query_segment_wall_meshes(from_vec, to_vec, mask, csn_query_groups) == 0) {
+        hit = NULL;
+    }
+    csn_debug_hook_query_name("csnVector()");
+    return hit;
+}
+
+CsnHit *csnVecterUnder(Vec *origin, u32 mask) {
+    CsnHit *hit;
+    csn_debug_hook_under_query();
+    csn_debug_hook_query_begin();
+    csn_debug_hook_origin_vector(origin);
+    hit = &csn_hit_storage;
+    if (select_ground_query_groups(origin, mask) == NULL) {
+        hit = NULL;
+    } else if (evaluate_ground_triangles(origin, mask, csn_query_groups) == 0) {
+        hit = NULL;
+    }
+    csn_debug_hook_query_name("csnVecterUnder()");
+    return hit;
+}
+
+CsnHit *csnVectorUnder(Vec *origin, CsnGroup **cached_groups, u32 mask) {
+    CsnHit *hit;
+    csn_debug_hook_under_query();
+    csn_debug_hook_query_begin();
+    csn_debug_hook_origin_vector(origin);
+    hit = &csn_hit_storage;
+    if (*cached_groups == NULL) {
+        if (refill_csn_candidate_cache(origin, cached_groups, mask) == NULL) {
+            hit = NULL;
+        } else if (evaluate_ground_triangles(origin, mask, cached_groups) == 0) {
+            hit = NULL;
         }
     } else {
-        dist = __fmadds(x, x, z * z);
+        if (evaluate_ground_triangles(origin, mask, cached_groups) != 0) {
+            goto done;
+        }
+        if (refill_csn_candidate_cache(origin, cached_groups, mask) == NULL) {
+            hit = NULL;
+        } else if (evaluate_ground_triangles(origin, mask, cached_groups) == 0) {
+            hit = NULL;
+        }
     }
-    return dist <= radius * radius;
+done:
+    csn_debug_hook_query_name("csnVectorUnder(Use Buffer)");
+    return hit;
+}
+
+CsnHit *csnLookAt(const Vec *from, const Vec *to) {
+    CsnHit *hit;
+    csn_debug_hook_query_begin();
+    hit = &csn_hit_storage;
+    csn_debug_hook_segment(from, to);
+    if (select_segment_query_groups(from, to) == NULL) {
+        hit = NULL;
+    } else if (check_line_hits_walls((Vec *)from, (Vec *)to, 0x8000, csn_query_groups) == 0) {
+        hit = NULL;
+    }
+    csn_debug_hook_query_name("csnLookAt()");
+    return hit;
+}
+
+WallRayResult *query_wall_radial(WallRayQuery *query) {
+    WallRayResult *r;
+    csn_debug_hook_query_begin();
+    r = &csn_query_map_object;
+    if (prepare_wall_query_polygons(&query->origin, query->radius, query->mask) == 0) {
+        r = 0;
+    } else if (select_deepest_wall_ray(query, r) == 0) {
+        r = 0;
+    }
+    csn_debug_hook_query_name("csnCheckPluralVector()");
+    return r;
+}
+
+WallRayResult *query_prepared_wall_polygons(WallRayQuery *query) {
+    WallRayResult *r;
+    csn_debug_hook_query_begin();
+    r = &csn_query_map_object;
+    if (select_deepest_wall_ray(query, r) == 0) {
+        r = 0;
+    }
+    csn_debug_hook_query_name("csnCheckPluralVectorPolyBuff()");
+    return r;
+}
+
+CsnGroup *query_collision_segment_groups(Vec *a, Vec *b, u32 mask) {
+    Vec d;
+    s32 n;
+    CsnGroup *w;
+    CsnGroup **src;
+    CsnGroup **dst;
+    f32 len;
+    f32 lenSq;
+    f32 inv;
+    f32 r;
+    f32 dsq;
+    n = 0;
+    src = TObjMapCsn::get_collision_controller()->get_collision_groups();
+    dst = csn_query_groups;
+    vsub(a, b, &d);
+    len = vector_length(&d);
+    lenSq = d.x * d.x + d.z * d.z;
+    if (0.0f == lenSq) {
+        lenSq = 1e-5f;
+    }
+    inv = 1.0f / lenSq;
+    newton_sqrtf(lenSq);
+    while ((w = *src++) != NULL) {
+        if (w->flags & mask) {
+            scratch_vec.x = w->center.x - a->x;
+            scratch_vec.z = w->center.z - a->z;
+            dsq = scratch_vec.x * scratch_vec.x + scratch_vec.z * scratch_vec.z;
+            r = len + w->radius;
+            r *= r;
+            if (dsq <= r) {
+                if (calc_segment_xz_distance_sq(&w->center, a, b, &d, w->radius, lenSq, inv) != 0) {
+                    if (++n >= 256) {
+                        break;
+                    }
+                    *dst++ = w;
+                }
+            }
+        }
+    }
+    *dst = NULL;
+    csn_debug_hook_group_list(csn_query_groups);
+    return csn_query_groups[0];
+}
+
+#pragma push
+#pragma scheduling off
+
+void WallPolygon::copy_wall_polygon(const CsnFace *source) {
+    // The first two indices are one aligned word in each record.
+    *reinterpret_cast<u32 *>(face.vertex) = *reinterpret_cast<const u32 *>(source->vertex);
+    face.vertex[2] = source->vertex[2];
+    face.flags = source->flags;
+    __memcpy(&face.normal, &source->normal, sizeof(Vec));
+    __memcpy(&face.center, &source->center, sizeof(Vec));
+    face.radius = source->radius;
+}
+#pragma pop
+
+s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
+    const volatile Vec *pos = origin;
+    s32 i;
+    s32 count;
+    s32 cnt;
+    CsnFace *face;
+    CsnModel *model;
+    WallPolygon *out;
+    CsnGroup **src;
+    CsnGroup *g;
+    s32 n;
+    CsnGroup **dst;
+    src = TObjMapCsn::get_collision_controller()->get_collision_groups();
+    if (src == NULL) {
+        return 0;
+    }
+    n = 0;
+    dst = csn_query_groups;
+    while ((g = *src++) != NULL) {
+        if (g->flags & mask) {
+            f32 b;
+            const volatile f32 &center_z = g->center.z;
+            f32 z = center_z;
+            f32 dz = z - pos->z;
+            f32 dx = g->center.x - pos->x;
+            b = r + g->radius;
+            b *= b;
+            if (__fmadds(dx, dx, dz * dz) <= b) {
+                if (++n >= 256) {
+                    break;
+                }
+                *dst++ = g;
+            }
+        }
+    }
+    *dst = NULL;
+    src = csn_query_groups;
+    out = wall_query_scene_buffer;
+    cnt = 0;
+    while ((g = *src++) != NULL) {
+        model = g->model;
+        count = model->face_count;
+        face = model->faces;
+        for (i = 0; i < count; face++, i++) {
+            const volatile f32 &center_z = face->center.z;
+            f32 z = center_z;
+            f32 dz = z - pos->z;
+            f32 dx = face->center.x - pos->x;
+            f32 b = r + face->radius;
+            b *= b;
+            if (__fmadds(dx, dx, dz * dz) <= b) {
+                if (++cnt >= 512) {
+                    break;
+                }
+                out->copy_wall_polygon(face);
+                out->vertices = model->vertices;
+                out++;
+            }
+        }
+    }
+    out->vertices = NULL;
+    return cnt;
+}
+
+CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to) {
+    Vec d;
+    s32 n;
+    CsnGroup *w;
+    CsnGroup **src;
+    CsnGroup **dst;
+    f32 len;
+    f32 lenSq;
+    f32 inv;
+    f32 r;
+    f32 dsq;
+    n = 0;
+    src = TObjMapCsn::get_collision_controller()->get_collision_groups();
+    dst = csn_query_groups;
+    vsub(from, to, &d);
+    lenSq = d.x * d.x + d.z * d.z;
+    if (0.0f == lenSq) {
+        lenSq = 1e-5f;
+    }
+    inv = 1.0f / lenSq;
+    len = newton_sqrtf(lenSq);
+    while ((w = *src++) != NULL) {
+        if (w->flags & 0x8000) {
+            vsub(from, &w->center, &scratch_vec);
+            dsq = vec_squared_length(&scratch_vec);
+            r = len + w->radius;
+            r *= r;
+            if (dsq <= r) {
+                if (calc_segment_xz_distance_sq(&w->center, from, to, &d, w->radius, lenSq, inv) != 0) {
+                    if (++n >= 256) {
+                        break;
+                    }
+                    *dst++ = w;
+                }
+            }
+        }
+    }
+    *dst = NULL;
+    csn_debug_hook_group_list(csn_query_groups);
+    return csn_query_groups[0];
+}
+
+CsnGroup *select_ground_query_groups(const Vec *origin, u32 mask) {
+  const volatile Vec *position = origin;
+  f32 dx;
+  f32 dz;
+  f32 r;
+  int capacityReached;
+  s32 count = 0;
+  CsnGroup **input;
+  CsnGroup *group;
+  float zSquared;
+  CsnGroup **output;
+  float zDelta;
+  input = TObjMapCsn::get_collision_controller()->get_collision_groups();
+  output = csn_query_groups;
+  while ((group = *(input++)) != 0)
+  {
+    if (group->flags & mask)
+    {
+      const volatile f32 *groupZ = &group->center.z;
+      f32 centerZ = *groupZ;
+      zDelta = centerZ - position->z;
+      dz = zDelta;
+      r = group->radius;
+      r = r * r;
+      dx = group->center.x - position->x;
+      zSquared = dz * dz;
+      if (__fmadds(dx, dx, zSquared) <= r)
+      {
+        count++;
+        capacityReached = count >= 256;
+        if (capacityReached)
+        {
+          break;
+        }
+        *(output++) = group;
+      }
+    }
+  }
+  *output = 0;
+  return csn_query_groups[0];
+}
+
+CsnGroup *refill_csn_candidate_cache(Vec *origin, CsnGroup **out_groups, u32 mask) {
+    f32 rr;
+    f32 dz;
+    f32 dx;
+    s32 n = 0;
+    CsnGroup **it;
+    CsnGroup *m;
+    CsnGroup **first;
+    it = TObjMapCsn::get_collision_controller()->get_collision_groups();
+    first = out_groups;
+    while ((m = *it++) != 0) {
+        if ((m->flags & mask) && !(m->flags & 0x40000000)) {
+            dz = m->center.z - origin->z;
+            dx = m->center.x - origin->x;
+            rr = m->radius;
+            rr *= rr;
+            if (__fmadds(dx, dx, dz * dz) <= rr) {
+                n++;
+                if (n >= 15) {
+                    break;
+                }
+                *out_groups++ = m;
+            }
+        }
+    }
+    *out_groups = 0;
+    return *first;
+}
+
+s32 intersect_wall_triangle_one_sided(Vec *origin, Vec *dir, u32 mask, CsnFace *face, Vec *vertices, s32 mode) {
+    Vec n;
+    Vec *v;
+    Vec *v1;
+    f32 denom;
+    f32 t;
+
+    if ((face->flags & mask) == 0) {
+        return 0;
+    }
+    n.x = face->normal.x;
+    n.y = face->normal.y;
+    n.z = face->normal.z;
+    denom = vec3_dot(dir, &n);
+    if (denom >= -1e-5f) {
+        return 0;
+    }
+    v = &vertices[face->vertex[0]];
+    scratch_vec.x = origin->x - v->x;
+    scratch_vec.y = origin->y - v->y;
+    scratch_vec.z = origin->z - v->z;
+    t = vec3_dot(&scratch_vec, &n);
+    if (t <= 1e-5f) {
+        return 0;
+    }
+    t = -(t / denom);
+    if (t > 1.0f || t < 0.0f) {
+        return 0;
+    }
+    scratch_vec5.x = __fmadds(dir->x, t, origin->x);
+    scratch_vec5.y = __fmadds(dir->y, t, origin->y);
+    scratch_vec5.z = __fmadds(dir->z, t, origin->z);
+    v1 = &vertices[face->vertex[1]];
+    vsub(&scratch_vec5, v, &scratch_vec);
+    vsub(&scratch_vec5, v1, &scratch_vec2);
+    vec3_cross(&scratch_vec, &scratch_vec2, &scratch_vec4);
+    if (vec3_dot(&scratch_vec4, &n) < 0.0f) {
+        return 0;
+    }
+    vsub(&scratch_vec5, &vertices[face->vertex[2]], &scratch_vec3);
+    vec3_cross(&scratch_vec2, &scratch_vec3, &scratch_vec4);
+    if (vec3_dot(&scratch_vec4, &n) < 0.0f) {
+        return 0;
+    }
+    vec3_cross(&scratch_vec3, &scratch_vec, &scratch_vec4);
+    if (vec3_dot(&scratch_vec4, &n) < 0.0f) {
+        return 0;
+    }
+    switch (mode) {
+    case 0:
+        if (t < csn_query_nearest_hit_t) {
+            csn_query_nearest_hit_t = t;
+            csn_query_hit_buffer->hit_mask = 1;
+            VecCopy(&wall_query_hit_result->point, &scratch_vec5);
+            VecCopy(&wall_query_hit_result->normal, &n);
+            wall_query_hit_result->flags = face->flags;
+        }
+        break;
+    case 1:
+        csn_query_hit_buffer->hit_mask = 1;
+        VecCopy(&wall_query_hit_result->point, &scratch_vec5);
+        VecCopy(&wall_query_hit_result->normal, &n);
+        wall_query_hit_result->flags = face->flags;
+        break;
+    case 2:
+        if (csn_query_hit_count >= 32) {
+            return 0;
+        }
+        csn_query_hit_buffer->hit_mask = 1;
+        VecCopy(&wall_query_hit_result->point, &scratch_vec5);
+        VecCopy(&wall_query_hit_result->normal, &n);
+        wall_query_hit_result->flags = face->flags;
+        wall_query_hit_result++;
+        csn_query_hit_count++;
+        break;
+    case 3:
+        if (t < csn_query_nearest_hit_t) {
+            csn_query_nearest_hit_t = t;
+            VecCopy(&wall_query_hit_result->point, &scratch_vec5);
+            VecCopy(&wall_query_hit_result->normal, &n);
+            wall_query_hit_result->flags = face->flags;
+        }
+        break;
+    }
+    return 1;
+}
+
+s32 check_line_hits_walls(Vec *from, Vec *to, u32 mask, CsnGroup **groups) {
+    Vec dir;
+    CsnModel *model;
+    s32 i;
+    s32 n;
+    Vec *vertices;
+    CsnFace *face;
+    csn_query_hit_buffer = &csn_hit_storage;
+    csn_query_hit_buffer->hit_mask = 0;
+    wall_query_hit_result = csn_query_hit_buffer->contact;
+    vsub(from, to, &dir);
+    for (; *groups != NULL; groups++) {
+        model = (*groups)->model;
+        i = 0;
+        n = model->face_count;
+        face = model->faces;
+        vertices = model->vertices;
+        for (; i < n; i++, face++) {
+            if (intersect_wall_triangle_one_sided(from, &dir, mask, face, vertices, 1) != 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+s32 query_segment_wall_meshes(Vec *from, Vec *to, u32 mask, CsnGroup **groups) {
+    Vec dir;
+    CsnModel *model;
+    s32 i;
+    s32 n;
+    Vec *vertices;
+    CsnFace *face;
+    csn_debug_hook_segment(from, to);
+    csn_query_hit_buffer = &csn_hit_storage;
+    csn_query_hit_buffer->hit_mask = 0;
+    wall_query_hit_result = csn_query_hit_buffer->contact;
+    csn_query_nearest_hit_t = 2.0f;
+    vsub(from, to, &dir);
+    for (; *groups != NULL; groups++) {
+        model = (*groups)->model;
+        i = 0;
+        n = model->face_count;
+        face = model->faces;
+        vertices = model->vertices;
+        for (; i < n; i++, face++) {
+            intersect_wall_triangle_one_sided(from, &dir, mask, face, vertices, 0);
+        }
+    }
+    return csn_query_hit_buffer->hit_mask;
+}
+
+s32 select_deepest_wall_ray(WallRayQuery *q, WallRayResult *r) {
+    Vec end;
+    s32 i;
+    s32 n;
+    Vec *off;
+    CsnContact *hit;
+    f32 d;
+    i = 0;
+    r->header.hit_mask = 0;
+    r->index = -1;
+    r->depth = -1.0f;
+    off = q->rays;
+    hit = r->header.contact;
+    n = q->count;
+    for (; i < n; off++, hit++, i++) {
+        end.x = q->origin.x + off->x;
+        end.y = q->origin.y + off->y;
+        end.z = q->origin.z + off->z;
+        if (query_wall_segment(&q->origin, &end, q->mask, hit) != 0) {
+            f32 dz = end.z - hit->point.z;
+            f32 dx = end.x - hit->point.x;
+            d = fabs_float(__fmadds(dx, hit->normal.x, dz * hit->normal.z));
+            if (r->depth < d) {
+                r->header.hit_mask = 1;
+                r->depth = d;
+                r->index = i;
+            }
+        }
+    }
+    return r->header.hit_mask;
+}
+
+s32 query_wall_segment(Vec *from, Vec *to, u32 mask, CsnContact *hit) {
+    Vec dir;
+    s32 r;
+    WallPolygon *p = wall_query_scene_buffer;
+    vsub(from, to, &dir);
+    r = 0;
+    wall_query_hit_result = hit;
+    csn_query_nearest_hit_t = 2.0f;
+    for (; p->vertices != NULL; p++) {
+        if (intersect_wall_triangle_one_sided(from, &dir, mask, &p->face, p->vertices, 3) != 0) {
+            r = 1;
+        }
+    }
+    return r;
 }
 
 // Drops a vertical ray from origin through the faces of the listed groups and
@@ -83,6 +567,8 @@ s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const 
 #define GT_TMAX 2.0f       /* no hit yet */
 #define GT_EPS_NY (1e-5f)    /* skip walls (normal y) */
 #define GT_EPS_EDGE (-1e-4f) /* edge test tolerance */
+
+#pragma push
 #pragma fp_contract on
 s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg) {
   Vec *origin = origin_arg;
@@ -263,536 +749,53 @@ s32 evaluate_ground_triangles(Vec *origin_arg, u32 mask_arg, CsnGroup **list_arg
 
   return hdr->hit_mask & 1;
 }
-#pragma fp_contract reset
+#pragma pop
+
+s32 calc_segment_xz_distance_sq(const Vec *c, const Vec *o, const Vec *e, const Vec *d, f32 radius, f32 hsq, f32 inv) {
+    f32 x;
+    f32 z;
+    f32 cx;
+    f32 cz;
+    f32 ddx;
+    f32 ddz;
+    f32 proj;
+    f32 dx;
+    f32 dz;
+    f32 dist;
+    cz = c->z;
+    cx = c->x;
+    x = cx - o->x;
+    z = cz - o->z;
+    ddz = d->z;
+    ddx = d->x;
+    proj = __fmadds(ddx, x, ddz * z);
+    if (proj > 0.0f) {
+        if (proj >= hsq) {
+            dx = e->x - cx;
+            dz = e->z - cz;
+            dist = __fmadds(dx, dx, dz * dz);
+        } else {
+            f32 t = proj * inv;
+            dz = __fnmsubs(t, ddz, z);
+            dx = __fnmsubs(t, ddx, x);
+            dist = __fmadds(dx, dx, dz * dz);
+        }
+    } else {
+        dist = __fmadds(x, x, z * z);
+    }
+    return dist <= radius * radius;
+}
 #undef GT_DOWN
 #undef GT_TMAX
 #undef GT_EPS_NY
 #undef GT_EPS_EDGE
+void csn_debug_hook_segment(const Vec *, const Vec *) {  }
+void csn_debug_hook_origin_vector(const Vec *) {  }
+void csn_debug_hook_query_begin(void) {  }
+// name is the calling query's own name, such as "csnLookAt()".
+void csn_debug_hook_query_name(const char *name) {  }
+void csn_debug_hook_group_list(CsnGroup *const *groups) {  }
+void csn_debug_hook_hit_record(CsnHit *hit) {  }
+void csn_debug_hook_contact_color(CsnContact *contact, NJS_ARGB *color) {  }
 
-s32 query_wall_segment(Vec *from, Vec *to, u32 mask, CsnContact *hit) {
-    Vec dir;
-    s32 r;
-    WallPolygon *p = wall_query_scene_buffer;
-    vsub(from, to, &dir);
-    r = 0;
-    wall_query_hit_result = hit;
-    csn_query_nearest_hit_t = 2.0f;
-    for (; p->vertices != NULL; p++) {
-        if (intersect_wall_triangle_one_sided(from, &dir, mask, &p->face, p->vertices, 3) != 0) {
-            r = 1;
-        }
-    }
-    return r;
-}
-
-s32 select_deepest_wall_ray(WallRayQuery *q, WallRayResult *r) {
-    Vec end;
-    s32 i;
-    s32 n;
-    Vec *off;
-    CsnContact *hit;
-    f32 d;
-    i = 0;
-    r->header.hit_mask = 0;
-    r->index = -1;
-    r->depth = -1.0f;
-    off = q->rays;
-    hit = r->header.contact;
-    n = q->count;
-    for (; i < n; off++, hit++, i++) {
-        end.x = q->origin.x + off->x;
-        end.y = q->origin.y + off->y;
-        end.z = q->origin.z + off->z;
-        if (query_wall_segment(&q->origin, &end, q->mask, hit) != 0) {
-            f32 dz = end.z - hit->point.z;
-            f32 dx = end.x - hit->point.x;
-            d = fabs_float(__fmadds(dx, hit->normal.x, dz * hit->normal.z));
-            if (r->depth < d) {
-                r->header.hit_mask = 1;
-                r->depth = d;
-                r->index = i;
-            }
-        }
-    }
-    return r->header.hit_mask;
-}
-
-s32 query_segment_wall_meshes(Vec *from, Vec *to, u32 mask, CsnGroup **groups) {
-    Vec dir;
-    CsnModel *model;
-    s32 i;
-    s32 n;
-    Vec *vertices;
-    CsnFace *face;
-    csn_debug_hook_segment(from, to);
-    csn_query_hit_buffer = &csn_hit_storage;
-    csn_query_hit_buffer->hit_mask = 0;
-    wall_query_hit_result = csn_query_hit_buffer->contact;
-    csn_query_nearest_hit_t = 2.0f;
-    vsub(from, to, &dir);
-    for (; *groups != NULL; groups++) {
-        model = (*groups)->model;
-        i = 0;
-        n = model->face_count;
-        face = model->faces;
-        vertices = model->vertices;
-        for (; i < n; i++, face++) {
-            intersect_wall_triangle_one_sided(from, &dir, mask, face, vertices, 0);
-        }
-    }
-    return csn_query_hit_buffer->hit_mask;
-}
-
-s32 check_line_hits_walls(Vec *from, Vec *to, u32 mask, CsnGroup **groups) {
-    Vec dir;
-    CsnModel *model;
-    s32 i;
-    s32 n;
-    Vec *vertices;
-    CsnFace *face;
-    csn_query_hit_buffer = &csn_hit_storage;
-    csn_query_hit_buffer->hit_mask = 0;
-    wall_query_hit_result = csn_query_hit_buffer->contact;
-    vsub(from, to, &dir);
-    for (; *groups != NULL; groups++) {
-        model = (*groups)->model;
-        i = 0;
-        n = model->face_count;
-        face = model->faces;
-        vertices = model->vertices;
-        for (; i < n; i++, face++) {
-            if (intersect_wall_triangle_one_sided(from, &dir, mask, face, vertices, 1) != 0) {
-                return 1;
-            }
-        }
-    }
-    return 0;
-}
-
-s32 intersect_wall_triangle_one_sided(Vec *origin, Vec *dir, u32 mask, CsnFace *face, Vec *vertices, s32 mode) {
-    Vec n;
-    Vec *v;
-    Vec *v1;
-    f32 denom;
-    f32 t;
-
-    if ((face->flags & mask) == 0) {
-        return 0;
-    }
-    n.x = face->normal.x;
-    n.y = face->normal.y;
-    n.z = face->normal.z;
-    denom = vec3_dot(dir, &n);
-    if (denom >= -1e-5f) {
-        return 0;
-    }
-    v = &vertices[face->vertex[0]];
-    scratch_vec.x = origin->x - v->x;
-    scratch_vec.y = origin->y - v->y;
-    scratch_vec.z = origin->z - v->z;
-    t = vec3_dot(&scratch_vec, &n);
-    if (t <= 1e-5f) {
-        return 0;
-    }
-    t = -(t / denom);
-    if (t > 1.0f || t < 0.0f) {
-        return 0;
-    }
-    scratch_vec5.x = __fmadds(dir->x, t, origin->x);
-    scratch_vec5.y = __fmadds(dir->y, t, origin->y);
-    scratch_vec5.z = __fmadds(dir->z, t, origin->z);
-    v1 = &vertices[face->vertex[1]];
-    vsub(&scratch_vec5, v, &scratch_vec);
-    vsub(&scratch_vec5, v1, &scratch_vec2);
-    vec3_cross(&scratch_vec, &scratch_vec2, &scratch_vec4);
-    if (vec3_dot(&scratch_vec4, &n) < 0.0f) {
-        return 0;
-    }
-    vsub(&scratch_vec5, &vertices[face->vertex[2]], &scratch_vec3);
-    vec3_cross(&scratch_vec2, &scratch_vec3, &scratch_vec4);
-    if (vec3_dot(&scratch_vec4, &n) < 0.0f) {
-        return 0;
-    }
-    vec3_cross(&scratch_vec3, &scratch_vec, &scratch_vec4);
-    if (vec3_dot(&scratch_vec4, &n) < 0.0f) {
-        return 0;
-    }
-    switch (mode) {
-    case 0:
-        if (t < csn_query_nearest_hit_t) {
-            csn_query_nearest_hit_t = t;
-            csn_query_hit_buffer->hit_mask = 1;
-            VecCopy(&wall_query_hit_result->point, &scratch_vec5);
-            VecCopy(&wall_query_hit_result->normal, &n);
-            wall_query_hit_result->flags = face->flags;
-        }
-        break;
-    case 1:
-        csn_query_hit_buffer->hit_mask = 1;
-        VecCopy(&wall_query_hit_result->point, &scratch_vec5);
-        VecCopy(&wall_query_hit_result->normal, &n);
-        wall_query_hit_result->flags = face->flags;
-        break;
-    case 2:
-        if (csn_query_hit_count >= 32) {
-            return 0;
-        }
-        csn_query_hit_buffer->hit_mask = 1;
-        VecCopy(&wall_query_hit_result->point, &scratch_vec5);
-        VecCopy(&wall_query_hit_result->normal, &n);
-        wall_query_hit_result->flags = face->flags;
-        wall_query_hit_result++;
-        csn_query_hit_count++;
-        break;
-    case 3:
-        if (t < csn_query_nearest_hit_t) {
-            csn_query_nearest_hit_t = t;
-            VecCopy(&wall_query_hit_result->point, &scratch_vec5);
-            VecCopy(&wall_query_hit_result->normal, &n);
-            wall_query_hit_result->flags = face->flags;
-        }
-        break;
-    }
-    return 1;
-}
-
-CsnGroup *refill_csn_candidate_cache(Vec *origin, CsnGroup **out_groups, u32 mask) {
-    f32 rr;
-    f32 dz;
-    f32 dx;
-    s32 n = 0;
-    CsnGroup **it;
-    CsnGroup *m;
-    CsnGroup **first;
-    it = TObjMapCsn::get_collision_controller()->get_collision_groups();
-    first = out_groups;
-    while ((m = *it++) != 0) {
-        if ((m->flags & mask) && !(m->flags & 0x40000000)) {
-            dz = m->center.z - origin->z;
-            dx = m->center.x - origin->x;
-            rr = m->radius;
-            rr *= rr;
-            if (__fmadds(dx, dx, dz * dz) <= rr) {
-                n++;
-                if (n >= 15) {
-                    break;
-                }
-                *out_groups++ = m;
-            }
-        }
-    }
-    *out_groups = 0;
-    return *first;
-}
-
-CsnGroup *select_ground_query_groups(const Vec *origin, u32 mask) {
-  const volatile Vec *position = origin;
-  f32 dx;
-  f32 dz;
-  f32 r;
-  int capacityReached;
-  s32 count = 0;
-  CsnGroup **input;
-  CsnGroup *group;
-  float zSquared;
-  CsnGroup **output;
-  float zDelta;
-  input = TObjMapCsn::get_collision_controller()->get_collision_groups();
-  output = csn_query_groups;
-  while ((group = *(input++)) != 0)
-  {
-    if (group->flags & mask)
-    {
-      const volatile f32 *groupZ = &group->center.z;
-      f32 centerZ = *groupZ;
-      zDelta = centerZ - position->z;
-      dz = zDelta;
-      r = group->radius;
-      r = r * r;
-      dx = group->center.x - position->x;
-      zSquared = dz * dz;
-      if (__fmadds(dx, dx, zSquared) <= r)
-      {
-        count++;
-        capacityReached = count >= 256;
-        if (capacityReached)
-        {
-          break;
-        }
-        *(output++) = group;
-      }
-    }
-  }
-  *output = 0;
-  return csn_query_groups[0];
-}
-
-CsnGroup *select_segment_query_groups(const Vec *from, const Vec *to) {
-    Vec d;
-    s32 n;
-    CsnGroup *w;
-    CsnGroup **src;
-    CsnGroup **dst;
-    f32 len;
-    f32 lenSq;
-    f32 inv;
-    f32 r;
-    f32 dsq;
-    n = 0;
-    src = TObjMapCsn::get_collision_controller()->get_collision_groups();
-    dst = csn_query_groups;
-    vsub(from, to, &d);
-    lenSq = d.x * d.x + d.z * d.z;
-    if (0.0f == lenSq) {
-        lenSq = 1e-5f;
-    }
-    inv = 1.0f / lenSq;
-    len = newton_sqrtf(lenSq);
-    while ((w = *src++) != NULL) {
-        if (w->flags & 0x8000) {
-            vsub(from, &w->center, &scratch_vec);
-            dsq = vec_squared_length(&scratch_vec);
-            r = len + w->radius;
-            r *= r;
-            if (dsq <= r) {
-                if (calc_segment_xz_distance_sq(&w->center, from, to, &d, w->radius, lenSq, inv) != 0) {
-                    if (++n >= 256) {
-                        break;
-                    }
-                    *dst++ = w;
-                }
-            }
-        }
-    }
-    *dst = NULL;
-    csn_debug_hook_group_list(csn_query_groups);
-    return csn_query_groups[0];
-}
-
-s32 prepare_wall_query_polygons(const Vec *origin, f32 r, u32 mask) {
-    const volatile Vec *pos = origin;
-    s32 i;
-    s32 count;
-    s32 cnt;
-    CsnFace *face;
-    CsnModel *model;
-    WallPolygon *out;
-    CsnGroup **src;
-    CsnGroup *g;
-    s32 n;
-    CsnGroup **dst;
-    src = TObjMapCsn::get_collision_controller()->get_collision_groups();
-    if (src == NULL) {
-        return 0;
-    }
-    n = 0;
-    dst = csn_query_groups;
-    while ((g = *src++) != NULL) {
-        if (g->flags & mask) {
-            f32 b;
-            const volatile f32 &center_z = g->center.z;
-            f32 z = center_z;
-            f32 dz = z - pos->z;
-            f32 dx = g->center.x - pos->x;
-            b = r + g->radius;
-            b *= b;
-            if (__fmadds(dx, dx, dz * dz) <= b) {
-                if (++n >= 256) {
-                    break;
-                }
-                *dst++ = g;
-            }
-        }
-    }
-    *dst = NULL;
-    src = csn_query_groups;
-    out = wall_query_scene_buffer;
-    cnt = 0;
-    while ((g = *src++) != NULL) {
-        model = g->model;
-        count = model->face_count;
-        face = model->faces;
-        for (i = 0; i < count; face++, i++) {
-            const volatile f32 &center_z = face->center.z;
-            f32 z = center_z;
-            f32 dz = z - pos->z;
-            f32 dx = face->center.x - pos->x;
-            f32 b = r + face->radius;
-            b *= b;
-            if (__fmadds(dx, dx, dz * dz) <= b) {
-                if (++cnt >= 512) {
-                    break;
-                }
-                out->copy_wall_polygon(face);
-                out->vertices = model->vertices;
-                out++;
-            }
-        }
-    }
-    out->vertices = NULL;
-    return cnt;
-}
-
-
-#pragma push
-#pragma scheduling off
-void WallPolygon::copy_wall_polygon(const CsnFace *source) {
-    // The first two indices are one aligned word in each record.
-    *reinterpret_cast<u32 *>(face.vertex) = *reinterpret_cast<const u32 *>(source->vertex);
-    face.vertex[2] = source->vertex[2];
-    face.flags = source->flags;
-    __memcpy(&face.normal, &source->normal, sizeof(Vec));
-    __memcpy(&face.center, &source->center, sizeof(Vec));
-    face.radius = source->radius;
-}
-#pragma pop
-
-CsnGroup *query_collision_segment_groups(Vec *a, Vec *b, u32 mask) {
-    Vec d;
-    s32 n;
-    CsnGroup *w;
-    CsnGroup **src;
-    CsnGroup **dst;
-    f32 len;
-    f32 lenSq;
-    f32 inv;
-    f32 r;
-    f32 dsq;
-    n = 0;
-    src = TObjMapCsn::get_collision_controller()->get_collision_groups();
-    dst = csn_query_groups;
-    vsub(a, b, &d);
-    len = vector_length(&d);
-    lenSq = d.x * d.x + d.z * d.z;
-    if (0.0f == lenSq) {
-        lenSq = 1e-5f;
-    }
-    inv = 1.0f / lenSq;
-    newton_sqrtf(lenSq);
-    while ((w = *src++) != NULL) {
-        if (w->flags & mask) {
-            scratch_vec.x = w->center.x - a->x;
-            scratch_vec.z = w->center.z - a->z;
-            dsq = scratch_vec.x * scratch_vec.x + scratch_vec.z * scratch_vec.z;
-            r = len + w->radius;
-            r *= r;
-            if (dsq <= r) {
-                if (calc_segment_xz_distance_sq(&w->center, a, b, &d, w->radius, lenSq, inv) != 0) {
-                    if (++n >= 256) {
-                        break;
-                    }
-                    *dst++ = w;
-                }
-            }
-        }
-    }
-    *dst = NULL;
-    csn_debug_hook_group_list(csn_query_groups);
-    return csn_query_groups[0];
-}
-
-WallRayResult *query_prepared_wall_polygons(WallRayQuery *query) {
-    WallRayResult *r;
-    csn_debug_hook_query_begin();
-    r = &csn_query_map_object;
-    if (select_deepest_wall_ray(query, r) == 0) {
-        r = 0;
-    }
-    csn_debug_hook_query_name("csnCheckPluralVectorPolyBuff()");
-    return r;
-}
-
-WallRayResult *query_wall_radial(WallRayQuery *query) {
-    WallRayResult *r;
-    csn_debug_hook_query_begin();
-    r = &csn_query_map_object;
-    if (prepare_wall_query_polygons(&query->origin, query->radius, query->mask) == 0) {
-        r = 0;
-    } else if (select_deepest_wall_ray(query, r) == 0) {
-        r = 0;
-    }
-    csn_debug_hook_query_name("csnCheckPluralVector()");
-    return r;
-}
-
-CsnHit *csnLookAt(const Vec *from, const Vec *to) {
-    CsnHit *hit;
-    csn_debug_hook_query_begin();
-    hit = &csn_hit_storage;
-    csn_debug_hook_segment(from, to);
-    if (select_segment_query_groups(from, to) == NULL) {
-        hit = NULL;
-    } else if (check_line_hits_walls((Vec *)from, (Vec *)to, 0x8000, csn_query_groups) == 0) {
-        hit = NULL;
-    }
-    csn_debug_hook_query_name("csnLookAt()");
-    return hit;
-}
-
-CsnHit *csnVectorUnder(Vec *origin, CsnGroup **cached_groups, u32 mask) {
-    CsnHit *hit;
-    csn_debug_hook_under_query();
-    csn_debug_hook_query_begin();
-    csn_debug_hook_origin_vector(origin);
-    hit = &csn_hit_storage;
-    if (*cached_groups == NULL) {
-        if (refill_csn_candidate_cache(origin, cached_groups, mask) == NULL) {
-            hit = NULL;
-        } else if (evaluate_ground_triangles(origin, mask, cached_groups) == 0) {
-            hit = NULL;
-        }
-    } else {
-        if (evaluate_ground_triangles(origin, mask, cached_groups) != 0) {
-            goto done;
-        }
-        if (refill_csn_candidate_cache(origin, cached_groups, mask) == NULL) {
-            hit = NULL;
-        } else if (evaluate_ground_triangles(origin, mask, cached_groups) == 0) {
-            hit = NULL;
-        }
-    }
-done:
-    csn_debug_hook_query_name("csnVectorUnder(Use Buffer)");
-    return hit;
-}
-CsnHit *csnVecterUnder(Vec *origin, u32 mask) {
-    CsnHit *hit;
-    csn_debug_hook_under_query();
-    csn_debug_hook_query_begin();
-    csn_debug_hook_origin_vector(origin);
-    hit = &csn_hit_storage;
-    if (select_ground_query_groups(origin, mask) == NULL) {
-        hit = NULL;
-    } else if (evaluate_ground_triangles(origin, mask, csn_query_groups) == 0) {
-        hit = NULL;
-    }
-    csn_debug_hook_query_name("csnVecterUnder()");
-    return hit;
-}
-
-
-CsnHit *csnVector(const Vec *from, const Vec *to, u32 mask) {
-    CsnHit *hit;
-    csn_debug_hook_query_begin();
-    hit = &csn_hit_storage;
-    Vec *from_vec = (Vec *)from;
-    Vec *to_vec = (Vec *)to;
-    if (query_collision_segment_groups(from_vec, to_vec, mask) == NULL) {
-        hit = NULL;
-    } else if (query_segment_wall_meshes(from_vec, to_vec, mask, csn_query_groups) == 0) {
-        hit = NULL;
-    }
-    csn_debug_hook_query_name("csnVector()");
-    return hit;
-}
-
-#include "pso/map/CsnQueryHelpers.h"
-
-void free_wall_query_buffer(void) {
-    if (wall_query_scene_buffer != NULL) {
-        delete[] wall_query_scene_buffer;
-        wall_query_scene_buffer = NULL;
-    }
-}
-
-void alloc_wall_query_buffer(void) { wall_query_scene_buffer = new WallPolygon[512]; }
+void csn_debug_hook_under_query(void) {  }

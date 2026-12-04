@@ -44,109 +44,76 @@
 
 static const Angle3 radial_particle_zero_angles = { 0, 0, 0 };
 
-
-TParticle *create_radial_particle(ParticleParam *entry, Vec *position, TObject *parent, u16 flags,
-                                      u16 target_id) {
-    return new TParticleRadial(entry, position, parent, flags, target_id);
+// Queues object's destruction and requests MAIN_PHASE_CHAR_SELECT (MAIN_PHASE_TITLE queued after it) with the audio streams stopped.
+void destroy_keyboard_objects(TObject *fade) {
+    fade->queue_destruction();
+    set_queued_main_phase(MAIN_PHASE_TITLE);
+    request_main_phase(MAIN_PHASE_CHAR_SELECT);
+    stop_audio_streams();
+    stop_cue_stream();
 }
 
-TParticle *create_random_particle(ParticleParam *param, Vec *pos, TObject *parent) {
-    return new TParticleRadial(param, pos, parent);
-}
-
-void TParticleRadial::check_radial_particle_retire() {
-    if ((age >= 1.0f) || (0.0f == vec_squared_length(&step))) {
-        queue_destruction();
-    }
-}
-
-void TParticleRadial::run_task() {
-    NJS_COLOR col;
-    Vec target;
-    f32 t[2];                  // [0] age this sprite.uv_index, [1] fade alpha; kept in memory
-    f32 fade_in;
-    f32 fade_out;
-    f32 rest;
-    f32 ch[3];
-    ParticleParam *p;
-    s32 frames;
-    u32 last;
-
-    speed *= param->speed_decay;
-    approach_vector_fixed_distance(&sprite.pos, &origin, &target, speed);
-    step.x = target.x - sprite.pos.x;
-    step.y = target.y - sprite.pos.y;
-    step.z = target.z - sprite.pos.z;
-    vec3_add_to(&sprite.pos, &step);
-    fade_in = 1.0f;
-    fade_out = fade_in;
-    size_x *= param->scale_decay;
-    size_y *= param->scale_decay;
-    age += age_rate;
-    p = param;
-    t[0] = age;
-    if (p->fade_in_end > t[0]) {
-        fade_in = t[0] * fade_in_scale;
-    }
-    rest = 1.0f - t[0];
-    if (rest < p->fade_out_start) {
-        fade_out = rest * fade_out_scale;
-    }
-    t[1] = (fade_in < fade_out) ? fade_in : fade_out;
-    if (particle_sprites[sprite_index]->definition->flags & 1) {
-        if (flags & 0x100) {
-            ch[0] = fade_particle_channel(__fmadds(p->color_rate[0], t[0], tint.r), t[1]);
-            ch[1] = fade_particle_channel(__fmadds(p->color_rate[1], t[0], tint.g), t[1]);
-            ch[2] = fade_particle_channel(__fmadds(p->color_rate[2], t[0], tint.b), t[1]);
-        } else {
-            ch[0] = fade_particle_channel(__fmadds(p->color_rate[0], t[0], p->color_base[0]), t[1]);
-            ch[1] = fade_particle_channel(__fmadds(p->color_rate[1], t[0], p->color_base[1]), t[1]);
-            ch[2] = fade_particle_channel(__fmadds(p->color_rate[2], t[0], p->color_base[2]), t[1]);
-        }
-        t[1] = 1.0f;
-    } else if (flags & 0x100) {
-        ch[0] = clamp_particle_channel(__fmadds(p->color_rate[0], t[0], tint.r));
-        ch[1] = clamp_particle_channel(__fmadds(p->color_rate[1], t[0], tint.g));
-        ch[2] = clamp_particle_channel(__fmadds(p->color_rate[2], t[0], tint.b));
+TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *parent)
+    : TParticle(entry, parent) {
+    ParticleParam *src = entry;
+    Vec *at = position;
+    s32 life;
+    sprite.pos.x = __fmadds(src->spawn_spread.x, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), at->x);
+    sprite.pos.y = __fmadds(src->spawn_spread.y, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), at->y);
+    sprite.pos.z = __fmadds(src->spawn_spread.z, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), at->z);
+    origin.x = at->x;
+    origin.y = at->y;
+    origin.z = at->z;
+    size_x = __fmadds(src->size_range, (1.0f / 32768.0f) * (f32)rand(), src->size_min);
+    size_y = size_x;
+    life = (s32)__fmadds((f32)src->life_range, (1.0f / 32768.0f) * (f32)rand(), (f32)src->life_min);
+    if (src->flags & 1) {
+        age_rate = 1.0f / (f32)particle_sprites[sprite_index]->definition->uv_count;
     } else {
-        ch[0] = clamp_particle_channel(__fmadds(p->color_rate[0], t[0], p->color_base[0]));
-        ch[1] = clamp_particle_channel(__fmadds(p->color_rate[1], t[0], p->color_base[1]));
-        ch[2] = clamp_particle_channel(__fmadds(p->color_rate[2], t[0], p->color_base[2]));
+        age_rate = 1.0f / (f32)life;
     }
-    col.argb.a = 254.0f * t[1];
-    col.argb.r = 254.0f * ch[0];
-    col.argb.g = 254.0f * ch[1];
-    col.argb.b = 254.0f * ch[2];
-    sprite.color = col.color;
-    frames = particle_sprites[sprite_index]->definition->uv_count;
-    if (param->flags & 0x10) {
-        sprite.uv_index = age * (frames - 1);
-    } else {
-        sprite.uv_index++;
-        if (frames <= sprite.uv_index) {
-            sprite.uv_index = 0;
-        }
+    speed = __fmadds(src->speed_range, (1.0f / 32768.0f) * (f32)rand(), src->speed_min);
+    step.x = 0.0f;
+    step.y = 0.0f;
+    step.z = 0.0f;
+    if (flags & 0x2000) {
+        request_indirect_effect(0x1F);
     }
-    if (flags & 0x10) {
-        TObjCollidable *target_obj = find_entity_by_id(target_id);
-        if (target_obj == NULL) {
-            queue_destruction();
-            return;
-        }
-        Vec *center = target_obj->get_center();
-        sprite.offset.x = center->x - origin.x;
-        sprite.offset.y = center->y - origin.y;
-        sprite.offset.z = center->z - origin.z;
-    }
-    if (motion != NULL) {
-        motion_frame += motion_speed;
-        last = motion->nbFrame - 1;
-        if ((f32)last <= motion_frame) {
-            motion_frame = last;
-        }
-    }
-    check_radial_particle_retire();
 }
+
+TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *parent, u16 particle_flags,
+                             u16 target)
+    : TParticle(entry, parent) {
+    s32 life;
+    sprite.pos.x = __fmadds(entry->spawn_spread.x, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->x);
+    sprite.pos.y = __fmadds(entry->spawn_spread.y, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->y);
+    sprite.pos.z = __fmadds(entry->spawn_spread.z, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->z);
+    flags = particle_flags;
+    if (flags & 0x80) {
+        sprite.type = 1;
+    }
+    target_id = target;
+    origin.x = position->x;
+    origin.y = position->y;
+    origin.z = position->z;
+    size_x = __fmadds(entry->size_range, (1.0f / 32768.0f) * (f32)rand(), entry->size_min);
+    size_y = size_x;
+    life = (s32)__fmadds((f32)entry->life_range, (1.0f / 32768.0f) * (f32)rand(), (f32)entry->life_min);
+    if (entry->flags & 1) {
+        age_rate = 1.0f / (f32)particle_sprites[sprite_index]->definition->uv_count;
+    } else {
+        age_rate = 1.0f / (f32)life;
+    }
+    speed = __fmadds(entry->speed_range, (1.0f / 32768.0f) * (f32)rand(), entry->speed_min);
+    step.x = 0.0f;
+    step.y = 0.0f;
+    step.z = 0.0f;
+    if (flags & 0x2000) {
+        request_indirect_effect(0x1F);
+    }
+}
+
+TParticleRadial::~TParticleRadial() {}
 
 void TParticleRadial::render() {
     NJS_POINT2 start_screen;
@@ -255,76 +222,105 @@ void TParticleRadial::render() {
     }
 }
 
-TParticleRadial::~TParticleRadial() {}
+void TParticleRadial::run_task() {
+    NJS_COLOR col;
+    Vec target;
+    f32 t[2];                  // [0] age this sprite.uv_index, [1] fade alpha; kept in memory
+    f32 fade_in;
+    f32 fade_out;
+    f32 rest;
+    f32 ch[3];
+    ParticleParam *p;
+    s32 frames;
+    u32 last;
 
-#pragma push
-
-TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *parent, u16 particle_flags,
-                             u16 target)
-    : TParticle(entry, parent) {
-    s32 life;
-    sprite.pos.x = __fmadds(entry->spawn_spread.x, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->x);
-    sprite.pos.y = __fmadds(entry->spawn_spread.y, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->y);
-    sprite.pos.z = __fmadds(entry->spawn_spread.z, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), position->z);
-    flags = particle_flags;
-    if (flags & 0x80) {
-        sprite.type = 1;
+    speed *= param->speed_decay;
+    approach_vector_fixed_distance(&sprite.pos, &origin, &target, speed);
+    step.x = target.x - sprite.pos.x;
+    step.y = target.y - sprite.pos.y;
+    step.z = target.z - sprite.pos.z;
+    vec3_add_to(&sprite.pos, &step);
+    fade_in = 1.0f;
+    fade_out = fade_in;
+    size_x *= param->scale_decay;
+    size_y *= param->scale_decay;
+    age += age_rate;
+    p = param;
+    t[0] = age;
+    if (p->fade_in_end > t[0]) {
+        fade_in = t[0] * fade_in_scale;
     }
-    target_id = target;
-    origin.x = position->x;
-    origin.y = position->y;
-    origin.z = position->z;
-    size_x = __fmadds(entry->size_range, (1.0f / 32768.0f) * (f32)rand(), entry->size_min);
-    size_y = size_x;
-    life = (s32)__fmadds((f32)entry->life_range, (1.0f / 32768.0f) * (f32)rand(), (f32)entry->life_min);
-    if (entry->flags & 1) {
-        age_rate = 1.0f / (f32)particle_sprites[sprite_index]->definition->uv_count;
+    rest = 1.0f - t[0];
+    if (rest < p->fade_out_start) {
+        fade_out = rest * fade_out_scale;
+    }
+    t[1] = (fade_in < fade_out) ? fade_in : fade_out;
+    if (particle_sprites[sprite_index]->definition->flags & 1) {
+        if (flags & 0x100) {
+            ch[0] = fade_particle_channel(__fmadds(p->color_rate[0], t[0], tint.r), t[1]);
+            ch[1] = fade_particle_channel(__fmadds(p->color_rate[1], t[0], tint.g), t[1]);
+            ch[2] = fade_particle_channel(__fmadds(p->color_rate[2], t[0], tint.b), t[1]);
+        } else {
+            ch[0] = fade_particle_channel(__fmadds(p->color_rate[0], t[0], p->color_base[0]), t[1]);
+            ch[1] = fade_particle_channel(__fmadds(p->color_rate[1], t[0], p->color_base[1]), t[1]);
+            ch[2] = fade_particle_channel(__fmadds(p->color_rate[2], t[0], p->color_base[2]), t[1]);
+        }
+        t[1] = 1.0f;
+    } else if (flags & 0x100) {
+        ch[0] = clamp_particle_channel(__fmadds(p->color_rate[0], t[0], tint.r));
+        ch[1] = clamp_particle_channel(__fmadds(p->color_rate[1], t[0], tint.g));
+        ch[2] = clamp_particle_channel(__fmadds(p->color_rate[2], t[0], tint.b));
     } else {
-        age_rate = 1.0f / (f32)life;
+        ch[0] = clamp_particle_channel(__fmadds(p->color_rate[0], t[0], p->color_base[0]));
+        ch[1] = clamp_particle_channel(__fmadds(p->color_rate[1], t[0], p->color_base[1]));
+        ch[2] = clamp_particle_channel(__fmadds(p->color_rate[2], t[0], p->color_base[2]));
     }
-    speed = __fmadds(entry->speed_range, (1.0f / 32768.0f) * (f32)rand(), entry->speed_min);
-    step.x = 0.0f;
-    step.y = 0.0f;
-    step.z = 0.0f;
-    if (flags & 0x2000) {
-        request_indirect_effect(0x1F);
+    col.argb.a = 254.0f * t[1];
+    col.argb.r = 254.0f * ch[0];
+    col.argb.g = 254.0f * ch[1];
+    col.argb.b = 254.0f * ch[2];
+    sprite.color = col.color;
+    frames = particle_sprites[sprite_index]->definition->uv_count;
+    if (param->flags & 0x10) {
+        sprite.uv_index = age * (frames - 1);
+    } else {
+        sprite.uv_index++;
+        if (frames <= sprite.uv_index) {
+            sprite.uv_index = 0;
+        }
+    }
+    if (flags & 0x10) {
+        TObjCollidable *target_obj = find_entity_by_id(target_id);
+        if (target_obj == NULL) {
+            queue_destruction();
+            return;
+        }
+        Vec *center = target_obj->get_center();
+        sprite.offset.x = center->x - origin.x;
+        sprite.offset.y = center->y - origin.y;
+        sprite.offset.z = center->z - origin.z;
+    }
+    if (motion != NULL) {
+        motion_frame += motion_speed;
+        last = motion->nbFrame - 1;
+        if ((f32)last <= motion_frame) {
+            motion_frame = last;
+        }
+    }
+    check_radial_particle_retire();
+}
+
+void TParticleRadial::check_radial_particle_retire() {
+    if ((age >= 1.0f) || (0.0f == vec_squared_length(&step))) {
+        queue_destruction();
     }
 }
 
-TParticleRadial::TParticleRadial(ParticleParam *entry, Vec *position, TObject *parent)
-    : TParticle(entry, parent) {
-    ParticleParam *src = entry;
-    Vec *at = position;
-    s32 life;
-    sprite.pos.x = __fmadds(src->spawn_spread.x, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), at->x);
-    sprite.pos.y = __fmadds(src->spawn_spread.y, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), at->y);
-    sprite.pos.z = __fmadds(src->spawn_spread.z, __fmsubs(1.0f / 32768.0f, (f32)rand(), 0.5f), at->z);
-    origin.x = at->x;
-    origin.y = at->y;
-    origin.z = at->z;
-    size_x = __fmadds(src->size_range, (1.0f / 32768.0f) * (f32)rand(), src->size_min);
-    size_y = size_x;
-    life = (s32)__fmadds((f32)src->life_range, (1.0f / 32768.0f) * (f32)rand(), (f32)src->life_min);
-    if (src->flags & 1) {
-        age_rate = 1.0f / (f32)particle_sprites[sprite_index]->definition->uv_count;
-    } else {
-        age_rate = 1.0f / (f32)life;
-    }
-    speed = __fmadds(src->speed_range, (1.0f / 32768.0f) * (f32)rand(), src->speed_min);
-    step.x = 0.0f;
-    step.y = 0.0f;
-    step.z = 0.0f;
-    if (flags & 0x2000) {
-        request_indirect_effect(0x1F);
-    }
+TParticle *create_random_particle(ParticleParam *param, Vec *pos, TObject *parent) {
+    return new TParticleRadial(param, pos, parent);
 }
-#pragma pop
 
-// Queues object's destruction and requests MAIN_PHASE_CHAR_SELECT (MAIN_PHASE_TITLE queued after it) with the audio streams stopped.
-void destroy_keyboard_objects(TObject *fade) {
-    fade->queue_destruction();
-    set_queued_main_phase(MAIN_PHASE_TITLE);
-    request_main_phase(MAIN_PHASE_CHAR_SELECT);
-    stop_audio_streams();
-    stop_cue_stream();
+TParticle *create_radial_particle(ParticleParam *entry, Vec *position, TObject *parent, u16 flags,
+                                      u16 target_id) {
+    return new TParticleRadial(entry, position, parent, flags, target_id);
 }

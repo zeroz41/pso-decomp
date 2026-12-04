@@ -13,16 +13,38 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/SoundEffect.h"
 
-#pragma readonly_strings on
-
-
 const char *TWindowSubLog::class_name = "TWindowSubLog";
-
 
 const NJS_POINT2 message_log_window_position = {17.0f, 36.0f};
 const f32 message_log_window_extent[2] = {303.0f, 408.0f};
+void TWindowChat::set_flag1e_bit200() { flags |= 0x200; }
+void TWindowMainMenu::hide_for_subwindow() { update_trade_submenu(); }
+void TWindowMainMenu::set_log_active() { menu_flags |= 8; }
+void TWindowMainMenu::restore_after_subwindow() { show_child_window(); }
 
-void TWindowSubLog::render() {  }
+void TWindowMainMenu::clear_log_active() { menu_flags &= ~8; }
+
+TWindowSubLog::TWindowSubLog(TObject *parent, s32 client) : TObject(parent) {
+    m_name = TWindowSubLog::class_name;
+    parent_menu = static_cast<TWindowMainMenu *>(parent);
+    this->client = client;
+    TWindowCtrl::hide_client_status_window(this->client);
+    parent_menu->hide_for_subwindow();
+    parent_menu->set_log_active();
+    log_window = create_message_log_window(&message_log_window_position, message_log_window_extent, this->client);
+    chat = new TWindowChat((TObject *)this, &submission);
+    chat->set_flag1e_bit200();
+}
+
+TWindowSubLog::~TWindowSubLog() {
+    if (chat != NULL) { chat->queue_destruction(); this->chat = 0; }
+    if (log_window != NULL) { log_window->close(); this->log_window = NULL; }
+    if (parent_menu != NULL) {
+        parent_menu->clear_log_active();
+        parent_menu->restore_after_subwindow();
+    }
+    TWindowCtrl::show_client_status_window(client);
+}
 
 void TWindowSubLog::run_task() {
     ControllerInputContext *context;
@@ -51,29 +73,4 @@ void TWindowSubLog::run_task() {
     }
 }
 
-TWindowSubLog::~TWindowSubLog() {
-    if (chat != NULL) { chat->queue_destruction(); this->chat = 0; }
-    if (log_window != NULL) { log_window->close(); this->log_window = NULL; }
-    if (parent_menu != NULL) {
-        parent_menu->clear_log_active();
-        parent_menu->restore_after_subwindow();
-    }
-    TWindowCtrl::show_client_status_window(client);
-}
-TWindowSubLog::TWindowSubLog(TObject *parent, s32 client) : TObject(parent) {
-    m_name = TWindowSubLog::class_name;
-    parent_menu = static_cast<TWindowMainMenu *>(parent);
-    this->client = client;
-    TWindowCtrl::hide_client_status_window(this->client);
-    parent_menu->hide_for_subwindow();
-    parent_menu->set_log_active();
-    log_window = create_message_log_window(&message_log_window_position, message_log_window_extent, this->client);
-    chat = new TWindowChat((TObject *)this, &submission);
-    chat->set_flag1e_bit200();
-}
-
-void TWindowMainMenu::clear_log_active() { menu_flags &= ~8; }
-void TWindowMainMenu::restore_after_subwindow() { show_child_window(); }
-void TWindowMainMenu::set_log_active() { menu_flags |= 8; }
-void TWindowMainMenu::hide_for_subwindow() { update_trade_submenu(); }
-void TWindowChat::set_flag1e_bit200() { flags |= 0x200; }
+void TWindowSubLog::render() {  }

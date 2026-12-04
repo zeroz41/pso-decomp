@@ -11,7 +11,6 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "ArrayCount.h"
 
-
 static const char balclaw_body_model[] = "re6_b_bal_body.nj";
 static const char balclaw_bcbody_model[] = "re6_b_bcbody.nj";
 static const char balclaw_claw_body_model[] = "re6_b_claw_body.nj";
@@ -62,82 +61,34 @@ const char *balclaw_class_name = balclaw_class_name_text;
 // inferred: per arm, the visible model nodes (NULL-terminated), filled by the loader
 NJS_OBJECT *balclaw_arm_part_models[4][11];
 
-
 BmlResource *balclaw_bml_resource;
 s32 balclaw_last_shared_update_frame;
 
-
-
-void TObjEneBalClaw::scroll_part_uvs() {
-    s32 i;
-    if (balclaw_last_shared_update_frame != actor_frame_tick) {
-        balclaw_last_shared_update_frame = actor_frame_tick;
-        for (i = 0; i < ARRAY_COUNT(balclaw_parts); i++) {
-            BalClawPartEntry *e = &balclaw_parts[i];
-            scroll_chunk_plist_uvs(e->plist, e->uv_scroll_u, e->uv_scroll_v, e->texture_id);
-        }
-    }
+void TObjEneBalClaw::clear_attack_flag() {
+    behavior_flags &= ~0x10000;
 }
 
-void TObjEneBalClaw::render_scaled(s32 shadow) {
-    f32 a;
-    f32 t;
-    if (!(actorFlags & 0x800) && shadow != 0) {
-        a = hover_height_min;
-        t = 1.0f - (0.5f * ((hover_height + wobble_offset) - a)) * (1.0f / (hover_height_max - a));
-        Vec v = { 0.0f, 0.0f, 0.0f };
-        v.x = t;
-        v.y = t;
-        v.z = t;
-        draw_ground_shadow(&v, 0);
-    }
+s32 TObjEneBalClaw::is_target_in_attack_range() {
+    return 0;
 }
 
-void TObjEneBalClaw::update_wobble() {
-    if (behavior_flags & 0x20000) {
-        wobble_angle = wobble_angle + 0x200;
-        wobble_offset = 5.0f * sin_table_lookup(wobble_angle);
-        return;
-    }
-    wobble_offset = (wobble_offset - 0.2f > 0.0f) ? wobble_offset - 0.2f : 0.0f;
+void TObjEneBalClaw::run_move_action() {
 }
 
-void TObjEneBalClaw::update_claw_angle() {
-    f32 height;
-    f32 low;
-
-    if (!(actorFlags & 0x800)) {
-        bodies->flags &= ~6;
-        if (behavior_flags & 0x10000) {
-            if (hover_height < hover_height_max) {
-                hover_height += 1.0f;
-                return;
-            }
-            hover_height = hover_height_max;
-            bodies->flags |= 4;
-            return;
-        }
-        height = hover_height;
-        low = hover_height_min;
-        if (height > low) {
-            hover_height = height - 1.0f;
-            return;
-        }
-        hover_height = low;
-        bodies->flags |= 2;
-    }
+void TObjEneBalClaw::run_miss_reaction() {
 }
 
-void TObjEneBalClaw::run_hit_reaction() {
-    set_state(4);
-    behavior_flags |= 1;
+TObjEneBalClaw::TObjEneBalClaw(TObject *parent) : TObjEnemyCustom(parent) {
+    m_name = balclaw_class_name;
+    add_target_attributes(8);
+    actorFlags |= 0x40000;
+    wobble_angle = 0;
+    wobble_offset = 0.0f;
+    clear_attack_flag();
+    behavior_flags |= 0x20000;
 }
 
-void TObjEneBalClaw::free_resources() {
-    if (balclaw_bml_resource != NULL) {
-        delete balclaw_bml_resource;
-        balclaw_bml_resource = NULL;
-    }
+TObjEneBalClaw::~TObjEneBalClaw() {
 }
 
 void TObjEneBalClaw::load_resources() {
@@ -184,30 +135,74 @@ void TObjEneBalClaw::load_resources() {
     }
 }
 
-
-TObjEneBalClaw::~TObjEneBalClaw() {
+void TObjEneBalClaw::free_resources() {
+    if (balclaw_bml_resource != NULL) {
+        delete balclaw_bml_resource;
+        balclaw_bml_resource = NULL;
+    }
 }
 
-TObjEneBalClaw::TObjEneBalClaw(TObject *parent) : TObjEnemyCustom(parent) {
-    m_name = balclaw_class_name;
-    add_target_attributes(8);
-    actorFlags |= 0x40000;
-    wobble_angle = 0;
-    wobble_offset = 0.0f;
-    clear_attack_flag();
-    behavior_flags |= 0x20000;
+void TObjEneBalClaw::run_hit_reaction() {
+    set_state(4);
+    behavior_flags |= 1;
 }
 
-void TObjEneBalClaw::run_miss_reaction() {
+void TObjEneBalClaw::update_claw_angle() {
+    f32 height;
+    f32 low;
+
+    if (!(actorFlags & 0x800)) {
+        bodies->flags &= ~6;
+        if (behavior_flags & 0x10000) {
+            if (hover_height < hover_height_max) {
+                hover_height += 1.0f;
+                return;
+            }
+            hover_height = hover_height_max;
+            bodies->flags |= 4;
+            return;
+        }
+        height = hover_height;
+        low = hover_height_min;
+        if (height > low) {
+            hover_height = height - 1.0f;
+            return;
+        }
+        hover_height = low;
+        bodies->flags |= 2;
+    }
 }
 
-void TObjEneBalClaw::run_move_action() {
+void TObjEneBalClaw::update_wobble() {
+    if (behavior_flags & 0x20000) {
+        wobble_angle = wobble_angle + 0x200;
+        wobble_offset = 5.0f * sin_table_lookup(wobble_angle);
+        return;
+    }
+    wobble_offset = (wobble_offset - 0.2f > 0.0f) ? wobble_offset - 0.2f : 0.0f;
 }
 
-s32 TObjEneBalClaw::is_target_in_attack_range() {
-    return 0;
+void TObjEneBalClaw::render_scaled(s32 shadow) {
+    f32 a;
+    f32 t;
+    if (!(actorFlags & 0x800) && shadow != 0) {
+        a = hover_height_min;
+        t = 1.0f - (0.5f * ((hover_height + wobble_offset) - a)) * (1.0f / (hover_height_max - a));
+        Vec v = { 0.0f, 0.0f, 0.0f };
+        v.x = t;
+        v.y = t;
+        v.z = t;
+        draw_ground_shadow(&v, 0);
+    }
 }
 
-void TObjEneBalClaw::clear_attack_flag() {
-    behavior_flags &= ~0x10000;
+void TObjEneBalClaw::scroll_part_uvs() {
+    s32 i;
+    if (balclaw_last_shared_update_frame != actor_frame_tick) {
+        balclaw_last_shared_update_frame = actor_frame_tick;
+        for (i = 0; i < ARRAY_COUNT(balclaw_parts); i++) {
+            BalClawPartEntry *e = &balclaw_parts[i];
+            scroll_chunk_plist_uvs(e->plist, e->uv_scroll_u, e->uv_scroll_v, e->texture_id);
+        }
+    }
 }

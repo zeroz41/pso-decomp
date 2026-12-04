@@ -17,9 +17,28 @@
 
 const char *TPhotonConcentrate::class_name = "TPhotonConcentrate";
 
-void TPhotonConcentrate::render() {
-    begin_effect_render();
-    end_effect_render();
+TPhotonConcentrate::TPhotonConcentrate(PhotonConcentrateParams *params, TObject *parent, u16 owner_id)
+    : TObjCollidable(parent) {
+    m_name = class_name;
+    VecCopy(&origin, VecCopy(&pos, &params->origin));
+    VecCopy(&target, &params->target);
+    VecCopy(&vel, &params->direction);
+    vel.x *= params->speed;
+    vel.y *= params->speed;
+    vel.z *= params->speed;
+    range = params->range;
+    pad_E8 = params->pad_2C;
+    target_object = params->target_object;
+    angle = params->angle;
+    owner = find_entity_by_id(owner_id);
+    emitter = create_particle_emitter(&pos, 309);
+}
+
+TPhotonConcentrate::~TPhotonConcentrate() {
+    if (emitter != NULL) {
+        emitter->queue_destruction();
+        emitter = NULL;
+    }
 }
 
 void TPhotonConcentrate::run_task() {
@@ -79,26 +98,7 @@ void TPhotonConcentrate::run_task() {
     }
 }
 
-TPhotonConcentrate::~TPhotonConcentrate() {
-    if (emitter != NULL) {
-        emitter->queue_destruction();
-        emitter = NULL;
-    }
-}
-
-TPhotonConcentrate::TPhotonConcentrate(PhotonConcentrateParams *params, TObject *parent, u16 owner_id)
-    : TObjCollidable(parent) {
-    m_name = class_name;
-    VecCopy(&origin, VecCopy(&pos, &params->origin));
-    VecCopy(&target, &params->target);
-    VecCopy(&vel, &params->direction);
-    vel.x *= params->speed;
-    vel.y *= params->speed;
-    vel.z *= params->speed;
-    range = params->range;
-    pad_E8 = params->pad_2C;
-    target_object = params->target_object;
-    angle = params->angle;
-    owner = find_entity_by_id(owner_id);
-    emitter = create_particle_emitter(&pos, 309);
+void TPhotonConcentrate::render() {
+    begin_effect_render();
+    end_effect_render();
 }

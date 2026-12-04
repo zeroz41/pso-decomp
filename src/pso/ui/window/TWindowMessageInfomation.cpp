@@ -2,11 +2,15 @@
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/ui/window/TWindowMessageInfomation.h"
 
-#pragma readonly_strings on
-
-
 const char *TWindowMessageInfomation::class_name = "TWindowMessageInfomation";
 
+TWindowMessageInfomation::TWindowMessageInfomation(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 16U, client) {
+    this->m_name = TWindowMessageInfomation::class_name;
+}
+
+TWindowMessageInfomation::~TWindowMessageInfomation() {
+
+}
 
 void TWindowMessageInfomation::render() {
     WindowDrawContext *context = get_draw_context();
@@ -14,12 +18,4 @@ void TWindowMessageInfomation::render() {
         this,
         &entry_list,
         context);
-}
-
-TWindowMessageInfomation::~TWindowMessageInfomation() {
-
-}
-
-TWindowMessageInfomation::TWindowMessageInfomation(const NJS_POINT2 *position, s32 client) : TWindowMessage(position, 16U, client) {
-    this->m_name = TWindowMessageInfomation::class_name;
 }

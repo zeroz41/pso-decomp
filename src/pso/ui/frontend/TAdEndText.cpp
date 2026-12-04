@@ -37,14 +37,183 @@ const f32 TAdEndText::glyph_widths[3][36] = {
 };
 const char *TAdEndText::class_name = "TAdEndText";
 
-s32 is_secret_ending_active(void) {
-    return secret_ending_active;
+s32 is_ending_sequence_active(void) {
+    return ending_sequence_active;
 }
 
-s32 get_end_text_font_loaded_flag(void) {
-    return TAdEndText::font_loaded_flag;
+int is_lower(int c) {
+    return __ctype_map[(u8)c] & __lower_case;
 }
 
+int is_alnum(int c) {
+    return __ctype_map[(u8)c] & __alphanumeric;
+}
+
+int is_upper(int c) {
+    return __ctype_map[(u8)c] & __upper_case;
+}
+
+int is_digit(int c) {
+    return __ctype_map[(u8)c] & __digit;
+}
+
+void TAdEndText::load_ending_font() {
+    loaded_font_texture_list = &ending_font_texture_list;
+    bind_gvm_texture_list("ed128_font.gvm", &ending_font_texture_list);
+    credit_script_lines = static_cast<char **>(create_named_object("AdEnding.rel"));
+    font_loaded_flag = 0;
+}
+
+void TAdEndText::free_resources() {
+    if (loaded_font_texture_list != 0) {
+        release_texture_list(loaded_font_texture_list);
+        loaded_font_texture_list = 0;
+    }
+    if (credit_script_lines != 0) {
+        TLobby::free_nodes_with_id(credit_script_lines);
+        credit_script_lines = 0;
+    }
+}
+
+TAdEndText::TAdEndText(TObject *parent) : TObject(parent) {
+    s32 c;
+    m_name = class_name;
+    pad_1C = 0;
+    m_scroll = zero;
+    font_loaded_flag = 0;
+    m_adx_logo.x0 = zero;
+    m_adx_logo.y0 = zero;
+    m_adx_logo.x1 = zero;
+    m_adx_logo.y1 = zero;
+    m_adx_logo.u0 = zero;
+    m_adx_logo.v0 = zero;
+    m_adx_logo.u1 = one;
+    m_adx_logo.v1 = one;
+    m_sofdec_logo.x0 = zero;
+    m_sofdec_logo.y0 = zero;
+    m_sofdec_logo.x1 = zero;
+    m_sofdec_logo.y1 = zero;
+    m_sofdec_logo.u0 = zero;
+    m_sofdec_logo.v0 = zero;
+    m_sofdec_logo.u1 = one;
+    m_sofdec_logo.v1 = one;
+    m_line_count = 0;
+    m_height = zero;
+    while (((char)(c = ((u8 **)credit_script_lines)[m_line_count][0])) != '*') {
+        switch ((s8)c) {
+        case '#':
+        case 0:
+            m_height = m_height + glyph_size;
+            break;
+        case '!':
+            m_height = m_height + logo_size;
+            break;
+        case '@':
+            m_height = m_height + logo_size;
+            break;
+        default:
+            m_height = m_height + line_height;
+            break;
+        }
+        m_line_count++;
+    }
+    m_rate = (get_video_standard() == 0) ? (one) : (fast_rate);
+    m_speed = scroll_step * m_rate;
+    m_size_index = is_ending_sequence_active() ? (1) : (0);
+}
+
+TAdEndText::~TAdEndText() {}
+
+void TAdEndText::run_task() {
+    u32 count;
+    u32 i;
+    count = m_line_count;
+    if (font_loaded_flag == 1) {
+        count -= 9;
+    }
+    m_line_pos[0].y = __fnmsubs(one / (font_heights[m_size_index] / font_heights[0]), (m_height / scroll_height_scale) * (m_scroll / scroll_time_scale), scroll_start_y);
+    for (i = 0; i < count; i++) {
+        switch ((s8)credit_script_lines[i][0]) {
+        case '#':
+            m_line_pos[i].x = text_x;
+            m_line_pos[i + 1].y = glyph_size + m_line_pos[i].y;
+            break;
+        case '!':
+            m_line_pos[i].x = logo_x;
+            m_line_pos[i + 1].y = logo_size + m_line_pos[i].y;
+            m_adx_logo.x0 = m_line_pos[i].x;
+            m_adx_logo.y0 = m_line_pos[i].y;
+            m_adx_logo.x1 = logo_size + m_adx_logo.x0;
+            m_adx_logo.y1 = logo_size + m_adx_logo.y0;
+            break;
+        case '@':
+            m_line_pos[i].x = logo_x;
+            m_line_pos[i + 1].y = logo_size + m_line_pos[i].y;
+            m_sofdec_logo.x0 = m_line_pos[i].x;
+            m_sofdec_logo.y0 = m_line_pos[i].y;
+            m_sofdec_logo.x1 = logo_size + m_sofdec_logo.x0;
+            m_sofdec_logo.y1 = logo_size + m_sofdec_logo.y0;
+            break;
+        default:
+            m_line_pos[i].x = text_x;
+            m_line_pos[i + 1].y = line_height + m_line_pos[i].y;
+            break;
+        }
+    }
+    m_scroll = m_scroll + m_speed;
+    if (m_line_pos[m_line_count].y < end_y) {
+        font_loaded_flag = 1;
+    }
+}
+
+void TAdEndText::render() {
+    f32 hi;
+    f32 lo;
+    f32 y;
+    u32 i;
+    s32 col;
+    lo = fade_top;
+    hi = fade_out_start;
+    for (i = 0; i < m_line_count; i++) {
+        col = -1;
+        y = m_line_pos[i].y;
+        if (y <= lo || fade_bottom <= y) {
+            col = 0xFFFFFF;
+        }
+        if (lo < y && y < fade_in_end) {
+            col = ((u32)((alpha_max * (y - lo)) / lo) << 24) | 0xFF0000 | 0xFFFF;
+        }
+        if (hi < y && y < fade_bottom) {
+            col = ((u32)((alpha_max * (fade_bottom - y)) / fade_top) << 24) | 0xFF0000 | 0xFFFF;
+        }
+        switch ((s8)credit_script_lines[i][0]) {
+        case '#':
+            if (col != 0xFFFFFF) {
+                draw_end_font_text(col, credit_script_lines[i], m_line_pos[i].x, y, text_depth);
+            }
+            break;
+        case '!':
+            set_texture_list(loaded_font_texture_list);
+            begin_screen_draw(1);
+            set_draw_texture_and_color(3, -1);
+            draw_textured_quad_at_depth(&m_adx_logo.x0, text_depth);
+            end_screen_draw();
+            break;
+        case '@':
+            set_texture_list(loaded_font_texture_list);
+            begin_screen_draw(1);
+            set_draw_texture_and_color(4, -1);
+            draw_textured_quad_at_depth(&m_sofdec_logo.x0, text_depth);
+            end_screen_draw();
+            break;
+        default:
+            if (col != 0xFFFFFF) {
+                draw_small_font_text(col, credit_script_lines[i], m_line_pos[i].x, y, text_depth);
+            }
+            break;
+        }
+    }
+}
 
 void TAdEndText::draw_end_font_text(s32 col, char *str, f32 x, f32 y, f32 depth) {
     u8 glyph;
@@ -132,183 +301,12 @@ void TAdEndText::draw_end_font_text(s32 col, char *str, f32 x, f32 y, f32 depth)
     end_screen_draw();
 }
 
-void TAdEndText::render() {
-    f32 hi;
-    f32 lo;
-    f32 y;
-    u32 i;
-    s32 col;
-    lo = fade_top;
-    hi = fade_out_start;
-    for (i = 0; i < m_line_count; i++) {
-        col = -1;
-        y = m_line_pos[i].y;
-        if (y <= lo || fade_bottom <= y) {
-            col = 0xFFFFFF;
-        }
-        if (lo < y && y < fade_in_end) {
-            col = ((u32)((alpha_max * (y - lo)) / lo) << 24) | 0xFF0000 | 0xFFFF;
-        }
-        if (hi < y && y < fade_bottom) {
-            col = ((u32)((alpha_max * (fade_bottom - y)) / fade_top) << 24) | 0xFF0000 | 0xFFFF;
-        }
-        switch ((s8)credit_script_lines[i][0]) {
-        case '#':
-            if (col != 0xFFFFFF) {
-                draw_end_font_text(col, credit_script_lines[i], m_line_pos[i].x, y, text_depth);
-            }
-            break;
-        case '!':
-            set_texture_list(loaded_font_texture_list);
-            begin_screen_draw(1);
-            set_draw_texture_and_color(3, -1);
-            draw_textured_quad_at_depth(&m_adx_logo.x0, text_depth);
-            end_screen_draw();
-            break;
-        case '@':
-            set_texture_list(loaded_font_texture_list);
-            begin_screen_draw(1);
-            set_draw_texture_and_color(4, -1);
-            draw_textured_quad_at_depth(&m_sofdec_logo.x0, text_depth);
-            end_screen_draw();
-            break;
-        default:
-            if (col != 0xFFFFFF) {
-                draw_small_font_text(col, credit_script_lines[i], m_line_pos[i].x, y, text_depth);
-            }
-            break;
-        }
-    }
+s32 get_end_text_font_loaded_flag(void) {
+    return TAdEndText::font_loaded_flag;
 }
 
-void TAdEndText::run_task() {
-    u32 count;
-    u32 i;
-    count = m_line_count;
-    if (font_loaded_flag == 1) {
-        count -= 9;
-    }
-    m_line_pos[0].y = __fnmsubs(one / (font_heights[m_size_index] / font_heights[0]), (m_height / scroll_height_scale) * (m_scroll / scroll_time_scale), scroll_start_y);
-    for (i = 0; i < count; i++) {
-        switch ((s8)credit_script_lines[i][0]) {
-        case '#':
-            m_line_pos[i].x = text_x;
-            m_line_pos[i + 1].y = glyph_size + m_line_pos[i].y;
-            break;
-        case '!':
-            m_line_pos[i].x = logo_x;
-            m_line_pos[i + 1].y = logo_size + m_line_pos[i].y;
-            m_adx_logo.x0 = m_line_pos[i].x;
-            m_adx_logo.y0 = m_line_pos[i].y;
-            m_adx_logo.x1 = logo_size + m_adx_logo.x0;
-            m_adx_logo.y1 = logo_size + m_adx_logo.y0;
-            break;
-        case '@':
-            m_line_pos[i].x = logo_x;
-            m_line_pos[i + 1].y = logo_size + m_line_pos[i].y;
-            m_sofdec_logo.x0 = m_line_pos[i].x;
-            m_sofdec_logo.y0 = m_line_pos[i].y;
-            m_sofdec_logo.x1 = logo_size + m_sofdec_logo.x0;
-            m_sofdec_logo.y1 = logo_size + m_sofdec_logo.y0;
-            break;
-        default:
-            m_line_pos[i].x = text_x;
-            m_line_pos[i + 1].y = line_height + m_line_pos[i].y;
-            break;
-        }
-    }
-    m_scroll = m_scroll + m_speed;
-    if (m_line_pos[m_line_count].y < end_y) {
-        font_loaded_flag = 1;
-    }
-}
-
-TAdEndText::~TAdEndText() {}
-
-TAdEndText::TAdEndText(TObject *parent) : TObject(parent) {
-    s32 c;
-    m_name = class_name;
-    pad_1C = 0;
-    m_scroll = zero;
-    font_loaded_flag = 0;
-    m_adx_logo.x0 = zero;
-    m_adx_logo.y0 = zero;
-    m_adx_logo.x1 = zero;
-    m_adx_logo.y1 = zero;
-    m_adx_logo.u0 = zero;
-    m_adx_logo.v0 = zero;
-    m_adx_logo.u1 = one;
-    m_adx_logo.v1 = one;
-    m_sofdec_logo.x0 = zero;
-    m_sofdec_logo.y0 = zero;
-    m_sofdec_logo.x1 = zero;
-    m_sofdec_logo.y1 = zero;
-    m_sofdec_logo.u0 = zero;
-    m_sofdec_logo.v0 = zero;
-    m_sofdec_logo.u1 = one;
-    m_sofdec_logo.v1 = one;
-    m_line_count = 0;
-    m_height = zero;
-    while (((char)(c = ((u8 **)credit_script_lines)[m_line_count][0])) != '*') {
-        switch ((s8)c) {
-        case '#':
-        case 0:
-            m_height = m_height + glyph_size;
-            break;
-        case '!':
-            m_height = m_height + logo_size;
-            break;
-        case '@':
-            m_height = m_height + logo_size;
-            break;
-        default:
-            m_height = m_height + line_height;
-            break;
-        }
-        m_line_count++;
-    }
-    m_rate = (get_video_standard() == 0) ? (one) : (fast_rate);
-    m_speed = scroll_step * m_rate;
-    m_size_index = is_ending_sequence_active() ? (1) : (0);
-}
-
-void TAdEndText::free_resources() {
-    if (loaded_font_texture_list != 0) {
-        release_texture_list(loaded_font_texture_list);
-        loaded_font_texture_list = 0;
-    }
-    if (credit_script_lines != 0) {
-        TLobby::free_nodes_with_id(credit_script_lines);
-        credit_script_lines = 0;
-    }
-}
-
-
-void TAdEndText::load_ending_font() {
-    loaded_font_texture_list = &ending_font_texture_list;
-    bind_gvm_texture_list("ed128_font.gvm", &ending_font_texture_list);
-    credit_script_lines = static_cast<char **>(create_named_object("AdEnding.rel"));
-    font_loaded_flag = 0;
-}
-
-int is_digit(int c) {
-    return __ctype_map[(u8)c] & __digit;
-}
-
-int is_upper(int c) {
-    return __ctype_map[(u8)c] & __upper_case;
-}
-
-int is_alnum(int c) {
-    return __ctype_map[(u8)c] & __alphanumeric;
-}
-
-int is_lower(int c) {
-    return __ctype_map[(u8)c] & __lower_case;
-}
-
-s32 is_ending_sequence_active(void) {
-    return ending_sequence_active;
+s32 is_secret_ending_active(void) {
+    return secret_ending_active;
 }
 
 s32 TAdEndText::font_loaded_flag;

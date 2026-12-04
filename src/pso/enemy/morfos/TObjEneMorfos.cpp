@@ -64,15 +64,6 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
-// Written last function first: the unit is built with deferred code generation.
-#pragma defer_codegen on
-
-
-
-
-
-
-
 
 
 // The boss, object and handler ids the Morfos registers, one each.
@@ -80,22 +71,9 @@ static const s32 morfos_boss_ids[1] = { 64 };
 static const s32 morfos_object_ids[1] = { 64 };
 static const s32 morfos_handler_a_ids[1] = { 64 };
 
-
-
-
-
-
-
-
-
-
-
-
-
 extern BmlResource *morfos_instance;
 extern s32 morfos_phase;
 extern Vec *morfos_camera_path_cursor;
-
 
 EnemyMoveParams morfos_movement_params = {225.0f, 0.0f, 0x600, {0, 0, 0, 0}};
 CollisionBody morfos_collision_bodies[1] = {
@@ -184,6 +162,7 @@ void TObjEneMorfos::unload_static_data() {
         morfos_instance = NULL;
     }
 }
+
 TObjEneMorfos::TObjEneMorfos(TObject *parent, EnemyPlacement *set_data) : TObjEneDD_ST(parent) {
     m_name = morfos_class_name;
     invoke_initialization_hook(set_data);
@@ -191,6 +170,7 @@ TObjEneMorfos::TObjEneMorfos(TObject *parent, EnemyPlacement *set_data) : TObjEn
     init_instance();
     burst_emitter = NULL;
 }
+
 void TObjEneMorfos::init_instance() {
     s32 i;
 
@@ -368,6 +348,7 @@ void TObjEneMorfos::set_hover_target_position() {
     this->body_center.z = (f32) position.z;
     VecCopy(&center, &body_center);
 }
+
 void TObjEneMorfos::update_body_colliders() {
     this->bodies->offset.y = (f32) (this->body_center.y - position.y);
 }
@@ -375,6 +356,7 @@ void TObjEneMorfos::update_body_colliders() {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+
 void TObjEneMorfos::init_target_offsets() {
     if ((s32) this->variant <= 0) {
         can_walk = 1;
@@ -398,6 +380,7 @@ void TObjEneMorfos::load_params() {
     morfos_projectile_speed = morfos_param_table->projectile_speed;
     morfos_param_table_speed_copy = morfos_param_table->projectile_speed_b;
 }
+
 
 s32 TObjEneMorfos::select_target_in_view() {
     Vec v;
@@ -437,7 +420,6 @@ s32 TObjEneMorfos::select_target_in_view() {
     }
     return 0;
 }
-
 
 void TObjEneMorfos::play_sound_in_band() {
     if (this->is_passing_frame(4.0f) || this->is_passing_frame(20.0f)) {
@@ -726,6 +708,7 @@ void TObjEneMorfos::state_walk(s32 ev) {
         break;
     }
 }
+
 void TObjEneMorfos::state_beam(s32 ev) {
     switch (ev) {
     case 4:
@@ -830,6 +813,7 @@ void TObjEneMorfos::state_beam(s32 ev) {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
     s32 old;
     s32 n;
@@ -942,7 +926,6 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
     }
 }
 #pragma pop
-
 
 void TObjEneMorfos::state_attack(s32 ev) {
     switch (ev) {
@@ -1136,6 +1119,7 @@ void TObjEneMorfos::state_death(s32 ev) {
 
 // inferred name, from its only user (get_camera_ctrl in record_camera_path_point).
 static const Vec morfos_camera_path_origin = {0.0f, 0.0f, 0.0f};
+
 void TObjEneMorfos::record_camera_path_point(NJS_OBJECT *) {
     switch (morfos_phase) {
     case 6:
@@ -1192,6 +1176,7 @@ void TObjEneMorfos::render_part(s32 idx, s32 mode) {
 
 // inferred name: the draw_ground_shadow scale in render.
 static const Vec morfos_render_shadow_scale = {2.0f, 1.0f, 2.0f};
+
 void TObjEneMorfos::render() {
     s32 cam;
     s32 vis;
@@ -1229,6 +1214,7 @@ void TObjEneMorfos::render() {
         model_render_flags = saved_model_render_flags;
     }
 }
+
 s32 TObjEneMorfos::render_model_if_visible() {
     if ((s32)main_task.get_task_flags() & 0x20) {
         if (push_reflection_matrix(&reflection_point) != 0) {
@@ -1250,6 +1236,7 @@ s32 TObjEneMorfos::render_model_if_visible() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneMorfos::draw_body() {
     if ((s32)main_task.get_task_flags() & 0x200) {
         set_texture_list(reinterpret_cast<NJS_TEXLIST *>(morfos_instance->models[2].texlist));
@@ -1269,7 +1256,6 @@ void TObjEneMorfos::draw_body() {
     }
 }
 #pragma pop
-
 
 BmlResource *TObjEneMorfos::get_instance() {  return morfos_instance; }
 s32 TObjEneMorfos::get_rotation_y() { return rotation.y; }
@@ -1329,6 +1315,7 @@ void TObjEneMorfos::run_demo_task() { if (get_target_info() != 0) { this->init_t
 
 // inferred name: the draw_ground_shadow scale in render_demo.
 static const Vec morfos_vfunc_106_shadow_scale = {2.0f, 1.0f, 2.0f};
+
 void TObjEneMorfos::render_demo() {
     s32 idx;
     f32 frame;

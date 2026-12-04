@@ -7,6 +7,12 @@
 #include "pso/render/GvplPaletteFile.h"
 #include <ginja/GinjaTextureHeader.h>
 
+void TLanguage::load_palette_tlut(const char *filename, GvplPalette *palette, s32 tlut_name) {
+    load_gvpl_palette_file(filename, palette);
+    init_and_load_tlut(tlut_name, palette->format, palette->entry_count, palette->data);
+    GXDrawDone();
+}
+
 // Loads the palette into `tlut_name`, then a copy with every colour inverted (opaque
 // where it was translucent) into `inverted_tlut_name`.
 void TLanguage::decode_font_data(const char *filename, GvplPalette *palette, s32 tlut_name, s32 inverted_tlut_name) {
@@ -28,11 +34,5 @@ void TLanguage::decode_font_data(const char *filename, GvplPalette *palette, s32
     }
     DCStoreRange(palette->data, 0x40000);
     init_and_load_tlut(inverted_tlut_name, palette->format, palette->entry_count, palette->data);
-    GXDrawDone();
-}
-
-void TLanguage::load_palette_tlut(const char *filename, GvplPalette *palette, s32 tlut_name) {
-    load_gvpl_palette_file(filename, palette);
-    init_and_load_tlut(tlut_name, palette->format, palette->entry_count, palette->data);
     GXDrawDone();
 }

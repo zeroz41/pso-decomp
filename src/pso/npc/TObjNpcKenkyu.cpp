@@ -14,30 +14,11 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 
-#pragma readonly_strings on
-
-void *TObjNpcKenkyu::create(EnemyPlacement *set_data) {
-    TObjControl *control = new TObjControl(tl_04);
-    return new TObjNpcKenkyu(control, set_data);
-}
-
 const char *bm_npc_kenkyu_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_npc_kenkyu_model_names[2] = { "kenkyu_body.nj", NULL };
 BmlResourceDescriptor bm_npc_kenkyu_resource_descriptor = { "bm_npc_kenkyu.bml", bm_npc_kenkyu_model_names, bm_npc_kenkyu_motion_names, 1, 0 };
 const char *TObjNpcKenkyu::name = "TObjNpcKenkyu";
 BmlResource *TObjNpcKenkyu::static_model;
-void TObjNpcKenkyu::free_static_model() {
-    if (static_model != NULL) {
-        delete static_model;
-        static_model = NULL;
-    }
-}
-
-void TObjNpcKenkyu::load_shared_resource() {
-    static_model = new BmlResource(1, &bm_npc_kenkyu_resource_descriptor, 0, 0, NULL);
-}
-
-TObjNpcKenkyu::~TObjNpcKenkyu() {}
 
 TObjNpcKenkyu::TObjNpcKenkyu(TObject *parent, EnemyPlacement *set_data) : TObjNpcMale(parent) {
     this->m_name = name;
@@ -48,3 +29,20 @@ TObjNpcKenkyu::TObjNpcKenkyu(TObject *parent, EnemyPlacement *set_data) : TObjNp
     this->setup_common();
 }
 
+TObjNpcKenkyu::~TObjNpcKenkyu() {}
+
+void TObjNpcKenkyu::load_shared_resource() {
+    static_model = new BmlResource(1, &bm_npc_kenkyu_resource_descriptor, 0, 0, NULL);
+}
+
+void TObjNpcKenkyu::free_static_model() {
+    if (static_model != NULL) {
+        delete static_model;
+        static_model = NULL;
+    }
+}
+
+void *TObjNpcKenkyu::create(EnemyPlacement *set_data) {
+    TObjControl *control = new TObjControl(tl_04);
+    return new TObjNpcKenkyu(control, set_data);
+}

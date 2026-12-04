@@ -6,13 +6,6 @@
 #include "pso/effect/item/TItemEffLandHit.h"
 #include "pso/system/task/TMainTask.h"
 
-TItemWeaponSpecialGun::~TItemWeaponSpecialGun() {}
-
-TItemWeaponSpecialGun::TItemWeaponSpecialGun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    impact_callback = spawn_weapon_impact_effect;
-}
-
-
 TItem *TItemWeaponSpecialGun::create(u8 *item) {
     if (item != NULL) {
         return new TItemWeaponSpecialGun(tl_05, item);
@@ -20,3 +13,8 @@ TItem *TItemWeaponSpecialGun::create(u8 *item) {
     return NULL;
 }
 
+TItemWeaponSpecialGun::TItemWeaponSpecialGun(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
+    impact_callback = spawn_weapon_impact_effect;
+}
+
+TItemWeaponSpecialGun::~TItemWeaponSpecialGun() {}

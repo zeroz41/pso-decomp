@@ -58,10 +58,7 @@
 #include "ArrayCount.h"
 #include "fused.h"
 
-#pragma readonly_strings on
-
 extern "C" {
-
 
 EnemyMoveParams bm3_fly_nest_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
 CollisionBody bm3_flynest_collider_params[1] = {
@@ -102,8 +99,6 @@ Vec *bm3_fly_nest_sample_cursor;
 s32 bm3_fly_nest_attachment_index;
 }
 
-#pragma defer_codegen on
-
 void TObjEneBm3FlyNest::init_vertex_table() {
     f32 *v = fly_nest_vertex_table;
     v[3] = v[2] = v[1] = v[0] = 0.0f;
@@ -143,10 +138,10 @@ TObjEneBm3FlyNest_CarryFly::TObjEneBm3FlyNest_CarryFly(TObject *parent, Vec *ori
     state = 0;
 }
 
-
 TObjEneBm3FlyNest_CarryFly::~TObjEneBm3FlyNest_CarryFly() {}
 
 #pragma fp_contract on
+
 void TObjEneBm3FlyNest_CarryFly::run_task() {
     f32 lim;
     f32 v;
@@ -271,6 +266,7 @@ BmlResource *TObjEneBm3FlyNest::get_bml_resource() { return bm3_fly_nest_bml; }
 
 #pragma push
 #pragma opt_loop_invariants off
+
 TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) : TObjEneDD(parent) {
     s32 i;
 
@@ -335,6 +331,7 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
 TObjEneBm3FlyNest::~TObjEneBm3FlyNest() {
     free_collision_body_parts(this);
 }
+
 
 void TObjEneBm3FlyNest::run_task() {
     if (check_demo_mode()) {
@@ -505,6 +502,7 @@ void TObjEneBm3FlyNest::init_params() {
 }
 
 #pragma fp_contract on
+
 void TObjEneBm3FlyNest::handle_appear(s32 reason) {
     s32 *cnt = &carry_release;
     s32 i;
@@ -690,6 +688,7 @@ void TObjEneBm3FlyNest::handle_event(s32 reason) {
 
 #pragma push
 #pragma opt_common_subs off
+
 void TObjEneBm3FlyNest::update_down_state(s32 reason) {
     Vec pos;
     s32 angle;
@@ -828,6 +827,7 @@ void TObjEneBm3FlyNest::handle_motion_event(s32 reason) {
         break;
     }
 }
+
 
 void TObjEneBm3FlyNest::state_dying(s32 reason) {
     Vec v;
@@ -1051,6 +1051,7 @@ void TObjEneBm3FlyNest::render() {
 }
 
 #pragma pool_data off
+
 void TObjEneBm3FlyNest::render_with_state_debug() {
     f32 motion_frame;
     NJS_MOTION *motion;

@@ -37,9 +37,6 @@
 #include "pso/player/TPlayerParticleOwner.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 
-
-
-
 #include "pso/system/THeap.h"
 #include "pso/item/mag/TItemMag.h"
 #include "pso/player/TForceOperate.h"
@@ -53,9 +50,7 @@
 #include <ginja/TextureState.h>
 #include "pso/object/base/EntityId.h"
 
-
 #undef get_player_by_client_id
-
 
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/network/TLobby.h"
@@ -79,8 +74,6 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/audio/MusicControl.h"
 
-
-
 // The marker colours, indexed by TPlayerLobbyMarker::get_material_index().
 extern const NJS_ARGB player_lobby_marker_color_table[13] = {
     { 1.0f, 1.0f, 1.0f, 1.0f },
@@ -98,12 +91,79 @@ extern const NJS_ARGB player_lobby_marker_color_table[13] = {
     { 1.0f, 0.0f, 0.0f, 0.0f },
 };
 
-#pragma readonly_strings on
 const char *TPlyOnCreated::class_name = "TPlyOnCreated";
 const char *TPlyOnCountOver::class_name = "TPlyOnCountOver";
 const char *TForceOperate::class_name = "TForceOperate";
 
-#pragma defer_codegen on
+s32 TObjPlayer::interpolate_angle(s32 from_angle, s32 to_angle, s32 *step) {
+    u16 from = from_angle;
+    u16 to = to_angle;
+    s16 diff;
+    s32 turn;
+    diff = (s16)(to - from);
+    if (diff > -0x3000 && diff < 0x3000) {
+        turn = (diff >> 4) - (diff >> 5);
+    } else {
+        turn = diff >> 4;
+    }
+    *step = turn;
+    return (u16)(from + turn);
+}
+
+void PlayerShrinkPacket::send() {
+    byte_swap();
+    send_subcommand((u8 *)this);
+}
+
+void PlayerShrinkPacket::initialize() {
+    scalar = 1.0f;
+    header.subcommand = 0x87;
+    header.size = 2;
+}
+
+PlayerShrinkPacket *PlayerShrinkPacket::copy_from(const PlayerShrinkPacket &source) {
+    copy_subcommand_header(this, &source);
+    scalar = source.scalar;
+    return this;
+}
+
+void PlayerShrinkPacket::byte_swap() {
+    header.bswap();
+    bswap_32((u32 *)&scalar);
+}
+
+void PlayerRestoreSizePacket::send() {
+    bswap_g_client_id_header(&header);
+    send_subcommand((u8 *)this);
+}
+
+void PlayerRestoreSizePacket::initialize() {
+    header.subcommand = 0x88;
+    header.size = 1;
+}
+
+PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreSizePacket &source) {
+    copy_subcommand_header(this, &source);
+    return this;
+}
+s32 TObjPlayer::check_quest_control_flag() { return check_flag(0x8000); }
+void TObjPlayer::clear_quest_control_flag() { clear_state_flags(0x8000); }
+s32 TObjPlayer::check_flag_400000() { return check_flag(0x400000); }
+
+void TObjPlayer::set_visible_flag() { set_state_flags(0x200000); }
+
+TPlayerLobbyMarker::~TPlayerLobbyMarker() {}
+TPlayerReadyCallback::~TPlayerReadyCallback() {}
+
+TPlyOnCreated::~TPlyOnCreated() {}
+
+TPlyOnCountOver::~TPlyOnCountOver() {}
+
+int ContactSurfaceState::has_grass_ground_flag() { return word.test_flags_any(2); }
+
+int ContactSurfaceState::has_sand_ground_flag() { return word.test_flags_any(8); }
+
+int ContactSurfaceState::has_foot_stamp_flag() { return word.test_flags_any(16); }
 
 TPlayerLobbyMarker::TPlayerLobbyMarker(TObject *parent, u16 player_id, u8 material_index) : TObject(parent) {
     this->material_index = material_index;
@@ -112,49 +172,35 @@ TPlayerLobbyMarker::TPlayerLobbyMarker(TObject *parent, u16 player_id, u8 materi
     rotation = 0;
 }
 
-
 u16 PlayerScaleState::get_actor_id() { return actor_id; }
-
 
 void PlayerCameraOffset::set(f32 x, f32 y, f32 z) { this->x = x; this->y = y; this->z = z; }
 
-
 Vec *PlayerCameraOffset::get() { return this; }
-
 
 void PlayerMoveSpeed::set_run_counter(s32 v) { run_counter = v; }
 
-
 void PlayerMoveSpeed::set_unscaled_speed(f32 v) { unscaled_speed = v; }
 
-
 void PlayerMoveSpeed::set_speed(f32 v) { speed = v; }
-
 
 void TPlayerSoul::set_player_id(u16 value) { player_id = value; }
 
 void TPlayerSoul::set_particle(TParticleCtrl*value) { particle = value; }
 
-
 int BattleMusicState::is_quest_held() { return flags.test_flags_any(2); }
-
 
 int BattleMusicState::is_battle_music_requested() { return flags.test_flags_any(1); }
 
-
 void BattleMusicState::clear_battle_music_request() { flags.clear(1); }
 
-
 void BattleMusicState::set_stop_timer(s32 v) { timer = v; }
-
 
 BOOL PlayerAppearFade::is_fading() {
     return state == FADING_IN;
 }
 
-
 TForceOperate::~TForceOperate() {}
-
 
 s32 ContactSurfaceState::get_contact_surface_type() {
     if (has_grass_ground_flag()) {
@@ -169,12 +215,9 @@ s32 ContactSurfaceState::get_contact_surface_type() {
     return has_foot_stamp_flag() ? 4 : 0;
 }
 
-
 void *PlayerActionProvider::operator new(size_t size) { return obj_heap->heap_alloc(size); }
 
-
 void PlayerActionProvider::operator delete(void *p) { obj_heap->heap_free(p); }
-
 
 BOOL PlayerRef::resolve() {
     player = get_player_by_client_id(get_client_id());
@@ -184,7 +227,6 @@ BOOL PlayerRef::resolve() {
     return 0;
 }
 
-
 TPlayerLobbyMarker *TPlayerLobbyMarker::create(u16 client, u8 material_index) {
     TObjPlayer *player = get_player_by_client_id(client);
     if (player == NULL) {
@@ -192,7 +234,6 @@ TPlayerLobbyMarker *TPlayerLobbyMarker::create(u16 client, u8 material_index) {
     }
     return new TPlayerLobbyMarker(player, client, material_index);
 }
-
 
 void TPlayerLobbyMarker::run_task() { rotation += 0x800; }
 
@@ -223,7 +264,6 @@ u8 TPlayerLobbyMarker::get_material_index() {
     return material_index;
 }
 
-
 void PlayerScaleState::request_shrink() {
     TObjPlayer* player = get_player_by_client_id(get_actor_id());
     if (!player || !player->obj_isState2_324()) {
@@ -237,12 +277,10 @@ void PlayerScaleState::request_shrink() {
     }
 }
 
-
 void PlayerScaleState::shrink(f32 scalar) {
     flags.set(1);
     this->scalar = scalar;
 }
-
 
 void handle_6x87_shrink_player(const PlayerShrinkPacket* input) {
     PlayerShrinkPacket packet;
@@ -256,7 +294,6 @@ void handle_6x87_shrink_player(const PlayerShrinkPacket* input) {
     }
 }
 
-
 void PlayerScaleState::request_size_restore() {
     TObjPlayer* player = get_player_by_client_id(get_actor_id());
     if (!player || !player->obj_isState2_324()) {
@@ -267,9 +304,7 @@ void PlayerScaleState::request_size_restore() {
     }
 }
 
-
 void PlayerScaleState::clear_shrink_flag() { flags.clear(1); }
-
 
 void handle_6x88_restore_shrunken_player(const PlayerRestoreSizePacket* input) {
     PlayerRestoreSizePacket packet;
@@ -283,24 +318,20 @@ void handle_6x88_restore_shrunken_player(const PlayerRestoreSizePacket* input) {
     }
 }
 
-
 void PlayerScaleState::update_camera() {
   camera.position.set(0.0f, 0.6f * (25.43f * get_scalar()), 45.42f * get_scalar());
   camera.target.set(0.0f, 19.8f * get_scalar(), -5.0f);
   request_follow_camera_offsets(camera.target.get(), camera.position.get(), CAMERA_ALL_VIEWS);
 }
 
-
 void PlayerMoveSpeed::reset() {
     set_speed(1.0f);
     set_run_counter(0);
 }
 
-
 f32 PlayerMoveSpeed::calc_speed(TObjPlayer *player) {
     return calc_speed(player, 1.0f);
 }
-
 
 f32 PlayerMoveSpeed::calc_speed(TObjPlayer *player, f32 speed) {
     if (player->is_flag30_8_set()) {
@@ -315,12 +346,9 @@ f32 PlayerMoveSpeed::calc_speed(TObjPlayer *player, f32 speed) {
     return speed;
 }
 
-
 void PlayerMoveSpeed::update(TObjPlayer *player) { set_speed(calc_speed(player)); }
 
-
 void PlayerMoveSpeed::update(TObjPlayer *player, f32 speed) { set_speed(calc_speed(player, speed)); }
-
 
 TItem *TObjPlayer::get_slot_value(TItem **slots, int slot) {
     if (slot < 0 || slot >= 13) {
@@ -328,7 +356,6 @@ TItem *TObjPlayer::get_slot_value(TItem **slots, int slot) {
     }
     return slots[slot];
 }
-
 
 TPlayerParticleOwner::TPlayerParticleOwner(TObject* parent) : TObject(parent) {
     player_id = NO_ENTITY_ID;
@@ -429,7 +456,6 @@ void TPlayerLevelFeedback::run_task() {
     }
 }
 
-
 void TPlayerReadyCallback::run_task() {
     TObjPlayer* player = (TObjPlayer*)get_player_by_client_id(player_id);
     if (player != NULL && player->model_load_flags == 0) {
@@ -500,7 +526,6 @@ void clear_movement_history(MovementHistory *history) {
     }
 }
 
-
 void set_arrival_override_pos(u16 slot, s32 heading, const Vec *pos) {
     player_arrival_overrides[slot].active = 1;
     player_arrival_overrides[slot].heading = heading;
@@ -509,6 +534,7 @@ void set_arrival_override_pos(u16 slot, s32 heading, const Vec *pos) {
 
 #pragma push
 #pragma opt_common_subs off
+
 void set_arrival_override_coords(u16 slot, s32 heading, f32 x, f32 y, f32 z) {
     s32 offset;
     ArrivalOverride *entry;
@@ -555,6 +581,7 @@ void PlayerLevelStats::calc_delta(PlayerLevelStats *after, PlayerLevelStats *del
     delta->hp_max = after->hp_max - hp_max;
     delta->tp_max = after->tp_max - tp_max;
 }
+
 
 void calc_marker_position(Vec *pos, TObjPlayer *player) {
     f32 proportions = player->get_stats()->proportions;
@@ -635,6 +662,7 @@ void PlayerAppearFade::begin() {
 
 #pragma push
 #pragma opt_common_subs off
+
 void PlayerAppearFade::update() {
     f32 alpha;
     TObjPlayer *player;
@@ -683,6 +711,7 @@ void PlayerDeathSink::update_offset() { offset = height * progress; }
 
 #pragma push
 #pragma opt_common_subs off
+
 void PlayerDeathSink::calc_height(TObjPlayer *player) {
     Vec node;
     player->get_anim_node_position(1, &node);
@@ -715,82 +744,4 @@ void TForceOperate::run_task() {
             }
         }
     }
-}
-
-#pragma defer_codegen off
-
-int ContactSurfaceState::has_foot_stamp_flag() { return word.test_flags_any(16); }
-
-
-int ContactSurfaceState::has_sand_ground_flag() { return word.test_flags_any(8); }
-
-
-int ContactSurfaceState::has_grass_ground_flag() { return word.test_flags_any(2); }
-
-
-#pragma defer_codegen on
-TPlayerReadyCallback::~TPlayerReadyCallback() {}
-
-TPlyOnCreated::~TPlyOnCreated() {}
-
-TPlyOnCountOver::~TPlyOnCountOver() {}
-
-#pragma defer_codegen off
-
-TPlayerLobbyMarker::~TPlayerLobbyMarker() {}
-
-void TObjPlayer::set_visible_flag() { set_state_flags(0x200000); }
-s32 TObjPlayer::check_flag_400000() { return check_flag(0x400000); }
-void TObjPlayer::clear_quest_control_flag() { clear_state_flags(0x8000); }
-s32 TObjPlayer::check_quest_control_flag() { return check_flag(0x8000); }
-PlayerRestoreSizePacket *PlayerRestoreSizePacket::copy_from(const PlayerRestoreSizePacket &source) {
-    copy_subcommand_header(this, &source);
-    return this;
-}
-
-void PlayerRestoreSizePacket::initialize() {
-    header.subcommand = 0x88;
-    header.size = 1;
-}
-
-void PlayerRestoreSizePacket::send() {
-    bswap_g_client_id_header(&header);
-    send_subcommand((u8 *)this);
-}
-
-void PlayerShrinkPacket::byte_swap() {
-    header.bswap();
-    bswap_32((u32 *)&scalar);
-}
-
-PlayerShrinkPacket *PlayerShrinkPacket::copy_from(const PlayerShrinkPacket &source) {
-    copy_subcommand_header(this, &source);
-    scalar = source.scalar;
-    return this;
-}
-
-void PlayerShrinkPacket::initialize() {
-    scalar = 1.0f;
-    header.subcommand = 0x87;
-    header.size = 2;
-}
-
-void PlayerShrinkPacket::send() {
-    byte_swap();
-    send_subcommand((u8 *)this);
-}
-
-s32 TObjPlayer::interpolate_angle(s32 from_angle, s32 to_angle, s32 *step) {
-    u16 from = from_angle;
-    u16 to = to_angle;
-    s16 diff;
-    s32 turn;
-    diff = (s16)(to - from);
-    if (diff > -0x3000 && diff < 0x3000) {
-        turn = (diff >> 4) - (diff >> 5);
-    } else {
-        turn = diff >> 4;
-    }
-    *step = turn;
-    return (u16)(from + turn);
 }

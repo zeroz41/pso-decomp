@@ -8,24 +8,6 @@
 #include <stdlib.h>
 #include "AngleUnits.h"
 
-void TBoss3VoloptParticleSpray::run_task() {
-    pending += rate;
-    while (pending >= 1.0f) {
-        s32 angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
-        Vec at = pos;
-        f32 distance = spread * ((1.0f / 32768.0f) * (f32)rand());
-        at.x = __fmadds(distance, cos_table_lookup(angle), at.x);
-        at.z = __fmadds(distance, sin_table_lookup(angle), at.z);
-        spawn_directional_particle(&at, &rotation, effect_id);
-        pending -= 1.0f;
-    }
-    if (--lifetime <= 0) {
-        queue_destruction();
-    }
-}
-
-TBoss3VoloptParticleSpray::~TBoss3VoloptParticleSpray() {}
-
 TBoss3VoloptParticleSpray::TBoss3VoloptParticleSpray(Vec *pos, s32 effect_id, s32 lifetime, s32 *rotation, f32 rate, f32 spread)
     : TObject(tl_07) {
     VecCopy(&this->pos, pos);
@@ -41,4 +23,22 @@ TBoss3VoloptParticleSpray::TBoss3VoloptParticleSpray(Vec *pos, s32 effect_id, s3
     }
     pending = 0.0f;
     this->spread = spread;
+}
+
+TBoss3VoloptParticleSpray::~TBoss3VoloptParticleSpray() {}
+
+void TBoss3VoloptParticleSpray::run_task() {
+    pending += rate;
+    while (pending >= 1.0f) {
+        s32 angle = (s32)(DEGREES_TO_ANGLE * (360.0f * ((1.0f / 32768.0f) * (f32)rand())));
+        Vec at = pos;
+        f32 distance = spread * ((1.0f / 32768.0f) * (f32)rand());
+        at.x = __fmadds(distance, cos_table_lookup(angle), at.x);
+        at.z = __fmadds(distance, sin_table_lookup(angle), at.z);
+        spawn_directional_particle(&at, &rotation, effect_id);
+        pending -= 1.0f;
+    }
+    if (--lifetime <= 0) {
+        queue_destruction();
+    }
 }
