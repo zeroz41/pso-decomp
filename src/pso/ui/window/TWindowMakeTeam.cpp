@@ -18,6 +18,8 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/client_id.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/GameModeQueries.h"
+#include "pso/system/Difficulty.h"
 
 const char *TWindowMakeTeam::class_name = "TWindowMakeTeam";
 const char *make_team_empty_text = "";
@@ -194,12 +196,12 @@ TWindowMenu *TWindowMakeTeam::create_status_menu_window() {
     TWindowMenu *r;
     s32 m;
     r = create_window_menu_default(&make_team_comment_menu_position, 4);
-    r->add_text_entry((TWindowMakeTeam::get_value_label(0)), 6, 0);
-    r->add_text_entry((TWindowMakeTeam::get_value_label(1)), 6, 1);
-    r->add_text_entry((TWindowMakeTeam::get_value_label(2)), 6, 2);
+    r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_NORMAL)), 6, DIFFICULTY_NORMAL);
+    r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_HARD)), 6, DIFFICULTY_HARD);
+    r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_VERY_HARD)), 6, DIFFICULTY_VERY_HARD);
     m = this->kind;
     if (m == 1 || m == 2) {
-        r->add_text_entry((TWindowMakeTeam::get_value_label(3)), 6, 3);
+        r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_ULTIMATE)), 6, DIFFICULTY_ULTIMATE);
     }
     r->calc_window_size();
     r->align_menu_entry_positions();

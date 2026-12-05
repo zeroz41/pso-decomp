@@ -50,6 +50,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 extern player_stats **shark_resource_node;
 extern AttackParams **shark_resource_buf;
@@ -495,7 +496,7 @@ s32 TObjEneMoja::calc_technique_level() {
         if (v < 0) {
             return 0;
         }
-        if (game_difficulty_selection == 3) {
+        if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             if (v > 29) {
                 v = 29;
             }

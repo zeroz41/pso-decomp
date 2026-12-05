@@ -28,6 +28,8 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/system/Difficulty.h"
+#include "pso/system/ControllerInputState.h"
 
 s32 multi_sel_rule;
 
@@ -252,12 +254,12 @@ s32 TAdMultiSelGameModeGC::get_max_difficulty_for_party_level() {
         }
     }
     if (m < 20) {
-        return 0;
+        return DIFFICULTY_NORMAL;
     }
     if (m < 40) {
-        return 1;
+        return DIFFICULTY_HARD;
     }
-    return (m < 80 ? -1 : 0) + 3;
+    return (m < 80 ? -1 : 0) + DIFFICULTY_ULTIMATE; // DIFFICULTY_VERY_HARD below 80
 }
 
 TAdMultiSelGameModeGC::~TAdMultiSelGameModeGC() {}

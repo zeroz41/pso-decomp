@@ -60,6 +60,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 extern "C" {
 BmlResource *illGillResource;
 player_stats *ill_gill_boss_registration_id;
@@ -1328,7 +1329,7 @@ void TObjEneIllGill::update_charge_attack() {
             f32 d2;
             f32 t;
             s32 c;
-            if (enable_v2_features == 1 && game_difficulty_selection == 3) {
+            if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 spd *= 2.0f;
             }
             this->enemy_turn_toward_dest((s32)(4.5f * (f32)prm->turn_speed));

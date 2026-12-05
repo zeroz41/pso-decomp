@@ -45,10 +45,11 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
 extern "C" const char rappy_variant_na_name[3] = "NA";
 
 // The Rag Rappy archive and its event variants (xs Christmas, es Easter, hw Halloween, picked by
-// TLobby::event_theme_id); the "ap" archives are the ones load_resources takes on difficulty 3.
+// TLobby::event_theme_id); the "ap" archives are the ones load_resources takes on DIFFICULTY_ULTIMATE.
 const char *lappy_model_names[3] = {
     "re3_b_lappy_base.nj",
     "re3_s_lappy_base.nj",
@@ -1008,7 +1009,7 @@ void TObjEneLappy::load_resources() {
     int rare;
     s32 i;
 
-    rare = game_difficulty_selection == 3;
+    rare = game_difficulty_selection == DIFFICULTY_ULTIMATE;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         switch (TLobby::event_theme_id) {
         case 1:

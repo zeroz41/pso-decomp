@@ -46,6 +46,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
 const char *bm_boss7_crawfish_motion_names[7] = { "begin_begin_body.njm",
@@ -355,7 +356,7 @@ void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
                 target->receive_physical_attack(this, 1.0f);
             }
         } else if (!target->obj_isState2_324()) {
-            if (game_difficulty_selection == 3) {
+            if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 if (((1.0f / 32768.0f) * (f32)rand()) <= 0.5f) {
                     attack.kind = 16;
                 } else {

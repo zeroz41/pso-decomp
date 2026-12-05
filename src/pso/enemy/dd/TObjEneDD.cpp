@@ -25,6 +25,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyStateEvent.h"
 const char *dd_name = "TObjEneDD";
 const char *TObjEneDD_ST::name = "TObjEneDD_ST";
 #include "pso/map/CsnQuery.h"
@@ -1021,7 +1023,7 @@ void TObjEneDD::release_cutscene_players() {
 }
 
 s32 TObjEneDD::check_v2_mode() {
-    if (((s32)enable_v2_features != 0) && ((s32)game_difficulty_selection == 3)) {
+    if (((s32)enable_v2_features != 0) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
         return 1;
     }
     return 0;

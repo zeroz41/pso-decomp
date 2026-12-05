@@ -16,6 +16,7 @@
 #include "pso/quest/TQuestVmDownLoadServer.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/map/FloorArea.h"
+#include "ArrayCount.h"
 
 #include "types.h"
 #include "pso/map/FloorMapNames.h"
@@ -30,6 +31,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/map/TSetManager.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
 
 extern "C" {
 __declspec(section
@@ -458,18 +460,18 @@ s32 get_drop_item_mode() {
     main_phase = get_main_phase();
     switch (main_phase) {
     case MAIN_PHASE_ONLINE:
-        if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == 3)) {
+        if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
             return 3;
         }
         return 2;
     case MAIN_PHASE_OFFLINE_GAME:
         if (is_split_screen() == 1) {
-            if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == 3)) {
+            if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
                 return 3;
             }
             return 2;
         }
-        if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == 3)) {
+        if ((get_episode() == EPISODE_1) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
             return 1;
         }
         return 0;

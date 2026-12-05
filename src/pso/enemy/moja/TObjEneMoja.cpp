@@ -69,6 +69,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 extern "C" {
 // The Moja passes its behaviour parameters too; enemy_pursue_point does not read them.
 f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, BattleMovementParams *params, f32 speed, f32 step);
@@ -184,7 +185,7 @@ TObjEneMoja::~TObjEneMoja() {
 
 void TObjEneMoja::load_resources() {
     switch (game_difficulty_selection) {
-    case 3: {
+    case DIFFICULTY_ULTIMATE: {
         BmlResource *memory = new BmlResource(1, &moja_ultimate_bml_descriptor, 0, 0, NULL);
         moja_bml_resource = memory;
         break;
@@ -1043,7 +1044,7 @@ void TObjEneMoja::update_technique_state() {
             } else {
                 ang2 = attack_params->get_attack_angle();
             }
-            if (game_difficulty_selection == 3) {
+            if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 switch (variant) {
                 case 1:
                     if (ang2 < attack_params->get_attack_angle() / 2 && target != NULL) {

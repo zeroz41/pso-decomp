@@ -1,5 +1,6 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
 
 #include "pso/object/trap/TOTrapAncient02R.h"
 #include "pso/system/BmlResource.h"
@@ -404,7 +405,7 @@ void TOTrapChainSaw::update_demo() {
 }
 
 f32 TOTrapChainSaw::scale_by_level(f32 level) {
-    f32 scales[4] = { 1.0f, 2.0f, 3.0f, 6.0f };
+    f32 scales[DIFFICULTY_COUNT] = { 1.0f, 2.0f, 3.0f, 6.0f };
     return level * scales[game_difficulty_selection];
 }
 

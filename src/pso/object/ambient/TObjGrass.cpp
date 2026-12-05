@@ -73,6 +73,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
 
 player_stats *grass_base_stats;
 AttackParams **grass_attack_params; // the three attack parameter sets
@@ -1037,7 +1038,7 @@ void TObjGrass::update_charge_attack() {
             f32 spd = 2.0f * prm->move_speed;
             f32 d2;
             f32 t;
-            if (enable_v2_features == 1 && game_difficulty_selection == 3) {
+            if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 spd *= 2.0f;
             }
             this->enemy_turn_toward_dest((s32)(2.0f * (f32)prm->turn_speed));
@@ -1151,7 +1152,7 @@ void TObjGrass::update_web_attack() {
                 ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(v2.x, v2.y));
                 spawn_directional_particle(&this->render_vec, &ang, 202);
                 if (this->action_flags != 4 && !this->target->test_actor_flags(0x4000000)) {
-                    if (enable_v2_features == 1 && game_difficulty_selection == 3) {
+                    if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                         target->apply_movement_ailment(0);
                     } else {
                         new TObjGrassWeb(tl_05, target);

@@ -61,6 +61,8 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 // inferred: the per-phase colour the constructor gives its two TAttackTraceStrip effects.
 static const u32 mericarol_phase_effect_colors[3] = { 0xFFFD42E3, 0xFF39374B, 0xFFDEFB46 };
@@ -1125,7 +1127,7 @@ s32 TObjEneBm9Mericarol::get_clamped_level() {
         if (v < 0) {
             return 0;
         }
-        if (game_difficulty_selection == 3) {
+        if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             if (v > 29) {
                 v = 29;
             }

@@ -6,7 +6,7 @@
 #include "pso/enemy/EnemyPlacement.h"
 struct TObjPlayer;
 
-// Nonzero when the game runs on Normal difficulty (game_difficulty_selection == 0).
+// Nonzero when the game runs on Normal difficulty (game_difficulty_selection == DIFFICULTY_NORMAL).
 s32 is_normal_difficulty(void);
 
 // One step of the boss's pseudo-random sequence (the ANSI C rand() recurrence on a caller-held seed):

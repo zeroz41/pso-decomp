@@ -39,6 +39,7 @@
 #include "pso/audio/MusicUnlockFlags.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 extern const char dark_falz_state_name_editor[] = "EDITOR";
 extern const char dark_falz_state_name_wait_casket[] = "WAIT_CASKET";
@@ -296,7 +297,7 @@ void TBoss4DarkFalz::enter_demo2_phase() {
         cinematic_angle = 0;
     }
     flag = 0;
-    if (game_difficulty_selection != 0) {
+    if (game_difficulty_selection != DIFFICULTY_NORMAL) {
         flag = 1;
     }
     TObjDFDemo2::create(this, &cinematic_position, cinematic_angle, flag);

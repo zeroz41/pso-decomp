@@ -80,6 +80,8 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 player_stats *dellbiter_boss_stat_handle;
 AttackParams *dell_biter_shared_handler_param;
@@ -356,7 +358,7 @@ void TObjEneDellBiter::update_particle_emitters() {
         } else {
             VecCopy(&emission_position, &position);
             emission_position.y += 10.0f;
-            if (game_difficulty_selection == 3) {
+            if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 TParticleCtrl *emitter = status_effects[0];
                 if (emitter == NULL) {
                     status_effects[0] = (TParticleCtrl *)create_particle_emitter(&emission_position, 534);
@@ -1223,7 +1225,7 @@ void TObjEneDellBiter::update_change_state(s32 reason) {
         if (is_passing_frame(23.0f)) {
             VecCopy(&effect_position, &position);
             effect_position.y += 10.0f;
-            if ((s32)game_difficulty_selection == 3) {
+            if ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 spawn_particle_effect(&effect_position, 541);
                 spawn_particle_effect(&effect_position, 542);
             } else {

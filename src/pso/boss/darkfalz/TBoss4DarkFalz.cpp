@@ -55,6 +55,7 @@
 #include "AngleUnits.h"
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 const char *darkfalz_dat_model_names[] = {
     "df_event_tower.nj",
@@ -285,7 +286,7 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    if (game_difficulty_selection == 0) {
+    if (game_difficulty_selection == DIFFICULTY_NORMAL) {
         bind_enemy_combat_stats(register_boss(55), dispatch_shared_handler_b(55), register_object(55));
     } else {
         bind_enemy_combat_stats(register_boss(56), dispatch_shared_handler_b(56), register_object(56));
@@ -593,7 +594,7 @@ void TBoss4DarkFalz::spawn_zako_rings() {
     dr = 57.142857f;
     copy_set_entry(&p.entry, &dark_falz_set_entry);
     p.entry.room = 1;
-    if (game_difficulty_selection == 3) {
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         r *= 1.25f;
         dr *= 1.25f;
     }

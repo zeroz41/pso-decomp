@@ -64,6 +64,8 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 // The boss, object and handler ids the Morfos registers, one each.
 static const s32 morfos_boss_ids[1] = { 64 };
@@ -949,7 +951,8 @@ void TObjEneMorfos::state_rotating_projectile_burst(s32 ev) {
             if (test_motion_held()) {
                 requested_action = 0;
                 counter = counter + 1;
-                if (game_difficulty_selection == 3 || game_difficulty_selection == 2) {
+                if (game_difficulty_selection == DIFFICULTY_ULTIMATE ||
+                    game_difficulty_selection == DIFFICULTY_VERY_HARD) {
                     if (counter >= 5) {
                         step = 5;
                         break;

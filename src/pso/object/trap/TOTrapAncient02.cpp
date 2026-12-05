@@ -52,6 +52,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/system/Difficulty.h"
 
 const char *bm_fs_obj_o_torabasami_motion_names[] = { NULL };
 const char *bm_obj_ruins_pillar_motion_names[] = { NULL };
@@ -732,7 +733,7 @@ void TOTrapAncient02R::calc_trap_count() {
     tech_level = scale.z + FUSED_MUL_ADD(2.0f, (f32)game_difficulty_selection, 1.0f);
     if (tech_level < 0) {
         tech_level = 0;
-    } else if (game_difficulty_selection == 3) {
+    } else if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         if (tech_level > 29) {
             tech_level = 29;
         }

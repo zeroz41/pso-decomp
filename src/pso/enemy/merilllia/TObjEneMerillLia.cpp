@@ -68,6 +68,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
 
 // TObjPlayer member defined in TObjControl.cpp with no declaration in TObjPlayer.h.
 
@@ -1026,7 +1027,7 @@ s32 TObjEneMerillLia::get_clamped_level() {
         v = p->level;
         if (v < 0) {
             v = 0;
-        } else if (game_difficulty_selection == 3) {
+        } else if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             if (v > 29) {
                 v = 29;
             }

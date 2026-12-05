@@ -12,6 +12,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/TLevelSelect.h"
 #include "AngleUnits.h"
+#include "pso/system/Difficulty.h"
 
 TObjEndingPlayer *ending_player;
 s8 player_light_index;
@@ -39,7 +40,7 @@ void TEndingPicStage::run_task() {
 void TEndingPicStage::render() {}
 
 void TEndingPicStage::set_picture(s32 picture) {
-    if (game_difficulty_selection != 3 && !is_secret_ending_active()) {
+    if (game_difficulty_selection != DIFFICULTY_ULTIMATE && !is_secret_ending_active()) {
         player_class_type class_type;
 
         player_light_index = (s8)picture;

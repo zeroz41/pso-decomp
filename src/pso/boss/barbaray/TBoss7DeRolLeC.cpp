@@ -1,7 +1,10 @@
+#include "pso/system/Difficulty.h"
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
@@ -330,10 +333,10 @@ Vec boss7_derolle_c_part_transform_template[4] = {
 
 // Action sequences per difficulty, then the crawfish spawn positions and
 // y angles per spawn pattern variant.
-const Boss7ActionStep *boss7_derolle_c_difficulty_actions[4] = { boss7_derolle_c_actions_normal,
-                                                                 boss7_derolle_c_actions_hard,
-                                                                 boss7_derolle_c_actions_very_hard,
-                                                                 boss7_derolle_c_actions_ultimate };
+const Boss7ActionStep *boss7_derolle_c_difficulty_actions[DIFFICULTY_COUNT] = { boss7_derolle_c_actions_normal,
+                                                                                boss7_derolle_c_actions_hard,
+                                                                                boss7_derolle_c_actions_very_hard,
+                                                                                boss7_derolle_c_actions_ultimate };
 
 const Vec *boss7_derolle_c_crawfish_position_sets[4] = { boss7_derolle_c_crawfish_positions_pos_x,
                                                          boss7_derolle_c_crawfish_positions_neg_x,

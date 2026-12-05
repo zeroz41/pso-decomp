@@ -80,6 +80,8 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 // load_resources fills these per kind (0 and 1) from register_boss,
 // dispatch_shared_handler_b, register_object and
@@ -618,7 +620,7 @@ void TObjEneMe3SinowZoa::cast_technique() {
     s32 lv;
     lv = TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level);
     if (is_alternate_variant()) {
-        if (game_difficulty_selection == 3) {
+        if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             TTecSifta::create(
                 this, &position,
                 TObjEneDD::clamp_frame_index(me3_sinow_zoa_kind_param_tbls[kind_index]->support_tech_level));
@@ -2050,7 +2052,7 @@ void TObjEneMe3SinowZoa::state_cast_barta(s32 mode) {
                     angle = this->attack_params->attack_angle;
                 }
                 if (angle < this->attack_params->attack_angle / 2 && this->current_target != NULL) {
-                    if (game_difficulty_selection == 3) {
+                    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                         TTecRaBarta::create(this, (&out), (&this->position),
                                             TObjEneDD::clamp_frame_index(
                                                 me3_sinow_zoa_kind_param_tbls[this->kind_index]->attack_tech_level));

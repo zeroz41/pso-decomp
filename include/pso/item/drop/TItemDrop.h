@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/Difficulty.h"
 
 struct SubtractiveRng;
 struct TItemData;
@@ -147,7 +148,7 @@ s32 item_drop_rng_below(SubtractiveRng *rng, u32 count);
 u8 default_rule_value_stub(void *lobby);
 
 struct DifficultyLetters {
-    char *n[4];
+    char *n[DIFFICULTY_COUNT];
 };
 
 #endif

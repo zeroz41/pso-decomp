@@ -60,6 +60,7 @@
 #include "IntLimits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/system/Difficulty.h"
 
 DelDepthParameters *TObjEneDelDepth::tune_params;
 BmlResource *TObjEneDelDepth::shared_resource;
@@ -872,7 +873,7 @@ void TObjEneDelDepth::enter_attack_cast() {
 void TObjEneDelDepth::update_attack_cast() {
     this->attackTimer--;
     if (this->attackTimer <= 0 && this->attackTimer == 0) {
-        if ((s32)game_difficulty_selection == 3) {
+        if ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             TTecMegid::create_ex(this, &this->position, this->rotation.y, tune_params->techniqueLevel);
         } else {
             TTecBarta::create_ex(this, &this->position, this->rotation.y, tune_params->techniqueLevel);

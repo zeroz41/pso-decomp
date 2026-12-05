@@ -5,6 +5,7 @@
 #include "pso/object/TObjLuker.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/map/FloorArea.h"
+#include "pso/system/Difficulty.h"
 
 // Section ID names, indexed by a character's section id (TObjCMName, TAdPlyStatusGC).
 const char *luker_stat_entry_ptr_table[] = {
@@ -39,7 +40,7 @@ const char *get_section_id_name(int section_id) {
 
 const char *get_floor_destination_name(u32 area) {
     // On Ultimate the Dragon's floor is named like Dark Falz's: "????".
-    if ((area == AREA_DRAGON) && (game_difficulty_selection >= 3)) {
+    if ((area == AREA_DRAGON) && (game_difficulty_selection >= DIFFICULTY_ULTIMATE)) {
         area = AREA_DARK_FALZ;
     }
     return get_localized_text_entry(9, floor_destination_text_id_table[area]);

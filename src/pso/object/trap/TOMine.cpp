@@ -4,6 +4,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
 struct game_command_header;
 
 #include "types.h"
@@ -712,7 +713,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
         trigger_radius = 50.0f;
         set_params[0] = 150;
         set_params[1] = 30;
-        if (game_difficulty_selection == 3 && lobby_rule_settings.get_rules_active() == 0) {
+        if (game_difficulty_selection == DIFFICULTY_ULTIMATE && lobby_rule_settings.get_rules_active() == 0) {
             set_params[0] = 60;
             trigger_radius = 80.0f;
             set_trap_count(0);

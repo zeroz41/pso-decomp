@@ -6,6 +6,7 @@
 #include "pso/quest/challenge/ChallengeRecord.h"
 #include "pso/ui/city/BankItemRecord.h"
 #include "pso/system/ChoiceSearchSelection.h"
+#include "pso/system/Difficulty.h"
 #include "pso/ui/chat/SymbolChatPreset.h"
 #include "pso/ui/chat/ChatShortcut.h"
 
@@ -46,7 +47,7 @@ struct CharacterSaveRecord {
     u8 user_name[16];
     // The story flags of each difficulty; save_quest_story_flags and load_quest_story_flags copy
     // quest_story_flags_by_difficulty to and from here.
-    u8 quest_story_flags[4][0x80];
+    u8 quest_story_flags[DIFFICULTY_COUNT][0x80];
     s32 death_count;     // raised when a local player dies (enter_death_state)
     s32 bank_item_count; // rows of bank_items in use
     s32 bank_meseta;     // meseta kept in the bank

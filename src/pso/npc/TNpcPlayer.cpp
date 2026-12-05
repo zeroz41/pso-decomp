@@ -54,6 +54,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 disp_data_part2 *npc_player_char_data_buffer;
 s32 quest_npc_visual_pending;
@@ -784,36 +785,36 @@ TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
     delete[] npc_player_char_data_buffer;
     mode = game_difficulty_selection;
     npc_player_char_data_buffer = NULL;
-    if (mode >= 0 && mode <= 2) {
+    if (mode >= 0 && mode <= DIFFICULTY_VERY_HARD) {
         diff = mode;
     } else {
-        diff = 2;
+        diff = DIFFICULTY_VERY_HARD;
     }
     base = npc_player_ai_templates[index].base_level;
     lvl = base + diff * 25;
-    if (mode == 3) {
+    if (mode == DIFFICULTY_ULTIMATE) {
         lvl = base + 150;
     }
     if (lvl >= 198) {
         lvl = 198;
     }
     switch (mode) {
-    case 0:
+    case DIFFICULTY_NORMAL:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 1:
+    case DIFFICULTY_HARD:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 2:
+    case DIFFICULTY_VERY_HARD:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 3:
+    case DIFFICULTY_ULTIMATE:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl,
                                  &npc_player_char_data);
@@ -849,36 +850,36 @@ TPlyCharData *load_npc_player_template(s32 index) {
     delete[] npc_player_char_data_buffer;
     mode = game_difficulty_selection;
     npc_player_char_data_buffer = NULL;
-    if (mode >= 0 && mode <= 2) {
+    if (mode >= 0 && mode <= DIFFICULTY_VERY_HARD) {
         diff = mode;
     } else {
-        diff = 2;
+        diff = DIFFICULTY_VERY_HARD;
     }
     base = npc_player_ai_templates[index].base_level;
     lvl = base + diff * 25;
-    if (mode == 3) {
+    if (mode == DIFFICULTY_ULTIMATE) {
         lvl = base + 150;
     }
     if (lvl >= 198) {
         lvl = 198;
     }
     switch (mode) {
-    case 0:
+    case DIFFICULTY_NORMAL:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 1:
+    case DIFFICULTY_HARD:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 2:
+    case DIFFICULTY_VERY_HARD:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 3:
+    case DIFFICULTY_ULTIMATE:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl,
                                  &npc_player_char_data);

@@ -1,5 +1,6 @@
 #include "pso/player/PlayerClassStats.h"
 #include "AngleUnits.h"
+#include "pso/player/PlayerClassFlags.h"
 
 extern const PlayerProfessionStatFactors player_profession_stat_factors[3] = {
     { 2.0f, 1.0f },
@@ -396,49 +397,49 @@ extern const s32 offline_city_arrival_yaws[EPISODE_COUNT] = {
     ANGLE_DEGREES(180),
     ANGLE_DEGREES(180),
 };
-extern const s32 hurt_protection_ticks_offline[4] = {
+extern const s32 hurt_protection_ticks_offline[DIFFICULTY_COUNT] = {
     60,
     60,
     60,
     60,
 };
-extern const s32 hurt_protection_ticks_offline_flagged[4] = {
+extern const s32 hurt_protection_ticks_offline_flagged[DIFFICULTY_COUNT] = {
     120,
     150,
     180,
     210,
 };
-extern const s32 hurt_protection_ticks_online[4] = {
+extern const s32 hurt_protection_ticks_online[DIFFICULTY_COUNT] = {
     60,
     60,
     30,
     1,
 };
-extern const s32 hurt_protection_ticks_online_flagged[4] = {
+extern const s32 hurt_protection_ticks_online_flagged[DIFFICULTY_COUNT] = {
     120,
     150,
     180,
     210,
 };
-extern const s32 getup_protection_ticks_offline[4] = {
+extern const s32 getup_protection_ticks_offline[DIFFICULTY_COUNT] = {
     60,
     60,
     60,
     60,
 };
-extern const s32 getup_protection_ticks_offline_flagged[4] = {
+extern const s32 getup_protection_ticks_offline_flagged[DIFFICULTY_COUNT] = {
     120,
     150,
     180,
     210,
 };
-extern const s32 getup_protection_ticks_online[4] = {
+extern const s32 getup_protection_ticks_online[DIFFICULTY_COUNT] = {
     60,
     60,
     60,
     30,
 };
-extern const s32 getup_protection_ticks_online_flagged[4] = {
+extern const s32 getup_protection_ticks_online_flagged[DIFFICULTY_COUNT] = {
     120,
     150,
     180,

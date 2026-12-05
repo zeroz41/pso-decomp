@@ -1,5 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/ResourceFile.h"
+#include "pso/system/Difficulty.h"
+#include "pso/system/ControllerInputState.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/WindowLayout.h"
@@ -531,7 +533,7 @@ void load_area_dialogue_script() {
     default:
         return;
     }
-    if (enable_v2_features == 1 && game_difficulty_selection == 3) {
+    if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         new TQuestManager(tl_04, area_dialogue_ultimate_script_files[current_language][bank], 1);
     } else {
         new TQuestManager(tl_04, area_dialogue_script_files[current_language][bank], 1);

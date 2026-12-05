@@ -13,6 +13,7 @@
 #include <ginja/TextureState.h>
 #include "pso/render/GinjaTexture.h"
 #include "pso/ui/TLevelSelect.h"
+#include "pso/system/Difficulty.h"
 
 extern "C" {
 void render_ending_ab_stub(TEndingAB *);
@@ -233,14 +234,14 @@ void TEndingAB::draw_overlay() {
 
 void TEndingAB::set_fish_global_param() {
     switch (game_difficulty_selection) {
-    case 0:
-    case 1:
+    case DIFFICULTY_NORMAL:
+    case DIFFICULTY_HARD:
         set_texture_list(ending_ab_wall_texture_list);
         break;
-    case 2:
+    case DIFFICULTY_VERY_HARD:
         set_texture_list(ending_ab_wall_texture_list);
         break;
-    case 3:
+    case DIFFICULTY_ULTIMATE:
         set_texture_list(ending_ab_wall_texture_list);
         break;
     }
@@ -347,18 +348,18 @@ void TEndingAB::bind_ending_wall_textures() {
         bind_gvm_texture_list(ending_wall_archive_secret, t);
     } else {
         switch (game_difficulty_selection) {
-        case 0:
-        case 1:
+        case DIFFICULTY_NORMAL:
+        case DIFFICULTY_HARD:
             t = &base[0].list;
             ending_ab_wall_texture_list = t;
             bind_gvm_texture_list(ending_wall_archive_nh, t);
             break;
-        case 2:
+        case DIFFICULTY_VERY_HARD:
             t = &base[1].list;
             ending_ab_wall_texture_list = t;
             bind_gvm_texture_list(ending_wall_archive_sh, t);
             break;
-        case 3:
+        case DIFFICULTY_ULTIMATE:
             t = &base[2].list;
             ending_ab_wall_texture_list = t;
             bind_gvm_texture_list(ending_wall_archive_ul, t);

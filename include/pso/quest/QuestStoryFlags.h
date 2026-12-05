@@ -2,12 +2,13 @@
 #define PSO_QUEST_QUESTSTORYFLAGS_H
 
 #include "types.h"
+#include "pso/system/Difficulty.h"
 
 // The quest story flags: 1024 bits per difficulty. A bank is a difficulty; the functions without
 // a bank use game_difficulty_selection. Flags out of range read as -1 and are not written.
 
 // The quest story flags of each difficulty (command 6x6F carries a copy).
-extern u8 quest_story_flags_by_difficulty[4][128];
+extern u8 quest_story_flags_by_difficulty[DIFFICULTY_COUNT][128];
 
 // Copies the story flags into the character save record of client 0.
 void save_quest_story_flags(void);

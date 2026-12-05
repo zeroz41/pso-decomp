@@ -11,6 +11,8 @@
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
@@ -1998,7 +2000,7 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
                 } else {
                     r = attack_params->get_attack_angle();
                 }
-                if (game_difficulty_selection == 3) {
+                if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                     switch (technique_type) {
                     case 1:
                         if (r < attack_params->get_attack_angle() / 2 && current_target != 0) {
@@ -2342,7 +2344,7 @@ s32 TObjEneBm5GibonU::get_clamped_level() {
         v = p->level;
         if (v < 0) {
             v = 0;
-        } else if (game_difficulty_selection == 3) {
+        } else if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             if (v > 29) {
                 v = 29;
             }

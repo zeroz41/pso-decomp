@@ -2,6 +2,7 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
@@ -719,7 +720,7 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(G_SetEnemyLowGameFlagsUltimat
     if (command == NULL) {
         return;
     }
-    if (game_difficulty_selection != 3) {
+    if (game_difficulty_selection != DIFFICULTY_ULTIMATE) {
         return;
     }
     command->bswap();

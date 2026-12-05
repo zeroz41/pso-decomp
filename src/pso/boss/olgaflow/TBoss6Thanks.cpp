@@ -32,6 +32,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/item/TItemEffLandHit.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 LAYOUT_ASSERT(Thanks_state, offsetof(TBoss6Thanks, state) == 0x1c);
 LAYOUT_ASSERT(Thanks_current_motion, offsetof(TBoss6Thanks, current_motion) == 0x20);
@@ -104,7 +105,7 @@ s32 any_player_has_listed_equipment(void) {
 }
 
 s32 TBoss6Thanks::try_dispatch_darkfalz_phase() {
-    if (((s32)game_difficulty_selection == 0) ||
+    if (((s32)game_difficulty_selection == DIFFICULTY_NORMAL) ||
         ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_equipment()) {
         return 0;
     }

@@ -1,5 +1,6 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/boss/darkfalz/TObjDFUsoTower.h"
@@ -645,7 +646,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     m_name = TObjDFHorming::name;
     this->target_id = target_id;
     lifetime = 150;
-    if (game_difficulty_selection == 3) {
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         lifetime = 300;
     }
     VecCopy(&body_center, VecCopy(&prev_position, VecCopy(&spawn_position, position)));

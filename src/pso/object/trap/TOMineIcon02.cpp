@@ -13,6 +13,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/system/Difficulty.h"
 
 const char *mine_icon02_name = "TOMineIcon02";
 
@@ -40,7 +41,7 @@ TOMineIcon02::TOMineIcon02(TObject *parent, ObjectSetData *set_data) : TOMine(pa
         set_params[2] = 0;
     }
     attack.power = (f32)set_params[0] * FUSED_MUL_ADD(2.0f, (f32)game_difficulty_selection, 1.0f);
-    if (game_difficulty_selection == 3) {
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         attack.power *= 2.0f;
     }
     attack.kind = set_params[1];

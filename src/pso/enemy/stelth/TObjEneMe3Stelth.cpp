@@ -83,6 +83,8 @@
 #include "pso/ui/frontend/TAdEnterPasswordGC.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 // Class names the two constructors store in m_name (.sdata).
 const char *me3_stelth_class_name = stelth_class_name;
@@ -2039,7 +2041,7 @@ void TObjEneMe3Stelth::state_cast_barta(s32 reason) {
                     r = this->attack_params->attack_angle;
                 }
                 if (r < this->attack_params->attack_angle / 2 && this->current_target != NULL) {
-                    if (game_difficulty_selection == 3) {
+                    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                         TTecRaFoie::create(
                             this, &out, &this->destination,
                             TObjEneDD::clamp_frame_index(

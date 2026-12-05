@@ -40,6 +40,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
 
 extern const char *boss06_plotfalz_dat_model_names[15];
 extern const char *boss06_plotfalz_dat_motion_names[63];
@@ -695,7 +696,7 @@ void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
 #pragma fp_contract reset
 
 s32 is_normal_difficulty(void) {
-    if (game_difficulty_selection == 0) {
+    if (game_difficulty_selection == DIFFICULTY_NORMAL) {
         return 1;
     }
     return 0;

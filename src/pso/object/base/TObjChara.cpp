@@ -123,6 +123,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/system/Difficulty.h"
 
 class TObjPlayer;
 
@@ -137,7 +138,7 @@ const f32 player_defense_stat_status_light_colors[4] = { 1.0f, 0.4f, 0.8f, 1.0f 
 const f32 status_light_desired[3] = { 0.0f, 1.0f, 0.0f };
 
 // inferred: update_poison_status adds entry [game_difficulty_selection] to each poison tick's damage
-const s16 poison_damage_bonus_by_difficulty[4] = { 0, 2, 5, 10 };
+const s16 poison_damage_bonus_by_difficulty[DIFFICULTY_COUNT] = { 0, 2, 5, 10 };
 
 // inferred: the zero vector find_nearest_visible_player starts its player-distance vector from
 const Vec nearest_player_zero_vec = { 0.0f, 0.0f, 0.0f };
@@ -3546,7 +3547,7 @@ s32 calc_shock_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f3
         if (chance < 0.0f) {
             chance = 0.0f;
         }
-    } else if ((s32)game_difficulty_selection == 3) {
+    } else if ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         chance = 0.025f;
     } else {
         chance = 0.06666667f;
@@ -3564,7 +3565,7 @@ s32 calc_freeze_chance(TObjChara *actor, TObjBase *attacker, TObjBase *target, f
         if (chance < 0.0f) {
             chance = 0.0f;
         }
-    } else if (((s32)game_difficulty_selection == 3) && (0.2f < chance)) {
+    } else if (((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) && (0.2f < chance)) {
         chance = 0.2f;
     } else if (0.4f < chance) {
         chance = 0.4f;

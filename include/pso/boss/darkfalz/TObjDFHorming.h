@@ -22,7 +22,7 @@ struct TObjDFHorming : public TObjChara {
 
     u16 target_id; // client id of the player it homes on
     u8 _pad336[0x2];
-    s32 lifetime;       // 150 frames, 300 on difficulty 3
+    s32 lifetime;       // 150 frames, 300 on DIFFICULTY_ULTIMATE
     Vec spawn_position; // copied with prev_position and body_center from the spawn point
     Vec velocity;       // normalised and scaled by speed each frame, added to body_center
     f32 speed;

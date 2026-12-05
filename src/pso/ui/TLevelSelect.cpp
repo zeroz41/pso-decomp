@@ -21,6 +21,8 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/quest/QuestStoryFlags.h"
+#include "pso/system/Difficulty.h"
+#include "pso/system/ControllerInputState.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -42,7 +44,7 @@ TLevelSelect::TLevelSelect() : TObject(tl_01) {
     u32 i;
     m_name = level_select_class_name;
     set_fallback_main_phase(MAIN_PHASE_TITLE);
-    game_difficulty_selection = 0;
+    game_difficulty_selection = DIFFICULTY_NORMAL;
     m_unlocked_count = count_unlocked_difficulties();
     if (m_unlocked_count == 0) {
         request_main_phase(MAIN_PHASE_OFFLINE_GAME);

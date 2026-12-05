@@ -8,6 +8,8 @@
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/map/Episode.h"
 #include "pso/map/FloorArea.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/system/Difficulty.h"
 
 struct PlayerProfessionStatFactors {
     f32 hp;
@@ -73,13 +75,13 @@ extern const Vec guild_return_positions_ep2[4];
 extern const s32 guild_return_yaw_by_episode[EPISODE_COUNT];
 extern const Vec offline_city_arrival_positions[EPISODE_COUNT];
 extern const s32 offline_city_arrival_yaws[EPISODE_COUNT];
-extern const s32 hurt_protection_ticks_offline[4];
-extern const s32 hurt_protection_ticks_offline_flagged[4];
-extern const s32 hurt_protection_ticks_online[4];
-extern const s32 hurt_protection_ticks_online_flagged[4];
-extern const s32 getup_protection_ticks_offline[4];
-extern const s32 getup_protection_ticks_offline_flagged[4];
-extern const s32 getup_protection_ticks_online[4];
-extern const s32 getup_protection_ticks_online_flagged[4];
+extern const s32 hurt_protection_ticks_offline[DIFFICULTY_COUNT];
+extern const s32 hurt_protection_ticks_offline_flagged[DIFFICULTY_COUNT];
+extern const s32 hurt_protection_ticks_online[DIFFICULTY_COUNT];
+extern const s32 hurt_protection_ticks_online_flagged[DIFFICULTY_COUNT];
+extern const s32 getup_protection_ticks_offline[DIFFICULTY_COUNT];
+extern const s32 getup_protection_ticks_offline_flagged[DIFFICULTY_COUNT];
+extern const s32 getup_protection_ticks_online[DIFFICULTY_COUNT];
+extern const s32 getup_protection_ticks_online_flagged[DIFFICULTY_COUNT];
 
 #endif

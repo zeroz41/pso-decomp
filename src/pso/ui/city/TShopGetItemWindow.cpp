@@ -33,6 +33,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/Difficulty.h"
 
 s32 shop_section_id;
 s32 shop_world_player_level;
@@ -56,10 +57,10 @@ void reset_shop_stock_and_params(void) {
     }
     shop_difficulty_tier = game_difficulty_selection;
     if (game_difficulty_selection < 0) {
-        shop_difficulty_tier = 0;
+        shop_difficulty_tier = DIFFICULTY_NORMAL;
     }
-    if (shop_difficulty_tier > 3) {
-        shop_difficulty_tier = 3;
+    if (shop_difficulty_tier > DIFFICULTY_ULTIMATE) {
+        shop_difficulty_tier = DIFFICULTY_ULTIMATE;
     }
 }
 
@@ -99,10 +100,10 @@ void init_shop_world_context(void) {
     }
     shop_difficulty_tier = game_difficulty_selection;
     if (game_difficulty_selection < 0) {
-        shop_difficulty_tier = 0;
+        shop_difficulty_tier = DIFFICULTY_NORMAL;
     }
-    if (shop_difficulty_tier > 3) {
-        shop_difficulty_tier = 3;
+    if (shop_difficulty_tier > DIFFICULTY_ULTIMATE) {
+        shop_difficulty_tier = DIFFICULTY_ULTIMATE;
     }
     clear_shop_weapon_flags();
     clear_shop_armor_flags();

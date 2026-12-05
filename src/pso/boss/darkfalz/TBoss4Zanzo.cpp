@@ -1,6 +1,7 @@
 #include "pso/player/PlayerStats.h"
 #include "pso/system/BmlAccessors.h"
 #include "AngleUnits.h"
+#include "pso/system/Difficulty.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -710,7 +711,7 @@ void TBoss4Type2::move_update() {
         turn_ratio = 1.0f;
     }
     update_orbit_position();
-    if (game_difficulty_selection == 3) {
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         diff = angle_diff_s16(base_angle, target_angle);
         if (!(action_timer & 3)) {
             ratio = turn_ratio;
@@ -852,7 +853,7 @@ void TBoss4Type2::beam_update() {
     }
     update_orbit_position();
     if (--action_timer < 0) {
-        if (game_difficulty_selection == 3) {
+        if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             spawn_bishi_around_players();
         }
         change_action(stop_action);

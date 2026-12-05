@@ -166,6 +166,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 const s32 quest_sound_effect_ids[29] = {
     0x54100, 0x52D01,    0x52802, 0x53703, 0x53704, 0x53705, 0x53F06, 0x53507, 0x52608,    0x52A09,
@@ -3264,10 +3265,10 @@ void qst_op_get_difficulty_level_v1(s32 reg) {
     s32 difficulty;
     difficulty = game_difficulty_selection;
     if (difficulty < 0) {
-        difficulty = 0;
+        difficulty = DIFFICULTY_NORMAL;
     }
-    if (difficulty > 2) {
-        difficulty = 2;
+    if (difficulty > DIFFICULTY_VERY_HARD) {
+        difficulty = DIFFICULTY_VERY_HARD;
     }
     qst_registers[(u8)reg].i = difficulty;
 }
@@ -3439,10 +3440,10 @@ void qst_op_get_difficulty_level_v2(s32 reg) {
     s32 difficulty;
     difficulty = game_difficulty_selection;
     if (difficulty < 0) {
-        difficulty = 0;
+        difficulty = DIFFICULTY_NORMAL;
     }
-    if (difficulty > 3) {
-        difficulty = 3;
+    if (difficulty > DIFFICULTY_ULTIMATE) {
+        difficulty = DIFFICULTY_ULTIMATE;
     }
     qst_registers[(u8)reg].i = difficulty;
 }
