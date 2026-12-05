@@ -659,7 +659,7 @@ extern "C" void clear_drop_request_position(Vec *v) {
 
 TItem *create_armor_for_item(u8 *item) {
     if (item != 0) {
-        if (item[1] < 4) {
+        if (item[1] < ARRAY_COUNT(item_pro_create_fn_table)) {
             if (item_pro_create_fn_table[item[1]] != 0) {
                 return item_pro_create_fn_table[item[1]](item);
             }

@@ -4442,7 +4442,7 @@ void qst_op_set_eventflag16() {
     u32 i = (u32)qst_args[0].i;
     s16 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && i < 0xFF) {
+    if (w != NULL && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
         move_data(&w->event_flags[i], &v, sizeof(v));
     }
 }
@@ -4480,7 +4480,7 @@ void qst_op_set_eventflag32() {
     u32 i = (u32)qst_args[0].i;
     s32 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && i < 253) { // room for the 4-byte access in event_flags[256]
+    if (w != NULL && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
         move_data(&w->event_flags[i], &v, sizeof(v));
     }
 }
@@ -4721,7 +4721,7 @@ void qst_op_get_eventflag16(u8 a0, u8 a1) {
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
-        if (i >= 0 && i < 0xFF) {
+        if (i >= 0 && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
             memcpy(&v, &w->event_flags[i], sizeof(v));
             qst_registers[a1].i = v;
         }
@@ -4734,7 +4734,7 @@ void qst_op_get_eventflag32(u8 a0, u8 a1) {
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
-        if (i >= 0 && i < 253) { // room for the 4-byte access in event_flags[256]
+        if (i >= 0 && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
             memcpy(&v, &w->event_flags[i], sizeof(v));
             qst_registers[a1].i = v;
         }
@@ -4869,7 +4869,7 @@ void qst_op_load_serial_number_to_flag_buf() {
 void qst_op_write_flag_buf_to_event_flags(u8 reg) {
     s32 idx = qst_registers[reg].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && idx >= 0 && idx < 253) { // room for the 4-byte access in event_flags[256]
+    if (w != NULL && idx >= 0 && idx < ARRAY_COUNT(w->event_flags) - (int)sizeof(qst_flag_buf) + 1) {
         move_data(&w->event_flags[idx], &qst_flag_buf, sizeof(qst_flag_buf));
     }
 }
