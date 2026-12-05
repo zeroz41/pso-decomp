@@ -3,6 +3,14 @@
 
 #include "types.h"
 
+// TBoss2MotionProfile::state, which advance returns.
+enum TBoss2MotionProfile_state {
+    MOTION_PROFILE_SPEEDING_UP = 0,
+    MOTION_PROFILE_CRUISING = 1,
+    MOTION_PROFILE_SLOWING_DOWN = 2,
+    MOTION_PROFILE_ARRIVED = 3,
+};
+
 // TBoss2MotionProfile: placeholder name (no vtable or string names it), taken from its
 // constructor's address. A 0x20 one-axis motion profile: it speeds up by `accel`
 // to `max_speed`, cruises, then slows by `decel` so that `travelled` stops at

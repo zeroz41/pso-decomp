@@ -120,7 +120,7 @@ void TItemWeaponSRank::emit_marker_effects() {
 
 void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attack_kind, f32 scale, s32 body) {
     TObjPlayer *player;
-    if (get_mode() == 2) {
+    if (get_mode() == ITEM_MODE_EQUIPPED) {
         player = owner;
         if ((player != NULL) && (target != NULL)) {
             switch (kind) {

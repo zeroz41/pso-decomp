@@ -400,7 +400,7 @@ void send_drop_stacked_item(TItemData *data, u16 client, f32 *pos) {
 
 void handle_6x5D_drop_stacked_item(G_DropStackedItem_PC_V3_BB_6x5D *cmd) {
     cmd->bswap();
-    if (get_floor_area(cmd->floor) != 15) {
+    if (get_floor_area(cmd->floor) != AREA_LOBBY) {
         FloorItem drop;
         drop.floor = cmd->floor;
         drop.x = cmd->pos.x;
@@ -772,7 +772,7 @@ u32 TItem::get_usable_action_flags(u32 mask, TObjPlayer *player) {
         player = owner;
     }
     u32 flags = data.calc_action_flags(mask, player);
-    if (test_item_flags(0x200)) {
+    if (test_item_flags(ITEM_FLAG_UNSEALED)) {
         flags |= 2;
     }
     if (flags == 0 && is_at_tekker()) {
@@ -996,7 +996,7 @@ s32 TItem::is_model_shown() {
 }
 
 s32 TItem::has_no_defer_render() {
-    return m_flags & NO_DEFER_RENDER;
+    return m_flags & RENDERING_SHADOWS;
 }
 
 s32 is_default_camera() {
@@ -1259,7 +1259,7 @@ void scroll_item_model_uvs(NJS_OBJECT *object, s32 du, s32 dv, u16 mesh) {
 // weapon), or NULL.
 TItem *find_equipped_item(s32 id) {
     TItem *item = find_item_by_id(id);
-    if (item != NULL && item->get_mode() == 2) {
+    if (item != NULL && item->get_mode() == ITEM_MODE_EQUIPPED) {
         return item;
     }
     return NULL;
@@ -1396,12 +1396,12 @@ void TItem::use_combination_recipe() {
             result.data1.data_u8[0] = recipe->result_item[0];
             result.data1.data_u8[1] = recipe->result_item[1];
             result.data1.data_u8[2] = recipe->result_item[2];
-            int had_flag_80 = target->is_at_tekker();
+            int was_at_tekker = target->is_at_tekker();
             s32 target_id = target->get_item_id();
             replace_item_with_new_code(&result, target);
             TItem *replaced = find_item_by_id(target_id);
-            if (had_flag_80 != 0 && replaced != NULL) {
-                replaced->add_item_flags(0x80);
+            if (was_at_tekker != 0 && replaced != NULL) {
+                replaced->add_item_flags(ITEM_FLAG_AT_TEKKER);
             }
         }
         apply_switch_attack(141);

@@ -1301,7 +1301,7 @@ void TObjPlayer::render_body_pass(f32 f) {
     select_actor_lighting(this);
     if (is_stealth_suit_active() && obj_isState2_324()) {
         draw(get_frame());
-    } else if (!(m_flags & 0x400)) {
+    } else if (!(m_flags & RENDERING_SHADOWS)) {
         model_render_flags |= 1;
         draw_body((s32)f);
         model_render_flags &= ~1;
@@ -1331,7 +1331,7 @@ void TObjPlayer::render() {
                 select_actor_lighting(this);
                 if (is_stealth_suit_active() && obj_isState2_324()) {
                     draw(get_frame());
-                } else if (!(m_flags & 0x400)) {
+                } else if (!(m_flags & RENDERING_SHADOWS)) {
                     model_render_flags |= 1;
                     draw_body((s32)detail);
                     model_render_flags &= ~1;
@@ -1379,7 +1379,7 @@ void TObjPlayer::draw_body(s32 detail) {
     render_material_state.save();
     set_model_render_flags(8);
     apply_material_color_override();
-    if (m_flags & 0x400) {
+    if (m_flags & RENDERING_SHADOWS) {
         model_render_flags |= 0x810;
         set_chunk_material_override_pair(-1, NJD_FST_UA);
         set_shadow_material_state();
@@ -1409,7 +1409,7 @@ void TObjPlayer::draw_head_attachments() {
     if (this->attachment_model != NULL) {
         push_matrix_from(this->get_joint_matrix(58));
         set_texture_list(&this->attachment_textures.list);
-        if (this->m_flags & 0x400) {
+        if (this->m_flags & RENDERING_SHADOWS) {
             set_shadow_material_state();
         }
         TObjPlayer::draw_part_model(this->attachment_model);
@@ -1419,7 +1419,7 @@ void TObjPlayer::draw_head_attachments() {
     if (this->head_model != NULL) {
         push_matrix_from(this->get_joint_matrix(59));
         set_texture_list(&this->head_textures.list);
-        if (this->m_flags & 0x400) {
+        if (this->m_flags & RENDERING_SHADOWS) {
             set_shadow_material_state();
         }
         TCharaMaking::enable_making();
@@ -1432,7 +1432,7 @@ void TObjPlayer::draw_head_attachments() {
         push_matrix_from(this->get_joint_matrix(59));
         set_texture_list(&this->head_textures.list);
         special_color = 0;
-        if (this->m_flags & 0x400) {
+        if (this->m_flags & RENDERING_SHADOWS) {
             special_color = 1;
         }
         TCharaMaking::enable_making();
@@ -2182,7 +2182,7 @@ TItemList *TObjPlayer::pickup_item(TItem *item) {
     if (list != NULL) {
         list->set_owner(item);
         on_inventory_item_added(item, this->inventory_objects->item_count++);
-        item->set_mode(1);
+        item->set_mode(ITEM_MODE_OWNED);
         ((TObject *)item)->set_parent(this->inventory_objects->item_root);
         item->set_owner_client(this->get_entity_id());
         return list;
@@ -2513,7 +2513,7 @@ void TObjPlayer::bind_saved_inventory_equipment(TObjPlayer *player, TPlyInventor
 
 void TObjPlayer::equip_saved_item_if_slot_empty(TObjPlayer *player, TPlyInventoryItem *record) {
     TItem *item = create_item(&record->m_data);
-    if (item != NULL && player->pickup_item(item) != NULL && (record->m_flags & 8) &&
+    if (item != NULL && player->pickup_item(item) != NULL && (record->m_flags & ITEM_FLAG_EQUIPPED) &&
         TObjPlayer::get_slot_value(player->equipped_items.items, item->get_attach_slot()) == 0U) {
         set_equip_slot_entry(player->equipped_items.items, item->get_attach_slot(), item);
         player->set_flag_20000();
@@ -3459,16 +3459,16 @@ void TObjPlayer::select_contextual_pickup_action() {
     obj = this->lock_on_cursor;
     if (obj != NULL) {
         cursor = &obj->selection.target;
-        type = 0;
+        type = CURSOR_ACTION_NONE;
         if (cursor->get_entity_id() != NO_ENTITY_ID) {
             ent = find_entity_by_id(cursor->get_entity_id());
             if (ent != 0) {
                 type = ent->get_cursor_action();
-                if (type != 0) {
+                if (type != CURSOR_ACTION_NONE) {
                     switch (type) {
-                    case 4:
-                        if (test_action_mask(0xE0)) {
-                            type = 0;
+                    case CURSOR_ACTION_PICK_UP:
+                        if (test_action_mask(PLAYER_ACTION_MASK_ATTACK)) {
+                            type = CURSOR_ACTION_NONE;
                         } else {
                             TItem *item = (TItem *)find_entity_by_id(cursor->get_entity_id());
                             if (this->can_pickup_item_by_id(item) != 0) {
@@ -3476,8 +3476,8 @@ void TObjPlayer::select_contextual_pickup_action() {
                                     enable_palette_slot(1);
                                 }
                             } else {
-                                type = 0;
-                                if (!is_controls_locked() && pad_binding.is_button_pressed(4)) {
+                                type = CURSOR_ACTION_NONE;
+                                if (!is_controls_locked() && pad_binding.is_button_pressed(BUTTON_A)) {
                                     play_sound_effect(0x3816, ent->get_position_ptr(), 0, 1);
                                 }
                             }
@@ -3487,7 +3487,7 @@ void TObjPlayer::select_contextual_pickup_action() {
                 }
             }
         }
-        if (type == 0 && is_action_input_disabled()) {
+        if (type == CURSOR_ACTION_NONE && is_action_input_disabled()) {
             type = 2;
         }
         set_selected_palette_tag_slot(this, 0, 0, 0, type);

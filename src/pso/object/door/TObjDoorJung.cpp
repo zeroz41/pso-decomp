@@ -68,12 +68,12 @@ TObjDoorJung::~TObjDoorJung() {
 
 void TObjDoorJung::run_task() {
     if ((s32)switch_doors_force_closed != 0) {
-        this->door_flags = (s32)(this->door_flags & 0xFFFFFFFE);
+        this->door_flags = (s32)(this->door_flags & ~DOOR_FLAG_UNLOCKED);
         this->clear_player_status_flag(0, 8);
     } else {
         this->update_door_switch_state();
     }
-    if (this->door_flags & 1) {
+    if (this->door_flags & DOOR_FLAG_UNLOCKED) {
         minimap_render_gate(&this->position, 0xFF00FF00, (u16)this->rotation.y, 0, 0);
         return;
     }
@@ -89,11 +89,11 @@ void TObjDoorJung::update_door_switch_state() {
         ok = (t == 0) ? (ok & 1) : 0;
     }
     if (ok != 0) {
-        door_flags |= 1;
+        door_flags |= DOOR_FLAG_UNLOCKED;
         set_indexed_flags(0, 8);
         return;
     }
-    door_flags &= ~1;
+    door_flags &= ~DOOR_FLAG_UNLOCKED;
     clear_player_status_flag(0, 8);
 }
 
@@ -102,7 +102,7 @@ void TObjDoorJung::render() {
     s32 j;
 
     if (this->update_object_view_visibility(650.0f, 30.0f) != 0) {
-        if (this->door_flags & 1) {
+        if (this->door_flags & DOOR_FLAG_UNLOCKED) {
             if (door_jung_beam_blue_texture >= 0) {
                 set_ginja_model_texture_slot(door_jung_child_list, static_cast<u16>(door_jung_beam_blue_texture));
             }

@@ -355,7 +355,7 @@ void TObjLuker::close_windows() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] != 0) {
-            if (!(windows[i]->m_flags & 4)) {
+            if (!(windows[i]->m_flags & SUSPEND_UPDATE)) {
                 play_sound_effect(0x53704, NULL, 0, 0);
             }
             windows[i]->suspend_update();
@@ -385,7 +385,7 @@ void TObjLuker::update_floor_name_windows() {
 
 void TObjLuker::show_part(u16 part_index) {
     if (windows[part_index] != NULL) {
-        if (windows[part_index]->m_flags & 4) {
+        if (windows[part_index]->m_flags & SUSPEND_UPDATE) {
             play_sound_effect(0x53703, NULL, 0, 0);
         }
         windows[part_index]->clear_update_suspension();

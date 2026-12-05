@@ -44,7 +44,7 @@ void TPlyInventoryItem::clear() {
 }
 
 void TPlyInventoryItem::clear_equipped() {
-    m_flags &= ~8;
+    m_flags &= ~ITEM_FLAG_EQUIPPED;
 }
 
 // CodeWarrior: the original calls GuildCardEntry's generated constructor, which placement new reaches only past a null check.

@@ -182,7 +182,7 @@ void TWindowShortListCtrl::assign_shortcut(s32 slot, s32 item, s32 client_id) {
             player->send_6x26_unequip_item(item);
             return;
         }
-        if (target_item->test_item_flags(8) != 0U) {
+        if (target_item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0U) {
             player->send_6x26_unequip_item(item);
         }
         if (slot_value != NULL) {

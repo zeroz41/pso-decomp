@@ -2106,7 +2106,7 @@ LobbyRuleSettings::LobbyRuleSettings() {
 
 s32 TItem::is_equipped() {
     u8 equipped = 0;
-    if (test_item_flags(4) != 0U && test_item_flags(8) != 0U) {
+    if (test_item_flags(ITEM_FLAG_EQUIPPABLE) != 0U && test_item_flags(ITEM_FLAG_EQUIPPED) != 0U) {
         equipped = 1;
     }
     return equipped;

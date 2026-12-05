@@ -1145,7 +1145,7 @@ void TBoss3Volopt::spawn_parts() {
             new TBoss3VoloptP01(this, i, volopt_target_entity_ids[i], get_part_group(i + 1));
         }
         boss3_volopt_monitor_base_actor_id = get_part_id(7);
-        for (j = 0; j < 24; j++) {
+        for (j = 0; j < VOLOPT_MONITOR_SLOTS; j++) {
             timer = (s32)FUSED_MUL_ADD(30.0f, 5.0f * ((1.0f / 32768.0f) * (f32)rand()), 90.0f);
             new TBoss3VoloptMonitor(this, boss3_volopt_monitor_base_actor_id + j, get_part_group(j + 7), j, timer);
         }

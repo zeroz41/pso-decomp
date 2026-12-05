@@ -39,7 +39,7 @@ void TItemFollowEffect::run_task() {
     found = 0;
     if (particle != NULL) {
         item = find_item_by_id(item_id);
-        if ((item != NULL) && (item->get_mode() == 2)) {
+        if ((item != NULL) && (item->get_mode() == ITEM_MODE_EQUIPPED)) {
             found = 1;
             if (((TItemWeapon *)item)->get_joint_position(joint, &pos) != 0) {
                 particle->set_position(&pos);

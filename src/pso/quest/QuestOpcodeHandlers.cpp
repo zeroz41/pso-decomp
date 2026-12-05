@@ -1190,7 +1190,7 @@ void G_SyncQuestRegister_6x77::send() {
 }
 
 void set_screen_bw(void) {
-    camera_capture_flags = (camera_capture_flags | 0x10);
+    camera_capture_flags = (camera_capture_flags | CAPTURE_SCREEN_BW);
 }
 
 void CurvePathPoint::bswap() {

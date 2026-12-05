@@ -566,7 +566,7 @@ void ItemListRow::update_item_icon_colors(TItem *item) {
     }
     player = get_player_by_client_id(this->client);
     if (player != 0) {
-        item_flags = item->test_item_flags(8);
+        item_flags = item->test_item_flags(ITEM_FLAG_EQUIPPED);
         usable_action_flags = item->get_usable_action_flags(0x10, player);
         equip_requirements = item->check_equip_requirements(player, &requirement);
         identified = item->is_identified();

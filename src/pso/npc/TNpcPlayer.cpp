@@ -1974,7 +1974,7 @@ s32 NpcPlayerView::update_conditions() {
     changed = 0;
     actor_hp = (f32)player->get_actor_hp();
     hp_ratio = actor_hp / (f32)player->get_hpmax();
-    if (status & 2) {
+    if (status & NPC_STATUS_ENEMIES_IN_RANGE) {
         if (hp_ratio <= 0.25f) {
             changed = 1;
             condition = condition | NPC_CONDITION_HP_LOW;

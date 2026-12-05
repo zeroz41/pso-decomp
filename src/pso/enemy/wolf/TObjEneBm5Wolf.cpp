@@ -1666,8 +1666,8 @@ void TObjEneBm5Wolf::hurt_state(s32 event) {
         }
         this->set_active();
         break;
-    case 3:
-        if ((this->motion_flags) & 0x10) {
+    case ENEMY_STATE_DECIDE:
+        if ((this->motion_flags) & MOTION_HELD) {
             switch (this->next_mode) {
             case 11:
                 this->transition_enemy_state(13);

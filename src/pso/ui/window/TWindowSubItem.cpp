@@ -536,7 +536,7 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
         }
         item->get_item_type();
         if (item->get_usable_action_flags(8, 0) != 0U) {
-            if (item->test_item_flags(8) != 0U) {
+            if (item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0U) {
                 if (get_current_floor_area() == AREA_LOBBY) {
                     add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(97), 6, 2);
                 } else {

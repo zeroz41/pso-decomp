@@ -159,7 +159,7 @@ void TObjPlayer::process_trade_target(TItemData *item_data) {
 
 // Equips `item` from the ending record when the record is equipped, under a new item id.
 void TObjEndingPlayer::assign_lobby_slot_if_flagged(TPlyInventoryItem *item) {
-    if (item->m_flags & 8) {
+    if (item->m_flags & ITEM_FLAG_EQUIPPED) {
         item->m_data.id = advance_item_id_counter((u16)local_client_id);
         equip_saved_item_if_slot_empty(this, item);
     }

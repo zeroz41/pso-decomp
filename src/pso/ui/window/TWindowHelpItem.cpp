@@ -1269,7 +1269,7 @@ s32 TWindowHelpItem::is_item_already_equipped() {
     if (item == 0) {
         return 0;
     }
-    if (item->test_item_flags(8) == 0U) {
+    if (item->test_item_flags(ITEM_FLAG_EQUIPPED) == 0U) {
         return 0;
     }
     diff = (u32)item->get_owner_client() - (u32)(s32)this->client_index;

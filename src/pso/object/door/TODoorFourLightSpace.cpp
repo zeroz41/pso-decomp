@@ -89,8 +89,8 @@ void TODoorFourLightRuins::render() {
     if ((this->update_object_view_visibility(this->view_range, this->model_radius) == 1) &&
         (this->is_in_view_depth(30.0f) == 1)) {
         switch (this->object_state) {
-        case 1:
-        case 3:
+        case DOOR_OPENING:
+        case DOOR_CLOSING:
             push_matrix();
             set_texture_list(get_green_door_textures());
             post_translate_matrix(&this->position.x);
@@ -98,7 +98,7 @@ void TODoorFourLightRuins::render() {
             draw_ginja_model_with_motion(this->model_tree, this->motion, this->animation_frame);
             pop_matrix();
             return;
-        case 2:
+        case DOOR_OPEN:
             push_matrix();
             set_texture_list(get_green_door_textures());
             post_translate_matrix(&this->position.x);
@@ -106,7 +106,7 @@ void TODoorFourLightRuins::render() {
             draw_ginja_model_with_motion(this->model_tree, this->motion, this->animation_end_frame);
             pop_matrix();
             return;
-        case 0:
+        case DOOR_CLOSED:
             cc = this->lock_mode;
             if ((cc == 2) || (cc == 3)) {
                 draw_model_and_lights();
@@ -184,11 +184,11 @@ void TODoorFourLightRuins::update_door_switch_state() {
     s32 off2;
     s32 j;
     switch (this->lock_mode) {
-    case 1:
+    case LOCK_UNLOCKED:
         this->play_door_sound();
-        this->door_flags |= 1;
+        this->door_flags |= DOOR_FLAG_UNLOCKED;
         break;
-    case 2:
+    case LOCK_SWITCH:
         off = 0;
         for (i = 0; i < this->set_params[1]; i++) {
             if (!is_current_floor_switch_set((u16)(this->switch_id + i))) {
@@ -196,14 +196,14 @@ void TODoorFourLightRuins::update_door_switch_state() {
             }
         }
         if (off != 0) {
-            this->door_flags &= ~1;
+            this->door_flags &= ~DOOR_FLAG_UNLOCKED;
         } else {
             this->play_door_sound();
-            this->door_flags |= 1;
+            this->door_flags |= DOOR_FLAG_UNLOCKED;
         }
         break;
-    case 3:
-        if (this->door_flags & 1) {
+    case LOCK_SWITCH_LATCH:
+        if (this->door_flags & DOOR_FLAG_UNLOCKED) {
             break;
         }
         off2 = 0;
@@ -213,10 +213,10 @@ void TODoorFourLightRuins::update_door_switch_state() {
             }
         }
         if (off2 != 0) {
-            this->door_flags &= ~1;
+            this->door_flags &= ~DOOR_FLAG_UNLOCKED;
         } else {
             this->play_door_sound();
-            this->door_flags |= 1;
+            this->door_flags |= DOOR_FLAG_UNLOCKED;
         }
         if (off2 == 0 && this->set_entry != 0 && this->access_object_saved_state(&saved_state, 1) == 1) {
             saved_state.flags = 1;
@@ -225,14 +225,14 @@ void TODoorFourLightRuins::update_door_switch_state() {
         }
         break;
     default:
-        this->door_flags &= ~1;
+        this->door_flags &= ~DOOR_FLAG_UNLOCKED;
         break;
     }
 }
 
 void TODoorFourLightRuins::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32)(this->door_flags | 1);
+        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
     }
 }
 
@@ -242,17 +242,17 @@ s32 TODoorFourLightRuins::init_door_switch_binding() {
     this->switch_id = (s32)this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
-        this->lock_mode = 0;
+        this->lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
-        this->lock_mode = 1;
+        this->lock_mode = LOCK_UNLOCKED;
     } else if ((s32)this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
-            this->lock_mode = 3;
+            this->lock_mode = LOCK_SWITCH_LATCH;
         } else {
-            this->lock_mode = 2;
+            this->lock_mode = LOCK_SWITCH;
         }
     } else {
-        this->lock_mode = 2;
+        this->lock_mode = LOCK_SWITCH;
     }
     return this->switch_id;
 }
@@ -289,8 +289,8 @@ void TODoorFourLightSpace::render() {
     if ((this->update_object_view_visibility(this->view_range, this->model_radius) == 1) &&
         (this->is_in_view_depth(30.0f) == 1)) {
         switch (this->object_state) {
-        case 1:
-        case 3:
+        case DOOR_OPENING:
+        case DOOR_CLOSING:
             push_matrix();
             set_texture_list(get_green_door_textures());
             post_translate_matrix(&this->position.x);
@@ -298,7 +298,7 @@ void TODoorFourLightSpace::render() {
             draw_ginja_model_with_motion(this->model_tree, this->motion, this->animation_frame);
             pop_matrix();
             return;
-        case 2:
+        case DOOR_OPEN:
             push_matrix();
             set_texture_list(get_green_door_textures());
             post_translate_matrix(&this->position.x);
@@ -306,7 +306,7 @@ void TODoorFourLightSpace::render() {
             draw_ginja_model_with_motion(this->model_tree, this->motion, this->animation_end_frame);
             pop_matrix();
             return;
-        case 0:
+        case DOOR_CLOSED:
             cc = this->lock_mode;
             if ((cc == 2) || (cc == 3)) {
                 draw_lights();
@@ -332,7 +332,7 @@ void TODoorFourLightSpace::draw_lights() {
     for (i = 0; i < ARRAY_COUNT(flags); i++) {
         flags[i] = 1;
     }
-    if (!(this->door_flags & 1)) {
+    if (!(this->door_flags & DOOR_FLAG_UNLOCKED)) {
         s32 j;
         for (j = 0; j < this->set_params[1]; j++) {
             if (is_current_floor_switch_set((u16)(this->switch_id + j)) == 1) {
@@ -391,11 +391,11 @@ void TODoorFourLightSpace::update_door_switch_state() {
     s32 fail;
     s32 i;
     switch (this->lock_mode) {
-    case 1:
+    case LOCK_UNLOCKED:
         this->play_door_sound();
-        this->door_flags |= 1;
+        this->door_flags |= DOOR_FLAG_UNLOCKED;
         break;
-    case 2:
+    case LOCK_SWITCH:
         fail = 0;
         for (i = 0; i < this->set_params[1]; i++) {
             if (!is_current_floor_switch_set((u16)(this->switch_id + i))) {
@@ -403,14 +403,14 @@ void TODoorFourLightSpace::update_door_switch_state() {
             }
         }
         if (fail != 0) {
-            this->door_flags &= ~1;
+            this->door_flags &= ~DOOR_FLAG_UNLOCKED;
         } else {
             this->play_door_sound();
-            this->door_flags |= 1;
+            this->door_flags |= DOOR_FLAG_UNLOCKED;
         }
         break;
-    case 3:
-        if (!(this->door_flags & 1)) {
+    case LOCK_SWITCH_LATCH:
+        if (!(this->door_flags & DOOR_FLAG_UNLOCKED)) {
             s32 bad;
             s32 j;
             bad = 0;
@@ -421,9 +421,9 @@ void TODoorFourLightSpace::update_door_switch_state() {
             }
             if (bad == 0) {
                 this->play_door_sound();
-                this->door_flags |= 1;
+                this->door_flags |= DOOR_FLAG_UNLOCKED;
             } else {
-                this->door_flags &= ~1;
+                this->door_flags &= ~DOOR_FLAG_UNLOCKED;
             }
             if (bad == 0 && this->set_entry != 0 && this->access_object_saved_state(&saved_state, 1) == 1) {
                 saved_state.flags = 1;
@@ -433,14 +433,14 @@ void TODoorFourLightSpace::update_door_switch_state() {
         }
         break;
     default:
-        this->door_flags &= ~1;
+        this->door_flags &= ~DOOR_FLAG_UNLOCKED;
         break;
     }
 }
 
 void TODoorFourLightSpace::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        this->door_flags = (s32)(this->door_flags | 1);
+        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
     }
 }
 
@@ -450,17 +450,17 @@ s32 TODoorFourLightSpace::init_door_switch_binding() {
     this->switch_id = (s32)this->set_params[0];
     switch_id = this->switch_id;
     if (switch_id > 256) {
-        this->lock_mode = 0;
+        this->lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
-        this->lock_mode = 1;
+        this->lock_mode = LOCK_UNLOCKED;
     } else if ((s32)this->set_params[2] < 0) {
         if ((get_main_phase() == MAIN_PHASE_ONLINE) || (is_split_screen_active() == 1)) {
-            this->lock_mode = 3;
+            this->lock_mode = LOCK_SWITCH_LATCH;
         } else {
-            this->lock_mode = 2;
+            this->lock_mode = LOCK_SWITCH;
         }
     } else {
-        this->lock_mode = 2;
+        this->lock_mode = LOCK_SWITCH;
     }
     return this->switch_id;
 }

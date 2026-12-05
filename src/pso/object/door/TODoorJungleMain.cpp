@@ -126,7 +126,7 @@ void TODoorJungleMain::run_task() {
     f32 t;
 
     this->update_door_switch_state();
-    if (this->door_flags & 1) {
+    if (this->door_flags & DOOR_FLAG_UNLOCKED) {
         flag = 0;
         animation_end_frame += this->animation_step;
         t = animation_end_frame;
@@ -171,7 +171,7 @@ void TODoorJungleMain::update_door_switch_state() {
     s32 prev;
     s32 i;
 
-    if (!(door_flags & 1)) {
+    if (!(door_flags & DOOR_FLAG_UNLOCKED)) {
         lvl = game_difficulty_selection;
         prev = switch_count;
         switch_count = 0;
@@ -184,11 +184,11 @@ void TODoorJungleMain::update_door_switch_state() {
             play_sound_effect(0x4C123, &position, 0, 0);
         }
         if (switch_count == 3 && is_any_player_near(this)) {
-            door_flags |= 1;
+            door_flags |= DOOR_FLAG_UNLOCKED;
         } else {
-            door_flags &= ~1;
+            door_flags &= ~DOOR_FLAG_UNLOCKED;
         }
-        if ((door_flags & 1) && access_object_saved_state(&saved_state, 1) == 1) {
+        if ((door_flags & DOOR_FLAG_UNLOCKED) && access_object_saved_state(&saved_state, 1) == 1) {
             saved_state.flags = 1;
             send_object_state_update(&saved_state);
         }
@@ -203,7 +203,7 @@ void TODoorJungleMain::render() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        if (door_flags & 1) {
+        if (door_flags & DOOR_FLAG_UNLOCKED) {
             draw_ginja_model_with_motion(get_bml_model(TODoorJungleMain::bml_resource, 3), motion, animation_end_frame);
         } else {
             draw_ginja_object(get_bml_model(TODoorJungleMain::bml_resource, 3));
@@ -273,7 +273,7 @@ s32 is_any_player_near(TObjBase *door) {
 
 void TODoorJungleMain::apply_saved_state(QuestObjectEntry *state, s32 live) {
     if ((state != NULL) && (state->flags == 1)) {
-        this->door_flags = (s32)(this->door_flags | 1);
+        this->door_flags = (s32)(this->door_flags | DOOR_FLAG_UNLOCKED);
         if (live == 0) {
             this->animation_end_frame = (f32)(this->motion->nbFrame - 1);
             set_indexed_flags(0, 8);

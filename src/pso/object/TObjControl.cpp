@@ -77,11 +77,11 @@ void TObject::resume_update() {
 }
 
 void TObjCollidable::set_shadow_flag() {
-    this->m_flags |= 0x400;
+    this->m_flags |= RENDERING_SHADOWS;
 }
 
 void TObjCollidable::clear_shadow_flag() {
-    this->m_flags &= 0xfffffbff;
+    this->m_flags &= ~RENDERING_SHADOWS;
 }
 
 int TObjEnemy::unregister_object() {

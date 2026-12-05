@@ -48,7 +48,8 @@ void TOSwitchItem::run_task() {
     n = get_item_registry_count();
     for (i = 0; i != n; i++) {
         item = get_sorted_item_registry_entry(i);
-        if (item->get_mode() == 0 && horizontal_distance_squared(&item->position, &position) < range_sq) {
+        if (item->get_mode() == ITEM_MODE_GROUND &&
+            horizontal_distance_squared(&item->position, &position) < range_sq) {
             switch (item_filter) {
             case SWITCH_ITEM_ANY:
                 count++;

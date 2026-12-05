@@ -56,7 +56,7 @@ void TBoss5GryphonDemo::run_task() {
     CameraPlayback *scripted_camera_playback;
     scripted_camera_playback = get_scripted_camera_playback();
     set_camera_capture_overlay_alpha(0x8F);
-    if ((scripted_camera_playback->flags & 1) || *this->done_flag == 0) {
+    if ((scripted_camera_playback->flags & CameraPlayback::FLAG_DONE) || *this->done_flag == 0) {
         restore_player_cameras();
         this->queue_destruction();
     }

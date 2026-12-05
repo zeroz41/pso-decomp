@@ -90,7 +90,7 @@ void TItemMagSub::clear_growth_flag() {
 }
 
 void TObject::disallow_rendering_shadows() {
-    m_flags = (u16)(m_flags | 0x100);
+    m_flags = (u16)(m_flags | DISALLOW_RENDER_SHADOWS);
 }
 
 #pragma fp_contract on

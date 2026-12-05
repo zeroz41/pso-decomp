@@ -904,7 +904,7 @@ s32 TItemMag::apply_feed(MagStats *change) {
         stats.add_iq(change->iq);
         stats.add_synchro(change->synchro);
         set_item_index(stats.get_level());
-        if (get_mode() == 2) {
+        if (get_mode() == ITEM_MODE_EQUIPPED) {
             refresh_owner_stats();
             if (!owner->obj_isState2_324()) {
                 weapon = owner->get_equipped_weapon();
@@ -1148,7 +1148,7 @@ void TItemMag::on_form_changed() {
     if (record != NULL) {
         stats.add_photon_blast(record->photon_blast);
     }
-    if (get_mode() == 2) {
+    if (get_mode() == ITEM_MODE_EQUIPPED) {
         release_model();
         state |= MAG_FORM_CHANGED;
         request_equipped_model();

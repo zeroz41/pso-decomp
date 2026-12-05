@@ -272,8 +272,8 @@ void TObjEneLappy::clear_flags_60() {
     s16 flags;
 
     flags = lappy_flags;
-    if (flags & 0x60) {
-        lappy_flags = flags & ~0x60;
+    if (flags & (LAPPY_DROP_IN | LAPPY_FALLING)) {
+        lappy_flags = flags & ~(LAPPY_DROP_IN | LAPPY_FALLING);
         project_actor_to_ground(this, &position, 0);
         set_actor_flags(0x800000);
     }
@@ -299,8 +299,8 @@ void TObjEneLappy::set_flag_and_notify() {
     s16 flags;
 
     flags = lappy_flags;
-    if (!(flags & 0x80)) {
-        lappy_flags = (s16)(flags | 0x80);
+    if (!(flags & LAPPY_NOTIFIED)) {
+        lappy_flags = (s16)(flags | LAPPY_NOTIFIED);
         send_entity_set_flags();
     }
 }
@@ -389,7 +389,7 @@ void TObjEneLappy::render() {
             push_matrix();
             post_translate_matrix(&position.x);
             rotate_matrix_y(0, this->rotation.y);
-            if (this->lappy_flags & 0x400) {
+            if (this->lappy_flags & LAPPY_GIANT) {
                 scale_matrix(0, 2.0f, 1.5f, 2.0f);
                 lappy_render_scale_stub(0.6666667f);
             }
@@ -407,7 +407,7 @@ void TObjEneLappy::render() {
                 model_render_flags &= 0xFEFFFFFF;
             }
             clear_motion_packed_rotation();
-            if (this->lappy_flags & 0x400) {
+            if (this->lappy_flags & LAPPY_GIANT) {
                 TObjEneDD::init_lights();
             }
             pop_matrix();
@@ -489,7 +489,7 @@ void TObjEneLappy::update_hurt() {
     if (this->action_flags != 8U) {
         this->actorFlags &= ~ACTOR_FLAG_HIT;
         this->referenceHp = this->hp;
-        if (this->lappy_flags & 2) {
+        if (this->lappy_flags & LAPPY_FLEEING) {
             start_fleeing();
             this->requested_action = 4;
         }
@@ -619,7 +619,7 @@ void TObjEneLappy::update_moving() {
     TObjChara *chased;
     EnemyMoveParams *params;
     advance_animation();
-    if ((actorFlags & 0x1000) && !(lappy_flags & 2)) {
+    if ((actorFlags & 0x1000) && !(lappy_flags & LAPPY_FLEEING)) {
         chased = target;
         if (chased != NULL) {
             enemy_backstep_from_point(this, (chased)->body_center, movementParameters->move_speed);
@@ -827,9 +827,9 @@ void TObjEneLappy::update_idle_state() {
 void TObjEneLappy::run_idle_action() {
     s16 flags;
     flags = this->lappy_flags;
-    if (!(flags & 2) && !(this->actorFlags & 0xA00)) {
-        if (flags & 0x20) {
-            this->lappy_flags = flags & ~0x20;
+    if (!(flags & LAPPY_FLEEING) && !(this->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD))) {
+        if (flags & LAPPY_DROP_IN) {
+            this->lappy_flags = flags & ~LAPPY_DROP_IN;
             this->clear_actor_flags(0x02000000);
             Vec v = position;
             if (project_actor_to_ground(this, &v, 0) == 1) {
@@ -945,14 +945,14 @@ void TObjEneLappy::run_task() {
     }
     update_prev_position();
     VecCopy(&center, &body_center);
-    if (!test_actor_flags(0x06000000) && !(lappy_flags & 4)) {
+    if (!test_actor_flags(0x06000000) && !(lappy_flags & LAPPY_FLEE_KILLED)) {
         submit_cursor_candidate(this, -1);
     }
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
-    if (lappy_flags & 0x40) {
+    if (lappy_flags & LAPPY_FALLING) {
         velocity.y = (velocity.y > -6.0f) ? velocity.y : -6.0f;
         if (actorFlags & 0x800000) {
-            lappy_flags = (s16)(lappy_flags & 0xFFFFFFBF);
+            lappy_flags = (s16)(lappy_flags & ~LAPPY_FALLING);
             if (get_episode() == EPISODE_2) {
                 play_sound_effect(0x3AB44, &position, 0, 0);
             } else {
@@ -961,7 +961,7 @@ void TObjEneLappy::run_task() {
             bodies->flags |= 1;
         }
     }
-    if (test_actor_flags(0x800) && !(lappy_flags & 2)) {
+    if (test_actor_flags(ACTOR_FLAG_DEAD) && !(lappy_flags & LAPPY_FLEEING)) {
         down_timer++;
         if (is_actor_cadence_frame(30) &&
             (((u16)find_nearest_visible_player(this, NULL, 120.0f) == NO_ENTITY_ID) || (down_timer >= 900))) {
@@ -1217,7 +1217,7 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
     set_requested_action(requested_action);
     home_idle_mode = idle_mode;
     if (TObjEneDD::check_v2_mode() && random_ratio() < 0.033333335f) {
-        lappy_flags |= 0x400;
+        lappy_flags |= LAPPY_GIANT;
     }
     clear_lobby_object_state();
 }

@@ -755,8 +755,8 @@ s32 check_player_action_allowed() {
 
 s32 copy_equipped_weapon_and_mag(s32 count, const TPlyInventoryItem *source, TPlyInventoryItem *slots) {
     for (s32 i = 0; i < count; i++) {
-        if (source->m_flags & 8) {
-            if (source->m_data.data1.data_u8[0] == 0) {
+        if (source->m_flags & ITEM_FLAG_EQUIPPED) {
+            if (source->m_data.data1.data_u8[0] == ITEM_TYPE_WEAPON) {
                 copy_inventory_item(slots, source);
             }
             if (source->m_data.data1.data_u8[0] == ITEM_TYPE_MAG) {

@@ -2446,7 +2446,7 @@ void TObjPlayer::update_photon_blast_action() {
     case 0:
         if (is_passing_frame(get_photon_blast_hold_frame())) {
             this->phase = 1;
-            this->motion_flags = (s32)((this->motion_flags) | 0x40);
+            this->motion_flags = (s32)((this->motion_flags) | MOTION_PAUSED);
             this->photon_blast_gauge.set_countdown(
                 (int)(*((s16 *)(((s8 *)get_photon_blast_entry(this->photon_blast_gauge.get_valid_index())) + 0x12))));
             this->photon_blast_gauge.set_frame_step(-0.2f);
@@ -2465,7 +2465,7 @@ void TObjPlayer::update_photon_blast_action() {
         this->photon_blast_gauge.decrement_countdown();
         if (this->photon_blast_gauge.get_countdown() < 0) {
             this->phase = 2;
-            this->motion_flags = (s32)((this->motion_flags) & 0xFFFFFFBF);
+            this->motion_flags = (s32)((this->motion_flags) & ~MOTION_PAUSED);
             this->photon_blast_gauge.set_complete_threshold(this->get_photon_blast_complete_threshold());
         }
         play_persistent_sound(0x4002A823, this, NULL, 0, 0);

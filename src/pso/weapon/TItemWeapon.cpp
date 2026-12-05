@@ -160,7 +160,7 @@ void TItemWeapon::roll_technique() {
 void TItemWeapon::set_flag_8_unless_on_ground(TObject *object) {
     if (object != NULL) {
         TItemWeapon *weapon = static_cast<TItemWeapon *>(object);
-        if (weapon->get_mode() != 0) {
+        if (weapon->get_mode() != ITEM_MODE_GROUND) {
             weapon->set_flag_8();
         }
     }
@@ -581,7 +581,7 @@ void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attac
     f32 damage_dealt;
     s32 damage;
     TObjPlayer *player;
-    if (get_mode() == 2) {
+    if (get_mode() == ITEM_MODE_EQUIPPED) {
         player = owner;
         if ((player != NULL) && (target != NULL)) {
             accuracy = player->attack_state.get_attack_accuracy_scale();

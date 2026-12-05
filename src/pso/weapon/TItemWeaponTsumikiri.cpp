@@ -52,7 +52,7 @@ void TItemWeaponTsumikiri::activate_effect(s32 item) {
     if (owner != NULL && is_current_area_item_enabled()) {
         s32 owner_floor = owner->get_floor();
         s32 floor = get_current_floor();
-        if (floor == owner_floor && get_mode() == 2) {
+        if (floor == owner_floor && get_mode() == ITEM_MODE_EQUIPPED) {
             spawn_pg_effect(&owner->body_center, item, effect_radius);
         }
     }

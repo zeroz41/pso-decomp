@@ -376,7 +376,7 @@ void TObjEneRe7Berura::run_death_reaction() {
 }
 
 void TObjEneRe7Berura::run_hit_reaction() {
-    if ((status_flags & 4) || ((s32)(referenceHp - hp) < (s32)((s16)hpmax / 5))) {
+    if ((status_flags & BERURA_NO_FLINCH) || ((s32)(referenceHp - hp) < (s32)((s16)hpmax / 5))) {
         clear_attack_receipts();
         return;
     }
@@ -439,7 +439,7 @@ s32 TObjEneRe7Berura::acquire_target_in_view() {
 }
 
 s32 TObjEneRe7Berura::is_arm_ready() {
-    return !(arm_flags[current_arm] & 2);
+    return !(arm_flags[current_arm] & BERURA_ARM_FLYING);
 }
 
 s32 TObjEneRe7Berura::collect_node_matrices(NJS_OBJECT *obj, s32 idx) {
@@ -581,7 +581,7 @@ s32 TObjEneRe7Berura::get_dizzy_duration() {
 }
 
 void TObjEneRe7Berura::clear_arm_flying() {
-    arm_flags[current_arm] &= ~2;
+    arm_flags[current_arm] &= ~BERURA_ARM_FLYING;
 }
 
 void TObjEneRe7Berura::destroy_parts() {
@@ -680,8 +680,8 @@ void TObjEneRe7Berura::state_attack(s32 reason) {
         requested_action = 0;
         set_intangible();
         flags = status_flags;
-        status_flags = flags & ~5;
-        status_flags = status_flags | 2;
+        status_flags = flags & ~(BERURA_HIDDEN | BERURA_NO_FLINCH);
+        status_flags = status_flags | BERURA_BODY_FADE;
         this->set_next_mode(3);
         body_fade.start_fade_in();
         play_area_se_with_particle(&position);
@@ -696,8 +696,8 @@ void TObjEneRe7Berura::state_attack(s32 reason) {
         update_ground_contact();
         update_body_colliders();
         return;
-    case 5:
-        status_flags &= ~2;
+    case ENEMY_STATE_LEAVE:
+        status_flags &= ~BERURA_BODY_FADE;
         break;
     }
 }
@@ -711,7 +711,7 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_intangible();
-        status_flags &= ~7;
+        status_flags &= ~(BERURA_HIDDEN | BERURA_BODY_FADE | BERURA_NO_FLINCH);
         set_next_mode(4);
         node2_color = 0xFFFFFFU;
         node1_color = 0xFF000000;
@@ -783,8 +783,8 @@ void TObjEneRe7Berura::update_hidden_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_intangible();
-        status_flags &= ~6;
-        status_flags |= 1;
+        status_flags &= ~(BERURA_BODY_FADE | BERURA_NO_FLINCH);
+        status_flags |= BERURA_HIDDEN;
         set_next_mode(2);
         VecCopy(&position, &home_position);
         VecCopy(&prev_position, &position);
@@ -811,7 +811,7 @@ void TObjEneRe7Berura::handle_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_intangible();
-        status_flags &= ~7;
+        status_flags &= ~(BERURA_HIDDEN | BERURA_BODY_FADE | BERURA_NO_FLINCH);
         set_next_mode(8);
         step = 0;
         counter = 0;
@@ -841,7 +841,7 @@ void TObjEneRe7Berura::handle_state(s32 reason) {
                     counter = 0;
                     step = 1;
                     body_fade.reset_color();
-                    status_flags |= 2;
+                    status_flags |= BERURA_BODY_FADE;
                 }
             }
             break;
@@ -862,7 +862,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
-        status_flags &= ~7;
+        status_flags &= ~(BERURA_HIDDEN | BERURA_BODY_FADE | BERURA_NO_FLINCH);
         set_next_mode(4);
         step = 0;
         target_angle = 0;
@@ -958,8 +958,8 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         clear_intangible();
-        status_flags &= ~3;
-        status_flags |= 4;
+        status_flags &= ~(BERURA_HIDDEN | BERURA_BODY_FADE);
+        status_flags |= BERURA_NO_FLINCH;
         set_next_mode(5);
         t = &re7_berura_detached_part_states[current_arm];
         requested_action = t->action;
@@ -1015,7 +1015,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
                 }
             }
             if (is_passing_frame(accum)) {
-                arm_flags[current_arm] |= 3;
+                arm_flags[current_arm] |= (BERURA_ARM_DETACHED | BERURA_ARM_FLYING);
                 arm_fade.reset_obstruction_fade();
                 VecCopy(&v, &re7_berura_detached_part_states[current_arm].launch_offset);
                 rotate_xz_pair_by_angle(&v.x, &v.z, rotation.y);
@@ -1028,15 +1028,15 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
             }
             break;
         case 1:
-            if (!(arm_flags[current_arm] & 2)) {
+            if (!(arm_flags[current_arm] & BERURA_ARM_FLYING)) {
                 step = 2;
-                arm_flags[current_arm] |= 4;
-                arm_flags[current_arm] &= ~1;
+                arm_flags[current_arm] |= BERURA_ARM_REGROWING;
+                arm_flags[current_arm] &= ~BERURA_ARM_DETACHED;
             }
             break;
         case 2:
             if (arm_fade.advance_toward_max() != 0) {
-                arm_flags[current_arm] &= ~4;
+                arm_flags[current_arm] &= ~BERURA_ARM_REGROWING;
                 if (current_arm == 0) {
                     current_arm = 1;
                 } else {
@@ -1051,7 +1051,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
         break;
     case ENEMY_STATE_LEAVE:
         arm_fade.reset_color();
-        arm_flags[current_arm] &= ~7;
+        arm_flags[current_arm] &= ~(BERURA_ARM_DETACHED | BERURA_ARM_FLYING | BERURA_ARM_REGROWING);
         destroy_parts();
         break;
     }
@@ -1066,7 +1066,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
-        status_flags &= ~7;
+        status_flags &= ~(BERURA_HIDDEN | BERURA_BODY_FADE | BERURA_NO_FLINCH);
         set_next_mode(6);
         step = 0;
         counter = 0;
@@ -1167,8 +1167,8 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 5;
         clear_intangible();
-        status_flags &= ~3;
-        status_flags |= 4;
+        status_flags &= ~(BERURA_HIDDEN | BERURA_BODY_FADE);
+        status_flags |= BERURA_NO_FLINCH;
         set_next_mode(4);
         step = 0;
         counter = get_dizzy_duration();
@@ -1203,8 +1203,8 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
         set_sound_pitch_request(play_persistent_sound(remap_sound_for_area(0x4003C61E), this, &position, 0, 0), 0x400,
                                 0);
         break;
-    case 5:
-        status_flags &= ~4;
+    case ENEMY_STATE_LEAVE:
+        status_flags &= ~BERURA_NO_FLINCH;
         dizzy_level = dizzy_level + 1;
         node1_color = -1;
         texture_scroll_speed = 12;
@@ -1220,8 +1220,8 @@ void TObjEneRe7Berura::state_patrol(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
-        status_flags = status_flags & ~3;
-        status_flags = status_flags | 4;
+        status_flags = status_flags & ~(BERURA_HIDDEN | BERURA_BODY_FADE);
+        status_flags = status_flags | BERURA_NO_FLINCH;
         set_next_mode(9);
         step = 0;
         target_angle = rotation.y + 0x3800;
@@ -1240,8 +1240,8 @@ void TObjEneRe7Berura::state_patrol(s32 reason) {
         update_ground_contact();
         check_collisions();
         break;
-    case 5:
-        status_flags = status_flags & ~4;
+    case ENEMY_STATE_LEAVE:
+        status_flags = status_flags & ~BERURA_NO_FLINCH;
         break;
     }
 }
@@ -1253,7 +1253,7 @@ void TObjEneRe7Berura::update_damage_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 6;
         clear_intangible();
-        status_flags &= ~7;
+        status_flags &= ~(BERURA_HIDDEN | BERURA_BODY_FADE | BERURA_NO_FLINCH);
         advance_animation();
         play_sound_effect(remap_sound_for_area(0x4003A826), &position, 0, 0);
         set_active();
@@ -1283,7 +1283,7 @@ void TObjEneRe7Berura::update_death_state(s32 reason) {
     case ENEMY_STATE_ENTER:
         requested_action = 7;
         clear_intangible();
-        status_flags &= ~7;
+        status_flags &= ~(BERURA_HIDDEN | BERURA_BODY_FADE | BERURA_NO_FLINCH);
         advance_animation();
         refresh_and_send_entity_flags();
         punch->deactivate();
@@ -1292,7 +1292,7 @@ void TObjEneRe7Berura::update_death_state(s32 reason) {
         step = 0;
         create_particle_emitter_pair(&body_center);
         body_fade.start_fade_out();
-        status_flags |= 2;
+        status_flags |= BERURA_BODY_FADE;
         play_sound_effect(remap_sound_for_area(0x4003AD25), &position, 0, 0);
         break;
     case ENEMY_STATE_UPDATE:
@@ -1301,7 +1301,7 @@ void TObjEneRe7Berura::update_death_state(s32 reason) {
             advance_animation();
             if (body_fade.decay_value_toward_floor() != 0) {
                 counter = 4;
-                status_flags |= 1;
+                status_flags |= BERURA_HIDDEN;
                 spawn_dead_spot_kind0_scale15(&position, 0);
                 queue_destruction();
             }
@@ -1383,7 +1383,7 @@ void TObjEneRe7Berura::render() {
     if (is_split_screen()) {
         cam = TCameraCtrl::get_camera_mode();
     }
-    if (status_flags & 1) {
+    if (status_flags & BERURA_HIDDEN) {
         visible = 0;
     } else if (is_online()) {
         visible = classify_actor_view_detail(view_detail_near_depth, view_detail_far_depth, 15.0f);
@@ -1403,7 +1403,7 @@ void TObjEneRe7Berura::render() {
         model_render_flags &= ~0x810;
         toggle_particle_effect();
         for (i = 0; i < 2; i++) {
-            if (arm_flags[i] & 1) {
+            if (arm_flags[i] & BERURA_ARM_DETACHED) {
                 re7_berura_detached_part_states[i].hide();
             }
         }
@@ -1457,7 +1457,7 @@ void TObjEneRe7Berura::render() {
         } else {
             re7_berura_demo_state = 0;
             berura_node_saved_render_flags = 0;
-            if (status_flags & 2) {
+            if (status_flags & BERURA_BODY_FADE) {
                 if (body_fade.has_visible_opacity()) {
                     body_fade.set_flags_and_apply_damage_color();
                     draw_body = 1;
@@ -1486,7 +1486,7 @@ void TObjEneRe7Berura::render() {
         pop_matrix();
         update_primary_light();
         for (arm = 0; arm < 2; arm++) {
-            if (arm_flags[arm] & 1) {
+            if (arm_flags[arm] & BERURA_ARM_DETACHED) {
                 re7_berura_detached_part_states[arm].show();
             }
         }

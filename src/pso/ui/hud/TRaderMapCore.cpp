@@ -1358,7 +1358,7 @@ s32 TRaderMapCore::should_show_map(void) {
 
 s32 TRaderMapCore::is_active() {
     if ((void *)TRaderMapCore::instance != NULL) {
-        if (((TRaderMapCore *)TRaderMapCore::instance)->m_flags & 0x10) {
+        if (((TRaderMapCore *)TRaderMapCore::instance)->m_flags & DISALLOW_RENDER) {
             return 0;
         }
         return ((TRaderMapCore *)TRaderMapCore::instance)->is_render_admitted_default();

@@ -86,7 +86,7 @@ TObjDoaEx01::~TObjDoaEx01() {
 }
 
 void TObjDoaEx01::render() {
-    if (this->door_flags & 1) {
+    if (this->door_flags & DOOR_FLAG_UNLOCKED) {
         draw_model();
         return;
     }
@@ -167,9 +167,9 @@ void TObjDoaEx01::draw_object_tree(NJS_OBJECT *obj) {
 }
 
 void TObjDoaEx01::update_closed() {
-    if (door_flags & 1) {
+    if (door_flags & DOOR_FLAG_UNLOCKED) {
         if (is_any_player_within_radius_xz(4900.0f) == 1) {
-            this->object_state = 1;
+            this->object_state = DOOR_OPENING;
             set_indexed_flags(0, 8);
             switch (get_current_floor_area()) {
             case AREA_VR_TEMPLE_ALPHA:
@@ -202,14 +202,14 @@ void TObjDoaEx01::update_opening() {
     this->animation_frame += this->animation_step;
     if (this->animation_frame > this->animation_end_frame - 1.0f) {
         this->animation_frame = this->animation_end_frame - 1.0f;
-        this->object_state = 2;
+        this->object_state = DOOR_OPEN;
     }
 }
 
 void TObjDoaEx01::update_open() {
-    if (door_flags & 1) {
+    if (door_flags & DOOR_FLAG_UNLOCKED) {
         if (!is_any_player_within_radius_xz(10000.0f)) {
-            this->object_state = 3;
+            this->object_state = DOOR_CLOSING;
             switch (get_current_floor_area()) {
             case AREA_VR_TEMPLE_ALPHA:
             case AREA_VR_TEMPLE_BETA:
@@ -225,7 +225,7 @@ void TObjDoaEx01::update_open() {
             }
         }
     } else {
-        this->object_state = 3;
+        this->object_state = DOOR_CLOSING;
         switch (get_current_floor_area()) {
         case AREA_VR_TEMPLE_ALPHA:
         case AREA_VR_TEMPLE_BETA:
@@ -250,7 +250,7 @@ void TObjDoaEx01::update_closing() {
     this->animation_frame = (f32)(this->animation_frame - this->animation_step);
     if (this->animation_frame < 0.0f) {
         this->animation_frame = 0.0f;
-        this->object_state = 0;
+        this->object_state = DOOR_CLOSED;
         clear_player_status_flag(0, 8);
     }
 }

@@ -217,7 +217,7 @@ s8 TItem::get_mode() {
 }
 
 int TItem::is_at_tekker() {
-    return test_item_flags(0x80);
+    return test_item_flags(ITEM_FLAG_AT_TEKKER);
 }
 
 void TItem::add_item_flags(u32 mask) {
