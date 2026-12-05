@@ -1238,51 +1238,51 @@ void enable_player_warp(TObjPlayer *p) {
 }
 
 int is_player_idle(TObjPlayer *p) {
-    return p->test_action_mask(2);
+    return p->test_action_mask(PLAYER_ACTION_MASK_IDLE);
 }
 
 s32 TObjPlayer::is_walking() {
-    return test_action_mask(4);
+    return test_action_mask(PLAYER_ACTION_MASK_WALK);
 }
 
 int TObjPlayer::is_running() {
-    return test_action_mask(0x10);
+    return test_action_mask(PLAYER_ACTION_MASK_RUN);
 }
 
 int is_player_attacking(TObjPlayer *p) {
-    return p->test_action_mask(0xE0);
+    return p->test_action_mask(PLAYER_ACTION_MASK_ATTACK);
 }
 
 int is_player_casting_technique(TObjPlayer *p) {
-    return p->test_action_mask(0x100);
+    return p->test_action_mask(PLAYER_ACTION_MASK_TECHNIQUE);
 }
 
 int is_player_using_photon_blast(TObjPlayer *p) {
-    return p->test_action_mask(0x200);
+    return p->test_action_mask(PLAYER_ACTION_MASK_PHOTON_BLAST);
 }
 
 int is_player_guarding(TObjPlayer *p) {
-    return p->test_action_mask(0x400);
+    return p->test_action_mask(PLAYER_ACTION_MASK_GUARD);
 }
 
 int TObjPlayer::is_hurt_or_knocked_down() {
-    return test_action_mask(0x6000);
+    return test_action_mask(PLAYER_ACTION_MASK_HURT | PLAYER_ACTION_MASK_KNOCKED_DOWN);
 }
 
 s32 TObjPlayer::is_in_death_state() {
-    return test_action_mask(0x8000);
+    return test_action_mask(PLAYER_ACTION_MASK_DEATH);
 }
 
 int test_player_action_10000(TObjPlayer *p) {
-    return p->test_action_mask(0x10000);
+    return p->test_action_mask(PLAYER_ACTION_MASK_SERVICE_HOLD);
 }
 
 s32 TObjPlayer::is_reviving() {
-    return test_action_mask(0x40000);
+    return test_action_mask(PLAYER_ACTION_MASK_REVIVAL);
 }
 
 s32 TObjPlayer::is_in_freeze_state() {
-    return test_action_mask(0x80000);
+    return test_action_mask(PLAYER_ACTION_MASK_FREEZE);
 }
 
 void TLobby::free_luker_object() {

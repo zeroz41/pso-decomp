@@ -1479,7 +1479,7 @@ int TObjEneGibbles::test_flag_256() {
                 TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f &&
                 angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) <
                     ANGLE_DEGREES(60) &&
-                pl->test_action_mask(0xE0)) {
+                pl->test_action_mask(PLAYER_ACTION_MASK_ATTACK)) {
                 VecCopy(&v, &body_center);
                 subtract_vector(&v, &pl->body_center);
                 if (angle_difference_abs(pl->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) <

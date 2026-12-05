@@ -208,7 +208,7 @@ void TItemWeapon::refresh_special() {
 void TItemWeapon::update_trail_slot(s32 slot) {
     Vec a;
     Vec b;
-    if (is_default_camera() && !has_no_defer_render() && owner->test_action_mask(0xE0) &&
+    if (is_default_camera() && !has_no_defer_render() && owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK) &&
         !owner->test_motion_blending() && !((s32)main_task.get_task_flags() & 0x78)) {
         if (trails[slot] != NULL) {
             get_joint_position(trail_start_joints[slot], &a);
@@ -529,13 +529,13 @@ void TItemWeapon::update_active_game_effect() {
 
 s32 TItemWeapon::get_attack_stage() {
     if (owner != NULL) {
-        if (owner->test_action_mask(0x20)) {
+        if (owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK1)) {
             return 0;
         }
-        if (owner->test_action_mask(0x40)) {
+        if (owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK2)) {
             return 1;
         }
-        if (owner->test_action_mask(0x80)) {
+        if (owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK3)) {
             return 2;
         }
     }

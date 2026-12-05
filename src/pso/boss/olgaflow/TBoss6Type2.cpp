@@ -1079,7 +1079,7 @@ void TBoss6Type2::update_countdown() {
         }
         if (berserk != 0 && switch_timer == -300) {
             player = get_player_by_client_id(possessed_client);
-            if (TBoss6PlotFalz::is_active(player) && (player->mode == 1)) {
+            if (TBoss6PlotFalz::is_active(player) && (player->mode == PLAYER_ACTION_IDLE)) {
                 start_countdown_sound_state();
             }
         }

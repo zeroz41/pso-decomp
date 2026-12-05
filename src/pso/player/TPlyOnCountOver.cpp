@@ -458,7 +458,7 @@ void TPlayerSoul::run_task() {
     TParticleCtrl *particle;
     Vec pos;
     player = get_player();
-    if (player != NULL && player->test_action_mask(0x8000) && is_current_area_item_enabled() &&
+    if (player != NULL && player->test_action_mask(PLAYER_ACTION_MASK_DEATH) && is_current_area_item_enabled() &&
         player->is_on_current_floor()) {
         particle = get_particle();
         if (particle != 0) {

@@ -1195,7 +1195,8 @@ void TMainCursor::validate_target() {
             this->mark_target_invalid();
             return;
         }
-        if (t->test_action_mask(0x548000)) {
+        if (t->test_action_mask(PLAYER_ACTION_MASK_DEATH | PLAYER_ACTION_MASK_REVIVAL | PLAYER_ACTION_MASK_WARP |
+                                PLAYER_ACTION_MASK_OFF_FLOOR)) {
             this->mark_target_invalid();
             return;
         }
@@ -1221,7 +1222,8 @@ void TMainCursor::validate_target() {
             this->mark_target_invalid();
             return;
         }
-        if (t->test_action_mask(0x548000)) {
+        if (t->test_action_mask(PLAYER_ACTION_MASK_DEATH | PLAYER_ACTION_MASK_REVIVAL | PLAYER_ACTION_MASK_WARP |
+                                PLAYER_ACTION_MASK_OFF_FLOOR)) {
             this->mark_target_invalid();
             return;
         }

@@ -1250,7 +1250,7 @@ int TObjEneSaver::test_flag_256() {
                 ANGLE_DEGREES(60)) {
                 continue;
             }
-            if (!p->test_action_mask(0xE0)) {
+            if (!p->test_action_mask(PLAYER_ACTION_MASK_ATTACK)) {
                 continue;
             }
             VecCopy(&v, &body_center);

@@ -1803,7 +1803,7 @@ u32 TItemMag::is_owner_acting() {
     u8 acting;
 
     acting = 0;
-    if (owner->test_action_mask(4) || owner->test_action_mask(0x10)) {
+    if (owner->test_action_mask(PLAYER_ACTION_MASK_WALK) || owner->test_action_mask(PLAYER_ACTION_MASK_RUN)) {
         acting = 1;
     }
     return acting;

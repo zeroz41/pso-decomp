@@ -1431,7 +1431,7 @@ void TNpcPlayer::deliver_partner_action() {
     if ((ai_flags & NPC_AI_CHATTER_PENDING) && !(partner_chatter_flags & 2)) {
         deliver_partner_chatter();
     }
-    if (!self_view->player->test_action_mask(2)) {
+    if (!self_view->player->test_action_mask(PLAYER_ACTION_MASK_IDLE)) {
         return;
     }
     switch (ai_state) {
