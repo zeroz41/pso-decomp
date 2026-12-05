@@ -27,6 +27,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/system/MallocLoadFilePrc.h"
+#include "pso/player/PlayerClassFlags.h"
 
 extern "C" {
 s8 clamp_class_index(s8 cls);
@@ -39,7 +40,7 @@ extern const s32 (*player_footstep_floor_table[3])[5];
 extern const TObjMotionAction *player_clamped_index_table_pointers[3];
 extern const PlayerAnimTableEntry *player_anim_table_pointers[3];
 extern const PlayerCastMotionRecord *player_cast_motion_record_table[6];
-extern const TPlyInventoryItem *class_starting_inventory_table[12];
+extern const TPlyInventoryItem *class_starting_inventory_table[CHAR_CLASS_COUNT];
 // Defined after their users, which keeps these 8-byte tables out of .sdata.
 extern const Vec *hospital_position_table_by_episode[];
 extern const Vec *guild_return_position_table_by_episode[];
@@ -223,7 +224,7 @@ const PlayerCastMotionRecord *player_cast_motion_record_table[6] = {
     player_cast_motion_records_0, player_cast_motion_records_1, player_cast_motion_records_2,
     player_cast_motion_records_3, player_cast_motion_records_1, player_cast_motion_records_1,
 };
-const TPlyInventoryItem *class_starting_inventory_table[12] = {
+const TPlyInventoryItem *class_starting_inventory_table[CHAR_CLASS_COUNT] = {
     humar_starting_inventory,     hunewearl_starting_inventory, hucast_starting_inventory, ramar_starting_inventory,
     racast_starting_inventory,    racaseal_starting_inventory,  fomarl_starting_inventory, fonewm_starting_inventory,
     fonewearl_starting_inventory, hucaseal_starting_inventory,  fomar_starting_inventory,  ramarl_starting_inventory,
@@ -336,7 +337,7 @@ static const u8 fomar_technique_caps[20] = { 29, 29, 29, 29, 29, 29, 29, 29, 29,
                                              29, 29, 29, 29, 29, 29, 6,  29, 29, 0 };
 static const u8 ramarl_technique_caps[20] = { 19, 19, 19, 19, 19, 19, 19, 19,   19,   0xFF,
                                               19, 19, 19, 19, 19, 19, 6,  0xFF, 0xFF, 0 };
-const u8 *class_technique_cap_table[12] = {
+const u8 *class_technique_cap_table[CHAR_CLASS_COUNT] = {
     humar_technique_caps,     hunewearl_technique_caps, hucast_technique_caps, ramar_technique_caps,
     racast_technique_caps,    racaseal_technique_caps,  fomarl_technique_caps, fonewm_technique_caps,
     fonewearl_technique_caps, hucaseal_technique_caps,  fomar_technique_caps,  ramarl_technique_caps,

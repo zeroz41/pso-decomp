@@ -140,14 +140,14 @@ TObjCMMainMenu::TObjCMMainMenu(TObject *parent) : TObject(parent) {
     if (character->section == -1) {
         if (character->flags & 0xA) {
             mode = 2;
-        } else if (!(character->classFlags & 0x10)) {
+        } else if (!(character->classFlags & CLASS_FLAG_ANDROID)) {
             mode = 0;
         } else {
             mode = 1;
         }
     } else if (character->flags & 0xA) {
         mode = 5;
-    } else if (!(character->classFlags & 0x10)) {
+    } else if (!(character->classFlags & CLASS_FLAG_ANDROID)) {
         mode = 3;
     } else {
         mode = 4;
@@ -436,7 +436,7 @@ void TObjCMMainMenu::render() {
 
 void TObjCMMainMenu::draw_nothing() {}
 
-const char *creation_class_names[13] = {
+const char *creation_class_names[CHAR_CLASS_COUNT + 1] = {
     "HUmar",  "HUnewearl", "HUcast",   "RAmar", "RAcast", "RAcaseal", "FOmarl",
     "FOnewm", "FOnewearl", "HUcaseal", "FOmar", "RAmarl", "???",
 };
@@ -465,7 +465,7 @@ void TObjCMMainMenu::draw_confirmation() {
     u32 color = ((u32)(255.0f * alpha) << 24) | 0xFFFFFF;
     int char_class = character->classId;
     if (character->flags & 2) {
-        char_class = 12;
+        char_class = CHAR_CLASS_UNKNOWN;
     }
     TCameraCtrl::restore_full_screen_view();
     draw_menu_text(263.0f, 172.0f * scale, creation_class_names[char_class], color);
@@ -843,7 +843,7 @@ TObjCMAssignMenu::TObjCMAssignMenu(TObject *parent, s32 kind) : TObject(parent) 
         TChCrEffTag::set_eff_tag(6);
         break;
     case 1:
-        if (appearance->classFlags & 0x10) {
+        if (appearance->classFlags & CLASS_FLAG_ANDROID) {
             TChCrEffTag::set_eff_tag(8);
         } else {
             TChCrEffTag::set_eff_tag(7);
@@ -1101,7 +1101,7 @@ void TObjCMAssignMenu::render() {
         draw_assign_sprites();
         break;
     case 1:
-        if (appearance->classFlags & 0x10) {
+        if (appearance->classFlags & CLASS_FLAG_ANDROID) {
             draw_assign_sprites();
         } else {
             draw_assign_icons();

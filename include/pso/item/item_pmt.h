@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "pso/technique/TechniqueBoost.h"
+#include "pso/player/PlayerClassFlags.h"
 
 struct TObjPlayer;
 class TObjChara;
@@ -332,8 +333,8 @@ struct ItemPmt {
     WeaponSpecialParam *weapon_specials;
     WeaponSoundSet *weapon_sounds; // per weapon group
     ItemStatBoost *stat_boosts;
-    s32 *shield_sounds;         // a sound and its pitch request per shield index
-    u8 (*technique_limits)[12]; // per technique, per character class
+    s32 *shield_sounds;                       // a sound and its pitch request per shield index
+    u8 (*technique_limits)[CHAR_CLASS_COUNT]; // per technique, per character class
     ItemCombinationList *combinations;
     ItemSoundRemapList *sound_remaps;
     TechniqueBoostParam (*technique_boosts)[3]; // per get_shield_pmt_entry index

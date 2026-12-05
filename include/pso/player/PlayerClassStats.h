@@ -32,10 +32,10 @@ struct PlayerCastMotionRecord {
 };
 
 extern const PlayerProfessionStatFactors player_profession_stat_factors[3];
-extern const player_stats player_class_stat_caps[12];
-extern stats *player_class_base_stat_tables[12];
-extern const ActorParamBlock class_defense_template_table[12];
-extern const AttackParams class_attack_template_table[12];
+extern const player_stats player_class_stat_caps[CHAR_CLASS_COUNT];
+extern stats *player_class_base_stat_tables[CHAR_CLASS_COUNT];
+extern const ActorParamBlock class_defense_template_table[CHAR_CLASS_COUNT];
+extern const AttackParams class_attack_template_table[CHAR_CLASS_COUNT];
 extern const f32 attack_marker_table[19][3];
 extern const f32 attack_marker_table_dagger[3][3];
 extern const f32 attack_marker_table_double_saber[4][3];

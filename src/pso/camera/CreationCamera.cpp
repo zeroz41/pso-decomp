@@ -13,6 +13,8 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "AngleUnits.h"
 #include "fused.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/system/ControllerInputState.h"
 
 static char active_challenge_title[12];
 
@@ -56,7 +58,7 @@ void CreationCamera::run_task() {
     calc_spherical_camera_position();
 }
 
-static CreationHeightBounds creation_camera_height_bounds_table[12] = {
+static CreationHeightBounds creation_camera_height_bounds_table[CHAR_CLASS_COUNT] = {
     { 1.05f, 1.58f }, { 1.18f, 1.53f }, { 1.5f, 1.88f },  { 1.23f, 1.63f }, { 1.3f, 1.65f }, { 1.13f, 1.58f },
     { 1.08f, 1.38f }, { 1.28f, 1.68f }, { 1.08f, 1.48f }, { 1.08f, 1.5f },  { 1.2f, 1.7f },  { 1.13f, 1.5f },
 };
@@ -96,8 +98,8 @@ void CreationCamera::advance_manual() {
         pitch = __fmadds(1092.0f * stick, cos_table_lookup(stick_angle), pitch);
         // Classes that cannot be looked at from below.
         min_pitch = -0x2BBC;
-        if (creation_player_character != NULL &&
-            (creation_player_character->classId == 10 || (creation_player_character->classFlags & 2))) {
+        if (creation_player_character != NULL && (creation_player_character->classId == CHAR_CLASS_FOMAR ||
+                                                  (creation_player_character->classFlags & CLASS_FLAG_FEMALE))) {
             min_pitch = 0;
         }
         if (pitch > 0x2BBC) {

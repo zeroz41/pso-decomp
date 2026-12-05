@@ -18,6 +18,8 @@
 #include "pso/ui/charcreate/TChCrEffTag.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TChCrCharSelect::name = "TChCrCharSelect";
 s32 TChCrCharSelect::selected_char_index = -1;
@@ -27,7 +29,11 @@ s32 TChCrCharSelect::input_mode;
 const ClassGroupRange char_select_class_group_range_table[3] = { { 0, 3 }, { 4, 7 }, { 8, 11 } };
 const vec2f char_select_icon_position = { 606.0f, 52.0f };
 const s32 char_select_icon_ids_mode1[2] = { 0, 4 };
-const int char_select_class_id_table[12] = { 0, 1, 2, 9, 3, 11, 4, 5, 10, 6, 7, 8 };
+const int char_select_class_id_table[CHAR_CLASS_COUNT] = {
+    CHAR_CLASS_HUMAR, CHAR_CLASS_HUNEWEARL, CHAR_CLASS_HUCAST, CHAR_CLASS_HUCASEAL,
+    CHAR_CLASS_RAMAR, CHAR_CLASS_RAMARL,    CHAR_CLASS_RACAST, CHAR_CLASS_RACASEAL,
+    CHAR_CLASS_FOMAR, CHAR_CLASS_FOMARL,    CHAR_CLASS_FONEWM, CHAR_CLASS_FONEWEARL,
+};
 const s32 char_select_icon_ids_mode0[1] = { 4 };
 
 void TChCrCharSelect::init_and_create(TObject *parent) {

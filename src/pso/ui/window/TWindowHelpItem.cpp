@@ -47,6 +47,7 @@
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "fused.h"
+#include "pso/player/PlayerClassFlags.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -1210,7 +1211,7 @@ void TWindowHelpItem::update_tech_disk_details() {
 }
 
 // Run each frame on the technique disk page: shows the player's MST unless
-// the class cannot learn techniques (class flag 0x10).
+// the class cannot learn techniques (CLASS_FLAG_ANDROID).
 void TWindowHelpItem::update_tech_disk_stats() {
     PlayerRequirementStats stats;
     TObjPlayer *player;
@@ -1222,7 +1223,8 @@ void TWindowHelpItem::update_tech_disk_stats() {
         appearance = &player->appearance;
         if (appearance != NULL) {
             mst_entry = (TWindowLayoutNumber *)get_array_entry(5);
-            if (!(appearance->classFlags & 0x10) && (player->build_player_equipment_requirement_stats(&stats) != 0)) {
+            if (!(appearance->classFlags & CLASS_FLAG_ANDROID) &&
+                (player->build_player_equipment_requirement_stats(&stats) != 0)) {
                 mst_entry->value = stats.mst;
             }
         }

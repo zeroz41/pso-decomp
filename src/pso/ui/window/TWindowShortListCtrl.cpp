@@ -39,6 +39,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/DeferredPackets.h"
 #include "ArrayCount.h"
+#include "pso/player/PlayerClassFlags.h"
 
 void TWindowCtrl::clear_flag_8() {
     if (instance != NULL) {
@@ -97,7 +98,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
             page -= 4;
         }
     }
-    if ((appearance->classFlags & 0x10) && page == 3) {
+    if ((appearance->classFlags & CLASS_FLAG_ANDROID) && page == 3) {
         page++;
         if (page >= 4) {
             page -= 4;
@@ -368,7 +369,7 @@ void TWindowShortListCtrl::cycle_list_page() {
                         page -= 4;
                     }
                 }
-                if ((appearance->classFlags & 0x10) && page == 3) {
+                if ((appearance->classFlags & CLASS_FLAG_ANDROID) && page == 3) {
                     page++;
                     if (page >= 4) {
                         page -= 4;
@@ -446,7 +447,7 @@ s32 TWindowShortListCtrl::is_technique_usable() {
     if (is_technique_ready()) {
         return 1;
     }
-    return (appearance->classFlags >> 4) & 1;
+    return (appearance->classFlags >> 4) & 1; // the CLASS_FLAG_ANDROID bit
 }
 
 void TWindowShortListCtrl::set_displayed_item(s32 item_id) {

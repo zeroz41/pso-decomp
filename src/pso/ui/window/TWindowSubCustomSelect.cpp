@@ -23,6 +23,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/HeadingEntry.h"
 #include "fused.h"
+#include "pso/player/PlayerClassFlags.h"
 
 SubCustomSelectWindowLayout window_sub_custom_select_layout_entries = {
     3,
@@ -259,7 +260,7 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
     if (q == NULL) {
         return;
     }
-    if (q->classFlags & 0x10) {
+    if (q->classFlags & CLASS_FLAG_ANDROID) {
         action_table = custom_select_android_action_table;
     } else {
         action_table = custom_select_organic_action_table;

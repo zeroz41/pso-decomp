@@ -25,16 +25,17 @@
 #include <ginja/ParticleStrip.h>
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
+#include "pso/player/PlayerClassFlags.h"
 
-// Per player class (in the order of the switch below): the footprint's
+// Per player class, in character-select order (the order of the switch below, not class-id order): the footprint's
 // length, width and offset along the facing, before the height scaling.
-const Vec footstamp_class_sizes[12] = {
+const Vec footstamp_class_sizes[CHAR_CLASS_COUNT] = {
     { 1.0f, 1.0f, 1.0f }, { 0.8f, 0.9f, 1.0f }, { 1.1f, 1.1f, 1.0f }, { 0.8f, 0.6f, 1.0f },
     { 1.0f, 1.0f, 1.0f }, { 0.8f, 0.9f, 1.0f }, { 1.7f, 1.7f, 1.0f }, { 0.9f, 0.6f, 1.0f },
     { 1.0f, 1.0f, 1.0f }, { 0.8f, 0.9f, 1.0f }, { 0.8f, 0.9f, 1.0f }, { 0.9f, 0.9f, 1.0f },
 };
 
-const FootStampHeightScale footstamp_class_height_scales[12] = {
+const FootStampHeightScale footstamp_class_height_scales[CHAR_CLASS_COUNT] = {
     { 17.5f, 0.04f }, { 16.0f, 0.05f },   { 19.75f, 0.057f }, { 15.5f, 0.04f },  { 18.0f, 0.05f },   { 16.25f, 0.049f },
     { 19.0f, 0.05f }, { 16.75f, 0.045f }, { 17.65f, 0.035f }, { 16.0f, 0.067f }, { 18.25f, 0.057f }, { 15.75f, 0.057f },
 };
@@ -100,7 +101,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
 
     if (player->get_entity_id() < 4) {
         switch (static_cast<s8>(player->get_class_index())) {
-        case 1:
+        case CHAR_CLASS_HUNEWEARL:
             select_texture(0);
             scale = __fmadds(footstamp_class_height_scales[1].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[1].base, 1.0f);
@@ -108,7 +109,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[1].y * scale;
             offset = footstamp_class_sizes[1].z * scale;
             break;
-        case 2:
+        case CHAR_CLASS_HUCAST:
             select_texture(1);
             scale = __fmadds(footstamp_class_height_scales[2].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[2].base, 1.0f);
@@ -116,7 +117,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[2].y * scale;
             offset = footstamp_class_sizes[2].z * scale;
             break;
-        case 9:
+        case CHAR_CLASS_HUCASEAL:
             select_texture(1);
             scale = __fmadds(footstamp_class_height_scales[3].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[3].base, 1.0f);
@@ -124,7 +125,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[3].y * scale;
             offset = footstamp_class_sizes[3].z * scale;
             break;
-        case 3:
+        case CHAR_CLASS_RAMAR:
             select_texture(0);
             scale = __fmadds(footstamp_class_height_scales[4].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[4].base, 1.0f);
@@ -132,7 +133,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[4].y * scale;
             offset = footstamp_class_sizes[4].z * scale;
             break;
-        case 11:
+        case CHAR_CLASS_RAMARL:
             select_texture(0);
             scale = __fmadds(footstamp_class_height_scales[5].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[5].base, 1.0f);
@@ -140,7 +141,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[5].y * scale;
             offset = footstamp_class_sizes[5].z * scale;
             break;
-        case 4:
+        case CHAR_CLASS_RACAST:
             select_texture(1);
             scale = __fmadds(footstamp_class_height_scales[6].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[6].base, 1.0f);
@@ -148,7 +149,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[6].y * scale;
             offset = footstamp_class_sizes[6].z * scale;
             break;
-        case 5:
+        case CHAR_CLASS_RACASEAL:
             select_texture(1);
             scale = __fmadds(footstamp_class_height_scales[7].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[7].base, 1.0f);
@@ -156,7 +157,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[7].y * scale;
             offset = footstamp_class_sizes[7].z * scale;
             break;
-        case 10:
+        case CHAR_CLASS_FOMAR:
             select_texture(0);
             scale = __fmadds(footstamp_class_height_scales[8].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[8].base, 1.0f);
@@ -164,7 +165,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[8].y * scale;
             offset = footstamp_class_sizes[8].z * scale;
             break;
-        case 6:
+        case CHAR_CLASS_FOMARL:
             select_texture(0);
             scale = __fmadds(footstamp_class_height_scales[9].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[9].base, 1.0f);
@@ -172,7 +173,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[9].y * scale;
             offset = footstamp_class_sizes[9].z * scale;
             break;
-        case 7:
+        case CHAR_CLASS_FONEWM:
             select_texture(0);
             scale = __fmadds(footstamp_class_height_scales[10].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[10].base, 1.0f);
@@ -180,7 +181,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[10].y * scale;
             offset = footstamp_class_sizes[10].z * scale;
             break;
-        case 8:
+        case CHAR_CLASS_FONEWEARL:
             select_texture(0);
             scale = __fmadds(footstamp_class_height_scales[11].rate,
                              player->base_stats.proportions - footstamp_class_height_scales[11].base, 1.0f);
@@ -188,7 +189,7 @@ TPlayerFootStamp::TPlayerFootStamp(TObjPlayer *player, s32 side) : TObject(tl_07
             width = footstamp_class_sizes[11].y * scale;
             offset = footstamp_class_sizes[11].z * scale;
             break;
-        case 0:
+        case CHAR_CLASS_HUMAR:
         default:
             select_texture(0);
             scale = __fmadds(footstamp_class_height_scales[0].rate,

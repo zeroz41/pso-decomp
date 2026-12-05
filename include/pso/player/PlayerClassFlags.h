@@ -19,4 +19,24 @@ enum player_race { RACE_HUMAN = 0, RACE_NEWMAN = 1, RACE_ANDROID = 2, RACE_NONE 
 
 enum player_gender { GENDER_MALE = 0, GENDER_FEMALE = 1, GENDER_NONE = 2 };
 
+// A character's class: the order of the class name list (creation_class_names) and of player_class_trait_table.
+enum player_class_id {
+    CHAR_CLASS_HUMAR = 0,
+    CHAR_CLASS_HUNEWEARL = 1,
+    CHAR_CLASS_HUCAST = 2,
+    CHAR_CLASS_RAMAR = 3,
+    CHAR_CLASS_RACAST = 4,
+    CHAR_CLASS_RACASEAL = 5,
+    CHAR_CLASS_FOMARL = 6,
+    CHAR_CLASS_FONEWM = 7,
+    CHAR_CLASS_FONEWEARL = 8,
+    CHAR_CLASS_HUCASEAL = 9,
+    CHAR_CLASS_FOMAR = 10,
+    CHAR_CLASS_RAMARL = 11,
+    CHAR_CLASS_COUNT = 12,
+    // Shown as "???" (the last entry of creation_class_names): a hidden class on the creation screen, or a guild
+    // card made from a short mail.
+    CHAR_CLASS_UNKNOWN = 12,
+};
+
 #endif

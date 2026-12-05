@@ -6,6 +6,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/charcreate/CharacterAppearance.h"
+#include "pso/player/PlayerClassFlags.h"
 
 // The equip menu's list: weapon, armor and the units in its slots, shield,
 // mag.
@@ -58,9 +59,9 @@ u8 TWindowMenuIconLine::get_class_weapon_icon_index(TObjPlayer *player) {
     CharacterAppearanceFields *appearance = &player->appearance;
     if (appearance == NULL)
         return 51;
-    if (appearance->classFlags & 0x20)
+    if (appearance->classFlags & CLASS_FLAG_HUNTER)
         return 0;
-    if (appearance->classFlags & 0x40)
+    if (appearance->classFlags & CLASS_FLAG_RANGER)
         return 1;
     return 2;
 }

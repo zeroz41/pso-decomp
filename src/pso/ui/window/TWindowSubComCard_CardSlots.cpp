@@ -24,6 +24,8 @@
 #include "pso/ui/window/TWindowGetComCard.h"
 #include "pso/player/TPlyCharData.h"
 #include "ArrayCount.h"
+#include "pso/player/SectionId.h"
+#include "pso/player/PlayerClassFlags.h"
 
 void clear_entry_active_flag(GuildCardEntry *entry);
 
@@ -204,7 +206,7 @@ s32 update_matching_card_slot(GuildCardSlotBase *card, GuildCardSlotBase *cards,
             if (card->is_own_card()) {
                 *cards = *card;
             } else if (!cards->is_own_card()) {
-                if (card->char_class < 12) {
+                if (card->char_class < CHAR_CLASS_COUNT) {
                     *cards = *card;
                 } else {
                     cards->get_char_class();
@@ -335,7 +337,7 @@ s32 update_matching_card(GuildCardSlotBase *card, GuildCardSlot *cards, s32 coun
             if (card->is_own_card()) {
                 cards->GuildCardSlotBase::operator=(*card);
             } else if (!cards->is_own_card()) {
-                if (card->get_char_class() < 12) {
+                if (card->get_char_class() < CHAR_CLASS_COUNT) {
                     cards->GuildCardSlotBase::operator=(*card);
                 } else {
                     cards->get_char_class();

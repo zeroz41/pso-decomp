@@ -152,6 +152,7 @@
 #include "pso/player/TObjEndingPlayer.h"
 #include "pso/player/PhotonBlastRequests.h"
 #include "pso/network/LobbyRuleSettings.h"
+#include "pso/quest/BattleRules.h"
 #include "pso/system/memory.h"
 #include "pso/player/TPlayerFootStamp.h"
 #include "pso/ui/window/TWindowSnapShot.h"
@@ -163,6 +164,9 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/ui/Language.h"
+#include "pso/object/collision/TObjBgmColCtrl.h"
 
 extern "C" {
 TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot);
@@ -701,8 +705,8 @@ void TObjPlayer::init_action_provider() {
     unit_scale.reset();
     frame_timer = player_zero;
     state_flags = 0;
-    set_input_mode(0);
-    set_move_mode(0);
+    set_input_mode(CLASS_TYPE_HUNTER);
+    set_move_mode(RACE_HUMAN);
     lobby_animation = -1;
     lobby_animation_frame = player_zero;
     set_return_destination(0);
@@ -3673,14 +3677,14 @@ void TObjPlayer::apply_input_mode() {
 
     class_flags = get_class_flags();
     if (class_flags & CLASS_FLAG_HUNTER) {
-        this->set_input_mode(0);
+        this->set_input_mode(CLASS_TYPE_HUNTER);
         return;
     }
     if (class_flags & CLASS_FLAG_RANGER) {
-        this->set_input_mode(1);
+        this->set_input_mode(CLASS_TYPE_RANGER);
         return;
     }
-    this->set_input_mode(2);
+    this->set_input_mode(CLASS_TYPE_FORCE);
 }
 
 void TObjPlayer::set_move_mode_from_class_flags() {
@@ -3688,21 +3692,21 @@ void TObjPlayer::set_move_mode_from_class_flags() {
 
     class_flags = this->get_class_flags();
     if (class_flags & CLASS_FLAG_ANDROID) {
-        this->set_move_mode(2);
+        this->set_move_mode(RACE_ANDROID);
         return;
     }
     if (class_flags & CLASS_FLAG_NEWMAN) {
-        this->set_move_mode(1);
+        this->set_move_mode(RACE_NEWMAN);
         return;
     }
-    this->set_move_mode(0);
+    this->set_move_mode(RACE_HUMAN);
 }
 
 s32 TObjPlayer::get_clamped_index() {
     s32 index;
 
     index = this->input_mode;
-    if ((index < 0) || (index >= 3)) {
+    if ((index < 0) || (index >= CLASS_TYPE_NONE)) {
         return 0;
     }
     return index;
@@ -6048,7 +6052,7 @@ s32 TObjPlayer::check_technique_castable() {
 }
 
 s8 clamp_class_index(s8 cls) {
-    if ((cls < 0) || (cls >= 12)) {
+    if ((cls < 0) || (cls >= CHAR_CLASS_COUNT)) {
         return 0;
     }
     return cls;
