@@ -55,7 +55,7 @@ s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
     state = piece->state;
     spin = piece->spin;
     switch (state) {
-    case 0:
+    case DE_ROL_LE_BREAKUP_PIECE_FALLING:
         piece->vel.y = (piece->vel.y - breakup_gravity);
         vec3_add_to(&piece->pos, &piece->vel);
         vel_y = piece->vel.y;
@@ -66,28 +66,28 @@ s32 TBoss2BreakUp::move_piece(BreakupPiece *piece) {
                 z = piece->pos.z;
                 if ((x <= boss2_platform_max) && (x >= boss2_platform_min) && (z <= 76.0f) && (z >= -75.0f)) {
                     piece->vel.y = (vel_y * breakup_bounce_factor);
-                    piece->state = 2;
+                    piece->state = DE_ROL_LE_BREAKUP_PIECE_FADING;
                 } else if (pos_y < boss2_water_level) {
                     sank = 1;
-                    piece->state = 1;
+                    piece->state = DE_ROL_LE_BREAKUP_PIECE_SINKING;
                 }
             }
         }
         piece->ang_x = (piece->ang_x + spin);
         piece->ang_z = (piece->ang_z + (spin * 2));
         break;
-    case 2:
+    case DE_ROL_LE_BREAKUP_PIECE_FADING:
         piece->vel.y = (piece->vel.y - breakup_gravity);
         vec3_add_to(&piece->pos, &piece->vel);
         piece->alpha = (piece->alpha - breakup_fade_step);
         if (piece->alpha < breakup_zero) {
             piece->alpha = breakup_zero;
-            piece->state = 3;
+            piece->state = DE_ROL_LE_BREAKUP_PIECE_DONE;
         }
         piece->ang_x = (piece->ang_x + spin);
         piece->ang_z = (piece->ang_z + (spin * 2));
         break;
-    case 1:
+    case DE_ROL_LE_BREAKUP_PIECE_SINKING:
         piece->pos.y = __fmadds(breakup_gravity, piece->vel.y, piece->pos.y);
         piece->pos.z = (piece->pos.z + piece->vel.z);
         break;
@@ -155,7 +155,7 @@ TBoss2JointBreakUp::TBoss2JointBreakUp(TObject *parent, const Vec *pos) : TBoss2
         p->ang_x = random_angle();
         p->spin = (s32)(spin_max * rand_signed_unit());
         p->ang_z = random_angle();
-        p->state = 0;
+        p->state = DE_ROL_LE_BREAKUP_PIECE_FALLING;
         p->alpha = alpha;
     }
 }
@@ -201,11 +201,11 @@ void TBoss2JointBreakUp::render() {
         rotate_matrix_by_node_angles(&p->ang_x, 0);
         scale_current_matrix(&scale.x);
         switch (p->state) {
-        case 0:
-        case 1:
+        case DE_ROL_LE_BREAKUP_PIECE_FALLING:
+        case DE_ROL_LE_BREAKUP_PIECE_SINKING:
             draw_chunk_model(node->model);
             break;
-        case 2:
+        case DE_ROL_LE_BREAKUP_PIECE_FADING:
             saved_model_render_flags = model_render_flags;
             model_render_flags |= 0x8810;
             color.a = p->alpha;
@@ -257,7 +257,7 @@ TBoss2BodyBreakUp::TBoss2BodyBreakUp(TObject *parent, const f32 (*matrix)[4]) : 
         p->ang_x = 0;
         p->spin = (s32)(breakup_spin_max * rand_signed_unit());
         p->ang_z = 0;
-        p->state = 0;
+        p->state = DE_ROL_LE_BREAKUP_PIECE_FALLING;
         p->alpha = breakup_unit;
     }
     pop_matrix();
@@ -307,11 +307,11 @@ void TBoss2BodyBreakUp::render() {
             translate_matrix(0, -m_origin.x, -m_origin.y, -m_origin.z);
             ::concat_matrix(NULL, m_matrix);
             switch (p->state) {
-            case 0:
-            case 1:
+            case DE_ROL_LE_BREAKUP_PIECE_FALLING:
+            case DE_ROL_LE_BREAKUP_PIECE_SINKING:
                 draw_chunk_model(n->model);
                 break;
-            case 2:
+            case DE_ROL_LE_BREAKUP_PIECE_FADING:
                 saved_model_render_flags = model_render_flags;
                 model_render_flags = saved_model_render_flags | 0x8810;
                 c.a = p->alpha;

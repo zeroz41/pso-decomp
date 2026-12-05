@@ -174,13 +174,103 @@ Vec derolle_part_transform_template[4] = {
 };
 
 s32 derolle_action_mode_sequence_table[44] = {
-    1, 3,  24, 6,  17, 9,  12, 18, 20, 22, 3,  6,  17, 9,  13, 25, 8,  16, 4,  19, 21, 23,
-    9, 15, 33, 34, 26, 27, 27, 27, 27, 28, 35, 36, 37, 33, 34, 26, 27, 27, 27, 27, 29, 44,
+    DE_ROL_LE_MODE_INTRO_CAMERA,
+    DE_ROL_LE_MODE_TRAVEL_0_TO_1,
+    DE_ROL_LE_MODE_LAUNCH_FLOOR_MINES,
+    DE_ROL_LE_MODE_TRAVEL_1_TO_2,
+    DE_ROL_LE_MODE_PHOTON_PADS_AT_2,
+    DE_ROL_LE_MODE_TRAVEL_2_TO_3,
+    DE_ROL_LE_MODE_TRAVEL_3_TO_0,
+    DE_ROL_LE_MODE_BITE_AT_0,
+    DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_0,
+    DE_ROL_LE_MODE_ROLL_DIVE_AT_0,
+    DE_ROL_LE_MODE_TRAVEL_0_TO_1,
+    DE_ROL_LE_MODE_TRAVEL_1_TO_2,
+    DE_ROL_LE_MODE_PHOTON_PADS_AT_2,
+    DE_ROL_LE_MODE_TRAVEL_2_TO_3,
+    DE_ROL_LE_MODE_FORWARD_JUMP,
+    DE_ROL_LE_MODE_LAUNCH_TARGET_MINES,
+    DE_ROL_LE_MODE_TRAVEL_1_TO_0,
+    DE_ROL_LE_MODE_PHOTON_PADS_AT_0,
+    DE_ROL_LE_MODE_SIDE_JUMP_0_TO_2,
+    DE_ROL_LE_MODE_BITE_AT_2,
+    DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_2,
+    DE_ROL_LE_MODE_ROLL_DIVE_AT_2,
+    DE_ROL_LE_MODE_TRAVEL_2_TO_3,
+    DE_ROL_LE_MODE_CEILING_PASS,
+    DE_ROL_LE_STEP_TRAVEL_1_TO_SIDE,
+    DE_ROL_LE_STEP_TRAVEL_SIDE_TO_3,
+    DE_ROL_LE_MODE_CEILING_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_SURFACE,
+    DE_ROL_LE_STEP_TRAVEL_3_TO_SIDE,
+    DE_ROL_LE_STEP_TRAVEL_SIDE_TO_1,
+    DE_ROL_LE_STEP_LAUNCH_MINES,
+    DE_ROL_LE_STEP_TRAVEL_1_TO_SIDE,
+    DE_ROL_LE_STEP_TRAVEL_SIDE_TO_3,
+    DE_ROL_LE_MODE_CEILING_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_SURFACE_SET_TUNNEL_FLAG,
+    DE_ROL_LE_STEP_RESTART,
 };
 
 s32 derolle_action_sequence_table[50] = {
-    1,  40, 41, 42, 43, 34, 13, 37, 33, 40, 39, 41, 42, 43, 39, 34, 15, 33, 40, 39, 40, 39, 40, 34, 26,
-    27, 27, 27, 27, 27, 28, 13, 37, 33, 40, 41, 42, 43, 40, 34, 26, 27, 27, 27, 27, 27, 27, 27, 29, 44,
+    DE_ROL_LE_MODE_INTRO_CAMERA,
+    DE_ROL_LE_STEP_PHOTON_PADS,
+    DE_ROL_LE_STEP_BITE,
+    DE_ROL_LE_STEP_TENTACLE_VOLLEY,
+    DE_ROL_LE_STEP_ROLL_DIVE,
+    DE_ROL_LE_STEP_TRAVEL_SIDE_TO_3,
+    DE_ROL_LE_MODE_FORWARD_JUMP,
+    DE_ROL_LE_STEP_LAUNCH_MINES,
+    DE_ROL_LE_STEP_TRAVEL_1_TO_SIDE,
+    DE_ROL_LE_STEP_PHOTON_PADS,
+    DE_ROL_LE_STEP_SIDE_JUMP,
+    DE_ROL_LE_STEP_BITE,
+    DE_ROL_LE_STEP_TENTACLE_VOLLEY,
+    DE_ROL_LE_STEP_ROLL_DIVE,
+    DE_ROL_LE_STEP_SIDE_JUMP,
+    DE_ROL_LE_STEP_TRAVEL_SIDE_TO_3,
+    DE_ROL_LE_MODE_CEILING_PASS,
+    DE_ROL_LE_STEP_TRAVEL_1_TO_SIDE,
+    DE_ROL_LE_STEP_PHOTON_PADS,
+    DE_ROL_LE_STEP_SIDE_JUMP,
+    DE_ROL_LE_STEP_PHOTON_PADS,
+    DE_ROL_LE_STEP_SIDE_JUMP,
+    DE_ROL_LE_STEP_PHOTON_PADS,
+    DE_ROL_LE_STEP_TRAVEL_SIDE_TO_3,
+    DE_ROL_LE_MODE_CEILING_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_SURFACE,
+    DE_ROL_LE_MODE_FORWARD_JUMP,
+    DE_ROL_LE_STEP_LAUNCH_MINES,
+    DE_ROL_LE_STEP_TRAVEL_1_TO_SIDE,
+    DE_ROL_LE_STEP_PHOTON_PADS,
+    DE_ROL_LE_STEP_BITE,
+    DE_ROL_LE_STEP_TENTACLE_VOLLEY,
+    DE_ROL_LE_STEP_ROLL_DIVE,
+    DE_ROL_LE_STEP_PHOTON_PADS,
+    DE_ROL_LE_STEP_TRAVEL_SIDE_TO_3,
+    DE_ROL_LE_MODE_CEILING_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_LASER_ATTACK,
+    DE_ROL_LE_MODE_SURFACE_SET_TUNNEL_FLAG,
+    DE_ROL_LE_STEP_RESTART,
 };
 
 s32 TBoss2DeRolLe::shared_handler_id_table[3] = { 15, 16, 17 };
@@ -349,7 +439,7 @@ TBoss2MotionProfile::TBoss2MotionProfile() {
 TBoss2MotionProfile::~TBoss2MotionProfile() {}
 
 void TBoss2MotionProfile::init_float_block() {
-    state = 0;
+    state = MOTION_PROFILE_SPEEDING_UP;
     accel = 0.0f;
     decel = 0.0f;
     max_speed = 0.0f;
@@ -360,7 +450,7 @@ void TBoss2MotionProfile::init_float_block() {
 }
 
 void TBoss2MotionProfile::init_params(f32 max_speed, f32 distance, f32 accel) {
-    state = 0;
+    state = MOTION_PROFILE_SPEEDING_UP;
     this->accel = accel;
     decel = accel;
     this->max_speed = max_speed;
@@ -371,7 +461,7 @@ void TBoss2MotionProfile::init_params(f32 max_speed, f32 distance, f32 accel) {
 }
 
 void TBoss2MotionProfile::set_move_params(f32 max_speed, f32 distance, f32 accel, f32 decel) {
-    state = 0;
+    state = MOTION_PROFILE_SPEEDING_UP;
     this->accel = accel;
     this->decel = decel;
     this->max_speed = max_speed;
@@ -399,24 +489,24 @@ void TBoss2MotionProfile::plan_profile() {
 
 s32 TBoss2MotionProfile::advance() {
     switch (state) {
-    case 0:
+    case MOTION_PROFILE_SPEEDING_UP:
         speed = speed + accel;
         if (speed > max_speed) {
             speed = max_speed;
-            state = 1;
+            state = MOTION_PROFILE_CRUISING;
         }
         break;
-    case 1:
+    case MOTION_PROFILE_CRUISING:
         if (travelled > brake_point) {
             speed = speed - decel;
-            state = 2;
+            state = MOTION_PROFILE_SLOWING_DOWN;
         }
         break;
-    case 2:
+    case MOTION_PROFILE_SLOWING_DOWN:
         speed = speed - decel;
         if (speed < 0.0f) {
             speed = 0.0f;
-            state = 3;
+            state = MOTION_PROFILE_ARRIVED;
         }
         break;
     }
@@ -686,8 +776,8 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     }
     reset_action_sequence();
     if (!(state_flags & 0x8000)) {
-        mode = 1;
-        dispatch_action(mode, 4);
+        mode = DE_ROL_LE_MODE_INTRO_CAMERA;
+        dispatch_action(mode, ENEMY_STATE_ENTER);
     }
 }
 
@@ -795,8 +885,8 @@ void TBoss2DeRolLe::run_task() {
     update_attack_stat_status();
     update_defense_stat_status();
     if (teammate_state == 0) {
-        if (mode == 31 || mode == 32 || mode == 30) {
-            actorFlags |= 0x800;
+        if (mode == DE_ROL_LE_MODE_DEATH || mode == DE_ROL_LE_MODE_DESPAWN || mode == DE_ROL_LE_MODE_DEEP_SINK) {
+            actorFlags |= ACTOR_FLAG_DEAD;
         } else {
             actorFlags &= ~ACTOR_FLAG_DEAD;
         }
@@ -890,8 +980,9 @@ void TBoss2DeRolLe::update_body_colliders() {
 void TBoss2DeRolLe::set_state_and_send(s32 state) {
     DeRolLeActionTargetPacket target_packet;
     DeRolLeActionPacket packet;
-    dispatch_action(state, 6);
-    if (state == 25 || (state - 20) <= 1U || state == 27) {
+    dispatch_action(state, ENEMY_STATE_SEND_REQUEST);
+    if (state == DE_ROL_LE_MODE_LAUNCH_TARGET_MINES || (state - DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_0) <= 1U ||
+        state == DE_ROL_LE_MODE_LASER_ATTACK) {
         init_6x14(&target_packet);
         target_packet.header.client_id = entity_id;
         target_packet.state = state;
@@ -1064,7 +1155,7 @@ s32 TBoss2DeRolLe::update_phase_is_done() {
         }
         break;
     case 1:
-        if (motion_x.advance() == 3) {
+        if (motion_x.advance() == MOTION_PROFILE_ARRIVED) {
             travel_step_zx = 2;
         }
         break;
@@ -1097,7 +1188,7 @@ s32 TBoss2DeRolLe::update_phase_settling() {
         travel_step_xz = 3;
         break;
     case 3:
-        if (motion_z.advance() == 3) {
+        if (motion_z.advance() == MOTION_PROFILE_ARRIVED) {
             travel_step_xz = 4;
         }
         if (motion_z.travelled > 200.0f) {
@@ -1127,7 +1218,7 @@ s32 TBoss2DeRolLe::update_state() {
         }
         break;
     case 1:
-        if (motion_x.advance() == 3) {
+        if (motion_x.advance() == MOTION_PROFILE_ARRIVED) {
             travel_step_zx = 2;
         }
         break;
@@ -1162,7 +1253,7 @@ s32 TBoss2DeRolLe::update_phase_rising() {
         }
         break;
     case 3:
-        if (motion_z.advance() == 3) {
+        if (motion_z.advance() == MOTION_PROFILE_ARRIVED) {
             travel_step_xz = 4;
         }
         break;
@@ -1294,13 +1385,13 @@ s32 TBoss2DeRolLe::is_ready() {
 
 void TBoss2DeRolLe::start_death_sequence() {
     s16 st = mode;
-    if (st != 31 && st != 32) {
-        if (st == 20 || st == 21) {
+    if (st != DE_ROL_LE_MODE_DEATH && st != DE_ROL_LE_MODE_DESPAWN) {
+        if (st == DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_0 || st == DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_2) {
             advance_action_sequence();
-        } else if (st == 22 || st == 23) {
-            set_state_and_send(31);
+        } else if (st == DE_ROL_LE_MODE_ROLL_DIVE_AT_0 || st == DE_ROL_LE_MODE_ROLL_DIVE_AT_2) {
+            set_state_and_send(DE_ROL_LE_MODE_DEATH);
         } else {
-            set_state_and_send(30);
+            set_state_and_send(DE_ROL_LE_MODE_DEEP_SINK);
         }
     }
 }
@@ -1351,77 +1442,77 @@ void TBoss2DeRolLe::advance_action_sequence() {
             mode = derolle_action_mode_sequence_table[action_index];
         }
         switch (mode) {
-        case 33:
+        case DE_ROL_LE_STEP_TRAVEL_1_TO_SIDE:
             if (calc_elapsed_scaled() > 0.0f) {
-                mode = 8;
+                mode = DE_ROL_LE_MODE_TRAVEL_1_TO_0;
             } else {
-                mode = 6;
+                mode = DE_ROL_LE_MODE_TRAVEL_1_TO_2;
             }
             break;
-        case 34:
+        case DE_ROL_LE_STEP_TRAVEL_SIDE_TO_3:
             if (next_position_index == 0) {
-                mode = 5;
+                mode = DE_ROL_LE_MODE_TRAVEL_0_TO_3;
             } else {
-                mode = 9;
+                mode = DE_ROL_LE_MODE_TRAVEL_2_TO_3;
             }
             break;
-        case 35:
+        case DE_ROL_LE_STEP_TRAVEL_3_TO_SIDE:
             if (calc_elapsed_scaled() > 0.0f) {
-                mode = 12;
+                mode = DE_ROL_LE_MODE_TRAVEL_3_TO_0;
             } else {
-                mode = 14;
+                mode = DE_ROL_LE_MODE_TRAVEL_3_TO_2;
             }
             break;
-        case 36:
+        case DE_ROL_LE_STEP_TRAVEL_SIDE_TO_1:
             if (next_position_index == 0) {
-                mode = 3;
+                mode = DE_ROL_LE_MODE_TRAVEL_0_TO_1;
             } else {
-                mode = 11;
+                mode = DE_ROL_LE_MODE_TRAVEL_2_TO_1;
             }
             break;
-        case 37:
+        case DE_ROL_LE_STEP_LAUNCH_MINES:
             if (calc_elapsed_scaled() > 0.0f) {
-                mode = 24;
+                mode = DE_ROL_LE_MODE_LAUNCH_FLOOR_MINES;
             } else {
-                mode = 25;
+                mode = DE_ROL_LE_MODE_LAUNCH_TARGET_MINES;
             }
             break;
-        case 39:
+        case DE_ROL_LE_STEP_SIDE_JUMP:
             if (next_position_index == 0) {
-                mode = 4;
+                mode = DE_ROL_LE_MODE_SIDE_JUMP_0_TO_2;
             } else {
-                mode = 10;
+                mode = DE_ROL_LE_MODE_SIDE_JUMP_2_TO_0;
             }
             break;
-        case 40:
+        case DE_ROL_LE_STEP_PHOTON_PADS:
             if (next_position_index == 0) {
-                mode = 16;
+                mode = DE_ROL_LE_MODE_PHOTON_PADS_AT_0;
             } else {
-                mode = 17;
+                mode = DE_ROL_LE_MODE_PHOTON_PADS_AT_2;
             }
             break;
-        case 41:
+        case DE_ROL_LE_STEP_BITE:
             if (next_position_index == 0) {
-                mode = 18;
+                mode = DE_ROL_LE_MODE_BITE_AT_0;
             } else {
-                mode = 19;
+                mode = DE_ROL_LE_MODE_BITE_AT_2;
             }
             break;
-        case 42:
+        case DE_ROL_LE_STEP_TENTACLE_VOLLEY:
             if (next_position_index == 0) {
-                mode = 20;
+                mode = DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_0;
             } else {
-                mode = 21;
+                mode = DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_2;
             }
             break;
-        case 43:
+        case DE_ROL_LE_STEP_ROLL_DIVE:
             if (next_position_index == 0) {
-                mode = 22;
+                mode = DE_ROL_LE_MODE_ROLL_DIVE_AT_0;
             } else {
-                mode = 23;
+                mode = DE_ROL_LE_MODE_ROLL_DIVE_AT_2;
             }
             break;
-        case 44:
+        case DE_ROL_LE_STEP_RESTART:
             retry = 1;
             action_index = 5;
             break;
@@ -1605,100 +1696,100 @@ extern "C" {
 
 void TBoss2DeRolLe::dispatch_action(u32 state, s32 reason) {
     switch (state) {
-    case 0:
+    case DE_ROL_LE_MODE_OPENING:
         handle_opening_state(reason);
         return;
-    case 1:
+    case DE_ROL_LE_MODE_INTRO_CAMERA:
         handle_intro_camera_state(reason);
         return;
-    case 2:
+    case DE_ROL_LE_MODE_DEBUG_PAD_INPUT:
         handle_debug_pad_input(reason);
         return;
-    case 3:
+    case DE_ROL_LE_MODE_TRAVEL_0_TO_1:
         handle_position_travel_state(reason, 0, 1);
         return;
-    case 4:
+    case DE_ROL_LE_MODE_SIDE_JUMP_0_TO_2:
         handle_side_jump_state(reason, 0, 2);
         return;
-    case 5:
+    case DE_ROL_LE_MODE_TRAVEL_0_TO_3:
         handle_position_travel_state(reason, 0, 3);
         return;
-    case 6:
+    case DE_ROL_LE_MODE_TRAVEL_1_TO_2:
         handle_position_travel_state(reason, 1, 2);
         return;
-    case 8:
+    case DE_ROL_LE_MODE_TRAVEL_1_TO_0:
         handle_position_travel_state(reason, 1, 0);
         return;
-    case 9:
+    case DE_ROL_LE_MODE_TRAVEL_2_TO_3:
         handle_position_travel_state(reason, 2, 3);
         return;
-    case 10:
+    case DE_ROL_LE_MODE_SIDE_JUMP_2_TO_0:
         handle_side_jump_state(reason, 2, 0);
         return;
-    case 11:
+    case DE_ROL_LE_MODE_TRAVEL_2_TO_1:
         handle_position_travel_state(reason, 2, 1);
         return;
-    case 12:
+    case DE_ROL_LE_MODE_TRAVEL_3_TO_0:
         handle_position_travel_state(reason, 3, 0);
         return;
-    case 13:
+    case DE_ROL_LE_MODE_FORWARD_JUMP:
         handle_forward_jump_state(reason);
         return;
-    case 14:
+    case DE_ROL_LE_MODE_TRAVEL_3_TO_2:
         handle_position_travel_state(reason, 3, 2);
         return;
-    case 18:
+    case DE_ROL_LE_MODE_BITE_AT_0:
         handle_bite_state(reason, 0);
         return;
-    case 19:
+    case DE_ROL_LE_MODE_BITE_AT_2:
         handle_bite_state(reason, 2);
         return;
-    case 20:
+    case DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_0:
         handle_tentacle_volley_state(reason, 0);
         return;
-    case 21:
+    case DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_2:
         handle_tentacle_volley_state(reason, 2);
         return;
-    case 22:
+    case DE_ROL_LE_MODE_ROLL_DIVE_AT_0:
         handle_roll_dive_state(reason, 0);
         return;
-    case 23:
+    case DE_ROL_LE_MODE_ROLL_DIVE_AT_2:
         handle_roll_dive_state(reason, 2);
         return;
-    case 16:
+    case DE_ROL_LE_MODE_PHOTON_PADS_AT_0:
         state_photon_pads(reason, 0);
         return;
-    case 17:
+    case DE_ROL_LE_MODE_PHOTON_PADS_AT_2:
         state_photon_pads(reason, 2);
         return;
-    case 15:
+    case DE_ROL_LE_MODE_CEILING_PASS:
         handle_ceiling_pass_state(reason);
         return;
-    case 24:
-        state_launch_mines(reason, 24);
+    case DE_ROL_LE_MODE_LAUNCH_FLOOR_MINES:
+        state_launch_mines(reason, DE_ROL_LE_MODE_LAUNCH_FLOOR_MINES);
         return;
-    case 25:
-        state_launch_mines(reason, 25);
+    case DE_ROL_LE_MODE_LAUNCH_TARGET_MINES:
+        state_launch_mines(reason, DE_ROL_LE_MODE_LAUNCH_TARGET_MINES);
         return;
-    case 26:
+    case DE_ROL_LE_MODE_CEILING_ATTACK:
         state_ceiling_attack(reason);
         return;
-    case 27:
+    case DE_ROL_LE_MODE_LASER_ATTACK:
         handle_laser_attack_state(reason);
         return;
-    case 28:
+    case DE_ROL_LE_MODE_SURFACE:
         handle_surface_state(reason, 0);
         return;
-    case 29:
+    case DE_ROL_LE_MODE_SURFACE_SET_TUNNEL_FLAG:
         handle_surface_state(reason, 1);
         return;
-    case 30:
+    case DE_ROL_LE_MODE_DEEP_SINK:
         handle_deep_sink_state(reason);
         return;
-    case 31:
+    case DE_ROL_LE_MODE_DEATH:
         handle_death_state(reason);
         return;
-    case 32:
+    case DE_ROL_LE_MODE_DESPAWN:
         handle_despawn_state(reason);
     default:
         return;
@@ -1712,7 +1803,7 @@ void TBoss2DeRolLe::handle_opening_state(u32 reason) {
         requested_action = 1;
         return;
     case 2:
-        set_state_and_send(1);
+        set_state_and_send(DE_ROL_LE_MODE_INTRO_CAMERA);
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
@@ -1781,7 +1872,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
     case 2:
         if (state_step == 5) {
             position_index = 0;
-            set_state_and_send(2);
+            set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -1904,72 +1995,72 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
         switch (position_index) {
         case 0:
             b = debug_pad->pressed_buttons;
-            if (b & 0x10) {
-                set_state_and_send(3);
-            } else if (b & 0x40) {
-                set_state_and_send(4);
-            } else if (b & 0x20) {
-                set_state_and_send(5);
-            } else if (b & 0x400) {
-                set_state_and_send(18);
-            } else if (b & 4) {
-                set_state_and_send(16);
-            } else if (b & 2) {
+            if (b & BUTTON_UP) {
+                set_state_and_send(DE_ROL_LE_MODE_TRAVEL_0_TO_1);
+            } else if (b & BUTTON_LEFT) {
+                set_state_and_send(DE_ROL_LE_MODE_SIDE_JUMP_0_TO_2);
+            } else if (b & BUTTON_DOWN) {
+                set_state_and_send(DE_ROL_LE_MODE_TRAVEL_0_TO_3);
+            } else if (b & BUTTON_X) {
+                set_state_and_send(DE_ROL_LE_MODE_BITE_AT_0);
+            } else if (b & BUTTON_A) {
+                set_state_and_send(DE_ROL_LE_MODE_PHOTON_PADS_AT_0);
+            } else if (b & BUTTON_B) {
                 position.z = -210.0f;
-                set_state_and_send(1);
+                set_state_and_send(DE_ROL_LE_MODE_INTRO_CAMERA);
             }
             break;
         case 1:
             b = debug_pad->pressed_buttons;
-            if (b & 0x40) {
-                set_state_and_send(6);
-            } else if (b & 0x20) {
-            } else if (b & 0x80) {
-                set_state_and_send(8);
-            } else if (b & 0x400) {
-                set_state_and_send(24);
-            } else if (b & 4) {
-                set_state_and_send(25);
-            } else if (b & 2) {
-                set_state_and_send(30);
+            if (b & BUTTON_LEFT) {
+                set_state_and_send(DE_ROL_LE_MODE_TRAVEL_1_TO_2);
+            } else if (b & BUTTON_DOWN) {
+            } else if (b & BUTTON_RIGHT) {
+                set_state_and_send(DE_ROL_LE_MODE_TRAVEL_1_TO_0);
+            } else if (b & BUTTON_X) {
+                set_state_and_send(DE_ROL_LE_MODE_LAUNCH_FLOOR_MINES);
+            } else if (b & BUTTON_A) {
+                set_state_and_send(DE_ROL_LE_MODE_LAUNCH_TARGET_MINES);
+            } else if (b & BUTTON_B) {
+                set_state_and_send(DE_ROL_LE_MODE_DEEP_SINK);
             }
             break;
         case 2:
             b = debug_pad->pressed_buttons;
-            if (b & 0x20) {
-                set_state_and_send(9);
-            } else if (b & 0x80) {
-                set_state_and_send(10);
-            } else if (b & 0x10) {
-                set_state_and_send(11);
-            } else if (b & 0x400) {
-                set_state_and_send(19);
-            } else if (b & 4) {
-                set_state_and_send(17);
-            } else if (b & 2) {
-                set_state_and_send(30);
+            if (b & BUTTON_DOWN) {
+                set_state_and_send(DE_ROL_LE_MODE_TRAVEL_2_TO_3);
+            } else if (b & BUTTON_RIGHT) {
+                set_state_and_send(DE_ROL_LE_MODE_SIDE_JUMP_2_TO_0);
+            } else if (b & BUTTON_UP) {
+                set_state_and_send(DE_ROL_LE_MODE_TRAVEL_2_TO_1);
+            } else if (b & BUTTON_X) {
+                set_state_and_send(DE_ROL_LE_MODE_BITE_AT_2);
+            } else if (b & BUTTON_A) {
+                set_state_and_send(DE_ROL_LE_MODE_PHOTON_PADS_AT_2);
+            } else if (b & BUTTON_B) {
+                set_state_and_send(DE_ROL_LE_MODE_DEEP_SINK);
             }
             break;
         case 3:
             b = debug_pad->pressed_buttons;
-            if (b & 0x80) {
-                set_state_and_send(12);
-            } else if (b & 0x10) {
-                set_state_and_send(13);
-            } else if (b & 0x40) {
-                set_state_and_send(14);
-            } else if (b & 0x400) {
-                set_state_and_send(15);
-            } else if (b & 4) {
-                set_state_and_send(26);
-            } else if (b & 0x200) {
+            if (b & BUTTON_RIGHT) {
+                set_state_and_send(DE_ROL_LE_MODE_TRAVEL_3_TO_0);
+            } else if (b & BUTTON_UP) {
+                set_state_and_send(DE_ROL_LE_MODE_FORWARD_JUMP);
+            } else if (b & BUTTON_LEFT) {
+                set_state_and_send(DE_ROL_LE_MODE_TRAVEL_3_TO_2);
+            } else if (b & BUTTON_X) {
+                set_state_and_send(DE_ROL_LE_MODE_CEILING_PASS);
+            } else if (b & BUTTON_A) {
+                set_state_and_send(DE_ROL_LE_MODE_CEILING_ATTACK);
+            } else if (b & BUTTON_Y) {
                 if (TObjBoss2Tunnel::is_active()) {
                     TObjBoss2Tunnel::request_fog_restore();
                 } else {
                     TObjBoss2Tunnel::request_fog_on();
                 }
-            } else if (b & 2) {
-                set_state_and_send(31);
+            } else if (b & BUTTON_B) {
+                set_state_and_send(DE_ROL_LE_MODE_DEATH);
             }
             break;
         }
@@ -2089,7 +2180,7 @@ void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
         break;
     case 2:
         if (state_step == 1) {
-            set_state_and_send(2);
+            set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -2160,7 +2251,7 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
         break;
     case 2:
         if (state_step == 2) {
-            set_state_and_send(2);
+            set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -2295,7 +2386,7 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
                 break;
             case 6:
                 update_angle();
-                if (motion_z.advance() == 3) {
+                if (motion_z.advance() == MOTION_PROFILE_ARRIVED) {
                     state_step = 2;
                 }
                 position.z = state_floats[3] - motion_z.travelled;
@@ -2341,7 +2432,7 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
         break;
     case 2:
         if (state_step == 3) {
-            set_state_and_send(2);
+            set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -2461,7 +2552,7 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
                     } else {
                         position.z += state_floats[2];
                     }
-                } else if (motion_z.advance() == 3) {
+                } else if (motion_z.advance() == MOTION_PROFILE_ARRIVED) {
                     state_step = 3;
                 } else {
                     position.z = state_floats[2] - motion_z.travelled;
@@ -2508,15 +2599,15 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
         u32 buttons = debug_pad->pressed_buttons;
         if (buttons & BUTTON_X) {
             if (position_index == 0) {
-                set_state_and_send(20);
+                set_state_and_send(DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_0);
             } else {
-                set_state_and_send(21);
+                set_state_and_send(DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_2);
             }
         } else if (buttons & BUTTON_A) {
             if (position_index == 0) {
-                set_state_and_send(22);
+                set_state_and_send(DE_ROL_LE_MODE_ROLL_DIVE_AT_0);
             } else {
-                set_state_and_send(23);
+                set_state_and_send(DE_ROL_LE_MODE_ROLL_DIVE_AT_2);
             }
         }
         break;
@@ -2721,9 +2812,9 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
     case 2:
         if (state_step == 3) {
             if (position_index == 0) {
-                set_state_and_send(22);
+                set_state_and_send(DE_ROL_LE_MODE_ROLL_DIVE_AT_0);
             } else {
-                set_state_and_send(23);
+                set_state_and_send(DE_ROL_LE_MODE_ROLL_DIVE_AT_2);
             }
         }
         break;
@@ -2817,7 +2908,7 @@ void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
         break;
     case 2:
         if (state_step == 2) {
-            set_state_and_send(2);
+            set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -2893,7 +2984,7 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
         return;
     case 2:
         if (state_step == 6) {
-            set_state_and_send(2);
+            set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
         return;
     case ENEMY_STATE_AI_DECIDE:
@@ -3009,7 +3100,7 @@ void TBoss2DeRolLe::state_photon_pads(u32 reason, s32 position) {
         return;
     case 2:
         if (test_motion_held()) {
-            set_state_and_send(2);
+            set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
             return;
         }
         break;
@@ -3060,7 +3151,7 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
         break;
     case 2:
         if (test_motion_held()) {
-            set_state_and_send(2);
+            set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -3072,7 +3163,7 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
         advance_animation();
         if (is_passing_frame(18.0f)) {
             pos = &node_positions[18];
-            if (state == 24) {
+            if (state == DE_ROL_LE_MODE_LAUNCH_FLOOR_MINES) {
                 for (i = 0; i < ARRAY_COUNT(mines); i++) {
                     mines[i]->set_launch_position_velocity(pos, &TBoss2DeRolLe::mine_ground_targets[i]);
                 }
@@ -3084,8 +3175,8 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
             play_sound(0x4003A303, &sound_origins[1]);
         }
         break;
-    case 6:
-        if (state == 25) {
+    case ENEMY_STATE_SEND_REQUEST:
+        if (state == DE_ROL_LE_MODE_LAUNCH_TARGET_MINES) {
             pick_random_target();
         }
         break;
@@ -3109,7 +3200,7 @@ void TBoss2DeRolLe::state_ceiling_attack(u32 reason) {
         return;
     case 2:
         if (requested_action == 15) {
-            set_state_and_send(27);
+            set_state_and_send(DE_ROL_LE_MODE_LASER_ATTACK);
         }
         return;
     case ENEMY_STATE_AI_DECIDE:
@@ -3166,9 +3257,9 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
     case 2:
         if (state_step == 4) {
             if (laser_shot_count >= 4) {
-                set_state_and_send(28);
+                set_state_and_send(DE_ROL_LE_MODE_SURFACE);
             } else {
-                set_state_and_send(27);
+                set_state_and_send(DE_ROL_LE_MODE_LASER_ATTACK);
             }
         }
         break;
@@ -3373,7 +3464,7 @@ void TBoss2DeRolLe::handle_surface_state(u32 reason, s32 set_tunnel_flag) {
         break;
     case 2:
         if (requested_action == 1) {
-            set_state_and_send(2);
+            set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -3403,7 +3494,7 @@ void TBoss2DeRolLe::handle_deep_sink_state(u32 reason) {
         break;
     case ENEMY_STATE_OWNER_UPDATE:
         if (height_offset < -200.0f) {
-            set_state_and_send(31);
+            set_state_and_send(DE_ROL_LE_MODE_DEATH);
             return;
         }
         break;
@@ -3463,12 +3554,12 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         if (debug_pad->pressed_buttons & BUTTON_X) {
             actorFlags &= ~ACTOR_FLAG_DEAD;
             clear_all_intangible();
-            set_state_and_send(2);
+            set_state_and_send(DE_ROL_LE_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
         if (state_step == 3) {
-            set_state_and_send(32);
+            set_state_and_send(DE_ROL_LE_MODE_DESPAWN);
         }
         break;
     case ENEMY_STATE_UPDATE:

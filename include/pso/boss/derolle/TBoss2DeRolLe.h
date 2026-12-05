@@ -57,6 +57,59 @@ struct TBoss2DeRolLeParams {
     s32 volley_hold_time; // start_attack_at_target's hold_time in v2 mode (else 120)
 };
 
+// The mode numbers, named after their handlers in dispatch_action. The numbers in the names are position_index values
+// (position_point_table); the 6x13/6x14 packets carry the mode as their state.
+enum TBoss2DeRolLe_mode {
+    DE_ROL_LE_MODE_OPENING = 0,
+    DE_ROL_LE_MODE_INTRO_CAMERA = 1,
+    DE_ROL_LE_MODE_DEBUG_PAD_INPUT = 2,
+    DE_ROL_LE_MODE_TRAVEL_0_TO_1 = 3,
+    DE_ROL_LE_MODE_SIDE_JUMP_0_TO_2 = 4,
+    DE_ROL_LE_MODE_TRAVEL_0_TO_3 = 5,
+    DE_ROL_LE_MODE_TRAVEL_1_TO_2 = 6,
+    DE_ROL_LE_MODE_TRAVEL_1_TO_0 = 8,
+    DE_ROL_LE_MODE_TRAVEL_2_TO_3 = 9,
+    DE_ROL_LE_MODE_SIDE_JUMP_2_TO_0 = 10,
+    DE_ROL_LE_MODE_TRAVEL_2_TO_1 = 11,
+    DE_ROL_LE_MODE_TRAVEL_3_TO_0 = 12,
+    DE_ROL_LE_MODE_FORWARD_JUMP = 13,
+    DE_ROL_LE_MODE_TRAVEL_3_TO_2 = 14,
+    DE_ROL_LE_MODE_CEILING_PASS = 15,
+    DE_ROL_LE_MODE_PHOTON_PADS_AT_0 = 16,
+    DE_ROL_LE_MODE_PHOTON_PADS_AT_2 = 17,
+    DE_ROL_LE_MODE_BITE_AT_0 = 18,
+    DE_ROL_LE_MODE_BITE_AT_2 = 19,
+    DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_0 = 20,
+    DE_ROL_LE_MODE_TENTACLE_VOLLEY_AT_2 = 21,
+    DE_ROL_LE_MODE_ROLL_DIVE_AT_0 = 22,
+    DE_ROL_LE_MODE_ROLL_DIVE_AT_2 = 23,
+    DE_ROL_LE_MODE_LAUNCH_FLOOR_MINES = 24,
+    DE_ROL_LE_MODE_LAUNCH_TARGET_MINES = 25,
+    DE_ROL_LE_MODE_CEILING_ATTACK = 26,
+    DE_ROL_LE_MODE_LASER_ATTACK = 27,
+    DE_ROL_LE_MODE_SURFACE = 28,
+    DE_ROL_LE_MODE_SURFACE_SET_TUNNEL_FLAG = 29,
+    DE_ROL_LE_MODE_DEEP_SINK = 30,
+    DE_ROL_LE_MODE_DEATH = 31,
+    DE_ROL_LE_MODE_DESPAWN = 32,
+};
+
+// Entries of the action sequence tables that advance_action_sequence turns into a mode: by a random pick, or by the
+// side (position 0 or 2) the boss is at.
+enum TBoss2DeRolLe_sequence_step {
+    DE_ROL_LE_STEP_TRAVEL_1_TO_SIDE = 33,
+    DE_ROL_LE_STEP_TRAVEL_SIDE_TO_3 = 34,
+    DE_ROL_LE_STEP_TRAVEL_3_TO_SIDE = 35,
+    DE_ROL_LE_STEP_TRAVEL_SIDE_TO_1 = 36,
+    DE_ROL_LE_STEP_LAUNCH_MINES = 37,
+    DE_ROL_LE_STEP_SIDE_JUMP = 39,
+    DE_ROL_LE_STEP_PHOTON_PADS = 40,
+    DE_ROL_LE_STEP_BITE = 41,
+    DE_ROL_LE_STEP_TENTACLE_VOLLEY = 42,
+    DE_ROL_LE_STEP_ROLL_DIVE = 43,
+    DE_ROL_LE_STEP_RESTART = 44,
+};
+
 struct TBoss2DeRolLe : public TObjEneDD_ST {
     TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss2DeRolLe();

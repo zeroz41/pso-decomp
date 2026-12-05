@@ -75,9 +75,9 @@ TBoss2Tentacle::TBoss2Tentacle(TObject *parent, const f32 (*joint)[4], s32 index
     m_name = TBoss2Tentacle::name;
     this->joint = joint;
     this->index = index;
-    state = 0;
-    next_state = 0;
-    attack_phase = 0;
+    state = DE_ROL_LE_TENTACLE_STATE_SWAY;
+    next_state = DE_ROL_LE_TENTACLE_STATE_SWAY;
+    attack_phase = DE_ROL_LE_TENTACLE_ATTACK_SHRINK;
     for (i = 0; i < ARRAY_COUNT(segment_pos); i++) {
         VecCopy(&segment_pos[i], &TBoss2Tentacle::segment_points[i]);
         segment_ang[i] = TBoss2Tentacle::segment_point_defaults[i];
@@ -130,27 +130,27 @@ void TBoss2Tentacle::reset_segment_points() {
 }
 
 void TBoss2Tentacle::request_sway() {
-    next_state = 0;
+    next_state = DE_ROL_LE_TENTACLE_STATE_SWAY;
 }
 
 void TBoss2Tentacle::request_raise() {
-    next_state = 1;
+    next_state = DE_ROL_LE_TENTACLE_STATE_RAISE;
 }
 
 void TBoss2Tentacle::request_turn_to_rest() {
-    next_state = 4;
+    next_state = DE_ROL_LE_TENTACLE_STATE_TURN_TO_REST;
 }
 
 void TBoss2Tentacle::request_aim() {
-    next_state = 2;
+    next_state = DE_ROL_LE_TENTACLE_STATE_AIM;
 }
 
 void TBoss2Tentacle::request_strike() {
-    next_state = 3;
+    next_state = DE_ROL_LE_TENTACLE_STATE_STRIKE;
 }
 
 void TBoss2Tentacle::request_drop_back() {
-    next_state = 5;
+    next_state = DE_ROL_LE_TENTACLE_STATE_DROP_BACK;
 }
 
 void TBoss2Tentacle::enter_sway() {
@@ -171,13 +171,13 @@ void TBoss2Tentacle::enter_turn_to_rest() {
 void TBoss2Tentacle::init_motion_from_table() {
     yaw = boss2_tentacle_rest_angles[index];
     pitch = ANGLE_DEGREES(90);
-    attack_phase = 0;
+    attack_phase = DE_ROL_LE_TENTACLE_ATTACK_SHRINK;
 }
 
 void TBoss2Tentacle::reset() {
     yaw = 0;
     pitch = 0;
-    attack_phase = 0;
+    attack_phase = DE_ROL_LE_TENTACLE_ATTACK_SHRINK;
     reset_segment_points();
     reach = 20.0f;
     timer = 0;
@@ -193,7 +193,7 @@ void TBoss2Tentacle::enter_drop_back() {
 // The boss polls this through a declaration returning s32 (it tests the whole register), so it stays a
 // free function under its own name.
 s32 TBoss2Tentacle::is_turning_to_rest() {
-    return state == 4;
+    return state == DE_ROL_LE_TENTACLE_STATE_TURN_TO_REST;
 }
 
 void TBoss2Tentacle::advance_motion_position() {
@@ -270,29 +270,29 @@ void TBoss2Tentacle::run_task_stub() {}
 void TBoss2Tentacle::run_task() {
     if (next_state != state) {
         switch (next_state) {
-        case 0:
+        case DE_ROL_LE_TENTACLE_STATE_SWAY:
             enter_sway();
             break;
-        case 1:
+        case DE_ROL_LE_TENTACLE_STATE_RAISE:
             enter_raise();
             break;
-        case 4:
+        case DE_ROL_LE_TENTACLE_STATE_TURN_TO_REST:
             enter_turn_to_rest();
             break;
-        case 2:
+        case DE_ROL_LE_TENTACLE_STATE_AIM:
             init_motion_from_table();
             break;
-        case 3:
+        case DE_ROL_LE_TENTACLE_STATE_STRIKE:
             reset();
             break;
-        case 5:
+        case DE_ROL_LE_TENTACLE_STATE_DROP_BACK:
             enter_drop_back();
             break;
         }
         state = next_state;
     }
     switch (state) {
-    case 0:
+    case DE_ROL_LE_TENTACLE_STATE_SWAY:
         advance_motion_position();
         sway_phase += sway_speed;
         yaw = 1365.0f * (1.0f + sin_table_lookup(sway_phase));
@@ -300,17 +300,17 @@ void TBoss2Tentacle::run_task() {
             yaw = -yaw;
         }
         break;
-    case 1:
+    case DE_ROL_LE_TENTACLE_STATE_RAISE:
         advance_motion_position();
         pitch = approach_angle_limited(pitch, ANGLE_DEGREES(90), 0x280);
         break;
-    case 2:
+    case DE_ROL_LE_TENTACLE_STATE_AIM:
         yaw = approach_angle_limited(yaw, 0, 0x80);
         if (yaw == 0) {
             request_strike();
         }
         break;
-    case 3: {
+    case DE_ROL_LE_TENTACLE_STATE_STRIKE: {
         Vec pos;
         Vec v;
         f32 len;
@@ -326,13 +326,13 @@ void TBoss2Tentacle::run_task() {
         yaw = (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z)) + ANGLE_DEGREES(180);
         VecCopy(&pos, &target);
         switch (attack_phase) {
-        case 0: {
+        case DE_ROL_LE_TENTACLE_ATTACK_SHRINK: {
             s32 i;
             segment_scale -= 0.1f;
             if (segment_scale <= 0.1f) {
                 segment_scale = 0.1f;
                 timer = 0;
-                attack_phase = 1;
+                attack_phase = DE_ROL_LE_TENTACLE_ATTACK_REACH_OUT;
             }
             for (i = 2; i < 12; i++) {
                 segment_pos[i].x = segment_scale * TBoss2Tentacle::segment_points[i].x;
@@ -340,13 +340,13 @@ void TBoss2Tentacle::run_task() {
             segment_ang[2] = ANGLE_DEGREES(90);
             break;
         }
-        case 1:
+        case DE_ROL_LE_TENTACLE_ATTACK_REACH_OUT:
             reach += 8.0f;
             if (reach > len) {
                 TBoss2DeRolLe *boss;
                 reach = len;
                 timer = 0;
-                attack_phase = 2;
+                attack_phase = DE_ROL_LE_TENTACLE_ATTACK_HOLD;
                 boss = TBoss2DeRolLe::get_instance();
                 if (boss != NULL) {
                     boss->emit_effect_and_step(&pos);
@@ -361,20 +361,20 @@ void TBoss2Tentacle::run_task() {
             pitch = approach_angle_limited(pitch, boss2_tentacle_angle_limit_table[index], 0x100);
             shape_strike_arc(len);
             break;
-        case 2:
+        case DE_ROL_LE_TENTACLE_ATTACK_HOLD:
             timer++;
             if (timer > hold_time) {
                 timer = 0;
                 segment_scale = 1.0f;
-                attack_phase = 3;
+                attack_phase = DE_ROL_LE_TENTACLE_ATTACK_PULL_BACK;
             }
             run_task_stub();
             break;
-        case 3:
+        case DE_ROL_LE_TENTACLE_ATTACK_PULL_BACK:
             reach -= 8.0f;
             if (reach < 20.0f) {
                 reach = 20.0f;
-                attack_phase = 2;
+                attack_phase = DE_ROL_LE_TENTACLE_ATTACK_HOLD;
                 request_turn_to_rest();
             }
             if (reach >= 0.4f * len) {
@@ -388,11 +388,11 @@ void TBoss2Tentacle::run_task() {
         }
         break;
     }
-    case 4:
+    case DE_ROL_LE_TENTACLE_STATE_TURN_TO_REST:
         advance_motion_position();
         yaw = approach_angle_limited(yaw, boss2_tentacle_rest_angles[index], 0x80);
         break;
-    case 5:
+    case DE_ROL_LE_TENTACLE_STATE_DROP_BACK:
         advance_motion_position();
         pitch = approach_angle_limited(pitch, 0, 0x280);
         if (pitch == 0) {
@@ -410,26 +410,26 @@ void TBoss2Tentacle::render() {
     set_texture_list(boss2_tentacle_texlist);
     push_matrix();
     switch (state) {
-    case 0:
+    case DE_ROL_LE_TENTACLE_STATE_SWAY:
         ::concat_matrix(NULL, joint);
         rotate_matrix_y(0, yaw);
         draw_model_motion(boss2_tentacle_model, TBoss2Tentacle::motion_data, frame);
         break;
-    case 1:
-    case 4:
-    case 5:
+    case DE_ROL_LE_TENTACLE_STATE_RAISE:
+    case DE_ROL_LE_TENTACLE_STATE_TURN_TO_REST:
+    case DE_ROL_LE_TENTACLE_STATE_DROP_BACK:
         ::concat_matrix(NULL, joint);
         rotate_matrix_x(0, pitch);
         rotate_matrix_y(0, yaw);
         draw_model_motion(boss2_tentacle_model, TBoss2Tentacle::motion_data, frame);
         break;
-    case 2:
+    case DE_ROL_LE_TENTACLE_STATE_AIM:
         ::concat_matrix(NULL, joint);
         rotate_matrix_x(0, pitch);
         rotate_matrix_y(0, yaw);
         draw_chunk_object(boss2_tentacle_model);
         break;
-    case 3:
+    case DE_ROL_LE_TENTACLE_STATE_STRIKE:
         post_translate_matrix(&position.x);
         scale_matrix(0, 2.0f, 2.0f, 2.0f);
         rotate_matrix_y(0, yaw);

@@ -990,7 +990,8 @@ s32 TBoss7DeRolLeC::is_all_parts_done() {
     motion_z.advance();
     motion_x.advance();
     motion_y.advance();
-    if (motion_x.state == 3 && motion_y.state == 3 && motion_z.state == 3) {
+    if (motion_x.state == MOTION_PROFILE_ARRIVED && motion_y.state == MOTION_PROFILE_ARRIVED &&
+        motion_z.state == MOTION_PROFILE_ARRIVED) {
         return 1;
     }
     return 0;
@@ -1002,7 +1003,7 @@ s32 TBoss7DeRolLeC::is_all_parts_done() {
 u32 TBoss7DeRolLeC::update_anim_state() {
     u8 done;
     motion_z.advance();
-    if (motion_y.advance() == 3) {
+    if (motion_y.advance() == MOTION_PROFILE_ARRIVED) {
         motion_y_done = 1;
     }
     switch (travel_step_zx) {
@@ -1012,7 +1013,7 @@ u32 TBoss7DeRolLeC::update_anim_state() {
         }
         break;
     case 1:
-        if (motion_x.advance() == 3) {
+        if (motion_x.advance() == MOTION_PROFILE_ARRIVED) {
             travel_step_zx = 2;
         }
         break;
@@ -1036,7 +1037,7 @@ u32 TBoss7DeRolLeC::update_anim_state() {
 u32 TBoss7DeRolLeC::update_phase_settling() {
     u8 done;
     motion_x.advance();
-    if (motion_y.advance() == 3) {
+    if (motion_y.advance() == MOTION_PROFILE_ARRIVED) {
         motion_y_done = 1;
     }
     switch (travel_step_xz) {
@@ -1050,7 +1051,7 @@ u32 TBoss7DeRolLeC::update_phase_settling() {
         travel_step_xz = 3;
         break;
     case 3:
-        if (motion_z.advance() == 3) {
+        if (motion_z.advance() == MOTION_PROFILE_ARRIVED) {
             travel_step_xz = 4;
         }
         if (motion_z.travelled > 200.0f) {
@@ -1073,7 +1074,7 @@ u32 TBoss7DeRolLeC::update_phase_settling() {
 u32 TBoss7DeRolLeC::update_tail_anim_state() {
     u8 done;
     motion_z.advance();
-    if (motion_y.advance() == 3) {
+    if (motion_y.advance() == MOTION_PROFILE_ARRIVED) {
         motion_y_done = 1;
     }
     switch (travel_step_zx) {
@@ -1084,7 +1085,7 @@ u32 TBoss7DeRolLeC::update_tail_anim_state() {
         }
         break;
     case 1:
-        if (motion_x.advance() == 3) {
+        if (motion_x.advance() == MOTION_PROFILE_ARRIVED) {
             travel_step_zx = 2;
         }
         break;
@@ -1106,7 +1107,7 @@ u32 TBoss7DeRolLeC::update_phase_rising() {
     f32 speed;
     u8 done;
     motion_x.advance();
-    if (motion_y.advance() == 3) {
+    if (motion_y.advance() == MOTION_PROFILE_ARRIVED) {
         motion_y_done = 1;
     }
     switch (travel_step_xz) {
@@ -1124,7 +1125,7 @@ u32 TBoss7DeRolLeC::update_phase_rising() {
         }
         break;
     case 3:
-        if (motion_z.advance() == 3) {
+        if (motion_z.advance() == MOTION_PROFILE_ARRIVED) {
             travel_step_xz = 4;
         }
         break;
@@ -2280,7 +2281,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                 break;
             case 6:
                 update_wobble_angle();
-                if (motion_z.advance() == 3) {
+                if (motion_z.advance() == MOTION_PROFILE_ARRIVED) {
                     state_step = 2;
                 }
                 position.z = state_floats[3] - motion_z.travelled;
@@ -2449,7 +2450,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
                     } else {
                         position.z += state_floats[2];
                     }
-                } else if (motion_z.advance() == 3) {
+                } else if (motion_z.advance() == MOTION_PROFILE_ARRIVED) {
                     state_step = 3;
                 } else {
                     position.z = state_floats[2] - motion_z.travelled;

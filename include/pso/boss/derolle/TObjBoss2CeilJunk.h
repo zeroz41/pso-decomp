@@ -7,6 +7,14 @@
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjMotion.h"
 
+// TObjBoss2CeilJunk::state.
+enum TObjBoss2CeilJunk_state {
+    DE_ROL_LE_CEIL_JUNK_FALLING_INTO_WATER = 0,
+    DE_ROL_LE_CEIL_JUNK_SINKING = 1,
+    DE_ROL_LE_CEIL_JUNK_FALLING_ONTO_GROUND = 2,
+    DE_ROL_LE_CEIL_JUNK_BOUNCING_AWAY = 3,
+};
+
 // A piece of the ceiling that drops during the De Rol Le fight: it falls onto the ground
 // spawn_effect finds under it (hitting players on the way) and bounces and fades, or into
 // the water when there is none.
