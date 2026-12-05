@@ -16,6 +16,7 @@
 #include "pso/ui/city/TShopItemListWindow.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/item/ItemType.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -160,18 +161,18 @@ void generate_shop_weapon_stock(s32 tbl) {
             item.init();
             if (id == 0x39) {
                 if (shop_section_id_weapon_table_a[shop_section_id].group != (-1)) {
-                    item.data1.data_u8[0] = 0;
+                    item.data1.data_u8[0] = ITEM_TYPE_WEAPON;
                     item.data1.data_u8[1] = shop_section_id_weapon_table_a[shop_section_id].group;
                     item.data1.data_u8[2] = shop_section_id_weapon_table_a[shop_section_id].subtype;
                 }
             } else if (id == 0x3A) {
                 if (shop_section_id_weapon_table_b[shop_section_id].group != (-1)) {
-                    item.data1.data_u8[0] = 0;
+                    item.data1.data_u8[0] = ITEM_TYPE_WEAPON;
                     item.data1.data_u8[1] = shop_section_id_weapon_table_b[shop_section_id].group;
                     item.data1.data_u8[2] = shop_section_id_weapon_table_b[shop_section_id].subtype;
                 }
             } else {
-                item.data1.data_u8[0] = 0;
+                item.data1.data_u8[0] = ITEM_TYPE_WEAPON;
                 item.data1.data_u8[1] = shop_weapon_group_subtype_table[id].group;
                 item.data1.data_u8[2] = shop_weapon_group_subtype_table[id].subtype;
             }

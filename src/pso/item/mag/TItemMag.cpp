@@ -43,6 +43,7 @@
 #include "pso/ui/font/TFontSmallLobby.h"
 #include "pso/object/base/TObjBase.h"
 #include "ArrayCount.h"
+#include "pso/item/ItemType.h"
 
 const char *item_mag_class_name = "TItemMag";
 
@@ -56,7 +57,9 @@ static const s32 evolution_levels[3] = { 10, 35, 50 };
 // The rare forms evolve_rare_form picks: by the owner's class (6 apart)
 // and section id (2 apart), the second of each pair for a female owner.
 static const u8 rare_forms[18] = {
-    0x39, 0x3B, 0x3A, 0x3B, 0x3A, 0x3B, 0x3D, 0x3C, 0x3D, 0x3C, 0x3D, 0x3E, 0x41, 0x3F, 0x41, 0x40, 0x41, 0x40,
+    MAG_ID_DEVA,   MAG_ID_SAVITRI, MAG_ID_RATI,   MAG_ID_SAVITRI, MAG_ID_RATI,   MAG_ID_SAVITRI,
+    MAG_ID_PUSHAN, MAG_ID_RUKMIN,  MAG_ID_PUSHAN, MAG_ID_RUKMIN,  MAG_ID_PUSHAN, MAG_ID_DIWARI,
+    MAG_ID_NIDRA,  MAG_ID_SATO,    MAG_ID_NIDRA,  MAG_ID_BHIMA,   MAG_ID_NIDRA,  MAG_ID_BHIMA,
 };
 
 s32 MagNodeOscillationState::is_disabled() {
@@ -554,8 +557,8 @@ TItemMag::~TItemMag() {}
 
 void TItemMag::request_equipped_model() {
     u8 group = get_item_group();
-    if (group >= 0x42) {
-        group = 0x42;
+    if (group >= MAG_ID_COUNT) {
+        group = MAG_ID_COUNT;
     }
     request_model_load(group);
 }
@@ -967,7 +970,7 @@ s32 TItemMag::feed(TItemData *food) {
     change.dex = 0;
     change.pow = 0;
     change.def = 0;
-    if (food->data1.data_u8[0] == 3) {
+    if (food->data1.data_u8[0] == ITEM_TYPE_TOOL) {
         record = (s32 *)lookup_item_pmt_record(food->data1.data_u8);
         if (record != NULL) {
             table = get_mag_feed_result(feed_table, *record);
@@ -1162,15 +1165,15 @@ void TItemMag::evolve_first_form() {
     player = owner;
     if (player != NULL) {
         if (check_class_equip_permission(player, 0xF9)) {
-            evolve_into(1);
+            evolve_into(MAG_ID_VARUNA);
             return;
         }
         if (check_class_equip_permission(owner, 0xFA)) {
-            evolve_into(0xD);
+            evolve_into(MAG_ID_KALKI);
             return;
         }
         if (check_class_equip_permission(owner, 0xFC)) {
-            evolve_into(0x19);
+            evolve_into(MAG_ID_VRITRA);
         }
     }
 }
@@ -1182,44 +1185,44 @@ void TItemMag::evolve_second_form() {
     dominant = get_dominant_stats();
     group = get_item_group();
     switch (group) {
-    case 1:
+    case MAG_ID_VARUNA:
         if (dominant & 0x108) {
-            evolve_into(0xE);
+            evolve_into(MAG_ID_RUDRA);
             return;
         }
         if (dominant & 0x10) {
-            evolve_into(0xF);
+            evolve_into(MAG_ID_MARUTAH);
             return;
         }
         if (dominant & 0x20) {
-            evolve_into(4);
+            evolve_into(MAG_ID_VAYU);
         }
         break;
-    case 0xD:
+    case MAG_ID_KALKI:
         if (dominant & 0x110) {
-            evolve_into(2);
+            evolve_into(MAG_ID_MITRA);
             return;
         }
         if (dominant & 8) {
-            evolve_into(3);
+            evolve_into(MAG_ID_SURYA);
             return;
         }
         if (dominant & 0x20) {
-            evolve_into(0xB);
+            evolve_into(MAG_ID_TAPAS);
             return;
         }
         break;
-    case 0x19:
+    case MAG_ID_VRITRA:
         if (dominant & 0x120) {
-            evolve_into(0x1A);
+            evolve_into(MAG_ID_NAMUCI);
             return;
         }
         if (dominant & 8) {
-            evolve_into(0x1B);
+            evolve_into(MAG_ID_SUMBA);
             return;
         }
         if (dominant & 0x10) {
-            evolve_into(0x14);
+            evolve_into(MAG_ID_ASHVINAU);
         }
         break;
     }
@@ -1246,157 +1249,157 @@ void TItemMag::evolve_third_form() {
             if (dominant & 0x108) {
                 if (!(section_id & 1)) {
                     if (mind <= dex) {
-                        evolve_into(5);
+                        evolve_into(MAG_ID_VARAHA);
                         return;
                     }
-                    evolve_into(0xC);
+                    evolve_into(MAG_ID_BHIRAVA);
                     return;
                 }
                 if (mind <= dex) {
-                    evolve_into(6);
+                    evolve_into(MAG_ID_KAMA);
                     return;
                 }
-                evolve_into(8);
+                evolve_into(MAG_ID_APSARAS);
                 return;
             }
             if (dominant & 0x10) {
                 if (!(section_id & 1)) {
                     if (pow <= mind) {
-                        evolve_into(0x13);
+                        evolve_into(MAG_ID_NANDIN);
                         return;
                     }
-                    evolve_into(0x17);
+                    evolve_into(MAG_ID_ILA);
                     return;
                 }
                 if (pow <= mind) {
-                    evolve_into(0x10);
+                    evolve_into(MAG_ID_YAKSA);
                     return;
                 }
-                evolve_into(0x12);
+                evolve_into(MAG_ID_GARUDA);
                 return;
             }
             if (dominant & 0x20) {
                 if (!(section_id & 1)) {
                     if (dex <= pow) {
-                        evolve_into(0x1E);
+                        evolve_into(MAG_ID_KABANDA);
                         return;
                     }
-                    evolve_into(7);
+                    evolve_into(MAG_ID_USHASU);
                     return;
                 }
                 if (dex <= pow) {
-                    evolve_into(0x24);
+                    evolve_into(MAG_ID_BANA);
                     return;
                 }
-                evolve_into(0x16);
+                evolve_into(MAG_ID_SOMA);
             }
         } else if (check_class_equip_permission(owner, 0xFA)) {
             if (dominant & 0x110) {
                 if (!(section_id & 1)) {
                     if (pow <= mind) {
-                        evolve_into(6);
+                        evolve_into(MAG_ID_KAMA);
                         return;
                     }
-                    evolve_into(0xC);
+                    evolve_into(MAG_ID_BHIRAVA);
                     return;
                 }
                 if (pow <= mind) {
-                    evolve_into(5);
+                    evolve_into(MAG_ID_VARAHA);
                     return;
                 }
-                evolve_into(0xA);
+                evolve_into(MAG_ID_KAITABHA);
                 return;
             }
             if (dominant & 8) {
                 if (!(section_id & 1)) {
                     if (mind <= dex) {
-                        evolve_into(6);
+                        evolve_into(MAG_ID_KAMA);
                         return;
                     }
-                    evolve_into(0xC);
+                    evolve_into(MAG_ID_BHIRAVA);
                     return;
                 }
                 if (mind <= dex) {
-                    evolve_into(0x26);
+                    evolve_into(MAG_ID_MADHU);
                     return;
                 }
-                evolve_into(0xA);
+                evolve_into(MAG_ID_KAITABHA);
                 return;
             }
             if (dominant & 0x20) {
                 if (!(section_id & 1)) {
                     if (dex <= pow) {
-                        evolve_into(5);
+                        evolve_into(MAG_ID_VARAHA);
                         return;
                     }
-                    evolve_into(8);
+                    evolve_into(MAG_ID_APSARAS);
                     return;
                 }
                 if (dex <= pow) {
-                    evolve_into(0x1E);
+                    evolve_into(MAG_ID_KABANDA);
                     return;
                 }
-                evolve_into(0x18);
+                evolve_into(MAG_ID_DURGA);
             }
         } else if (check_class_equip_permission(owner, 0xFC)) {
             if (dominant & 0x120) {
                 if (def <= 44) {
                     if (!(section_id & 1)) {
                         if (dex <= pow) {
-                            evolve_into(0x1C);
+                            evolve_into(MAG_ID_NAGA);
                             return;
                         }
-                        evolve_into(0x1E);
+                        evolve_into(MAG_ID_KABANDA);
                         return;
                     }
                     if (dex <= pow) {
-                        evolve_into(9);
+                        evolve_into(MAG_ID_KUMARA);
                         return;
                     }
-                    evolve_into(0x17);
+                    evolve_into(MAG_ID_ILA);
                     return;
                 }
-                evolve_into(0x24);
+                evolve_into(MAG_ID_BANA);
                 return;
             }
             if (dominant & 8) {
                 if (def <= 44) {
                     if (!(section_id & 1)) {
                         if (mind <= dex) {
-                            evolve_into(0x25);
+                            evolve_into(MAG_ID_NARAKA);
                             return;
                         }
-                        evolve_into(0x1F);
+                        evolve_into(MAG_ID_RAVANA);
                         return;
                     }
                     if (mind <= dex) {
-                        evolve_into(0x20);
+                        evolve_into(MAG_ID_MARICA);
                         return;
                     }
-                    evolve_into(0x1C);
+                    evolve_into(MAG_ID_NAGA);
                     return;
                 }
-                evolve_into(0x23);
+                evolve_into(MAG_ID_ANDHAKA);
                 return;
             }
             if (dominant & 0x10) {
                 if (def <= 44) {
                     if (!(section_id & 1)) {
                         if (pow <= mind) {
-                            evolve_into(0x11);
+                            evolve_into(MAG_ID_SITA);
                             return;
                         }
-                        evolve_into(0x15);
+                        evolve_into(MAG_ID_RIBHAVA);
                         return;
                     }
                     if (pow <= mind) {
-                        evolve_into(0xC);
+                        evolve_into(MAG_ID_BHIRAVA);
                         return;
                     }
-                    evolve_into(0x12);
+                    evolve_into(MAG_ID_GARUDA);
                     return;
                 }
-                evolve_into(0x24);
+                evolve_into(MAG_ID_BANA);
             }
         }
     }
@@ -1545,10 +1548,10 @@ s32 TItemMag::get_evolution_stage() {
 
     group = get_item_group();
     model = group;
-    if (group >= 0x42) {
-        model = 0x42;
+    if (group >= MAG_ID_COUNT) {
+        model = MAG_ID_COUNT;
     }
-    if (model <= 0x42) {
+    if (model <= MAG_ID_COUNT) {
         return ((MagEditData *)item_mag_edit_file->get_root())->evolution_stages[model];
     }
     return 0;
@@ -1577,8 +1580,8 @@ void TItemMag::on_model_loaded() {
     s32 i;
     s32 row;
 
-    if (group >= 0x42) {
-        group = 0x42;
+    if (group >= MAG_ID_COUNT) {
+        group = MAG_ID_COUNT;
     }
     if (stats.get_color() >= 18) {
         resolve_color();
@@ -1601,28 +1604,28 @@ void TItemMag::on_model_loaded() {
                 color = &edit->colors[stats.get_color()];
                 children[i]->set_material_node((s8)edit->material_nodes[group], color);
                 switch (group) {
-                case 0x0E:
+                case MAG_ID_RUDRA:
                     children[i]->set_node_id(1, 2);
                     children[i]->set_node_id(2, 4);
                     break;
-                case 0x13:
+                case MAG_ID_NANDIN:
                     children[i]->set_node_id(1, 3);
                     break;
-                case 0x15:
+                case MAG_ID_RIBHAVA:
                     children[i]->set_node_id(1, 3);
                     break;
-                case 0x1E:
+                case MAG_ID_KABANDA:
                     children[i]->set_node_id(1, 3);
                     children[i]->set_node_id(2, 5);
                     break;
-                case 0x25:
+                case MAG_ID_NARAKA:
                     children[i]->set_node_id(1, 3);
                     break;
-                case 0x40:
+                case MAG_ID_BHIMA:
                     children[i]->set_node_id(1, 2);
                     children[i]->set_node_id(2, 5);
                     break;
-                case 0x41:
+                case MAG_ID_NIDRA:
                     children[i]->set_node_id(1, 3);
                     break;
                 }
@@ -1697,29 +1700,29 @@ void TItemMag::evolve_special_form(u8 kind) {
     switch (kind) {
     case 0:
         if (owner->appearance.section & 1) {
-            evolve_into(0x1D);
+            evolve_into(MAG_ID_PITRI);
         } else {
-            evolve_into(0x21);
+            evolve_into(MAG_ID_SONITI);
         }
         break;
     case 1:
         if (owner->appearance.section & 1) {
-            evolve_into(0x22);
+            evolve_into(MAG_ID_PRETA);
         } else {
-            evolve_into(0x27);
+            evolve_into(MAG_ID_CHUREL);
         }
         break;
     case 2:
-        evolve_into(0x28);
+        evolve_into(MAG_ID_ROBOCHAO);
         break;
     case 3:
-        evolve_into(0x29);
+        evolve_into(MAG_ID_OPA_OPA);
         break;
     case 4:
-        evolve_into(0x2A);
+        evolve_into(MAG_ID_PIAN);
         break;
     case 5:
-        evolve_into(0x2B);
+        evolve_into(MAG_ID_CHAO);
         break;
     }
     if (before != get_item_group()) {

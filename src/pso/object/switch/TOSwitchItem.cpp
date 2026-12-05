@@ -8,12 +8,13 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/item/ItemType.h"
 
 const char *switch_item_class_name = "TOSwitchItem";
 
 s32 TItem::is_unit() {
     u8 result = 0;
-    if (item_type == 1 && item_group == 3) {
+    if (item_type == ITEM_TYPE_ARMOR && item_group == ARMOR_GROUP_UNIT) {
         result = 1;
     }
     return result;
@@ -53,17 +54,17 @@ void TOSwitchItem::run_task() {
                 count++;
                 break;
             case SWITCH_ITEM_WEAPON:
-                if (item->get_item_type() == 0) {
+                if (item->get_item_type() == ITEM_TYPE_WEAPON) {
                     count++;
                 }
                 break;
             case SWITCH_ITEM_ARMOR:
-                if (item->get_item_type() == 1 && item->get_item_group() == 1) {
+                if (item->get_item_type() == ITEM_TYPE_ARMOR && item->get_item_group() == ARMOR_GROUP_FRAME) {
                     count++;
                 }
                 break;
             case SWITCH_ITEM_SHIELD:
-                if (item->get_item_type() == 1 && item->get_item_group() == 2) {
+                if (item->get_item_type() == ITEM_TYPE_ARMOR && item->get_item_group() == ARMOR_GROUP_SHIELD) {
                     count++;
                 }
                 break;
@@ -73,17 +74,17 @@ void TOSwitchItem::run_task() {
                 }
                 break;
             case SWITCH_ITEM_MAG:
-                if (item->get_item_type() == 2) {
+                if (item->get_item_type() == ITEM_TYPE_MAG) {
                     count++;
                 }
                 break;
             case SWITCH_ITEM_TOOL:
-                if (item->get_item_type() == 3) {
+                if (item->get_item_type() == ITEM_TYPE_TOOL) {
                     count += item->get_amount();
                 }
                 break;
             case SWITCH_ITEM_MESETA:
-                if (item->get_item_type() == 4) {
+                if (item->get_item_type() == ITEM_TYPE_MESETA) {
                     count += item->calc_price();
                 }
                 break;

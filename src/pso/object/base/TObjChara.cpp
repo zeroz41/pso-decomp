@@ -1,4 +1,5 @@
 #include <ginja/MatrixTransforms.h>
+#include "pso/item/ItemType.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/enemy/EnemyMovement.h"
@@ -2491,14 +2492,14 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             mul = 1.0f;
         } else {
             switch (item->get_item_group()) {
-            case 2:
-            case 3:
-            case 4:
+            case WEAPON_GROUP_SWORD:
+            case WEAPON_GROUP_DAGGER:
+            case WEAPON_GROUP_PARTISAN:
                 mul = 0.5f;
                 break;
-            case 5:
-            case 8:
-            case 9:
+            case WEAPON_GROUP_SLICER:
+            case WEAPON_GROUP_MECHGUN:
+            case WEAPON_GROUP_SHOT:
                 mul = 0.33f;
                 break;
             default:

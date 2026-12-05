@@ -4,6 +4,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/item/TItemEquipBase.h"
 #include "pso/item/TItem.h"
+#include "pso/item/ItemType.h"
 #include "pso/item/mag/TItemMag.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/map/FloorArea.h"
@@ -18,7 +19,7 @@ TItem *create_photon_field_weapon(u8 *item) {
 
 TItemWeaponTsumikiri::TItemWeaponTsumikiri(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
     set_weapon_flags(0x22);
-    if (get_item_group() == 61) {
+    if (get_item_group() == WEAPON_GROUP_BERDYSH) {
         effect_radius = 70.0f;
         set_weapon_flags(0x100000);
     } else {

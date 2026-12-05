@@ -12,6 +12,7 @@
 #include "pso/weapon/TItemAttacker.h"
 #include "pso/item/TItemHeapObject.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/item/ItemType.h"
 
 // This object's copy of the slow curse timer's constructor (on_equipped calls
 // it first).
@@ -55,8 +56,8 @@ void TItemWeaponSealedJSword::update_weapon() {
 void TItemWeaponSealedJSword::use() {
     TItemData item_data;
     if (get_kill_count() >= 0x59D8U) {
-        item_data.data1.data_u8[0] = 0;
-        item_data.data1.data_u8[1] = 0x32;
+        item_data.data1.data_u8[0] = ITEM_TYPE_WEAPON;
+        item_data.data1.data_u8[1] = WEAPON_GROUP_TSUMIKIRI_J_SWORD;
         item_data.data1.data_u8[2] = 0;
         replace_item_with_new_code(&item_data, this);
     }

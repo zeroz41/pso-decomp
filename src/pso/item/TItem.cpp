@@ -7,6 +7,7 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/item/ItemType.h"
 // TItem, the base of every item object, with the item registry, the item
 // packets (6x59/5A/5D/5E/61) and the item system's set-up. The data is
 // emitted before the vtable; the static initializer is followed by this
@@ -105,7 +106,7 @@ const char *TItem::name = "TItem";
 const CollisionBody item_collider_body = { { 0.0f, 0.0f, 0.0f }, 3.0f, 0.0f, 0, 0x31F0B };
 
 // The ground model of each item type (weapon, armor, mag, tool, meseta).
-const u8 item_type_drop_models[5] = { 0, 1, 1, 2, 3 };
+const u8 item_type_drop_models[ITEM_TYPE_COUNT] = { 0, 1, 1, 2, 3 };
 
 int item_system_generation;
 
@@ -181,7 +182,7 @@ TItem::TItem(TObject *parent, u8 *item) : TObjCollidable(parent) {
     if (data->is_rare_item()) {
         set_drop_model(4);
     } else {
-        set_drop_model(item_type_drop_models[clamp_s32(get_item_type(), 0, 4)]);
+        set_drop_model(item_type_drop_models[clamp_s32(get_item_type(), 0, ITEM_TYPE_COUNT - 1)]);
     }
     if (item_object_set_data != NULL) {
         apply_object_set_data(item_object_set_data);
@@ -329,7 +330,7 @@ void handle_6x59_pick_up_item(G_PickUpItem_6x59 *cmd) {
         TItem *item = find_item_by_id(cmd->item_id);
         if (item != NULL) {
             item->interactor = NO_ENTITY_ID;
-            if (item->get_item_type() == 4) {
+            if (item->get_item_type() == ITEM_TYPE_MESETA) {
                 item->handle_pickup(floor, player);
                 item->play_pickup_effect(floor, player);
             } else if (player->can_pickup_item_by_id(item) == 1) {
@@ -340,7 +341,7 @@ void handle_6x59_pick_up_item(G_PickUpItem_6x59 *cmd) {
             FloorItem *entry = find_item_condition(floor, cmd->item_id);
             if (entry != NULL) {
                 TItemData *data = &entry->item;
-                if (data->data1.data_u8[0] == 4) {
+                if (data->data1.data_u8[0] == ITEM_TYPE_MESETA) {
                     TItem *created = create_item(data);
                     if (created != NULL) {
                         created->handle_pickup(floor, player);
@@ -576,16 +577,16 @@ TItem *get_sorted_item_registry_entry(int index) {
 }
 
 s32 is_item_stackable(s32 type, s32 kind) {
-    if (type == 4) {
+    if (type == ITEM_TYPE_MESETA) {
         return 1;
     }
-    if (type != 3) {
+    if (type != ITEM_TYPE_TOOL) {
         return 0;
     }
-    if (kind < 9 && kind != 2) {
+    if (kind < TOOL_GROUP_SCAPE_DOLL && kind != TOOL_GROUP_TECHNIQUE_DISK) {
         return 1;
     }
-    if (kind == 16) {
+    if (kind == TOOL_GROUP_PHOTON) {
         return 1;
     }
     return 0;
@@ -1076,26 +1077,26 @@ void replace_item_with_new_code(const TItemData *data, TItem *item) {
     replacement.data1.data_u8[2] = data->data1.data_u8[2];
     if (item != NULL) {
         switch (item->get_item_type()) {
-        case 0:
+        case ITEM_TYPE_WEAPON:
             TItemWeapon::carry_over_stats(&replacement, item);
             break;
-        case 1:
+        case ITEM_TYPE_ARMOR:
             switch (item->get_item_group()) {
-            case 1:
+            case ARMOR_GROUP_FRAME:
                 TItemProArmor::carry_over_stats(&replacement, item);
                 break;
-            case 2:
+            case ARMOR_GROUP_SHIELD:
                 TItemProShield::carry_over_stats(&replacement, item);
                 break;
-            case 3:
+            case ARMOR_GROUP_UNIT:
                 TItemProUnit::carry_over_stats(&replacement, item);
                 break;
             }
             break;
-        case 2:
+        case ITEM_TYPE_MAG:
             TItemMag::carry_over_stats(&replacement, item);
             break;
-        case 3:
+        case ITEM_TYPE_TOOL:
             TItemObject::carry_over_stats(&replacement, item);
             break;
         }

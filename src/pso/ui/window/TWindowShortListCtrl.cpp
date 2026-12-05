@@ -39,6 +39,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/DeferredPackets.h"
 #include "ArrayCount.h"
+#include "pso/item/ItemType.h"
 #include "pso/player/PlayerClassFlags.h"
 
 void TWindowCtrl::clear_flag_8() {
@@ -406,7 +407,7 @@ void TWindowShortListCtrl::assign_item_to_palette(u32 item_id, u32 client_id) {
         TLockOnCursor *cursor = player->lock_on_cursor;
         if (cursor != NULL) {
             TItem *item = find_item_by_id(item_id);
-            if (item != NULL && item->get_item_type() == 3) {
+            if (item != NULL && item->get_item_type() == ITEM_TYPE_TOOL) {
                 s32 slot = get_tool_palette_index(item);
                 if (slot != -1) {
                     if (canSetMenuCursorAction(&cursor->palette_override, player, 4, slot) != 0) {

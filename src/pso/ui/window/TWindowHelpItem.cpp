@@ -46,6 +46,7 @@
 #include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 #include "pso/weapon/TItemWeapon.h"
+#include "pso/item/ItemType.h"
 #include "fused.h"
 #include "pso/system/TextGroup.h"
 #include "pso/player/PlayerClassFlags.h"
@@ -388,24 +389,24 @@ void TWindowHelpItem::dispatch_item_help() {
     } else {
         sub = active_item->data1.data_s8[1];
         switch (active_item->data1.data_u8[0]) {
-        case 0:
+        case ITEM_TYPE_WEAPON:
             (this->*weapon_pages[page])();
             break;
-        case 1:
-            if (sub == 3) {
+        case ITEM_TYPE_ARMOR:
+            if (sub == ARMOR_GROUP_UNIT) {
                 help_flags &= ~2;
                 lock_page_flip();
                 show_item_description();
-            } else if (sub == 2) {
+            } else if (sub == ARMOR_GROUP_SHIELD) {
                 (this->*barrier_pages[page])();
             } else {
                 (this->*frame_pages[page])();
             }
             break;
-        case 2:
+        case ITEM_TYPE_MAG:
             (this->*mag_pages[page])();
             break;
-        case 3:
+        case ITEM_TYPE_TOOL:
             help_flags &= ~2;
             lock_page_flip();
             if (sub == 2) {

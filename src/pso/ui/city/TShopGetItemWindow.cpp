@@ -35,6 +35,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/system/Difficulty.h"
 #include "pso/player/SectionId.h"
+#include "pso/item/ItemType.h"
 
 s32 shop_section_id;
 s32 shop_world_player_level;
@@ -306,7 +307,7 @@ void TShopGetItemWindow::handle_withdraw_list_input() {
     }
     if (is_decide_pressed()) {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, x) != 0) {
-            if (item.data1.data_u8[0] == 3 && count > 1) {
+            if (item.data1.data_u8[0] == ITEM_TYPE_TOOL && count > 1) {
                 number_input =
                     new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
                 if (number_input != NULL && get_active_view_count() > 2) {

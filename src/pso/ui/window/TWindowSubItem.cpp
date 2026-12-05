@@ -1,6 +1,7 @@
 #include "pso/ui/window/TWindowLayoutEntry.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/window/HeadingEntry.h"
+#include "pso/item/ItemType.h"
 #include "pso/system/ControllerInputState.h"
 
 #include "types.h"
@@ -668,10 +669,10 @@ s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item) {
     if (pl == NULL) {
         return 0;
     }
-    if (item->get_item_type() != 1) {
+    if (item->get_item_type() != ITEM_TYPE_ARMOR) {
         return 1;
     }
-    if (item->get_item_group() != 3) {
+    if (item->get_item_group() != ARMOR_GROUP_UNIT) {
         return 1;
     }
     armor = TObjPlayer::get_slot_value(pl->equipped_items.items, 2);

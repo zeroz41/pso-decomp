@@ -21,6 +21,7 @@
 #include "pso/render/render_util.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/item/ItemType.h"
 #include "ArrayCount.h"
 
 extern "C" {
@@ -100,7 +101,7 @@ TItemObject::TItemObject(TObject *parent, u8 *item) : TItem(parent, item) {
 }
 
 void TItemObject::write_item_data(TItemData *data) {
-    if (get_item_group() == 2) {
+    if (get_item_group() == TOOL_GROUP_TECHNIQUE_DISK) {
         data->data1.data_u8[4] = technique;
     }
     data->set_stack_count(get_amount());

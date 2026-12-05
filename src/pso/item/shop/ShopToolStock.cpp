@@ -12,6 +12,7 @@
 #include "pso/system/ByteBlocks.h"
 #include "pso/technique/TechniqueId.h"
 #include "ArrayCount.h"
+#include "pso/item/ItemType.h"
 
 // Per shop list (four in split screen): the stock array (18 items, allocated by
 // load_tool_random_rel), its item count and whether it was generated.
@@ -123,7 +124,7 @@ void generate_shop_common_tool_pool(s32 shop) {
         for (i = 0; i < t->count; i++, p++) {
             if (*p != 15) {
                 it.init();
-                it.data1.data_u8[0] = 3;
+                it.data1.data_u8[0] = ITEM_TYPE_TOOL;
                 it.data1.data_u8[1] = shop_tool_group_subtype_table[*p].group;
                 it.data1.data_u8[2] = shop_tool_group_subtype_table[*p].subtype;
                 arr[shop_tool_stock_counts[shop]++].copy_from(&it);
@@ -172,7 +173,7 @@ void generate_shop_rare_tool_pool(s32 shop) {
                     }
                 } else if (b != -1) {
                     it.init();
-                    it.data1.data_u8[0] = 3;
+                    it.data1.data_u8[0] = ITEM_TYPE_TOOL;
                     it.data1.data_u8[1] = shop_tool_group_subtype_table[b].group;
                     it.data1.data_u8[2] = shop_tool_group_subtype_table[b].subtype;
                     if (shop_stock_lacks_tool(&it, shop) == 1) {
@@ -216,8 +217,8 @@ void generate_shop_technique_pool(s32 shop) {
             s32 b = pool.pop();
             if (b != -1) {
                 it.init();
-                it.data1.data_u8[0] = 3;
-                it.data1.data_u8[1] = 2;
+                it.data1.data_u8[0] = ITEM_TYPE_TOOL;
+                it.data1.data_u8[1] = TOOL_GROUP_TECHNIQUE_DISK;
                 it.data1.data_u8[4] = shop_technique_pool_table[b];
                 roll_shop_technique_level(&it, b);
                 if (shop_stock_lacks_technique(&it, shop) == 1) {

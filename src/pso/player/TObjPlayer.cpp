@@ -166,6 +166,7 @@
 #include "ArrayCount.h"
 #include "pso/player/PlayerClassFlags.h"
 #include "pso/ui/Language.h"
+#include "pso/item/ItemType.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 
 extern "C" {
@@ -1824,7 +1825,7 @@ void handle_6x26_unequip_item(G_UnequipItem_6x26 *command) {
 void TObjPlayer::unequip_item(TItem *item) {
     set_equip_slot_entry(equipped_items.items, item->get_attach_slot(), 0);
     item->unequip();
-    if (item->get_item_type() == 1 && item->get_item_group() == 1) {
+    if (item->get_item_type() == ITEM_TYPE_ARMOR && item->get_item_group() == ARMOR_GROUP_FRAME) {
         unequip_all_units();
     }
     if (test_action_mask(2)) {
@@ -1877,7 +1878,7 @@ s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
         }
         if (prev != NULL) {
             prev->subtract_equip_stats(&a, &d, &b);
-            if (prev->get_item_type() == 1 && prev->get_item_group() == 1) {
+            if (prev->get_item_type() == ITEM_TYPE_ARMOR && prev->get_item_group() == ARMOR_GROUP_FRAME) {
                 for (slot = 9; slot <= 12; slot++) {
                     TItem *unit = TObjPlayer::get_slot_value(this->equipped_items.items, slot);
                     if (unit != NULL) {
@@ -1936,7 +1937,7 @@ s32 TObjPlayer::preview_unequip_stats(PlayerRequirementStats *out, s32 key) {
     b = *this->param_block;
     c = *this->stat_block;
     owner->subtract_equip_stats(&a, &b, &c);
-    if (owner->get_item_type() == 1 && owner->get_item_group() == 1) {
+    if (owner->get_item_type() == ITEM_TYPE_ARMOR && owner->get_item_group() == ARMOR_GROUP_FRAME) {
         for (i = 9; i <= 12; i++) {
             TItem *s = TObjPlayer::get_slot_value(this->equipped_items.items, i);
             if (s != NULL) {
@@ -2066,7 +2067,7 @@ s32 TObjPlayer::can_inventory_accept_item(TItemData *item) {
     s32 n;
     TItem *owner;
     if (item->lookup_item_def() != 0) {
-        if (item->data1.data_u8[0] == 4) {
+        if (item->data1.data_u8[0] == ITEM_TYPE_MESETA) {
             return 1;
         }
         TItemList *list = this->inventory_objects->set_mode_and_refresh_object(item);
@@ -2131,7 +2132,7 @@ TItemList *TObjPlayer::pickup_item(TItem *item) {
     if (item == NULL) {
         return NULL;
     }
-    if (item->get_item_type() == 4) {
+    if (item->get_item_type() == ITEM_TYPE_MESETA) {
         this->add_meseta(item->calc_price());
         record_meseta_pickup(item->calc_price());
         item->destroy();
@@ -2144,12 +2145,12 @@ TItemList *TObjPlayer::pickup_item(TItem *item) {
     ((void (*)(void *))on_inventory_item_added)(item);
     list = 0;
     switch (item->get_item_type()) {
-    case 0:
-    case 1:
-    case 2:
+    case ITEM_TYPE_WEAPON:
+    case ITEM_TYPE_ARMOR:
+    case ITEM_TYPE_MAG:
         list = new TItemList(this->inventory_objects->item_list);
         break;
-    case 3:
+    case ITEM_TYPE_TOOL:
         if (item->is_stackable()) {
             item->copy_to_item_data((TItemData *)&item_data);
             id = this->inventory_objects->set_mode_and_refresh_object(&item_data);
@@ -4422,19 +4423,19 @@ s32 TObjPlayer::can_use_item(TItem *item) {
         return 0;
     }
     switch (item->get_item_type()) {
-    case 3:
+    case ITEM_TYPE_TOOL:
         switch (item->get_item_group()) {
-        case 0:
+        case TOOL_GROUP_MATE:
             if (this->hp >= this->hpmax) {
                 return 0;
             }
             break;
-        case 1:
+        case TOOL_GROUP_FLUID:
             if (this->tp >= this->tpmax) {
                 return 0;
             }
             break;
-        case 6:
+        case TOOL_GROUP_STATUS_CURE:
             switch (item->get_item_index()) {
             case 0:
                 if (!test_actor_flags(1)) {
@@ -4448,12 +4449,12 @@ s32 TObjPlayer::can_use_item(TItem *item) {
                 break;
             }
             break;
-        case 3:
+        case TOOL_GROUP_SOL_ATOMIZER:
             if (!(get_recovery_need_flags() & 4)) {
                 return 0;
             }
             break;
-        case 4:
+        case TOOL_GROUP_MOON_ATOMIZER:
             if (this->lock_on_cursor != NULL) {
                 slot = this->lock_on_cursor->find_by_pos(4, 9);
                 if (slot == NULL) {
@@ -4464,7 +4465,7 @@ s32 TObjPlayer::can_use_item(TItem *item) {
                 }
             }
             break;
-        case 7:
+        case TOOL_GROUP_TELEPIPE:
             if (!is_warp_enabled()) {
                 return 0;
             }
@@ -5391,14 +5392,14 @@ void TObjPlayer::set_state_flag_604B() {
 TItemList *TObjPlayer::find_revival_item() {
     TItemData item;
     item.init();
-    item.data1.data_u8[0] = 1;
-    item.data1.data_u8[1] = 2;
+    item.data1.data_u8[0] = ITEM_TYPE_ARMOR;
+    item.data1.data_u8[1] = ARMOR_GROUP_SHIELD;
     item.data1.data_u8[2] = 0x52;
     TItemList *found = inventory_objects->set_mode_and_refresh_object(&item);
     if (found == NULL) {
         item.init();
-        item.data1.data_u8[0] = 3;
-        item.data1.data_u8[1] = 9;
+        item.data1.data_u8[0] = ITEM_TYPE_TOOL;
+        item.data1.data_u8[1] = TOOL_GROUP_SCAPE_DOLL;
         found = inventory_objects->set_mode_and_refresh_object(&item);
     }
     return found;
@@ -5696,7 +5697,7 @@ s32 TObjPlayer::check_switch_available(s32 item_id) {
             if (item_owner == NULL) {
                 return 0;
             }
-            if (item_owner->get_item_type() == 0) {
+            if (item_owner->get_item_type() == ITEM_TYPE_WEAPON) {
                 return 0;
             }
         }
@@ -5709,7 +5710,7 @@ s32 TObjPlayer::check_switch_available(s32 item_id) {
             if (item_owner == NULL) {
                 return 0;
             }
-            if (item_owner->get_item_type() == 2) {
+            if (item_owner->get_item_type() == ITEM_TYPE_MAG) {
                 return 0;
             }
         }

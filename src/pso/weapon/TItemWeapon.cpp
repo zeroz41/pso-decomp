@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/object/TActorLight.h"
 #include "pso/item/item_pmt.h"
+#include "pso/item/ItemType.h"
 #include "ArrayCount.h"
 
 struct NJS_OBJECT;
@@ -1078,7 +1079,7 @@ void TItemWeapon::release_model() {
 
 void TItemWeapon::request_equipped_model() {
     u8 v = this->get_item_group();
-    if (v >= 170) {
+    if (v >= WEAPON_GROUP_COUNT) {
         SRankModelIds ids = srank_weapon_model_ids;
         v = ids.models[get_motion_type()];
     }
@@ -1122,7 +1123,7 @@ TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, ite
     previous_technique_roll = 0;
     technique_roll_range = 0;
     u32 group = get_item_group();
-    if (group < 170) {
+    if (group < WEAPON_GROUP_COUNT) {
         motion_type = get_weapon_class_motion_type(group);
         if (photon_color_id != -1) {
             color_node = parameters->color_node;
@@ -1135,7 +1136,7 @@ TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, ite
     }
     stage = -1;
     motion_frame = 0.0f;
-    if (get_item_group() == 0) {
+    if (get_item_group() == WEAPON_GROUP_NONE) {
         photon_color_id = -1;
     } else {
         item_render_state.reset();

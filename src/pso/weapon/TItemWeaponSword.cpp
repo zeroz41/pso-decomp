@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponSword.h"
 #include "pso/item/TItem.h"
+#include "pso/item/ItemType.h"
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/task/TMainTask.h"
 
@@ -12,7 +13,7 @@ TItem *TItemWeaponSword::create(u8 *item) {
 }
 
 TItemWeaponSword::TItemWeaponSword(TObject *parent, u8 *item) : TItemWeapon(parent, item) {
-    if (item[2] == 5 || item[1] == 0x8F) {
+    if (item[2] == 5 || item[1] == WEAPON_GROUP_FLOWENS_SWORD) {
         glows = 1;
     } else {
         glows = 0;

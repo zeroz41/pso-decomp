@@ -21,6 +21,7 @@
 #include "pso/item/item_create.h"
 #include "pso/weapon/WeaponAttackActions.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/item/ItemType.h"
 
 void *item_pmt;
 
@@ -105,13 +106,13 @@ ItemToolPmt *get_pmt_record_by_type_id(int type, int id) {
 WeaponParams *get_item_pmt_record(int type, int id) {
     if (type > 0) {
         ItemPmtWeaponList *lists = item_pmt_tbl->weapons;
-        if (type < 170) {
+        if (type < WEAPON_GROUP_COUNT) {
             ItemPmtWeaponList *s = &lists[type];
             if (id < s->count) {
                 return &s->records[id];
             }
         }
-        return lists[170].records;
+        return lists[WEAPON_GROUP_COUNT].records;
     }
     return NULL;
 }
@@ -127,7 +128,7 @@ MagPmtRecord *get_pmt_record(int i) {
 WeaponRangeRecord *get_weapon_range_record(TItem *item, s16 mode) {
     if (item != 0) {
         u8 id = item->get_item_group();
-        if (id < 170) {
+        if (id < WEAPON_GROUP_COUNT) {
             u8 slots = item->get_item_index();
             WeaponRangeRule *r = item_pmt_tbl->weapon_range_rules->rules;
             s32 v = item->is_identified();
@@ -159,7 +160,7 @@ const char *get_item_by_slot_flag(u8 flags) {
 }
 
 u8 get_weapon_class_motion_type(u8 group) {
-    if (group < 170U) {
+    if (group < WEAPON_GROUP_COUNT) {
         return item_pmt_tbl->weapon_motion_types[group];
     }
     return 0U;
@@ -167,17 +168,17 @@ u8 get_weapon_class_motion_type(u8 group) {
 
 f32 get_item_price_coefficient(u8 type, u8 sub) {
     switch (type) {
-    case 0:
-        if (sub < 170) {
+    case ITEM_TYPE_WEAPON:
+        if (sub < WEAPON_GROUP_COUNT) {
             return item_pmt_tbl->weapon_price_coefficients[sub];
         }
         break;
-    case 1:
+    case ITEM_TYPE_ARMOR:
         if (sub != 0 && sub < 4) {
             return item_pmt_tbl->price_coefficients[sub - 1];
         }
         break;
-    case 2:
+    case ITEM_TYPE_MAG:
         return item_pmt_tbl->price_coefficients[3];
     }
     return 0.0f;
@@ -240,13 +241,13 @@ void play_weapon_owner_sounds(ItemSoundRequest *request) {
     u8 group = request->group;
     const Vec *pos;
     s32 i;
-    if (request->group == 0x02 && request->index == 6) {
-        group = 0x32;
+    if (request->group == WEAPON_GROUP_SWORD && request->index == 6) {
+        group = WEAPON_GROUP_TSUMIKIRI_J_SWORD;
     }
-    if (request->group == 0x89 && request->index == 3) {
-        group = 0x10;
+    if (request->group == WEAPON_GROUP_MUSASHI && request->index == 3) {
+        group = WEAPON_GROUP_AGITO;
     }
-    if (group < 170) {
+    if (group < WEAPON_GROUP_COUNT) {
         pos = &request->player->position;
         key[0] = item_pmt_tbl->weapon_sounds[group].owner[0].key;
         pitch[0] = item_pmt_tbl->weapon_sounds[group].owner[0].pitch;
@@ -275,13 +276,13 @@ void play_weapon_hit_sound(ItemSoundRequest *request) {
     u16 target_id;
     s32 cls;
     s32 i;
-    if (request->group == 0x02 && request->index == 6) {
-        group = 0x32;
+    if (request->group == WEAPON_GROUP_SWORD && request->index == 6) {
+        group = WEAPON_GROUP_TSUMIKIRI_J_SWORD;
     }
-    if (request->group == 0x89 && request->index == 3) {
-        group = 0x10;
+    if (request->group == WEAPON_GROUP_MUSASHI && request->index == 3) {
+        group = WEAPON_GROUP_AGITO;
     }
-    if (group < 170) {
+    if (group < WEAPON_GROUP_COUNT) {
         target = request->target;
         key[0] = item_pmt_tbl->weapon_sounds[group].target[0].key;
         pitch[0] = item_pmt_tbl->weapon_sounds[group].target[0].pitch;
@@ -356,16 +357,16 @@ ItemStatBoost *get_item_stat_boost_record(s32 item_type, s32 type, s32 id) {
     ArmorPmtRecord *armor;
     idx = 0;
     switch ((u8)item_type) {
-    case 0:
+    case ITEM_TYPE_WEAPON:
         weapon = get_item_pmt_record((u8)type, (u8)id);
         if (weapon != NULL) {
             idx = weapon->stat_boost;
         }
         break;
-    case 1:
+    case ITEM_TYPE_ARMOR:
         switch ((u8)type) {
-        case 1:
-        case 2:
+        case ARMOR_GROUP_FRAME:
+        case ARMOR_GROUP_SHIELD:
             armor = get_armor_pmt_record((u8)type, (u8)id);
             if (armor != NULL) {
                 idx = armor->armor.stat_boost;
@@ -452,7 +453,8 @@ void find_tool_pmt_base_id(s32 tool_id, u8 *item) {
 }
 
 void TItemData::register_item_drop(TItemData *item) {
-    if (item != NULL && item_mgr != NULL && item->data1.data_u8[0] == 1 && item->data1.data_u8[1] == 1) {
+    if (item != NULL && item_mgr != NULL && item->data1.data_u8[0] == ITEM_TYPE_ARMOR &&
+        item->data1.data_u8[1] == ARMOR_GROUP_FRAME) {
         item_mgr->set_drop_index(item);
     }
 }

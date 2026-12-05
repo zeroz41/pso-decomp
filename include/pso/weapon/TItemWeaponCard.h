@@ -7,10 +7,9 @@
 struct ActorBodyHit;
 class TParticleCtrl;
 
-// The thrown card weapons: weapon groups 0x8C (Talis, Mahu, Hitogata,
-// Dancing Hitogata), 0x93 (the ten section ID cards), 0x96 (Gal Wind) and
-// 0xA4 (Amore Rose). The held card leaves the hand at the throw; on the third
-// step of a combo it is thrown three times in a fan.
+// The thrown card weapons: WEAPON_GROUP_TALIS (Talis, Mahu, Hitogata, Dancing Hitogata), WEAPON_GROUP_SECTION_ID_CARD,
+// WEAPON_GROUP_GAL_WIND and WEAPON_GROUP_AMORE_ROSE. The held card leaves the hand at the throw; on the third step of a
+// combo it is thrown three times in a fan.
 class TItemWeaponCard : public TItemWeapon {
 public:
     TItemWeaponCard(TObject *parent, u8 *item);
@@ -77,7 +76,7 @@ public:
     s32 orbit_angle;
 };
 
-// Weapon group 0x93: Viridia Card .. Whitill Card, named for the section IDs.
+// WEAPON_GROUP_SECTION_ID_CARD: Viridia Card .. Whitill Card, named for the section IDs.
 class TItemWeaponSectionIdCard : public TItemWeaponCard {
 public:
     TItemWeaponSectionIdCard(TObject *parent, u8 *item);

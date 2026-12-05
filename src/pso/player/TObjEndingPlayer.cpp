@@ -28,6 +28,7 @@
 #include "pso/object/ambient/TObjLight_SceneLights.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/item/ItemType.h"
 
 BmlMotionEntry **player_ending_motion_object;
 
@@ -130,7 +131,7 @@ void TObjPlayer::trade_item_by_group_kind(s16 group, s16 kind) {
     TItemData item_data;
     item_data.init();
     item_data.data1.data_u8[1] = group;
-    item_data.data1.data_u8[0] = 0;
+    item_data.data1.data_u8[0] = ITEM_TYPE_WEAPON;
     item_data.data1.data_u8[2] = kind;
     process_trade_target(&item_data);
 }
@@ -156,7 +157,7 @@ void TObjPlayer::process_trade_target(TItemData *item_data) {
     }
 }
 
-// Equips `item` from the ending record when its flag 8 is set, under a new item id.
+// Equips `item` from the ending record when the record is equipped, under a new item id.
 void TObjEndingPlayer::assign_lobby_slot_if_flagged(TPlyInventoryItem *item) {
     if (item->m_flags & 8) {
         item->m_data.id = advance_item_id_counter((u16)local_client_id);

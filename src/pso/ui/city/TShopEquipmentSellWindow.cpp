@@ -30,6 +30,7 @@
 #include "pso/item/TItemList.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/item/ItemType.h"
 
 #pragma inline_depth(1)
 
@@ -244,7 +245,7 @@ void TShopEquipmentSellWindow::handle_selection() {
     if (is_decide_pressed()) {
         this->sell_count = 1;
         i = this->item_list->get_cursor_value();
-        if (this->entries[i].data.data1.data_u8[0] == 3) {
+        if (this->entries[i].data.data1.data_u8[0] == ITEM_TYPE_TOOL) {
             type = this->entries[i].data.get_stack_count();
             if (type > 1 && this->number_input == NULL) {
                 this->number_input =

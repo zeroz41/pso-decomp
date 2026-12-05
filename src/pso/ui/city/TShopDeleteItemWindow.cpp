@@ -28,6 +28,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/item/ItemType.h"
 
 const char *shop_delete_item_window_name = "TShopDeleteItemWindow";
 
@@ -199,7 +200,7 @@ void TShopDeleteItemWindow::update_item_select() {
         set_state(7);
     } else if (is_decide_pressed()) {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, base) != 0) {
-            if (item.data1.data_u8[0] == 3 && count > 1) {
+            if (item.data1.data_u8[0] == ITEM_TYPE_TOOL && count > 1) {
                 number_input =
                     new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
                 if (number_input != NULL && get_active_view_count() > 2) {

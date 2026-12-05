@@ -33,6 +33,7 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/item/shop/ShopSinglePurchase.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/item/ItemType.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -205,7 +206,7 @@ s32 TShopArmorListWindow::check_purchase_eligibility() {
     if (check_equip_requirements(player, r, &res) == 0) {
         return (res & 1) ? 2 : 3;
     }
-    if (stock[i].data1.data_u8[0] == 1 && stock[i].data1.data_u8[1] == 3) {
+    if (stock[i].data1.data_u8[0] == ITEM_TYPE_ARMOR && stock[i].data1.data_u8[1] == ARMOR_GROUP_UNIT) {
         can_equip = 0;
     } else {
         can_equip = 1;

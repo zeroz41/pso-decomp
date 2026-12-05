@@ -34,6 +34,7 @@
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/item/ItemType.h"
 
 const char *TWindowLockOn::class_name = "TWindowLockOn";
 
@@ -208,7 +209,7 @@ void TWindowLockOn::update_for_item(TItem *item) {
     target_size[0] = e->width;
     target_size[1] = 38.0f;
     e2 = (HelpItemRarityStarRow *)get_array_entry(1);
-    if (item->get_item_type() == 0 || item->get_item_type() == 1) {
+    if (item->get_item_type() == ITEM_TYPE_WEAPON || item->get_item_type() == ITEM_TYPE_ARMOR) {
         e2->stars = (u8)item->calc_display_grade();
         target_size[1] += 20.0f;
         e2->flags &= ~2;

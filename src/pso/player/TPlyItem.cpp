@@ -40,6 +40,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/item/ItemType.h"
 
 const char *TItemList::class_name = "TItemList";
 const char *TPlyItem::class_name = "TPlyItem";
@@ -219,7 +220,7 @@ void TItemList::collect_equipped_weapons() {
     for (n = (TItemList *)m_down; n != NULL; n = (TItemList *)n->m_next) {
         if (TItemList::is_item_valid(n)) {
             o = n->get_owner_if_alive();
-            if ((o != NULL) && o->is_equipped() && (o->get_item_type() == 0)) {
+            if ((o != NULL) && o->is_equipped() && (o->get_item_type() == ITEM_TYPE_WEAPON)) {
                 o->copy_to_item_data(&player_item_collect_cursor->item);
                 player_item_collect_cursor->source_id = o->get_item_id();
                 ++player_item_collect_cursor;
@@ -266,7 +267,7 @@ void TItemList::reduce_child_item_amounts() {
         if (TItemList::is_item_valid(it)) {
             owner = it->get_owner_if_alive();
             if (owner != NULL && item_reduce_type == owner->get_item_type()) {
-                if (item_reduce_type == 3) {
+                if (item_reduce_type == ITEM_TYPE_TOOL) {
                     player = item_reduce_target_player;
                     player->inventory_objects->reduce_item_amount(player, it, owner->get_amount());
                 } else {
@@ -287,7 +288,7 @@ void TItemList::reduce_owner_matched_items() {
             owner = it->get_owner_if_alive();
             if (owner != NULL && item_reduce_type == owner->get_item_type() &&
                 item_reduce_group == owner->get_item_group()) {
-                if (item_reduce_type == 3) {
+                if (item_reduce_type == ITEM_TYPE_TOOL) {
                     player = item_reduce_target_player;
                     player->inventory_objects->reduce_item_amount(player, it, owner->get_amount());
                 } else {
@@ -590,7 +591,7 @@ void InventorySortEntry::set_key(TItem *item) {
     key = 0;
     type_bits = item->get_item_type() << 25;
     key |= type_bits;
-    if (item->get_item_type() == 1) {
+    if (item->get_item_type() == ITEM_TYPE_ARMOR) {
         key |= (item->get_item_group() << 17) & 0x01FE0000;
     } else {
         key |= (item->get_item_group() << 8) & 0xFF00;
@@ -758,7 +759,7 @@ s32 copy_equipped_weapon_and_mag(s32 count, const TPlyInventoryItem *source, TPl
             if (source->m_data.data1.data_u8[0] == 0) {
                 copy_inventory_item(slots, source);
             }
-            if (source->m_data.data1.data_u8[0] == 2) {
+            if (source->m_data.data1.data_u8[0] == ITEM_TYPE_MAG) {
                 copy_inventory_item(slots + 1, source);
             }
         }
@@ -1144,7 +1145,7 @@ int TAdSinglePlyChrSelectGC::get_game_mode() {
 
 s32 TItemData::is_frame() {
     bool result = false;
-    if (data1.data_u8[0] == 1 && data1.data_u8[1] == 1) {
+    if (data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_FRAME) {
         result = true;
     }
     return result;

@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/technique/TechniqueBoost.h"
 #include "pso/player/PlayerClassFlags.h"
+#include "pso/item/ItemType.h"
 
 struct TObjPlayer;
 class TObjChara;
@@ -250,7 +251,7 @@ struct WeaponRangeRecord {
 
 // The per-group range records, then the special ones the rules pick.
 struct WeaponRangeTable {
-    WeaponRangeRecord groups[170];
+    WeaponRangeRecord groups[WEAPON_GROUP_COUNT];
     WeaponRangeRecord specials[6];
 };
 
