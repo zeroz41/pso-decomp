@@ -52,6 +52,7 @@
 #include "pso/system/scene/TScene.h"
 #include "pso/object/container/TObjContainerBase.h"
 #include "pso/object/base/TObjChara.h"
+#include "pso/object/base/ActorFlags.h"
 
 #include "pso/boss/barbaray/TBoss7Crawfish.h"
 #include "pso/player/TObjPlayer.h"
@@ -168,6 +169,8 @@
 #include "pso/ui/Language.h"
 #include "pso/item/ItemType.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 extern "C" {
 TObjPlayerSet *find_player_arrival_set(TObjPlayer *player, s32 slot);
@@ -1151,8 +1154,8 @@ void TObjPlayer::reset_motion_fields() {
     this->restore_state_on_area_entry();
     reset_pending_action();
     if (this->is_locally_controlled() && TObjPlayer::is_in_city() && !this->check_flag(0x800) &&
-        (this->test_actor_flags(0x800) || (this->get_actor_hp() <= 0))) {
-        this->clear_actor_flags((u32)(0x800));
+        (this->test_actor_flags(ACTOR_FLAG_DEAD) || (this->get_actor_hp() <= 0))) {
+        this->clear_actor_flags((u32)ACTOR_FLAG_DEAD);
         if (TObjPlayer::is_in_quest()) {
             send_use_medical_center();
         } else {
@@ -1208,7 +1211,7 @@ s32 TObjPlayer::setup_control_role(s32 role) {
     } else {
         return 0;
     }
-    this->actorFlags |= 0x10000000;
+    this->actorFlags |= ACTOR_FLAG_PLAYER;
     init_collision_body();
     return register_player_slot() != 1 ? 1 : 0;
 }
@@ -1229,7 +1232,7 @@ void TObjPlayer::run_task() {
     calc_attach_pos();
     copy_position();
     calc_marker_position(&marker_position, this);
-    if (test_actor_flags(0x800)) {
+    if (test_actor_flags(ACTOR_FLAG_DEAD)) {
         refresh_collision_body_centers();
     } else if (!pk_state.is_enabled()) {
         switch (control_state) {
@@ -1895,7 +1898,7 @@ s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
         b.stats.ata = clamp_s32(b.stats.ata, 0, ((s16 *)get_class_stat_entry())[5]);
         b.stats.lck = clamp_s32(b.stats.lck, 0, ((s16 *)get_class_stat_entry())[6]);
         out->set(this, &b, &a, &d);
-        rate = this->get_status_effect_amount(2);
+        rate = this->get_status_effect_amount(STATUS_SLOT_ATTACK);
         {
             s16 range;
             slot = b.stats.atp;
@@ -1906,7 +1909,7 @@ s32 TObjPlayer::preview_equip_stats(PlayerRequirementStats *out, u8 *incoming) {
             range = a.get_atp_max() - a.get_atp_min();
             out->atp = atp + (s32)__fmadds((f32)range, rate, (f32)range);
         }
-        rate = this->get_status_effect_amount(3);
+        rate = this->get_status_effect_amount(STATUS_SLOT_DEFENSE);
         out->dfp = (s32)__fmadds((f32)out->dfp, rate, (f32)out->dfp);
         return 1;
     }
@@ -1946,7 +1949,7 @@ s32 TObjPlayer::preview_unequip_stats(PlayerRequirementStats *out, s32 key) {
         }
     }
     out->set(this, &c, &a, &b);
-    k = this->get_status_effect_amount(2);
+    k = this->get_status_effect_amount(STATUS_SLOT_ATTACK);
     i = c.stats.atp;
     {
         s16 sl = i;
@@ -1955,7 +1958,7 @@ s32 TObjPlayer::preview_unequip_stats(PlayerRequirementStats *out, s32 key) {
     d = a.get_atp_max() - a.get_atp_min();
     out->atp = base + (s32)__fmadds((f32)d, k, (f32)d);
     {
-        f32 k2 = this->get_status_effect_amount(3);
+        f32 k2 = this->get_status_effect_amount(STATUS_SLOT_DEFENSE);
         out->dfp = __fmadds((f32)out->dfp, k2, (f32)out->dfp);
     }
     return 2;
@@ -2662,8 +2665,8 @@ s32 TObjPlayer::find_inventory_item_id(s8 kind, s8 group) {
 }
 
 s32 TWindowSubItem::is_usable(TObjPlayer *player) {
-    if ((player->is_action_active() != 0U) || !player->test_action_mask(0x43001E) || player->test_actor_flags(0x20) ||
-        player->check_player_flag1()) {
+    if ((player->is_action_active() != 0U) || !player->test_action_mask(0x43001E) ||
+        player->test_actor_flags(ACTOR_STATUS_FREEZE) || player->check_player_flag1()) {
         return 0;
     }
     return 1;
@@ -2980,7 +2983,7 @@ void TObjPlayer::update_status_effects() {
         set_actor_flags(0x04000000);
     }
     if ((this->hp) <= 0) {
-        set_actor_flags(0xA00);
+        set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
     }
     this->contact_surface.update_timer();
 }
@@ -4061,16 +4064,16 @@ s32 TObjPlayer::get_recovery_need_flags() {
     if (this->tp < this->tpmax) {
         flags |= 2;
     }
-    if (test_actor_flags(0x3F)) {
+    if (test_actor_flags(ACTOR_STATUS_AILMENT_MASK)) {
         flags |= 4;
     }
-    switch (this->get_status_effect_type(2)) {
-    case 11:
+    switch (this->get_status_effect_type(STATUS_SLOT_ATTACK)) {
+    case ATTACK_KIND_JELLEN:
         flags |= 4;
         break;
     }
-    switch (this->get_status_effect_type(3)) {
-    case 12:
+    switch (this->get_status_effect_type(STATUS_SLOT_DEFENSE)) {
+    case ATTACK_KIND_ZALURE:
         flags |= 4;
         break;
     }
@@ -4438,12 +4441,12 @@ s32 TObjPlayer::can_use_item(TItem *item) {
         case TOOL_GROUP_STATUS_CURE:
             switch (item->get_item_index()) {
             case 0:
-                if (!test_actor_flags(1)) {
+                if (!test_actor_flags(ACTOR_STATUS_POISON)) {
                     return 0;
                 }
                 break;
             case 1:
-                if (!test_actor_flags(2)) {
+                if (!test_actor_flags(ACTOR_STATUS_PARALYSIS)) {
                     return 0;
                 }
                 break;
@@ -4812,34 +4815,34 @@ void handle_6x0D_remove_status_effect(G_AddOrRemoveStatusEffect_6x0C_6x0D *comma
 
 void TObjPlayer::dispatch_status_effect_msg(StatStatusReceipt effect) {
     switch (effect.kind) {
-    case 15:
+    case ATTACK_KIND_POISON:
         this->apply_poison_status();
         break;
-    case 16:
+    case ATTACK_KIND_PARALYSIS:
         this->apply_paralysis();
         break;
-    case 17:
+    case ATTACK_KIND_SLOW:
         this->apply_slow_status();
         break;
-    case 18:
+    case ATTACK_KIND_CONFUSE:
         this->apply_confusion_status();
         break;
-    case 3:
+    case ATTACK_KIND_THUNDER:
         this->apply_shock_status();
         break;
-    case 2:
+    case ATTACK_KIND_ICE:
         this->apply_movement_ailment(0);
         break;
-    case 7:
+    case ATTACK_KIND_ANTI:
         this->clear_harmful_statuses();
         break;
-    case 9:
-    case 11: {
+    case ATTACK_KIND_SHIFTA:
+    case ATTACK_KIND_JELLEN: {
         StatStatusReceipt tmp = effect;
         this->apply_attack_stat_status(&tmp);
     } break;
-    case 10:
-    case 12: {
+    case ATTACK_KIND_DEBAND:
+    case ATTACK_KIND_ZALURE: {
         StatStatusReceipt tmp2 = effect;
         this->apply_defense_stat_status(&tmp2);
     } break;
@@ -4852,39 +4855,39 @@ void TObjPlayer::remove_status_effect(StatStatusReceipt effect) {
     f32 base;
 
     switch (effect.kind) {
-    case 0:
-        chara->actorFlags = (s32)(chara->actorFlags & 0xFFFFFFFC);
-        amount = -chara->get_status_effect_amount(0);
+    case STATUS_SLOT_AILMENT_A:
+        chara->actorFlags = (s32)(chara->actorFlags & ~ACTOR_STATUS_SLOT0_MASK);
+        amount = -chara->get_status_effect_amount(STATUS_SLOT_AILMENT_A);
         base = chara->get_base_evp();
         base *= amount;
         chara->adjust_evp((s32)base);
-        chara->status_effects[0].clear();
+        chara->status_effects[STATUS_SLOT_AILMENT_A].clear();
         return;
-    case 1:
-        chara->actorFlags = (s32)(chara->actorFlags & 0xFFFFFFC3);
-        amount = -chara->get_status_effect_amount(1);
+    case STATUS_SLOT_AILMENT_B:
+        chara->actorFlags = (s32)(chara->actorFlags & ~ACTOR_STATUS_SLOT1_MASK);
+        amount = -chara->get_status_effect_amount(STATUS_SLOT_AILMENT_B);
         base = chara->get_base_evp();
         base *= amount;
         chara->adjust_evp((s32)base);
-        chara->status_effects[1].clear();
+        chara->status_effects[STATUS_SLOT_AILMENT_B].clear();
         return;
-    case 2:
-        amount = -chara->get_status_effect_amount(2);
+    case STATUS_SLOT_ATTACK:
+        amount = -chara->get_status_effect_amount(STATUS_SLOT_ATTACK);
         base = chara->get_base_atp();
         base *= amount;
         chara->adjust_atp((s32)base);
-        amount = -chara->get_status_effect_amount(2);
+        amount = -chara->get_status_effect_amount(STATUS_SLOT_ATTACK);
         base = chara->get_base_atp_range();
         base *= amount;
         chara->adjust_atp_range((s32)base);
-        chara->status_effects[2].clear();
+        chara->status_effects[STATUS_SLOT_ATTACK].clear();
         return;
-    case 3:
-        amount = -chara->get_status_effect_amount(3);
+    case STATUS_SLOT_DEFENSE:
+        amount = -chara->get_status_effect_amount(STATUS_SLOT_DEFENSE);
         base = chara->get_base_dfp();
         base *= amount;
         chara->adjust_dfp((s32)base);
-        chara->status_effects[3].clear();
+        chara->status_effects[STATUS_SLOT_DEFENSE].clear();
         return;
     }
 }
@@ -4892,46 +4895,46 @@ void TObjPlayer::remove_status_effect(StatStatusReceipt effect) {
 void TObjPlayer::cancel_status_effects() {
     f32 amount;
     f32 base;
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFFFFFC);
-    amount = -this->get_status_effect_amount(0);
+    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_SLOT0_MASK);
+    amount = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A);
     base = this->get_base_evp();
     this->adjust_evp((s32)(base * amount));
-    this->status_effects[0].clear();
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFFFFC3);
-    amount = -this->get_status_effect_amount(1);
+    this->status_effects[STATUS_SLOT_AILMENT_A].clear();
+    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_SLOT1_MASK);
+    amount = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B);
     base = this->get_base_evp();
     this->adjust_evp((s32)(base * amount));
-    this->status_effects[1].clear();
-    amount = -this->get_status_effect_amount(2);
+    this->status_effects[STATUS_SLOT_AILMENT_B].clear();
+    amount = -this->get_status_effect_amount(STATUS_SLOT_ATTACK);
     base = this->get_base_atp();
     this->adjust_atp((s32)(base * amount));
-    amount = -this->get_status_effect_amount(2);
+    amount = -this->get_status_effect_amount(STATUS_SLOT_ATTACK);
     base = this->get_base_atp_range();
     this->adjust_atp_range((s32)(base * amount));
-    this->status_effects[2].clear();
-    amount = -this->get_status_effect_amount(3);
+    this->status_effects[STATUS_SLOT_ATTACK].clear();
+    amount = -this->get_status_effect_amount(STATUS_SLOT_DEFENSE);
     base = this->get_base_dfp();
     this->adjust_dfp((s32)(base * amount));
-    this->status_effects[3].clear();
+    this->status_effects[STATUS_SLOT_DEFENSE].clear();
 }
 
 s32 TObjPlayer::is_flag30_8_set() {
     if (this->is_item_area_enabled_here()) {
-        return this->test_actor_flags(8);
+        return this->test_actor_flags(ACTOR_STATUS_SLOW);
     }
     return 0;
 }
 
 s32 TObjPlayer::is_flag30_10_set() {
     if (this->is_item_area_enabled_here()) {
-        return this->test_actor_flags(0x10);
+        return this->test_actor_flags(ACTOR_STATUS_CONFUSE);
     }
     return 0;
 }
 
 s32 TObjPlayer::check_flag30_bit20() {
     if (this->is_item_area_enabled_here()) {
-        return test_actor_flags(0x20);
+        return test_actor_flags(ACTOR_STATUS_FREEZE);
     }
     return 0;
 }
@@ -4996,44 +4999,44 @@ void TObjPlayer::sync_status_effect_flags() {
     StatStatusReceipt item;
     u32 diff;
     item.power = player_zero;
-    diff = (this->sent_status_flags ^ this->actorFlags) & 0x3F;
+    diff = (this->sent_status_flags ^ this->actorFlags) & ACTOR_STATUS_AILMENT_MASK;
     if (diff != 0) {
-        if (diff & 3) {
-            if (this->actorFlags & 3) {
-                if (this->actorFlags & 1) {
-                    item.kind = 15;
+        if (diff & ACTOR_STATUS_SLOT0_MASK) {
+            if (this->actorFlags & ACTOR_STATUS_SLOT0_MASK) {
+                if (this->actorFlags & ACTOR_STATUS_POISON) {
+                    item.kind = ATTACK_KIND_POISON;
                 }
-                if (this->actorFlags & 2) {
-                    item.kind = 16;
-                }
-                this->send_status_effect_add(item);
-            } else {
-                item.kind = 0;
-                this->send_status_effect_remove(item);
-            }
-        }
-        if (diff & 0x3C) {
-            if (this->actorFlags & 0x3C) {
-                if (this->actorFlags & 8) {
-                    item.kind = 17;
-                }
-                if (this->actorFlags & 0x10) {
-                    item.kind = 18;
-                }
-                if (this->actorFlags & 0x20) {
-                    item.kind = 2;
-                }
-                if (this->actorFlags & 4) {
-                    item.kind = 3;
+                if (this->actorFlags & ACTOR_STATUS_PARALYSIS) {
+                    item.kind = ATTACK_KIND_PARALYSIS;
                 }
                 this->send_status_effect_add(item);
             } else {
-                item.kind = 1;
+                item.kind = STATUS_SLOT_AILMENT_A;
                 this->send_status_effect_remove(item);
             }
         }
-        if (diff & 0x40) {
-            item.kind = 7;
+        if (diff & ACTOR_STATUS_SLOT1_MASK) {
+            if (this->actorFlags & ACTOR_STATUS_SLOT1_MASK) {
+                if (this->actorFlags & ACTOR_STATUS_SLOW) {
+                    item.kind = ATTACK_KIND_SLOW;
+                }
+                if (this->actorFlags & ACTOR_STATUS_CONFUSE) {
+                    item.kind = ATTACK_KIND_CONFUSE;
+                }
+                if (this->actorFlags & ACTOR_STATUS_FREEZE) {
+                    item.kind = ATTACK_KIND_ICE;
+                }
+                if (this->actorFlags & ACTOR_STATUS_SHOCK) {
+                    item.kind = ATTACK_KIND_THUNDER;
+                }
+                this->send_status_effect_add(item);
+            } else {
+                item.kind = STATUS_SLOT_AILMENT_B;
+                this->send_status_effect_remove(item);
+            }
+        }
+        if (diff & ACTOR_FLAG_STATUS_CLEANSE) {
+            item.kind = ATTACK_KIND_ANTI;
             this->send_status_effect_add(item);
         }
         this->sent_status_flags = this->actorFlags;
@@ -5043,32 +5046,32 @@ void TObjPlayer::sync_status_effect_flags() {
 void TObjPlayer::resend_status_effects() {
     StatStatusReceipt item;
     item.power = player_zero;
-    if (this->test_actor_flags(1)) {
-        item.kind = 15;
+    if (this->test_actor_flags(ACTOR_STATUS_POISON)) {
+        item.kind = ATTACK_KIND_POISON;
         this->dispatch_status_effect_msg(item);
     }
-    if (this->test_actor_flags(2)) {
-        item.kind = 16;
+    if (this->test_actor_flags(ACTOR_STATUS_PARALYSIS)) {
+        item.kind = ATTACK_KIND_PARALYSIS;
         this->dispatch_status_effect_msg(item);
     }
-    if (this->test_actor_flags(0x40)) {
-        item.kind = 7;
+    if (this->test_actor_flags(ACTOR_FLAG_STATUS_CLEANSE)) {
+        item.kind = ATTACK_KIND_ANTI;
         this->dispatch_status_effect_msg(item);
     }
-    if (this->test_actor_flags(8)) {
-        item.kind = 17;
+    if (this->test_actor_flags(ACTOR_STATUS_SLOW)) {
+        item.kind = ATTACK_KIND_SLOW;
         this->dispatch_status_effect_msg(item);
     }
-    if (this->test_actor_flags(0x10)) {
-        item.kind = 18;
+    if (this->test_actor_flags(ACTOR_STATUS_CONFUSE)) {
+        item.kind = ATTACK_KIND_CONFUSE;
         this->dispatch_status_effect_msg(item);
     }
-    if (this->test_actor_flags(0x20)) {
-        item.kind = 2;
+    if (this->test_actor_flags(ACTOR_STATUS_FREEZE)) {
+        item.kind = ATTACK_KIND_ICE;
         this->dispatch_status_effect_msg(item);
     }
-    if (this->test_actor_flags(4)) {
-        item.kind = 3;
+    if (this->test_actor_flags(ACTOR_STATUS_SHOCK)) {
+        item.kind = ATTACK_KIND_THUNDER;
         this->dispatch_status_effect_msg(item);
     }
 }
@@ -5138,7 +5141,7 @@ void handle_6x2F_change_player_hp(G_ChangePlayerHP_6x2F *command) {
     if (player == 0) {
         return;
     }
-    if (player->test_actor_flags(0x800)) {
+    if (player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         return;
     }
     switch (pkt.type) {
@@ -5909,7 +5912,7 @@ void record_damage_stats(TObjChara *victim, TObjBase *attacker, s32 damage) {
             (owner = static_cast<TOMineTrap *>(source)->get_owner_entity_id()) != 0xFFFF) {
             source = find_entity_by_id(owner);
         }
-        if (!static_cast<TObjCollidable *>(source)->test_actor_flags(0x10000000)) {
+        if (!static_cast<TObjCollidable *>(source)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
             if (victim->is_locally_controlled()) {
                 accumulate_damage_stats(&static_cast<TObjPlayer *>(victim)->battle_score.damage_taken, source, damage);
             }
@@ -5935,7 +5938,7 @@ void record_damage_stats(TObjChara *victim, TObjBase *attacker, s32 damage) {
 void handle_6x8E(void) {}
 
 void TObjPlayer::apply_camera_shake(TObjCollidable *target, s32 damage) {
-    if (is_technique_ready() && !target->test_actor_flags(0x10000000) && is_locally_controlled()) {
+    if (is_technique_ready() && !target->test_actor_flags(ACTOR_FLAG_PLAYER) && is_locally_controlled()) {
         accumulate_damage_stats(&battle_score.damage_given, target, damage);
     }
 }
@@ -5962,7 +5965,7 @@ void handle_6x8F_add_battle_damage_scores(G_AddBattleDamageScores_6x8F *command)
     if ((u16)target->get_entity_id() != (u16)player->get_entity_id()) {
         accumulate_damage_stats(&player->battle_score.damage_given, target, pkt.amount);
     }
-    if (!target->test_actor_flags(0x10000000)) {
+    if (!target->test_actor_flags(ACTOR_FLAG_PLAYER)) {
         return;
     }
     other = get_player_by_client_id((u16)target->get_entity_id());
@@ -5988,7 +5991,7 @@ s32 TObjPlayer::calc_battle_score() {
     v -= (f32)battle_score.damage_taken.get_total();
     v += (f32)battle_score.kills.get_total();
     v -= (f32)battle_score.deaths.get_total();
-    if (!test_actor_flags(0x800)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD)) {
         v += (f32)get_actor_meseta() * battle_score.meseta.get_bonus_weight();
     }
     return (s32)v;
@@ -6227,7 +6230,7 @@ void queue_player_kill(TObjPlayer *player) {
 
 void mark_player_killed(TObjPlayer *player) {
     if (player != NULL) {
-        player->set_actor_flags(0xA00);
+        player->set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
     }
 }
 
@@ -6301,7 +6304,7 @@ TPlayerLobbyMarker *TObjPlayer::set_lobby_marker(u8 material) {
 }
 
 void TObjPlayer::resurrect() {
-    this->clear_actor_flags(0x800);
+    this->clear_actor_flags(ACTOR_FLAG_DEAD);
     restore_hp_tp();
 }
 

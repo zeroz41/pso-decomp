@@ -59,6 +59,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 /* A half's one collision sphere (init_collision_body_parts in the constructor). */
 CollisionBody panbara_collision_body[1] = {
@@ -104,9 +105,9 @@ const s32 panbara_parent_rotation_table[2] = { -ANGLE_DEGREES(58), ANGLE_DEGREES
 const f32 panbara_target_range[2] = { 100.0f, 80.0f };
 
 // attack_target_player copies these (not indexed).
-const DirectAttackPayload panbara_melee_attack_payload[1] = { { 0, 0.0f } };
+const DirectAttackPayload panbara_melee_attack_payload[1] = { { ATTACK_KIND_PHYSICAL, 0.0f } };
 
-const DirectAttackPayload panbara_fallback_attack_payload[1] = { { 0, 0.0f } };
+const DirectAttackPayload panbara_fallback_attack_payload[1] = { { ATTACK_KIND_PHYSICAL, 0.0f } };
 
 const f32 panbara_max_move_speed[2] = { 0.6f, 0.3f };
 
@@ -395,7 +396,7 @@ void TObjEnePanBARA::run_hit_reaction() {
     case 6:
         break;
     default:
-        actorFlags &= ~0x200;
+        actorFlags &= ~ACTOR_FLAG_HIT;
         set_state(6);
         break;
     }

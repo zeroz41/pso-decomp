@@ -1,7 +1,9 @@
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -317,7 +319,7 @@ void TBoss6Mine::explode_damage_players() {
             if (!(vector_length(&v) > 22.5f)) {
                 DirectAttackPayload h;
                 s32 damage = TBoss6PlotFalz::rand_vary_count(this->damage, 0.1f);
-                h.kind = 1;
+                h.kind = ATTACK_KIND_FIRE;
                 h.power = damage;
                 player->receive_direct_attack(this, h, 0, -1, -1);
             }
@@ -390,7 +392,7 @@ void TBoss6Mine::copy_pos() {
 }
 
 void TBoss6Mine::run_hit_reaction() {
-    this->actorFlags = (this->actorFlags & 0xfffffdff);
+    this->actorFlags = (this->actorFlags & ~ACTOR_FLAG_HIT);
     this->fade_amount = 1.0f;
 }
 

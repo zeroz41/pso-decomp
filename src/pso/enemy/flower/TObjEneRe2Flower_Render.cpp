@@ -27,6 +27,7 @@ struct NJS_OBJECT;
 #include <ginja/DebugFont.h>
 #include "pso/boss/DragonAttackParams.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -212,7 +213,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
         break;
     case 3:
         if (state_step > 450) {
-            actorFlags |= 0x800;
+            actorFlags |= ACTOR_FLAG_DEAD;
             transition_enemy_state(10);
             VecCopy(&v, &position);
             v.y += re2_flower_five;

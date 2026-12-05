@@ -30,6 +30,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PlayerSlots.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
 
 static CollisionBody volopt_missile_collision_body[1] = {
     { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x8101 },
@@ -129,12 +130,12 @@ void TBoss3VoloptMissile::render() {
 }
 
 void TBoss3VoloptMissile::explode_and_destroy() {
-    DirectAttackPayload attack = { 0, 0.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_PHYSICAL, 0.0f };
     s32 i;
     TObjChara *target;
     attack.power = TBoss3VoloptP02::get_int_param(0);
     if (TBoss3Volopt::is_v2_mode() && (1.0f / 32768.0f) * (f32)rand() < 0.16666667f) {
-        attack.kind = 17;
+        attack.kind = ATTACK_KIND_SLOW;
     }
     play_sound_effect(0x4003AD15, &position, 0, 0);
     play_sound_effect(0x4001C112, &position, 0, 0);

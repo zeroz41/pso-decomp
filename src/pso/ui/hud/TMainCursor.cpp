@@ -545,7 +545,7 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
         case 14:
             cur->set_body_include_mask(0x8000);
             cur->set_body_exclude_mask(0);
-            cur->set_actor_include_mask(0x60000000);
+            cur->set_actor_include_mask(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
             cur->set_actor_exclude_mask(0x40800);
             scratch_vec5.x = __fmadds(50.0f, sin_table_lookup(player->rotation.y), player->body_center.x);
             scratch_vec5.y = player->body_center.y;
@@ -563,10 +563,10 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
         case 12:
             if (player->pk_state.is_enabled()) {
                 cur->set_body_include_mask(0xA000);
-                cur->set_actor_include_mask(0x30000000);
+                cur->set_actor_include_mask(ACTOR_FLAG_PLAYER | ACTOR_FLAG_ENEMY);
             } else {
                 cur->set_body_include_mask(0x8000);
-                cur->set_actor_include_mask(0x20000000);
+                cur->set_actor_include_mask(ACTOR_FLAG_ENEMY);
             }
             cur->set_body_exclude_mask(0x30000);
             cur->set_actor_exclude_mask(0xC0040800);
@@ -585,10 +585,10 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
         activate_action_channel(cur);
         if (!player->pk_state.is_enabled()) {
             cur->set_body_include_mask(0x8000);
-            cur->set_actor_include_mask(0x20000000);
+            cur->set_actor_include_mask(ACTOR_FLAG_ENEMY);
         } else {
             cur->set_body_include_mask(0xA000);
-            cur->set_actor_include_mask(0x30000000);
+            cur->set_actor_include_mask(ACTOR_FLAG_PLAYER | ACTOR_FLAG_ENEMY);
         }
         cur->set_body_exclude_mask(0);
         cur->set_actor_exclude_mask(0xD0040800);
@@ -612,13 +612,13 @@ void TLockOnCursor::setup_action_channel(TObjPlayer *player, s32 slot, s16 kind,
 void TLockOnCursor::setup_flags(TObjPlayer *player, LockOnActionSlot *main_cursor) {
     main_cursor->set_body_include_mask(0x2000);
     main_cursor->set_body_exclude_mask(0x3C000);
-    main_cursor->set_actor_include_mask(0x800);
+    main_cursor->set_actor_include_mask(ACTOR_FLAG_DEAD);
     main_cursor->set_actor_exclude_mask(0xE0000000);
 }
 
 void TLockOnCursor::set_display_flags(TObjPlayer *player, LockOnActionSlot *main_cursor) {
     main_cursor->set_body_include_mask(0x2000);
-    main_cursor->set_actor_include_mask(0x10000000);
+    main_cursor->set_actor_include_mask(ACTOR_FLAG_PLAYER);
     main_cursor->set_actor_exclude_mask(0xE0000800);
     if (!is_technique_ready()) {
         main_cursor->set_body_exclude_mask(0x30000);
@@ -634,11 +634,11 @@ void TLockOnCursor::set_display_flags(TObjPlayer *player, LockOnActionSlot *main
 void TLockOnCursor::set_cursor_color(TObjPlayer *player, LockOnActionSlot *main_cursor) {
     if (player->pk_state.is_enabled()) {
         main_cursor->set_body_include_mask(0xA000);
-        main_cursor->set_actor_include_mask(0x70000000);
+        main_cursor->set_actor_include_mask(ACTOR_FLAG_PLAYER | ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
         return;
     }
     main_cursor->set_body_include_mask(0x8000);
-    main_cursor->set_actor_include_mask(0x60000000);
+    main_cursor->set_actor_include_mask(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
 }
 
 s32 TLockOnCursor::get_action_cursor_priority(TObjPlayer *player, s32 index) {
@@ -844,12 +844,12 @@ s32 TMainCursor::try_add_target_candidate(LockOnActionSlot *entry, TObjCollidabl
         return 0;
     }
     if (!is_technique_ready()) {
-        if (owner->get_room() != (stat = candidate->get_room()) && (candidate->actorFlags & 0x60000000) == 0x20000000 &&
-            stat != -1) {
+        if (owner->get_room() != (stat = candidate->get_room()) &&
+            (candidate->actorFlags & (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT)) == ACTOR_FLAG_ENEMY && stat != -1) {
             return 0;
         }
     }
-    if (owner->test_actor_flags(0xA00)) {
+    if (owner->test_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD)) {
         return 0;
     }
     if (candidate == NULL || !candidate->all_parents_unqueued_for_destruction()) {

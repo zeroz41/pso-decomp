@@ -63,6 +63,8 @@
 #include "ArrayCount.h"
 #include "fused.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
@@ -289,7 +291,7 @@ void apply_tenchu_hits(TObject *source) {
         }
         if (hit != 0) {
             DirectAttackPayload h;
-            h.kind = 0;
+            h.kind = ATTACK_KIND_PHYSICAL;
             h.power = power;
             player->receive_direct_attack((TObjBase *)source, h, 0, -1, -1);
         }
@@ -382,7 +384,7 @@ TBoss4Type1::~TBoss4Type1() {
 }
 
 void TBoss4Type1::run_hit_reaction() {
-    actorFlags &= ~0x200;
+    actorFlags &= ~ACTOR_FLAG_HIT;
     hit = 1;
     hit_flash = 1.0f;
     play_sound_effect(0x4003A822, &position, 0, 1);
@@ -650,7 +652,7 @@ void TBoss4Type1::push_players_out_of_colliders() {
                 pl->set_position_from(&pos);
                 pl->save_previous_position();
                 pl->set_indexed_flags(0, 0x900000);
-                pl->actorFlags &= ~0x20;
+                pl->actorFlags &= ~ACTOR_STATUS_FREEZE;
             }
         }
     }

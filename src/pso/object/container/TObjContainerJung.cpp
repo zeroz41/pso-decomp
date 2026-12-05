@@ -144,7 +144,7 @@ NJS_TEXLIST *TObjContainerJungEx::get_textures(s32 index) {
 TObjContainerJung::TObjContainerJung(TObject *parent, ObjectSetData *set_data) : TObjContainerBase(parent, set_data) {
     m_name = container_jung_name;
     mode = 0;
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_jung_collision_desc, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -279,7 +279,7 @@ TObjContainerJungEx::TObjContainerJungEx(TObject *parent, ObjectSetData *set_dat
     : TObjContainerBase(parent, set_data) {
     m_name = container_jung_ex_name;
     mode = 0;
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_jung_collision_desc, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -385,7 +385,7 @@ TObjContainerJungEnemy::TObjContainerJungEnemy(TObject *parent, ObjectSetData *s
     m_name = container_jung_enemy_name;
     load_models();
     mode = 0;
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_jung_collision_desc, 1);
     register_object_by_id();
     VecCopy(&center, &position);

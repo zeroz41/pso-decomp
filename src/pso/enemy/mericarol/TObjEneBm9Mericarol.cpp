@@ -64,6 +64,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 // inferred: the per-phase colour the constructor gives its two TAttackTraceStrip effects.
 static const u32 mericarol_phase_effect_colors[3] = { 0xFFFD42E3, 0xFF39374B, 0xFFDEFB46 };
@@ -870,7 +871,7 @@ s32 TObjEneBm9Mericarol::check_attack_hits() {
             }
             if (obj_is_hit_receivable(p) && attack_target_history_add(attack_history, p) != 0) {
                 DirectAttackPayload t;
-                t.kind = 0;
+                t.kind = ATTACK_KIND_PHYSICAL;
                 t.power = mericarol_phase_param_table[get_phase()]->attack_power;
                 DirectAttackPayload payload = t;
                 if (p->receive_direct_attack(this, payload, 0, -1, -1) > 0.0f) {
@@ -1105,8 +1106,9 @@ void TObjEneBm9Mericarol::state_cast_technique(s32 reason) {
             if (is_passing_frame(10.0f)) {
                 VecCopy(&pos, &position);
                 pos.y += 20.0f;
-                TTecKafun::create(this, &pos, 5, 523, 524, mericarol_phase_param_table[get_phase()]->technique_value,
-                                  get_clamped_level(), mericarol_phase_param_table[get_phase()]->technique_radius);
+                TTecKafun::create(this, &pos, ATTACK_KIND_DARK, 523, 524,
+                                  mericarol_phase_param_table[get_phase()]->technique_value, get_clamped_level(),
+                                  mericarol_phase_param_table[get_phase()]->technique_radius);
                 play_sound_effect(remap_sound_for_area(0x3A80A), &position, 0, 0);
             }
             if (test_motion_held()) {

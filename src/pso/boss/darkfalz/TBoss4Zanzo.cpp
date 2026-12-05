@@ -215,7 +215,7 @@ TBoss4Type2::~TBoss4Type2() {
 void TBoss4Type2::run_hit_reaction() {
     hit = 1;
     hit_flash = 1.0f;
-    actorFlags &= ~0x200;
+    actorFlags &= ~ACTOR_FLAG_HIT;
     play_sound_effect(0x4003B723, &position, 0, 1);
 }
 

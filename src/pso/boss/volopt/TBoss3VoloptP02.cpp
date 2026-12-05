@@ -330,15 +330,15 @@ void TBoss3VoloptP02::run_task() {
         } else if (was_hit()) {
             if (TBoss3Volopt::is_v2_mode()) {
                 distribute_part_damage();
-                actorFlags &= ~0x200;
+                actorFlags &= ~ACTOR_FLAG_HIT;
                 position.y = 0.0f;
             } else {
                 run_hit_reaction();
             }
         }
         if (test_actor_flags(0x4000)) {
-            if (this->add_status_effect_timer(4, -1) <= 0) {
-                status_effects[4].clear();
+            if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
+                status_effects[STATUS_SLOT_ACTION_HOLD].clear();
                 clear_actor_flags(0x4000);
             }
         } else {
@@ -439,7 +439,7 @@ void TBoss3VoloptP02::set_action(u16 target_id) {
 }
 
 void TBoss3VoloptP02::check_and_trigger() {
-    if (!test_actor_flags(0x800) && !(behavior_flags & 0x40000)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & 0x40000)) {
         check_and_notify();
         behavior_flags &= ~1;
         this->update_if_active(11);
@@ -488,7 +488,7 @@ void TBoss3VoloptP02::update_state() {
         remaining = hit_timer - 1;
         hit_timer = remaining;
         if (remaining <= 0) {
-            actorFlags &= ~0x200;
+            actorFlags &= ~ACTOR_FLAG_HIT;
             behavior_flags &= ~1;
             next = previous_action;
             next_action = next;

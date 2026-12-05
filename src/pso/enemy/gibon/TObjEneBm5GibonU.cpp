@@ -14,6 +14,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
@@ -642,7 +643,7 @@ void TObjEneBm5GibonU::damage_linked_entity_type10() {
     TObjCollidable *r = find_entity_by_id(leader_id);
     if (r != 0) {
         DirectAttackPayload d;
-        d.kind = 10;
+        d.kind = ATTACK_KIND_DEBAND;
         d.power = 1.5f;
         receive_direct_attack(r, d, 0, -1, -1);
     }
@@ -652,7 +653,7 @@ void TObjEneBm5GibonU::damage_linked_entity() {
     TObjCollidable *r = find_entity_by_id(leader_id);
     if (r != 0) {
         DirectAttackPayload d;
-        d.kind = 9;
+        d.kind = ATTACK_KIND_SHIFTA;
         d.power = 1.5f;
         receive_direct_attack(r, d, 0, -1, -1);
     }

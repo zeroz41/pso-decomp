@@ -75,6 +75,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 player_stats *grass_base_stats;
 AttackParams **grass_attack_params; // the three attack parameter sets
@@ -402,7 +403,7 @@ void TObjGrass::refresh_target() {
             this->target = NULL;
             return;
         }
-        if (this->test_actor_flags(0x10)) {
+        if (this->test_actor_flags(ACTOR_STATUS_CONFUSE)) {
             i = 0;
             best_id = NO_ENTITY_ID;
             Vec v = grass_zero_vector;
@@ -766,7 +767,7 @@ s32 TObjGrass::is_target_in_attack_range() {
         if (target_id < FIRST_ENEMY_ID) {
             t = this->target;
             if (((TObjPlayer *)t)->check_player_flag1() == 1 ||
-                (enable_v2_features == 1 && t->test_actor_flags(0x20))) {
+                (enable_v2_features == 1 && t->test_actor_flags(ACTOR_STATUS_FREEZE))) {
                 T318 = TBL[0];
                 if (IN_RANGE()) {
                     BIND(0)
@@ -1413,7 +1414,7 @@ void TObjGrassWeb::apply_to_player() {
     this->state = 1;
     player = get_player_by_client_id(this->target_id);
     if ((player != NULL) && player->is_locally_controlled() && player->all_parents_unqueued_for_destruction() &&
-        !player->test_actor_flags(0x800)) {
+        !player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         TObjPlayer::play_effect(player, this->set_params[0], 1);
     }
 }

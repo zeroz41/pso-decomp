@@ -1,4 +1,5 @@
 #include "pso/render/GinjaTextureEntryCopy.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/memory.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -1942,7 +1943,7 @@ TObjEneMe3ShinowaMirage::TObjEneMe3ShinowaMirage(TObject *parent, TObjEneMe3Shin
     prev_position.y = -500.0f;
     body = bodies;
     body->center.y = -500.0f;
-    actorFlags |= 0x800;
+    actorFlags |= ACTOR_FLAG_DEAD;
     fade_color.a = 0.0f;
     fade_color.r = 0.0f;
     fade_color.g = 0.0f;
@@ -2001,8 +2002,8 @@ void TObjEneMe3ShinowaMirage::activate_mirage(s32 index) {
         VecCopy(&prev_position, &position);
         VecCopy(&bodies->center, &position);
         copy_xyz(&rotation, &owner->rotation);
-        actorFlags &= ~0x800;
-        actorFlags = 0x20000000;
+        actorFlags &= ~ACTOR_FLAG_DEAD;
+        actorFlags = ACTOR_FLAG_ENEMY;
         hp = hpmax;
         mirage_index = index;
         enemy_set_target_id(owner->get_target_id());
@@ -2064,7 +2065,7 @@ void TObjEneMe3ShinowaMirage::state_fade_out(s32 mode) {
             position.y = -500.0f;
             prev_position.y = -500.0f;
             bodies->center.y = -500.0f;
-            actorFlags |= 0x800;
+            actorFlags |= ACTOR_FLAG_DEAD;
         }
     case 5:
         return;

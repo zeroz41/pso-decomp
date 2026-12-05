@@ -30,6 +30,7 @@
 #include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
 #include "pso/enemy/EnemyRtIndex.h"
 
 CollisionBody gyaranzo_missile_collision_body = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x10D03,
@@ -157,7 +158,7 @@ void TObjEneGyaranzoMine::explode() {
                 break;
             }
             if (obj_is_hit_receivable(target) && target != owner) {
-                DirectAttackPayload hit = { 0, 0.0f };
+                DirectAttackPayload hit = { ATTACK_KIND_PHYSICAL, 0.0f };
                 hit.power = get_gyaranzo_missile_int_parameter(3);
                 target->receive_direct_attack(owner, hit, NULL, -1, -1);
             }

@@ -15,6 +15,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TTecZonde_class_name = "TTecZonde"; // TTecZonde__name
 
@@ -160,7 +161,7 @@ TTecZonde::~TTecZonde() {}
 
 void TTecZonde::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 3;
+    hit.kind = ATTACK_KIND_THUNDER;
     hit.power = this->params.power;
     if (!static_cast<TObjEneBeastBase *>(target)->test_elt_flag(0, 0x80)) {
         target->receive_direct_attack(source, hit, 0, TECHNIQUE_ZONDE, -1);

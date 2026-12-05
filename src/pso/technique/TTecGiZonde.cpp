@@ -20,6 +20,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TTecGiZonde_name_ref = "TTecGiZonde";
 
@@ -158,7 +159,7 @@ s32 TTecGiZonde::find_chain_targets() {
         a = (TObjChara *)find_entity_by_id(targetList.records[i].id);
         b = (TObjChara *)find_entity_by_id(targetList.records[i + 1].id);
         if (TObject::is_parents_unqueued(a) && TObject::is_parents_unqueued(b)) {
-            if ((a->actorFlags & 0x20000000) && (b->actorFlags & 0x20000000) &&
+            if ((a->actorFlags & ACTOR_FLAG_ENEMY) && (b->actorFlags & ACTOR_FLAG_ENEMY) &&
                 TObjCollidable::is_valid_and_active(a) && TObjCollidable::is_valid_and_active(b) &&
                 a->is_actor_dead() && b->is_actor_dead()) {
                 return 0;
@@ -210,7 +211,7 @@ s32 TTecGiZonde::find_chain_targets() {
 
 void TTecGiZonde::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 3;
+    hit.kind = ATTACK_KIND_THUNDER;
     hit.power = this->params.power;
     target->receive_direct_attack(this->source, hit, 0, TECHNIQUE_GIZONDE, -1);
 }

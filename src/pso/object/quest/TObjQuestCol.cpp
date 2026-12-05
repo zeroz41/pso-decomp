@@ -233,7 +233,7 @@ TObjQuestColALock::TObjQuestColALock(TObject *parent, ObjectSetData *set_data) :
     set_indexed_flags(0, 0xF0);
     bodies->offset.y += scale.y;
     refresh_collision_body_centers();
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
@@ -515,7 +515,7 @@ TObjQuestColALock2::TObjQuestColALock2(TObject *parent, ObjectSetData *set_data)
     set_indexed_flags(0, 0xF0);
     bodies->offset.y += scale.y;
     refresh_collision_body_centers();
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
     manager_kind = set_params[1];
     if (manager_kind < 0) {

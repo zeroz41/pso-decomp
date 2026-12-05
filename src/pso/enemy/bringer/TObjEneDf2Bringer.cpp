@@ -59,6 +59,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 void bringer_render_node_callback(NJS_OBJECT *);
 EnemyMoveParams bringer_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
@@ -418,7 +419,7 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
             }
             if (obj_is_hit_receivable(player) && attack_target_history_add(attack_history, player) != 0) {
                 DirectAttackPayload h;
-                h.kind = 0;
+                h.kind = ATTACK_KIND_PHYSICAL;
                 h.power = df2_bringer_params->rush_power;
                 player->receive_direct_attack(this, h, 0, -1, -1);
                 if (is_player_entity_id(player->get_entity_id())) {

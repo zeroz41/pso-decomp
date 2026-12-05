@@ -25,6 +25,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 // The mine's attack template: state_explode copies it, sets the power from the boss and
 // hands it to setup_attack_at_owner, whose setup_instance installs the collision radius.
@@ -427,7 +428,7 @@ void TBoss2Mine::set_launch_position_velocity(const Vec *start, const Vec *targe
     VecCopy(&position, &body_center);
     spike_angle = 0;
     hp = hpmax;
-    actorFlags &= ~0xA00;
+    actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
 }
 
 void TBoss2FloorMine::state_launch(s32 reason) {
@@ -588,7 +589,7 @@ void TBoss2TargetMine::init_launch(Vec *pos, TObjBase *owner, s32 slot) {
     VecCopy(&this->position, &this->body_center);
     this->spike_angle = 0;
     this->hp = this->hpmax;
-    this->actorFlags &= ~0xA00;
+    this->actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
 }
 
 void TBoss2TargetMine::state_launch(s32 reason) {

@@ -227,7 +227,7 @@ void TOHealGeneral::apply_heal_to_target() {
     u32 id = heal_target;
     if (id != NO_ENTITY_ID && id < FIRST_ENEMY_ID) {
         player = get_player_by_client_id(id);
-        if (player != NULL && !player->test_actor_flags(0x800) &&
+        if (player != NULL && !player->test_actor_flags(ACTOR_FLAG_DEAD) &&
             horizontal_distance_squared(&player->position, &position) < 225.0f) {
             add_actor_hp(player, 9);
             add_actor_tp(player, 9);

@@ -70,6 +70,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 // TObjPlayer member defined in TObjControl.cpp with no declaration in TObjPlayer.h.
 
@@ -773,7 +774,7 @@ void TObjEneMerillLia::update_kafun_attack() {
                 matrix_mult_vec(0, &offset, &pos);
             }
             pop_matrix();
-            TTecKafun::create(this, &pos, 15, 211, get_clamped_level(),
+            TTecKafun::create(this, &pos, ATTACK_KIND_POISON, 211, get_clamped_level(),
                               merill_lia_behavior_params[subtype]->kafun_value, 20.0f);
             play_kafun_sound();
         }

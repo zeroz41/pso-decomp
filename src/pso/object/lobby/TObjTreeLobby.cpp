@@ -15,6 +15,7 @@
 #include <ginja/MatrixReflect.h>
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/AttackKind.h"
 
 __declspec(section ".sdata") const char *bm_obj_lobby_tree_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_obj_lobby_tree_model_names[2] = { "lobby_yukieda_hachi.gj", NULL };
@@ -35,7 +36,7 @@ void TQuestDamageTask::run_task() {
     TObjPlayer *player = get_player_by_client_id(client_id);
     if (player != NULL) {
         DirectAttackPayload attack;
-        attack.kind = 21;
+        attack.kind = ATTACK_KIND_FIXED_DAMAGE;
         attack.power = damage;
         player->receive_direct_attack(player, attack, NULL, -1, -1);
         queue_destruction();

@@ -48,6 +48,7 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
 const char *bm_boss7_crawfish_motion_names[7] = { "begin_begin_body.njm",
@@ -158,7 +159,7 @@ TBoss7Crawfish::~TBoss7Crawfish() {
 }
 
 void TBoss7Crawfish::run_task() {
-    if ((mode != 5) && test_actor_flags(0x800)) {
+    if ((mode != 5) && test_actor_flags(ACTOR_FLAG_DEAD)) {
         change_state(4);
     }
     switch (mode) {
@@ -359,12 +360,12 @@ void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
         } else if (!target->obj_isState2_324()) {
             if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 if (((1.0f / 32768.0f) * (f32)rand()) <= 0.5f) {
-                    attack.kind = 16;
+                    attack.kind = ATTACK_KIND_PARALYSIS;
                 } else {
-                    attack.kind = 16;
+                    attack.kind = ATTACK_KIND_PARALYSIS;
                 }
             } else {
-                attack.kind = 18;
+                attack.kind = ATTACK_KIND_CONFUSE;
             }
             attack.power = 100.0f;
             target->receive_direct_attack(this, attack, &hit->target->bodies[hit->body], -1, -1);

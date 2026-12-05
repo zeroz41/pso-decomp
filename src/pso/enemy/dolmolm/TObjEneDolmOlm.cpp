@@ -679,7 +679,7 @@ void TObjEneDolmOlm::update_special_attack() {
                 if (!((TObjCollidable *)target)->test_actor_flags(0x4000000)) {
                     TObjPlayer *pl = get_player_by_client_id(id);
                     if (pl != 0 && pl->is_locally_controlled() && pl->all_parents_unqueued_for_destruction() &&
-                        !pl->test_actor_flags(0x800) && !pl->check_player_flag1()) {
+                        !pl->test_actor_flags(ACTOR_FLAG_DEAD) && !pl->check_player_flag1()) {
                         TObjPlayer::play_effect(
                             pl, (s32)(30.0f * (f32)dolm_olm_behavior_params_by_variant[variant]->special_power), 2);
                     }

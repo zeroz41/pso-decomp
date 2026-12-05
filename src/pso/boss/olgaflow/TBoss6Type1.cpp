@@ -1,5 +1,6 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/memory.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResource.h"
@@ -56,6 +57,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 // init_collision_body_parts copies these 7 spheres in TBoss6Type1__ct.
 CollisionBody TBoss6Type1::collision_body_parts[7] = {
@@ -544,7 +546,7 @@ void handle_6xA4_olga_flow_boss_actions(game_command_header *command) {
 }
 
 void TBoss6Type1::run_hit_reaction() {
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFFFDFF);
+    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIT);
     this->hit_flash = 1.0f;
     play_sound_effect(0x39E01, &node_points[1], 0, 1);
 }
@@ -1027,7 +1029,7 @@ void TBoss6Type1::update_beam_attack() {
                 if (!(vec3_dot(&A, &B) > 0.0f)) {
                     DirectAttackPayload attack;
                     s32 power = TBoss6PlotFalz::rand_vary_count(beam_damage, 0.1f);
-                    attack.kind = 0;
+                    attack.kind = ATTACK_KIND_PHYSICAL;
                     attack.power = power;
                     p->receive_direct_attack(this, attack, 0, -1, -1);
                 }
@@ -1164,7 +1166,7 @@ void TBoss6Type1::check_sweep_hits() {
                 if (inside != 0) {
                     s32 damage = TBoss6PlotFalz::rand_vary_count(sweep_damage, 0.1f);
                     DirectAttackPayload hit;
-                    hit.kind = 0;
+                    hit.kind = ATTACK_KIND_PHYSICAL;
                     hit.power = (f32)damage;
                     p->receive_direct_attack(this, hit, 0, -1, -1);
                 }
@@ -1262,7 +1264,7 @@ void TBoss6Type1::check_laser_hits() {
         }
         DirectAttackPayload attack;
         s32 power = TBoss6PlotFalz::rand_vary_count(laser_damage, 0.1f);
-        attack.kind = 0;
+        attack.kind = ATTACK_KIND_PHYSICAL;
         attack.power = power;
         pl->receive_direct_attack(this, attack, 0, -1, -1);
         VecCopy(&d0, pA);
@@ -1328,7 +1330,7 @@ void TBoss6Type1::damage_players_in_range() {
             if (!(vector_length(&v) > 10.0f)) {
                 DirectAttackPayload attack;
                 s32 power = TBoss6PlotFalz::rand_vary_count(center_damage, 0.1f);
-                attack.kind = 1;
+                attack.kind = ATTACK_KIND_FIRE;
                 attack.power = power;
                 p->receive_direct_attack(this, attack, 0, -1, -1);
             }

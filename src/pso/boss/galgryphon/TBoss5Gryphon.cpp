@@ -1,4 +1,5 @@
 #include "pso/system/SubtractiveRng.h"
+#include "pso/object/base/ActorFlags.h"
 #include <ginja/FloatRound.h>
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
@@ -699,9 +700,9 @@ void TBoss5Gryphon::run_task() {
     update_defense_stat_status();
     if (teammate_state == 0) {
         if (get_flag_bit6() != 0) {
-            this->actorFlags = (s32)(this->actorFlags | 0x800);
+            this->actorFlags = (s32)(this->actorFlags | ACTOR_FLAG_DEAD);
         } else {
-            this->actorFlags = (s32)(this->actorFlags & 0xFFFFF7FF);
+            this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_DEAD);
         }
         if (this->run_mode != 1) {
             if (was_hit()) {

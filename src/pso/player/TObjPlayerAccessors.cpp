@@ -370,7 +370,7 @@ int TObjPlayer::is_status_locked() {
 }
 
 int TObjPlayer::is_status_flag_200() {
-    return this->actorFlags & 0x200;
+    return this->actorFlags & ACTOR_FLAG_HIT;
 }
 
 void end_player_camera_pan(TObjPlayer *player) {

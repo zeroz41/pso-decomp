@@ -86,6 +86,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 // Class names the two constructors store in m_name (.sdata).
 const char *me3_stelth_class_name = stelth_class_name;
@@ -555,12 +556,12 @@ void TObjEneMe3Stelth::on_target_lost() {}
 
 void TObjEneMe3Stelth::set_intangible() {
     TObjEneDD::set_intangible();
-    add_immunity_flags(0x26);
+    add_immunity_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_STATUS_FREEZE);
 }
 
 void TObjEneMe3Stelth::clear_intangible() {
     TObjEneDD::clear_intangible();
-    remove_immunity_flags(0x26);
+    remove_immunity_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_STATUS_FREEZE);
 }
 
 void TObjEneMe3Stelth::apply_effect_pair() {}

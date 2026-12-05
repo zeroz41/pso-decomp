@@ -44,6 +44,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 static const char balclaw_body_class_name_text[] = "TObjEneBalClawBody";
 
@@ -404,7 +405,7 @@ void TObjEneBalClawBody::update_damage() {
         if (this->action_flags != 8U) {
             next_mode = 0;
             this->referenceHp = this->hp;
-            this->actorFlags &= ~0x200;
+            this->actorFlags &= ~ACTOR_FLAG_HIT;
             this->behavior_flags &= ~1;
             if (!this->is_form_1()) {
                 percent = this->get_int_parameter(0);
@@ -575,14 +576,14 @@ void TObjEneBalClawBody::update_attack() {
             if (((TObjChara *)this->target)->select_melee_contact_body(this, 1.0f) != 0) {
                 ((TObjChara *)this->target)->receive_physical_attack(this, 1.0f);
                 ((TObjChara *)this->target)->apply_knockback_from_attacker(this, 3.0f);
-                if (!(((TObjChara *)this->target)->actorFlags & 0x800) &&
+                if (!(((TObjChara *)this->target)->actorFlags & ACTOR_FLAG_DEAD) &&
                     ((TObjChara *)(this->target))->get_actor_hp() > 0) {
                     send_6x2F_change_player_hp(this->entity_id, this->targetId, 1);
                 }
             }
         }
         if (this->action_flags != 4) {
-            this->set_actor_flags(0x800);
+            this->set_actor_flags(ACTOR_FLAG_DEAD);
         }
         break;
     case -1:
@@ -664,7 +665,7 @@ void TObjEneBalClawBody::update_combined_attack() {
             if (this->is_passing_frame(10.0f)) {
                 if (((TObjChara *)this->target)->select_melee_contact_body(this, 1.0f) != 0) {
                     if (this->random_ratio() <= 0.1f) {
-                        DirectAttackPayload q = { 0xF, 0.0f };
+                        DirectAttackPayload q = { ATTACK_KIND_POISON, 0.0f };
                         ((TObjChara *)this->target)->receive_direct_attack(this, q, 0, -1, -1);
                     }
                     ((TObjChara *)this->target)->receive_physical_attack(this, 1.0f);

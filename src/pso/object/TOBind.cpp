@@ -51,7 +51,7 @@ TOBind::TOBind(ObjectSetData *set_data) : TObjCollidable(tl_05) {
     init_collision_body_parts(this, bind_collision_body_parts, 2);
     refresh_collision_body_centers();
     register_object_by_id();
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     index = set_params[0];
     if ((s32)index < 0) {
         index = 0;

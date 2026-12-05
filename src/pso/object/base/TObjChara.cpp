@@ -45,6 +45,7 @@
 #include "pso/enemy/TObjEnemy.h"
 
 #include "pso/object/base/TObjChara.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/ui/font/TFontSmallTask.h"
 
@@ -125,6 +126,9 @@
 #include "ArrayCount.h"
 #include "fused.h"
 #include "pso/system/Difficulty.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
+#include "pso/weapon/WeaponSpecialKind.h"
 
 class TObjPlayer;
 
@@ -482,11 +486,11 @@ void TObjChara::adjust_dfp(int amount) {
 }
 
 s16 TObjChara::get_eth() {
-    return this->element_resist[1];
+    return this->element_resist[ELEMENT_THUNDER];
 }
 
 s16 TObjChara::get_eic() {
-    return this->element_resist[2];
+    return this->element_resist[ELEMENT_ICE];
 }
 
 #pragma push
@@ -541,16 +545,16 @@ TObjChara::TObjChara(TObject *parent) : TObjMotion(parent) {
     this->lck = 0;
     this->ata = 0;
     this->unused = 0;
-    this->element_attack[4] = 0;
-    this->element_attack[3] = 0;
-    this->element_attack[2] = 0;
-    this->element_attack[1] = 0;
-    this->element_attack[0] = 0;
-    this->element_resist[4] = 0;
-    this->element_resist[3] = 0;
-    this->element_resist[2] = 0;
-    this->element_resist[1] = 0;
-    this->element_resist[0] = 0;
+    this->element_attack[ELEMENT_LIGHT] = 0;
+    this->element_attack[ELEMENT_DARK] = 0;
+    this->element_attack[ELEMENT_ICE] = 0;
+    this->element_attack[ELEMENT_THUNDER] = 0;
+    this->element_attack[ELEMENT_FIRE] = 0;
+    this->element_resist[ELEMENT_LIGHT] = 0;
+    this->element_resist[ELEMENT_DARK] = 0;
+    this->element_resist[ELEMENT_ICE] = 0;
+    this->element_resist[ELEMENT_THUNDER] = 0;
+    this->element_resist[ELEMENT_FIRE] = 0;
     this->rng.set_seed(this->entity_id);
     this->target_attribute_mask = 0;
     this->add_target_attributes(0);
@@ -685,14 +689,14 @@ s32 TObjChara::recalc_combat_stats(player_stats *base_stats, AttackParams *attac
     this->base_dfp = this->dfp = this->stat_block->stats.dfp + this->param_block->value_1c;
     this->ata = (s16)(0.1f * (f32)(this->stat_block->stats.ata + get_attack_params_ata()));
     this->lck = this->stat_block->stats.lck;
-    this->element_resist[0] = this->param_block->values[1];
-    this->element_resist[1] = this->param_block->values[3];
-    this->element_resist[2] = this->param_block->values[2];
-    this->element_resist[4] = this->param_block->values[4];
-    this->element_resist[3] = this->param_block->values[5];
-    this->adjust_atp((f32)this->get_base_atp() * this->get_status_effect_amount(2));
-    this->adjust_atp_range((f32)this->get_base_atp_range() * this->get_status_effect_amount(2));
-    this->adjust_dfp((f32)this->get_base_dfp() * this->get_status_effect_amount(3));
+    this->element_resist[ELEMENT_FIRE] = this->param_block->values[1];
+    this->element_resist[ELEMENT_THUNDER] = this->param_block->values[3];
+    this->element_resist[ELEMENT_ICE] = this->param_block->values[2];
+    this->element_resist[ELEMENT_LIGHT] = this->param_block->values[4];
+    this->element_resist[ELEMENT_DARK] = this->param_block->values[5];
+    this->adjust_atp((f32)this->get_base_atp() * this->get_status_effect_amount(STATUS_SLOT_ATTACK));
+    this->adjust_atp_range((f32)this->get_base_atp_range() * this->get_status_effect_amount(STATUS_SLOT_ATTACK));
+    this->adjust_dfp((f32)this->get_base_dfp() * this->get_status_effect_amount(STATUS_SLOT_DEFENSE));
     return 1;
 }
 
@@ -715,16 +719,16 @@ s32 TObjChara::set_motion_params(player_stats *base_stats) {
     this->base_dfp = this->dfp = this->stat_block->stats.dfp;
     this->ata = (s16)(0.1f * (f32)this->stat_block->stats.ata);
     this->lck = this->stat_block->stats.lck;
-    this->element_attack[3] = 0;
-    this->element_attack[4] = 0;
-    this->element_attack[2] = 0;
-    this->element_attack[1] = 0;
-    this->element_attack[0] = 0;
-    this->element_resist[3] = 0;
-    this->element_resist[4] = 0;
-    this->element_resist[2] = 0;
-    this->element_resist[1] = 0;
-    this->element_resist[0] = 0;
+    this->element_attack[ELEMENT_DARK] = 0;
+    this->element_attack[ELEMENT_LIGHT] = 0;
+    this->element_attack[ELEMENT_ICE] = 0;
+    this->element_attack[ELEMENT_THUNDER] = 0;
+    this->element_attack[ELEMENT_FIRE] = 0;
+    this->element_resist[ELEMENT_DARK] = 0;
+    this->element_resist[ELEMENT_LIGHT] = 0;
+    this->element_resist[ELEMENT_ICE] = 0;
+    this->element_resist[ELEMENT_THUNDER] = 0;
+    this->element_resist[ELEMENT_FIRE] = 0;
     return 1;
 }
 
@@ -733,7 +737,7 @@ f32 TObjPlayer::calc_distance_to_client(const TObjBase *actor, u16 client, Vec *
     f32 distance = 1.0e8f;
     if (client < 0x1000U) {
         TObjPlayer *player = get_player_by_client_id(client);
-        if (player != NULL && !(player->actorFlags & 0x800)) {
+        if (player != NULL && !(player->actorFlags & ACTOR_FLAG_DEAD)) {
             if (player->get_floor() == get_current_floor()) {
                 distance = calc_xz_distance_sq(actor, player, &direction);
                 if (delta != NULL) {
@@ -1077,7 +1081,7 @@ s32 TObjChara::is_target_in_attack_range() {
     if (target != NULL && attack_params != NULL && target->all_parents_unqueued_for_destruction() &&
         find_entity_by_id(target->get_entity_id()) != NULL) {
         t = target;
-        if (!(t->actorFlags & 0x800)) {
+        if (!(t->actorFlags & ACTOR_FLAG_DEAD)) {
             if (t->bodies != NULL) {
                 VecCopy(&base, &t->position);
                 for (i = 0; i < target->body_count; i++) {
@@ -1121,27 +1125,27 @@ s32 TObjChara::is_target_in_attack_range() {
 }
 
 s32 TObjChara::update_evp_status() {
-    if (this->test_actor_flags(0x40)) {
+    if (this->test_actor_flags(ACTOR_FLAG_STATUS_CLEANSE)) {
         this->clear_harmful_statuses();
         return 1;
     }
     if (this->obj_isState2_324()) {
-        if (!this->test_actor_flags(3)) {
-            switch (this->get_status_effect_type(0)) {
-            case 16:
-                adjust_evp((s32)(this->get_base_evp() * -this->get_status_effect_amount(0)));
+        if (!this->test_actor_flags(ACTOR_STATUS_SLOT0_MASK)) {
+            switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_A)) {
+            case ATTACK_KIND_PARALYSIS:
+                adjust_evp((s32)(this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A)));
                 break;
             }
-            this->status_effects[0].clear();
+            this->status_effects[STATUS_SLOT_AILMENT_A].clear();
         }
-        if (!this->test_actor_flags(0x3C)) {
-            switch (this->get_status_effect_type(1)) {
-            case 2:
-            case 3:
-                adjust_evp((s32)(this->get_base_evp() * -this->get_status_effect_amount(1)));
+        if (!this->test_actor_flags(ACTOR_STATUS_SLOT1_MASK)) {
+            switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+            case ATTACK_KIND_ICE:
+            case ATTACK_KIND_THUNDER:
+                adjust_evp((s32)(this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
                 break;
             }
-            this->status_effects[1].clear();
+            this->status_effects[STATUS_SLOT_AILMENT_B].clear();
         }
     }
     return 0;
@@ -1150,10 +1154,10 @@ s32 TObjChara::update_evp_status() {
 s32 TObjChara::update_poison_status() {
     s32 dmg;
 
-    if (this->test_actor_flags(1)) {
-        if ((this->add_status_effect_timer(0, 1) % 45) == 0) {
+    if (this->test_actor_flags(ACTOR_STATUS_POISON)) {
+        if ((this->add_status_effect_timer(STATUS_SLOT_AILMENT_A, 1) % 45) == 0) {
             this->spawn_poison_effect(1);
-            this->set_status_effect_timer(0, 0);
+            this->set_status_effect_timer(STATUS_SLOT_AILMENT_A, 0);
             dmg = (s32)(0.006666667f * (f32)get_actor_hp());
             if ((s16)dmg < 1) {
                 dmg = 1;
@@ -1162,7 +1166,7 @@ s32 TObjChara::update_poison_status() {
                 this, dmg + poison_damage_bonus_by_difficulty[game_difficulty_selection],
                 poison_damage_bonus_by_difficulty);
             if (this->clamp_hp() <= 0) {
-                if (!this->test_actor_flags(0x800)) {
+                if (!this->test_actor_flags(ACTOR_FLAG_DEAD)) {
                     set_hp_clamped(1);
                 }
                 return 0;
@@ -1178,38 +1182,38 @@ s32 TObjChara::update_action_hold_status() {
     s32 timer_left;
 
     if (this->test_actor_flags(0x4000) && ((u16)this->entity_id >= 0x1000U)) {
-        if (this->add_status_effect_timer(4, -1) <= 0) {
-            this->status_effects[4].clear();
+        if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
+            this->status_effects[STATUS_SLOT_ACTION_HOLD].clear();
             this->clear_actor_flags(0x4000);
         }
         return 1;
     }
-    if (this->test_actor_flags(2)) {
-        timer_left = this->add_status_effect_timer(0, -1);
+    if (this->test_actor_flags(ACTOR_STATUS_PARALYSIS)) {
+        timer_left = this->add_status_effect_timer(STATUS_SLOT_AILMENT_A, -1);
         if ((u16)this->entity_id < 0x1000U) {
             if (timer_left <= 0) {
                 this->spawn_paralysis_feedback_effect(1);
-                this->set_status_effect_timer(0, 45);
+                this->set_status_effect_timer(STATUS_SLOT_AILMENT_A, 45);
             }
             return 1;
         }
         if (timer_left > 0) {
-            this->clear_actor_flags(3);
-            set_actor_flags(2);
+            this->clear_actor_flags(ACTOR_STATUS_SLOT0_MASK);
+            set_actor_flags(ACTOR_STATUS_PARALYSIS);
             if ((timer_left % 45) == 0) {
                 this->spawn_paralysis_feedback_effect(1);
             }
             return 1;
         }
-        this->clear_actor_flags(3);
-        low_game_flags = actorFlags & 0x3F;
-        evp_scale = -this->get_status_effect_amount(0);
+        this->clear_actor_flags(ACTOR_STATUS_SLOT0_MASK);
+        low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
+        evp_scale = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A);
         {
             f32 v = this->get_base_evp();
             v *= evp_scale;
             this->adjust_evp((s32)v);
         }
-        this->status_effects[0].clear();
+        this->status_effects[STATUS_SLOT_AILMENT_A].clear();
     }
     return 0;
 }
@@ -1217,17 +1221,17 @@ s32 TObjChara::update_action_hold_status() {
 s32 TObjChara::update_slow_status() {
     s32 remaining;
 
-    if (this->test_actor_flags(8) && ((u16)this->entity_id < 0x1000U)) {
-        remaining = this->add_status_effect_timer(1, -1);
+    if (this->test_actor_flags(ACTOR_STATUS_SLOW) && ((u16)this->entity_id < 0x1000U)) {
+        remaining = this->add_status_effect_timer(STATUS_SLOT_AILMENT_B, -1);
         if (remaining > 0) {
             if ((remaining % 45) == 0) {
                 this->spawn_slow_effect(1);
             }
             return 1;
         }
-        this->clear_actor_flags(0x3C);
-        low_game_flags = actorFlags & 0x3F;
-        this->status_effects[1].clear();
+        this->clear_actor_flags(ACTOR_STATUS_SLOT1_MASK);
+        low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
+        this->status_effects[STATUS_SLOT_AILMENT_B].clear();
     }
     return 0;
 }
@@ -1235,19 +1239,19 @@ s32 TObjChara::update_slow_status() {
 s32 TObjChara::update_flag30_timer() {
     s32 remaining;
 
-    if (this->test_actor_flags(0x10)) {
-        remaining = this->add_status_effect_timer(1, -1);
+    if (this->test_actor_flags(ACTOR_STATUS_CONFUSE)) {
+        remaining = this->add_status_effect_timer(STATUS_SLOT_AILMENT_B, -1);
         if (remaining > 0) {
-            this->clear_actor_flags(0x3C);
-            set_actor_flags(0x10);
+            this->clear_actor_flags(ACTOR_STATUS_SLOT1_MASK);
+            set_actor_flags(ACTOR_STATUS_CONFUSE);
             if ((remaining % 45) == 0) {
                 this->spawn_confusion_feedback_effect(1);
             }
             return 1;
         }
-        this->clear_actor_flags(0x3C);
-        low_game_flags = actorFlags & 0x3F;
-        this->status_effects[1].clear();
+        this->clear_actor_flags(ACTOR_STATUS_SLOT1_MASK);
+        low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
+        this->status_effects[STATUS_SLOT_AILMENT_B].clear();
     }
     return 0;
 }
@@ -1257,22 +1261,22 @@ s32 TObjChara::update_movement_status() {
     f32 fv;
     s32 remaining;
 
-    if (this->test_actor_flags(0x20)) {
-        remaining = this->add_status_effect_timer(1, -1);
+    if (this->test_actor_flags(ACTOR_STATUS_FREEZE)) {
+        remaining = this->add_status_effect_timer(STATUS_SLOT_AILMENT_B, -1);
         if (remaining > 0) {
-            this->clear_actor_flags(0x3C);
-            set_actor_flags(0x20);
+            this->clear_actor_flags(ACTOR_STATUS_SLOT1_MASK);
+            set_actor_flags(ACTOR_STATUS_FREEZE);
             if ((remaining % 45) == 0) {
                 play_sound_effect(0xB20F, &position, 0, 0);
             }
             return 1;
         }
-        this->clear_actor_flags(0x3C);
-        low_game_flags = actorFlags & 0x3F;
-        evp_scale = -this->get_status_effect_amount(1);
+        this->clear_actor_flags(ACTOR_STATUS_SLOT1_MASK);
+        low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
+        evp_scale = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B);
         fv = (f32)this->get_base_evp();
         this->adjust_evp((s32)(fv * evp_scale));
-        this->status_effects[1].clear();
+        this->status_effects[STATUS_SLOT_AILMENT_B].clear();
     }
     return 0;
 }
@@ -1281,24 +1285,24 @@ s32 TObjChara::update_shock_clock() {
     f32 evp_scale;
     f32 fv;
     s32 remaining;
-    if (this->test_actor_flags(4)) {
-        remaining = this->add_status_effect_timer(1, -1);
+    if (this->test_actor_flags(ACTOR_STATUS_SHOCK)) {
+        remaining = this->add_status_effect_timer(STATUS_SLOT_AILMENT_B, -1);
         if (remaining > 0) {
-            this->clear_actor_flags(0x3C);
-            set_actor_flags(4);
+            this->clear_actor_flags(ACTOR_STATUS_SLOT1_MASK);
+            set_actor_flags(ACTOR_STATUS_SHOCK);
             if ((remaining % 45) == 0) {
                 this->play_shock_feedback(1);
             }
             return 1;
         }
-        this->clear_actor_flags(0x3C);
-        low_game_flags = actorFlags & 0x3F;
+        this->clear_actor_flags(ACTOR_STATUS_SLOT1_MASK);
+        low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
         if ((u16)this->entity_id >= 0x1000U) {
-            evp_scale = -this->get_status_effect_amount(1);
+            evp_scale = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B);
             fv = (f32)this->get_base_evp();
             this->adjust_evp((s32)(fv * evp_scale));
         }
-        this->status_effects[1].clear();
+        this->status_effects[STATUS_SLOT_AILMENT_B].clear();
     }
     return 0;
 }
@@ -1306,22 +1310,22 @@ s32 TObjChara::update_shock_clock() {
 s32 TObjChara::update_attack_stat_status() {
     s32 remaining;
 
-    if (this->get_status_effect_timer(2) > 0) {
-        remaining = this->add_status_effect_timer(2, -1);
+    if (this->get_status_effect_timer(STATUS_SLOT_ATTACK) > 0) {
+        remaining = this->add_status_effect_timer(STATUS_SLOT_ATTACK, -1);
         if (remaining > 0) {
             if (((remaining % 45) == 0) && !this->test_actor_flags(0x02000000)) {
-                switch (this->get_status_effect_type(2)) {
-                case 10:
+                switch (this->get_status_effect_type(STATUS_SLOT_ATTACK)) {
+                case ATTACK_KIND_DEBAND:
                     break;
-                case 9:
+                case ATTACK_KIND_SHIFTA:
                     this->apply_switch_attack();
-                    if (!this->test_actor_flags(0x10000000) || this->is_locally_controlled()) {
+                    if (!this->test_actor_flags(ACTOR_FLAG_PLAYER) || this->is_locally_controlled()) {
                         play_sound_effect(0x4002462A, &position, 0, 0);
                     }
                     break;
-                case 11:
+                case ATTACK_KIND_JELLEN:
                     this->enemy_spawn_jellen_effect();
-                    if (!this->test_actor_flags(0x10000000) || this->is_locally_controlled()) {
+                    if (!this->test_actor_flags(ACTOR_FLAG_PLAYER) || this->is_locally_controlled()) {
                         play_sound_effect(0x4002442B, &position, 0, 0);
                     }
                     break;
@@ -1331,13 +1335,15 @@ s32 TObjChara::update_attack_stat_status() {
             }
             return 1;
         }
-        this->adjust_atp((s32)((f32)this->get_base_atp() * -this->get_status_effect_amount(2)));
-        this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(2)));
-        this->status_effects[2].clear();
+        this->adjust_atp((s32)((f32)this->get_base_atp() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+        this->adjust_atp_range(
+            (s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+        this->status_effects[STATUS_SLOT_ATTACK].clear();
     } else if (this->obj_isState2_324()) {
-        this->adjust_atp((s32)((f32)this->get_base_atp() * -this->get_status_effect_amount(2)));
-        this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(2)));
-        this->status_effects[2].clear();
+        this->adjust_atp((s32)((f32)this->get_base_atp() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+        this->adjust_atp_range(
+            (s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+        this->status_effects[STATUS_SLOT_ATTACK].clear();
     }
     return 0;
 }
@@ -1345,22 +1351,22 @@ s32 TObjChara::update_attack_stat_status() {
 s32 TObjChara::update_defense_stat_status() {
     s32 remaining;
 
-    if (this->get_status_effect_timer(3) > 0) {
-        remaining = this->add_status_effect_timer(3, -1);
+    if (this->get_status_effect_timer(STATUS_SLOT_DEFENSE) > 0) {
+        remaining = this->add_status_effect_timer(STATUS_SLOT_DEFENSE, -1);
         if (remaining > 0) {
             if (((remaining % 45) == 0) && !this->test_actor_flags(0x02000000)) {
-                switch (this->get_status_effect_type(3)) {
-                case 11:
+                switch (this->get_status_effect_type(STATUS_SLOT_DEFENSE)) {
+                case ATTACK_KIND_JELLEN:
                     break;
-                case 10:
+                case ATTACK_KIND_DEBAND:
                     this->trigger_switch_attack();
-                    if (!this->test_actor_flags(0x10000000) || this->is_locally_controlled()) {
+                    if (!this->test_actor_flags(ACTOR_FLAG_PLAYER) || this->is_locally_controlled()) {
                         play_sound_effect(0x40022C2C, &position, 0, 0);
                     }
                     break;
-                case 12:
+                case ATTACK_KIND_ZALURE:
                     this->enemy_spawn_zalure_effect();
-                    if (!this->test_actor_flags(0x10000000) || this->is_locally_controlled()) {
+                    if (!this->test_actor_flags(ACTOR_FLAG_PLAYER) || this->is_locally_controlled()) {
                         play_sound_effect(0x4002362D, &position, 0, 0);
                     }
                     break;
@@ -1370,11 +1376,11 @@ s32 TObjChara::update_defense_stat_status() {
             }
             return 1;
         }
-        this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(3)));
-        this->status_effects[3].clear();
+        this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
+        this->status_effects[STATUS_SLOT_DEFENSE].clear();
     } else if (this->obj_isState2_324()) {
-        this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(3)));
-        this->status_effects[3].clear();
+        this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
+        this->status_effects[STATUS_SLOT_DEFENSE].clear();
     }
     return 0;
 }
@@ -1590,91 +1596,94 @@ void TObjPlayer::spawn_recovery_effect() {
 void TObjChara::apply_poison_status() {
     f32 evp_scale;
 
-    if (!this->has_target_attribute(4) && ((u16)this->entity_id < 0x1000U) && !this->test_immunity_flags(1)) {
+    if (!this->has_target_attribute(4) && ((u16)this->entity_id < 0x1000U) &&
+        !this->test_immunity_flags(ACTOR_STATUS_POISON)) {
         this->spawn_poison_effect(0);
-        if (this->get_status_effect_type(0) == 16) {
+        if (this->get_status_effect_type(STATUS_SLOT_AILMENT_A) == ATTACK_KIND_PARALYSIS) {
             f32 base_evp;
-            evp_scale = -this->get_status_effect_amount(0);
+            evp_scale = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A);
             base_evp = (f32)this->get_base_evp();
             adjust_evp((s32)(base_evp * evp_scale));
         }
-        this->set_status_effect_type(0, 15);
-        this->set_status_effect_amount(0, 0.0f);
-        this->set_status_effect_timer(0, 45);
-        actorFlags &= ~3;
-        actorFlags |= 1;
+        this->set_status_effect_type(STATUS_SLOT_AILMENT_A, ATTACK_KIND_POISON);
+        this->set_status_effect_amount(STATUS_SLOT_AILMENT_A, 0.0f);
+        this->set_status_effect_timer(STATUS_SLOT_AILMENT_A, 45);
+        actorFlags &= ~ACTOR_STATUS_SLOT0_MASK;
+        actorFlags |= ACTOR_STATUS_POISON;
     }
 }
 
 void TObjChara::apply_paralysis() {
-    if (!this->has_target_attribute(4U) && !this->test_actor_flags(0x01000000U) && !this->test_immunity_flags(2)) {
+    if (!this->has_target_attribute(4U) && !this->test_actor_flags(0x01000000U) &&
+        !this->test_immunity_flags(ACTOR_STATUS_PARALYSIS)) {
         this->spawn_paralysis_feedback_effect(0);
-        if (this->get_status_effect_type(0) == 16) {
-            adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(0)));
+        if (this->get_status_effect_type(STATUS_SLOT_AILMENT_A) == ATTACK_KIND_PARALYSIS) {
+            adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A)));
         }
-        this->set_status_effect_type(0, 16);
+        this->set_status_effect_type(STATUS_SLOT_AILMENT_A, ATTACK_KIND_PARALYSIS);
         if ((u16)this->entity_id >= 0x1000U) {
-            this->set_status_effect_amount(0, -0.15f);
+            this->set_status_effect_amount(STATUS_SLOT_AILMENT_A, -0.15f);
             adjust_evp((s32)(-0.15f * (f32)this->get_base_evp()));
-            this->set_status_effect_timer(0, 210);
+            this->set_status_effect_timer(STATUS_SLOT_AILMENT_A, 210);
         } else {
-            this->set_status_effect_amount(0, 0.0f);
-            this->set_status_effect_timer(0, 0);
+            this->set_status_effect_amount(STATUS_SLOT_AILMENT_A, 0.0f);
+            this->set_status_effect_timer(STATUS_SLOT_AILMENT_A, 0);
         }
-        actorFlags &= ~3;
-        actorFlags |= 2;
+        actorFlags &= ~ACTOR_STATUS_SLOT0_MASK;
+        actorFlags |= ACTOR_STATUS_PARALYSIS;
     }
 }
 
 void TObjChara::apply_slow_status() {
-    if (((u16)this->entity_id <= 0x1000U) && !this->test_immunity_flags(8)) {
+    if (((u16)this->entity_id <= 0x1000U) && !this->test_immunity_flags(ACTOR_STATUS_SLOW)) {
         this->spawn_slow_effect(0);
-        switch (this->get_status_effect_type(1)) {
-        case 2:
-        case 3:
-            adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(1)));
+        switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+        case ATTACK_KIND_ICE:
+        case ATTACK_KIND_THUNDER:
+            adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
             break;
         }
-        this->set_status_effect_type(1, 17);
-        this->set_status_effect_amount(1, 0.0f);
-        this->set_status_effect_timer(1, 210);
-        actorFlags &= ~0x3C;
-        actorFlags |= 8;
+        this->set_status_effect_type(STATUS_SLOT_AILMENT_B, ATTACK_KIND_SLOW);
+        this->set_status_effect_amount(STATUS_SLOT_AILMENT_B, 0.0f);
+        this->set_status_effect_timer(STATUS_SLOT_AILMENT_B, 210);
+        actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
+        actorFlags |= ACTOR_STATUS_SLOW;
     }
 }
 
 void TObjChara::apply_confusion_status() {
-    if (!this->has_target_attribute(0x10) && !this->test_immunity_flags(0x10)) {
+    if (!this->has_target_attribute(0x10) && !this->test_immunity_flags(ACTOR_STATUS_CONFUSE)) {
         this->spawn_confusion_feedback_effect(0);
-        switch (this->get_status_effect_type(1)) {
-        case 2:
-        case 3:
-            adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(1)));
+        switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+        case ATTACK_KIND_ICE:
+        case ATTACK_KIND_THUNDER:
+            adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
             break;
         }
-        this->set_status_effect_type(1, 18);
-        this->set_status_effect_amount(1, 0.0f);
-        this->set_status_effect_timer(1, 300);
-        actorFlags &= ~0x3C;
-        actorFlags |= 0x10;
+        this->set_status_effect_type(STATUS_SLOT_AILMENT_B, ATTACK_KIND_CONFUSE);
+        this->set_status_effect_amount(STATUS_SLOT_AILMENT_B, 0.0f);
+        this->set_status_effect_timer(STATUS_SLOT_AILMENT_B, 300);
+        actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
+        actorFlags |= ACTOR_STATUS_CONFUSE;
     }
 }
 
 void TObjChara::apply_movement_ailment(CollisionBody *body) {
-    if (!this->test_actor_flags(0x8000U) && !this->test_actor_flags(0x01000000U) && !this->test_immunity_flags(0x20) &&
-        (!this->test_actor_flags(0x20U) || (this->get_status_effect_timer(1) <= 0))) {
+    if (!this->test_actor_flags(0x8000U) && !this->test_actor_flags(0x01000000U) &&
+        !this->test_immunity_flags(ACTOR_STATUS_FREEZE) &&
+        (!this->test_actor_flags(ACTOR_STATUS_FREEZE) || (this->get_status_effect_timer(STATUS_SLOT_AILMENT_B) <= 0))) {
         spawn_freeze_shell_effect(body, 1);
-        switch (this->get_status_effect_type(1)) {
-        case 2:
-        case 3:
-            adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(1)));
+        switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+        case ATTACK_KIND_ICE:
+        case ATTACK_KIND_THUNDER:
+            adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
             break;
         }
-        this->set_status_effect_type(1, 2);
-        this->set_status_effect_amount(1, (f32)(-0.3f));
-        this->set_status_effect_timer(1, 150);
-        actorFlags &= ~0x3C;
-        actorFlags |= 0x20;
+        this->set_status_effect_type(STATUS_SLOT_AILMENT_B, ATTACK_KIND_ICE);
+        this->set_status_effect_amount(STATUS_SLOT_AILMENT_B, (f32)(-0.3f));
+        this->set_status_effect_timer(STATUS_SLOT_AILMENT_B, 150);
+        actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
+        actorFlags |= ACTOR_STATUS_FREEZE;
         adjust_evp((s32)(-0.3f * (f32)this->get_base_evp()));
     }
 }
@@ -1686,34 +1695,35 @@ void TObjChara::apply_shock_status() {
 
     ok = 0;
     if (this->get_entity_id() >= FIRST_ENEMY_ID && this->get_entity_id() < FIRST_OBJECT_ID &&
-        this->has_target_attribute(4) && !this->test_actor_flags(0x01000000) && !this->test_immunity_flags(4)) {
+        this->has_target_attribute(4) && !this->test_actor_flags(0x01000000) &&
+        !this->test_immunity_flags(ACTOR_STATUS_SHOCK)) {
         ok = 1;
     }
-    if (this->get_entity_id() < FIRST_ENEMY_ID && !this->test_immunity_flags(4)) {
+    if (this->get_entity_id() < FIRST_ENEMY_ID && !this->test_immunity_flags(ACTOR_STATUS_SHOCK)) {
         ok = 1;
     }
     if (ok != 0) {
         if (!this->test_actor_flags(0x02000000)) {
             this->play_shock_feedback(1);
         }
-        switch (this->get_status_effect_type(1)) {
-        case 2:
-        case 3:
-            k = -this->get_status_effect_amount(1);
+        switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+        case ATTACK_KIND_ICE:
+        case ATTACK_KIND_THUNDER:
+            k = -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B);
             v = (f32)this->get_base_evp();
             v *= k;
             adjust_evp((s32)v);
             break;
         }
-        this->set_status_effect_type(1, 3);
+        this->set_status_effect_type(STATUS_SLOT_AILMENT_B, ATTACK_KIND_THUNDER);
         if (this->get_entity_id() < FIRST_ENEMY_ID) {
-            this->set_status_effect_amount(1, 0.0f);
+            this->set_status_effect_amount(STATUS_SLOT_AILMENT_B, 0.0f);
         } else {
-            this->set_status_effect_amount(1, -0.15f);
+            this->set_status_effect_amount(STATUS_SLOT_AILMENT_B, -0.15f);
         }
-        this->set_status_effect_timer(1, 300);
-        this->actorFlags &= ~0x3C;
-        this->actorFlags |= 4;
+        this->set_status_effect_timer(STATUS_SLOT_AILMENT_B, 300);
+        this->actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
+        this->actorFlags |= ACTOR_STATUS_SHOCK;
         if (this->entity_id >= FIRST_ENEMY_ID) {
             adjust_evp((s32)(-0.15f * (f32)this->get_base_evp()));
         }
@@ -1721,32 +1731,33 @@ void TObjChara::apply_shock_status() {
 }
 
 void TObjChara::clear_harmful_statuses() {
-    switch (this->get_status_effect_type(0)) {
-    case 16:
-        adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(0)));
+    switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_A)) {
+    case ATTACK_KIND_PARALYSIS:
+        adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A)));
         break;
     }
-    switch (this->get_status_effect_type(1)) {
-    case 2:
-    case 3:
-        adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(1)));
+    switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+    case ATTACK_KIND_ICE:
+    case ATTACK_KIND_THUNDER:
+        adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
         break;
     }
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFFFFC0);
-    this->low_game_flags = this->actorFlags & 0x3F;
-    this->status_effects[0].clear();
-    this->status_effects[1].clear();
-    switch (this->get_status_effect_type(2)) {
-    case 11:
-        this->adjust_atp((s32)((f32)this->get_base_atp() * -this->get_status_effect_amount(2)));
-        this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(2)));
-        this->status_effects[2].clear();
+    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_AILMENT_MASK);
+    this->low_game_flags = this->actorFlags & ACTOR_STATUS_AILMENT_MASK;
+    this->status_effects[STATUS_SLOT_AILMENT_A].clear();
+    this->status_effects[STATUS_SLOT_AILMENT_B].clear();
+    switch (this->get_status_effect_type(STATUS_SLOT_ATTACK)) {
+    case ATTACK_KIND_JELLEN:
+        this->adjust_atp((s32)((f32)this->get_base_atp() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+        this->adjust_atp_range(
+            (s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+        this->status_effects[STATUS_SLOT_ATTACK].clear();
         break;
     }
-    switch (this->get_status_effect_type(3)) {
-    case 12:
-        this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(3)));
-        this->status_effects[3].clear();
+    switch (this->get_status_effect_type(STATUS_SLOT_DEFENSE)) {
+    case ATTACK_KIND_ZALURE:
+        this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
+        this->status_effects[STATUS_SLOT_DEFENSE].clear();
         break;
     }
 }
@@ -1756,31 +1767,31 @@ void TObjChara::apply_attack_stat_status(StatStatusReceipt *receipt) {
     f32 scale;
     f32 status_effect_amount;
 
-    if ((s32)receipt->kind != 11) {
+    if ((s32)receipt->kind != ATTACK_KIND_JELLEN) {
         new_amount = 0.01f * __fmadds(1.3f, receipt->power, 10.0f);
     } else {
         new_amount = -0.01f * __fmadds(1.3f, receipt->power, 10.0f);
     }
-    status_effect_amount = this->get_status_effect_amount(2);
+    status_effect_amount = this->get_status_effect_amount(STATUS_SLOT_ATTACK);
     scale = fabs_float(new_amount);
     if (!(fabs_float(status_effect_amount) > scale)) {
-        scale = -this->get_status_effect_amount(2);
+        scale = -this->get_status_effect_amount(STATUS_SLOT_ATTACK);
         {
             f32 v = this->get_base_atp();
             v *= scale;
             this->adjust_atp((s32)v);
         }
-        scale = -this->get_status_effect_amount(2);
+        scale = -this->get_status_effect_amount(STATUS_SLOT_ATTACK);
         {
             f32 v = this->get_base_atp_range();
             v *= scale;
             this->adjust_atp_range((s32)v);
         }
-        this->set_status_effect_type(2, receipt->kind);
-        this->set_status_effect_amount(2, new_amount);
+        this->set_status_effect_type(STATUS_SLOT_ATTACK, receipt->kind);
+        this->set_status_effect_amount(STATUS_SLOT_ATTACK, new_amount);
         this->adjust_atp((s32)(new_amount * (f32)this->get_base_atp()));
         this->adjust_atp_range((s32)(new_amount * (f32)this->get_base_atp_range()));
-        this->set_status_effect_timer(2, (s32)(30.0f * __fmadds(10.0f, receipt->power, 40.0f)));
+        this->set_status_effect_timer(STATUS_SLOT_ATTACK, (s32)(30.0f * __fmadds(10.0f, receipt->power, 40.0f)));
         if (!this->test_actor_flags(0x02000000)) {
             new TActorLight(0.1f, (NJS_ARGB *)player_attack_stat_status_light_colors, (Vec *)status_light_desired, 45,
                             this, tl_07);
@@ -1793,24 +1804,24 @@ void TObjChara::apply_defense_stat_status(StatStatusReceipt *receipt) {
     f32 new_amount;
     f32 status_effect_amount;
 
-    if (receipt->kind != 12) {
+    if (receipt->kind != ATTACK_KIND_ZALURE) {
         new_amount = 0.01f * __fmadds(1.3f, receipt->power, 10.0f);
     } else {
         new_amount = -0.01f * __fmadds(1.3f, receipt->power, 10.0f);
     }
-    status_effect_amount = this->get_status_effect_amount(3);
+    status_effect_amount = this->get_status_effect_amount(STATUS_SLOT_DEFENSE);
     scale = fabs_float(new_amount);
     if (!(fabs_float(status_effect_amount) > scale)) {
-        scale = -this->get_status_effect_amount(3);
+        scale = -this->get_status_effect_amount(STATUS_SLOT_DEFENSE);
         {
             f32 v = this->get_base_dfp();
             v *= scale;
             this->adjust_dfp((s32)v);
         }
-        this->set_status_effect_type(3, receipt->kind);
-        this->set_status_effect_amount(3, new_amount);
+        this->set_status_effect_type(STATUS_SLOT_DEFENSE, receipt->kind);
+        this->set_status_effect_amount(STATUS_SLOT_DEFENSE, new_amount);
         this->adjust_dfp((s32)(new_amount * (f32)this->get_base_dfp()));
-        this->set_status_effect_timer(3, (s32)(30.0f * __fmadds(10.0f, receipt->power, 40.0f)));
+        this->set_status_effect_timer(STATUS_SLOT_DEFENSE, (s32)(30.0f * __fmadds(10.0f, receipt->power, 40.0f)));
         if (!this->test_actor_flags(0x02000000)) {
             new TActorLight(0.1f, (NJS_ARGB *)player_defense_stat_status_light_colors, (Vec *)status_light_desired, 45,
                             this, tl_07);
@@ -1819,54 +1830,55 @@ void TObjChara::apply_defense_stat_status(StatStatusReceipt *receipt) {
 }
 
 void TObjChara::cure_poison_ailment() {
-    switch (this->get_status_effect_type(0)) {
-    case 15:
-        actorFlags &= ~3;
-        low_game_flags = actorFlags & 0x3f;
-        this->status_effects[0].clear();
+    switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_A)) {
+    case ATTACK_KIND_POISON:
+        actorFlags &= ~ACTOR_STATUS_SLOT0_MASK;
+        low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
+        this->status_effects[STATUS_SLOT_AILMENT_A].clear();
         break;
     }
 }
 
 void TObjChara::cure_paralysis() {
-    switch (this->get_status_effect_type(0)) {
-    case 16:
-        adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(0)));
-        actorFlags &= ~3;
-        low_game_flags = actorFlags & 0x3f;
-        this->status_effects[0].clear();
+    switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_A)) {
+    case ATTACK_KIND_PARALYSIS:
+        adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A)));
+        actorFlags &= ~ACTOR_STATUS_SLOT0_MASK;
+        low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
+        this->status_effects[STATUS_SLOT_AILMENT_A].clear();
         break;
     }
 }
 
 void TObjChara::clear_all_status_effects() {
-    switch (this->get_status_effect_type(0)) {
-    case 16:
-        this->adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(0)));
+    switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_A)) {
+    case ATTACK_KIND_PARALYSIS:
+        this->adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A)));
         break;
     }
-    switch (this->get_status_effect_type(1)) {
-    case 2:
-    case 3:
-        this->adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(1)));
+    switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+    case ATTACK_KIND_ICE:
+    case ATTACK_KIND_THUNDER:
+        this->adjust_evp((s32)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
         break;
     }
-    this->actorFlags = (s32)(this->actorFlags & 0xFFFFFFC0);
-    low_game_flags = actorFlags & 0x3F;
-    this->status_effects[0].clear();
-    this->status_effects[1].clear();
-    this->adjust_atp((s32)((f32)this->get_base_atp() * -this->get_status_effect_amount(2)));
-    this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(2)));
-    this->status_effects[2].clear();
-    this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(3)));
-    this->status_effects[3].clear();
+    this->actorFlags = (s32)(this->actorFlags & ~ACTOR_STATUS_AILMENT_MASK);
+    low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
+    this->status_effects[STATUS_SLOT_AILMENT_A].clear();
+    this->status_effects[STATUS_SLOT_AILMENT_B].clear();
+    this->adjust_atp((s32)((f32)this->get_base_atp() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+    this->adjust_atp_range(
+        (s32)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+    this->status_effects[STATUS_SLOT_ATTACK].clear();
+    this->adjust_dfp((s32)((f32)this->get_base_dfp() * -this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
+    this->status_effects[STATUS_SLOT_DEFENSE].clear();
     clear_actor_flags((u32)0x4000U);
-    this->status_effects[4].clear();
+    this->status_effects[STATUS_SLOT_ACTION_HOLD].clear();
 }
 
 void TObjChara::apply_action_hold_status(f32 power) {
-    set_status_effect_type(4, 20);
-    set_status_effect_timer(4, (s32)power);
+    set_status_effect_type(STATUS_SLOT_ACTION_HOLD, ATTACK_KIND_ACTION_HOLD);
+    set_status_effect_timer(STATUS_SLOT_ACTION_HOLD, (s32)power);
     set_actor_flags(0x4000U);
 }
 
@@ -1883,7 +1895,7 @@ void TObjChara::run_hit_reaction() {}
 void TObjChara::run_death_reaction() {}
 
 void TObjChara::resurrect() {
-    clear_actor_flags(0x800);
+    clear_actor_flags(ACTOR_FLAG_DEAD);
     this->hp = this->hpmax;
     this->tp = this->tpmax;
 }
@@ -1916,7 +1928,7 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
     f32 lck;
     f32 boss;
 
-    if (attacker == NULL || attacker->get_entity_id() == NO_ENTITY_ID || this->test_actor_flags(0x800)) {
+    if (attacker == NULL || attacker->get_entity_id() == NO_ENTITY_ID || this->test_actor_flags(ACTOR_FLAG_DEAD)) {
         return 0.0f;
     }
     if (this->test_actor_flags(0x04000000) && !this->test_actor_flags(0x02000000)) {
@@ -1963,11 +1975,12 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
         }
     }
     dmg += elem;
-    FUSED_ADD_TO(dmg, attacker->element_attack[0], (0.01f * (f32)(100 - element_resist[0])));
-    FUSED_ADD_TO(dmg, attacker->element_attack[1], (0.01f * (f32)(100 - element_resist[1])));
-    FUSED_ADD_TO(dmg, attacker->element_attack[2], (0.01f * (f32)(100 - element_resist[2])));
-    FUSED_ADD_TO(dmg, attacker->element_attack[3], (0.01f * (f32)(100 - element_resist[3])));
-    FUSED_ADD_TO(dmg, attacker->element_attack[4], (0.01f * (f32)(100 - element_resist[4])));
+    FUSED_ADD_TO(dmg, attacker->element_attack[ELEMENT_FIRE], (0.01f * (f32)(100 - element_resist[ELEMENT_FIRE])));
+    FUSED_ADD_TO(dmg, attacker->element_attack[ELEMENT_THUNDER],
+                 (0.01f * (f32)(100 - element_resist[ELEMENT_THUNDER])));
+    FUSED_ADD_TO(dmg, attacker->element_attack[ELEMENT_ICE], (0.01f * (f32)(100 - element_resist[ELEMENT_ICE])));
+    FUSED_ADD_TO(dmg, attacker->element_attack[ELEMENT_DARK], (0.01f * (f32)(100 - element_resist[ELEMENT_DARK])));
+    FUSED_ADD_TO(dmg, attacker->element_attack[ELEMENT_LIGHT], (0.01f * (f32)(100 - element_resist[ELEMENT_LIGHT])));
     total = 0.0f;
     for (i = 0; i < this->body_count; i++) {
         if (bodies[i].flags & 0x04000000) {
@@ -2010,12 +2023,12 @@ f32 TObjChara::receive_physical_attack(TObjChara *attacker, f32 scale) {
         this->actorFlags |= 0x100;
         return 0.0f;
     }
-    set_actor_flags(0x200);
+    set_actor_flags(ACTOR_FLAG_HIT);
     this->check_heavy_damage_flag(total);
     if (immune == 0) {
         subtract_actor_hp(this, total);
         if (this->hp <= 0) {
-            this->actorFlags |= 0x800;
+            this->actorFlags |= ACTOR_FLAG_DEAD;
         }
     }
     if (immune == 0) {
@@ -2072,10 +2085,12 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
     } else {
         VecCopy(&pos, &body_center);
     }
-    if (att == NULL || att->get_entity_id() == NO_ENTITY_ID || (info.kind != 8 && test_actor_flags(0x800))) {
+    if (att == NULL || att->get_entity_id() == NO_ENTITY_ID ||
+        (info.kind != ATTACK_KIND_REVIVE && test_actor_flags(ACTOR_FLAG_DEAD))) {
         return 0.0f;
     }
-    if (info.kind != 6 && info.kind != 7 && info.kind != 8 && info.kind != 9 && info.kind != 10 && info.kind != 20 &&
+    if (info.kind != ATTACK_KIND_HEAL && info.kind != ATTACK_KIND_ANTI && info.kind != ATTACK_KIND_REVIVE &&
+        info.kind != ATTACK_KIND_SHIFTA && info.kind != ATTACK_KIND_DEBAND && info.kind != ATTACK_KIND_ACTION_HOLD &&
         (test_actor_flags(0x04000000) || (coll != NULL && (coll->flags & 0x02000080)))) {
         if (!obj_isState2_324()) {
             try_apply_damage(&pos, 0);
@@ -2084,7 +2099,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
     }
     attach_mine_trap(att);
     if (obj_isState2_324()) {
-        if ((u32)(info.kind - 6) <= 3 || info.kind == 10) {
+        if ((u32)(info.kind - ATTACK_KIND_HEAL) <= 3 || info.kind == ATTACK_KIND_DEBAND) {
             immune = 0;
         } else {
             immune = 1;
@@ -2092,7 +2107,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
     } else if (this->attacker_id < FIRST_ENEMY_ID && get_main_phase() == MAIN_PHASE_ONLINE) {
         if (((TObjChara *)att)->obj_isState2_324()) {
             if (this->is_locally_controlled() || obj_isState3_324()) {
-                if ((u32)(info.kind - 6) <= 4 || ((TObjPlayer *)att)->pk_state.is_enabled()) {
+                if ((u32)(info.kind - ATTACK_KIND_HEAL) <= 4 || ((TObjPlayer *)att)->pk_state.is_enabled()) {
                     immune = 0;
                 } else {
                     immune = 1;
@@ -2124,16 +2139,16 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         dmg = __fmadds(0.5f, mst, info.power);
     }
     switch (info.kind) {
-    case 0:
-        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
+    case ATTACK_KIND_PHYSICAL:
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
             dmg *= 0.2f;
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
                 if (clamp_hp() <= 0) {
-                    set_actor_flags(0x800);
+                    set_actor_flags(ACTOR_FLAG_DEAD);
                 }
             }
-            set_actor_flags(0x200);
+            set_actor_flags(ACTOR_FLAG_HIT);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
             if (!test_actor_flags(0x02000000)) {
@@ -2143,16 +2158,16 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             }
         }
         break;
-    case 1:
-        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
-            dmg *= 0.002f * (f32)(100 - this->element_resist[0]);
+    case ATTACK_KIND_FIRE:
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+            dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_FIRE]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
                 if (clamp_hp() <= 0) {
-                    set_actor_flags(0x800);
+                    set_actor_flags(ACTOR_FLAG_DEAD);
                 }
             }
-            set_actor_flags(0x200);
+            set_actor_flags(ACTOR_FLAG_HIT);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
             if (!test_actor_flags(0x02000000)) {
@@ -2162,16 +2177,16 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             }
         }
         break;
-    case 2:
-        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
-            dmg *= 0.002f * (f32)(100 - this->element_resist[2]);
+    case ATTACK_KIND_ICE:
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+            dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_ICE]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
                 if (clamp_hp() <= 0) {
-                    set_actor_flags(0x800);
+                    set_actor_flags(ACTOR_FLAG_DEAD);
                 }
             }
-            set_actor_flags(0x200);
+            set_actor_flags(ACTOR_FLAG_HIT);
             this->hit_flags |= 4;
             if (this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) {
                 f = info.power - 250.0f;
@@ -2189,16 +2204,16 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             }
         }
         break;
-    case 3:
-        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
-            dmg *= 0.002f * (f32)(100 - this->element_resist[1]);
+    case ATTACK_KIND_THUNDER:
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+            dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_THUNDER]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
                 if (clamp_hp() <= 0) {
-                    set_actor_flags(0x800);
+                    set_actor_flags(ACTOR_FLAG_DEAD);
                 }
             }
-            set_actor_flags(0x200);
+            set_actor_flags(ACTOR_FLAG_HIT);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
             if ((this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) &&
@@ -2211,16 +2226,16 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             }
         }
         break;
-    case 4:
-        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
-            dmg *= 0.002f * (f32)(100 - this->element_resist[4]);
+    case ATTACK_KIND_LIGHT:
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+            dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_LIGHT]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
                 if (clamp_hp() <= 0) {
-                    set_actor_flags(0x800);
+                    set_actor_flags(ACTOR_FLAG_DEAD);
                 }
             }
-            set_actor_flags(0x200);
+            set_actor_flags(ACTOR_FLAG_HIT);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
             if (!test_actor_flags(0x02000000)) {
@@ -2230,24 +2245,25 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             }
         }
         break;
-    case 5:
-        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
-            if (!is_boss_area() || (game_difficulty_selection == 3 && this->attacker_id >= FIRST_ENEMY_ID)) {
+    case ATTACK_KIND_DARK:
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+            if (!is_boss_area() ||
+                (game_difficulty_selection == DIFFICULTY_ULTIMATE && this->attacker_id >= FIRST_ENEMY_ID)) {
                 if (!test_actor_flags(0x02000000)) {
                     TEffHit::create(&pos);
                 }
                 this->hit_flags |= 4;
-                dmg = 0.01f * (info.power - (f32)this->element_resist[3]);
+                dmg = 0.01f * (info.power - (f32)this->element_resist[ELEMENT_DARK]);
                 if (immune == 0 && this->random_ratio() < dmg) {
                     set_hp_clamped(0);
-                    set_actor_flags(0xA00);
+                    set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
                 }
             } else {
                 dmg = 0.0f;
             }
         }
         break;
-    case 6:
+    case ATTACK_KIND_HEAL:
         heal = __fmadds(0.5f, mst, info.power);
         if (immune == 0) {
             add_actor_hp(this, heal);
@@ -2256,7 +2272,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
         draw_hp_label(this, &pos, 0, heal);
         dmg = 0.0f;
         break;
-    case 7:
+    case ATTACK_KIND_ANTI:
         dmg = 0.0f;
         if (obj_isState3_324()) {
             this->clear_harmful_statuses();
@@ -2264,7 +2280,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->apply_anti_technique(anti_level);
         }
         break;
-    case 9:
+    case ATTACK_KIND_SHIFTA:
         dmg = 0.0f;
         if (!test_actor_flags(0x02000000)) {
             this->apply_switch_attack();
@@ -2278,7 +2294,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->sync_enemy_state(info.kind);
         }
         break;
-    case 10:
+    case ATTACK_KIND_DEBAND:
         dmg = 0.0f;
         if (!test_actor_flags(0x02000000)) {
             this->trigger_switch_attack();
@@ -2292,7 +2308,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->sync_enemy_state(info.kind);
         }
         break;
-    case 11:
+    case ATTACK_KIND_JELLEN:
         dmg = 0.0f;
         if (!test_actor_flags(0x02000000)) {
             this->enemy_spawn_jellen_effect();
@@ -2306,7 +2322,7 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->sync_enemy_state(info.kind);
         }
         break;
-    case 12:
+    case ATTACK_KIND_ZALURE:
         dmg = 0.0f;
         if (!test_actor_flags(0x02000000)) {
             this->enemy_spawn_zalure_effect();
@@ -2320,40 +2336,40 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             this->sync_enemy_state(info.kind);
         }
         break;
-    case 15:
+    case ATTACK_KIND_POISON:
         dmg = 0.0f;
         if (immune == 0) {
             this->apply_poison_status();
         }
         break;
-    case 16:
+    case ATTACK_KIND_PARALYSIS:
         dmg = 0.0f;
         if (immune == 0) {
             this->apply_paralysis();
         }
         break;
-    case 17:
+    case ATTACK_KIND_SLOW:
         dmg = 0.0f;
         if (immune == 0) {
             this->apply_slow_status();
         }
         break;
-    case 18:
+    case ATTACK_KIND_CONFUSE:
         dmg = 0.0f;
         if (immune == 0) {
             this->apply_confusion_status();
         }
         break;
-    case 19:
-        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
-            dmg *= 0.002f * (f32)(100 - this->element_resist[2]);
+    case ATTACK_KIND_ICE_NO_FREEZE:
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
+            dmg *= 0.002f * (f32)(100 - this->element_resist[ELEMENT_ICE]);
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
                 if (clamp_hp() <= 0) {
-                    this->actorFlags |= 0x800;
+                    this->actorFlags |= ACTOR_FLAG_DEAD;
                 }
             }
-            this->actorFlags |= 0x200;
+            this->actorFlags |= ACTOR_FLAG_HIT;
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
             if (!test_actor_flags(0x02000000)) {
@@ -2363,24 +2379,24 @@ f32 TObjChara::receive_direct_attack(TObjBase *att, DirectAttackPayload payload,
             }
         }
         break;
-    case 20:
+    case ATTACK_KIND_ACTION_HOLD:
         dmg = 0.0f;
         this->apply_action_hold_status(info.power);
         break;
-    case 8:
+    case ATTACK_KIND_REVIVE:
         dmg = 0.0f;
         this->resurrect();
         break;
-    case 21:
-        if (!test_actor_flags(0x10000000) || !obj_isState2_324()) {
+    case ATTACK_KIND_FIXED_DAMAGE:
+        if (!test_actor_flags(ACTOR_FLAG_PLAYER) || !obj_isState2_324()) {
             dmg = info.power;
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
                 if (clamp_hp() <= 0) {
-                    set_actor_flags(0x800);
+                    set_actor_flags(ACTOR_FLAG_DEAD);
                 }
             }
-            set_actor_flags(0x200);
+            set_actor_flags(ACTOR_FLAG_HIT);
             this->check_heavy_damage_flag(dmg);
             this->hit_flags |= 4;
             if (!test_actor_flags(0x02000000)) {
@@ -2442,23 +2458,23 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
     }
     if (blocked != 0) {
         switch (kind) {
-        case 0:
+        case WEAPON_SPECIAL_NONE:
             break;
-        case 1:
-        case 2:
-        case 5:
-        case 6:
-        case 7:
-        case 9:
-        case 10:
+        case WEAPON_SPECIAL_HP_DRAIN:
+        case WEAPON_SPECIAL_TP_DRAIN:
+        case WEAPON_SPECIAL_SPIRIT:
+        case WEAPON_SPECIAL_BERSERK:
+        case WEAPON_SPECIAL_FREEZE:
+        case WEAPON_SPECIAL_FIRE:
+        case WEAPON_SPECIAL_THUNDER:
             try_apply_damage(&pos, 0);
             break;
-        case 3:
-        case 4:
-        case 8:
-        case 11:
-        case 12:
-        case 13:
+        case WEAPON_SPECIAL_EXP_DRAIN:
+        case WEAPON_SPECIAL_CHARGE:
+        case WEAPON_SPECIAL_PARALYSIS:
+        case WEAPON_SPECIAL_INSTANT_DEATH:
+        case WEAPON_SPECIAL_CONFUSE:
+        case WEAPON_SPECIAL_HP_CUT:
             show_miss_popup(&pos);
             break;
         }
@@ -2479,12 +2495,13 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
     } else {
         immune = 0;
     }
-    if (game_difficulty_selection == 3 && attacker_id < FIRST_ENEMY_ID && att->has_target_attribute(4) && kind != 11 &&
-        kind != 9 && kind != 10) {
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE && attacker_id < FIRST_ENEMY_ID &&
+        att->has_target_attribute(4) && kind != WEAPON_SPECIAL_INSTANT_DEATH && kind != WEAPON_SPECIAL_FIRE &&
+        kind != WEAPON_SPECIAL_THUNDER) {
         power += 30;
     }
     dmg = 0.0f;
-    rec.kind = 0;
+    rec.kind = ATTACK_KIND_PHYSICAL;
     rec.power = dmg;
     if (attacker_id < FIRST_ENEMY_ID) {
         TItem *item = ((TObjPlayer *)att)->get_equipped_weapon();
@@ -2511,7 +2528,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         mul = 1.0f;
     }
     switch (kind) {
-    case 1:
+    case WEAPON_SPECIAL_HP_DRAIN:
         dmg = 0.01f * (f32)(power * this->get_actor_hp());
         cap = 30.0f * (game_difficulty_selection + 1);
         if (cap < dmg) {
@@ -2551,16 +2568,16 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             receive_physical_attack(att, 0.6f);
         }
         if (this->clamp_hp() <= 0) {
-            set_actor_flags(0xA00);
+            set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
             empty_post_damage_hook(this, att);
         } else {
-            set_actor_flags(0x200);
+            set_actor_flags(ACTOR_FLAG_HIT);
         }
         if (!test_actor_flags(0x02000000)) {
             TEffHit::create(&pos);
         }
         break;
-    case 2:
+    case WEAPON_SPECIAL_TP_DRAIN:
         if (att->has_target_attribute(4)) {
             dmg = 0.0f;
             if (coll != NULL) {
@@ -2606,12 +2623,12 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                 receive_physical_attack(att, 0.6f);
             }
         }
-        set_actor_flags(0x200);
+        set_actor_flags(ACTOR_FLAG_HIT);
         if (!test_actor_flags(0x02000000)) {
             TEffHit::create(&pos);
         }
         break;
-    case 3:
+    case WEAPON_SPECIAL_EXP_DRAIN:
         if (is_boss_area()) {
             if (coll != NULL) {
                 coll->flags &= ~0x04000000;
@@ -2638,7 +2655,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
                 }
                 att->add_actor_exp((s32)dmg);
             }
-            set_actor_flags(0x200);
+            set_actor_flags(ACTOR_FLAG_HIT);
             dispatch_weapon_special_effect(att, this, &pos, 1);
             if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
@@ -2647,7 +2664,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         }
         receive_physical_attack(att, 0.6f);
         break;
-    case 4: {
+    case WEAPON_SPECIAL_CHARGE: {
         f32 cost = 200.0f;
         if (!test_actor_flags(0x02000000)) {
             dispatch_weapon_special_effect(att, this, &pos, 1);
@@ -2679,7 +2696,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         dmg = 0.0f;
         break;
     }
-    case 5:
+    case WEAPON_SPECIAL_SPIRIT:
         if (!test_actor_flags(0x02000000)) {
             dispatch_weapon_special_effect(att, this, &pos, 1);
         }
@@ -2706,7 +2723,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         }
         dmg = 0.0f;
         break;
-    case 6:
+    case WEAPON_SPECIAL_BERSERK:
         if (!test_actor_flags(0x02000000)) {
             dispatch_weapon_special_effect(att, this, &pos, 1);
         }
@@ -2737,7 +2754,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         }
         dmg = 0.0f;
         break;
-    case 7:
+    case WEAPON_SPECIAL_FREEZE:
         chance = mul * (0.01f * (f32)(power - stat_block->esp));
         if (chance < 0.0f) {
             chance = 0.0f;
@@ -2759,7 +2776,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         }
         dmg = 0.0f;
         break;
-    case 8:
+    case WEAPON_SPECIAL_PARALYSIS:
         if (random_ratio() < mul * (0.01f * (f32)(power - stat_block->esp))) {
             if (!test_actor_flags(0x02000000)) {
                 TEffHit::create(&pos);
@@ -2779,18 +2796,18 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         }
         dmg = 0.0f;
         break;
-    case 9:
-        rec.kind = 1;
+    case WEAPON_SPECIAL_FIRE:
+        rec.kind = ATTACK_KIND_FIRE;
         rec.power = 5.0f * __fmadds(20.0f, 1.0f + (f32)power, (f32)att->get_actor_level_index() / (5.0f - (f32)power));
-        dmg = rec.power * (0.002f * (f32)(100 - element_resist[0]));
+        dmg = rec.power * (0.002f * (f32)(100 - element_resist[ELEMENT_FIRE]));
         if (immune == 0) {
             subtract_actor_hp(this, dmg);
             if (this->clamp_hp() <= 0) {
-                set_actor_flags(0x800);
+                set_actor_flags(ACTOR_FLAG_DEAD);
                 empty_post_damage_hook(this, att);
             }
         }
-        set_actor_flags(0x200);
+        set_actor_flags(ACTOR_FLAG_HIT);
         this->check_heavy_damage_flag(dmg);
         hit_flags |= 4;
         if (!test_actor_flags(0x02000000)) {
@@ -2800,18 +2817,18 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             dispatch_weapon_special_effect(att, this, &pos, 1);
         }
         break;
-    case 10:
-        rec.kind = 3;
+    case WEAPON_SPECIAL_THUNDER:
+        rec.kind = ATTACK_KIND_THUNDER;
         rec.power = 5.0f * __fmadds(20.0f, 1.0f + (f32)power, (f32)att->get_actor_level_index() / (5.0f - (f32)power));
-        dmg = rec.power * (0.002f * (f32)(100 - element_resist[1]));
+        dmg = rec.power * (0.002f * (f32)(100 - element_resist[ELEMENT_THUNDER]));
         if (immune == 0) {
             subtract_actor_hp(this, dmg);
             if (this->clamp_hp() <= 0) {
-                set_actor_flags(0x800);
+                set_actor_flags(ACTOR_FLAG_DEAD);
                 empty_post_damage_hook(this, att);
             }
         }
-        set_actor_flags(0x200);
+        set_actor_flags(ACTOR_FLAG_HIT);
         this->check_heavy_damage_flag(dmg);
         hit_flags |= 4;
         if ((this->is_locally_controlled() || ((TObjPlayer *)att)->is_local_player()) &&
@@ -2824,8 +2841,8 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             try_apply_damage(&pos, (s32)dmg);
         }
         break;
-    case 11:
-        mul *= 0.01f * (f32)(power - element_resist[3]);
+    case WEAPON_SPECIAL_INSTANT_DEATH:
+        mul *= 0.01f * (f32)(power - element_resist[ELEMENT_DARK]);
         if (entity_id < FIRST_ENEMY_ID) {
             mul -= 0.5f;
         }
@@ -2836,7 +2853,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             if (immune == 0) {
                 this->get_actor_hp();
                 set_hp_clamped(0);
-                set_actor_flags(0xA00);
+                set_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
                 empty_post_damage_hook(this, att);
             }
         } else {
@@ -2847,9 +2864,9 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         }
         dmg = 0.0f;
         break;
-    case 12:
+    case WEAPON_SPECIAL_CONFUSE:
         if (random_ratio() < mul * (0.01f * (f32)(power - stat_block->esp))) {
-            rec.kind = 18;
+            rec.kind = ATTACK_KIND_CONFUSE;
             rec.power = 0.0f;
             receive_direct_attack(att, rec, coll, -1, -1);
             if (!test_actor_flags(0x02000000)) {
@@ -2859,7 +2876,7 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
         receive_physical_attack(att, 0.6f);
         dmg = 0.0f;
         break;
-    case 13:
+    case WEAPON_SPECIAL_HP_CUT:
         if (is_boss_area()) {
             dmg = 0.0f;
             show_miss_popup(&pos);
@@ -2880,11 +2897,11 @@ f32 TObjChara::receive_weapon_special_attack(TObjChara *att, CollisionBody *coll
             if (immune == 0) {
                 subtract_actor_hp(this, dmg);
                 if (this->clamp_hp() <= 0) {
-                    set_actor_flags(0x800);
+                    set_actor_flags(ACTOR_FLAG_DEAD);
                     empty_post_damage_hook(this, att);
                 }
             }
-            set_actor_flags(0x200);
+            set_actor_flags(ACTOR_FLAG_HIT);
             if (!test_actor_flags(0x02000000)) {
                 dispatch_weapon_special_effect(att, this, &pos, 1);
             }
@@ -3434,66 +3451,67 @@ void TObjChara::add_id_to_slots(u16 id) {
 
 void TObjChara::apply_anti_technique(s32 level) {
     if (level >= 0) {
-        switch (this->get_status_effect_type(0)) {
-        case 15:
-            this->actorFlags &= ~3;
-            this->status_effects[0].clear();
+        switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_A)) {
+        case ATTACK_KIND_POISON:
+            this->actorFlags &= ~ACTOR_STATUS_SLOT0_MASK;
+            this->status_effects[STATUS_SLOT_AILMENT_A].clear();
         }
     }
     if (level >= 1) {
-        switch (this->get_status_effect_type(1)) {
-        case 3:
-            adjust_evp((int)((f32)this->get_base_evp() * -this->get_status_effect_amount(1)));
-            this->actorFlags &= ~0x3C;
-            this->status_effects[1].clear();
+        switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+        case ATTACK_KIND_THUNDER:
+            adjust_evp((int)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
+            this->actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
+            this->status_effects[STATUS_SLOT_AILMENT_B].clear();
         }
     }
     if (level >= 2) {
-        switch (this->get_status_effect_type(0)) {
-        case 16:
-            adjust_evp((int)((f32)this->get_base_evp() * -this->get_status_effect_amount(0)));
-            this->actorFlags &= ~3;
-            this->status_effects[0].clear();
+        switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_A)) {
+        case ATTACK_KIND_PARALYSIS:
+            adjust_evp((int)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_A)));
+            this->actorFlags &= ~ACTOR_STATUS_SLOT0_MASK;
+            this->status_effects[STATUS_SLOT_AILMENT_A].clear();
         }
     }
     if (level >= 3) {
-        switch (this->get_status_effect_type(1)) {
-        case 18:
-            this->actorFlags &= ~0x3C;
-            this->status_effects[1].clear();
+        switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+        case ATTACK_KIND_CONFUSE:
+            this->actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
+            this->status_effects[STATUS_SLOT_AILMENT_B].clear();
         }
     }
     if (level >= 4) {
-        switch (this->get_status_effect_type(1)) {
-        case 17:
-            this->actorFlags &= ~0x3C;
-            this->status_effects[1].clear();
+        switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+        case ATTACK_KIND_SLOW:
+            this->actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
+            this->status_effects[STATUS_SLOT_AILMENT_B].clear();
         }
     }
     if (level >= 5) {
-        switch (this->get_status_effect_type(2)) {
-        case 11:
-            this->adjust_atp((int)((f32)this->get_base_atp() * -this->get_status_effect_amount(2)));
-            this->adjust_atp_range((int)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(2)));
-            this->status_effects[2].clear();
+        switch (this->get_status_effect_type(STATUS_SLOT_ATTACK)) {
+        case ATTACK_KIND_JELLEN:
+            this->adjust_atp((int)((f32)this->get_base_atp() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+            this->adjust_atp_range(
+                (int)((f32)this->get_base_atp_range() * -this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+            this->status_effects[STATUS_SLOT_ATTACK].clear();
         }
-        switch (this->get_status_effect_type(3)) {
-        case 12:
-            this->adjust_dfp((int)((f32)this->get_base_dfp() * -this->get_status_effect_amount(3)));
-            this->status_effects[3].clear();
+        switch (this->get_status_effect_type(STATUS_SLOT_DEFENSE)) {
+        case ATTACK_KIND_ZALURE:
+            this->adjust_dfp((int)((f32)this->get_base_dfp() * -this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
+            this->status_effects[STATUS_SLOT_DEFENSE].clear();
         }
     }
     if (level >= 6) {
-        switch (this->get_status_effect_type(1)) {
-        case 2:
-            adjust_evp((int)((f32)this->get_base_evp() * -this->get_status_effect_amount(1)));
-            this->actorFlags &= ~0x3C;
-            this->status_effects[1].clear();
+        switch (this->get_status_effect_type(STATUS_SLOT_AILMENT_B)) {
+        case ATTACK_KIND_ICE:
+            adjust_evp((int)((f32)this->get_base_evp() * -this->get_status_effect_amount(STATUS_SLOT_AILMENT_B)));
+            this->actorFlags &= ~ACTOR_STATUS_SLOT1_MASK;
+            this->status_effects[STATUS_SLOT_AILMENT_B].clear();
         }
     }
-    low_game_flags = actorFlags & 0x3F;
+    low_game_flags = actorFlags & ACTOR_STATUS_AILMENT_MASK;
     clear_actor_flags(0x4000);
-    this->status_effects[4].clear();
+    this->status_effects[STATUS_SLOT_ACTION_HOLD].clear();
 }
 
 s16 TObjChara::clamp_hp() {
@@ -3688,11 +3706,11 @@ int TObjChara::test_flag_256() {
 }
 
 int TObjChara::was_hit() {
-    return this->test_actor_flags(512);
+    return this->test_actor_flags(ACTOR_FLAG_HIT);
 }
 
 int TObjChara::is_actor_dead() {
-    return this->test_actor_flags(0x800);
+    return this->test_actor_flags(ACTOR_FLAG_DEAD);
 }
 
 int TObjChara::test_flag_1000() {

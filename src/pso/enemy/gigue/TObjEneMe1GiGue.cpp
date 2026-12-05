@@ -423,7 +423,7 @@ void TObjEneMe1GiGue::render() {
     pop_matrix();
     restore_scene_lighting();
     end_effect_render();
-    if (!(actorFlags & 0x800) && ok != 0) {
+    if (!(actorFlags & ACTOR_FLAG_DEAD) && ok != 0) {
         Vec v;
         v.x = v.y = v.z = FUSED_SUB_MUL(1.0f, 0.01f, flightHeight) * (5.0f * scale.x);
         draw_ground_shadow(&v, 0);
@@ -481,7 +481,7 @@ void TObjEneMe1GiGue::run_hit_reaction() {
     case 11:
     case 13:
         referenceHp = hp;
-        actorFlags &= ~0x200;
+        actorFlags &= ~ACTOR_FLAG_HIT;
         return;
     }
     set_state(4);
@@ -970,7 +970,7 @@ void TObjEneMe1GiGue::update_hit_reaction() {
         break;
     case -1:
         retaliate = 0;
-        actorFlags &= ~0x200;
+        actorFlags &= ~ACTOR_FLAG_HIT;
         behavior_flags &= ~1;
         resume_action = 1;
         ref_hp = referenceHp;

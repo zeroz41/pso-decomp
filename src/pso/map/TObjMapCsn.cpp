@@ -33,7 +33,7 @@ TObjMapCsn::TObjMapCsn(TObject *parent, ObjectSetData *set_data) : TObjCollidabl
     f32 half_depth;
     m_name = class_name;
     apply_object_set_data(set_data);
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     update_state();
     build_box_triangles();
     collision_model.vertex_count = 8;

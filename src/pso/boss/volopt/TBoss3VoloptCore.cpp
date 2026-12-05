@@ -174,14 +174,14 @@ void TBoss3VoloptCore::run_task() {
         run_death_reaction();
     } else if (was_hit()) {
         if (hit_cooldown > 0) {
-            clear_actor_flags(0x200);
+            clear_actor_flags(ACTOR_FLAG_HIT);
         } else {
             run_hit_reaction();
         }
     }
     if (test_actor_flags(0x4000)) {
-        if (this->add_status_effect_timer(4, -1) <= 0) {
-            status_effects[4].clear();
+        if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
+            status_effects[STATUS_SLOT_ACTION_HOLD].clear();
             clear_actor_flags(0x4000);
         }
     } else {
@@ -497,7 +497,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
     if (zone >= 0) {
         zone += ((u16)(angle - ANGLE_DEGREES(60)) / ANGLE_DEGREES(60)) * 4;
         monitor = (TObjEnemyCustom *)find_entity_by_id(boss3_volopt_monitor_base_actor_id + zone);
-        if (monitor == NULL || (monitor->actorFlags & 0x800)) {
+        if (monitor == NULL || (monitor->actorFlags & ACTOR_FLAG_DEAD)) {
             zone = -1;
         }
     }
@@ -505,7 +505,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
 }
 
 void TBoss3VoloptCore::set_boss_target_pos(s32 slot, s32 moves, s32 delay_frames) {
-    if (!test_actor_flags(0x800)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD)) {
         behavior_flags |= 0x20000;
         target_slot = slot;
         moves_left = moves;

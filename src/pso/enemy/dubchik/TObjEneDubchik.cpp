@@ -4,6 +4,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlResource.h"
@@ -464,7 +465,7 @@ void TObjEneDubchik::render() {
             pop_matrix();
             restore_scene_lighting();
             end_effect_render();
-            if (!(actorFlags & 0x800) && (drew != 0)) {
+            if (!(actorFlags & ACTOR_FLAG_DEAD) && (drew != 0)) {
                 Vec v = { 1.5f, 1.5f, 1.5f };
                 draw_ground_shadow(&v, 0);
             }
@@ -650,7 +651,7 @@ void TObjEneDubchik::update_knockback() {
         break;
     case -1:
         clear_invuln_flags();
-        clear_actor_flags(0x200);
+        clear_actor_flags(ACTOR_FLAG_HIT);
         behavior_flags &= ~1;
         referenceHp = hp;
         update_if_active(1);
@@ -764,11 +765,11 @@ void TObjEneDubchik::update_fall_apart() {
     }
     case 4:
         advance_animation();
-        if (!test_actor_flags(0x800) && frame >= 25.0f) {
+        if (!test_actor_flags(ACTOR_FLAG_DEAD) && frame >= 25.0f) {
             clear_invuln_flags();
         }
         if (action_flags != 8) {
-            clear_actor_flags(0xA00);
+            clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
             hp = referenceHp = hpmax;
             clear_harmful_statuses();
             behavior_flags &= ~1;
@@ -777,7 +778,7 @@ void TObjEneDubchik::update_fall_apart() {
         }
         break;
     case -1:
-        clear_actor_flags(0x200);
+        clear_actor_flags(ACTOR_FLAG_HIT);
         break;
     }
     apply_actor_gravity(this, NULL, 0.0f);
@@ -825,7 +826,7 @@ void TObjEneDubchik::update_scratch() {
                 target->receive_physical_attack(this, 1.0f);
                 target->apply_knockback_from_attacker(this, 3.0f);
                 if (variant != 0 && random_ratio() <= 0.16666667f) {
-                    DirectAttackPayload p = { 0x11, 0 };
+                    DirectAttackPayload p = { ATTACK_KIND_SLOW, 0 };
                     target->receive_direct_attack(this, p, 0, -1, -1);
                 }
             }
@@ -1167,7 +1168,7 @@ void TObjEneDubchik::update_dying() {
         refresh_lobby_state();
         send_entity_set_flags();
         trigger_dell_biter_events(&body_center);
-        set_actor_flags(0x800);
+        set_actor_flags(ACTOR_FLAG_DEAD);
         queue_destruction();
     }
 }

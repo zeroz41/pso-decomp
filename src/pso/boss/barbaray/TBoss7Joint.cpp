@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/object/base/ActorFlags.h"
 #include <stddef.h>
 #include "pso/boss/barbaray/TBoss7Joint.h"
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -47,7 +48,7 @@ void TBoss7Joint::apply_poison_status() {}
 void TBoss7Joint::run_miss_reaction() {}
 
 void TBoss7Joint::run_death_reaction() {
-    this->actorFlags &= 0xfffff7ff;
+    this->actorFlags &= ~ACTOR_FLAG_DEAD;
 }
 
 void TBoss7Joint::refresh_target() {}

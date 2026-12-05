@@ -8,6 +8,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/network/client_id.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 TBoss8DragonPart::TBoss8DragonPart(TObject *parent, EnemyPlacement *set_data, s32 hp) : TBoss8Dragon(parent, set_data) {
     this->flags |= 0x40;
@@ -54,7 +55,7 @@ void TBoss8DragonPart::run_task() {
         if ((mode == 21) || (mode == 23)) {
             this->actorFlags |= 0x800;
         } else {
-            this->actorFlags &= ~0x800;
+            this->actorFlags &= ~ACTOR_FLAG_DEAD;
         }
         if (this->player_controlled != 0) {
             if (this->target_client_id == local_client_id) {

@@ -1564,7 +1564,7 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
         if (this->stage >= 150) {
             this->transition_enemy_state(13);
             this->hp = 0;
-            this->actorFlags |= 0x800;
+            this->actorFlags |= ACTOR_FLAG_DEAD;
             play_sound_effect(0x4003AD1F, &this->body_center, 0, 0);
         }
         break;
@@ -1609,7 +1609,7 @@ void TObjEneMe1Canadin::state_vanish(s32 msg) {
         this->set_next_mode(11);
         this->set_intangible();
         this->status_flags &= ~0x400000;
-        this->actorFlags |= 0x800;
+        this->actorFlags |= ACTOR_FLAG_DEAD;
         if (this->kind == 1) {
             this->leader = (TObjEneMe1Canadin *)find_entity_by_id(this->leader_id);
             this->leader->remove_member(this);

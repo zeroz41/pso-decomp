@@ -22,7 +22,7 @@ TObjMapObject::TObjMapObject(TObject *parent) : TObjCollidable(parent) {
     animation_end_frame = 0.0f;
     animation_step = 1.0f;
     motion = NULL;
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     view_range = 800.0f;
     model_radius = 30.0f;
 }

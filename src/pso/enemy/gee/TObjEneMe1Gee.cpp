@@ -1,4 +1,5 @@
 #include "pso/system/task/TMainTask.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/EnemyBmlResource.h"
 #include <stddef.h>
 #include <stdlib.h>
@@ -63,6 +64,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 extern "C" {
 
 BmlResource *me1_gee_resource_bundle;
@@ -1404,7 +1406,7 @@ void TObjEneMe1Gee::state_melee_attack(s32 mode) {
                         this->current_target->receive_physical_attack(this, 1.0f);
                         this->current_target->apply_knockback_from_attacker(this, 3.0f);
                         if (this->random_ratio() <= 0.25f) {
-                            DirectAttackPayload p = { 0x11, 0.0f };
+                            DirectAttackPayload p = { ATTACK_KIND_SLOW, 0.0f };
                             this->current_target->receive_direct_attack(this, p, 0, -1, -1);
                         }
                     }
@@ -1635,7 +1637,7 @@ void TObjEneMe1Gee::state_vanish(s32 mode) {
         this->set_next_mode(12);
         this->set_intangible();
         this->status_flags &= 0xFFBFFFFF;
-        this->actorFlags |= 0x800;
+        this->actorFlags |= ACTOR_FLAG_DEAD;
         if ((s32)this->kind == 1) {
             this->leader = (TObjEneMe1Gee *)find_entity_by_id(this->leader_id);
             this->leader->remove_member(this);

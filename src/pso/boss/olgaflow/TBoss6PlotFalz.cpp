@@ -41,6 +41,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 extern const char *boss06_plotfalz_dat_model_names[15];
 extern const char *boss06_plotfalz_dat_motion_names[63];
@@ -864,7 +865,7 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
     player->set_position_from(pos);
     player->save_previous_position();
     player->set_indexed_flags(0, 0x900000);
-    player->actorFlags &= ~0x20;
+    player->actorFlags &= ~ACTOR_STATUS_FREEZE;
 }
 }
 

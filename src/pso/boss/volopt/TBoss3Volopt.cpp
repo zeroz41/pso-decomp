@@ -415,13 +415,13 @@ void *TBoss3Volopt::create(EnemyPlacement *set_data) {
 }
 
 void TBoss3Volopt::run_task() {
-    if (test_actor_flags(0x800)) {
+    if (test_actor_flags(ACTOR_FLAG_DEAD)) {
         queue_destruction();
         return;
     }
     if (test_actor_flags(0x4000)) {
-        if (this->add_status_effect_timer(4, -1) <= 0) {
-            status_effects[4].clear();
+        if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
+            status_effects[STATUS_SLOT_ACTION_HOLD].clear();
             clear_actor_flags(0x4000);
         }
     } else {
@@ -1008,7 +1008,7 @@ void TBoss3Volopt::update_phase1() {
         }
         TObjEnemy *core = (TObjEnemy *)find_entity_by_id(volopt_core_id);
         if (core != NULL) {
-            core->actorFlags |= 0x800;
+            core->actorFlags |= ACTOR_FLAG_DEAD;
         }
         state = 3;
         start_rumble();
@@ -1115,7 +1115,7 @@ void TBoss3Volopt::update_phase2() {
         }
         if (is_dead()) {
             update_phase();
-            set_actor_flags(0x800);
+            set_actor_flags(ACTOR_FLAG_DEAD);
             sync_enemy_state(0);
             next_action = 5;
             new TBoss3VoloptMusicTrigger;
@@ -1192,7 +1192,7 @@ BOOL TBoss3Volopt::is_p02_idle() {
 BOOL TBoss3Volopt::are_p01s_broken() {
     s32 i;
     TObjEnemy *core = (TObjEnemy *)find_entity_by_id(volopt_core_id);
-    if (core != NULL && (core->actorFlags & 0x800)) {
+    if (core != NULL && (core->actorFlags & ACTOR_FLAG_DEAD)) {
         return 1;
     }
     for (i = 0; i < ARRAY_COUNT(volopt_target_entity_ids); i++) {

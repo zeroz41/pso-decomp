@@ -1,5 +1,6 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyPlacement.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/enemy/EnemyTargeting.h"
@@ -407,7 +408,7 @@ void TObjEneNanoDrago::render() {
         pop_matrix();
         restore_scene_lighting();
         end_effect_render();
-        if (!(actorFlags & 0x800) && (rendered != 0)) {
+        if (!(actorFlags & ACTOR_FLAG_DEAD) && (rendered != 0)) {
             shadowRadius = -FUSED_MUL_SUB(0.01f, flightHeight, 1.0f) * (5.0f * scale.x);
             shadowScale.z = shadowRadius;
             shadowScale.y = shadowRadius;
@@ -886,7 +887,7 @@ void TObjEneNanoDrago::update_knockback_state() {
         break;
     case -1:
         retaliate = 0;
-        actorFlags = (s32)(actorFlags & 0xFFFFFDFF);
+        actorFlags = (s32)(actorFlags & ~ACTOR_FLAG_HIT);
         behavior_flags = (s32)(behavior_flags & 0xFFFFFFFE);
         resume_action = 1;
         previousHp = referenceHp;

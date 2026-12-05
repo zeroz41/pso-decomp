@@ -1,4 +1,5 @@
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResource.h"
 #include "pso/boss/olgaflow/TBoss6MagMine.h"
@@ -39,6 +40,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 CollisionBody TBoss6MagMine::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x803B, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -325,7 +327,7 @@ void TBoss6MagMine::damage_player(TObjPlayer *player) {
         return;
     default:
         power = TBoss6PlotFalz::rand_vary_count(attack_power, 0.1f);
-        attack.kind = 1;
+        attack.kind = ATTACK_KIND_FIRE;
         attack.power = power;
         player->receive_direct_attack(this, attack, 0, -1, -1);
         return;
@@ -361,7 +363,7 @@ void TBoss6MagMine::copy_pos() {
 }
 
 void TBoss6MagMine::run_hit_reaction() {
-    actorFlags = actorFlags & 0xFFFFFDFF;
+    actorFlags = actorFlags & ~ACTOR_FLAG_HIT;
     hit_flash = 1.0f;
 }
 

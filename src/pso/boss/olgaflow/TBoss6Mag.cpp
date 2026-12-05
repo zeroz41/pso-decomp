@@ -1,7 +1,9 @@
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
 #include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
@@ -242,7 +244,7 @@ void TBoss6Mag::save_position() {
 
 void TBoss6Mag::run_hit_reaction() {
     hit_flash = 1.0f;
-    actorFlags &= 0xFFFFFDFF;
+    actorFlags &= ~ACTOR_FLAG_HIT;
     play_sound_effect(0x6A816, &position, 0, 0);
     ramp.charge = 0.0f;
 }
@@ -272,7 +274,7 @@ f32 TBoss6Mag::receive_physical_attack(TObjChara *attacker, f32 scale) {
 f32 TBoss6Mag::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision,
                                      s32 tech, s32 flags) {
     while (attackable == 0) {
-        if (payload.kind != 20 && TObjEneDD::query_teammate_state() == 0) {
+        if (payload.kind != ATTACK_KIND_ACTION_HOLD && TObjEneDD::query_teammate_state() == 0) {
             return 0.0f;
         }
         break;
@@ -488,11 +490,11 @@ void TBoss6Mag::update_segment_angles() {
         param_copy.values[5] = value_min;
         break;
     }
-    element_resist[0] = param_copy.values[1];
-    element_resist[1] = param_copy.values[3];
-    element_resist[2] = param_copy.values[2];
-    element_resist[3] = param_copy.values[5];
-    element_resist[4] = param_copy.values[4];
+    element_resist[ELEMENT_FIRE] = param_copy.values[1];
+    element_resist[ELEMENT_THUNDER] = param_copy.values[3];
+    element_resist[ELEMENT_ICE] = param_copy.values[2];
+    element_resist[ELEMENT_DARK] = param_copy.values[5];
+    element_resist[ELEMENT_LIGHT] = param_copy.values[4];
 }
 
 s32 TBoss6Mag::snap_to_shoulder() {
@@ -647,7 +649,7 @@ void TBoss6Mag::apply_random_drift() {
 }
 
 void TBoss6Mag::revive() {
-    actorFlags &= ~0xA00;
+    actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
     hp = initial_hp;
     sync_hp();
 }

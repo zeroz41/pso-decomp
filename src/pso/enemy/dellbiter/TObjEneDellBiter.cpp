@@ -83,6 +83,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 player_stats *dellbiter_boss_stat_handle;
 AttackParams *dell_biter_shared_handler_param;
@@ -448,15 +449,15 @@ s32 TObjEneDellBiter::check_rush_collisions() {
             }
             if (obj_is_hit_receivable(target) && attack_target_history_add(attack_history, target) != 0) {
                 if (flags & 0x10) {
-                    if (game_difficulty_selection == 3) {
-                        attack.kind = 5;
+                    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+                        attack.kind = ATTACK_KIND_DARK;
                         attack.power = dell_biter_movement_params->powered_attack_power;
                     } else {
-                        attack.kind = 3;
+                        attack.kind = ATTACK_KIND_THUNDER;
                         attack.power = dell_biter_movement_params->powered_attack_power;
                     }
                 } else {
-                    attack.kind = 0;
+                    attack.kind = ATTACK_KIND_PHYSICAL;
                     attack.power = dell_biter_movement_params->attack_power;
                 }
                 target->receive_direct_attack(this, attack, NULL, -1, -1);
@@ -602,7 +603,7 @@ void TObjEneDellBiter::confuse_nearby_players() {
             if (csnLookAt(&body_center, &player->body_center) == 0 && distance <= confuse_distance * confuse_distance &&
                 random_ratio() <= confuse_chance) {
                 DirectAttackPayload attack;
-                attack.kind = 18;
+                attack.kind = ATTACK_KIND_CONFUSE;
                 attack.power = 1.0f;
                 player->receive_direct_attack(this, attack, NULL, -1, -1);
             }

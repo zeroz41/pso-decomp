@@ -1,4 +1,6 @@
 #include "types.h"
+#include "pso/object/base/ActorStatusFlags.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/camera/TCameraController.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/camera/TCameraFollow.h"
@@ -195,9 +197,9 @@ void TCameraFollow::run_task() {
             update_manual_camera();
         } else {
             actor_flags = this->actor->actorFlags;
-            if ((actor_flags & 0x100000) || (actor_flags & 0x20)) {
+            if ((actor_flags & 0x100000) || (actor_flags & ACTOR_STATUS_FREEZE)) {
                 idle_frames = 0;
-            } else if (actor_flags & 0x800) {
+            } else if (actor_flags & ACTOR_FLAG_DEAD) {
                 idle_frames = 0;
                 rotate_heading_by_stick();
             } else {

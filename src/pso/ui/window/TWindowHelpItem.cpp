@@ -169,15 +169,15 @@ s16 TObjPlayer::get_dfp() {
 }
 
 s16 TObjPlayer::get_efr() {
-    return element_resist[0];
+    return element_resist[ELEMENT_FIRE];
 }
 
 s16 TObjPlayer::get_edk() {
-    return element_resist[3];
+    return element_resist[ELEMENT_DARK];
 }
 
 s16 TObjPlayer::get_elt() {
-    return element_resist[4];
+    return element_resist[ELEMENT_LIGHT];
 }
 
 void HelpItemStatCompareRow::set_flag0_bit20() {

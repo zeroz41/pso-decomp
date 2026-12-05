@@ -5,6 +5,8 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/TObjEnemy.h"
@@ -130,7 +132,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     collider = new TObjCollidable(NULL);
     init_collision_body_parts(collider, &epsilon_guard_model_desc[1], 1);
     emitter = NULL;
-    add_immunity_flags(0x3F);
+    add_immunity_flags(ACTOR_STATUS_AILMENT_MASK);
 }
 
 TObjEneEpsilonGuard::~TObjEneEpsilonGuard() {
@@ -700,7 +702,7 @@ void TObjEneEpsilonGuard::clear_and_flag_state() {
 }
 
 s32 TObjEneEpsilonGuard::is_guard_ready() {
-    if (actorFlags & 0xa00) {
+    if (actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD)) {
         return 0;
     }
     if (flags & 0x10) {
@@ -713,7 +715,7 @@ s32 TObjEneEpsilonGuard::is_guard_ready() {
 }
 
 s32 TObjEneEpsilonGuard::is_state_flag_set() {
-    if (actorFlags & 0xa00) {
+    if (actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD)) {
         return 0;
     }
     if (flags & 0x10) {
@@ -726,7 +728,7 @@ s32 TObjEneEpsilonGuard::is_state_flag_set() {
 }
 
 s32 TObjEneEpsilonGuard::is_guard_active() {
-    if (actorFlags & 0xA00) {
+    if (actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD)) {
         return 0;
     }
     if (mode != 1) {
@@ -736,7 +738,7 @@ s32 TObjEneEpsilonGuard::is_guard_active() {
 }
 
 s32 TObjEneEpsilonGuard::is_following_body() {
-    if (actorFlags & 0xA00) {
+    if (actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD)) {
         return 0;
     }
     return ((u32)flags >> 4) & 1;
@@ -748,7 +750,7 @@ s32 TObjEneEpsilonGuard::test_flag_80() {
 
 f32 TObjEneEpsilonGuard::receive_direct_attack(TObjBase *attacker, DirectAttackPayload msg, CollisionBody *body,
                                                s32 tech, s32 flags) {
-    if (msg.kind == 20) {
+    if (msg.kind == ATTACK_KIND_ACTION_HOLD) {
         return TObjChara::receive_direct_attack(attacker, msg, body, tech, flags);
     }
     try_apply_damage(&body_center, 0);

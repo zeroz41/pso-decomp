@@ -1,5 +1,6 @@
 #pragma defer_codegen off
 #include "pso/player/PlayerClassStats.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/player/WeaponSpecialEffects.h"
 #include "pso/player/PhotonBlastRequests.h"
 #include "pso/system/SoundEffect.h"
@@ -83,6 +84,8 @@
 #include "AngleUnits.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/ActorStatusFlags.h"
+#include "pso/weapon/WeaponSpecialKind.h"
 
 extern "C" {
 void update_player_action_palette(TObjPlayer *player, u8 slot);
@@ -939,7 +942,7 @@ void TObjPlayer::run_warp_action_phase(s16 phase) {
 void TObjPlayer::reset_lobby_state() {
     this->resume_motion();
     clear_velocity();
-    this->clear_actor_flags((u32)0x20);
+    this->clear_actor_flags((u32)ACTOR_STATUS_FREEZE);
     if (((s16)this->phase == 1) && this->is_locally_controlled()) {
         this->protection.reset_lobby_model();
     }
@@ -947,7 +950,7 @@ void TObjPlayer::reset_lobby_state() {
 
 void TObjPlayer::try_use_mag() {
     if (!this->is_frozen() && this->is_locally_controlled() && (stick_escape_detector.check_input_angle() != 0)) {
-        this->add_status_effect_timer(1, this->freeze_escape_step);
+        this->add_status_effect_timer(STATUS_SLOT_AILMENT_B, this->freeze_escape_step);
     }
 }
 
@@ -955,13 +958,14 @@ void TObjPlayer::enter_freeze_action() {
     this->action_state = 19;
     run_action_state_phase(this->mode, 6);
     clear_velocity();
-    clear_actor_flags((u32)0x200);
+    clear_actor_flags((u32)ACTOR_FLAG_HIT);
     pause_motion();
     if (this->is_frozen()) {
         this->phase = 1;
     } else {
         this->phase = 0;
-        this->freeze_escape_step = (s32) - (freeze_escape_timer_scale * (f64)this->get_status_effect_timer(1));
+        this->freeze_escape_step =
+            (s32) - (freeze_escape_timer_scale * (f64)this->get_status_effect_timer(STATUS_SLOT_AILMENT_B));
     }
     this->set_action_state(19, (s16)get_no_action());
 }
@@ -1024,7 +1028,7 @@ void TObjPlayer::update_gated_action() {
         if (this->is_status_flag_200()) {
             client_id = this->get_entity_id();
             send_6x2F_change_player_hp(client_id, client_id, get_actor_hp());
-            clear_actor_flags((u32)0x200);
+            clear_actor_flags((u32)ACTOR_FLAG_HIT);
             return;
         }
         if (can_guard()) {
@@ -1036,7 +1040,7 @@ void TObjPlayer::update_gated_action() {
 void TObjPlayer::freeze_phase2_nop() {}
 
 void TObjPlayer::update_frozen_release() {
-    if (this->test_actor_flags(0x800)) {
+    if (this->test_actor_flags(ACTOR_FLAG_DEAD)) {
         death_flags.clear(1);
         run_action_state_phase(15, 5);
         return;
@@ -1481,7 +1485,7 @@ void TObjPlayer::restart_death_pose() {
 }
 
 void TObjPlayer::reset_on_death() {
-    set_actor_flags(0x800U);
+    set_actor_flags((u32)ACTOR_FLAG_DEAD);
     this->hp = 0;
     this->clear_all_status_effects();
     protection.reset_lobby_model();
@@ -1491,7 +1495,7 @@ void TObjPlayer::reset_on_death() {
 void TObjPlayer::exit_death_state() {
     s32 flags;
 
-    flags = this->actorFlags & 0xFFFFFDFF;
+    flags = this->actorFlags & ~ACTOR_FLAG_HIT;
     this->actorFlags = flags;
     this->return_city_window = NULL;
     this->death_sink.reset();
@@ -1621,7 +1625,7 @@ void TObjPlayer::set_death_marker_pos() {
     bodies->center.x = position.x;
     bodies->center.y = 8.0f + position.y;
     bodies->center.z = position.z;
-    this->set_actor_flags(0x800U);
+    this->set_actor_flags((u32)ACTOR_FLAG_DEAD);
 }
 
 void TObjPlayer::request_revival_if_not_dead() {
@@ -1767,7 +1771,7 @@ void TObjPlayer::begin_fall_reaction() {
     if (newton_sqrtf(__fmadds(x, x, z * z)) > 1e-05f) {
         this->rotation.y = (s32)((s32)(player_radians_to_angle_scale * atan2_float(x, z)) + ANGLE_DEGREES(180));
     }
-    if (test_actor_flags(0x800)) {
+    if (test_actor_flags(ACTOR_FLAG_DEAD)) {
         drop_items_on_death();
     }
     start_fall_rumble();
@@ -1788,7 +1792,7 @@ void TObjPlayer::complete_fall_reaction() {
     switch (this->phase) {
     case 1:
         if (((s16)this->requested_action == this->get_action_animation()) && (this->motion_flags & MOTION_HELD) &&
-            this->test_actor_flags(0x800)) {
+            this->test_actor_flags(ACTOR_FLAG_DEAD)) {
             death_flags.set(1);
             run_action_state_phase(15, 5);
         }
@@ -1914,7 +1918,7 @@ void TObjPlayer::hurt_phase8_nop() {}
 
 void TObjPlayer::complete_hurt_reaction() {
     if (this->motion_flags & MOTION_HELD) {
-        if (this->test_actor_flags(0x800)) {
+        if (this->test_actor_flags(ACTOR_FLAG_DEAD)) {
             death_flags.clear(1);
             run_action_state_phase(15, 5);
             return;
@@ -2195,7 +2199,7 @@ void TObjPlayer::guard_reaction_phase8_nop() {}
 
 void TObjPlayer::complete_guard_reaction() {
     if (this->motion_flags & MOTION_HELD) {
-        if (this->test_actor_flags(0x800)) {
+        if (this->test_actor_flags(ACTOR_FLAG_DEAD)) {
             death_flags.clear(1);
             run_action_state_phase(15, 5);
             return;
@@ -2310,7 +2314,7 @@ void TObjPlayer::update_active_instance(int index) {
 }
 
 void TObjPlayer::gain_photon_blast_charge(f32 amount) {
-    if (!this->is_locally_controlled() || this->test_actor_flags(0x800) || this->get_equipped_mag() == NULL ||
+    if (!this->is_locally_controlled() || this->test_actor_flags(ACTOR_FLAG_DEAD) || this->get_equipped_mag() == NULL ||
         this->action_palettes.is_secondary_bank_empty(1) || !is_current_area_item_enabled()) {
         return;
     }
@@ -3472,12 +3476,12 @@ int TObjPlayer::deliver_attack_hits(f32 damage_scale) {
             play_weapon_hit_sound(&sound);
         } else {
             switch (get_special_kind()) {
-            case 4:
-            case 5:
-            case 6:
-            case 9:
-            case 10:
-            case 13:
+            case WEAPON_SPECIAL_CHARGE:
+            case WEAPON_SPECIAL_SPIRIT:
+            case WEAPON_SPECIAL_BERSERK:
+            case WEAPON_SPECIAL_FIRE:
+            case WEAPON_SPECIAL_THUNDER:
+            case WEAPON_SPECIAL_HP_CUT:
                 target->show_miss_for_collider(collider);
                 break;
             default:

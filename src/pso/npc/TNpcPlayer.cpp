@@ -1018,8 +1018,8 @@ void TNpcPlayer::run_task() {
     if (self_view->player->is_inactive() &&
         ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != NO_ENTITY_ID))) {
         init_state();
-        if (!(leader_view->player->actorFlags & 0x800)) {
-            if (self_view->player->actorFlags & 0x800) {
+        if (!(leader_view->player->actorFlags & ACTOR_FLAG_DEAD)) {
+            if (self_view->player->actorFlags & ACTOR_FLAG_DEAD) {
                 if (partner_counters.clamp(3, 1024) != 0) {
                     request_chatter(5);
                 } else if (partner_counters.is_reached(3, 0)) {
@@ -2125,7 +2125,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     range = range * range;
     for (; i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
         actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
-        if (!actor->is_active() || !(actor->actorFlags & 0x20000000)) {
+        if (!actor->is_active() || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
             continue;
         }
         for (c = 0; c < actor->body_count; c++) {
@@ -2243,14 +2243,14 @@ s32 NpcPlayerView::probe_obstacles() {
         if ((actor != NULL) && !(actor->actorFlags & 0x80000000)) {
             contact = (CollisionBody *)probe->find_actor_body_contact(actor, 10000.0f);
             if (contact != NULL) {
-                if (actor->actorFlags & 0x40000000) {
+                if (actor->actorFlags & ACTOR_FLAG_OBJECT) {
                     if (!(contact->flags & 8) && !(contact->flags & 0x100) && !(contact->flags & 0x200)) {
                         copy_collision_body(&obstacle_body, contact);
                         obstacle_angle = actor->rotation.y;
                         status |= NPC_STATUS_OBSTACLE_AHEAD;
                         return 1;
                     }
-                } else if (actor->actorFlags & 0x20000000) {
+                } else if (actor->actorFlags & ACTOR_FLAG_ENEMY) {
                     if (!(contact->flags & 8) && !(contact->flags & 0x100) && !(contact->flags & 0x200)) {
                         status |= 0x80;
                         return 1;

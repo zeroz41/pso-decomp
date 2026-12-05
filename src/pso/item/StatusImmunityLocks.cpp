@@ -9,6 +9,8 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/ActorStatusFlags.h"
+#include "pso/object/base/ActorFlags.h"
 
 // The lock-counted item effects (TItemLockCountCtrl objects), one per effect.
 TItemLockCountCtrl *item_effect_object_table[7];
@@ -34,98 +36,98 @@ void free_all() {
 void add_status_cleanse(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->set_actor_flags(0x40);
+        player->set_actor_flags(ACTOR_FLAG_STATUS_CLEANSE);
     }
 }
 
 void add_poison_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->add_immunity_flags(1);
+        player->add_immunity_flags(ACTOR_STATUS_POISON);
     }
 }
 
 void add_paralysis_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->add_immunity_flags(2);
+        player->add_immunity_flags(ACTOR_STATUS_PARALYSIS);
     }
 }
 
 void add_shock_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->add_immunity_flags(4);
+        player->add_immunity_flags(ACTOR_STATUS_SHOCK);
     }
 }
 
 void add_slow_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->add_immunity_flags(8);
+        player->add_immunity_flags(ACTOR_STATUS_SLOW);
     }
 }
 
 void add_confusion_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->add_immunity_flags(0x10);
+        player->add_immunity_flags(ACTOR_STATUS_CONFUSE);
     }
 }
 
 void add_freeze_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->add_immunity_flags(0x20);
+        player->add_immunity_flags(ACTOR_STATUS_FREEZE);
     }
 }
 
 void remove_status_cleanse(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->clear_actor_flags(0x40);
+        player->clear_actor_flags(ACTOR_FLAG_STATUS_CLEANSE);
     }
 }
 
 void remove_poison_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->remove_immunity_flags(1);
+        player->remove_immunity_flags(ACTOR_STATUS_POISON);
     }
 }
 
 void remove_paralysis_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->remove_immunity_flags(2);
+        player->remove_immunity_flags(ACTOR_STATUS_PARALYSIS);
     }
 }
 
 void remove_shock_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->remove_immunity_flags(4);
+        player->remove_immunity_flags(ACTOR_STATUS_SHOCK);
     }
 }
 
 void remove_slow_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->remove_immunity_flags(8);
+        player->remove_immunity_flags(ACTOR_STATUS_SLOW);
     }
 }
 
 void remove_confusion_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->remove_immunity_flags(0x10);
+        player->remove_immunity_flags(ACTOR_STATUS_CONFUSE);
     }
 }
 
 void remove_freeze_immunity(int client) {
     TObjPlayer *player = get_player_by_client_id((u16)client);
     if (player != NULL) {
-        player->remove_immunity_flags(0x20);
+        player->remove_immunity_flags(ACTOR_STATUS_FREEZE);
     }
 }
 

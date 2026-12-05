@@ -21,13 +21,13 @@
 #include "ArrayCount.h"
 
 // amount weighted by the slot's per-target-kind factor: the bonus weight for
-// enemies flagged 0x10000000 (test_actor_flags), the normal weight otherwise.
+// player targets (ACTOR_FLAG_PLAYER), the normal weight otherwise.
 f32 damage_weight(DamageStatSlot *slot, TObject *target, s32 amount) {
     f32 v;
     f32 k = (f32)amount;
 
     v = slot->normal_weight;
-    if (static_cast<TObjCollidable *>(target)->test_actor_flags(0x10000000)) {
+    if (static_cast<TObjCollidable *>(target)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
         v = slot->bonus_weight;
     }
     return k * v;

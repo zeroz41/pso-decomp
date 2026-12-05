@@ -94,7 +94,7 @@ TOAttackableCol::TOAttackableCol(ObjectSetData *set_data) : TObjChara(tl_05) {
     m_name = attackable_col_name;
     apply_object_set_data(set_data);
     calc_attach_pos();
-    set_actor_flags(0x60000000);
+    set_actor_flags(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &attackable_col_collision_parts, 1);
     set_indexed_flags(0, 0x718);
     register_object_by_id();

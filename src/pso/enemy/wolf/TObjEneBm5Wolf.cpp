@@ -52,6 +52,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 extern "C" {
 BmlResource *bm5_wolf_bml_resource;
 
@@ -653,7 +654,7 @@ void TObjEneBm5Wolf::apply_mourning_zalure() {
     TObjEneBm5Wolf *target = (TObjEneBm5Wolf *)find_entity_by_id(this->leader_id);
     if (target != 0) {
         DirectAttackPayload attack;
-        attack.kind = 12;
+        attack.kind = ATTACK_KIND_ZALURE;
         attack.power = 1.0f;
         this->receive_direct_attack(target, attack, 0, -1, -1);
     }
@@ -663,7 +664,7 @@ void TObjEneBm5Wolf::apply_mourning_jellen() {
     TObjEneBm5Wolf *target = (TObjEneBm5Wolf *)find_entity_by_id(this->leader_id);
     if (target != 0) {
         DirectAttackPayload attack;
-        attack.kind = 11;
+        attack.kind = ATTACK_KIND_JELLEN;
         attack.power = 1.0f;
         this->receive_direct_attack(target, attack, 0, -1, -1);
     }

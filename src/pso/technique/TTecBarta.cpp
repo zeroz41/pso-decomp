@@ -24,6 +24,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 const TechniqueEmitterSourceRow barta_band0_emitters[3] = {
     { 400, 2, 1.0f },
@@ -184,7 +185,7 @@ void TTecBarta::apply_to_target(TObjChara *target) {
             hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
-        hit.kind = 19;
+        hit.kind = ATTACK_KIND_ICE_NO_FREEZE;
         hit.power = params.power;
         target->receive_direct_attack(source, hit, contact, TECHNIQUE_BARTA, -1);
     }

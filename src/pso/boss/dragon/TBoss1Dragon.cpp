@@ -1,7 +1,9 @@
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/SubtractiveRng.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
@@ -786,11 +788,11 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     this->facingAngle = 0;
     switch (TBoss1Dragon::isV2Mode()) {
     case 0:
-        this->attack_kind = 1;
+        this->attack_kind = ATTACK_KIND_FIRE;
         this->effectResource = (DragonEffectResource *)boss1_dragon_normal_action_table;
         break;
     case 1:
-        this->attack_kind = 19;
+        this->attack_kind = ATTACK_KIND_ICE_NO_FREEZE;
         this->effectResource = (DragonEffectResource *)boss1_dragon_normal_particle_table;
         break;
     }
@@ -901,7 +903,7 @@ void TBoss1Dragon::run_task() {
         if ((mode == 21) || (mode == 22)) {
             this->actorFlags = (s32)(this->actorFlags | 0x800);
         } else {
-            this->actorFlags = (s32)(this->actorFlags & 0xFFFFF7FF);
+            this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_DEAD);
         }
         if ((s32)this->player_controlled != 0) {
             if ((s32)this->target_client_id == (s32)local_client_id) {

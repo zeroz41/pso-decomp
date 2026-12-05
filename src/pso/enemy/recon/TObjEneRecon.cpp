@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -60,6 +61,7 @@
 #include "fused.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 extern "C" {
 extern TObjMotionAction recon_animation_entries[6];
@@ -244,7 +246,7 @@ void TObjEneRecon::run_task() {
     if (m != 8 && m != 7 && owner->is_anim_6() == 1) {
         hit_flags = (s32)(hit_flags | 4);
         set_hp_clamped(0);
-        set_actor_flags(0xA00U);
+        set_actor_flags((u32)(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD));
         sync_enemy_state(0);
     }
     if (update_status_effects() != 4) {
@@ -749,7 +751,7 @@ void TObjEneRecon::state_attack(s32 reason) {
                         d = horizontal_distance_squared(&p->body_center, &root_node_position);
                         if (d <= attack_params->get_damage_radius() * attack_params->get_damage_radius()) {
                             DirectAttackPayload attack;
-                            attack.kind = 0;
+                            attack.kind = ATTACK_KIND_PHYSICAL;
                             attack.power = (f32)attack_params->get_atp_min();
                             p->receive_direct_attack(this, attack, NULL, -1, -1);
                             p->apply_knockback_from_attacker(this, 7.0f);

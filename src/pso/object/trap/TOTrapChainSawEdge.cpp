@@ -1,6 +1,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
+#include "pso/object/base/AttackKind.h"
 
 #include "pso/object/trap/TOTrapAncient02R.h"
 #include "pso/system/BmlResource.h"
@@ -482,7 +483,7 @@ void TOTrapChainSawDamage::select_model() {
 
 void TOTrapChainSawDamage::hit_player(TObjPlayer *player) {
     DirectAttackPayload attack;
-    attack.kind = 0;
+    attack.kind = ATTACK_KIND_PHYSICAL;
     attack.power = scale_by_level(damage);
     player->receive_direct_attack(this, attack, NULL, -1, -1);
     player->set_actor_flags(0x400);

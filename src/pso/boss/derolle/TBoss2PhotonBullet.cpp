@@ -27,6 +27,7 @@
 #include "pso/object/base/ActorCollision.h"
 
 #include "pso/effect/particle/TParticleCtrl.h"
+#include "pso/object/base/AttackKind.h"
 
 // The bullet level table, the two hit-check arguments and the class names, in their original .rodata order.
 const Boss2PhotonLevel TBoss2PhotonPad::bullet_level_param_table[3] = {
@@ -35,7 +36,7 @@ const Boss2PhotonLevel TBoss2PhotonPad::bullet_level_param_table[3] = {
     { 5, 1, 0x4000, 5.0f },
 };
 
-extern const DirectAttackPayload boss2_photon_bullet_attack[1] = { { 0, 3.0f } };
+extern const DirectAttackPayload boss2_photon_bullet_attack[1] = { { ATTACK_KIND_PHYSICAL, 3.0f } };
 
 extern const AreaAttackContact boss2_photon_bullet_hit_args = { 3.0f, 1 };
 

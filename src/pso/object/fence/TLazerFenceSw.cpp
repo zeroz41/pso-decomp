@@ -293,7 +293,7 @@ TLazerFenceSw::TLazerFenceSw(TObject *parent, ObjectSetData *set_entry) : TOKey(
     this->animation_step = 2.0f;
     switch_frame = 0.0f;
     init_collision_body_parts(this, lazer_fence_sw_collision_body_part, 1);
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     this->register_object_by_id();
     distance_fade.reset();
     distance_fade.set_fade_distance(290.0f);

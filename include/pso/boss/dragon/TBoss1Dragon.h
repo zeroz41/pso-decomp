@@ -134,7 +134,7 @@ struct TBoss1Dragon : public TObjEneDD_ST {
     u8 pad_766[0x2];
     s32 controlTimer;
     s32 facingAngle;
-    s32 attack_kind;                             // the fire attacks' DragonAttackParams kind: 1, 19 in V2
+    s32 attack_kind; // the fire attacks' DragonAttackParams kind: ATTACK_KIND_FIRE, ATTACK_KIND_ICE_NO_FREEZE in V2
     TBoss1DragonAttackCollider *attack_collider; // the V2 attacks place this sphere instead of TObjEneDD's effects
     DragonEffectResource *effectResource;
     SubtractiveRng randomState;

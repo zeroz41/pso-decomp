@@ -33,6 +33,7 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *boss06_rock_dat_model_names[8] = {
     "b_iwa_p_ori.gj",      "b_iwa_p_p01.gj",      "b_iwa_p_p02.gj",       "b_iwa_p_p03.gj",
@@ -279,7 +280,7 @@ void TBoss6Rock::push_out_players(s32 landed) {
         if (landed != 0) {
             DirectAttackPayload h;
             s32 damage = TBoss6PlotFalz::rand_vary_count(boss6_rock_damage, 0.1f);
-            h.kind = 0;
+            h.kind = ATTACK_KIND_PHYSICAL;
             h.power = damage;
             player->receive_direct_attack(boss6_rock_owner, h, 0, -1, -1);
         }

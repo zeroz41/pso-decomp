@@ -11,6 +11,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/RenderFadeState.h"
@@ -469,7 +471,7 @@ void TObjEneGibbles::refresh_target() {
     if (!is_actor_cadence_frame(30)) {
         return;
     }
-    if (test_actor_flags(0x10)) {
+    if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         u16 best_id;
         s32 i;
         TObjPlayer *p;
@@ -1013,7 +1015,7 @@ void TObjEneGibbles::slam_damage_players(s32 node) {
                 d = horizontal_distance_squared(&p->body_center, &v);
                 if (d <= gibbles_combat_stat_entries[0]->get_damage_radius() *
                              gibbles_combat_stat_entries[0]->get_damage_radius()) {
-                    a.kind = 0;
+                    a.kind = ATTACK_KIND_PHYSICAL;
                     a.power = gibbles_combat_stat_entries[0]->get_atp_min();
                     p->apply_knockback_from_attacker(this, p->receive_direct_attack(this, a, NULL, -1, -1));
                 }
@@ -1036,7 +1038,7 @@ s32 TObjEneGibbles::landing_damage_players() {
             if (dist <= gibbles_combat_stat_entries[1]->get_damage_radius() *
                             gibbles_combat_stat_entries[1]->get_damage_radius()) {
                 DirectAttackPayload attack;
-                attack.kind = 0;
+                attack.kind = ATTACK_KIND_PHYSICAL;
                 attack.power = gibbles_combat_stat_entries[1]->get_atp_min();
                 f32 res = pl->receive_direct_attack(this, attack, NULL, -1, -1);
                 pl->apply_knockback_from_attacker(this, res);
@@ -1079,7 +1081,7 @@ bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
             if (power <= 0.0f) {
                 power = target->receive_physical_attack(this, 1.0f);
             } else {
-                attack.kind = 0;
+                attack.kind = ATTACK_KIND_PHYSICAL;
                 attack.power = power;
                 power = target->receive_direct_attack(this, attack, NULL, -1, -1);
             }
@@ -1127,7 +1129,7 @@ bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
             if (power <= 0.0f) {
                 power = target->receive_physical_attack(this, 1.0f);
             } else {
-                attack.kind = 0;
+                attack.kind = ATTACK_KIND_PHYSICAL;
                 attack.power = power;
                 power = target->receive_direct_attack(this, attack, NULL, -1, -1);
             }
@@ -1473,7 +1475,8 @@ int TObjEneGibbles::test_flag_256() {
     if ((flags & 4) && this->mode != 6 && this->armor > 0) {
         for (i = 0; i < registered_player_count; i++) {
             pl = TObjPlayer::get_player_data(i);
-            if (pl != NULL && !(pl->actorFlags & 0x800) && TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f &&
+            if (pl != NULL && !(pl->actorFlags & ACTOR_FLAG_DEAD) &&
+                TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f &&
                 angle_difference_abs(this->rotation.y, (s32)(RADIANS_TO_ANGLE * atan2_float(v.x, v.z))) <
                     ANGLE_DEGREES(60) &&
                 pl->test_action_mask(0xE0)) {
@@ -1559,7 +1562,7 @@ void TObjEneGibbles::run_hit_reaction() {
         if (this->status_flags & 0x100) {
             s32 i;
             this->referenceHp = this->hp;
-            this->actorFlags &= ~0x200;
+            this->actorFlags &= ~ACTOR_FLAG_HIT;
             this->hit_flags = 0;
             for (i = 0; i < this->body_count; i++) {
                 bodies[i].flags &= ~0x04000000;

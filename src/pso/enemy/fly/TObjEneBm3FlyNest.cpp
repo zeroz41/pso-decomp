@@ -606,7 +606,7 @@ void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
                 frame = 2.0f;
                 advance_animation();
                 frame = frame_count - 1.0f;
-                actorFlags |= 0x800;
+                actorFlags |= ACTOR_FLAG_DEAD;
                 fallen = 1;
                 transition_enemy_state(state);
                 break;

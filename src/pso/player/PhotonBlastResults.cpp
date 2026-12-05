@@ -42,6 +42,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 PhotonBlastEntry photon_blast_entry_table[PHOTON_BLAST_COUNT] = {
     { 500.0f, 15.0f, 150.0f, 10.0f, 0, 10, 20, 4, 0x2AAA, 0x1555, 10, 10, 0, 0, 0 },
@@ -488,8 +489,8 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
             f32 power = calc_photon_blast_power(deferred_photon_blast_hit_queue[i].kind,
                                                 deferred_photon_blast_hit_queue[i].value);
             payload.power = power * (0.01 * (power_level * summon_count));
-            if (deferred_photon_blast_hit_queue[i].kind == 4) {
-                payload.kind = 6;
+            if (deferred_photon_blast_hit_queue[i].kind == PHOTON_BLAST_LEILLA) {
+                payload.kind = ATTACK_KIND_HEAL;
                 for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
@@ -520,11 +521,11 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                 }
             } else if (deferred_photon_blast_hit_queue[i].kind == PHOTON_BLAST_MYLLA_YOULLA) {
                 for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
-                    payload.kind = 7;
+                    payload.kind = ATTACK_KIND_ANTI;
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
-                        if (player->actorFlags & 0x800) {
-                            payload.kind = 8;
+                        if (player->actorFlags & ACTOR_FLAG_DEAD) {
+                            payload.kind = ATTACK_KIND_REVIVE;
                         }
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
                         TParticleCtrl *aura =
@@ -534,9 +535,9 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                         }
                     }
                 }
-                payload.kind = 7;
-                if (target->actorFlags & 0x800) {
-                    payload.kind = 8;
+                payload.kind = ATTACK_KIND_ANTI;
+                if (target->actorFlags & ACTOR_FLAG_DEAD) {
+                    payload.kind = ATTACK_KIND_REVIVE;
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
                 TParticleCtrl *aura =
@@ -544,7 +545,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
-                payload.kind = 10;
+                payload.kind = ATTACK_KIND_DEBAND;
                 for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
@@ -552,7 +553,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     }
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                payload.kind = 9;
+                payload.kind = ATTACK_KIND_SHIFTA;
                 for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
@@ -574,7 +575,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                     effect->set_owner_id(target->get_entity_id());
                 }
             } else {
-                payload.kind = 4;
+                payload.kind = ATTACK_KIND_LIGHT;
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
             }
         }
@@ -590,8 +591,8 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
             DirectAttackPayload payload;
             f32 power = calc_photon_blast_power(photon_blast_hit_queue[i].kind, photon_blast_hit_queue[i].value);
             payload.power = power * (0.01 * (power_level * summon_count));
-            if (photon_blast_hit_queue[i].kind == 4) {
-                payload.kind = 6;
+            if (photon_blast_hit_queue[i].kind == PHOTON_BLAST_LEILLA) {
+                payload.kind = ATTACK_KIND_HEAL;
                 for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
@@ -622,11 +623,11 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                 }
             } else if (photon_blast_hit_queue[i].kind == PHOTON_BLAST_MYLLA_YOULLA) {
                 for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
-                    payload.kind = 7;
+                    payload.kind = ATTACK_KIND_ANTI;
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
-                        if (player->actorFlags & 0x800) {
-                            payload.kind = 8;
+                        if (player->actorFlags & ACTOR_FLAG_DEAD) {
+                            payload.kind = ATTACK_KIND_REVIVE;
                         }
                         player->receive_direct_attack(owner, payload, NULL, -1, -1);
                         TParticleCtrl *aura =
@@ -636,9 +637,9 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                         }
                     }
                 }
-                payload.kind = 7;
-                if (target->actorFlags & 0x800) {
-                    payload.kind = 8;
+                payload.kind = ATTACK_KIND_ANTI;
+                if (target->actorFlags & ACTOR_FLAG_DEAD) {
+                    payload.kind = ATTACK_KIND_REVIVE;
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
                 TParticleCtrl *aura =
@@ -646,7 +647,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                 if (aura != NULL) {
                     aura->set_owner_id(target->get_entity_id());
                 }
-                payload.kind = 10;
+                payload.kind = ATTACK_KIND_DEBAND;
                 for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
@@ -654,7 +655,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     }
                 }
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
-                payload.kind = 9;
+                payload.kind = ATTACK_KIND_SHIFTA;
                 for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
                     if (player != NULL) {
@@ -676,7 +677,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                     effect->set_owner_id(target->get_entity_id());
                 }
             } else {
-                payload.kind = 4;
+                payload.kind = ATTACK_KIND_LIGHT;
                 target->receive_direct_attack(owner, payload, NULL, -1, -1);
             }
         }
@@ -777,14 +778,14 @@ void apply_photon_blast_action_hold(TPhotonBlastSequence *unused, s32 duration, 
     owner = find_entity_by_id(owner_client_id);
     for (i = TLobby::get_game_mode(); i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player != NULL && !(player->actorFlags & 0x40000000)) {
+        if (player != NULL && !(player->actorFlags & ACTOR_FLAG_OBJECT)) {
             if (is_split_screen()) {
                 hold1.power = (f32)duration;
-                hold1.kind = 20;
+                hold1.kind = ATTACK_KIND_ACTION_HOLD;
                 player->receive_direct_attack(owner, hold1, NULL, -1, -1);
             } else if (player->room == ((TObjBase *)owner)->get_room()) {
                 hold2.power = (f32)duration;
-                hold2.kind = 20;
+                hold2.kind = ATTACK_KIND_ACTION_HOLD;
                 player->receive_direct_attack(owner, hold2, NULL, -1, -1);
             }
         }

@@ -44,12 +44,13 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 // TBoss3Volopt.cpp defines these; its header does not declare them yet.
 
 static const char *TBoss3VoloptP01_class_name = "TBoss3VoloptP01";
 static const Vec volopt_p01_node_origin = { 0.0f, 0.0f, 0.0f };
-static const DirectAttackPayload volopt_p01_zonde_attack = { 3, 0.0f };
+static const DirectAttackPayload volopt_p01_zonde_attack = { ATTACK_KIND_THUNDER, 0.0f };
 
 static player_stats *volopt_p01_boss_stat_handle_a;
 static AttackParams *volopt_p01_shared_handler_b;
@@ -198,8 +199,8 @@ void TBoss3VoloptP01::run_task() {
         run_hit_reaction();
     }
     if (test_actor_flags(0x4000)) {
-        if (this->add_status_effect_timer(4, -1) <= 0) {
-            status_effects[4].clear();
+        if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
+            status_effects[STATUS_SLOT_ACTION_HOLD].clear();
             clear_actor_flags(0x4000);
         }
     } else {
@@ -347,7 +348,7 @@ void TBoss3VoloptP01::update_breakup() {
     case 0:
         set_flags_30();
         actorFlags |= 0x44040000;
-        actorFlags &= ~0x20000000;
+        actorFlags &= ~ACTOR_FLAG_ENEMY;
         bodies->flags |= 0x1000;
         this->requested_action = 4;
         state = 1;
@@ -369,7 +370,7 @@ void TBoss3VoloptP01::update_breakup() {
             behavior_flags |= 0x40000;
             play_sound_effect(0x4003AD07, &position, 0, 0);
             state = 2;
-            actorFlags &= ~0x800;
+            actorFlags &= ~ACTOR_FLAG_DEAD;
         }
         break;
     case -1:
@@ -714,7 +715,7 @@ void TBoss3VoloptP01::push_nearby_players() {
 }
 
 void TBoss3VoloptP01::set_primary(s32 primary) {
-    if (!test_actor_flags(0x800)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD)) {
         behavior_flags &= ~1;
         this->update_if_active(2);
         is_primary = primary;

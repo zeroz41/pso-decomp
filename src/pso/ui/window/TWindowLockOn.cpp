@@ -162,7 +162,7 @@ void TWindowLockOn::bind_target(u16 id) {
 
 void TWindowLockOn::update_for_target(TObjCollidable *actor) {
     reinterpret_cast<WindowLayoutEntries *>(&entry_list)->destroy_all_items();
-    if (actor->test_actor_flags(0x10000000)) {
+    if (actor->test_actor_flags(ACTOR_FLAG_PLAYER)) {
         update_for_other_player(actor);
         return;
     }
@@ -170,7 +170,7 @@ void TWindowLockOn::update_for_target(TObjCollidable *actor) {
         update_for_item((TItem *)actor);
         return;
     }
-    if (actor->test_actor_flags(0x20000000)) {
+    if (actor->test_actor_flags(ACTOR_FLAG_ENEMY)) {
         update_for_enemy((TObjChara *)actor);
     }
 }
@@ -333,14 +333,14 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
     if (actor == NULL) {
         return 0;
     }
-    if (actor->test_actor_flags(0x10000000)) {
+    if (actor->test_actor_flags(ACTOR_FLAG_PLAYER)) {
         if (((TObjChara *)actor)->obj_isState3_324() || ((TObjPlayer *)actor)->is_script_controlled()) {
             return 0;
         }
         return 1;
     }
-    if (actor->test_actor_flags(0x20000000)) {
-        if (actor->test_actor_flags(0x40000000)) {
+    if (actor->test_actor_flags(ACTOR_FLAG_ENEMY)) {
+        if (actor->test_actor_flags(ACTOR_FLAG_OBJECT)) {
             return 0;
         }
         if (((TObjEnemy *)actor)->get_rt_index() != RT_INDEX_UNKNOWN) {
@@ -365,8 +365,8 @@ void TWindowLockOn::validate_target() {
             if ((f32)frames_left > 15.0f) {
                 frames_left = 15;
             }
-        } else if (!target->test_actor_flags(0x10000000)) {
-            if (target->test_actor_flags(0x20000000)) {
+        } else if (!target->test_actor_flags(ACTOR_FLAG_PLAYER)) {
+            if (target->test_actor_flags(ACTOR_FLAG_ENEMY)) {
                 if (((TObjChara *)target)->is_actor_dead()) {
                     target_id = NO_ENTITY_ID;
                     if ((f32)frames_left > 15.0f) {

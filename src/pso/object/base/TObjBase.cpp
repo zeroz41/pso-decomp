@@ -250,15 +250,15 @@ u16 alloc_object_ids(s32 count) {
 
 u16 TObjBase::get_or_assign_entity_id(s32 count) {
     if (this->entity_id == NO_ENTITY_ID) {
-        switch (this->actorFlags & 0x70000000) {
-        case 0x10000000:
+        switch (this->actorFlags & (ACTOR_FLAG_PLAYER | ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT)) {
+        case ACTOR_FLAG_PLAYER:
             this->entity_id = alloc_player_ids(count);
             break;
-        case 0x20000000:
+        case ACTOR_FLAG_ENEMY:
             this->entity_id = alloc_enemy_ids(count);
             break;
         default:
-        case 0x40000000:
+        case ACTOR_FLAG_OBJECT:
             this->entity_id = alloc_object_ids(count);
             break;
         }

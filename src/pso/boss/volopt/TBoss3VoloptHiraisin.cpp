@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/ActorFlags.h"
 #include "types.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/boss/volopt/TBoss3VoloptHiraisin.h"
@@ -235,7 +236,7 @@ void TBoss3VoloptHiraisin::update_hit() {
         advance_animation();
         if (this->action_flags != 8) {
             referenceHp = hp;
-            actorFlags &= ~0x200;
+            actorFlags &= ~ACTOR_FLAG_HIT;
             behavior_flags &= ~1;
             run_move_action();
         }
@@ -304,7 +305,7 @@ void TBoss3VoloptHiraisin::start_attack() {
     referenceHp = max_hp;
     hp = max_hp;
     flags = actorFlags;
-    actorFlags = flags & ~0xA00;
+    actorFlags = flags & ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
     start_appear();
 }
 

@@ -99,6 +99,7 @@
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 extern u16 boss8_dragon_control_client_id;
 AttackParams *boss8_dragon_part_hp_stats[5];
@@ -624,7 +625,7 @@ void TBoss8Dragon::run_task() {
         if (this->mode == 21 || this->mode == 22 || this->mode == 23) {
             this->actorFlags |= 0x800;
         } else {
-            this->actorFlags &= ~0x800;
+            this->actorFlags &= ~ACTOR_FLAG_DEAD;
         }
         if (this->player_controlled != 0) {
             if (this->target_client_id == local_client_id) {
@@ -4826,8 +4827,8 @@ void TBoss8Dragon::draw_motion_model() {
 f32 TBoss8Dragon::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision,
                                         s32 tech, s32 flags) {
     switch (payload.kind) {
-    case 0xB:
-    case 0xC:
+    case ATTACK_KIND_JELLEN:
+    case ATTACK_KIND_ZALURE:
         return 0.0f;
     }
     return TObjChara::receive_direct_attack(attacker, payload, collision, tech, flags);
@@ -4840,15 +4841,15 @@ void TBoss8Dragon::set_mode_params(s8 mode) {
     this->effect_mode = mode;
     switch (this->effect_mode) {
     case 0:
-        this->attack_kind = 1;
+        this->attack_kind = ATTACK_KIND_FIRE;
         this->particle_ids = boss8_dragon_mode_params;
         return;
     case 1:
-        this->attack_kind = 2;
+        this->attack_kind = ATTACK_KIND_ICE;
         this->particle_ids = dragon_mode_params_a;
         return;
     case 2:
-        this->attack_kind = 3;
+        this->attack_kind = ATTACK_KIND_THUNDER;
         this->particle_ids = dragon_mode_params_b;
         return;
     }

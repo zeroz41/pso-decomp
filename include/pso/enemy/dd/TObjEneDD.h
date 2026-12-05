@@ -74,9 +74,9 @@ struct TObjEneDD : public TObjEnemy {
     void add_machine_attribute();
     void add_altered_beast_attribute();
     void add_native_attribute();
-    static void inflict_slow(TObjChara *attacker, TObjChara *target);      // direct attack kind 17
-    static void inflict_paralysis(TObjChara *attacker, TObjChara *target); // kind 16
-    static void inflict_confusion(TObjChara *attacker, TObjChara *target); // kind 18
+    static void inflict_slow(TObjChara *attacker, TObjChara *target);      // ATTACK_KIND_SLOW
+    static void inflict_paralysis(TObjChara *attacker, TObjChara *target); // ATTACK_KIND_PARALYSIS
+    static void inflict_confusion(TObjChara *attacker, TObjChara *target); // ATTACK_KIND_CONFUSE
     static void inflict_poison(TObjChara *attacker, TObjChara *target);
     void emit_effect_at_position(const DragonAttackParams *params);
     static void emit_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params);

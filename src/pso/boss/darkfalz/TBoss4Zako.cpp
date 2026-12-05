@@ -33,6 +33,7 @@
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 CollisionBody TBoss4Zako_collision_body_parts[1] = {
     { { 0.0f, 7.5f, 0.0f }, 5.0f, 0.0f, 0, 0x807A, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -355,7 +356,7 @@ void TBoss4Zako::apply_contact_damage() {
     if (id == NO_ENTITY_ID || (p = get_player_by_client_id(id)) == 0) {
         return;
     }
-    hit.kind = 0;
+    hit.kind = ATTACK_KIND_PHYSICAL;
     hit.power = atp;
     p->receive_direct_attack(this, hit, 0, -1, -1);
 }

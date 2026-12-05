@@ -32,7 +32,7 @@ TOHangerMachine01::TOHangerMachine01(ObjectSetData *set_data) : TObjMapObject(tl
     texlist = hanger_machine01_bml_resource->models[0].texlist;
     view_range = 500.0f;
     model_radius = 50.0f;
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     init_collision_body_parts(this, hanger_machine01_collision_body_parts, 1);
     refresh_collision_body_centers();
     register_object_by_id();

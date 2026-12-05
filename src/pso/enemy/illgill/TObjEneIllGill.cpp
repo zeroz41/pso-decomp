@@ -1,4 +1,5 @@
 #include "pso/enemy/EnemyTargeting.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/npc/TObjNpcEnemy.h"
@@ -62,6 +63,7 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/ActorStatusFlags.h"
 extern "C" {
 BmlResource *illGillResource;
 player_stats *ill_gill_boss_registration_id;
@@ -321,7 +323,7 @@ void TObjEneIllGill::refresh_target() {
             target = 0;
             return;
         }
-        if (test_actor_flags(0x10)) {
+        if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
             i = 0;
             best = NO_ENTITY_ID;
             Vec v = ill_gill_target_zero_vec;
@@ -662,7 +664,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
             s32 i;
             pl = this->target;
             if (((TObjPlayer *)pl)->check_player_flag1() == 1 ||
-                (enable_v2_features == 1 && pl->test_actor_flags(0x20))) {
+                (enable_v2_features == 1 && pl->test_actor_flags(ACTOR_STATUS_FREEZE))) {
                 this->attack_params = ill_gill_combat_parameter_variants[0];
                 if (dist <= (rad + this->attack_params->get_attack_range()) *
                                 (rad + this->attack_params->get_attack_range()) &&
@@ -936,7 +938,7 @@ void TObjEneIllGill::update_state_6() {
 void TObjEneIllGill::run_hit_reaction() {
     if (requested_action == 2 || requested_action == 3) {
         this->referenceHp = (s16)this->hp;
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFDFF);
+        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIT);
         this->hit_flags = 0;
         bodies->flags = (s32)(bodies->flags & 0xFBFFFFFF);
         return;
@@ -1423,7 +1425,7 @@ void TObjIllGillKage::attack_target() {
     this->state = 1;
     player = get_player_by_client_id(this->target_id);
     if ((player != NULL) && player->is_locally_controlled() && player->all_parents_unqueued_for_destruction() &&
-        !player->test_actor_flags(0x800)) {
+        !player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         TObjPlayer::play_effect(player, this->timer, 3);
     }
 }

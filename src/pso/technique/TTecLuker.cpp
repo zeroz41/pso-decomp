@@ -53,6 +53,7 @@
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 // The collision body every telepipe field collider starts from: a 0.01 sphere.
 CollisionBody telepipe_field_collision_body_template = { { 0.0f, 0.0f, 0.0f }, 0.01f, 0.0f, 0, 0x8031F0B,
@@ -295,7 +296,7 @@ void TTecLuker::run_task() {
         owner_id = owner->get_entity_id();
         traveller_player = get_player_by_client_id(traveller);
         if (!is_split_screen() && (traveller_player != NULL)) {
-            if (traveller_player->actorFlags & 0x800) {
+            if (traveller_player->actorFlags & ACTOR_FLAG_DEAD) {
                 phase = 1;
                 TWindowCtrl::unsuppress_all_slots();
                 if (field == NULL) {
@@ -375,7 +376,7 @@ void TTecLuker::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
 
 void TTecLuker::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 14;
+    hit.kind = ATTACK_KIND_RYUKER;
     hit.power = 10.0f;
     target->receive_direct_attack(source, hit, 0, -1, -1);
 }
@@ -682,7 +683,7 @@ void TTecLuker::apply_all_players() {
 TTelepipeSelectField::TTelepipeSelectField(Vec *pos, TObject *parent, s32 always) : TObjCollidable(parent) {
     VecCopy(&position, pos);
     init_collision_body_parts(this, &telepipe_field_collision_body_template, 1);
-    set_actor_flags(0x40000000);
+    set_actor_flags(ACTOR_FLAG_OBJECT);
     register_object_by_id();
     cursor_action.set_telepipe();
     interacted = 0;

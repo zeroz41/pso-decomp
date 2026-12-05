@@ -27,6 +27,7 @@
 #include "AngleUnits.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
+#include "pso/object/base/AttackKind.h"
 const char *dd_name = "TObjEneDD";
 const char *TObjEneDD_ST::name = "TObjEneDD_ST";
 #include "pso/map/CsnQuery.h"
@@ -273,7 +274,7 @@ void TObjEneDD::noop() {}
 void TObjEneDD::clear_attack_receipts() {
     s32 i;
     referenceHp = hp;
-    actorFlags &= ~0x200;
+    actorFlags &= ~ACTOR_FLAG_HIT;
     hit_flags = 0;
     for (i = 0; i < body_count; i++) {
         bodies[i].flags &= ~0x04000000;
@@ -808,22 +809,22 @@ void TObjEneDD::emit_effect_at_position(const DragonAttackParams *params) {
 }
 
 void TObjEneDD::inflict_confusion(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = { 0x12, 1.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_CONFUSE, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
 void TObjEneDD::inflict_poison(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = { 0xF, 1.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_POISON, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
 void TObjEneDD::inflict_paralysis(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = { 0x10, 1.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_PARALYSIS, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
 void TObjEneDD::inflict_slow(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = { 0x11, 1.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_SLOW, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 

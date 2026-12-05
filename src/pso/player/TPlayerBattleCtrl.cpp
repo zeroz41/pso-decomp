@@ -448,7 +448,7 @@ void TPlayerBattleCtrl::update_duel_result() {
             window_54 = NULL;
             state_20 = 6;
             p = get_local_player();
-            if (p != NULL && (p->actorFlags & 0x800)) {
+            if (p != NULL && (p->actorFlags & ACTOR_FLAG_DEAD)) {
                 p->resurrect();
             }
         }
@@ -1242,8 +1242,8 @@ void TPlayerBattleCtrl::send_battle_mode_state() {
         m.params[0] = p->get_entity_id();
         m.params[1] = score;
         on = 1;
-        if (p->actorFlags & 0x800) {
-            if (lobby_rule_settings.get_respawn_mode() == 1) {
+        if (p->actorFlags & ACTOR_FLAG_DEAD) {
+            if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_FORBID) {
                 on = 0;
             } else if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
                        p->battle_score.get_timer() == 0) {
@@ -1312,8 +1312,8 @@ s32 TPlayerBattleCtrl::check_battle_end() {
             ok = 1;
             if (battle_alive_table[i] == 0) {
                 ok = 0;
-            } else if (p->actorFlags & 0x800) {
-                if (lobby_rule_settings.get_respawn_mode() == 1) {
+            } else if (p->actorFlags & ACTOR_FLAG_DEAD) {
+                if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_FORBID) {
                     ok = 0;
                 } else if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
                            p->battle_score.get_timer() == 0) {

@@ -1327,7 +1327,7 @@ void mark_floor_enemies_dead(void) {
     for (i = 0; i < n; i++, p++) {
         TObjCollidable *r = find_entity_by_id(p->placement.id);
         if (r != NULL) {
-            r->set_actor_flags(0x800);
+            r->set_actor_flags(ACTOR_FLAG_DEAD);
         }
     }
 }

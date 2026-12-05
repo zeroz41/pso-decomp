@@ -2,6 +2,9 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
+#include "pso/weapon/WeaponSpecialKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/technique/TFireExplosion.h"
@@ -49,8 +52,8 @@ struct NJS_OBJECT;
 // Joint index per guard slot and the joint-local point the guard angle is measured from (update_guard_anchor).
 // 20 rows of per-guard attack flags (update_attack_pattern).
 // Guard slot visiting order {2, 0, 1, 3} (select_slot_target).
-// Per-colour value {1, 2, 3, 5} (get_table_value_by_index).
-// Per-colour value {9, 7, 10, 11} (get_immune_special_kind).
+// Per-colour attack kind of the guards: fire, ice, thunder, dark (get_table_value_by_index).
+// Per-colour weapon special kind the body is immune to (get_immune_special_kind).
 
 player_stats *epsilon_body_boss_stat_handle;
 AttackParams *epsilon_body_shared_handler_b;
@@ -158,7 +161,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     }
     warp_emitter = NULL;
     emitter = NULL;
-    add_immunity_flags(0x3F);
+    add_immunity_flags(ACTOR_STATUS_AILMENT_MASK);
 }
 
 TObjEneEpsilonBody::~TObjEneEpsilonBody() {
@@ -475,7 +478,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
                     player = get_player_by_client_id(i);
                     if (player != 0 && horizontal_distance_squared(&player->position, d) <= 1600.0f) {
                         DirectAttackPayload t;
-                        t.kind = 1;
+                        t.kind = ATTACK_KIND_FIRE;
                         t.power = epsilon_body_shared_params->fire_power;
                         if (player->receive_direct_attack(this, t, 0, -1, -1) > 0.0f) {
                             player->set_actor_flags(0x600);
@@ -1329,7 +1332,7 @@ s32 TObjEneEpsilonBody::is_being_destroyed() {
 
 s16 TObjEneEpsilonBody::get_table_value_by_index() {
     s16 i = this->color_index;
-    EpsilonGuardSlotValues t = { { 1, 2, 3, 5 } };
+    EpsilonGuardSlotValues t = { { ATTACK_KIND_FIRE, ATTACK_KIND_ICE, ATTACK_KIND_THUNDER, ATTACK_KIND_DARK } };
     if (i < 0 || i > ARRAY_COUNT(t.v) - 1) {
         return 0;
     }
@@ -1338,7 +1341,8 @@ s16 TObjEneEpsilonBody::get_table_value_by_index() {
 
 s16 TObjEneEpsilonBody::get_immune_special_kind() {
     s16 i = this->color_index;
-    EpsilonGuardSlotValues16 t = { { 9, 7, 10, 11 } };
+    EpsilonGuardSlotValues16 t = { { WEAPON_SPECIAL_FIRE, WEAPON_SPECIAL_FREEZE, WEAPON_SPECIAL_THUNDER,
+                                     WEAPON_SPECIAL_INSTANT_DEATH } };
     if (i < 0 || i > ARRAY_COUNT(t.v) - 1) {
         return 0;
     }
@@ -1363,7 +1367,7 @@ f32 TObjEneEpsilonBody::receive_direct_attack(TObjBase *attacker, DirectAttackPa
         if (payload.kind != get_table_value_by_index()) {
             return TObjChara::receive_direct_attack(attacker, payload, source, tech, attack_flags);
         }
-    } else if (payload.kind == 20) {
+    } else if (payload.kind == ATTACK_KIND_ACTION_HOLD) {
         return TObjChara::receive_direct_attack(attacker, payload, source, tech, attack_flags);
     }
     try_apply_damage(&body_center, 0);
@@ -1396,23 +1400,23 @@ f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjChara *src, CollisionB
         }
         if (strong != 0) {
             switch (kind) {
-            case 0:
+            case WEAPON_SPECIAL_NONE:
                 break;
-            case 1:
-            case 2:
-            case 5:
-            case 6:
-            case 7:
-            case 9:
-            case 10:
+            case WEAPON_SPECIAL_HP_DRAIN:
+            case WEAPON_SPECIAL_TP_DRAIN:
+            case WEAPON_SPECIAL_SPIRIT:
+            case WEAPON_SPECIAL_BERSERK:
+            case WEAPON_SPECIAL_FREEZE:
+            case WEAPON_SPECIAL_FIRE:
+            case WEAPON_SPECIAL_THUNDER:
                 try_apply_damage(&body_center, 0);
                 break;
-            case 3:
-            case 4:
-            case 8:
-            case 11:
-            case 12:
-            case 13:
+            case WEAPON_SPECIAL_EXP_DRAIN:
+            case WEAPON_SPECIAL_CHARGE:
+            case WEAPON_SPECIAL_PARALYSIS:
+            case WEAPON_SPECIAL_INSTANT_DEATH:
+            case WEAPON_SPECIAL_CONFUSE:
+            case WEAPON_SPECIAL_HP_CUT:
                 show_miss_popup(&body_center);
                 break;
             }

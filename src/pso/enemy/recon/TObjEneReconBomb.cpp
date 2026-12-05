@@ -30,6 +30,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 extern "C" {
 BmlResource *recon_bomb_bml_resource;
@@ -131,7 +132,7 @@ void TObjEneReconBomb::run_task() {
                 !pl->is_actor_dead()) {
                 if (horizontal_distance_squared(&pl->body_center, &body_center) <= blast_radius * blast_radius) {
                     DirectAttackPayload attack;
-                    attack.kind = 0;
+                    attack.kind = ATTACK_KIND_PHYSICAL;
                     attack.power = blast_power;
                     pl->apply_knockback_from_attacker(owner, pl->receive_direct_attack(owner, attack, NULL, -1, -1));
                 }

@@ -27,6 +27,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 static const char *TObjVoloptCage_name = "TObjVoloptCage";
 
@@ -211,7 +212,7 @@ void TObjVoloptCage::update_capture() {
         state = 1;
     case 1:
         if (--countdown <= 0) {
-            set_actor_flags(0x800);
+            set_actor_flags(ACTOR_FLAG_DEAD);
             run_death_reaction();
         }
         break;
@@ -232,7 +233,7 @@ void TObjVoloptCage::update_collision_state() {
         countdown = count - 1;
         this->check_object_collisions();
         if ((timer -= 1) <= 0) {
-            actorFlags &= ~0x200;
+            actorFlags &= ~ACTOR_FLAG_HIT;
             referenceHp = hp;
             behavior_flags &= ~1;
             run_move_action();
@@ -276,7 +277,7 @@ void TObjVoloptCage::update_breakup() {
 }
 
 void TObjVoloptCage::damage_caged_player() {
-    DirectAttackPayload attack = { 0, 0.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_PHYSICAL, 0.0f };
     TObjPlayer *player;
     attack.power = TBoss3VoloptP02::get_int_param(2);
     player = get_player_by_client_id(targetId);
@@ -284,6 +285,6 @@ void TObjVoloptCage::damage_caged_player() {
         player->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
     }
     status = 15;
-    set_actor_flags(0x800);
+    set_actor_flags(ACTOR_FLAG_DEAD);
     run_death_reaction();
 }

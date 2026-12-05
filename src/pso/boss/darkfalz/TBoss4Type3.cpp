@@ -37,6 +37,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 extern const char TObjBs4CutAtk_type_name[] = "TObjBs4CutAtk";
 extern const char TBoss4Type3_type_name[] = "TBoss4Type3";
@@ -191,7 +192,7 @@ void TObjBs4CutAtk::run_task() {
         if (ang >= lo && ang < hi) {
             DirectAttackPayload hit;
             attacker = (TObjBase *)m_up;
-            hit.kind = 0;
+            hit.kind = ATTACK_KIND_PHYSICAL;
             hit.power = *(s16 *)register_boss(56);
             player->receive_direct_attack(attacker, hit, NULL, -1, -1);
         }
@@ -303,7 +304,7 @@ TBoss4Type3::~TBoss4Type3() {
 }
 
 void TBoss4Type3::run_hit_reaction() {
-    actorFlags &= ~0x200;
+    actorFlags &= ~ACTOR_FLAG_HIT;
     hit_flash = 1.0f;
     play_sound_effect(0x4003B734, &position, 0, 1);
 }

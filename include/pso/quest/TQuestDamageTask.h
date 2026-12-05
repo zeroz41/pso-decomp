@@ -5,7 +5,7 @@
 #include "pso/system/task/TObject.h"
 
 // The quest add_damage_to opcode's one-shot task: on its first update it
-// hands the player with client_id a direct attack of kind 21 for `damage`
+// hands the player with client_id a direct attack of ATTACK_KIND_FIXED_DAMAGE for `damage`
 // and destroys itself.
 class TQuestDamageTask : public TObject {
 public:

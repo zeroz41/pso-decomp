@@ -413,7 +413,7 @@ void TObjEneDelDepth::run_death_reaction() {
 
 void TObjEneDelDepth::run_hit_reaction() {
     if (this->action != 12) {
-        this->actorFlags &= ~0x200;
+        this->actorFlags &= ~ACTOR_FLAG_HIT;
         this->set_action_state(12);
     }
 }

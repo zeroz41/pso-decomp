@@ -798,7 +798,7 @@ void TBoss2DeRolLe::run_task() {
         if (mode == 31 || mode == 32 || mode == 30) {
             actorFlags |= 0x800;
         } else {
-            actorFlags &= ~0x800;
+            actorFlags &= ~ACTOR_FLAG_DEAD;
         }
         if (run_mode != 1) {
             if (run_mode == 2) {
@@ -3460,8 +3460,8 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         set_scripted_camera_origin(&position, &position, &rotation);
         break;
     case 2:
-        if (debug_pad->pressed_buttons & 0x400) {
-            actorFlags &= ~0x800;
+        if (debug_pad->pressed_buttons & BUTTON_X) {
+            actorFlags &= ~ACTOR_FLAG_DEAD;
             clear_all_intangible();
             set_state_and_send(2);
         }

@@ -2609,7 +2609,7 @@ void qst_op_p_dead(void) {
     player = get_player_by_client_id(qst_args[1].i);
     if ((player != NULL) && !player->is_script_controlled()) {
         if (player->obj_isState3_324()) {
-            if (player->actorFlags & 0x800) {
+            if (player->actorFlags & ACTOR_FLAG_DEAD) {
                 qst_registers[dest_reg].i = 1;
                 return;
             }

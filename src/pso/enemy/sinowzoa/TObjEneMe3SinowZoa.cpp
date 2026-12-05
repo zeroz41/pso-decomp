@@ -83,6 +83,7 @@
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 // load_resources fills these per kind (0 and 1) from register_boss,
 // dispatch_shared_handler_b, register_object and
@@ -354,7 +355,7 @@ void TObjEneMe3SinowZoa::run_task() {
 
 void TObjEneMe3SinowZoa::update_stealth_fade() {
     s32 flags;
-    if (actorFlags & 0x24) {
+    if (actorFlags & (ACTOR_STATUS_SHOCK | ACTOR_STATUS_FREEZE)) {
         if ((this->stealthed != 0) || (flags = this->behavior_flags, (((flags & 0x100000) == 0) == 0)) || (flags & 4)) {
             this->behavior_flags |= 4;
             if (fade.advance_toward_max() != 0) {
@@ -416,12 +417,12 @@ void TObjEneMe3SinowZoa::update_body_colliders() {
 
 void TObjEneMe3SinowZoa::set_intangible() {
     TObjEneDD::set_intangible();
-    add_immunity_flags(0x26);
+    add_immunity_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_STATUS_FREEZE);
 }
 
 void TObjEneMe3SinowZoa::clear_intangible() {
     TObjEneDD::clear_intangible();
-    remove_immunity_flags(0x26);
+    remove_immunity_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_SHOCK | ACTOR_STATUS_FREEZE);
 }
 
 void TObjEneMe3SinowZoa::setup_move_bounds() {

@@ -745,7 +745,7 @@ void PlayerAppearFade::update() {
                     }
                     state = FADING_IN;
                     player->activate_body_collision();
-                    if (!player->test_actor_flags(0x800)) {
+                    if (!player->test_actor_flags(ACTOR_FLAG_DEAD)) {
                         TObjPlayer::spawn_appearance_effect((int)client_id);
                     }
                     player->render_material_state.fade_color.a = 0.0f;

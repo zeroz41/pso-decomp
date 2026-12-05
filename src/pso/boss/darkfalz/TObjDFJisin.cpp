@@ -1,6 +1,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
+#include "pso/object/base/AttackKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/boss/darkfalz/TObjDFUsoTower.h"
@@ -619,7 +620,7 @@ void TObjDFJisin::damage_players_near_point(Vec *point) {
     if (!TBoss4DarkFalz::is_state_ready()) {
         return;
     }
-    hit.kind = 17;
+    hit.kind = ATTACK_KIND_SLOW;
     hit.power = 0.0f;
     for (i = 0; i < TLobby::get_game_mode(); i++) {
         p = TObjPlayer::get_player_data(i);
@@ -724,7 +725,7 @@ void TObjDFHorming::run_task() {
         s32 id = find_nearest_visible_player(this, NULL, 7.5f);
         if (id != NO_ENTITY_ID && (p = get_player_by_client_id(id)) != NULL) {
             if (is_boss_active()) {
-                s.kind = 0;
+                s.kind = ATTACK_KIND_PHYSICAL;
                 s.power = damage;
                 {
                     DirectAttackPayload t = s;

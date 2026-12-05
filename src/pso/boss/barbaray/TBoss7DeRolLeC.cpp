@@ -763,7 +763,7 @@ void TBoss7DeRolLeC::run_task() {
         if ((this->mode == 28) || (this->mode == 29) || (this->mode == 27)) {
             this->actorFlags |= 0x800;
         } else {
-            this->actorFlags &= ~0x800;
+            this->actorFlags &= ~ACTOR_FLAG_DEAD;
         }
         if (this->run_mode != 1) {
             if (this->run_mode == 2) {
@@ -3241,8 +3241,8 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
         }
         break;
     case 2:
-        if (debug_pad->pressed_buttons & 0x400) {
-            actorFlags &= ~0x800;
+        if (debug_pad->pressed_buttons & BUTTON_X) {
+            actorFlags &= ~ACTOR_FLAG_DEAD;
             clear_all_intangible();
             set_state_and_send(2);
         }

@@ -935,8 +935,8 @@ s32 TPlayerBattleCtrl4P::is_battle_decided() {
             ok = 1;
             if (player_active[i] == 0) {
                 ok = 0;
-            } else if (p->actorFlags & 0x800) {
-                if (lobby_rule_settings.get_respawn_mode() == 1) {
+            } else if (p->actorFlags & ACTOR_FLAG_DEAD) {
+                if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_FORBID) {
                     ok = 0;
                 } else if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
                            p->battle_score.get_timer() == 0) {
@@ -1018,7 +1018,7 @@ void TPlayerBattleCtrl4P::update_players() {
     i = 0;
     do {
         player = get_player_by_client_id(i);
-        if ((player != NULL) && (player->actorFlags & 0x800)) {
+        if ((player != NULL) && (player->actorFlags & ACTOR_FLAG_DEAD)) {
             player->resurrect();
         }
         i += 1;
@@ -1129,8 +1129,8 @@ void TPlayerBattleCtrl4P::update_player_alive_flags() {
         if (e != NULL) {
             calc_battle_score(e);
             v = 1;
-            if (e->actorFlags & 0x800) {
-                if (lobby_rule_settings.get_respawn_mode() == 1) {
+            if (e->actorFlags & ACTOR_FLAG_DEAD) {
+                if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_FORBID) {
                     v = 0;
                 } else if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
                            e->battle_score.get_timer() == 0) {

@@ -6,6 +6,8 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
 #include "pso/system/TextGroup.h"
+#include "pso/weapon/WeaponSpecialKind.h"
+#include "pso/object/base/AttackKind.h"
 struct game_command_header;
 
 #include "types.h"
@@ -188,7 +190,7 @@ TOMine::TOMine(TObject *parent) : TObjChara(parent) {
     trigger_radius = 0.0f;
     detect_radius = 0.0f;
     attack.power = 0.0f;
-    attack.kind = 0;
+    attack.kind = ATTACK_KIND_PHYSICAL;
     target_id = NO_ENTITY_ID;
     color.a = 0.0f;
     color.r = 0.0f;
@@ -196,7 +198,7 @@ TOMine::TOMine(TObject *parent) : TObjChara(parent) {
     color.b = 0.0f;
     float_flags = 0;
     facing = 0;
-    set_actor_flags(0x60000000);
+    set_actor_flags(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     actorFlags &= ~0x40000;
 }
 
@@ -312,7 +314,7 @@ void TOMine::detonate() {
         if (TObjCollidable::is_valid_and_active(obj)) {
             DirectAttackPayload pair = attack;
             f32 r = obj->receive_direct_attack(this, pair, NULL, -1, -1);
-            if (attack.kind < 5) {
+            if (attack.kind < ATTACK_KIND_DARK) {
                 obj->apply_knockback_from_attacker(this, 0.1f * r);
             }
         }
@@ -429,12 +431,12 @@ f32 TOMine::receive_direct_attack(TObjBase *player, DirectAttackPayload payload,
     if (locally_controlled != 0) {
         kind = payload.kind;
         switch (kind) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 0x13:
+        case ATTACK_KIND_PHYSICAL:
+        case ATTACK_KIND_FIRE:
+        case ATTACK_KIND_ICE:
+        case ATTACK_KIND_THUNDER:
+        case ATTACK_KIND_LIGHT:
+        case ATTACK_KIND_ICE_NO_FREEZE:
             this->receive_physical_attack(0, 1.0f);
             break;
         }
@@ -446,7 +448,7 @@ f32 TOMine::receive_weapon_special_attack(TObjChara *player, CollisionBody *) {
     if (is_target_in_list(player) == 1) {
         return 0.0f;
     }
-    if (player->is_locally_controlled() && (player->get_special_kind() != 0)) {
+    if (player->is_locally_controlled() && (player->get_special_kind() != WEAPON_SPECIAL_NONE)) {
         this->receive_physical_attack(0, 1.0f);
     }
     return 0.0f;
@@ -651,7 +653,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
         default:
             kind = 0;
         case 0:
-            attack.kind = 1;
+            attack.kind = ATTACK_KIND_FIRE;
             if (lobby_rule_settings.get_rules_active() == 1) {
                 attack.power = mine_trap_attack_power;
             } else {
@@ -664,15 +666,15 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
             }
             break;
         case 1:
-            attack.kind = 2;
+            attack.kind = ATTACK_KIND_ICE;
             attack.power = 0.0f;
             break;
         case 2:
-            attack.kind = 17;
+            attack.kind = ATTACK_KIND_SLOW;
             attack.power = 0.0f;
             break;
         case 3:
-            attack.kind = 18;
+            attack.kind = ATTACK_KIND_CONFUSE;
             attack.power = 0.0f;
             break;
         }
@@ -686,23 +688,23 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
         room = owner->room;
         switch (attack.kind) {
         default:
-            attack.kind = 1;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 19:
+            attack.kind = ATTACK_KIND_FIRE;
+        case ATTACK_KIND_PHYSICAL:
+        case ATTACK_KIND_FIRE:
+        case ATTACK_KIND_ICE:
+        case ATTACK_KIND_THUNDER:
+        case ATTACK_KIND_LIGHT:
+        case ATTACK_KIND_DARK:
+        case ATTACK_KIND_ICE_NO_FREEZE:
             model = get_bml_model(mine_model_archive, 4);
             texlist = get_bml_texlist(mine_model_archive, 4);
             light_model = get_bml_model(mine_model_archive, 1);
             light_textures = get_bml_texlist(mine_model_archive, 1);
             break;
-        case 15:
-        case 16:
-        case 17:
-        case 18:
+        case ATTACK_KIND_POISON:
+        case ATTACK_KIND_PARALYSIS:
+        case ATTACK_KIND_SLOW:
+        case ATTACK_KIND_CONFUSE:
             model = get_bml_model(mine_model_archive, 5);
             texlist = get_bml_texlist(mine_model_archive, 5);
             light_model = get_bml_model(mine_model_archive, 0);
@@ -722,7 +724,7 @@ TOMineTrap::TOMineTrap(TObjBase *owner, s16 kind, s16 slot) : TOMine(tl_05) {
         }
         behavior = 0;
         target_id = NO_ENTITY_ID;
-        actorFlags |= 0x60000000;
+        actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
         init_collision_body_parts(this, mine_collision_body_parts, 1);
         register_object_by_id();
     } else {
@@ -817,7 +819,7 @@ void TOMineTrap::run_task() {
                     if (!chara->obj_isState2_324()) {
                         target = chara;
                         switch (attack.kind) {
-                        case 2:
+                        case ATTACK_KIND_ICE:
                             target->apply_movement_ailment(0);
                             break;
                         default:
@@ -834,7 +836,7 @@ void TOMineTrap::run_task() {
                 if (horizontal_distance_squared(&position, &p->position) < trigger_radius * trigger_radius) {
                     target = p;
                     switch (attack.kind) {
-                    case 2:
+                    case ATTACK_KIND_ICE:
                         target->apply_movement_ailment(0);
                         target->sync_enemy_state(0);
                         break;
@@ -884,7 +886,7 @@ s32 TOMineTrap::find_target_in_range() {
     }
     for (i = 0; i < registered_player_count + registered_enemy_count; i++) {
         actor = TObjPlayer::get_player_data(i);
-        if (actor == NULL || actor == this || actor->test_actor_flags(0x800)) {
+        if (actor == NULL || actor == this || actor->test_actor_flags(ACTOR_FLAG_DEAD)) {
             continue;
         }
         id = actor->get_entity_id();
@@ -928,15 +930,15 @@ void TOMineTrap::spawn_blast_particle() {
             r->set_scale(1.25f, 1.25f);
         }
         break;
-    case 15:
-    case 16:
-    case 17:
-    case 18:
+    case ATTACK_KIND_POISON:
+    case ATTACK_KIND_PARALYSIS:
+    case ATTACK_KIND_SLOW:
+    case ATTACK_KIND_CONFUSE:
         spawn_particle_effect(&body_center, 142);
         spawn_particle_effect(&body_center, 142);
         break;
-    case 6:
-    case 7:
+    case ATTACK_KIND_HEAL:
+    case ATTACK_KIND_ANTI:
         spawn_particle_effect(&body_center, 141);
         spawn_particle_effect(&body_center, 141);
         break;

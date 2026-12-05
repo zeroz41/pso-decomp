@@ -111,7 +111,7 @@ TObjDoor::TObjDoor(TObject *parent, ObjectSetData *set_data) : TObjCollidable(pa
         this->cameraMode = 1;
     }
     init_collision_body_parts(this, &collision_desc, 1);
-    this->actorFlags |= 0x40000000;
+    this->actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 

@@ -48,6 +48,7 @@
 #include "fused.h"
 #include "pso/item/ItemType.h"
 #include "pso/system/TextGroup.h"
+#include "pso/object/base/AttackKind.h"
 
 static const ItemIconIndexTable item_icon_index_by_category_table = { { 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,
                                                                         1, 3, 2 } };
@@ -902,12 +903,12 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
         case TOOL_GROUP_STATUS_CURE:
             switch (data1.data_u8[2]) {
             case 0:
-                if (player->get_status_effect_type(0) != 15) {
+                if (player->get_status_effect_type(STATUS_SLOT_AILMENT_A) != ATTACK_KIND_POISON) {
                     result |= 1;
                 }
                 break;
             case 1:
-                if (player->get_status_effect_type(0) != 16) {
+                if (player->get_status_effect_type(STATUS_SLOT_AILMENT_A) != ATTACK_KIND_PARALYSIS) {
                     result |= 1;
                 }
                 break;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/boss/derolle/TBoss2BreakUp.h"
 #include "pso/boss/derolle/TBoss2Joint.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
@@ -144,7 +145,7 @@ void TBoss2Joint::run_task() {
 void TBoss2Joint::refresh_target() {}
 
 void TBoss2Joint::run_death_reaction() {
-    actorFlags &= 0xfffff7ff;
+    actorFlags &= ~ACTOR_FLAG_DEAD;
 }
 
 void TBoss2Joint::run_hit_reaction() {

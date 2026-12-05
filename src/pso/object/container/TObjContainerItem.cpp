@@ -415,7 +415,7 @@ TObjContainerItem::TObjContainerItem(TObject *parent, ObjectSetData *set_data) :
     m_name = container_item_name;
     model = get_forest_box_model(1);
     mode = 0;
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -503,7 +503,7 @@ TObjContainerEnemy::TObjContainerEnemy(TObject *parent, ObjectSetData *set_data)
     m_name = container_enemy_name;
     model = get_forest_box_model(1);
     mode = 0;
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -616,7 +616,7 @@ TObjContainerNoItem::TObjContainerNoItem(TObject *parent, ObjectSetData *set_dat
     m_name = container_no_item_name;
     model = get_forest_box_model(1);
     mode = 0;
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -714,7 +714,7 @@ TObjContainerAbeItem::TObjContainerAbeItem(TObject *parent, ObjectSetData *set_d
     : TObjContainerBase(parent, set_data) {
     m_name = container_base_name;
     mode = 0;
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -818,7 +818,7 @@ TObjContainerAbeEnemy::TObjContainerAbeEnemy(TObject *parent, ObjectSetData *set
     : TObjContainerBase(parent, set_data) {
     m_name = container_abe_enemy_name;
     mode = 0;
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &forest_box_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);

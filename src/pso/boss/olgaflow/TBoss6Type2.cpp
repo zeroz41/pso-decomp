@@ -1,4 +1,5 @@
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/system/memory.h"
 #include "pso/system/BmlAccessors.h"
@@ -69,6 +70,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TBoss6Type2::name = "TBoss6Type2";
 // Inferred name: distance checks (> 390), sound sources and the start position all use it.
@@ -591,7 +593,7 @@ s32 TBoss6Type2::count_matching_values(s32 action, s32 depth) {
 }
 
 void TBoss6Type2::run_hit_reaction() {
-    actorFlags = (s32)(actorFlags & 0xFFFFFDFF);
+    actorFlags = (s32)(actorFlags & ~ACTOR_FLAG_HIT);
     hit_flash = 1.0f;
     {
         int diff = prev_hp - hp;
@@ -652,7 +654,7 @@ f32 TBoss6Type2::receive_physical_attack(TObjChara *att, f32 scale) {
 f32 TBoss6Type2::receive_direct_attack(TObjBase *attacker, DirectAttackPayload msg, CollisionBody *collision, s32 tech,
                                        s32 flags) {
     while ((s32)berserk != 0) {
-        if (msg.kind == 20) {
+        if (msg.kind == ATTACK_KIND_ACTION_HOLD) {
             break;
         }
         if (TObjEneDD::query_teammate_state() != 0) {
@@ -1258,11 +1260,11 @@ void TBoss6Type2::update_segments() {
         params_copy.values[5] = segment_min;
         break;
     }
-    element_resist[0] = params_copy.values[1];
-    element_resist[1] = params_copy.values[3];
-    element_resist[2] = params_copy.values[2];
-    element_resist[3] = params_copy.values[5];
-    element_resist[4] = params_copy.values[4];
+    element_resist[ELEMENT_FIRE] = params_copy.values[1];
+    element_resist[ELEMENT_THUNDER] = params_copy.values[3];
+    element_resist[ELEMENT_ICE] = params_copy.values[2];
+    element_resist[ELEMENT_DARK] = params_copy.values[5];
+    element_resist[ELEMENT_LIGHT] = params_copy.values[4];
 }
 
 void TBoss6Type2::copy_vec_array() {
@@ -1410,7 +1412,7 @@ void TBoss6Type2::apply_rock_hits_to_players() {
                                 v = (s32)((f32)v * this->berserk_damage_scale);
                             }
                             s32 rr = TBoss6PlotFalz::rand_vary_count(v, 0.1f);
-                            a.kind = 0;
+                            a.kind = ATTACK_KIND_PHYSICAL;
                             a.power = rr;
                             p->receive_direct_attack(this, a, 0, -1, -1);
                         }
@@ -2086,7 +2088,7 @@ s32 TBoss6Type2::grab_player(u16 client_id) {
     if (player == NULL) {
         return 0;
     }
-    if (player->actorFlags & 0x800) {
+    if (player->actorFlags & ACTOR_FLAG_DEAD) {
         return 0;
     }
     possessed_client = client_id;
@@ -2149,7 +2151,7 @@ void TBoss6Type2::damage_possessed_player() {
         if (TBoss6PlotFalz::is_active(p)) {
             s32 r = TBoss6PlotFalz::rand_vary_count(possessed_damage, 0.1f);
             TBoss6PlotFalz::damage_player_hp(possessed_client, r);
-            p->actorFlags |= 0x200;
+            p->actorFlags |= ACTOR_FLAG_HIT;
             spawn_particle_effect_with_flags(&p->position, 530, 0x40);
             {
                 Vec v = p->position;

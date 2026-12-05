@@ -1,4 +1,5 @@
 #include "pso/system/memory.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/network/FloorEventCommand.h"
 #include "pso/object/container/ContainerBreakEffects.h"
@@ -241,7 +242,7 @@ void free_ancient_container_resources(void) {
 
 TOContainerAncientItem::TOContainerAncientItem(ObjectSetData *set_data) : TObjContainerBase(tl_05, set_data) {
     mode = 0;
-    actorFlags |= 0x60000000U;
+    actorFlags |= (u32)(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_ancient_enemy_collision_body_params, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -398,7 +399,7 @@ void TOContainerAncientItemNone::apply_saved_state(QuestObjectEntry *state, s32 
 TOContainerAncientEnemy::TOContainerAncientEnemy(ObjectSetData *set_data) : TObjContainerBase(tl_05, set_data) {
     m_name = container_ancient_enemy_name;
     mode = 0;
-    actorFlags |= 0x60000000U;
+    actorFlags |= (u32)(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_ancient_enemy_collision_body_params, 1);
     register_object_by_id();
     VecCopy(&center, &position);

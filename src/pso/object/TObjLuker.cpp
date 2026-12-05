@@ -285,7 +285,7 @@ s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range
         p = get_player_by_client_id(i);
         if (p != NULL) {
             pos = &p->position;
-            if (!(p->actorFlags & 0x800)) {
+            if (!(p->actorFlags & ACTOR_FLAG_DEAD)) {
                 if (p->is_controls_locked() == 1) {
                     ret = 0;
                 }

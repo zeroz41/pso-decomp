@@ -228,12 +228,12 @@ void TBoss3VoloptMonitor::run_task() {
     }
     dispatch_state();
     update_prev_position();
-    if (!test_actor_flags(0x800)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD)) {
         copy_position();
         submit_cursor_candidate(this, -1);
         minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
-    if (!(actorFlags & 0x800)) {
+    if (!(actorFlags & ACTOR_FLAG_DEAD)) {
         if (--anim_timer <= 0) {
             anim_timer = 3;
             if (++anim_frame >= 8) {
@@ -291,7 +291,7 @@ void TBoss3VoloptMonitor::render() {
     s32 frame;
     s32 aligned;
     if (!(actorFlags & 0x02000000) && update_object_view_visibility(400.0f, 40.0f) != 0) {
-        if (actorFlags & 0x800) {
+        if (actorFlags & ACTOR_FLAG_DEAD) {
             set_model(volopt_monitor_models[2][variant]);
             frame = MONITOR_SCREEN_BROKEN;
         } else {
@@ -437,6 +437,6 @@ void TBoss3VoloptMonitor::spawn_effects() {
 
 void TBoss3VoloptMonitor::set_hit_flags_and_notify() {
     behavior_flags |= 0x40000;
-    set_actor_flags(0x800);
+    set_actor_flags(ACTOR_FLAG_DEAD);
     run_death_reaction();
 }

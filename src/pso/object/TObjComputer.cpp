@@ -82,7 +82,7 @@ TObjComputer::TObjComputer(TObject *parent, ObjectSetData *placement) : TObjMesB
         return;
     }
     init_collision_body_parts(this, &obj_computer_collision_body_parts, 1);
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
     cursor_action.set_use();
     uv_scroll_time = 0.0f;
@@ -199,7 +199,7 @@ void TObjComputer::debug_draw_label() {
 TObjGbAdvance::TObjGbAdvance(TObject *parent, ObjectSetData *placement) : TObjMesBase(parent, placement) {
     m_name = gb_advance_class_name;
     init_collision_body_parts(this, &gb_advance_collision_body_parts, 1);
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
     cursor_action.set_use();
 }

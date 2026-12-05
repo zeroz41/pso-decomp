@@ -1,5 +1,6 @@
 #define TOBJENEPANARMS_CPP
 #include "pso/enemy/EnemyPlacement.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/enemy/EnemyTargeting.h"
@@ -645,7 +646,7 @@ void TObjEnePanarms::run_hit_reaction() {
     case 2:
         return;
     default:
-        actorFlags &= 0xFFFFFDFF;
+        actorFlags &= ~ACTOR_FLAG_HIT;
         play_sound_effect(remap_sound_for_area(0x4003BC34), &draw_positions[1], 0, 0);
         play_sound_effect(remap_sound_for_area(0x4003BC33), &draw_positions[3], 0, 0);
         break;

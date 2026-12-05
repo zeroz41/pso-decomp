@@ -18,6 +18,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TObjEneBm9Mericarol_Bomb::class_name = "TObjEneBm9Mericarol_Bomb";
 
@@ -28,19 +29,19 @@ TObjEneBm9Mericarol_Bomb::TObjEneBm9Mericarol_Bomb(TObjEneBm9Mericarol *owner, V
     f32 k;
     m_name = TObjEneBm9Mericarol_Bomb::class_name;
     if (TObjEneDD::check_v2_mode()) {
-        attack.kind = 5;
+        attack.kind = ATTACK_KIND_DARK;
     } else {
         switch (owner->get_phase()) {
         case 1:
-            attack.kind = 2;
+            attack.kind = ATTACK_KIND_ICE;
             break;
         case 2:
-            attack.kind = 3;
+            attack.kind = ATTACK_KIND_THUNDER;
             break;
         case 0:
         default:
             this->final_blast = final_blast;
-            attack.kind = 0;
+            attack.kind = ATTACK_KIND_PHYSICAL;
             break;
         }
     }
@@ -143,8 +144,8 @@ void TObjEneBm9Mericarol_Bomb::run_task() {
         bodies->offset.y = d;
         if (this->deliver_direct_no_history(&this->contact, &this->attack) != 0) {
             ((TObjEneBm9Mericarol *)(find_entity_by_id(owner_id)))->notify_bomb_hit();
-            if (attack.kind == 0 && this->final_blast != 0) {
-                attack.kind = 18;
+            if (attack.kind == ATTACK_KIND_PHYSICAL && this->final_blast != 0) {
+                attack.kind = ATTACK_KIND_CONFUSE;
                 this->deliver_direct_no_history(&this->contact, &this->attack);
             }
             queue_destruction();

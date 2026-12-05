@@ -1,4 +1,6 @@
 #include "pso/effect/particle/ParticleFactory.h"
+#include "pso/object/base/ActorStatusFlags.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/vector.h"
 #include "types.h"
 #include <ginja/ChunkModelDraw.h>
@@ -32,6 +34,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 // TBoss7Tentacle's and TBoss7TentacleNeedle's class names and angle tables, first in the unit's .rodata.
 // The striking tentacle's draw scale (TBoss7Tentacle::render, state 3).
@@ -598,9 +601,9 @@ void TBoss7TentacleNeedle::damage_nearby_players() {
             if (timer == 0 && player->roll_physical_accuracy((TObjChara *)m_up, 0, 10.0f) != 0) {
                 player->receive_physical_attack((TObjChara *)m_up, 1.0f);
             }
-            if (!player->test_actor_flags(0x801)) {
+            if (!player->test_actor_flags(ACTOR_FLAG_DEAD | ACTOR_STATUS_POISON)) {
                 DirectAttackPayload hit;
-                hit.kind = 15;
+                hit.kind = ATTACK_KIND_POISON;
                 hit.power = 100.0f;
                 player->receive_direct_attack((TObjBase *)m_up, hit, NULL, -1, -1);
                 if (player_hit[(u16)i] == 0) {

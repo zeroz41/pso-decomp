@@ -22,6 +22,7 @@
 #include "pso/render/render_util.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TBoss6Kakusan::name = "TBoss6Kakusan";
 s32 TBoss6Kakusan::homing_start_frame;
@@ -197,7 +198,7 @@ void TBoss6Kakusan::check_beam_player_hits() {
         if (found != 0) {
             DirectAttackPayload attack;
             s32 power = TBoss6PlotFalz::rand_vary_count(damage, 0.1f);
-            attack.kind = 0;
+            attack.kind = ATTACK_KIND_PHYSICAL;
             attack.power = power;
             player->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
         }
