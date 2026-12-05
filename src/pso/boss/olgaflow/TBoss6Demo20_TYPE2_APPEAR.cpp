@@ -84,7 +84,7 @@ TBoss6Demo20_TYPE2_APPEAR::TBoss6Demo20_TYPE2_APPEAR(TBoss6PlotFalz *plot) : TOb
     for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         emitters[i] = 0;
     }
-    activate_camera_mode(5);
+    activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&boss6_type2_appear_camera_position, &boss6_type2_appear_camera_position,
                                &boss6_type2_appear_camera_angles);
     boss6_type2_appear_camera_script.play(ANGLE_DEGREES(92));
@@ -179,7 +179,7 @@ void TBoss6Demo20_TYPE2_APPEAR::run_task() {
         break;
     }
     timer++;
-    if (timer >= 407 || plot->get_scene_state() != 5) {
+    if (timer >= 407 || plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_APP_T2) {
         queue_destruction();
     }
 }

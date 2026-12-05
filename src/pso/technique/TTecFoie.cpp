@@ -20,6 +20,7 @@
 #include "AngleUnits.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 // foie_emitter_rows_N: the particle parts entry N of
 // TTecFoie::emitter_bands spawns; the scale of part 20 grows with the band.
@@ -97,7 +98,7 @@ void TTecFoie::create_ex(TObjBase *source, Vec *origin, Vec *aim, s32 level) {
 
 void TTecFoie::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 1;
+    hit.kind = ATTACK_KIND_FIRE;
     hit.power = this->params.power;
     target->receive_direct_attack(source, hit, contact, TECHNIQUE_FOIE, -1);
     play_sound_effect(0x4002A828, &target->position, 0, 0);

@@ -48,6 +48,7 @@
 #include "pso/system/ControllerInput.h"
 #include <ginja/MatrixStack.h>
 #include <ginja/AngleLookup.h>
+#include "pso/system/ControllerInputState.h"
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXTransform.h>
 #include <dolphin/gx/GXCull.h>
@@ -420,33 +421,33 @@ void TRaderMapCore::update_pan_zoom_input() {
         for (j = 0; j < 4; j++) {
             p = get_player_by_client_id(j);
             if (p != NULL &&
-                test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 0x200)) {
+                test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_Y)) {
                 target_player = NULL;
                 return;
             }
         }
         if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                         0x10)) {
+                                         BUTTON_UP)) {
             pan_z_speed += 6.0f;
         }
         if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                         0x20)) {
+                                         BUTTON_DOWN)) {
             pan_z_speed -= 6.0f;
         }
         if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                         0x40)) {
+                                         BUTTON_LEFT)) {
             pan_x_speed += 6.0f;
         }
         if (test_previous_buttons_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                         0x80)) {
+                                         BUTTON_RIGHT)) {
             pan_x_speed -= 6.0f;
         }
         if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                       0x20000, 0x27, 1)) {
+                                       BUTTON_L, 0x27, 1)) {
             zoom_speed -= 6.0f;
         }
         if (test_buttons_repeat_packed(&controller_input_state.controllers[target_player->get_controller_port()],
-                                       0x10000, 0x27, 1)) {
+                                       BUTTON_R, 0x27, 1)) {
             zoom_speed += 6.0f;
         }
         TRaderMapCore::pan_horizontal(pan_x_speed);
@@ -460,8 +461,8 @@ void TRaderMapCore::update_pan_zoom_input() {
     for (k = 0; k < 4; k++) {
         p = get_player_by_client_id(k);
         if (p != NULL &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 0x200) &&
-            test_flags_04_packed(&controller_input_state.controllers[p->get_controller_port()], 0x10000)) {
+            test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_Y) &&
+            test_flags_04_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_R)) {
             target_player = p;
             NJS_CAMERA *camera = &radar_map_view_state[1].camera;
             camera->px = target_player->position.x;
@@ -502,7 +503,8 @@ s32 TRaderMapCore::is_render_admitted(s32 mode) {
     if (TCameraCtrl::is_view_override_active() && TWindowCtrl::get_flag_bit0() == 0) {
         return 0;
     }
-    if (TCameraCtrl::view_state.controller == 5 || TCameraCtrl::view_state.controller == 9) {
+    if (TCameraCtrl::view_state.controller == CAMERA_MODE_SCRIPTED ||
+        TCameraCtrl::view_state.controller == CAMERA_MODE_FIXED) {
         target_player = NULL;
         return 0;
     }
@@ -1356,7 +1358,7 @@ s32 TRaderMapCore::should_show_map(void) {
 
 s32 TRaderMapCore::is_active() {
     if ((void *)TRaderMapCore::instance != NULL) {
-        if (((TRaderMapCore *)TRaderMapCore::instance)->m_flags & 0x10) {
+        if (((TRaderMapCore *)TRaderMapCore::instance)->m_flags & DISALLOW_RENDER) {
             return 0;
         }
         return ((TRaderMapCore *)TRaderMapCore::instance)->is_render_admitted_default();

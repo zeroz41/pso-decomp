@@ -85,7 +85,7 @@ TObjDFDemo0::TObjDFDemo0(TObject *parent) : TObjBase(parent) {
         particle_emitters[j] = NULL;
     }
     strips.init(TObjDFDemo0::model_node_entries, 7);
-    activate_camera_mode(5);
+    activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&df_demo0_center, &df_demo0_center, &df_demo0_camera_angles);
     df_demo0_camera_playback.play(ANGLE_DEGREES(92));
     fade = 0.0f;

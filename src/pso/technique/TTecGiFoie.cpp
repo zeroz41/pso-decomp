@@ -32,6 +32,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TTecGiFoie::name = "TTecGiFoie";
 
@@ -175,7 +176,7 @@ void TTecGiFoie::apply_to_target(TObjChara *target) {
             hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
-        hit.kind = 1;
+        hit.kind = ATTACK_KIND_FIRE;
         hit.power = params.power;
         target->receive_direct_attack(source, hit, contact, TECHNIQUE_GIFOIE, -1);
     }

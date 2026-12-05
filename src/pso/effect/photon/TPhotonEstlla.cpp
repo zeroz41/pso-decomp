@@ -35,6 +35,7 @@
 #include "pso/render/model_render_state.h"
 #include "pso/player/PhotonBlastResults.h"
 #include <ginja/MatrixOps.h>
+#include "pso/item/PhotonBlast.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -65,7 +66,7 @@ void destroy_estlla_photon_blast_model(void) {
 TPhotonEstlla::TPhotonEstlla(PhotonSummonParams *params) : TPhotonBlastSummon() {
     TObjCollidable *owner;
     m_name = class_name;
-    blast_kind = 1;
+    blast_kind = PHOTON_BLAST_ESTLLA;
     VecCopy(&position, &params->position);
     owner_id = params->owner_id;
     owner = find_entity_by_id(owner_id);

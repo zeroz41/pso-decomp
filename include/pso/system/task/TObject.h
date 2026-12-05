@@ -34,8 +34,8 @@ enum object_flags {
     DISALLOW_RENDER = 0x0010,
     DISALLOW_DESTRUCTION = 0x0020,
     DISALLOW_RENDER_SHADOWS = 0x0100,
-    DEFER_RENDER = 0x0200,   // drawn in render_deferred_nodes' later pass
-    NO_DEFER_RENDER = 0x0400 // defer_render() never defers this node
+    DEFER_RENDER = 0x0200,      // drawn in render_deferred_nodes' later pass
+    RENDERING_SHADOWS = 0x0400, // set while render_shadows draws the node: defer_render() draws it at once
 };
 
 class TObject {

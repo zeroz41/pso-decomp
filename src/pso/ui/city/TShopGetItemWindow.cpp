@@ -33,6 +33,9 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/Difficulty.h"
+#include "pso/player/SectionId.h"
+#include "pso/item/ItemType.h"
 
 s32 shop_section_id;
 s32 shop_world_player_level;
@@ -51,15 +54,15 @@ void reset_shop_stock_and_params(void) {
     if (section_id < 0) {
         shop_section_id = 0;
     }
-    if (shop_section_id > 9) {
-        shop_section_id = 9;
+    if (shop_section_id > SECTION_ID_COUNT - 1) {
+        shop_section_id = SECTION_ID_COUNT - 1;
     }
     shop_difficulty_tier = game_difficulty_selection;
     if (game_difficulty_selection < 0) {
-        shop_difficulty_tier = 0;
+        shop_difficulty_tier = DIFFICULTY_NORMAL;
     }
-    if (shop_difficulty_tier > 3) {
-        shop_difficulty_tier = 3;
+    if (shop_difficulty_tier > DIFFICULTY_ULTIMATE) {
+        shop_difficulty_tier = DIFFICULTY_ULTIMATE;
     }
 }
 
@@ -94,15 +97,15 @@ void init_shop_world_context(void) {
     if (section_id < 0) {
         shop_section_id = 0;
     }
-    if (shop_section_id > 9) {
-        shop_section_id = 9;
+    if (shop_section_id > SECTION_ID_COUNT - 1) {
+        shop_section_id = SECTION_ID_COUNT - 1;
     }
     shop_difficulty_tier = game_difficulty_selection;
     if (game_difficulty_selection < 0) {
-        shop_difficulty_tier = 0;
+        shop_difficulty_tier = DIFFICULTY_NORMAL;
     }
-    if (shop_difficulty_tier > 3) {
-        shop_difficulty_tier = 3;
+    if (shop_difficulty_tier > DIFFICULTY_ULTIMATE) {
+        shop_difficulty_tier = DIFFICULTY_ULTIMATE;
     }
     clear_shop_weapon_flags();
     clear_shop_armor_flags();
@@ -232,7 +235,7 @@ void TShopGetItemWindow::rebuild_item_list() {
         if (item_list == NULL) {
             TItemData item;
             s32 count;
-            item_list = create_item_list_window(get_shop_text(0x30), 200, player->get_entity_id());
+            item_list = create_item_list_window(get_shop_text(SHOP_TEXT_CHECK_ROOM), 200, player->get_entity_id());
             item_list->set_capacity(200);
             for (i = 0; i < 200; i++) {
                 if (copy_bank_item_with_stack_limit(i, &item, &count, x) != 0) {
@@ -304,7 +307,7 @@ void TShopGetItemWindow::handle_withdraw_list_input() {
     }
     if (is_decide_pressed()) {
         if (copy_bank_item_with_stack_limit(item_list->get_cursor_value(), &item, &count, x) != 0) {
-            if (item.data1.data_u8[0] == 3 && count > 1) {
+            if (item.data1.data_u8[0] == ITEM_TYPE_TOOL && count > 1) {
                 number_input =
                     new TWindowInputNumber(get_window_layout_position(43), 1, count, 1, get_player_entity_id());
                 if (number_input != NULL && get_active_view_count() > 2) {

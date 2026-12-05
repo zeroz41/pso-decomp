@@ -33,6 +33,7 @@
 #include "pso/render/model_render_state.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/TObjBase.h"
+#include "pso/item/PhotonBlast.h"
 
 const char *TPhotonMylla::class_name = "TPhotonMylla";
 
@@ -56,7 +57,7 @@ TPhotonMylla::TPhotonMylla(PhotonSummonParams *params) {
     Vec pos;
     TObjCollidable *owner_object;
     m_name = class_name;
-    blast_kind = 5;
+    blast_kind = PHOTON_BLAST_MYLLA_YOULLA;
     VecCopy(&position, &params->position);
     owner_id = params->owner_id;
     owner = find_entity_by_id(owner_id);

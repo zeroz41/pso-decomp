@@ -184,12 +184,12 @@ void TODoorMachine01::update_door_switch_state() {
     s32 j;
     s32 k;
     switch (lock_mode) {
-    case 1:
+    case LOCK_UNLOCKED:
         play_door_sound();
         door_flags |= LIGHT_LIT_MASK | 1;
         lit_count = 4;
         break;
-    case 2:
+    case LOCK_SWITCH:
         door_flags &= ~LIGHT_LIT_MASK;
         if (switch_count == 1) {
             if (is_current_floor_switch_set((u16)switch_id) == 1) {
@@ -211,12 +211,12 @@ void TODoorMachine01::update_door_switch_state() {
         }
         if (lit_count == 4) {
             play_door_sound();
-            door_flags |= 1;
+            door_flags |= DOOR_FLAG_UNLOCKED;
         } else {
-            door_flags &= ~1;
+            door_flags &= ~DOOR_FLAG_UNLOCKED;
         }
         break;
-    case 3:
+    case LOCK_SWITCH_LATCH:
         if (switch_count == 1) {
             if (is_current_floor_switch_set((u16)switch_id) == 1) {
                 lit_count = 4;
@@ -235,7 +235,7 @@ void TODoorMachine01::update_door_switch_state() {
         }
         if (lit_count == 4) {
             play_door_sound();
-            door_flags |= 1;
+            door_flags |= DOOR_FLAG_UNLOCKED;
         }
         break;
     default:
@@ -245,7 +245,7 @@ void TODoorMachine01::update_door_switch_state() {
 }
 
 void TODoorMachine01::update_closed() {
-    if ((door_flags & 1) && is_any_player_within_radius_xz(4900.0f) == 1) {
+    if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f) == 1) {
         object_state = DOOR_OPENING;
         set_indexed_flags(0, 8);
         play_sound_effect(0x4004BC01, &position, 0, 0);
@@ -264,7 +264,7 @@ void TODoorMachine01::update_closed() {
 }
 
 void TODoorMachine01::update_open() {
-    if (!(door_flags & 1) || is_any_player_within_radius_xz(10000.0f) != 1) {
+    if (!(door_flags & DOOR_FLAG_UNLOCKED) || is_any_player_within_radius_xz(10000.0f) != 1) {
         object_state = DOOR_CLOSING;
         clear_player_status_flag(0, 8);
         play_sound_effect(0x4004BC01, &position, 0, 0);

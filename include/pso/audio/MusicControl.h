@@ -11,17 +11,50 @@ void pre_retrace_callback(u32 retrace_count);
 void post_retrace_callback(u32 retrace_count);
 void adxt_error_callback_stub(s32, const char *);
 
-// Starts the loading music stream of the given index (0-3).
+// Loading music streams, in the order of bgm_stream_files.
+enum loading_music_stream_id {
+    LOADING_MUSIC_BASS = 0, // bass.acx
+    LOADING_MUSIC_MAP1 = 1,
+    LOADING_MUSIC_MAP2 = 2,
+    LOADING_MUSIC_QUEST = 3,
+    LOADING_MUSIC_COUNT = 4,
+};
+
+// Starts the loading music stream of the given index.
 void start_bgm_stream(s32 index);
+
+// Area music programs of music_programs, the sequenced .afs music init_music_sequencer plays (named after their
+// files).
+enum music_program_id {
+    MUSIC_PROGRAM_FOREST = 0,
+    MUSIC_PROGRAM_CAVE = 1,
+    MUSIC_PROGRAM_MACHINE = 2, // Mines
+    MUSIC_PROGRAM_ANCIENT = 3, // Ruins
+    MUSIC_PROGRAM_DARK = 4,    // Dark Falz
+    MUSIC_PROGRAM_JUNGLE = 5,
+    MUSIC_PROGRAM_SEABED = 6,
+    MUSIC_PROGRAM_RUIN = 7,  // VR Temple (init_temple_area), not the Ruins
+    MUSIC_PROGRAM_SPACE = 8, // VR Spaceship
+    MUSIC_PROGRAM_COUNT = 9,
+};
 
 struct UpdateMusicSequencerPassage {
     s16 first, repeat, count, transition, next;
 };
 
+// The two passage lists of an area music program: BattleMusicState::start_music asks for the battle one and
+// stop_music for the normal one (set_target_id).
+enum music_mode_id { MUSIC_MODE_NORMAL = 0, MUSIC_MODE_BATTLE = 1, MUSIC_MODE_COUNT = 2 };
+
+// The Dark Falz program (slbgm_dark.afs) holds two pieces in its two lists instead, named after their jukebox
+// tracks: the fight starts on the first (cues 0-1, then 2-11 looped) and TBoss4DarkFalz::start_demo asks for the
+// second (cues 13-20 looped) while it unlocks MUSIC_DARK_B2 (set_dark_falz_music_request).
+enum dark_falz_music_id { DARK_FALZ_MUSIC_B1 = 0, DARK_FALZ_MUSIC_B2 = 1 };
+
 struct TLoadCtrlProgram {
     char archive[32];
     s32 count, ntsc, pal;
-    UpdateMusicSequencerPassage *modes[2];
+    UpdateMusicSequencerPassage *modes[MUSIC_MODE_COUNT];
 };
 
 void start_music_crossfade(s32 frames);

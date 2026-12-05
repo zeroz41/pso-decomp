@@ -1,5 +1,6 @@
 #define TOBJENEPANARMS_CPP
 #include "pso/enemy/EnemyPlacement.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/enemy/EnemyTargeting.h"
@@ -58,6 +59,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern const char bm7_s_paa_body_model_filename[] = "bm7_s_paa_body.nj";
 extern const char bm7_s_pal_body_model_filename[] = "bm7_s_pal_body.nj";
@@ -217,7 +219,7 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *setData) : TObjE
     bind_enemy_combat_stats(register_boss(49), dispatch_shared_handler_b(49), register_object(49));
     referenceHp = hp;
     register_entity_by_id(this);
-    set_param(21);
+    set_param(RT_INDEX_PAN_ARMS);
     for (i = 0; i < 2; i++) {
         particle_handles[i] = 0;
     }
@@ -644,7 +646,7 @@ void TObjEnePanarms::run_hit_reaction() {
     case 2:
         return;
     default:
-        actorFlags &= 0xFFFFFDFF;
+        actorFlags &= ~ACTOR_FLAG_HIT;
         play_sound_effect(remap_sound_for_area(0x4003BC34), &draw_positions[1], 0, 0);
         play_sound_effect(remap_sound_for_area(0x4003BC33), &draw_positions[3], 0, 0);
         break;

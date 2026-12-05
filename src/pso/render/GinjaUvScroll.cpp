@@ -147,8 +147,8 @@ void scroll_chunk_plist_uvs(s16 *p, s16 du, s16 dv, u16 texture_id) {
     s16 c;
     dx = du % 256;
     dy = dv % 256;
-    while ((t = (u8)*p) != 0xFF) {
-        if (t == 8 && (p[1] & 0x1FFF) == texture_id) {
+    while ((t = (u8)*p) != NJD_CE) {
+        if (t == NJD_TINYOFF && (p[1] & NJD_TID_MASK) == texture_id) {
             *p &= ~0x3000;
             advance_chunk_plist(&p);
             p += 2;

@@ -7,6 +7,7 @@
 
 #include "pso/ui/city/TShopWindowBase.h"
 #include "pso/ui/city/TShopJudgmentItemWindow.h"
+#include "pso/ui/CounterTextLookup.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "ArrayCount.h"
@@ -90,7 +91,7 @@ void TJudgmentSequence::setup_counter_camera() {
     pos.y = 80.0f;
     x = 332.0f;
     create_message_window(get_window_layout_position(44), &pos);
-    send_message(1, 1);
+    send_message(TEKKER_TEXT_WELCOME, 1);
     meseta_window = (TWindowBase *)create_meseta_window(((s32)get_player_entity_id()) & 0xFFFF);
     set_state(2);
     counter_camera = set_service_counter_camera(this, 2);
@@ -119,7 +120,7 @@ void TJudgmentSequence::handle_close_input() {
 
 void TJudgmentSequence::on_judgment_cancelled(TShopWindowBase *window) {
     if (window != NULL) {
-        window->send_message(13, 1);
+        window->send_message(TEKKER_TEXT_GOODBYE, 1);
         window->set_state(4);
     }
 }

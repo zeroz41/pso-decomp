@@ -6,6 +6,8 @@
 #include "pso/system/SubtractiveRng.h"
 #include "pso/item/WeaponAttribute.h"
 #include "pso/object/base/StatStatusReceipt.h"
+#include "pso/object/base/ElementId.h"
+#include "pso/object/base/StatusEffectSlot.h"
 
 struct Vec;
 struct player_stats;
@@ -15,9 +17,7 @@ struct ControllerInputContext;
 struct CsnGroup;
 struct CsnHit;
 
-// One row of a character's status effects: 0 poison/paralysis, 1 slow,
-// confusion, freeze or shock, 2 the attack stat (Shifta/Jellen), 3 the
-// defense stat (Deband/Zalure), 4 an action hold.
+// One row of a character's status effects (status_effect_slot).
 struct StatusEffect {
     StatusEffect();
     StatusEffect &operator=(StatusEffect &src);
@@ -29,7 +29,7 @@ struct StatusEffect {
 };
 
 struct DirectAttackPayload {
-    s32 kind; // attack kind, not a technique id: Shifta sends 9, Deband 10, Jellen 11, Zalure 12, Ryuker 14
+    s32 kind; // an attack_kind_id (AttackKind.h), not a technique id
     f32 power;
 };
 
@@ -149,7 +149,7 @@ public:
     virtual s32 is_target_in_attack_range();
     virtual int test_flag_256();
     virtual int was_hit();
-    virtual int is_actor_dead(); // actor flag 0x800, set just before run_death_reaction
+    virtual int is_actor_dead(); // ACTOR_FLAG_DEAD, set just before run_death_reaction
     virtual int test_flag_1000();
     virtual s32 update_poison_status();
     virtual s32 update_action_hold_status();
@@ -159,7 +159,7 @@ public:
     virtual s32 update_shock_clock();
     virtual s32 update_attack_stat_status();
     virtual s32 update_defense_stat_status();
-    // Under a status cleanse (actor flag 0x40) clears every harmful status and
+    // Under a status cleanse (ACTOR_FLAG_STATUS_CLEANSE) clears every harmful status and
     // returns 1, which skips the other status updates.
     virtual s32 update_evp_status();
     virtual void apply_poison_status();
@@ -182,7 +182,7 @@ public:
     virtual void run_miss_reaction();
     virtual void run_hit_reaction();
     virtual void run_death_reaction();
-    // Clears the dead flag (0x800) and refills HP and TP.
+    // Clears ACTOR_FLAG_DEAD and refills HP and TP.
     virtual void resurrect();
     virtual void get_anim_node_position(s32 node, Vec *out);
     virtual u32 vfunc_66(s32 attach_slot);
@@ -234,7 +234,7 @@ public:
     CsnGroundCandidates ground_candidates; // ground_cache points here
     SubtractiveRng rng;
     Vec ground_normal;
-    StatusEffect status_effects[5];
+    StatusEffect status_effects[STATUS_SLOT_COUNT];
     Vec move_origin;      // where the current move started (calc_velocity_toward_destination's from)
     Vec move_destination; // where the current move goes
     TObjChara *target;
@@ -267,9 +267,9 @@ public:
     u32 hit_flags;
     s32 unused;                // the constructor clears it; nothing in the game reads or writes it again
     u32 target_attribute_mask; // 1 native, 2 A.Beast, 4 machine (androids), 8 dark: what a weapon's attribute bonus targets
-    s16 element_attack[5];     // added to a physical hit, each scaled by the target's element_resist
-    s16 element_resist[5];     // percent of the attacker's element_attack taken away
-    Vec body_center;           // position raised to mid-body; effects spawn and distances are measured here
+    s16 element_attack[ELEMENT_COUNT]; // added to a physical hit, each scaled by the target's element_resist
+    s16 element_resist[ELEMENT_COUNT]; // percent of the attacker's element_attack taken away
+    Vec body_center;                   // position raised to mid-body; effects spawn and distances are measured here
     Vec velocity;
     // The pad driving it in place of its AI; TObjControl::run_task reads the
     // attack button and the stick (inferred).
@@ -283,7 +283,8 @@ public:
     s16 prev_mode; // the mode before the last set_action_state
     s16 hp;
     s16 tp;
-    u32 low_game_flags; // the enemy's status effect bits (actorFlags & 0x3F) the 6x9C packet last sent
+    // The enemy's status effect bits (actorFlags & ACTOR_STATUS_AILMENT_MASK) the 6x9C packet last sent.
+    u32 low_game_flags;
 };
 
 LAYOUT_ASSERT(TObjCharaHpMaxOffset, offsetof(TObjChara, hpmax) == 0x2B8);

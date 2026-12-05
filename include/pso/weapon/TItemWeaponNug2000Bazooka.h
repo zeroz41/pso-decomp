@@ -5,7 +5,7 @@
 
 struct ActorBodyHit;
 
-// The NUG2000-Bazooka (weapon group 0x8D): one shot from joint 1 that explodes where it hits.
+// The NUG2000-Bazooka (WEAPON_GROUP_NUG2000_BAZOOKA): one shot from joint 1 that explodes where it hits.
 class TItemWeaponNug2000Bazooka : public TItemWeapon {
 public:
     virtual ~TItemWeaponNug2000Bazooka();

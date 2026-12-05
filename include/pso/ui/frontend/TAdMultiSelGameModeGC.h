@@ -42,6 +42,10 @@ public:
 
 LAYOUT_ASSERT(TAdMultiSelGameModeGC_size, sizeof(TAdMultiSelGameModeGC) == 0x44);
 
+// multi_sel_rule: the split-screen rule picked in the menu; apply_multi_sel_rule turns battle and challenge on.
+// In menu order: battle and challenge are the other way round in game_play_mode_id.
+enum multi_sel_rule_id { MULTI_SEL_RULE_NORMAL = 0, MULTI_SEL_RULE_BATTLE = 1, MULTI_SEL_RULE_CHALLENGE = 2 };
+
 void apply_multi_sel_rule();
 
 struct Float8 {

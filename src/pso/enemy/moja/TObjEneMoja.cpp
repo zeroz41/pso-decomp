@@ -69,6 +69,10 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
 extern "C" {
 // The Moja passes its behaviour parameters too; enemy_pursue_point does not read them.
 f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, BattleMovementParams *params, f32 speed, f32 step);
@@ -184,7 +188,7 @@ TObjEneMoja::~TObjEneMoja() {
 
 void TObjEneMoja::load_resources() {
     switch (game_difficulty_selection) {
-    case 3: {
+    case DIFFICULTY_ULTIMATE: {
         BmlResource *memory = new BmlResource(1, &moja_ultimate_bml_descriptor, 0, 0, NULL);
         moja_bml_resource = memory;
         break;
@@ -423,7 +427,7 @@ void TObjEneMoja::refresh_target() {
     TObjPlayer *q;
     u16 tid;
     if (appearance != 1 && ((mode != 0 && target == NULL) || is_actor_cadence_frame(30))) {
-        if (test_actor_flags(0x10)) {
+        if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
             i = 0;
             best_id = NO_ENTITY_ID;
             Vec v = { 0.0f, 0.0f, 0.0f };
@@ -623,13 +627,13 @@ void TObjEneMoja::update_appearance_jump() {
                 dist = horizontal_distance_squared(&p->body_center, &body_center);
                 if (dist <= 2500.0f) {
                     DirectAttackPayload hit;
-                    hit.kind = 0;
+                    hit.kind = ATTACK_KIND_PHYSICAL;
                     hit.power = 25.0f;
                     f32 damage = p->receive_direct_attack(this, hit, 0, -1, -1);
                     p->apply_knockback_from_attacker(this, damage);
                 }
                 if (dist <= 10000.0f && !is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
-                    TCameraCtrl::set_shake_preset(0);
+                    TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
                 }
             }
         }
@@ -703,13 +707,13 @@ void TObjEneMoja::update_appearance_drop() {
                 dist = horizontal_distance_squared(&p->body_center, &body_center);
                 if (dist <= 2500.0f) {
                     DirectAttackPayload hit;
-                    hit.kind = 0;
+                    hit.kind = ATTACK_KIND_PHYSICAL;
                     hit.power = 25.0f;
                     f32 damage = p->receive_direct_attack(this, hit, 0, -1, -1);
                     p->apply_knockback_from_attacker(this, damage);
                 }
                 if (dist <= 10000.0f && !is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
-                    TCameraCtrl::set_shake_preset(0);
+                    TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
                 }
             }
         }
@@ -898,7 +902,7 @@ void TObjEneMoja::update_punch_attack() {
             play_effect_if_v2(-0x300);
         }
         if (is_passing_frame(12.0f)) {
-            t = test_actor_flags(0x10);
+            t = test_actor_flags(ACTOR_STATUS_CONFUSE);
             n = registered_player_count;
             if (t != 0) {
                 n += registered_enemy_count;
@@ -1043,7 +1047,7 @@ void TObjEneMoja::update_technique_state() {
             } else {
                 ang2 = attack_params->get_attack_angle();
             }
-            if (game_difficulty_selection == 3) {
+            if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 switch (variant) {
                 case 1:
                     if (ang2 < attack_params->get_attack_angle() / 2 && target != NULL) {
@@ -1067,7 +1071,7 @@ void TObjEneMoja::update_technique_state() {
                         }
                         if (target != NULL) {
                             DirectAttackPayload hit;
-                            hit.kind = 3;
+                            hit.kind = ATTACK_KIND_THUNDER;
                             hit.power = __fmadds(20.0f, (f32)calc_technique_level(), 240.0f);
                             target->receive_direct_attack(this, hit, 0, -1, -1);
                         }
@@ -1181,13 +1185,13 @@ void TObjEneMoja::update_attack_jump() {
                     d = horizontal_distance_squared(&p->body_center, &body_center);
                     if (d <= attack_params->get_damage_radius() * attack_params->get_damage_radius()) {
                         DirectAttackPayload hit;
-                        hit.kind = 0;
+                        hit.kind = ATTACK_KIND_PHYSICAL;
                         hit.power = attack_params->get_atp_min();
                         f32 damage = p->receive_direct_attack(this, hit, 0, -1, -1);
                         p->apply_knockback_from_attacker(this, damage);
                     }
                     if (d <= 10000.0f && !is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
-                        TCameraCtrl::set_shake_preset(0);
+                        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
                     }
                 }
             }
@@ -1334,19 +1338,19 @@ void TObjEneMoja::select_rare_variant() {
     v = variant;
     if (v >= 1) {
         variant = 1;
-        set_param(2);
+        set_param(RT_INDEX_HILDEBLUE);
         bindModel(2);
         return;
     }
     if (v <= 0) {
         if (random_ratio() < 0.002f) {
             variant = 1;
-            set_param(2);
+            set_param(RT_INDEX_HILDEBLUE);
             bindModel(2);
             return;
         }
         variant = 0;
-        set_param(1);
+        set_param(RT_INDEX_HILDEBEAR);
         bindModel(1);
     }
 }

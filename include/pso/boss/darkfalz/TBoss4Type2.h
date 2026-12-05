@@ -36,6 +36,24 @@ struct TBoss4Type2Motion {
     s32 kind, next, motions[2];
 };
 
+// The rows of boss4_type2_action_table, named after their name strings.
+enum TBoss4Type2_action {
+    BOSS4_TYPE2_ACTION_APPEAR = 0,
+    BOSS4_TYPE2_ACTION_WAITNEXT = 1,
+    BOSS4_TYPE2_ACTION_WAITKILL = 2,
+    BOSS4_TYPE2_ACTION_DEAD = 3,
+    BOSS4_TYPE2_ACTION_MOVE = 4,
+    BOSS4_TYPE2_ACTION_JISIN = 5,
+    BOSS4_TYPE2_ACTION_BEAM_L = 6,
+    BOSS4_TYPE2_ACTION_BEAM_R = 7,
+    BOSS4_TYPE2_ACTION_TENCHU = 8,
+    BOSS4_TYPE2_ACTION_MD_STOP1 = 9,
+    BOSS4_TYPE2_ACTION_MD_STOP2 = 10,
+    BOSS4_TYPE2_ACTION_MD_STOP3 = 11,
+    BOSS4_TYPE2_ACTION_MD_STOP4 = 12,
+    BOSS4_TYPE2_ACTION_MD_RECOVER = 13,
+};
+
 class TBoss4Type2 : public TObjEnemy {
 public:
     TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data);

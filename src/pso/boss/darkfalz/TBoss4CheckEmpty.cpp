@@ -33,7 +33,7 @@ void TBoss4CheckEmpty::run_task() {
             TBoss4Thanks::create();
             play_area_music((char *)("T1.adx"));
         } else {
-            init_music_sequencer(4);
+            init_music_sequencer(MUSIC_PROGRAM_DARK);
         }
         queue_destruction();
     }

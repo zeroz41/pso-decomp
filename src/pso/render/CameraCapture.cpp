@@ -1,4 +1,5 @@
 #include <ginja/GinjaTextureInput.h>
+#include "pso/system/ControllerInputState.h"
 
 #include "types.h"
 #include <ginja/gjSystem.h>
@@ -223,7 +224,7 @@ u32 *get_capture_texture_pixels() {
 void capture_viewport_texture() {
     if (!(camera_capture_flags & CAPTURE_LIVE_VIEW_RENDERING)) {
         GXColor clear = { 0, 0, 0, 0 };
-        GXSetCopyClear(clear, 0xFFFFFF);
+        GXSetCopyClear(clear, GX_MAX_Z24);
         GXSetTexCopySrc(0, 0, 640, 480);
         GXSetTexCopyDst(640, 480, GX_TF_RGB565, GX_FALSE);
         if (camera_capture_flags & CAPTURE_CLEAR_ON_COPY) {
@@ -454,7 +455,7 @@ void end_shadow_map_pass() {
         GXColor clear = { 0, 0, 0, 0 };
         GXSetCopyFilter(GX_FALSE, NULL, GX_FALSE, NULL);
         set_cull_none();
-        GXSetCopyClear(clear, 0xFFFFFF);
+        GXSetCopyClear(clear, GX_MAX_Z24);
         GXSetTexCopySrc(0, 0, 256, 256);
         GXSetTexCopyDst(256, 256, GX_TF_IA4, GX_FALSE);
         GXCopyTex(shadow_map_texture_list.textures->texture->surface->header.pixels, GX_TRUE);
@@ -710,7 +711,7 @@ void TLiveCameraView::render_shadows() {
         end_live_view_render();
         if (camera_render_target_singleton != NULL) {
             GXColor clear = { 0, 0, 0, 0 };
-            GXSetCopyClear(clear, 0xFFFFFF);
+            GXSetCopyClear(clear, GX_MAX_Z24);
             GXSetZMode(GX_TRUE, GX_ALWAYS, GX_TRUE);
             GXSetTexCopySrc(0, 0, 640, 480);
             GXSetTexCopyDst(640, 480, GX_TF_RGB565, GX_FALSE);
@@ -759,7 +760,7 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
     NJS_POINT2 corner;
     ControllerInputContext *pad;
     GXColor clear = { 0, 0, 0, 0 };
-    GXSetCopyClear(clear, 0xFFFFFF);
+    GXSetCopyClear(clear, GX_MAX_Z24);
     switch (mode) {
     case 0:
         if (center != NULL) {
@@ -779,11 +780,11 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
         pos[1] = 144.0f;
         size[0] = 256.0f;
         size[1] = 192.0f;
-        if (test_previous_buttons_packed(pad, 0x100)) {
+        if (test_previous_buttons_packed(pad, BUTTON_Z)) {
             set_tev_swap_mode(0);
         }
         draw_textured_screen_quad(0xFFFFFFFF, pos, size, 1);
-        if (test_previous_buttons_packed(pad, 0x100)) {
+        if (test_previous_buttons_packed(pad, BUTTON_Z)) {
             init_tev_swap();
         }
         draw_capture_caption_bar();
@@ -794,7 +795,7 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
         break;
     case 1:
         GXColor full_clear = { 0, 0, 0, 0 };
-        GXSetCopyClear(full_clear, 0xFFFFFF);
+        GXSetCopyClear(full_clear, GX_MAX_Z24);
         GXSetTexCopySrc(0, 0, 640, 480);
         GXSetTexCopyDst(640, 480, GX_TF_RGB565, GX_FALSE);
         GXCopyTex(shared_capture_texture_list.textures->texture->surface->header.pixels, GX_TRUE);
@@ -804,11 +805,11 @@ void copy_screen_to_texture(s32 mode, NJS_POINT2 *center) {
         pos[1] = 144.0f;
         size[0] = 256.0f;
         size[1] = 192.0f;
-        if (test_previous_buttons_packed(pad, 0x100)) {
+        if (test_previous_buttons_packed(pad, BUTTON_Z)) {
             set_tev_swap_mode(0);
         }
         draw_textured_screen_quad(0xFFFFFFFF, pos, size, 0);
-        if (test_previous_buttons_packed(pad, 0x100)) {
+        if (test_previous_buttons_packed(pad, BUTTON_Z)) {
             init_tev_swap();
         }
         draw_capture_caption_bar();

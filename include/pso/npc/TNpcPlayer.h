@@ -32,13 +32,13 @@ enum NpcPlayerCondition {
     NPC_CONDITION_HP_HURT_IN_COMBAT = 0x1000, // HP <= 75% with enemies in range
 };
 
-// NpcPlayerView::status bits (0x80, a probe contact with an actor flagged
-// 0x20000000, has no name yet).
+// NpcPlayerView::status bits.
 enum NpcPlayerStatus {
     NPC_STATUS_MOVED = 0x1, // moved more than 0.4 since the last check
     NPC_STATUS_ENEMIES_IN_RANGE = 0x2,
     NPC_STATUS_NEEDS_RECOVERY = 0x4,  // set with any HP, TP or ailment condition
     NPC_STATUS_OBSTACLE_AHEAD = 0x20, // probe_obstacles hit an object to walk around
+    NPC_STATUS_ENEMY_AHEAD = 0x80,    // probe_obstacles hit an enemy (ACTOR_FLAG_ENEMY)
 };
 
 // TNpcPlayer::ai_flags bits.
@@ -130,6 +130,9 @@ struct Vec;
 class TPlyInventoryItem;
 class TPlyCharData;
 struct disp_data_part2;
+
+// The number of NPC templates: the records of npcplayerchar.dat and the rows of the per-template tables.
+enum npc_player_template_count { NPC_PLAYER_TEMPLATE_COUNT = 64 };
 
 extern disp_data_part2 *npc_player_char_data_buffer;
 extern int partner_chatter_flags;
@@ -233,7 +236,7 @@ LAYOUT_ASSERT(TNpcPlayer_size, sizeof(TNpcPlayer) == 0xE8);
 // Builds the character record of NPC template index, scaled to the selected difficulty.
 TPlyCharData *load_npc_player_template(s32 index);
 // The NPC AI parameter rows, indexed by TNpcPlayer::AiParams::copy_entry_by_index.
-extern TNpcPlayer::AiParams npc_player_ai_templates[64];
+extern TNpcPlayer::AiParams npc_player_ai_templates[NPC_PLAYER_TEMPLATE_COUNT];
 extern s32 quest_npc_visual_pending;
 // The visual record qst_op_prepare_npc_visual copies from the quest script for the quest NPCs.
 extern disp_data_part2 quest_npc_visual_record;

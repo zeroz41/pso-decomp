@@ -12,6 +12,7 @@
 #include "types.h"
 #include <dolphin/mtx.h>
 #include "pso/item/TItemData.h"
+#include "pso/network/protocol/subcmd_ids.h"
 
 // An x/z position on the floor, as the movement and drop subcommands carry it.
 struct VectorXZF {

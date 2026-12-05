@@ -32,8 +32,8 @@ int should_show_controller_plate() {
 
 __declspec(section ".rodata") CreationInputState default_creation_input_state = { 0 };
 
-static s32 cm_proportion_pad_button_masks[4] = { 0x10, 0x20, 0x40, 0x80 };
-static s32 creation_direction_priority_masks[4] = { 0x10, 0x20, 0x40, 0x80 };
+static s32 cm_proportion_pad_button_masks[4] = { BUTTON_UP, BUTTON_DOWN, BUTTON_LEFT, BUTTON_RIGHT };
+static s32 creation_direction_priority_masks[4] = { BUTTON_UP, BUTTON_DOWN, BUTTON_LEFT, BUTTON_RIGHT };
 CreationInputState creation_input_state;
 
 s32 creation_direction_repeated(s32 mask) {
@@ -84,7 +84,7 @@ void update_creation_direction_repeat(void) {
     s32 held;
     s32 rest;
     s32 *p;
-    held = creation_input_state.held_buttons & 0xF0;
+    held = creation_input_state.held_buttons & (BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT);
     creation_input_state.repeated_buttons = 0;
     if (held == 0) {
         creation_input_state.repeat_frames = 0;
@@ -115,15 +115,15 @@ void TObjCMProportion::poll_pad_buttons() {
     s32 i;
     old = creation_input_state.held_buttons;
     creation_input_state.held_buttons = get_creation_pad()->held;
-    if (!(creation_input_state.held_buttons & 0xF0)) {
+    if (!(creation_input_state.held_buttons & (BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT))) {
         if (get_creation_pad()->stickX < -115) {
-            creation_input_state.held_buttons |= 0x40;
+            creation_input_state.held_buttons |= BUTTON_LEFT;
         } else if (get_creation_pad()->stickX > 115) {
-            creation_input_state.held_buttons |= 0x80;
+            creation_input_state.held_buttons |= BUTTON_RIGHT;
         } else if (get_creation_pad()->stickY < -115) {
-            creation_input_state.held_buttons |= 0x10;
+            creation_input_state.held_buttons |= BUTTON_UP;
         } else if (get_creation_pad()->stickY > 115) {
-            creation_input_state.held_buttons |= 0x20;
+            creation_input_state.held_buttons |= BUTTON_DOWN;
         } else {
             for (i = 0; i < ARRAY_COUNT(cm_proportion_pad_button_masks); i++) {
                 if (test_previous_buttons_color(&controller_input_state.keyboard, cm_proportion_pad_button_masks[i])) {
@@ -133,11 +133,13 @@ void TObjCMProportion::poll_pad_buttons() {
             }
         }
     }
-    if (!(creation_input_state.held_buttons & 4) && test_previous_buttons_color(&controller_input_state.keyboard, 4)) {
-        creation_input_state.held_buttons |= 4;
+    if (!(creation_input_state.held_buttons & BUTTON_A) &&
+        test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_A)) {
+        creation_input_state.held_buttons |= BUTTON_A;
     }
-    if (!(creation_input_state.held_buttons & 2) && test_previous_buttons_color(&controller_input_state.keyboard, 2)) {
-        creation_input_state.held_buttons |= 2;
+    if (!(creation_input_state.held_buttons & BUTTON_B) &&
+        test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_B)) {
+        creation_input_state.held_buttons |= BUTTON_B;
     }
     creation_input_state.pressed_buttons = creation_input_state.held_buttons & ~old;
 }

@@ -29,6 +29,7 @@
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "ArrayCount.h"
+#include "pso/system/ControllerInputState.h"
 
 extern "C" {
 s32 challenge_retry_cmd_table[3] = { 1, 0, 0 };
@@ -126,7 +127,7 @@ void TObjChallengeRetry::handle_challenge_retry_confirm() {
     play_default_effect();
     player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && !player->is_controls_locked() &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
         send_45_and_close_windows();
         show_ctrl_and_play_effect();
         this->state = 2;
@@ -154,7 +155,7 @@ void TObjChallengeRetry::update_challenge_retry() {
             return;
         }
     }
-    if ((close_requested != 0) || test_pressed_buttons_packed(&controller_input_state.controllers[0], 2)) {
+    if ((close_requested != 0) || test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B)) {
         close_window_2c();
         send_45_and_close_windows();
         play_default_effect();
@@ -332,7 +333,7 @@ void ChallengeRecord::bswap() {
 }
 
 G_SetChallengeRecords_V3_6x7C::G_SetChallengeRecords_V3_6x7C() {
-    __base_G_SetChallengeRecordsBase_6x7C.header.subcommand = 0x7C;
+    __base_G_SetChallengeRecordsBase_6x7C.header.subcommand = SUBCMD_6x7C_SET_CHALLENGE_RECORDS;
     __base_G_SetChallengeRecordsBase_6x7C.header.size = 66;
 }
 
@@ -348,7 +349,7 @@ void G_SetChallengeRecords_V3_6x7C::bswap() {
 }
 
 void build_6x8A_packet(G_ShowChallengeTimeRecordsWindow_6x8A *packet) {
-    packet->header.subcommand = 0x8A;
+    packet->header.subcommand = SUBCMD_6x8A_SHOW_CHALLENGE_TIME_RECORDS_WINDOW;
     packet->header.size = sizeof(G_ShowChallengeTimeRecordsWindow_6x8A) / 4;
 }
 
@@ -363,7 +364,7 @@ void G_ShowChallengeTimeRecordsWindow_6x8A::bswap() {
 }
 
 void build_6x95_packet(G_SetChallengeTime_6x95 *packet) {
-    packet->header.subcommand = 0x95;
+    packet->header.subcommand = SUBCMD_6x95_SET_CHALLENGE_TIME;
     packet->header.size = sizeof(G_SetChallengeTime_6x95) / 4;
 }
 
@@ -382,7 +383,7 @@ void G_SetChallengeTime_6x95::bswap() {
 
 void build_6x97_packet(u8 *packet) {
     G_ClientIDHeader *header = (G_ClientIDHeader *)packet;
-    header->subcommand = 0x97;
+    header->subcommand = SUBCMD_6x97_SELECT_CHALLENGE_MODE_FAILURE_OPTION;
     header->size = 5;
 }
 
@@ -401,7 +402,7 @@ void send_and_handle_60_wrapper(G_SelectChallengeModeFailureOption_6x97 *packet)
 
 void build_6x9D_packet(u8 *packet) {
     G_ClientIDHeader *header = (G_ClientIDHeader *)packet;
-    header->subcommand = 0x9D;
+    header->subcommand = SUBCMD_6x9D_SET_CHALLENGE_DEAD_FLAG;
     header->size = 2;
 }
 

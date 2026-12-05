@@ -27,6 +27,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/chat/ChatShortcuts.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TWindowChat::class_name = "TWindowChat";
 
@@ -213,7 +214,7 @@ void TWindowChat::handle_chat_input() {
     if (player != 0) {
         if (flags & 2) {
             context = &controller_input_state.controllers[0];
-            if (test_pressed_buttons_packed(context, 0x200) &&
+            if (test_pressed_buttons_packed(context, BUTTON_Y) &&
                 !test_previous_buttons_packed((context), get_control_button_mask(local_client_id))) {
                 flags = (u16)(flags & 0xFFFFFFFD);
                 close_all_children();
@@ -225,9 +226,9 @@ void TWindowChat::handle_chat_input() {
             }
         } else if (!hardKeyboard->is_key_held() ||
                    ((closes_after_send() != 0) &&
-                    test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x200))) {
+                    test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_Y))) {
             if ((closes_after_send() != 0) &&
-                test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x200)) {
+                test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_Y)) {
                 composer->reset_input();
             }
             close_all_children();
@@ -237,7 +238,7 @@ void TWindowChat::handle_chat_input() {
                 player->init_parts();
                 TWindowCtrl::end_client_keyboard_hold(local_client_id);
             }
-        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x400) &&
+        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_X) &&
                    !composer->has_text()) {
             close_all_children();
             inputMode = (inputMode + 1);
@@ -324,7 +325,7 @@ void TWindowChat::handle_dpad_shortcuts() {
         return;
     }
     pad = &controller_input_state.controllers[0];
-    if (!test_pressed_buttons_packed(pad, 0xF0)) {
+    if (!test_pressed_buttons_packed(pad, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
         return;
     }
     TObjPlayer *player = get_player_by_client_id(local_client_id);
@@ -335,29 +336,29 @@ void TWindowChat::handle_dpad_shortcuts() {
         return;
     }
     if (!test_previous_buttons_packed(pad, get_control_button_mask(local_client_id))) {
-        if (test_pressed_buttons_packed(pad, 0x10)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_UP)) {
             send_chat_shortcut(0);
         }
-        if (test_pressed_buttons_packed(pad, 0x20)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_DOWN)) {
             send_chat_shortcut(3);
         }
-        if (test_pressed_buttons_packed(pad, 0x80)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_RIGHT)) {
             send_chat_shortcut(1);
         }
-        if (test_pressed_buttons_packed(pad, 0x40)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_LEFT)) {
             send_chat_shortcut(2);
         }
     } else {
-        if (test_pressed_buttons_packed(pad, 0x10)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_UP)) {
             send_chat_shortcut(4);
         }
-        if (test_pressed_buttons_packed(pad, 0x20)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_DOWN)) {
             send_chat_shortcut(7);
         }
-        if (test_pressed_buttons_packed(pad, 0x80)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_RIGHT)) {
             send_chat_shortcut(5);
         }
-        if (test_pressed_buttons_packed(pad, 0x40)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_LEFT)) {
             send_chat_shortcut(6);
         }
     }

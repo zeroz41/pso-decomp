@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/object/base/ActorFlags.h"
 #include <stddef.h>
 #include "pso/boss/barbaray/TBoss7Joint.h"
 #include "pso/enemy/dd/TObjEneDD.h"
@@ -19,6 +20,7 @@
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // The joint's one collision body (init_params copies it), then its class name.
 extern const CollisionBody boss7_joint_collision_body_desc = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003 };
@@ -46,7 +48,7 @@ void TBoss7Joint::apply_poison_status() {}
 void TBoss7Joint::run_miss_reaction() {}
 
 void TBoss7Joint::run_death_reaction() {
-    this->actorFlags &= 0xfffff7ff;
+    this->actorFlags &= ~ACTOR_FLAG_DEAD;
 }
 
 void TBoss7Joint::refresh_target() {}
@@ -60,7 +62,7 @@ TBoss7Joint::TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, 
     this->set_index = set_index;
     source_position = position;
     this->index = index;
-    initialize_enemy_state(73);
+    initialize_enemy_state(RT_INDEX_BARBA_RAY);
     init_params();
 }
 
@@ -158,7 +160,7 @@ int TBoss7Joint::is_part_active() {
 }
 
 void G_BarbaRayBossActions_6xAA::init() {
-    header.subcommand = 0xAA;
+    header.subcommand = SUBCMD_6xAA_BARBA_RAY_BOSS_ACTIONS;
     header.size = sizeof(*this) / 4;
 }
 
@@ -168,7 +170,7 @@ void G_BarbaRayBossActions_6xAA::send() {
 }
 
 void G_BarbaRayBossActions_6xA9::init() {
-    header.subcommand = 0xA9;
+    header.subcommand = SUBCMD_6xA9_BARBA_RAY_BOSS_ACTIONS;
     header.size = sizeof(*this) / 4;
 }
 

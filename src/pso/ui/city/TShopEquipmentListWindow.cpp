@@ -157,7 +157,8 @@ void TShopEquipmentListWindow::create_buy_list_windows() {
         }
     }
     if (this->item_list == NULL) {
-        this->item_list = create_item_list_window(get_shop_text(0x26), this->item_count, this->player->get_entity_id());
+        this->item_list = create_item_list_window(get_shop_text(SHOP_TEXT_ARMS_SHOP), this->item_count,
+                                                  this->player->get_entity_id());
     } else {
         this->item_list->save_cursor_selection();
         this->item_list->reset_list();
@@ -284,8 +285,8 @@ void TShopEquipmentListWindow::open_menu_window() {
     if (this->confirm_menu == NULL) {
         entity_id = this->player->get_entity_id();
         this->confirm_menu = create_window_menu(get_window_layout_position(43), 2, entity_id);
-        this->confirm_menu->add_text_entry(get_shop_text(4), 6, 0);
-        this->confirm_menu->add_text_entry(get_shop_text(5), 6, 1);
+        this->confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY), 6, 0);
+        this->confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
         confirm_menu->calc_window_size();
         this->confirm_menu->align_menu_entry_positions();
         confirm_menu->set_ready_flag();

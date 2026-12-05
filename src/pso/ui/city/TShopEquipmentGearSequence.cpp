@@ -123,8 +123,8 @@ void TShopEquipmentGearSequence::update_buy_sell_choice() {
     if (choice_menu == NULL) {
         id = player->get_entity_id();
         choice_menu = create_window_menu(get_window_layout_position(43), 2, id);
-        choice_menu->add_text_entry(get_shop_text(4), 6, 0);
-        choice_menu->add_text_entry(get_shop_text(6), 6, 1);
+        choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY), 6, 0);
+        choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_SELL), 6, 1);
         choice_menu->calc_window_size();
         choice_menu->align_menu_entry_positions();
         choice_menu->set_ready_flag();
@@ -161,7 +161,7 @@ void TShopEquipmentGearSequence::open_armor_list_window() {
 }
 
 void TShopEquipmentGearSequence::open_sell_window() {
-    TShopEquipmentSellWindow *o = new TShopEquipmentSellWindow(tl_05, this, player, 0x2a);
+    TShopEquipmentSellWindow *o = new TShopEquipmentSellWindow(tl_05, this, player, SHOP_TEXT_GUARDS_SHOP);
     o->on_close = enter_quest_list;
     o->on_empty = open_gear_shop;
     reset_controller_input_state();

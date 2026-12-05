@@ -55,7 +55,7 @@ LAYOUT_ASSERT(TItemEffShieldPulse_size, sizeof(TItemEffShieldPulse) == 0x30);
 
 // The particle an equipped shield with item index 26 plays at its wearer's
 // node 0x24 while the player is on the current floor; hidden while the player
-// holds an item of group 0x1A.
+// holds an item of WEAPON_GROUP_DELSABERS_BUSTER.
 class TItemEffShieldAura : public TObject {
 public:
     TItemEffShieldAura(TObject *parent, u16 client_id);

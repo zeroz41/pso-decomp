@@ -4,7 +4,7 @@
 #include "pso/system/task/TObject.h"
 
 // The option menu's Snapshot file check: asks to create the file on the Memory Card in Slot B and walks
-// through the card errors (text group 0x24).
+// through the card errors (TEXT_GROUP_SNAPSHOT).
 struct TWindowMessageYesNo;
 
 class TSnapshotFileSetup : public TObject {
@@ -20,7 +20,7 @@ public:
     s32 state;
     s32 flags;
     s32 result;        // 1 file ready, 2 cancelled, 3 manage the Memory Card
-    u32 shown_message; // the text group 0x24 entry on screen
+    u32 shown_message; // the TEXT_GROUP_SNAPSHOT entry on screen
     TWindowMessageYesNo *message_window;
 };
 

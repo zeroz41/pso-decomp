@@ -63,6 +63,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 player_stats *ene_me1_gigue_boss_id;
 AttackParams *gigue_attack_params;
@@ -205,7 +206,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     }
     cameraShakeCooldown = 0;
     approachCount = 0;
-    set_param(55);
+    set_param(RT_INDEX_GI_GUE);
     sinkingOffset = 0.0f;
     volleyCount = 0;
     if (behavior_flags & 0x40000) {
@@ -422,7 +423,7 @@ void TObjEneMe1GiGue::render() {
     pop_matrix();
     restore_scene_lighting();
     end_effect_render();
-    if (!(actorFlags & 0x800) && ok != 0) {
+    if (!(actorFlags & ACTOR_FLAG_DEAD) && ok != 0) {
         Vec v;
         v.x = v.y = v.z = FUSED_SUB_MUL(1.0f, 0.01f, flightHeight) * (5.0f * scale.x);
         draw_ground_shadow(&v, 0);
@@ -480,7 +481,7 @@ void TObjEneMe1GiGue::run_hit_reaction() {
     case 11:
     case 13:
         referenceHp = hp;
-        actorFlags &= ~0x200;
+        actorFlags &= ~ACTOR_FLAG_HIT;
         return;
     }
     set_state(4);
@@ -969,7 +970,7 @@ void TObjEneMe1GiGue::update_hit_reaction() {
         break;
     case -1:
         retaliate = 0;
-        actorFlags &= ~0x200;
+        actorFlags &= ~ACTOR_FLAG_HIT;
         behavior_flags &= ~1;
         resume_action = 1;
         ref_hp = referenceHp;
@@ -1075,7 +1076,7 @@ void TObjEneMe1GiGue::init_move() {
 void TObjEneMe1GiGue::apply_hit_shake(TObjChara *player) {
     if (player == get_player_by_client_id(0) && cameraShakeCooldown <= 0) {
         cameraShakeCooldown = 30;
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
 }
 

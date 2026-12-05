@@ -43,12 +43,13 @@ const char *TObjBagWarnWin4P::class_name = "TObjBagWarnWin4P";
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/network/client_id.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/TextGroup.h"
 
 __declspec(section ".data") f32 TObjBagWarnWin::message_window_size[2] = { 350.0f, 120.0f };
 __declspec(section ".data") f32 TObjBagWarnWin4P::message_window_size[2] = { 350.0f, 120.0f };
 
 const char *get_message_text(s32 text) {
-    return text_language_group_table[11][text];
+    return text_language_group_table[TEXT_GROUP_GAME_MESSAGES][text];
 }
 
 void *TObjBagWarnWin::create(TObject *bag_warn_win) {
@@ -213,13 +214,13 @@ s32 TObjBagWarnWin4P::check_can_open() {
     return i;
 }
 
-// The map is hidden only in the split-screen challenge (game play mode 1) while no
+// The map is hidden only in the split-screen challenge (GAME_PLAY_MODE_CHALLENGE) while no
 // challenge quest runs.
 s32 is_map_visible() {
     if (is_split_screen_active() != 1) {
         return 1;
     }
-    if (get_game_play_mode() != 1) {
+    if (get_game_play_mode() != GAME_PLAY_MODE_CHALLENGE) {
         return 1;
     }
     return is_challenge_quest_active() ? 1 : 0;

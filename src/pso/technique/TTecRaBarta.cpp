@@ -20,6 +20,7 @@
 #include "pso/technique/TFireExplosion.h"
 #include "pso/technique/TTecCircle.h"
 #include "pso/technique/TechniqueId.h"
+#include "pso/object/base/AttackKind.h"
 
 #include <stddef.h>
 
@@ -176,7 +177,7 @@ void TTecRaBarta::apply_to_target(TObjChara *target) {
             hitCursor = ARRAY_COUNT(hit_ids) - 1;
         }
         DirectAttackPayload hit;
-        hit.kind = 2;
+        hit.kind = ATTACK_KIND_ICE;
         hit.power = params.power;
         target->receive_direct_attack(source, hit, contact, TECHNIQUE_RABARTA, -1);
     }

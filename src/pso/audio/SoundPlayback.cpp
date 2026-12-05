@@ -11,6 +11,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/map/FloorMapSelection.h"
 #include "pso/audio/SoundControlState.h"
+#include "pso/audio/SoundBankTables.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 
 #include <stddef.h>
@@ -25,8 +26,15 @@
 extern "C" {
 
 extern const s32 floor_sound_bank_table[AREA_COUNT] = {
-    1, 2,  2,  4,  4,  4,  6,  6,  8,  8,  8,  3,  5,  7,  9,  -1, 10, 11,
-    1, 14, 14, 15, 15, 12, 12, 12, 12, 12, 16, 16, 13, 17, 18, 21, 19, 20,
+    SOUND_ROUTE_CITY,      SOUND_ROUTE_FOREST,       SOUND_ROUTE_FOREST,        SOUND_ROUTE_CAVE,
+    SOUND_ROUTE_CAVE,      SOUND_ROUTE_CAVE,         SOUND_ROUTE_MINE,          SOUND_ROUTE_MINE,
+    SOUND_ROUTE_RUINS,     SOUND_ROUTE_RUINS,        SOUND_ROUTE_RUINS,         SOUND_ROUTE_DRAGON,
+    SOUND_ROUTE_DE_ROL_LE, SOUND_ROUTE_VOL_OPT,      SOUND_ROUTE_DARK_FALZ,     -1,
+    SOUND_ROUTE_BATTLE1,   SOUND_ROUTE_BATTLE2,      SOUND_ROUTE_CITY,          SOUND_ROUTE_VR_TEMPLE,
+    SOUND_ROUTE_VR_TEMPLE, SOUND_ROUTE_VR_SPACESHIP, SOUND_ROUTE_VR_SPACESHIP,  SOUND_ROUTE_JUNGLE,
+    SOUND_ROUTE_JUNGLE,    SOUND_ROUTE_JUNGLE,       SOUND_ROUTE_JUNGLE,        SOUND_ROUTE_JUNGLE,
+    SOUND_ROUTE_SEABED,    SOUND_ROUTE_SEABED,       SOUND_ROUTE_GAL_GRYPHON,   SOUND_ROUTE_OLGA_FLOW,
+    SOUND_ROUTE_BARBA_RAY, SOUND_ROUTE_GOL_DRAGON,   SOUND_ROUTE_SEASIDE_NIGHT, SOUND_ROUTE_TOWER,
 };
 extern const f32 floor_reverb_level_table[AREA_COUNT] = {
     0.0f, 0.0f, 0.0f, 0.5f,  0.4f,  0.3f, 0.2f, 0.2f, 0.35f, 0.35f, 0.35f, 0.1f, 0.4f, 0.0f, 0.2f, 0.0f, 0.05f, 0.0f,
@@ -36,7 +44,7 @@ extern const f32 floor_reverb_level_table[AREA_COUNT] = {
 
 void wait_for_sound_init() {
     sound_control_state.init_sound_aux_effects();
-    sound_control_state.validate_and_set_selection(0);
+    sound_control_state.validate_and_set_selection(SOUND_ROUTE_COMMON);
     do {
         draw_loading_compass();
         run_disk_error_check();
@@ -58,16 +66,16 @@ void run_sound_retrace(void) {
 }
 
 void load_floor_sound_bank(s32 area) {
-    s32 bank;
+    s32 route;
 
     if (area >= 0) {
-        // Only the reverb level lookup checks area < AREA_COUNT; the bank lookup does not.
-        bank = floor_sound_bank_table[area];
-        if (bank >= 0) {
+        // Only the reverb level lookup checks area < AREA_COUNT; the route lookup does not.
+        route = floor_sound_bank_table[area];
+        if (route >= 0) {
             if (area < AREA_COUNT) {
                 set_sound_reverb_level(floor_reverb_level_table[area]);
             }
-            sound_control_state.validate_and_set_selection(bank);
+            sound_control_state.validate_and_set_selection(route);
             do {
                 run_disk_error_check();
                 exec_adx_server();
@@ -208,7 +216,8 @@ void apply_sound_output_mode(s32 mode) {
 }
 
 s32 is_camera_state_active() {
-    if ((TCameraCtrl::get_active_controller() == 5) || (TCameraCtrl::get_active_controller() == 9)) {
+    if ((TCameraCtrl::get_active_controller() == CAMERA_MODE_SCRIPTED) ||
+        (TCameraCtrl::get_active_controller() == CAMERA_MODE_FIXED)) {
         return 1;
     }
     return 0;

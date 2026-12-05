@@ -33,6 +33,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 static const char *TObjEnemyCustom_name = "TObjEnemyCustom";
 
@@ -237,7 +238,7 @@ void TObjEnemyCustom::update_knockback_state() {
         }
         break;
     case -1:
-        actorFlags &= ~0x200;
+        actorFlags &= ~ACTOR_FLAG_HIT;
         behavior_flags &= ~1;
         referenceHp = hp;
         next_action = 1;
@@ -289,7 +290,7 @@ void TObjEnemyCustom::render() {
         } else {
             draw();
         }
-        if (!(actorFlags & 0x800)) {
+        if (!(actorFlags & ACTOR_FLAG_DEAD)) {
             model_render_flags |= 0x400;
         }
         pop_matrix();
@@ -429,7 +430,7 @@ void TObjEnemyCustom::move_along_ground_avoiding_walls(Vec dest, f32 speed, f32 
 }
 
 BOOL TObjEnemyCustom::find_target_in_range(f32 radius) {
-    if (test_actor_flags(0x10)) {
+    if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         return select_nearest_target(radius);
     }
     targetId = find_nearest_visible_player(this, NULL, radius);
@@ -505,7 +506,7 @@ void TObjEneDubchik::target_nearest_player(f32 radius) {
     TObjEnemyCustom *entity;
     best_distance = radius * radius;
     best = NO_ENTITY_ID;
-    if (test_actor_flags(0x10)) {
+    if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         count = registered_player_count + registered_enemy_count;
     } else {
         count = registered_player_count;
@@ -533,7 +534,7 @@ u16 TObjEnemyCustom::pick_random_nearby_player(f32 radius) {
     TObjEnemyCustom *entity;
     radius_sq = radius * radius;
     found = 0;
-    if (test_actor_flags(0x10)) {
+    if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         count = registered_player_count + registered_enemy_count;
     } else {
         count = registered_player_count;
@@ -638,7 +639,7 @@ void TObjEnemyCustom::pick_open_direction(f32 *dir, f32 reach, f32 radius) {
 }
 
 void TObjEnemyCustom::release_destroyed_target() {
-    if (target != NULL && (((TObjBase *)target)->actorFlags & 0x800)) {
+    if (target != NULL && (((TObjBase *)target)->actorFlags & ACTOR_FLAG_DEAD)) {
         target = NULL;
         targetId = NO_ENTITY_ID;
     }

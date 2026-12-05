@@ -416,7 +416,7 @@ s32 get_floor_area(s32 floor) {
 s32 get_boss_warp_destination(void) {
     BossWarpDestinationTable a = boss_warp_destination_table;
     ChallengeBossWarpDestinationTable b = challenge_boss_warp_destination_table;
-    if (get_game_play_mode() == 1) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         return b.by_area[get_current_floor_area()];
     }
     s32 episode = get_episode();

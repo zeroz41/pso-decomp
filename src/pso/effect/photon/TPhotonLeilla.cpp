@@ -9,6 +9,7 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/item/PhotonBlast.h"
 
 const char *TPhotonLeilla::class_name = "TPhotonLeilla";
 
@@ -60,7 +61,7 @@ TPhotonLeilla::TPhotonLeilla(PhotonSummonParams *params) {
     Vec pos;
     TObjCollidable *owner_object;
     m_name = class_name;
-    blast_kind = 4;
+    blast_kind = PHOTON_BLAST_LEILLA;
     VecCopy(&position, &params->position);
     owner_id = params->owner_id;
     owner_object = find_entity_by_id(owner_id);

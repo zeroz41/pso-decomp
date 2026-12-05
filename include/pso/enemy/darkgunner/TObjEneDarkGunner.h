@@ -34,7 +34,7 @@ struct TObjEneDarkGunner : public TObjEnemyCustom {
     void update_state();         // run_task's mode switch
     int is_death_gunner();       // behavior_flags bit 26, set by become_death_gunner
     void return_home_or_wait();  // mode 8 when over 10 units from home_position, else mode 0
-    void start_move();           // mode 1 unless the gunner is down (actorFlags 0x800)
+    void start_move();           // mode 1 unless the gunner is down (ACTOR_FLAG_DEAD)
     void start_hide();           // mode 6 unless down or already hiding (behavior_flags bit 23)
     void update_hide_sequence(); // mode 6: duck motion for hide_timer frames, then start_move
     virtual s32 update_movement_status();

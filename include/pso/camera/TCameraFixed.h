@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/camera/TCameraController.h"
 
-// Camera mode 9: holds the pose scenes and conversations hand over through
+// CAMERA_MODE_FIXED: holds the pose scenes and conversations hand over through
 // set_active_camera_pose and the camera parameters.
 class TCameraFixed : public TCameraController {
 public:

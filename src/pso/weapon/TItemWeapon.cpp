@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/object/TActorLight.h"
 #include "pso/item/item_pmt.h"
+#include "pso/item/ItemType.h"
 #include "ArrayCount.h"
 
 struct NJS_OBJECT;
@@ -159,7 +160,7 @@ void TItemWeapon::roll_technique() {
 void TItemWeapon::set_flag_8_unless_on_ground(TObject *object) {
     if (object != NULL) {
         TItemWeapon *weapon = static_cast<TItemWeapon *>(object);
-        if (weapon->get_mode() != 0) {
+        if (weapon->get_mode() != ITEM_MODE_GROUND) {
             weapon->set_flag_8();
         }
     }
@@ -207,7 +208,7 @@ void TItemWeapon::refresh_special() {
 void TItemWeapon::update_trail_slot(s32 slot) {
     Vec a;
     Vec b;
-    if (is_default_camera() && !has_no_defer_render() && owner->test_action_mask(0xE0) &&
+    if (is_default_camera() && !has_no_defer_render() && owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK) &&
         !owner->test_motion_blending() && !((s32)main_task.get_task_flags() & 0x78)) {
         if (trails[slot] != NULL) {
             get_joint_position(trail_start_joints[slot], &a);
@@ -528,13 +529,13 @@ void TItemWeapon::update_active_game_effect() {
 
 s32 TItemWeapon::get_attack_stage() {
     if (owner != NULL) {
-        if (owner->test_action_mask(0x20)) {
+        if (owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK1)) {
             return 0;
         }
-        if (owner->test_action_mask(0x40)) {
+        if (owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK2)) {
             return 1;
         }
-        if (owner->test_action_mask(0x80)) {
+        if (owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK3)) {
             return 2;
         }
     }
@@ -580,7 +581,7 @@ void TItemWeapon::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attac
     f32 damage_dealt;
     s32 damage;
     TObjPlayer *player;
-    if (get_mode() == 2) {
+    if (get_mode() == ITEM_MODE_EQUIPPED) {
         player = owner;
         if ((player != NULL) && (target != NULL)) {
             accuracy = player->attack_state.get_attack_accuracy_scale();
@@ -1078,7 +1079,7 @@ void TItemWeapon::release_model() {
 
 void TItemWeapon::request_equipped_model() {
     u8 v = this->get_item_group();
-    if (v >= 170) {
+    if (v >= WEAPON_GROUP_COUNT) {
         SRankModelIds ids = srank_weapon_model_ids;
         v = ids.models[get_motion_type()];
     }
@@ -1122,7 +1123,7 @@ TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, ite
     previous_technique_roll = 0;
     technique_roll_range = 0;
     u32 group = get_item_group();
-    if (group < 170) {
+    if (group < WEAPON_GROUP_COUNT) {
         motion_type = get_weapon_class_motion_type(group);
         if (photon_color_id != -1) {
             color_node = parameters->color_node;
@@ -1135,7 +1136,7 @@ TItemWeapon::TItemWeapon(TObject *parent, u8 *item) : TItemEquipBase(parent, ite
     }
     stage = -1;
     motion_frame = 0.0f;
-    if (get_item_group() == 0) {
+    if (get_item_group() == WEAPON_GROUP_NONE) {
         photon_color_id = -1;
     } else {
         item_render_state.reset();

@@ -48,7 +48,7 @@ void TWindowCallBack::set_callback(WindowCallback callback_function) {
 }
 
 void OlgaFlowPlotActionMsg::initialize() {
-    header.subcommand = 0xA3;
+    header.subcommand = SUBCMD_6xA3_OLGA_FLOW_BOSS_ACTIONS;
     header.size = 5;
 }
 
@@ -62,7 +62,7 @@ void OlgaFlowPlotActionMsg::swap_entity_id() {
 }
 
 void OlgaFlowType2ActionMsg::initialize() {
-    header.subcommand = 0xA5;
+    header.subcommand = SUBCMD_6xA5_OLGA_FLOW_BOSS_ACTIONS;
     header.size = 5;
 }
 

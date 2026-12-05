@@ -20,8 +20,9 @@
 #pragma dont_inline off
 
 const u32 input_button_mask_table[14] = {
-    0x10,     0x20,      0x40,      0x80,       0x100000,   0x200000, 0x400000,
-    0x800000, 0x4000000, 0x8000000, 0x10000000, 0x20000000, 0x20000,  0x10000,
+    BUTTON_UP,          BUTTON_DOWN,         BUTTON_LEFT,        BUTTON_RIGHT,     BUTTON_STICK_UP,
+    BUTTON_STICK_DOWN,  BUTTON_STICK_LEFT,   BUTTON_STICK_RIGHT, BUTTON_CSTICK_UP, BUTTON_CSTICK_DOWN,
+    BUTTON_CSTICK_LEFT, BUTTON_CSTICK_RIGHT, BUTTON_L,           BUTTON_R,
 };
 
 s8 lbl_805D5D08;
@@ -36,7 +37,7 @@ BOOL DVDCheckDisk();
 
 // Stands in for a port with no controller: nothing held.
 PadSlot controller_default_pad_state = { 0, 0, 0, 0xFFFFFFFF, 0, 0, 0, 0, 0, 0, 0, 0, { 0 }, 0 };
-u32 TKeyBoardControl_key_bit_table[6] = { 16, 32, 64, 128, 4, 2 };
+u32 TKeyBoardControl_key_bit_table[6] = { BUTTON_UP, BUTTON_DOWN, BUTTON_LEFT, BUTTON_RIGHT, BUTTON_A, BUTTON_B };
 u32 keyboard_poll_key_codes[6] = { 94, 93, 92, 95, 97, 76 };
 s32 controller_device_id_table[4] = { 0, 6, 12, 18 };
 
@@ -137,33 +138,33 @@ s32 test_flags_04_packed(ControllerInputContext *pad, s32 mask) {
 }
 
 s32 pack_button_mask(ControllerInputContext *pad, s32 mask) {
-    return (mask & 0xFF0FFFFF) | ((mask << 22) & 0x3C000000);
+    return (mask & ~BUTTON_STICK_MASK) | ((mask << 22) & BUTTON_CSTICK_MASK);
 }
 
 s32 cstick_direction_mask(ControllerInputContext *pad, s32 mask) {
-    return (mask & 0xFFFFFF0F) | ((mask << 22) & 0x3C000000);
+    return (mask & ~(BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) | ((mask << 22) & BUTTON_CSTICK_MASK);
 }
 
 s32 all_direction_mask(ControllerInputContext *pad, s32 mask) {
-    s32 bits = mask | ((mask << 16) & 0xF00000);
-    return bits | ((bits << 22) & 0x3C000000);
+    s32 bits = mask | ((mask << 16) & BUTTON_STICK_MASK);
+    return bits | ((bits << 22) & BUTTON_CSTICK_MASK);
 }
 
 void update_button_hold_counters(ControllerInputContext *pad) {
-    update_button_hold_counter(pad, &pad->hold_frames[0], 0x10, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[1], 0x20, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[2], 0x40, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[3], 0x80, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[4], 0x100000, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[5], 0x200000, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[6], 0x400000, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[7], 0x800000, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[8], 0x04000000, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[9], 0x08000000, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[10], 0x10000000, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[11], 0x20000000, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[12], 0x20000, pad->held_with_sticks);
-    update_button_hold_counter(pad, &pad->hold_frames[13], 0x10000, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[0], BUTTON_UP, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[1], BUTTON_DOWN, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[2], BUTTON_LEFT, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[3], BUTTON_RIGHT, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[4], BUTTON_STICK_UP, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[5], BUTTON_STICK_DOWN, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[6], BUTTON_STICK_LEFT, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[7], BUTTON_STICK_RIGHT, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[8], BUTTON_CSTICK_UP, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[9], BUTTON_CSTICK_DOWN, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[10], BUTTON_CSTICK_LEFT, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[11], BUTTON_CSTICK_RIGHT, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[12], BUTTON_L, pad->held_with_sticks);
+    update_button_hold_counter(pad, &pad->hold_frames[13], BUTTON_R, pad->held_with_sticks);
 }
 
 void update_button_hold_counter(ControllerInputContext *pad, s16 *counter, s32 mask, s32 held) {
@@ -178,31 +179,31 @@ void update_button_hold_counter(ControllerInputContext *pad, s16 *counter, s32 m
 
 void map_main_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous) {
     if (y > 48) {
-        set_stick_button_bits(pad, 0x200000, previous);
+        set_stick_button_bits(pad, BUTTON_STICK_DOWN, previous);
     } else if (y < -48) {
-        set_stick_button_bits(pad, 0x100000, previous);
+        set_stick_button_bits(pad, BUTTON_STICK_UP, previous);
     }
     if (x > 48) {
-        set_stick_button_bits(pad, 0x800000, previous);
+        set_stick_button_bits(pad, BUTTON_STICK_RIGHT, previous);
         return;
     }
     if (x < -48) {
-        set_stick_button_bits(pad, 0x400000, previous);
+        set_stick_button_bits(pad, BUTTON_STICK_LEFT, previous);
     }
 }
 
 void map_c_stick_to_buttons(ControllerInputContext *pad, s16 x, s16 y, s32 previous) {
     if (y > 48) {
-        set_stick_button_bits(pad, 0x08000000, previous);
+        set_stick_button_bits(pad, BUTTON_CSTICK_DOWN, previous);
     } else if (y < -48) {
-        set_stick_button_bits(pad, 0x04000000, previous);
+        set_stick_button_bits(pad, BUTTON_CSTICK_UP, previous);
     }
     if (x > 48) {
-        set_stick_button_bits(pad, 0x20000000, previous);
+        set_stick_button_bits(pad, BUTTON_CSTICK_RIGHT, previous);
         return;
     }
     if (x < -48) {
-        set_stick_button_bits(pad, 0x10000000, previous);
+        set_stick_button_bits(pad, BUTTON_CSTICK_LEFT, previous);
     }
 }
 
@@ -451,35 +452,35 @@ void update_controller_input(void) {
                         magnitude = 1.0f;
                     }
                     pad->cstick_magnitude = magnitude;
-                    pad->buttons &= ~0x30000;
-                    pad->not_held &= ~0x30000;
-                    pad->pressed_buttons &= ~0x30000;
-                    pad->released &= ~0x30000;
+                    pad->buttons &= ~(BUTTON_R | BUTTON_L);
+                    pad->not_held &= ~(BUTTON_R | BUTTON_L);
+                    pad->pressed_buttons &= ~(BUTTON_R | BUTTON_L);
+                    pad->released &= ~(BUTTON_R | BUTTON_L);
                     if (pad->trigger_r > 0x70) {
-                        pad->buttons |= 0x10000;
-                        if (!(previous & 0x10000)) {
-                            pad->pressed_buttons |= 0x10000;
+                        pad->buttons |= BUTTON_R;
+                        if (!(previous & BUTTON_R)) {
+                            pad->pressed_buttons |= BUTTON_R;
                         }
                     } else {
-                        pad->not_held |= 0x10000;
-                        if (previous & 0x10000) {
-                            pad->released |= 0x10000;
+                        pad->not_held |= BUTTON_R;
+                        if (previous & BUTTON_R) {
+                            pad->released |= BUTTON_R;
                         }
                     }
                     if (pad->trigger_l > 0x70) {
-                        pad->buttons |= 0x20000;
-                        if (!(previous & 0x20000)) {
-                            pad->pressed_buttons |= 0x20000;
+                        pad->buttons |= BUTTON_L;
+                        if (!(previous & BUTTON_L)) {
+                            pad->pressed_buttons |= BUTTON_L;
                         }
                     } else {
-                        pad->not_held |= 0x20000;
-                        if (previous & 0x20000) {
-                            pad->released |= 0x20000;
+                        pad->not_held |= BUTTON_L;
+                        if (previous & BUTTON_L) {
+                            pad->released |= BUTTON_L;
                         }
                     }
                     previous = pad->held_with_sticks;
-                    pad->held_with_sticks = pad->buttons &= 0xC30FFFFF;
-                    pad->pressed_with_sticks = pad->pressed_buttons &= 0xC30FFFFF;
+                    pad->held_with_sticks = pad->buttons &= ~(BUTTON_STICK_MASK | BUTTON_CSTICK_MASK);
+                    pad->pressed_with_sticks = pad->pressed_buttons &= ~(BUTTON_STICK_MASK | BUTTON_CSTICK_MASK);
                     map_main_stick_to_buttons(pad, pad->stick_x, pad->stick_y, previous);
                     map_c_stick_to_buttons(pad, pad->cstick_x, pad->cstick_y, previous);
                     if (camera_ctrl_instance != NULL) {
@@ -552,7 +553,8 @@ void update_pad_recalibration(void) {
     s32 j;
     u32 channels[4] = { 0x80000000, 0x40000000, 0x20000000, 0x10000000 };
     for (i = 0; i < ARRAY_COUNT(controller_input_state.controllers); i++) {
-        if ((controller_input_state.controllers[i].buttons & 0x40A) == 0x40A) {
+        if ((controller_input_state.controllers[i].buttons & (BUTTON_B | BUTTON_START | BUTTON_X)) ==
+            (BUTTON_B | BUTTON_START | BUTTON_X)) {
             pad_recalibration_hold_frames[i]++;
             if (15.0 == (f64)pad_recalibration_hold_frames[i]) {
                 controller_reset_requested = 1;
@@ -567,7 +569,8 @@ void update_pad_recalibration(void) {
         }
     }
     for (i = 0; i < ARRAY_COUNT(controller_input_state.controllers); i++) {
-        if ((controller_input_state.controllers[i].buttons & 0x608) == 0x608) {
+        if ((controller_input_state.controllers[i].buttons & (BUTTON_START | BUTTON_Y | BUTTON_X)) ==
+            (BUTTON_START | BUTTON_Y | BUTTON_X)) {
             pad_recalibration_counters[i]++;
             if ((f32)pad_recalibration_counters[i] >= 9.0e1f) {
                 pad_recalibration_counters[i] = 0;

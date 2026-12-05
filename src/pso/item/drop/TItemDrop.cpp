@@ -1,5 +1,6 @@
 #pragma defer_codegen off
 #include "pso/system/SubtractiveRng.h"
+#include "pso/player/SectionId.h"
 #include "pso/map/Episode.h"
 #include "pso/item/MagStats.h"
 #include "pso/system/ResourceFile.h"
@@ -34,6 +35,9 @@
 #include "pso/item/armor/TItemProArmor.h"
 #include "pso/item/armor/TItemProUnit.h"
 #include "ArrayCount.h"
+#include "pso/item/ItemType.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/quest/BattleRules.h"
 
 void *TItemDrop::relocatable_load_buffer;
 void *TItemDrop::second_relocatable_load_buffer;
@@ -67,7 +71,7 @@ void TItemDrop::clear_item_if_player_picked_up(TItemData *item) {
 
 s32 TItemDrop::get_drop_table_mode_flags() {
     s32 f = 0;
-    if (get_game_play_mode() == 1) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         f |= 1;
     } else {
         f &= ~1;
@@ -99,7 +103,7 @@ s32 TItemDrop::calc_drop_offset(s32 section) {
     s32 offset;
 
     offset = section + (game_difficulty_selection * 10);
-    if (get_game_play_mode() == 1) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         offset += 80;
     } else if (get_episode() == EPISODE_2) {
         offset += 40;
@@ -117,14 +121,14 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
         it->init();
         return;
     }
-    if (get_game_play_mode() == 1) {
-        if (it->data1.data_u8[0] == 1) {
-            if (it->data1.data_u8[1] == 3) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
+        if (it->data1.data_u8[0] == ITEM_TYPE_ARMOR) {
+            if (it->data1.data_u8[1] == ARMOR_GROUP_UNIT) {
                 if (static_cast<u8>(it->data1.data_s8[2]) >= 0x33 && static_cast<u8>(it->data1.data_s8[2]) <= 0x38) {
                     it->init();
                 }
             }
-        } else if (it->data1.data_u8[0] == 4) {
+        } else if (it->data1.data_u8[0] == ITEM_TYPE_MESETA) {
             it->init();
         }
     }
@@ -132,30 +136,30 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
     if (lobby_rule_settings.get_rules_active() == default_rule_value_stub(p)) {
         return;
     }
-    if (it->data1.data_u8[0] == 0 || it->data1.data_u8[0] == 1) {
+    if (it->data1.data_u8[0] == ITEM_TYPE_WEAPON || it->data1.data_u8[0] == ITEM_TYPE_ARMOR) {
         switch (p->get_weapon_and_armor_mode()) {
-        case 2:
+        case WEAPON_AND_ARMOR_MODE_FORBID_ALL:
             it->init();
             return;
-        case 3:
+        case WEAPON_AND_ARMOR_MODE_FORBID_RARES:
             if (it->is_rare_item() == 1) {
                 it->init();
             }
             return;
         }
     }
-    if (it->data1.data_u8[0] == 2) {
-        if (p->get_mag_mode() == 1) {
+    if (it->data1.data_u8[0] == ITEM_TYPE_MAG) {
+        if (p->get_mag_mode() == MAG_MODE_FORBID) {
             it->init();
         }
-    } else if (it->data1.data_u8[0] == 3) {
-        if (p->get_tool_mode() == 2) {
+    } else if (it->data1.data_u8[0] == ITEM_TYPE_TOOL) {
+        if (p->get_tool_mode() == TOOL_MODE_FORBID_ALL) {
             it->init();
-        } else if (it->data1.data_u8[1] == 2) {
+        } else if (it->data1.data_u8[1] == TOOL_GROUP_TECHNIQUE_DISK) {
             switch (p->get_tech_disk_mode()) {
-            case 0:
+            case TECH_DISK_MODE_ALLOW:
                 return;
-            case 1:
+            case TECH_DISK_MODE_FORBID_ALL:
                 it->init();
                 break;
             default:
@@ -167,33 +171,33 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
                 }
                 break;
             }
-        } else if (it->data1.data_u8[1] == 9) {
+        } else if (it->data1.data_u8[1] == TOOL_GROUP_SCAPE_DOLL) {
             if (p->get_forbid_scape_dolls() == 1) {
                 it->init();
                 return;
             }
             return;
         }
-    } else if (it->data1.data_u8[0] == 4) {
-        if (p->get_meseta_mode() == 1) {
+    } else if (it->data1.data_u8[0] == ITEM_TYPE_MESETA) {
+        if (p->get_meseta_mode() == MESETA_MODE_FORBID_ALL) {
             it->init();
         }
     }
 }
 
 s32 TItemDrop::is_enabled() {
-    return (u8)(get_game_play_mode() != 1);
+    return (u8)(get_game_play_mode() != GAME_PLAY_MODE_CHALLENGE);
 }
 
 s32 TItemDrop::is_not_special() {
-    return (u8)(get_game_play_mode() != 1);
+    return (u8)(get_game_play_mode() != GAME_PLAY_MODE_CHALLENGE);
 }
 
 s32 TItemDrop::can_drop() {
     int enabled;
 
     enabled = 0;
-    if ((get_game_play_mode() != 1) && (get_drop_flag() == 0)) {
+    if ((get_game_play_mode() != GAME_PLAY_MODE_CHALLENGE) && (get_drop_flag() == 0)) {
         enabled = 1;
     }
     return (u8)enabled;
@@ -215,8 +219,8 @@ void TItemDrop::select_unit_drop(u8 stars, TItemData *item) {
         return;
     }
     item->init();
-    item->data1.data_u8[0] = 1;
-    item->data1.data_u8[1] = 3;
+    item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
+    item->data1.data_u8[1] = ARMOR_GROUP_UNIT;
     TItemDrop::init_drop_table();
     cnt = unit_star_bucket_counts[stars];
     if (cnt == 0) {
@@ -357,20 +361,21 @@ u32 TItemDrop::roll_channel_below(s32 count, u32 channel) {
     return (u32)item_drop_rng_below(rngs[16], count);
 }
 
-void TItemDrop::select_enemy_drop(s32 enemy_type, s32 area, TItemData *item) {
+void TItemDrop::select_enemy_drop(s32 rt_index, s32 area, TItemData *item) {
     s32 r;
     u8 kind;
     if (item == NULL) {
         return;
     }
     item->init();
-    if (enemy_type > 88) {
+    // The original lets RT_INDEX_COUNT itself through.
+    if (rt_index > RT_INDEX_COUNT) {
         return;
     }
-    if (roll_channel_below(100, 0) >= common_probability_table->enemy_drop_chance[enemy_type]) {
+    if (roll_channel_below(100, 0) >= common_probability_table->enemy_drop_chance[rt_index]) {
         return;
     }
-    if (drop_item(enemy_type, item) != 0) {
+    if (drop_item(rt_index, item) != 0) {
         return;
     }
     if (is_not_special() == 1) {
@@ -386,37 +391,38 @@ void TItemDrop::select_enemy_drop(s32 enemy_type, s32 area, TItemData *item) {
         kind = 4;
         break;
     case 2:
-        kind = common_probability_table->enemy_drop_kind[enemy_type];
+        kind = common_probability_table->enemy_drop_kind[rt_index];
         break;
     default:
         return;
     }
     switch (kind) {
     case 0:
-        item->data1.data_u8[0] = 0;
+        item->data1.data_u8[0] = ITEM_TYPE_WEAPON;
         break;
     case 1:
-        item->data1.data_u8[1] = item->data1.data_u8[0] = 1;
+        item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
+        item->data1.data_u8[1] = ARMOR_GROUP_FRAME;
         break;
     case 2:
-        item->data1.data_u8[0] = 1;
-        item->data1.data_u8[1] = 2;
+        item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
+        item->data1.data_u8[1] = ARMOR_GROUP_SHIELD;
         break;
     case 3:
-        item->data1.data_u8[0] = 1;
-        item->data1.data_u8[1] = 3;
+        item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
+        item->data1.data_u8[1] = ARMOR_GROUP_UNIT;
         break;
     case 4:
-        item->data1.data_u8[0] = 3;
+        item->data1.data_u8[0] = ITEM_TYPE_TOOL;
         break;
     case 5:
-        item->data1.data_u8[0] = 4;
-        item->data2.data_u32 = roll_meseta_range(common_probability_table->enemy_meseta, enemy_type, 0, 1);
+        item->data1.data_u8[0] = ITEM_TYPE_MESETA;
+        item->data2.data_u32 = roll_meseta_range(common_probability_table->enemy_meseta, rt_index, 0, 1);
         break;
     default:
         return;
     }
-    if (item->data1.data_u8[0] != 4) {
+    if (item->data1.data_u8[0] != ITEM_TYPE_MESETA) {
         generate_drop_item(area, item);
     }
 }
@@ -431,25 +437,25 @@ void TItemDrop::select_box_item(s32 area, TItemData *item) {
     }
     switch (select_weighted_byte(common_probability_table->box_kind_weights, area, 7, 10)) {
     case 0:
-        item->data1.data_u8[0] = 0;
+        item->data1.data_u8[0] = ITEM_TYPE_WEAPON;
         break;
     case 1:
-        item->data1.data_u8[0] = 1;
-        item->data1.data_u8[1] = 1;
+        item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
+        item->data1.data_u8[1] = ARMOR_GROUP_FRAME;
         break;
     case 2:
-        item->data1.data_u8[0] = 1;
-        item->data1.data_u8[1] = 2;
+        item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
+        item->data1.data_u8[1] = ARMOR_GROUP_SHIELD;
         break;
     case 3:
-        item->data1.data_u8[0] = 1;
-        item->data1.data_u8[1] = 3;
+        item->data1.data_u8[0] = ITEM_TYPE_ARMOR;
+        item->data1.data_u8[1] = ARMOR_GROUP_UNIT;
         break;
     case 4:
-        item->data1.data_u8[0] = 3;
+        item->data1.data_u8[0] = ITEM_TYPE_TOOL;
         break;
     case 5:
-        item->data1.data_u8[0] = 4;
+        item->data1.data_u8[0] = ITEM_TYPE_MESETA;
         break;
     default:
         return;
@@ -463,11 +469,11 @@ void TItemDrop::generate_drop_item(s32 area, TItemData *item) {
         return;
     }
     switch (item->data1.data_u8[0]) {
-    case 0:
+    case ITEM_TYPE_WEAPON:
         select_weapon_drop(area, item);
         break;
-    case 1:
-        if (item->data1.data_u8[1] == 3) {
+    case ITEM_TYPE_ARMOR:
+        if (item->data1.data_u8[1] == ARMOR_GROUP_UNIT) {
             f = item_drop_one + (f32)common_probability_table->unit_max_stars[area];
             select_unit_drop((u8)(s32)(f * roll_table_ratio(14)), item);
             if (item->data1.data_u8[2] == 0xFF) {
@@ -477,13 +483,13 @@ void TItemDrop::generate_drop_item(s32 area, TItemData *item) {
             calc_drop_rarity(area, item);
         }
         break;
-    case 3:
+    case ITEM_TYPE_TOOL:
         generate_tool_drop(area, item);
         break;
-    case 4:
+    case ITEM_TYPE_MESETA:
         item->data2.data_u32 = roll_meseta_range(common_probability_table->box_meseta, area, 0, 1);
         break;
-    case 2:
+    case ITEM_TYPE_MAG:
         apply_item_data(item);
         break;
     default:
@@ -511,9 +517,10 @@ s32 TItemDrop::select_rare_box_item(s32 area, TItemData *item) {
     return 0;
 }
 
-s32 TItemDrop::drop_item(s32 enemy_type, TItemData *item) {
-    if ((TItemDrop::can_drop() == 1) && (rare_item_table_file != NULL) && (enemy_type > 0) && (enemy_type < 88)) {
-        return try_generate_rare_item(&rare_item_table_file->enemy_items[enemy_type], item);
+s32 TItemDrop::drop_item(s32 rt_index, TItemData *item) {
+    if ((TItemDrop::can_drop() == 1) && (rare_item_table_file != NULL) && (rt_index > 0) &&
+        (rt_index < RT_INDEX_COUNT)) {
+        return try_generate_rare_item(&rare_item_table_file->enemy_items[rt_index], item);
     }
     return 0;
 }
@@ -534,13 +541,14 @@ void TItemDrop::calc_drop_rarity(s32 area, TItemData *item) {
 }
 
 void TItemDrop::init_rare_item_data(TItemData *item) {
-    if ((item->data1.data_u8[1] == 2) && ((item->data1.data_u8[4] >= 0x13U) || (item->data1.data_u8[2] >= 0x1EU))) {
+    if ((item->data1.data_u8[1] == TOOL_GROUP_TECHNIQUE_DISK) &&
+        ((item->data1.data_u8[4] >= TECHNIQUE_COUNT) || (item->data1.data_u8[2] >= 0x1EU))) {
         item->init();
     }
 }
 
 void TItemDrop::handle_type3(TItemData *item) {
-    if (item->data1.data_u8[0] == 3) {
+    if (item->data1.data_u8[0] == ITEM_TYPE_TOOL) {
         item->set_stack_count(1);
     }
 }
@@ -548,9 +556,9 @@ void TItemDrop::handle_type3(TItemData *item) {
 void TItemDrop::apply_item_data(TItemData *item) {
     MagStats mag;
 
-    if (item->data1.data_u8[0] == 2) {
+    if (item->data1.data_u8[0] == ITEM_TYPE_MAG) {
         mag.init();
-        item->data1.data_u8[1] = 0;
+        item->data1.data_u8[1] = MAG_ID_MAG;
         item->serialize_mag(&mag);
     }
 }
@@ -558,13 +566,13 @@ void TItemDrop::apply_item_data(TItemData *item) {
 void TItemDrop::roll_armor_bonuses(TItemData *item) {
     ArmorPmtEntry *def;
 
-    if (item->data1.data_u8[0] != 1) {
+    if (item->data1.data_u8[0] != ITEM_TYPE_ARMOR) {
         return;
     }
     switch (item->data1.data_u8[1]) {
-    case 1:
+    case ARMOR_GROUP_FRAME:
         set_drop_index(item);
-    case 2:
+    case ARMOR_GROUP_SHIELD:
         def = (ArmorPmtEntry *)lookup_item_pmt_record(item->data1.data_u8);
         if (def != NULL) {
             f32 r;
@@ -579,7 +587,7 @@ void TItemDrop::roll_armor_bonuses(TItemData *item) {
 
 void TItemDrop::roll_weapon_special(TItemData *item, s32 area) {
     u8 *stars;
-    if (item->data1.data_u8[0] == 0 && !item->is_rare_item()) {
+    if (item->data1.data_u8[0] == ITEM_TYPE_WEAPON && !item->is_rare_item()) {
         stars = common_probability_table->special_stars;
         if (stars[area] != 0 && roll_channel_below(100, 9) < common_probability_table->special_chance[area]) {
             item->data1.data_u8[4] = roll_weapon_special_for_stars((u8)(s32)((f32)stars[area] * roll_table_ratio(10)));
@@ -590,7 +598,7 @@ void TItemDrop::roll_weapon_special(TItemData *item, s32 area) {
 void TItemDrop::set_flag(TItemData *item) {
     u8 special;
 
-    if ((TItemDrop::is_enabled() == 1) && (item->data1.data_u8[0] == 0)) {
+    if ((TItemDrop::is_enabled() == 1) && (item->data1.data_u8[0] == ITEM_TYPE_WEAPON)) {
         if (item->is_rare_item()) {
             item->data1.data_u8[4] = (u8)(item->data1.data_u8[4] | item_unidentified_flag);
             return;
@@ -621,7 +629,7 @@ void TItemDrop::prune_weapon_attributes(TItemData *item) {
 
 void TItemDrop::roll_rare_weapon_attributes(TItemData *item, s32 area) {
     s32 i;
-    if (item->data1.data_u8[0] == 0) {
+    if (item->data1.data_u8[0] == ITEM_TYPE_WEAPON) {
         for (i = 0; i != 3; i++) {
             item->data1.data_u8_pair[3 + i][0] =
                 select_weighted_byte(common_probability_table->attribute_kind_weights, area, 6, 10);
@@ -640,7 +648,7 @@ void TItemDrop::build_weapon_type_weights(TItemData *item, s32 area) {
     s32 i;
     s32 row[1];
 
-    if (item->data1.data_u8[0] == 0) {
+    if (item->data1.data_u8[0] == ITEM_TYPE_WEAPON) {
         for (i = 0; i != 3; i++) {
             row[0] = common_probability_table->attribute_rows[i * 10 + area];
             if (row[0] != -1) {
@@ -661,7 +669,7 @@ void TItemDrop::build_weapon_type_weights(TItemData *item, s32 area) {
 }
 
 void TItemDrop::calc_drop_item(TItemData *item, s32 grind_column) {
-    if (item->data1.data_u8[0] == 0) {
+    if (item->data1.data_u8[0] == ITEM_TYPE_WEAPON) {
         item->data1.data_u8[3] =
             select_weighted_byte(common_probability_table->grind_weights, clamp_s32(grind_column, 0, 3), 9, 4);
     }
@@ -675,7 +683,7 @@ void TItemDrop::select_weapon_drop(s32 area, TItemData *item) {
     s8 off;
     u8 div;
     item->init();
-    item->data1.data_u8[0] = 0;
+    item->data1.data_u8[0] = ITEM_TYPE_WEAPON;
     w[0] = 0;
     memcpy(&w[1], common_probability_table->weapon_kind_weights, 12);
     for (i = 1; i < ARRAY_COUNT(w); i++) {
@@ -717,7 +725,7 @@ void TItemDrop::generate_tool_drop(s32 area, TItemData *item) {
         break;
     }
     find_tool_pmt_base_id(tool, item->data1.data_u8);
-    if (item->data1.data_u8[1] == 2) {
+    if (item->data1.data_u8[1] == TOOL_GROUP_TECHNIQUE_DISK) {
         item->data1.data_u8[4] =
             select_weighted_byte(common_probability_table->technique_weights, area, TECHNIQUE_COUNT, 10);
         item->data1.data_u8[2] =
@@ -745,18 +753,18 @@ s32 TItemDrop::try_generate_rare_item(ItemDropRareEntry *entry, TItemData *item)
                 item->data1.data_u8[1] = entry->type[1];
                 item->data1.data_u8[2] = entry->type[2];
                 switch ((s32)(item->data1.data_u8[0])) {
-                case 0:
+                case ITEM_TYPE_WEAPON:
                     attribute_area = roll_channel_below(10, 7);
                     roll_rare_weapon_attributes(item, attribute_area);
                     set_flag(item);
                     break;
-                case 1:
+                case ITEM_TYPE_ARMOR:
                     roll_armor_bonuses(item);
                     break;
-                case 2:
+                case ITEM_TYPE_MAG:
                     apply_item_data(item);
                     break;
-                case 3:
+                case ITEM_TYPE_TOOL:
                     init_rare_item_data(item);
                     handle_type3(item);
                     break;
@@ -896,7 +904,7 @@ TItemDrop *TItemDrop::create_drop(TObject *parent) {
     char_data = TAdSinglePlyChrSelectGC::get_char_index(0U);
     if (char_data != NULL) {
         section = char_data->m_disp_part2.section_id;
-        if (((s8)section >= 0) && ((s8)section < 10)) {
+        if (((s8)section >= 0) && ((s8)section < SECTION_ID_COUNT)) {
             return new TItemDrop(parent, (s8)section);
         }
     }

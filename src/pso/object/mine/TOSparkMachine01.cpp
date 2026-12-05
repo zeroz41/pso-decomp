@@ -41,7 +41,7 @@ TOSparkMachine01::TOSparkMachine01(ObjectSetData *set_data) : TObjBase(tl_05) {
     texlist = spark_machine01_static_resource->models[0].texlist;
     view_range = 500.0f;
     model_radius = 40.0f;
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     for (i = 0; i < ARRAY_COUNT(spark_timer); i++) {
         spark_timer[i] = 0.0f;
         spark_on[i] = 0;

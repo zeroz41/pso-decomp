@@ -239,13 +239,13 @@ TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *seque
     pad_48 = 0;
     mode = get_game_play_mode();
     switch (mode) {
-    case 1:
+    case GAME_PLAY_MODE_CHALLENGE:
         if (get_episode() == EPISODE_1) {
             entries = quest_list_challenge_stage_table;
         } else {
             entries = quest_list_challenge2_stage_table;
         }
-        text_group = 15;
+        text_group = SHOP_TEXT_GROUP_CHALLENGE_STAGES;
         count = calc_min_challenge_progress() + 1;
         episode = get_episode();
         limit = 5;
@@ -256,8 +256,8 @@ TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *seque
             count = limit;
         }
         break;
-    case 2:
-        text_group = 16;
+    case GAME_PLAY_MODE_BATTLE:
+        text_group = SHOP_TEXT_GROUP_BATTLE_STAGES;
         entries = quest_list_battle_stage_table;
         count = 8;
         break;

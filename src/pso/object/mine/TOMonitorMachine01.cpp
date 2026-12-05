@@ -34,7 +34,7 @@ TOMonitorMachine01::TOMonitorMachine01(ObjectSetData *set_data) : TObjMapObject(
     texlist = get_bml_texlist(monitor_machine01_bml_resource, 0);
     view_range = 500.0f;
     model_radius = 15.0f;
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     object_state = 0;
     slide = 0.0f;
     screen_scale = 0.0f;

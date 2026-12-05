@@ -51,7 +51,7 @@ struct TObjEneLappy : public TObjEnemy {
     s16 move_phase;    // update_moving: 0 chase, 1 close chase, 3 turn to flee_heading, 4 flee
     u8 pad_37c[0x2];
     s16 idle_timer;         // frames until the next idle cry (sound 0x3B20B) or wander
-    s16 down_timer;         // frames spent with object flag 0x800 set; at 900 the rappy gets up and flees (inferred)
+    s16 down_timer;         // frames spent with ACTOR_FLAG_DEAD set; at 900 the rappy gets up and flees (inferred)
     s16 last_attack_target; // targetId of the last attack
     s16 attack_streak;      // attacks in a row on last_attack_target; above 3 refresh_target picks another player
     u8 pad_386[0x2];

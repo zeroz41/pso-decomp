@@ -25,11 +25,11 @@ void render_matrix_chain(NJS_OBJECT *model) {
         if (model_node_callback != NULL) {
             model_node_callback(node);
         }
-        if ((node->model != NULL) && !(node->evalflags & 8)) {
-            GXLoadPosMtxImm(*current_matrix, 0);
+        if ((node->model != NULL) && !(node->evalflags & NJD_EVAL_HIDE)) {
+            GXLoadPosMtxImm(*current_matrix, GX_PNMTX0);
             PSMTXInverse(*current_matrix, inverse);
             PSMTXTranspose(inverse, normal_matrix);
-            GXLoadNrmMtxImm(normal_matrix, 0);
+            GXLoadNrmMtxImm(normal_matrix, GX_PNMTX0);
             model_draw_context->draw(node->model);
         }
         if (node->child != NULL) {
@@ -62,11 +62,11 @@ void render_model_tree(NJS_OBJECT *model) {
         if (model_node_callback != NULL) {
             model_node_callback(node);
         }
-        if ((node->model != NULL) && !(node->evalflags & 8)) {
-            GXLoadPosMtxImm(*current_matrix, 0);
+        if ((node->model != NULL) && !(node->evalflags & NJD_EVAL_HIDE)) {
+            GXLoadPosMtxImm(*current_matrix, GX_PNMTX0);
             PSMTXInverse(*current_matrix, inverse);
             PSMTXTranspose(inverse, normal_matrix);
-            GXLoadNrmMtxImm(normal_matrix, 0);
+            GXLoadNrmMtxImm(normal_matrix, GX_PNMTX0);
             model_draw_context->draw(node->model);
         }
         if (node->child != NULL) {

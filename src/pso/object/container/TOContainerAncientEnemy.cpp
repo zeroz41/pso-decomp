@@ -1,4 +1,5 @@
 #include "pso/system/memory.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/network/FloorEventCommand.h"
 #include "pso/object/container/ContainerBreakEffects.h"
@@ -145,7 +146,7 @@ static __declspec(section ".rodata") const char fe_obj_o_container_hahen02r_text
     "fe_obj_o_container_hahen02r.gvm";
 
 void G_FloorEvent_6x67::init() {
-    header.subcommand = 0x67;
+    header.subcommand = SUBCMD_6x67_FLOOR_EVENT;
     header.size = 4;
 }
 
@@ -241,7 +242,7 @@ void free_ancient_container_resources(void) {
 
 TOContainerAncientItem::TOContainerAncientItem(ObjectSetData *set_data) : TObjContainerBase(tl_05, set_data) {
     mode = 0;
-    actorFlags |= 0x60000000U;
+    actorFlags |= (u32)(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_ancient_enemy_collision_body_params, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -336,7 +337,8 @@ TOContainerAncientItemCommon::TOContainerAncientItemCommon(ObjectSetData *set_da
 TOContainerAncientItemCommon::~TOContainerAncientItemCommon() {}
 
 void *TOContainerAncientItemCommon::create(ObjectSetData *set_data) {
-    if (((s32)enable_v2_features == 1) && (get_game_play_mode() == 1) && (is_quest_active() == 1)) {
+    if (((s32)enable_v2_features == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) &&
+        (is_quest_active() == 1)) {
         return new TOContainerAncientItemCommon(set_data);
     }
     return new TOContainerAncientItemCommon(set_data);
@@ -397,7 +399,7 @@ void TOContainerAncientItemNone::apply_saved_state(QuestObjectEntry *state, s32 
 TOContainerAncientEnemy::TOContainerAncientEnemy(ObjectSetData *set_data) : TObjContainerBase(tl_05, set_data) {
     m_name = container_ancient_enemy_name;
     mode = 0;
-    actorFlags |= 0x60000000U;
+    actorFlags |= (u32)(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_ancient_enemy_collision_body_params, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -527,7 +529,8 @@ TOContainerAncientEnemyCommon::TOContainerAncientEnemyCommon(ObjectSetData *set_
 TOContainerAncientEnemyCommon::~TOContainerAncientEnemyCommon() {}
 
 void *TOContainerAncientEnemyCommon::create(ObjectSetData *set_data) {
-    if (((s32)enable_v2_features == 1) && (get_game_play_mode() == 1) && (is_quest_active() == 1)) {
+    if (((s32)enable_v2_features == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) &&
+        (is_quest_active() == 1)) {
         return new TOContainerAncientEnemyCommon(set_data);
     }
     return new TOContainerAncientEnemyCommon(set_data);

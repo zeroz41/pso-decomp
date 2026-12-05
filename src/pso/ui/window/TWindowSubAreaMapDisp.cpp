@@ -62,7 +62,7 @@ TWindowSubAreaMapDisp::TWindowSubAreaMapDisp()
     u8 *str;
 
     this->m_name = TWindowSubAreaMapDisp::class_name;
-    if (get_game_play_mode() == 1) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         text_builder_reset();
         text_builder_append((const char *)(get_message_text(103)));
         append_text_space();

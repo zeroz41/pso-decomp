@@ -17,6 +17,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TTecSifta::class_name = "TTecSifta";
 
@@ -99,7 +100,7 @@ TTecSifta::~TTecSifta() {}
 void TTecSifta::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
     if (!player->is_script_controlled()) {
-        hit.kind = 9;
+        hit.kind = ATTACK_KIND_SHIFTA;
         hit.power = params.power;
         if (!is_split_screen()) {
             TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 9);

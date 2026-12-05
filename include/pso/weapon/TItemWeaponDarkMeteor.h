@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-// The Dark Meteor (weapon group 0x9E): five shots from its barrels, or in mode 2 a TItemEffOrgaFlowShot
+// The Dark Meteor (WEAPON_GROUP_DARK_METEOR): five shots from its barrels, or in mode 2 a TItemEffOrgaFlowShot
 // volley when its special is ready.
 class TItemWeaponDarkMeteor : public TItemWeapon {
 public:

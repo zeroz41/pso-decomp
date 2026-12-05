@@ -14,7 +14,7 @@
 #include "pso/system/FileExtension.h"
 
 void build_6x75_update_quest_flag_dc(G_UpdateQuestFlag_V3_BB_6x75 *packet) {
-    packet->__base_G_UpdateQuestFlag_DC_PC_6x75.header.subcommand = 0x75;
+    packet->__base_G_UpdateQuestFlag_DC_PC_6x75.header.subcommand = SUBCMD_6x75_UPDATE_QUEST_FLAG;
     packet->__base_G_UpdateQuestFlag_DC_PC_6x75.header.size = 3;
 }
 

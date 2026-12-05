@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/object/base/ActorCollision.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -58,6 +59,9 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 extern "C" {
 extern TObjMotionAction recon_animation_entries[6];
@@ -162,7 +166,7 @@ void TObjEneRecon::init_state() {
     reset_hp(recon_base_params, recon_attack_params, recon_resistance_params);
     add_machine_attribute();
     movementParameters = &recon_ai_parameters;
-    initialize_enemy_state(68);
+    initialize_enemy_state(RT_INDEX_RECON);
     wall_reach = 5.0f;
     enemy_init_acquire_period(10);
     enemy_init_validate_period(10);
@@ -207,7 +211,7 @@ void TObjEneRecon::init_state() {
     pad_3E8[7] = 0.0f;
     pad_3E8[8] = 0.0f;
     this->mode = 0;
-    this->dispatch_action(this->mode, 4);
+    this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
 }
 
 #pragma pop
@@ -242,7 +246,7 @@ void TObjEneRecon::run_task() {
     if (m != 8 && m != 7 && owner->is_anim_6() == 1) {
         hit_flags = (s32)(hit_flags | 4);
         set_hp_clamped(0);
-        set_actor_flags(0xA00U);
+        set_actor_flags((u32)(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD));
         sync_enemy_state(0);
     }
     if (update_status_effects() != 4) {
@@ -549,7 +553,7 @@ void TObjEneRecon::state_launch(s32 reason) {
     f32 speed_sq;
     f32 dy;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->set_intangible();
         recon_flags &= ~1;
@@ -559,14 +563,14 @@ void TObjEneRecon::state_launch(s32 reason) {
         this->rotation.y = RADIANS_TO_ANGLE * atan2_float(spawn_direction.x, spawn_direction.z);
         enemy_clear_target();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (state_step == 2) {
             transition_enemy_state(1);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         dx = spawn_direction.x;
         dz = spawn_direction.z;
@@ -634,20 +638,20 @@ void TObjEneRecon::state_launch(s32 reason) {
 
 void TObjEneRecon::state_search(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         recon_flags &= ~1;
         recon_flags |= 2;
         actorFlags |= 0x01000000;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (acquire_counter >= 150) {
             transition_enemy_state(5);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (validate_target() != 0 || acquire_target(200.0f) != 0) {
             transition_enemy_state(4);
@@ -668,7 +672,7 @@ void TObjEneRecon::state_attack(s32 reason) {
     TObjPlayer *p;
     f32 d;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         recon_flags &= ~1;
@@ -679,7 +683,7 @@ void TObjEneRecon::state_attack(s32 reason) {
         hit_window = 0;
         attacking = 1;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (destination_distance > 450.0f) {
             transition_enemy_state(1);
             break;
@@ -698,7 +702,7 @@ void TObjEneRecon::state_attack(s32 reason) {
             break;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (validate_target() == 0) {
             enemy_clear_target();
@@ -747,7 +751,7 @@ void TObjEneRecon::state_attack(s32 reason) {
                         d = horizontal_distance_squared(&p->body_center, &root_node_position);
                         if (d <= attack_params->get_damage_radius() * attack_params->get_damage_radius()) {
                             DirectAttackPayload attack;
-                            attack.kind = 0;
+                            attack.kind = ATTACK_KIND_PHYSICAL;
                             attack.power = (f32)attack_params->get_atp_min();
                             p->receive_direct_attack(this, attack, NULL, -1, -1);
                             p->apply_knockback_from_attacker(this, 7.0f);
@@ -764,7 +768,7 @@ void TObjEneRecon::state_attack(s32 reason) {
         check_collisions();
         spawn_trap_a();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         attacking = 0;
         break;
     }
@@ -772,7 +776,7 @@ void TObjEneRecon::state_attack(s32 reason) {
 
 void TObjEneRecon::state_bomb_attack(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         recon_flags &= ~1;
@@ -782,7 +786,7 @@ void TObjEneRecon::state_bomb_attack(s32 reason) {
         state_timer = 0;
         state_step = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (destination_distance > 450.0f) {
             transition_enemy_state(1);
             break;
@@ -800,7 +804,7 @@ void TObjEneRecon::state_bomb_attack(s32 reason) {
             break;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (validate_target() == 0) {
             enemy_clear_target();
@@ -829,7 +833,7 @@ void TObjEneRecon::state_bomb_attack(s32 reason) {
             break;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         attacking = 0;
         break;
     }
@@ -841,7 +845,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
     f32 k;
     TObjChara *t;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         recon_flags &= ~1;
@@ -856,7 +860,7 @@ void TObjEneRecon::state_orbit(s32 reason) {
             bob_phase = 0;
         }
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (current_target == NULL) {
             transition_enemy_state(5);
         } else if (orbit_since_strike > ANGLE_DEGREES(180) || orbit_since_strike < -ANGLE_DEGREES(180)) {
@@ -867,9 +871,9 @@ void TObjEneRecon::state_orbit(s32 reason) {
         break;
     case 1:
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (validate_target() != 0 || acquire_target(200.0f) != 0) {
             switch (state_step) {
@@ -928,7 +932,7 @@ void TObjEneRecon::state_fade_out(s32 reason) {
     TObjEneRecobox *box;
 
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         recon_flags &= ~1;
@@ -937,7 +941,7 @@ void TObjEneRecon::state_fade_out(s32 reason) {
         fade.reset_color();
         create_timed_particle_emitter(&position, 121, 0, 15);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         box = (TObjEneRecobox *)find_entity_by_id(owner_id);
         if (box == NULL) {
             queue_destruction();
@@ -952,9 +956,9 @@ void TObjEneRecon::state_fade_out(s32 reason) {
             box->remove_tracked_target(this);
             queue_destruction();
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_velocity();
         update_body_colliders();
@@ -973,7 +977,7 @@ void TObjEneRecon::state_damage(s32 reason) {
     s32 n;
     f32 v;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 4;
         clear_intangible();
         recon_flags &= ~1;
@@ -983,7 +987,7 @@ void TObjEneRecon::state_damage(s32 reason) {
         play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003E425), &position, 0, 0);
         state_step = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (motion_flags & MOTION_HELD) {
             if (is_confused()) {
                 acquire_target(200.0f);
@@ -996,7 +1000,7 @@ void TObjEneRecon::state_damage(s32 reason) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         state_step++;
         velocity.x = TObjChara::velocity.x;
@@ -1008,7 +1012,7 @@ void TObjEneRecon::state_damage(s32 reason) {
         TObjChara::velocity.z *= 0.5f;
         check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         clear_attack_receipts();
         break;
     }
@@ -1018,7 +1022,7 @@ void TObjEneRecon::state_damage(s32 reason) {
 
 void TObjEneRecon::state_death(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 5;
         clear_intangible();
         recon_flags &= ~3;
@@ -1033,14 +1037,14 @@ void TObjEneRecon::state_death(s32 reason) {
         move_speed = normalize_vector_xz(&velocity);
         play_sound_effect(TObjEneRecobox::remap_area_sound_id(0x4003A80C), &position, 0, 0);
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (state_step == 3) {
             transition_enemy_state(8);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_step) {
         case 0:
@@ -1088,17 +1092,17 @@ void TObjEneRecon::state_death(s32 reason) {
 void TObjEneRecon::handle_message(s32 message) {
     TObjEneRecobox *box;
     switch (message) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         recon_flags |= 1;
         recon_flags &= ~2;
         if ((box = (TObjEneRecobox *)find_entity_by_id(owner_id)) != NULL) {
             box->remove_child_entity(this);
         }
         break;
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         queue_destruction();
         break;
     }

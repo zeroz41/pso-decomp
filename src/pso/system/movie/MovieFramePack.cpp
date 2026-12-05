@@ -24,7 +24,7 @@ s32 movie_pending_frame_height;
 void flush_framebuffer(MovieState *movie, MwsfdPly *ply, MovieFrameInfo *frame) {
     mwPlyFxSetOutBufSize_hook(ply, 640, 480);
     mwPlyFxCnvFrmARGB8888_hook(ply, frame, get_capture_texture_pixels());
-    DCFlushRangeNoSync(get_capture_texture_pixels(), GXGetTexBufferSize(640, 480, 6, 0, 0));
+    DCFlushRangeNoSync(get_capture_texture_pixels(), GXGetTexBufferSize(640, 480, GX_TF_RGBA8, GX_FALSE, 0));
 }
 
 void calc_frame_buffer_size(void *fb_a, void *fb_b) {
@@ -69,7 +69,7 @@ void flip_frame_buffer() {
 }
 
 void flush_cache() {
-    if (VIGetNextField() == 0U) {
+    if (VIGetNextField() == VI_FIELD_BELOW) {
         DCStoreRangeNoSync(movie_current_frame_buffer, movie_frame_buffer_bytes);
         VIFlush();
         movie_flip_counter += 1;

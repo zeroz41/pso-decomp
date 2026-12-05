@@ -4,6 +4,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/render/psoLoadTexture.h"
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 
@@ -14,10 +15,10 @@ s32 get_theme_lobby_type() {
     s32 theme = TLobby::get_filtered_event_theme();
     switch (theme) {
     case 12:
-        theme = 0;
+        theme = LOBBY_EVENT_NONE;
         break;
     case 13:
-        theme = 8;
+        theme = LOBBY_EVENT_SAKURA;
         break;
     }
     return theme;
@@ -54,9 +55,9 @@ void TLobbyEventTheme::run_task() {
     change_flags &= ~(CHANGED | STARTED | ENDED);
     if (theme != current) {
         change_flags |= CHANGED;
-        if (theme == 0) {
+        if (theme == LOBBY_EVENT_NONE) {
             change_flags |= STARTED;
-        } else if (current == 0) {
+        } else if (current == LOBBY_EVENT_NONE) {
             change_flags |= ENDED;
         }
         theme = current;
@@ -88,20 +89,20 @@ s32 is_lobby_event_active(void) {
 
 s32 TLobby::get_filtered_event_theme() {
     switch (event_theme_id) {
-    case 1:
-    case 3:
-    case 4:
-    case 5:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
+    case LOBBY_EVENT_CHRISTMAS:
+    case LOBBY_EVENT_VALENTINE:
+    case LOBBY_EVENT_EASTER:
+    case LOBBY_EVENT_HALLOWEEN:
+    case LOBBY_EVENT_NEW_YEAR:
+    case LOBBY_EVENT_SAKURA:
+    case LOBBY_EVENT_WHITE_DAY:
+    case LOBBY_EVENT_WEDDING:
+    case LOBBY_EVENT_MOMIJI:
     case 12:
     case 13:
         return event_theme_id;
     }
-    return 0;
+    return LOBBY_EVENT_NONE;
 }
 
 void TLobbyEventTheme::update_theme(s32 theme) {}

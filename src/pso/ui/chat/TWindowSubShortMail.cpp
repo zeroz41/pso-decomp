@@ -1,5 +1,6 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/GuildCardEntry.h"
+#include "pso/system/TextGroup.h"
 
 #include "types.h"
 #include "pso/ui/window/WindowLayout.h"
@@ -495,8 +496,8 @@ s32 TWindowSubShortMail::refresh_mail_list(TWindowMenuIconLine *mail_list) {
 TWindowMenu *TWindowSubShortMail::create_menu(void) {
     TWindowMenu *list;
 
-    list =
-        create_titled_window_menu_default(get_window_layout_position(154), 3, TWindowSubStatusDisp::get_message_10(29));
+    list = create_titled_window_menu_default(get_window_layout_position(154), 3,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(87)), 6, 3);
     } else {
@@ -549,8 +550,8 @@ TKeyBoardControl *TWindowSubShortMail::create_keyboard() {
 TWindowMessageYesNo *TWindowSubShortMail::open_confirm_prompt(TObject *parent, int client_id) {
     TWindowMessageYesNo *dialog;
     dialog = TWindowMessageYesNo::create(parent, client_id, 0, 0);
-    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(32)), (TWindowSubStatusDisp::get_message_10(63)),
-                       get_window_layout_position(158), 205.0f);
+    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
+                       (TWindowSubStatusDisp::get_message_10(63)), get_window_layout_position(158), 205.0f);
     dialog->set_menu_selected_index(0);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
@@ -605,8 +606,8 @@ TWindowMessageYesNo *TWindowSubShortMail::open_confirm_dialog() {
     TWindowMessageYesNo *dialog;
 
     dialog = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(32)), (TWindowSubStatusDisp::get_message_10(62)),
-                       get_window_layout_position(159), 206.0f);
+    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
+                       (TWindowSubStatusDisp::get_message_10(62)), get_window_layout_position(159), 206.0f);
     dialog->set_menu_selected_index(0);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
@@ -616,8 +617,8 @@ TWindowMessageYesNo *TWindowSubShortMail::open_delete_confirm_dialog() {
     TWindowMessageYesNo *dialog;
 
     dialog = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(32)), (TWindowSubStatusDisp::get_message_10(260)),
-                       get_window_layout_position(163), 206.0f);
+    open_yes_no_prompt(dialog, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
+                       (TWindowSubStatusDisp::get_message_10(260)), get_window_layout_position(163), 206.0f);
     dialog->set_menu_selected_index(0);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;

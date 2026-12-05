@@ -1,4 +1,4 @@
-// The player 0 orbit camera (mode 7), and TCameraController::set_target_pos.
+// The player 0 orbit camera (CAMERA_MODE_ORBIT), and TCameraController::set_target_pos.
 #include "types.h"
 #include "pso/camera/TCameraOrbit.h"
 #include <ginja/AngleLookup.h>
@@ -74,14 +74,14 @@ void TCameraOrbit::update_orbit_camera() {
     s16 stick_x = pad->stick_x;
     s16 stick_y = pad->stick_y;
     f32 radius;
-    if (buttons & 0x400) {
-        if (buttons & 0x20000) {
+    if (buttons & BUTTON_X) {
+        if (buttons & BUTTON_L) {
             new_distance += 2.0f;
             if (new_distance > 1000.0f) {
                 new_distance = 1000.0f;
             }
             distance = new_distance;
-        } else if (buttons & 0x10000) {
+        } else if (buttons & BUTTON_R) {
             new_distance = new_distance - 2.0f;
             if (new_distance < 15.0f) {
                 new_distance = 15.0f;

@@ -66,12 +66,12 @@ void TWindowSubSymbolChatFaceType::run_task() {
     if (!window_sub_symbol_chat_face_type->is_open()) {
         window_sub_symbol_chat_face_type->handle_input();
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, 4) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, BUTTON_A) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
             window_sub_symbol_chat_face_type->confirm_selection();
         }
-        if (test_pressed_buttons_packed(context, 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             window_sub_symbol_chat_face_type->close_when_chat_closed();
         }
     }
@@ -181,23 +181,24 @@ void draw_selection_corners(WindowDrawContext *ctx, f32 *pos, f32 size, f32 amp)
 void TWindowSubSymbolChatFaceType::handle_input() {
     ControllerInputContext *input;
     input = &controller_input_state.controllers[0];
-    if (test_buttons_press_or_repeat(input, 0xF0, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
+    if (test_buttons_press_or_repeat(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard,
+                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, 0U, 0, 0);
-        if (test_buttons_press_or_repeat(input, 0x10, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+        if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->cursor_row = (this->cursor_row - 1);
         }
-        if (test_buttons_press_or_repeat(input, 0x20, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+        if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->cursor_row = (this->cursor_row + 1);
         }
-        if (test_buttons_press_or_repeat(input, 0x80, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
+        if (test_buttons_press_or_repeat(input, BUTTON_RIGHT, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             this->cursor_col = (this->cursor_col + 1);
         }
-        if (test_buttons_press_or_repeat(input, 0x40, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
+        if (test_buttons_press_or_repeat(input, BUTTON_LEFT, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
             this->cursor_col = (this->cursor_col - 1);
         }
         if ((s8)this->cursor_col < 0) {

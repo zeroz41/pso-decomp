@@ -22,6 +22,8 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/map/FloorMapSelection.h"
+#include "pso/system/TextGroup.h"
+#include "pso/system/ControllerInputState.h"
 
 __declspec(section ".rodata") extern const char TAdStorySelectGC_class_name_string[] = "TAdStorySelectGC";
 const char *TAdStorySelectGC::class_name = TAdStorySelectGC_class_name_string;
@@ -66,8 +68,8 @@ TAdStorySelectGC::TAdStorySelectGC(TObject *parent) : TObject(parent) {
         }
     }
     guide = new TAdGuideTxtGC(this);
-    guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(20, 0)));
-    guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(20, 1)));
+    guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_STORY_SELECT, 0)));
+    guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_STORY_SELECT, 1)));
     create_draw_line_ctrl(this, 10, 0.0f);
 }
 
@@ -76,7 +78,8 @@ TAdStorySelectGC::~TAdStorySelectGC() {}
 void TAdStorySelectGC::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     if (story_select_cursor != cursor->selection_index()) {
-        guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(20, cursor->selection_index() + 1)));
+        guide->set_line(1, reinterpret_cast<const char *>(
+                               get_localized_text_entry(TEXT_GROUP_STORY_SELECT, cursor->selection_index() + 1)));
     }
     story_select_cursor = cursor->selection_index();
     switch (cursor->confirmation_result()) {
@@ -94,8 +97,8 @@ void TAdStorySelectGC::run_task() {
         break;
     case 0:
     default:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             TAdMultiChgGameModeGC::open_single_ply_chr_select_scene();
         }

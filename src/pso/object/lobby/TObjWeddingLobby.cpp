@@ -5,6 +5,7 @@
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -28,7 +29,7 @@ NJS_TEXLIST *TObjWeddingLobby::lobby_texlist;
 TObjWeddingLobby::TObjWeddingLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
     m_name = obj_wedding_lobby_class_name;
     apply_object_set_data(set_data);
-    if (TLobby::get_filtered_event_theme() == 10) {
+    if (TLobby::get_filtered_event_theme() == LOBBY_EVENT_WEDDING) {
         fade_state = 3;
     } else {
         fade_state = 0;
@@ -62,7 +63,7 @@ void TObjWeddingLobby::run_task() {
     }
     switch (fade_state) {
     case 0:
-        if (TLobby::get_filtered_event_theme() == 10) {
+        if (TLobby::get_filtered_event_theme() == LOBBY_EVENT_WEDDING) {
             fade_state = 2;
         }
         break;
@@ -82,7 +83,7 @@ void TObjWeddingLobby::run_task() {
         break;
     case 3:
     default:
-        if (TLobby::get_filtered_event_theme() != 10) {
+        if (TLobby::get_filtered_event_theme() != LOBBY_EVENT_WEDDING) {
             fade_state = 1;
         }
         break;

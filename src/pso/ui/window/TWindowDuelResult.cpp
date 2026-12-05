@@ -21,6 +21,7 @@
 #include "pso/ui/window/TWindowLayoutNumber.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 const char *TWindowDuelResult::class_name = "TWindowDuelResult";
 
@@ -142,9 +143,9 @@ void TWindowDuelResult::build_ranking_page() {
     WindowTextEntry *d;
     init_window_layout_entries(&entry_list, &TWindowDuelResult::layout_entries, client_index);
     a = (WindowTextEntry *)get_array_entry(0);
-    set_default_status(a, get_localized_text_entry(16, 0));
+    set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 0));
     b = (WindowTextEntry *)get_array_entry(18);
-    set_default_status(b, get_localized_text_entry(16, 5));
+    set_default_status(b, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 5));
     none = 1;
     e = get_battle_rankings();
     for (i = 0; i < 4; i++, e++) {
@@ -167,20 +168,20 @@ void TWindowDuelResult::build_ranking_page() {
             d->flags |= 2;
         } else {
             if (none) {
-                set_default_status(a, get_localized_text_entry(16, 10));
+                set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 10));
             } else if (lobby_rule_settings.get_is_teams() == 1) {
                 if (e->place == 0) {
-                    set_default_status(a, get_localized_text_entry(16, 11));
+                    set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 11));
                 } else {
-                    set_default_status(a, get_localized_text_entry(16, 12));
+                    set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 12));
                 }
             } else {
-                set_default_status(a, get_localized_text_entry(16, e->place + 6));
+                set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, e->place + 6));
             }
             set_text_entry_string(c, player->appearance.name, 0x20);
             text_builder_reset();
             text_builder_append_int(e->score);
-            text_builder_append(get_localized_text_entry(16, 13));
+            text_builder_append(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 13));
             set_text_entry_string(d, get_shared_text_buffer(), 0x20);
             measure_message_text_width_default(d);
             d->x = 372.0f - d->width;
@@ -199,9 +200,9 @@ void TWindowDuelResult::build_stats_page() {
     WindowTextEntry *c;
     init_window_layout_entries(&entry_list, &duel_result_window_layout_table, client_index);
     a = (WindowTextEntry *)get_array_entry(0);
-    set_default_status(a, get_localized_text_entry(16, 0));
+    set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 0));
     c = (WindowTextEntry *)get_array_entry(15);
-    set_default_status(c, get_localized_text_entry(16, 5));
+    set_default_status(c, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 5));
     pl = get_player_by_client_id(client_index);
     if (pl != 0) {
         set_text_entry_string((WindowTextEntry *)(get_array_entry(1)), pl->appearance.name, 0x20);
@@ -212,7 +213,7 @@ void TWindowDuelResult::build_stats_page() {
         for (i = 0; i < ARRAY_COUNT(vals); i++) {
             a = (WindowTextEntry *)get_array_entry(i * 3 + 2);
             b = static_cast<TWindowLayoutNumber *>(get_array_entry(i * 3 + 4));
-            set_default_status(a, get_localized_text_entry(16, i + 1));
+            set_default_status(a, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, i + 1));
             b->value = vals[i];
         }
     }

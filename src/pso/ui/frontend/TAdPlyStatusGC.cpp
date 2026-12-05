@@ -27,6 +27,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/ui/window/TWindowCallBack.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -80,7 +81,7 @@ TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(pare
     buttons[0].from.y = 421.0f;
     buttons[0].to.x = 432.0f;
     buttons[0].to.y = 421.0f;
-    buttons[0].label = get_localized_text_entry(38, 4);
+    buttons[0].label = get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, 4);
     buttons[0].alpha = 0;
     buttons[0].alpha_step = 8;
     buttons[0].duration = 30;
@@ -89,7 +90,7 @@ TAdPlyStatusGC::TAdPlyStatusGC(TObject *parent, s32 offset_index) : TObject(pare
     buttons[1].from.y = 421.0f;
     buttons[1].to.x = 432.0f;
     buttons[1].to.y = 421.0f;
-    buttons[1].label = get_localized_text_entry(38, 5);
+    buttons[1].label = get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, 5);
     buttons[1].alpha = 0;
     buttons[1].alpha_step = 8;
     buttons[1].duration = 30;
@@ -149,7 +150,7 @@ void TAdPlyStatusGC::update_shown() {
             guide_button->setup_button(&buttons[0]);
         }
         port = get_status();
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x400)) {
+        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
             state = 2;
         }
     }
@@ -170,7 +171,7 @@ void TAdPlyStatusGC::update_hidden() {
             guide_button->setup_button(&buttons[1]);
         }
         port = get_status();
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x400)) {
+        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X)) {
             state = 1;
         }
     }
@@ -251,12 +252,12 @@ void TAdPlyStatusGC::format_status_strings(char (*text)[16]) {
         }
         flags = card.v2_flags;
         if (flags & 2) {
-            sprintf(text[0], ":%s", get_localized_text_entry(38, 0));
+            sprintf(text[0], ":%s", get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, 0));
         } else {
             sprintf(text[0], ":%s", get_class_name_text(card.char_class));
         }
         if (flags & 1) {
-            sprintf(text[1], ":%s", get_localized_text_entry(38, 0));
+            sprintf(text[1], ":%s", get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, 0));
         } else {
             sprintf(text[1], ":%s", get_section_id_name(card.section_id));
         }
@@ -292,9 +293,9 @@ void TAdPlyStatusGC::draw_status_window(void *window, void *context) {
         labels[i].x = ply_status_window_points_first[i].x + ply_status_window_offset_table[window_offset_index].x;
         labels[i].y = ply_status_window_points_first[i].y + ply_status_window_offset_table[window_offset_index].y;
     }
-    draw_window_text(&labels[0].x, get_localized_text_entry(38, 1), -1, 0, 100000.0f);
-    draw_window_text(&labels[1].x, get_localized_text_entry(38, 2), -1, 0, 100000.0f);
-    draw_window_text(&labels[2].x, get_localized_text_entry(38, 3), -1, 0, 100000.0f);
+    draw_window_text(&labels[0].x, get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, 1), -1, 0, 100000.0f);
+    draw_window_text(&labels[1].x, get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, 2), -1, 0, 100000.0f);
+    draw_window_text(&labels[2].x, get_localized_text_entry(TEXT_GROUP_PLAYER_STATUS, 3), -1, 0, 100000.0f);
     for (i = 0; i < ARRAY_COUNT(ply_status_window_points_second); i++) {
         values[i].x = ply_status_window_points_second[i].x + ply_status_window_offset_table[window_offset_index].x;
         values[i].y = ply_status_window_points_second[i].y + ply_status_window_offset_table[window_offset_index].y;

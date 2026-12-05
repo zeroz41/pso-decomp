@@ -62,6 +62,9 @@
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
@@ -112,9 +115,9 @@ Vec boss4_type1_start_position = { 0.0f, 0.0f, -120.0f };
 // Stand angle of each slot, then the weighted attack picks of choose_next_attack.
 s32 boss4_type1_slot_angles[4] = { 0, ANGLE_DEGREES(270), ANGLE_DEGREES(180), ANGLE_DEGREES(90) };
 f32 boss4_type1_low_hp_attack_weights[3] = { 0.25f, 0.25f, 0.5f };
-s32 boss4_type1_low_hp_attacks[3] = { 8, 9, 10 };
+s32 boss4_type1_low_hp_attacks[3] = { BOSS4_TYPE1_STATE_BEAM_L, BOSS4_TYPE1_STATE_BEAM_R, BOSS4_TYPE1_STATE_TENCHU };
 f32 boss4_type1_attack_weights[2] = { 0.5f, 0.5f };
-s32 boss4_type1_attacks[2] = { 8, 9 };
+s32 boss4_type1_attacks[2] = { BOSS4_TYPE1_STATE_BEAM_L, BOSS4_TYPE1_STATE_BEAM_R };
 Vec boss4_type1_vec_table[4] = {
     { 50.0f, 10.0f, 0.0f },
     { -50.0f, 10.0f, 0.0f },
@@ -288,7 +291,7 @@ void apply_tenchu_hits(TObject *source) {
         }
         if (hit != 0) {
             DirectAttackPayload h;
-            h.kind = 0;
+            h.kind = ATTACK_KIND_PHYSICAL;
             h.power = power;
             player->receive_direct_attack((TObjBase *)source, h, 0, -1, -1);
         }
@@ -323,7 +326,7 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     bind_enemy_combat_stats(register_boss(54), dispatch_shared_handler_b(54), register_object(54));
     referenceHp = hp;
     register_by_id();
-    set_param(47);
+    set_param(RT_INDEX_DARK_FALZ);
     anim_speed = 0.4f;
     for (i = 0; i < ARRAY_COUNT(node_captures); i++) {
         node_captures[i] = ModelNodePositionCapture::create(boss4_type1_node_capture_entries, node_positions[i]);
@@ -357,7 +360,7 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     half_hp = hp / 2;
     hit_flash = 0.0f;
     hp_ratio = 1.0f;
-    set_state(0);
+    set_state(BOSS4_TYPE1_STATE_APPEAR);
 }
 
 TBoss4Type1::~TBoss4Type1() {
@@ -381,15 +384,15 @@ TBoss4Type1::~TBoss4Type1() {
 }
 
 void TBoss4Type1::run_hit_reaction() {
-    actorFlags &= ~0x200;
+    actorFlags &= ~ACTOR_FLAG_HIT;
     hit = 1;
     hit_flash = 1.0f;
     play_sound_effect(0x4003A822, &position, 0, 1);
 }
 
 void TBoss4Type1::run_death_reaction() {
-    if (state != 3 && state != 4) {
-        set_state(3);
+    if (state != BOSS4_TYPE1_STATE_DEAD && state != BOSS4_TYPE1_STATE_WAITKILL) {
+        set_state(BOSS4_TYPE1_STATE_DEAD);
     }
 }
 
@@ -649,7 +652,7 @@ void TBoss4Type1::push_players_out_of_colliders() {
                 pl->set_position_from(&pos);
                 pl->save_previous_position();
                 pl->set_indexed_flags(0, 0x900000);
-                pl->actorFlags &= ~0x20;
+                pl->actorFlags &= ~ACTOR_STATUS_FREEZE;
             }
         }
     }
@@ -849,14 +852,14 @@ void TBoss4Type1::choose_next_attack() {
             r = TBoss4Type2::pick_weighted_random(2, boss4_type1_attack_weights, boss4_type1_attacks);
         }
         switch (r) {
-        case 8:
-        case 9:
+        case BOSS4_TYPE1_STATE_BEAM_L:
+        case BOSS4_TYPE1_STATE_BEAM_R:
             pick_target_position(&target);
             set_map_position(&target);
             send_state_to_target(r);
             break;
         default:
-            send_state_to_target(10);
+            send_state_to_target(BOSS4_TYPE1_STATE_TENCHU);
             break;
         }
     } else {
@@ -866,23 +869,23 @@ void TBoss4Type1::choose_next_attack() {
 
 void TBoss4Type1::check_state_transition() {
     if (owner->get_live_minion_count() <= (s32)(12 - uro_limit)) {
-        send_state_to_target(5);
+        send_state_to_target(BOSS4_TYPE1_STATE_HAKILOOP);
         return;
     }
-    send_state_to_target(6);
+    send_state_to_target(BOSS4_TYPE1_STATE_PAKULOOP);
 }
 
 void TBoss4Type1::send_move_stnd_pos() {
     s32 next_slot;
     s32 next_turn;
     calc_scale_slot_indices(&next_slot, &next_turn);
-    send_darkfalz_code(2, next_slot, next_turn);
+    send_darkfalz_code(BOSS4_TYPE1_STATE_MOVESTNDPOS, next_slot, next_turn);
 }
 
 void TBoss4Type1::update_effect_positions() {
     Vec v;
     s32 i;
-    if (state == 4) {
+    if (state == BOSS4_TYPE1_STATE_WAITKILL) {
         return;
     }
     for (i = 0; i < ARRAY_COUNT(boss4_type1_vec_table); i++) {
@@ -978,13 +981,13 @@ void TBoss4Type1::update_appear() {
     Vec b = { 0.0f, 0.0f, -175.0f };
     set_pos_from_scaled_offset(&a, &b);
     if (--state_timer < 0) {
-        set_state(1);
+        set_state(BOSS4_TYPE1_STATE_WAITNEXT);
     }
 }
 
 void TBoss4Type1::update_flag800_state() {
-    if (actorFlags & 0x800) {
-        send_state_to_target(4);
+    if (actorFlags & ACTOR_FLAG_DEAD) {
+        send_state_to_target(BOSS4_TYPE1_STATE_WAITKILL);
         return;
     }
     send_move_stnd_pos();
@@ -1012,7 +1015,7 @@ void TBoss4Type1::update_move_stnd_pos() {
     if (--state_timer < 0) {
         prev_slot = slot;
         prev_turn = turn;
-        set_state(1);
+        set_state(BOSS4_TYPE1_STATE_WAITNEXT);
     }
 }
 
@@ -1024,7 +1027,7 @@ void TBoss4Type1::update_dead_idle() {}
 
 void TBoss4Type1::tick_state_398_timer() {
     if (--state_timer < 0) {
-        set_state(4);
+        set_state(BOSS4_TYPE1_STATE_WAITKILL);
     }
 }
 
@@ -1040,7 +1043,7 @@ void TBoss4Type1::start_motion_for_index() {
     uro_count = 0;
     copy_vec2(&boss4_type1_xz_offset_table[5], &boss4_type1_turn_xz_offsets[turn]);
     collider_count = 6;
-    if (state == 5) {
+    if (state == BOSS4_TYPE1_STATE_HAKILOOP) {
         state_timer = 300;
     } else {
         state_timer = 150;
@@ -1072,14 +1075,14 @@ void TBoss4Type1::update_spawn_uro() {
     }
     if (--state_timer < 0) {
         collider_count = 5;
-        set_state(7);
+        set_state(BOSS4_TYPE1_STATE_HAKIEND);
     }
 }
 
 void TBoss4Type1::tick_countdown_set_state7() {
     if (--state_timer < 0) {
         collider_count = 5;
-        set_state(7);
+        set_state(BOSS4_TYPE1_STATE_HAKIEND);
     }
 }
 
@@ -1103,7 +1106,7 @@ void TBoss4Type1::update_attack_countdown() {
         play_sound_effect(0x4003AD11, &node_positions[turn][1], 0, 1);
     }
     if (--state_timer < 0) {
-        set_state(1);
+        set_state(BOSS4_TYPE1_STATE_WAITNEXT);
     }
 }
 
@@ -1121,9 +1124,9 @@ void TBoss4Type1::update_scale_state() {
             send_move_stnd_pos();
             return;
         }
-        next_state = 8;
-        if (state == 8) {
-            next_state = 9;
+        next_state = BOSS4_TYPE1_STATE_BEAM_L;
+        if (state == BOSS4_TYPE1_STATE_BEAM_L) {
+            next_state = BOSS4_TYPE1_STATE_BEAM_R;
         }
         pick_target_position(&target);
         set_map_position(&target);
@@ -1135,7 +1138,7 @@ void TBoss4Type1::update_tech_charge() {
     s32 idx;
     Vec *ent;
     TParticleCtrl *particle;
-    idx = state - 8;
+    idx = state - BOSS4_TYPE1_STATE_BEAM_L;
     ent = &core_positions[idx];
     if (anim_frame > 17.0f) {
         if (parts[8] != 0) {
@@ -1165,7 +1168,7 @@ void TBoss4Type1::update_tech_charge() {
         start_pad_rumble_all(0xC0, 15);
     }
     if (--state_timer < 0) {
-        set_state(1);
+        set_state(BOSS4_TYPE1_STATE_WAITNEXT);
     }
 }
 
@@ -1280,6 +1283,6 @@ void TBoss4Type1::update_tenchu() {
         }
     }
     if (--state_timer < 0) {
-        set_state(1);
+        set_state(BOSS4_TYPE1_STATE_WAITNEXT);
     }
 }

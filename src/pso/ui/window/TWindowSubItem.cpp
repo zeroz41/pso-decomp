@@ -1,6 +1,8 @@
 #include "pso/ui/window/TWindowLayoutEntry.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/window/HeadingEntry.h"
+#include "pso/item/ItemType.h"
+#include "pso/system/ControllerInputState.h"
 
 #include "types.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -39,6 +41,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/system/TextGroup.h"
 
 #pragma inline_depth(1)
 
@@ -51,8 +54,8 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item);
 
 #define BACK_PRESSED(idx)                                                                                              \
-    (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||                                       \
-     test_controller_flag_4c_color(&controller_input_state.keyboard, 2))
+    (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||                                \
+     test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))
 const char *TWindowSubItem::class_name = "TWindowSubItem";
 
 // Item list window position (x, y).
@@ -511,10 +514,11 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
 
     id = ((u32)__cntlzw(4 - (item_id & 0xF)) >> 5) + 4;
     if (!is_current_area_item_enabled() || is_boss_area()) {
-        add_gray_text_entry(titled_window_menu, (const char *)(get_localized_text_entry(16, 15)), 6, id);
+        add_gray_text_entry(titled_window_menu, (const char *)(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 15)), 6,
+                            id);
         return;
     }
-    titled_window_menu->add_text_entry(get_localized_text_entry(16, 15), 0x26, id);
+    titled_window_menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 15), 0x26, id);
 }
 
 void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id) {
@@ -532,7 +536,7 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
         }
         item->get_item_type();
         if (item->get_usable_action_flags(8, 0) != 0U) {
-            if (item->test_item_flags(8) != 0U) {
+            if (item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0U) {
                 if (get_current_floor_area() == AREA_LOBBY) {
                     add_gray_text_entry(list, TWindowSubStatusDisp::get_message_10(97), 6, 2);
                 } else {
@@ -665,10 +669,10 @@ s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item) {
     if (pl == NULL) {
         return 0;
     }
-    if (item->get_item_type() != 1) {
+    if (item->get_item_type() != ITEM_TYPE_ARMOR) {
         return 1;
     }
-    if (item->get_item_group() != 3) {
+    if (item->get_item_group() != ARMOR_GROUP_UNIT) {
         return 1;
     }
     armor = TObjPlayer::get_slot_value(pl->equipped_items.items, 2);

@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/ui/city/TShopWindowBase.h"
 #include "pso/item/TItemData.h"
+#include "pso/player/SectionId.h"
 
 struct TWindowMenu;
 class TWindowShop;
@@ -47,7 +48,7 @@ struct TShopItemListWindow : public TShopWindowBase {
 LAYOUT_ASSERT(TShopItemListWindow_size, sizeof(TShopItemListWindow) == 0x1C4);
 
 // Favoured grind type per section ID (-1: none).
-extern s32 section_id_favored_grind_table[10];
+extern s32 section_id_favored_grind_table[SECTION_ID_COUNT];
 
 LAYOUT_ASSERT(TShopItemListWindow_items_offset, offsetof(TShopItemListWindow, shop_items) == 0x58);
 

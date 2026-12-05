@@ -37,6 +37,7 @@
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 const char *fog_collision_name = "TObjFogCollision";
 const char *fog_collision_switch_name = "TObjFogCollisionSwitch";
@@ -248,16 +249,16 @@ void TObjFogCollisionPoison::init_params() {
     this->poison_damage = (s32)floor_to_float(this->scale.y);
     switch ((s32)game_difficulty_selection) {
     default:
-    case 0:
+    case DIFFICULTY_NORMAL:
         multiplier = 1.0f;
         break;
-    case 1:
+    case DIFFICULTY_HARD:
         multiplier = 2.0f;
         break;
-    case 2:
+    case DIFFICULTY_VERY_HARD:
         multiplier = 3.0f;
         break;
-    case 3:
+    case DIFFICULTY_ULTIMATE:
         multiplier = 6.0f;
         break;
     }

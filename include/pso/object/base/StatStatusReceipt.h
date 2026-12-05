@@ -2,9 +2,12 @@
 #define PSO_OBJECT_BASE_STATSTATUSRECEIPT_H
 #include "types.h"
 
-// The Shifta/Jellen or Deband/Zalure effect taken by the stat-status virtuals.
+// A status effect: the Shifta/Jellen or Deband/Zalure effect taken by the stat-status virtuals, and the 6x0C/6x0D
+// status add/remove items.
 struct StatStatusReceipt {
-    s32 kind; // attack kind (see DirectAttackPayload): 9 Shifta, 10 Deband raise; 11 Jellen, 12 Zalure lower
+    // An attack_kind_id (ATTACK_KIND_SHIFTA/DEBAND raise, ATTACK_KIND_JELLEN/ZALURE lower; ailments and
+    // ATTACK_KIND_ANTI in a 6x0C add), or a status_effect_slot in a 6x0D remove.
+    s32 kind;
     f32 power;
 };
 

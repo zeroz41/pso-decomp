@@ -12,9 +12,9 @@
 const char *TObjBoss5PillarCtrl::name = "TObjBoss5PillarCtrl";
 
 void TObjBoss5Pillar::play_sound_once() {
-    if (this->state == 0) {
+    if (this->state == BOSS5_PILLAR_STATE_WAITING) {
         play_sound_effect(0x4003A819, 0, 0, 0);
-        this->state = 1;
+        this->state = BOSS5_PILLAR_STATE_PLAYING;
     }
 }
 

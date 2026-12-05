@@ -90,10 +90,10 @@ void *TODoorAncient06::create(ObjectSetData *set_data) {
 }
 
 void TODoorAncient06::update_closed() {
-    if (door_flags & 1) {
+    if (door_flags & DOOR_FLAG_UNLOCKED) {
         texlist = texture_lists[1];
         if (is_any_player_within_radius_xz(4900.0f) == 1) {
-            object_state = 1;
+            object_state = DOOR_OPENING;
             set_indexed_flags(0, 8);
             play_sound_effect(0x4004B708, &position, 0, 0);
         }
@@ -103,15 +103,15 @@ void TODoorAncient06::update_closed() {
 }
 
 void TODoorAncient06::update_open() {
-    if (door_flags & 1) {
+    if (door_flags & DOOR_FLAG_UNLOCKED) {
         texlist = texture_lists[1];
         if (is_any_player_within_radius_xz(10000.0f) != 1) {
-            object_state = 3;
+            object_state = DOOR_CLOSING;
             clear_player_status_flag(0, 8);
             play_sound_effect(0x4004B708, &position, 0, 0);
         }
     } else {
-        object_state = 3;
+        object_state = DOOR_CLOSING;
         texlist = texture_lists[0];
         clear_player_status_flag(0, 8);
         play_sound_effect(0x4004B708, &position, 0, 0);

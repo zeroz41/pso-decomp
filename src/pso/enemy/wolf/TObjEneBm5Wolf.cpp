@@ -50,6 +50,9 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 extern "C" {
 BmlResource *bm5_wolf_bml_resource;
 
@@ -271,9 +274,9 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     add_native_attribute();
     movementParameters = &bm5_wolf_decision_row;
     if (is_leader != 0) {
-        initialize_enemy_state(8);
+        initialize_enemy_state(RT_INDEX_BARBAROUS_WOLF);
     } else {
-        initialize_enemy_state(7);
+        initialize_enemy_state(RT_INDEX_SAVAGE_WOLF);
     }
     wall_reach = 15.0f;
     enemy_init_acquire_period(20);
@@ -321,7 +324,7 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     update_body_colliders();
     transform_part_positions();
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
 #pragma pop
@@ -651,7 +654,7 @@ void TObjEneBm5Wolf::apply_mourning_zalure() {
     TObjEneBm5Wolf *target = (TObjEneBm5Wolf *)find_entity_by_id(this->leader_id);
     if (target != 0) {
         DirectAttackPayload attack;
-        attack.kind = 12;
+        attack.kind = ATTACK_KIND_ZALURE;
         attack.power = 1.0f;
         this->receive_direct_attack(target, attack, 0, -1, -1);
     }
@@ -661,7 +664,7 @@ void TObjEneBm5Wolf::apply_mourning_jellen() {
     TObjEneBm5Wolf *target = (TObjEneBm5Wolf *)find_entity_by_id(this->leader_id);
     if (target != 0) {
         DirectAttackPayload attack;
-        attack.kind = 11;
+        attack.kind = ATTACK_KIND_JELLEN;
         attack.power = 1.0f;
         this->receive_direct_attack(target, attack, 0, -1, -1);
     }
@@ -730,19 +733,19 @@ void TObjEneBm5Wolf::anchor_state(s32 event) {
     TObjEneBm5Wolf *leader;
 
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->state_timer = 0;
         this->set_next_mode(0);
         this->set_intangible();
         this->status_flags = (s32)(this->status_flags | 2);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->state_timer > 0) {
             this->transition_enemy_state(1);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         leader = TObjEneBm5Wolf::find_pack_leader(this->group_id);
         if (leader != 0) {
             this->leader_id = leader->get_entity_id();
@@ -762,7 +765,7 @@ void TObjEneBm5Wolf::appearing_state(s32 event) {
     f32 t;
 
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 17;
         this->set_next_mode(7);
         this->set_intangible();
@@ -777,7 +780,7 @@ void TObjEneBm5Wolf::appearing_state(s32 event) {
         this->jump_height = 0.0f;
         this->circle_radius = this->position.y;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
             if (select_target() != 0) {
                 this->transition_enemy_state(7);
@@ -786,7 +789,7 @@ void TObjEneBm5Wolf::appearing_state(s32 event) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (!(this->motion_flags & MOTION_BLENDING)) {
             if (this->is_passing_frame(5.0f) || this->is_passing_frame(30.0f)) {
@@ -811,7 +814,7 @@ void TObjEneBm5Wolf::appearing_state(s32 event) {
         this->update_ground_contact();
         this->update_body_colliders();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->jump_height = 0.0f;
         break;
     }
@@ -820,7 +823,7 @@ void TObjEneBm5Wolf::appearing_state(s32 event) {
 void TObjEneBm5Wolf::sleeping_state(s32 event) {
     TObjEneBm5Wolf *entity;
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 4;
         this->set_next_mode(2);
         (this->set_intangible());
@@ -828,7 +831,7 @@ void TObjEneBm5Wolf::sleeping_state(s32 event) {
         this->turn_offset = 0;
         this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((this->status_flags) & 1) {
             this->transition_enemy_state(4);
             return;
@@ -843,13 +846,13 @@ void TObjEneBm5Wolf::sleeping_state(s32 event) {
             }
         }
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         play_variant_sound();
         this->advance_animation();
         (this->update_ground_contact());
         (this->update_body_colliders());
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
         break;
     }
@@ -858,21 +861,21 @@ void TObjEneBm5Wolf::sleeping_state(s32 event) {
 void TObjEneBm5Wolf::alerted_state(s32 event) {
     s32 wait_frames;
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 4;
         this->set_next_mode(4);
         (this->set_intangible());
         wait_frames = (s32)(((s32)(60.0f * this->random_ratio())) + 10);
         this->substate = wait_frames;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((this->substate) <= 0) {
             set_anim_state();
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->substate = (s32)((this->substate) - 1);
         play_variant_sound();
         this->advance_animation();
@@ -884,19 +887,19 @@ void TObjEneBm5Wolf::alerted_state(s32 event) {
 
 void TObjEneBm5Wolf::standing_state(s32 event) {
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 5;
         this->set_next_mode(7);
         (this->set_intangible());
         this->substate = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((this->substate) > 60) {
             this->transition_enemy_state(7);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->substate = (s32)((this->substate) + 1);
         this->advance_animation();
         this->is_passing_frame(7.0f);
@@ -918,20 +921,20 @@ void TObjEneBm5Wolf::howling_state(s32 event) {
     TObjEneBm5WolfNode *p;
     TObjEneBm5Wolf *r;
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 16;
         set_next_mode(7);
         this->set_intangible();
         this->substate = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
             this->transition_enemy_state(7);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         (this->substate)++;
         advance_animation();
         if (this->requested_action == 16) {
@@ -977,7 +980,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
     s32 angle;
     TObjChara *target;
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         set_next_mode(7);
         this->clear_intangible();
@@ -994,13 +997,13 @@ void TObjEneBm5Wolf::roaming_state(int event) {
         this->stopping_distance = (f32)(2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed));
         this->update_velocity();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->near_target != 0) {
             set_state_by_timer();
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (play_variant_sound() != 0) {
             target = this->current_target;
@@ -1072,14 +1075,14 @@ void TObjEneBm5Wolf::chasing_state(s32 event) {
     f32 slowed_speed;
     f32 speed;
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 2;
         this->set_next_mode(8);
         this->clear_intangible();
         this->desired_speed = 1.6f;
         this->substate = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL) {
             this->transition_enemy_state(7);
             break;
@@ -1093,10 +1096,10 @@ void TObjEneBm5Wolf::chasing_state(s32 event) {
             this->transition_enemy_state(10);
             break;
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
     case 1:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->is_passing_frame(5.0f)) {
             spawn_particle_effect(&this->position, 243);
@@ -1130,7 +1133,7 @@ void TObjEneBm5Wolf::flanking_state(s32 event) {
     Vec *dst = &this->work_point;
     Vec *src = &this->work_vector;
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 3;
         set_next_mode(9);
         this->clear_intangible();
@@ -1141,17 +1144,17 @@ void TObjEneBm5Wolf::flanking_state(s32 event) {
         VecCopy(dst, src);
         this->base_heading = *ang;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->current_target == 0U) {
             this->transition_enemy_state(7);
         } else if (is_passing_frame(this->frame_count - 1.0f) && this->destination_distance < 90.0f) {
             this->transition_enemy_state(10);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
     case 1:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (validate_target() != 0) {
             if (is_passing_frame(5.0f)) {
@@ -1199,7 +1202,7 @@ void TObjEneBm5Wolf::circling_state(s32 event) {
     a = &this->work_point;
     b = &this->work_vector;
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->set_next_mode(10);
         this->clear_intangible();
@@ -1219,7 +1222,7 @@ void TObjEneBm5Wolf::circling_state(s32 event) {
         b->z = 0.0f;
         this->set_active();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL) {
             this->transition_enemy_state(7);
             break;
@@ -1248,7 +1251,7 @@ void TObjEneBm5Wolf::circling_state(s32 event) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (validate_target() != 0) {
             if (this->random_phase == 0) {
@@ -1356,7 +1359,7 @@ void TObjEneBm5Wolf::circling_state(s32 event) {
             }
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_active_flags();
         break;
     }
@@ -1366,7 +1369,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
     f32 t;
     f32 lunge_speed;
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 12;
         this->set_next_mode(13);
         this->clear_intangible();
@@ -1388,12 +1391,12 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
         this->sink_depth = 20.0f;
         this->circle_radius = -0.08888889f;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->substate == 2) {
             this->transition_enemy_state(13);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (this->substate) {
         case 0:
             this->advance_animation();
@@ -1467,7 +1470,7 @@ void TObjEneBm5Wolf::update_lunge(s32 event) {
         }
         this->check_collisions();
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->jump_height = 0.0f;
         break;
     }
@@ -1477,7 +1480,7 @@ void TObjEneBm5Wolf::returning_state(s32 event) {
     Vec *home = &this->work_vector;
     f32 lim = this->stopping_distance;
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->set_next_mode(12);
         this->clear_intangible();
@@ -1507,16 +1510,16 @@ void TObjEneBm5Wolf::returning_state(s32 event) {
         }
         this->target_heading = this->target_heading + this->base_heading;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL || this->substate > 150) {
             this->transition_enemy_state(7);
         } else if (this->destination_distance < lim) {
             this->transition_enemy_state(10);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->substate++;
         this->advance_animation();
         if (validate_target() != 0) {
@@ -1537,7 +1540,7 @@ void TObjEneBm5Wolf::returning_state(s32 event) {
 
 void TObjEneBm5Wolf::repositioning_state(s32 event) {
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(13);
         this->clear_intangible();
@@ -1545,7 +1548,7 @@ void TObjEneBm5Wolf::repositioning_state(s32 event) {
         this->target_heading = 0;
         this->state_timer = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->substate == 2) {
             if (this->current_target != 0U) {
                 this->transition_enemy_state(10);
@@ -1554,9 +1557,9 @@ void TObjEneBm5Wolf::repositioning_state(s32 event) {
             }
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->substate) {
         case 0: {
@@ -1617,20 +1620,20 @@ void TObjEneBm5Wolf::repositioning_state(s32 event) {
 
 void TObjEneBm5Wolf::action(s32 event) {
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->clear_intangible();
         this->set_next_mode(7);
         this->requested_action = 11;
         this->substate = 0;
         TObjEneBm5Wolf::find_pack_leader(this->group_id);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
             this->transition_enemy_state(7);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         advance_pose_turn(this->rotation.y);
         if (this->is_passing_frame(10.0f)) {
@@ -1650,7 +1653,7 @@ void TObjEneBm5Wolf::action(s32 event) {
 
 void TObjEneBm5Wolf::hurt_state(s32 event) {
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->clear_intangible();
         debug_effect_hook(241);
         this->state_timer = 0;
@@ -1663,8 +1666,8 @@ void TObjEneBm5Wolf::hurt_state(s32 event) {
         }
         this->set_active();
         break;
-    case 3:
-        if ((this->motion_flags) & 0x10) {
+    case ENEMY_STATE_DECIDE:
+        if ((this->motion_flags) & MOTION_HELD) {
             switch (this->next_mode) {
             case 11:
                 this->transition_enemy_state(13);
@@ -1678,7 +1681,7 @@ void TObjEneBm5Wolf::hurt_state(s32 event) {
             }
         }
         break;
-    case 0: {
+    case ENEMY_STATE_UPDATE: {
         Vec v;
         this->advance_animation();
         VecCopy(&v, (const Vec *)&this->velocity.x);
@@ -1701,7 +1704,7 @@ void TObjEneBm5Wolf::hurt_state(s32 event) {
         this->check_collisions();
         break;
     }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_attack_receipts();
         this->clear_active_flags();
         break;
@@ -1718,7 +1721,7 @@ void TObjEneBm5Wolf::update_dying_state(s32 event) {
     f32 c;
     tgt = &this->target_heading;
     switch (event) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->clear_intangible();
         this->refresh_and_send_entity_flags();
         play_sound_effect(this->remap_sound_for_area(0x3AD1D), &this->position, 0, 0);
@@ -1743,14 +1746,14 @@ void TObjEneBm5Wolf::update_dying_state(s32 event) {
         }
         this->set_active();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->substate == 2) {
             this->transition_enemy_state(17);
         }
         break;
     case 1:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (this->substate) {
         case 0:
             this->advance_animation();
@@ -1794,7 +1797,7 @@ void TObjEneBm5Wolf::update_dying_state(s32 event) {
             break;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_active_flags();
         break;
     }
@@ -1802,9 +1805,9 @@ void TObjEneBm5Wolf::update_dying_state(s32 event) {
 
 void TObjEneBm5Wolf::despawn_state(s32 msg) {
     switch (msg) {
-    case 0:
+    case ENEMY_STATE_UPDATE:
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         queue_destruction();
         break;
     }

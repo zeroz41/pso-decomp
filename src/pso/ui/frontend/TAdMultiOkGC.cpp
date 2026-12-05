@@ -6,6 +6,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/render/GinjaTexture.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ControllerInputState.h"
 const char multi_confirm_texture_archive_name[] = "f064_multiconfirm";
 NJS_TEXNAME multi_confirm_texture_entries[1] = { { (char *)multi_confirm_texture_archive_name, 0, { 0 } } };
 __declspec(section ".data") NJS_TEXLIST multi_confirm_texture_descriptor = { multi_confirm_texture_entries, 1 };
@@ -100,7 +101,7 @@ void TAdMultiOkGC::run_task() {
 
 void TAdMultiOkGC::handle_player_buttons(int i) {
     s32 ports[4] = { 0, 1, 2, 3 };
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[ports[m_players[i]]], 4)) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[ports[m_players[i]]], BUTTON_A)) {
         if (m_entries[i].flags & 4) {
             m_entries[i].frame = -1;
             m_entries[i].flags &= ~1;
@@ -112,7 +113,7 @@ void TAdMultiOkGC::handle_player_buttons(int i) {
             m_entries[i].flags |= 2;
             play_sound_effect(0x52D01, 0, 0, 0);
         }
-    } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[ports[m_players[i]]], 2)) {
+    } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[ports[m_players[i]]], BUTTON_B)) {
         if (!(m_entries[i].flags & 2)) {
             m_flags |= 1;
             play_sound_effect(0x52F16, 0, 0, 0);

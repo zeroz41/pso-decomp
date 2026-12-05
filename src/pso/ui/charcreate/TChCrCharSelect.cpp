@@ -18,6 +18,8 @@
 #include "pso/ui/charcreate/TChCrEffTag.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TChCrCharSelect::name = "TChCrCharSelect";
 s32 TChCrCharSelect::selected_char_index = -1;
@@ -27,7 +29,11 @@ s32 TChCrCharSelect::input_mode;
 const ClassGroupRange char_select_class_group_range_table[3] = { { 0, 3 }, { 4, 7 }, { 8, 11 } };
 const vec2f char_select_icon_position = { 606.0f, 52.0f };
 const s32 char_select_icon_ids_mode1[2] = { 0, 4 };
-const int char_select_class_id_table[12] = { 0, 1, 2, 9, 3, 11, 4, 5, 10, 6, 7, 8 };
+const int char_select_class_id_table[CHAR_CLASS_COUNT] = {
+    CHAR_CLASS_HUMAR, CHAR_CLASS_HUNEWEARL, CHAR_CLASS_HUCAST, CHAR_CLASS_HUCASEAL,
+    CHAR_CLASS_RAMAR, CHAR_CLASS_RAMARL,    CHAR_CLASS_RACAST, CHAR_CLASS_RACASEAL,
+    CHAR_CLASS_FOMAR, CHAR_CLASS_FOMARL,    CHAR_CLASS_FONEWM, CHAR_CLASS_FONEWEARL,
+};
 const s32 char_select_icon_ids_mode0[1] = { 4 };
 
 void TChCrCharSelect::init_and_create(TObject *parent) {
@@ -92,14 +98,14 @@ void TChCrCharSelect::handle_cursor_input() {
     s32 next;
     s32 previous;
 
-    if (creation_direction_repeated(0x20)) {
+    if (creation_direction_repeated(BUTTON_DOWN)) {
         next = TChCrCharSelect::selected_char_index + 1;
         TChCrCharSelect::selected_char_index = next;
         if (next >= 3) {
             TChCrCharSelect::selected_char_index = 0;
         }
         play_sound_effect(0x54100, 0, 0, 0);
-    } else if (creation_direction_repeated(0x10)) {
+    } else if (creation_direction_repeated(BUTTON_UP)) {
         previous = TChCrCharSelect::selected_char_index - 1;
         TChCrCharSelect::selected_char_index = previous;
         if (previous < 0) {
@@ -107,7 +113,7 @@ void TChCrCharSelect::handle_cursor_input() {
         }
         play_sound_effect(0x54100, 0, 0, 0);
     }
-    if (creation_buttons_pressed(4) || creation_direction_repeated(0x80)) {
+    if (creation_buttons_pressed(BUTTON_A) || creation_direction_repeated(BUTTON_RIGHT)) {
         play_sound_effect(0x52D01, 0, 0, 0);
         clamp_slot_index_to_range();
         TChCrCharSelect::input_mode = 1;
@@ -115,20 +121,20 @@ void TChCrCharSelect::handle_cursor_input() {
 }
 
 void TChCrCharSelect::handle_menu_input() {
-    if (creation_direction_repeated(0x20)) {
+    if (creation_direction_repeated(BUTTON_DOWN)) {
         TChCrCharSelect::selected_slot_index += 1;
         play_sound_effect(0x54100, 0, 0, 0);
-    } else if (creation_direction_repeated(0x10)) {
+    } else if (creation_direction_repeated(BUTTON_UP)) {
         TChCrCharSelect::selected_slot_index -= 1;
         play_sound_effect(0x54100, 0, 0, 0);
     }
     wrap_slot_index_to_range();
-    if (creation_buttons_pressed(2) || creation_direction_repeated(0x40)) {
+    if (creation_buttons_pressed(BUTTON_B) || creation_direction_repeated(BUTTON_LEFT)) {
         play_sound_effect(0x53704, 0, 0, 0);
         TChCrCharSelect::input_mode = 0;
         return;
     }
-    if (creation_buttons_pressed(4)) {
+    if (creation_buttons_pressed(BUTTON_A)) {
         play_sound_effect(0x52D01, 0, 0, 0);
         apply_delay = 10;
         TChCrCharSelect::input_mode = 2;

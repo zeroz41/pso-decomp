@@ -2,6 +2,7 @@
 #define PSO_PLAYER_PLAYERCLASSTECHNIQUES_H
 
 #include "types.h"
+#include "pso/player/PlayerClassFlags.h"
 
 class PlayerTechniqueState;
 
@@ -11,6 +12,6 @@ void init_class_technique_caps(PlayerTechniqueState *techs, s8 cls);
 
 // Technique level caps per character class; defined in PlayerClassParams.cpp (as const u8 *, but
 // get_class_technique_cap reads it as u8 *: the const declaration changes its code).
-extern u8 *class_technique_cap_table[12];
+extern u8 *class_technique_cap_table[CHAR_CLASS_COUNT];
 
 #endif

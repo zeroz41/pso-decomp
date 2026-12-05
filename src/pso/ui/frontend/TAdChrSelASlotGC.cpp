@@ -26,6 +26,7 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 static const ChrSelPlateLayout chr_sel_a_slot_plate_layout = { 180.0f, 38.0f, { 0xDD, 0x90, 0x48, 0x00 }, 0 };
 // Plate positions of the four entries (slot kind 0)
@@ -655,7 +656,7 @@ TWindowBase *TAdChrSelASlotGC::create_slot_message_window(s32 kind, s32 text) {
         break;
     }
     w = create_window_menu_default(&pos, 1);
-    w->add_text_entry(get_localized_text_entry(22, text), 0x21, 0);
+    w->add_text_entry(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, text), 0x21, 0);
     w->disable_input();
     w->set_status_flag_80();
     w->calc_layout_height(190.0f);
@@ -665,7 +666,7 @@ TWindowBase *TAdChrSelASlotGC::create_slot_message_window(s32 kind, s32 text) {
 TWindowMessageYesNo *TAdChrSelASlotGC::open_create_character_prompt(NJS_POINT2 *pos) {
     TWindowMessageYesNo *w;
     w = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
-    w->open_yes_no_prompt_with_text(get_localized_text_entry(22, 26), pos, 196.0f);
+    w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 26), pos, 196.0f);
     w->set_menu_selected_index(1);
     w->reparent_to_main_ctrl();
     return w;
@@ -676,7 +677,7 @@ TWindowMessageYesNo *TAdChrSelASlotGC::open_yes_no_window(NJS_POINT2 *pos, s32 c
 
     play_sound_effect(0x53F06, 0, 0, 0);
     window = TWindowMessageYesNo::create(this, client_id, 0, 0);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(22, 27), pos, 458.0f);
+    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 27), pos, 458.0f);
     window->set_menu_selected_index(1);
     window->reparent_to_main_ctrl();
     return window;
@@ -685,7 +686,7 @@ TWindowMessageYesNo *TAdChrSelASlotGC::open_yes_no_window(NJS_POINT2 *pos, s32 c
 TWindowMessageYesNo *TAdChrSelASlotGC::open_replace_character_prompt(NJS_POINT2 *pos, s32 client_id) {
     TWindowMessageYesNo *w;
     w = TWindowMessageYesNo::create(this, client_id, 0, 0);
-    w->open_yes_no_prompt_with_text(get_localized_text_entry(22, 29), pos, 193.0f);
+    w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 29), pos, 193.0f);
     w->set_menu_selected_index(1);
     return w;
 }
@@ -694,7 +695,7 @@ TWindowMessageYesNo *TAdChrSelASlotGC::create_format_message_window(NJS_POINT2 *
     TWindowMessageYesNo *w;
     w = TWindowMessageYesNo::create(this, client_id, 0, 0);
     memset(char_select_format_message_buffer, 0, sizeof(char_select_format_message_buffer));
-    sprintf(char_select_format_message_buffer, get_localized_text_entry(22, 30), 10000);
+    sprintf(char_select_format_message_buffer, get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 30), 10000);
     w->open_yes_no_prompt_with_text(char_select_format_message_buffer, pos, 193.0f);
     w->set_menu_selected_index(1);
     return w;
@@ -712,7 +713,8 @@ TWindowMessageYesNo *TAdChrSelASlotGC::create_message_window(s32 kind, s32 clien
         copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
         break;
     }
-    w->open_yes_no_prompt_with_text(get_localized_text_entry(22, kind + 35), &pos, 190.0f);
+    w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, kind + 35), &pos,
+                                    190.0f);
     w->set_menu_selected_index(1);
     return w;
 }
@@ -729,7 +731,8 @@ TWindowMessageYesNo *TAdChrSelASlotGC::open_confirm_message(s32 kind, s32 client
         copy_vec2(&pos, (void *)&chr_sel_b_slot_message_pos);
         break;
     }
-    w->open_yes_no_prompt_with_text(get_localized_text_entry(22, kind + 37), &pos, 190.0f);
+    w->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, kind + 37), &pos,
+                                    190.0f);
     w->set_menu_selected_index(1);
     return w;
 }
@@ -746,7 +749,7 @@ TWindowBase *TAdChrSelASlotGC::create_formatted_window(s32 kind) {
         break;
     }
     w = create_window_menu_default(&pos, 1);
-    w->add_text_entry(get_localized_text_entry(22, kind + 39), 0x20, 0);
+    w->add_text_entry(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, kind + 39), 0x20, 0);
     w->disable_input();
     w->set_status_flag_80();
     w->calc_layout_height(190.0f);
@@ -765,7 +768,7 @@ TWindowBase *TAdChrSelASlotGC::create_not_formatted_window(s32 kind) {
         break;
     }
     w = create_window_menu_default(&pos, 1);
-    w->add_text_entry(get_localized_text_entry(22, kind + 41), 0x20, 0);
+    w->add_text_entry(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, kind + 41), 0x20, 0);
     w->disable_input();
     w->set_status_flag_80();
     w->calc_layout_height(190.0f);
@@ -784,7 +787,7 @@ TWindowBase *TAdChrSelASlotGC::create_format_failed_window(s32 kind) {
         break;
     }
     w = create_window_menu_default(&pos, 1);
-    w->add_text_entry(get_localized_text_entry(22, kind + 43), 0x20, 0);
+    w->add_text_entry(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, kind + 43), 0x20, 0);
     w->disable_input();
     w->set_status_flag_80();
     w->calc_layout_height(190.0f);
@@ -797,7 +800,8 @@ PlayerSlotLabel *TAdChrSelASlotGC::build_slot_entry(s32 index, s32 slot, const C
     CardSlotSummary *e = get_card_slot_summary(slot);
     chr_select_a_slot_entry.slot = index;
     chr_select_a_slot_entry.name =
-        e != NULL ? e->name : reinterpret_cast<const char *>(get_localized_text_entry(22, 28));
+        e != NULL ? e->name
+                  : reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 28));
     chr_select_a_slot_entry.level = e != NULL ? e->level + 1 : 0;
     copy_vec2(&chr_select_a_slot_entry.position, (void *)pos);
     return &chr_select_a_slot_entry;

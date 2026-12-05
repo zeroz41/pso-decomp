@@ -10,6 +10,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
+#include "pso/system/TextGroup.h"
 
 const char *TAdSnAkPassConfirmGC_class_name = "TAdSnAkPassConfirmGC";
 // Serial info window position, then the message window position and size given to init_parts.
@@ -64,7 +65,7 @@ void TAdSnAkPassConfirmGC::on_no_chosen() {
 }
 
 const char *TAdSnAkPassConfirmGC::get_message_text() {
-    return get_localized_text_entry(39, 0);
+    return get_localized_text_entry(TEXT_GROUP_SERIAL_CONFIRM, 0);
 }
 
 void TAdSnAkPassConfirmGC::render() {

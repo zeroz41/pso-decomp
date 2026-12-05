@@ -58,7 +58,7 @@ TObjDFDemo2::TObjDFDemo2(TObject *parent, const Vec *position, s32 angle, s32 va
         this->parts[i].motion = get_bml_motion(archive, TObjDFDemo2::motion_index_table[i]);
     }
     this->frame = -0.5f;
-    activate_camera_mode(5);
+    activate_camera_mode(CAMERA_MODE_SCRIPTED);
     {
         Angle3 p = df_demo2_zero_camera_angles;
         p.y = this->angle;

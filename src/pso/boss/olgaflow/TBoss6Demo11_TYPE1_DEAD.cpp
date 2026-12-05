@@ -63,7 +63,7 @@ TBoss6Demo11_TYPE1_DEAD::TBoss6Demo11_TYPE1_DEAD(TBoss6PlotFalz *plot, const Vec
     }
     node_effect = ModelNodePositionCapture::create(dead_effect_nodes(), effect_points);
     emitter = NULL;
-    activate_camera_mode(5);
+    activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&position, &position, dead_camera_angles());
     dead_camera_playback()->play(ANGLE_DEGREES(92));
     frame = 0.0f;
@@ -170,7 +170,7 @@ void TBoss6Demo11_TYPE1_DEAD::run_task() {
         break;
     }
     timer++;
-    if (timer >= 257 || plot->get_scene_state() != 3) {
+    if (timer >= 257 || plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_DED_T1) {
         queue_destruction();
     }
 }

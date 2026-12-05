@@ -31,7 +31,7 @@ struct PlayerSyncRecord {
     s16 current_hp;
     s16 hp_material_bonus;
     s16 tp_material_bonus;
-    StatusEffect status_effects[5];
+    StatusEffect status_effects[STATUS_SLOT_COUNT];
     u32 language;
     PlayerGuildCardTag guild_card_tag;
     PlayerPkState pk_state;

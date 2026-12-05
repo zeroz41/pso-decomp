@@ -36,6 +36,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/TLevelSelect.h"
 #include "pso/quest/QuestFloorDesignation.h"
+#include "pso/object/base/AttackKind.h"
 
 BmlResource *hangceiling_cave01_model_archive;
 NJS_TEXLIST **turiten_singo_texture_lists;
@@ -285,7 +286,7 @@ void TOHangceilingCaveBase::hit_touching_players() {
         if (player != NULL && !has_hit_player(player)) {
             if (player->get_floor() == get_current_floor() && check_actor_body_contact(player, 100.0f) != NULL) {
                 DirectAttackPayload attack;
-                attack.kind = 0;
+                attack.kind = ATTACK_KIND_PHYSICAL;
                 attack.power = calc_damage(damage);
                 player->receive_direct_attack(this, attack, NULL, -1, -1);
                 player->set_actor_flags(0x400);

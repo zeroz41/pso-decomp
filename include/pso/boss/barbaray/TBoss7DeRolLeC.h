@@ -35,6 +35,88 @@ struct TBoss7DeRolLeCParams {
     s32 shell_hp;     // TBoss7DeRolLeC::shell_hp's start
 };
 
+// The mode numbers, named after their handlers in dispatch_action. The numbers in the names are position slots
+// (boss7_derolle_c_position_points: 0-4 at the surface, 5-9 the same points under water). SUBMERGE and EMERGE share
+// one handler that moves between a point and the one under it; in all four action sequences they strictly alternate,
+// SUBMERGE first. The crawfish spawns are named after their boss7_derolle_c_crawfish_position_sets row.
+// SURFACE_1 runs SURFACE's handler with an argument of 1 that the handler ignores (De Rol Le's twin sets its tunnel
+// flag by it); no action sequence uses it.
+enum TBoss7DeRolLeC_mode {
+    BARBA_RAY_MODE_OPENING = 0,
+    BARBA_RAY_MODE_INTRO_CAMERA = 1,
+    BARBA_RAY_MODE_DEBUG_PAD_INPUT = 2,
+    BARBA_RAY_MODE_TRAVEL_0_TO_1 = 3,
+    BARBA_RAY_MODE_SIDE_JUMP_0_TO_2 = 4,
+    BARBA_RAY_MODE_TRAVEL_0_TO_3 = 5,
+    BARBA_RAY_MODE_TRAVEL_1_TO_2 = 6,
+    BARBA_RAY_MODE_TRAVEL_1_TO_0 = 8,
+    BARBA_RAY_MODE_TRAVEL_2_TO_3 = 9,
+    BARBA_RAY_MODE_SIDE_JUMP_2_TO_0 = 10,
+    BARBA_RAY_MODE_TRAVEL_2_TO_1 = 11,
+    BARBA_RAY_MODE_TRAVEL_3_TO_0 = 12,
+    BARBA_RAY_MODE_FORWARD_JUMP = 13,
+    BARBA_RAY_MODE_TRAVEL_3_TO_2 = 14,
+    BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0 = 15,
+    BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2 = 16,
+    BARBA_RAY_MODE_BITE_AT_0 = 17,
+    BARBA_RAY_MODE_BITE_AT_2 = 18,
+    BARBA_RAY_MODE_TENTACLE_ATTACK_AT_0 = 19,
+    BARBA_RAY_MODE_TENTACLE_ATTACK_AT_2 = 20,
+    BARBA_RAY_MODE_ROLL_DIVE_AT_0 = 21,
+    BARBA_RAY_MODE_ROLL_DIVE_AT_2 = 22,
+    BARBA_RAY_MODE_CEILING_ATTACK = 23,
+    BARBA_RAY_MODE_LASER_ATTACK = 24,
+    BARBA_RAY_MODE_SURFACE = 25,
+    BARBA_RAY_MODE_SURFACE_1 = 26,
+    BARBA_RAY_MODE_DEEP_SINK = 27,
+    BARBA_RAY_MODE_DEATH = 28,
+    BARBA_RAY_MODE_DESPAWN = 29,
+    BARBA_RAY_MODE_SUBMERGE = 40,
+    BARBA_RAY_MODE_EMERGE = 41,
+    BARBA_RAY_MODE_TRAVEL_6_TO_7 = 42,
+    BARBA_RAY_MODE_TRAVEL_7_TO_8 = 43,
+    BARBA_RAY_MODE_TRAVEL_8_TO_5 = 44,
+    BARBA_RAY_MODE_TRAVEL_5_TO_6 = 45,
+    BARBA_RAY_MODE_TRAVEL_6_TO_5 = 46,
+    BARBA_RAY_MODE_TRAVEL_5_TO_8 = 47,
+    BARBA_RAY_MODE_TRAVEL_8_TO_7 = 48,
+    BARBA_RAY_MODE_TRAVEL_7_TO_6 = 49,
+    BARBA_RAY_MODE_TRAVEL_6_TO_9 = 50,
+    BARBA_RAY_MODE_TRAVEL_9_TO_8 = 51,
+    BARBA_RAY_MODE_TRAVEL_8_TO_9 = 52,
+    BARBA_RAY_MODE_TRAVEL_9_TO_6 = 53,
+    BARBA_RAY_MODE_TRAVEL_5_TO_9 = 54,
+    BARBA_RAY_MODE_TRAVEL_9_TO_7 = 55,
+    BARBA_RAY_MODE_TRAVEL_7_TO_9 = 56,
+    BARBA_RAY_MODE_TRAVEL_9_TO_5 = 57,
+    BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X = 58,
+    BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X = 59,
+    BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z = 60,
+    BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z = 61,
+    BARBA_RAY_MODE_CRAWFISH_DRAIN = 62,
+    BARBA_RAY_MODE_WAIT = 63,
+    BARBA_RAY_MODE_TENTACLE_VOLLEY_AT_0 = 64,
+    BARBA_RAY_MODE_TENTACLE_VOLLEY_AT_2 = 65,
+    BARBA_RAY_MODE_RETRACT_TENTACLES = 66,
+    BARBA_RAY_MODE_EXTEND_TENTACLES = 67,
+    BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE = 68,
+};
+
+// Entries of the action sequences that advance_action_sequence turns into a mode: by a random pick, or by the side
+// (position slot 0 or 2) the boss is at.
+enum TBoss7DeRolLeC_sequence_step {
+    BARBA_RAY_STEP_TRAVEL_1_TO_SIDE = 30,
+    BARBA_RAY_STEP_TRAVEL_SIDE_TO_3 = 31,
+    BARBA_RAY_STEP_TRAVEL_3_TO_SIDE = 32,
+    BARBA_RAY_STEP_TRAVEL_SIDE_TO_1 = 33,
+    BARBA_RAY_STEP_SIDE_JUMP = 35,
+    BARBA_RAY_STEP_PHOTON_PAD_SPAWN = 36,
+    BARBA_RAY_STEP_BITE = 37,
+    BARBA_RAY_STEP_TENTACLE_ATTACK = 38,
+    BARBA_RAY_STEP_ROLL_DIVE = 39,
+    BARBA_RAY_STEP_RESTART = 69,
+};
+
 struct TBoss7DeRolLeC : public TObjEneDD_ST {
     TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data);
     virtual ~TBoss7DeRolLeC();

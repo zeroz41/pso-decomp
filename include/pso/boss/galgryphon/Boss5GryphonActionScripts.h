@@ -4,7 +4,7 @@
 
 // One step of a TBoss5Gryphon action script. TBoss5Gryphon::action_scripts points at the
 // script list and script_entry walks a script one step at a time; command indexes the
-// action table in TBoss8Dragon::run_action_script_step (0x21 picks the next script).
+// action table in TBoss5Gryphon::run_action_script_step (GAL_GRYPHON_MODE_CHOOSE_ACTION picks the next script).
 struct Boss5GryphonIntRange {
     s32 min;
     s32 range;
@@ -16,8 +16,9 @@ struct Boss5GryphonFloatRange {
 };
 
 struct Boss5GryphonActionStep {
-    u32 command; // the state the step runs (0x21 picks the next script); indexes the step actions
-    s16 base;    // rand_scaled_offset(base, spread)
+    // The state the step runs (GAL_GRYPHON_MODE_CHOOSE_ACTION picks the next script); indexes the step actions.
+    u32 command;
+    s16 base; // rand_scaled_offset(base, spread)
     s16 spread;
     Boss5GryphonIntRange ints[4];     // random_in_table_range(step, i)
     Boss5GryphonFloatRange floats[4]; // random_float_in_table_range(step, i)

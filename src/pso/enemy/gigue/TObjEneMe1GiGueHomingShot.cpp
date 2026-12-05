@@ -25,6 +25,7 @@
 #include "AngleUnits.h"
 #include "pso/network/client_id.h"
 #include "pso/npc/TargetPlayerLookup.h"
+#include "pso/object/base/AttackKind.h"
 
 TObjEneMe1GiGueHomingShot::TObjEneMe1GiGueHomingShot(Vec *start, u16 target_id, Angle3 *angles, s32 delay,
                                                      s32 double_hit, u16 src_id)
@@ -131,10 +132,10 @@ void TObjEneMe1GiGueHomingShot::run_task() {
         }
         if (tgt != NULL && !(tgt->actorFlags & 0x04000A00) &&
             xyz_distance_squared(&pos, &tgt->body_center) <= gigue_shot_speed * gigue_shot_speed) {
-            DirectAttackPayload hit = { 1, (f32)gigue_shot_power };
+            DirectAttackPayload hit = { ATTACK_KIND_FIRE, (f32)gigue_shot_power };
             tgt->receive_direct_attack(src, hit, 0, -1, -1);
             if (double_hit == 1) {
-                hit.kind = 18;
+                hit.kind = ATTACK_KIND_CONFUSE;
                 tgt->receive_direct_attack(src, hit, 0, -1, -1);
             }
             spawn_particle_effect(&tgt->body_center, 142);

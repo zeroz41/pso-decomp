@@ -4,6 +4,7 @@
 #include "pso/ui/frontend/TAdPsoPassSaveGC.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdTitleGC.h"
+#include "pso/system/TextGroup.h"
 
 s32 pso_pass_save_accepted;
 
@@ -31,7 +32,7 @@ void TAdPsoPassSaveGC::on_cancel() {
 }
 
 const char *TAdPsoPassSaveGC::get_message_text() {
-    return get_localized_text_entry(42, 0);
+    return get_localized_text_entry(TEXT_GROUP_PASSWORD_SAVE, 0);
 }
 
 void TAdPsoPassSaveGC::render() {

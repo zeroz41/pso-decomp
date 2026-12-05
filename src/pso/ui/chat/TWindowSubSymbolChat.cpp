@@ -7,6 +7,7 @@
 #include "pso/ui/chat/TWindowSubSymbolChatFaceType.h"
 #include "pso/ui/chat/TWindowSubSymbolChatParts.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 s32 TWindowSubSymbolChatFaceType::get_face_index() {
     return (s8)cursor_col + (s8)cursor_row * 2;
@@ -802,8 +803,8 @@ void TWindowSubSymbolChat::apply_symbol() {
 TWindowMenu *TWindowSubSymbolChat::open_main_menu() {
     TWindowMenu *menu;
 
-    menu =
-        create_titled_window_menu_default(get_window_layout_position(120), 6, TWindowSubStatusDisp::get_message_10(29));
+    menu = create_titled_window_menu_default(get_window_layout_position(120), 6,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(168), 6, 6);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(169), 6, 10);
     menu->add_text_entry(TWindowSubStatusDisp::get_message_10(170), 6, 20);
@@ -919,8 +920,8 @@ TWindowMenu *TWindowSubSymbolChat::create_menu() {
 
 TWindowMessageYesNo *TWindowSubSymbolChat::open_confirm_prompt() {
     TWindowMessageYesNo *r = (TWindowMessageYesNo *)TWindowMessageYesNo::create((this), this->client_id, 0, 0);
-    open_yes_no_prompt(r, TWindowSubStatusDisp::get_message_10(32), TWindowSubStatusDisp::get_message_10(68),
-                       get_window_layout_position(122), 178.0f);
+    open_yes_no_prompt(r, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+                       TWindowSubStatusDisp::get_message_10(68), get_window_layout_position(122), 178.0f);
     r->set_choice_menu_flag70_bit10();
     return r;
 }

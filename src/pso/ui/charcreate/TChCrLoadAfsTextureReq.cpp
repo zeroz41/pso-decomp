@@ -210,7 +210,7 @@ void TChCrLoadAfsTextureReq::update_loading() {
     }
     for (i = 0; i < count; i++) {
         set_render_rect(&texture_inputs[i], buffers[i], 0, 0, 0);
-        set_texture_name(&textures->textures[i], &texture_inputs[i], 0, 0x40000000);
+        set_texture_name(&textures->textures[i], &texture_inputs[i], 0, NJD_TEXATTR_TYPE_MEMORY);
     }
     if (load_texture_list(textures) != -1) {
         textures_loaded = 1;

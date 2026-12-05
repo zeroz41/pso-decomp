@@ -27,6 +27,7 @@
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/WindowTextEntry.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TWindowGetComCard::class_name = "TWindowGetComCard";
 __declspec(section ".data") NJS_POINT2 TWindowGetComCard::window_rect = { 152.0f, 370.0f };
@@ -82,7 +83,7 @@ void TWindowGetComCard::run_task() {
         if (((TWindowMessagePage *)(message))->is_message_window_ready()) {
             state = 2;
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
             message->complete_reveal();
             state = 2;
         }
@@ -121,14 +122,14 @@ void TWindowGetComCard::run_task() {
             remove_first_received_card();
             queue_destruction();
             state = 6;
-        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) ||
-                   test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
+                   test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = 2;
         }
         break;
     case 5:
-        if (timer-- <= 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+        if (timer-- <= 0 || test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
             remove_first_received_card();
             queue_destruction();
             state = 6;

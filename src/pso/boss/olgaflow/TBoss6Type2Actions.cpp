@@ -68,31 +68,31 @@ void TBoss6Type2::act_wait() {
 void TBoss6Type2::select_attack_state() {
     if ((s32)state_timer == 0) {
         if (should_back_jump()) {
-            send_action_packet(13);
+            send_action_packet(BOSS6_TYPE2_ACTION_BKJUMP);
             return;
         }
-        if ((get_phase() == 13) && is_ready_to_attack()) {
+        if ((get_phase() == BOSS6_TYPE2_ACTION_BKJUMP) && is_ready_to_attack()) {
             possess_target = is_falz_ready();
-            send_action_packet(24);
+            send_action_packet(BOSS6_TYPE2_ACTION_CHG_TO_BSK);
             return;
         }
         if (should_use_dpb()) {
-            send_action_packet(14);
+            send_action_packet(BOSS6_TYPE2_ACTION_DPB);
             return;
         }
-        if (get_phase() == 13) {
+        if (get_phase() == BOSS6_TYPE2_ACTION_BKJUMP) {
             target_mode = pick_random_other_index();
             target_state = choose_next_index();
-            send_action_packet(1);
+            send_action_packet(BOSS6_TYPE2_ACTION_INFO_STAT);
             return;
         }
-        send_action_packet(2);
+        send_action_packet(BOSS6_TYPE2_ACTION_SEARCH);
     }
 }
 
 void TBoss6Type2::tick_wait_timer() {
     if (--state_timer < 0) {
-        set_action_state(34);
+        set_action_state(BOSS6_TYPE2_ACTION_WAITNEXT);
     }
 }
 
@@ -107,7 +107,7 @@ void TBoss6Type2::update_info_stat() {
     play_persistent_sound(0x4006A612, this, &position, 0, 1);
     if (--state_timer < 0) {
         play_sound_effect(0x40069E13, &position, 0, 1);
-        set_action_state(2);
+        set_action_state(BOSS6_TYPE2_ACTION_SEARCH);
     }
 }
 
@@ -124,13 +124,13 @@ void TBoss6Type2::pick_next_zako() {
             update_action_state();
             return;
         }
-        send_action_packet(3);
+        send_action_packet(BOSS6_TYPE2_ACTION_NIRAMU);
     }
 }
 
 void TBoss6Type2::tick_action_timer() {
     if (--state_timer < 0) {
-        set_action_state(34);
+        set_action_state(BOSS6_TYPE2_ACTION_WAITNEXT);
     }
 }
 
@@ -152,7 +152,7 @@ void TBoss6Type2::update_niramu() {
         spawn_particle_effect_with_flags(&node_positions[12], 547, 0x40);
     }
     if (--state_timer < 0) {
-        set_action_state(34);
+        set_action_state(BOSS6_TYPE2_ACTION_WAITNEXT);
     }
 }
 
@@ -161,10 +161,10 @@ void TBoss6Type2::init_attack_params() {
     state_timer = 75;
     turn_done = 0;
     switch (action_state) {
-    case 4:
+    case BOSS6_TYPE2_ACTION_WALK_CMN:
         last_walk_def = 0;
         break;
-    case 5:
+    case BOSS6_TYPE2_ACTION_WALK_DEF:
         last_walk_def = 1;
         break;
     default:
@@ -173,7 +173,7 @@ void TBoss6Type2::init_attack_params() {
     }
     release_mags();
     switch ((s32)action_state) {
-    case 5:
+    case BOSS6_TYPE2_ACTION_WALK_DEF:
         spawn_particle_slot(13);
         break;
     }
@@ -185,7 +185,7 @@ void TBoss6Type2::update_zako_phase() {
     }
     update_zako();
     if (--state_timer < 0) {
-        set_action_state(12);
+        set_action_state(BOSS6_TYPE2_ACTION_KAMAE);
     }
 }
 
@@ -195,9 +195,9 @@ void TBoss6Type2::reset_timers_and_spawn_particle() {
     turn_done = 0;
     release_mags();
     switch (action_state) {
-    case 9:
-    case 10:
-    case 11:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X1:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X2:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X3:
         spawn_particle_slot(13);
         break;
     }
@@ -206,13 +206,13 @@ void TBoss6Type2::reset_timers_and_spawn_particle() {
 void TBoss6Type2::send_state_action() {
     if ((s32)state_timer == 0) {
         switch (action_state) {
-        case 6:
+        case BOSS6_TYPE2_ACTION_WALK_CMN_X1:
             last_walk_def = 0;
-            send_action_packet(12);
+            send_action_packet(BOSS6_TYPE2_ACTION_KAMAE);
             return;
-        case 9:
+        case BOSS6_TYPE2_ACTION_WALK_DEF_X1:
             last_walk_def = 1;
-            send_action_packet(12);
+            send_action_packet(BOSS6_TYPE2_ACTION_KAMAE);
             return;
         default:
             send_state_action_packet();
@@ -227,7 +227,7 @@ void TBoss6Type2::update_zako_spawn_timer() {
     }
     update_zako();
     if (--state_timer < 0) {
-        set_action_state(34);
+        set_action_state(BOSS6_TYPE2_ACTION_WAITNEXT);
     }
 }
 
@@ -237,13 +237,13 @@ void TBoss6Type2::start_death_sequence() {
     state_duration = duration;
     state_timer = duration;
     switch (next_motion) {
-    case 15:
+    case BOSS6_TYPE2_ACTION_IAI_L:
         sound = 0x68522;
         break;
-    case 16:
+    case BOSS6_TYPE2_ACTION_IAI_R:
         sound = 0x68521;
         break;
-    case 17:
+    case BOSS6_TYPE2_ACTION_IAI_F:
         sound = 0x68523;
         break;
     }
@@ -262,7 +262,7 @@ void TBoss6Type2::update_timer() {
         play_sound_effect(0x4006A604, &position, 0, 0);
     }
     if (--state_timer < 0) {
-        set_action_state(34);
+        set_action_state(BOSS6_TYPE2_ACTION_WAITNEXT);
     }
 }
 
@@ -303,13 +303,13 @@ void TBoss6Type2::update_death_sequence() {
         break;
     }
     if (state_timer == 65) {
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
     if (--state_timer < 0) {
         if ((s32)berserk != 0) {
-            set_action_state(28);
+            set_action_state(BOSS6_TYPE2_ACTION_B_BJ_WAIT);
         } else {
-            set_action_state(0);
+            set_action_state(BOSS6_TYPE2_ACTION_WAIT);
         }
     }
 }
@@ -359,15 +359,15 @@ void TBoss6Type2::update_attack_sequence() {
         break;
     }
     if ((s32)state_timer == 54) {
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
     if (--state_timer < 0) {
         reset_attack_counter();
         if ((s32)berserk != 0) {
-            set_action_state(27);
+            set_action_state(BOSS6_TYPE2_ACTION_B_WAIT);
             return;
         }
-        set_action_state(0);
+        set_action_state(BOSS6_TYPE2_ACTION_WAIT);
     }
 }
 
@@ -394,9 +394,9 @@ void TBoss6Type2::update_iai() {
     if (state_timer == state_duration - swing_sound_time) {
         sound = 0x40069C05;
         switch ((s32)action_state) {
-        case 17:
-        case 20:
-        case 23:
+        case BOSS6_TYPE2_ACTION_IAI_F:
+        case BOSS6_TYPE2_ACTION_IAI_F2:
+        case BOSS6_TYPE2_ACTION_IAI_F3:
             sound = 0x40069C06;
             break;
         }
@@ -405,35 +405,35 @@ void TBoss6Type2::update_iai() {
     static s32 hit_time = (s32)(10.0f / boss6_type2_iai_speed);
     if (state_timer == state_duration - hit_time) {
         switch ((s32)action_state) {
-        case 17:
-        case 20:
-        case 23:
+        case BOSS6_TYPE2_ACTION_IAI_F:
+        case BOSS6_TYPE2_ACTION_IAI_F2:
+        case BOSS6_TYPE2_ACTION_IAI_F3:
             play_sound_effect(0x40069C07, &position, 0, 0);
             break;
         }
         spawn_sword_wave();
     }
     if (state_timer == 24) {
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
     if (--state_timer < 0) {
         switch ((s32)action_state) {
-        case 15:
-        case 16:
-        case 17:
+        case BOSS6_TYPE2_ACTION_IAI_L:
+        case BOSS6_TYPE2_ACTION_IAI_R:
+        case BOSS6_TYPE2_ACTION_IAI_F:
             if ((s32)berserk != 0) {
-                set_action_state(27);
+                set_action_state(BOSS6_TYPE2_ACTION_B_WAIT);
             } else {
-                set_action_state(0);
+                set_action_state(BOSS6_TYPE2_ACTION_WAIT);
             }
             break;
         default:
-            n = (s32)action_state - 15;
+            n = (s32)action_state - BOSS6_TYPE2_ACTION_IAI_L;
             grp = n / 3;
             idx = n % 3;
             idx = ((random_factor & 1) + idx);
             idx = (idx + 1) % 3;
-            set_action_state((idx + ((grp - 1) * 3) + 15));
+            set_action_state((idx + ((grp - 1) * 3) + BOSS6_TYPE2_ACTION_IAI_L));
             break;
         }
     }
@@ -479,7 +479,7 @@ void TBoss6Type2::update_chg_to_bsk() {
         }
         copy_anim_state();
         destroy_part(6);
-        set_action_state(27);
+        set_action_state(BOSS6_TYPE2_ACTION_B_WAIT);
     }
 }
 
@@ -510,7 +510,7 @@ void TBoss6Type2::update_attack_timer() {
                 spawn_particle_effect(&player->position, 54);
             }
         }
-        set_action_state(27);
+        set_action_state(BOSS6_TYPE2_ACTION_B_WAIT);
     }
 }
 
@@ -557,7 +557,7 @@ void TBoss6Type2::update_charge_timer() {
         state_progress = 0.0f;
         copy_anim_state();
         destroy_part(7);
-        set_action_state(0);
+        set_action_state(BOSS6_TYPE2_ACTION_WAIT);
     }
 }
 
@@ -575,26 +575,26 @@ void TBoss6Type2::select_next_state() {
     u16 client;
 
     if ((s32)state_timer == 0) {
-        if (get_phase() == 13) {
+        if (get_phase() == BOSS6_TYPE2_ACTION_BKJUMP) {
             if (is_phase_complete()) {
-                send_action_packet(26);
+                send_action_packet(BOSS6_TYPE2_ACTION_CHG_TO_CMN);
                 return;
             }
             if (possessed_client == NO_ENTITY_ID) {
                 client = is_falz_ready();
                 if (client != NO_ENTITY_ID) {
                     possess_target = client;
-                    send_action_packet(25);
+                    send_action_packet(BOSS6_TYPE2_ACTION_BSK_AGAIN);
                     return;
                 }
             }
         }
         if (should_back_jump()) {
-            send_action_packet(13);
+            send_action_packet(BOSS6_TYPE2_ACTION_BKJUMP);
             return;
         }
         if (should_use_dpb()) {
-            send_action_packet(14);
+            send_action_packet(BOSS6_TYPE2_ACTION_DPB);
             return;
         }
         update_attack_target();
@@ -603,7 +603,7 @@ void TBoss6Type2::select_next_state() {
 
 void TBoss6Type2::tick_b_wait_timer() {
     if (--state_timer < 0) {
-        set_action_state(34);
+        set_action_state(BOSS6_TYPE2_ACTION_WAITNEXT);
     }
 }
 
@@ -618,7 +618,7 @@ void TBoss6Type2::update_rock_spawn_state() {
     s32 d = state_duration - state_timer;
     if (state_timer >= 30 && d % 30 == 0) {
         spawn_rocks_around_players();
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
     select_next_state();
 }
@@ -632,7 +632,7 @@ void TBoss6Type2::act_b_walk() {
 
 void TBoss6Type2::idle_b_walk() {
     if (state_timer == 0) {
-        if ((s32)action_state == 29) {
+        if ((s32)action_state == BOSS6_TYPE2_ACTION_B_WALK_X1) {
             send_action_packet(choose_random_motion());
             return;
         }
@@ -646,18 +646,18 @@ void TBoss6Type2::update_zako_timer() {
     }
     update_zako();
     if (--state_timer < 0) {
-        set_action_state(34);
+        set_action_state(BOSS6_TYPE2_ACTION_WAITNEXT);
     }
 }
 
 void TBoss6Type2::select_action() {
-    if (actorFlags & 0x800) {
-        send_action_packet(35);
+    if (actorFlags & ACTOR_FLAG_DEAD) {
+        send_action_packet(BOSS6_TYPE2_ACTION_DEAD);
         return;
     }
     if ((s32)berserk != 0) {
-        send_action_packet(27);
+        send_action_packet(BOSS6_TYPE2_ACTION_B_WAIT);
         return;
     }
-    send_action_packet(0);
+    send_action_packet(BOSS6_TYPE2_ACTION_WAIT);
 }

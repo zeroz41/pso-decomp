@@ -4,6 +4,7 @@
 #include "types.h"
 #include "pso/object/base/TObjMotion.h"
 #include "pso/object/trap/TOTrap.h"
+#include "pso/system/Difficulty.h"
 #include "pso/object/trap/TOMineTrap.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/render/render_util.h"
@@ -21,7 +22,7 @@
 const char *TOTrap::class_name = "TOTrap";
 
 f32 TOTrap::scale_by_table_value(f32 table_value) {
-    f32 scale[4] = { 1.0f, 2.0f, 3.0f, 6.0f };
+    f32 scale[DIFFICULTY_COUNT] = { 1.0f, 2.0f, 3.0f, 6.0f };
     return table_value * scale[game_difficulty_selection];
 }
 

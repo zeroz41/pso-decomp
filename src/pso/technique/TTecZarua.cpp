@@ -17,6 +17,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TTecZarua::name = "TTecZarua";
 
@@ -120,7 +121,7 @@ void TTecZarua::create_instance(TObjBase *source, Vec *pos, Vec *target, s32 lev
 
 void TTecZarua::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 12;
+    hit.kind = ATTACK_KIND_ZALURE;
     hit.power = this->params.power;
     target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_ZALURE, -1);
 }

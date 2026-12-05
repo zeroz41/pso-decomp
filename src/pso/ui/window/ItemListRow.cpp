@@ -26,6 +26,7 @@
 #include <ginja/ScreenQuadDraw.h>
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/item/ItemType.h"
 
 // HUD sprite-sheet pixel origin (u, v) of each item icon, indexed by get_entry_ptr.
 extern const NJS_POINT2 status_disp_item_icon_coord_table[51] = {
@@ -448,39 +449,39 @@ void ItemListRow::select_item_icon(s32 item_data, u8 item_type, u8 item_group, s
         return;
     default:
         switch ((s32)item_type) {
-        case 1:
-            if (item_group == 3) {
+        case ITEM_TYPE_ARMOR:
+            if (item_group == ARMOR_GROUP_UNIT) {
                 this->category_icon = 4;
                 return;
             }
-            if (item_group == 2) {
+            if (item_group == ARMOR_GROUP_SHIELD) {
                 this->category_icon = 10;
                 return;
             }
             this->category_icon = 11;
             return;
-        case 2:
+        case ITEM_TYPE_MAG:
             this->category_icon = 3;
             return;
-        case 3:
-            if (item_group == 0) {
+        case ITEM_TYPE_TOOL:
+            if (item_group == TOOL_GROUP_MATE) {
                 this->category_icon = 5;
                 return;
             }
-            if (item_group == 1) {
+            if (item_group == TOOL_GROUP_FLUID) {
                 this->category_icon = 7;
                 return;
             }
-            if (item_group == 2) {
+            if (item_group == TOOL_GROUP_TECHNIQUE_DISK) {
                 this->category_icon = 6;
                 return;
             }
             this->category_icon = 8;
             return;
-        case 4:
+        case ITEM_TYPE_MESETA:
             this->category_icon = 9;
             return;
-        case 0:
+        case ITEM_TYPE_WEAPON:
         default:
             this->category_icon = 51;
             return;
@@ -565,7 +566,7 @@ void ItemListRow::update_item_icon_colors(TItem *item) {
     }
     player = get_player_by_client_id(this->client);
     if (player != 0) {
-        item_flags = item->test_item_flags(8);
+        item_flags = item->test_item_flags(ITEM_FLAG_EQUIPPED);
         usable_action_flags = item->get_usable_action_flags(0x10, player);
         equip_requirements = item->check_equip_requirements(player, &requirement);
         identified = item->is_identified();

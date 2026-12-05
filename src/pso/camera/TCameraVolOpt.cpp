@@ -1,4 +1,4 @@
-// The Vol Opt camera (mode 11), and the TCameraController virtuals that do
+// The Vol Opt camera (CAMERA_MODE_VOL_OPT), and the TCameraController virtuals that do
 // nothing.
 #include "types.h"
 #include "pso/camera/TCameraVolOpt.h"

@@ -24,6 +24,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/system/scene/TScene.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 const char TItemTimerEvent::class_name_string[] = "TItemTimerEvent";
 const char *TItemTimerEvent::class_name = TItemTimerEvent::class_name_string;
@@ -141,7 +142,7 @@ void TItemTimerEventHpDrain::advance_timer() {
 
 void TItemTimerEventHpDrain::apply_effect() {
     if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->obj_isState3_324() &&
-        !this->player->test_actor_flags(0x800)) {
+        !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         subtract_actor_hp(this->player, 1);
     }
 }
@@ -154,25 +155,25 @@ void TItemTimerEventTpDrain::advance_timer() {
 
 void TItemTimerEventTpDrain::apply_effect() {
     if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->obj_isState3_324() &&
-        !this->player->test_actor_flags(0x800)) {
+        !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         this->player->subtract_actor_tp(1);
     }
 }
 
 void TItemTimerEventHpRegen::apply_effect() {
-    if (!this->player->test_actor_flags(0x800)) {
+    if (!this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         add_actor_hp(this->player, 1);
     }
 }
 
 void TItemTimerEventTpRegen::apply_effect() {
-    if (!this->player->test_actor_flags(0x800)) {
+    if (!this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         add_actor_tp(this->player, 1);
     }
 }
 
 void TItemTimerEventPbCharge::apply_effect() {
-    if (!this->player->test_actor_flags(0x800)) {
+    if (!this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         this->player->gain_photon_blast_charge(1.0f);
     }
 }
@@ -193,7 +194,7 @@ void TItemTimerEventArmorParticle::apply_effect() {
     TParticleCtrl *particle;
 
     if (!this->player->is_body_collision_inactive() && !this->player->is_flag_20000_set()) {
-        if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->test_actor_flags(0x800)) {
+        if ((is_item_area_enabled(this->player->get_area()) == 1) && !this->player->test_actor_flags(ACTOR_FLAG_DEAD)) {
             particle = spawn_particle_effect_with_flags(&this->player->body_center, this->particle_id, 0x10);
             if (particle != 0) {
                 particle->set_owner_id(this->player->get_entity_id());
@@ -205,7 +206,7 @@ void TItemTimerEventArmorParticle::apply_effect() {
 void TItemTimerEventSlowCurse::apply_effect() {
     DirectAttackPayload attack;
     if (is_item_area_enabled(player->get_area()) == 1 && (1.0f / 32768.0f) * (f32)rand() < chance) {
-        attack.kind = 17;
+        attack.kind = ATTACK_KIND_SLOW;
         attack.power = 0.0f;
         player->receive_direct_attack(player, attack, NULL, -1, -1);
     }
@@ -214,7 +215,7 @@ void TItemTimerEventSlowCurse::apply_effect() {
 void TItemTimerEventConfusionCurse::apply_effect() {
     DirectAttackPayload attack;
     if (is_item_area_enabled(player->get_area()) == 1 && (1.0f / 32768.0f) * (f32)rand() < chance) {
-        attack.kind = 18;
+        attack.kind = ATTACK_KIND_CONFUSE;
         attack.power = 0.0f;
         player->receive_direct_attack(player, attack, NULL, -1, -1);
     }
@@ -223,7 +224,7 @@ void TItemTimerEventConfusionCurse::apply_effect() {
 void TItemTimerEventParalysisCurse::apply_effect() {
     DirectAttackPayload attack;
     if (is_item_area_enabled(player->get_area()) == 1 && (1.0f / 32768.0f) * (f32)rand() < chance) {
-        attack.kind = 16;
+        attack.kind = ATTACK_KIND_PARALYSIS;
         attack.power = 0.0f;
         player->receive_direct_attack(player, attack, NULL, -1, -1);
     }

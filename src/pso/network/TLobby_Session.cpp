@@ -354,7 +354,7 @@ GuildCardSaveData *TAdSinglePlyChrSelectGC::get_state() {
 }
 
 G_SendGuildCard_6x06::G_SendGuildCard_6x06() {
-    header.subcommand = 0x06;
+    header.subcommand = SUBCMD_6x06_SEND_GUILD_CARD;
     header.size = sizeof(G_SendGuildCard_6x06) / 4;
 }
 

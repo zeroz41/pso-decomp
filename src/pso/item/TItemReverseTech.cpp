@@ -96,7 +96,7 @@ void TItemReverseTech::init_scene() {
     new TCameraCtrl(tl_camera);
     Vec eye = { 0.0f, 0.0f, 0.0f };
     Vec at = { 0.0f, 0.0f, -100.0f };
-    TCameraCtrl::select_active_controller(9);
+    TCameraCtrl::select_active_controller(CAMERA_MODE_FIXED);
     set_active_camera_pose(&eye, &at);
     set_fallback_main_phase(MAIN_PHASE_TITLE);
     set_queued_main_phase(MAIN_PHASE_TITLE);
@@ -210,7 +210,7 @@ void TItemReverseTech::run_task() {
     Vec eye = { 0.0f, 0.0f, 0.0f };
     Vec at = { 0.0f, 0.0f, -100.0f };
 
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     set_active_camera_pose(&eye, &at);
     if (part_one != NULL && !part_one->all_parents_unqueued_for_destruction()) {
         part_one = NULL;

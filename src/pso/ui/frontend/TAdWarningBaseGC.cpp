@@ -15,6 +15,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/MallocLoadFilePrc.h"
+#include "pso/system/ControllerInputState.h"
 
 ARQRequest ad_warning_arq_request;
 u32 ad_warning_aram_base;
@@ -58,9 +59,9 @@ void TAdWarningBaseGC::update_state() {
         state = 2;
         break;
     case 2:
-        if (test_pressed_buttons_packed(a = &controller_physical_port_bank.controllers[0], 4) ||
-            test_controller_flag_4c_color(b = &controller_input_state.keyboard, 4) ||
-            test_pressed_buttons_packed(a, 2) || test_controller_flag_4c_color(b, 2)) {
+        if (test_pressed_buttons_packed(a = &controller_physical_port_bank.controllers[0], BUTTON_A) ||
+            test_controller_flag_4c_color(b = &controller_input_state.keyboard, BUTTON_A) ||
+            test_pressed_buttons_packed(a, BUTTON_B) || test_controller_flag_4c_color(b, BUTTON_B)) {
             state = 3;
             next_state = 4;
         }

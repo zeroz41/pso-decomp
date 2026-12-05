@@ -65,9 +65,9 @@ void TItemWeaponPanzerFaust::transform_model_node() {
                 child->scl[0] = 0.1f;
                 child->scl[1] = 0.1f;
                 child->scl[2] = 0.1f;
-                child->evalflags &= ~4;
+                child->evalflags &= ~NJD_EVAL_UNIT_SCL;
                 draw_ginja_object(second_model);
-                child->evalflags |= 4;
+                child->evalflags |= NJD_EVAL_UNIT_SCL;
                 child->scl[0] = 1.0f;
                 child->scl[1] = 1.0f;
                 child->scl[2] = 1.0f;

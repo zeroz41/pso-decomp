@@ -2,6 +2,7 @@
 #include "pso/player/PlayerClassTechniques.h"
 #include "pso/player/PlayerTechniqueState.h"
 #include "pso/technique/TechniqueId.h"
+#include "pso/player/PlayerClassFlags.h"
 
 // Technique power boost per class (19 techniques).
 static const f32 no_technique_boosts[TECHNIQUE_COUNT] = {
@@ -24,8 +25,8 @@ extern "C" {
 s8 clamp_class_index(s8 cls);
 }
 
-// Technique boost row per character class (12 classes).
-const f32 *class_technique_boost_table[12] = {
+// Technique boost row per character class.
+const f32 *class_technique_boost_table[CHAR_CLASS_COUNT] = {
     no_technique_boosts,        no_technique_boosts, no_technique_boosts,     no_technique_boosts,
     no_technique_boosts,        no_technique_boosts, fomarl_technique_boosts, fonewm_technique_boosts,
     fonewearl_technique_boosts, no_technique_boosts, fomar_technique_boosts,  no_technique_boosts,

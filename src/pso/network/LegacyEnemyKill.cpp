@@ -36,7 +36,7 @@ void handle_6x09_legacy_kill_enemy(G_LegacyKillEnemy_6x09 *cmd) {
         legacy_enemy_kill_received[id] = 1;
         TObjBase *enemy = (TObjBase *)get_enemy_entity(id);
         if (enemy != NULL) {
-            enemy->actorFlags |= 0x800;
+            enemy->actorFlags |= ACTOR_FLAG_DEAD;
         }
     }
 }

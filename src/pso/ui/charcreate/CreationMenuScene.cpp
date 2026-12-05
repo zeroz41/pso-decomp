@@ -62,7 +62,7 @@ void init_creation_menu_scene(void) {
     TCameraCtrl::reset_view_state();
     TCameraCtrl::init_default_view();
     new TCameraCtrl(tl_camera);
-    TCameraCtrl::select_active_controller(8);
+    TCameraCtrl::select_active_controller(CAMERA_MODE_CREATION);
     begin_creation_view();
     register_texture_f256_ad_pic_2();
     register_texture_f256_backtext();

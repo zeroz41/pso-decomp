@@ -15,6 +15,7 @@
 #include "pso/player/PrsTextureLoad.h"
 #include "pso/ui/Language.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 // The player texture list loaded for the title: the Japanese build's, and the English one the other
 // languages share (the loader below picks one by current_language).
@@ -41,11 +42,11 @@ void load_player_tex_texture() {
         return;
     }
     update_menu_cursor();
-    NJS_TEXLIST *lists[5] = {
+    NJS_TEXLIST *lists[LANGUAGE_COUNT] = {
         &player_tex_texture_list,     &player_tex_eng_texture_list, &player_tex_eng_texture_list,
         &player_tex_eng_texture_list, &player_tex_eng_texture_list,
     };
-    const char *files[5] = {
+    const char *files[LANGUAGE_COUNT] = {
         "f256_player_tex", "f256_player_tex_eng", "f256_player_tex_eng", "f256_player_tex_eng", "f256_player_tex_eng",
     };
     NJS_TEXLIST *list = lists[current_language];
@@ -113,8 +114,9 @@ void TAdTitleTexGC::update_title_tex_positions() {
 void TAdTitleTexGC::render() {
     if (TMainTask::get_render_pass() != 1) {
         render_status_pair((alpha << 24) | 0xFF0000 | 0xFFFF);
-        draw_status_texts((alpha << 24) | 0xFF0000 | 0xFFFF, (u8 *)(get_localized_text_entry(40, 0)),
-                          (u8 *)(get_localized_text_entry(40, 1)));
+        draw_status_texts((alpha << 24) | 0xFF0000 | 0xFFFF,
+                          (u8 *)(get_localized_text_entry(TEXT_GROUP_CANCEL_CONFIRM, TEXT_CANCEL_CONFIRM_CANCEL)),
+                          (u8 *)(get_localized_text_entry(TEXT_GROUP_CANCEL_CONFIRM, TEXT_CANCEL_CONFIRM_CONFIRM)));
     }
 }
 

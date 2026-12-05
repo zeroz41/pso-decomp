@@ -28,19 +28,22 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
+#include "pso/system/Difficulty.h"
+#include "pso/system/TextGroup.h"
+#include "pso/system/ControllerInputState.h"
 
 s32 multi_sel_rule;
 
 void apply_multi_sel_rule(void) {
     if (is_split_screen()) {
         switch (multi_sel_rule) {
-        case 1:
+        case MULTI_SEL_RULE_BATTLE:
             TLobby::set_player_count(1);
             break;
-        case 2:
+        case MULTI_SEL_RULE_CHALLENGE:
             enable_split_screen_challenge_mode();
             break;
-        case 0:
+        case MULTI_SEL_RULE_NORMAL:
             break;
         }
     }
@@ -73,7 +76,7 @@ s32 TAdMultiSelGameModeGC::is_mode_entry_enabled(s32 menu, u32 idx) {
     case 1:
         return 1;
     case 2:
-        if (multi_sel_rule == 1) {
+        if (multi_sel_rule == MULTI_SEL_RULE_BATTLE) {
             return idx == 0 ? 1 : 0;
         }
         return 1;
@@ -98,9 +101,12 @@ TWindowMenu *TAdMultiSelGameModeGC::build_mode_menu(s32 menu) {
         r = create_window_menu_default(&pos.p[menu], n);
         for (i = 0; i < n; i++) {
             if (is_mode_entry_enabled(menu, i)) {
-                r->add_text_entry(get_localized_text_entry(24, i + b.v[menu]), 6, i + a.v[menu]);
+                r->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, i + b.v[menu]), 6,
+                                  i + a.v[menu]);
             } else {
-                add_gray_text_entry(r, (const char *)(get_localized_text_entry(24, i + b.v[menu])), 6, i + a.v[menu]);
+                add_gray_text_entry(
+                    r, (const char *)(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, i + b.v[menu])), 6,
+                    i + a.v[menu]);
             }
             r->update_layout_height(206.0f);
             r->set_selected_index(a.v[menu]);
@@ -146,23 +152,23 @@ void TAdMultiSelGameModeGC::run_state_2() {
         } else if (menu->is_decided()) {
             switch (menu->get_selected_value()) {
             case 0:
-                multi_sel_rule = 0;
+                multi_sel_rule = MULTI_SEL_RULE_NORMAL;
                 break;
             case 1:
-                multi_sel_rule = 1;
+                multi_sel_rule = MULTI_SEL_RULE_BATTLE;
                 break;
             case 2:
-                multi_sel_rule = 2;
+                multi_sel_rule = MULTI_SEL_RULE_CHALLENGE;
                 break;
             }
             rule_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[5], multi_sel_rule + 9);
-            if (multi_sel_rule == 1 && multi_sel_episode == EPISODE_2) {
+            if (multi_sel_rule == MULTI_SEL_RULE_BATTLE && multi_sel_episode == EPISODE_2) {
                 multi_sel_episode = EPISODE_1;
                 select_episode(EPISODE_1);
                 episode_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[6], multi_sel_episode + 4);
             }
-            if (multi_sel_rule == 2 && game_difficulty_selection != 0) {
-                game_difficulty_selection = 0;
+            if (multi_sel_rule == MULTI_SEL_RULE_CHALLENGE && game_difficulty_selection != DIFFICULTY_NORMAL) {
+                game_difficulty_selection = DIFFICULTY_NORMAL;
                 difficulty_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[4], 0);
             }
             cursor->set_selection_state(1);
@@ -197,14 +203,15 @@ void TAdMultiSelGameModeGC::run_state_2() {
 void TAdMultiSelGameModeGC::run_state_1() {
     selection = cursor->selection_index();
     if (prev_selection != selection) {
-        guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(24, selection)));
+        guide->set_line(
+            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, selection)));
     }
     if (menu != NULL) {
         menu->queue_destruction();
         menu = NULL;
     }
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
+        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
         state = 3;
     } else if (cursor->confirmation_result() == 1) {
         switch (cursor->selection_index()) {
@@ -239,8 +246,8 @@ void TAdMultiSelGameModeGC::run_task() {
 s32 TAdMultiSelGameModeGC::get_max_difficulty_for_party_level() {
     s32 m;
     s32 i;
-    if (multi_sel_rule == 2) {
-        return 0;
+    if (multi_sel_rule == MULTI_SEL_RULE_CHALLENGE) {
+        return DIFFICULTY_NORMAL;
     }
     m = max_difficulty_level_stub();
     for (i = 0; i < 4; i++) {
@@ -252,12 +259,12 @@ s32 TAdMultiSelGameModeGC::get_max_difficulty_for_party_level() {
         }
     }
     if (m < 20) {
-        return 0;
+        return DIFFICULTY_NORMAL;
     }
     if (m < 40) {
-        return 1;
+        return DIFFICULTY_HARD;
     }
-    return (m < 80 ? -1 : 0) + 3;
+    return (m < 80 ? -1 : 0) + DIFFICULTY_ULTIMATE; // DIFFICULTY_VERY_HARD below 80
 }
 
 TAdMultiSelGameModeGC::~TAdMultiSelGameModeGC() {}
@@ -277,7 +284,7 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
     episode_text = 0;
     menu = 0;
     multi_sel_episode = get_episode();
-    if (multi_sel_rule == 1) {
+    if (multi_sel_rule == MULTI_SEL_RULE_BATTLE) {
         multi_sel_episode = EPISODE_1;
     }
     switch (multi_sel_episode) {
@@ -301,8 +308,8 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
         s32 max = get_max_difficulty_for_party_level();
         game_difficulty_selection = (game_difficulty_selection <= max) ? game_difficulty_selection : 0;
     }
-    if (multi_sel_rule == 2) {
-        game_difficulty_selection = 0;
+    if (multi_sel_rule == MULTI_SEL_RULE_CHALLENGE) {
+        game_difficulty_selection = DIFFICULTY_NORMAL;
     }
     difficulty_text =
         new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[4], game_difficulty_selection);

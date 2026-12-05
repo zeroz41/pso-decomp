@@ -48,6 +48,8 @@
 #include "pso/ui/window/TWindowSubEquipKind.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "fused.h"
+#include "pso/system/TextGroup.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TWindowSubMag::class_name = "TWindowSubMag";
 
@@ -88,7 +90,7 @@ s32 TWindowSubMagPhoton::get_selected_blast() {
 }
 
 const char *get_photon_blast_name(s32 blast) {
-    return text_language_group_table[8][blast];
+    return text_language_group_table[TEXT_GROUP_PHOTON_BLAST_NAMES][blast];
 }
 
 TWindowSubMag::TWindowSubMag(TWindowMainMenu *parent, s32 client) : TObject(parent) {
@@ -231,8 +233,8 @@ void TWindowSubMag::run_task() {
         }
         break;
     case 7:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = 5;
         } else if (TWindowSubItem::is_usable(player)) {
@@ -368,8 +370,8 @@ void *TWindowSubMag::create_action_menu(s32 id) {
     TItemMag *item;
     stats.init();
     item = static_cast<TItemMag *>(find_item_by_id(id));
-    window = create_titled_window_menu(get_window_layout_position(8), 2, TWindowSubStatusDisp::get_message_10(29),
-                                       client_id);
+    window = create_titled_window_menu(get_window_layout_position(8), 2,
+                                       TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE), client_id);
     window->set_depth(get_main_menu_layer_depth((u8 *)parent, 1));
     if (((s32(*)(TItemMag *))is_mag_full)(item) != 0) {
         add_gray_text_entry(window, (const char *)(TWindowSubStatusDisp::get_message_10(101)), 6, 1);

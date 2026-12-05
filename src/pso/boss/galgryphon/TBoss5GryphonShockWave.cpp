@@ -56,7 +56,7 @@ TBoss5GryphonShockWave::TBoss5GryphonShockWave(TObject *parent, TBoss5Gryphon *o
         this->duration = 30;
     }
     this->frame = 0;
-    this->state = 0;
+    this->state = GRYPHON_SHOCKWAVE_STATE_START;
 }
 
 TBoss5GryphonShockWave::~TBoss5GryphonShockWave() {
@@ -73,9 +73,9 @@ void TBoss5GryphonShockWave::run_task() {
         return;
     }
     switch (this->state) {
-    case 0:
-        this->state = 1;
-    case 1:
+    case GRYPHON_SHOCKWAVE_STATE_START:
+        this->state = GRYPHON_SHOCKWAVE_STATE_TRAVELLING;
+    case GRYPHON_SHOCKWAVE_STATE_TRAVELLING:
         TBoss8Dragon::eval_bezier_curve(this->path, 3, 0, &this->position, (f32)this->frame / (f32)this->duration);
         if (this->trail == NULL) {
             this->trail = spawn_continuous_particle_effect_with_flags(&this->position,
@@ -86,10 +86,10 @@ void TBoss5GryphonShockWave::run_task() {
         }
         if (this->frame++ > this->duration) {
             this->frame = 0;
-            this->state = 2;
+            this->state = GRYPHON_SHOCKWAVE_STATE_BURST;
         }
         break;
-    case 2:
+    case GRYPHON_SHOCKWAVE_STATE_BURST:
         particle = spawn_particle_effect_with_flags(&this->position, gryphon_shockwave_particle_ids_ptr[1], 0x40);
         if (particle != NULL) {
             attach_particle_model(particle, get_bml_model(boss5_gryphon_bml_resource, 0), boss5_gryphon_texture_list,
@@ -99,10 +99,10 @@ void TBoss5GryphonShockWave::run_task() {
         play_sound_effect(0x40033C13, &this->position, 0, 0);
         TBoss5Gryphon::apply_shockwave_hit(TBoss5Gryphon::get_instance(), &this->position);
         TBoss5GryphonTornado::spawn(this->m_up, this->owner, &this->position, this->target_client_id);
-        this->state = 3;
+        this->state = GRYPHON_SHOCKWAVE_STATE_DONE;
         this->queue_destruction();
         break;
-    case 3:
+    case GRYPHON_SHOCKWAVE_STATE_DONE:
         break;
     }
 }

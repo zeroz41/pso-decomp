@@ -25,6 +25,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "AngleUnits.h"
+#include "pso/system/Difficulty.h"
 
 s32 ending_sequence_active;
 s32 ending_movie_active_flag;
@@ -73,12 +74,12 @@ void exit_ending_sequence() {
 TEndingMovie::TEndingMovie() : TObject(tl_04) {
     ending_movie_active_flag = 0;
     switch (game_difficulty_selection) {
-    case 0:
-    case 1:
-    case 2:
+    case DIFFICULTY_NORMAL:
+    case DIFFICULTY_HARD:
+    case DIFFICULTY_VERY_HARD:
         new TMovie(tl_00, "ending_normal.sfd", TEndingMovie::finish_movie, 0, 1, 0);
         break;
-    case 3:
+    case DIFFICULTY_ULTIMATE:
         new TMovie(tl_00, "ending_normal.sfd", TEndingMovie::finish_movie, 0, 0, 0);
         break;
     }

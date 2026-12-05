@@ -278,7 +278,8 @@ void run_split_screen_frame(void) {
     } else {
         for (i = 0; i < TCameraCtrl::get_camera_id(); i++) {
             TCameraCtrl::set_mode(i);
-            if (TCameraCtrl::get_active_controller() != 5 && TCameraCtrl::get_active_controller() != 9) {
+            if (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED &&
+                TCameraCtrl::get_active_controller() != CAMERA_MODE_FIXED) {
                 if (i == 0) {
                     main_task.run_task();
                     draw_split_screen_hud();
@@ -304,7 +305,7 @@ void run_split_screen_frame(void) {
             }
         }
     }
-    TCameraCtrl::set_mode(100);
+    TCameraCtrl::set_mode(CAMERA_VIEW_FULL_SCREEN);
     TCameraCtrl::set_fullscreen_viewport();
     main_task.render_screen_overlay();
 }
@@ -474,12 +475,12 @@ void rebuild_area_keep_players() {
     create_quad_sprites();
     if (is_split_screen_active() == 1) {
         switch (get_game_play_mode()) {
-        case 0:
+        case GAME_PLAY_MODE_NORMAL:
             break;
-        case 1:
+        case GAME_PLAY_MODE_CHALLENGE:
             setup_split_screen();
             break;
-        case 2:
+        case GAME_PLAY_MODE_BATTLE:
             break;
         }
     }
@@ -534,12 +535,12 @@ void reload_offline_area() {
     }
     if (is_split_screen_active() == 1) {
         switch (get_game_play_mode()) {
-        case 0:
+        case GAME_PLAY_MODE_NORMAL:
             break;
-        case 1:
+        case GAME_PLAY_MODE_CHALLENGE:
             destroy_global();
             break;
-        case 2:
+        case GAME_PLAY_MODE_BATTLE:
             break;
         }
     }
@@ -649,8 +650,8 @@ void apply_char_to_players() {
 void recreate_split_screen_players(void) {
     if (is_split_screen_active() == 1) {
         switch (get_game_play_mode()) {
-        case 1:
-        case 2: {
+        case GAME_PLAY_MODE_CHALLENGE:
+        case GAME_PLAY_MODE_BATTLE: {
             s32 i;
             for (i = 0; i < 4; i++) {
                 TObjPlayer *player = get_player_by_client_id(i);

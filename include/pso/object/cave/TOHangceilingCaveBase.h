@@ -2,6 +2,7 @@
 #define PSO_OBJECT_CAVE_TOHANGCEILINGCAVEBASE_H
 #include "types.h"
 #include "pso/object/base/TObjChara.h"
+#include "pso/system/Difficulty.h"
 
 // Base of the TOHangceilingCave01 hanging-ceiling objects.
 class TObjPlayer;
@@ -45,7 +46,7 @@ LAYOUT_ASSERT(TOHangceilingCaveBase_size, sizeof(TOHangceilingCaveBase) == 0x360
 
 // calc_damage's damage multiplier for each difficulty (hang_ceiling_cave_scale_params).
 struct HangCeilingCaveDamageScale {
-    f32 by_difficulty[4];
+    f32 by_difficulty[DIFFICULTY_COUNT];
 };
 
 #endif

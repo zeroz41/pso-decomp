@@ -1,4 +1,5 @@
 #include "pso/enemy/EnemyTargeting.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/player/PlayerAttackParams.h"
 #include "pso/npc/TObjNpcEnemy.h"
@@ -60,6 +61,9 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/ActorStatusFlags.h"
 extern "C" {
 BmlResource *illGillResource;
 player_stats *ill_gill_boss_registration_id;
@@ -146,7 +150,7 @@ void TObjEneIllGill::free_effect() {
 
 TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
     m_name = TObjEneIllGill_class_name;
-    this->set_param(82);
+    this->set_param(RT_INDEX_ILL_GILL);
     this->apply_set_data(setData);
     this->clear_lobby_object_state();
     init_position_vectors();
@@ -319,7 +323,7 @@ void TObjEneIllGill::refresh_target() {
             target = 0;
             return;
         }
-        if (test_actor_flags(0x10)) {
+        if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
             i = 0;
             best = NO_ENTITY_ID;
             Vec v = ill_gill_target_zero_vec;
@@ -660,7 +664,7 @@ s32 TObjEneIllGill::is_target_in_attack_range() {
             s32 i;
             pl = this->target;
             if (((TObjPlayer *)pl)->check_player_flag1() == 1 ||
-                (enable_v2_features == 1 && pl->test_actor_flags(0x20))) {
+                (enable_v2_features == 1 && pl->test_actor_flags(ACTOR_STATUS_FREEZE))) {
                 this->attack_params = ill_gill_combat_parameter_variants[0];
                 if (dist <= (rad + this->attack_params->get_attack_range()) *
                                 (rad + this->attack_params->get_attack_range()) &&
@@ -934,7 +938,7 @@ void TObjEneIllGill::update_state_6() {
 void TObjEneIllGill::run_hit_reaction() {
     if (requested_action == 2 || requested_action == 3) {
         this->referenceHp = (s16)this->hp;
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFDFF);
+        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIT);
         this->hit_flags = 0;
         bodies->flags = (s32)(bodies->flags & 0xFBFFFFFF);
         return;
@@ -1317,7 +1321,7 @@ void TObjEneIllGill::update_charge_attack() {
                     p->apply_knockback_from_attacker(this, 2.0f * dmg);
                     *hit = p;
                     if (!is_split_screen() && local_client_id == p->get_entity_id()) {
-                        TCameraCtrl::set_shake_preset(1);
+                        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                     }
                 }
             }
@@ -1328,7 +1332,7 @@ void TObjEneIllGill::update_charge_attack() {
             f32 d2;
             f32 t;
             s32 c;
-            if (enable_v2_features == 1 && game_difficulty_selection == 3) {
+            if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 spd *= 2.0f;
             }
             this->enemy_turn_toward_dest((s32)(4.5f * (f32)prm->turn_speed));
@@ -1421,7 +1425,7 @@ void TObjIllGillKage::attack_target() {
     this->state = 1;
     player = get_player_by_client_id(this->target_id);
     if ((player != NULL) && player->is_locally_controlled() && player->all_parents_unqueued_for_destruction() &&
-        !player->test_actor_flags(0x800)) {
+        !player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         TObjPlayer::play_effect(player, this->timer, 3);
     }
 }

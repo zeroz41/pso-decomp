@@ -38,7 +38,7 @@ TBoss8DragonDemo::TBoss8DragonDemo(TObject *parent, s32 *flag, f32 frame_step) :
     playback.flags = 0;
     playback.frame = this->frame;
     playback.frame_step = this->frame_step;
-    activate_camera_mode(5);
+    activate_camera_mode(CAMERA_MODE_SCRIPTED);
     playback.play(ANGLE_DEGREES(72));
 }
 

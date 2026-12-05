@@ -21,13 +21,13 @@
 #include "ArrayCount.h"
 
 // amount weighted by the slot's per-target-kind factor: the bonus weight for
-// enemies flagged 0x10000000 (test_actor_flags), the normal weight otherwise.
+// player targets (ACTOR_FLAG_PLAYER), the normal weight otherwise.
 f32 damage_weight(DamageStatSlot *slot, TObject *target, s32 amount) {
     f32 v;
     f32 k = (f32)amount;
 
     v = slot->normal_weight;
-    if (static_cast<TObjCollidable *>(target)->test_actor_flags(0x10000000)) {
+    if (static_cast<TObjCollidable *>(target)->test_actor_flags(ACTOR_FLAG_PLAYER)) {
         v = slot->bonus_weight;
     }
     return k * v;
@@ -66,7 +66,7 @@ void G_DonateToPhotonBlast_6x38::send_state() {
 void G_DonateToPhotonBlast_6x38::init_subcommand_6x38() {
     target_client_id = NO_ENTITY_ID;
     unused = 0;
-    header.subcommand = 0x38;
+    header.subcommand = SUBCMD_6x38_DONATE_TO_PHOTON_BLAST;
     header.size = 2;
 }
 
@@ -89,7 +89,7 @@ void G_SetPhotonBlastReadyFlag_6x39::send() {
 }
 
 void G_SetPhotonBlastReadyFlag_6x39::init() {
-    header.subcommand = 0x39;
+    header.subcommand = SUBCMD_6x39_SET_PHOTON_BLAST_READY_FLAG;
     header.size = 1;
 }
 
@@ -99,7 +99,7 @@ void G_ClearPhotonBlastReadyFlag_6x3A::send() {
 }
 
 void G_ClearPhotonBlastReadyFlag_6x3A::init() {
-    header.subcommand = 0x3A;
+    header.subcommand = SUBCMD_6x3A_CLEAR_PHOTON_BLAST_READY_FLAG;
     header.size = 1;
 }
 
@@ -109,7 +109,7 @@ void G_ClearTemporaryPhotonBlastStateFlags_6x3B::send() {
 }
 
 void G_ClearTemporaryPhotonBlastStateFlags_6x3B::init() {
-    header.subcommand = 0x3B;
+    header.subcommand = SUBCMD_6x3B_CLEAR_TEMPORARY_PHOTON_BLAST_STATE_FLAGS;
     header.size = 1;
 }
 

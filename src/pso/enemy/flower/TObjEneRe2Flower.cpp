@@ -43,6 +43,8 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 const char *re2_flower_class_name = re2_flower_class_name_string;
 // The variant's movement block (dispatch_shared_handler_a of re2_flower_param_ids), set by the constructor.
@@ -166,11 +168,11 @@ TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData) : T
     }
     movementParameters = &re2_flower_setup_data;
     if (is_tower_variant()) {
-        initialize_enemy_state(83);
+        initialize_enemy_state(RT_INDEX_DEL_LILY);
     } else if (is_rare_variant()) {
-        initialize_enemy_state(14);
+        initialize_enemy_state(RT_INDEX_NAR_LILY);
     } else {
-        initialize_enemy_state(13);
+        initialize_enemy_state(RT_INDEX_POISON_LILY);
     }
     wall_reach = re2_flower_five;
     enemy_init_acquire_period(30);
@@ -197,7 +199,7 @@ TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData) : T
     update_body_colliders();
     transform_part_positions();
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
 TObjEneRe2Flower::~TObjEneRe2Flower() {
@@ -404,20 +406,20 @@ void TObjEneRe2Flower::noop() {}
 
 void TObjEneRe2Flower::state_hidden(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->set_intangible();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         transition_enemy_state(1);
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }
 
 void TObjEneRe2Flower::state_fade_in(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         set_intangible();
         clear_child_flags();
@@ -431,18 +433,18 @@ void TObjEneRe2Flower::state_fade_in(s32 reason) {
         }
         play_area_sound_effect(&position);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (appear_fade.advance_toward_max() != 0) {
             transition_enemy_state(2);
         }
     case 1:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_ground_contact();
         update_body_colliders();
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         flags &= ~8;
         break;
     }
@@ -450,7 +452,7 @@ void TObjEneRe2Flower::state_fade_in(s32 reason) {
 
 void TObjEneRe2Flower::state_wait(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         clear_child_flags();
@@ -458,14 +460,14 @@ void TObjEneRe2Flower::state_wait(s32 reason) {
         set_next_mode(2);
         enemy_clear_target();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (check_hit_flag() == 0 && update_linked_position(re2_flower_acquire_range) != 0) {
             transition_enemy_state(3);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
     case 1:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_ground_contact();
         update_body_colliders();
@@ -479,9 +481,9 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
     u16 idx;
 
     switch (reason) {
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 4:
+    case ENEMY_STATE_ENTER:
         if (mode == 2) {
             requested_action = 3;
         } else {
@@ -497,7 +499,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
             play_sound_effect(0x4003A840, &position, 0, 0);
         }
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (check_hit_flag() == 0) {
             d = destination_distance;
             if (d > re2_flower_lose_target_distance || current_target == NULL) {
@@ -512,7 +514,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         idx = NO_ENTITY_ID;
         if (tick_period_counter(this, &retarget_counter, 20) != 0) {
@@ -546,7 +548,7 @@ void TObjEneRe2Flower::state_chase_target(s32 reason) {
 void TObjEneRe2Flower::state_shoot(s32 reason) {
     Vec pos;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         clear_intangible();
         set_child_flags();
@@ -554,14 +556,14 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
         set_next_mode(3);
         charge_effect = NULL;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (check_hit_flag() == 0 && test_motion_held()) {
             transition_enemy_state(3);
             break;
         }
     case 1:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (charge_effect == NULL) {
             charge_effect = create_particle_emitter(&node_points[1], 209);
@@ -591,7 +593,7 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
         update_body_colliders();
         noop();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         if (charge_effect != NULL) {
             charge_effect->queue_destruction();
             charge_effect = NULL;
@@ -602,7 +604,7 @@ void TObjEneRe2Flower::state_shoot(s32 reason) {
 
 void TObjEneRe2Flower::state_attack(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 7;
         clear_intangible();
         set_child_flags();
@@ -612,13 +614,13 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
         state_timer = 0;
         swing_count = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (state_step >= 20) {
             transition_enemy_state(3);
         }
     case 1:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         enemy_validate_retained_target();
         switch (state_timer) {
@@ -648,7 +650,7 @@ void TObjEneRe2Flower::state_attack(s32 reason) {
         update_body_colliders();
         noop();
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         flags &= ~2;
         break;
     }

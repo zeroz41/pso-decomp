@@ -60,8 +60,10 @@ extern const char TChallenge_name_text[] = "TChallenge";
 const char *TChallenge::class_name = TChallenge_name_text;
 static const char ellipsis[] = "... ";
 static const s32 challenge_record_rank_slots[3] = { 0, 1, 2 };
-static const s32 challenge_record_time_offsets[3] = { 0, 9, 14 };
-static const s32 challenge_record_stage_counts[3] = { 9, 5, 9 };
+static const s32 challenge_record_time_offsets[3] = { 0, CHALLENGE_EP1_STAGE_COUNT,
+                                                      CHALLENGE_EP1_STAGE_COUNT + CHALLENGE_EP2_STAGE_COUNT };
+static const s32 challenge_record_stage_counts[3] = { CHALLENGE_EP1_STAGE_COUNT, CHALLENGE_EP2_STAGE_COUNT,
+                                                      CHALLENGE_EP1_STAGE_COUNT };
 
 s32 get_challenge_record_window_mode() {
     return challenge_mode_state.record_window_mode;
@@ -106,7 +108,7 @@ s32 challenge_set_stage_count(s32 slot) {
     if (slot < 3) {
         return challenge_record_stage_counts[resolve_challenge_record_set(slot)];
     }
-    return 5;
+    return CHALLENGE_EP2_STAGE_COUNT;
 }
 
 #pragma optimize_for_size off

@@ -99,7 +99,7 @@ void load_sin_board_image(const void *image, u32 size) {
         signboard_texture_list.textures = &sin_board_texture_name;
         signboard_texture_list.nbTexture = 1;
         set_render_rect(&sin_board_texture_surface, sin_board_texture_buffer, 0, 0, 0);
-        set_texture_name(&sin_board_texture_name, &sin_board_texture_surface, 0, 0x40000000);
+        set_texture_name(&sin_board_texture_name, &sin_board_texture_surface, 0, NJD_TEXATTR_TYPE_MEMORY);
         load_texture_if_valid(&signboard_texture_list);
     }
 }

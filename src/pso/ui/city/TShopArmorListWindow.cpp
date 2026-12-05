@@ -33,6 +33,7 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/item/shop/ShopSinglePurchase.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/item/ItemType.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -152,7 +153,7 @@ void TShopArmorListWindow::refresh_item_list() {
         }
     }
     if (item_list == NULL) {
-        item_list = create_item_list_window(get_shop_text(0x2A), item_count, player->get_entity_id());
+        item_list = create_item_list_window(get_shop_text(SHOP_TEXT_GUARDS_SHOP), item_count, player->get_entity_id());
     } else {
         item_list->save_cursor_selection();
         item_list->reset_list();
@@ -205,7 +206,7 @@ s32 TShopArmorListWindow::check_purchase_eligibility() {
     if (check_equip_requirements(player, r, &res) == 0) {
         return (res & 1) ? 2 : 3;
     }
-    if (stock[i].data1.data_u8[0] == 1 && stock[i].data1.data_u8[1] == 3) {
+    if (stock[i].data1.data_u8[0] == ITEM_TYPE_ARMOR && stock[i].data1.data_u8[1] == ARMOR_GROUP_UNIT) {
         can_equip = 0;
     } else {
         can_equip = 1;
@@ -283,8 +284,8 @@ void TShopArmorListWindow::open_menu_window() {
     if (this->choice_menu == NULL) {
         entity_id = this->player->get_entity_id();
         this->choice_menu = create_window_menu(get_window_layout_position(43), 2, entity_id);
-        this->choice_menu->add_text_entry(get_shop_text(4), 6, 0);
-        this->choice_menu->add_text_entry(get_shop_text(5), 6, 1);
+        this->choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY), 6, 0);
+        this->choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
         choice_menu->calc_window_size();
         this->choice_menu->align_menu_entry_positions();
         choice_menu->set_ready_flag();

@@ -31,6 +31,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/item/ItemType.h"
 
 static const Vec zonde_bolt_direction = { 0.0f, -1.0f, 0.0f };
 static const Angle3 inward_orbit_particle_dir = { 0, 0, ANGLE_DEGREES(90) };
@@ -146,7 +147,7 @@ void dispatch_weapon_special_effect(TObjChara *attacker, TObjBase *target, Vec *
     if (weapon == NULL) {
         return;
     }
-    if (((TItem *)weapon)->get_item_type() != 0) {
+    if (((TItem *)weapon)->get_item_type() != ITEM_TYPE_WEAPON) {
         return;
     }
     if (weapon->test_weapon_flags(0x400020) != 0U) {

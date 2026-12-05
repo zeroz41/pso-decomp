@@ -26,6 +26,8 @@
 #include "pso/network/TProtocol.h"
 #include "pso/network/InfoBoardState.h"
 #include "pso/network/InfoBoardRequests.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/system/TextGroup.h"
 
 const char *TWindowSubInformationBoard::class_name = "TWindowSubInformationBoard";
 
@@ -96,8 +98,8 @@ void TWindowSubInformationBoard::run_task() {
         request_info_board(&this->board);
         this->state = 4U;
     case 4:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = 5U;
         }
@@ -171,8 +173,8 @@ void TWindowSubInformationBoard::render() {}
 
 TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
     TWindowMenu *list;
-    list =
-        create_titled_window_menu_default(get_window_layout_position(164), 2, TWindowSubStatusDisp::get_message_10(29));
+    list = create_titled_window_menu_default(get_window_layout_position(164), 2,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(279)), 6, 3);
     } else {
@@ -196,7 +198,7 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
         return NULL;
     }
     w = create_titled_window_menu_default(get_window_layout_position(166), 12,
-                                          TWindowSubStatusDisp::get_message_10(29));
+                                          TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     // The packet's header flags carry the entry count; an entry with no text is listed grayed out.
     n = board->header.flags;
     it = board->entries;

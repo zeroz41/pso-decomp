@@ -54,6 +54,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 disp_data_part2 *npc_player_char_data_buffer;
 s32 quest_npc_visual_pending;
@@ -74,7 +75,7 @@ const char *npc_player_char_file_name = "npcplayerchar.dat";
 const char *TNpcPlayer::name = "TNpcPlayer";
 
 // clang-format off
-TNpcPlayer::AiParams npc_player_ai_templates[64] = {
+TNpcPlayer::AiParams npc_player_ai_templates[NPC_PLAYER_TEMPLATE_COUNT] = {
     {0, 4, TECHNIQUE_FLAGS_NONE, 100.0f, 10.0f, 13.0f, 30.0f, 30.0f, 100.0f, 0, 9, 15, 0, 50.0f},
     {1, 12, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 35.0f, 25.0f, 100.0f, 0, 9, 25, 90, 50.0f},
     {2, 20, TECHNIQUE_FLAGS_BARTA_GIBARTA, 100.0f, 10.0f, 15.0f, 40.0f, 30.0f, 100.0f, 2, 9, 30, 80, 50.0f},
@@ -703,7 +704,7 @@ TPlyInventoryItem npc_normal_set_34[5] = {
     { { 1, 0, 0, 0 }, 0, { { { 3, 0, 2, 0, 0, 0xa, 0, 0, 0, 0, 0, 0 } }, 0xffffffff, { { 0, 0, 0, 0 } } } },
     { { 1, 0, 0, 0 }, 0, { { { 3, 1, 2, 0, 0, 0xa, 0, 0, 0, 0, 0, 0 } }, 0xffffffff, { { 0, 0, 0, 0 } } } },
 };
-TPlyInventoryItem *npc_player_equipment_normal[64] = {
+TPlyInventoryItem *npc_player_equipment_normal[NPC_PLAYER_TEMPLATE_COUNT] = {
     npc_normal_set_00, npc_normal_set_01, npc_normal_set_02, npc_normal_set_03, npc_normal_set_04, npc_normal_set_05,
     npc_normal_set_06, npc_normal_set_04, npc_normal_set_02, npc_normal_set_09, npc_normal_set_10, npc_normal_set_11,
     npc_normal_set_12, npc_normal_set_13, npc_normal_set_03, npc_normal_set_15, npc_normal_set_16, npc_normal_set_17,
@@ -716,7 +717,7 @@ TPlyInventoryItem *npc_player_equipment_normal[64] = {
     npc_normal_set_51, npc_normal_set_03, npc_normal_set_17, npc_normal_set_57, npc_normal_set_04, npc_normal_set_40,
     npc_normal_set_60, npc_normal_set_60, npc_normal_set_25, npc_normal_set_57,
 };
-TPlyInventoryItem *npc_player_equipment_hard[64] = {
+TPlyInventoryItem *npc_player_equipment_hard[NPC_PLAYER_TEMPLATE_COUNT] = {
     npc_hard_set_00,   npc_hard_set_01,   npc_hard_set_02, npc_hard_set_03, npc_hard_set_04,   npc_normal_set_05,
     npc_normal_set_06, npc_hard_set_04,   npc_hard_set_02, npc_hard_set_09, npc_hard_set_10,   npc_hard_set_11,
     npc_hard_set_12,   npc_hard_set_13,   npc_hard_set_03, npc_hard_set_15, npc_hard_set_16,   npc_hard_set_17,
@@ -729,7 +730,7 @@ TPlyInventoryItem *npc_player_equipment_hard[64] = {
     npc_hard_set_51,   npc_hard_set_03,   npc_hard_set_02, npc_hard_set_57, npc_hard_set_04,   npc_hard_set_40,
     npc_hard_set_60,   npc_hard_set_60,   npc_hard_set_25, npc_hard_set_57,
 };
-TPlyInventoryItem *npc_player_equipment_very_hard[64] = {
+TPlyInventoryItem *npc_player_equipment_very_hard[NPC_PLAYER_TEMPLATE_COUNT] = {
     npc_hard_set_00,      npc_hard_set_01,      npc_hard_set_02,   npc_hard_set_03,      npc_hard_set_04,
     npc_normal_set_05,    npc_normal_set_06,    npc_hard_set_04,   npc_very_hard_set_08, npc_hard_set_09,
     npc_hard_set_10,      npc_very_hard_set_11, npc_hard_set_12,   npc_very_hard_set_13, npc_hard_set_03,
@@ -744,7 +745,7 @@ TPlyInventoryItem *npc_player_equipment_very_hard[64] = {
     npc_hard_set_03,      npc_hard_set_17,      npc_hard_set_57,   npc_hard_set_04,      npc_hard_set_40,
     npc_hard_set_60,      npc_hard_set_60,      npc_hard_set_25,   npc_hard_set_57,
 };
-TPlyInventoryItem *npc_player_equipment_ultimate[64] = {
+TPlyInventoryItem *npc_player_equipment_ultimate[NPC_PLAYER_TEMPLATE_COUNT] = {
     npc_hard_set_00,      npc_hard_set_01,      npc_hard_set_02,   npc_hard_set_03,      npc_hard_set_04,
     npc_normal_set_05,    npc_normal_set_06,    npc_hard_set_04,   npc_very_hard_set_08, npc_hard_set_09,
     npc_hard_set_10,      npc_very_hard_set_11, npc_hard_set_12,   npc_very_hard_set_13, npc_hard_set_03,
@@ -762,7 +763,7 @@ TPlyInventoryItem *npc_player_equipment_ultimate[64] = {
 
 void TNpcPlayer::ensure_rock_singleton() {
     if (npc_player_char_data_buffer == NULL) {
-        npc_player_char_data_buffer = new disp_data_part2[64];
+        npc_player_char_data_buffer = new disp_data_part2[NPC_PLAYER_TEMPLATE_COUNT];
     }
 }
 
@@ -784,36 +785,36 @@ TPlyCharData *TNpcPlayer::build_npc_player_record(s32 index) {
     delete[] npc_player_char_data_buffer;
     mode = game_difficulty_selection;
     npc_player_char_data_buffer = NULL;
-    if (mode >= 0 && mode <= 2) {
+    if (mode >= 0 && mode <= DIFFICULTY_VERY_HARD) {
         diff = mode;
     } else {
-        diff = 2;
+        diff = DIFFICULTY_VERY_HARD;
     }
     base = npc_player_ai_templates[index].base_level;
     lvl = base + diff * 25;
-    if (mode == 3) {
+    if (mode == DIFFICULTY_ULTIMATE) {
         lvl = base + 150;
     }
     if (lvl >= 198) {
         lvl = 198;
     }
     switch (mode) {
-    case 0:
+    case DIFFICULTY_NORMAL:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 1:
+    case DIFFICULTY_HARD:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 2:
+    case DIFFICULTY_VERY_HARD:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 3:
+    case DIFFICULTY_ULTIMATE:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl,
                                  &npc_player_char_data);
@@ -837,7 +838,7 @@ TPlyCharData *load_npc_player_template(s32 index) {
     if (npc_player_char_data_buffer != NULL) {
         return NULL;
     }
-    npc_player_char_data_buffer = new disp_data_part2[64];
+    npc_player_char_data_buffer = new disp_data_part2[NPC_PLAYER_TEMPLATE_COUNT];
     if (quest_npc_visual_pending != 0) {
         quest_npc_visual_pending = 0;
         copy_player_visual_record(&npc_player_visual_record, &quest_npc_visual_record);
@@ -849,36 +850,36 @@ TPlyCharData *load_npc_player_template(s32 index) {
     delete[] npc_player_char_data_buffer;
     mode = game_difficulty_selection;
     npc_player_char_data_buffer = NULL;
-    if (mode >= 0 && mode <= 2) {
+    if (mode >= 0 && mode <= DIFFICULTY_VERY_HARD) {
         diff = mode;
     } else {
-        diff = 2;
+        diff = DIFFICULTY_VERY_HARD;
     }
     base = npc_player_ai_templates[index].base_level;
     lvl = base + diff * 25;
-    if (mode == 3) {
+    if (mode == DIFFICULTY_ULTIMATE) {
         lvl = base + 150;
     }
     if (lvl >= 198) {
         lvl = 198;
     }
     switch (mode) {
-    case 0:
+    case DIFFICULTY_NORMAL:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_normal[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 1:
+    case DIFFICULTY_HARD:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_hard[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 2:
+    case DIFFICULTY_VERY_HARD:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_very_hard[index], lvl,
                                  &npc_player_char_data);
         break;
-    case 3:
+    case DIFFICULTY_ULTIMATE:
         TNpcPlayer::send_command(npc_player_visual_record.char_class, 5,
                                  (const TPlyInventoryItem *)npc_player_equipment_ultimate[index], lvl,
                                  &npc_player_char_data);
@@ -1017,8 +1018,8 @@ void TNpcPlayer::run_task() {
     if (self_view->player->is_inactive() &&
         ((self_view->player == NULL) || (((TObjPlayer *)self_view->player)->get_npc_controller() != NO_ENTITY_ID))) {
         init_state();
-        if (!(leader_view->player->actorFlags & 0x800)) {
-            if (self_view->player->actorFlags & 0x800) {
+        if (!(leader_view->player->actorFlags & ACTOR_FLAG_DEAD)) {
+            if (self_view->player->actorFlags & ACTOR_FLAG_DEAD) {
                 if (partner_counters.clamp(3, 1024) != 0) {
                     request_chatter(5);
                 } else if (partner_counters.is_reached(3, 0)) {
@@ -1430,7 +1431,7 @@ void TNpcPlayer::deliver_partner_action() {
     if ((ai_flags & NPC_AI_CHATTER_PENDING) && !(partner_chatter_flags & 2)) {
         deliver_partner_chatter();
     }
-    if (!self_view->player->test_action_mask(2)) {
+    if (!self_view->player->test_action_mask(PLAYER_ACTION_MASK_IDLE)) {
         return;
     }
     switch (ai_state) {
@@ -1676,7 +1677,7 @@ void TNpcPlayer::partner_observe_surroundings() {
     }
     if (self_view->check_moved() == 0) {
         if (ai_state == 1U) {
-            if (self_view->get_status() & 0x80) {
+            if (self_view->get_status() & NPC_STATUS_ENEMY_AHEAD) {
                 stuck_frames = 0;
                 still_frames = 0;
                 return;
@@ -1806,7 +1807,7 @@ void TNpcPlayer::select_path_waypoint() {
             }
             VecCopy(&steer_point, &midpoint);
         }
-    } else if (self_view->get_status() & 0x80) {
+    } else if (self_view->get_status() & NPC_STATUS_ENEMY_AHEAD) {
         VecCopy(&steer_point, &midpoint);
     } else if (stuck_frames >= 15 && stuck_frames < 30) {
         Vec d4;
@@ -1973,7 +1974,7 @@ s32 NpcPlayerView::update_conditions() {
     changed = 0;
     actor_hp = (f32)player->get_actor_hp();
     hp_ratio = actor_hp / (f32)player->get_hpmax();
-    if (status & 2) {
+    if (status & NPC_STATUS_ENEMIES_IN_RANGE) {
         if (hp_ratio <= 0.25f) {
             changed = 1;
             condition = condition | NPC_CONDITION_HP_LOW;
@@ -2124,7 +2125,7 @@ s32 NpcPlayerView::scan_nearby_enemies(Vec *pos, f32 range) {
     range = range * range;
     for (; i < TLobby::get_game_mode() + TObjEneDD::get_enemy_count(); i++) {
         actor = (TObjCollidable *)TObjPlayer::get_player_data(i);
-        if (!actor->is_active() || !(actor->actorFlags & 0x20000000)) {
+        if (!actor->is_active() || !(actor->actorFlags & ACTOR_FLAG_ENEMY)) {
             continue;
         }
         for (c = 0; c < actor->body_count; c++) {
@@ -2242,16 +2243,16 @@ s32 NpcPlayerView::probe_obstacles() {
         if ((actor != NULL) && !(actor->actorFlags & 0x80000000)) {
             contact = (CollisionBody *)probe->find_actor_body_contact(actor, 10000.0f);
             if (contact != NULL) {
-                if (actor->actorFlags & 0x40000000) {
+                if (actor->actorFlags & ACTOR_FLAG_OBJECT) {
                     if (!(contact->flags & 8) && !(contact->flags & 0x100) && !(contact->flags & 0x200)) {
                         copy_collision_body(&obstacle_body, contact);
                         obstacle_angle = actor->rotation.y;
                         status |= NPC_STATUS_OBSTACLE_AHEAD;
                         return 1;
                     }
-                } else if (actor->actorFlags & 0x20000000) {
+                } else if (actor->actorFlags & ACTOR_FLAG_ENEMY) {
                     if (!(contact->flags & 8) && !(contact->flags & 0x100) && !(contact->flags & 0x200)) {
-                        status |= 0x80;
+                        status |= NPC_STATUS_ENEMY_AHEAD;
                         return 1;
                     }
                 }

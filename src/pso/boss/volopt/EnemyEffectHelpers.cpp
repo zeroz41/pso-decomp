@@ -4,6 +4,7 @@
 #include "pso/system/AreaSound.h"
 #include "pso/boss/volopt/EnemyEffectHelpers.h"
 #include "pso/enemy/AreaSoundRemap.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #include "pso/system/vector.h"
 #include "pso/boss/volopt/TBoss3Volopt.h"
 #include "pso/map/FloorArea.h"
@@ -233,7 +234,7 @@ void play_area_se_with_particle(Vec *position) {
         play_sound_effect(0x4003AD3F, position, 0, 0);
         break;
     default:
-        play_sound_effect(::remap_area_sound_id(0x4003AD06, 0x1E), position, 0, 0);
+        play_sound_effect(::remap_area_sound_id(0x4003AD06, RT_INDEX_DELSABER), position, 0, 0);
         break;
     }
     VecCopy(&v, position);
@@ -271,7 +272,7 @@ void play_area_variant_sound(Vec *position) {
         play_sound_effect(0x4003AD3F, position, 0, 0);
         return;
     default:
-        play_sound_effect((int)(::remap_area_sound_id(0x4003AD06, 0x1E)), position, 0, 0);
+        play_sound_effect((int)(::remap_area_sound_id(0x4003AD06, RT_INDEX_DELSABER)), position, 0, 0);
         return;
     }
 }

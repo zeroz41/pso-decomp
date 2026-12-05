@@ -29,6 +29,7 @@
 #include "pso/ui/window/TWindowKeyBoardBase.h"
 #include "pso/ui/MenuText.h"
 #include "fused.h"
+#include "pso/system/TextGroup.h"
 
 char serial_hex_buffer[64];
 char serial_decimal_buffer[64];
@@ -116,7 +117,7 @@ TAdEnterSerialAccessGC::~TAdEnterSerialAccessGC() {
 }
 
 void TAdEnterSerialAccessGC::run_task() {
-    f32 x = 320.0f - (f32)(calc_text_width(get_localized_text_entry(23, 4)) >> 1);
+    f32 x = 320.0f - (f32)(calc_text_width(get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4)) >> 1);
     serial_entry_status_line_position.y = 250.0f;
     serial_entry_status_line_position.x = x;
     prev_state = input_state;
@@ -191,8 +192,8 @@ void TAdEnterSerialAccessGC::update_access_key_input() {
 
 void TAdEnterSerialAccessGC::update_text_input(s32 field) {
     char *text = keyboard_control->realloc_buffer();
-    if ((serial_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) ||
-        (serial_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
+    if ((serial_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
+        (serial_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
         switch (input_state) {
         case 3:
             break;
@@ -313,7 +314,7 @@ void TAdEnterSerialAccessGC::update_text_input(s32 field) {
 TWindowBase *TAdEnterSerialAccessGC::open_message_window(s32 text_index) {
     TWindowMessage *window = create_message_window_for_size(const_cast<NJS_POINT2 *>(&serial_message_window_position),
                                                             const_cast<NJS_POINT2 *>(&serial_message_window_size));
-    window->append_line(get_localized_text_entry(23, text_index), 1);
+    window->append_line(get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, text_index), 1);
     return window;
 }
 
@@ -497,7 +498,7 @@ void TAdEnterSerialAccessGC::draw_screen(void *window, void *context) {
     WindowDrawContext *draw_context = static_cast<WindowDrawContext *>(context);
     static_cast<TWindowBase *>(window)->draw_window_frame(draw_context);
     draw_menu_text_scaled(serial_entry_status_line_position.x, serial_entry_status_line_position.y, 0.8f,
-                          get_localized_text_entry(23, 4), -1);
+                          get_localized_text_entry(TEXT_GROUP_SERIAL_ENTRY, 4), -1);
     draw_serial_plates();
     draw_serial_chars(draw_context);
 }

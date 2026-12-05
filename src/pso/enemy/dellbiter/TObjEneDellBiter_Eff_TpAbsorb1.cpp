@@ -13,11 +13,12 @@
 #include "pso/boss/derolle/TObjBoss2Tunnel_Snapshot.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TObjEneDellBiter_Eff_Rush::class_name = "TObjEneDellBiter_Eff_Rush";
 const char *TObjEneDellBiter_Eff_TpAbsorb1::class_name = "TObjEneDellBiter_Eff_TpAbsorb1";
 extern const AreaAttackContact dell_biter_tp_absorb_hit_params = { 3.0f, 3 };
-extern const DirectAttackPayload dell_biter_tp_absorb_attack = { 0, 20.0f };
+extern const DirectAttackPayload dell_biter_tp_absorb_attack = { ATTACK_KIND_PHYSICAL, 20.0f };
 
 TObjEneDellBiter_Eff_Rush::TObjEneDellBiter_Eff_Rush(TObject *parent, TObjBase *source, TObjChara *recipient, f32 speed)
     : TObject(parent) {

@@ -15,6 +15,21 @@ struct CollisionBody;
 
 struct TBoss4DarkFalz;
 
+// The rows of boss4_type1_states, named after their name strings.
+enum TBoss4Type1_state {
+    BOSS4_TYPE1_STATE_APPEAR = 0,
+    BOSS4_TYPE1_STATE_WAITNEXT = 1,
+    BOSS4_TYPE1_STATE_MOVESTNDPOS = 2,
+    BOSS4_TYPE1_STATE_DEAD = 3,
+    BOSS4_TYPE1_STATE_WAITKILL = 4,
+    BOSS4_TYPE1_STATE_HAKILOOP = 5,
+    BOSS4_TYPE1_STATE_PAKULOOP = 6,
+    BOSS4_TYPE1_STATE_HAKIEND = 7,
+    BOSS4_TYPE1_STATE_BEAM_L = 8,
+    BOSS4_TYPE1_STATE_BEAM_R = 9,
+    BOSS4_TYPE1_STATE_TENCHU = 10,
+};
+
 struct TBoss4Type1 : public TObjEnemy {
     TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data);
     virtual ~TBoss4Type1();

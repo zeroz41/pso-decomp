@@ -24,11 +24,12 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *bringer_rush_effect_name = "TObjEneDf2Bringer_Eff_Rush";
 const char *bringer_tp_absorb_effect_name = "TObjEneDf2Bringer_Eff_TpAbsorb1";
 extern const AreaAttackContact bringer_tp_absorb_hit_params = { 3.0f, 3 };
-extern const DirectAttackPayload bringer_tp_absorb_attack = { 0, 20.0f };
+extern const DirectAttackPayload bringer_tp_absorb_attack = { ATTACK_KIND_PHYSICAL, 20.0f };
 
 Vec bringer_effect_vec_table[6];
 u32 bringer_effect_color_table[12];

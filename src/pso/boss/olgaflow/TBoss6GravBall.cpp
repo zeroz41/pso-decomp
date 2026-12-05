@@ -99,12 +99,12 @@ void TBoss6GravBall::update_state() {
         pull_players();
         play_persistent_sound(0x4003B51A, this, &ball_position, 0, 0);
         switch (owner->get_gravity_attack_state()) {
-        case 39:
+        case BOSS6_TYPE1_ACTION_WAITNEXT:
             return;
-        case 29:
+        case BOSS6_TYPE1_ACTION_DOWN_CENTOP:
             break;
-        case 30:
-        case 31:
+        case BOSS6_TYPE1_ACTION_LAND_CENTOP:
+        case BOSS6_TYPE1_ACTION_BOMB_CENTOP:
             destroy_part(0);
             destroy_part(1);
             destroy_part(2);
@@ -114,7 +114,7 @@ void TBoss6GravBall::update_state() {
             state = 1;
             play_sound_effect(0x4003B516, &ball_position, 0, 0);
             break;
-        case 32:
+        case BOSS6_TYPE1_ACTION_TKOF_CENTOP:
         default:
             queue_destruction();
             break;
@@ -152,11 +152,11 @@ void TBoss6GravBall::update_charge_effects() {
     charge_age = (s32)(charge_age + 1);
     age = (s32)(age + 1);
     switch (owner->get_gravity_attack_state()) {
-    case 29:
-    case 30:
-    case 39:
+    case BOSS6_TYPE1_ACTION_DOWN_CENTOP:
+    case BOSS6_TYPE1_ACTION_LAND_CENTOP:
+    case BOSS6_TYPE1_ACTION_WAITNEXT:
         return;
-    case 31:
+    case BOSS6_TYPE1_ACTION_BOMB_CENTOP:
         if ((s32)burst_played == 0) {
             spawn_particle_effect((&ball_position), 540);
             spawn_particle_effect((&ball_position), 541);
@@ -167,7 +167,7 @@ void TBoss6GravBall::update_charge_effects() {
         destroy_part(7);
         destroy_part(8);
         return;
-    case 32:
+    case BOSS6_TYPE1_ACTION_TKOF_CENTOP:
         destroy_part(4);
         destroy_part(3);
         destroy_part(5);

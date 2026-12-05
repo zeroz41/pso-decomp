@@ -15,8 +15,8 @@ struct TWindowMakeTeam : public TObject {
     static const char *class_name;
     u8 state;
     u8 flags;
-    s8 mode;
-    s8 selected_value;
+    s8 mode;           // game_play_mode_id picked for the new game
+    s8 selected_value; // difficulty_id picked for the new game
     s32 kind;
     char *name;
     char *comment;

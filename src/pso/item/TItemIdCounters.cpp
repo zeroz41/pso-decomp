@@ -27,6 +27,7 @@
 #include "pso/item/item_pmt.h"
 #include "pso/map/TSetManager.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 s32 lbl_805D54E0;
 s32 build_item_id_mode;
@@ -54,12 +55,12 @@ void G_DestroyFloorItem_6x5C::bswap() {
 }
 
 G_DropItem_DC_6x5F::G_DropItem_DC_6x5F() {
-    header.subcommand = 0x5F;
+    header.subcommand = SUBCMD_6x5F_DROP_ITEM;
     header.size = 10;
 }
 
 G_DropItem_PC_V3_BB_6x5F::G_DropItem_PC_V3_BB_6x5F() {
-    __base_G_DropItem_DC_6x5F.header.subcommand = 0x5F;
+    __base_G_DropItem_DC_6x5F.header.subcommand = SUBCMD_6x5F_DROP_ITEM;
     version[0] = 2;
     version[1] = 0;
     version[2] = 0;

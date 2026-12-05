@@ -153,7 +153,7 @@ TObjGoalWarpAncient::TObjGoalWarpAncient(TObject *parent, ObjectSetData *set_dat
     naka_textures = get_archive_textures(5);
     beam_motion = register_warp(0);
     naka_motion = register_warp(2);
-    if (get_game_play_mode() == 1 && (s32)set_params[2] >= 0) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE && (s32)set_params[2] >= 0) {
         queue_destruction();
     }
     if (is_split_screen() == 1) {

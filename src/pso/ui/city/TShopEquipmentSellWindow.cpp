@@ -30,6 +30,7 @@
 #include "pso/item/TItemList.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/item/ItemType.h"
 
 #pragma inline_depth(1)
 
@@ -244,7 +245,7 @@ void TShopEquipmentSellWindow::handle_selection() {
     if (is_decide_pressed()) {
         this->sell_count = 1;
         i = this->item_list->get_cursor_value();
-        if (this->entries[i].data.data1.data_u8[0] == 3) {
+        if (this->entries[i].data.data1.data_u8[0] == ITEM_TYPE_TOOL) {
             type = this->entries[i].data.get_stack_count();
             if (type > 1 && this->number_input == NULL) {
                 this->number_input =
@@ -258,8 +259,8 @@ void TShopEquipmentSellWindow::handle_selection() {
         }
         if (this->confirm_menu == NULL) {
             this->confirm_menu = create_window_menu(get_window_layout_position(43), 2, this->player->get_entity_id());
-            this->confirm_menu->add_text_entry(get_shop_text(6), 6, 0);
-            this->confirm_menu->add_text_entry(get_shop_text(7), 6, 1);
+            this->confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_SELL), 6, 0);
+            this->confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_SELL_CANCEL), 6, 1);
             this->confirm_menu->calc_window_size();
             this->confirm_menu->align_menu_entry_positions();
             this->confirm_menu->set_ready_flag();
@@ -280,8 +281,8 @@ void TShopEquipmentSellWindow::handle_input_window_result() {
     if (this->number_input != NULL && this->number_input->is_confirmed()) {
         if (confirm_menu == NULL) {
             this->confirm_menu = create_window_menu(get_window_layout_position(43), 2, this->player->get_entity_id());
-            this->confirm_menu->add_text_entry(get_shop_text(6), 6, 0);
-            this->confirm_menu->add_text_entry(get_shop_text(7), 6, 1);
+            this->confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_SELL), 6, 0);
+            this->confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_SELL_CANCEL), 6, 1);
             this->confirm_menu->calc_window_size();
             this->confirm_menu->align_menu_entry_positions();
             this->confirm_menu->set_ready_flag();

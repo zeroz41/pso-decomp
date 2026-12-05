@@ -65,7 +65,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts(TObjBase *src) {
         p = TObjPlayer::get_player_data(i);
         if (p == 0)
             continue;
-        if ((p->actorFlags & 0x20000000) || (p->actorFlags & 0x10000000)) {
+        if ((p->actorFlags & ACTOR_FLAG_ENEMY) || (p->actorFlags & ACTOR_FLAG_PLAYER)) {
             if ((u16)p->get_entity_id() == (u16)src->get_entity_id())
                 continue;
             r = collider->find_actor_body_contact(p, 10000.0f);
@@ -77,7 +77,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts(TObjBase *src) {
                 technique_contact_list.count = 15;
                 break;
             }
-        } else if ((p->actorFlags & 0x40000000) && !(p->actorFlags & 0x80000000)) {
+        } else if ((p->actorFlags & ACTOR_FLAG_OBJECT) && !(p->actorFlags & 0x80000000)) {
             if (collider->find_actor_body_contact(p, 10000.0f) != 0)
                 return 0;
         }
@@ -110,7 +110,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
         p = TObjPlayer::get_player_data(i);
         if (p == 0)
             continue;
-        if (p->actorFlags & 0x20000000) {
+        if (p->actorFlags & ACTOR_FLAG_ENEMY) {
             if ((u16)p->get_entity_id() != (u16)src->get_entity_id()) {
                 r = collider->find_actor_body_contact(p, 10000.0f);
                 if (r != 0) {
@@ -122,7 +122,7 @@ TechniqueContactList *TNeedleShoot::collect_contacts_from_game_mode(TObjBase *sr
                     }
                 }
             }
-        } else if ((p->actorFlags & 0x40000000) && !(p->actorFlags & 0x80000000)) {
+        } else if ((p->actorFlags & ACTOR_FLAG_OBJECT) && !(p->actorFlags & 0x80000000)) {
             if (collider->find_actor_body_contact(p, 10000.0f) != 0)
                 return 0;
         }
@@ -163,7 +163,7 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
             r = collider->find_actor_body_contact(p, 10000.0f);
             if (r == 0)
                 continue;
-            if ((p->actorFlags & 0x20000000) || (p->actorFlags & 0x10000000)) {
+            if ((p->actorFlags & ACTOR_FLAG_ENEMY) || (p->actorFlags & ACTOR_FLAG_PLAYER)) {
                 technique_contact_list.bodies[technique_contact_list.count] = r;
                 technique_contact_list.actors[technique_contact_list.count] = p;
                 if (++technique_contact_list.count >= 16) {
@@ -183,7 +183,7 @@ TechniqueContactList *TNeedleShoot::collect_technique_contacts(TObjBase *src) {
             r = collider->find_actor_body_contact(p, 10000.0f);
             if (r == 0)
                 continue;
-            if (p->actorFlags & 0x10000000) {
+            if (p->actorFlags & ACTOR_FLAG_PLAYER) {
                 technique_contact_list.bodies[technique_contact_list.count] = r;
                 technique_contact_list.actors[technique_contact_list.count] = p;
                 if (++technique_contact_list.count >= 16) {

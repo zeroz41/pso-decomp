@@ -9,6 +9,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/TObjChara.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *tec_kafun_class_name_ptr = "TTecKafun";
 
@@ -81,11 +82,11 @@ void TTecKafun::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
     hit.power = this->hit_value;
     switch (this->hit_kind) {
-    case 15:
-    case 16:
-    case 17:
-    case 18:
-        hit.kind = 0;
+    case ATTACK_KIND_POISON:
+    case ATTACK_KIND_PARALYSIS:
+    case ATTACK_KIND_SLOW:
+    case ATTACK_KIND_CONFUSE:
+        hit.kind = ATTACK_KIND_PHYSICAL;
         target->receive_direct_attack(this->source, hit, 0, -1, -1);
         hit.kind = this->hit_kind;
         target->receive_direct_attack(this->source, hit, 0, -1, -1);

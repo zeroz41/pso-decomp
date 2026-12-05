@@ -42,6 +42,7 @@ class TFontPlayerStatusHelp;
 #include "pso/player/PhotonChairSeat.h"
 #include "pso/player/PlayerActionPaletteState.h"
 #include "pso/player/PlayerActionProvider.h"
+#include "pso/player/PlayerActionState.h"
 #include "pso/player/PlayerIntraMapWarp.h"
 #include "pso/player/PhotonBlastAim.h"
 #include "pso/player/PlayerBattleScore.h"
@@ -267,7 +268,7 @@ struct TObjPlayer : public TObjChara {
     s32 language;
     s16 lobby_animation;
     u8 pad_3c2[0x2];
-    f32 lobby_animation_frame; // frame the lobby animation (action state 0x17) resumes at
+    f32 lobby_animation_frame; // frame the lobby animation (PLAYER_ACTION_LOBBY_ANIMATION) resumes at
     s32 entrance_id;
     u32 sent_status_flags;  // the status bits of actorFlags last sent as 6x0C/6x0D
     s32 controller_port;    // 0-3, set by init_control_mode for a local player
@@ -427,7 +428,8 @@ struct TObjPlayer : public TObjChara {
     int is_lock_on_flag_set();
     s16 get_kill_count();
     void set_kill_count(s16 count);
-    static void set_camera_mode(s32 camera_mode);
+    // Plays the music of a bgm_zone_category_id unless it is already the current zone.
+    static void set_camera_mode(s32 zone);
     s16 get_evp();
     int is_technique_charging();
     static s32 is_online();

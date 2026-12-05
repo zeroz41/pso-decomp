@@ -1,4 +1,6 @@
 #include "types.h"
+#include "pso/object/base/ActorStatusFlags.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/camera/TCameraController.h"
 #include "pso/camera/CameraHelpers.h"
 #include "pso/camera/TCameraFollow.h"
@@ -155,7 +157,7 @@ void TCameraFollow::run_task() {
         idle_frames = 0;
         fov = approach_angle_limited(fov, ANGLE_DEGREES(49), ANGLE_DEGREES(1));
     } else if (get_current_floor_area() == AREA_PIONEER2_EP1 || get_current_floor_area() == AREA_PIONEER2_EP2) {
-        if (!is_split_screen() && !test_previous_buttons_packed(&controller_input_state.controllers[3], 0x20000)) {
+        if (!is_split_screen() && !test_previous_buttons_packed(&controller_input_state.controllers[3], BUTTON_L)) {
             fov = approach_angle_limited(fov, ANGLE_DEGREES(77), ANGLE_DEGREES(1));
         }
     } else {
@@ -195,9 +197,9 @@ void TCameraFollow::run_task() {
             update_manual_camera();
         } else {
             actor_flags = this->actor->actorFlags;
-            if ((actor_flags & 0x100000) || (actor_flags & 0x20)) {
+            if ((actor_flags & 0x100000) || (actor_flags & ACTOR_STATUS_FREEZE)) {
                 idle_frames = 0;
-            } else if (actor_flags & 0x800) {
+            } else if (actor_flags & ACTOR_FLAG_DEAD) {
                 idle_frames = 0;
                 rotate_heading_by_stick();
             } else {
@@ -478,7 +480,8 @@ void TCameraFollow::update_follow_motion_state() {
             }
             player = this->actor;
             actor_flags = player->actorFlags;
-            if ((actor_flags & 0x100000) || (actor_flags & 0x20) || (player->mode == 8)) {
+            if ((actor_flags & 0x100000) || (actor_flags & ACTOR_STATUS_FREEZE) ||
+                (player->mode == PLAYER_ACTION_TECHNIQUE)) {
                 idle_frames = 0;
             }
             if (idle_frames > 250) {
@@ -536,7 +539,7 @@ void begin_conversation_camera() {
     s32 near_heading;
     TCameraFollow *camera;
     TObjPlayer *actor;
-    if (TCameraCtrl::view_state.controller == 0) {
+    if (TCameraCtrl::view_state.controller == CAMERA_MODE_FOLLOW) {
         camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller];
         camera->set_close_up(1);
         actor = camera->actor;
@@ -593,7 +596,7 @@ s32 TCameraFollow::is_side_obstructed(s32 heading) {
 
 void end_conversation_camera() {
     TCameraFollow *camera;
-    if (TCameraCtrl::view_state.controller == 0) {
+    if (TCameraCtrl::view_state.controller == CAMERA_MODE_FOLLOW) {
         camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller];
         if (camera != NULL) {
             camera->set_close_up(0);
@@ -603,7 +606,7 @@ void end_conversation_camera() {
 
 void request_follow_camera_recenter() {
     TCameraFollow *camera;
-    if (TCameraCtrl::view_state.controller == 0) {
+    if (TCameraCtrl::view_state.controller == CAMERA_MODE_FOLLOW) {
         camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller];
         if (camera != NULL) {
             camera->recenter_requested = 1;
@@ -728,9 +731,9 @@ void TCameraFollow::update_manual_camera() {
     }
     this->eye_offset.y = __fnmsubs(0.1f, y, this->eye_offset.y);
     this->eye_offset.z = __fnmsubs(0.1f, r, this->eye_offset.z);
-    if (pad->held & 0x10) {
+    if (pad->held & BUTTON_UP) {
         this->fov += ANGLE_DEGREES(1);
-    } else if (pad->held & 0x20) {
+    } else if (pad->held & BUTTON_DOWN) {
         this->fov -= ANGLE_DEGREES(1);
     }
     if (this->fov >= ANGLE_DEGREES(160)) {
@@ -745,7 +748,7 @@ s32 TCameraFollow::is_manual_camera_held() {
     if (is_split_screen()) {
         return 0;
     }
-    return ((u32)get_pad_slot(0x12)->held >> 17) & 1;
+    return (get_pad_slot(0x12)->held & BUTTON_L) != 0;
 }
 
 void TCameraFollow::set_pos_target(Vec *target_offset, Vec *eye_offset, s32 yaw) {

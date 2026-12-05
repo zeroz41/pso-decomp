@@ -66,7 +66,7 @@ struct TObjEneDD : public TObjEnemy {
     void reload_stats_keep_hp_tp(player_stats *base_stats, AttackParams *attack_stats,
                                  ActorParamBlock *resistance_stats);
     void reset_hp(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats);
-    void initialize_enemy_state(s32 parameter);
+    void initialize_enemy_state(s32 rt_index);
     s32 get_random_scaled();
     f32 rand_range(f32 low, f32 high);
     // target_attribute_mask bits 8, 4, 2 and 1 (what a weapon's attribute bonus targets).
@@ -74,9 +74,9 @@ struct TObjEneDD : public TObjEnemy {
     void add_machine_attribute();
     void add_altered_beast_attribute();
     void add_native_attribute();
-    static void inflict_slow(TObjChara *attacker, TObjChara *target);      // direct attack kind 17
-    static void inflict_paralysis(TObjChara *attacker, TObjChara *target); // kind 16
-    static void inflict_confusion(TObjChara *attacker, TObjChara *target); // kind 18
+    static void inflict_slow(TObjChara *attacker, TObjChara *target);      // ATTACK_KIND_SLOW
+    static void inflict_paralysis(TObjChara *attacker, TObjChara *target); // ATTACK_KIND_PARALYSIS
+    static void inflict_confusion(TObjChara *attacker, TObjChara *target); // ATTACK_KIND_CONFUSE
     static void inflict_poison(TObjChara *attacker, TObjChara *target);
     void emit_effect_at_position(const DragonAttackParams *params);
     static void emit_effect(TObjBase *owner, const Vec *pos, const DragonAttackParams *params);

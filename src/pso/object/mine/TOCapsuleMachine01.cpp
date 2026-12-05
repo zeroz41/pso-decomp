@@ -36,7 +36,7 @@ TOCapsuleMachine01::TOCapsuleMachine01(ObjectSetData *set_data) : TObjMapObject(
     texlist = capsule_machine01_model_resource->models[0].texlist;
     view_range = 500.0f;
     model_radius = 50.0f;
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     init_collision_body_parts(this, capsule_machine01_collision_body, 1);
     refresh_collision_body_centers();
     register_object_by_id();

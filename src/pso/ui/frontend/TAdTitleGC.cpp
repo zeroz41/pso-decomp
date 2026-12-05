@@ -16,6 +16,7 @@
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 // The title banner textures: English (title_midashi_texnames_eng/78) and Japanese (title_midashi_texnames/98) name lists and texlists.
 NJS_TEXNAME title_midashi_texnames_eng[2] = { { "f512_midashi_eng", 0, 0 }, { "f512_midashi_eng_b", 0, 0 } };
@@ -88,7 +89,7 @@ void TAdTitleGC::run_task() {
         alpha = 0xFF;
     }
     update_title_rects();
-    calc_text_pos(text_pos, get_localized_text_entry(19, title));
+    calc_text_pos(text_pos, get_localized_text_entry(TEXT_GROUP_SCREEN_TITLES, title));
 }
 
 // Per-rect slide-in factor update_title_rects scales the remaining frames by.
@@ -125,7 +126,8 @@ void TAdTitleGC::render() {
     draw_title_layer(title, 0x1FFFFFFF);
     set_color_blending_mode(0, 8);
     set_color_blending_mode(1, 6);
-    draw_title_text(this, text_pos, title, (alpha << 24) | 0xFF0000 | 0xFFFF, get_localized_text_entry(19, title));
+    draw_title_text(this, text_pos, title, (alpha << 24) | 0xFF0000 | 0xFFFF,
+                    get_localized_text_entry(TEXT_GROUP_SCREEN_TITLES, title));
     if (render_direct == 0) {
         restore_saved_depth_alpha_state();
     }

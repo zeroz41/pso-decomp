@@ -523,7 +523,7 @@ inline void TScene::begin_reflection_pass() {
 inline void GinjaRenderTarget::copy_efb_to_texture() {
     GXColor clear_color = { 0, 0, 0, 0 };
     GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
-    GXSetCopyClear(clear_color, 0xFFFFFF);
+    GXSetCopyClear(clear_color, GX_MAX_Z24);
     GXSetTexCopySrc(0, 0, 640, 480);
     GXSetTexCopyDst(640, 480, GX_TF_RGB565, GX_FALSE);
     GXCopyTex(texture_list.textures->texture->surface->header.pixels, GX_TRUE);

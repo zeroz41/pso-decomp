@@ -31,20 +31,20 @@ void TShopWindowBase::run_task() {
 }
 
 s32 TShopWindowBase::is_decide_pressed() {
-    if (controller_input_state.controllers[player->get_controller_port()].pressed_buttons & 4) {
+    if (controller_input_state.controllers[player->get_controller_port()].pressed_buttons & BUTTON_A) {
         return 1;
     }
-    if (test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+    if (test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
         return 1;
     }
     return 0;
 }
 
 s32 TShopWindowBase::is_cancel_pressed() {
-    if (controller_input_state.controllers[player->get_controller_port()].pressed_buttons & 2) {
+    if (controller_input_state.controllers[player->get_controller_port()].pressed_buttons & BUTTON_B) {
         return 1;
     }
-    return test_controller_flag_4c_color(&controller_input_state.keyboard, 2) ? 1 : 0;
+    return test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B) ? 1 : 0;
 }
 
 u16 TShopWindowBase::get_player_entity_id() {

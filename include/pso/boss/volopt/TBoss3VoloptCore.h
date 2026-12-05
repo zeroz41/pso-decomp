@@ -8,6 +8,19 @@
 struct BmlResource;
 class TBoss3Volopt;
 
+// The modes, named after their handlers in dispatch_reaction_state; run_death_reaction requests
+// VOLOPT_CORE_MODE_DEATH.
+enum TBoss3VoloptCore_mode {
+    VOLOPT_CORE_MODE_FREEZE = 0,
+    VOLOPT_CORE_MODE_ORBIT = 1,
+    VOLOPT_CORE_MODE_CHARGE = 2,
+    VOLOPT_CORE_MODE_GRABBED = 4,
+    VOLOPT_CORE_MODE_DEATH = 5,
+    VOLOPT_CORE_MODE_SPIN = 7,
+    VOLOPT_CORE_MODE_ORBIT_END = 9,
+    VOLOPT_CORE_MODE_TOPPLE = 10,
+};
+
 class TBoss3VoloptCore : public TObjEnemyCustom {
 public:
     TBoss3VoloptCore(TBoss3Volopt *parent, u16 id, s32 param);

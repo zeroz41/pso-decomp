@@ -24,6 +24,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerSlots.h"
+#include "pso/object/base/AttackKind.h"
 
 BmlResource *gigue_missile_resource;
 const char *me1_gi_gue_missile_name = "TObjEneMe1GiGueMissile";
@@ -114,7 +115,7 @@ void TObjEneMe1GiGueMissile::explode(const Vec *pos) {
         p = get_player_by_client_id(i);
         if (p != NULL && horizontal_distance_squared(&p->position, pos) <= 1600.0f) {
             DirectAttackPayload hit;
-            hit.kind = 0;
+            hit.kind = ATTACK_KIND_PHYSICAL;
             hit.power = power;
             if (p->receive_direct_attack(owner, hit, NULL, -1, -1) > 0.0f) {
                 p->set_actor_flags(0x600);

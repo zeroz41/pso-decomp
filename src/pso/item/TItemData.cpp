@@ -46,6 +46,9 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/item/ItemType.h"
+#include "pso/system/TextGroup.h"
+#include "pso/object/base/AttackKind.h"
 
 static const ItemIconIndexTable item_icon_index_by_category_table = { { 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,
                                                                         1, 3, 2 } };
@@ -59,11 +62,11 @@ const char *TWindowSubStatusDisp::get_meseta_unit() {
 }
 
 const char *get_text_collection(s32 index) {
-    return text_language_group_table[0][index];
+    return text_language_group_table[TEXT_GROUP_ITEM_NAMES][index];
 }
 
 const char *get_item_description_text(s32 name) {
-    return text_language_group_table[1][name];
+    return text_language_group_table[TEXT_GROUP_ITEM_DESCRIPTIONS][name];
 }
 
 s32 TObjPlayer::can_use_more_materials_for_class() {
@@ -127,7 +130,7 @@ void TItemData::set_stack_count(u8 count) {
         data1.data_u8[5] = count;
         return;
     }
-    if (data1.data_u8[0] == 3) {
+    if (data1.data_u8[0] == ITEM_TYPE_TOOL) {
         data1.data_u8[5] = 0;
     }
 }
@@ -146,19 +149,19 @@ s32 TItemData::get_stack_count() {
 
 void TItemData::init_meseta(s32 amount) {
     init();
-    data1.data_u8[0] = 4;
+    data1.data_u8[0] = ITEM_TYPE_MESETA;
     data2.data_u32 = amount;
 }
 
 s32 TItemData::check_item_flags() {
-    if (((u8)this->data1.data_u8[0] == 0) && (this->data1.data_u8[4] & 0x80)) {
+    if (((u8)this->data1.data_u8[0] == ITEM_TYPE_WEAPON) && (this->data1.data_u8[4] & 0x80)) {
         return is_wrapped() ? 1 : 0;
     }
     return 1;
 }
 
 void TItemData::clear_unidentified_flag() {
-    if (this->data1.data_u8[0] == 0) {
+    if (this->data1.data_u8[0] == ITEM_TYPE_WEAPON) {
         this->data1.data_u8[4] &= 0x7F;
     }
 }
@@ -166,20 +169,20 @@ void TItemData::clear_unidentified_flag() {
 s32 TItemData::get_base_rarity() {
     ItemToolPmt *p;
     switch (data1.data_u8[0]) {
-    case 0:
-    case 1:
+    case ITEM_TYPE_WEAPON:
+    case ITEM_TYPE_ARMOR:
         p = (ItemToolPmt *)lookup_item_pmt_record(data1.data_u8);
         if (p != NULL) {
             return get_item_star_count(p->id);
         }
         break;
-    case 3:
+    case ITEM_TYPE_TOOL:
         p = (ItemToolPmt *)lookup_item_pmt_record(data1.data_u8);
         if (p != NULL && (p->flags & 0x80)) {
             return 12;
         }
         break;
-    case 2:
+    case ITEM_TYPE_MAG:
         if (data1.data_u8[1] >= 0x28) {
             return 12;
         }
@@ -195,7 +198,7 @@ int TItemData::calc_display_grade() {
 
     base_rarity = get_base_rarity();
     switch ((s32)(u8)this->data1.data_u8[0]) {
-    case 0:
+    case ITEM_TYPE_WEAPON:
         if ((u8)base_rarity < 9U) {
             temp_b = this->data1.data_u8[4];
             if (!(temp_b & 0x80)) {
@@ -205,8 +208,8 @@ int TItemData::calc_display_grade() {
             base_rarity = 0;
         }
         break;
-    case 1:
-        if ((u8)this->data1.data_u8[1] == 3) {
+    case ITEM_TYPE_ARMOR:
+        if ((u8)this->data1.data_u8[1] == ARMOR_GROUP_UNIT) {
             rarity_modifier = get_unit_modifier(data1.data_u8);
             if (rarity_modifier < 0) {
                 base_rarity -= 1;
@@ -225,25 +228,25 @@ int TItemData::calc_display_grade() {
 void *lookup_item_pmt_record(u8 *item) {
     void *r = 0;
     switch (item[0]) {
-    case 0:
+    case ITEM_TYPE_WEAPON:
         r = get_item_pmt_record(item[1], item[2]);
         break;
-    case 1:
+    case ITEM_TYPE_ARMOR:
         switch (item[1]) {
-        case 1:
-        case 2:
+        case ARMOR_GROUP_FRAME:
+        case ARMOR_GROUP_SHIELD:
             r = get_armor_pmt_record(item[1], item[2]);
             break;
-        case 3:
+        case ARMOR_GROUP_UNIT:
             r = get_pmt_record_by_index(item[2]);
             break;
         }
         break;
-    case 2:
+    case ITEM_TYPE_MAG:
         r = get_pmt_record(item[1]);
         break;
-    case 3:
-        if (item[1] == 2) {
+    case ITEM_TYPE_TOOL:
+        if (item[1] == TOOL_GROUP_TECHNIQUE_DISK) {
             if (item[2] <= 29) {
                 r = get_pmt_record_by_type_id(item[1], item[4]);
             }
@@ -268,7 +271,7 @@ void TItemData::format_item_name(char *buf) {
     if (buf == NULL) {
         return;
     }
-    if (data1.data_u8[0] == 4) {
+    if (data1.data_u8[0] == ITEM_TYPE_MESETA) {
         sprintf(buf, "%d%s", data2.meseta, TWindowSubStatusDisp::get_meseta_unit());
         return;
     }
@@ -283,7 +286,7 @@ void TItemData::format_item_name(char *buf) {
         return;
     }
     t = data1.data_u8[0];
-    if (t == 0) {
+    if (t == ITEM_TYPE_WEAPON) {
         if (is_custom_name_srank()) {
             memset(tmp, 0, sizeof(tmp));
             decode_packed_name_chars(tmp);
@@ -324,7 +327,7 @@ void TItemData::format_item_name(char *buf) {
         } else {
             sprintf(buf, "%s", name);
         }
-    } else if (t == 3 && data1.data_u8[1] == 2) {
+    } else if (t == ITEM_TYPE_TOOL && data1.data_u8[1] == TOOL_GROUP_TECHNIQUE_DISK) {
         u8 f = data1.data_u8[4];
         if (f < TECHNIQUE_COUNT) {
             switch (f) {
@@ -347,7 +350,7 @@ void TItemData::format_item_name(char *buf) {
         } else {
             sprintf(buf, name);
         }
-    } else if (t == 1 && data1.data_u8[1] == 3) {
+    } else if (t == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_UNIT) {
         memset(sign, 0, sizeof(sign));
         unit = static_cast<UnitPmtEntry *>(lookup_item_pmt_record(data1.data_u8));
         if (unit != NULL) {
@@ -389,13 +392,13 @@ const char *format_item_description(TItemData *item) {
             if (name == 0x1F4) {
                 return empty_string;
             }
-            if (item->data1.data_u8[0] == 0) {
+            if (item->data1.data_u8[0] == ITEM_TYPE_WEAPON) {
                 if (item->is_rare_item() && !item->check_item_flags()) {
                     format = get_item_description_text(0x17E);
                 } else {
                     format = get_item_description_text(name);
                 }
-            } else if (item->data1.data_u8[0] == 1 && item->data1.data_u8[1] == 3) {
+            } else if (item->data1.data_u8[0] == ITEM_TYPE_ARMOR && item->data1.data_u8[1] == ARMOR_GROUP_UNIT) {
                 if (name < 0x2E2) {
                     if (p != NULL && out != NULL && p->stat != 28) {
                         sprintf(out, get_item_description_text(name),
@@ -422,7 +425,7 @@ extern "C" {
 const char *TItemData::calc_buy_price() {
     u8 special;
 
-    if ((u8)this->data1.data_u8[0] == 0) {
+    if ((u8)this->data1.data_u8[0] == ITEM_TYPE_WEAPON) {
         special = this->data1.data_u8[4];
         if ((special != 0) && (special < 0x29U) && !is_rare_item()) {
             if (check_item_flags() == 1) {
@@ -466,7 +469,7 @@ s32 TItemData::calc_price() {
     s32 i;
     price = 0;
     switch (data1.data_u8[0]) {
-    case 0:
+    case ITEM_TYPE_WEAPON:
         if (data1.data_u8[4] & 0x80) {
             price = 8;
         } else if (is_rare_item()) {
@@ -493,10 +496,10 @@ s32 TItemData::calc_price() {
         }
         break;
 
-    case 1:
+    case ITEM_TYPE_ARMOR:
         if (is_rare_item()) {
             price = 80;
-        } else if (data1.data_u8[1] != 3) {
+        } else if (data1.data_u8[1] != ARMOR_GROUP_UNIT) {
             coef = get_item_price_coefficient(data1.data_u8[0], data1.data_u8[1]);
             // A shield's record has the same DFP, EVP and level fields.
             armor = (ArmorPmtEntry *)lookup_item_pmt_record(data1.data_u8);
@@ -517,14 +520,14 @@ s32 TItemData::calc_price() {
         }
         break;
 
-    case 4:
+    case ITEM_TYPE_MESETA:
         price = data2.meseta;
         break;
 
-    case 3: {
+    case ITEM_TYPE_TOOL: {
         ItemToolPmt *tool = (ItemToolPmt *)lookup_item_pmt_record(data1.data_u8);
         if (tool != 0) {
-            if (data1.data_u8[1] != 2) {
+            if (data1.data_u8[1] != TOOL_GROUP_TECHNIQUE_DISK) {
                 price = tool->cost;
             } else {
                 price = tool->cost * ((u8)(data1.data_u8[2] + 1));
@@ -533,7 +536,7 @@ s32 TItemData::calc_price() {
         break;
     }
 
-    case 2:
+    case ITEM_TYPE_MAG:
         price = (s32)(((f32)(data1.data_u8[2] + 1)) * get_item_price_coefficient(data1.data_u8[0], data1.data_u8[1]));
         break;
     }
@@ -556,23 +559,23 @@ void TItemData::apply_equip_effects(TObjPlayer *owner, AttackParams *attack, Act
         get_set_bonus_multiplier(owner);
         calc_clock_bonus(owner);
         switch ((s32)(this->data1.data_u8[0])) {
-        case 0:
+        case ITEM_TYPE_WEAPON:
             add_weapon_stat_bonuses(owner, attack, params, stats, hp_tp);
             break;
-        case 1:
+        case ITEM_TYPE_ARMOR:
             switch ((s32)(this->data1.data_u8[1])) {
-            case 1:
+            case ARMOR_GROUP_FRAME:
                 add_armor_stat_contribution(owner, attack, params, stats, hp_tp);
                 break;
-            case 2:
+            case ARMOR_GROUP_SHIELD:
                 add_shield_stat_contribution(owner, attack, params, stats, hp_tp);
                 break;
-            case 3:
+            case ARMOR_GROUP_UNIT:
                 apply_unit_stat_bonus(owner, attack, params, stats, hp_tp);
                 break;
             }
             break;
-        case 2:
+        case ITEM_TYPE_MAG:
             add_mag_stat_bonuses(owner, attack, params, stats, hp_tp);
             break;
         }
@@ -583,13 +586,13 @@ void TItemData::apply_equip_effects(TObjPlayer *owner, AttackParams *attack, Act
 
 f32 TItemData::get_set_bonus_multiplier(TObjPlayer *player) {
     switch (data1.data_u8[0]) {
-    case 0:
+    case ITEM_TYPE_WEAPON:
         return get_weapon_set_multiplier(player);
-    case 1:
+    case ITEM_TYPE_ARMOR:
         switch (data1.data_u8[1]) {
-        case 1:
+        case ARMOR_GROUP_FRAME:
             return get_armor_set_multiplier(player);
-        case 2:
+        case ARMOR_GROUP_SHIELD:
             return get_shield_set_multiplier(player);
         }
         break;
@@ -720,7 +723,7 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
     case 40:
         a1 = player->get_equipped_weapon();
         b1 = player->get_equipped_shield();
-        if (a1 != NULL && b1 != NULL && a1->get_item_group() == 1 && a1->get_item_index() == 5 &&
+        if (a1 != NULL && b1 != NULL && a1->get_item_group() == WEAPON_GROUP_SABER && a1->get_item_index() == 5 &&
             b1->get_item_index() == 38) {
             v = 1.5f;
         }
@@ -728,7 +731,7 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
     case 38:
         a2 = player->get_equipped_weapon();
         b2 = player->get_equipped_shield();
-        if (a2 != NULL && b2 != NULL && a2->get_item_group() == 2 && a2->get_item_index() == 5 &&
+        if (a2 != NULL && b2 != NULL && a2->get_item_group() == WEAPON_GROUP_SWORD && a2->get_item_index() == 5 &&
             b2->get_item_index() == 36) {
             v = 1.5f;
         }
@@ -736,7 +739,7 @@ f32 TItemData::get_armor_set_multiplier(TObjPlayer *player) {
     case 39:
         a3 = player->get_equipped_weapon();
         b3 = player->get_equipped_shield();
-        if (a3 != NULL && b3 != NULL && a3->get_item_group() == 6 && a3->get_item_index() == 6 &&
+        if (a3 != NULL && b3 != NULL && a3->get_item_group() == WEAPON_GROUP_HANDGUN && a3->get_item_index() == 6 &&
             b3->get_item_index() == 37) {
             v = 1.5f;
         }
@@ -765,14 +768,14 @@ f32 TItemData::get_shield_set_multiplier(TObjPlayer *player) {
     switch ((s32)set_id) {
     case 26:
         weapon = player->get_equipped_weapon();
-        if ((weapon != 0) && (weapon->get_item_group() == 26)) {
+        if ((weapon != 0) && (weapon->get_item_group() == WEAPON_GROUP_DELSABERS_BUSTER)) {
             multiplier = 2.0f;
         }
         break;
     case 38:
         item = player->get_equipped_weapon();
         partner = player->get_equipped_armor();
-        if (((((item != NULL) && (partner != NULL)) && (item->get_item_group() == 1)) &&
+        if (((((item != NULL) && (partner != NULL)) && (item->get_item_group() == WEAPON_GROUP_SABER)) &&
              (item->get_item_index() == 5)) &&
             (partner->get_item_index() == 40)) {
             multiplier = 1.5f;
@@ -781,7 +784,7 @@ f32 TItemData::get_shield_set_multiplier(TObjPlayer *player) {
     case 36:
         weapon_2 = player->get_equipped_weapon();
         partner_2 = player->get_equipped_armor();
-        if (((((weapon_2 != NULL) && (partner_2 != NULL)) && (weapon_2->get_item_group() == 2)) &&
+        if (((((weapon_2 != NULL) && (partner_2 != NULL)) && (weapon_2->get_item_group() == WEAPON_GROUP_SWORD)) &&
              (weapon_2->get_item_index() == 5)) &&
             (partner_2->get_item_index() == 38)) {
             multiplier = 1.5f;
@@ -790,7 +793,7 @@ f32 TItemData::get_shield_set_multiplier(TObjPlayer *player) {
     case 37:
         weapon_3 = player->get_equipped_weapon();
         partner_3 = player->get_equipped_armor();
-        if (((((weapon_3 != NULL) && (partner_3 != NULL)) && (weapon_3->get_item_group() == 6)) &&
+        if (((((weapon_3 != NULL) && (partner_3 != NULL)) && (weapon_3->get_item_group() == WEAPON_GROUP_HANDGUN)) &&
              (weapon_3->get_item_index() == 6)) &&
             (partner_3->get_item_index() == 39)) {
             multiplier = 1.5f;
@@ -866,7 +869,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
     if (is_wrapped()) {
         return result & mask;
     }
-    if (data1.data_u8[0] != 3) {
+    if (data1.data_u8[0] != ITEM_TYPE_TOOL) {
         result |= 8;
         if (check_equip_requirements(player, this, 0) == 0) {
             result |= 0x10000;
@@ -897,26 +900,26 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
             }
         }
         switch (data1.data_u8[1]) {
-        case 6:
+        case TOOL_GROUP_STATUS_CURE:
             switch (data1.data_u8[2]) {
             case 0:
-                if (player->get_status_effect_type(0) != 15) {
+                if (player->get_status_effect_type(STATUS_SLOT_AILMENT_A) != ATTACK_KIND_POISON) {
                     result |= 1;
                 }
                 break;
             case 1:
-                if (player->get_status_effect_type(0) != 16) {
+                if (player->get_status_effect_type(STATUS_SLOT_AILMENT_A) != ATTACK_KIND_PARALYSIS) {
                     result |= 1;
                 }
                 break;
             }
             break;
-        case 7:
+        case TOOL_GROUP_TELEPIPE:
             if (!player->is_warp_enabled()) {
                 result |= 1;
             }
             break;
-        case 2: {
+        case TOOL_GROUP_TECHNIQUE_DISK: {
             TechniqueParams *tech;
             u8 cur;
             u8 lim;
@@ -938,7 +941,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
             }
             break;
         }
-        case 10: {
+        case TOOL_GROUP_GRINDER: {
             TItem *weapon = player->get_equipped_weapon();
             if (weapon != 0) {
                 WeaponParams *params;
@@ -952,7 +955,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
             }
             break;
         }
-        case 11: {
+        case TOOL_GROUP_MATERIAL: {
             player_stats *stats = player->get_stats();
             if (stats != 0) {
                 hit = 0;
@@ -1004,12 +1007,12 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
             }
             break;
         }
-        case 12:
+        case TOOL_GROUP_MAG_CELL:
             if (!TItemMag::check_evolution_cond(player, (s32)(data1.data_u8[2]))) {
                 result |= 1;
             }
             break;
-        case 15: {
+        case TOOL_GROUP_ADD_SLOT: {
             TItem *armor = player->get_equipped_armor();
             if (armor != 0) {
                 if (armor->get_slot_count() >= 4) {
@@ -1022,7 +1025,7 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
         }
         }
     }
-    if ((is_quest_active() && (data1.data_u8[0] == 3)) && (TItemMenuCtrl::query_flag(6) == 1)) {
+    if ((is_quest_active() && (data1.data_u8[0] == ITEM_TYPE_TOOL)) && (TItemMenuCtrl::query_flag(6) == 1)) {
         result |= 0x10001;
     }
     return result & mask;
@@ -1031,32 +1034,32 @@ s32 TItemData::calc_action_flags(s32 mask, TObjPlayer *player) {
 s32 TItemData::has_bonus_stats() {
     s32 i;
     switch (data1.data_u8[0]) {
-    case 0:
+    case ITEM_TYPE_WEAPON:
         for (i = 0; i < 3; i++) {
             if (data1.data_u8_pair[3 + i][0] != 0) {
                 return 1;
             }
         }
         break;
-    case 1:
+    case ITEM_TYPE_ARMOR:
         switch (data1.data_u8[1]) {
-        case 1:
+        case ARMOR_GROUP_FRAME:
             if (data1.data_u8[5] != 0) {
                 return 1;
             }
-        case 2:
+        case ARMOR_GROUP_SHIELD:
             if (get_dfp_bonus(data1.data_u8) > 0 || get_evp_bonus(data1.data_u8) > 0) {
                 return 1;
             }
             break;
-        case 3:
+        case ARMOR_GROUP_UNIT:
             if (get_unit_modifier(data1.data_u8) > 0) {
                 return 1;
             }
             break;
         }
         break;
-    case 2:
+    case ITEM_TYPE_MAG:
         switch (data1.data_u8[1]) {
         case 0x1D:
         case 0x21:
@@ -1072,7 +1075,7 @@ s32 TItemData::has_bonus_stats() {
 s16 TItemData::get_technique_level() {
     TechniqueParams *tech_params;
 
-    if (((u8)this->data1.data_u8[0] == 3) && ((u8)this->data1.data_u8[1] == 2)) {
+    if (((u8)this->data1.data_u8[0] == ITEM_TYPE_TOOL) && ((u8)this->data1.data_u8[1] == TOOL_GROUP_TECHNIQUE_DISK)) {
         tech_params = calc_technique_parameters(this->data1.data_u8[4], this->data1.data_u8[2], NO_ENTITY_ID);
         if (tech_params != NULL) {
             return tech_params->mental;
@@ -1121,7 +1124,7 @@ s32 TItemData::lookup_item_def() {
 
 s32 TItemData::get_max_stack_size() {
     if (lookup_item_def() != 0) {
-        if (((u8)this->data1.data_u8[0] == 3) && ((u8)this->data1.data_u8[1] == 0x10)) {
+        if (((u8)this->data1.data_u8[0] == ITEM_TYPE_TOOL) && ((u8)this->data1.data_u8[1] == TOOL_GROUP_PHOTON)) {
             return 99;
         }
         return 10;
@@ -1149,7 +1152,7 @@ void TItemData::decode_from_network() {}
 
 s32 TItemData::is_custom_name_srank() {
     u8 kind;
-    if (data1.data_u8[0] == 0) {
+    if (data1.data_u8[0] == ITEM_TYPE_WEAPON) {
         kind = data1.data_u8[1];
         if ((kind >= 0x70U) && (kind <= 0x88U)) {
             return 1;
@@ -1216,7 +1219,7 @@ void init_srank_weapon_item(TItemData *item_data, const char *name, u8 group) {
     s8 custom_name[10];
     item_data->init();
     if ((name != NULL) && (((group >= 0x70U) && (group <= 0x88U)) || ((group >= 0xA5U) && (group <= 0xA9U)))) {
-        item_data->data1.data_u8[0] = 0;
+        item_data->data1.data_u8[0] = ITEM_TYPE_WEAPON;
         item_data->data1.data_u8[1] = group;
         item_data->data1.data_u8[2] = 0;
         memset(custom_name, 0, sizeof(custom_name));
@@ -1232,19 +1235,19 @@ int TItemData::isValidGroundDrop() {
     if (find_item_by_id(id) == 0U) {
         category = data1.data_u8[0];
         switch ((s32)category) {
-        case 3:
-        case 0:
+        case ITEM_TYPE_TOOL:
+        case ITEM_TYPE_WEAPON:
             if (lookup_item_pmt_record(data1.data_u8) == NULL)
                 return 0;
             break;
-        case 1:
+        case ITEM_TYPE_ARMOR:
             group = data1.data_u8[1];
             if ((group == 0) && (group >= 4U))
                 return 0;
             break;
-        case 2:
+        case ITEM_TYPE_MAG:
             return 1;
-        case 4:
+        case ITEM_TYPE_MESETA:
             if ((s32)data2.data_u32 == 0)
                 return 0;
             break;
@@ -1258,9 +1261,9 @@ int TItemData::isValidGroundDrop() {
 
 s32 get_item_icon_index(const TItemData *item) {
     u8 v;
-    if (item->data1.data_u8[0] == 0) {
+    if (item->data1.data_u8[0] == ITEM_TYPE_WEAPON) {
         ItemIconIndexTable t = item_icon_index_by_category_table;
-        if ((v = item->data1.data_u8[1]) < 170) {
+        if ((v = item->data1.data_u8[1]) < WEAPON_GROUP_COUNT) {
             v = get_weapon_class_motion_type(v);
         }
         if (v < ARRAY_COUNT(t.w)) {
@@ -1281,12 +1284,12 @@ void TItemData::unpack_from_item(ObjectSetData *set) {
         this->data1.data_u8[0] = (u8)(((u32)set->set_params[0] >> 24U) & 0xF);
         this->data1.data_u8[1] = (u8)((u32)set->set_params[0] >> 16U);
         item_kind = this->data1.data_u8[0];
-        if ((item_kind == 0) || (item_kind == 1)) {
+        if ((item_kind == ITEM_TYPE_WEAPON) || (item_kind == ITEM_TYPE_ARMOR)) {
             this->data1.data_u8[1] = (u8)(this->data1.data_u8[1] + 1);
         }
         this->data1.data_u8[2] = (u8)((u32)set->set_params[0] >> 8U);
         switch ((s32)(this->data1.data_u8[0])) {
-        case 0:
+        case ITEM_TYPE_WEAPON:
             this->data1.data_u8[6] = (u8)((u32)set->set_params[1] >> 8U);
             this->data1.data_u8[7] = (u8)set->set_params[1];
             this->data1.data_u8[8] = (u8)((u32)set->set_params[2] >> 24U);
@@ -1296,21 +1299,21 @@ void TItemData::unpack_from_item(ObjectSetData *set) {
             this->data1.data_u8[3] = (u8)((u32)set->set_params[1] >> 24U);
             this->data1.data_u8[4] = (u8)set->set_params[0];
             return;
-        case 3:
-            if ((u8)this->data1.data_u8[1] == 2) {
+        case ITEM_TYPE_TOOL:
+            if ((u8)this->data1.data_u8[1] == TOOL_GROUP_TECHNIQUE_DISK) {
                 this->data1.data_u8[4] = (u8)set->set_params[0];
             }
             set_stack_count(1);
             return;
-        case 4:
+        case ITEM_TYPE_MESETA:
             this->data2.data_u32 = (s32)(((u32)set->set_params[1] >> 16U) * 10);
             return;
-        case 1:
+        case ITEM_TYPE_ARMOR:
             this->data1.data_u8[5] = (u8)set->set_params[0];
             this->data1.data_u8[3] = (u8)((u32)set->set_params[1] >> 24U);
             this->data1.data_u8[4] = (u8)((u32)set->set_params[1] >> 16U);
             return;
-        case 2:
+        case ITEM_TYPE_MAG:
             mag.init();
             serialize_mag(&mag);
             break;
@@ -1334,7 +1337,7 @@ s32 TItemData::is_usable() {
 
     if (!is_custom_name_srank()) {
         kind = data1.data_u8[0];
-        if ((kind != 2) && (kind != 4) && (data1.data_u8[10] & 0x80)) {
+        if ((kind != ITEM_TYPE_MAG) && (kind != ITEM_TYPE_MESETA) && (data1.data_u8[10] & 0x80)) {
             return 1;
         }
     }
@@ -1357,7 +1360,7 @@ void TItemData::set_packed_value(u16 kill_count) {
 f32 TItemData::calc_clock_bonus(TObjPlayer *player) {
     f32 bonus = 0.0f;
     switch (data1.data_u8[1]) {
-    case 0x94:
+    case WEAPON_GROUP_MORNING_GLORY:
         bonus = (f32)(get_internet_beat() / 4);
         break;
     }
@@ -1366,15 +1369,15 @@ f32 TItemData::calc_clock_bonus(TObjPlayer *player) {
 
 s32 TItemData::is_wrapped() {
     switch (data1.data_u8[0]) {
-    case 0:
-    case 1:
+    case ITEM_TYPE_WEAPON:
+    case ITEM_TYPE_ARMOR:
         return ((data1.data_u8[4] & 0x40) - 0x40) == 0;
-    case 3:
+    case ITEM_TYPE_TOOL:
         if (lookup_item_def() != 0) {
             return 0;
         }
         return ((data1.data_u8[3] & 0x40) - 0x40) == 0;
-    case 2:
+    case ITEM_TYPE_MAG:
         return ((data2.data_u8[2] & 0x40) - 0x40) == 0;
     default:
         return 0;
@@ -1383,16 +1386,16 @@ s32 TItemData::is_wrapped() {
 
 void TItemData::set_wrapped() {
     switch (data1.data_u8[0]) {
-    case 0:
-    case 1:
+    case ITEM_TYPE_WEAPON:
+    case ITEM_TYPE_ARMOR:
         data1.data_u8[4] |= item_wrapped_flag;
         break;
-    case 3:
+    case ITEM_TYPE_TOOL:
         if (lookup_item_def() == 0) {
             data1.data_u8[3] |= item_wrapped_flag;
         }
         break;
-    case 2:
+    case ITEM_TYPE_MAG:
         data2.data_u8[2] |= item_wrapped_flag;
         break;
     }
@@ -1568,8 +1571,8 @@ void TItemData::apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorPar
     ItemStatBoost *boost;
     u8 type = data1.data_u8[0];
     switch (type) {
-    case 0:
-    case 1:
+    case ITEM_TYPE_WEAPON:
+    case ITEM_TYPE_ARMOR:
         boost = get_item_stat_boost_record(type, data1.data_u8[1], data1.data_u8[2]);
         if (boost != NULL && attack != NULL && params != NULL && stats != NULL)
             switch (boost->stat) {
@@ -1645,7 +1648,7 @@ void TItemData::apply_bonuses(TObjPlayer *player, AttackParams *attack, ActorPar
 
 void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *attack, ActorParamBlock *params,
                                           EquipStatBonus *stats, EquipHpTpBonus *hp_tp) {
-    if (data1.data_u8[0] == 1 && data1.data_u8[1] == 2) {
+    if (data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_SHIELD) {
         u8 id = data1.data_u8[2];
         if (id >= 0x53 && id <= 0x82) {
             s32 count = TObjPlayer::count_nearby_players_with_shield(player->get_entity_id(), data1.data_u8);
@@ -1688,30 +1691,30 @@ void TItemData::apply_custom_shield_bonus(TObjPlayer *player, AttackParams *atta
 
 s32 TItemData::get_type_nibble() {
     switch (data1.data_u8[0]) {
-    case 0:
+    case ITEM_TYPE_WEAPON:
         return data1.data_u8[5] & 0xF;
-    case 1:
+    case ITEM_TYPE_ARMOR:
         return data1.data_u8[4] & 0xF;
-    case 3:
+    case ITEM_TYPE_TOOL:
         return data1.data_u8[3] & 0xF;
     default:
-    case 2:
+    case ITEM_TYPE_MAG:
         return 0;
     }
 }
 
 void TItemData::set_present_color(s8 box_color) {
     switch (data1.data_u8[0]) {
-    case 0:
+    case ITEM_TYPE_WEAPON:
         data1.data_u8[5] = (u8)(data1.data_u8[5] | (box_color & 0xF));
         return;
-    case 1:
+    case ITEM_TYPE_ARMOR:
         data1.data_u8[4] = (u8)(data1.data_u8[4] | (box_color & 0xF));
         return;
-    case 3:
+    case ITEM_TYPE_TOOL:
         data1.data_u8[3] = (u8)(data1.data_u8[3] | (box_color & 0xF));
         return;
-    case 2:
+    case ITEM_TYPE_MAG:
         return;
     }
 }

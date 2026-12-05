@@ -26,6 +26,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/render/model_render_state.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/item/PhotonBlast.h"
 
 const char *TPhotonFarlla::class_name = "TPhotonFarlla";
 StripBufferPair *farlla_photon_blast_model_buffers;
@@ -54,7 +55,7 @@ TPhotonFarlla::TPhotonFarlla(PhotonSummonParams *params) : TPhotonBlastSummon() 
     Vec pos;
     TObjCollidable *owner_object;
     m_name = class_name;
-    blast_kind = 0;
+    blast_kind = PHOTON_BLAST_FARLLA;
     VecCopy(&position, &params->position);
     owner_id = params->owner_id;
     init_collision_body_parts(this, farlla_collision_bodies, 1);

@@ -27,7 +27,7 @@ AreaSoundRemapEntry area_sound_remap_table_b[] = {
     { 36, 17 }, { -1, 0 },  { -1, 0 }, { -1, 0 },  { -1, 0 },  { -1, 0 },  { -1, 0 },
 };
 
-s32 remap_area_sound_id(s32 sound_id, s32 control) {
+s32 remap_area_sound_id(s32 sound_id, s32 rt_index) {
     s32 area;
     s32 base;
     s32 start;
@@ -49,17 +49,17 @@ s32 remap_area_sound_id(s32 sound_id, s32 control) {
         return sound_id;
     }
     if (get_episode() != EPISODE_1) {
-        base = area_sound_remap_table_b[control].base;
+        base = area_sound_remap_table_b[rt_index].base;
     } else {
-        base = area_sound_remap_table_a[control].base;
+        base = area_sound_remap_table_a[rt_index].base;
     }
     if (base < 0) {
         return sound_id;
     }
     if (get_episode() != EPISODE_1) {
-        start = area_sound_remap_table_b[control].start;
+        start = area_sound_remap_table_b[rt_index].start;
     } else {
-        start = area_sound_remap_table_a[control].start;
+        start = area_sound_remap_table_a[rt_index].start;
     }
     {
         s32 r = base + (sound_id - start);

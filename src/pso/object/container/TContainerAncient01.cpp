@@ -25,6 +25,8 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 
 #include "pso/system/task/TObject.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 static const f32 ancient01_one[1] = { 1.0f };
 
@@ -159,7 +161,7 @@ TContainerAncient01::TContainerAncient01(TObject *parent, ObjectSetData *set_dat
     this->requested_action = 0;
     this->set_animation((this->requested_action));
     this->set_requested_action((int)(this->requested_action));
-    this->actorFlags = (s32)(this->actorFlags | 0x60000000);
+    this->actorFlags = (s32)(this->actorFlags | (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT));
     init_collision_body_parts(this, &container_ancient01_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -437,10 +439,10 @@ void TContainerAncient01::attack_nearby_players(f32 range) {
     for (i = 0; i < 4; i++) {
         pl = get_player_by_client_id(i);
         if (pl != NULL) {
-            if (pl->get_floor() == get_current_floor() && !pl->test_actor_flags(1) &&
+            if (pl->get_floor() == get_current_floor() && !pl->test_actor_flags(ACTOR_STATUS_POISON) &&
                 horizontal_distance_squared(&position, &pl->position) < range) {
                 DirectAttackPayload atk;
-                atk.kind = 15;
+                atk.kind = ATTACK_KIND_POISON;
                 atk.power = 100.0f;
                 pl->receive_direct_attack(this, atk, NULL, -1, -1);
             }
@@ -463,7 +465,7 @@ TContainerAncient01R::TContainerAncient01R(TObject *parent, ObjectSetData *set_d
     requested_action = 0;
     set_animation(requested_action);
     set_requested_action(requested_action);
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &container_ancient01_collision_body_parts, 1);
     register_object_by_id();
     VecCopy(&center, &position);
@@ -731,10 +733,10 @@ void TContainerAncient01R::attack_nearby_players(f32 range) {
     for (i = 0; i < 4; i++) {
         pl = get_player_by_client_id(i);
         if (pl != NULL) {
-            if (pl->get_floor() == get_current_floor() && !pl->test_actor_flags(1) &&
+            if (pl->get_floor() == get_current_floor() && !pl->test_actor_flags(ACTOR_STATUS_POISON) &&
                 horizontal_distance_squared(&position, &pl->position) < range) {
                 DirectAttackPayload atk;
-                atk.kind = 15;
+                atk.kind = ATTACK_KIND_POISON;
                 atk.power = 100.0f;
                 pl->receive_direct_attack(this, atk, NULL, -1, -1);
             }

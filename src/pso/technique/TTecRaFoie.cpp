@@ -27,6 +27,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 // Per band: the particle bursts of the explosion. Flag 0x10 bursts at the explosion's position
 // instead of 8 above it, flag 0x1000 spawns it with particle flag 0x2000.
@@ -173,7 +174,7 @@ void TTecRaFoie::render() {}
 
 void TTecRaFoie::apply_to_target(TObjChara *target) {
     DirectAttackPayload attack;
-    attack.kind = 1;
+    attack.kind = ATTACK_KIND_FIRE;
     attack.power = params.power;
     target->receive_direct_attack(source, attack, contact, TECHNIQUE_RAFOIE, -1);
 }

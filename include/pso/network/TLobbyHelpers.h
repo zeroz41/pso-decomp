@@ -26,6 +26,7 @@
 #include "pso/ui/window/DeferredPackets.h"
 #include "ArrayCount.h"
 #include "pso/network/TLobbyHelperDecls.h"
+#include "pso/system/TextGroup.h"
 
 // Helpers of the lobby code: packet byte swaps, record copies and small accessors, defined here and compiled only
 // by TLobby.cpp, which includes this before its last two functions.
@@ -111,7 +112,7 @@ inline void TLobby::bswap_and_handle_packet(void *packet, int client_id) {
 }
 
 inline void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet) {
-    packet->header.subcommand = 0x6F;
+    packet->header.subcommand = SUBCMD_6x6F_SET_QUEST_FLAGS;
     packet->header.size = sizeof(G_SetQuestFlags_V2_V3_6x6F) / 4;
 }
 
@@ -121,7 +122,7 @@ inline void TLobby::send_packet_60(void *packet) {
 }
 
 inline void init_6x72_resume_packet(G_ResumeGame_6x72 *packet) {
-    packet->header.subcommand = 0x72;
+    packet->header.subcommand = SUBCMD_6x72_RESUME_GAME;
     packet->header.size = sizeof(G_ResumeGame_6x72) / 4;
 }
 
@@ -328,11 +329,11 @@ u8 *get_raw_serial_input_buffer(void) {
 }
 
 const char *get_connection_message_text(s32 id) {
-    return text_language_group_table[12][id];
+    return text_language_group_table[TEXT_GROUP_CONNECTION_MESSAGES][id];
 }
 
 inline const char *get_online_message_text(s32 id) {
-    return text_language_group_table[14][id];
+    return text_language_group_table[TEXT_GROUP_ONLINE_MESSAGES][id];
 }
 
 u8 *get_password_input_buffer(void) {

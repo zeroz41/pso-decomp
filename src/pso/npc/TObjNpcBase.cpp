@@ -583,7 +583,7 @@ void G_StopAtPosition_6x3E::init() {
     pos.z = 0.0f;
     pos.y = 0.0f;
     pos.x = 0.0f;
-    header.subcommand = 0x3E;
+    header.subcommand = SUBCMD_6x3E_STOP_AT_POSITION;
     header.size = sizeof(G_StopAtPosition_6x3E) / 4;
 }
 

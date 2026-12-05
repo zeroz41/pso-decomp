@@ -37,6 +37,7 @@
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/item/PhotonBlast.h"
 
 extern Vec attachment_up;
 extern Vec joint_local_origin;
@@ -129,8 +130,9 @@ void TPhotonBlastSummon::begin_photon_summon_camera(s8 script) {
     playback.flags = 0;
     playback.frame = 0.0f;
     playback.frame_step = 1.0f;
-    if ((TCameraCtrl::view_state.flags & 4) || (TCameraCtrl::view_state.flags & 8)) {
-        TCameraCtrl::select_active_controller(5);
+    if ((TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_MODE_FORCED) ||
+        (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_PHOTON_BLAST)) {
+        TCameraCtrl::select_active_controller(CAMERA_MODE_SCRIPTED);
     }
     playback.play(ANGLE_DEGREES(93));
     set_scripted_camera_origin(&this->position, &this->position, &this->rotation);
@@ -338,7 +340,7 @@ void TPhotonBlastSummon::update_state() {
         return;
     case 1:
         if ((get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) ||
-            (TCameraCtrl::get_active_controller() != 5)) {
+            (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED)) {
             queue_destruction();
         }
         return;
@@ -356,7 +358,7 @@ void TPhotonBlastSummon::setup_photon_blast_camera() {
     Vec target = { 0.0f, 8.0f, 0.0f };
     Vec target_goal = { 0.0f, 56.0f, 0.0f };
     TObjPlayer *player;
-    if (blast_kind == 0) {
+    if (blast_kind == PHOTON_BLAST_FARLLA) {
         // Farlla's camera: the y values are lower; the original assigns x twice.
         position_goal.x = -8.75f;
         position_goal.y = 43.92f;
@@ -390,7 +392,7 @@ void TPhotonBlastSummon::setup_photon_blast_camera() {
         VecCopy(&camera_position_goal, &position_goal);
         VecCopy(&camera_target, &target);
         VecCopy(&camera_target_goal, &target_goal);
-        activate_camera_mode(9);
+        activate_camera_mode(CAMERA_MODE_FIXED);
     }
 }
 

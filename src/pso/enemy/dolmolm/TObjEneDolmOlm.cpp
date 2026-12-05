@@ -14,6 +14,7 @@
 #include <ginja/DebugFont.h>
 #include "IntLimits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 #include "types.h"
 #include "pso/system/AreaSound.h"
@@ -678,7 +679,7 @@ void TObjEneDolmOlm::update_special_attack() {
                 if (!((TObjCollidable *)target)->test_actor_flags(0x4000000)) {
                     TObjPlayer *pl = get_player_by_client_id(id);
                     if (pl != 0 && pl->is_locally_controlled() && pl->all_parents_unqueued_for_destruction() &&
-                        !pl->test_actor_flags(0x800) && !pl->check_player_flag1()) {
+                        !pl->test_actor_flags(ACTOR_FLAG_DEAD) && !pl->check_player_flag1()) {
                         TObjPlayer::play_effect(
                             pl, (s32)(30.0f * (f32)dolm_olm_behavior_params_by_variant[variant]->special_power), 2);
                     }
@@ -871,11 +872,11 @@ void TObjEneDolmOlm::apply_variant() {
     if (variant < 1) {
         subtype = 0;
         variant = 0;
-        set_param(64);
+        set_param(RT_INDEX_DOLMOLM);
     } else {
         subtype = 2;
         variant = 1;
-        set_param(65);
+        set_param(RT_INDEX_DOLMDARL);
     }
     load_params_from_table(variant);
     set_motion_packed_rotation();

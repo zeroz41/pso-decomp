@@ -57,6 +57,9 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 void bringer_render_node_callback(NJS_OBJECT *);
 EnemyMoveParams bringer_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
@@ -265,7 +268,7 @@ void TObjEneDf2Bringer::init_enemy() {
     reset_hp(bringer_boss_stats_handle, bringer_boss_stats_ptr_b, bringer_object_handle);
     add_dark_attribute();
     this->movementParameters = &bringer_init_params;
-    initialize_enemy_state(36);
+    initialize_enemy_state(RT_INDEX_CHAOS_BRINGER);
     this->wall_reach = 20.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);
@@ -297,7 +300,7 @@ void TObjEneDf2Bringer::init_enemy() {
     this->pad_4C0 = 0.0f;
     this->emitter = NULL;
     this->mode = 1;
-    this->dispatch_action(this->mode, 4);
+    this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
 }
 
 TObjEneDf2Bringer::~TObjEneDf2Bringer() {
@@ -416,7 +419,7 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
             }
             if (obj_is_hit_receivable(player) && attack_target_history_add(attack_history, player) != 0) {
                 DirectAttackPayload h;
-                h.kind = 0;
+                h.kind = ATTACK_KIND_PHYSICAL;
                 h.power = df2_bringer_params->rush_power;
                 player->receive_direct_attack(this, h, 0, -1, -1);
                 if (is_player_entity_id(player->get_entity_id())) {
@@ -606,28 +609,28 @@ void TObjEneDf2Bringer::dispatch_action(u32 state, s32 reason) {
 
 void TObjEneDf2Bringer::handle_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->set_next_mode(0);
         this->step = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         this->transition_enemy_state(1);
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->step++;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
     }
 }
 
 void TObjEneDf2Bringer::update_hidden_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->set_next_mode(1);
         this->status_flags |= 1;
         this->set_intangible();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (((s32)this->update_linked_position(300.0f)) != 0) {
             this->enemy_copy_target_destination();
             this->update_velocity();
@@ -635,15 +638,15 @@ void TObjEneDf2Bringer::update_hidden_state(s32 reason) {
                                                                     (f64)this->destination_direction.z));
             this->transition_enemy_state(2);
         }
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }
 
 void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->set_next_mode(4);
         this->status_flags &= ~1;
@@ -659,12 +662,12 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
         this->hit_count = 0;
         this->combo_count = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->counter == 2) {
             this->transition_enemy_state(4);
         }
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         this->update_linked_position(300.0f);
         this->step++;
@@ -694,7 +697,7 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
             return;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_intangible();
         break;
     }
@@ -702,7 +705,7 @@ void TObjEneDf2Bringer::update_emerge_state(s32 reason) {
 
 void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(3);
         this->status_flags &= ~7;
@@ -710,16 +713,16 @@ void TObjEneDf2Bringer::update_fade_out_state(s32 reason) {
         this->step = 0;
         this->counter = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->step == 2) {
             this->transition_enemy_state(4);
         } else if (this->step == 3) {
             this->transition_enemy_state(1);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->step) {
         case 0:
@@ -753,14 +756,14 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
     s32 ang;
     BringerParameters *prm;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         set_next_mode(4);
         clear_intangible();
         status_flags &= ~7;
         step = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (current_target == NULL) {
             transition_enemy_state(3);
         } else if (destination_distance >= (f32)df2_bringer_params->rush_distance && rush_count < 2) {
@@ -769,9 +772,9 @@ void TObjEneDf2Bringer::update_walk_state(s32 reason) {
             transition_enemy_state(6);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (update_held_target() != 0) {
             enemy_copy_target_destination();
@@ -804,7 +807,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
     Vec d;
     s32 hit;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 7;
         set_next_mode(4);
         status_flags &= ~7;
@@ -814,7 +817,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
         fill_value_array(attack_history);
         set_active();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (step == 3) {
             combo_count = 0;
             rush_count++;
@@ -824,7 +827,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (step) {
         case 0:
@@ -905,7 +908,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             break;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         status_flags &= ~4;
         bodies->flags &= ~0x700;
         clear_active_flags();
@@ -920,7 +923,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
     s32 angle;
     Vec *points;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 4;
         set_next_mode(4);
         status_flags &= ~3;
@@ -931,7 +934,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
         counter = 0;
         rush_count = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (counter == 2) {
             combo_count++;
             if (combo_count >= 2) {
@@ -943,7 +946,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         angle = rotation.y;
         twist_angle = TObjBoss2Tunnel::turn_toward_angle_limited(angle, twist_angle, angle, 0x200, ANGLE_DEGREES(45));
@@ -984,7 +987,7 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
         update_ground_contact();
         check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
     }
 }
@@ -993,17 +996,17 @@ void TObjEneDf2Bringer::update_slash_state(s32 reason) {
 // points until stagger_frames run out.
 void TObjEneDf2Bringer::update_stagger_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 8;
         set_next_mode(7);
         emitter = NULL;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (stagger_timer <= 0) {
             transition_enemy_state(4);
         }
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         stagger_timer--;
         if (emitter == NULL) {
@@ -1020,7 +1023,7 @@ void TObjEneDf2Bringer::update_stagger_state(s32 reason) {
         check_collisions();
         play_persistent_sound(remap_sound_for_area(0x4003AD0F), this, &position, 0, 0);
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         if (emitter != NULL) {
             emitter->queue_destruction();
             emitter = NULL;
@@ -1035,7 +1038,7 @@ void TObjEneDf2Bringer::update_stagger_state(s32 reason) {
 void TObjEneDf2Bringer::update_shot_state(s32 reason) {
     TParticleCtrl *e;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 9;
         set_next_mode(4);
         status_flags &= ~3;
@@ -1046,12 +1049,12 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
         target_angle = 0;
         emitter = NULL;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (step == 4) {
             transition_enemy_state(4);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (step) {
         case 0:
@@ -1166,7 +1169,7 @@ void TObjEneDf2Bringer::update_shot_state(s32 reason) {
         update_ground_contact();
         check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         status_flags &= ~8;
         hit_count = 0;
         if (emitter != NULL) {
@@ -1181,17 +1184,17 @@ void TObjEneDf2Bringer::update_damage_state(s32 reason) {
     Vec v;
     f32 speed;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 6;
         this->advance_animation();
         this->set_active();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->test_motion_held() && this->check_stage_advance() == 0) {
             this->transition_enemy_state(this->next_mode);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         this->stagger_timer--;
         // velocity.x, velocity.y and velocity.z are the velocity vector
@@ -1202,7 +1205,7 @@ void TObjEneDf2Bringer::update_damage_state(s32 reason) {
         this->velocity.z *= 0.8f;
         this->check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_attack_receipts();
         this->clear_active_flags();
         break;
@@ -1211,7 +1214,7 @@ void TObjEneDf2Bringer::update_damage_state(s32 reason) {
 
 void TObjEneDf2Bringer::update_death_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 10;
         this->status_flags &= ~3;
         this->status_flags |= 2;
@@ -1222,14 +1225,14 @@ void TObjEneDf2Bringer::update_death_state(s32 reason) {
         play_sound_effect(this->remap_sound_for_area(0x4003A511), &this->position, 0, 0);
         play_effect_if_v2(-0x200);
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->body_fade.decay_value_toward_floor() != 0) {
             spawn_dead_spot_kind0_scale15(&this->position, 0);
             this->queue_destruction();
         }
-    case 3:
-    case 5:
+    case ENEMY_STATE_DECIDE:
+    case ENEMY_STATE_LEAVE:
         return;
     }
 }

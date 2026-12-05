@@ -97,7 +97,7 @@ void TODoorCave03::render() {
         saved_model_render_flags = model_render_flags;
         model_render_flags |= 0x10;
         set_constant_material(&light_color);
-        if (door_flags & 1) {
+        if (door_flags & DOOR_FLAG_UNLOCKED) {
             node = model->child->sibling;
         } else {
             node = model->child;
@@ -115,7 +115,7 @@ void TODoorCave03::render() {
 }
 
 void TODoorCave03::update_closed() {
-    if (door_flags & 1) {
+    if (door_flags & DOOR_FLAG_UNLOCKED) {
         if (is_any_player_within_radius_xz(4900.0f) == 1) {
             object_state = DOOR_OPENING;
             set_indexed_flags(0, 8);
@@ -144,7 +144,7 @@ void TODoorCave03::update_opening() {
 }
 
 void TODoorCave03::update_open() {
-    if (door_flags & 1) {
+    if (door_flags & DOOR_FLAG_UNLOCKED) {
         if (is_any_player_within_radius_xz(10000.0f) != 1) {
             object_state = DOOR_CLOSING;
             clear_player_status_flag(0, 8);

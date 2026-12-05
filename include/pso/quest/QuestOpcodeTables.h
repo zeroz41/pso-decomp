@@ -25,7 +25,20 @@ struct QuestOpcodeEntry {
     QuestOpcodeHandler handler;
 };
 
-extern QuestOpcodeEntry qst_opcode_table[0x300];
+// Opcodes 0x100-0x1FF and 0x200-0x2FF take two bytes in the quest code: a prefix byte, then the low byte.
+enum quest_opcode_prefix {
+    QUEST_OPCODE_PREFIX_PAGE1 = 0xF8,
+    QUEST_OPCODE_PREFIX_PAGE2 = 0xF9,
+};
+
+// The first opcode number of each two-byte page, and the size of qst_opcode_table.
+enum quest_opcode_page {
+    QUEST_OPCODE_PAGE1 = 0x100,
+    QUEST_OPCODE_PAGE2 = 0x200,
+    QUEST_OPCODE_COUNT = 0x300,
+};
+
+extern QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT];
 extern const char *qst_bgm_filename_table[];
 // Nonzero while a quest runs (is_quest_active).
 extern int quest_active_flag;

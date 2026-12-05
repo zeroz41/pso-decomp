@@ -106,7 +106,7 @@ void TODoorCave02::render() {
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
         if ((s32)object_state == DOOR_CLOSED) {
-            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[door_flags & 1]));
+            set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[door_flags & DOOR_FLAG_UNLOCKED]));
             draw_light(model->child);
             draw_light(model->child->sibling);
         } else {
@@ -156,23 +156,23 @@ void TODoorCave02::update_closed() {
             door_flags |= PULSE_RISING;
         }
     }
-    if ((door_flags & 1) && is_any_player_within_radius_xz(4900.0f) == 1) {
-        object_state = 1;
+    if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f) == 1) {
+        object_state = DOOR_OPENING;
         set_indexed_flags(0, 8);
         play_sound_effect(0x42807, &position, 0, 0);
     }
 }
 
 void TODoorCave02::update_open() {
-    if (door_flags & 1) {
+    if (door_flags & DOOR_FLAG_UNLOCKED) {
         texlist = texture_lists[1];
         if (is_any_player_within_radius_xz(10000.0f) != 1) {
-            object_state = 3;
+            object_state = DOOR_CLOSING;
             clear_player_status_flag(0, 8);
             play_sound_effect(0x42807, &position, 0, 0);
         }
     } else {
-        object_state = 3;
+        object_state = DOOR_CLOSING;
         texlist = texture_lists[0];
         clear_player_status_flag(0, 8);
         play_sound_effect(0x42807, &position, 0, 0);

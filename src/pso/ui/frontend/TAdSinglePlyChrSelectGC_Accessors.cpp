@@ -10,6 +10,8 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/item/TItemData.h"
 #include "pso/player/TPlyInventory.h"
+#include "pso/item/ItemType.h"
+#include "pso/item/TItem.h"
 // Placement new, for the guild card constructor off CodeWarrior.
 #ifndef __MWERKS__
 #include <new>
@@ -28,7 +30,7 @@
 
 s32 TItemData::is_unit() {
     bool result = false;
-    if (data1.data_u8[0] == 1 && data1.data_u8[1] == 3) {
+    if (data1.data_u8[0] == ITEM_TYPE_ARMOR && data1.data_u8[1] == ARMOR_GROUP_UNIT) {
         result = true;
     }
     return result;
@@ -42,7 +44,7 @@ void TPlyInventoryItem::clear() {
 }
 
 void TPlyInventoryItem::clear_equipped() {
-    m_flags &= ~8;
+    m_flags &= ~ITEM_FLAG_EQUIPPED;
 }
 
 // CodeWarrior: the original calls GuildCardEntry's generated constructor, which placement new reaches only past a null check.

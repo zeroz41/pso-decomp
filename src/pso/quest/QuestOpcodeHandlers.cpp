@@ -166,6 +166,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 const s32 quest_sound_effect_ids[29] = {
     0x54100, 0x52D01,    0x52802, 0x53703, 0x53704, 0x53705, 0x53F06, 0x53507, 0x52608,    0x52A09,
@@ -179,7 +180,7 @@ const char *qst_bgm_filename_table[2] = { quest_bgm_clear_filename, quest_bgm_mi
 
 __declspec(section ".rodata") NJS_POINT2 qb_message_window_size[1] = { { 394.0f, 80.0f } };
 
-QuestOpcodeEntry qst_opcode_table[0x300] = {
+QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void, qst_op_nop },
     { qst_getargs_void, qst_op_ret },
     { qst_getargs_void, qst_op_sync },
@@ -1004,18 +1005,19 @@ const BaInitialFloorTable ba_initial_floor_table = { { 16, 17, 0, 1, 2, 3, 4, 5,
 
 // inferred names: each qst_op_ba_* setter maps its argument through its own table into the battle_rules field
 // The name gives (trap_count_slots maps qst_op_ba_set_trap_count's slot to the battle_rules.trap_counts index).
-const s32 tech_disk_mode_values[3] = { 1, 0, 2 };
-const s32 lobby_menu_byte_1_map[4] = { 2, 0, 1, 3 };
-const s32 mag_mode_values[2] = { 1, 0 };
-const s32 tool_mode_values[3] = { 2, 0, 1 };
-const s32 trap_mode_values[2] = { 0, 1 };
+const s32 tech_disk_mode_values[3] = { TECH_DISK_MODE_FORBID_ALL, TECH_DISK_MODE_ALLOW, TECH_DISK_MODE_LIMIT_LEVEL };
+const s32 lobby_menu_byte_1_map[4] = { WEAPON_AND_ARMOR_MODE_FORBID_ALL, WEAPON_AND_ARMOR_MODE_ALLOW,
+                                       WEAPON_AND_ARMOR_MODE_CLEAR_AND_ALLOW, WEAPON_AND_ARMOR_MODE_FORBID_RARES };
+const s32 mag_mode_values[2] = { MAG_MODE_FORBID, MAG_MODE_ALLOW };
+const s32 tool_mode_values[3] = { TOOL_MODE_FORBID_ALL, TOOL_MODE_ALLOW, TOOL_MODE_CLEAR_AND_ALLOW };
+const s32 trap_mode_values[2] = { TRAP_MODE_DEFAULT, TRAP_MODE_ALL_PLAYERS };
 const s32 unused_F817_values[2] = { 0, 1 };
-const s32 respawn_mode_values[3] = { 1, 0, 2 };
+const s32 respawn_mode_values[3] = { RESPAWN_MODE_FORBID, RESPAWN_MODE_ALLOW, RESPAWN_MODE_LIMIT_LIVES };
 const s32 replace_char_values[2] = { 0, 1 };
 const s32 drop_weapon_values[2] = { 1, 0 };
 const s32 teams_values[2] = { 0, 1 };
 const s32 trap_count_slots[4] = { 0, 2, 3, 1 };
-const s32 meseta_mode_values[3] = { 0, 1, 2 };
+const s32 meseta_mode_values[3] = { MESETA_MODE_ALLOW, MESETA_MODE_FORBID_ALL, MESETA_MODE_CLEAR_AND_ALLOW };
 const s32 enable_sonar_values[2] = { 0, 1 };
 
 // qst_op_ba_forbid_scape_dolls maps its 0/1 argument through it
@@ -1171,7 +1173,7 @@ int TLobby::is_warning_aram_load_done() {
 }
 
 void G_SyncQuestRegister_6x77::init() {
-    header.subcommand = 0x77;
+    header.subcommand = SUBCMD_6x77_SYNC_QUEST_REGISTER;
     header.size = 3;
 }
 
@@ -1188,7 +1190,7 @@ void G_SyncQuestRegister_6x77::send() {
 }
 
 void set_screen_bw(void) {
-    camera_capture_flags = (camera_capture_flags | 0x10);
+    camera_capture_flags = (camera_capture_flags | CAPTURE_SCREEN_BW);
 }
 
 void CurvePathPoint::bswap() {
@@ -1236,51 +1238,51 @@ void enable_player_warp(TObjPlayer *p) {
 }
 
 int is_player_idle(TObjPlayer *p) {
-    return p->test_action_mask(2);
+    return p->test_action_mask(PLAYER_ACTION_MASK_IDLE);
 }
 
 s32 TObjPlayer::is_walking() {
-    return test_action_mask(4);
+    return test_action_mask(PLAYER_ACTION_MASK_WALK);
 }
 
 int TObjPlayer::is_running() {
-    return test_action_mask(0x10);
+    return test_action_mask(PLAYER_ACTION_MASK_RUN);
 }
 
 int is_player_attacking(TObjPlayer *p) {
-    return p->test_action_mask(0xE0);
+    return p->test_action_mask(PLAYER_ACTION_MASK_ATTACK);
 }
 
 int is_player_casting_technique(TObjPlayer *p) {
-    return p->test_action_mask(0x100);
+    return p->test_action_mask(PLAYER_ACTION_MASK_TECHNIQUE);
 }
 
 int is_player_using_photon_blast(TObjPlayer *p) {
-    return p->test_action_mask(0x200);
+    return p->test_action_mask(PLAYER_ACTION_MASK_PHOTON_BLAST);
 }
 
 int is_player_guarding(TObjPlayer *p) {
-    return p->test_action_mask(0x400);
+    return p->test_action_mask(PLAYER_ACTION_MASK_GUARD);
 }
 
 int TObjPlayer::is_hurt_or_knocked_down() {
-    return test_action_mask(0x6000);
+    return test_action_mask(PLAYER_ACTION_MASK_HURT | PLAYER_ACTION_MASK_KNOCKED_DOWN);
 }
 
 s32 TObjPlayer::is_in_death_state() {
-    return test_action_mask(0x8000);
+    return test_action_mask(PLAYER_ACTION_MASK_DEATH);
 }
 
 int test_player_action_10000(TObjPlayer *p) {
-    return p->test_action_mask(0x10000);
+    return p->test_action_mask(PLAYER_ACTION_MASK_SERVICE_HOLD);
 }
 
 s32 TObjPlayer::is_reviving() {
-    return test_action_mask(0x40000);
+    return test_action_mask(PLAYER_ACTION_MASK_REVIVAL);
 }
 
 s32 TObjPlayer::is_in_freeze_state() {
-    return test_action_mask(0x80000);
+    return test_action_mask(PLAYER_ACTION_MASK_FREEZE);
 }
 
 void TLobby::free_luker_object() {
@@ -1409,11 +1411,11 @@ quest_suspend_reason dispatch_quest_opcode(void) {
     while (qst_suspend_reason == QST_RUNNING) {
         op = read_u8();
         switch (op) {
-        case 0xF8:
-            op = read_u8() + 0x100;
+        case QUEST_OPCODE_PREFIX_PAGE1:
+            op = read_u8() + QUEST_OPCODE_PAGE1;
             break;
-        case 0xF9:
-            op = read_u8() + 0x200;
+        case QUEST_OPCODE_PREFIX_PAGE2:
+            op = read_u8() + QUEST_OPCODE_PAGE2;
             break;
         }
         qst_opcode_table[op].decode_arguments(op);
@@ -2344,7 +2346,7 @@ void qst_op_npc_play(void) {
 }
 
 void qst_op_cam_quake(void) {
-    TCameraCtrl::set_shake_preset(2);
+    TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
 }
 
 void qst_op_cam_zmin(void *p) {
@@ -2607,7 +2609,7 @@ void qst_op_p_dead(void) {
     player = get_player_by_client_id(qst_args[1].i);
     if ((player != NULL) && !player->is_script_controlled()) {
         if (player->obj_isState3_324()) {
-            if (player->actorFlags & 0x800) {
+            if (player->actorFlags & ACTOR_FLAG_DEAD) {
                 qst_registers[dest_reg].i = 1;
                 return;
             }
@@ -3264,10 +3266,10 @@ void qst_op_get_difficulty_level_v1(s32 reg) {
     s32 difficulty;
     difficulty = game_difficulty_selection;
     if (difficulty < 0) {
-        difficulty = 0;
+        difficulty = DIFFICULTY_NORMAL;
     }
-    if (difficulty > 2) {
-        difficulty = 2;
+    if (difficulty > DIFFICULTY_VERY_HARD) {
+        difficulty = DIFFICULTY_VERY_HARD;
     }
     qst_registers[(u8)reg].i = difficulty;
 }
@@ -3439,10 +3441,10 @@ void qst_op_get_difficulty_level_v2(s32 reg) {
     s32 difficulty;
     difficulty = game_difficulty_selection;
     if (difficulty < 0) {
-        difficulty = 0;
+        difficulty = DIFFICULTY_NORMAL;
     }
-    if (difficulty > 3) {
-        difficulty = 3;
+    if (difficulty > DIFFICULTY_ULTIMATE) {
+        difficulty = DIFFICULTY_ULTIMATE;
     }
     qst_registers[(u8)reg].i = difficulty;
 }
@@ -4440,7 +4442,7 @@ void qst_op_set_eventflag16() {
     u32 i = (u32)qst_args[0].i;
     s16 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && i < 0xFF) {
+    if (w != NULL && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
         move_data(&w->event_flags[i], &v, sizeof(v));
     }
 }
@@ -4478,7 +4480,7 @@ void qst_op_set_eventflag32() {
     u32 i = (u32)qst_args[0].i;
     s32 v = qst_args[1].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && i < 253) { // room for the 4-byte access in event_flags[256]
+    if (w != NULL && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
         move_data(&w->event_flags[i], &v, sizeof(v));
     }
 }
@@ -4719,7 +4721,7 @@ void qst_op_get_eventflag16(u8 a0, u8 a1) {
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
-        if (i >= 0 && i < 0xFF) {
+        if (i >= 0 && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
             memcpy(&v, &w->event_flags[i], sizeof(v));
             qst_registers[a1].i = v;
         }
@@ -4732,7 +4734,7 @@ void qst_op_get_eventflag32(u8 a0, u8 a1) {
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
     if (w != NULL) {
         s32 i = qst_registers[a0].i;
-        if (i >= 0 && i < 253) { // room for the 4-byte access in event_flags[256]
+        if (i >= 0 && i < ARRAY_COUNT(w->event_flags) - (int)sizeof(v) + 1) {
             memcpy(&v, &w->event_flags[i], sizeof(v));
             qst_registers[a1].i = v;
         }
@@ -4867,7 +4869,7 @@ void qst_op_load_serial_number_to_flag_buf() {
 void qst_op_write_flag_buf_to_event_flags(u8 reg) {
     s32 idx = qst_registers[reg].i;
     SystemSaveData *w = TAdSinglePlyChrSelectGC::get_global_state();
-    if (w != NULL && idx >= 0 && idx < 253) { // room for the 4-byte access in event_flags[256]
+    if (w != NULL && idx >= 0 && idx < ARRAY_COUNT(w->event_flags) - (int)sizeof(qst_flag_buf) + 1) {
         move_data(&w->event_flags[idx], &qst_flag_buf, sizeof(qst_flag_buf));
     }
 }
@@ -6333,7 +6335,7 @@ s32 parse_r_index(const char *text) {
 
     index = -1;
     sscanf(text, "r%d", &index);
-    if ((index < 256) && (index >= 0)) {
+    if ((index < QUEST_REGISTER_COUNT) && (index >= 0)) {
         return index;
     }
     return -1;
@@ -6344,7 +6346,7 @@ s32 parse_f_index(const char *a0) {
 
     index = -1;
     sscanf(a0, "f%d", &index);
-    if ((index < 256) && (index >= 0)) {
+    if ((index < QUEST_REGISTER_COUNT) && (index >= 0)) {
         return index;
     }
     return -1;
@@ -6417,7 +6419,7 @@ void parse_message_tag() {
     for (i = 0; i < ARRAY_COUNT(buf) && !is_message_source_exhausted(); i++) {
         c = TLobby::read_byte_advance();
         switch (c) {
-        case 0x3E:
+        case '>':
             buf[i] = 0;
             if ((idx = parse_r_index(buf)) != -1) {
                 TLobby::append_int_param(idx);
@@ -6449,13 +6451,13 @@ char *expand_message_substitutions(u8 *source, char *result) {
     while (!is_message_source_exhausted()) {
         s8 c = TLobby::read_byte_advance();
         switch (c) {
-        case 0x3C:
+        case '<':
             parse_message_tag();
             break;
-        case 0x3E:
+        case '>':
             while (1) {
             }
-        case 0x3D:
+        case '=':
         default:
             append_message_char(c);
             break;

@@ -245,7 +245,7 @@ void TObjOnlineEnding::run_task() {
         scene_state = 1;
         break;
     case 1: {
-        activate_camera_mode(9);
+        activate_camera_mode(CAMERA_MODE_FIXED);
         Vec eye = online_ending_camera_eye;
         Vec target = online_ending_camera_target;
         CameraParams cam;

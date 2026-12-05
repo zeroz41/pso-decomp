@@ -36,6 +36,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 extern const Vec beast_zero_vector = { 0.0f, 0.0f, 0.0f };
 
@@ -172,7 +173,7 @@ void TObjEneBeastBase::refresh_target() {
         } else {
             targetId = find_nearest_visible_player(this, NULL, movementParameters->search_range);
         }
-    } else if (test_actor_flags(0x10)) {
+    } else if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         if (is_actor_cadence_frame(30)) {
             s32 i = 0;
             best = NO_ENTITY_ID;

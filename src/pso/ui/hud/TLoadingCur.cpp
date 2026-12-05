@@ -19,6 +19,7 @@
 #include <ginja/MatrixReflect.h>
 #include <ginja/gjSystem.h>
 #include "fused.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TLoadingCur::class_name = "TLoadingCur";
 extern const Angle3 zero_particle_angles = { 0, 0, 0 };
@@ -71,29 +72,29 @@ void TLoadingCur::run_task() {
     FUSED_ADD_TO(x, 0.0078125f, (f32)controller_input_state.controllers[0].cstick_x);
     FUSED_SUB_FROM(y, 0.0078125f, (f32)controller_input_state.controllers[0].cstick_y);
     flags = controller_input_state.controllers[0].buttons;
-    if (flags & 0x10) {
+    if (flags & BUTTON_UP) {
         y += 1.0f;
     }
-    if (flags & 0x20) {
+    if (flags & BUTTON_DOWN) {
         y -= 1.0f;
     }
-    if (flags & 0x80) {
+    if (flags & BUTTON_RIGHT) {
         x += 1.0f;
     }
-    if (flags & 0x40) {
+    if (flags & BUTTON_LEFT) {
         x -= 1.0f;
     }
     p = &controller_input_state.keyboard;
-    if (test_previous_buttons_color(p, 0x10)) {
+    if (test_previous_buttons_color(p, BUTTON_UP)) {
         y += 1.0f;
     }
-    if (test_previous_buttons_color(p, 0x20)) {
+    if (test_previous_buttons_color(p, BUTTON_DOWN)) {
         y -= 1.0f;
     }
-    if (test_previous_buttons_color(p, 0x80)) {
+    if (test_previous_buttons_color(p, BUTTON_RIGHT)) {
         x += 1.0f;
     }
-    if (test_previous_buttons_color(p, 0x40)) {
+    if (test_previous_buttons_color(p, BUTTON_LEFT)) {
         x -= 1.0f;
     }
     velocity.x = __fmadds(0.51f, x, velocity.x);

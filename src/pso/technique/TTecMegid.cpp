@@ -26,6 +26,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 // The per-band emitter lists of megid_emitter_bands, named after their band (technique level tier)
 static const TechniqueEmitterSourceRow megid_band0_emitters[2] = {
@@ -157,7 +158,7 @@ void TTecMegid::apply_to_target(TObjChara *target) {
             hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
-        hit.kind = 5;
+        hit.kind = ATTACK_KIND_DARK;
         hit.power = params.power;
         if (target->get_entity_id() < 4 && target->obj_isState3_324()) {
             return;

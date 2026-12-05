@@ -68,6 +68,8 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 void calc_velocity_toward_destination(TObjChara *chara, Vec from, Vec to, f32 speed);
 extern "C" {
@@ -160,7 +162,7 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     mode = 0;
     phase = 0;
     variant = 0;
-    set_param(30);
+    set_param(RT_INDEX_DELSABER);
     subtype = 0;
     select_model_record(variant);
     action_table = saver_action_table;
@@ -453,7 +455,7 @@ void TObjEneSaver::refresh_target() {
     if (!is_actor_cadence_frame(30)) {
         return;
     }
-    if (test_actor_flags(0x10)) {
+    if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         u16 best_id;
         s32 i;
         TObjPlayer *p;
@@ -917,7 +919,7 @@ void TObjEneSaver::damage_targets_in_reach() {
     s32 limit;
     s32 i;
     TObjChara *p;
-    if (test_actor_flags(0x10)) {
+    if (test_actor_flags(ACTOR_STATUS_CONFUSE)) {
         limit = FIRST_OBJECT_ID;
         n = registered_player_count + registered_enemy_count;
     } else {
@@ -1238,7 +1240,7 @@ int TObjEneSaver::test_flag_256() {
     if ((state_flags & 4) && guard_hp > 0) {
         for (i = 0; i < registered_player_count; i++) {
             p = TObjPlayer::get_player_data(i);
-            if (p == NULL || (p->actorFlags & 0x800)) {
+            if (p == NULL || (p->actorFlags & ACTOR_FLAG_DEAD)) {
                 continue;
             }
             if (!(TObjPlayer::calc_distance_to_client(this, i, &v) < 900.0f)) {
@@ -1248,7 +1250,7 @@ int TObjEneSaver::test_flag_256() {
                 ANGLE_DEGREES(60)) {
                 continue;
             }
-            if (!p->test_action_mask(0xE0)) {
+            if (!p->test_action_mask(PLAYER_ACTION_MASK_ATTACK)) {
                 continue;
             }
             VecCopy(&v, &body_center);

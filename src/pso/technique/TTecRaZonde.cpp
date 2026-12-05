@@ -13,6 +13,7 @@
 #include "pso/technique/TTecCtrl.h"
 #include "pso/technique/TechniqueId.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
 
 #include <stddef.h>
 
@@ -204,7 +205,7 @@ void TTecRaZonde::create(TObjBase *source, Vec *origin, s32 level) {
 
 void TTecRaZonde::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 3;
+    hit.kind = ATTACK_KIND_THUNDER;
     hit.power = this->params.power;
     target->receive_direct_attack(this->source, hit, 0, TECHNIQUE_RAZONDE, -1);
 }

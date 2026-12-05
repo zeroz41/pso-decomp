@@ -44,6 +44,8 @@
 #include "pso/audio/SoundRequests.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern "C" {
 player_stats *bm3_fly_boss_stat_handle;
@@ -132,7 +134,7 @@ void TObjEneBm3Fly::init_child_params() {
     this->reset_hp(bm3_fly_boss_stat_handle, bm3_fly_attack_params, bm3_fly_resist_stats);
     add_native_attribute();
     this->movementParameters = &bm3_fly_decision_row;
-    this->initialize_enemy_state(3);
+    this->initialize_enemy_state(RT_INDEX_MOTHMANT);
     this->wall_reach = 5.0f;
     enemy_init_acquire_period(10);
     enemy_init_validate_period(10);
@@ -172,7 +174,7 @@ void TObjEneBm3Fly::init_child_params() {
     this->weave_offset.y = 0.0f;
     this->weave_offset.z = 0.0f;
     this->mode = 0;
-    this->dispatch_action(this->mode, 4);
+    this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
 }
 
 TObjEneBm3Fly::~TObjEneBm3Fly() {
@@ -464,7 +466,7 @@ s32 TObjEneBm3Fly::acquire_target(f32 range) {
 void TObjEneBm3Fly::update_launch_state(s32 msg) {
     Vec *p = &this->waypoint;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->set_intangible();
         this->status_flags &= ~BM3_FLY_HIDDEN;
@@ -479,14 +481,14 @@ void TObjEneBm3Fly::update_launch_state(s32 msg) {
         this->rotation.y = (s32)(RADIANS_TO_ANGLE * atan2_float(this->launch_velocity.x, this->launch_velocity.z));
         this->enemy_clear_target();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->counter == 2) {
             this->transition_enemy_state(1);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->counter) {
         case 0:
@@ -537,7 +539,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
     f32 radius;
     s32 a;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->set_intangible();
         this->status_flags &= ~BM3_FLY_HIDDEN;
@@ -556,12 +558,12 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         this->enemy_clear_target();
         this->pad_3c8 = -1;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->update_linked_position(200.0f) != 0) {
             this->transition_enemy_state(2);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         this->counter++;
         if (this->counter > 300) {
@@ -582,7 +584,7 @@ void TObjEneBm3Fly::update_orbit_state(s32 msg) {
         this->update_body_colliders();
         play_orbit_flight_sound();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->moveDir.x = this->position.x - this->prev_position.x;
         this->moveDir.y = 0.0f;
         this->moveDir.z = this->position.z - this->prev_position.z;
@@ -609,7 +611,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
     off = &this->weave_offset;
 
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->clear_intangible();
         this->status_flags &= ~BM3_FLY_HIDDEN;
@@ -631,14 +633,14 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         pos->y = this->flightY - this->position.y;
         pos->z = 0.0f;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->destination_distance > 450.0f || this->current_target == NULL) {
             this->transition_enemy_state(5);
         } else if (this->destination_distance < 100.0f) {
             this->choose_attack();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (validate_target() == 0 && this->acquire_target(200.0f) == 0) {
             break;
@@ -704,7 +706,7 @@ void TObjEneBm3Fly::update_chase_state(s32 msg) {
         pos->z -= this->position.z;
         this->play_pitched_cue();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->moveSpeed = this->movementParameters->move_speed;
         break;
     }
@@ -714,7 +716,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
     TObjChara *target;
 
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->clear_intangible();
         this->status_flags &= ~BM3_FLY_HIDDEN;
@@ -724,7 +726,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
         this->step = 0;
         this->attacking = 1;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->destination_distance > 450.0f) {
             this->transition_enemy_state(5);
             return;
@@ -742,7 +744,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
             return;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (validate_target() == 0) {
             this->enemy_clear_target();
@@ -801,7 +803,7 @@ void TObjEneBm3Fly::execute_action(s32 msg) {
         this->check_collisions();
         this->play_pitched_cue();
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->attacking = 0;
         break;
     }
@@ -811,7 +813,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
     f32 speed;
     f32 vertical;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->clear_intangible();
         this->status_flags &= ~BM3_FLY_HIDDEN;
@@ -828,14 +830,14 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
             this->bob_angle = 0;
         }
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL) {
             this->transition_enemy_state(5);
         } else if (this->swept_angle > ANGLE_DEGREES(180) || this->swept_angle < -ANGLE_DEGREES(180)) {
             choose_attack();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (validate_target() == 0 && this->acquire_target(200.0f) == 0) {
             break;
@@ -887,7 +889,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
         break;
     case 1:
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
     }
 }
@@ -895,7 +897,7 @@ void TObjEneBm3Fly::state_circle_target(s32 msg) {
 void TObjEneBm3Fly::update_return_state(s32 msg) {
     EnemyMoveParams *params;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->clear_intangible();
         this->status_flags &= ~BM3_FLY_HIDDEN;
@@ -909,16 +911,16 @@ void TObjEneBm3Fly::update_return_state(s32 msg) {
         this->arrive_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(params->turn_speed, params->move_speed);
         this->update_velocity();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->update_linked_position(200.0f) != 0) {
             this->transition_enemy_state(2);
         } else if (this->destination_distance < this->arrive_distance) {
             this->transition_enemy_state(1);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         this->update_velocity();
         this->flightY = this->approach_value(this->flightY, this->destination.y);
@@ -938,7 +940,7 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
     s32 t;
     f32 v;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 3;
         this->clear_intangible();
         this->status_flags &= ~BM3_FLY_HIDDEN;
@@ -948,7 +950,7 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
         play_sound_effect(this->remap_sound_for_area(0x4003E425), &this->position, 0, 0);
         this->step = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->motion_flags & MOTION_HELD) {
             if (this->is_confused()) {
                 this->acquire_target(200.0f);
@@ -960,7 +962,7 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         t = this->step;
         this->step = t + 1;
@@ -973,7 +975,7 @@ void TObjEneBm3Fly::update_recoil_state(s32 msg) {
         this->velocity.z *= 0.5f;
         this->check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_attack_receipts();
         break;
     }
@@ -985,7 +987,7 @@ void TObjEneBm3Fly::action(s32 msg) {
     TObjEneBm3FlyNest *nest;
 
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->clear_intangible();
         this->status_flags |= BM3_FLY_HIDDEN;
         this->status_flags &= ~BM3_FLY_SHADOW;
@@ -1002,13 +1004,13 @@ void TObjEneBm3Fly::action(s32 msg) {
                            this->rotation.y);
         this->step = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->step >= 2) {
             this->transition_enemy_state(9);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->step++;
         break;
     }
@@ -1018,7 +1020,7 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
     TObjEneBm3FlyNest *nest;
     s32 sound;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 4;
         this->clear_intangible();
         this->status_flags &= ~BM3_FLY_HIDDEN;
@@ -1038,12 +1040,12 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
         sound = this->remap_sound_for_area(0x4003E425);
         play_sound_effect(sound, &this->position, 0, 0);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((this->flightY - this->position.y) < (-20.0f)) {
             this->transition_enemy_state(9);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (this->step) {
         case 0:
@@ -1075,21 +1077,21 @@ void TObjEneBm3Fly::state_death_fall(s32 msg) {
         this->slide_speed *= 0.98f;
         break;
     case 1:
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
     }
 }
 
 void TObjEneBm3Fly::handle_message(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->status_flags |= BM3_FLY_HIDDEN;
         this->status_flags &= ~BM3_FLY_SHADOW;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         this->queue_destruction();
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }

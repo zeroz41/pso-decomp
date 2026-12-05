@@ -9,6 +9,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/audio/MusicControl.h"
+#include "pso/system/TextGroup.h"
 
 const char *TAdTrialModemChkGC::name = "TAdTrialModemChkGC";
 
@@ -27,7 +28,7 @@ void TAdTrialModemChkGC::on_close() {
 }
 
 const char *TAdTrialModemChkGC::get_message_text() {
-    return get_localized_text_entry(35, 0);
+    return get_localized_text_entry(TEXT_GROUP_NO_DATA, 0);
 }
 
 void TAdTrialModemChkGC::render() {

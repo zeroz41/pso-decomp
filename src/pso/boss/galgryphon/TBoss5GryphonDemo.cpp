@@ -19,7 +19,7 @@ const char *TBoss5GryphonDemo::name = "TBoss5GryphonDemo";
 
 void Boss5GryphonMotionEntry::init() {
     s32 i;
-    state = 33;
+    state = GAL_GRYPHON_MODE_CHOOSE_ACTION;
     timer = -1;
     for (i = 0; i < ARRAY_COUNT(args.words); i++) {
         args.words[i] = 0;
@@ -44,7 +44,7 @@ TBoss5GryphonDemo::TBoss5GryphonDemo(TObject *parent, s32 *done_flag, f32 frame_
         c.flags = 0;
         c.frame = this->frame;
         c.frame_step = this->frame_step;
-        activate_camera_mode(5);
+        activate_camera_mode(CAMERA_MODE_SCRIPTED);
         c.play(ANGLE_DEGREES(50));
         break;
     }
@@ -56,7 +56,7 @@ void TBoss5GryphonDemo::run_task() {
     CameraPlayback *scripted_camera_playback;
     scripted_camera_playback = get_scripted_camera_playback();
     set_camera_capture_overlay_alpha(0x8F);
-    if ((scripted_camera_playback->flags & 1) || *this->done_flag == 0) {
+    if ((scripted_camera_playback->flags & CameraPlayback::FLAG_DONE) || *this->done_flag == 0) {
         restore_player_cameras();
         this->queue_destruction();
     }

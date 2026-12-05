@@ -32,7 +32,7 @@ public:
     void calc_text_pos(f32 *pos, const char *text);
     void update_title_rects();
     void set_render_direct(s32 value); // sets render_direct and the draw line ctrl's +0x28 to value
-    s32 title;                         // 0x1C: the title's line in text group 0x13 and its banner strip
+    s32 title;                         // 0x1C: the title's line in TEXT_GROUP_SCREEN_TITLES and its banner strip
     TAdTitleRect rects[8];             // 0x20: slide in one after another
     f32 text_pos[2];                   // 0x120: calc_text_pos's x, y
     s32 frames;                        // 0x128: slide-in frames, -1 up to 10

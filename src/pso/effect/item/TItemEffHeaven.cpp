@@ -7,6 +7,7 @@
 #include "pso/system/vector.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TItemEffHeaven::class_name = "TItemEffHeaven";
 
@@ -68,7 +69,7 @@ void TItemEffHeaven::run_task() {
         }
         if (attacker != NULL && target != NULL) {
             DirectAttackPayload payload;
-            payload.kind = 4;
+            payload.kind = ATTACK_KIND_LIGHT;
             payload.power = 2000.0f;
             target->receive_direct_attack(attacker, payload, NULL, -1, -1);
         }

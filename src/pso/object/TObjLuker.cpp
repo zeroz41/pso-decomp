@@ -39,6 +39,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *luker_name = "TObjLuker";
 s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range);
@@ -121,7 +122,7 @@ void TObjLuker::run_task() {
                     } else {
                         p = get_player_by_client_id(local_client_id);
                         if (p != NULL && !p->is_controls_locked() &&
-                            test_pressed_buttons_packed(&controller_input_state.controllers[player_index], 4)) {
+                            test_pressed_buttons_packed(&controller_input_state.controllers[player_index], BUTTON_A)) {
                             flag = 1;
                         }
                     }
@@ -284,7 +285,7 @@ s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range
         p = get_player_by_client_id(i);
         if (p != NULL) {
             pos = &p->position;
-            if (!(p->actorFlags & 0x800)) {
+            if (!(p->actorFlags & ACTOR_FLAG_DEAD)) {
                 if (p->is_controls_locked() == 1) {
                     ret = 0;
                 }
@@ -307,7 +308,7 @@ s32 are_players_gathered_near(const Vec *center, s32 *confirming_view, f32 range
         for (j = 0; j < TCameraCtrl::get_view_count(); j++) {
             p = get_player_by_client_id(TCameraCtrl::get_nth_view_player_id(j));
             if (p != NULL &&
-                test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 4)) {
+                test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], BUTTON_A)) {
                 found = 1;
                 if (confirming_view != NULL) {
                     *confirming_view = j;
@@ -354,7 +355,7 @@ void TObjLuker::close_windows() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(windows); i++) {
         if (windows[i] != 0) {
-            if (!(windows[i]->m_flags & 4)) {
+            if (!(windows[i]->m_flags & SUSPEND_UPDATE)) {
                 play_sound_effect(0x53704, NULL, 0, 0);
             }
             windows[i]->suspend_update();
@@ -384,7 +385,7 @@ void TObjLuker::update_floor_name_windows() {
 
 void TObjLuker::show_part(u16 part_index) {
     if (windows[part_index] != NULL) {
-        if (windows[part_index]->m_flags & 4) {
+        if (windows[part_index]->m_flags & SUSPEND_UPDATE) {
             play_sound_effect(0x53703, NULL, 0, 0);
         }
         windows[part_index]->clear_update_suspension();

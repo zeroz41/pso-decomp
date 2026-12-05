@@ -18,6 +18,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/TLogo.h"
 #include <ginja/gjSystem.h>
+#include "pso/system/ControllerInputState.h"
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXFrameBuffer.h>
 #include <dolphin/os/OSRtc.h>
@@ -28,6 +29,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/player/PlayerCommands.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 // The entity id of the first player whose bit is clear in confirmed_mask & in_range_mask, or 0.
 s32 WarpPartyCheck::find_active_player() {
@@ -164,7 +166,7 @@ void TAdVIConfigGC::mark_answered() {
 }
 
 void TAdVIConfigGC::enable_progressive_mode() {
-    OSSetProgressiveMode(1);
+    OSSetProgressiveMode(OS_PROGRESSIVE_MODE_ON);
     active_gx_render_mode = &GXNtsc480Prog;
     VIConfigure(&GXNtsc480Prog);
     VIFlush();
@@ -173,11 +175,11 @@ void TAdVIConfigGC::enable_progressive_mode() {
 }
 
 void TAdVIConfigGC::disable_progressive_mode() {
-    OSSetProgressiveMode(0);
+    OSSetProgressiveMode(OS_PROGRESSIVE_MODE_OFF);
 }
 
 const char *TAdVIConfigGC::get_message_text() {
-    return get_localized_text_entry(29, 0);
+    return get_localized_text_entry(TEXT_GROUP_VIDEO_MODE, 0);
 }
 
 void TAdVIConfigGC::on_cancel() {
@@ -210,8 +212,8 @@ s32 TLogo::check_progressive_ready() {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }
-    if ((OSGetProgressiveMode() != 1U) &&
-        !test_previous_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) {
+    if ((OSGetProgressiveMode() != OS_PROGRESSIVE_MODE_ON) &&
+        !test_previous_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }

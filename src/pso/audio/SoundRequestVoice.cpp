@@ -12,6 +12,7 @@
 #include "pso/network/GbaJoybootState.h"
 #include "pso/network/TPlyJoinLobbyEntry.h"
 #include "pso/audio/SoundControlState.h"
+#include "pso/audio/SoundBankTables.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "dolphin/mtx.h"
 #include "pso/camera/TCameraCtrl.h"
@@ -287,7 +288,7 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
     s32 mask = 0;
     s32 min = 0;
     switch (sound->owner->group_state) {
-    case 16:
+    case SOUND_ROUTE_SEABED:
         switch (sound->bank) {
         case 4:
             switch (sound->index) {
@@ -304,7 +305,7 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
             break;
         }
         break;
-    case 2:
+    case SOUND_ROUTE_FOREST:
         switch (sound->bank) {
         case 4:
             switch (sound->index) {
@@ -317,7 +318,7 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
             break;
         }
         break;
-    case 9:
+    case SOUND_ROUTE_DARK_FALZ:
         switch (sound->bank) {
         case 3:
             switch (sound->index) {
@@ -331,7 +332,7 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
             break;
         }
         break;
-    case 12:
+    case SOUND_ROUTE_JUNGLE:
         switch (sound->bank) {
         case 4:
             switch (sound->index) {
@@ -361,7 +362,7 @@ void apply_sound_pitch_wobble(SoundRequestVoice *sound) {
             break;
         }
         break;
-    case 13:
+    case SOUND_ROUTE_GAL_GRYPHON:
         switch (sound->bank) {
         case 3:
             switch (sound->index) {
@@ -422,7 +423,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
         break;
     case 3:
         switch (v->owner->group_state) {
-        case 2:
+        case SOUND_ROUTE_FOREST:
             switch (v->index) {
             case 12:
                 den = 1;
@@ -435,14 +436,14 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 8:
+        case SOUND_ROUTE_RUINS:
             switch (v->index) {
             case 31:
                 v->flags |= 0x40;
                 break;
             }
             break;
-        case 12:
+        case SOUND_ROUTE_JUNGLE:
             switch (v->index) {
             case 33:
             case 43:
@@ -452,7 +453,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 16:
+        case SOUND_ROUTE_SEABED:
             switch (v->index) {
             case 17:
             case 51:
@@ -463,7 +464,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
             break;
         }
         switch (v->owner->group_state) {
-        case 2:
+        case SOUND_ROUTE_FOREST:
             switch (v->index) {
             case 13:
                 v->flags |= 0x40;
@@ -479,7 +480,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 10:
+        case SOUND_ROUTE_BATTLE1:
             switch (v->index) {
             case 1:
                 den = 4;
@@ -502,7 +503,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 11:
+        case SOUND_ROUTE_BATTLE2:
             switch (v->index) {
             case 1:
                 den = 4;
@@ -525,7 +526,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 14:
+        case SOUND_ROUTE_VR_TEMPLE:
             switch (v->index) {
             case 1:
                 den = 1;
@@ -562,7 +563,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 15:
+        case SOUND_ROUTE_VR_SPACESHIP:
             switch (v->index) {
             case 3:
             case 15:
@@ -581,7 +582,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 19:
+        case SOUND_ROUTE_SEASIDE_NIGHT:
             switch (v->index) {
             case 2:
             case 8:
@@ -599,7 +600,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 4:
+        case SOUND_ROUTE_CAVE:
             switch (v->index) {
             case 11:
             case 19:
@@ -615,7 +616,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 5:
+        case SOUND_ROUTE_DE_ROL_LE:
             switch (v->index) {
             case 1:
             case 6:
@@ -624,7 +625,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 6:
+        case SOUND_ROUTE_MINE:
             switch (v->index) {
             case 3:
             case 15:
@@ -634,7 +635,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 7:
+        case SOUND_ROUTE_VOL_OPT:
             switch (v->index) {
             case 31:
                 num = 2;
@@ -642,7 +643,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 8:
+        case SOUND_ROUTE_RUINS:
             switch (v->index) {
             case 38:
             case 45:
@@ -657,7 +658,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 9:
+        case SOUND_ROUTE_DARK_FALZ:
             switch (v->index) {
             case 34:
                 num = 2;
@@ -665,7 +666,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 18:
+        case SOUND_ROUTE_BARBA_RAY:
             switch (v->index) {
             case 13:
             case 14:
@@ -673,7 +674,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 12:
+        case SOUND_ROUTE_JUNGLE:
             switch (v->index) {
             case 2:
             case 12:
@@ -687,7 +688,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 16:
+        case SOUND_ROUTE_SEABED:
             switch (v->index) {
             case 2:
             case 3:
@@ -701,7 +702,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
                 break;
             }
             break;
-        case 20:
+        case SOUND_ROUTE_TOWER:
             switch (v->index) {
             case 5:
             case 28:
@@ -715,7 +716,7 @@ void apply_random_sound_pitch(SoundRequestVoice *v) {
         break;
     case 6:
         switch (v->owner->group_state) {
-        case 17:
+        case SOUND_ROUTE_OLGA_FLOW:
             switch (v->index) {
             case 22:
             case 30:

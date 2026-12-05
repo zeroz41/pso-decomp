@@ -60,7 +60,7 @@ void G_WalkToPosition_6x40::init() {
     pos.z = 0.0f;
     pos.x = 0.0f;
     flags = 0;
-    header.subcommand = 0x40;
+    header.subcommand = SUBCMD_6x40_WALK_TO_POSITION;
     header.size = 4;
 }
 
@@ -78,7 +78,7 @@ void G_WalkToPosition_6x40::send() {
 void G_MoveToPosition_6x41_6x42::init() {
     pos.z = 0.0f;
     pos.x = 0.0f;
-    header.subcommand = 0x42;
+    header.subcommand = SUBCMD_6x42_RUN_TO_POSITION;
     header.size = 3;
 }
 
@@ -100,7 +100,7 @@ G_CastTechniqueParams_6x47::G_CastTechniqueParams_6x47() {
 }
 
 G_CastTechnique_6x47::G_CastTechnique_6x47() {
-    header.subcommand = 0x47;
+    header.subcommand = SUBCMD_6x47_CAST_TECHNIQUE;
     header.size = sizeof(G_CastTechnique_6x47) / 4;
 }
 
@@ -125,7 +125,7 @@ void G_CastTechnique_6x47::send() {
 void G_Attack_6x43::init() {
     angle_y = 0;
     action_type = 0;
-    header.subcommand = 0x43;
+    header.subcommand = SUBCMD_6x43_ATTACK;
     header.size = 2;
 }
 
@@ -143,7 +143,7 @@ void G_Attack_6x43::send() {
 void G_Attack_6x44::init() {
     angle_y = 0;
     action_type = 0;
-    header.subcommand = 0x44;
+    header.subcommand = SUBCMD_6x44_ATTACK;
     header.size = 2;
 }
 
@@ -161,7 +161,7 @@ void G_Attack_6x44::send() {
 void G_Attack_6x45::init() {
     angle_y = 0;
     action_type = 0;
-    header.subcommand = 0x45;
+    header.subcommand = SUBCMD_6x45_ATTACK;
     header.size = 2;
 }
 

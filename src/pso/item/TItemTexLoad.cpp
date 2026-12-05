@@ -9,6 +9,7 @@
 #include "pso/item/TItemData.h"
 #include "pso/system/prs.h"
 #include "pso/render/ScreenSpriteDraw.h"
+#include "pso/item/ItemType.h"
 
 const char item_kt_archive_filename[] = "ItemKT.afs";
 const char TItemTexLoad_class_name[] = "TItemTexLoad";
@@ -89,14 +90,14 @@ s32 TItemTexLoad::load_item_icon(TItemData *item) {
         id = rec->id;
         if (rec != NULL) {
             switch (item->data1.data_u8[0]) {
-            case 0:
+            case ITEM_TYPE_WEAPON:
                 if (id >= 0x94 && id < 0x20E)
                     return load_texture(id - 0x94);
                 return load_texture(378);
-            case 1:
+            case ITEM_TYPE_ARMOR:
                 break;
-            case 2:
-                if (item->data1.data_u8[1] < 0x42U)
+            case ITEM_TYPE_MAG:
+                if (item->data1.data_u8[1] < MAG_ID_COUNT)
                     return load_texture(item->data1.data_u8[1] + 302);
                 return load_texture(302);
             }

@@ -11,6 +11,10 @@
 #include "pso/system/BmlResource.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
@@ -296,9 +300,9 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->add_native_attribute();
     this->movementParameters = &bm5_gibon_u_movement_parameters;
     if (this->is_leader != 0) {
-        this->initialize_enemy_state(60);
+        this->initialize_enemy_state(RT_INDEX_ZOL_GIBBON);
     } else {
-        this->initialize_enemy_state(59);
+        this->initialize_enemy_state(RT_INDEX_UL_GIBBON);
     }
     this->wall_reach = 15.0f;
     this->enemy_init_acquire_period(20);
@@ -345,7 +349,7 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->update_body_colliders();
     this->transform_part_positions();
     this->mode = 0;
-    this->dispatch_action(this->mode, 4);
+    this->dispatch_action(this->mode, ENEMY_STATE_ENTER);
     for (i = 0; i < ARRAY_COUNT(this->camera_fades); i++) {
         this->camera_fades[i].activate_and_dispatch();
     }
@@ -639,7 +643,7 @@ void TObjEneBm5GibonU::damage_linked_entity_type10() {
     TObjCollidable *r = find_entity_by_id(leader_id);
     if (r != 0) {
         DirectAttackPayload d;
-        d.kind = 10;
+        d.kind = ATTACK_KIND_DEBAND;
         d.power = 1.5f;
         receive_direct_attack(r, d, 0, -1, -1);
     }
@@ -649,7 +653,7 @@ void TObjEneBm5GibonU::damage_linked_entity() {
     TObjCollidable *r = find_entity_by_id(leader_id);
     if (r != 0) {
         DirectAttackPayload d;
-        d.kind = 9;
+        d.kind = ATTACK_KIND_SHIFTA;
         d.power = 1.5f;
         receive_direct_attack(r, d, 0, -1, -1);
     }
@@ -728,13 +732,13 @@ extern "C" {
 void TObjEneBm5GibonU::handle_state(s32 msg) {
     TObjEneBm5GibonU *other;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         state_timer = 0;
         set_next_mode(0);
         set_intangible();
         status_flags |= 2;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (state_timer > 0) {
             if (appear_mode < 1) {
                 transition_enemy_state(1);
@@ -742,9 +746,9 @@ void TObjEneBm5GibonU::handle_state(s32 msg) {
             }
             transition_enemy_state(2);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         other = TObjEneBm5GibonU::find_pack_leader(group_id);
         if (other) {
             leader_id = other->get_entity_id();
@@ -762,7 +766,7 @@ void TObjEneBm5GibonU::handle_state(s32 msg) {
 void TObjEneBm5GibonU::appearing_state(s32 msg) {
     Vec *home = &this->work_point;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 15;
         this->set_next_mode(8);
         this->set_intangible();
@@ -774,7 +778,7 @@ void TObjEneBm5GibonU::appearing_state(s32 msg) {
         this->position.z = __fnmsubs(100.0f, cos_table_lookup(this->rotation.y), this->position.z);
         this->stopping_distance = 3.5714285f;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
             if (this->update_target() != 0) {
                 this->transition_enemy_state(8);
@@ -783,9 +787,9 @@ void TObjEneBm5GibonU::appearing_state(s32 msg) {
             }
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (!(this->motion_flags & MOTION_BLENDING)) {
             play_jump_footsteps();
@@ -810,7 +814,7 @@ void TObjEneBm5GibonU::appearing_state(s32 msg) {
 void TObjEneBm5GibonU::spot_appearing_state(s32 msg) {
     Vec *home = &this->work_point;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(8);
         this->set_intangible();
@@ -821,7 +825,7 @@ void TObjEneBm5GibonU::spot_appearing_state(s32 msg) {
         this->appear_fade.start_fade_in();
         play_area_sound_effect(&this->position);
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->appear_fade.advance_toward_max() != 0) {
             if (this->update_target() != 0) {
                 this->transition_enemy_state(8);
@@ -830,9 +834,9 @@ void TObjEneBm5GibonU::spot_appearing_state(s32 msg) {
             }
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         this->update_ground_contact();
         this->update_body_colliders();
@@ -843,7 +847,7 @@ void TObjEneBm5GibonU::spot_appearing_state(s32 msg) {
 void TObjEneBm5GibonU::sleeping_state(s32 msg) {
     u8 *entity;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 4;
         this->set_next_mode(3);
         (this->clear_intangible());
@@ -851,7 +855,7 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
         this->turn_offset = 0;
         this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((this->status_flags) & 1) {
             this->transition_enemy_state(5);
             return;
@@ -865,14 +869,14 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
             }
         }
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->play_sound_variant();
         this->advance_animation();
         (this->update_ground_contact());
         (this->update_body_colliders());
         return;
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->status_flags = (s32)((this->status_flags) & 0xFFFFFFFE);
         break;
     }
@@ -880,7 +884,7 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
 
 void TObjEneBm5GibonU::alerted_state(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 4;
         this->set_next_mode(5);
         (this->set_intangible());
@@ -888,13 +892,13 @@ void TObjEneBm5GibonU::alerted_state(s32 msg) {
         return;
         return;
         this->substate = (s32)(((s32)(60.0f * this->random_ratio())) + 10);
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((this->substate) <= 0) {
             this->set_anim_by_state();
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->substate = (s32)((this->substate) - 1);
         this->play_sound_variant();
         this->advance_animation();
@@ -906,20 +910,20 @@ void TObjEneBm5GibonU::alerted_state(s32 msg) {
 
 void TObjEneBm5GibonU::standing_state(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 5;
         this->set_next_mode(8);
         (this->set_intangible());
         this->substate = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((this->substate) > 60) {
             this->transition_enemy_state(8);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->substate = (s32)((this->substate) + 1);
         this->advance_animation();
         if (this->is_passing_frame(20.0f)) {
@@ -942,20 +946,20 @@ void TObjEneBm5GibonU::howling_state(s32 msg) {
     TObjEneBm5GibonUNode *n;
     TObjEneBm5GibonU *o;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 14;
         this->set_next_mode(8);
         this->set_intangible();
         this->substate = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
             this->transition_enemy_state(8);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         (this->substate)++;
         this->advance_animation();
         if (this->is_passing_frame(20.0f)) {
@@ -997,7 +1001,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
     f32 dz;
 
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->set_next_mode(8);
         this->clear_intangible();
@@ -1014,14 +1018,14 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
         this->stopping_distance = 2.0f + TObjBoss2Tunnel::calc_scaled_value(512, this->desired_speed);
         this->update_velocity();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->near_target != 0) {
             this->select_attack_by_range();
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->play_sound_variant() != 0) {
             f32 dist;
@@ -1093,14 +1097,14 @@ void TObjEneBm5GibonU::chasing_state(s32 msg) {
     f32 frame;
     f32 speed;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 2;
         this->set_next_mode(9);
         this->clear_intangible();
         this->desired_speed = 1.6f;
         this->substate = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL) {
             this->transition_enemy_state(8);
         } else if (this->has_move_failures(10)) {
@@ -1111,10 +1115,10 @@ void TObjEneBm5GibonU::chasing_state(s32 msg) {
             this->transition_enemy_state(11);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
     case 1:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->is_passing_frame(13.0f)) {
             this->spawn_landing_effect(&this->position);
@@ -1157,7 +1161,7 @@ void TObjEneBm5GibonU::flanking_state(s32 msg) {
     Vec *dir = &this->work_vector;
     f32 t;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 3;
         this->set_next_mode(10);
         this->clear_intangible();
@@ -1168,7 +1172,7 @@ void TObjEneBm5GibonU::flanking_state(s32 msg) {
         VecCopy(vel, dir);
         this->base_heading = *rot;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL) {
             this->transition_enemy_state(8);
             return;
@@ -1180,10 +1184,10 @@ void TObjEneBm5GibonU::flanking_state(s32 msg) {
         if (this->is_passing_frame(this->frame_count - 1.0001f) && this->destination_distance < 90.0f) {
             this->transition_enemy_state(11);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
     case 1:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (validate_target() == 0) {
             return;
@@ -1241,7 +1245,7 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
     f32 fx;
     f32 fz;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         set_next_mode(11);
         clear_intangible();
@@ -1262,7 +1266,7 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
         set_active();
         break;
 
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (current_target == 0) {
             transition_enemy_state(8);
             break;
@@ -1303,7 +1307,7 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
         }
         break;
 
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (validate_target() != 0) {
             if (random_phase == 0) {
@@ -1411,7 +1415,7 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
         }
         break;
 
-    case 5:
+    case ENEMY_STATE_LEAVE:
         clear_active_flags();
         break;
     }
@@ -1422,7 +1426,7 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
     f32 speed;
     s32 flags;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 10;
         this->set_next_mode(14);
         this->clear_intangible();
@@ -1443,14 +1447,14 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
         this->current_speed = speed;
         this->near_target = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((s32)this->substate == 1) {
             this->transition_enemy_state(14);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (this->substate) {
         case 0:
             (this->advance_animation());
@@ -1508,7 +1512,7 @@ void TObjEneBm5GibonU::returning_state(s32 msg) {
     f32 range = this->stopping_distance;
     TObjChara *tgt;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 1;
         this->set_next_mode(13);
         this->clear_intangible();
@@ -1535,7 +1539,7 @@ void TObjEneBm5GibonU::returning_state(s32 msg) {
         }
         this->target_heading += this->base_heading;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->current_target == NULL || this->substate > 150) {
             this->transition_enemy_state(8);
             return;
@@ -1543,9 +1547,9 @@ void TObjEneBm5GibonU::returning_state(s32 msg) {
         if (this->destination_distance < range) {
             this->transition_enemy_state(11);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         (this->substate)++;
         this->advance_animation();
         if (validate_target() != 0) {
@@ -1570,7 +1574,7 @@ void TObjEneBm5GibonU::repositioning_state(s32 msg) {
     f32 dx;
     f32 dz;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(14);
         this->clear_intangible();
@@ -1578,7 +1582,7 @@ void TObjEneBm5GibonU::repositioning_state(s32 msg) {
         this->target_heading = 0;
         this->state_timer = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->substate == 2) {
             if (this->current_target != NULL) {
                 this->transition_enemy_state(11);
@@ -1587,9 +1591,9 @@ void TObjEneBm5GibonU::repositioning_state(s32 msg) {
             }
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         switch (this->substate) {
         case 0:
@@ -1647,20 +1651,20 @@ void TObjEneBm5GibonU::repositioning_state(s32 msg) {
 
 void TObjEneBm5GibonU::action(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->clear_intangible();
         this->set_next_mode(8);
         this->requested_action = 9;
         this->substate = 0;
         TObjEneBm5GibonU::find_pack_leader(this->group_id);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->test_motion_held()) {
             this->transition_enemy_state(8);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         this->turn_toward_angle(this->rotation.y);
         if (this->is_passing_frame(10.0f)) {
@@ -1681,7 +1685,7 @@ void TObjEneBm5GibonU::action(s32 msg) {
 void TObjEneBm5GibonU::hurt_state(s32 msg) {
     Vec dir;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->clear_intangible();
         debug_effect_hook(241);
         this->state_timer = 0;
@@ -1693,7 +1697,7 @@ void TObjEneBm5GibonU::hurt_state(s32 msg) {
         }
         this->set_active();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->motion_flags & MOTION_HELD) {
             switch (this->next_mode) {
             case 12:
@@ -1708,7 +1712,7 @@ void TObjEneBm5GibonU::hurt_state(s32 msg) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         VecCopy(&dir, (const Vec *)&this->velocity.x);
         {
@@ -1730,7 +1734,7 @@ void TObjEneBm5GibonU::hurt_state(s32 msg) {
         this->check_collisions();
         this->update_enemy_collision_flags();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_attack_receipts();
         this->clear_active_flags();
         break;
@@ -1744,7 +1748,7 @@ void TObjEneBm5GibonU::update_dying_state(s32 msg) {
     TObjEneBm5GibonUNode *n;
     TObjEneBm5GibonU *o;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->clear_intangible();
         this->refresh_and_send_entity_flags();
         play_sound_effect(this->remap_sound_for_area(0x3A826), &this->position, 0, 0);
@@ -1765,13 +1769,13 @@ void TObjEneBm5GibonU::update_dying_state(s32 msg) {
         }
         this->set_active();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->substate == 2) {
             this->transition_enemy_state(18);
         }
     case 1:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (this->substate) {
         case 0:
             this->advance_animation();
@@ -1816,7 +1820,7 @@ void TObjEneBm5GibonU::update_dying_state(s32 msg) {
             break;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_active_flags();
         return;
     }
@@ -1825,7 +1829,7 @@ void TObjEneBm5GibonU::update_dying_state(s32 msg) {
 void TObjEneBm5GibonU::backjump_state(s32 msg) {
     s32 offs[3];
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 12;
         this->set_next_mode(14);
         this->clear_intangible();
@@ -1877,7 +1881,7 @@ void TObjEneBm5GibonU::backjump_state(s32 msg) {
         this->substate = 0;
         this->set_invulnerable();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->substate == 1) {
             if (this->random_ratio() < this->back_foie_chance) {
                 this->transition_enemy_state(20);
@@ -1886,7 +1890,7 @@ void TObjEneBm5GibonU::backjump_state(s32 msg) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (this->substate) {
         case 0:
             this->advance_animation();
@@ -1928,7 +1932,7 @@ void TObjEneBm5GibonU::backjump_state(s32 msg) {
         this->check_collisions();
         this->update_enemy_collision_flags();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->play_sound_variant();
         this->clear_invulnerable();
         break;
@@ -1941,7 +1945,7 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
     Angle3 ang;
     s32 r;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_next_mode(14);
         clear_intangible();
@@ -1949,12 +1953,12 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
         enemy_copy_target_destination();
         substate = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (substate == 2) {
             transition_enemy_state(8);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         update_prev_position();
         if (substate != 1) {
             if (current_target == 0) {
@@ -1998,7 +2002,7 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
                 } else {
                     r = attack_params->get_attack_angle();
                 }
-                if (game_difficulty_selection == 3) {
+                if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                     switch (technique_type) {
                     case 1:
                         if (r < attack_params->get_attack_angle() / 2 && current_target != 0) {
@@ -2062,7 +2066,7 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
             }
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
     }
     update_collisions();
@@ -2070,9 +2074,9 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
 
 void TObjEneBm5GibonU::handle_message(s32 msg) {
     switch (msg) {
-    case 0:
+    case ENEMY_STATE_UPDATE:
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         queue_destruction();
         return;
     }
@@ -2342,7 +2346,7 @@ s32 TObjEneBm5GibonU::get_clamped_level() {
         v = p->level;
         if (v < 0) {
             v = 0;
-        } else if (game_difficulty_selection == 3) {
+        } else if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             if (v > 29) {
                 v = 29;
             }

@@ -33,7 +33,7 @@ s32 init_temple_area(void) {
     if (is_split_screen()) {
         play_area_music("r_b.adx");
     } else if (get_episode() == EPISODE_2) {
-        init_music_sequencer(7);
+        init_music_sequencer(MUSIC_PROGRAM_RUIN);
     }
     return 1;
 }

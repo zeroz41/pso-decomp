@@ -64,7 +64,7 @@ struct CameraMotionSample {
     u8 pad_58[0xC];
 };
 
-// Camera mode 5: plays a motion of a loaded camera bank (boss intros and
+// CAMERA_MODE_SCRIPTED: plays a motion of a loaded camera bank (boss intros and
 // deaths), started through CameraPlayback::play.
 class TCameraScripted : public TCameraController {
 public:

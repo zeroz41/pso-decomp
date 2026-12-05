@@ -46,7 +46,10 @@
 #include "pso/ui/window/HelpWindowToggle.h"
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 #include "pso/weapon/TItemWeapon.h"
+#include "pso/item/ItemType.h"
 #include "fused.h"
+#include "pso/system/TextGroup.h"
+#include "pso/player/PlayerClassFlags.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -166,15 +169,15 @@ s16 TObjPlayer::get_dfp() {
 }
 
 s16 TObjPlayer::get_efr() {
-    return element_resist[0];
+    return element_resist[ELEMENT_FIRE];
 }
 
 s16 TObjPlayer::get_edk() {
-    return element_resist[3];
+    return element_resist[ELEMENT_DARK];
 }
 
 s16 TObjPlayer::get_elt() {
-    return element_resist[4];
+    return element_resist[ELEMENT_LIGHT];
 }
 
 void HelpItemStatCompareRow::set_flag0_bit20() {
@@ -186,7 +189,7 @@ s32 HelpItemStatCompareRow::get_value() {
 }
 
 const char *get_help_text_string(s32 id) {
-    return text_language_group_table[6][id];
+    return text_language_group_table[TEXT_GROUP_HELP][id];
 }
 
 TWindowHelpItem::TWindowHelpItem(const NJS_POINT2 *pos, s32 idx)
@@ -377,7 +380,7 @@ void TWindowHelpItem::dispatch_item_help() {
         } else {
             help_flags &= ~2;
             lock_page_flip();
-            init_text(get_localized_text_entry(16, ((s32)primary_id & 0xF) + 24));
+            init_text(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, ((s32)primary_id & 0xF) + 24));
         }
     } else if (active_item->is_wrapped()) {
         help_flags &= ~2;
@@ -386,24 +389,24 @@ void TWindowHelpItem::dispatch_item_help() {
     } else {
         sub = active_item->data1.data_s8[1];
         switch (active_item->data1.data_u8[0]) {
-        case 0:
+        case ITEM_TYPE_WEAPON:
             (this->*weapon_pages[page])();
             break;
-        case 1:
-            if (sub == 3) {
+        case ITEM_TYPE_ARMOR:
+            if (sub == ARMOR_GROUP_UNIT) {
                 help_flags &= ~2;
                 lock_page_flip();
                 show_item_description();
-            } else if (sub == 2) {
+            } else if (sub == ARMOR_GROUP_SHIELD) {
                 (this->*barrier_pages[page])();
             } else {
                 (this->*frame_pages[page])();
             }
             break;
-        case 2:
+        case ITEM_TYPE_MAG:
             (this->*mag_pages[page])();
             break;
-        case 3:
+        case ITEM_TYPE_TOOL:
             help_flags &= ~2;
             lock_page_flip();
             if (sub == 2) {
@@ -1210,7 +1213,7 @@ void TWindowHelpItem::update_tech_disk_details() {
 }
 
 // Run each frame on the technique disk page: shows the player's MST unless
-// the class cannot learn techniques (class flag 0x10).
+// the class cannot learn techniques (CLASS_FLAG_ANDROID).
 void TWindowHelpItem::update_tech_disk_stats() {
     PlayerRequirementStats stats;
     TObjPlayer *player;
@@ -1222,7 +1225,8 @@ void TWindowHelpItem::update_tech_disk_stats() {
         appearance = &player->appearance;
         if (appearance != NULL) {
             mst_entry = (TWindowLayoutNumber *)get_array_entry(5);
-            if (!(appearance->classFlags & 0x10) && (player->build_player_equipment_requirement_stats(&stats) != 0)) {
+            if (!(appearance->classFlags & CLASS_FLAG_ANDROID) &&
+                (player->build_player_equipment_requirement_stats(&stats) != 0)) {
                 mst_entry->value = stats.mst;
             }
         }
@@ -1265,7 +1269,7 @@ s32 TWindowHelpItem::is_item_already_equipped() {
     if (item == 0) {
         return 0;
     }
-    if (item->test_item_flags(8) == 0U) {
+    if (item->test_item_flags(ITEM_FLAG_EQUIPPED) == 0U) {
         return 0;
     }
     diff = (u32)item->get_owner_client() - (u32)(s32)this->client_index;

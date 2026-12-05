@@ -40,6 +40,8 @@
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 extern const char *boss06_plotfalz_dat_model_names[15];
 extern const char *boss06_plotfalz_dat_motion_names[63];
@@ -85,7 +87,7 @@ s32 TBoss6PlotFalz::is_phase_reached() {
     if (!p) {
         return 0;
     }
-    return TBoss6PlotFalz::instance->get_scene_state() >= 7 ? 1 : 0;
+    return TBoss6PlotFalz::instance->get_scene_state() >= BOSS6_PLOT_STATE_DEMO_END ? 1 : 0;
 }
 
 s32 TBoss6PlotFalz::is_flag_set() {
@@ -307,12 +309,12 @@ void TBoss6PlotFalz::call_state_action() {
 
 void TBoss6PlotFalz::set_state_2() {
     shake_timer = 0;
-    shake_preset = 2;
+    shake_preset = CAMERA_SHAKE_QUAKE;
 }
 
 void TBoss6PlotFalz::reset_state() {
     shake_timer = 0;
-    shake_preset = 0;
+    shake_preset = CAMERA_SHAKE_LIGHT;
 }
 
 void TBoss6PlotFalz::activate_warp() {
@@ -516,7 +518,8 @@ f32 TBoss6PlotFalz::get_value() {
 }
 
 s32 TBoss6PlotFalz::is_boss_active() {
-    if ((TBoss6PlotFalz::type2_instance == NULL) || (TBoss6PlotFalz::type2_instance->get_state() == 0x23)) {
+    if ((TBoss6PlotFalz::type2_instance == NULL) ||
+        (TBoss6PlotFalz::type2_instance->get_state() == BOSS6_TYPE2_ACTION_DEAD)) {
         return 0;
     }
     return 1;
@@ -524,7 +527,7 @@ s32 TBoss6PlotFalz::is_boss_active() {
 
 s32 TBoss6PlotFalz::is_type1_active() {
     if ((TBoss6PlotFalz::type1_instance == NULL) ||
-        (TBoss6PlotFalz::type1_instance->get_gravity_attack_state() == 0x28)) {
+        (TBoss6PlotFalz::type1_instance->get_gravity_attack_state() == BOSS6_TYPE1_ACTION_DEAD)) {
         return 0;
     }
     return 1;
@@ -695,7 +698,7 @@ void TBoss6PlotFalz::apply_fade_material_color(f32 fade, f32 r, f32 g, f32 b) {
 #pragma fp_contract reset
 
 s32 is_normal_difficulty(void) {
-    if (game_difficulty_selection == 0) {
+    if (game_difficulty_selection == DIFFICULTY_NORMAL) {
         return 1;
     }
     return 0;
@@ -863,7 +866,7 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
     player->set_position_from(pos);
     player->save_previous_position();
     player->set_indexed_flags(0, 0x900000);
-    player->actorFlags &= ~0x20;
+    player->actorFlags &= ~ACTOR_STATUS_FREEZE;
 }
 }
 
@@ -892,7 +895,7 @@ void handle_6xA3_olga_flow_boss_actions(game_command_header *command) {
     boss = (TBoss6PlotFalz *)get_enemy_entity(message->header.client_id);
     if (boss != NULL && boss == TBoss6PlotFalz::instance) {
         phase = message->phase;
-        if (phase >= 0 && phase < 9 && phase != boss->get_scene_state()) {
+        if (phase >= 0 && phase < BOSS6_PLOT_STATE_COUNT && phase != boss->get_scene_state()) {
             boss->set_state(phase);
         }
         mode = message->mode;
@@ -919,14 +922,14 @@ void TBoss6PlotFalz::send_6xA3_action(s8 phase) {
 
 TBoss6PlotFalz::~TBoss6PlotFalz() {
     switch (state_index) {
-    case 7:
-    case 8:
+    case BOSS6_PLOT_STATE_DEMO_END:
+    case BOSS6_PLOT_STATE_OL_ENDING:
         send_entity_set_flags();
         break;
     }
     if (!this->is_online_or_split_screen()) {
         stop_audio_streams();
-        if (state_index == 7) {
+        if (state_index == BOSS6_PLOT_STATE_DEMO_END) {
             play_area_music("HALL.adx");
         }
     }
@@ -980,7 +983,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     state_timer = 0;
     shake_active = 0;
     shake_timer = 0;
-    shake_preset = 0;
+    shake_preset = CAMERA_SHAKE_LIGHT;
     fade = create_boss4_fade();
     tube = NULL;
     ensure_tube();
@@ -990,7 +993,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     TBoss6PlotFalz::fade_amount = -1.0f;
     spawn_variant = 0;
     state_index = -1;
-    set_state(0);
+    set_state(BOSS6_PLOT_STATE_FALL_ELEV);
 }
 
 #pragma pop

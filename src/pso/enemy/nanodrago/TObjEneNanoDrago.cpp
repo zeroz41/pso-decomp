@@ -1,5 +1,6 @@
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyPlacement.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/enemy/EnemyMovement.h"
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/enemy/EnemyTargeting.h"
@@ -51,6 +52,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 LAYOUT_ASSERT(NanoGrow_scale, offsetof(TObjEneNanoDrago, scale.x) == 0x68);
 LAYOUT_ASSERT(NanoGrow_target_scale, offsetof(TObjEneNanoDrago, scale.y) == 0x6c);
 LAYOUT_ASSERT(NanoGrow_base_atp, offsetof(TObjEneNanoDrago, base_atp) == 0x2c0);
@@ -210,7 +212,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
     }
     cameraShakeCooldown = 0;
     alternateBeam = 0;
-    set_param(15);
+    set_param(RT_INDEX_NANO_DRAGON);
     sinkingOffset = 0.0f;
     if (setData->wave != 0 && !(behavior_flags & 0x40000)) {
         start_appear();
@@ -406,7 +408,7 @@ void TObjEneNanoDrago::render() {
         pop_matrix();
         restore_scene_lighting();
         end_effect_render();
-        if (!(actorFlags & 0x800) && (rendered != 0)) {
+        if (!(actorFlags & ACTOR_FLAG_DEAD) && (rendered != 0)) {
             shadowRadius = -FUSED_MUL_SUB(0.01f, flightHeight, 1.0f) * (5.0f * scale.x);
             shadowScale.z = shadowRadius;
             shadowScale.y = shadowRadius;
@@ -885,7 +887,7 @@ void TObjEneNanoDrago::update_knockback_state() {
         break;
     case -1:
         retaliate = 0;
-        actorFlags = (s32)(actorFlags & 0xFFFFFDFF);
+        actorFlags = (s32)(actorFlags & ~ACTOR_FLAG_HIT);
         behavior_flags = (s32)(behavior_flags & 0xFFFFFFFE);
         resume_action = 1;
         previousHp = referenceHp;
@@ -1071,7 +1073,7 @@ void TObjEneNanoDrago::begin_hidden_flight() {
 void TObjEneNanoDrago::trigger_hit_camera_shake(TObjChara *victim) {
     if ((victim == get_player_by_client_id(0)) && ((s32)cameraShakeCooldown <= 0)) {
         cameraShakeCooldown = 30;
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
 }
 

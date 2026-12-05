@@ -36,6 +36,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 static const char *TBoss3VoloptCore_name = "TBoss3VoloptCore";
 static player_stats *core_combat_stats_a;
@@ -121,7 +122,7 @@ void TBoss3VoloptCore::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     update_prev_position();
     register_by_id();
     load_entry_params_volopt(24);
@@ -173,14 +174,14 @@ void TBoss3VoloptCore::run_task() {
         run_death_reaction();
     } else if (was_hit()) {
         if (hit_cooldown > 0) {
-            clear_actor_flags(0x200);
+            clear_actor_flags(ACTOR_FLAG_HIT);
         } else {
             run_hit_reaction();
         }
     }
     if (test_actor_flags(0x4000)) {
-        if (this->add_status_effect_timer(4, -1) <= 0) {
-            status_effects[4].clear();
+        if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
+            status_effects[STATUS_SLOT_ACTION_HOLD].clear();
             clear_actor_flags(0x4000);
         }
     } else {
@@ -202,28 +203,28 @@ void TBoss3VoloptCore::run_task() {
 
 void TBoss3VoloptCore::dispatch_reaction_state() {
     switch (mode) {
-    case 0:
+    case VOLOPT_CORE_MODE_FREEZE:
         run_freeze_state();
         return;
-    case 1:
+    case VOLOPT_CORE_MODE_ORBIT:
         update_orbit_state();
         return;
-    case 2:
+    case VOLOPT_CORE_MODE_CHARGE:
         update_charge_state();
         return;
-    case 4:
+    case VOLOPT_CORE_MODE_GRABBED:
         update_grabbed_state();
         return;
-    case 5:
+    case VOLOPT_CORE_MODE_DEATH:
         update_reaction_animation();
         return;
-    case 7:
+    case VOLOPT_CORE_MODE_SPIN:
         update_state_spin();
         return;
-    case 9:
+    case VOLOPT_CORE_MODE_ORBIT_END:
         update_orbit_end_state();
         return;
-    case 10:
+    case VOLOPT_CORE_MODE_TOPPLE:
         update_topple_state();
         break;
     }
@@ -474,7 +475,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
     s32 offset;
     s32 angle;
     TObjEnemyCustom *monitor;
-    if (mode == 0) {
+    if (mode == VOLOPT_CORE_MODE_FREEZE) {
         return -1;
     }
     angle = orbit_angle;
@@ -496,7 +497,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
     if (zone >= 0) {
         zone += ((u16)(angle - ANGLE_DEGREES(60)) / ANGLE_DEGREES(60)) * 4;
         monitor = (TObjEnemyCustom *)find_entity_by_id(boss3_volopt_monitor_base_actor_id + zone);
-        if (monitor == NULL || (monitor->actorFlags & 0x800)) {
+        if (monitor == NULL || (monitor->actorFlags & ACTOR_FLAG_DEAD)) {
             zone = -1;
         }
     }
@@ -504,7 +505,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
 }
 
 void TBoss3VoloptCore::set_boss_target_pos(s32 slot, s32 moves, s32 delay_frames) {
-    if (!test_actor_flags(0x800)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD)) {
         behavior_flags |= 0x20000;
         target_slot = slot;
         moves_left = moves;
@@ -544,7 +545,7 @@ void TBoss3VoloptCore::update_orbit_state() {
             }
         } else if (sweep_angle < -ANGLE_DEGREES(30)) {
             drop_angle = orbit_angle;
-            this->update_if_active(9);
+            this->update_if_active(VOLOPT_CORE_MODE_ORBIT_END);
         }
         play_persistent_sound(0x4003BC05, this, &position, 0, 0);
         break;
@@ -674,8 +675,8 @@ void TBoss3VoloptCore::update_topple_state() {
 
 void TBoss3VoloptCore::set_grabbed_state(s32 delay) {
     TBoss3VoloptCore *core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id);
-    if (core != NULL && core->mode != 10) {
-        core->update_if_active(10);
+    if (core != NULL && core->mode != VOLOPT_CORE_MODE_TOPPLE) {
+        core->update_if_active(VOLOPT_CORE_MODE_TOPPLE);
         core->delay = delay;
     }
 }

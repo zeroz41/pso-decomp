@@ -1,4 +1,4 @@
-// The player 0 watch camera (mode 10), and the scripted camera's banks per
+// The player 0 watch camera (CAMERA_MODE_WATCH_PLAYER), and the scripted camera's banks per
 // floor area.
 #include "types.h"
 #include "pso/camera/TCameraWatchPlayer.h"

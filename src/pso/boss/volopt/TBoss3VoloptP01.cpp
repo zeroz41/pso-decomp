@@ -43,12 +43,14 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 // TBoss3Volopt.cpp defines these; its header does not declare them yet.
 
 static const char *TBoss3VoloptP01_class_name = "TBoss3VoloptP01";
 static const Vec volopt_p01_node_origin = { 0.0f, 0.0f, 0.0f };
-static const DirectAttackPayload volopt_p01_zonde_attack = { 3, 0.0f };
+static const DirectAttackPayload volopt_p01_zonde_attack = { ATTACK_KIND_THUNDER, 0.0f };
 
 static player_stats *volopt_p01_boss_stat_handle_a;
 static AttackParams *volopt_p01_shared_handler_b;
@@ -70,12 +72,12 @@ static CollisionBody volopt_p01_collision_parts = { { 0.0f, 18.0f, 0.0f }, 8.0f,
 static BreakUpParamRow volopt_p01_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
 
 void TObjVoloptShutter::open() {
-    state = 2;
+    state = VOLOPT_SHUTTER_STATE_OPENING;
     substate = 0;
 }
 
 void TObjVoloptShutter::close() {
-    state = 1;
+    state = VOLOPT_SHUTTER_STATE_CLOSING;
     substate = 0;
 }
 
@@ -146,7 +148,7 @@ void TBoss3VoloptP01::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     update_prev_position();
     register_by_id();
     load_model(17);
@@ -197,8 +199,8 @@ void TBoss3VoloptP01::run_task() {
         run_hit_reaction();
     }
     if (test_actor_flags(0x4000)) {
-        if (this->add_status_effect_timer(4, -1) <= 0) {
-            status_effects[4].clear();
+        if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
+            status_effects[STATUS_SLOT_ACTION_HOLD].clear();
             clear_actor_flags(0x4000);
         }
     } else {
@@ -224,19 +226,19 @@ void TBoss3VoloptP01::run_task() {
 
 void TBoss3VoloptP01::dispatch_state() {
     switch (mode) {
-    case 0:
+    case VOLOPT_P01_MODE_IDLE:
         update_idle();
         return;
-    case 2:
+    case VOLOPT_P01_MODE_ATTACK:
         update_attack();
         return;
-    case 4:
+    case VOLOPT_P01_MODE_HIT:
         update_state();
         return;
     case 9:
         run_state_machine();
         return;
-    case 5:
+    case VOLOPT_P01_MODE_BREAKUP:
         update_breakup();
         break;
     }
@@ -297,8 +299,8 @@ void TBoss3VoloptP01::update_state() {
             flags = behavior_flags;
             if (flags & 0x10000) {
                 behavior_flags = flags & ~1;
-                next_action = 2;
-                mode = 2;
+                next_action = VOLOPT_P01_MODE_ATTACK;
+                mode = VOLOPT_P01_MODE_ATTACK;
                 state = last_state;
             } else if (flags & 0x20000) {
                 behavior_flags = flags & ~1;
@@ -346,7 +348,7 @@ void TBoss3VoloptP01::update_breakup() {
     case 0:
         set_flags_30();
         actorFlags |= 0x44040000;
-        actorFlags &= ~0x20000000;
+        actorFlags &= ~ACTOR_FLAG_ENEMY;
         bodies->flags |= 0x1000;
         this->requested_action = 4;
         state = 1;
@@ -368,7 +370,7 @@ void TBoss3VoloptP01::update_breakup() {
             behavior_flags |= 0x40000;
             play_sound_effect(0x4003AD07, &position, 0, 0);
             state = 2;
-            actorFlags &= ~0x800;
+            actorFlags &= ~ACTOR_FLAG_DEAD;
         }
         break;
     case -1:
@@ -686,7 +688,7 @@ void TBoss3VoloptP01::get_node_position(s32 node, Vec *out) {
 }
 
 BOOL TBoss3VoloptP01::is_mode_0() {
-    return mode == 0;
+    return mode == VOLOPT_P01_MODE_IDLE;
 }
 
 void TBoss3VoloptP01::push_nearby_players() {
@@ -713,9 +715,9 @@ void TBoss3VoloptP01::push_nearby_players() {
 }
 
 void TBoss3VoloptP01::set_primary(s32 primary) {
-    if (!test_actor_flags(0x800)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD)) {
         behavior_flags &= ~1;
-        this->update_if_active(2);
+        this->update_if_active(VOLOPT_P01_MODE_ATTACK);
         is_primary = primary;
     }
 }
@@ -769,7 +771,7 @@ s32 TBoss3VoloptP01::fire_zonde_at_players() {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
-                packet.action = 2;
+                packet.action = VOLOPT_ACTION_HIRAISIN_START_ATTACK;
                 packet.send();
             }
         }

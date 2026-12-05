@@ -1,4 +1,4 @@
-// The Vol Opt follow camera (mode 12), TCameraController::set_target and
+// The Vol Opt follow camera (CAMERA_MODE_VOL_OPT_FOLLOW), TCameraController::set_target and
 // TCameraFollow::set_target_yaw.
 #include "types.h"
 #include "pso/camera/TCameraVolOptFollow.h"
@@ -34,7 +34,7 @@ TCameraVolOptFollow::~TCameraVolOptFollow() {}
 
 void TCameraVolOptFollow::run_task() {
     flags = FLAG_CHECK_OBSTRUCTION | FLAG_SMOOTH_POSE | FLAG_SMOOTH_TARGET_HEIGHT;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[0], 0x10000)) {
+    if (test_previous_buttons_packed(&controller_input_state.controllers[0], BUTTON_R)) {
         TCameraFollow::run_task();
     } else {
         update_target_follow();

@@ -26,6 +26,8 @@
 #include "pso/render/model_render_state.h"
 #include "pso/render/psoLoadTexture.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 BmlResource *dragon_ground_resource;
 NJS_TEXLIST *dragon_common_texture_list;
@@ -121,10 +123,10 @@ TObjBoss1Crater::TObjBoss1Crater(TObject *parent, TObjBase *owner, Vec *pos) : T
     }
     switch (TBoss1Dragon::isV2Mode()) {
     case 0:
-        attack_kind = 1;
+        attack_kind = ATTACK_KIND_FIRE;
         break;
     case 1:
-        attack_kind = 19;
+        attack_kind = ATTACK_KIND_ICE_NO_FREEZE;
         break;
     }
 }
@@ -150,7 +152,7 @@ void TObjBoss1Crater::area_attack_receive_direct(TObjChara *chara, const f32 *, 
         if (body->flags & 0x04000000) {
             DirectAttackPayload payload = *attack;
             chara->receive_direct_attack(owner, payload, body, -1, -1);
-            if (attack_kind == 19 && !(chara->actorFlags & 0x20)) {
+            if (attack_kind == ATTACK_KIND_ICE_NO_FREEZE && !(chara->actorFlags & ACTOR_STATUS_FREEZE)) {
                 apply_dragon_hit_ailment(chara);
             }
             return;

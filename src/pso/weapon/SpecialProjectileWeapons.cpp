@@ -107,9 +107,9 @@ void TItemWeaponEvilCurst::draw_held_model() {
     if (item_model != NULL && !is_hidden()) {
         model_link = item_model->child->sibling;
         effect_model = model_link->sibling;
-        effect_model->evalflags |= 0x18;
+        effect_model->evalflags |= NJD_EVAL_HIDE | NJD_EVAL_BREAK;
         draw_weapon_at_joint(48);
-        effect_model->evalflags &= ~0x18;
+        effect_model->evalflags &= ~(NJD_EVAL_HIDE | NJD_EVAL_BREAK);
         if (get_joint_position(5, &joint_position) != 0) {
             push_matrix();
             TEquippedWeaponDrawTask::save_model_render_state();
@@ -117,12 +117,12 @@ void TItemWeaponEvilCurst::draw_held_model() {
             TEquippedWeaponDrawTask::set_fade_alpha((f32)this->get_owner_alpha());
             post_translate_matrix(&joint_position.x);
             rotate_matrix_y(0, this->owner->rotation.y);
-            effect_model->evalflags |= 0x11;
+            effect_model->evalflags |= NJD_EVAL_UNIT_POS | NJD_EVAL_BREAK;
             draw_ginja_object(effect_model);
             ::begin_effect_render();
             draw_ginja_object(effect_model->child);
             ::end_effect_render();
-            effect_model->evalflags &= ~0x11;
+            effect_model->evalflags &= ~(NJD_EVAL_UNIT_POS | NJD_EVAL_BREAK);
             TEquippedWeaponDrawTask::end_fade();
             pop_matrix();
             pop_matrix();

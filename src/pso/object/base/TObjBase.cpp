@@ -110,7 +110,7 @@ void advance_enemy_id_counter(s32 count) {
 
 s32 TObjBase::update_object_view_visibility(f32 far_depth, f32 radius) {
     ViewProbe probe;
-    if (this->m_flags & 0x400) {
+    if (this->m_flags & RENDERING_SHADOWS) {
         if (is_in_shadow_range(&position, radius)) {
             visibility = 1;
             return 1;
@@ -162,7 +162,7 @@ s32 TObjBase::update_object_view_visibility(f32 far_depth, f32 radius) {
 s32 TObjBase::classify_actor_view_detail(f32 near_depth, f32 far_depth, f32 radius) {
     ViewProbe probe;
     f32 z;
-    if (this->m_flags & 0x400) {
+    if (this->m_flags & RENDERING_SHADOWS) {
         if (is_in_shadow_range(&position, radius)) {
             visibility = 1;
             return 1;
@@ -250,15 +250,15 @@ u16 alloc_object_ids(s32 count) {
 
 u16 TObjBase::get_or_assign_entity_id(s32 count) {
     if (this->entity_id == NO_ENTITY_ID) {
-        switch (this->actorFlags & 0x70000000) {
-        case 0x10000000:
+        switch (this->actorFlags & (ACTOR_FLAG_PLAYER | ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT)) {
+        case ACTOR_FLAG_PLAYER:
             this->entity_id = alloc_player_ids(count);
             break;
-        case 0x20000000:
+        case ACTOR_FLAG_ENEMY:
             this->entity_id = alloc_enemy_ids(count);
             break;
         default:
-        case 0x40000000:
+        case ACTOR_FLAG_OBJECT:
             this->entity_id = alloc_object_ids(count);
             break;
         }

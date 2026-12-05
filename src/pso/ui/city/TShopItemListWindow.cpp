@@ -43,6 +43,7 @@
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/system/GameModeQueries.h"
 #include "pso/item/item_create.h"
+#include "pso/player/SectionId.h"
 
 // These offsets retain the original addressing for the two indexed price loads.
 static const size_t shop_items_offset = offsetof(TShopItemListWindow, shop_items);
@@ -50,7 +51,7 @@ static const size_t shop_price_offset = shop_items_offset + offsetof(TItemData, 
 
 // Favoured grind type per section ID (-1: none), indexed by the player's section ID in
 // roll_shop_weapon_grind and is_section_favored_weapon.
-s32 section_id_favored_grind_table[10] = { 9, 7, 2, 4, 8, 10, -1, 3, -1, 5 };
+s32 section_id_favored_grind_table[SECTION_ID_COUNT] = { 9, 7, 2, 4, 8, 10, -1, 3, -1, 5 };
 
 const char *shop_item_list_window_class_name = "TShopItemListWindow";
 
@@ -158,7 +159,7 @@ void TShopItemListWindow::build_item_list() {
         }
     }
     if (item_list == NULL) {
-        item_list = create_item_list_window(get_shop_text(0x2D), item_count, player->get_entity_id());
+        item_list = create_item_list_window(get_shop_text(SHOP_TEXT_TOOLS_SHOP), item_count, player->get_entity_id());
     } else {
         item_list->reset_list();
     }
@@ -295,8 +296,8 @@ void TShopItemListWindow::prepare_tool_purchase() {
             return;
         }
         confirm_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-        confirm_menu->add_text_entry(get_shop_text(4), 6, 0);
-        confirm_menu->add_text_entry(get_shop_text(5), 6, 1);
+        confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY), 6, 0);
+        confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
         confirm_menu->calc_window_size();
         confirm_menu->align_menu_entry_positions();
         confirm_menu->set_ready_flag();
@@ -318,8 +319,8 @@ void TShopItemListWindow::handle_amount_confirm() {
         if (quantity_input != NULL && quantity_input->is_confirmed()) {
             if (confirm_menu == NULL) {
                 confirm_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-                confirm_menu->add_text_entry(get_shop_text(4), 6, 0);
-                confirm_menu->add_text_entry(get_shop_text(5), 6, 1);
+                confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY), 6, 0);
+                confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
                 confirm_menu->calc_window_size();
                 confirm_menu->align_menu_entry_positions();
                 confirm_menu->set_ready_flag();

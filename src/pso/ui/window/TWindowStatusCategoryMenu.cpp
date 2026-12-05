@@ -10,6 +10,7 @@
 #include "pso/ui/window/TWindowSubComCardList.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/TextGroup.h"
 
 TWindowStatusCategoryMenu::TWindowStatusCategoryMenu(TWindowMainMenu *parent, s32 client) : TObject(parent) {
     main_menu = parent;
@@ -44,14 +45,14 @@ void TWindowStatusCategoryMenu::run_task() {
 
 void TWindowStatusCategoryMenu::render() {}
 
-// The category menu: "status" pages 266-268, titled by message 29 on the full-screen layouts.
+// The category menu: "status" pages 266-268, titled by TEXT_MENU_SELECT_TITLE on the full-screen layouts.
 TWindowMenu *TWindowStatusCategoryMenu::create_status_category_menu() {
     TWindowMenu *menu;
     if (TCameraCtrl::get_camera_id() > 2) {
         menu = create_window_menu(get_window_layout_position(24), 3, client_id);
     } else {
-        menu = create_titled_window_menu(get_window_layout_position(24), 3, TWindowSubStatusDisp::get_message_10(29),
-                                         client_id);
+        menu = create_titled_window_menu(get_window_layout_position(24), 3,
+                                         TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE), client_id);
     }
     menu->add_text_entry((TWindowSubStatusDisp::get_message_10(266)), 0x36, 0);
     menu->add_text_entry((TWindowSubStatusDisp::get_message_10(267)), 0x36, 1);

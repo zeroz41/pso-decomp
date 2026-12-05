@@ -45,7 +45,7 @@ void TBattleProximitySound::run_task() {
             min = 2250000.0f;
             for (i = 0; i < 4; i++) {
                 p = get_player_by_client_id(i);
-                if (p != NULL && p != owner && !(p->actorFlags & 0x800)) {
+                if (p != NULL && p != owner && !(p->actorFlags & ACTOR_FLAG_DEAD)) {
                     d = xz_distance_squared(&owner->position, &p->position);
                     min = min < d ? min : d;
                 }

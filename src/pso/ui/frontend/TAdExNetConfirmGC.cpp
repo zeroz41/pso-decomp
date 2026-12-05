@@ -9,6 +9,7 @@
 #include "pso/ui/frontend/TAdMultiChgGameModeGC.h"
 #include "pso/network/TLobby.h"
 #include "pso/system/task/TObject.h"
+#include "pso/system/TextGroup.h"
 
 const char *TAdExNetConfirmGC_class_name = "TAdExNetConfirmGC";
 
@@ -38,9 +39,9 @@ void TAdExNetConfirmGC::on_close() {
 
 const char *TAdExNetConfirmGC::get_message_text() {
     if (is_confirmed() != 0) {
-        return get_localized_text_entry(34, 1);
+        return get_localized_text_entry(TEXT_GROUP_NETWORK_ADAPTER_CHECK, 1);
     }
-    return get_localized_text_entry(34, 0);
+    return get_localized_text_entry(TEXT_GROUP_NETWORK_ADAPTER_CHECK, 0);
 }
 
 void TAdExNetConfirmGC::render() {

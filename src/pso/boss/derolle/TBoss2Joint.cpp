@@ -1,4 +1,5 @@
 #include "types.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/boss/derolle/TBoss2BreakUp.h"
 #include "pso/boss/derolle/TBoss2Joint.h"
 #include "pso/boss/derolle/TBoss2DeRolLe.h"
@@ -12,6 +13,8 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // The colour a flash fades back to (update_flash_color reads r, g and b).
 static const NJS_ARGB joint_base_color = { 1.0f, 1.0f, 1.0f, 1.0f };
@@ -85,7 +88,7 @@ TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Ve
     this->anchor = anchor;
     this->body_material = body_material;
     this->rim_material = rim_material;
-    initialize_enemy_state(45);
+    initialize_enemy_state(RT_INDEX_DE_ROL_LE);
     init_params();
 }
 
@@ -107,7 +110,7 @@ void TBoss2Joint::init_params() {
     wall_reach = 3.0f;
     clear_intangible();
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
     joint_flags = 0;
     shell_hp = TBoss2DeRolLe::get_shell_max_hp();
     color = 0xFFFFFFFF;
@@ -127,9 +130,9 @@ void TBoss2Joint::run_task() {
         VecCopy(&position, anchor);
         update_status_effects();
         if (!has_action_state_changed()) {
-            dispatch_action(mode, 3);
+            dispatch_action(mode, ENEMY_STATE_DECIDE);
         }
-        dispatch_action(mode, 0);
+        dispatch_action(mode, ENEMY_STATE_UPDATE);
         save_mode();
         update_flash_color();
         update_position_history();
@@ -142,7 +145,7 @@ void TBoss2Joint::run_task() {
 void TBoss2Joint::refresh_target() {}
 
 void TBoss2Joint::run_death_reaction() {
-    actorFlags &= 0xfffff7ff;
+    actorFlags &= ~ACTOR_FLAG_DEAD;
 }
 
 void TBoss2Joint::run_hit_reaction() {

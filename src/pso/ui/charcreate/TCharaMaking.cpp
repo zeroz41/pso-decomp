@@ -41,6 +41,8 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/player/SectionId.h"
+#include "pso/player/PlayerClassFlags.h"
 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id);
 
@@ -203,10 +205,21 @@ u8 *player_class_texture_buffer_table[19] = {
     player_class_texture_buffer_15, player_class_texture_buffer_16, player_class_texture_buffer_17,
     player_class_texture_buffer_18,
 };
-s32 player_class_trait_table[12] = {
-    0x25, 0x2A, 0x31, 0x45, 0x51, 0x52, 0x86, 0x89, 0x8A, 0x32, 0x85, 0x46,
+s32 player_class_trait_table[CHAR_CLASS_COUNT] = {
+    CLASS_FLAG_HUNTER | CLASS_FLAG_HUMAN | CLASS_FLAG_MALE,     // HUMAR
+    CLASS_FLAG_HUNTER | CLASS_FLAG_NEWMAN | CLASS_FLAG_FEMALE,  // HUNEWEARL
+    CLASS_FLAG_HUNTER | CLASS_FLAG_ANDROID | CLASS_FLAG_MALE,   // HUCAST
+    CLASS_FLAG_RANGER | CLASS_FLAG_HUMAN | CLASS_FLAG_MALE,     // RAMAR
+    CLASS_FLAG_RANGER | CLASS_FLAG_ANDROID | CLASS_FLAG_MALE,   // RACAST
+    CLASS_FLAG_RANGER | CLASS_FLAG_ANDROID | CLASS_FLAG_FEMALE, // RACASEAL
+    CLASS_FLAG_FORCE | CLASS_FLAG_HUMAN | CLASS_FLAG_FEMALE,    // FOMARL
+    CLASS_FLAG_FORCE | CLASS_FLAG_NEWMAN | CLASS_FLAG_MALE,     // FONEWM
+    CLASS_FLAG_FORCE | CLASS_FLAG_NEWMAN | CLASS_FLAG_FEMALE,   // FONEWEARL
+    CLASS_FLAG_HUNTER | CLASS_FLAG_ANDROID | CLASS_FLAG_FEMALE, // HUCASEAL
+    CLASS_FLAG_FORCE | CLASS_FLAG_HUMAN | CLASS_FLAG_MALE,      // FOMAR
+    CLASS_FLAG_RANGER | CLASS_FLAG_HUMAN | CLASS_FLAG_FEMALE,   // RAMARL
 };
-CharacterHeightRange character_proportion_height_table[12] = {
+CharacterHeightRange character_proportion_height_table[CHAR_CLASS_COUNT] = {
     { 15.0f, 20.0f }, { 14.0f, 18.0f }, { 18.0f, 21.5f }, { 16.0f, 20.0f }, { 17.0f, 21.0f }, { 14.5f, 19.0f },
     { 14.5f, 17.5f }, { 16.5f, 20.0f }, { 14.0f, 17.5f }, { 13.0f, 18.0f }, { 14.8f, 20.5f }, { 14.2f, 18.3f },
 };
@@ -228,8 +241,8 @@ s32 calc_section_id_from_name(s8 *name) {
     for (i = 0; i < 12 && name[i] != 0; i++) {
         sum += name[i];
     }
-    sum %= 10;
-    if (sum < 0 || sum >= 10)
+    sum %= SECTION_ID_COUNT;
+    if (sum < 0 || sum >= SECTION_ID_COUNT)
         sum = 0;
     return sum;
 }
@@ -400,10 +413,10 @@ s32 validate_player_visual_record(void *record) {
     if (d->section == -1) {
         d->section = 0;
     }
-    if (d->section < 0 || d->section >= 10) {
+    if (d->section < 0 || d->section >= SECTION_ID_COUNT) {
         flags |= 1;
         ok = 0;
-        d->section %= 10;
+        d->section %= SECTION_ID_COUNT;
     }
     if (d->classId < 0 || d->classId >= ARRAY_COUNT(player_class_trait_table)) {
         flags |= 2;

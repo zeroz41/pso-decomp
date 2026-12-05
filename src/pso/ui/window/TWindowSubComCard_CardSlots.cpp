@@ -24,6 +24,8 @@
 #include "pso/ui/window/TWindowGetComCard.h"
 #include "pso/player/TPlyCharData.h"
 #include "ArrayCount.h"
+#include "pso/player/SectionId.h"
+#include "pso/player/PlayerClassFlags.h"
 
 void clear_entry_active_flag(GuildCardEntry *entry);
 
@@ -148,9 +150,9 @@ s32 fill_guild_card_from_short_mail(GuildCardEntry *card, s32 id) {
     card->flags |= 3;
     strncpy(card->name, mail->get_sender_name(), sizeof(card->name) - 1);
     card->name[sizeof(card->name) - 1] = 0;
-    card->char_class = 12;
-    card->section_id = 0xA;
-    card->language = 5;
+    card->char_class = CHAR_CLASS_UNKNOWN;
+    card->section_id = SECTION_ID_UNKNOWN;
+    card->language = LANGUAGE_UNKNOWN;
     card->tag.m_guildcard_number = mail->get_sender_card_id();
     return 1;
 }
@@ -204,7 +206,7 @@ s32 update_matching_card_slot(GuildCardSlotBase *card, GuildCardSlotBase *cards,
             if (card->is_own_card()) {
                 *cards = *card;
             } else if (!cards->is_own_card()) {
-                if (card->char_class < 12) {
+                if (card->char_class < CHAR_CLASS_COUNT) {
                     *cards = *card;
                 } else {
                     cards->get_char_class();
@@ -335,7 +337,7 @@ s32 update_matching_card(GuildCardSlotBase *card, GuildCardSlot *cards, s32 coun
             if (card->is_own_card()) {
                 cards->GuildCardSlotBase::operator=(*card);
             } else if (!cards->is_own_card()) {
-                if (card->get_char_class() < 12) {
+                if (card->get_char_class() < CHAR_CLASS_COUNT) {
                     cards->GuildCardSlotBase::operator=(*card);
                 } else {
                     cards->get_char_class();

@@ -5,6 +5,14 @@
 #include "pso/enemy/TObjEnemyCustom.h"
 #include "pso/system/vector.h"
 
+// The modes, named after their handlers in dispatch_state.
+enum TBoss3VoloptMonitor_mode {
+    VOLOPT_MONITOR_MODE_WAIT = 0,
+    VOLOPT_MONITOR_MODE_IDLE = 1,
+    VOLOPT_MONITOR_MODE_HIT = 4,
+    VOLOPT_MONITOR_MODE_DESTROYED = 5,
+};
+
 // Vol Opt's wall monitors: six walls of four, slot = wall * 4 + position.
 #define VOLOPT_MONITOR_SLOTS 24
 

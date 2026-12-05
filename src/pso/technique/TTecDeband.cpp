@@ -14,6 +14,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TTecDeband::class_name = "TTecDeband";
 
@@ -107,7 +108,7 @@ void TTecDeband::create(TObjBase *owner, Vec *pos, TargetCursorList *targets, s3
 
 void TTecDeband::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
-    hit.kind = 10;
+    hit.kind = ATTACK_KIND_DEBAND;
     hit.power = params.power;
     if (!player->is_script_controlled()) {
         player->receive_direct_attack(source, hit, 0, TECHNIQUE_DEBAND, -1);

@@ -1,5 +1,10 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
+#include "pso/weapon/WeaponSpecialKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/technique/TFireExplosion.h"
@@ -47,8 +52,8 @@ struct NJS_OBJECT;
 // Joint index per guard slot and the joint-local point the guard angle is measured from (update_guard_anchor).
 // 20 rows of per-guard attack flags (update_attack_pattern).
 // Guard slot visiting order {2, 0, 1, 3} (select_slot_target).
-// Per-colour value {1, 2, 3, 5} (get_table_value_by_index).
-// Per-colour value {9, 7, 10, 11} (get_immune_special_kind).
+// Per-colour attack kind of the guards: fire, ice, thunder, dark (get_table_value_by_index).
+// Per-colour weapon special kind the body is immune to (get_immune_special_kind).
 
 player_stats *epsilon_body_boss_stat_handle;
 AttackParams *epsilon_body_shared_handler_b;
@@ -106,7 +111,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     m_name = epsilon_body_class_name;
     invoke_initialization_hook(set_data);
     init_params();
-    set_param(84);
+    set_param(RT_INDEX_EPSILON);
     init_position_vectors();
     init_model(epsilon_body_collision_bodies, 2);
     flags = 0;
@@ -150,13 +155,13 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
         guard_rotation_y[i] = rotation.y;
     }
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
     for (s32 j = 0; j < ARRAY_COUNT(fades); j++) {
         fades[j].activate_and_dispatch();
     }
     warp_emitter = NULL;
     emitter = NULL;
-    add_immunity_flags(0x3F);
+    add_immunity_flags(ACTOR_STATUS_AILMENT_MASK);
 }
 
 TObjEneEpsilonBody::~TObjEneEpsilonBody() {
@@ -310,7 +315,7 @@ void TObjEneEpsilonBody::run_demo_task() {}
 
 void TObjEneEpsilonBody::handle_wait_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(0);
         set_intangible();
         flags |= 0x43;
@@ -322,19 +327,19 @@ void TObjEneEpsilonBody::handle_wait_state(s32 reason) {
         fire_phase_timer = fire_phase_frames;
         guard_phase_timer = guard_phase_frames;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (!(flags & 0x80)) {
             transition_enemy_state(1);
         }
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }
 
 void TObjEneEpsilonBody::handle_fade_in_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(0);
         clear_intangible();
         flags |= 0x42;
@@ -342,14 +347,14 @@ void TObjEneEpsilonBody::handle_fade_in_state(s32 reason) {
         set_guard_state();
         fade.start_fade_in();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (fade.advance_toward_max() != 0) {
             transition_enemy_state(2);
             break;
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         check_collisions();
         break;
@@ -362,7 +367,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
     d = &fire_position;
     tgt = &target_position;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(2);
         clear_intangible();
         flags |= 0x42;
@@ -374,7 +379,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
         target_player = NO_ENTITY_ID;
         target_slot = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (flags & 0x80) {
             transition_enemy_state(7);
         } else if (action_step == 1) {
@@ -382,9 +387,9 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
             transition_enemy_state(3);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         tick_timer_set_flag();
         if (!(flags & 0x80)) {
@@ -473,7 +478,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
                     player = get_player_by_client_id(i);
                     if (player != 0 && horizontal_distance_squared(&player->position, d) <= 1600.0f) {
                         DirectAttackPayload t;
-                        t.kind = 1;
+                        t.kind = ATTACK_KIND_FIRE;
                         t.power = epsilon_body_shared_params->fire_power;
                         if (player->receive_direct_attack(this, t, 0, -1, -1) > 0.0f) {
                             player->set_actor_flags(0x600);
@@ -506,7 +511,7 @@ void TObjEneEpsilonBody::handle_fire_state(s32 reason) {
 
 void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(3);
         clear_intangible();
         flags |= 0x42;
@@ -516,7 +521,7 @@ void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
         action_timer = 15;
         play_sound_effect(0x4003A64B, &position, 0, 0);
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (action_step == 3) {
             set_guards_flag_2();
             flags &= ~0x10;
@@ -525,7 +530,7 @@ void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
             transition_enemy_state(2);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (action_step) {
         case 0:
@@ -551,14 +556,14 @@ void TObjEneEpsilonBody::handle_guard_action_state(s32 reason) {
         }
         check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
     }
 }
 
 void TObjEneEpsilonBody::action(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(4);
         clear_intangible();
         flags |= 0x400;
@@ -566,14 +571,14 @@ void TObjEneEpsilonBody::action(s32 reason) {
         set_guard_state();
         action_step = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (action_step == 2) {
             transition_enemy_state(5);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         tick_stun_timer();
         switch (action_step) {
@@ -605,7 +610,7 @@ void TObjEneEpsilonBody::action(s32 reason) {
 
 void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(4);
         clear_intangible();
         flags &= ~0x253;
@@ -618,14 +623,14 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
         }
         play_sound_effect(0x4003A64B, &position, 0, 0);
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (action_step == 5) {
             transition_enemy_state(6);
         } else if (action_step == 4) {
             transition_enemy_state(4);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (action_step) {
         case 0:
@@ -677,7 +682,7 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
         }
         check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         if (emitter != 0) {
             emitter->queue_destruction();
             emitter = 0;
@@ -688,7 +693,7 @@ void TObjEneEpsilonBody::handle_pre_warp_state(s32 reason) {
 
 void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(4);
         clear_intangible();
         flags |= 0x242;
@@ -699,12 +704,12 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
         effect_scale = 0.0f;
         warp_emitter = create_particle_emitter(&body_center, 544);
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (action_step == 3) {
             transition_enemy_state(2);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (warp_emitter != 0) {
             warp_emitter->set_position(&body_center);
@@ -749,7 +754,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
         }
         check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         if (warp_emitter != 0) {
             warp_emitter->queue_destruction();
             warp_emitter = 0;
@@ -760,7 +765,7 @@ void TObjEneEpsilonBody::handle_warp_state(s32 reason) {
 
 void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(4);
         clear_intangible();
         flags |= 0x42;
@@ -769,15 +774,15 @@ void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
         action_step = 0;
         action_timer = 60;
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (action_step == 3) {
             transition_enemy_state(0);
             set_intangible();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (action_step) {
         case 0:
@@ -808,7 +813,7 @@ void TObjEneEpsilonBody::handle_return_home_state(s32 reason) {
 
 void TObjEneEpsilonBody::update_fade(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(2);
         clear_intangible();
         flags |= 0x10;
@@ -817,12 +822,12 @@ void TObjEneEpsilonBody::update_fade(s32 reason) {
         action_step = 0;
         flash_level = -34U;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (action_step == 2) {
             transition_enemy_state(4);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (action_step) {
         case 0:
@@ -846,7 +851,7 @@ void TObjEneEpsilonBody::update_fade(s32 reason) {
         }
         check_collisions();
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         clear_attack_receipts();
         break;
     }
@@ -854,7 +859,7 @@ void TObjEneEpsilonBody::update_fade(s32 reason) {
 
 void TObjEneEpsilonBody::action_destroy(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(9);
         clear_intangible();
         flags |= 0x800;
@@ -864,14 +869,14 @@ void TObjEneEpsilonBody::action_destroy(s32 reason) {
         action_step = 0;
         action_timer = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (action_step == 1 && all_children_gone()) {
             queue_destruction();
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         if (action_step == 0) {
             advance_animation();
             action_timer++;
@@ -1327,7 +1332,7 @@ s32 TObjEneEpsilonBody::is_being_destroyed() {
 
 s16 TObjEneEpsilonBody::get_table_value_by_index() {
     s16 i = this->color_index;
-    EpsilonGuardSlotValues t = { { 1, 2, 3, 5 } };
+    EpsilonGuardSlotValues t = { { ATTACK_KIND_FIRE, ATTACK_KIND_ICE, ATTACK_KIND_THUNDER, ATTACK_KIND_DARK } };
     if (i < 0 || i > ARRAY_COUNT(t.v) - 1) {
         return 0;
     }
@@ -1336,7 +1341,8 @@ s16 TObjEneEpsilonBody::get_table_value_by_index() {
 
 s16 TObjEneEpsilonBody::get_immune_special_kind() {
     s16 i = this->color_index;
-    EpsilonGuardSlotValues16 t = { { 9, 7, 10, 11 } };
+    EpsilonGuardSlotValues16 t = { { WEAPON_SPECIAL_FIRE, WEAPON_SPECIAL_FREEZE, WEAPON_SPECIAL_THUNDER,
+                                     WEAPON_SPECIAL_INSTANT_DEATH } };
     if (i < 0 || i > ARRAY_COUNT(t.v) - 1) {
         return 0;
     }
@@ -1361,7 +1367,7 @@ f32 TObjEneEpsilonBody::receive_direct_attack(TObjBase *attacker, DirectAttackPa
         if (payload.kind != get_table_value_by_index()) {
             return TObjChara::receive_direct_attack(attacker, payload, source, tech, attack_flags);
         }
-    } else if (payload.kind == 20) {
+    } else if (payload.kind == ATTACK_KIND_ACTION_HOLD) {
         return TObjChara::receive_direct_attack(attacker, payload, source, tech, attack_flags);
     }
     try_apply_damage(&body_center, 0);
@@ -1394,23 +1400,23 @@ f32 TObjEneEpsilonBody::receive_weapon_special_attack(TObjChara *src, CollisionB
         }
         if (strong != 0) {
             switch (kind) {
-            case 0:
+            case WEAPON_SPECIAL_NONE:
                 break;
-            case 1:
-            case 2:
-            case 5:
-            case 6:
-            case 7:
-            case 9:
-            case 10:
+            case WEAPON_SPECIAL_HP_DRAIN:
+            case WEAPON_SPECIAL_TP_DRAIN:
+            case WEAPON_SPECIAL_SPIRIT:
+            case WEAPON_SPECIAL_BERSERK:
+            case WEAPON_SPECIAL_FREEZE:
+            case WEAPON_SPECIAL_FIRE:
+            case WEAPON_SPECIAL_THUNDER:
                 try_apply_damage(&body_center, 0);
                 break;
-            case 3:
-            case 4:
-            case 8:
-            case 11:
-            case 12:
-            case 13:
+            case WEAPON_SPECIAL_EXP_DRAIN:
+            case WEAPON_SPECIAL_CHARGE:
+            case WEAPON_SPECIAL_PARALYSIS:
+            case WEAPON_SPECIAL_INSTANT_DEATH:
+            case WEAPON_SPECIAL_CONFUSE:
+            case WEAPON_SPECIAL_HP_CUT:
                 show_miss_popup(&body_center);
                 break;
             }

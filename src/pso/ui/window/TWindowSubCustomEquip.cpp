@@ -119,12 +119,12 @@ void TWindowSubCustomEquip::run_task() {
     if (!this->is_selected()) {
         this->handle_cursor_input();
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, 4) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, BUTTON_A) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
             handle_decide();
         }
-        if (test_pressed_buttons_packed(context, 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -168,29 +168,31 @@ void TWindowSubCustomEquip::handle_cursor_input() {
         array_entry->color = 0xFF666666;
     }
     window_choice_setting = &controller_input_state.controllers[controller_index];
-    if (test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) ||
+    if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
+                                     1) ||
         test_pressed_buttons_packed(window_choice_setting, (int)(get_control_button_mask((int)this->client_index))) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
+        test_buttons_press_or_repeat(&controller_input_state.keyboard,
+                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
         if (test_pressed_buttons_packed(window_choice_setting,
                                         (int)(get_control_button_mask((int)this->client_index)))) {
             this->bank = (u8)(1 - this->bank);
             this->bank_swap_timer = 3U;
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->slot = (this->slot - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_DOWN, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->slot = (this->slot + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_RIGHT, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             this->slot = (this->slot - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_LEFT, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
             this->slot = (this->slot + 1);
         }
         slot_now = this->slot;

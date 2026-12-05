@@ -19,6 +19,7 @@
 #include "pso/ui/window/WindowScrollBar.h"
 #include "pso/ui/window/WindowLayoutEntries.h"
 #include "pso/system/task/TObject.h"
+#include "pso/item/ItemType.h"
 
 const char *TWindowSubEquipKind::class_name = "TWindowSubEquipKind";
 
@@ -154,8 +155,9 @@ void TWindowMenuIconLine::build_weapon_shortcut_list() {
         count = player->inventory_objects->run_and_get_result(ids);
         for (i = 0; i < count; i++) {
             item = find_item_by_id(ids[i]);
-            if (item != NULL && item->get_item_type() == 0 && item->check_equip_requirements(player, &reason) != 0 &&
-                !item->test_item_flags(8) && item->get_usable_action_flags(8, 0) != 0) {
+            if (item != NULL && item->get_item_type() == ITEM_TYPE_WEAPON &&
+                item->check_equip_requirements(player, &reason) != 0 && !item->test_item_flags(ITEM_FLAG_EQUIPPED) &&
+                item->get_usable_action_flags(8, 0) != 0) {
                 add_list_entry(item, ids[i]);
             }
         }

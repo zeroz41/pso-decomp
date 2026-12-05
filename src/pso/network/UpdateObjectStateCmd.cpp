@@ -6,7 +6,7 @@
 #include "pso/network/protocol/subcmd_6x.h"
 
 void G_UpdateObjectState_6x0B::init() {
-    header.subcommand = 0x0B;
+    header.subcommand = SUBCMD_6x0B_UPDATE_OBJECT_STATE;
     header.size = 3;
 }
 

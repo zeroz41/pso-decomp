@@ -85,10 +85,11 @@ TCameraController::TCameraController() : TObject(0) {
 
 TCameraController::~TCameraController() {}
 
-// Copies the controller's pose into the view; with view flag 4 or 8 the view snaps to it.
+// Copies the controller's pose into the view; with a forced or photon blast camera the view snaps to it.
 void apply_camera_controller_pose(TCameraController *controller) {
     s32 no;
-    if ((TCameraCtrl::view_state.flags & 4) || (TCameraCtrl::view_state.flags & 8)) {
+    if ((TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_MODE_FORCED) ||
+        (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_PHOTON_BLAST)) {
         camera_ctrl_instance->eye.x = controller->position.x;
         camera_ctrl_instance->eye.y = controller->position.y;
         camera_ctrl_instance->eye.z = controller->position.z;
@@ -115,7 +116,7 @@ void apply_camera_controller_pose(TCameraController *controller) {
     camera_ctrl_instance->eye_rate = controller->eye_rate;
     camera_ctrl_instance->at_rate = controller->at_rate;
     if (camera_ctrl_instance->fov != controller->fov) {
-        TCameraCtrl::view_state.flags |= 0x40;
+        TCameraCtrl::view_state.flags |= CAMERA_VIEW_FLAG_FOV_CHANGED;
         camera_ctrl_instance->fov = controller->fov;
     }
 }
@@ -145,7 +146,7 @@ void TCameraController::post_update_view() {
     ninja_camera.px = camera_ctrl_instance->pos.x;
     ninja_camera.py = camera_ctrl_instance->pos.y;
     ninja_camera.pz = camera_ctrl_instance->pos.z;
-    if (TCameraCtrl::view_state.flags & 0x200) {
+    if (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_VIEW_PARAMS_APPLIED) {
         GXSetScissorBoxOffset((s32) - (TCameraCtrl::view_params.screen.projection.center_x - 320.0f),
                               (s32) - (TCameraCtrl::view_params.screen.projection.center_y - 240.0f));
         set_screen_center(TCameraCtrl::view_params.screen.projection.center_x,
