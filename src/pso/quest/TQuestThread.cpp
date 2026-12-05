@@ -168,7 +168,7 @@ extern const char area_dialogue_file_space_s_u[] = "map_space_s_u.bin";
 extern const char area_dialogue_file_jungle_s_u[] = "map_jungle_s_u.bin";
 extern const char area_dialogue_file_seabed_s_u[] = "map_seabed_s_u.bin";
 
-const char *area_dialogue_script_files[5][12] = {
+const char *area_dialogue_script_files[LANGUAGE_COUNT][12] = {
     {
         area_dialogue_file_city_off_j,
         area_dialogue_file_city_on_j,
@@ -241,7 +241,7 @@ const char *area_dialogue_script_files[5][12] = {
     },
 };
 
-const char *area_dialogue_ultimate_script_files[5][12] = {
+const char *area_dialogue_ultimate_script_files[LANGUAGE_COUNT][12] = {
     {
         area_dialogue_file_city_off_j,
         area_dialogue_file_city_on_j,

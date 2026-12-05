@@ -41,11 +41,11 @@ void load_player_tex_texture() {
         return;
     }
     update_menu_cursor();
-    NJS_TEXLIST *lists[5] = {
+    NJS_TEXLIST *lists[LANGUAGE_COUNT] = {
         &player_tex_texture_list,     &player_tex_eng_texture_list, &player_tex_eng_texture_list,
         &player_tex_eng_texture_list, &player_tex_eng_texture_list,
     };
-    const char *files[5] = {
+    const char *files[LANGUAGE_COUNT] = {
         "f256_player_tex", "f256_player_tex_eng", "f256_player_tex_eng", "f256_player_tex_eng", "f256_player_tex_eng",
     };
     NJS_TEXLIST *list = lists[current_language];

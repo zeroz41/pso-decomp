@@ -6069,8 +6069,8 @@ s32 TObjPlayer::get_class_flags() {
 s32 TObjPlayer::get_language() {
     s32 lang;
     lang = this->language;
-    if ((lang < 0) || (lang >= 5)) {
-        return 1;
+    if ((lang < 0) || (lang >= LANGUAGE_COUNT)) {
+        return LANGUAGE_ENGLISH;
     }
     return lang;
 }

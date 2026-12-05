@@ -106,7 +106,7 @@ TWindowKeyBoardBase::TWindowKeyBoardBase()
     last_candidate = 0;
     candidate_index = 0;
     candidate_count = 0;
-    if (language == 0) {
+    if (language == LANGUAGE_JAPANESE) {
         m_text2.init(36, 0);
         candidate_buffer = new u8[404];
         candidate_bytes_remaining = 148;

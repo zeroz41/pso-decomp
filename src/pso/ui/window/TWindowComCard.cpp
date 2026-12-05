@@ -1,4 +1,5 @@
 #include "pso/system/TLanguage.h"
+#include "pso/ui/Language.h"
 
 #include "types.h"
 #include "pso/ui/window/WindowTextEntry.h"
@@ -45,7 +46,7 @@ WindowDescriptor com_card_window_descriptor = {
 };
 
 const char *TWindowComCard::class_name = "TWindowComCard";
-const char *com_card_status_text_table[6] = {
+const char *com_card_status_text_table[LANGUAGE_COUNT + 1] = {
     "Jpn.", "Eng.", "Ger.", "Fr.", "Span.", "??????",
 };
 const ComCardHelpRect com_card_help_panel_rect_table[14] = {

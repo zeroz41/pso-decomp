@@ -150,9 +150,9 @@ s32 fill_guild_card_from_short_mail(GuildCardEntry *card, s32 id) {
     card->flags |= 3;
     strncpy(card->name, mail->get_sender_name(), sizeof(card->name) - 1);
     card->name[sizeof(card->name) - 1] = 0;
-    card->char_class = 12;
-    card->section_id = 0xA;
-    card->language = 5;
+    card->char_class = CHAR_CLASS_UNKNOWN;
+    card->section_id = SECTION_ID_UNKNOWN;
+    card->language = LANGUAGE_UNKNOWN;
     card->tag.m_guildcard_number = mail->get_sender_card_id();
     return 1;
 }
