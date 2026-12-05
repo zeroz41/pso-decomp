@@ -150,7 +150,9 @@ const ModelNodePositionEntry boss6_type1_model_node_desc_b[8] = {
 const Boss6StripDesc boss6_type1_build_table[2] = { { 3, 1, 0 }, { 6, 1, 0 } };
 const Boss6StripDesc boss6_type1_scroll_strip_descs[1] = { { 0, 0, 0 } };
 const Vec boss6_type1_origin = { 0.0f, 0.0f, 0.0f };
-const s32 boss6_type1_random_action_table[5] = { 4, 0x16, 5, 8, 2 };
+const s32 boss6_type1_random_action_table[5] = { BOSS6_TYPE1_ACTION_KAKUSAN_MV, BOSS6_TYPE1_ACTION_FLLSR_MV,
+                                                 BOSS6_TYPE1_ACTION_SWORD, BOSS6_TYPE1_ACTION_SWORD_MV,
+                                                 BOSS6_TYPE1_ACTION_RND_MOVE };
 const Boss6Type1MotionState boss6_type1_initial_motion_set = { 2, 0 };
 const Boss6PartMotion boss6_type1_initial_part_motion = { NULL, 0.0f, 0.5f, 0.0f, 1.0f / 15.0f, NULL, 0.0f };
 const Boss6PartPositionSource TBoss6Type1::part_position_sources[7] = { { 1, 2 }, { 1, 1 }, { 0, 0 }, { 0, 1 },
@@ -288,7 +290,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     clear_slot_array();
     clear_map_csn();
     VecCopy(&last_beam_point, &position);
-    set_action_state(0);
+    set_action_state(BOSS6_TYPE1_ACTION_APPEAR);
 }
 
 #pragma pop
@@ -415,7 +417,7 @@ void TBoss6Type1::do_attack() {
         randomize_attack(&atk);
     }
     this->is_upside_down = 1;
-    send_6xA4_action(2, &atk);
+    send_6xA4_action(BOSS6_TYPE1_ACTION_RND_MOVE, &atk);
 }
 
 void TBoss6Type1::send_ret_rnd() {
@@ -423,10 +425,10 @@ void TBoss6Type1::send_ret_rnd() {
     s32 action;
     init_attack_params(&s);
     s.radius = 28;
-    action = 33;
+    action = BOSS6_TYPE1_ACTION_RET_RND_UD;
     is_upside_down = 1;
     if (position.y < -20.0f) {
-        action = 38;
+        action = BOSS6_TYPE1_ACTION_RET_RND_DU;
     }
     send_6xA4_action(action, &s);
 }
@@ -439,56 +441,56 @@ void TBoss6Type1::choose_attack() {
     switch (target_mode) {
     case 0:
         if (is_near_center()) {
-            send_flow_action_if_idle(this, rand_range_inclusive(5, 6));
+            send_flow_action_if_idle(this, rand_range_inclusive(BOSS6_TYPE1_ACTION_SWORD, BOSS6_TYPE1_ACTION_SWORD2));
             break;
         }
-        switch (pick_remapped_list_value(3, 5, 32)) {
-        case 3:
-            send_flow_action_if_idle(this, (s8)(3));
+        switch (pick_remapped_list_value(BOSS6_TYPE1_ACTION_KAKUSAN, BOSS6_TYPE1_ACTION_SWORD, 32)) {
+        case BOSS6_TYPE1_ACTION_KAKUSAN:
+            send_flow_action_if_idle(this, (s8)(BOSS6_TYPE1_ACTION_KAKUSAN));
             return;
-        case 5:
-            send_flow_action_if_idle(this, rand_range_inclusive(5, 6));
+        case BOSS6_TYPE1_ACTION_SWORD:
+            send_flow_action_if_idle(this, rand_range_inclusive(BOSS6_TYPE1_ACTION_SWORD, BOSS6_TYPE1_ACTION_SWORD2));
             return;
-        case 4:
+        case BOSS6_TYPE1_ACTION_KAKUSAN_MV:
             return;
         }
         break;
     case 1:
         randomize_attack(&s);
         if (is_low()) {
-            id = 21;
-            n = count_matches(21, 8);
+            id = BOSS6_TYPE1_ACTION_TAILATK_MV;
+            n = count_matches(BOSS6_TYPE1_ACTION_TAILATK_MV, 8);
             if (n == 0 || (1.0f / 32768.0f) * (f32)rand() < 0.4f / (f32)n) {
                 s.height = -2;
             } else {
-                id = 2;
+                id = BOSS6_TYPE1_ACTION_RND_MOVE;
             }
             send_6xA4_action(id, &s);
             break;
         }
         if (is_high()) {
-            send_6xA4_action(4, &s);
+            send_6xA4_action(BOSS6_TYPE1_ACTION_KAKUSAN_MV, &s);
             break;
         }
         action = pick_random_entry(boss6_type1_random_action_table, 5);
         switch (action) {
-        case 4:
+        case BOSS6_TYPE1_ACTION_KAKUSAN_MV:
             if (s.height == -2) {
-                action = 2;
+                action = BOSS6_TYPE1_ACTION_RND_MOVE;
             } else {
                 s.radius = 28;
             }
             break;
-        case 22:
+        case BOSS6_TYPE1_ACTION_FLLSR_MV:
             s.height = 10;
             break;
-        case 5:
+        case BOSS6_TYPE1_ACTION_SWORD:
             s.height = 10;
-            action = rand_range_inclusive(6, 7);
+            action = rand_range_inclusive(BOSS6_TYPE1_ACTION_SWORD2, BOSS6_TYPE1_ACTION_SWORD3);
             break;
-        case 8:
+        case BOSS6_TYPE1_ACTION_SWORD_MV:
             s.height = 10;
-            action = rand_range_inclusive(8, 10);
+            action = rand_range_inclusive(BOSS6_TYPE1_ACTION_SWORD_MV, BOSS6_TYPE1_ACTION_SWORD_MV3);
             break;
         }
         send_6xA4_action(action, &s);
@@ -521,7 +523,7 @@ void TBoss6Type1::send_chal_ud() {
     }
     atk.height = v;
     is_upside_down = 1;
-    send_6xA4_action(24, &atk);
+    send_6xA4_action(BOSS6_TYPE1_ACTION_CHAL_UD, &atk);
 }
 
 #pragma pop
@@ -539,7 +541,7 @@ void handle_6xA4_olga_flow_boss_actions(game_command_header *command) {
     msg->flow.decode_target(&boss->target_position.v);
     boss->load_params(msg);
     action = msg->flow.action;
-    if (action < 0 || action >= 41) {
+    if (action < 0 || action >= BOSS6_TYPE1_ACTION_COUNT) {
         return;
     }
     boss->set_action_state(action);
@@ -552,8 +554,8 @@ void TBoss6Type1::run_hit_reaction() {
 }
 
 void TBoss6Type1::run_death_reaction() {
-    if ((s32)action_state != 40) {
-        set_action_state(40);
+    if ((s32)action_state != BOSS6_TYPE1_ACTION_DEAD) {
+        set_action_state(BOSS6_TYPE1_ACTION_DEAD);
     }
 }
 
@@ -606,14 +608,14 @@ void TBoss6Type1::set_action_state(s32 state) {
     }
     this->action_history[0] = this->action_state;
     switch ((s32)this->action_state) {
-    case 24:
+    case BOSS6_TYPE1_ACTION_CHAL_UD:
         this->chal_ud_count++;
         break;
-    case 26:
+    case BOSS6_TYPE1_ACTION_GOTO_CENTOP:
         this->center_trip_count++;
         this->centop_count++;
         break;
-    case 34:
+    case BOSS6_TYPE1_ACTION_GOTO_CENBTM:
         this->center_trip_count++;
         this->cenbtm_count++;
         break;
@@ -869,13 +871,13 @@ void TBoss6Type1::update_sway() {
     }
     target = 0.0f;
     switch ((s32)action_state) {
-    case 29:
-    case 30:
-    case 31:
-    case 32:
-    case 37:
+    case BOSS6_TYPE1_ACTION_DOWN_CENTOP:
+    case BOSS6_TYPE1_ACTION_LAND_CENTOP:
+    case BOSS6_TYPE1_ACTION_BOMB_CENTOP:
+    case BOSS6_TYPE1_ACTION_TKOF_CENTOP:
+    case BOSS6_TYPE1_ACTION_PUT_MINE:
         break;
-    case 23:
+    case BOSS6_TYPE1_ACTION_SCREAM:
         target = __fnmsubs(2.5f, fabs_float(sin_table_lookup(sway_phase)), sway_offset);
         break;
     default:
@@ -1675,50 +1677,50 @@ s32 TBoss6Type1::is_timer_expired() {
 
 void TBoss6Type1::update_action_camera() {
     switch (this->action_state) {
-    case 1:
-    case 2:
-    case 4:
-    case 24:
-    case 25:
+    case BOSS6_TYPE1_ACTION_RND_FLOAT:
+    case BOSS6_TYPE1_ACTION_RND_MOVE:
+    case BOSS6_TYPE1_ACTION_KAKUSAN_MV:
+    case BOSS6_TYPE1_ACTION_CHAL_UD:
+    case BOSS6_TYPE1_ACTION_CHAL_FLOAT:
         request_float_camera();
         break;
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
+    case BOSS6_TYPE1_ACTION_SWORD_U:
+    case BOSS6_TYPE1_ACTION_SWORD_U2:
+    case BOSS6_TYPE1_ACTION_SWORD_U3:
+    case BOSS6_TYPE1_ACTION_SWORD_U4:
+    case BOSS6_TYPE1_ACTION_SWORD_U5:
         request_top_jittered_camera();
         break;
-    case 22:
+    case BOSS6_TYPE1_ACTION_FLLSR_MV:
         request_laser_camera();
         break;
-    case 21:
+    case BOSS6_TYPE1_ACTION_TAILATK_MV:
         request_tail_attack_camera();
         break;
-    case 26:
+    case BOSS6_TYPE1_ACTION_GOTO_CENTOP:
         request_float_camera();
         break;
-    case 30:
-    case 31:
+    case BOSS6_TYPE1_ACTION_LAND_CENTOP:
+    case BOSS6_TYPE1_ACTION_BOMB_CENTOP:
         request_top_jittered_camera();
         break;
-    case 27:
+    case BOSS6_TYPE1_ACTION_CENTOP_D:
         request_top_jittered_camera();
         break;
-    case 32:
+    case BOSS6_TYPE1_ACTION_TKOF_CENTOP:
         request_top_jittered_camera();
         break;
-    case 16:
-    case 17:
-    case 18:
-    case 19:
-    case 20:
-    case 34:
-    case 35:
-    case 36:
+    case BOSS6_TYPE1_ACTION_SWORD_D:
+    case BOSS6_TYPE1_ACTION_SWORD_D2:
+    case BOSS6_TYPE1_ACTION_SWORD_D3:
+    case BOSS6_TYPE1_ACTION_SWORD_D4:
+    case BOSS6_TYPE1_ACTION_SWORD_D5:
+    case BOSS6_TYPE1_ACTION_GOTO_CENBTM:
+    case BOSS6_TYPE1_ACTION_CENBTM_D:
+    case BOSS6_TYPE1_ACTION_CENBTM_U:
         this->request_default_jittered_camera();
         break;
-    case 37:
+    case BOSS6_TYPE1_ACTION_PUT_MINE:
         if (this->action_timer > (s32)((f32)this->action_duration - 30.0f)) {
             this->request_default_jittered_camera();
             break;

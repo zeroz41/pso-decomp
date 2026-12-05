@@ -151,7 +151,8 @@ extern const f32 boss6_type2_bsk_speed = 0.5f;
 extern const f32 boss6_type2_chg_to_cmn_speed = 0.6f;
 extern const f32 boss6_type2_b_wait_speed = 0.6f;
 
-extern const s32 boss6_type2_hit_check_value_table[] = { 1, 13, 24, 26 };
+extern const s32 boss6_type2_hit_check_value_table[] = { BOSS6_TYPE2_ACTION_INFO_STAT, BOSS6_TYPE2_ACTION_BKJUMP,
+                                                         BOSS6_TYPE2_ACTION_CHG_TO_BSK, BOSS6_TYPE2_ACTION_CHG_TO_CMN };
 extern const Boss6Type2LegEffect boss6_type2_leg_effect_table[] = {
     { 3, 3, 11.0f }, { 4, 4, 9.0f }, { 5, 5, 5.0f }, { 8, 0, 11.0f }, { 9, 1, 9.0f }, { 10, 2, 5.0f },
 };
@@ -250,7 +251,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     scroll_strips.build_tables(boss6_type2_plot_falz_entry_table, 2);
     trail_effect = TBoss6Zanzo::create(this, 7, 15);
     random_factor = 0;
-    next_motion = 17;
+    next_motion = BOSS6_TYPE2_ACTION_IAI_F;
     copy_move_target((s32 *)&move_target, (s32 *)boss6_type2_zero_vec);
     move_target.heading = rotation.y;
     VecCopy(&move_target.position, &position);
@@ -291,7 +292,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     spawn_particle_slot(3);
     spawn_particle_slot(4);
     spawn_particle_slot(5);
-    set_action_state(0);
+    set_action_state(BOSS6_TYPE2_ACTION_WAIT);
 }
 
 #pragma pop
@@ -387,9 +388,9 @@ void TBoss6Type2::update_action_state() {
     s32 action;
 
     pick_walk_target(&grid);
-    action = 4;
+    action = BOSS6_TYPE2_ACTION_WALK_CMN;
     if (last_walk_def == 0) {
-        action = 5;
+        action = BOSS6_TYPE2_ACTION_WALK_DEF;
     }
     send_action_packet_if_idle(action, &grid);
 }
@@ -398,24 +399,24 @@ void TBoss6Type2::send_state_action_packet() {
     Boss6GridBytes grid;
     s32 action;
     if (low_hp != 0) {
-        action = 7;
+        action = BOSS6_TYPE2_ACTION_WALK_CMN_X2;
         if (last_walk_def == 0) {
-            action = 10;
+            action = BOSS6_TYPE2_ACTION_WALK_DEF_X2;
         }
     } else {
-        action = 8;
+        action = BOSS6_TYPE2_ACTION_WALK_CMN_X3;
         if (last_walk_def == 0) {
-            action = 11;
+            action = BOSS6_TYPE2_ACTION_WALK_DEF_X3;
         }
     }
     switch (action_state) {
-    case 6:
-    case 9:
+    case BOSS6_TYPE2_ACTION_WALK_CMN_X1:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X1:
         return;
-    case 7:
-    case 8:
-    case 10:
-    case 11:
+    case BOSS6_TYPE2_ACTION_WALK_CMN_X2:
+    case BOSS6_TYPE2_ACTION_WALK_CMN_X3:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X2:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X3:
         target_client = pick_target_client();
         action = action_state - 1;
     default:
@@ -431,14 +432,14 @@ void TBoss6Type2::update_attack_target() {
     u16 previous_target;
     u16 target;
 
-    action = low_hp != 0 ? 31 : 33;
+    action = low_hp != 0 ? BOSS6_TYPE2_ACTION_B_WALK_X3 : BOSS6_TYPE2_ACTION_B_WALK_X5;
     switch (action_state) {
-    case 29:
+    case BOSS6_TYPE2_ACTION_B_WALK_X1:
         return;
-    case 30:
-    case 31:
-    case 32:
-    case 33:
+    case BOSS6_TYPE2_ACTION_B_WALK_X2:
+    case BOSS6_TYPE2_ACTION_B_WALK_X3:
+    case BOSS6_TYPE2_ACTION_B_WALK_X4:
+    case BOSS6_TYPE2_ACTION_B_WALK_X5:
         previous_target = target_client;
         target = pick_target_client();
         if (target == NO_ENTITY_ID) {
@@ -520,7 +521,7 @@ void handle_6xA5_olga_flow_boss_actions(game_command_header *command) {
     packet->flow.decode_target(&boss->move_target);
     boss->parse_action_packet(packet);
     state = packet->flow.action;
-    if (state < 0 || state >= 36) {
+    if (state < 0 || state >= BOSS6_TYPE2_ACTION_COUNT) {
         return;
     }
     boss->set_action_state(state);
@@ -607,8 +608,8 @@ void TBoss6Type2::run_hit_reaction() {
 }
 
 void TBoss6Type2::run_death_reaction() {
-    if ((s32)action_state != 35) {
-        set_action_state(35);
+    if ((s32)action_state != BOSS6_TYPE2_ACTION_DEAD) {
+        set_action_state(BOSS6_TYPE2_ACTION_DEAD);
     }
 }
 
@@ -1024,10 +1025,10 @@ void TBoss6Type2::reset_attack_counter() {
 
 void TBoss6Type2::add_damage(s32 diff) {
     switch (action_state) {
-    case 5:
-    case 9:
-    case 10:
-    case 11:
+    case BOSS6_TYPE2_ACTION_WALK_DEF:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X1:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X2:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X3:
         diff *= 2;
         break;
     }
@@ -1059,7 +1060,7 @@ s32 TBoss6Type2::is_active() {
     u8 active;
 
     active = 0;
-    if ((switch_pending != 0 && switch_timer >= 0) || action_state == 1) {
+    if ((switch_pending != 0 && switch_timer >= 0) || action_state == BOSS6_TYPE2_ACTION_INFO_STAT) {
         active = 1;
     }
     return active;
@@ -1154,12 +1155,12 @@ s32 TBoss6Type2::choose_random_motion() {
     r = (1.0f / 32768.0f) * (f32)rand();
     if (berserk == 0) {
         if (r < 0.2f) {
-            return 17;
+            return BOSS6_TYPE2_ACTION_IAI_F;
         }
         return m;
     }
     if (r < 0.6f) {
-        m = 17;
+        m = BOSS6_TYPE2_ACTION_IAI_F;
     }
     r = (1.0f / 32768.0f) * (f32)rand();
     a = (f32)iai_x3_percent / 100.0f;
@@ -1177,18 +1178,18 @@ s32 TBoss6Type2::choose_turn_motion() {
     TObjPlayer *player;
     s32 heading;
 
-    motion = 15;
+    motion = BOSS6_TYPE2_ACTION_IAI_L;
     player = get_player_by_client_id(target_client);
     if (random_factor & 1) {
-        motion = 16;
+        motion = BOSS6_TYPE2_ACTION_IAI_R;
     }
     if (player == NULL) {
         return motion;
     }
     heading = (s32)(RADIANS_TO_ANGLE * atan2_float(player->position.x - position.x, player->position.z - position.z));
-    motion = 15;
+    motion = BOSS6_TYPE2_ACTION_IAI_L;
     if (angle_diff_s16(rotation.y, heading) < 0) {
-        motion = 16;
+        motion = BOSS6_TYPE2_ACTION_IAI_R;
     }
     return motion;
 }
@@ -1356,25 +1357,25 @@ void TBoss6Type2::spawn_sword_wave() {
     s32 start_angle = 0;
     s32 sound = 0x40069E08;
     switch (action_state) {
-    case 15:
-    case 18:
-    case 21:
+    case BOSS6_TYPE2_ACTION_IAI_L:
+    case BOSS6_TYPE2_ACTION_IAI_L2:
+    case BOSS6_TYPE2_ACTION_IAI_L3:
         radius = 839.99994f;
         start_angle = (rotation.y - 0x1500) & 0xFFFF;
         sound = 0x40069E09;
         end_angle = start_angle + 0x8500;
         break;
-    case 16:
-    case 19:
-    case 22:
+    case BOSS6_TYPE2_ACTION_IAI_R:
+    case BOSS6_TYPE2_ACTION_IAI_R2:
+    case BOSS6_TYPE2_ACTION_IAI_R3:
         radius = 839.99994f;
         start_angle = (rotation.y - 0x7000) & 0xFFFF;
         sound = 0x40069E09;
         end_angle = start_angle + 0x8500;
         break;
-    case 17:
-    case 20:
-    case 23:
+    case BOSS6_TYPE2_ACTION_IAI_F:
+    case BOSS6_TYPE2_ACTION_IAI_F2:
+    case BOSS6_TYPE2_ACTION_IAI_F3:
         break;
     }
     TBoss6SwordWave::create(this, &position, start_angle, end_angle, radius);
@@ -1582,20 +1583,20 @@ void TBoss6Type2::pick_action_clients(u16 *first, u16 *second) {
 
 void TBoss6Type2::update_head_aim() {
     switch ((s32)action_state) {
-    case 3:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 27:
-    case 28:
-    case 29:
-    case 30:
-    case 31:
-    case 32:
-    case 33:
+    case BOSS6_TYPE2_ACTION_NIRAMU:
+    case BOSS6_TYPE2_ACTION_WALK_CMN_X1:
+    case BOSS6_TYPE2_ACTION_WALK_CMN_X2:
+    case BOSS6_TYPE2_ACTION_WALK_CMN_X3:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X1:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X2:
+    case BOSS6_TYPE2_ACTION_WALK_DEF_X3:
+    case BOSS6_TYPE2_ACTION_B_WAIT:
+    case BOSS6_TYPE2_ACTION_B_BJ_WAIT:
+    case BOSS6_TYPE2_ACTION_B_WALK_X1:
+    case BOSS6_TYPE2_ACTION_B_WALK_X2:
+    case BOSS6_TYPE2_ACTION_B_WALK_X3:
+    case BOSS6_TYPE2_ACTION_B_WALK_X4:
+    case BOSS6_TYPE2_ACTION_B_WALK_X5:
         this->update_target();
         break;
     default:
@@ -1619,8 +1620,8 @@ void TBoss6Type2::clear_head_aim() {
 
 void TBoss6Type2::update_camera() {
     switch ((s32)action_state) {
-    case 14:
-    case 28:
+    case BOSS6_TYPE2_ACTION_DPB:
+    case BOSS6_TYPE2_ACTION_B_BJ_WAIT:
         TBoss6Type2::request_default_follow_camera();
         break;
     default:
@@ -1895,7 +1896,7 @@ s32 TBoss6Type2::should_back_jump() {
 
 s32 TBoss6Type2::should_use_dpb() {
     s32 i;
-    if (count_matching_values(14, 3) != 0) {
+    if (count_matching_values(BOSS6_TYPE2_ACTION_DPB, 3) != 0) {
         return 0;
     }
     i = 0;
@@ -2053,7 +2054,7 @@ void TBoss6Type2::update_possess_target() {
             this->target_state = this->choose_next_index();
         }
         switch (this->action_state) {
-        case 26:
+        case BOSS6_TYPE2_ACTION_CHG_TO_CMN:
             restore_target_player_state();
             this->possess_target = NO_ENTITY_ID;
             break;

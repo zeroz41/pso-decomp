@@ -98,7 +98,7 @@ void TBoss6Demo15_TYPE2_WAIT::run_task() {
         }
         check_any_player_near();
         play_persistent_sound(0x4003A126, this, &position, 0, 0);
-        if (plot->get_scene_state() != 4) {
+        if (plot->get_scene_state() != BOSS6_PLOT_STATE_DEMO_WAIT_T2) {
             queue_destruction();
         }
     }

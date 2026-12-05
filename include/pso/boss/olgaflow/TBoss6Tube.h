@@ -6,13 +6,21 @@
 
 struct TBoss6PlotFalz;
 
+// TBoss6Tube::state: update_timer counts frames up to 270, then the warp; activate_warp and start_wobble set the
+// others.
+enum TBoss6Tube_state {
+    BOSS6_TUBE_STATE_COUNTDOWN = 0,
+    BOSS6_TUBE_STATE_WARP = 1,
+    BOSS6_TUBE_STATE_WOBBLE = 2,
+};
+
 struct TBoss6Tube : public TObject {
     TBoss6Tube(TObject *parent);
     virtual ~TBoss6Tube();
     // Turns the scroll_phase change since the last call into TBoss6Tube__scroll_delta.
     void update_scroll_delta();
-    u32 state;                 // run_task: 0 update_timer, 1 spawn_trap, 2 update_wobble
-    u32 timer;                 // update_timer's frame count; at 270 it switches to state 1
+    u32 state;                 // a TBoss6Tube_state; run_task: update_timer, spawn_trap, update_wobble
+    u32 timer;                 // update_timer's frame count; at 270 it switches to BOSS6_TUBE_STATE_WARP
     s32 scroll_speed;          // added to scroll_phase each frame
     s32 scroll_phase;          // copied into TBoss6Tube__previous_scroll_phase
     TBoss6PlotFalz *plot_falz; // the parent; render reads its scene state
@@ -27,7 +35,7 @@ struct TBoss6Tube : public TObject {
     void update_timer();
     static TBoss6Tube *create(TObject *parent);
     void activate_warp();
-    // Puts run_task in state 2 (update_wobble); TBoss6PlotFalz::free_child calls it.
+    // Puts run_task in BOSS6_TUBE_STATE_WOBBLE (update_wobble); TBoss6PlotFalz::free_child calls it.
     void start_wobble();
     static s32 run_task_check_stub();
     static void free_resources();
