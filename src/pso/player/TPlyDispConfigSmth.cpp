@@ -246,7 +246,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
         }
         switch (tec) {
         case TECHNIQUE_REVERSER:
-            if (get_game_play_mode() == 1) {
+            if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
                 return 0;
             }
             break;
@@ -254,7 +254,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
             if (!is_warp_enabled()) {
                 return 0;
             }
-            if (is_technique_ready() || get_game_play_mode() == 1) {
+            if (is_technique_ready() || get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
                 return 0;
             }
             break;
@@ -266,7 +266,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
         }
         switch (sub) {
         case 9:
-            if (get_game_play_mode() == 1) {
+            if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
                 return 0;
             }
             break;

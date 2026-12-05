@@ -203,7 +203,7 @@ void THunterGuildSeqOffline::open_quest_list() {
     if (!is_message_ready())
         return;
     switch (get_game_play_mode()) {
-    case 2:
+    case GAME_PLAY_MODE_BATTLE:
         challenge = new TQuestListChallenge(tl_05, this, player);
         if (challenge != NULL) {
             challenge->on_accept = THunterGuildSeqOffline::request_close;
@@ -211,7 +211,7 @@ void THunterGuildSeqOffline::open_quest_list() {
             set_state(10);
         }
         break;
-    case 1:
+    case GAME_PLAY_MODE_CHALLENGE:
         challenge = new TQuestListChallenge(tl_05, this, player);
         if (challenge != NULL) {
             challenge->on_accept = THunterGuildSeqOffline::set_state_4;
@@ -219,7 +219,7 @@ void THunterGuildSeqOffline::open_quest_list() {
             set_state(10);
         }
         break;
-    case 0:
+    case GAME_PLAY_MODE_NORMAL:
     default:
         offline = new TQuestListOffline(tl_05, this, player);
         if (offline != NULL) {

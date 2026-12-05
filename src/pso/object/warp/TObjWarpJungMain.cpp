@@ -147,7 +147,7 @@ TObjWarpJung::TObjWarpJung(TObject *parent, ObjectSetData *set_data) : TObjAreaW
     m_name = warp_jung_name;
     beam_frame = 0.0f;
     set_params[2] = fabs_float(set_params[2] % 2);
-    if (get_game_play_mode() == 1 && set_params[2] == 1) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE && set_params[2] == 1) {
         this->queue_destruction();
         return;
     }
@@ -206,7 +206,7 @@ TObjWarpJungMain::TObjWarpJungMain(TObject *parent, ObjectSetData *set_data) : T
     m_name = warp_jung_main_name;
     beam_frame = 0.0f;
     set_params[2] = fabs_float(set_params[2] % 2);
-    if (get_game_play_mode() == 1 && set_params[2] == 0) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE && set_params[2] == 0) {
         this->queue_destruction();
         return;
     }

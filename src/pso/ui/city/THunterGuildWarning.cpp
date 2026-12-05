@@ -15,6 +15,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/ControllerInputState.h"
 #define PSO_SDK_COMPACT_MATH
 #include "pso/render/NinjaUtil.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
@@ -72,7 +73,7 @@ int is_in_hunter_guild(int client_id) {
     u16 player;
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         if (is_split_screen_active() == 1) {
-            if (get_game_play_mode() == 0) {
+            if (get_game_play_mode() == GAME_PLAY_MODE_NORMAL) {
                 return 1;
             }
             player = TCameraCtrl::get_nth_view_player_id(0);
@@ -269,7 +270,7 @@ void THunterGuildWarning::open_warning_windows(s32) {
         break;
     case 2:
         text = 100;
-        if (get_game_play_mode() == 2) {
+        if (get_game_play_mode() == GAME_PLAY_MODE_BATTLE) {
             text = 106;
         }
         id = TCameraCtrl::get_nth_view_player_id(0);

@@ -13,9 +13,16 @@ const char *text_shop_rel_name_table[6] = { "TextShopJapanese.rel", "TextShopEng
 const char *quest_and_shop_error_text = "Error";
 // Text groups of the loaded TextShop*.rel: (*shop_text_groups)[group][index] is a string.
 const char ****shop_text_groups;
-// Text group per appraisal kind (shop_section_id indexes it), then per game play mode.
-static const s32 appraisal_text_group_table[10] = { 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 };
-static const s32 guild_text_play_mode_table[4] = { 1, 2, 3, 0 };
+// Text group per section ID (shop_section_id indexes it), then per game play mode.
+static const s32 appraisal_text_group_table[SECTION_ID_COUNT] = {
+    SHOP_TEXT_GROUP_TEKKER,     SHOP_TEXT_GROUP_TEKKER + 1, SHOP_TEXT_GROUP_TEKKER + 2, SHOP_TEXT_GROUP_TEKKER + 3,
+    SHOP_TEXT_GROUP_TEKKER + 4, SHOP_TEXT_GROUP_TEKKER + 5, SHOP_TEXT_GROUP_TEKKER + 6, SHOP_TEXT_GROUP_TEKKER + 7,
+    SHOP_TEXT_GROUP_TEKKER + 8, SHOP_TEXT_GROUP_TEKKER + 9,
+};
+static const s32 guild_text_play_mode_table[4] = {
+    SHOP_TEXT_GROUP_HUNTERS_GUILD, SHOP_TEXT_GROUP_CHALLENGE_COUNTER, SHOP_TEXT_GROUP_DUEL_COUNTER,
+    0, // unused: get_game_play_mode returns at most GAME_PLAY_MODE_BATTLE
+};
 #pragma push
 #pragma scheduling off
 

@@ -395,7 +395,7 @@ s32 CharacterSaveRecord::register_in_free_room_slot(TItemData *item) {
 }
 
 s32 TAdSinglePlyChrSelectGC::is_ready() {
-    if (get_game_play_mode() == 0) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_NORMAL) {
         return 1;
     }
     if (is_challenge_quest_active()) {

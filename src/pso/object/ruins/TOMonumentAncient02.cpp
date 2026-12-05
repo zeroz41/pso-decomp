@@ -95,7 +95,7 @@ TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_dat
     effect = create_particle_emitter(&position, 127);
     in_view = 1;
     if (enable_v2_features == 1) {
-        if (get_game_play_mode() == 1) {
+        if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
             queue_destruction();
         }
     }

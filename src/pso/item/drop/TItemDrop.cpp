@@ -71,7 +71,7 @@ void TItemDrop::clear_item_if_player_picked_up(TItemData *item) {
 
 s32 TItemDrop::get_drop_table_mode_flags() {
     s32 f = 0;
-    if (get_game_play_mode() == 1) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         f |= 1;
     } else {
         f &= ~1;
@@ -103,7 +103,7 @@ s32 TItemDrop::calc_drop_offset(s32 section) {
     s32 offset;
 
     offset = section + (game_difficulty_selection * 10);
-    if (get_game_play_mode() == 1) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         offset += 80;
     } else if (get_episode() == EPISODE_2) {
         offset += 40;
@@ -121,9 +121,9 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
         it->init();
         return;
     }
-    if (get_game_play_mode() == 1) {
-        if (it->data1.data_u8[0] == 1) {
-            if (it->data1.data_u8[1] == 3) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
+        if (it->data1.data_u8[0] == ITEM_TYPE_ARMOR) {
+            if (it->data1.data_u8[1] == ARMOR_GROUP_UNIT) {
                 if (static_cast<u8>(it->data1.data_s8[2]) >= 0x33 && static_cast<u8>(it->data1.data_s8[2]) <= 0x38) {
                     it->init();
                 }
@@ -138,28 +138,28 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
     }
     if (it->data1.data_u8[0] == ITEM_TYPE_WEAPON || it->data1.data_u8[0] == ITEM_TYPE_ARMOR) {
         switch (p->get_weapon_and_armor_mode()) {
-        case 2:
+        case WEAPON_AND_ARMOR_MODE_FORBID_ALL:
             it->init();
             return;
-        case 3:
+        case WEAPON_AND_ARMOR_MODE_FORBID_RARES:
             if (it->is_rare_item() == 1) {
                 it->init();
             }
             return;
         }
     }
-    if (it->data1.data_u8[0] == 2) {
-        if (p->get_mag_mode() == 1) {
+    if (it->data1.data_u8[0] == ITEM_TYPE_MAG) {
+        if (p->get_mag_mode() == MAG_MODE_FORBID) {
             it->init();
         }
-    } else if (it->data1.data_u8[0] == 3) {
-        if (p->get_tool_mode() == 2) {
+    } else if (it->data1.data_u8[0] == ITEM_TYPE_TOOL) {
+        if (p->get_tool_mode() == TOOL_MODE_FORBID_ALL) {
             it->init();
         } else if (it->data1.data_u8[1] == TOOL_GROUP_TECHNIQUE_DISK) {
             switch (p->get_tech_disk_mode()) {
-            case 0:
+            case TECH_DISK_MODE_ALLOW:
                 return;
-            case 1:
+            case TECH_DISK_MODE_FORBID_ALL:
                 it->init();
                 break;
             default:
@@ -178,26 +178,26 @@ void TItemDrop::apply_drop_restrictions(TItemData *it) {
             }
             return;
         }
-    } else if (it->data1.data_u8[0] == 4) {
-        if (p->get_meseta_mode() == 1) {
+    } else if (it->data1.data_u8[0] == ITEM_TYPE_MESETA) {
+        if (p->get_meseta_mode() == MESETA_MODE_FORBID_ALL) {
             it->init();
         }
     }
 }
 
 s32 TItemDrop::is_enabled() {
-    return (u8)(get_game_play_mode() != 1);
+    return (u8)(get_game_play_mode() != GAME_PLAY_MODE_CHALLENGE);
 }
 
 s32 TItemDrop::is_not_special() {
-    return (u8)(get_game_play_mode() != 1);
+    return (u8)(get_game_play_mode() != GAME_PLAY_MODE_CHALLENGE);
 }
 
 s32 TItemDrop::can_drop() {
     int enabled;
 
     enabled = 0;
-    if ((get_game_play_mode() != 1) && (get_drop_flag() == 0)) {
+    if ((get_game_play_mode() != GAME_PLAY_MODE_CHALLENGE) && (get_drop_flag() == 0)) {
         enabled = 1;
     }
     return (u8)enabled;

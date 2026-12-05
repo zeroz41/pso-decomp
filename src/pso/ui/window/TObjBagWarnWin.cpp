@@ -214,13 +214,13 @@ s32 TObjBagWarnWin4P::check_can_open() {
     return i;
 }
 
-// The map is hidden only in the split-screen challenge (game play mode 1) while no
+// The map is hidden only in the split-screen challenge (GAME_PLAY_MODE_CHALLENGE) while no
 // challenge quest runs.
 s32 is_map_visible() {
     if (is_split_screen_active() != 1) {
         return 1;
     }
-    if (get_game_play_mode() != 1) {
+    if (get_game_play_mode() != GAME_PLAY_MODE_CHALLENGE) {
         return 1;
     }
     return is_challenge_quest_active() ? 1 : 0;

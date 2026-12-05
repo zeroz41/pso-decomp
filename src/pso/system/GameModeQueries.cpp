@@ -15,28 +15,28 @@ s32 get_game_play_mode(void) {
     s32 n;
     s32 r;
     if (is_challenge_mode() == 1) {
-        return 1;
+        return GAME_PLAY_MODE_CHALLENGE;
     }
     if (is_challenge_mode_active() == 1) {
-        return 1;
+        return GAME_PLAY_MODE_CHALLENGE;
     }
     n = TObjPlayer::get_player_count();
-    r = 0;
+    r = GAME_PLAY_MODE_NORMAL;
     if (n > 0) {
-        r = 2;
+        r = GAME_PLAY_MODE_BATTLE;
     }
     return r;
 }
 
 s32 is_challenge_quest_active(void) {
-    if ((get_game_play_mode() == 1) && (is_quest_active() == 1)) {
+    if ((get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && (is_quest_active() == 1)) {
         return 1;
     }
     return 0;
 }
 
 s32 is_game_quest_active() {
-    if ((get_game_play_mode() == 2) && (is_quest_active() == 1)) {
+    if ((get_game_play_mode() == GAME_PLAY_MODE_BATTLE) && (is_quest_active() == 1)) {
         return 1;
     }
     return 0;

@@ -437,7 +437,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
             if (get_episode() == EPISODE_1) {
                 for (j = 0, k = 0; j < 17; j++) {
                     if (city_main_warp_visible_destination_mask & (1 << j)) {
-                        if (get_game_play_mode() == 1) {
+                        if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k);
                         } else {
                             menu_window->add_text_entry(
@@ -450,7 +450,7 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
             } else {
                 for (j2 = 0, k2 = 0; j2 < ARRAY_COUNT(episode2_city_warp_text_ids); j2++) {
                     if (city_main_warp_visible_destination_mask & (1 << j2)) {
-                        if (get_game_play_mode() == 1) {
+                        if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k2);
                         } else {
                             menu_window->add_text_entry(
@@ -505,7 +505,7 @@ s32 TObjCityMainWarp::is_choice_confirmed_by(s32) {
 }
 
 s32 TObjCityMainWarp::is_warp_enabled() {
-    if ((get_game_play_mode() == 1) && !is_quest_active()) {
+    if ((get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && !is_quest_active()) {
         return 0;
     }
     return TObjAreaWarp::is_warp_enabled();
@@ -664,7 +664,8 @@ void TObjCityMapWarp::run_task() {
     if (animation_frame >= lim) {
         animation_frame -= lim;
     }
-    if (get_episode() == EPISODE_1 && (get_game_play_mode() == 1 || get_game_play_mode() == 2)) {
+    if (get_episode() == EPISODE_1 &&
+        (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE || get_game_play_mode() == GAME_PLAY_MODE_BATTLE)) {
         return;
     }
     process_player_warps();
@@ -766,7 +767,8 @@ void TObjLaboMapWarp::run_task() {
     if (animation_frame >= lim) {
         animation_frame -= lim;
     }
-    if (get_episode() == EPISODE_1 && (get_game_play_mode() == 1 || get_game_play_mode() == 2)) {
+    if (get_episode() == EPISODE_1 &&
+        (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE || get_game_play_mode() == GAME_PLAY_MODE_BATTLE)) {
         return;
     }
     process_player_warps();

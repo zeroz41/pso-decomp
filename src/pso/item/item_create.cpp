@@ -1003,7 +1003,7 @@ void cleanup_game_objects() {
             TItemDrop::refresh_drop_table_if_changed();
         }
     }
-    if (get_game_play_mode() == 1) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         TItemDrop::refresh_drop_table_if_changed();
     }
     if (main_phase == MAIN_PHASE_ONLINE) {

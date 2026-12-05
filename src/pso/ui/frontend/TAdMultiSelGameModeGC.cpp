@@ -37,13 +37,13 @@ s32 multi_sel_rule;
 void apply_multi_sel_rule(void) {
     if (is_split_screen()) {
         switch (multi_sel_rule) {
-        case 1:
+        case MULTI_SEL_RULE_BATTLE:
             TLobby::set_player_count(1);
             break;
-        case 2:
+        case MULTI_SEL_RULE_CHALLENGE:
             enable_split_screen_challenge_mode();
             break;
-        case 0:
+        case MULTI_SEL_RULE_NORMAL:
             break;
         }
     }
@@ -76,7 +76,7 @@ s32 TAdMultiSelGameModeGC::is_mode_entry_enabled(s32 menu, u32 idx) {
     case 1:
         return 1;
     case 2:
-        if (multi_sel_rule == 1) {
+        if (multi_sel_rule == MULTI_SEL_RULE_BATTLE) {
             return idx == 0 ? 1 : 0;
         }
         return 1;
@@ -152,23 +152,23 @@ void TAdMultiSelGameModeGC::run_state_2() {
         } else if (menu->is_decided()) {
             switch (menu->get_selected_value()) {
             case 0:
-                multi_sel_rule = 0;
+                multi_sel_rule = MULTI_SEL_RULE_NORMAL;
                 break;
             case 1:
-                multi_sel_rule = 1;
+                multi_sel_rule = MULTI_SEL_RULE_BATTLE;
                 break;
             case 2:
-                multi_sel_rule = 2;
+                multi_sel_rule = MULTI_SEL_RULE_CHALLENGE;
                 break;
             }
             rule_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[5], multi_sel_rule + 9);
-            if (multi_sel_rule == 1 && multi_sel_episode == EPISODE_2) {
+            if (multi_sel_rule == MULTI_SEL_RULE_BATTLE && multi_sel_episode == EPISODE_2) {
                 multi_sel_episode = EPISODE_1;
                 select_episode(EPISODE_1);
                 episode_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[6], multi_sel_episode + 4);
             }
-            if (multi_sel_rule == 2 && game_difficulty_selection != 0) {
-                game_difficulty_selection = 0;
+            if (multi_sel_rule == MULTI_SEL_RULE_CHALLENGE && game_difficulty_selection != DIFFICULTY_NORMAL) {
+                game_difficulty_selection = DIFFICULTY_NORMAL;
                 difficulty_text->reset_slots((TAdSelectTxtLayout *)&multi_sel_text_layouts[4], 0);
             }
             cursor->set_selection_state(1);
@@ -246,8 +246,8 @@ void TAdMultiSelGameModeGC::run_task() {
 s32 TAdMultiSelGameModeGC::get_max_difficulty_for_party_level() {
     s32 m;
     s32 i;
-    if (multi_sel_rule == 2) {
-        return 0;
+    if (multi_sel_rule == MULTI_SEL_RULE_CHALLENGE) {
+        return DIFFICULTY_NORMAL;
     }
     m = max_difficulty_level_stub();
     for (i = 0; i < 4; i++) {
@@ -284,7 +284,7 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
     episode_text = 0;
     menu = 0;
     multi_sel_episode = get_episode();
-    if (multi_sel_rule == 1) {
+    if (multi_sel_rule == MULTI_SEL_RULE_BATTLE) {
         multi_sel_episode = EPISODE_1;
     }
     switch (multi_sel_episode) {
@@ -308,8 +308,8 @@ TAdMultiSelGameModeGC::TAdMultiSelGameModeGC(TObject *parent, s32 mode) : TObjec
         s32 max = get_max_difficulty_for_party_level();
         game_difficulty_selection = (game_difficulty_selection <= max) ? game_difficulty_selection : 0;
     }
-    if (multi_sel_rule == 2) {
-        game_difficulty_selection = 0;
+    if (multi_sel_rule == MULTI_SEL_RULE_CHALLENGE) {
+        game_difficulty_selection = DIFFICULTY_NORMAL;
     }
     difficulty_text =
         new TAdSelectTxtGC(this, (TAdSelectTxtLayout *)&multi_sel_text_layouts[4], game_difficulty_selection);

@@ -4419,7 +4419,7 @@ s32 TObjPlayer::can_use_camera_field() {
 
 s32 TObjPlayer::can_use_item(TItem *item) {
     LockOnActionSlot *slot;
-    if (is_technique_ready() && lobby_rule_settings.get_tool_mode() == 2) {
+    if (is_technique_ready() && lobby_rule_settings.get_tool_mode() == TOOL_MODE_FORBID_ALL) {
         return 0;
     }
     switch (item->get_item_type()) {
@@ -4591,11 +4591,12 @@ void complete_deferred_player_death(TDeathTintFade *fade) {
         return;
     }
     if (is_technique_ready()) {
-        if (lobby_rule_settings.get_respawn_mode() == 1) {
+        if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_FORBID) {
             p->send_6x4E_player_revivable();
             return;
         }
-        if (lobby_rule_settings.get_respawn_mode() == 2 && decrement_timer(&p->battle_score.timer) == 0) {
+        if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
+            decrement_timer(&p->battle_score.timer) == 0) {
             p->send_6x4E_player_revivable();
             return;
         }
@@ -5612,15 +5613,15 @@ void apply_battle_rules_to_players() {
             return;
         }
         switch (q->get_weapon_and_armor_mode()) {
-        case 1:
-        case 2:
-        case 3:
+        case WEAPON_AND_ARMOR_MODE_CLEAR_AND_ALLOW:
+        case WEAPON_AND_ARMOR_MODE_FORBID_ALL:
+        case WEAPON_AND_ARMOR_MODE_FORBID_RARES:
             p->inventory_objects->set_globals_and_update(p, 0);
             p->inventory_objects->set_globals_and_update(p, 1);
             break;
         }
         switch (q->get_mag_mode()) {
-        case 1:
+        case MAG_MODE_FORBID:
             p->inventory_objects->set_globals_and_update(p, 2);
             break;
         }
@@ -5628,18 +5629,18 @@ void apply_battle_rules_to_players() {
             p->unequip_item(weapon);
         }
         switch (q->get_tool_mode()) {
-        case 1:
-        case 2:
+        case TOOL_MODE_CLEAR_AND_ALLOW:
+        case TOOL_MODE_FORBID_ALL:
             p->inventory_objects->set_globals_and_update(p, 3);
             break;
         }
-        if (q->get_trap_mode() == 1) {
+        if (q->get_trap_mode() == TRAP_MODE_ALL_PLAYERS) {
             for (j = 0; j < 4; j++) {
                 p->trap_counts.set_count(q->get_trap_count(j), j);
             }
         }
         switch (q->get_respawn_mode()) {
-        case 2:
+        case RESPAWN_MODE_LIMIT_LIVES:
             p->battle_score.set_timer(q->get_lives());
             break;
         }
@@ -5652,11 +5653,11 @@ void apply_battle_rules_to_players() {
         }
         lv = q->get_max_tech_level();
         switch (q->get_tech_disk_mode()) {
-        case 1:
+        case TECH_DISK_MODE_FORBID_ALL:
             p->technique_state.copy_all_technique_entries(0xFF);
             p->technique_state.set_all_technique_levels(0xFF);
             break;
-        case 2:
+        case TECH_DISK_MODE_LIMIT_LEVEL:
             p->technique_state.copy_all_technique_entries(29);
             p->technique_state.set_learned_technique_levels(lv);
             break;
@@ -5670,7 +5671,7 @@ void apply_battle_rules_to_players() {
         if (q->get_hide_target_reticle() == 1 && p->is_locally_controlled()) {
             p->lock_on_cursor->set_flags_bit2();
         }
-        if (q->get_meseta_mode() != 0) {
+        if (q->get_meseta_mode() != MESETA_MODE_ALLOW) {
             p->set_meseta(0);
         }
         if (q->get_enable_sonar() == 1) {
@@ -5688,7 +5689,7 @@ void apply_battle_rules_to_players() {
 
 s32 TObjPlayer::check_switch_available(s32 item_id) {
     if (is_technique_ready()) {
-        if (lobby_rule_settings.get_weapon_and_armor_mode() == 2) {
+        if (lobby_rule_settings.get_weapon_and_armor_mode() == WEAPON_AND_ARMOR_MODE_FORBID_ALL) {
             TItemList *slot = static_cast<TItemList *>(inventory_objects->start_inventory_update(item_id));
             if (slot == NULL) {
                 return 0;
@@ -5701,7 +5702,7 @@ s32 TObjPlayer::check_switch_available(s32 item_id) {
                 return 0;
             }
         }
-        if (lobby_rule_settings.get_mag_mode() == 1) {
+        if (lobby_rule_settings.get_mag_mode() == MAG_MODE_FORBID) {
             TItemList *slot = static_cast<TItemList *>(inventory_objects->start_inventory_update(item_id));
             if (slot == NULL) {
                 return 0;
@@ -5973,7 +5974,8 @@ void handle_6x8F_add_battle_damage_scores(G_AddBattleDamageScores_6x8F *command)
 extern "C" {
 
 void TObjPlayer::record_meseta_pickup(s32 amount) {
-    if (!this->is_locally_controlled() || lobby_rule_settings.get_meseta_mode() != 2 || !is_technique_ready()) {
+    if (!this->is_locally_controlled() || lobby_rule_settings.get_meseta_mode() != MESETA_MODE_CLEAR_AND_ALLOW ||
+        !is_technique_ready()) {
         return;
     }
     battle_score.meseta.set_total((f32)amount);
@@ -6470,7 +6472,7 @@ s32 TObjPlayer::is_camera_mode_active() {
     int result;
 
     result = 0;
-    if (TObjPlayer::is_in_quest() && (get_game_play_mode() == 1)) {
+    if (TObjPlayer::is_in_quest() && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE)) {
         result = 1;
     }
     return (u8)((u8)result);
@@ -6480,7 +6482,7 @@ s32 TObjPlayer::is_camera_ready() {
     int result;
 
     result = 0;
-    if (TObjPlayer::is_in_quest() && (get_game_play_mode() == 2)) {
+    if (TObjPlayer::is_in_quest() && (get_game_play_mode() == GAME_PLAY_MODE_BATTLE)) {
         result = 1;
     }
     return (u8)((u8)result);

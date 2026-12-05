@@ -506,7 +506,7 @@ void TObjAreaWarp::open_confirm_window(s32 client_id) {
 
     if (this->menu_window == NULL) {
         this->menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
-        if (get_game_play_mode() == 1) {
+        if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
             this->menu_window->add_text_entry(get_area_title(), 2, 0, -1);
         } else {
             this->menu_window->add_text_entry(get_floor_destination_name(get_floor_area(this->dest_floor)), 2, 0, -1);
@@ -628,7 +628,7 @@ TObjAreaWarpForest::TObjAreaWarpForest(TObject *parent, ObjectSetData *set_data)
     beam_frame = 0.0f;
     beam_rotation = 0;
     set_params[2] %= 2;
-    if ((get_game_play_mode() == 1) && (set_params[2] == 0)) {
+    if ((get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && (set_params[2] == 0)) {
         queue_destruction();
         return;
     }

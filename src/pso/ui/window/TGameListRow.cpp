@@ -8,6 +8,7 @@
 #include "pso/system/memory.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include <string.h>
+#include "pso/system/GameModeQueries.h"
 
 int TGameListRow::get_flag_4_bit() {
     return (this->flags >> 2) & 1;
@@ -82,7 +83,7 @@ const char *TGameListRow::get_episode_name(s8 episode) {
 }
 
 const char *TGameListRow::get_game_mode_name(s8 mode) {
-    if (mode == 0) {
+    if (mode == GAME_PLAY_MODE_NORMAL) {
         return NULL;
     }
     return TWindowSubStatusDisp::get_message_10(mode + 272);

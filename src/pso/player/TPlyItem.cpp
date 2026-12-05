@@ -747,7 +747,7 @@ void remove_list_entry_by_id(s32 id) {
 
 s32 check_player_action_allowed() {
     if ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) || is_technique_ready() ||
-        ((is_quest_active() == 1) && (get_game_play_mode() == 1))) {
+        ((is_quest_active() == 1) && (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE))) {
         return 0;
     }
     return TAdSinglePlyChrSelectGC::get_game_mode();

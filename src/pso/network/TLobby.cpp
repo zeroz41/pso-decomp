@@ -1147,9 +1147,9 @@ void TLobby::handle_create_game_window() {
             name = lobby_make_team_window->get_name();
             if (name != NULL) {
                 password = lobby_make_team_window->get_comment();
-                battle_mode = (s8)lobby_make_team_window->read_mode() == 2;
+                battle_mode = (s8)lobby_make_team_window->read_mode() == GAME_PLAY_MODE_BATTLE;
                 difficulty = lobby_make_team_window->is_enabled();
-                challenge_mode = (s8)lobby_make_team_window->get_mode() == 1;
+                challenge_mode = (s8)lobby_make_team_window->get_mode() == GAME_PLAY_MODE_CHALLENGE;
                 episode = lobby_make_team_window->get_kind();
                 protocol_instance->send_create_game((char *)name, (char *)password, difficulty, battle_mode,
                                                     challenge_mode, episode);
@@ -2173,13 +2173,13 @@ void handle_game_list(int count, GameListEntry *entries, GameListEntry &selected
     for (i = 0; i < count; i++) {
         GameListEntry *e = &entries[i];
         s32 flags = e->flags;
-        s32 mode = 0;
+        s32 mode = GAME_PLAY_MODE_NORMAL;
         s8 episode;
         if (flags & 0x10) {
-            mode = 2;
+            mode = GAME_PLAY_MODE_BATTLE;
         }
         if (flags & 0x20) {
-            mode = 1;
+            mode = GAME_PLAY_MODE_CHALLENGE;
         }
         episode = 0;
         if (flags & 0x40) {

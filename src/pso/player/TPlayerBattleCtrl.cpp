@@ -1244,7 +1244,8 @@ void TPlayerBattleCtrl::send_battle_mode_state() {
         if (p->actorFlags & 0x800) {
             if (lobby_rule_settings.get_respawn_mode() == 1) {
                 on = 0;
-            } else if (lobby_rule_settings.get_respawn_mode() == 2 && p->battle_score.get_timer() == 0) {
+            } else if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
+                       p->battle_score.get_timer() == 0) {
                 on = 0;
             }
         }
@@ -1313,7 +1314,8 @@ s32 TPlayerBattleCtrl::check_battle_end() {
             } else if (p->actorFlags & 0x800) {
                 if (lobby_rule_settings.get_respawn_mode() == 1) {
                     ok = 0;
-                } else if (lobby_rule_settings.get_respawn_mode() == 2 && p->battle_score.get_timer() == 0) {
+                } else if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
+                           p->battle_score.get_timer() == 0) {
                     ok = 0;
                 }
             }

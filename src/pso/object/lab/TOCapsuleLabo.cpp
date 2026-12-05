@@ -41,7 +41,7 @@ TOCapsuleLabo::TOCapsuleLabo(TObject *parent, ObjectSetData *set_data) : TOQuest
     view_range = 500.0f;
     model_radius = 50.0f;
     spin_angle = 0;
-    if (enable_v2_features == 1 && get_game_play_mode() == 1) {
+    if (enable_v2_features == 1 && get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         queue_destruction();
     }
     if (is_split_screen() == 1) {

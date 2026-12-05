@@ -1005,18 +1005,19 @@ const BaInitialFloorTable ba_initial_floor_table = { { 16, 17, 0, 1, 2, 3, 4, 5,
 
 // inferred names: each qst_op_ba_* setter maps its argument through its own table into the battle_rules field
 // The name gives (trap_count_slots maps qst_op_ba_set_trap_count's slot to the battle_rules.trap_counts index).
-const s32 tech_disk_mode_values[3] = { 1, 0, 2 };
-const s32 lobby_menu_byte_1_map[4] = { 2, 0, 1, 3 };
-const s32 mag_mode_values[2] = { 1, 0 };
-const s32 tool_mode_values[3] = { 2, 0, 1 };
-const s32 trap_mode_values[2] = { 0, 1 };
+const s32 tech_disk_mode_values[3] = { TECH_DISK_MODE_FORBID_ALL, TECH_DISK_MODE_ALLOW, TECH_DISK_MODE_LIMIT_LEVEL };
+const s32 lobby_menu_byte_1_map[4] = { WEAPON_AND_ARMOR_MODE_FORBID_ALL, WEAPON_AND_ARMOR_MODE_ALLOW,
+                                       WEAPON_AND_ARMOR_MODE_CLEAR_AND_ALLOW, WEAPON_AND_ARMOR_MODE_FORBID_RARES };
+const s32 mag_mode_values[2] = { MAG_MODE_FORBID, MAG_MODE_ALLOW };
+const s32 tool_mode_values[3] = { TOOL_MODE_FORBID_ALL, TOOL_MODE_ALLOW, TOOL_MODE_CLEAR_AND_ALLOW };
+const s32 trap_mode_values[2] = { TRAP_MODE_DEFAULT, TRAP_MODE_ALL_PLAYERS };
 const s32 unused_F817_values[2] = { 0, 1 };
-const s32 respawn_mode_values[3] = { 1, 0, 2 };
+const s32 respawn_mode_values[3] = { RESPAWN_MODE_FORBID, RESPAWN_MODE_ALLOW, RESPAWN_MODE_LIMIT_LIVES };
 const s32 replace_char_values[2] = { 0, 1 };
 const s32 drop_weapon_values[2] = { 1, 0 };
 const s32 teams_values[2] = { 0, 1 };
 const s32 trap_count_slots[4] = { 0, 2, 3, 1 };
-const s32 meseta_mode_values[3] = { 0, 1, 2 };
+const s32 meseta_mode_values[3] = { MESETA_MODE_ALLOW, MESETA_MODE_FORBID_ALL, MESETA_MODE_CLEAR_AND_ALLOW };
 const s32 enable_sonar_values[2] = { 0, 1 };
 
 // qst_op_ba_forbid_scape_dolls maps its 0/1 argument through it

@@ -474,12 +474,12 @@ void rebuild_area_keep_players() {
     create_quad_sprites();
     if (is_split_screen_active() == 1) {
         switch (get_game_play_mode()) {
-        case 0:
+        case GAME_PLAY_MODE_NORMAL:
             break;
-        case 1:
+        case GAME_PLAY_MODE_CHALLENGE:
             setup_split_screen();
             break;
-        case 2:
+        case GAME_PLAY_MODE_BATTLE:
             break;
         }
     }
@@ -534,12 +534,12 @@ void reload_offline_area() {
     }
     if (is_split_screen_active() == 1) {
         switch (get_game_play_mode()) {
-        case 0:
+        case GAME_PLAY_MODE_NORMAL:
             break;
-        case 1:
+        case GAME_PLAY_MODE_CHALLENGE:
             destroy_global();
             break;
-        case 2:
+        case GAME_PLAY_MODE_BATTLE:
             break;
         }
     }
@@ -649,8 +649,8 @@ void apply_char_to_players() {
 void recreate_split_screen_players(void) {
     if (is_split_screen_active() == 1) {
         switch (get_game_play_mode()) {
-        case 1:
-        case 2: {
+        case GAME_PLAY_MODE_CHALLENGE:
+        case GAME_PLAY_MODE_BATTLE: {
             s32 i;
             for (i = 0; i < 4; i++) {
                 TObjPlayer *player = get_player_by_client_id(i);
