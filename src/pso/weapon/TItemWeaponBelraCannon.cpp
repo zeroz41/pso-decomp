@@ -75,11 +75,11 @@ void TItemWeaponBelraCannon::update_weapon() {
         NJS_OBJECT *child = model->child;
         u32 flags = child->evalflags;
         if (shot_ready == 1) {
-            if (flags & 8) {
-                child->evalflags = flags & ~8;
+            if (flags & NJD_EVAL_HIDE) {
+                child->evalflags = flags & ~NJD_EVAL_HIDE;
             }
-        } else if (!(flags & 8)) {
-            child->evalflags = flags | 8;
+        } else if (!(flags & NJD_EVAL_HIDE)) {
+            child->evalflags = flags | NJD_EVAL_HIDE;
         }
     }
 }

@@ -463,7 +463,7 @@ void TFogCtrl::apply_fog_entry() {
             width = FOG_ZERO;
         }
         GXInitFogAdjTable(&tbl, width, scene_projection_state.matrix);
-        GXSetFogRangeAdj(1, 0x140, &tbl);
+        GXSetFogRangeAdj(GX_TRUE, 0x140, &tbl);
     } else {
         if (width >= 320.0f) {
             width = 320.0f;
@@ -471,7 +471,7 @@ void TFogCtrl::apply_fog_entry() {
             width = FOG_ZERO;
         }
         GXInitFogAdjTable(&tbl, width, scene_projection_state.matrix);
-        GXSetFogRangeAdj(1, 0xA0, &tbl);
+        GXSetFogRangeAdj(GX_TRUE, 0xA0, &tbl);
     }
     end_effect_render();
 }

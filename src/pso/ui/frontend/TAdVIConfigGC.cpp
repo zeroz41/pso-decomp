@@ -166,7 +166,7 @@ void TAdVIConfigGC::mark_answered() {
 }
 
 void TAdVIConfigGC::enable_progressive_mode() {
-    OSSetProgressiveMode(1);
+    OSSetProgressiveMode(OS_PROGRESSIVE_MODE_ON);
     active_gx_render_mode = &GXNtsc480Prog;
     VIConfigure(&GXNtsc480Prog);
     VIFlush();
@@ -175,7 +175,7 @@ void TAdVIConfigGC::enable_progressive_mode() {
 }
 
 void TAdVIConfigGC::disable_progressive_mode() {
-    OSSetProgressiveMode(0);
+    OSSetProgressiveMode(OS_PROGRESSIVE_MODE_OFF);
 }
 
 const char *TAdVIConfigGC::get_message_text() {
@@ -212,8 +212,8 @@ s32 TLogo::check_progressive_ready() {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }
-    if ((OSGetProgressiveMode() != 1U) &&
-        !test_previous_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) {
+    if ((OSGetProgressiveMode() != OS_PROGRESSIVE_MODE_ON) &&
+        !test_previous_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         TAdVIConfigGC::disable_progressive_mode();
         return 0;
     }

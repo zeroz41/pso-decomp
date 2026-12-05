@@ -4,6 +4,7 @@
 #include <dolphin/os/OSInterrupt.h>
 #include <dolphin/os/OSTime.h>
 #include <dolphin/os/OSSerial.h>
+#include <dolphin/si.h>
 #include "pso/system/ResourceFile.h"
 #include "pso/network/GbaJoybootState.h"
 #include "pso/system/GbaDownloadRuntime.h"
@@ -101,7 +102,7 @@ void update_gba_joyboot_transfer(void) {
 
 void probe_gba_device(void) {
     gba_joyboot_states[0].probe_counter = gba_joyboot_states[0].probe_counter + 1;
-    if (SIProbe(3) == 0x40000) {
+    if (SIProbe(3) == SI_GBA) {
         gba_joyboot_states[0].probe_counter = 0;
         gba_joyboot_states[0].device_present = 1;
     } else {

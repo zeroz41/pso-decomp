@@ -258,11 +258,11 @@ void TBoss3VoloptP02::load_resources() {
     model = new TBreakUpMdlData(volopt_p02_resources->models[19].model);
     breakup_model = model;
     NJS_OBJECT *const root = volopt_p02_resources->models[20].model;
-    find_model_node(root, 0x44)->evalflags |= 8;
-    find_model_node(root, 0x39)->evalflags |= 8;
-    find_model_node(root, 0x27)->evalflags |= 8;
-    find_model_node(root, 0x3C)->evalflags |= 8;
-    find_model_node(root, 0x3F)->evalflags |= 8;
+    find_model_node(root, 0x44)->evalflags |= NJD_EVAL_HIDE;
+    find_model_node(root, 0x39)->evalflags |= NJD_EVAL_HIDE;
+    find_model_node(root, 0x27)->evalflags |= NJD_EVAL_HIDE;
+    find_model_node(root, 0x3C)->evalflags |= NJD_EVAL_HIDE;
+    find_model_node(root, 0x3F)->evalflags |= NJD_EVAL_HIDE;
     for (i = 0; i < ARRAY_COUNT(part_breakup_node_ids); i++) {
         nodes[i] = find_model_node(root, part_breakup_node_ids[i]);
     }
@@ -686,8 +686,8 @@ void TBoss3VoloptP02::update_front_attack() {
         this->requested_action = 0;
         behavior_flags &= ~0x300000;
         for (i = 0; i < ARRAY_COUNT(chain_nodes_a); i++) {
-            chain_nodes_a[i]->evalflags |= 8;
-            chain_nodes_b[i]->evalflags |= 8;
+            chain_nodes_a[i]->evalflags |= NJD_EVAL_HIDE;
+            chain_nodes_b[i]->evalflags |= NJD_EVAL_HIDE;
         }
         {
             TObject *cage = (TObject *)find_entity_by_id(volopt_cage_id);
@@ -757,11 +757,11 @@ void TBoss3VoloptP02::update_front_attack() {
         play_persistent_sound(0x4003A30C, this, &position, 0, 0);
         for (i = 0; i < ARRAY_COUNT(chain_nodes_a); i++) {
             if (timer < (duration / 6) * (5 - i)) {
-                chain_nodes_a[i]->evalflags &= ~8;
-                chain_nodes_b[i]->evalflags &= ~8;
+                chain_nodes_a[i]->evalflags &= ~NJD_EVAL_HIDE;
+                chain_nodes_b[i]->evalflags &= ~NJD_EVAL_HIDE;
             } else {
-                chain_nodes_a[i]->evalflags |= 8;
-                chain_nodes_b[i]->evalflags |= 8;
+                chain_nodes_a[i]->evalflags |= NJD_EVAL_HIDE;
+                chain_nodes_b[i]->evalflags |= NJD_EVAL_HIDE;
             }
         }
         blend = __fnmsubs((f32)timer, 1.5f / (f32)duration, 1.5f);
@@ -1087,8 +1087,8 @@ void TBoss3VoloptP02::update_death_sequence() {
             restore_player_cameras();
             TWindowCtrl::unsuppress_all_slots();
             release_players_from_cutscene();
-            model_node_3f->evalflags |= 8;
-            model_node_44->evalflags |= 8;
+            model_node_3f->evalflags |= NJD_EVAL_HIDE;
+            model_node_44->evalflags |= NJD_EVAL_HIDE;
             this->requested_action = 4;
             state = 3;
         }
@@ -1160,8 +1160,8 @@ void TBoss3VoloptP02::reset_visual_state() {
     pulse_color[0] = pulse_color_start[0];
     pulse_color[1] = pulse_color_start[1];
     pulse_color[2] = pulse_color_start[2];
-    model_node_3f->evalflags &= ~8;
-    model_node_44->evalflags &= ~8;
+    model_node_3f->evalflags &= ~NJD_EVAL_HIDE;
+    model_node_44->evalflags &= ~NJD_EVAL_HIDE;
     node_44_color[7] = 0xff;
     node_3f_color[7] = 0xff;
 }

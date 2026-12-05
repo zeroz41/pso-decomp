@@ -80,25 +80,25 @@ void StripBufferPair::count_plist_strips_by_texture(s16 *plist, s32 texture_filt
     u32 n;
     u32 i;
     s16 len;
-    while ((c = *plist++) != 0xFF) {
-        if ((c & 0xFF) < 8) {
+    while ((c = *plist++) != NJD_CE) {
+        if ((c & 0xFF) < NJD_TINYOFF) {
             continue;
         }
         c = c & 0xFF;
-        if (c < 0x10) {
-            if ((*plist++ & 0x1FFF) == texture_filter) {
+        if (c < NJD_MATOFF) {
+            if ((*plist++ & NJD_TID_MASK) == texture_filter) {
                 plist_texture_matches_filter = 1;
             } else {
                 plist_texture_matches_filter = 0;
             }
-        } else if (c < 0x40) {
+        } else if (c < NJD_STRIPOFF) {
             skip = *(u16 *)plist;
             plist++;
             plist += skip;
         } else {
             s32 size = *(u16 *)plist;
             plist++;
-            if (plist_texture_matches_filter != 0 && c == 0x41) {
+            if (plist_texture_matches_filter != 0 && c == NJD_CS_UVN) {
                 strip_count++;
                 n = *plist++ & 0x3FFF;
                 for (i = 0; i < n; i++) {
@@ -136,25 +136,25 @@ void StripBufferPair::collect_plist_strips_by_texture(s16 *plist, s32 texture_fi
     u32 i;
     s16 len;
     s32 k;
-    while ((c = *plist++) != 0xFF) {
-        if ((c & 0xFF) < 8) {
+    while ((c = *plist++) != NJD_CE) {
+        if ((c & 0xFF) < NJD_TINYOFF) {
             continue;
         }
         type = c & 0xFF;
-        if (type < 0x10) {
-            if ((*plist++ & 0x1FFF) == texture_filter) {
+        if (type < NJD_MATOFF) {
+            if ((*plist++ & NJD_TID_MASK) == texture_filter) {
                 plist_texture_matches_filter = 1;
             } else {
                 plist_texture_matches_filter = 0;
             }
-        } else if (type < 0x40) {
+        } else if (type < NJD_STRIPOFF) {
             s32 skip = *(u16 *)plist;
             plist++;
             plist += skip;
         } else {
             s32 skip = *(u16 *)plist;
             plist++;
-            if (plist_texture_matches_filter != 0 && type == 0x41) {
+            if (plist_texture_matches_filter != 0 && type == NJD_CS_UVN) {
                 plist_strip_write_ptr->strip = plist;
                 plist_strip_write_ptr->uv = plist_strip_uv_write_ptr;
                 plist_strip_write_ptr++;

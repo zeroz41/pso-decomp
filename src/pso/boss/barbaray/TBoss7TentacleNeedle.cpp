@@ -71,7 +71,7 @@ void TBoss7Tentacle::load_static_resource() {
     dst->sibling = dst + 1;
     copy_model_node(&dst[1], src->sibling);
     for (i = 0; i < ARRAY_COUNT(boss7_tentacle_model_nodes); i++) {
-        boss7_tentacle_model_nodes[i].evalflags &= ~3;
+        boss7_tentacle_model_nodes[i].evalflags &= ~(NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG);
         TBoss7Tentacle::segment_offsets[i].x = (f64)boss7_tentacle_model_nodes[i].pos[0];
         TBoss7Tentacle::segment_offsets[i].y = boss7_tentacle_model_nodes[i].pos[1];
         TBoss7Tentacle::segment_offsets[i].z = boss7_tentacle_model_nodes[i].pos[2];

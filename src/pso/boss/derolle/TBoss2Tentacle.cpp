@@ -60,7 +60,7 @@ void TBoss2Tentacle::load_shared_model() {
     dst->sibling = dst + 1;
     copy_model_node(&dst[1], src->sibling);
     for (i = 0; i < ARRAY_COUNT(tentacle_model_nodes); i++) {
-        tentacle_model_nodes[i].evalflags &= ~3;
+        tentacle_model_nodes[i].evalflags &= ~(NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG);
         TBoss2Tentacle::segment_points[i].x = (f64)tentacle_model_nodes[i].pos[0];
         TBoss2Tentacle::segment_points[i].y = tentacle_model_nodes[i].pos[1];
         TBoss2Tentacle::segment_points[i].z = tentacle_model_nodes[i].pos[2];

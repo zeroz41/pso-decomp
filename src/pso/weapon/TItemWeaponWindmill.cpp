@@ -79,12 +79,12 @@ void TItemWeaponWindmill::draw_held_model() {
     if (owner != NULL) {
         blend_node = item_model->child->sibling->sibling;
         if (charge_ready == 0) {
-            blend_node->evalflags |= 0x10;
+            blend_node->evalflags |= NJD_EVAL_BREAK;
         }
         draw_weapon_model();
         update_trail_slot(0);
         if (charge_ready == 0) {
-            blend_node->evalflags &= 0xFFFFFFEF;
+            blend_node->evalflags &= ~NJD_EVAL_BREAK;
         }
     }
 }

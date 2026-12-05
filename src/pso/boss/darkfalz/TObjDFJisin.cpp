@@ -338,7 +338,7 @@ void TObjDFTenchuFuru::transform_node_tree(NJS_OBJECT *node) {
     do {
         push_matrix();
         post_translate_matrix(node->pos);
-        rotate_matrix_by_node_angles(node->ang, node->evalflags & 0x20);
+        rotate_matrix_by_node_angles(node->ang, node->evalflags & NJD_EVAL_ZXY_ANG);
         scale_current_matrix(node->scl);
         switch (matrix_node_index) {
         case 59:

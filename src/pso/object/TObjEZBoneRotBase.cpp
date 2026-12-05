@@ -90,7 +90,7 @@ void TObjEZBoneRotBase::save_bone_angles_recursive(NJS_OBJECT *bone) {
             return;
         }
         if (k == bone_index) {
-            bone->evalflags = bone->evalflags & 0xFFFFFFFD;
+            bone->evalflags = bone->evalflags & ~NJD_EVAL_UNIT_ANG;
             (*saved_cursor)[0] = bone->ang[0];
             (*saved_cursor)[1] = bone->ang[1];
             (*saved_cursor)[2] = bone->ang[2];

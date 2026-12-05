@@ -488,7 +488,7 @@ void TBoss7DeRolLeC::load_resources() {
     boss7_derolle_c_hideable_node_child = boss7_derolle_c_hideable_node->child;
     for (i = 0; i < ARRAY_COUNT(boss7_derolle_light_pool); i++) {
         NJS_OBJECT *node = &boss7_derolle_light_pool[i];
-        node->evalflags = 0xF;
+        node->evalflags = NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_HIDE;
         node->model = NULL;
         node->pos[0] = 0.0f;
         node->pos[1] = 0.0f;
@@ -507,7 +507,7 @@ void TBoss7DeRolLeC::load_resources() {
     }
     {
         NJS_OBJECT *last = &boss7_derolle_light_pool[ARRAY_COUNT(boss7_derolle_light_pool) - 1];
-        last->evalflags = 0x1F;
+        last->evalflags = NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_HIDE | NJD_EVAL_BREAK;
         last->child = NULL;
     }
     TWindowCtrl::suppress_all_slots();
