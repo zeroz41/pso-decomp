@@ -88,7 +88,7 @@ int is_in_hunter_guild(int client_id) {
                 TObjPlayer *view_player = get_player_by_client_id(player);
                 if (view_player != NULL) {
                     if (test_pressed_buttons_packed(
-                            &controller_input_state.controllers[view_player->get_controller_port()], 4) &&
+                            &controller_input_state.controllers[view_player->get_controller_port()], BUTTON_A) &&
                         !THunterGuildWarning::is_active()) {
                         switch (kind) {
                         case 1:

@@ -31,7 +31,7 @@ struct TWindowShortListCtrl : public TObject {
     TWindowMenu *tech_window;
     // Item / shortcut list (create_equip_kind_window, pages 0-2).
     TWindowMenuIconLine *list_window;
-    // Help window (TWindowHelpItem) toggled by button 0x400; cycle_list_page is off while it is open.
+    // Help window (TWindowHelpItem) toggled by BUTTON_X; cycle_list_page is off while it is open.
     TWindowHelpItem *help_window;
     // Item id the help window shows (set_displayed_item; -1 when opened).
     s32 help_item_id;

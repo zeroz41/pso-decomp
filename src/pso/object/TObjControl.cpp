@@ -820,7 +820,7 @@ void TObjControl::run_task() {
             switch (mode) {
             case 0:
                 input = enemy->controller_input;
-                if (input->pressed_buttons & 4) {
+                if (input->pressed_buttons & BUTTON_A) {
                     enemy->run_attack_action();
                     return;
                 }

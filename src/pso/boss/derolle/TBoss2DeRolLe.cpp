@@ -777,7 +777,7 @@ void TBoss2DeRolLe::run_task() {
             run_mode = 1;
         }
     }
-    if ((debug_pad_active != 0) && (debug_pad->pressed_buttons & 0x10000)) {
+    if ((debug_pad_active != 0) && (debug_pad->pressed_buttons & BUTTON_R)) {
         switch (run_mode) {
         case 1:
             run_mode = 0;
@@ -2506,13 +2506,13 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
         break;
     case 2: {
         u32 buttons = debug_pad->pressed_buttons;
-        if (buttons & 0x400) {
+        if (buttons & BUTTON_X) {
             if (position_index == 0) {
                 set_state_and_send(20);
             } else {
                 set_state_and_send(21);
             }
-        } else if (buttons & 4) {
+        } else if (buttons & BUTTON_A) {
             if (position_index == 0) {
                 set_state_and_send(22);
             } else {
@@ -3765,7 +3765,7 @@ void TBoss2DeRolLe::render_body() {
         idx = 16;
     }
     motion = motion_list[action_table[idx].motion].motion;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[2], 4)) {
+    if (test_previous_buttons_packed(&controller_input_state.controllers[2], BUTTON_A)) {
         max = motion->nbFrame - 1;
         this->frame = this->frame + parameters[2];
         while (this->frame < 0.0f) {

@@ -98,14 +98,14 @@ void TChCrCharSelect::handle_cursor_input() {
     s32 next;
     s32 previous;
 
-    if (creation_direction_repeated(0x20)) {
+    if (creation_direction_repeated(BUTTON_DOWN)) {
         next = TChCrCharSelect::selected_char_index + 1;
         TChCrCharSelect::selected_char_index = next;
         if (next >= 3) {
             TChCrCharSelect::selected_char_index = 0;
         }
         play_sound_effect(0x54100, 0, 0, 0);
-    } else if (creation_direction_repeated(0x10)) {
+    } else if (creation_direction_repeated(BUTTON_UP)) {
         previous = TChCrCharSelect::selected_char_index - 1;
         TChCrCharSelect::selected_char_index = previous;
         if (previous < 0) {
@@ -113,7 +113,7 @@ void TChCrCharSelect::handle_cursor_input() {
         }
         play_sound_effect(0x54100, 0, 0, 0);
     }
-    if (creation_buttons_pressed(4) || creation_direction_repeated(0x80)) {
+    if (creation_buttons_pressed(BUTTON_A) || creation_direction_repeated(BUTTON_RIGHT)) {
         play_sound_effect(0x52D01, 0, 0, 0);
         clamp_slot_index_to_range();
         TChCrCharSelect::input_mode = 1;
@@ -121,20 +121,20 @@ void TChCrCharSelect::handle_cursor_input() {
 }
 
 void TChCrCharSelect::handle_menu_input() {
-    if (creation_direction_repeated(0x20)) {
+    if (creation_direction_repeated(BUTTON_DOWN)) {
         TChCrCharSelect::selected_slot_index += 1;
         play_sound_effect(0x54100, 0, 0, 0);
-    } else if (creation_direction_repeated(0x10)) {
+    } else if (creation_direction_repeated(BUTTON_UP)) {
         TChCrCharSelect::selected_slot_index -= 1;
         play_sound_effect(0x54100, 0, 0, 0);
     }
     wrap_slot_index_to_range();
-    if (creation_buttons_pressed(2) || creation_direction_repeated(0x40)) {
+    if (creation_buttons_pressed(BUTTON_B) || creation_direction_repeated(BUTTON_LEFT)) {
         play_sound_effect(0x53704, 0, 0, 0);
         TChCrCharSelect::input_mode = 0;
         return;
     }
-    if (creation_buttons_pressed(4)) {
+    if (creation_buttons_pressed(BUTTON_A)) {
         play_sound_effect(0x52D01, 0, 0, 0);
         apply_delay = 10;
         TChCrCharSelect::input_mode = 2;

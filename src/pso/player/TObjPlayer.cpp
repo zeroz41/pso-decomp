@@ -4040,7 +4040,7 @@ void TObjPlayer::play_photon_blast_feedback() {
 }
 
 s32 TObjPlayer::can_use_action() {
-    if (!pad_binding.is_button_pressed(0x200)) {
+    if (!pad_binding.is_button_pressed(BUTTON_Y)) {
         return 0;
     }
     if (is_controls_locked()) {
@@ -4321,7 +4321,7 @@ s32 TObjPlayer::execute_palette_action(s32 mode, TObjCollidable *target) {
 }
 
 s32 TObjPlayer::handle_palette_button_input() {
-    if (pad_binding.is_button_pressed(4) && is_palette_slot_enabled(1)) {
+    if (pad_binding.is_button_pressed(BUTTON_A) && is_palette_slot_enabled(1)) {
         s32 mode;
         TObjCollidable *target;
         if (has_action_palette_entry()) {
@@ -4335,7 +4335,7 @@ s32 TObjPlayer::handle_palette_button_input() {
             TWindowCtrl::dispatch_to_child(this->get_entity_id(), 1);
             return 1;
         }
-    } else if (pad_binding.is_button_pressed(0x400) && is_palette_slot_enabled(2)) {
+    } else if (pad_binding.is_button_pressed(BUTTON_X) && is_palette_slot_enabled(2)) {
         if (is_palettex_activated(this->get_entity_id()) && this->action_palettes.is_primary_first_bank()) {
             if (TObjPlayer::is_player_valid_target(this->get_entity_id())) {
                 run_palettex_callback(this->get_entity_id());
@@ -4344,7 +4344,7 @@ s32 TObjPlayer::handle_palette_button_input() {
             TWindowCtrl::dispatch_to_child(this->get_entity_id(), 2);
             return 1;
         }
-    } else if (pad_binding.is_button_pressed(2) && is_palette_slot_enabled(3) &&
+    } else if (pad_binding.is_button_pressed(BUTTON_B) && is_palette_slot_enabled(3) &&
                this->execute_palette_action(3, 0) != 0) {
         TWindowCtrl::dispatch_to_child(this->get_entity_id(), 3);
         return 1;

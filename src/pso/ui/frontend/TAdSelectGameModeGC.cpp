@@ -75,8 +75,8 @@ void TAdSelectGameModeGC::run_task() {
                                get_localized_text_entry(TEXT_GROUP_GAME_MODE_SELECT, cursor->selection_index() + 1)));
     }
     TAdSelectGameModeGC::cached_mode_value = cursor->selection_index();
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) ||
-        test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+        test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         TAdMultiChgGameModeGC::open_time_set_scene();
         return;

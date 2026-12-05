@@ -20,6 +20,7 @@
 #include "pso/ui/window/TWindowCtrlMain.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "ArrayCount.h"
+#include "pso/system/ControllerInputState.h"
 #pragma inline_depth(1)
 #pragma auto_inline off
 #pragma dont_inline off
@@ -139,7 +140,7 @@ void TObjResultWin::run_task() {
                 m_window->close();
                 queue_destruction();
             }
-        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+        } else if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
             m_close_requested = 1;
         }
     }

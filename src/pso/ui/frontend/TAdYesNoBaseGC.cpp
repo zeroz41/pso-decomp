@@ -15,6 +15,7 @@
 #include "pso/system/ControllerInput.h"
 
 #include "pso/system/NinjaTypes.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TAdYesNoBaseGC::class_name = "TAdYesNoBaseGC";
 
@@ -66,8 +67,8 @@ void TAdYesNoBaseGC::run_dialog() {
                 this->exit_state = 4;
                 break;
             }
-        } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) ||
-                   test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        } else if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+                   test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             this->state = 2;
             this->exit_state = 4;
         }

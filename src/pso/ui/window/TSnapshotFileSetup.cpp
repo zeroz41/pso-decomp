@@ -130,8 +130,8 @@ void TSnapshotFileSetup::run_task() {
             this->flags = (s32)(this->flags & 0xFFFFFFFD);
             this->state = 4;
         case 4:
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 this->result = 2;
@@ -239,8 +239,8 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case 15:
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = 3;
             }

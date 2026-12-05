@@ -458,7 +458,7 @@ void TPlayerBattleCtrl4P::close_rematch_menu() {
 void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && !player->is_controls_locked() &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], 6)) {
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A)) {
         set_phase_state(5);
     }
 }
@@ -1215,7 +1215,8 @@ s32 TPlayerBattleCtrl4P::close_windows_on_button() {
     for (i = 0; i < ARRAY_COUNT(player_windows); i++) {
         if ((p = get_player_by_client_id(i)) != NULL) {
             if (player_windows[i] != NULL) {
-                if (test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 2)) {
+                if (test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()],
+                                                BUTTON_B)) {
                     player_windows[i]->close();
                     player_windows[i] = 0;
                 } else {

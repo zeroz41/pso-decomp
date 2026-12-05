@@ -22,6 +22,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/ui/charcreate/CharCreateScene.h"
+#include "pso/system/ControllerInputState.h"
 
 extern "C" {
 s32 DVDCheckDisk();
@@ -121,32 +122,32 @@ s32 TMovie::check_skip_input() {
     switch (get_opening_movie_purpose()) {
     case 0:
         context = &controller_physical_port_bank.controllers[0];
-        if (test_pressed_buttons_packed(context, 4))
+        if (test_pressed_buttons_packed(context, BUTTON_A))
             goto end_movie;
-        if (test_pressed_buttons_packed(context, 2))
+        if (test_pressed_buttons_packed(context, BUTTON_B))
             goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x400))
+        if (test_pressed_buttons_packed(context, BUTTON_X))
             goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x200))
+        if (test_pressed_buttons_packed(context, BUTTON_Y))
             goto end_movie;
-        if (test_pressed_buttons_packed(context, 8))
+        if (test_pressed_buttons_packed(context, BUTTON_START))
             goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x10))
+        if (test_pressed_buttons_packed(context, BUTTON_UP))
             goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x20))
+        if (test_pressed_buttons_packed(context, BUTTON_DOWN))
             goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x40))
+        if (test_pressed_buttons_packed(context, BUTTON_LEFT))
             goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x80))
+        if (test_pressed_buttons_packed(context, BUTTON_RIGHT))
             goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x20000))
+        if (test_pressed_buttons_packed(context, BUTTON_L))
             goto end_movie;
-        if (test_pressed_buttons_packed(context, 0x10000))
+        if (test_pressed_buttons_packed(context, BUTTON_R))
             goto end_movie;
         context = &controller_input_state.keyboard;
-        if (test_controller_flag_4c_color(context, 4))
+        if (test_controller_flag_4c_color(context, BUTTON_A))
             goto end_movie;
-        if (test_controller_flag_4c_color(context, 2))
+        if (test_controller_flag_4c_color(context, BUTTON_B))
             goto end_movie;
         if (run_disk_error_check() == 0)
             goto end_movie;
@@ -163,14 +164,14 @@ s32 TMovie::check_skip_input() {
             reset_pressed = 1;
         }
         context = &controller_physical_port_bank.controllers[0];
-        if (test_pressed_buttons_packed(context, 2))
+        if (test_pressed_buttons_packed(context, BUTTON_B))
             goto block_call_func;
-        if (test_pressed_buttons_packed(context, 8))
+        if (test_pressed_buttons_packed(context, BUTTON_START))
             goto block_call_func;
         context = &controller_input_state.keyboard;
-        if (test_controller_flag_4c_color(context, 4))
+        if (test_controller_flag_4c_color(context, BUTTON_A))
             goto block_call_func;
-        if (test_controller_flag_4c_color(context, 2))
+        if (test_controller_flag_4c_color(context, BUTTON_B))
             goto block_call_func;
         if (run_disk_error_check() == 0)
             goto block_call_func;

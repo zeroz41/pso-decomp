@@ -54,8 +54,8 @@ void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list
 s32 has_armor_with_unit_slot(TWindowSubItem *window_sub_item, TItem *item);
 
 #define BACK_PRESSED(idx)                                                                                              \
-    (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||                                       \
-     test_controller_flag_4c_color(&controller_input_state.keyboard, 2))
+    (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||                                \
+     test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))
 const char *TWindowSubItem::class_name = "TWindowSubItem";
 
 // Item list window position (x, y).

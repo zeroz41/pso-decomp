@@ -360,7 +360,7 @@ void THunterGuildSeqOnlineTask::run_task() {
     ControllerInputContext *p;
     if (online_quest_info_window != NULL) {
         p = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(p, 4) || test_pressed_buttons_packed(p, 2)) {
+        if (test_pressed_buttons_packed(p, BUTTON_A) || test_pressed_buttons_packed(p, BUTTON_B)) {
             online_quest_info_window->close();
             online_quest_info_window = NULL;
             TWindowCtrl::unsuppress_slot(local_client_id);

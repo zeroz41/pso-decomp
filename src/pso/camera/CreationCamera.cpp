@@ -82,11 +82,11 @@ void CreationCamera::advance_manual() {
     f32 idle_stick;
     s32 min_pitch;
 
-    if (creation_buttons_held(0x10)) {
+    if (creation_buttons_held(BUTTON_UP)) {
         if ((target.y += 0.6333333f) > 20.0f) {
             target.y = 20.0f;
         }
-    } else if (creation_buttons_held(0x20)) {
+    } else if (creation_buttons_held(BUTTON_DOWN)) {
         if ((target.y -= 0.6333333f) < 1.0f) {
             target.y = 1.0f;
         }
@@ -107,9 +107,9 @@ void CreationCamera::advance_manual() {
         } else if (pitch < min_pitch) {
             pitch = min_pitch;
         }
-    } else if (creation_buttons_held(0x80)) {
+    } else if (creation_buttons_held(BUTTON_RIGHT)) {
         yaw += ANGLE_DEGREES(6);
-    } else if (creation_buttons_held(0x40)) {
+    } else if (creation_buttons_held(BUTTON_LEFT)) {
         yaw -= ANGLE_DEGREES(6);
     }
 
@@ -122,7 +122,8 @@ void CreationCamera::advance_manual() {
     }
 
     get_creation_pad_stick(NULL, &idle_stick);
-    if (idle_stick > 0.0f || creation_buttons_held(0x300F0)) {
+    if (idle_stick > 0.0f ||
+        creation_buttons_held(BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT | BUTTON_R | BUTTON_L)) {
         timer = 0;
         return;
     }
@@ -203,7 +204,7 @@ void CreationCamera::advance_review() {
 }
 
 void CreationCamera::update_idle() {
-    if (creation_buttons_pressed(0x6F0)) {
+    if (creation_buttons_pressed(BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT | BUTTON_Y | BUTTON_X)) {
         timer = 0;
         creation_camera_mode = CREATION_CAMERA_MANUAL;
         return;

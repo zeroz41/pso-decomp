@@ -233,8 +233,8 @@ void TWindowSubMag::run_task() {
         }
         break;
     case 7:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             state = 5;
         } else if (TWindowSubItem::is_usable(player)) {

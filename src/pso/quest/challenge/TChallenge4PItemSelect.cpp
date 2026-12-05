@@ -107,7 +107,8 @@ void TChallenge4PResult::update_input() {
         }
         player = get_player_by_client_id(this->slot_index);
         if (player != NULL) {
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], 4)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()],
+                                            BUTTON_A)) {
                 this->state_1c = 1;
             }
         } else {
@@ -150,7 +151,7 @@ void TChallenge4PResult::update_wait_input() {
     TObjPlayer *player;
     player = get_player_by_client_id(this->slot_index);
     if (player != NULL) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], 4)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], BUTTON_A)) {
             this->state_1c = 3;
         }
     } else {

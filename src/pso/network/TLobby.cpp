@@ -936,7 +936,7 @@ void TLobby::handle_team_select() {
             TLobby::close_and_set_state_12();
             return;
         }
-        if (controller_input_state.sources[0]->pressed & 0x400) {
+        if (controller_input_state.sources[0]->pressed & BUTTON_X) {
             idx = list_window->get_cursor_value();
             protocol_instance->send_info(protocol_instance->m_game_entries[idx].tag);
         }
@@ -1037,7 +1037,7 @@ void TLobby::update_game_list_menu() {
             TLobby::close_all_windows();
             return;
         }
-        if (controller_input_state.sources[0]->pressed & 0x400) {
+        if (controller_input_state.sources[0]->pressed & BUTTON_X) {
             lobby_selected_game_list_index = list_window->get_cursor_value();
             if (lobby_selected_game_list_index < protocol_instance->m_entry_count) {
                 protocol_instance->send_info(protocol_instance->m_game_entries[lobby_selected_game_list_index].tag);
@@ -1081,7 +1081,7 @@ void TLobby::update_ship_select_window() {
             TLobby::close_and_set_state_12();
             return;
         }
-        if (controller_input_state.sources[0]->pressed & 0x400) {
+        if (controller_input_state.sources[0]->pressed & BUTTON_X) {
             idx = list_window->get_cursor_value();
             protocol_instance->send_info(protocol_instance->m_game_entries[idx].tag);
         }
@@ -1100,7 +1100,7 @@ void TLobby::update_block_jump_list() {
             TLobby::close_and_set_state_12();
             return;
         }
-        if (controller_input_state.sources[0]->pressed & 0x400) {
+        if (controller_input_state.sources[0]->pressed & BUTTON_X) {
             idx = list_window->get_cursor_value();
             protocol_instance->send_info(protocol_instance->m_game_entries[idx].tag);
         }
@@ -1108,7 +1108,7 @@ void TLobby::update_block_jump_list() {
 }
 
 void queue_join_entry_exit_on_input(TObject *task) {
-    if ((controller_input_state.sources[0]->pressed & 8) || TLobby::join_lobby_idle_timer++ > 3600) {
+    if ((controller_input_state.sources[0]->pressed & BUTTON_START) || TLobby::join_lobby_idle_timer++ > 3600) {
         TAdSinglePlyChrSelectGC::init();
         set_queued_main_phase(MAIN_PHASE_TITLE);
         request_main_phase(MAIN_PHASE_CHAR_SELECT);
@@ -1118,7 +1118,7 @@ void queue_join_entry_exit_on_input(TObject *task) {
 
 void TLobby::update() {
     if (join_entry_window_obj != 0U) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 8)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START)) {
             if (!((TWindowMessagePage *)join_entry_window_obj)->is_message_window_ready()) {
                 join_entry_window_obj->complete_reveal();
             } else {
@@ -1266,12 +1266,12 @@ void TLobby::update_card_list_window() {
         }
     }
     btn = controller_input_state.sources[0]->pressed;
-    if (btn & 0x400) {
+    if (btn & BUTTON_X) {
         sel = list_window->get_cursor_value();
         GameListEntry e2;
         __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&e2, &protocol_instance->m_quest_entries[sel]);
         protocol_instance->send_info(e2.tag);
-    } else if (btn & 2) {
+    } else if (btn & BUTTON_B) {
         if (card_list_window != 0) {
             card_list_window->close();
             card_list_window = 0;
@@ -1286,7 +1286,7 @@ void TLobby::update_short_list() {
 
     if (download_list_window != NULL) {
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, 4)) {
+        if (test_pressed_buttons_packed(context, BUTTON_A)) {
             if (!((TWindowMessagePage *)download_list_window)->is_message_window_ready()) {
                 download_list_window->complete_reveal();
             } else {
@@ -1294,7 +1294,7 @@ void TLobby::update_short_list() {
                 download_list_window = 0U;
                 TLobby::close_all_windows();
             }
-        } else if (test_pressed_buttons_packed(context, 2)) {
+        } else if (test_pressed_buttons_packed(context, BUTTON_B)) {
             download_list_window->close();
             download_list_window = 0U;
             TLobby::close_all_windows();
@@ -1310,7 +1310,7 @@ void TLobby::handle_short_list_input() {
 
     if (join_entry_window_obj != 0U) {
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, 4)) {
+        if (test_pressed_buttons_packed(context, BUTTON_A)) {
             if (!((TWindowMessagePage *)join_entry_window_obj)->is_message_window_ready()) {
                 join_entry_window_obj->complete_reveal();
             } else {
@@ -1318,7 +1318,7 @@ void TLobby::handle_short_list_input() {
                 join_entry_window_obj = 0U;
                 TLobby::close_all_windows();
             }
-        } else if (test_pressed_buttons_packed(context, 2)) {
+        } else if (test_pressed_buttons_packed(context, BUTTON_B)) {
             join_entry_window_obj->close();
             join_entry_window_obj = 0U;
             TLobby::close_all_windows();
@@ -1331,7 +1331,7 @@ void TLobby::handle_short_list_input() {
 
 void TLobby::update_scroll_close() {
     if (lobby_scroll_text_window != NULL) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 0xE)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A | BUTTON_START)) {
             lobby_scroll_text_window->close();
             lobby_scroll_text_window = NULL;
             TLobby::destroy_lobby_ui();

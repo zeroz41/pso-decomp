@@ -220,7 +220,7 @@ void TObjPlayer::update_lobby_chair_controls() {
     s32 target;
     f32 amount;
     if (!this->is_controls_locked() && this->phase != 0 &&
-        (this->pad_binding.is_button_pressed(2) ||
+        (this->pad_binding.is_button_pressed(BUTTON_B) ||
          (!this->is_action_flag_28() && is_keyboard_control_held() && keyboard_is_key_down(0x24)) ||
          (this->is_action_flag_28() && is_keyboard_control_held() && keyboard_is_key_down(0x18)))) {
         this->run_action_state_phase(1, 5);
@@ -232,7 +232,7 @@ void TObjPlayer::update_lobby_chair_controls() {
         this->chair_seat.tick_delay_6xB0();
         return;
     }
-    if (!this->is_controls_locked() && this->pad_binding.is_button_pressed(4)) {
+    if (!this->is_controls_locked() && this->pad_binding.is_button_pressed(BUTTON_A)) {
         if (this == NULL || !this->obj_isState2_324()) {
             this->chair_seat.start_delay_6xB0();
             a.init();
@@ -296,11 +296,13 @@ s16 TObjPlayer::select_idle_action() {
     }
     if ((get_player_action_provider_selector() == 0) && TFontSmallLobby::is_current_area_lobby()) {
         if ((is_keyboard_control_held() && keyboard_is_key_down(0x24)) ||
-            (!is_controls_locked() && pad_binding.is_button_held(0x400) && pad_binding.is_button_pressed(4))) {
+            (!is_controls_locked() && pad_binding.is_button_held(BUTTON_X) &&
+             pad_binding.is_button_pressed(BUTTON_A))) {
             return action_provider->get_chair_sit_action();
         }
         if ((is_keyboard_control_held() && keyboard_is_key_down(0x18)) ||
-            (!is_controls_locked() && pad_binding.is_button_held(0x400) && pad_binding.is_button_pressed(2))) {
+            (!is_controls_locked() && pad_binding.is_button_held(BUTTON_X) &&
+             pad_binding.is_button_pressed(BUTTON_B))) {
             return action_provider->get_alt_chair_sit_action();
         }
         if (is_keyboard_control_held()) {
@@ -1635,7 +1637,7 @@ void TObjPlayer::check_reopen_return_city_window() {
                              !return_city_window->check_value_equals(TWindowReturnCity::class_name))) {
         this->return_city_window = NULL;
     }
-    if ((((pad_binding.is_button_pressed(4) && !TObjPlayer::is_camera_mode_active()) && !is_technique_ready()) &&
+    if ((((pad_binding.is_button_pressed(BUTTON_A) && !TObjPlayer::is_camera_mode_active()) && !is_technique_ready()) &&
          (!TObjPlayer::is_in_quest() || (TObjPlayer::is_in_quest() && (get_main_phase() == MAIN_PHASE_ONLINE)))) &&
         !is_controls_locked()) {
         this->create_return_city_window();
@@ -3551,14 +3553,14 @@ void TObjPlayer::send_attack_target_packet() {
 
 s32 TObjPlayer::select_attack_palette_slot() {
     s32 r = -1;
-    if (get_action_palette_mode(this, 1) == 2 && pad_binding.is_button_pressed(4)) {
+    if (get_action_palette_mode(this, 1) == 2 && pad_binding.is_button_pressed(BUTTON_A)) {
         r = 1;
     }
-    if (get_action_palette_mode(this, 2) == 2 && pad_binding.is_button_pressed(0x400) &&
+    if (get_action_palette_mode(this, 2) == 2 && pad_binding.is_button_pressed(BUTTON_X) &&
         !is_palettex_activated(this->get_entity_id())) {
         r = 2;
     }
-    if (get_action_palette_mode(this, 3) == 2 && pad_binding.is_button_pressed(2)) {
+    if (get_action_palette_mode(this, 3) == 2 && pad_binding.is_button_pressed(BUTTON_B)) {
         r = 3;
     }
     return this->check_mode_action((u16)this->get_action_palette_entry(r)) ? r : -1;

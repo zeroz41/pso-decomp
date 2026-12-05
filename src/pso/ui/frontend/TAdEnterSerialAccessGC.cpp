@@ -192,8 +192,8 @@ void TAdEnterSerialAccessGC::update_access_key_input() {
 
 void TAdEnterSerialAccessGC::update_text_input(s32 field) {
     char *text = keyboard_control->realloc_buffer();
-    if ((serial_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) ||
-        (serial_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
+    if ((serial_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
+        (serial_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
         switch (input_state) {
         case 3:
             break;

@@ -538,14 +538,14 @@ void TWindowKeyBoardSoft::handle_page_cycle_input(s32 port) {
     s32 last_page;
     ControllerInputContext *controller;
     controller = &controller_input_state.controllers[port];
-    if (test_pressed_buttons_packed(controller, 0x30000)) {
+    if (test_pressed_buttons_packed(controller, BUTTON_R | BUTTON_L)) {
         play_sound_effect(0x54100, 0, 0, 0);
         calc_cursor_step(&first_page, &last_page);
-        if (test_pressed_buttons_packed(controller, 0x10000)) {
+        if (test_pressed_buttons_packed(controller, BUTTON_R)) {
             this->page_slide = 10.0f;
             layout_page = layout_page + 1;
         }
-        if (test_pressed_buttons_packed(controller, 0x20000)) {
+        if (test_pressed_buttons_packed(controller, BUTTON_L)) {
             this->page_slide = -10.0f;
             layout_page = layout_page - 1;
         }
@@ -598,36 +598,36 @@ void TWindowKeyBoardSoft::handle_cursor_move(s32 port) {
     ControllerInputContext *input;
     if (state_flags & 2) {
         input = &controller_input_state.controllers[port];
-        if (!test_buttons_press_or_repeat(input, 0xF0, 6, 2)) {
+        if (!test_buttons_press_or_repeat(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 2)) {
             return;
         }
-        if (test_buttons_press_or_repeat(input, 0x10, 6, 2)) {
+        if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 2)) {
             dy = -1;
         }
-        if (test_buttons_press_or_repeat(input, 0x20, 6, 2)) {
+        if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 2)) {
             dy++;
         }
-        if (test_buttons_press_or_repeat(input, 0x40, 6, 2)) {
+        if (test_buttons_press_or_repeat(input, BUTTON_LEFT, 6, 2)) {
             dx = -1;
         }
-        if (test_buttons_press_or_repeat(input, 0x80, 6, 2)) {
+        if (test_buttons_press_or_repeat(input, BUTTON_RIGHT, 6, 2)) {
             dx++;
         }
     } else {
         input = &controller_input_state.controllers[port];
-        if (!test_buttons_press_or_repeat_color(input, 0xF0, 6, 2)) {
+        if (!test_buttons_press_or_repeat_color(input, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 2)) {
             return;
         }
-        if (test_buttons_press_or_repeat_color(input, 0x10, 6, 2)) {
+        if (test_buttons_press_or_repeat_color(input, BUTTON_UP, 6, 2)) {
             dy = -1;
         }
-        if (test_buttons_press_or_repeat_color(input, 0x20, 6, 2)) {
+        if (test_buttons_press_or_repeat_color(input, BUTTON_DOWN, 6, 2)) {
             dy++;
         }
-        if (test_buttons_press_or_repeat_color(input, 0x40, 6, 2)) {
+        if (test_buttons_press_or_repeat_color(input, BUTTON_LEFT, 6, 2)) {
             dx = -1;
         }
-        if (test_buttons_press_or_repeat_color(input, 0x80, 6, 2)) {
+        if (test_buttons_press_or_repeat_color(input, BUTTON_RIGHT, 6, 2)) {
             dx++;
         }
     }
@@ -683,7 +683,7 @@ void TWindowKeyBoardSoft::handle_key_press(s32 port) {
     };
     u16 code;
 
-    if (!test_pressed_buttons_packed(&controller_input_state.controllers[port], 4)) {
+    if (!test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_A)) {
         return;
     }
     if (m_control == NULL) {
@@ -733,7 +733,7 @@ void TWindowKeyBoardSoft::handle_key_press(s32 port) {
 
 void TWindowKeyBoardSoft::update_keyboard_child_input_from_controller(s32 port) {
     TWindowKeyBoardBase *control;
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 0x400)) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_X)) {
         control = m_control;
         if (control != NULL) {
             control->update_input_state2();
@@ -745,7 +745,7 @@ void TWindowKeyBoardSoft::update_keyboard_child_input_from_controller(s32 port) 
 }
 
 void TWindowKeyBoardSoft::handle_backspace_button(s32 port) {
-    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) && (m_control != NULL)) {
+    if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) && (m_control != NULL)) {
         this->state_flags = (s32)(this->state_flags & 0xFFFFFFEF);
         play_sound_effect(0x52F16, 0, 0, 0);
         m_control->handle_backspace();

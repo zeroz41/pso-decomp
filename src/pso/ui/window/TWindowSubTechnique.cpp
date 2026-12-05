@@ -293,8 +293,8 @@ void TWindowSubTechnique::run_task() {
     case 5:
         player->update_cursor((s16)technique_menu->get_selected_value());
         if (TWindowSubTechnique::is_technique_available((s16)technique_menu->get_selected_value(), playerIndex) == 0 ||
-            test_pressed_buttons_packed(&controller_input_state.controllers[port], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+            test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             rebuildTechniqueList(technique_menu, (s32)(category_menu->get_selected_value()));
             state = 1;

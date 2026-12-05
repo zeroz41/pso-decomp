@@ -32,6 +32,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/NpcPartnerControl.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/ControllerInputState.h"
 
 extern NJS_ARGB debug_color_green_half_alpha;
 extern NJS_ARGB debug_color_purple_half_alpha;
@@ -190,7 +191,7 @@ int TObjQuestColA::is_triggered() {
         }
         if (trigger == 0) {
             player->disable_primary_action_input();
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
                 return 1;
             }
         }
@@ -265,7 +266,7 @@ int TObjQuestColALock::is_triggered() {
         }
         if (trigger == 0) {
             player->disable_primary_action_input();
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
                 return 1;
             }
         }
@@ -565,7 +566,7 @@ int TObjQuestColALock2::is_triggered() {
         }
         if (trigger == 0) {
             player->disable_primary_action_input();
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
                 return 1;
             }
         }

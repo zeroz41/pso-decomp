@@ -16,9 +16,9 @@ void TCameraDebugOrbit::run_task() {
     s16 stick_x = pad->stick_x;
     s16 stick_y = pad->stick_y;
     f32 radius;
-    if (buttons & 0x20000) {
+    if (buttons & BUTTON_L) {
         distance += 2.2f;
-    } else if (buttons & 0x10000) {
+    } else if (buttons & BUTTON_R) {
         distance -= 2.2f;
     }
     if (distance < 10.0f) {

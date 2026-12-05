@@ -80,12 +80,12 @@ void TWindowSoundBalance::run_task() {
         handle_lr_input();
         handle_gain_input();
         input = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(input, 4) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(input, BUTTON_A) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
             play_open_sound();
         }
-        if (test_pressed_buttons_packed(input, 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(input, BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -111,15 +111,15 @@ void TWindowSoundBalance::render() {
 void TWindowSoundBalance::handle_lr_input() {
     ControllerInputContext *input;
     input = &controller_input_state.controllers[0];
-    if (test_buttons_press_or_repeat_color(input, 0x30, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x30, 6, 1)) {
+    if (test_buttons_press_or_repeat_color(input, BUTTON_UP | BUTTON_DOWN, 6, 1) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP | BUTTON_DOWN, 6, 1)) {
         play_sound_effect(0x54100, NULL, 0, 0);
-        if (test_buttons_press_or_repeat_color(input, 0x10, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+        if (test_buttons_press_or_repeat_color(input, BUTTON_UP, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->selection = (this->selection - 1);
         }
-        if (test_buttons_press_or_repeat_color(input, 0x20, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+        if (test_buttons_press_or_repeat_color(input, BUTTON_DOWN, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->selection = (this->selection + 1);
         }
         if ((s8)this->selection < 0) {
@@ -136,8 +136,8 @@ void TWindowSoundBalance::handle_gain_input() {
     s16 gain;
     s16 range;
     s16 step;
-    if (test_previous_buttons_color(input, 0xC0) ||
-        test_previous_buttons_color(&controller_input_state.keyboard, 0xC0)) {
+    if (test_previous_buttons_color(input, BUTTON_LEFT | BUTTON_RIGHT) ||
+        test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_LEFT | BUTTON_RIGHT)) {
         if (selection != 0) {
             gain = sound_effect_gain;
             range = 100;
@@ -146,12 +146,12 @@ void TWindowSoundBalance::handle_gain_input() {
             range = 250;
         }
         step = 0.025f * range;
-        if (test_previous_buttons_color(input, 0x80) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, 0x80)) {
+        if (test_previous_buttons_color(input, BUTTON_RIGHT) ||
+            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_RIGHT)) {
             gain += step;
         }
-        if (test_previous_buttons_color(input, 0x40) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, 0x40)) {
+        if (test_previous_buttons_color(input, BUTTON_LEFT) ||
+            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_LEFT)) {
             gain -= step;
         }
         if (gain > 0)

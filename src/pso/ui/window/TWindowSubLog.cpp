@@ -12,6 +12,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TWindowSubLog::class_name = "TWindowSubLog";
 
@@ -80,17 +81,17 @@ void TWindowSubLog::run_task() {
     }
     log_window->set_target_height(408.0f);
     context = &controller_input_state.controllers[0];
-    if (test_previous_buttons_packed(context, 0x10) ||
-        test_previous_buttons_color(&controller_input_state.keyboard, 0x10)) {
+    if (test_previous_buttons_packed(context, BUTTON_UP) ||
+        test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_UP)) {
         log_window->add_pending_scroll(-6.0f);
     }
-    if (test_previous_buttons_packed(context, 0x20) ||
-        test_previous_buttons_color(&controller_input_state.keyboard, 0x20)) {
+    if (test_previous_buttons_packed(context, BUTTON_DOWN) ||
+        test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_DOWN)) {
         log_window->advance_scroll(6.0f);
     }
     if ((log_window->target_size[1] == log_window->frame_size[1]) &&
-        (test_pressed_buttons_packed(context, 2) ||
-         test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
+        (test_pressed_buttons_packed(context, BUTTON_B) ||
+         test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
         play_sound_effect(0x52F16, 0, 0, 0);
         parent_menu->on_submenu_closed();
         parent_menu->clear_log_active();

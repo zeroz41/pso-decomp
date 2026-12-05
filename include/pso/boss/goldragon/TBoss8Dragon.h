@@ -73,7 +73,7 @@ public:
     s32 advance_air_turn();
     s32 choose_burrow_ring_destination(f32 *out);
     s32 select_air_fire_target(Vec *out); // as TBoss1Dragon::select_air_fire_target
-    s32 check_attack_ready(); // as TBoss1Dragon::check_attack_ready: controlled 150 frames and button 0x400 pressed
+    s32 check_attack_ready(); // as TBoss1Dragon::check_attack_ready: controlled 150 frames and BUTTON_X pressed
     // As TBoss1Dragon::apply_trail_attack, which the fall, flight and burrow runs call right after moving; empty here.
     void apply_trail_attack();
     s32 check_phase_advance(); // as TBoss1Dragon::check_phase_advance; the Gol Dragon's always returns 0

@@ -1711,7 +1711,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
             wait_ready_loop();
             TAdSinglePlyChrSelectGC::render_frame();
             if (static_cast<s8>(poll_reset_request()) != 0 ||
-                test_pressed_buttons_packed(&controller_input_state.controllers[0], 8)) {
+                test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START)) {
                 if (check != NULL) {
                     delete check;
                 }
@@ -1797,7 +1797,8 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
             wait_ready_loop();
             TAdSinglePlyChrSelectGC::render_frame();
             if (static_cast<s8>(poll_reset_request()) != 0 ||
-                test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x60E)) {
+                test_pressed_buttons_packed(&controller_input_state.controllers[0],
+                                            BUTTON_B | BUTTON_A | BUTTON_START | BUTTON_Y | BUTTON_X)) {
                 break;
             }
             render_tick();

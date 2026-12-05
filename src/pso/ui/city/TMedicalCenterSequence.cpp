@@ -268,7 +268,8 @@ void TMedicalCenterMes::run_task() {
     }
     case 1:
         if (is_ready() != 0 && player != NULL) {
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()], 4)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()],
+                                            BUTTON_A)) {
                 state = 2;
             }
         }

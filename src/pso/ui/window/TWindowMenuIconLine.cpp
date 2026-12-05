@@ -172,32 +172,32 @@ void TWindowMenuIconLine::run_task() {
     if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
         if (this->state_flags & 0x10) {
             input = &controller_input_state.controllers[controller_index];
-            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
                 this->move_cursor();
             }
-            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
                 this->move_cursor_next();
             }
         } else {
             pad = &controller_input_state.controllers[controller_index];
-            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(pad, BUTTON_UP, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
                 this->move_cursor();
             }
-            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(pad, BUTTON_DOWN, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
                 this->move_cursor_next();
             }
         }
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, 4) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, BUTTON_A) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
             this->handle_open();
         }
-        if (test_pressed_buttons_packed(context, 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             this->set_flag4();
         }
     }

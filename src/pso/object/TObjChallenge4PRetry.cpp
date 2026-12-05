@@ -43,6 +43,7 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/audio/SoundPlayback.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ControllerInputState.h"
 
 void update_floor_state_deferred() {
     refresh_render_state();
@@ -293,7 +294,7 @@ void TObjChallenge4PRetry::update_challenge_4p_retry() {
     play_all_players_effect();
     player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && !player->is_controls_locked() &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
         send_giveup_to_all_players();
         close_giveup_window();
         this->state = 2;

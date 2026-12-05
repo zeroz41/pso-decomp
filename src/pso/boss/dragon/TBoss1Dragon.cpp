@@ -373,7 +373,7 @@ s32 TWindowKeyBoardHard::test_card_flag_2(s32 client_id) {
 }
 
 s32 get_control_button_mask(s32 client_id) {
-    return TWindowKeyBoardHard::test_card_flag_2(client_id) ? 0x20000 : 0x10000;
+    return TWindowKeyBoardHard::test_card_flag_2(client_id) ? BUTTON_L : BUTTON_R;
 }
 
 f32 floor_to_float(f32 value) {
@@ -2109,7 +2109,7 @@ s32 TBoss1Dragon::check_attack_ready() {
 
     ready = 0;
     if (((s32)this->controlTimer >= 150) &&
-        (this->filter_input_flags(this->controller_input->pressed_buttons, 0x400) != 0)) {
+        (this->filter_input_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0)) {
         ready = 1;
     }
     return ready;
@@ -2119,7 +2119,7 @@ s32 TBoss1Dragon::check_can_attack() {
     u8 can_attack;
 
     can_attack = 0;
-    if ((this->filter_input_flags(this->controller_input->pressed_buttons, 0x400) != 0) &&
+    if ((this->filter_input_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0) &&
         this->is_secondary_sequence()) {
         can_attack = 1;
     }
@@ -3202,7 +3202,7 @@ void TBoss1Dragon::update_head_down_attack_state(u32 reason) {
         return;
     case 11:
         if (((s32)this->stateStep >= 150) &&
-            (this->filter_input_flags(this->controller_input->pressed_buttons, 2) != 0)) {
+            (this->filter_input_flags(this->controller_input->pressed_buttons, BUTTON_B) != 0)) {
             this->stateStep = 450;
         }
         if (((s32)this->impactAge == 2) && this->test_motion_held()) {

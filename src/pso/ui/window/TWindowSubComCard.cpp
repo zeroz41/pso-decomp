@@ -308,8 +308,8 @@ void TWindowSubComCard::run_task() {
         }
         this->state = 8U;
     case 8:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
             this->state = 3U;
             return;
         }
@@ -368,7 +368,7 @@ void TWindowSubComCard::run_task() {
     case 12:
         TWindowSubComCard::update_display_value(this->card_list, this->com_card_window, &this->selected_card);
         this->set_card_index((int)(this->card_list->get_selected_value()));
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x400)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_X)) {
             if (this->message_window->is_open_and_unblocked()) {
                 this->message_window->request_close();
             } else {
@@ -435,8 +435,8 @@ void TWindowSubComCard::run_task() {
         this->set_card_index((int)(this->card_list->get_selected_value()));
         this->state = 18U;
     case 18:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
             this->state = 11U;
             return;
         }
@@ -670,8 +670,8 @@ void TWindowSubComCard::run_task() {
         }
     case 40:
     case 52:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = 1U;
         }
@@ -738,8 +738,8 @@ void TWindowSubComCard::run_task() {
         send_choice_search(choice_selections.entries);
         this->state = 46U;
     case 46:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = 41U;
         }

@@ -145,7 +145,7 @@ void TSaveChCr::close_and_advance(s32 message) {
 }
 
 s32 TSaveChCr::is_confirm_pressed() {
-    return creation_buttons_pressed(4) ? 1 : 0;
+    return creation_buttons_pressed(BUTTON_A) ? 1 : 0;
 }
 
 s32 TSaveChCr::poll_memcard_status() {

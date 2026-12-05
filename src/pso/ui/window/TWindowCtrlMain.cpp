@@ -48,6 +48,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/ControllerInputState.h"
 const char *TWindowCtrlMain::class_name = "TWindowCtrlMain";
 const char *TWindowCtrlScreen::class_name = "TWindowCtrlScreen";
 const char *TWindowCtrlSub::class_name = "TWindowCtrlSub";
@@ -248,7 +249,8 @@ void TWindowCtrlPlayer::update_main_menu_request() {
     {
         s32 idx = is_player_input_active(client_id);
         key = get_function_key_menu(this);
-        if (!test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x108) && key == 0x1F) {
+        if (!test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_START | BUTTON_Z) &&
+            key == 0x1F) {
             return;
         }
     }
@@ -317,7 +319,7 @@ void TWindowCtrlPlayer::update_short_list_request() {
             } else if (short_list == NULL && !is_keyboard_held()) {
                 if (test_previous_buttons_packed(btn = &controller_input_state.controllers[idx],
                                                  get_control_button_mask(client_id)) &&
-                    test_pressed_buttons_packed(btn, 0x200)) {
+                    test_pressed_buttons_packed(btn, BUTTON_Y)) {
                     short_list = new TWindowShortListCtrl(this, client_id);
                 }
             }

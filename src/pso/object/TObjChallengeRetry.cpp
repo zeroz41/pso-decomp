@@ -127,7 +127,7 @@ void TObjChallengeRetry::handle_challenge_retry_confirm() {
     play_default_effect();
     player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && !player->is_controls_locked() &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
         send_45_and_close_windows();
         show_ctrl_and_play_effect();
         this->state = 2;
@@ -155,7 +155,7 @@ void TObjChallengeRetry::update_challenge_retry() {
             return;
         }
     }
-    if ((close_requested != 0) || test_pressed_buttons_packed(&controller_input_state.controllers[0], 2)) {
+    if ((close_requested != 0) || test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B)) {
         close_window_2c();
         send_45_and_close_windows();
         play_default_effect();

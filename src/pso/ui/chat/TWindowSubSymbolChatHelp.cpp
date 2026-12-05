@@ -12,6 +12,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "fused.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TWindowSubSymbolChatHelp::class_name = "TWindowSubSymbolChatHelp";
 const HelpIconUv symbol_chat_help_icon_uv_table[6] = {
@@ -56,7 +57,7 @@ void TWindowSubSymbolChatHelp::render() {
 }
 
 void TWindowSubSymbolChatHelp::handle_page_input() {
-    if ((feature_flags & 2) && test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x200)) {
+    if ((feature_flags & 2) && test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_Y)) {
         ++*color_selection;
         s8 *selection = color_selection;
         if (*selection >= 8) {
@@ -72,7 +73,7 @@ void TWindowSubSymbolChatHelp::handle_toggle_input() {
 
     if (this->feature_flags & 4) {
         context = &controller_input_state.controllers[0];
-        if (test_pressed_buttons_packed(context, 0x10000)) {
+        if (test_pressed_buttons_packed(context, BUTTON_R)) {
             first_flag = flip_u;
             if ((s32)*first_flag != 0) {
                 *first_flag = 0;
@@ -80,7 +81,7 @@ void TWindowSubSymbolChatHelp::handle_toggle_input() {
                 *first_flag = 1;
             }
         }
-        if (test_pressed_buttons_packed(context, 0x20000)) {
+        if (test_pressed_buttons_packed(context, BUTTON_L)) {
             second_flag = flip_v;
             if ((s32)*second_flag != 0) {
                 *second_flag = 0;

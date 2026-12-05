@@ -1670,7 +1670,8 @@ s32 TBoss8Dragon::check_attack_ready() {
     u8 ready;
 
     ready = 0;
-    if (((s32)this->controlTimer >= 150) && (this->mask_flags(this->controller_input->pressed_buttons, 0x400) != 0)) {
+    if (((s32)this->controlTimer >= 150) &&
+        (this->mask_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0)) {
         ready = 1;
     }
     return (u8)ready;
@@ -1680,7 +1681,7 @@ s32 TBoss8Dragon::check_can_attack() {
     u8 ready;
 
     ready = 0;
-    if ((this->mask_flags(this->controller_input->pressed_buttons, 0x400) != 0) && is_secondary_sequence()) {
+    if ((this->mask_flags(this->controller_input->pressed_buttons, BUTTON_X) != 0) && is_secondary_sequence()) {
         ready = 1;
     }
     return ready;

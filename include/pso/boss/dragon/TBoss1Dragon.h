@@ -336,7 +336,7 @@ struct DragonModelState {
     f32 params[4];
 };
 
-// The pad button its owner's card flag 2 picks: 0x20000 when set, else 0x10000.
+// The pad button its owner's card flag 2 picks: BUTTON_L when set, else BUTTON_R.
 s32 get_control_button_mask(s32 client_id);
 
 #endif

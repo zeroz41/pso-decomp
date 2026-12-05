@@ -717,7 +717,7 @@ s32 take_snapshot(void) {
         return 0;
     }
     pad = get_pad_slot(0x12);
-    if (test_previous_buttons_packed(&controller_physical_port_bank.controllers[3], 0x20000)) {
+    if (test_previous_buttons_packed(&controller_physical_port_bank.controllers[3], BUTTON_L)) {
         if (boss2_tunnel_state_flag == 0) {
             move_snapshot_frame();
             draw_snapshot_capture_overlay();
@@ -726,7 +726,7 @@ s32 take_snapshot(void) {
         return 0;
     }
     if (boss2_tunnel_state_flag == 0) {
-        if (pad->held & 4) {
+        if (pad->held & BUTTON_A) {
             if (memcard_check_snapshot(0, &err) == 0) {
                 TObjBoss2Tunnel::show_message_and_wait(err);
                 return 0;
@@ -736,7 +736,7 @@ s32 take_snapshot(void) {
             } else {
                 boss2_tunnel_state_flag = 0;
             }
-        } else if (pad->held & 0x400) {
+        } else if (pad->held & BUTTON_X) {
             if (memcard_check_snapshot(0, &err2) == 0) {
                 TObjBoss2Tunnel::show_message_and_wait(err2);
                 return 0;
@@ -1215,11 +1215,11 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
         win->render();
         end_effect_render();
         if (frames >= 6.0) {
-            if (test_pressed_buttons_packed(pad, 2) || frames >= 120) {
+            if (test_pressed_buttons_packed(pad, BUTTON_B) || frames >= 120) {
                 result = 0;
                 break;
             }
-            if (test_pressed_buttons_packed(pad, 4)) {
+            if (test_pressed_buttons_packed(pad, BUTTON_A)) {
                 result = 1;
                 break;
             }

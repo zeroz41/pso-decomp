@@ -279,11 +279,11 @@ s32 TObjWarpBase::is_warp_enabled() {
 }
 
 s32 TObjWarpBase::is_choice_confirmed() {
-    return test_pressed_buttons_packed(&controller_input_state.controllers[0], 4);
+    return test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A);
 }
 
 s32 TObjWarpBase::is_choice_confirmed_by(s32 client_id) {
-    return test_pressed_buttons_packed(&controller_input_state.controllers[client_id], 4);
+    return test_pressed_buttons_packed(&controller_input_state.controllers[client_id], BUTTON_A);
 }
 
 const char *TObjMapWarp::class_name = "TObjMapWarp";

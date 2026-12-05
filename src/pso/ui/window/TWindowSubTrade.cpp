@@ -121,8 +121,8 @@ void TWindowSubTrade::run_task() {
         send_6xA6_modify_trade_proposal((this->selected_player));
         this->state = 6U;
     case 6:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             cancel_trade();
             this->state = 1U;

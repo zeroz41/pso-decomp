@@ -586,10 +586,10 @@ void TAdChrSelBSlotGC::check_cancel_and_close() {
     TWindowBase *window;
     s32 port;
     port = TAdMultiPlyChrSelectGC::get_state()->get_state_result();
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 4) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 2) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x400) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], 0x200)) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_A) ||
+        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_B) ||
+        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_X) ||
+        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[port], BUTTON_Y)) {
         state = 1;
         return;
     }
@@ -613,8 +613,8 @@ void TAdChrSelBSlotGC::wait_format_failed_dismiss() {
         format_confirm = NULL;
     }
     context = &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_state()->get_state_result()];
-    if (test_pressed_buttons_packed(context, 4) || test_pressed_buttons_packed(context, 2) ||
-        test_pressed_buttons_packed(context, 0x400) || test_pressed_buttons_packed(context, 0x200)) {
+    if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B) ||
+        test_pressed_buttons_packed(context, BUTTON_X) || test_pressed_buttons_packed(context, BUTTON_Y)) {
         state = 1;
         return;
     }

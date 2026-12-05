@@ -74,7 +74,7 @@ void TKeyBoardControl::run_task() {
     s32 port;
     port = is_player_input_active(client_index);
     if (flags & 1) {
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], 0x200)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[port], BUTTON_Y)) {
             flags = (u16)(flags & 0xFFFE);
             m_hard->reset_status_text();
             if (m_soft != NULL) {

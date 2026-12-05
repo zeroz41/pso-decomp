@@ -742,7 +742,7 @@ void TBoss7DeRolLeC::run_task() {
             this->run_mode = 1;
         }
     }
-    if ((this->debug_pad_active != 0) && (debug_pad->pressed_buttons & 0x10000)) {
+    if ((this->debug_pad_active != 0) && (debug_pad->pressed_buttons & BUTTON_R)) {
         switch (this->run_mode) {
         case 1:
             this->run_mode = 0;
@@ -2495,13 +2495,13 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         break;
     case 2: {
         u32 f = debug_pad->pressed_buttons;
-        if (f & 0x400) {
+        if (f & BUTTON_X) {
             if (position_slot == 0) {
                 set_state_and_send(19);
             } else {
                 set_state_and_send(20);
             }
-        } else if (f & 4) {
+        } else if (f & BUTTON_A) {
             if (position_slot == 0) {
                 set_state_and_send(21);
             } else {

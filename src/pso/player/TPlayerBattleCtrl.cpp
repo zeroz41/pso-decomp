@@ -442,7 +442,7 @@ void TPlayerBattleCtrl::update_duel_result() {
         state_20 = 5;
         break;
     case 5:
-        if (controller_input_state.controllers[0].pressed_buttons & 2) {
+        if (controller_input_state.controllers[0].pressed_buttons & BUTTON_B) {
             TLobby::handle_battle_result((u16)local_client_id, 1);
             window_54->close();
             window_54 = NULL;
@@ -521,7 +521,8 @@ void TPlayerBattleCtrl::update_duel_result() {
             send_battle_mode_params(5, 1, 0);
         } else {
             p = get_player_by_client_id(local_client_id);
-            if (p != NULL && !p->is_controls_locked() && (controller_input_state.controllers[0].pressed_buttons & 6)) {
+            if (p != NULL && !p->is_controls_locked() &&
+                (controller_input_state.controllers[0].pressed_buttons & (BUTTON_B | BUTTON_A))) {
                 state_20 = 6;
             }
         }
@@ -552,7 +553,7 @@ void TPlayerBattleCtrl::update_duel_result() {
     if (state_20 == 6 || state_20 == 8) {
         p = get_local_player();
         if (p != NULL && !p->is_controls_locked() && !TWindowCtrl::has_player_active_menu(local_client_id) &&
-            (controller_input_state.controllers[0].pressed_buttons & 0x400)) {
+            (controller_input_state.controllers[0].pressed_buttons & BUTTON_X)) {
             if (window_4c != NULL) {
                 window_4c->close();
                 window_4c = NULL;
@@ -744,7 +745,7 @@ void TPlayerBattleCtrl::show_lobby_transport_notice() {
         break;
     }
     case 1:
-        if (controller_input_state.sources[0]->pressed & 8) {
+        if (controller_input_state.sources[0]->pressed & BUTTON_START) {
             state_24 = 4;
         }
         break;
