@@ -37,7 +37,7 @@ u16 LockOnTargetRecord::get_entity_id() {
 }
 
 void G_UseStarAtomizer_6x66::init_header() {
-    header.subcommand = 0x66;
+    header.subcommand = SUBCMD_6x66_USE_STAR_ATOMIZER;
     header.size = 3;
 }
 

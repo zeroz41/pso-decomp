@@ -226,7 +226,7 @@ void G_UpdateEntityStat_6x9A::init() {
     entity_index = NO_ENTITY_ID;
     what = 0;
     amount = 0;
-    header.subcommand = 0x9A;
+    header.subcommand = SUBCMD_6x9A_UPDATE_ENTITY_STAT;
     header.size = sizeof(G_UpdateEntityStat_6x9A) / 4;
 }
 

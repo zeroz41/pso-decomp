@@ -34,7 +34,7 @@ G_UpdateAttackableColState_6x91 *init_6x91_subcommand(G_UpdateAttackableColState
     init_collision_subcommand_header(msg);
     msg->is_destroyed = 0;
     msg->remaining_hits = 0;
-    msg->header.subcommand = 0x91;
+    msg->header.subcommand = SUBCMD_6x91_UPDATE_ATTACKABLE_COL_STATE;
     msg->header.size = 5;
     return msg;
 }

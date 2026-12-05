@@ -134,7 +134,7 @@ static u8 *node_27_color;
 static u8 *node_3f_color;
 
 void VoloptPartsMessage::init() {
-    header.subcommand = 0x18;
+    header.subcommand = SUBCMD_6x18_VOL_OPT2_BOSS_ACTIONS;
     header.size = 3;
 }
 
@@ -152,7 +152,7 @@ void VoloptPartsMessage::swap() {
 }
 
 void VoloptPhase2Message::init() {
-    header.subcommand = 0x85;
+    header.subcommand = SUBCMD_6x85_VOL_OPT_PHASE2_BOSS_ACTIONS;
     header.size = 5;
 }
 

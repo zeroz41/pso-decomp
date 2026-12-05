@@ -250,7 +250,7 @@ BOOL TBoss3Volopt::is_v2_mode() {
 }
 
 void TBoss3VoloptAttackPacket::init() {
-    header.subcommand = 0x84;
+    header.subcommand = SUBCMD_6x84_VOL_OPT_BOSS_ACTIONS;
     header.size = 4;
 }
 
@@ -260,7 +260,7 @@ void TBoss3VoloptAttackPacket::send() {
 }
 
 void TBoss3VoloptTargetsPacket::init() {
-    header.subcommand = 0x16;
+    header.subcommand = SUBCMD_6x16_VOL_OPT_BOSS_ACTIONS;
     header.size = 3;
 }
 
@@ -270,7 +270,7 @@ void TBoss3VoloptTargetsPacket::send() {
 }
 
 void TBoss3VoloptActionPacket::init() {
-    header.subcommand = 0x15;
+    header.subcommand = SUBCMD_6x15_VOL_OPT_BOSS_ACTIONS;
     header.size = 3;
 }
 
@@ -293,7 +293,7 @@ void TBoss3VoloptTargetsPacket::swap() {
 }
 
 void TBoss3VoloptPositionPacket::init() {
-    header.subcommand = 0x17;
+    header.subcommand = SUBCMD_6x17_SET_ENTITY_POSITION_AND_ANGLE;
     header.size = 5;
 }
 

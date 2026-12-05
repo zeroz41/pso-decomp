@@ -158,7 +158,7 @@ int TBoss7Joint::is_part_active() {
 }
 
 void G_BarbaRayBossActions_6xAA::init() {
-    header.subcommand = 0xAA;
+    header.subcommand = SUBCMD_6xAA_BARBA_RAY_BOSS_ACTIONS;
     header.size = sizeof(*this) / 4;
 }
 
@@ -168,7 +168,7 @@ void G_BarbaRayBossActions_6xAA::send() {
 }
 
 void G_BarbaRayBossActions_6xA9::init() {
-    header.subcommand = 0xA9;
+    header.subcommand = SUBCMD_6xA9_BARBA_RAY_BOSS_ACTIONS;
     header.size = sizeof(*this) / 4;
 }
 

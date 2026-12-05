@@ -111,7 +111,7 @@ void G_SetBattleModeData_6x7D::send_to_leader() {
 }
 
 void build_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *cmd) {
-    cmd->header.subcommand = 0x7D;
+    cmd->header.subcommand = SUBCMD_6x7D_SET_BATTLE_MODE_DATA;
     cmd->header.size = sizeof(G_SetBattleModeData_6x7D) / 4;
 }
 

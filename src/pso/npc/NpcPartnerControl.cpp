@@ -38,7 +38,7 @@ PartnerDialogueSet partner_dialogue_table[4];
 int partner_chatter_flags;
 
 void G_NPCControl_6x69::init() {
-    header.subcommand = 0x69;
+    header.subcommand = SUBCMD_6x69_NPC_CONTROL;
     header.size = 3;
 }
 

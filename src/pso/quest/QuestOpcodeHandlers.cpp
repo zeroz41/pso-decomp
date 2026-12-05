@@ -1172,7 +1172,7 @@ int TLobby::is_warning_aram_load_done() {
 }
 
 void G_SyncQuestRegister_6x77::init() {
-    header.subcommand = 0x77;
+    header.subcommand = SUBCMD_6x77_SYNC_QUEST_REGISTER;
     header.size = 3;
 }
 

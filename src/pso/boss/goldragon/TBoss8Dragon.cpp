@@ -97,6 +97,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 extern u16 boss8_dragon_control_client_id;
 AttackParams *boss8_dragon_part_hp_stats[5];
@@ -260,7 +261,7 @@ u16 boss8_dragon_control_client_id;
 // (from _802F4380)
 // (from _802F4480)
 void G_GolDragonBossActions_6xA8::init() {
-    header.subcommand = 0xA8;
+    header.subcommand = SUBCMD_6xA8_GOL_DRAGON_BOSS_ACTIONS;
     header.size = sizeof(*this) / 4;
 }
 

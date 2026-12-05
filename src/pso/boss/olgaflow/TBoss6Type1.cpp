@@ -174,7 +174,7 @@ const Vec boss6_map_csn_offset = { 62.5f, 0.0f, -35.0f };
 const Vec boss6_map_csn_scale = { 30.0f, 25.0f, 30.0f };
 
 void OlgaFlowActionMsg::initialize() {
-    header.subcommand = 0xA4;
+    header.subcommand = SUBCMD_6xA4_OLGA_FLOW_BOSS_ACTIONS;
     header.size = 5;
 }
 

@@ -496,7 +496,7 @@ void TBoss4DarkFalz::update_ol_ending() {
 }
 
 void G_DarkFalzActions_6x19::init() {
-    header.subcommand = 0x19;
+    header.subcommand = SUBCMD_6x19_DARK_FALZ_ACTIONS;
     header.size = 4;
 }
 

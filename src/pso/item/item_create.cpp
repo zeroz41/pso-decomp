@@ -443,7 +443,7 @@ G_SpecializableItemDropRequest_6xA2 *G_SpecializableItemDropRequest_6xA2::init()
     __base_G_StandardDropItemRequest_PC_V3_BB_6x60.init();
     G_UnusedHeader &header =
         __base_G_StandardDropItemRequest_PC_V3_BB_6x60.__base_G_StandardDropItemRequest_DC_6x60.header;
-    header.subcommand = 0xA2;
+    header.subcommand = SUBCMD_6xA2_SPECIALIZABLE_ITEM_DROP_REQUEST;
     header.size = 10;
     return this;
 }
@@ -468,13 +468,13 @@ void G_StandardDropItemRequest_DC_6x60::init() {
     ignore_def = 0;
     rt_index = 0;
     floor = 0;
-    header.subcommand = 0x60;
+    header.subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
     header.size = 5;
 }
 
 G_StandardDropItemRequest_PC_V3_BB_6x60 *G_StandardDropItemRequest_PC_V3_BB_6x60::init() {
     __base_G_StandardDropItemRequest_DC_6x60.init();
-    __base_G_StandardDropItemRequest_DC_6x60.header.subcommand = 0x60;
+    __base_G_StandardDropItemRequest_DC_6x60.header.subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
     __base_G_StandardDropItemRequest_DC_6x60.header.size = 6;
     return this;
 }

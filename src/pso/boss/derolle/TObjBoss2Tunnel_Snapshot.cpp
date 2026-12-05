@@ -124,7 +124,7 @@ NJS_POINT2 snapshot_frame_center = { 320.0f, 240.0f };
 
 // Fills in the 6xB2 header: subcommand 0xB2, size 3 (in words).
 void init_6xB2_play_sound(G_PlaySound_6xB2 *cmd) {
-    cmd->header.subcommand = 0xB2;
+    cmd->header.subcommand = SUBCMD_6xB2_PLAY_SOUND;
     cmd->header.size = 3;
 }
 

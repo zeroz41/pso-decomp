@@ -373,7 +373,7 @@ void TObjMotion::disable_motion_blend() {
 }
 
 void G_GalGryphonBossActions_6x9F::init() {
-    header.subcommand = 0x9F;
+    header.subcommand = SUBCMD_6x9F_GAL_GRYPHON_BOSS_ACTIONS;
     header.size = 4;
 }
 
@@ -413,7 +413,7 @@ void G_GalGryphonBossActions_6xA0::send() {
 }
 
 void G_GalGryphonBossActions_6xA0::init() {
-    header.subcommand = 0xA0;
+    header.subcommand = SUBCMD_6xA0_GAL_GRYPHON_BOSS_ACTIONS;
     header.size = 10;
 }
 

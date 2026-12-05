@@ -2624,7 +2624,7 @@ void G_WordSelect_6x74::send() {
 }
 
 void G_WordSelect_6x74::init_header() {
-    subcommand = 0x74;
+    subcommand = SUBCMD_6x74_WORD_SELECT;
     size = 8;
 }
 

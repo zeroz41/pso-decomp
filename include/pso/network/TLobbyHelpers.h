@@ -112,7 +112,7 @@ inline void TLobby::bswap_and_handle_packet(void *packet, int client_id) {
 }
 
 inline void init_6x6F_quest_flags_packet(G_SetQuestFlags_V2_V3_6x6F *packet) {
-    packet->header.subcommand = 0x6F;
+    packet->header.subcommand = SUBCMD_6x6F_SET_QUEST_FLAGS;
     packet->header.size = sizeof(G_SetQuestFlags_V2_V3_6x6F) / 4;
 }
 
@@ -122,7 +122,7 @@ inline void TLobby::send_packet_60(void *packet) {
 }
 
 inline void init_6x72_resume_packet(G_ResumeGame_6x72 *packet) {
-    packet->header.subcommand = 0x72;
+    packet->header.subcommand = SUBCMD_6x72_RESUME_GAME;
     packet->header.size = sizeof(G_ResumeGame_6x72) / 4;
 }
 

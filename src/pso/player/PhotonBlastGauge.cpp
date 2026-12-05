@@ -66,7 +66,7 @@ void G_DonateToPhotonBlast_6x38::send_state() {
 void G_DonateToPhotonBlast_6x38::init_subcommand_6x38() {
     target_client_id = NO_ENTITY_ID;
     unused = 0;
-    header.subcommand = 0x38;
+    header.subcommand = SUBCMD_6x38_DONATE_TO_PHOTON_BLAST;
     header.size = 2;
 }
 
@@ -89,7 +89,7 @@ void G_SetPhotonBlastReadyFlag_6x39::send() {
 }
 
 void G_SetPhotonBlastReadyFlag_6x39::init() {
-    header.subcommand = 0x39;
+    header.subcommand = SUBCMD_6x39_SET_PHOTON_BLAST_READY_FLAG;
     header.size = 1;
 }
 
@@ -99,7 +99,7 @@ void G_ClearPhotonBlastReadyFlag_6x3A::send() {
 }
 
 void G_ClearPhotonBlastReadyFlag_6x3A::init() {
-    header.subcommand = 0x3A;
+    header.subcommand = SUBCMD_6x3A_CLEAR_PHOTON_BLAST_READY_FLAG;
     header.size = 1;
 }
 
@@ -109,7 +109,7 @@ void G_ClearTemporaryPhotonBlastStateFlags_6x3B::send() {
 }
 
 void G_ClearTemporaryPhotonBlastStateFlags_6x3B::init() {
-    header.subcommand = 0x3B;
+    header.subcommand = SUBCMD_6x3B_CLEAR_TEMPORARY_PHOTON_BLAST_STATE_FLAGS;
     header.size = 1;
 }
 

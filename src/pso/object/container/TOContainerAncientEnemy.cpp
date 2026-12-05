@@ -145,7 +145,7 @@ static __declspec(section ".rodata") const char fe_obj_o_container_hahen02r_text
     "fe_obj_o_container_hahen02r.gvm";
 
 void G_FloorEvent_6x67::init() {
-    header.subcommand = 0x67;
+    header.subcommand = SUBCMD_6x67_FLOOR_EVENT;
     header.size = 4;
 }
 

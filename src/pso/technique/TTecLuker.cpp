@@ -102,7 +102,7 @@ void TTelepipeMarker::show() {
 }
 
 G_SetTelepipeState_6x68::G_SetTelepipeState_6x68() {
-    header.subcommand = 0x68;
+    header.subcommand = SUBCMD_6x68_SET_TELEPIPE_STATE;
     header.size = 7;
 }
 

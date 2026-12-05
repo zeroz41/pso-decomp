@@ -108,7 +108,7 @@ void PlayerShrinkPacket::send() {
 
 void PlayerShrinkPacket::initialize() {
     scalar = 1.0f;
-    header.subcommand = 0x87;
+    header.subcommand = SUBCMD_6x87_SHRINK_PLAYER;
     header.size = 2;
 }
 
@@ -129,7 +129,7 @@ void PlayerRestoreSizePacket::send() {
 }
 
 void PlayerRestoreSizePacket::initialize() {
-    header.subcommand = 0x88;
+    header.subcommand = SUBCMD_6x88_RESTORE_SHRUNKEN_PLAYER;
     header.size = 1;
 }
 

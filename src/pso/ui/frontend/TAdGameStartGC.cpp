@@ -25,6 +25,7 @@
 #include "pso/ui/frontend/TAdGameStartShineGC.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "ArrayCount.h"
+#include "pso/system/ControllerInputState.h"
 
 extern const char *ad_game_start_name_ptr[2];
 extern const unsigned char multiplay_texture_name[];
@@ -153,7 +154,7 @@ void TAdGameStartGC::destroy_windows() {
 void TAdGameStartGC::render() {}
 
 void TAdGameStartGC::init_6x92(G_SetEndingHexLineParam_6x92 *p) {
-    p->header.subcommand = 0x92;
+    p->header.subcommand = SUBCMD_6x92_SET_ENDING_HEX_LINE_PARAM;
     p->header.size = 3;
 }
 

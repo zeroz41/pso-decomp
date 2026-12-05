@@ -98,7 +98,7 @@ void set_floor_items_synced_flag(void) {
 
 void build_6x63_packet(G_DestroyFloorItem_6x63 *destroy) {
     destroy->item_id = -1;
-    destroy->header.subcommand = 0x63;
+    destroy->header.subcommand = SUBCMD_6x63_DESTROY_FLOOR_ITEM;
     destroy->header.size = sizeof(G_DestroyFloorItem_6x63) / 4;
 }
 

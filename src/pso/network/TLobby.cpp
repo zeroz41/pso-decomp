@@ -28,6 +28,7 @@
 #include "pso/ui/frontend/TAdDialingMessageWindow.h"
 #include <stddef.h>
 #include <string.h>
+#include "pso/system/ControllerInputState.h"
 // Placement new, for the idle timer off CodeWarrior.
 #ifndef __MWERKS__
 #include <new>
@@ -111,6 +112,7 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/GameModeQueries.h"
 #include "pso/network/TLobbyHelperDecls.h"
 
 typedef char LobbyPlayerName[16];
@@ -500,7 +502,7 @@ void handle_6x71_unblock_game_join(void) {
 
 void TLobby::send_6x71_to_player(s32 client_id) {
     G_ClientIDHeader packet;
-    packet.subcommand = 0x71;
+    packet.subcommand = SUBCMD_6x71_UNBLOCK_GAME_JOIN;
     packet.size = 1;
     packet.client_id = 0;
     bswap_client_id_header(&packet);
@@ -533,7 +535,7 @@ void TLobby::send_6x70_player_data(int client_id) {
     packet = (PlayerSyncPacket *)::operator new[](sizeof(PlayerSyncPacket));
     if (packet != NULL) {
         get_player_by_client_id(local_client_id)->fill_player_record(&packet->record);
-        packet->header.subcommand = 0x70;
+        packet->header.subcommand = SUBCMD_6x70_SYNC_PLAYER_DISP_AND_INVENTORY;
         packet->header.size = 0;
         packet->header.client_id = local_client_id;
         packet->total_size = sizeof(PlayerSyncPacket);
@@ -683,7 +685,7 @@ void TLobby::send_6x6E_sync_game_state(int client_id) {
             }
             ::operator delete(hdr);
         }
-        buf->header.subcommand = 0x6E;
+        buf->header.subcommand = SUBCMD_6x6E_SYNC_SET_FLAG_STATE;
         buf->header.size = 0;
         buf->header.unused = 0;
         buf->total_size = ((len + 3) & ~3) + 8;
@@ -712,7 +714,7 @@ void TLobby::send_6x6D_item_state(s32 client) {
             }
             ::operator delete[](src);
         }
-        buf->header.subcommand = 0x6D;
+        buf->header.subcommand = SUBCMD_6x6D_SYNC_ITEM_STATE;
         buf->header.size = 0;
         buf->header.unused = 0;
         buf->total_size = ((len + 3) & ~3) + 8;
@@ -746,7 +748,7 @@ void TLobby::send_compressed_packet_6c(s32 client) {
             len = lz->encode(p, size, buf->data);
             delete[] p;
             delete lz;
-            buf->header.subcommand = 0x6C;
+            buf->header.subcommand = SUBCMD_6x6C_SYNC_OBJECT_STATE;
             buf->header.size = 0;
             buf->header.unused = 0;
             buf->total_size = ((len + 3) & ~3) + 8;
@@ -781,7 +783,7 @@ void TLobby::send_cmd_6B(s32 client) {
             len = lz->encode(p, size, buf->data);
             delete[] p;
             delete lz;
-            buf->header.subcommand = 0x6B;
+            buf->header.subcommand = SUBCMD_6x6B_SYNC_ENEMY_STATE;
             buf->header.size = 0;
             buf->header.unused = 0;
             buf->total_size = ((len + 3) & ~3) + 8;

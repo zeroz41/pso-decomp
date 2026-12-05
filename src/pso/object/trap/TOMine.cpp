@@ -109,7 +109,7 @@ int mine_trap_count;
 
 // ---- functions
 void G_TriggerTrap_6x80::init() {
-    header.subcommand = 0x80;
+    header.subcommand = SUBCMD_6x80_TRIGGER_TRAP;
     header.size = 2;
 }
 

@@ -59,7 +59,7 @@ TOChatSensorCapture *chat_sensor_capture_instance;
 enum chat_sensor_message_size { CHAT_SENSOR_MESSAGE_SIZE = 256 };
 
 void G_SetSwitchFlagFromTimer_6x93::init() {
-    header.subcommand = 0x93;
+    header.subcommand = SUBCMD_6x93_SET_SWITCH_FLAG_FROM_TIMER;
     header.size = 3;
 }
 

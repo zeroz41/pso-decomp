@@ -30,13 +30,13 @@ void CursorAction::set_use() {
 
 void init_6x04_packet(G_SwitchStateChanged_6x05 *cmd) {
     cmd->unused2 = 0;
-    cmd->header.subcommand = 0x04;
+    cmd->header.subcommand = SUBCMD_6x04_LEGACY_ACTIVATE_SWITCH_BY_TOKEN;
     cmd->header.size = 2;
 }
 
 G_SwitchStateChanged_6x05 *G_SwitchStateChanged_6x05::init() {
     init_6x04_packet(this);
-    header.subcommand = 0x05;
+    header.subcommand = SUBCMD_6x05_SWITCH_STATE_CHANGED;
     header.size = 3;
     return this;
 }

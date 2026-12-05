@@ -7,6 +7,8 @@
 #include <ginja/MotionContext.h>
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 struct NJS_OBJECT;
 
@@ -289,7 +291,7 @@ Vec derolle_capture_origin;     // the node-local point derolle_capture_node_poi
 NJS_OBJECT derolle_breakup_stub_nodes[11];
 
 void TBoss2DeRolLe::init_6x14(DeRolLeActionTargetPacket *packet) {
-    packet->header.subcommand = 0x14;
+    packet->header.subcommand = SUBCMD_6x14_DE_ROL_LE_BOSS_ACTIONS_WITH_TARGET;
     packet->header.size = 3;
 }
 
@@ -299,7 +301,7 @@ void TBoss2DeRolLe::update_and_send(DeRolLeActionTargetPacket *packet) {
 }
 
 void TBoss2DeRolLe::init_6x13(DeRolLeActionPacket *packet) {
-    packet->header.subcommand = 0x13;
+    packet->header.subcommand = SUBCMD_6x13_DE_ROL_LE_BOSS_ACTIONS;
     packet->header.size = 2;
 }
 

@@ -102,7 +102,7 @@ WallHitPacket *WallHitPacket::init() {
     init_collision_subcommand_header(this);
     update_reason = 0;
     remaining_hits = 0;
-    header.subcommand = 0x86;
+    header.subcommand = SUBCMD_6x86_HIT_DESTRUCTIBLE_OBJECT;
     header.size = 4;
     return this;
 }

@@ -44,7 +44,7 @@ G_PickUpItemRequest_6x5A::G_PickUpItemRequest_6x5A() {
     item_id = -1;
     floor = 0;
     unused = 0;
-    header.subcommand = 0x5A;
+    header.subcommand = SUBCMD_6x5A_PICK_UP_ITEM_REQUEST;
     header.size = 3;
 }
 
@@ -64,7 +64,7 @@ G_PickUpItem_6x59::G_PickUpItem_6x59() {
     client_id2 = NO_ENTITY_ID;
     floor = 0;
     item_id = -1;
-    header.subcommand = 0x59;
+    header.subcommand = SUBCMD_6x59_PICK_UP_ITEM;
     header.size = 3;
 }
 
@@ -85,7 +85,7 @@ G_DropStackedItem_DC_6x5D::G_DropStackedItem_DC_6x5D() {
     room_id = 0;
     pos.z = 0.0f;
     pos.x = 0.0f;
-    header.subcommand = 0x5D;
+    header.subcommand = SUBCMD_6x5D_DROP_STACKED_ITEM;
     header.size = 9;
 }
 
@@ -111,7 +111,7 @@ void G_DropStackedItem_PC_V3_BB_6x5D::bswap() {
 }
 
 G_BuyShopItem_6x5E::G_BuyShopItem_6x5E() {
-    header.subcommand = 0x5E;
+    header.subcommand = SUBCMD_6x5E_BUY_SHOP_ITEM;
     header.size = 6;
 }
 
@@ -147,7 +147,7 @@ s32 G_ClientIDHeader::is_remote() {
 
 G_ActivateMagEffect_6x61::G_ActivateMagEffect_6x61() {
     mag_item_id = -1;
-    header.subcommand = 0x61;
+    header.subcommand = SUBCMD_6x61_ACTIVATE_MAG_EFFECT;
     effect_number = 0;
     header.size = 3;
 }

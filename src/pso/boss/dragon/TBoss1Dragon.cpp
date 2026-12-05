@@ -319,7 +319,7 @@ void G_DragonBossActions_6x10_6x11::bswap_6x11() {
 }
 
 void G_DragonBossActions_6x12::init() {
-    action.header.subcommand = 0x12;
+    action.header.subcommand = SUBCMD_6x12_DRAGON_BOSS_ACTIONS;
     action.header.size = 5;
 }
 

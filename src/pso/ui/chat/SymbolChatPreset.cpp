@@ -50,7 +50,7 @@ SymbolChatPreset *TWindowSubSymbolChat::get_instance() {
 }
 
 void init_symbol_chat_header(G_SymbolChat_6x07 *cmd) {
-    cmd->header.subcommand = 0x07;
+    cmd->header.subcommand = SUBCMD_6x07_SYMBOL_CHAT;
     cmd->header.size = sizeof(G_SymbolChat_6x07) / 4;
 }
 

@@ -1138,7 +1138,7 @@ void G_ModifyTradeProposal_6xA6::prepare_and_send(u32 client_id) {
 }
 
 void build_6xA6_modify_trade_proposal(G_ModifyTradeProposal_6xA6 *cmd) {
-    cmd->header.subcommand = 0xA6;
+    cmd->header.subcommand = SUBCMD_6xA6_MODIFY_TRADE_PROPOSAL;
     cmd->header.size = sizeof(G_ModifyTradeProposal_6xA6) / 4;
 }
 

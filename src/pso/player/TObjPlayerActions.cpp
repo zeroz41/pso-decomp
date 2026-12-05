@@ -4740,7 +4740,7 @@ G_MoveLobbyChair_6xB0 &G_MoveLobbyChair_6xB0::operator=(const G_TurnOrMoveLobbyC
 
 void G_MoveLobbyChair_6xB0::init() {
     angle = 0;
-    header.subcommand = 0xB0;
+    header.subcommand = SUBCMD_6xB0_MOVE_LOBBY_CHAIR;
     header.size = 2;
 }
 
@@ -4757,7 +4757,7 @@ G_TurnLobbyChair_6xAF &G_TurnLobbyChair_6xAF::operator=(const G_TurnOrMoveLobbyC
 
 void G_TurnLobbyChair_6xAF::init() {
     angle = 0;
-    header.subcommand = 0xAF;
+    header.subcommand = SUBCMD_6xAF_TURN_LOBBY_CHAIR;
     header.size = 2;
 }
 
@@ -4785,7 +4785,7 @@ G_CreateLobbyChair_6xAB &G_CreateLobbyChair_6xAB::operator=(G_CreateLobbyChair_6
 void G_CreateLobbyChair_6xAB::init() {
     animation_number = 0;
     flags = 0;
-    header.subcommand = 0xAB;
+    header.subcommand = SUBCMD_6xAB_CREATE_LOBBY_CHAIR;
     header.size = 2;
 }
 
@@ -4832,7 +4832,7 @@ G_LobbyAnimation_6x58 &G_LobbyAnimation_6x58::operator=(G_LobbyAnimation_6x58 &s
 void G_LobbyAnimation_6x58::init() {
     animation_number = 0;
     flags = 0;
-    header.subcommand = 0x58;
+    header.subcommand = SUBCMD_6x58_LOBBY_ANIMATION;
     header.size = 2;
 }
 
@@ -4851,7 +4851,7 @@ G_EnterOffFloorState_6x57 &G_EnterOffFloorState_6x57::operator=(const G_EnterOff
 }
 
 void G_EnterOffFloorState_6x57::init() {
-    header.subcommand = 0x57;
+    header.subcommand = SUBCMD_6x57_ENTER_OFF_FLOOR_STATE;
     header.size = 1;
 }
 
@@ -4886,7 +4886,7 @@ void G_SetPlayerPositionAndAngle_6x56::init() {
     pos.z = 0.0f;
     pos.y = 0.0f;
     pos.x = 0.0f;
-    header.subcommand = 0x56;
+    header.subcommand = SUBCMD_6x56_SET_PLAYER_POSITION_AND_ANGLE;
     header.size = 5;
 }
 
@@ -4919,12 +4919,12 @@ void G_IntraMapWarp_6x55::init() {
     pos.z = 0.0f;
     pos.y = 0.0f;
     pos.x = 0.0f;
-    header.subcommand = 0x55;
+    header.subcommand = SUBCMD_6x55_INTRA_MAP_WARP;
     header.size = 8;
 }
 
 void G_EnterFreezeState_6x53::init() {
-    header.subcommand = 0x53;
+    header.subcommand = SUBCMD_6x53_ENTER_FREEZE_STATE;
     header.size = 1;
 }
 
@@ -4952,7 +4952,7 @@ void G_SetAnimationState_6x52::init() {
     animation = 0;
     state = 0;
     angle = 0;
-    header.subcommand = 0x52;
+    header.subcommand = SUBCMD_6x52_SET_ANIMATION_STATE;
     header.size = 3;
 }
 
@@ -4962,7 +4962,7 @@ void G_SetAnimationState_6x52::send() {
 }
 
 void G_PlayerRevived_6x4F::init() {
-    header.subcommand = 0x4F;
+    header.subcommand = SUBCMD_6x4F_PLAYER_REVIVED;
     header.size = 1;
 }
 
@@ -4987,12 +4987,12 @@ G_SetKillerEntityID_6x89 &G_SetKillerEntityID_6x89::operator=(G_SetKillerEntityI
 void G_SetKillerEntityID_6x89::init() {
     killer_entity_id = NO_ENTITY_ID;
     unused = 0;
-    header.subcommand = 0x89;
+    header.subcommand = SUBCMD_6x89_SET_KILLER_ENTITY_ID;
     header.size = 2;
 }
 
 void G_PlayerRevivable_6x4E::init() {
-    header.subcommand = 0x4E;
+    header.subcommand = SUBCMD_6x4E_PLAYER_REVIVABLE;
     header.size = 1;
 }
 
@@ -5008,7 +5008,7 @@ void G_PlayerDied_6x4D::bswap() {
 
 G_PlayerDied_6x4D::G_PlayerDied_6x4D() {
     death_flags.reset();
-    header.subcommand = 0x4D;
+    header.subcommand = SUBCMD_6x4D_PLAYER_DIED;
     header.size = 2;
 }
 
@@ -5034,7 +5034,7 @@ void G_HitByEnemy_6x4C::init() {
     angle = 0;
     velocity.xz[1] = 0.0f;
     velocity.xz[0] = 0.0f;
-    header.subcommand = 0x4C;
+    header.subcommand = SUBCMD_6x4C_HIT_BY_ENEMY;
     header.size = 4;
 }
 
@@ -5070,7 +5070,7 @@ void G_HitByEnemy_6x4B::init() {
     angle = 0;
     velocity.xz[1] = 0.0f;
     velocity.xz[0] = 0.0f;
-    header.subcommand = 0x4B;
+    header.subcommand = SUBCMD_6x4B_HIT_BY_ENEMY;
     header.size = 4;
 }
 
@@ -5086,7 +5086,7 @@ void G_SetPlayerAngle_6x51::bswap() {
 
 void G_SetPlayerAngle_6x51::init() {
     angle_y = 0;
-    header.subcommand = 0x51;
+    header.subcommand = SUBCMD_6x51_SET_PLAYER_ANGLE;
     header.size = 2;
 }
 
@@ -5108,7 +5108,7 @@ G_SwitchInteraction_6x50 &G_SwitchInteraction_6x50::operator=(const G_SwitchInte
 
 void G_SwitchInteraction_6x50::init() {
     angle_y = 0;
-    header.subcommand = 0x50;
+    header.subcommand = SUBCMD_6x50_SWITCH_INTERACTION;
     header.size = 2;
 }
 
@@ -5118,7 +5118,7 @@ void G_SwitchInteraction_6x50::send() {
 }
 
 void G_ShieldAttack_6x4A::init() {
-    header.subcommand = 0x4A;
+    header.subcommand = SUBCMD_6x4A_SHIELD_ATTACK;
     header.size = 1;
 }
 
@@ -5143,7 +5143,7 @@ G_PhotonBlast_6x37 &G_PhotonBlast_6x37::operator=(G_PhotonBlast_6x37 &src) {
 void G_PhotonBlast_6x37::init() {
     amount = 0;
     unused = 0;
-    header.subcommand = 0x37;
+    header.subcommand = SUBCMD_6x37_PHOTON_BLAST;
     header.size = 2;
 }
 
@@ -5185,7 +5185,7 @@ G_ExecutePhotonBlast_6x49 &G_ExecutePhotonBlast_6x49::operator=(G_ExecutePhotonB
 #pragma dont_inline off
 
 G_ExecutePhotonBlast_6x49::G_ExecutePhotonBlast_6x49() {
-    header.subcommand = 0x49;
+    header.subcommand = SUBCMD_6x49_EXECUTE_PHOTON_BLAST;
     header.size = sizeof(G_ExecutePhotonBlast_6x49) / 4;
 }
 
@@ -5234,7 +5234,7 @@ G_RevivePlayer_6x33 &G_RevivePlayer_6x33::operator=(G_RevivePlayer_6x33 &src) {
 void G_RevivePlayer_6x33::init() {
     client_id2 = NO_ENTITY_ID;
     unused = 0;
-    header.subcommand = 0x33;
+    header.subcommand = SUBCMD_6x33_REVIVE_PLAYER;
     header.size = 2;
 }
 
@@ -5259,7 +5259,7 @@ G_CastTechniqueComplete_6x48 &G_CastTechniqueComplete_6x48::operator=(G_CastTech
 void G_CastTechniqueComplete_6x48::init() {
     level = 0;
     technique_number = 0;
-    header.subcommand = 0x48;
+    header.subcommand = SUBCMD_6x48_CAST_TECHNIQUE_COMPLETE;
     header.size = 2;
 }
 
@@ -5298,7 +5298,7 @@ void G_SetTechniqueLevelOverride_6x8D::init() {
     unused2 = 0;
     unused1 = 0;
     level_upgrade = 0;
-    header.subcommand = 0x8D;
+    header.subcommand = SUBCMD_6x8D_SET_TECHNIQUE_LEVEL_OVERRIDE;
     header.size = 2;
 }
 
@@ -5327,7 +5327,7 @@ void G_AttackFinished_6x46::bswap_received() {
 }
 
 G_AttackFinished_6x46::G_AttackFinished_6x46() {
-    header.subcommand = 0x46;
+    header.subcommand = SUBCMD_6x46_ATTACK_FINISHED;
     header.size = sizeof(G_AttackFinished_6x46) / 4;
 }
 

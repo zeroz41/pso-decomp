@@ -124,7 +124,7 @@ s16 get_gogo_ball_score(s32 team) {
 }
 
 void G_GoGoBall_6x79::init() {
-    header.subcommand = 0x79;
+    header.subcommand = SUBCMD_6x79_GO_GO_BALL;
     header.size = 6;
 }
 
