@@ -2,6 +2,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/system/NinjaTypes.h"
 #include "pso/item/mag/TItemMag.h"
+#include "pso/item/PhotonBlast.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -128,7 +129,7 @@ void MagStats::clear() {
 
 s32 MagStats::get_photon_blast(s32 slot) {
     int packed;
-    u8 used[6];
+    u8 used[PHOTON_BLAST_COUNT];
     s32 i;
     u8 rank;
 
@@ -168,7 +169,7 @@ s32 MagStats::get_photon_blast(s32 slot) {
 s32 MagStats::has_photon_blast(u8 blast) {
     s32 slot;
 
-    if (blast < 6) {
+    if (blast < PHOTON_BLAST_COUNT) {
         for (slot = 0; slot != 3; slot++) {
             if (blast == get_photon_blast(slot)) {
                 return 1;
@@ -311,7 +312,7 @@ void MagStats::add_synchro(s32 amount) {
 void MagStats::add_photon_blast(u8 blast) {
     u8 rank;
 
-    if (blast >= 6) {
+    if (blast >= PHOTON_BLAST_COUNT) {
         return;
     }
     if (has_photon_blast(blast)) {

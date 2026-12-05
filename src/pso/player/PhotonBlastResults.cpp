@@ -4,6 +4,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/system/BmlResource.h"
 #include "pso/item/mag/TItemMag.h"
+#include "pso/item/PhotonBlast.h"
 #include "types.h"
 #include "pso/object/base/TObjChara.h"
 #include "pso/player/TObjPlayer.h"
@@ -42,7 +43,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 
-PhotonBlastEntry photon_blast_entry_table[6] = {
+PhotonBlastEntry photon_blast_entry_table[PHOTON_BLAST_COUNT] = {
     { 500.0f, 15.0f, 150.0f, 10.0f, 0, 10, 20, 4, 0x2AAA, 0x1555, 10, 10, 0, 0, 0 },
     { 350.0f, 15.0f, 150.0f, 10.0f, 0, 10, 20, 4, 0x2AAA, 0x1555, 10, 10, 0, 0, 0 },
     { 1200.0f, 15.0f, 150.0f, 10.0f, 0, 10, 20, 4, 0x2AAA, 0x1555, 10, 10, 0, 0, 0 },
@@ -201,22 +202,22 @@ void TObjPlayer::start_photon_blast(s32 kind, s32 client_id) {
         spawn_particle_effect(&player->position, 317);
         TCameraCtrl::set_shake_preset(0);
         switch (kind) {
-        case 2:
+        case PHOTON_BLAST_GOLLA:
             new TPhotonMagicSquare(tl_07, 2, client_id);
             break;
-        case 3:
+        case PHOTON_BLAST_PILLA:
             new TPhotonMagicSquare(tl_07, 3, client_id);
             break;
-        case 4:
+        case PHOTON_BLAST_LEILLA:
             new TPhotonMagicSquare(tl_07, 4, client_id);
             break;
-        case 0:
+        case PHOTON_BLAST_FARLLA:
             new TPhotonMagicSquare(tl_07, 0, client_id);
             break;
-        case 1:
+        case PHOTON_BLAST_ESTLLA:
             new TPhotonMagicSquare(tl_07, 1, client_id);
             break;
-        case 5:
+        case PHOTON_BLAST_MYLLA_YOULLA:
             new TPhotonMagicSquare(tl_07, 5, client_id);
             break;
         }
@@ -377,7 +378,7 @@ void TPhotonBlastSequence::update_and_destroy() {
     if (delay < elapsed) {
         for (j = 0; j < 4; j++) {
             kind = kinds[j];
-            if (kind == 4 || kind == 5) {
+            if (kind == PHOTON_BLAST_LEILLA || kind == PHOTON_BLAST_MYLLA_YOULLA) {
                 for (i = 0; i < ARRAY_COUNT(participants); i++) {
                     recipient = participants[i];
                     if (recipient < 4) {
@@ -413,8 +414,8 @@ void TPhotonBlastSequence::step_photon_blast_sequence() {
         }
         if (this->summon_index != 0) {
             switch (this->kinds[this->summon_index]) {
-            case 2:
-            case 3: {
+            case PHOTON_BLAST_GOLLA:
+            case PHOTON_BLAST_PILLA: {
                 TObjChara *anchor = (TObjChara *)find_entity_by_id(last_photon_blast_hit_identity);
                 if (anchor != NULL) {
                     VecCopy(&this->position, &anchor->position);
@@ -429,31 +430,31 @@ void TPhotonBlastSequence::step_photon_blast_sequence() {
         params.count = this->summon_count;
         params.level = this->levels[this->summon_index];
         switch (this->kinds[this->summon_index]) {
-        case 2:
+        case PHOTON_BLAST_GOLLA:
             this->summon = new TPhotonGolla(&params);
             break;
-        case 3:
+        case PHOTON_BLAST_PILLA:
             this->summon = new TPhotonPilla(&params);
             break;
-        case 4:
+        case PHOTON_BLAST_LEILLA:
             this->summon = new TPhotonLeilla(&params);
             for (j = 0; j < ARRAY_COUNT(this->participants); j++) {
                 if (this->participants[j] < 4) {
-                    queue_photon_blast_support(this->participants[j], 4, 1);
+                    queue_photon_blast_support(this->participants[j], PHOTON_BLAST_LEILLA, 1);
                 }
             }
             break;
-        case 0:
+        case PHOTON_BLAST_FARLLA:
             this->summon = new TPhotonFarlla(&params);
             break;
-        case 1:
+        case PHOTON_BLAST_ESTLLA:
             this->summon = new TPhotonEstlla(&params);
             break;
-        case 5:
+        case PHOTON_BLAST_MYLLA_YOULLA:
             this->summon = new TPhotonMylla(&params);
             for (j = 0; j < ARRAY_COUNT(this->participants); j++) {
                 if (this->participants[j] < 4) {
-                    queue_photon_blast_support(this->participants[j], 5, 1);
+                    queue_photon_blast_support(this->participants[j], PHOTON_BLAST_MYLLA_YOULLA, 1);
                 }
             }
             break;
@@ -517,7 +518,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_delayed() {
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
-            } else if (deferred_photon_blast_hit_queue[i].kind == 5) {
+            } else if (deferred_photon_blast_hit_queue[i].kind == PHOTON_BLAST_MYLLA_YOULLA) {
                 for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     payload.kind = 7;
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
@@ -619,7 +620,7 @@ void TPhotonBlastSequence::deliver_photon_blast_results_animated() {
                 if (effect != NULL) {
                     effect->set_owner_id(target->get_entity_id());
                 }
-            } else if (photon_blast_hit_queue[i].kind == 5) {
+            } else if (photon_blast_hit_queue[i].kind == PHOTON_BLAST_MYLLA_YOULLA) {
                 for (s32 j = 0; j < ARRAY_COUNT(recipients); j++) {
                     payload.kind = 7;
                     TObjPlayer *player = get_player_by_client_id(recipients[j]);
@@ -837,30 +838,30 @@ f32 TPhotonBlastSequence::calc_photon_blast_power(s32 kind, f32 base_power) {
         mag = (TItemMag *)owner->get_equipped_mag();
         if (mag != 0) {
             switch (kind) {
-            case 0:
+            case PHOTON_BLAST_FARLLA:
                 power = base_power +
                         __fmadds(2.5f, (f32)mag->get_iq(),
                                  0.025f * (f32)(mag->get_synchro() *
                                                 (owner->get_atp() + owner->get_actor_attack_params_atp_min())));
                 break;
-            case 1:
+            case PHOTON_BLAST_ESTLLA:
                 power = base_power +
                         __fmadds(15.0f, (f32)mag->get_iq(), 0.15f * (f32)(owner->get_evp() * mag->get_synchro()));
                 break;
-            case 2:
+            case PHOTON_BLAST_GOLLA:
                 power = base_power +
                         __fmadds(7.5f, (f32)mag->get_iq(),
                                  0.075f * (f32)(mag->get_synchro() *
                                                 (owner->get_atp() + owner->get_actor_attack_params_atp_min())));
                 break;
-            case 3:
+            case PHOTON_BLAST_PILLA:
                 power = base_power +
                         __fmadds(7.5f, (f32)mag->get_iq(), 0.075f * (f32)(owner->get_ata() * mag->get_synchro()));
                 break;
-            case 4:
+            case PHOTON_BLAST_LEILLA:
                 power = __fmadds(0.5f, (f32)mag->get_iq(), base_power);
                 break;
-            case 5:
+            case PHOTON_BLAST_MYLLA_YOULLA:
                 power = 0.1f * (f32)mag->get_iq();
                 if (power >= 20.0f) {
                     power = 20.0f;

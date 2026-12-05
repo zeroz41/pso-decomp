@@ -37,6 +37,7 @@
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/item/PhotonBlast.h"
 
 extern Vec attachment_up;
 extern Vec joint_local_origin;
@@ -356,7 +357,7 @@ void TPhotonBlastSummon::setup_photon_blast_camera() {
     Vec target = { 0.0f, 8.0f, 0.0f };
     Vec target_goal = { 0.0f, 56.0f, 0.0f };
     TObjPlayer *player;
-    if (blast_kind == 0) {
+    if (blast_kind == PHOTON_BLAST_FARLLA) {
         // Farlla's camera: the y values are lower; the original assigns x twice.
         position_goal.x = -8.75f;
         position_goal.y = 43.92f;
