@@ -201,7 +201,7 @@ void TObjPlayer::start_photon_blast(s32 kind, s32 client_id) {
             send_impose_hold(player, entry->effect_id);
         }
         spawn_particle_effect(&player->position, 317);
-        TCameraCtrl::set_shake_preset(0);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
         switch (kind) {
         case PHOTON_BLAST_GOLLA:
             new TPhotonMagicSquare(tl_07, 2, client_id);

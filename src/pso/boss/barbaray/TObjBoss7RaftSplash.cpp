@@ -57,7 +57,7 @@ TObjBoss7RaftSplash::~TObjBoss7RaftSplash() {}
 
 void TObjBoss7RaftSplash::run_task() {
     Vec splash_position;
-    if (TCameraCtrl::get_active_controller() != 5) {
+    if (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED) {
         elapsed += *step;
         f32 timer = elapsed;
         f32 period = interval;

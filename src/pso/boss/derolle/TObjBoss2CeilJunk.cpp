@@ -158,7 +158,7 @@ void TObjBoss2CeilJunk::run_task() {
                 velocity.z = 2.0f * cos_table_lookup(rotation.y);
                 state = 3;
                 play_sound_effect(0x4003A801, &position, 0, 0);
-                TCameraCtrl::set_shake_preset(0);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
             }
         }
         break;

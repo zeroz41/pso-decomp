@@ -162,7 +162,7 @@ void TLoadCtrl::run_task() {
         update_sound_request_slots();
         Vec position = { 0.0f, 0.0f, 0.0f };
         Vec target = { 0.0f, 0.0f, -1.0f };
-        activate_camera_mode(9);
+        activate_camera_mode(CAMERA_MODE_FIXED);
         set_active_camera_pose(&position, &target);
     }
 }

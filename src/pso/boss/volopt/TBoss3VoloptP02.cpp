@@ -1073,7 +1073,7 @@ void TBoss3VoloptP02::update_death_sequence() {
         cam.flags = 0;
         cam.frame = 0.0f;
         cam.frame_step = 1.0f;
-        activate_camera_mode(5);
+        activate_camera_mode(CAMERA_MODE_SCRIPTED);
         cam.play(0x160A);
         rotation.y = 0;
         set_scripted_camera_origin(&boss3_volopt_spawn_pos, &boss3_volopt_spawn_pos, &rotation);

@@ -75,7 +75,7 @@ s32 approach_camera_angle(s32 angle, s32 target, s32 rate) {
 }
 
 void set_scripted_camera_origin(const Vec *position, const Vec *target, const Angle3 *angles) {
-    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[5];
+    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
     if (camera != NULL) {
         VecCopy(&camera->position_origin, position);
         VecCopy(&camera->target_origin, target);
@@ -109,7 +109,7 @@ void CameraPlayback::play(s32 fov) const {
 }
 
 void configure_scripted_camera_playback(CameraPlayback *playback, s32 fov) {
-    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[5];
+    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
     if (camera != NULL) {
         camera->playback.index = playback->index;
         camera->playback.bank = playback->bank;
@@ -122,10 +122,10 @@ void configure_scripted_camera_playback(CameraPlayback *playback, s32 fov) {
 }
 
 CameraPlayback *get_scripted_camera_playback() {
-    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[5];
+    TCameraScripted *camera = (TCameraScripted *)camera_controller_registry[CAMERA_MODE_SCRIPTED];
     if (camera != NULL) {
         CameraPlayback *playback = &camera->playback;
-        if (TCameraCtrl::get_active_controller() != 5) {
+        if (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED) {
             playback->flags |= CameraPlayback::FLAG_DONE;
         }
         return playback;

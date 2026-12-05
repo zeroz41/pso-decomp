@@ -303,7 +303,7 @@ void TBoss6Type2::update_death_sequence() {
         break;
     }
     if (state_timer == 65) {
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
     if (--state_timer < 0) {
         if ((s32)berserk != 0) {
@@ -359,7 +359,7 @@ void TBoss6Type2::update_attack_sequence() {
         break;
     }
     if ((s32)state_timer == 54) {
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
     if (--state_timer < 0) {
         reset_attack_counter();
@@ -414,7 +414,7 @@ void TBoss6Type2::update_iai() {
         spawn_sword_wave();
     }
     if (state_timer == 24) {
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
     if (--state_timer < 0) {
         switch ((s32)action_state) {
@@ -618,7 +618,7 @@ void TBoss6Type2::update_rock_spawn_state() {
     s32 d = state_duration - state_timer;
     if (state_timer >= 30 && d % 30 == 0) {
         spawn_rocks_around_players();
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
     select_next_state();
 }

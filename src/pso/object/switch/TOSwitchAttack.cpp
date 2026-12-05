@@ -106,11 +106,11 @@ void TOSwitchAttack::run_task() {
         case 0:
             spawn_particle_effect_with_flags(&position, 69, 0x40);
             spawn_particle_effect_with_flags(&position, 393, 0x40);
-            TCameraCtrl::set_shake_preset(2);
+            TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
             play_sound_effect(0x4001C112, &position, 0, 0);
             break;
         case 1:
-            TCameraCtrl::set_shake_preset(2);
+            TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
             break;
         case 2:
             if (effect_timer == 0) {

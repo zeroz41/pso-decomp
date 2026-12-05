@@ -859,7 +859,7 @@ void TGoGoBallGoal::update_effects() {
         (this->goal_frames)++;
         if (this->team0 != 0) {
             if (this->goal_frames == 1) {
-                TCameraCtrl::set_shake_preset(2);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
                 VecCopy(&v2a, &this->pos);
                 v2a.y += 7.0f;
                 spawn_particle_effect_with_flags(&v2a, 69, 0x40);
@@ -868,7 +868,7 @@ void TGoGoBallGoal::update_effects() {
             }
         } else {
             if (this->goal_frames == 1) {
-                TCameraCtrl::set_shake_preset(2);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
                 VecCopy(&v2b, &this->pos);
                 v2b.y += 7.0f;
                 spawn_particle_effect_with_flags(&v2b, 69, 0x40);

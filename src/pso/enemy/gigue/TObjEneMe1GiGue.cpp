@@ -1076,7 +1076,7 @@ void TObjEneMe1GiGue::init_move() {
 void TObjEneMe1GiGue::apply_hit_shake(TObjChara *player) {
     if (player == get_player_by_client_id(0) && cameraShakeCooldown <= 0) {
         cameraShakeCooldown = 30;
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
 }
 

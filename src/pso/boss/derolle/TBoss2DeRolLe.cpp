@@ -1764,7 +1764,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
             cam.flags = 0;
             cam.frame = 0.0f;
             cam.frame_step = 0.8f;
-            activate_camera_mode(5);
+            activate_camera_mode(CAMERA_MODE_SCRIPTED);
             cam.play(ANGLE_DEGREES(40));
         } else {
             cam2.index = 0;
@@ -1772,7 +1772,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
             cam2.flags = 0;
             cam2.frame = 0.0f;
             cam2.frame_step = 0.8f;
-            activate_camera_mode(5);
+            activate_camera_mode(CAMERA_MODE_SCRIPTED);
             cam2.play(ANGLE_DEGREES(40));
         }
         TWindowCtrl::suppress_all_slots();
@@ -2583,7 +2583,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
             if (frame >= 25.0f) {
                 s32 i;
                 state_step = 6;
-                TCameraCtrl::set_shake_preset(1);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 if (position_index == 0) {
                     TObjBoss2Tunnel::start_sway_negative_x();
                 } else {
@@ -3455,7 +3455,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         cam.flags = 0;
         cam.frame = 0.0f;
         cam.frame_step = 0.7f;
-        activate_camera_mode(5);
+        activate_camera_mode(CAMERA_MODE_SCRIPTED);
         cam.play(ANGLE_DEGREES(60));
         set_scripted_camera_origin(&position, &position, &rotation);
         break;

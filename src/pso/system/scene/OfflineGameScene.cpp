@@ -278,7 +278,8 @@ void run_split_screen_frame(void) {
     } else {
         for (i = 0; i < TCameraCtrl::get_camera_id(); i++) {
             TCameraCtrl::set_mode(i);
-            if (TCameraCtrl::get_active_controller() != 5 && TCameraCtrl::get_active_controller() != 9) {
+            if (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED &&
+                TCameraCtrl::get_active_controller() != CAMERA_MODE_FIXED) {
                 if (i == 0) {
                     main_task.run_task();
                     draw_split_screen_hud();
@@ -304,7 +305,7 @@ void run_split_screen_frame(void) {
             }
         }
     }
-    TCameraCtrl::set_mode(100);
+    TCameraCtrl::set_mode(CAMERA_VIEW_FULL_SCREEN);
     TCameraCtrl::set_fullscreen_viewport();
     main_task.render_screen_overlay();
 }

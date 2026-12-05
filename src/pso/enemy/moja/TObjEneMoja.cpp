@@ -633,7 +633,7 @@ void TObjEneMoja::update_appearance_jump() {
                     p->apply_knockback_from_attacker(this, damage);
                 }
                 if (dist <= 10000.0f && !is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
-                    TCameraCtrl::set_shake_preset(0);
+                    TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
                 }
             }
         }
@@ -713,7 +713,7 @@ void TObjEneMoja::update_appearance_drop() {
                     p->apply_knockback_from_attacker(this, damage);
                 }
                 if (dist <= 10000.0f && !is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
-                    TCameraCtrl::set_shake_preset(0);
+                    TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
                 }
             }
         }
@@ -1191,7 +1191,7 @@ void TObjEneMoja::update_attack_jump() {
                         p->apply_knockback_from_attacker(this, damage);
                     }
                     if (d <= 10000.0f && !is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
-                        TCameraCtrl::set_shake_preset(0);
+                        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_LIGHT);
                     }
                 }
             }

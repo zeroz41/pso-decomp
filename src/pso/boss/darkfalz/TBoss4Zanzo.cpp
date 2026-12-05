@@ -735,7 +735,7 @@ void TBoss4Type2::jisin_idle() {}
 
 void TBoss4Type2::jisin_update() {
     if (action_timer == 30) {
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
         create_jisin(this, angle);
     }
     if (action_timer <= 30) {

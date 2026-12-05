@@ -1736,7 +1736,7 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
                 cam.flags = 0;
                 cam.frame = 0.0f;
                 cam.frame_step = 0.7f;
-                activate_camera_mode(5);
+                activate_camera_mode(CAMERA_MODE_SCRIPTED);
                 cam.play(ANGLE_DEGREES(40));
                 state_ints[0] = 1;
             }
@@ -2572,7 +2572,7 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
             if (frame >= 25.0f) {
                 s32 i;
                 state_step = 6;
-                TCameraCtrl::set_shake_preset(1);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 if (position_slot == 0) {
                     TObjBoss7Tunnel::start_sway_negative_x();
                 } else {
@@ -3236,7 +3236,7 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
             cam.flags = 0;
             cam.frame = 0.0f;
             cam.frame_step = 0.7f;
-            activate_camera_mode(5);
+            activate_camera_mode(CAMERA_MODE_SCRIPTED);
             cam.play(ANGLE_DEGREES(40));
         }
         break;

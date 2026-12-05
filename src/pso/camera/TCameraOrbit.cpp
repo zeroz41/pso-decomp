@@ -1,4 +1,4 @@
-// The player 0 orbit camera (mode 7), and TCameraController::set_target_pos.
+// The player 0 orbit camera (CAMERA_MODE_ORBIT), and TCameraController::set_target_pos.
 #include "types.h"
 #include "pso/camera/TCameraOrbit.h"
 #include <ginja/AngleLookup.h>

@@ -2678,7 +2678,7 @@ void TBoss8Dragon::update_fall_state(s32 event) {
                     spawn_particle_effect_with_flags(&position, this->particle_ids[3], 0x40);
                 }
                 this->play_effect_sound(0x4003AD0E);
-                TCameraCtrl::set_shake_preset(1);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 apply_landing_attack();
                 this->reset_timer();
                 this->set_active_flag();
@@ -3413,7 +3413,7 @@ void TBoss8Dragon::update_death_state(s32 event) {
         cam.flags = 0;
         cam.frame = 0.0f;
         cam.frame_step = 0.5f;
-        activate_camera_mode(5);
+        activate_camera_mode(CAMERA_MODE_SCRIPTED);
         cam.play(ANGLE_DEGREES(70));
         set_scripted_camera_origin(&position, &position, &rotation);
         break;

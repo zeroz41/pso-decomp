@@ -503,7 +503,8 @@ s32 TRaderMapCore::is_render_admitted(s32 mode) {
     if (TCameraCtrl::is_view_override_active() && TWindowCtrl::get_flag_bit0() == 0) {
         return 0;
     }
-    if (TCameraCtrl::view_state.controller == 5 || TCameraCtrl::view_state.controller == 9) {
+    if (TCameraCtrl::view_state.controller == CAMERA_MODE_SCRIPTED ||
+        TCameraCtrl::view_state.controller == CAMERA_MODE_FIXED) {
         target_player = NULL;
         return 0;
     }

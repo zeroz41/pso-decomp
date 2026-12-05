@@ -309,12 +309,12 @@ void TBoss6PlotFalz::call_state_action() {
 
 void TBoss6PlotFalz::set_state_2() {
     shake_timer = 0;
-    shake_preset = 2;
+    shake_preset = CAMERA_SHAKE_QUAKE;
 }
 
 void TBoss6PlotFalz::reset_state() {
     shake_timer = 0;
-    shake_preset = 0;
+    shake_preset = CAMERA_SHAKE_LIGHT;
 }
 
 void TBoss6PlotFalz::activate_warp() {
@@ -982,7 +982,7 @@ TBoss6PlotFalz::TBoss6PlotFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     state_timer = 0;
     shake_active = 0;
     shake_timer = 0;
-    shake_preset = 0;
+    shake_preset = CAMERA_SHAKE_LIGHT;
     fade = create_boss4_fade();
     tube = NULL;
     ensure_tube();

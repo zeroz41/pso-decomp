@@ -1514,7 +1514,7 @@ void TBoss5Gryphon::update_landing_attack(u32 event) {
                 at.y = 0.0f;
                 at.z = this->position.z;
                 spawn_particle_effect_with_flags(&at, this->effect_ids[1], 0x40);
-                TCameraCtrl::set_shake_preset(1);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 this->emit_landing_impact();
                 this->work.step = 2;
             }
@@ -1587,7 +1587,7 @@ void TBoss5Gryphon::update_death_state(u32 event) {
             cam.flags = 0;
             cam.frame = 0.0f;
             cam.frame_step = 0.5f;
-            activate_camera_mode(5);
+            activate_camera_mode(CAMERA_MODE_SCRIPTED);
             cam.play(ANGLE_DEGREES(70));
             set_scripted_camera_origin(&this->position, &this->position, &this->rotation);
             break;
@@ -2107,7 +2107,7 @@ void TBoss5Gryphon::update_bezier_descent(s32 event) {
                 at.y = 0.0f;
                 at.z = this->position.z;
                 spawn_particle_effect_with_flags(&at, this->effect_ids[1], 0x40);
-                TCameraCtrl::set_shake_preset(1);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 this->emit_landing_impact();
                 this->work.step = 1;
             }
@@ -2307,7 +2307,7 @@ void TBoss5Gryphon::handle_descend_state(s32 event) {
                 at.y = 0.0f;
                 at.z = this->position.z;
                 spawn_particle_effect_with_flags(&at, this->effect_ids[1], 0x40);
-                TCameraCtrl::set_shake_preset(1);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 this->emit_landing_impact();
                 this->work.step = 1;
             }
@@ -2908,7 +2908,7 @@ void TBoss5Gryphon::update_offscreen_dive(u32 event) {
                 p.y = 0.0f;
                 p.z = this->position.z;
                 spawn_particle_effect_with_flags(&p, this->effect_ids[1], 0x40);
-                TCameraCtrl::set_shake_preset(1);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 this->emit_landing_impact();
                 this->dive.step = 3;
             }
@@ -2959,7 +2959,7 @@ void TBoss5Gryphon::update_roar_state(s32 event) {
             pos.y = 0.5f * (bones[1].y + bones[2].y);
             pos.z = 0.5f * (bones[1].z + bones[2].z);
             new TBoss5GryphonSnarl(&this->sub_tasks, &pos);
-            TCameraCtrl::set_shake_preset(1);
+            TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
             this->play_se(0x40032306);
         }
         if (this->is_motion_finished()) {

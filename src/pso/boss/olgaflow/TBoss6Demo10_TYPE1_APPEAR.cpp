@@ -154,7 +154,7 @@ TBoss6Demo10_TYPE1_APPEAR::TBoss6Demo10_TYPE1_APPEAR(TBoss6PlotFalz *plot) : TOb
     capture = ModelNodePositionCapture::create(boss6_type1_appear_node_desc, &effect_position);
     emitter = NULL;
     scroll_strips.build_tables(boss6_type1_appear_model_node_descriptors, 2);
-    activate_camera_mode(5);
+    activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&boss6_type1_appear_origin, &boss6_type1_appear_origin,
                                &boss6_type1_appear_camera_angles);
     boss6_type1_appear_camera_script.play(ANGLE_DEGREES(92));

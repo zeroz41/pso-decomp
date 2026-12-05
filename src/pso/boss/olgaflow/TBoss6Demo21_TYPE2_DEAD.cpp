@@ -83,7 +83,7 @@ TBoss6Demo21_TYPE2_DEAD::TBoss6Demo21_TYPE2_DEAD(TBoss6PlotFalz *plot, const Vec
     capture_5 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_a, &effect_position_5);
     capture_8 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_b, &effect_position_8);
     capture_13 = ModelNodePositionCapture::create(boss6_type2_death_effect_desc_c, trail_positions);
-    activate_camera_mode(5);
+    activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&camera_position, &camera_position, &boss6_type2_dead_camera_angles);
     boss6_type2_dead_camera_script.play(ANGLE_DEGREES(92));
     for (i = 0; i < ARRAY_COUNT(emitters); i++) {

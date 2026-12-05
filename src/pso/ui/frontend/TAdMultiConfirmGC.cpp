@@ -127,7 +127,7 @@ void TAdMultiConfirmGC::set_preview_camera() {
     VecCopy(&cam.position, &b);
     VecCopy(&cam.target, &a);
     cam.fov = ANGLE_DEGREES(36);
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     set_active_camera_pose_from_params(&cam);
 }
 
@@ -138,6 +138,6 @@ void TAdMultiConfirmGC::restore_default_camera() {
     VecCopy(&cam.position, &b);
     VecCopy(&cam.target, &a);
     cam.fov = ANGLE_DEGREES(77);
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     set_active_camera_pose_from_params(&cam);
 }

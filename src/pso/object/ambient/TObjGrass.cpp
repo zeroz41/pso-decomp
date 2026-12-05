@@ -1029,7 +1029,7 @@ void TObjGrass::update_charge_attack() {
                     p->set_actor_flags(0x400);
                     p->apply_knockback_from_attacker(this, 2.0f * dmg);
                     if (!is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
-                        TCameraCtrl::set_shake_preset(1);
+                        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                     }
                     this->hit_targets[i] = p;
                 }

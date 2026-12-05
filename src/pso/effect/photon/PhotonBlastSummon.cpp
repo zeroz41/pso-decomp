@@ -130,8 +130,9 @@ void TPhotonBlastSummon::begin_photon_summon_camera(s8 script) {
     playback.flags = 0;
     playback.frame = 0.0f;
     playback.frame_step = 1.0f;
-    if ((TCameraCtrl::view_state.flags & 4) || (TCameraCtrl::view_state.flags & 8)) {
-        TCameraCtrl::select_active_controller(5);
+    if ((TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_MODE_FORCED) ||
+        (TCameraCtrl::view_state.flags & CAMERA_VIEW_FLAG_PHOTON_BLAST)) {
+        TCameraCtrl::select_active_controller(CAMERA_MODE_SCRIPTED);
     }
     playback.play(ANGLE_DEGREES(93));
     set_scripted_camera_origin(&this->position, &this->position, &this->rotation);
@@ -339,7 +340,7 @@ void TPhotonBlastSummon::update_state() {
         return;
     case 1:
         if ((get_scripted_camera_playback()->flags & CameraPlayback::FLAG_DONE) ||
-            (TCameraCtrl::get_active_controller() != 5)) {
+            (TCameraCtrl::get_active_controller() != CAMERA_MODE_SCRIPTED)) {
             queue_destruction();
         }
         return;
@@ -391,7 +392,7 @@ void TPhotonBlastSummon::setup_photon_blast_camera() {
         VecCopy(&camera_position_goal, &position_goal);
         VecCopy(&camera_target, &target);
         VecCopy(&camera_target_goal, &target_goal);
-        activate_camera_mode(9);
+        activate_camera_mode(CAMERA_MODE_FIXED);
     }
 }
 

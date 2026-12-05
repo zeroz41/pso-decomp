@@ -100,7 +100,7 @@ void TBoss6Tube::update_timer() {
         timer = 0;
         state = 1;
         play_sound_effect(0x4003351F, 0, 0, 0);
-        TCameraCtrl::set_shake_preset(2);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
     }
 }
 

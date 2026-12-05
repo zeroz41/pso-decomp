@@ -738,7 +738,7 @@ void TAdSinglePlyChrSelectGC::render_frame() {
             }
             TCameraCtrl::set_split_viewport(1, 0);
             main_task.render();
-            TCameraCtrl::set_mode(100);
+            TCameraCtrl::set_mode(CAMERA_VIEW_FULL_SCREEN);
             TCameraCtrl::set_fullscreen_viewport();
         } else {
             update_controller_input();

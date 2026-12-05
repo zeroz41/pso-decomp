@@ -1321,7 +1321,7 @@ void TObjEneIllGill::update_charge_attack() {
                     p->apply_knockback_from_attacker(this, 2.0f * dmg);
                     *hit = p;
                     if (!is_split_screen() && local_client_id == p->get_entity_id()) {
-                        TCameraCtrl::set_shake_preset(1);
+                        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                     }
                 }
             }

@@ -1639,7 +1639,7 @@ void TBoss1Dragon::spawn_impact_crater(Vec *pos) {
         TObjBoss1Crater::create(tl_02, &position);
     }
     spawn_particle_effect_with_flags(&position, this->effectResource->particle_ids[0], 0x840);
-    TCameraCtrl::set_shake_preset(1);
+    TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
 }
 
 void TBoss1Dragon::start_rumble() {
@@ -3169,7 +3169,7 @@ void TBoss1Dragon::handleFallState(u32 reason) {
             this->impactAge = (this->impactAge + 1);
             if ((s32)this->impactAge == 4) {
                 spawn_particle_effect_with_flags(&this->position, this->effectResource->particle_ids[2], 0x40);
-                TCameraCtrl::set_shake_preset(1);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                 this->apply_landing_attack();
                 return;
             }
@@ -3964,7 +3964,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
             cam.flags = 0;
             cam.frame = 0.0f;
             cam.frame_step = 0.5f;
-            activate_camera_mode(5);
+            activate_camera_mode(CAMERA_MODE_SCRIPTED);
             cam.play(ANGLE_DEGREES(70));
             set_scripted_camera_origin(&this->position, &this->position, &this->rotation);
             break;
@@ -3974,7 +3974,7 @@ void TBoss1Dragon::update_death_state(u32 reason) {
             cam.flags = 0;
             cam.frame = 0.0f;
             cam.frame_step = 0.5f;
-            activate_camera_mode(5);
+            activate_camera_mode(CAMERA_MODE_SCRIPTED);
             cam.play(ANGLE_DEGREES(72));
             set_scripted_camera_origin(&this->position, &this->position, &this->rotation);
             break;

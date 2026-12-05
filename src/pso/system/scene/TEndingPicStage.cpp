@@ -56,7 +56,7 @@ void TEndingPicStage::set_camera() {
     Vec position = ending_camera_position;
     Vec direction = ending_camera_direction;
 
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     VecCopy(&camera.position, &position);
     VecCopy(&camera.target, &direction);
     camera.fov = 0x1693;

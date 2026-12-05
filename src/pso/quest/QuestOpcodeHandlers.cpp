@@ -2346,7 +2346,7 @@ void qst_op_npc_play(void) {
 }
 
 void qst_op_cam_quake(void) {
-    TCameraCtrl::set_shake_preset(2);
+    TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
 }
 
 void qst_op_cam_zmin(void *p) {

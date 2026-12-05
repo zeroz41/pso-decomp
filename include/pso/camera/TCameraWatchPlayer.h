@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/camera/TCameraController.h"
 
-// Camera mode 10: looks at player 0 from the position the camera params give.
+// CAMERA_MODE_WATCH_PLAYER: looks at player 0 from the position the camera params give.
 class TCameraWatchPlayer : public TCameraController {
 public:
     TCameraWatchPlayer();

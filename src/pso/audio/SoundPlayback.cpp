@@ -216,7 +216,8 @@ void apply_sound_output_mode(s32 mode) {
 }
 
 s32 is_camera_state_active() {
-    if ((TCameraCtrl::get_active_controller() == 5) || (TCameraCtrl::get_active_controller() == 9)) {
+    if ((TCameraCtrl::get_active_controller() == CAMERA_MODE_SCRIPTED) ||
+        (TCameraCtrl::get_active_controller() == CAMERA_MODE_FIXED)) {
         return 1;
     }
     return 0;

@@ -1073,7 +1073,7 @@ void TObjEneNanoDrago::begin_hidden_flight() {
 void TObjEneNanoDrago::trigger_hit_camera_shake(TObjChara *victim) {
     if ((victim == get_player_by_client_id(0)) && ((s32)cameraShakeCooldown <= 0)) {
         cameraShakeCooldown = 30;
-        TCameraCtrl::set_shake_preset(1);
+        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
     }
 }
 

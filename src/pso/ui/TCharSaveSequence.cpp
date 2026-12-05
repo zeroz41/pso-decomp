@@ -370,7 +370,7 @@ void run_single_player_char_select_frame() {
     update_keyboard_input_frame();
     Vec a = char_save_frame_camera_position;
     Vec b = char_save_frame_camera_target;
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     set_active_camera_pose(&a, &b);
     main_task.begin_frame();
     main_task.run_task();
@@ -402,7 +402,7 @@ void init_single_player_char_select_scene(void) {
     new TCameraCtrl(tl_camera);
     Vec a = char_select_camera_position;
     Vec b = char_select_camera_target;
-    TCameraCtrl::select_active_controller(9);
+    TCameraCtrl::select_active_controller(CAMERA_MODE_FIXED);
     set_active_camera_pose(&a, &b);
     new TWindowCtrlMain();
     new TCharSaveSequence();

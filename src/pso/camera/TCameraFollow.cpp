@@ -539,7 +539,7 @@ void begin_conversation_camera() {
     s32 near_heading;
     TCameraFollow *camera;
     TObjPlayer *actor;
-    if (TCameraCtrl::view_state.controller == 0) {
+    if (TCameraCtrl::view_state.controller == CAMERA_MODE_FOLLOW) {
         camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller];
         camera->set_close_up(1);
         actor = camera->actor;
@@ -596,7 +596,7 @@ s32 TCameraFollow::is_side_obstructed(s32 heading) {
 
 void end_conversation_camera() {
     TCameraFollow *camera;
-    if (TCameraCtrl::view_state.controller == 0) {
+    if (TCameraCtrl::view_state.controller == CAMERA_MODE_FOLLOW) {
         camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller];
         if (camera != NULL) {
             camera->set_close_up(0);
@@ -606,7 +606,7 @@ void end_conversation_camera() {
 
 void request_follow_camera_recenter() {
     TCameraFollow *camera;
-    if (TCameraCtrl::view_state.controller == 0) {
+    if (TCameraCtrl::view_state.controller == CAMERA_MODE_FOLLOW) {
         camera = (TCameraFollow *)camera_controller_registry[TCameraCtrl::view_state.controller];
         if (camera != NULL) {
             camera->recenter_requested = 1;

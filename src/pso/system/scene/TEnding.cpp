@@ -164,7 +164,7 @@ void TEnding::start_ending_scene() {
     new TCameraCtrl(tl_camera);
     Vec a = { 0.0f, 0.0f, 0.0f };
     Vec b = { 0.0f, 0.0f, -100.0f };
-    TCameraCtrl::select_active_controller(9);
+    TCameraCtrl::select_active_controller(CAMERA_MODE_FIXED);
     set_active_camera_pose(&a, &b);
     clear_resource_load_tasks();
     run_load_callback_table(ending_scene_callbacks, sizeof(ending_scene_callbacks));

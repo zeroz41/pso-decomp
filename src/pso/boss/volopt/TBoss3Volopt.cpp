@@ -930,7 +930,7 @@ void TBoss3Volopt::update_intro_cutscene() {
         first.flags = 0;
         first.frame = 0.0f;
         first.frame_step = 0.0f;
-        activate_camera_mode(5);
+        activate_camera_mode(CAMERA_MODE_SCRIPTED);
         first.play(ANGLE_DEGREES(55));
         state = 1;
     case 1:
@@ -944,7 +944,7 @@ void TBoss3Volopt::update_intro_cutscene() {
             second.flags = 0;
             second.frame = 0.0f;
             second.frame_step = 1.0f;
-            activate_camera_mode(5);
+            activate_camera_mode(CAMERA_MODE_SCRIPTED);
             second.play(ANGLE_DEGREES(55));
         }
         break;
@@ -1046,7 +1046,7 @@ void TBoss3Volopt::update_phase2_intro() {
     switch (state) {
     case 0:
         start_phase2();
-        activate_camera_mode(9);
+        activate_camera_mode(CAMERA_MODE_FIXED);
         set_active_camera_pose(&boss3_volopt_intro_camera_poses[0], &boss3_volopt_intro_camera_poses[1]);
         TObjPlayer::freeze_all_players();
         TWindowCtrl::suppress_all_slots();
@@ -1077,7 +1077,7 @@ void TBoss3Volopt::update_phase2_intro() {
         playback.flags = 0;
         playback.frame = 0.0f;
         playback.frame_step = 1.0f;
-        activate_camera_mode(5);
+        activate_camera_mode(CAMERA_MODE_SCRIPTED);
         playback.play(0x160A);
         set_scripted_camera_origin(&position, &position, &rotation);
         state = 4;

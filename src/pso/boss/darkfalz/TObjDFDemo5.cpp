@@ -53,7 +53,7 @@ TObjDFDemo5::TObjDFDemo5(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     for (s32 j = 0; j < ARRAY_COUNT(particle_emitters); j++) {
         particle_emitters[j] = NULL;
     }
-    activate_camera_mode(5);
+    activate_camera_mode(CAMERA_MODE_SCRIPTED);
     {
         CameraPlayback playback = { 0, 4, 0, 0.0f, 0.5f };
         Angle3 angles = { 0, this->angle, 0 };

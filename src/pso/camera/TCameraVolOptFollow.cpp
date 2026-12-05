@@ -1,4 +1,4 @@
-// The Vol Opt follow camera (mode 12), TCameraController::set_target and
+// The Vol Opt follow camera (CAMERA_MODE_VOL_OPT_FOLLOW), TCameraController::set_target and
 // TCameraFollow::set_target_yaw.
 #include "types.h"
 #include "pso/camera/TCameraVolOptFollow.h"

@@ -44,7 +44,7 @@ TBoss5GryphonDemo::TBoss5GryphonDemo(TObject *parent, s32 *done_flag, f32 frame_
         c.flags = 0;
         c.frame = this->frame;
         c.frame_step = this->frame_step;
-        activate_camera_mode(5);
+        activate_camera_mode(CAMERA_MODE_SCRIPTED);
         c.play(ANGLE_DEGREES(50));
         break;
     }
