@@ -27,6 +27,8 @@
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/system/TextGroup.h"
 
 const char *TWindowSubTradeMain::class_name = "TWindowSubTradeMain";
 
@@ -556,8 +558,8 @@ TWindowMenu *TWindowSubTradeMain::create_trade_menu() {
 
 TWindowMessageYesNo *TWindowSubTradeMain::open_confirm_yes_no() {
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(32), TWindowSubStatusDisp::get_message_10(230),
-                       get_window_layout_position(95), 282.0f);
+    open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+                       TWindowSubStatusDisp::get_message_10(230), get_window_layout_position(95), 282.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -582,8 +584,8 @@ TWindowMessageYesNo *TWindowSubTradeMain::open_option_dialog(const char *message
 
 TWindowMessageYesNo *TWindowSubTradeMain::open_confirm_prompt() {
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(32), TWindowSubStatusDisp::get_message_10(228),
-                       get_window_layout_position(95), 282.0f);
+    open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+                       TWindowSubStatusDisp::get_message_10(228), get_window_layout_position(95), 282.0f);
     window->set_menu_selected_index(1);
     return window;
 }

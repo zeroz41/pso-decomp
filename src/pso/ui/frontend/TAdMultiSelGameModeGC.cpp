@@ -29,6 +29,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
 
 s32 multi_sel_rule;
@@ -100,9 +101,12 @@ TWindowMenu *TAdMultiSelGameModeGC::build_mode_menu(s32 menu) {
         r = create_window_menu_default(&pos.p[menu], n);
         for (i = 0; i < n; i++) {
             if (is_mode_entry_enabled(menu, i)) {
-                r->add_text_entry(get_localized_text_entry(24, i + b.v[menu]), 6, i + a.v[menu]);
+                r->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, i + b.v[menu]), 6,
+                                  i + a.v[menu]);
             } else {
-                add_gray_text_entry(r, (const char *)(get_localized_text_entry(24, i + b.v[menu])), 6, i + a.v[menu]);
+                add_gray_text_entry(
+                    r, (const char *)(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, i + b.v[menu])), 6,
+                    i + a.v[menu]);
             }
             r->update_layout_height(206.0f);
             r->set_selected_index(a.v[menu]);
@@ -199,7 +203,8 @@ void TAdMultiSelGameModeGC::run_state_2() {
 void TAdMultiSelGameModeGC::run_state_1() {
     selection = cursor->selection_index();
     if (prev_selection != selection) {
-        guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(24, selection)));
+        guide->set_line(
+            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_SELECT, selection)));
     }
     if (menu != NULL) {
         menu->queue_destruction();

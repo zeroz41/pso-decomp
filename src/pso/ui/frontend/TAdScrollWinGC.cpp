@@ -16,6 +16,7 @@
 #include <ginja/TextureState.h>
 #include "pso/system/task/TObject.h"
 #include "pso/system/ControllerInputState.h"
+#include "pso/system/TextGroup.h"
 
 NJS_TEXLIST *scroll_win_texture_handle;
 
@@ -38,7 +39,7 @@ TAdScrollWinGC::TAdScrollWinGC(TObject *parent, s32 mode, const char *text) : TO
     case 0:
     case 1:
         for (i = 0; i < 10; i++) {
-            m_window->TWindowMessage::append_line(get_localized_text_entry(26, base + i), 1);
+            m_window->TWindowMessage::append_line(get_localized_text_entry(TEXT_GROUP_SCROLL_WINDOW, base + i), 1);
         }
         break;
     case 2:

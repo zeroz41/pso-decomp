@@ -48,6 +48,7 @@
 #include "pso/ui/window/LabelValueRow.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
 #include "fused.h"
+#include "pso/system/TextGroup.h"
 
 const char *TWindowMenuIconLine::class_name = "TWindowMenuIconLine";
 
@@ -627,7 +628,7 @@ void TWindowMenuIconLine::add_battle_stat_entry(s32 stat, s32 item, s32 gray_out
             }
             if (value > 0) {
                 row = (ItemListRow *)get_array_entry(entry_count);
-                row->setup_stat_line(get_localized_text_entry(16, stat + 19), value, item);
+                row->setup_stat_line(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, stat + 19), value, item);
                 if ((gray_out != 0) && (!is_current_area_item_enabled() || is_boss_area())) {
                     row->flags |= 0x80;
                 }

@@ -22,6 +22,8 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/font/MenuFontGlyphs.h"
 #include "pso/ui/MenuText.h"
+#include "pso/system/TextGroup.h"
+#include "pso/system/ControllerInputState.h"
 
 const f32 ep3_exist_cursor_pos[2] = { 89.0f, 394.0f };
 const f32 ep3_exist_cursor_size[2] = { 462.0f, 18.0f };
@@ -63,7 +65,7 @@ TAdEp3Exist::TAdEp3Exist(TObject *parent) : TObject(parent) {
     }
     new TAdBackGC(this);
     new TAdBackTxtGC(this);
-    scroll_window = new TAdScrollWinGC(this, 3, get_localized_text_entry(44, 9));
+    scroll_window = new TAdScrollWinGC(this, 3, get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, 9));
     cursor = new TAdSelectCurGC(tl_clipout, (const NJS_POINT2 *)ep3_exist_cursor_pos,
                                 (const NJS_POINT2 *)ep3_exist_cursor_size);
     cursor->append_entry(ep3_exist_cursor_pos);
@@ -159,8 +161,8 @@ void TAdEp3Exist::render() {
 
 void TAdEp3Exist::draw_message_window(void *window, void *frame_context) {
     ((TWindowBase *)window)->draw_window_frame((WindowDrawContext *)frame_context);
-    f32 x = 320.0f - (f32)(calc_text_width(get_localized_text_entry(44, 10)) >> 1U);
-    draw_menu_text_scaled(x, 394.0f, 0.8f, get_localized_text_entry(44, 10), -1);
+    f32 x = 320.0f - (f32)(calc_text_width(get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, 10)) >> 1U);
+    draw_menu_text_scaled(x, 394.0f, 0.8f, get_localized_text_entry(TEXT_GROUP_PLUS_SAVE_NOTICE, 10), -1);
 }
 
 TWindowCallBack *TAdEp3Exist::create_callback_window() {

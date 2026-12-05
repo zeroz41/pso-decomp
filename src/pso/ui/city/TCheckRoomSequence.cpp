@@ -631,8 +631,8 @@ void TCheckRoomSequence::handle_root_choice() {
         case 0:
             if (choice_menu == NULL) {
                 choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-                choice_menu->add_text_entry(get_shop_text(8), 6, 0);
-                choice_menu->add_text_entry(get_shop_text(9), 6, 1);
+                choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_DEPOSIT), 6, 0);
+                choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_TAKE), 6, 1);
                 choice_menu->calc_window_size();
                 choice_menu->align_menu_entry_positions();
                 choice_menu->set_ready_flag();
@@ -670,7 +670,7 @@ void TCheckRoomSequence::handle_root_choice() {
         case 0:
             if (choice_menu == NULL) {
                 choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-                choice_menu->add_text_entry(get_shop_text(0xA), 6, 1);
+                choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_DELETE), 6, 1);
                 choice_menu->calc_window_size();
                 choice_menu->align_menu_entry_positions();
                 choice_menu->set_ready_flag();
@@ -711,8 +711,8 @@ void TCheckRoomSequence::handle_deposit_choice() {
     case 0:
         if (choice_menu == NULL) {
             choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-            choice_menu->add_text_entry(get_shop_text(2), 6, 0);
-            choice_menu->add_text_entry(get_shop_text(3), 6, 1);
+            choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_MESETA), 6, 0);
+            choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_ITEM), 6, 1);
             choice_menu->calc_window_size();
             choice_menu->align_menu_entry_positions();
             choice_menu->set_ready_flag();
@@ -753,8 +753,8 @@ void TCheckRoomSequence::handle_withdraw_choice() {
     case 0:
         if (choice_menu == NULL) {
             choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-            choice_menu->add_text_entry(get_shop_text(2), 6, 0);
-            choice_menu->add_text_entry(get_shop_text(3), 6, 1);
+            choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_MESETA), 6, 0);
+            choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_ITEM), 6, 1);
             choice_menu->calc_window_size();
             choice_menu->align_menu_entry_positions();
             choice_menu->set_ready_flag();

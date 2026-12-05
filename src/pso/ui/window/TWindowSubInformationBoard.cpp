@@ -26,6 +26,8 @@
 #include "pso/network/TProtocol.h"
 #include "pso/network/InfoBoardState.h"
 #include "pso/network/InfoBoardRequests.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/system/TextGroup.h"
 
 const char *TWindowSubInformationBoard::class_name = "TWindowSubInformationBoard";
 
@@ -171,8 +173,8 @@ void TWindowSubInformationBoard::render() {}
 
 TWindowMenu *TWindowSubInformationBoard::create_info_board_menu() {
     TWindowMenu *list;
-    list =
-        create_titled_window_menu_default(get_window_layout_position(164), 2, TWindowSubStatusDisp::get_message_10(29));
+    list = create_titled_window_menu_default(get_window_layout_position(164), 2,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(279)), 6, 3);
     } else {
@@ -196,7 +198,7 @@ TWindowMenu *TWindowSubInformationBoard::create_board_menu() {
         return NULL;
     }
     w = create_titled_window_menu_default(get_window_layout_position(166), 12,
-                                          TWindowSubStatusDisp::get_message_10(29));
+                                          TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     // The packet's header flags carry the entry count; an entry with no text is listed grayed out.
     n = board->header.flags;
     it = board->entries;

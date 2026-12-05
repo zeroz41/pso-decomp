@@ -63,6 +63,7 @@
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "pso/ui/frontend/CardFileAccess.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 static s16 debug_chunk_a_strips[59] = {
 #include "assets/debug_chunk_a_strips.inc"
@@ -1122,13 +1123,13 @@ void TObjBoss2Tunnel::show_message_and_wait(s32 message) {
         switch (message) {
         case -2:
         case -9:
-            win->append_line(get_localized_text_entry(36, 3), 3);
+            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 3), 3);
             break;
         case -4:
-            win->append_line(get_localized_text_entry(36, 13), 3);
+            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 13), 3);
             break;
         default:
-            win->append_line(get_localized_text_entry(36, 12), 3);
+            win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 12), 3);
             break;
         }
         win->set_depth(36900.0f);
@@ -1179,7 +1180,7 @@ s32 TObjBoss2Tunnel::run_confirm_message_loop() {
     s32 frames;
     win = TWindowMessage::create((const NJS_POINT2 *)window_pos, window_size, (u32)1, 4);
     if (win != NULL) {
-        win->append_line(get_localized_text_entry(36, 11), 3);
+        win->append_line(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 11), 3);
         win->set_depth(36900.0f);
     }
     win->complete_reveal();

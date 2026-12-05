@@ -245,7 +245,7 @@ TQuestListChallenge::TQuestListChallenge(TObject *parent, TShopWindowBase *seque
         } else {
             entries = quest_list_challenge2_stage_table;
         }
-        text_group = 15;
+        text_group = SHOP_TEXT_GROUP_CHALLENGE_STAGES;
         count = calc_min_challenge_progress() + 1;
         episode = get_episode();
         limit = 5;

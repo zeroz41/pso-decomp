@@ -24,6 +24,7 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/ListPageIndicator.h"
 #include "pso/player/PlayerRequirementStats.h"
+#include "pso/system/TextGroup.h"
 
 const char *TWindowSubStatusDisp::class_name = "TWindowSubStatusDisp";
 
@@ -482,15 +483,15 @@ void TWindowSubStatusDisp::vt3() {
     label = (WindowTextEntry *)get_array_entry(0);
     set_text_entry_string(label, TWindowSubStatusDisp::get_message_10(142), 0);
     label = (WindowTextEntry *)get_array_entry(1);
-    set_text_entry_string(label, get_localized_text_entry(16, 6), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 6), 0);
     label = (WindowTextEntry *)get_array_entry(4);
-    set_text_entry_string(label, get_localized_text_entry(16, 7), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 7), 0);
     label = (WindowTextEntry *)get_array_entry(7);
-    set_text_entry_string(label, get_localized_text_entry(16, 8), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 8), 0);
     label = (WindowTextEntry *)get_array_entry(10);
-    set_text_entry_string(label, get_localized_text_entry(16, 9), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 9), 0);
     label = (WindowTextEntry *)get_array_entry(13);
-    set_text_entry_string(label, get_localized_text_entry(16, 14), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 14), 0);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(3));
     number->value = (s32)TAdSinglePlyChrSelectGC::get_online_first_place_count((u16)this->client_index);
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(6));
@@ -518,13 +519,13 @@ void TWindowSubStatusDisp::vt7() {
     label = (WindowTextEntry *)get_array_entry(0);
     set_text_entry_string(label, TWindowSubStatusDisp::get_message_10(143), 0);
     label = (WindowTextEntry *)get_array_entry(1);
-    set_text_entry_string(label, get_localized_text_entry(16, 6), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 6), 0);
     label = (WindowTextEntry *)get_array_entry(4);
-    set_text_entry_string(label, get_localized_text_entry(16, 7), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 7), 0);
     label = (WindowTextEntry *)get_array_entry(7);
-    set_text_entry_string(label, get_localized_text_entry(16, 8), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 8), 0);
     label = (WindowTextEntry *)get_array_entry(10);
-    set_text_entry_string(label, get_localized_text_entry(16, 9), 0);
+    set_text_entry_string(label, get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 9), 0);
     ((WindowTextEntry *)get_array_entry(13))->hide();
     ((WindowTextEntry *)get_array_entry(14))->hide();
     number = static_cast<TWindowLayoutNumber *>(get_array_entry(3));

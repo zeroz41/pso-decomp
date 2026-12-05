@@ -159,7 +159,7 @@ void TShopItemListWindow::build_item_list() {
         }
     }
     if (item_list == NULL) {
-        item_list = create_item_list_window(get_shop_text(0x2D), item_count, player->get_entity_id());
+        item_list = create_item_list_window(get_shop_text(SHOP_TEXT_TOOLS_SHOP), item_count, player->get_entity_id());
     } else {
         item_list->reset_list();
     }
@@ -296,8 +296,8 @@ void TShopItemListWindow::prepare_tool_purchase() {
             return;
         }
         confirm_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-        confirm_menu->add_text_entry(get_shop_text(4), 6, 0);
-        confirm_menu->add_text_entry(get_shop_text(5), 6, 1);
+        confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY), 6, 0);
+        confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
         confirm_menu->calc_window_size();
         confirm_menu->align_menu_entry_positions();
         confirm_menu->set_ready_flag();
@@ -319,8 +319,8 @@ void TShopItemListWindow::handle_amount_confirm() {
         if (quantity_input != NULL && quantity_input->is_confirmed()) {
             if (confirm_menu == NULL) {
                 confirm_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-                confirm_menu->add_text_entry(get_shop_text(4), 6, 0);
-                confirm_menu->add_text_entry(get_shop_text(5), 6, 1);
+                confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY), 6, 0);
+                confirm_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY_CANCEL), 6, 1);
                 confirm_menu->calc_window_size();
                 confirm_menu->align_menu_entry_positions();
                 confirm_menu->set_ready_flag();

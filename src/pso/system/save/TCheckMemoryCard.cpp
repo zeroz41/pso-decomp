@@ -16,6 +16,7 @@
 #include "pso/ui/window/TWindowSubComCardList.h"
 #include "pso/ui/window/TWindowSubStatusDisp.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
+#include "pso/system/TextGroup.h"
 
 LAYOUT_ASSERT(CheckMemoryCardState_size, sizeof(CheckMemoryCardState) == 0x18);
 LAYOUT_ASSERT(CheckMemoryCardState_run_offset, offsetof(CheckMemoryCardState, run) == 0xC);
@@ -25,7 +26,7 @@ const char *TCheckMemoryCard::class_name = "TCheckMemoryCard";
 static const NJS_POINT2 check_memory_card_message_pos = { 46.0f, 131.0f };
 static const f32 check_memory_card_message_size[2] = { 548.0f, 220.0f };
 static const CheckMemoryCardText check_memory_card_text[1] = {
-    { 0xB, 0x62, 0xA },
+    { TEXT_GROUP_GAME_MESSAGES, 0x62, 0xA },
 };
 static const NJS_POINT2 check_memory_card_menu_pos = {
     20.0f + check_memory_card_message_pos.x,
@@ -304,10 +305,10 @@ void TCheckMemoryCard::create_card_message(s32 kind, s32 sel, s32 sub_entry, s32
     }
     text = get_localized_text_entry(group, entry);
     if (sub_entry >= 0) {
-        sub_text = get_localized_text_entry(28, sub_entry);
+        sub_text = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, sub_entry);
     }
     if (alt_sub_entry >= 0) {
-        sub_text = get_localized_text_entry(28, alt_sub_entry);
+        sub_text = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, alt_sub_entry);
     }
     create_message_and_menu(text, sel, sub_text, 0);
 }

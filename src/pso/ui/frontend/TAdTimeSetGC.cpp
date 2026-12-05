@@ -37,6 +37,7 @@
 #include "pso/audio/MusicControl.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "fused.h"
+#include "pso/system/TextGroup.h"
 
 // The CharacterPreview/TAdPlyStatusGC accessors come first in .text, ahead of the deferred rest of the file.
 #pragma push
@@ -333,8 +334,9 @@ void TAdTimeSetGC::reset_on_load_complete() {
 
 void TAdTimeSetGC::open_char_select() {
     create_backgrounds();
-    strcpy(text, get_localized_text_entry(28, 8));
-    close_and_dispatch(text, 1, get_localized_text_entry(28, 41), get_localized_text_entry(28, 22));
+    strcpy(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 8));
+    close_and_dispatch(text, 1, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 41),
+                       get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 22));
 }
 
 void TAdTimeSetGC::handle_confirm_menu() {
@@ -395,7 +397,7 @@ void TAdTimeSetGC::update_load_countdown() {
 
 void TAdTimeSetGC::close_scene() {
     create_backgrounds();
-    close_and_dispatch(get_localized_text_entry(28, 9), -1, 0, 0);
+    close_and_dispatch(get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 9), -1, 0, 0);
 }
 
 void TAdTimeSetGC::run_state_8() {
@@ -428,7 +430,7 @@ void TAdTimeSetGC::update_timer() {
 
 void TAdTimeSetGC::enter_state_10() {
     create_backgrounds();
-    close_and_dispatch(get_localized_text_entry(28, 10), -1, 0, 0);
+    close_and_dispatch(get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 10), -1, 0, 0);
 }
 
 void TAdTimeSetGC::advance_when_load_done() {
@@ -546,7 +548,7 @@ void TAdTimeSetGC::update_close_on_load() {
 
 void TAdTimeSetGC::enter_state_16() {
     create_backgrounds();
-    close_and_dispatch(get_localized_text_entry(28, 11), 1, 0, 0);
+    close_and_dispatch(get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 11), 1, 0, 0);
     if (calendar != NULL) {
         calendar->enable_calendar_draw();
     }
@@ -569,8 +571,8 @@ void TAdTimeSetGC::run_state_16() {
 
 void TAdTimeSetGC::enter_state_17() {
     create_backgrounds();
-    strcpy(text, get_localized_text_entry(28, 37));
-    close_and_dispatch(text, -2, get_localized_text_entry(28, 22), 0);
+    strcpy(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 37));
+    close_and_dispatch(text, -2, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 22), 0);
 }
 
 void TAdTimeSetGC::run_states_17_18() {
@@ -585,21 +587,21 @@ void TAdTimeSetGC::run_states_17_18() {
 
 void TAdTimeSetGC::enter_state_18() {
     create_backgrounds();
-    strcpy(text, get_localized_text_entry(28, 39));
-    close_and_dispatch(text, -2, get_localized_text_entry(28, 22), 0);
+    strcpy(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 39));
+    close_and_dispatch(text, -2, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 22), 0);
 }
 
 void TAdTimeSetGC::enter_state_19() {
     create_backgrounds();
-    strcpy(text, get_localized_text_entry(28, 38));
-    close_and_dispatch(text, -2, get_localized_text_entry(28, 22), 0);
+    strcpy(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 38));
+    close_and_dispatch(text, -2, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 22), 0);
 }
 
 void TAdTimeSetGC::init_menu_window() {
     create_backgrounds();
-    strcpy(text, get_localized_text_entry(28, 1));
+    strcpy(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 1));
     strcat(text, "\n");
-    close_and_dispatch(text, -2, get_localized_text_entry(28, 22), 0);
+    close_and_dispatch(text, -2, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 22), 0);
 }
 
 void TAdTimeSetGC::run_states_19_21() {
@@ -633,23 +635,24 @@ void TAdTimeSetGC::build_selection_summary() {
     create_backgrounds();
     text[0] = 0;
     if (load_status & 0x80) {
-        strcat(text, get_localized_text_entry(28, 29));
+        strcat(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 29));
         strcat(text, "\n");
     }
     if (load_status & 0x100) {
-        strcat(text, get_localized_text_entry(28, 30));
+        strcat(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 30));
         strcat(text, "\n");
     }
     if (load_status & 0x200) {
-        strcat(text, get_localized_text_entry(28, 31));
+        strcat(text, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 31));
         strcat(text, "\n");
     }
-    close_and_dispatch(text, 1, get_localized_text_entry(28, 42), get_localized_text_entry(28, 43));
+    close_and_dispatch(text, 1, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 42),
+                       get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 43));
 }
 
 void TAdTimeSetGC::create_result_bg() {
     create_backgrounds();
-    close_and_dispatch(get_localized_text_entry(28, 28), -1, 0, 0);
+    close_and_dispatch(get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 28), -1, 0, 0);
 }
 
 void TAdTimeSetGC::result_bg_exit_stub() {}
@@ -658,24 +661,26 @@ void TAdTimeSetGC::show_confirm_dialog() {
     const char *files;
     s32 flags;
 
-    files = get_localized_text_entry(28, 24);
+    files = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 24);
     flags = load_status;
     if (!(flags & 0x400)) {
         switch (flags & 0x1800) {
         case 0x1800:
-            files = get_localized_text_entry(28, 25);
+            files = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 25);
             break;
         case 0x800:
-            files = get_localized_text_entry(28, 26);
+            files = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 26);
             break;
         case 0x1000:
-            files = get_localized_text_entry(28, 27);
+            files = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 27);
             break;
         }
     }
-    sprintf(text, "%s\n%s\n%s", get_localized_text_entry(28, 23), files, get_localized_text_entry(28, 20));
+    sprintf(text, "%s\n%s\n%s", get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 23), files,
+            get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 20));
     create_backgrounds();
-    close_and_dispatch(text, 1, get_localized_text_entry(28, 21), get_localized_text_entry(28, 22));
+    close_and_dispatch(text, 1, get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 21),
+                       get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 22));
 }
 
 void TAdTimeSetGC::run_state_23() {
@@ -871,13 +876,13 @@ void TAdTimeSetGC::open_message_choice_by_entries(s32 entry, s32 sel, s32 first_
     const char *text;
     const char *first_text;
 
-    text = get_localized_text_entry(28, entry);
+    text = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, entry);
     first_text = 0;
     if (first_entry >= 0) {
-        first_text = get_localized_text_entry(28, first_entry);
+        first_text = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, first_entry);
     }
     if (second_entry >= 0) {
-        first_text = get_localized_text_entry(28, second_entry);
+        first_text = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, second_entry);
     }
     open_message_choice(text, sel, first_text, 0);
 }
@@ -1065,19 +1070,21 @@ void T_ATS_DrawCalendar::render() {
 
     if (visible != 0) {
         T_ATS_DrawCalendarPos p = pos;
-        s = get_localized_text_entry(28, 12);
+        s = get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 12);
         draw_menu_font_string_white(s, __fnmsubs(0.5f, (f32)calc_text_width(s), p.x), p.y);
         p.y += 30.0f;
         getDateStamp(&date);
         wd = date.weekday + 13;
         switch (current_language) {
         case LANGUAGE_JAPANESE:
-            sprintf(buf, "%d/%02d/%02d %s", date.year, date.month, date.day, get_localized_text_entry(28, wd));
+            sprintf(buf, "%d/%02d/%02d %s", date.year, date.month, date.day,
+                    get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, wd));
             s = buf;
             w = -0.5f * (f32)calc_text_width(s);
             break;
         default:
-            sprintf(buf, "%02d/%02d/%d %s", date.month, date.day, date.year, get_localized_text_entry(28, wd));
+            sprintf(buf, "%02d/%02d/%d %s", date.month, date.day, date.year,
+                    get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, wd));
             s = buf;
             w = -0.5f * (f32)calc_fullwidth_text_width(s);
             break;

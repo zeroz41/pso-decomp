@@ -27,6 +27,8 @@
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/DeferredPackets.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/system/TextGroup.h"
 
 class TChCrTagPlBack;
 #include "pso/ui/window/TWindowComCard.h"
@@ -1104,8 +1106,8 @@ void TWindowSubComCard::render() {}
 TWindowMenu *TWindowSubComCard::create_menu() {
     TWindowMenu *list;
 
-    list =
-        create_titled_window_menu_default(get_window_layout_position(127), 6, TWindowSubStatusDisp::get_message_10(29));
+    list = create_titled_window_menu_default(get_window_layout_position(127), 6,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(82)), 6, 3);
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(83)), 6, 11);
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(84)), 6, 29);
@@ -1138,8 +1140,8 @@ TWindowMenu *TWindowSubComCard::create_send_action_menu() {
 
 TWindowMenu *TWindowSubComCard::create_contact_menu() {
     TWindowMenu *list;
-    list =
-        create_titled_window_menu_default(get_window_layout_position(139), 2, TWindowSubStatusDisp::get_message_10(29));
+    list = create_titled_window_menu_default(get_window_layout_position(139), 2,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(87)), 6, 33);
     if (get_current_floor_area() == AREA_LOBBY) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(88)), 6, 37);
@@ -1187,8 +1189,8 @@ TWindowMenu *TWindowSubComCard::create_single_entry_window() {
 TWindowMenu *TWindowSubComCard::open_menu() {
     TWindowMenu *list;
 
-    list =
-        create_titled_window_menu_default(get_window_layout_position(135), 5, TWindowSubStatusDisp::get_message_10(29));
+    list = create_titled_window_menu_default(get_window_layout_position(135), 5,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(89)), 6, 15);
     } else {
@@ -1208,8 +1210,8 @@ TWindowMessageYesNo *TWindowSubComCard::confirm_and_free() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(32), TWindowSubStatusDisp::get_message_10(57),
-                       get_window_layout_position(136), 205.0f);
+    open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+                       TWindowSubStatusDisp::get_message_10(57), get_window_layout_position(136), 205.0f);
     dialog->set_menu_selected_index(1);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
@@ -1229,8 +1231,8 @@ TWindowMessageYesNo *TWindowSubComCard::open_yesno_dialog() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
-    open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(32), TWindowSubStatusDisp::get_message_10(256),
-                       get_window_layout_position(151), 213.0f);
+    open_yes_no_prompt(dialog, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+                       TWindowSubStatusDisp::get_message_10(256), get_window_layout_position(151), 213.0f);
     dialog->set_menu_selected_index(1);
     dialog->set_choice_menu_flag70_bit10();
     return dialog;
@@ -1424,8 +1426,8 @@ TWindowMessage *TWindowSubComCard::open_mode4_window() {
 
 TWindowMenu *TWindowSubComCard::create_menu_window() {
     TWindowMenu *list;
-    list =
-        create_titled_window_menu_default(get_window_layout_position(143), 2, TWindowSubStatusDisp::get_message_10(29));
+    list = create_titled_window_menu_default(get_window_layout_position(143), 2,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     list->add_text_entry((TWindowSubStatusDisp::get_message_10(87)), 6, 33);
     if (get_current_floor_area() == AREA_LOBBY) {
         list->add_text_entry((TWindowSubStatusDisp::get_message_10(88)), 6, 37);
@@ -1455,8 +1457,8 @@ TWindowMenu *TWindowSubComCard::create_block_sender_menu() {
 
 TWindowMenu *TWindowSubComCard::create_card_action_window() {
     TWindowMenu *menu;
-    menu =
-        create_titled_window_menu_default(get_window_layout_position(147), 3, TWindowSubStatusDisp::get_message_10(29));
+    menu = create_titled_window_menu_default(get_window_layout_position(147), 3,
+                                             TWindowSubStatusDisp::get_message_10(TEXT_MENU_SELECT_TITLE));
     menu->add_text_entry((TWindowSubStatusDisp::get_message_10(253)), 6, 65);
     menu->add_text_entry((TWindowSubStatusDisp::get_message_10(254)), 6, 69);
     menu->add_text_entry((TWindowSubStatusDisp::get_message_10(255)), 6, 74);

@@ -36,6 +36,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/frontend/TAdMultiSelGameModeGC.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/system/TextGroup.h"
 
 const vec2f single_chr_select_item_rect_table[4] = {
     { 131.0f, 182.0f },
@@ -220,7 +221,8 @@ void TAdSinglePlyChrSelectGC::cleanup() {
         return;
     }
     if (this->slot_window->get_state() == 14) {
-        this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(30, 0)));
+        this->guide->set_line(
+            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 0)));
         this->guide->set_line(1, "");
         this->state = 1;
     }
@@ -379,12 +381,15 @@ void TAdSinglePlyChrSelectGC::handle_slot_selection() {
             player->request_state(2);
             if (TAdSinglePlyChrSelectGC::check_flag(1) != 0U) {
                 flag_notice_shown = 1;
-                this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(30, 5)));
-                this->guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(30, 6)));
+                this->guide->set_line(
+                    0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 5)));
+                this->guide->set_line(
+                    1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 6)));
             }
         }
         if (flag_notice_shown == 0) {
-            this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(30, 0)));
+            this->guide->set_line(
+                0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 0)));
             this->guide->set_line(1, "");
         }
         this->last_cursor_index = cursor->selection_index();
@@ -616,15 +621,15 @@ TWindowMenu *TAdSinglePlyChrSelectGC::create_chr_warp(NJS_POINT2 *pos) {
 
     if (can_pay_fee()) {
         menu = create_window_menu_default(pos, 4);
-        menu->add_text_entry(get_localized_text_entry(30, 1), 6, 0);
-        menu->add_text_entry(get_localized_text_entry(30, 2), 6, 1);
-        menu->add_text_entry(get_localized_text_entry(30, 3), 6, 2);
-        menu->add_text_entry(get_localized_text_entry(30, 4), 6, 3);
+        menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 1), 6, 0);
+        menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 2), 6, 1);
+        menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 3), 6, 2);
+        menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 4), 6, 3);
     } else {
         menu = create_window_menu_default(pos, 3);
-        menu->add_text_entry(get_localized_text_entry(30, 1), 6, 0);
-        menu->add_text_entry(get_localized_text_entry(30, 3), 6, 2);
-        menu->add_text_entry(get_localized_text_entry(30, 4), 6, 3);
+        menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 1), 6, 0);
+        menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 3), 6, 2);
+        menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_SINGLE_CHARACTER_SELECT, 4), 6, 3);
     }
     menu->calc_window_size();
     menu->align_menu_entry_positions();

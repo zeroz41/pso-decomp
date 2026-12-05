@@ -28,6 +28,7 @@
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 static const ChrSelPlateLayout chr_sel_b_slot_plate_layout = { 180.0f, 38.0f, { 0xBC, 0x98, 0x36, 0x00 }, 0 };
 // Plate positions of the four entries
@@ -847,7 +848,8 @@ PlayerSlotLabel *TAdChrSelBSlotGC::build_slot_entry(s32 index, s32 slot, const C
     CardSlotSummary *e = get_secondary_slot_summary(slot);
     chr_select_b_slot_entry.slot = index;
     chr_select_b_slot_entry.name =
-        e != NULL ? e->name : reinterpret_cast<const char *>(get_localized_text_entry(22, 28));
+        e != NULL ? e->name
+                  : reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 28));
     chr_select_b_slot_entry.level = e != NULL ? e->level + 1 : 0;
     copy_vec2(&chr_select_b_slot_entry.position, (void *)pos);
     return &chr_select_b_slot_entry;

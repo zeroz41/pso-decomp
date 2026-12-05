@@ -29,6 +29,8 @@
 #include "pso/technique/TechniqueParams.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/TextGroup.h"
+#include "pso/system/ControllerInputState.h"
 // get_technique_name, for draw_technique_row off CodeWarrior (CodeWarrior declares its short-id view below).
 #ifndef __MWERKS__
 #include "pso/ui/chat/SymbolChatCommand.h"
@@ -333,7 +335,7 @@ TWindowSubTechnique::TWindowSubTechnique(TWindowMainMenu *parent, s32 client) : 
 }
 
 const char *get_technique_description_text(s32 technique) {
-    return text_language_group_table[5][technique];
+    return text_language_group_table[TEXT_GROUP_TECHNIQUE_DESCRIPTIONS][technique];
 }
 
 void TWindowMenu::show_selection_highlight() {

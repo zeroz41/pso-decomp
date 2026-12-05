@@ -15,6 +15,8 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/network/InfoBoardRequests.h"
+#include "pso/system/TextGroup.h"
+#include "pso/system/ControllerInputState.h"
 
 extern "C" {
 
@@ -96,7 +98,7 @@ void TSnapshotFileSetup::run_task() {
         case -8:
             if ((this->state == 4) && ((s32)this->shown_message != 15)) {
                 this->shown_message = 15;
-                open_confirm_dialog(get_localized_text_entry(22, 5), 0);
+                open_confirm_dialog(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 5), 0);
             }
             break;
         }
@@ -259,7 +261,7 @@ void TSnapshotFileSetup::render() {
 void TSnapshotFileSetup::set_option_and_confirm(s32 option, s32 yes_no) {
     if (option != (s32)this->shown_message) {
         this->shown_message = option;
-        open_confirm_dialog(get_localized_text_entry(36, option), yes_no);
+        open_confirm_dialog(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, option), yes_no);
     }
 }
 

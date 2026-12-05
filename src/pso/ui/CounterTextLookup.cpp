@@ -41,7 +41,7 @@ void free_singleton() {
 
 const char *get_shop_text(s32 index) {
     if (shop_text_groups != NULL) {
-        return (**shop_text_groups)[index];
+        return (*shop_text_groups)[SHOP_TEXT_GROUP_SHOPS][index];
     }
     return quest_and_shop_error_text;
 }

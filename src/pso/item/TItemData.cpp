@@ -46,6 +46,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/system/TextGroup.h"
 
 static const ItemIconIndexTable item_icon_index_by_category_table = { { 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,
                                                                         1, 3, 2 } };
@@ -59,11 +60,11 @@ const char *TWindowSubStatusDisp::get_meseta_unit() {
 }
 
 const char *get_text_collection(s32 index) {
-    return text_language_group_table[0][index];
+    return text_language_group_table[TEXT_GROUP_ITEM_NAMES][index];
 }
 
 const char *get_item_description_text(s32 name) {
-    return text_language_group_table[1][name];
+    return text_language_group_table[TEXT_GROUP_ITEM_DESCRIPTIONS][name];
 }
 
 s32 TObjPlayer::can_use_more_materials_for_class() {

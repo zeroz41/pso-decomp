@@ -47,6 +47,7 @@
 #include "pso/enemy/dimedian/TObjEneDimedian.h"
 #include "pso/weapon/TItemWeapon.h"
 #include "fused.h"
+#include "pso/system/TextGroup.h"
 #include "pso/player/PlayerClassFlags.h"
 
 #pragma inline_depth(1)
@@ -187,7 +188,7 @@ s32 HelpItemStatCompareRow::get_value() {
 }
 
 const char *get_help_text_string(s32 id) {
-    return text_language_group_table[6][id];
+    return text_language_group_table[TEXT_GROUP_HELP][id];
 }
 
 TWindowHelpItem::TWindowHelpItem(const NJS_POINT2 *pos, s32 idx)
@@ -378,7 +379,7 @@ void TWindowHelpItem::dispatch_item_help() {
         } else {
             help_flags &= ~2;
             lock_page_flip();
-            init_text(get_localized_text_entry(16, ((s32)primary_id & 0xF) + 24));
+            init_text(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, ((s32)primary_id & 0xF) + 24));
         }
     } else if (active_item->is_wrapped()) {
         help_flags &= ~2;

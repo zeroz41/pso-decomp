@@ -11,6 +11,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/network/client_id.h"
 #include "pso/network/protocol/subcmd_6x.h"
+#include "pso/system/TextGroup.h"
 
 SymbolChatPreset symbol_chat_receive_buffer;
 #pragma inline_depth(1)
@@ -43,6 +44,6 @@ void handle_6x07_symbol_chat(G_SymbolChat_6x07 *command) {
 extern "C" {
 
 const char *get_technique_name(s32 id) {
-    return text_language_group_table[4][id];
+    return text_language_group_table[TEXT_GROUP_TECHNIQUE_NAMES][id];
 }
 }

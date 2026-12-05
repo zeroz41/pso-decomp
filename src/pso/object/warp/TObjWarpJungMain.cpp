@@ -37,6 +37,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 const char *bm_obj_warp_jung_model_names[3] = { "fe_obj_warp_dodai.gj", "fe_obj_warp_jogo_light.gj", NULL };
 __declspec(section ".data") const char *bm_obj_warp_jung_motion_names[2] = { "fe_obj_warp_jogo_light.njm", NULL };
@@ -45,7 +46,7 @@ BmlResourceDescriptor jungle_warp_beam_resource_descriptor = {
 };
 const char *warp_jung_name = "TObjWarpJung";
 const char *warp_jung_main_name = "TObjWarpJungMain";
-// Text ids (group 9) of the three menu entries, and the area each one warps to.
+// Text ids (TEXT_GROUP_FLOOR_NAMES) of the three menu entries, and the area each one warps to.
 s32 jungle_warp_destination_text_ids[3] = { 0x16, 0x18, 0x19 };
 s32 jungle_warp_destination_ids[3] = { 6, 8, 9 };
 
@@ -233,7 +234,8 @@ void TObjWarpJungMain::open_confirm_window(s32 client_id) {
     if (menu_window == NULL) {
         menu_window = create_window_menu(get_window_layout_position(50), 3, client_id);
         for (i = 0; i < ARRAY_COUNT(jungle_warp_destination_text_ids); i++) {
-            menu_window->add_text_entry(get_localized_text_entry(9, jungle_warp_destination_text_ids[i]), 0xE, i);
+            menu_window->add_text_entry(
+                get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, jungle_warp_destination_text_ids[i]), 0xE, i);
         }
         menu_window->calc_window_size();
         menu_window->align_menu_entry_positions();

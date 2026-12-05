@@ -8,6 +8,8 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/system/TextGroup.h"
 class TChCrTagPlBack;
 #include "pso/ui/window/TWindowSubTrade.h"
 #include "pso/network/TLobby.h"
@@ -191,8 +193,8 @@ TWindowMessageYesNo *TWindowSubTrade::open_trade_confirm_prompt(s32 client) {
     }
     text_builder_append(TWindowSubStatusDisp::get_message_10(214));
     prompt = (TWindowMessageYesNo *)TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(prompt, (TWindowSubStatusDisp::get_message_10(32)), (get_shared_text_buffer()),
-                       get_window_layout_position(91), 384.0f);
+    open_yes_no_prompt(prompt, (TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE)),
+                       (get_shared_text_buffer()), get_window_layout_position(91), 384.0f);
     prompt->set_menu_selected_index(1);
     prompt->set_choice_menu_flag70_bit10();
     return prompt;

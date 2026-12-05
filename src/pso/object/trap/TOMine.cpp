@@ -5,6 +5,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/TextGroup.h"
 struct game_command_header;
 
 #include "types.h"
@@ -540,7 +541,7 @@ void TOMine::update_state() {
 }
 
 const char *TOMine::get_name() {
-    return get_localized_text_entry(16, 16);
+    return get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, TEXT_BATTLE_MODE_TRAP);
 }
 
 void TOMine::vfunc_85() {}

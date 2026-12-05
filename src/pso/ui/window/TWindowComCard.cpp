@@ -24,6 +24,7 @@
 #include "pso/object/DisplayNames.h"
 #include "pso/network/client_id.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 ComCardLayout com_card_layout_entries = {
     6,
@@ -79,7 +80,7 @@ void WindowSpritePart::set_help_mode(s32 help_mode) {
 }
 
 const char *get_class_name_text(s32 class_index) {
-    return text_language_group_table[7][class_index];
+    return text_language_group_table[TEXT_GROUP_CLASS_NAMES][class_index];
 }
 
 s8 GuildCardEntry::get_language() {

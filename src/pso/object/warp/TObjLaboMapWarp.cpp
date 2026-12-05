@@ -80,6 +80,7 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include <ginja/MatrixReflect.h>
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 s32 city_main_warp_enabled_destinations;
 
@@ -102,9 +103,9 @@ BmlResourceDescriptor bm_obj_warp_labo_resource_descriptor = {
     "bm_obj_warp_labo.bml", bm_obj_warp_labo_model_names, bm_obj_warp_labo_motion_names, 2, 1,
 };
 
-// Group-9 text ids of the city warp menu entries, per episode. The episode 1 tables (these text ids and
-// episode1_city_warp_floor_destinations) have 16 entries, but open_confirm_window walks 17 mask bits in
-// both episodes: a set bit 16 would read the first entry of the table that follows.
+// Text ids (TEXT_GROUP_FLOOR_NAMES) of the city warp menu entries, per episode. The episode 1 tables (these text ids
+// and episode1_city_warp_floor_destinations) have 16 entries, but open_confirm_window walks 17 mask bits in both
+// episodes: a set bit 16 would read the first entry of the table that follows.
 const s32 episode1_city_warp_text_ids[16] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F,
 };
@@ -123,8 +124,8 @@ const s32 episode2_city_warp_floor_destinations[17] = {
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
 };
 
-// Group-9 text ids of the three map warp destinations ("GOVERNOR", "CITY", "LABO" in the debug
-// name tables), indexed by set_params[2] in TObjLaboMapWarp__vt13 and TObjCityMapWarp__vt13.
+// Text ids (TEXT_GROUP_FLOOR_NAMES) of the three map warp destinations ("GOVERNOR", "CITY", "LABO" in the debug name
+// tables), indexed by set_params[2] in TObjLaboMapWarp__vt13 and TObjCityMapWarp__vt13.
 const s32 map_warp_dest_text_ids[3] = { 0x22, 0x23, 0x10 };
 
 const char *TObjCityMainWarp::class_name = "TObjCityMainWarp";
@@ -439,8 +440,9 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
                         if (get_game_play_mode() == 1) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k);
                         } else {
-                            menu_window->add_text_entry(get_localized_text_entry(9, episode1_city_warp_text_ids[j]),
-                                                        0xE, k);
+                            menu_window->add_text_entry(
+                                get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, episode1_city_warp_text_ids[j]), 0xE,
+                                k);
                         }
                         k++;
                     }
@@ -451,8 +453,9 @@ void TObjCityMainWarp::open_confirm_window(s32 client_id) {
                         if (get_game_play_mode() == 1) {
                             menu_window->add_text_entry(get_area_title(), 0xE, k2);
                         } else {
-                            menu_window->add_text_entry(get_localized_text_entry(9, episode2_city_warp_text_ids[j2]),
-                                                        0xE, k2);
+                            menu_window->add_text_entry(
+                                get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, episode2_city_warp_text_ids[j2]), 0xE,
+                                k2);
                         }
                         k2++;
                     }
@@ -563,7 +566,7 @@ void *TObjCityAreaWarp::create(ObjectSetData *set_data) {
 void TObjCityAreaWarp::open_confirm_window(s32 client_id) {
     if (menu_window == NULL) {
         menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
-        menu_window->add_text_entry(get_localized_text_entry(9, 36), 0xA, 0, -1);
+        menu_window->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, 36), 0xA, 0, -1);
         menu_window->set_flag70_bit10();
         menu_window->disable_input();
         menu_window->calc_window_size();
@@ -630,8 +633,8 @@ void TObjCityMapWarp::open_confirm_window(s32 client_id) {
     if (playerPopups[client_id] == NULL) {
         playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
         clamp_destination_index();
-        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, map_warp_dest_text_ids[set_params[2]]), 0xA,
-                                                0, -1);
+        playerPopups[client_id]->add_text_entry(
+            get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, map_warp_dest_text_ids[set_params[2]]), 0xA, 0, -1);
         playerPopups[client_id]->set_flag70_bit10();
         playerPopups[client_id]->disable_input();
         playerPopups[client_id]->calc_window_size();
@@ -732,8 +735,8 @@ void TObjLaboMapWarp::open_confirm_window(s32 client_id) {
     if (playerPopups[client_id] == NULL) {
         playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
         clamp_index();
-        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, map_warp_dest_text_ids[set_params[2]]), 0xA,
-                                                0, -1);
+        playerPopups[client_id]->add_text_entry(
+            get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, map_warp_dest_text_ids[set_params[2]]), 0xA, 0, -1);
         playerPopups[client_id]->set_flag70_bit10();
         playerPopups[client_id]->disable_input();
         playerPopups[client_id]->calc_window_size();

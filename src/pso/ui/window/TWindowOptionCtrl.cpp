@@ -35,6 +35,8 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/SoundEffect.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/system/TextGroup.h"
+#include "pso/system/ControllerInputState.h"
 
 // The class name opens .rodata, then the menu window positions in this order, ahead of the
 // strings of the functions.
@@ -393,14 +395,14 @@ TWindowMenu *TWindowOptionCtrl::create_menu() {
     TWindowMenu *menu;
 
     menu = create_window_menu_default(TWindowOptionCtrl::get_option_entry(206), 9);
-    menu->add_text_entry(get_localized_text_entry(15, 0), 6, 3);
-    menu->add_text_entry(get_localized_text_entry(15, 1), 6, 7);
-    menu->add_text_entry(get_localized_text_entry(15, 2), 6, 5);
-    menu->add_text_entry(get_localized_text_entry(15, 3), 6, 9);
-    menu->add_text_entry(get_localized_text_entry(15, 4), 6, 11);
-    menu->add_text_entry(get_localized_text_entry(15, 5), 6, 16);
-    menu->add_text_entry(get_localized_text_entry(15, 6), 6, 25);
-    menu->add_text_entry(get_localized_text_entry(15, 7), 6, 27);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 0), 6, 3);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 1), 6, 7);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 2), 6, 5);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 3), 6, 9);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 4), 6, 11);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 5), 6, 16);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 6), 6, 25);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 7), 6, 27);
     menu->update_layout_height(470.0f);
     menu->align_menu_entry_positions();
     return menu;
@@ -410,11 +412,11 @@ TWindowCheckBox *TWindowOptionCtrl::create_select_menu_window() {
     TWindowCheckBox *check_box_window;
     check_box_window = create_check_box_window_for_local_client(
         (const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(207), &select_menu_window_size);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 8), 0);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 9), 1);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 10), 2);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 11), 3);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 12), 4);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 8), 0);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 9), 1);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 10), 2);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 11), 3);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 12), 4);
     check_box_window->set_selected_index((s16)((s16)current_language));
     return check_box_window;
 }
@@ -448,9 +450,9 @@ TWindowCheckBox *TWindowOptionCtrl::create_sound_mode_menu() {
 
     const NJS_POINT2 *option_position = TWindowOptionCtrl::get_option_entry(207);
     check_box_window = create_check_box_window_for_local_client(option_position, &sound_mode_menu_window_size);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 14), 0);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 13), 1);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 15), 2);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 14), 0);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 13), 1);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 15), 2);
     switch (sound_mode) {
     case 0:
         check_box_window->set_selected_index(0);
@@ -476,9 +478,9 @@ TWindowSnapShot *TWindowOptionCtrl::create_snap_shot_window() {
 TWindowMenu *TWindowOptionCtrl::create_sub_menu_window() {
     TWindowMenu *menu;
     menu = create_window_menu_default(TWindowOptionCtrl::get_option_entry(207), 3);
-    menu->add_text_entry(get_localized_text_entry(15, 26), 6, 18);
-    menu->add_text_entry(get_localized_text_entry(15, 27), 6, 20);
-    menu->add_text_entry(get_localized_text_entry(15, 28), 6, 21);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 26), 6, 18);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 27), 6, 20);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_OPTIONS, 28), 6, 21);
     menu->update_layout_height(470.0f);
     menu->align_menu_entry_positions();
     return menu;
@@ -489,9 +491,9 @@ TWindowCheckBox *TWindowOptionCtrl::create_udp_option_menu() {
 
     check_box_window = create_check_box_window_for_local_client(
         (const NJS_POINT2 *)TWindowOptionCtrl::get_option_entry(208), &option_menu_window_size);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 16), 0);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 17), 1);
-    check_box_window->add_menu_item(get_localized_text_entry(15, 18), 2);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 16), 0);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 17), 1);
+    check_box_window->add_menu_item(get_localized_text_entry(TEXT_GROUP_OPTIONS, 18), 2);
     check_box_window->set_selected_index((s16)TWindowOptionCtrl::get_udp_option());
     return check_box_window;
 }
@@ -499,8 +501,8 @@ TWindowCheckBox *TWindowOptionCtrl::create_udp_option_menu() {
 TWindowMessageYesNo *TWindowOptionCtrl::open_yes_no_window(s32 message_id, s32 index) {
     TWindowMessageYesNo *window;
     window = TWindowMessageYesNo::create(this, 6, NULL, NULL);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(15, message_id), get_window_layout_position(index),
-                                         470.0f);
+    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_OPTIONS, message_id),
+                                         get_window_layout_position(index), 470.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -510,19 +512,19 @@ TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *p
     w = TWindowMessage::create(pos, (const f32 *)(&serial_info_window_size), 3);
     switch (kind) {
     case 0:
-        w->add_label_value_line(get_localized_text_entry(15, 22),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 22),
                                 TWindowOptionCtrl::text_or_default(format_entered_serial()), 0);
-        w->add_label_value_line(get_localized_text_entry(15, 23),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 23),
                                 TWindowOptionCtrl::text_or_default(format_entered_access_key()), 0);
-        w->add_label_value_line(get_localized_text_entry(15, 24),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 24),
                                 TWindowOptionCtrl::text_or_default((const char *)get_password_input_buffer()), 0);
         break;
     case 1:
-        w->add_label_value_line(get_localized_text_entry(15, 22),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 22),
                                 TWindowOptionCtrl::text_or_default(format_saved_serial()), 0);
-        w->add_label_value_line(get_localized_text_entry(15, 23),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 23),
                                 TWindowOptionCtrl::text_or_default(TAdEnterSerialAccessGC::get_formatted_serial()), 0);
-        w->add_label_value_line(get_localized_text_entry(15, 24),
+        w->add_label_value_line(get_localized_text_entry(TEXT_GROUP_OPTIONS, 24),
                                 TWindowOptionCtrl::text_or_default(TWindowOptionCtrl::get_saved_password()), 0);
         break;
     }
@@ -532,7 +534,7 @@ TWindowMessage *TWindowOptionCtrl::create_serial_info_window(const NJS_POINT2 *p
 
 const char *TWindowOptionCtrl::text_or_default(const char *text) {
     if ((text == NULL) || ((s8)*text == 0)) {
-        return get_localized_text_entry(15, 25);
+        return get_localized_text_entry(TEXT_GROUP_OPTIONS, 25);
     }
     return text;
 }

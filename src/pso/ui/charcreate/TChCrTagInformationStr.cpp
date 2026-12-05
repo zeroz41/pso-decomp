@@ -7,6 +7,7 @@
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "pso/system/task/TObject.h"
 #include "AngleUnits.h"
+#include "pso/system/TextGroup.h"
 
 const char *TChCrTagInformationStr::class_name = "TChCrTagInformationStr";
 s32 char_creation_tag_info_selected_index = -1;
@@ -15,10 +16,10 @@ TChCrTagInformationStr::TChCrTagInformationStr(TObject *parent, s32 tag_index) :
     m_name = class_name;
     this->tag_index = tag_index;
     if (this->tag_index <= 2) {
-        text_group = 17;
+        text_group = TEXT_GROUP_CLASS_TYPE_DESCRIPTIONS;
         first_text_entry = this->tag_index * 7;
     } else {
-        text_group = 18;
+        text_group = TEXT_GROUP_CLASS_DESCRIPTIONS;
         first_text_entry = (this->tag_index - 3) * 7;
     }
     frame = 0;

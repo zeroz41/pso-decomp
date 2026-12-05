@@ -16,6 +16,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/window/TObjBagWarnWin.h"
 #include "pso/ui/frontend/CardLoadSequenceState.h"
+#include "pso/system/TextGroup.h"
 
 static const f32 save_message_window_pos[2] = { 80.0f, 176.0f };
 static const f32 save_message_window_size[2] = { 479.0f, 207.0f };
@@ -169,28 +170,28 @@ void TAdMultiSaveGC::run_task() {
 TWindowMessage *TAdMultiSaveGC::create_no_card_message() {
     TWindowMessage *msg =
         create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(32, 0), 1);
+    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 0), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_load_error_message() {
     TWindowMessage *msg =
         create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(32, 3), 1);
+    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 3), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_card_status_message() {
     TWindowMessage *msg =
         create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(32, 3), 1);
+    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 3), 1);
     return msg;
 }
 
 TWindowMessage *TAdMultiSaveGC::create_saving_message() {
     TWindowMessage *msg =
         create_message_window_for_size((NJS_POINT2 *)save_message_window_pos, (NJS_POINT2 *)save_message_window_size);
-    msg->append_line(get_localized_text_entry(32, 2), 1);
+    msg->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 2), 1);
     return msg;
 }
 

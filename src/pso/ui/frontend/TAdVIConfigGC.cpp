@@ -18,6 +18,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/TLogo.h"
 #include <ginja/gjSystem.h>
+#include "pso/system/ControllerInputState.h"
 #define PSO_SDK_COMPACT_MATH
 #include <dolphin/gx/GXFrameBuffer.h>
 #include <dolphin/os/OSRtc.h>
@@ -28,6 +29,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/player/PlayerCommands.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 // The entity id of the first player whose bit is clear in confirmed_mask & in_range_mask, or 0.
 s32 WarpPartyCheck::find_active_player() {
@@ -177,7 +179,7 @@ void TAdVIConfigGC::disable_progressive_mode() {
 }
 
 const char *TAdVIConfigGC::get_message_text() {
-    return get_localized_text_entry(29, 0);
+    return get_localized_text_entry(TEXT_GROUP_VIDEO_MODE, 0);
 }
 
 void TAdVIConfigGC::on_cancel() {

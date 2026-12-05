@@ -22,6 +22,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/quest/QuestStoryFlags.h"
 #include "pso/system/Difficulty.h"
+#include "pso/system/TextGroup.h"
 #include "pso/system/ControllerInputState.h"
 
 #pragma inline_depth(1)
@@ -76,8 +77,10 @@ TLevelSelect::TLevelSelect() : TObject(tl_01) {
             m_cursor = new TAdSelectCurGC(this, entries, &pos);
             m_cursor->append_entry(&entries[0]);
             m_guide = new TAdGuideTxtGC(this);
-            m_guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(13, 0)));
-            m_guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(13, 1)));
+            m_guide->set_line(
+                0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT, 0)));
+            m_guide->set_line(
+                1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT, 1)));
             switch (m_unlocked_count) {
             case 1:
                 m_cursor->append_entry(&entries[1]);
@@ -102,8 +105,8 @@ TLevelSelect::~TLevelSelect() {}
 void TLevelSelect::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     if (game_difficulty_selection != m_cursor->selection_index()) {
-        m_guide->set_line(
-            1, reinterpret_cast<const char *>(get_localized_text_entry(13, m_cursor->selection_index() + 1)));
+        m_guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT,
+                                                                                     m_cursor->selection_index() + 1)));
     }
     game_difficulty_selection = m_cursor->selection_index();
     switch (m_cursor->confirmation_result()) {

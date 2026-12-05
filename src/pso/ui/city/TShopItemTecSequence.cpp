@@ -134,8 +134,8 @@ void TShopItemTecSequence::update_buy_sell_choice() {
     if (choice_menu == NULL) {
         s32 id = player->get_entity_id();
         choice_menu = create_window_menu(get_window_layout_position(43), 2, id);
-        choice_menu->add_text_entry(get_shop_text(4), 6, 0);
-        choice_menu->add_text_entry(get_shop_text(6), 6, 1);
+        choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_BUY), 6, 0);
+        choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_SELL), 6, 1);
         choice_menu->calc_window_size();
         choice_menu->align_menu_entry_positions();
         choice_menu->set_ready_flag();
@@ -173,7 +173,7 @@ void TShopItemTecSequence::open_item_list_window() {
 }
 
 void TShopItemTecSequence::open_sell_window() {
-    TShopEquipmentSellWindow *o = new TShopEquipmentSellWindow(tl_05, this, player, 0x2d);
+    TShopEquipmentSellWindow *o = new TShopEquipmentSellWindow(tl_05, this, player, SHOP_TEXT_TOOLS_SHOP);
     o->on_close = close;
     o->on_empty = select_and_advance;
     reset_controller_input_state();

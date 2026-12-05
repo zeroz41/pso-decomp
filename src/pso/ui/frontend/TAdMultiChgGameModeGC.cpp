@@ -19,6 +19,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/task/TObject.h"
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
+#include "pso/system/TextGroup.h"
 
 s32 multi_chr_select_state;
 const char *TAdMultiChgGameModeGC::class_name = "TAdMultiChgGameModeGC";
@@ -68,7 +69,8 @@ void TAdMultiChgGameModeGC::run_task() {
     set_default_camera();
     selection = select_cursor->selection_index();
     if (prev_selection != selection) {
-        guide_text->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(33, selection)));
+        guide_text->set_line(
+            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_GAME_MODE_CHANGE, selection)));
     }
     if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
         test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {

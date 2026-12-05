@@ -147,12 +147,12 @@ void TShopJudgmentItemWindow::build_item_list() {
     if (item_count != 0) {
         set_state(1);
     } else {
-        send_message(2, 1);
+        send_message(TEKKER_TEXT_NO_UNKNOWN_ITEMS, 1);
         set_state(11);
         return;
     }
     if (item_list == NULL) {
-        item_list = create_item_list_window(get_appraisal_text(0), item_count, player->get_entity_id());
+        item_list = create_item_list_window(get_appraisal_text(TEKKER_TEXT_TITLE), item_count, player->get_entity_id());
         for (j = 0; j < item_count; j++) {
             item_list->add_list_entry(entries[j].item, j);
         }
@@ -177,7 +177,7 @@ void TShopJudgmentItemWindow::handle_input() {
         this->yes_no_menu =
             create_yes_no_window(get_window_layout_position(43), this->player->get_entity_id(), NULL, NULL);
         this->yes_no_menu->set_position_xy(get_scale(), get_scale());
-        send_message(3, 1);
+        send_message(TEKKER_TEXT_FEE_CONFIRM, 1);
         set_state(2);
         play_sound_effect(0x52D01, 0, 0, 0);
     }
@@ -193,7 +193,7 @@ void TShopJudgmentItemWindow::handle_judge_confirm() {
                 if (this->player->get_actor_meseta() < 100) {
                     yes_no_menu->close();
                     this->yes_no_menu = NULL;
-                    send_message(5, 1);
+                    send_message(TEKKER_TEXT_NOT_ENOUGH_MESETA, 1);
                     set_state(11);
                     return;
                 }
@@ -211,14 +211,14 @@ void TShopJudgmentItemWindow::handle_judge_confirm() {
                 }
                 yes_no_menu->close();
                 this->yes_no_menu = NULL;
-                send_message(6, 1);
+                send_message(TEKKER_TEXT_EXAMINING, 1);
                 set_state(3);
                 return;
             }
             if (selected_menu_value == 1) {
                 yes_no_menu->close();
                 this->yes_no_menu = NULL;
-                send_message(4, 1);
+                send_message(TEKKER_TEXT_CHANGE_ITEM, 1);
                 set_state(1);
                 item_list->clear_decided();
                 return;
@@ -227,7 +227,7 @@ void TShopJudgmentItemWindow::handle_judge_confirm() {
         if ((yes_no_menu != NULL) && yes_no_menu->is_cancelled()) {
             yes_no_menu->close();
             this->yes_no_menu = NULL;
-            send_message(4, 1);
+            send_message(TEKKER_TEXT_CHANGE_ITEM, 1);
             set_state(1);
             item_list->clear_decided();
         }
@@ -274,7 +274,7 @@ void TShopJudgmentItemWindow::create_result_windows() {
             }
             this->help_window->set_displayed_item_colored(&judged_item);
         }
-        send_message(8, 1);
+        send_message(TEKKER_TEXT_ACCEPT_RESULT, 1);
         set_state(4);
     }
 }
@@ -303,7 +303,7 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
                 }
                 player->try_spend_actor_meseta(100);
                 if (check_equip_requirements(player, &judged_item, NULL) != 0) {
-                    send_message(12, 1);
+                    send_message(TEKKER_TEXT_EQUIP_NOW, 1);
                     yes_no_menu->close();
                     yes_no_menu = NULL;
                     set_state(7);
@@ -313,7 +313,7 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
                 set_judgment_target_flag(this, &judged_item);
-                send_message(11, 1);
+                send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
                 yes_no_menu->close();
                 yes_no_menu = NULL;
                 if (get_shop_value() > 0) {
@@ -325,7 +325,7 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
             if (selected_menu_value == 1) {
                 yes_no_menu->close();
                 yes_no_menu = NULL;
-                send_message(9, 1);
+                send_message(TEKKER_TEXT_PAY_ANYWAY, 1);
                 set_state(6);
                 return;
             }
@@ -333,7 +333,7 @@ void TShopJudgmentItemWindow::update_judge_confirm() {
         if ((yes_no_menu != NULL) && yes_no_menu->is_cancelled()) {
             yes_no_menu->close();
             yes_no_menu = NULL;
-            send_message(9, 1);
+            send_message(TEKKER_TEXT_PAY_ANYWAY, 1);
             set_state(6);
         }
     }
@@ -380,7 +380,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
                     player->send_6x26_unequip_item(equipped->get_item_id());
                 }
                 send_6x25_equip_item(player, judged_item.id, 0);
-                send_message(11, 1);
+                send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
                 if (get_shop_value() > 0) {
                     play_cue_stream_file("miniclear.adx");
                 }
@@ -393,7 +393,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
                 judged_item.id = selected_item.id;
                 player->request_inventory_item(&judged_item);
                 set_judgment_target_flag(this, &judged_item);
-                send_message(11, 1);
+                send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
                 if (get_shop_value() > 0) {
                     play_cue_stream_file("miniclear.adx");
                 }
@@ -407,7 +407,7 @@ void TShopJudgmentItemWindow::handle_equip_prompt() {
             judged_item.id = selected_item.id;
             player->request_inventory_item(&judged_item);
             set_judgment_target_flag(this, &judged_item);
-            send_message(11, 1);
+            send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
             if (get_shop_value() > 0) {
                 play_cue_stream_file("miniclear.adx");
             }
@@ -420,7 +420,7 @@ void TShopJudgmentItemWindow::update() {
     s32 c = this->timer - 1;
     this->timer = c;
     if (c <= 0 && is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        send_message(11, 1);
+        send_message(TEKKER_TEXT_ANYTHING_ELSE, 1);
         set_state(0);
     }
 }
@@ -458,14 +458,14 @@ void TShopJudgmentItemWindow::handle_pay_confirm() {
                 this->yes_no_menu->close();
                 this->yes_no_menu = NULL;
                 reinterpret_cast<TObjChara *>(this->player)->try_spend_actor_meseta(100);
-                send_message(10, 1);
+                send_message(TEKKER_TEXT_PAID_ANYWAY, 1);
                 this->set_state(5);
                 return;
             }
             if (selected_menu_value == 1) {
                 this->yes_no_menu->close();
                 this->yes_no_menu = NULL;
-                send_message(8, 1);
+                send_message(TEKKER_TEXT_ACCEPT_RESULT, 1);
                 this->set_state(4);
                 return;
             }
@@ -473,7 +473,7 @@ void TShopJudgmentItemWindow::handle_pay_confirm() {
         if ((this->yes_no_menu != NULL) && this->yes_no_menu->is_cancelled()) {
             this->yes_no_menu->close();
             this->yes_no_menu = NULL;
-            send_message(8, 1);
+            send_message(TEKKER_TEXT_ACCEPT_RESULT, 1);
             this->set_state(4);
         }
     }

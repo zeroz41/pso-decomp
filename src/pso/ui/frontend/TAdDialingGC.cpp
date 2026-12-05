@@ -19,6 +19,7 @@
 #include <stdio.h>
 #include "pso/network/NetworkConnect.h"
 #include "pso/network/NetworkSettings.h"
+#include "pso/system/TextGroup.h"
 
 void TAdDialingGC::open() {
     TAdDialingGC::instance = NULL;
@@ -300,7 +301,7 @@ void TAdDialingGC::show_guide_button() {
     if (!(this->dial_flags & 2)) {
         GuideButtonSpec spec;
         spec.kind = 1;
-        spec.label = get_localized_text_entry(15, 19);
+        spec.label = get_localized_text_entry(TEXT_GROUP_OPTIONS, 19);
         spec.from.x = 485.0f;
         spec.to.x = 485.0f;
         spec.from.y = 421.0f;

@@ -24,6 +24,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/AramPool.h"
 #include <dolphin/ar.h>
+#include "pso/system/TextGroup.h"
 
 const char *TWindowSnapShot::class_name = "TWindowSnapShot";
 
@@ -50,7 +51,7 @@ TWindowSnapShot::TWindowSnapShot(const NJS_POINT2 *position)
         this->result_flags = (u8)(this->result_flags | 2);
     }
     entry_1 = static_cast<WindowTextEntry *>(this->get_array_entry(1));
-    TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(15, 19));
+    TWindowDuelResult::set_default_status(entry_1, get_localized_text_entry(TEXT_GROUP_OPTIONS, 19));
 }
 
 TWindowSnapShot::~TWindowSnapShot() {}
@@ -80,7 +81,8 @@ void TWindowSnapShot::render() {
             draw_screen_snapshot(position);
         }
     } else {
-        draw_window_text(&context->inner_x, (const char *)(get_localized_text_entry(36, 7)), -1, 0, 1000000.0f);
+        draw_window_text(&context->inner_x, (const char *)(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, 7)), -1, 0,
+                         1000000.0f);
     }
 }
 

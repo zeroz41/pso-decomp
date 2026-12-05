@@ -129,7 +129,8 @@ void TShopKeepItemWindow::rebuild_item_list() {
         return;
     }
     if (this->item_list_window == NULL) {
-        this->item_list_window = create_item_list_window(get_shop_text(0x30), 64, this->player->get_entity_id());
+        this->item_list_window =
+            create_item_list_window(get_shop_text(SHOP_TEXT_CHECK_ROOM), 64, this->player->get_entity_id());
         for (s32 j = 0; j < this->entry_count; j++) {
             this->item_list_window->add_list_entry(this->entries[j].item, j);
         }

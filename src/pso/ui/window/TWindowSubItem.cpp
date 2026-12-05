@@ -1,6 +1,7 @@
 #include "pso/ui/window/TWindowLayoutEntry.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/ui/window/HeadingEntry.h"
+#include "pso/system/ControllerInputState.h"
 
 #include "types.h"
 #include "pso/ui/window/WindowMenuFactory.h"
@@ -39,6 +40,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/system/TextGroup.h"
 
 #pragma inline_depth(1)
 
@@ -511,10 +513,11 @@ void TWindowSubItem::draw_slot(TWindowMenu *titled_window_menu, s32 item_id) {
 
     id = ((u32)__cntlzw(4 - (item_id & 0xF)) >> 5) + 4;
     if (!is_current_area_item_enabled() || is_boss_area()) {
-        add_gray_text_entry(titled_window_menu, (const char *)(get_localized_text_entry(16, 15)), 6, id);
+        add_gray_text_entry(titled_window_menu, (const char *)(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 15)), 6,
+                            id);
         return;
     }
-    titled_window_menu->add_text_entry(get_localized_text_entry(16, 15), 0x26, id);
+    titled_window_menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, 15), 0x26, id);
 }
 
 void add_item_purpose_actions(TWindowSubItem *window_sub_item, TWindowMenu *list, s32 item_id) {

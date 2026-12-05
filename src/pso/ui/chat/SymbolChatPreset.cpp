@@ -21,6 +21,7 @@
 #include "pso/network/client_id.h"
 #include "pso/ui/keyboard/KeyBoardMenu.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 static const s32 symbol_chat_sound_ids[9] = {
     0x53507, 0x52608, 0x52A09, 0x5250A, 0x5230B, 0x5250C, 0x5280D, 0x5250E, 0x53719,
@@ -32,7 +33,7 @@ SymbolChatPreset *selected_symbol_chat_preset;
 unsigned char pending_symbol_chat_count;
 
 const char *TWindowSubStatusDisp::get_message_10(s32 index) {
-    return get_localized_text_entry(10, index);
+    return get_localized_text_entry(TEXT_GROUP_MENU, index);
 }
 
 void SymbolChatPreset::bswap_entry() {
