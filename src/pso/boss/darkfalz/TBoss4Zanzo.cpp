@@ -116,9 +116,11 @@ ModelNodePositionEntry boss4_type2_node_capture_entries[4] = {
 };
 static Vec boss4_type2_start_position = { 0.0f, -50.0f, -300.0f };
 static f32 boss4_type2_next_action_weights_a[4] = { 0.3f, 0.25f, 0.25f, 0.2f };
-static s32 boss4_type2_next_actions_a[4] = { 5, 6, 7, 13 };
+static s32 boss4_type2_next_actions_a[4] = { BOSS4_TYPE2_ACTION_JISIN, BOSS4_TYPE2_ACTION_BEAM_L,
+                                             BOSS4_TYPE2_ACTION_BEAM_R, BOSS4_TYPE2_ACTION_MD_RECOVER };
 static f32 boss4_type2_next_action_weights_b[3] = { 0.4f, 0.3f, 0.3f };
-static s32 boss4_type2_next_actions_b[3] = { 5, 6, 7 };
+static s32 boss4_type2_next_actions_b[3] = { BOSS4_TYPE2_ACTION_JISIN, BOSS4_TYPE2_ACTION_BEAM_L,
+                                             BOSS4_TYPE2_ACTION_BEAM_R };
 BishiSpawnOffset bishi_spawn_offset_table[3] = { { 0.0f, -12.5f }, { -10.75f, 6.25f }, { 10.75f, 6.25f } };
 __declspec(section ".data") s32 boss4_type2_attack_pattern_table[2] = { 6, 7 };
 
@@ -194,7 +196,7 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     half_hp = hp / 2;
     hit_flash = 0.0f;
     hp_ratio = 1.0f;
-    change_action(0);
+    change_action(BOSS4_TYPE2_ACTION_APPEAR);
 }
 
 TBoss4Type2::~TBoss4Type2() {
@@ -220,8 +222,8 @@ void TBoss4Type2::run_hit_reaction() {
 }
 
 void TBoss4Type2::run_death_reaction() {
-    if (action != 3 && action != 2) {
-        change_action(3);
+    if (action != BOSS4_TYPE2_ACTION_DEAD && action != BOSS4_TYPE2_ACTION_WAITKILL) {
+        change_action(BOSS4_TYPE2_ACTION_DEAD);
     }
 }
 
@@ -248,7 +250,7 @@ void TBoss4Type2::run_task() {
         collision_body_parts->flags &= ~1;
     }
     add_radar_scaled_marker(&body_center, RADAR_ENEMY_COLOR, 1, 1, 5.0f);
-    if (action != 2) {
+    if (action != BOSS4_TYPE2_ACTION_WAITKILL) {
         Vec pos = position;
         Vec dir = position;
         dir.y = 0.0f;
@@ -406,7 +408,7 @@ void TBoss4Type2::change_action(s32 next_action) {
             *part = NULL;
         }
     }
-    if (action != 4) {
+    if (action != BOSS4_TYPE2_ACTION_MOVE) {
         move_count = 0;
     }
     set_attack_pattern_by_index(boss4_type2_action_table[action].attack_index);
@@ -562,13 +564,13 @@ void TBoss4Type2::choose_next_action() {
         r = pick_weighted_random(3, boss4_type2_next_action_weights_b, boss4_type2_next_actions_b);
     }
     switch (r) {
-    case 6:
-    case 7:
+    case BOSS4_TYPE2_ACTION_BEAM_L:
+    case BOSS4_TYPE2_ACTION_BEAM_R:
         find_target_pos(&grid);
         set_grid_pos(&grid);
         send_action(r);
         break;
-    case 13:
+    case BOSS4_TYPE2_ACTION_MD_RECOVER:
         send_attack_code(r, id);
         break;
     default:
@@ -582,7 +584,7 @@ void TBoss4Type2::choose_action_after_move() {
     s32 lo;
     s32 hi;
     if (move_count < 3 && random_ratio() < 0.1f) {
-        send_turn_action(4, pick_random_angle());
+        send_turn_action(BOSS4_TYPE2_ACTION_MOVE, pick_random_angle());
         return;
     }
     if (random_ratio() < 0.1f) {
@@ -658,22 +660,22 @@ void TBoss4Type2::appear_enter() {
 
 void TBoss4Type2::appear_idle() {
     if (action_timer == 0) {
-        send_turn_action(4, pick_random_angle());
+        send_turn_action(BOSS4_TYPE2_ACTION_MOVE, pick_random_angle());
     }
 }
 
 void TBoss4Type2::appear_update() {
     if (--action_timer < 0) {
-        change_action(1);
+        change_action(BOSS4_TYPE2_ACTION_WAITNEXT);
     }
 }
 
 void TBoss4Type2::wait_next_idle() {
-    if (actorFlags & 0x800) {
-        send_action(2);
+    if (actorFlags & ACTOR_FLAG_DEAD) {
+        send_action(BOSS4_TYPE2_ACTION_WAITKILL);
         return;
     }
-    change_action(9);
+    change_action(BOSS4_TYPE2_ACTION_MD_STOP1);
 }
 
 void TBoss4Type2::dead_enter() {
@@ -684,7 +686,7 @@ void TBoss4Type2::dead_idle() {}
 
 void TBoss4Type2::dead_update() {
     if (--action_timer < 0) {
-        change_action(2);
+        change_action(BOSS4_TYPE2_ACTION_WAITKILL);
     }
 }
 
@@ -722,7 +724,7 @@ void TBoss4Type2::move_update() {
         }
     }
     if (--action_timer < 0) {
-        change_action(1);
+        change_action(BOSS4_TYPE2_ACTION_WAITNEXT);
     }
 }
 
@@ -742,7 +744,7 @@ void TBoss4Type2::jisin_update() {
         play_persistent_sound(0x4003AD16, this, &position, 0, 1);
     }
     if (--action_timer < 0) {
-        change_action(8);
+        change_action(BOSS4_TYPE2_ACTION_TENCHU);
     }
 }
 
@@ -762,7 +764,7 @@ void TBoss4Type2::beam_enter() {
     }
     side = (s32)(RADIANS_TO_ANGLE * atan2_float(beam_dir.x, beam_dir.z));
     heading = side;
-    if (action - 6 == 0) {
+    if (action - BOSS4_TYPE2_ACTION_BEAM_L == 0) {
         side = heading + ANGLE_DEGREES(90);
     } else {
         side = ANGLE_DEGREES(90);
@@ -782,7 +784,7 @@ void TBoss4Type2::beam_enter() {
 void TBoss4Type2::beam_idle() {}
 
 void TBoss4Type2::beam_update() {
-    s32 idx = action - 6;
+    s32 idx = action - BOSS4_TYPE2_ACTION_BEAM_L;
     Vec v = node_positions[idx];
     Vec p;
     s32 a;
@@ -998,13 +1000,13 @@ void TBoss4Type2::md_stop_idle() {
             choose_next_action();
             return;
         }
-        send_turn_action(4, pick_random_angle());
+        send_turn_action(BOSS4_TYPE2_ACTION_MOVE, pick_random_angle());
     }
 }
 
 void TBoss4Type2::md_stop_update() {
     if (--action_timer < 0) {
-        change_action(1);
+        change_action(BOSS4_TYPE2_ACTION_WAITNEXT);
     }
 }
 

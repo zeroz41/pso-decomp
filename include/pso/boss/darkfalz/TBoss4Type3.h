@@ -27,6 +27,27 @@ struct Type3MotionView {
     s32 kind, next, motions[3];
 };
 
+// The rows of boss4_type3_states, named after their name strings.
+enum TBoss4Type3_state {
+    BOSS4_TYPE3_STATE_APPEAR = 0,
+    BOSS4_TYPE3_STATE_WAITNEXT = 1,
+    BOSS4_TYPE3_STATE_WAITKILL = 2,
+    BOSS4_TYPE3_STATE_DEAD = 3,
+    BOSS4_TYPE3_STATE_CUT = 4,
+    BOSS4_TYPE3_STATE_CUT2 = 5,
+    BOSS4_TYPE3_STATE_CUT3 = 6,
+    BOSS4_TYPE3_STATE_CUT4 = 7,
+    BOSS4_TYPE3_STATE_CUT5 = 8,
+    BOSS4_TYPE3_STATE_GOUP = 9,
+    BOSS4_TYPE3_STATE_GODOWN = 10,
+    BOSS4_TYPE3_STATE_HORMING = 11,
+    BOSS4_TYPE3_STATE_LMAGIC = 12,
+    BOSS4_TYPE3_STATE_DMAGIC = 13,
+    BOSS4_TYPE3_STATE_CAPTURE = 14,
+    BOSS4_TYPE3_STATE_BURA = 15,
+    BOSS4_TYPE3_STATE_LIBERA = 16,
+};
+
 struct TBoss4Type3 : public TObjEnemy {
     TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data);
     virtual ~TBoss4Type3();

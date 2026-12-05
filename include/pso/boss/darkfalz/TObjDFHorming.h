@@ -8,6 +8,14 @@
 
 class TParticleCtrl;
 
+// TObjDFHorming's states: it levels out with its target (approach_target_height), steers at it
+// (steer_homing_direction), then flies on locked (check_attack_trigger).
+enum TObjDFHorming_state {
+    DF_HORMING_STATE_LEVEL_OUT = 0,
+    DF_HORMING_STATE_STEER = 1,
+    DF_HORMING_STATE_LOCKED = 2,
+};
+
 // Dark Falz's homing shot (TBoss4Type3::create_horming): it dives, steers onto the player it chases and hits it.
 struct TObjDFHorming : public TObjChara {
     TObjDFHorming(TObject *parent, const Vec *position, u16 target_id);

@@ -3,6 +3,7 @@
 #include "pso/network/TLobby.h"
 #include "pso/boss/darkfalz/TBoss4DarkFalz.h"
 #include "pso/ui/TLevelSelect.h"
+#include "pso/system/Difficulty.h"
 
 int is_boss_phase_reached() {
     s32 phase;
@@ -11,8 +12,8 @@ int is_boss_phase_reached() {
         return 0;
     }
     phase = dark_falz_controller_instance->get_phase();
-    if (game_difficulty_selection == 0) {
-        return (phase >= 9) ? 1 : 0;
+    if (game_difficulty_selection == DIFFICULTY_NORMAL) {
+        return (phase >= DARK_FALZ_STATE_DIE_TYPE2) ? 1 : 0;
     }
-    return (phase >= 14) ? 1 : 0;
+    return (phase >= DARK_FALZ_STATE_DIE_TYPE3) ? 1 : 0;
 }

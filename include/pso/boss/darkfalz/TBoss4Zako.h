@@ -18,6 +18,15 @@ struct TBoss4ZakoSetData {
     EnemyPlacement entry;
 };
 
+// TBoss4Zako's states, named after the handlers in run_task's table. TBoss4Uro and TBoss4Bishi
+// share the rise and sink states and have their own handlers for the others.
+enum TBoss4Zako_state_id {
+    BOSS4_ZAKO_STATE_RISE = 0,
+    BOSS4_ZAKO_STATE_MOVE_TO_TARGET = 1,
+    BOSS4_ZAKO_STATE_SURROUND_PLAYER = 2,
+    BOSS4_ZAKO_STATE_SINK = 3,
+};
+
 // Dark Falz's first-form minion. TBoss4Uro and TBoss4Bishi derive from it and keep
 // its fields; field names inferred from their uses in TBoss4Zako.cpp.
 struct TBoss4Zako : public TObjEnemy {
