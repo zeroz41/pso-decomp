@@ -203,28 +203,28 @@ void TBoss3VoloptCore::run_task() {
 
 void TBoss3VoloptCore::dispatch_reaction_state() {
     switch (mode) {
-    case 0:
+    case VOLOPT_CORE_MODE_FREEZE:
         run_freeze_state();
         return;
-    case 1:
+    case VOLOPT_CORE_MODE_ORBIT:
         update_orbit_state();
         return;
-    case 2:
+    case VOLOPT_CORE_MODE_CHARGE:
         update_charge_state();
         return;
-    case 4:
+    case VOLOPT_CORE_MODE_GRABBED:
         update_grabbed_state();
         return;
-    case 5:
+    case VOLOPT_CORE_MODE_DEATH:
         update_reaction_animation();
         return;
-    case 7:
+    case VOLOPT_CORE_MODE_SPIN:
         update_state_spin();
         return;
-    case 9:
+    case VOLOPT_CORE_MODE_ORBIT_END:
         update_orbit_end_state();
         return;
-    case 10:
+    case VOLOPT_CORE_MODE_TOPPLE:
         update_topple_state();
         break;
     }
@@ -475,7 +475,7 @@ s32 TBoss3VoloptCore::calc_hit_zone_index() {
     s32 offset;
     s32 angle;
     TObjEnemyCustom *monitor;
-    if (mode == 0) {
+    if (mode == VOLOPT_CORE_MODE_FREEZE) {
         return -1;
     }
     angle = orbit_angle;
@@ -545,7 +545,7 @@ void TBoss3VoloptCore::update_orbit_state() {
             }
         } else if (sweep_angle < -ANGLE_DEGREES(30)) {
             drop_angle = orbit_angle;
-            this->update_if_active(9);
+            this->update_if_active(VOLOPT_CORE_MODE_ORBIT_END);
         }
         play_persistent_sound(0x4003BC05, this, &position, 0, 0);
         break;
@@ -675,8 +675,8 @@ void TBoss3VoloptCore::update_topple_state() {
 
 void TBoss3VoloptCore::set_grabbed_state(s32 delay) {
     TBoss3VoloptCore *core = (TBoss3VoloptCore *)find_entity_by_id(volopt_core_id);
-    if (core != NULL && core->mode != 10) {
-        core->update_if_active(10);
+    if (core != NULL && core->mode != VOLOPT_CORE_MODE_TOPPLE) {
+        core->update_if_active(VOLOPT_CORE_MODE_TOPPLE);
         core->delay = delay;
     }
 }

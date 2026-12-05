@@ -137,7 +137,7 @@ void TBoss3VoloptHiraisin::destroy() {
 
 void TBoss3VoloptHiraisin::run_task() {
     if (check_demo_mode() != 1) {
-        if (mode != 5) {
+        if (mode != VOLOPT_HIRAISIN_MODE_DROP) {
             if (is_actor_dead()) {
                 run_death_reaction();
             } else if (was_hit()) {
@@ -154,7 +154,7 @@ void TBoss3VoloptHiraisin::run_task() {
         }
         dispatch_state();
         VecCopy(&body_center, &position);
-        if (mode != 5) {
+        if (mode != VOLOPT_HIRAISIN_MODE_DROP) {
             body_center.y -= 30.0f;
         }
         copy_position();
@@ -171,13 +171,13 @@ void TBoss3VoloptHiraisin::dispatch_state() {
     case 1:
         update_hover();
         break;
-    case 4:
+    case VOLOPT_HIRAISIN_MODE_HIT:
         update_hit();
         break;
-    case 5:
+    case VOLOPT_HIRAISIN_MODE_DROP:
         update_drop();
         break;
-    case 7:
+    case VOLOPT_HIRAISIN_MODE_DESCEND:
         update_descend();
         break;
     }

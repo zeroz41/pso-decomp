@@ -72,12 +72,12 @@ static CollisionBody volopt_p01_collision_parts = { { 0.0f, 18.0f, 0.0f }, 8.0f,
 static BreakUpParamRow volopt_p01_breakup_params = { 20, 0.06f, 1.5f, 0.9f, 0.12f, 0.55f, 0.5f };
 
 void TObjVoloptShutter::open() {
-    state = 2;
+    state = VOLOPT_SHUTTER_STATE_OPENING;
     substate = 0;
 }
 
 void TObjVoloptShutter::close() {
-    state = 1;
+    state = VOLOPT_SHUTTER_STATE_CLOSING;
     substate = 0;
 }
 
@@ -226,19 +226,19 @@ void TBoss3VoloptP01::run_task() {
 
 void TBoss3VoloptP01::dispatch_state() {
     switch (mode) {
-    case 0:
+    case VOLOPT_P01_MODE_IDLE:
         update_idle();
         return;
-    case 2:
+    case VOLOPT_P01_MODE_ATTACK:
         update_attack();
         return;
-    case 4:
+    case VOLOPT_P01_MODE_HIT:
         update_state();
         return;
     case 9:
         run_state_machine();
         return;
-    case 5:
+    case VOLOPT_P01_MODE_BREAKUP:
         update_breakup();
         break;
     }
@@ -299,8 +299,8 @@ void TBoss3VoloptP01::update_state() {
             flags = behavior_flags;
             if (flags & 0x10000) {
                 behavior_flags = flags & ~1;
-                next_action = 2;
-                mode = 2;
+                next_action = VOLOPT_P01_MODE_ATTACK;
+                mode = VOLOPT_P01_MODE_ATTACK;
                 state = last_state;
             } else if (flags & 0x20000) {
                 behavior_flags = flags & ~1;
@@ -688,7 +688,7 @@ void TBoss3VoloptP01::get_node_position(s32 node, Vec *out) {
 }
 
 BOOL TBoss3VoloptP01::is_mode_0() {
-    return mode == 0;
+    return mode == VOLOPT_P01_MODE_IDLE;
 }
 
 void TBoss3VoloptP01::push_nearby_players() {
@@ -717,7 +717,7 @@ void TBoss3VoloptP01::push_nearby_players() {
 void TBoss3VoloptP01::set_primary(s32 primary) {
     if (!test_actor_flags(ACTOR_FLAG_DEAD)) {
         behavior_flags &= ~1;
-        this->update_if_active(2);
+        this->update_if_active(VOLOPT_P01_MODE_ATTACK);
         is_primary = primary;
     }
 }
@@ -771,7 +771,7 @@ s32 TBoss3VoloptP01::fire_zonde_at_players() {
                 TBoss3VoloptActionPacket packet;
                 packet.init();
                 packet.header.entity_id = entity_id;
-                packet.action = 2;
+                packet.action = VOLOPT_ACTION_HIRAISIN_START_ATTACK;
                 packet.send();
             }
         }

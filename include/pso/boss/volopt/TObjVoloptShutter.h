@@ -6,8 +6,15 @@
 
 struct NJS_TEXLIST;
 
-// One of the shutters of Vol Opt's room. state 1 runs update_shutter_slide
-// (both panels return to 0), state 2 runs update_shutter_state (the panels move
+// The states run_task switches on; close() and open() start the two moves.
+enum TObjVoloptShutter_state {
+    VOLOPT_SHUTTER_STATE_IDLE = 0,
+    VOLOPT_SHUTTER_STATE_CLOSING = 1,
+    VOLOPT_SHUTTER_STATE_OPENING = 2,
+};
+
+// One of the shutters of Vol Opt's room. CLOSING runs update_shutter_slide
+// (both panels return to 0), OPENING runs update_shutter_state (the panels move
 // to -3 and -18); each finishes in two phases counted by substate.
 class TObjVoloptShutter : public TObject {
 public:
