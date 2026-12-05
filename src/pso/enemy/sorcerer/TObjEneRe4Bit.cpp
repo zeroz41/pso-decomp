@@ -132,7 +132,7 @@ void TObjEneRe4Bit::init() {
     hide();
     call_vt_90_91();
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
 TObjEneRe4Bit::~TObjEneRe4Bit() {
@@ -350,9 +350,9 @@ void TObjEneRe4Bit::dispatch_action(u32 state, s32 reason) {
 
 void TObjEneRe4Bit::handle_state_message(s32 msg) {
     switch (msg) {
-    case 0:
+    case ENEMY_STATE_UPDATE:
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         transition_enemy_state(1);
         return;
     }
@@ -362,11 +362,11 @@ void TObjEneRe4Bit::handle_event(s32 mode) {
     u32 flags;
 
     switch (mode) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_next_mode(1);
         behavior_flags &= ~0x1000;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         flags = behavior_flags;
         if (flags & 0x1) {
             behavior_flags = flags & ~0x1;
@@ -378,9 +378,9 @@ void TObjEneRe4Bit::handle_event(s32 mode) {
             transition_enemy_state(3);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         update_homing_velocity();
         update_position_flag();
         break;
@@ -394,21 +394,21 @@ void TObjEneRe4Bit::handle_event(s32 mode) {
 void TObjEneRe4Bit::update_raise_state(s32 reason) {
     u32 flags;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->set_next_mode(3);
         this->behavior_flags |= 0x1000;
         this->state_step = 0;
         this->cast_state = 1;
         this->texture_index = this->technique_texture;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         flags = this->behavior_flags;
         if (flags & 0x2) {
             this->behavior_flags = flags & ~0x2;
             this->transition_enemy_state(3);
         }
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (this->state_step) {
         case 1:
             break;
@@ -425,7 +425,7 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
         this->update_homing_velocity();
         this->update_position_flag();
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->cast_state = 0;
         break;
     }
@@ -438,19 +438,19 @@ void TObjEneRe4Bit::update_raise_state(s32 reason) {
 
 void TObjEneRe4Bit::update_lower_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->set_next_mode(3);
         this->behavior_flags &= ~0x1000;
         this->texture_index = 3;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->lift_height <= 0.0f) {
             this->transition_enemy_state(1);
             break;
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->lift_height -= 0.8f;
         if (this->lift_height < 0.0f) {
             this->lift_height = 0.0f;
@@ -466,15 +466,15 @@ void TObjEneRe4Bit::update_lower_state(s32 reason) {
 
 void TObjEneRe4Bit::update_damage_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->state_step = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->state_step > 15) {
             this->transition_enemy_state(1);
         }
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->state_step = this->state_step + 1;
         VecCopy(&this->body_center, this->anchor);
         this->body_center.y = this->body_center.y + this->lift_height;
@@ -482,7 +482,7 @@ void TObjEneRe4Bit::update_damage_state(s32 reason) {
         this->body_center.z = this->body_center.z + calc_elapsed_scaled();
         this->update_ground_contact();
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_attack_receipts();
         return;
     }
@@ -491,19 +491,19 @@ void TObjEneRe4Bit::update_damage_state(s32 reason) {
 void TObjEneRe4Bit::update_death_state(s32 reason) {
     u32 flags;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->state_step = 0;
         this->set_hold_flags();
         this->behavior_flags |= 0x400;
         play_sound_effect(this->remap_sound_for_area(0x4003A815), &this->position, 0, 0);
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->behavior_flags & 0x8) {
             play_sound_effect(this->remap_sound_for_area(0x4003AD16), &this->position, 0, 0);
             this->transition_enemy_state(1);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->state_step = this->state_step + 1;
         if (this->state_step >= 900) {
             flags = this->behavior_flags;
@@ -514,8 +514,8 @@ void TObjEneRe4Bit::update_death_state(s32 reason) {
             }
         }
         break;
-    case 5:
-        this->actorFlags &= ~0x800;
+    case ENEMY_STATE_LEAVE:
+        this->actorFlags &= ~ACTOR_FLAG_DEAD;
         this->hp = this->hpmax;
         this->reset_texture();
         this->lift_height = 0.0f;

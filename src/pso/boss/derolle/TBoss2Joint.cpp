@@ -110,7 +110,7 @@ void TBoss2Joint::init_params() {
     wall_reach = 3.0f;
     clear_intangible();
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
     joint_flags = 0;
     shell_hp = TBoss2DeRolLe::get_shell_max_hp();
     color = 0xFFFFFFFF;
@@ -130,9 +130,9 @@ void TBoss2Joint::run_task() {
         VecCopy(&position, anchor);
         update_status_effects();
         if (!has_action_state_changed()) {
-            dispatch_action(mode, 3);
+            dispatch_action(mode, ENEMY_STATE_DECIDE);
         }
-        dispatch_action(mode, 0);
+        dispatch_action(mode, ENEMY_STATE_UPDATE);
         save_mode();
         update_flash_color();
         update_position_history();

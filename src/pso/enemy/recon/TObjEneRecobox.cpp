@@ -297,7 +297,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     pad_4E0[3] = 0;
     pad_4f0 = 0.0f;
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
 TObjEneRecobox::~TObjEneRecobox() {
@@ -484,20 +484,20 @@ void TObjEneRecobox::apply_set_parameters() {
 
 void TObjEneRecobox::handle_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         status_flags &= ~1;
         requested_action = 0;
         set_intangible();
         set_next_mode(0);
         fade.start_fade_in();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (fade.advance_toward_max() != 0) {
             transition_enemy_state(2);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         break;
     }
@@ -505,36 +505,36 @@ void TObjEneRecobox::handle_state(s32 reason) {
 
 void TObjEneRecobox::state_idle(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         status_flags |= 1;
         requested_action = 0;
         set_intangible();
         set_next_mode(0);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         transition_enemy_state(1);
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }
 
 void TObjEneRecobox::state_closed(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         status_flags &= ~1;
         requested_action = 0;
         clear_intangible();
         set_next_mode(2);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (acquire_target(500.0f) != 0 && can_spawn_recons()) {
             transition_enemy_state(3);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         break;
     }
@@ -542,21 +542,21 @@ void TObjEneRecobox::state_closed(s32 reason) {
 
 void TObjEneRecobox::update_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         status_flags &= ~1;
         requested_action = 1;
         clear_intangible();
         set_next_mode(3);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (test_motion_held()) {
             spawn_timer = 0;
             spawn_interval = 30;
             transition_enemy_state(4);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         break;
     }
@@ -564,19 +564,19 @@ void TObjEneRecobox::update_state(s32 reason) {
 
 void TObjEneRecobox::handle_action_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         status_flags &= ~1;
         requested_action = 2;
         clear_intangible();
         set_next_mode(2);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (is_out_of_range()) {
             transition_enemy_state(5);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_child_spawn();
         break;
@@ -585,20 +585,20 @@ void TObjEneRecobox::handle_action_state(s32 reason) {
 
 void TObjEneRecobox::state_close(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         status_flags &= ~1;
         requested_action = 3;
         clear_intangible();
         set_next_mode(5);
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (test_motion_held()) {
             transition_enemy_state(2);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         break;
     }
@@ -606,19 +606,19 @@ void TObjEneRecobox::state_close(s32 reason) {
 
 void TObjEneRecobox::handle_death_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         refresh_lobby_state();
         status_flags |= 1;
         spawn_debris_chips();
         set_intangible();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (live_recons == 0) {
             send_entity_set_flags();
             queue_destruction();
         }
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }

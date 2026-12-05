@@ -333,7 +333,7 @@ void TObjEneRe7Berura::init_enemy() {
     walk_dir.z = 0.0f;
     set_intangible();
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
 TObjEneRe7Berura::~TObjEneRe7Berura() {
@@ -664,9 +664,9 @@ void TObjEneRe7Berura::dispatch_action(u32 state, s32 reason) {
 
 void TObjEneRe7Berura::handle_message_transition(s32 msg) {
     switch (msg) {
-    case 0:
+    case ENEMY_STATE_UPDATE:
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         transition_enemy_state((s16)1);
         break;
     }
@@ -676,7 +676,7 @@ void TObjEneRe7Berura::state_attack(s32 reason) {
     s32 flags;
 
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_intangible();
         flags = status_flags;
@@ -687,12 +687,12 @@ void TObjEneRe7Berura::state_attack(s32 reason) {
         play_area_se_with_particle(&position);
         reset_turn_total();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (body_fade.advance_toward_max() != 0) {
             transition_enemy_state((s16)3);
         }
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         update_ground_contact();
         update_body_colliders();
         return;
@@ -708,7 +708,7 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
     s32 alpha;
     s32 grey;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_intangible();
         status_flags &= ~7;
@@ -720,12 +720,12 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
         accum = 0.0f;
         counter = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (((counter & 7) == 7) && (check_death_trigger() == 0)) {
             transition_enemy_state(4);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (step) {
         case 0:
             if (update_linked_position(400.0f) != 0) {
@@ -770,7 +770,7 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
         update_ground_contact();
         check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         node2_color = -1;
         texture_scroll_speed = 12;
         clear_intangible();
@@ -780,7 +780,7 @@ void TObjEneRe7Berura::update_emerge_state(s32 reason) {
 
 void TObjEneRe7Berura::update_hidden_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_intangible();
         status_flags &= ~6;
@@ -796,19 +796,19 @@ void TObjEneRe7Berura::update_hidden_state(s32 reason) {
         current_arm = 1;
         reset_turn_total();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (update_linked_position(400.0f) != 0) {
             transition_enemy_state(1);
         }
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }
 
 void TObjEneRe7Berura::handle_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_intangible();
         status_flags &= ~7;
@@ -816,7 +816,7 @@ void TObjEneRe7Berura::handle_state(s32 reason) {
         step = 0;
         counter = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (check_death_trigger() == 0) {
             if (step == 2) {
                 transition_enemy_state(4);
@@ -825,9 +825,9 @@ void TObjEneRe7Berura::handle_state(s32 reason) {
             }
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (step) {
         case 0:
@@ -859,7 +859,7 @@ void TObjEneRe7Berura::handle_state(s32 reason) {
 
 void TObjEneRe7Berura::update_walk_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         status_flags &= ~7;
@@ -872,7 +872,7 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
         walk_dir.y = 0.0f;
         walk_dir.z = 0.0f;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (check_death_trigger() == 0) {
             if (current_target == NULL) {
                 transition_enemy_state(8);
@@ -885,9 +885,9 @@ void TObjEneRe7Berura::update_walk_state(s32 reason) {
             }
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         play_band_sound();
         if (update_linked_position(400.0f) != 0) {
@@ -956,7 +956,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
     TObjEneRe7BeruraPart *t;
     s32 ok;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         clear_intangible();
         status_flags &= ~3;
         status_flags |= 4;
@@ -979,12 +979,12 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
         play_sound_effect(remap_sound_for_area(0x4003BC20), &position, 0, 0);
         play_effect_if_v2(-0x100);
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (step == 3 && check_death_trigger() == 0) {
             transition_enemy_state(4);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (step) {
         case 0:
@@ -1049,7 +1049,7 @@ void TObjEneRe7Berura::update_punch_state(s32 reason) {
         update_ground_contact();
         check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         arm_fade.reset_color();
         arm_flags[current_arm] &= ~7;
         destroy_parts();
@@ -1063,7 +1063,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
     Vec *entry;
 
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         status_flags &= ~7;
@@ -1073,9 +1073,9 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
         target_angle = 0;
         mode_turn_limit = get_turn_limit();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (step != 0) {
-        case 5:
+        case ENEMY_STATE_LEAVE:
             return;
         }
         if (check_death_trigger() == 0) {
@@ -1088,7 +1088,7 @@ void TObjEneRe7Berura::update_melee_state(s32 reason) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (step) {
         case 0:
@@ -1164,7 +1164,7 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
     s32 t;
     s32 v;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 5;
         clear_intangible();
         status_flags &= ~3;
@@ -1175,12 +1175,12 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
         texture_scroll_speed = 0;
         target_angle = 0x300;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (step >= counter) {
             transition_enemy_state(4);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         step = step + 1;
         t = target_angle;
@@ -1217,7 +1217,7 @@ void TObjEneRe7Berura::run_flash_warning_state(s32 reason) {
 
 void TObjEneRe7Berura::state_patrol(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         status_flags = status_flags & ~3;
@@ -1226,12 +1226,12 @@ void TObjEneRe7Berura::state_patrol(s32 reason) {
         step = 0;
         target_angle = rotation.y + 0x3800;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (rotation.y >= target_angle) {
             transition_enemy_state(5);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (!is_motion_blending()) {
             play_speed = 1.6f;
@@ -1250,7 +1250,7 @@ void TObjEneRe7Berura::update_damage_state(s32 reason) {
     Vec v;
     f32 speed;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 6;
         clear_intangible();
         status_flags &= ~7;
@@ -1258,12 +1258,12 @@ void TObjEneRe7Berura::update_damage_state(s32 reason) {
         play_sound_effect(remap_sound_for_area(0x4003A826), &position, 0, 0);
         set_active();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (test_motion_held()) {
             transition_enemy_state(next_mode);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         VecCopy(&v, &velocity);
         speed = normalize_vector_xz(&v);
@@ -1271,7 +1271,7 @@ void TObjEneRe7Berura::update_damage_state(s32 reason) {
         velocity.x *= 0.8f;
         velocity.z *= 0.8f;
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         clear_attack_receipts();
         clear_active_flags();
         break;
@@ -1280,7 +1280,7 @@ void TObjEneRe7Berura::update_damage_state(s32 reason) {
 
 void TObjEneRe7Berura::update_death_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 7;
         clear_intangible();
         status_flags &= ~7;
@@ -1295,7 +1295,7 @@ void TObjEneRe7Berura::update_death_state(s32 reason) {
         status_flags |= 2;
         play_sound_effect(remap_sound_for_area(0x4003AD25), &position, 0, 0);
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (counter) {
         case 0: {
             advance_animation();
@@ -1308,9 +1308,9 @@ void TObjEneRe7Berura::update_death_state(s32 reason) {
         } break;
         }
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
     }
 }

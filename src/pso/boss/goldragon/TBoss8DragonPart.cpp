@@ -64,13 +64,13 @@ void TBoss8DragonPart::run_task() {
                 } else {
                     this->check_death();
                 }
-                this->dispatch_action(this->mode, 8);
-                this->dispatch_action(this->mode, 0);
+                this->dispatch_action(this->mode, ENEMY_STATE_OWNER_UPDATE);
+                this->dispatch_action(this->mode, ENEMY_STATE_UPDATE);
             } else {
                 if (boss8_dragon_player_control == 0) {
                     this->release_grabbed_player();
                 }
-                this->dispatch_action(this->mode, 0);
+                this->dispatch_action(this->mode, ENEMY_STATE_UPDATE);
             }
         } else {
             state = this->lobby_state;
@@ -80,10 +80,10 @@ void TBoss8DragonPart::run_task() {
                 } else {
                     this->select_next_action();
                 }
-                this->dispatch_action(this->mode, 8);
-                this->dispatch_action(this->mode, 0);
+                this->dispatch_action(this->mode, ENEMY_STATE_OWNER_UPDATE);
+                this->dispatch_action(this->mode, ENEMY_STATE_UPDATE);
             } else {
-                this->dispatch_action(this->mode, 0);
+                this->dispatch_action(this->mode, ENEMY_STATE_UPDATE);
             }
         }
     }

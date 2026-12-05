@@ -277,7 +277,7 @@ void TObjEneMe1Canadin::setup_enemy() {
     copy_pos();
     TObjEneDD::set_part_position(this, &bodies->offset, 0);
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
     if (leader != NULL) {
         leader_id = leader->get_entity_id();
     } else {
@@ -769,7 +769,7 @@ void TObjEneMe1Canadin::dispatch_action(u32 which, s32 arg) {
 
 void TObjEneMe1Canadin::state_spawn(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_next_mode(2);
         this->set_intangible();
@@ -778,16 +778,16 @@ void TObjEneMe1Canadin::state_spawn(s32 msg) {
         fade_mode = 1;
         stage = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (stage >= 4) {
             if (kind == 0) {
                 status_flags |= 0x100000;
             }
             transition_enemy_state(1);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         stage += 1;
         if (stage == 2) {
             this->spawn_members();
@@ -799,7 +799,7 @@ void TObjEneMe1Canadin::state_spawn(s32 msg) {
 
 void TObjEneMe1Canadin::state_appear(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(2);
         this->status_flags &= ~0x400000;
@@ -810,13 +810,13 @@ void TObjEneMe1Canadin::state_appear(s32 msg) {
         this->fade.start_fade_in();
         play_appear_effects(&this->position);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->fade.advance_toward_max() != 0) {
             this->transition_enemy_state(2);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->kind == 2) {
             this->hover_toward(25.0f + this->position.y);
@@ -830,7 +830,7 @@ void TObjEneMe1Canadin::state_appear(s32 msg) {
 
 void TObjEneMe1Canadin::state_hover(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_next_mode(2);
         status_flags &= ~0x400000;
@@ -839,7 +839,7 @@ void TObjEneMe1Canadin::state_hover(s32 msg) {
         move_action = 4;
         fade_mode = 1;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0) {
             if (status_flags & 1) {
                 status_flags &= 0xFFFFFFFE;
@@ -849,7 +849,7 @@ void TObjEneMe1Canadin::state_hover(s32 msg) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (kind != 1) {
             update_linked_position(200.0f);
@@ -861,7 +861,7 @@ void TObjEneMe1Canadin::state_hover(s32 msg) {
         }
         this->check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
     case 1:
         break;
     }
@@ -869,7 +869,7 @@ void TObjEneMe1Canadin::state_hover(s32 msg) {
 
 void TObjEneMe1Canadin::state_activate(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         advance_state_5_to_4();
         set_next_mode(3);
         status_flags &= ~0x400000;
@@ -884,7 +884,7 @@ void TObjEneMe1Canadin::state_activate(s32 msg) {
         }
         stage = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0) {
             if (status_flags & 2) {
                 status_flags &= ~2;
@@ -897,7 +897,7 @@ void TObjEneMe1Canadin::state_activate(s32 msg) {
         }
     case 1:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_linked_position(200.0f);
         switch (stage) {
@@ -931,7 +931,7 @@ void TObjEneMe1Canadin::state_activate(s32 msg) {
         update_hover_height();
         this->check_collisions();
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_invulnerable();
         break;
     }
@@ -939,22 +939,22 @@ void TObjEneMe1Canadin::state_activate(s32 msg) {
 
 void TObjEneMe1Canadin::state_rise(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         advance_state_5_to_4();
         set_next_mode(4);
         status_flags &= ~0x400000;
         this->clear_intangible();
         actorFlags |= 0x01000000;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (status_flags & 0x80000) {
             attack_count = 0;
             this->select_next_attack_state();
         }
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_linked_position(200.0f);
         update_move();
@@ -967,7 +967,7 @@ void TObjEneMe1Canadin::state_rise(s32 msg) {
 
 void TObjEneMe1Canadin::state_formation(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         advance_state_5_to_4();
         set_next_mode(5);
         status_flags &= ~0x400000;
@@ -975,15 +975,15 @@ void TObjEneMe1Canadin::state_formation(s32 msg) {
         actorFlags |= 0x01000000;
         stage = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((this->check_retreat_trigger() == 0) && (stage == 3)) {
             attack_count = 0;
             this->select_next_attack_state();
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
     case 1:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_linked_position(200.0f);
         switch (stage) {
@@ -1031,7 +1031,7 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
     Vec *pos;
     pos = &this->work_point;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->set_next_mode(6);
         this->status_flags |= 0x10000;
         this->status_flags &= ~0x400000;
@@ -1043,7 +1043,7 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
         this->eff_line = 0;
         this->particle_emitter = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0 && this->try_trigger_action() == 0 && this->stage == 6) {
             if (this->status_flags & 0x100000) {
                 this->transition_enemy_state(8);
@@ -1052,7 +1052,7 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->stage == 1) {
             if (this->update_linked_position(200.0f) == 0) {
@@ -1148,7 +1148,7 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
         this->check_collisions();
         this->noop();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->status_flags &= ~0x40000;
         this->set_core_color(&canadin_formation_reset_vec4);
         if (this->eff_line != 0) {
@@ -1169,7 +1169,7 @@ void TObjEneMe1Canadin::state_ranged_attack(s32 msg) {
 
 void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->advance_state_4_to_5();
         this->set_next_mode(7);
         this->status_flags &= ~0x400000;
@@ -1182,12 +1182,12 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
         this->work_speed = 0.0f;
         this->orbit_radius = 0.0f;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0 && this->try_trigger_action() == 0 && this->stage == 4) {
             this->transition_enemy_state(8);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->stage == 0) {
             if (this->update_linked_position(200.0f) == 0) {
@@ -1334,7 +1334,7 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
         }
         this->check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->status_flags &= ~0x40000;
         this->set_core_color(&canadin_formation_reset_vec4);
         this->clear_melee_body_flags();
@@ -1348,7 +1348,7 @@ void TObjEneMe1Canadin::state_melee_attack(s32 msg) {
 void TObjEneMe1Canadin::state_orbit(s32 msg) {
     Vec *dir = &this->work_point;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->advance_state_4_to_5();
         this->set_next_mode(8);
         this->status_flags &= ~0x400000;
@@ -1366,12 +1366,12 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
         dir->y = 0.0f;
         dir->z = 0.0f;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->check_retreat_trigger() == 0 && this->try_trigger_action() == 0 && this->stage_counter >= 4) {
             this->select_next_attack_state();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->update_linked_position(200.0f) != 0) {
             switch (this->stage) {
@@ -1431,7 +1431,7 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
             this->check_collisions();
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->clear_melee_body_flags();
         break;
     }
@@ -1439,7 +1439,7 @@ void TObjEneMe1Canadin::state_orbit(s32 msg) {
 
 void TObjEneMe1Canadin::state_regroup(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         advance_state_5_to_4();
         set_next_mode(9);
         status_flags &= ~0x400000;
@@ -1451,13 +1451,13 @@ void TObjEneMe1Canadin::state_regroup(s32 msg) {
         }
         attack_count = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((check_retreat_trigger() == 0) && (destination_distance < 1.0f)) {
             transition_enemy_state(5);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         set_target_destination(&home_position);
         update_velocity();
@@ -1475,7 +1475,7 @@ void TObjEneMe1Canadin::hurt_state(s32 msg) {
     Vec v;
     f32 f;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = this->move_action;
         this->advance_animation();
         this->wake_leader();
@@ -1490,12 +1490,12 @@ void TObjEneMe1Canadin::hurt_state(s32 msg) {
         }
         this->orbit_radius = this->work_speed = 0.0f;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->stage_timer == 3) {
             this->transition_enemy_state(this->next_mode);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         VecCopy(&v, (const Vec *)&this->velocity.x);
         f = normalize_vector_xz(&v);
@@ -1538,7 +1538,7 @@ void TObjEneMe1Canadin::hurt_state(s32 msg) {
         }
         this->check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         clear_attack_receipts();
         if (this->move_action == 5) {
             this->requested_action = 1;
@@ -1551,7 +1551,7 @@ void TObjEneMe1Canadin::hurt_state(s32 msg) {
 
 void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->advance_state_4_to_5();
         this->set_next_mode(10);
         this->clear_intangible();
@@ -1560,7 +1560,7 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
         this->actorFlags |= 0x01000000;
         this->alt_model_color = 0xFFFF8080;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->stage >= 150) {
             this->transition_enemy_state(13);
             this->hp = 0;
@@ -1570,7 +1570,7 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
         break;
     case 1:
         break;
-    case 0: {
+    case ENEMY_STATE_UPDATE: {
         this->advance_animation();
         if (this->update_linked_position(200.0f) != 0) {
             this->enemy_copy_target_destination();
@@ -1596,7 +1596,7 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
         this->check_collisions();
         break;
     }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         this->rotation.z = 0;
         break;
     }
@@ -1604,7 +1604,7 @@ void TObjEneMe1Canadin::state_self_destruct(s32 msg) {
 
 void TObjEneMe1Canadin::state_vanish(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->requested_action = 0;
         this->set_next_mode(11);
         this->set_intangible();
@@ -1622,31 +1622,31 @@ void TObjEneMe1Canadin::state_vanish(s32 msg) {
         this->fade.reset_color();
         play_sound_effect(0x4003AD18, &this->body_center, 0, 0);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if ((this->fade.decay_value_toward_floor() != 0) && this->has_no_members()) {
             this->queue_destruction();
         }
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }
 
 void TObjEneMe1Canadin::state_return_home(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         this->set_next_mode(14);
         this->status_flags &= ~0x400000;
         this->clear_intangible();
         this->stage = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (this->stage == 2) {
             this->select_next_attack_state();
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         this->advance_animation();
         if (this->update_linked_position(200.0f) != 0) {
             this->stage = 2;
@@ -1679,7 +1679,7 @@ void TObjEneMe1Canadin::state_return_home(s32 msg) {
 void TObjEneMe1Canadin::state_dead(s32 msg) {
     Vec pos;
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         if (kind == 1) {
             leader = (TObjEneMe1Canadin *)find_entity_by_id(leader_id);
             leader->remove_member(this);
@@ -1692,21 +1692,21 @@ void TObjEneMe1Canadin::state_dead(s32 msg) {
         refresh_and_send_entity_flags();
         play_sound_effect(0x4003AA1E, &body_center, 0, 0);
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         queue_destruction();
-    case 3:
-    case 5:
+    case ENEMY_STATE_DECIDE:
+    case ENEMY_STATE_LEAVE:
         return;
     }
 }
 
 void TObjEneMe1Canadin::state_motion_test(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         stage = 0;
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         stage += 1;
         if (stage > 90) {
@@ -1716,8 +1716,8 @@ void TObjEneMe1Canadin::state_motion_test(s32 msg) {
                 requested_action = 0;
             }
         }
-    case 3:
-    case 5:
+    case ENEMY_STATE_DECIDE:
+    case ENEMY_STATE_LEAVE:
     case 1:
         return;
     }
@@ -1725,19 +1725,19 @@ void TObjEneMe1Canadin::state_motion_test(s32 msg) {
 
 void TObjEneMe1Canadin::state_move_forward(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         hover_y = (f32)(position.y + hover_height);
         work_speed = sin_table_lookup(rotation.y);
         orbit_radius = cos_table_lookup(rotation.y);
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         hover_y = (f32)(position.y + hover_height);
         body_center.y = (f32)hover_y;
         move_with_wall_slide_commit(work_speed, orbit_radius, 0.2f);
-    case 3:
-    case 5:
+    case ENEMY_STATE_DECIDE:
+    case ENEMY_STATE_LEAVE:
     case 1:
         return;
     }
@@ -2112,7 +2112,7 @@ void TObjEneMe1CanadinLeader::state_activate(s32 msg) {
     s32 j;
 
     switch (msg) {
-    case 4: {
+    case ENEMY_STATE_ENTER: {
         advance_state_5_to_4();
         set_next_mode(3);
         clear_intangible();
@@ -2126,14 +2126,14 @@ void TObjEneMe1CanadinLeader::state_activate(s32 msg) {
         }
         break;
     }
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (status_flags & 2) {
             status_flags &= ~2;
             formation_state = 1;
             transition_enemy_state(4);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_linked_position(200.0f);
         switch (stage) {
@@ -2167,7 +2167,7 @@ void TObjEneMe1CanadinLeader::state_activate(s32 msg) {
         hover_toward(25.0f + position.y);
         check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         clear_invulnerable();
         break;
     }
@@ -2175,24 +2175,24 @@ void TObjEneMe1CanadinLeader::state_activate(s32 msg) {
 
 void TObjEneMe1CanadinLeader::state_rise(s32 mode) {
     switch (mode) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         advance_state_5_to_4();
         set_next_mode(4);
         clear_intangible();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (status_flags & 4) {
             select_next_attack_state();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_linked_position(200.0f);
         update_move();
         update_upper_hover_height();
         check_collisions();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
     }
 }
@@ -2200,7 +2200,7 @@ void TObjEneMe1CanadinLeader::state_rise(s32 mode) {
 void TObjEneMe1CanadinLeader::state_dead(s32 mode) {
     s32 i;
     switch (mode) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         create_breakup_mdl(canadin_leader_breakup_model, NULL, texlist, &body_center, rotation.y);
         for (i = 0; i < member_count; i++) {
             members[i]->set_flag3c8_bit20();
@@ -2209,18 +2209,18 @@ void TObjEneMe1CanadinLeader::state_dead(s32 mode) {
         play_sound_effect(0x4003B71D, &body_center, 0, 0);
         refresh_lobby_state();
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         if (has_no_members()) {
             send_entity_set_flags();
             queue_destruction();
         }
         break;
-    case 5:
-        actorFlags &= ~0x200;
+    case ENEMY_STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_HIT;
         break;
     case 1:
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         return;
     }
 }

@@ -167,9 +167,9 @@ s32 TObjEneDD::update_immobilizing_statuses() {
 
 void TObjEneDD::update_action_state() {
     if (!has_action_state_changed()) {
-        dispatch_action(mode, 3);
+        dispatch_action(mode, ENEMY_STATE_DECIDE);
     }
-    dispatch_action(mode, 0);
+    dispatch_action(mode, ENEMY_STATE_UPDATE);
     save_mode();
 }
 
@@ -178,8 +178,8 @@ s32 TObjEneDD::has_action_state_changed() {
 }
 
 void TObjEneDD::transition_enemy_state(s32 state) {
-    dispatch_action(mode, 5);
-    dispatch_action(state, 4);
+    dispatch_action(mode, ENEMY_STATE_LEAVE);
+    dispatch_action(state, ENEMY_STATE_ENTER);
     mode = state;
 }
 

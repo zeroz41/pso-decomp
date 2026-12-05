@@ -333,7 +333,7 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
     descent_wave = 0;
     sink_depth = 0.0f;
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
 }
 
 TObjEneBm3FlyNest::~TObjEneBm3FlyNest() {
@@ -519,7 +519,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
     s32 i;
 
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 8;
         set_intangible();
         set_next_mode(2);
@@ -528,12 +528,12 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
         step = 0;
         descent_wave = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (step == 2 && test_motion_held()) {
             transition_enemy_state(1);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (step) {
         case 0:
@@ -571,7 +571,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
         }
         update_ground_contact();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         *cnt = 6;
         break;
     }
@@ -581,7 +581,7 @@ void TObjEneBm3FlyNest::handle_appear(s32 reason) {
 
 void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_intangible();
         set_next_mode(2);
@@ -590,7 +590,7 @@ void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
         emitted = 0;
         step = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         advance_animation();
         if (step == 3) {
             switch (state) {
@@ -613,9 +613,9 @@ void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
             }
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         counter += 1;
         switch (step) {
@@ -650,7 +650,7 @@ void TObjEneBm3FlyNest::state_initial_emit(s32 reason) {
 
 void TObjEneBm3FlyNest::state_wait(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         clear_intangible();
         set_next_mode(2);
@@ -658,14 +658,14 @@ void TObjEneBm3FlyNest::state_wait(s32 reason) {
         replenish_count = 1;
         replenish_interval = 150;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (has_pending_spawns()) {
             transition_enemy_state(3);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_replenish();
         update_ground_contact();
@@ -675,20 +675,20 @@ void TObjEneBm3FlyNest::state_wait(s32 reason) {
 
 void TObjEneBm3FlyNest::handle_event(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         set_next_mode(2);
         height_offset = -5.0f;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (motion_flags & MOTION_HELD) {
             transition_enemy_state(2);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (is_passing_frame(15.0f)) {
             spawn_child();
@@ -706,20 +706,20 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
     Vec pos;
     s32 angle;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_invulnerable();
         requested_action = 3;
         clear_intangible();
         set_next_mode(5);
         height_offset = -5.0f;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (motion_flags & MOTION_HELD) {
             transition_enemy_state(5);
             break;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (is_passing_frame(10.0f) || is_passing_frame(28.0f)) {
             play_sound_effect(remap_sound_for_area(0x4003B72A), &position, 0, 0);
@@ -739,7 +739,7 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
         }
         update_ground_contact();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         clear_invulnerable();
         break;
     }
@@ -749,7 +749,7 @@ void TObjEneBm3FlyNest::update_down_state(s32 reason) {
 
 void TObjEneBm3FlyNest::update_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 4;
         clear_intangible();
         set_next_mode(5);
@@ -760,15 +760,15 @@ void TObjEneBm3FlyNest::update_state(s32 reason) {
             replenish_interval = 120;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (has_pending_spawns()) {
             transition_enemy_state(6);
             return;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_replenish();
         update_ground_contact();
@@ -778,21 +778,21 @@ void TObjEneBm3FlyNest::update_state(s32 reason) {
 
 void TObjEneBm3FlyNest::state_spawn(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 5;
         clear_intangible();
         set_next_mode(5);
         height_offset = 0.0f;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (motion_flags & MOTION_HELD) {
             transition_enemy_state(5);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
     case 1:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         if (is_passing_frame(15.0f)) {
             spawn_child();
             pending_spawns = pending_spawns - 1;
@@ -805,7 +805,7 @@ void TObjEneBm3FlyNest::state_spawn(s32 reason) {
 
 void TObjEneBm3FlyNest::handle_motion_event(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         clear_intangible();
         this->noop();
         debug_effect_hook(241);
@@ -818,7 +818,7 @@ void TObjEneBm3FlyNest::handle_motion_event(s32 reason) {
         requested_action = 2;
         height_offset = -5.0f;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (test_motion_held()) {
             if (fallen != 0) {
                 transition_enemy_state(5);
@@ -832,11 +832,11 @@ void TObjEneBm3FlyNest::handle_motion_event(s32 reason) {
             return;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_ground_contact();
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         clear_attack_receipts();
         break;
     }
@@ -848,7 +848,7 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
     f32 r;
     s32 a;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 7;
         clear_intangible();
         height_offset = 0.0f;
@@ -858,14 +858,14 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
         step = 0;
         sink_depth = 0.0f;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (sink_depth >= 20.0f) {
             transition_enemy_state(9);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (step) {
         case 0:
             advance_animation();
@@ -910,16 +910,16 @@ void TObjEneBm3FlyNest::state_dying(s32 reason) {
 
 void TObjEneBm3FlyNest::handle_state(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_intangible();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (child_count == 0) {
             send_entity_set_flags();
             queue_destruction();
         }
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }

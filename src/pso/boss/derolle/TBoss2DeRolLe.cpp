@@ -813,13 +813,13 @@ void TBoss2DeRolLe::run_task() {
             if (was_hit()) {
                 run_hit_reaction();
             }
-            dispatch_action(mode, 8);
-            dispatch_action(mode, 0);
+            dispatch_action(mode, ENEMY_STATE_OWNER_UPDATE);
+            dispatch_action(mode, ENEMY_STATE_UPDATE);
         } else {
             if (was_hit()) {
                 run_hit_reaction();
             }
-            dispatch_action(mode, 0);
+            dispatch_action(mode, ENEMY_STATE_UPDATE);
         }
         advance_phase_wrap();
         update_projectile_spawns();
@@ -841,7 +841,7 @@ void TBoss2DeRolLe::update_or_dispatch() {
         start_death_sequence();
         return;
     }
-    dispatch_action(mode, 9);
+    dispatch_action(mode, ENEMY_STATE_AI_DECIDE);
 }
 
 extern "C" {
@@ -1708,28 +1708,28 @@ void TBoss2DeRolLe::dispatch_action(u32 state, s32 reason) {
 
 void TBoss2DeRolLe::handle_opening_state(u32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         return;
     case 2:
         set_state_and_send(1);
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         return;
     case 1:
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 6:
+    case ENEMY_STATE_SEND_REQUEST:
         return;
-    case 7:
+    case ENEMY_STATE_RECEIVE_REQUEST:
         return;
-    case 8:
+    case ENEMY_STATE_OWNER_UPDATE:
         return;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         return;
     }
 }
@@ -1743,7 +1743,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
     Vec v3;
     f32 t;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_all_intangible();
         state_flags &= ~4;
@@ -1784,13 +1784,13 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
             set_state_and_send(2);
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (state_step == 5) {
             position_index = 0;
             advance_action_sequence();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         if (state_step == 2) {
             requested_action = 1;
             vec3_add_to(&position, p);
@@ -1877,7 +1877,7 @@ void TBoss2DeRolLe::handle_intro_camera_state(u32 reason) {
             break;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         restore_player_cameras();
         TWindowCtrl::unsuppress_all_slots();
         release_cutscene_players();
@@ -1889,7 +1889,7 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
     u32 b;
 
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_all_intangible();
         state_flags &= ~4;
@@ -1974,7 +1974,7 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
             break;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (!(motion_flags & MOTION_BLENDING)) {
             play_speed -= 0.03f;
@@ -1985,17 +1985,17 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
         break;
     case 1:
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 6:
+    case ENEMY_STATE_SEND_REQUEST:
         return;
-    case 7:
+    case ENEMY_STATE_RECEIVE_REQUEST:
         return;
-    case 8:
+    case ENEMY_STATE_OWNER_UPDATE:
         return;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         return;
     }
 }
@@ -2003,7 +2003,7 @@ void TBoss2DeRolLe::handle_debug_pad_input(u32 reason) {
 void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
     s32 r;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_all_intangible();
         state_flags &= ~4;
@@ -2092,12 +2092,12 @@ void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
             set_state_and_send(2);
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (state_step == 1) {
             advance_action_sequence();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         position_travel_stub();
         r = 0;
@@ -2124,7 +2124,7 @@ void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
         position.x = __fmadds(motion_x.travelled, state_floats[2], state_floats[0]);
         position.z = __fmadds(motion_z.travelled, state_floats[3], state_floats[1]);
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         position_index = next_position_index;
         break;
     }
@@ -2134,7 +2134,7 @@ void TBoss2DeRolLe::handle_position_travel_state(u32 reason, s32 from, s32 to) {
 
 void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         clear_all_intangible();
         state_flags |= 4;
         state_flags &= ~0x100;
@@ -2163,12 +2163,12 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
             set_state_and_send(2);
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (state_step == 2) {
             advance_action_sequence();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (state_step) {
         case 0:
             advance_animation();
@@ -2307,7 +2307,7 @@ void TBoss2DeRolLe::handle_side_jump_state(u32 reason, s32 from, s32 to) {
             break;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         position_index = next_position_index;
         state_flags &= ~4;
         break;
@@ -2323,7 +2323,7 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
     Vec vb;
 
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_all_intangible();
         state_flags |= 4;
@@ -2344,12 +2344,12 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
             set_state_and_send(2);
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (state_step == 3) {
             advance_action_sequence();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_step) {
         case 0:
@@ -2472,7 +2472,7 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
             break;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         position_index = 1;
         state_flags &= ~4;
         break;
@@ -2483,7 +2483,7 @@ void TBoss2DeRolLe::handle_forward_jump_state(u32 reason) {
 
 void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_all_intangible();
         state_flags |= 4;
@@ -2521,12 +2521,12 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
         }
         break;
     }
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (requested_action == 10 || requested_action == 9) {
             advance_action_sequence();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_step) {
         case 0:
@@ -2680,7 +2680,7 @@ void TBoss2DeRolLe::handle_bite_state(u32 reason, s32 side) {
             break;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         state_flags &= ~4;
         if (state_emitter != 0) {
             state_emitter->queue_destruction();
@@ -2696,7 +2696,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
     s32 ok;
     s32 i;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         clear_all_intangible();
         state_flags &= ~4;
         state_flags &= ~0x100;
@@ -2727,12 +2727,12 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
             }
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (state_step == 3) {
             advance_action_sequence();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_step) {
         case 0:
@@ -2780,10 +2780,10 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
             break;
         }
         break;
-    case 6:
+    case ENEMY_STATE_SEND_REQUEST:
         pick_random_target();
         break;
-    case 5: {
+    case ENEMY_STATE_LEAVE: {
         s32 j;
         for (j = 0; j < ARRAY_COUNT(tentacles); j++) {
             tentacles[j]->drop_back();
@@ -2794,7 +2794,7 @@ void TBoss2DeRolLe::handle_tentacle_volley_state(u32 reason, s32 side) {
 
 void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         clear_all_intangible();
         state_flags |= 4;
         state_flags &= ~0x100;
@@ -2820,12 +2820,12 @@ void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
             set_state_and_send(2);
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (state_step == 2) {
             advance_action_sequence();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_step) {
         case 0:
@@ -2863,14 +2863,14 @@ void TBoss2DeRolLe::handle_roll_dive_state(u32 reason, s32 side) {
             break;
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         state_flags &= ~4;
         break;
     case 1:
-    case 3:
-    case 6:
-    case 7:
-    case 8:
+    case ENEMY_STATE_DECIDE:
+    case ENEMY_STATE_SEND_REQUEST:
+    case ENEMY_STATE_RECEIVE_REQUEST:
+    case ENEMY_STATE_OWNER_UPDATE:
         break;
     }
 }
@@ -2879,7 +2879,7 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
     Vec v;
 
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_all_intangible();
         state_flags = state_flags | 4;
@@ -2896,13 +2896,13 @@ void TBoss2DeRolLe::handle_ceiling_pass_state(u32 reason) {
             set_state_and_send(2);
         }
         return;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (state_step == 6) {
             advance_action_sequence();
             return;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_step) {
         case 0:
@@ -2992,7 +2992,7 @@ void TBoss2DeRolLe::state_photon_pads(u32 reason, s32 position) {
     s32 i;
 
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 3;
         clear_all_intangible();
         state_flags = state_flags & ~4;
@@ -3013,13 +3013,13 @@ void TBoss2DeRolLe::state_photon_pads(u32 reason, s32 position) {
             return;
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (test_motion_held()) {
             advance_action_sequence();
             return;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_ints[0]) {
         case 0:
@@ -3051,7 +3051,7 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
     s32 i;
     s32 j;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         state_flags &= ~4;
         state_flags |= 0x100;
         requested_action = 11;
@@ -3063,12 +3063,12 @@ void TBoss2DeRolLe::state_launch_mines(u32 reason, s32 state) {
             set_state_and_send(2);
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (test_motion_held()) {
             advance_action_sequence();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (is_passing_frame(18.0f)) {
             pos = &node_positions[18];
@@ -3097,7 +3097,7 @@ void TBoss2DeRolLe::state_ceiling_attack(u32 reason) {
     f32 frame_now;
 
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         state_flags = state_flags & ~4;
         state_flags = state_flags | 0x100;
         clear_all_intangible();
@@ -3112,13 +3112,13 @@ void TBoss2DeRolLe::state_ceiling_attack(u32 reason) {
             set_state_and_send(27);
         }
         return;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (requested_action == 15) {
             advance_action_sequence();
             return;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         state_step = state_step + 1;
         frame_now = frame;
@@ -3144,7 +3144,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
     Vec *hit;
     vel = &state_vectors[0];
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         state_flags &= ~4;
         state_flags |= 0x100;
         clear_all_intangible();
@@ -3172,12 +3172,12 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             }
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (state_step == 4) {
             advance_action_sequence();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         splash_joint = 6;
         switch (state_step) {
@@ -3336,10 +3336,10 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
             break;
         }
         break;
-    case 6:
+    case ENEMY_STATE_SEND_REQUEST:
         pick_random_target();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         laser_shot_count++;
         free_laser();
         if (state_emitter != NULL) {
@@ -3360,7 +3360,7 @@ void TBoss2DeRolLe::handle_laser_attack_state(u32 reason) {
 
 void TBoss2DeRolLe::handle_surface_state(u32 reason, s32 set_tunnel_flag) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         state_flags &= ~4;
         state_flags |= 0x100;
         requested_action = 14;
@@ -3376,12 +3376,12 @@ void TBoss2DeRolLe::handle_surface_state(u32 reason, s32 set_tunnel_flag) {
             set_state_and_send(2);
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (requested_action == 1) {
             advance_action_sequence();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         break;
     }
@@ -3389,38 +3389,38 @@ void TBoss2DeRolLe::handle_surface_state(u32 reason, s32 set_tunnel_flag) {
 
 void TBoss2DeRolLe::handle_deep_sink_state(u32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         state_flags = state_flags | 4;
         state_flags = state_flags & 0xFFFFFEFF;
         set_all_intangible();
         rotation.x = 0;
         height_offset = 0.0f;
         return;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (requested_action == 1) {
             advance_action_sequence();
         }
         break;
-    case 8:
+    case ENEMY_STATE_OWNER_UPDATE:
         if (height_offset < -200.0f) {
             set_state_and_send(31);
             return;
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         height_offset = height_offset - 2.0f;
         break;
     case 1:
         return;
     case 2:
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 6:
+    case ENEMY_STATE_SEND_REQUEST:
         return;
-    case 7:
+    case ENEMY_STATE_RECEIVE_REQUEST:
         return;
     }
 }
@@ -3433,7 +3433,7 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
     s32 i;
     f32 t;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         state_flags &= ~0x100;
         state_flags |= 4;
         set_all_intangible();
@@ -3466,12 +3466,12 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
             set_state_and_send(2);
         }
         break;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         if (state_step == 3) {
             set_state_and_send(32);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_step) {
         case 0:
@@ -3531,9 +3531,9 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         break;
     case 1:
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         VecCopy(&save, &position);
         position.x = -55.8f;
         position.y = 2.0f;
@@ -3551,18 +3551,18 @@ void TBoss2DeRolLe::handle_death_state(u32 reason) {
         TWindowCtrl::unsuppress_all_slots();
         restore_player_cameras();
         break;
-    case 6:
+    case ENEMY_STATE_SEND_REQUEST:
         break;
-    case 7:
+    case ENEMY_STATE_RECEIVE_REQUEST:
         break;
-    case 8:
+    case ENEMY_STATE_OWNER_UPDATE:
         break;
     }
 }
 
 void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 16;
         set_all_intangible();
         state_flags = state_flags | 4;
@@ -3572,24 +3572,24 @@ void TBoss2DeRolLe::handle_despawn_state(u32 reason) {
             TObjBoss2Tunnel::request_fog_restore();
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         queue_destruction();
         break;
     case 1:
         return;
     case 2:
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 6:
+    case ENEMY_STATE_SEND_REQUEST:
         return;
-    case 7:
+    case ENEMY_STATE_RECEIVE_REQUEST:
         return;
-    case 8:
+    case ENEMY_STATE_OWNER_UPDATE:
         return;
-    case 9:
+    case ENEMY_STATE_AI_DECIDE:
         return;
     }
 }

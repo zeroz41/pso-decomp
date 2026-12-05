@@ -128,7 +128,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     orbit_angle = 0;
     orbit_angle_step = 0;
     mode = 0;
-    dispatch_action(mode, 4);
+    dispatch_action(mode, ENEMY_STATE_ENTER);
     collider = new TObjCollidable(NULL);
     init_collision_body_parts(collider, &epsilon_guard_model_desc[1], 1);
     emitter = NULL;
@@ -364,20 +364,20 @@ void TObjEneEpsilonGuard::update_effect_attack() {
 
 void TObjEneEpsilonGuard::handle_event(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_next_mode(0);
         set_intangible();
         flags |= 0x10;
         flags &= ~5;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (flags & 1) {
             transition_enemy_state(1);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         flags |= 0x10;
         break;
     }
@@ -385,19 +385,19 @@ void TObjEneEpsilonGuard::handle_event(s32 msg) {
 
 void TObjEneEpsilonGuard::state_move_out(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_next_mode(1);
         flags &= ~0x216;
         clear_intangible();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (flags & 2) {
             transition_enemy_state(2);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         enemy_copy_target_destination();
         update_velocity();
@@ -419,7 +419,7 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
     TObjEneEpsilonBody *body;
 
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_next_mode(2);
         flags |= 4;
@@ -429,13 +429,13 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
         orbit_angle = rotation.y;
         orbit_angle_step = 0;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (flags & 8) {
             transition_enemy_state(3);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         switch (state_step) {
         case 0:
@@ -481,7 +481,7 @@ void TObjEneEpsilonGuard::state_orbit(s32 msg) {
 
 void TObjEneEpsilonGuard::state_fade_out(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_next_mode(3);
         fade.set_rate_from_divisor(20);
@@ -489,16 +489,16 @@ void TObjEneEpsilonGuard::state_fade_out(s32 msg) {
         flags &= ~0x14;
         clear_intangible();
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (fade.decay_value_toward_floor() != 0) {
             transition_enemy_state(0);
             flags |= 0x10;
             set_intangible();
             break;
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         check_collisions();
         break;
@@ -507,7 +507,7 @@ void TObjEneEpsilonGuard::state_fade_out(s32 msg) {
 
 void TObjEneEpsilonGuard::handle_break_state(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 0;
         set_next_mode(4);
         flags |= 0x40;
@@ -517,14 +517,14 @@ void TObjEneEpsilonGuard::handle_break_state(s32 msg) {
         state_step = 0;
         break_timer = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (state_step == 1) {
             transition_enemy_state(5);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         break_timer++;
         if (break_timer >= 20) {
@@ -542,15 +542,15 @@ void TObjEneEpsilonGuard::handle_break_state(s32 msg) {
 
 void TObjEneEpsilonGuard::handle_message(s32 msg) {
     switch (msg) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_intangible();
         flags |= 0x14;
         send_entity_set_flags();
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         queue_destruction();
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }

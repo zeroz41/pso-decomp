@@ -193,7 +193,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
     s32 step;
     Vec v;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         clear_child_flags();
@@ -209,9 +209,9 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
         }
         break;
     case 1:
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (state_step > 450) {
             actorFlags |= ACTOR_FLAG_DEAD;
             transition_enemy_state(10);
@@ -230,7 +230,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
             play_sound_effect(remap_sound_for_variant(0x4003A311), &position, 0, 0);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (hit_cooldown > 0) {
             hit_cooldown--;
@@ -282,7 +282,7 @@ void TObjEneRe2Flower::state_self_destruct(s32 reason) {
 
 void TObjEneRe2Flower::state_laugh(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 6;
         clear_intangible();
         clear_child_flags();
@@ -292,19 +292,19 @@ void TObjEneRe2Flower::state_laugh(s32 reason) {
         play_sound_effect(remap_sound_for_variant(0x4003A315), &position, 0, 0);
         play_effect_if_v2(-0x200);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (is_passing_frame(frame_count - re2_flower_one)) {
             transition_enemy_state(3);
         }
         update_ground_contact();
         update_body_colliders();
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         state_step++;
         noop();
         return;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         flags &= ~2;
     case 1:
         return;

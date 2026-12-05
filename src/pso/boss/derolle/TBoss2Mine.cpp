@@ -144,9 +144,9 @@ void TBoss2Mine::run_task() {
     }
     update_status_effects();
     if (!has_action_state_changed()) {
-        dispatch_action(mode, 3);
+        dispatch_action(mode, ENEMY_STATE_DECIDE);
     }
-    dispatch_action(mode, 0);
+    dispatch_action(mode, ENEMY_STATE_UPDATE);
     save_mode();
     if (!(mine_flags & 1)) {
         save_position();
@@ -286,19 +286,19 @@ void TBoss2Mine::state_hidden(s32 reason) {
     u32 flags;
 
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_intangible();
         mine_flags |= 1;
         mine_flags &= ~6;
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         flags = mine_flags;
         if (flags & 0x100) {
             mine_flags = flags & ~0x100;
             transition_enemy_state(1);
         }
-    case 5:
-    case 0:
+    case ENEMY_STATE_LEAVE:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }
@@ -310,7 +310,7 @@ void TBoss2Mine::state_armed(s32) {}
 void TBoss2Mine::state_explode(s32 reason) {
     DragonAttackParams hit;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         clear_intangible();
         mine_flags &= ~7;
         flash_level = 0;
@@ -318,13 +318,13 @@ void TBoss2Mine::state_explode(s32 reason) {
         timer = 0;
         create_timed_particle_emitter(&bodies->center, 362, 0, 6);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (timer == 2) {
             transition_enemy_state(0);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         step++;
         if (step > 30) {
             __memcpy(&hit, &boss2_mine_collision_desc, sizeof(hit));
@@ -340,17 +340,17 @@ void TBoss2Mine::state_explode(s32 reason) {
 
 void TBoss2Mine::state_destroyed(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         clear_intangible();
         mine_flags &= ~7;
         return;
     case 3:
         transition_enemy_state(0);
         return;
-    case 5:
-        actorFlags &= ~0x800;
+    case ENEMY_STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_DEAD;
         hp = hpmax;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         return;
     }
 }
@@ -436,7 +436,7 @@ void TBoss2FloorMine::state_launch(s32 reason) {
     f32 y;
     s32 angle;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_intangible();
         mine_flags &= ~7;
         VecCopy(&throw_dir, &target_pos);
@@ -453,15 +453,15 @@ void TBoss2FloorMine::state_launch(s32 reason) {
         tilt = 0;
         throw_distance_left = throw_distance;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (body_center.y < target_pos.y) {
             body_center.y = target_pos.y;
             transition_enemy_state(2);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         body_center.x = __fmadds(throw_dir.x, throw_speed, body_center.x);
         body_center.z = __fmadds(throw_dir.z, throw_speed, body_center.z);
         throw_distance_left = throw_distance_left - throw_speed;
@@ -486,7 +486,7 @@ void TBoss2FloorMine::state_armed(s32 reason) {
     u32 flags;
     s32 extra;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         clear_intangible();
         mine_flags &= ~5;
         mine_flags |= 2;
@@ -498,7 +498,7 @@ void TBoss2FloorMine::state_armed(s32 reason) {
         play_sound_effect(0x4003A804, &body_center, 0, 0);
         init_params(30, 0.25f);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         flags = mine_flags;
         if (flags & 0x100) {
             mine_flags = flags & ~0x100;
@@ -508,9 +508,9 @@ void TBoss2FloorMine::state_armed(s32 reason) {
             transition_enemy_state(3);
         }
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (step) {
         case 0:
             spike_angle = spike_angle + 0x280;
@@ -596,7 +596,7 @@ void TBoss2TargetMine::state_launch(s32 reason) {
     Vec to_target;
     f32 t;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         set_intangible();
         mine_flags &= ~7;
         spike_angle = 0;
@@ -607,12 +607,12 @@ void TBoss2TargetMine::state_launch(s32 reason) {
         launch_speed = 8.0f;
         homing_weight = 0.0f;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (step == 3) {
             transition_enemy_state(2);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (step) {
         case 0:
             timer++;
@@ -664,7 +664,7 @@ void TBoss2TargetMine::state_launch(s32 reason) {
         }
         update_move_flag();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
     }
 }
@@ -673,7 +673,7 @@ void TBoss2TargetMine::state_armed(s32 reason) {
     Vec to_target;
     f32 s;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         clear_intangible();
         mine_flags &= ~5;
         mine_flags |= 2;
@@ -683,7 +683,7 @@ void TBoss2TargetMine::state_armed(s32 reason) {
         timer = (s32)(60.0f * calc_elapsed_scaled()) + 240;
         init_params(30, 0.25f);
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (mine_flags & 0x100) {
             mine_flags &= ~0x100;
             transition_enemy_state(1);
@@ -692,7 +692,7 @@ void TBoss2TargetMine::state_armed(s32 reason) {
             transition_enemy_state(3);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         timer--;
         if (timer <= 0) {
             step = 1;
@@ -722,7 +722,7 @@ void TBoss2TargetMine::state_armed(s32 reason) {
         body_center.z = position.z;
         update_move_flag();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         break;
     }
 }
