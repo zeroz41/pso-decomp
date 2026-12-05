@@ -18,6 +18,57 @@ struct ControllerInputContext;
 struct G_GolDragonBossActions_6xA8;
 class TBoss8DragonColli;
 
+// The mode numbers, named after their handlers in dispatch_action.
+enum TBoss8Dragon_mode {
+    GOL_DRAGON_MODE_IDLE = 0,
+    GOL_DRAGON_MODE_STAND = 1,
+    GOL_DRAGON_MODE_WALKING = 2,
+    GOL_DRAGON_MODE_BREATH_ATTACK = 3,
+    GOL_DRAGON_MODE_TAIL_ATTACK = 4,
+    GOL_DRAGON_MODE_LIFT = 5,
+    GOL_DRAGON_MODE_TURN_AND_CHARGE = 6,
+    GOL_DRAGON_MODE_AIR_FIRE = 7,
+    GOL_DRAGON_MODE_FALL = 8,
+    GOL_DRAGON_MODE_HEAD_DOWN_ATTACK = 9,
+    GOL_DRAGON_MODE_FALL_TO_HEAD_DOWN_ATTACK = 10,
+    GOL_DRAGON_MODE_FALL_TO_STRETCH = 11,
+    GOL_DRAGON_MODE_FALL_TO_DEATH = 12,
+    GOL_DRAGON_MODE_STRETCH = 13,
+    GOL_DRAGON_MODE_ROAR = 14,
+    GOL_DRAGON_MODE_DIVE = 15,
+    GOL_DRAGON_MODE_BURROW_FIRST_RUN = 16,
+    GOL_DRAGON_MODE_BURROW_REPEAT_RUN = 17,
+    GOL_DRAGON_MODE_BURROW_OUTWARD_RUN = 18,
+    GOL_DRAGON_MODE_LEAP = 19,
+    GOL_DRAGON_MODE_DEATH = 21,
+    GOL_DRAGON_MODE_FADE = 22,
+    GOL_DRAGON_MODE_FADE_OUT = 23,
+    GOL_DRAGON_MODE_CONTROLLED_STAND = 24,
+    GOL_DRAGON_MODE_CONTROLLED_WALK = 25,
+    GOL_DRAGON_MODE_CONTROLLED_HOVER = 26,
+    GOL_DRAGON_MODE_CONTROLLED_FLIGHT = 27,
+    GOL_DRAGON_MODE_CONTROLLED_BURROW = 28,
+    GOL_DRAGON_MODE_CONTROLLED_BURROW_RUN = 29,
+    GOL_DRAGON_MODE_APPEARANCE = 30,
+    GOL_DRAGON_MODE_WAIT_FOR_PLAYERS = 31,
+    GOL_DRAGON_MODE_WANDER = 32,
+    GOL_DRAGON_MODE_SPINNING_PROJECTILE_ATTACK = 35,
+    GOL_DRAGON_MODE_SPIRAL = 36,
+    GOL_DRAGON_MODE_CIRCLE_FLIGHT = 37,
+    GOL_DRAGON_MODE_UNDERGROUND_RUN = 38,
+    GOL_DRAGON_MODE_VANISH_WALK = 39,
+    GOL_DRAGON_MODE_APPEAR_WALK = 40,
+    GOL_DRAGON_MODE_VANISH_LIFT = 41,
+    GOL_DRAGON_MODE_APPEAR_FALL = 42,
+    GOL_DRAGON_MODE_PARTS_BURROW = 43,
+};
+
+// Entries of the action tables that are not modes (pick_next_action).
+enum TBoss8Dragon_sequence_marker {
+    GOL_DRAGON_SEQUENCE_RESTART_PRIMARY = 33,   // sequenceCursor back to 0: the primary sequence
+    GOL_DRAGON_SEQUENCE_RESTART_SECONDARY = 34, // sequenceCursor back to 50: the secondary sequence
+};
+
 // The gold dragon (Episode 2's Gol Dragon) boss.
 class TBoss8Dragon : public TObjEneDD_ST {
 public:
@@ -218,7 +269,7 @@ public:
     void calc_forward_point(f32 *x, f32 *z);
     void update_position_history(); // as TBoss1Dragon::update_position_history
     void set_state_22();
-    // Nonzero once the dragon has left mode 30 (update_appearance_state).
+    // Nonzero once the dragon has left GOL_DRAGON_MODE_APPEARANCE (update_appearance_state).
     s32 has_appeared();
     void check_death();
     void select_next_action();
@@ -250,36 +301,36 @@ public:
     void draw();
 
     // Per-action event handlers, run by dispatch_action (vtable slot 87).
-    // Mode 43: underground until no part is left; leaving it rings the dragon and its parts (place_parts_in_ring).
+    // Underground until no part is left; leaving it rings the dragon and its parts (place_parts_in_ring).
     void update_parts_burrow_state(s32 event);
-    // Mode 31, as TBoss1Dragon::wait_for_players: stands until a player has been present 150 frames.
+    // As TBoss1Dragon::wait_for_players: stands until a player has been present 150 frames.
     void wait_for_players(s32 event);
-    // Mode 30, as TBoss1Dragon::update_appearance_state: the opening demo (bossopgc motion, TBoss8DragonDemo).
+    // As TBoss1Dragon::update_appearance_state: the opening demo (bossopgc motion, TBoss8DragonDemo).
     void update_appearance_state(s32 event);
     void update_wander_state(s32 event);
-    // Mode 40: walks (motion walk) while the render fades come back.
     void update_appear_walk_state(s32 event);
-    // Mode 39: walks (motion walk) while the render fades go out.
     void update_vanish_walk_state(s32 event);
-    // Mode 38, as TBoss1Dragon::handle_fall_state: underground run to the arena centre, then mode 19.
+    // GOL_DRAGON_MODE_UNDERGROUND_RUN, as TBoss1Dragon::handle_fall_state: underground run to the arena centre, then
+    // GOL_DRAGON_MODE_LEAP.
     void handle_fall_state(s32 event);
-    // Mode 37, as TBoss1Dragon::state_circle_flight: circles underground, then mode 38.
+    // As TBoss1Dragon::state_circle_flight: circles underground, then GOL_DRAGON_MODE_UNDERGROUND_RUN.
     void state_circle_flight(s32 event);
     void handle_walk_state(s32 event);
-    // Modes 24-28 run while a player steers the dragon (player_controlled): stand, walk, hover, flight, burrow.
+    // The update_controlled_* handlers run while a player steers the dragon (player_controlled).
     void update_controlled_burrow_state(s32 event);
     void update_controlled_flight_state(s32 event);
     void update_controlled_hover_state(s32 event);
     void update_controlled_walk_state(s32 event);
     void update_controlled_stand_state(s32 event);
-    // Mode 23, after update_fade_state: the dead motion while the render fades go out, then the dragon is removed.
+    // After update_fade_state: the dead motion while the render fades go out, then the dragon is removed.
     void update_fade_out_state(s32 event);
     void update_fade_state(s32 event);
     void update_death_state(s32 event);
     void handle_leap_state(s32 event);
     void handle_spiral_state(s32 event);
     void update_burrow_outward_run(s32 event);
-    // Modes 16 and 17: update_burrow_inward_run for the first run and for each run after it.
+    // Both run update_burrow_inward_run: update_burrow_first_run for the first run, update_burrow_repeat_run for each
+    // run after it.
     void update_burrow_repeat_run(s32 event);
     void update_burrow_first_run(s32 event);
     void update_burrow_inward_run(u32 event, s32 action);
@@ -288,21 +339,21 @@ public:
     void update_stretch_state(s32 event);
     void update_head_down_attack_state(s32 event);
     void update_fall_state(s32 event);
-    // Mode 42: update_fall_state near the target while the render fades come back.
+    // Runs update_fall_state near the target while the render fades come back.
     void update_appear_fall_state(s32 event);
-    // Mode 35, as TBoss1Dragon::update_spinning_projectile_attack (tukomi, then tobidasi).
+    // As TBoss1Dragon::update_spinning_projectile_attack (tukomi, then tobidasi).
     void update_spinning_projectile_attack(s32 event);
     void update_air_fire_state(s32 event);
     void state_turn_and_charge(s32 event);
     void update_lift_state(s32 event);
-    // Mode 41: update_lift_state while the render fades go out.
+    // Runs update_lift_state while the render fades go out.
     void update_vanish_lift_state(s32 event);
     void handle_tail_attack_state(s32 event);
     void state_breath_attack(s32 event);
     void update_walking_state(s32 event);
-    // Mode 1: the stand motion; a controller sends it to modes 3, 5 or 25.
+    // A controller sends it to GOL_DRAGON_MODE_BREATH_ATTACK, GOL_DRAGON_MODE_LIFT or GOL_DRAGON_MODE_CONTROLLED_WALK.
     void update_stand_state(s32 event);
-    // Mode 0: no motion of its own; the next choice picks the next action (mode 24 when controlled).
+    // No motion of its own; the next choice picks the next action (GOL_DRAGON_MODE_CONTROLLED_STAND when controlled).
     void update_idle_state(s32 event);
     static CurvePathPoint dive_height_curve[3];
     static s32 part_stat_param_ids[5];
