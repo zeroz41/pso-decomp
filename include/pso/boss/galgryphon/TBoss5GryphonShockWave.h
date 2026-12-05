@@ -8,6 +8,14 @@
 struct TBoss5Gryphon;
 class TParticleCtrl;
 
+// TBoss5GryphonShockWave::state.
+enum TBoss5GryphonShockWave_state {
+    GRYPHON_SHOCKWAVE_STATE_START = 0,
+    GRYPHON_SHOCKWAVE_STATE_TRAVELLING = 1,
+    GRYPHON_SHOCKWAVE_STATE_BURST = 2,
+    GRYPHON_SHOCKWAVE_STATE_DONE = 3,
+};
+
 // Gal Gryphon's ground shock wave: travels along a curve from the gryphon to the floor at the target, then bursts
 // and leaves a tornado there.
 struct TBoss5GryphonShockWave : public TObject {
@@ -20,7 +28,7 @@ struct TBoss5GryphonShockWave : public TObject {
     static void release_particle_table(); // TBoss5Gryphon::cleanup's counterpart, empty
     static void select_particle_table();  // load_boss5_gryphon_resources picks the particle ids
 
-    s32 state; // 0 start, 1 travelling, 2 burst, 3 done
+    s32 state; // a TBoss5GryphonShockWave_state
     s32 frame;
     s32 duration;         // frames to reach the target, at least 30
     u16 target_client_id; // handed on to the tornado

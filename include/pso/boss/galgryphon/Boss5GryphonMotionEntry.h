@@ -3,6 +3,47 @@
 
 #include "types.h"
 
+// The gryphon's modes (TBoss5Gryphon::mode, Boss5GryphonMotionEntry::state, Boss5GryphonActionStep::command),
+// named after their handlers in TBoss5Gryphon::dispatch_action.
+enum TBoss5Gryphon_mode {
+    GAL_GRYPHON_MODE_NONE = 0, // state_action_noop
+    GAL_GRYPHON_MODE_IDLE = 1,
+    GAL_GRYPHON_MODE_GROUND_PURSUIT = 2,
+    GAL_GRYPHON_MODE_WAIT_FOR_PLAYERS = 3,
+    GAL_GRYPHON_MODE_DEMO = 4,
+    GAL_GRYPHON_MODE_DEATH = 5,
+    GAL_GRYPHON_MODE_GROUND_TAKEOFF = 6,
+    GAL_GRYPHON_MODE_SHOCKWAVE_ATTACK = 7,
+    GAL_GRYPHON_MODE_TURNING_FLIGHT = 8,
+    GAL_GRYPHON_MODE_CIRCLE_ARENA = 9,
+    GAL_GRYPHON_MODE_MOVE_TO_DESTINATION = 10,
+    GAL_GRYPHON_MODE_LANDING_ATTACK = 11,
+    GAL_GRYPHON_MODE_GLIDE_IN = 12,
+    GAL_GRYPHON_MODE_LOW_FLIGHT_STRAIGHT = 13,
+    GAL_GRYPHON_MODE_LOW_FLIGHT_CIRCLE = 14,
+    GAL_GRYPHON_MODE_BEZIER_DESCENT = 15,
+    GAL_GRYPHON_MODE_DIVE = 16,
+    GAL_GRYPHON_MODE_SPIRAL_IN = 17,
+    GAL_GRYPHON_MODE_DESCEND = 18,
+    GAL_GRYPHON_MODE_TAKEOFF = 19,
+    GAL_GRYPHON_MODE_RUN_IN = 20,
+    GAL_GRYPHON_MODE_MOVE = 21,
+    GAL_GRYPHON_MODE_RUN_OUT = 22,
+    GAL_GRYPHON_MODE_CROUCH_IN = 23,
+    GAL_GRYPHON_MODE_CROUCH = 24,
+    GAL_GRYPHON_MODE_CROUCH_OUT = 25,
+    GAL_GRYPHON_MODE_HORN_IN = 26,
+    GAL_GRYPHON_MODE_GROUND_LIGHTNING_ATTACK = 27,
+    GAL_GRYPHON_MODE_HORN_OUT = 28,
+    GAL_GRYPHON_MODE_OFFSCREEN_CLIMB = 29,
+    GAL_GRYPHON_MODE_OFFSCREEN_DIVE = 30,
+    GAL_GRYPHON_MODE_ROAR = 31,
+    GAL_GRYPHON_MODE_HOWL = 32,
+    GAL_GRYPHON_MODE_CHOOSE_ACTION = 33, // update_mode_idle; ends a script: choose_next_action picks the next one
+    GAL_GRYPHON_MODE_DESTROY = 34,       // handle_message: queues the destruction
+    GAL_GRYPHON_MODE_COUNT = 35,
+};
+
 // The views of Boss5GryphonMotionArgs.
 struct Boss5GryphonFlightArgs { // update_turning_flight, update_low_flight_circle
     s32 turn;                   // added to turn_velocity; its sign picks the circling side
@@ -40,7 +81,7 @@ struct Boss5GryphonMotionEntry {
     s16 state;
     s16 timer;
     Boss5GryphonMotionArgs args;
-    void init(); // state 0x21 (choose the next action), no timer, no arguments
+    void init(); // state GAL_GRYPHON_MODE_CHOOSE_ACTION, no timer, no arguments
     void copy(Boss5GryphonMotionEntry *src);
     void bswap();
 };

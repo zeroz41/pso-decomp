@@ -19,7 +19,7 @@ const char *TBoss5GryphonDemo::name = "TBoss5GryphonDemo";
 
 void Boss5GryphonMotionEntry::init() {
     s32 i;
-    state = 33;
+    state = GAL_GRYPHON_MODE_CHOOSE_ACTION;
     timer = -1;
     for (i = 0; i < ARRAY_COUNT(args.words); i++) {
         args.words[i] = 0;
