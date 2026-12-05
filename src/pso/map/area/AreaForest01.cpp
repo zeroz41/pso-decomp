@@ -22,7 +22,7 @@ s32 init_forest1_area(void) {
     if (is_split_screen()) {
         play_area_music("forest_b.adx");
     } else {
-        init_music_sequencer(0);
+        init_music_sequencer(MUSIC_PROGRAM_FOREST);
     }
     set_story_flag_or_send_quest_flag(0x14);
     return 1;

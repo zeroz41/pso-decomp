@@ -39,7 +39,8 @@ public:
     // Pops the pushed sound groups and frees their buffers: all of them when pop_all is set,
     // otherwise down to the four resident banks.
     s32 pop_sound_groups(s32 pop_all);
-    s32 validate_and_set_selection(s32 bank);
+    // Starts loading the banks of a sound_bank_route_id; group_state takes the id once they are loaded.
+    s32 validate_and_set_selection(s32 route_id);
     // Steps the pending bank route: loads the next group's bank files, then marks the state ready.
     void update_sound_bank_load();
     // Frees bank id's buffers and starts reading its four AFS files; 0, or 2/3 when an open or

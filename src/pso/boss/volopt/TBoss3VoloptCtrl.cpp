@@ -104,7 +104,7 @@ TBoss3VoloptMusicTrigger::~TBoss3VoloptMusicTrigger() {}
 void TBoss3VoloptMusicTrigger::run_task() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL && player->position.z >= 4000.0f) {
-        init_music_sequencer(3);
+        init_music_sequencer(MUSIC_PROGRAM_ANCIENT);
         queue_destruction();
     }
 }

@@ -96,8 +96,8 @@ void TBoss4DarkFalz::start_demo() {
     push_players_out_of_zone(1);
     freeze_all_players();
     TObjDFDemoF::create(this);
-    set_dark_falz_music_request(1);
-    unlock_music_flag(23);
+    set_dark_falz_music_request(DARK_FALZ_MUSIC_B2);
+    unlock_music_flag(MUSIC_DARK_B2);
     state_timer = 120;
 }
 

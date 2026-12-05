@@ -21,7 +21,7 @@ s32 init_cave3_area(void) {
     if (is_split_screen()) {
         play_area_music("cave_b.adx");
     } else {
-        init_music_sequencer(1);
+        init_music_sequencer(MUSIC_PROGRAM_CAVE);
     }
     return 1;
 }

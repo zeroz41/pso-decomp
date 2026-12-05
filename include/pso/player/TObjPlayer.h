@@ -428,7 +428,8 @@ struct TObjPlayer : public TObjChara {
     int is_lock_on_flag_set();
     s16 get_kill_count();
     void set_kill_count(s16 count);
-    static void set_camera_mode(s32 camera_mode);
+    // Plays the music of a bgm_zone_category_id unless it is already the current zone.
+    static void set_camera_mode(s32 zone);
     s16 get_evp();
     int is_technique_charging();
     static s32 is_online();

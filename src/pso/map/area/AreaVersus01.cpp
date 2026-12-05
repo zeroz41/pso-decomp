@@ -32,7 +32,7 @@ s32 init_spaceship_area(void) {
     if (is_split_screen()) {
         play_area_music("s_b.adx");
     } else if (get_episode() == EPISODE_2) {
-        init_music_sequencer(8);
+        init_music_sequencer(MUSIC_PROGRAM_SPACE);
     }
     return 1;
 }

@@ -21,7 +21,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
-const char *area_music_filename_table[6] = {
+const char *area_music_filename_table[BGM_ZONE_COUNT] = {
     "SHOP.adx", "GUILD.adx", "MEDICAL.adx", "soutoku.adx", "city.adx", "labo.adx",
 };
 
@@ -33,20 +33,20 @@ TObject *bgm_col_ctrl_instance;
 u32 bgm_col_ctrl_current_theme_id;
 
 const BgmZoneRow pioneer2_ep1_bgm_zones[12] = {
-    { { -2.11f, 0.0f, -0.24f }, 72.0f, 4 },   { { -165.09f, 0.0f, 100.0f }, 41.0f, 4 },
-    { { 184.49f, 0.0f, 144.57f }, 38.0f, 4 }, { { 206.61f, 0.0f, -104.79f }, 26.0f, 4 },
-    { { 184.93f, 0.0f, 209.99f }, 28.0f, 1 }, { { 285.81f, 0.0f, 234.67f }, 31.0f, 1 },
-    { { 236.71f, 0.0f, 309.0f }, 80.0f, 1 },  { { -163.69f, 0.0f, 175.02f }, 33.0f, 0 },
-    { { 213.35f, 0.0f, -181.0f }, 26.0f, 2 }, { { 212.49f, 0.0f, -279.87f }, 25.0f, 2 },
-    { { 0.66f, 0.0f, -1728.83f }, 52.0f, 3 }, { { 0.0f, 0.0f, -2000.0f }, 81.0f, 3 },
+    { { -2.11f, 0.0f, -0.24f }, 72.0f, BGM_ZONE_CITY },      { { -165.09f, 0.0f, 100.0f }, 41.0f, BGM_ZONE_CITY },
+    { { 184.49f, 0.0f, 144.57f }, 38.0f, BGM_ZONE_CITY },    { { 206.61f, 0.0f, -104.79f }, 26.0f, BGM_ZONE_CITY },
+    { { 184.93f, 0.0f, 209.99f }, 28.0f, BGM_ZONE_GUILD },   { { 285.81f, 0.0f, 234.67f }, 31.0f, BGM_ZONE_GUILD },
+    { { 236.71f, 0.0f, 309.0f }, 80.0f, BGM_ZONE_GUILD },    { { -163.69f, 0.0f, 175.02f }, 33.0f, BGM_ZONE_SHOP },
+    { { 213.35f, 0.0f, -181.0f }, 26.0f, BGM_ZONE_MEDICAL }, { { 212.49f, 0.0f, -279.87f }, 25.0f, BGM_ZONE_MEDICAL },
+    { { 0.66f, 0.0f, -1728.83f }, 52.0f, BGM_ZONE_SOUTOKU }, { { 0.0f, 0.0f, -2000.0f }, 81.0f, BGM_ZONE_SOUTOKU },
 };
 const BgmZoneRow pioneer2_ep2_bgm_zones[12] = {
-    { { 160.7f, 0.0f, 40.87f }, 41.0f, 4 },       { { 32.6f, 0.0f, 62.73f }, 28.0f, 4 },
-    { { -21.28f, 0.0f, -60.15f }, 27.0f, 4 },     { { -19.82f, 0.0f, -159.58f }, 30.0f, 4 },
-    { { 42.22f, 0.0f, -151.92f }, 37.0f, 4 },     { { 27.0f, 0.0f, 257.4f }, 37.0f, 1 },
-    { { 27.0f, 0.0f, 125.99f }, 28.0f, 1 },       { { -74.8f, 0.0f, -61.64f }, 26.0f, 0 },
-    { { -75.8f, 0.0f, -160.94f }, 26.0f, 0 },     { { -10000.0f, 0.0f, 36.28f }, 52.0f, 5 },
-    { { -10000.0f, 30.0f, -187.68f }, 32.0f, 5 }, { { 12.82f, 0.0f, -204.0f }, 26.0f, 2 },
+    { { 160.7f, 0.0f, 40.87f }, 41.0f, BGM_ZONE_CITY },       { { 32.6f, 0.0f, 62.73f }, 28.0f, BGM_ZONE_CITY },
+    { { -21.28f, 0.0f, -60.15f }, 27.0f, BGM_ZONE_CITY },     { { -19.82f, 0.0f, -159.58f }, 30.0f, BGM_ZONE_CITY },
+    { { 42.22f, 0.0f, -151.92f }, 37.0f, BGM_ZONE_CITY },     { { 27.0f, 0.0f, 257.4f }, 37.0f, BGM_ZONE_GUILD },
+    { { 27.0f, 0.0f, 125.99f }, 28.0f, BGM_ZONE_GUILD },      { { -74.8f, 0.0f, -61.64f }, 26.0f, BGM_ZONE_SHOP },
+    { { -75.8f, 0.0f, -160.94f }, 26.0f, BGM_ZONE_SHOP },     { { -10000.0f, 0.0f, 36.28f }, 52.0f, BGM_ZONE_LABO },
+    { { -10000.0f, 30.0f, -187.68f }, 32.0f, BGM_ZONE_LABO }, { { 12.82f, 0.0f, -204.0f }, 26.0f, BGM_ZONE_MEDICAL },
 };
 
 const char *bgm_col_name = "TObjBgmCol";
@@ -65,7 +65,7 @@ TObjBgmCol::TObjBgmCol(TObject *parent, ObjectSetData *set_data) : TObjBase(pare
     this->apply_object_set_data(set_data);
     this->outside = 1;
     this->radius = (f32)this->scale.x;
-    this->category = (s32)(this->set_params[0] % 6);
+    this->category = (s32)(this->set_params[0] % BGM_ZONE_COUNT);
     if (this->category < 0) {
         this->category = 0;
     }
@@ -78,7 +78,7 @@ void TObjBgmCol::run_task() {
         switch (check()) {
         case 1:
             if (bgm_zone_category != this->category) {
-                if (this->category == 4) {
+                if (this->category == BGM_ZONE_CITY) {
                     TObjBgmColCtrl::play_lobby_theme_music();
                 } else {
                     play_area_music((char *)area_music_filename_table[this->category]);
@@ -125,7 +125,7 @@ s32 TObjBgmCol::is_within_distance(f32 distance_sq) {
 void create_bgm_col_zones(void) {
     ObjectSetData set;
     s32 i;
-    bgm_zone_category = 4;
+    bgm_zone_category = BGM_ZONE_CITY;
     init_object_set_data(&set);
     switch (get_current_floor_area()) {
     case AREA_PIONEER2_EP1:
@@ -147,10 +147,10 @@ void create_bgm_col_zones(void) {
     }
 }
 
-void TObjPlayer::set_camera_mode(s32 camera_mode) {
-    if ((get_quest_bgm_issued_flag() == 0) && (is_split_screen_active() != 1) && (camera_mode != bgm_zone_category)) {
-        bgm_zone_category = camera_mode;
-        play_area_music((char *)area_music_filename_table[camera_mode]);
+void TObjPlayer::set_camera_mode(s32 zone) {
+    if ((get_quest_bgm_issued_flag() == 0) && (is_split_screen_active() != 1) && (zone != bgm_zone_category)) {
+        bgm_zone_category = zone;
+        play_area_music((char *)area_music_filename_table[zone]);
     }
 }
 

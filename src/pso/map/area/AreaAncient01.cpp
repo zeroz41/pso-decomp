@@ -22,7 +22,7 @@ s32 init_ancient1_area(void) {
     if (is_split_screen()) {
         play_area_music("ship_b.adx");
     } else {
-        init_music_sequencer(3);
+        init_music_sequencer(MUSIC_PROGRAM_ANCIENT);
     }
     set_story_flag_or_send_quest_flag(0x30);
     return 1;

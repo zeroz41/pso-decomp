@@ -809,7 +809,7 @@ void TObjPlayer::place_on_area_entry() {
         this->set_position_from(this->get_offline_city_arrival_position());
         this->rotation.y = get_offline_city_arrival_yaw();
         send_impose_hold(this, 30);
-        TObjPlayer::set_camera_mode(3);
+        TObjPlayer::set_camera_mode(BGM_ZONE_SOUTOKU);
         new TForceOperate(tl_02, get_entity_id());
     } else if (!this->obj_isState2_324()) {
         p = consume_telepipe_arrival(get_entity_id(), &this->rotation.y);
@@ -1183,13 +1183,13 @@ void TObjPlayer::reset_motion_fields() {
         case 2:
             break;
         case 0:
-            TObjPlayer::set_camera_mode(2);
+            TObjPlayer::set_camera_mode(BGM_ZONE_MEDICAL);
             this->play_heal_effect();
             this->set_meseta(0);
             new TMedicalCenterMes(tl_05, this);
             break;
         case 1:
-            TObjPlayer::set_camera_mode(1);
+            TObjPlayer::set_camera_mode(BGM_ZONE_GUILD);
             break;
         }
         this->set_return_destination(0);

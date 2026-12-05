@@ -303,7 +303,7 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     minions_spawned = 0;
     minions_lost = 0;
     create_boss4_zako_draw(this);
-    init_music_sequencer(4);
+    init_music_sequencer(MUSIC_PROGRAM_DARK);
     dark_falz_form_index = 0;
     roar_timer = 0;
     boss4_type2_rafoie_level = ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->rafoie_level;

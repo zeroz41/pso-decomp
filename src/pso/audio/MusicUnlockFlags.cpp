@@ -1,13 +1,14 @@
 #include "types.h"
 #include <string.h>
 #include "pso/audio/MusicUnlockFlags.h"
+#include "pso/audio/MusicControl.h"
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/save/CharacterFile.h"
 #include "ArrayCount.h"
 
 // Song titles shown in the options jukebox, one per music flag.
-const char *option_name_table[49] = {
+const char *option_name_table[MUSIC_TRACK_COUNT] = {
     "A song for eternal story",
     "OPENING THEME -The whole new world-",
     "Prenotion",
@@ -60,7 +61,7 @@ const char *option_name_table[49] = {
 };
 
 // Stream file of each song, same order as option_name_table.
-char *bgm_adx_filename_table[49] = {
+char *bgm_adx_filename_table[MUSIC_TRACK_COUNT] = {
     "title.adx",       "opening.adx",  "advr.adx",   "CHARA.adx",        "LOBBY.ADX",     "city.adx",
     "GUILD.adx",       "MEDICAL.adx",  "SHOP.adx",   "soutoku.adx",      "forest_n.adx",  "forest_b.adx",
     "dragon.adx",      "cave_n.adx",   "cave_b.adx", "delo.adx",         "machin_n.adx",  "machin_b.adx",
@@ -74,11 +75,18 @@ char *bgm_adx_filename_table[49] = {
 
 // Unlocking .flag also unlocks .linked; ends with {-1, -1}.
 const MusicFlagLink music_flag_link_table[] = {
-    { 11, 10 }, { 14, 13 }, { 17, 16 }, { 21, 20 }, { 42, 41 }, { 45, 44 }, { 36, 35 }, { 39, 38 }, { 2, 0 },
-    { 2, 1 },   { 2, 33 },  { 36, 27 }, { 39, 26 }, { 32, 28 }, { 32, 4 },  { 48, 29 }, { 48, 4 },  { -1, -1 },
+    { MUSIC_FOREST_B, MUSIC_FOREST_N },  { MUSIC_CAVE_B, MUSIC_CAVE_N },     { MUSIC_MACHINE_B, MUSIC_MACHINE_N },
+    { MUSIC_SHIP_B, MUSIC_SHIP_N },      { MUSIC_JUNGLE_B, MUSIC_JUNGLE_N }, { MUSIC_SEABED_B, MUSIC_SEABED_N },
+    { MUSIC_RUIN_B, MUSIC_RUIN_N },      { MUSIC_SPACE_B, MUSIC_SPACE_N },   { MUSIC_ADVR, MUSIC_TITLE },
+    { MUSIC_ADVR, MUSIC_OPENING },       { MUSIC_ADVR, MUSIC_CUBE_OPENING }, { MUSIC_RUIN_B, MUSIC_DUEL2 },
+    { MUSIC_SPACE_B, MUSIC_DUEL1 },      { MUSIC_ENDING, MUSIC_VALENTINE },  { MUSIC_ENDING, MUSIC_LOBBY },
+    { MUSIC_CUBE_ENDING, MUSIC_EASTER }, { MUSIC_CUBE_ENDING, MUSIC_LOBBY }, { -1, -1 },
 };
 
-const s32 music_sequencer_flag_ids[9] = { 11, 14, 17, 21, 22, 42, 45, 36, 39 };
+const s32 music_sequencer_flag_ids[MUSIC_PROGRAM_COUNT] = {
+    MUSIC_FOREST_B, MUSIC_CAVE_B,   MUSIC_MACHINE_B, MUSIC_SHIP_B,  MUSIC_DARK_B1,
+    MUSIC_JUNGLE_B, MUSIC_SEABED_B, MUSIC_RUIN_B,    MUSIC_SPACE_B,
+};
 
 const char *get_option_table_entry(s32 idx) {
     if (idx < 0) {
@@ -114,7 +122,7 @@ s32 check_flag_index_set(s32 flag) {
     if (flag < 0) {
         return 0;
     }
-    if (flag >= 49) {
+    if (flag >= MUSIC_TRACK_COUNT) {
         return 0;
     }
     flag_word_mask = (s32 *)get_flag_word_mask(flag, (u32 *)&mask);
@@ -129,7 +137,7 @@ void unlock_music_flag(s32 flag) {
     u32 *word;
     s32 i;
 
-    if (check_flag_index_set(flag) != 1 && flag >= 0 && flag < 49) {
+    if (check_flag_index_set(flag) != 1 && flag >= 0 && flag < MUSIC_TRACK_COUNT) {
         word = get_flag_word_mask(flag, &mask);
         if (word != 0) {
             *word |= mask;
@@ -153,7 +161,7 @@ void update_all_zones(const char *filename) {
             }
         }
         i += 1;
-    } while (i < 49);
+    } while (i < MUSIC_TRACK_COUNT);
 }
 
 void unlock_sequencer_flag(s32 program) {
@@ -171,7 +179,7 @@ u32 *get_flag_word_mask(s32 flag, u32 *mask) {
     if (flag < 0) {
         return 0;
     }
-    if (flag >= 49) {
+    if (flag >= MUSIC_TRACK_COUNT) {
         return 0;
     }
     word = flag / 32;

@@ -30,7 +30,7 @@ extern "C" __declspec(section ".rodata") const char quest_bgm_live_filename[] = 
 extern "C" __declspec(section ".rodata") const char quest_bgm_miles_filename[] = "MILES.adx";
 extern "C" __declspec(section ".rodata") const char TQuestBgmCtrl_class_name_string[] = "TQuestBgmCtrl";
 
-const char *quest_bgm_area_filename_table[17] = {
+const char *quest_bgm_area_filename_table[QUEST_BGM_COUNT] = {
     quest_bgm_epi1_filename,        quest_bgm_epi2_filename,        quest_bgm_ed_piano_filename,
     quest_bgm_matter_filename,      quest_bgm_open_filename,        quest_bgm_dreams_filename,
     quest_bgm_mambo_filename,       quest_bgm_carnaval_filename,    quest_bgm_hearts_filename,
@@ -43,21 +43,21 @@ TQuestBgmCtrl::TQuestBgmCtrl(TObject *parent) : TObject(parent) {
     m_name = quest_bgm_ctrl_class_name;
     quest_bgm_ctrl_bgm_issued_flag = 0;
     quest_bgm_ctrl_bgm_forced_flag = 0;
-    quest_bgm_ctrl_area_bgm_index = 0;
+    quest_bgm_ctrl_area_bgm_index = QUEST_BGM_NONE;
     quest_bgm_ctrl_instance = this;
 }
 
 TQuestBgmCtrl::~TQuestBgmCtrl() {
     quest_bgm_ctrl_bgm_issued_flag = 0;
     quest_bgm_ctrl_bgm_forced_flag = 0;
-    quest_bgm_ctrl_area_bgm_index = 0;
+    quest_bgm_ctrl_area_bgm_index = QUEST_BGM_NONE;
     quest_bgm_ctrl_instance = 0;
 }
 
 void TQuestBgmCtrl::run_task() {
     if ((quest_bgm_ctrl_bgm_issued_flag == 0) &&
         ((TQuestThread::get_register(quest_mission_manager, 0xFF) != 0) || (quest_bgm_ctrl_bgm_forced_flag != 0)) &&
-        (quest_bgm_ctrl_area_bgm_index > 0) && (quest_bgm_ctrl_area_bgm_index <= 17)) {
+        (quest_bgm_ctrl_area_bgm_index > QUEST_BGM_NONE) && (quest_bgm_ctrl_area_bgm_index <= QUEST_BGM_COUNT)) {
         play_area_music((char *)quest_bgm_area_filename_table[quest_bgm_ctrl_area_bgm_index - 1]);
         quest_bgm_ctrl_bgm_issued_flag = 1;
     }

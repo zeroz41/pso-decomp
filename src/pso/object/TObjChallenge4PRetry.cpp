@@ -71,7 +71,7 @@ s32 init_jungle_area(void) {
     if (is_split_screen()) {
         play_area_music("j_b.adx");
     } else {
-        init_music_sequencer(5);
+        init_music_sequencer(MUSIC_PROGRAM_JUNGLE);
     }
     if (!is_split_screen_active() && (((s32)get_current_floor_area()) == AREA_CENTRAL_CONTROL_AREA)) {
         TObjMistCtrl::create(tl_05, NULL);
@@ -103,7 +103,7 @@ s32 initialize_boss_scene(void) {
     if (is_split_screen()) {
         play_area_music("w_b.adx");
     } else {
-        init_music_sequencer(6);
+        init_music_sequencer(MUSIC_PROGRAM_SEABED);
     }
     if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         area = get_current_floor_area();

@@ -425,8 +425,8 @@ TWindowMenu *TWindowOptionCtrl::create_list_window() {
     s32 idx;
     TWindowMenu *list;
 
-    unlock_music_flag(2);
-    list = create_window_menu_default(TWindowOptionCtrl::get_option_entry(207), 49);
+    unlock_music_flag(MUSIC_ADVR);
+    list = create_window_menu_default(TWindowOptionCtrl::get_option_entry(207), MUSIC_TRACK_COUNT);
     list->set_flag70_bit100();
     idx = 0;
     do {
@@ -438,7 +438,7 @@ TWindowMenu *TWindowOptionCtrl::create_list_window() {
             }
         }
         idx += 1;
-    } while (idx < 49);
+    } while (idx < MUSIC_TRACK_COUNT);
     list->set_silent_cancel();
     list->set_scroll_target(470.0f, 124.0f);
     list->align_menu_entry_positions();

@@ -678,13 +678,13 @@ s32 BattleMusicState::tick_battle_music_timer() {
 
 void BattleMusicState::start_music() {
     flags.set(1);
-    set_target_id(1);
+    set_target_id(MUSIC_MODE_BATTLE);
 }
 
 void BattleMusicState::stop_music() {
     flags.clear(1);
     set_stop_timer(-1);
-    set_target_id(0);
+    set_target_id(MUSIC_MODE_NORMAL);
 }
 
 void RenderMaterialState::reset_fade_color() {

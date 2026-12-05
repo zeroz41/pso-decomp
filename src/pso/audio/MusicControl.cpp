@@ -86,7 +86,7 @@ extern TLoadCtrlProgram *music_programs[];
 extern const SND_HOOKS snd_hooks = { musyx_malloc_hook, musyx_free_hook };
 const char *bgm_stream_files[] = { "bass.acx", "map1.acx", "map2.acx", "quest.acx", NULL };
 
-// Area music: each program names its .afs archive and two passage lists (modes[0]/[1]).
+// Area music: each program names its .afs archive and two passage lists (modes[MUSIC_MODE_NORMAL]/[MUSIC_MODE_BATTLE]).
 static UpdateMusicSequencerPassage forest_mode0_passages[6] = {
     { 0, 24, 4, 25, 1 },  { 4, 4, 4, 26, 2 },   { 8, 8, 4, 27, 3 },
     { 12, 12, 4, 28, 4 }, { 16, 16, 4, 29, 5 }, { 20, 20, 4, 30, 0 },
@@ -188,7 +188,7 @@ static UpdateMusicSequencerPassage ruin_mode1_passages[7] = {
 static TLoadCtrlProgram ruin_music = { "slbgm_ruin.afs", 7, 171, 206, { ruin_mode0_passages, ruin_mode1_passages } };
 
 // The area music programs init_music_sequencer selects by index.
-TLoadCtrlProgram *music_programs[] = {
+TLoadCtrlProgram *music_programs[MUSIC_PROGRAM_COUNT] = {
     &forest_music, &cave_music,   &machine_music, &ancient_music, &dark_music,
     &jungle_music, &seabed_music, &ruin_music,    &space_music,
 };
@@ -403,13 +403,13 @@ void stop_cue_stream(void) {
 }
 
 void set_target_id(s32 target_id) {
-    if (music_program_index != 4) {
+    if (music_program_index != MUSIC_PROGRAM_DARK) {
         music_target_id = target_id;
     }
 }
 
 void set_dark_falz_music_request(s32 request) {
-    if (music_program_index == 4) {
+    if (music_program_index == MUSIC_PROGRAM_DARK) {
         music_target_id = request;
     }
 }
@@ -495,8 +495,8 @@ void init_music_sequencer(s32 program) {
     music_state = 1;
     music_fade_slot_index = 0;
     music_sequencer_fade_state = 0;
-    music_target_id = 0;
-    music_active_mode_index = 0;
+    music_target_id = MUSIC_MODE_NORMAL;
+    music_active_mode_index = MUSIC_MODE_NORMAL;
     music_slot_progress[0] = 0;
     music_slot_progress[1] = 0;
     music_sequencer_timer = 0;
@@ -505,7 +505,7 @@ void init_music_sequencer(s32 program) {
     } else {
         music_cue_threshold = music_program->ntsc;
     }
-    music_slot_cues[0] = music_program->modes[0][0].first;
+    music_slot_cues[0] = music_program->modes[MUSIC_MODE_NORMAL][0].first;
     music_slot_cues[1] = music_slot_cues[0] + 1;
     music_sequencer_passage_index = 0;
     music_passage_index = 1;
@@ -519,7 +519,7 @@ void init_music_sequencer(s32 program) {
 }
 
 void start_bgm_stream(s32 index) {
-    if (index < 0 || index >= 4) {
+    if (index < 0 || index >= LOADING_MUSIC_COUNT) {
         return;
     }
     if (bgm_stream_active == 0) {
