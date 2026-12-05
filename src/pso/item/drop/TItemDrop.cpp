@@ -1,5 +1,6 @@
 #pragma defer_codegen off
 #include "pso/system/SubtractiveRng.h"
+#include "pso/player/SectionId.h"
 #include "pso/map/Episode.h"
 #include "pso/item/MagStats.h"
 #include "pso/system/ResourceFile.h"
@@ -34,6 +35,7 @@
 #include "pso/item/armor/TItemProArmor.h"
 #include "pso/item/armor/TItemProUnit.h"
 #include "ArrayCount.h"
+#include "pso/quest/BattleRules.h"
 
 void *TItemDrop::relocatable_load_buffer;
 void *TItemDrop::second_relocatable_load_buffer;
@@ -896,7 +898,7 @@ TItemDrop *TItemDrop::create_drop(TObject *parent) {
     char_data = TAdSinglePlyChrSelectGC::get_char_index(0U);
     if (char_data != NULL) {
         section = char_data->m_disp_part2.section_id;
-        if (((s8)section >= 0) && ((s8)section < 10)) {
+        if (((s8)section >= 0) && ((s8)section < SECTION_ID_COUNT)) {
             return new TItemDrop(parent, (s8)section);
         }
     }

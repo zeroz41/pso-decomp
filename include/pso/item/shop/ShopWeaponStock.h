@@ -2,6 +2,7 @@
 #define PSO_ITEM_SHOP_SHOPWEAPONSTOCK_H
 
 #include "types.h"
+#include "pso/player/SectionId.h"
 
 struct TItemData;
 
@@ -38,8 +39,8 @@ struct ShopWeaponCode {
 
 // The weapon shop's .rodata tables (ShopWeaponTables.cpp).
 extern const ShopWeaponCode shop_weapon_group_subtype_table[72];
-extern const ShopWeaponCode shop_section_id_weapon_table_a[10];
-extern const ShopWeaponCode shop_section_id_weapon_table_b[10];
+extern const ShopWeaponCode shop_section_id_weapon_table_a[SECTION_ID_COUNT];
+extern const ShopWeaponCode shop_section_id_weapon_table_b[SECTION_ID_COUNT];
 extern const s32 shop_weapon_bonus_table[20];
 
 // A value of WeaponRandom*.rel (a bonus type or a special) and how many times it goes into the

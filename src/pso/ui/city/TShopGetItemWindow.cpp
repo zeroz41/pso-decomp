@@ -34,6 +34,7 @@
 #include "pso/system/GameModeQueries.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/system/Difficulty.h"
+#include "pso/player/SectionId.h"
 
 s32 shop_section_id;
 s32 shop_world_player_level;
@@ -52,8 +53,8 @@ void reset_shop_stock_and_params(void) {
     if (section_id < 0) {
         shop_section_id = 0;
     }
-    if (shop_section_id > 9) {
-        shop_section_id = 9;
+    if (shop_section_id > SECTION_ID_COUNT - 1) {
+        shop_section_id = SECTION_ID_COUNT - 1;
     }
     shop_difficulty_tier = game_difficulty_selection;
     if (game_difficulty_selection < 0) {
@@ -95,8 +96,8 @@ void init_shop_world_context(void) {
     if (section_id < 0) {
         shop_section_id = 0;
     }
-    if (shop_section_id > 9) {
-        shop_section_id = 9;
+    if (shop_section_id > SECTION_ID_COUNT - 1) {
+        shop_section_id = SECTION_ID_COUNT - 1;
     }
     shop_difficulty_tier = game_difficulty_selection;
     if (game_difficulty_selection < 0) {

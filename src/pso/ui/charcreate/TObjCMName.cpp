@@ -45,6 +45,9 @@
 #include "pso/ui/charcreate/FigureRotationReset.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/player/SectionId.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/system/ControllerInputState.h"
 
 typedef void (TObjCMMainMenu::*MainMenuStateHandler)();
 
@@ -437,7 +440,7 @@ const char *creation_class_names[13] = {
     "HUmar",  "HUnewearl", "HUcast",   "RAmar", "RAcast", "RAcaseal", "FOmarl",
     "FOnewm", "FOnewearl", "HUcaseal", "FOmar", "RAmarl", "???",
 };
-s32 section_id_sprites[10] = { 42, 43, 44, 45, 46, 47, 48, 49, 50, 51 };
+s32 section_id_sprites[SECTION_ID_COUNT] = { 42, 43, 44, 45, 46, 47, 48, 49, 50, 51 };
 char unknown_section_name[4] = "???";
 
 void TObjCMMainMenu::draw_confirmation() {

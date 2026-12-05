@@ -12,6 +12,7 @@
 #include "pso/system/BmlResource.h"
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
+#include "pso/player/SectionId.h"
 
 const char *bm_n_kanteib_i_body_motion_names[1] = { NULL };
 __declspec(section ".data") const char *bm_n_kanteib_i_body_model_names[2] = { "n_kanteib_i_body_1.nj", NULL };
@@ -63,7 +64,7 @@ __declspec(section ".data") const char *bm_n_kanteit2_i_body_model_names[2] = { 
 BmlResourceDescriptor bm_n_kanteit2_i_body_resource_descriptor = { "bm_n_kanteit2_i_body.bml",
                                                                    bm_n_kanteit2_i_body_model_names,
                                                                    bm_n_kanteit2_i_body_motion_names, 1, 0 };
-BmlResourceDescriptor *tekker_descriptor_selector_table[10] = {
+BmlResourceDescriptor *tekker_descriptor_selector_table[SECTION_ID_COUNT] = {
     &bm_n_kanteifs_i_body_resource_descriptor,  &bm_n_kanteif_i_body_resource_descriptor,
     &bm_n_kanteifs2_i_body_resource_descriptor, &bm_n_kanteib_i_body_resource_descriptor,
     &bm_n_kanteif2_i_body_resource_descriptor,  &bm_n_kanteit_i_body_resource_descriptor,

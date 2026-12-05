@@ -41,6 +41,8 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/player/SectionId.h"
+#include "pso/player/PlayerClassFlags.h"
 
 CharacterAppearanceFields *get_class_appearance_preset(s32 class_id);
 
@@ -228,8 +230,8 @@ s32 calc_section_id_from_name(s8 *name) {
     for (i = 0; i < 12 && name[i] != 0; i++) {
         sum += name[i];
     }
-    sum %= 10;
-    if (sum < 0 || sum >= 10)
+    sum %= SECTION_ID_COUNT;
+    if (sum < 0 || sum >= SECTION_ID_COUNT)
         sum = 0;
     return sum;
 }
@@ -400,10 +402,10 @@ s32 validate_player_visual_record(void *record) {
     if (d->section == -1) {
         d->section = 0;
     }
-    if (d->section < 0 || d->section >= 10) {
+    if (d->section < 0 || d->section >= SECTION_ID_COUNT) {
         flags |= 1;
         ok = 0;
-        d->section %= 10;
+        d->section %= SECTION_ID_COUNT;
     }
     if (d->classId < 0 || d->classId >= ARRAY_COUNT(player_class_trait_table)) {
         flags |= 2;
