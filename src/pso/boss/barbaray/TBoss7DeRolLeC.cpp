@@ -156,50 +156,355 @@ extern const DragonAttackParams boss7_derolle_c_hit_effect_params = { 0, 0.0f, 8
 extern const DragonAttackParams boss7_laser_particle_params = { 0, 120.0f, 16.0f, { 20.0f, 1 } };
 
 extern const Boss7ActionStep boss7_derolle_c_actions_normal[68] = {
-    { 1, 0 },  { 3, 0 },  { 8, 0 },  { 15, 0 },  { 3, 0 },  { 40, 0 }, { 60, 0 },  { 50, 0 }, { 68, 0 },  { 57, 0 },
-    { 61, 0 }, { 41, 0 }, { 17, 0 }, { 63, 10 }, { 21, 0 }, { 17, 0 }, { 63, 7 },  { 21, 0 }, { 40, 0 },  { 59, 0 },
-    { 54, 0 }, { 68, 0 }, { 55, 0 }, { 41, 0 },  { 16, 0 }, { 18, 0 }, { 63, 10 }, { 22, 0 }, { 18, 0 },  { 63, 7 },
-    { 22, 0 }, { 58, 0 }, { 10, 0 }, { 40, 0 },  { 47, 0 }, { 61, 0 }, { 41, 0 },  { 61, 0 }, { 23, 0 },  { 24, 0 },
-    { 24, 0 }, { 25, 0 }, { 13, 0 }, { 40, 0 },  { 60, 0 }, { 50, 0 }, { 68, 0 },  { 55, 0 }, { 59, 0 },  { 58, 0 },
-    { 41, 0 }, { 16, 0 }, { 18, 0 }, { 63, 10 }, { 22, 0 }, { 10, 0 }, { 15, 0 },  { 17, 0 }, { 63, 10 }, { 21, 0 },
-    { 59, 0 }, { 5, 0 },  { 23, 0 }, { 24, 0 },  { 24, 0 }, { 25, 0 }, { 13, 0 },  { 69, 0 },
+    { BARBA_RAY_MODE_INTRO_CAMERA, 0 },
+    { BARBA_RAY_MODE_TRAVEL_0_TO_1, 0 },
+    { BARBA_RAY_MODE_TRAVEL_1_TO_0, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0, 0 },
+    { BARBA_RAY_MODE_TRAVEL_0_TO_1, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z, 0 },
+    { BARBA_RAY_MODE_TRAVEL_6_TO_9, 0 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_5, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 0 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 10 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 7 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 0 },
+    { BARBA_RAY_MODE_TRAVEL_5_TO_9, 0 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_7, 0 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2, 0 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 10 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 7 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 0 },
+    { BARBA_RAY_MODE_SIDE_JUMP_2_TO_0, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_5_TO_8, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 0 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 0 },
+    { BARBA_RAY_MODE_CEILING_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_SURFACE, 0 },
+    { BARBA_RAY_MODE_FORWARD_JUMP, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z, 0 },
+    { BARBA_RAY_MODE_TRAVEL_6_TO_9, 0 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_7, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 0 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2, 0 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 10 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_SIDE_JUMP_2_TO_0, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0, 0 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 10 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 0 },
+    { BARBA_RAY_MODE_TRAVEL_0_TO_3, 0 },
+    { BARBA_RAY_MODE_CEILING_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_SURFACE, 0 },
+    { BARBA_RAY_MODE_FORWARD_JUMP, 0 },
+    { BARBA_RAY_STEP_RESTART, 0 },
 };
 
 extern const Boss7ActionStep boss7_derolle_c_actions_hard[87] = {
-    { 1, 0 },  { 3, 0 },  { 6, 0 },  { 16, 0 }, { 40, 0 }, { 58, 1 }, { 56, 0 }, { 68, 0 }, { 57, 0 }, { 59, 2 },
-    { 41, 0 }, { 15, 0 }, { 17, 0 }, { 63, 3 }, { 21, 0 }, { 17, 0 }, { 63, 3 }, { 21, 0 }, { 59, 3 }, { 17, 0 },
-    { 63, 1 }, { 21, 0 }, { 40, 0 }, { 59, 3 }, { 54, 0 }, { 59, 1 }, { 68, 0 }, { 55, 0 }, { 58, 1 }, { 41, 0 },
-    { 16, 0 }, { 18, 0 }, { 63, 3 }, { 22, 0 }, { 18, 0 }, { 63, 3 }, { 22, 0 }, { 58, 3 }, { 18, 0 }, { 63, 1 },
-    { 22, 0 }, { 10, 0 }, { 40, 0 }, { 47, 0 }, { 61, 2 }, { 41, 0 }, { 61, 3 }, { 23, 0 }, { 24, 0 }, { 24, 0 },
-    { 25, 0 }, { 13, 0 }, { 40, 0 }, { 60, 1 }, { 50, 0 }, { 68, 0 }, { 55, 0 }, { 60, 2 }, { 61, 2 }, { 41, 0 },
-    { 16, 0 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 58, 4 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 10, 0 }, { 15, 0 },
-    { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 4 }, { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 3 }, { 5, 0 },  { 61, 3 },
-    { 23, 0 }, { 24, 0 }, { 24, 0 }, { 25, 0 }, { 61, 3 }, { 13, 0 }, { 69, 0 },
+    { BARBA_RAY_MODE_INTRO_CAMERA, 0 },
+    { BARBA_RAY_MODE_TRAVEL_0_TO_1, 0 },
+    { BARBA_RAY_MODE_TRAVEL_1_TO_2, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 1 },
+    { BARBA_RAY_MODE_TRAVEL_7_TO_9, 0 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_5, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 2 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0, 0 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 3 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 3 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 3 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 1 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 3 },
+    { BARBA_RAY_MODE_TRAVEL_5_TO_9, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 1 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_7, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 1 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2, 0 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 3 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 3 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 3 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 1 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_SIDE_JUMP_2_TO_0, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_5_TO_8, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 2 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 3 },
+    { BARBA_RAY_MODE_CEILING_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_SURFACE, 0 },
+    { BARBA_RAY_MODE_FORWARD_JUMP, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z, 1 },
+    { BARBA_RAY_MODE_TRAVEL_6_TO_9, 0 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_7, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z, 2 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 2 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2, 0 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 4 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_SIDE_JUMP_2_TO_0, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0, 0 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 4 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 3 },
+    { BARBA_RAY_MODE_TRAVEL_0_TO_3, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 3 },
+    { BARBA_RAY_MODE_CEILING_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_SURFACE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 3 },
+    { BARBA_RAY_MODE_FORWARD_JUMP, 0 },
+    { BARBA_RAY_STEP_RESTART, 0 },
 };
 
 extern const Boss7ActionStep boss7_derolle_c_actions_very_hard[88] = {
-    { 1, 0 },  { 3, 0 },  { 8, 0 },  { 15, 0 }, { 40, 0 }, { 59, 3 }, { 54, 0 }, { 59, 5 }, { 68, 0 }, { 55, 0 },
-    { 58, 3 }, { 41, 0 }, { 16, 0 }, { 18, 0 }, { 63, 3 }, { 22, 0 }, { 58, 4 }, { 18, 0 }, { 63, 3 }, { 22, 0 },
-    { 59, 3 }, { 40, 0 }, { 58, 5 }, { 54, 0 }, { 59, 1 }, { 68, 0 }, { 57, 0 }, { 59, 5 }, { 41, 0 }, { 15, 0 },
-    { 17, 0 }, { 63, 3 }, { 21, 0 }, { 59, 4 }, { 17, 0 }, { 63, 3 }, { 21, 0 }, { 58, 5 }, { 17, 0 }, { 63, 3 },
-    { 21, 0 }, { 59, 3 }, { 4, 0 },  { 40, 0 }, { 43, 0 }, { 61, 2 }, { 41, 0 }, { 60, 7 }, { 23, 0 }, { 24, 0 },
-    { 24, 0 }, { 25, 0 }, { 13, 0 }, { 40, 0 }, { 60, 1 }, { 50, 0 }, { 68, 0 }, { 55, 0 }, { 60, 2 }, { 61, 2 },
-    { 41, 0 }, { 16, 0 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 58, 4 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 10, 0 },
-    { 15, 0 }, { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 4 }, { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 2 }, { 5, 0 },
-    { 61, 5 }, { 23, 0 }, { 24, 0 }, { 24, 0 }, { 25, 0 }, { 61, 4 }, { 13, 0 }, { 69, 0 },
+    { BARBA_RAY_MODE_INTRO_CAMERA, 0 },
+    { BARBA_RAY_MODE_TRAVEL_0_TO_1, 0 },
+    { BARBA_RAY_MODE_TRAVEL_1_TO_0, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 3 },
+    { BARBA_RAY_MODE_TRAVEL_5_TO_9, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 5 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_7, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 3 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2, 0 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 3 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 4 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 3 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 3 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 5 },
+    { BARBA_RAY_MODE_TRAVEL_5_TO_9, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 1 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_5, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 5 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0, 0 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 3 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 4 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 3 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 5 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 3 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 3 },
+    { BARBA_RAY_MODE_SIDE_JUMP_0_TO_2, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_7_TO_8, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 2 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z, 7 },
+    { BARBA_RAY_MODE_CEILING_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_SURFACE, 0 },
+    { BARBA_RAY_MODE_FORWARD_JUMP, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z, 1 },
+    { BARBA_RAY_MODE_TRAVEL_6_TO_9, 0 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_7, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z, 2 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 2 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2, 0 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 4 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_SIDE_JUMP_2_TO_0, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0, 0 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 4 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 2 },
+    { BARBA_RAY_MODE_TRAVEL_0_TO_3, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 5 },
+    { BARBA_RAY_MODE_CEILING_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_SURFACE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 4 },
+    { BARBA_RAY_MODE_FORWARD_JUMP, 0 },
+    { BARBA_RAY_STEP_RESTART, 0 },
 };
 
 extern const Boss7ActionStep boss7_derolle_c_actions_ultimate[97] = {
-    { 1, 0 },  { 3, 0 },  { 6, 0 },  { 16, 0 }, { 40, 0 }, { 58, 3 }, { 56, 0 }, { 58, 5 }, { 68, 0 }, { 59, 5 },
-    { 57, 0 }, { 59, 3 }, { 41, 0 }, { 59, 4 }, { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 5 }, { 17, 0 }, { 63, 2 },
-    { 21, 0 }, { 58, 3 }, { 17, 0 }, { 63, 0 }, { 21, 0 }, { 40, 0 }, { 59, 2 }, { 54, 0 }, { 59, 8 }, { 68, 0 },
-    { 55, 0 }, { 58, 8 }, { 41, 0 }, { 16, 0 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 58, 4 }, { 18, 0 }, { 63, 2 },
-    { 22, 0 }, { 58, 5 }, { 18, 0 }, { 63, 0 }, { 22, 0 }, { 40, 0 }, { 43, 0 }, { 61, 4 }, { 41, 0 }, { 61, 9 },
-    { 23, 0 }, { 24, 0 }, { 24, 0 }, { 24, 0 }, { 25, 0 }, { 13, 0 }, { 40, 0 }, { 60, 1 }, { 50, 0 }, { 60, 8 },
-    { 68, 0 }, { 55, 0 }, { 41, 0 }, { 16, 0 }, { 18, 0 }, { 63, 2 }, { 22, 0 }, { 58, 4 }, { 18, 0 }, { 63, 2 },
-    { 22, 0 }, { 58, 4 }, { 10, 0 }, { 15, 0 }, { 17, 0 }, { 63, 2 }, { 21, 0 }, { 59, 4 }, { 17, 0 }, { 63, 2 },
-    { 21, 0 }, { 59, 2 }, { 5, 0 },  { 61, 4 }, { 62, 0 }, { 61, 8 }, { 62, 0 }, { 61, 9 }, { 62, 0 }, { 23, 0 },
-    { 24, 0 }, { 24, 0 }, { 24, 0 }, { 25, 0 }, { 61, 4 }, { 13, 0 }, { 69, 0 },
+    { BARBA_RAY_MODE_INTRO_CAMERA, 0 },
+    { BARBA_RAY_MODE_TRAVEL_0_TO_1, 0 },
+    { BARBA_RAY_MODE_TRAVEL_1_TO_2, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 3 },
+    { BARBA_RAY_MODE_TRAVEL_7_TO_9, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 5 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 5 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_5, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 3 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 4 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 5 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 3 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 0 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 2 },
+    { BARBA_RAY_MODE_TRAVEL_5_TO_9, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 8 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_7, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 8 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2, 0 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 4 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 5 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 0 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_7_TO_8, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 4 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 9 },
+    { BARBA_RAY_MODE_CEILING_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_SURFACE, 0 },
+    { BARBA_RAY_MODE_FORWARD_JUMP, 0 },
+    { BARBA_RAY_MODE_SUBMERGE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z, 1 },
+    { BARBA_RAY_MODE_TRAVEL_6_TO_9, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z, 8 },
+    { BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE, 0 },
+    { BARBA_RAY_MODE_TRAVEL_9_TO_7, 0 },
+    { BARBA_RAY_MODE_EMERGE, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2, 0 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 4 },
+    { BARBA_RAY_MODE_BITE_AT_2, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_2, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X, 4 },
+    { BARBA_RAY_MODE_SIDE_JUMP_2_TO_0, 0 },
+    { BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0, 0 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 4 },
+    { BARBA_RAY_MODE_BITE_AT_0, 0 },
+    { BARBA_RAY_MODE_WAIT, 2 },
+    { BARBA_RAY_MODE_ROLL_DIVE_AT_0, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X, 2 },
+    { BARBA_RAY_MODE_TRAVEL_0_TO_3, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 4 },
+    { BARBA_RAY_MODE_CRAWFISH_DRAIN, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 8 },
+    { BARBA_RAY_MODE_CRAWFISH_DRAIN, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 9 },
+    { BARBA_RAY_MODE_CRAWFISH_DRAIN, 0 },
+    { BARBA_RAY_MODE_CEILING_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_LASER_ATTACK, 0 },
+    { BARBA_RAY_MODE_SURFACE, 0 },
+    { BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z, 4 },
+    { BARBA_RAY_MODE_FORWARD_JUMP, 0 },
+    { BARBA_RAY_STEP_RESTART, 0 },
 };
 
 extern const s32 boss7_derolle_c_crawfish_patterns[10][9] = {
@@ -658,8 +963,8 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     reset_action_sequence();
     if (!(state_flags & 0x8000)) {
-        mode = 1;
-        dispatch_action(mode, 4);
+        mode = BARBA_RAY_MODE_INTRO_CAMERA;
+        dispatch_action(mode, ENEMY_STATE_ENTER);
     }
     node_recorder = new TNodeMatrixRecorder(this, model);
     if (node_recorder != NULL) {
@@ -760,8 +1065,9 @@ void TBoss7DeRolLeC::run_task() {
     this->update_attack_stat_status();
     this->update_defense_stat_status();
     if (teammate_state == 0) {
-        if ((this->mode == 28) || (this->mode == 29) || (this->mode == 27)) {
-            this->actorFlags |= 0x800;
+        if ((this->mode == BARBA_RAY_MODE_DEATH) || (this->mode == BARBA_RAY_MODE_DESPAWN) ||
+            (this->mode == BARBA_RAY_MODE_DEEP_SINK)) {
+            this->actorFlags |= ACTOR_FLAG_DEAD;
         } else {
             this->actorFlags &= ~ACTOR_FLAG_DEAD;
         }
@@ -896,8 +1202,10 @@ void TBoss7DeRolLeC::flee_if_disturbed() {
 void TBoss7DeRolLeC::set_state_and_send(s32 state) {
     G_BarbaRayBossActions_6xAA pa;
     G_BarbaRayBossActions_6xA9 pb;
-    dispatch_action(state, 6);
-    if (((state - 19) <= 1U) || ((state - 64) <= 1U) || (state == 68) || (state == 24)) {
+    dispatch_action(state, ENEMY_STATE_SEND_REQUEST);
+    if (((state - BARBA_RAY_MODE_TENTACLE_ATTACK_AT_0) <= 1U) ||
+        ((state - BARBA_RAY_MODE_TENTACLE_VOLLEY_AT_0) <= 1U) || (state == BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE) ||
+        (state == BARBA_RAY_MODE_LASER_ATTACK)) {
         pa.init();
         pa.header.client_id = this->entity_id;
         pa.what = state;
@@ -1245,13 +1553,13 @@ s32 TBoss7DeRolLeC::is_ready() {
 }
 
 void TBoss7DeRolLeC::start_death_sequence() {
-    if (mode == 28 || mode == 29) {
-    } else if (mode == 19 || mode == 20) {
+    if (mode == BARBA_RAY_MODE_DEATH || mode == BARBA_RAY_MODE_DESPAWN) {
+    } else if (mode == BARBA_RAY_MODE_TENTACLE_ATTACK_AT_0 || mode == BARBA_RAY_MODE_TENTACLE_ATTACK_AT_2) {
         advance_action_sequence();
-    } else if (mode == 21 || mode == 22) {
-        set_state_and_send(28);
+    } else if (mode == BARBA_RAY_MODE_ROLL_DIVE_AT_0 || mode == BARBA_RAY_MODE_ROLL_DIVE_AT_2) {
+        set_state_and_send(BARBA_RAY_MODE_DEATH);
     } else {
-        set_state_and_send(27);
+        set_state_and_send(BARBA_RAY_MODE_DEEP_SINK);
     }
 }
 
@@ -1297,70 +1605,70 @@ void TBoss7DeRolLeC::advance_action_sequence() {
         this->action_index++;
         mode = boss7_derolle_c_difficulty_actions[game_difficulty_selection][this->action_index].action;
         switch (mode) {
-        case 30:
+        case BARBA_RAY_STEP_TRAVEL_1_TO_SIDE:
             if (calc_elapsed_scaled() > 0.0f) {
-                mode = 8;
+                mode = BARBA_RAY_MODE_TRAVEL_1_TO_0;
             } else {
-                mode = 6;
+                mode = BARBA_RAY_MODE_TRAVEL_1_TO_2;
             }
             break;
-        case 31:
+        case BARBA_RAY_STEP_TRAVEL_SIDE_TO_3:
             if (this->next_position_slot == 0) {
-                mode = 5;
+                mode = BARBA_RAY_MODE_TRAVEL_0_TO_3;
             } else {
-                mode = 9;
+                mode = BARBA_RAY_MODE_TRAVEL_2_TO_3;
             }
             break;
-        case 32:
+        case BARBA_RAY_STEP_TRAVEL_3_TO_SIDE:
             if (calc_elapsed_scaled() > 0.0f) {
-                mode = 12;
+                mode = BARBA_RAY_MODE_TRAVEL_3_TO_0;
             } else {
-                mode = 14;
+                mode = BARBA_RAY_MODE_TRAVEL_3_TO_2;
             }
             break;
-        case 33:
+        case BARBA_RAY_STEP_TRAVEL_SIDE_TO_1:
             if (this->next_position_slot == 0) {
-                mode = 3;
+                mode = BARBA_RAY_MODE_TRAVEL_0_TO_1;
             } else {
-                mode = 11;
+                mode = BARBA_RAY_MODE_TRAVEL_2_TO_1;
             }
             break;
-        case 35:
+        case BARBA_RAY_STEP_SIDE_JUMP:
             if (this->next_position_slot == 0) {
-                mode = 4;
+                mode = BARBA_RAY_MODE_SIDE_JUMP_0_TO_2;
             } else {
-                mode = 10;
+                mode = BARBA_RAY_MODE_SIDE_JUMP_2_TO_0;
             }
             break;
-        case 36:
+        case BARBA_RAY_STEP_PHOTON_PAD_SPAWN:
             if (this->next_position_slot == 0) {
-                mode = 15;
+                mode = BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0;
             } else {
-                mode = 16;
+                mode = BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2;
             }
             break;
-        case 37:
+        case BARBA_RAY_STEP_BITE:
             if (this->next_position_slot == 0) {
-                mode = 17;
+                mode = BARBA_RAY_MODE_BITE_AT_0;
             } else {
-                mode = 18;
+                mode = BARBA_RAY_MODE_BITE_AT_2;
             }
             break;
-        case 38:
+        case BARBA_RAY_STEP_TENTACLE_ATTACK:
             if (this->next_position_slot == 0) {
-                mode = 19;
+                mode = BARBA_RAY_MODE_TENTACLE_ATTACK_AT_0;
             } else {
-                mode = 20;
+                mode = BARBA_RAY_MODE_TENTACLE_ATTACK_AT_2;
             }
             break;
-        case 39:
+        case BARBA_RAY_STEP_ROLL_DIVE:
             if (this->next_position_slot == 0) {
-                mode = 21;
+                mode = BARBA_RAY_MODE_ROLL_DIVE_AT_0;
             } else {
-                mode = 22;
+                mode = BARBA_RAY_MODE_ROLL_DIVE_AT_2;
             }
             break;
-        case 69:
+        case BARBA_RAY_STEP_RESTART:
             retry = 1;
             this->action_index = 1;
             break;
@@ -1494,95 +1802,95 @@ void TBoss7DeRolLeC::play_persistent_sound_at(s32 id, Vec *pos) {
 void TBoss7DeRolLeC::dispatch_action(u32 state, s32 reason) {
     s32 slot;
     switch (state) {
-    case 0:
+    case BARBA_RAY_MODE_OPENING:
         handle_opening_state(reason);
         return;
-    case 1:
+    case BARBA_RAY_MODE_INTRO_CAMERA:
         handle_intro_camera_state(reason);
         return;
-    case 2:
+    case BARBA_RAY_MODE_DEBUG_PAD_INPUT:
         handle_debug_pad_input(reason);
         return;
-    case 3:
+    case BARBA_RAY_MODE_TRAVEL_0_TO_1:
         handle_position_travel_state(reason, 0, 1);
         return;
-    case 4:
+    case BARBA_RAY_MODE_SIDE_JUMP_0_TO_2:
         handle_side_jump_state(reason, 0, 2);
         return;
-    case 5:
+    case BARBA_RAY_MODE_TRAVEL_0_TO_3:
         handle_position_travel_state(reason, 0, 3);
         return;
-    case 6:
+    case BARBA_RAY_MODE_TRAVEL_1_TO_2:
         handle_position_travel_state(reason, 1, 2);
         return;
-    case 8:
+    case BARBA_RAY_MODE_TRAVEL_1_TO_0:
         handle_position_travel_state(reason, 1, 0);
         return;
-    case 9:
+    case BARBA_RAY_MODE_TRAVEL_2_TO_3:
         handle_position_travel_state(reason, 2, 3);
         return;
-    case 10:
+    case BARBA_RAY_MODE_SIDE_JUMP_2_TO_0:
         handle_side_jump_state(reason, 2, 0);
         return;
-    case 11:
+    case BARBA_RAY_MODE_TRAVEL_2_TO_1:
         handle_position_travel_state(reason, 2, 1);
         return;
-    case 12:
+    case BARBA_RAY_MODE_TRAVEL_3_TO_0:
         handle_position_travel_state(reason, 3, 0);
         return;
-    case 13:
+    case BARBA_RAY_MODE_FORWARD_JUMP:
         handle_forward_jump_state(reason);
         return;
-    case 14:
+    case BARBA_RAY_MODE_TRAVEL_3_TO_2:
         handle_position_travel_state(reason, 3, 2);
         return;
-    case 17:
+    case BARBA_RAY_MODE_BITE_AT_0:
         handle_bite_state(reason, 0);
         return;
-    case 18:
+    case BARBA_RAY_MODE_BITE_AT_2:
         handle_bite_state(reason, 2);
         return;
-    case 19:
+    case BARBA_RAY_MODE_TENTACLE_ATTACK_AT_0:
         handle_tentacle_attack_state(reason, 0);
         return;
-    case 20:
+    case BARBA_RAY_MODE_TENTACLE_ATTACK_AT_2:
         handle_tentacle_attack_state(reason, 2);
         return;
-    case 21:
+    case BARBA_RAY_MODE_ROLL_DIVE_AT_0:
         handle_roll_dive_state(reason, 0);
         return;
-    case 22:
+    case BARBA_RAY_MODE_ROLL_DIVE_AT_2:
         handle_roll_dive_state(reason, 2);
         return;
-    case 15:
+    case BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0:
         handle_photon_pad_spawn_state(reason, 0);
         return;
-    case 16:
+    case BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2:
         handle_photon_pad_spawn_state(reason, 2);
         return;
-    case 23:
+    case BARBA_RAY_MODE_CEILING_ATTACK:
         handle_ceiling_attack_state(reason);
         return;
-    case 24:
+    case BARBA_RAY_MODE_LASER_ATTACK:
         handle_laser_attack_state(reason);
         return;
-    case 25:
+    case BARBA_RAY_MODE_SURFACE:
         handle_surface_state(reason, 0);
         return;
-    case 26:
+    case BARBA_RAY_MODE_SURFACE_1:
         handle_surface_state(reason, 1);
         return;
-    case 27:
+    case BARBA_RAY_MODE_DEEP_SINK:
         handle_deep_sink_state(reason);
         return;
-    case 28:
+    case BARBA_RAY_MODE_DEATH:
         handle_death_state(reason);
         return;
-    case 29:
+    case BARBA_RAY_MODE_DESPAWN:
         handle_despawn_state(reason);
         return;
-    case 40:
-    case 41:
+    case BARBA_RAY_MODE_SUBMERGE:
+    case BARBA_RAY_MODE_EMERGE:
         slot = position_slot;
         if (slot < 5) {
             handle_position_travel_state(reason, slot, slot + 5);
@@ -1590,85 +1898,85 @@ void TBoss7DeRolLeC::dispatch_action(u32 state, s32 reason) {
         }
         handle_position_travel_state(reason, slot, slot - 5);
         return;
-    case 42:
+    case BARBA_RAY_MODE_TRAVEL_6_TO_7:
         handle_position_travel_state(reason, 6, 7);
         return;
-    case 43:
+    case BARBA_RAY_MODE_TRAVEL_7_TO_8:
         handle_position_travel_state(reason, 7, 8);
         return;
-    case 44:
+    case BARBA_RAY_MODE_TRAVEL_8_TO_5:
         handle_position_travel_state(reason, 8, 5);
         return;
-    case 45:
+    case BARBA_RAY_MODE_TRAVEL_5_TO_6:
         handle_position_travel_state(reason, 5, 6);
         return;
-    case 46:
+    case BARBA_RAY_MODE_TRAVEL_6_TO_5:
         handle_position_travel_state(reason, 6, 5);
         return;
-    case 47:
+    case BARBA_RAY_MODE_TRAVEL_5_TO_8:
         handle_position_travel_state(reason, 5, 8);
         return;
-    case 48:
+    case BARBA_RAY_MODE_TRAVEL_8_TO_7:
         handle_position_travel_state(reason, 8, 7);
         return;
-    case 49:
+    case BARBA_RAY_MODE_TRAVEL_7_TO_6:
         handle_position_travel_state(reason, 7, 6);
         return;
-    case 50:
+    case BARBA_RAY_MODE_TRAVEL_6_TO_9:
         handle_position_travel_state(reason, 6, 9);
         return;
-    case 51:
+    case BARBA_RAY_MODE_TRAVEL_9_TO_8:
         handle_position_travel_state(reason, 9, 8);
         return;
-    case 52:
+    case BARBA_RAY_MODE_TRAVEL_8_TO_9:
         handle_position_travel_state(reason, 8, 9);
         return;
-    case 53:
+    case BARBA_RAY_MODE_TRAVEL_9_TO_6:
         handle_position_travel_state(reason, 9, 6);
         return;
-    case 54:
+    case BARBA_RAY_MODE_TRAVEL_5_TO_9:
         handle_position_travel_state(reason, 5, 9);
         return;
-    case 55:
+    case BARBA_RAY_MODE_TRAVEL_9_TO_7:
         handle_position_travel_state(reason, 9, 7);
         return;
-    case 56:
+    case BARBA_RAY_MODE_TRAVEL_7_TO_9:
         handle_position_travel_state(reason, 7, 9);
         return;
-    case 57:
+    case BARBA_RAY_MODE_TRAVEL_9_TO_5:
         handle_position_travel_state(reason, 9, 5);
         return;
-    case 58:
+    case BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_X:
         handle_crawfish_spawn_state(reason, 0);
         return;
-    case 59:
+    case BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_X:
         handle_crawfish_spawn_state(reason, 1);
         return;
-    case 60:
+    case BARBA_RAY_MODE_CRAWFISH_SPAWN_POS_Z:
         handle_crawfish_spawn_state(reason, 2);
         return;
-    case 61:
+    case BARBA_RAY_MODE_CRAWFISH_SPAWN_NEG_Z:
         handle_crawfish_spawn_state(reason, 3);
         return;
-    case 62:
+    case BARBA_RAY_MODE_CRAWFISH_DRAIN:
         handle_crawfish_drain_state(reason);
         return;
-    case 63:
+    case BARBA_RAY_MODE_WAIT:
         handle_wait_state(reason);
         return;
-    case 64:
+    case BARBA_RAY_MODE_TENTACLE_VOLLEY_AT_0:
         handle_tentacle_volley_state(reason, 0);
         return;
-    case 65:
+    case BARBA_RAY_MODE_TENTACLE_VOLLEY_AT_2:
         handle_tentacle_volley_state(reason, 2);
         return;
-    case 66:
+    case BARBA_RAY_MODE_RETRACT_TENTACLES:
         handle_retract_tentacles_state(reason);
         return;
-    case 67:
+    case BARBA_RAY_MODE_EXTEND_TENTACLES:
         handle_extend_tentacles_state(reason);
         return;
-    case 68:
+    case BARBA_RAY_MODE_TENTACLE_NEEDLE_BARRAGE:
         handle_tentacle_needle_barrage_state(reason);
     default:
         return;
@@ -1681,7 +1989,7 @@ void TBoss7DeRolLeC::handle_opening_state(u32 event) {
         set_requested_action(1);
         return;
     case 2:
-        set_state_and_send(1);
+        set_state_and_send(BARBA_RAY_MODE_INTRO_CAMERA);
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
@@ -1719,7 +2027,7 @@ void TBoss7DeRolLeC::handle_intro_camera_state(u32 event) {
     case 2:
         if (state_step == 1) {
             position_slot = 0;
-            set_state_and_send(2);
+            set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -1799,61 +2107,61 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
         switch (position_slot) {
         case 0:
             b = debug_pad->pressed_buttons;
-            if (b & 0x10) {
-                set_state_and_send(3);
-            } else if (b & 0x40) {
-                set_state_and_send(4);
-            } else if (b & 0x20) {
-                set_state_and_send(5);
-            } else if (b & 0x400) {
-                set_state_and_send(17);
-            } else if (b & 4) {
-                set_state_and_send(15);
-            } else if (b & 2) {
+            if (b & BUTTON_UP) {
+                set_state_and_send(BARBA_RAY_MODE_TRAVEL_0_TO_1);
+            } else if (b & BUTTON_LEFT) {
+                set_state_and_send(BARBA_RAY_MODE_SIDE_JUMP_0_TO_2);
+            } else if (b & BUTTON_DOWN) {
+                set_state_and_send(BARBA_RAY_MODE_TRAVEL_0_TO_3);
+            } else if (b & BUTTON_X) {
+                set_state_and_send(BARBA_RAY_MODE_BITE_AT_0);
+            } else if (b & BUTTON_A) {
+                set_state_and_send(BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0);
+            } else if (b & BUTTON_B) {
                 position.z = -210.0f;
-                set_state_and_send(1);
+                set_state_and_send(BARBA_RAY_MODE_INTRO_CAMERA);
             }
             break;
         case 1:
             b = debug_pad->pressed_buttons;
-            if (b & 0x40) {
-                set_state_and_send(6);
-            } else if (!(b & 0x20)) {
-                if (b & 0x80) {
-                    set_state_and_send(8);
-                } else if (b & 2) {
-                    set_state_and_send(27);
+            if (b & BUTTON_LEFT) {
+                set_state_and_send(BARBA_RAY_MODE_TRAVEL_1_TO_2);
+            } else if (!(b & BUTTON_DOWN)) {
+                if (b & BUTTON_RIGHT) {
+                    set_state_and_send(BARBA_RAY_MODE_TRAVEL_1_TO_0);
+                } else if (b & BUTTON_B) {
+                    set_state_and_send(BARBA_RAY_MODE_DEEP_SINK);
                 }
             }
             break;
         case 2:
             b = debug_pad->pressed_buttons;
-            if (b & 0x20) {
-                set_state_and_send(9);
-            } else if (b & 0x80) {
-                set_state_and_send(10);
-            } else if (b & 0x10) {
-                set_state_and_send(11);
-            } else if (b & 0x400) {
-                set_state_and_send(18);
-            } else if (b & 4) {
-                set_state_and_send(16);
-            } else if (b & 2) {
-                set_state_and_send(27);
+            if (b & BUTTON_DOWN) {
+                set_state_and_send(BARBA_RAY_MODE_TRAVEL_2_TO_3);
+            } else if (b & BUTTON_RIGHT) {
+                set_state_and_send(BARBA_RAY_MODE_SIDE_JUMP_2_TO_0);
+            } else if (b & BUTTON_UP) {
+                set_state_and_send(BARBA_RAY_MODE_TRAVEL_2_TO_1);
+            } else if (b & BUTTON_X) {
+                set_state_and_send(BARBA_RAY_MODE_BITE_AT_2);
+            } else if (b & BUTTON_A) {
+                set_state_and_send(BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2);
+            } else if (b & BUTTON_B) {
+                set_state_and_send(BARBA_RAY_MODE_DEEP_SINK);
             }
             break;
         case 3:
             b = debug_pad->pressed_buttons;
-            if (b & 0x80) {
-                set_state_and_send(12);
-            } else if (b & 0x10) {
-                set_state_and_send(13);
-            } else if (b & 0x40) {
-                set_state_and_send(14);
-            } else if (b & 4) {
-                set_state_and_send(23);
-            } else if (!(b & 0x200) && (b & 2)) {
-                set_state_and_send(28);
+            if (b & BUTTON_RIGHT) {
+                set_state_and_send(BARBA_RAY_MODE_TRAVEL_3_TO_0);
+            } else if (b & BUTTON_UP) {
+                set_state_and_send(BARBA_RAY_MODE_FORWARD_JUMP);
+            } else if (b & BUTTON_LEFT) {
+                set_state_and_send(BARBA_RAY_MODE_TRAVEL_3_TO_2);
+            } else if (b & BUTTON_A) {
+                set_state_and_send(BARBA_RAY_MODE_CEILING_ATTACK);
+            } else if (!(b & BUTTON_Y) && (b & BUTTON_B)) {
+                set_state_and_send(BARBA_RAY_MODE_DEATH);
             }
             break;
         }
@@ -1886,10 +2194,10 @@ void TBoss7DeRolLeC::handle_debug_pad_input(u32 event) {
 
 #pragma pop
 
-// Moves the body from point position_slot of boss7_derolle_c_position_points to point next_position_slot (states 3, 5,
-// 6, 8, 9, 0xB, 0xC, 0xE, 0x28, 0x29 of dispatch_action): one TBoss2MotionProfile profile
-// per axis, state_floats[2]/state_floats[5]/state_floats[3] the x/y/z direction signs, state_floats[0]/state_floats[4]/state_floats[1]
-// the start position.
+// Moves the body from point position_slot of boss7_derolle_c_position_points to point next_position_slot (every
+// BARBA_RAY_MODE_TRAVEL_* mode, BARBA_RAY_MODE_SUBMERGE and BARBA_RAY_MODE_EMERGE): one TBoss2MotionProfile profile per
+// axis, state_floats[2]/state_floats[5]/state_floats[3] the x/y/z direction signs,
+// state_floats[0]/state_floats[4]/state_floats[1] the start position.
 void TBoss7DeRolLeC::handle_position_travel_state(u32 event, s32 mode, s32 next_mode) {
     f32 d;
     f32 z_speed;
@@ -2027,7 +2335,7 @@ void TBoss7DeRolLeC::handle_position_travel_state(u32 event, s32 mode, s32 next_
         }
     case 2:
         if (state_step == 1) {
-            set_state_and_send(2);
+            set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -2036,10 +2344,10 @@ void TBoss7DeRolLeC::handle_position_travel_state(u32 event, s32 mode, s32 next_
                 state_flags &= ~0x800;
                 switch (next_position_slot) {
                 case 0:
-                    set_state_and_send(15);
+                    set_state_and_send(BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0);
                     break;
                 case 2:
-                    set_state_and_send(16);
+                    set_state_and_send(BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2);
                     break;
                 case 1:
                 default:
@@ -2127,7 +2435,7 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
         break;
     case 2:
         if (state_step == 2) {
-            set_state_and_send(2);
+            set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -2136,10 +2444,10 @@ void TBoss7DeRolLeC::handle_side_jump_state(u32 event, s32 position_index, s32 n
                 state_flags &= ~0x800;
                 switch (next_position_slot) {
                 case 0:
-                    set_state_and_send(15);
+                    set_state_and_send(BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_0);
                     break;
                 case 2:
-                    set_state_and_send(16);
+                    set_state_and_send(BARBA_RAY_MODE_PHOTON_PAD_SPAWN_AT_2);
                     break;
                 case 1:
                 default:
@@ -2325,7 +2633,7 @@ void TBoss7DeRolLeC::handle_forward_jump_state(u32 event) {
         break;
     case 2:
         if (state_step == 3) {
-            set_state_and_send(2);
+            set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -2498,15 +2806,15 @@ void TBoss7DeRolLeC::handle_bite_state(u32 event, s32 position_index) {
         u32 f = debug_pad->pressed_buttons;
         if (f & BUTTON_X) {
             if (position_slot == 0) {
-                set_state_and_send(19);
+                set_state_and_send(BARBA_RAY_MODE_TENTACLE_ATTACK_AT_0);
             } else {
-                set_state_and_send(20);
+                set_state_and_send(BARBA_RAY_MODE_TENTACLE_ATTACK_AT_2);
             }
         } else if (f & BUTTON_A) {
             if (position_slot == 0) {
-                set_state_and_send(21);
+                set_state_and_send(BARBA_RAY_MODE_ROLL_DIVE_AT_0);
             } else {
-                set_state_and_send(22);
+                set_state_and_send(BARBA_RAY_MODE_ROLL_DIVE_AT_2);
             }
         }
         break;
@@ -2719,9 +3027,9 @@ void TBoss7DeRolLeC::handle_tentacle_attack_state(u32 event, s32 position_index)
     case 2:
         if (state_step == 3) {
             if (position_slot == 0) {
-                set_state_and_send(21);
+                set_state_and_send(BARBA_RAY_MODE_ROLL_DIVE_AT_0);
             } else {
-                set_state_and_send(22);
+                set_state_and_send(BARBA_RAY_MODE_ROLL_DIVE_AT_2);
             }
         }
         break;
@@ -2821,7 +3129,7 @@ void TBoss7DeRolLeC::handle_roll_dive_state(u32 event, s32 position_index) {
         break;
     case 2:
         if (state_step == 2) {
-            set_state_and_send(2);
+            set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
@@ -2901,7 +3209,7 @@ void TBoss7DeRolLeC::handle_photon_pad_spawn_state(u32 event, s32 position_index
         return;
     case 2:
         if (test_motion_held()) {
-            set_state_and_send(2);
+            set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
             return;
         }
         break;
@@ -2953,7 +3261,7 @@ void TBoss7DeRolLeC::handle_ceiling_attack_state(u32 event) {
         return;
     case 2:
         if (requested_action == 15) {
-            set_state_and_send(24);
+            set_state_and_send(BARBA_RAY_MODE_LASER_ATTACK);
         }
         return;
     case ENEMY_STATE_AI_DECIDE:
@@ -3008,9 +3316,9 @@ void TBoss7DeRolLeC::handle_laser_attack_state(u32 event) {
     case 2:
         if (state_step == 4) {
             if (laser_shot_count >= 4) {
-                set_state_and_send(25);
+                set_state_and_send(BARBA_RAY_MODE_SURFACE);
             } else {
-                set_state_and_send(24);
+                set_state_and_send(BARBA_RAY_MODE_LASER_ATTACK);
             }
         }
         break;
@@ -3149,7 +3457,7 @@ void TBoss7DeRolLeC::handle_surface_state(u32 event, s32) {
         break;
     case 2:
         if (requested_action == 1) {
-            set_state_and_send(2);
+            set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
             break;
         }
     default:
@@ -3185,7 +3493,7 @@ void TBoss7DeRolLeC::handle_deep_sink_state(u32 event) {
         return;
     case ENEMY_STATE_OWNER_UPDATE:
         if (body_offset.y < -200.0f) {
-            set_state_and_send(28);
+            set_state_and_send(BARBA_RAY_MODE_DEATH);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -3245,12 +3553,12 @@ void TBoss7DeRolLeC::handle_death_state(u32 event) {
         if (debug_pad->pressed_buttons & BUTTON_X) {
             actorFlags &= ~ACTOR_FLAG_DEAD;
             clear_all_intangible();
-            set_state_and_send(2);
+            set_state_and_send(BARBA_RAY_MODE_DEBUG_PAD_INPUT);
         }
         break;
     case ENEMY_STATE_AI_DECIDE:
         if (state_step == 1) {
-            set_state_and_send(29);
+            set_state_and_send(BARBA_RAY_MODE_DESPAWN);
         }
         break;
     case ENEMY_STATE_UPDATE:
@@ -3462,9 +3770,9 @@ void TBoss7DeRolLeC::handle_tentacle_volley_state(u32 event, s32 position_index)
     case 2:
         if (state_step == 3) {
             if (position_slot == 0) {
-                set_state_and_send(21);
+                set_state_and_send(BARBA_RAY_MODE_ROLL_DIVE_AT_0);
             } else {
-                set_state_and_send(22);
+                set_state_and_send(BARBA_RAY_MODE_ROLL_DIVE_AT_2);
             }
         }
         return;

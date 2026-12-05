@@ -8,6 +8,14 @@
 class TBreakUpMdlData;
 struct NJS_OBJECT;
 
+// BarbaRayBreakupPiece::state.
+enum BarbaRayBreakupPiece_state {
+    BARBA_RAY_BREAKUP_PIECE_FLYING = 0,
+    BARBA_RAY_BREAKUP_PIECE_SINKING = 1,
+    BARBA_RAY_BREAKUP_PIECE_FADING = 2,
+    BARBA_RAY_BREAKUP_PIECE_FADED = 3,
+};
+
 // One flying piece of a De Rol Le breakup.
 struct BarbaRayBreakupPiece {
     Vec position;
