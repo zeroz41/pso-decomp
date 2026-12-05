@@ -78,7 +78,7 @@ TQuestListOnline::TQuestListOnline(TObject *parent, TShopWindowBase *sequence, T
     selection_stage = 0;
     this->player = player;
     memset(&selected_entry, 0, sizeof(selected_entry));
-    set_state(0);
+    set_state(QUEST_LIST_ONLINE_REQUEST_MENU);
     quest_list_online_instance = this;
 }
 
@@ -104,43 +104,43 @@ TQuestListOnline::~TQuestListOnline() {
 
 void TQuestListOnline::update_state() {
     switch (this->state) {
-    case 0:
+    case QUEST_LIST_ONLINE_REQUEST_MENU:
         request_menu();
         break;
-    case 1:
+    case QUEST_LIST_ONLINE_BUILD_LIST:
         build_list_window();
         break;
-    case 2:
+    case QUEST_LIST_ONLINE_SHOW_INFO:
         show_info_window();
         break;
-    case 3:
+    case QUEST_LIST_ONLINE_SELECT:
         handle_list_selection();
         break;
-    case 8:
+    case QUEST_LIST_ONLINE_CONFIRM:
         handle_quest_confirm();
         break;
-    case 4:
+    case QUEST_LIST_ONLINE_BEGIN_DOWNLOAD:
         begin_buffer_request();
         break;
-    case 5:
+    case QUEST_LIST_ONLINE_REQUEST_DOWNLOAD:
         request_download_buffer();
         break;
-    case 6:
+    case QUEST_LIST_ONLINE_DECOMPRESS:
         decompress_quest_list_buffers();
         break;
-    case 9:
+    case QUEST_LIST_ONLINE_CANCELLED:
         finish_cancelled();
         break;
     case 10:
         invoke_callback_2c_and_queue_destruction();
         break;
-    case 7:
+    case QUEST_LIST_ONLINE_DOWNLOADED:
         finish_downloaded();
         break;
-    case 11:
+    case QUEST_LIST_ONLINE_DOWNLOAD_FAILED:
         finish_download_failed();
         break;
-    case 12:
+    case QUEST_LIST_ONLINE_WAIT:
         return;
     }
 }
@@ -151,7 +151,7 @@ void TQuestListOnline::request_menu() {
     quest_bin_decompressed_size = 0;
     online_quest_dat_buffer = NULL;
     online_quest_list_decompressed_size = 0;
-    set_state(12);
+    set_state(QUEST_LIST_ONLINE_WAIT);
 }
 
 void TQuestListOnline::build_list_window() {
@@ -167,7 +167,7 @@ void TQuestListOnline::build_list_window() {
             list_window->reset_list();
         }
         if (quest_list_online_quest_list_buffer != NULL && quest_list_online_quest_list_buffer->header.flags == 0) {
-            set_state(11);
+            set_state(QUEST_LIST_ONLINE_DOWNLOAD_FAILED);
             return;
         }
         if (quest_list_online_quest_list_buffer != NULL) {
@@ -201,7 +201,7 @@ void TQuestListOnline::build_list_window() {
                                             (int)0x80);
         }
         selected_index = 0;
-        set_state(3);
+        set_state(QUEST_LIST_ONLINE_SELECT);
     }
 }
 
@@ -219,7 +219,7 @@ void TQuestListOnline::show_info_window() {
     if (quest_list_online_selected_quest_info != NULL) {
         info_window->append_line(quest_list_online_selected_quest_info->text, (int)0x80);
     }
-    this->set_state(3);
+    this->set_state(QUEST_LIST_ONLINE_SELECT);
 }
 
 void TQuestListOnline::handle_list_selection() {
@@ -261,7 +261,7 @@ void TQuestListOnline::handle_list_selection() {
             }
             list_window->close();
             list_window = NULL;
-            set_state(12);
+            set_state(QUEST_LIST_ONLINE_WAIT);
             selection_stage++;
             return;
         } else if (selection_stage == 1) {
@@ -269,7 +269,7 @@ void TQuestListOnline::handle_list_selection() {
             __as__16TPlyGuildCardTagFRC16TPlyGuildCardTag(&selected_entry.tag,
                                                           &quest_list_online_quest_list_buffer->entries[idx].tag);
             TLobby::protocol_instance->send_info(selected_entry.tag);
-            set_state(12);
+            set_state(QUEST_LIST_ONLINE_WAIT);
             selection_stage++;
             return;
         } else if (selection_stage == 2) {
@@ -280,23 +280,23 @@ void TQuestListOnline::handle_list_selection() {
                 if (sequence != NULL) {
                     sequence->display_guild_message(5, 1);
                 }
-                set_state(8);
+                set_state(QUEST_LIST_ONLINE_CONFIRM);
             }
         }
     }
     if (list_window != NULL && list_window->is_cancelled()) {
-        set_state(9);
+        set_state(QUEST_LIST_ONLINE_CANCELLED);
     }
 }
 
 void TQuestListOnline::begin_buffer_request() {
-    set_state(5);
+    set_state(QUEST_LIST_ONLINE_REQUEST_DOWNLOAD);
 }
 
 void TQuestListOnline::request_download_buffer() {
     if (tmp_buf_is_free()) {
         quest_list_online_decompression_cursor = tmp_buf_use_req(online_tmp_buf_owner_name);
-        set_state(6);
+        set_state(QUEST_LIST_ONLINE_DECOMPRESS);
     }
 }
 
@@ -312,7 +312,7 @@ void TQuestListOnline::decompress_quest_list_buffers() {
     online_quest_list_decompressed_size =
         prs_decompress_buffer(quest_list_online_dat_download_state.buffer, quest_list_online_decompression_cursor);
     online_quest_dat_buffer = quest_list_online_decompression_cursor;
-    set_state(7);
+    set_state(QUEST_LIST_ONLINE_DOWNLOADED);
 }
 
 #pragma pop
@@ -342,7 +342,7 @@ void TQuestListOnline::handle_quest_confirm() {
                     this->list_window->queue_destruction();
                     this->list_window = NULL;
                 }
-                set_state(12);
+                set_state(QUEST_LIST_ONLINE_WAIT);
                 return;
             }
             if (this->sequence != NULL) {
@@ -367,7 +367,7 @@ void TQuestListOnline::handle_quest_confirm() {
             if (this->sequence != NULL) {
                 sequence->display_guild_message(25, 1);
             }
-            set_state(1);
+            set_state(QUEST_LIST_ONLINE_BUILD_LIST);
             return;
         }
     }
@@ -387,7 +387,7 @@ void TQuestListOnline::handle_quest_confirm() {
         if (this->sequence != NULL) {
             sequence->display_guild_message(25, 1);
         }
-        set_state(1);
+        set_state(QUEST_LIST_ONLINE_BUILD_LIST);
     }
 }
 

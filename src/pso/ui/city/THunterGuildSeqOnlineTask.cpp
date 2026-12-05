@@ -37,6 +37,7 @@
 #include "pso/quest/QuestOpcodeHandlers.h"
 #include "pso/ui/CounterTextLookup.h"
 #include "pso/quest/QuestActiveFlag.h"
+#include "pso/system/ControllerInputState.h"
 
 // Window sizes {width, height} of the quest download windows.
 static const NJS_POINT2 quest_info_window_size = { 332.0f, 210.0f };
@@ -114,14 +115,14 @@ void release_resources() {
 void copy_quest_list_data(OnlineQuestMenu &menu) {
     if (quest_list_online_quest_list_buffer != NULL) {
         memcpy(quest_list_online_quest_list_buffer, &menu, sizeof(OnlineQuestMenu));
-        set_quest_list_online_state(1);
+        set_quest_list_online_state(QUEST_LIST_ONLINE_BUILD_LIST);
     }
 }
 
 void receive_quest_info(OnlineQuestInfo &info) {
     if (quest_list_online_selected_quest_info != NULL) {
         memcpy(quest_list_online_selected_quest_info, &info, sizeof(OnlineQuestInfo));
-        set_quest_list_online_state(2);
+        set_quest_list_online_state(QUEST_LIST_ONLINE_SHOW_INFO);
         if (is_near_designated_player()) {
             TWindowCtrl::suppress_slot(local_client_id);
             if (online_quest_info_window != NULL) {
@@ -282,7 +283,7 @@ void handle_quest_ready() {
         }
         online_quest_bin_download_complete = 0;
         online_quest_dat_download_complete = 0;
-        set_quest_list_online_state(11);
+        set_quest_list_online_state(QUEST_LIST_ONLINE_DOWNLOAD_FAILED);
     }
     if (online_quest_download_window != NULL) {
         online_quest_download_window->close();
@@ -338,7 +339,7 @@ void close_windows_and_reset() {
         }
         online_quest_bin_download_complete = 0;
         online_quest_dat_download_complete = 0;
-        set_quest_list_online_state(11);
+        set_quest_list_online_state(QUEST_LIST_ONLINE_DOWNLOAD_FAILED);
         TQuestListOnline::ensure_online_quests_loaded();
         main_task.resume_layers();
         TQuestVmDownLoadServer::reset_download();

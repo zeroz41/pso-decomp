@@ -180,7 +180,7 @@ const char *qst_bgm_filename_table[2] = { quest_bgm_clear_filename, quest_bgm_mi
 
 __declspec(section ".rodata") NJS_POINT2 qb_message_window_size[1] = { { 394.0f, 80.0f } };
 
-QuestOpcodeEntry qst_opcode_table[0x300] = {
+QuestOpcodeEntry qst_opcode_table[QUEST_OPCODE_COUNT] = {
     { qst_getargs_void, qst_op_nop },
     { qst_getargs_void, qst_op_ret },
     { qst_getargs_void, qst_op_sync },
@@ -1410,11 +1410,11 @@ quest_suspend_reason dispatch_quest_opcode(void) {
     while (qst_suspend_reason == QST_RUNNING) {
         op = read_u8();
         switch (op) {
-        case 0xF8:
-            op = read_u8() + 0x100;
+        case QUEST_OPCODE_PREFIX_PAGE1:
+            op = read_u8() + QUEST_OPCODE_PAGE1;
             break;
-        case 0xF9:
-            op = read_u8() + 0x200;
+        case QUEST_OPCODE_PREFIX_PAGE2:
+            op = read_u8() + QUEST_OPCODE_PAGE2;
             break;
         }
         qst_opcode_table[op].decode_arguments(op);
@@ -6334,7 +6334,7 @@ s32 parse_r_index(const char *text) {
 
     index = -1;
     sscanf(text, "r%d", &index);
-    if ((index < 256) && (index >= 0)) {
+    if ((index < QUEST_REGISTER_COUNT) && (index >= 0)) {
         return index;
     }
     return -1;
@@ -6345,7 +6345,7 @@ s32 parse_f_index(const char *a0) {
 
     index = -1;
     sscanf(a0, "f%d", &index);
-    if ((index < 256) && (index >= 0)) {
+    if ((index < QUEST_REGISTER_COUNT) && (index >= 0)) {
         return index;
     }
     return -1;
@@ -6418,7 +6418,7 @@ void parse_message_tag() {
     for (i = 0; i < ARRAY_COUNT(buf) && !is_message_source_exhausted(); i++) {
         c = TLobby::read_byte_advance();
         switch (c) {
-        case 0x3E:
+        case '>':
             buf[i] = 0;
             if ((idx = parse_r_index(buf)) != -1) {
                 TLobby::append_int_param(idx);
@@ -6450,13 +6450,13 @@ char *expand_message_substitutions(u8 *source, char *result) {
     while (!is_message_source_exhausted()) {
         s8 c = TLobby::read_byte_advance();
         switch (c) {
-        case 0x3C:
+        case '<':
             parse_message_tag();
             break;
-        case 0x3E:
+        case '>':
             while (1) {
             }
-        case 0x3D:
+        case '=':
         default:
             append_message_char(c);
             break;

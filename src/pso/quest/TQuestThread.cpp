@@ -595,7 +595,7 @@ void handle_6x77_sync_quest_register(G_SyncQuestRegister_6x77 *cmd) {
     if (root != NULL) {
         index = cmd->register_number;
         registers = root->ctx.registers;
-        if (index <= 0xFFU) {
+        if (index <= QUEST_REGISTER_COUNT - 1U) {
             registers[index].i = cmd->value;
         }
     }
