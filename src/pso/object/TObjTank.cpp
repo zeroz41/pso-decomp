@@ -62,7 +62,7 @@ TObjTank::TObjTank(TObject *parent, ObjectSetData *placement) : TObjCollidable(p
     copy_xyz(&rotation, placement->rotation);
     VecCopy(&scale, &placement->scale);
     init_collision_body_parts(this, &tobjtank_collision_body_parts, 1);
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 

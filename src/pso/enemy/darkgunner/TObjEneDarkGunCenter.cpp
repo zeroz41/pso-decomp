@@ -1,4 +1,5 @@
 #include "pso/enemy/EnemyTargeting.h"
+#include "pso/object/base/ActorFlags.h"
 #include "types.h"
 #include "pso/enemy/darkgunner/TObjEneDarkGunCenter.h"
 #include "pso/enemy/TObjEnemy.h"
@@ -19,6 +20,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 const char *dark_gun_center_name = "TObjEneDarkGunCenter";
 
@@ -28,9 +30,9 @@ TObjEneDarkGunCenter::TObjEneDarkGunCenter(TObject *parent, EnemyPlacement *set_
     apply_set_data(set_data);
     register_by_id();
     VecCopy(&body_center, &position);
-    actorFlags = actorFlags | 0x06000000 | 0x800;
+    actorFlags = actorFlags | 0x06000000 | ACTOR_FLAG_DEAD;
     state = 0;
-    set_param(34);
+    set_param(RT_INDEX_DARK_GUNNER);
     selected_gunner = -1;
     gunner_count = 0;
     for (i = 0; i < ARRAY_COUNT(gunner_ids); i++) {

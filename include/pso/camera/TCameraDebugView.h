@@ -3,10 +3,10 @@
 #include "types.h"
 #include "pso/camera/TCameraController.h"
 
-// Camera mode 6: orbits get_demo_camera_position(), driven by the third
-// controller: 0x400 held turns it with the stick, 0x200 held moves it in and out
-// with 0x10/0x20, and 0x100 held shows the projection angle ("PERS = %d") and
-// changes it with 0x20000/0x10000.
+// CAMERA_MODE_DEBUG_VIEW: orbits get_demo_camera_position(), driven by the third
+// controller: BUTTON_X held turns it with the stick, BUTTON_Y held moves it in and out
+// with BUTTON_UP/BUTTON_DOWN, and BUTTON_Z held shows the projection angle ("PERS = %d") and
+// changes it with BUTTON_L/BUTTON_R.
 class TCameraDebugView : public TCameraController {
 public:
     TCameraDebugView();

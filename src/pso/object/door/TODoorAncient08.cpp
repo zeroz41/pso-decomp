@@ -101,8 +101,8 @@ void *TODoorAncient08::create(ObjectSetData *set_data) {
 }
 
 void TODoorAncient08::update_closed() {
-    if ((door_flags & 1) && is_any_player_within_radius_xz(4900.0f) == 1) {
-        object_state = 1;
+    if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f) == 1) {
+        object_state = DOOR_OPENING;
         texlist = texture_lists[0];
         set_indexed_flags(0, 8);
         is_open = 1;
@@ -129,12 +129,12 @@ void TODoorAncient08::update_closed() {
 }
 
 void TODoorAncient08::update_open() {
-    if (door_flags & 1) {
+    if (door_flags & DOOR_FLAG_UNLOCKED) {
         texlist = texture_lists[0];
         if (is_any_player_within_radius_xz(10000.0f) == 1) {
             return;
         }
-        object_state = 3;
+        object_state = DOOR_CLOSING;
         clear_player_status_flag(0, 8);
         is_open = 0;
         switch (get_current_floor_area()) {
@@ -157,7 +157,7 @@ void TODoorAncient08::update_open() {
             break;
         }
     } else {
-        object_state = 3;
+        object_state = DOOR_CLOSING;
         texlist = texture_lists[1];
         clear_player_status_flag(0, 8);
         is_open = 0;
@@ -169,8 +169,8 @@ void TODoorAncient08::update_demo() {}
 void TODoorAncient08::render() {
     if (update_object_view_visibility(view_range, model_radius) != 0 && is_in_view_depth(30.0f)) {
         switch (object_state) {
-        case 1:
-        case 3:
+        case DOOR_OPENING:
+        case DOOR_CLOSING:
             push_matrix();
             post_translate_matrix(&position.x);
             rotate_matrix_y(NULL, rotation.y);
@@ -178,7 +178,7 @@ void TODoorAncient08::render() {
             draw_ginja_model_with_motion(model, motion, animation_frame);
             pop_matrix();
             return;
-        case 2:
+        case DOOR_OPEN:
             push_matrix();
             post_translate_matrix(&position.x);
             rotate_matrix_y(NULL, rotation.y);
@@ -186,7 +186,7 @@ void TODoorAncient08::render() {
             draw_ginja_model_with_motion(model, motion, animation_end_frame - 1.0f);
             pop_matrix();
             return;
-        case 0:
+        case DOOR_CLOSED:
             draw_switch_lights();
             break;
         }
@@ -211,22 +211,22 @@ void TODoorAncient08::draw_switch_lights() {
     pairs[2][1] = root->child->sibling->sibling->sibling;
     pairs[3][0] = root->child->sibling->sibling;
     pairs[3][1] = root->child->sibling->sibling->sibling->sibling;
-    if (is_current_floor_switch_set((u16)switch_id) || (door_flags & 1)) {
+    if (is_current_floor_switch_set((u16)switch_id) || (door_flags & DOOR_FLAG_UNLOCKED)) {
         lit = 1;
     }
     on[0] = lit;
     set = 0;
-    if (is_current_floor_switch_set(extra_switch_ids[0]) || (door_flags & 1)) {
+    if (is_current_floor_switch_set(extra_switch_ids[0]) || (door_flags & DOOR_FLAG_UNLOCKED)) {
         set = 1;
     }
     on[1] = set;
     set = 0;
-    if (is_current_floor_switch_set(extra_switch_ids[1]) || (door_flags & 1)) {
+    if (is_current_floor_switch_set(extra_switch_ids[1]) || (door_flags & DOOR_FLAG_UNLOCKED)) {
         set = 1;
     }
     on[2] = set;
     set = 0;
-    if (is_current_floor_switch_set(extra_switch_ids[2]) || (door_flags & 1)) {
+    if (is_current_floor_switch_set(extra_switch_ids[2]) || (door_flags & DOOR_FLAG_UNLOCKED)) {
         set = 1;
     }
     on[3] = set;
@@ -261,28 +261,28 @@ void TODoorAncient08::draw_switch_lights() {
 void TODoorAncient08::update_door_switch_state() {
     QuestObjectEntry state;
     switch (lock_mode) {
-    case 1:
+    case LOCK_UNLOCKED:
         play_open_sound();
-        door_flags |= 1;
+        door_flags |= DOOR_FLAG_UNLOCKED;
         return;
-    case 2:
+    case LOCK_SWITCH:
         if (is_current_floor_switch_set((u16)switch_id) == 1 && is_current_floor_switch_set(extra_switch_ids[0]) == 1 &&
             is_current_floor_switch_set(extra_switch_ids[1]) == 1 &&
             is_current_floor_switch_set(extra_switch_ids[2]) == 1) {
             play_open_sound();
-            door_flags |= 1;
+            door_flags |= DOOR_FLAG_UNLOCKED;
             all_switches_set = 1;
             return;
         }
-        door_flags &= ~1;
+        door_flags &= ~DOOR_FLAG_UNLOCKED;
         all_switches_set = 0;
         return;
-    case 3:
+    case LOCK_SWITCH_LATCH:
         if (is_current_floor_switch_set((u16)switch_id) == 1 && is_current_floor_switch_set(extra_switch_ids[0]) == 1 &&
             is_current_floor_switch_set(extra_switch_ids[1]) == 1 &&
             is_current_floor_switch_set(extra_switch_ids[2]) == 1) {
             play_open_sound();
-            door_flags |= 1;
+            door_flags |= DOOR_FLAG_UNLOCKED;
             if (set_entry != NULL && access_object_saved_state(&state, 1) != 0) {
                 state.flags = 1;
                 door_ancient08_sync_state(&state);
@@ -291,13 +291,13 @@ void TODoorAncient08::update_door_switch_state() {
         }
         return;
     default:
-        door_flags &= ~1;
+        door_flags &= ~DOOR_FLAG_UNLOCKED;
         break;
     }
 }
 
 void TODoorAncient08::play_open_sound() {
-    if (!(door_flags & 1)) {
+    if (!(door_flags & DOOR_FLAG_UNLOCKED)) {
         switch (get_current_floor_area()) {
         case AREA_PIONEER2_EP1:
             play_sound_effect(0x42A04, &position, 0, 0);
@@ -329,20 +329,20 @@ void TODoorAncient08::play_open_sound() {
 s32 TODoorAncient08::init_door_switch_binding() {
     switch_id = set_params[0];
     if (switch_id > 256) {
-        lock_mode = 0;
+        lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
-        lock_mode = 1;
+        lock_mode = LOCK_UNLOCKED;
     } else if (set_params[2] < 0 && (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen() == 1)) {
-        lock_mode = 3;
+        lock_mode = LOCK_SWITCH_LATCH;
     } else {
-        lock_mode = 2;
+        lock_mode = LOCK_SWITCH;
     }
     return switch_id;
 }
 
 void TODoorAncient08::apply_saved_state(QuestObjectEntry *state, s32) {
     if (state->flags == 1) {
-        door_flags |= 1;
+        door_flags |= DOOR_FLAG_UNLOCKED;
     }
 }
 

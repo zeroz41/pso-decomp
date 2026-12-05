@@ -45,6 +45,9 @@
 #include "pso/ui/charcreate/FigureRotationReset.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/player/SectionId.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/system/ControllerInputState.h"
 
 typedef void (TObjCMMainMenu::*MainMenuStateHandler)();
 
@@ -137,14 +140,14 @@ TObjCMMainMenu::TObjCMMainMenu(TObject *parent) : TObject(parent) {
     if (character->section == -1) {
         if (character->flags & 0xA) {
             mode = 2;
-        } else if (!(character->classFlags & 0x10)) {
+        } else if (!(character->classFlags & CLASS_FLAG_ANDROID)) {
             mode = 0;
         } else {
             mode = 1;
         }
     } else if (character->flags & 0xA) {
         mode = 5;
-    } else if (!(character->classFlags & 0x10)) {
+    } else if (!(character->classFlags & CLASS_FLAG_ANDROID)) {
         mode = 3;
     } else {
         mode = 4;
@@ -227,7 +230,7 @@ void TObjCMMainMenu::run_task() {
     }
     TObjCMMainMenu::set_speed(30.0f * (1.0f - this->preview));
     get_creation_pad_stick(0, &magnitude);
-    if (magnitude > 0.0f || creation_buttons_held(0xF0)) {
+    if (magnitude > 0.0f || creation_buttons_held(BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
         if (this->idle_ticks > 0) {
             request_creation_motion(0);
         }
@@ -255,21 +258,21 @@ void TObjCMMainMenu::handle_creation_input() {
         TChCrEffTag::set_eff_tag(2);
     }
     if (is_char_select_active()) {
-        if (character->section == -1 && creation_buttons_pressed(2)) {
+        if (character->section == -1 && creation_buttons_pressed(BUTTON_B)) {
             play_sound_effect(0x53704, 0, 0, 0);
             load_creation_visual_record(character);
             delay = 7;
             state = 6;
             return;
         }
-        if (creation_direction_repeated(0x20)) {
+        if (creation_direction_repeated(BUTTON_DOWN)) {
             next = selected_entry + 1;
             selected_entry = next;
             if (next >= entry_count) {
                 this->selected_entry = 0;
             }
             play_sound_effect(0x54100, 0, 0, 0);
-        } else if (creation_direction_repeated(0x10)) {
+        } else if (creation_direction_repeated(BUTTON_UP)) {
             prev = selected_entry - 1;
             selected_entry = prev;
             if (prev < 0) {
@@ -277,7 +280,7 @@ void TObjCMMainMenu::handle_creation_input() {
             }
             play_sound_effect(0x54100, 0, 0, 0);
         }
-        if (creation_buttons_pressed(4)) {
+        if (creation_buttons_pressed(BUTTON_A)) {
             CreationMenuEntry *entry = &menu_entries[entries[selected_entry]];
             (this->*entry->select)();
         }
@@ -305,7 +308,7 @@ void TObjCMMainMenu::update_confirmation() {
         if (fv > 1.0f) {
             this->progress = 1.0f;
         }
-        if (creation_buttons_pressed(4)) {
+        if (creation_buttons_pressed(BUTTON_A)) {
             play_sound_effect(0x52D01, 0, 0, 0);
             this->delay = 7;
             state = 5;
@@ -433,11 +436,11 @@ void TObjCMMainMenu::render() {
 
 void TObjCMMainMenu::draw_nothing() {}
 
-const char *creation_class_names[13] = {
+const char *creation_class_names[CHAR_CLASS_COUNT + 1] = {
     "HUmar",  "HUnewearl", "HUcast",   "RAmar", "RAcast", "RAcaseal", "FOmarl",
     "FOnewm", "FOnewearl", "HUcaseal", "FOmar", "RAmarl", "???",
 };
-s32 section_id_sprites[10] = { 42, 43, 44, 45, 46, 47, 48, 49, 50, 51 };
+s32 section_id_sprites[SECTION_ID_COUNT] = { 42, 43, 44, 45, 46, 47, 48, 49, 50, 51 };
 char unknown_section_name[4] = "???";
 
 void TObjCMMainMenu::draw_confirmation() {
@@ -462,7 +465,7 @@ void TObjCMMainMenu::draw_confirmation() {
     u32 color = ((u32)(255.0f * alpha) << 24) | 0xFFFFFF;
     int char_class = character->classId;
     if (character->flags & 2) {
-        char_class = 12;
+        char_class = CHAR_CLASS_UNKNOWN;
     }
     TCameraCtrl::restore_full_screen_view();
     draw_menu_text(263.0f, 172.0f * scale, creation_class_names[char_class], color);
@@ -840,7 +843,7 @@ TObjCMAssignMenu::TObjCMAssignMenu(TObject *parent, s32 kind) : TObject(parent) 
         TChCrEffTag::set_eff_tag(6);
         break;
     case 1:
-        if (appearance->classFlags & 0x10) {
+        if (appearance->classFlags & CLASS_FLAG_ANDROID) {
             TChCrEffTag::set_eff_tag(8);
         } else {
             TChCrEffTag::set_eff_tag(7);
@@ -896,15 +899,15 @@ void TObjCMAssignMenu::run_task() {
     }
     delta = 0;
     if (self->enabled != 0) {
-        if (creation_direction_repeated(0x80)) {
+        if (creation_direction_repeated(BUTTON_RIGHT)) {
             delta = 1;
-        } else if (creation_direction_repeated(0x40)) {
+        } else if (creation_direction_repeated(BUTTON_LEFT)) {
             delta = -1;
         }
         if (self->pages > 1) {
-            if (creation_direction_repeated(0x20)) {
+            if (creation_direction_repeated(BUTTON_DOWN)) {
                 delta = self->columns;
-            } else if (creation_direction_repeated(0x10)) {
+            } else if (creation_direction_repeated(BUTTON_UP)) {
                 delta = -self->columns;
             }
         }
@@ -958,7 +961,7 @@ void TObjCMAssignMenu::run_task() {
             self->scroll = (f32)self->page;
         }
     }
-    if ((self->enabled != 0) && creation_buttons_pressed(6)) {
+    if ((self->enabled != 0) && creation_buttons_pressed(BUTTON_B | BUTTON_A)) {
         play_sound_effect(0x53704, 0, 0, 0);
         TObjCMMainMenu::clear_task_state();
         self->active = 0;
@@ -1098,7 +1101,7 @@ void TObjCMAssignMenu::render() {
         draw_assign_sprites();
         break;
     case 1:
-        if (appearance->classFlags & 0x10) {
+        if (appearance->classFlags & CLASS_FLAG_ANDROID) {
             draw_assign_sprites();
         } else {
             draw_assign_icons();
@@ -1255,14 +1258,14 @@ void TObjCMHairMenu::run_task() {
         if ((fade += 0.16666667f) > 1.0f) {
             fade = 1.0f;
         }
-        if (creation_direction_repeated(0x20)) {
+        if (creation_direction_repeated(BUTTON_DOWN)) {
             next = selection + 1;
             selection = next;
             if (next >= 4) {
                 selection = 0;
             }
             play_sound_effect(0x54100, 0, 0, 0);
-        } else if (creation_direction_repeated(0x10)) {
+        } else if (creation_direction_repeated(BUTTON_UP)) {
             prev = selection - 1;
             selection = prev;
             if (prev < 0) {
@@ -1273,12 +1276,12 @@ void TObjCMHairMenu::run_task() {
         sel = selection;
         if (sel == 0) {
             app = appearance;
-            if (creation_direction_repeated(0x80)) {
+            if (creation_direction_repeated(BUTTON_RIGHT)) {
                 if (++app->hair >= count) {
                     app->hair = 0;
                 }
                 play_sound_effect(0x54100, 0, 0, 0);
-            } else if (creation_direction_repeated(0x40)) {
+            } else if (creation_direction_repeated(BUTTON_LEFT)) {
                 if (--app->hair < 0) {
                     app->hair = count - 1;
                 }
@@ -1287,13 +1290,13 @@ void TObjCMHairMenu::run_task() {
         } else {
             app = appearance;
             off = (sel + 4) * 2 + 56;
-            if (creation_buttons_pressed(0x80)) {
+            if (creation_buttons_pressed(BUTTON_RIGHT)) {
                 *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) + 1;
-            } else if (creation_buttons_pressed(0x40)) {
+            } else if (creation_buttons_pressed(BUTTON_LEFT)) {
                 *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) - 1;
-            } else if (creation_buttons_held(0x80)) {
+            } else if (creation_buttons_held(BUTTON_RIGHT)) {
                 *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) + 5;
-            } else if (creation_buttons_held(0x40)) {
+            } else if (creation_buttons_held(BUTTON_LEFT)) {
                 *(s16 *)((s8 *)app + off) = *(s16 *)((s8 *)app + off) - 5;
             }
             value = *(s16 *)((s8 *)app + off);
@@ -1303,7 +1306,7 @@ void TObjCMHairMenu::run_task() {
                 *(s16 *)((s8 *)app + off) = 0;
             }
         }
-        if (creation_buttons_pressed(6)) {
+        if (creation_buttons_pressed(BUTTON_B | BUTTON_A)) {
             play_sound_effect(0x53704, 0, 0, 0);
             TObjCMMainMenu::clear_task_state();
             active = 0;
@@ -1575,13 +1578,13 @@ void TObjCMAutoMkData::run_task() {
         state = 1;
         break;
     case 1:
-        if (creation_buttons_pressed(2)) {
+        if (creation_buttons_pressed(BUTTON_B)) {
             play_sound_effect(0x53704, 0, 0, 0);
             TObjCMMainMenu::clear_task_state();
             state = 2;
             break;
         }
-        if (!creation_buttons_pressed(4)) {
+        if (!creation_buttons_pressed(BUTTON_A)) {
             break;
         }
         lim = class_appearance_table[character_display_index(appearance)].counts;
@@ -1697,14 +1700,14 @@ void TObjCMProportion::run_task() {
         d_width = 0.016666668f * (magnitude * sin_table_lookup(angle));
         d_height = 0.016666668f * (magnitude * -cos_table_lookup(angle));
         if (0.0f == (fabs_float(d_width) + fabs_float(d_height))) {
-            if (creation_buttons_held(0x80)) {
+            if (creation_buttons_held(BUTTON_RIGHT)) {
                 d_width = 0.013333335f;
-            } else if (creation_buttons_held(0x40)) {
+            } else if (creation_buttons_held(BUTTON_LEFT)) {
                 d_width = -0.013333335f;
             }
-            if (creation_buttons_held(0x20)) {
+            if (creation_buttons_held(BUTTON_DOWN)) {
                 d_height = 0.013333335f;
-            } else if (creation_buttons_held(0x10)) {
+            } else if (creation_buttons_held(BUTTON_UP)) {
                 d_height = -0.013333335f;
             }
         }
@@ -1723,7 +1726,7 @@ void TObjCMProportion::run_task() {
         } else if (height < 0.0f) {
             fields->height = 0.0f;
         }
-        if (creation_buttons_pressed(6)) {
+        if (creation_buttons_pressed(BUTTON_B | BUTTON_A)) {
             play_sound_effect(0x53704, 0, 0, 0);
             TObjCMMainMenu::clear_task_state();
             this->active = 0;

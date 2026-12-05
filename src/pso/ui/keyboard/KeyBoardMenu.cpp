@@ -28,8 +28,8 @@ void update_menu_cursor() {
         current_language = (language)TLanguage::get_default_language();
         return;
     }
-    if (global_state->language >= 5) {
-        global_state->language = 1;
+    if (global_state->language >= LANGUAGE_COUNT) {
+        global_state->language = LANGUAGE_ENGLISH;
     }
     current_language = (language)global_state->language;
 }

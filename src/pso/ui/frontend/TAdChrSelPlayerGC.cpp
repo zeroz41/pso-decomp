@@ -22,6 +22,7 @@
 #include "pso/render/model_render_state.h"
 #include "AngleUnits.h"
 #include "fused.h"
+#include "pso/player/PlayerClassFlags.h"
 
 extern const char chr_sel_player_class_name_string[] = "TAdChrSelPlayerGC";
 BmlResource *multi_ply_chr_select_resource_bundle;
@@ -289,9 +290,9 @@ void TAdChrSelPlayerGC::set_cursor_index(s32 index) {
     if ((requested_action < 0) || (requested_action > 8)) {
         this->requested_action = 0;
     }
-    if (visual_record.classFlags & 2) {
+    if (visual_record.classFlags & CLASS_FLAG_FEMALE) {
         this->requested_action = (this->requested_action + 1);
-        if ((s32) static_cast<u8>(visual_record.classId) == 6) {
+        if ((s32) static_cast<u8>(visual_record.classId) == CHAR_CLASS_FOMARL) {
             this->requested_action = (this->requested_action + 1);
         }
     }

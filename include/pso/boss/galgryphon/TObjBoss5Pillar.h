@@ -9,6 +9,14 @@ struct NJS_MOTION;
 struct NJS_OBJECT;
 struct TObjBoss5PillarSmoke;
 
+// TObjBoss5Pillar::state.
+enum TObjBoss5Pillar_state {
+    BOSS5_PILLAR_STATE_WAITING = 0,
+    BOSS5_PILLAR_STATE_PLAYING = 1,
+    BOSS5_PILLAR_STATE_SMOKE_SETTLING = 2,
+    BOSS5_PILLAR_STATE_DONE = 3,
+};
+
 // A pillar of the Gal Gryphon arena. play_sound_once starts it: models[0] then
 // plays its motion once with smoke on the model's nodes; models[1] is always drawn.
 struct TObjBoss5Pillar : public TObject {
@@ -21,10 +29,10 @@ struct TObjBoss5Pillar : public TObject {
     static TObjBoss5Pillar *create(Vec *pos);
     void play_sound_once();
 
-    s32 state; // 0 waiting, 1 playing the motion, 2 smoke settling, 3 done
+    s32 state; // a TObjBoss5Pillar_state: waiting, playing the motion, smoke settling, done
     f32 frame;
     f32 frame_step;
-    s32 timer; // frames spent in state 2
+    s32 timer; // frames spent in BOSS5_PILLAR_STATE_SMOKE_SETTLING
     Vec position;
     NJS_OBJECT *models[2];
     NJS_MOTION *motions[2]; // played on models[0] and models[1]

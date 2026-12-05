@@ -85,7 +85,7 @@ void TOExplosiveMachine::render() {
 void TOExplosiveMachine::run_task() {
     for (s32 client = 0; client < TLobby::get_game_mode(); client++) {
         TObjPlayer *player = get_player_by_client_id(client);
-        if (player != NULL && !player->test_actor_flags(0x800) &&
+        if (player != NULL && !player->test_actor_flags(ACTOR_FLAG_DEAD) &&
             horizontal_distance_squared(&player->position, &position) <= trigger_radius * trigger_radius) {
             const TObjChipParams first = { 0.5f,
                                            0.03f,

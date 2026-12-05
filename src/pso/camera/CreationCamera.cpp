@@ -13,6 +13,8 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "AngleUnits.h"
 #include "fused.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/system/ControllerInputState.h"
 
 static char active_challenge_title[12];
 
@@ -56,7 +58,7 @@ void CreationCamera::run_task() {
     calc_spherical_camera_position();
 }
 
-static CreationHeightBounds creation_camera_height_bounds_table[12] = {
+static CreationHeightBounds creation_camera_height_bounds_table[CHAR_CLASS_COUNT] = {
     { 1.05f, 1.58f }, { 1.18f, 1.53f }, { 1.5f, 1.88f },  { 1.23f, 1.63f }, { 1.3f, 1.65f }, { 1.13f, 1.58f },
     { 1.08f, 1.38f }, { 1.28f, 1.68f }, { 1.08f, 1.48f }, { 1.08f, 1.5f },  { 1.2f, 1.7f },  { 1.13f, 1.5f },
 };
@@ -80,11 +82,11 @@ void CreationCamera::advance_manual() {
     f32 idle_stick;
     s32 min_pitch;
 
-    if (creation_buttons_held(0x10)) {
+    if (creation_buttons_held(BUTTON_UP)) {
         if ((target.y += 0.6333333f) > 20.0f) {
             target.y = 20.0f;
         }
-    } else if (creation_buttons_held(0x20)) {
+    } else if (creation_buttons_held(BUTTON_DOWN)) {
         if ((target.y -= 0.6333333f) < 1.0f) {
             target.y = 1.0f;
         }
@@ -96,8 +98,8 @@ void CreationCamera::advance_manual() {
         pitch = __fmadds(1092.0f * stick, cos_table_lookup(stick_angle), pitch);
         // Classes that cannot be looked at from below.
         min_pitch = -0x2BBC;
-        if (creation_player_character != NULL &&
-            (creation_player_character->classId == 10 || (creation_player_character->classFlags & 2))) {
+        if (creation_player_character != NULL && (creation_player_character->classId == CHAR_CLASS_FOMAR ||
+                                                  (creation_player_character->classFlags & CLASS_FLAG_FEMALE))) {
             min_pitch = 0;
         }
         if (pitch > 0x2BBC) {
@@ -105,9 +107,9 @@ void CreationCamera::advance_manual() {
         } else if (pitch < min_pitch) {
             pitch = min_pitch;
         }
-    } else if (creation_buttons_held(0x80)) {
+    } else if (creation_buttons_held(BUTTON_RIGHT)) {
         yaw += ANGLE_DEGREES(6);
-    } else if (creation_buttons_held(0x40)) {
+    } else if (creation_buttons_held(BUTTON_LEFT)) {
         yaw -= ANGLE_DEGREES(6);
     }
 
@@ -120,7 +122,8 @@ void CreationCamera::advance_manual() {
     }
 
     get_creation_pad_stick(NULL, &idle_stick);
-    if (idle_stick > 0.0f || creation_buttons_held(0x300F0)) {
+    if (idle_stick > 0.0f ||
+        creation_buttons_held(BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT | BUTTON_R | BUTTON_L)) {
         timer = 0;
         return;
     }
@@ -201,7 +204,7 @@ void CreationCamera::advance_review() {
 }
 
 void CreationCamera::update_idle() {
-    if (creation_buttons_pressed(0x6F0)) {
+    if (creation_buttons_pressed(BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT | BUTTON_Y | BUTTON_X)) {
         timer = 0;
         creation_camera_mode = CREATION_CAMERA_MANUAL;
         return;

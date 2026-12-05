@@ -209,6 +209,8 @@
 #include "pso/map/Episode.h"
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"
+#include "pso/item/ItemType.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // This unit's .sbss, in address order.
 ObjectSetData *item_object_set_data;
@@ -218,7 +220,7 @@ LoadUnloadSet *item_class_load_handle;
 int lobby_drop_flag;
 
 // Weapon item factories, indexed by the weapon type byte (get_weapon_factory_for_item); 0 = none.
-ItemCreateFunction weapon_factory_table[170] = {
+ItemCreateFunction weapon_factory_table[WEAPON_GROUP_COUNT] = {
     NULL,
     TItemWeaponSaber::create,
     TItemWeaponSword::create,
@@ -391,7 +393,7 @@ ItemCreateFunction weapon_factory_table[170] = {
     TItemWeaponSRank::create,
 };
 // Tool item factories, indexed by the tool type byte.
-ItemCreateFunction item_tool_factory_table[24] = {
+ItemCreateFunction item_tool_factory_table[TOOL_GROUP_COUNT] = {
     TItemToolMate::create,        TItemToolFluid::create,        TItemToolTechniqueDisk::create,
     TItemToolSolAtomizer::create, TItemToolMoonAtomizer::create, TItemToolStarAtomizer::create,
     TItemToolStatusCure::create,  TItemToolTelepipe::create,     TItemToolTrapVision::create,
@@ -430,7 +432,7 @@ ItemCreateFunction item_pro_create_fn_table[4] = {
     TItemProShield::create,
     TItemProUnit::create,
 };
-ItemCreateFunction item_create_fn_table[5] = {
+ItemCreateFunction item_create_fn_table[ITEM_TYPE_COUNT] = {
     create_weapon_for_item, create_armor_for_item, TItemMag::create, TItemObject::create_tool, TItemMoney::create,
 };
 }
@@ -443,7 +445,7 @@ G_SpecializableItemDropRequest_6xA2 *G_SpecializableItemDropRequest_6xA2::init()
     __base_G_StandardDropItemRequest_PC_V3_BB_6x60.init();
     G_UnusedHeader &header =
         __base_G_StandardDropItemRequest_PC_V3_BB_6x60.__base_G_StandardDropItemRequest_DC_6x60.header;
-    header.subcommand = 0xA2;
+    header.subcommand = SUBCMD_6xA2_SPECIALIZABLE_ITEM_DROP_REQUEST;
     header.size = 10;
     return this;
 }
@@ -468,13 +470,13 @@ void G_StandardDropItemRequest_DC_6x60::init() {
     ignore_def = 0;
     rt_index = 0;
     floor = 0;
-    header.subcommand = 0x60;
+    header.subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
     header.size = 5;
 }
 
 G_StandardDropItemRequest_PC_V3_BB_6x60 *G_StandardDropItemRequest_PC_V3_BB_6x60::init() {
     __base_G_StandardDropItemRequest_DC_6x60.init();
-    __base_G_StandardDropItemRequest_DC_6x60.header.subcommand = 0x60;
+    __base_G_StandardDropItemRequest_DC_6x60.header.subcommand = SUBCMD_6x60_STANDARD_DROP_ITEM_REQUEST;
     __base_G_StandardDropItemRequest_DC_6x60.header.size = 6;
     return this;
 }
@@ -657,7 +659,7 @@ extern "C" void clear_drop_request_position(Vec *v) {
 
 TItem *create_armor_for_item(u8 *item) {
     if (item != 0) {
-        if (item[1] < 4) {
+        if (item[1] < ARRAY_COUNT(item_pro_create_fn_table)) {
             if (item_pro_create_fn_table[item[1]] != 0) {
                 return item_pro_create_fn_table[item[1]](item);
             }
@@ -673,7 +675,7 @@ TItem *construct_item(TItemData *data) {
         TItemData item = *src;
         item.decode_from_network();
         if (item.isValidGroundDrop()) {
-            if (src->data1.data_u8[0] < 5) {
+            if (src->data1.data_u8[0] < ITEM_TYPE_COUNT) {
                 fn = item_create_fn_table[src->data1.data_u8[0]];
                 if (fn != 0) {
                     observe_item_id(item.id);
@@ -744,28 +746,28 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
     if (is_quest_active()) {
         k = 0;
         switch (item->data1.data_u8[0]) {
-        case 0:
+        case ITEM_TYPE_WEAPON:
             k = 1;
             break;
 
-        case 1:
+        case ITEM_TYPE_ARMOR:
             switch (item->data1.data_u8[1]) {
-            case 1:
+            case ARMOR_GROUP_FRAME:
                 k = 2;
                 break;
 
-            case 2:
+            case ARMOR_GROUP_SHIELD:
                 k = 3;
                 break;
 
-            case 3:
+            case ARMOR_GROUP_UNIT:
                 k = 4;
                 break;
             }
 
             break;
 
-        case 2:
+        case ITEM_TYPE_MAG:
             k = 5;
             break;
         }
@@ -776,7 +778,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
     }
     flags = 0;
     switch (item->data1.data_u8[0]) {
-    case 0: {
+    case ITEM_TYPE_WEAPON: {
         WeaponParams *weapon;
         if ((weapon = (WeaponParams *)lookup_item_pmt_record((u8 *)item)) != NULL) {
             if (!check_class_equip_permission((TObjPlayer *)player, (s16)weapon->class_flags)) {
@@ -799,8 +801,8 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
         break;
     }
 
-    case 1:
-        if (item->data1.data_u8[1] != 3) {
+    case ITEM_TYPE_ARMOR:
+        if (item->data1.data_u8[1] != ARMOR_GROUP_UNIT) {
             ArmorPmtEntry *armor;
             if ((armor = (ArmorPmtEntry *)lookup_item_pmt_record((u8 *)item)) != NULL) {
                 if (check_class_equip_permission(player_alias, (s16)armor->class_flags) == ((0, 0))) {
@@ -839,7 +841,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
         }
         break;
 
-    case 2: {
+    case ITEM_TYPE_MAG: {
         MagPmtRecord *mag;
         if ((mag = (MagPmtRecord *)lookup_item_pmt_record((u8 *)item)) != 0) {
             if (!check_class_equip_permission(player_alias, (s16)mag->class_flags)) {
@@ -851,9 +853,9 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
         break;
     }
 
-    case 3:
+    case ITEM_TYPE_TOOL:
         switch (item->data1.data_u8[1]) {
-        case 2:
+        case TOOL_GROUP_TECHNIQUE_DISK:
             r = item->data1.data_u8[4];
             {
                 u8 lim = get_technique_learn_limit(*(u8 *)&((TObjPlayer *)player)->appearance.classId, r);
@@ -863,7 +865,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
             }
             break;
 
-        case 8:
+        case TOOL_GROUP_TRAP_VISION:
             if (check_class_equip_permission((TObjPlayer *)player, 0xd7)) {
                 flags |= 1;
             }
@@ -872,7 +874,7 @@ s32 check_equip_requirements(void *self, TItemData *item, s32 *out) {
 
         break;
 
-    case 4:
+    case ITEM_TYPE_MESETA:
         meseta_limit = MESETA_MAX;
         if (meseta_limit < item->data2.price) {
             flags |= 0x20;
@@ -926,7 +928,7 @@ ItemCombination *find_eligible_combination_recipe(TObjPlayer *player, TItemData 
             return 0;
         }
         if (rec->mag_level != 0xFF) {
-            if (d.data1.data_u8[0] != 2) {
+            if (d.data1.data_u8[0] != ITEM_TYPE_MAG) {
                 return 0;
             }
             mag.init();
@@ -937,7 +939,7 @@ ItemCombination *find_eligible_combination_recipe(TObjPlayer *player, TItemData 
             }
         }
         if (rec->grind != 0xFF) {
-            if (d.data1.data_u8[0] != 0) {
+            if (d.data1.data_u8[0] != ITEM_TYPE_WEAPON) {
                 return 0;
             }
             if (d.data1.data_u8[3] < rec->grind) {
@@ -971,7 +973,7 @@ s32 TItemData::is_item_usable(TObjPlayer *player, TItemData *item) {
     if (item->is_wrapped()) {
         return (u8)(1U);
     }
-    if ((u8)item->data1.data_u8[0] == 3) {
+    if ((u8)item->data1.data_u8[0] == ITEM_TYPE_TOOL) {
         if (((ItemToolPmt *)lookup_item_pmt_record(item->data1.data_u8))->flags & 1) {
             return (u8)(1U);
         }
@@ -1001,7 +1003,7 @@ void cleanup_game_objects() {
             TItemDrop::refresh_drop_table_if_changed();
         }
     }
-    if (get_game_play_mode() == 1) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
         TItemDrop::refresh_drop_table_if_changed();
     }
     if (main_phase == MAIN_PHASE_ONLINE) {
@@ -1076,23 +1078,23 @@ s32 item_identity_matches(u8 *item, u8 *other) {
     if (item != NULL && other != NULL && (item_type = item[0], item_type == other[0]) &&
         (item_group = item[1], item_group == other[1])) {
         switch ((s32)item_type) {
-        case 0:
+        case ITEM_TYPE_WEAPON:
             item_type = 0x41;
             return compare_item_data_masked(item, other, 0x41);
-        case 1:
+        case ITEM_TYPE_ARMOR:
             item_type = 1;
             return compare_item_data_masked(item, other, 1);
-        case 2:
+        case ITEM_TYPE_MAG:
             item_type = 0;
             return compare_item_data_masked(item, other, 0);
-        case 3:
-            if (item_group == 2) {
+        case ITEM_TYPE_TOOL:
+            if (item_group == TOOL_GROUP_TECHNIQUE_DISK) {
                 item_type = 0x41;
                 return compare_item_data_masked(item, other, 0x41);
             }
             item_type = 1;
             return compare_item_data_masked(item, other, 1);
-        case 4:
+        case ITEM_TYPE_MESETA:
             item_type = 0;
             return compare_item_data_masked(item, other, 0);
         }

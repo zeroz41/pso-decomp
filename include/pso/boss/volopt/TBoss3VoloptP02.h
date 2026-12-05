@@ -34,6 +34,19 @@ struct VoloptP02Params {
     s32 int_params[6];
 };
 
+// The modes, named after their handlers in run_state; run_hit_reaction requests VOLOPT_P02_MODE_HIT.
+enum TBoss3VoloptP02_mode {
+    VOLOPT_P02_MODE_IDLE = 0,
+    VOLOPT_P02_MODE_ATTACK = 2,
+    VOLOPT_P02_MODE_HIT = 4,
+    VOLOPT_P02_MODE_DEATH = 5,
+    VOLOPT_P02_MODE_FADE = 7,
+    VOLOPT_P02_MODE_FRONT_ATTACK = 9,
+    VOLOPT_P02_MODE_BACK_ATTACK = 10,
+    VOLOPT_P02_MODE_PILLAR_HEAL = 11,
+    VOLOPT_P02_MODE_RING_ATTACK = 12,
+};
+
 class TBoss3VoloptP02 : public TObjEnemyCustom {
 public:
     TBoss3VoloptP02(TObject *parent, EnemyPlacement *set_data);

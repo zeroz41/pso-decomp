@@ -2,6 +2,7 @@
 #include "pso/network/protocol/subcommand_validation_photon_blast.h"
 #include "pso/network/protocol/subcmd_6x.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/item/PhotonBlast.h"
 
 s32 validate_6x8D_set_technique_level_override(G_SetTechniqueLevelOverride_6x8D *packet) {
     if (!validate_subcommand_client(&packet->header)) {
@@ -21,7 +22,7 @@ s32 validate_photon_blast_parameters(G_ExecutePhotonBlastParams_6x49 *params) {
     s8 photon_blast;
     s16 target_count;
     photon_blast = params->photon_blast;
-    if (((photon_blast != -1) && (photon_blast < 0)) || (photon_blast >= 6)) {
+    if (((photon_blast != -1) && (photon_blast < 0)) || (photon_blast >= PHOTON_BLAST_COUNT)) {
         return 0;
     }
     if (params->unused1 < 0) {

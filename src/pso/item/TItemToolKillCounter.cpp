@@ -4,6 +4,7 @@
 #include "pso/item/TItem.h"
 #include "pso/item/TItemToolKillCounter.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/item/ItemType.h"
 
 TItem *TItemToolKillCounter::create(u8 *item) {
     if (item != NULL) {
@@ -23,8 +24,8 @@ TItemToolKillCounter::~TItemToolKillCounter() {}
 void TItemToolKillCounter::apply_use_effect() {
     TItemData data;
     if (get_item_index() == 0 && (get_item_flags() & ITEM_FLAG_KILL_COUNTER)) {
-        data.data1.data_u8[0] = 3;
-        data.data1.data_u8[1] = 0x17;
+        data.data1.data_u8[0] = ITEM_TYPE_TOOL;
+        data.data1.data_u8[1] = TOOL_GROUP_KILL_COUNTER;
         data.data1.data_u8[2] = get_kill_count();
         replace_item_with_new_code(&data, this);
     }

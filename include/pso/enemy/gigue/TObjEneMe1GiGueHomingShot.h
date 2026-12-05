@@ -24,7 +24,7 @@ public:
     TParticleCtrl *ptcl0;
     TParticleCtrl *ptcl1;
     s32 state;
-    s32 double_hit; // 1: a second hit of kind 0x12 follows
+    s32 double_hit; // 1: a second ATTACK_KIND_CONFUSE hit follows
     u16 target_id;
     u16 src_id;
 };

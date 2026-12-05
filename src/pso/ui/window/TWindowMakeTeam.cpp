@@ -18,6 +18,8 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/network/client_id.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/system/GameModeQueries.h"
+#include "pso/system/Difficulty.h"
 
 const char *TWindowMakeTeam::class_name = "TWindowMakeTeam";
 const char *make_team_empty_text = "";
@@ -35,8 +37,8 @@ TWindowMakeTeam::TWindowMakeTeam(TObject *parent, s32 kind) : TObject(parent) {
     keyboard = 0;
     name = 0;
     comment = 0;
-    mode = 0;
-    selected_value = 0;
+    mode = GAME_PLAY_MODE_NORMAL;
+    selected_value = DIFFICULTY_NORMAL;
     if (this->kind == 1 || this->kind == 2) {
         m_menu->set_entry_string_by_id(get_mode_label(mode), 2);
     }
@@ -181,9 +183,9 @@ TWindowMenuInfomation *TWindowMakeTeam::create_menu() {
 TWindowMenu *TWindowMakeTeam::create_entry_menu_window() {
     TWindowMenu *r;
     r = create_window_menu_default(&make_team_name_menu_position, 3);
-    r->add_text_entry(TWindowMakeTeam::get_mode_label(0), 6, 0);
-    r->add_text_entry(TWindowMakeTeam::get_mode_label(1), 6, 1);
-    r->add_text_entry(TWindowMakeTeam::get_mode_label(2), 6, 2);
+    r->add_text_entry(TWindowMakeTeam::get_mode_label(GAME_PLAY_MODE_NORMAL), 6, GAME_PLAY_MODE_NORMAL);
+    r->add_text_entry(TWindowMakeTeam::get_mode_label(GAME_PLAY_MODE_CHALLENGE), 6, GAME_PLAY_MODE_CHALLENGE);
+    r->add_text_entry(TWindowMakeTeam::get_mode_label(GAME_PLAY_MODE_BATTLE), 6, GAME_PLAY_MODE_BATTLE);
     r->calc_window_size();
     r->align_menu_entry_positions();
     r->set_selected_index(this->mode);
@@ -194,12 +196,12 @@ TWindowMenu *TWindowMakeTeam::create_status_menu_window() {
     TWindowMenu *r;
     s32 m;
     r = create_window_menu_default(&make_team_comment_menu_position, 4);
-    r->add_text_entry((TWindowMakeTeam::get_value_label(0)), 6, 0);
-    r->add_text_entry((TWindowMakeTeam::get_value_label(1)), 6, 1);
-    r->add_text_entry((TWindowMakeTeam::get_value_label(2)), 6, 2);
+    r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_NORMAL)), 6, DIFFICULTY_NORMAL);
+    r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_HARD)), 6, DIFFICULTY_HARD);
+    r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_VERY_HARD)), 6, DIFFICULTY_VERY_HARD);
     m = this->kind;
     if (m == 1 || m == 2) {
-        r->add_text_entry((TWindowMakeTeam::get_value_label(3)), 6, 3);
+        r->add_text_entry((TWindowMakeTeam::get_value_label(DIFFICULTY_ULTIMATE)), 6, DIFFICULTY_ULTIMATE);
     }
     r->calc_window_size();
     r->align_menu_entry_positions();
@@ -217,7 +219,7 @@ void TWindowMakeTeam::update_ok_button() {
 }
 
 void TWindowMakeTeam::send_state() {
-    if ((s32)this->mode != 1) {
+    if ((s32)this->mode != GAME_PLAY_MODE_CHALLENGE) {
         m_menu->mark_entry_by_id(3);
         return;
     }
@@ -258,8 +260,8 @@ const char *TWindowMakeTeam::get_comment() {
 }
 
 s32 TWindowMakeTeam::is_enabled() {
-    if ((s8)get_mode() == 1) {
-        return (u8)(0U);
+    if ((s8)get_mode() == GAME_PLAY_MODE_CHALLENGE) {
+        return (u8)(DIFFICULTY_NORMAL);
     }
     return (u8)this->selected_value;
 }

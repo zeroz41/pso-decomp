@@ -3,7 +3,10 @@
 
 #include "types.h"
 
-// Nonzero while a quest runs outside challenge mode (play mode 2).
+// get_game_play_mode: challenge while a challenge runs, battle while battle rules are on, otherwise normal.
+enum game_play_mode_id { GAME_PLAY_MODE_NORMAL = 0, GAME_PLAY_MODE_CHALLENGE = 1, GAME_PLAY_MODE_BATTLE = 2 };
+
+// Nonzero while a quest runs in battle mode.
 s32 is_game_quest_active();
 s32 is_challenge_quest_active(void);
 s32 get_game_play_mode(void);

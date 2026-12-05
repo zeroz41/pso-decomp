@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeapon.h"
 
-// Weapon group 0x89: Musashi, Yamato, Asuka and Sange & Yasha; the second model goes in the other hand.
+// WEAPON_GROUP_MUSASHI: Musashi, Yamato, Asuka and Sange & Yasha; the second model goes in the other hand.
 class TItemWeaponMusashi : public TItemWeapon {
 public:
     TItemWeaponMusashi(TObject *parent, u8 *item);

@@ -8,8 +8,16 @@
 
 class TBreakUpMdlData;
 
+// BreakupPiece::state.
+enum BreakupPiece_state {
+    DE_ROL_LE_BREAKUP_PIECE_FALLING = 0,
+    DE_ROL_LE_BREAKUP_PIECE_SINKING = 1,
+    DE_ROL_LE_BREAKUP_PIECE_FADING = 2,
+    DE_ROL_LE_BREAKUP_PIECE_DONE = 3,
+};
+
 // One flying piece of the De Rol Le breakup effects (TBoss2BodyBreakUp, TBoss2JointBreakUp).
-// TBoss2BreakUp::move_piece moves it: state 0 falls (vel.y -= 0.2, angles spin), 1 sinks, 2 fades alpha, 3 done.
+// TBoss2BreakUp::move_piece moves it; a falling piece drops (vel.y -= 0.2) with its angles spinning.
 struct BreakupPiece {
     Vec pos;
     Vec vel;

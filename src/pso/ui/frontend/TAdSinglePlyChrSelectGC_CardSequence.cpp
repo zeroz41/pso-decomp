@@ -1,6 +1,7 @@
 #pragma defer_codegen off
 #include "pso/ui/frontend/TAdEnterSerialAccessGC.h"
 #include "pso/item/item_create.h"
+#include "pso/system/ControllerInputState.h"
 #define PSO_SDK_COMPACT_MATH
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC_CardSequence.h"
 #include "pso/enemy/BattleParamTables.h"
@@ -68,6 +69,7 @@
 #include "pso/ui/frontend/CardFileAccess.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 s32 is_card_flag_set(s32 client_id) {
     return test_card_flag(client_id, 1);
@@ -393,7 +395,7 @@ s32 CharacterSaveRecord::register_in_free_room_slot(TItemData *item) {
 }
 
 s32 TAdSinglePlyChrSelectGC::is_ready() {
-    if (get_game_play_mode() == 0) {
+    if (get_game_play_mode() == GAME_PLAY_MODE_NORMAL) {
         return 1;
     }
     if (is_challenge_quest_active()) {
@@ -736,7 +738,7 @@ void TAdSinglePlyChrSelectGC::render_frame() {
             }
             TCameraCtrl::set_split_viewport(1, 0);
             main_task.render();
-            TCameraCtrl::set_mode(100);
+            TCameraCtrl::set_mode(CAMERA_VIEW_FULL_SCREEN);
             TCameraCtrl::set_fullscreen_viewport();
         } else {
             update_controller_input();
@@ -1709,7 +1711,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
             wait_ready_loop();
             TAdSinglePlyChrSelectGC::render_frame();
             if (static_cast<s8>(poll_reset_request()) != 0 ||
-                test_pressed_buttons_packed(&controller_input_state.controllers[0], 8)) {
+                test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START)) {
                 if (check != NULL) {
                     delete check;
                 }
@@ -1730,7 +1732,7 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
     if (TAdSinglePlyChrSelectGC::load_save_from_card() == 0) {
         w = TWindowMessage::create(&chr_select_save_message_window_pos, &chr_select_save_message_window_size.x, 1, 4);
         if (w != NULL) {
-            w->append_line(get_localized_text_entry(32, 4), 3);
+            w->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 4), 3);
             w->reparent_to_main_ctrl();
         }
         w->complete_reveal();
@@ -1781,9 +1783,9 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
     set_message_window_default_flags();
     if (w != NULL) {
         if (TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF81 || TAdPlayerLoadGC::get_load_result(0) == 0xFFFFFF83) {
-            w->append_line(get_localized_text_entry(28, 1), 3);
+            w->append_line(get_localized_text_entry(TEXT_GROUP_SYSTEM_CARD_CHECK, 1), 3);
         } else {
-            w->append_line(get_localized_text_entry(32, 5), 3);
+            w->append_line(get_localized_text_entry(TEXT_GROUP_MULTI_SAVE, 5), 3);
         }
         w->reparent_to_main_ctrl();
     }
@@ -1795,7 +1797,8 @@ s32 TAdSinglePlyChrSelectGC::save_character_to_card() {
             wait_ready_loop();
             TAdSinglePlyChrSelectGC::render_frame();
             if (static_cast<s8>(poll_reset_request()) != 0 ||
-                test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x60E)) {
+                test_pressed_buttons_packed(&controller_input_state.controllers[0],
+                                            BUTTON_B | BUTTON_A | BUTTON_START | BUTTON_Y | BUTTON_X)) {
                 break;
             }
             render_tick();

@@ -25,6 +25,8 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/ActorStatusFlags.h"
+#include "pso/object/base/AttackKind.h"
 
 // One TU: apply_player_slot_status (jumptable after the TNpcPartnerSpawner vtable in .data),
 // TNpcPartnerSpawner, TObjBase::is_active, the 4-player notifiers and the
@@ -38,7 +40,7 @@ PartnerDialogueSet partner_dialogue_table[4];
 int partner_chatter_flags;
 
 void G_NPCControl_6x69::init() {
-    header.subcommand = 0x69;
+    header.subcommand = SUBCMD_6x69_NPC_CONTROL;
     header.size = 3;
 }
 
@@ -628,40 +630,40 @@ void apply_player_slot_status(s32 client, u32 status) {
     }
     switch (status) {
     case 0:
-        player->set_actor_flags(1);
+        player->set_actor_flags(ACTOR_STATUS_POISON);
         break;
     case 1:
-        player->set_actor_flags(2);
+        player->set_actor_flags(ACTOR_STATUS_PARALYSIS);
         break;
     case 2:
-        player->set_actor_flags(4);
+        player->set_actor_flags(ACTOR_STATUS_SHOCK);
         break;
     case 3:
-        player->set_actor_flags(0x20);
+        player->set_actor_flags(ACTOR_STATUS_FREEZE);
         break;
     case 4:
-        player->set_actor_flags(8);
+        player->set_actor_flags(ACTOR_STATUS_SLOW);
         break;
     case 5:
-        player->set_actor_flags(0x10);
+        player->set_actor_flags(ACTOR_STATUS_CONFUSE);
         break;
     case 6: {
-        StatStatusReceipt shifta = { 9, 20.0f };
+        StatStatusReceipt shifta = { ATTACK_KIND_SHIFTA, 20.0f };
         player->apply_attack_stat_status(&shifta);
         break;
     }
     case 7: {
-        StatStatusReceipt deband = { 10, 20.0f };
+        StatStatusReceipt deband = { ATTACK_KIND_DEBAND, 20.0f };
         player->apply_defense_stat_status(&deband);
         break;
     }
     case 8: {
-        StatStatusReceipt jellen = { 11, 20.0f };
+        StatStatusReceipt jellen = { ATTACK_KIND_JELLEN, 20.0f };
         player->apply_attack_stat_status(&jellen);
         break;
     }
     case 9: {
-        StatStatusReceipt zalure = { 12, 20.0f };
+        StatStatusReceipt zalure = { ATTACK_KIND_ZALURE, 20.0f };
         player->apply_defense_stat_status(&zalure);
         break;
     }

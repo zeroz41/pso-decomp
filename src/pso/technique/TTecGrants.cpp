@@ -39,6 +39,7 @@
 #include "pso/player/TargetCursorList.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 // One-texture list that render() fills with a copy of the ring-wave frame and draws with; same shape as
 // TEffClitical's clitical_texture_list (the 8-byte list is placed in .data, its name in .bss).
@@ -119,7 +120,7 @@ void TTecGrants::create(TObjBase *source, Vec *origin, TargetCursorList *targets
 
 void TTecGrants::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 4;
+    hit.kind = ATTACK_KIND_LIGHT;
     hit.power = this->params.power;
     target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_GRANTS, -1);
 }

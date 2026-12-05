@@ -32,8 +32,8 @@ struct TObjEneBm3FlyNest : public TObjEneDD {
     virtual void init();
     virtual void render_with_state_debug();
     void init_params();
-    // dispatch_action's handlers, one per state; reason is TObjEneDD's 4 enter / 3 check /
-    // 0 update / 5 leave.
+    // dispatch_action's handlers, one per state; reason is an EnemyStateEvent: ENEMY_STATE_ENTER, ENEMY_STATE_DECIDE,
+    // ENEMY_STATE_UPDATE or ENEMY_STATE_LEAVE.
     void handle_appear(s32 reason);       // state 0
     void state_initial_emit(s32 reason);  // state 1
     void state_wait(s32 reason);          // state 2

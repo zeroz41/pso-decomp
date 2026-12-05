@@ -1,6 +1,9 @@
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -94,7 +97,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     bind_enemy_combat_stats(register_boss(45), dispatch_shared_handler_b(45), register_object(45));
     referenceHp = hp;
     register_by_id();
-    set_param(0);
+    set_param(RT_INDEX_UNKNOWN);
     rise_delay = (s32)FUSED_MUL_ADD(136.0f, next_random_float(&seed), 7.0f);
     spread_frames = 150 - rise_delay;
     arm_delay = (s32)FUSED_MUL_ADD(57.0f, next_random_float(&seed), 3.0f);
@@ -316,7 +319,7 @@ void TBoss6Mine::explode_damage_players() {
             if (!(vector_length(&v) > 22.5f)) {
                 DirectAttackPayload h;
                 s32 damage = TBoss6PlotFalz::rand_vary_count(this->damage, 0.1f);
-                h.kind = 1;
+                h.kind = ATTACK_KIND_FIRE;
                 h.power = damage;
                 player->receive_direct_attack(this, h, 0, -1, -1);
             }
@@ -389,7 +392,7 @@ void TBoss6Mine::copy_pos() {
 }
 
 void TBoss6Mine::run_hit_reaction() {
-    this->actorFlags = (this->actorFlags & 0xfffffdff);
+    this->actorFlags = (this->actorFlags & ~ACTOR_FLAG_HIT);
     this->fade_amount = 1.0f;
 }
 

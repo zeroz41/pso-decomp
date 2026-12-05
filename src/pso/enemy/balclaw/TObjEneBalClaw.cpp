@@ -160,7 +160,7 @@ void TObjEneBalClaw::update_claw_angle() {
     f32 height;
     f32 low;
 
-    if (!(actorFlags & 0x800)) {
+    if (!(actorFlags & ACTOR_FLAG_DEAD)) {
         bodies->flags &= ~6;
         if (behavior_flags & 0x10000) {
             if (hover_height < hover_height_max) {
@@ -194,7 +194,7 @@ void TObjEneBalClaw::update_wobble() {
 void TObjEneBalClaw::render_scaled(s32 shadow) {
     f32 a;
     f32 t;
-    if (!(actorFlags & 0x800) && shadow != 0) {
+    if (!(actorFlags & ACTOR_FLAG_DEAD) && shadow != 0) {
         a = hover_height_min;
         t = 1.0f - (0.5f * ((hover_height + wobble_offset) - a)) * (1.0f / (hover_height_max - a));
         Vec v = { 0.0f, 0.0f, 0.0f };

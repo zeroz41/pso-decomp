@@ -25,6 +25,7 @@
 #include "pso/ui/frontend/TAdGameStartShineGC.h"
 #include <ginja/ScreenQuadDraw.h>
 #include "ArrayCount.h"
+#include "pso/system/ControllerInputState.h"
 
 extern const char *ad_game_start_name_ptr[2];
 extern const unsigned char multiplay_texture_name[];
@@ -74,25 +75,25 @@ void TAdGameStartGC::run_task() {
             return;
         }
         pad = &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_clamped_cursor()];
-        if (test_pressed_buttons_packed(pad, 4)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_A)) {
             destroy_windows();
         }
-        if (test_pressed_buttons_packed(pad, 2)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_B)) {
             destroy_windows();
         }
-        if (test_pressed_buttons_packed(pad, 8)) {
+        if (test_pressed_buttons_packed(pad, BUTTON_START)) {
             destroy_windows();
         }
-        if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1)) {
+        if (test_buttons_press_or_repeat_color(pad, BUTTON_UP, 6, 1)) {
             destroy_windows();
         }
-        if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1)) {
+        if (test_buttons_press_or_repeat_color(pad, BUTTON_DOWN, 6, 1)) {
             destroy_windows();
         }
-        if (test_buttons_press_or_repeat_color(pad, 0x40, 6, 1)) {
+        if (test_buttons_press_or_repeat_color(pad, BUTTON_LEFT, 6, 1)) {
             destroy_windows();
         }
-        if (test_buttons_press_or_repeat_color(pad, 0x80, 6, 1)) {
+        if (test_buttons_press_or_repeat_color(pad, BUTTON_RIGHT, 6, 1)) {
             destroy_windows();
         }
     }
@@ -153,7 +154,7 @@ void TAdGameStartGC::destroy_windows() {
 void TAdGameStartGC::render() {}
 
 void TAdGameStartGC::init_6x92(G_SetEndingHexLineParam_6x92 *p) {
-    p->header.subcommand = 0x92;
+    p->header.subcommand = SUBCMD_6x92_SET_ENDING_HEX_LINE_PARAM;
     p->header.size = 3;
 }
 

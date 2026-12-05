@@ -37,6 +37,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/system/GameModeQueries.h"
+#include "pso/item/ItemType.h"
 
 const char *TShopKeepItemWindow::class_name = "TShopKeepItemWindow";
 
@@ -129,7 +130,8 @@ void TShopKeepItemWindow::rebuild_item_list() {
         return;
     }
     if (this->item_list_window == NULL) {
-        this->item_list_window = create_item_list_window(get_shop_text(0x30), 64, this->player->get_entity_id());
+        this->item_list_window =
+            create_item_list_window(get_shop_text(SHOP_TEXT_CHECK_ROOM), 64, this->player->get_entity_id());
         for (s32 j = 0; j < this->entry_count; j++) {
             this->item_list_window->add_list_entry(this->entries[j].item, j);
         }
@@ -182,7 +184,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
     }
     cur = this->item_list_window->get_cursor_value();
     switch (this->entries[cur].data.data1.data_u8[0]) {
-    case 3:
+    case ITEM_TYPE_TOOL:
         data = &this->entries[cur].data;
         if (data->lookup_item_def() != 0) {
             count = get_bank_deposit_capacity_for_item(data, bank);
@@ -199,9 +201,9 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
             return;
         }
         break;
-    case 0:
-    case 1:
-    case 2:
+    case ITEM_TYPE_WEAPON:
+    case ITEM_TYPE_ARMOR:
+    case ITEM_TYPE_MAG:
     default:
         if (!bank_has_free_row(bank)) {
             display_shop_message(60, 1);

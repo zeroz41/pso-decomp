@@ -2,6 +2,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/technique/TechniqueId.h"
+#include "pso/object/base/AttackKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/technique/TechniqueBandSound.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -149,7 +150,7 @@ void TTecGiBarta::apply_to_target(TObjChara *target) {
             hitCursor = ARRAY_COUNT(hitIds) - 1;
         }
         DirectAttackPayload hit;
-        hit.kind = 2;
+        hit.kind = ATTACK_KIND_ICE;
         hit.power = params.power;
         target->receive_direct_attack(source, hit, contact, TECHNIQUE_GIBARTA, -1);
     }

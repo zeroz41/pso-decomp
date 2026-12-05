@@ -27,9 +27,10 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "AngleUnits.h"
 #include "fused.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TObjVoloptPillar_name = "TObjVoloptPillar";
-const DirectAttackPayload volopt_pillar_attack = { 0, 0.0f };
+const DirectAttackPayload volopt_pillar_attack = { ATTACK_KIND_PHYSICAL, 0.0f };
 const Vec volopt_pillar_push = { 0.0f, 0.0f, 0.0f };
 
 static NJS_OBJECT *volopt_pillar_model;
@@ -125,7 +126,7 @@ void TObjVoloptPillar::run_task() {
                 pos.y = 5.0f;
                 new TBoss3VoloptParticleSpray(&pos, 286, 15, NULL, 0.25f, 40.0f);
             }
-            TCameraCtrl::set_shake_preset(1);
+            TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
             play_sound_effect(0x4003AD09, &position, 0, 0);
         }
         break;

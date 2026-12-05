@@ -76,7 +76,7 @@ TObjDFDemo4::TObjDFDemo4(TObject *parent, const Vec *pos, s32 angle) : TObjBase(
     for (s32 j = 0; j < 2; j++) {
         particle_emitters[j] = NULL;
     }
-    activate_camera_mode(5);
+    activate_camera_mode(CAMERA_MODE_SCRIPTED);
     {
         CameraPlayback playback = *intro_camera_playback();
         Angle3 angles = *intro_camera_angles();

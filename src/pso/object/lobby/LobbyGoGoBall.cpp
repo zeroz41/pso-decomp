@@ -124,7 +124,7 @@ s16 get_gogo_ball_score(s32 team) {
 }
 
 void G_GoGoBall_6x79::init() {
-    header.subcommand = 0x79;
+    header.subcommand = SUBCMD_6x79_GO_GO_BALL;
     header.size = 6;
 }
 
@@ -617,7 +617,7 @@ void TGoGoBallGame::run_task() {
     s32 idx;
 
     pad = &controller_input_state.controllers[0];
-    if (test_previous_buttons_packed(pad, 0x10000) && test_pressed_buttons_packed(pad, 0x400)) {
+    if (test_previous_buttons_packed(pad, BUTTON_R) && test_pressed_buttons_packed(pad, BUTTON_X)) {
         set_gogo_ball_score(1, 0);
         set_gogo_ball_score(0, 0);
     }
@@ -706,7 +706,7 @@ void throw_gogo_ball(Vec *position, s32 angle, s32 sequence) {
     cmd.angle = angle;
     cmd.x = position->x;
     cmd.z = position->z;
-    if (test_previous_buttons_packed(&controller_input_state.controllers[0], 4)) {
+    if (test_previous_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
         play_sound_effect(0x4001A311, position, 0, 0);
         cmd.mode = 1;
     } else {
@@ -859,7 +859,7 @@ void TGoGoBallGoal::update_effects() {
         (this->goal_frames)++;
         if (this->team0 != 0) {
             if (this->goal_frames == 1) {
-                TCameraCtrl::set_shake_preset(2);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
                 VecCopy(&v2a, &this->pos);
                 v2a.y += 7.0f;
                 spawn_particle_effect_with_flags(&v2a, 69, 0x40);
@@ -868,7 +868,7 @@ void TGoGoBallGoal::update_effects() {
             }
         } else {
             if (this->goal_frames == 1) {
-                TCameraCtrl::set_shake_preset(2);
+                TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
                 VecCopy(&v2b, &this->pos);
                 v2b.y += 7.0f;
                 spawn_particle_effect_with_flags(&v2b, 69, 0x40);

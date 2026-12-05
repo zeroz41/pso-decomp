@@ -35,6 +35,7 @@
 #include "pso/object/base/TObjCollidable.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 __declspec(section ".data") const char *bm_eff_ice_model_names[3] = { "ice_break_root.gj", "ice_root.gj", NULL };
 __declspec(section ".data") const char *bm_eff_ice_motion_names[2] = { "ice_break_root.njm", NULL };
@@ -248,8 +249,8 @@ void TObjFreezeShell::freeze_shell_hold() {
         return;
     }
     this->rotation.y += 0x10;
-    if (!owner->test_actor_flags(0x800)) {
-        if (owner->test_actor_flags(0x20)) {
+    if (!owner->test_actor_flags(ACTOR_FLAG_DEAD)) {
+        if (owner->test_actor_flags(ACTOR_STATUS_FREEZE)) {
             return;
         }
     }

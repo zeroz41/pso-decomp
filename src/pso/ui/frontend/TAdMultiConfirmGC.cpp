@@ -17,6 +17,7 @@
 #include "pso/camera/TCameraCtrl.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 const char *multi_confirm_name = "TAdMultiConfirmGC";
 #include "pso/ui/frontend/TAdChrSelPlyPlateGC.h"
@@ -63,7 +64,7 @@ TAdMultiConfirmGC::TAdMultiConfirmGC(TObject *parent) : TObject(parent) {
     ok = new TAdMultiOkGC(this, &arg);
     p = new TAdGuideTxtGC(this);
     guide = p;
-    guide->set_line(0, reinterpret_cast<const char *>((get_localized_text_entry(37, 0))));
+    guide->set_line(0, reinterpret_cast<const char *>((get_localized_text_entry(TEXT_GROUP_MULTI_CONFIRM, 0))));
     guide->set_line(1, multi_confirm_empty_line);
     set_preview_camera();
 }
@@ -126,7 +127,7 @@ void TAdMultiConfirmGC::set_preview_camera() {
     VecCopy(&cam.position, &b);
     VecCopy(&cam.target, &a);
     cam.fov = ANGLE_DEGREES(36);
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     set_active_camera_pose_from_params(&cam);
 }
 
@@ -137,6 +138,6 @@ void TAdMultiConfirmGC::restore_default_camera() {
     VecCopy(&cam.position, &b);
     VecCopy(&cam.target, &a);
     cam.fov = ANGLE_DEGREES(77);
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     set_active_camera_pose_from_params(&cam);
 }

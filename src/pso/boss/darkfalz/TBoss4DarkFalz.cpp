@@ -55,6 +55,7 @@
 #include "AngleUnits.h"
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 const char *darkfalz_dat_model_names[] = {
     "df_event_tower.nj",
@@ -239,7 +240,7 @@ void handle_6x19_dark_falz_actions(G_DarkFalzActions_6x19 *cmd) {
     if (boss == NULL) {
         return;
     }
-    if (cmd->state != -1 && cmd->state >= 0 && cmd->state < 16 && cmd->state != boss->get_phase()) {
+    if (cmd->state != -1 && cmd->state >= 0 && cmd->state < DARK_FALZ_STATE_COUNT && cmd->state != boss->get_phase()) {
         boss->change_state(cmd->state);
     }
     arg = cmd->form_action;
@@ -247,22 +248,22 @@ void handle_6x19_dark_falz_actions(G_DarkFalzActions_6x19 *cmd) {
         return;
     }
     switch (boss->get_phase()) {
-    case 5:
-    case 6:
+    case DARK_FALZ_STATE_APP_TYPE1:
+    case DARK_FALZ_STATE_TYPE1:
         if (TBoss4DarkFalz::type1_instance != NULL) {
             TBoss4DarkFalz::type1_instance->apply_packed_state(arg);
         }
         break;
-    case 7:
-    case 8:
-    case 9:
+    case DARK_FALZ_STATE_APP_TYPE2:
+    case DARK_FALZ_STATE_TYPE2:
+    case DARK_FALZ_STATE_DIE_TYPE2:
         if (TBoss4DarkFalz::type2_instance != NULL) {
             TBoss4DarkFalz::type2_instance->apply_packed_state(arg);
         }
         break;
-    case 12:
-    case 13:
-    case 14:
+    case DARK_FALZ_STATE_DEMO_WARP3:
+    case DARK_FALZ_STATE_TYPE3:
+    case DARK_FALZ_STATE_DIE_TYPE3:
         if (TBoss4DarkFalz::type3_instance != NULL) {
             TBoss4DarkFalz::type3_instance->apply_packed_state(arg);
         }
@@ -285,7 +286,7 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     VecCopy(&body_center, &position);
     velocity.x = velocity.y = velocity.z = 0.0f;
     target = 0;
-    if (game_difficulty_selection == 0) {
+    if (game_difficulty_selection == DIFFICULTY_NORMAL) {
         bind_enemy_combat_stats(register_boss(55), dispatch_shared_handler_b(55), register_object(55));
     } else {
         bind_enemy_combat_stats(register_boss(56), dispatch_shared_handler_b(56), register_object(56));
@@ -302,7 +303,7 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     minions_spawned = 0;
     minions_lost = 0;
     create_boss4_zako_draw(this);
-    init_music_sequencer(4);
+    init_music_sequencer(MUSIC_PROGRAM_DARK);
     dark_falz_form_index = 0;
     roar_timer = 0;
     boss4_type2_rafoie_level = ((TBoss4Type2Params *)dispatch_shared_handler_a(54))->rafoie_level;
@@ -315,15 +316,15 @@ TBoss4DarkFalz::TBoss4DarkFalz(TObject *parent, EnemyPlacement *set_data) : TObj
     }
     push_players_out_of_zone(0);
     state_index = -1;
-    change_state(1);
+    change_state(DARK_FALZ_STATE_WAIT_CASKET);
 }
 
 TBoss4DarkFalz::~TBoss4DarkFalz() {
     TBoss4Fade *object;
     switch (state_index) {
-    case 10:
-    case 14:
-    case 15:
+    case DARK_FALZ_STATE_GET_RING:
+    case DARK_FALZ_STATE_DIE_TYPE3:
+    case DARK_FALZ_STATE_OL_ENDING:
         this->send_entity_set_flags();
         break;
     }
@@ -355,8 +356,8 @@ TBoss4DarkFalz::~TBoss4DarkFalz() {
 void TBoss4DarkFalz::run_death_reaction() {}
 
 void TBoss4DarkFalz::run_task() {
-    if ((state_index != 0) && check_demo_mode()) {
-        change_state(0);
+    if ((state_index != DARK_FALZ_STATE_EDITOR) && check_demo_mode()) {
+        change_state(DARK_FALZ_STATE_EDITOR);
     }
     if (TObjEneDD::query_teammate_state() == 0) {
         update_visible_flag();
@@ -377,7 +378,7 @@ void TBoss4DarkFalz::update_roar_sound_timer() {
     s32 state;
     s32 timer;
     state = this->state_index;
-    if (state >= 9 || state < 4) {
+    if (state >= DARK_FALZ_STATE_DIE_TYPE2 || state < DARK_FALZ_STATE_ZAKO) {
         return;
     }
     {
@@ -593,7 +594,7 @@ void TBoss4DarkFalz::spawn_zako_rings() {
     dr = 57.142857f;
     copy_set_entry(&p.entry, &dark_falz_set_entry);
     p.entry.room = 1;
-    if (game_difficulty_selection == 3) {
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         r *= 1.25f;
         dr *= 1.25f;
     }
@@ -765,8 +766,8 @@ s32 TBoss4DarkFalz::is_active() {
 
     active = 0;
     if (TBoss4DarkFalz::get_instance() != NULL) {
-        if (TBoss4DarkFalz::get_instance()->get_state() != 3) {
-            if (TBoss4DarkFalz::get_instance()->get_state() != 4) {
+        if (TBoss4DarkFalz::get_instance()->get_state() != BOSS4_TYPE1_STATE_DEAD) {
+            if (TBoss4DarkFalz::get_instance()->get_state() != BOSS4_TYPE1_STATE_WAITKILL) {
                 active = 1;
             }
         }
@@ -779,8 +780,8 @@ s32 TBoss4DarkFalz::is_state_ready() {
 
     ready = 0;
     if (get_type2_instance() != NULL) {
-        if (get_type2_instance()->get_phase() != 3) {
-            if (get_type2_instance()->get_phase() != 2) {
+        if (get_type2_instance()->get_phase() != BOSS4_TYPE2_ACTION_DEAD) {
+            if (get_type2_instance()->get_phase() != BOSS4_TYPE2_ACTION_WAITKILL) {
                 ready = 1;
             }
         }
@@ -793,8 +794,8 @@ s32 TObjDFHorming::is_boss_active() {
 
     active = 0;
     if (TBoss4DarkFalz::get_type3_instance() != NULL) {
-        if (TBoss4DarkFalz::get_type3_instance()->get_action_state() != 3) {
-            if (TBoss4DarkFalz::get_type3_instance()->get_action_state() != 2) {
+        if (TBoss4DarkFalz::get_type3_instance()->get_action_state() != BOSS4_TYPE3_STATE_DEAD) {
+            if (TBoss4DarkFalz::get_type3_instance()->get_action_state() != BOSS4_TYPE3_STATE_WAITKILL) {
                 active = 1;
             }
         }

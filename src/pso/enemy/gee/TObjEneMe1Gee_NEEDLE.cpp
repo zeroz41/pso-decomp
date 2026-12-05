@@ -18,6 +18,7 @@
 #include "pso/enemy/gigue/TObjEneMe1GiGueMissile.h"
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TObjEneMe1Gee_NEEDLE::name = "TObjEneMe1Gee_NEEDLE";
 BmlResource *gee_needle_resource;
@@ -76,7 +77,7 @@ TObjEneMe1Gee_NEEDLE::~TObjEneMe1Gee_NEEDLE() {}
 void TObjEneMe1Gee_NEEDLE::on_target_hit(TObjCollidable *actor) {
     TObjChara *target = static_cast<TObjChara *>(actor);
     DirectAttackPayload attack;
-    attack.kind = 0;
+    attack.kind = ATTACK_KIND_PHYSICAL;
     attack.power = power;
     DirectAttackPayload payload = attack;
     target->receive_direct_attack(owner, payload, contact_body, -1, -1);

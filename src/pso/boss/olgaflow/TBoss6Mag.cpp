@@ -1,7 +1,10 @@
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -112,9 +115,9 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     referenceHp = hp;
     initial_hp = hp;
     register_by_id();
-    param_index = 85;
+    param_index = RT_INDEX_GAEL;
     if (index == 1) {
-        param_index = 86;
+        param_index = RT_INDEX_GIEL;
     }
     set_param(param_index);
     add_target_attributes(params->flags);
@@ -138,7 +141,7 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     fade = 0.0f;
     sync_hp();
     clear_particle_emitters();
-    set_action(0);
+    set_action(BOSS6_MAG_ACTION_START);
 }
 
 TBoss6Mag::~TBoss6Mag() {
@@ -241,21 +244,21 @@ void TBoss6Mag::save_position() {
 
 void TBoss6Mag::run_hit_reaction() {
     hit_flash = 1.0f;
-    actorFlags &= 0xFFFFFDFF;
+    actorFlags &= ~ACTOR_FLAG_HIT;
     play_sound_effect(0x6A816, &position, 0, 0);
     ramp.charge = 0.0f;
 }
 
 void TBoss6Mag::run_death_reaction() {
     switch (action) {
-    case 3:
-    case 4:
-    case 5:
+    case BOSS6_MAG_ACTION_SHOOT:
+    case BOSS6_MAG_ACTION_DEAD:
+    case BOSS6_MAG_ACTION_REVIVAL:
         return;
     default:
         owner->on_mag_dead();
         hit_flash = 1.0f;
-        set_action(4);
+        set_action(BOSS6_MAG_ACTION_DEAD);
         play_sound_effect(0x69E17, &position, 0, 0);
         break;
     }
@@ -271,7 +274,7 @@ f32 TBoss6Mag::receive_physical_attack(TObjChara *attacker, f32 scale) {
 f32 TBoss6Mag::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *collision,
                                      s32 tech, s32 flags) {
     while (attackable == 0) {
-        if (payload.kind != 20 && TObjEneDD::query_teammate_state() == 0) {
+        if (payload.kind != ATTACK_KIND_ACTION_HOLD && TObjEneDD::query_teammate_state() == 0) {
             return 0.0f;
         }
         break;
@@ -487,11 +490,11 @@ void TBoss6Mag::update_segment_angles() {
         param_copy.values[5] = value_min;
         break;
     }
-    element_resist[0] = param_copy.values[1];
-    element_resist[1] = param_copy.values[3];
-    element_resist[2] = param_copy.values[2];
-    element_resist[3] = param_copy.values[5];
-    element_resist[4] = param_copy.values[4];
+    element_resist[ELEMENT_FIRE] = param_copy.values[1];
+    element_resist[ELEMENT_THUNDER] = param_copy.values[3];
+    element_resist[ELEMENT_ICE] = param_copy.values[2];
+    element_resist[ELEMENT_DARK] = param_copy.values[5];
+    element_resist[ELEMENT_LIGHT] = param_copy.values[4];
 }
 
 s32 TBoss6Mag::snap_to_shoulder() {
@@ -621,7 +624,7 @@ void TBoss6Mag::turn_toward_target() {
     }
     subtract_vector(&v, &position);
     turn = 0x1B4;
-    if (owner->get_state() == 14) {
+    if (owner->get_state() == BOSS6_TYPE2_ACTION_DPB) {
         turn = 0x6D0;
     }
     calc_dir_angles(&yaw, &pitch, &v);
@@ -636,7 +639,7 @@ void TBoss6Mag::apply_random_drift() {
     f32 k;
     compute_random_dir_vec(&v, rotation.y, rotation.x);
     k = 1.3333334f;
-    if (owner->get_state() == 14) {
+    if (owner->get_state() == BOSS6_TYPE2_ACTION_DPB) {
         k *= chase_speed_scale;
     }
     v.x = v.x * k;
@@ -646,7 +649,7 @@ void TBoss6Mag::apply_random_drift() {
 }
 
 void TBoss6Mag::revive() {
-    actorFlags &= ~0xA00;
+    actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
     hp = initial_hp;
     sync_hp();
 }
@@ -693,7 +696,7 @@ void TBoss6Mag::set_mine_targets(Vec *points, s32 count) {
         VecCopy(&mine_targets[i], &points[i]);
     }
     mine_count = n;
-    set_action(3);
+    set_action(BOSS6_MAG_ACTION_SHOOT);
 }
 
 void TBoss6Mag::spawn_mag_mines() {
@@ -746,7 +749,7 @@ void TBoss6Mag::update_rotation_ramp() {
 }
 
 s32 TBoss6Mag::is_action_ready() {
-    if (action == 2 && chase_target.client_id != NO_ENTITY_ID && position.y <= 75.0f) {
+    if (action == BOSS6_MAG_ACTION_CHASE_PL && chase_target.client_id != NO_ENTITY_ID && position.y <= 75.0f) {
         return 1;
     }
     return 0;
@@ -1026,8 +1029,8 @@ void TBoss6Mag::destroy_part_object(s32 index) {
 
 s32 TBoss6Mag::is_phase_active() {
     switch (action) {
-    case 4:
-    case 5:
+    case BOSS6_MAG_ACTION_DEAD:
+    case BOSS6_MAG_ACTION_REVIVAL:
         return 0;
     }
     return 1;

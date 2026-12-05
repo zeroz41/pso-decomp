@@ -162,14 +162,14 @@ extern const char sound_bank_filename_w_env_sdir[] = "w_env.sdir";
 extern const char sound_bank_filename_w_env_samp[] = "w_env.samp";
 extern const char sound_bank_filename_noname[] = "noname";
 
-s16 sound_bank_load_list_city[] = { 17, -1 };
-s16 sound_bank_load_list_b1_enemy[] = { 6, -1 };
-s16 sound_bank_load_list_b2_enemy[] = { 7, -1 };
-s16 sound_bank_load_list_b3_enemy[] = { 8, -1 };
-s16 sound_bank_load_list_b4_enemy[] = { 9, -1 };
-s16 sound_bank_load_list_b5_enemy[] = { 10, -1 };
-s16 sound_bank_load_list_b7_enemy[] = { 12, -1 };
-s16 sound_bank_load_list_b6_enemy[] = { 11, -1 };
+s16 sound_bank_load_list_city[] = { SOUND_BANK_CITY, -1 };
+s16 sound_bank_load_list_b1_enemy[] = { SOUND_BANK_B1_ENEMY, -1 };
+s16 sound_bank_load_list_b2_enemy[] = { SOUND_BANK_B2_ENEMY, -1 };
+s16 sound_bank_load_list_b3_enemy[] = { SOUND_BANK_B3_ENEMY, -1 };
+s16 sound_bank_load_list_b4_enemy[] = { SOUND_BANK_B4_ENEMY, -1 };
+s16 sound_bank_load_list_b5_enemy[] = { SOUND_BANK_B5_ENEMY, -1 };
+s16 sound_bank_load_list_b7_enemy[] = { SOUND_BANK_B7_ENEMY, -1 };
+s16 sound_bank_load_list_b6_enemy[] = { SOUND_BANK_B6_ENEMY, -1 };
 
 u32 sound_bank_file_sizes[153] = {
     0x200, 0x684,  0x994,  0x7B040,  0x3A4, 0xFB8, 0x1294, 0x12A180, 0x2A8, 0xCF8, 0xC1C,  0x130198,
@@ -357,7 +357,7 @@ SoundEffectBankRoutes sound_effect_bank_range_routes = {
     },
 };
 
-u16 sound_bank_file_indices[38][4] = {
+u16 sound_bank_file_indices[SOUND_BANK_COUNT][4] = {
     { 0, 1, 2, 3 },         { 4, 5, 6, 7 },         { 8, 9, 10, 11 },       { 12, 13, 14, 15 },
     { 16, 17, 18, 19 },     { 20, 21, 22, 23 },     { 24, 25, 26, 27 },     { 28, 29, 30, 31 },
     { 32, 33, 34, 35 },     { 36, 37, 38, 39 },     { 40, 41, 42, 43 },     { 44, 45, 46, 47 },
@@ -370,22 +370,25 @@ u16 sound_bank_file_indices[38][4] = {
     { 144, 145, 146, 147 }, { 148, 149, 150, 151 },
 };
 
-__declspec(section ".data") s16 sound_bank_load_list_common[] = { 0, 1, 2, 3, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_f_enemy_f_env[] = { 22, 23, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_c_enemy_c_env[] = { 15, 16, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_m_enemy_m_env[] = { 26, 27, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_a_enemy_a_env[] = { 4, 5, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_d1_enemy_d1_env[] = { 18, 19, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_d2_enemy_d2_env[] = { 20, 21, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_j_enemy_j_env[] = { 24, 25, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_v1_enemy_v1_env[] = { 32, 33, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_v2_enemy_v2_env[] = { 34, 35, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_w_enemy_w_env[] = { 36, 37, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_b81_enemy_b82_enemy[] = { 13, 14, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_nb_enemy_nb_env[] = { 28, 29, -1 };
-__declspec(section ".data") s16 sound_bank_load_list_t_enemy_t_env[] = { 30, 31, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_common[] = {
+    SOUND_BANK_PLAYER, SOUND_BANK_WEAPON, SOUND_BANK_TECHNIC, SOUND_BANK_SYSTEM, -1,
+};
+__declspec(section ".data") s16 sound_bank_load_list_f_enemy_f_env[] = { SOUND_BANK_F_ENEMY, SOUND_BANK_F_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_c_enemy_c_env[] = { SOUND_BANK_C_ENEMY, SOUND_BANK_C_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_m_enemy_m_env[] = { SOUND_BANK_M_ENEMY, SOUND_BANK_M_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_a_enemy_a_env[] = { SOUND_BANK_A_ENEMY, SOUND_BANK_A_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_d1_enemy_d1_env[] = { SOUND_BANK_D1_ENEMY, SOUND_BANK_D1_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_d2_enemy_d2_env[] = { SOUND_BANK_D2_ENEMY, SOUND_BANK_D2_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_j_enemy_j_env[] = { SOUND_BANK_J_ENEMY, SOUND_BANK_J_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_v1_enemy_v1_env[] = { SOUND_BANK_V1_ENEMY, SOUND_BANK_V1_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_v2_enemy_v2_env[] = { SOUND_BANK_V2_ENEMY, SOUND_BANK_V2_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_w_enemy_w_env[] = { SOUND_BANK_W_ENEMY, SOUND_BANK_W_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_b81_enemy_b82_enemy[] = { SOUND_BANK_B81_ENEMY,
+                                                                               SOUND_BANK_B82_ENEMY, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_nb_enemy_nb_env[] = { SOUND_BANK_NB_ENEMY, SOUND_BANK_NB_ENV, -1 };
+__declspec(section ".data") s16 sound_bank_load_list_t_enemy_t_env[] = { SOUND_BANK_T_ENEMY, SOUND_BANK_T_ENV, -1 };
 
-s16 *sound_bank_load_routes[22] = {
+s16 *sound_bank_load_routes[SOUND_ROUTE_COUNT] = {
     sound_bank_load_list_common,          sound_bank_load_list_city,
     sound_bank_load_list_f_enemy_f_env,   sound_bank_load_list_b1_enemy,
     sound_bank_load_list_c_enemy_c_env,   sound_bank_load_list_b2_enemy,
@@ -399,7 +402,7 @@ s16 *sound_bank_load_routes[22] = {
     sound_bank_load_list_t_enemy_t_env,   sound_bank_load_list_b6_enemy,
 };
 
-u16 sound_bank_group_ids[38] = {
+u16 sound_bank_group_ids[SOUND_BANK_COUNT] = {
     0,  1,  2,  5, 15, 16, 6, 10, 14, 17, 30, 33, 23, 36, 37, 8,  9,  11, 18,
     19, 21, 20, 3, 4,  22, 7, 12, 13, 35, 34, 32, 31, 24, 25, 26, 27, 28, 29,
 };
@@ -468,11 +471,11 @@ SoundControlState::~SoundControlState() {
     group_state = -1;
 }
 
-s32 SoundControlState::validate_and_set_selection(s32 bank) {
-    if ((bank < 0) || (bank >= 22)) {
+s32 SoundControlState::validate_and_set_selection(s32 route_id) {
+    if ((route_id < 0) || (route_id >= SOUND_ROUTE_COUNT)) {
         return 4;
     }
-    if ((bank != 0) && (group_state == -1)) {
+    if ((route_id != SOUND_ROUTE_COMMON) && (group_state == -1)) {
         return 8;
     }
     if (group_state > 0) {
@@ -483,8 +486,8 @@ s32 SoundControlState::validate_and_set_selection(s32 bank) {
         return 9;
     }
     route_pos = -1;
-    route = sound_bank_load_routes[bank];
-    next_group_state = bank;
+    route = sound_bank_load_routes[route_id];
+    next_group_state = route_id;
     return 0;
 }
 
@@ -585,7 +588,7 @@ s32 SoundControlState::init_sound_aux_effects() {
     sndAuxCallbackPrepareReverbHI(&reverb);
     sndAuxCallbackPrepareChorus(&chorus);
     sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &reverb, 0xFF, 0, sndAuxCallbackChorus, &chorus, 0xFF, 0);
-    memset(musyx_sdir_buffers, 0, 38 * sizeof(void *));
+    memset(musyx_sdir_buffers, 0, SOUND_BANK_COUNT * sizeof(void *));
     for (i = 0; i < ARRAY_COUNT(sound_bank_file_indices); i++) {
         size = (sound_bank_file_sizes[sound_bank_file_indices[i][2]] + 0x7FF) & ~0x7FF;
         musyx_sdir_buffers[i] = xmalloc(size);
@@ -825,16 +828,16 @@ s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 
     switch (kind) {
     case 0:
         switch (bank) {
-        case 0:
-        case 1:
-        case 2:
-        case 5: {
+        case SOUND_EFFECT_GROUP_PLAYER:
+        case SOUND_EFFECT_GROUP_WEAPON:
+        case SOUND_EFFECT_GROUP_TECHNIC:
+        case SOUND_EFFECT_GROUP_SYSTEM: {
             s32 off = bank * 4;
             u8 *a = t + 0x728;
             r = *(ResolveSoundEffectBankRange **)(a + off);
         } break;
-        case 3:
-            if (owner->group_state >= 0 && owner->group_state < 22) {
+        case SOUND_EFFECT_GROUP_AREA_ENEMY:
+            if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
                 {
                     s32 off = owner->group_state * 4;
                     u8 *a = t + 0x744;
@@ -842,8 +845,8 @@ s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 
                 }
             }
             break;
-        case 4:
-            if (owner->group_state >= 0 && owner->group_state < 22) {
+        case SOUND_EFFECT_GROUP_AREA_ENV:
+            if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
                 {
                     s32 off = owner->group_state * 4;
                     u8 *a = t + 0x79C;
@@ -851,8 +854,8 @@ s32 resolve_sound_effect_bank(SoundControlState *owner, s32 kind, s32 bank, s32 
                 }
             }
             break;
-        case 6:
-            if (owner->group_state >= 0 && owner->group_state < 22) {
+        case SOUND_EFFECT_GROUP_AREA_ENEMY_EXTRA:
+            if (owner->group_state >= 0 && owner->group_state < SOUND_ROUTE_COUNT) {
                 {
                     s32 off = owner->group_state * 4;
                     u8 *a = t + 0x7F4;

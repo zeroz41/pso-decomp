@@ -24,6 +24,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/item/item_pmt.h"
 #include "ArrayCount.h"
+#include "pso/player/PlayerClassFlags.h"
 
 // The item file helpers (MallocLoadFilePrc.cpp).
 // The class name and the effect table's file name.
@@ -285,7 +286,7 @@ s32 is_opposite_sex_player_near(u16 idx) {
     TObjPlayer *other;
     me = get_player_by_client_id(idx);
     if (me != NULL) {
-        mask = (me->appearance.classFlags & 1) ? 2 : 1;
+        mask = (me->appearance.classFlags & CLASS_FLAG_MALE) ? (s32)CLASS_FLAG_FEMALE : (s32)CLASS_FLAG_MALE;
         floor = me->get_floor();
         for (i = 0; i != 4; i++) {
             if (i != idx) {

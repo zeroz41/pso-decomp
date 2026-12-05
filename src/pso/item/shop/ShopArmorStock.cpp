@@ -11,6 +11,8 @@
 #include "pso/system/MallocLoadFilePrc.h"
 #include "pso/system/ByteBlocks.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
+#include "pso/item/ItemType.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -182,9 +184,9 @@ void generate_shop_armor_pool(s32 shop) {
             continue;
         }
         item.init();
-        item.data1.data_u8[0] = 1;
-        item.data1.data_u8[1] = 1;
-        if (shop_difficulty_tier != 3) {
+        item.data1.data_u8[0] = ITEM_TYPE_ARMOR;
+        item.data1.data_u8[1] = ARMOR_GROUP_FRAME;
+        if (shop_difficulty_tier != DIFFICULTY_ULTIMATE) {
             item.data1.data_u8[2] = b;
         } else if (shop_armor_stock_level >= 1 && shop_armor_stock_level <= 99) {
             item.data1.data_u8[2] = b;
@@ -240,9 +242,9 @@ void generate_shop_shield_pool(s32 shop) {
             continue;
         }
         item.init();
-        item.data1.data_u8[0] = 1;
-        item.data1.data_u8[1] = 2;
-        if (shop_difficulty_tier != 3) {
+        item.data1.data_u8[0] = ITEM_TYPE_ARMOR;
+        item.data1.data_u8[1] = ARMOR_GROUP_SHIELD;
+        if (shop_difficulty_tier != DIFFICULTY_ULTIMATE) {
             item.data1.data_u8[2] = b;
         } else if (shop_armor_stock_level >= 1 && shop_armor_stock_level <= 99) {
             item.data1.data_u8[2] = b;
@@ -297,8 +299,8 @@ void generate_shop_unit_pool(s32 shop) {
             continue;
         }
         item.init();
-        item.data1.data_u8[0] = 1;
-        item.data1.data_u8[1] = 3;
+        item.data1.data_u8[0] = ITEM_TYPE_ARMOR;
+        item.data1.data_u8[1] = ARMOR_GROUP_UNIT;
         item.data1.data_u8[2] = b;
         if (shop_stock_lacks_shield_or_unit(&item, shop) == 1) {
             stock[shop_armor_stock_counts[shop]++].copy_from(&item);

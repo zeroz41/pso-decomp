@@ -15,6 +15,8 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/ui/frontend/TAdPlayerLoadGC_MemCard.h"
 #include "pso/network/InfoBoardRequests.h"
+#include "pso/system/TextGroup.h"
+#include "pso/system/ControllerInputState.h"
 
 extern "C" {
 
@@ -96,7 +98,7 @@ void TSnapshotFileSetup::run_task() {
         case -8:
             if ((this->state == 4) && ((s32)this->shown_message != 15)) {
                 this->shown_message = 15;
-                open_confirm_dialog(get_localized_text_entry(22, 5), 0);
+                open_confirm_dialog(get_localized_text_entry(TEXT_GROUP_CHARACTER_CARD_ERRORS, 5), 0);
             }
             break;
         }
@@ -128,8 +130,8 @@ void TSnapshotFileSetup::run_task() {
             this->flags = (s32)(this->flags & 0xFFFFFFFD);
             this->state = 4;
         case 4:
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->flags = (s32)(this->flags & 0xFFFFFFFD);
                 this->result = 2;
@@ -237,8 +239,8 @@ void TSnapshotFileSetup::run_task() {
             }
             break;
         case 15:
-            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 6) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, 6)) {
+            if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B | BUTTON_A)) {
                 play_sound_effect(0x52F16, 0, 0, 0);
                 this->state = 3;
             }
@@ -259,7 +261,7 @@ void TSnapshotFileSetup::render() {
 void TSnapshotFileSetup::set_option_and_confirm(s32 option, s32 yes_no) {
     if (option != (s32)this->shown_message) {
         this->shown_message = option;
-        open_confirm_dialog(get_localized_text_entry(36, option), yes_no);
+        open_confirm_dialog(get_localized_text_entry(TEXT_GROUP_SNAPSHOT, option), yes_no);
     }
 }
 

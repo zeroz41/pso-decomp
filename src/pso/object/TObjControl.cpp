@@ -2,6 +2,10 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/enemy/BattleParameters.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
@@ -73,11 +77,11 @@ void TObject::resume_update() {
 }
 
 void TObjCollidable::set_shadow_flag() {
-    this->m_flags |= 0x400;
+    this->m_flags |= RENDERING_SHADOWS;
 }
 
 void TObjCollidable::clear_shadow_flag() {
-    this->m_flags &= 0xfffffbff;
+    this->m_flags &= ~RENDERING_SHADOWS;
 }
 
 int TObjEnemy::unregister_object() {
@@ -97,7 +101,7 @@ TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
     targetId = NO_ENTITY_ID;
     variant = 0;
     state36C = 0;
-    rt_index = 0;
+    rt_index = RT_INDEX_UNKNOWN;
     subtype = 0;
     group = 0;
     previous = 0;
@@ -110,7 +114,7 @@ TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
     for (int i = 0; i < ARRAY_COUNT(parameters); ++i) {
         parameters[i] = 0.0f;
     }
-    actorFlags |= 0x20000000;
+    actorFlags |= ACTOR_FLAG_ENEMY;
     this->motion_flags |= MOTION_NO_BLEND;
 }
 
@@ -185,14 +189,14 @@ s32 TObjEnemy::bind_enemy_combat_stats(player_stats *base_stats, AttackParams *a
     this->base_dfp = dfp;
     this->ata = (s16)(stat_block->stats.ata + attack_params->get_ata());
     this->lck = (s16)stat_block->stats.lck;
-    this->element_resist[0] = (s16)param_block->values[1];
-    this->element_resist[1] = (s16)param_block->values[3];
-    element_resist[2] = (s16)param_block->values[2];
-    this->element_resist[3] = (s16)param_block->values[5];
-    element_resist[4] = (s16)param_block->values[4];
-    this->adjust_atp((s32)((f32)this->get_base_atp() * this->get_status_effect_amount(2)));
-    this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * this->get_status_effect_amount(2)));
-    this->adjust_dfp((s32)((f32)this->get_base_dfp() * this->get_status_effect_amount(3)));
+    this->element_resist[ELEMENT_FIRE] = (s16)param_block->values[1];
+    this->element_resist[ELEMENT_THUNDER] = (s16)param_block->values[3];
+    element_resist[ELEMENT_ICE] = (s16)param_block->values[2];
+    this->element_resist[ELEMENT_DARK] = (s16)param_block->values[5];
+    element_resist[ELEMENT_LIGHT] = (s16)param_block->values[4];
+    this->adjust_atp((s32)((f32)this->get_base_atp() * this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+    this->adjust_atp_range((s32)((f32)this->get_base_atp_range() * this->get_status_effect_amount(STATUS_SLOT_ATTACK)));
+    this->adjust_dfp((s32)((f32)this->get_base_dfp() * this->get_status_effect_amount(STATUS_SLOT_DEFENSE)));
     return 1;
 }
 
@@ -244,7 +248,7 @@ void TObjEneBeastBase::link_into_group_chain() {
             if (id < FIRST_ENEMY_ID || id >= FIRST_OBJECT_ID) {
                 continue;
             }
-            if (p->actorFlags & 0x800) {
+            if (p->actorFlags & ACTOR_FLAG_DEAD) {
                 continue;
             }
             if ((s32)p->state36C != (s32)state36C || p->room != room) {
@@ -484,8 +488,8 @@ void TObjEnemy::award_enemy_experience(u16 client) {
     s32 val;
     TObjPlayer *p;
 
-    if (client >= FIRST_ENEMY_ID || (p = get_player_by_client_id(client)) == NULL || p->test_actor_flags(0x800) ||
-        p->get_floor() != get_current_floor()) {
+    if (client >= FIRST_ENEMY_ID || (p = get_player_by_client_id(client)) == NULL ||
+        p->test_actor_flags(ACTOR_FLAG_DEAD) || p->get_floor() != get_current_floor()) {
         return;
     }
     val = this->stat_block->exp;
@@ -585,20 +589,20 @@ void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
     s32 flags;
     StatStatusReceipt p;
     this->hp = this->hpmax - record->damage;
-    if (game_difficulty_selection == 3) {
-        flags = record->flags & ~0x3F;
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+        flags = record->flags & ~ACTOR_STATUS_AILMENT_MASK;
     } else {
         flags = record->flags;
-        if ((flags & 2) && !test_actor_flags(2)) {
+        if ((flags & ACTOR_STATUS_PARALYSIS) && !test_actor_flags(ACTOR_STATUS_PARALYSIS)) {
             this->apply_paralysis();
         }
-        if ((flags & 4) && !test_actor_flags(4)) {
+        if ((flags & ACTOR_STATUS_SHOCK) && !test_actor_flags(ACTOR_STATUS_SHOCK)) {
             this->apply_shock_status();
         }
-        if ((flags & 0x10) && !test_actor_flags(0x10)) {
+        if ((flags & ACTOR_STATUS_CONFUSE) && !test_actor_flags(ACTOR_STATUS_CONFUSE)) {
             this->apply_confusion_status();
         }
-        if ((flags & 0x20) && !test_actor_flags(0x20)) {
+        if ((flags & ACTOR_STATUS_FREEZE) && !test_actor_flags(ACTOR_STATUS_FREEZE)) {
             this->apply_movement_ailment(0);
         }
     }
@@ -608,8 +612,8 @@ void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
     record->attack_status = 0;
     record->attack_status_level = 0;
     switch (p.kind) {
-    case 9:
-    case 11: {
+    case ATTACK_KIND_SHIFTA:
+    case ATTACK_KIND_JELLEN: {
         StatStatusReceipt status = p;
         apply_attack_stat_status(&status);
         break;
@@ -620,8 +624,8 @@ void TObjEnemy::apply_hit_message_flags(EnemyStateRecord *record) {
     record->defense_status = 0;
     record->defense_status_level = 0;
     switch (p.kind) {
-    case 10:
-    case 12: {
+    case ATTACK_KIND_DEBAND:
+    case ATTACK_KIND_ZALURE: {
         StatStatusReceipt status = p;
         apply_defense_stat_status(&status);
         break;
@@ -641,12 +645,12 @@ s32 TObjEnemy::sync_enemy_state(s32 status) {
         case 9:
         case 11:
             pkt.attack_status = status;
-            pkt.attack_status_level = 0.1f * ((f32)this->get_status_effect_timer(2) / 30.0f - 40.0f);
+            pkt.attack_status_level = 0.1f * ((f32)this->get_status_effect_timer(STATUS_SLOT_ATTACK) / 30.0f - 40.0f);
             break;
         case 10:
         case 12:
             pkt.defense_status = status;
-            pkt.defense_status_level = 0.1f * ((f32)this->get_status_effect_timer(3) / 30.0f - 40.0f);
+            pkt.defense_status_level = 0.1f * ((f32)this->get_status_effect_timer(STATUS_SLOT_DEFENSE) / 30.0f - 40.0f);
             break;
         }
         ret = this->exchange_object_state(&pkt, 0);
@@ -670,13 +674,13 @@ void TObjEnemy::send_6x0A_enemy_state(EnemyStateRecord *state_in) {
     msg.header.entity_id = this->entity_id;
     msg.enemy_index = set_index;
     msg.total_damage = state.damage;
-    if (game_difficulty_selection == 3) {
-        msg.game_flags = state.flags & ~0x3F;
-        new_flags = state.flags & 0x3F;
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+        msg.game_flags = state.flags & ~ACTOR_STATUS_AILMENT_MASK;
+        new_flags = state.flags & ACTOR_STATUS_AILMENT_MASK;
         new_flags &= ~low_game_flags;
         if (new_flags != 0) {
             this->send_6x9C_enemy_low_game_flags(new_flags);
-            low_game_flags = state.flags & 0x3F;
+            low_game_flags = state.flags & ACTOR_STATUS_AILMENT_MASK;
         }
     } else {
         msg.game_flags = state.flags;
@@ -692,9 +696,9 @@ void handle_6x0A_update_enemy_state(G_UpdateEnemyState_6x0A *command) {
     idx = command->enemy_index;
     sp.copy_header(&enemy_state_records[idx]);
     sp.damage = command->total_damage;
-    if (game_difficulty_selection == 3) {
-        sp.flags &= 0x3F;
-        sp.flags = (command->game_flags & ~0x3F) | sp.flags;
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
+        sp.flags &= ACTOR_STATUS_AILMENT_MASK;
+        sp.flags = (command->game_flags & ~ACTOR_STATUS_AILMENT_MASK) | sp.flags;
     } else {
         sp.flags = command->game_flags;
     }
@@ -719,7 +723,7 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(G_SetEnemyLowGameFlagsUltimat
     if (command == NULL) {
         return;
     }
-    if (game_difficulty_selection != 3) {
+    if (game_difficulty_selection != DIFFICULTY_ULTIMATE) {
         return;
     }
     command->bswap();
@@ -736,7 +740,7 @@ void handle_6x9C_set_enemy_low_game_flags_ultimate(G_SetEnemyLowGameFlagsUltimat
     if (!e->all_parents_unqueued_for_destruction()) {
         return;
     }
-    if (e->test_actor_flags(0x800)) {
+    if (e->test_actor_flags(ACTOR_FLAG_DEAD)) {
         return;
     }
     flags = command->status_effect_flags;
@@ -818,7 +822,7 @@ void TObjControl::run_task() {
             switch (mode) {
             case 0:
                 input = enemy->controller_input;
-                if (input->pressed_buttons & 4) {
+                if (input->pressed_buttons & BUTTON_A) {
                     enemy->run_attack_action();
                     return;
                 }
@@ -859,7 +863,7 @@ const char *TObjEnemy::get_name() {
 }
 
 void TObjEnemy::render_shadows() {
-    if (!test_actor_flags(0x800)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD)) {
         this->set_shadow_flag();
         model_render_flags |= 0xC10;
         set_chunk_material_override_pair(-1, NJD_FST_UA);
@@ -874,6 +878,6 @@ void initialize_enemy_photon_effect(TObjEnemy *enemy) {
     enemy->register_by_id();
 }
 
-void TObjEnemy::set_param(s32 v) {
-    this->rt_index = v;
+void TObjEnemy::set_param(s32 rt_index) {
+    this->rt_index = rt_index;
 }

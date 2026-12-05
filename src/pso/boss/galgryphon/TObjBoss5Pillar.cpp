@@ -29,7 +29,7 @@ TObjBoss5Pillar *TObjBoss5Pillar::create(Vec *pos) {
 TObjBoss5Pillar::TObjBoss5Pillar(TObject *parent, Vec *pos) : TObject(parent) {
     m_name = TObjBoss5Pillar::class_name;
     VecCopy(&this->position, pos);
-    this->state = 0;
+    this->state = BOSS5_PILLAR_STATE_WAITING;
     this->frame = 0.0f;
     this->frame_step = 1.0f;
     this->timer = 0;
@@ -50,9 +50,9 @@ TObjBoss5Pillar::~TObjBoss5Pillar() {
 void TObjBoss5Pillar::run_task() {
     u32 last;
     switch (this->state) {
-    case 0:
+    case BOSS5_PILLAR_STATE_WAITING:
         break;
-    case 1:
+    case BOSS5_PILLAR_STATE_PLAYING:
         if (this->smoke == NULL) {
             this->smoke = create_smoke(this, this->models[0]);
         }
@@ -60,10 +60,10 @@ void TObjBoss5Pillar::run_task() {
         last = this->motions[0]->nbFrame - 1;
         if ((f32)last <= this->frame) {
             this->frame = (f32)last;
-            this->state = 2;
+            this->state = BOSS5_PILLAR_STATE_SMOKE_SETTLING;
         }
         break;
-    case 2:
+    case BOSS5_PILLAR_STATE_SMOKE_SETTLING:
         if (this->smoke != NULL) {
             park_pillar_smoke_particles(this->smoke);
         }
@@ -72,10 +72,10 @@ void TObjBoss5Pillar::run_task() {
                 this->smoke->queue_destruction();
                 this->smoke = NULL;
             }
-            this->state = 3;
+            this->state = BOSS5_PILLAR_STATE_DONE;
         }
         break;
-    case 3:
+    case BOSS5_PILLAR_STATE_DONE:
         break;
     }
 }
@@ -85,7 +85,7 @@ void TObjBoss5Pillar::render() {
         push_matrix();
         set_texture_list(boss5_common_texture_list);
         post_translate_matrix(&this->position.x);
-        if (this->state != 3) {
+        if (this->state != BOSS5_PILLAR_STATE_DONE) {
             begin_pillar_smoke_node_capture(this->smoke);
             draw_ginja_model_with_motion(this->models[0], this->motions[0], this->frame);
             end_pillar_smoke_node_capture(this->smoke);

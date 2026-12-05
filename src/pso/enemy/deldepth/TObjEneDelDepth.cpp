@@ -60,6 +60,8 @@
 #include "IntLimits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 DelDepthParameters *TObjEneDelDepth::tune_params;
 BmlResource *TObjEneDelDepth::shared_resource;
@@ -237,7 +239,7 @@ void TObjEneDelDepth::init() {
     this->referenceHp = (s16)this->hp;
     register_by_id();
     this->movementParameters = 0;
-    this->set_param(71);
+    this->set_param(RT_INDEX_DELDEPTH);
     this->motionController = (new DelDepthMotion(this));
     this->targetPlayer = NO_ENTITY_ID;
     this->groundFlags = 0;
@@ -411,7 +413,7 @@ void TObjEneDelDepth::run_death_reaction() {
 
 void TObjEneDelDepth::run_hit_reaction() {
     if (this->action != 12) {
-        this->actorFlags &= ~0x200;
+        this->actorFlags &= ~ACTOR_FLAG_HIT;
         this->set_action_state(12);
     }
 }
@@ -872,7 +874,7 @@ void TObjEneDelDepth::enter_attack_cast() {
 void TObjEneDelDepth::update_attack_cast() {
     this->attackTimer--;
     if (this->attackTimer <= 0 && this->attackTimer == 0) {
-        if ((s32)game_difficulty_selection == 3) {
+        if ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE) {
             TTecMegid::create_ex(this, &this->position, this->rotation.y, tune_params->techniqueLevel);
         } else {
             TTecBarta::create_ex(this, &this->position, this->rotation.y, tune_params->techniqueLevel);

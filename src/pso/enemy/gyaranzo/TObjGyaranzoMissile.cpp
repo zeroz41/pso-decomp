@@ -34,12 +34,14 @@
 #include <ginja/ChunkModelDraw.h>
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 CollisionBody gyaranzo_missile_collision_body_b = { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x8001,
                                                     { 0.0f, 0.0f, 0.0f }, 0.0f };
 
 const char *gyaranzo_missile_class_name = "TObjGyaranzoMissile";
-static const DirectAttackPayload gyaranzo_missile_explosion_attack[] = { { 0, 0.0f } };
+static const DirectAttackPayload gyaranzo_missile_explosion_attack[] = { { ATTACK_KIND_PHYSICAL, 0.0f } };
 
 TObjGyaranzoMissile::TObjGyaranzoMissile(TObjEneGyaranzo *owner, GyaranzoMissileLaunch *launch, u16 target)
     : TObjCollidable(tl_04) {
@@ -151,6 +153,6 @@ void TObjGyaranzoMissile::explode() {
         }
     }
     spawn_particle_effect(&position, 251);
-    play_sound_effect(remap_area_sound_id(0x4003A80C, 0x19), &position, 0, 0);
+    play_sound_effect(remap_area_sound_id(0x4003A80C, RT_INDEX_GARANZ), &position, 0, 0);
     queue_destruction();
 }

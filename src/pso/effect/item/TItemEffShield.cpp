@@ -15,6 +15,7 @@
 #include "types.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/item/ItemType.h"
 
 const char *TItemEffShield::class_name = "TItemEffShield";
 // Per shield item index (0x53 on, every 8 indices): whether its particle is a
@@ -123,7 +124,7 @@ void TItemEffShieldAura::run_task() {
         item = player->get_equipped_weapon();
         if (particle != NULL) {
             s32 hidden = 0;
-            if (item != NULL && item->get_item_group() == 26) {
+            if (item != NULL && item->get_item_group() == WEAPON_GROUP_DELSABERS_BUSTER) {
                 hidden = 1;
             }
             if (hidden != 0) {
@@ -159,8 +160,8 @@ void TItemEffShieldPulse::run_task() {
     }
     if (120.0f == (f32)timer) {
         item.init();
-        item.data1.data_u8[0] = 1;
-        item.data1.data_u8[1] = 2;
+        item.data1.data_u8[0] = ITEM_TYPE_ARMOR;
+        item.data1.data_u8[1] = ARMOR_GROUP_SHIELD;
         item.data1.data_u8[2] = item_index;
         if ((s16)TObjPlayer::count_nearby_players_with_shield(client_id, (u8 *)&item) > 0 && particle_id != -1) {
             player = get_player_by_client_id(client_id);

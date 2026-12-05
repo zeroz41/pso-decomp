@@ -3,6 +3,8 @@
 #include "pso/enemy/darkgunner/DarkGunner.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
@@ -272,7 +274,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     apply_set_data(set_data);
     initialize_enemy_photon_effect(this);
     variant = 0;
-    set_param(34);
+    set_param(RT_INDEX_DARK_GUNNER);
     add_target_attributes(8);
     state36C = set_data->state;
     resetTimer = 15;
@@ -400,14 +402,14 @@ void TObjEneDarkGunner::run_task() {
     }
     update_attack_stat_status();
     update_defense_stat_status();
-    if ((behavior_flags & 0x400000) && !test_actor_flags(0x22)) {
+    if ((behavior_flags & 0x400000) && !test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_FREEZE)) {
         s32 phase = material_phase;
         material_phase = phase + 2048;
         bodies->defense = get_int_parameter(2);
     } else {
         bodies->defense = 0.0f;
     }
-    if ((behavior_flags & 0x800000) && !test_actor_flags(0x22)) {
+    if ((behavior_flags & 0x800000) && !test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_FREEZE)) {
         if (glow_emitter == NULL) {
             glow_emitter = create_particle_emitter(&body_center, 219);
         } else {
@@ -417,7 +419,7 @@ void TObjEneDarkGunner::run_task() {
         ((TObject *)glow_emitter)->queue_destruction();
         glow_emitter = NULL;
     }
-    if ((behavior_flags & 0x200000) && !test_actor_flags(0x22)) {
+    if ((behavior_flags & 0x200000) && !test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_FREEZE)) {
         if (trail_emitter == NULL) {
             if (is_death_gunner()) {
                 trail_emitter = create_particle_emitter(&shadow_pos, 217);
@@ -455,7 +457,8 @@ void TObjEneDarkGunner::run_task() {
     }
     update_hover();
     bodies->offset.y = 4.0f + render_y_offset;
-    if ((actor_frame_tick & 3) == 0 && (behavior_flags & 0x400000) && !test_actor_flags(0x22) &&
+    if ((actor_frame_tick & 3) == 0 && (behavior_flags & 0x400000) &&
+        !test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_FREEZE) &&
         classify_actor_view_detail(150.0f, 400.0f, 15.0f) != 0) {
         Vec p = position;
         p.y += render_y_offset;
@@ -499,7 +502,7 @@ void TObjEneDarkGunner::update_wait() {
 }
 
 void TObjEneDarkGunner::start_move() {
-    if (!(actorFlags & 0x800)) {
+    if (!(actorFlags & ACTOR_FLAG_DEAD)) {
         update_if_active(1);
         behavior_flags |= 0x20000;
     }
@@ -894,7 +897,8 @@ void TObjEneDarkGunner::render() {
             render_shadow();
             restore_scene_lighting();
             end_effect_render();
-            cancel = view == 1 && (behavior_flags & 0x200000) && !test_actor_flags(0x22);
+            cancel = view == 1 && (behavior_flags & 0x200000) &&
+                     !test_actor_flags(ACTOR_STATUS_PARALYSIS | ACTOR_STATUS_FREEZE);
             for (i = 0; i < ARRAY_COUNT(children); i++) {
                 if (children[i] != NULL) {
                     if (cancel) {
@@ -904,7 +908,7 @@ void TObjEneDarkGunner::render() {
                     }
                 }
             }
-            if (!test_actor_flags(0x800) && drawn != 0 && test_actor_flags(0x800000)) {
+            if (!test_actor_flags(ACTOR_FLAG_DEAD) && drawn != 0 && test_actor_flags(0x800000)) {
                 Vec offset = dark_gunner_shadow_scale;
                 draw_ground_shadow(&offset, 0);
             }
@@ -915,7 +919,7 @@ void TObjEneDarkGunner::render() {
 void TObjEneDarkGunner::run_demo_task() {}
 
 void TObjEneDarkGunner::render_shadow() {
-    if (!test_actor_flags(0x800)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD)) {
         if (!is_death_gunner()) {
             set_texture_list(dark_gunner_cly_line_texlist);
         } else {
@@ -1040,7 +1044,7 @@ void TObjEneDarkGunner::update_state() {
 }
 
 void TObjEneDarkGunner::start_hide() {
-    if (!(actorFlags & 0x800) && !(behavior_flags & 0x800000)) {
+    if (!(actorFlags & ACTOR_FLAG_DEAD) && !(behavior_flags & 0x800000)) {
         update_if_active(6);
     }
 }
@@ -1185,11 +1189,11 @@ void TObjEneDarkGunner::clear_state7_flag() {}
 
 void TObjEneDarkGunner::become_death_gunner() {
     behavior_flags |= 0x04000000;
-    set_param(35);
+    set_param(RT_INDEX_DEATH_GUNNER);
 }
 
 void TObjEneDarkGunner::become_dark_gunner() {
     behavior_flags &= ~0x04000000;
-    set_param(34);
+    set_param(RT_INDEX_DARK_GUNNER);
 }
 }

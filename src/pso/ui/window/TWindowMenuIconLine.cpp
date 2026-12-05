@@ -48,6 +48,7 @@
 #include "pso/ui/window/LabelValueRow.h"
 #include "pso/ui/window/TWindowLayoutRect.h"
 #include "fused.h"
+#include "pso/system/TextGroup.h"
 
 const char *TWindowMenuIconLine::class_name = "TWindowMenuIconLine";
 
@@ -171,32 +172,32 @@ void TWindowMenuIconLine::run_task() {
     if (!this->is_input_disabled() && !this->is_decided() && this->is_open_and_unblocked()) {
         if (this->state_flags & 0x10) {
             input = &controller_input_state.controllers[controller_index];
-            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
                 this->move_cursor();
             }
-            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
                 this->move_cursor_next();
             }
         } else {
             pad = &controller_input_state.controllers[controller_index];
-            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(pad, BUTTON_UP, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
                 this->move_cursor();
             }
-            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(pad, BUTTON_DOWN, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
                 this->move_cursor_next();
             }
         }
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, 4) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, BUTTON_A) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
             this->handle_open();
         }
-        if (test_pressed_buttons_packed(context, 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             this->set_flag4();
         }
     }
@@ -627,7 +628,7 @@ void TWindowMenuIconLine::add_battle_stat_entry(s32 stat, s32 item, s32 gray_out
             }
             if (value > 0) {
                 row = (ItemListRow *)get_array_entry(entry_count);
-                row->setup_stat_line(get_localized_text_entry(16, stat + 19), value, item);
+                row->setup_stat_line(get_localized_text_entry(TEXT_GROUP_BATTLE_MODE, stat + 19), value, item);
                 if ((gray_out != 0) && (!is_current_area_item_enabled() || is_boss_area())) {
                     row->flags |= 0x80;
                 }

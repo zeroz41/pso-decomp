@@ -21,12 +21,14 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/player/PlayerCommands.h"
 #include "pso/audio/SoundRequests.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/object/base/AttackKind.h"
 
 void TObjEneRe2Flower::state_destroy(s32 reason) {
     switch (reason) {
-    case 0:
+    case ENEMY_STATE_UPDATE:
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         queue_destruction();
         return;
     }
@@ -36,7 +38,7 @@ void TObjEneRe2Flower::state_die(s32 reason) {
     Vec effect_pos;
     f32 x;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 5;
         clear_intangible();
         clear_child_flags();
@@ -48,13 +50,13 @@ void TObjEneRe2Flower::state_die(s32 reason) {
         play_sound_effect(remap_sound_for_variant(0x4003A812), &position, 0, 0);
         play_effect_if_v2(-0x200);
         return;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (state_step == 2) {
             transition_enemy_state(11);
         }
-    case 5:
+    case ENEMY_STATE_LEAVE:
         return;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         switch (state_step) {
         case 0:
             advance_animation();
@@ -96,11 +98,11 @@ void TObjEneRe2Flower::state_die(s32 reason) {
 }
 
 // The curse's hit on a target that is not a player.
-const DirectAttackPayload flower_curse_attack[1] = { { 16, 0 } };
+const DirectAttackPayload flower_curse_attack[1] = { { ATTACK_KIND_PARALYSIS, 0 } };
 
 void TObjEneRe2Flower::state_damaged(s32 reason) {
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 4;
         clear_intangible();
         clear_child_flags();
@@ -109,7 +111,7 @@ void TObjEneRe2Flower::state_damaged(s32 reason) {
         play_sound_effect(remap_sound_for_variant(0x4003AB13), &position, 0, 0);
         play_effect_if_v2(-0x200);
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (test_motion_held()) {
             if (next_mode == 8) {
                 transition_enemy_state(next_mode);
@@ -122,14 +124,14 @@ void TObjEneRe2Flower::state_damaged(s32 reason) {
             }
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         update_ground_contact();
         update_body_colliders();
         noop();
         break;
-    case 5:
-        actorFlags &= ~0x200;
+    case ENEMY_STATE_LEAVE:
+        actorFlags &= ~ACTOR_FLAG_HIT;
         flags &= ~2;
         clear_attack_receipts();
         break;
@@ -139,7 +141,7 @@ void TObjEneRe2Flower::state_damaged(s32 reason) {
 void TObjEneRe2Flower::state_curse(s32 reason) {
     TObjPlayer *t;
     switch (reason) {
-    case 4:
+    case ENEMY_STATE_ENTER:
         requested_action = 1;
         clear_intangible();
         set_invulnerable();
@@ -148,12 +150,12 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
         state_step = 0;
         state_timer = 0;
         break;
-    case 3:
+    case ENEMY_STATE_DECIDE:
         if (state_step >= 30) {
             transition_enemy_state(3);
         }
         break;
-    case 0:
+    case ENEMY_STATE_UPDATE:
         advance_animation();
         if (state_step == 6) {
             t = find_target_in_range();
@@ -179,7 +181,7 @@ void TObjEneRe2Flower::state_curse(s32 reason) {
         update_body_colliders();
         noop();
         break;
-    case 5:
+    case ENEMY_STATE_LEAVE:
         actorFlags &= ~0x04000000;
         flags &= ~2;
         break;

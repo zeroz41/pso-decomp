@@ -14,6 +14,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/system/vector.h"
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include <ginja/TextureState.h>
 #include "pso/object/lobby/TObjPathObj.h"
@@ -1044,9 +1045,9 @@ s32 filter_lobby_pigeon_theme(void *) {
 
     filtered_event_theme = TLobby::get_filtered_event_theme();
     switch (filtered_event_theme) {
-    case 3:
-    case 9:
-        filtered_event_theme = 3;
+    case LOBBY_EVENT_VALENTINE:
+    case LOBBY_EVENT_WHITE_DAY:
+        filtered_event_theme = LOBBY_EVENT_VALENTINE;
         break;
     }
     return filtered_event_theme;

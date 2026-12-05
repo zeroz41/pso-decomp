@@ -22,6 +22,7 @@
 #include "pso/system/ControllerInput.h"
 #include <string.h>
 #include "pso/ui/keyboard/SystemBootInit.h"
+#include "pso/system/ControllerInputState.h"
 
 static const f32 pass_selection_positions[4][2] = {
     { 155.0f, 231.0f }, { 155.0f, 251.0f }, { 87.0f, 231.0f }, { 87.0f, 251.0f }
@@ -108,8 +109,8 @@ void TAdEnterPPPPassGC::update_password_input(void *arg) {
     char *buf;
     s32 cur;
     buf = password_entry_keyboard_control->realloc_buffer();
-    if ((text_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) ||
-        (text_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
+    if ((text_length == 0 && test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) ||
+        (text_length == 0 && test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
         delete[] buf;
         TAdEnterPPPPassGC::set_password("");
         pending_dispatch_state = 2;
@@ -119,8 +120,8 @@ void TAdEnterPPPPassGC::update_password_input(void *arg) {
     prev_input_valid = input_valid;
     if (password_entry_keyboard_control != NULL) {
         if (password_entry_keyboard_control->is_confirmed()) {
-            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) ||
-                test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+            if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+                test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
                 password_entry_keyboard_control->clear_keyboard_flag60_bit1();
                 input_valid = 0;
                 if (select_cursor != NULL) {

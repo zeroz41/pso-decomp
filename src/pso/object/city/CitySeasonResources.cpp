@@ -4,12 +4,16 @@
 #include "pso/render/StripBufferPair.h"
 #include "pso/object/city/CitySeasonResources.h"
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "ArrayCount.h"
 
 int city_season_flags[6];
-const s32 lobby_event_theme_id_table[6] = { 4, 3, 1, 5, 2, 6 };
+const s32 lobby_event_theme_id_table[6] = {
+    LOBBY_EVENT_EASTER,    LOBBY_EVENT_VALENTINE, LOBBY_EVENT_CHRISTMAS,
+    LOBBY_EVENT_HALLOWEEN, LOBBY_EVENT_CITY_21,   LOBBY_EVENT_SONIC,
+};
 
 static __declspec(section ".rodata") const char ds_obj_21_nj[] ATTRIBUTE_ALIGN(4) = "ds_obj_21.nj";
 static __declspec(section ".rodata") const char ds_obj_21_dai_1_nj[] ATTRIBUTE_ALIGN(4) = "ds_obj_21_dai_1.nj";

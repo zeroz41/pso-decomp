@@ -36,6 +36,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 enum MonitorScreen {
     MONITOR_SCREEN_TEXT = 0,
@@ -166,7 +167,7 @@ void TBoss3VoloptMonitor::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     update_prev_position();
     register_by_id();
     anim_frame = 8.0f * ((1.0f / 32768.0f) * (f32)rand());
@@ -227,12 +228,12 @@ void TBoss3VoloptMonitor::run_task() {
     }
     dispatch_state();
     update_prev_position();
-    if (!test_actor_flags(0x800)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD)) {
         copy_position();
         submit_cursor_candidate(this, -1);
         minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     }
-    if (!(actorFlags & 0x800)) {
+    if (!(actorFlags & ACTOR_FLAG_DEAD)) {
         if (--anim_timer <= 0) {
             anim_timer = 3;
             if (++anim_frame >= 8) {
@@ -269,16 +270,16 @@ void TBoss3VoloptMonitor::run_task() {
 
 void TBoss3VoloptMonitor::dispatch_state() {
     switch (mode) {
-    case 0:
+    case VOLOPT_MONITOR_MODE_WAIT:
         update_wait();
         return;
-    case 1:
+    case VOLOPT_MONITOR_MODE_IDLE:
         update_idle();
         return;
-    case 4:
+    case VOLOPT_MONITOR_MODE_HIT:
         update_hit();
         return;
-    case 5:
+    case VOLOPT_MONITOR_MODE_DESTROYED:
         update_destroyed();
         return;
     }
@@ -290,7 +291,7 @@ void TBoss3VoloptMonitor::render() {
     s32 frame;
     s32 aligned;
     if (!(actorFlags & 0x02000000) && update_object_view_visibility(400.0f, 40.0f) != 0) {
-        if (actorFlags & 0x800) {
+        if (actorFlags & ACTOR_FLAG_DEAD) {
             set_model(volopt_monitor_models[2][variant]);
             frame = MONITOR_SCREEN_BROKEN;
         } else {
@@ -339,7 +340,7 @@ void TBoss3VoloptMonitor::update_hit() {
     case 1:
         if (--timer <= 0) {
             clear_actor_flags(0x200200);
-            this->update_if_active(0);
+            this->update_if_active(VOLOPT_MONITOR_MODE_WAIT);
             behavior_flags &= ~1;
         }
         break;
@@ -436,6 +437,6 @@ void TBoss3VoloptMonitor::spawn_effects() {
 
 void TBoss3VoloptMonitor::set_hit_flags_and_notify() {
     behavior_flags |= 0x40000;
-    set_actor_flags(0x800);
+    set_actor_flags(ACTOR_FLAG_DEAD);
     run_death_reaction();
 }

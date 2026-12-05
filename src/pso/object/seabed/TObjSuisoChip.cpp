@@ -392,17 +392,17 @@ void TObjSeabedSuiso_CH::update_switch_lock() {
     }
     if (all_set != 0) {
         if ((node = TObjSeabedSuisoBrakable::get_model13_node(1)) != NULL) {
-            node->evalflags &= ~8;
+            node->evalflags &= ~NJD_EVAL_HIDE;
         }
         if ((node = TObjSeabedSuisoBrakable::get_model13_node(2)) != NULL) {
-            node->evalflags &= ~8;
+            node->evalflags &= ~NJD_EVAL_HIDE;
         }
     } else {
         if ((node = TObjSeabedSuisoBrakable::get_model13_node(1)) != NULL) {
-            node->evalflags |= 8;
+            node->evalflags |= NJD_EVAL_HIDE;
         }
         if ((node = TObjSeabedSuisoBrakable::get_model13_node(2)) != NULL) {
-            node->evalflags |= 8;
+            node->evalflags |= NJD_EVAL_HIDE;
         }
     }
     if (last_uv_scroll_tick != actor_frame_tick) {

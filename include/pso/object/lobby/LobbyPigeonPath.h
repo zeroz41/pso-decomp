@@ -3,7 +3,8 @@
 
 #include "types.h"
 
-// The lobby event theme the pigeons show in (events 3 and 9 share one); the argument is unused.
+// The lobby event theme the pigeons show in (LOBBY_EVENT_VALENTINE and LOBBY_EVENT_WHITE_DAY share one); the argument
+// is unused.
 s32 filter_lobby_pigeon_theme(void *);
 
 #endif

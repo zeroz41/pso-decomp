@@ -21,6 +21,9 @@
 #include "pso/system/NinjaTypes.h"
 #include "pso/system/ControllerInput.h"
 #include "pso/quest/QuestStoryFlags.h"
+#include "pso/system/Difficulty.h"
+#include "pso/system/TextGroup.h"
+#include "pso/system/ControllerInputState.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -42,7 +45,7 @@ TLevelSelect::TLevelSelect() : TObject(tl_01) {
     u32 i;
     m_name = level_select_class_name;
     set_fallback_main_phase(MAIN_PHASE_TITLE);
-    game_difficulty_selection = 0;
+    game_difficulty_selection = DIFFICULTY_NORMAL;
     m_unlocked_count = count_unlocked_difficulties();
     if (m_unlocked_count == 0) {
         request_main_phase(MAIN_PHASE_OFFLINE_GAME);
@@ -74,8 +77,10 @@ TLevelSelect::TLevelSelect() : TObject(tl_01) {
             m_cursor = new TAdSelectCurGC(this, entries, &pos);
             m_cursor->append_entry(&entries[0]);
             m_guide = new TAdGuideTxtGC(this);
-            m_guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(13, 0)));
-            m_guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(13, 1)));
+            m_guide->set_line(
+                0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT, 0)));
+            m_guide->set_line(
+                1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT, 1)));
             switch (m_unlocked_count) {
             case 1:
                 m_cursor->append_entry(&entries[1]);
@@ -100,8 +105,8 @@ TLevelSelect::~TLevelSelect() {}
 void TLevelSelect::run_task() {
     TAdMultiChgGameModeGC::set_default_camera();
     if (game_difficulty_selection != m_cursor->selection_index()) {
-        m_guide->set_line(
-            1, reinterpret_cast<const char *>(get_localized_text_entry(13, m_cursor->selection_index() + 1)));
+        m_guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_DIFFICULTY_SELECT,
+                                                                                     m_cursor->selection_index() + 1)));
     }
     game_difficulty_selection = m_cursor->selection_index();
     switch (m_cursor->confirmation_result()) {
@@ -110,8 +115,8 @@ void TLevelSelect::run_task() {
         break;
     case 0:
     default:
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             queue_destruction();
             TAdMultiChgGameModeGC::open_story_select_scene();
         }

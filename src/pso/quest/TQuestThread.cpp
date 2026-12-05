@@ -1,5 +1,7 @@
 #include "pso/system/memory.h"
 #include "pso/system/ResourceFile.h"
+#include "pso/system/Difficulty.h"
+#include "pso/system/ControllerInputState.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/ui/window/WindowMenuFactory.h"
 #include "pso/ui/window/WindowLayout.h"
@@ -166,7 +168,7 @@ extern const char area_dialogue_file_space_s_u[] = "map_space_s_u.bin";
 extern const char area_dialogue_file_jungle_s_u[] = "map_jungle_s_u.bin";
 extern const char area_dialogue_file_seabed_s_u[] = "map_seabed_s_u.bin";
 
-const char *area_dialogue_script_files[5][12] = {
+const char *area_dialogue_script_files[LANGUAGE_COUNT][12] = {
     {
         area_dialogue_file_city_off_j,
         area_dialogue_file_city_on_j,
@@ -239,7 +241,7 @@ const char *area_dialogue_script_files[5][12] = {
     },
 };
 
-const char *area_dialogue_ultimate_script_files[5][12] = {
+const char *area_dialogue_ultimate_script_files[LANGUAGE_COUNT][12] = {
     {
         area_dialogue_file_city_off_j,
         area_dialogue_file_city_on_j,
@@ -531,7 +533,7 @@ void load_area_dialogue_script() {
     default:
         return;
     }
-    if (enable_v2_features == 1 && game_difficulty_selection == 3) {
+    if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         new TQuestManager(tl_04, area_dialogue_ultimate_script_files[current_language][bank], 1);
     } else {
         new TQuestManager(tl_04, area_dialogue_script_files[current_language][bank], 1);
@@ -593,7 +595,7 @@ void handle_6x77_sync_quest_register(G_SyncQuestRegister_6x77 *cmd) {
     if (root != NULL) {
         index = cmd->register_number;
         registers = root->ctx.registers;
-        if (index <= 0xFFU) {
+        if (index <= QUEST_REGISTER_COUNT - 1U) {
             registers[index].i = cmd->value;
         }
     }
@@ -688,7 +690,7 @@ void TQuestThread::run_task() {
     case QST_WAIT_MESSAGE: {
         TObjPlayer *player = get_player_by_client_id(local_client_id);
         if (player != NULL && !player->is_controls_locked() &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
             u16 id = TWindowCtrl::get_window_id();
             if (!is_actor_speech_balloon_done(id)) {
                 complete_actor_speech_balloons(id);
@@ -701,10 +703,10 @@ void TQuestThread::run_task() {
     case QST_WAIT_MESSAGE_QB:
         if (get_player_by_client_id(local_client_id) != NULL) {
             ControllerInputContext *pad = &controller_input_state.controllers[0];
-            if (test_pressed_buttons_packed(pad, 4)) {
+            if (test_pressed_buttons_packed(pad, BUTTON_A)) {
                 state = QST_RUNNING;
             }
-            if (test_pressed_buttons_packed(pad, 8)) {
+            if (test_pressed_buttons_packed(pad, BUTTON_START)) {
                 close_windows();
                 ((TObject *)this)->queue_destruction();
             }
@@ -865,7 +867,7 @@ void TQuestThreadBoard::run_task() {
     case QST_WAIT_MESSAGE: {
         TObjPlayer *player = get_player_by_client_id(local_client_id);
         if (player != NULL && !player->is_controls_locked() &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
             u16 id = TWindowCtrl::get_window_id();
             if (!is_actor_speech_balloon_done(id)) {
                 complete_actor_speech_balloons(id);
@@ -877,10 +879,10 @@ void TQuestThreadBoard::run_task() {
     }
     case QST_WAIT_MESSAGE_QB:
         if (get_player_by_client_id(local_client_id) != NULL &&
-            test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
             state = QST_RUNNING;
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 8) ||
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START) ||
             !TWindowCtrl::has_player_active_menu(local_client_id)) {
             TWindowCtrl::clear_flag();
             TWindowCtrl::clear_flag_2();
@@ -900,7 +902,7 @@ void TQuestThreadBoard::run_task() {
             TWindowCtrl::clear_flag();
             TWindowCtrl::clear_flag_2();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 8) ||
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_START) ||
             !TWindowCtrl::has_player_active_menu(local_client_id)) {
             if (ctx.message_window != NULL) {
                 ((TWindowBase *)ctx.message_window)->close();

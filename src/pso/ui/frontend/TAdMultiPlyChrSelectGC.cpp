@@ -42,6 +42,7 @@
 #include "pso/ui/frontend/TAdChrSelPlayerGC.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 s32 TAdSinglePlyChrSelectGC::check_slot_flags(s32 slot, u32 mask) {
     u32 flags;
@@ -367,11 +368,13 @@ void TAdMultiPlyChrSelectGC::run_task() {
     this->controllers_ready = 1;
     if (this->mode != 1 && !TAdMultiPlyChrSelectGC::is_controller_connected(0)) {
         this->controllers_ready = 0;
-        this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(31, 11)));
+        this->guide->set_line(
+            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 11)));
         this->guide->set_line(1, "");
     } else if (this->mode != 1 && TAdMultiPlyChrSelectGC::count_ready() < 2) {
         this->controllers_ready = 0;
-        this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(31, 12)));
+        this->guide->set_line(
+            0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 12)));
         this->guide->set_line(1, "");
     } else {
         switch (this->mode) {
@@ -390,34 +393,43 @@ void TAdMultiPlyChrSelectGC::run_task() {
                             this->guide->set_line(1, "");
                         }
                     } else {
-                        this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(31, 13)));
-                        this->guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(31, 14)));
+                        this->guide->set_line(0, reinterpret_cast<const char *>(
+                                                     get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
+                        this->guide->set_line(1, reinterpret_cast<const char *>(
+                                                     get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
                     }
                 } else if (this->show_flag_notice == 0) {
                     this->guide->set_line(0, "");
                     this->guide->set_line(1, "");
                 } else {
-                    this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(31, 13)));
-                    this->guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(31, 14)));
+                    this->guide->set_line(0, reinterpret_cast<const char *>(
+                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
+                    this->guide->set_line(1, reinterpret_cast<const char *>(
+                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
                 }
             } else if (this->state >= 3 &&
                        TAdMultiPlyChrSelectGC::is_controller_connected(TAdMultiPlyChrSelectGC::get_clamped_cursor())) {
                 if (this->show_flag_notice == 0) {
                     this->update_guide_text(TAdMultiPlyChrSelectGC::get_clamped_cursor());
                 } else {
-                    this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(31, 13)));
-                    this->guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(31, 14)));
+                    this->guide->set_line(0, reinterpret_cast<const char *>(
+                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
+                    this->guide->set_line(1, reinterpret_cast<const char *>(
+                                                 get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
                 }
             } else if (this->show_flag_notice == 0) {
                 this->guide->set_line(0, "");
                 this->guide->set_line(1, "");
             } else {
-                this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(31, 13)));
-                this->guide->set_line(1, reinterpret_cast<const char *>(get_localized_text_entry(31, 14)));
+                this->guide->set_line(
+                    0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 13)));
+                this->guide->set_line(
+                    1, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 14)));
             }
             break;
         case 1:
-            this->guide->set_line(0, reinterpret_cast<const char *>(get_localized_text_entry(31, 1)));
+            this->guide->set_line(
+                0, reinterpret_cast<const char *>(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 1)));
             this->guide->set_line(1, "");
             break;
         }
@@ -501,7 +513,7 @@ void TAdMultiPlyChrSelectGC::update_state_serial() {
     player_preview->request_state(1);
     this->last_card_slot = -1;
     this->state_frames = (this->state_frames + 1);
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) &&
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
         (TAdMultiPlyChrSelectGC::get_chr_select_state() == 0)) {
         if ((this->a_slot->get_state() != 14) && (this->state_frames > 10)) {
             play_sound_effect(0x52F16, 0, 0, 0);
@@ -528,7 +540,7 @@ void TAdMultiPlyChrSelectGC::update_state_serial() {
 void TAdMultiPlyChrSelectGC::run_state_1() {
     s32 slot_index;
     player_preview->set_index_and_close_status(0);
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) &&
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
         (TAdMultiPlyChrSelectGC::get_chr_select_state() == 0) && (TAdMultiPlyChrSelectGC::count_selected_slots() < 1)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = 27;
@@ -563,7 +575,7 @@ void TAdMultiPlyChrSelectGC::run_state_1() {
 }
 
 void TAdMultiPlyChrSelectGC::update_button_input() {
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2) &&
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B) &&
         (TAdMultiPlyChrSelectGC::get_chr_select_state() == 0) && (TAdMultiPlyChrSelectGC::count_selected_slots() < 1)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->state = 27;
@@ -577,13 +589,15 @@ void TAdMultiPlyChrSelectGC::update_button_input() {
     if (!TAdMultiPlyChrSelectGC::is_controller_connected(0)) {
         if (this->guide_state != 0) {
             this->guide_state = 0;
-            guide->set_line(0, reinterpret_cast<const char *>((get_localized_text_entry(31, 11))));
+            guide->set_line(
+                0, reinterpret_cast<const char *>((get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 11))));
             guide->set_line(1, "");
         }
     } else if (TAdMultiPlyChrSelectGC::count_ready() < 2) {
         if (this->guide_state != 1) {
             this->guide_state = 1;
-            guide->set_line(0, reinterpret_cast<const char *>((get_localized_text_entry(31, 12))));
+            guide->set_line(
+                0, reinterpret_cast<const char *>((get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 12))));
             guide->set_line(1, "");
         }
     } else {
@@ -599,7 +613,7 @@ void TAdMultiPlyChrSelectGC::run_state_3() {
     SlotGridPosition split;
     s32 card_index;
     s32 slot_index;
-    s32 confirm_pressed;
+    s32 cancel_pressed;
     if (this->create_character_prompt != NULL) {
         this->create_character_prompt->close();
         this->create_character_prompt = NULL;
@@ -621,13 +635,13 @@ void TAdMultiPlyChrSelectGC::run_state_3() {
         this->fade_task = NULL;
     }
     if (TAdMultiPlyChrSelectGC::count_selected_slots() > 0) {
-        confirm_pressed = test_pressed_buttons_packed(
-            &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_last_selected_player()], 2);
+        cancel_pressed = test_pressed_buttons_packed(
+            &controller_physical_port_bank.controllers[TAdMultiPlyChrSelectGC::get_last_selected_player()], BUTTON_B);
     } else {
-        confirm_pressed = test_pressed_buttons_packed(
-            &controller_physical_port_bank.controllers[((s32)TAdMultiPlyChrSelectGC::get_clamped_cursor())], 2);
+        cancel_pressed = test_pressed_buttons_packed(
+            &controller_physical_port_bank.controllers[((s32)TAdMultiPlyChrSelectGC::get_clamped_cursor())], BUTTON_B);
     }
-    if (confirm_pressed != 0) {
+    if (cancel_pressed != 0) {
         play_sound_effect(0x52F16, 0, 0, 0);
         if (TAdMultiPlyChrSelectGC::count_selected_slots() > 0) {
             TAdMultiPlyChrSelectGC::split_slot_index(TAdMultiPlyChrSelectGC::get_last_selected_player(),
@@ -1015,7 +1029,8 @@ void TAdMultiPlyChrSelectGC::run_state_12() {
     }
     this->last_card_slot = -1;
     if (!this->b_slot->is_state_closing()) {
-        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()], 2)) {
+        if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()],
+                                        BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             if (this->a_slot != NULL) {
                 this->a_slot->queue_destruction();
@@ -1055,7 +1070,8 @@ void TAdMultiPlyChrSelectGC::run_state_12() {
 }
 
 void TAdMultiPlyChrSelectGC::run_state_13() {
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()], 2)) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()],
+                                    BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         if (this->a_slot != NULL) {
             this->a_slot->queue_destruction();
@@ -1103,7 +1119,7 @@ void TAdMultiPlyChrSelectGC::update_select() {
         this->fade_task = NULL;
     }
     instance = player_plate->get_instance();
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[instance], 2)) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[instance], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         if (this->a_slot != NULL) {
             this->a_slot->queue_destruction();
@@ -1303,7 +1319,8 @@ void TAdMultiPlyChrSelectGC::update_state() {
 
 void TAdMultiPlyChrSelectGC::run_state_18() {
     if (this->b_slot->get_state() <= 1 ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()], 2)) {
+        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()],
+                                    BUTTON_B)) {
         if (this->a_slot->get_state() == 1) {
             TAdMultiPlyChrSelectGC::reset_slot_selections();
         }
@@ -1372,7 +1389,7 @@ void TAdMultiPlyChrSelectGC::update_state_move() {
         return;
     }
     instance = player_plate->get_instance();
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[instance], 2)) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[instance], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         if (this->a_slot != NULL) {
             this->a_slot->queue_destruction();
@@ -1445,7 +1462,8 @@ void TAdMultiPlyChrSelectGC::run_state_22() {
 
 void TAdMultiPlyChrSelectGC::run_state_23() {
     if (this->b_slot->get_state() > 1) {
-        if (!test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()], 2)) {
+        if (!test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()],
+                                         BUTTON_B)) {
             return;
         }
     }
@@ -1567,7 +1585,7 @@ void TAdMultiPlyChrSelectGC::close_and_reset() {
     guide->set_line(1, "");
     this->last_card_slot = -1;
     if (!this->b_slot->is_state_closing() &&
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) {
+        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->next_state = 27;
         this->state = 26;
@@ -1580,7 +1598,7 @@ void TAdMultiPlyChrSelectGC::close_and_reset() {
 
 void TAdMultiPlyChrSelectGC::run_state_30() {
     player_preview->set_index_and_close_status(2);
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->next_state = 27;
         this->state = 26;
@@ -1615,7 +1633,8 @@ void TAdMultiPlyChrSelectGC::run_state_31() {
         this->full_notice->close();
         this->full_notice = NULL;
     }
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()], 2)) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[player_plate->get_instance()],
+                                    BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->next_state = 27;
         this->state = 26;
@@ -1650,7 +1669,7 @@ void TAdMultiPlyChrSelectGC::run_state_31() {
 }
 
 void TAdMultiPlyChrSelectGC::update_input_state() {
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         if (this->yes_no_dialog != NULL) {
             this->yes_no_dialog->close();
@@ -1697,7 +1716,7 @@ void TAdMultiPlyChrSelectGC::run_state_33() {
         this->yes_no_dialog->close();
         this->yes_no_dialog = NULL;
     }
-    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) {
+    if (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         play_sound_effect(0x52F16, 0, 0, 0);
         this->next_state = 27;
         this->state = 26;
@@ -1751,7 +1770,7 @@ void TAdMultiPlyChrSelectGC::handle_input() {
         return;
     }
     context = &controller_physical_port_bank.controllers[0];
-    if (test_pressed_buttons_packed(context, 4) || test_pressed_buttons_packed(context, 2)) {
+    if (test_pressed_buttons_packed(context, BUTTON_A) || test_pressed_buttons_packed(context, BUTTON_B)) {
         this->state = 31;
     }
 }
@@ -1793,7 +1812,7 @@ void TAdMultiPlyChrSelectGC::run_state_35() {
 
 void TAdMultiPlyChrSelectGC::check_cancel_input() {
     if ((this->b_slot->get_state() < 20) ||
-        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 2)) {
+        test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_B)) {
         TAdPlayerLoadGC::set_state(1);
         this->swap_search = 0;
         this->state = 29;
@@ -1849,7 +1868,8 @@ s32 TAdMultiPlyChrSelectGC::cursor_to_card_index(s32 cursor) {
 
 u8 *TAdMultiPlyChrSelectGC::format_player_number_text(s32 player_number) {
     memset(player_number_text_buffer, 0, sizeof(player_number_text_buffer));
-    sprintf((char *)player_number_text_buffer, get_localized_text_entry(31, 0), player_number + 1);
+    sprintf((char *)player_number_text_buffer, get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 0),
+            player_number + 1);
     return player_number_text_buffer;
 }
 
@@ -1916,10 +1936,10 @@ void TAdMultiPlyChrSelectGC::collect_player_slots() {
 TWindowMenu *TAdMultiPlyChrSelectGC::create_choice_menu() {
     static const NJS_POINT2 choice_menu_position = { 397.0f, 132.0f };
     TWindowMenu *menu = create_window_menu(&choice_menu_position, 4, TAdMultiPlyChrSelectGC::get_clamped_cursor());
-    menu->add_text_entry(get_localized_text_entry(31, 2), 6, 0);
-    menu->add_text_entry(get_localized_text_entry(31, 3), 6, 1);
-    menu->add_text_entry(get_localized_text_entry(31, 4), 6, 2);
-    menu->add_text_entry(get_localized_text_entry(31, 5), 6, 3);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 2), 6, 0);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 3), 6, 1);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 4), 6, 2);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 5), 6, 3);
     menu->update_layout_height(224.0f);
     menu->set_selected_index(0);
     menu->align_menu_entry_positions();
@@ -1928,7 +1948,7 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_choice_menu() {
 
 TWindowMenu *TAdMultiPlyChrSelectGC::create_moving_notice(const NJS_POINT2 *desc) {
     TWindowMenu *menu = create_window_menu_default(desc, 1);
-    menu->add_text_entry(get_localized_text_entry(31, 6), 0x21, 0);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 6), 0x21, 0);
     menu->disable_input();
     menu->set_status_flag_80();
     menu->calc_layout_height(190.0f);
@@ -1937,7 +1957,7 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_moving_notice(const NJS_POINT2 *desc
 
 TWindowMenu *TAdMultiPlyChrSelectGC::create_full_notice(const NJS_POINT2 *desc) {
     TWindowMenu *menu = create_window_menu_default(desc, 1);
-    menu->add_text_entry(get_localized_text_entry(31, 7), 0x21, 0);
+    menu->add_text_entry(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 7), 0x21, 0);
     menu->disable_input();
     menu->set_status_flag_80();
     menu->calc_layout_height(190.0f);
@@ -1947,7 +1967,8 @@ TWindowMenu *TAdMultiPlyChrSelectGC::create_full_notice(const NJS_POINT2 *desc) 
 TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_confirm_window(s32 slot) {
     static const NJS_POINT2 confirm_window_position = { 225.0f, 132.0f };
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, slot, 0, 0);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(31, 8), &confirm_window_position, 196.0f);
+    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 8),
+                                         &confirm_window_position, 196.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -1955,7 +1976,8 @@ TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_confirm_window(s32 slot) {
 TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_yes_no_dialog() {
     static const NJS_POINT2 yes_no_dialog_position = { 225.0f, 132.0f };
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(31, 9), &yes_no_dialog_position, 196.0f);
+    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 9),
+                                         &yes_no_dialog_position, 196.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -1963,7 +1985,8 @@ TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_yes_no_dialog() {
 TWindowMessageYesNo *TAdMultiPlyChrSelectGC::create_delete_prompt() {
     static const NJS_POINT2 delete_prompt_position = { 407.0f, 172.0f };
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, TAdMultiPlyChrSelectGC::get_clamped_cursor(), 0, 0);
-    window->open_yes_no_prompt_with_text(get_localized_text_entry(31, 10), &delete_prompt_position, 209.0f);
+    window->open_yes_no_prompt_with_text(get_localized_text_entry(TEXT_GROUP_MULTI_CHARACTER_SELECT, 10),
+                                         &delete_prompt_position, 209.0f);
     window->set_menu_selected_index(1);
     return window;
 }

@@ -79,12 +79,12 @@ void TItemWeaponWindmill::draw_held_model() {
     if (owner != NULL) {
         blend_node = item_model->child->sibling->sibling;
         if (charge_ready == 0) {
-            blend_node->evalflags |= 0x10;
+            blend_node->evalflags |= NJD_EVAL_BREAK;
         }
         draw_weapon_model();
         update_trail_slot(0);
         if (charge_ready == 0) {
-            blend_node->evalflags &= 0xFFFFFFEF;
+            blend_node->evalflags &= ~NJD_EVAL_BREAK;
         }
     }
 }
@@ -112,7 +112,7 @@ void TItemWeaponWindmill::emit_marker_effects() {
 
 void TItemWeaponWindmill::activate_effect(s32) {
     if (owner != NULL && is_current_area_item_enabled()) {
-        if (get_current_floor() == owner->get_floor() && get_mode() == 2) {
+        if (get_current_floor() == owner->get_floor() && get_mode() == ITEM_MODE_EQUIPPED) {
             set_sound_pitch_request(play_sound_effect(0x4001AA05, &owner->position, 0, 0), 0x300, 0);
             launch_shot(&gun_point, 0, 0, 1);
         }

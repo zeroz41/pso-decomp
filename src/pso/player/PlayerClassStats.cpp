@@ -1,5 +1,6 @@
 #include "pso/player/PlayerClassStats.h"
 #include "AngleUnits.h"
+#include "pso/player/PlayerClassFlags.h"
 
 extern const PlayerProfessionStatFactors player_profession_stat_factors[3] = {
     { 2.0f, 1.0f },
@@ -7,7 +8,7 @@ extern const PlayerProfessionStatFactors player_profession_stat_factors[3] = {
     { 1.4500000476837158f, 1.5f },
 };
 
-extern const player_stats player_class_stat_caps[12] = {
+extern const player_stats player_class_stat_caps[CHAR_CLASS_COUNT] = {
     { { 1387, 732, 756, 613, 579, 1355, 100 }, 100, 0.0f, 0.0f, 0, 0, 0 },
     { { 1227, 1177, 811, 596, 589, 1388, 100 }, 100, 0.0f, 0.0f, 0, 0, 0 },
     { { 1629, 0, 660, 889, 601, 1300, 100 }, 100, 0.0f, 0.0f, 0, 0, 0 },
@@ -35,7 +36,7 @@ extern const stats player_class_base_stats_09 = { 35, 0, 35, 22, 18, 35, 10 };
 extern const stats player_class_base_stats_10 = { 13, 53, 35, 20, 10, 15, 10 };
 extern const stats player_class_base_stats_11 = { 18, 20, 36, 16, 13, 40, 10 };
 
-stats *player_class_base_stat_tables[12] = {
+stats *player_class_base_stat_tables[CHAR_CLASS_COUNT] = {
     (stats *)&player_class_base_stats_00, (stats *)&player_class_base_stats_01, (stats *)&player_class_base_stats_02,
     (stats *)&player_class_base_stats_03, (stats *)&player_class_base_stats_04, (stats *)&player_class_base_stats_05,
     (stats *)&player_class_base_stats_06, (stats *)&player_class_base_stats_07, (stats *)&player_class_base_stats_08,
@@ -46,8 +47,8 @@ LAYOUT_ASSERT(StatsSize, sizeof(stats) == 14);
 LAYOUT_ASSERT(PlayerStatsSize, sizeof(player_stats) == 36);
 LAYOUT_ASSERT(ProfessionFactorsSize, sizeof(PlayerProfessionStatFactors) == 8);
 
-extern const ActorParamBlock class_defense_template_table[12] = { 0 };
-extern const AttackParams class_attack_template_table[12] = {
+extern const ActorParamBlock class_defense_template_table[CHAR_CLASS_COUNT] = { 0 };
+extern const AttackParams class_attack_template_table[CHAR_CLASS_COUNT] = {
     { 5, 10, 650, 0, 30.0f, ANGLE_DEGREES(45), 10.0f }, { 5, 10, 610, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
     { 5, 10, 610, 0, 20.0f, ANGLE_DEGREES(45), 10.0f }, { 1, 5, 760, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
     { 1, 5, 710, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },  { 1, 5, 730, 0, 20.0f, ANGLE_DEGREES(45), 10.0f },
@@ -396,49 +397,49 @@ extern const s32 offline_city_arrival_yaws[EPISODE_COUNT] = {
     ANGLE_DEGREES(180),
     ANGLE_DEGREES(180),
 };
-extern const s32 hurt_protection_ticks_offline[4] = {
+extern const s32 hurt_protection_ticks_offline[DIFFICULTY_COUNT] = {
     60,
     60,
     60,
     60,
 };
-extern const s32 hurt_protection_ticks_offline_flagged[4] = {
+extern const s32 hurt_protection_ticks_offline_flagged[DIFFICULTY_COUNT] = {
     120,
     150,
     180,
     210,
 };
-extern const s32 hurt_protection_ticks_online[4] = {
+extern const s32 hurt_protection_ticks_online[DIFFICULTY_COUNT] = {
     60,
     60,
     30,
     1,
 };
-extern const s32 hurt_protection_ticks_online_flagged[4] = {
+extern const s32 hurt_protection_ticks_online_flagged[DIFFICULTY_COUNT] = {
     120,
     150,
     180,
     210,
 };
-extern const s32 getup_protection_ticks_offline[4] = {
+extern const s32 getup_protection_ticks_offline[DIFFICULTY_COUNT] = {
     60,
     60,
     60,
     60,
 };
-extern const s32 getup_protection_ticks_offline_flagged[4] = {
+extern const s32 getup_protection_ticks_offline_flagged[DIFFICULTY_COUNT] = {
     120,
     150,
     180,
     210,
 };
-extern const s32 getup_protection_ticks_online[4] = {
+extern const s32 getup_protection_ticks_online[DIFFICULTY_COUNT] = {
     60,
     60,
     60,
     30,
 };
-extern const s32 getup_protection_ticks_online_flagged[4] = {
+extern const s32 getup_protection_ticks_online_flagged[DIFFICULTY_COUNT] = {
     120,
     150,
     180,

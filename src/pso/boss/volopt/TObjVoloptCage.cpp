@@ -26,6 +26,8 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 static const char *TObjVoloptCage_name = "TObjVoloptCage";
 
@@ -81,13 +83,13 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
     room = boss->room;
     set_group = boss->set_group;
     register_by_id();
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     position.y = -25.0f;
     recalc_combat_stats(volopt_cage_combat_stats, NULL, NULL, 1.0f, 1.0f);
     actorFlags |= 0x40000 | 0x8000;
-    actorFlags &= ~0xA00;
-    next_action = 7;
-    mode = 7;
+    actorFlags &= ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
+    next_action = VOLOPT_CAGE_MODE_RISE;
+    mode = VOLOPT_CAGE_MODE_RISE;
     volopt_cage_textures = volopt_p02_resources->models[18].texlist;
     status = 0;
 }
@@ -109,7 +111,7 @@ void TObjVoloptCage::run_task() {
         run_demo_task();
         return;
     }
-    if (mode != 7) {
+    if (mode != VOLOPT_CAGE_MODE_RISE) {
         if (is_actor_dead()) {
             run_death_reaction();
         } else if (was_hit()) {
@@ -132,16 +134,16 @@ void TObjVoloptCage::run_task() {
 
 void TObjVoloptCage::update_state() {
     switch (mode) {
-    case 7:
+    case VOLOPT_CAGE_MODE_RISE:
         update_rise();
         return;
-    case 1:
+    case VOLOPT_CAGE_MODE_CAPTURE:
         update_capture();
         return;
-    case 4:
+    case VOLOPT_CAGE_MODE_HIT:
         update_collision_state();
         return;
-    case 5:
+    case VOLOPT_CAGE_MODE_BREAKUP:
         update_breakup();
         return;
     }
@@ -210,7 +212,7 @@ void TObjVoloptCage::update_capture() {
         state = 1;
     case 1:
         if (--countdown <= 0) {
-            set_actor_flags(0x800);
+            set_actor_flags(ACTOR_FLAG_DEAD);
             run_death_reaction();
         }
         break;
@@ -231,7 +233,7 @@ void TObjVoloptCage::update_collision_state() {
         countdown = count - 1;
         this->check_object_collisions();
         if ((timer -= 1) <= 0) {
-            actorFlags &= ~0x200;
+            actorFlags &= ~ACTOR_FLAG_HIT;
             referenceHp = hp;
             behavior_flags &= ~1;
             run_move_action();
@@ -275,7 +277,7 @@ void TObjVoloptCage::update_breakup() {
 }
 
 void TObjVoloptCage::damage_caged_player() {
-    DirectAttackPayload attack = { 0, 0.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_PHYSICAL, 0.0f };
     TObjPlayer *player;
     attack.power = TBoss3VoloptP02::get_int_param(2);
     player = get_player_by_client_id(targetId);
@@ -283,6 +285,6 @@ void TObjVoloptCage::damage_caged_player() {
         player->receive_direct_attack((TObjBase *)m_up, attack, NULL, -1, -1);
     }
     status = 15;
-    set_actor_flags(0x800);
+    set_actor_flags(ACTOR_FLAG_DEAD);
     run_death_reaction();
 }

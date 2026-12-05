@@ -1,4 +1,5 @@
 #include "pso/system/BmlAccessors.h"
+#include "pso/object/base/ActorFlags.h"
 #include "types.h"
 #include "pso/render/NinjaUtil.h"
 #include "pso/boss/volopt/TBoss3VoloptHiraisin.h"
@@ -29,6 +30,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "fused.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // A model node: evaluation flags, then the node's rotation at 0x14.
 
@@ -98,7 +100,7 @@ void TBoss3VoloptHiraisin::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     register_by_id();
     load_params_from_table(16);
     start_appear();
@@ -135,7 +137,7 @@ void TBoss3VoloptHiraisin::destroy() {
 
 void TBoss3VoloptHiraisin::run_task() {
     if (check_demo_mode() != 1) {
-        if (mode != 5) {
+        if (mode != VOLOPT_HIRAISIN_MODE_DROP) {
             if (is_actor_dead()) {
                 run_death_reaction();
             } else if (was_hit()) {
@@ -152,7 +154,7 @@ void TBoss3VoloptHiraisin::run_task() {
         }
         dispatch_state();
         VecCopy(&body_center, &position);
-        if (mode != 5) {
+        if (mode != VOLOPT_HIRAISIN_MODE_DROP) {
             body_center.y -= 30.0f;
         }
         copy_position();
@@ -169,13 +171,13 @@ void TBoss3VoloptHiraisin::dispatch_state() {
     case 1:
         update_hover();
         break;
-    case 4:
+    case VOLOPT_HIRAISIN_MODE_HIT:
         update_hit();
         break;
-    case 5:
+    case VOLOPT_HIRAISIN_MODE_DROP:
         update_drop();
         break;
-    case 7:
+    case VOLOPT_HIRAISIN_MODE_DESCEND:
         update_descend();
         break;
     }
@@ -234,7 +236,7 @@ void TBoss3VoloptHiraisin::update_hit() {
         advance_animation();
         if (this->action_flags != 8) {
             referenceHp = hp;
-            actorFlags &= ~0x200;
+            actorFlags &= ~ACTOR_FLAG_HIT;
             behavior_flags &= ~1;
             run_move_action();
         }
@@ -303,7 +305,7 @@ void TBoss3VoloptHiraisin::start_attack() {
     referenceHp = max_hp;
     hp = max_hp;
     flags = actorFlags;
-    actorFlags = flags & ~0xA00;
+    actorFlags = flags & ~(ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD);
     start_appear();
 }
 

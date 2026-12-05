@@ -21,7 +21,7 @@ s32 init_machine2_area(void) {
     if (is_split_screen()) {
         play_area_music("machin_b.adx");
     } else {
-        init_music_sequencer(2);
+        init_music_sequencer(MUSIC_PROGRAM_MACHINE);
     }
     return 1;
 }

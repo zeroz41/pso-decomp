@@ -263,7 +263,7 @@ CollisionBody *TObjCollidable::check_actor_body_contact(TObjCollidable *target, 
     CollisionBodySet b;
     CollisionBody *hit;
 
-    if (target != this && target != NULL && !(actorFlags & 0x800) && !(target->actorFlags & 0x80000800)) {
+    if (target != this && target != NULL && !(actorFlags & ACTOR_FLAG_DEAD) && !(target->actorFlags & 0x80000800)) {
         if (range * range < horizontal_distance_squared(&position, &target->position)) {
             return NULL;
         }
@@ -322,7 +322,7 @@ void TObjCollidable::mark_enemy_body_contacts() {
 CollisionBody *TObjCollidable::find_actor_body_contact(TObjCollidable *target, f32 limit) {
     CollisionBodySet source, destination;
     CollisionBody *result;
-    if (target != this && target != NULL && !(actorFlags & 0x800) && !(target->actorFlags & 0x80000800)) {
+    if (target != this && target != NULL && !(actorFlags & ACTOR_FLAG_DEAD) && !(target->actorFlags & 0x80000800)) {
         if (limit < horizontal_distance_squared(&position, &target->position)) {
             return NULL;
         }

@@ -74,7 +74,7 @@ void TItemWeaponDrillLauncher::update_weapon() {
     second = (NJS_OBJECT *)this->second_model;
     if (second != NULL) {
         angled = second->child;
-        angled->evalflags = (u32)(angled->evalflags & 0xFFFFFFFD);
+        angled->evalflags = (u32)(angled->evalflags & ~NJD_EVAL_UNIT_ANG);
         angled->ang[1] = (s32)projectile_spin;
     }
     switch (recoil_phase) {
@@ -167,7 +167,7 @@ void TItemShootDrillLauncher::render() {
         object = (NJS_OBJECT *)(this->model);
         if ((object != NULL) && (this->texture_list != NULL)) {
             render_node = object->child->sibling;
-            render_node->evalflags = (u32)(render_node->evalflags & 0xFFFFFFFB);
+            render_node->evalflags = (u32)(render_node->evalflags & ~NJD_EVAL_UNIT_SCL);
             render_node->scl[0] = 10.0f;
             push_matrix();
             set_texlist(this->texture_list);

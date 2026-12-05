@@ -15,7 +15,7 @@ class TPlyInventoryItem;
 struct TObjPlayer;
 struct G_PickUpItem_6x59;
 
-// TItem::item_flags bits.
+// TItem::item_flags and TPlyInventoryItem::m_flags bits.
 enum {
     ITEM_FLAG_EQUIPPABLE = 0x4,
     ITEM_FLAG_EQUIPPED = 0x8,
@@ -112,7 +112,7 @@ struct TItem : public TObjCollidable {
     void notify_owner(s32 sound);
     void apply_switch_attack(s32 effect);
     void set_owner_technique_level(s16 technique, s16 level);
-    s32 has_no_defer_render();
+    s32 has_no_defer_render(); // tests RENDERING_SHADOWS (set_shadow_flag sets it during the shadow pass)
     s32 is_model_shown();
     s32 get_name_style();
     void set_item_index(u8 index);

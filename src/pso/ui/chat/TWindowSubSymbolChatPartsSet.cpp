@@ -18,6 +18,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/system/vector.h"
 #include "ArrayCount.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TWindowSubSymbolChatPartsSet::class_name = "TWindowSubSymbolChatPartsSet";
 static const NJS_POINT2 parts_set_window_size = { 178.0f, 188.0f };
@@ -53,12 +54,12 @@ void TWindowSubSymbolChatPartsSet::run_task() {
     }
     if (!this->is_active()) {
         handle_cursor_input();
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
             handle_decide();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -101,22 +102,23 @@ void TWindowSubSymbolChatPartsSet::handle_cursor_input() {
     s16 x;
     ControllerInputContext *camera_ctrl;
     camera_ctrl = &controller_input_state.controllers[0];
-    if (test_previous_buttons_packed(camera_ctrl, 0xF0) ||
-        test_previous_buttons_color(&controller_input_state.keyboard, 0xF0)) {
-        if (test_previous_buttons_packed(camera_ctrl, 0x80) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, 0x80)) {
+    if (test_previous_buttons_packed(camera_ctrl, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT) ||
+        test_previous_buttons_color(&controller_input_state.keyboard,
+                                    BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT)) {
+        if (test_previous_buttons_packed(camera_ctrl, BUTTON_RIGHT) ||
+            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_RIGHT)) {
             this->cursor_x = (s16)(this->cursor_x + 1);
         }
-        if (test_previous_buttons_packed(camera_ctrl, 0x40) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, 0x40)) {
+        if (test_previous_buttons_packed(camera_ctrl, BUTTON_LEFT) ||
+            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_LEFT)) {
             this->cursor_x = (s16)(this->cursor_x - 1);
         }
-        if (test_previous_buttons_packed(camera_ctrl, 0x10) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, 0x10)) {
+        if (test_previous_buttons_packed(camera_ctrl, BUTTON_UP) ||
+            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_UP)) {
             this->cursor_y = (s16)(this->cursor_y - 1);
         }
-        if (test_previous_buttons_packed(camera_ctrl, 0x20) ||
-            test_previous_buttons_color(&controller_input_state.keyboard, 0x20)) {
+        if (test_previous_buttons_packed(camera_ctrl, BUTTON_DOWN) ||
+            test_previous_buttons_color(&controller_input_state.keyboard, BUTTON_DOWN)) {
             this->cursor_y = (s16)(this->cursor_y + 1);
         }
         switch (selection_mode) {
@@ -161,7 +163,8 @@ void TWindowSubSymbolChatPartsSet::toggle_selected_part() {
     switch (selection_mode) {
     case 0:
     case 2:
-        if ((u32)second_part_index < 12 && test_pressed_buttons_packed(&controller_input_state.controllers[0], 0x400)) {
+        if ((u32)second_part_index < 12 &&
+            test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_X)) {
             if (*result_out != 0) {
                 *result_out = 0;
             } else {

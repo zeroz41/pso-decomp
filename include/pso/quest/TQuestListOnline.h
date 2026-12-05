@@ -15,6 +15,23 @@ class QuestListEntry;
 template <typename T, int entries, int pad_entries> class TMenuList;
 typedef TMenuList<QuestListEntry, 30, 0> OnlineQuestMenu;
 
+// TQuestListOnline::state, named after update_state's handlers. 10 has a handler
+// (invoke_callback_2c_and_queue_destruction) but nothing sets it, so it has no name.
+enum quest_list_online_state_id {
+    QUEST_LIST_ONLINE_REQUEST_MENU = 0,
+    QUEST_LIST_ONLINE_BUILD_LIST = 1,
+    QUEST_LIST_ONLINE_SHOW_INFO = 2,
+    QUEST_LIST_ONLINE_SELECT = 3,
+    QUEST_LIST_ONLINE_BEGIN_DOWNLOAD = 4,
+    QUEST_LIST_ONLINE_REQUEST_DOWNLOAD = 5,
+    QUEST_LIST_ONLINE_DECOMPRESS = 6,
+    QUEST_LIST_ONLINE_DOWNLOADED = 7,
+    QUEST_LIST_ONLINE_CONFIRM = 8,
+    QUEST_LIST_ONLINE_CANCELLED = 9,
+    QUEST_LIST_ONLINE_DOWNLOAD_FAILED = 11,
+    QUEST_LIST_ONLINE_WAIT = 12,
+};
+
 struct TQuestListOnline : public TShopWindowBase {
     TQuestListOnline(TObject *parent, TShopWindowBase *sequence, TObjPlayer *player);
     virtual ~TQuestListOnline();

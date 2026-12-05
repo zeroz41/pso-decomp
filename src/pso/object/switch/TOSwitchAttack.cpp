@@ -14,6 +14,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/switch/TSwitch.h"
+#include "pso/object/base/AttackKind.h"
 
 TOSwitchAttack::TOSwitchAttack(TObject *parent, ObjectSetData *set_data) : TObjBase(parent) {
     m_name = switch_attack_name;
@@ -76,7 +77,7 @@ void TOSwitchAttack::run_task() {
                 if (((TObjPlayer *)p)->get_floor() == get_current_floor() &&
                     horizontal_distance_squared(&p->position, &position) < range_sq) {
                     DirectAttackPayload b;
-                    b.kind = 0;
+                    b.kind = ATTACK_KIND_PHYSICAL;
                     b.power = damage;
                     p->receive_direct_attack(this, b, NULL, -1, -1);
                 }
@@ -93,7 +94,7 @@ void TOSwitchAttack::run_task() {
                         TObjChara *p2 = resolve_hittable_target(i, k);
                         if (p2 != NULL) {
                             DirectAttackPayload b;
-                            b.kind = 0;
+                            b.kind = ATTACK_KIND_PHYSICAL;
                             b.power = damage;
                             p2->receive_direct_attack(this, b, NULL, -1, -1);
                         }
@@ -105,11 +106,11 @@ void TOSwitchAttack::run_task() {
         case 0:
             spawn_particle_effect_with_flags(&position, 69, 0x40);
             spawn_particle_effect_with_flags(&position, 393, 0x40);
-            TCameraCtrl::set_shake_preset(2);
+            TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
             play_sound_effect(0x4001C112, &position, 0, 0);
             break;
         case 1:
-            TCameraCtrl::set_shake_preset(2);
+            TCameraCtrl::set_shake_preset(CAMERA_SHAKE_QUAKE);
             break;
         case 2:
             if (effect_timer == 0) {

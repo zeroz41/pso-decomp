@@ -24,6 +24,8 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/PlayerCharacterRecord.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/system/TextGroup.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -129,7 +131,10 @@ void TSaveChCr::open_message_window(const char *text) {
 }
 
 void TSaveChCr::set_message_by_index(s32 message) {
-    SaveChCrMessageText texts[4] = { { 0x20, 0 }, { 0xB, 0x62 }, { 0xB, 0xC }, { 0xB, 0xB } };
+    SaveChCrMessageText texts[4] = { { TEXT_GROUP_MULTI_SAVE, 0 },
+                                     { TEXT_GROUP_GAME_MESSAGES, 0x62 },
+                                     { TEXT_GROUP_GAME_MESSAGES, 0xC },
+                                     { TEXT_GROUP_GAME_MESSAGES, 0xB } };
     SaveChCrMessageText *text = &texts[message];
     open_message_window(get_localized_text_entry(text->group, text->entry));
 }
@@ -140,7 +145,7 @@ void TSaveChCr::close_and_advance(s32 message) {
 }
 
 s32 TSaveChCr::is_confirm_pressed() {
-    return creation_buttons_pressed(4) ? 1 : 0;
+    return creation_buttons_pressed(BUTTON_A) ? 1 : 0;
 }
 
 s32 TSaveChCr::poll_memcard_status() {

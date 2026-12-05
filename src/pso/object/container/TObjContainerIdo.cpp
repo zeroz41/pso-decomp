@@ -86,7 +86,7 @@ TObjContainerIdo::TObjContainerIdo(TObject *parent, ObjectSetData *set) : TObjCo
     speed = scale.y;
     fade.activate_and_dispatch();
     init_collision_body_parts(this, container_ido_collision_parts, 1);
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 

@@ -1,10 +1,13 @@
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResourceDescriptor.h"
 #include "IntLimits.h"
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -534,9 +537,9 @@ void TObjEneSlimeOne::initialize_slime_instance_state() {
     this->register_by_id();
     this->movementParameters = NULL;
     if (*variant == 0) {
-        this->set_param(19);
+        this->set_param(RT_INDEX_POFUILLY_SLIME);
     } else {
-        this->set_param(20);
+        this->set_param(RT_INDEX_POUILLY_SLIME);
     }
     this->animation = new SlimeAnimationState(this);
     this->particle = NULL;
@@ -665,7 +668,7 @@ void TObjEneSlimeOne::clear_child_flag() {
 
 f32 TObjEneSlimeOne::receive_direct_attack(TObjBase *attacker, DirectAttackPayload payload, CollisionBody *source, s32,
                                            s32) {
-    if (payload.kind == 2 && parent_slime != 0 && parent_slime->all_parents_unqueued_for_destruction()) {
+    if (payload.kind == ATTACK_KIND_ICE && parent_slime != 0 && parent_slime->all_parents_unqueued_for_destruction()) {
         parent_slime->try_spawn_child(&position);
     }
     TObjChara::receive_direct_attack(attacker, payload, source, -1, -1);
@@ -686,7 +689,7 @@ void TObjEneSlimeOne::run_hit_reaction() {
             (parent_slime != NULL) && parent_slime->all_parents_unqueued_for_destruction()) {
             parent_slime->try_spawn_child(&this->position);
         }
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFDFF);
+        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIT);
         set_state(12);
     }
 }
@@ -1447,7 +1450,7 @@ s32 TObjEneSlimeWaterBomb::check_hits() {
     s32 hit;
     TObjChara *player;
     TObjChara *enemy;
-    DirectAttackPayload attack = { 0, 0.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_PHYSICAL, 0.0f };
     u16 player_id;
     s32 enemy_id;
     hit = 0;
@@ -1564,7 +1567,7 @@ s32 TObjEneSlimeTailAttack::apply_tail_hits() {
     if (t < 17.0f || t > 30.0f) {
         return 0;
     }
-    hit.kind = 0;
+    hit.kind = ATTACK_KIND_PHYSICAL;
     result = 0;
     hit.power = *(s16 *)register_boss(slime_tail_attack_param_ids[this->owner->get_attack_target()]);
     id = find_nearest_visible_player(this, 0, 25.0f);

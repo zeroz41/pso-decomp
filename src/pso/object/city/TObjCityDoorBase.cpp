@@ -376,7 +376,7 @@ s32 TObjCityDoor_Warp::is_rader_map_active() {
     s32 stage;
 
     if (is_split_screen_active() == 1) {
-        if (get_game_play_mode() == 1) {
+        if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
             return 0;
         }
     } else {

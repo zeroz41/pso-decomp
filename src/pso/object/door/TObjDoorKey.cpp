@@ -113,7 +113,7 @@ TObjDoorKey::TObjDoorKey(TObject *parent, ObjectSetData *set_entry) : TOKey(pare
         this->set_params[2] = 9;
     }
     init_collision_body_parts(this, door_key_collision_body_parts, 1);
-    this->actorFlags |= 0x40000000;
+    this->actorFlags |= ACTOR_FLAG_OBJECT;
     this->register_object_by_id();
     Vec pos = this->position;
     pos.y += 10.0f;

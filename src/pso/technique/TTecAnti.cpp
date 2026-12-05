@@ -21,6 +21,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TTecAnti::class_name = "TTecAnti";
 
@@ -123,7 +124,7 @@ void TTecAnti::create(TObjBase *source, Vec *origin, TargetCursorList *targets, 
 void TTecAnti::apply_to_player(TObjPlayer *player) {
     DirectAttackPayload hit;
     TParticleCtrl *o;
-    hit.kind = 7;
+    hit.kind = ATTACK_KIND_ANTI;
     hit.power = params.power;
     if (player->is_script_controlled()) {
         return;

@@ -19,6 +19,7 @@
 #include "pso/item/TItemLockCountCtrl.h"
 #include "pso/item/StatusImmunityLocks.h"
 #include "pso/object/base/ActorCollision.h"
+#include "pso/item/ItemType.h"
 
 const char *item_equip_base_class_name = "TItemEquipBase";
 
@@ -386,7 +387,7 @@ void TItemEquipBase::register_technique_boosts(const TechniqueBoostParam *params
     if (params == NULL) {
         return;
     }
-    first = (get_item_type() != 0) ? 3 : 0;
+    first = (get_item_type() != ITEM_TYPE_WEAPON) ? 3 : 0;
     param = params;
     i = 0;
     do {
@@ -401,7 +402,7 @@ void TItemEquipBase::register_technique_boosts(const TechniqueBoostParam *params
 }
 
 void TItemEquipBase::clear_technique_boosts() {
-    s32 first = (get_item_type() != 0) ? 3 : 0;
+    s32 first = (get_item_type() != ITEM_TYPE_WEAPON) ? 3 : 0;
     TechniqueBoost boost;
     s32 i = 0;
     do {

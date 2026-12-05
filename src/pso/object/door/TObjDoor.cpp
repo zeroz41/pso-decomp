@@ -111,7 +111,7 @@ TObjDoor::TObjDoor(TObject *parent, ObjectSetData *set_data) : TObjCollidable(pa
         this->cameraMode = 1;
     }
     init_collision_body_parts(this, &collision_desc, 1);
-    this->actorFlags |= 0x40000000;
+    this->actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
@@ -158,7 +158,7 @@ void TObjDoor::update_state() {
         set_indexed_flags(0, 1);
         return;
     case 1:
-        if (this->cameraMode == 1 && activate_camera_mode(9) != 0) {
+        if (this->cameraMode == 1 && activate_camera_mode(CAMERA_MODE_FIXED) != 0) {
             VecCopy(&target, &this->position);
             VecCopy(&position, (const Vec *)((f32 *)&this->scale));
             set_active_camera_pose(&position, &target);

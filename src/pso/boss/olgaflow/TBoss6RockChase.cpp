@@ -27,6 +27,7 @@
 #include <ginja/MatrixStack.h>
 #include <ginja/MatrixReflect.h>
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/AttackKind.h"
 
 __declspec(section ".rodata") char TBoss6RockChase::class_name_string[] = "TBoss6RockChase";
 extern const TBoss6RockChaseKind boss6_rock_chase_model_radius_table[2];
@@ -132,7 +133,7 @@ void TBoss6RockChase::damage_players_in_range() {
             if (!(vector_length(&d) > range)) {
                 DirectAttackPayload h;
                 s32 power = TBoss6PlotFalz::rand_vary_count(damage, 0.1f);
-                h.kind = 0;
+                h.kind = ATTACK_KIND_PHYSICAL;
                 h.power = power;
                 player->receive_direct_attack((TObjBase *)owner, h, 0, -1, -1);
             }

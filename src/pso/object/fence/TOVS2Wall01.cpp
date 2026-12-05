@@ -102,7 +102,7 @@ WallHitPacket *WallHitPacket::init() {
     init_collision_subcommand_header(this);
     update_reason = 0;
     remaining_hits = 0;
-    header.subcommand = 0x86;
+    header.subcommand = SUBCMD_6x86_HIT_DESTRUCTIBLE_OBJECT;
     header.size = 4;
     return this;
 }
@@ -272,7 +272,7 @@ TOVS2Wall01::TOVS2Wall01(ObjectSetData *set_data) : TObjChara((TObject *)tl_05) 
     m_name = vs2_wall01_class_name;
     apply_object_set_data(set_data);
     calc_attach_pos();
-    set_actor_flags(0x60000000);
+    set_actor_flags(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     model = get_bml_model(vs2_wall01_bml_resource, 6);
     texlist = get_bml_texlist(vs2_wall01_bml_resource, 6);
     init_collision_body_parts(this, &ovs2wall01_collision_parts[6], 1);

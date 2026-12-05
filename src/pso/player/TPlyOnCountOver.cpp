@@ -108,7 +108,7 @@ void PlayerShrinkPacket::send() {
 
 void PlayerShrinkPacket::initialize() {
     scalar = 1.0f;
-    header.subcommand = 0x87;
+    header.subcommand = SUBCMD_6x87_SHRINK_PLAYER;
     header.size = 2;
 }
 
@@ -129,7 +129,7 @@ void PlayerRestoreSizePacket::send() {
 }
 
 void PlayerRestoreSizePacket::initialize() {
-    header.subcommand = 0x88;
+    header.subcommand = SUBCMD_6x88_RESTORE_SHRUNKEN_PLAYER;
     header.size = 1;
 }
 
@@ -458,7 +458,7 @@ void TPlayerSoul::run_task() {
     TParticleCtrl *particle;
     Vec pos;
     player = get_player();
-    if (player != NULL && player->test_action_mask(0x8000) && is_current_area_item_enabled() &&
+    if (player != NULL && player->test_action_mask(PLAYER_ACTION_MASK_DEATH) && is_current_area_item_enabled() &&
         player->is_on_current_floor()) {
         particle = get_particle();
         if (particle != 0) {
@@ -678,13 +678,13 @@ s32 BattleMusicState::tick_battle_music_timer() {
 
 void BattleMusicState::start_music() {
     flags.set(1);
-    set_target_id(1);
+    set_target_id(MUSIC_MODE_BATTLE);
 }
 
 void BattleMusicState::stop_music() {
     flags.clear(1);
     set_stop_timer(-1);
-    set_target_id(0);
+    set_target_id(MUSIC_MODE_NORMAL);
 }
 
 void RenderMaterialState::reset_fade_color() {
@@ -745,7 +745,7 @@ void PlayerAppearFade::update() {
                     }
                     state = FADING_IN;
                     player->activate_body_collision();
-                    if (!player->test_actor_flags(0x800)) {
+                    if (!player->test_actor_flags(ACTOR_FLAG_DEAD)) {
                         TObjPlayer::spawn_appearance_effect((int)client_id);
                     }
                     player->render_material_state.fade_color.a = 0.0f;

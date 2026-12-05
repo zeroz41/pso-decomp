@@ -16,7 +16,7 @@ extern const NpcCameraDestination fixed_npc_camera_destination_table[20];
 extern s32 fixed_npc_camera_active;
 
 // Started when the player talks to an NPC or a service counter: switches to the
-// fixed camera (mode 9) from the current view, then eases the pose each frame
+// fixed camera (CAMERA_MODE_FIXED) from the current view, then eases the pose each frame
 // toward one row of fixed_npc_camera_destination_table. Destroying it gives the
 // players their cameras back.
 class TCameraConversation : public TObject {

@@ -3,6 +3,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -51,9 +52,9 @@ void *TObjStendGlassLobby::create(ObjectSetData *set_data) {
 
 void TObjStendGlassLobby::update_state() {
     if ((s32)set_params[0] < 1) {
-        event_theme = 0;
+        event_theme = LOBBY_EVENT_NONE;
     } else {
-        event_theme = 1;
+        event_theme = LOBBY_EVENT_CHRISTMAS;
     }
     if (event_theme == TLobby::get_filtered_event_theme()) {
         fade_state = 3;

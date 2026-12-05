@@ -33,17 +33,17 @@ void TItemWeaponSRankScythe::update_attack() {
         speed = owner->get_frame();
         flag = owner->test_motion_blending();
         ok = 1;
-        if (owner->test_action_mask(0x20)) {
+        if (owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK1)) {
             flo = 15.6f;
             lo = 0;
             fhi = 20.4f;
             hi = ANGLE_DEGREES(90);
-        } else if (owner->test_action_mask(0x40)) {
+        } else if (owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK2)) {
             flo = 12.0f;
             lo = ANGLE_DEGREES(90);
             fhi = 24.0f;
             hi = -ANGLE_DEGREES(90);
-        } else if (owner->test_action_mask(0x80)) {
+        } else if (owner->test_action_mask(PLAYER_ACTION_MASK_ATTACK3)) {
             flo = 14.4f;
             lo = -ANGLE_DEGREES(90);
             fhi = 20.0f;

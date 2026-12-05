@@ -203,8 +203,8 @@ void TMessageWindowController::append_quest_title() {
     if (is_split_screen_active() == 1) {
         mode = get_game_play_mode();
         switch (mode) {
-        case 1:
-        case 2:
+        case GAME_PLAY_MODE_CHALLENGE:
+        case GAME_PLAY_MODE_BATTLE:
             text = get_selected_quest_text();
             break;
         }

@@ -12,6 +12,8 @@
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/ui/TLevelSelect.h"
 #include "AngleUnits.h"
+#include "pso/system/Difficulty.h"
+#include "pso/item/ItemType.h"
 
 TObjEndingPlayer *ending_player;
 s8 player_light_index;
@@ -25,7 +27,7 @@ TEndingPicStage::TEndingPicStage(TObject *parent) : TObject(parent) {
     ending_player = TObjEndingPlayer::create((TPlyCharData *)TAdSinglePlyChrSelectGC::get_char_index(0xFFFF));
     ending_player->set_position_from(&position);
     item.init();
-    item.data1.data_u8[0] = 2;
+    item.data1.data_u8[0] = ITEM_TYPE_MAG;
     item.data1.data_u8[1] = 0;
 }
 
@@ -39,7 +41,7 @@ void TEndingPicStage::run_task() {
 void TEndingPicStage::render() {}
 
 void TEndingPicStage::set_picture(s32 picture) {
-    if (game_difficulty_selection != 3 && !is_secret_ending_active()) {
+    if (game_difficulty_selection != DIFFICULTY_ULTIMATE && !is_secret_ending_active()) {
         player_class_type class_type;
 
         player_light_index = (s8)picture;
@@ -54,7 +56,7 @@ void TEndingPicStage::set_camera() {
     Vec position = ending_camera_position;
     Vec direction = ending_camera_direction;
 
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     VecCopy(&camera.position, &position);
     VecCopy(&camera.target, &direction);
     camera.fov = 0x1693;

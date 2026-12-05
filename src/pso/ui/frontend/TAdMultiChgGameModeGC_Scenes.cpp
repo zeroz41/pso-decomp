@@ -270,7 +270,7 @@ void init_game_mode_select_scene(void) {
     {
         Vec eye = game_mode_scene_camera_eye;
         Vec at = game_mode_scene_camera_target;
-        TCameraCtrl::select_active_controller(9);
+        TCameraCtrl::select_active_controller(CAMERA_MODE_FIXED);
         set_active_camera_pose(&eye, &at);
     }
     create_quad_sprites();
@@ -557,7 +557,7 @@ void TAdMultiChgGameModeGC::open_dialing_select_scene() {
 void TAdMultiChgGameModeGC::set_default_camera() {
     Vec a = { 0.0f, 0.0f, 0.0f };
     Vec b = { 0.0f, 0.0f, -100.0f };
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     set_active_camera_pose(&a, &b);
 }
 

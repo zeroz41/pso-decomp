@@ -17,6 +17,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/vector.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/object/base/AttackKind.h"
 
 CollisionBody dark_gunner_shot_collision_body[] = {
     { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0, 0x8003, { 0.0f, 0.0f, 0.0f }, 0.0f }
@@ -95,7 +96,7 @@ s32 TObjEneDarkGunnerShot::check_player_hits(u16 id) {
                 break;
             }
             if (obj_is_hit_receivable(target) && target != owner) {
-                DirectAttackPayload hit = { 0, 0.0f };
+                DirectAttackPayload hit = { ATTACK_KIND_PHYSICAL, 0.0f };
                 hit.power = TObjEneDarkGunner::get_int_parameter(3);
                 target->receive_direct_attack(owner, hit, NULL, -1, -1);
                 target->apply_knockback_from_attacker(owner, 3.0f);

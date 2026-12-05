@@ -27,6 +27,8 @@
 #include "pso/object/warp/TObjCityMainWarp.h"
 #include "pso/ui/window/TWindowCtrl.h"
 #include "pso/ui/window/WindowLayout.h"
+#include "pso/system/ControllerInputState.h"
+#include "pso/system/TextGroup.h"
 
 const char *TWindowSubTradeMain::class_name = "TWindowSubTradeMain";
 
@@ -478,8 +480,9 @@ void TWindowSubTradeMain::run_task() {
         break;
     case 28:
         if (!are_both_trade_offers_confirmed() ||
-            (!(this->flags & 1) && (test_pressed_buttons_packed(&controller_input_state.controllers[player], 2) ||
-                                    test_controller_flag_4c_color(&controller_input_state.keyboard, 2)))) {
+            (!(this->flags & 1) &&
+             (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
+              test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)))) {
             play_sound_effect(0x52F16, 0, 0, 0);
             clear_local_trade_final_confirmation();
             this->state = 29;
@@ -503,8 +506,9 @@ void TWindowSubTradeMain::run_task() {
     case 31:
         if (this->timer > 0) {
             this->timer--;
-        } else if (!(this->flags & 1) && (test_pressed_buttons_packed(&controller_input_state.controllers[player], 2) ||
-                                          test_controller_flag_4c_color(&controller_input_state.keyboard, 2))) {
+        } else if (!(this->flags & 1) &&
+                   (test_pressed_buttons_packed(&controller_input_state.controllers[player], BUTTON_B) ||
+                    test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B))) {
             play_sound_effect(0x52F16, 0, 0, 0);
             TLobby::clear_flag400();
             this->timer = 900;
@@ -556,8 +560,8 @@ TWindowMenu *TWindowSubTradeMain::create_trade_menu() {
 
 TWindowMessageYesNo *TWindowSubTradeMain::open_confirm_yes_no() {
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(32), TWindowSubStatusDisp::get_message_10(230),
-                       get_window_layout_position(95), 282.0f);
+    open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+                       TWindowSubStatusDisp::get_message_10(230), get_window_layout_position(95), 282.0f);
     window->set_menu_selected_index(1);
     return window;
 }
@@ -582,8 +586,8 @@ TWindowMessageYesNo *TWindowSubTradeMain::open_option_dialog(const char *message
 
 TWindowMessageYesNo *TWindowSubTradeMain::open_confirm_prompt() {
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
-    open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(32), TWindowSubStatusDisp::get_message_10(228),
-                       get_window_layout_position(95), 282.0f);
+    open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
+                       TWindowSubStatusDisp::get_message_10(228), get_window_layout_position(95), 282.0f);
     window->set_menu_selected_index(1);
     return window;
 }

@@ -23,6 +23,7 @@
 #include "pso/item/TItemIdCounters.h"
 #include "pso/system/GameModeQueries.h"
 #include "ArrayCount.h"
+#include "pso/item/ItemType.h"
 
 extern "C" {
 
@@ -85,72 +86,72 @@ s32 TObjPlayer::can_use_palette_action(u8 kind, u8 arg) {
         break;
     case 4:
         item.init();
-        item.data1.data_u8[0] = 3;
+        item.data1.data_u8[0] = ITEM_TYPE_TOOL;
         switch (arg) {
         case 0:
-            item.data1.data_u8[1] = 0;
+            item.data1.data_u8[1] = TOOL_GROUP_MATE;
             item.data1.data_u8[2] = 0;
             break;
         case 1:
-            item.data1.data_u8[1] = 0;
+            item.data1.data_u8[1] = TOOL_GROUP_MATE;
             item.data1.data_u8[2] = 1;
             break;
         case 2:
-            item.data1.data_u8[1] = 0;
+            item.data1.data_u8[1] = TOOL_GROUP_MATE;
             item.data1.data_u8[2] = 2;
             break;
         case 3:
             if (is_android()) {
                 return 0;
             }
-            item.data1.data_u8[1] = 1;
+            item.data1.data_u8[1] = TOOL_GROUP_FLUID;
             item.data1.data_u8[2] = 0;
             break;
         case 4:
             if (is_android()) {
                 return 0;
             }
-            item.data1.data_u8[1] = 1;
+            item.data1.data_u8[1] = TOOL_GROUP_FLUID;
             item.data1.data_u8[2] = 1;
             break;
         case 5:
             if (is_android()) {
                 return 0;
             }
-            item.data1.data_u8[1] = 1;
+            item.data1.data_u8[1] = TOOL_GROUP_FLUID;
             item.data1.data_u8[2] = 2;
             break;
         case 6:
             if (is_android()) {
                 return 0;
             }
-            item.data1.data_u8[1] = 6;
+            item.data1.data_u8[1] = TOOL_GROUP_STATUS_CURE;
             item.data1.data_u8[2] = 0;
             break;
         case 7:
             if (is_android()) {
                 return 0;
             }
-            item.data1.data_u8[1] = 6;
+            item.data1.data_u8[1] = TOOL_GROUP_STATUS_CURE;
             item.data1.data_u8[2] = 1;
             break;
         case 8:
-            item.data1.data_u8[1] = 3;
+            item.data1.data_u8[1] = TOOL_GROUP_SOL_ATOMIZER;
             break;
         case 9:
-            item.data1.data_u8[1] = 4;
+            item.data1.data_u8[1] = TOOL_GROUP_MOON_ATOMIZER;
             break;
         case 10:
-            item.data1.data_u8[1] = 5;
+            item.data1.data_u8[1] = TOOL_GROUP_STAR_ATOMIZER;
             break;
         case 11:
-            item.data1.data_u8[1] = 7;
+            item.data1.data_u8[1] = TOOL_GROUP_TELEPIPE;
             break;
         case 12:
             if (is_android()) {
                 return 0;
             }
-            item.data1.data_u8[1] = 8;
+            item.data1.data_u8[1] = TOOL_GROUP_TRAP_VISION;
             break;
         }
         if (arg < 13 || arg > 16) {
@@ -245,7 +246,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
         }
         switch (tec) {
         case TECHNIQUE_REVERSER:
-            if (get_game_play_mode() == 1) {
+            if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
                 return 0;
             }
             break;
@@ -253,7 +254,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
             if (!is_warp_enabled()) {
                 return 0;
             }
-            if (is_technique_ready() || get_game_play_mode() == 1) {
+            if (is_technique_ready() || get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
                 return 0;
             }
             break;
@@ -265,7 +266,7 @@ s32 TObjPlayer::is_palette_entry_displayable(u8 kind, u8 sub) {
         }
         switch (sub) {
         case 9:
-            if (get_game_play_mode() == 1) {
+            if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
                 return 0;
             }
             break;

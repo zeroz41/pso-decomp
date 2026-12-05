@@ -17,6 +17,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *tec_jelin_class_name_ptr = "TTecJelin";
 
@@ -120,7 +121,7 @@ void TTecJelin::create(TObjBase *source, Vec *pos, Vec *target, s32 level) {
 
 void TTecJelin::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 11;
+    hit.kind = ATTACK_KIND_JELLEN;
     hit.power = this->params.power;
     target->receive_direct_attack(this->source, hit, this->contact, TECHNIQUE_JELLEN, -1);
 }

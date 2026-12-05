@@ -7,6 +7,7 @@
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include <ginja/MatrixVector.h>
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include <ginja/TextureState.h>
 #include "pso/player/TObjPlayer.h"
@@ -309,31 +310,31 @@ void TObjLobbyMain::set_mode_index_from_state() {
 void TObjLobbyMain::resolve_theme_index() {
     event_theme = get_theme_lobby_type();
     switch (event_theme) {
-    case 1:
+    case LOBBY_EVENT_CHRISTMAS:
         model_index = 12;
         return;
-    case 5:
+    case LOBBY_EVENT_HALLOWEEN:
         model_index = 15;
         return;
-    case 7:
+    case LOBBY_EVENT_NEW_YEAR:
         model_index = 10;
         return;
-    case 3:
+    case LOBBY_EVENT_VALENTINE:
         model_index = 16;
         return;
-    case 9:
+    case LOBBY_EVENT_WHITE_DAY:
         model_index = 17;
         return;
-    case 8:
+    case LOBBY_EVENT_SAKURA:
         model_index = 11;
         return;
-    case 4:
+    case LOBBY_EVENT_EASTER:
         model_index = 14;
         return;
-    case 10:
+    case LOBBY_EVENT_WEDDING:
         model_index = 1;
         return;
-    case 11:
+    case LOBBY_EVENT_MOMIJI:
         model_index = 13;
         return;
     default:

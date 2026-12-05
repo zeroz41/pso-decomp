@@ -39,6 +39,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"
+#include "pso/item/ItemType.h"
 
 const char *check_room_sequence_name = "TCheckRoomSequence";
 s32 lbl_805D6160;
@@ -305,7 +306,7 @@ void TCheckRoomSequence::remove_bank_item_amount(int idx, int amount, int slot) 
     BankItemRecord *recs = bank_item_records_by_slot[slot];
     s32 n;
     if (idx <= 199) {
-        if (recs[idx].item.data1.data_u8[0] != 3) {
+        if (recs[idx].item.data1.data_u8[0] != ITEM_TYPE_TOOL) {
             TCheckRoomSequence::init_item_entry(&recs[idx]);
             bank_item_count_by_slot[slot]--;
             copy_bank_to_card_window(slot);
@@ -376,7 +377,7 @@ s32 bank_debit_meseta(s32 v, s32 i) {
 s32 add_to_bank_stack(TItemData *item, s32 amount, s32 slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
     s32 i;
-    if (item->data1.data_u8[0] != 3) {
+    if (item->data1.data_u8[0] != ITEM_TYPE_TOOL) {
         return 0;
     }
     if (get_item_def(item) == 0) {
@@ -412,7 +413,7 @@ s32 add_to_bank_stack(TItemData *item, s32 amount, s32 slot) {
 s32 get_bank_deposit_capacity_for_item(TItemData *item, s32 slot) {
     BankItemRecord *recs = bank_item_records_by_slot[slot];
     s32 i;
-    if (item->data1.data_u8[0] != 3) {
+    if (item->data1.data_u8[0] != ITEM_TYPE_TOOL) {
         return 0;
     }
     if (get_item_def(item) == 0) {
@@ -631,8 +632,8 @@ void TCheckRoomSequence::handle_root_choice() {
         case 0:
             if (choice_menu == NULL) {
                 choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-                choice_menu->add_text_entry(get_shop_text(8), 6, 0);
-                choice_menu->add_text_entry(get_shop_text(9), 6, 1);
+                choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_DEPOSIT), 6, 0);
+                choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_TAKE), 6, 1);
                 choice_menu->calc_window_size();
                 choice_menu->align_menu_entry_positions();
                 choice_menu->set_ready_flag();
@@ -670,7 +671,7 @@ void TCheckRoomSequence::handle_root_choice() {
         case 0:
             if (choice_menu == NULL) {
                 choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-                choice_menu->add_text_entry(get_shop_text(0xA), 6, 1);
+                choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_DELETE), 6, 1);
                 choice_menu->calc_window_size();
                 choice_menu->align_menu_entry_positions();
                 choice_menu->set_ready_flag();
@@ -711,8 +712,8 @@ void TCheckRoomSequence::handle_deposit_choice() {
     case 0:
         if (choice_menu == NULL) {
             choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-            choice_menu->add_text_entry(get_shop_text(2), 6, 0);
-            choice_menu->add_text_entry(get_shop_text(3), 6, 1);
+            choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_MESETA), 6, 0);
+            choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_ITEM), 6, 1);
             choice_menu->calc_window_size();
             choice_menu->align_menu_entry_positions();
             choice_menu->set_ready_flag();
@@ -753,8 +754,8 @@ void TCheckRoomSequence::handle_withdraw_choice() {
     case 0:
         if (choice_menu == NULL) {
             choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
-            choice_menu->add_text_entry(get_shop_text(2), 6, 0);
-            choice_menu->add_text_entry(get_shop_text(3), 6, 1);
+            choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_MESETA), 6, 0);
+            choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_ITEM), 6, 1);
             choice_menu->calc_window_size();
             choice_menu->align_menu_entry_positions();
             choice_menu->set_ready_flag();

@@ -144,7 +144,7 @@ int init_sound_output_mode(void) {
 
 int init_sound_mode() {
     SystemSaveData *p;
-    if (OSGetSoundMode() == 0U) {
+    if (OSGetSoundMode() == OS_SOUND_MODE_MONO) {
         sound_mode_value = 1;
         apply_sound_output_mode(0);
     } else {
@@ -169,17 +169,17 @@ void set_sound_output_mode(s32 mode) {
     switch (mode) {
     case 0:
         mode_id = 1;
-        OSSetSoundMode(1);
+        OSSetSoundMode(OS_SOUND_MODE_STEREO);
         break;
     case 2:
-        OSSetSoundMode(1);
+        OSSetSoundMode(OS_SOUND_MODE_STEREO);
         if (global_state != NULL) {
             global_state->surround_sound = 1;
         }
         mode_id = 2;
         break;
     case 1:
-        OSSetSoundMode(0);
+        OSSetSoundMode(OS_SOUND_MODE_MONO);
         mode_id = 0;
         break;
     }

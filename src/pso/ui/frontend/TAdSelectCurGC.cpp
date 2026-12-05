@@ -90,8 +90,8 @@ void TAdSelectCurGC::run_task() {
     if (navigation_locked == 0 && confirmation == 0 && (s32)entry_count != 0) {
         if (wait_directions_released != 0) {
             u8 t = 0;
-            if (test_previous_buttons_remapped(&controller_input_state.controllers[0], 0x10) == 0 &&
-                test_previous_buttons_remapped(&controller_input_state.controllers[0], 0x20) == 0) {
+            if (test_previous_buttons_remapped(&controller_input_state.controllers[0], BUTTON_UP) == 0 &&
+                test_previous_buttons_remapped(&controller_input_state.controllers[0], BUTTON_DOWN) == 0) {
                 t = 1;
             }
             ok = t;
@@ -99,13 +99,13 @@ void TAdSelectCurGC::run_task() {
             ok = 1;
         }
         if (ok != 0) {
-            if (test_buttons_press_or_repeat_color(&controller_input_state.controllers[0], 0x10, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(&controller_input_state.controllers[0], BUTTON_UP, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
                 play_sound_effect(0x54100, 0, 0, 0);
                 selected_index--;
             }
-            if (test_buttons_press_or_repeat_color(&controller_input_state.controllers[0], 0x20, 6, 1) ||
-                test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+            if (test_buttons_press_or_repeat_color(&controller_input_state.controllers[0], BUTTON_DOWN, 6, 1) ||
+                test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
                 play_sound_effect(0x54100, 0, 0, 0);
                 selected_index++;
             }
@@ -117,8 +117,8 @@ void TAdSelectCurGC::run_task() {
             selected_index = entry_count - 1;
         }
         if (confirmation_disabled == 0 &&
-            (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], 4) ||
-             test_controller_flag_4c_color(&controller_input_state.keyboard, 4))) {
+            (test_pressed_buttons_packed(&controller_physical_port_bank.controllers[0], BUTTON_A) ||
+             test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A))) {
             play_sound_effect(0x52D01, 0, 0, 0);
             confirmation = 1;
         }

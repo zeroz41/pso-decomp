@@ -1,5 +1,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
+#include "pso/object/base/AttackKind.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/boss/darkfalz/TObjDFHorming.h"
 #include "pso/boss/darkfalz/TObjDFUsoTower.h"
@@ -336,7 +338,7 @@ void TObjDFTenchuFuru::transform_node_tree(NJS_OBJECT *node) {
     do {
         push_matrix();
         post_translate_matrix(node->pos);
-        rotate_matrix_by_node_angles(node->ang, node->evalflags & 0x20);
+        rotate_matrix_by_node_angles(node->ang, node->evalflags & NJD_EVAL_ZXY_ANG);
         scale_current_matrix(node->scl);
         switch (matrix_node_index) {
         case 59:
@@ -618,7 +620,7 @@ void TObjDFJisin::damage_players_near_point(Vec *point) {
     if (!TBoss4DarkFalz::is_state_ready()) {
         return;
     }
-    hit.kind = 17;
+    hit.kind = ATTACK_KIND_SLOW;
     hit.power = 0.0f;
     for (i = 0; i < TLobby::get_game_mode(); i++) {
         p = TObjPlayer::get_player_data(i);
@@ -645,7 +647,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
     m_name = TObjDFHorming::name;
     this->target_id = target_id;
     lifetime = 150;
-    if (game_difficulty_selection == 3) {
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         lifetime = 300;
     }
     VecCopy(&body_center, VecCopy(&prev_position, VecCopy(&spawn_position, position)));
@@ -672,7 +674,7 @@ TObjDFHorming::TObjDFHorming(TObject *parent, const Vec *position, u16 target_id
             effects[i]->set_flags(0x40);
         }
     }
-    state = 0;
+    state = DF_HORMING_STATE_LEVEL_OUT;
 }
 
 #pragma fp_contract reset
@@ -704,13 +706,13 @@ void TObjDFHorming::run_task() {
     target_distance = xyz_distance(&body_center, &target_position);
     VecCopy(&prev_position, &body_center);
     switch (state) {
-    case 0:
+    case DF_HORMING_STATE_LEVEL_OUT:
         approach_target_height();
         break;
-    case 1:
+    case DF_HORMING_STATE_STEER:
         steer_homing_direction();
         break;
-    case 2:
+    case DF_HORMING_STATE_LOCKED:
         check_attack_trigger();
         break;
     }
@@ -723,7 +725,7 @@ void TObjDFHorming::run_task() {
         s32 id = find_nearest_visible_player(this, NULL, 7.5f);
         if (id != NO_ENTITY_ID && (p = get_player_by_client_id(id)) != NULL) {
             if (is_boss_active()) {
-                s.kind = 0;
+                s.kind = ATTACK_KIND_PHYSICAL;
                 s.power = damage;
                 {
                     DirectAttackPayload t = s;
@@ -765,7 +767,7 @@ void TObjDFHorming::approach_target_height() {
         velocity.y -= 0.05f;
     }
     if (fabs_float(dy) < 50.0f) {
-        state = 1;
+        state = DF_HORMING_STATE_STEER;
     }
 }
 
@@ -790,7 +792,7 @@ void TObjDFHorming::steer_homing_direction() {
     velocity.y = __fmadds(k, velocity.y, inv * d.y);
     velocity.z = __fmadds(k, velocity.z, inv * d.z);
     if (target_distance <= lock_distance && xyz_distance(&velocity, &prev) <= 0.001f) {
-        state = 2;
+        state = DF_HORMING_STATE_LOCKED;
     }
 }
 
@@ -798,8 +800,8 @@ void TObjDFHorming::steer_homing_direction() {
 
 // TObjDFYutai, TBoss4Type3::create_yutai and TObjDFHorming::check_attack_trigger open the TU's text.
 void TObjDFHorming::check_attack_trigger() {
-    if (game_difficulty_selection == 3 && lifetime >= 120 && target_distance > 2.5f * lock_distance) {
-        state = 1;
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE && lifetime >= 120 && target_distance > 2.5f * lock_distance) {
+        state = DF_HORMING_STATE_STEER;
     }
 }
 

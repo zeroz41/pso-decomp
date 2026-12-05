@@ -48,7 +48,7 @@ void TAdFloorLoadCamGC::run_task() {
     f32 dz;
     s16 tilt;
     s32 a;
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     this->ticks++;
     tilt = controller_physical_port_bank.controllers[0].stick_x;
     this->angle += (s32)((*(const f32 *)&floor_load_cam_angle_units_per_degree) *

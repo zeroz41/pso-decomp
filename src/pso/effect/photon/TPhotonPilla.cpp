@@ -35,6 +35,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include "pso/player/PhotonBlastResults.h"
 #include "pso/object/base/TObjBase.h"
+#include "pso/item/PhotonBlast.h"
 
 const char *TPhotonPilla::class_name = "TPhotonPilla";
 StripBufferPair *pilla_photon_blast_model;
@@ -68,7 +69,7 @@ void destroy_pilla_photon_blast_model(void) {
 
 TPhotonPilla::TPhotonPilla(PhotonSummonParams *params) : TPhotonBlastSummon() {
     m_name = class_name;
-    blast_kind = 3;
+    blast_kind = PHOTON_BLAST_PILLA;
     VecCopy(&position, &params->position);
     owner_id = params->owner_id;
     init_collision_body_parts(this, &photon_pilla_collision_body, 1);

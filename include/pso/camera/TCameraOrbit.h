@@ -5,8 +5,8 @@
 
 struct ControllerInputContext;
 
-// Camera mode 7: orbits player 0, starting behind it. While the first
-// controller holds 0x400 its stick turns the camera and 0x20000/0x10000 move it
+// CAMERA_MODE_ORBIT: orbits player 0, starting behind it. While the first
+// controller holds BUTTON_X its stick turns the camera and BUTTON_L/BUTTON_R move it
 // out and in.
 class TCameraOrbit : public TCameraController {
 public:

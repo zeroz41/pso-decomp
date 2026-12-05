@@ -1,4 +1,5 @@
 #include "pso/enemy/EnemyStateRecord.h"
+#include "pso/object/base/ActorFlags.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/system/BmlResource.h"
 #include "pso/boss/olgaflow/TBoss6MagMine.h"
@@ -38,6 +39,8 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 CollisionBody TBoss6MagMine::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x803B, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -57,7 +60,7 @@ void TBoss6MagMine::spawn_mag_mine_at(const Vec *origin, const Vec *destination)
     Boss6MagMineSetData set_data;
     TBoss6PlotFalz *boss;
     boss = TBoss6PlotFalz::get_instance();
-    if (boss == NULL || boss->get_scene_state() != 6) {
+    if (boss == NULL || boss->get_scene_state() != BOSS6_PLOT_STATE_VS_TYPE2) {
         return;
     }
     copy_set_entry(&set_data.placement, boss->get_set_entry());
@@ -101,7 +104,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     bind_enemy_combat_stats(register_boss(45), dispatch_shared_handler_b(45), register_object(45));
     referenceHp = hp;
     register_by_id();
-    set_param(0);
+    set_param(RT_INDEX_UNKNOWN);
     params = (f32 *)dispatch_shared_handler_a(45);
     attack_power = (s32)params[1];
     if ((f32)attack_power <= 0.0f) {
@@ -324,7 +327,7 @@ void TBoss6MagMine::damage_player(TObjPlayer *player) {
         return;
     default:
         power = TBoss6PlotFalz::rand_vary_count(attack_power, 0.1f);
-        attack.kind = 1;
+        attack.kind = ATTACK_KIND_FIRE;
         attack.power = power;
         player->receive_direct_attack(this, attack, 0, -1, -1);
         return;
@@ -360,7 +363,7 @@ void TBoss6MagMine::copy_pos() {
 }
 
 void TBoss6MagMine::run_hit_reaction() {
-    actorFlags = actorFlags & 0xFFFFFDFF;
+    actorFlags = actorFlags & ~ACTOR_FLAG_HIT;
     hit_flash = 1.0f;
 }
 

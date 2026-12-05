@@ -46,6 +46,9 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
 const char *bm_boss7_crawfish_motion_names[7] = { "begin_begin_body.njm",
@@ -119,12 +122,12 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     add_target_attributes(2);
     apply_set_data(set);
     if (is_small_variant()) {
-        set_param(74);
+        set_param(RT_INDEX_PIG_RAY);
         bind_enemy_combat_stats(register_boss(8), dispatch_shared_handler_b(8), register_object(8));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(8);
         model = get_bml_model(TBoss7Crawfish::shared_resource, 0);
     } else {
-        set_param(75);
+        set_param(RT_INDEX_UL_RAY);
         bind_enemy_combat_stats(register_boss(9), dispatch_shared_handler_b(9), register_object(9));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(9);
         model = get_bml_model(TBoss7Crawfish::shared_resource, 1);
@@ -156,7 +159,7 @@ TBoss7Crawfish::~TBoss7Crawfish() {
 }
 
 void TBoss7Crawfish::run_task() {
-    if ((mode != 5) && test_actor_flags(0x800)) {
+    if ((mode != 5) && test_actor_flags(ACTOR_FLAG_DEAD)) {
         change_state(4);
     }
     switch (mode) {
@@ -355,14 +358,14 @@ void TBoss7Crawfish::apply_hit_to_target(ActorBodyHit *hit) {
                 target->receive_physical_attack(this, 1.0f);
             }
         } else if (!target->obj_isState2_324()) {
-            if (game_difficulty_selection == 3) {
+            if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 if (((1.0f / 32768.0f) * (f32)rand()) <= 0.5f) {
-                    attack.kind = 16;
+                    attack.kind = ATTACK_KIND_PARALYSIS;
                 } else {
-                    attack.kind = 16;
+                    attack.kind = ATTACK_KIND_PARALYSIS;
                 }
             } else {
-                attack.kind = 18;
+                attack.kind = ATTACK_KIND_CONFUSE;
             }
             attack.power = 100.0f;
             target->receive_direct_attack(this, attack, &hit->target->bodies[hit->body], -1, -1);

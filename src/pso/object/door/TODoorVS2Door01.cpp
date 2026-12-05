@@ -82,7 +82,7 @@ void TODoorVS2Door01::render() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[door_flags & 1]));
+        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[door_flags & DOOR_FLAG_UNLOCKED]));
         node = model;
         post_translate_matrix(node->pos);
         push_matrix();
@@ -140,7 +140,7 @@ s32 TODoorVS2Door01::is_in_view_depth(f32 min_radius) {
 }
 
 void TODoorVS2Door01::update_closed() {
-    if ((door_flags & 1) && is_any_player_within_radius_xz(4900.0f)) {
+    if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f)) {
         object_state = DOOR_OPENING;
         set_indexed_flags(0, 8);
         play_sound_effect(0x4004AA0B, &position, 0, 0);
@@ -156,7 +156,7 @@ void TODoorVS2Door01::update_opening() {
 }
 
 void TODoorVS2Door01::update_open() {
-    if (!(door_flags & 1) || !is_any_player_within_radius_xz(10000.0f)) {
+    if (!(door_flags & DOOR_FLAG_UNLOCKED) || !is_any_player_within_radius_xz(10000.0f)) {
         object_state = DOOR_CLOSING;
         clear_player_status_flag(0, 8);
         play_sound_effect(0x4004AA0B, &position, 0, 0);

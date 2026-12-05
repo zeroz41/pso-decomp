@@ -17,6 +17,7 @@
 #include "pso/ui/TLevelSelect.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/system/Difficulty.h"
 
 const char *mine_icon04_name = "TOMineIcon04";
 
@@ -44,7 +45,7 @@ TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(pa
         set_params[2] = 0;
     }
     attack.power = (f32)set_params[0] * FUSED_MUL_ADD(2.0f, (f32)game_difficulty_selection, 1.0f);
-    if (game_difficulty_selection == 3) {
+    if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         attack.power *= 2.0f;
     }
     attack.kind = set_params[1];
@@ -52,7 +53,7 @@ TOMineIcon04::TOMineIcon04(TObject *parent, ObjectSetData *set_data) : TOMine(pa
     trigger_radius = __fmadds(0.5f, scale.y, 120.0f);
     update_state();
     target_id = NO_ENTITY_ID;
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, mine_collision_body_parts, 1);
     refresh_collision_body_centers();
     register_object_by_id();

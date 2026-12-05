@@ -43,6 +43,7 @@
 #include "pso/map/FloorWaveEvents.h"
 #include "pso/audio/SoundPlayback.h"
 #include "pso/ui/hud/SplitScreenQuery.h"
+#include "pso/system/ControllerInputState.h"
 
 void update_floor_state_deferred() {
     refresh_render_state();
@@ -70,7 +71,7 @@ s32 init_jungle_area(void) {
     if (is_split_screen()) {
         play_area_music("j_b.adx");
     } else {
-        init_music_sequencer(5);
+        init_music_sequencer(MUSIC_PROGRAM_JUNGLE);
     }
     if (!is_split_screen_active() && (((s32)get_current_floor_area()) == AREA_CENTRAL_CONTROL_AREA)) {
         TObjMistCtrl::create(tl_05, NULL);
@@ -102,7 +103,7 @@ s32 initialize_boss_scene(void) {
     if (is_split_screen()) {
         play_area_music("w_b.adx");
     } else {
-        init_music_sequencer(6);
+        init_music_sequencer(MUSIC_PROGRAM_SEABED);
     }
     if ((get_main_phase() != MAIN_PHASE_OFFLINE_GAME) || !is_quest_active()) {
         area = get_current_floor_area();
@@ -293,7 +294,7 @@ void TObjChallenge4PRetry::update_challenge_4p_retry() {
     play_all_players_effect();
     player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && !player->is_controls_locked() &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], 4)) {
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A)) {
         send_giveup_to_all_players();
         close_giveup_window();
         this->state = 2;

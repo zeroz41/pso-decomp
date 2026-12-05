@@ -11,7 +11,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "ArrayCount.h"
 
-u8 quest_story_flags_by_difficulty[4][128];
+u8 quest_story_flags_by_difficulty[DIFFICULTY_COUNT][128];
 
 const s32 lobby_story_flag_clear_list[6] = { 151, 152, 153, 154, -1, 0 };
 

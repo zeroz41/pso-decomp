@@ -40,6 +40,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 TObjMotionAction balclaw_claw_actions[7] = {
     { MOTION_MODE_LOOP, 0, 15, 1.0f, 0 },    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1 },
@@ -104,7 +105,7 @@ void TObjEneBalClawClaw::init() {
     this->hp = this->hpmax;
     this->tp = this->tpmax;
     this->referenceHp = this->hp;
-    this->set_param(38);
+    this->set_param(RT_INDEX_CLAW);
     VecCopy(&this->body_center, &this->position);
     this->body_center.y += 5.0f;
     register_by_id();
@@ -351,7 +352,7 @@ void TObjEneBalClawClaw::update_damage() {
         update_collisions();
         play_persistent_sound(0x4003B235, this, &position, 0, 0);
         if (action_flags != 8) {
-            actorFlags &= ~0x200;
+            actorFlags &= ~ACTOR_FLAG_HIT;
             behavior_flags &= ~1;
             referenceHp = hp;
             reset_active_state();
@@ -549,7 +550,7 @@ void TObjEneBalClawClaw::render() {
 
 void TObjEneBalClawClaw::update_follow_parent() {
     TObjBase *parent = (TObjBase *)get_enemy_entity(body_id);
-    if (parent == NULL || (parent->actorFlags & 0x800)) {
+    if (parent == NULL || (parent->actorFlags & ACTOR_FLAG_DEAD)) {
         clear_flag();
         return;
     }
@@ -582,7 +583,7 @@ void TObjEneBalClawClaw::detach_at(Vec *pos, s32 rot_y, s16 hp) {
 }
 
 s32 TObjEneBalClawClaw::check_active() {
-    if (actorFlags & 0xA00) {
+    if (actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD)) {
         return 0;
     }
     return (u32)__cntlzw(behavior_flags & 0x10000000) >> 5;

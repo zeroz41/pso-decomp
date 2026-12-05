@@ -8,6 +8,8 @@
 #include <dolphin/mtx/GeoTypes.h>
 #include "pso/map/Episode.h"
 #include "pso/map/FloorArea.h"
+#include "pso/player/PlayerClassFlags.h"
+#include "pso/system/Difficulty.h"
 
 struct PlayerProfessionStatFactors {
     f32 hp;
@@ -30,10 +32,10 @@ struct PlayerCastMotionRecord {
 };
 
 extern const PlayerProfessionStatFactors player_profession_stat_factors[3];
-extern const player_stats player_class_stat_caps[12];
-extern stats *player_class_base_stat_tables[12];
-extern const ActorParamBlock class_defense_template_table[12];
-extern const AttackParams class_attack_template_table[12];
+extern const player_stats player_class_stat_caps[CHAR_CLASS_COUNT];
+extern stats *player_class_base_stat_tables[CHAR_CLASS_COUNT];
+extern const ActorParamBlock class_defense_template_table[CHAR_CLASS_COUNT];
+extern const AttackParams class_attack_template_table[CHAR_CLASS_COUNT];
 extern const f32 attack_marker_table[19][3];
 extern const f32 attack_marker_table_dagger[3][3];
 extern const f32 attack_marker_table_double_saber[4][3];
@@ -73,13 +75,13 @@ extern const Vec guild_return_positions_ep2[4];
 extern const s32 guild_return_yaw_by_episode[EPISODE_COUNT];
 extern const Vec offline_city_arrival_positions[EPISODE_COUNT];
 extern const s32 offline_city_arrival_yaws[EPISODE_COUNT];
-extern const s32 hurt_protection_ticks_offline[4];
-extern const s32 hurt_protection_ticks_offline_flagged[4];
-extern const s32 hurt_protection_ticks_online[4];
-extern const s32 hurt_protection_ticks_online_flagged[4];
-extern const s32 getup_protection_ticks_offline[4];
-extern const s32 getup_protection_ticks_offline_flagged[4];
-extern const s32 getup_protection_ticks_online[4];
-extern const s32 getup_protection_ticks_online_flagged[4];
+extern const s32 hurt_protection_ticks_offline[DIFFICULTY_COUNT];
+extern const s32 hurt_protection_ticks_offline_flagged[DIFFICULTY_COUNT];
+extern const s32 hurt_protection_ticks_online[DIFFICULTY_COUNT];
+extern const s32 hurt_protection_ticks_online_flagged[DIFFICULTY_COUNT];
+extern const s32 getup_protection_ticks_offline[DIFFICULTY_COUNT];
+extern const s32 getup_protection_ticks_offline_flagged[DIFFICULTY_COUNT];
+extern const s32 getup_protection_ticks_online[DIFFICULTY_COUNT];
+extern const s32 getup_protection_ticks_online_flagged[DIFFICULTY_COUNT];
 
 #endif

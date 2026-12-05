@@ -108,8 +108,8 @@ void TODoorMachine02::render() {
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        unlocked = door_flags & 1;
-        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[door_flags & 1]));
+        unlocked = door_flags & DOOR_FLAG_UNLOCKED;
+        set_texture_list(reinterpret_cast<NJS_TEXLIST *>(texture_lists[door_flags & DOOR_FLAG_UNLOCKED]));
         if (object_state == DOOR_CLOSED) {
             node = model->child;
             post_translate_matrix(node->pos);
@@ -145,7 +145,7 @@ void TODoorMachine02::render() {
 }
 
 void TODoorMachine02::update_closed() {
-    if ((door_flags & 1) && is_any_player_within_radius_xz(4900.0f) == 1) {
+    if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f) == 1) {
         object_state = DOOR_OPENING;
         set_indexed_flags(0, 8);
         play_sound_effect(0x4004BC01, &position, 0, 0);
@@ -164,7 +164,7 @@ void TODoorMachine02::update_closed() {
 }
 
 void TODoorMachine02::update_open() {
-    if (!(door_flags & 1) || is_any_player_within_radius_xz(10000.0f) != 1) {
+    if (!(door_flags & DOOR_FLAG_UNLOCKED) || is_any_player_within_radius_xz(10000.0f) != 1) {
         object_state = DOOR_CLOSING;
         clear_player_status_flag(0, 8);
         play_sound_effect(0x4004BC01, &position, 0, 0);

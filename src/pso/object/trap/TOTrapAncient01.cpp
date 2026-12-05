@@ -1,6 +1,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/quest/QuestFloorDesignation.h"
 #include "pso/effect/particle/ParticleFactory.h"
+#include "pso/object/base/AttackKind.h"
 #include "types.h"
 #include "pso/ui/keyboard/SystemBootInit.h"
 #include "pso/object/base/TObjMotion.h"
@@ -281,7 +282,7 @@ void TOTrapAncient01::update_holding() {
                 break;
             }
             p->receive_direct_attack(this, payload, NULL, -1, -1);
-            if (payload.kind < 5) {
+            if (payload.kind < ATTACK_KIND_DARK) {
                 p->apply_knockback_from_attacker(this, 0.0f);
             }
         }

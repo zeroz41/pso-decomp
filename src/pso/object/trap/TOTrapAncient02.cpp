@@ -52,6 +52,8 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/system/Difficulty.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *bm_fs_obj_o_torabasami_motion_names[] = { NULL };
 const char *bm_obj_ruins_pillar_motion_names[] = { NULL };
@@ -155,7 +157,7 @@ TOTrapAncient02::TOTrapAncient02(TObject *parent, ObjectSetData *set_data) : TOT
     player = NO_ENTITY_ID;
     init_collision_body_parts(this, &trap_ancient02_collision_body, 1);
     refresh_collision_body_centers();
-    actorFlags |= 0x60000000;
+    actorFlags |= (ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     this->register_object_by_id();
     h348 = 0.0f;
     h344 = 0.0f;
@@ -388,7 +390,7 @@ void TOTrapAncient02::update_holding() {
         phase = 2;
     case 2:
         if (target != NULL) {
-            target->set_actor_flags(0x200);
+            target->set_actor_flags(ACTOR_FLAG_HIT);
             target->enable_motion_blend();
             target->set_override_speed(1.0f);
             timer--;
@@ -627,7 +629,7 @@ void TOTrapAncient02R::update_springing() {
                     switch (technique) {
                     case 1: {
                         DirectAttackPayload payload;
-                        payload.kind = 3;
+                        payload.kind = ATTACK_KIND_THUNDER;
                         payload.power = scale_by_table_value(FUSED_MUL_ADD(20.0f, (f32)tech_level, 240.0f));
                         target->receive_direct_attack(this, payload, NULL, -1, -1);
                         spawn_particle_effect(&scratch_vec, 185);
@@ -732,7 +734,7 @@ void TOTrapAncient02R::calc_trap_count() {
     tech_level = scale.z + FUSED_MUL_ADD(2.0f, (f32)game_difficulty_selection, 1.0f);
     if (tech_level < 0) {
         tech_level = 0;
-    } else if (game_difficulty_selection == 3) {
+    } else if (game_difficulty_selection == DIFFICULTY_ULTIMATE) {
         if (tech_level > 29) {
             tech_level = 29;
         }

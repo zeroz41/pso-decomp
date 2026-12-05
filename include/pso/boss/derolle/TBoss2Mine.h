@@ -6,6 +6,23 @@
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/system/vector.h"
 
+// The states (TBoss2Mine::mode), named after their handlers in dispatch_action.
+enum TBoss2Mine_state {
+    DE_ROL_LE_MINE_STATE_HIDDEN = 0,
+    DE_ROL_LE_MINE_STATE_LAUNCH = 1,
+    DE_ROL_LE_MINE_STATE_ARMED = 2,
+    DE_ROL_LE_MINE_STATE_EXPLODE = 3,
+    DE_ROL_LE_MINE_STATE_DESTROYED = 4,
+};
+
+// pulse_phase, the warning flash.
+enum TBoss2Mine_pulse_phase {
+    DE_ROL_LE_MINE_PULSE_BRIGHTENING = 0,
+    DE_ROL_LE_MINE_PULSE_FADING = 1,
+    DE_ROL_LE_MINE_PULSE_WAITING = 2,
+    DE_ROL_LE_MINE_PULSE_OFF = 3,
+};
+
 struct TBoss2Mine : public TObjEneDD {
     // variant picks the row of the stat tables: 0 for the floor mines
     // (TBoss2FloorMine), 1 for the launched ones (TBoss2TargetMine); inferred.

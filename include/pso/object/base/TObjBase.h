@@ -5,6 +5,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/system/NinjaTypes.h"
 #include <dolphin/mtx/GeoTypes.h>
+#include "pso/object/base/ActorFlags.h"
 
 struct QuestObjectEntry;
 
@@ -52,10 +53,10 @@ public:
     // Copied from the object's set entry when it is spawned; see
     // link_matching_objects.
     s16 room;
-    s16 set_group; // the object's group, or an enemy's wave number
-    s16 set_index; // index of its set entry, -1 for none
-    s16 alt_room;  // the room set_room keeps for the key and quest states
-    u32 actorFlags;
+    s16 set_group;  // the object's group, or an enemy's wave number
+    s16 set_index;  // index of its set entry, -1 for none
+    s16 alt_room;   // the room set_room keeps for the key and quest states
+    u32 actorFlags; // actor_status_flag ailment bits, then actor_flag_id bits
     NJS_OBJECT *model;
     Vec position;
     Vec prev_position; // where it stood before this frame's move

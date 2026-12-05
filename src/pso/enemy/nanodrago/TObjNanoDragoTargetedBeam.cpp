@@ -24,6 +24,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/npc/TargetPlayerLookup.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
 
 extern const Vec nano_drago_beam_forward = { 0.0f, 0.0f, 0.0f };
 
@@ -121,11 +122,11 @@ void TObjNanoDragoTargetedBeam::run_task() {
             return;
         }
         if (xyz_distance_squared(&beam_pos, &target->body_center) <= nano_drago_beam_speed * nano_drago_beam_speed) {
-            DirectAttackPayload payload = { 0, 0.0f };
+            DirectAttackPayload payload = { ATTACK_KIND_PHYSICAL, 0.0f };
             payload.power = nano_drago_beam_power;
             target->receive_direct_attack(shooter, payload, 0, -1, -1);
             TObjEneNanoDrago *nano_drago = static_cast<TObjEneNanoDrago *>(shooter);
-            if (target->actorFlags & 0x800) {
+            if (target->actorFlags & ACTOR_FLAG_DEAD) {
                 nano_drago->request_growth();
             }
             spawn_particle_effect(&target->body_center, 251);

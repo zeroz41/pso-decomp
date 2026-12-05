@@ -25,6 +25,9 @@
 #include "pso/system/task/TObject.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/object/base/AttackKind.h"
 const char *dd_name = "TObjEneDD";
 const char *TObjEneDD_ST::name = "TObjEneDD_ST";
 #include "pso/map/CsnQuery.h"
@@ -164,9 +167,9 @@ s32 TObjEneDD::update_immobilizing_statuses() {
 
 void TObjEneDD::update_action_state() {
     if (!has_action_state_changed()) {
-        dispatch_action(mode, 3);
+        dispatch_action(mode, ENEMY_STATE_DECIDE);
     }
-    dispatch_action(mode, 0);
+    dispatch_action(mode, ENEMY_STATE_UPDATE);
     save_mode();
 }
 
@@ -175,8 +178,8 @@ s32 TObjEneDD::has_action_state_changed() {
 }
 
 void TObjEneDD::transition_enemy_state(s32 state) {
-    dispatch_action(mode, 5);
-    dispatch_action(state, 4);
+    dispatch_action(mode, ENEMY_STATE_LEAVE);
+    dispatch_action(state, ENEMY_STATE_ENTER);
     mode = state;
 }
 
@@ -271,7 +274,7 @@ void TObjEneDD::noop() {}
 void TObjEneDD::clear_attack_receipts() {
     s32 i;
     referenceHp = hp;
-    actorFlags &= ~0x200;
+    actorFlags &= ~ACTOR_FLAG_HIT;
     hit_flags = 0;
     for (i = 0; i < body_count; i++) {
         bodies[i].flags &= ~0x04000000;
@@ -806,22 +809,22 @@ void TObjEneDD::emit_effect_at_position(const DragonAttackParams *params) {
 }
 
 void TObjEneDD::inflict_confusion(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = { 0x12, 1.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_CONFUSE, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
 void TObjEneDD::inflict_poison(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = { 0xF, 1.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_POISON, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
 void TObjEneDD::inflict_paralysis(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = { 0x10, 1.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_PARALYSIS, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
 void TObjEneDD::inflict_slow(TObjChara *attacker, TObjChara *target) {
-    DirectAttackPayload attack = { 0x11, 1.0f };
+    DirectAttackPayload attack = { ATTACK_KIND_SLOW, 1.0f };
     target->receive_direct_attack(attacker, attack, NULL, -1, -1);
 }
 
@@ -913,8 +916,8 @@ s32 TObjEneDD::get_random_scaled() {
     return (s32)(65535.0f * random_ratio());
 }
 
-void TObjEneDD::initialize_enemy_state(s32 parameter) {
-    set_param(parameter);
+void TObjEneDD::initialize_enemy_state(s32 rt_index) {
+    set_param(rt_index);
 }
 
 void forward_split_screen_view_matrix() {
@@ -1021,7 +1024,7 @@ void TObjEneDD::release_cutscene_players() {
 }
 
 s32 TObjEneDD::check_v2_mode() {
-    if (((s32)enable_v2_features != 0) && ((s32)game_difficulty_selection == 3)) {
+    if (((s32)enable_v2_features != 0) && ((s32)game_difficulty_selection == DIFFICULTY_ULTIMATE)) {
         return 1;
     }
     return 0;

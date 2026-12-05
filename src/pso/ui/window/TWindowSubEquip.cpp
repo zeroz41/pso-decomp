@@ -23,6 +23,7 @@
 #include "pso/ui/window/TWindowSubEquipList.h"
 #include "pso/item/TItem.h"
 #include "pso/player/TObjPlayer.h"
+#include "pso/system/ControllerInputState.h"
 
 const char *TWindowSubEquip::class_name = "TWindowSubEquip";
 
@@ -110,8 +111,8 @@ void TWindowSubEquip::run_task() {
         }
         break;
     case 5:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[controller_index], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             this->state = 3U;
             return;
@@ -181,7 +182,7 @@ void TWindowShortListCtrl::assign_shortcut(s32 slot, s32 item, s32 client_id) {
             player->send_6x26_unequip_item(item);
             return;
         }
-        if (target_item->test_item_flags(8) != 0U) {
+        if (target_item->test_item_flags(ITEM_FLAG_EQUIPPED) != 0U) {
             player->send_6x26_unequip_item(item);
         }
         if (slot_value != NULL) {

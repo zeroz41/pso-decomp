@@ -24,6 +24,7 @@
 #include "pso/system/task/TObject.h"
 #include "pso/player/PlayerSlots.h"
 #include "pso/npc/ChaoNpcSpawn.h"
+#include "pso/player/SectionId.h"
 
 extern const char *bm_ply_photon_chair_model_names[3];
 extern const char *bm_ply_photon_chair_motion_names[3];
@@ -36,7 +37,7 @@ BmlResourceDescriptor photon_chair_resource_descriptor = { "bm_ply_photon_chair.
                                                            bm_ply_photon_chair_motion_names, 2, 2 };
 const char *TPlyPhotonChair::class_name = "TPlyPhotonChair";
 /* radar marker colour (a, r, g, b) per section id */
-const NJS_ARGB section_id_color_table[10] = {
+const NJS_ARGB section_id_color_table[SECTION_ID_COUNT] = {
     { 1.0f, 0.2f, 0.6f, 0.2f }, { 1.0f, 0.0f, 1.0f, 0.3f }, { 1.0f, 0.0f, 1.0f, 1.0f }, { 1.0f, 0.0f, 0.0f, 1.0f },
     { 1.0f, 0.7f, 0.0f, 1.0f }, { 1.0f, 1.0f, 0.7f, 0.7f }, { 1.0f, 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 0.5f, 0.0f },
     { 1.0f, 0.6f, 0.5f, 0.0f }, { 1.0f, 1.0f, 1.0f, 1.0f },

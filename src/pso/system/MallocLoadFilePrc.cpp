@@ -338,7 +338,7 @@ s32 run_disk_error_check() {
         reset_system();
     }
     switch (status) {
-    case -1:
+    case DVD_STATE_FATAL_ERROR:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         if (lobby_font_texture_loaded != 0) {
@@ -347,14 +347,14 @@ s32 run_disk_error_check() {
             show_disk_error_msg(disk_error_msg_table, 0);
         }
         break;
-    case 1:
+    case DVD_STATE_BUSY:
         update_controller_input();
         if (pending_file_read_flush_requested != 0 &&
             (check_reset_button() != 0 || static_cast<s8>(poll_reset_request()) != 0)) {
             system_reset();
         }
         break;
-    case 4:
+    case DVD_STATE_NO_DISK:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         update_controller_input();
@@ -367,7 +367,7 @@ s32 run_disk_error_check() {
             system_reset();
         }
         break;
-    case 5:
+    case DVD_STATE_COVER_OPEN:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         update_controller_input();
@@ -382,7 +382,7 @@ s32 run_disk_error_check() {
             system_reset();
         }
         break;
-    case 6:
+    case DVD_STATE_WRONG_DISK:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         update_controller_input();
@@ -397,7 +397,7 @@ s32 run_disk_error_check() {
             request_pending_file_read_flush();
         }
         break;
-    case 11:
+    case DVD_STATE_RETRY:
         begin_gx_frame();
         set_perspective_projection_from_fov(ANGLE_DEGREES(75), 1.1333334f, 1.0f, 21000.0f);
         if (lobby_font_texture_loaded != 0) {

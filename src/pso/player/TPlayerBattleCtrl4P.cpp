@@ -458,7 +458,7 @@ void TPlayerBattleCtrl4P::close_rematch_menu() {
 void TPlayerBattleCtrl4P::wait_for_rematch_menu_button() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if ((player != NULL) && !player->is_controls_locked() &&
-        test_pressed_buttons_packed(&controller_input_state.controllers[0], 6)) {
+        test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B | BUTTON_A)) {
         set_phase_state(5);
     }
 }
@@ -935,10 +935,11 @@ s32 TPlayerBattleCtrl4P::is_battle_decided() {
             ok = 1;
             if (player_active[i] == 0) {
                 ok = 0;
-            } else if (p->actorFlags & 0x800) {
-                if (lobby_rule_settings.get_respawn_mode() == 1) {
+            } else if (p->actorFlags & ACTOR_FLAG_DEAD) {
+                if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_FORBID) {
                     ok = 0;
-                } else if (lobby_rule_settings.get_respawn_mode() == 2 && p->battle_score.get_timer() == 0) {
+                } else if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
+                           p->battle_score.get_timer() == 0) {
                     ok = 0;
                 }
             }
@@ -1017,7 +1018,7 @@ void TPlayerBattleCtrl4P::update_players() {
     i = 0;
     do {
         player = get_player_by_client_id(i);
-        if ((player != NULL) && (player->actorFlags & 0x800)) {
+        if ((player != NULL) && (player->actorFlags & ACTOR_FLAG_DEAD)) {
             player->resurrect();
         }
         i += 1;
@@ -1128,10 +1129,11 @@ void TPlayerBattleCtrl4P::update_player_alive_flags() {
         if (e != NULL) {
             calc_battle_score(e);
             v = 1;
-            if (e->actorFlags & 0x800) {
-                if (lobby_rule_settings.get_respawn_mode() == 1) {
+            if (e->actorFlags & ACTOR_FLAG_DEAD) {
+                if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_FORBID) {
                     v = 0;
-                } else if (lobby_rule_settings.get_respawn_mode() == 2 && e->battle_score.get_timer() == 0) {
+                } else if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
+                           e->battle_score.get_timer() == 0) {
                     v = 0;
                 }
             }
@@ -1213,7 +1215,8 @@ s32 TPlayerBattleCtrl4P::close_windows_on_button() {
     for (i = 0; i < ARRAY_COUNT(player_windows); i++) {
         if ((p = get_player_by_client_id(i)) != NULL) {
             if (player_windows[i] != NULL) {
-                if (test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()], 2)) {
+                if (test_pressed_buttons_packed(&controller_input_state.controllers[p->get_controller_port()],
+                                                BUTTON_B)) {
                     player_windows[i]->close();
                     player_windows[i] = 0;
                 } else {

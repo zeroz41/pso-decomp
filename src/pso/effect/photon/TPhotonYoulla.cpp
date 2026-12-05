@@ -21,6 +21,7 @@
 #include "pso/system/task/TObject.h"
 #include <ginja/MatrixReflect.h>
 #include "pso/object/base/CollisionActorLookup.h"
+#include "pso/item/PhotonBlast.h"
 
 const char *TPhotonYoulla::class_name = "TPhotonYoulla";
 void *youlla_photon_blast_buffer_pair;
@@ -42,7 +43,7 @@ void destroy_youlla_photon_blast_model(void) {
 TPhotonYoulla::TPhotonYoulla(PhotonSummonParams *params) {
     TObjCollidable *owner_object;
     m_name = class_name;
-    blast_kind = 5;
+    blast_kind = PHOTON_BLAST_MYLLA_YOULLA;
     VecCopy(&position, &params->position);
     owner_id = params->owner_id;
     owner = find_entity_by_id(owner_id);

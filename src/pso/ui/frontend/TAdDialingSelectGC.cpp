@@ -29,7 +29,7 @@
 void TAdDialingSelectGC::run_task() {
     Vec pos = { 0.0f, 0.0f, 0.0f };
     Vec target = { 0.0f, 0.0f, -100.0f };
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     set_active_camera_pose(&pos, &target);
     switch (this->state) {
     case 0:

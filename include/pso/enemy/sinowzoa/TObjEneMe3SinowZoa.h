@@ -27,7 +27,7 @@ struct TObjEneMe3SinowZoa : public TObjEneDD_ST {
     virtual f32 receive_direct_attack(TObjBase *source, DirectAttackPayload payload, CollisionBody *collider, s32, s32);
     virtual s32 acquire_target(f32);
     virtual void dispatch_action(u32 state, s32 reason);
-    // run_task: material fade toward visible while actorFlags 0x24 is set, else toward the stealth state
+    // run_task: material fade toward visible while it is shocked or frozen, else toward the stealth state
     void update_stealth_fade();
     void state_fade_in(s32);
     virtual void run_task();

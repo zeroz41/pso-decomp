@@ -111,7 +111,7 @@ void G_SetBattleModeData_6x7D::send_to_leader() {
 }
 
 void build_6x7D_set_battle_mode_data(G_SetBattleModeData_6x7D *cmd) {
-    cmd->header.subcommand = 0x7D;
+    cmd->header.subcommand = SUBCMD_6x7D_SET_BATTLE_MODE_DATA;
     cmd->header.size = sizeof(G_SetBattleModeData_6x7D) / 4;
 }
 
@@ -442,13 +442,13 @@ void TPlayerBattleCtrl::update_duel_result() {
         state_20 = 5;
         break;
     case 5:
-        if (controller_input_state.controllers[0].pressed_buttons & 2) {
+        if (controller_input_state.controllers[0].pressed_buttons & BUTTON_B) {
             TLobby::handle_battle_result((u16)local_client_id, 1);
             window_54->close();
             window_54 = NULL;
             state_20 = 6;
             p = get_local_player();
-            if (p != NULL && (p->actorFlags & 0x800)) {
+            if (p != NULL && (p->actorFlags & ACTOR_FLAG_DEAD)) {
                 p->resurrect();
             }
         }
@@ -521,7 +521,8 @@ void TPlayerBattleCtrl::update_duel_result() {
             send_battle_mode_params(5, 1, 0);
         } else {
             p = get_player_by_client_id(local_client_id);
-            if (p != NULL && !p->is_controls_locked() && (controller_input_state.controllers[0].pressed_buttons & 6)) {
+            if (p != NULL && !p->is_controls_locked() &&
+                (controller_input_state.controllers[0].pressed_buttons & (BUTTON_B | BUTTON_A))) {
                 state_20 = 6;
             }
         }
@@ -552,7 +553,7 @@ void TPlayerBattleCtrl::update_duel_result() {
     if (state_20 == 6 || state_20 == 8) {
         p = get_local_player();
         if (p != NULL && !p->is_controls_locked() && !TWindowCtrl::has_player_active_menu(local_client_id) &&
-            (controller_input_state.controllers[0].pressed_buttons & 0x400)) {
+            (controller_input_state.controllers[0].pressed_buttons & BUTTON_X)) {
             if (window_4c != NULL) {
                 window_4c->close();
                 window_4c = NULL;
@@ -744,7 +745,7 @@ void TPlayerBattleCtrl::show_lobby_transport_notice() {
         break;
     }
     case 1:
-        if (controller_input_state.sources[0]->pressed & 8) {
+        if (controller_input_state.sources[0]->pressed & BUTTON_START) {
             state_24 = 4;
         }
         break;
@@ -1241,10 +1242,11 @@ void TPlayerBattleCtrl::send_battle_mode_state() {
         m.params[0] = p->get_entity_id();
         m.params[1] = score;
         on = 1;
-        if (p->actorFlags & 0x800) {
-            if (lobby_rule_settings.get_respawn_mode() == 1) {
+        if (p->actorFlags & ACTOR_FLAG_DEAD) {
+            if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_FORBID) {
                 on = 0;
-            } else if (lobby_rule_settings.get_respawn_mode() == 2 && p->battle_score.get_timer() == 0) {
+            } else if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
+                       p->battle_score.get_timer() == 0) {
                 on = 0;
             }
         }
@@ -1310,10 +1312,11 @@ s32 TPlayerBattleCtrl::check_battle_end() {
             ok = 1;
             if (battle_alive_table[i] == 0) {
                 ok = 0;
-            } else if (p->actorFlags & 0x800) {
-                if (lobby_rule_settings.get_respawn_mode() == 1) {
+            } else if (p->actorFlags & ACTOR_FLAG_DEAD) {
+                if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_FORBID) {
                     ok = 0;
-                } else if (lobby_rule_settings.get_respawn_mode() == 2 && p->battle_score.get_timer() == 0) {
+                } else if (lobby_rule_settings.get_respawn_mode() == RESPAWN_MODE_LIMIT_LIVES &&
+                           p->battle_score.get_timer() == 0) {
                     ok = 0;
                 }
             }

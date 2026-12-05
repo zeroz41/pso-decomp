@@ -39,6 +39,8 @@
 #include "pso/ui/window/WindowLayout.h"
 #include "pso/ui/window/DeferredPackets.h"
 #include "ArrayCount.h"
+#include "pso/item/ItemType.h"
+#include "pso/player/PlayerClassFlags.h"
 
 void TWindowCtrl::clear_flag_8() {
     if (instance != NULL) {
@@ -97,7 +99,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
             page -= 4;
         }
     }
-    if ((appearance->classFlags & 0x10) && page == 3) {
+    if ((appearance->classFlags & CLASS_FLAG_ANDROID) && page == 3) {
         page++;
         if (page >= 4) {
             page -= 4;
@@ -141,7 +143,8 @@ void TWindowShortListCtrl::run_task() {
     s32 sel;
     idx = is_player_input_active(client_id);
     player = get_player_by_client_id(client_id);
-    if ((timer > 2 && test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x200)) || player == NULL) {
+    if ((timer > 2 && test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_Y)) ||
+        player == NULL) {
         queue_destruction();
         return;
     }
@@ -156,7 +159,7 @@ void TWindowShortListCtrl::run_task() {
         }
         state = 1;
     case 1:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x400)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_X)) {
             if (help_window == NULL) {
                 help_window = new TWindowHelpItem(get_window_layout_position(2), client_id);
                 help_item_id = -1;
@@ -177,8 +180,8 @@ void TWindowShortListCtrl::run_task() {
         }
         break;
     case 2:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -209,8 +212,8 @@ void TWindowShortListCtrl::run_task() {
         break;
     case 5:
         assign_item_to_palette(list_window->get_cursor_value(), client_id);
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -244,8 +247,8 @@ void TWindowShortListCtrl::run_task() {
         }
         break;
     case 8:
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -280,7 +283,7 @@ void TWindowShortListCtrl::run_task() {
         if (TWindowSubTechnique::update_selection(&shown_tp, &shown_hold_status, client_id) != 0) {
             refresh_technique_rows(tech_window, &short_list_window_pos);
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 0x400)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_X)) {
             if (tech_window->get_selected_index() == -1) {
                 tech_window->update_cursor_pos();
             } else {
@@ -299,8 +302,8 @@ void TWindowShortListCtrl::run_task() {
         break;
     case 11:
         player->update_cursor((s16)tech_window->get_selected_value());
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[idx], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             play_sound_effect(0x52F16, 0, 0, 0);
             queue_destruction();
             return;
@@ -368,7 +371,7 @@ void TWindowShortListCtrl::cycle_list_page() {
                         page -= 4;
                     }
                 }
-                if ((appearance->classFlags & 0x10) && page == 3) {
+                if ((appearance->classFlags & CLASS_FLAG_ANDROID) && page == 3) {
                     page++;
                     if (page >= 4) {
                         page -= 4;
@@ -405,7 +408,7 @@ void TWindowShortListCtrl::assign_item_to_palette(u32 item_id, u32 client_id) {
         TLockOnCursor *cursor = player->lock_on_cursor;
         if (cursor != NULL) {
             TItem *item = find_item_by_id(item_id);
-            if (item != NULL && item->get_item_type() == 3) {
+            if (item != NULL && item->get_item_type() == ITEM_TYPE_TOOL) {
                 s32 slot = get_tool_palette_index(item);
                 if (slot != -1) {
                     if (canSetMenuCursorAction(&cursor->palette_override, player, 4, slot) != 0) {
@@ -446,7 +449,7 @@ s32 TWindowShortListCtrl::is_technique_usable() {
     if (is_technique_ready()) {
         return 1;
     }
-    return (appearance->classFlags >> 4) & 1;
+    return (appearance->classFlags >> 4) & 1; // the CLASS_FLAG_ANDROID bit
 }
 
 void TWindowShortListCtrl::set_displayed_item(s32 item_id) {

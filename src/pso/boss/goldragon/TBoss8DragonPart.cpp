@@ -8,6 +8,7 @@
 #include "pso/player/TObjPlayer.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/network/client_id.h"
+#include "pso/enemy/EnemyStateEvent.h"
 
 TBoss8DragonPart::TBoss8DragonPart(TObject *parent, EnemyPlacement *set_data, s32 hp) : TBoss8Dragon(parent, set_data) {
     this->flags |= 0x40;
@@ -51,10 +52,10 @@ void TBoss8DragonPart::run_task() {
     this->update_defense_stat_status();
     if (teammate_state == 0) {
         mode = this->mode;
-        if ((mode == 21) || (mode == 23)) {
-            this->actorFlags |= 0x800;
+        if ((mode == GOL_DRAGON_MODE_DEATH) || (mode == GOL_DRAGON_MODE_FADE_OUT)) {
+            this->actorFlags |= ACTOR_FLAG_DEAD;
         } else {
-            this->actorFlags &= ~0x800;
+            this->actorFlags &= ~ACTOR_FLAG_DEAD;
         }
         if (this->player_controlled != 0) {
             if (this->target_client_id == local_client_id) {
@@ -63,13 +64,13 @@ void TBoss8DragonPart::run_task() {
                 } else {
                     this->check_death();
                 }
-                this->dispatch_action(this->mode, 8);
-                this->dispatch_action(this->mode, 0);
+                this->dispatch_action(this->mode, ENEMY_STATE_OWNER_UPDATE);
+                this->dispatch_action(this->mode, ENEMY_STATE_UPDATE);
             } else {
                 if (boss8_dragon_player_control == 0) {
                     this->release_grabbed_player();
                 }
-                this->dispatch_action(this->mode, 0);
+                this->dispatch_action(this->mode, ENEMY_STATE_UPDATE);
             }
         } else {
             state = this->lobby_state;
@@ -79,10 +80,10 @@ void TBoss8DragonPart::run_task() {
                 } else {
                     this->select_next_action();
                 }
-                this->dispatch_action(this->mode, 8);
-                this->dispatch_action(this->mode, 0);
+                this->dispatch_action(this->mode, ENEMY_STATE_OWNER_UPDATE);
+                this->dispatch_action(this->mode, ENEMY_STATE_UPDATE);
             } else {
-                this->dispatch_action(this->mode, 0);
+                this->dispatch_action(this->mode, ENEMY_STATE_UPDATE);
             }
         }
     }

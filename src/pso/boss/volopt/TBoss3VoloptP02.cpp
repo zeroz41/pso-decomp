@@ -1,6 +1,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
 
@@ -134,7 +135,7 @@ static u8 *node_27_color;
 static u8 *node_3f_color;
 
 void VoloptPartsMessage::init() {
-    header.subcommand = 0x18;
+    header.subcommand = SUBCMD_6x18_VOL_OPT2_BOSS_ACTIONS;
     header.size = 3;
 }
 
@@ -152,7 +153,7 @@ void VoloptPartsMessage::swap() {
 }
 
 void VoloptPhase2Message::init() {
-    header.subcommand = 0x85;
+    header.subcommand = SUBCMD_6x85_VOL_OPT_PHASE2_BOSS_ACTIONS;
     header.size = 5;
 }
 
@@ -199,7 +200,7 @@ void TBoss3VoloptP02::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     update_prev_position();
     register_by_id();
     load_params_from_table(19);
@@ -257,11 +258,11 @@ void TBoss3VoloptP02::load_resources() {
     model = new TBreakUpMdlData(volopt_p02_resources->models[19].model);
     breakup_model = model;
     NJS_OBJECT *const root = volopt_p02_resources->models[20].model;
-    find_model_node(root, 0x44)->evalflags |= 8;
-    find_model_node(root, 0x39)->evalflags |= 8;
-    find_model_node(root, 0x27)->evalflags |= 8;
-    find_model_node(root, 0x3C)->evalflags |= 8;
-    find_model_node(root, 0x3F)->evalflags |= 8;
+    find_model_node(root, 0x44)->evalflags |= NJD_EVAL_HIDE;
+    find_model_node(root, 0x39)->evalflags |= NJD_EVAL_HIDE;
+    find_model_node(root, 0x27)->evalflags |= NJD_EVAL_HIDE;
+    find_model_node(root, 0x3C)->evalflags |= NJD_EVAL_HIDE;
+    find_model_node(root, 0x3F)->evalflags |= NJD_EVAL_HIDE;
     for (i = 0; i < ARRAY_COUNT(part_breakup_node_ids); i++) {
         nodes[i] = find_model_node(root, part_breakup_node_ids[i]);
     }
@@ -329,15 +330,15 @@ void TBoss3VoloptP02::run_task() {
         } else if (was_hit()) {
             if (TBoss3Volopt::is_v2_mode()) {
                 distribute_part_damage();
-                actorFlags &= ~0x200;
+                actorFlags &= ~ACTOR_FLAG_HIT;
                 position.y = 0.0f;
             } else {
                 run_hit_reaction();
             }
         }
         if (test_actor_flags(0x4000)) {
-            if (this->add_status_effect_timer(4, -1) <= 0) {
-                status_effects[4].clear();
+            if (this->add_status_effect_timer(STATUS_SLOT_ACTION_HOLD, -1) <= 0) {
+                status_effects[STATUS_SLOT_ACTION_HOLD].clear();
                 clear_actor_flags(0x4000);
             }
         } else {
@@ -365,34 +366,34 @@ void TBoss3VoloptP02::run_task() {
 
 void TBoss3VoloptP02::run_state() {
     switch (mode) {
-    case 0:
+    case VOLOPT_P02_MODE_IDLE:
         update_idle();
         return;
     case 1:
         dispatch_state();
         return;
-    case 2:
+    case VOLOPT_P02_MODE_ATTACK:
         update_attack();
         return;
-    case 4:
+    case VOLOPT_P02_MODE_HIT:
         update_state();
         return;
-    case 5:
+    case VOLOPT_P02_MODE_DEATH:
         update_death_sequence();
         return;
-    case 9:
+    case VOLOPT_P02_MODE_FRONT_ATTACK:
         update_front_attack();
         return;
-    case 10:
+    case VOLOPT_P02_MODE_BACK_ATTACK:
         update_back_attack();
         return;
-    case 11:
+    case VOLOPT_P02_MODE_PILLAR_HEAL:
         update_pillar_heal_state();
         return;
-    case 7:
+    case VOLOPT_P02_MODE_FADE:
         update_fade_state();
         return;
-    case 12:
+    case VOLOPT_P02_MODE_RING_ATTACK:
         update_ring_attack();
         return;
     case 3:
@@ -429,7 +430,7 @@ void TBoss3VoloptP02::render() {
 }
 
 void TBoss3VoloptP02::set_action(u16 target_id) {
-    if (!test_actor_flags(0x800) && !(behavior_flags & 0x20000) && (mode != 2)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & 0x20000) && (mode != VOLOPT_P02_MODE_ATTACK)) {
         check_and_notify();
         targetId = target_id;
         behavior_flags &= ~1;
@@ -438,28 +439,28 @@ void TBoss3VoloptP02::set_action(u16 target_id) {
 }
 
 void TBoss3VoloptP02::check_and_trigger() {
-    if (!test_actor_flags(0x800) && !(behavior_flags & 0x40000)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & 0x40000)) {
         check_and_notify();
         behavior_flags &= ~1;
-        this->update_if_active(11);
+        this->update_if_active(VOLOPT_P02_MODE_PILLAR_HEAL);
     }
 }
 
 void TBoss3VoloptP02::set_motion(u16 target_id) {
-    if (!test_actor_flags(0x800) && !(behavior_flags & 0x10000) && (mode != 9)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & 0x10000) && (mode != VOLOPT_P02_MODE_FRONT_ATTACK)) {
         targetId = target_id;
         behavior_flags &= ~1;
-        this->update_if_active(9);
+        this->update_if_active(VOLOPT_P02_MODE_FRONT_ATTACK);
     }
 }
 
 void TBoss3VoloptP02::set_action_wait(u16 target_id) {
-    if (!test_actor_flags(0x800) && !(behavior_flags & 0x80000) && (mode != 10)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & 0x80000) && (mode != VOLOPT_P02_MODE_BACK_ATTACK)) {
         check_and_notify();
         if (target_id != NO_ENTITY_ID) {
             targetId = target_id;
             behavior_flags &= ~1;
-            this->update_if_active(10);
+            this->update_if_active(VOLOPT_P02_MODE_BACK_ATTACK);
         }
     }
 }
@@ -487,7 +488,7 @@ void TBoss3VoloptP02::update_state() {
         remaining = hit_timer - 1;
         hit_timer = remaining;
         if (remaining <= 0) {
-            actorFlags &= ~0x200;
+            actorFlags &= ~ACTOR_FLAG_HIT;
             behavior_flags &= ~1;
             next = previous_action;
             next_action = next;
@@ -524,7 +525,7 @@ void TBoss3VoloptP02::update_attack() {
     Vec out;
     s32 i;
     if (behavior_flags & 0x20000) {
-        next_action = 0;
+        next_action = VOLOPT_P02_MODE_IDLE;
     }
     target = get_player_by_client_id(targetId);
     switch ((s32)state) {
@@ -676,7 +677,7 @@ void TBoss3VoloptP02::update_front_attack() {
     s32 i;
 
     if (behavior_flags & 0x10000) {
-        next_action = 0;
+        next_action = VOLOPT_P02_MODE_IDLE;
     }
     duration = max_s32(TBoss3VoloptP02::get_int_param(4) + 120, 10);
     target = get_player_by_client_id(targetId);
@@ -685,8 +686,8 @@ void TBoss3VoloptP02::update_front_attack() {
         this->requested_action = 0;
         behavior_flags &= ~0x300000;
         for (i = 0; i < ARRAY_COUNT(chain_nodes_a); i++) {
-            chain_nodes_a[i]->evalflags |= 8;
-            chain_nodes_b[i]->evalflags |= 8;
+            chain_nodes_a[i]->evalflags |= NJD_EVAL_HIDE;
+            chain_nodes_b[i]->evalflags |= NJD_EVAL_HIDE;
         }
         {
             TObject *cage = (TObject *)find_entity_by_id(volopt_cage_id);
@@ -756,11 +757,11 @@ void TBoss3VoloptP02::update_front_attack() {
         play_persistent_sound(0x4003A30C, this, &position, 0, 0);
         for (i = 0; i < ARRAY_COUNT(chain_nodes_a); i++) {
             if (timer < (duration / 6) * (5 - i)) {
-                chain_nodes_a[i]->evalflags &= ~8;
-                chain_nodes_b[i]->evalflags &= ~8;
+                chain_nodes_a[i]->evalflags &= ~NJD_EVAL_HIDE;
+                chain_nodes_b[i]->evalflags &= ~NJD_EVAL_HIDE;
             } else {
-                chain_nodes_a[i]->evalflags |= 8;
-                chain_nodes_b[i]->evalflags |= 8;
+                chain_nodes_a[i]->evalflags |= NJD_EVAL_HIDE;
+                chain_nodes_b[i]->evalflags |= NJD_EVAL_HIDE;
             }
         }
         blend = __fnmsubs((f32)timer, 1.5f / (f32)duration, 1.5f);
@@ -847,7 +848,7 @@ void TBoss3VoloptP02::update_back_attack() {
     s32 i;
 
     if (behavior_flags & 0x80000) {
-        next_action = 0;
+        next_action = VOLOPT_P02_MODE_IDLE;
     }
     target = get_player_by_client_id(targetId);
     switch ((s32)state) {
@@ -933,7 +934,7 @@ void TBoss3VoloptP02::update_back_attack() {
 
 void TBoss3VoloptP02::update_pillar_heal_state() {
     if (behavior_flags & 0x40000) {
-        next_action = 0;
+        next_action = VOLOPT_P02_MODE_IDLE;
     }
     switch ((s32)state) {
     case 0:
@@ -1072,7 +1073,7 @@ void TBoss3VoloptP02::update_death_sequence() {
         cam.flags = 0;
         cam.frame = 0.0f;
         cam.frame_step = 1.0f;
-        activate_camera_mode(5);
+        activate_camera_mode(CAMERA_MODE_SCRIPTED);
         cam.play(0x160A);
         rotation.y = 0;
         set_scripted_camera_origin(&boss3_volopt_spawn_pos, &boss3_volopt_spawn_pos, &rotation);
@@ -1086,8 +1087,8 @@ void TBoss3VoloptP02::update_death_sequence() {
             restore_player_cameras();
             TWindowCtrl::unsuppress_all_slots();
             release_players_from_cutscene();
-            model_node_3f->evalflags |= 8;
-            model_node_44->evalflags |= 8;
+            model_node_3f->evalflags |= NJD_EVAL_HIDE;
+            model_node_44->evalflags |= NJD_EVAL_HIDE;
             this->requested_action = 4;
             state = 3;
         }
@@ -1159,8 +1160,8 @@ void TBoss3VoloptP02::reset_visual_state() {
     pulse_color[0] = pulse_color_start[0];
     pulse_color[1] = pulse_color_start[1];
     pulse_color[2] = pulse_color_start[2];
-    model_node_3f->evalflags &= ~8;
-    model_node_44->evalflags &= ~8;
+    model_node_3f->evalflags &= ~NJD_EVAL_HIDE;
+    model_node_44->evalflags &= ~NJD_EVAL_HIDE;
     node_44_color[7] = 0xff;
     node_3f_color[7] = 0xff;
 }
@@ -1530,11 +1531,11 @@ void TBoss3VoloptP02::copy_phase2_positions_to_global(const VoloptPhase2Message 
 }
 
 void TBoss3VoloptP02::start_ring_attack(f32 extra_radius) {
-    if (!test_actor_flags(0x800) && !(behavior_flags & 0x20000) && (mode != 12)) {
+    if (!test_actor_flags(ACTOR_FLAG_DEAD) && !(behavior_flags & 0x20000) && (mode != VOLOPT_P02_MODE_RING_ATTACK)) {
         check_and_notify();
         ring_radius = 55.0f + extra_radius;
         behavior_flags &= ~1;
-        this->update_if_active(12);
+        this->update_if_active(VOLOPT_P02_MODE_RING_ATTACK);
     }
 }
 
@@ -1548,7 +1549,7 @@ void TBoss3VoloptP02::update_ring_attack() {
     s32 k;
 
     if (behavior_flags & 0x20000) {
-        next_action = 0;
+        next_action = VOLOPT_P02_MODE_IDLE;
     }
     switch ((s32)state) {
     case 0:

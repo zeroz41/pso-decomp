@@ -167,7 +167,7 @@ ChunkStripGrid::ChunkStripGrid(s32 width, s32 strips, s32 materialWords, s16 *ma
     this->model.center[1] = 0.0f;
     this->model.center[2] = 0.0f;
     this->model.r = 0.0f;
-    this->object.evalflags = 0x17;
+    this->object.evalflags = NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK;
     this->object.model = &this->model;
     this->object.pos[0] = 0.0f;
     this->object.pos[1] = 0.0f;

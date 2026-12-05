@@ -83,12 +83,12 @@ void TWindowSubQuestBoardSelect::run_task() {
     if (!this->is_open()) {
         this->select_next();
         handle_page_input();
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 4) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
             this->handle_decide();
         }
-        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             this->handle_cancel();
         }
     }
@@ -114,16 +114,16 @@ void TWindowSubQuestBoardSelect::handle_page_input() {
     ControllerInputContext *p;
     s8 d;
     if (!this->is_shortcut_active() &&
-        (test_buttons_press_or_repeat((p = &controller_input_state.controllers[0]), 0xC0, 6, 1) ||
-         test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xC0, 6, 1))) {
+        (test_buttons_press_or_repeat((p = &controller_input_state.controllers[0]), BUTTON_LEFT | BUTTON_RIGHT, 6, 1) ||
+         test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT | BUTTON_RIGHT, 6, 1))) {
         play_sound_effect(0x54100, 0, 0, 0);
         d = 0;
-        if (test_buttons_press_or_repeat(p, 0x80, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
+        if (test_buttons_press_or_repeat(p, BUTTON_RIGHT, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             d = 1;
         }
-        if (test_buttons_press_or_repeat(p, 0x40, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
+        if (test_buttons_press_or_repeat(p, BUTTON_LEFT, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
             d--;
         }
         if (d != 0) {

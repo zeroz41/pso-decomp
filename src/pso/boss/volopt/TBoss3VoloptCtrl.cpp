@@ -37,7 +37,7 @@ void TBoss3VoloptCtrl::run_task() {
         if (countdown <= 0) {
             if (volopt_resources_loaded == 0) {
                 TBoss3Volopt::move_to_arena(1);
-                activate_camera_mode(9);
+                activate_camera_mode(CAMERA_MODE_FIXED);
                 TObjPlayer::freeze_all_players();
                 play_area_music("vol_opt2.adx");
                 if (get_main_phase() != MAIN_PHASE_ONLINE) {
@@ -104,7 +104,7 @@ TBoss3VoloptMusicTrigger::~TBoss3VoloptMusicTrigger() {}
 void TBoss3VoloptMusicTrigger::run_task() {
     TObjPlayer *player = get_player_by_client_id(local_client_id);
     if (player != NULL && player->position.z >= 4000.0f) {
-        init_music_sequencer(3);
+        init_music_sequencer(MUSIC_PROGRAM_ANCIENT);
         queue_destruction();
     }
 }

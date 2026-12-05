@@ -33,7 +33,7 @@ TOCakeshopCave01::TOCakeshopCave01(ObjectSetData *set_data) : TObjMapObject(tl_0
     texlist = cakeshop_cave01_model_resource->models[0].texlist;
     view_range = 500.0f;
     model_radius = 60.0f;
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     init_collision_body_parts(this, cakeshop_cave01_collision_body_part, 1);
     refresh_collision_body_centers();
     register_object_by_id();

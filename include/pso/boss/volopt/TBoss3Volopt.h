@@ -14,6 +14,19 @@ class TBoss3VoloptCore;
 struct TObjPlayer;
 struct VoloptPhase2Message;
 
+// The 6x15 actions, named after what handle_6x15_vol_opt_boss_actions starts
+// (for the P02 ones, the mode the called member requests).
+enum volopt_boss_action {
+    VOLOPT_ACTION_MOVE_CORE = 0,
+    VOLOPT_ACTION_RELEASE_CORE = 1,
+    VOLOPT_ACTION_HIRAISIN_START_ATTACK = 2,
+    VOLOPT_ACTION_P02_BACK_ATTACK = 3,
+    VOLOPT_ACTION_P02_ATTACK = 4,
+    VOLOPT_ACTION_P02_PILLAR_HEAL = 5,
+    VOLOPT_ACTION_P02_FRONT_ATTACK = 6,
+    VOLOPT_ACTION_P02_RING_ATTACK = 7,
+};
+
 // The 6x15 Vol Opt boss action message: action selects what the part with the
 // matching id does (see handle_6x15_vol_opt_boss_actions).
 struct TBoss3VoloptActionPacket {
@@ -61,6 +74,16 @@ struct TBoss3VoloptPositionPacket {
     void init();
     void swap();
     void send();
+};
+
+// The modes, named after their handlers in dispatch_mode.
+enum TBoss3Volopt_mode {
+    VOLOPT_MODE_SPAWN_PARTS = 0,
+    VOLOPT_MODE_INTRO_CUTSCENE = 1,
+    VOLOPT_MODE_PHASE1 = 2,
+    VOLOPT_MODE_PHASE2_INTRO = 3,
+    VOLOPT_MODE_PHASE2 = 4,
+    VOLOPT_MODE_DEAD = 5,
 };
 
 struct TBoss3Volopt : public TObjEnemyCustom {

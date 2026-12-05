@@ -65,6 +65,42 @@ struct LobbyServerAddress {
     s32 port;
 };
 
+// TLobby::lobby_state values, named after the run_task handler or the function that sets them.
+enum lobby_state_id {
+    LOBBY_STATE_IDLE = 0,
+    LOBBY_STATE_TEAM_SELECT = 1,
+    LOBBY_STATE_WARP_MENU = 3,
+    LOBBY_STATE_TEAM_MENU = 4,
+    LOBBY_STATE_SHIP_BLOCK_MENU = 5,
+    LOBBY_STATE_GAME_LIST = 6,
+    LOBBY_STATE_SHIP_SELECT = 7,
+    LOBBY_STATE_BLOCK_SELECT = 8,
+    LOBBY_STATE_KEYBOARD = 9,
+    LOBBY_STATE_MAKE_TEAM_WINDOW = 10,
+    LOBBY_STATE_CONNECTION_LOST = 12,
+    LOBBY_STATE_MESSAGE = 13,
+    LOBBY_STATE_UI_DESTROYED = 14,
+    LOBBY_STATE_BURST_DONE = 15,
+    LOBBY_STATE_CARD_LIST = 17,
+    LOBBY_STATE_ACTION_SENT = 18,
+    LOBBY_STATE_ROOM_CHANGE = 19,
+    LOBBY_STATE_ERROR_MESSAGE = 20,
+    LOBBY_STATE_GAME_LIST_SELECT = 21,
+    LOBBY_STATE_LOBBY_TEXT = 22,
+    LOBBY_STATE_DEFERRED_SETUP = 23,
+    LOBBY_STATE_MAKE_TEAM_MENU = 24,
+    LOBBY_STATE_ARROW_MENU = 25,
+    LOBBY_STATE_SCROLL_TEXT = 26,
+};
+
+// TLobby::deferred_player_setup_state: what process_deferred_player_setup runs.
+enum deferred_player_setup_id {
+    DEFERRED_SETUP_NONE = 0,
+    DEFERRED_SETUP_LOBBY_PLAYERS = 2,   // add_lobby_members: construct_lobby_players
+    DEFERRED_SETUP_MAKE_PLAYERS = 4,    // handle_game_join: make_players
+    DEFERRED_SETUP_UPDATE_LOCATION = 5, // update_state_with_location
+};
+
 struct TLobby : public TObject {
     static int is_flag_set(void *p);
     TLobby(TObject *parent);

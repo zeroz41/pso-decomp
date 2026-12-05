@@ -15,6 +15,8 @@
 #include "pso/ui/city/TShopGetItemWindow.h"
 #include "pso/ui/city/TShopItemListWindow.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
+#include "pso/item/ItemType.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -36,16 +38,16 @@ void load_weapon_random_tables(void) {
     s32 i;
     s32 j;
     switch (shop_difficulty_tier) {
-    case 0:
+    case DIFFICULTY_NORMAL:
         lobby_weapon_random_tables_ptr = (ShopWeaponRandomTables *)create_named_object("WeaponRandomNormal.rel");
         break;
-    case 1:
+    case DIFFICULTY_HARD:
         lobby_weapon_random_tables_ptr = (ShopWeaponRandomTables *)create_named_object("WeaponRandomHard.rel");
         break;
-    case 2:
+    case DIFFICULTY_VERY_HARD:
         lobby_weapon_random_tables_ptr = (ShopWeaponRandomTables *)create_named_object("WeaponRandomVeryHard.rel");
         break;
-    case 3:
+    case DIFFICULTY_ULTIMATE:
         lobby_weapon_random_tables_ptr = (ShopWeaponRandomTables *)create_named_object("WeaponRandomUltimate.rel");
         break;
     default:
@@ -159,18 +161,18 @@ void generate_shop_weapon_stock(s32 tbl) {
             item.init();
             if (id == 0x39) {
                 if (shop_section_id_weapon_table_a[shop_section_id].group != (-1)) {
-                    item.data1.data_u8[0] = 0;
+                    item.data1.data_u8[0] = ITEM_TYPE_WEAPON;
                     item.data1.data_u8[1] = shop_section_id_weapon_table_a[shop_section_id].group;
                     item.data1.data_u8[2] = shop_section_id_weapon_table_a[shop_section_id].subtype;
                 }
             } else if (id == 0x3A) {
                 if (shop_section_id_weapon_table_b[shop_section_id].group != (-1)) {
-                    item.data1.data_u8[0] = 0;
+                    item.data1.data_u8[0] = ITEM_TYPE_WEAPON;
                     item.data1.data_u8[1] = shop_section_id_weapon_table_b[shop_section_id].group;
                     item.data1.data_u8[2] = shop_section_id_weapon_table_b[shop_section_id].subtype;
                 }
             } else {
-                item.data1.data_u8[0] = 0;
+                item.data1.data_u8[0] = ITEM_TYPE_WEAPON;
                 item.data1.data_u8[1] = shop_weapon_group_subtype_table[id].group;
                 item.data1.data_u8[2] = shop_weapon_group_subtype_table[id].subtype;
             }
@@ -426,7 +428,7 @@ s32 level_to_reward(s32 shop_weapon_stock_level) {
 }
 
 s32 get_level_tier(s32 level) {
-    if ((s32)shop_difficulty_tier != 3) {
+    if ((s32)shop_difficulty_tier != DIFFICULTY_ULTIMATE) {
         if ((level >= 1) && (level <= 10)) {
             return 0;
         }

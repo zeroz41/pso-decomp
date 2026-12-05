@@ -19,6 +19,7 @@
 #include "pso/render/NinjaUtil.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
 
 #pragma inline_depth(1)
 #pragma auto_inline off
@@ -100,7 +101,7 @@ void TObjEneMorfosGroundShot::hit_target_in_range(TObjChara *target, TObjCollida
     if (target != 0 && target != owner && !(target->actorFlags & 0x04000A00)) {
         if (!(xz_distance_squared(&v, &target->body_center) >
               (1.5f * morfos_projectile_speed) * (1.5f * morfos_projectile_speed))) {
-            DirectAttackPayload hit = { 0, morfos_param_table_speed_copy };
+            DirectAttackPayload hit = { ATTACK_KIND_PHYSICAL, morfos_param_table_speed_copy };
             target->receive_direct_attack(owner, hit, 0, -1, -1);
         }
     }

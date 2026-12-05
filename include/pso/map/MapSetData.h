@@ -80,7 +80,8 @@ struct AppendRecord {
     void copy_record_entry(const AppendRecord *src);
 };
 
-// slot_index indexes lobby_random_slot_id_table, record_key is the lookup_item_data_record key.
+// slot_index indexes lobby_random_slot_id_table (enemy set types, ENEMY_TYPE_*), record_key is the
+// lookup_item_data_record key.
 struct PickWeightedEntryEntry {
     u8 slot_index;
     u8 record_key;

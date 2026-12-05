@@ -178,7 +178,7 @@ int get_attack_credit_slot_count(TObjEnemy *) {
 }
 
 void init_6x0A_enemy_state_packet(G_UpdateEnemyState_6x0A *packet) {
-    packet->header.subcommand = 0x0A;
+    packet->header.subcommand = SUBCMD_6x0A_UPDATE_ENEMY_STATE;
     packet->header.size = sizeof(G_UpdateEnemyState_6x0A) / 4;
 }
 
@@ -195,7 +195,7 @@ void G_UpdateEnemyState_6x0A::bswap() {
 
 void init_6x9C_enemy_low_game_flags_packet(G_SetEnemyLowGameFlagsUltimate_6x9C *packet) {
     packet->status_effect_flags = 0;
-    packet->header.subcommand = 0x9C;
+    packet->header.subcommand = SUBCMD_6x9C_SET_ENEMY_LOW_GAME_FLAGS_ULTIMATE;
     packet->header.size = 2;
 }
 

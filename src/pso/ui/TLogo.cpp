@@ -79,7 +79,7 @@ void TLogo::init_logo_scene() {
     new TCameraCtrl(tl_camera);
     Vec a = { 0.0f, 0.0f, 0.0f };
     Vec b = { 0.0f, 0.0f, -100.0f };
-    TCameraCtrl::select_active_controller(9);
+    TCameraCtrl::select_active_controller(CAMERA_MODE_FIXED);
     set_active_camera_pose(&a, &b);
     set_fallback_main_phase(MAIN_PHASE_LOGO);
     apply_phase_keyboard_mode();
@@ -100,7 +100,7 @@ void TLogo::run_frame() {
     begin_gx_frame();
     Vec a = { 0.0f, 0.0f, 0.0f };
     Vec b = { 0.0f, 0.0f, -100.0f };
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     set_active_camera_pose(&a, &b);
     update_controller_input();
     update_keyboard_input_frame();

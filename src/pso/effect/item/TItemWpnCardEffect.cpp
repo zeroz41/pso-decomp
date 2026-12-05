@@ -122,7 +122,7 @@ void TItemWpnCardEffect::run_task() {
         queue_destruction();
         return;
     }
-    if (card->get_mode() != 2) {
+    if (card->get_mode() != ITEM_MODE_EQUIPPED) {
         queue_destruction();
         return;
     }

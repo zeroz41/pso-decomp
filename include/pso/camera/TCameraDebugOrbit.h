@@ -3,8 +3,8 @@
 #include "types.h"
 #include "pso/camera/TCameraController.h"
 
-// Camera mode 4: orbits its target, turned by the second controller's stick;
-// its buttons 0x20000 and 0x10000 move it out and in.
+// CAMERA_MODE_DEBUG_ORBIT: orbits its target, turned by the second controller's stick;
+// its buttons BUTTON_L and BUTTON_R move it out and in.
 class TCameraDebugOrbit : public TCameraController {
 public:
     TCameraDebugOrbit();

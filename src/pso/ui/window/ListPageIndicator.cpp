@@ -15,6 +15,7 @@
 #include "pso/system/ControllerInput.h"
 #include "pso/ui/window/TextBuilder.h"
 #include "fused.h"
+#include "pso/system/ControllerInputState.h"
 
 PageIndicator::PageIndicator(s8 current, s8 pages, s32 client)
     : page(current), count(pages), input_port(client), arrow_offset(0.0f) {}
@@ -32,14 +33,14 @@ s32 PageIndicator::handle_flip_input() {
     decay_arrow_offset();
     cur = page;
     pad = &controller_input_state.controllers[is_player_input_active(input_port)];
-    if (!test_pressed_buttons_packed(pad, 0x30000)) {
+    if (!test_pressed_buttons_packed(pad, BUTTON_R | BUTTON_L)) {
         return 0;
     }
     play_sound_effect(0x54100, 0, 0, 0);
-    if (test_pressed_buttons_packed(pad, 0x10000)) {
+    if (test_pressed_buttons_packed(pad, BUTTON_R)) {
         cur++;
     }
-    if (test_pressed_buttons_packed(pad, 0x20000)) {
+    if (test_pressed_buttons_packed(pad, BUTTON_L)) {
         cur--;
     }
     if (cur < 0) {
@@ -52,7 +53,7 @@ s32 PageIndicator::handle_flip_input() {
         return 0;
     }
     page = cur;
-    if (test_pressed_buttons_packed(pad, 0x10000)) {
+    if (test_pressed_buttons_packed(pad, BUTTON_R)) {
         arrow_offset = 10.0f;
     } else {
         arrow_offset = -10.0f;

@@ -10,6 +10,7 @@
 #include "pso/item/TItemTimerEventHpRegen.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/player/CapturedTargetList.h"
+#include "pso/object/base/AttackKind.h"
 
 extern "C" {
 
@@ -119,7 +120,7 @@ void TItemWeaponSRank::emit_marker_effects() {
 
 void TItemWeaponSRank::deliver_hit(TObjPlayer *attacker, TObjChara *target, s32 attack_kind, f32 scale, s32 body) {
     TObjPlayer *player;
-    if (get_mode() == 2) {
+    if (get_mode() == ITEM_MODE_EQUIPPED) {
         player = owner;
         if ((player != NULL) && (target != NULL)) {
             switch (kind) {
@@ -147,14 +148,14 @@ void TItemWeaponSRank::send_srank_stat_extra(TObjChara *target, s32 body) {
     if (obj != NULL && (sender = owner) != NULL) {
         switch (kind) {
         case 1: {
-            t1.kind = 11;
+            t1.kind = ATTACK_KIND_JELLEN;
             t1.power = 16.0f;
             DirectAttackPayload p = t1;
             obj->receive_direct_attack(sender, p, &obj->bodies[body], -1, -1);
             break;
         }
         case 2: {
-            t2.kind = 12;
+            t2.kind = ATTACK_KIND_ZALURE;
             t2.power = 32.0f;
             DirectAttackPayload p = t2;
             obj->receive_direct_attack(sender, p, &obj->bodies[body], -1, -1);

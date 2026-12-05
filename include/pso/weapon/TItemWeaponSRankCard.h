@@ -3,7 +3,7 @@
 #include "types.h"
 #include "pso/weapon/TItemWeaponSRank.h"
 
-// Weapon group 0xA7: the S-rank cards. On the third step of a combo they throw
+// WEAPON_GROUP_S_RANK_CARDS: the S-rank cards. On the third step of a combo they throw
 // three cards in a fan and the held model is drawn three times.
 class TItemWeaponSRankCard : public TItemWeaponSRank {
 public:

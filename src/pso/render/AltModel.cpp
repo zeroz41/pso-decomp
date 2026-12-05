@@ -37,7 +37,7 @@ void init_alt_model() {
     alt_model.center[1] = 0.0f;
     alt_model.center[2] = 0.0f;
     alt_model.r = 0.0f;
-    object->evalflags = 0x57;
+    object->evalflags = NJD_EVAL_UNIT_POS | NJD_EVAL_UNIT_ANG | NJD_EVAL_UNIT_SCL | NJD_EVAL_BREAK | NJD_EVAL_SKIP;
     object->model = &alt_model;
     object->pos[0] = 0.0f;
     object->pos[1] = 0.0f;

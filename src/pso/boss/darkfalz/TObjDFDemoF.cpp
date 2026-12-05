@@ -61,7 +61,7 @@ TObjDFDemoF::TObjDFDemoF(TObject *parent) : TObjBase(parent) {
         }
     }
     self->frame = -1.0f;
-    activate_camera_mode(5);
+    activate_camera_mode(CAMERA_MODE_SCRIPTED);
     set_scripted_camera_origin(&df_demof_camera_position, &df_demof_camera_position, &df_demof_camera_angles);
     df_demof_camera_playback.play(0x392D);
     play_sound_effect(0x3A802, 0, 0, 0);

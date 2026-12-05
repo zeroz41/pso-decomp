@@ -73,7 +73,7 @@ int TWindowSubTradeMain::get_warp_state() {
 }
 
 void G_SetBossWarpState_6x6A::init() {
-    header.subcommand = 0x6A;
+    header.subcommand = SUBCMD_6x6A_SET_BOSS_WARP_STATE;
     header.size = 2;
 }
 

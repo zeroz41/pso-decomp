@@ -23,6 +23,7 @@
 #include "pso/object/base/CollisionActorLookup.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 ModelNodePositionCaptureState model_node_position_capture_state;
 
@@ -236,7 +237,7 @@ TObjEnePanarmsAtkColli::TObjEnePanarmsAtkColli(TObject *parent, Vec *position, V
     this->type = type;
     last_hit_player = NULL;
     last_hit_enemy = NULL;
-    set_param(21);
+    set_param(RT_INDEX_PAN_ARMS);
     attack_power = ((f32 *)dispatch_shared_handler_a(49))[panarms_atk_colli_type_index_table[this->type]];
     if (attack_power < 0.0f) {
         attack_power = 0.0f;

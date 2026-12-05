@@ -171,7 +171,7 @@ void TObject::operator delete(void *ptr) {
 }
 
 int TObject::defer_render() {
-    if (m_flags & NO_DEFER_RENDER) {
+    if (m_flags & RENDERING_SHADOWS) {
         return false;
     }
     if ((s32)is_render_deferred() == 0) {

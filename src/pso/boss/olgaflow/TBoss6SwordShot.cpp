@@ -25,6 +25,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 const char TBoss6SwordWave::class_name_string[] = "TBoss6SwordWave";
 // The arena centre (boss6_arena_center); the wave ring only sparks within the 400-unit arena radius of it.
@@ -237,7 +238,7 @@ void TBoss6SwordWave::check_player_hits() {
             }
             DirectAttackPayload attack;
             s32 varied = TBoss6PlotFalz::rand_vary_count(damage, 0.1f);
-            attack.kind = 0;
+            attack.kind = ATTACK_KIND_PHYSICAL;
             attack.power = varied;
             player->receive_direct_attack((TObjBase *)owner, attack, 0, -1, -1);
         }
@@ -335,7 +336,7 @@ void TBoss6SwordShot::damage_players_in_radius() {
             if (!(vector_length(&offset) > radius)) {
                 s32 power = TBoss6PlotFalz::rand_vary_count(damage, 0.1f);
                 DirectAttackPayload attack;
-                attack.kind = 0;
+                attack.kind = ATTACK_KIND_PHYSICAL;
                 attack.power = (f32)power;
                 player->receive_direct_attack((TObjBase *)owner, attack, NULL, -1, -1);
             }

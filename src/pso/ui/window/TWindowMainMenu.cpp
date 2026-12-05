@@ -58,6 +58,7 @@ extern const f32 main_menu_help_message_size[2] = { 206.0f, 140.0f };
 #include "pso/ui/window/TWindowSubInformationBoard.h"
 #include "pso/ui/frontend/TAdMultiPlyChrSelectTransitionGC.h"
 #include "ArrayCount.h"
+#include "pso/player/PlayerClassFlags.h"
 
 int test_keyboard_card_flag4(s32 client_id) {
     return test_card_flag(client_id, 4);
@@ -74,7 +75,7 @@ TWindowMainMenu::TWindowMainMenu(TObject *parent, s32 client) : TObject(parent) 
     menu_flags = 0;
     submenu_depth = 0;
     selected_slot = 0;
-    description_item_id = 0x1F;
+    description_item_id = MAIN_MENU_ITEM_NONE;
     for (i = 0; i < ARRAY_COUNT(slots); i++) {
         slots[i].first = 0;
         slots[i].second = 0;
@@ -147,12 +148,12 @@ void TWindowMainMenu::populate_menu(const TWindowMainMenuEntry *window_main_menu
     s32 i;
     if (menu_window == NULL) {
         menu_window = create_menu(get_window_layout_position(26), client_index);
-        description_item_id = 0x1F;
+        description_item_id = MAIN_MENU_ITEM_NONE;
     }
     TWindowMenuMainMenu *menu = menu_window;
     for (i = 0; i < 8; i++, window_main_menu_entry++) {
         id = window_main_menu_entry->id;
-        if (id == 0x1F) {
+        if (id == MAIN_MENU_ITEM_NONE) {
             break;
         }
         if (filter_menu_entry(&id, &flag) != 0) {
@@ -231,71 +232,71 @@ void TWindowMainMenu::create_submenu(u32 id) {
     destroy_submenu();
     reset_depth_base();
     switch (id) {
-    case 25:
+    case MAIN_MENU_ITEM_STATUS:
         this->submenu = new TWindowStatusCategoryMenu(this, this->client_index);
         return;
-    case 0:
-    case 1:
+    case MAIN_MENU_ITEM_ACTION_PALETTE:
+    case MAIN_MENU_ITEM_ACTION_PALETTE_DISABLED:
         this->submenu = new TCustomizeMenuCtrl(this, this->client_index);
         return;
-    case 9:
-    case 10:
+    case MAIN_MENU_ITEM_EQUIP:
+    case MAIN_MENU_ITEM_EQUIP_DISABLED:
         this->submenu = new TWindowSubEquip(this, this->client_index);
         return;
-    case 11:
+    case MAIN_MENU_ITEM_ITEM:
         this->submenu = new TWindowSubItem(this, this->client_index);
         return;
-    case 23:
-    case 24:
+    case MAIN_MENU_ITEM_MAG:
+    case MAIN_MENU_ITEM_MAG_DISABLED:
         this->submenu = new TWindowSubMag(this, this->client_index);
         return;
-    case 26:
-    case 27:
-    case 28:
+    case MAIN_MENU_ITEM_TRADE:
+    case MAIN_MENU_ITEM_TRADE_DISABLED:
+    case MAIN_MENU_ITEM_TRADE_OFFLINE:
         submenu = new TWindowSubTrade(this, client_index);
         return;
-    case 29:
+    case MAIN_MENU_ITEM_TRADE_MAIN:
         submenu = new TWindowSubTradeMain(this, client_index);
         return;
-    case 30:
+    case MAIN_MENU_ITEM_TRADE_MESSAGE:
         submenu = new TWindowSubTradeMessage(this, client_index);
         return;
-    case 12:
-    case 13:
+    case MAIN_MENU_ITEM_AREA_MAP:
+    case MAIN_MENU_ITEM_AREA_MAP_DISABLED:
         this->submenu = new TWindowSubAreaMap(this, this->client_index);
         return;
-    case 15:
-    case 16:
+    case MAIN_MENU_ITEM_QUEST:
+    case MAIN_MENU_ITEM_QUEST_DISABLED:
         this->submenu = new TWindowSubQuestBoard(this, client_index);
         return;
-    case 3:
-    case 4:
+    case MAIN_MENU_ITEM_TECHNIQUE:
+    case MAIN_MENU_ITEM_TECHNIQUE_DISABLED:
         this->submenu = new TWindowSubTechnique(this, this->client_index);
         return;
-    case 18:
+    case MAIN_MENU_ITEM_SYMBOL_CHAT:
         this->submenu = new TWindowSubSymbolChat(this, this->client_index);
         return;
-    case 14:
+    case MAIN_MENU_ITEM_GUILD_CARD:
         this->submenu = new TWindowSubComCard(this, this->client_index);
         return;
-    case 21:
+    case MAIN_MENU_ITEM_LOG:
         this->submenu = new TWindowSubLog(this, this->client_index);
         return;
-    case 6:
+    case MAIN_MENU_ITEM_OPTION:
         this->submenu = new TWindowSubOption(this, this->client_index);
         return;
-    case 19:
-    case 20:
+    case MAIN_MENU_ITEM_SIMPLE_MAIL:
+    case MAIN_MENU_ITEM_SIMPLE_MAIL_DISABLED:
         this->submenu = new TWindowSubShortMail(this, client_index);
         return;
-    case 22:
+    case MAIN_MENU_ITEM_INFORMATION_BOARD:
         this->submenu = new TWindowSubInformationBoard(this, this->client_index);
         return;
-    case 17:
+    case MAIN_MENU_ITEM_SHORTCUT:
         this->submenu = new TWindowSubShortCut(this, this->client_index);
         return;
-    case 7:
-    case 8:
+    case MAIN_MENU_ITEM_QUIT:
+    case MAIN_MENU_ITEM_QUIT_ONLINE:
         this->submenu = new TWindowSubGameEnd(this, this->client_index);
     default:
         return;
@@ -354,14 +355,14 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
     *enabled = 1;
     area = get_current_floor_area();
     switch (*id) {
-    case 0:
-    case 9:
-    case 23:
+    case MAIN_MENU_ITEM_ACTION_PALETTE:
+    case MAIN_MENU_ITEM_EQUIP:
+    case MAIN_MENU_ITEM_MAG:
         if (area == AREA_LOBBY) {
             *enabled = 0;
         }
         break;
-    case 26:
+    case MAIN_MENU_ITEM_TRADE:
         if (get_main_phase() != MAIN_PHASE_ONLINE) {
             *id += 1;
             *enabled = 0;
@@ -369,32 +370,32 @@ s32 TWindowMainMenu::filter_menu_entry(s16 *id, s32 *enabled) {
             *enabled = 0;
         }
         break;
-    case 15:
+    case MAIN_MENU_ITEM_QUEST:
         if (is_quest_active() != 1) {
             *enabled = 0;
         }
         break;
-    case 3:
-        if (p->classFlags & 0x10) {
+    case MAIN_MENU_ITEM_TECHNIQUE:
+        if (p->classFlags & CLASS_FLAG_ANDROID) {
             return 0;
         }
         if (area == AREA_LOBBY || area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
-            *id = 4;
+            *id = MAIN_MENU_ITEM_TECHNIQUE_DISABLED;
         }
         break;
-    case 12:
+    case MAIN_MENU_ITEM_AREA_MAP:
         if (area == AREA_LOBBY || area == AREA_PIONEER2_EP1 || area == AREA_PIONEER2_EP2) {
             *enabled = 0;
         }
         break;
-    case 19:
+    case MAIN_MENU_ITEM_SIMPLE_MAIL:
         if (get_main_phase() != MAIN_PHASE_ONLINE && TLobby::get_short_mail_ctrl() <= 0) {
             *enabled = 0;
         }
         break;
-    case 7:
+    case MAIN_MENU_ITEM_QUIT:
         if (get_main_phase() == MAIN_PHASE_ONLINE) {
-            *id = 8;
+            *id = MAIN_MENU_ITEM_QUIT_ONLINE;
         }
         break;
     }
@@ -466,7 +467,7 @@ s32 TWindowMainMenu::close_active_submenu() {
         this->close_main_menu();
         return 0;
     }
-    description_item_id = 0x1F;
+    description_item_id = MAIN_MENU_ITEM_NONE;
     load_submenu_entries();
     update_selection_value();
     close_submenu(active_entries);

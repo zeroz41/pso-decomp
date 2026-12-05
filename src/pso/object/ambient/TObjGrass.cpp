@@ -73,6 +73,9 @@
 #include "pso/audio/SoundRequests.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
+#include "pso/object/base/ActorStatusFlags.h"
 
 player_stats *grass_base_stats;
 AttackParams **grass_attack_params; // the three attack parameter sets
@@ -138,7 +141,7 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     motion_list = grass_resource_bundle->motions;
     scale.y = 1.3f;
     variant = 0;
-    ((TObjEnemy *)this)->set_param(12);
+    ((TObjEnemy *)this)->set_param(RT_INDEX_GRASS_ASSASSIN);
     resetTimer = 30;
     timer = resetTimer;
     subtype = 0;
@@ -400,7 +403,7 @@ void TObjGrass::refresh_target() {
             this->target = NULL;
             return;
         }
-        if (this->test_actor_flags(0x10)) {
+        if (this->test_actor_flags(ACTOR_STATUS_CONFUSE)) {
             i = 0;
             best_id = NO_ENTITY_ID;
             Vec v = grass_zero_vector;
@@ -764,7 +767,7 @@ s32 TObjGrass::is_target_in_attack_range() {
         if (target_id < FIRST_ENEMY_ID) {
             t = this->target;
             if (((TObjPlayer *)t)->check_player_flag1() == 1 ||
-                (enable_v2_features == 1 && t->test_actor_flags(0x20))) {
+                (enable_v2_features == 1 && t->test_actor_flags(ACTOR_STATUS_FREEZE))) {
                 T318 = TBL[0];
                 if (IN_RANGE()) {
                     BIND(0)
@@ -1026,7 +1029,7 @@ void TObjGrass::update_charge_attack() {
                     p->set_actor_flags(0x400);
                     p->apply_knockback_from_attacker(this, 2.0f * dmg);
                     if (!is_split_screen() && local_client_id == (u16)p->get_entity_id()) {
-                        TCameraCtrl::set_shake_preset(1);
+                        TCameraCtrl::set_shake_preset(CAMERA_SHAKE_HEAVY);
                     }
                     this->hit_targets[i] = p;
                 }
@@ -1037,7 +1040,7 @@ void TObjGrass::update_charge_attack() {
             f32 spd = 2.0f * prm->move_speed;
             f32 d2;
             f32 t;
-            if (enable_v2_features == 1 && game_difficulty_selection == 3) {
+            if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                 spd *= 2.0f;
             }
             this->enemy_turn_toward_dest((s32)(2.0f * (f32)prm->turn_speed));
@@ -1151,7 +1154,7 @@ void TObjGrass::update_web_attack() {
                 ang.z = -(s32)(RADIANS_TO_ANGLE * atan2_float(v2.x, v2.y));
                 spawn_directional_particle(&this->render_vec, &ang, 202);
                 if (this->action_flags != 4 && !this->target->test_actor_flags(0x4000000)) {
-                    if (enable_v2_features == 1 && game_difficulty_selection == 3) {
+                    if (enable_v2_features == 1 && game_difficulty_selection == DIFFICULTY_ULTIMATE) {
                         target->apply_movement_ailment(0);
                     } else {
                         new TObjGrassWeb(tl_05, target);
@@ -1411,7 +1414,7 @@ void TObjGrassWeb::apply_to_player() {
     this->state = 1;
     player = get_player_by_client_id(this->target_id);
     if ((player != NULL) && player->is_locally_controlled() && player->all_parents_unqueued_for_destruction() &&
-        !player->test_actor_flags(0x800)) {
+        !player->test_actor_flags(ACTOR_FLAG_DEAD)) {
         TObjPlayer::play_effect(player, this->set_params[0], 1);
     }
 }

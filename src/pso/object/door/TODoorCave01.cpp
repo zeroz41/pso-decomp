@@ -175,12 +175,12 @@ void TODoorCave01::update_door_switch_state() {
     QuestObjectEntry st;
     s32 i;
     switch (lock_mode) {
-    case 1:
+    case LOCK_UNLOCKED:
         play_door_sound();
         door_flags |= LIGHT_LIT_MASK | 1;
         lit_count = 4;
         break;
-    case 2:
+    case LOCK_SWITCH:
         door_flags &= ~LIGHT_LIT_MASK;
         lit_count = 4 - switch_count;
         for (i = 0; i < switch_count; i++) {
@@ -193,13 +193,13 @@ void TODoorCave01::update_door_switch_state() {
         }
         if (lit_count == 4) {
             play_door_sound();
-            door_flags |= 1;
+            door_flags |= DOOR_FLAG_UNLOCKED;
         } else {
-            door_flags &= ~1;
+            door_flags &= ~DOOR_FLAG_UNLOCKED;
         }
         break;
-    case 3:
-        if (door_flags & 1) {
+    case LOCK_SWITCH_LATCH:
+        if (door_flags & DOOR_FLAG_UNLOCKED) {
             door_flags |= LIGHT_LIT_MASK;
             break;
         }
@@ -215,7 +215,7 @@ void TODoorCave01::update_door_switch_state() {
         }
         if (lit_count == 4) {
             play_door_sound();
-            door_flags |= 1;
+            door_flags |= DOOR_FLAG_UNLOCKED;
             if (set_entry != NULL && access_object_saved_state(&st, 1) != 0) {
                 st.flags = 1;
                 send_state(&st);
@@ -230,8 +230,8 @@ void TODoorCave01::update_door_switch_state() {
 }
 
 void TODoorCave01::update_closed() {
-    if ((door_flags & 1) && is_any_player_within_radius_xz(4900.0f) == 1) {
-        object_state = 1;
+    if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f) == 1) {
+        object_state = DOOR_OPENING;
         set_indexed_flags(0, 8);
         play_sound_effect(0x42807, &position, 0, 0);
     }
@@ -249,8 +249,8 @@ void TODoorCave01::update_closed() {
 }
 
 void TODoorCave01::update_open() {
-    if ((u8) !(door_flags & 1) == 1 || is_any_player_within_radius_xz(10000.0f) != 1) {
-        object_state = 3;
+    if ((u8) !(door_flags & DOOR_FLAG_UNLOCKED) == 1 || is_any_player_within_radius_xz(10000.0f) != 1) {
+        object_state = DOOR_CLOSING;
         clear_player_status_flag(0, 8);
         play_sound_effect(0x42807, &position, 0, 0);
     }
@@ -259,17 +259,17 @@ void TODoorCave01::update_open() {
 s32 TODoorCave01::init_door_switch_binding() {
     switch_id = set_params[0];
     if (switch_id > 256) {
-        lock_mode = 0;
+        lock_mode = LOCK_LOCKED;
     } else if (switch_id < 0) {
-        lock_mode = 1;
+        lock_mode = LOCK_UNLOCKED;
     } else if (set_params[2] < 0) {
         if (get_main_phase() == MAIN_PHASE_ONLINE || is_split_screen_active() == 1) {
-            lock_mode = 3;
+            lock_mode = LOCK_SWITCH_LATCH;
         } else {
-            lock_mode = 2;
+            lock_mode = LOCK_SWITCH;
         }
     } else {
-        lock_mode = 2;
+        lock_mode = LOCK_SWITCH;
     }
     return switch_id;
 }

@@ -26,6 +26,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/system/task/TMainTask.h"
 #include "ArrayCount.h"
+#include "pso/system/Difficulty.h"
 
 const char *TBoss4Thanks::class_name = "TBoss4Thanks";
 extern "C" {
@@ -67,7 +68,7 @@ s32 any_player_has_listed_item(void) {
 }
 
 s32 TBoss4Thanks::check_ready() {
-    if (((s32)game_difficulty_selection == 0) ||
+    if (((s32)game_difficulty_selection == DIFFICULTY_NORMAL) ||
         ((get_main_phase() == MAIN_PHASE_OFFLINE_GAME) && !is_split_screen()) || !any_player_has_listed_item()) {
         return 0;
     }

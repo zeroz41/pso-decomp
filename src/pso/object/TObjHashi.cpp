@@ -220,7 +220,7 @@ TObjHashi::TObjHashi(TObject *parent, ObjectSetData *set_data) : TObjHashiBase(p
     model = get_bml_model(bml_resource, 0);
     texlist = get_bml_texlist(bml_resource, 0);
     init_collision_body_parts(this, hashi_collision_bodies, 1);
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
@@ -254,7 +254,7 @@ TObjHashiVersus1::TObjHashiVersus1(TObject *parent, ObjectSetData *set_data) : T
     model = get_bml_model(bml_resource, 0);
     texlist = get_bml_texlist(bml_resource, 0);
     init_collision_body_parts(this, hashi_versus1_collision_bodies, 2);
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 
@@ -289,7 +289,7 @@ TObjHashiVersus2::TObjHashiVersus2(TObject *parent, ObjectSetData *set_data) : T
     model = get_bml_model(bml_resource, 0);
     texlist = get_bml_texlist(bml_resource, 0);
     init_collision_body_parts(this, hashi_versus2_collision_bodies, 2);
-    actorFlags |= 0x40000000;
+    actorFlags |= ACTOR_FLAG_OBJECT;
     register_object_by_id();
 }
 

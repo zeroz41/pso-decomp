@@ -91,38 +91,38 @@ void TWindowInputNumber::run_task() {
     if (!is_confirmed() && !(inputFlags & 0x40) && is_open_and_unblocked()) {
         if (inputFlags & 0x10) {
             input = &controller_input_state.controllers[port];
-            if (test_buttons_press_or_repeat(input, 0x10, 6, 1) || is_locked(0x10)) {
+            if (test_buttons_press_or_repeat(input, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
                 update_value();
             }
-            if (test_buttons_press_or_repeat(input, 0x20, 6, 1) || is_locked(0x20)) {
+            if (test_buttons_press_or_repeat(input, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
                 update();
             }
-            if (test_buttons_press_or_repeat(input, 0x40, 6, 1) || is_locked(0x40)) {
+            if (test_buttons_press_or_repeat(input, BUTTON_LEFT, 6, 1) || is_locked(BUTTON_LEFT)) {
                 move_cursor_next();
             }
-            if (test_buttons_press_or_repeat(input, 0x80, 6, 1) || is_locked(0x80)) {
+            if (test_buttons_press_or_repeat(input, BUTTON_RIGHT, 6, 1) || is_locked(BUTTON_RIGHT)) {
                 handle_decrement();
             }
         } else {
             pad = &controller_input_state.controllers[port];
-            if (test_buttons_press_or_repeat_color(pad, 0x10, 6, 1) || is_locked(0x10)) {
+            if (test_buttons_press_or_repeat_color(pad, BUTTON_UP, 6, 1) || is_locked(BUTTON_UP)) {
                 update_value();
             }
-            if (test_buttons_press_or_repeat_color(pad, 0x20, 6, 1) || is_locked(0x20)) {
+            if (test_buttons_press_or_repeat_color(pad, BUTTON_DOWN, 6, 1) || is_locked(BUTTON_DOWN)) {
                 update();
             }
-            if (test_buttons_press_or_repeat_color(pad, 0x40, 6, 1) || is_locked(0x40)) {
+            if (test_buttons_press_or_repeat_color(pad, BUTTON_LEFT, 6, 1) || is_locked(BUTTON_LEFT)) {
                 move_cursor_next();
             }
-            if (test_buttons_press_or_repeat_color(pad, 0x80, 6, 1) || is_locked(0x80)) {
+            if (test_buttons_press_or_repeat_color(pad, BUTTON_RIGHT, 6, 1) || is_locked(BUTTON_RIGHT)) {
                 handle_decrement();
             }
         }
         context = &controller_input_state.controllers[port];
-        if (test_pressed_buttons_packed(context, 4) || test_input_flag(4)) {
+        if (test_pressed_buttons_packed(context, BUTTON_A) || test_input_flag(4)) {
             confirm_input();
         }
-        if (test_pressed_buttons_packed(context, 2) || test_input_flag(2)) {
+        if (test_pressed_buttons_packed(context, BUTTON_B) || test_input_flag(2)) {
             mark_confirmed();
         }
     }

@@ -12,11 +12,31 @@ struct TObjPlayer;
 struct CameraViewParams;
 struct CharacterSelectionRequest;
 
+// Registry slots of camera_controller_registry (the controller camera_controller_factories
+// makes for each). The follow camera takes one slot per split-screen view, from CAMERA_MODE_FOLLOW.
+enum camera_mode_id {
+    CAMERA_MODE_FOLLOW = 0,
+    CAMERA_MODE_DEBUG_ORBIT = 4,
+    CAMERA_MODE_SCRIPTED = 5,
+    CAMERA_MODE_DEBUG_VIEW = 6,
+    CAMERA_MODE_ORBIT = 7,
+    CAMERA_MODE_CREATION = 8,
+    CAMERA_MODE_FIXED = 9,
+    CAMERA_MODE_WATCH_PLAYER = 10,
+    CAMERA_MODE_VOL_OPT = 11,
+    CAMERA_MODE_VOL_OPT_FOLLOW = 12,
+    CAMERA_MODE_COUNT = 13,
+};
+
+// set_shake_preset's shakes: light (20 frames, amplitude 0.0175), heavy (30 frames, 0.175) and
+// the quest opcode cam_quake's (30 frames, 0.05).
+enum camera_shake_preset_id { CAMERA_SHAKE_LIGHT = 0, CAMERA_SHAKE_HEAVY = 1, CAMERA_SHAKE_QUAKE = 2 };
+
 // The request a scripted or event camera hands over (get_params, and the
 // buffer set_active_camera_pose_from_params reads): where to put the eye,
 // what to look at and the field of view.
 struct CameraParams {
-    s32 controller_variant; // update_target_from_state selects controller 9 + this
+    s32 controller_variant; // update_target_from_state selects controller CAMERA_MODE_FIXED + this
     s32 pad_04;
     s32 pad_08;
     f32 pad_0C;
@@ -35,13 +55,52 @@ struct CameraParams {
     u8 pad_46[0x2];
 };
 
+// Bits of CameraViewState::flags.
+enum camera_view_flag_id {
+    // An event camera request is in params: update_target_from_state selects its
+    // controller and the controller takes the params (apply_camera_params(0)).
+    CAMERA_VIEW_FLAG_PARAMS_BEGIN = 0x2,
+    // activate_camera_mode forced a controller; cleared by restore_player_cameras.
+    CAMERA_VIEW_FLAG_MODE_FORCED = 0x4,
+    // Cleared by release_photon_blast_camera; like a forced mode while set.
+    CAMERA_VIEW_FLAG_PHOTON_BLAST = 0x8,
+    // A forced camera ended this frame: the previous controller comes back and
+    // the view snaps to it.
+    CAMERA_VIEW_FLAG_RESTORE = 0x20,
+    // The active controller changed the field of view this frame.
+    CAMERA_VIEW_FLAG_FOV_CHANGED = 0x40,
+    // The frame after CAMERA_VIEW_FLAG_PARAMS_HELD: the controller gets
+    // apply_camera_params(1) and the previous controller comes back.
+    CAMERA_VIEW_FLAG_PARAMS_END = 0x80,
+    // The frame after CAMERA_VIEW_FLAG_PARAMS_BEGIN; params is kept.
+    CAMERA_VIEW_FLAG_PARAMS_HELD = 0x100,
+    // CameraViewParams::apply set view_params: the view uses its screen center
+    // and scissor until reset_viewport_scissor.
+    CAMERA_VIEW_FLAG_VIEW_PARAMS_APPLIED = 0x200,
+    // Between CameraViewParams::begin_override and end_view_override.
+    CAMERA_VIEW_FLAG_VIEW_OVERRIDE = 0x400,
+    // reset_cameras_to_actor retargeted a camera this frame: the controller is
+    // not run and the view snaps.
+    CAMERA_VIEW_FLAG_RETARGETED = 0x800,
+    // One bit per split-screen view (<< view): set for the views that do not
+    // snap on a restore or retarget.
+    CAMERA_VIEW_FLAG_KEEP_VIEW_0 = 0x1000,
+    CAMERA_VIEW_FLAG_KEEP_VIEW_1 = 0x2000,
+    CAMERA_VIEW_FLAG_KEEP_VIEW_2 = 0x4000,
+    CAMERA_VIEW_FLAG_KEEP_VIEW_3 = 0x8000,
+};
+
+// TCameraCtrl::camera_mode is the split-screen view being run and drawn (0 to 3), or this
+// while the full screen is drawn over the views (window positions are then not moved into a view).
+enum camera_view_id { CAMERA_VIEW_FULL_SCREEN = 100 };
+
 // Which registered controller drives the view and the requests pending on it.
 struct CameraViewState {
     u8 controller;          // registry index of the active controller
     u8 previous_controller; // put back when a forced camera mode ends
     u16 spectate_client;    // client cycle_spectate_target last switched to
     s32 controller_count;   // registry slots the constructor filled
-    s32 flags;
+    s32 flags;              // camera_view_flag_id bits
 };
 
 // A 3x4 view matrix, as the camera builds it each frame for each view.
@@ -130,7 +189,7 @@ public:
     static void reset_up_vector();
     static void clear_pose_snap_flags();
     static s32 is_view_offset();
-    // Bit 0x400 of view_state.flags.
+    // CAMERA_VIEW_FLAG_VIEW_OVERRIDE of view_state.flags.
     static s32 is_view_override_active();
     // The active controller's registry index.
     static u16 get_active_controller();
@@ -208,7 +267,7 @@ extern Vec camera_pitch_rotated_up_vector;
 // The camera task; NULL until TCameraCtrl::create makes it.
 extern TCameraCtrl *camera_ctrl_instance;
 // One controller per registry slot, made by the constructor.
-extern TCameraController *camera_controller_registry[13];
+extern TCameraController *camera_controller_registry[CAMERA_MODE_COUNT];
 // The Ninja camera the view matrix is built from each frame: the camera
 // position and the direction to its target.
 extern NJS_CAMERA ninja_camera;

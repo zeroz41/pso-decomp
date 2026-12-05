@@ -22,6 +22,7 @@
 #include "pso/technique/TechniqueId.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TTecResta::class_name = "TTecResta";
 
@@ -35,7 +36,7 @@ RecoveryEffectRow resta_self_recovery_effect_table[3] = {
 
 void TTecReverser::apply_to_target(TObjChara *target) {
     DirectAttackPayload hit;
-    hit.kind = 8;
+    hit.kind = ATTACK_KIND_REVIVE;
     hit.power = params.power;
     target->receive_direct_attack(source, hit, 0, -1, -1);
     new TDelayedSoundEffect(&target->position, 45, 0x4002AD13, tl_07);
@@ -126,7 +127,7 @@ void TTecResta::apply_to_player(TObjPlayer *player) {
     if (player->is_script_controlled()) {
         return;
     }
-    hit.kind = 6;
+    hit.kind = ATTACK_KIND_HEAL;
     hit.power = params.power;
     if (!is_split_screen()) {
         TWindowCtrl::show_party_effect(source->get_entity_id(), player->get_entity_id(), 6);

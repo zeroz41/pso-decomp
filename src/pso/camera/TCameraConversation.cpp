@@ -1,4 +1,4 @@
-// The fixed camera (mode 9), the conversation camera that drives it, and the
+// The fixed camera (CAMERA_MODE_FIXED), the conversation camera that drives it, and the
 // quest cam_pan camera.
 #include "types.h"
 #include "pso/camera/TCameraConversation.h"
@@ -130,7 +130,7 @@ void TCameraPan::create(Vec *goal, s32 frames, s32 hold_frames) {
 
 TCameraConversation::TCameraConversation(s32 view, s32 destination, TObject *parent) : TObject(parent) {
     this->destination = destination;
-    activate_camera_mode(9);
+    activate_camera_mode(CAMERA_MODE_FIXED);
     if (is_split_screen()) {
         Vec *split_position = camera_ctrl_instance->get_split_pos(view);
         VecCopy(&position, split_position);

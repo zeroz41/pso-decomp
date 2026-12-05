@@ -23,6 +23,7 @@
 #include "pso/system/SoundEffect.h"
 #include "pso/ui/window/HeadingEntry.h"
 #include "fused.h"
+#include "pso/player/PlayerClassFlags.h"
 
 SubCustomSelectWindowLayout window_sub_custom_select_layout_entries = {
     3,
@@ -80,23 +81,25 @@ void TWindowSubCustomSelect::handle_grid_navigation() {
     u8 rows;
     ControllerInputContext *window_choice_setting;
     window_choice_setting = &controller_input_state.controllers[is_player_input_active(((s32)this->client_index))];
-    if (test_buttons_press_or_repeat(window_choice_setting, 0xF0, 6, 1) ||
-        test_buttons_press_or_repeat(&controller_input_state.keyboard, 0xF0, 6, 1)) {
+    if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6,
+                                     1) ||
+        test_buttons_press_or_repeat(&controller_input_state.keyboard,
+                                     BUTTON_UP | BUTTON_DOWN | BUTTON_LEFT | BUTTON_RIGHT, 6, 1)) {
         play_sound_effect(0x54100, 0, 0, 0);
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x10, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x10, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_UP, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_UP, 6, 1)) {
             this->row = (this->row - 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x20, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x20, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_DOWN, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_DOWN, 6, 1)) {
             this->row = (this->row + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x80, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x80, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_RIGHT, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_RIGHT, 6, 1)) {
             this->column = (this->column + 1);
         }
-        if (test_buttons_press_or_repeat(window_choice_setting, 0x40, 6, 1) ||
-            test_buttons_press_or_repeat(&controller_input_state.keyboard, 0x40, 6, 1)) {
+        if (test_buttons_press_or_repeat(window_choice_setting, BUTTON_LEFT, 6, 1) ||
+            test_buttons_press_or_repeat(&controller_input_state.keyboard, BUTTON_LEFT, 6, 1)) {
             this->column = (this->column - 1);
         }
         column_now = this->column;
@@ -203,12 +206,12 @@ void TWindowSubCustomSelect::run_task() {
     if (!this->is_active()) {
         handle_grid_navigation();
         context = &controller_input_state.controllers[controller_index];
-        if (test_pressed_buttons_packed(context, 4) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 4)) {
+        if (test_pressed_buttons_packed(context, BUTTON_A) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_A)) {
             handle_decide();
         }
-        if (test_pressed_buttons_packed(context, 2) ||
-            test_controller_flag_4c_color(&controller_input_state.keyboard, 2)) {
+        if (test_pressed_buttons_packed(context, BUTTON_B) ||
+            test_controller_flag_4c_color(&controller_input_state.keyboard, BUTTON_B)) {
             handle_cancel();
         }
     }
@@ -259,7 +262,7 @@ TWindowSubCustomSelect::TWindowSubCustomSelect(s32 client)
     if (q == NULL) {
         return;
     }
-    if (q->classFlags & 0x10) {
+    if (q->classFlags & CLASS_FLAG_ANDROID) {
         action_table = custom_select_android_action_table;
     } else {
         action_table = custom_select_organic_action_table;

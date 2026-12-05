@@ -27,6 +27,7 @@
 #include "pso/object/base/TObjCharaHelpers.h"
 #include <ginja/MatrixVector.h>
 #include "AngleUnits.h"
+#include "pso/object/base/AttackKind.h"
 
 TObjNanoDragoSingleBeam::TObjNanoDragoSingleBeam(Vec *origin, Vec *target_pos, s32 trail, TObjEneNanoDrago *owner)
     : TObjCollidable(tl_06) {
@@ -132,12 +133,12 @@ void TObjNanoDragoSingleBeam::hit_object_in_radius(TObjChara *target, TObjCollid
         nano_drago_single_beam_speed * nano_drago_single_beam_speed) {
         return;
     }
-    DirectAttackPayload payload = { 0, 0.0f };
+    DirectAttackPayload payload = { ATTACK_KIND_PHYSICAL, 0.0f };
     payload.power = nano_drago_single_beam_power;
     target->receive_direct_attack(shooter, payload, 0, -1, -1);
     if (shooter != NULL) {
         TObjEneNanoDrago *nano_drago = static_cast<TObjEneNanoDrago *>(shooter);
-        if (target->actorFlags & 0x800) {
+        if (target->actorFlags & ACTOR_FLAG_DEAD) {
             nano_drago->request_growth();
         }
         if (!is_split_screen() && local_client_id == target->get_entity_id()) {

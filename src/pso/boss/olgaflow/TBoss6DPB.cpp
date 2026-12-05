@@ -20,6 +20,7 @@
 #include <ginja/MatrixTransforms.h>
 #include "pso/system/SoundEffect.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/object/base/AttackKind.h"
 
 const char *TBoss6DPB::class_name = "TBoss6DPB";
 const char *TDPBShower::class_name = "TDPBShower";
@@ -93,7 +94,7 @@ void TBoss6DPB::apply_shower_damage_to_players() {
                     damage = (f32)damage * power_scale;
                 }
                 s32 r = TBoss6PlotFalz::rand_vary_count(damage, 0.1f);
-                attack.kind = 0;
+                attack.kind = ATTACK_KIND_PHYSICAL;
                 attack.power = r;
                 player->receive_direct_attack(owner, attack, 0, -1, -1);
                 create_TDPBShower(tl_02, &player->position);

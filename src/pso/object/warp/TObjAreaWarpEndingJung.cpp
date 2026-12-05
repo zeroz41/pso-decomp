@@ -94,6 +94,7 @@
 #include "pso/ui/hud/SplitScreenQuery.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/system/TextGroup.h"
 
 // The table is 4-aligned in the original, so its entries are float pairs, not s64.
 
@@ -278,11 +279,11 @@ s32 TObjWarpBase::is_warp_enabled() {
 }
 
 s32 TObjWarpBase::is_choice_confirmed() {
-    return test_pressed_buttons_packed(&controller_input_state.controllers[0], 4);
+    return test_pressed_buttons_packed(&controller_input_state.controllers[0], BUTTON_A);
 }
 
 s32 TObjWarpBase::is_choice_confirmed_by(s32 client_id) {
-    return test_pressed_buttons_packed(&controller_input_state.controllers[client_id], 4);
+    return test_pressed_buttons_packed(&controller_input_state.controllers[client_id], BUTTON_A);
 }
 
 const char *TObjMapWarp::class_name = "TObjMapWarp";
@@ -325,7 +326,7 @@ void TObjMapWarp::closePlayerWindow(u16 slot) {
 void TObjMapWarp::open_confirm_window(s32 client_id) {
     if (playerPopups[client_id] == NULL) {
         playerPopups[client_id] = create_window_menu(get_window_layout_position(51), 1, client_id);
-        playerPopups[client_id]->add_text_entry(get_localized_text_entry(9, 37), 2, 0, -1);
+        playerPopups[client_id]->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, 37), 2, 0, -1);
         playerPopups[client_id]->calc_window_size();
         playerPopups[client_id]->align_menu_entry_positions();
         playerPopups[client_id]->set_flag70_bit10();
@@ -505,7 +506,7 @@ void TObjAreaWarp::open_confirm_window(s32 client_id) {
 
     if (this->menu_window == NULL) {
         this->menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
-        if (get_game_play_mode() == 1) {
+        if (get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) {
             this->menu_window->add_text_entry(get_area_title(), 2, 0, -1);
         } else {
             this->menu_window->add_text_entry(get_floor_destination_name(get_floor_area(this->dest_floor)), 2, 0, -1);
@@ -627,7 +628,7 @@ TObjAreaWarpForest::TObjAreaWarpForest(TObject *parent, ObjectSetData *set_data)
     beam_frame = 0.0f;
     beam_rotation = 0;
     set_params[2] %= 2;
-    if ((get_game_play_mode() == 1) && (set_params[2] == 0)) {
+    if ((get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && (set_params[2] == 0)) {
         queue_destruction();
         return;
     }
@@ -913,9 +914,9 @@ void TObjAreaWarpEnding::open_confirm_window(s32 client_id) {
     if (this->menu_window == NULL) {
         this->menu_window = create_window_menu(get_window_layout_position(51), 1, client_id);
         if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
-            this->menu_window->add_text_entry(get_localized_text_entry(9, 38), 3, 0, -1);
+            this->menu_window->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, 38), 3, 0, -1);
         } else {
-            this->menu_window->add_text_entry(get_localized_text_entry(9, 35), 2, 0, -1);
+            this->menu_window->add_text_entry(get_localized_text_entry(TEXT_GROUP_FLOOR_NAMES, 35), 2, 0, -1);
         }
         this->menu_window->calc_window_size();
         this->menu_window->align_menu_entry_positions();
