@@ -6,7 +6,7 @@
 
 struct BmlResource;
 
-// The lobby pumpkin: grows in while the Halloween lobby theme (5) runs and
+// The lobby pumpkin: grows in while the LOBBY_EVENT_HALLOWEEN theme runs and
 // shrinks away when it ends.
 struct TObjKabochaLobby : public TObjMapObject {
     TObjKabochaLobby(TObject *parent, ObjectSetData *set_data);

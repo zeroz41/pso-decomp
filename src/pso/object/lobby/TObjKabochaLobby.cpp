@@ -3,6 +3,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 #include "pso/object/lobby/TLobbyEventTheme.h"
 #include <ginja/TextureState.h>
 #include "pso/system/BmlResource.h"
@@ -24,7 +25,7 @@ NJS_TEXLIST *TObjKabochaLobby::lobby_texlist;
 TObjKabochaLobby::TObjKabochaLobby(TObject *parent, ObjectSetData *set_data) : TObjMapObject(parent) {
     m_name = obj_kabocha_lobby_class_name;
     apply_object_set_data(set_data);
-    if (TLobby::get_filtered_event_theme() == 5) {
+    if (TLobby::get_filtered_event_theme() == LOBBY_EVENT_HALLOWEEN) {
         state = 3;
     } else {
         state = 0;
@@ -55,7 +56,7 @@ void *TObjKabochaLobby::create(ObjectSetData *set_data) {
 void TObjKabochaLobby::run_task() {
     switch (state) {
     case 0:
-        if (TLobby::get_filtered_event_theme() == 5) {
+        if (TLobby::get_filtered_event_theme() == LOBBY_EVENT_HALLOWEEN) {
             state = 2;
         }
         break;
@@ -75,7 +76,7 @@ void TObjKabochaLobby::run_task() {
         break;
     case 3:
     default:
-        if (TLobby::get_filtered_event_theme() != 5) {
+        if (TLobby::get_filtered_event_theme() != LOBBY_EVENT_HALLOWEEN) {
             state = 1;
         }
         break;

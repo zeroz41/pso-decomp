@@ -6,7 +6,7 @@
 
 struct BmlResource;
 
-// The lobby wedding bell: shown while the wedding lobby theme (10) runs,
+// The lobby wedding bell: shown while the LOBBY_EVENT_WEDDING theme runs,
 // its roof drawn still and the bell swinging on a looped motion.
 struct TObjWeddingLobby : public TObjMapObject {
     TObjWeddingLobby(TObject *parent, ObjectSetData *set_data);

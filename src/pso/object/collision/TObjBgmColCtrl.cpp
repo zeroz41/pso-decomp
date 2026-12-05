@@ -4,6 +4,7 @@
 #include "pso/object/collision/TObjBgmColCtrl.h"
 #include "pso/audio/MusicControl.h"
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 
 #include "pso/map/FloorArea.h"
 #include "pso/system/task/TObject.h"
@@ -157,7 +158,7 @@ void TObjPlayer::set_camera_mode(s32 zone) {
 TObjBgmColCtrl::TObjBgmColCtrl(TObject *parent) : TObject(parent) {
     this->m_name = bgm_col_ctrl_name;
     this->start_delay = 3;
-    bgm_col_ctrl_current_theme_id = 0;
+    bgm_col_ctrl_current_theme_id = LOBBY_EVENT_NONE;
 }
 
 TObjBgmColCtrl::~TObjBgmColCtrl() {
@@ -214,33 +215,33 @@ void TObjBgmColCtrl::play_lobby_theme_music() {
         bgm_col_ctrl_current_theme_id = TLobby::event_theme_id;
     } else {
         name = names[0];
-        bgm_col_ctrl_current_theme_id = 0;
+        bgm_col_ctrl_current_theme_id = LOBBY_EVENT_NONE;
     }
     switch (bgm_col_ctrl_current_theme_id) {
-    case 1:
+    case LOBBY_EVENT_CHRISTMAS:
         play_area_music("Jinglebell.adx");
         break;
-    case 7:
+    case LOBBY_EVENT_NEW_YEAR:
         play_area_music("Zarathustra.adx");
         break;
-    case 3:
-    case 9:
+    case LOBBY_EVENT_VALENTINE:
+    case LOBBY_EVENT_WHITE_DAY:
         play_area_music("Valentine.adx");
         break;
-    case 4:
+    case LOBBY_EVENT_EASTER:
         play_area_music("Easter.adx");
         break;
-    case 5:
+    case LOBBY_EVENT_HALLOWEEN:
         play_area_music("HALLOWEEN.adx");
         break;
-    case 6:
+    case LOBBY_EVENT_SONIC:
         play_area_music("open.adx");
         break;
     case 12:
     case 14:
         play_area_music("Event.adx");
         break;
-    case 10:
+    case LOBBY_EVENT_WEDDING:
         play_area_music("WEDDING.adx");
         break;
     default:

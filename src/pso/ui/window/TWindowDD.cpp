@@ -321,7 +321,7 @@ TWindowDD::TWindowDD(TObject *parent, WordSelectMessage *result) : TObject(paren
     }
     mode_window = TWindowWordSelectMode::create();
     number_window = 0;
-    dialog_state = 0;
+    dialog_state = WORD_SELECT_CHOOSING;
     pending_transition = 0;
     state = 0;
     next_state = 0;
@@ -381,9 +381,9 @@ void TWindowDD::run_task() {
         scroll_bar->set_first_index(cur->get_scroll_top());
     }
     switch (dialog_state) {
-    case 2:
+    case WORD_SELECT_FINISHED:
         break;
-    case 1:
+    case WORD_SELECT_CONFIRMING:
         mode_window->handle_input();
         done = 0;
         if (this->test_input_flag_4()) {
@@ -414,7 +414,7 @@ void TWindowDD::run_task() {
             done = 1;
         }
         if (done != 0) {
-            dialog_state = 0;
+            dialog_state = WORD_SELECT_CHOOSING;
             mode_window->hide_selection();
             cur->enable_input();
             if (message.count > 0) {
@@ -422,12 +422,12 @@ void TWindowDD::run_task() {
             }
         }
         break;
-    case 0:
+    case WORD_SELECT_CHOOSING:
         switch (pending_transition) {
         case 0:
             if (dialog_locked != 1 && TWindowDD_check_input_mask(&menu_index, 0x80)) {
                 TWindowDD::spawn_window();
-                dialog_state = 1;
+                dialog_state = WORD_SELECT_CONFIRMING;
                 mode_window->set_clamped_selection(word_windows[depth]->get_selected_row());
                 cur->disable_input();
                 copy_chat_entry(&final_message, &message);

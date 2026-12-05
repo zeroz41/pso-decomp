@@ -4,6 +4,7 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 #include "pso/player/TObjPlayer.h"
 
 const char *obj_particle_lobby_class_name = "TObjParticleLobby";
@@ -39,34 +40,34 @@ void TObjParticleLobby::setup_emitter() {
     flags = 0;
     switch (set_params[0]) {
     case 1:
-        event_theme = 1;
+        event_theme = LOBBY_EVENT_CHRISTMAS;
         break;
     case 2:
-        event_theme = 5;
+        event_theme = LOBBY_EVENT_HALLOWEEN;
         break;
     case 3:
-        event_theme = 7;
+        event_theme = LOBBY_EVENT_NEW_YEAR;
         break;
     case 4:
-        event_theme = 3;
+        event_theme = LOBBY_EVENT_VALENTINE;
         break;
     case 5:
-        event_theme = 9;
+        event_theme = LOBBY_EVENT_WHITE_DAY;
         break;
     case 6:
-        event_theme = 8;
+        event_theme = LOBBY_EVENT_SAKURA;
         break;
     case 7:
-        event_theme = 4;
+        event_theme = LOBBY_EVENT_EASTER;
         break;
     case 8:
-        event_theme = 10;
+        event_theme = LOBBY_EVENT_WEDDING;
         break;
     case 9:
-        event_theme = 11;
+        event_theme = LOBBY_EVENT_MOMIJI;
         break;
     default:
-        event_theme = 0;
+        event_theme = LOBBY_EVENT_NONE;
         break;
     }
     if (event_theme == get_event_theme_index()) {
@@ -177,14 +178,14 @@ void TObjParticleLobby::render() {}
 void TObjParticleLobby::demo_step() {}
 
 // The lobby's event theme as this object's set data numbers it: theme 12
-// shows the default (0) set and theme 13 the one for 8.
+// shows the LOBBY_EVENT_NONE set and theme 13 the LOBBY_EVENT_SAKURA one.
 s32 TObjParticleLobby::get_event_theme_index() {
     s32 theme = TLobby::get_filtered_event_theme();
     switch (theme) {
     case 12:
-        return 0;
+        return LOBBY_EVENT_NONE;
     case 13:
-        return 8;
+        return LOBBY_EVENT_SAKURA;
     }
     return theme;
 }

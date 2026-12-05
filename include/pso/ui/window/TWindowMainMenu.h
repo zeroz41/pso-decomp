@@ -5,7 +5,46 @@
 #include <stddef.h>
 #include "pso/system/task/TObject.h"
 
-// One row of a main-menu table: item id and the table the item opens (id 0x1F ends a table).
+// Main-menu item ids (also create_submenu's ids). Items 0-28 are named by their help text (TEXT_GROUP_MENU, read by
+// select_main_menu_item_10); an item that can't be used here shows the next id, the greyed-out entry's text
+// (filter_menu_entry; most say the item is not allowed here). 29 and 30 are named by the trade windows create_submenu
+// opens for them.
+enum main_menu_item_id {
+    MAIN_MENU_ITEM_ACTION_PALETTE = 0,
+    MAIN_MENU_ITEM_ACTION_PALETTE_DISABLED = 1,
+    MAIN_MENU_ITEM_EQUIP_AND_ITEMS = 2,
+    MAIN_MENU_ITEM_TECHNIQUE = 3,
+    MAIN_MENU_ITEM_TECHNIQUE_DISABLED = 4,
+    MAIN_MENU_ITEM_SHORTCUTS_AND_CHAT = 5,
+    MAIN_MENU_ITEM_OPTION = 6,
+    MAIN_MENU_ITEM_QUIT = 7,
+    MAIN_MENU_ITEM_QUIT_ONLINE = 8,
+    MAIN_MENU_ITEM_EQUIP = 9,
+    MAIN_MENU_ITEM_EQUIP_DISABLED = 10,
+    MAIN_MENU_ITEM_ITEM = 11,
+    MAIN_MENU_ITEM_AREA_MAP = 12,
+    MAIN_MENU_ITEM_AREA_MAP_DISABLED = 13,
+    MAIN_MENU_ITEM_GUILD_CARD = 14,
+    MAIN_MENU_ITEM_QUEST = 15,
+    MAIN_MENU_ITEM_QUEST_DISABLED = 16,
+    MAIN_MENU_ITEM_SHORTCUT = 17,
+    MAIN_MENU_ITEM_SYMBOL_CHAT = 18,
+    MAIN_MENU_ITEM_SIMPLE_MAIL = 19,
+    MAIN_MENU_ITEM_SIMPLE_MAIL_DISABLED = 20,
+    MAIN_MENU_ITEM_LOG = 21,
+    MAIN_MENU_ITEM_INFORMATION_BOARD = 22,
+    MAIN_MENU_ITEM_MAG = 23,
+    MAIN_MENU_ITEM_MAG_DISABLED = 24,
+    MAIN_MENU_ITEM_STATUS = 25,
+    MAIN_MENU_ITEM_TRADE = 26,
+    MAIN_MENU_ITEM_TRADE_DISABLED = 27,
+    MAIN_MENU_ITEM_TRADE_OFFLINE = 28,
+    MAIN_MENU_ITEM_TRADE_MAIN = 29,
+    MAIN_MENU_ITEM_TRADE_MESSAGE = 30,
+    MAIN_MENU_ITEM_NONE = 31,
+};
+
+// One row of a main-menu table: item id and the table the item opens (MAIN_MENU_ITEM_NONE ends a table).
 struct TWindowMainMenuEntry {
     s16 id;
     s16 pad_2;

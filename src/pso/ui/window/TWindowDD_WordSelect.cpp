@@ -2310,19 +2310,19 @@ extern "C" s32 get_word_message_type(TWindowDD *window, s16 id) {
 s32 TWindowDD::get_mode_code() {
     s32 mode;
     mode = dialog_state;
-    if (mode == 2) {
+    if (mode == WORD_SELECT_FINISHED) {
         return 1;
     }
-    return ((mode - 3) == 0) ? 2 : 0;
+    return ((mode - WORD_SELECT_CLOSED) == 0) ? 2 : 0;
 }
 
 void TWindowDD::set_state() {
-    dialog_state = 3;
+    dialog_state = WORD_SELECT_CLOSED;
     close_all_windows();
 }
 
 void TWindowDD::finish_word_select() {
-    dialog_state = 2;
+    dialog_state = WORD_SELECT_FINISHED;
     copy_chat_entry(output, &message);
     if (selection_confirmed != 0) {
         reset_selection(&message);

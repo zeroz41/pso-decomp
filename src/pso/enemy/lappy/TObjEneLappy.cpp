@@ -41,6 +41,7 @@
 #include "pso/enemy/dd/TObjEneDD_ST.h"
 #include "pso/enemy/dd/TObjEneDD.h"
 #include "pso/network/TLobby.h"
+#include "pso/network/LobbyEventTheme.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include <ginja/TextureState.h>
 #include "pso/object/base/TObjBase.h"
@@ -1017,7 +1018,7 @@ void TObjEneLappy::load_resources() {
     rare = game_difficulty_selection == DIFFICULTY_ULTIMATE;
     if (get_main_phase() == MAIN_PHASE_ONLINE) {
         switch (TLobby::event_theme_id) {
-        case 1:
+        case LOBBY_EVENT_CHRISTMAS:
             lappy_variant_id = 1;
             if (rare) {
                 rappy_bml_resource = new BmlResource(1, &lappy_ap_xs_bml_descriptor, 0, 0, NULL);
@@ -1025,7 +1026,7 @@ void TObjEneLappy::load_resources() {
                 rappy_bml_resource = new BmlResource(1, &lappy_xs_bml_descriptor, 0, 0, NULL);
             }
             break;
-        case 4:
+        case LOBBY_EVENT_EASTER:
             lappy_variant_id = 2;
             if (rare) {
                 rappy_bml_resource = new BmlResource(1, &lappy_ap_es_bml_descriptor, 0, 0, NULL);
@@ -1033,7 +1034,7 @@ void TObjEneLappy::load_resources() {
                 rappy_bml_resource = new BmlResource(1, &lappy_es_bml_descriptor, 0, 0, NULL);
             }
             break;
-        case 5:
+        case LOBBY_EVENT_HALLOWEEN:
             lappy_variant_id = 3;
             if (rare) {
                 rappy_bml_resource = new BmlResource(1, &lappy_ap_hw_bml_descriptor, 0, 0, NULL);

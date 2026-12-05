@@ -22,6 +22,9 @@ enum ChallengeRecordSet {
     RECORD_SET_EP2_SPLIT
 };
 
+// Stages per episode of challenge mode (the split-screen sets have the same stages).
+enum challenge_stage_count { CHALLENGE_EP1_STAGE_COUNT = 9, CHALLENGE_EP2_STAGE_COUNT = 5 };
+
 // Swaps one stage time of a ChallengeRecord.
 void bswap_packet_field(s32 *value);
 
@@ -30,13 +33,14 @@ void bswap_packet_field(s32 *value);
 struct ChallengeRecord {
     u16 title_color;
     s16 pad_2;
-    s32 stage_times[9 + 5 + 9];       // EP1, EP2 and EP1 split-screen stages in turn, obfuscated
+    // EP1, EP2 and EP1 split-screen stages in turn, obfuscated
+    s32 stage_times[CHALLENGE_EP1_STAGE_COUNT + CHALLENGE_EP2_STAGE_COUNT + CHALLENGE_EP1_STAGE_COUNT];
     TObjTombstoneRecord tombstone;    // where the character last died
     TObjTombstoneSpot tombstone_spot; // the split-screen challenge's grave
     ChallengeStageRank ranks[3];      // EP1, EP2 and EP1 split-screen
     char rank_title[12];              // obfuscated
     ChallengeStageRank ep2_split_rank;
-    s32 ep2_split_stage_times[5];
+    s32 ep2_split_stage_times[CHALLENGE_EP2_STAGE_COUNT];
     void bswap();
 };
 
