@@ -28,6 +28,8 @@
 #include "pso/enemy/sorcerer/Re4BitData.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 NJS_OBJECT *re4_bit_model;
 NJS_TEXLIST *re4_bit_texture_list;
@@ -111,9 +113,9 @@ void TObjEneRe4Bit::init() {
     add_dark_attribute();
     movementParameters = &re4_bit_init_params;
     if (enabled == 1) {
-        initialize_enemy_state(32);
+        initialize_enemy_state(RT_INDEX_BEE_R);
     } else {
-        initialize_enemy_state(33);
+        initialize_enemy_state(RT_INDEX_BEE_L);
     }
     wall_reach = 3.0f;
     behavior_flags = 0;

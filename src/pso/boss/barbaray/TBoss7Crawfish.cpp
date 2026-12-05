@@ -47,6 +47,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 const char *bm_boss7_crawfish_model_names[3] = { "minibaru_body.nj", "minibaru_body_b.nj", NULL };
 const char *bm_boss7_crawfish_motion_names[7] = { "begin_begin_body.njm",
@@ -120,12 +121,12 @@ TBoss7Crawfish::TBoss7Crawfish(TObject *parent, EnemyPlacement *set) : TObjEnemy
     add_target_attributes(2);
     apply_set_data(set);
     if (is_small_variant()) {
-        set_param(74);
+        set_param(RT_INDEX_PIG_RAY);
         bind_enemy_combat_stats(register_boss(8), dispatch_shared_handler_b(8), register_object(8));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(8);
         model = get_bml_model(TBoss7Crawfish::shared_resource, 0);
     } else {
-        set_param(75);
+        set_param(RT_INDEX_UL_RAY);
         bind_enemy_combat_stats(register_boss(9), dispatch_shared_handler_b(9), register_object(9));
         params = (Boss7CrawfishParams *)dispatch_shared_handler_a(9);
         model = get_bml_model(TBoss7Crawfish::shared_resource, 1);

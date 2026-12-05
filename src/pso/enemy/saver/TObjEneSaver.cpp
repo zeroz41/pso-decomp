@@ -68,6 +68,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 void calc_velocity_toward_destination(TObjChara *chara, Vec from, Vec to, f32 speed);
 extern "C" {
@@ -160,7 +161,7 @@ TObjEneSaver::TObjEneSaver(TObject *parent, EnemyPlacement *set_data) : TObjEnem
     mode = 0;
     phase = 0;
     variant = 0;
-    set_param(30);
+    set_param(RT_INDEX_DELSABER);
     subtype = 0;
     select_model_record(variant);
     action_table = saver_action_table;

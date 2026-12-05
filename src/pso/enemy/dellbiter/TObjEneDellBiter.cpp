@@ -82,6 +82,7 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 player_stats *dellbiter_boss_stat_handle;
 AttackParams *dell_biter_shared_handler_param;
@@ -224,7 +225,7 @@ void TObjEneDellBiter::init_params() {
     reset_hp(dellbiter_boss_stat_handle, dell_biter_shared_handler_param, dellbiter_object_stat_handle);
     add_dark_attribute();
     movementParameters = &TObjEneDellBiter::param_table;
-    initialize_enemy_state(72);
+    initialize_enemy_state(RT_INDEX_DELBITER);
     wall_reach = 20.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);

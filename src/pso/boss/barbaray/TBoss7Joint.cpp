@@ -19,6 +19,7 @@
 #include "pso/network/TGameProtocol.h"
 #include "pso/system/byteswap.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // The joint's one collision body (init_params copies it), then its class name.
 extern const CollisionBody boss7_joint_collision_body_desc = { { 0.0f, 0.0f, 0.0f }, 50.0f, 0.0f, 0, 0x8003 };
@@ -60,7 +61,7 @@ TBoss7Joint::TBoss7Joint(TObject *parent, u16 id, s16 set_index, Vec *position, 
     this->set_index = set_index;
     source_position = position;
     this->index = index;
-    initialize_enemy_state(73);
+    initialize_enemy_state(RT_INDEX_BARBA_RAY);
     init_params();
 }
 

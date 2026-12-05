@@ -70,6 +70,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
 extern "C" {
 // The Moja passes its behaviour parameters too; enemy_pursue_point does not read them.
 f32 enemy_pursue_point(TObjEnemy *enemy, s32 turn_speed, Vec point, BattleMovementParams *params, f32 speed, f32 step);
@@ -1335,19 +1336,19 @@ void TObjEneMoja::select_rare_variant() {
     v = variant;
     if (v >= 1) {
         variant = 1;
-        set_param(2);
+        set_param(RT_INDEX_HILDEBLUE);
         bindModel(2);
         return;
     }
     if (v <= 0) {
         if (random_ratio() < 0.002f) {
             variant = 1;
-            set_param(2);
+            set_param(RT_INDEX_HILDEBLUE);
             bindModel(2);
             return;
         }
         variant = 0;
-        set_param(1);
+        set_param(RT_INDEX_HILDEBEAR);
         bindModel(1);
     }
 }

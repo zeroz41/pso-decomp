@@ -210,6 +210,7 @@
 #include "pso/item/Meseta.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // This unit's .sbss, in address order.
 ObjectSetData *item_object_set_data;

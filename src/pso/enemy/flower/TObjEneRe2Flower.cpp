@@ -43,6 +43,8 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/audio/SoundRequests.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 const char *re2_flower_class_name = re2_flower_class_name_string;
 // The variant's movement block (dispatch_shared_handler_a of re2_flower_param_ids), set by the constructor.
@@ -166,11 +168,11 @@ TObjEneRe2Flower::TObjEneRe2Flower(TObject *parent, EnemyPlacement *setData) : T
     }
     movementParameters = &re2_flower_setup_data;
     if (is_tower_variant()) {
-        initialize_enemy_state(83);
+        initialize_enemy_state(RT_INDEX_DEL_LILY);
     } else if (is_rare_variant()) {
-        initialize_enemy_state(14);
+        initialize_enemy_state(RT_INDEX_NAR_LILY);
     } else {
-        initialize_enemy_state(13);
+        initialize_enemy_state(RT_INDEX_POISON_LILY);
     }
     wall_reach = re2_flower_five;
     enemy_init_acquire_period(30);

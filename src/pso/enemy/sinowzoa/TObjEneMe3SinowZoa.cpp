@@ -82,6 +82,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // load_resources fills these per kind (0 and 1) from register_boss,
 // dispatch_shared_handler_b, register_object and
@@ -607,12 +608,12 @@ s32 TObjEneMe3SinowZoa::is_alternate_variant() {
 void TObjEneMe3SinowZoa::init_variant() {
     if (is_alternate_variant()) {
         texlist = &me3_sinow_zoa_alternate_texture_list;
-        initialize_enemy_state(70);
+        initialize_enemy_state(RT_INDEX_SINOW_ZELE);
         this->kind_index = 1;
         return;
     }
     texlist = me3_sinow_zoa_bml_resource->models->texlist;
-    initialize_enemy_state(69);
+    initialize_enemy_state(RT_INDEX_SINOW_ZOA);
     this->kind_index = 0;
 }
 

@@ -51,6 +51,7 @@
 #include "AngleUnits.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern player_stats **shark_resource_node;
 extern AttackParams **shark_resource_buf;
@@ -145,15 +146,15 @@ void TObjEneShark::apply_clamped_mode_param() {
     switch ((s32)subtype) {
     case 2:
         variant = 1;
-        set_param(18);
+        set_param(RT_INDEX_GUIL_SHARK);
         return;
     case 1:
         variant = 0;
-        set_param(17);
+        set_param(RT_INDEX_PAL_SHARK);
         return;
     default:
         variant = 2;
-        set_param(16);
+        set_param(RT_INDEX_EVIL_SHARK);
         return;
     }
 }

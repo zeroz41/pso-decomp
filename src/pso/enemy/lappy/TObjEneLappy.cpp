@@ -46,6 +46,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
 extern "C" const char rappy_variant_na_name[3] = "NA";
 
 // The Rag Rappy archive and its event variants (xs Christmas, es Easter, hw Halloween, picked by
@@ -362,7 +363,7 @@ s32 TObjEneLappy::advance_flee_step() {
 
 void TObjEneLappy::play_walk_sound() {
     if ((requested_action == 3) && (is_passing_frame(10.0f) || is_passing_frame(30.0f))) {
-        play_sound_effect(remap_area_sound_id(0x3D20C, 5), &position, 0, 0);
+        play_sound_effect(remap_area_sound_id(0x3D20C, RT_INDEX_RAG_RAPPY), &position, 0, 0);
     }
 }
 
@@ -452,7 +453,7 @@ void TObjEneLappy::run_death_reaction() {
     if (flags & LAPPY_FLEEING) {
         if (!(flags & LAPPY_FLEE_KILLED)) {
             this->lappy_flags = (s16)(flags | LAPPY_FLEE_KILLED);
-            play_sound_effect(remap_area_sound_id(0x3AD13, 5), &position, 0, 0);
+            play_sound_effect(remap_area_sound_id(0x3AD13, RT_INDEX_RAG_RAPPY), &position, 0, 0);
             query_lobby_state();
             this->requested_action = 8;
         }
@@ -460,7 +461,7 @@ void TObjEneLappy::run_death_reaction() {
         this->mode = 5;
         this->requested_action = 7;
         if (!(this->lappy_flags & LAPPY_NO_EXPERIENCE)) {
-            play_sound_effect(remap_area_sound_id(0x3AE10, 5), &position, 0, 0);
+            play_sound_effect(remap_area_sound_id(0x3AE10, RT_INDEX_RAG_RAPPY), &position, 0, 0);
             this->distribute_experience();
             set_flag_and_notify();
         }
@@ -507,7 +508,7 @@ void TObjEneLappy::run_hit_reaction() {
             this->lappy_flags = (s16)(this->lappy_flags | LAPPY_FLEEING);
             set_flag_and_notify();
         }
-        play_sound_effect(remap_area_sound_id(0x3B10F, 5), &position, 0, 0);
+        play_sound_effect(remap_area_sound_id(0x3B10F, RT_INDEX_RAG_RAPPY), &position, 0, 0);
     }
 }
 
@@ -558,7 +559,7 @@ void TObjEneLappy::update_attacking() {
                 target->receive_physical_attack(this, 1.0f);
                 target->apply_knockback_from_attacker(this, 3.0f);
             }
-            play_sound_effect(remap_area_sound_id(0x3BC0D, 5), &position, 0, 0);
+            play_sound_effect(remap_area_sound_id(0x3BC0D, RT_INDEX_RAG_RAPPY), &position, 0, 0);
             phase = 2;
             timer = 30;
         }
@@ -674,10 +675,10 @@ void TObjEneLappy::update_moving() {
             if (action_flags == 1U) {
                 actorFlags &= 0xFBFFFFFF;
                 move_phase = 4;
-                play_sound_effect(remap_area_sound_id(0x3AF12, 5), &position, 0, 0);
+                play_sound_effect(remap_area_sound_id(0x3AF12, RT_INDEX_RAG_RAPPY), &position, 0, 0);
             }
             if (is_passing_frame(30.0f)) {
-                play_sound_effect(remap_area_sound_id(0x3AA11, 5), &position, 0, 0);
+                play_sound_effect(remap_area_sound_id(0x3AA11, RT_INDEX_RAG_RAPPY), &position, 0, 0);
             }
             break;
         case 4:
@@ -771,7 +772,7 @@ void TObjEneLappy::update_idle_state() {
         case 1:
             idle_timer--;
             if (idle_timer < 0) {
-                play_sound_effect(remap_area_sound_id(0x3B20B, 5), &position, 0, 0);
+                play_sound_effect(remap_area_sound_id(0x3B20B, RT_INDEX_RAG_RAPPY), &position, 0, 0);
                 phase = 2;
             }
             break;
@@ -793,7 +794,7 @@ void TObjEneLappy::update_idle_state() {
         advance_animation();
         idle_timer--;
         if (idle_timer < 0) {
-            play_sound_effect(remap_area_sound_id(0x3B20B, 5), &position, 0, 0);
+            play_sound_effect(remap_area_sound_id(0x3B20B, RT_INDEX_RAG_RAPPY), &position, 0, 0);
             idle_timer = 30.0f * (6.0f * (1.0f + random_ratio()));
         }
         break;
@@ -1150,24 +1151,24 @@ TObjEneLappy::TObjEneLappy(TObject *parent, EnemyPlacement *set) : TObjEnemy(par
         }
     }
     if (variant == 0) {
-        set_param(5);
+        set_param(RT_INDEX_RAG_RAPPY);
     } else if (get_episode() == EPISODE_2) {
         switch (lappy_variant_id) {
         case 1:
-            set_param(79);
+            set_param(RT_INDEX_ST_RAPPY);
             break;
         case 2:
-            set_param(81);
+            set_param(RT_INDEX_EGG_RAPPY);
             break;
         case 3:
-            set_param(80);
+            set_param(RT_INDEX_HALLO_RAPPY);
             break;
         default:
-            set_param(51);
+            set_param(RT_INDEX_LOVE_RAPPY);
             break;
         }
     } else {
-        set_param(6);
+        set_param(RT_INDEX_AL_RAPPY);
     }
     state36C = set->state;
     resetTimer = 15;

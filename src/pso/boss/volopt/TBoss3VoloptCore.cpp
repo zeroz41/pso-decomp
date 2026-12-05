@@ -36,6 +36,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 static const char *TBoss3VoloptCore_name = "TBoss3VoloptCore";
 static player_stats *core_combat_stats_a;
@@ -121,7 +122,7 @@ void TBoss3VoloptCore::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     update_prev_position();
     register_by_id();
     load_entry_params_volopt(24);

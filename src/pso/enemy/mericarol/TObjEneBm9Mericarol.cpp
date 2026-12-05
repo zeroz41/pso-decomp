@@ -63,6 +63,7 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // inferred: the per-phase colour the constructor gives its two TAttackTraceStrip effects.
 static const u32 mericarol_phase_effect_colors[3] = { 0xFFFD42E3, 0xFF39374B, 0xFFDEFB46 };
@@ -239,13 +240,13 @@ TObjEneBm9Mericarol::TObjEneBm9Mericarol(TObject *parent, EnemyPlacement *set_da
     movementParameters = &mericarol_movement_params;
     switch (get_phase()) {
     case 0:
-        initialize_enemy_state(56);
+        initialize_enemy_state(RT_INDEX_MERICAROL);
         break;
     case 1:
-        initialize_enemy_state(57);
+        initialize_enemy_state(RT_INDEX_MERIKLE);
         break;
     case 2:
-        initialize_enemy_state(58);
+        initialize_enemy_state(RT_INDEX_MERICUS);
         break;
     }
     wall_reach = 5.0f;

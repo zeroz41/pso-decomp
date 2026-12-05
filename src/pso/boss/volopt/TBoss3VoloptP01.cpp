@@ -43,6 +43,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // TBoss3Volopt.cpp defines these; its header does not declare them yet.
 
@@ -146,7 +147,7 @@ void TBoss3VoloptP01::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     update_prev_position();
     register_by_id();
     load_model(17);

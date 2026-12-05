@@ -61,6 +61,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 LAYOUT_ASSERT(GyaranzoPositionOffset, offsetof(TObjEneGyaranzo, position) == 0x38);
 
@@ -179,7 +180,7 @@ TObjEneGyaranzo::TObjEneGyaranzo(TObject *parent, EnemyPlacement *set_data) : TO
     pad_3AC = 0;
     mine_chase_count = 0;
     fragment_cooldown = 0;
-    set_param(25);
+    set_param(RT_INDEX_GARANZ);
     add_target_attributes(4);
     update_prev_position();
     initialize_enemy_photon_effect(this);

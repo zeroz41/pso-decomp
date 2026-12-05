@@ -1,6 +1,7 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/system/SubtractiveRng.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
@@ -719,7 +720,7 @@ TBoss1Dragon::TBoss1Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
                    boss1_dragon_resistance_params[boss1_dragon_resistance_stat_indices[0]]);
     this->add_native_attribute();
     this->movementParameters = &boss1_dragon_init_params;
-    this->initialize_enemy_state(44);
+    this->initialize_enemy_state(RT_INDEX_DRAGON);
     this->wall_reach = 20.0f;
     this->enemy_init_acquire_period(10);
     this->enemy_init_validate_period(10);

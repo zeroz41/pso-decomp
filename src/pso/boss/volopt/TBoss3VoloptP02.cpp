@@ -1,6 +1,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/network/protocol/protocol_types.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
 
@@ -199,7 +200,7 @@ void TBoss3VoloptP02::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     update_prev_position();
     register_by_id();
     load_params_from_table(19);

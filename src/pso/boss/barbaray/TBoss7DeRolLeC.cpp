@@ -5,6 +5,7 @@
 #include "pso/effect/particle/ParticleFactory.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/object/base/TObjBase.h"
@@ -553,7 +554,7 @@ TBoss7DeRolLeC::TBoss7DeRolLeC(TObject *parent, EnemyPlacement *set_data) : TObj
     set_requested_action(requested_action);
     add_altered_beast_attribute();
     movementParameters = &boss7_derolle_c_movement;
-    initialize_enemy_state(73);
+    initialize_enemy_state(RT_INDEX_BARBA_RAY);
     wall_reach = 20.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);

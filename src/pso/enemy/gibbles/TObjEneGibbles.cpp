@@ -10,6 +10,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
 #include "pso/render/RenderFadeState.h"
@@ -173,7 +174,7 @@ TObjEneGibbles::TObjEneGibbles(TObject *parent, EnemyPlacement *setData) : TObjE
     mode = 0;
     phase = 0;
     variant = 0;
-    set_param(61);
+    set_param(RT_INDEX_GIBBLES);
     subtype = 0;
     select_model_record(variant);
     action_table = gibbles_action_table;

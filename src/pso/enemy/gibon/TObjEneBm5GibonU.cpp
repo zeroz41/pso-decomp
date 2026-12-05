@@ -13,6 +13,7 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 struct NJS_OBJECT;
 #include "pso/camera/TCameraCtrl.h"
@@ -298,9 +299,9 @@ TObjEneBm5GibonU::TObjEneBm5GibonU(TObject *parent, EnemyPlacement *set_data) : 
     this->add_native_attribute();
     this->movementParameters = &bm5_gibon_u_movement_parameters;
     if (this->is_leader != 0) {
-        this->initialize_enemy_state(60);
+        this->initialize_enemy_state(RT_INDEX_ZOL_GIBBON);
     } else {
-        this->initialize_enemy_state(59);
+        this->initialize_enemy_state(RT_INDEX_UL_GIBBON);
     }
     this->wall_reach = 15.0f;
     this->enemy_init_acquire_period(20);

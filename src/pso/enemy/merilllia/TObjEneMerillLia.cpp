@@ -69,6 +69,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // TObjPlayer member defined in TObjControl.cpp with no declaration in TObjPlayer.h.
 
@@ -1011,11 +1012,11 @@ void TObjEneMerillLia::select_subtype() {
     switch (subtype) {
     case 1:
         variant = 1;
-        set_param(53);
+        set_param(RT_INDEX_MERILTAS);
         break;
     default:
         variant = 0;
-        set_param(52);
+        set_param(RT_INDEX_MERILLIA);
         break;
     }
 }

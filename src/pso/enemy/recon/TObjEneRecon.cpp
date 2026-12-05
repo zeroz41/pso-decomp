@@ -58,6 +58,8 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern "C" {
 extern TObjMotionAction recon_animation_entries[6];
@@ -162,7 +164,7 @@ void TObjEneRecon::init_state() {
     reset_hp(recon_base_params, recon_attack_params, recon_resistance_params);
     add_machine_attribute();
     movementParameters = &recon_ai_parameters;
-    initialize_enemy_state(68);
+    initialize_enemy_state(RT_INDEX_RECON);
     wall_reach = 5.0f;
     enemy_init_acquire_period(10);
     enemy_init_validate_period(10);

@@ -6,6 +6,7 @@
 #include "pso/system/ResourceFile.h"
 #include "types.h"
 #include "pso/map/MapSetData.h"
+#include "pso/enemy/EnemyFactoryTables.h"
 #include "pso/system/memory.h"
 #include "pso/ui/frontend/TAdSinglePlyChrSelectGC.h"
 #include "pso/network/TLobby.h"
@@ -51,8 +52,48 @@ s32 challenge_event_source_size;
 struct AppendRecord;
 
 extern const s32 lobby_random_slot_id_table[42] = {
-    68,  67,  65,  66,  64,  96,  97,  98,  99,  100, 101, 128, 129, 130, 131, 132, 133, 160, 161, 162, 163,
-    164, 165, 166, 167, 168, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 224, 225, 0,
+    ENEMY_TYPE_BOOMA,
+    ENEMY_TYPE_SAVAGE_WOLF,
+    ENEMY_TYPE_RAG_RAPPY,
+    ENEMY_TYPE_MONEST,
+    ENEMY_TYPE_HILDEBEAR,
+    ENEMY_TYPE_GRASS_ASSASSIN,
+    ENEMY_TYPE_POISON_LILY,
+    ENEMY_TYPE_NANO_DRAGON,
+    ENEMY_TYPE_EVIL_SHARK,
+    ENEMY_TYPE_POFUILLY_SLIME,
+    ENEMY_TYPE_PAN_ARMS,
+    ENEMY_TYPE_DUBCHIC,
+    ENEMY_TYPE_GARANZ,
+    ENEMY_TYPE_SINOW_BEAT,
+    ENEMY_TYPE_CANADINE,
+    ENEMY_TYPE_CANANE,
+    ENEMY_TYPE_DUBCHIC_CONTROL,
+    ENEMY_TYPE_DELSABER,
+    ENEMY_TYPE_CHAOS_SORCERER,
+    ENEMY_TYPE_DARK_GUNNER,
+    ENEMY_TYPE_DARK_GUN_CENTER,
+    ENEMY_TYPE_CHAOS_BRINGER,
+    ENEMY_TYPE_DARK_BELRA,
+    ENEMY_TYPE_DIMENIAN,
+    ENEMY_TYPE_BULCLAW,
+    ENEMY_TYPE_CLAW,
+    ENEMY_TYPE_SINOW_BERILL,
+    ENEMY_TYPE_MERILLIA,
+    ENEMY_TYPE_MERICAROL,
+    ENEMY_TYPE_UL_GIBBON,
+    ENEMY_TYPE_GIBBLES,
+    ENEMY_TYPE_GEE,
+    ENEMY_TYPE_GI_GUE,
+    ENEMY_TYPE_DELDEPTH,
+    ENEMY_TYPE_DELBITER,
+    ENEMY_TYPE_DOLMOLM,
+    ENEMY_TYPE_MORFOS,
+    ENEMY_TYPE_RECOBOX,
+    0xE0,
+    0xE0,
+    ENEMY_TYPE_ILL_GILL,
+    0,
 };
 
 LAYOUT_ASSERT(ChallengeEventHeaderSize, sizeof(ChallengeEventHeader) == 0x10);

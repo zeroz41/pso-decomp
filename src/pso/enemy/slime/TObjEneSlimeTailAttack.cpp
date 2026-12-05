@@ -5,6 +5,7 @@
 #include "IntLimits.h"
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/enemy/EnemyTargeting.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -534,9 +535,9 @@ void TObjEneSlimeOne::initialize_slime_instance_state() {
     this->register_by_id();
     this->movementParameters = NULL;
     if (*variant == 0) {
-        this->set_param(19);
+        this->set_param(RT_INDEX_POFUILLY_SLIME);
     } else {
-        this->set_param(20);
+        this->set_param(RT_INDEX_POUILLY_SLIME);
     }
     this->animation = new SlimeAnimationState(this);
     this->particle = NULL;

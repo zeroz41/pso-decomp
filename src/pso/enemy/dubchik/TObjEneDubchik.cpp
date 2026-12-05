@@ -3,6 +3,7 @@
 #include "pso/render/psoLoadTexture.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlResource.h"
@@ -210,9 +211,9 @@ TObjEneDubchik::TObjEneDubchik(TObject *parent, EnemyPlacement *set_data) : TObj
     attack_count = 0;
     chase_distance = 0.0f;
     if (variant != 0) {
-        set_param(50);
+        set_param(RT_INDEX_GILLCHIC);
     } else {
-        set_param(24);
+        set_param(RT_INDEX_DUBCHIC);
     }
     saver = TAttackTraceStrip::create(0x00FFFFFF, 0xA0707070);
     if (set_data->wave != 0) {

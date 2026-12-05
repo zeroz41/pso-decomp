@@ -89,6 +89,8 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // TObjBoss2Tunnel_Snapshot.cpp's debug chunk model.
 
@@ -256,7 +258,7 @@ TObjEneRecobox::TObjEneRecobox(TObject *parent, EnemyPlacement *set_data) : TObj
     reset_hp(recobox_boss_register_id, recobox_attack_params, recobox_shared_object_handle);
     add_machine_attribute();
     movementParameters = &movement;
-    initialize_enemy_state(67);
+    initialize_enemy_state(RT_INDEX_RECOBOX);
     wall_reach = 10.0f;
     apply_set_parameters();
     n = set_data->child_count;

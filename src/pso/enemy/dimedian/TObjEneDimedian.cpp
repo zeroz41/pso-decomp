@@ -51,6 +51,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 s16 TObjPlayer::get_atp() {
     return this->atp;
@@ -172,15 +173,15 @@ void TObjEneDimedian::apply_subtype() {
     switch (subtype) {
     case 2:
         variant = 0;
-        set_param(43);
+        set_param(RT_INDEX_SO_DIMENIAN);
         return;
     case 1:
         variant = 1;
-        set_param(42);
+        set_param(RT_INDEX_LA_DIMENIAN);
         return;
     default:
         variant = 2;
-        set_param(41);
+        set_param(RT_INDEX_DIMENIAN);
         return;
     }
 }

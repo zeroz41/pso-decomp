@@ -2,6 +2,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "AngleUnits.h"
 #include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "pso/effect/particle/ParticleFactory.h"
@@ -155,7 +156,7 @@ TBoss4Type2::TBoss4Type2(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     bind_enemy_combat_stats(register_boss(55), dispatch_shared_handler_b(55), register_object(55));
     referenceHp = hp;
     register_by_id();
-    set_param(47);
+    set_param(RT_INDEX_DARK_FALZ);
     pad_3cc = 0;
     anim = 0;
     anim_looped = 0;

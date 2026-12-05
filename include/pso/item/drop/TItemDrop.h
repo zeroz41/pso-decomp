@@ -96,11 +96,11 @@ struct TItemDrop : public TObject {
     u8 select_weighted_column_u16(u16 *weights, s32 column, s32 count, s32 stride);
     u8 select_weighted_byte(u8 *weights, s32 column, s32 count, s32 stride);
 
-    void select_enemy_drop(s32 enemy_type, s32 area, TItemData *item);
+    void select_enemy_drop(s32 rt_index, s32 area, TItemData *item);
     void select_box_item(s32 area, TItemData *item);
     void generate_drop_item(s32 area, TItemData *item);
     s32 select_rare_box_item(s32 area, TItemData *item);
-    s32 drop_item(s32 enemy_type, TItemData *item);
+    s32 drop_item(s32 rt_index, TItemData *item);
     s32 try_generate_rare_item(ItemDropRareEntry *entry, TItemData *item);
     void select_weapon_drop(s32 area, TItemData *item);
     void calc_drop_item(TItemData *item, s32 grind_column);

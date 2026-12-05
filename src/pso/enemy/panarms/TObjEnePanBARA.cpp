@@ -58,6 +58,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 /* A half's one collision sphere (init_collision_body_parts in the constructor). */
 CollisionBody panbara_collision_body[1] = {
@@ -187,9 +188,9 @@ TObjEnePanBARA::TObjEnePanBARA(TObject *parent, EnemyPlacement *setData, s32 ind
     register_by_id();
     movementParameters = NULL;
     if (half_index == 0) {
-        set_param(23);
+        set_param(RT_INDEX_HIDOOM);
     } else {
-        set_param(22);
+        set_param(RT_INDEX_MIGIUM);
     }
     node_capture = ModelNodePositionCapture::create(panbara_capture_nodes, &draw_callback_position);
     if (node_capture == NULL) {

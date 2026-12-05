@@ -98,6 +98,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern u16 boss8_dragon_control_client_id;
 AttackParams *boss8_dragon_part_hp_stats[5];
@@ -464,7 +465,7 @@ TBoss8Dragon::TBoss8Dragon(TObject *parent, EnemyPlacement *set_data) : TObjEneD
     reset_hp(register_boss(18), boss8_dragon_part_hp_stats[boss8_dragon_attack_stat_indices[0]], register_object(18));
     this->add_native_attribute();
     this->movementParameters = &boss8_dragon_movement_params;
-    initialize_enemy_state(76);
+    initialize_enemy_state(RT_INDEX_GOL_DRAGON);
     this->wall_reach = 20.0f;
     this->enemy_init_acquire_period(10);
     this->enemy_init_validate_period(10);

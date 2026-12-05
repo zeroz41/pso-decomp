@@ -104,6 +104,8 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 extern "C" {
 
 Vec re4_sorcerer_zero_vector; // zeroed by the resource loader, never read
@@ -241,7 +243,7 @@ void TObjEneRe4Sorcerer::init_enemy() {
     reset_hp(re4_sorcerer_base_params, re4_sorcerer_attack_params, re4_sorcerer_resistance_params);
     add_dark_attribute();
     movementParameters = &re4_sorcerer_init_params;
-    initialize_enemy_state(31);
+    initialize_enemy_state(RT_INDEX_CHAOS_SORCERER);
     wall_reach = 15.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);

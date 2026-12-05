@@ -26,6 +26,7 @@
 #include "pso/player/PlayerSlots.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 static const char *TObjVoloptCage_name = "TObjVoloptCage";
 
@@ -81,7 +82,7 @@ TObjVoloptCage::TObjVoloptCage(TObjEnemy *boss, u16 target, u16 id, s32 group) :
     room = boss->room;
     set_group = boss->set_group;
     register_by_id();
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     position.y = -25.0f;
     recalc_combat_stats(volopt_cage_combat_stats, NULL, NULL, 1.0f, 1.0f);
     actorFlags |= 0x40000 | 0x8000;

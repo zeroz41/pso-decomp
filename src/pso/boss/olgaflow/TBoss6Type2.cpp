@@ -68,6 +68,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 const char *TBoss6Type2::name = "TBoss6Type2";
 // Inferred name: distance checks (> 390), sound sources and the start position all use it.
@@ -227,7 +228,7 @@ TBoss6Type2::TBoss6Type2(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     bind_enemy_combat_stats(register_boss(44), dispatch_shared_handler_b(44), register_object(44));
     referenceHp = prev_hp = hp;
     register_by_id();
-    set_param(78);
+    set_param(RT_INDEX_OLGA_FLOW);
     id = static_cast<s8>(params->variant) % 4;
     add_target_attributes(TBoss6Type2::initial_actor_flag_masks[id]);
     target_mode = id;

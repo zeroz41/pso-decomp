@@ -66,7 +66,7 @@ struct TObjEneDD : public TObjEnemy {
     void reload_stats_keep_hp_tp(player_stats *base_stats, AttackParams *attack_stats,
                                  ActorParamBlock *resistance_stats);
     void reset_hp(player_stats *base_stats, AttackParams *attack_stats, ActorParamBlock *resistance_stats);
-    void initialize_enemy_state(s32 parameter);
+    void initialize_enemy_state(s32 rt_index);
     s32 get_random_scaled();
     f32 rand_range(f32 low, f32 high);
     // target_attribute_mask bits 8, 4, 2 and 1 (what a weapon's attribute bonus targets).

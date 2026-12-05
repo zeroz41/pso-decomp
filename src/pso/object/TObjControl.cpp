@@ -3,6 +3,7 @@
 #include "pso/enemy/BattleParameters.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "types.h"
@@ -98,7 +99,7 @@ TObjEnemy::TObjEnemy(TObject *parent) : TObjChara(parent) {
     targetId = NO_ENTITY_ID;
     variant = 0;
     state36C = 0;
-    rt_index = 0;
+    rt_index = RT_INDEX_UNKNOWN;
     subtype = 0;
     group = 0;
     previous = 0;
@@ -875,6 +876,6 @@ void initialize_enemy_photon_effect(TObjEnemy *enemy) {
     enemy->register_by_id();
 }
 
-void TObjEnemy::set_param(s32 v) {
-    this->rt_index = v;
+void TObjEnemy::set_param(s32 rt_index) {
+    this->rt_index = rt_index;
 }

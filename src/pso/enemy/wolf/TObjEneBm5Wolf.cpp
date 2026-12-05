@@ -50,6 +50,8 @@
 #include "pso/system/task/TMainTask.h"
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 extern "C" {
 BmlResource *bm5_wolf_bml_resource;
 
@@ -271,9 +273,9 @@ TObjEneBm5Wolf::TObjEneBm5Wolf(TObject *parent, EnemyPlacement *set_data) : TObj
     add_native_attribute();
     movementParameters = &bm5_wolf_decision_row;
     if (is_leader != 0) {
-        initialize_enemy_state(8);
+        initialize_enemy_state(RT_INDEX_BARBAROUS_WOLF);
     } else {
-        initialize_enemy_state(7);
+        initialize_enemy_state(RT_INDEX_SAVAGE_WOLF);
     }
     wall_reach = 15.0f;
     enemy_init_acquire_period(20);

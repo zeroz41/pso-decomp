@@ -9,6 +9,7 @@
 #include "ArrayCount.h"
 #include "pso/system/ControllerInputState.h"
 #include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 struct NJS_OBJECT;
 
@@ -572,7 +573,7 @@ TBoss2DeRolLe::TBoss2DeRolLe(TObject *parent, EnemyPlacement *set_data) : TObjEn
     reset_hp(TBoss2DeRolLe::base_params[0], TBoss2DeRolLe::attack_params_table[0], TBoss2DeRolLe::resistance_params[0]);
     add_altered_beast_attribute();
     movementParameters = &boss2_derolle_movement;
-    initialize_enemy_state(45);
+    initialize_enemy_state(RT_INDEX_DE_ROL_LE);
     wall_reach = 20.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);

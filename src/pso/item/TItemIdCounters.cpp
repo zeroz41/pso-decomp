@@ -27,6 +27,7 @@
 #include "pso/item/item_pmt.h"
 #include "pso/map/TSetManager.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 s32 lbl_805D54E0;
 s32 build_item_id_mode;

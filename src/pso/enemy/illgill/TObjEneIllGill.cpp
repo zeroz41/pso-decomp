@@ -61,6 +61,7 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
 extern "C" {
 BmlResource *illGillResource;
 player_stats *ill_gill_boss_registration_id;
@@ -147,7 +148,7 @@ void TObjEneIllGill::free_effect() {
 
 TObjEneIllGill::TObjEneIllGill(TObject *parent, EnemyPlacement *setData) : TObjEnemy(parent) {
     m_name = TObjEneIllGill_class_name;
-    this->set_param(82);
+    this->set_param(RT_INDEX_ILL_GILL);
     this->apply_set_data(setData);
     this->clear_lobby_object_state();
     init_position_vectors();

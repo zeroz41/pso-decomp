@@ -63,6 +63,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 player_stats *ene_me1_gigue_boss_id;
 AttackParams *gigue_attack_params;
@@ -205,7 +206,7 @@ TObjEneMe1GiGue::TObjEneMe1GiGue(TObject *parent, EnemyPlacement *set_data) : TO
     }
     cameraShakeCooldown = 0;
     approachCount = 0;
-    set_param(55);
+    set_param(RT_INDEX_GI_GUE);
     sinkingOffset = 0.0f;
     volleyCount = 0;
     if (behavior_flags & 0x40000) {

@@ -57,6 +57,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern "C" {
 
@@ -292,7 +294,7 @@ TObjEneBm3FlyNest::TObjEneBm3FlyNest(TObject *parent, EnemyPlacement *set_data) 
     reset_hp(bm3_fly_nest_base_stats, bm3_fly_nest_attack_stats, bm3_fly_nest_resist_stats);
     add_native_attribute();
     movementParameters = &bm3_fly_nest_params;
-    initialize_enemy_state(4);
+    initialize_enemy_state(RT_INDEX_MONEST);
     wall_reach = 10.0f;
     init_params();
     if (total_num > set_data->child_count) {

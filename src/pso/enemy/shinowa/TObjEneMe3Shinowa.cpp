@@ -66,6 +66,8 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 BmlResource *TObjEneMe3ShinowaMirage::bml_resource;
 s32 TObjEneMe3ShinowaMirage::render_node_index;
 TBreakUpMdlData *TObjEneMe3ShinowaMirage::breakup_model;
@@ -599,12 +601,12 @@ s32 TObjEneMe3Shinowa::is_gold_enabled() {
 void TObjEneMe3Shinowa::select_gold_or_normal_variant() {
     if (is_gold_enabled()) {
         texlist = &TObjEneMe3ShinowaMirage::alternate_texture_list;
-        initialize_enemy_state(27);
+        initialize_enemy_state(RT_INDEX_SINOW_GOLD);
         kind_index = 1;
         return;
     }
     texlist = TObjEneMe3ShinowaMirage::bml_resource->models->texlist;
-    initialize_enemy_state(26);
+    initialize_enemy_state(RT_INDEX_SINOW_BEAT);
     kind_index = 0;
 }
 

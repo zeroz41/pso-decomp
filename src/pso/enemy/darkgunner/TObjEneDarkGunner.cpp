@@ -3,6 +3,7 @@
 #include "pso/enemy/darkgunner/DarkGunner.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
@@ -272,7 +273,7 @@ TObjEneDarkGunner::TObjEneDarkGunner(TObject *parent, EnemyPlacement *set_data) 
     apply_set_data(set_data);
     initialize_enemy_photon_effect(this);
     variant = 0;
-    set_param(34);
+    set_param(RT_INDEX_DARK_GUNNER);
     add_target_attributes(8);
     state36C = set_data->state;
     resetTimer = 15;
@@ -1185,11 +1186,11 @@ void TObjEneDarkGunner::clear_state7_flag() {}
 
 void TObjEneDarkGunner::become_death_gunner() {
     behavior_flags |= 0x04000000;
-    set_param(35);
+    set_param(RT_INDEX_DEATH_GUNNER);
 }
 
 void TObjEneDarkGunner::become_dark_gunner() {
     behavior_flags &= ~0x04000000;
-    set_param(34);
+    set_param(RT_INDEX_DARK_GUNNER);
 }
 }

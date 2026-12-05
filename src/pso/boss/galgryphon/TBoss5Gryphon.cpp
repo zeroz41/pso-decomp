@@ -2,6 +2,7 @@
 #include <ginja/FloatRound.h>
 #include "pso/system/memory.h"
 #include "pso/system/SoundEffect.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #include "pso/system/EnemyBmlResource.h"
 #include "pso/system/BmlAccessors.h"
 #include "pso/boss/galgryphon/Boss5GryphonBehavior.h"
@@ -568,7 +569,7 @@ TBoss5Gryphon::TBoss5Gryphon(TObject *parent, EnemyPlacement *data) : TObjEneDD_
                    boss5_gryphon_resistance_params[boss5_gryphon_resistance_stat_indices[0]]);
     this->add_altered_beast_attribute();
     this->movementParameters = &boss5_gryphon_movement_params;
-    this->initialize_enemy_state(77);
+    this->initialize_enemy_state(RT_INDEX_GAL_GRYPHON);
     this->wall_reach = 20.0f;
     this->set_target_destination(&boss5_gryphon_arena_center);
     this->enemy_init_acquire_period(10);

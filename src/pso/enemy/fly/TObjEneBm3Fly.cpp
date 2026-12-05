@@ -44,6 +44,8 @@
 #include "pso/audio/SoundRequests.h"
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern "C" {
 player_stats *bm3_fly_boss_stat_handle;
@@ -132,7 +134,7 @@ void TObjEneBm3Fly::init_child_params() {
     this->reset_hp(bm3_fly_boss_stat_handle, bm3_fly_attack_params, bm3_fly_resist_stats);
     add_native_attribute();
     this->movementParameters = &bm3_fly_decision_row;
-    this->initialize_enemy_state(3);
+    this->initialize_enemy_state(RT_INDEX_MOTHMANT);
     this->wall_reach = 5.0f;
     enemy_init_acquire_period(10);
     enemy_init_validate_period(10);

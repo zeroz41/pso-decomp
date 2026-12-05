@@ -35,6 +35,7 @@
 #include "pso/ui/window/TWindowComCardFollower.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/item/ItemType.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 const char *TWindowLockOn::class_name = "TWindowLockOn";
 
@@ -342,7 +343,7 @@ s32 TWindowLockOn::is_lockable_target(TObjCollidable *actor) {
         if (actor->test_actor_flags(0x40000000)) {
             return 0;
         }
-        if (((TObjEnemy *)actor)->get_rt_index() != 0) {
+        if (((TObjEnemy *)actor)->get_rt_index() != RT_INDEX_UNKNOWN) {
             return 1;
         }
         return 0;

@@ -61,6 +61,8 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 extern "C" {
 
 BmlResource *me1_gee_resource_bundle;
@@ -226,7 +228,7 @@ void TObjEneMe1Gee::init_state() {
                    gee_object_handle_table[this->kind]);
     this->add_native_attribute();
     this->movementParameters = &me1_gee_init_params;
-    this->initialize_enemy_state(54);
+    this->initialize_enemy_state(RT_INDEX_GEE);
     this->wall_reach = 10.0f;
     this->enemy_init_acquire_period(45);
     this->enemy_init_validate_period(45);

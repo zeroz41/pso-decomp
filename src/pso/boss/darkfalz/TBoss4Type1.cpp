@@ -62,6 +62,7 @@
 #include "pso/map/FloorArea.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 const char *TBoss4Type1::name = "TBoss4Type1";
 f32 lbl_80485AE0[10] = { 0.0f, 0.0f, 0.0f, 25.0f, 2.0f, 25.0f, 0.5f, 0.5f, 0.5f, 0.5f };
@@ -323,7 +324,7 @@ TBoss4Type1::TBoss4Type1(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     bind_enemy_combat_stats(register_boss(54), dispatch_shared_handler_b(54), register_object(54));
     referenceHp = hp;
     register_by_id();
-    set_param(47);
+    set_param(RT_INDEX_DARK_FALZ);
     anim_speed = 0.4f;
     for (i = 0; i < ARRAY_COUNT(node_captures); i++) {
         node_captures[i] = ModelNodePositionCapture::create(boss4_type1_node_capture_entries, node_positions[i]);

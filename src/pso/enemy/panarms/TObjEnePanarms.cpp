@@ -58,6 +58,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern const char bm7_s_paa_body_model_filename[] = "bm7_s_paa_body.nj";
 extern const char bm7_s_pal_body_model_filename[] = "bm7_s_pal_body.nj";
@@ -217,7 +218,7 @@ TObjEnePanarms::TObjEnePanarms(TObject *parent, EnemyPlacement *setData) : TObjE
     bind_enemy_combat_stats(register_boss(49), dispatch_shared_handler_b(49), register_object(49));
     referenceHp = hp;
     register_entity_by_id(this);
-    set_param(21);
+    set_param(RT_INDEX_PAN_ARMS);
     for (i = 0; i < 2; i++) {
         particle_handles[i] = 0;
     }

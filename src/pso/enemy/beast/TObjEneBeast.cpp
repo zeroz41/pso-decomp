@@ -61,6 +61,7 @@
 #include "pso/audio/SoundRequests.h"
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern SampledMotionPoints *beast_claw_trail_instance;
 extern SampledMotionPoints *boss4_type3_instance;
@@ -149,15 +150,15 @@ void TObjEneBeast::select_subtype() {
     switch (subtype) {
     case 2:
         variant = 1;
-        set_param(11);
+        set_param(RT_INDEX_GIGOBOOMA);
         return;
     case 1:
         variant = 2;
-        set_param(10);
+        set_param(RT_INDEX_GOBOOMA);
         return;
     default:
         variant = 0;
-        set_param(9);
+        set_param(RT_INDEX_BOOMA);
         return;
     }
 }

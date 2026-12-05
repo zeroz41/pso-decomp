@@ -36,6 +36,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern const char TObjBs4CutAtk_type_name[] = "TObjBs4CutAtk";
 extern const char TBoss4Type3_type_name[] = "TBoss4Type3";
@@ -229,7 +230,7 @@ TBoss4Type3::TBoss4Type3(TObject *parent, TBoss4FormSetData *set_data) : TObjEne
     bind_enemy_combat_stats(register_boss(56), dispatch_shared_handler_b(56), register_object(56));
     referenceHp = drained_hp = hp;
     register_by_id();
-    set_param(47);
+    set_param(RT_INDEX_DARK_FALZ);
     anim = 0;
     anim_looped = 0;
     anim_speed = 0.6f;

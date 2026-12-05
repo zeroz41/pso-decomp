@@ -55,6 +55,7 @@
 #include "pso/camera/TCameraFollow.h"
 #include "pso/object/base/TObjBase.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // init_collision_body_parts copies these 7 spheres in TBoss6Type1__ct.
 CollisionBody TBoss6Type1::collision_body_parts[7] = {
@@ -249,7 +250,7 @@ TBoss6Type1::TBoss6Type1(TObject *parent, Boss6BodySpawnParams *params) : TObjEn
     bind_enemy_combat_stats(register_boss(43), dispatch_shared_handler_b(43), register_object(43));
     referenceHp = hp;
     register_by_id();
-    set_param(78);
+    set_param(RT_INDEX_OLGA_FLOW);
     init_motions();
     draw_callback_lists[1] = ModelNodePositionCapture::create(boss6_type1_model_node_desc, node_points);
     draw_callback_lists[0] = ModelNodePositionCapture::create(boss6_type1_model_node_desc_b, arm_node_positions);

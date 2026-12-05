@@ -57,6 +57,8 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 void bringer_render_node_callback(NJS_OBJECT *);
 EnemyMoveParams bringer_init_params = { 225.0f, 0.0f, 0x600, { 0, 0, 0, 0 } };
@@ -265,7 +267,7 @@ void TObjEneDf2Bringer::init_enemy() {
     reset_hp(bringer_boss_stats_handle, bringer_boss_stats_ptr_b, bringer_object_handle);
     add_dark_attribute();
     this->movementParameters = &bringer_init_params;
-    initialize_enemy_state(36);
+    initialize_enemy_state(RT_INDEX_CHAOS_BRINGER);
     this->wall_reach = 20.0f;
     enemy_init_acquire_period(30);
     enemy_init_validate_period(30);

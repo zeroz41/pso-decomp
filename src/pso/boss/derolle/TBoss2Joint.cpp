@@ -12,6 +12,8 @@
 #include "pso/network/TLobby.h"
 #include "pso/ui/hud/TRaderMapCore.h"
 #include "pso/enemy/BattleParamTables.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // The colour a flash fades back to (update_flash_color reads r, g and b).
 static const NJS_ARGB joint_base_color = { 1.0f, 1.0f, 1.0f, 1.0f };
@@ -85,7 +87,7 @@ TBoss2Joint::TBoss2Joint(TObject *parent, u16 entity_id, s32 set_index, const Ve
     this->anchor = anchor;
     this->body_material = body_material;
     this->rim_material = rim_material;
-    initialize_enemy_state(45);
+    initialize_enemy_state(RT_INDEX_DE_ROL_LE);
     init_params();
 }
 

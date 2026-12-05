@@ -51,6 +51,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 LAYOUT_ASSERT(NanoGrow_scale, offsetof(TObjEneNanoDrago, scale.x) == 0x68);
 LAYOUT_ASSERT(NanoGrow_target_scale, offsetof(TObjEneNanoDrago, scale.y) == 0x6c);
 LAYOUT_ASSERT(NanoGrow_base_atp, offsetof(TObjEneNanoDrago, base_atp) == 0x2c0);
@@ -210,7 +211,7 @@ TObjEneNanoDrago::TObjEneNanoDrago(TObject *parent, EnemyPlacement *setData) : T
     }
     cameraShakeCooldown = 0;
     alternateBeam = 0;
-    set_param(15);
+    set_param(RT_INDEX_NANO_DRAGON);
     sinkingOffset = 0.0f;
     if (setData->wave != 0 && !(behavior_flags & 0x40000)) {
         start_appear();

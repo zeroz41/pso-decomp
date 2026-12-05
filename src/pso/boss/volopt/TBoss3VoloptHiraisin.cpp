@@ -29,6 +29,7 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
 #include "fused.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // A model node: evaluation flags, then the node's rotation at 0x14.
 
@@ -98,7 +99,7 @@ void TBoss3VoloptHiraisin::init_params() {
     hp = hpmax;
     tp = tpmax;
     referenceHp = hp;
-    set_param(46);
+    set_param(RT_INDEX_VOL_OPT);
     register_by_id();
     load_params_from_table(16);
     start_appear();

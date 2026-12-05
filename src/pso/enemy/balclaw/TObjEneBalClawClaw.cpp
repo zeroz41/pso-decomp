@@ -40,6 +40,7 @@
 #include "pso/object/base/TObjBase.h"
 #include "pso/object/TDeadSpot.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 TObjMotionAction balclaw_claw_actions[7] = {
     { MOTION_MODE_LOOP, 0, 15, 1.0f, 0 },    { MOTION_MODE_LOOP, 0, 15, 1.0f, 0x1 },
@@ -104,7 +105,7 @@ void TObjEneBalClawClaw::init() {
     this->hp = this->hpmax;
     this->tp = this->tpmax;
     this->referenceHp = this->hp;
-    this->set_param(38);
+    this->set_param(RT_INDEX_CLAW);
     VecCopy(&this->body_center, &this->position);
     this->body_center.y += 5.0f;
     register_by_id();

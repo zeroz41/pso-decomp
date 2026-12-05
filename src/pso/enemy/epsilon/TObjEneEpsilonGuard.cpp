@@ -3,6 +3,8 @@
 #include <ginja/ChunkModelNodeCallback.h>
 #include "AngleUnits.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 struct NJS_OBJECT;
 #include "pso/enemy/TObjEnemy.h"
@@ -110,7 +112,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     set_indexed_flags(0, 0x80020);
     add_machine_attribute();
     movementParameters = &epsilon_guard_params;
-    initialize_enemy_state(87);
+    initialize_enemy_state(RT_INDEX_EPSIGARD);
     VecCopy(&effect_anchor, &position);
     flags = 0;
     flags |= 0x10;

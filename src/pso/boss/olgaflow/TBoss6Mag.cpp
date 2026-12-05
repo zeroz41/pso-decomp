@@ -2,6 +2,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -112,9 +113,9 @@ TBoss6Mag::TBoss6Mag(TObject *parent, TBoss6MagSpawnParams *params) : TObjEnemy(
     referenceHp = hp;
     initial_hp = hp;
     register_by_id();
-    param_index = 85;
+    param_index = RT_INDEX_GAEL;
     if (index == 1) {
-        param_index = 86;
+        param_index = RT_INDEX_GIEL;
     }
     set_param(param_index);
     add_target_attributes(params->flags);

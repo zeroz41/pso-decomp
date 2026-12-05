@@ -915,8 +915,8 @@ s32 TObjEneDD::get_random_scaled() {
     return (s32)(65535.0f * random_ratio());
 }
 
-void TObjEneDD::initialize_enemy_state(s32 parameter) {
-    set_param(parameter);
+void TObjEneDD::initialize_enemy_state(s32 rt_index) {
+    set_param(rt_index);
 }
 
 void forward_split_screen_view_matrix() {

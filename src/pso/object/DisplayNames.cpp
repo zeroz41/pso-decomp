@@ -7,6 +7,7 @@
 #include "pso/map/FloorArea.h"
 #include "pso/system/Difficulty.h"
 #include "pso/system/TextGroup.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // Section ID names, indexed by a character's section id (TObjCMName, TAdPlyStatusGC).
 const char *luker_stat_entry_ptr_table[] = {
@@ -24,10 +25,10 @@ const char *enemy_name_for_rt_index(s32 rt_index) {
     s32 index;
     index = rt_index;
     if (index < 0) {
-        index = 0;
+        index = RT_INDEX_UNKNOWN;
     }
-    if (index >= 88) {
-        index = 0;
+    if (index >= RT_INDEX_COUNT) {
+        index = RT_INDEX_UNKNOWN;
     }
     if ((s32)game_difficulty_selection >= DIFFICULTY_ULTIMATE) {
         return text_language_group_table[TEXT_GROUP_ULTIMATE_ENEMY_NAMES][index];

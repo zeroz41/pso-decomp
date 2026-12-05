@@ -32,6 +32,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "fused.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 CollisionBody TBoss4Zako_collision_body_parts[1] = {
     { { 0.0f, 7.5f, 0.0f }, 5.0f, 0.0f, 0, 0x807A, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -91,7 +92,7 @@ TBoss4Zako::TBoss4Zako(TObject *parent, TBoss4ZakoSetData *set_data) : TObjEnemy
     bind_enemy_combat_stats(register_boss(53), dispatch_shared_handler_b(53), register_object(53));
     referenceHp = hp;
     register_by_id();
-    set_param(0);
+    set_param(RT_INDEX_UNKNOWN);
     target_id = 0;
     if ((emitter = create_particle_emitter(&position, 259)) != 0) {
         emitter->set_flags(0x40);

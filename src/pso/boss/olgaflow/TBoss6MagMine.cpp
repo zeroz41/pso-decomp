@@ -38,6 +38,7 @@
 #include "pso/object/base/ActorCollision.h"
 #include "pso/enemy/BattleParamTables.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 CollisionBody TBoss6MagMine::collision_body_parts[1] = {
     { { 0.0f, 0.0f, 0.0f }, 15.0f, 0.0f, 0, 0x803B, { 0.0f, 0.0f, 0.0f }, 0.0f },
@@ -101,7 +102,7 @@ TBoss6MagMine::TBoss6MagMine(TObject *parent, Boss6MagMineSetData *set_data) : T
     bind_enemy_combat_stats(register_boss(45), dispatch_shared_handler_b(45), register_object(45));
     referenceHp = hp;
     register_by_id();
-    set_param(0);
+    set_param(RT_INDEX_UNKNOWN);
     params = (f32 *)dispatch_shared_handler_a(45);
     attack_power = (s32)params[1];
     if ((f32)attack_power <= 0.0f) {

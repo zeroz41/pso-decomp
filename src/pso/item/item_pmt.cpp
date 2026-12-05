@@ -22,6 +22,7 @@
 #include "pso/weapon/WeaponAttackActions.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/item/ItemType.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 void *item_pmt;
 
@@ -298,7 +299,7 @@ void play_weapon_hit_sound(ItemSoundRequest *request) {
             mode = 3;
         } else {
             mode = 3;
-            cls = 48;
+            cls = RT_INDEX_BOX;
         }
         for (i = 0; i != 2; i++) {
             s32 k = key[i];

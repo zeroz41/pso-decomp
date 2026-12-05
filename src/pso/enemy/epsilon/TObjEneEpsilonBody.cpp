@@ -1,5 +1,7 @@
 #include "pso/system/BmlAccessors.h"
 #include "pso/object/base/EntityId.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/effect/TBreakUpMdl.h"
 #include "pso/technique/TFireExplosion.h"
@@ -106,7 +108,7 @@ TObjEneEpsilonBody::TObjEneEpsilonBody(TObject *parent, EnemyPlacement *set_data
     m_name = epsilon_body_class_name;
     invoke_initialization_hook(set_data);
     init_params();
-    set_param(84);
+    set_param(RT_INDEX_EPSILON);
     init_position_vectors();
     init_model(epsilon_body_collision_bodies, 2);
     flags = 0;

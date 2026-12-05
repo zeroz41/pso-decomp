@@ -1,6 +1,7 @@
 #include "pso/enemy/EnemyStateRecord.h"
 #include "pso/system/BmlAccessors.h"
 #include "AngleUnits.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #define TOBJECT_OUT_OF_LINE_HELPERS
 #include "pso/system/BmlResource.h"
 #include "types.h"
@@ -94,7 +95,7 @@ TBoss6Mine::TBoss6Mine(TObject *parent, TBoss6MineSetData *set_data) : TObjEnemy
     bind_enemy_combat_stats(register_boss(45), dispatch_shared_handler_b(45), register_object(45));
     referenceHp = hp;
     register_by_id();
-    set_param(0);
+    set_param(RT_INDEX_UNKNOWN);
     rise_delay = (s32)FUSED_MUL_ADD(136.0f, next_random_float(&seed), 7.0f);
     spread_frames = 150 - rise_delay;
     arm_delay = (s32)FUSED_MUL_ADD(57.0f, next_random_float(&seed), 3.0f);

@@ -74,6 +74,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 player_stats *grass_base_stats;
 AttackParams **grass_attack_params; // the three attack parameter sets
@@ -139,7 +140,7 @@ TObjGrass::TObjGrass(TObject *parent, EnemyPlacement *set_data) : TObjEnemy(pare
     motion_list = grass_resource_bundle->motions;
     scale.y = 1.3f;
     variant = 0;
-    ((TObjEnemy *)this)->set_param(12);
+    ((TObjEnemy *)this)->set_param(RT_INDEX_GRASS_ASSASSIN);
     resetTimer = 30;
     timer = resetTimer;
     subtype = 0;

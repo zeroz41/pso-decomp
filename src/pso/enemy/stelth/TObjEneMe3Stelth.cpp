@@ -85,6 +85,7 @@
 #include "pso/object/base/EntityId.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // Class names the two constructors store in m_name (.sdata).
 const char *me3_stelth_class_name = stelth_class_name;
@@ -598,12 +599,12 @@ s32 TObjEneMe3Stelth::is_alternate_variant() {
 void TObjEneMe3Stelth::init_variant() {
     if (is_alternate_variant()) {
         texlist = &me3_stelth_alternate_texture_list;
-        initialize_enemy_state(63);
+        initialize_enemy_state(RT_INDEX_SINOW_SPIGELL);
         variant_index = 1;
         return;
     }
     texlist = me3_stelth_bml_resource->models->texlist;
-    initialize_enemy_state(62);
+    initialize_enemy_state(RT_INDEX_SINOW_BERILL);
     variant_index = 0;
 }
 

@@ -36,6 +36,7 @@
 #include "pso/item/armor/TItemProUnit.h"
 #include "ArrayCount.h"
 #include "pso/item/ItemType.h"
+#include "pso/enemy/EnemyRtIndex.h"
 #include "pso/quest/BattleRules.h"
 
 void *TItemDrop::relocatable_load_buffer;
@@ -360,20 +361,21 @@ u32 TItemDrop::roll_channel_below(s32 count, u32 channel) {
     return (u32)item_drop_rng_below(rngs[16], count);
 }
 
-void TItemDrop::select_enemy_drop(s32 enemy_type, s32 area, TItemData *item) {
+void TItemDrop::select_enemy_drop(s32 rt_index, s32 area, TItemData *item) {
     s32 r;
     u8 kind;
     if (item == NULL) {
         return;
     }
     item->init();
-    if (enemy_type > 88) {
+    // The original lets RT_INDEX_COUNT itself through.
+    if (rt_index > RT_INDEX_COUNT) {
         return;
     }
-    if (roll_channel_below(100, 0) >= common_probability_table->enemy_drop_chance[enemy_type]) {
+    if (roll_channel_below(100, 0) >= common_probability_table->enemy_drop_chance[rt_index]) {
         return;
     }
-    if (drop_item(enemy_type, item) != 0) {
+    if (drop_item(rt_index, item) != 0) {
         return;
     }
     if (is_not_special() == 1) {
@@ -389,7 +391,7 @@ void TItemDrop::select_enemy_drop(s32 enemy_type, s32 area, TItemData *item) {
         kind = 4;
         break;
     case 2:
-        kind = common_probability_table->enemy_drop_kind[enemy_type];
+        kind = common_probability_table->enemy_drop_kind[rt_index];
         break;
     default:
         return;
@@ -414,8 +416,8 @@ void TItemDrop::select_enemy_drop(s32 enemy_type, s32 area, TItemData *item) {
         item->data1.data_u8[0] = ITEM_TYPE_TOOL;
         break;
     case 5:
-        item->data1.data_u8[0] = 4;
-        item->data2.data_u32 = roll_meseta_range(common_probability_table->enemy_meseta, enemy_type, 0, 1);
+        item->data1.data_u8[0] = ITEM_TYPE_MESETA;
+        item->data2.data_u32 = roll_meseta_range(common_probability_table->enemy_meseta, rt_index, 0, 1);
         break;
     default:
         return;
@@ -515,9 +517,10 @@ s32 TItemDrop::select_rare_box_item(s32 area, TItemData *item) {
     return 0;
 }
 
-s32 TItemDrop::drop_item(s32 enemy_type, TItemData *item) {
-    if ((TItemDrop::can_drop() == 1) && (rare_item_table_file != NULL) && (enemy_type > 0) && (enemy_type < 88)) {
-        return try_generate_rare_item(&rare_item_table_file->enemy_items[enemy_type], item);
+s32 TItemDrop::drop_item(s32 rt_index, TItemData *item) {
+    if ((TItemDrop::can_drop() == 1) && (rare_item_table_file != NULL) && (rt_index > 0) &&
+        (rt_index < RT_INDEX_COUNT)) {
+        return try_generate_rare_item(&rare_item_table_file->enemy_items[rt_index], item);
     }
     return 0;
 }

@@ -66,6 +66,7 @@
 #include "ArrayCount.h"
 #include "pso/system/Difficulty.h"
 #include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 // The boss, object and handler ids the Morfos registers, one each.
 static const s32 morfos_boss_ids[1] = { 64 };
@@ -201,7 +202,7 @@ void TObjEneMorfos::init_instance() {
     load_params();
     add_dark_attribute();
     this->movementParameters = &morfos_movement_params;
-    initialize_enemy_state(66);
+    initialize_enemy_state(RT_INDEX_MORFOS);
     this->wall_reach = 10.0f;
     enemy_init_acquire_period(60);
     enemy_init_validate_period(60);

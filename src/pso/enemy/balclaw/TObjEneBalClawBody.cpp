@@ -43,6 +43,7 @@
 #include "AngleUnits.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 static const char balclaw_body_class_name_text[] = "TObjEneBalClawBody";
 
@@ -763,14 +764,14 @@ void TObjEneBalClawBody::set_form(s32 form) {
     s32 j;
     if (form == 1) {
         this->behavior_flags |= 0x01000000;
-        this->set_param(40);
+        this->set_param(RT_INDEX_BULCLAW);
         this->requested_action = 0;
         this->set_model(1);
         this->melee_hit_count = 0;
         this->clear_all_status_effects();
     } else {
         this->behavior_flags &= ~0x01000000;
-        this->set_param(39);
+        this->set_param(RT_INDEX_BULK);
         this->requested_action = 5;
         this->set_model(0);
         this->clear_all_status_effects();
@@ -1050,7 +1051,7 @@ s32 TObjEneBalClawBody::summon_claws() {
     this->child_count = 0;
     for (i = registered_player_count; i < registered_player_count + registered_enemy_count; i++) {
         p = (TObjEneBalClawClaw *)TObjPlayer::get_player_data(i);
-        if (p != NULL && p->get_rt_index() == 38 && this->room == p->room && p->check_active()) {
+        if (p != NULL && p->get_rt_index() == RT_INDEX_CLAW && this->room == p->room && p->check_active()) {
             this->child_ids[this->child_count++] = p->get_entity_id();
             if (this->child_count >= 4) {
                 break;

@@ -58,6 +58,8 @@
 #include "pso/enemy/BattleParamTables.h"
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 extern "C" {
 player_stats *re7_berura_stat_handle_table[1];
 ActorParamBlock *re7_berura_shared_object_handles[1];
@@ -291,7 +293,7 @@ void TObjEneRe7Berura::init_enemy() {
              re7_berura_shared_object_handles[re7_berura_resist_stat_rows[0]]);
     add_dark_attribute();
     movementParameters = &berura_init_params;
-    initialize_enemy_state(37);
+    initialize_enemy_state(RT_INDEX_DARK_BELRA);
     wall_reach = 10.0f;
     enemy_init_acquire_period(60);
     enemy_init_validate_period(60);

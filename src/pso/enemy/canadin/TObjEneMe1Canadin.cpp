@@ -67,6 +67,8 @@
 #include "pso/object/base/EntityId.h"
 #include "ArrayCount.h"
 #include "fused.h"
+#include "pso/enemy/EnemyStateEvent.h"
+#include "pso/enemy/EnemyRtIndex.h"
 
 extern "C" {
 // inferred: the BML resource load_resources reads through bm_ene_me1_mb_resource_descriptor
@@ -229,7 +231,7 @@ void TObjEneMe1Canadin::setup_enemy() {
              canadin_object_handle_table[kind]);
     add_machine_attribute();
     movementParameters = &canadin_setup_param_block;
-    initialize_enemy_state(28);
+    initialize_enemy_state(RT_INDEX_CANADINE);
     wall_reach = 10.0f;
     enemy_init_acquire_period(45);
     enemy_init_validate_period(45);
@@ -1897,7 +1899,7 @@ TObjEneMe1CanadinLeader::TObjEneMe1CanadinLeader(TObject *parent, EnemyPlacement
         members[i] = 0;
     }
     formation_state = 0;
-    initialize_enemy_state(29);
+    initialize_enemy_state(RT_INDEX_CANANE);
 }
 
 TObjEneMe1CanadinLeader::~TObjEneMe1CanadinLeader() {}
