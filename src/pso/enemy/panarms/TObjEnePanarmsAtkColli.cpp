@@ -160,7 +160,7 @@ void TObjEnePanarmsAtkColli::sweep_segment_collisions() {
     step.z *= radius;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player != NULL && !(player->actorFlags & 0x02000A00)) {
+        if (player != NULL && !(player->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
             Vec point = position;
             for (dist = 0.0f; dist < len;) {
                 if (!(horizontal_distance_squared(&point, &player->body_center) > lim)) {
@@ -191,7 +191,7 @@ void TObjEnePanarmsAtkColli::check_radius_collisions() {
     f32 lim = radius * radius;
     for (i = 0; i < registered_player_count; i++) {
         player = TObjPlayer::get_player_data(i);
-        if (player != NULL && !(player->actorFlags & 0x02000A00) &&
+        if (player != NULL && !(player->actorFlags & (ACTOR_FLAG_HIT | ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN)) &&
             !(horizontal_distance_squared(&position, &player->body_center) > lim)) {
             hit_player(player);
         }
