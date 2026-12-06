@@ -247,7 +247,7 @@ BmlResource *TObjEneSlimeOne::get_instance() {
 }
 
 s32 TObjEneSlimeOne::is_in_water_bomb_states() {
-    return state == 11 || state == 12 || state == 13;
+    return state == STATE_MISS || state == STATE_DAMAGE || state == STATE_DEATH;
 }
 
 s32 TObjEneSlimeOne::get_attack_target() {

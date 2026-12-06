@@ -14550,7 +14550,7 @@ force_active:
   - set_destroy_event_id__Fi
   - set_battle_param_episode__Fl
   - set_display_flags__13TLockOnCursorFP10TObjPlayerP16LockOnActionSlot
-  - set_display_mode__15TObjEneSlimeOneFl
+  - set_display_mode__15TObjEneSlimeOneFQ215TObjEneSlimeOne15display_mode_id
   - mark_selected_value__11TWindowMenuFv
   - set_displayed_item__14TWindowSubItemFl
   - set_displayed_item__19TWindowSubTradeMainFl

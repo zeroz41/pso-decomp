@@ -92,7 +92,7 @@ extern const char slime_class_name_string[] = "TObjEneSlime";
 extern const char slime_type_label_blue[] = "BLUE";
 // Debug label strings; slime_debug_label_table points at them.
 extern const char slime_type_label_red[] = "RED";
-extern const SlimeChildSlot slime_empty_child_slot = { 0, NULL };
+extern const SlimeChildSlot slime_empty_child_slot = { SlimeChildSlot::STATE_EMPTY, NULL };
 extern const char slime_one_class_name_string[] = "TObjEneSlimeOne";
 // draw_scale while a slime rises out of (state_value = 0, a flat puddle) or sinks back into the
 // ground (state_value = 1, full size); the grow and shrink states blend between them.
@@ -142,22 +142,18 @@ __declspec(section ".data") s32 slime_model_index_by_type[2] = {
     0x4,
     0x5,
 };
+// clang-format off
 CollisionBody slime_one_collision_body[1] = {
-    { { 0.0f, 15.0f, 0.0f },
-      7.5f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, 15.0f, 0.0f }, 7.5f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 TObjMotionAction slime_motion_action_table[7] = {
     { MOTION_MODE_LOOP, 0, 10, 0.5f, 0 }, { MOTION_MODE_CHAIN, 2, 10, 0.5f, 0 }, { MOTION_MODE_LOOP, 0, 13, 0.5f, 0 },
     { MOTION_MODE_CHAIN, 0, 2, 0.8f, 0 }, { MOTION_MODE_ONCE, 0, 8, 0.8f, 0 },   { MOTION_MODE_ONCE, 0, 3, 0.8f, 0 },
     { MOTION_MODE_ONCE, 0, 9, 0.8f, 0 },
 };
 /* State table of TObjEneSlimeOne: {enter, update} per state, indexed by state; built by the TU's __sinit. */
-static SlimeOneState slime_one_state_table[15] = {
+static SlimeOneState slime_one_state_table[TObjEneSlimeOne::STATE_COUNT] = {
     { &TObjEneSlimeOne::init_state, &TObjEneSlimeOne::update_wait_search },
     { &TObjEneSlimeOne::reset_display, &TObjEneSlimeOne::update_grow },
     { &TObjEneSlimeOne::init_slime_display, &TObjEneSlimeOne::update_shrink },
@@ -362,12 +358,12 @@ void TObjEneSlime::release_split_slimes() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(child_slots); i++) {
         SlimeChildSlot *s = &child_slots[i];
-        if (s->state == 1) {
+        if (s->state == SlimeChildSlot::STATE_ACTIVE) {
             if (s->slime != 0) {
                 s->slime->clear_parent_slime();
                 s->slime = 0;
             }
-            s->state = 2;
+            s->state = SlimeChildSlot::STATE_RELEASED;
         }
     }
 }
@@ -375,7 +371,7 @@ void TObjEneSlime::release_split_slimes() {
 s32 TObjEneSlime::has_no_active_slot() {
     s32 i;
     for (i = 0; i < ARRAY_COUNT(this->child_slots); i++) {
-        if (this->child_slots[i].state == 1) {
+        if (this->child_slots[i].state == SlimeChildSlot::STATE_ACTIVE) {
             return 0;
         }
     }
@@ -386,7 +382,7 @@ s32 TObjEneSlime::spawn_slime_in_slot(s32 index, Vec *position, Vec *velocity) {
     SlimeSpawnTemplate t;
     SlimeChildSlot *slot;
     s32 n;
-    if (index < 0 || index >= this->child_limit || this->child_slots[index].state != 0) {
+    if (index < 0 || index >= this->child_limit || this->child_slots[index].state != SlimeChildSlot::STATE_EMPTY) {
         return 0;
     }
     t = this->spawn_template;
@@ -408,17 +404,17 @@ s32 TObjEneSlime::spawn_slime_in_slot(s32 index, Vec *position, Vec *velocity) {
     if (slot->slime == NULL) {
         return 0;
     }
-    slot->state = 1;
+    slot->state = SlimeChildSlot::STATE_ACTIVE;
     return 1;
 }
 
 void TObjEneSlime::release_child_slot(s32 id) {
     s32 i = id - entity_id - 1;
-    if (i < 0 || i >= ARRAY_COUNT(child_slots) || child_slots[i].state != 1) {
+    if (i < 0 || i >= ARRAY_COUNT(child_slots) || child_slots[i].state != SlimeChildSlot::STATE_ACTIVE) {
         return;
     }
     child_slots[i].slime = 0;
-    child_slots[i].state = 2;
+    child_slots[i].state = SlimeChildSlot::STATE_RELEASED;
 }
 
 s32 TObjEneSlime::try_spawn_child(Vec *position) {
@@ -428,7 +424,7 @@ s32 TObjEneSlime::try_spawn_child(Vec *position) {
     s32 ang;
     s32 n;
     n = child_limit;
-    for (i = 0; i < n && child_slots[i].state != 0; i++) {
+    for (i = 0; i < n && child_slots[i].state != SlimeChildSlot::STATE_EMPTY; i++) {
     }
     if (i == n) {
         return 0;
@@ -483,7 +479,7 @@ TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlac
     parent_slime = owner;
     initialize_slime_instance_state();
     project_actor_to_ground(this, &position, 0);
-    set_state(0);
+    set_state(STATE_WAIT_SEARCH);
 }
 
 #pragma pop
@@ -506,7 +502,7 @@ TObjEneSlimeOne::TObjEneSlimeOne(TObject *parent, TObjEneSlime *owner, EnemyPlac
     parent_slime = owner;
     VecCopy(&launch_velocity, velocity);
     initialize_slime_instance_state();
-    set_state(14);
+    set_state(STATE_LAUNCHED);
 }
 
 #pragma pop
@@ -566,9 +562,9 @@ TObjEneSlimeOne::~TObjEneSlimeOne() {
 
 void TObjEneSlimeOne::run_task() {
     if (!check_demo_mode()) {
-        if ((s32)this->state != 13 &&
+        if ((s32)this->state != STATE_DEATH &&
             (this->parent_slime == 0 || !parent_slime->all_parents_unqueued_for_destruction())) {
-            set_state(13);
+            set_state(STATE_DEATH);
         }
         set_target_flag_bit0();
         {
@@ -587,7 +583,7 @@ void TObjEneSlimeOne::run_task() {
         play_persistent_sound(0x4003B21C, this, &position, 0, 0);
         update_trail_position();
         clear_child_flag();
-        if ((s32)this->state != 13) {
+        if ((s32)this->state != STATE_DEATH) {
             minimap_render_dot(&body_center, RADAR_ENEMY_COLOR, 1, 0);
         }
     }
@@ -645,18 +641,24 @@ s32 TObjEneSlimeOne::project_to_ground() {
 
 #pragma fp_contract reset
 
-void TObjEneSlimeOne::set_display_mode(s32 mode) {
-    collision_body_parts->flags &= 0xF5FFF297;
+void TObjEneSlimeOne::set_display_mode(display_mode_id mode) {
+    collision_body_parts->flags &=
+        ~(COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_IGNORE_OBJECT |
+          COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY | COLLISION_BODY_NO_RESPONSE_OBJECT |
+          COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
     switch (mode) {
-    case 0:
-        collision_body_parts->flags |= 0x0A000000 | 0x528;
+    case DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE:
+        collision_body_parts->flags |= COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY |
+                                       COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                                       COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON;
         targetable = 0;
         return;
-    case 1:
-        collision_body_parts->flags |= 0x0A000000 | 0x28;
+    case DISPLAY_MODE_UNTARGETABLE:
+        collision_body_parts->flags |= COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_ENEMY |
+                                       COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON;
         targetable = 0;
         return;
-    case 2:
+    case DISPLAY_MODE_TARGETABLE:
         targetable = 1;
         return;
     }
@@ -682,13 +684,13 @@ f32 TObjEneSlimeOne::receive_direct_attack(TObjBase *attacker, DirectAttackPaylo
 }
 
 void TObjEneSlimeOne::run_death_reaction() {
-    if ((s32)this->state != 13) {
-        set_state(13);
+    if ((s32)this->state != STATE_DEATH) {
+        set_state(STATE_DEATH);
     }
 }
 
 void TObjEneSlimeOne::run_hit_reaction() {
-    if ((s32)this->state != 12) {
+    if ((s32)this->state != STATE_DAMAGE) {
         TObjPlayer *player;
         if (((s32)this->attacker_id < (s32)registered_player_count) &&
             ((player = get_player_by_client_id(attacker_id)) != NULL) && (player->get_attack_stage() == 2) &&
@@ -696,14 +698,14 @@ void TObjEneSlimeOne::run_hit_reaction() {
             parent_slime->try_spawn_child(&this->position);
         }
         this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_HIT);
-        set_state(12);
+        set_state(STATE_DAMAGE);
     }
 }
 
 void TObjEneSlimeOne::run_miss_reaction() {
-    if ((s32)this->state != 11) {
-        this->actorFlags = (s32)(this->actorFlags & 0xFFFFFEFF);
-        set_state(11);
+    if ((s32)this->state != STATE_MISS) {
+        this->actorFlags = (s32)(this->actorFlags & ~ACTOR_FLAG_ATTACK_MISSED);
+        set_state(STATE_MISS);
     }
 }
 
@@ -720,8 +722,8 @@ void TObjEneSlimeOne::init_state() {
     this->alpha = 0.0f;
     this->search_count = 0;
     animation->set_state(7);
-    set_display_mode(0);
-    this->actorFlags = (this->actorFlags | 0x40000);
+    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
+    this->actorFlags = (this->actorFlags | ACTOR_FLAG_UNTARGETABLE);
     this->set_random_timer_15();
 }
 
@@ -736,13 +738,13 @@ void TObjEneSlimeOne::update_wait_search() {
             this->set_random_timer_15();
             return;
         }
-        this->set_state(1);
+        this->set_state(STATE_GROW);
     }
 }
 
 void TObjEneSlimeOne::reset_display() {
-    set_display_mode(0);
-    this->actorFlags = (this->actorFlags & 0xfffbffff);
+    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
+    this->actorFlags = (this->actorFlags & ~ACTOR_FLAG_UNTARGETABLE);
     this->state_value = 0.0f;
     this->draw_offset_y = -2.5f;
 }
@@ -775,9 +777,9 @@ void TObjEneSlimeOne::update_grow() {
     }
     if ((this->state_value += 0.033333335f) > 1.0f) {
         if (find_nearest_visible_player(this, 0, 200.0f) != NO_ENTITY_ID) {
-            this->set_state(3);
+            this->set_state(STATE_SLIDE);
         } else {
-            this->set_state(2);
+            this->set_state(STATE_SHRINK);
         }
     }
 }
@@ -785,7 +787,7 @@ void TObjEneSlimeOne::update_grow() {
 void TObjEneSlimeOne::init_slime_display() {
     this->state_value = 1.0f;
     this->draw_offset_y = 0.0f;
-    set_display_mode(0);
+    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
     animation->set_state(7);
 }
 
@@ -816,7 +818,7 @@ void TObjEneSlimeOne::update_shrink() {
         this->alpha = (f32)(2.0f * progress);
     }
     if ((this->state_value += -0.011111111f) < 0.0f) {
-        this->set_state(0);
+        this->set_state(STATE_WAIT_SEARCH);
     }
 }
 
@@ -824,21 +826,21 @@ void TObjEneSlimeOne::enter_slide() {
     s32 angle;
     this->move_speed = 0.0f;
     if (find_nearest_visible_player(this, &movement_direction, 200.0f) == NO_ENTITY_ID) {
-        this->set_state(2);
+        this->set_state(STATE_SHRINK);
         return;
     }
     angle = (s32)(1048575.0f * this->random_ratio());
     this->movement_direction.x = (f32)__fmadds(15.0f, sin_table_lookup(angle), this->movement_direction.x);
     this->movement_direction.z = (f32)__fmadds(15.0f, cos_table_lookup(angle), this->movement_direction.z);
     if (vector_length(&movement_direction) <= 0.01f) {
-        this->set_state(2);
+        this->set_state(STATE_SHRINK);
         return;
     }
     normalize_vector(&this->movement_direction);
     this->state_value = __fmadds(20.0f, this->random_ratio(), 50.0f);
     this->alpha = 1.0f;
     this->animation->set_state(8);
-    set_display_mode(1);
+    set_display_mode(DISPLAY_MODE_UNTARGETABLE);
 }
 
 void TObjEneSlimeOne::update_slide() {
@@ -881,9 +883,9 @@ void TObjEneSlimeOne::update_slide() {
     }
     if (state_value <= 0.0f && 0.0f == move_speed) {
         if (find_nearest_visible_player(this, &to_player, 50.0f) != NO_ENTITY_ID && vector_length(&to_player) > 15.0f) {
-            set_state(4);
+            set_state(STATE_EMERGE);
         } else {
-            set_state(3);
+            set_state(STATE_SLIDE);
         }
     }
 }
@@ -892,7 +894,7 @@ void TObjEneSlimeOne::enter_slime_state() {
     effect_timer = 8;
     animation->set_state(9);
     play_sound_effect(0x4003AD1D, &position, 0, 0);
-    set_display_mode(1);
+    set_display_mode(DISPLAY_MODE_UNTARGETABLE);
 }
 
 void TObjEneSlimeOne::update_slime_timer() {
@@ -901,10 +903,10 @@ void TObjEneSlimeOne::update_slime_timer() {
     }
     if (animation->is_finished() == 1) {
         if (this->is_timer_active()) {
-            this->set_state(7);
+            this->set_state(STATE_AIM_AT_ENEMY);
             return;
         }
-        this->set_state(6);
+        this->set_state(STATE_SCAN);
     }
 }
 
@@ -912,7 +914,7 @@ void TObjEneSlimeOne::enter_appear_state() {
     effect_timer = 20;
     play_sound_effect(0x4003AD1D, &position, 0, 0);
     animation->set_state(10);
-    set_display_mode(1);
+    set_display_mode(DISPLAY_MODE_UNTARGETABLE);
 }
 
 void TObjEneSlimeOne::update_dive_timer() {
@@ -920,7 +922,7 @@ void TObjEneSlimeOne::update_dive_timer() {
         spawn_particle_effect(&body_center, 205);
     }
     if (animation->is_finished() == 1) {
-        this->set_state(3);
+        this->set_state(STATE_SLIDE);
     }
 }
 
@@ -935,7 +937,7 @@ void TObjEneSlimeOne::enter_scan() {
         this->turn_speed = (s32)((this->turn_speed) * (-next_state));
     }
     animation->set_state(next_state);
-    set_display_mode(2);
+    set_display_mode(DISPLAY_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::update_scan() {
@@ -976,9 +978,9 @@ void TObjEneSlimeOne::update_scan() {
             this->state_timer = n;
         } else if (--this->state_timer <= 0) {
             if (this->target_client_id == NO_ENTITY_ID) {
-                this->set_state(5);
+                this->set_state(STATE_DIVE);
             } else {
-                this->set_state(8);
+                this->set_state(STATE_APPROACH);
             }
         }
     }
@@ -992,7 +994,7 @@ void TObjEneSlimeOne::init_slime_state() {
         this->turn_speed = this->turn_speed * 0xFFFFFFFF;
     }
     animation->set_state(1);
-    set_display_mode(2);
+    set_display_mode(DISPLAY_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::update_aim_at_enemy() {
@@ -1009,14 +1011,14 @@ void TObjEneSlimeOne::update_aim_at_enemy() {
     }
     this->state_timer = this->state_timer - 1;
     if (r != 0 || this->state_timer < 0) {
-        ((TObjEneSlimeOne *)this)->set_state(9);
+        ((TObjEneSlimeOne *)this)->set_state(STATE_WATER_BOMB);
     }
 }
 
 void TObjEneSlimeOne::enter_approach() {
     set_random_timer(30, 30);
     animation->set_state(0);
-    set_display_mode(2);
+    set_display_mode(DISPLAY_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::update_approach() {
@@ -1050,9 +1052,9 @@ void TObjEneSlimeOne::update_approach() {
     }
     if (--state_timer <= 0) {
         if (vector_length(&v) > 50.0f || random_ratio() < 0.45f) {
-            set_state(9);
+            set_state(STATE_WATER_BOMB);
         } else {
-            set_state(10);
+            set_state(STATE_TAIL_ATTACK);
         }
     }
 }
@@ -1061,7 +1063,7 @@ void TObjEneSlimeOne::begin_appear() {
     this->state_timer = 90;
     effect_timer = 19;
     animation->set_state(3);
-    set_display_mode(2);
+    set_display_mode(DISPLAY_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::update_water_bomb_timer() {
@@ -1078,10 +1080,10 @@ void TObjEneSlimeOne::update_water_bomb_timer() {
     }
     if (--this->state_timer <= 0) {
         if (this->is_timer_active()) {
-            this->set_state(7);
+            this->set_state(STATE_AIM_AT_ENEMY);
             return;
         }
-        this->set_state(5);
+        this->set_state(STATE_DIVE);
     }
 }
 
@@ -1091,8 +1093,8 @@ void TObjEneSlimeOne::start_tail_attack() {
     s32 n;
     f32 len;
     TObjPlayer *target = get_player_by_client_id(target_client_id);
-    if (target == NULL || (target->actorFlags & 0x02000800)) {
-        this->set_state(5);
+    if (target == NULL || (target->actorFlags & (ACTOR_FLAG_DEAD | ACTOR_FLAG_HIDDEN))) {
+        this->set_state(STATE_DIVE);
         return;
     }
     VecCopy(&this->attack_position, &target->position);
@@ -1104,7 +1106,7 @@ void TObjEneSlimeOne::start_tail_attack() {
     subtract_vector(&dir, &this->position);
     len = vector_length(&dir);
     if (0.0f == len) {
-        this->set_state(5);
+        this->set_state(STATE_DIVE);
         return;
     }
     n = len / 10.0f;
@@ -1122,7 +1124,7 @@ void TObjEneSlimeOne::start_tail_attack() {
     while (n > 0) {
         Vec tmp = pos;
         if (project_actor_to_ground(this, &tmp, 0) == 0 || csnLookAt(&this->position, &pos) != 0) {
-            this->set_state(9);
+            this->set_state(STATE_WATER_BOMB);
             return;
         }
         n--;
@@ -1132,12 +1134,12 @@ void TObjEneSlimeOne::start_tail_attack() {
     animation->set_state(0);
     play_sound_effect(0x4003A318, &this->attack_position, 0, 0);
     TObjEneSlimeTailAttack::create(this, &this->attack_position, this->rotation.y, this);
-    set_display_mode(2);
+    set_display_mode(DISPLAY_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::tick_timer() {
     if (--this->state_timer <= 0) {
-        this->set_state(5);
+        this->set_state(STATE_DIVE);
     }
 }
 
@@ -1147,7 +1149,7 @@ void TObjEneSlimeOne::reset_display_state() {
     this->draw_scale.x = 1.0f;
     effect_timer = 0;
     animation->set_state(4);
-    set_display_mode(2);
+    set_display_mode(DISPLAY_MODE_TARGETABLE);
 }
 
 void TObjEneSlimeOne::update_tick() {
@@ -1160,10 +1162,10 @@ void TObjEneSlimeOne::update_tick() {
     }
     if (this->motion_flags & MOTION_HELD) {
         if (this->is_timer_active()) {
-            this->set_state(7);
+            this->set_state(STATE_AIM_AT_ENEMY);
             return;
         }
-        this->set_state(6);
+        this->set_state(STATE_SCAN);
     }
 }
 
@@ -1174,12 +1176,12 @@ void TObjEneSlimeOne::init_split_effect() {
     spawn_particle_effect(&body_center, 206);
     play_sound_effect(0x4003A61A, &position, 0, 0);
     animation->set_state(5);
-    set_display_mode(0);
+    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
 void TObjEneSlimeOne::update_damage() {
     if (this->motion_flags & MOTION_HELD) {
-        this->set_state(5);
+        this->set_state(STATE_DIVE);
     }
 }
 
@@ -1195,7 +1197,7 @@ void TObjEneSlimeOne::enter_death() {
     play_sound_effect(0x4003A81B, &position, 0, 0);
     spawn_particle_effect(&body_center, 254);
     animation->set_state(5);
-    set_display_mode(0);
+    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
 void TObjEneSlimeOne::update_effect_fade_lifetime() {
@@ -1215,7 +1217,7 @@ void TObjEneSlimeOne::enter_launched() {
     this->draw_scale.x = 0.0f;
     this->alpha = 0.0f;
     animation->set_state(7);
-    set_display_mode(0);
+    set_display_mode(DISPLAY_MODE_UNTARGETABLE_NO_RESPONSE);
 }
 
 void TObjEneSlimeOne::update_launched() {
@@ -1276,7 +1278,7 @@ void TObjEneSlimeOne::update_launched() {
             spawn_particle_effect(&p, 226);
         }
         project_to_ground();
-        this->set_state(1);
+        this->set_state(STATE_GROW);
     }
 }
 
