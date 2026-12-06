@@ -80,7 +80,7 @@ s16 TWindowMenu::get_cursor_pos() {
     return selected_row;
 }
 
-void TWindowShortListCtrl::set_card_window_flags(s32 client_id, s32 page) {
+void TWindowShortListCtrl::set_saved_page(s32 client_id, s32 page) {
     ::set_card_window_flags(client_id, page << 16, (s32)0xFFFCFFFF);
 }
 
@@ -381,7 +381,7 @@ void TWindowShortListCtrl::cycle_list_page() {
                     }
                 }
                 if (old_page != page) {
-                    set_card_window_flags(client_id, page);
+                    set_saved_page(client_id, page);
                     destroy_children();
                     enter_page_first_state();
                 }

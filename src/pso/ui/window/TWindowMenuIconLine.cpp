@@ -645,14 +645,14 @@ void TWindowMenuIconLine::add_meseta_entry(s32 meseta, s32 id) {
     }
 }
 
-void TWindowSubShortCutList::draw_entry(s32 index, s32 status_style, const char *src, s32 item) {
+void TWindowSubShortCutList::add_shortcut_entry(s32 index, s32 kind_icon, const char *src, s32 item) {
     u8 status_icon;
     u8 category_icon;
 
     if (this->entry_count < this->entry_capacity) {
         get_shortcut_entry_codes(index, &status_icon, &category_icon, this->client_index);
         ((ItemListRow *)get_array_entry(this->entry_count))
-            ->init_entry(status_icon, category_icon, status_style, src, item);
+            ->init_entry(status_icon, category_icon, kind_icon, src, item);
         this->entry_count = (this->entry_count + 1);
     }
 }
@@ -764,7 +764,7 @@ void TWindowMenuIconLine::activate() {
 }
 
 void get_shortcut_entry_codes(s32 index, u8 *first, u8 *second, s32 player) {
-    // pairs of entry codes handed to init_entry by TWindowSubShortCutList::draw_entry
+    // pairs of entry codes handed to init_entry by TWindowSubShortCutList::add_shortcut_entry
     static const u8 entry_code_pairs[CHAT_SHORTCUT_COUNT][2] = {
         { 0x33, 0x1C }, { 0x33, 0x1E }, { 0x33, 0x1F }, { 0x33, 0x1D }, { 0x1A, 0x1C }, { 0x1A, 0x1E }, { 0x1A, 0x1F },
         { 0x1A, 0x1D }, { 0x33, 0x20 }, { 0x33, 0x21 }, { 0x33, 0x22 }, { 0x33, 0x23 }, { 0x33, 0x24 }, { 0x33, 0x25 },

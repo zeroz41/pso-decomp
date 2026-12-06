@@ -118,8 +118,8 @@ GuildCardRecord *get_selected_guild_card_record(void) {
     return &selected_guild_card_record;
 }
 
-void TWindowSubComCard::set_com_param(s32 client_id, s32 com_param) {
-    set_card_window_flags(client_id, com_param << 18, (s32)0xFFFBFFFF);
+void TWindowSubComCard::set_choice_search_disabled(s32 client_id, s32 disabled) {
+    set_card_window_flags(client_id, disabled << 18, (s32)0xFFFBFFFF);
 }
 
 TWindowSubComCard::TWindowSubComCard(TObject *parent, s32 client) : TObject(parent) {
@@ -481,7 +481,7 @@ void TWindowSubComCard::run_task() {
         break;
     case STATE_OPEN_DELETE_PROMPT:
         this->com_card_menu->open();
-        this->confirm_window = this->confirm_and_free();
+        this->confirm_window = this->create_delete_card_prompt();
         this->state = STATE_DELETE_PROMPT;
     case STATE_DELETE_PROMPT:
         if (this->confirm_window->is_cancelled()) {
@@ -985,7 +985,7 @@ void TWindowSubComCard::run_task() {
             this->com_card_window = NULL;
         }
         if (this->confirm_window == NULL) {
-            this->confirm_window = this->open_yesno_dialog();
+            this->confirm_window = this->create_add_card_prompt();
         }
         this->state = STATE_ADD_BY_GUILD_CARD_PROMPT;
     case STATE_ADD_BY_GUILD_CARD_PROMPT:
@@ -1035,7 +1035,7 @@ void TWindowSubComCard::run_task() {
         break;
     case STATE_OPEN_ADD_ONLINE_PLAYER_PROMPT:
         if (this->confirm_window == NULL) {
-            this->confirm_window = this->open_yesno_dialog();
+            this->confirm_window = this->create_add_card_prompt();
         }
         this->state = STATE_ADD_ONLINE_PLAYER_PROMPT;
     case STATE_ADD_ONLINE_PLAYER_PROMPT:
@@ -1085,7 +1085,7 @@ void TWindowSubComCard::run_task() {
         break;
     case STATE_OPEN_ADD_FROM_MAIL_PROMPT:
         if (this->confirm_window == NULL) {
-            this->confirm_window = this->open_yesno_dialog();
+            this->confirm_window = this->create_add_card_prompt();
         }
         this->state = STATE_ADD_FROM_MAIL_PROMPT;
     case STATE_ADD_FROM_MAIL_PROMPT:
@@ -1220,7 +1220,7 @@ TWindowMenu *TWindowSubComCard::open_menu() {
     return list;
 }
 
-TWindowMessageYesNo *TWindowSubComCard::confirm_and_free() {
+TWindowMessageYesNo *TWindowSubComCard::create_delete_card_prompt() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
@@ -1241,7 +1241,7 @@ TWindowMessageYesNo *TWindowSubComCard::create_delete_entry_prompt() {
     return window;
 }
 
-TWindowMessageYesNo *TWindowSubComCard::open_yesno_dialog() {
+TWindowMessageYesNo *TWindowSubComCard::create_add_card_prompt() {
     TWindowMessageYesNo *dialog;
 
     dialog = TWindowMessageYesNo::create(this, this->client_id, 0, 0);
@@ -1665,7 +1665,7 @@ void TWindowSubComCard::set_choice_search_option(ChoiceSearchSelection *selectio
     if (key == 0) {
         if (val != TLobby::is_choice_search_disabled(client_id)) {
             this->dirty_flags |= 1;
-            set_com_param(client_id, val);
+            set_choice_search_disabled(client_id, val);
             this->entry_list_window->set_entry_string_by_id(this->get_message_10(val), 0);
             if (val != 0) {
                 for (i = 0; i < 5; i++) {

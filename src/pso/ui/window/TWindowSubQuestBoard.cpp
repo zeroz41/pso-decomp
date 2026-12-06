@@ -224,7 +224,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION));
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION_SAVED), 0);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_CURSOR_POSITION_NON_SAVED), 1);
-        value = test_keyboard_card_flag4(client_id);
+        value = get_cursor_position_option(client_id);
         break;
     case GAME_OPTION_RUMBLE:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_RUMBLE));

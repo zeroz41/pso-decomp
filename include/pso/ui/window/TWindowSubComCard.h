@@ -114,7 +114,7 @@ struct TWindowSubComCard : public TObject {
     void rebuild_com_card_list(TWindowMenu *list_window);
     static const char *class_name;
     TWindowChoiceSetting *create_choice_search_window();
-    // Stores the option `val` picked for the category `key` (0 is the com param) and updates the menus.
+    // Stores the option `val` picked for the category `key` (0 is the Choice Setting on/off) and updates the menus.
     void set_choice_search_option(ChoiceSearchSelection *selections, s32 key, s32 val);
     TWindowMessageYesNo *create_delete_entry_prompt();
     TWindowMenu *create_option_list_window(ChoiceSearchSelection *selections, s32 key);
@@ -193,9 +193,9 @@ struct TWindowSubComCard : public TObject {
     TWindowMenu *create_contact_menu();
     TWindowMenu *create_send_action_menu();
     TWindowChoiceSetting *create_entry_list_window();
-    TWindowMessageYesNo *open_yesno_dialog();
-    TWindowMessageYesNo *confirm_and_free();
-    static void set_com_param(s32 client_id, s32 com_param);
+    TWindowMessageYesNo *create_add_card_prompt();
+    TWindowMessageYesNo *create_delete_card_prompt();
+    static void set_choice_search_disabled(s32 client_id, s32 disabled);
     static TWindowComCard *create_com_card_window(const NJS_POINT2 *position);
     TWindowMenu *create_menu();
     TWindowMenu *create_single_entry_window();

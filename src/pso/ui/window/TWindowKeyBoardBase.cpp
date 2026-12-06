@@ -95,7 +95,7 @@ TWindowKeyBoardBase::TWindowKeyBoardBase()
     active_text = &m_text;
     composition_flags = 0;
     request_flags = 0;
-    active_input_mode = -1;
+    active_chat_shortcut = -1;
     candidate_buffer = 0;
     current_candidate = 0;
     last_candidate = 0;
@@ -1433,7 +1433,7 @@ void TWindowKeyBoardBase::key_f1() {
             return;
         }
         if (!(state_flags & 2) && is_chat_shortcut_set(CHAT_SHORTCUT_F1)) {
-            active_input_mode = CHAT_SHORTCUT_F1;
+            active_chat_shortcut = CHAT_SHORTCUT_F1;
             state_flags = (u16)(state_flags | 0x41);
         }
     }
@@ -1446,7 +1446,7 @@ void TWindowKeyBoardBase::key_f2() {
             return;
         }
         if (!(state_flags & 2) && is_chat_shortcut_set(CHAT_SHORTCUT_F2)) {
-            active_input_mode = CHAT_SHORTCUT_F2;
+            active_chat_shortcut = CHAT_SHORTCUT_F2;
             state_flags = (u16)(state_flags | 0x41);
         }
     }
@@ -1459,7 +1459,7 @@ void TWindowKeyBoardBase::key_f3() {
             return;
         }
         if (!(state_flags & 2) && is_chat_shortcut_set(CHAT_SHORTCUT_F3)) {
-            active_input_mode = CHAT_SHORTCUT_F3;
+            active_chat_shortcut = CHAT_SHORTCUT_F3;
             state_flags = (u16)(state_flags | 0x41);
         }
     }
@@ -1468,7 +1468,7 @@ void TWindowKeyBoardBase::key_f3() {
 void TWindowKeyBoardBase::key_f4() {
     if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) &&
         is_chat_shortcut_set(CHAT_SHORTCUT_F4)) {
-        active_input_mode = CHAT_SHORTCUT_F4;
+        active_chat_shortcut = CHAT_SHORTCUT_F4;
         state_flags = (u16)(state_flags | 0x41);
     }
 }
@@ -1476,7 +1476,7 @@ void TWindowKeyBoardBase::key_f4() {
 void TWindowKeyBoardBase::key_f5() {
     if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) &&
         is_chat_shortcut_set(CHAT_SHORTCUT_F5)) {
-        active_input_mode = CHAT_SHORTCUT_F5;
+        active_chat_shortcut = CHAT_SHORTCUT_F5;
         state_flags = (u16)(state_flags | 0x41);
     }
 }
@@ -1505,7 +1505,7 @@ void TWindowKeyBoardBase::key_f6() {
             }
             set_kanji_mode();
         } else if (!(request_flags & 8) && is_chat_shortcut_set(CHAT_SHORTCUT_F6)) {
-            active_input_mode = CHAT_SHORTCUT_F6;
+            active_chat_shortcut = CHAT_SHORTCUT_F6;
             state_flags = (u16)(state_flags | 0x41);
         }
     }
@@ -1535,7 +1535,7 @@ void TWindowKeyBoardBase::key_f7() {
             }
             set_kana_mode();
         } else if (!(request_flags & 8) && is_chat_shortcut_set(CHAT_SHORTCUT_F7)) {
-            active_input_mode = CHAT_SHORTCUT_F7;
+            active_chat_shortcut = CHAT_SHORTCUT_F7;
             state_flags = (u16)(state_flags | 0x41);
         }
     }
@@ -1544,7 +1544,7 @@ void TWindowKeyBoardBase::key_f7() {
 void TWindowKeyBoardBase::key_f8() {
     if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) &&
         is_chat_shortcut_set(CHAT_SHORTCUT_F8)) {
-        active_input_mode = CHAT_SHORTCUT_F8;
+        active_chat_shortcut = CHAT_SHORTCUT_F8;
         state_flags = (u16)(state_flags | 0x41);
     }
 }
@@ -1552,7 +1552,7 @@ void TWindowKeyBoardBase::key_f8() {
 void TWindowKeyBoardBase::key_f9() {
     if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) &&
         is_chat_shortcut_set(CHAT_SHORTCUT_F9)) {
-        active_input_mode = CHAT_SHORTCUT_F9;
+        active_chat_shortcut = CHAT_SHORTCUT_F9;
         state_flags = (u16)(state_flags | 0x41);
     }
 }
@@ -1560,7 +1560,7 @@ void TWindowKeyBoardBase::key_f9() {
 void TWindowKeyBoardBase::key_f10() {
     if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) &&
         is_chat_shortcut_set(CHAT_SHORTCUT_F10)) {
-        active_input_mode = CHAT_SHORTCUT_F10;
+        active_chat_shortcut = CHAT_SHORTCUT_F10;
         state_flags = (u16)(state_flags | 0x41);
     }
 }
@@ -1568,7 +1568,7 @@ void TWindowKeyBoardBase::key_f10() {
 void TWindowKeyBoardBase::key_f11() {
     if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) &&
         is_chat_shortcut_set(CHAT_SHORTCUT_F11)) {
-        active_input_mode = CHAT_SHORTCUT_F11;
+        active_chat_shortcut = CHAT_SHORTCUT_F11;
         state_flags = (u16)(state_flags | 0x41);
     }
 }
@@ -1576,7 +1576,7 @@ void TWindowKeyBoardBase::key_f11() {
 void TWindowKeyBoardBase::key_f12() {
     if (!(request_flags & 8) && !((s32)composition_flags & 0x20) && !(state_flags & 2) &&
         is_chat_shortcut_set(CHAT_SHORTCUT_F12)) {
-        active_input_mode = CHAT_SHORTCUT_F12;
+        active_chat_shortcut = CHAT_SHORTCUT_F12;
         state_flags = (u16)(state_flags | 0x41);
     }
 }

@@ -37,8 +37,8 @@ public:
     TWindowSubCustomEquip *custom_equip;
     TWindowSubCustomSelect *custom_select;
     TWindowMessage *help_window;
-    u16 help_kind; // action_palette_mode of the action the help window describes
-    u16 help_id;   // its slot
+    u16 help_mode; // action_palette_mode of the action the help window describes
+    u16 help_slot; // its slot
 };
 
 LAYOUT_ASSERT(TCustomizeMenuCtrl_size, sizeof(TCustomizeMenuCtrl) == 0x38);

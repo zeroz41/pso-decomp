@@ -419,7 +419,7 @@ void TWindowSubTradeMain::run_task() {
             this->menu->request_close();
         }
         if (this->dialog == NULL) {
-            this->dialog = this->open_confirm_prompt();
+            this->dialog = this->open_cancel_trade_prompt();
         }
         this->state = STATE_CANCEL_TRADE_PROMPT;
     case STATE_CANCEL_TRADE_PROMPT:
@@ -593,7 +593,7 @@ TWindowMessageYesNo *TWindowSubTradeMain::open_option_dialog(const char *message
     return dialog;
 }
 
-TWindowMessageYesNo *TWindowSubTradeMain::open_confirm_prompt() {
+TWindowMessageYesNo *TWindowSubTradeMain::open_cancel_trade_prompt() {
     TWindowMessageYesNo *window = TWindowMessageYesNo::create(this, client_id, NULL, NULL);
     open_yes_no_prompt(window, TWindowSubStatusDisp::get_message_10(TEXT_MENU_CONFIRM_TITLE),
                        TWindowSubStatusDisp::get_message_10(TEXT_MENU_TRADE_CANCEL_PROMPT),

@@ -4991,7 +4991,7 @@ force_active:
   - close_message_window__20TObjChallenge4PRetryFv
   - close_windows__12TObjWarpBossFv
   - close_windows__12TQuestListVMFv
-  - close_windows__14TWindowSubItemF14item_sort_mode
+  - apply_sort_mode__14TWindowSubItemF14item_sort_mode
   - close_windows__16TAdChrSelASlotGCFv
   - show_no_card_message__16TAdChrSelBSlotGCFv
   - close_windows__19TQuestListChallengeFv
@@ -5022,7 +5022,7 @@ force_active:
   - computer_screen_model_b__13TObjLobbyMain
   - configure_scripted_camera_playback__FP14CameraPlaybackl
   - confirm_and_close_if_valid__28THunterGuildSeqOnline_ServerFv
-  - confirm_and_free__17TWindowSubComCardFv
+  - create_delete_card_prompt__17TWindowSubComCardFv
   - update_no_card__20TAdSystemFileCheckGCFv
   - constant_material_color
   - __ct__12T_OWEHMS_ExpFP10TObjPlayer
@@ -8435,8 +8435,8 @@ force_active:
   - open_com_card_list__18TWindowSubShortCutFv
   - open_delete_confirm_prompt__19TWindowSubShortMailFv
   - open_delete_confirm_prompt__18TWindowSubShortCutFv
-  - open_confirm_prompt__18TWindowSubShortCutFv
-  - open_confirm_prompt__19TWindowSubTradeMainFv
+  - open_register_confirm_prompt__18TWindowSubShortCutFv
+  - open_cancel_trade_prompt__19TWindowSubTradeMainFv
   - open_confirm_prompt__20TWindowSubSymbolChatFv
   - open_confirm_window__12TQuestListVMFv
   - open_confirm_yes_no__19TWindowSubTradeMainFv
@@ -8498,7 +8498,7 @@ force_active:
   - open_transport_menu__6TLobbyFv
   - open_window__15TObjNewFloorWinFv
   - open_windows__22TAdMultiPlyChrSelectGCFv
-  - open_yesno_dialog__17TWindowSubComCardFv
+  - create_add_card_prompt__17TWindowSubComCardFv
   - opening_movie_path_table
   - option_name_table
   - ovs2wall01_collision_parts
@@ -14538,7 +14538,7 @@ force_active:
   - set_child_flags__11TBoss6Type2Fv
   - set_child_windows_enabled__19TWindowSubTradeMainFl
   - init__29G_CreateInventoryItem_DC_6x2BFv
-  - set_com_param__17TWindowSubComCardFll
+  - set_choice_search_disabled__17TWindowSubComCardFll
   - set_cursor_color__13TLockOnCursorFP10TObjPlayerP16LockOnActionSlot
   - set_cursor_index__17TAdChrSelPlayerGCFl
   - set_cursor_row_for_mode__14TWindowSubItemFl
@@ -16401,7 +16401,7 @@ force_active:
   - upload_glyph_if_needed__FUsP14MenuGlyphEntryPP14MenuGlyphEntry
   - upload_font_glyph__FUsP14MenuGlyphEntry
   - use_combination_recipe__5TItemFv
-  - use_selected_item__14TWindowSubItemFv
+  - swap_selected_items__14TWindowSubItemFv
   - uses_x__23MagNodeOscillationStateFv
   - uses_y__23MagNodeOscillationStateFv
   - uses_z__23MagNodeOscillationStateFv

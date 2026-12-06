@@ -391,11 +391,11 @@ void ItemListRow::init_meseta(s32 meseta, s32 item) {
     this->flags |= 0x45;
 }
 
-void ItemListRow::init_entry(u8 status_icon, u8 category_icon, u8 status_style, const char *src, s32 item) {
+void ItemListRow::init_entry(u8 status_icon, u8 category_icon, u8 kind_icon, const char *src, s32 item) {
     this->x = 0.0f;
     this->status_icon = status_icon;
     this->category_icon = category_icon;
-    this->status_style = (s32)status_style;
+    this->status_style = (s32)kind_icon;
     this->category_style = -1;
     this->label = replace_owned_string(src, this->label, 8, 1);
     this->style = -1;
