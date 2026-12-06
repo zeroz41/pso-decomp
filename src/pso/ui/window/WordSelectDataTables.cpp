@@ -20,7 +20,7 @@ static const s32 category3_ids[] = { WORD_SELECT_WORD_LIST_ALL };
 // "FIXED:ANSWERS", "Fixed:Reply/Confirmation" (twice), "Fixed:Recommended answer".
 static const s32 category4_ids[] = { 2, 15, 24, 47 };
 
-word_select_form_category lookup_item_category(s32 item) {
+word_select_form_category lookup_word_form_category(s32 word) {
     static ItemCategoryIds categories[4] = {
         { category0_ids, category0_id_count, WORD_SELECT_FORM_QUESTION },
         { category2_ids, category2_id_count, WORD_SELECT_FORM_CONVERSATION },
@@ -36,7 +36,7 @@ word_select_form_category lookup_item_category(s32 item) {
         e = &categories[i];
         list = e->ids;
         for (j = 0; j < e->count; j++) {
-            if (item == list[j]) {
+            if (word == list[j]) {
                 r = e->category;
                 break;
             }
@@ -45,14 +45,14 @@ word_select_form_category lookup_item_category(s32 item) {
             break;
         }
     }
-    if (r == WORD_SELECT_FORM_CONVERSATION && TWindowDD::window_mode == LANGUAGE_JAPANESE) {
+    if (r == WORD_SELECT_FORM_CONVERSATION && TWindowDD::data_language == LANGUAGE_JAPANESE) {
         r = WORD_SELECT_FORM_JAPANESE_CONVERSATION;
     }
     return r;
 }
 
-s32 get_word_select_type_state(word_select_form_column column, s32 item) {
-    return word_select_type_state_table[lookup_item_category(item)][column];
+s32 get_word_select_type_state(word_select_form_column column, s32 word) {
+    return word_select_type_state_table[lookup_word_form_category(word)][column];
 }
 
 void init_ws_data_tables() {
@@ -104,7 +104,7 @@ void push_recent_id(s16 id) {
     }
 }
 
-// Defined after lookup_item_category: its local static table comes first in .data.
+// Defined after lookup_word_form_category: its local static table comes first in .data.
 WsRecentState ws_recent_state = { 0 };
 
 __declspec(section ".sdata2") extern const s32 category0_id_count = 1;

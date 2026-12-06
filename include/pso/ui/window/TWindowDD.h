@@ -77,7 +77,7 @@ enum word_select_state {
     WORD_SELECT_STATE_COUNT = 21,
 };
 
-// What an entry of the "Select Form." list starts (lookup_item_category): a row of
+// What an entry of the "Select Form." list starts (lookup_word_form_category): a row of
 // word_select_type_state_table.
 enum word_select_form_category {
     WORD_SELECT_FORM_QUESTION = 0,              // CREATE A QUESTION
@@ -157,7 +157,7 @@ struct TWindowDD : public TObject {
     static TWindowDDValueList *ws_data_table;
     static TWindowDDValueList *ws_data_base;
     static char *work_buffer;
-    static s32 window_mode; // language of the loaded word select data
+    static s32 data_language; // language of the loaded word select data
     // Twelve name strings of 0x18 bytes in window_dd_buffer_b, one per client id.
     static char **player_name_buffers;
     // Six word lists allocated as one block; their ids live in word_select_word_storage.
@@ -248,12 +248,12 @@ struct TWindowDD : public TObject {
     int test_input_flag_4();
     s32 get_word_select_context();
     void build_item_list();
-    // Word-select entry value lookups per language; dispatch_by_window_mode picks one by current_language.
-    s32 get_entry_value_french(u32 mode, s32 entry_id, s32 value_index);
-    s32 get_entry_value_german(u32 mode, s32 entry_id, s32 value_index);
-    s32 get_entry_value_spanish(u32 mode, s32 entry_id, s32 value_index);
-    s32 get_entry_value_english(u32 mode, s32 entry_id, s32 value_index);
-    s32 get_entry_value_japanese(u32 mode, s32 entry_id, s32 value_index);
+    // Word-select entry value lookups per language; get_entry_value_by_language picks one by data_language.
+    s32 get_entry_value_french(u32 select_state, s32 entry_id, s32 value_index);
+    s32 get_entry_value_german(u32 select_state, s32 entry_id, s32 value_index);
+    s32 get_entry_value_spanish(u32 select_state, s32 entry_id, s32 value_index);
+    s32 get_entry_value_english(u32 select_state, s32 entry_id, s32 value_index);
+    s32 get_entry_value_japanese(u32 select_state, s32 entry_id, s32 value_index);
     s32 get_mode_code();
     void set_state();
     void close_all_windows();
@@ -311,7 +311,7 @@ LAYOUT_ASSERT(WindowListCountOffset, offsetof(TWindowDDValueList, count) == 4);
 
 s32 TWindowDD_check_input_mask(void *input_context, s32 mask);
 void measure_message_text_width_default(WindowTextEntry *entry);
-s32 dispatch_by_window_mode(TWindowDD *window, u32 window_mode, s32 entry_id, s32 value_index);
+s32 get_entry_value_by_language(TWindowDD *window, u32 state, s32 entry_id, s32 value_index);
 void load_word_select_data(void);
 void clear_window_dd_nodes(void);
 void ws_data_load(void);
@@ -399,13 +399,13 @@ struct WsRecentState {
 
 extern WsRecentState ws_recent_state;
 
-// Entry counts of lookup_item_category's id lists (.sdata2, after the lists).
+// Entry counts of lookup_word_form_category's id lists (.sdata2, after the lists).
 extern const s32 category0_id_count;
 extern const s32 category2_id_count;
 extern const s32 category3_id_count;
 extern const s32 category4_id_count;
 
-s32 get_word_select_type_state(word_select_form_column column, s32 item);
+s32 get_word_select_type_state(word_select_form_column column, s32 word);
 // The confirm handler's lookups for the chosen word id: its next state and its message type.
 word_select_state get_word_next_state(TWindowDD *window, s32 id);
 word_select_message_type get_word_message_type(TWindowDD *window, s16 id);
@@ -486,13 +486,13 @@ extern const f32 mode_window_depth;
 
 void init_ws_data_tables();
 
-// lookup_item_category's id lists: an id found in a list gives that entry's category.
+// lookup_word_form_category's id lists: an id found in a list gives that entry's category.
 struct ItemCategoryIds {
     const s32 *ids;
     s32 count;
     word_select_form_category category;
 };
 
-word_select_form_category lookup_item_category(s32 item);
+word_select_form_category lookup_word_form_category(s32 word);
 
 #endif
