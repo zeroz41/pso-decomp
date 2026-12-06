@@ -9,6 +9,13 @@ struct BmlResource;
 struct GinjaModel;
 struct NJS_CNK_MODEL;
 
+// The fade states, named after the handlers run_task calls for them.
+enum TObjLobbyMain_fade_state {
+    LOBBY_MAIN_FADE_OUT = 0, // update_fade
+    LOBBY_MAIN_FADE_IN = 1,  // update_fade_in
+    LOBBY_MAIN_SHOWN = 2,    // check_event_theme
+};
+
 // The lobby's centre piece: one model per event theme (the set data picks the
 // one shown with no event), faded out and back in when the theme changes,
 // with two bubble emitters for the fish tank and the computer screens'
@@ -26,7 +33,7 @@ struct TObjLobbyMain : public TObjMapObject {
     void update_fade_in();
     void update_fade();
     void check_event_theme();
-    s32 fade_state;      // 0 fading out, 1 fading in, 2 shown
+    s32 fade_state;      // TObjLobbyMain_fade_state
     s32 event_theme;     // the theme resolve_theme_index last read
     s16 model_index;     // the model (and motion) shown
     s16 set_model_index; // the model the set data picks with no event

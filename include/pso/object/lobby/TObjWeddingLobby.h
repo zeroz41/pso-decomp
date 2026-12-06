@@ -11,7 +11,7 @@ struct BmlResource;
 struct TObjWeddingLobby : public TObjMapObject {
     TObjWeddingLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjWeddingLobby();
-    s32 fade_state; // 0 hidden, 2 fading in, 3 shown, 1 fading out
+    s32 fade_state; // lobby_theme_fade_state
     // run_task's demo-mode step, empty in this build.
     void demo_step();
     virtual void render();

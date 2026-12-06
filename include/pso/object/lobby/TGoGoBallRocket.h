@@ -3,6 +3,11 @@
 #include "types.h"
 #include "pso/system/task/TObject.h"
 
+enum TGoGoBallRocket_state {
+    GOGO_ROCKET_WAIT_GOAL = 0, // until its team's goal flag is set
+    GOGO_ROCKET_LAUNCHED = 1,  // rises with its particle trail
+};
+
 // The rocket (rokeorange_churoke.nj) a goal launches when it is scored, spawned by
 // TGoGoBallGoal::update_effects.
 class TGoGoBallRocket : public TObject {
@@ -19,7 +24,7 @@ public:
     s32 timer;
     s32 counter;
     s32 limit;
-    s32 state;
+    s32 state;       // TGoGoBallRocket_state
     s32 team0;       // 1: orange team 0 ball, else blue team 1
     s32 three_point; // spawned by a three-point goal marker
 };

@@ -8,10 +8,16 @@
 struct NJS_TEXLIST;
 struct ObjectSetData;
 
+enum TObjButterflyLobby_flight_state {
+    LOBBY_BUTTERFLY_HOVER = 0,
+    LOBBY_BUTTERFLY_DRIFT = 1,
+    LOBBY_BUTTERFLY_TURN = 2,
+};
+
 struct TObjButterflyLobby : public TObjBase {
     TObjButterflyLobby(TObject *parent, ObjectSetData *set_data);
     virtual ~TObjButterflyLobby();
-    // 0 hidden while a lobby event runs, 2 growing back, 3 shown, 1 shrinking away.
+    // lobby_theme_fade_state: hidden while a lobby event runs.
     s32 appear_state;
     f32 appear_scale;
     Vec hover_origin; // its start position; y is the height it bobs around
@@ -21,7 +27,7 @@ struct TObjButterflyLobby : public TObjBase {
     f32 lift; // vertical push toward the bobbing height
     s16 state_timer;
     s16 bob_phase;
-    u8 flight_state; // 0 hovering, 1 drifting, 2 turning
+    u8 flight_state; // TObjButterflyLobby_flight_state
     u8 rising;
     u8 turn_dir;
     NJS_OBJECT *lobby_model;
