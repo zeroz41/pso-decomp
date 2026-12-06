@@ -8,17 +8,17 @@
 
 // clang-format off
 TBoss6Type1Action boss6_type1_action_table[TBoss6Type1::ACTION_COUNT] = {
-    { "APPEAR", 2, 1, &TBoss6Type1::init_effect_slot_1, 0, &TBoss6Type1::update_appear },
-    { "RND_FLOAT", 2, 1, &TBoss6Type1::init_attack_timers, &TBoss6Type1::choose_next_action, &TBoss6Type1::tick_countdown },
-    { "RND_MOVE", 2, 1, &TBoss6Type1::start_attack, 0, &TBoss6Type1::update_attack_countdown_reset },
-    { "KAKUSAN", 11, 1, &TBoss6Type1::init_state_90, 0, &TBoss6Type1::update_kakusan },
-    { "KAKUSAN_MV", 11, 1, &TBoss6Type1::init_hp_state, 0, &TBoss6Type1::update_action_timer },
-    { "SWORD", 13, 1, &TBoss6Type1::set_phase_timer_3E, 0, &TBoss6Type1::update_timer_state },
-    { "SWORD2", 13, 1, &TBoss6Type1::set_phase_timer_3E, 0, &TBoss6Type1::update_timer_state },
-    { "SWORD3", 13, 1, &TBoss6Type1::set_phase_timer_3E, 0, &TBoss6Type1::update_timer_state },
-    { "SWORD_MV", 13, 1, &TBoss6Type1::init_attack_timer, 0, &TBoss6Type1::update_sword_mv },
-    { "SWORD_MV2", 13, 1, &TBoss6Type1::init_attack_timer, 0, &TBoss6Type1::update_sword_mv },
-    { "SWORD_MV3", 13, 1, &TBoss6Type1::init_attack_timer, 0, &TBoss6Type1::update_sword_mv },
+    { "APPEAR", 2, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_effect_slot_1, 0, &TBoss6Type1::update_appear },
+    { "RND_FLOAT", 2, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_attack_timers, &TBoss6Type1::choose_next_action, &TBoss6Type1::tick_countdown },
+    { "RND_MOVE", 2, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::start_attack, 0, &TBoss6Type1::update_attack_countdown_reset },
+    { "KAKUSAN", 11, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_state_90, 0, &TBoss6Type1::update_kakusan },
+    { "KAKUSAN_MV", 11, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_hp_state, 0, &TBoss6Type1::update_action_timer },
+    { "SWORD", 13, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::set_phase_timer_3E, 0, &TBoss6Type1::update_timer_state },
+    { "SWORD2", 13, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::set_phase_timer_3E, 0, &TBoss6Type1::update_timer_state },
+    { "SWORD3", 13, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::set_phase_timer_3E, 0, &TBoss6Type1::update_timer_state },
+    { "SWORD_MV", 13, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_attack_timer, 0, &TBoss6Type1::update_sword_mv },
+    { "SWORD_MV2", 13, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_attack_timer, 0, &TBoss6Type1::update_sword_mv },
+    { "SWORD_MV3", 13, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_attack_timer, 0, &TBoss6Type1::update_sword_mv },
     { "SWORD_U", 12, 0, &TBoss6Type1::init_action_timer, 0, &TBoss6Type1::update_sword_ud },
     { "SWORD_U2", 12, 0, &TBoss6Type1::init_action_timer, 0, &TBoss6Type1::update_sword_ud },
     { "SWORD_U3", 12, 0, &TBoss6Type1::init_action_timer, 0, &TBoss6Type1::update_sword_ud },
@@ -29,17 +29,17 @@ TBoss6Type1Action boss6_type1_action_table[TBoss6Type1::ACTION_COUNT] = {
     { "SWORD_D3", 12, 0, &TBoss6Type1::init_action_timer, 0, &TBoss6Type1::update_sword_ud },
     { "SWORD_D4", 12, 0, &TBoss6Type1::init_action_timer, 0, &TBoss6Type1::update_sword_ud },
     { "SWORD_D5", 12, 0, &TBoss6Type1::init_action_timer, 0, &TBoss6Type1::update_sword_ud },
-    { "TAILATK_MV", 14, 1, &TBoss6Type1::init_dice_state, 0, &TBoss6Type1::update_attack_timer2 },
-    { "FLLSR_MV", 15, 1, &TBoss6Type1::act_fllsr_mv, 0, &TBoss6Type1::update_fllsr_mv },
+    { "TAILATK_MV", 14, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_dice_state, 0, &TBoss6Type1::update_attack_timer2 },
+    { "FLLSR_MV", 15, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::act_fllsr_mv, 0, &TBoss6Type1::update_fllsr_mv },
     { "SCREAM", 20, 0, &TBoss6Type1::act_scream, 0, &TBoss6Type1::update_timer },
-    { "CHAL_UD", 0, 1, &TBoss6Type1::set_phase_90, &TBoss6Type1::start_action_if_idle, &TBoss6Type1::update_charge },
-    { "CHAL_FLOAT", 0, 1, &TBoss6Type1::init_hp_and_state, &TBoss6Type1::idle_chal_float, &TBoss6Type1::tick_trap_countdown },
+    { "CHAL_UD", 0, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::set_phase_90, &TBoss6Type1::start_action_if_idle, &TBoss6Type1::update_charge },
+    { "CHAL_FLOAT", 0, TBoss6Type1::ACTIVE_PARTS_NODE_POINT_BODIES, &TBoss6Type1::init_hp_and_state, &TBoss6Type1::idle_chal_float, &TBoss6Type1::tick_trap_countdown },
     { "GOTO_CENTOP", 3, 0, &TBoss6Type1::init_state, 0, &TBoss6Type1::update_timer_transition },
     { "CENTOP_D", 0, 0, &TBoss6Type1::act_centop_d, 0, &TBoss6Type1::tick_flee_countdown },
     { "CENTOP_U", 0, 0, &TBoss6Type1::act_centop_u, &TBoss6Type1::trigger_falz_phase, &TBoss6Type1::update_phase },
     { "DOWN_CENTOP", 5, 0, &TBoss6Type1::init_params, 0, &TBoss6Type1::update_down_centop },
-    { "LAND_CENTOP", 8, 2, &TBoss6Type1::advance_plot_to_state2, &TBoss6Type1::update_attack_state, &TBoss6Type1::update_hit_timer },
-    { "BOMB_CENTOP", 8, 2, &TBoss6Type1::init_move_attack, 0, &TBoss6Type1::update_bomb_centop },
+    { "LAND_CENTOP", 8, TBoss6Type1::ACTIVE_PARTS_ARM_NODE_BODIES, &TBoss6Type1::advance_plot_to_state2, &TBoss6Type1::update_attack_state, &TBoss6Type1::update_hit_timer },
+    { "BOMB_CENTOP", 8, TBoss6Type1::ACTIVE_PARTS_ARM_NODE_BODIES, &TBoss6Type1::init_move_attack, 0, &TBoss6Type1::update_bomb_centop },
     { "TKOF_CENTOP", 9, 0, &TBoss6Type1::enter_release_state, &TBoss6Type1::update_if_idle, &TBoss6Type1::update_tkof_centop },
     { "RET_RND_UD", 2, 0, &TBoss6Type1::init_charge, 0, &TBoss6Type1::tick_attack_sequence },
     { "GOTO_CENBTM", 2, 0, &TBoss6Type1::init_work, 0, &TBoss6Type1::update_attack_timer },
@@ -78,7 +78,7 @@ void TBoss6Type1::update_appear() {
 }
 
 void TBoss6Type1::init_attack_timers() {
-    if ((s32)target_mode == 0) {
+    if ((s32)target_mode == TARGET_MODE_BEFORE_SCREAM) {
         action_duration = 90;
         action_timer = 90;
     } else if ((s32)low_hp_flag != 0) {
@@ -92,7 +92,7 @@ void TBoss6Type1::init_attack_timers() {
 
 void TBoss6Type1::choose_next_action() {
     if ((s32)action_timer == 0) {
-        if ((s32)target_mode == 0) {
+        if ((s32)target_mode == TARGET_MODE_BEFORE_SCREAM) {
             if (is_scream_threshold_reached()) {
                 send_flow_action_if_idle(this, ACTION_SCREAM);
                 return;
@@ -124,7 +124,7 @@ void TBoss6Type1::tick_countdown() {
 }
 
 void TBoss6Type1::start_attack() {
-    if ((s32)target_mode == 0) {
+    if ((s32)target_mode == TARGET_MODE_BEFORE_SCREAM) {
         action_duration = 30;
         action_timer = 30;
     } else {
@@ -354,7 +354,7 @@ void TBoss6Type1::update_timer() {
     set_flag_on_threshold();
     if (--action_timer < 0) {
         latch_hp();
-        target_mode = 1;
+        target_mode = TARGET_MODE_AFTER_SCREAM;
         set_action_state(ACTION_RND_FLOAT);
     }
 }
@@ -594,7 +594,7 @@ void TBoss6Type1::tick_attack_sequence() {
     }
     if (--action_timer < 0) {
         latch_hp();
-        target_mode = 0;
+        target_mode = TARGET_MODE_BEFORE_SCREAM;
         set_action_state(ACTION_RND_FLOAT);
     }
 }
@@ -718,7 +718,7 @@ void TBoss6Type1::update_attack_countdown() {
     }
     if (--action_timer < 0) {
         latch_hp();
-        target_mode = 0;
+        target_mode = TARGET_MODE_BEFORE_SCREAM;
         set_action_state(ACTION_RND_FLOAT);
     }
 }

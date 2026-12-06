@@ -46,7 +46,7 @@ TBoss6GravBall::TBoss6GravBall(TBoss6Type1 *owner, const Vec *position) : TObjCo
     this->owner = owner;
     VecCopy(&ball_position, position);
     age = 0;
-    state = 0;
+    state = STATE_PULL;
     pull_strength = 0.0f;
     pull_flags = 0;
     burst_played = 0;
@@ -69,7 +69,7 @@ void TBoss6GravBall::run_task() {
         return;
     }
     typedef void (TBoss6GravBall::*Handler)();
-    static Handler handlers[3] = {
+    static Handler handlers[STATE_COUNT] = {
         &TBoss6GravBall::update_state,
         &TBoss6GravBall::update_charge_effects,
         &TBoss6GravBall::update_lifetime,
@@ -111,7 +111,7 @@ void TBoss6GravBall::update_state() {
             create_charge_emitter(4);
             charge_age = 0;
             age = 0;
-            state = 1;
+            state = STATE_CHARGE;
             play_sound_effect(0x4003B516, &ball_position, 0, 0);
             break;
         case TBoss6Type1::ACTION_TKOF_CENTOP:
@@ -176,7 +176,7 @@ void TBoss6GravBall::update_charge_effects() {
         destroy_part(8);
         age = 0;
         clear_player_grav_flags();
-        state = 2;
+        state = STATE_EXPIRE;
         play_sound_effect(0x4003C417, &ball_position, 0, 0);
         return;
     default:

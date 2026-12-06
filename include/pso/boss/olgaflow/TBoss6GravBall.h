@@ -9,11 +9,19 @@ struct TBoss6Type1;
 class TParticleCtrl;
 
 struct TBoss6GravBall : public TObjCollidable {
+    // state: the index of run_task's handler.
+    enum state_id {
+        STATE_PULL = 0,   // update_state: settles on the ground and pulls the players (pull_players)
+        STATE_CHARGE = 1, // update_charge_effects: from the owner's LAND_CENTOP until its TKOF_CENTOP
+        STATE_EXPIRE = 2, // update_lifetime: destroyed after 30 frames
+        STATE_COUNT = 3,
+    };
+
     TBoss6GravBall(TBoss6Type1 *owner, const Vec *position);
     virtual ~TBoss6GravBall();
     virtual void run_task();
     TBoss6Type1 *owner;
-    s32 state;
+    state_id state;
     s32 age;
     s32 charge_age;
     f32 pull_strength;
@@ -24,7 +32,8 @@ struct TBoss6GravBall : public TObjCollidable {
 
     // Moves emitters 5-8 to their players (by client id) and the others to the ball.
     void update_emitter_positions();
-    // create_emitter with particle flag 0x2000 added; used for emitter 4 when the charge starts.
+    // create_emitter with PARTICLE_FLAG_REFRACTION (and PARTICLE_FLAG_ANY_DISTANCE) set; used for emitter 4 when the
+    // charge starts.
     void create_charge_emitter(s32 index);
     void clear_emitters();
     void clear_player_grav_flags();

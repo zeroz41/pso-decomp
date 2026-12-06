@@ -78,8 +78,8 @@ void copy_texlist(NJS_TEXLIST *dst, NJS_TEXLIST *src);
 
 struct Boss6BodySpawnParams;
 
-// One row per body motion. update_motion_tracks loops a mode 0 row, holds a
-// mode 2 row on its last frame and goes on to row `next`.
+// One row per body motion. update_motion_tracks loops a BOSS6_MOTION_MODE_LOOP row, holds a
+// BOSS6_MOTION_MODE_CHAIN row on its last frame and goes on to row `next`.
 struct TBoss6Type2Motion {
     s32 mode;
     s32 next;
@@ -167,8 +167,10 @@ struct TBoss6Type2 : public TObjEnemy {
     u32 berserk_wait_count; // B_WAIT / B_BJ_WAIT entries since CHG_TO_BSK
     s32 low_hp;             // set once hp_ratio drops below 1/3 (trigger_screen_pos)
     u32 target_mode;        // OlgaFlowType2ActionMsg::target_mode
-    s32 variant;            // boss6_type2_variant_id_table; set_target_state's second value
-    u32 target_state;       // OlgaFlowType2ActionMsg::target_state
+    // An attack_kind_id (ATTACK_KIND_FIRE .. ATTACK_KIND_LIGHT) from boss6_type2_variant_id_table; set_target_state's
+    // second value. The element with the lowest resistance, and the only technique kind that hurts while berserk.
+    s32 variant;
+    u32 target_state; // OlgaFlowType2ActionMsg::target_state
     // init_segment_range copies param_block here and points param_block at it.
     ActorParamBlock params_copy;
     s16 segment_max; // the largest of the set entry's five segment values

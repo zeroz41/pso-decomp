@@ -32,6 +32,14 @@ struct TBoss6Rock : public TObjCollidable {
         FALL_STATE_LANDED = 2,
     };
 
+    // Values of command.
+    enum command_id {
+        COMMAND_NONE = 0, // a waiting rock stays up; a landed rock breaks
+        // set_rock_target: a waiting rock falls; once landed it stays until the command is cleared (a fast fall clears
+        // it on landing).
+        COMMAND_DROP = 2,
+    };
+
     TBoss6Rock(TObject *parent, s32 index);
     virtual ~TBoss6Rock();
     // Pushes the players out of a landed rock, hurting them when it lands.
@@ -46,7 +54,7 @@ struct TBoss6Rock : public TObjCollidable {
     s32 fast_fall;            // fast fall (1)
     s32 next_fast_fall;       // fast fall of the next fall
     s32 fall_state;           // a fall_state_id
-    s32 command;              // command: 0 none, 2 hold the landed rock
+    command_id command;       // COMMAND_DROP also holds the landed rock
     f32 fall_speed;           // fall speed
     s32 spin_speed;           // y spin per frame
     Vec rock_point;           // its point

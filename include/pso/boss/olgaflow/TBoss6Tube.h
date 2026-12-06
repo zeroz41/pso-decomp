@@ -15,6 +15,14 @@ struct TBoss6Tube : public TObject {
         STATE_WOBBLE = 2,
     };
 
+    // The stretch of tube sections render draws, by where the first form is.
+    enum render_mode_id {
+        RENDER_MODE_DEFAULT = 0, // -1600 to 2400
+        RENDER_MODE_LOWER = 1,   // -4800 to 1600: the first form is below -10
+        RENDER_MODE_UPPER = 2,   // -800 to 5600: the first form is above 100
+        RENDER_MODE_FULL = 3,    // -4800 to 5600: the DEMO_START and DEMO_DED_T1 scenes
+    };
+
     TBoss6Tube(TObject *parent);
     virtual ~TBoss6Tube();
     // Turns the scroll_phase change since the last call into TBoss6Tube__scroll_delta.
