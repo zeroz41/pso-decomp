@@ -174,7 +174,7 @@ void TObjDoaEx01::update_closed() {
     if (door_flags & DOOR_FLAG_UNLOCKED) {
         if (is_any_player_within_radius_xz(4900.0f) == 1) {
             this->object_state = DOOR_OPENING;
-            set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+            set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
             switch (get_current_floor_area()) {
             case AREA_VR_TEMPLE_ALPHA:
             case AREA_VR_TEMPLE_BETA:
@@ -251,6 +251,6 @@ void TObjDoaEx01::update_closing() {
     if (this->animation_frame < 0.0f) {
         this->animation_frame = 0.0f;
         this->object_state = DOOR_CLOSED;
-        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+        clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
     }
 }

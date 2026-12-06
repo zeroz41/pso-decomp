@@ -29,7 +29,7 @@ main_phase_id get_main_phase(void);
 void init_game_systems(void);
 void init_gx_lighting_defaults(void);
 BOOL is_keyboard_active(void);
-void mark_area_change_pending(void);
+void request_area_change(void);
 main_phase_id request_queued_main_phase(void);
 void shutdown_and_reset_system(void);
 

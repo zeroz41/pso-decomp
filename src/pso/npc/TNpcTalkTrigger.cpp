@@ -85,7 +85,7 @@ void TNpcTalkTrigger::run_task() {
         return;
     }
     if (horizontal_distance_squared(&position, &player->position) <= scale.x * scale.x) {
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         if (spawned == 0) {
             spawned = 1;
             new TNpcPlayerSpawner(&position, rotation.y, npc_slot, record, set_params[1], tl_07);
@@ -93,7 +93,7 @@ void TNpcTalkTrigger::run_task() {
     } else {
         player = get_player_by_client_id(npc_slot);
         if (player != NULL && spawned == 1 && player->is_inactive() == 1) {
-            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+            clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
             spawned = 0;
             player = get_player_by_client_id(npc_slot);
             if (player != NULL) {

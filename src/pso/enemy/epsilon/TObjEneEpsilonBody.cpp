@@ -1096,14 +1096,14 @@ void TObjEneEpsilonBody::set_guard_state() {
         guarded = 1;
         model = get_bml_model(epsilon_bml_resource, 0);
         requested_action = 0;
-        set_indexed_flags(1, COLLISION_BODY_ENABLED);
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(1, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     } else {
         guarded = 0;
         model = get_bml_model(epsilon_bml_resource, 1);
         requested_action = 1;
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
-        clear_player_status_flag(1, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(1, COLLISION_BODY_ENABLED);
     }
     advance_animation();
 }

@@ -145,7 +145,7 @@ void TObjHashiBase::run_task() {
     case STATE_RAISED:
         index = 0;
         while (index < body_count) {
-            set_indexed_flags(index, COLLISION_BODY_IGNORE_PLAYER);
+            set_collision_body_flags(index, COLLISION_BODY_IGNORE_PLAYER);
             ++index;
         }
         object_state = STATE_DONE;

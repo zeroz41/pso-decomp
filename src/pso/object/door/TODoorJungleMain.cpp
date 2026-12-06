@@ -129,7 +129,7 @@ void TODoorJungleMain::run_task() {
         animation_end_frame += this->animation_step;
         t = animation_end_frame;
         if ((f32)(motion->nbFrame - 1) - 70.0f < t && t < (f32)(motion->nbFrame - 1)) {
-            set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+            set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
             if (map_csn != NULL) {
                 map_csn->queue_destruction();
                 map_csn = NULL;
@@ -159,7 +159,7 @@ void TODoorJungleMain::run_task() {
         minimap_render_gate(&this->position, 0xFF00FF00, this->rotation.y, 0, 0);
     } else {
         minimap_render_gate(&this->position, 0xFFFF0000, this->rotation.y, 0, 0);
-        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+        clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
     }
 }
 
@@ -273,7 +273,7 @@ void TODoorJungleMain::apply_saved_state(QuestObjectEntry *state, s32 live) {
         this->door_flags |= DOOR_FLAG_UNLOCKED;
         if (live == 0) {
             this->animation_end_frame = (f32)(this->motion->nbFrame - 1);
-            set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+            set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
             if (map_csn != NULL) {
                 map_csn->queue_destruction();
                 map_csn = NULL;

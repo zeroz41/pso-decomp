@@ -1189,7 +1189,7 @@ void TObjEneIllGill::update_charge_attack() {
         this->phase = CHARGE_ATTACK_PHASE_AIM;
     case CHARGE_ATTACK_PHASE_AIM:
         this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
-        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
+        this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         {
             this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         }
@@ -1221,7 +1221,7 @@ void TObjEneIllGill::update_charge_attack() {
                     this->phase = CHARGE_ATTACK_PHASE_WIND_UP;
                     this->requested_action = 8;
                     this->set_actor_flags(ACTOR_FLAG_INVULNERABLE);
-                    this->set_indexed_flags(0, COLLISION_BODY_IGNORE_ATTACK);
+                    this->set_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
                     copy_position_if_valid(this, this->body_center);
                     this->actionTimer = 10;
                     play_sound_effect(0x4003A34E, &this->position, 0, 0);
@@ -1240,7 +1240,7 @@ void TObjEneIllGill::update_charge_attack() {
         break;
     case CHARGE_ATTACK_PHASE_WIND_UP: {
         this->set_actor_flags(ACTOR_FLAG_INVULNERABLE);
-        this->set_indexed_flags(0, COLLISION_BODY_IGNORE_ATTACK);
+        this->set_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         {
             Vec v = this->target->body_center;
             s32 d;
@@ -1282,7 +1282,7 @@ void TObjEneIllGill::update_charge_attack() {
             this->phase = CHARGE_ATTACK_PHASE_CHARGE;
             this->requested_action = 9;
             this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
-            this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
+            this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
             if (this->primaryEffect == 0) {
                 this->primaryEffect = create_particle_emitter(&this->chargeEffectPosition1, 546);
             }
@@ -1297,7 +1297,7 @@ void TObjEneIllGill::update_charge_attack() {
         TObjChara *p;
         s32 i;
         this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
-        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
+        this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         {
             this->play_speed = this->action_table[this->requested_action].speed;
         }
@@ -1364,7 +1364,7 @@ void TObjEneIllGill::update_charge_attack() {
     }
     case CHARGE_ATTACK_PHASE_RECOVER:
         this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
-        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
+        this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         {
             this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         }

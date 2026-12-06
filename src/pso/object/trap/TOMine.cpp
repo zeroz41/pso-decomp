@@ -305,7 +305,7 @@ void TOMine::submit_cursor_target(s32 client) {
 void TOMine::detonate() {
     s32 i;
     TObjChara *obj;
-    set_indexed_flags(0, COLLISION_BODY_LOW);
+    set_collision_body_flags(0, COLLISION_BODY_LOW);
     bodies->radius = this->trigger_radius;
     clear_hit_actors();
     this->check_object_collisions();
@@ -321,7 +321,7 @@ void TOMine::detonate() {
         }
     }
     this->mode = MODE_DETONATED;
-    this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+    this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->receive_physical_attack(0, 1.0f);
 }
 
@@ -400,7 +400,7 @@ void TOMine::follow_target() {
 
 void TOMine::set_armed() {
     this->mode = MODE_ARMED;
-    set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
     calc_attach_pos();
     refresh_collision_body_centers();
@@ -480,7 +480,7 @@ void TOMine::apply_saved_state(QuestObjectEntry *state, s32 live) {
     }
     if (mode == MODE_TRIGGERED) {
         this->mode = mode;
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
         this->calc_attach_pos();
         refresh_collision_body_centers();
@@ -854,7 +854,7 @@ void TOMineTrap::run_task() {
             }
         }
         mode = MODE_DESTROYED;
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         play_trigger_effects();
         queue_destruction();
         break;
@@ -863,13 +863,13 @@ void TOMineTrap::run_task() {
 
 void TOMineTrap::set_armed() {
     this->mode = MODE_ARMED;
-    this->set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    this->set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
 }
 
 void TOMineTrap::set_triggered() {
     this->mode = MODE_TRIGGERED;
-    this->set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    this->set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->actorFlags &= ~ACTOR_FLAG_UNTARGETABLE;
 }
 

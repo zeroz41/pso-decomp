@@ -448,7 +448,7 @@ void TObjNpcBase::run_task() {
     TQuestManager *root;
     if (disp_on_flag <= 0 && disp_off_flag <= 0) {
         visible = 1;
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     } else {
         if (uses_area_flags == 0) {
             root = quest_mission_manager;
@@ -459,16 +459,16 @@ void TObjNpcBase::run_task() {
         if (on_flag > 0) {
             if (TQuestThread::get_register(root, on_flag) != 0) {
                 visible = 1;
-                set_indexed_flags(0, COLLISION_BODY_ENABLED);
+                set_collision_body_flags(0, COLLISION_BODY_ENABLED);
             } else {
                 visible = 0;
-                clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+                clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
             }
         }
         off_flag = disp_off_flag;
         if ((off_flag > 0) && (TQuestThread::get_register(root, off_flag) != 0)) {
             visible = 0;
-            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+            clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         }
     }
     switch (mode) {

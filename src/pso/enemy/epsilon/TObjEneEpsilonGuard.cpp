@@ -113,7 +113,7 @@ void TObjEneEpsilonGuard::init_model_and_state() {
     set_animation(requested_action);
     set_requested_action(requested_action);
     reset_hp(epsilon_guard_boss_stat_handle, epsilon_guard_shared_handler_b, epsilon_guard_registered_object_handle);
-    set_indexed_flags(0, COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_TOUCHES_PLAYER);
+    set_collision_body_flags(0, COLLISION_BODY_IGNORE_ENEMY | COLLISION_BODY_TOUCHES_PLAYER);
     add_machine_attribute();
     movementParameters = &epsilon_guard_params;
     initialize_enemy_state(RT_INDEX_EPSIGARD);

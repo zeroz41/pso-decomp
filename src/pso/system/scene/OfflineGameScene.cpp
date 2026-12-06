@@ -620,7 +620,7 @@ void reset_quest_state() {
     TLobby::reset_door_state();
     TObjDoor::reset_instance();
     TLobby::set_cleanup_flag();
-    TLobby::reset_quest_counter();
+    TLobby::restore_warp_dest_floor();
     clear_ult_map();
 }
 

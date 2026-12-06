@@ -1130,7 +1130,7 @@ void disable_quest_warp(void) {
 }
 
 void override_warp_dest_floor(void) {
-    lobby_quest_progress_flag = 1;
+    warp_dest_floor_overridden = 1;
 }
 
 void TLobby::set_area_total(int a0) {
@@ -3705,7 +3705,7 @@ void qst_op_go_floor(u8 a, u8 b) {
     TObjPlayer *player = get_player_by_client_id(qst_registers[a].i);
     if (player != NULL && local_client_id == qst_registers[a].i) {
         floor_transition_state.set_next_floor(qst_registers[b].i, get_floor_map_terrain(qst_registers[b].i));
-        mark_area_change_pending();
+        request_area_change();
         send_inter_level_warp_all(floor_transition_state.get_next_floor());
         send_6x21_inter_level_warp(player, floor_transition_state.get_next_floor());
     }
@@ -3967,7 +3967,7 @@ void qst_op_override_warp_dest_floor() {
 }
 
 void qst_op_restore_warp_dest_floor(void) {
-    TLobby::reset_quest_counter();
+    TLobby::restore_warp_dest_floor();
 }
 
 void qst_op_set_ult_map() {

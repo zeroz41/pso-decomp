@@ -182,7 +182,7 @@ void TObjLuker::transfer_to_town() {
     }
     floor_transition_state.set_next_floor(self->telepipe.state.floor,
                                           get_floor_map_terrain(self->telepipe.state.floor));
-    mark_area_change_pending();
+    request_area_change();
     for (i = 0; i < 4; i++) {
         p = get_player_by_client_id(i);
         if (p != 0) {

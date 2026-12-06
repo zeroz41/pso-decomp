@@ -280,7 +280,7 @@ void clear_area_change_pending(void) {
     keyboard_key_state = 0;
 }
 
-void mark_area_change_pending(void) {
+void request_area_change(void) {
     keyboard_key_state = 1;
 }
 

@@ -172,7 +172,7 @@ void TObjEneBeast::beast_update_appear() {
         } else {
             phase = APPEAR_PHASE_MOTION;
             requested_action = 11;
-            set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            set_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             set_actor_flags(ACTOR_FLAG_INVULNERABLE);
             play_sound_effect(0x4003AB32, &position, 0, 0);
         }
@@ -182,7 +182,7 @@ void TObjEneBeast::beast_update_appear() {
             phase = APPEAR_PHASE_DONE;
             appearing = 0;
             requested_action = 0;
-            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
         }
         break;

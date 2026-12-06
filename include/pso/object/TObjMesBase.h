@@ -23,7 +23,7 @@ struct TObjMesBase : public TObjCollidable {
     TQuestThread *messageChild;
     s32 messagePhase;
     s32 messageLabel;
-    s32 messageBank; // set_params[2]: the quest_manager_kind that runs messageLabel
+    s32 manager_kind; // set_params[2]: the quest manager (quest_manager_kind) that runs messageLabel
 };
 
 LAYOUT_ASSERT(TObjMesBaseSizeCheck, sizeof(TObjMesBase) == 0xBC);

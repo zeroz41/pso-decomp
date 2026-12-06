@@ -941,7 +941,7 @@ void TObjGrass::update_charge_attack() {
         this->phase = ATTACK_PHASE_AIM;
     case ATTACK_PHASE_AIM:
         this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
-        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
+        this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         play_persistent_sound(this->remap_sound_for_area(0x4003A801), this, &this->position, 0, 0);
         play_effect_if_v2(-0x200);
         this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
@@ -974,7 +974,7 @@ void TObjGrass::update_charge_attack() {
                     this->phase = ATTACK_PHASE_CHARGE_START;
                     this->requested_action = 7;
                     this->set_actor_flags(ACTOR_FLAG_INVULNERABLE);
-                    this->set_indexed_flags(0, COLLISION_BODY_IGNORE_ATTACK);
+                    this->set_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
                     copy_position_if_valid(this, this->body_center);
                     play_sound_effect(this->remap_sound_for_area(0x4003A806), &this->position, 0, 0);
                     play_effect_if_v2(-0x200);
@@ -993,20 +993,20 @@ void TObjGrass::update_charge_attack() {
         break;
     case ATTACK_PHASE_CHARGE_START:
         this->set_actor_flags(ACTOR_FLAG_INVULNERABLE);
-        this->set_indexed_flags(0, COLLISION_BODY_IGNORE_ATTACK);
+        this->set_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         this->advance_animation();
         apply_actor_gravity(this, (s32 *)0, 0.0f);
         if (this->action_flags != 0x20) {
             this->phase = ATTACK_PHASE_STRIKE;
             this->requested_action = 1;
             this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
-            this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
+            this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         }
         break;
     case ATTACK_PHASE_STRIKE: {
         s32 i;
         this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
-        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
+        this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         this->advance_animation();
         for (i = 0; i < CLIENT_SLOT_COUNT; i++) {
@@ -1081,7 +1081,7 @@ void TObjGrass::update_charge_attack() {
     }
     case ATTACK_PHASE_RECOVER:
         this->clear_actor_flags(ACTOR_FLAG_INVULNERABLE);
-        this->clear_player_status_flag(0, COLLISION_BODY_IGNORE_ATTACK);
+        this->clear_collision_body_flags(0, COLLISION_BODY_IGNORE_ATTACK);
         this->play_speed = 2.0f * this->action_table[this->requested_action].speed;
         this->advance_animation();
         apply_actor_gravity(this, (s32 *)0, 0.0f);

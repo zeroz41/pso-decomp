@@ -116,14 +116,14 @@ void TObjLazerFence4::wait_for_switch() {
         animation_frame = 0.0f;
     }
     if (is_current_floor_switch_set(id) == 1) {
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         state = LAZER_FENCE_OPEN;
     }
 }
 
 void TObjLazerFence4::reset_if_door_closed() {
     if (!is_current_floor_switch_set(this->id)) {
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         this->state = LAZER_FENCE_CLOSED;
     }
 }

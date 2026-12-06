@@ -351,10 +351,10 @@ void TObjEneMe3StelthReal::init_common() {
     owned_objects[1] = NULL;
     projection_scroll = 0;
     if (stealthed == 1) {
-        set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
         return;
     }
-    clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+    clear_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 TObjEneMe3Stelth::~TObjEneMe3Stelth() {
@@ -1535,7 +1535,7 @@ void TObjEneMe3Stelth::state_warp(s32 reason) {
         if (this->state_step == WARP_STEP_DONE) {
             this->stealthed = 1;
             this->behavior_flags |= 0x40000;
-            this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+            this->set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
             if (this->random_ratio() <= this->technique_chance) {
                 if (this->is_alternate_variant()) {
                     if (this->random_ratio() >
@@ -1870,7 +1870,7 @@ void TObjEneMe3Stelth::state_stealth_on(s32 mode) {
             this->transition_enemy_state(MODE_CHASE_TARGET);
             this->behavior_flags &= ~1;
             this->behavior_flags |= 0x40000;
-            this->set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+            this->set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
         }
         return;
     case ENEMY_STATE_UPDATE:
@@ -1918,7 +1918,7 @@ void TObjEneMe3Stelth::state_stealth_off(s32 reason) {
         this->behavior_flags &= ~0xE;
         this->behavior_flags |= 1;
         this->behavior_flags |= 0x40000;
-        this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+        this->clear_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
         this->state_step = STEALTH_OFF_STEP_START;
         play_sound_effect(0x3B23B, &this->position, 0, 0);
         break;

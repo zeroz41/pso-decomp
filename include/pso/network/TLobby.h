@@ -131,7 +131,7 @@ struct TLobby : public TObject {
 
     static s32 is_idle();
     static void clear_quest_active_flag();
-    static void reset_quest_counter();
+    static void restore_warp_dest_floor();
     static void set_cleanup_flag();
     static void reset_door_state();
     static void set_flag_and_update();

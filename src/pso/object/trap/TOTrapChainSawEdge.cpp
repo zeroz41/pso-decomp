@@ -480,10 +480,10 @@ void TOTrapChainSawDamage::hit_player(TObjPlayer *player) {
 void TOTrapChainSawDamage::update_state() {
     TOTrapChainSaw::update_state();
     if (switch_on == 1) {
-        clear_player_status_flag(1, COLLISION_BODY_NO_RESPONSE_PLAYER);
+        clear_collision_body_flags(1, COLLISION_BODY_NO_RESPONSE_PLAYER);
         return;
     }
-    set_indexed_flags(1, COLLISION_BODY_NO_RESPONSE_PLAYER);
+    set_collision_body_flags(1, COLLISION_BODY_NO_RESPONSE_PLAYER);
 }
 
 void TOTrapChainSawDamage::draw_model() {

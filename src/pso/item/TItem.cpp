@@ -751,7 +751,7 @@ void TItem::register_in_world(s32 disable_collision) {
         set_entity_id(pop_free_entity_id());
         this->register_object_by_id();
         if (disable_collision != 0) {
-            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+            clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         }
     }
 }
@@ -763,7 +763,7 @@ void TItem::unregister_from_world() {
         unregister_object_by_id();
         push_free_entity_id(this->get_entity_id());
         set_entity_id(NO_ENTITY_ID);
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     }
 }
 

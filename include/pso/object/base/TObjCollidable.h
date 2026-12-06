@@ -85,8 +85,8 @@ public:
     s32 test_collision_body_flags(s32 body, s32 flags);
     virtual void reset_motion_fields();
     CollisionBody *find_actor_body_contact(TObjCollidable *target, f32 limit);
-    void set_indexed_flags(s32, s32);
-    void clear_player_status_flag(s32, u32);
+    void set_collision_body_flags(s32, s32);
+    void clear_collision_body_flags(s32, u32);
     // actorFlags & flags.
     s32 test_actor_flags(u32 flags);
     s32 access_object_saved_state(QuestObjectEntry *saved_state, s16 load);

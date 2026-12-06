@@ -558,7 +558,7 @@ void TObjPlayer::exit_off_floor_state() {
     clear_flag_20000();
     clear_state_flags(5);
     clear_hidden();
-    set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     render_material_state.reset_opacity();
 }
 
@@ -622,7 +622,7 @@ void TObjPlayer::update_off_floor_state() {
             phase_ptr = &this->phase;
             *phase_ptr = 1;
             this->set_actor_flags(ACTOR_FLAG_HIDDEN);
-            this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+            this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         }
         this->render_material_state.fade_color.a = alpha;
     case 1:
@@ -690,7 +690,7 @@ void TObjPlayer::start_action_21() {
     this->action_state = PLAYER_ACTION_SET_POSITION;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     cleanup_idle_entry();
-    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+    clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->render_material_state.fade_color.a = 0.0f;
     refresh_equipment_slot();
     this->update_actor_ground_y();
@@ -776,7 +776,7 @@ void send_6x55_intra_map_warp(u16 id, const Vec *destination, s32 yaw) {
 }
 
 void TObjPlayer::init_flags_vec4() {
-    set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    set_collision_body_flags(0, COLLISION_BODY_ENABLED);
     render_material_state.reset_fade_color();
 }
 
@@ -845,7 +845,7 @@ void TObjPlayer::set_dead_state() {
     this->action_state = PLAYER_ACTION_WARP;
     run_action_state_phase(this->mode, PLAYER_ACTION_PHASE_EXIT);
     clear_velocity();
-    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+    clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
     this->phase = 0;
     this->play_sound_if_on_floor(0x40003205);
     this->set_action_state(PLAYER_ACTION_WARP, this->get_idle_animation());
@@ -4100,8 +4100,8 @@ void TObjPlayer::send_6x40_walk_to_position() {
 void TObjPlayer::handle_ring_hit() {
     if (move_speed.flags.test_flags_any(4)) {
         move_speed.flags.clear(4);
-        this->clear_player_status_flag(0, COLLISION_BODY_BLOCKED_BY_PLAYER | COLLISION_BODY_BLOCKED_BY_ENEMY |
-                                              COLLISION_BODY_BLOCKED_BY_OBJECT);
+        this->clear_collision_body_flags(0, COLLISION_BODY_BLOCKED_BY_PLAYER | COLLISION_BODY_BLOCKED_BY_ENEMY |
+                                                COLLISION_BODY_BLOCKED_BY_OBJECT);
         run_action_state_phase(PLAYER_ACTION_IDLE, PLAYER_ACTION_PHASE_ENTER);
     }
 }

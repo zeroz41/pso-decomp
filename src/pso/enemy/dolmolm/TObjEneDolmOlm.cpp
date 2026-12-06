@@ -580,7 +580,7 @@ void TObjEneDolmOlm::update_retreat() {
         mode = MODE_APPROACH;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         update_target_near_flag();
         select_move_speed();
         break;
@@ -632,7 +632,7 @@ void TObjEneDolmOlm::update_special_attack() {
                     requested_action = 2;
                     actorFlags &= ~0x200000;
                     clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-                    clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+                    clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
                 }
             } else {
                 phase = 1;
@@ -692,7 +692,7 @@ void TObjEneDolmOlm::update_special_attack() {
         phase = 1;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
     update_collisions();
@@ -727,7 +727,7 @@ void TObjEneDolmOlm::run_idle_action() {
         this->phase = 0;
         request_stand_action();
         set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
 }
@@ -747,7 +747,7 @@ void TObjEneDolmOlm::run_move_action() {
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, (COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
+        clear_collision_body_flags(0, (COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
         return;
     case MODE_GROUP_CHASE:
         requested_action = 5;
@@ -757,7 +757,7 @@ void TObjEneDolmOlm::run_move_action() {
         phase = 1;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, (COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
+        clear_collision_body_flags(0, (COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
         return;
     case MODE_TURN_TOWARD_TARGET:
     case MODE_APPROACH:
@@ -789,7 +789,7 @@ void TObjEneDolmOlm::run_attack_action() {
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     default:
         id = targetId;
@@ -819,7 +819,7 @@ void TObjEneDolmOlm::run_attack_action() {
             phase = 0;
             set_actor_flags(0x200000);
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             return;
         }
         if (height_diff < 20.0f) {
@@ -832,7 +832,7 @@ void TObjEneDolmOlm::run_attack_action() {
             }
             set_actor_flags(0x200000);
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         }
         break;
     }

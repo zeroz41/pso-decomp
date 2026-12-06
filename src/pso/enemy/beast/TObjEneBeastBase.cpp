@@ -243,7 +243,7 @@ void TObjEneBeastBase::run_idle_action() {
         phase = 0;
         request_stand_action();
         set_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        set_indexed_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
 }
@@ -352,7 +352,7 @@ void TObjEneBeastBase::beast_idle_update() {
     refresh_collision_body_centers();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x04240000);
-    clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+    clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TObjEneBeastBase::run_move_action() {
@@ -370,7 +370,7 @@ void TObjEneBeastBase::run_move_action() {
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     case MODE_TURN_TOWARD_TARGET:
     case MODE_APPROACH:
@@ -383,7 +383,7 @@ void TObjEneBeastBase::run_move_action() {
         phase = 1;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
 }
@@ -519,7 +519,7 @@ s32 TObjEneBeastBase::update_action_hold_status() {
             phase = 0;
             requested_action = 0;
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             break;
         }
         return 1;
@@ -536,7 +536,7 @@ s32 TObjEneBeastBase::update_movement_status() {
             phase = 0;
             requested_action = 0;
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-            clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+            clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
             break;
         }
         return 1;
@@ -558,7 +558,7 @@ void TObjEneBeastBase::run_attack_action() {
             requested_action = 10;
         }
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     case MODE_TURN_TOWARD_TARGET:
         break;
@@ -572,7 +572,7 @@ void TObjEneBeastBase::run_attack_action() {
         }
         set_actor_flags(0x200000);
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
-        clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
         break;
     }
 }
@@ -665,7 +665,7 @@ void TObjEneBeastBase::beast_update_hurt() {
     }
     if (action_flags != 8) {
         clear_actor_flags(ACTOR_FLAG_HIT | ACTOR_FLAG_HEAVY_DAMAGE);
-        clear_player_status_flag(0, COLLISION_BODY_HIT);
+        clear_collision_body_flags(0, COLLISION_BODY_HIT);
         if ((s32)subtype == 0) {
             if ((f32)hp < (f32)hpmax * parameters[0]) {
                 clear_actor_flags(0x1000);
@@ -682,7 +682,7 @@ void TObjEneBeastBase::run_death_reaction() {
         mode = MODE_DEAD;
         requested_action = 8;
         unlink_enemy_group_relations();
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         refresh_lobby_state();
         send_entity_set_flags();
     }

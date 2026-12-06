@@ -644,7 +644,7 @@ void TBoss4Type1::push_players_out_of_colliders() {
             if (xyz_distance(pl->get_position_ptr(), &pos) > 0.0f) {
                 pl->set_position_from(&pos);
                 pl->save_previous_position();
-                pl->set_indexed_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
+                pl->set_collision_body_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
                 pl->actorFlags &= ~ACTOR_STATUS_FREEZE;
             }
         }

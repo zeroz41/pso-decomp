@@ -231,11 +231,11 @@ void TOTrapAncient01::update_springing() {
         mode = MODE_HOLDING;
         scale.y = 0.0f;
         calc_attach_pos();
-        clear_player_status_flag(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
-                                        COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY |
-                                        COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
-                                        COLLISION_BODY_NO_LOCK_ON);
-        set_indexed_flags(0, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY);
+        clear_collision_body_flags(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
+                                          COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                                          COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+                                          COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY);
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
         spawn_particle_effect(&position, 143);
         spawn_particle_effect(&position, 143);
@@ -269,7 +269,7 @@ void TOTrapAncient01::update_holding() {
     damage_timer -= 1.0f;
     if (damage_timer < 0.0f) {
         bodies->radius = 15.0f;
-        set_indexed_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
+        set_collision_body_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
         clear_hit_actors();
         check_object_collisions();
         for (i = 0; i < 16; i++) {

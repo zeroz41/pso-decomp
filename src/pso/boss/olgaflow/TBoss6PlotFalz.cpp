@@ -851,7 +851,7 @@ void TBoss6PlotFalz::move_player_to(TObjPlayer *player, Vec *pos) {
     }
     player->set_position_from(pos);
     player->save_previous_position();
-    player->set_indexed_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
+    player->set_collision_body_flags(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_BLOCKED_BY_ENEMY);
     player->actorFlags &= ~ACTOR_STATUS_FREEZE;
 }
 

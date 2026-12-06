@@ -74,7 +74,7 @@ const char *hangceiling_cave01_normal_class_name = hangceiling_cave01_normal_cla
 const char *hangceiling_cave01_key_class_name = hangceiling_cave01_key_class_name_string;
 const char *hangceiling_cave01_key_quick_class_name = hangceiling_cave01_key_quick_class_name_string;
 
-static const s32 hang_flag_8 = COLLISION_BODY_IGNORE_PLAYER;
+static const s32 hang_ignore_player_flag = COLLISION_BODY_IGNORE_PLAYER;
 
 void TOHangceilingCaveBase::set_damage(f32 v) {
     damage = v;
@@ -212,7 +212,7 @@ void TOHangceilingCaveBase::render() {
         }
         if (hangceiling_cave01_model_root != NULL) {
             begin_effect_render();
-            if (display_mode == KIND_NORMAL) {
+            if (kind == KIND_NORMAL) {
                 level = wait_timer;
                 step = wait_interval;
                 lit0 = level <= step;
@@ -272,9 +272,9 @@ void TOHangceilingCaveBase::init_geometry() {
     f32 size;
 
     switch_id = set_params[0];
-    display_mode = set_params[2];
-    if (display_mode >= KIND_COUNT) {
-        display_mode = KIND_COUNT - 1;
+    kind = set_params[2];
+    if (kind >= KIND_COUNT) {
+        kind = KIND_COUNT - 1;
     }
     size = 30.0f + scale.x;
     wait_interval = size - 1.0f;
@@ -432,7 +432,7 @@ void TOHangceilingCave01Normal::update_state() {
     case MODE_RISE:
         advance_frame();
         if (frame == 50.0f) {
-            bodies->flags |= hang_flag_8;
+            bodies->flags |= hang_ignore_player_flag;
             return;
         }
         if (frame == frame_count) {
@@ -447,7 +447,7 @@ void TOHangceilingCave01Normal::begin_wait() {
     texlist = turiten_singo_texture_lists[0];
     wait_timer = 4.0f * wait_interval;
     set_mode(MODE_WAIT);
-    bodies->flags |= hang_flag_8;
+    bodies->flags |= hang_ignore_player_flag;
     frame = 0.0f;
     play_speed = 1.0f;
     frame_count = (f32)current_motion->nbFrame - 1.0f;
@@ -482,7 +482,7 @@ void TOHangceilingCave01Key::update_state() {
     case MODE_RISE:
         advance_frame();
         if (frame == 50.0f) {
-            bodies->flags |= hang_flag_8;
+            bodies->flags |= hang_ignore_player_flag;
         } else if (frame == frame_count) {
             set_mode(MODE_DROP);
         }
@@ -535,7 +535,7 @@ void TOHangceilingCave01KeyQuick::update_state() {
                 advance_frame();
             }
             if (frame == 50.0f) {
-                bodies->flags |= hang_flag_8;
+                bodies->flags |= hang_ignore_player_flag;
                 return;
             }
         } else {

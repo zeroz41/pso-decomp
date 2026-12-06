@@ -352,7 +352,7 @@ void TTecLuker::run_task() {
             TWindowCtrl::unsuppress_all_slots();
         }
         floor_transition_state.set_next_floor(0, get_floor_map_terrain(0));
-        mark_area_change_pending();
+        request_area_change();
         return;
     case PHASE_DONE:
         queue_destruction();

@@ -102,8 +102,9 @@ TOAttackableCol::TOAttackableCol(ObjectSetData *set_data) : TObjChara(tl_05) {
     calc_attach_pos();
     set_actor_flags(ACTOR_FLAG_ENEMY | ACTOR_FLAG_OBJECT);
     init_collision_body_parts(this, &attackable_col_collision_parts, 1);
-    set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_NO_RESPONSE_PLAYER |
-                             COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY);
+    set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC |
+                                    COLLISION_BODY_NO_RESPONSE_PLAYER | COLLISION_BODY_NO_RESPONSE_NPC |
+                                    COLLISION_BODY_NO_RESPONSE_ENEMY);
     register_object_by_id();
     this->mode = MODE_INTACT;
     this->view_range = 500.0f;
@@ -206,7 +207,7 @@ f32 TOAttackableCol::apply_hit(TObjChara *player) {
 }
 
 void TOAttackableCol::handle_6x91_update_state() {
-    clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+    clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
 }
 
 void TOAttackableCol::apply_saved_state(QuestObjectEntry *state, s32 live) {
@@ -328,9 +329,9 @@ void TOAttackableCol::init_params() {
         this->required_switch = -1;
     }
     if (this->scale.y < 0.0f) {
-        set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
     } else {
-        clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+        clear_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
     }
     if (this->label == 0) {
         this->done_switch = (s32)this->scale.z;

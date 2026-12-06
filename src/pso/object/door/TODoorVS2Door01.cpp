@@ -144,7 +144,7 @@ s32 TODoorVS2Door01::is_in_view_depth(f32 min_radius) {
 void TODoorVS2Door01::update_closed() {
     if ((door_flags & DOOR_FLAG_UNLOCKED) && is_any_player_within_radius_xz(4900.0f)) {
         object_state = DOOR_OPENING;
-        set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER);
+        set_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         play_sound_effect(0x4004AA0B, &position, 0, 0);
     }
 }
@@ -160,7 +160,7 @@ void TODoorVS2Door01::update_opening() {
 void TODoorVS2Door01::update_open() {
     if (!(door_flags & DOOR_FLAG_UNLOCKED) || !is_any_player_within_radius_xz(10000.0f)) {
         object_state = DOOR_CLOSING;
-        clear_player_status_flag(0, COLLISION_BODY_IGNORE_PLAYER);
+        clear_collision_body_flags(0, COLLISION_BODY_IGNORE_PLAYER);
         play_sound_effect(0x4004AA0B, &position, 0, 0);
     }
 }

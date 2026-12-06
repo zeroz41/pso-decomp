@@ -236,18 +236,18 @@ void check_enemy_body_collisions(TObjCollidable *actor) {
 }
 
 void TObjCollidable::update_enemy_collision_flags() {
-    TObjPlayer *player;
+    TObjPlayer *object;
     s32 j;
     CollisionBody *contact;
     CollisionBody *body = bodies;
     if (body != NULL) {
         body->flags &= ~(COLLISION_BODY_TOUCHES_OBJECT | COLLISION_BODY_BLOCKED_BY_OBJECT);
         for (j = registered_player_count + registered_enemy_count; j < entity_table_count; j++) {
-            player = TObjPlayer::get_player_data(j);
-            if (player != NULL) {
-                contact = find_actor_body_contact(player, 10000.0f);
+            object = TObjPlayer::get_player_data(j);
+            if (object != NULL) {
+                contact = find_actor_body_contact(object, 10000.0f);
                 if (contact != NULL && !check_body_flag_pair(bodies->flags, contact->flags) &&
-                    respond_to_body_contact(this, player, contact) != 0) {
+                    respond_to_body_contact(this, object, contact) != 0) {
                     bodies->flags |= COLLISION_BODY_TOUCHES_OBJECT | COLLISION_BODY_BLOCKED_BY_OBJECT;
                 }
             }
@@ -1015,14 +1015,14 @@ s32 TObjCollidable::test_collision_body_flags(s32 body, s32 flags) {
     return 0;
 }
 
-void TObjCollidable::set_indexed_flags(s32 body, s32 flags) {
+void TObjCollidable::set_collision_body_flags(s32 body, s32 flags) {
     CollisionBody *list = bodies;
     if (list != NULL) {
         list[body].flags |= flags;
     }
 }
 
-void TObjCollidable::clear_player_status_flag(s32 body, u32 flags) {
+void TObjCollidable::clear_collision_body_flags(s32 body, u32 flags) {
     CollisionBody *list = bodies;
     if (list != NULL) {
         list[body].flags &= ~flags;

@@ -143,20 +143,20 @@ CollisionBody *get_labo_design_entry(labo_design_id design) {
     return &labo_design_entry_table[design];
 }
 
-TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data, labo_design_id state)
+TObjLaboDesignBase::TObjLaboDesignBase(TObject *parent, ObjectSetData *set_data, labo_design_id design_id)
     : TObjCollidable(parent) {
-    labo_design_id design;
+    labo_design_id kind;
     m_name = class_name;
     apply_object_set_data(set_data);
-    this->state = state;
-    model_resource = get_labo_design_object(this->state);
-    init_collision_body_parts(this, get_labo_design_entry(this->state), 1);
+    this->design = design_id;
+    model_resource = get_labo_design_object(this->design);
+    init_collision_body_parts(this, get_labo_design_entry(this->design), 1);
     register_object_by_id();
     view_depth = 400.0f;
     view_radius = 50.0f;
     map_csn = NULL;
-    design = this->state;
-    if ((design == LABO_DESIGN_PARTITION_ARMY) || (design == LABO_DESIGN_PARTITION_NORM)) {
+    kind = this->design;
+    if ((kind == LABO_DESIGN_PARTITION_ARMY) || (kind == LABO_DESIGN_PARTITION_NORM)) {
         ObjectSetData wall_set = *set_data;
         wall_set.scale.x = 40.0f;
         wall_set.scale.y = 20.0f;
@@ -183,7 +183,7 @@ void TObjLaboDesignBase::render() {
         &TObjLaboDesignBase::render_model, &TObjLaboDesignBase::render_model,
     };
     if (update_object_view_visibility(view_depth, view_radius) == 1) {
-        (this->*(tbl[state]))();
+        (this->*(tbl[design]))();
     }
 }
 
@@ -246,23 +246,23 @@ TObjBase *TObjLaboDesignBase::create(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_COMPUTER_ARMY);
 }
 
-TObjBase *TObjLaboDesignBase::create_state1(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create_computer_norm(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_COMPUTER_NORM);
 }
 
-TObjBase *TObjLaboDesignBase::create_state2(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create_desk(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_DESK);
 }
 
-TObjBase *TObjLaboDesignBase::create_state3(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create_partition_army(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_PARTITION_ARMY);
 }
 
-TObjBase *TObjLaboDesignBase::create_state4(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create_partition_norm(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_PARTITION_NORM);
 }
 
-TObjBase *TObjLaboDesignBase::create_state5(ObjectSetData *set_data) {
+TObjBase *TObjLaboDesignBase::create_table(ObjectSetData *set_data) {
     return new TObjLaboDesignBase(tl_05, set_data, LABO_DESIGN_TABLE);
 }
 

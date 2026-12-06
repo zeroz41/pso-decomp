@@ -20,12 +20,12 @@ TObjMesBase::TObjMesBase(TObject *parent, ObjectSetData *placement) : TObjCollid
     m_name = mes_base_class_name;
     apply_object_set_data(placement);
     messageLabel = set_params[0];
-    messageBank = set_params[2];
-    if (messageBank < QUEST_MANAGER_MISSION) {
-        messageBank = QUEST_MANAGER_MISSION;
+    manager_kind = set_params[2];
+    if (manager_kind < QUEST_MANAGER_MISSION) {
+        manager_kind = QUEST_MANAGER_MISSION;
     }
-    if (messageBank > QUEST_MANAGER_AREA) {
-        messageBank = QUEST_MANAGER_AREA;
+    if (manager_kind > QUEST_MANAGER_AREA) {
+        manager_kind = QUEST_MANAGER_AREA;
     }
     messageChild = NULL;
     messagePhase = PHASE_IDLE;
@@ -58,7 +58,7 @@ void TObjMesBase::interact(u16) {
     s32 label = messageLabel;
     if (label != 0) {
         TQuestManager *root = NULL;
-        switch (messageBank) {
+        switch (manager_kind) {
         case QUEST_MANAGER_MISSION:
             root = quest_mission_manager;
             break;
@@ -83,17 +83,17 @@ void TObjMesBase::interact(u16) {
 
 void TObjMesBase::debug_draw_label() {
     messageLabel = set_params[0];
-    messageBank = set_params[2];
-    if (messageBank < QUEST_MANAGER_MISSION) {
-        messageBank = QUEST_MANAGER_MISSION;
+    manager_kind = set_params[2];
+    if (manager_kind < QUEST_MANAGER_MISSION) {
+        manager_kind = QUEST_MANAGER_MISSION;
     }
-    if (messageBank > QUEST_MANAGER_AREA) {
-        messageBank = QUEST_MANAGER_AREA;
+    if (manager_kind > QUEST_MANAGER_AREA) {
+        manager_kind = QUEST_MANAGER_AREA;
     }
     const char *names[2] = { "QUEST", "RICO" };
     set_debug_text_color(0xFF00FF);
     debug_printf_at(0x130020, "<- LABEL : %d", messageLabel);
-    debug_printf_at(0x130022, "<- %s", names[messageBank]);
+    debug_printf_at(0x130022, "<- %s", names[manager_kind]);
     set_debug_text_color(0xF0F0F0FF);
 }
 

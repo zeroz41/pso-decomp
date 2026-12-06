@@ -67,9 +67,9 @@ LAYOUT_ASSERT(TObjFishEntry_seen_offset, offsetof(TObjFishEntry, seen) == 0x34);
 LAYOUT_ASSERT(TObjFishEntry_mode_offset, offsetof(TObjFishEntry, mode) == 0x38);
 LAYOUT_ASSERT(TObjFish_size, sizeof(TObjFish) == 0xA4);
 
-// The rows of fish_resource_name_table and the frame tables (fish_area_event_stage), named after each row's archive
+// The rows of fish_resource_name_table and the frame tables (fish_area), named after each row's archive
 // (bm_sakana_obj_lobby.bml, ...): load_area_resource picks one per floor area.
-enum fish_area_stage {
+enum fish_area_id {
     FISH_AREA_LOBBY = 0,   // AREA_LOBBY and any other area
     FISH_AREA_JUNGLE2 = 1, // AREA_JUNGLE_NORTH
     FISH_AREA_JUNGLE5 = 2, // AREA_SEASIDE, AREA_SEASIDE_NIGHT

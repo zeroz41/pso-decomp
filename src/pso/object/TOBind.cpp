@@ -108,7 +108,7 @@ void TOBind::run_task() {
     if ((s32)this->triggered != 1) {
         if (TQuestThread::get_register(quest_mission_manager, this->index) != 0) {
             this->triggered = 1;
-            clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+            clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         }
         update_motion();
     }

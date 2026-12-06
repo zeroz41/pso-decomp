@@ -158,7 +158,7 @@ void TObjLazerFenceNorm::run_task() {
 
 void TObjLazerFenceNorm::reset_by_door() {
     if (!is_current_floor_switch_set((u16)this->switch_id)) {
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         this->state = LAZER_FENCE_CLOSED;
     }
 }
@@ -169,7 +169,7 @@ void TObjLazerFenceNorm::update_closed() {
         this->frame = lazer_fence_norm_zero[0];
     }
     if (is_current_floor_switch_set((u16)switch_id) == 1) {
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         state = LAZER_FENCE_OPEN;
     }
 }
@@ -273,7 +273,7 @@ TObjLazerFenceExtra::TObjLazerFenceExtra(TObject *parent, ObjectSetData *set_dat
     refresh_collision_body_centers();
     if (size_valid == 0) {
         for (i = 1; i < body_count; i++) {
-            clear_player_status_flag(i, COLLISION_BODY_ENABLED);
+            clear_collision_body_flags(i, COLLISION_BODY_ENABLED);
         }
     }
 }
@@ -296,7 +296,7 @@ void TObjLazerFenceExtra::run_task() {
 
 void TObjLazerFenceExtra::reset_by_door() {
     if (!is_current_floor_switch_set((u16)switch_id)) {
-        set_indexed_flags(0, COLLISION_BODY_ENABLED);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED);
         state = LAZER_FENCE_CLOSED;
     }
 }
@@ -307,7 +307,7 @@ void TObjLazerFenceExtra::update_wait_switch() {
         this->frame = lazer_fence_norm_zero[0];
     }
     if (is_current_floor_switch_set((u16)switch_id) == 1) {
-        clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+        clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
         state = LAZER_FENCE_OPEN;
     }
 }

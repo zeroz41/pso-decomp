@@ -4610,7 +4610,7 @@ void complete_deferred_player_death(TDeathTintFade *fade) {
             }
             p->prepare_hospital_return();
             floor_transition_state.set_next_floor(0, get_floor_map_terrain(0));
-            mark_area_change_pending();
+            request_area_change();
             send_inter_level_warp_all(floor_transition_state.get_next_floor());
             return;
         }
@@ -4643,7 +4643,7 @@ void TObjPlayer::set_return_hunter() {
 
 void TObjPlayer::prepare_guild_return(s32) {
     floor_transition_state.set_next_floor(0, get_floor_map_terrain(0));
-    mark_area_change_pending();
+    request_area_change();
     set_arrival_override_pos(get_entity_id(), get_guild_return_yaw(), get_guild_return_position());
     set_state_flags(0x800);
     set_return_destination(PLAYER_RETURN_HUNTERS_GUILD);
@@ -5428,12 +5428,12 @@ s32 TObjPlayer::is_actor_cadence_frame(s32 mask) {
 
 void TObjPlayer::set_hidden() {
     set_actor_flags(ACTOR_FLAG_HIDDEN);
-    this->clear_player_status_flag(0, COLLISION_BODY_ENABLED);
+    this->clear_collision_body_flags(0, COLLISION_BODY_ENABLED);
 }
 
 void TObjPlayer::clear_hidden() {
     clear_actor_flags((u32)ACTOR_FLAG_HIDDEN);
-    set_indexed_flags(0, COLLISION_BODY_ENABLED);
+    set_collision_body_flags(0, COLLISION_BODY_ENABLED);
 }
 
 s32 TObjPlayer::is_hidden() {
@@ -5471,7 +5471,7 @@ void handle_6x7A_enable_stealth_suit_effect(game_subcommand *subcommand) {
 
 void TObjPlayer::set_stealth_suit_flags() {
     set_state_flags(0x800000U);
-    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+    set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TObjPlayer::send_disable_stealth_suit_effect() {
@@ -5505,7 +5505,7 @@ void handle_6x7B_disable_stealth_suit_effect(game_subcommand *subcommand) {
 
 void TObjPlayer::clear_stealth_suit_flags() {
     this->clear_state_flags(0x800000U);
-    this->clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+    this->clear_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 s32 TObjPlayer::is_stealth_suit_active() {

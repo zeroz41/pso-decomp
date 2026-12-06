@@ -90,7 +90,7 @@ TOCtrlDubchik::TOCtrlDubchik(TObject *parent, EnemyPlacement *set_data) : TObjEn
     init_collision_body_parts(this, &ctrl_dubchik_collision_body, 1);
     refresh_collision_body_centers();
     register_object_by_id();
-    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+    set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
     mode = MODE_WAITING;
     hp = 300;
     hpmax = 300;
@@ -256,8 +256,8 @@ void TOCtrlDubchik::update_effect_grow() {
     if (1.0f < effect_scale) {
         effect_scale = 1.0f;
         mode = MODE_SPIN;
-        clear_player_status_flag(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_LOCK_ON);
-        set_indexed_flags(0, COLLISION_BODY_LOW);
+        clear_collision_body_flags(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_LOW);
     }
 }
 
@@ -281,7 +281,7 @@ void TOCtrlDubchik::decay_timer_and_clear_flag() {
     if (part_spread < 0.0f) {
         part_spread = 0.0f;
         mode = MODE_WAITING;
-        set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
     }
 }
 

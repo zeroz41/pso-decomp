@@ -2265,7 +2265,7 @@ void TLobby::handle_game_join(TPlyJoinGame &join_data) {
     deferred_player_setup_state = DEFERRED_SETUP_MAKE_PLAYERS;
     floor_transition_state.set_next_floor(0, 0);
     set_flag_and_update();
-    mark_area_change_pending();
+    request_area_change();
 }
 
 void TLobby::make_players() {

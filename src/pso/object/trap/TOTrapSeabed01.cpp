@@ -318,11 +318,11 @@ void TOTrapSeabed01::update_springing() {
         frame = (current_motion->nbFrame - 1);
         mode = MODE_HOLDING;
         calc_attach_pos();
-        clear_player_status_flag(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
-                                        COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY |
-                                        COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
-                                        COLLISION_BODY_NO_LOCK_ON);
-        set_indexed_flags(0, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY);
+        clear_collision_body_flags(0, COLLISION_BODY_HIGH | COLLISION_BODY_NO_RESPONSE_PLAYER |
+                                          COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY |
+                                          COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK |
+                                          COLLISION_BODY_NO_LOCK_ON);
+        set_collision_body_flags(0, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_ENEMY);
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE);
         check_hold_player();
     }
@@ -331,7 +331,7 @@ void TOTrapSeabed01::update_springing() {
 void TOTrapSeabed01::update_holding() {
     if (--strike_timer < 0) {
         bodies->radius = 15.0f;
-        set_indexed_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
+        set_collision_body_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
         clear_hit_actors();
         this->check_object_collisions();
         deliver_attack_hits(1.0f);

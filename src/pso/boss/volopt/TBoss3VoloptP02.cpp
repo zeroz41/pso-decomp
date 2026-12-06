@@ -1725,9 +1725,9 @@ void TBoss3VoloptP02::distribute_part_damage() {
 }
 
 void TBoss3VoloptP02::exclude_from_lock_on() {
-    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+    set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TBoss3VoloptP02::include_in_lock_on() {
-    clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+    clear_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }

@@ -13,7 +13,7 @@ struct TObjAreaWarp : public TObjWarpBase {
     virtual void debug_print_area_num();
     virtual void open_confirm_window(s32 client_id);
     virtual s32 is_warp_enabled();
-    s32 dest_floor;              // set data value, or the current floor + 1 while lobby_quest_progress_flag is set
+    s32 dest_floor;              // set data value, or the current floor + 1 while warp_dest_floor_overridden is set
     WarpPartyCheck *party_check; // split screen only: created by derived constructors, deleted by ~TObjAreaWarp
 };
 

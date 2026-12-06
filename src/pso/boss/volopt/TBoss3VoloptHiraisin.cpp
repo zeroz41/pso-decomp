@@ -343,9 +343,9 @@ s32 TBoss3VoloptHiraisin::is_grounded() {
 }
 
 void TBoss3VoloptHiraisin::exclude_from_lock_on() {
-    set_indexed_flags(0, COLLISION_BODY_NO_LOCK_ON);
+    set_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
 
 void TBoss3VoloptHiraisin::include_in_lock_on() {
-    clear_player_status_flag(0, COLLISION_BODY_NO_LOCK_ON);
+    clear_collision_body_flags(0, COLLISION_BODY_NO_LOCK_ON);
 }
