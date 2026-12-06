@@ -765,13 +765,13 @@ void update_window_scanline(void) {
 }
 
 void TWindowBase::update_open_close() {
-    s32 card_window_flags;
+    s32 value;
     s32 state_flags;
 
     if (open_tick < 0x01000000) {
-        card_window_flags = TWindowSubStatusDisp::get_card_window_flags(client_index);
-        card_window_flags += open_tick;
-        open_tick = card_window_flags + 1;
+        value = TWindowSubStatusDisp::get_message_speed_option(client_index);
+        value += open_tick;
+        open_tick = value + 1;
     }
     state_flags = window_flags;
     if (!(state_flags & 2)) {
@@ -797,9 +797,9 @@ void TWindowBase::update_open_close() {
                 this->queue_destruction();
             }
             closing_tick = 0;
-            card_window_flags = window_flags;
-            if (card_window_flags & 4) {
-                if (!(card_window_flags & 0x20)) {
+            value = window_flags;
+            if (value & 4) {
+                if (!(value & 0x20)) {
                     play_sound_effect(0x53703, 0, 0, 0);
                 }
                 window_flags &= ~0x4;
@@ -807,7 +807,7 @@ void TWindowBase::update_open_close() {
                 open_tick = 0;
                 return;
             }
-            window_flags = card_window_flags & ~0x2;
+            window_flags = value & ~0x2;
             this->disallow_rendering();
         }
     }

@@ -142,8 +142,8 @@ int TWindowOptionCtrl::is_finished() {
     return flags & 0x1;
 }
 
-// Bits 16-17 of the client's character save record word at +0x10.
-s32 TWindowShortListCtrl::get_card_window_flags(s32 client_id) {
+// Bits 16-17 of the client's character save record word at +0x10 (the short list's saved page).
+s32 TWindowShortListCtrl::get_saved_page(s32 client_id) {
     CharacterSaveRecord *record = get_character_save_record(client_id);
     if (record == NULL) {
         return 0;
@@ -152,7 +152,7 @@ s32 TWindowShortListCtrl::get_card_window_flags(s32 client_id) {
 }
 
 // Bits 13-15 of the client's character save record word at +0x10.
-s32 get_card_status_bits(s32 client_id) {
+s32 get_player_status_text_mode(s32 client_id) {
     CharacterSaveRecord *record = get_character_save_record(client_id);
     if (record == NULL) {
         return 0;
@@ -160,18 +160,18 @@ s32 get_card_status_bits(s32 client_id) {
     return ((u32)record->card_window_flags >> 13) & 7;
 }
 
-// Card window scale for each of the four card window flag values.
-const f32 card_window_scale_table[4] = { 34.0f, 51.0f, 68.0f, 0.0f };
+// Text reveal step per frame for each message speed value (0 = show the text at once).
+const f32 text_reveal_step_table[4] = { 34.0f, 51.0f, 68.0f, 0.0f };
 
-// Idle time allowed for each idle timeout setting.
-const s32 short_list_ctrl_interval_table[6] = { 900, 1800, 2700, 3600, 0, 0 };
+// Idle time allowed for each auto-disconnect option value.
+const s32 auto_disconnect_time_table[6] = { 900, 1800, 2700, 3600, 0, 0 };
 
 s32 get_idle_timeout_limit(u32 client_id) {
-    return short_list_ctrl_interval_table[get_idle_timeout_setting(client_id)];
+    return auto_disconnect_time_table[get_auto_disconnect_option(client_id)];
 }
 
-// Bits 10-12 of the client's character save record word at +0x10 (the idle timeout setting).
-s32 get_idle_timeout_setting(u32 client) {
+// Bits 10-12 of the client's character save record word at +0x10 (the auto-disconnect option).
+s32 get_auto_disconnect_option(u32 client) {
     CharacterSaveRecord *record = get_character_save_record(client);
     if (record == NULL) {
         return 0;
@@ -180,11 +180,11 @@ s32 get_idle_timeout_setting(u32 client) {
 }
 
 f32 TWindowSubStatusDisp::get_card_window_scale(s32 client_id) {
-    return card_window_scale_table[get_card_window_flags(client_id)];
+    return text_reveal_step_table[get_message_speed_option(client_id)];
 }
 
 // Bits 8-9 of the client's character save record word at +0x10 (1 when the slot has no record).
-s32 TWindowSubStatusDisp::get_card_window_flags(s32 client_id) {
+s32 TWindowSubStatusDisp::get_message_speed_option(s32 client_id) {
     if (client_id >= 4) {
         client_id = local_client_id;
     }

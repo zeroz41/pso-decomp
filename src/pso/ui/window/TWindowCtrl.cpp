@@ -487,7 +487,7 @@ void TWindowCtrl::handle_controller() {
     if ((get_current_floor_area() == AREA_LOBBY) && !is_slot_suppressed(local_client_id) &&
         !is_client_main_menu_disabled(local_client_id) && !has_player_active_menu(local_client_id) &&
         test_pressed_buttons_packed(&controller_input_state.controllers[0], get_control_button_mask(local_client_id))) {
-        advance_card_status(local_client_id);
+        advance_player_status_text_mode(local_client_id);
     }
 }
 

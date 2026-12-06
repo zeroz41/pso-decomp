@@ -275,6 +275,6 @@ s32 get_player_status_color(TObjPlayer *player) {
     return player->appearance.nameColor;
 }
 
-void update_card_window_flags(s32 client_id, s32 card_status_bits) {
-    set_card_window_flags(client_id, card_status_bits << 13, (s32)0xFFFF1FFF);
+void set_player_status_text_mode(s32 client_id, s32 mode) {
+    set_card_window_flags(client_id, mode << 13, (s32)0xFFFF1FFF);
 }

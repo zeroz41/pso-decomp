@@ -642,7 +642,7 @@ void TWindowFukidasi::update_reveal_timer() {
     u32 flags;
 
     if (is_active() && open_tick < 0x1000000) {
-        open_tick += TWindowSubStatusDisp::get_card_window_flags(client_index) + 1;
+        open_tick += TWindowSubStatusDisp::get_message_speed_option(client_index) + 1;
     }
     flags = window_flags;
     if ((flags & 2) && (!(flags & 1) || (flags & 4))) {

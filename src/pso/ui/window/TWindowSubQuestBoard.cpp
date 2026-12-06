@@ -240,7 +240,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED_NORMAL), 1);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED_FAST), 2);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_MESSAGE_SPEED_VERY_FAST), 3);
-        value = TWindowSubStatusDisp::get_card_window_flags(client_id);
+        value = TWindowSubStatusDisp::get_message_speed_option(client_id);
         break;
     case GAME_OPTION_AUTO_DISCONNECT:
         window->ensure_status_display(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT));
@@ -248,7 +248,7 @@ TWindowCheckBox *TWindowSubOption::create_option_value_window(s32 option) {
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT_30_MINUTES), 1);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT_45_MINUTES), 2);
         window->dispatch_without_flags(TWindowSubStatusDisp::get_message_10(TEXT_MENU_AUTO_DISCONNECT_60_MINUTES), 3);
-        value = get_idle_timeout_setting(client_id);
+        value = get_auto_disconnect_option(client_id);
         break;
     }
     window->set_selected_index(value);

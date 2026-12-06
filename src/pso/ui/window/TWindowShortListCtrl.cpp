@@ -97,7 +97,7 @@ TWindowShortListCtrl::TWindowShortListCtrl(TObject *parent, s32 client_id) : TOb
         queue_destruction();
         return;
     }
-    page = get_card_window_flags(this->client_id);
+    page = get_saved_page(this->client_id);
     if (page == 2 && !is_technique_usable()) {
         page++;
         if (page >= 4) {

@@ -48,8 +48,8 @@ typedef struct DialingWindowPos {
     f32 a, b;
 } DialingWindowPos;
 
-// The idle timeout setting of the client's character save record.
-s32 get_idle_timeout_setting(u32 client);
-s32 get_card_status_bits(s32 client_id);
+// The auto-disconnect option of the client's character save record.
+s32 get_auto_disconnect_option(u32 client);
+s32 get_player_status_text_mode(s32 client_id);
 
 #endif

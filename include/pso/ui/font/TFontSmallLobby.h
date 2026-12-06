@@ -13,6 +13,6 @@ struct TFontSmallLobby {
     static s32 is_current_area_lobby();
 };
 
-void advance_card_status(s32 local_client_id);
+void advance_player_status_text_mode(s32 local_client_id);
 
 #endif
