@@ -110,7 +110,7 @@ struct TObjEneMoja : public TObjEnemy {
     void update_technique_state();
     void update_punch_attack();
     void update_invincibility();
-    void update_ground_effect();
+    void update_hit_reaction();
     void update_approach_state();
     void update_idle_state();
     void update_appearance_jump();

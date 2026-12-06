@@ -322,7 +322,7 @@ void TObjEneMoja::run_task() {
             update_invincibility();
             break;
         case MODE_HIT:
-            update_ground_effect();
+            update_hit_reaction();
             break;
         case MODE_DEATH:
             update_death_state();
@@ -1268,7 +1268,7 @@ void TObjEneMoja::run_hit_reaction() {
     appearance = 0;
 }
 
-void TObjEneMoja::update_ground_effect() {
+void TObjEneMoja::update_hit_reaction() {
     advance_animation();
     if (is_passing_frame(0.0f)) {
         play_sound_effect(remap_sound_for_area(0x3A807), &position, 0, 0);
