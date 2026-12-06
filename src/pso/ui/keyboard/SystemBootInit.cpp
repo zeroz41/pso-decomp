@@ -87,9 +87,9 @@ void *player_matrix_stack_buffer;
 DebugTextRecord *keyboard_input_buffer;
 u8 *resource_decompress_buffer;
 s32 memcard_access_active;
-s32 keyboard_key_state;
-s32 keyboard_active_flag;
-s32 keyboard_input_flag;
+s32 area_change_pending;
+s32 floor_reload_pending;
+s32 area_reload_pending;
 
 // clang-format off
 MainPhaseEntry main_phase_table[] = {
@@ -277,39 +277,39 @@ main_phase_id request_queued_main_phase(void) {
 }
 
 void clear_area_change_pending(void) {
-    keyboard_key_state = 0;
+    area_change_pending = 0;
 }
 
 void request_area_change(void) {
-    keyboard_key_state = 1;
+    area_change_pending = 1;
 }
 
 s32 is_area_change_pending() {
-    return keyboard_key_state;
+    return area_change_pending;
 }
 
 void clear_floor_reload_pending(void) {
-    keyboard_active_flag = 0;
+    floor_reload_pending = 0;
 }
 
 void request_floor_reload(void) {
-    keyboard_active_flag = 1;
+    floor_reload_pending = 1;
 }
 
-BOOL is_keyboard_active(void) {
-    return keyboard_active_flag ? TRUE : FALSE;
+BOOL is_floor_reload_pending(void) {
+    return floor_reload_pending ? TRUE : FALSE;
 }
 
 void clear_area_reload_pending(void) {
-    keyboard_input_flag = 0;
+    area_reload_pending = 0;
 }
 
 void request_area_reload(void) {
-    keyboard_input_flag = 1;
+    area_reload_pending = 1;
 }
 
 s32 is_area_reload_pending() {
-    return keyboard_input_flag;
+    return area_reload_pending;
 }
 
 main_phase_id switch_to_fallback_main_phase(void) {

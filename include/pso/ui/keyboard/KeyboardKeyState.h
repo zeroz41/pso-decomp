@@ -24,7 +24,7 @@ enum keyboard_layout {
 
 struct KeyboardKeyState {
     s8 port;
-    u8 mode; // keyboard_layout
+    u8 layout; // keyboard_layout
     u8 pending_count;
     u8 raw_count;
     s8 reports;

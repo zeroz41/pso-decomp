@@ -368,7 +368,7 @@ void run_online_non_quest_frame() {
         change_floor_reload_area();
         clear_area_change_pending();
     }
-    if (is_keyboard_active()) {
+    if (is_floor_reload_pending()) {
         reload_floor_scene();
         clear_floor_reload_pending();
     }
@@ -424,7 +424,7 @@ void run_online_quest_frame() {
         change_floor_reload_area();
         clear_area_change_pending();
     }
-    if (is_keyboard_active()) {
+    if (is_floor_reload_pending()) {
         reload_floor_scene();
         clear_floor_reload_pending();
     }

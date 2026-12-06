@@ -41,7 +41,7 @@ void KeyboardKeyState::reset_input() {
 void KeyboardKeyState::reset_state() {
     s32 i;
     port = 4;
-    mode = KEYBOARD_LAYOUT_US;
+    layout = KEYBOARD_LAYOUT_US;
     clear_key_state();
     reset_keys();
     for (i = 0; i < 4; i++) {
@@ -176,7 +176,7 @@ void KeyboardKeyState::push_key_to_buffer(u8 key) {
 }
 
 u8 KeyboardKeyState::get_layout() {
-    return mode;
+    return layout;
 }
 
 s32 KeyboardKeyState::is_key_pressed(u8 key) {
@@ -302,7 +302,7 @@ s32 KeyboardKeyState::append_char(s8 port_index) {
             raw_count++;
         }
     }
-    mode = get_keyboard_port_layout(port_index);
+    layout = get_keyboard_port_layout(port_index);
     port = port_index;
     return 1;
 }
