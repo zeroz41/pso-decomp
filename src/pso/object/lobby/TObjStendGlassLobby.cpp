@@ -1,5 +1,6 @@
 #include "types.h"
 #include "pso/object/lobby/TObjStendGlassLobby.h"
+#include "pso/object/lobby/LobbyThemeFade.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/network/TLobby.h"
@@ -57,10 +58,10 @@ void TObjStendGlassLobby::update_state() {
         event_theme = LOBBY_EVENT_CHRISTMAS;
     }
     if (event_theme == TLobby::get_filtered_event_theme()) {
-        fade_state = 3;
+        fade_state = LOBBY_FADE_SHOWN;
         return;
     }
-    fade_state = 0;
+    fade_state = LOBBY_FADE_HIDDEN;
 }
 
 void TObjStendGlassLobby::run_task() {
@@ -68,42 +69,42 @@ void TObjStendGlassLobby::run_task() {
         demo_step();
     }
     switch (fade_state) {
-    case 0:
+    case LOBBY_FADE_HIDDEN:
         if (event_theme == TLobby::get_filtered_event_theme()) {
-            fade_state = 2;
+            fade_state = LOBBY_FADE_IN;
         }
         break;
-    case 2:
+    case LOBBY_FADE_IN:
         fade_scale += 0.1f;
         if (fade_scale >= 1.0f) {
             fade_scale = 1.0f;
-            fade_state = 3;
+            fade_state = LOBBY_FADE_SHOWN;
         }
         break;
-    case 1:
+    case LOBBY_FADE_OUT:
         fade_scale -= 0.1f;
         if (fade_scale <= 0.0f) {
             fade_scale = 0.0f;
-            fade_state = 0;
+            fade_state = LOBBY_FADE_HIDDEN;
         }
         break;
-    case 3:
+    case LOBBY_FADE_SHOWN:
     default:
         if (event_theme != TLobby::get_filtered_event_theme()) {
-            fade_state = 1;
+            fade_state = LOBBY_FADE_OUT;
         }
         break;
     }
 }
 
 void TObjStendGlassLobby::render() {
-    if (fade_state != 0 && texlist != NULL) {
+    if (fade_state != LOBBY_FADE_HIDDEN && texlist != NULL) {
         begin_effect_render();
         set_texture_list(texlist);
         push_matrix();
         post_translate_matrix(&position.x);
         rotate_matrix_y(NULL, rotation.y);
-        if (fade_state != 3) {
+        if (fade_state != LOBBY_FADE_SHOWN) {
             scale_matrix(NULL, fade_scale, 1.0f, fade_scale);
         }
         draw_ginja_object(model);

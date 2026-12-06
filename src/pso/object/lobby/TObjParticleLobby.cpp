@@ -1,6 +1,7 @@
 #include "types.h"
 #include "pso/effect/particle/TParticleCtrl.h"
 #include "pso/object/lobby/TObjParticleLobby.h"
+#include "pso/object/lobby/LobbyThemeFade.h"
 #include "pso/system/task/TMainTask.h"
 #include "pso/boss/darkfalz/TBoss4Type2.h"
 #include "pso/network/TLobby.h"
@@ -71,9 +72,9 @@ void TObjParticleLobby::setup_emitter() {
         break;
     }
     if (event_theme == get_event_theme_index()) {
-        fade_state = 3;
+        fade_state = LOBBY_FADE_SHOWN;
     } else {
-        fade_state = 0;
+        fade_state = LOBBY_FADE_HIDDEN;
     }
     kind = (s32)scale.x;
     if (kind < 0) {
@@ -135,39 +136,39 @@ void TObjParticleLobby::run_task() {
         return;
     }
     switch (fade_state) {
-    case 0:
+    case LOBBY_FADE_HIDDEN:
         if (event_theme == get_event_theme_index()) {
-            fade_state = 2;
+            fade_state = LOBBY_FADE_IN;
         }
         if (emitter != NULL) {
             emitter->enable();
         }
         break;
-    case 2:
+    case LOBBY_FADE_IN:
         fade_scale += 0.1f;
         if (fade_scale >= 1.0f) {
             fade_scale = 1.0f;
-            fade_state = 3;
+            fade_state = LOBBY_FADE_SHOWN;
         }
         if (emitter != NULL) {
             emitter->set_scale(fade_scale, 1.0f);
         }
         break;
-    case 1:
+    case LOBBY_FADE_OUT:
         fade_scale -= 0.1f;
         if (fade_scale <= 0.0f) {
             fade_scale = 0.0f;
-            fade_state = 0;
+            fade_state = LOBBY_FADE_HIDDEN;
             break;
         }
         if (emitter != NULL) {
             emitter->set_scale(fade_scale, 1.0f);
         }
         break;
-    case 3:
+    case LOBBY_FADE_SHOWN:
     default:
         if (event_theme != get_event_theme_index()) {
-            fade_state = 1;
+            fade_state = LOBBY_FADE_OUT;
         }
         break;
     }
@@ -177,8 +178,8 @@ void TObjParticleLobby::render() {}
 
 void TObjParticleLobby::demo_step() {}
 
-// The lobby's event theme as this object's set data numbers it: theme 12
-// shows the LOBBY_EVENT_NONE set and theme 13 the LOBBY_EVENT_SAKURA one.
+// The event theme whose particles this object shows: the Kouhaku pillars bring no particles of their own,
+// so LOBBY_EVENT_KOUHAKU uses the LOBBY_EVENT_NONE set and LOBBY_EVENT_SAKURA_KOUHAKU the LOBBY_EVENT_SAKURA one.
 s32 TObjParticleLobby::get_event_theme_index() {
     s32 theme = TLobby::get_filtered_event_theme();
     switch (theme) {
