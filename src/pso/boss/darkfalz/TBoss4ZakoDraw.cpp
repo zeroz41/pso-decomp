@@ -176,7 +176,7 @@ s32 TBoss4Zako::queue_entry(Vec *v, s32 a, s32 b) {
 
 void TBoss4DarkFalz::clear_uro_link_state() {
     s32 i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(boss4_zako_draw_buffers); i++) {
         boss4_zako_draw_buffers[i].count = 0;
     }
     TBoss4ZakoDraw::draw_buffer_index = 0;

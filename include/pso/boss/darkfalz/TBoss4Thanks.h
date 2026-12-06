@@ -9,11 +9,19 @@ struct NJS_TEXLIST;
 struct NJS_MOTION;
 class TParticleCtrl;
 
+// run_task's states: it waits for a player to come near (mark_done), then for the second motion to start
+// (advance_thanks_state), then fades out once the first motion is back (update_fade_out).
+enum TBoss4Thanks_state {
+    BOSS4_THANKS_STATE_WAIT_PLAYER = 0,
+    BOSS4_THANKS_STATE_WAIT_MOTION = 1,
+    BOSS4_THANKS_STATE_FADE_OUT = 2,
+};
+
 struct TBoss4Thanks : public TObject {
     TBoss4Thanks(TObject *);
     virtual ~TBoss4Thanks();
     void render();
-    s32 state;
+    TBoss4Thanks_state state;
     s32 current_motion;
     s32 next_motion;
     f32 motion_frame;
@@ -23,10 +31,10 @@ struct TBoss4Thanks : public TObject {
     NJS_TEXLIST *texture_list;
     NJS_MOTION *motions[2];
     TParticleCtrl *particle_emitters[4];
-    // Story flag 151, set by check_ready (dispatch_main_phase) when the fight earns the thanks.
+    // STORY_FLAG_DARK_FALZ_THANKS_READY, set by check_ready (dispatch_main_phase) when the fight earns the thanks.
     // int: the body widens a bool (clrlwi) and its callers test r3 with a plain cmpwi.
     static s32 is_door_open();
-    // Story flag 0x99 (153, set by mark_thanks_shown).
+    // STORY_FLAG_DARK_FALZ_THANKS_SHOWN (set by mark_thanks_shown).
     static s32 was_thanks_shown();
     static void mark_thanks_shown();
     static void dispatch_main_phase();

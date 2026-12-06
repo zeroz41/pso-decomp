@@ -88,7 +88,7 @@ TOBoss4Bird::TOBoss4Bird(ObjectSetData *set_data) {
     speed = 1.0f + scale.x;
     wander_height = 50.0f + scale.y;
     wander_radius = 100.0f + scale.z;
-    state = 0;
+    state = BOSS4_BIRD_STATE_PICK_TARGET;
     count = set_params[0] + 3;
     if (count < 0) {
         count = 1;
@@ -153,8 +153,8 @@ void TOBoss4Bird::run_task() {
     bob_angle += bob_angle_step;
     bob_offset = bob_height * sin_table_lookup(bob_angle);
     switch (state) {
-    case 0:
-        state = 1;
+    case BOSS4_BIRD_STATE_PICK_TARGET:
+        state = BOSS4_BIRD_STATE_FLY_TO_TARGET;
         scratch_vec.x = 0.0f;
         scratch_vec.y = wander_height * ((1.0f / 32768.0f) * (f32)rand());
         scratch_vec.z = wander_radius * ((1.0f / 32768.0f) * (f32)rand());
@@ -165,7 +165,7 @@ void TOBoss4Bird::run_task() {
         VecCopy(&target, &home_position);
         vec3_add_to(&target, &scratch_vec);
         break;
-    case 1:
+    case BOSS4_BIRD_STATE_FLY_TO_TARGET:
         VecCopy(&scratch_vec, &target);
         subtract_vector(&scratch_vec, &position);
         rotation.y = approach_angle_limited(rotation.y,
@@ -178,7 +178,7 @@ void TOBoss4Bird::run_task() {
         pop_matrices(1);
         vec3_add_to(&position, &scratch_vec2);
         if (horizontal_distance_squared(&target, &position) < wander_radius || 150.0f < (f32)flight_timer++) {
-            state = 0;
+            state = BOSS4_BIRD_STATE_PICK_TARGET;
             flight_timer = 0;
         }
         break;

@@ -7,6 +7,7 @@ struct BmlResource;
 struct TBoss4FormSetData;
 #include "pso/enemy/TObjEnemy.h"
 #include "pso/boss/darkfalz/ModelNodeTables.h"
+#include "pso/boss/darkfalz/DarkFalzMotionKind.h"
 #include <stddef.h>
 
 class ModelNodePositionCapture;
@@ -143,8 +144,8 @@ void pick_tenchu_furu_spots_around(const Vec *center, f32 min_dist);
 // Scene archive ids of the six Dark Falz body models.
 extern s32 boss4_type1_model_ids[];
 
-// One row of boss4_type1_motion_states: the playback kind (update_boss4_phase_timer: 0 loop,
-// 1 hold, 2 chain to next), the row it chains to and the motion of each of the six body parts.
+// One row of boss4_type1_motion_states: the playback kind (a dark_falz_motion_kind, played by
+// update_boss4_phase_timer), the row it chains to and the motion of each of the six body parts.
 struct TBoss4Type1Motion {
     s32 kind, next, motions[6];
 };

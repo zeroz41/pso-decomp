@@ -4,6 +4,13 @@
 #include "types.h"
 #include "pso/boss/darkfalz/TBoss4Zako.h"
 
+// TBoss4Uro's own states (its run_task table; it sinks in BOSS4_ZAKO_STATE_SINK): it falls to its
+// flying height (vt6), then orbits its target (vt4).
+enum TBoss4Uro_state_id {
+    BOSS4_URO_STATE_ORBIT = 2,
+    BOSS4_URO_STATE_FALL = 4,
+};
+
 // The minion TBoss4Type1::update_spawn_uro spawns; it circles a point near its
 // target player (TBoss4Zako.cpp).
 struct TBoss4Uro : public TBoss4Zako {

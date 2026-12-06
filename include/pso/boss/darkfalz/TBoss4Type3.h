@@ -6,6 +6,7 @@
 struct BmlResource;
 struct TBoss4FormSetData;
 #include "pso/boss/darkfalz/ModelNodeTables.h"
+#include "pso/boss/darkfalz/DarkFalzMotionKind.h"
 #include <stddef.h>
 #include "pso/enemy/TObjEnemy.h"
 
@@ -20,9 +21,22 @@ class TAttackTraceStrip;
 struct CollisionBody;
 struct TBoss4DarkFalz;
 
+// Where the third form stands besides the sixteen ring positions (0-15): at the centre of the arena or
+// high above it (interp_position_between_nodes; GOUP moves it up, GODOWN back down).
+enum TBoss4Type3_node {
+    BOSS4_TYPE3_NODE_CENTER = 16,
+    BOSS4_TYPE3_NODE_ABOVE = 17,
+};
+
+// Which follow camera offsets request_follow_camera_default_offsets asks for.
+enum TBoss4Type3_camera_mode {
+    BOSS4_TYPE3_CAMERA_DEFAULT = 0,
+    BOSS4_TYPE3_CAMERA_CLOSE = 1,
+};
+
 // Dark Falz's third form. Field names are inferred from their uses in TBoss4Type3.cpp.
-// A row of TBoss4Type3__anim_state_table: how the animation ends (0 loops, 1 holds
-// its last frame, 2 goes on to next) and the motion of each of the three models.
+// A row of TBoss4Type3__anim_state_table: how the animation ends (a dark_falz_motion_kind), the row a
+// chaining one goes on to and the motion of each of the three models.
 struct Type3MotionView {
     s32 kind, next, motions[3];
 };
@@ -76,7 +90,7 @@ struct TBoss4Type3 : public TObjEnemy {
     CollisionBody *collision;
     s32 state_timer;
     f32 move_ratio; // 0 at prev_node, 1 at node
-    s32 node;       // 0-15 a ring position, 16 the centre, 17 above it
+    s32 node;       // 0-15 a ring position or a TBoss4Type3_node
     s32 prev_node;
     s32 heading; // in sixteenths of a turn
     s32 prev_heading;
@@ -107,7 +121,7 @@ struct TBoss4Type3 : public TObjEnemy {
     Vec node_positions[3][6]; // render_lists' captured node positions
     SampledMotionPoints *trail_samples[2];
     TAttackTraceStrip *trails[2];
-    s32 camera_mode; // 1 for the close follow camera
+    TBoss4Type3_camera_mode camera_mode;
 
     void update_libera();
     void advance_libera();

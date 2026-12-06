@@ -107,8 +107,11 @@ __declspec(section ".data") s32 boss4_zanzo_bml_index_table[2] = {
     0xa,
 };
 TBoss4Type2Motion TBoss4Type2::attack_pattern_table[10] = {
-    { 0, 0, 0x52, 0x51 }, { 2, 0, 0xd, 0xc }, { 1, 0, 0x12, 0x11 }, { 2, 5, 0x31, 0x30 }, { 2, 0, 0x33, 0x32 },
-    { 2, 0, 0x3f, 0x3e }, { 2, 0, 0x3, 0x2 }, { 2, 0, 0x7, 0x6 },   { 2, 9, 0x52, 0x44 }, { 2, 0, 0x52, 0x3e },
+    { DARK_FALZ_MOTION_LOOP, 0, 0x52, 0x51 },  { DARK_FALZ_MOTION_CHAIN, 0, 0xd, 0xc },
+    { DARK_FALZ_MOTION_HOLD, 0, 0x12, 0x11 },  { DARK_FALZ_MOTION_CHAIN, 5, 0x31, 0x30 },
+    { DARK_FALZ_MOTION_CHAIN, 0, 0x33, 0x32 }, { DARK_FALZ_MOTION_CHAIN, 0, 0x3f, 0x3e },
+    { DARK_FALZ_MOTION_CHAIN, 0, 0x3, 0x2 },   { DARK_FALZ_MOTION_CHAIN, 0, 0x7, 0x6 },
+    { DARK_FALZ_MOTION_CHAIN, 9, 0x52, 0x44 }, { DARK_FALZ_MOTION_CHAIN, 0, 0x52, 0x3e },
 };
 ModelNodePositionEntry boss4_type2_node_capture_entries[4] = {
     { 15, { 0.0f, 0.0f, 0.0f } },
@@ -311,20 +314,20 @@ void TBoss4Type2::update_phase_timer() {
     anim_looped = 0;
     anim_frame = anim_frame + anim_speed;
     switch (anim_mode) {
-    case 0:
+    case DARK_FALZ_MOTION_LOOP:
         frame = anim_frame;
         if (frame >= 30.0f) {
             anim_frame = frame - 30.0f;
             anim_looped = 1;
         }
         break;
-    case 1:
+    case DARK_FALZ_MOTION_HOLD:
         if (anim_frame >= 29.0f) {
             anim_frame = 29.0f;
             anim_looped = 1;
         }
         break;
-    case 2:
+    case DARK_FALZ_MOTION_CHAIN:
         if (anim_frame >= 29.0f) {
             anim = TBoss4Type2::attack_pattern_table[anim].next;
             anim_mode = TBoss4Type2::attack_pattern_table[anim].kind;

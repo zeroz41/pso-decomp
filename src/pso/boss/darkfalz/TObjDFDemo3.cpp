@@ -80,7 +80,7 @@ TObjDFDemo3::~TObjDFDemo3() {
         ModelNodePositionCapture::destroy(node_list);
         node_list = NULL;
     }
-    for (i = 0; i < 1; i++) {
+    for (i = 0; i < ARRAY_COUNT(emitters); i++) {
         if (emitters[i] != NULL) {
             TParticleCtrl::release(emitters[i]);
             emitters[i] = NULL;
