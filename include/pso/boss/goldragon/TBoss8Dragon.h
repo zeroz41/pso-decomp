@@ -19,6 +19,9 @@ struct ControllerInputContext;
 struct G_GolDragonBossActions_6xA8;
 class TBoss8DragonColli;
 
+// The steps below are the values stateStep takes inside one mode handler (ENTER sets the first one), with the words
+// of the TBoss1Dragon steps where the handlers match. The other handlers use stateStep as a frame counter.
+
 // The gold dragon (Episode 2's Gol Dragon) boss.
 class TBoss8Dragon : public TObjEneDD_ST {
 public:
@@ -67,10 +70,172 @@ public:
         MODE_PARTS_BURROW = 43,
     };
 
+    // Indices into boss8_dragon_motion_actions (requested_action), named after the motion file each one plays
+    // (boss8_dragon_motion_names).
+    enum motion_id {
+        MOTION_STAND = 0,
+        MOTION_WALK = 1,
+        MOTION_NOBI = 2,
+        MOTION_FIRE = 3,
+        MOTION_FRIN = 4,
+        MOTION_FRLOOP = 5,
+        MOTION_FROUT = 6,
+        MOTION_TATK = 7,
+        MOTION_NKDOWN = 8, // nkdown, then DOWN
+        MOTION_DOWN = 9,
+        MOTION_NKUP = 10,
+        MOTION_DAMS = 11,
+        MOTION_DAML = 12,
+        MOTION_WNGOPN = 13,
+        MOTION_WNGCLOSE = 14,
+        MOTION_LIFT = 15,
+        MOTION_FLY = 16,
+        MOTION_LAND = 17,    // land, then WNGCLOSE
+        MOTION_FLYSHOT = 18, // flyshot, then FLY
+        MOTION_DEAD = 19,
+        MOTION_WING = 20,
+        MOTION_WGWALK = 21,
+        MOTION_TUKOMI_TO_KIRI = 22, // tukomi, then KIRI
+        MOTION_KIRI = 23,
+        MOTION_TOBIDASI = 24, // tobidasi, then FLY
+        MOTION_TUKOMI = 25,
+        MOTION_BOSSOPGC = 26,
+        MOTION_DAMS_TO_NKDOWN = 27, // dams, then NKDOWN
+        MOTION_COUNT = 28,
+    };
+
     // Entries of the action tables that are not modes (pick_next_action).
     enum sequence_marker_id {
-        SEQUENCE_RESTART_PRIMARY = 33,   // sequenceCursor back to 0: the primary sequence
-        SEQUENCE_RESTART_SECONDARY = 34, // sequenceCursor back to 50: the secondary sequence
+        SEQUENCE_RESTART_PRIMARY = 33,   // sequenceCursor back to PRIMARY_SEQUENCE_START
+        SEQUENCE_RESTART_SECONDARY = 34, // sequenceCursor back to SECONDARY_SEQUENCE_START
+    };
+
+    // Where the two action sequences start in sequenceCursor (is_primary_sequence, is_secondary_sequence).
+    enum sequence_start_id {
+        PRIMARY_SEQUENCE_START = 0,
+        SECONDARY_SEQUENCE_START = 50,
+    };
+
+    // effect_mode: the attack kind set_mode_params gives the breath and fire bullets.
+    enum effect_mode_id {
+        EFFECT_MODE_FIRE = 0,
+        EFFECT_MODE_ICE = 1,
+        EFFECT_MODE_THUNDER = 2,
+        EFFECT_MODE_COUNT,
+    };
+
+    // Where the dragon is (phase; reset_timer, set_state, set_action_state). The ground modes set GROUND, the flying ones
+    // AIR, the burrowing ones UNDERGROUND; from AIR it has to fall before a ground reaction.
+    enum phase_id {
+        PHASE_GROUND = 0,
+        PHASE_AIR = 1,
+        PHASE_UNDERGROUND = 2,
+    };
+
+    // state_breath_attack
+    enum breath_attack_step_id {
+        BREATH_ATTACK_STEP_CHARGE = 0,  // turns to the target while FRIN plays
+        BREATH_ATTACK_STEP_FIRE = 1,    // FRLOOP: breathes for 120 frames
+        BREATH_ATTACK_STEP_RECOVER = 2, // FROUT plays
+        BREATH_ATTACK_STEP_DONE = 3,
+    };
+
+    // update_lift_state, and update_vanish_lift_state on top of it
+    enum lift_step_id {
+        LIFT_STEP_MOTION = 0, // LIFT plays up to frame 35
+        LIFT_STEP_RISE = 1,   // climbs along the lift curve (the vanish lift fades out meanwhile)
+    };
+
+    // state_turn_and_charge
+    enum turn_and_charge_step_id {
+        TURN_AND_CHARGE_STEP_TURN = 0, // turns to the destination
+        TURN_AND_CHARGE_STEP_MOVE = 1, // flies to the destination
+        TURN_AND_CHARGE_STEP_DONE = 2,
+    };
+
+    // update_air_fire_state
+    enum air_fire_step_id {
+        AIR_FIRE_STEP_AIM = 0,     // picks the target and falls through to TURN
+        AIR_FIRE_STEP_TURN = 1,    // turns to the target
+        AIR_FIRE_STEP_FIRE = 2,    // FLYSHOT: three bullets at frame 47
+        AIR_FIRE_STEP_RECOVER = 3, // 10 frames, then AIM again or DONE after the second volley
+        AIR_FIRE_STEP_DONE = 4,
+    };
+
+    // update_spinning_projectile_attack
+    enum spinning_projectile_attack_step_id {
+        SPINNING_PROJECTILE_ATTACK_STEP_WIND_UP = 0,   // TUKOMI up to frame 39
+        SPINNING_PROJECTILE_ATTACK_STEP_PITCH = 1,     // the rest of TUKOMI: pitches nose down
+        SPINNING_PROJECTILE_ATTACK_STEP_LEAP = 2,      // TOBIDASI up to frame 22
+        SPINNING_PROJECTILE_ATTACK_STEP_FIRE = 3,      // spins up and fires 40 bullets
+        SPINNING_PROJECTILE_ATTACK_STEP_SPIN_DOWN = 4, // slows the spin until level
+        SPINNING_PROJECTILE_ATTACK_STEP_TURN = 5,      // turns to the arena centre
+        SPINNING_PROJECTILE_ATTACK_STEP_DONE = 6,
+    };
+
+    // update_fall_state
+    enum fall_step_id {
+        FALL_STEP_DESCEND = 0, // LAND plays: comes down along the fall curve, landing attack at frame 50
+        FALL_STEP_LAND = 1,    // on the ground, LAND plays out
+    };
+
+    // update_head_down_attack_state. This handler keeps its step in impactAge; stateStep counts the frames of DOWN.
+    enum head_down_attack_step_id {
+        HEAD_DOWN_ATTACK_STEP_FALL = 0, // NKDOWN plays: the head comes down
+        HEAD_DOWN_ATTACK_STEP_DOWN = 1, // lies down for up to 450 frames
+        HEAD_DOWN_ATTACK_STEP_RISE = 2, // NKUP plays
+    };
+
+    // update_dive_state
+    enum dive_step_id {
+        DIVE_STEP_START = 0,    // goes straight on to TURN
+        DIVE_STEP_TURN = 1,     // turns to the destination
+        DIVE_STEP_WIND_UP = 2,  // TUKOMI_TO_KIRI up to frame 14
+        DIVE_STEP_APPROACH = 3, // moves along the dive height curve up to frame 39
+        DIVE_STEP_DIVE = 4,     // goes on down the curve spinning until the head is under the ground
+        DIVE_STEP_SINK = 5,     // as DIVE, to the end of the curve
+        DIVE_STEP_DONE = 6,
+    };
+
+    // update_burrow_inward_run
+    enum burrow_inward_run_step_id {
+        BURROW_INWARD_RUN_STEP_WAIT = 0, // 60 frames
+        BURROW_INWARD_RUN_STEP_MOVE = 1, // runs towards the arena centre
+    };
+
+    // handle_spiral_state
+    enum spiral_step_id {
+        SPIRAL_STEP_WAIT = 0, // 60 frames
+        SPIRAL_STEP_MOVE = 1, // spirals in to the arena centre
+        SPIRAL_STEP_DONE = 2,
+    };
+
+    // handle_leap_state (TBoss1Dragon's emergence)
+    enum leap_step_id {
+        LEAP_STEP_WAIT = 0,  // 100 frames underground
+        LEAP_STEP_RISE = 1,  // rises to the ground and breaks through
+        LEAP_STEP_LEAP = 2,  // climbs to height 110, slowing
+        LEAP_STEP_ARC = 3,   // TOBIDASI plays: over the top and down to height 220
+        LEAP_STEP_BRAKE = 4, // slows the fall to a stop
+        LEAP_STEP_HOVER = 5, // 50 frames
+        LEAP_STEP_DONE = 6,
+    };
+
+    // update_death_state
+    enum death_step_id {
+        DEATH_STEP_MOTION = 0, // DEAD plays
+        DEATH_STEP_REST = 1,   // lies still; after 50 frames the windows and cameras come back
+    };
+
+    // update_appearance_state
+    enum appearance_step_id {
+        APPEARANCE_STEP_MOTION = 0, // BOSSOPGC plays
+        APPEARANCE_STEP_DONE = 1,
+    };
+
+    // flags (the other bits stay raw).
+    enum flag_id {
+        FLAG_ALREADY_BEATEN = 0x8, // set from the stored object state: run_task removes the boss
     };
 
     TBoss8Dragon(TObject *parent, EnemyPlacement *set_data);
@@ -133,11 +298,13 @@ public:
     // As TBoss1Dragon::prepare_flight_destination: away from the arena centre when the health is low, else to it.
     void prepare_flight_destination(Vec *dest);
 
-    u32 flags;         // as TBoss1Dragon::flags: 0x40 makes run_task remove the dragon, 0x100 tested the same way
+    u32 flags;         // flag_id; 0x100 stops the fade updates
     TObject sub_tasks; // the dragon's collider task hangs under it; run_task runs its tasks
-    s32 lobby_state;   // as TBoss1Dragon::lobby_state: 0 runs the action sequence, 1 only animates, 2 re-sends reason 2
-    s32 phase;
-    s32 effect_mode; // set_mode_params: 0-2 picks attack_kind and particle_ids (TBoss1Dragon picks them by isV2Mode)
+    boss_run_mode run_mode;
+    phase_id phase;
+    // effect_mode_id: set_mode_params picks attack_kind and particle_ids by it (TBoss1Dragon picks them by
+    // isV2Mode).
+    s32 effect_mode;
     Vec breath_node_points[3]; // as TBoss1Dragon::breath_node_points
     Vec breath_origin;         // the TBoss8DragonEffBreath and the fire bullets start here
     Vec breath_direction;      // breath_node_points[1] - [0], the breath's direction
@@ -161,7 +328,7 @@ public:
     f32 airTurnFinalVelocity;
     f32 airTurnMidpointAngle;
     f32 airTurnTime;
-    s32 sequenceCursor; // as TBoss1Dragon: sent in the 6xA8 packet, below 50 = first sequence
+    s32 sequenceCursor; // as TBoss1Dragon: sent in the 6xA8 packet; sequence_start_id
     s16 hpThreshold;
     s16 finalHpThreshold;      // hp is clamped to it, as in TBoss1Dragon
     TBoss8DragonEffTail *tail; // the TBoss8DragonEffTail the constructor creates
@@ -176,7 +343,7 @@ public:
     u32 crater_count;     // as TBoss1Dragon::crater_count; the Gol Dragon only clears it
     f32 sector_radii[12]; // one random radius per 30-degree sector, picked by choose_burrow_ring_destination
     s32 burrow_run_count; // 0 on the first update_burrow_inward_run, +1 on each after it; calc_step_value speeds up with it
-    s32 lobby_state_locked; // as TBoss1Dragon::lobby_state_locked: while set, run_task stops refreshing lobby_state
+    s32 run_mode_locked; // as TBoss1Dragon::run_mode_locked: while set, run_task stops refreshing run_mode
     ControllerInputContext *controller_input; // points into controller_input_state.controllers
     RenderFadeState renderFadeStates[4];
     s32 player_controlled; // 1 while a player steers the dragon (select_freeze_target, boss8_dragon_player_control)
@@ -204,7 +371,7 @@ public:
     f32 pad_88c;
     s32 ground_impact_done;             // as TBoss1Dragon::ground_impact_done: the dive has hit the ground
     TParticleCtrl *breath_particles[3]; // as TBoss1Dragon::breath_particles
-    s32 lobby_state_changed;            // as TBoss1Dragon::lobby_state_changed: lobby_state became 0
+    s32 run_mode_changed;               // as TBoss1Dragon::run_mode_changed: run_mode became OWNER
     static void sync_target_pos(void *p);
     static s32 restore_target_pos(void *p);
     static s32 set_destination_to_position(void *p);

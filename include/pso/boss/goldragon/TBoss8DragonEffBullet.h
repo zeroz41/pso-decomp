@@ -13,6 +13,13 @@ struct DragonBulletParticles {
     s32 burst;
 };
 
+// TBoss8DragonEffBullet::state.
+enum gol_dragon_bullet_state {
+    GOL_DRAGON_BULLET_STATE_FLIGHT = 0,
+    GOL_DRAGON_BULLET_STATE_IMPACT = 1,
+    GOL_DRAGON_BULLET_STATE_DELAYED_DESTRUCTION = 2,
+};
+
 struct TBoss8DragonEffBullet : public TObject {
     TBoss8DragonEffBullet(TObject *parent, const Vec *source, const Vec *target, s32 mode, u16 owner_id);
     virtual ~TBoss8DragonEffBullet();
@@ -22,10 +29,10 @@ struct TBoss8DragonEffBullet : public TObject {
     Vec position;
     Vec direction;
     s32 lifetime;
-    s32 state; // Flight, impact, then delayed destruction.
+    gol_dragon_bullet_state state;
     f32 traveled_distance;
     f32 target_distance;
-    s32 mode;
+    s32 mode; // the owner's attack_kind: ATTACK_KIND_FIRE, ATTACK_KIND_ICE or ATTACK_KIND_THUNDER
     u16 owner_id;
     TParticleCtrl *trail;
     TParticleCtrl *secondary_emitter;
