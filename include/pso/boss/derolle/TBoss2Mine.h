@@ -23,6 +23,14 @@ enum TBoss2Mine_pulse_phase {
     DE_ROL_LE_MINE_PULSE_OFF = 3,
 };
 
+// TBoss2Mine::mine_flags.
+enum TBoss2Mine_flag {
+    DE_ROL_LE_MINE_FLAG_HIDDEN = 0x1,
+    DE_ROL_LE_MINE_FLAG_ON_GROUND = 0x2, // draws the ground shadow
+    DE_ROL_LE_MINE_FLAG_FLASHING = 0x4,
+    DE_ROL_LE_MINE_FLAG_LAUNCH_REQUESTED = 0x100,
+};
+
 struct TBoss2Mine : public TObjEneDD {
     // variant picks the row of the stat tables: 0 for the floor mines
     // (TBoss2FloorMine), 1 for the launched ones (TBoss2TargetMine); inferred.
@@ -66,7 +74,7 @@ struct TBoss2Mine : public TObjEneDD {
     static void load_resources();
     static void free_resources();
 
-    u32 mine_flags; // 1 hidden, 2 on the ground (shadow), 4 flashing, 0x100 launch requested
+    u32 mine_flags; // TBoss2Mine_flag
     Vec target_pos;
     Vec throw_dir;
     s32 spike_angle; // how far the eight spikes are opened
@@ -76,7 +84,7 @@ struct TBoss2Mine : public TObjEneDD {
     f32 pulse_step;
     s32 pulse_wait;
     s32 pulse_interval;
-    s32 pulse_phase; // 0 brightening, 1 fading, 2 waiting, 3 off
+    TBoss2Mine_pulse_phase pulse_phase;
     s32 step;
     s32 timer;
     s32 pad_3d0;

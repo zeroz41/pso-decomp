@@ -14,6 +14,13 @@ struct TBoss2JointMaterial {
     u16 strip_head; // the following strip chunk's [flags|type] head
 };
 
+// What TBoss2Joint::start_flash flashes for (the rows of joint_flash_colors).
+enum TBoss2Joint_flash {
+    DE_ROL_LE_JOINT_FLASH_HIT = 0, // a hit on the shell
+    DE_ROL_LE_JOINT_FLASH_PAD = 1, // a photon pad spawning at the joint
+    DE_ROL_LE_JOINT_FLASH_COUNT = 2,
+};
+
 struct TBoss2Joint : public TObjEneDD {
     enum { SHELL_BROKEN = 1 }; // joint_flags
 

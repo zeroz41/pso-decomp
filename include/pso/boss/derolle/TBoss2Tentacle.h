@@ -60,12 +60,12 @@ public:
     void drop_back();
     void start_attack_at_target(const Vec *target_pos, s32 hold_time);
     void raise();
-    // state == 4 (turning to its rest angle). Name inferred from the body.
+    // state == DE_ROL_LE_TENTACLE_STATE_TURN_TO_REST. Name inferred from the body.
     s32 is_turning_to_rest();
 
-    s32 state;
-    s32 next_state;
-    s32 attack_phase; // DE_ROL_LE_TENTACLE_STATE_STRIKE: shrink, reach out, hold, pull back
+    TBoss2Tentacle_state state;
+    TBoss2Tentacle_state next_state;
+    TBoss2Tentacle_attack_phase attack_phase; // DE_ROL_LE_TENTACLE_STATE_STRIKE: shrink, reach out, hold, pull back
     u8 pad_28[0x4];
     s32 index; // which of the four tentacles; picks its angle-table entries
     Vec segment_pos[14];

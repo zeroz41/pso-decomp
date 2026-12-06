@@ -18,8 +18,8 @@
 
 // The colour a flash fades back to (update_flash_color reads r, g and b).
 static const NJS_ARGB joint_base_color = { 1.0f, 1.0f, 1.0f, 1.0f };
-// The colours start_flash fades from: [0] a hit on the shell, [1] a photon pad spawning at the joint.
-static const NJS_ARGB joint_flash_colors[2] = {
+// The colours start_flash fades from, by TBoss2Joint_flash.
+static const NJS_ARGB joint_flash_colors[DE_ROL_LE_JOINT_FLASH_COUNT] = {
     { 1.0f, 0.0f, 1.0f, 1.0f },
     { 1.0f, 0.0f, 1.0f, 0.0f },
 };
@@ -151,7 +151,7 @@ void TBoss2Joint::run_death_reaction() {
 void TBoss2Joint::run_hit_reaction() {
     s32 damage = hpmax - hp;
     if (!(joint_flags & SHELL_BROKEN)) {
-        start_flash(0);
+        start_flash(DE_ROL_LE_JOINT_FLASH_HIT);
         shell_hp -= damage;
         if (shell_hp <= 0) {
             shell_hp = 0;
@@ -240,7 +240,7 @@ void TBoss2Joint::update_flash_color() {
 #pragma pop
 
 void TBoss2Joint::start_pad_flash() {
-    start_flash(1);
+    start_flash(DE_ROL_LE_JOINT_FLASH_PAD);
 }
 
 // Writes color into the segment's materials; a broken shell draws with its alpha.

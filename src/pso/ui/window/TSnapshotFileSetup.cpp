@@ -40,12 +40,12 @@ void TSnapshotFileSetup::run_task() {
     s32 current_state;
     if (!(this->flags & 1)) {
         switch (TObjBoss2Tunnel::save_snapshot()) {
-        case 1:
+        case SNAPSHOT_FILE_CHECK_FOUND:
             this->flags = (s32)(this->flags | 2);
             this->result = 1;
             this->state = 16;
             break;
-        case -4:
+        case SNAPSHOT_FILE_CHECK_NO_CARD:
             if (this->flags & 2) {
                 this->result = 0;
                 this->state = 3;
@@ -65,7 +65,7 @@ void TSnapshotFileSetup::run_task() {
                 set_option_and_confirm(3, 0);
             }
             break;
-        case -9:
+        case SNAPSHOT_FILE_CHECK_FILE_CORRUPT:
             state = this->state;
             if ((state == 4) || (state == 0)) {
                 set_option_and_confirm(7, 1);
