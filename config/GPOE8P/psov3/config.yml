@@ -6537,7 +6537,7 @@ force_active:
   - handle_root_choice__18TCheckRoomSequenceFv
   - handle_select__20TShopArmorListWindowFv
   - handle_select__20TShopItemTecSequenceFv
-  - handle_select__22THunterGuildSeqOfflineFv
+  - handle_quest_success_ack__22THunterGuildSeqOfflineFv
   - handle_select__24TShopEquipmentListWindowFv
   - handle_selection__20TShopArmorListWindowFv
   - handle_selection__24TShopEquipmentListWindowFv
@@ -15699,7 +15699,7 @@ force_active:
   - remove__18TObjEneBm5WolfListFP18TObjEneBm5WolfNode
   - update__15PadRumbleEffectFv
   - update__15TObjEnemyCustomFv
-  - update__28THunterGuildSeqOnline_ServerFv
+  - handle_quest_failure_ack__28THunterGuildSeqOnline_ServerFv
   - update__16PadRumbleChannelFP14PadRumbleLevel
   - update__17TObjWarpBossMultiFv
   - update__20TShopArmorListWindowFv

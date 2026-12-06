@@ -54,7 +54,7 @@ void TMedicalCenterSequence::clear_slot_data() {
 
 TMedicalCenterSequence::TMedicalCenterSequence(TObject *parent, TObjPlayer *player) : TShopSequence(parent) {
     m_name = medical_center_sequence_class_name;
-    state = 0;
+    state = MEDICAL_CENTER_RESTORE_PLAYER_STATE;
     this->player = player;
     meseta_window = NULL;
     yes_no_menu = NULL;
@@ -81,34 +81,34 @@ TMedicalCenterSequence::~TMedicalCenterSequence() {
 
 void TMedicalCenterSequence::update_state() {
     switch (state) {
-    case 0:
+    case MEDICAL_CENTER_RESTORE_PLAYER_STATE:
         restore_player_state();
         return;
-    case 1:
+    case MEDICAL_CENTER_OPEN_GREETING:
         open_greeting_window();
         return;
-    case 2:
+    case MEDICAL_CENTER_GREETING:
         handle_confirm();
         return;
-    case 6:
+    case MEDICAL_CENTER_ALREADY_FINE:
         show_already_healthy();
         return;
-    case 7:
+    case MEDICAL_CENTER_FEE_PROMPT:
         show_fee_prompt();
         return;
-    case 3:
+    case MEDICAL_CENTER_FEE_CONFIRM:
         handle_window_result();
         return;
-    case 4:
+    case MEDICAL_CENTER_HEAL:
         exec_heal();
         return;
-    case 5:
+    case MEDICAL_CENTER_DECLINED:
         show_declined();
         return;
-    case 8:
+    case MEDICAL_CENTER_GOODBYE:
         handle_window_input();
         return;
-    case 10:
+    case MEDICAL_CENTER_CLOSE:
         close_window();
     default:
         return;
@@ -117,7 +117,7 @@ void TMedicalCenterSequence::update_state() {
 
 void TMedicalCenterSequence::restore_player_state() {
     TShopSequence::restore_player_state();
-    set_state(1);
+    set_state(MEDICAL_CENTER_OPEN_GREETING);
 }
 
 void TMedicalCenterSequence::open_greeting_window() {
@@ -127,17 +127,17 @@ void TMedicalCenterSequence::open_greeting_window() {
     create_message_window(get_window_layout_position(44), &pos);
     display_shop_message(SHOP_TEXT_MEDICAL_CENTER_WELCOME, 1);
     meseta_window = (TWindowBase *)create_meseta_window((u16)get_player_entity_id());
-    set_state(2);
+    set_state(MEDICAL_CENTER_GREETING);
     counter_camera = set_service_counter_camera(this, 0);
 }
 
 void TMedicalCenterSequence::handle_confirm() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         if (player->get_recovery_need_flags() != 0U || (player->is_alive_and_ready() && !player->are_traps_full())) {
-            set_state(7);
+            set_state(MEDICAL_CENTER_FEE_PROMPT);
             return;
         }
-        set_state(6);
+        set_state(MEDICAL_CENTER_ALREADY_FINE);
     }
 }
 
@@ -149,27 +149,27 @@ void TMedicalCenterSequence::handle_window_result() {
         if (selected == 0) {
             yes_no_menu->close();
             yes_no_menu = NULL;
-            set_state(4);
+            set_state(MEDICAL_CENTER_HEAL);
             return;
         }
         if (selected == 1) {
             yes_no_menu->close();
             yes_no_menu = NULL;
-            set_state(5);
+            set_state(MEDICAL_CENTER_DECLINED);
             return;
         }
     }
     if (yes_no_menu != NULL && yes_no_menu->is_cancelled()) {
         yes_no_menu->close();
         yes_no_menu = NULL;
-        set_state(5);
+        set_state(MEDICAL_CENTER_DECLINED);
     }
 }
 
 void TMedicalCenterSequence::exec_heal() {
     if (player->get_actor_meseta() < 10) {
-        display_shop_message(15, 1);
-        set_state(10);
+        display_shop_message(SHOP_TEXT_NOT_ENOUGH_MESETA, 1);
+        set_state(MEDICAL_CENTER_CLOSE);
         return;
     }
     play_sound_effect(0x42D08, 0, 0, 0);
@@ -180,18 +180,18 @@ void TMedicalCenterSequence::exec_heal() {
     }
     player->play_heal_effect();
     player->try_spend_actor_meseta(10);
-    display_shop_message(34, 1);
-    set_state(10);
+    display_shop_message(SHOP_TEXT_MEDICAL_CENTER_GOODBYE, 1);
+    set_state(MEDICAL_CENTER_CLOSE);
 }
 
 void TMedicalCenterSequence::show_declined() {
-    display_shop_message(36, 1);
-    set_state(8);
+    display_shop_message(SHOP_TEXT_MEDICAL_CENTER_DECLINED, 1);
+    set_state(MEDICAL_CENTER_GOODBYE);
 }
 
 void TMedicalCenterSequence::show_already_healthy() {
-    display_shop_message(33, 1);
-    set_state(8);
+    display_shop_message(SHOP_TEXT_MEDICAL_CENTER_ALREADY_FINE, 1);
+    set_state(MEDICAL_CENTER_GOODBYE);
 }
 
 void TMedicalCenterSequence::show_fee_prompt() {
@@ -200,13 +200,13 @@ void TMedicalCenterSequence::show_fee_prompt() {
     id = player->get_entity_id();
     yes_no_menu = create_yes_no_window((const NJS_POINT2 *)(get_window_layout_position(43)), id, NULL, NULL);
     ((TWindowAddition *)yes_no_menu)->set_position_xy(get_scale(), get_scale());
-    set_state(3);
+    set_state(MEDICAL_CENTER_FEE_CONFIRM);
 }
 
 void TMedicalCenterSequence::handle_window_input() {
     if (is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
-        display_shop_message(34, 1);
-        set_state(10);
+        display_shop_message(SHOP_TEXT_MEDICAL_CENTER_GOODBYE, 1);
+        set_state(MEDICAL_CENTER_CLOSE);
     }
 }
 
@@ -219,7 +219,7 @@ void TMedicalCenterSequence::close_window() {
 
 TMedicalCenterMes::TMedicalCenterMes(TObject *parent, TObjPlayer *player) : TObject(parent) {
     m_name = medical_center_mes_class_name;
-    state = 0;
+    state = MEDICAL_CENTER_MES_OPEN;
     this->player = player;
     if (this->player != NULL) {
         s32 slot = get_client_split_screen_slot(this->player->get_entity_id());
@@ -250,7 +250,7 @@ void TMedicalCenterMes::clear_slot_flags() {
 
 void TMedicalCenterMes::run_task() {
     switch (state) {
-    case 0: {
+    case MEDICAL_CENTER_MES_OPEN: {
         if (player == NULL) {
             player = get_player_by_client_id(local_client_id);
         }
@@ -263,18 +263,18 @@ void TMedicalCenterMes::run_task() {
         if (player != NULL) {
             player->init_effect_5f0();
         }
-        state = 1;
+        state = MEDICAL_CENTER_MES_WAIT_CONFIRM;
         break;
     }
-    case 1:
+    case MEDICAL_CENTER_MES_WAIT_CONFIRM:
         if (is_ready() != 0 && player != NULL) {
             if (test_pressed_buttons_packed(&controller_input_state.controllers[player->get_controller_port()],
                                             BUTTON_A)) {
-                state = 2;
+                state = MEDICAL_CENTER_MES_CLOSE;
             }
         }
         break;
-    case 2:
+    case MEDICAL_CENTER_MES_CLOSE:
         if (player != NULL) {
             player->clear_lobby_flag();
         }

@@ -44,7 +44,7 @@
 const char *check_room_sequence_name = "TCheckRoomSequence";
 s32 lbl_805D6160;
 s32 TCheckRoomSequence::error_return_text_id;
-s32 TCheckRoomSequence::error_return_state;
+check_room_state_id TCheckRoomSequence::error_return_state;
 TCheckRoomSequence *TCheckRoomSequence::active_instance;
 
 #pragma optimization_level 1
@@ -437,7 +437,7 @@ s32 get_bank_deposit_capacity_for_item(TItemData *item, s32 slot) {
 
 void sort_bank_items(s32 slot) {
     TCheckRoomSequence::compact_items(0);
-    bank_item_records_by_slot[slot]->sort_records(bank_item_count_by_slot[slot], 2);
+    bank_item_records_by_slot[slot]->sort_records(bank_item_count_by_slot[slot], BANK_SORT_KEY_ITEM_CODE);
 }
 
 #pragma push
@@ -487,7 +487,7 @@ s32 bank_has_free_row(s32 slot) {
 void TCheckRoomSequence::reset_slots() {
     lbl_805D6160 = 0;
     TCheckRoomSequence::error_return_text_id = 0;
-    TCheckRoomSequence::error_return_state = 0;
+    TCheckRoomSequence::error_return_state = CHECK_ROOM_RESTORE_PLAYER_STATE;
     TCheckRoomSequence::active_instance = NULL;
     for (s32 i = 0; i < ARRAY_COUNT(TCheckRoomSequence::slot_active_flags); i++) {
         TCheckRoomSequence::slot_active_flags[i] = 0;
@@ -502,7 +502,7 @@ void TCheckRoomSequence::reset_slots() {
 void TCheckRoomSequence::reset_slot_state() {
     lbl_805D6160 = 0;
     TCheckRoomSequence::error_return_text_id = 0;
-    TCheckRoomSequence::error_return_state = 0;
+    TCheckRoomSequence::error_return_state = CHECK_ROOM_RESTORE_PLAYER_STATE;
     TCheckRoomSequence::active_instance = NULL;
     for (s32 i = 0; i < ARRAY_COUNT(TCheckRoomSequence::slot_active_flags); i++) {
         TCheckRoomSequence::slot_active_flags[i] = 0;
@@ -520,8 +520,8 @@ TCheckRoomSequence::TCheckRoomSequence(TObject *parent, TObjPlayer *player) : TS
     deposit_window = NULL;
     extra_window = NULL;
     counter_camera = NULL;
-    menu_step = 0;
-    set_state(0);
+    menu_step = CHECK_ROOM_MENU_STEP_BUILD;
+    set_state(CHECK_ROOM_RESTORE_PLAYER_STATE);
     TCheckRoomSequence::active_instance = this;
     scratch_buffer = NULL;
     TCheckRoomSequence::slot_active_flags[get_split_screen_slot()] = 1;
@@ -563,7 +563,7 @@ TCheckRoomSequence::~TCheckRoomSequence() {
 #pragma pop
 
 void TCheckRoomSequence::update_state() {
-    static StateHandler fns[20] = {
+    static StateHandler fns[CHECK_ROOM_STATE_COUNT] = {
         (StateHandler)&TCheckRoomSequence::restore_player_state,
         (StateHandler)&TCheckRoomSequence::open_bank,
         (StateHandler)&TCheckRoomSequence::handle_root_choice,
@@ -593,7 +593,7 @@ void TCheckRoomSequence::update_state() {
 void TCheckRoomSequence::restore_player_state() {
     TShopSequence::restore_player_state();
     copy_bank_from_card_window(get_split_screen_slot());
-    set_state(1);
+    set_state(CHECK_ROOM_OPEN_BANK);
 }
 
 void TCheckRoomSequence::open_bank() {
@@ -605,9 +605,9 @@ void TCheckRoomSequence::open_bank() {
     meseta_window = create_meseta_window(get_player_entity_id());
     deposit_window = new TWindowDeposit(get_player_entity_id());
     deposit_window->set_meseta(get_room_data(get_split_screen_slot()));
-    menu_step = 0;
+    menu_step = CHECK_ROOM_MENU_STEP_BUILD;
     counter_camera = set_service_counter_camera(this, 6);
-    set_state(2);
+    set_state(CHECK_ROOM_ROOT_CHOICE);
 }
 
 void TCheckRoomSequence::close_window() {
@@ -629,7 +629,7 @@ void TCheckRoomSequence::handle_root_choice() {
     s32 selected_value;
     if (check_room_ready()) {
         switch (menu_step) {
-        case 0:
+        case CHECK_ROOM_MENU_STEP_BUILD:
             if (choice_menu == NULL) {
                 choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
                 choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_DEPOSIT), 6, 0);
@@ -639,36 +639,36 @@ void TCheckRoomSequence::handle_root_choice() {
                 choice_menu->set_ready_flag();
                 choice_menu->set_position_xy(get_scale(), get_scale());
             }
-            menu_step = 1;
+            menu_step = CHECK_ROOM_MENU_STEP_WAIT;
             return;
-        case 1:
+        case CHECK_ROOM_MENU_STEP_WAIT:
             if (choice_menu != NULL && choice_menu->is_decided()) {
                 selected_menu_value = choice_menu->get_selected_value();
                 if (selected_menu_value == 0) {
-                    set_state(3);
+                    set_state(CHECK_ROOM_DEPOSIT_CHOICE);
                     choice_menu->close();
                     choice_menu = NULL;
                 }
                 if (selected_menu_value == 1) {
-                    set_state(10);
+                    set_state(CHECK_ROOM_WITHDRAW_CHOICE);
                     choice_menu->close();
                     choice_menu = NULL;
                 }
-                menu_step = 0;
+                menu_step = CHECK_ROOM_MENU_STEP_BUILD;
             }
             if (choice_menu != NULL && choice_menu->is_cancelled()) {
-                display_shop_message(72, 1);
-                set_state(13);
+                display_shop_message(SHOP_TEXT_CHECK_ROOM_GOODBYE, 1);
+                set_state(CHECK_ROOM_CLOSE);
                 choice_menu->close();
                 choice_menu = NULL;
-                menu_step = 0;
+                menu_step = CHECK_ROOM_MENU_STEP_BUILD;
                 return;
             }
             break;
         }
     } else {
         switch (menu_step) {
-        case 0:
+        case CHECK_ROOM_MENU_STEP_BUILD:
             if (choice_menu == NULL) {
                 choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
                 choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_DELETE), 6, 1);
@@ -677,29 +677,29 @@ void TCheckRoomSequence::handle_root_choice() {
                 choice_menu->set_ready_flag();
                 choice_menu->set_position_xy(get_scale(), get_scale());
             }
-            menu_step = 1;
+            menu_step = CHECK_ROOM_MENU_STEP_WAIT;
             return;
-        case 1:
+        case CHECK_ROOM_MENU_STEP_WAIT:
             if (choice_menu != NULL && choice_menu->is_decided()) {
                 selected_value = choice_menu->get_selected_value();
                 if (selected_value == 0) {
-                    set_state(10);
+                    set_state(CHECK_ROOM_WITHDRAW_CHOICE);
                     choice_menu->close();
                     choice_menu = NULL;
                 }
                 if (selected_value == 1) {
-                    set_state(18);
+                    set_state(CHECK_ROOM_DELETE_CHOSEN);
                     choice_menu->close();
                     choice_menu = NULL;
                 }
-                menu_step = 0;
+                menu_step = CHECK_ROOM_MENU_STEP_BUILD;
             }
             if (choice_menu != NULL && choice_menu->is_cancelled()) {
-                display_shop_message(72, 1);
-                set_state(13);
+                display_shop_message(SHOP_TEXT_CHECK_ROOM_GOODBYE, 1);
+                set_state(CHECK_ROOM_CLOSE);
                 choice_menu->close();
                 choice_menu = NULL;
-                menu_step = 0;
+                menu_step = CHECK_ROOM_MENU_STEP_BUILD;
             }
             return;
         }
@@ -709,7 +709,7 @@ void TCheckRoomSequence::handle_root_choice() {
 void TCheckRoomSequence::handle_deposit_choice() {
     s32 selected_menu_value;
     switch (menu_step) {
-    case 0:
+    case CHECK_ROOM_MENU_STEP_BUILD:
         if (choice_menu == NULL) {
             choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
             choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_MESETA), 6, 0);
@@ -719,30 +719,30 @@ void TCheckRoomSequence::handle_deposit_choice() {
             choice_menu->set_ready_flag();
             choice_menu->set_position_xy(get_scale(), get_scale());
         }
-        display_shop_message(51, 1);
-        menu_step = 1;
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_WHAT_TO_DEPOSIT, 1);
+        menu_step = CHECK_ROOM_MENU_STEP_WAIT;
         return;
-    case 1:
+    case CHECK_ROOM_MENU_STEP_WAIT:
         if (choice_menu != NULL && choice_menu->is_decided()) {
             selected_menu_value = choice_menu->get_selected_value();
             if (selected_menu_value == 0) {
-                set_state(6);
+                set_state(CHECK_ROOM_BEGIN_MESETA_DEPOSIT);
                 choice_menu->close();
                 choice_menu = NULL;
             }
             if (selected_menu_value == 1) {
-                set_state(4);
+                set_state(CHECK_ROOM_OPEN_DEPOSIT_ITEM_WINDOW);
                 choice_menu->close();
                 choice_menu = NULL;
             }
-            menu_step = 0;
+            menu_step = CHECK_ROOM_MENU_STEP_BUILD;
         }
         if (choice_menu != NULL && choice_menu->is_cancelled()) {
-            display_shop_message(70, 1);
-            set_state(2);
+            display_shop_message(SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP, 1);
+            set_state(CHECK_ROOM_ROOT_CHOICE);
             choice_menu->close();
             choice_menu = NULL;
-            menu_step = 0;
+            menu_step = CHECK_ROOM_MENU_STEP_BUILD;
         }
         return;
     }
@@ -751,7 +751,7 @@ void TCheckRoomSequence::handle_deposit_choice() {
 void TCheckRoomSequence::handle_withdraw_choice() {
     s32 selected_menu_value;
     switch (menu_step) {
-    case 0:
+    case CHECK_ROOM_MENU_STEP_BUILD:
         if (choice_menu == NULL) {
             choice_menu = create_window_menu(get_window_layout_position(43), 2, player->get_entity_id());
             choice_menu->add_text_entry(get_shop_text(SHOP_TEXT_MESETA), 6, 0);
@@ -761,46 +761,46 @@ void TCheckRoomSequence::handle_withdraw_choice() {
             choice_menu->set_ready_flag();
             choice_menu->set_position_xy(get_scale(), get_scale());
         }
-        display_shop_message(50, 1);
-        menu_step = 1;
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_WHAT_TO_TAKE, 1);
+        menu_step = CHECK_ROOM_MENU_STEP_WAIT;
         return;
-    case 1:
+    case CHECK_ROOM_MENU_STEP_WAIT:
         if (choice_menu != NULL && choice_menu->is_decided()) {
             selected_menu_value = choice_menu->get_selected_value();
             if (selected_menu_value == 0) {
-                set_state(7);
+                set_state(CHECK_ROOM_BEGIN_MESETA_WITHDRAWAL);
                 choice_menu->close();
                 choice_menu = NULL;
             }
             if (selected_menu_value == 1) {
-                set_state(9);
+                set_state(CHECK_ROOM_OPEN_GET_ITEM_WINDOW);
                 choice_menu->close();
                 choice_menu = NULL;
             }
-            menu_step = 0;
+            menu_step = CHECK_ROOM_MENU_STEP_BUILD;
         }
         if (choice_menu != NULL && choice_menu->is_cancelled()) {
-            display_shop_message(70, 1);
-            set_state(2);
+            display_shop_message(SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP, 1);
+            set_state(CHECK_ROOM_ROOT_CHOICE);
             choice_menu->close();
             choice_menu = NULL;
-            menu_step = 0;
+            menu_step = CHECK_ROOM_MENU_STEP_BUILD;
         }
         return;
     }
 }
 
 void TCheckRoomSequence::set_quest_list_mode_19() {
-    set_state(19);
+    set_state(CHECK_ROOM_OPEN_DELETE_ITEM_WINDOW);
 }
 
 void TCheckRoomSequence::open_deposit_item_window() {
     TShopKeepItemWindow *window;
     if (get_room_table_entry(get_split_screen_slot()) > 200) {
-        display_shop_message(60, 1);
-        TCheckRoomSequence::error_return_text_id = 70;
-        TCheckRoomSequence::error_return_state = 2;
-        set_state(16);
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_ITEM_STORAGE_FULL, 1);
+        TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+        TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+        set_state(CHECK_ROOM_ERROR_ACK);
         return;
     }
     display_shop_message(SHOP_TEXT_CHECK_ROOM_WHICH_ITEM, 1);
@@ -808,7 +808,7 @@ void TCheckRoomSequence::open_deposit_item_window() {
     window->ok_callback = finish_room_check;
     window->cancel_callback = init_check_params;
     reset_controller_input_state();
-    set_state(17);
+    set_state(CHECK_ROOM_ITEM_WINDOW_OPEN);
 }
 
 void TCheckRoomSequence::begin_meseta_deposit() {
@@ -829,20 +829,20 @@ void TCheckRoomSequence::begin_meseta_deposit() {
                 }
             }
             reset_controller_input_state();
-            display_shop_message(52, 1);
-            set_state(5);
+            display_shop_message(SHOP_TEXT_CHECK_ROOM_MESETA_DEPOSIT_AMOUNT, 1);
+            set_state(CHECK_ROOM_ACCEPT_MESETA_DEPOSIT);
             return;
         }
-        display_shop_message(71, 1);
-        TCheckRoomSequence::error_return_text_id = 70;
-        TCheckRoomSequence::error_return_state = 2;
-        set_state(16);
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_NO_MESETA, 1);
+        TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+        TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+        set_state(CHECK_ROOM_ERROR_ACK);
         return;
     }
-    display_shop_message(55, 1);
-    TCheckRoomSequence::error_return_text_id = 70;
-    TCheckRoomSequence::error_return_state = 2;
-    set_state(16);
+    display_shop_message(SHOP_TEXT_CHECK_ROOM_MESETA_BOX_FULL, 1);
+    TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+    TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+    set_state(CHECK_ROOM_ERROR_ACK);
 }
 
 void TCheckRoomSequence::accept_meseta_deposit() {
@@ -857,14 +857,14 @@ void TCheckRoomSequence::accept_meseta_deposit() {
         if (deposit_window != NULL) {
             deposit_window->set_meseta(get_room_data(slot));
         }
-        display_shop_message(70, 1);
-        set_state(2);
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP, 1);
+        set_state(CHECK_ROOM_ROOT_CHOICE);
         number_input->close();
         number_input = NULL;
     }
     if (number_input != NULL && number_input->is_cancelled()) {
-        display_shop_message(70, 1);
-        set_state(3);
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP, 1);
+        set_state(CHECK_ROOM_DEPOSIT_CHOICE);
         number_input->close();
         number_input = NULL;
     }
@@ -886,20 +886,20 @@ void TCheckRoomSequence::begin_meseta_withdrawal() {
                 }
             }
             reset_controller_input_state();
-            display_shop_message(63, 1);
-            set_state(12);
+            display_shop_message(SHOP_TEXT_CHECK_ROOM_MESETA_WITHDRAW_AMOUNT, 1);
+            set_state(CHECK_ROOM_ACCEPT_MESETA_WITHDRAWAL);
             return;
         }
-        display_shop_message(74, 1);
-        TCheckRoomSequence::error_return_text_id = 70;
-        TCheckRoomSequence::error_return_state = 2;
-        set_state(16);
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_WALLET_FULL, 1);
+        TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+        TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+        set_state(CHECK_ROOM_ERROR_ACK);
         return;
     }
-    display_shop_message(61, 1);
-    TCheckRoomSequence::error_return_text_id = 70;
-    TCheckRoomSequence::error_return_state = 2;
-    set_state(16);
+    display_shop_message(SHOP_TEXT_CHECK_ROOM_NO_MESETA_DEPOSITED, 1);
+    TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+    TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+    set_state(CHECK_ROOM_ERROR_ACK);
 }
 
 void TCheckRoomSequence::accept_meseta_withdrawal() {
@@ -914,14 +914,14 @@ void TCheckRoomSequence::accept_meseta_withdrawal() {
         if (deposit_window != NULL) {
             deposit_window->set_meseta(get_room_data(slot));
         }
-        display_shop_message(70, 1);
-        set_state(2);
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP, 1);
+        set_state(CHECK_ROOM_ROOT_CHOICE);
         number_input->close();
         number_input = NULL;
     }
     if (number_input != NULL && number_input->is_cancelled()) {
-        display_shop_message(70, 1);
-        set_state(10);
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP, 1);
+        set_state(CHECK_ROOM_WITHDRAW_CHOICE);
         number_input->close();
         number_input = NULL;
     }
@@ -932,7 +932,7 @@ void TCheckRoomSequence::open_get_item_window() {
     window->on_close = notify_quest_list_vm;
     window->on_empty = init_check;
     reset_controller_input_state();
-    set_state(17);
+    set_state(CHECK_ROOM_ITEM_WINDOW_OPEN);
 }
 
 void TCheckRoomSequence::open_delete_item_window() {
@@ -940,7 +940,7 @@ void TCheckRoomSequence::open_delete_item_window() {
     window->on_close = notify_quest_list_vm;
     window->on_empty = init_check;
     reset_controller_input_state();
-    set_state(17);
+    set_state(CHECK_ROOM_ITEM_WINDOW_OPEN);
 }
 
 void TCheckRoomSequence::handle_error_ack() {
@@ -954,16 +954,16 @@ void TCheckRoomSequence::noop_state_17() {}
 
 void TCheckRoomSequence::notify_quest_list_vm(TShopWindowBase *sequence) {
     if (sequence != NULL) {
-        sequence->display_shop_message(26, 1);
-        sequence->set_state(2);
+        sequence->display_shop_message(SHOP_TEXT_ANY_OTHER_HELP, 1);
+        sequence->set_state(CHECK_ROOM_ROOT_CHOICE);
     }
 }
 
 void TCheckRoomSequence::init_check(TShopWindowBase *sequence) {
     if (sequence != NULL) {
-        TCheckRoomSequence::error_return_text_id = 70;
-        TCheckRoomSequence::error_return_state = 2;
-        sequence->set_state(16);
+        TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+        TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
+        sequence->set_state(CHECK_ROOM_ERROR_ACK);
     }
 }
 
@@ -972,15 +972,15 @@ void TCheckRoomSequence::finish_room_check(TShopWindowBase *sequence) {
         sequence->display_shop_message(SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP, 1);
     }
     if (sequence != NULL) {
-        sequence->set_state(2);
+        sequence->set_state(CHECK_ROOM_ROOT_CHOICE);
     }
 }
 
 void TCheckRoomSequence::init_check_params(TShopWindowBase *sequence) {
-    TCheckRoomSequence::error_return_text_id = 70;
-    TCheckRoomSequence::error_return_state = 2;
+    TCheckRoomSequence::error_return_text_id = SHOP_TEXT_CHECK_ROOM_ANY_OTHER_HELP;
+    TCheckRoomSequence::error_return_state = CHECK_ROOM_ROOT_CHOICE;
     if (sequence != NULL) {
-        sequence->set_state(16);
+        sequence->set_state(CHECK_ROOM_ERROR_ACK);
     }
 }
 

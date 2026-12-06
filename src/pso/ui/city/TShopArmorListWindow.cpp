@@ -56,7 +56,7 @@ TShopArmorListWindow::TShopArmorListWindow(TObject *parent, TShopWindowBase *seq
     this->extra_window = NULL;
     this->cost_window = NULL;
     this->unused_40 = 0;
-    this->state = 0;
+    this->state = SHOP_BUY_LIST_BUILD_LIST;
     this->last_cursor = 0;
     this->on_close = 0;
     this->can_equip = 0;
@@ -90,37 +90,37 @@ TShopArmorListWindow::~TShopArmorListWindow() {
 void TShopArmorListWindow::update_state() {
     void (*callback)(TShopWindowBase *);
     switch (state) {
-    case 0:
+    case SHOP_BUY_LIST_BUILD_LIST:
         refresh_item_list();
-        set_state(1);
+        set_state(SHOP_BUY_LIST_SELECT);
         return;
-    case 1:
+    case SHOP_BUY_LIST_SELECT:
         handle_selection();
         return;
-    case 2:
+    case SHOP_BUY_LIST_BUY_MENU:
         handle_equip_offer();
         return;
-    case 3:
-    case 10:
+    case SHOP_BUY_LIST_CLOSE:
+    case SHOP_BUY_LIST_CLOSE_UNUSED:
         callback = on_close;
         if (callback != NULL) {
             callback(sequence);
         }
         queue_destruction();
         return;
-    case 5:
+    case SHOP_BUY_LIST_NOT_ENOUGH_MESETA:
         handle_select();
         return;
-    case 6:
+    case SHOP_BUY_LIST_INVENTORY_FULL:
         update();
         return;
-    case 7:
+    case SHOP_BUY_LIST_EQUIP_WARNING:
         advance_to_preparation_phase();
         return;
-    case 8:
+    case SHOP_BUY_LIST_OPEN_BUY_MENU:
         open_menu_window();
         return;
-    case 9:
+    case SHOP_BUY_LIST_EQUIP_NOW:
         handle_buy_confirm();
     default:
         return;
@@ -193,25 +193,25 @@ s32 TShopArmorListWindow::check_purchase_eligibility() {
     TItemData *r;
     can_equip = 0;
     if (item_list == NULL) {
-        return 0;
+        return SHOP_PURCHASE_NOT_ENOUGH_MESETA;
     }
     i = item_list->get_cursor_value();
     if (stock[i].data2.price > player->get_actor_meseta()) {
-        return 0;
+        return SHOP_PURCHASE_NOT_ENOUGH_MESETA;
     }
     r = &stock[i];
     if (player->can_inventory_accept_item(r) == 0) {
-        return 1;
+        return SHOP_PURCHASE_INVENTORY_FULL;
     }
     if (check_equip_requirements(player, r, &res) == 0) {
-        return (res & 1) ? 2 : 3;
+        return (res & 1) ? (s32)SHOP_PURCHASE_CANNOT_EQUIP : (s32)SHOP_PURCHASE_SKILL_TOO_LOW;
     }
     if (stock[i].data1.data_u8[0] == ITEM_TYPE_ARMOR && stock[i].data1.data_u8[1] == ARMOR_GROUP_UNIT) {
         can_equip = 0;
     } else {
         can_equip = 1;
     }
-    return 4;
+    return SHOP_PURCHASE_OK;
 }
 
 void TShopArmorListWindow::handle_selection() {
@@ -227,31 +227,31 @@ void TShopArmorListWindow::handle_selection() {
         last_cursor = i;
     }
     if (is_cancel_pressed()) {
-        state = 3;
+        state = SHOP_BUY_LIST_CLOSE;
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
     if (is_decide_pressed()) {
         play_sound_effect(0x52D01, 0, 0, 0);
         switch (check_purchase_eligibility()) {
-        case 0:
-            display_shop_message(15, 1);
-            set_state(5);
+        case SHOP_PURCHASE_NOT_ENOUGH_MESETA:
+            display_shop_message(SHOP_TEXT_NOT_ENOUGH_MESETA, 1);
+            set_state(SHOP_BUY_LIST_NOT_ENOUGH_MESETA);
             break;
-        case 1:
-            display_shop_message(25, 1);
-            set_state(6);
+        case SHOP_PURCHASE_INVENTORY_FULL:
+            display_shop_message(SHOP_TEXT_INVENTORY_FULL, 1);
+            set_state(SHOP_BUY_LIST_INVENTORY_FULL);
             break;
-        case 2:
-            display_shop_message(18, 1);
-            set_state(7);
+        case SHOP_PURCHASE_CANNOT_EQUIP:
+            display_shop_message(SHOP_TEXT_CANNOT_EQUIP, 1);
+            set_state(SHOP_BUY_LIST_EQUIP_WARNING);
             break;
-        case 3:
-            display_shop_message(17, 1);
-            set_state(7);
+        case SHOP_PURCHASE_SKILL_TOO_LOW:
+            display_shop_message(SHOP_TEXT_SKILL_TOO_LOW, 1);
+            set_state(SHOP_BUY_LIST_EQUIP_WARNING);
             break;
-        case 4:
-            set_state(8);
+        case SHOP_PURCHASE_OK:
+            set_state(SHOP_BUY_LIST_OPEN_BUY_MENU);
             break;
         }
     }
@@ -261,7 +261,7 @@ void TShopArmorListWindow::handle_select() {
     if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
         item_list->clear_decided();
-        set_state(1);
+        set_state(SHOP_BUY_LIST_SELECT);
     }
 }
 
@@ -269,12 +269,12 @@ void TShopArmorListWindow::update() {
     if (this->is_message_ready() && (is_decide_pressed() || is_cancel_pressed())) {
         display_shop_message(SHOP_TEXT_WHAT_TO_BUY, 1);
         item_list->clear_decided();
-        set_state(1);
+        set_state(SHOP_BUY_LIST_SELECT);
     }
 }
 
 void TShopArmorListWindow::advance_to_preparation_phase() {
-    set_state(8);
+    set_state(SHOP_BUY_LIST_OPEN_BUY_MENU);
 }
 
 void TShopArmorListWindow::open_menu_window() {
@@ -292,7 +292,7 @@ void TShopArmorListWindow::open_menu_window() {
         scale = get_scale();
         choice_menu->set_position_xy(get_scale(), scale);
     }
-    set_state(2);
+    set_state(SHOP_BUY_LIST_BUY_MENU);
 }
 
 void TShopArmorListWindow::handle_buy_confirm() {
@@ -321,7 +321,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
             }
             choice_menu->close();
             choice_menu = NULL;
-            set_state(0);
+            set_state(SHOP_BUY_LIST_BUILD_LIST);
         }
         if (r == 1) {
             if (item_list != NULL) {
@@ -337,7 +337,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
             }
             choice_menu->close();
             choice_menu = NULL;
-            set_state(0);
+            set_state(SHOP_BUY_LIST_BUILD_LIST);
         }
     }
     if (choice_menu != NULL && choice_menu->is_cancelled()) {
@@ -354,7 +354,7 @@ void TShopArmorListWindow::handle_buy_confirm() {
         }
         choice_menu->close();
         choice_menu = NULL;
-        set_state(0);
+        set_state(SHOP_BUY_LIST_BUILD_LIST);
     }
 }
 
@@ -371,7 +371,7 @@ void TShopArmorListWindow::handle_equip_offer() {
                 choice_menu = create_yes_no_window(get_window_layout_position(43), player->get_entity_id(), NULL, NULL);
                 sc = get_scale();
                 choice_menu->set_position_xy(get_scale(), sc);
-                set_state(9);
+                set_state(SHOP_BUY_LIST_EQUIP_NOW);
             } else {
                 i = item_list->get_cursor_value();
                 TItemData c = stock[i];
@@ -384,19 +384,19 @@ void TShopArmorListWindow::handle_equip_offer() {
                 item_list->save_cursor_selection();
                 choice_menu->close();
                 choice_menu = NULL;
-                set_state(0);
+                set_state(SHOP_BUY_LIST_BUILD_LIST);
             }
         }
         if (r == 1) {
             choice_menu->close();
             choice_menu = NULL;
-            set_state(0);
+            set_state(SHOP_BUY_LIST_BUILD_LIST);
         }
     }
     if (choice_menu != NULL && choice_menu->is_cancelled()) {
         choice_menu->close();
         choice_menu = NULL;
-        set_state(0);
+        set_state(SHOP_BUY_LIST_BUILD_LIST);
     }
 }
 

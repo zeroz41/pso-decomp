@@ -12,6 +12,18 @@ struct TShopJudgmentItemWindow;
 struct TItemData;
 class TShopWindowBase;
 
+// TShopItemTecSequence::state (the Tools Shop), named after update_state's handlers.
+enum tools_shop_state_id {
+    TOOLS_SHOP_RESTORE_PLAYER_STATE = 0,
+    TOOLS_SHOP_OPEN_GREETING = 1,
+    TOOLS_SHOP_BUY_SELL_CHOICE = 2,
+    TOOLS_SHOP_OPEN_BUY_WINDOW = 3,
+    TOOLS_SHOP_OPEN_SELL_WINDOW = 4,
+    TOOLS_SHOP_WINDOW_OPEN = 5, // no handler: the buy or sell window runs
+    TOOLS_SHOP_MESSAGE_ACK = 6, // then the pending message and state
+    TOOLS_SHOP_CLOSE = 7,
+};
+
 struct TShopItemTecSequence : public TShopSequence {
     static s32 slot_table[4];
     TShopItemTecSequence(TObject *parent, TObjPlayer *player);

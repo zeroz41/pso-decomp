@@ -49,7 +49,7 @@ TShopKeepItemWindow::TShopKeepItemWindow(TObject *parent, TShopWindowBase *seque
     this->entry_count = 0;
     this->deposit_count = 1;
     this->help_item_index = 0;
-    this->state = 0;
+    this->state = SHOP_KEEP_ITEM_BUILD_LIST;
     this->sequence = sequence;
     this->item_list_window = 0;
     this->confirm_window = 0;
@@ -82,25 +82,25 @@ TShopKeepItemWindow::~TShopKeepItemWindow() {
 
 void TShopKeepItemWindow::update_state() {
     switch (this->state) {
-    case 0:
+    case SHOP_KEEP_ITEM_BUILD_LIST:
         rebuild_item_list();
         return;
-    case 1:
+    case SHOP_KEEP_ITEM_SELECT:
         handle_deposit_list_select();
         return;
-    case 2:
+    case SHOP_KEEP_ITEM_CONFIRM:
         handle_deposit_confirm();
         return;
-    case 3:
+    case SHOP_KEEP_ITEM_RETURN_TO_LIST:
         close();
         return;
-    case 4:
+    case SHOP_KEEP_ITEM_NUMBER_INPUT:
         update_number_input();
         return;
-    case 5:
+    case SHOP_KEEP_ITEM_CLOSE_OK:
         close_with_ok_callback();
         return;
-    case 7:
+    case SHOP_KEEP_ITEM_CLOSE_CANCEL:
         close_with_cancel_callback();
     default:
         return;
@@ -123,10 +123,10 @@ void TShopKeepItemWindow::rebuild_item_list() {
         }
     }
     if (this->entry_count != 0) {
-        set_state(1);
+        set_state(SHOP_KEEP_ITEM_SELECT);
     } else {
-        display_shop_message(73, 1);
-        set_state(7);
+        display_shop_message(SHOP_TEXT_CHECK_ROOM_NO_ITEMS, 1);
+        set_state(SHOP_KEEP_ITEM_CLOSE_CANCEL);
         return;
     }
     if (this->item_list_window == NULL) {
@@ -175,7 +175,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
         }
     }
     if (is_cancel_pressed()) {
-        set_state(5);
+        set_state(SHOP_KEEP_ITEM_CLOSE_OK);
         play_sound_effect(0x52D01, 0, 0, 0);
         return;
     }
@@ -196,8 +196,8 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
             count = 0;
         }
         if (count == 0) {
-            display_shop_message(60, 1);
-            set_state(7);
+            display_shop_message(SHOP_TEXT_CHECK_ROOM_ITEM_STORAGE_FULL, 1);
+            set_state(SHOP_KEEP_ITEM_CLOSE_CANCEL);
             return;
         }
         break;
@@ -206,8 +206,8 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
     case ITEM_TYPE_MAG:
     default:
         if (!bank_has_free_row(bank)) {
-            display_shop_message(60, 1);
-            set_state(7);
+            display_shop_message(SHOP_TEXT_CHECK_ROOM_ITEM_STORAGE_FULL, 1);
+            set_state(SHOP_KEEP_ITEM_CLOSE_CANCEL);
             return;
         }
         count = 1;
@@ -219,7 +219,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
         if (this->number_window != NULL && get_active_view_count() > 2) {
             this->number_window->set_scale(0.75f, 0.75f);
         }
-        set_state(4);
+        set_state(SHOP_KEEP_ITEM_NUMBER_INPUT);
         return;
     }
     if (this->confirm_window == NULL) {
@@ -228,7 +228,7 @@ void TShopKeepItemWindow::handle_deposit_list_select() {
         this->confirm_window->set_ready_flag();
         f32 scale = get_scale();
         this->confirm_window->set_position_xy(get_scale(), scale);
-        set_state(2);
+        set_state(SHOP_KEEP_ITEM_CONFIRM);
     }
 }
 
@@ -248,14 +248,14 @@ void TShopKeepItemWindow::update_number_input() {
         this->deposit_count = this->number_window->get_value();
         this->number_window->close();
         this->number_window = NULL;
-        set_state(2);
+        set_state(SHOP_KEEP_ITEM_CONFIRM);
         return;
     }
     w = this->number_window;
     if ((w != NULL) && w->is_cancelled()) {
         this->number_window->close();
         this->number_window = NULL;
-        set_state(3);
+        set_state(SHOP_KEEP_ITEM_RETURN_TO_LIST);
     }
 }
 
@@ -276,20 +276,20 @@ void TShopKeepItemWindow::handle_deposit_confirm() {
                 play_sound_effect(0x52D01, 0, 0, 0);
                 this->confirm_window->close();
                 this->confirm_window = 0;
-                set_state(0);
+                set_state(SHOP_KEEP_ITEM_BUILD_LIST);
                 return;
             }
             display_shop_message(SHOP_TEXT_CHECK_ROOM_ITEM_STORAGE_FULL, 1);
             play_sound_effect(0x53F06, 0, 0, 0);
             this->confirm_window->close();
             this->confirm_window = 0;
-            set_state(7);
+            set_state(SHOP_KEEP_ITEM_CLOSE_CANCEL);
             return;
         }
         if (r == 1) {
             this->confirm_window->close();
             this->confirm_window = 0;
-            set_state(3);
+            set_state(SHOP_KEEP_ITEM_RETURN_TO_LIST);
             return;
         }
     }
@@ -297,7 +297,7 @@ void TShopKeepItemWindow::handle_deposit_confirm() {
     if (win != NULL && win->is_cancelled()) {
         this->confirm_window->close();
         this->confirm_window = 0;
-        set_state(3);
+        set_state(SHOP_KEEP_ITEM_RETURN_TO_LIST);
     }
 }
 
@@ -305,7 +305,7 @@ void TShopKeepItemWindow::close() {
     if (this->item_list_window != NULL) {
         this->item_list_window->clear_decided();
     }
-    set_state(1);
+    set_state(SHOP_KEEP_ITEM_SELECT);
 }
 
 void TShopKeepItemWindow::close_with_ok_callback() {

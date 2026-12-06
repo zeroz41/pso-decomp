@@ -70,7 +70,7 @@ void update_hunter_guild_phase(void) {
 }
 
 int is_in_hunter_guild(int client_id) {
-    s32 kind;
+    party_not_ready_reason_id kind;
     u16 player;
     if (get_main_phase() == MAIN_PHASE_OFFLINE_GAME) {
         if (is_split_screen_active() == 1) {
@@ -85,19 +85,19 @@ int is_in_hunter_guild(int client_id) {
                 return 1;
             }
             kind = THunterGuildWarning::get_party_not_ready_reason(player);
-            if (kind != 0) {
+            if (kind != PARTY_READY) {
                 TObjPlayer *view_player = get_player_by_client_id(player);
                 if (view_player != NULL) {
                     if (test_pressed_buttons_packed(
                             &controller_input_state.controllers[view_player->get_controller_port()], BUTTON_A) &&
                         !THunterGuildWarning::is_active()) {
                         switch (kind) {
-                        case 1:
-                        case 2:
-                            THunterGuildWarning::create_instance(0);
+                        case PARTY_NOT_READY_NO_PLAYER:
+                        case PARTY_NOT_READY_MEMBERS:
+                            THunterGuildWarning::create_instance(HUNTER_GUILD_WARNING_MEMBERS_NOT_READY);
                             break;
-                        case 3:
-                            THunterGuildWarning::create_instance(1);
+                        case PARTY_NOT_READY_CONTROLS_LOCKED:
+                            THunterGuildWarning::create_instance(HUNTER_GUILD_WARNING_SYSTEM_MENU_OPEN);
                             break;
                         }
                     }
@@ -163,22 +163,22 @@ int get_selected_quest_id() {
 #pragma push
 #pragma optimization_level 3
 
-s32 THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
+party_not_ready_reason_id THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
     TObjPlayer *self;
-    s32 result;
+    party_not_ready_reason_id result;
     s32 i;
     s32 j;
     s32 k;
     self = get_player_by_client_id(client_id);
     if (self == NULL) {
-        return 1;
+        return PARTY_NOT_READY_NO_PLAYER;
     }
-    result = 0;
+    result = PARTY_READY;
     for (i = 0; i < 4; i++) {
         if (client_id != i) {
             TObjPlayer *other = get_player_by_client_id(i);
             if (other != NULL && other->is_controls_locked()) {
-                result = 3;
+                result = PARTY_NOT_READY_CONTROLS_LOCKED;
             }
         }
     }
@@ -187,14 +187,14 @@ s32 THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
             TObjPlayer *other = get_player_by_client_id(j);
             if (other != NULL &&
                 xz_distance_squared((const Vec *)&self->position.x, (const Vec *)&other->position.x) > 22500.0f) {
-                result = 2;
+                result = PARTY_NOT_READY_MEMBERS;
             }
         }
     }
     for (k = 0; k < 4; k++) {
         TObjPlayer *other = get_player_by_client_id(k);
         if (other != NULL && !other->is_inactive()) {
-            result = 2;
+            result = PARTY_NOT_READY_MEMBERS;
             break;
         }
     }
@@ -203,7 +203,7 @@ s32 THunterGuildWarning::get_party_not_ready_reason(u16 client_id) {
 
 #pragma pop
 
-THunterGuildWarning::THunterGuildWarning(TObject *object, s32 initial_mode) : TObject(object) {
+THunterGuildWarning::THunterGuildWarning(TObject *object, hunter_guild_warning_mode_id initial_mode) : TObject(object) {
     m_name = hunter_guild_warning_name;
     mode = initial_mode;
     timer = 90;
@@ -219,13 +219,13 @@ THunterGuildWarning::~THunterGuildWarning() {
 
 void THunterGuildWarning::run_task() {
     switch (mode) {
-    case 0:
-    case 1:
+    case HUNTER_GUILD_WARNING_MEMBERS_NOT_READY:
+    case HUNTER_GUILD_WARNING_SYSTEM_MENU_OPEN:
         if (--timer < 0) {
             TObject::queue_destruction();
         }
         break;
-    case 2:
+    case HUNTER_GUILD_WARNING_LEADER_SELECTING:
         break;
     }
 }
@@ -249,7 +249,7 @@ void THunterGuildWarning::open_warning_windows(s32) {
         scale[1] = 0.9f;
     }
     switch (mode) {
-    case 0:
+    case HUNTER_GUILD_WARNING_MEMBERS_NOT_READY:
         id = TCameraCtrl::get_nth_view_player_id(0);
         if (get_player_by_client_id(id) != NULL) {
             windows[id] = TWindowMessage::create(get_window_layout_position(49), size, 1, id);
@@ -259,7 +259,7 @@ void THunterGuildWarning::open_warning_windows(s32) {
             windows[id]->set_position_xy(scale[0], scale[1]);
         }
         break;
-    case 1:
+    case HUNTER_GUILD_WARNING_SYSTEM_MENU_OPEN:
         id = TCameraCtrl::get_nth_view_player_id(0);
         if (get_player_by_client_id(id) != NULL) {
             windows[id] = TWindowMessage::create(get_window_layout_position(49), size, 1, id);
@@ -269,8 +269,8 @@ void THunterGuildWarning::open_warning_windows(s32) {
             windows[id]->set_position_xy(scale[0], scale[1]);
         }
         break;
-    case 2:
-        text = 100;
+    case HUNTER_GUILD_WARNING_LEADER_SELECTING:
+        text = TEXT_GAME_MESSAGES_LEADER_SELECTING_CHALLENGE_STAGE;
         if (get_game_play_mode() == GAME_PLAY_MODE_BATTLE) {
             text = TEXT_GAME_MESSAGES_LEADER_SELECTING_BATTLE_RULE;
         }
@@ -313,7 +313,7 @@ s32 THunterGuildWarning::is_active() {
     return (u8)((u8)(THunterGuildWarning::instance != 0));
 }
 
-void THunterGuildWarning::create_instance(s32 mode) {
+void THunterGuildWarning::create_instance(hunter_guild_warning_mode_id mode) {
     if ((is_split_screen_active() == 1) && (THunterGuildWarning::instance == NULL)) {
         new THunterGuildWarning(tl_05, mode);
     }

@@ -8,6 +8,31 @@ class TObjPlayer;
 class TQuestThread;
 struct TWindowMenu;
 
+// THunterGuildSeqOffline::state, named after what update_state runs for each one.
+enum hunter_guild_offline_state_id {
+    HUNTER_GUILD_OFFLINE_RESTORE_PLAYER_STATE = 0,
+    HUNTER_GUILD_OFFLINE_OPEN_GREETING = 1,
+    HUNTER_GUILD_OFFLINE_RESOLVE_ACTIVE_QUEST_RESULT = 2,
+    HUNTER_GUILD_OFFLINE_OPEN_CANCEL_CHOICE = 3, // "Do you want to cancel this job?"
+    HUNTER_GUILD_OFFLINE_OPEN_QUEST_LIST = 4,
+    HUNTER_GUILD_OFFLINE_CLOSE = 5,
+    HUNTER_GUILD_OFFLINE_CANCEL_CHOICE = 6,
+    HUNTER_GUILD_OFFLINE_QUEST_SUCCESS_ACK = 7,    // after the reward message and the success callback
+    HUNTER_GUILD_OFFLINE_QUEST_FAILURE_ACK = 8,    // after the failure message and callback
+    HUNTER_GUILD_OFFLINE_QUEST_LIST_ERROR_ACK = 9, // the download quest list's on_error; goes back to the list
+    HUNTER_GUILD_OFFLINE_QUEST_LIST_OPEN = 10,     // a no-op: the quest list's callbacks set the next state
+};
+
+// THunterGuildSeqOffline::exit_action: just close, or leave through a fade-out whose callback
+// sets quest_source (none, offline file, memory card download or offline file refresh).
+enum hunter_guild_offline_exit_action_id {
+    HUNTER_GUILD_OFFLINE_EXIT_CLOSE = 0,
+    HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_NONE = 1,
+    HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_OFFLINE_FILE = 2,
+    HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_MEMCARD_DOWNLOAD = 3,
+    HUNTER_GUILD_OFFLINE_EXIT_QUEST_SOURCE_OFFLINE_FILE_REFRESH = 4,
+};
+
 struct THunterGuildSeqOffline : public TShopSequence {
     static THunterGuildSeqOffline *active_instance;
     static s32 instance_table[4];
@@ -16,7 +41,7 @@ struct THunterGuildSeqOffline : public TShopSequence {
     virtual void close_window();
     virtual void restore_player_state();
     void update_state();
-    void handle_select();
+    void handle_quest_success_ack();
     void open_judgment_window();
     void resolve_active_quest_result();
     void open_greeting();
@@ -39,17 +64,25 @@ struct THunterGuildSeqOffline : public TShopSequence {
     static void request_close(TShopWindowBase *sequence);
     void handle_cancel_choice();
     void open_quest_list();
-    void handle_window_input();
+    void handle_quest_failure_ack();
     TWindowMenu *choice_menu;   // 0x2C: create_yes_no_window
     TObject *counter_camera;    // 0x30: set_service_counter_camera
     TQuestThread *quest_thread; // 0x34: TQuestThread::create_in_root
-    s32 exit_action;            // 0: close; 1-4: leave through a fade-out that sets enemy mode 0, 1, 3 or 5
+    hunter_guild_offline_exit_action_id exit_action;
 };
 
 LAYOUT_ASSERT(THunterGuildSeqOffline_size, sizeof(THunterGuildSeqOffline) == 0x3C);
 
-// Quest thread ids started per quest result ([1] success, [2] cancel, [3] exit); -1 when unset.
-extern "C" s32 quest_result_callbacks[4];
+// Slots of quest_result_callbacks: the quest thread ids started per quest result; -1 when unset.
+enum quest_result_callback_id {
+    QUEST_RESULT_CALLBACK_FAILURE = 0,
+    QUEST_RESULT_CALLBACK_SUCCESS = 1,
+    QUEST_RESULT_CALLBACK_CANCEL = 2,
+    QUEST_RESULT_CALLBACK_EXIT = 3,
+    QUEST_RESULT_CALLBACK_COUNT = 4,
+};
+
+extern "C" s32 quest_result_callbacks[QUEST_RESULT_CALLBACK_COUNT];
 
 s32 get_online_client_state(void);
 void clear_offline_instance_table(void);
