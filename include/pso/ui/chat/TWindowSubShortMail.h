@@ -14,6 +14,38 @@ struct TWindowMessageYesNo;
 
 class TKeyBoardControl;
 
+// TWindowSubShortMail::state. The menus' entry values are states: run_task stores the selected
+// value. An OPEN_ state builds its window and falls into the next one. 5 and 6 do nothing.
+enum short_mail_state_id {
+    SHORT_MAIL_INIT = 0,
+    SHORT_MAIL_OPEN_MAIN_MENU = 1,
+    SHORT_MAIL_MAIN_MENU = 2,
+    SHORT_MAIL_OPEN_CARD_LIST = 3, // the main menu's "Send Mail"
+    SHORT_MAIL_CARD_LIST = 4,
+    SHORT_MAIL_OPEN_MAIL_LIST = 7, // "Received Mail"
+    SHORT_MAIL_MAIL_LIST = 8,
+    SHORT_MAIL_OPEN_ACTION_MENU = 9,
+    SHORT_MAIL_ACTION_MENU = 10,
+    SHORT_MAIL_OPEN_KEYBOARD = 11, // the action menu's "Reply"; also after picking a card
+    SHORT_MAIL_KEYBOARD = 12,
+    SHORT_MAIL_OPEN_SEND_CONFIRM = 13,
+    SHORT_MAIL_SEND_CONFIRM = 14,
+    SHORT_MAIL_SEARCH = 15, // "Search"
+    SHORT_MAIL_SEARCH_DONE = 16,
+    SHORT_MAIL_OPEN_DELETE_CONFIRM = 17, // "Delete"
+    SHORT_MAIL_DELETE_CONFIRM = 18,
+    SHORT_MAIL_ANSWER_SERVICE = 19, // the main menu's "Answer Service"
+    SHORT_MAIL_OPEN_ANSWER_MENU = 20,
+    SHORT_MAIL_ANSWER_MENU = 21,
+    SHORT_MAIL_OPEN_ANSWER_ON_OFF = 22, // "Answer ON/OFF"
+    SHORT_MAIL_ANSWER_ON_OFF = 23,
+    SHORT_MAIL_OPEN_RESPONSE_KEYBOARD = 24, // "Change Response"
+    SHORT_MAIL_RESPONSE_KEYBOARD = 25,
+    SHORT_MAIL_OPEN_RESPONSE_CONFIRM = 26,
+    SHORT_MAIL_RESPONSE_CONFIRM = 27,
+    SHORT_MAIL_CLOSED = 28,
+};
+
 struct TWindowSubShortMail : public TObject {
     TWindowSubShortMail(TWindowMainMenu *parent, s32 client_id);
     virtual ~TWindowSubShortMail();
