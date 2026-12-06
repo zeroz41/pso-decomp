@@ -333,7 +333,7 @@ void TOTrapSeabed01::update_holding() {
         bodies->radius = 15.0f;
         set_collision_body_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
         clear_hit_actors();
-        this->check_object_collisions();
+        this->check_player_collisions();
         deliver_attack_hits(1.0f);
         receive_physical_attack(target, 1.0f);
     }

@@ -1237,7 +1237,7 @@ void TObjPlayer::run_task() {
         case CONTROL_STATE_LOCAL:
             refresh_collision_body_centers();
             check_enemy_body_collisions(this);
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             break;
         case CONTROL_STATE_SCRIPT:
         case CONTROL_STATE_REMOTE:
@@ -1246,22 +1246,22 @@ void TObjPlayer::run_task() {
         case CONTROL_STATE_LOCAL_NPC:
             refresh_collision_body_centers();
             check_enemy_body_collisions(this);
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             break;
         }
     } else {
         switch (control_state) {
         case CONTROL_STATE_LOCAL_NPC:
         case CONTROL_STATE_LOCAL:
-            check_object_collisions();
+            check_player_collisions();
             check_enemy_body_collisions(this);
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             break;
         case CONTROL_STATE_REMOTE:
             if (check_flag(4)) {
                 refresh_collision_body_centers();
             } else {
-                check_object_collisions();
+                check_player_collisions();
             }
             break;
         case CONTROL_STATE_SCRIPT:

@@ -308,7 +308,7 @@ void TOMine::detonate() {
     set_collision_body_flags(0, COLLISION_BODY_LOW);
     bodies->radius = this->trigger_radius;
     clear_hit_actors();
-    this->check_object_collisions();
+    this->check_player_collisions();
     check_enemy_body_collisions(this);
     for (i = 0; i < 16; i++) {
         obj = TObjPlayer::get_hit_actor(i);
@@ -390,7 +390,7 @@ void TOMine::follow_target() {
         stack.z *= 2.0f;
     }
     vec3_add_to(&this->position, &stack);
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     prev_y = prev_position.y;
     position.y = __fmadds(0.5f, (25.0f + this->target->position.y) - prev_y, prev_y);
     calc_attach_pos();

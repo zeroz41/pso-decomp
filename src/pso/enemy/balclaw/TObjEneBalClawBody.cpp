@@ -603,7 +603,7 @@ void TObjEneBalClawBody::update_attack() {
     }
     this->advance_animation();
     apply_actor_gravity(this, NULL, 0.0f);
-    this->check_object_collisions();
+    this->check_player_collisions();
     check_enemy_body_collisions(this);
 }
 

@@ -823,7 +823,7 @@ void TObjEneSaver::update_move_toward_target() {
         }
         advance_animation();
         turn_toward_target();
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
         submit_cursor_candidate(this, -1);
@@ -1051,7 +1051,7 @@ void TObjEneSaver::state_attack() {
     }
     advance_animation();
     step_angle_clamped(0);
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
@@ -1131,7 +1131,7 @@ void TObjEneSaver::state_nail() {
         actorFlags &= ~0x200000;
         break;
     }
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
@@ -1199,7 +1199,7 @@ void TObjEneSaver::state_jump_attack() {
             }
         }
         if (is_passing_frame(23.0f)) {
-            check_object_collisions();
+            check_player_collisions();
             check_enemy_body_collisions(this);
             phase = JUMP_ATTACK_PHASE_LAND;
             damage_targets_in_reach();
@@ -1314,7 +1314,7 @@ void TObjEneSaver::state_defence() {
         state_flags &= ~0x20;
         break;
     }
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     actorFlags &= ~0x200000;
@@ -1376,7 +1376,7 @@ void TObjEneSaver::update_knockback_state() {
         }
         break;
     }
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
@@ -1408,7 +1408,7 @@ void TObjEneSaver::update_entry_motion() {
         referenceHp = hp;
         break;
     }
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);

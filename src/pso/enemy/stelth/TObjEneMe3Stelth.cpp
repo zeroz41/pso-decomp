@@ -576,9 +576,9 @@ void TObjEneMe3Stelth::update_distance_state() {
 
 void TObjEneMe3Stelth::check_collisions() {
     update_body_colliders();
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
-    update_enemy_collision_flags();
+    update_object_contact_flags();
 }
 
 s32 TObjEneMe3Stelth::starts_stealthed() {

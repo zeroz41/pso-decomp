@@ -701,7 +701,7 @@ void TObjEneBm9Mericarol::state_attack(s32 reason) {
                 if (is_passing_frame(8.0f)) {
                     VecCopy(&attack_body->position, &position);
                     clear_hit_actors();
-                    attack_body->check_object_collisions();
+                    attack_body->check_player_collisions();
                     if (attack_body->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
                         for (i = 0; i < 16; i++) {
                             p = TObjPlayer::get_hit_actor(i);
@@ -822,7 +822,7 @@ void TObjEneBm9Mericarol::state_rush(s32 reason) {
             if (has_move_failures(1)) {
                 hit_wall = 1;
             }
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
                 hit_wall = 1;
             }
@@ -866,7 +866,7 @@ s32 TObjEneBm9Mericarol::check_attack_hits() {
     TObjChara *p;
     ret = 0;
     clear_hit_actors();
-    check_object_collisions();
+    check_player_collisions();
     if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         ret = 1;
         for (i = 0; i < 16; i++) {

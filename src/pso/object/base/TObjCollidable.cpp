@@ -181,11 +181,11 @@ void TObjCollidable::clear_collision_bodies() {
 }
 
 void TObjCollidable::update_collisions() {
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
 }
 
-void TObjCollidable::check_object_collisions() {
+void TObjCollidable::check_player_collisions() {
     TObjPlayer *player;
     s32 j;
     CollisionBody *contact;
@@ -235,7 +235,7 @@ void check_enemy_body_collisions(TObjCollidable *actor) {
     }
 }
 
-void TObjCollidable::update_enemy_collision_flags() {
+void TObjCollidable::update_object_contact_flags() {
     TObjPlayer *object;
     s32 j;
     CollisionBody *contact;

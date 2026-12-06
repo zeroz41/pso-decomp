@@ -579,7 +579,7 @@ s32 TObjEneBm5Wolf::select_target() {
     return this->select_and_apply_target(250.0f);
 }
 
-s32 TObjEneBm5Wolf::play_variant_sound() {
+s32 TObjEneBm5Wolf::update_target_acquisition_by_rank() {
     if (this->is_leader != 0) {
         return this->update_target_acquisition(350.0f);
     }
@@ -717,7 +717,7 @@ void TObjEneBm5Wolf::dispatch_action(u32 state, s32 event) {
         this->repositioning_state(event);
         break;
     case MODE_PACK_REACTION:
-        this->action(event);
+        this->pack_reaction_state(event);
         break;
     case MODE_HURT:
         this->hurt_state(event);
@@ -849,7 +849,7 @@ void TObjEneBm5Wolf::sleeping_state(s32 event) {
         }
         return;
     case ENEMY_STATE_UPDATE:
-        play_variant_sound();
+        update_target_acquisition_by_rank();
         this->advance_animation();
         (this->update_ground_contact());
         (this->update_body_colliders());
@@ -879,7 +879,7 @@ void TObjEneBm5Wolf::alerted_state(s32 event) {
         return;
     case ENEMY_STATE_UPDATE:
         this->substate = (this->substate) - 1;
-        play_variant_sound();
+        update_target_acquisition_by_rank();
         this->advance_animation();
         (this->update_ground_contact());
         (this->update_body_colliders());
@@ -910,7 +910,7 @@ void TObjEneBm5Wolf::standing_state(s32 event) {
             this->update_velocity();
             turn_pose_to_target();
         } else {
-            play_variant_sound();
+            update_target_acquisition_by_rank();
         }
         (this->update_ground_contact());
         (this->update_body_colliders());
@@ -960,7 +960,7 @@ void TObjEneBm5Wolf::howling_state(s32 event) {
                 this->turn_offset = 0;
             }
         } else {
-            play_variant_sound();
+            update_target_acquisition_by_rank();
         }
         this->update_ground_contact();
         this->update_body_colliders();
@@ -1007,7 +1007,7 @@ void TObjEneBm5Wolf::roaming_state(int event) {
         return;
     case ENEMY_STATE_UPDATE:
         advance_animation();
-        if (play_variant_sound() != 0) {
+        if (update_target_acquisition_by_rank() != 0) {
             target = this->current_target;
             dx = target->position.x - this->position.x;
             dz = target->position.z - this->position.z;
@@ -1622,7 +1622,7 @@ void TObjEneBm5Wolf::repositioning_state(s32 event) {
     }
 }
 
-void TObjEneBm5Wolf::action(s32 event) {
+void TObjEneBm5Wolf::pack_reaction_state(s32 event) {
     switch (event) {
     case ENEMY_STATE_ENTER:
         this->clear_intangible();

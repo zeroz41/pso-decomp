@@ -563,7 +563,7 @@ void TObjEneDelDepth::update_slide() {
     s32 rot;
     if ((actor_frame_tick % 5) == 0) {
         clear_hit_actors();
-        this->check_object_collisions();
+        this->check_player_collisions();
         for (i = 0; i < 16; i++) {
             pl = TObjPlayer::get_hit_actor(i);
             if (pl == 0) {

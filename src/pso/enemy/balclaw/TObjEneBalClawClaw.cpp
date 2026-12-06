@@ -573,7 +573,7 @@ void TObjEneBalClawClaw::update_follow_parent() {
         enemy_turn_half_toward_dest(this);
         advance_animation();
         apply_actor_gravity(this, NULL, 0.0f);
-        check_object_collisions();
+        check_player_collisions();
         break;
     }
     }

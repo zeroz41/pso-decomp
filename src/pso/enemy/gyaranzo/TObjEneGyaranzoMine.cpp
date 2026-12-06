@@ -157,7 +157,7 @@ void TObjEneGyaranzoMine::explode() {
     TObjChara *target;
     bodies->radius = 5.0f;
     clear_hit_actors();
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         for (i = 0; i < 16; i++) {

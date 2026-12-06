@@ -459,16 +459,16 @@ void TObjEneMe1GiGue::update_idle_state() {
             state = IDLE_STEP_REST;
             state_timer = 90;
         }
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
-        update_enemy_collision_flags();
+        update_object_contact_flags();
         apply_actor_gravity(this, 0, 0.0f);
         break;
     case IDLE_STEP_REST:
         advance_animation();
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
-        update_enemy_collision_flags();
+        update_object_contact_flags();
         state_timer -= 1;
         if (state_timer <= 0) {
             state = STATE_ENTER;
@@ -557,9 +557,9 @@ void TObjEneMe1GiGue::update_circling_state() {
                 update_if_active(MODE_IDLE);
             }
         }
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
-        update_enemy_collision_flags();
+        update_object_contact_flags();
         break;
     }
 }
@@ -837,9 +837,9 @@ void TObjEneMe1GiGue::update_rush_attack() {
                 calc_velocity_toward_destination(this, this->position, this->moveDestination, this->moveSpeed);
             }
         }
-        this->check_object_collisions();
+        this->check_player_collisions();
         check_enemy_body_collisions(this);
-        this->update_enemy_collision_flags();
+        this->update_object_contact_flags();
         break;
     case RUSH_ATTACK_STEP_TAKE_OFF: {
         s32 rising;
@@ -918,9 +918,9 @@ void TObjEneMe1GiGue::update_rush_attack() {
             }
         }
         play_persistent_sound(remap_sound_id(0x3A819), this, &this->position, 0, 0);
-        this->check_object_collisions();
+        this->check_player_collisions();
         check_enemy_body_collisions(this);
-        this->update_enemy_collision_flags();
+        this->update_object_contact_flags();
         apply_actor_gravity(this, 0, 0.0f);
         break;
     case STATE_LEAVE:

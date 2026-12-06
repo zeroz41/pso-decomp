@@ -676,9 +676,9 @@ void TObjEneGibbles::state_wander() {
     }
     enemy_wander_home(movementParameters->move_speed, 100.0f, 100.0f, movementParameters->turn_speed);
     refresh_collision_body_centers();
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     clear_actor_flags(0x200000);
     play_ground_contact_sound();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
@@ -904,9 +904,9 @@ void TObjEneGibbles::state_chase_target() {
     play_ground_contact_sound();
     advance_animation();
     turn_toward_target();
-    this->check_object_collisions();
+    this->check_player_collisions();
     check_enemy_body_collisions(this);
-    this->update_enemy_collision_flags();
+    this->update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
@@ -1059,7 +1059,7 @@ bool TObjEneGibbles::attack_from_joint_53(s32 trigger_hit_reaction, f32 power) {
     }
     render_and_get_joint_pos(&attack_colliders[0]->position, 53);
     clear_hit_actors();
-    this->attack_colliders[0]->check_object_collisions();
+    this->attack_colliders[0]->check_player_collisions();
     if (this->attack_colliders[0]->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
             candidate = TObjPlayer::get_hit_actor(i);
@@ -1102,7 +1102,7 @@ bool TObjEneGibbles::attack_from_joint_31(s32 trigger_hit_reaction, f32 power) {
     }
     render_and_get_joint_pos(&attack_colliders[0]->position, 31);
     clear_hit_actors();
-    this->attack_colliders[0]->check_object_collisions();
+    this->attack_colliders[0]->check_player_collisions();
     if (this->attack_colliders[0]->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
             candidate = TObjPlayer::get_hit_actor(i);
@@ -1260,9 +1260,9 @@ void TObjEneGibbles::state_attack() {
     play_distance_sound();
     advance_animation();
     clamp_angle(0);
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
@@ -1323,9 +1323,9 @@ void TObjEneGibbles::state_punch() {
         actorFlags &= ~0x200000;
         break;
     }
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
 }
@@ -1531,9 +1531,9 @@ void TObjEneGibbles::state_guard() {
         this->status_flags &= ~0x20;
         break;
     }
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     this->actorFlags &= ~0x200000;
 }
@@ -1599,9 +1599,9 @@ void TObjEneGibbles::state_hit_reaction() {
         }
         break;
     }
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     submit_cursor_candidate(this, -1);
     this->actorFlags &= ~0x200000;

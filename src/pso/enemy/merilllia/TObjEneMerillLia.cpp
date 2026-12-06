@@ -452,7 +452,7 @@ void TObjEneMerillLia::beast_update_approach() {
         break;
     }
     update_collisions();
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
     clear_actor_flags(0x200000);
 }
@@ -521,7 +521,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
                 retreat_timer = 0;
             }
             update_collisions();
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             if (bodies->flags &
                 (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 phase = GROUP_CHASE_PHASE_DONE;
@@ -580,7 +580,7 @@ void TObjEneMerillLia::beast_update_group_chase() {
         break;
     }
     update_collisions();
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
@@ -721,7 +721,7 @@ void TObjEneMerillLia::beast_update_hurt() {
         velocity.x = 0.0f;
     }
     update_collisions();
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     if (is_passing_frame(0.0f)) {
         play_hurt_sound();
     }
@@ -789,7 +789,7 @@ void TObjEneMerillLia::update_kafun_attack() {
         break;
     }
     update_collisions();
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 
@@ -823,7 +823,7 @@ void TObjEneMerillLia::update_burrow() {
         break;
     }
     update_collisions();
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     minimap_render_dot(&position, RADAR_ENEMY_COLOR, 1, 0);
 }
 

@@ -442,12 +442,12 @@ void TObjEneNanoDrago::update_idle_state() {
             (state) = IDLE_STEP_REST;
             state_timer = 90;
         }
-        check_object_collisions();
+        check_player_collisions();
         apply_actor_gravity(this, 0, 0.0f);
         break;
     case IDLE_STEP_REST:
         advance_animation();
-        check_object_collisions();
+        check_player_collisions();
         state_timer -= 1;
         if (state_timer <= 0) {
             (state) = STATE_ENTER;
@@ -519,7 +519,7 @@ void TObjEneNanoDrago::update_circling_state() {
             wanderDistance = 0.0f;
             state = CIRCLING_STEP_WANDER;
         }
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         break;
     case CIRCLING_STEP_WANDER:
@@ -538,7 +538,7 @@ void TObjEneNanoDrago::update_circling_state() {
                 this->update_if_active(MODE_IDLE);
             }
         }
-        check_object_collisions();
+        check_player_collisions();
         check_enemy_body_collisions(this);
         break;
     }
@@ -785,7 +785,7 @@ void TObjEneNanoDrago::update_flight_state() {
         if (is_action_passing_frame(8, 42.0f)) {
             play_sound_effect(0x4003AD23, &position, 0, 0);
         }
-        check_object_collisions();
+        check_player_collisions();
         apply_actor_gravity(this, 0, 0.0f);
         break;
     case STATE_LEAVE:

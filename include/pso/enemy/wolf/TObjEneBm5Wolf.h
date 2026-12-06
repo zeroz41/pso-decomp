@@ -37,8 +37,8 @@ struct TObjEneBm5WolfList {
 };
 
 struct TObjEneBm5Wolf : public TObjEneDD_ST {
-    // The mode numbers, named after their handlers in dispatch_action (PACK_REACTION runs action, entered when
-    // reaction_delay runs out: the pack reaction schedule_pack_reaction sets up).
+    // The mode numbers, named after their handlers in dispatch_action (PACK_REACTION is entered when reaction_delay
+    // runs out: the pack reaction schedule_pack_reaction sets up).
     enum mode_id {
         MODE_ANCHOR = 0,
         MODE_APPEARING = 1,
@@ -146,7 +146,7 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     void despawn_state(s32 msg);
     void update_dying_state(s32 event);
     void hurt_state(s32 event);
-    void action(s32 event);
+    void pack_reaction_state(s32 event);
     void repositioning_state(s32 event);
     void update_lunge(s32 event);
     void circling_state(s32 event);
@@ -187,7 +187,7 @@ struct TObjEneBm5Wolf : public TObjEneDD_ST {
     void set_state_by_timer();
     s32 select_death_direction(s32 *heading);
     s32 select_target();
-    s32 play_variant_sound();
+    s32 update_target_acquisition_by_rank();
     void play_footsteps();
     f32 calc_death_slide_speed(f32 speed);
     int get_flag_bit0();

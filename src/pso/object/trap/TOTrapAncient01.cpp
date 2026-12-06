@@ -271,7 +271,7 @@ void TOTrapAncient01::update_holding() {
         bodies->radius = 15.0f;
         set_collision_body_flags(0, COLLISION_BODY_NO_RESPONSE_PLAYER);
         clear_hit_actors();
-        check_object_collisions();
+        check_player_collisions();
         for (i = 0; i < 16; i++) {
             p = TObjPlayer::get_hit_actor(i);
             if (p == NULL) {

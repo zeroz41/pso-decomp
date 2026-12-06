@@ -584,9 +584,9 @@ void TObjEneMe3SinowZoa::update_distance_state() {
 
 void TObjEneMe3SinowZoa::check_collisions() {
     update_body_colliders();
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
-    update_enemy_collision_flags();
+    update_object_contact_flags();
 }
 
 s32 TObjEneMe3SinowZoa::starts_stealthed() {
@@ -2102,7 +2102,7 @@ s32 TObjEneMe3SinowZoa::check_move_collision(const Vec *pos) {
     VecCopy(&this->position, pos);
     clear_hit_actors();
     this->check_collisions();
-    this->update_enemy_collision_flags();
+    this->update_object_contact_flags();
     if (body->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         if (get_valid_target_player(this->current_target->get_entity_id()) == 0) {
             VecCopy(&this->position, &saved_position);

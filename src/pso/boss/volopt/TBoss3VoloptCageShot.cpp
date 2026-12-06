@@ -119,7 +119,7 @@ s32 TBoss3VoloptCageShot::try_capture_target() {
     TObjChara *target;
     TObject *owner;
     clear_hit_actors();
-    this->check_object_collisions();
+    this->check_player_collisions();
     if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_hit_actor(i);

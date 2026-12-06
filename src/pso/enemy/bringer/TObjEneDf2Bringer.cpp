@@ -408,7 +408,7 @@ s32 TObjEneDf2Bringer::check_rush_hits() {
     s32 i;
     hit = 0;
     clear_hit_actors();
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         hit = 1;
@@ -863,7 +863,7 @@ void TObjEneDf2Bringer::update_rush_state(s32 reason) {
             if (has_move_failures(1)) {
                 hit = 1;
             }
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
                 hit = 1;
             }

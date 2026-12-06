@@ -580,7 +580,7 @@ s32 TObjEneBm5GibonU::update_target() {
     return this->select_and_apply_target(250.0f);
 }
 
-s32 TObjEneBm5GibonU::play_sound_variant() {
+s32 TObjEneBm5GibonU::update_target_acquisition_by_rank() {
     if ((s32)is_leader != 0) {
         return this->update_target_acquisition(350.0f);
     }
@@ -661,7 +661,7 @@ void TObjEneBm5GibonU::damage_linked_entity() {
 void TObjEneBm5GibonU::dispatch_action(u32 state, s32 reason) {
     switch (state) {
     case STATE_INIT:
-        this->handle_state(reason);
+        this->init_state(reason);
         break;
     case STATE_APPEARING:
         appearing_state(reason);
@@ -694,7 +694,7 @@ void TObjEneBm5GibonU::dispatch_action(u32 state, s32 reason) {
         flanking_state(reason);
         break;
     case STATE_CIRCLING:
-        this->run_idle_state(reason);
+        this->circling_state(reason);
         break;
     case STATE_LUNGE:
         update_lunge(reason);
@@ -706,7 +706,7 @@ void TObjEneBm5GibonU::dispatch_action(u32 state, s32 reason) {
         repositioning_state(reason);
         break;
     case STATE_PACK_REACTION:
-        action(reason);
+        pack_reaction_state(reason);
         break;
     case STATE_HURT:
         hurt_state(reason);
@@ -715,7 +715,7 @@ void TObjEneBm5GibonU::dispatch_action(u32 state, s32 reason) {
         update_dying_state(reason);
         break;
     case STATE_DESTROY:
-        this->handle_message(reason);
+        this->destroy_state(reason);
         break;
     case STATE_BACKJUMP:
         backjump_state(reason);
@@ -726,7 +726,7 @@ void TObjEneBm5GibonU::dispatch_action(u32 state, s32 reason) {
     }
 }
 
-void TObjEneBm5GibonU::handle_state(s32 msg) {
+void TObjEneBm5GibonU::init_state(s32 msg) {
     TObjEneBm5GibonU *other;
     switch (msg) {
     case ENEMY_STATE_ENTER:
@@ -867,7 +867,7 @@ void TObjEneBm5GibonU::sleeping_state(s32 msg) {
         }
         return;
     case ENEMY_STATE_UPDATE:
-        this->play_sound_variant();
+        this->update_target_acquisition_by_rank();
         this->advance_animation();
         (this->update_ground_contact());
         (this->update_body_colliders());
@@ -897,7 +897,7 @@ void TObjEneBm5GibonU::alerted_state(s32 msg) {
         return;
     case ENEMY_STATE_UPDATE:
         this->substate -= 1;
-        this->play_sound_variant();
+        this->update_target_acquisition_by_rank();
         this->advance_animation();
         (this->update_ground_contact());
         (this->update_body_colliders());
@@ -931,7 +931,7 @@ void TObjEneBm5GibonU::standing_state(s32 msg) {
             this->update_velocity();
             this->face_target();
         } else {
-            this->play_sound_variant();
+            this->update_target_acquisition_by_rank();
         }
         (this->update_ground_contact());
         (this->update_body_colliders());
@@ -977,7 +977,7 @@ void TObjEneBm5GibonU::howling_state(s32 msg) {
                 this->turn_offset = 0;
             }
         } else {
-            this->play_sound_variant();
+            this->update_target_acquisition_by_rank();
         }
         this->update_ground_contact();
         this->update_body_colliders();
@@ -1024,7 +1024,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
         break;
     case ENEMY_STATE_UPDATE:
         this->advance_animation();
-        if (this->play_sound_variant() != 0) {
+        if (this->update_target_acquisition_by_rank() != 0) {
             f32 dist;
             target = this->current_target;
             dx = target->position.x - this->position.x;
@@ -1083,7 +1083,7 @@ void TObjEneBm5GibonU::roaming_state(s32 msg) {
             break;
         }
         this->check_collisions();
-        this->update_enemy_collision_flags();
+        this->update_object_contact_flags();
         break;
     }
 }
@@ -1146,7 +1146,7 @@ void TObjEneBm5GibonU::chasing_state(s32 msg) {
             }
             this->face_target();
             this->check_collisions();
-            this->update_enemy_collision_flags();
+            this->update_object_contact_flags();
         }
         break;
     }
@@ -1229,12 +1229,12 @@ void TObjEneBm5GibonU::flanking_state(s32 msg) {
         }
         this->face_target();
         this->check_collisions();
-        this->update_enemy_collision_flags();
+        this->update_object_contact_flags();
         break;
     }
 }
 
-void TObjEneBm5GibonU::run_idle_state(s32 msg) {
+void TObjEneBm5GibonU::circling_state(s32 msg) {
     s32 ang;
     Vec *a = &((TObjEneBm5GibonU *)this)->work_point;
     Vec *b = &work_vector;
@@ -1404,7 +1404,7 @@ void TObjEneBm5GibonU::run_idle_state(s32 msg) {
             play_speed = 1.05f * current_speed;
             face_target();
             check_collisions();
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             if (bodies->flags &
                 (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 circle_shift_timer = 20;
@@ -1496,7 +1496,7 @@ void TObjEneBm5GibonU::update_lunge(s32 msg) {
             break;
         }
         this->check_collisions();
-        this->update_enemy_collision_flags();
+        this->update_object_contact_flags();
         break;
     }
 }
@@ -1559,7 +1559,7 @@ void TObjEneBm5GibonU::returning_state(s32 msg) {
             enemy_turn_and_move_on_ground(0x500, this->current_speed);
             this->face_target();
             this->check_collisions();
-            this->update_enemy_collision_flags();
+            this->update_object_contact_flags();
         }
         break;
     }
@@ -1639,14 +1639,14 @@ void TObjEneBm5GibonU::repositioning_state(s32 msg) {
             this->rotation.y = approach_angle_limited(this->rotation.y, this->target_heading, 0xF00);
             this->turn_toward_angle(this->target_heading);
             this->check_collisions();
-            this->update_enemy_collision_flags();
+            this->update_object_contact_flags();
             break;
         }
         break;
     }
 }
 
-void TObjEneBm5GibonU::action(s32 msg) {
+void TObjEneBm5GibonU::pack_reaction_state(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_ENTER:
         this->clear_intangible();
@@ -1674,7 +1674,7 @@ void TObjEneBm5GibonU::action(s32 msg) {
             this->damage_linked_entity();
         }
         this->check_collisions();
-        this->update_enemy_collision_flags();
+        this->update_object_contact_flags();
         break;
     }
 }
@@ -1729,7 +1729,7 @@ void TObjEneBm5GibonU::hurt_state(s32 msg) {
             }
         }
         this->check_collisions();
-        this->update_enemy_collision_flags();
+        this->update_object_contact_flags();
         break;
     case ENEMY_STATE_LEAVE:
         this->clear_attack_receipts();
@@ -1901,7 +1901,7 @@ void TObjEneBm5GibonU::backjump_state(s32 msg) {
             if (this->is_passing_frame(33.0f)) {
                 this->clear_invulnerable();
                 clear_hit_actors();
-                this->check_object_collisions();
+                this->check_player_collisions();
                 if (this->attack_collider->bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
                     s32 i;
                     for (i = 0; i < 16; i++) {
@@ -1927,10 +1927,10 @@ void TObjEneBm5GibonU::backjump_state(s32 msg) {
             break;
         }
         this->check_collisions();
-        this->update_enemy_collision_flags();
+        this->update_object_contact_flags();
         break;
     case ENEMY_STATE_LEAVE:
-        this->play_sound_variant();
+        this->update_target_acquisition_by_rank();
         this->clear_invulnerable();
         break;
     }
@@ -2069,7 +2069,7 @@ void TObjEneBm5GibonU::state_cast_technique(s32 msg) {
     update_collisions();
 }
 
-void TObjEneBm5GibonU::handle_message(s32 msg) {
+void TObjEneBm5GibonU::destroy_state(s32 msg) {
     switch (msg) {
     case ENEMY_STATE_UPDATE:
         return;
@@ -2325,7 +2325,7 @@ s32 TObjEneBm5GibonU::check_hit_sphere(int angle, f32 scale) {
                   COLLISION_BODY_NO_RESPONSE_OBJECT | COLLISION_BODY_NO_RESPONSE_ATTACK | COLLISION_BODY_ENEMY;
     rotation.y = angle;
     check_collisions();
-    update_enemy_collision_flags();
+    update_object_contact_flags();
     hit = (body->flags &
            (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) != 0;
     if (is_leader == 1) {

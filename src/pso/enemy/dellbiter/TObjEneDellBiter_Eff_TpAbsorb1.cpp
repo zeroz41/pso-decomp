@@ -120,7 +120,7 @@ void TObjEneDellBiter_Eff_TpAbsorb1::run_task() {
         VecCopy(&position, &destination);
         bodies->half_width = 2.5f;
         bodies->radius = 2.5f;
-        update_enemy_collision_flags();
+        update_object_contact_flags();
         if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
             queue_destruction();
             return;

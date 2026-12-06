@@ -3571,9 +3571,9 @@ force_active:
   - accumulate_key_bits__FlPUl
   - accumulate_mag_axis_oscillation__FPfPlP28MagAxisOscillationParameters
   - action__13TObjEneBm3FlyFl
-  - action__14TObjEneBm5WolfFl
+  - pack_reaction_state__14TObjEneBm5WolfFl
   - action__15TObjEneMe1GiGueFv
-  - action__16TObjEneBm5GibonUFl
+  - pack_reaction_state__16TObjEneBm5GibonUFl
   - state_vanish__16TObjEneMe3StelthFl
   - update_stagger_state__17TObjEneDf2BringerFl
   - state_hover__17TObjEneMe1CanadinFl
@@ -6513,7 +6513,7 @@ force_active:
   - handle_message__13TBoss5GryphonFl
   - handle_message__13TObjEneBm3FlyFl
   - handle_message__13TObjEneMe1GeeFl
-  - handle_message__16TObjEneBm5GibonUFl
+  - destroy_state__16TObjEneBm5GibonUFl
   - handle_message__19TObjEneEpsilonGuardFl
   - handle_message_transition__16TObjEneRe7BeruraFl
   - handle_mode_selection__20TAdSystemFileCheckGCFv
@@ -6547,7 +6547,7 @@ force_active:
   - handle_socket_event__10TUdpSocketFsP20NetworkReceivePrefix
   - handle_state__12TAdDialingGCFv
   - handle_state__12TBoss1DragonFUl
-  - handle_state__16TObjEneBm5GibonUFl
+  - init_state__16TObjEneBm5GibonUFl
   - handle_state__17TObjEneDf2BringerFl
   - state_spawn__17TObjEneMe1CanadinFl
   - handle_state__18TObjEneRe4SorcererFl
@@ -8576,7 +8576,7 @@ force_active:
   - play_sound_events__10TObjCameraFv
   - play_sound_if_no_target__11TBoss6Type2Fv
   - play_sound_in_band__13TObjEneMorfosFv
-  - play_sound_variant__16TObjEneBm5GibonUFv
+  - update_target_acquisition_by_rank__16TObjEneBm5GibonUFv
   - play_voice__12TObjNpcAHM01Fv
   - play_voice__12TObjNpcARM00Fv
   - play_voice__12TObjNpcARW00Fv
@@ -13846,7 +13846,7 @@ force_active:
   - run_floor_cleanup_callbacks__Fi
   - run_floor_initialize_callbacks__Fl
   - run_freeze_state__16TBoss3VoloptCoreFv
-  - run_idle_state__16TObjEneBm5GibonUFl
+  - circling_state__16TObjEneBm5GibonUFl
   - run_online_quest_frame__Fv
   - run_lobby_load_tables__6TLobbyFv
   - run_online_non_quest_frame__Fv

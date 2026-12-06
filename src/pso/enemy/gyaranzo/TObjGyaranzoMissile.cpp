@@ -101,7 +101,7 @@ void TObjGyaranzoMissile::run_task() {
             if (position.y - ground.y < 22.0f) {
                 bodies->flags |= COLLISION_BODY_LOW;
                 bodies->flags &= ~COLLISION_BODY_HIGH;
-                check_object_collisions();
+                check_player_collisions();
                 check_enemy_body_collisions(this);
                 if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
                     explode();
@@ -137,7 +137,7 @@ void TObjGyaranzoMissile::explode() {
     TObjChara *target;
     bodies->radius = 6.0f;
     clear_hit_actors();
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         for (i = 0; i < 16; i++) {

@@ -231,7 +231,7 @@ void TObjVoloptCage::update_collision_state() {
         state = STATE_RUN;
     case STATE_RUN:
         countdown--;
-        this->check_object_collisions();
+        this->check_player_collisions();
         if ((timer -= 1) <= 0) {
             actorFlags &= ~ACTOR_FLAG_HIT;
             referenceHp = hp;

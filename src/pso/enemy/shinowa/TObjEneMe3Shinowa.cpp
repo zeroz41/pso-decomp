@@ -582,7 +582,7 @@ void TObjEneMe3Shinowa::update_by_distance() {
 
 void TObjEneMe3Shinowa::check_collisions() {
     update_body_colliders();
-    check_object_collisions();
+    check_player_collisions();
     check_enemy_body_collisions(this);
 }
 

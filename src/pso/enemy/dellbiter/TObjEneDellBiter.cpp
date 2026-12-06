@@ -441,7 +441,7 @@ s32 TObjEneDellBiter::check_rush_collisions() {
     hit = 0;
     VecCopy(&rush_body->position, &position);
     clear_hit_actors();
-    rush_body->check_object_collisions();
+    rush_body->check_player_collisions();
     if (rush_body->bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         hit = 1;
         for (i = 0; i < 16; i++) {
@@ -1045,7 +1045,7 @@ void TObjEneDellBiter::update_rush_state(s32 reason) {
             if (this->has_move_failures(1)) {
                 hit = 1;
             }
-            update_enemy_collision_flags();
+            update_object_contact_flags();
             if (bodies->flags & COLLISION_BODY_TOUCHES_OBJECT) {
                 hit = 1;
             }

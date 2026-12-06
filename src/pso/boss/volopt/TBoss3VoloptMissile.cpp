@@ -104,7 +104,7 @@ void TBoss3VoloptMissile::run_task() {
     } else {
         bodies->flags |= COLLISION_BODY_HIGH;
     }
-    this->check_object_collisions();
+    this->check_player_collisions();
     check_enemy_body_collisions(this);
     if (bodies->flags & (COLLISION_BODY_TOUCHES_PLAYER | COLLISION_BODY_TOUCHES_ENEMY)) {
         explode_and_destroy();
@@ -141,7 +141,7 @@ void TBoss3VoloptMissile::explode_and_destroy() {
     play_sound_effect(0x4001C112, &position, 0, 0);
     bodies->radius = 15.0f;
     clear_hit_actors();
-    this->check_object_collisions();
+    this->check_player_collisions();
     if (bodies->flags & COLLISION_BODY_TOUCHES_PLAYER) {
         for (i = 0; i < 16; i++) {
             target = TObjPlayer::get_hit_actor(i);
