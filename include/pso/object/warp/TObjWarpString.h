@@ -6,6 +6,14 @@
 // The warp id text ("%xF") a forced map warp shows: fades in, holds, fades out.
 class TObjWarpString : public TObject {
 public:
+    // state values, named after the function run_task calls in each.
+    enum state_id {
+        STATE_DELAY_BEFORE_FADE_IN = 0,
+        STATE_FADE_IN = 1,
+        STATE_DELAY_BEFORE_FADE_OUT = 2,
+        STATE_FADE_AND_DESTROY = 3,
+    };
+
     static const char *class_name;
     TObjWarpString(TObject *parent, char *text, u16 client_id);
     virtual ~TObjWarpString();
@@ -23,7 +31,7 @@ public:
     s32 timer;
     f32 alpha;
     u16 client_id;
-    s32 state;
+    s32 state; // a state_id
 };
 
 LAYOUT_ASSERT(TObjWarpStringSize, sizeof(TObjWarpString) == 0x50);

@@ -628,8 +628,8 @@ TObjAreaWarpForest::TObjAreaWarpForest(TObject *parent, ObjectSetData *set_data)
     m_name = class_name;
     beam_frame = 0.0f;
     beam_rotation = 0;
-    set_params[2] %= 2;
-    if ((get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && (set_params[2] == 0)) {
+    set_params[2] %= FOREST_WARP_BEAM_COLOR_COUNT;
+    if ((get_game_play_mode() == GAME_PLAY_MODE_CHALLENGE) && (set_params[2] == FOREST_WARP_BEAM_BLUE)) {
         queue_destruction();
         return;
     }
@@ -705,8 +705,8 @@ void TObjAreaWarpForest::debug_print_area_num() {
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    set_params[2] = set_params[2] % 2;
-    if (set_params[2] == 0) {
+    set_params[2] = set_params[2] % FOREST_WARP_BEAM_COLOR_COUNT;
+    if (set_params[2] == FOREST_WARP_BEAM_BLUE) {
         set_debug_text_color(0xFFFFFF);
         debug_printf_at(0x130022, "<- COLOR : BLUE");
     } else {
@@ -722,7 +722,7 @@ TObjAreaWarpQuest::TObjAreaWarpQuest(TObject *parent, ObjectSetData *set_data) :
     m_name = class_name;
     beam_frame = 0.0f;
     beam_rotation = 0;
-    set_params[2] %= 2;
+    set_params[2] %= FOREST_WARP_BEAM_COLOR_COUNT;
     this->player_set_id = (s32)this->scale.x;
     warp_model = get_forest_warp_model(0);
     beam_model = get_forest_warp_model(1);
@@ -795,10 +795,10 @@ void TObjAreaWarpQuest::debug_print_area_num() {
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    set_params[2] = set_params[2] % 2;
+    set_params[2] = set_params[2] % FOREST_WARP_BEAM_COLOR_COUNT;
     set_debug_text_color(0xFF00FF);
     debug_printf_at(0x13001C, "<- PLAYER SET ID : %d", player_set_id);
-    if (set_params[2] == 0) {
+    if (set_params[2] == FOREST_WARP_BEAM_BLUE) {
         set_debug_text_color(0xFFFFFF);
         debug_printf_at(0x130022, "<- COLOR : BLUE");
     } else {
@@ -819,7 +819,7 @@ void TObjAreaWarpQuest::confirm_area_transfer(TObjPlayer *player) {
     if (player_set_id > 1) {
         for (i = 0; i < 4; i++) {
             p = get_player_by_client_id(i);
-            if (p != 0 && p->obj_isState3_324() && p->get_npc_controller() != 0xFFFF) {
+            if (p != 0 && p->obj_isState3_324() && p->get_npc_controller() != NO_ENTITY_ID) {
                 p->set_entrance_id(player_set_id);
             }
         }
@@ -834,7 +834,7 @@ TObjAreaWarpEnding::TObjAreaWarpEnding(TObject *parent, ObjectSetData *set_data)
     m_name = class_name;
     beam_frame = 0.0f;
     beam_rotation = 0;
-    set_params[2] %= 2;
+    set_params[2] %= FOREST_WARP_BEAM_COLOR_COUNT;
     warp_model = get_forest_warp_model(0);
     beam_model = get_forest_warp_model(1);
     beam_motion = get_forest_warp_motion(0);
@@ -900,8 +900,8 @@ void TObjAreaWarpEnding::debug_print_area_num() {
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    set_params[2] = set_params[2] % 2;
-    if (set_params[2] == 0) {
+    set_params[2] = set_params[2] % FOREST_WARP_BEAM_COLOR_COUNT;
+    if (set_params[2] == FOREST_WARP_BEAM_BLUE) {
         set_debug_text_color(0xFFFFFF);
         debug_printf_at(0x130022, "<- COLOR : BLUE");
     } else {
@@ -1018,23 +1018,23 @@ TObjWarpString::TObjWarpString(TObject *parent, char *src, u16 client_id) : TObj
     pad_3C = -1;
     alpha = 0.0f;
     timer = 24;
-    state = 0;
+    state = STATE_DELAY_BEFORE_FADE_IN;
 }
 
 TObjWarpString::~TObjWarpString() {}
 
 void TObjWarpString::run_task() {
     switch (state) {
-    case 0:
+    case STATE_DELAY_BEFORE_FADE_IN:
         delay_before_fade_in();
         return;
-    case 1:
+    case STATE_FADE_IN:
         update_fade_in();
         return;
-    case 2:
+    case STATE_DELAY_BEFORE_FADE_OUT:
         delay_before_fade_out();
         return;
-    case 3:
+    case STATE_FADE_AND_DESTROY:
         fade_and_destroy();
         return;
     }
@@ -1042,7 +1042,7 @@ void TObjWarpString::run_task() {
 
 void TObjWarpString::delay_before_fade_in() {
     if (--timer < 0) {
-        state = 1;
+        state = STATE_FADE_IN;
     }
 }
 
@@ -1053,7 +1053,7 @@ void TObjWarpString::update_fade_in() {
     alpha += 10.0f;
     if (alpha > 255.0f) {
         alpha = 255.0f;
-        state = 2;
+        state = STATE_DELAY_BEFORE_FADE_OUT;
         timer = 90;
     }
 }
@@ -1062,7 +1062,7 @@ void TObjWarpString::update_fade_in() {
 
 void TObjWarpString::delay_before_fade_out() {
     if (--timer < 0) {
-        state = 3;
+        state = STATE_FADE_AND_DESTROY;
     }
 }
 
@@ -1138,7 +1138,7 @@ TObjAreaWarpEndingJung::TObjAreaWarpEndingJung(TObject *parent, ObjectSetData *s
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    set_params[2] %= 2;
+    set_params[2] %= WARP_JUNG_BEAM_COLOR_COUNT;
 }
 
 TObjAreaWarpEndingJung::~TObjAreaWarpEndingJung() {}
@@ -1157,11 +1157,11 @@ void TObjAreaWarpEndingJung::render() {
             PPCSync();
         }
         switch (this->set_params[2]) {
-        case 0:
-            TObjWarpJung::set_beam_texture(0);
+        case WARP_JUNG_BEAM_RED:
+            TObjWarpJung::set_beam_texture(WARP_JUNG_BEAM_RED);
             break;
-        case 1:
-            TObjWarpJung::set_beam_texture(1);
+        case WARP_JUNG_BEAM_BLUE:
+            TObjWarpJung::set_beam_texture(WARP_JUNG_BEAM_BLUE);
             break;
         }
         TObjWarpJung::set_global_render_param();
@@ -1181,8 +1181,8 @@ void TObjAreaWarpEndingJung::debug_print_area_num() {
     if (set_params[2] < 0) {
         set_params[2] = 0;
     }
-    set_params[2] = set_params[2] % 2;
-    if (set_params[2] == 0) {
+    set_params[2] = set_params[2] % WARP_JUNG_BEAM_COLOR_COUNT;
+    if (set_params[2] == WARP_JUNG_BEAM_RED) {
         set_debug_text_color(0xFFFFFF);
         debug_printf_at(0x130022, "<- COLOR : RED");
     } else {

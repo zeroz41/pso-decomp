@@ -124,9 +124,9 @@ const s32 episode2_city_warp_floor_destinations[17] = {
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
 };
 
-// Text ids (TEXT_GROUP_FLOOR_NAMES) of the three map warp destinations ("GOVERNOR", "CITY", "LABO" in the debug name
-// tables), indexed by set_params[2] in TObjLaboMapWarp__vt13 and TObjCityMapWarp__vt13.
-const s32 map_warp_dest_text_ids[3] = { 0x22, 0x23, 0x10 };
+// Text ids (TEXT_GROUP_FLOOR_NAMES) of the map warp destinations (governor, city, Labo), indexed by a
+// map_warp_destination (set_params[2] in TObjLaboMapWarp__vt13 and TObjCityMapWarp__vt13).
+const s32 map_warp_dest_text_ids[MAP_WARP_DEST_COUNT] = { 0x22, 0x23, 0x10 };
 
 const char *TObjCityMainWarp::class_name = "TObjCityMainWarp";
 const char *TObjCityAreaWarp::class_name = "TObjCityAreaWarp";
@@ -177,7 +177,7 @@ void TWindowMenu::set_flag70_bit10() {
 
 void TObjCityMainWarp::reset() {
     clear_enabled_main_warps();
-    update_main_warp_visible_mask(0);
+    update_main_warp_visible_mask(CITY_MAIN_WARP_SELECT_NORMAL);
 }
 
 void TObjCityMainWarp::free_resources() {}
@@ -235,13 +235,13 @@ void update_main_warp_visible_mask(s32 select_type) {
         return;
     }
     switch (select_type) {
-    case 0:
+    case CITY_MAIN_WARP_SELECT_NORMAL:
         TObjCityMainWarp::update_unlock_flags();
         break;
-    case 1:
+    case CITY_MAIN_WARP_SELECT_VR:
         TObjCityMainWarp::init_visible_mask();
         break;
-    case 2:
+    case CITY_MAIN_WARP_SELECT_CTRL_CENTER:
         TObjCityMainWarp::update_warp_flags_from_story();
         break;
     }
@@ -378,10 +378,10 @@ TObjCityMainWarp::TObjCityMainWarp(TObject *parent, ObjectSetData *set_data) : T
     }
     select_type = set_params[1];
     if (select_type < 0) {
-        select_type = 0;
+        select_type = CITY_MAIN_WARP_SELECT_NORMAL;
     }
-    if (select_type > 2) {
-        select_type = 2;
+    if (select_type > CITY_MAIN_WARP_SELECT_CTRL_CENTER) {
+        select_type = CITY_MAIN_WARP_SELECT_CTRL_CENTER;
     }
 }
 
@@ -539,12 +539,13 @@ void TObjCityMainWarp::render() {
 void TObjCityMainWarp::debug_print_area_num() {
     select_type = set_params[1];
     if (select_type < 0) {
-        select_type = 0;
+        select_type = CITY_MAIN_WARP_SELECT_NORMAL;
     }
-    if (select_type > 2) {
-        select_type = 2;
+    if (select_type > CITY_MAIN_WARP_SELECT_CTRL_CENTER) {
+        select_type = CITY_MAIN_WARP_SELECT_CTRL_CENTER;
     }
-    const char *type_names[3] = { "SELECT TYPE NORMAL", "SELECT TYPE VR", "SELECT TYPE CTRL CENTER" };
+    const char *type_names[CITY_MAIN_WARP_SELECT_TYPE_COUNT] = { "SELECT TYPE NORMAL", "SELECT TYPE VR",
+                                                                 "SELECT TYPE CTRL CENTER" };
     set_debug_text_color(0xFF00FF);
     debug_printf_at(0x130021, "%s", type_names[select_type]);
     set_debug_text_color(0xF0F0F0FF);
@@ -647,9 +648,9 @@ void TObjCityMapWarp::clamp_destination_index() {
     s32 dest_index;
     dest_index = this->set_params[2];
     if (dest_index < 0) {
-        dest_index = 0;
-    } else if (dest_index >= 3) {
-        dest_index = 1;
+        dest_index = MAP_WARP_DEST_GOVERNOR;
+    } else if (dest_index >= MAP_WARP_DEST_COUNT) {
+        dest_index = MAP_WARP_DEST_CITY;
     }
     this->set_params[2] = dest_index;
 }
@@ -694,7 +695,7 @@ void TObjCityMapWarp::render() {
     }
 }
 
-const char *labo_map_warp_dest_name_table_a[3] = { "GOVERNOR", "CITY", "LABO" };
+const char *labo_map_warp_dest_name_table_a[MAP_WARP_DEST_COUNT] = { "GOVERNOR", "CITY", "LABO" };
 
 void TObjCityMapWarp::draw_debug_destinations() {
     clamp_destination_index();
@@ -750,9 +751,9 @@ void TObjLaboMapWarp::clamp_index() {
     s32 dest_index;
     dest_index = this->set_params[2];
     if (dest_index < 0) {
-        dest_index = 0;
-    } else if (dest_index >= 3) {
-        dest_index = 2;
+        dest_index = MAP_WARP_DEST_GOVERNOR;
+    } else if (dest_index >= MAP_WARP_DEST_COUNT) {
+        dest_index = MAP_WARP_DEST_LABO;
     }
     this->set_params[2] = dest_index;
 }
@@ -797,7 +798,7 @@ void TObjLaboMapWarp::render() {
     }
 }
 
-const char *labo_map_warp_dest_name_table_b[3] = { "GOVERNOR", "CITY", "LABO" };
+const char *labo_map_warp_dest_name_table_b[MAP_WARP_DEST_COUNT] = { "GOVERNOR", "CITY", "LABO" };
 
 void TObjLaboMapWarp::draw_debug_destinations() {
     clamp_index();

@@ -40,8 +40,8 @@ struct TObjWarpBoss : public TObjAreaWarp {
     u8 pad_d8[0x4];
     s16 next_state;
     s16 state;
-    s16 state_step;  // step inside state: update runs once with -1 to leave it, then from 0 (run_task)
-    s16 state_flags; // bit 0: run_task does not switch state to next_state while it is set
+    s16 state_step;  // step inside state: boss_warp_step (LEAVE, ENTER, RUN) or the state's own boss_warp_*_step
+    s16 state_flags; // boss_warp_flag bits
     char player_names[4][24];
     s32 player_in_range[4];
     s32 player_count;
