@@ -184,7 +184,7 @@ TObjEneDolmOlm::TObjEneDolmOlm(TObject *parent, EnemyPlacement *set_data) : TObj
     move_timer = (s32)(DEGREES_TO_ANGLE * (360.0f * random_ratio()));
     resetTimer = 15;
     timer = resetTimer;
-    phase = 0;
+    phase = DOLM_OLM_APPEAR_PHASE_START;
     retreat_timer = 0;
     pad_376 = 0;
     floor_flags = 0;
@@ -345,11 +345,11 @@ void TObjEneDolmOlm::run_task() {
     case BEAST_MODE_RETIRE_CORPSE:
         beast_retire_corpse();
         break;
-    case 10:
+    case DOLM_OLM_MODE_RETREAT:
         update_retreat();
         init_body_sub();
         break;
-    case 11:
+    case DOLM_OLM_MODE_SPECIAL_ATTACK:
         update_special_attack();
         init_body_sub();
         break;
@@ -487,24 +487,24 @@ void TObjEneDolmOlm::toggle_effect_render(NJS_OBJECT *) {
 void TObjEneDolmOlm::beast_update_appear() {
     advance_animation();
     switch (phase) {
-    case 0:
+    case DOLM_OLM_APPEAR_PHASE_START:
     default:
         if (appearing != 0) {
             fade.start_fade_in();
             play_area_sound_effect(&position);
-            phase = 1;
+            phase = DOLM_OLM_APPEAR_PHASE_FADE_IN;
             return;
         }
-        phase = 2;
+        phase = DOLM_OLM_APPEAR_PHASE_DONE;
         return;
-    case 1:
+    case DOLM_OLM_APPEAR_PHASE_FADE_IN:
         if (fade.advance_toward_max() == 1) {
-            phase = 2;
+            phase = DOLM_OLM_APPEAR_PHASE_DONE;
             appearing = 0;
         }
         break;
-    case 2:
-        mode = 1;
+    case DOLM_OLM_APPEAR_PHASE_DONE:
+        mode = BEAST_MODE_IDLE;
         phase = 0;
         break;
     }
@@ -512,8 +512,8 @@ void TObjEneDolmOlm::beast_update_appear() {
 
 void TObjEneDolmOlm::select_post_attack_mode() {
     if (random_ratio() < retreat_chance) {
-        mode = 10;
-        phase = 0;
+        mode = DOLM_OLM_MODE_RETREAT;
+        phase = DOLM_OLM_RETREAT_PHASE_START;
     }
 }
 
@@ -527,16 +527,16 @@ void TObjEneDolmOlm::update_retreat() {
     f32 f;
 
     switch (phase) {
-    case 0:
+    case DOLM_OLM_RETREAT_PHASE_START:
         apply_actor_gravity(this, NULL, 0.0f);
         advance_animation();
-        phase = 1;
+        phase = DOLM_OLM_RETREAT_PHASE_RETREAT;
         requested_action = 2;
         retreat_distance = 0.0f;
         play_speed *= 2.0f;
         break;
     default:
-    case 1:
+    case DOLM_OLM_RETREAT_PHASE_RETREAT:
         if (target != NULL) {
             if (test_elt_flag(0, COLLISION_BODY_TOUCHES_ENEMY | COLLISION_BODY_TOUCHES_OBJECT)) {
                 if ((f32)home_chase_frames++ < 60.0f) {
@@ -562,25 +562,25 @@ void TObjEneDolmOlm::update_retreat() {
                 move_with_wall_slide(this);
                 retreat_distance += f;
                 if (retreat_distance >= 50.0f) {
-                    phase = 2;
+                    phase = DOLM_OLM_RETREAT_PHASE_DONE;
                 }
                 f32 d = horizontal_distance_squared(&target->body_center, &position);
                 for (s32 i = 0; i < target->body_count; i++) {
                     if (d > (target->bodies[i].radius + get_attack_range()) *
                                 (target->bodies[i].radius + get_attack_range())) {
-                        phase = 2;
+                        phase = DOLM_OLM_RETREAT_PHASE_DONE;
                         break;
                     }
                 }
             } else {
-                phase = 2;
+                phase = DOLM_OLM_RETREAT_PHASE_DONE;
             }
         } else {
-            phase = 2;
+            phase = DOLM_OLM_RETREAT_PHASE_DONE;
         }
         break;
-    case 2:
-        mode = 3;
+    case DOLM_OLM_RETREAT_PHASE_DONE:
+        mode = BEAST_MODE_APPROACH;
         requested_action = 2;
         clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
         clear_player_status_flag(0, COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON);
@@ -712,17 +712,17 @@ void TObjEneDolmOlm::run_idle_action() {
     switch (this->mode) {
     case BEAST_MODE_IDLE:
         if ((s32)this->appearing != 0) {
-            this->mode = 0;
-            this->phase = 0;
+            this->mode = BEAST_MODE_APPEAR;
+            this->phase = DOLM_OLM_APPEAR_PHASE_START;
         }
         break;
-    case 10:
+    case DOLM_OLM_MODE_RETREAT:
         break;
     case BEAST_MODE_APPEAR:
         switch ((s16)this->phase) {
-        case 2:
+        case DOLM_OLM_APPEAR_PHASE_DONE:
             if ((s32)this->appearing != 0) {
-                this->phase = 0;
+                this->phase = DOLM_OLM_APPEAR_PHASE_START;
             }
             break;
         }
@@ -768,9 +768,9 @@ void TObjEneDolmOlm::run_move_action() {
         clear_actor_flags((u32)(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE));
         clear_player_status_flag(0, (u32)(COLLISION_BODY_INVULNERABLE | COLLISION_BODY_NO_LOCK_ON));
         return;
-    case 2:
-    case 3:
-    case 10:
+    case BEAST_MODE_TURN_TOWARD_TARGET:
+    case BEAST_MODE_APPROACH:
+    case DOLM_OLM_MODE_RETREAT:
         return;
     }
 }
@@ -783,10 +783,10 @@ void TObjEneDolmOlm::run_attack_action() {
     TObjPlayer *player;
     TObjBase *enemy;
     switch (mode) {
-    case 0:
-    case 2:
-    case 10:
-    case 11:
+    case BEAST_MODE_APPEAR:
+    case BEAST_MODE_TURN_TOWARD_TARGET:
+    case DOLM_OLM_MODE_RETREAT:
+    case DOLM_OLM_MODE_SPECIAL_ATTACK:
         break;
     case BEAST_MODE_IDLE:
         phase = 0;
@@ -824,7 +824,7 @@ void TObjEneDolmOlm::run_attack_action() {
             }
         }
         if (start_special == 1) {
-            mode = 11;
+            mode = DOLM_OLM_MODE_SPECIAL_ATTACK;
             phase = 0;
             set_actor_flags(0x200000);
             clear_actor_flags(ACTOR_FLAG_UNTARGETABLE | ACTOR_FLAG_INVULNERABLE);
@@ -872,11 +872,11 @@ s32 TObjEneDolmOlm::check_path_ahead(s32 angle, f32 speed) {
 
 void TObjEneDolmOlm::apply_variant() {
     if (variant < 1) {
-        subtype = 0;
+        subtype = DOLM_OLM_SUBTYPE_DOLMOLM;
         variant = 0;
         set_param(RT_INDEX_DOLMOLM);
     } else {
-        subtype = 2;
+        subtype = DOLM_OLM_SUBTYPE_DOLMDARL;
         variant = 1;
         set_param(RT_INDEX_DOLMDARL);
     }
