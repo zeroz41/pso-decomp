@@ -157,7 +157,7 @@ struct TObjEneDellBiter : public TObjEneDD_ST {
     f32 rush_traveled;
     s32 try_howl();
     s32 try_laser();
-    void state_death(s32 reason);
+    void update_death_state(s32 reason);
     void update_attack_state(s32 reason);
     void update_emerge_walk_state(s32 reason);
     void update_hidden_state(s32 reason);

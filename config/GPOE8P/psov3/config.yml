@@ -15152,7 +15152,7 @@ force_active:
   - state_circle_flight__12TBoss1DragonFUl
   - state_circle_target__13TObjEneBm3FlyFl
   - state_death__13TObjEneMorfosFl
-  - state_death__16TObjEneDellBiterFl
+  - update_death_state__16TObjEneDellBiterFl
   - state_death_fall__13TObjEneBm3FlyFl
   - state_hover__13TObjEneMe1GeeFl
   - state_initial_emit__17TObjEneBm3FlyNestFl

@@ -696,7 +696,7 @@ void TObjEneDellBiter::dispatch_action(u32 state, s32 reason) {
         update_damage_state(reason);
         return;
     case STATE_DEATH:
-        state_death(reason);
+        update_death_state(reason);
     default:
         return;
     }
@@ -1375,7 +1375,7 @@ void TObjEneDellBiter::update_damage_state(s32 reason) {
     }
 }
 
-void TObjEneDellBiter::state_death(s32 reason) {
+void TObjEneDellBiter::update_death_state(s32 reason) {
     switch (reason) {
     case ENEMY_STATE_ENTER:
         this->requested_action = 9;
