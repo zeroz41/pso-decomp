@@ -669,7 +669,7 @@ TOTrapChainSawEdge::TOTrapChainSawEdge(TObject *parent, ObjectSetData *set_data)
     decode_params();
     select_model();
     pending_starts = 0;
-    phase = 0;
+    phase = CHAIN_SAW_EDGE_PHASE_WAIT_START;
 }
 
 TOTrapChainSawEdge::~TOTrapChainSawEdge() {}
@@ -679,20 +679,20 @@ void TOTrapChainSawEdge::update_extension() {
     s32 limit;
 
     switch (phase) {
-    case 0:
+    case CHAIN_SAW_EDGE_PHASE_WAIT_START:
         pending = pending_starts;
         if (pending > 0) {
             pending_starts = pending - 1;
             extent = max_offset;
-            phase = 1;
+            phase = CHAIN_SAW_EDGE_PHASE_MOVING;
         }
         break;
-    case 1:
+    case CHAIN_SAW_EDGE_PHASE_MOVING:
         yaw_offset = yaw_offset + step;
         if (yaw_offset < 0) {
             yaw_offset = 0;
             step *= -1.0f;
-            phase = 0;
+            phase = CHAIN_SAW_EDGE_PHASE_WAIT_START;
         }
         if (yaw_offset > (limit = max_offset)) {
             yaw_offset = limit;
@@ -706,15 +706,15 @@ void TOTrapChainSawEdge::update_sweep() {
     s32 pending;
 
     switch (phase) {
-    case 0:
+    case CHAIN_SAW_EDGE_PHASE_WAIT_START:
         pending = pending_starts;
         if (pending > 0) {
             pending_starts = pending - 1;
             extent = max_offset;
-            phase = 1;
+            phase = CHAIN_SAW_EDGE_PHASE_MOVING;
         }
         return;
-    case 1:
+    case CHAIN_SAW_EDGE_PHASE_MOVING:
         yaw_offset = yaw_offset + step;
         return;
     }

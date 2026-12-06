@@ -6,6 +6,16 @@
 
 struct QuestObjectEntry;
 
+// TOTrap::mode values, named after the handler run_task calls in each. SPOTTED: a player in the trap's room can see
+// traps (is_any_player_matching_stat); DESTROYED is the saved state receive_physical_attack sends.
+enum TOTrap_mode {
+    TRAP_MODE_FIND_TARGET = 0,
+    TRAP_MODE_SPOTTED = 1,
+    TRAP_MODE_SPRINGING = 2,
+    TRAP_MODE_HOLDING = 3,
+    TRAP_MODE_DESTROYED = 4,
+};
+
 struct TOTrap : public TObjChara {
     static const char *class_name;
     TOTrap(TObject *parent);

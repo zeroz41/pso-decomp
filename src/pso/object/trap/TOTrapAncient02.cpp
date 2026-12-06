@@ -98,9 +98,9 @@ void TOTrapAncient02R::init_trap_object_id() {
 void TOTrapAncient02R::clamp_trap_level_param() {
     technique = set_params[2];
     if (technique < 0) {
-        technique = 0;
-    } else if (technique >= 5) {
-        technique = 4;
+        technique = TRAP_ANCIENT02R_TECHNIQUE_FOIE;
+    } else if (technique >= TRAP_ANCIENT02R_TECHNIQUE_COUNT) {
+        technique = TRAP_ANCIENT02R_TECHNIQUE_GIFOIE;
     }
 }
 
@@ -152,8 +152,8 @@ TOTrapAncient02::TOTrapAncient02(TObject *parent, ObjectSetData *set_data) : TOT
     calc_attach_pos();
     model = trap_ancient02_shared_resource->models->model;
     texlist = trap_ancient02_shared_resource->models->texlist;
-    mode = 0;
-    phase = 0;
+    mode = TRAP_MODE_FIND_TARGET;
+    phase = TRAP_ANCIENT02_PHASE_RAISE_ROOT;
     range = __fmadds(0.5f, scale.x, 30.0f);
     dist = range;
     reset = 30.0f + (f32)set_params[0];
@@ -325,22 +325,22 @@ void TOTrapAncient02::update_springing() {
     f32 d;
     submit_cursor_candidate(this, -1);
     switch (phase) {
-    case 0:
+    case TRAP_ANCIENT02_PHASE_RAISE_ROOT:
         if (h344 < 7.0f) {
             h344 += 1.0f;
         } else {
-            phase = 1;
+            phase = TRAP_ANCIENT02_PHASE_RAISE_CHILD;
             h344 = 7.0f;
         }
         break;
-    case 1:
+    case TRAP_ANCIENT02_PHASE_RAISE_CHILD:
         h348 += 1.0f;
         if (10.15f <= h348) {
-            phase = 2;
+            phase = TRAP_ANCIENT02_PHASE_RAISED;
             h348 = 10.15f;
         }
         break;
-    case 2:
+    case TRAP_ANCIENT02_PHASE_RAISED:
         player = find_nearest_visible_player(this, NULL, range);
         if (player != NO_ENTITY_ID) {
             p = get_player_by_client_id(player);
@@ -352,8 +352,8 @@ void TOTrapAncient02::update_springing() {
                     if (player == local_client_id) {
                         send_6x2C_impose_hold(p, &position, timer, 0, dist);
                     }
-                    mode = 3;
-                    phase = 2;
+                    mode = TRAP_MODE_HOLDING;
+                    phase = TRAP_ANCIENT02_PHASE_RAISED;
                 } else {
                     player = NO_ENTITY_ID;
                     target = NULL;
@@ -363,23 +363,23 @@ void TOTrapAncient02::update_springing() {
             target = NULL;
         }
         if (target == NULL) {
-            phase = 3;
+            phase = TRAP_ANCIENT02_PHASE_LOWER_CHILD;
         }
         break;
-    case 3:
+    case TRAP_ANCIENT02_PHASE_LOWER_CHILD:
         if (0.0f < h348) {
             h348 -= 1.0f;
         } else {
-            phase = 4;
+            phase = TRAP_ANCIENT02_PHASE_LOWER_ROOT;
             h348 = 0.0f;
         }
         break;
-    case 4:
+    case TRAP_ANCIENT02_PHASE_LOWER_ROOT:
         if (0.0f < h344) {
             h344 -= 1.0f;
         } else {
-            mode = 0;
-            phase = 0;
+            mode = TRAP_MODE_FIND_TARGET;
+            phase = TRAP_ANCIENT02_PHASE_RAISE_ROOT;
             h344 = 0.0f;
             player = NO_ENTITY_ID;
             target = NULL;
@@ -392,17 +392,17 @@ void TOTrapAncient02::update_holding() {
     TObjPlayer *p;
     submit_cursor_candidate(this, -1);
     switch (phase) {
-    case 0:
-    case 1:
-        phase = 2;
-    case 2:
+    case TRAP_ANCIENT02_PHASE_RAISE_ROOT:
+    case TRAP_ANCIENT02_PHASE_RAISE_CHILD:
+        phase = TRAP_ANCIENT02_PHASE_RAISED;
+    case TRAP_ANCIENT02_PHASE_RAISED:
         if (target != NULL) {
             target->set_actor_flags(ACTOR_FLAG_HIT);
             target->enable_motion_blend();
             target->set_override_speed(1.0f);
             timer--;
             if (timer < 0) {
-                phase = 3;
+                phase = TRAP_ANCIENT02_PHASE_LOWER_CHILD;
                 timer = reset;
                 if (target != NULL && local_client_id == target->get_entity_id()) {
                     p = get_player_by_client_id(local_client_id);
@@ -412,24 +412,24 @@ void TOTrapAncient02::update_holding() {
                 }
             }
         } else {
-            phase = 3;
+            phase = TRAP_ANCIENT02_PHASE_LOWER_CHILD;
             timer = reset;
         }
         break;
-    case 3:
+    case TRAP_ANCIENT02_PHASE_LOWER_CHILD:
         if (0.0f < h348) {
             h348 -= 1.0f;
         } else {
-            phase = 4;
+            phase = TRAP_ANCIENT02_PHASE_LOWER_ROOT;
             h348 = 0.0f;
         }
         break;
-    case 4:
+    case TRAP_ANCIENT02_PHASE_LOWER_ROOT:
         if (0.0f < h344) {
             h344 -= 1.0f;
         } else {
-            mode = 0;
-            phase = 0;
+            mode = TRAP_MODE_FIND_TARGET;
+            phase = TRAP_ANCIENT02_PHASE_RAISE_ROOT;
             h344 = 0.0f;
             player = NO_ENTITY_ID;
             target = NULL;
@@ -445,9 +445,9 @@ void TOTrapAncient02::update_effects() {
     }
     spin_angle += ANGLE_DEGREES(12);
     switch (mode) {
-    case 1:
-    case 2:
-    case 3:
+    case TRAP_MODE_SPOTTED:
+    case TRAP_MODE_SPRINGING:
+    case TRAP_MODE_HOLDING:
         switch (get_current_floor_area()) {
         case AREA_CAVE1:
         case AREA_CAVE2:
@@ -510,8 +510,8 @@ TOTrapAncient02R::TOTrapAncient02R(TObject *parent, ObjectSetData *set_data) : T
     calc_attach_pos();
     model = trap_ancient02_shared_resource->models->model;
     texlist = trap_ancient02_shared_resource->models->texlist;
-    mode = 0;
-    phase = 0;
+    mode = TRAP_MODE_FIND_TARGET;
+    phase = TRAP_ANCIENT02_PHASE_RAISE_ROOT;
     range = FUSED_MUL_ADD(0.5f, scale.x, 30.0f);
     dist = range;
     reset = 30.0f + (f32)set_params[0];
@@ -553,7 +553,7 @@ f32 TOTrapAncient02R::receive_physical_attack(TObjChara *, f32) {
         if (--hits <= 0) {
             hits = 0;
             if (access_object_saved_state(&state, 1) != 0) {
-                mode = 4;
+                mode = TRAP_MODE_DESTROYED;
                 state.flags = mode;
                 send_object_state_update(&state);
                 access_object_saved_state(&state, 0);
@@ -573,7 +573,7 @@ void TOTrapAncient02R::find_target_player() {
             target = get_player_by_client_id(player);
             if (target != NULL) {
                 if (horizontal_distance_squared(&target->position, &position) < range * range) {
-                    mode = 2;
+                    mode = TRAP_MODE_SPRINGING;
                 }
             } else {
                 player = NO_ENTITY_ID;
@@ -593,22 +593,22 @@ void TOTrapAncient02R::update_springing() {
     set_indexed_flags(0, COLLISION_BODY_ENABLED);
     submit_cursor_candidate(this, -1);
     switch (phase) {
-    case 0:
+    case TRAP_ANCIENT02_PHASE_RAISE_ROOT:
         if (h344 < 7.0f) {
             h344 += 1.0f;
         } else {
-            phase = 1;
+            phase = TRAP_ANCIENT02_PHASE_RAISE_CHILD;
             h344 = 7.0f;
         }
         break;
-    case 1:
+    case TRAP_ANCIENT02_PHASE_RAISE_CHILD:
         h348 += 1.0f;
         if (10.15f <= h348) {
-            phase = 2;
+            phase = TRAP_ANCIENT02_PHASE_RAISED;
             h348 = 10.15f;
         }
         break;
-    case 2:
+    case TRAP_ANCIENT02_PHASE_RAISED:
         player = find_nearest_visible_player(this, NULL, range);
         if (player != NO_ENTITY_ID) {
             TObjPlayer *p = get_player_by_client_id(player);
@@ -618,8 +618,8 @@ void TOTrapAncient02R::update_springing() {
                 d = horizontal_distance_squared(&target->position, &position);
                 dist = range + target->get_collision_body_radius(0);
                 if (d < dist * dist) {
-                    mode = 3;
-                    phase = 2;
+                    mode = TRAP_MODE_HOLDING;
+                    phase = TRAP_ANCIENT02_PHASE_RAISED;
                     VecCopy(&scratch_vec, &position);
                     scratch_vec.y += h344 + h348;
                     VecCopy(&scratch_vec2, &target->body_center);
@@ -634,7 +634,7 @@ void TOTrapAncient02R::update_springing() {
                     }
                     ang = RADIANS_TO_ANGLE * atan2_float(scratch_vec2.x, scratch_vec2.z);
                     switch (technique) {
-                    case 1: {
+                    case TRAP_ANCIENT02R_TECHNIQUE_ZONDE: {
                         DirectAttackPayload payload;
                         payload.kind = ATTACK_KIND_THUNDER;
                         payload.power = scale_by_table_value(FUSED_MUL_ADD(20.0f, (f32)tech_level, 240.0f));
@@ -647,16 +647,16 @@ void TOTrapAncient02R::update_springing() {
                         play_sound_effect(0x4002A408, &scratch_vec, 0, 0);
                         break;
                     }
-                    case 0:
+                    case TRAP_ANCIENT02R_TECHNIQUE_FOIE:
                         TTecFoie::create_ex(this, &scratch_vec, &target->body_center, tech_level);
                         break;
-                    case 2:
+                    case TRAP_ANCIENT02R_TECHNIQUE_GIBARTA:
                         TTecGiBarta::create_ex(this, &scratch_vec, ang, tech_level);
                         break;
-                    case 3:
+                    case TRAP_ANCIENT02R_TECHNIQUE_MEGID:
                         TTecMegid::create(this, &scratch_vec, &((TObjChara *)target)->body_center, tech_level);
                         break;
-                    case 4:
+                    case TRAP_ANCIENT02R_TECHNIQUE_GIFOIE:
                         TTecGiFoie::create(this, &scratch_vec, tech_level);
                         break;
                     }
@@ -672,23 +672,23 @@ void TOTrapAncient02R::update_springing() {
             target = NULL;
         }
         if (target == NULL) {
-            phase = 3;
+            phase = TRAP_ANCIENT02_PHASE_LOWER_CHILD;
         }
         break;
-    case 3:
+    case TRAP_ANCIENT02_PHASE_LOWER_CHILD:
         if (0.0f < h348) {
             h348 -= 1.0f;
         } else {
-            phase = 4;
+            phase = TRAP_ANCIENT02_PHASE_LOWER_ROOT;
             h348 = 0.0f;
         }
         break;
-    case 4:
+    case TRAP_ANCIENT02_PHASE_LOWER_ROOT:
         if (0.0f < h344) {
             h344 -= 1.0f;
         } else {
-            mode = 0;
-            phase = 0;
+            mode = TRAP_MODE_FIND_TARGET;
+            phase = TRAP_ANCIENT02_PHASE_RAISE_ROOT;
             h344 = 0.0f;
             player = NO_ENTITY_ID;
             target = NULL;
@@ -703,31 +703,31 @@ void TOTrapAncient02R::update_holding() {
     set_indexed_flags(0, COLLISION_BODY_ENABLED);
     submit_cursor_candidate(this, -1);
     switch (phase) {
-    case 0:
-    case 1:
-        phase = 2;
-    case 2:
+    case TRAP_ANCIENT02_PHASE_RAISE_ROOT:
+    case TRAP_ANCIENT02_PHASE_RAISE_CHILD:
+        phase = TRAP_ANCIENT02_PHASE_RAISED;
+    case TRAP_ANCIENT02_PHASE_RAISED:
         timer = timer - 1;
         if (timer < 0) {
-            phase = 3;
+            phase = TRAP_ANCIENT02_PHASE_LOWER_CHILD;
             timer = reset;
         }
         break;
-    case 3:
+    case TRAP_ANCIENT02_PHASE_LOWER_CHILD:
         if (0.0f < h348) {
             h348 -= 1.0f;
             return;
         }
-        phase = 4;
+        phase = TRAP_ANCIENT02_PHASE_LOWER_ROOT;
         h348 = 0.0f;
         return;
-    case 4:
+    case TRAP_ANCIENT02_PHASE_LOWER_ROOT:
         if (0.0f < h344) {
             h344 -= 1.0f;
             return;
         }
-        mode = 0;
-        phase = 0;
+        mode = TRAP_MODE_FIND_TARGET;
+        phase = TRAP_ANCIENT02_PHASE_RAISE_ROOT;
         h344 = 0.0f;
         player = NO_ENTITY_ID;
         target = NULL;
