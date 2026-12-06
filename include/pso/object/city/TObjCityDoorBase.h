@@ -15,6 +15,14 @@ struct CityDoorParams {
     f32 view_radius;
 };
 
+// TObjCityDoorBase::phase.
+enum TObjCityDoorBase_phase {
+    CITY_DOOR_CLOSED = 0,
+    CITY_DOOR_OPENING = 1,
+    CITY_DOOR_OPEN = 2,
+    CITY_DOOR_CLOSING = 3,
+};
+
 // The base of the city's motion-driven doors (shop, guild, warp, medical
 // center): it opens while a player stands near and closes when they leave.
 class TObjCityDoorBase : public TObjCollidable {
@@ -33,7 +41,7 @@ public:
     // The door's view check: update_object_view_visibility with the
     // params' view values; the doors draw only when it is nonzero.
     virtual s32 is_in_view();
-    s32 phase;     // 0 closed, 1 opening, 2 open, 3 closing
+    TObjCityDoorBase_phase phase;
     f32 end_frame; // the open motion's last frame
     f32 frame;
     const CityDoorParams *params;

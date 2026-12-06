@@ -105,7 +105,7 @@ TOAttackableCol::TOAttackableCol(ObjectSetData *set_data) : TObjChara(tl_05) {
     set_indexed_flags(0, COLLISION_BODY_IGNORE_PLAYER | COLLISION_BODY_IGNORE_NPC | COLLISION_BODY_NO_RESPONSE_PLAYER |
                              COLLISION_BODY_NO_RESPONSE_NPC | COLLISION_BODY_NO_RESPONSE_ENEMY);
     register_object_by_id();
-    this->mode = 0;
+    this->mode = ATTACKABLE_COL_MODE_INTACT;
     this->view_range = 500.0f;
     this->model_radius = 50.0f;
     this->init_params();
@@ -133,11 +133,11 @@ void TOAttackableCol::run_task() {
     }
     switch (this->mode) {
     default:
-        this->mode = 0;
-    case 0:
+        this->mode = ATTACKABLE_COL_MODE_INTACT;
+    case ATTACKABLE_COL_MODE_INTACT:
         check_door_trigger();
         return;
-    case 1:
+    case ATTACKABLE_COL_MODE_BROKEN:
         release();
         return;
     }
@@ -218,9 +218,9 @@ void TOAttackableCol::apply_saved_state(QuestObjectEntry *state, s32 live) {
         this->mode = state->flags;
     }
     mode_value = this->mode;
-    if (mode_value != 1) {
+    if (mode_value != ATTACKABLE_COL_MODE_BROKEN) {
         if ((mode_value >= 1) || (mode_value < 0)) {
-            this->mode = 0;
+            this->mode = ATTACKABLE_COL_MODE_INTACT;
         }
     } else {
         this->hits_left = 0;
@@ -273,9 +273,9 @@ void handle_6x91_update_attackable_col_state(G_UpdateAttackableColState_6x91 *co
                     switch (command->is_destroyed) {
                     case 0:
                         mode = col->mode;
-                        if (mode != 1) {
+                        if (mode != ATTACKABLE_COL_MODE_BROKEN) {
                             if ((mode >= 1) || (mode < 0)) {
-                                col->mode = 0;
+                                col->mode = ATTACKABLE_COL_MODE_INTACT;
                             }
                             if (command->remaining_hits < col->get_hits_left()) {
                                 col->set_hits_left(command->remaining_hits);
@@ -283,8 +283,8 @@ void handle_6x91_update_attackable_col_state(G_UpdateAttackableColState_6x91 *co
                         }
                         break;
                     case 1:
-                        if (col->mode != 1) {
-                            col->mode = 1;
+                        if (col->mode != ATTACKABLE_COL_MODE_BROKEN) {
+                            col->mode = ATTACKABLE_COL_MODE_BROKEN;
                             col->handle_6x91_update_state();
                         }
                         break;

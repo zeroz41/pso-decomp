@@ -4,6 +4,14 @@
 #include "types.h"
 #include "pso/object/base/TObjMapObject.h"
 
+// TOMonitorMachine01's object_state.
+enum TOMonitorMachine01_state {
+    MONITOR_MACHINE_CLOSED = 0,  // halves shut; set_params[0] steps to the next screen
+    MONITOR_MACHINE_OPENING = 1, // halves slide apart, the screen grows
+    MONITOR_MACHINE_SHOWING = 2,
+    MONITOR_MACHINE_CLOSING = 3,
+};
+
 struct TOMonitorMachine01 : public TObjMapObject {
     TOMonitorMachine01(ObjectSetData *set_data);
     virtual ~TOMonitorMachine01();

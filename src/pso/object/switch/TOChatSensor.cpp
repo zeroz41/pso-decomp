@@ -125,15 +125,15 @@ TOChatSensor::TOChatSensor(TObject *parent, ObjectSetData *set_data) : TObjBase(
 TOChatSensor::~TOChatSensor() {}
 
 void TOChatSensor::run_task() {
-    if ((u32)this->kind == 0U) {
+    if ((u32)this->kind == CHAT_SENSOR_KIND_SCRIPT) {
         switch (this->state) {
-        case 0:
+        case CHAT_SENSOR_STATE_LISTENING:
             check_player_proximity();
             return;
-        case 1:
+        case CHAT_SENSOR_STATE_SCRIPT_RUNNING:
             if ((this->script_thread != NULL) && !this->script_thread->all_parents_unqueued_for_destruction()) {
                 this->script_thread = NULL;
-                this->state = 0;
+                this->state = CHAT_SENSOR_STATE_LISTENING;
                 return;
             }
             break;
@@ -162,16 +162,16 @@ void TOChatSensor::init_params() {
     s32 index;
 
     this->kind = (u32)this->rotation.x;
-    if ((u32)this->kind >= 2U) {
-        this->kind = 0U;
+    if ((u32)this->kind >= CHAT_SENSOR_KIND_COUNT) {
+        this->kind = CHAT_SENSOR_KIND_SCRIPT;
     }
     this->match_mode = (u32)this->rotation.y;
-    if ((u32)this->match_mode >= 2U) {
-        this->kind = 0U;
+    if ((u32)this->match_mode >= CHAT_SENSOR_MATCH_MODE_COUNT) {
+        this->kind = CHAT_SENSOR_KIND_SCRIPT;
     }
     x = this->scale.x;
     this->range_squared = (f32)(x * x);
-    if ((u32)this->kind == 0U) {
+    if ((u32)this->kind == CHAT_SENSOR_KIND_SCRIPT) {
         this->script_label = (s32)this->set_params[0];
     } else {
         this->switch_id = (u16)this->set_params[0];
@@ -186,7 +186,7 @@ void TOChatSensor::init_params() {
     if ((index != 0) && ((index < 0) || (chat_sensor_table->count <= index))) {
         this->text_index = 0;
     }
-    this->state = 0;
+    this->state = CHAT_SENSOR_STATE_LISTENING;
 }
 
 void TOChatSensor::handle_chat_message(char *message) {
@@ -196,19 +196,19 @@ void TOChatSensor::handle_chat_message(char *message) {
     if (message != NULL && player_inside == 1) {
         mode = match_mode;
         r = -1;
-        if (mode == 0) {
+        if (mode == CHAT_SENSOR_MATCH_TRIGGER_TEXT) {
             r = find_chat_keyword(message, (char(*)[32])trigger_text, current_language);
-        } else if (mode == 1) {
+        } else if (mode == CHAT_SENSOR_MATCH_ANY_MESSAGE) {
             r = 0;
         }
         if (r > -1) {
-            if (kind == 0) {
+            if (kind == CHAT_SENSOR_KIND_SCRIPT) {
                 if (quest_mission_manager != NULL) {
                     script_thread = new TQuestThread(quest_mission_manager, script_label);
                     if (script_thread != NULL) {
                         script_thread->set_parent(tl_00);
                     }
-                    state = 1;
+                    state = CHAT_SENSOR_STATE_SCRIPT_RUNNING;
                 }
             } else if (this->switch_id < 256) {
                 pkt.init();

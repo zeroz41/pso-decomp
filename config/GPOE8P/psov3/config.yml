@@ -1283,7 +1283,7 @@ force_active:
   - obj_item_name_select_class_name
   - obj_item_ok_window_class_name
   - obj_item_ok_window_text_format
-  - __ct__18TObjLaboDesignBaseFP7TObjectP13ObjectSetDatal
+  - __ct__18TObjLaboDesignBaseFP7TObjectP13ObjectSetData14labo_design_id
   - __ct__15TObjLaboMapWarpFP7TObjectP13ObjectSetData
   - __ct__15TObjLazerFence4FP7TObjectP13ObjectSetData
   - __ct__19TObjLazerFenceExtraFP7TObjectP13ObjectSetData
@@ -6322,8 +6322,8 @@ force_active:
   - get_input_mode__19TWindowKeyBoardHardFv
   - get_instance_count__14TBoss4DarkFalzFv
   - get_jungle_rock_texture_resource__Fl
-  - get_labo_design_entry__Fi
-  - get_labo_design_object__Fi
+  - get_labo_design_entry__F14labo_design_id
+  - get_labo_design_object__F14labo_design_id
   - get_level_bracket__Fl
   - get_level_tier__Fl
   - get_owner_id__22TPlyFollowParticleCtrlFv

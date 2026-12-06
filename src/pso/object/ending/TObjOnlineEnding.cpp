@@ -168,10 +168,10 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     ending_variant = 0;
     TObject *object = this;
     switch (ending_area) {
-    case 14:
+    case AREA_DARK_FALZ:
         ending_variant = 0;
         break;
-    case 31:
+    case AREA_OLGA_FLOW:
         ending_variant = 1;
         break;
     default:
@@ -223,7 +223,7 @@ TObjOnlineEnding::TObjOnlineEnding(TObject *parent) : TObjBase(parent) {
     TObjOnlineEndingHexMove::create(this);
     create_result_window();
     elapsed_frames = 0;
-    scene_state = 0;
+    scene_state = ONLINE_ENDING_START;
 }
 
 #pragma pop
@@ -241,10 +241,10 @@ void TObjOnlineEnding::run_task() {
         }
     }
     switch (scene_state) {
-    case 0:
-        scene_state = 1;
+    case ONLINE_ENDING_START:
+        scene_state = ONLINE_ENDING_SET_CAMERA;
         break;
-    case 1: {
+    case ONLINE_ENDING_SET_CAMERA: {
         activate_camera_mode(CAMERA_MODE_FIXED);
         Vec eye = online_ending_camera_eye;
         Vec target = online_ending_camera_target;
@@ -253,7 +253,7 @@ void TObjOnlineEnding::run_task() {
         VecCopy(&cam.target, &target);
         cam.fov = ANGLE_DEGREES(36);
         set_active_camera_pose_from_params(&cam);
-        scene_state = 2;
+        scene_state = ONLINE_ENDING_PLAY;
         break;
     }
     default:

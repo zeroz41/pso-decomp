@@ -4,6 +4,12 @@
 #include "types.h"
 #include "pso/object/cave/TORockCave.h"
 
+// TORockCaveBrakable::state.
+enum TORockCaveBrakable_state {
+    ROCK_CAVE_BRAKABLE_INTACT = 0, // waiting for switch_id
+    ROCK_CAVE_BRAKABLE_BROKEN = 1, // broken: removed on the next frame
+};
+
 struct TORockCaveBrakable : public TORockCave {
     TORockCaveBrakable();
     virtual ~TORockCaveBrakable();

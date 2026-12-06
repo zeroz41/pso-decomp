@@ -52,15 +52,11 @@ const char *bm_fs_obj_o_monument03_motion_names[] = { NULL };
 BmlResourceDescriptor bm_fs_obj_o_monument03_resource_descriptor = {
     "bm_fs_obj_o_monument03.bml", bm_fs_obj_o_monument03_model_names, bm_fs_obj_o_monument03_motion_names, 1, 0,
 };
+// clang-format off
 CollisionBody monument_ancient02_collision_parts[] = {
-    { { 0.0f, 10.0f, 0.0f },
-      20.0f,
-      0.0f,
-      COLLISION_SHAPE_SPHERE,
-      COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT,
-      { 0.0f, 0.0f, 0.0f },
-      0.0f },
+    { { 0.0f, 10.0f, 0.0f }, 20.0f, 0.0f, COLLISION_SHAPE_SPHERE, COLLISION_BODY_ENABLED | COLLISION_BODY_LOW | COLLISION_BODY_OBJECT | COLLISION_BODY_INTERACT, { 0.0f, 0.0f, 0.0f }, 0.0f },
 };
+// clang-format on
 const char *monument_ancient02_class_name = "TOMonumentAncient02";
 BmlResource *monument_ancient02_bml_resource;
 
@@ -88,7 +84,7 @@ TOMonumentAncient02::TOMonumentAncient02(TObject *parent, ObjectSetData *set_dat
         sound_id = 0x4004C10F;
         break;
     }
-    object_state = 0;
+    object_state = MONUMENT_ANCIENT02_START;
     activated = 0;
     brightening = 0;
     cursor_action.set_use();
@@ -192,12 +188,12 @@ void TOMonumentAncient02::render() {
 void TOMonumentAncient02::run_task() {
     switch (object_state) {
     default:
-        object_state = 1;
+        object_state = MONUMENT_ANCIENT02_WAITING;
         if (effect != NULL) {
             effect->enable();
         }
         return;
-    case 1:
+    case MONUMENT_ANCIENT02_WAITING:
         if ((is_split_screen_active() != 1) && (in_view == 1)) {
             submit_cursor_candidate(this, -1);
         }
@@ -206,7 +202,7 @@ void TOMonumentAncient02::run_task() {
             return;
         }
         break;
-    case 2:
+    case MONUMENT_ANCIENT02_ACTIVATED:
         play_persistent_sound(sound_id, this, &position, 0, 0);
         break;
     }
@@ -216,10 +212,10 @@ void TOMonumentAncient02::interact(u16 client) {
     QuestObjectEntry state;
     TObjPlayer *player;
     switch (object_state) {
-    case 1:
+    case MONUMENT_ANCIENT02_WAITING:
         player = get_player_by_client_id(client);
         if (player != NULL) {
-            object_state = 2;
+            object_state = MONUMENT_ANCIENT02_ACTIVATED;
             player->start_camera_pan(0xC, calc_angle_to(&player->position, &position));
             if (access_object_saved_state(&state, 1) != 0) {
                 state.flags = object_state;
@@ -231,18 +227,18 @@ void TOMonumentAncient02::interact(u16 client) {
     }
 }
 
-// Restores the saved state: 2 (activated) replays its main-phase step. Once
-// all three tablets' flags (0x2C-0x2E) are set, phase 0x2F runs.
+// Restores the saved state: MONUMENT_ANCIENT02_ACTIVATED replays its main-phase step. Once
+// all three monuments' story flags are set, it sets STORY_FLAG_RUINS_SEAL_OPEN.
 void TOMonumentAncient02::apply_saved_state(QuestObjectEntry *state, s32) {
     object_state = state->flags;
     switch (object_state) {
-    case 2:
+    case MONUMENT_ANCIENT02_ACTIVATED:
         set_story_flag_or_send_quest_flag(story_flag);
         activated = 1;
         break;
     default:
         if (get_story_flag(story_flag) != 0) {
-            object_state = 2;
+            object_state = MONUMENT_ANCIENT02_ACTIVATED;
             activated = 1;
         }
         break;
